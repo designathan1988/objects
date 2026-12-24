@@ -1,0 +1,265 @@
+{
+ "id": "bookshelf",
+ "name": {
+  "pt": "Estante",
+  "en": "Bookshelf"
+ },
+ "group": "interior.living",
+ "place": "floor",
+ "box": [
+  "w",
+  "h",
+  "d"
+ ],
+ "clear": {
+  "front": 0.6
+ },
+ "params": [
+  {
+   "id": "w",
+   "name": {
+    "pt": "Largura",
+    "en": "Width"
+   },
+   "type": "length",
+   "unit": "m",
+   "min": 0.4,
+   "max": 5,
+   "step": 0.05,
+   "default": 2.4,
+   "handle": {
+    "axis": "x",
+    "still": "middle"
+   }
+  },
+  {
+   "id": "d",
+   "name": {
+    "pt": "Profundidade",
+    "en": "Depth"
+   },
+   "type": "length",
+   "unit": "m",
+   "min": 0.22,
+   "max": 0.6,
+   "step": 0.01,
+   "default": 0.4,
+   "handle": {
+    "axis": "z",
+    "still": "middle"
+   }
+  },
+  {
+   "id": "h",
+   "name": {
+    "pt": "Altura",
+    "en": "Height"
+   },
+   "type": "length",
+   "unit": "m",
+   "min": 0.6,
+   "max": 3,
+   "step": 0.05,
+   "default": 2.2,
+   "handle": {
+    "axis": "y",
+    "still": "floor"
+   }
+  },
+  {
+   "id": "bay",
+   "name": {
+    "pt": "Vão entre divisórias",
+    "en": "Bay"
+   },
+   "type": "length",
+   "unit": "m",
+   "min": 0.35,
+   "max": 1.1,
+   "step": 0.01,
+   "default": 0.8
+  },
+  {
+   "id": "gap",
+   "name": {
+    "pt": "Altura do nicho",
+    "en": "Shelf height"
+   },
+   "type": "length",
+   "unit": "m",
+   "min": 0.22,
+   "max": 0.5,
+   "step": 0.01,
+   "default": 0.34
+  },
+  {
+   "id": "full",
+   "name": {
+    "pt": "Livros",
+    "en": "Books"
+   },
+   "type": "ratio",
+   "unit": "ratio",
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "default": 0.8
+  },
+  {
+   "id": "closed",
+   "name": {
+    "pt": "Fundo",
+    "en": "Back panel"
+   },
+   "type": "switch",
+   "default": true
+  },
+  {
+   "id": "wood",
+   "name": {
+    "pt": "Madeira",
+    "en": "Wood"
+   },
+   "type": "material",
+   "default": "oak"
+  }
+ ],
+ "let": [
+  {
+   "id": "t",
+   "is": "0.022"
+  },
+  {
+   "id": "bays",
+   "is": "max(1, round((w - t) / bay))"
+  },
+  {
+   "id": "bw",
+   "is": "(w - t) / bays"
+  },
+  {
+   "id": "rows",
+   "is": "max(1, floor((h - 0.08 - t) / gap))"
+  },
+  {
+   "id": "rh",
+   "is": "(h - 0.08 - t) / rows"
+  },
+  {
+   "id": "per",
+   "is": "min(16, floor(420 / (bays * rows)))"
+  },
+  {
+   "id": "bk",
+   "is": "(bw - t - 0.02) / per"
+  }
+ ],
+ "parts": [
+  {
+   "shape": "box",
+   "size": [
+    "t",
+    "h",
+    "d"
+   ],
+   "at": [
+    "-w / 2 + t / 2 + bw * i",
+    0,
+    0
+   ],
+   "material": "wood",
+   "count": "bays + 1",
+   "round": "0.0015",
+   "levels": [
+    0,
+    2
+   ]
+  },
+  {
+   "shape": "box",
+   "size": [
+    "bw - t",
+    "t",
+    "d - 0.01"
+   ],
+   "at": [
+    "-w / 2 + t / 2 + bw * (i % bays + 0.5)",
+    "0.08 + rh * floor(i / bays)",
+    0.005
+   ],
+   "material": "wood",
+   "count": "bays * (rows + 1)",
+   "levels": [
+    0,
+    1
+   ]
+  },
+  {
+   "shape": "box",
+   "size": [
+    "w - 2 * t",
+    "h - 0.08",
+    0.006
+   ],
+   "at": [
+    0,
+    0.08,
+    "-d / 2 + 0.003"
+   ],
+   "material": "wood",
+   "when": "closed",
+   "levels": [
+    0,
+    2
+   ]
+  },
+  {
+   "shape": "box",
+   "size": [
+    "bk * (0.72 + 0.26 * rand(i))",
+    "min(rh - t - 0.03, 0.19 + 0.09 * rand(i + 5000))",
+    "min(d - 0.06, 0.15 + 0.05 * rand(i + 9000))"
+   ],
+   "at": [
+    "-w / 2 + t + 0.01 + bw * (floor(i / per) % bays) + bk * (i % per + 0.5)",
+    "0.08 + t + rh * floor(i / per / bays)",
+    "d / 2 - 0.13"
+   ],
+   "material": "book",
+   "count": "bays * rows * per",
+   "when": "rand(i + 700) < full",
+   "levels": [
+    0,
+    0
+   ]
+  },
+  {
+   "shape": "box",
+   "size": [
+    "(bw - t) * 0.9 * full",
+    "(rh - t) * 0.72",
+    0.16
+   ],
+   "at": [
+    "-w / 2 + t / 2 + bw * (i % bays + 0.5)",
+    "0.08 + t + rh * floor(i / bays)",
+    "d / 2 - 0.13"
+   ],
+   "material": "book",
+   "count": "full > 0 ? bays * rows : 0",
+   "levels": [
+    1,
+    2
+   ]
+  }
+ ],
+ "today": {
+  "kind": "bookshelf",
+  "set": {
+   "w": 2.4,
+   "d": 0.4,
+   "h": 2.2,
+   "bay": 0.8
+  }
+ }
+}

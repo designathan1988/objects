@@ -1,0 +1,305 @@
+{
+ "id": "casement",
+ "name": {
+  "pt": "Janela de abrir",
+  "en": "Casement window"
+ },
+ "group": "build.windows",
+ "place": "opening",
+ "box": [
+  "w + 0.06",
+  "h + 0.03",
+  "wall + 0.1"
+ ],
+ "cut": {
+  "w": "w",
+  "h": "h"
+ },
+ "params": [
+  {
+   "id": "w",
+   "name": {
+    "pt": "Largura",
+    "en": "Width"
+   },
+   "type": "length",
+   "unit": "m",
+   "min": 0.4,
+   "max": 4,
+   "step": 0.05,
+   "default": 1.4,
+   "handle": {
+    "axis": "x",
+    "still": "middle"
+   }
+  },
+  {
+   "id": "h",
+   "name": {
+    "pt": "Altura",
+    "en": "Height"
+   },
+   "type": "length",
+   "unit": "m",
+   "min": 0.4,
+   "max": 2.6,
+   "step": 0.05,
+   "default": 1.2,
+   "handle": {
+    "axis": "y",
+    "still": "floor"
+   }
+  },
+  {
+   "id": "sill",
+   "name": {
+    "pt": "Peitoril",
+    "en": "Sill height"
+   },
+   "type": "length",
+   "unit": "m",
+   "min": 0,
+   "max": 2,
+   "step": 0.05,
+   "default": 1.0,
+   "handle": {
+    "axis": "y",
+    "still": "floor",
+    "at": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "id": "wall",
+   "name": {
+    "pt": "Espessura da parede",
+    "en": "Wall thickness"
+   },
+   "type": "length",
+   "unit": "m",
+   "min": 0.08,
+   "max": 0.5,
+   "step": 0.01,
+   "default": 0.15
+  },
+  {
+   "id": "frame",
+   "name": {
+    "pt": "Perfil",
+    "en": "Frame"
+   },
+   "type": "length",
+   "unit": "m",
+   "min": 0.035,
+   "max": 0.09,
+   "step": 0.01,
+   "default": 0.055
+  },
+  {
+   "id": "open",
+   "name": {
+    "pt": "Abertura",
+    "en": "Opening"
+   },
+   "type": "ratio",
+   "unit": "ratio",
+   "min": 0,
+   "max": 1,
+   "step": 0.05,
+   "default": 0
+  },
+  {
+   "id": "metal",
+   "name": {
+    "pt": "Caixilho",
+    "en": "Frame material"
+   },
+   "type": "material",
+   "default": "graphite"
+  }
+ ],
+ "let": [
+  {
+   "id": "n_leaf",
+   "is": "clamp(round(w / 0.7), 1, 6)"
+  },
+  {
+   "id": "lw",
+   "is": "(w - 2 * frame) / n_leaf"
+  },
+  {
+   "id": "lh",
+   "is": "h - 2 * frame"
+  },
+  {
+   "id": "s",
+   "is": "frame * 0.8"
+  }
+ ],
+ "parts": [
+  {
+   "shape": "box",
+   "size": [
+    "frame",
+    "h",
+    0.07
+   ],
+   "at": [
+    "(i == 0 ? -1 : 1) * (w - frame) / 2",
+    0.02,
+    0
+   ],
+   "material": "metal",
+   "count": 2,
+   "round": "0.003",
+   "levels": [
+    0,
+    2
+   ]
+  },
+  {
+   "shape": "box",
+   "size": [
+    "w - 2 * frame",
+    "frame",
+    0.07
+   ],
+   "at": [
+    0,
+    "0.02 + i * (h - frame)",
+    0
+   ],
+   "material": "metal",
+   "count": 2,
+   "round": "0.003",
+   "levels": [
+    0,
+    2
+   ]
+  },
+  {
+   "shape": "box",
+   "size": [
+    "s",
+    "lh",
+    0.045
+   ],
+   "at": [
+    "-w / 2 + frame + lw * floor(i / 2) + (i % 2 == 0 ? s / 2 : lw - s / 2)",
+    "0.02 + frame",
+    0.012
+   ],
+   "material": "metal",
+   "count": "n_leaf * 2",
+   "round": "0.002",
+   "levels": [
+    0,
+    1
+   ],
+   "moves": "leaf"
+  },
+  {
+   "shape": "box",
+   "size": [
+    "lw - 2 * s",
+    "s",
+    0.045
+   ],
+   "at": [
+    "-w / 2 + frame + lw * (floor(i / 2) + 0.5)",
+    "0.02 + frame + (i % 2) * (lh - s)",
+    0.012
+   ],
+   "material": "metal",
+   "count": "n_leaf * 2",
+   "round": "0.002",
+   "levels": [
+    0,
+    1
+   ],
+   "moves": "leaf"
+  },
+  {
+   "shape": "box",
+   "size": [
+    "lw - 2 * s",
+    "lh - 2 * s",
+    0.006
+   ],
+   "at": [
+    "-w / 2 + frame + lw * (i + 0.5)",
+    "0.02 + frame + s",
+    0.012
+   ],
+   "material": "glass",
+   "count": "n_leaf",
+   "levels": [
+    0,
+    2
+   ],
+   "moves": "leaf"
+  },
+  {
+   "shape": "box",
+   "size": [
+    0.012,
+    0.12,
+    0.03
+   ],
+   "at": [
+    "-w / 2 + frame + lw * i + (i % 2 == 0 ? lw - s / 2 : s / 2)",
+    "0.02 + h * 0.45",
+    0.045
+   ],
+   "material": "chrome",
+   "count": "n_leaf",
+   "round": "0.004",
+   "levels": [
+    0,
+    0
+   ],
+   "moves": "leaf"
+  },
+  {
+   "shape": "box",
+   "size": [
+    "w + 0.06",
+    0.02,
+    "wall + 0.08"
+   ],
+   "at": [
+    0,
+    0,
+    0.01
+   ],
+   "material": "stone",
+   "round": "0.004",
+   "levels": [
+    0,
+    2
+   ]
+  }
+ ],
+ "moving": [
+  {
+   "id": "leaf",
+   "kind": "hinge",
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "each": "n_leaf",
+   "at": [
+    "-w / 2 + frame + lw * (i % 2 == 0 ? i : i + 1)",
+    0,
+    0.03
+   ],
+   "open": "(i % 2 == 0 ? -1 : 1) * 85",
+   "seconds": 0.8
+  }
+ ]
+}

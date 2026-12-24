@@ -1,0 +1,582 @@
+{
+ "materials": [
+  {
+   "name": "oak",
+   "finish": "wood",
+   "rgb": "#a08058",
+   "maps": null
+  },
+  {
+   "name": "walnut",
+   "finish": "wood",
+   "rgb": "#5a3b27",
+   "maps": null
+  },
+  {
+   "name": "linen",
+   "finish": "plaster",
+   "rgb": "#ddd6c8",
+   "maps": null
+  },
+  {
+   "name": "duvet",
+   "finish": "plaster",
+   "rgb": "#7d93ad",
+   "maps": null
+  },
+  {
+   "name": "fabric",
+   "finish": "plaster",
+   "rgb": "#6f7f8f",
+   "maps": null
+  },
+  {
+   "name": "cushion",
+   "finish": "plaster",
+   "rgb": "#a08c74",
+   "maps": null
+  },
+  {
+   "name": "black",
+   "finish": "none",
+   "rgb": "#1e2125",
+   "maps": null
+  },
+  {
+   "name": "steel",
+   "finish": "metal",
+   "rgb": "#b3b9bd",
+   "maps": null
+  },
+  {
+   "name": "chrome",
+   "finish": "metal",
+   "rgb": "#d9dde0",
+   "maps": null
+  },
+  {
+   "name": "white",
+   "finish": "paint",
+   "rgb": "#dcdbd5",
+   "maps": null
+  },
+  {
+   "name": "ceramic",
+   "finish": "epoxy",
+   "rgb": "#dfe0dc",
+   "maps": null
+  },
+  {
+   "name": "leaf",
+   "finish": "plaster",
+   "rgb": "#4c8a3a",
+   "maps": null
+  },
+  {
+   "name": "leaf_dark",
+   "finish": "plaster",
+   "rgb": "#386d2b",
+   "maps": null
+  },
+  {
+   "name": "pot",
+   "finish": "epoxy",
+   "rgb": "#b4673f",
+   "maps": null
+  },
+  {
+   "name": "red",
+   "finish": "plaster",
+   "rgb": "#a22b2b",
+   "maps": null
+  },
+  {
+   "name": "screen",
+   "finish": "none",
+   "rgb": "#14202b",
+   "maps": null
+  },
+  {
+   "name": "board",
+   "finish": "plaster",
+   "rgb": "#2c4a3a",
+   "maps": null
+  },
+  {
+   "name": "altar",
+   "finish": "stone",
+   "rgb": "#e9e2cf",
+   "maps": null
+  },
+  {
+   "name": "gold",
+   "finish": "metal",
+   "rgb": "#d7b65a",
+   "maps": null
+  },
+  {
+   "name": "shade",
+   "finish": "plaster",
+   "rgb": "#fff0d0",
+   "maps": null
+  },
+  {
+   "name": "bulb",
+   "finish": "plaster",
+   "rgb": "#fffbe8",
+   "maps": null
+  },
+  {
+   "name": "pewter",
+   "finish": "wood",
+   "rgb": "#d8d4cc",
+   "maps": null
+  },
+  {
+   "name": "bar_steel",
+   "finish": "metal",
+   "rgb": "#40444a",
+   "maps": null
+  },
+  {
+   "name": "burner",
+   "finish": "metal",
+   "rgb": "#3b3d40",
+   "maps": null
+  },
+  {
+   "name": "desk_pad",
+   "finish": "none",
+   "rgb": "#3a3d40",
+   "maps": null
+  },
+  {
+   "name": "porcelain",
+   "finish": "epoxy",
+   "rgb": "#d3dadb",
+   "maps": null
+  },
+  {
+   "name": "cabinet",
+   "finish": "wood",
+   "rgb": "#87684a",
+   "maps": null
+  },
+  {
+   "name": "tread",
+   "finish": "wood",
+   "rgb": "#a67650",
+   "maps": null
+  },
+  {
+   "name": "tread_dark",
+   "finish": "wood",
+   "rgb": "#9a6a43",
+   "maps": null
+  },
+  {
+   "name": "well",
+   "finish": "plaster",
+   "rgb": "#2a2622",
+   "maps": null
+  },
+  {
+   "name": "locker",
+   "finish": "paint",
+   "rgb": "#5f7d93",
+   "maps": null
+  },
+  {
+   "name": "console",
+   "finish": "paint",
+   "rgb": "#3a3a46",
+   "maps": null
+  },
+  {
+   "name": "amp",
+   "finish": "plaster",
+   "rgb": "#2a2a2a",
+   "maps": null
+  },
+  {
+   "name": "belt",
+   "finish": "plaster",
+   "rgb": "#2e3136",
+   "maps": null
+  },
+  {
+   "name": "machine",
+   "finish": "paint",
+   "rgb": "#6f8a9a",
+   "maps": null
+  },
+  {
+   "name": "machine_dark",
+   "finish": "paint",
+   "rgb": "#587080",
+   "maps": null
+  },
+  {
+   "name": "atm",
+   "finish": "paint",
+   "rgb": "#2c5a8a",
+   "maps": null
+  },
+  {
+   "name": "rack_post",
+   "finish": "paint",
+   "rgb": "#2f63b0",
+   "maps": null
+  },
+  {
+   "name": "rack_beam",
+   "finish": "paint",
+   "rgb": "#e0782a",
+   "maps": null
+  },
+  {
+   "name": "crate",
+   "finish": "wood",
+   "rgb": "#c8a271",
+   "maps": null
+  },
+  {
+   "name": "pallet",
+   "finish": "wood",
+   "rgb": "#b08a5a",
+   "maps": null
+  },
+  {
+   "name": "pallet_load",
+   "finish": "wood",
+   "rgb": "#c9a777",
+   "maps": null
+  },
+  {
+   "name": "stove_front",
+   "finish": "paint",
+   "rgb": "#c9cbcb",
+   "maps": null
+  },
+  {
+   "name": "fridge_seam",
+   "finish": "none",
+   "rgb": "#2a2c2e",
+   "maps": null
+  },
+  {
+   "name": "counter_top",
+   "finish": "terrazzo",
+   "rgb": "#cfcac0",
+   "maps": null
+  },
+  {
+   "name": "sink_top",
+   "finish": "terrazzo",
+   "rgb": "#bdb8ae",
+   "maps": null
+  },
+  {
+   "name": "floor_wood",
+   "finish": "laminate",
+   "rgb": "#a9805a",
+   "maps": null
+  },
+  {
+   "name": "floor_stone",
+   "finish": "terrazzo",
+   "rgb": "#c2bcb1",
+   "maps": null
+  },
+  {
+   "name": "floor_porcelain",
+   "finish": "porcelain",
+   "rgb": "#c9c3b8",
+   "maps": null
+  },
+  {
+   "name": "floor_concrete",
+   "finish": "concrete",
+   "rgb": "#a8a69f",
+   "maps": null
+  },
+  {
+   "name": "partition",
+   "finish": "emulsion",
+   "rgb": "#d6cfc1",
+   "maps": null
+  },
+  {
+   "name": "inner_wall",
+   "finish": "emulsion",
+   "rgb": "#d9d2c4",
+   "maps": null
+  },
+  {
+   "name": "shaft",
+   "finish": "concrete",
+   "rgb": "#b9b6ae",
+   "maps": null
+  },
+  {
+   "name": "cab",
+   "finish": "paint",
+   "rgb": "#9aa3a8",
+   "maps": null
+  },
+  {
+   "name": "step",
+   "finish": "stone",
+   "rgb": "#c9c2b3",
+   "maps": null
+  },
+  {
+   "name": "book0",
+   "finish": "plaster",
+   "rgb": "#8b2c2c",
+   "maps": null
+  },
+  {
+   "name": "book1",
+   "finish": "plaster",
+   "rgb": "#2c4f8b",
+   "maps": null
+  },
+  {
+   "name": "book2",
+   "finish": "plaster",
+   "rgb": "#2e6b3f",
+   "maps": null
+  },
+  {
+   "name": "book3",
+   "finish": "plaster",
+   "rgb": "#c49a3c",
+   "maps": null
+  },
+  {
+   "name": "book4",
+   "finish": "plaster",
+   "rgb": "#5a3b6b",
+   "maps": null
+  },
+  {
+   "name": "book5",
+   "finish": "plaster",
+   "rgb": "#d8d2c0",
+   "maps": null
+  },
+  {
+   "name": "goods0",
+   "finish": "plaster",
+   "rgb": "#a05b4c",
+   "maps": null
+  },
+  {
+   "name": "goods1",
+   "finish": "plaster",
+   "rgb": "#c99d56",
+   "maps": null
+  },
+  {
+   "name": "goods2",
+   "finish": "plaster",
+   "rgb": "#527184",
+   "maps": null
+  },
+  {
+   "name": "goods3",
+   "finish": "plaster",
+   "rgb": "#798862",
+   "maps": null
+  },
+  {
+   "name": "goods4",
+   "finish": "plaster",
+   "rgb": "#d8d1bf",
+   "maps": null
+  },
+  {
+   "name": "goods5",
+   "finish": "plaster",
+   "rgb": "#815c41",
+   "maps": null
+  },
+  {
+   "name": "beech",
+   "finish": "wood",
+   "rgb": "#cfae84",
+   "maps": null
+  },
+  {
+   "name": "frame",
+   "finish": "metal",
+   "rgb": "#4b5157",
+   "maps": null
+  },
+  {
+   "name": "shell_blue",
+   "finish": "paint",
+   "rgb": "#2d5f9a",
+   "maps": null
+  },
+  {
+   "name": "seat_burgundy",
+   "finish": "plaster",
+   "rgb": "#682337",
+   "maps": null
+  },
+  {
+   "name": "machine_glass",
+   "finish": "glass",
+   "rgb": "#365062",
+   "maps": null
+  },
+  {
+   "name": "case_glass",
+   "finish": "glass",
+   "rgb": "#cfe2e6",
+   "maps": null
+  },
+  {
+   "name": "vinyl",
+   "finish": "plaster",
+   "rgb": "#4f7891",
+   "maps": null
+  },
+  {
+   "name": "laminate",
+   "finish": "paint",
+   "rgb": "#d8d3c8",
+   "maps": null
+  },
+  {
+   "name": "child_yellow",
+   "finish": "paint",
+   "rgb": "#e8b931",
+   "maps": null
+  },
+  {
+   "name": "child_blue",
+   "finish": "paint",
+   "rgb": "#3a78c2",
+   "maps": null
+  },
+  {
+   "name": "floor_bath",
+   "finish": "mosaic",
+   "rgb": "#c3cbcc",
+   "maps": null
+  },
+  {
+   "name": "wall_bath",
+   "finish": "large_tile",
+   "rgb": "#d9dcd8",
+   "maps": null
+  },
+  {
+   "name": "skirting",
+   "finish": "paint",
+   "rgb": "#e2ded4",
+   "maps": null
+  },
+  {
+   "name": "inox",
+   "finish": "paint",
+   "rgb": "#b4b8ba",
+   "maps": null
+  },
+  {
+   "name": "inox_dark",
+   "finish": "paint",
+   "rgb": "#7d8286",
+   "maps": null
+  },
+  {
+   "name": "black_glass",
+   "finish": "glass",
+   "rgb": "#0d1013",
+   "maps": null
+  },
+  {
+   "name": "mirror",
+   "finish": "glass",
+   "rgb": "#c4ccd0",
+   "maps": null
+  },
+  {
+   "name": "throw",
+   "finish": "plaster",
+   "rgb": "#8a4b36",
+   "maps": null
+  },
+  {
+   "name": "sheet",
+   "finish": "plaster",
+   "rgb": "#e2ddd2",
+   "maps": null
+  },
+  {
+   "name": "rug",
+   "finish": "plaster",
+   "rgb": "#b9ab94",
+   "maps": null
+  },
+  {
+   "name": "rug_edge",
+   "finish": "plaster",
+   "rgb": "#7a6a58",
+   "maps": null
+  },
+  {
+   "name": "brass",
+   "finish": "paint",
+   "rgb": "#a68a52",
+   "maps": null
+  },
+  {
+   "name": "shadow_gap",
+   "finish": "none",
+   "rgb": "#17181a",
+   "maps": null
+  },
+  {
+   "name": "book_page",
+   "finish": "plaster",
+   "rgb": "#cfc4aa",
+   "maps": null
+  },
+  {
+   "name": "graphite",
+   "finish": "paint",
+   "rgb": "#3a3d40",
+   "maps": null
+  },
+  {
+   "name": "glass",
+   "finish": "glass",
+   "rgb": "#c9cecd",
+   "maps": null
+  },
+  {
+   "name": "stone",
+   "finish": "stone",
+   "rgb": "#b9b4a8",
+   "maps": null
+  },
+  {
+   "name": "book",
+   "finish": "paint",
+   "rgb": "#7a5a48",
+   "maps": null
+  }
+ ],
+ "licences": [
+  {
+   "what": "example recipes",
+   "source": "the kit",
+   "licence": "CC0-1.0",
+   "holder": "none"
+  }
+ ]
+}

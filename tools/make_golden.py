@@ -1,0 +1,45 @@
+"""Adds to reference/golden.json what the kit's own does not hold: the optional fields, outlines, bent paths and `details`.
+The kit's formulas and builds are never touched. Usage: python tools/make_golden.py"""
+import json, os, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+import recipe as R
+
+near = lambda x: round(x, 9) if isinstance(x, float) else [near(v) for v in x] if isinstance(x, (list, tuple)) else {k: near(v) for k, v in x.items()} if isinstance(x, dict) else x
+num = lambda i, default, low, high: dict(id=i, type="length", min=low, max=high, step=0.01, unit="m", default=default)
+shapes = dict(id="golden_shapes", box=["w", "h", "w"], params=[num("w", 1.2, 0.2, 4), num("h", 0.8, 0.2, 3), dict(id="skin", type="material", default="oak")], parts=[
+    dict(shape="box", size=["w", 0.03, 0.4], at=[0, "h", 0], round=0.004, material="skin", grain="x", hide=["bottom", "back"], faces=dict(top="skin", front="white"), levels=[0, 2]),
+    dict(shape="box", size=[0.03, 0.2, 0.15], bow=0.004, count=5, at=["i * 0.04", 0, 0], material=["red", "blue", "skin"], pick="floor(rand(i) * 3)", hide=["back", "bottom"], levels=[0, 0]),
+    dict(shape="box", size=[0.05, "h", 0.05], taper=0.6, round=0.03, material="skin"),
+    dict(shape="cyl", size=[0.02, "h", 0.03], round=0.002, material="skin", levels=[0, 2]),
+    dict(shape="ball", size=["w * 0.02"], material="skin", levels=[0, 2]),
+    dict(shape="puff", size=["w / 2", 0.16, 0.6], round=0.04, crown=0.02, sag=0.01, seam=0.004, material="skin", levels=[0, 2]),
+    dict(shape="prism", size=[0.05], points=[["-w / 2", 0], ["w / 2", 0, 0.05], ["w / 2", "h", 0, "w * 0.2"], ["-w / 2", "h"]], holes=[[[-0.1, 0.1, 0.02], [0.1, 0.1, 0.02], [0.1, 0.3, 0.02], [-0.1, 0.3, 0.02]]], round=0.003, turn=[0, 30, 10], material="skin", levels=[0, 2]),
+    dict(shape="lathe", points=[[0, 0], [0.2, 0, 0.02], [0.15, "h"], [0, "h"]], material="skin", levels=[0, 2]),
+    dict(shape="lathe", points=[[0.4, 0], [0.45, 0], [0.45, 0.05], [0.4, 0.05]], sweep="90 + w * 10", turn=[90, 0, 0], material="skin", levels=[0, 2]),
+    dict(shape="tube", radius=0.02, bend=0.08, path=[[0, 0, 0], ["w", 0, 0], ["w", "h", 0]], material="skin", levels=[0, 2]),
+    dict(shape="tube", radius=0.015, thick=0.006, section="flat", bend=0.05, path=[[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, 0]], material="skin", levels=[0, 1]),
+    dict(shape="sheet", size=[0.002], points=[[0, 0, 0], [1, 0, 0], [1, 0.2, 1], [0, 0.2, 1]], sag=0.1, thick=0.002, material="skin", levels=[0, 2]),
+    dict(shape="card", size=[0.2, 0.3], picture="leaf", material="skin", levels=[0, 2])])
+shapes["let"] = [dict(id="leaves", **{"is": "ceil(w / 0.7)"})]
+shapes["cut"] = dict(w="w", h="h")
+shapes["clear"] = dict(front="w / 2")
+shapes["moving"] = [dict(id="leaf", kind="hinge", axis=[0, 1, 0], each="leaves", at=["i * w / leaves", 0, 0.03], open="i % 2 == 0 ? -85 : 85", seconds=0.8)]
+shapes["lights"] = [dict(at=[0, "h", 0], lumens=800, kelvin=2700, count=2, when="i == 0 || w > 1")]
+shapes["anchors"] = [dict(id="seat", kind="sit", count="leaves", at=["(i + 0.5) * w / n", 0.4, 0], face="i * 90")]
+shapes["facts"] = [dict(id="leaves", **{"is": "leaves"}, unit="count")]
+
+path = os.path.join(ROOT, "reference", "golden.json")
+gold = json.load(open(path, encoding="utf8"))
+gold = {k: gold[k] for k in ("what", "formulas", "builds")}
+gold["shapes"], gold["details"] = [], []
+for chosen, seed in (({}, 0), ({"w": 3.1, "h": 0.4, "skin": "walnut#804020"}, 42)):
+    parts = R.build(shapes, chosen, seed)
+    gold["shapes"].append(near(dict(recipe=shapes, chosen=chosen, seed=seed, extra={}, parts=parts, bounds=R.bounds(parts), triangles=[[R.triangles(p, l) for l in range(3)] for p in parts])))
+    gold["details"].append(near(dict(recipe=shapes, chosen=chosen, seed=seed, extra={}, details=R.details(shapes, chosen, seed))))
+outlines = [([[-1, 0], [1, 0], [1, 2, 0, 1], [-1, 2]], True), ([[-1, -0.5, 0.5], [1, -0.5, 0.5], [1, 0.5, 0.5], [-1, 0.5, 0.5]], True), ([[0, 0], [0.4, 0, 0.1, -0.05], [0.3, 0.5, 0.2], [0, 0.6]], False), ([[0, 0, 0, -0.1], [1, 0], [1, 1, 9], [0, 1]], True)]
+gold["outlines"] = [near(dict(points=p, level=l, closed=c, flat=R.flat(p, l, c))) for p, c in outlines for l in range(3)]
+gold["paths"] = [near(dict(path=p, bend=b, level=l, bent=R.bent(p, b, l))) for p, b in (([[0, 0, 0], [1, 0, 0], [1, 1, 0], [1, 1, 2]], 0.2), ([[0, 0, 0], [1, 0, 0], [1, 1, 0.5], [0, 1, 0], [0, 0, 0]], 0.7)) for l in (0, 1)]
+json.dump(gold, open(path, "w", encoding="utf8"), ensure_ascii=False, separators=(",", ":"))
+print("golden.json:", {k: len(v) for k, v in gold.items() if isinstance(v, list)})

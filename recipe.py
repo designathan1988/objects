@@ -1,0 +1,435 @@
+"""The reference interpreter of an object's recipe (PROMPT.md, section 5): what the studio (JavaScript), the Godot add-on (GDScript) and
+the game (C++) must all compute, to the last decimal that matters. No library, no eval.
+
+    recipe = json.load(open("objects/interior/bookshelf.json"))
+    parts = build(recipe, {"w": 2.4, "h": 2.0}, seed=7)      # a list of parts with plain numbers, ready to be drawn
+"""
+import math
+import re
+
+SHAPES = {"box": 3, "cyl": 3, "ball": 1, "puff": 3, "prism": 1, "lathe": 0, "tube": 0, "sheet": 1, "card": 2}
+TODAY = ("box", "cyl", "ball", "puff")  # what the game draws already
+TOKEN = re.compile(r"\s*(?:(\d+\.?\d*(?:[eE][-+]?\d+)?|\.\d+)|([A-Za-z_]\w*)|(<=|>=|==|!=|&&|\|\||[-+*/%()<>!?:,]))")
+MOST_COPIES = 512
+
+
+class RecipeError(Exception):
+    pass
+
+
+def hashed(seed, k):
+    """0 <= x < 1, the same in every language: 32-bit whole numbers alone (Math.imul in JavaScript)."""
+    h = (int(seed) * 73856093 ^ int(k) * 19349663) & 0xFFFFFFFF
+    h ^= h >> 16
+    h = h * 0x7FEB352D & 0xFFFFFFFF
+    h ^= h >> 15
+    h = h * 0x846CA68B & 0xFFFFFFFF
+    h ^= h >> 16
+    return h / 4294967296.0
+
+
+def rounded(x):
+    return math.floor(x + 0.5)  # a half goes up, below nought too: never the language's own rounding
+
+
+FUNCTIONS = {
+    "min": min, "max": max, "abs": abs, "floor": math.floor, "ceil": math.ceil, "round": rounded,
+    "clamp": lambda x, a, b: max(a, min(b, x)), "lerp": lambda a, b, t: a + (b - a) * t, "step": lambda edge, x: 1.0 if x >= edge else 0.0,
+    "sqrt": lambda x: math.sqrt(max(x, 0)), "pow": lambda x, y: math.pow(max(x, 0), y),
+    "sin": lambda d: math.sin(math.radians(d)), "cos": lambda d: math.cos(math.radians(d)), "tan": lambda d: math.tan(math.radians(d)),
+    "atan2": lambda y, x: math.degrees(math.atan2(y, x)),
+}
+
+
+def value(text, names, seed=0):
+    """The number a formula says. Numbers pass as they are; comparisons give 1 or 0; angles are degrees; rand(k) is the object's own chance."""
+    if isinstance(text, bool) or not isinstance(text, (int, float, str)):
+        raise RecipeError(f"not a formula: {text!r}")
+    if not isinstance(text, str):
+        return float(text)
+    tokens, at = [], 0
+    while at < len(text.rstrip()):
+        m = TOKEN.match(text, at)
+        if not m:
+            raise RecipeError(f"cannot read {text!r} at {text[at:]!r}")
+        tokens.append(m.group(1) or m.group(2) or m.group(3))
+        at = m.end()
+    tokens.append("")
+    place = [0]
+
+    def peek():
+        return tokens[place[0]]
+
+    def take(wanted=None):
+        t = tokens[place[0]]
+        if wanted is not None and t != wanted:
+            raise RecipeError(f"{text!r}: wanted {wanted!r}, found {t!r}")
+        place[0] += 1
+        return t
+
+    def choice():
+        test = either()
+        if peek() != "?":
+            return test
+        take()
+        yes = choice()
+        take(":")
+        no = choice()
+        return yes if test else no
+
+    def chain(below, signs):
+        def level():
+            left = below()
+            while peek() in signs:
+                sign, right = take(), below()
+                left = signs[sign](left, right)
+            return left
+        return level
+
+    def one():
+        t = take()
+        if t == "-":
+            return -one()
+        if t == "!":
+            return 0.0 if one() else 1.0
+        if t == "(":
+            inside = choice()
+            take(")")
+            return inside
+        if t and (t[0].isdigit() or t[0] == "."):
+            return float(t)
+        if peek() == "(":
+            take()
+            given = [] if peek() == ")" else [choice()]
+            while peek() == ",":
+                take()
+                given.append(choice())
+            take(")")
+            if t == "rand":
+                return hashed(seed, given[0])
+            if t not in FUNCTIONS:
+                raise RecipeError(f"{text!r}: no function {t}")
+            try:
+                return float(FUNCTIONS[t](*given))
+            except TypeError:
+                raise RecipeError(f"{text!r}: {t} takes other values") from None
+        if t == "pi":
+            return math.pi
+        if t not in names:
+            raise RecipeError(f"{text!r}: nothing is called {t!r}")
+        return float(names[t])
+
+    def share(a, b):
+        if b == 0:
+            raise RecipeError(f"{text!r}: divides by nought")
+        return a / b
+
+    truth = lambda f: lambda a, b: 1.0 if f(a, b) else 0.0
+    product = chain(one, {"*": lambda a, b: a * b, "/": share, "%": lambda a, b: a - b * math.floor(share(a, b))})
+    total = chain(product, {"+": lambda a, b: a + b, "-": lambda a, b: a - b})
+    order = chain(total, {"<": truth(lambda a, b: a < b), ">": truth(lambda a, b: a > b), "<=": truth(lambda a, b: a <= b), ">=": truth(lambda a, b: a >= b)})
+    same = chain(order, {"==": truth(lambda a, b: a == b), "!=": truth(lambda a, b: a != b)})
+    both = chain(same, {"&&": truth(lambda a, b: a and b)})
+    either = chain(both, {"||": truth(lambda a, b: a or b)})
+    out = choice()
+    take("")
+    if not math.isfinite(out):
+        raise RecipeError(f"{text!r}: no number")
+    return out
+
+
+def settle(recipe, chosen=None):
+    """Every parameter's value: the chosen one held to its limits and its step, else its own. A choice is its place in the list, a switch
+    0 or 1; a material keeps its name."""
+    chosen, names, materials = chosen or {}, {}, {}
+    for p in recipe["params"]:
+        v = chosen.get(p["id"], p["default"])
+        if p["type"] == "material":
+            materials[p["id"]] = v
+        elif p["type"] == "choice":
+            options = [o["id"] for o in p["options"]]
+            if v not in options:
+                raise RecipeError(f"{p['id']}: no option {v!r}")
+            names[p["id"]] = float(options.index(v))
+        elif p["type"] == "switch":
+            names[p["id"]] = 1.0 if v else 0.0
+        else:
+            low, high, step = (value(p[k], names) for k in ("min", "max", "step"))
+            v = max(low, min(high, float(v)))
+            names[p["id"]] = max(low, min(high, low + rounded((v - low) / step) * step)) if step > 0 else v
+    return names, materials
+
+
+def build(recipe, chosen=None, seed=0, extra=None, which="parts", today=False):
+    """The parts with their numbers. `extra`: what the place gives: `len`, a run's length between two corners, and `turn`, a corner's
+    degrees. `which`: "parts", or a run's "corner" or "end". `today`: as the game draws it now, before it knows the new shapes."""
+    names, materials = settle(recipe, chosen)
+    names.update(extra or {})
+    for l in recipe.get("let", []):
+        names[l["id"]] = value(l["is"], names, seed)
+    out = []
+    for n, p in enumerate(recipe.get(which, [])):
+        if p.get("today") == ("skip" if today else "only"):
+            continue
+        if p["shape"] not in SHAPES:
+            raise RecipeError(f"part {n}: no shape {p['shape']!r}")
+        count = rounded(value(p.get("count", 1), {**names, "i": 0}, seed))
+        if count > MOST_COPIES:
+            raise RecipeError(f"part {n}: {count} copies ({MOST_COPIES} at most)")
+        for i in range(max(count, 0)):
+            here = {**names, "i": float(i), "n": float(count)}
+            f = lambda v: value(v, here, seed)
+            if not f(p.get("when", 1)):
+                continue
+            material = p["material"]
+            if isinstance(material, list):  # one of several, chosen for each copy: books, goods, stones
+                material = material[int(math.floor(f(p.get("pick", "i")))) % len(material)]
+            material = materials.get(material, material)
+            made = dict(part=n, copy=i, shape=p["shape"], size=[f(v) for v in p.get("size", [])], at=[f(v) for v in p.get("at", [0, 0, 0])], turn=[f(v) for v in p.get("turn", [0, 0, 0])], round=f(p.get("round", 0)), material=material, levels=[int(v) for v in p.get("levels", [0, 0])])
+            for k in ("points", "path"):
+                if k in p:
+                    made[k] = [[f(v) for v in point] for point in p[k]]
+            for k in ("radius", "bend", "sag", "thick", "sweep", "taper", "bow", "crown", "seam"):
+                if k in p:
+                    made[k] = f(p[k])
+            for k in ("moves", "today", "picture", "section", "grain", "hide"):
+                if k in p:
+                    made[k] = p[k]
+            if "moves" in p:
+                made["of"] = count  # copy i belongs to the moving thing floor(i * each / of)
+            if "holes" in p:
+                made["holes"] = [[[f(v) for v in point] for point in hole] for hole in p["holes"]]
+            if "faces" in p:
+                made["faces"] = {side: materials.get(m, m) for side, m in p["faces"].items()}
+            out.append(made)
+    return out
+
+
+def named(recipe, chosen=None, seed=0, extra=None):
+    """Every name a formula of the recipe may use, with its number."""
+    names, _ = settle(recipe, chosen)
+    names.update(extra or {})
+    for l in recipe.get("let", []):
+        names[l["id"]] = value(l["is"], names, seed)
+    return names
+
+
+def details(recipe, chosen=None, seed=0, extra=None):
+    """All that is not a part: the box, what moves, lights, points of use, the opening cut, the free space and the facts told to the player.
+    What repeats is written out one by one, so nobody works out `each` or `count` again."""
+    names = named(recipe, chosen, seed, extra)
+    f = lambda v, here=names: value(v, here, seed)
+    many = lambda things, count: [(t, {**names, "i": float(i), "n": float(n)}) for t in things for n in [rounded(f(t.get(count, 1), {**names, "i": 0}))] for i in range(max(n, 0))]
+    row = lambda v, here: [f(x, here) for x in v]
+    out = dict(box=[f(v) for v in recipe["box"]], below=f(recipe.get("below", 0)), clear={k: f(v) for k, v in recipe.get("clear", {}).items()})
+    if "cut" in recipe:
+        out["cut"] = {k: f(v) for k, v in recipe["cut"].items()}
+    out["moving"] = [dict(id=m["id"], index=int(h["i"]), of=int(h["n"]), kind=m["kind"], axis=row(m["axis"], h), at=row(m.get("at", [0, 0, 0]), h), open=f(m["open"], h), seconds=f(m["seconds"], h)) for m, h in many(recipe.get("moving", []), "each") if f(m.get("when", 1), h)]
+    out["lights"] = [dict(at=row(l["at"], h), lumens=f(l["lumens"], h), kelvin=f(l["kelvin"], h), cone=f(l.get("cone", 360), h), turn=row(l.get("turn", [0, 0, 0]), h)) for l, h in many(recipe.get("lights", []), "count") if f(l.get("when", 1), h)]
+    out["anchors"] = [dict(id=a["id"], kind=a["kind"], at=row(a["at"], h), face=f(a.get("face", 0), h)) for a, h in many(recipe.get("anchors", []), "count") if f(a.get("when", 1), h)]
+    out["facts"] = [dict(id=x["id"], value=f(x["is"]), unit=x.get("unit", "")) for x in recipe.get("facts", []) if f(x.get("when", 1))]
+    return out
+
+
+def turned(v, turn):
+    """`v` turned about X, then Y, then Z, in degrees."""
+    x, y, z = v
+    for axis, d in enumerate(turn):
+        c, s = math.cos(math.radians(d)), math.sin(math.radians(d))
+        if axis == 0:
+            y, z = y * c - z * s, y * s + z * c
+        elif axis == 1:
+            x, z = x * c + z * s, -x * s + z * c
+        else:
+            x, y = x * c - y * s, x * s + y * c
+    return x, y, z
+
+
+def sides(r, level=0):
+    """How many flat faces a round of radius `r` is drawn with: its edge strays less than half a millimetre near."""
+    n = max(8, min(48, math.ceil(111 * math.sqrt(max(r, 0)))))
+    return (n, max(6, n >> 1), max(4, n >> 2))[level]
+
+
+def flat(points, level=0, closed=True):
+    """An outline's points [x, y, round, bow] as plain points. `round` eases a corner by an arc of that radius (held to what its two
+    edges have room for); `bow` swells the edge to the next point by that many metres, outwards where the outline runs anticlockwise.
+    A corner beside a bowed edge is never rounded."""
+    p = [tuple(q) + (0.0,) * (4 - len(q)) for q in points]
+    n, out = len(p), []
+    for i, (x, y, r, bow) in enumerate(p):
+        before, after = p[i - 1], p[(i + 1) % n]
+        inside = closed or 0 < i < n - 1
+        placed = False
+        if r > 0 and inside and before[3] == 0 and bow == 0:
+            ax, ay, bx, by = before[0] - x, before[1] - y, after[0] - x, after[1] - y
+            la, lb = math.hypot(ax, ay), math.hypot(bx, by)
+            if la > 1e-9 and lb > 1e-9:
+                ax, ay, bx, by = ax / la, ay / la, bx / lb, by / lb
+                between = math.acos(max(-1.0, min(1.0, ax * bx + ay * by)))
+                if 1e-3 < between < math.pi - 1e-3:
+                    half = math.tan(between / 2)
+                    ra, rb = before[2] if closed or i > 1 else 0.0, after[2] if closed or i < n - 2 else 0.0
+                    reach = min(r / half, la * r / (r + ra), lb * r / (r + rb))
+                    ease, turn = reach * half, math.pi - between
+                    mx, my = ax + bx, ay + by
+                    lm = math.hypot(mx, my)
+                    far = ease / math.sin(between / 2)
+                    cx, cy = x + mx / lm * far, y + my / lm * far
+                    sx, sy = x + ax * reach - cx, y + ay * reach - cy
+                    way = 1.0 if ay * bx - ax * by > 0 else -1.0
+                    steps = max(1, math.ceil(sides(ease, level) * turn / (2 * math.pi) - 1e-9))
+                    for j in range(steps + 1):
+                        c, s = math.cos(turn * j / steps), way * math.sin(turn * j / steps)
+                        out.append((cx + sx * c - sy * s, cy + sx * s + sy * c))
+                    placed = True
+        if not placed:
+            out.append((x, y))
+        if bow != 0 and (closed or i < n - 1):
+            dx, dy = after[0] - x, after[1] - y
+            half = math.hypot(dx, dy) / 2
+            if half > 1e-9:
+                b = abs(bow)
+                way = 1.0 if bow > 0 else -1.0
+                radius, turn = (half * half + b * b) / (2 * b), 4 * math.atan(b / half)
+                nx, ny = way * dy / (2 * half), -way * dx / (2 * half)
+                cx, cy = x + dx / 2 + nx * (b - radius), y + dy / 2 + ny * (b - radius)
+                steps = max(2, math.ceil(sides(radius, level) * turn / (2 * math.pi) - 1e-9))
+                for j in range(1, steps):
+                    c, s = math.cos(turn * j / steps), way * math.sin(turn * j / steps)
+                    out.append((cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c))
+    kept = [q for k, q in enumerate(out) if (k == 0 and not closed) or math.hypot(q[0] - out[k - 1][0], q[1] - out[k - 1][1]) > 1e-7]
+    return kept
+
+
+def area(points):
+    """Twice an outline's area: above nought where it runs anticlockwise."""
+    return sum(points[k - 1][0] * points[k][1] - points[k][0] * points[k - 1][1] for k in range(len(points)))
+
+
+def bent(path, bend, level=0):
+    """A tube's path with its corners bent by the radius `bend`. A path that ends where it begins is a ring."""
+    ring = len(path) > 3 and all(abs(a - b) < 1e-9 for a, b in zip(path[0], path[-1]))
+    p = path[:-1] if ring else path
+    n, out = len(p), []
+    for i, q in enumerate(p):
+        if bend <= 0 or not (ring or 0 < i < n - 1):
+            out.append(tuple(q))
+            continue
+        a, b = [u - v for u, v in zip(p[i - 1], q)], [u - v for u, v in zip(p[(i + 1) % n], q)]
+        la, lb = math.sqrt(sum(v * v for v in a)), math.sqrt(sum(v * v for v in b))
+        between = math.acos(max(-1.0, min(1.0, sum(u * v for u, v in zip(a, b)) / max(la * lb, 1e-12))))
+        if not 1e-2 < between < math.pi - 1e-2:
+            out.append(tuple(q))
+            continue
+        a, b = [v / la for v in a], [v / lb for v in b]
+        half = math.tan(between / 2)
+        reach = min(bend / half, la * (0.5 if ring or i > 1 else 1.0), lb * (0.5 if ring or i < n - 2 else 1.0))
+        turn = math.pi - between
+        steps = max(1, min(8, math.ceil(turn / 0.3))) if level == 0 else 1
+        middle = [u + v for u, v in zip(a, b)]
+        lm = math.sqrt(sum(v * v for v in middle))
+        far = reach * half / math.sin(between / 2)
+        c = [q[k] + middle[k] / lm * far for k in range(3)]
+        s, e = [q[k] + a[k] * reach - c[k] for k in range(3)], [q[k] + b[k] * reach - c[k] for k in range(3)]
+        for j in range(steps + 1):
+            t = turn * j / steps
+            u, v = math.sin(turn - t) / math.sin(turn), math.sin(t) / math.sin(turn)
+            out.append(tuple(c[k] + s[k] * u + e[k] * v for k in range(3)))
+    return out + [out[0]] if ring else out
+
+
+def corners(p):
+    """The points a part reaches, in the object's axes: enough for its box."""
+    s, at, kind = p["size"], p["at"], p["shape"]
+    if kind in ("box", "puff"):
+        middle, local = [at[0], at[1] + s[1] / 2, at[2]], [(x * s[0] / 2, y * s[1] / 2, z * s[2] / 2) for x in (-1, 1) for y in (-1, 1) for z in (-1, 1)]
+    elif kind == "cyl":
+        middle = [at[0], at[1] + s[1] / 2, at[2]]
+        local = [(r * math.cos(a * math.pi / 8), y * s[1] / 2, r * math.sin(a * math.pi / 8)) for r, y in ((s[0], -1), (s[2], 1)) for a in range(16)]
+    elif kind == "ball":
+        return [tuple(at[k] + d * s[0] * (k == axis) for k in range(3)) for axis in range(3) for d in (-1, 1)]
+    elif kind == "prism":  # an outline (x, y) pushed `size[0]` deep, half each way along z
+        if area(p["points"]) < 0:
+            raise RecipeError(f"part {p['part']}: a prism's outline runs anticlockwise")
+        middle, local = at, [(x, y, z * s[0] / 2) for x, y in flat(p["points"]) for z in (-1, 1)]
+    elif kind == "lathe":  # an outline (radius, y) turned about y, `sweep` degrees from +x towards -z (a whole turn unless it says)
+        sweep = p.get("sweep", 360)
+        middle, local = at, [(r * math.cos(math.radians(a * sweep / 16)), y, -r * math.sin(math.radians(a * sweep / 16))) for r, y in flat(p["points"], 0, False) for a in range(17)]
+    elif kind == "tube":  # a round, square or flat bar along a path
+        r = p.get("radius", 0)
+        middle, local = at, [(x + dx * r, y + dy * r, z + dz * r) for x, y, z in p["path"] for dx in (-1, 1) for dy in (-1, 1) for dz in (-1, 1)]
+    elif kind == "sheet":  # four corners, a sag at its middle, a thickness
+        a, b, c, d = p["points"]
+        middle, local = at, [tuple((a[k] * (1 - s) + b[k] * s) * (1 - t) + (d[k] * (1 - s) + c[k] * s) * t - (p.get("sag", 0) * 16 * s * (1 - s) * t * (1 - t) if k == 1 else 0) for k in range(3)) for s in (i / 6 for i in range(7)) for t in (j / 6 for j in range(7))]
+    else:  # card: a leaf's or a cloth's picture, wide and high from its foot
+        middle, local = at, [(x * s[0] / 2, y * s[1], 0) for x in (-1, 1) for y in (0, 1)]
+    return [tuple(m + v for m, v in zip(middle, turned(q, p["turn"]))) for q in local]
+
+
+def bounds(parts):
+    points = [q for p in parts for q in corners(p)]
+    return [min(q[k] for q in points) for k in range(3)], [max(q[k] for q in points) for k in range(3)]
+
+
+def eased(r):
+    """In how many steps a box's rounded edge is drawn."""
+    return 1 if r <= 0.006 else 2 if r <= 0.02 else 3 if r <= 0.045 else 4
+
+
+def triangles(p, level=0):
+    """What a part costs at a level (0 near, 1 medium, 2 far): the count the studio's mesher gives. Only the near one draws eased edges;
+    round parts lose sides."""
+    s, kind, near = p["size"], p["shape"], level == 0
+    hidden = len(p.get("hide", []))
+    if kind == "box":
+        if near and p.get("bow", 0) > 0:  # a front that swells: three faces across it
+            return 20 - sum(4 if h in ("top", "bottom") else 2 for h in p.get("hide", []))
+        e = eased(p["round"]) if near and p["round"] > 0 else 0
+        return 12 + 24 * e + 8 * e * e - 2 * hidden
+    if kind == "cyl":
+        return (8 if near and p["round"] > 0 else 4) * sides(max(s[0], s[2]), level) - 4
+    if kind == "ball":
+        n = (min(16, sides(s[0]) // 2 * 2), 10, 6)[level]
+        return 2 * n * (n // 2 - 1)
+    if kind == "puff":
+        return (336 + (192 if p.get("seam", 0) > 0 else 0), 108, 12)[level]
+    if kind == "prism":
+        holes = p.get("holes", [])
+        n = len(flat(p["points"], level)) + sum(len(flat(h, level)) for h in holes)
+        return 2 * n + 2 * (n - 2 + 2 * len(holes)) + (4 * n if near and p["round"] > 0 else 0)
+    if kind == "lathe":
+        sweep, points = p.get("sweep", 360), flat(p["points"], level, False)
+        around = max(2, math.ceil(sides(max(q[0] for q in points), level) * sweep / 360 - 1e-9))
+        return 2 * (len(points) - 1) * around + (0 if sweep >= 360 else 2 * (len(points) - 2))
+    if kind == "tube":
+        path = bent(p["path"], p.get("bend", 0), level)
+        ring = len(path) > 3 and all(abs(a - b) < 1e-9 for a, b in zip(path[0], path[-1]))
+        n = tube_sides(p, level)
+        return 2 * n * (len(path) - 1) + (0 if ring else 2 * (n - 2))
+    return (192, 16, 2)[level] if kind == "sheet" else 2
+
+
+def tube_sides(p, level=0):
+    if p.get("section", "round") != "round":
+        return 8 if level == 0 else 4
+    n = max(6, min(16, math.ceil(90 * math.sqrt(p.get("radius", 0)))))
+    return (n, max(4, n >> 1), 3)[level]
+
+
+def bake(recipe, palette):
+    """The object as the game's own table holds it today (reference/today_furniture.json models[]): its four shapes alone, plain numbers.
+    recipe["today"] = {"kind": the game's name, "set": parameters, "lift": how high it hangs}"""
+    now = recipe["today"]
+    names, _ = settle(recipe, now.get("set"))
+    lift, rows = value(now.get("lift", 0), names), []
+    for p in build(recipe, now.get("set"), today=True):
+        if p["levels"][0] > 0:
+            continue
+        if p["shape"] not in TODAY or any(abs(t) > 1e-6 for t in p["turn"]):
+            raise RecipeError(f"part {p['part']}: the game of today draws no turned part and no {p['shape']}: mark it \"today\": \"skip\"")
+        s = p["size"] + [0.0] * (3 - len(p["size"]))
+        row = dict(shape=p["shape"], size_x=s[0], size_y=s[1], size_z=s[2], at_x=p["at"][0], at_y=p["at"][1] + lift, at_z=p["at"][2], colour_index=palette.index(p["material"]), copies=1, spin=1, round_radius=p["round"], step_x=0.0, step_y=0.0, step_z=0.0, grow_x=0.0, grow_y=0.0, grow_z=0.0, extra_colours=[], heights=[])
+        rows.append({k: round(v, 5) if isinstance(v, float) else v for k, v in row.items()})
+    main = next((p["default"] for p in recipe["params"] if p["type"] == "material"), palette[0])
+    return dict(kind=now["kind"], finish_colour=main, parts=rows)

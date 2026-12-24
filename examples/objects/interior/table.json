@@ -1,0 +1,281 @@
+{
+ "id": "table",
+ "name": {
+  "pt": "Mesa",
+  "en": "Table"
+ },
+ "group": "interior.dining",
+ "place": "floor",
+ "box": [
+  "w",
+  "h",
+  "d"
+ ],
+ "clear": {
+  "front": 0.6,
+  "back": 0.6
+ },
+ "params": [
+  {
+   "id": "w",
+   "name": {
+    "pt": "Largura",
+    "en": "Width"
+   },
+   "type": "length",
+   "unit": "m",
+   "min": 0.6,
+   "max": 4,
+   "step": 0.05,
+   "default": 1.6,
+   "handle": {
+    "axis": "x",
+    "still": "middle"
+   }
+  },
+  {
+   "id": "d",
+   "name": {
+    "pt": "Profundidade",
+    "en": "Depth"
+   },
+   "type": "length",
+   "unit": "m",
+   "min": 0.5,
+   "max": 1.6,
+   "step": 0.05,
+   "default": 0.9,
+   "handle": {
+    "axis": "z",
+    "still": "middle"
+   }
+  },
+  {
+   "id": "h",
+   "name": {
+    "pt": "Altura",
+    "en": "Height"
+   },
+   "type": "length",
+   "unit": "m",
+   "min": 0.4,
+   "max": 1.1,
+   "step": 0.01,
+   "default": 0.75,
+   "handle": {
+    "axis": "y",
+    "still": "floor"
+   }
+  },
+  {
+   "id": "inset",
+   "name": {
+    "pt": "Recuo dos pés",
+    "en": "Leg inset"
+   },
+   "type": "length",
+   "unit": "m",
+   "min": 0,
+   "max": 0.3,
+   "step": 0.01,
+   "default": 0.06
+  },
+  {
+   "id": "legs",
+   "name": {
+    "pt": "Pés",
+    "en": "Legs"
+   },
+   "type": "choice",
+   "options": [
+    {
+     "id": "square",
+     "name": {
+      "pt": "Quadrados",
+      "en": "Square"
+     }
+    },
+    {
+     "id": "round",
+     "name": {
+      "pt": "Redondos",
+      "en": "Round"
+     }
+    }
+   ],
+   "default": "square"
+  },
+  {
+   "id": "apron",
+   "name": {
+    "pt": "Travessa",
+    "en": "Apron"
+   },
+   "type": "switch",
+   "default": true
+  },
+  {
+   "id": "top",
+   "name": {
+    "pt": "Tampo",
+    "en": "Top"
+   },
+   "type": "material",
+   "default": "oak"
+  },
+  {
+   "id": "frame",
+   "name": {
+    "pt": "Estrutura",
+    "en": "Frame"
+   },
+   "type": "material",
+   "default": "walnut"
+  }
+ ],
+ "let": [
+  {
+   "id": "t",
+   "is": "clamp(0.018 + w * 0.006, 0.022, 0.045)"
+  },
+  {
+   "id": "leg",
+   "is": "clamp(0.04 + w * 0.008, 0.045, 0.075)"
+  },
+  {
+   "id": "spans",
+   "is": "ceil(w / 2.4)"
+  },
+  {
+   "id": "x0",
+   "is": "w / 2 - leg / 2 - min(inset, w / 6)"
+  },
+  {
+   "id": "z0",
+   "is": "d / 2 - leg / 2 - min(inset, d / 6)"
+  }
+ ],
+ "parts": [
+  {
+   "shape": "box",
+   "size": [
+    "w",
+    "t",
+    "d"
+   ],
+   "at": [
+    0,
+    "h - t",
+    0
+   ],
+   "material": "top",
+   "round": "0.004",
+   "levels": [
+    0,
+    2
+   ]
+  },
+  {
+   "shape": "box",
+   "size": [
+    "leg",
+    "h - t",
+    "leg"
+   ],
+   "at": [
+    "-x0 + 2 * x0 * floor(i / 2) / spans",
+    0,
+    "i % 2 == 0 ? z0 : -z0"
+   ],
+   "material": "frame",
+   "count": "(spans + 1) * 2",
+   "when": "legs == 0",
+   "round": "0.003",
+   "levels": [
+    0,
+    1
+   ]
+  },
+  {
+   "shape": "cyl",
+   "size": [
+    "leg * 0.36",
+    "h - t",
+    "leg * 0.5"
+   ],
+   "at": [
+    "-x0 + 2 * x0 * floor(i / 2) / spans",
+    0,
+    "i % 2 == 0 ? z0 : -z0"
+   ],
+   "material": "frame",
+   "count": "(spans + 1) * 2",
+   "when": "legs == 1",
+   "levels": [
+    0,
+    1
+   ]
+  },
+  {
+   "shape": "box",
+   "size": [
+    "2 * x0 - leg",
+    0.08,
+    0.02
+   ],
+   "at": [
+    0,
+    "h - t - 0.08",
+    "i == 0 ? z0 : -z0"
+   ],
+   "material": "frame",
+   "count": 2,
+   "when": "apron",
+   "levels": [
+    0,
+    1
+   ]
+  },
+  {
+   "shape": "box",
+   "size": [
+    0.02,
+    0.08,
+    "2 * z0 - leg"
+   ],
+   "at": [
+    "-x0 + 2 * x0 * i / spans",
+    "h - t - 0.08",
+    0
+   ],
+   "material": "frame",
+   "count": "spans + 1",
+   "when": "apron",
+   "levels": [
+    0,
+    0
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "seat",
+   "kind": "sit_at",
+   "count": "2 * max(1, floor((w - 0.1) / 0.6))",
+   "at": [
+    "(floor(i / 2) + 0.5) * w / (n / 2) - w / 2",
+    0,
+    "i % 2 == 0 ? d / 2 + 0.25 : -d / 2 - 0.25"
+   ],
+   "face": "i % 2 == 0 ? 180 : 0"
+  }
+ ],
+ "today": {
+  "kind": "table",
+  "set": {
+   "w": 1.6,
+   "d": 0.9,
+   "h": 0.75
+  }
+ }
+}

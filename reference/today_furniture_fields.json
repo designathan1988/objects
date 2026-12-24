@@ -1,0 +1,216 @@
+{
+ "what": "Each field of today_furniture.json palette[] and models[].parts[]",
+ "fields": {
+  "FurniturePaletteEntry": [
+   {
+    "name": "name",
+    "type": "string",
+    "doc": "the entry's name (looked up by the drawing)"
+   },
+   {
+    "name": "finish",
+    "type": "enum:Finish",
+    "doc": "the surface finish"
+   },
+   {
+    "name": "rgb",
+    "type": "colour",
+    "doc": "the sRGB colour"
+   }
+  ],
+  "FurniturePart": [
+   {
+    "name": "shape",
+    "type": "enum:FurniturePartShape",
+    "doc": "the shape (box, cylinder, ball)"
+   },
+   {
+    "name": "size_x",
+    "type": "f32",
+    "unit": "m",
+    "range": [
+     -100,
+     100
+    ],
+    "doc": "box: across; cyl: radius; ball: radius"
+   },
+   {
+    "name": "size_y",
+    "type": "f32",
+    "unit": "m",
+    "range": [
+     -100,
+     100
+    ],
+    "doc": "box: up; cyl: height; ball: 0"
+   },
+   {
+    "name": "size_z",
+    "type": "f32",
+    "unit": "m",
+    "range": [
+     -100,
+     100
+    ],
+    "doc": "box: deep; cyl: radius at top; ball: 0"
+   },
+   {
+    "name": "at_x",
+    "type": "f32",
+    "unit": "m",
+    "range": [
+     -100,
+     100
+    ],
+    "doc": "centre x (box and cyl) or centre x (ball)"
+   },
+   {
+    "name": "at_y",
+    "type": "f32",
+    "unit": "m",
+    "range": [
+     -100,
+     100
+    ],
+    "doc": "bottom y (box and cyl) or centre y (ball)"
+   },
+   {
+    "name": "at_z",
+    "type": "f32",
+    "unit": "m",
+    "range": [
+     -100,
+     100
+    ],
+    "doc": "centre z (box and cyl) or centre z (ball)"
+   },
+   {
+    "name": "colour_index",
+    "type": "u32",
+    "unit": "count",
+    "range": [
+     0,
+     1024
+    ],
+    "doc": "the palette index of this part's colour"
+   },
+   {
+    "name": "copies",
+    "type": "u32",
+    "unit": "count",
+    "range": [
+     1,
+     1024
+    ],
+    "doc": "copies in a row"
+   },
+   {
+    "name": "spin",
+    "type": "u32",
+    "unit": "count",
+    "range": [
+     1,
+     1024
+    ],
+    "doc": "turns about the up axis"
+   },
+   {
+    "name": "round_radius",
+    "type": "f32",
+    "unit": "m",
+    "range": [
+     0,
+     10
+    ],
+    "doc": "a box: the radius its edges are eased by"
+   },
+   {
+    "name": "step_x",
+    "type": "f32",
+    "unit": "m",
+    "range": [
+     -100,
+     100
+    ],
+    "doc": "each copy after the first: moved x"
+   },
+   {
+    "name": "step_y",
+    "type": "f32",
+    "unit": "m",
+    "range": [
+     -100,
+     100
+    ],
+    "doc": "moved y"
+   },
+   {
+    "name": "step_z",
+    "type": "f32",
+    "unit": "m",
+    "range": [
+     -100,
+     100
+    ],
+    "doc": "moved z"
+   },
+   {
+    "name": "grow_x",
+    "type": "f32",
+    "unit": "m",
+    "range": [
+     -100,
+     100
+    ],
+    "doc": "each copy: its size grown x"
+   },
+   {
+    "name": "grow_y",
+    "type": "f32",
+    "unit": "m",
+    "range": [
+     -100,
+     100
+    ],
+    "doc": "grown y"
+   },
+   {
+    "name": "grow_z",
+    "type": "f32",
+    "unit": "m",
+    "range": [
+     -100,
+     100
+    ],
+    "doc": "grown z"
+   },
+   {
+    "name": "extra_colours",
+    "type": "list<IndexEntry>",
+    "doc": "palette indices, one per copy (cycled); the first is the part's own"
+   },
+   {
+    "name": "heights",
+    "type": "list<HeightEntry>",
+    "doc": "each copy's height (cycled) in place of size_y"
+   }
+  ],
+  "FurnitureModel": [
+   {
+    "name": "kind",
+    "type": "string",
+    "doc": "the PieceKind name in the data's case"
+   },
+   {
+    "name": "finish_colour",
+    "type": "string",
+    "doc": "palette name for the editable surface, separate from hardware and contents"
+   },
+   {
+    "name": "parts",
+    "type": "list<FurniturePart>",
+    "doc": "the parts that make the model"
+   }
+  ]
+ }
+}

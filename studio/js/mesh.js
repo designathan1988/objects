@@ -1,0 +1,210 @@
+// Turns the plain parts of a recipe (recipe.js `build`) into triangles. No library: the add-on and the game's core carry the same code.
+// Texture coordinates are metres: u runs along the grain. Every count is the one recipe.js `triangles` tells.
+import { flat, bent, ring, eased, sides, tubeSides, latheSides, ballSides, hashed } from '../../recipe.js';
+
+const RAD = Math.PI / 180, SIDE = { left: 0, right: 1, bottom: 2, top: 3, back: 4, front: 5 };
+
+/** Triangles that share one material and move together. */
+export class Bucket {
+  constructor() { this.position = new Float32Array(3 * 512); this.normal = new Float32Array(3 * 512); this.uv = new Float32Array(2 * 512); this.index = new Uint32Array(3 * 1024); this.vertices = 0; this.indices = 0 }
+  clear() { this.vertices = 0; this.indices = 0 }
+  roomFor(v, i) {
+    if ((this.vertices + v) * 3 > this.position.length) { const n = Math.max(this.vertices + v, this.position.length / 3 * 2); for (const [k, w] of [['position', 3], ['normal', 3], ['uv', 2]]) { const a = new Float32Array(n * w); a.set(this[k]); this[k] = a } }
+    if (this.indices + i > this.index.length) { const a = new Uint32Array(Math.max(this.indices + i, this.index.length * 2)); a.set(this.index); this.index = a }
+  }
+}
+
+// The part being drawn: its bucket, its turn, its place and where its texture starts.
+let to = null, m = null, ax = 0, ay = 0, az = 0, ou = 0, ov = 0;
+function vertex(x, y, z, nx, ny, nz, u, v) {
+  const at = to.vertices++, p = at * 3, q = at * 2;
+  if (m) { [x, y, z] = [m[0] * x + m[1] * y + m[2] * z, m[3] * x + m[4] * y + m[5] * z, m[6] * x + m[7] * y + m[8] * z]; [nx, ny, nz] = [m[0] * nx + m[1] * ny + m[2] * nz, m[3] * nx + m[4] * ny + m[5] * nz, m[6] * nx + m[7] * ny + m[8] * nz] }
+  to.position[p] = x + ax; to.position[p + 1] = y + ay; to.position[p + 2] = z + az; to.normal[p] = nx; to.normal[p + 1] = ny; to.normal[p + 2] = nz; to.uv[q] = u + ou; to.uv[q + 1] = v + ov; return at;
+}
+function tri(a, b, c) { to.index[to.indices++] = a; to.index[to.indices++] = b; to.index[to.indices++] = c }
+function quad(a, b, c, d) { tri(a, b, c); tri(a, c, d) }
+function turning(t) { // about x, then y, then z
+  if (!t[0] && !t[1] && !t[2]) return null; const [cx, cy, cz] = t.map(d => Math.cos(d * RAD)), [sx, sy, sz] = t.map(d => Math.sin(d * RAD));
+  return [cz * cy, cz * sy * sx - sz * cx, cz * sy * cx + sz * sx, sz * cy, sz * sy * sx + cz * cx, sz * sy * cx - cz * sx, -sy, cy * sx, cy * cx];
+}
+const longest = s => s[0] >= s[1] && s[0] >= s[2] ? 0 : s[1] >= s[2] ? 1 : 2, grainOf = (p, s) => p.grain ? 'xyz'.indexOf(p.grain) : longest(s);
+
+// ---------------------------------------------------------------- box
+const FACES = [[0, -1, 2, 1], [0, 1, 1, 2], [1, -1, 0, 2], [1, 1, 2, 0], [2, -1, 1, 0], [2, 1, 0, 1]]; // normal axis, way, and the two axes that run anticlockwise seen from outside
+function box(p, near, open) {
+  const s = p.size, h = [s[0] / 2, s[1] / 2, s[2] / 2], grain = grainOf(p, s), hidden = p.hide ?? [];
+  if (near && p.bow > 0) return bowed(p, h, grain, open);
+  const e = near && p.round > 0 ? eased(p.round) : 0, r = e ? Math.min(p.round, Math.min(...h) * 0.98) : 0, taper = p.taper ?? 1;
+  const at = [0, 0, 0], n = [0, 0, 0];
+  const put = (u, v) => { // at, n: from the middle of the box
+    let [x, y, z] = at, [nx, ny, nz] = n;
+    if (taper !== 1) { const k = taper + (1 - taper) * (y / s[1] + 0.5); x *= k; z *= k; ny -= (1 - taper) * (Math.abs(nx) * h[0] + Math.abs(nz) * h[2]) / s[1]; const l = Math.hypot(nx, ny, nz); nx /= l; ny /= l; nz /= l }
+    return vertex(x, y + h[1], z, nx, ny, nz, u, v);
+  };
+  const axes = f => { const [k, , a, b] = FACES[f]; return grain === b ? [b, a] : grain === a ? [a, b] : h[a] >= h[b] ? [a, b] : [b, a] }; // which way u and v run on a face
+  for (let f = 0; f < 6; f++) {
+    const [k, way, a, b] = FACES[f]; let name = null; for (const side in SIDE) if (SIDE[side] === f) name = side; if (hidden.includes(name)) continue;
+    open(p.faces?.[name] ?? p.material); const [gu, gv] = axes(f), c = [];
+    for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { at[k] = way * h[k]; at[a] = i * (h[a] - r); at[b] = j * (h[b] - r); n[0] = n[1] = n[2] = 0; n[k] = way; c.push(put(at[gu], at[gv])) }
+    quad(...c);
+  }
+  if (!e) return; open(p.material);
+  for (let k = 0; k < 3; k++) for (const i of [-1, 1]) for (const j of [-1, 1]) { // the edges that run along k
+    const a = (k + 1) % 3, b = (k + 2) % 3, turn = i * j, f = a * 2 + (i > 0 ? 1 : 0), [gu, gv] = axes(f), row = [];
+    for (let q = 0; q <= e; q++) { const t = q / e * Math.PI / 2, ca = Math.cos(t), cb = Math.sin(t), arc = t * r; for (const w of [-1, 1]) { at[k] = w * (h[k] - r); at[a] = i * (h[a] - r + r * ca); at[b] = j * (h[b] - r + r * cb); n[k] = 0; n[a] = i * ca; n[b] = j * cb; const along = at[k], over = j * (h[b] - r + arc); row.push(put(gu === k ? along : over, gu === k ? over : along)) } }
+    for (let q = 0; q < e; q++) { const o = q * 2; if (turn > 0) quad(row[o], row[o + 2], row[o + 3], row[o + 1]); else quad(row[o], row[o + 1], row[o + 3], row[o + 2]) }
+  }
+  for (const i of [-1, 1]) for (const j of [-1, 1]) for (const l of [-1, 1]) { // the corners
+    const rows = [], [gu, gv] = axes(i > 0 ? 1 : 0), out = i * j * l > 0;
+    for (let q = 0; q <= e; q++) { const row = []; for (let w = 0; w <= q; w++) { const t = q / e * Math.PI / 2, f = q ? w / q * Math.PI / 2 : 0; n[0] = i * Math.cos(t); n[1] = j * Math.sin(t) * Math.cos(f); n[2] = l * Math.sin(t) * Math.sin(f); at[0] = i * (h[0] - r) + r * n[0]; at[1] = j * (h[1] - r) + r * n[1]; at[2] = l * (h[2] - r) + r * n[2]; row.push(put(at[gu], at[gv])) } rows.push(row) }
+    for (let q = 0; q < e; q++) for (let w = 0; w <= q; w++) { const a = rows[q][w], b = rows[q + 1][w], c = rows[q + 1][w + 1]; out ? tri(a, b, c) : tri(a, c, b); if (w < q) { const d = rows[q][w + 1]; out ? tri(a, c, d) : tri(a, d, c) } }
+  }
+}
+function bowed(p, h, grain, open) { // a front that swells by p.bow: spines of books, old screens
+  const b = Math.min(p.bow, h[2]), plan = [[-h[0], h[2] - b], [-h[0] * 0.5, h[2] - b * 0.22], [h[0] * 0.5, h[2] - b * 0.22], [h[0], h[2] - b], [h[0], -h[2]], [-h[0], -h[2]]], hidden = p.hide ?? [], H = h[1] * 2, lean = Math.min(0.9, b / h[0] * 1.4);
+  const is = side => !hidden.includes(side) && (open(p.faces?.[side] ?? p.material), true), wall = (i, j, na, nb) => { const [x0, z0] = plan[i], [x1, z1] = plan[j], l = Math.hypot(x1 - x0, z1 - z0), g = grain === 1; quad(...[[x0, 0, z0, na, 0], [x1, 0, z1, nb, l], [x1, H, z1, nb, l], [x0, H, z0, na, 0]].map(([x, y, z, n, u]) => vertex(x, y, z, n[0], 0, n[1], g ? y : u + x0, g ? u + x0 : y))) }, lay = a => { const l = Math.hypot(a, 1); return [a / l, 1 / l] };
+  if (is('front')) { wall(0, 1, lay(-lean), lay(-lean * 0.4)); wall(1, 2, lay(-lean * 0.4), lay(lean * 0.4)); wall(2, 3, lay(lean * 0.4), lay(lean)) }
+  if (is('right')) wall(3, 4, [1, 0], [1, 0]); if (is('back')) wall(4, 5, [0, -1], [0, -1]); if (is('left')) wall(5, 0, [-1, 0], [-1, 0]);
+  for (const [side, y, way] of [['top', H, 1], ['bottom', 0, -1]]) if (is(side)) { const c = plan.map(([x, z]) => vertex(x, y, z, 0, way, 0, x, z)); for (let k = 1; k < 5; k++) way > 0 ? tri(c[0], c[k], c[k + 1]) : tri(c[0], c[k + 1], c[k]) }
+}
+
+// ---------------------------------------------------------------- cyl, ball
+function cyl(p, level) {
+  const [r0, h, r1] = p.size, n = sides(Math.max(r0, r1), level), e = level === 0 && p.round > 0 ? Math.min(p.round, r0 * 0.9, r1 * 0.9, h * 0.45) : 0, slope = (r0 - r1) / h, l = Math.hypot(1, slope), along = p.grain ? p.grain === 'y' : h >= 2 * Math.max(r0, r1);
+  const rings = e ? [[r0 - e, 0, 0, -1], [r0, e, 1 / l, slope / l], [r1, h - e, 1 / l, slope / l], [r1 - e, h, 0, 1]] : [[r0, 0, 1 / l, slope / l], [r1, h, 1 / l, slope / l]], first = [], wide = 2 * Math.PI * Math.max(r0, r1);
+  for (const [r, y, out, up] of rings) { first.push(to.vertices); for (let k = 0; k <= n; k++) { const a = k / n * 2 * Math.PI, c = Math.cos(a), s = Math.sin(a), round = k / n * wide; vertex(r * c, y, r * s, c * out, up, s * out, along ? y : round, along ? round : y) } }
+  for (let q = 0; q + 1 < rings.length; q++) for (let k = 0; k < n; k++) { const a = first[q] + k, b = first[q + 1] + k; quad(a, b, b + 1, a + 1) }
+  for (const [r, y, way] of [[rings[0][0], 0, -1], [rings[rings.length - 1][0], h, 1]]) { const c = to.vertices; for (let k = 0; k < n; k++) { const a = k / n * 2 * Math.PI; vertex(r * Math.cos(a), y, r * Math.sin(a), 0, way, 0, r * Math.cos(a), r * Math.sin(a)) } for (let k = 1; k + 1 < n; k++) way > 0 ? tri(c, c + k + 1, c + k) : tri(c, c + k, c + k + 1) }
+}
+function ball(p, level) {
+  const r = p.size[0], n = ballSides(r, level), half = n / 2, first = to.vertices;
+  for (let q = 0; q <= half; q++) for (let k = 0; k <= n; k++) { const b = q / half * Math.PI, a = k / n * 2 * Math.PI, x = Math.sin(b) * Math.cos(a), y = -Math.cos(b), z = Math.sin(b) * Math.sin(a); vertex(x * r, y * r, z * r, x, y, z, a * r, b * r) }
+  for (let q = 0; q < half; q++) for (let k = 0; k < n; k++) { const a = first + q * (n + 1) + k, b = a + n + 1; if (q > 0) tri(a, b, a + 1); if (q + 1 < half) tri(a + 1, b, b + 1) }
+}
+
+// ---------------------------------------------------------------- puff: a cushion
+function puff(p, level) {
+  const s = p.size, thin = longest([-s[0], -s[1], -s[2]]), h = s.map(v => v / 2), r = Math.min(p.round > 0 ? p.round : Math.min(...h) * 0.6, Math.min(...h) * 0.98), crown = Math.min(p.crown ?? s[thin] * 0.12, s[thin] * 0.46), sag = Math.min(p.sag ?? 0, s[thin] * 0.4), wideA = (thin + 1) % 3, wideB = (thin + 2) % 3, bulge = crown * 0.5;
+  if (level === 2) return box({ ...p, round: 0 }, false, () => {});
+  const shape = q => { // from the eased box to the swollen cushion
+    const a = q[wideA] / h[wideA], b = q[wideB] / h[wideB], t = q[thin] / h[thin], full = (1 - Math.pow(Math.min(1, Math.abs(a)), 2.4)) * (1 - Math.pow(Math.min(1, Math.abs(b)), 2.4)), o = [0, 0, 0];
+    o[wideA] = q[wideA] * (1 - bulge / h[wideA] * t * t); o[wideB] = q[wideB] * (1 - bulge / h[wideB] * t * t); o[thin] = q[thin] * (1 - crown / h[thin] * (1 - full)); if (t > 0 && sag) o[thin] -= sag * t * Math.exp(-2.6 * (a * a + b * b)); return o;
+  };
+  const near = level === 0, list = k => { const i = h[k] - r; return near ? k === thin ? [[-1, -i], [0, -i], [0, 0], [0, i], [1, i]] : [[-1, -i], [0, -i], [0, -i * 0.55], [0, 0], [0, i * 0.55], [0, i], [1, i]] : [[-1, -i], [0, -i], [0, i], [1, i]] };
+  const seams = [], e = Math.min(...h) * 0.002 + 1e-5, d = [0, 0, 0], q = [0, 0, 0];
+  for (let f = 0; f < 6; f++) {
+    const [k, way, a, b] = FACES[f], la = list(a), lb = list(b), first = to.vertices, rim = k === thin && near && p.seam > 0 ? [] : null;
+    for (let j = 0; j < lb.length; j++) for (let i = 0; i < la.length; i++) {
+      d[k] = way; d[a] = la[i][0]; d[b] = lb[j][0]; const l = Math.hypot(d[0], d[1], d[2]), n = d.map(v => v / l); q[k] = way * (h[k] - r) + r * n[k]; q[a] = la[i][1] + r * n[a]; q[b] = lb[j][1] + r * n[b];
+      const o = shape(q), t1 = [0, 0, 0], u1 = [0, 0, 0], big = Math.abs(n[0]) > 0.7 ? 1 : 0; t1[big] = 1; let dot = t1[0] * n[0] + t1[1] * n[1] + t1[2] * n[2]; for (let w = 0; w < 3; w++) t1[w] -= dot * n[w]; // two ways along the surface, moved as the cushion swells
+      u1[0] = n[1] * t1[2] - n[2] * t1[1]; u1[1] = n[2] * t1[0] - n[0] * t1[2]; u1[2] = n[0] * t1[1] - n[1] * t1[0];
+      const A = shape(q.map((v, w) => v + t1[w] * e)).map((v, w) => v - o[w]), B = shape(q.map((v, w) => v + u1[w] * e)).map((v, w) => v - o[w]), nx = A[1] * B[2] - A[2] * B[1], ny = A[2] * B[0] - A[0] * B[2], nz = A[0] * B[1] - A[1] * B[0], ln = Math.hypot(nx, ny, nz) || 1;
+      vertex(o[0], o[1] + h[1], o[2], nx / ln, ny / ln, nz / ln, q[a], q[b]); if (rim) rim[j * la.length + i] = [o, [nx / ln, ny / ln, nz / ln]];
+    }
+    const w = la.length; for (let j = 0; j + 1 < lb.length; j++) for (let i = 0; i + 1 < w; i++) { const c = first + j * w + i; quad(c, c + 1, c + w + 1, c + w) }
+    if (rim) { const loop = [], v = lb.length; for (let i = 0; i < w - 1; i++) loop.push(rim[i]); for (let j = 0; j < v - 1; j++) loop.push(rim[j * w + w - 1]); for (let i = w - 1; i > 0; i--) loop.push(rim[(v - 1) * w + i]); for (let j = v - 1; j > 0; j--) loop.push(rim[j * w]); seams.push(loop) }
+  }
+  for (const loop of seams) { // the cord sewn round the edge
+    const n = loop.length, c = p.seam, first = to.vertices; let run = 0;
+    for (let k = 0; k <= n; k++) {
+      const [o, up] = loop[k % n], back = loop[(k + n - 1) % n][0], ahead = loop[(k + 1) % n][0], t = ahead.map((v, w) => v - back[w]), l = Math.hypot(...t) || 1, side = [(up[1] * t[2] - up[2] * t[1]) / l, (up[2] * t[0] - up[0] * t[2]) / l, (up[0] * t[1] - up[1] * t[0]) / l]; run += Math.hypot(...o.map((v, w) => v - back[w]));
+      for (const [i, w] of [[-1, 0], [0, 1], [1, 2]]) { const x = up.map((v, z) => v * (i ? 0.35 : 1) + side[z] * i * 0.94), ln = Math.hypot(...x), b = o.map((v, z) => v + side[z] * i * c + up[z] * (i ? -c * 0.25 : c)); vertex(b[0], b[1] + h[1], b[2], x[0] / ln, x[1] / ln, x[2] / ln, run, w * c) }
+    }
+    for (let k = 0; k < n; k++) for (const w of [0, 1]) { const a = first + k * 3 + w; quad(a, a + 3, a + 4, a + 1) }
+  }
+}
+
+// ---------------------------------------------------------------- prism
+const cross = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+/** Cuts an outline (anticlockwise, holes clockwise) into triangles; gives places in the list of all points, outline first. */
+export function cut(outline, holes = []) {
+  const all = [...outline, ...holes.flat()]; let loop = outline.map((_, k) => k), start = outline.length;
+  const parts = holes.map(h => { const ids = h.map((_, k) => start + k); start += h.length; return ids }).sort((a, b) => Math.max(...b.map(k => all[k][0])) - Math.max(...a.map(k => all[k][0])));
+  for (const ids of parts) { // a bridge from the hole's rightmost point to a point that sees it
+    let far = 0; ids.forEach((id, k) => { if (all[id][0] > all[ids[far]][0]) far = k }); const a = all[ids[far]]; let best = -1, least = Infinity;
+    loop.forEach((id, k) => { const b = all[id], d = Math.hypot(b[0] - a[0], b[1] - a[1]); if (d >= least) return; const i = all[loop[(k + loop.length - 1) % loop.length]], j = all[loop[(k + 1) % loop.length]]; const inside = cross(i, b, j) >= 0 ? cross(i, b, a) >= 0 && cross(b, j, a) >= 0 : cross(i, b, a) >= 0 || cross(b, j, a) >= 0; if (!inside) return; for (const ring of [loop, ids]) for (let q = 0; q < ring.length; q++) { const c = ring[q], e = ring[(q + 1) % ring.length]; if (c === id || e === id || c === ids[far] || e === ids[far]) continue; if (cross(a, b, all[c]) * cross(a, b, all[e]) < 0 && cross(all[c], all[e], a) * cross(all[c], all[e], b) < 0) return } best = k; least = d });
+    if (best < 0) best = 0; loop = [...loop.slice(0, best + 1), ...ids.slice(far), ...ids.slice(0, far + 1), ...loop.slice(best)];
+  }
+  const out = []; let guard = loop.length * loop.length + 8, k = 0;
+  while (loop.length > 3 && guard-- > 0) {
+    const n = loop.length, i = loop[(k + n - 1) % n], j = loop[k % n], l = loop[(k + 1) % n], a = all[i], b = all[j], c = all[l]; let ear = cross(a, b, c) > 1e-14;
+    if (ear) for (const o of loop) { if (o === i || o === j || o === l) continue; const q = all[o]; if ((q[0] === a[0] && q[1] === a[1]) || (q[0] === b[0] && q[1] === b[1]) || (q[0] === c[0] && q[1] === c[1])) continue; if (cross(a, b, q) >= -1e-12 && cross(b, c, q) >= -1e-12 && cross(c, a, q) >= -1e-12) { ear = false; break } }
+    if (ear) { out.push([i, j, l]); loop.splice(k % n, 1); k = Math.max(0, k % n - 1) } else k = (k + 1) % n;
+  }
+  while (loop.length > 3) { out.push([loop[0], loop[1], loop[2]]); loop.splice(1, 1) } // what is left is flat
+  out.push([loop[0], loop[1], loop[2]]); return out;
+}
+let lastOutline = null, lastCut = null; // copies of one part share their outline
+function prism(p, level) {
+  const deep = p.size[0], z = deep / 2, near = level === 0, rings = [flat(p.points, level), ...(p.holes ?? []).map(h => flat([...h].reverse().map((q, k, all) => [q[0], q[1], q[2] ?? 0, -(all[(k + 1) % all.length][3] ?? 0)]), level))];
+  let lx = Infinity, hx = -Infinity, ly = Infinity, hy = -Infinity; for (const q of rings[0]) { lx = Math.min(lx, q[0]); hx = Math.max(hx, q[0]); ly = Math.min(ly, q[1]); hy = Math.max(hy, q[1]) }
+  const grain = grainOf(p, [hx - lx, hy - ly, deep]), e = near && p.round > 0 ? Math.min(p.round, z * 0.9, (hx - lx) * 0.4, (hy - ly) * 0.4) : 0;
+  const inset = rings.map(r => e ? r.map(q => { const d = Math.max(0.3, 1 + q[2] * q[4] + q[3] * q[5]); return [q[0] - e * (q[2] + q[4]) / d, q[1] - e * (q[3] + q[5]) / d] }) : r), key = JSON.stringify(inset); if (key !== lastOutline) { lastOutline = key; lastCut = cut(inset[0], inset.slice(1)) }
+  for (const way of [1, -1]) { const first = to.vertices; for (const r of inset) for (const q of r) vertex(q[0], q[1], way * z, 0, 0, way, grain === 1 ? q[1] : q[0], grain === 1 ? q[0] : q[1]); for (const [a, b, c] of lastCut) way > 0 ? tri(first + a, first + b, first + c) : tri(first + a, first + c, first + b) }
+  rings.forEach((r, w) => { let run = 0; const n = r.length;
+    for (let k = 0; k < n; k++) {
+      const a = r[k], b = r[(k + 1) % n], l = Math.hypot(b[0] - a[0], b[1] - a[1]), put = (q, nx, ny, nz, zz, s) => vertex(q[0], q[1], zz, nx, ny, nz, grain === 2 ? zz : s, grain === 2 ? s : zz), o = z - e;
+      quad(put(a, a[4], a[5], 0, -o, run), put(b, b[2], b[3], 0, -o, run + l), put(b, b[2], b[3], 0, o, run + l), put(a, a[4], a[5], 0, o, run));
+      if (e) { const ia = inset[w][k], ib = inset[w][(k + 1) % n]; quad(put(a, a[4], a[5], 0, o, run), put(b, b[2], b[3], 0, o, run + l), put(ib, 0, 0, 1, z, run + l), put(ia, 0, 0, 1, z, run)); quad(put(ia, 0, 0, -1, -z, run), put(ib, 0, 0, -1, -z, run + l), put(b, b[2], b[3], 0, -o, run + l), put(a, a[4], a[5], 0, -o, run)) }
+      run += l;
+    } });
+}
+
+// ---------------------------------------------------------------- lathe
+function lathe(p, level) {
+  const points = flat(p.points, level, false), sweep = p.sweep ?? 360, n = latheSides(p, points, level), wide = Math.max(...points.map(q => q[0])), tall = Math.max(...points.map(q => q[1])) - Math.min(...points.map(q => q[1])), along = p.grain ? p.grain === 'y' : sweep >= 360 && tall > 2 * wide; let run = 0;
+  for (let q = 0; q + 1 < points.length; q++) {
+    const a = points[q], b = points[q + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), first = to.vertices;
+    for (let k = 0; k <= n; k++) { const t = k / n * sweep * RAD, c = Math.cos(t), s = -Math.sin(t), round = k / n * sweep * RAD * wide; vertex(a[0] * c, a[1], a[0] * s, a[4] * c, a[5], a[4] * s, along ? run : round, along ? round : run); vertex(b[0] * c, b[1], b[0] * s, b[2] * c, b[3], b[2] * s, along ? run + l : round, along ? round : run + l) }
+    for (let k = 0; k < n; k++) { const i = first + k * 2; if (a[0] > 1e-7) tri(i, i + 2, i + 1); if (b[0] > 1e-7) tri(i + 1, i + 2, i + 3) } run += l;
+  }
+  if (sweep < 360) { const same = Math.hypot(points[0][0] - points[points.length - 1][0], points[0][1] - points[points.length - 1][1]) < 1e-7, outline = same ? points.slice(0, -1) : points, faces = cut(outline); for (const [t, way] of [[0, 1], [sweep * RAD, -1]]) { const c = Math.cos(t), s = -Math.sin(t), first = to.vertices, N = [-s * way, 0, c * way]; for (const q of outline) vertex(q[0] * c, q[1], q[0] * s, N[0], 0, N[2], q[0], q[1]); for (const [i, j, k] of faces) way > 0 ? tri(first + i, first + j, first + k) : tri(first + i, first + k, first + j) } }
+}
+
+// ---------------------------------------------------------------- tube
+function tube(p, level) {
+  const path = bent(p.path, p.bend ?? 0, level), closed = ring(path), n = tubeSides(p, level), r = p.radius ?? 0.01, kind = p.section ?? 'round', segs = path.length - 1, dir = [];
+  for (let k = 0; k < segs; k++) { const d = path[k + 1].map((v, w) => v - path[k][w]), l = Math.hypot(...d) || 1; dir.push([d[0] / l, d[1] / l, d[2] / l, l]) }
+  const section = []; // across (side, up) with normals
+  if (kind === 'round') for (let k = 0; k < n; k++) { const a = k / n * 2 * Math.PI; section.push([Math.cos(a) * r, Math.sin(a) * r, Math.cos(a), Math.sin(a)]) }
+  else { const w = r, t = kind === 'flat' ? (p.thick ?? r) / 2 : r; if (n === 4) for (const [i, j] of [[1, -1], [1, 1], [-1, 1], [-1, -1]]) section.push([i * w, j * t, i * 0.707, j * 0.707]); else { const e = Math.min(w, t) * 0.25; for (const [x, y, nx, ny] of [[w, -t + e, 1, 0], [w, t - e, 1, 0], [w - e, t, 0, 1], [-w + e, t, 0, 1], [-w, t - e, -1, 0], [-w, -t + e, -1, 0], [-w + e, -t, 0, -1], [w - e, -t, 0, -1]]) section.push([x, y, nx, ny]) } }
+  const X = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l) }, dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  let side = unit(X(dir[0], Math.abs(dir[0][1]) > 0.95 ? [0, 0, 1] : [0, 1, 0])), run = 0, ends = [];
+  const joint = k => { const a = dir[(k + segs - 1) % segs], b = dir[k % segs]; if (!closed && (k === 0 || k === segs)) return null; return { plane: unit([a[0] + b[0], a[1] + b[1], a[2] + b[2]]), smooth: dot(a, b) > 0.8 } }, around = section.reduce((s, q, k) => s + Math.hypot(q[0] - section[(k + 1) % n][0], q[1] - section[(k + 1) % n][1]), 0);
+  for (let k = 0; k < segs; k++) {
+    const d = dir[k]; if (k > 0) { const b = dir[k - 1], axis = X(b, d), s = Math.hypot(...axis), c = dot(b, d); if (s > 1e-6) { const u = axis.map(v => v / s), w = X(u, side), g = dot(u, side) * (1 - c); side = unit(side.map((v, z) => v * c + w[z] * s + u[z] * g)) } } const up = X(side, d), first = to.vertices;
+    for (const end of [0, 1]) { const q = path[k + end], j = joint(k + end), t = d;
+      for (let w = 0; w <= n; w++) { const c = section[w % n]; let o = side.map((v, z) => v * c[0] + up[z] * c[1]), N = side.map((v, z) => v * c[2] + up[z] * c[3]); if (j) { const f = dot(o, j.plane) / dot(t, j.plane); o = o.map((v, z) => v - t[z] * f); if (j.smooth) { const g = dot(N, j.plane); N = unit(N.map((v, z) => v - j.plane[z] * g)) } } vertex(q[0] + o[0], q[1] + o[1], q[2] + o[2], N[0], N[1], N[2], run + end * d[3], w / n * around); if (w < n && !closed && ((k === 0 && !end) || (k === segs - 1 && end))) (ends[end] ??= { at: q, d, list: [] }).list.push(o) } }
+    for (let w = 0; w < n; w++) { const a = first + w, b = first + n + 1 + w; quad(a, b, b + 1, a + 1) } run += d[3];
+  }
+  ends.forEach((c, end) => { const way = end ? 1 : -1, first = to.vertices; for (const o of c.list) vertex(c.at[0] + o[0], c.at[1] + o[1], c.at[2] + o[2], c.d[0] * way, c.d[1] * way, c.d[2] * way, o[0], o[1] + o[2]); for (let w = 1; w + 1 < n; w++) end ? tri(first, first + w + 1, first + w) : tri(first, first + w, first + w + 1) });
+}
+
+// ---------------------------------------------------------------- sheet, card
+function sheet(p, level) {
+  const [a, b, c, d] = p.points, n = [6, 2, 1][level], sag = level < 2 ? p.sag ?? 0 : 0, thick = p.thick ?? p.size[0], grid = [], lu = Math.hypot(...b.map((v, k) => v - a[k])), lv = Math.hypot(...d.map((v, k) => v - a[k]));
+  const at = (s, t) => { const q = [0, 1, 2].map(k => (a[k] * (1 - s) + b[k] * s) * (1 - t) + (d[k] * (1 - s) + c[k] * s) * t); q[1] -= sag * 16 * s * (1 - s) * t * (1 - t); return q };
+  for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const s = i / n, t = j / n, e = 1e-3, q = at(s, t), u = at(s + e, t).map((v, k) => v - q[k]), w = at(s, t + e).map((v, k) => v - q[k]), N = [w[1] * u[2] - w[2] * u[1], w[2] * u[0] - w[0] * u[2], w[0] * u[1] - w[1] * u[0]], l = Math.hypot(...N) || 1; grid.push([q, N.map(v => v / l), s * lu, t * lv]) }
+  for (const way of level === 2 ? [1] : [1, -1]) { const first = to.vertices; for (const [q, N, u, v] of grid) vertex(...q.map((x, k) => x + N[k] * way * thick / 2), N[0] * way, N[1] * way, N[2] * way, u, v); for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const k = first + j * (n + 1) + i; way > 0 ? quad(k, k + n + 1, k + n + 2, k + 1) : quad(k, k + 1, k + n + 2, k + n + 1) } }
+  if (level === 0) for (const [from, step, count] of [[0, 1, n], [n, n + 1, n], [(n + 1) * (n + 1) - 1, -1, n], [n * (n + 1), -(n + 1), n]]) for (let k = 0; k < count; k++) { const g = grid[from + step * k], h = grid[from + step * (k + 1)], t = h[0].map((v, w) => v - g[0][w]), N = g[1], o = [t[1] * N[2] - t[2] * N[1], t[2] * N[0] - t[0] * N[2], t[0] * N[1] - t[1] * N[0]], l = Math.hypot(...o) || 1, c = [[g, 1], [g, -1], [h, -1], [h, 1]].map(([q, w]) => vertex(...q[0].map((x, z) => x + q[1][z] * w * thick / 2), -o[0] / l, -o[1] / l, -o[2] / l, q[2], q[3] + w * thick / 2)); quad(c[0], c[3], c[2], c[1]) }
+}
+function card(p) { const [w, h] = p.size, c = [[-1, 0], [1, 0], [1, 1], [-1, 1]].map(([x, y]) => vertex(x * w / 2, y * h, 0, 0, 0, 1, (x + 1) / 2 - ou, y - ov)); quad(...c) }
+
+/**
+ * Every triangle of `parts` at `level`, by material and by what moves together.
+ * `each`: how many of each moving thing there are. `kept`: buckets of the last call, used again so that dragging makes no rubbish.
+ * Gives Map "material|picture|both sides|moving|which" -> Bucket.
+ */
+export function mesh(parts, level = 0, each = {}, kept = new Map()) {
+  for (const b of kept.values()) b.clear(); const near = level === 0;
+  for (const p of parts) {
+    if (level < p.levels[0] || level > p.levels[1]) continue;
+    const which = p.moves ? Math.floor(p.copy * (each[p.moves] ?? 1) / p.of) : 0, tail = `|${p.picture ?? ''}|${p.shape === 'card' || (p.shape === 'sheet' && level === 2) ? 1 : 0}|${p.moves ?? ''}|${which}`;
+    const open = material => { const key = material + tail; to = kept.get(key); if (!to) kept.set(key, to = new Bucket()); to.roomFor(2600, 9000) };
+    open(p.material); const lift = p.shape === 'box' || p.shape === 'puff' ? p.size[1] / 2 : p.shape === 'cyl' ? p.size[1] / 2 : 0; m = turning(p.turn);
+    [ax, ay, az] = p.at; if (m && lift) { ax -= m[1] * lift; ay += lift - m[4] * lift; az -= m[7] * lift } // boxes and rounds turn about their middle
+    ou = hashed(p.part * 131 + p.copy, 1) * 3; ov = hashed(p.part * 131 + p.copy, 2) * 3;
+    if (p.shape === 'box') box(p, near, open); else if (p.shape === 'cyl') cyl(p, level); else if (p.shape === 'ball') ball(p, level); else if (p.shape === 'puff') puff(p, level); else if (p.shape === 'prism') prism(p, level); else if (p.shape === 'lathe') lathe(p, level); else if (p.shape === 'tube') tube(p, level); else if (p.shape === 'sheet') sheet(p, level); else card(p);
+  }
+  for (const [key, b] of kept) if (!b.indices) kept.delete(key); return kept;
+}

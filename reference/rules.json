@@ -1,0 +1,125 @@
+{
+ "places": {
+  "run": "segue um tra\u00e7ado",
+  "opening": "abre um v\u00e3o na parede",
+  "facade": "na fachada",
+  "structure": "ponto, v\u00e3o ou laje",
+  "flight": "entre dois n\u00edveis",
+  "roof": "no telhado",
+  "area": "cobre uma \u00e1rea",
+  "wall": "na parede",
+  "ground": "no ch\u00e3o do lote ou da rua",
+  "floor": "no piso do c\u00f4modo",
+  "ceiling": "no teto",
+  "surface": "sobre m\u00f3vel, piso ou parede"
+ },
+ "finishes": [
+  "plaster",
+  "stucco",
+  "ceramic",
+  "brick",
+  "stone",
+  "concrete",
+  "wood",
+  "metal",
+  "glass",
+  "tile",
+  "slate",
+  "panel",
+  "roofing",
+  "paint",
+  "foil",
+  "fibre",
+  "terrazzo",
+  "porcelain",
+  "wall_tile",
+  "laminate",
+  "emulsion",
+  "vinyl_tile",
+  "quarry_tile",
+  "mosaic",
+  "large_tile",
+  "vinyl_sheet",
+  "epoxy",
+  "none"
+ ],
+ "over_m": 0.02,
+ "least_m": 0.0005,
+ "parts_most": 600,
+ "grown": 4,
+ "level_m": {
+  "near": 12,
+  "medium": 40,
+  "far": "beyond"
+ },
+ "triangles_most": {
+  "interior.kitchen": [
+   12000,
+   3500,
+   600
+  ],
+  "interior": [
+   6000,
+   1800,
+   350
+  ],
+  "build.doors": [
+   4000,
+   1000,
+   200
+  ],
+  "build.windows": [
+   4000,
+   1000,
+   200
+  ],
+  "build.structure": [
+   4000,
+   1200,
+   300
+  ],
+  "build": [
+   8000,
+   2400,
+   500
+  ],
+  "city.bridges": [
+   30000,
+   8000,
+   1500
+  ],
+  "city": [
+   12000,
+   3500,
+   700
+  ],
+  "nature.trees": [
+   25000,
+   7000,
+   900
+  ],
+  "nature": [
+   8000,
+   2000,
+   300
+  ]
+ },
+ "swatches": [
+  "#F7F9EF",
+  "#EFEBDC",
+  "#E6D2B5",
+  "#E3D9C6",
+  "#D0B084",
+  "#DDC49A",
+  "#CB8D73",
+  "#703731",
+  "#8F4E35",
+  "#673831",
+  "#86A47C",
+  "#6A93B0",
+  "#6C7C98",
+  "#CBD0CC",
+  "#7C7F7E",
+  "#373F43"
+ ]
+}
