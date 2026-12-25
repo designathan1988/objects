@@ -16,10 +16,11 @@ const canvas = $('view'), stage = new Stage(canvas); let library, world, control
 
 // ---------------------------------------------------------------- memory
 const snapshot = () => JSON.stringify({ place: app.place, object: app.object, items: world.save(), chosen: app.chosen ? world.items.indexOf(app.chosen) : -1 });
-let last = null;
+let last = null, came = null; // the scene at the last step, and as it was made
 /** After a change is finished: remembers how things were before it. */
 function commit() { const now = snapshot(); if (now === last) return; app.past.push(last); if (app.past.length > 200) app.past.shift(); app.future = []; last = now; keep(); history() }
-function keep() { app.saved[app.place === 'object' ? `object:${app.object}` : app.place] = world.save(); try { localStorage.setItem(KEEP, JSON.stringify({ place: app.place, object: app.object, saved: app.saved, snap: app.snap })) } catch { /* a full or closed store only loses the memory of this visit */ } }
+/** Remembers a scene only where it was changed, so that one nobody touched is always shown as it is made today. */
+function keep() { const key = app.place === 'object' ? `object:${app.object}` : app.place, items = world.save(); if (JSON.stringify(items) === came) delete app.saved[key]; else app.saved[key] = items; try { localStorage.setItem(KEEP, JSON.stringify({ place: app.place, object: app.object, saved: app.saved, snap: app.snap })) } catch { /* a full or closed store only loses the memory of this visit */ } }
 async function travel(from, to) { if (!from.length) return; to.push(last); last = from.pop(); const s = JSON.parse(last); if (s.place !== app.place || (s.place === 'object' && s.object !== app.object)) await go(s.place, s.object, s.items, false); else await restore(s.items); choose(world.items[s.chosen] ?? (app.place === 'object' ? world.items[0] : null)); keep(); history() }
 async function restore(items) { for (const i of items) await library.recipe(i.id); app.chosen = null; app.moving.clear(); for (const i of [...world.items]) world.remove(i); for (const p of items) world.put(p, true); for (const w of world.walls) world.cut(w); world.deck(); world.setLevel(app.level); after() }
 function history() { $('undo').disabled = !app.past.length; $('redo').disabled = !app.future.length }
@@ -27,7 +28,7 @@ function history() { $('undo').disabled = !app.past.length; $('redo').disabled =
 // ---------------------------------------------------------------- places
 async function go(place, object = app.object, items = null, fresh = true) {
   app.place = place; app.object = object; app.chosen = null; app.drawing = null; app.moving.clear(); const m = app.mood[place], own = items ?? app.saved[place === 'object' ? `object:${object}` : place] ?? null; world.night = m === 'night'; world.level = app.level;
-  await world.open(place === 'object' ? await library.recipe(object) : place, own?.length ? own : null); stage.mood(m); world.setNight(m === 'night'); view('far'); if (place === 'object') choose(world.items[0]); else choose(null); if (fresh) { last = snapshot(); app.past = []; app.future = []; history() } places(); shelf(); bar(); after();
+  await world.open(place === 'object' ? await library.recipe(object) : place, own?.length ? own : null); stage.mood(m); world.setNight(m === 'night'); view('far'); if (place === 'object') choose(world.items[0]); else choose(null); if (fresh) { last = snapshot(); app.past = []; app.future = []; history() } places(); shelf(); bar(); after(); came = own?.length ? null : JSON.stringify(world.save());
 }
 /** The camera's two standing places in a scene; for one object, just far enough to see it whole. */
 function view(which) {

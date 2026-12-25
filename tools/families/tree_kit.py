@@ -76,6 +76,7 @@ def spreading(leaf, *, thick=0.012, flare=1.4, belly=0, roots=4, sprawl=1, wande
     if more:
         parts += more(SimpleNamespace(tx=tx, tz=tz, tr=tr, limb=limb, on=on))
     if bare == "1":
+        parts.append(tube("max(fine, rs * 0.6)", [["sx", "sy", "sz"], out(0.5), ["px", "py", "pz"]], [0, 0, 0], "bark", FAR, let={"j": "i", **where}, count="nt"))
         return let, parts
 
     # leaves round the outer part of each branch, and flowers in the place of some of them

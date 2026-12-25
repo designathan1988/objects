@@ -19,13 +19,12 @@ def whorled(leaf, *, thick, rings, each, reach, rise, bend, cards, size, tilt, w
              sx=tx("y0"), sz=tz("y0"), px="sx + lb * sin(ab)", py=f"min(y0 + lb * ({rise}), ht - ({size}))", pz="sz + lb * cos(ab)", kx="sx + 0.62 * lb * sin(ab)", ky=f"y0 + (py - y0) * ({bend})", kz="sz + 0.62 * lb * cos(ab)", rb=f"max(0.005, 0.36 * ({tr('y0')}))")
     on = lambda u: [bow("sx", "kx", "px", u), bow("y0", "ky", "py", u), bow("sz", "kz", "pz", u)]
     parts += [wood(*on("ta"), *on("tb"), "rb * (1 - 0.7 * ta)", "rb * (1 - 0.7 * tb)", "bark", MID, f"nb * {pieces}", {"j": f"floor(i / {pieces})", **b, "ta": f"(i % {pieces}) / {pieces}", "tb": f"ta + {1 / pieces}"}),
-              wood("sx", "y0", "sz", "px", "py", "pz", "rb * 0.8", "rb * 0.3", "bark", FAR, "nr * 2", {"j": f"floor(i / 2) * {each} + (i % 2) * 3", **b}, lap=0)]
+              wood("sx", "y0", "sz", "px", "py", "pz", "rb * 0.8", "rb * 0.3", "bark", FAR, "round(nr * 0.8)", {"j": f"i * {each} + i % 2 * 3", **b}, lap=0)]
     many = len(cards)
     spots = " : ".join(f"q == {k} ? {u}" for k, u in enumerate(cards[:-1])) + f" : {cards[-1]}"
-    for step, levels, big, salt, share in ((many, MID, 1, 1000, near), (1, FAR, 1.55, 6000, 1)):
-        count = f"round(dense * nb * {many * share})" if step > 1 else "nb"
-        parts.append(leaves(leaf, "leaf", "s", f"s * {wide}", count, {"j": "i % nb", "q": "floor(i / nb)", **b, "u": f"({spots})" if step > 1 else "0.8", "s": f"({size}) * {big} * (0.8 + 0.35 * rand(i * 5 + {salt}))"}, on("u"),
-                            f"ab + (q % 2 == 0 ? 1 : -1) * 55 * rand(i * 5 + {salt + 1}) * (q > 0)", f"{tilt[0]} + {tilt[1]} * (rand(i * 5 + {salt + 2}) - 0.5)", f"150 * (rand(i * 5 + {salt + 3}) - 0.5)", levels))
+    # the same leaves from every distance: a crown drawn with fewer of them shows its holes
+    parts.append(leaves(leaf, "leaf", "s", f"s * {wide}", f"round(dense * nb * {many * near})", {"j": "i % nb", "q": "floor(i / nb)", **b, "u": f"({spots})", "s": f"({size}) * (0.8 + 0.35 * rand(i * 5 + 1000))"}, on("u"),
+                        "ab + (q % 2 == 0 ? 1 : -1) * 55 * rand(i * 5 + 1001) * (q > 0)", f"{tilt[0]} + {tilt[1]} * (rand(i * 5 + 1002) - 0.5)", "150 * (rand(i * 5 + 1003) - 0.5)", ALL))
     if top:
         parts.append(leaves(leaf, "leaf", f"({size.replace('lb', '(0.35 * cr)')}) * 1.1", f"({size.replace('lb', '(0.35 * cr)')}) * {wide}", top, {}, [tx("0.94 * ht"), "0.94 * ht", tz("0.94 * ht")], "a0 + i * 137.5", "78", "0", ALL))
     return let, parts

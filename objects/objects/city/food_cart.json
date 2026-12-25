@@ -115,12 +115,15 @@
   {"shape": "tube", "path": [[0, 0.004, -0.05], [0, 0.05, -0.12], [0, 0.07, -0.26]], "at": ["gx + gw * 0.3", 1.013, 0.02], "radius": 0.008, "section": "square", "material": "wood", "levels": [0, 0], "when": "kind == 1"},
   {"shape": "lathe", "points": [[0, 0], [0.045, 0], [0.055, 0.02], [0.05, 0.045], [0.03, 0.062], [0, 0.068]], "at": ["bx_ - bw / 2 + 0.09 + 0.115 * (i % 2)", 0.9355, "bd / 2 - 0.08 - 0.12 * floor(i / 2)"], "count": 6, "material": "print_sand", "levels": [0, 0], "when": "kind == 1"},
   {"shape": "lathe", "points": [[0, 0], [0.026, 0], [0.026, 0.12], [0.008, 0.15], [0.004, 0.18], [0, 0.18]], "at": ["bx_ + bw / 2 - 0.07", 0.9355, "bd / 2 - 0.08 - 0.075 * i"], "count": 3, "material": ["plastic_red", "print_sun", "print_cream"], "levels": [0, 0], "when": "kind == 1"},
+  {"shape": "box", "size": [0.095, 0.058, 0.095], "at": ["bx_ - bw / 2 + 0.09 + 0.115 * (i % 2)", 0.9355, "bd / 2 - 0.08 - 0.12 * floor(i / 2)"], "count": 6, "hide": ["bottom"], "material": "print_sand", "levels": [1, 2], "when": "kind == 1"},
+  {"shape": "box", "size": [0.046, 0.15, 0.046], "at": ["bx_ + bw / 2 - 0.07", 0.9355, "bd / 2 - 0.08 - 0.075 * i"], "count": 3, "hide": ["bottom"], "material": ["plastic_red", "print_sun", "print_cream"], "levels": [1, 2], "when": "kind == 1"},
   {"shape": "cyl", "size": [0.115, 0.03, 0.115], "at": ["gx - 0.14 + 0.28 * (i % 2)", 0.9355, "-gd * 0.24 + gd * 0.48 * floor(i / 2)"], "count": 4, "round": 0.008, "material": "metal", "levels": [0, 2], "when": "kind == 2"},
   {"shape": "lathe", "points": [[0, 0], [0.02, 0], [0.012, 0.02], [0.022, 0.038], [0, 0.046]], "at": ["gx - 0.14 + 0.28 * (i % 2)", 0.965, "-gd * 0.24 + gd * 0.48 * floor(i / 2)"], "count": 4, "material": "iron_black", "levels": [0, 0], "when": "kind == 2"},
   {"shape": "box", "size": [0.16, 0.012, "bd - 0.2"], "at": ["bx_ - bw / 2 + 0.13", "i == 0 ? 0.9355 : 1.05", 0], "count": 2, "round": 0.003, "material": "wood", "levels": [0, 2], "when": "kind == 2"},
-  {"shape": "box", "size": [0.012, 0.115, "bd - 0.2"], "at": ["bx_ - bw / 2 + 0.13 + (i == 0 ? -1 : 1) * 0.074", 0.9355, 0], "count": 2, "material": "wood", "levels": [0, 0], "when": "kind == 2"},
+  {"shape": "box", "size": [0.012, 0.115, "bd - 0.2"], "at": ["bx_ - bw / 2 + 0.13 + (i == 0 ? -1 : 1) * 0.074", 0.9355, 0], "count": 2, "material": "wood", "levels": [0, 2], "when": "kind == 2"},
   {"shape": "cyl", "size": [0.006, 0.12, 0.028], "at": ["bx_ - bw / 2 + 0.13", 1.0, "-bd / 2 + 0.18 + (bd - 0.36) * i / 3"], "count": 4, "material": "print_sand", "levels": [0, 2], "when": "kind == 2"},
-  {"shape": "ball", "size": [0.035], "at": ["bx_ - bw / 2 + 0.13", 1.135, "-bd / 2 + 0.18 + (bd - 0.36) * i / 3"], "count": 4, "material": ["flower_pink", "print_cream", "print_leaf", "sign_brown"], "levels": [0, 0], "when": "kind == 2"}
+  {"shape": "ball", "size": [0.035], "at": ["bx_ - bw / 2 + 0.13", 1.135, "-bd / 2 + 0.18 + (bd - 0.36) * i / 3"], "count": 4, "material": ["flower_pink", "print_cream", "print_leaf", "sign_brown"], "levels": [0, 0], "when": "kind == 2"},
+  {"shape": "box", "size": [0.056, 0.05, 0.056], "at": ["bx_ - bw / 2 + 0.13", 1.113, "-bd / 2 + 0.18 + (bd - 0.36) * i / 3"], "count": 4, "pick": "i", "material": ["flower_pink", "print_cream", "print_leaf", "sign_brown"], "levels": [1, 2], "when": "kind == 2"}
  ],
  "moving": [
   {"id": "door", "name": {"pt": "Portas", "en": "Doors"}, "kind": "hinge", "axis": [0, 1, 0], "each": 2, "at": ["bx_ + (i == 0 ? -1 : 1) * (bw / 2 - 0.01)", 0, "-bd / 2"], "open": "i == 0 ? 100 : -100", "seconds": 0.8}
