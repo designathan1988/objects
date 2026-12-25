@@ -28,7 +28,7 @@
   {"id": "dd", "is": "max(d, rs * (look == 1 ? 5 : 2) + 0.006)"},
   {"id": "pt", "is": "dd - 2 * rs"},
   {"id": "pitch", "is": "look == 2 ? cap * 0.95 : cap * 0.86"},
-  {"id": "wide", "is": "look == 0 ? nd * pitch + cap * 0.5 : look == 1 ? nd * pitch - cap * 0.16 : nd * pitch + 0.024"},
+  {"id": "wide", "is": "look == 0 ? nd * pitch + cap * 0.5 : look == 1 ? (num == 1 ? cap * 0.44 : nd * pitch - cap * 0.16) : nd * pitch + 0.024"},
   {"id": "top", "is": "lit && look != 1 ? 0.012 : 0"}
  ],
  "parts": [

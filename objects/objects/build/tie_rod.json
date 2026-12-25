@@ -4,9 +4,10 @@
  "group": "build.structure",
  "place": "structure",
  "source": "ABNT NBR 8800: barra de 12 a 40 mm com garfos e esticador, chapa de ligação de 10 a 16 mm",
- "box": ["w", "h", "0.1 + dia"],
+ "box": ["w", "max(h, h / 2 + disc)", "0.1 + dm"],
+ "below": "max(0, disc - h / 2)",
  "fixed": "z",
- "over": "dia * 1.5",
+ "over": "dm * 1.5",
  "loose": true,
  "params": [
   {"id": "w", "name": {"pt": "Distância na horizontal", "en": "Horizontal distance"}, "type": "length", "unit": "m", "min": 0.5, "max": 14, "step": 0.001, "default": 3, "handle": {"axis": "x", "still": "middle"}},
@@ -18,15 +19,17 @@
  ],
  "let": [
   {"id": "ang", "is": "atan2(h - 0.12, w - 0.12)"},
-  {"id": "lt", "is": "sqrt((w - 0.12) * (w - 0.12) + (h - 0.12) * (h - 0.12))"}
+  {"id": "lt", "is": "sqrt((w - 0.12) * (w - 0.12) + (h - 0.12) * (h - 0.12))"},
+  {"id": "dm", "is": "min(dia, lt * 0.07)"},
+  {"id": "disc", "is": "mid == 2 ? dm * 3 : 0"}
  ],
  "parts": [
-  {"shape": "cyl", "size": ["dia / 2", "lt - 0.16", "dia / 2"], "at": ["0", "h / 2 - (lt - 0.16) / 2", 0], "turn": [0, 0, "ang - 90"], "grain": "y", "material": "metal", "levels": [0, 2]},
-  {"shape": "box", "size": ["0.05 + dia * 2", "dia * 1.7", "dia * 0.45"], "at": ["(i % 2 == 0 ? -1 : 1) * (lt / 2 - 0.075) * cos(ang)", "h / 2 + (i % 2 == 0 ? -1 : 1) * (lt / 2 - 0.075) * sin(ang) - dia * 0.85", "(i < 2 ? -1 : 1) * dia * 0.6"], "count": 4, "turn": [0, 0, "ang"], "round": 0.002, "material": "metal", "levels": [0, 2]},
-  {"shape": "cyl", "size": ["dia * 0.45", "dia * 2.2", "dia * 0.45"], "at": ["(i == 0 ? -1 : 1) * (lt / 2 - 0.05) * cos(ang)", "h / 2 + (i == 0 ? -1 : 1) * (lt / 2 - 0.05) * sin(ang) - dia * 1.1", 0], "count": 2, "turn": [90, 0, 0], "material": "steel", "levels": [0, 1]},
-  {"shape": "box", "let": [{"id": "sd", "is": "(i == 0 ? -1 : 1)"}], "size": ["dia * 9", "dia * 0.55", "dia * 1.5"], "at": ["-sin(ang) * sd * dia * 0.95", "h / 2 + cos(ang) * sd * dia * 0.95 - dia * 0.275", 0], "count": "mid == 1 ? 2 : 0", "turn": [0, 0, "ang"], "round": 0.002, "material": "metal", "levels": [0, 2]},
-  {"shape": "cyl", "size": ["dia * 1.2", "dia * 1.6", "dia * 1.2"], "at": ["(i == 0 ? -1 : 1) * dia * 4.5 * cos(ang)", "h / 2 + (i == 0 ? -1 : 1) * dia * 4.5 * sin(ang) - dia * 0.8", 0], "count": "mid == 1 ? 2 : 0", "turn": [0, 0, "ang - 90"], "material": "metal", "levels": [0, 1]},
-  {"shape": "cyl", "size": ["dia * 3", "dia * 0.8", "dia * 3"], "at": [0, "h / 2 - dia * 0.4", 0], "when": "mid == 2", "turn": [90, 0, 0], "round": 0.002, "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["dm / 2", "lt - 0.16", "dm / 2"], "at": ["0", "h / 2 - (lt - 0.16) / 2", 0], "turn": [0, 0, "ang - 90"], "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["0.05 + dm * 2", "dm * 1.7", "dm * 0.45"], "at": ["(i % 2 == 0 ? -1 : 1) * (lt / 2 - 0.075) * cos(ang)", "h / 2 + (i % 2 == 0 ? -1 : 1) * (lt / 2 - 0.075) * sin(ang) - dm * 0.85", "(i < 2 ? -1 : 1) * dm * 0.6"], "count": 4, "turn": [0, 0, "ang"], "round": 0.002, "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["dm * 0.45", "dm * 2.2", "dm * 0.45"], "at": ["(i == 0 ? -1 : 1) * (lt / 2 - 0.05) * cos(ang)", "h / 2 + (i == 0 ? -1 : 1) * (lt / 2 - 0.05) * sin(ang) - dm * 1.1", 0], "count": 2, "turn": [90, 0, 0], "material": "steel", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "sd", "is": "(i == 0 ? -1 : 1)"}], "size": ["dm * 9", "dm * 0.55", "dm * 1.5"], "at": ["-sin(ang) * sd * dm * 0.95", "h / 2 + cos(ang) * sd * dm * 0.95 - dm * 0.275", 0], "count": "mid == 1 ? 2 : 0", "turn": [0, 0, "ang"], "round": 0.002, "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["dm * 1.2", "dm * 1.6", "dm * 1.2"], "at": ["(i == 0 ? -1 : 1) * dm * 4.5 * cos(ang)", "h / 2 + (i == 0 ? -1 : 1) * dm * 4.5 * sin(ang) - dm * 0.8", 0], "count": "mid == 1 ? 2 : 0", "turn": [0, 0, "ang - 90"], "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["dm * 3", "dm * 0.8", "dm * 3"], "at": [0, "h / 2 - dm * 0.4", 0], "when": "mid == 2", "turn": [90, 0, 0], "round": 0.002, "material": "metal", "levels": [0, 2]},
   {"shape": "box", "size": [0.12, 0.12, 0.012], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.06)", "i == 0 ? 0 : h - 0.12", 0], "count": "plates ? 2 : 0", "round": 0.002, "material": "metal", "levels": [0, 2]}
  ],
  "facts": [

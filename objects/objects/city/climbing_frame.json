@@ -20,9 +20,12 @@
   {"id": "accent", "name": {"pt": "Abraçadeiras", "en": "Clamps"}, "type": "material", "kinds": ["plastic", "metal", "paint"], "default": "plastic_black"}
  ],
  "let": [
-  {"id": "nx", "is": "max(1, round(w / cell))"},
-  {"id": "nz", "is": "max(1, round(d / cell))"},
-  {"id": "layers", "is": "max(2, round(h / cell))"},
+  {"id": "faces_", "is": "w * d + h * (w + d)"},
+  {"id": "edges_", "is": "w + d + 2 * h"},
+  {"id": "mesh", "is": "form == 0 ? max(cell, 2 * faces_ / (sqrt(edges_ * edges_ + 1240 * faces_) - edges_)) : cell"},
+  {"id": "nx", "is": "max(1, round(w / mesh))"},
+  {"id": "nz", "is": "max(1, round(d / mesh))"},
+  {"id": "layers", "is": "max(2, round(h / mesh))"},
   {"id": "turret", "is": "crown && form == 0 && nx > 2 && nz > 2"},
   {"id": "ny", "is": "turret ? layers - 1 : layers"},
   {"id": "yc", "is": "turret ? h * (layers - 1) / layers : h - 0.018"},

@@ -16,7 +16,8 @@
  ],
  "let": [
   {"id": "r1", "is": "w / 2"},
-  {"id": "bt", "is": "clamp(w * 0.55, 0.16, 0.34)"},
+  {"id": "bt", "is": "min(clamp(w * 0.55, 0.16, 0.34), h - 0.25)"},
+  {"id": "by", "is": "min(r1 * 0.55, bt * 0.6)"},
   {"id": "ht", "is": "form == 0 ? 0.111 : bt + 0.15"}
  ],
  "parts": [
@@ -31,8 +32,8 @@
   {"shape": "cyl", "size": ["r1 * 0.24", 0.003, "r1 * 0.24"], "at": [0, -0.0002, 0], "round": 0.001, "material": "metal", "levels": [0, 1], "when": "form == 0"},
   {"shape": "cyl", "size": [0.0045, 0.004, 0.0045], "at": ["(r1 - 0.006) * cos(i * 60)", -0.0028, "(r1 - 0.006) * sin(i * 60)"], "count": 6, "material": "steel", "levels": [0, 0], "when": "form == 0"},
   {"shape": "cyl", "size": [0.0075, 0.004, 0.0075], "at": ["r1 * 0.12 * cos(i * 120)", 0.1095, "r1 * 0.12 * sin(i * 120)"], "count": 3, "material": "steel", "levels": [0, 0], "when": "form == 0"},
-  {"shape": "lathe", "points": [["r1", 0], ["r1 + 0.002", 0.006], ["r1 - 0.002", 0.008], ["r1 * 0.86", "r1 * 0.55", "r1 * 0.5"], [0.07, "bt - 0.02"], [0.07, "bt"]], "at": [0, 0, 0], "material": "steel_brushed", "levels": [0, 2], "when": "form == 1"},
-  {"shape": "lathe", "points": [[0, "bt - 0.026"], [0.066, "bt - 0.026"], ["r1 * 0.86 - 0.004", "r1 * 0.55", "r1 * 0.5"], ["r1 - 0.003", 0.002]], "at": [0, 0, 0], "material": "alu_white", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "lathe", "points": [["r1", 0], ["r1 + 0.002", 0.006], ["r1 - 0.002", 0.008], ["r1 * 0.86", "by", "r1 * 0.5"], [0.07, "bt - 0.02"], [0.07, "bt"]], "at": [0, 0, 0], "material": "steel_brushed", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "lathe", "points": [[0, "bt - 0.026"], [0.066, "bt - 0.026"], ["r1 * 0.86 - 0.004", "by", "r1 * 0.5"], ["r1 - 0.003", 0.002]], "at": [0, 0, 0], "material": "alu_white", "levels": [0, 1], "when": "form == 1"},
   {"shape": "cyl", "size": [0.074, 0.15, 0.074], "at": [0, "bt - 0.012", 0], "round": 0.006, "material": "metal", "levels": [0, 2], "when": "form == 1"},
   {"shape": "box", "size": [0.0035, 0.12, 0.02], "at": ["0.081 * cos(i * 18)", "bt + 0.002", "0.081 * sin(i * 18)"], "count": 20, "turn": [0, "90 - i * 18", 0], "material": "metal", "levels": [0, 0], "when": "form == 1"},
   {"shape": "cyl", "size": ["0.06", 0.004, "0.06"], "at": [0, "bt - 0.032", 0], "material": "lamp_cool", "levels": [0, 1], "when": "form == 1"},

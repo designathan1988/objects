@@ -21,7 +21,7 @@
  "let": [
   {"id": "a", "is": "w - (kerb ? 0.2 : 0)"},
   {"id": "b", "is": "d - (kerb ? 0.2 : 0)"},
-  {"id": "side", "is": "max(lay < 2 ? unit / 2 : lay == 2 ? unit : max(unit, 0.3), sqrt(a * b / (lay < 2 ? 860 : 430)))"},
+  {"id": "side", "is": "max(lay < 2 ? unit / 2 : lay == 2 ? unit : max(unit, 0.3), sqrt(a * b / (lay < 2 ? 860 : 430)), lay == 1 ? b / 500 + sqrt(b * b / 250000 + a * b / 1000) : 0)"},
   {"id": "nx", "is": "max(2, round(a / side))"},
   {"id": "nz", "is": "max(2, round(b / side))"},
   {"id": "px", "is": "a / nx"},

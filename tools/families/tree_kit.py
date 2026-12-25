@@ -32,7 +32,7 @@ def spreading(leaf, *, thick=0.012, flare=1.4, belly=0, roots=4, sprawl=1, wande
     how much it bends, `into` how far up the crown it still runs;
     limbs: `limbs` (least, more for each metre of the crown's radius, most), `rise` how high they end, `arch` over 0.5 they rise and then spread and under
     it the other way round, `inner` how near the outline they come, `crook` how crooked, `share` of the trunk's radius;
-    crown: `crown` where it is widest, `low` how far under that the branches go (-1: down to the first limb), `full` over 1 for a square outline, `tips` how
+    crown: a narrow one leans with the trunk (`slant`), a wide one stands level over it; `crown` where it is widest, `low` how far under that the branches go (-1: down to the first limb), `full` over 1 for a square outline, `tips` how
     many branches, as `limbs`;
     leaves: `leaf` the picture, `card` their size (for the crown's radius up to 0.90 m, for each metre of it, for each metre of its height, most), `near` how
     many (near and medium, near alone, far), `hanging` the length of strands that hang, `swing` how far from straight, `wide` for its length,
@@ -41,8 +41,8 @@ def spreading(leaf, *, thick=0.012, flare=1.4, belly=0, roots=4, sprawl=1, wande
     formula of v, the height in the crown); `fruit` (material, radius, how many);
     `high` and `first`: the tree's own height, and what must be worked out before it; `lean`, its lean; `more`: a function that is given the formulas of
     the trunk (tx, tz, tr at a height) and of a limb, and gives what else grows on them."""
-    let = dict(**(first or {}), ht=high, bo="min(bole, 0.6 * ht)", cr="w / 2", tall="ht - bo", cs=f"min({card[3]}, 0.36 * tall, 0.6 * cr, {card[0]} * min(1, cr / 0.9) + {card[1]} * cr + {card[2]} * tall)", r0=f"{thick} * (ht + 0.8 * w) * (0.5 + age)", off=f"tan({lean}) * ht",
-               yt=f"bo + {into} * tall", p1="360 * rand(1)", p2="360 * rand(2)", wa=f"min({wander} * (0.5 + age) * ht, 0.06 * w)", yb=f"bo + tall * {crown}", up_="ht - yb - 0.68 * cs", under="yb - bo + 0.2 * cs", cx="off * 0.75", rin="cr - 0.66 * cs",
+    let = dict(**(first or {}), ht=high, bo="min(bole, 0.6 * ht)", cr="w / 2", tall="ht - bo", cs=f"min({card[3]}, 0.36 * tall, 0.6 * cr, {card[0]} * min(1, cr / 0.9) + {card[1]} * cr + {card[2]} * tall)", r0=f"min({thick} * (ht + 0.8 * w) * (0.5 + age), 0.15 * w)", off=f"tan({lean}) * ht",
+               yt=f"bo + {into} * tall", p1="360 * rand(1)", p2="360 * rand(2)", wa=f"min({wander} * (0.5 + age) * ht, 0.06 * w)", yb=f"bo + tall * {crown}", up_="ht - yb - 0.68 * cs", under="yb - bo + 0.2 * cs", cx="off * 0.75", slant="off * clamp(1.4 - 2 * w / tall, 0, 1)", rin="cr - 0.66 * cs",
                mm=f"clamp(round({limbs[0]} + {limbs[1]} * cr + 2 * age), 3, {limbs[2]})", nt=f"clamp(round({tips[0]} + {tips[1]} * cr), 10, {tips[2]})", a0="360 * rand(3)", fine="min(0.004, 0.012 * cr)", dig="min(0.05, 0.1 * bo)", yf="min(0.25 * bo, 0.3 * r0 + 0.12 * bo)")
     tx, tz = lambda y: f"(off * ({y}) / ht + wa * (sin(({y}) / ht * 200 + p1) - sin(p1)))", lambda y: f"(wa * (sin(({y}) / ht * 180 + p2) - sin(p2)))"
     tr = lambda y: f"(r0 * (1 - 0.22 * min({y}, bo) / bo - 0.42 * max(0, {y} - bo) / (yt - bo)" + (f" + {belly} * sin(180 * min(1, ({y}) / (1.1 * bo)))" if belly else "") + "))"
@@ -50,18 +50,18 @@ def spreading(leaf, *, thick=0.012, flare=1.4, belly=0, roots=4, sprawl=1, wande
     parts = [wood("0", "0 - dig", "0", tx("yf"), "yf", tz("yf"), f"r0 * {flare}", tr("yf"), "bark", ALL, lap=0.05),
              wood(tx("ya"), "ya", tz("ya"), tx("yz"), "yz", tz("yz"), tr("ya"), tr("yz"), "bark", ALL, NT, dict(ya=node("i"), yz=node("i + 1")), lap=0.12)]
     if roots:
-        parts.append(wood("sin(aa) * r0 * 0.42", "r0 * (0.9 + (0.3 + 0.9 * age) * rand(i + 30))", "cos(aa) * r0 * 0.42", "sin(aa) * ro", "0 - dig", "cos(aa) * ro", "r0 * 0.52", "r0 * 0.17", "bark", MID, f"{roots} + round(3 * age)", dict(aa=f"a0 + 360 * (i + 0.6 * rand(i + 20)) / ({roots} + round(3 * age))", ro=f"r0 * ({flare} + {sprawl} * (0.3 + (0.4 + 1.2 * age) * rand(i + 40)))")))
+        parts.append(wood("sin(aa) * r0 * 0.42", "r0 * (0.9 + (0.3 + 0.9 * age) * rand(i + 30))", "cos(aa) * r0 * 0.42", "sin(aa) * ro", "0 - dig", "cos(aa) * ro", "r0 * 0.52", "r0 * 0.17", "bark", MID, f"{roots} + round(3 * age)", dict(aa=f"a0 + 360 * (i + 0.6 * rand(i + 20)) / ({roots} + round(3 * age))", ro=f"min(r0 * ({flare} + {sprawl} * (0.3 + (0.4 + 1.2 * age) * rand(i + 40))), 0.5 * w)")))
 
     # a limb: from the trunk to a point well inside the crown, along a bow. An old one lies lower and is more crooked
     limb = dict(top="m >= mm", am=f"a0 + 360 * m / mm + {chance('m * 5 + 51', -20, 20)}", y0="top ? yt : bo + (yt - bo) * (m * 0.618 % 1) * 0.9", lx=tx("y0"), lz=tz("y0"),
-                ev=f"top ? 0.62 : (1.2 - 0.4 * age) * {chance('m * 5 + 52', *rise)}", er=f"rin * (top ? 0.12 : {inner} * sqrt(1 - ev * ev))", ex="cx + er * sin(am)", ey="yb + ev * up_", ez="er * cos(am)",
+                ev=f"top ? 0.62 : (1.2 - 0.4 * age) * {chance('m * 5 + 52', *rise)}", er=f"rin * (top ? 0.12 : {inner} * sqrt(1 - ev * ev))", ey="yb + ev * up_", ex="cx + slant * (ey / ht - 0.75) + er * sin(am)", ez="er * cos(am)",
                 gx=f"lx + (ex - lx) * 0.45 + {crook} * (0.5 + age) * min(tall, w) * (rand(m * 5 + 53) - 0.5)", gy=f"y0 + (ey - y0) * ({arch} + 0.2 * (age - 0.5))", gz=f"lz + (ez - lz) * 0.45 + {crook} * (0.5 + age) * min(tall, w) * (rand(m * 5 + 54) - 0.5)", rl=f"(top ? 0.98 : {share}) * {tr('y0')}")
     on = lambda t: [bow("lx", "gx", "ex", t), bow("y0", "gy", "ey", t), bow("lz", "gz", "ez", t)]
     parts += [wood(*on("ta"), *on("tb"), "max(fine, rl * (1 - 0.68 * ta))", "max(fine, rl * (1 - 0.68 * tb))", "bark", MID, f"(mm + 1) * {S}", {"m": f"floor(i / {S})", **limb, "ta": f"(i % {S}) / {S}", "tb": f"ta + {1 / S}"}),
               wood("lx", "y0", "lz", "ex", "ey", "ez", "max(fine, rl)", "max(fine, rl * 0.3)", "bark", FAR, "mm + 1", {"m": "i", **limb}, lap=0)]
 
     # a branch: from a limb to a tip on the crown's outline
-    where = dict(v=f"0.96 - {0.96 - low} * (j + 0.5) / nt", aj="a0 + j * 137.508 + 16 * (rand(j * 3 + 201) - 0.5)", rho="0.84 + 0.20 * rand(j * 3 + 202)", ring=f"pow(1 - pow(abs(v), {2 * full}), {0.5 / full})", px="cx + rho * rin * ring * sin(aj)", py="yb + rho * v * (v > 0 ? up_ : under)", pz="rho * rin * ring * cos(aj)",
+    where = dict(v=f"0.96 - {0.96 - low} * (j + 0.5) / nt", aj="a0 + j * 137.508 + 16 * (rand(j * 3 + 201) - 0.5)", rho="0.84 + 0.20 * rand(j * 3 + 202)", ring=f"pow(1 - pow(abs(v), {2 * full}), {0.5 / full})", py="yb + rho * v * (v > 0 ? up_ : under)", px="cx + slant * (py / ht - 0.75) + rho * rin * ring * sin(aj)", pz="rho * rin * ring * cos(aj)",
                  m="v > 0.80 ? mm : floor(((aj - a0 + 180 / mm) % 360) / (360 / mm))", **limb, ts=chance("j * 3 + 203", 0.34, 0.95), sx=on("ts")[0], sy=on("ts")[1], sz=on("ts")[2],
                  kx="(sx + px) / 2 + 0.16 * cs * (rand(j * 3 + 204) - 0.5)", ky="(sy + py) / 2 + 0.10 * abs(px - sx) + 0.10 * abs(pz - sz)", kz="(sz + pz) / 2 + 0.16 * cs * (rand(j * 3 + 205) - 0.5)", rs="rl * (1 - 0.68 * ts) * 0.5")
     out = lambda t: [bow("sx", "kx", "px", t), bow("sy", "ky", "py", t), bow("sz", "kz", "pz", t)]

@@ -103,7 +103,7 @@ banana = recipe("banana_plant", "Banana plant", M + "bananeira de 2,00 a 6,00 m,
 
 # ------------------------------------------------------------------ bird of paradise
 STALK = dict(t_="sqrt((i + 0.5) / many)", az_="i * 137.508 + 20 * rand(i * 7 + 1)", ln="(4 + 26 * t_) * (0.7 + 0.4 * rand(i * 7 + 2)) * open_", sl="(h * (0.72 - 0.12 * t_) - 0.02) * (0.8 + 0.2 * rand(i * 7 + 3))", px="w * 0.13 * t_ * sin(az_)", pz="w * 0.13 * t_ * cos(az_)", tx="px + sl * sin(ln) * sin(az_)", ty="sl * cos(ln)", tz="pz + sl * sin(ln) * cos(az_)")
-BIRD = dict(az_="i * 137.508 + 60", ln="6 + 12 * rand(i + 40)", sl="h * (0.8 + 0.1 * rand(i + 41))", fx="w * 0.1 * sin(az_)", fz="w * 0.1 * cos(az_)", tx="fx + sl * sin(ln) * sin(az_)", ty="sl * cos(ln)", tz="fz + sl * sin(ln) * cos(az_)", bk="clamp(h * 0.15, 0.09, 0.2)")
+BIRD = dict(az_="i * 137.508 + 60", ln="(6 + 12 * rand(i + 40)) * room", sl="h * (0.8 + 0.1 * rand(i + 41))", fx="w * 0.1 * sin(az_)", fz="w * 0.1 * cos(az_)", tx="fx + sl * sin(ln) * sin(az_)", ty="sl * cos(ln)", tz="fz + sl * sin(ln) * cos(az_)")
 SEPAL = dict(b_="floor(i / 5)", **{k: v.replace("i ", "b_ ") for k, v in BIRD.items()}, k_="i % 5")
 fan, fan_turn = along("(k_ < 3 ? -26 + 26 * k_ : 22 + 24 * (k_ - 3)) + 4", "az_", "90")
 lance = lambda wide, long: [[0, 0], [wide, f"{long} * 0.35"], [f"({wide}) * 0.7", f"{long} * 0.75"], [0, long], [f"-({wide}) * 0.7", f"{long} * 0.75"], [f"-({wide})", f"{long} * 0.35"]]
@@ -116,7 +116,7 @@ strelitzia = recipe("bird_of_paradise", "Bird of paradise", M + "estrelícia de 
      pointing("bk * 0.1", "bk", "0.0015", ["tx - 0.012 * sin(az_)", "ty", "tz - 0.012 * cos(az_)"], "80", "az_", "cane_purple", MID, BIRD, count="birds"),
      prism(0.0025, lance("bk * 0.12", "(bk * (0.78 + 0.1 * (k_ % 2)))"), ["tx + (0.008 + 0.009 * k_) * sin(az_)", "ty + 0.01", "tz + (0.008 + 0.009 * k_) * cos(az_)"], "flower", MID, let={**SEPAL, **fan}, turn=fan_turn, count="birds * 5"), card_("petal", "flower", "bk * 0.6", "bk", "birds * 2", {}, ["tx + 0.01 * sin(az_)", "ty", "tz + 0.01 * cos(az_)"], ["-10 - 34 * (i % 2)", "az_ + 90 * (i % 2)", 0], FAR, more={k: v.replace("i ", "floor(i / 2) ") for k, v in BIRD.items()}),
      prism(0.004, lance("bk * 0.055", "(bk * 0.62)"), ["tx + 0.03 * sin(az_)", "ty + 0.012", "tz + 0.03 * cos(az_)"], "flower_blue", MID, let={**BIRD, **(tongue := along("52", "az_", "90"))[0]}, turn=tongue[1], count="birds")],
-    dict(many="clamp(round((12 + 22 * dense) * (0.4 + 0.45 * w)), 10, 90)", birds="round(bloom * (3 + 5 * w))", open_="clamp(w / h * 0.8, 0.2, 1)"), over=0.28, loose=True)
+    dict(many="clamp(round((12 + 22 * dense) * (0.4 + 0.45 * w)), 10, 90)", birds="round(bloom * (3 + 5 * w))", open_="clamp(w / h * 0.8, 0.2, 1)", room="min(1, w / h * 1.1)", bk="min(clamp(h * 0.15, 0.09, 0.2), w * 0.3)"), over="0.04 + 1.3 * bk", loose=True)
 
 # ------------------------------------------------------------------ ivy
 WALL = dict(SPOT, x_="ux * (w - max(0.24, mat * 0.8))", top_="h * (0.70 + 0.12 * sin(x_ * 150 + 360 * rand(1)) + 0.10 * sin(x_ * 340 + 360 * rand(2)))", y_="mat * 0.42 + (uz + 0.5) * (top_ - mat * 0.5)")
@@ -138,7 +138,7 @@ ivy = recipe("ivy", "Ivy", M + "hera de folhas de 4 a 10 cm, camada de 10 a 25 c
      lying("ivy_trail", "leaf", "on == 1 ? trails : 0", {**WALL, "ux": "(i + 0.5) / trails - 0.5", "q_": "0.5 + 0.6 * rand(i * 7 + 200)"}, ["x_", "min(top_ * (0.55 + 0.5 * q_) + 0.1, h - 0.16)", "0.02 + 0.03 * rand(i * 7 + 201)"], "8", "0", "0.34 + 0.16 * rand(i * 7 + 202)", ALL, spin="70 * (rand(i * 7 + 203) - 0.5)"),
      rising("ivy_trail", "leaf", "on == 0 ? 2 * trails : 0", dict(a_="i * 137.508 + 30 * rand(i + 210)", r_="1 / max(abs(sin(a_)), abs(cos(a_)))"), ["(w / 2 - 0.3) * clamp(r_ * sin(a_), -1, 1)", 0.03, "(d / 2 - 0.3) * clamp(r_ * cos(a_), -1, 1)"], "78", "a_", "0.4", "0.4", ALL),
      tube("0.005 + 0.004 * rand(i + 220)", [[0, 0, 0], ["0.07 * sin(i * 80)", "top_ * 0.3", 0.004], ["-0.06 * sin(i * 80)", "top_ * 0.6", 0], ["0.09 * sin(i * 50)", "top_ * 0.9", 0.004]], ["x_", 0, "-0.012"], "bark", NEAR, let={**WALL, "ux": "(i + 0.3 + 0.4 * rand(i + 221)) / trails - 0.5"}, count="on == 1 ? trails : 0")],
-    dict(thick_="0.24", wall_h="h * 0.86", cover="on == 1 ? w * h * 0.75 : w * d", many="clamp(round(cover * (18 + 16 * dense)), 14, 170)", mat="sqrt(cover / many) * 1.75", trails="clamp(round(w * 4), 3, 24)"), over="0.23 + 0.15 * mat", loose=True, facts=[area("cover")])
+    dict(thick_="0.24", wall_h="h * 0.86", cover="on == 1 ? w * h * 0.75 : w * d", many="clamp(round(cover * (18 + 16 * dense)), 14, 170)", mat="sqrt(cover / many) * 1.75", trails="clamp(round(w * 4), 3, 24)"), over="0.1 + 0.4 * mat", loose=True, facts=[area("cover")])
 
 # ------------------------------------------------------------------ a climber on its support
 # along the support: `u_` from one foot to the other, on the flat of the trellis or round the arch
@@ -162,7 +162,7 @@ climber = recipe("climbing_plant", "Climbing plant", M + "treliça de 1,00 a 2,4
      climbing("bush", "leaf", "many", "size_", 0, ALL), climbing("bush", "leaf", "round(many * 1.3)", "size_ * 0.72", 300, NEAR, "0.07 + 0.09 * "),
      [[climbing("posy", "flower", "kind == 0 ? heads : 0", 0.2, 600, ALL, "0.13 + 0.06 * "), climbing("posy", "flower", "kind == 0 ? heads : 0", 0.13, 700, NEAR, "0.14 + 0.06 * "), climbing("hibiscus", "flower", "kind == 1 ? heads : 0", 0.13, 600, ALL, "0.14 + 0.05 * ")]]],
     dict(ar="w / 2 - 0.08", av="min(ar, h - 0.5)", leg="h - 0.1 - av", run_="2 * leg + pi * (ar + av) / 2", rungs="max(4, round(run_ / 0.3))", bars_h="max(3, round((h - 0.22) / 0.24) + 1)", bars_v="max(1, round((w - 0.09) / 0.22) - 1)", cover="support == 0 ? 1.5 * w * h * 0.8 : run_ * (d + 0.5)", many="clamp(round(cover * (18 + 16 * dense)), 24, 170)", size_="clamp(sqrt(cover / many) * 1.5, 0.22, 0.6)", heads="round(bloom * clamp(cover * 9, 10, 70))"),
-    over=0.32, loose=True, anchors=[anchor("under", "walk", [0, 0, 0], 0, when="support == 1")])
+    over="0.04 + 0.68 * size_", loose=True, anchors=[anchor("under", "walk", [0, 0, 0], 0, when="support == 1")])
 
 # ------------------------------------------------------------------ clover
 OVAL_AT = lambda many, x="w", z="d", less=0.12: dict(q_=f"sqrt((i + 0.5) / ({many}))", px=f"({x} / 2 - {less}) * q_ * sin(i * 137.508)", pz=f"({z} / 2 - {less}) * q_ * cos(i * 137.508)")  # evenly over an oval, from its middle out
@@ -172,7 +172,7 @@ clover = recipe("clover", "Clover", M + "trevo-branco de 5 a 20 cm de altura, fo
      lying("clovers", "leaf", "round(many * 1.6)", OVAL_AT("round(many * 1.6)", less="max(0.08, size_ * 0.3)"), ["px", "h * (0.84 - 0.36 * pow(q_, 6)) - 0.14 * h * rand(i * 11 + 4)", "pz"], "87 - (30 * pow(q_, 6) + 14 * rand(i * 11 + 5)) * tip_", "atan2(px, pz) + 200 * (rand(i * 11 + 6) - 0.5)", "size_ * (0.55 + 0.25 * rand(i * 11 + 7))", NEAR),
      tube(0.001, [[0, 0, 0], [0.004, "h * 0.97 - 0.01", 0]], ["px", 0, "pz"], "leaf_fresh", NEAR, let=OVAL_AT("heads"), count="heads"),
      [lying("pompom", "flower", "heads", OVAL_AT("heads"), ["px + 0.004", f"h * 0.97 - {0.002 + 0.004 * k}", "pz"], f"{84 - 46 * k}", f"i * 77 + {k} * 180", "clamp(h * 0.24, 0.022, 0.034)", lv) for k, lv in ((0, MID), (1, NEAR))]],
-    dict(many="clamp(round(w * d * (45 + 45 * dense)), 12, 150)", size_="clamp(sqrt(w * d / many) * 2.1, 0.12, 0.74)", tip_="clamp(h * 1.4 / size_, 0.15, 1)", heads="round(bloom * clamp(w * d * 60, 6, 70))"), over=0.17, loose=True, facts=[area("pi * w * d / 4")])
+    dict(many="clamp(round(w * d * (45 + 45 * dense)), 12, 150)", size_="clamp(sqrt(w * d / many) * 2.1, 0.12, 0.74)", tip_="clamp(h * 1.4 / size_, 0.15, 1)", heads="round(bloom * clamp(w * d * 60, 6, 70))"), over="0.05 + 0.24 * size_", loose=True, facts=[area("pi * w * d / 4")])
 
 # ------------------------------------------------------------------ cattail
 HEAD = dict(SPOT, px="ux * (w - 0.3)", pz="uz * (d - 0.3)", az_="360 * rand(i * 7 + 30)", ln="1 + 6 * rand(i * 7 + 31)", sl="h * (0.70 + 0.12 * rand(i * 7 + 32))", hl="clamp(h * 0.09, 0.09, 0.22)", hr="clamp(h * 0.0075, 0.009, 0.017)", tx="px + sl * sin(ln) * sin(az_)", ty="sl * cos(ln)", tz="pz + sl * sin(ln) * cos(az_)")
@@ -209,12 +209,12 @@ DOMES = ([(0.90, -0.05), (0.98, 0.06), (1, 0.18), (0.94, 0.42), (0.78, 0.66), (0
 DOT = {k: v.replace("(i ", "(m_ ") for k, v in CAP.items()}  # the same sums for the cap that carries a spot
 mushrooms = recipe("mushrooms", "Mushrooms", M + "cogumelos de 4 a 25 cm de altura, chapéu de 2 a 18 cm, em grupos de 3 a 20, os maiores no meio", ["w", "h", "w"],
     [W(0.5, 0.12, 1.2, "r"), H(0.2, 0.05, 0.4), count("many", "Cogumelos", "Mushrooms", 7, 1, 24), choice("kind", "Espécie", "Species", "fly", ("round", "Redondos", "Round"), ("fly", "Com pintas", "Spotted"), ("slender", "Finos", "Slender")), stuff("cap", "Cor do chapéu", "Cap colour", "cap_red", "mushroom"), switch("ground", "Musgo em volta", "Moss around", True)],
-    [lathe([[0, 0], ["w * 0.41", 0], ["w * 0.37", 0.008], ["w * 0.28", 0.013], [0, 0.016]], [0, 0, 0], "moss", MID, when="ground"), cyl("w * 0.41", 0.012, [0, 0, 0], "moss", FAR, when="ground"), rising("turf", "leaf_fresh", "ground ? 26 : 0", {}, ["w * 0.38 * sin(i * 137.5)", 0, "w * 0.38 * cos(i * 137.5)"], "26 + 30 * rand(i + 90)", "i * 137.5", "min(h, w) * 0.4", "min(h, w) * (0.24 + 0.14 * rand(i + 91))", MID),
+    [lathe([[0, 0], ["w * 0.41", 0], ["w * 0.37", 0.008], ["w * 0.28", 0.013], [0, 0.016]], [0, 0, 0], "moss", MID, when="ground"), cyl("w * 0.41", 0.012, [0, 0, 0], "moss", FAR, when="ground"), rising("turf", "leaf_fresh", "ground ? 26 : 0", {}, ["w * 0.38 * sin(i * 137.5)", 0, "w * 0.38 * cos(i * 137.5)"], "26 + 30 * rand(i + 90)", "i * 137.5", "min(h, w * 0.5) * 0.4", "min(h, w * 0.5) * (0.24 + 0.14 * rand(i + 91))", MID),
      lathe([["cr * st_ * 1.35", 0], ["cr * st_ * 1.4", "sy * 0.12"], ["cr * st_", "sy * 0.4"], ["cr * st_ * 0.86", "sy + ch * 0.1"]], ["px", 0.008, "pz"], "mushroom_flesh", MID, let=CAP, count="many"), cyl("cr * st_ * 1.3", "sy + 0.01", ["px", 0.008, "pz"], "mushroom_flesh", FAR, let=CAP, count="many"), cyl("cr", "ch * 0.86", ["px", "cy_", "pz"], "cap", FAR, top="cr * (kind == 2 ? 0.2 : 0.5)", let=CAP, count="many"),
      [lathe(bell(d_), ["px", "cy_", "pz"], "cap", MID, let=CAP, count=f"kind == {k} ? many : 0") for k, d_ in enumerate(DOMES)], lathe([["cr * 0.1", "ch * 0.16"], ["cr * 0.6", "ch * 0.04"], ["cr * 0.92", "ch * -0.04"]], ["px", "cy_", "pz"], "mushroom_flesh", NEAR, let=CAP, count="many"),
      lathe([["cr * st_ * 1.36", "sy * 0.60"], ["cr * st_ * 1.44", "sy * 0.60"], ["cr * st_ * 0.9", "sy * 0.77"]], ["px", 0.008, "pz"], "mushroom_flesh", NEAR, let=CAP, count="kind == 1 ? many : 0"),
      # the pale spots: small discs that lie on the cap
-     cyl("cr * (0.07 + 0.05 * rand(i * 3 + 300))", "cr * 0.05", ["px + cr * 0.96 * cos(el_) * sin(a_)", "cy_ + ch * (0.06 + 0.92 * sin(el_)) - cr * 0.025", "pz + cr * 0.96 * cos(el_) * cos(a_)"], "mushroom_flesh", NEAR, let=dict(m_="floor(i / 11)", **DOT, j_="i % 11", el_="j_ < 1 ? 86 : j_ < 5 ? 56 + 10 * rand(i) : 24 + 14 * rand(i)", a_="(j_ < 5 ? 90 : 60) * j_ + 40 * rand(i + 400) + m_ * 30"), count="kind == 1 ? min(22, many) * 11 : 0", turn=["90 - el_", "a_", 0])],
-    dict(st_="kind == 0 ? 0.36 : kind == 1 ? 0.2 : 0.16"), over=0.07, loose=True, facts=[fact("caps", "Cogumelos", "Mushrooms", "many")])
+     cyl("cr * (0.07 + 0.05 * rand(i * 3 + 300))", "cr * 0.05", ["px + cr * 0.96 * cos(el_) * sin(a_)", "cy_ + ch * (0.06 + 0.92 * sin(el_)) - cr * 0.025", "pz + cr * 0.96 * cos(el_) * cos(a_)"], "mushroom_flesh", NEAR, let=dict(m_="floor(i / 11)", **DOT, j_="i % 11", el_="j_ < 1 ? 86 : j_ < 5 ? 56 + 10 * rand(i) : 24 + 14 * rand(i)", a_="(j_ < 5 ? 90 : 60) * j_ + 40 * rand(i + 400) + m_ * 30"), count="kind == 1 ? min(22, many) * 11 : 0", when="cr > 0.011", turn=["90 - el_", "a_", 0])],
+    dict(st_="kind == 0 ? 0.36 : kind == 1 ? 0.2 : 0.16"), over="0.01 + 0.08 * w", loose=True, facts=[fact("caps", "Cogumelos", "Mushrooms", "many")])
 
 MORE = [agave, cactus, banana, strelitzia, ivy, climber, clover, reeds, lily_, mushrooms]

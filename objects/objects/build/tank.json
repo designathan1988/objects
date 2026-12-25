@@ -18,7 +18,7 @@
   {"id": "metal", "name": {"pt": "Estrutura e canos", "en": "Frame and pipes"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised"}
  ],
  "let": [
-  {"id": "nt", "is": "max(1, floor(w / (d * 0.95)))"},
+  {"id": "nt", "is": "clamp(floor(w / (d * 0.95)), 1, 6)"},
   {"id": "pw", "is": "w / nt"},
   {"id": "rt", "is": "min(pw, d) / 2 - 0.02"},
   {"id": "st", "is": "min(stand, h - 0.6)"},

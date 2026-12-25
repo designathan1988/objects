@@ -5,7 +5,7 @@
  "place": "ground",
  "source": "Medidas usuais: treliça de 1,00 a 2,40 m com ripas a cada 15 a 25 cm, arco de jardim de 1,20 a 2,00 m por 2,10 a 2,60 m, primavera, alamanda ou jasmim com folhas de 3 a 8 cm",
  "box": ["w", "h", "support == 0 ? 0.36 : d"],
- "over": 0.32,
+ "over": "0.04 + 0.68 * size_",
  "loose": true,
  "params": [
   {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.7, "max": 4, "step": 0.001, "default": 1.5, "handle": {"axis": "x", "still": "middle"}},

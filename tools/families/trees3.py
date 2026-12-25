@@ -7,7 +7,7 @@ def whorled(leaf, *, thick, rings, each, reach, rise, bend, cards, size, tilt, w
     """Gives (let, parts). `rings` how many, a formula; `each` branches in a ring; with t from 0 (the lowest ring) to 1: `reach`, the length of a branch as
     a share of the crown's radius, `rise`, how much higher its end is than its start, as a share of that length, and `bend`, how high the middle is
     between the two; `cards`: where along the branch the leaves stand (shares), `size` their length, `tilt` (middle, range) of their elevation."""
-    let = dict(ht="h", bo="min(bole, 0.85 * h)", cr="w / 2", tall="ht - bo", r0=f"{thick} * (ht + 0.6 * w) * (0.5 + age)", off="tan(lean) * ht", a0="360 * rand(3)", nr=rings, nb=f"nr * {each}", cs=size.replace("lb", "cr"))
+    let = dict(ht="h", bo="min(bole, 0.85 * h)", cr="w / 2", tall="ht - bo", r0=f"min({thick} * (ht + 0.6 * w) * (0.5 + age), 0.15 * w)", off="tan(lean) * ht", a0="360 * rand(3)", nr=rings, nb=f"nr * {each}", cs=size.replace("lb", "cr"))
     tx, tz = lambda y: f"(off * ({y}) / ht + 0.7 * r0 * ({y}) / ht * sin(({y}) / ht * 230 + 360 * rand(1)))", lambda y: f"(0.7 * r0 * ({y}) / ht * sin(({y}) / ht * 210 + 360 * rand(2)))"
     tr = lambda y: f"r0 * (1 - 0.90 * pow({y} / ht, 1.15))"
     K = 6
@@ -16,7 +16,7 @@ def whorled(leaf, *, thick, rings, each, reach, rise, bend, cards, size, tilt, w
              wood(tx("ya"), "ya", tz("ya"), tx("yz"), "yz", tz("yz"), tr("ya"), tr("yz"), "bark", ALL, K, dict(ya=node("i"), yz=node("i + 1")), lap=0.1),
              wood("sin(aa) * r0 * 0.42", "r0 * (0.9 + age * rand(i + 30))", "cos(aa) * r0 * 0.42", "sin(aa) * ro", "-0.05", "cos(aa) * ro", "r0 * 0.48", "r0 * 0.14", "bark", MID, f"{roots} + round(3 * age)", dict(aa=f"a0 + 360 * (i + 0.6 * rand(i + 20)) / ({roots} + round(3 * age))", ro="r0 * (1.6 + (0.3 + age) * rand(i + 40))"))]
     b = dict(kr=f"floor(j / {each})", t="clamp((kr + 0.7 * (rand(j * 3 + 101) - 0.5)) / max(1, nr - 1), 0, 1)", ab=f"a0 + 360 * (j % {each}) / {each} + kr * 47 + 26 * (rand(j * 3 + 102) - 0.5)", lb=f"(cr - 0.45 * cs) * ({reach}) * (0.82 + 0.18 * rand(j * 3 + 103))", y0=f"min(bo + tall * 0.94 * t, max(bo, ht - 0.9 * ({size})))",
-             sx=tx("y0"), sz=tz("y0"), px="sx + lb * sin(ab)", py=f"min(y0 + lb * ({rise}), ht - ({size}))", pz="sz + lb * cos(ab)", kx="sx + 0.62 * lb * sin(ab)", ky=f"y0 + (py - y0) * ({bend})", kz="sz + 0.62 * lb * cos(ab)", rb=f"max(0.005, 0.36 * ({tr('y0')}))")
+             sx=tx("y0"), sz=tz("y0"), px="sx + lb * sin(ab)", py=f"max(min(y0 + lb * ({rise}), ht - ({size})), min(y0, 0.3 * cs))", pz="sz + lb * cos(ab)", kx="sx + 0.62 * lb * sin(ab)", ky=f"y0 + (py - y0) * ({bend})", kz="sz + 0.62 * lb * cos(ab)", rb=f"max(0.005, 0.36 * ({tr('y0')}))")
     on = lambda u: [bow("sx", "kx", "px", u), bow("y0", "ky", "py", u), bow("sz", "kz", "pz", u)]
     parts += [wood(*on("ta"), *on("tb"), "rb * (1 - 0.7 * ta)", "rb * (1 - 0.7 * tb)", "bark", MID, f"nb * {pieces}", {"j": f"floor(i / {pieces})", **b, "ta": f"(i % {pieces}) / {pieces}", "tb": f"ta + {1 / pieces}"}),
               wood("sx", "y0", "sz", "px", "py", "pz", "rb * 0.8", "rb * 0.3", "bark", FAR, "round(nr * 0.8)", {"j": f"i * {each} + i % 2 * 3", **b}, lap=0)]
@@ -33,10 +33,10 @@ def whorled(leaf, *, thick, rings, each, reach, rise, bend, cards, size, tilt, w
 pine = tree("tree_pine", "Pine", "Medidas usuais: pinheiro (pínus) com 10 a 25 m de altura, copa cônica de 4 a 8 m, tronco reto de 30 a 60 cm, um andar de galhos por ano",
             [H(11, 1.5, 28), W(5.6, 0.8, 12), BOLE(2, 0.2, 14), AGE(0.4), DENSE(0.9), LEAN(0, 8), LEAF("crown_deep"), BARK("bark_red")],
             whorled("needle", thick=0.011, rings="clamp(round(tall / (0.36 + 0.030 * tall)), 4, 15)", each=5, reach="0.14 + 0.86 * pow(1 - t, 1.15 - 0.65 * age)", rise="lerp(-0.12, 0.75, t * t)", bend="lerp(-0.4, 0.4, t)",
-                    cards=(1.0, 0.72, 0.46, 0.9), size="clamp(0.26 + 0.42 * lb, 0.16, 1.7)", tilt=(8, 50)))
+                    cards=(1.0, 0.72, 0.46, 0.9), size="clamp(0.26 + 0.42 * lb, 0.16, min(1.7, 0.35 * ht))", tilt=(8, 50)))
 araucaria = tree("tree_araucaria", "Paraná pine", "Medidas usuais: araucária adulta com 15 a 35 m de altura, tronco reto e nu de 50 a 120 cm, copa em taça de 8 a 14 m com galhos em andares; a jovem é um cone",
                  [H(16, 2, 36), W(10, 1.2, 16), BOLE(10.5, 0.2, 26), AGE(0.65), DENSE(0.9), LEAN(0, 6), LEAF("crown_deep"), BARK("bark_dark")],
-                 whorled("monkey", thick=0.0125, rings="clamp(round(tall / (0.3 + 0.045 * tall)), 3, 8)", each=7, reach="(age < 0.35 ? 0.15 + 0.85 * (1 - t) : 1 - 0.45 * t * t)", rise="(age < 0.35 ? 0.1 : lerp(0.52, 0.18, t))", bend="-0.12", cards=(1.0, *(f"(age < 0.35 ? {a} : {b})" for a, b in ((0.62, 0.93), (0.34, 1.0), (0.82, 0.82), (0.48, 0.97)))), size="clamp(0.20 + 0.22 * lb, 0.16, 1.5)", tilt=(52, 90), wide=1.05, near=0.98, pieces=3, top=5, roots=4))
+                 whorled("monkey", thick=0.0125, rings="clamp(round(tall / (0.3 + 0.045 * tall)), 3, 8)", each=7, reach="(age < 0.35 ? 0.15 + 0.85 * (1 - t) : 1 - 0.45 * t * t)", rise="(age < 0.35 ? 0.1 : lerp(0.52, 0.18, t))", bend="-0.12", cards=(1.0, *(f"(age < 0.35 ? {a} : {b})" for a, b in ((0.62, 0.93), (0.34, 1.0), (0.82, 0.82), (0.48, 0.97)))), size="clamp(0.20 + 0.22 * lb, 0.16, min(1.5, 0.35 * ht))", tilt=(52, 90), wide=1.05, near=0.98, pieces=3, top=5, roots=4))
 
 # ------------------------------------------------------------------ clipped or close-grown: a dark body with leaves all over it
 flame = lambda t: f"cr * min(1, 1.84 * pow({t} + 0.03, 0.30 - 0.12 * age) * pow(1 - {t}, 0.98 - 0.3 * age) * (1 - 0.06 * age))"
@@ -53,8 +53,8 @@ cypress = recipe("tree_cypress", "Cypress", "Medidas usuais: cipreste-italiano c
 BALLS, CONE, SPIRAL, BENDS = "shape == 0", "shape == 1", "shape == 2", 44
 # the balls shrink by 0.78 each, and touch; the spiral is a row of balls that climbs round the stem
 TIER = dict(rc="rr * pow(0.78, c)", yc="ys + rr + 1.72 * rr * (1 - pow(0.78, c)) / 0.22")
-CONE_R = "(0.05 * w + 0.45 * w * (1 - t))"
-CLIMB = dict(t=f"k / {BENDS - 1}", rc="w * (0.24 - 0.17 * t)", ac="a0 + 360 * loops * t", xc="0.24 * w * (1 - 0.85 * t) * sin(ac)", yc="ys + 0.24 * w + (h - ys - 0.32 * w) * t", zc="0.24 * w * (1 - 0.85 * t) * cos(ac)")
+CONE_R = "(0.05 * wt + 0.45 * wt * (1 - t))"
+CLIMB = dict(t=f"k / {BENDS - 1}", rc="wt * (0.24 - 0.17 * t)", ac="a0 + 360 * loops * t", xc="0.24 * wt * (1 - 0.85 * t) * sin(ac)", yc="ys + 0.24 * wt + (h - ys - 0.32 * wt) * t", zc="0.24 * wt * (1 - 0.85 * t) * cos(ac)")
 
 
 def clad(count, let, middle, away, lift, levels, big, salt, when):
@@ -66,24 +66,25 @@ def clad(count, let, middle, away, lift, levels, big, salt, when):
 def coat(count, levels, big, salt):
     """The same number of leaves on whichever shape was chosen."""
     round_ = dict(v=f"1 - 2 * (floor(i / tiers) + 0.5) / ceil(({count}) / tiers)", c="i % tiers", **TIER, aq="i * 137.508", fl="sqrt(1 - v * v)")
-    slope = "atan2(0.45 * w, h - ys)"
+    slope = "atan2(0.45 * wt, h - ys)"
+    climbing = f"round(0.94 * {count})"  # the spiral's body is made of many balls
     return [clad(count, round_, ["rc * 0.90 * fl * sin(aq)", "yc + rc * 0.90 * v", "rc * 0.90 * fl * cos(aq)"], "aq", "atan2(v, fl)", levels, big, salt, BALLS),
             clad(count, dict(t=f"1 - pow(1 - 0.99 * (i + 0.5) / ({count}), 0.62)", aq="i * 137.508"), [f"0.94 * {CONE_R} * sin(aq)", "ys + (h - ys) * 0.97 * t", f"0.94 * {CONE_R} * cos(aq)"], "aq", slope, levels, big, salt, CONE),
-            clad(count, dict(k=f"floor(pow(i / ({count}), 1.9) * {BENDS})", **CLIMB, v=f"2 * rand(i * 5 + {salt + 4}) - 1", aq="ac + 230 * (rand(i * 3 + 70) - 0.5)", fl="sqrt(1 - v * v)"), ["xc + rc * 0.88 * fl * sin(aq)", "yc + rc * 0.88 * v", "zc + rc * 0.88 * fl * cos(aq)"], "aq", "atan2(v, fl)", levels, f"{1.35 * big} * (1 - 0.45 * t)", salt, SPIRAL)]
+            clad(climbing, dict(k=f"floor(pow(i / ({climbing}), 1.9) * {BENDS})", **CLIMB, v=f"2 * rand(i * 5 + {salt + 4}) - 1", aq="ac + 230 * (rand(i * 3 + 70) - 0.5)", fl="sqrt(1 - v * v)"), ["xc + rc * 0.88 * fl * sin(aq)", "yc + rc * 0.88 * v", "zc + rc * 0.88 * fl * cos(aq)"], "aq", "atan2(v, fl)", levels, f"{1.35 * big} * (1 - 0.45 * t)", salt, SPIRAL)]
 
 
-topiary = recipe("tree_topiary", "Clipped tree", "Medidas usuais de jardim formal: buxo ou ligustro podado com 0,60 a 3 m de altura, bolas de 25 a 90 cm sobre haste, cone ou espiral, em canteiro ou vaso", ["w", "h", "w"],
+topiary = recipe("tree_topiary", "Clipped tree", "Medidas usuais de jardim formal: buxo ou ligustro podado com 0,60 a 3 m de altura, bolas de 25 a 90 cm sobre haste, cone ou espiral, em canteiro ou vaso", ["wide", "h", "wide"],
                  [H(1.9, 0.6, 4), length("w", "Largura", "Width", 0.8, 0.3, 2, "r"), choice("shape", "Poda", "Trim", "balls", ("balls", "Bolas", "Balls"), ("cone", "Cone", "Cone"), ("spiral", "Espiral", "Spiral")), count("tiers", "Bolas na haste", "Balls on the stem", 3, 1, 4, when=BALLS), length("stem", "Altura da haste", "Stem height", 0.35, 0.05, 1.5, "y", at=[0, 0, 0]), DENSE(0.9),
                   switch("pot", "Em vaso", "In a pot", False), LEAF("crown_dark"), BARK("bark_brown"), stuff("vase", "Vaso", "Pot", "terracotta", "clay ceramic stone", "pot")],
                  [lathe([[0.001, 0], ["pr * 0.72", 0], ["pr", "ph - 0.05"], ["pr * 1.08", "ph - 0.05"], ["pr * 1.08", "ph"], ["pr * 0.94", "ph"], ["pr * 0.90", "ph - 0.06"], [0.001, "ph - 0.06"]], [0, 0, 0], "vase", ALL, when="pot"),
-                  cyl("pr * 0.90", 0.02, [0, "ph - 0.065", 0], "soil", MID, when="pot"), lathe([["0.14 + 0.26 * w", 0.001], ["0.10 + 0.22 * w", 0.02], [0.001, 0.035]], [0, 0, 0], "soil", MID, when="!pot"),
-                  wood("0", "g0 - 0.02", "0", "0", "h - 0.12 * w", "0", "0.014 + 0.022 * w", "0.006 + 0.012 * w", "bark", ALL),
+                  cyl("pr * 0.90", 0.02, [0, "ph - 0.065", 0], "soil", MID, when="pot"), lathe([["min(0.14 + 0.26 * wide, 0.47 * wide)", 0.001], ["min(0.10 + 0.22 * wide, 0.36 * wide)", 0.02], [0.001, 0.035]], [0, 0, 0], "soil", MID, when="!pot"),
+                  wood("0", "g0 - 0.02", "0", "0", "h - 0.12 * wide", "0", "0.014 + 0.022 * wide", "0.006 + 0.012 * wide", "bark", ALL),
                   ball("rc * 0.90", [0, "yc", 0], "leaf", ALL, let=dict(c="i", **TIER), count="tiers", when=BALLS),
-                  lathe([[0.001, "ys"], ["0.44 * w", "ys + 0.02"], ["0.46 * w", "ys + 0.05"], ["0.045 * w", "h - 0.03"], [0.001, "h - 0.01"]], [0, 0, 0], "leaf", ALL, when=CONE),
+                  lathe([[0.001, "ys"], ["0.44 * wt", "ys + 0.02"], ["0.46 * wt", "ys + 0.05"], ["0.045 * wt", "h - 0.03"], [0.001, "h - 0.01"]], [0, 0, 0], "leaf", ALL, when=CONE),
                   ball("rc * 0.90", ["xc", "yc", "zc"], "leaf", ALL, let=dict(k="i", **CLIMB), count=BENDS, when=SPIRAL),
                   coat("round(dense * 330)", MID, 1, 100), coat("round(dense * 160)", NEAR, 0.72, 900), coat("round(dense * 90)", FAR, 1.7, 1700)],
-                 dict(ph="pot ? clamp(0.32 * w + 0.1, 0.16, 0.6) : 0", pr="0.12 + 0.30 * w", g0="pot ? ph - 0.05 : 0", ys="min(g0 + stem, 0.5 * h)", rr="min(w / 2, (h - ys) / (1 + 1.72 * (1 - pow(0.78, tiers - 1)) / 0.22 + pow(0.78, tiers - 1)))", loops="clamp(round((h - ys) / w * 1.5), 1, 5)", a0="360 * rand(3)", cs="0.06 + 0.14 * w"),
-                 over="0.2 + 0.9 * cs", loose=True, below=0.04)
+                 dict(wt="min(w, h)", ph="pot ? clamp(0.32 * wt + 0.1, 0.16, 0.6) : 0", g0="pot ? ph - 0.05 : 0", ys="min(g0 + stem, 0.5 * h)", rr="min(wt / 2, (h - ys) / (1 + 1.72 * (1 - pow(0.78, tiers - 1)) / 0.22 + pow(0.78, tiers - 1)))", wide="shape == 0 ? min(wt, 2.5 * rr) : wt", pr="min(0.12 + 0.30 * wide, 0.46 * wide)", loops="clamp(round((h - ys) / wt * 1.5), 1, 5)", a0="360 * rand(3)", cs="0.06 + 0.14 * wide"),
+                 over="0.07 + 0.55 * cs", loose=True, below=0.04)
 
 # ------------------------------------------------------------------ small ones
 bonsai_let, bonsai_parts = spreading("smallleaf", high="h - g0", first=dict(tw="clamp(0.62 * w, 0.12, 0.6)", td="clamp(0.42 * w, 0.09, 0.42)", th="clamp(0.10 * h + 0.012, 0.03, 0.09)", g0="th + 0.006"),

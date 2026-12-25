@@ -164,7 +164,7 @@ def floor_pan(tip, wall_z, x="0"):
 
 
 parts, sums, moves = floor_pan("d / 2", "-d / 2")
-toilet = recipe("toilet", "Toilet", M + "bacia com caixa acoplada de 36 a 46 cm por 66 a 78 cm e 76 a 82 cm de altura, assento a 40-44 cm, saída do esgoto a 30 cm da parede, válvula de descarga a 1,00-1,10 m", ["w", "flush == 0 ? h : 1.1", "d"],
+toilet = recipe("toilet", "Toilet", M + "bacia com caixa acoplada de 36 a 46 cm por 66 a 78 cm e 76 a 82 cm de altura, assento a 40-44 cm, saída do esgoto a 30 cm da parede, válvula de descarga a 1,00-1,10 m", ["flush == 0 ? w : min(w, 2 * hw + 0.01)", "flush == 0 ? h : 1.1", "d"],
     [W(0.45, 0.36, 0.5), D(0.7, 0.66, 0.8), H(0.8, 0.7, 0.95, "Altura da caixa", "Cistern height", when="flush == 0"), SIT(0.42, 0.36, 0.46), FLUSH("cistern"), FOOT, WARE(), SEAT, CHROME("Botão e metais", "Button and fittings")],
     plain_today(parts, puff("hw * 1.95", 0.4, 0.5, [0, 0, 0.08], "ware"), box(0.22, 0.16, 0.42, [0, 0, -0.04], "ware", round=0.05), box(0.24, 0.1, 0.24, [0, 0.29, -0.2], "ware", round=0.02), puff("hw * 2 + 0.01", 0.03, 0.46, [0, 0.4, 0.11], "seat"), puff("hw * 2", 0.026, 0.45, [0, 0.428, 0.11], "seat"), box("w - 0.012", "h - 0.43", 0.17, [0, 0.396, "-d / 2 + 0.097"], "ware", round=0.04), box("w", 0.03, 0.18, [0, "h - 0.034", "-d / 2 + 0.097"], "ware", round=0.012), cyl(0.024, 0.004, [0, "h - 0.004", "-d / 2 + 0.097"], "metal")),
     dict(hw="clamp(w * 0.41, 0.165, 0.19)", cw="w - 0.004", ch="h", rim="sit - 0.022", **FEET, **sums), against="inside", clear=dict(front=0.6), today=dict(kind="toilet", set=dict(w=0.45, d=0.7, h=0.8)), moving=moves,

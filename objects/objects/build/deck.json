@@ -32,7 +32,7 @@
   {"id": "run", "is": "way == 0 ? w : d"},
   {"id": "nb", "is": "max(2, floor((across + gap) / (board + gap) + 0.5))"},
   {"id": "bw", "is": "(across + gap) / nb - gap"},
-  {"id": "np", "is": "max(1, ceil(run / 3.6))"},
+  {"id": "np", "is": "max(1, ceil(run / (nb > 70 ? 4.5 : 3.6)))"},
   {"id": "nj", "is": "max(2, ceil((run - 0.11) / 0.48) + 1)"},
   {"id": "jh", "is": "clamp(h - 0.075, 0.03, 0.11)"},
   {"id": "ph", "is": "h - 0.026 - jh - 0.03"},

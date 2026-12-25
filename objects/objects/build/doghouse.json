@@ -24,15 +24,15 @@
   {"id": "wb", "is": "w - 0.1"},
   {"id": "db", "is": "d - 0.13"},
   {"id": "y0", "is": "0.055"},
-  {"id": "slope_", "is": "33"},
+  {"id": "slope_", "is": "min(33, atan2(h - 0.32, wb / 2))"},
   {"id": "yg", "is": "h - 0.012 - 0.022 / cos(slope_) - 0.001"},
   {"id": "he", "is": "yg - wb / 2 * tan(slope_)"},
   {"id": "rows", "is": "max(2, round((he - y0) / 0.095))"},
   {"id": "rise_", "is": "(he - y0) / rows"},
   {"id": "peaks", "is": "max(1, round((yg - he) / 0.095))"},
   {"id": "peak_", "is": "(yg - he) / peaks"},
-  {"id": "r", "is": "min(door / 2, wb / 2 - 0.075)"},
-  {"id": "sp", "is": "clamp(he - r * 0.4, y0 + 0.06, he)"}
+  {"id": "r", "is": "min(min(door / 2, wb / 2 - 0.075), (yg - y0 - 0.06) * cos(slope_) - 0.05)"},
+  {"id": "sp", "is": "clamp(he - r * 0.4, y0 + 0.06, min(he, yg - (r + 0.05) / cos(slope_)))"}
  ],
  "parts": [
   {"shape": "box", "size": [0.06, 0.055, "db - 0.06"], "at": ["(i % 2 == 0 ? -1 : 1) * (wb / 2 - 0.09)", 0, "zh"], "count": 2, "round": 0.004, "grain": "z", "material": "wood", "levels": [0, 1]},

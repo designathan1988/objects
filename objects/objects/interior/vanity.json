@@ -26,9 +26,10 @@
   {"id": "gw", "is": "glassy == 0 ? min(w - 0.1, max(0.5, tall * 1.05)) : min(w - 0.04, 1.2)"},
   {"id": "zm", "is": "zt - d / 2 + 0.03"},
   {"id": "zs", "is": "deep / 2 - 0.185"},
+  {"id": "mt", "is": "glassy == 1 ? min(tall, w) : tall"},
   {"id": "nv", "is": "max(3, round(tall / 0.17))"},
   {"id": "nt", "is": "max(2, round(gw / 0.17) - 1)"},
-  {"id": "top_y", "is": "h + tall + (glassy == 0 ? 0.004 : glassy == 1 ? 0.03 : 0.02)"},
+  {"id": "top_y", "is": "h + mt + (glassy == 0 ? 0.004 : glassy == 1 ? 0.03 : 0.02)"},
   {"id": "pull", "is": "0"}
  ],
  "parts": [
@@ -50,9 +51,9 @@
   {"shape": "box", "size": ["gw - 0.15", "tall - 0.15", 0.002], "at": [0, "h + 0.079", "zm + 0.015"], "hide": ["back"], "material": "mirror_clean", "levels": [0, 2], "when": "glassy == 0"},
   {"shape": "cyl", "let": [{"id": "bx", "is": "i < 2 * nv ? (i < nv ? -1 : 1) * (gw / 2 - 0.0375) : -gw / 2 + 0.0375 + (gw - 0.075) * (i - 2 * nv + 1) / (nt + 1)"}, {"id": "by", "is": "i < 2 * nv ? h + 0.0355 + (tall - 0.075) * (i % nv) / (nv - 1) : h + tall - 0.0435"}], "size": [0.016, 0.012, 0.016], "at": ["bx", "by", "zm + 0.014"], "count": "2 * nv + nt", "turn": [90, 0, 0], "material": "metal", "levels": [0, 0], "when": "glassy == 0"},
   {"shape": "ball", "size": [0.021], "at": ["i < 2 * nv ? (i < nv ? -1 : 1) * (gw / 2 - 0.0375) : -gw / 2 + 0.0375 + (gw - 0.075) * (i - 2 * nv + 1) / (nt + 1)", "i < 2 * nv ? h + 0.0415 + (tall - 0.075) * (i % nv) / (nv - 1) : h + tall - 0.0375", "zm + 0.038"], "count": "2 * nv + nt", "material": "bulb_warm", "levels": [0, 1], "when": "glassy == 0"},
-  {"shape": "cyl", "size": ["tall / 2", 0.018, "tall / 2"], "at": [0, "h + 0.03 + tall / 2 - 0.009", "zm"], "turn": [90, 0, 0], "round": 0.003, "material": "metal", "levels": [0, 2], "when": "glassy == 1"},
-  {"shape": "cyl", "size": ["tall / 2 - 0.006", 0.002, "tall / 2 - 0.006"], "at": [0, "h + 0.03 + tall / 2 - 0.001", "zm + 0.0101"], "turn": [90, 0, 0], "material": "lamp_strip", "levels": [0, 2], "when": "glassy == 1"},
-  {"shape": "cyl", "size": ["tall / 2 - 0.034", 0.0022, "tall / 2 - 0.034"], "at": [0, "h + 0.03 + tall / 2 - 0.0011", "zm + 0.0123"], "turn": [90, 0, 0], "material": "mirror_clean", "levels": [0, 2], "when": "glassy == 1"},
+  {"shape": "cyl", "size": ["mt / 2", 0.018, "mt / 2"], "at": [0, "h + 0.03 + mt / 2 - 0.009", "zm"], "turn": [90, 0, 0], "round": 0.003, "material": "metal", "levels": [0, 2], "when": "glassy == 1"},
+  {"shape": "cyl", "size": ["mt / 2 - 0.006", 0.002, "mt / 2 - 0.006"], "at": [0, "h + 0.03 + mt / 2 - 0.001", "zm + 0.0101"], "turn": [90, 0, 0], "material": "lamp_strip", "levels": [0, 2], "when": "glassy == 1"},
+  {"shape": "cyl", "size": ["mt / 2 - 0.034", 0.0022, "mt / 2 - 0.034"], "at": [0, "h + 0.03 + mt / 2 - 0.0011", "zm + 0.0123"], "turn": [90, 0, 0], "material": "mirror_clean", "levels": [0, 2], "when": "glassy == 1"},
   {"shape": "box", "size": [0.16, 0.012, 0.09], "at": [0, "h", "zm + 0.012"], "round": 0.004, "material": "metal", "levels": [0, 1], "when": "glassy == 1"},
   {"shape": "box", "size": [0.03, 0.05, 0.012], "at": [0, "h + 0.01", "zm - 0.012"], "material": "metal", "levels": [0, 1], "when": "glassy == 1"},
   {"shape": "box", "size": ["i == 1 ? gw * 0.5 : gw * 0.25 - 0.003", "tall", 0.022], "at": ["(i - 1) * gw * 0.3755", "h + 0.02", "zm"], "count": 3, "round": 0.004, "grain": "y", "moves": "leaf", "material": "body", "levels": [0, 2], "when": "glassy == 2"},
@@ -75,7 +76,7 @@
  ],
  "lights": [
   {"at": ["(i - 0.5) * gw * 0.9", "h + tall * 0.6", "zm + 0.08"], "lumens": 350, "kelvin": 3000, "count": "glassy == 0 ? 2 : 0"},
-  {"at": [0, "h + 0.03 + tall / 2", "zm + 0.1"], "lumens": 600, "kelvin": 3500, "when": "glassy == 1"}
+  {"at": [0, "h + 0.03 + mt / 2", "zm + 0.1"], "lumens": 600, "kelvin": 3500, "when": "glassy == 1"}
  ],
  "anchors": [
   {"id": "seat", "kind": "sit", "at": [0, 0.46, "zs"], "face": 180, "when": "stool"},

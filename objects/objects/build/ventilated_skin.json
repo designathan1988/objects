@@ -22,7 +22,7 @@
  "let": [
   {"id": "big", "is": "max(1, sqrt(w * h / (pw0 * ph0 * 165)))"},
   {"id": "cols", "is": "max(1, round(w / (pw0 * big)))"},
-  {"id": "rows", "is": "max(1, min(floor(330 / (cols + 1)), round(h / (ph0 * big))))"},
+  {"id": "rows", "is": "max(1, min(floor(196 / (cols + (lay > 0))), round(h / (ph0 * big))))"},
   {"id": "pw", "is": "w / cols"},
   {"id": "ph", "is": "h / rows"},
   {"id": "rl", "is": "mix > 0 ? relief : 0"},

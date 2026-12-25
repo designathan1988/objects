@@ -18,8 +18,10 @@
   {"id": "mix", "name": {"pt": "Quanto da segunda cor", "en": "Share of the second colour"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.25, "when": "kind != 1"}
  ],
  "let": [
-  {"id": "cols", "is": "max(1, round(len / bay))"},
-  {"id": "rows", "is": "max(1, round(h / tall))"},
+  {"id": "big", "is": "max(1, sqrt(len * h / (bay * tall * 170)))"},
+  {"id": "cols", "is": "max(1, round(len / (bay * big)))"},
+  {"id": "rows", "is": "max(1, round(h / (tall * big)))"},
+  {"id": "ng", "is": "clamp(floor(560 / (cols * rows)) - 1, 1, 7)"},
   {"id": "pw", "is": "len / cols"},
   {"id": "ph", "is": "h / rows"},
   {"id": "cell_f", "is": "max(0.4, sqrt(len * h / 110))"},
@@ -30,9 +32,9 @@
  ],
  "parts": [
   {"shape": "box", "size": ["len", "h", 0.004], "at": [0, 0, "-t / 2 + 0.002"], "hide": ["left", "right", "back"], "material": "felt", "levels": [0, 1]},
-  {"shape": "box", "size": ["pw - gap", "ph - gap", "t - 0.004"], "at": ["-len / 2 + pw * (i % cols + 0.5)", "ph * floor(i / cols) + gap / 2", 0.002], "count": "kind != 1 ? min(480, cols * rows) : 0", "when": "rand(i + 40) >= mix", "round": 0.007, "hide": ["back"], "grain": "y", "material": "front", "levels": [0, 2]},
-  {"shape": "box", "size": ["pw - gap", "ph - gap", "t - 0.004"], "at": ["-len / 2 + pw * (i % cols + 0.5)", "ph * floor(i / cols) + gap / 2", 0.002], "count": "kind != 1 ? min(480, cols * rows) : 0", "when": "rand(i + 40) < mix", "round": 0.007, "hide": ["back"], "grain": "y", "material": "second", "levels": [0, 2]},
-  {"shape": "box", "size": [0.003, "ph - gap - 0.02", 0.0012], "at": ["-len / 2 + pw * (floor(i / 7) % cols + 0.5) + (pw - gap) * ((i % 7 + 1) / 8 - 0.5)", "ph * floor(i / 7 / cols) + gap / 2 + 0.01", "t / 2 + 0.0001"], "count": "kind == 2 ? min(500, cols * rows * 7) : 0", "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": ["pw - gap", "ph - gap", "t - 0.004"], "at": ["-len / 2 + pw * (i % cols + 0.5)", "ph * floor(i / cols) + gap / 2", 0.002], "count": "kind != 1 ? cols * rows : 0", "when": "rand(i + 40) >= mix", "round": 0.007, "hide": ["back"], "grain": "y", "material": "front", "levels": [0, 2]},
+  {"shape": "box", "size": ["pw - gap", "ph - gap", "t - 0.004"], "at": ["-len / 2 + pw * (i % cols + 0.5)", "ph * floor(i / cols) + gap / 2", 0.002], "count": "kind != 1 ? cols * rows : 0", "when": "rand(i + 40) < mix", "round": 0.007, "hide": ["back"], "grain": "y", "material": "second", "levels": [0, 2]},
+  {"shape": "box", "size": [0.003, "ph - gap - 0.02", 0.0012], "at": ["-len / 2 + pw * (floor(i / ng) % cols + 0.5) + (pw - gap) * ((i % ng + 1) / (ng + 1) - 0.5)", "ph * floor(i / ng / cols) + gap / 2 + 0.01", "t / 2 + 0.0001"], "count": "kind == 2 ? cols * rows * ng : 0", "material": "shadow_gap", "levels": [0, 0]},
   {"shape": "prism", "size": ["fh - 0.004"], "points": [["-fw / 8", "t * 0.05"], [0, "-t / 2"], ["fw / 8", "t * 0.05"]], "at": ["-len / 2 + fw * (floor(i / 4) % wc + (i % 4 + 0.5) / 4)", "fh * floor(i / 4 / wc) + 0.002 + (fh - 0.004) / 2", 0], "turn": [-90, 0, 0], "count": "kind == 1 ? min(500, wc * wr * 4) : 0", "when": "(floor(i / 4) % wc + floor(i / 4 / wc)) % 2 == 0", "material": "rubber", "levels": [0, 1]},
   {"shape": "prism", "size": ["fw - 0.004"], "points": [["-t * 0.05", "-fh / 8"], ["t / 2", 0], ["-t * 0.05", "fh / 8"]], "at": ["-len / 2 + fw * (floor(i / 4) % wc + 0.5)", "fh * (floor(i / 4 / wc) + (i % 4 + 0.5) / 4)", 0], "turn": [0, -90, 0], "count": "kind == 1 ? min(500, wc * wr * 4) : 0", "when": "(floor(i / 4) % wc + floor(i / 4 / wc)) % 2 == 1", "material": "rubber", "levels": [0, 1]},
   {"shape": "box", "size": ["len", "h", "t * 0.45"], "at": [0, 0, "-t * 0.275"], "when": "kind == 1", "hide": ["left", "right", "back"], "material": "rubber", "levels": [0, 2]}

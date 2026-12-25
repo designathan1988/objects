@@ -3,8 +3,8 @@
  "name": {"pt": "Exaustor eólico", "en": "Turbine ventilator"},
  "group": "build.roof_gear",
  "place": "roof",
- "source": "Medidas de mercado: exaustor eólico de 30 cm a 1,00 m de garganta (24 polegadas o mais usado), alumínio, 24 a 40 aletas, vazão de 1.000 a 4.000 m3/h, base plana ou com a inclinação da telha",
- "box": ["w", "h", "w"],
+ "source": "Medidas de mercado: exaustor eólico de 30 cm a 1,00 m de garganta (24 polegadas o mais usado), alumínio, 24 a 40 aletas, vazão de 1.000 a 4.000 m3/hh, base plana ou com a inclinação da telha",
+ "box": ["w", "hh", "w"],
  "over": 0.05,
  "loose": true,
  "params": [
@@ -16,8 +16,10 @@
  ],
  "let": [
   {"id": "rv", "is": "w / 2 - 0.02"},
-  {"id": "ht", "is": "min(w * 0.6, (h - w * 0.5 * sin(tilt)) * 0.66)"},
-  {"id": "yt", "is": "h - ht * 1.11"},
+  {"id": "lift", "is": "w * (0.5 * sin(tilt) + 0.3 * tan(tilt))"},
+  {"id": "hh", "is": "max(h, lift + w * 0.25)"},
+  {"id": "ht", "is": "min(min(w * 0.6, (hh - w * 0.5 * sin(tilt)) * 0.66), (hh - lift) / 1.11)"},
+  {"id": "yt", "is": "hh - ht * 1.11"},
   {"id": "rn", "is": "rv * 0.6"},
   {"id": "nv", "is": "clamp(round(rv * 6.28 / 0.085), 16, 48)"},
   {"id": "sp", "is": "360 / nv * 1.45"},
@@ -43,6 +45,6 @@
  ],
  "facts": [
   {"id": "vanes", "name": {"pt": "Aletas", "en": "Vanes"}, "is": "nv", "unit": "count"},
-  {"id": "flow", "name": {"pt": "Vazão com vento de 15 km/h (m3/h)", "en": "Flow in a 15 km/h wind (m3/h)"}, "is": "pi * rn * rn * 14400", "unit": "count"}
+  {"id": "flow", "name": {"pt": "Vazão com vento de 15 km/hh (m3/hh)", "en": "Flow in a 15 km/hh wind (m3/hh)"}, "is": "pi * rn * rn * 14400", "unit": "count"}
  ]
 }

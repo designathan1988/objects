@@ -4,8 +4,8 @@
  "group": "build.structure",
  "place": "structure",
  "source": "Proporções clássicas: toscana com 7 diâmetros de altura, dórica 8, jônica 9, coríntia 10; fuste afina 1/6 no topo, com 20 a 24 caneluras",
- "box": ["w * 1.4", "h", "w * 1.4"],
- "over": "w * 0.04",
+ "box": ["dm * 1.4", "h", "dm * 1.4"],
+ "over": "dm * 0.04",
  "loose": true,
  "params": [
   {"id": "w", "name": {"pt": "Diâmetro", "en": "Diameter"}, "type": "length", "unit": "m", "min": 0.2, "max": 1.2, "step": 0.001, "default": 0.36, "handle": {"axis": "r", "still": "middle"}},
@@ -15,30 +15,31 @@
   {"id": "body", "name": {"pt": "Pedra", "en": "Stone"}, "type": "material", "kinds": ["stone", "wall", "wood"], "default": "marble_white"}
  ],
  "let": [
-  {"id": "y0", "is": "order == 1 ? 0 : w * 0.48"},
-  {"id": "ch", "is": "order < 2 ? w * 0.5 : order == 2 ? w * 0.56 : w * 1.1"},
+  {"id": "dm", "is": "min(w, h / 2.4)"},
+  {"id": "y0", "is": "order == 1 ? 0 : dm * 0.48"},
+  {"id": "ch", "is": "order < 2 ? dm * 0.5 : order == 2 ? dm * 0.56 : dm * 1.1"},
   {"id": "sh", "is": "h - y0 - ch"}
  ],
  "parts": [
-  {"shape": "box", "size": ["w * 1.4", "w * 0.18", "w * 1.4"], "at": [0, 0, 0], "round": 0.004, "when": "order != 1", "material": "body", "levels": [0, 2]},
-  {"shape": "lathe", "points": [["w * 0.45", 0], ["w * 0.68", 0], ["w * 0.7", "w * 0.05"], ["w * 0.68", "w * 0.1"], ["w * 0.58", "w * 0.13"], ["w * 0.56", "w * 0.18"], ["w * 0.62", "w * 0.21"], ["w * 0.62", "w * 0.26"], ["w * 0.52", "w * 0.3"], ["w * 0.45", "w * 0.3"]], "at": [0, "w * 0.18", 0], "when": "order != 1", "material": "body", "levels": [0, 1]},
-  {"shape": "lathe", "points": [["0.01", 0], ["w / 2", 0], ["w * 0.505", "sh * 0.3"], ["w * 0.47", "sh * 0.7"], ["w * 0.42", "sh"], ["0.01", "sh"]], "at": [0, "y0", 0], "material": "body", "levels": [0, 2]},
-  {"shape": "tube", "path": [["w * 0.494", 0, 0], ["w * 0.501", "sh * 0.3", 0], ["w * 0.466", "sh * 0.7", 0], ["w * 0.42", "sh * 0.97", 0]], "at": [0, "y0 + 0.01", 0], "radius": "w * 0.026", "section": "square", "turn": [0, "i * 360 / 14", 0], "count": "flutes ? 14 : 0", "material": "body", "levels": [0, 0]},
-  {"shape": "lathe", "points": [["w * 0.4", 0], ["w * 0.42", 0], ["w * 0.46", "w * 0.04"], ["w * 0.42", "w * 0.08"], ["w * 0.42", "w * 0.14"], ["w * 0.6", "ch - w * 0.16"], ["w * 0.6", "ch - w * 0.13"], ["w * 0.4", "ch - w * 0.13"]], "at": [0, "y0 + sh", 0], "when": "order < 2", "material": "body", "levels": [0, 1]},
-  {"shape": "box", "size": ["w * 1.3", "w * 0.14", "w * 1.3"], "at": [0, "h - w * 0.14", 0], "round": 0.004, "material": "body", "levels": [0, 2]},
-  {"shape": "lathe", "points": [["w * 0.2", 0], ["w * 0.44", 0], ["w * 0.47", "w * 0.04"], ["w * 0.52", "w * 0.12"], ["w * 0.5", "ch - w * 0.13"], ["w * 0.2", "ch - w * 0.13"]], "at": [0, "y0 + sh", 0], "when": "order == 2", "material": "body", "levels": [0, 1]},
-  {"shape": "box", "size": ["w * 0.84", "ch", "w * 0.84"], "at": [0, "y0 + sh", 0], "hide": ["top", "bottom"], "material": "body", "levels": [2, 2]},
-  {"shape": "box", "size": ["w * 1.0", "w * 0.3", "w * 1.0"], "at": [0, "w * 0.18", 0], "when": "order != 1", "hide": ["bottom"], "material": "body", "levels": [2, 2]},
-  {"shape": "box", "size": ["w * 1.12", "w * 0.12", "w * 0.98"], "at": [0, "h - w * 0.26", 0], "when": "order == 2", "round": 0.004, "material": "body", "levels": [0, 2]},
-  {"shape": "cyl", "size": ["w * 0.2", "w * 1.0", "w * 0.2"], "at": ["(i == 0 ? -1 : 1) * w * 0.52", "h - w * 0.36 - w * 0.5", 0], "count": "order == 2 ? 2 : 0", "turn": [90, 0, 0], "material": "body", "levels": [0, 2]},
-  {"shape": "tube", "path": [["w * 0.1700 * cos(0)", "w * 0.1700 * sin(0)", 0], ["w * 0.1579 * cos(60)", "w * 0.1579 * sin(60)", 0], ["w * 0.1457 * cos(120)", "w * 0.1457 * sin(120)", 0], ["w * 0.1336 * cos(180)", "w * 0.1336 * sin(180)", 0], ["w * 0.1214 * cos(240)", "w * 0.1214 * sin(240)", 0], ["w * 0.1093 * cos(300)", "w * 0.1093 * sin(300)", 0], ["w * 0.0971 * cos(360)", "w * 0.0971 * sin(360)", 0], ["w * 0.0850 * cos(420)", "w * 0.0850 * sin(420)", 0], ["w * 0.0729 * cos(480)", "w * 0.0729 * sin(480)", 0], ["w * 0.0607 * cos(540)", "w * 0.0607 * sin(540)", 0], ["w * 0.0486 * cos(600)", "w * 0.0486 * sin(600)", 0], ["w * 0.0364 * cos(660)", "w * 0.0364 * sin(660)", 0], ["w * 0.0243 * cos(720)", "w * 0.0243 * sin(720)", 0]], "at": ["(i % 2 == 0 ? -1 : 1) * w * 0.52", "h - w * 0.36", "(i < 2 ? -1 : 1) * w * 0.5"], "radius": "w * 0.022", "count": "order == 2 ? 4 : 0", "material": "body", "levels": [0, 0]},
-  {"shape": "lathe", "points": [["w * 0.2", 0], ["w * 0.42", 0], ["w * 0.42", "ch * 0.55"], ["w * 0.56", "ch - w * 0.14"], ["w * 0.2", "ch - w * 0.14"]], "at": [0, "y0 + sh", 0], "when": "order == 3", "material": "body", "levels": [0, 1]},
-  {"shape": "sheet", "size": [0.012], "points": [["-w * 0.13", 0, "w * 0.42"], ["w * 0.13", 0, "w * 0.42"], ["w * 0.10400000000000001", "ch * 0.36", "w * 0.56"], ["-w * 0.10400000000000001", "ch * 0.36", "w * 0.56"]], "at": [0, "y0 + sh", 0], "flat": true, "turn": [0, "i * 45 + 0", 0], "count": "order == 3 ? 8 : 0", "material": "body", "levels": [0, 1]},
-  {"shape": "sheet", "size": [0.012], "points": [["-w * 0.12", 0, "w * 0.42"], ["w * 0.12", 0, "w * 0.42"], ["w * 0.096", "ch * 0.66", "w * 0.6"], ["-w * 0.096", "ch * 0.66", "w * 0.6"]], "at": [0, "y0 + sh", 0], "flat": true, "turn": [0, "i * 45 + 22.5", 0], "count": "order == 3 ? 8 : 0", "material": "body", "levels": [0, 1]},
-  {"shape": "ball", "size": ["w * 0.055"], "at": ["w * 0.58 * sin(i * 22.5)", "y0 + sh + ch * (i % 2 == 0 ? 0.36 : 0.66)", "w * 0.58 * cos(i * 22.5)"], "count": "order == 3 ? 16 : 0", "material": "body", "levels": [0, 0]},
-  {"shape": "cyl", "size": ["w * 0.1", "w * 0.1", "w * 0.1"], "at": ["(i % 2 == 0 ? -1 : 1) * w * 0.5", "h - w * 0.26 - w * 0.02", "(i < 2 ? -1 : 1) * w * 0.5"], "count": "order == 3 ? 4 : 0", "material": "body", "levels": [0, 1]}
+  {"shape": "box", "size": ["dm * 1.4", "dm * 0.18", "dm * 1.4"], "at": [0, 0, 0], "round": 0.004, "when": "order != 1", "material": "body", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["dm * 0.45", 0], ["dm * 0.68", 0], ["dm * 0.7", "dm * 0.05"], ["dm * 0.68", "dm * 0.1"], ["dm * 0.58", "dm * 0.13"], ["dm * 0.56", "dm * 0.18"], ["dm * 0.62", "dm * 0.21"], ["dm * 0.62", "dm * 0.26"], ["dm * 0.52", "dm * 0.3"], ["dm * 0.45", "dm * 0.3"]], "at": [0, "dm * 0.18", 0], "when": "order != 1", "material": "body", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["0.01", 0], ["dm / 2", 0], ["dm * 0.505", "sh * 0.3"], ["dm * 0.47", "sh * 0.7"], ["dm * 0.42", "sh"], ["0.01", "sh"]], "at": [0, "y0", 0], "material": "body", "levels": [0, 2]},
+  {"shape": "tube", "path": [["dm * 0.494", 0, 0], ["dm * 0.501", "sh * 0.3", 0], ["dm * 0.466", "sh * 0.7", 0], ["dm * 0.42", "sh * 0.97", 0]], "at": [0, "y0 + 0.01", 0], "radius": "dm * 0.026", "section": "square", "turn": [0, "i * 360 / 14", 0], "count": "flutes ? 14 : 0", "material": "body", "levels": [0, 0]},
+  {"shape": "lathe", "points": [["dm * 0.4", 0], ["dm * 0.42", 0], ["dm * 0.46", "dm * 0.04"], ["dm * 0.42", "dm * 0.08"], ["dm * 0.42", "dm * 0.14"], ["dm * 0.6", "ch - dm * 0.16"], ["dm * 0.6", "ch - dm * 0.13"], ["dm * 0.4", "ch - dm * 0.13"]], "at": [0, "y0 + sh", 0], "when": "order < 2", "material": "body", "levels": [0, 1]},
+  {"shape": "box", "size": ["dm * 1.3", "dm * 0.14", "dm * 1.3"], "at": [0, "h - dm * 0.14", 0], "round": 0.004, "material": "body", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["dm * 0.2", 0], ["dm * 0.44", 0], ["dm * 0.47", "dm * 0.04"], ["dm * 0.52", "dm * 0.12"], ["dm * 0.5", "ch - dm * 0.13"], ["dm * 0.2", "ch - dm * 0.13"]], "at": [0, "y0 + sh", 0], "when": "order == 2", "material": "body", "levels": [0, 1]},
+  {"shape": "box", "size": ["dm * 0.84", "ch", "dm * 0.84"], "at": [0, "y0 + sh", 0], "hide": ["top", "bottom"], "material": "body", "levels": [2, 2]},
+  {"shape": "box", "size": ["dm * 1.0", "dm * 0.3", "dm * 1.0"], "at": [0, "dm * 0.18", 0], "when": "order != 1", "hide": ["bottom"], "material": "body", "levels": [2, 2]},
+  {"shape": "box", "size": ["dm * 1.12", "dm * 0.12", "dm * 0.98"], "at": [0, "h - dm * 0.26", 0], "when": "order == 2", "round": 0.004, "material": "body", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["dm * 0.2", "dm * 1.0", "dm * 0.2"], "at": ["(i == 0 ? -1 : 1) * dm * 0.52", "h - dm * 0.36 - dm * 0.5", 0], "count": "order == 2 ? 2 : 0", "turn": [90, 0, 0], "material": "body", "levels": [0, 2]},
+  {"shape": "tube", "path": [["dm * 0.1700 * cos(0)", "dm * 0.1700 * sin(0)", 0], ["dm * 0.1579 * cos(60)", "dm * 0.1579 * sin(60)", 0], ["dm * 0.1457 * cos(120)", "dm * 0.1457 * sin(120)", 0], ["dm * 0.1336 * cos(180)", "dm * 0.1336 * sin(180)", 0], ["dm * 0.1214 * cos(240)", "dm * 0.1214 * sin(240)", 0], ["dm * 0.1093 * cos(300)", "dm * 0.1093 * sin(300)", 0], ["dm * 0.0971 * cos(360)", "dm * 0.0971 * sin(360)", 0], ["dm * 0.0850 * cos(420)", "dm * 0.0850 * sin(420)", 0], ["dm * 0.0729 * cos(480)", "dm * 0.0729 * sin(480)", 0], ["dm * 0.0607 * cos(540)", "dm * 0.0607 * sin(540)", 0], ["dm * 0.0486 * cos(600)", "dm * 0.0486 * sin(600)", 0], ["dm * 0.0364 * cos(660)", "dm * 0.0364 * sin(660)", 0], ["dm * 0.0243 * cos(720)", "dm * 0.0243 * sin(720)", 0]], "at": ["(i % 2 == 0 ? -1 : 1) * dm * 0.52", "h - dm * 0.36", "(i < 2 ? -1 : 1) * dm * 0.5"], "radius": "dm * 0.022", "count": "order == 2 ? 4 : 0", "material": "body", "levels": [0, 0]},
+  {"shape": "lathe", "points": [["dm * 0.2", 0], ["dm * 0.42", 0], ["dm * 0.42", "ch * 0.55"], ["dm * 0.56", "ch - dm * 0.14"], ["dm * 0.2", "ch - dm * 0.14"]], "at": [0, "y0 + sh", 0], "when": "order == 3", "material": "body", "levels": [0, 1]},
+  {"shape": "sheet", "size": [0.012], "points": [["-dm * 0.13", 0, "dm * 0.42"], ["dm * 0.13", 0, "dm * 0.42"], ["dm * 0.10400000000000001", "ch * 0.36", "dm * 0.56"], ["-dm * 0.10400000000000001", "ch * 0.36", "dm * 0.56"]], "at": [0, "y0 + sh", 0], "flat": true, "turn": [0, "i * 45 + 0", 0], "count": "order == 3 ? 8 : 0", "material": "body", "levels": [0, 1]},
+  {"shape": "sheet", "size": [0.012], "points": [["-dm * 0.12", 0, "dm * 0.42"], ["dm * 0.12", 0, "dm * 0.42"], ["dm * 0.096", "ch * 0.66", "dm * 0.6"], ["-dm * 0.096", "ch * 0.66", "dm * 0.6"]], "at": [0, "y0 + sh", 0], "flat": true, "turn": [0, "i * 45 + 22.5", 0], "count": "order == 3 ? 8 : 0", "material": "body", "levels": [0, 1]},
+  {"shape": "ball", "size": ["dm * 0.055"], "at": ["dm * 0.58 * sin(i * 22.5)", "y0 + sh + ch * (i % 2 == 0 ? 0.36 : 0.66)", "dm * 0.58 * cos(i * 22.5)"], "count": "order == 3 ? 16 : 0", "material": "body", "levels": [0, 0]},
+  {"shape": "cyl", "size": ["dm * 0.1", "dm * 0.1", "dm * 0.1"], "at": ["(i % 2 == 0 ? -1 : 1) * dm * 0.5", "h - dm * 0.26 - dm * 0.02", "(i < 2 ? -1 : 1) * dm * 0.5"], "count": "order == 3 ? 4 : 0", "material": "body", "levels": [0, 1]}
  ],
  "facts": [
-  {"id": "ratio", "name": {"pt": "Altura em diâmetros", "en": "Height in diameters"}, "is": "h / w", "unit": "count"}
+  {"id": "ratio", "name": {"pt": "Altura em diâmetros", "en": "Height in diameters"}, "is": "h / dm", "unit": "count"}
  ]
 }

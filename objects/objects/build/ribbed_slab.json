@@ -16,18 +16,20 @@
   {"id": "body", "name": {"pt": "Material", "en": "Material"}, "type": "material", "kinds": ["stone", "wall", "masonry"], "default": "concrete_fair"}
  ],
  "let": [
+  {"id": "band", "is": "min(solid, min(w, d) * 0.3)"},
   {"id": "tf", "is": "clamp(h * 0.22, 0.05, 0.12)"},
-  {"id": "nx", "is": "max(2, round((w - 2 * solid) / pitch))"},
-  {"id": "nz", "is": "max(2, round((d - 2 * solid) / pitch))"},
-  {"id": "px", "is": "(w - 2 * solid) / nx"},
-  {"id": "pz", "is": "(d - 2 * solid) / nz"}
+  {"id": "nx", "is": "max(2, round((w - 2 * band) / pitch))"},
+  {"id": "nz", "is": "max(2, round((d - 2 * band) / pitch))"},
+  {"id": "px", "is": "(w - 2 * band) / nx"},
+  {"id": "pz", "is": "(d - 2 * band) / nz"},
+  {"id": "rw", "is": "min(rib, (way == 0 ? min(px, pz) : px) * 0.6)"}
  ],
  "parts": [
   {"shape": "box", "size": ["w", "tf", "d"], "at": [0, "h - tf", 0], "round": 0.01, "joined": true, "material": "body", "levels": [0, 2]},
-  {"shape": "box", "size": ["w", "h - tf", "solid"], "at": [0, 0, "(i == 0 ? -1 : 1) * (d - solid) / 2"], "count": 2, "joined": true, "hide": ["top"], "material": "body", "levels": [0, 2]},
-  {"shape": "box", "size": ["solid", "h - tf", "d - 2 * solid"], "at": ["(i == 0 ? -1 : 1) * (w - solid) / 2", 0, 0], "count": 2, "joined": true, "hide": ["top", "front", "back"], "material": "body", "levels": [0, 2]},
-  {"shape": "box", "size": ["rib", "h - tf", "d - 2 * solid"], "at": ["-w / 2 + solid + px * (i + 1)", 0, 0], "count": "nx - 1", "hide": ["top", "front", "back"], "joined": true, "material": "body", "levels": [0, 2]},
-  {"shape": "box", "size": ["w - 2 * solid", "h - tf - 0.001", "rib"], "at": [0, 0.001, "-d / 2 + solid + pz * (i + 1)"], "count": "way == 0 ? nz - 1 : 0", "hide": ["top", "left", "right"], "joined": true, "material": "body", "levels": [0, 2]}
+  {"shape": "box", "size": ["w", "h - tf", "band"], "at": [0, 0, "(i == 0 ? -1 : 1) * (d - band) / 2"], "count": 2, "joined": true, "hide": ["top"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["band", "h - tf", "d - 2 * band"], "at": ["(i == 0 ? -1 : 1) * (w - band) / 2", 0, 0], "count": 2, "joined": true, "hide": ["top", "front", "back"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["rw", "h - tf", "d - 2 * band"], "at": ["-w / 2 + band + px * (i + 1)", 0, 0], "count": "nx - 1", "hide": ["top", "front", "back"], "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 2 * band", "h - tf - 0.001", "rw"], "at": [0, 0.001, "-d / 2 + band + pz * (i + 1)"], "count": "way == 0 ? nz - 1 : 0", "hide": ["top", "left", "right"], "joined": true, "material": "body", "levels": [0, 2]}
  ],
  "facts": [
   {"id": "ribs", "name": {"pt": "Nervuras", "en": "Ribs"}, "is": "nx - 1 + (way == 0 ? nz - 1 : 0)", "unit": "count"},

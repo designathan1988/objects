@@ -5,7 +5,7 @@
  "place": "ground",
  "source": "Medidas de mercado: de 40 cm a 2 m por 40 a 60 cm de altura, parede de 4 a 6 cm em concreto ou 2,5 cm em madeira, terra 4 cm abaixo da borda",
  "box": ["w", "h + tall", "form == 1 ? w : d"],
- "over": 0.24,
+ "over": "max(0.24, plant == 2 ? tall * 0.36 : 0)",
  "loose": true,
  "params": [
   {"id": "w", "name": {"pt": "Largura ou diâmetro", "en": "Width or diameter"}, "type": "length", "unit": "m", "min": 0.3, "max": 4, "step": 0.001, "default": 1, "handle": {"axis": "x", "still": "middle"}},

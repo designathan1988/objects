@@ -16,8 +16,8 @@
   {"id": "wall_m", "name": {"pt": "Fechamento", "en": "Skirt"}, "type": "material", "kinds": ["masonry", "wall", "stone", "wood"], "default": "brick_red", "when": "skirt > 0"}
  ],
  "let": [
-  {"id": "nx", "is": "max(2, round((w - pier) / gap) + 1)"},
-  {"id": "nz", "is": "max(2, round((d - pier) / gap) + 1)"},
+  {"id": "nx", "is": "clamp(round((w - pier) / gap) + 1, 2, 11)"},
+  {"id": "nz", "is": "clamp(round((d - pier) / gap) + 1, 2, 11)"},
   {"id": "bw", "is": "min(0.2, pier)"},
   {"id": "nv", "is": "max(1, round(w / 1.8))"},
   {"id": "ns", "is": "max(6, min(120, round(w / 0.09)))"}

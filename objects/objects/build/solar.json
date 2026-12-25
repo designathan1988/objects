@@ -25,7 +25,7 @@
   {"id": "mw", "is": "w / nc"},
   {"id": "nm", "is": "max(1, round(sr / 2.1))"},
   {"id": "ml", "is": "sr / nm"},
-  {"id": "nl", "is": "max(2, round(w / 1.5) + 1)"},
+  {"id": "nl", "is": "max(2, min(round(w / 1.5) + 1, floor(46 / nk)))"},
   {"id": "fine", "is": "nc * nm * nk < 40"}
  ],
  "parts": [

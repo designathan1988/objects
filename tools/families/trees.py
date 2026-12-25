@@ -24,7 +24,7 @@ def peeling(t):
 def berries(t):
     """Jabuticaba: the fruit sits on the bare trunk."""
     spot = dict(aa="360 * rand(i * 3 + 401)", yt_="0.15 * bo + (yt - 0.15 * bo) * rand(i * 3 + 402)", rf="0.012 + 0.007 * rand(i * 3 + 403)")
-    return [ball("rf", round_trunk(t, "yt_", "0.7 * rf"), "grove_jabuticaba", MID, let=spot, count="kind == 3 ? round(load * 125) : 0")]
+    return [ball("rf", round_trunk(t, "yt_", "0.7 * rf"), "grove_jabuticaba", MID, let=spot, count="kind == 3 ? round(load * min(125, 575 - 410 * dense - nt - 5 * mm)) : 0")]
 
 
 def old_fig(t):

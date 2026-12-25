@@ -29,8 +29,8 @@
   {"id": "fx", "is": "cw * (1 - 2 / nc)"},
   {"id": "sr", "is": "min(fx, h - hb)"},
   {"id": "nr", "is": "motif == 1 ? 13 : 2"},
-  {"id": "rs", "is": "fx * 0.495"},
-  {"id": "cols", "is": "2"},
+  {"id": "rs", "is": "min(fx * 0.495, h - hb - 0.2)"},
+  {"id": "cols", "is": "floor(fx / rs)"},
   {"id": "rows", "is": "clamp(floor((h - hb - 0.2) / rs), 1, 9)"},
   {"id": "nz", "is": "max(3, round(w / clamp(hb * 0.9, 0.14, 0.4)))"},
   {"id": "zw", "is": "w / nz"}

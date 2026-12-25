@@ -22,7 +22,8 @@
   {"id": "ang", "is": "7"},
   {"id": "lean", "is": "(h - sit) * tan(ang)"},
   {"id": "zb", "is": "-d / 2 + 0.03 + lean"},
-  {"id": "nb", "is": "max(3, round((w - 0.13) / 0.06))"}
+  {"id": "nb", "is": "max(3, round((w - 0.13) / 0.06))"},
+  {"id": "arm", "is": "min(sit + 0.2, h - 0.03)"}
  ],
  "parts": [
   {"shape": "tube", "path": [["(i == 0 ? -1 : 1) * (w / 2 - 0.022)", 0.004, "d / 2 - 0.022"], ["(i == 0 ? -1 : 1) * (w / 2 - 0.03)", "sit - 0.03", "d / 2 - 0.035"]], "at": [0, 0, 0], "radius": "0.0155", "section": "square", "count": 2, "material": "frame", "levels": [0, 2], "today": "skip"},
@@ -35,9 +36,9 @@
   {"shape": "box", "size": [0.03, "h - sit - 0.12", 0.012], "at": ["(i - (nb - 1) / 2) * (w - 0.13) / nb", "sit + 0.06", "zb - lean * 0.5"], "count": "back_ == 0 ? nb : 0", "turn": ["-ang", 0, 0], "round": 0.003, "hide": ["top", "bottom"], "grain": "y", "material": "frame", "levels": [0, 1], "today": "skip"},
   {"shape": "box", "size": ["w - 0.076", 0.06, 0.022], "at": [0, "h - 0.075", "zb - lean + 0.002"], "when": "back_ == 0", "turn": ["-ang", 0, 0], "round": 0.006, "material": "frame", "levels": [0, 2], "today": "skip"},
   {"shape": "box", "size": ["w - 0.076", 0.04, 0.018], "at": [0, "sit + 0.03", "zb - 0.006"], "when": "back_ == 0", "round": 0.004, "material": "frame", "levels": [0, 1]},
-  {"shape": "sheet", "size": [0.012], "points": [["-w / 2 + 0.035", "h - 0.24", "zb - lean * 0.62 + 0.012"], ["w / 2 - 0.035", "h - 0.24", "zb - lean * 0.62 + 0.012"], ["w / 2 - 0.035", "h - 0.01", "zb - lean + 0.012"], ["-w / 2 + 0.035", "h - 0.01", "zb - lean + 0.012"]], "at": [0, 0, 0], "flat": true, "when": "back_ == 1", "material": "frame", "levels": [0, 2], "today": "skip"},
+  {"shape": "sheet", "size": [0.012], "points": [["-w / 2 + 0.035", "max(h - 0.24, sit + 0.03)", "zb - lean * 0.62 + 0.012"], ["w / 2 - 0.035", "max(h - 0.24, sit + 0.03)", "zb - lean * 0.62 + 0.012"], ["w / 2 - 0.035", "h - 0.01", "zb - lean + 0.012"], ["-w / 2 + 0.035", "h - 0.01", "zb - lean + 0.012"]], "at": [0, 0, 0], "flat": true, "when": "back_ == 1", "material": "frame", "levels": [0, 2], "today": "skip"},
   {"shape": "puff", "size": ["w - 0.07", "h - sit - 0.09", 0.05], "at": [0, "sit + 0.08", "zb - lean * 0.55 + 0.012"], "round": "min(0.045, min(h - sit - 0.09, 0.05) * 0.42)", "crown": 0.01, "seam": 0.004, "when": "back_ == 2", "turn": ["-ang", 0, 0], "material": "cloth", "levels": [0, 2], "today": "skip"},
-  {"shape": "tube", "path": [["(i == 0 ? -1 : 1) * (w / 2 - 0.03)", "sit - 0.04", "d / 2 - 0.12"], ["(i == 0 ? -1 : 1) * (w / 2 - 0.03)", "sit + 0.19", "d / 2 - 0.13"], ["(i == 0 ? -1 : 1) * (w / 2 - 0.03)", "sit + 0.2", "zb - lean * 0.4"]], "at": [0, 0, 0], "radius": 0.014, "section": "square", "count": 2, "bend": 0.03, "material": "frame", "levels": [0, 2], "when": "arms", "today": "skip"},
+  {"shape": "tube", "path": [["(i == 0 ? -1 : 1) * (w / 2 - 0.03)", "sit - 0.04", "d / 2 - 0.12"], ["(i == 0 ? -1 : 1) * (w / 2 - 0.03)", "arm - 0.01", "d / 2 - 0.13"], ["(i == 0 ? -1 : 1) * (w / 2 - 0.03)", "arm", "zb - lean * 0.4"]], "at": [0, 0, 0], "radius": 0.014, "section": "square", "count": 2, "bend": 0.03, "material": "frame", "levels": [0, 2], "when": "arms", "today": "skip"},
   {"shape": "box", "size": [0.035, "sit - 0.05", 0.035], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.024)", 0, "(i < 2 ? -1 : 1) * (d / 2 - 0.024)"], "count": 4, "material": "frame", "today": "only"},
   {"shape": "box", "size": ["w", 0.05, "d"], "at": [0, "sit - 0.05", 0], "round": 0.012, "material": "cloth", "today": "only"},
   {"shape": "box", "size": ["w - 0.02", "h - sit - 0.02", 0.035], "at": [0, "sit + 0.02", "-d / 2 + 0.02"], "round": 0.006, "material": "frame", "today": "only"}

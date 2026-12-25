@@ -4,7 +4,7 @@
  "group": "build.structure",
  "place": "structure",
  "source": "ABNT NBR 6118: pilar de 14 x 26, 19 x 19 ou 20 x 40 cm ou mais, quina chanfrada de 1 a 2 cm",
- "box": ["w + (base > 0.02 ? 0.05 : 0)", "h", "d + (base > 0.02 ? 0.05 : 0)"],
+ "box": ["w + (foot_h > 0.02 ? 0.05 : 0)", "h", "d + (foot_h > 0.02 ? 0.05 : 0)"],
  "params": [
   {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.14, "max": 2.5, "step": 0.001, "default": 0.4, "handle": {"axis": "x", "still": "middle"}},
   {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.14, "max": 2.5, "step": 0.001, "default": 0.4, "handle": {"axis": "z", "still": "middle"}},
@@ -16,11 +16,12 @@
   {"id": "foot", "name": {"pt": "Rodapé", "en": "Plinth"}, "type": "material", "kinds": ["stone", "metal", "wood"], "default": "granite_grey", "when": "base > 0"}
  ],
  "let": [
+  {"id": "foot_h", "is": "min(base, h - 0.1)"},
   {"id": "ng", "is": "max(2, round(h / 0.6))"}
  ],
  "parts": [
   {"shape": "box", "size": ["w", "h", "d"], "at": [0, 0, 0], "round": "ease", "grain": "y", "material": "body", "levels": [0, 2]},
-  {"shape": "box", "size": ["w + 0.05", "base", "d + 0.05"], "at": [0, 0, 0], "when": "base > 0.02", "round": 0.006, "material": "foot", "levels": [0, 2]},
+  {"shape": "box", "size": ["w + 0.05", "foot_h", "d + 0.05"], "at": [0, 0, 0], "when": "foot_h > 0.02", "round": 0.006, "material": "foot", "levels": [0, 2]},
   {"shape": "box", "size": ["w + 0.002", 0.012, "d + 0.002"], "at": [0, "h * (i + 1) / ng", 0], "count": "groove ? ng - 1 : 0", "material": "shadow_gap", "levels": [0, 1]}
  ],
  "facts": [

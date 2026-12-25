@@ -21,7 +21,7 @@
   {"id": "grout", "name": {"pt": "Rejunte", "en": "Grout"}, "type": "material", "kinds": ["grout"], "default": "grout_white"}
  ],
  "let": [
-  {"id": "k0", "is": "max(1, sqrt(w * h / (tw * td) / 420))"},
+  {"id": "k0", "is": "max(1, sqrt((w + tw) * h / (tw * td) / 420))"},
   {"id": "nx", "is": "max(1, round(w / (tw * k0)))"},
   {"id": "ny", "is": "max(1, round(h / (td * k0)))"},
   {"id": "px", "is": "w / nx"},

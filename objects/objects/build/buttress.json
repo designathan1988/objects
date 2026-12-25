@@ -19,11 +19,12 @@
  "let": [
   {"id": "ns", "is": "steps_n + 1"},
   {"id": "sh", "is": "h / ns"},
-  {"id": "ds", "is": "d * 0.75 / ns"}
+  {"id": "ds", "is": "d * 0.75 / ns"},
+  {"id": "rise", "is": "min(ds * 0.8, sh * 0.7)"}
  ],
  "parts": [
   {"shape": "box", "size": ["w", "sh * (i + 1)", "d - ds * i"], "at": [0, 0, "-d / 2 + (d - ds * i) / 2"], "count": "form == 0 ? ns : 0", "joined": true, "hide": ["back", "bottom"], "material": "body", "levels": [0, 2]},
-  {"shape": "prism", "let": [{"id": "dk", "is": "d - ds * i"}], "size": ["w + 0.06"], "points": [["dk - ds - 0.01", -0.02], ["dk + 0.05", -0.02], ["dk + 0.05", 0.03], ["dk - ds - 0.01", "ds * 0.8 + 0.03"]], "at": [0, "sh * (i + 1) - (i == ns - 1 ? ds * 0.8 + 0.03 : 0)", "-d / 2"], "turn": [0, -90, 0], "count": "form == 0 ? ns : 0", "material": "stone", "levels": [0, 2]},
+  {"shape": "prism", "let": [{"id": "dk", "is": "d - ds * i"}], "size": ["w + 0.06"], "points": [["dk - ds - 0.01", -0.02], ["dk + 0.05", -0.02], ["dk + 0.05", 0.03], ["dk - ds - 0.01", "rise + 0.03"]], "at": [0, "sh * (i + 1) - (i == ns - 1 ? rise + 0.03 : 0)", "-d / 2"], "turn": [0, -90, 0], "count": "form == 0 ? ns : 0", "material": "stone", "levels": [0, 2]},
   {"shape": "prism", "size": ["w"], "points": [["-d / 2", 0], ["d / 2", 0], ["-d / 2 + d * 0.25", "h"], ["-d / 2", "h"]], "at": [0, 0, 0], "turn": [0, -90, 0], "when": "form == 1", "joined": true, "material": "body", "levels": [0, 2]},
   {"shape": "box", "size": ["w + 0.14", 0.25, "d + 0.07"], "at": [0, 0, 0], "round": 0.012, "material": "stone", "levels": [0, 2]}
  ],

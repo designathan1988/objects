@@ -26,7 +26,7 @@
   {"id": "nz", "is": "max(1, floor(d / 1.8))"},
   {"id": "nt", "is": "nx * nz"},
   {"id": "many_", "is": "nt * chairs > 20"},
-  {"id": "ring", "is": "round_ / 2 + 0.27"},
+  {"id": "ring", "is": "min(round_ / 2 + 0.27, min(w / nx, d / nz) / 2 - 0.25)"},
   {"id": "reach", "is": "min(1.1, min(w / nx, d / nz) / 2 - 0.02)"}
  ],
  "parts": [

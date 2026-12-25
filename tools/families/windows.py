@@ -133,7 +133,7 @@ awning = recipe("awning_window", "Awning window", M + "maxim-ar de 60 cm a 1,00 
 
 clere = recipe("clerestory", "Clerestory window", M + "faixa alta de 30 a 80 cm a partir de 2,00 m do piso, folhas que tombam para dentro com braço de corrente", BOX(), [W(3.0, 0.8, 10), H(0.5, 0.25, 1.2), SILL(2.1, 6), wall(0.2), BACK, length("leaf", "Largura do módulo", "Module width", 0.75, 0.4, 1.6, step=0.05), switch("opens", "Folhas alternadas abrem", "Every other leaf opens", True), FR(0.035), METAL("graphite"), GLASS(), STONE("concrete_fair")],
     [surround(casing=False), rim(), box("0.035", "ih", "fd", ["-iw / 2 + md * (i + 1)", "yb", "zf"], "metal", ALL, count="nl - 1", round=0.002, hide="top bottom", grain="y"), box("md - 0.035", "ih", 0.008, ["-iw / 2 + md * (i + 0.5)", "yb", "zf"], "glass", ALL, count="nl", when="!opens || i % 2 == 0", hide="left right top bottom"), sash("nl", "-iw / 2 + md * k + 0.02", "yb + 0.002", "md - 0.04", "ih - 0.004", moves="leaf", when="opens && k % 2 == 1", gasket=False), box(0.08, 0.03, 0.05, ["-iw / 2 + md * (i + 0.5)", "h - frame - 0.02", "zf - 0.05"], "metal", NEAR, count="nl", when="opens && i % 2 == 1", round=0.004)],
-    dict(**GEO, nl="clamp(round(iw / leaf), 1, 16)", md="iw / nl"), **CUT, moving=[TILT("nl", "yb", "zf - 0.022", "opens && i % 2 == 1 ? -25 : 0")], facts=[panes("nl", "Módulos", "Modules"), area("iw * ih")])
+    dict(**{**GEO, "s": "min(" + GEO["s"] + ", (h - 2 * frame - y0) * 0.2)"}, nl="clamp(round(iw / leaf), 1, 16)", md="iw / nl"), **CUT, moving=[TILT("nl", "yb", "zf - 0.022", "opens && i % 2 == 1 ? -25 : 0")], facts=[panes("nl", "Módulos", "Modules"), area("iw * ih")])
 
 
 if __name__ == "__main__":

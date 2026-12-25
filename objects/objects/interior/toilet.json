@@ -4,7 +4,7 @@
  "group": "interior.bathroom",
  "place": "floor",
  "source": "Medidas de mercado: bacia com caixa acoplada de 36 a 46 cm por 66 a 78 cm e 76 a 82 cm de altura, assento a 40-44 cm, saída do esgoto a 30 cm da parede, válvula de descarga a 1,00-1,10 m",
- "box": ["w", "flush == 0 ? h : 1.1", "d"],
+ "box": ["flush == 0 ? w : min(w, 2 * hw + 0.01)", "flush == 0 ? h : 1.1", "d"],
  "clear": {"front": 0.6},
  "against": "inside",
  "params": [

@@ -21,13 +21,14 @@
  "let": [
   {"id": "spans", "is": "max(1, round(len / bay))"},
   {"id": "span", "is": "len / spans"},
-  {"id": "y0", "is": "(kerb >= 0.05 ? kerb : 0) + 0.04"},
+  {"id": "low", "is": "kerb >= 0.05 ? min(kerb, h - 0.5) : 0"},
+  {"id": "y0", "is": "low + 0.04"},
   {"id": "gh", "is": "h - y0 - (rail ? 0.045 : 0.01)"}
  ],
  "parts": [
   {"shape": "box", "size": ["post", "h", "post"], "at": ["-len / 2 + span * (i + 1)", 0, 0], "count": "spans - 1", "round": 0.003, "grain": "y", "material": "metal", "levels": [0, 2]},
-  {"shape": "box", "size": ["post + 0.06", 0.012, "post + 0.06"], "at": ["-len / 2 + span * (i + 1)", 0, 0], "count": "spans - 1", "round": 0.002, "material": "metal", "levels": [0, 1]},
-  {"shape": "box", "size": ["len", "kerb", 0.16], "at": [0, 0, 0], "when": "kerb >= 0.05", "hide": ["left", "right"], "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["post + 0.06", 0.012, "post + 0.06"], "at": ["-len / 2 + span * (i + 1)", 0, 0], "count": "spans - 1", "round": 0.002, "when": "low == 0 || post < 0.09", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["len", "low", 0.16], "at": [0, 0, 0], "when": "low > 0", "hide": ["left", "right"], "joined": true, "material": "stone", "levels": [0, 2]},
   {"shape": "box", "size": ["span - post - 0.02", "gh", 0.016], "at": ["-len / 2 + span * (i + 0.5)", "y0", 0], "count": "spans", "hide": ["left", "right"], "material": "glass", "levels": [0, 2]},
   {"shape": "box", "size": ["span - post - 0.02", "gh * frost", 0.0175], "at": ["-len / 2 + span * (i + 0.5)", "y0", 0], "count": "frost > 0.02 ? spans : 0", "hide": ["left", "right", "bottom"], "material": "glass_frosted", "levels": [0, 2]},
   {"shape": "box", "size": ["len", 0.04, 0.05], "at": [0, "h - 0.04", 0], "when": "rail", "round": 0.003, "hide": ["left", "right"], "material": "metal", "levels": [0, 2]},
@@ -35,14 +36,14 @@
  ],
  "corner": [
   {"shape": "box", "size": ["post", "h", "post"], "at": ["0", 0, 0], "turn": [0, "abs(turn) % 90 < 1 ? 0 : turn / 2", 0], "round": 0.003, "grain": "y", "material": "metal", "levels": [0, 2]},
-  {"shape": "box", "size": ["post + 0.06", 0.012, "post + 0.06"], "at": ["0", 0, 0], "turn": [0, "abs(turn) % 90 < 1 ? 0 : turn / 2", 0], "round": 0.002, "material": "metal", "levels": [0, 1]},
-  {"shape": "prism", "size": ["kerb"], "points": [[0, 0], [0, "-(0.08)"], ["(0.08) * tan(min(abs(turn), 150) / 2)", "-(0.08)"], ["(0.08) * sin(min(abs(turn), 150))", "-(0.08) * cos(min(abs(turn), 150))"]], "at": [0, "(kerb) / 2", 0], "turn": [-90, 0, 0], "when": "(turn > 0.5) && (kerb >= 0.05)", "joined": true, "material": "stone", "levels": [0, 2]},
-  {"shape": "prism", "size": ["kerb"], "points": [[0, 0], ["(0.08) * sin(min(abs(turn), 150))", "(0.08) * cos(min(abs(turn), 150))"], ["(0.08) * tan(min(abs(turn), 150) / 2)", 0.08], [0, 0.08]], "at": [0, "(kerb) / 2", 0], "turn": [-90, 0, 0], "when": "(turn < -0.5) && (kerb >= 0.05)", "joined": true, "material": "stone", "levels": [0, 2]}
+  {"shape": "box", "size": ["post + 0.06", 0.012, "post + 0.06"], "at": ["0", 0, 0], "turn": [0, "abs(turn) % 90 < 1 ? 0 : turn / 2", 0], "round": 0.002, "when": "low == 0 || post < 0.09", "material": "metal", "levels": [0, 1]},
+  {"shape": "prism", "size": ["low"], "points": [[0, 0], [0, "-(0.08)"], ["(0.08) * tan(min(abs(turn), 150) / 2)", "-(0.08)"], ["(0.08) * sin(min(abs(turn), 150))", "-(0.08) * cos(min(abs(turn), 150))"]], "at": [0, "(low) / 2", 0], "turn": [-90, 0, 0], "when": "(turn > 0.5) && (low > 0)", "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "prism", "size": ["low"], "points": [[0, 0], ["(0.08) * sin(min(abs(turn), 150))", "(0.08) * cos(min(abs(turn), 150))"], ["(0.08) * tan(min(abs(turn), 150) / 2)", 0.08], [0, 0.08]], "at": [0, "(low) / 2", 0], "turn": [-90, 0, 0], "when": "(turn < -0.5) && (low > 0)", "joined": true, "material": "stone", "levels": [0, 2]}
  ],
  "end": [
   {"shape": "box", "size": ["post", "h", "post"], "at": ["-(post / 2)", 0, 0], "round": 0.003, "grain": "y", "material": "metal", "levels": [0, 2]},
-  {"shape": "box", "size": ["post + 0.06", 0.012, "post + 0.06"], "at": ["-(post / 2)", 0, 0], "round": 0.002, "material": "metal", "levels": [0, 1]},
-  {"shape": "box", "size": [0.004, "max(kerb, 0.01)", 0.16], "at": [-0.002, 0, 0], "joined": true, "material": "stone", "levels": [0, 2]}
+  {"shape": "box", "size": ["post + 0.06", 0.012, "post + 0.06"], "at": ["-(post / 2)", 0, 0], "round": 0.002, "when": "low == 0 || post < 0.09", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.004, "max(low, 0.01)", 0.16], "at": [-0.002, 0, 0], "joined": true, "material": "stone", "levels": [0, 2]}
  ],
  "facts": [
   {"id": "panes", "name": {"pt": "Vidros", "en": "Panes"}, "is": "spans", "unit": "count"}

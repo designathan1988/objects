@@ -5,7 +5,7 @@
  "place": "ground",
  "source": "Medidas usuais: cafeeiro de 1,50 a 3,00 m de altura e 1,20 a 1,80 m de copa, plantas a cada 50 cm a 1,00 m em linhas a cada 2,00 a 3,80 m, folhas de 8 a 15 cm, frutos de 1 a 1,5 cm",
  "box": ["w", "h", "d"],
- "over": 0.32,
+ "over": "0.04 + 0.4 * size_",
  "loose": true,
  "params": [
   {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1, "max": 9, "step": 0.001, "default": 3.4, "handle": {"axis": "x", "still": "middle"}},
@@ -23,12 +23,12 @@
   {"id": "gap", "is": "d / rows"},
   {"id": "bed", "is": "0.45"},
   {"id": "ridge", "is": "0.06"},
-  {"id": "per", "is": "max(1, min(floor(36 / rows), round(w / 0.85)))"},
+  {"id": "per", "is": "max(1, min(floor(24 / rows), round(w / 0.85)))"},
   {"id": "bushes", "is": "rows * per"},
-  {"id": "rad", "is": "min(min(gap * 0.46, 0.78), h * 0.42)"},
-  {"id": "few", "is": "clamp(floor(96 / bushes), 5, 26)"},
-  {"id": "fine", "is": "clamp(floor((120 + 170 * dense) / bushes), 4, 44)"},
+  {"id": "rad", "is": "min(min(gap * 0.46, 0.78), min(h * 0.42, w * 0.55))"},
+  {"id": "few", "is": "clamp(floor(96 / bushes), 7, 26)"},
   {"id": "hung", "is": "clamp(floor(110 / bushes), 3, 14)"},
+  {"id": "fine", "is": "clamp(floor(min(120 + 170 * dense, 590 - rows - bushes * (2 + few + hung)) / bushes), 4, 44)"},
   {"id": "size_", "is": "rad * 0.72 * clamp(sqrt(22 / few), 0.9, 1.25)"}
  ],
  "parts": [

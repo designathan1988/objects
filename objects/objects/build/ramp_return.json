@@ -22,7 +22,7 @@
  "let": [
   {"id": "sg", "is": "side == 0 ? 1 : -1"},
   {"id": "lp", "is": "max(1.2, w)"},
-  {"id": "n_s", "is": "max(2, ceil(h / 0.8 - 0.001), ceil(h / 0.0833 / max(1, l - 1.6 - lp) - 0.001))"},
+  {"id": "n_s", "is": "clamp(ceil(h / 0.0833 / max(1, l - 1.6 - lp) - 0.001), max(2, ceil(h / 0.8 - 0.001)), 3)"},
   {"id": "hs", "is": "h / n_s"},
   {"id": "sl", "is": "max(hs / 0.0833, l - lp - (n_s > 2 ? lp : 0.32))"},
   {"id": "tz", "is": "sl + lp + (n_s > 2 ? lp : 0.32)"},

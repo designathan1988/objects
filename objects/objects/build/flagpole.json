@@ -4,7 +4,7 @@
  "group": "build.roof_gear",
  "place": "roof",
  "source": "Medidas de mercado: mastro cônico de aço ou alumínio de 4 a 12 m, bandeira na proporção de 7 por 10 com largura de 1/7 a 1/5 da altura do mastro (como pede a Lei 5.700), roldana no topo e adriça",
- "box": ["2 * w + 0.16", "h", "max(0.5, w * 0.4)"],
+ "box": ["2 * fw + 0.16", "h", "max(0.5, fw * 0.4)"],
  "fixed": "z",
  "over": 0.12,
  "loose": true,
@@ -20,7 +20,8 @@
   {"id": "lit", "name": {"pt": "Holofotes no pé", "en": "Lights at the foot"}, "type": "switch", "default": true}
  ],
  "let": [
-  {"id": "fh", "is": "w * 0.7"},
+  {"id": "fw", "is": "min(w, (h - 1.3) / 0.7)"},
+  {"id": "fh", "is": "fw * 0.7"},
   {"id": "rp", "is": "clamp(h * 0.0075, 0.03, 0.11)"},
   {"id": "rt", "is": "clamp(h * 0.004, 0.02, 0.05)"},
   {"id": "nj", "is": "max(1, ceil(h / 3))"}
@@ -40,8 +41,8 @@
   {"shape": "box", "size": [0.022, 0.16, 0.022], "at": ["rp + 0.028", 1.12, 0], "round": 0.005, "material": "steel", "levels": [0, 0]},
   {"shape": "box", "size": [0.03, 0.03, 0.03], "at": ["rp + 0.008", 1.185, 0], "material": "steel", "levels": [0, 0]},
   {"shape": "lathe", "points": [[0.018, -0.02], [0.03, -0.02], [0.03, 0.02], [0.018, 0.02], [0.018, -0.02]], "at": ["rp + 0.03", 1.2, 0], "material": "rubber", "levels": [0, 0]},
-  {"shape": "prism", "let": [{"id": "k", "is": "i % 4"}, {"id": "row", "is": "floor(i / 4)"}, {"id": "x0", "is": "0.05 + w * k / 4"}, {"id": "x1", "is": "0.05 + w * (k + 1) / 4"}, {"id": "b", "is": "(k % 2 == 0 ? 1 : -1) * w * 0.09 * wave"}], "size": ["fh / 3"], "points": [["x0", -0.004, 0, "b"], ["x1", -0.004], ["x1", 0.004, 0, "-b"], ["x0", 0.004]], "at": [0, "h - 0.3 - fh * (row + 1) / 3 + (fh / 3) / 2", 0], "turn": [-90, 0, 0], "count": 12, "pick": "design == 0 ? row : design == 1 ? (k == 0 ? 0 : row == 1 ? 2 : 1) : (k + row) % 2", "moves": "flag", "material": ["colour", "middle", "lower"], "levels": [0, 1]},
-  {"shape": "box", "size": ["w", "fh / 3", 0.03], "at": ["0.05 + w / 2", "h - 0.3 - fh * (i + 1) / 3", 0], "count": 3, "pick": "design == 0 ? i : design == 1 ? 2 - i % 2 : i % 2", "moves": "flag", "material": ["colour", "middle", "lower"], "levels": [2, 2]},
+  {"shape": "prism", "let": [{"id": "k", "is": "i % 4"}, {"id": "row", "is": "floor(i / 4)"}, {"id": "x0", "is": "0.05 + fw * k / 4"}, {"id": "x1", "is": "0.05 + fw * (k + 1) / 4"}, {"id": "b", "is": "(k % 2 == 0 ? 1 : -1) * fw * 0.09 * wave"}], "size": ["fh / 3"], "points": [["x0", -0.004, 0, "b"], ["x1", -0.004], ["x1", 0.004, 0, "-b"], ["x0", 0.004]], "at": [0, "h - 0.3 - fh * (row + 1) / 3 + (fh / 3) / 2", 0], "turn": [-90, 0, 0], "count": 12, "pick": "design == 0 ? row : design == 1 ? (k == 0 ? 0 : row == 1 ? 2 : 1) : (k + row) % 2", "moves": "flag", "material": ["colour", "middle", "lower"], "levels": [0, 1]},
+  {"shape": "box", "size": ["fw", "fh / 3", 0.03], "at": ["0.05 + fw / 2", "h - 0.3 - fh * (i + 1) / 3", 0], "count": 3, "pick": "design == 0 ? i : design == 1 ? 2 - i % 2 : i % 2", "moves": "flag", "material": ["colour", "middle", "lower"], "levels": [2, 2]},
   {"shape": "box", "size": [0.03, "fh + 0.01", 0.012], "at": ["0.05", "h - 0.305 - fh", 0], "round": 0.002, "moves": "flag", "material": "signal_white", "levels": [0, 1]},
   {"shape": "lathe", "points": [["(0.014) - 0.003", -0.003], ["(0.014) + 0.003", -0.003], ["(0.014) + 0.003", 0.003], ["(0.014) - 0.003", 0.003], ["(0.014) - 0.003", -0.003]], "at": [0.034, "i == 0 ? h - 0.33 : h - 0.27 - fh", 0], "count": 2, "turn": [90, 0, 0], "moves": "flag", "material": "brass", "levels": [0, 0]},
   {"shape": "box", "size": [0.18, 0.13, 0.09], "at": ["(i == 0 ? -1 : 1) * (0.13 + h * 0.01)", 0.17, 0.1], "count": 2, "turn": [-55, 0, 0], "round": 0.012, "material": "lacquer_graphite", "levels": [0, 1], "when": "lit"},

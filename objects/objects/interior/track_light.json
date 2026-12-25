@@ -22,7 +22,7 @@
   {"id": "inner", "name": {"pt": "Dentro do spot", "en": "Inside the spot"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass"}
  ],
  "let": [
-  {"id": "nh", "is": "max(1, round(w / gap))"},
+  {"id": "nh", "is": "clamp(round(w / gap), 1, 27)"},
   {"id": "ty", "is": "min(h - 0.02, 0.18)"},
   {"id": "py", "is": "ty - 0.07"},
   {"id": "nc", "is": "max(2, ceil(w / 1.2) + 1)"},

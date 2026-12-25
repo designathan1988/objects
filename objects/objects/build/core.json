@@ -17,17 +17,18 @@
  ],
  "let": [
   {"id": "ht", "is": "h * floors"},
-  {"id": "cw", "is": "(w - t * (cells + 1)) / cells"},
+  {"id": "nc", "is": "min(cells, floor((w - t) / (0.6 + t)))"},
+  {"id": "cw", "is": "(w - t * (nc + 1)) / nc"},
   {"id": "ow", "is": "min(dw, cw - 0.1)"}
  ],
  "parts": [
   {"shape": "box", "size": ["w", "ht", "t"], "at": [0, 0, "-d / 2 + t / 2"], "joined": true, "material": "body", "levels": [0, 2]},
-  {"shape": "box", "size": ["t", "ht", "d - t"], "at": ["-w / 2 + t / 2 + (w - t) * i / cells", 0, "t / 2"], "count": "cells + 1", "joined": true, "hide": ["back"], "material": "body", "levels": [0, 2]},
-  {"shape": "box", "size": ["(cw - ow) / 2", "ht", "t"], "at": ["-w / 2 + t + (cw + t) * floor(i / 2) + (i % 2 == 0 ? (cw - ow) / 4 : cw - (cw - ow) / 4)", 0, "d / 2 - t / 2"], "count": "cells * 2", "joined": true, "hide": ["left", "right"], "material": "body", "levels": [0, 2]},
-  {"shape": "box", "size": ["ow", "h - 2.14", "t"], "at": ["-w / 2 + t + (cw + t) * (i % cells) + cw / 2", "h * floor(i / cells) + 2.14", "d / 2 - t / 2"], "count": "cells * floors", "joined": true, "hide": ["left", "right"], "material": "body", "levels": [0, 2]}
+  {"shape": "box", "size": ["t", "ht", "d - t"], "at": ["-w / 2 + t / 2 + (w - t) * i / nc", 0, "t / 2"], "count": "nc + 1", "joined": true, "hide": ["back"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["(cw - ow) / 2", "ht", "t"], "at": ["-w / 2 + t + (cw + t) * floor(i / 2) + (i % 2 == 0 ? (cw - ow) / 4 : cw - (cw - ow) / 4)", 0, "d / 2 - t / 2"], "count": "nc * 2", "joined": true, "hide": ["left", "right"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["ow", "h - 2.14", "t"], "at": ["-w / 2 + t + (cw + t) * (i % nc) + cw / 2", "h * floor(i / nc) + 2.14", "d / 2 - t / 2"], "count": "nc * floors", "joined": true, "hide": ["left", "right"], "material": "body", "levels": [0, 2]}
  ],
  "facts": [
   {"id": "shaft", "name": {"pt": "Largura livre do poço", "en": "Clear shaft width"}, "is": "cw", "unit": "m"},
-  {"id": "volume", "name": {"pt": "Volume de concreto", "en": "Concrete volume"}, "is": "ht * t * (2 * w + (cells + 1) * d)", "unit": "m3"}
+  {"id": "volume", "name": {"pt": "Volume de concreto", "en": "Concrete volume"}, "is": "ht * t * (2 * w + (nc + 1) * d)", "unit": "m3"}
  ]
 }

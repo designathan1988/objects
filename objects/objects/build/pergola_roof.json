@@ -20,7 +20,7 @@
  ],
  "let": [
   {"id": "nm", "is": "max(1, ceil((w - 0.2) / 4.4))"},
-  {"id": "nl", "is": "max(4, round((w / nm - 0.2) / blade))"},
+  {"id": "nl", "is": "max(4, min(round((w / nm - 0.2) / blade), floor(84 / nm)))"},
   {"id": "pitch", "is": "(w / nm - 0.2) / nl"},
   {"id": "xl0", "is": "-w / 2 + 0.1"},
   {"id": "yb", "is": "h - 0.09"},

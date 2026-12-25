@@ -21,13 +21,14 @@
  "let": [
   {"id": "nb", "is": "max(1, round(h / 0.12))"},
   {"id": "ns", "is": "max(2, min(120, round(w / max(0.1, h * 0.8))))"},
-  {"id": "sw", "is": "w / ns"}
+  {"id": "sw", "is": "w / ns"},
+  {"id": "bow_", "is": "min((h - 0.012) * 0.24, sw * 0.4)"}
  ],
  "parts": [
   {"shape": "box", "let": [{"id": "np", "is": "max(1, round(w / 3))"}], "size": ["w / np - 0.003", "h - 0.012", "d - 0.02"], "at": ["-w / 2 + w * (i + 0.5) / np", 0, 0], "count": "form == 0 ? max(1, round(w / 3)) : 0", "round": 0.003, "grain": "x", "material": "wood", "levels": [0, 2]},
   {"shape": "box", "size": ["w", "(h - 0.012) / nb - 0.004", "d - 0.02"], "at": [0, "(h - 0.012) * i / nb", 0], "count": "form == 1 ? nb : 0", "round": 0.004, "grain": "x", "material": "wood", "levels": [0, 1]},
   {"shape": "box", "size": ["w", "(h - 0.012) * 0.6", "d - 0.02"], "at": [0, "(h - 0.012) * 0.4", 0], "when": "form == 2", "round": 0.002, "grain": "x", "material": "wood", "levels": [0, 2]},
-  {"shape": "prism", "size": ["d - 0.02"], "points": [["-sw / 2 + 0.002", "(h - 0.012) * 0.4"], ["-sw / 2 + 0.002", "(h - 0.012) * 0.25", 0, "(h - 0.012) * 0.24"], ["sw / 2 - 0.002", "(h - 0.012) * 0.25"], ["sw / 2 - 0.002", "(h - 0.012) * 0.4"]], "at": ["-w / 2 + sw * (i + 0.5)", 0, 0], "count": "form == 2 ? ns : 0", "grain": "x", "material": "wood", "levels": [0, 1]},
+  {"shape": "prism", "size": ["d - 0.02"], "points": [["-sw / 2 + 0.002", "(h - 0.012) * 0.4"], ["-sw / 2 + 0.002", "bow_ + (h - 0.012) * 0.01", 0, "bow_"], ["sw / 2 - 0.002", "bow_ + (h - 0.012) * 0.01"], ["sw / 2 - 0.002", "(h - 0.012) * 0.4"]], "at": ["-w / 2 + sw * (i + 0.5)", 0, 0], "count": "form == 2 ? ns : 0", "grain": "x", "material": "wood", "levels": [0, 1]},
   {"shape": "box", "size": ["w", 0.012, "d"], "at": [0, "h - 0.012", 0], "when": "drip", "material": "metal", "levels": [0, 2]},
   {"shape": "box", "size": ["w", 0.05, 0.004], "at": [0, "h - 0.05", "d / 2 - 0.002"], "when": "drip", "material": "metal", "levels": [0, 2]}
  ]

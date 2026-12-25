@@ -17,20 +17,21 @@
   {"id": "body", "name": {"pt": "Material", "en": "Material"}, "type": "material", "kinds": ["stone", "wall", "masonry"], "default": "concrete_fair"}
  ],
  "let": [
+  {"id": "slab", "is": "min(t, h - 0.08)"},
   {"id": "nx", "is": "max(3, round(w / 0.6))"},
   {"id": "nj", "is": "max(1, ceil(d / 6))"}
  ],
  "parts": [
-  {"shape": "box", "size": ["w - 0.02", "h - t - 0.03", "d - 0.02"], "at": [0, 0, 0], "joined": true, "material": "gravel", "levels": [0, 2]},
-  {"shape": "box", "size": ["w", 0.004, "d"], "at": [0, "h - t - 0.03", 0], "hide": ["top", "bottom"], "material": "lacquer_black", "levels": [0, 1]},
-  {"shape": "box", "size": ["w", "t", "d"], "at": [0, "h - t", 0], "round": 0.012, "joined": true, "material": "body", "levels": [0, 2]},
-  {"shape": "box", "size": ["w", "h - t", "rib"], "at": [0, 0, "(i == 0 ? -1 : 1) * (d - rib) / 2"], "count": 2, "joined": true, "hide": ["top"], "material": "body", "levels": [0, 2]},
-  {"shape": "box", "size": ["rib", "h - t", "d - 2 * rib"], "at": ["(i == 0 ? -1 : 1) * (w - rib) / 2", 0, 0], "count": 2, "joined": true, "hide": ["top"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.02", "h - slab - 0.03", "d - 0.02"], "at": [0, 0, 0], "joined": true, "material": "gravel", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.004, "d"], "at": [0, "h - slab - 0.03", 0], "hide": ["top", "bottom"], "material": "lacquer_black", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", "slab", "d"], "at": [0, "h - slab", 0], "round": 0.012, "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", "h - slab", "rib"], "at": [0, 0, "(i == 0 ? -1 : 1) * (d - rib) / 2"], "count": 2, "joined": true, "hide": ["top"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["rib", "h - slab", "d - 2 * rib"], "at": ["(i == 0 ? -1 : 1) * (w - rib) / 2", 0, 0], "count": 2, "joined": true, "hide": ["top"], "material": "body", "levels": [0, 2]},
   {"shape": "cyl", "size": [0.006, 0.35, 0.006], "at": ["-w / 2 + 0.12 + (w - 0.24) * (i % nx) / (nx - 1)", "h - 0.05", "i < nx ? -d / 2 + 0.1 : d / 2 - 0.1"], "count": "bars ? 2 * nx : 0", "hide": ["bottom"], "material": "bark", "levels": [0, 0]},
   {"shape": "box", "size": ["w - 0.04", 0.002, 0.006], "at": [0, "h - 0.0008", "-d / 2 + d * (i + 1) / nj"], "count": "nj - 1", "hide": ["bottom"], "material": "shadow_gap", "levels": [0, 0]}
  ],
  "facts": [
-  {"id": "volume", "name": {"pt": "Volume de concreto", "en": "Concrete volume"}, "is": "w * d * t + 2 * (w + d) * rib * (h - t)", "unit": "m3"},
+  {"id": "volume", "name": {"pt": "Volume de concreto", "en": "Concrete volume"}, "is": "w * d * slab + 2 * (w + d) * rib * (h - slab)", "unit": "m3"},
   {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * d", "unit": "m2"}
  ]
 }

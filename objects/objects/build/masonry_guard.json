@@ -18,9 +18,10 @@
  "let": [
   {"id": "spans", "is": "max(1, round(len / bay))"},
   {"id": "span", "is": "len / spans"},
-  {"id": "nb", "is": "max(2, round((span - pier) / 0.26))"},
+  {"id": "nb", "is": "max(1, round((span - pier) / 0.26))"},
   {"id": "nr", "is": "max(2, round((h - 0.45) / 0.075))"},
-  {"id": "nh", "is": "max(2, min(floor(480 / spans / nr), round((span - pier) / 0.22)))"}
+  {"id": "nh", "is": "max(2, min(floor(480 / spans / nr), round((span - pier) / 0.22)))"},
+  {"id": "nu", "is": "min(nh, floor(40 / spans))"}
  ],
  "parts": [
   {"shape": "box", "size": ["pier", "h - 0.06", "pier"], "at": ["-len / 2 + span * (i + 1)", 0, 0], "count": "spans - 1", "joined": true, "material": "front", "levels": [0, 2]},
@@ -29,7 +30,8 @@
   {"shape": "box", "size": ["span - pier", 0.12, "t"], "at": ["-len / 2 + span * (i + 0.5)", "h - 0.17", 0], "count": "style > 0 ? spans : 0", "hide": ["left", "right"], "joined": true, "material": "front", "levels": [0, 2]},
   {"shape": "box", "size": ["span - pier", 0.05, "t + 0.06"], "at": ["-len / 2 + span * (i + 0.5)", "h - 0.05", 0], "count": "spans", "round": 0.008, "hide": ["left", "right"], "material": "stone", "levels": [0, 2]},
   {"shape": "box", "size": ["(span - pier) / nb - 0.08", "h - 0.45", "t - 0.02"], "at": ["-len / 2 + span * floor(i / nb) + pier / 2 + (span - pier) * (i % nb + 0.5) / nb", 0.28, 0], "count": "style == 1 ? spans * nb : 0", "hide": ["top", "bottom"], "joined": true, "material": "front", "levels": [0, 2]},
-  {"shape": "box", "let": [{"id": "bay_i", "is": "floor(i / (nh * nr))"}, {"id": "q", "is": "i % (nh * nr)"}, {"id": "c", "is": "q % nh"}, {"id": "r", "is": "floor(q / nh)"}], "size": [0.14, "(h - 0.45) / nr", "t - 0.01"], "at": ["-len / 2 + span * bay_i + pier / 2 + (span - pier) * (c + (r % 2) * 0.5 + 0.25) / nh", "0.28 + (h - 0.45) / nr * r", 0], "count": "style == 2 ? min(480, spans * nh * nr) : 0", "joined": true, "material": "front", "levels": [0, 2]}
+  {"shape": "box", "let": [{"id": "bay_i", "is": "floor(i / (nh * nr))"}, {"id": "q", "is": "i % (nh * nr)"}, {"id": "c", "is": "q % nh"}, {"id": "r", "is": "floor(q / nh)"}], "size": [0.14, "(h - 0.45) / nr", "t - 0.01"], "at": ["-len / 2 + span * bay_i + pier / 2 + (span - pier) * (c + (r % 2) * 0.5 + 0.25) / nh", "0.28 + (h - 0.45) / nr * r", 0], "count": "style == 2 ? min(480, spans * nh * nr) : 0", "joined": true, "material": "front", "levels": [0, 1]},
+  {"shape": "box", "size": ["0.14 * nh / nu", "h - 0.45", "t - 0.02"], "at": ["-len / 2 + span * floor(i / nu) + pier / 2 + (span - pier) * (i % nu + 0.5) / nu", 0.28, 0], "count": "style == 2 ? spans * nu : 0", "hide": ["top", "bottom"], "joined": true, "material": "front", "levels": [2, 2]}
  ],
  "corner": [
   {"shape": "box", "size": ["pier", "h - 0.06", "pier"], "at": ["0", 0, 0], "turn": [0, "abs(turn) % 90 < 1 ? 0 : turn / 2", 0], "joined": true, "material": "front", "levels": [0, 2]},

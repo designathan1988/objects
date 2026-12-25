@@ -4,7 +4,7 @@
  "group": "build.lot_access",
  "place": "ground",
  "source": "Medidas de mercado: catraca de três braços com 1,00 m de altura, braços de 45 a 50 cm a 85 cm do piso, passagem de 50 a 60 cm, giro de 120 graus; torniquete de corpo inteiro de 2,30 m por 1,35 a 1,60 m; a NBR 9050 pede uma passagem acessível de 80 cm ao lado",
- "box": ["kind == 0 ? w : wf", "kind == 0 ? h : tall", "kind == 0 ? d : 2 * rr + 0.12"],
+ "box": ["kind == 0 ? w : wf", "kind == 0 ? h : tall", "kind == 0 ? max(d, 2 * (al * 0.6124 + 0.02)) : 2 * rr + 0.12"],
  "clear": {"front": 0.8, "back": 0.8},
  "over": "kind == 0 ? 0.06 : 0.02",
  "params": [
@@ -48,7 +48,7 @@
   {"shape": "box", "size": ["wf", 0.14, "2 * rr + 0.12"], "at": [0, "tall - 0.14", 0], "round": 0.008, "material": "body", "levels": [0, 2], "when": "kind == 1"},
   {"shape": "cyl", "size": [0.05, "tall - 0.14", 0.05], "at": ["(-wf / 2 + pif * (i + 0.5))", 0, 0], "count": "nf", "moves": "arms", "material": "metal", "levels": [0, 2], "when": "kind == 1"},
   {"shape": "cyl", "size": [0.075, 0.02, 0.075], "at": ["(-wf / 2 + pif * (floor(i / 2) + 0.5))", "i % 2 == 0 ? 0 : tall - 0.16", 0], "count": "nf * 2", "material": "metal", "levels": [0, 0], "when": "kind == 1"},
-  {"shape": "tube", "path": [[0.04, 0, 0], ["rr - 0.05", 0, 0], ["rr - 0.05", 0.19, 0], [0.04, 0.19, 0]], "at": ["(-wf / 2 + pif * (floor(i / (3 * nu)) + 0.5))", "0.22 + 0.38 * (i % nu)", 0], "radius": 0.017, "count": "nf * 3 * nu", "bend": 0.05, "turn": [0, "60 + 120 * floor(i % (3 * nu) / nu)", 0], "moves": "arms", "material": "metal", "levels": [0, 1], "when": "kind == 1"},
+  {"shape": "tube", "path": [[0.04, 0, 0], ["rr - 0.05", 0, 0], ["rr - 0.05", 0.19, 0], [0.04, 0.19, 0]], "at": ["(-wf / 2 + pif * (floor(i / (3 * nu)) + 0.5))", "0.22 + 0.38 * (i % nu)", 0], "radius": 0.017, "count": "nf * 3 * nu", "bend": "nf * nu > 18 ? 0.025 : 0.05", "turn": [0, "60 + 120 * floor(i % (3 * nu) / nu)", 0], "moves": "arms", "material": "metal", "levels": [0, 1], "when": "kind == 1"},
   {"shape": "box", "size": ["rr - 0.05", "0.38 * nu - 0.19", 0.006], "at": ["(-wf / 2 + pif * (floor(i / 3) + 0.5)) + cos(60 + 120 * (i % 3)) * rr / 2", 0.22, "-sin(60 + 120 * (i % 3)) * rr / 2"], "count": "nf * 3", "turn": [0, "60 + 120 * (i % 3)", 0], "hide": ["top", "bottom", "left", "right"], "moves": "arms", "material": "screen_mesh", "levels": [2, 2], "when": "kind == 1"},
   {"shape": "box", "size": [0.07, "tall - 0.14", 0.07], "at": ["(-wf / 2 + pif * (i + 0.5)) - pif / 2 + 0.035", 0, 0], "count": "nf", "round": 0.004, "grain": "y", "material": "body", "levels": [0, 2], "when": "kind == 1"},
   {"shape": "cyl", "size": [0.017, "pif / 2 - 0.13", 0.017], "at": ["(-wf / 2 + pif * (floor(i / (2 * nu - 1)) + 0.5)) - pif / 4 - 0.005", "(0.22 + 0.095 + 0.19 * (i % (2 * nu - 1))) - (pif / 2 - 0.13) / 2", "0"], "turn": [0, 0, 90], "count": "nf * (2 * nu - 1)", "material": "metal", "levels": [0, 1], "when": "kind == 1"},

@@ -18,12 +18,12 @@
  ],
  "let": [
   {"id": "lift", "is": "0.0175"},
-  {"id": "rw", "is": "rim ? clamp(d * 0.12, 0.02, 0.05) : 0"},
+  {"id": "rw", "is": "rim ? clamp(min(w, d) * 0.12, 0.02, 0.05) : 0"},
   {"id": "ed", "is": "rw + 0.012"},
   {"id": "gd", "is": "d - 2 * ed"},
-  {"id": "nm", "is": "max(1, round((w - 2 * ed) / 0.5))"},
+  {"id": "nm", "is": "max(1, round((w - 2 * ed) / (w > 4 ? 1 : 0.5)))"},
   {"id": "mw", "is": "(w - 2 * ed) / nm"},
-  {"id": "nr", "is": "max(2, min(floor(500 / nm), round((mw - 0.024) / (style == 2 ? 0.032 : 0.02)) - 1))"},
+  {"id": "nr", "is": "max(2, min(floor((style == 1 ? 310 : 500) / nm), round((mw - 0.024) / (style == 2 ? 0.032 : 0.02)) - 1))"},
   {"id": "nq", "is": "style == 0 ? 2 : max(2, round((gd - 0.024) / 0.022) - 1)"},
   {"id": "nl", "is": "min(nr, floor(60 / nm))"}
  ],

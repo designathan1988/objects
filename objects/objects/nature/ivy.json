@@ -5,7 +5,7 @@
  "place": "ground",
  "source": "Medidas usuais: hera de folhas de 4 a 10 cm, camada de 10 a 25 cm no chão ou de 5 a 20 cm no muro, cresce até 3,00 m ou mais",
  "box": ["w", "on == 1 ? h : thick_", "on == 1 ? 0.34 : d"],
- "over": "0.23 + 0.15 * mat",
+ "over": "0.1 + 0.4 * mat",
  "loose": true,
  "params": [
   {"id": "on", "name": {"pt": "Cobre", "en": "Covers"}, "type": "choice", "default": "wall", "options": [{"id": "ground", "name": {"pt": "O chão", "en": "The ground"}}, {"id": "wall", "name": {"pt": "Um muro", "en": "A wall"}}]},
