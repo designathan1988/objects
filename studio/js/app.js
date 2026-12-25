@@ -75,14 +75,18 @@ async function add(id) {
     const e = stage.camera.position, seen = w => ((e.x - w.at[0]) * Math.sin(w.turn * RAD) + (e.z - w.at[2]) * Math.cos(w.turn * RAD)) * world.hangs({ recipe }) > 0;
     for (const w of world.walls.filter(w => w.group.visible && seen(w)).sort((a, b) => b.len - a.len)) if (attempt({ wall: w.index }, i => along(w, world.mountOf(i)))) return; return say('Não há parede livre para isto');
   }
-  const ring = function* (reach, step, corner) { for (let r = 0; r < reach; r += step) for (let a = 0; a < 360; a += r ? corner : 360) yield [r * Math.cos(a * RAD), r * Math.sin(a * RAD)] }, away = t => Math.hypot(t.item.at[0] - near.x, t.item.at[1] - near.z);
+  const ring = function* (reach, step, corner) { for (let r = 0; r < reach; r += step) for (let a = 0, by = r ? Math.min(corner, 60 / r) : 360; a < 359.9; a += by) yield [r * Math.cos(a * RAD), r * Math.sin(a * RAD)] }, away = t => Math.hypot(t.item.at[0] - near.x, t.item.at[1] - near.z);
   if (world.small({ recipe })) for (const t of world.tops().sort((a, b) => away(a) - away(b))) { // on the nearest table that has room
     const onTop = function* (i) { const high = i.view.model.bounds[1]; for (const [x, z] of ring(Math.max(t.hx, t.hz), 0.15, 45)) { if (Math.abs(x) + high[0] > t.hx + 0.03 || Math.abs(z) + high[2] > t.hz + 0.03) continue; const p = t.item.view.group.localToWorld(new THREE.Vector3(x, 0, z)); if (world.carrier(i, [p.x, p.z])?.item === t.item) yield { at: [p.x, p.z] } } };
     if (attempt({ at: t.item.at, turn: t.item.turn }, onTop)) return;
   }
   const top = recipe.place === 'roof' && world.scene.floors.filter(f => f.y > 2).sort((a, b) => b.y - a.y)[0], c = top ? { x: (top.x0 + top.x1) / 2, z: (top.z0 + top.z1) / 2 } : near; world.upstairs = recipe.place === 'roof';
-  const about = function* () { for (const [x, z] of ring(9, 0.4, 30)) yield { at: [snapped(c.x + x), snapped(c.z + z)] } };
-  if (attempt({ at: [c.x, c.z] }, about)) return; world.upstairs = false; say('Não cabe em nenhum lugar livre desta cena. Tire algo, ou veja este objeto sozinho');
+  const about = function* () { for (const [x, z] of ring(17, 0.5, 30)) yield { at: [snapped(c.x + x), snapped(c.z + z)] } };
+  for (const share of [1, 0.75, 0.55, 0.4]) { // what is too large for the room left comes smaller, by its own measures
+    const grown = recipe.group.startsWith('nature.'), values = share < 1 ? Object.fromEntries(recipe.params.filter(p => p.type === 'length' && p.handle && (grown || p.handle.axis !== 'y') && typeof p.min === 'number' && p.default * share >= p.min).map(p => [p.id, Math.round(p.default * share * 20) / 20])) : {};
+    if (share < 1 && !Object.keys(values).length) break; world.upstairs = recipe.place === 'roof'; if (attempt({ at: [c.x, c.z], values }, about)) { if (share < 1) say('Veio menor, para caber no espaço livre'); return }
+  }
+  world.upstairs = false; say('Não cabe em nenhum lugar livre desta cena. Tire algo, ou veja este objeto sozinho');
 }
 function remove(item) { if (app.place === 'object') return; world.remove(item); choose(null); after(); commit() }
 function copy(item) { app.clip = world.save()[world.items.indexOf(item)]; say('Copiado. Ctrl+V cola em qualquer cena') }
