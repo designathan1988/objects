@@ -1,0 +1,40 @@
+{
+ "id": "sill",
+ "name": {"pt": "Peitoril", "en": "Window sill"},
+ "group": "build.facade",
+ "place": "facade",
+ "source": "Medidas de mercado: peitoril de pedra ou concreto de 3 a 8 cm, saliente de 3 a 5 cm além da parede com pingadeira, caimento de 3% ou mais; mísulas a cada 50 a 70 cm",
+ "box": ["w", "h", "d"],
+ "mount": 0.9,
+ "over": 0.3,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.5, "max": 8, "step": 0.001, "default": 1.6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura total", "en": "Total height"}, "type": "length", "unit": "m", "min": 0.08, "max": 0.6, "step": 0.001, "default": 0.24, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Avanço", "en": "Projection"}, "type": "length", "unit": "m", "min": 0.06, "max": 0.5, "step": 0.001, "default": 0.18, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "t", "name": {"pt": "Espessura da pedra", "en": "Slab thickness"}, "type": "length", "unit": "m", "min": 0.03, "max": 0.14, "step": 0.005, "default": 0.06},
+  {"id": "under", "name": {"pt": "Por baixo", "en": "Underneath"}, "type": "choice", "default": "corbels", "options": [{"id": "none", "name": {"pt": "Nada", "en": "Nothing"}}, {"id": "corbels", "name": {"pt": "Mísulas", "en": "Corbels"}}, {"id": "bed", "name": {"pt": "Moldura", "en": "Moulding"}}, {"id": "apron", "name": {"pt": "Painel", "en": "Apron"}}]},
+  {"id": "stone", "name": {"pt": "Peitoril", "en": "Sill"}, "type": "material", "kinds": ["stone", "wall", "wood", "clay"], "default": "concrete_fair"},
+  {"id": "body", "name": {"pt": "Apoio e avental", "en": "Support and apron"}, "type": "material", "kinds": ["wall", "stone", "masonry", "wood"], "default": "wall_white"}
+ ],
+ "let": [
+  {"id": "tk", "is": "min(t, h - 0.03)"},
+  {"id": "hu", "is": "under == 0 ? 0 : h - tk"},
+  {"id": "ns", "is": "max(1, round(w / 1.8))"},
+  {"id": "cw", "is": "clamp(w * 0.05, 0.06, 0.12)"},
+  {"id": "nc", "is": "max(2, round((w - 0.2) / 0.62) + 1)"},
+  {"id": "np", "is": "max(1, round(w / 0.9))"}
+ ],
+ "parts": [
+  {"shape": "prism", "let": [{"id": "sl", "is": "w / ns"}], "size": ["sl - (ns > 1 ? 0.004 : 0)"], "points": [["-d / 2", 0], ["-d / 2 + (d) - 0.036", 0], ["-d / 2 + (d) - 0.034", 0.008], ["-d / 2 + (d) - 0.026", 0.008], ["-d / 2 + (d) - 0.024", 0], ["-d / 2 + (d)", 0, 0.004], ["-d / 2 + (d)", "(tk) - (d) * 0.06", 0.012], ["-d / 2", "tk"]], "at": ["-w / 2 + sl * (i + 0.5)", "h - tk", 0], "turn": [0, -90, 0], "count": "ns", "round": 0.003, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.02", "tk * 0.7", 0.006], "at": [0, "h - tk * 0.9", "-d / 2 + 0.003"], "hide": ["back"], "when": "ns > 1", "material": "grout_grey", "levels": [0, 1]},
+  {"shape": "prism", "size": ["cw"], "points": [["-d / 2", 0], ["-d / 2 + (d * 0.78) * 0.22", 0, 0, "(d * 0.78) * 0.06"], ["-d / 2 + (d * 0.78) * 0.34", "(hu) * 0.42", 0, "(d * 0.78) * -0.1"], ["-d / 2 + (d * 0.78) * 0.86", "(hu) * 0.8", 0, "(d * 0.78) * 0.05"], ["-d / 2 + (d * 0.78)", "(hu) * 0.92"], ["-d / 2 + (d * 0.78)", "hu"], ["-d / 2", "hu"]], "at": ["-w / 2 + 0.06 + cw / 2 + (w - 0.12 - cw) * i / (nc - 1)", 0, 0], "turn": [0, -90, 0], "count": "nc", "round": 0.004, "material": "body", "levels": [0, 2], "when": "under == 1"},
+  {"shape": "box", "size": ["w - 0.08", "hu * 0.46", 0.016], "at": [0, "hu * 0.54", "-d / 2 + 0.008"], "round": 0.004, "hide": ["back", "top"], "material": "body", "levels": [0, 1], "when": "under == 1"},
+  {"shape": "tube", "points": [["0 - (d * 0.7) / 2", "0 - (hu) / 2"], ["(d * 0.7) * 0.25 - (d * 0.7) / 2", "0 - (hu) / 2"], ["(d * 0.7) * 0.25 - (d * 0.7) / 2", "(hu) * 0.16 - (hu) / 2"], ["(d * 0.7) * 0.32 - (d * 0.7) / 2", "(hu) * 0.16 - (hu) / 2", 0, "(d * 0.7) * -0.12"], ["(d * 0.7) * 0.7 - (d * 0.7) / 2", "(hu) * 0.5 - (hu) / 2"], ["(d * 0.7) * 0.86 - (d * 0.7) / 2", "(hu) * 0.5 - (hu) / 2"], ["(d * 0.7) * 0.86 - (d * 0.7) / 2", "(hu) * 0.76 - (hu) / 2"], ["d * 0.7 - (d * 0.7) / 2", "(hu) * 0.8 - (hu) / 2"], ["d * 0.7 - (d * 0.7) / 2", "(hu) * 0.97 - (hu) / 2"], ["0 - (d * 0.7) / 2", "hu - (hu) / 2"]], "path": [["-((w / 2 - 0.02 - d * 0.7) + (d * 0.7) / 2)", 0, "-d / 2"], ["-((w / 2 - 0.02 - d * 0.7) + (d * 0.7) / 2)", 0, "(-d / 2) + (d * 0.7) / 2"], ["(w / 2 - 0.02 - d * 0.7) + (d * 0.7) / 2", 0, "(-d / 2) + (d * 0.7) / 2"], ["(w / 2 - 0.02 - d * 0.7) + (d * 0.7) / 2", 0, "-d / 2"]], "at": [0, "0 + (hu) / 2", 0], "when": "under == 2", "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.06", "hu", 0.022], "at": [0, 0, "-d / 2 + 0.011"], "round": 0.004, "hide": ["back", "top"], "material": "body", "levels": [0, 2], "when": "under == 3"},
+  {"shape": "box", "size": ["(w - 0.06) / np - 0.08", "hu - 0.06", 0.014], "at": ["-w / 2 + 0.03 + (w - 0.06) * (i + 0.5) / np", 0.03, "-d / 2 + 0.028"], "count": "hu > 0.09 ? np : 0", "round": 0.005, "hide": ["back"], "material": "body", "levels": [0, 1], "when": "under == 3"}
+ ],
+ "facts": [
+  {"id": "pieces", "name": {"pt": "Peças de pedra", "en": "Stone pieces"}, "is": "ns", "unit": "count"}
+ ]
+}

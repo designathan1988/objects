@@ -1,0 +1,61 @@
+{
+ "id": "balustrade_crown",
+ "name": {"pt": "Balaustrada de coroamento", "en": "Crowning balustrade"},
+ "group": "build.facade",
+ "place": "facade",
+ "source": "Referência clássica: balaústres de 45 a 70 cm de altura e 10 a 14 cm de diâmetro a cada 18 a 24 cm, pilar a cada 1,50 a 2,50 m, com vaso, bola ou pinha por cima",
+ "box": ["w", "h + top_", "d"],
+ "mount": 6,
+ "over": 0.02,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1, "max": 14, "step": 0.001, "default": 3.6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura até o corrimão", "en": "Height to the rail"}, "type": "length", "unit": "m", "min": 0.6, "max": 1.5, "step": 0.001, "default": 0.95, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Largura da base", "en": "Base width"}, "type": "length", "unit": "m", "min": 0.24, "max": 0.7, "step": 0.001, "default": 0.36, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "bay", "name": {"pt": "Distância entre pilares", "en": "Pier spacing"}, "type": "length", "unit": "m", "min": 1.1, "max": 3, "step": 0.05, "default": 1.9},
+  {"id": "figure", "name": {"pt": "Balaústre", "en": "Baluster"}, "type": "choice", "default": "belly", "options": [{"id": "belly", "name": {"pt": "Bojudo", "en": "Bellied"}}, {"id": "double", "name": {"pt": "Duplo", "en": "Double"}}, {"id": "square", "name": {"pt": "Quadrado", "en": "Square"}}]},
+  {"id": "finial", "name": {"pt": "Remate", "en": "Finial"}, "type": "choice", "default": "urn", "options": [{"id": "none", "name": {"pt": "Sem", "en": "None"}}, {"id": "urn", "name": {"pt": "Vaso", "en": "Urn"}}, {"id": "ball", "name": {"pt": "Bola", "en": "Ball"}}, {"id": "pine", "name": {"pt": "Pinha", "en": "Pine cone"}}]},
+  {"id": "stone", "name": {"pt": "Balaústres e corrimão", "en": "Balusters and rail"}, "type": "material", "kinds": ["stone", "wall", "wood", "clay"], "default": "wall_white"},
+  {"id": "foot", "name": {"pt": "Base", "en": "Base"}, "type": "material", "kinds": ["stone", "wall", "wood", "clay"], "default": "concrete_fair"}
+ ],
+ "let": [
+  {"id": "yb", "is": "0.15"},
+  {"id": "pier", "is": "clamp(d * 0.72, 0.18, 0.4)"},
+  {"id": "rw", "is": "min(d * 0.8, 0.3)"},
+  {"id": "bx", "is": "pier / 2 + 0.036"},
+  {"id": "spans", "is": "max(1, round((w - 2 * bx) / bay))"},
+  {"id": "span", "is": "(w - 2 * bx) / spans"},
+  {"id": "fat", "is": "clamp(d * 0.36, 0.09, 0.15)"},
+  {"id": "bh", "is": "h - yb - 0.162"},
+  {"id": "nb", "is": "max(1, min(floor(64 / spans), round((span - pier) / (fat + 0.11))))"},
+  {"id": "fh", "is": "clamp(h * 0.62, 0.38, pier * 2)"},
+  {"id": "top_", "is": "finial > 0 ? fh : 0"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", "yb - 0.03", "d"], "at": [0, 0, 0], "round": 0.008, "hide": ["bottom"], "joined": true, "material": "foot", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.03", 0.031, "d - 0.03"], "at": [0, "yb - 0.031", 0], "round": 0.008, "hide": ["bottom"], "joined": true, "material": "foot", "levels": [0, 1]},
+  {"shape": "box", "size": ["pier", "h - yb - 0.09", "pier"], "at": ["-w / 2 + bx + span * i", "yb", 0], "count": "spans + 1", "round": 0.006, "hide": ["bottom", "top"], "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["pier + 0.03", 0.07, "pier + 0.03"], "at": ["-w / 2 + bx + span * i", "yb - 0.001", 0], "count": "spans + 1", "round": 0.008, "hide": ["bottom"], "material": "stone", "levels": [0, 1]},
+  {"shape": "box", "size": ["pier - 0.1", "h - yb - 0.3", 0.012], "at": ["-w / 2 + bx + span * i", "yb + 0.13", "pier / 2 + 0.005"], "count": "spans + 1", "hide": ["back"], "material": "stone", "levels": [0, 1]},
+  {"shape": "box", "size": ["pier + 0.03", 0.04, "pier + 0.03"], "at": ["-w / 2 + bx + span * i", "h - 0.12", 0], "count": "spans + 1", "round": 0.008, "material": "stone", "levels": [0, 1]},
+  {"shape": "box", "size": ["pier + 0.07", 0.082, "pier + 0.07"], "at": ["-w / 2 + bx + span * i", "h - 0.082", 0], "count": "spans + 1", "round": 0.011, "material": "stone", "levels": [0, 2]},
+  {"shape": "prism", "size": ["span - pier - 0.06"], "points": [["-rw / 2", 0], ["rw / 2", 0], ["rw / 2", 0.018], ["rw * 0.42", 0.024, 0, -0.008], ["rw / 2", 0.05, 0, 0.012], ["rw * 0.38", 0.08], ["-rw * 0.38", 0.08, 0, 0.012], ["-rw / 2", 0.05, 0, -0.008], ["-rw * 0.42", 0.024], ["-rw / 2", 0.018]], "at": ["-w / 2 + bx + span * (i + 0.5)", "h - 0.084", 0], "turn": [0, -90, 0], "count": "spans", "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["span - pier", 0.05, "rw * 0.72"], "at": ["-w / 2 + bx + span * (i + 0.5)", "yb - 0.001", 0], "count": "spans", "round": 0.005, "hide": ["left", "right", "bottom"], "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["span - pier", 0.032, "rw * 0.72"], "at": ["-w / 2 + bx + span * (i + 0.5)", "h - 0.115", 0], "count": "spans", "round": 0.005, "hide": ["left", "right"], "material": "stone", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["fat * 0.34", "bh * 0.05"], ["fat * 0.22", "bh * 0.1"], ["fat * 0.44", "bh * 0.24"], ["fat * 0.44", "bh * 0.34"], ["fat * 0.26", "bh * 0.6"], ["fat * 0.17", "bh * 0.82"], ["fat * 0.34", "bh * 0.95"]], "at": ["-w / 2 + bx + span * floor(i / nb) + pier / 2 + (span - pier) * (i % nb + 0.5) / nb", "yb + 0.049", 0], "count": "figure == 0 ? spans * nb : 0", "material": "stone", "levels": [0, 0]},
+  {"shape": "lathe", "points": [["fat * 0.36", "bh * 0.05"], ["fat * 0.2", "bh * 0.1"], ["fat * 0.44", "bh * 0.26"], ["fat * 0.24", "bh * 0.47"], ["fat * 0.24", "bh * 0.53"], ["fat * 0.44", "bh * 0.74"], ["fat * 0.2", "bh * 0.9"], ["fat * 0.36", "bh * 0.95"]], "at": ["-w / 2 + bx + span * floor(i / nb) + pier / 2 + (span - pier) * (i % nb + 0.5) / nb", "yb + 0.049", 0], "count": "figure == 1 ? spans * nb : 0", "material": "stone", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": ["fat * 0.8", "bh / 2 - 0.02", "fat * 0.8"], "at": ["-w / 2 + bx + span * floor(k / nb) + pier / 2 + (span - pier) * (k % nb + 0.5) / nb", "yb + 0.049 + (i % 2 == 0 ? 0.03 : bh / 2 - 0.01)", 0], "count": "figure == 2 ? spans * nb * 2 : 0", "turn": ["i % 2 * 180", 0, 0], "taper": 0.45, "material": "stone", "levels": [0, 0]},
+  {"shape": "box", "size": ["fat * 0.8", "bh * 0.052", "fat * 0.8"], "at": ["-w / 2 + bx + span * floor(i / nb) + pier / 2 + (span - pier) * (i % nb + 0.5) / nb", "yb + 0.049", 0], "count": "spans * nb", "hide": ["bottom"], "material": "stone", "levels": [0, 0]},
+  {"shape": "box", "size": ["fat * 0.8", "bh * 0.052", "fat * 0.8"], "at": ["-w / 2 + bx + span * floor(i / nb) + pier / 2 + (span - pier) * (i % nb + 0.5) / nb", "yb + 0.049 + bh * 0.948", 0], "count": "spans * nb", "hide": ["top"], "material": "stone", "levels": [0, 0]},
+  {"shape": "cyl", "size": ["fat * 0.42", "bh", "fat * 0.22"], "at": ["-w / 2 + bx + span * floor(i / nb) + pier / 2 + (span - pier) * (i % nb + 0.5) / nb", "yb + 0.049", 0], "count": "spans * nb", "hide": ["top", "bottom"], "material": "stone", "levels": [1, 1]},
+  {"shape": "box", "size": ["fat * 0.62", "bh + 0.033", "fat * 0.62"], "at": ["-w / 2 + bx + span * floor(i / nb) + pier / 2 + (span - pier) * (i % nb + 0.5) / nb", "yb + 0.049", 0], "count": "spans * nb", "hide": ["top", "bottom"], "material": "stone", "levels": [2, 2]},
+  {"shape": "box", "size": ["((fh) * 0.86) * 0.46", "(fh) * 0.14", "((fh) * 0.86) * 0.46"], "at": ["-w / 2 + bx + span * i", "h - 0.002", 0], "count": "spans + 1", "when": "(finial > 0) && (1)", "round": 0.004, "hide": ["bottom"], "material": "stone", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["((fh) * 0.86) * 0.17", "((fh) * 0.86) * 0"], ["((fh) * 0.86) * 0.17", "((fh) * 0.86) * 0.07"], ["((fh) * 0.86) * 0.06", "((fh) * 0.86) * 0.13"], ["((fh) * 0.86) * 0.08", "((fh) * 0.86) * 0.2"], ["((fh) * 0.86) * 0.2", "((fh) * 0.86) * 0.3"], ["((fh) * 0.86) * 0.28", "((fh) * 0.86) * 0.52"], ["((fh) * 0.86) * 0.28", "((fh) * 0.86) * 0.64"], ["((fh) * 0.86) * 0.16", "((fh) * 0.86) * 0.76"], ["((fh) * 0.86) * 0.06", "((fh) * 0.86) * 0.88"], ["((fh) * 0.86) * 0", "((fh) * 0.86) * 1"]], "at": ["-w / 2 + bx + span * i", "h - 0.002 + (fh) * 0.14", 0], "count": "spans + 1", "when": "(finial == 1) && (1)", "material": "stone", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["((fh) * 0.86) * 0.2", "((fh) * 0.86) * 0"], ["((fh) * 0.86) * 0.2", "((fh) * 0.86) * 0.1"], ["((fh) * 0.86) * 0.1", "((fh) * 0.86) * 0.18"], ["((fh) * 0.86) * 0.1", "((fh) * 0.86) * 0.3"], ["((fh) * 0.86) * 0.131", "((fh) * 0.86) * 0.325"], ["((fh) * 0.86) * 0.268", "((fh) * 0.86) * 0.425"], ["((fh) * 0.86) * 0.341", "((fh) * 0.86) * 0.571"], ["((fh) * 0.86) * 0.341", "((fh) * 0.86) * 0.729"], ["((fh) * 0.86) * 0.268", "((fh) * 0.86) * 0.875"], ["((fh) * 0.86) * 0.148", "((fh) * 0.86) * 0.967"], ["((fh) * 0.86) * 0", "((fh) * 0.86) * 1"]], "at": ["-w / 2 + bx + span * i", "h - 0.002 + (fh) * 0.14", 0], "count": "spans + 1", "when": "(finial == 2) && (1)", "material": "stone", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["((fh) * 0.86) * 0.17", "((fh) * 0.86) * 0"], ["((fh) * 0.86) * 0.17", "((fh) * 0.86) * 0.08"], ["((fh) * 0.86) * 0.08", "((fh) * 0.86) * 0.14"], ["((fh) * 0.86) * 0.2", "((fh) * 0.86) * 0.24"], ["((fh) * 0.86) * 0.24", "((fh) * 0.86) * 0.38"], ["((fh) * 0.86) * 0.2", "((fh) * 0.86) * 0.39"], ["((fh) * 0.86) * 0.22", "((fh) * 0.86) * 0.54"], ["((fh) * 0.86) * 0.17", "((fh) * 0.86) * 0.55"], ["((fh) * 0.86) * 0.17", "((fh) * 0.86) * 0.7"], ["((fh) * 0.86) * 0.12", "((fh) * 0.86) * 0.71"], ["((fh) * 0.86) * 0.1", "((fh) * 0.86) * 0.85"], ["((fh) * 0.86) * 0", "((fh) * 0.86) * 1"]], "at": ["-w / 2 + bx + span * i", "h - 0.002 + (fh) * 0.14", 0], "count": "spans + 1", "when": "(finial == 3) && (1)", "material": "stone", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["((fh) * 0.86) * 0.13", "((fh) * 0.86) * 0.94", "((fh) * 0.86) * 0.2"], "at": ["-w / 2 + bx + span * i", "h - 0.002 + (fh) * 0.14", 0], "count": "spans + 1", "when": "(finial > 0) && (1)", "hide": ["top", "bottom"], "material": "stone", "levels": [2, 2]}
+ ],
+ "facts": [
+  {"id": "balusters", "name": {"pt": "Balaústres", "en": "Balusters"}, "is": "spans * nb", "unit": "count"},
+  {"id": "piers", "name": {"pt": "Pilares", "en": "Piers"}, "is": "spans + 1", "unit": "count"}
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "id": "canopy",
+ "name": {"pt": "Marquise", "en": "Canopy"},
+ "group": "build.facade",
+ "place": "facade",
+ "source": "Medidas de mercado: avanço de 0,80 a 2,00 m sobre a porta, a 2,50 m ou mais do piso; laje de 10 a 15 cm; vidro laminado 8+8 mm (NBR 7199) sobre nervuras a cada 1,00 a 1,20 m, tirantes de 12 a 16 mm",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 0.4},
+ "mount": 2.6,
+ "over": "ties ? th + 0.06 : 0.06",
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1, "max": 12, "step": 0.001, "default": 2.4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura da borda", "en": "Edge height"}, "type": "length", "unit": "m", "min": 0.1, "max": 0.5, "step": 0.001, "default": 0.15, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Avanço", "en": "Projection"}, "type": "length", "unit": "m", "min": 0.6, "max": 3.5, "step": 0.001, "default": 1.2, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "kind", "name": {"pt": "Tipo", "en": "Kind"}, "type": "choice", "default": "glass", "options": [{"id": "concrete", "name": {"pt": "Laje de concreto", "en": "Concrete slab"}}, {"id": "glass", "name": {"pt": "Aço e vidro", "en": "Steel and glass"}}, {"id": "box", "name": {"pt": "Caixa com forro de madeira", "en": "Box with timber soffit"}}]},
+  {"id": "ties", "name": {"pt": "Tirantes", "en": "Tie rods"}, "type": "switch", "default": true},
+  {"id": "lit", "name": {"pt": "Luzes por baixo", "en": "Lights underneath"}, "type": "switch", "default": true},
+  {"id": "body", "name": {"pt": "Laje", "en": "Slab"}, "type": "material", "kinds": ["wall", "stone"], "default": "concrete_fair", "when": "kind == 0"},
+  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite"},
+  {"id": "glass", "name": {"pt": "Vidro", "en": "Glass"}, "type": "material", "kinds": ["glass"], "default": "glass_smoke", "when": "kind == 1"},
+  {"id": "wood", "name": {"pt": "Forro", "en": "Soffit"}, "type": "material", "kinds": ["wood"], "default": "teak", "when": "kind == 2"}
+ ],
+ "let": [
+  {"id": "nr", "is": "max(2, round((w - 0.016) / 1.15) + 1)"},
+  {"id": "nt", "is": "kind == 1 ? nr : max(2, round(w / 2.4) + 1)"},
+  {"id": "th", "is": "clamp(d * 0.62, 0.45, 1.7)"},
+  {"id": "fall", "is": "min(0.02 * d, h * 0.2)"},
+  {"id": "nl", "is": "max(1, round(w / 1.2))"},
+  {"id": "boards", "is": "max(4, round((d - 0.036) / 0.1))"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": [0.012], "points": [["-d / 2 + 0.012", 0], ["d / 2 - 0.06", "h - 0.069 - fall", 0.01], ["d / 2 - 0.06", "h - 0.024 - fall"], ["-d / 2 + 0.012", "h - 0.024"]], "at": ["-w / 2 + 0.008 + (w - 0.016) * i / (nr - 1)", 0, 0], "turn": [0, -90, 0], "count": "nr", "round": 0.0015, "material": "metal", "levels": [0, 2], "when": "kind == 1"},
+  {"shape": "box", "size": ["w", "h - 0.024", 0.012], "at": [0, 0, "-d / 2 + 0.006"], "hide": ["back"], "round": 0.002, "material": "metal", "levels": [0, 2], "when": "kind == 1"},
+  {"shape": "box", "size": ["w", 0.055, 0.045], "at": [0, "h - 0.079 - fall", "d / 2 - 0.037"], "round": 0.006, "material": "metal", "levels": [0, 2], "when": "kind == 1"},
+  {"shape": "sheet", "let": [{"id": "pw", "is": "(w - 0.016) / (nr - 1) - 0.008"}], "size": [0.016], "points": [["-pw / 2", "h - 0.012 - fall", "d / 2"], ["pw / 2", "h - 0.012 - fall", "d / 2"], ["pw / 2", "h - 0.012", "-d / 2 + 0.012"], ["-pw / 2", "h - 0.012", "-d / 2 + 0.012"]], "at": ["-w / 2 + 0.008 + (w - 0.016) * (i + 0.5) / (nr - 1)", 0, 0], "flat": true, "count": "nr - 1", "material": "glass", "levels": [0, 2], "when": "kind == 1"},
+  {"shape": "cyl", "size": [0.02, 0.009, 0.02], "at": ["-w / 2 + 0.008 + (w - 0.016) * floor(i / 2) / (nr - 1)", "h - 0.006 - fall * (i % 2 == 0 ? 0.9 : 0.35)", "i % 2 == 0 ? d * 0.4 : -d * 0.15"], "count": "nr * 2", "round": 0.002, "material": "steel_brushed", "levels": [0, 0], "when": "kind == 1"},
+  {"shape": "box", "size": ["w", "h - 0.03", "d"], "at": [0, 0, 0], "round": 0.008, "hide": ["back"], "joined": true, "material": "body", "levels": [0, 2], "when": "kind == 0"},
+  {"shape": "box", "size": ["w - 0.012", 0.03, 0.1], "at": [0, "h - 0.031", "d / 2 - 0.056"], "round": 0.005, "hide": ["bottom"], "joined": true, "material": "body", "levels": [0, 2], "when": "kind == 0"},
+  {"shape": "box", "size": [0.1, 0.03, "d - 0.106"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.056)", "h - 0.031", -0.053], "count": 2, "round": 0.005, "hide": ["bottom", "back", "front"], "joined": true, "material": "body", "levels": [0, 2], "when": "kind == 0"},
+  {"shape": "box", "size": ["w - 0.212", 0.05, 0.004], "at": [0, "h - 0.031", "-d / 2 + 0.002"], "hide": ["back"], "material": "galvanised", "levels": [0, 1], "when": "kind == 0"},
+  {"shape": "box", "size": ["w - 0.1", 0.004, 0.014], "at": [0, -0.001, "d / 2 - 0.05"], "hide": ["top"], "material": "shadow_gap", "levels": [0, 1], "when": "kind == 0"},
+  {"shape": "box", "size": [0.014, 0.004, "d - 0.064"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.05)", -0.001, -0.025], "count": 2, "hide": ["top"], "material": "shadow_gap", "levels": [0, 1], "when": "kind == 0"},
+  {"shape": "cyl", "size": [0.018, 0.07, 0.018], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.3)", "h - 0.09", "d / 2 + 0.02"], "count": 2, "turn": [90, 0, 0], "material": "galvanised", "levels": [0, 1], "when": "kind == 0"},
+  {"shape": "box", "size": ["w", "h", 0.03], "at": [0, 0, "d / 2 - 0.015"], "round": 0.003, "material": "metal", "levels": [0, 2], "when": "kind == 2"},
+  {"shape": "box", "size": [0.03, "h", "d - 0.03"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.015)", 0, -0.015], "count": 2, "round": 0.003, "hide": ["front", "back"], "material": "metal", "levels": [0, 2], "when": "kind == 2"},
+  {"shape": "box", "size": ["w - 0.06", 0.006, "d - 0.03"], "at": [0, "h - 0.03", -0.015], "hide": ["left", "right", "front", "back"], "material": "metal", "levels": [0, 2], "when": "kind == 2"},
+  {"shape": "box", "size": ["w - 0.06", 0.004, "d - 0.03"], "at": [0, 0.034, -0.015], "hide": ["left", "right", "front", "back"], "material": "shadow_gap", "levels": [0, 1], "when": "kind == 2"},
+  {"shape": "box", "let": [{"id": "bw", "is": "(d - 0.036) / boards"}], "size": ["w - 0.066", 0.016, "bw - 0.007"], "at": [0, 0.014, "-d / 2 + 0.003 + bw * (i + 0.5)"], "count": "boards", "round": 0.002, "hide": ["left", "right", "top"], "grain": "x", "material": "wood", "levels": [0, 1], "when": "kind == 2"},
+  {"shape": "box", "size": ["w - 0.06", 0.004, "d - 0.03"], "at": [0, 0.013, -0.015], "hide": ["left", "right", "front", "back", "top"], "grain": "x", "material": "wood", "levels": [2, 2], "when": "kind == 2"},
+  {"shape": "tube", "let": [{"id": "nr", "is": "nt"}], "path": [[0, "lerp(h + 0.035, h + th, 0)", "lerp(d * 0.24, -d / 2 + 0.03, 0)"], [0, "lerp(h + 0.035, h + th, 1)", "lerp(d * 0.24, -d / 2 + 0.03, 1)"]], "at": ["-w / 2 + 0.008 + (w - 0.016) * i / (nr - 1)", 0, 0], "radius": 0.007, "count": "nt", "material": "metal", "levels": [0, 2], "when": "ties"},
+  {"shape": "tube", "let": [{"id": "nr", "is": "nt"}], "path": [[0, "lerp(h + 0.035, h + th, 0.3)", "lerp(d * 0.24, -d / 2 + 0.03, 0.3)"], [0, "lerp(h + 0.035, h + th, 0.42)", "lerp(d * 0.24, -d / 2 + 0.03, 0.42)"]], "at": ["-w / 2 + 0.008 + (w - 0.016) * i / (nr - 1)", 0, 0], "radius": 0.013, "count": "nt", "material": "steel_brushed", "levels": [0, 1], "when": "ties"},
+  {"shape": "box", "let": [{"id": "nr", "is": "nt"}], "size": [0.016, "kind == 1 ? 0.1 + fall : 0.05", 0.06], "at": ["-w / 2 + 0.008 + (w - 0.016) * i / (nr - 1)", "kind == 1 ? h - 0.05 - fall : h - 0.004", "d * 0.24"], "count": "nt", "round": 0.002, "material": "metal", "levels": [0, 1], "when": "ties"},
+  {"shape": "cyl", "let": [{"id": "nr", "is": "nt"}], "size": [0.05, 0.01, 0.05], "at": ["-w / 2 + 0.008 + (w - 0.016) * i / (nr - 1)", "h + th - 0.005", "-d / 2 + 0.005"], "count": "nt", "turn": [90, 0, 0], "material": "metal", "levels": [0, 2], "when": "ties"},
+  {"shape": "box", "let": [{"id": "nr", "is": "nt"}], "size": [0.012, 0.045, 0.05], "at": ["-w / 2 + 0.008 + (w - 0.016) * i / (nr - 1)", "h + th - 0.022", "-d / 2 + 0.03"], "count": "nt", "round": 0.002, "material": "metal", "levels": [0, 0], "when": "ties"},
+  {"shape": "box", "size": ["w - 0.06", 0.014, 0.012], "at": [0, 0.01, "-d / 2 + 0.019"], "when": "lit && kind == 1", "material": "lamp_strip", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.045, 0.012, 0.045], "at": ["-w / 2 + w * (i + 0.5) / nl", "kind == 0 ? -0.004 : 0.006", 0], "count": "lit && kind != 1 ? nl : 0", "material": "lamp_strip", "levels": [0, 1]}
+ ],
+ "lights": [
+  {"at": ["-w / 2 + w * (i + 0.5) / nl", -0.05, "kind == 1 ? -d / 2 + 0.15 : 0"], "lumens": 450, "kelvin": 3000, "cone": 140, "count": "lit ? min(nl, 6) : 0"}
+ ],
+ "anchors": [
+  {"id": "shelter", "kind": "stand", "at": [0, -2.6, 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área coberta", "en": "Sheltered area"}, "is": "w * d", "unit": "m2"}
+ ]
+}

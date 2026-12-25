@@ -1,0 +1,38 @@
+{
+ "id": "quoin",
+ "name": {"pt": "Cunhal", "en": "Quoins"},
+ "group": "build.facade",
+ "place": "facade",
+ "source": "Referência clássica: cunhal de pedras alternadas de 25 a 40 cm de altura, a comprida com uma vez e meia a curta, salientes de 2 a 6 cm, junta de 8 a 15 mm",
+ "box": ["w", "h", "d"],
+ "against": "",
+ "mount": 0,
+ "over": 1.4,
+ "params": [
+  {"id": "w", "name": {"pt": "Pedra comprida", "en": "Long stone"}, "type": "length", "unit": "m", "min": 0.3, "max": 1.4, "step": 0.001, "default": 0.6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.8, "max": 12, "step": 0.001, "default": 3.2, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Saliência", "en": "Projection"}, "type": "length", "unit": "m", "min": 0.03, "max": 0.16, "step": 0.001, "default": 0.05, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "course_h", "name": {"pt": "Altura da pedra", "en": "Stone height"}, "type": "length", "unit": "m", "min": 0.15, "max": 0.7, "step": 0.01, "default": 0.32},
+  {"id": "joint", "name": {"pt": "Junta", "en": "Joint"}, "type": "length", "unit": "m", "min": 0.004, "max": 0.03, "step": 0.001, "default": 0.012},
+  {"id": "side", "name": {"pt": "Canto do prédio", "en": "Corner of the building"}, "type": "choice", "default": "right", "options": [{"id": "right", "name": {"pt": "À direita", "en": "Right"}}, {"id": "left", "name": {"pt": "À esquerda", "en": "Left"}}]},
+  {"id": "finish", "name": {"pt": "Acabamento", "en": "Finish"}, "type": "choice", "default": "bevel", "options": [{"id": "flat", "name": {"pt": "Liso", "en": "Flat"}}, {"id": "bevel", "name": {"pt": "Quinas chanfradas", "en": "Bevelled"}}, {"id": "raised", "name": {"pt": "Almofadado", "en": "Raised panel"}}]},
+  {"id": "stone", "name": {"pt": "Pedra", "en": "Stone"}, "type": "material", "kinds": ["stone", "wall", "wood", "clay"], "default": "granite_beige"},
+  {"id": "mortar", "name": {"pt": "Junta", "en": "Joint"}, "type": "material", "kinds": ["grout", "wall", "stone"], "default": "grout_grey"}
+ ],
+ "let": [
+  {"id": "ns", "is": "max(2, round(h / course_h))"},
+  {"id": "sh", "is": "h / ns"},
+  {"id": "gap", "is": "min(0.014, d * 0.4)"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": ["sh - joint"], "points": [["w / 2 - (i % 2 == 0 ? w : w * 0.64)", "0 - d / 2"], ["w / 2 - (0)", "0 - d / 2"], ["w / 2 - (0)", "(i % 2 == 0 ? w * 0.64 : w) - d / 2"], ["w / 2 - (0 + d)", "(i % 2 == 0 ? w * 0.64 : w) - d / 2"], ["w / 2 - (0 + d)", "0 + d - d / 2"], ["w / 2 - (i % 2 == 0 ? w : w * 0.64)", "0 + d - d / 2"]], "at": [0, "sh * i + joint / 2 + (sh - joint) / 2", 0], "turn": [-90, 0, 0], "when": "side == 0", "count": "ns", "round": "finish == 0 ? 0.003 : min(0.02, d * 0.3)", "material": "stone", "levels": [0, 2]},
+  {"shape": "prism", "size": ["sh - joint"], "points": [["(i % 2 == 0 ? w : w * 0.64) - w / 2", "0 + d - d / 2"], ["(0 + d) - w / 2", "0 + d - d / 2"], ["(0 + d) - w / 2", "(i % 2 == 0 ? w * 0.64 : w) - d / 2"], ["(0) - w / 2", "(i % 2 == 0 ? w * 0.64 : w) - d / 2"], ["(0) - w / 2", "0 - d / 2"], ["(i % 2 == 0 ? w : w * 0.64) - w / 2", "0 - d / 2"]], "at": [0, "sh * i + joint / 2 + (sh - joint) / 2", 0], "turn": [-90, 0, 0], "when": "side == 1", "count": "ns", "round": "finish == 0 ? 0.003 : min(0.02, d * 0.3)", "material": "stone", "levels": [0, 2]},
+  {"shape": "prism", "size": ["h"], "points": [["w / 2 - (w * 0.64 - 0.01)", "gap - d / 2"], ["w / 2 - (gap)", "gap - d / 2"], ["w / 2 - (gap)", "(w * 0.64 - 0.01) - d / 2"], ["w / 2 - (gap + (d - gap))", "(w * 0.64 - 0.01) - d / 2"], ["w / 2 - (gap + (d - gap))", "gap + (d - gap) - d / 2"], ["w / 2 - (w * 0.64 - 0.01)", "gap + (d - gap) - d / 2"]], "at": [0, "(h) / 2", 0], "turn": [-90, 0, 0], "when": "side == 0", "material": "mortar", "levels": [0, 1]},
+  {"shape": "prism", "size": ["h"], "points": [["(w * 0.64 - 0.01) - w / 2", "gap + (d - gap) - d / 2"], ["(gap + (d - gap)) - w / 2", "gap + (d - gap) - d / 2"], ["(gap + (d - gap)) - w / 2", "(w * 0.64 - 0.01) - d / 2"], ["(gap) - w / 2", "(w * 0.64 - 0.01) - d / 2"], ["(gap) - w / 2", "gap - d / 2"], ["(w * 0.64 - 0.01) - w / 2", "gap - d / 2"]], "at": [0, "(h) / 2", 0], "turn": [-90, 0, 0], "when": "side == 1", "material": "mortar", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "la", "is": "i % 2 == 0 ? w : w * 0.64"}, {"id": "way", "is": "side == 0 ? 1 : -1"}], "size": ["la - 0.07", "sh - joint - 0.07", 0.012], "at": ["way * (w / 2 - la / 2)", "sh * i + joint / 2 + 0.035", "d / 2 + 0.004"], "count": "finish == 2 ? ns : 0", "round": 0.005, "hide": ["back"], "material": "stone", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "lb", "is": "i % 2 == 0 ? w * 0.64 : w"}, {"id": "way", "is": "side == 0 ? 1 : -1"}], "size": [0.012, "sh - joint - 0.07", "lb - 0.07"], "at": ["way * (w / 2 + 0.004)", "sh * i + joint / 2 + 0.035", "d / 2 - lb / 2"], "count": "finish == 2 ? ns : 0", "round": 0.005, "material": "stone", "levels": [0, 1]}
+ ],
+ "facts": [
+  {"id": "stones", "name": {"pt": "Pedras", "en": "Stones"}, "is": "ns", "unit": "count"}
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "id": "deco_crown",
+ "name": {"pt": "Coroamento escalonado", "en": "Stepped crown"},
+ "group": "build.facade",
+ "place": "facade",
+ "source": "Medidas de mercado: coroamento art déco com 2 a 5 degraus de 15 a 60 cm, frisos verticais de 6 a 12 cm a cada 20 a 30 cm que passam 10 a 25 cm do topo",
+ "box": ["w", "h", "d"],
+ "mount": 6,
+ "over": 0.04,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1.6, "max": 24, "step": 0.001, "default": 5.0, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.8, "max": 7, "step": 0.001, "default": 2.2, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Avanço", "en": "Projection"}, "type": "length", "unit": "m", "min": 0.24, "max": 1.2, "step": 0.001, "default": 0.45, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "steps", "name": {"pt": "Degraus de cada lado", "en": "Steps each side"}, "type": "count", "unit": "count", "min": 1, "max": 6, "step": 1, "default": 3},
+  {"id": "motif", "name": {"pt": "No centro", "en": "In the middle"}, "type": "choice", "default": "sun", "options": [{"id": "fins", "name": {"pt": "Só frisos", "en": "Fins only"}}, {"id": "sun", "name": {"pt": "Raios de sol", "en": "Sunburst"}}, {"id": "scales", "name": {"pt": "Leque de escamas", "en": "Fan of scales"}}]},
+  {"id": "zigzag", "name": {"pt": "Faixa em ziguezague", "en": "Zigzag band"}, "type": "switch", "default": true},
+  {"id": "lit", "name": {"pt": "Luz rasante", "en": "Uplights"}, "type": "switch", "default": true},
+  {"id": "stone", "name": {"pt": "Corpo", "en": "Body"}, "type": "material", "kinds": ["stone", "wall", "wood", "clay"], "default": "wall_white"},
+  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass"},
+  {"id": "body", "name": {"pt": "Faixa e fundo do centro", "en": "Band and centre field"}, "type": "material", "kinds": ["wall", "stone", "masonry", "wood"], "default": "terrazzo_green"}
+ ],
+ "let": [
+  {"id": "hb", "is": "clamp(h * 0.13, 0.16, 0.5)"},
+  {"id": "cw", "is": "clamp(w * 0.16, 0.28, 1.6)"},
+  {"id": "sw", "is": "(w / 2 - 0.015 - cw) / steps"},
+  {"id": "nf", "is": "max(1, min(floor(60 / steps), round(sw / 0.34)))"},
+  {"id": "fw", "is": "clamp(sw / nf * 0.32, 0.03, 0.12)"},
+  {"id": "nc", "is": "2 * max(2, round(cw / 0.24)) + 1"},
+  {"id": "fx", "is": "cw * (1 - 2 / nc)"},
+  {"id": "sr", "is": "min(fx, h - hb)"},
+  {"id": "nr", "is": "motif == 1 ? 13 : 2"},
+  {"id": "rs", "is": "fx * 0.495"},
+  {"id": "cols", "is": "2"},
+  {"id": "rows", "is": "clamp(floor((h - hb - 0.2) / rs), 1, 9)"},
+  {"id": "nz", "is": "max(3, round(w / clamp(hb * 0.9, 0.14, 0.4)))"},
+  {"id": "zw", "is": "w / nz"}
+ ],
+ "parts": [
+  {"shape": "box", "let": [{"id": "t", "is": "i / steps"}, {"id": "ht", "is": "h - 0.05 - (h - hb) * 0.66 * pow(t, 0.8)"}, {"id": "dt", "is": "d * (0.88 - 0.5 * t)"}], "size": ["2 * (cw + sw * i)", "ht - hb", "dt"], "at": [0, "hb", "-d / 2 + dt / 2"], "count": "steps + 1", "round": 0.008, "hide": ["back", "bottom"], "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "t", "is": "i / steps"}, {"id": "ht", "is": "h - 0.05 - (h - hb) * 0.66 * pow(t, 0.8)"}, {"id": "dt", "is": "d * (0.88 - 0.5 * t)"}], "size": ["2 * (cw + sw * i) + 0.024", 0.03, "dt + 0.012"], "at": [0, "ht", "-d / 2 + dt / 2 + 0.006"], "count": "steps + 1", "round": 0.004, "hide": ["back"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", "hb - 0.07", "d - 0.03"], "at": [0, 0.02, -0.015], "hide": ["back", "top", "bottom"], "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w + 0.03", 0.05, "d"], "at": [0, "hb - 0.05", 0], "round": 0.01, "hide": ["back"], "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["w + 0.03", 0.04, "d"], "at": [0, 0, 0], "round": 0.01, "hide": ["back"], "material": "stone", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.02], "points": [["-zw / 2", 0], ["zw / 2", 0], [0, "hb - 0.13"]], "at": ["-w / 2 + zw * (i + 0.5)", 0.06, "d / 2 - 0.022"], "count": "zigzag ? nz : 0", "round": 0.003, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.004", 0.012, 0.012], "at": [0, "i == 0 ? 0.043 : hb - 0.066", "d / 2 - 0.0245"], "count": 2, "hide": ["back"], "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "q", "is": "floor(i / 2)"}, {"id": "k", "is": "floor(q / nf)"}, {"id": "j", "is": "q % nf"}, {"id": "t", "is": "(k + 1) / steps"}, {"id": "ht", "is": "h - 0.05 - (h - hb) * 0.66 * pow(t, 0.8)"}, {"id": "dt", "is": "d * (0.88 - 0.5 * t)"}, {"id": "rise_", "is": "min(0.04 + 0.12 * (j + 1) / nf, h - ht - 0.02)"}], "size": ["fw", "ht - hb + rise_", 0.06], "at": ["(i % 2 == 0 ? -1 : 1) * (cw + sw * (k + 1) - sw * (j + 0.5) / nf)", "hb", "-d / 2 + dt + 0.028"], "count": "2 * nf * steps", "round": 0.006, "hide": ["back", "bottom"], "grain": "y", "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "x", "is": "cw * (2 * (i + 0.5) / nc - 1)"}], "size": ["fw", "h - hb - 0.04 * abs(x) / cw", 0.07], "at": ["x", "hb", "-d / 2 + d * 0.88 + 0.03"], "count": "nc", "when": "motif == 0 || i == 0 || i == nc - 1", "round": 0.006, "hide": ["back", "bottom"], "grain": "y", "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["2 * fx", "h - hb - 0.18", 0.012], "at": [0, "hb + 0.03", "-d / 2 + d * 0.88 + 0.006"], "hide": ["back"], "round": 0.003, "material": "body", "levels": [0, 2], "when": "motif > 0"},
+  {"shape": "box", "size": ["2 * fx + 0.04", 0.03, 0.035], "at": [0, "i == 0 ? hb : h - 0.15", "-d / 2 + d * 0.88 + 0.0175"], "count": 2, "round": 0.003, "hide": ["back"], "material": "metal", "levels": [0, 1], "when": "motif > 0"},
+  {"shape": "cyl", "size": ["sr * 0.2", 0.04, "sr * 0.2"], "at": [0, "hb + 0.03 + sr * 0.2 - 0.02", "-d / 2 + d * 0.88 + 0.03"], "turn": [90, 0, 0], "round": 0.006, "material": "metal", "levels": [0, 2], "when": "motif == 1"},
+  {"shape": "prism", "let": [{"id": "a", "is": "-76 + 152 * i / (nr - 1)"}, {"id": "far", "is": "min((fx - 0.03) / max(0.05, abs(sin(a))), (h - hb - 0.2 - sr * 0.2) / max(0.05, cos(a))) * (i % 2 == 0 ? 1 : 0.74)"}, {"id": "ray", "is": "0.045 + fx * 0.03"}], "size": [0.02], "points": [["-ray * 0.24", "sr * 0.26"], ["ray * 0.24", "sr * 0.26"], ["ray * 0.5", "far"], ["-ray * 0.5", "far"]], "at": [0, "hb + 0.03 + sr * 0.2", "-d / 2 + d * 0.88 + 0.02"], "count": "nr", "when": "(far > sr * 0.5) && (motif == 1)", "turn": [0, 0, "-a"], "round": 0.003, "material": "metal", "levels": [0, 1]},
+  {"shape": "lathe", "let": [{"id": "r", "is": "floor(i / cols)"}, {"id": "c", "is": "i % cols"}], "points": [["rs * 0.86", 0], ["rs", 0], ["rs", 0.022], ["rs * 0.86", 0.022], ["rs * 0.86", 0]], "at": ["(c - (cols - 1) / 2) * 2 * rs + (r % 2 == 0 ? 0 : rs)", "hb + 0.035 + r * rs", "-d / 2 + d * 0.88 + 0.01 + 0.0012 * (i % 2)"], "count": "cols * rows", "when": "(r % 2 == 0 || c < cols - 1) && (motif == 2)", "sweep": 180, "turn": [90, 0, 0], "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "r", "is": "floor(i / cols)"}, {"id": "c", "is": "i % cols"}], "size": ["rs * 0.14", 0.02, "rs * 0.14"], "at": ["(c - (cols - 1) / 2) * 2 * rs + (r % 2 == 0 ? 0 : rs)", "hb + 0.025 + r * rs + rs * 0.36", "-d / 2 + d * 0.88 + 0.02"], "turn": [90, 0, 0], "round": 0.004, "count": "cols * rows", "when": "(r % 2 == 0 || c < cols - 1) && (motif == 2)", "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.04, 0.05, 0.04], "at": ["(i == 0 ? -1 : 1) * (cw + sw * 0.5)", "hb - 0.002", "d / 2 - 0.05"], "count": "lit ? 2 : 0", "round": 0.004, "material": "graphite", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.032, 0.003, 0.032], "at": ["(i == 0 ? -1 : 1) * (cw + sw * 0.5)", "hb + 0.048", "d / 2 - 0.05"], "count": "lit ? 2 : 0", "material": "lamp_strip", "levels": [0, 1]}
+ ],
+ "lights": [
+  {"at": ["(i == 0 ? -1 : 1) * (cw + sw * 0.5)", "hb + 0.1", "d / 2"], "lumens": 600, "kelvin": 2900, "cone": 70, "count": "lit ? 2 : 0"}
+ ],
+ "facts": [
+  {"id": "levels", "name": {"pt": "Degraus", "en": "Steps"}, "is": "2 * steps", "unit": "count"}
+ ]
+}

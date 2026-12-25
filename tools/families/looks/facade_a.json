@@ -1,0 +1,17 @@
+{
+ "canopy": {"shot": {"azimuth": 34, "raise": 14}},
+ "awning": {"shot": {"azimuth": 34, "raise": 14}},
+ "pilaster": {"shot": {"azimuth": 28, "raise": 8}},
+ "window_frame": {"shot": {"azimuth": 28, "raise": 6}},
+ "sill": {"shot": {"azimuth": 28, "raise": 8}},
+ "string_course": {"shot": {"azimuth": 34, "raise": 4}},
+ "cornice": {"shot": {"azimuth": 34, "raise": -14}},
+ "pediment": {"shot": {"azimuth": 28, "raise": -6}},
+ "balustrade_crown": {"shot": {"azimuth": 30, "raise": 10}},
+ "deco_crown": {"shot": {"azimuth": 24, "raise": 6}},
+ "roof_slab": {"shot": {"azimuth": 30, "raise": -16}},
+ "attic": {"shot": {"azimuth": 28, "raise": 4}},
+ "parapet": {"shot": {"azimuth": 26, "raise": 8}},
+ "quoin": {"shot": {"azimuth": 38, "raise": 12}},
+ "arcade_bay": {"shot": {"azimuth": 28, "raise": 6}}
+}
