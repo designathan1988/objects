@@ -52,7 +52,7 @@
   {"shape": "card", "let": [{"id": "ga", "is": "180 + 360 * (rand(i * 5 + 600) - 0.5)"}, {"id": "gl", "is": "(0.45 + 0.4 * rand(i * 5 + 601)) * 0.26 * clamp(0.6 + 0.15 * min(w, d), 0.7, 1.3)"}], "size": ["gl * 1.0", "gl"], "at": ["((stone_ * (0.35 + 0.4 * rand(i * 5 + 602))) + a * (1 + 0.15 * (sin(2 * (ga) + 360 * rand(1)) + sin(3 * (ga) + 360 * rand(2)) - 1.2) / 2)) * cos(ga)", -0.02, "0 - ((stone_ * (0.35 + 0.4 * rand(i * 5 + 602))) + b * (1 + 0.15 * (sin(2 * (ga) + 360 * rand(1)) + sin(3 * (ga) + 360 * rand(2)) - 1.2) / 2)) * sin(ga)"], "count": "round(rushes * 60)", "turn": ["-(4 + 14 * rand(i * 5 + 603))", "(360 * rand(i * 5 + 604)) + 180", 0], "picture": "tuft", "material": "leaf_hedge", "levels": [0, 1]}
  ],
  "facts": [
-  {"id": "volume", "name": {"pt": "Água, cerca de", "en": "Water, about"}, "is": "round(pi * a * b * deep * 0.6 * 1000 / 100) * 100", "unit": "l"}
+  {"id": "volume", "name": {"pt": "Água, cerca de", "en": "Water, about"}, "is": "round(pi * a * b * deep * 0.6 * 1000 / 100) * 100", "unit": "L"}
  ],
  "anchors": [
   {"id": "edge", "kind": "stand", "at": [0, 0, "d / 2 + 0.4"], "face": 180}

@@ -64,6 +64,6 @@
   {"id": "look", "kind": "stand", "at": [0, 0, "d / 2 + 0.6"], "face": 180}
  ],
  "facts": [
-  {"id": "litres", "name": {"pt": "Água", "en": "Water"}, "is": "round(iw * id_ * (wl - 0.022) * 1000)", "unit": "l"}
+  {"id": "litres", "name": {"pt": "Água", "en": "Water"}, "is": "round(iw * id_ * (wl - 0.022) * 1000)", "unit": "L"}
  ]
 }

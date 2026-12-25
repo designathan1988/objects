@@ -60,7 +60,8 @@ def only(cond, p):
 
 wall = lambda default=0.15: {**length("wall", "Espessura da parede", "Wall thickness", default, 0.09, 0.5, step=0.01), "from": "host"}
 lets = lambda **k: [dict([("id", a), ("is", str(b))]) for a, b in k.items()]
-fact = lambda id, pt, en, is_, unit="count", **k: dict([("id", id), ("name", two(pt, en)), ("is", str(is_)), ("unit", unit)], **k)
+UNITS = {"l": "L", "l/min": "L/min", "m²": "m2", "m³": "m3", "percent": "%"}  # one way to write each
+fact = lambda id, pt, en, is_, unit="count", **k: dict([("id", id), ("name", two(pt, en)), ("is", str(is_)), ("unit", UNITS.get(unit, unit))], **k)
 anchor = lambda id, kind, at, face=0, **k: dict(id=id, kind=kind, at=at, face=face, **k)
 
 # ------------------------------------------------------------------ parts

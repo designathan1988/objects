@@ -3,7 +3,6 @@ from power import *
 
 PIPE = lambda d="lacquer_blue", pt="Tubos e registros", en="Pipes and valves", id="paint", when=None: stuff(id, pt, en, d, "paint metal", when)
 circle = lambda r, n=32: [[f"({r}) * {math.cos(2 * math.pi * k / n):.5f}", f"({r}) * {math.sin(2 * math.pi * k / n):.5f}"] for k in range(n)]
-AWAY = 57.2958  # degrees in a radian: an arc's length over its radius
 
 
 def rim(r_in, r_out, m, y="0", h=0.04, lv=ALL, n=32, **k):

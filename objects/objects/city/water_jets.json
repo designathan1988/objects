@@ -46,7 +46,7 @@
  ],
  "facts": [
   {"id": "jets", "name": {"pt": "Jatos", "en": "Jets"}, "is": "nx * nz", "unit": "count"},
-  {"id": "flow", "name": {"pt": "Vazão", "en": "Flow"}, "is": "round(nx * nz * 45 * sqrt(h / 1.8))", "unit": "l/min"}
+  {"id": "flow", "name": {"pt": "Vazão", "en": "Flow"}, "is": "round(nx * nz * 45 * sqrt(h / 1.8))", "unit": "L/min"}
  ],
  "anchors": [
   {"id": "play", "kind": "stand", "at": [0, 0.04, "d * 0.15"], "face": 0},

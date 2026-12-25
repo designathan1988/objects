@@ -65,6 +65,6 @@
   {"id": "reach", "kind": "stand", "at": [0, 0, "d / 2 + 0.3"], "face": 180}
  ],
  "facts": [
-  {"id": "litres", "name": {"pt": "Capacidade", "en": "Capacity"}, "is": "round((w - 0.036) * (d - 0.036) * (side_h - lift - 0.042) * 1000)", "unit": "l"}
+  {"id": "litres", "name": {"pt": "Capacidade", "en": "Capacity"}, "is": "round((w - 0.036) * (d - 0.036) * (side_h - lift - 0.042) * 1000)", "unit": "L"}
  ]
 }

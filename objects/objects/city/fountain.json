@@ -72,7 +72,7 @@
   {"id": "water", "kind": "water", "at": [0, 0.35, "rp - 0.4"], "face": 180}
  ],
  "facts": [
-  {"id": "volume", "name": {"pt": "Água", "en": "Water"}, "is": "3.1416 * (rp - 0.27) * (rp - 0.27) * 305", "unit": "l"},
+  {"id": "volume", "name": {"pt": "Água", "en": "Water"}, "is": "3.1416 * (rp - 0.27) * (rp - 0.27) * 305", "unit": "L"},
   {"id": "round", "name": {"pt": "Borda para sentar", "en": "Edge to sit on"}, "is": "3.1416 * w", "unit": "m"}
  ]
 }

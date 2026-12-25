@@ -74,6 +74,6 @@
   {"id": "pull", "kind": "hand", "at": [0, 1.1, "zf + 0.05"], "face": 180}
  ],
  "facts": [
-  {"id": "cloth", "name": {"pt": "Tecido", "en": "Cloth"}, "is": "round(2 * (w + (form == 0 ? 0 : form * d)) * ch)", "unit": "m²"}
+  {"id": "cloth", "name": {"pt": "Tecido", "en": "Cloth"}, "is": "round(2 * (w + (form == 0 ? 0 : form * d)) * ch)", "unit": "m2"}
  ]
 }

@@ -1,0 +1,61 @@
+{
+ "id": "water_trough",
+ "name": {"pt": "Bebedouro de gado", "en": "Cattle water trough"},
+ "group": "city.farm",
+ "place": "ground",
+ "source": "Medidas de mercado: 50 a 60 L de água por boi ao dia, borda a 50 a 65 cm do chão, 4 a 7 cm de borda por cabeça do lote; tanque redondo de chapa de 2,00 a 6,00 m ou cocho de concreto de 60 a 90 cm de largura, piso firme de 1,50 m em volta, boia protegida",
+ "box": ["w + 2 * pad", "h + 0.62", "(form == 0 ? w : d) + 2 * pad"],
+ "over": 0.03,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Diâmetro ou comprimento", "en": "Diameter or length"}, "type": "length", "unit": "m", "min": 1.4, "max": 8, "step": 0.001, "default": 3, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Largura do cocho", "en": "Trough width"}, "type": "length", "unit": "m", "min": 0.7, "max": 1.4, "step": 0.001, "default": 0.9, "handle": {"axis": "z", "still": "middle"}, "when": "form == 1"},
+  {"id": "h", "name": {"pt": "Altura da borda", "en": "Rim height"}, "type": "length", "unit": "m", "min": 0.45, "max": 0.8, "step": 0.001, "default": 0.62, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "form", "name": {"pt": "Forma", "en": "Shape"}, "type": "choice", "default": "round", "options": [{"id": "round", "name": {"pt": "Tanque redondo de chapa", "en": "Round sheet tank"}}, {"id": "long", "name": {"pt": "Cocho de concreto", "en": "Concrete trough"}}]},
+  {"id": "full", "name": {"pt": "Nível da água", "en": "Water level"}, "type": "ratio", "unit": "ratio", "min": 0.2, "max": 1, "step": 0.05, "default": 0.85},
+  {"id": "pad", "name": {"pt": "Piso em volta", "en": "Paving round it"}, "type": "length", "unit": "m", "min": 0.4, "max": 1.6, "step": 0.01, "default": 0.9},
+  {"id": "skin", "name": {"pt": "Chapa", "en": "Sheet"}, "type": "material", "kinds": ["sheet"], "default": "sheet_galvanised", "when": "form == 0"},
+  {"id": "stone", "name": {"pt": "Pedra", "en": "Stone"}, "type": "material", "kinds": ["stone", "masonry"], "default": "concrete_fair", "when": "form == 1"},
+  {"id": "rail", "name": {"pt": "Barra no meio", "en": "Rail across the middle"}, "type": "switch", "default": true},
+  {"id": "wood", "name": {"pt": "Mourões da barra", "en": "Rail posts"}, "type": "material", "kinds": ["wood", "paint"], "default": "weathered", "when": "rail"}
+ ],
+ "let": [
+  {"id": "r", "is": "w / 2"},
+  {"id": "wx", "is": "w / 2"},
+  {"id": "ribs", "is": "max(6, round(w * 3.1416 / 1.0))"},
+  {"id": "yw", "is": "0.18 + (h - 0.27) * full"}
+ ],
+ "parts": [
+  {"shape": "cyl", "size": ["w / 2 + pad", 0.07, "w / 2 + pad"], "at": [0, 0, 0], "round": 0.012, "material": "concrete_fair", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "lathe", "points": [["r - 0.012", 0.07], ["r", 0.07], ["r", "h - 0.02"], ["r - 0.012", "h - 0.02"]], "at": [0, 0, 0], "grain": "y", "material": "skin", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "lathe", "points": [["(r - 0.004) - (0.022)", "-(0.022)"], ["(r - 0.004) + (0.022)", "-(0.022)"], ["(r - 0.004) + (0.022)", 0.022], ["(r - 0.004) - (0.022)", 0.022], ["(r - 0.004) - (0.022)", "-(0.022)"]], "at": [0, "h - 0.02", 0], "material": "galvanised", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "lathe", "points": [["(r + 0.006) - (0.012)", "-(0.02)"], ["(r + 0.006) + (0.012)", "-(0.02)"], ["(r + 0.006) + (0.012)", 0.02], ["(r + 0.006) - (0.012)", 0.02], ["(r + 0.006) - (0.012)", "-(0.02)"]], "at": [0, 0.085, 0], "material": "galvanised", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "cyl", "size": ["r - 0.013", 0.012, "r - 0.013"], "at": [0, 0.072, 0], "material": "liner_black", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": [0.07, "h - 0.1", 0.03], "at": ["(r + 0.012) * sin(i * 360 / ribs)", 0.075, "(r + 0.012) * cos(i * 360 / ribs)"], "count": "ribs", "turn": [0, "i * 360 / ribs", 0], "round": 0.003, "material": "galvanised", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "cyl", "size": ["r - 0.0125", 0.01, "r - 0.0125"], "at": [0, "yw - 0.01", 0], "material": "water_deep", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": ["w + 2 * pad", 0.07, "d + 2 * pad"], "at": [0, 0, 0], "round": 0.012, "material": "concrete_fair", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["w", "h - 0.07", 0.1], "at": [0, 0.07, "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.05)"], "count": 2, "round": 0.018, "joined": true, "material": "stone", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": [0.1, "h - 0.072", "d - 0.19"], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.0505)", 0.07, 0], "count": 2, "round": 0.012, "joined": true, "material": "stone", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["w - 0.19", 0.1, "d - 0.19"], "at": [0, 0.07, 0], "hide": ["bottom", "left", "right", "front", "back"], "joined": true, "material": "stone", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["w - 0.2", 0.01, "d - 0.2"], "at": [0, "yw - 0.01", 0], "hide": ["bottom", "left", "right", "front", "back"], "material": "water_deep", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": [0.46, 0.012, 0.42], "at": ["-wx + 0.27", "h + 0.02", 0], "round": 0.003, "material": "galvanised", "levels": [0, 1]},
+  {"shape": "box", "size": ["i < 2 ? 0.46 : 0.008", "h - yw + 0.06", "i < 2 ? 0.008 : 0.42"], "at": ["-wx + 0.27 + (i < 2 ? 0 : i == 2 ? -0.226 : 0.226)", "yw - 0.04", "i < 2 ? (i == 0 ? -0.206 : 0.206) : 0"], "count": 4, "material": "galvanised", "levels": [0, 1]},
+  {"shape": "tube", "path": [[-0.2, 0, 0], [0.2, 0, 0]], "at": ["-wx + 0.27", "h + 0.035", "-0.14 + 0.07 * i"], "radius": 0.006, "section": "square", "count": 5, "material": "galvanised", "levels": [0, 0]},
+  {"shape": "lathe", "points": [[0, -0.07], [0.07, -0.03], [0.075, 0.0], [0.07, 0.03], [0, 0.07]], "at": ["-wx + 0.36", "yw + 0.01", 0], "material": "plastic_orange", "levels": [0, 1]},
+  {"shape": "tube", "path": [[0, 0, 0], [0.2, -0.02, 0]], "at": ["-wx + 0.1", "yw + 0.05", 0], "radius": 0.005, "section": "square", "material": "brass", "levels": [0, 0]},
+  {"shape": "tube", "path": [[-0.16, 0.06, 0], [-0.16, "h + 0.1", 0], ["0.12", "h + 0.1", 0], [0.12, "h + 0.02", 0]], "at": ["0 - wx", 0, 0], "radius": 0.02, "bend": 0.05, "material": "pvc_blue", "levels": [0, 2]},
+  {"shape": "box", "size": [0.07, 0.045, 0.05], "at": ["-wx - 0.16", "h * 0.6", 0], "round": 0.008, "material": "brass", "levels": [0, 0]},
+  {"shape": "box", "size": [0.1, 0.016, 0.02], "at": ["-wx - 0.16", "h * 0.6 + 0.045", 0.03], "round": 0.004, "material": "plastic_red", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, 0, 0], [0, 0, 0.12]], "at": ["wx * 0.5", 0.13, "form == 0 ? r * 0.87 - 0.02 : d / 2 - 0.02"], "radius": 0.03, "material": "pvc_white", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.04, 0.03, 0.04], "at": ["wx * 0.5", 0.115, "(form == 0 ? r * 0.87 : d / 2) + 0.11"], "turn": [90, 0, 0], "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.075, "h + 0.55", 0.068], "at": ["(i % 2 == 0 ? -1 : 1) * (wx + 0.2)", 0.05, "form == 0 ? 0.35 : 0"], "count": 2, "grain": "y", "round": 0.006, "material": "wood", "levels": [0, 2], "when": "rail"},
+  {"shape": "tube", "path": [["-wx - 0.24", 0, 0], ["wx + 0.24", 0, 0]], "at": [0, "h + 0.47", "form == 0 ? 0.35 : 0"], "radius": 0.03, "section": "square", "material": "galvanised", "levels": [0, 2], "when": "rail"}
+ ],
+ "anchors": [
+  {"id": "water", "kind": "water", "at": ["0 - wx - 0.3", 0.3, 0], "face": 90}
+ ],
+ "facts": [
+  {"id": "litres", "name": {"pt": "Capacidade", "en": "Capacity"}, "is": "round((form == 0 ? 3.1416 * r * r : (w - 0.2) * (d - 0.2)) * (yw - 0.12) * 1000)", "unit": "L"},
+  {"id": "cattle", "name": {"pt": "Cabeças que serve", "en": "Cattle it serves"}, "is": "floor((form == 0 ? 3.1416 * w : 2 * w) / 0.06)", "unit": "count"}
+ ]
+}

@@ -69,6 +69,6 @@
   {"id": "plug", "kind": "power", "at": [0, "0.05", "form == 0 ? -ra : -d / 2"], "face": 0}
  ],
  "facts": [
-  {"id": "room", "name": {"pt": "Área atendida", "en": "Room served"}, "is": "round(w * h * 220)", "unit": "m²"}
+  {"id": "room", "name": {"pt": "Área atendida", "en": "Room served"}, "is": "round(w * h * 220)", "unit": "m2"}
  ]
 }

@@ -37,6 +37,6 @@
  ],
  "facts": [
   {"id": "modules", "name": {"pt": "Módulos no trecho", "en": "Modules in the run"}, "is": "nm", "unit": "count"},
-  {"id": "water", "name": {"pt": "Água para encher", "en": "Water to fill"}, "is": "len * (d * 0.32 + (h - 0.45) * d * 0.3) * 1000", "unit": "l"}
+  {"id": "water", "name": {"pt": "Água para encher", "en": "Water to fill"}, "is": "len * (d * 0.32 + (h - 0.45) * d * 0.3) * 1000", "unit": "L"}
  ]
 }

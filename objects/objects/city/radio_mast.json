@@ -1,0 +1,71 @@
+{
+ "id": "radio_mast",
+ "name": {"pt": "Torre de rádio", "en": "Guyed radio mast"},
+ "group": "city.telecom",
+ "place": "ground",
+ "source": "Medidas de mercado: torre estaiada de 30 a 120 m em seções de 6 m com 35 a 90 cm de lado, apoiada em uma rótula e um isolador de porcelana, estais de aço a cada 10 a 20 m presos em blocos a 35 a 80% da altura; casa de sintonia ao lado",
+ "box": ["2 * span * 0.7071 + 1.4", "h + 0.5", "2 * span * 0.7071 + 1.4"],
+ "over": 0.1,
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 24, "max": 120, "step": 0.001, "default": 48, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "reach", "name": {"pt": "Distância das âncoras", "en": "Anchor distance"}, "type": "length", "unit": "m", "min": 10, "max": 70, "step": 0.001, "default": 20, "handle": {"axis": "r", "still": "middle", "at": ["reach * 0.7071", "0.5", "0"]}},
+  {"id": "side", "name": {"pt": "Lado da treliça", "en": "Lattice side"}, "type": "length", "unit": "m", "min": 0.35, "max": 0.95, "step": 0.01, "default": 0.6},
+  {"id": "levels", "name": {"pt": "Níveis de estais", "en": "Guy levels"}, "type": "count", "unit": "count", "min": 2, "max": 6, "step": 1, "default": 3},
+  {"id": "hut", "name": {"pt": "Casa de sintonia e cerca", "en": "Tuning hut and fence"}, "type": "switch", "default": true},
+  {"id": "paint_on", "name": {"pt": "Pintura laranja e branca", "en": "Orange and white bands"}, "type": "switch", "default": true},
+  {"id": "lit", "name": {"pt": "Luz de obstáculo", "en": "Obstruction light"}, "type": "switch", "default": true},
+  {"id": "metal", "name": {"pt": "Aço", "en": "Steel"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised"},
+  {"id": "stone", "name": {"pt": "Concreto", "en": "Concrete"}, "type": "material", "kinds": ["stone", "wall"], "default": "concrete_fair"}
+ ],
+ "let": [
+  {"id": "span", "is": "reach"},
+  {"id": "ng", "is": "levels"},
+  {"id": "nb", "is": "max(5, 2 * round((h - 1.7) / 13) + 1)"},
+  {"id": "np", "is": "clamp(round((h - 1.7) / (side * 1.5)), 12, 70)"},
+  {"id": "pb", "is": "(h - 1.7) / np"},
+  {"id": "bt_", "is": "0.055"}
+ ],
+ "parts": [
+  {"shape": "box", "size": [1.5, 0.5, 1.5], "at": [0, 0, 0], "round": 0.03, "material": "stone", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.2, 0.05, 0.2], "at": [0, 0.5, 0], "material": "galvanised", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0.15, 0], [0.11, 0.06], [0.16, 0.12], [0.11, 0.18], [0.16, 0.24], [0.11, 0.3], [0.15, 0.36], [0, 0.36]], "at": [0, 0.55, 0], "material": "ceramic_brown", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.09, 0.06, 0.09], "at": [0, 0.91, 0], "material": "galvanised", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "x1", "is": "0"}, {"id": "y1", "is": "0.96"}, {"id": "z1", "is": "0"}, {"id": "x2", "is": "(i % 2 == 0 ? -1 : 1) * side / 2"}, {"id": "y2", "is": "1.7"}, {"id": "z2", "is": "(i < 2 ? -1 : 1) * side / 2"}, {"id": "dx", "is": "x2 - x1"}, {"id": "dy", "is": "y2 - y1"}, {"id": "dz", "is": "z2 - z1"}, {"id": "dl", "is": "sqrt(dx * dx + dy * dy + dz * dz)"}], "size": [0.05, "dl", 0.05], "at": ["(x1 + x2) / 2", "(y1 + y2) / 2 - dl / 2", "(z1 + z2) / 2"], "count": 4, "turn": ["atan2(sqrt(dx * dx + dz * dz), dy)", "atan2(dx, dz)", 0], "hide": ["top", "bottom"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["bt_", "(h - 1.7) / nb", "bt_"], "at": ["(i % 2 == 0 ? -1 : 1) * side / 2", "1.7 + (h - 1.7) / nb * floor(i / 4)", "(i % 4 < 2 ? -1 : 1) * side / 2"], "count": "4 * nb", "pick": "paint_on ? 1 + floor(i / 4) % 2 : 0", "hide": ["top", "bottom"], "material": ["metal", "signal_orange", "alu_white"], "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 4)"}, {"id": "f", "is": "i % 4"}, {"id": "s_", "is": "k % 2 == 0 ? 1 : -1"}, {"id": "c", "is": "cos(f * 90)"}, {"id": "e", "is": "sin(f * 90)"}, {"id": "u", "is": "side / 2"}, {"id": "v_", "is": "side / 2"}, {"id": "x1", "is": "s_ * u * c + v_ * e"}, {"id": "y1", "is": "1.7 + pb * k"}, {"id": "z1", "is": "v_ * c - s_ * u * e"}, {"id": "x2", "is": "-s_ * u * c + v_ * e"}, {"id": "y2", "is": "1.7 + pb * (k + 1)"}, {"id": "z2", "is": "v_ * c + s_ * u * e"}, {"id": "dx", "is": "x2 - x1"}, {"id": "dy", "is": "y2 - y1"}, {"id": "dz", "is": "z2 - z1"}, {"id": "dl", "is": "sqrt(dx * dx + dy * dy + dz * dz)"}], "size": [0.03, "dl", 0.03], "at": ["(x1 + x2) / 2", "(y1 + y2) / 2 - dl / 2", "(z1 + z2) / 2"], "count": "4 * np", "turn": ["atan2(sqrt(dx * dx + dz * dz), dy)", "atan2(dx, dz)", 0], "hide": ["top", "bottom"], "pick": "paint_on ? 1 + floor(k * nb / np) % 2 : 0", "material": ["metal", "signal_orange", "alu_white"], "levels": [0, 1]},
+  {"shape": "box", "size": ["side", 0.04, "side"], "at": [0, "1.7 + (h - 1.7) / nb * i - 0.02", 0], "count": "nb + 1", "material": "metal", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, 1.6, 0], [0, "h - 0.1", 0]], "at": ["side / 2 - 0.06", 0, 0], "radius": 0.02, "section": "square", "material": "rubber", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "k", "is": "floor(i / 4)"}, {"id": "a", "is": "90 * (i % 4) + 45"}, {"id": "yg", "is": "1.2 + (h - 3) * (k + 1) / ng"}, {"id": "ra", "is": "span * (k < ng / 2 ? 0.62 : 1)"}], "path": [["side / 2 * 1.414 * sin(a)", "yg", "side / 2 * 1.414 * cos(a)"], ["ra * sin(a)", "0.75", "ra * cos(a)"]], "at": [0, 0, 0], "radius": 0.014, "section": "square", "count": "4 * ng", "material": "steel", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 4) % ng"}, {"id": "a", "is": "90 * (i % 4) + 45"}, {"id": "yg", "is": "1.2 + (h - 3) * (k + 1) / ng"}, {"id": "ra", "is": "span * (k < ng / 2 ? 0.62 : 1)"}, {"id": "t_", "is": "0.12 + 0.3 * floor(i / 4 / ng)"}], "size": [0.09, 0.26, 0.09], "at": ["lerp(side / 2 * 1.414, ra, t_) * sin(a)", "lerp(yg, 0.75, t_) - 0.13", "lerp(side / 2 * 1.414, ra, t_) * cos(a)"], "count": "8 * ng", "turn": ["atan2(ra, yg)", "a", 0], "material": "ceramic_brown", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 4)"}, {"id": "a", "is": "90 * (i % 4) + 45"}, {"id": "yg", "is": "1.2 + (h - 3) * (k + 1) / ng"}, {"id": "ra", "is": "span * (k < ng / 2 ? 0.62 : 1)"}], "size": [0.5, 0.06, 0.06], "at": ["side / 2 * 1.25 * sin(a)", "yg - 0.03", "side / 2 * 1.25 * cos(a)"], "count": "4 * ng", "turn": [0, "a + 90", 0], "material": "galvanised", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "a", "is": "90 * (i % 4) + 45"}, {"id": "ra", "is": "span * (i < 4 ? 1 : 0.62)"}], "size": [0.9, 0.5, 0.9], "at": ["ra * sin(a)", 0, "ra * cos(a)"], "count": 8, "turn": [0, "90 * (i % 4) + 45", 0], "round": 0.03, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "a", "is": "90 * (i % 4) + 45"}, {"id": "ra", "is": "span * (i < 4 ? 1 : 0.62)"}], "size": [0.05, 0.32, 0.26], "at": ["ra * sin(a)", 0.49, "ra * cos(a)"], "count": 8, "turn": [0, "90 * (i % 4) + 45", 0], "round": 0.005, "material": "galvanised", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.05, 0.16, 0.05], "at": [0, "h", 0], "when": "lit", "round": 0.006, "material": "lacquer_graphite", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.085, 0.2, 0.085], "at": [0, "(h) + (0.16)", 0], "when": "lit", "round": 0.03, "material": "led_red", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.06, 0.18, 0.06], "at": ["(i == 0 ? -1 : 1) * side / 2", "1.7 + (h - 1.7) * 0.5", "(i == 0 ? -1 : 1) * side / 2"], "count": 2, "when": "lit", "round": 0.02, "material": "led_red", "levels": [0, 1]},
+  {"shape": "box", "size": [2.6, 0.12, 2.2], "at": [3.6, 0, 0], "round": 0.02, "material": "stone", "levels": [0, 2], "when": "hut"},
+  {"shape": "box", "size": [2.2, 2.3, 1.8], "at": [3.6, 0.12, 0], "material": "wall_white", "levels": [0, 2], "when": "hut"},
+  {"shape": "box", "size": [2.6, 0.12, 2.2], "at": [3.6, 2.42, 0], "round": 0.02, "material": "stone", "levels": [0, 2], "when": "hut"},
+  {"shape": "box", "size": [0.8, 2.0, 0.05], "at": [3.3, 0.14, 0.915], "round": 0.006, "material": "lacquer_graphite", "levels": [0, 1], "when": "hut"},
+  {"shape": "box", "size": [0.5, 0.35, 0.05], "at": [4.2, 1.7, 0.91], "material": "graphite", "levels": [0, 1], "when": "hut"},
+  {"shape": "box", "size": [0.44, 0.02, 0.06], "at": [4.2, "1.74 + 0.07 * i", 0.915], "count": 4, "material": "alu_white", "levels": [0, 0], "when": "hut"},
+  {"shape": "box", "size": [0.03, 0.16, 0.05], "at": [3.6, 1.1, 0.95], "material": "steel", "levels": [0, 0], "when": "hut"},
+  {"shape": "prism", "size": [0.004], "points": [["-(0.28) * 0.500", "-(0.28) * 0.300"], ["(0.28) * 0.500", "-(0.28) * 0.300"], [0, "(0.28) * 0.560"]], "at": ["(3.3) + (0.003 * sin(0))", 1.55, "(0.945) + (0.003 * cos(0))"], "turn": [0, "0", 0], "material": "sign_black", "levels": [0, 1], "when": "hut"},
+  {"shape": "prism", "size": [0.002], "points": [["-(0.28) * 0.420", "-(0.28) * 0.252"], ["(0.28) * 0.420", "-(0.28) * 0.252"], [0, "(0.28) * 0.470"]], "at": ["(3.3) + (0.006 * sin(0))", 1.55, "(0.945) + (0.006 * cos(0))"], "turn": [0, "0", 0], "material": "sign_yellow", "levels": [0, 1], "when": "hut"},
+  {"shape": "prism", "size": [0.002], "points": [["(0.28) * 0.06", "(0.28) * 0.25"], ["(0.28) * -0.03", "(0.28) * 0.25"], ["(0.28) * -0.1", "(0.28) * -0.01"], ["(0.28) * -0.015", "(0.28) * -0.01"], ["(0.28) * -0.06", "(0.28) * -0.24"], ["(0.28) * 0.11", "(0.28) * 0.07"], ["(0.28) * 0.02", "(0.28) * 0.07"]], "at": ["(3.3) + (0.008 * sin(0))", 1.55, "(0.945) + (0.008 * cos(0))"], "turn": [0, "0", 0], "material": "sign_black", "levels": [0, 0], "when": "hut"},
+  {"shape": "tube", "path": [[2.5, 1.9, 0], [1.2, 1.7, 0], ["side / 2", 1.8, 0]], "at": [0, 0, 0], "radius": 0.03, "material": "copper", "levels": [0, 1], "when": "hut"},
+  {"shape": "cyl", "size": [0.09, 0.3, 0.05], "at": [2.42, "(1.9) + (-(0.3) / 2)", 0], "turn": [0, 0, 90], "material": "ceramic_brown", "levels": [0, 1], "when": "hut"},
+  {"shape": "box", "size": [0.07, 1.8, 0.07], "at": ["-1.9 + 3.8 * (i % 3) / 2", 0, "(i < 3 ? -1 : 1) * 1.7"], "count": 6, "material": "galvanised", "levels": [0, 1], "when": "hut"},
+  {"shape": "box", "size": [3.8, 1.5, 0.012], "at": [0, 0.2, -1.7], "material": "screen_mesh", "levels": [0, 2], "when": "hut"},
+  {"shape": "box", "size": [3.8, 1.5, 0.012], "at": [0, 0.2, 1.7], "material": "screen_mesh", "levels": [0, 2], "when": "hut"},
+  {"shape": "box", "size": [0.012, 1.5, 3.4], "at": [-1.9, 0.2, 0], "material": "screen_mesh", "levels": [0, 2], "when": "hut"},
+  {"shape": "box", "size": [3.8, 0.04, 0.04], "at": [0, 1.72, "(i == 0 ? -1 : 1) * 1.7"], "count": 2, "material": "galvanised", "levels": [0, 1], "when": "hut"}
+ ],
+ "lights": [
+  {"at": [0, "h + 0.3", 0], "lumens": 120, "kelvin": 1800, "when": "lit"}
+ ],
+ "facts": [
+  {"id": "guys", "name": {"pt": "Estais", "en": "Guy ropes"}, "is": "4 * ng", "unit": "count"}
+ ]
+}

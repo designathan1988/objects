@@ -161,7 +161,7 @@
   {"id": "operator", "kind": "stand", "at": ["xc + 0.1", "(h + rise)", -0.8], "face": 90}
  ],
  "facts": [
-  {"id": "slope", "name": {"pt": "Inclinação", "en": "Slope"}, "is": "abs(rise) / lt * 100", "unit": "percent"},
+  {"id": "slope", "name": {"pt": "Inclinação", "en": "Slope"}, "is": "abs(rise) / lt * 100", "unit": "%"},
   {"id": "reach_m", "name": {"pt": "Curso do túnel", "en": "Tunnel travel"}, "is": "min(ub - 1.9, 5)", "unit": "m"}
  ]
 }

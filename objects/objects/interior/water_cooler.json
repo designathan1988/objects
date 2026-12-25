@@ -57,6 +57,6 @@
   {"id": "water", "kind": "water", "at": [0, "low + 0.16", "d / 2 - 0.09"], "face": 180}
  ],
  "facts": [
-  {"id": "litres", "name": {"pt": "Água no galão", "en": "Water in the bottle"}, "is": "20 * full", "unit": "l"}
+  {"id": "litres", "name": {"pt": "Água no galão", "en": "Water in the bottle"}, "is": "20 * full", "unit": "L"}
  ]
 }

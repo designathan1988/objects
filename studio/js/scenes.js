@@ -37,14 +37,14 @@ export const SCENES = {
     const band = y => box([13.08, 0.16, 0.07], [0, y, 0.035], 'concrete_fair', { round: 0.01 });
     return { name: 'Fachada', title: 'Uma fachada com vãos', fill: { day: [0, 0, 0], night: [0, 0, 0] }, walls: b.walls, rooms: b.rooms, ground: 'sky',
       parts: [...b.parts, band(3.4), band(6.4), box([13.06, 0.5, 0.05], [0, 0, 0.025], 'concrete_dark', { round: 0.006 }), slab(-12, 12, 0, 3.2, 0, 0.12, 'paving'), box([24, 0.15, 0.14], [0, -0.15, 3.27], 'kerb', { round: 0.015 }), slab(-12, 12, 3.34, 10, -0.13, 0.12, 'asphalt'), slab(-12, 12, -9, 0, -0.01, 0.1, 'concrete_dark')],
-      floors: [{ x0: -12, x1: 12, z0: 0, z1: 3.2, y: 0, kind: 'ground' }], items, cameras: { far: { from: [9.5, 6.2, 21], to: [0, 4.7, -0.5], fov: 34 }, near: { from: [2.9, 5.1, 6.0], to: [-0.4, 4.75, 0], fov: 34 } }, focus: [0, 4.6, -1, 9] };
+      floors: [{ x0: -12, x1: 12, z0: 0, z1: 3.2, y: 0, kind: 'ground' }, { x0: -12, x1: 12, z0: 3.34, z1: 10, y: -0.13, kind: 'ground' }], items, cameras: { far: { from: [9.5, 6.2, 21], to: [0, 4.7, -0.5], fov: 34 }, near: { from: [2.9, 5.1, 6.0], to: [-0.4, 4.75, 0], fov: 34 } }, focus: [0, 4.6, -1, 9] };
   },
   lot() {
     const b = house({ x: -0.9, z: -4.6, w: 8.4, d: 6.8, floors: 1, rise: 3, cells: 2, base: 0.15, parapet: 0.9, out: 'wall_render_deep', lit: [0, 1], gap: [-7.3, -6.25] }), low = (size, at) => box(size, at, 'wall_render_deep', { round: 0.008 });
     return { name: 'Lote', title: 'Um lote com cerca, casa e escada para o terraço', fill: { day: [0, 0, 0], night: [0, 0, 0] }, walls: b.walls, rooms: b.rooms, ground: 'sky',
       parts: [...b.parts, slab(3.3, 4.72, -7.4, -6.1, 3.15, 0.18, 'concrete_fair'), low([0.12, 1.0, 1.3], [4.72, 3.15, -6.75]), low([1.48, 1.0, 0.12], [4.04, 3.15, -7.4]), box([0.16, 2.97, 0.16], [4.62, 0, -7.32], 'concrete_fair'), slab(-1.7, 0.1, -1.2, 7.4, 0.03, 0.13, 'paving'), slab(-5.1, 5.6, -1.2, 0.9, 0.05, 0.15, 'floor_porcelain_light'), slab(-9, 20, 7.4, 10.0, 0, 0.12, 'paving'), box([29, 0.15, 0.14], [5.5, -0.15, 10.07], 'kerb', { round: 0.015 }), slab(-9, 20, 10.14, 14, -0.13, 0.12, 'asphalt')], // the plot beside it is free
       grass: [[-9, 9, -9.5, 7.4], [9, 20, -9.5, 7.4]], bare: [[-1.7, 0.1, -1.2, 7.4], [-5.1, 5.6, -1.2, 0.9], [-5.1, 3.3, -8, -1.2], [1.4, 7.0, 2.3, 6.0]],
-      floors: [{ x0: -9, x1: 20, z0: -9.5, z1: 7.4, y: 0, kind: 'ground' }, { x0: -5.1, x1: 5.6, z0: -1.2, z1: 0.9, y: 0.05, kind: 'ground' }, { x0: -9, x1: 20, z0: 7.4, z1: 10, y: 0, kind: 'ground' }, { ...b.roof, kind: 'floor' }],
+      floors: [{ x0: -9, x1: 20, z0: -9.5, z1: 7.4, y: 0, kind: 'ground' }, { x0: -5.1, x1: 5.6, z0: -1.2, z1: 0.9, y: 0.05, kind: 'ground' }, { x0: -9, x1: 20, z0: 7.4, z1: 10, y: 0, kind: 'ground' }, { x0: -9, x1: 20, z0: 10.14, z1: 14, y: -0.13, kind: 'ground' }, { ...b.roof, kind: 'floor' }],
       items: [
         { id: 'casement', wall: 0, s: -2.1, y: 0.15, values: { w: 2.4, h: 2.15, sill: 0, leaf: 0.6, shutter: false, metal: 'alu_bronze' } }, { id: 'casement', wall: 0, s: 2.1, y: 0.15, values: { w: 1.8, h: 1.4, sill: 0.95, metal: 'alu_bronze', bars: 1 } },
         { id: 'stair_straight', at: [4.1, -3.55], turn: 0, values: { w: 1.1, h: 3.15, l: 5.1, structure: 'beams', body: 'iron_black', risers: false, rail: 'both', tread: 'teak' } },
@@ -64,7 +64,7 @@ export const SCENES = {
     const dash = Array.from({ length: 9 }, (_, k) => slab(-13 + k * 3.2, -11.2 + k * 3.2, 4.55, 4.67, -0.127, 0.004, 'road_paint'));
     return { name: 'Rua', title: 'Um trecho de rua', fill: { day: [0, 0, 0], night: [0, 0, 0] }, walls: [...A.walls, ...B.walls, ...C.walls], rooms: [...A.rooms, ...B.rooms, ...C.rooms], ground: 'sky',
       parts: [...A.parts, ...B.parts, ...C.parts, slab(-15, 15, -1.3, 1.2, 0, 0.12, 'paving'), box([30, 0.15, 0.14], [0, -0.15, 1.27], 'kerb', { round: 0.015 }), slab(-15, 15, 1.34, 7.9, -0.13, 0.12, 'asphalt'), box([30, 0.15, 0.14], [0, -0.15, 7.97], 'kerb', { round: 0.015 }), slab(-15, 15, 8.04, 10.6, 0, 0.12, 'paving'), slab(-0.8, 0.8, -4.4, -1.3, 0.02, 0.12, 'paving'), ...dash],
-      grass: [[-15, 15, -11.5, -1.3]], bare: [[-13.5, -5.5, -11.1, -4.1], [-4.5, 4.5, -11.4, -4.4], [5.8, 13.4, -11.1, -4.1], [-0.8, 0.8, -4.4, -1.3]], floors: [{ x0: -15, x1: 15, z0: -11.5, z1: 1.2, y: 0, kind: 'ground' }, { x0: -15, x1: 15, z0: 8.04, z1: 10.6, y: 0, kind: 'ground' }], items,
+      grass: [[-15, 15, -11.5, -1.3]], bare: [[-13.5, -5.5, -11.1, -4.1], [-4.5, 4.5, -11.4, -4.4], [5.8, 13.4, -11.1, -4.1], [-0.8, 0.8, -4.4, -1.3]], floors: [{ x0: -15, x1: 15, z0: -11.5, z1: 1.2, y: 0, kind: 'ground' }, { x0: -15, x1: 15, z0: 8.04, z1: 10.6, y: 0, kind: 'ground' }, { x0: -15, x1: 15, z0: 1.34, z1: 7.9, y: -0.13, kind: 'ground' }], items,
       cameras: { far: { from: [15.5, 9.0, 21], to: [0.4, 1.2, -2.6], fov: 36 }, near: { from: [4.4, 1.65, 3.6], to: [-3.6, 1.5, -3.4], fov: 46 } }, focus: [0, 2, -2.5, 16] };
   },
   /** Nothing but ground, to build on from the first wall. */

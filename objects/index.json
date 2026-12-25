@@ -9940,6 +9940,61 @@
    "picture": "objects/pictures/wind_turbine.png"
   },
   {
+   "id": "cell_tower",
+   "name": {
+    "pt": "Torre de celular",
+    "en": "Lattice cell tower"
+   },
+   "group": "city.telecom",
+   "place": "ground",
+   "path": "objects/objects/city/cell_tower.json",
+   "picture": "objects/pictures/cell_tower.png"
+  },
+  {
+   "id": "monopole",
+   "name": {
+    "pt": "Monoposte",
+    "en": "Monopole"
+   },
+   "group": "city.telecom",
+   "place": "ground",
+   "path": "objects/objects/city/monopole.json",
+   "picture": "objects/pictures/monopole.png"
+  },
+  {
+   "id": "radio_mast",
+   "name": {
+    "pt": "Torre de rádio",
+    "en": "Guyed radio mast"
+   },
+   "group": "city.telecom",
+   "place": "ground",
+   "path": "objects/objects/city/radio_mast.json",
+   "picture": "objects/pictures/radio_mast.png"
+  },
+  {
+   "id": "satellite_dish",
+   "name": {
+    "pt": "Antena de satélite",
+    "en": "Earth station dish"
+   },
+   "group": "city.telecom",
+   "place": "ground",
+   "path": "objects/objects/city/satellite_dish.json",
+   "picture": "objects/pictures/satellite_dish.png"
+  },
+  {
+   "id": "tv_tower",
+   "name": {
+    "pt": "Torre de TV",
+    "en": "Television tower"
+   },
+   "group": "city.telecom",
+   "place": "ground",
+   "path": "objects/objects/city/tv_tower.json",
+   "picture": "objects/pictures/tv_tower.png"
+  },
+  {
    "id": "bale_stack",
    "name": {
     "pt": "Fardos",
@@ -10292,6 +10347,39 @@
    "picture": "objects/pictures/work_light.png"
   },
   {
+   "id": "beach_kiosk",
+   "name": {
+    "pt": "Quiosque de praia",
+    "en": "Beach kiosk"
+   },
+   "group": "city.waterfront",
+   "place": "ground",
+   "path": "objects/objects/city/beach_kiosk.json",
+   "picture": "objects/pictures/beach_kiosk.png"
+  },
+  {
+   "id": "beach_umbrella",
+   "name": {
+    "pt": "Guarda-sol de praia",
+    "en": "Beach umbrella"
+   },
+   "group": "city.waterfront",
+   "place": "ground",
+   "path": "objects/objects/city/beach_umbrella.json",
+   "picture": "objects/pictures/beach_umbrella.png"
+  },
+  {
+   "id": "boat_ramp",
+   "name": {
+    "pt": "Rampa de barcos",
+    "en": "Boat ramp"
+   },
+   "group": "city.waterfront",
+   "place": "ground",
+   "path": "objects/objects/city/boat_ramp.json",
+   "picture": "objects/pictures/boat_ramp.png"
+  },
+  {
    "id": "breakwater",
    "name": {
     "pt": "Quebra-mar",
@@ -10336,6 +10424,17 @@
    "picture": "objects/pictures/dock_wall.png"
   },
   {
+   "id": "fishing_shack",
+   "name": {
+    "pt": "Rancho de pesca",
+    "en": "Fishing shack"
+   },
+   "group": "city.waterfront",
+   "place": "ground",
+   "path": "objects/objects/city/fishing_shack.json",
+   "picture": "objects/pictures/fishing_shack.png"
+  },
+  {
    "id": "floating_dock",
    "name": {
     "pt": "Flutuante",
@@ -10345,6 +10444,17 @@
    "place": "ground",
    "path": "objects/objects/city/floating_dock.json",
    "picture": "objects/pictures/floating_dock.png"
+  },
+  {
+   "id": "lifeguard_tower",
+   "name": {
+    "pt": "Posto de salva-vidas",
+    "en": "Lifeguard tower"
+   },
+   "group": "city.waterfront",
+   "place": "ground",
+   "path": "objects/objects/city/lifeguard_tower.json",
+   "picture": "objects/pictures/lifeguard_tower.png"
   },
   {
    "id": "lighthouse",
@@ -10512,6 +10622,17 @@
    "picture": "objects/pictures/barn.png"
   },
   {
+   "id": "beehive",
+   "name": {
+    "pt": "Colmeia",
+    "en": "Beehives"
+   },
+   "group": "city.farm",
+   "place": "ground",
+   "path": "objects/objects/city/beehive.json",
+   "picture": "objects/pictures/beehive.png"
+  },
+  {
    "id": "chicken_coop",
    "name": {
     "pt": "Galinheiro",
@@ -10521,6 +10642,28 @@
    "place": "ground",
    "path": "objects/objects/city/chicken_coop.json",
    "picture": "objects/pictures/chicken_coop.png"
+  },
+  {
+   "id": "crop_rows",
+   "name": {
+    "pt": "Fileiras de cultivo",
+    "en": "Crop rows"
+   },
+   "group": "city.farm",
+   "place": "ground",
+   "path": "objects/objects/city/crop_rows.json",
+   "picture": "objects/pictures/crop_rows.png"
+  },
+  {
+   "id": "farm_gate",
+   "name": {
+    "pt": "Porteira",
+    "en": "Farm gate"
+   },
+   "group": "city.farm",
+   "place": "ground",
+   "path": "objects/objects/city/farm_gate.json",
+   "picture": "objects/pictures/farm_gate.png"
   },
   {
    "id": "farm_silo",
@@ -10578,6 +10721,17 @@
    "picture": "objects/pictures/pigsty.png"
   },
   {
+   "id": "scarecrow",
+   "name": {
+    "pt": "Espantalho",
+    "en": "Scarecrow"
+   },
+   "group": "city.farm",
+   "place": "ground",
+   "path": "objects/objects/city/scarecrow.json",
+   "picture": "objects/pictures/scarecrow.png"
+  },
+  {
    "id": "stable",
    "name": {
     "pt": "Estábulo",
@@ -10587,6 +10741,28 @@
    "place": "ground",
    "path": "objects/objects/city/stable.json",
    "picture": "objects/pictures/stable.png"
+  },
+  {
+   "id": "tobacco_barn",
+   "name": {
+    "pt": "Galpão aberto",
+    "en": "Open barn"
+   },
+   "group": "city.farm",
+   "place": "ground",
+   "path": "objects/objects/city/tobacco_barn.json",
+   "picture": "objects/pictures/tobacco_barn.png"
+  },
+  {
+   "id": "water_trough",
+   "name": {
+    "pt": "Bebedouro de gado",
+    "en": "Cattle water trough"
+   },
+   "group": "city.farm",
+   "place": "ground",
+   "path": "objects/objects/city/water_trough.json",
+   "picture": "objects/pictures/water_trough.png"
   },
   {
    "id": "windmill",

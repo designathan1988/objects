@@ -97,6 +97,6 @@
   {"id": "water", "kind": "water", "at": ["-w / 2 + tw * (i + 0.5)", "h + 0.25", "-d / 2"], "face": 0, "count": "tubs"}
  ],
  "facts": [
-  {"id": "litres", "name": {"pt": "Capacidade", "en": "Capacity"}, "is": "round(tubs * (tw - 0.11) * (d - 0.2) * 0.2 * 1000)", "unit": "l"}
+  {"id": "litres", "name": {"pt": "Capacidade", "en": "Capacity"}, "is": "round(tubs * (tw - 0.11) * (d - 0.2) * 0.2 * 1000)", "unit": "L"}
  ]
 }

@@ -168,7 +168,7 @@ def rail_ring(r, y, n, m="guard", x="0", z="0", lv=ALL, when=None, toe=True, gap
 HALF_CAGE = [[-0.3, 0.02], [-0.34, 0.34], [-0.17, 0.68], [0.17, 0.68], [0.34, 0.34], [0.3, 0.02]]
 
 
-def ladder(at, y0, y1, yaw="0", m="metal", cage="1", above=1.05, when=None, out=0.2, feet="0"):
+def ladder(at, y0, y1, yaw="0", m="metal", cage="1", above=1.05, when=None, out=0.2):
     """A fixed ladder 40 cm wide up a wall, 20 cm off it, rungs every 28 cm; over 3.50 m it has a cage from 2.20 m up. `at`: the point of the wall behind it, `yaw`: where it looks."""
     x, z = at
     w, t = dict(when=when), [0, yaw, 0]
@@ -183,7 +183,7 @@ def ladder(at, y0, y1, yaw="0", m="metal", cage="1", above=1.05, when=None, out=
     return parts
 
 
-def lamp_red(at, m="steel"):
+def lamp_red(at):
     """An obstruction light on its little stand: `at` its foot. Lit while the switch `lit` is on."""
     x, y, z = at
     return [cyl(0.05, 0.16, at, "lacquer_graphite", MID, when="lit", round=0.006), cyl(0.085, 0.2, [x, v(y, 0.16), z], "led_red", ALL, when="lit", round=0.03)]
@@ -191,7 +191,6 @@ def lamp_red(at, m="steel"):
 
 BEACON = switch("lit", "Luz de obstáculo", "Obstruction light", True)
 red_light = lambda at, **k: dict(at=at, lumens=120, kelvin=1800, when="lit", **k)
-steps_up = lambda n, w, rise, run, x, z, m, lv=ALL, y="0": box(w, f"({rise}) * (({n}) - i)", run, [x, y, f"({z}) + ({run}) * (i + 0.5)"], m, lv, count=n, joined=True, hide="bottom")
 
 
 def warning(at, size, yaw="0", m="sign_yellow", count=None, let=None, **k):
@@ -244,7 +243,7 @@ ARM_Y = "(yt - 1.1 - sp * a)"
 HALF_Y = lambda y: f"lerp(hw, ht, (({y}) - yw) / (yt - yw))"
 
 
-def arms(rows="3", sides_="2", reach="arm * (a == 1 ? 1 : 0.8)", blunt="0.05", up="0.9", towers="1", tx="0", when=None, m="metal", pick=None, lacing=True, y=ARM_Y):
+def arms(rows="3", reach="arm * (a == 1 ? 1 : 0.8)", blunt="0.05", up="0.9", towers="1", tx="0", when=None, m="metal", pick=None, lacing=True, y=ARM_Y):
     """The lattice arms of a tower: `rows` one over the other, on both sides; a counts from the top, s is the side. `blunt`: half the width of their ends."""
     kw = dict(when=when, **(dict(pick=pick) if pick else {}))
     base = lambda q: dict(b=f"floor(i / {q})", q=f"i % {q}", s=f"b % 2 == 0 ? 1 : -1", a=f"floor(b / 2) % ({rows})", g=f"floor(b / (2 * ({rows})))", tx_=tx, y_=y, r_=reach, hx=HALF_Y("y_"), hu=HALF_Y(f"y_ + {up}"), e_=blunt, u=f"q % 2 == 0 ? 1 : -1")

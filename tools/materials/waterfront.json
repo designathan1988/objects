@@ -5,5 +5,12 @@
  ["sheet_teal", "roofing", "#2f7a78", "corrugated", 0.5, 0.1, "sheet", ["Chapa ondulada verde-água", "Teal corrugated sheet"]],
  ["sheet_grey", "roofing", "#8c9296", "corrugated", 0.5, 0.1, "sheet", ["Chapa ondulada cinza", "Grey corrugated sheet"]],
  ["rope_marine", "fibre", "#d8cfb6", "cloth_linen", 0.9, 0, null, null],
- ["pile_tar", "wood", "#4a4038", "wood_figured", 0.9, 0, "wood", ["Madeira tratada escura", "Dark treated timber"]]
+ ["pile_tar", "wood", "#4a4038", "wood_figured", 0.9, 0, "wood", ["Madeira tratada escura", "Dark treated timber"]],
+ ["box_blue", "paint", "#2f5f8c", null, 0.5, 0.05, null, null],
+ ["box_rust", "paint", "#7e3b2b", null, 0.5, 0.05, null, null],
+ ["box_orange", "paint", "#c4622c", null, 0.5, 0.05, null, null],
+ ["box_teal", "paint", "#2f7a78", null, 0.5, 0.05, null, null],
+ ["box_grey", "paint", "#8c9296", null, 0.5, 0.05, null, null],
+ ["box_white", "paint", "#dfe1de", null, 0.5, 0.05, null, null],
+ ["box_green", "paint", "#4f6f5c", null, 0.5, 0.05, null, null]
 ]}

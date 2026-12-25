@@ -61,5 +61,26 @@
    "raise": 22,
    "margin": 1.04
   }
+ },
+ "beach_kiosk": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 10,
+   "margin": 1.02,
+   "open": {
+    "front": 1,
+    "sides_": 1
+   }
+  }
+ },
+ "lifeguard_tower": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 14,
+   "margin": 1.04,
+   "open": {
+    "side": 0.9
+   }
+  }
  }
 }

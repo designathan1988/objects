@@ -1,0 +1,82 @@
+{
+ "id": "satellite_dish",
+ "name": {"pt": "Antena de satélite", "en": "Earth station dish"},
+ "group": "city.telecom",
+ "place": "ground",
+ "source": "Medidas de mercado: antena parabólica de 2,40 a 13 m, foco a 0,32 a 0,42 do diâmetro, refletor em gomos de alumínio com nervuras atrás, montagem de azimute e elevação com fuso, corneta sobre quatro braços, cubo de equipamentos atrás, base de concreto",
+ "box": ["w + 0.2", "yc + w * 0.52", "w * 1.02"],
+ "over": 0.6,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Diâmetro do refletor", "en": "Reflector diameter"}, "type": "length", "unit": "m", "min": 2.4, "max": 13, "step": 0.001, "default": 4.6, "handle": {"axis": "r", "still": "middle", "at": ["w / 2", "yc", "0"]}},
+  {"id": "tilt", "name": {"pt": "Elevação", "en": "Elevation"}, "type": "angle", "unit": "deg", "min": 15, "max": 80, "step": 1, "default": 48},
+  {"id": "fence", "name": {"pt": "Grade de proteção", "en": "Guard fence"}, "type": "switch", "default": true},
+  {"id": "lit", "name": {"pt": "Luz de obstáculo", "en": "Obstruction light"}, "type": "switch", "default": true},
+  {"id": "skin_", "name": {"pt": "Refletor", "en": "Reflector"}, "type": "material", "kinds": ["paint", "metal"], "default": "alu_white"},
+  {"id": "metal", "name": {"pt": "Montagem", "en": "Mount"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised"},
+  {"id": "stone", "name": {"pt": "Concreto", "en": "Concrete"}, "type": "material", "kinds": ["stone", "wall"], "default": "concrete_fair"}
+ ],
+ "let": [
+  {"id": "pr", "is": "w * 0.055 + 0.12"},
+  {"id": "yc", "is": "w * 0.42 + 1.0"},
+  {"id": "off", "is": "w * 0.2"},
+  {"id": "ti", "is": "90 - tilt"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": [0.3], "points": [["(w * 0.3 + 0.3) * 0.92388", "(w * 0.3 + 0.3) * 0.38268"], ["(w * 0.3 + 0.3) * 0.38268", "(w * 0.3 + 0.3) * 0.92388"], ["(w * 0.3 + 0.3) * -0.38268", "(w * 0.3 + 0.3) * 0.92388"], ["(w * 0.3 + 0.3) * -0.92388", "(w * 0.3 + 0.3) * 0.38268"], ["(w * 0.3 + 0.3) * -0.92388", "(w * 0.3 + 0.3) * -0.38268"], ["(w * 0.3 + 0.3) * -0.38268", "(w * 0.3 + 0.3) * -0.92388"], ["(w * 0.3 + 0.3) * 0.38268", "(w * 0.3 + 0.3) * -0.92388"], ["(w * 0.3 + 0.3) * 0.92388", "(w * 0.3 + 0.3) * -0.38268"]], "at": [0, "(0.3) / 2", 0], "turn": [-90, 0, 0], "round": 0.02, "material": "stone", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["pr * 1.35", 0.06, "pr * 1.35"], "at": [0, 0.3, 0], "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (12))"}, {"id": "q", "is": "i % (12)"}], "size": [0.05, 0.07, 0.05], "at": ["((pr * 1.18) * cos(((q + 0.5) * 360 / (12))))", "(0.38) + (-(0.07) / 2)", "((pr * 1.18) * sin(((q + 0.5) * 360 / (12))))"], "count": 12, "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "size": ["pr", "yc - w * 0.11 - 0.55", "pr * 0.8"], "at": [0, 0.36, 0], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.7, 1.5, 0.04], "at": [0, 0.62, "pr * 0.9 + 0.02"], "round": 0.01, "when": "pr > 0.42", "material": "lacquer_graphite", "levels": [0, 0]},
+  {"shape": "cyl", "size": ["pr * 1.05", 0.18, "pr * 1.05"], "at": [0, "yc - w * 0.11 - 0.19", 0], "material": "metal", "levels": [0, 2], "moves": "turn_"},
+  {"shape": "box", "size": ["w * 0.03 + 0.03", "w * 0.12 + 0.2", "w * 0.13"], "at": ["(i == 0 ? -1 : 1) * (pr * 0.8 + w * 0.012)", "yc - w * 0.1", 0], "count": 2, "round": 0.006, "material": "metal", "levels": [0, 2], "moves": "turn_"},
+  {"shape": "cyl", "size": ["w * 0.02 + 0.02", "pr * 2.1 + w * 0.06", "w * 0.02 + 0.02"], "at": [0, "(yc) + (-(pr * 2.1 + w * 0.06) / 2)", 0], "turn": [0, 0, 90], "material": "steel", "levels": [0, 1], "moves": "turn_"},
+  {"shape": "lathe", "points": [["w / 2 * 0.05", "w / 2 * 0.0"], ["w / 2 * 0.3", "w / 2 * 0.028"], ["w / 2 * 0.55", "w / 2 * 0.095"], ["w / 2 * 0.8", "w / 2 * 0.2"], ["w / 2 * 1.0", "w / 2 * 0.31"], ["w / 2 * 1.0", "w / 2 * 0.31 - 0.03 - w * 0.004"], ["w / 2 * 0.8", "w / 2 * 0.2 - 0.03 - w * 0.004"], ["w / 2 * 0.55", "w / 2 * 0.095 - 0.03 - w * 0.004"], ["w / 2 * 0.3", "w / 2 * 0.028 - 0.03 - w * 0.004"], ["w / 2 * 0.05", "w / 2 * 0.0 - 0.03 - w * 0.004"], ["w / 2 * 0.05", 0]], "at": [0, "yc + ((off)) * cos(ti)", "((off)) * sin(ti)"], "turn": ["ti", 0, 0], "material": "skin_", "levels": [0, 2], "moves": "nod"},
+  {"shape": "lathe", "points": [["w / 2 + 0.015", -0.03], ["w / 2 + 0.015", 0.03], ["w / 2 - 0.03", 0.03]], "at": [0, "yc + ((off + w * 0.155)) * cos(ti)", "((off + w * 0.155)) * sin(ti)"], "turn": ["ti", 0, 0], "material": "skin_", "levels": [0, 1], "moves": "nod"},
+  {"shape": "cyl", "size": ["w * 0.09", "w * 0.1", "w * 0.09"], "at": [0, "yc + ((off - w * 0.05) + (w * 0.1) / 2) * cos(ti) - (w * 0.1) / 2", "((off - w * 0.05) + (w * 0.1) / 2) * sin(ti)"], "turn": ["ti", 0, 0], "material": "metal", "levels": [0, 2], "moves": "nod"},
+  {"shape": "cyl", "size": ["w * 0.12", "w * 0.06", "w * 0.12"], "at": [0, "yc + ((off - w * 0.09) + (w * 0.06) / 2) * cos(ti) - (w * 0.06) / 2", "((off - w * 0.09) + (w * 0.06) / 2) * sin(ti)"], "turn": ["ti", 0, 0], "material": "metal", "levels": [0, 1], "moves": "nod"},
+  {"shape": "tube", "path": [["w * 0.1 * 1.0000", "-w * 0.09", "w * 0.1 * 0.0000"], ["w * 0.3 * 1.0000", "w * 0.002", "w * 0.3 * 0.0000"], ["w * 0.47 * 1.0000", "w * 0.128", "w * 0.47 * 0.0000"]], "at": [0, "yc + ((off)) * cos(ti)", "((off)) * sin(ti)"], "radius": "w * 0.004 + 0.008", "section": "square", "turn": ["ti", 0, 0], "material": "metal", "levels": [0, 1], "moves": "nod"},
+  {"shape": "tube", "path": [["w * 0.1 * 0.8660", "-w * 0.09", "w * 0.1 * 0.5000"], ["w * 0.3 * 0.8660", "w * 0.002", "w * 0.3 * 0.5000"], ["w * 0.47 * 0.8660", "w * 0.128", "w * 0.47 * 0.5000"]], "at": [0, "yc + ((off)) * cos(ti)", "((off)) * sin(ti)"], "radius": "w * 0.004 + 0.008", "section": "square", "turn": ["ti", 0, 0], "material": "metal", "levels": [0, 1], "moves": "nod"},
+  {"shape": "tube", "path": [["w * 0.1 * 0.5000", "-w * 0.09", "w * 0.1 * 0.8660"], ["w * 0.3 * 0.5000", "w * 0.002", "w * 0.3 * 0.8660"], ["w * 0.47 * 0.5000", "w * 0.128", "w * 0.47 * 0.8660"]], "at": [0, "yc + ((off)) * cos(ti)", "((off)) * sin(ti)"], "radius": "w * 0.004 + 0.008", "section": "square", "turn": ["ti", 0, 0], "material": "metal", "levels": [0, 1], "moves": "nod"},
+  {"shape": "tube", "path": [["w * 0.1 * 0.0000", "-w * 0.09", "w * 0.1 * 1.0000"], ["w * 0.3 * 0.0000", "w * 0.002", "w * 0.3 * 1.0000"], ["w * 0.47 * 0.0000", "w * 0.128", "w * 0.47 * 1.0000"]], "at": [0, "yc + ((off)) * cos(ti)", "((off)) * sin(ti)"], "radius": "w * 0.004 + 0.008", "section": "square", "turn": ["ti", 0, 0], "material": "metal", "levels": [0, 1], "moves": "nod"},
+  {"shape": "tube", "path": [["w * 0.1 * -0.5000", "-w * 0.09", "w * 0.1 * 0.8660"], ["w * 0.3 * -0.5000", "w * 0.002", "w * 0.3 * 0.8660"], ["w * 0.47 * -0.5000", "w * 0.128", "w * 0.47 * 0.8660"]], "at": [0, "yc + ((off)) * cos(ti)", "((off)) * sin(ti)"], "radius": "w * 0.004 + 0.008", "section": "square", "turn": ["ti", 0, 0], "material": "metal", "levels": [0, 1], "moves": "nod"},
+  {"shape": "tube", "path": [["w * 0.1 * -0.8660", "-w * 0.09", "w * 0.1 * 0.5000"], ["w * 0.3 * -0.8660", "w * 0.002", "w * 0.3 * 0.5000"], ["w * 0.47 * -0.8660", "w * 0.128", "w * 0.47 * 0.5000"]], "at": [0, "yc + ((off)) * cos(ti)", "((off)) * sin(ti)"], "radius": "w * 0.004 + 0.008", "section": "square", "turn": ["ti", 0, 0], "material": "metal", "levels": [0, 1], "moves": "nod"},
+  {"shape": "tube", "path": [["w * 0.1 * -1.0000", "-w * 0.09", "w * 0.1 * 0.0000"], ["w * 0.3 * -1.0000", "w * 0.002", "w * 0.3 * 0.0000"], ["w * 0.47 * -1.0000", "w * 0.128", "w * 0.47 * 0.0000"]], "at": [0, "yc + ((off)) * cos(ti)", "((off)) * sin(ti)"], "radius": "w * 0.004 + 0.008", "section": "square", "turn": ["ti", 0, 0], "material": "metal", "levels": [0, 1], "moves": "nod"},
+  {"shape": "tube", "path": [["w * 0.1 * -0.8660", "-w * 0.09", "w * 0.1 * -0.5000"], ["w * 0.3 * -0.8660", "w * 0.002", "w * 0.3 * -0.5000"], ["w * 0.47 * -0.8660", "w * 0.128", "w * 0.47 * -0.5000"]], "at": [0, "yc + ((off)) * cos(ti)", "((off)) * sin(ti)"], "radius": "w * 0.004 + 0.008", "section": "square", "turn": ["ti", 0, 0], "material": "metal", "levels": [0, 1], "moves": "nod"},
+  {"shape": "tube", "path": [["w * 0.1 * -0.5000", "-w * 0.09", "w * 0.1 * -0.8660"], ["w * 0.3 * -0.5000", "w * 0.002", "w * 0.3 * -0.8660"], ["w * 0.47 * -0.5000", "w * 0.128", "w * 0.47 * -0.8660"]], "at": [0, "yc + ((off)) * cos(ti)", "((off)) * sin(ti)"], "radius": "w * 0.004 + 0.008", "section": "square", "turn": ["ti", 0, 0], "material": "metal", "levels": [0, 1], "moves": "nod"},
+  {"shape": "tube", "path": [["w * 0.1 * -0.0000", "-w * 0.09", "w * 0.1 * -1.0000"], ["w * 0.3 * -0.0000", "w * 0.002", "w * 0.3 * -1.0000"], ["w * 0.47 * -0.0000", "w * 0.128", "w * 0.47 * -1.0000"]], "at": [0, "yc + ((off)) * cos(ti)", "((off)) * sin(ti)"], "radius": "w * 0.004 + 0.008", "section": "square", "turn": ["ti", 0, 0], "material": "metal", "levels": [0, 1], "moves": "nod"},
+  {"shape": "tube", "path": [["w * 0.1 * 0.5000", "-w * 0.09", "w * 0.1 * -0.8660"], ["w * 0.3 * 0.5000", "w * 0.002", "w * 0.3 * -0.8660"], ["w * 0.47 * 0.5000", "w * 0.128", "w * 0.47 * -0.8660"]], "at": [0, "yc + ((off)) * cos(ti)", "((off)) * sin(ti)"], "radius": "w * 0.004 + 0.008", "section": "square", "turn": ["ti", 0, 0], "material": "metal", "levels": [0, 1], "moves": "nod"},
+  {"shape": "tube", "path": [["w * 0.1 * 0.8660", "-w * 0.09", "w * 0.1 * -0.5000"], ["w * 0.3 * 0.8660", "w * 0.002", "w * 0.3 * -0.5000"], ["w * 0.47 * 0.8660", "w * 0.128", "w * 0.47 * -0.5000"]], "at": [0, "yc + ((off)) * cos(ti)", "((off)) * sin(ti)"], "radius": "w * 0.004 + 0.008", "section": "square", "turn": ["ti", 0, 0], "material": "metal", "levels": [0, 1], "moves": "nod"},
+  {"shape": "lathe", "points": [["w * 0.3 - 0.02", 0], ["w * 0.3 + 0.02", 0], ["w * 0.3 + 0.02", 0.04], ["w * 0.3 - 0.02", 0.04], ["w * 0.3 - 0.02", 0]], "at": [0, "yc + ((off + w * 0.01)) * cos(ti)", "((off + w * 0.01)) * sin(ti)"], "turn": ["ti", 0, 0], "material": "metal", "levels": [0, 0], "moves": "nod"},
+  {"shape": "tube", "path": [["w * 0.4 * 0.7071", "w * 0.115", "w * 0.4 * 0.7071"], ["0.09 * 0.7071", "w * 0.36", "0.09 * 0.7071"]], "at": [0, "yc + ((off)) * cos(ti)", "((off)) * sin(ti)"], "radius": "w * 0.003 + 0.008", "turn": ["ti", 0, 0], "material": "skin_", "levels": [0, 1], "moves": "nod"},
+  {"shape": "tube", "path": [["w * 0.4 * -0.7071", "w * 0.115", "w * 0.4 * 0.7071"], ["0.09 * -0.7071", "w * 0.36", "0.09 * 0.7071"]], "at": [0, "yc + ((off)) * cos(ti)", "((off)) * sin(ti)"], "radius": "w * 0.003 + 0.008", "turn": ["ti", 0, 0], "material": "skin_", "levels": [0, 1], "moves": "nod"},
+  {"shape": "tube", "path": [["w * 0.4 * -0.7071", "w * 0.115", "w * 0.4 * -0.7071"], ["0.09 * -0.7071", "w * 0.36", "0.09 * -0.7071"]], "at": [0, "yc + ((off)) * cos(ti)", "((off)) * sin(ti)"], "radius": "w * 0.003 + 0.008", "turn": ["ti", 0, 0], "material": "skin_", "levels": [0, 1], "moves": "nod"},
+  {"shape": "tube", "path": [["w * 0.4 * 0.7071", "w * 0.115", "w * 0.4 * -0.7071"], ["0.09 * 0.7071", "w * 0.36", "0.09 * -0.7071"]], "at": [0, "yc + ((off)) * cos(ti)", "((off)) * sin(ti)"], "radius": "w * 0.003 + 0.008", "turn": ["ti", 0, 0], "material": "skin_", "levels": [0, 1], "moves": "nod"},
+  {"shape": "cyl", "size": ["w * 0.035 + 0.03", "w * 0.03", "w * 0.035 + 0.03"], "at": [0, "yc + ((off + w * 0.35) + (w * 0.03) / 2) * cos(ti) - (w * 0.03) / 2", "((off + w * 0.35) + (w * 0.03) / 2) * sin(ti)"], "turn": ["ti", 0, 0], "material": "skin_", "levels": [0, 2], "moves": "nod"},
+  {"shape": "lathe", "points": [["w * 0.032", 0], ["w * 0.045", "w * 0.13"], ["w * 0.035", "w * 0.13"], ["w * 0.02", 0.01]], "at": [0, "yc + ((off + 0.01)) * cos(ti)", "((off + 0.01)) * sin(ti)"], "turn": ["ti", 0, 0], "material": "skin_", "levels": [0, 1], "moves": "nod"},
+  {"shape": "box", "size": ["w * 0.15", "w * 0.09", "w * 0.15"], "at": [0, "yc + ((off - w * 0.155) + (w * 0.09) / 2) * cos(ti) - (w * 0.09) / 2", "((off - w * 0.155) + (w * 0.09) / 2) * sin(ti)"], "turn": ["ti", 0, 0], "round": 0.01, "material": "skin_", "levels": [0, 2], "moves": "nod"},
+  {"shape": "cyl", "size": ["w * 0.018 + 0.015", "pr * 1.6", "w * 0.018 + 0.015"], "at": [0, "(yc + ((0)) * cos(ti)) + (-(pr * 1.6) / 2)", "((0)) * sin(ti)"], "turn": [0, 0, 90], "material": "metal", "levels": [0, 1], "moves": "nod"},
+  {"shape": "box", "size": ["pr * 1.2", "off - w * 0.12", "w * 0.09"], "at": [0, "yc + (((off - w * 0.12) / 2 )) * cos(ti) - (off - w * 0.12) / 2", "(((off - w * 0.12) / 2 )) * sin(ti)"], "turn": ["ti", 0, 0], "material": "metal", "levels": [0, 2], "moves": "nod"},
+  {"shape": "tube", "path": [["-0.35 * pr", 0.5, "-pr * 0.9"], ["-0.35 * pr", "yc - w * 0.2 - 0.3", "-pr * 0.86"], ["-0.35 * pr", "yc - w * 0.12", "-pr * 0.4"]], "at": [0, 0, 0], "radius": 0.022, "bend": 0.08, "material": "rubber", "levels": [0, 0]},
+  {"shape": "tube", "path": [["0.35 * pr", 0.5, "-pr * 0.9"], ["0.35 * pr", "yc - w * 0.2 - 0.3", "-pr * 0.86"], ["0.35 * pr", "yc - w * 0.12", "-pr * 0.4"]], "at": [0, 0, 0], "radius": 0.022, "bend": 0.08, "material": "rubber", "levels": [0, 0]},
+  {"shape": "box", "size": [0.12, 1.0, 0.08], "at": ["w * 0.3 - 0.1", 0.3, "-w * 0.16"], "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.55, 0.7, 0.26], "at": ["w * 0.3 - 0.1", 0.9, "(-w * 0.16) + (0.12)"], "round": 0.015, "material": "alu_white", "levels": [0, 2]},
+  {"shape": "box", "size": [0.49, 0.64, 0.012], "at": ["w * 0.3 - 0.1", 0.93, "(-w * 0.16) + (0.254)"], "round": 0.004, "material": "alu_white", "levels": [0, 0]},
+  {"shape": "box", "size": [0.025, 0.1, 0.025], "at": ["(w * 0.3 - 0.1) + (0.19)", 1.2, "(-w * 0.16) + (0.27)"], "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": [0.2, 0.12, 0.004], "at": ["(w * 0.3 - 0.1) + (-0.06)", 1.38, "(-w * 0.16) + (0.262)"], "material": "screen_dark", "levels": [0, 0]},
+  {"shape": "box", "size": [0.04, 1.09, 0.04], "at": ["((w * 0.44 + 0.1) * sin((0 + (26) / 2 + (360 - (26)) * i / (16))))", "0.0", "((w * 0.44 + 0.1) * cos((0 + (26) / 2 + (360 - (26)) * i / (16))))"], "count": "(16) + 1", "turn": [0, "(0 + (26) / 2 + (360 - (26)) * i / (16))", 0], "hide": ["top", "bottom"], "material": "metal", "levels": [0, 1], "when": "fence"},
+  {"shape": "lathe", "points": [["(w * 0.44 + 0.1) - 0.02", "-(0.02)"], ["(w * 0.44 + 0.1) + 0.02", "-(0.02)"], ["(w * 0.44 + 0.1) + 0.02", 0.02], ["(w * 0.44 + 0.1) - 0.02", 0.02], ["(w * 0.44 + 0.1) - 0.02", "-(0.02)"]], "at": ["0", "(0.0) + (1.1)", "0"], "sweep": "360 - (26)", "turn": [0, "0 - 90 + (26) / 2", 0], "material": "metal", "levels": [0, 2], "when": "fence"},
+  {"shape": "lathe", "points": [["(w * 0.44 + 0.1) - 0.013", "-(0.013)"], ["(w * 0.44 + 0.1) + 0.013", "-(0.013)"], ["(w * 0.44 + 0.1) + 0.013", 0.013], ["(w * 0.44 + 0.1) - 0.013", 0.013], ["(w * 0.44 + 0.1) - 0.013", "-(0.013)"]], "at": ["0", "(0.0) + (0.65)", "0"], "sweep": "360 - (26)", "turn": [0, "0 - 90 + (26) / 2", 0], "material": "metal", "levels": [0, 0], "when": "fence"},
+  {"shape": "cyl", "size": [0.05, 0.12, 0.05], "at": [0, "yc + ((off + w * 0.38) + (0.12) / 2) * cos(ti) - (0.12) / 2", "((off + w * 0.38) + (0.12) / 2) * sin(ti)"], "when": "lit", "turn": ["ti", 0, 0], "round": 0.02, "material": "led_red", "levels": [0, 1], "moves": "nod"}
+ ],
+ "moving": [
+  {"id": "turn_", "name": {"pt": "Azimute", "en": "Azimuth"}, "kind": "hinge", "axis": [0, 1, 0], "at": [0, 0, 0], "open": 110, "seconds": 8, "say": {"pt": ["Girar", "Voltar"], "en": ["Turn", "Return"]}},
+  {"id": "nod", "name": {"pt": "Elevação", "en": "Elevation"}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, "yc", 0], "open": "tilt > 45 ? 25 : -25", "seconds": 5, "on": "turn_", "say": {"pt": ["Inclinar", "Voltar"], "en": ["Nod", "Return"]}}
+ ],
+ "lights": [
+  {"at": ["0", "yc + w * 0.4", "0"], "lumens": 120, "kelvin": 1800, "when": "lit"}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área do refletor", "en": "Reflector area"}, "is": "pi * w * w / 4", "unit": "m2"}
+ ]
+}

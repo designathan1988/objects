@@ -1,0 +1,72 @@
+{
+ "id": "tv_tower",
+ "name": {"pt": "Torre de TV", "en": "Television tower"},
+ "group": "city.telecom",
+ "place": "ground",
+ "source": "Medidas de mercado: torre de concreto de 80 a 260 m, fuste de 8 a 16 m na base afinando para 5 a 8 m, cápsula com mirante e restaurante giratório a 55 a 65% da altura, mastro metálico de antenas em faixas laranja e branca no terço de cima",
+ "box": ["w * 2.1", "h", "w * 2.1"],
+ "over": 1.2,
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 70, "max": 260, "step": 0.001, "default": 130, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "w", "name": {"pt": "Diâmetro do fuste na base", "en": "Shaft diameter at the foot"}, "type": "length", "unit": "m", "min": 7, "max": 18, "step": 0.001, "default": 11, "handle": {"axis": "r", "still": "middle"}},
+  {"id": "pod", "name": {"pt": "Diâmetro da cápsula", "en": "Pod diameter"}, "type": "length", "unit": "m", "min": 14, "max": 36, "step": 0.5, "default": 21},
+  {"id": "floors", "name": {"pt": "Andares da cápsula", "en": "Pod floors"}, "type": "count", "unit": "count", "min": 2, "max": 5, "step": 1, "default": 3},
+  {"id": "lit", "name": {"pt": "Luz de obstáculo", "en": "Obstruction light"}, "type": "switch", "default": true},
+  {"id": "stone", "name": {"pt": "Concreto", "en": "Concrete"}, "type": "material", "kinds": ["stone", "wall"], "default": "concrete_fair"},
+  {"id": "trim", "name": {"pt": "Cápsula", "en": "Pod"}, "type": "material", "kinds": ["metal", "paint"], "default": "alu_white"},
+  {"id": "glass", "name": {"pt": "Vidros", "en": "Glazing"}, "type": "material", "kinds": ["glass"], "default": "glass_blue"}
+ ],
+ "let": [
+  {"id": "fh", "is": "3.6"},
+  {"id": "hp", "is": "0.5 + floors * fh"},
+  {"id": "ym", "is": "max(h * 0.7, h * 0.6 + hp + 6)"},
+  {"id": "nk", "is": "7"},
+  {"id": "mr", "is": "w * 0.085"},
+  {"id": "nw", "is": "min(12, max(4, round(h / 14)))"},
+  {"id": "nm_", "is": "min(24, max(14, round(pod)))"}
+ ],
+ "parts": [
+  {"shape": "cyl", "size": ["w * 1.05", 0.5, "w * 1.05"], "at": [0, 0, 0], "round": 0.05, "material": "stone", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["w * 0.92", 3.4, "w * 0.92"], "at": [0, 0.5, 0], "material": "machine_glass", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["w", 0.6, "w"], "at": [0, 3.9, 0], "round": 0.05, "material": "trim", "levels": [0, 2]},
+  {"shape": "box", "size": [0.16, 3.4, 0.3], "at": ["((w * 0.92) * sin(i * 15))", 0.5, "((w * 0.92) * cos(i * 15))"], "count": 24, "turn": [0, "i * 15", 0], "hide": ["top", "bottom"], "material": "trim", "levels": [0, 1]},
+  {"shape": "prism", "size": ["w * 0.09"], "points": [["w * 0.3", 0], ["w * 0.98", 0], ["w * 0.62", "h * 0.09"], ["w * 0.3", "h * 0.2"]], "at": [0, 4.4, 0], "turn": [0, 45, 0], "material": "stone", "levels": [0, 2]},
+  {"shape": "prism", "size": ["w * 0.09"], "points": [["w * 0.3", 0], ["w * 0.98", 0], ["w * 0.62", "h * 0.09"], ["w * 0.3", "h * 0.2"]], "at": [0, 4.4, 0], "turn": [0, 135, 0], "material": "stone", "levels": [0, 2]},
+  {"shape": "prism", "size": ["w * 0.09"], "points": [["w * 0.3", 0], ["w * 0.98", 0], ["w * 0.62", "h * 0.09"], ["w * 0.3", "h * 0.2"]], "at": [0, 4.4, 0], "turn": [0, 225, 0], "material": "stone", "levels": [0, 2]},
+  {"shape": "prism", "size": ["w * 0.09"], "points": [["w * 0.3", 0], ["w * 0.98", 0], ["w * 0.62", "h * 0.09"], ["w * 0.3", "h * 0.2"]], "at": [0, 4.4, 0], "turn": [0, 315, 0], "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": [3, 2.6, 0.5], "at": [0, 0.5, "w * 0.92"], "material": "graphite", "levels": [0, 1]},
+  {"shape": "box", "size": [3.6, 0.25, 2], "at": [0, 3.15, "w * 0.92 + 0.7"], "round": 0.02, "material": "trim", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["w / 2", 0], ["w * 0.4", "h * 0.12"], ["w * 0.33", "h * 0.3"], ["w * 0.29", "(h * 0.6)"], ["w * 0.29", "(h * 0.6) + hp + 2"], [0, "(h * 0.6) + hp + 2"]], "at": [0, 0.4, 0], "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": [0.9, 1.5, 0.5], "at": ["((lerp(w * 0.4, w * 0.3, i / nw) - 0.1) * sin(0))", "h * 0.12 + (h * 0.46) * i / nw", "((lerp(w * 0.4, w * 0.3, i / nw) - 0.1) * cos(0))"], "count": "nw + 1", "material": "machine_glass", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["(lerp(w * 0.4, w * 0.33, i / 3) + 0.02) - 0.03", "-(0.08)"], ["(lerp(w * 0.4, w * 0.33, i / 3) + 0.02) + 0.03", "-(0.08)"], ["(lerp(w * 0.4, w * 0.33, i / 3) + 0.02) + 0.03", 0.08], ["(lerp(w * 0.4, w * 0.33, i / 3) + 0.02) - 0.03", 0.08], ["(lerp(w * 0.4, w * 0.33, i / 3) + 0.02) - 0.03", "-(0.08)"]], "at": [0, "h * (0.12 + 0.18 * i / 3) + 0.4", 0], "count": 4, "material": "concrete_dark", "levels": [0, 0]},
+  {"shape": "lathe", "points": [["w * 0.28", "-pod * 0.2"], ["w * 0.36", "-pod * 0.18"], ["pod * 0.46", "-0.8"], ["pod / 2", 0], ["pod / 2", 0.5], ["w * 0.2", 0.5]], "at": [0, "(h * 0.6)", 0], "material": "trim", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["pod / 2 - 0.5 - 0.35 * i", "fh - 0.7", "pod / 2 - 0.3 - 0.35 * i"], "at": [0, "(h * 0.6) + 0.5 + fh * i", 0], "count": "floors", "material": "machine_glass", "levels": [0, 2], "moves": "spin"},
+  {"shape": "box", "size": [0.12, "fh - 0.7", 0.14], "at": ["((pod / 2 - 0.38 - 0.35 * floor(i / nm_)) * sin((i % nm_) * 360 / nm_))", "(h * 0.6) + 0.5 + fh * floor(i / nm_)", "((pod / 2 - 0.38 - 0.35 * floor(i / nm_)) * cos((i % nm_) * 360 / nm_))"], "count": "floors * nm_", "turn": [0, "(i % nm_) * 360 / nm_", 0], "hide": ["top", "bottom"], "material": "trim", "levels": [0, 1], "moves": "spin"},
+  {"shape": "cyl", "size": ["pod / 2 - 0.05 - 0.35 * i", 0.7, "pod / 2 - 0.05 - 0.35 * i"], "at": [0, "(h * 0.6) + 0.5 + fh * (i + 1) - 0.7", 0], "count": "floors", "round": 0.06, "material": "trim", "levels": [0, 2]},
+  {"shape": "box", "size": [0.04, 1.09, 0.04], "at": ["((pod / 2 - 0.35 * floors - 0.1) * sin((0 + (0) / 2 + (360 - (0)) * i / (28))))", "(h * 0.6) + hp", "((pod / 2 - 0.35 * floors - 0.1) * cos((0 + (0) / 2 + (360 - (0)) * i / (28))))"], "count": 28, "turn": [0, "(0 + (0) / 2 + (360 - (0)) * i / (28))", 0], "hide": ["top", "bottom"], "material": "trim", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["(pod / 2 - 0.35 * floors - 0.1) - 0.02", "-(0.02)"], ["(pod / 2 - 0.35 * floors - 0.1) + 0.02", "-(0.02)"], ["(pod / 2 - 0.35 * floors - 0.1) + 0.02", 0.02], ["(pod / 2 - 0.35 * floors - 0.1) - 0.02", 0.02], ["(pod / 2 - 0.35 * floors - 0.1) - 0.02", "-(0.02)"]], "at": ["0", "((h * 0.6) + hp) + (1.1)", "0"], "material": "trim", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["(pod / 2 - 0.35 * floors - 0.1) - 0.013", "-(0.013)"], ["(pod / 2 - 0.35 * floors - 0.1) + 0.013", "-(0.013)"], ["(pod / 2 - 0.35 * floors - 0.1) + 0.013", 0.013], ["(pod / 2 - 0.35 * floors - 0.1) - 0.013", 0.013], ["(pod / 2 - 0.35 * floors - 0.1) - 0.013", "-(0.013)"]], "at": ["0", "((h * 0.6) + hp) + (0.65)", "0"], "material": "trim", "levels": [0, 0]},
+  {"shape": "cyl", "size": ["w * 0.36", 3.2, "w * 0.36"], "at": [0, "(h * 0.6) + hp", 0], "material": "stone", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["w * 0.42", 0.4, "w * 0.42"], "at": [0, "(h * 0.6) + hp + 3.2", 0], "round": 0.05, "material": "trim", "levels": [0, 2]},
+  {"shape": "cyl", "let": [], "size": ["0.9", "(0.9) * 0.55", "0.9"], "at": ["(w * 0.36 + (0.9) * 0.5 + 0.12) * sin(45 * i + 22)", "((h * 0.6) + hp + 1.7) + (-((0.9) * 0.55) / 2)", "(w * 0.36 + (0.9) * 0.5 + 0.12) * cos(45 * i + 22)"], "turn": [90, "45 * i + 22", 0], "count": "8", "round": 0.01, "material": "alu_white", "levels": [0, 2]},
+  {"shape": "cyl", "let": [], "size": ["(0.9) * 0.96", 0.03, "(0.9) * 0.96"], "at": ["(w * 0.36 + (0.9) * 0.775 + 0.13) * sin(45 * i + 22)", "((h * 0.6) + hp + 1.7) + (-(0.03) / 2)", "(w * 0.36 + (0.9) * 0.775 + 0.13) * cos(45 * i + 22)"], "turn": [90, "45 * i + 22", 0], "count": "8", "material": "plastic_grey", "levels": [0, 1]},
+  {"shape": "cyl", "let": [], "size": ["(0.9) * 0.3", "(0.9) * 0.3 + 0.1", "(0.9) * 0.3"], "at": ["(w * 0.36 + (0.9) * 0.15 + 0.06) * sin(45 * i + 22)", "((h * 0.6) + hp + 1.7) + (-((0.9) * 0.3 + 0.1) / 2)", "(w * 0.36 + (0.9) * 0.15 + 0.06) * cos(45 * i + 22)"], "turn": [90, "45 * i + 22", 0], "count": "8", "material": "galvanised", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["w * 0.2", "ym - (h * 0.6 + hp + 3.6)", "w * 0.11"], "at": [0, "(h * 0.6) + hp + 3.6", 0], "material": "stone", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["mr * (1 - 0.7 * i / nk)", "(h - ym) / nk", "mr * (1 - 0.7 * i / nk)"], "at": [0, "ym + (h - ym) / nk * i", 0], "count": "nk", "pick": "i % 2", "material": ["signal_orange", "signal_white"], "levels": [0, 2]},
+  {"shape": "prism", "size": [0.14], "points": [["(mr * (1 - 0.7 * i / nk) + 0.18) * 1.0000", "(mr * (1 - 0.7 * i / nk) + 0.18) * 0.0000"], ["(mr * (1 - 0.7 * i / nk) + 0.18) * 0.9010", "(mr * (1 - 0.7 * i / nk) + 0.18) * 0.4339"], ["(mr * (1 - 0.7 * i / nk) + 0.18) * 0.6235", "(mr * (1 - 0.7 * i / nk) + 0.18) * 0.7818"], ["(mr * (1 - 0.7 * i / nk) + 0.18) * 0.2225", "(mr * (1 - 0.7 * i / nk) + 0.18) * 0.9749"], ["(mr * (1 - 0.7 * i / nk) + 0.18) * -0.2225", "(mr * (1 - 0.7 * i / nk) + 0.18) * 0.9749"], ["(mr * (1 - 0.7 * i / nk) + 0.18) * -0.6235", "(mr * (1 - 0.7 * i / nk) + 0.18) * 0.7818"], ["(mr * (1 - 0.7 * i / nk) + 0.18) * -0.9010", "(mr * (1 - 0.7 * i / nk) + 0.18) * 0.4339"], ["(mr * (1 - 0.7 * i / nk) + 0.18) * -1.0000", "(mr * (1 - 0.7 * i / nk) + 0.18) * 0.0000"], ["(mr * (1 - 0.7 * i / nk) + 0.18) * -0.9010", "(mr * (1 - 0.7 * i / nk) + 0.18) * -0.4339"], ["(mr * (1 - 0.7 * i / nk) + 0.18) * -0.6235", "(mr * (1 - 0.7 * i / nk) + 0.18) * -0.7818"], ["(mr * (1 - 0.7 * i / nk) + 0.18) * -0.2225", "(mr * (1 - 0.7 * i / nk) + 0.18) * -0.9749"], ["(mr * (1 - 0.7 * i / nk) + 0.18) * 0.2225", "(mr * (1 - 0.7 * i / nk) + 0.18) * -0.9749"], ["(mr * (1 - 0.7 * i / nk) + 0.18) * 0.6235", "(mr * (1 - 0.7 * i / nk) + 0.18) * -0.7818"], ["(mr * (1 - 0.7 * i / nk) + 0.18) * 0.9010", "(mr * (1 - 0.7 * i / nk) + 0.18) * -0.4339"]], "at": [0, "ym + (h - ym) / nk * i", 0], "turn": [90, 0, 0], "count": "nk", "material": "galvanised", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 8)"}, {"id": "q", "is": "i % 8"}], "size": ["mr * 0.9", "(h - ym) / nk * 0.34", 0.35], "at": ["((mr * (1 - 0.7 * k / nk) + 0.12) * sin(q * 90))", "ym + (h - ym) / nk * (k + 0.12 + 0.42 * floor(q / 4))", "((mr * (1 - 0.7 * k / nk) + 0.12) * cos(q * 90))"], "count": "8 * (nk - 2)", "turn": [0, "q * 90", 0], "material": "plastic_white", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.2, 0.5, 0.2], "at": [0, "h - 0.5", 0], "when": "lit", "round": 0.05, "material": "led_red", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.12, 0.34, 0.12], "at": ["((pod / 2 - 0.35 * floors - 0.3) * sin(i * 90 + 45))", "(h * 0.6) + hp + 1.08", "((pod / 2 - 0.35 * floors - 0.3) * cos(i * 90 + 45))"], "count": 4, "when": "lit", "round": 0.03, "material": "led_red", "levels": [0, 1]}
+ ],
+ "moving": [
+  {"id": "spin", "name": {"pt": "Restaurante giratório", "en": "Revolving restaurant"}, "kind": "hinge", "axis": [0, 1, 0], "each": 1, "at": [0, 0, 0], "open": 360, "seconds": 60, "loop": true}
+ ],
+ "lights": [
+  {"at": [0, "h + 0.3", 0], "lumens": 120, "kelvin": 1800, "when": "lit"},
+  {"at": ["pod * 0.3 * sin(i * 90)", "(h * 0.6) + 2.5", "pod * 0.3 * cos(i * 90)"], "lumens": 6000, "kelvin": 3500, "count": 4, "when": "lit"}
+ ],
+ "facts": [
+  {"id": "deck", "name": {"pt": "Altura do mirante", "en": "Observation deck height"}, "is": "(h * 0.6) + hp", "unit": "m"}
+ ]
+}

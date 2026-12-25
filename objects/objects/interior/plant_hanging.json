@@ -33,7 +33,7 @@
   {"shape": "lathe", "points": [[0, 0], ["rp * 0.68", 0], ["rp * 0.94", "ph * 0.5", "rp * 0.3"], ["rp", "ph - 0.012"], ["rp", "ph", 0.003], ["rp - 0.012", "ph", 0.003], ["rp - 0.014", "ph * 0.8"]], "at": [0, "py", 0], "material": "pot", "levels": [0, 1]},
   {"shape": "cyl", "size": ["rp * 0.72", "ph", "rp"], "at": [0, "py", 0], "material": "pot", "levels": [2, 2]},
   {"shape": "cyl", "size": ["rp * 0.9", 0.01, "rp * 0.9"], "at": [0, "py + ph * 0.84", 0], "material": "soil", "levels": [0, 1]},
-  {"shape": "cyl", "size": [0.032, 0.006, 0.032], "at": [0, "h - 0.006", 0], "round": 0.002, "material": "brass", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.032, 0.006, 0.032], "at": [0, "h - 0.006", 0], "round": 0.002, "material": "brass", "levels": [0, 2]},
   {"shape": "tube", "path": [[0, "h - 0.006", 0], [0, "h - 0.03", 0], [0.014, "h - 0.045", 0], [0, "h - 0.06", 0], [-0.012, "h - 0.048", 0]], "at": [0, 0, 0], "radius": 0.0032, "bend": 0.012, "material": "brass", "levels": [0, 1]},
   {"shape": "tube", "let": [{"id": "az_", "is": "i * 90 + 45"}], "path": [["0.004 * cos(az_)", "h - 0.08", "0.004 * sin(az_)"], ["(rp + 0.005) * cos(az_)", "py + ph", "(rp + 0.005) * sin(az_)"], ["(rp + 0.005) * cos(az_)", "py + ph * 0.55", "(rp + 0.005) * sin(az_)"], ["(rp * 0.72) * cos(az_)", "py - 0.004", "(rp * 0.72) * sin(az_)"], ["0.006 * cos(az_)", "py - 0.045", "0.006 * sin(az_)"]], "at": [0, 0, 0], "radius": 0.0035, "count": 4, "material": "rope", "levels": [0, 2], "when": "hold == 0"},
   {"shape": "ball", "let": [{"id": "k_", "is": "0.45"}], "size": [0.009], "at": ["(rp + 0.005) * k_ * cos(i * 90 + 45)", "lerp(h - 0.08, py + ph, k_)", "(rp + 0.005) * k_ * sin(i * 90 + 45)"], "count": 4, "material": "rope", "levels": [0, 0], "when": "hold == 0"},

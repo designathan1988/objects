@@ -63,6 +63,6 @@
   {"id": "lid", "name": {"pt": "Tampa", "en": "Lid"}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, "bodyh + 0.006", "-w / 2 + 0.01"], "open": -85, "seconds": 0.8, "when": "form == 0"}
  ],
  "facts": [
-  {"id": "litres", "name": {"pt": "Capacidade", "en": "Capacity"}, "is": "round(form == 0 ? 2.4 * w * w * bodyh / 4 * 1000 : (w - 0.06) * (d - 0.06) * (form == 1 ? tubh - 0.04 : hb - 0.24) * 900)", "unit": "l"}
+  {"id": "litres", "name": {"pt": "Capacidade", "en": "Capacity"}, "is": "round(form == 0 ? 2.4 * w * w * bodyh / 4 * 1000 : (w - 0.06) * (d - 0.06) * (form == 1 ? tubh - 0.04 : hb - 0.24) * 900)", "unit": "L"}
  ]
 }
