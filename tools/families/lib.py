@@ -143,6 +143,13 @@ def recipe(id, en, source, box_, params, parts, let=None, pt=None, place=None, *
     return r
 
 
+def whole(path, text):
+    """Writes a file so that whoever reads it meanwhile finds the old one or the new one, never half."""
+    with open(path + ".new", "w", encoding="utf8") as f:
+        f.write(text)
+    os.replace(path + ".new", path)
+
+
 def save(*recipes):
     lock = open(os.path.join(HERE, ".lock"), "w")
     if fcntl:
@@ -159,8 +166,8 @@ def save(*recipes):
             if now != text and known.get(r["id"]) != mark(now):
                 kept.append(r["id"])
                 continue
-        open(path, "w", encoding="utf8").write(text)
+        whole(path, text)
         known[r["id"]] = mark(text)
         done += 1
-    json.dump(known, open(WRITTEN, "w"), indent=0, sort_keys=True)
+    whole(WRITTEN, json.dumps(known, indent=0, sort_keys=True))
     print(f"{done} recipes written" + (f"; edited by hand and left alone: {', '.join(kept)}" if kept else ""))

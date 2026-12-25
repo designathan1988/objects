@@ -52,17 +52,31 @@ The pieces with a `today` name in `reference/objects.csv` also need `today=dict(
 - The far view of a `sheet` has one face only. Look at every object at `"level": 1` and `2` too, or run `node tools/levels.mjs 0 1 id,id`: it tells how far outline and tone move away.
 - Rows of things: vary with `rand(i * 7 + k)`; the seed gives each object its own.
 
+## Order of work: quick and right the first time
+
+1. Read the list for your groups: `python3 tools/list_group.py interior.decor` prints id, name, place, what can be changed, and the size the game has today.
+2. Settle the common core first (a frame, a body, a leg, a set of controls), then write ten to fifteen objects at a time in one file, not one by one.
+3. `python3 tools/finish.py <file>.py` after every few objects: it writes them and asks everything that needs no picture (the contract, several measures at their ends at once, controls that do nothing, the mesher). Seconds.
+4. `python3 tools/finish.py <file>.py --look`: near against medium and far, and the sheet of all. Open the sheet and look at every object as a buyer of the game would. Repair, and look again at those only (`--only id,id --look`).
+5. Three objects of each group in six sizes: `sizes/<file>.json`, then `env SHEET=work/<file> node tools/sheets.mjs six <group> 8 id,id,id`. Look.
+6. What moves: look at it open (`looks` with `open`), and from behind and below where the player can get.
+
+What cost most in phase 1, and is cheap when done at once:
+
+- **The far view is part of the object.** Write it together with the near one: a few blocks of the same colours in the same places. What was filled stays filled, what was open stays open, a dial stays a dial. No tall white block in place of plates.
+- **Think of the ends.** A count is held with `min(...)` so that the parts of all levels together stay under 600 when everything is at its largest; a size is never `a - b` without a `max`; a leaf, a bolt, a moulding shrinks with a small object; `box` follows what is drawn.
+- **A control that does nothing in one form carries a `when`**: `only("form != 2", METAL(...))`. That holds for materials too.
+- **A limit cannot be a sum** (`"max": "h - 1"` is refused by the checker): hold the value in a `let`.
+- **Two objects that look alike are one object too few.** Each has its own silhouette and its own use.
+
 ## Commands
 
 ```
-python3 tools/families/<file>.py                                       write the recipes
-python3 tools/build_index.py                                           put them in the list
-python3 check_objects.py objects --only id,id | grep -v pictures/      the contract (seconds)
-python3 tools/extremes.py --only id,id                                 the contract, with several measures at their ends at once
+python3 tools/list_group.py <group>                                    what is wanted
+python3 tools/finish.py <file>.py [--only id,id] [--look]              write, index, and every question at once
 node tools/side_by_side.mjs id,id sheets/work/levels.jpg               near, medium and far beside each other
 python3 tools/cost.py objects/objects/<kind>/<id>.json                 where the triangles go
-flock /tmp/city_render.lock env SHEET=<file> timeout 170 node tools/sheets.mjs group <group> 12 id,id,...       all of them as they come -> sheets/<file>.jpg
-flock /tmp/city_render.lock env SHEET=<file> timeout 170 node tools/sheets.mjs six <group> 8 id,id,id           three of them in six sizes -> sheets/<file>_sizes.jpg
+env SHEET=work/<file> node tools/sheets.mjs six <group> 8 id,id,id     three of them in six sizes -> sheets/work/<file>_sizes.jpg
 ```
 
 `tools/families/looks/<file>.json` says how each object is shown: `{"id": {"values": {...}, "shot": {"azimuth": 32, "raise": 18, "margin": 1.1, "zoom": 1, "open": {"door": 0.6, "door:1": 0.3}, "on": true, "mood": "night"}}}` (azimuth 0 looks at the front, 180 at the back; raise below 0 looks from underneath; `on` lights its lamps). `tools/families/sizes/<file>.json` holds the six sizes: `{"group": {"id": [[{values}, "texto em português"], ... six]}}`. A material that is missing goes in `tools/materials/<file>.json`: `{"materials": [[name, finish, "#rrggbb", texture set or null, roughness, metal, family, [pt, en], {"alpha": 0.5, "glow": 1.0}]]}`, then `python3 tools/make_materials.py`; look at the ones that exist first (`python3 tools/list_materials.py`).

@@ -97,6 +97,8 @@ for f in sorted(os.listdir(extra)) if os.path.isdir(extra) else []:
         materials.append(entry(*m[:6], m[6] if len(m) > 6 else None, m[7] if len(m) > 7 else None, **(m[8] if len(m) > 8 else {})))
 names = [m["name"] for m in materials]
 assert len(set(names)) == len(names), [n for n in names if names.count(n) > 1]
-with open(os.path.join(ROOT, "objects", "materials.json"), "w", encoding="utf8") as f:
+BOOK = os.path.join(ROOT, "objects", "materials.json")
+with open(BOOK + ".new", "w", encoding="utf8") as f:
     f.write('{\n "materials": [\n' + ",\n".join("  " + json.dumps(m, ensure_ascii=False) for m in materials) + '\n ],\n "licences": [\n' + ",\n".join("  " + json.dumps(l, ensure_ascii=False) for l in licences) + "\n ]\n}\n")
+os.replace(BOOK + ".new", BOOK)
 print(len(materials), "materials,", len(licences), "licences")

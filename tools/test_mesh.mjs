@@ -1,13 +1,13 @@
 // Holds the mesher to recipe.js `triangles`, to closed surfaces and to outward faces. Usage: node tools/test_mesh.mjs            the shapes of golden.json
-//        node tools/test_mesh.mjs recipes [part of the work, of how many]      every recipe as it comes, at its least and at its most: counts, normals, no number missing
+//        node tools/test_mesh.mjs recipes [part of the work, of how many, or id,id]      every recipe as it comes, at its least and at its most: counts, normals, no number missing
 import { readFileSync, readdirSync } from 'node:fs';
 import { build, triangles, bounds } from '../recipe.js';
 import { cut, mesh } from '../studio/js/mesh.js';
 const gold = JSON.parse(readFileSync(new URL('../reference/golden.json', import.meta.url), 'utf8')); let bad = 0, seen = 0;
 const fail = text => { if (bad++ < 40) console.log(text) };
-const recipes = process.argv[2] === 'recipes', share = +(process.argv[3] ?? 0), of = +(process.argv[4] ?? 1);
+const recipes = process.argv[2] === 'recipes', only = /[a-z]/.test(process.argv[3] ?? '') ? process.argv[3].split(',') : null, share = +(only ? 0 : process.argv[3] ?? 0), of = +(process.argv[4] ?? 1);
 if (recipes) {
-  const root = new URL('../objects/objects/', import.meta.url), files = readdirSync(root, { recursive: true }).filter(f => f.endsWith('.json')).sort().filter((_, k) => k % of === share);
+  const root = new URL('../objects/objects/', import.meta.url), files = readdirSync(root, { recursive: true }).filter(f => f.endsWith('.json')).sort().filter((f, k) => only ? only.includes(f.replace(/^.*[\\/]|\.json$/g, '')) : k % of === share);
   for (const file of files) { const r = JSON.parse(readFileSync(new URL(file, root), 'utf8')), ends = way => Object.fromEntries(r.params.filter(q => way in q).map(q => [q.id, q[way]]));
     for (const [state, chosen] of [['as it comes', {}], ['least', ends('min')], ['most', ends('max')]]) { let parts; try { parts = r.place === 'run' ? [...build(r, chosen, 1, { len: 3 }), ...['corner', 'end'].flatMap(w => r[w] ? build(r, chosen, 1, { len: 1, turn: 90 }, w) : [])] : build(r, chosen, 1) } catch (e) { fail(`${r.id} ${state}: ${e.message}`); continue }
       for (const p of parts) for (let level = p.levels[0]; level <= p.levels[1]; level++) { seen++; let count = 0, broken = false; for (const b of mesh([p], level, {}, new Map()).values()) { count += b.indices / 3; const n = b.vertices * 3; for (let k = 0; k < n; k += 3) if (!(Math.abs(Math.hypot(b.normal[k], b.normal[k + 1], b.normal[k + 2]) - 1) < 0.02) || !Number.isFinite(b.position[k] + b.position[k + 1] + b.position[k + 2])) broken = true } const told = triangles(p, level); if (broken) fail(`${r.id} ${state}: ${p.shape} (part ${p.part}) level ${level}: a point or a normal is wrong`); if (p.shape === 'lathe' ? count > told : count !== told) fail(`${r.id} ${state}: ${p.shape} (part ${p.part}) level ${level}: ${count} triangles, ${told} told`) } } }
