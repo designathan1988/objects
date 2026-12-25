@@ -50,8 +50,8 @@ What keeps an object right when it is dragged:
 | `puff` | width, height, depth | a cushion: `round`, `crown` (how much the broad faces swell), `sag`, `seam` (radius of the cord) |
 | `prism` | depth | `points` (x, y) anticlockwise, `holes`, `round`. A point may be `[x, y, round, bow]`: a corner eased by an arc, an edge swollen by so many metres |
 | `lathe` | none | `points` (radius, y), going up outside and back down inside; `sweep` in degrees |
-| `tube` | none | `path`, `radius`, `bend`, `section`: `round`, `square` or `flat` (then `thick`). A path that ends where it began is a ring |
-| `sheet` | thickness | four `points`, `sag`, `thick` |
+| `tube` | none | `path`, `radius`, `bend`, `section`: `round`, `square` or `flat` (then `thick`). A path that ends where it began is a ring. With `points` (x, y) in place of `radius`, that outline is swept along the path and mitred at its corners: mouldings, gutters, handrails. A path never holds the same point twice |
+| `sheet` | thickness | four `points`, `sag`, `thick`; `flat: true` for a plain panel that does not bend (12 triangles in place of 192) |
 | `card` | width, height from its foot | `picture` |
 
 `at` is the foot of a `box`, `cyl` or `puff`. `turn` is in degrees about X, then Y, then Z; those three turn about their middle, the others about their origin.
@@ -63,28 +63,46 @@ Each part may also have:
 - `material`: a parameter, a material of `materials.json`, or a list with `pick`, for books, goods and stones.
 - `grain`: `x`, `y` or `z`. Without it the grain follows the longest side.
 - `joined`: neighbours carry the same texture on (walls, slabs, kerbs). Without it each piece gets its own cut of the board.
+- `fit`: the texture starts at the part's own corner, so that tiles and slats are whole there.
 - `levels`: `[0, 0]` near only, `[0, 2]` always. Give the far view its own few blocks.
 - `moves`: the id of something in `moving`. The copies are shared out in order among its `each`.
 - `today`: `"skip"` or `"only"`, for the table the game reads today.
 
 ## 5. What works
 
-- `moving`: `kind` `hinge` (degrees) or `slide` (metres), `axis`, `at`, `open`, `seconds`, `each`, `name`.
+- `moving`: `kind`, `axis`, `at`, `open`, `seconds`, `each`, `name`. The kinds:
+  - `hinge` turns by `open` degrees, `slide` goes `open` metres;
+  - `track` follows a path (a sectional door that goes up and under the ceiling), `fold` closes leaves one on the other.
+  - `loop: true` runs without end and `open` is one whole turn or one pitch: fans, wheels, escalators, clock hands.
+  - `level: true` keeps what rides a track upright, `on: "<id>"` rides on another moving thing.
+  - `say`: `{"pt": ["Subir", "Descer"], "en": ["Up", "Down"]}` names the button, when opening and closing are not the words.
 - `lights`: `at`, `lumens`, `kelvin`, `cone`.
 - `anchors`: `sit`, `lie`, `sit_at`, `hand`, `stand`, `walk`, `surface`, `power`, `water`; `face` is where the person looks.
 - `facts`: numbers told to the player: seats, steps, the height of a riser.
 
-## 6. Runs
+## 6. Where it stands
+
+`place` comes from the list: `floor`, `ground`, `surface`, `structure`, `flight`, `opening`, `wall`, `facade`, `ceiling`, `roof`, `run`, `area`. A `facade` hangs on the outside of a wall and a `wall` on its inside. These fields of the recipe say the rest, each only where it is true:
+
+- `against`: `outside`, `inside` or `wall`. It leans on that face of a wall, with its back at z = -depth / 2. The studio shows the wall behind it.
+- `mount`: the height it is usually hung at, a number or a formula.
+- `rest`: `ceiling` hangs from above, `top` stands on the top of a wall.
+- `recess`: it goes into the wall, not out of it: a loggia, a shop window.
+- `cut`: the hole it opens. In a wall: `w` and `h`, with `rise` for an arched head, `foot` for a round foot, `y` for how high it begins, `back` and `side` for a corner window. In the ground or in a floor: `w` and `d` (a pool, a trapdoor). How high a window stands is its own parameter, called `sill`.
+- `below`: how far it goes under y = 0. `over`: how far small parts leave the box. `loose`: it does not fill its box.
+- `beside`: one side of it leans on a wall. `arrive: false`: a stair that needs no landing at its top.
+
+## 7. Runs
 
 A fence, a wall or a guard has `len` (the straight between two corners). `parts` draws what lies between the two ends, never the posts at the ends themselves. `corner` stands on the corner, with X along the straight that arrives and `turn` positive to the left; `turn` is 0 where a straight over 10 m is broken. `end` has X pointing out of the run.
 
-## 7. Colours and textures
+## 8. Colours and textures
 
-A material is a line in `tools/make_materials.py`. Textures are neutral: their mean is 0.5 in linear light, so `albedo = rgb x map x 2` and a new colour needs no new picture. The same holds for roughness. A player's own colour is written after the name: `"oak#7a5230"`.
+A material is a line in `tools/make_materials.py`, or in a file of its own in `tools/materials/` (then run `python tools/make_materials.py`; `python tools/list_materials.py` shows the ones there are). Textures are neutral: their mean is 0.5 in linear light, so `albedo = rgb x map x 2` and a new colour needs no new picture. The same holds for roughness. A player's own colour is written after the name: `"oak#7a5230"`.
 
 A new texture is a line in `tools/make_textures.py`. Take only CC0, MIT, BSD, Apache 2.0, OFL or CC BY, and write the licence down.
 
-## 8. Look, then check
+## 9. Look, then check
 
 ```
 python studio/serve.py                                 the studio, with the recipe beside the object
@@ -96,9 +114,11 @@ python check_objects.py objects                        the contract
 node tools/bench.mjs stool                             how long it takes to be built again
 ```
 
-Look at six sizes before calling it done: add it to `SIZES` in `tools/sheets.mjs` and run `node tools/sheets.mjs sizes stool`.
+Look at six sizes before calling it done: put them in `tools/families/sizes/<file>.json` and run `node tools/sheets.mjs six interior.dining 8 stool`.
 
-## 9. When a shape is missing
+Many objects of one kind are quicker to write together: see `docs/FAMILIES.md`. The recipe stays the only thing the game reads, and a recipe changed by hand is never written over by its family.
+
+## 10. When a shape is missing
 
 Never write code for one object. Add the shape, or a field, to all of these, for everybody:
 
