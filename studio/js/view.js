@@ -108,7 +108,9 @@ export function kelvin(k) { const t = k / 100, c = x => Math.max(0, Math.min(255
 
 /** Recipes, materials and models of the studio. */
 export class Library {
-  constructor(materials, index, root) { this.materials = materials; this.index = index; this.root = root; this.recipes = new Map(); this.models = new Models(); this.lumen = 0.016 }
-  async recipe(id) { if (!this.recipes.has(id)) { const e = this.index.objects.find(o => o.id === id); this.recipes.set(id, await (await fetch(new URL(e.path, this.root))).json()) } return this.recipes.get(id) }
+  constructor(materials, index, root) { this.materials = materials; this.index = index; this.root = root; this.recipes = new Map(); this.files = new Map(); this.models = new Models(); this.lumen = 0.016 }
+  /** A recipe as it is written: a file of its own, or, in the packed page, one entry (`file#id`) of its group's file. */
+  async text(id) { const [file, key] = this.index.objects.find(o => o.id === id).path.split('#'); if (!this.files.has(file)) this.files.set(file, fetch(new URL(file, this.root)).then(r => { if (!r.ok) throw new Error(`${file}: ${r.status}`); return key ? r.json() : r.text() })); try { const t = await this.files.get(file); return key ? t[key] : t } catch (e) { this.files.delete(file); throw e } }
+  async recipe(id) { if (!this.recipes.has(id)) this.recipes.set(id, JSON.parse(await this.text(id))); return this.recipes.get(id) }
 }
 export const defaults = recipe => Object.fromEntries(recipe.params.map(p => [p.id, p.default]));

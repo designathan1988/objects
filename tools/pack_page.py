@@ -1,17 +1,44 @@
-"""Gathers what the studio page loads into dist/page, with its index at the root, ready for any plain web host. Usage: python tools/pack_page.py"""
-import os, shutil
+"""Gathers what the studio page loads into dist/page, with its index at the root, ready for any plain web host.
+Recipes go in one file for each group and the pictures of the list on one sheet for each group; only the textures some recipe can use go along.
+Usage: python tools/pack_page.py"""
+import json, os, shutil
+from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "dist", "page")
+OUT, SIDE, COLUMNS = os.path.join(ROOT, "dist", "page"), 184, 6  # twice the 92 px of a card
+at = lambda *p: os.path.join(ROOT, *p)
+out = lambda *p: os.path.join(OUT, *p)
+
 shutil.rmtree(OUT, ignore_errors=True)
-os.makedirs(OUT)
-html = open(os.path.join(ROOT, "studio", "index.html"), encoding="utf8").read()
-open(os.path.join(OUT, "index.html"), "w", encoding="utf8").write(html.replace('"./style.css"', '"./studio/style.css"').replace('"./vendor/', '"./studio/vendor/').replace('"./js/app.js"', '"./studio/js/app.js"'))
-shutil.copy(os.path.join(ROOT, "recipe.js"), OUT)
-for folder in ("studio/js", "studio/vendor", "studio/skies", "objects/objects", "objects/textures", "objects/pictures"):
-    shutil.copytree(os.path.join(ROOT, folder), os.path.join(OUT, folder))
-for name in ("studio/style.css", "objects/materials.json", "objects/index.json"):
-    shutil.copy(os.path.join(ROOT, name), os.path.join(OUT, name))
-os.remove(os.path.join(OUT, "studio", "js", "shots.js"))  # the photographer stays at home
+for folder in ("objects/recipes", "objects/sheets", "objects/textures"):
+    os.makedirs(out(folder))
+html = open(at("studio", "index.html"), encoding="utf8").read()
+open(out("index.html"), "w", encoding="utf8").write(html.replace('"./style.css"', '"./studio/style.css"').replace('"./vendor/', '"./studio/vendor/').replace('"./js/app.js"', '"./studio/js/app.js"'))
+shutil.copy(at("recipe.js"), OUT)
+for folder in ("studio/js", "studio/vendor", "studio/skies"):
+    shutil.copytree(at(folder), out(folder))
+os.remove(out("studio", "js", "shots.js"))  # the photographer stays at home
+shutil.copy(at("studio/style.css"), out("studio/style.css"))
+shutil.copy(at("objects/materials.json"), out("objects/materials.json"))
+
+index, groups, cards = json.load(open(at("objects/index.json"), encoding="utf8")), {}, set()
+for o in index["objects"]:
+    groups.setdefault(o["group"], []).append(o)
+for group, objects in groups.items():
+    rows, texts = -(-len(objects) // COLUMNS), {}
+    sheet = Image.new("RGBA", (SIDE * COLUMNS, SIDE * rows))
+    for k, o in enumerate(objects):
+        texts[o["id"]] = open(at(o["path"]), encoding="utf8").read()
+        cards |= {p["picture"] for part in ("parts", "corner", "end") for p in json.loads(texts[o["id"]]).get(part) or [] if "picture" in p}
+        sheet.paste(Image.open(at(o["picture"])).convert("RGBA").resize((SIDE, SIDE), Image.LANCZOS), (k % COLUMNS * SIDE, k // COLUMNS * SIDE))
+        o["path"], o["picture"] = f"objects/recipes/{group}.json#{o['id']}", f"objects/sheets/{group}.webp#{k},{COLUMNS},{rows}"
+    json.dump(texts, open(out("objects", "recipes", f"{group}.json"), "w", encoding="utf8"), ensure_ascii=False, indent=0)
+    sheet.save(out("objects", "sheets", f"{group}.webp"), quality=86, method=4)
+json.dump(index, open(out("objects/index.json"), "w", encoding="utf8"), ensure_ascii=False, indent=0)
+
+book = open(at("objects/materials.json"), encoding="utf8").read()
+for name in sorted(os.listdir(at("objects/textures"))):
+    if name[5:-4] in cards if name.startswith("card_") else f"textures/{name}" in book:
+        shutil.copy(at("objects/textures", name), out("objects/textures", name))
 files = [os.path.join(p, f) for p, _, fs in os.walk(OUT) for f in fs]
 print(len(files), "files,", round(sum(os.path.getsize(f) for f in files) / 1e6, 1), "MB in dist/page")
