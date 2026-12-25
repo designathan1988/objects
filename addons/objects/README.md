@@ -40,7 +40,7 @@ func _ready() -> void:
 |---|---|
 | `setup(library, id, values, object_seed)`, `change(param, value)` | shows it; changes one value |
 | `set_path(way)`, `set_wall(thickness)` | the way of a run; the wall of an opening |
-| `handles()` | an `ObjectHandle` for each handle: where, along what, limits; `dragged(by)` gives the new values |
+| `handles()` | an `ObjectHandle` for each handle: where, along what, limits; `dragged(by)` gives the new values; `stay(before, after)` how far to move the object so that the side across from the handle stays where it is |
 | `open(part, share)`, `swing(part, share)`, `moving_parts()` | doors, drawers, windows, escalators |
 | `light(on)` | its lamps, and what glows |
 | `set_level(level)` | 0 near, 1 medium, 2 far; `ObjectLibrary.level_at(distance)` says which |

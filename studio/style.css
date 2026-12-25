@@ -54,3 +54,4 @@ main,main.editing{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(
 #net{position:absolute;border:1.5px solid var(--main);background:color-mix(in srgb,var(--main) 14%,transparent);pointer-events:none}
 .where{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}.where .row{grid-template-columns:minmax(0,1fr) 84px;padding:2px 0}
 @media(max-width:860px){#tool{grid-auto-flow:column}#tool button{height:34px;padding:0 9px;font-size:13px}}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;margin:0;font-size:14px}.keys dt{font-weight:600;white-space:nowrap}.keys dd{margin:0;color:var(--soft)}

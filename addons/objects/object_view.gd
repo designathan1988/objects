@@ -415,6 +415,7 @@ func _pull(p: ObjectRecipe.Param, axis: Vector3, settled: Dictionary[StringName,
 	pull.param = p.id
 	pull.axis = axis
 	pull.rate = rate if rate > 0.0 else 2.0 if _handle_of(p).get("still") == "middle" else 1.0
+	pull.is_side = rate <= 0.0 and absf(axis.y) < 0.5
 	pull.value = now[p.id]
 	pull.low = limits[0]
 	pull.high = limits[1]
