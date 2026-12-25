@@ -18,7 +18,7 @@
   {"id": "metal", "name": {"pt": "Estrutura", "en": "Frame"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite"},
   {"id": "top", "name": {"pt": "Cobertura", "en": "Roof"}, "type": "material", "kinds": ["metal", "paint", "sheet"], "default": "graphite"},
   {"id": "glass", "name": {"pt": "Vidro", "en": "Glass"}, "type": "material", "kinds": ["glass"], "default": "glass"},
-  {"id": "wood", "name": {"pt": "Assento", "en": "Seat"}, "type": "material", "kinds": ["wood", "metal", "plastic"], "default": "teak"}
+  {"id": "wood", "name": {"pt": "Assento", "en": "Seat"}, "type": "material", "kinds": ["wood", "metal", "plastic"], "default": "teak", "when": "seat"}
  ],
  "let": [
   {"id": "x0", "is": "-(w + 0.75) / 2"},

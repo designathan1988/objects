@@ -16,7 +16,7 @@
   {"id": "lay", "name": {"pt": "Paginação", "en": "Laying"}, "type": "choice", "default": "straight", "options": [{"id": "straight", "name": {"pt": "Alinhada", "en": "Straight"}}, {"id": "brick", "name": {"pt": "Amarração", "en": "Brick bond"}}, {"id": "third", "name": {"pt": "Um terço", "en": "One-third offset"}}]},
   {"id": "inset", "name": {"pt": "Tozeto nos cantos", "en": "Corner insets"}, "type": "switch", "default": false},
   {"id": "stone", "name": {"pt": "Cerâmica", "en": "Tile"}, "type": "material", "kinds": ["ceramic", "tile"], "default": "ceramic_sand"},
-  {"id": "second", "name": {"pt": "Tozeto", "en": "Insets"}, "type": "material", "kinds": ["ceramic"], "default": "ceramic_blue", "when": "inset"},
+  {"id": "second", "name": {"pt": "Tozeto", "en": "Insets"}, "type": "material", "kinds": ["ceramic"], "default": "ceramic_blue", "when": "(inset) && (lay == 0)"},
   {"id": "grout", "name": {"pt": "Rejunte", "en": "Grout"}, "type": "material", "kinds": ["grout"], "default": "grout_grey"}
  ],
  "let": [

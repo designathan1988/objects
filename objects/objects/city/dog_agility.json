@@ -12,12 +12,12 @@
   {"id": "w", "name": {"pt": "Comprimento (um obstáculo a cada 4 m)", "en": "Length (an obstacle every 4 m)"}, "type": "length", "unit": "m", "min": 3.9, "max": 17.6, "step": 0.001, "default": 8.6, "handle": {"axis": "x", "still": "middle"}},
   {"id": "d", "name": {"pt": "Largura (um obstáculo a cada 2,30 m)", "en": "Width (an obstacle every 2.30 m)"}, "type": "length", "unit": "m", "min": 2.2, "max": 11.4, "step": 0.001, "default": 6.9, "handle": {"axis": "z", "still": "middle"}},
   {"id": "kind", "name": {"pt": "Obstáculos", "en": "Obstacles"}, "type": "choice", "default": "course", "options": [{"id": "course", "name": {"pt": "Circuito completo", "en": "Whole course"}}, {"id": "jump", "name": {"pt": "Saltos", "en": "Jumps"}}, {"id": "poles", "name": {"pt": "Balizas", "en": "Weave poles"}}, {"id": "ramp", "name": {"pt": "Rampas em A", "en": "A-frames"}}, {"id": "tunnel", "name": {"pt": "Túneis", "en": "Tunnels"}}, {"id": "seesaw", "name": {"pt": "Gangorras", "en": "Seesaws"}}]},
-  {"id": "bar_h", "name": {"pt": "Altura do sarrafo", "en": "Bar height"}, "type": "length", "unit": "m", "min": 0.2, "max": 0.65, "step": 0.01, "default": 0.45},
+  {"id": "bar_h", "name": {"pt": "Altura do sarrafo", "en": "Bar height"}, "type": "length", "unit": "m", "min": 0.2, "max": 0.65, "step": 0.01, "default": 0.45, "when": "kind == 0 || kind == 1"},
   {"id": "colour", "name": {"pt": "Cor principal", "en": "Main colour"}, "type": "material", "kinds": ["paint", "plastic"], "default": "safety_red"},
-  {"id": "zone", "name": {"pt": "Zonas de contato", "en": "Contact zones"}, "type": "material", "kinds": ["paint", "plastic"], "default": "safety_yellow"},
-  {"id": "post", "name": {"pt": "Montantes e balizas", "en": "Uprights and poles"}, "type": "material", "kinds": ["paint", "plastic", "wood"], "default": "painted_white"},
-  {"id": "cloth", "name": {"pt": "Túnel", "en": "Tunnel"}, "type": "material", "kinds": ["fabric", "plastic"], "default": "cloth_petrol"},
-  {"id": "metal", "name": {"pt": "Cavaletes", "en": "Trestles"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite"}
+  {"id": "zone", "name": {"pt": "Zonas de contato", "en": "Contact zones"}, "type": "material", "kinds": ["paint", "plastic"], "default": "safety_yellow", "when": "kind != 1 && kind != 2"},
+  {"id": "post", "name": {"pt": "Montantes e balizas", "en": "Uprights and poles"}, "type": "material", "kinds": ["paint", "plastic", "wood"], "default": "painted_white", "when": "kind != 4"},
+  {"id": "cloth", "name": {"pt": "Túnel", "en": "Tunnel"}, "type": "material", "kinds": ["fabric", "plastic"], "default": "cloth_petrol", "when": "kind == 0 || kind == 4"},
+  {"id": "metal", "name": {"pt": "Cavaletes", "en": "Trestles"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite", "when": "kind != 1 && kind != 4"}
  ],
  "let": [
   {"id": "nx", "is": "max(1, floor(w / 3.9))"},

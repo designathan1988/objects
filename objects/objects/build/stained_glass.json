@@ -13,7 +13,7 @@
   {"id": "wall", "name": {"pt": "Espessura da parede", "en": "Wall thickness"}, "type": "length", "unit": "m", "min": 0.09, "max": 0.5, "step": 0.01, "default": 0.25, "from": "host"},
   {"id": "setback", "name": {"pt": "Recuo do caixilho", "en": "Frame setback"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.4},
   {"id": "figure", "name": {"pt": "Desenho", "en": "Pattern"}, "type": "choice", "default": "sun", "options": [{"id": "sun", "name": {"pt": "Sol", "en": "Sunburst"}}, {"id": "squares", "name": {"pt": "Quadros", "en": "Squares"}}, {"id": "bands", "name": {"pt": "Faixas", "en": "Bands"}}]},
-  {"id": "cell", "name": {"pt": "Tamanho dos cacos", "en": "Piece size"}, "type": "length", "unit": "m", "min": 0.1, "max": 0.4, "step": 0.01, "default": 0.16},
+  {"id": "cell", "name": {"pt": "Tamanho dos cacos", "en": "Piece size"}, "type": "length", "unit": "m", "min": 0.1, "max": 0.4, "step": 0.01, "default": 0.16, "when": "figure != 0"},
   {"id": "frame", "name": {"pt": "Largura do perfil", "en": "Frame width"}, "type": "length", "unit": "m", "min": 0.025, "max": 0.08, "step": 0.005, "default": 0.045},
   {"id": "metal", "name": {"pt": "Caixilho", "en": "Frame material"}, "type": "material", "kinds": ["metal", "wood", "paint"], "default": "iron_black"},
   {"id": "one", "name": {"pt": "Primeira cor", "en": "First colour"}, "type": "material", "kinds": ["glass"], "default": "glass_amber"},

@@ -29,7 +29,7 @@
   {"id": "off", "is": "tan(lean) * yt"},
   {"id": "r0", "is": "d / 2 / (stems > 1 ? 1.6 : 1)"},
   {"id": "nf", "is": "stems > 1 ? min(fronds, 14) : fronds"},
-  {"id": "eo", "is": "lerp(15, -45, kind == 1 ? clamp(yt / lf - 0.9, 0, 1) : min(1, yt / lf))"},
+  {"id": "eo", "is": "lerp(15, -45, (kind == 1 ? clamp(yt / lf - 0.9, 0, 1) : min(1, yt / lf)))"},
   {"id": "a0", "is": "360 * rand(3)"},
   {"id": "np_", "is": "stems_ > 1 ? 4 : 10"},
   {"id": "nr", "is": "clamp(round((yt - ls) / 0.2), 3, floor(64 / stems_))"}

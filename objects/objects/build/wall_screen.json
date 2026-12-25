@@ -10,7 +10,7 @@
   {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1, "max": 3.5, "step": 0.001, "default": 2.0, "handle": {"axis": "y", "still": "floor"}},
   {"id": "base", "name": {"pt": "Altura da mureta", "en": "Low wall height"}, "type": "length", "unit": "m", "min": 0.1, "max": 1.8, "step": 0.05, "default": 0.6},
   {"id": "bay", "name": {"pt": "Distância entre pilares", "en": "Post spacing"}, "type": "length", "unit": "m", "min": 1.4, "max": 3.5, "step": 0.05, "default": 2.4},
-  {"id": "block", "name": {"pt": "Tamanho do vazado", "en": "Block size"}, "type": "length", "unit": "m", "min": 0.2, "max": 0.5, "step": 0.01, "default": 0.3},
+  {"id": "block", "name": {"pt": "Tamanho do vazado", "en": "Block size"}, "type": "length", "unit": "m", "min": 0.2, "max": 0.5, "step": 0.01, "default": 0.3, "when": "figure != 2 && figure != 3"},
   {"id": "figure", "name": {"pt": "Desenho", "en": "Pattern"}, "type": "choice", "default": "round", "options": [{"id": "round", "name": {"pt": "Redondo", "en": "Round"}}, {"id": "diamond", "name": {"pt": "Losango", "en": "Diamond"}}, {"id": "slats", "name": {"pt": "Ripas de concreto", "en": "Concrete slats"}}, {"id": "bricks", "name": {"pt": "Tijolos alternados", "en": "Alternate bricks"}}]},
   {"id": "pier", "name": {"pt": "Largura do pilar", "en": "Pier width"}, "type": "length", "unit": "m", "min": 0.15, "max": 0.5, "step": 0.005, "default": 0.25},
   {"id": "front", "name": {"pt": "Mureta e pilares", "en": "Wall and piers"}, "type": "material", "kinds": ["wall", "masonry", "stone", "tile"], "default": "wall_render"},

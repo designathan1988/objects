@@ -17,7 +17,7 @@
   {"id": "ends", "name": {"pt": "Fechamento das pontas", "en": "Ends"}, "type": "choice", "default": "glass", "options": [{"id": "open", "name": {"pt": "Aberto", "en": "Open"}}, {"id": "glass", "name": {"pt": "Vidro", "en": "Glass"}}, {"id": "wall", "name": {"pt": "Parede", "en": "Wall"}}]},
   {"id": "tile", "name": {"pt": "Cobertura", "en": "Covering"}, "type": "material", "kinds": ["roofing", "sheet", "metal", "stone", "wall", "tile"], "default": "sheet_white"},
   {"id": "metal", "name": {"pt": "Arcos e caixilhos", "en": "Ribs and glazing bars"}, "type": "material", "kinds": ["metal", "paint", "wood"], "default": "graphite"},
-  {"id": "body", "name": {"pt": "Parede das pontas", "en": "End wall"}, "type": "material", "kinds": ["stone", "wall", "metal", "wood", "paint", "masonry"], "default": "concrete_fair"}
+  {"id": "body", "name": {"pt": "Parede das pontas", "en": "End wall"}, "type": "material", "kinds": ["stone", "wall", "metal", "wood", "paint", "masonry"], "default": "concrete_fair", "when": "ends == 2"}
  ],
  "let": [
   {"id": "rise", "is": "min(h - 0.02, w / 2 - 0.001)"},

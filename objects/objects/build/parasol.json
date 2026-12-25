@@ -12,7 +12,7 @@
   {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 2.1, "max": 3.2, "step": 0.001, "default": 2.5, "handle": {"axis": "y", "still": "floor"}},
   {"id": "kind", "name": {"pt": "Mastro", "en": "Pole"}, "type": "choice", "default": "middle", "options": [{"id": "middle", "name": {"pt": "No centro", "en": "In the middle"}}, {"id": "side", "name": {"pt": "Lateral, com braço", "en": "Cantilever"}}]},
   {"id": "form", "name": {"pt": "Copa", "en": "Canopy"}, "type": "choice", "default": "round", "options": [{"id": "round", "name": {"pt": "Redonda", "en": "Round"}}, {"id": "square", "name": {"pt": "Quadrada", "en": "Square"}}]},
-  {"id": "valance", "name": {"pt": "Altura do babado", "en": "Valance height"}, "type": "length", "unit": "m", "min": 0, "max": 0.3, "step": 0.01, "default": 0.12},
+  {"id": "valance", "name": {"pt": "Altura do babado", "en": "Valance height"}, "type": "length", "unit": "m", "min": 0, "max": 0.3, "step": 0.01, "default": 0.12, "when": "!closed"},
   {"id": "closed", "name": {"pt": "Fechado", "en": "Closed"}, "type": "switch", "default": false},
   {"id": "lamps", "name": {"pt": "Luzes nas varetas", "en": "Lights on the ribs"}, "type": "switch", "default": true, "when": "!closed"},
   {"id": "cloth", "name": {"pt": "Tecido", "en": "Fabric"}, "type": "material", "kinds": ["fabric"], "default": "cloth_cream"},

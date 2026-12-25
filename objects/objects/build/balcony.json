@@ -19,7 +19,7 @@
   {"id": "under", "name": {"pt": "Por baixo", "en": "Underneath"}, "type": "choice", "default": "brackets", "options": [{"id": "plain", "name": {"pt": "Liso", "en": "Plain"}}, {"id": "brackets", "name": {"pt": "Consoles", "en": "Brackets"}}]},
   {"id": "body", "name": {"pt": "Laje", "en": "Slab"}, "type": "material", "kinds": ["wall", "stone", "masonry", "wood"], "default": "wall_render"},
   {"id": "stone", "name": {"pt": "Piso e topo", "en": "Floor and coping"}, "type": "material", "kinds": ["stone", "wall", "wood", "clay"], "default": "floor_porcelain_light"},
-  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black"},
+  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black", "when": "guard != 2"},
   {"id": "glass", "name": {"pt": "Vidro", "en": "Glass"}, "type": "material", "kinds": ["glass"], "default": "glass", "when": "guard == 1"}
  ],
  "let": [

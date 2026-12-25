@@ -15,7 +15,7 @@
   {"id": "back", "name": {"pt": "Encosto", "en": "Back"}, "type": "switch", "default": false, "when": "frame < 2"},
   {"id": "arms", "name": {"pt": "Braços", "en": "Arms"}, "type": "switch", "default": true, "when": "back && frame < 2"},
   {"id": "wood", "name": {"pt": "Ripas", "en": "Slats"}, "type": "material", "kinds": ["wood", "paint"], "default": "teak", "when": "frame < 2"},
-  {"id": "metal", "name": {"pt": "Ferro", "en": "Iron"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black", "when": "frame == 0 || back"},
+  {"id": "metal", "name": {"pt": "Ferro", "en": "Iron"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black", "when": "(frame == 0 || back) && (frame != 2)"},
   {"id": "stone", "name": {"pt": "Blocos", "en": "Blocks"}, "type": "material", "kinds": ["stone", "masonry"], "default": "concrete_fair", "when": "frame > 0"}
  ],
  "let": [

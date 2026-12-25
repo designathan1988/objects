@@ -18,7 +18,7 @@
   {"id": "pull", "name": {"pt": "Puxador", "en": "Handle"}, "type": "choice", "default": "bar", "options": [{"id": "bar", "name": {"pt": "Barra", "en": "Bar"}}, {"id": "knob", "name": {"pt": "Botão", "en": "Knob"}}, {"id": "cut", "name": {"pt": "Cava", "en": "Finger pull"}}, {"id": "none", "name": {"pt": "Sem (toque)", "en": "None (push)"}}], "when": "drawers"},
   {"id": "things", "name": {"pt": "Objetos em cima", "en": "Things on it"}, "type": "switch", "default": true},
   {"id": "top", "name": {"pt": "Tampo", "en": "Top"}, "type": "material", "kinds": ["wood", "stone", "paint", "glass"], "default": "walnut_warm"},
-  {"id": "frame", "name": {"pt": "Estrutura", "en": "Frame"}, "type": "material", "kinds": ["wood", "metal", "paint"], "default": "walnut_warm"},
+  {"id": "frame", "name": {"pt": "Estrutura", "en": "Frame"}, "type": "material", "kinds": ["wood", "metal", "paint"], "default": "walnut_warm", "when": "style == 0 || drawers"},
   {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass", "when": "drawers || style > 0"}
  ],
  "let": [

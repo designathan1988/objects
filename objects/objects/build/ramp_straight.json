@@ -16,7 +16,7 @@
   {"id": "tactile", "name": {"pt": "Piso tátil", "en": "Tactile paving"}, "type": "switch", "default": true},
   {"id": "tread", "name": {"pt": "Piso", "en": "Surface"}, "type": "material", "kinds": ["stone", "tile", "paving", "wood", "wall"], "default": "concrete_fair"},
   {"id": "body", "name": {"pt": "Laterais", "en": "Sides"}, "type": "material", "kinds": ["wall", "stone", "metal", "wood", "paint"], "default": "concrete_dark"},
-  {"id": "metal", "name": {"pt": "Corrimão", "en": "Handrail"}, "type": "material", "kinds": ["metal", "paint", "wood"], "default": "steel_brushed"}
+  {"id": "metal", "name": {"pt": "Corrimão", "en": "Handrail"}, "type": "material", "kinds": ["metal", "paint", "wood"], "default": "steel_brushed", "when": "rail != 0"}
  ],
  "let": [
   {"id": "slope", "is": "min(0.0833, h / max(0.1, l))"},

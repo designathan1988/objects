@@ -16,7 +16,7 @@
   {"id": "top", "name": {"pt": "No alto", "en": "At the top"}, "type": "choice", "default": "ball", "options": [{"id": "none", "name": {"pt": "Nada", "en": "Nothing"}}, {"id": "ball", "name": {"pt": "Esfera e ponta", "en": "Ball and spike"}}, {"id": "lantern", "name": {"pt": "Lanternim", "en": "Lantern"}}]},
   {"id": "tile", "name": {"pt": "Cobertura", "en": "Covering"}, "type": "material", "kinds": ["roofing", "sheet", "metal", "stone", "wall", "tile"], "default": "roof_scales_copper"},
   {"id": "body", "name": {"pt": "Tambor e anéis", "en": "Drum and rings"}, "type": "material", "kinds": ["stone", "wall", "metal", "wood", "paint", "masonry"], "default": "concrete_fair"},
-  {"id": "metal", "name": {"pt": "Remate", "en": "Finial"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass"}
+  {"id": "metal", "name": {"pt": "Remate", "en": "Finial"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass", "when": "top == 1"}
  ],
  "let": [
   {"id": "dm", "is": "min(drum, h * 0.6)"},

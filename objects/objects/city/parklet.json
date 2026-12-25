@@ -14,12 +14,12 @@
   {"id": "h", "name": {"pt": "Altura do guarda-corpo", "en": "Railing height"}, "type": "length", "unit": "m", "min": 0.9, "max": 1.2, "step": 0.001, "default": 1.0, "handle": {"axis": "y", "still": "floor", "at": [0, "y0 + h", "-d / 2"]}},
   {"id": "y0", "name": {"pt": "Altura da calçada", "en": "Pavement height"}, "type": "length", "unit": "m", "min": 0.1, "max": 0.25, "step": 0.01, "default": 0.16},
   {"id": "plan", "name": {"pt": "Arranjo", "en": "Layout"}, "type": "choice", "default": "both", "options": [{"id": "bench", "name": {"pt": "Banco corrido", "en": "Long bench"}}, {"id": "tables", "name": {"pt": "Mesas e banquetas", "en": "Tables and stools"}}, {"id": "both", "name": {"pt": "Banco e mesas", "en": "Bench and tables"}}]},
-  {"id": "sun", "name": {"pt": "Guarda-sol", "en": "Parasol"}, "type": "switch", "default": true},
+  {"id": "sun", "name": {"pt": "Guarda-sol", "en": "Parasol"}, "type": "switch", "default": true, "when": "plan != 0"},
   {"id": "bloom", "name": {"pt": "Flores", "en": "Flowers"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.5},
-  {"id": "lit", "name": {"pt": "Luz sob o banco", "en": "Light under the bench"}, "type": "switch", "default": true},
+  {"id": "lit", "name": {"pt": "Luz sob o banco", "en": "Light under the bench"}, "type": "switch", "default": true, "when": "plan != 1"},
   {"id": "wood", "name": {"pt": "Madeira", "en": "Timber"}, "type": "material", "kinds": ["wood", "paint"], "default": "teak"},
   {"id": "metal", "name": {"pt": "Estrutura", "en": "Frame"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite"},
-  {"id": "cloth", "name": {"pt": "Lona", "en": "Canvas"}, "type": "material", "kinds": ["fabric"], "default": "cloth_mustard", "when": "sun"},
+  {"id": "cloth", "name": {"pt": "Lona", "en": "Canvas"}, "type": "material", "kinds": ["fabric"], "default": "cloth_mustard", "when": "(sun) && (plan != 0)"},
   {"id": "leaf", "name": {"pt": "Folhas", "en": "Leaves"}, "type": "material", "kinds": ["leaf"], "default": "leaf_hedge"}
  ],
  "let": [

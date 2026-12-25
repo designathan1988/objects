@@ -74,7 +74,7 @@ bench = recipe("bench", "Bench", M + "assento a 45 cm do piso, 45 a 55 cm por pe
     [W(1.6, 0.6, 6), D(0.5, 0.36, 0.75), H(0.45, 0.38, 0.52, "Altura do assento", "Seat height"),
      choice("frame", "Apoio", "Support", "iron", ("iron", "Ferro dobrado", "Bent iron"), ("blocks", "Blocos e ripas", "Blocks and slats"), ("solid", "Maciço, de uma peça", "Solid slab")),
      switch("back", "Encosto", "Back", False, "frame < 2"), switch("arms", "Braços", "Arms", True, "back && frame < 2"),
-     WOOD("teak", "Ripas", "Slats", "frame < 2"), METAL("iron_black", "Ferro", "Iron", "frame == 0 || back"), STONE("concrete_fair", "Blocos", "Blocks", "frame > 0")],
+     WOOD("teak", "Ripas", "Slats", "frame < 2"), only("frame != 2", METAL("iron_black", "Ferro", "Iron", "frame == 0 || back")), STONE("concrete_fair", "Blocos", "Blocks", "frame > 0")],
     [box("w", 0.032, "pitch - gap", [0, "h - 0.032", "zs - sd / 2 + pitch * (i + 0.5)"], "wood", MID, count="frame < 2 ? slats : 0", round=0.005, grain="x"),
      box("w", 0.032, "sd", [0, "h - 0.032", "zs"], "wood", FAR, when="frame < 2", grain="x"),
      # bent iron: one bar makes the feet, the legs and the bearer; a curved tie stiffens them

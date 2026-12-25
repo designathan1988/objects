@@ -18,7 +18,7 @@
   {"id": "rail", "name": {"pt": "Corrimão", "en": "Handrail"}, "type": "choice", "default": "both", "options": [{"id": "none", "name": {"pt": "Sem", "en": "None"}}, {"id": "inner", "name": {"pt": "Lado de dentro", "en": "Inner side"}}, {"id": "both", "name": {"pt": "Dos dois lados", "en": "Both sides"}}]},
   {"id": "tread", "name": {"pt": "Degraus", "en": "Treads"}, "type": "material", "kinds": ["wood", "stone", "metal", "tile"], "default": "oak_natural"},
   {"id": "body", "name": {"pt": "Estrutura", "en": "Structure"}, "type": "material", "kinds": ["wall", "stone", "metal", "wood", "paint"], "default": "wall_white"},
-  {"id": "metal", "name": {"pt": "Corrimão e barras", "en": "Handrail and bars"}, "type": "material", "kinds": ["metal", "paint", "wood"], "default": "iron_black"}
+  {"id": "metal", "name": {"pt": "Corrimão e barras", "en": "Handrail and bars"}, "type": "material", "kinds": ["metal", "paint", "wood"], "default": "iron_black", "when": "rail != 0"}
  ],
  "let": [
   {"id": "sg", "is": "side == 0 ? 1 : -1"},

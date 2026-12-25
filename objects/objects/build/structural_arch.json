@@ -17,7 +17,7 @@
   {"id": "deep", "name": {"pt": "Largura de cada arco", "en": "Width of each arch"}, "type": "length", "unit": "m", "min": 0.15, "max": 1.5, "step": 0.01, "default": 0.4},
   {"id": "tie", "name": {"pt": "Tirante", "en": "Tie rod"}, "type": "switch", "default": false},
   {"id": "body", "name": {"pt": "Material", "en": "Material"}, "type": "material", "kinds": ["stone", "wall", "masonry", "wood", "metal"], "default": "concrete_fair"},
-  {"id": "metal", "name": {"pt": "Tirante", "en": "Tie"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black"}
+  {"id": "metal", "name": {"pt": "Tirante", "en": "Tie"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black", "when": "tie"}
  ],
  "let": [
   {"id": "dk", "is": "min(deep, d)"},

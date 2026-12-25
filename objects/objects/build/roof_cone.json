@@ -16,8 +16,8 @@
   {"id": "top", "name": {"pt": "No alto", "en": "At the top"}, "type": "choice", "default": "ball", "options": [{"id": "none", "name": {"pt": "Nada", "en": "Nothing"}}, {"id": "ball", "name": {"pt": "Esfera e ponta", "en": "Ball and spike"}}]},
   {"id": "rafters_on", "name": {"pt": "Caibros por baixo", "en": "Rafters underneath"}, "type": "switch", "default": true},
   {"id": "tile", "name": {"pt": "Cobertura", "en": "Covering"}, "type": "material", "kinds": ["roofing", "sheet", "metal", "stone", "wall", "tile"], "default": "roof_slate"},
-  {"id": "wood", "name": {"pt": "Madeira", "en": "Timber"}, "type": "material", "kinds": ["wood", "paint"], "default": "oak_smoked"},
-  {"id": "metal", "name": {"pt": "Remate", "en": "Finial"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass"}
+  {"id": "wood", "name": {"pt": "Madeira", "en": "Timber"}, "type": "material", "kinds": ["wood", "paint"], "default": "oak_smoked", "when": "rafters_on"},
+  {"id": "metal", "name": {"pt": "Remate", "en": "Finial"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass", "when": "top != 0"}
  ],
  "let": [
   {"id": "ww", "is": "w + 2 * eave"},

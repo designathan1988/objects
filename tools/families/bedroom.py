@@ -259,7 +259,6 @@ def bays(long, x, z, first, count, drawer):
         # from afar three garments stand for all those of a rail
         box("mw * 0.17", "ln - 0.09", 0.41, [f"{at('floor(i / 3)')} + (i % 3 - 1) * (mw - 0.06) / 3", f"{y} - ln", z], CLOTHES, FAR, let=dict(g=f"floor((i + 0.5) * ng / 3) + {sd}", ln=f"({long_}) * (0.62 + 0.38 * rand(g * 3 + 1))", **k), count=f"({count}) * 3", when=f"{kind('floor(i / 3)')} == {t} && full > 0.1", pick=f"floor(rand(g * 3 + 3) * {len(CLOTHES) - 0.01})", hide="bottom back")]
     kd = dict(k="floor(i / 3)", **k)
-    kn = dict(k="i", **k)
     df = dict(count=f"({count}) * 3", when=f"{kind('k')} == 1", moves=drawer)
     shod = f"floor((({count}) + {first}) / 4)"  # how many modules have shoe shelves: one in four; `pair`: which pair of the whole row is the q-th of theirs
     pair = lambda q: f"(floor({q} / (ns2 * 3)) * 4 + {3 - first}) * ns2 * 3 + {q} % (ns2 * 3)"

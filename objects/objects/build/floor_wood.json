@@ -13,7 +13,7 @@
   {"id": "lay", "name": {"pt": "Paginação", "en": "Laying"}, "type": "choice", "default": "boards", "options": [{"id": "boards", "name": {"pt": "Tábuas corridas", "en": "Boards"}}, {"id": "pattern", "name": {"pt": "Espinha de peixe ou tacos", "en": "Herringbone or parquet"}}]},
   {"id": "board", "name": {"pt": "Largura da tábua", "en": "Board width"}, "type": "length", "unit": "m", "min": 0.07, "max": 0.3, "step": 0.005, "default": 0.14, "when": "lay == 0"},
   {"id": "long", "name": {"pt": "Comprimento da tábua", "en": "Board length"}, "type": "length", "unit": "m", "min": 0.6, "max": 3, "step": 0.1, "default": 1.8, "when": "lay == 0"},
-  {"id": "way", "name": {"pt": "Direção", "en": "Direction"}, "type": "choice", "default": "x", "options": [{"id": "x", "name": {"pt": "Ao longo da largura", "en": "Along the width"}}, {"id": "z", "name": {"pt": "Ao longo do comprimento", "en": "Along the length"}}]},
+  {"id": "way", "name": {"pt": "Direção", "en": "Direction"}, "type": "choice", "default": "x", "options": [{"id": "x", "name": {"pt": "Ao longo da largura", "en": "Along the width"}}, {"id": "z", "name": {"pt": "Ao longo do comprimento", "en": "Along the length"}}], "when": "lay != 1"},
   {"id": "border", "name": {"pt": "Faixa em volta", "en": "Border"}, "type": "switch", "default": false},
   {"id": "wood", "name": {"pt": "Madeira", "en": "Wood"}, "type": "material", "kinds": ["wood"], "default": "oak_natural", "when": "lay == 0 || border"},
   {"id": "parquet", "name": {"pt": "Desenho", "en": "Pattern"}, "type": "material", "kinds": ["parquet"], "default": "parquet_oak", "when": "lay == 1"}

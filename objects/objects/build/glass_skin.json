@@ -13,7 +13,7 @@
   {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 2.4, "max": 13, "step": 0.001, "default": 3.2, "handle": {"axis": "y", "still": "floor"}},
   {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.12, "max": 0.45, "step": 0.001, "default": 0.2, "handle": {"axis": "z", "still": "middle"}},
   {"id": "bay", "name": {"pt": "Largura do módulo", "en": "Module width"}, "type": "length", "unit": "m", "min": 0.8, "max": 2, "step": 0.05, "default": 1.2},
-  {"id": "story", "name": {"pt": "Altura do andar", "en": "Storey height"}, "type": "length", "unit": "m", "min": 2.6, "max": 4.5, "step": 0.05, "default": 3.2},
+  {"id": "story", "name": {"pt": "Altura do andar", "en": "Storey height"}, "type": "length", "unit": "m", "min": 2.6, "max": 4.5, "step": 0.05, "default": 3.2, "when": "h >= 3.9"},
   {"id": "low", "name": {"pt": "Altura da faixa opaca", "en": "Spandrel height"}, "type": "length", "unit": "m", "min": 0, "max": 1.5, "step": 0.05, "default": 0.9},
   {"id": "caps", "name": {"pt": "Perfis por fora", "en": "Outer profiles"}, "type": "choice", "default": "grid", "options": [{"id": "grid", "name": {"pt": "Em grade", "en": "Grid"}}, {"id": "upright", "name": {"pt": "Só montantes", "en": "Uprights only"}}, {"id": "flush", "name": {"pt": "Vidro colado", "en": "Flush glass"}}]},
   {"id": "vent", "name": {"pt": "Folhas que abrem", "en": "Opening lights"}, "type": "choice", "default": "some", "options": [{"id": "none", "name": {"pt": "Nenhuma", "en": "None"}}, {"id": "some", "name": {"pt": "Uma sim, outra não", "en": "Every other one"}}, {"id": "all", "name": {"pt": "Todas", "en": "All"}}]},

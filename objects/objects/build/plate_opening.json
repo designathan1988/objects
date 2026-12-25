@@ -17,7 +17,7 @@
   {"id": "pz", "name": {"pt": "Posição para a frente", "en": "Position forwards"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.5},
   {"id": "edge", "name": {"pt": "Borda do vão", "en": "Opening edge"}, "type": "choice", "default": "guard", "options": [{"id": "plain", "name": {"pt": "Só reforço", "en": "Trim only"}}, {"id": "kerb", "name": {"pt": "Mureta baixa", "en": "Kerb"}}, {"id": "guard", "name": {"pt": "Guarda-corpo", "en": "Guard rail"}}]},
   {"id": "body", "name": {"pt": "Material", "en": "Material"}, "type": "material", "kinds": ["stone", "wall", "masonry"], "default": "concrete_fair"},
-  {"id": "metal", "name": {"pt": "Guarda-corpo", "en": "Guard"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black"}
+  {"id": "metal", "name": {"pt": "Guarda-corpo", "en": "Guard"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black", "when": "edge == 2"}
  ],
  "let": [
   {"id": "ow", "is": "clamp(hw, 0.2, max(0.2, w - 0.5))"},

@@ -15,7 +15,7 @@
   {"id": "cams", "name": {"pt": "Câmeras", "en": "Cameras"}, "type": "count", "unit": "count", "min": 1, "max": 3, "step": 1, "default": 2, "when": "form < 2"},
   {"id": "limit", "name": {"pt": "Limite", "en": "Limit"}, "type": "number", "unit": "km/h", "min": 20, "max": 120, "step": 10, "default": 60},
   {"id": "speed", "name": {"pt": "Velocidade no mostrador", "en": "Speed on the display"}, "type": "count", "unit": "km/h", "min": 5, "max": 140, "step": 1, "default": 52, "when": "form == 2"},
-  {"id": "metal", "name": {"pt": "Poste", "en": "Post"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised"},
+  {"id": "metal", "name": {"pt": "Poste", "en": "Post"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised", "when": "form != 2"},
   {"id": "body", "name": {"pt": "Caixa", "en": "Housing"}, "type": "material", "kinds": ["paint", "metal", "plastic"], "default": "alu_white"}
  ],
  "let": [

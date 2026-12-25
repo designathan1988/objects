@@ -16,7 +16,7 @@
   {"id": "posts", "name": {"pt": "Balizadores", "en": "Protective posts"}, "type": "switch", "default": true},
   {"id": "marks", "name": {"pt": "Pintura de segurança", "en": "Safety paint"}, "type": "switch", "default": true},
   {"id": "stone", "name": {"pt": "Plataforma", "en": "Platform"}, "type": "material", "kinds": ["stone", "wall"], "default": "concrete_fair"},
-  {"id": "plate", "name": {"pt": "Chapa da niveladora", "en": "Leveller plate"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_tread"}
+  {"id": "plate", "name": {"pt": "Chapa da niveladora", "en": "Leveller plate"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_tread", "when": "leveller"}
  ],
  "let": [
   {"id": "ns", "is": "ceil(h / 0.18)"},

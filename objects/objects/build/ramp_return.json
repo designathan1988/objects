@@ -17,7 +17,7 @@
   {"id": "tactile", "name": {"pt": "Piso tátil", "en": "Tactile paving"}, "type": "switch", "default": true},
   {"id": "tread", "name": {"pt": "Piso", "en": "Surface"}, "type": "material", "kinds": ["stone", "tile", "paving", "wood", "wall"], "default": "concrete_fair"},
   {"id": "body", "name": {"pt": "Laterais", "en": "Sides"}, "type": "material", "kinds": ["wall", "stone", "metal", "wood", "paint"], "default": "wall_grey"},
-  {"id": "metal", "name": {"pt": "Corrimão", "en": "Handrail"}, "type": "material", "kinds": ["metal", "paint", "wood"], "default": "steel_brushed"}
+  {"id": "metal", "name": {"pt": "Corrimão", "en": "Handrail"}, "type": "material", "kinds": ["metal", "paint", "wood"], "default": "steel_brushed", "when": "rail != 0"}
  ],
  "let": [
   {"id": "sg", "is": "side == 0 ? 1 : -1"},
@@ -43,6 +43,7 @@
   {"shape": "cyl", "let": [{"id": "k", "is": "floor(i / 2 / npo)"}, {"id": "t", "is": "0.01 + 0.98 * (floor(i / 2) % npo) / (npo - 1)"}], "size": [0.018, 0.88, 0.018], "at": ["x0 + k * lane + (i % 2 == 0 ? -1 : 1) * (w / 2 - 0.045)", "k * hs + hs * t + 0.005", "(k % 2 == 0 ? zb - sl * t : zt + sl * t)"], "count": "rail ? n_s * npo * 2 : 0", "material": "metal", "levels": [0, 1]},
   {"shape": "tube", "let": [{"id": "yy", "is": "(i + 1) * hs"}, {"id": "ze", "is": "i % 2 == 0 ? zt - lp + 0.05 : zb + lp - 0.05"}, {"id": "zi", "is": "i % 2 == 0 ? zt - 0.25 : zb + 0.25"}], "path": [["-w - 0.05", "yy + 0.9", "zi"], ["-w - 0.05", "yy + 0.9", "ze"], ["w + 0.05", "yy + 0.9", "ze"], ["w + 0.05", "yy + 0.9", "zi"]], "at": ["x0 + (i + 0.5) * lane", 0, 0], "radius": 0.02, "count": "rail ? n_s - 1 : 0", "bend": 0.08, "material": "metal", "levels": [0, 2]},
   {"shape": "cyl", "size": [0.018, 0.88, 0.018], "at": ["x0 + (floor(i / 4) + 0.5) * lane - w - 0.05 + (2 * w + 0.1) * (i % 4) / 3", "(floor(i / 4) + 1) * hs", "floor(i / 4) % 2 == 0 ? zt - lp + 0.05 : zb + lp - 0.05"], "count": "rail ? (n_s - 1) * 4 : 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", "h", 0.32], "at": ["-x0", 0, "n_s % 2 == 0 ? zb + 0.16 : zt - 0.16"], "when": "tactile", "joined": true, "material": "body", "levels": [0, 2]},
   {"shape": "box", "size": ["w - 0.24", 0.006, 0.25], "at": ["(i == 0 ? 1 : -1) * x0", "i == 0 ? 0 : h", "i == 0 ? zb + 0.17 : n_s % 2 == 0 ? zb + 0.17 : zt - 0.17"], "count": "tactile ? 2 : 0", "joined": true, "material": "tactile_yellow", "levels": [0, 2]}
  ],
  "anchors": [

@@ -17,7 +17,7 @@
   {"id": "lit", "name": {"pt": "Fita de luz no guarda-corpo", "en": "Light strip on the rail"}, "type": "switch", "default": true},
   {"id": "deck", "name": {"pt": "Piso", "en": "Deck"}, "type": "material", "kinds": ["wood", "metal", "stone"], "default": "teak"},
   {"id": "metal", "name": {"pt": "Estrutura", "en": "Structure"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite"},
-  {"id": "body", "name": {"pt": "Pilares", "en": "Piers"}, "type": "material", "kinds": ["stone", "wall"], "default": "concrete_fair"}
+  {"id": "body", "name": {"pt": "Pilares", "en": "Piers"}, "type": "material", "kinds": ["stone", "wall"], "default": "concrete_fair", "when": "ends != 1"}
  ],
  "let": [
   {"id": "nb", "is": "min(160, round(w / 0.15))"},

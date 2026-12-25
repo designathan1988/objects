@@ -17,7 +17,7 @@
   {"id": "rail", "name": {"pt": "Guarda-corpo", "en": "Guard rail"}, "type": "switch", "default": true},
   {"id": "body", "name": {"pt": "Material", "en": "Material"}, "type": "material", "kinds": ["stone", "wall", "masonry"], "default": "concrete_fair"},
   {"id": "colour", "name": {"pt": "Assentos", "en": "Seats"}, "type": "material", "kinds": ["wood", "paint"], "default": "oak_natural", "when": "seat > 0"},
-  {"id": "metal", "name": {"pt": "Guarda-corpo", "en": "Guard rail"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite"}
+  {"id": "metal", "name": {"pt": "Guarda-corpo", "en": "Guard rail"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite", "when": "rail"}
  ],
  "let": [
   {"id": "nr", "is": "max(1, min(14, min(round(h / 0.42), floor(d / 0.62))))"},

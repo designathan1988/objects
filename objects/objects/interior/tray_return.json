@@ -15,7 +15,7 @@
   {"id": "pitch_", "name": {"pt": "Altura entre bandejas", "en": "Tray spacing"}, "type": "length", "unit": "m", "min": 0.1, "max": 0.2, "step": 0.005, "default": 0.12},
   {"id": "full", "name": {"pt": "Quantidade de bandejas", "en": "How full"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.7},
   {"id": "body", "name": {"pt": "Corpo", "en": "Body"}, "type": "material", "kinds": ["wood", "paint"], "default": "oak_natural", "when": "form == 1"},
-  {"id": "tray", "name": {"pt": "Bandejas", "en": "Trays"}, "type": "material", "kinds": ["plastic", "wood"], "default": "plastic_orange"},
+  {"id": "tray", "name": {"pt": "Bandejas", "en": "Trays"}, "type": "material", "kinds": ["plastic", "wood"], "default": "plastic_orange", "when": "full > 0"},
   {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal"], "default": "steel_brushed"}
  ],
  "let": [

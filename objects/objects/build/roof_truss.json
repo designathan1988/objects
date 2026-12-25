@@ -14,7 +14,7 @@
   {"id": "form", "name": {"pt": "Tipo", "en": "Type"}, "type": "choice", "default": "king", "options": [{"id": "king", "name": {"pt": "Com pendural", "en": "King post"}}, {"id": "queen", "name": {"pt": "Dois pendurais", "en": "Queen post"}}, {"id": "fink", "name": {"pt": "Fink (W)", "en": "Fink (W)"}}]},
   {"id": "plates", "name": {"pt": "Ferragens", "en": "Steel straps"}, "type": "switch", "default": true},
   {"id": "wood", "name": {"pt": "Madeira", "en": "Wood"}, "type": "material", "kinds": ["wood", "paint"], "default": "pine"},
-  {"id": "metal", "name": {"pt": "Ferragens", "en": "Straps"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black"}
+  {"id": "metal", "name": {"pt": "Ferragens", "en": "Straps"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black", "when": "plates"}
  ],
  "let": [
   {"id": "tv", "is": "tall / cos(atan2(h - tall, w / 2))"}

@@ -19,7 +19,7 @@
   {"id": "body", "name": {"pt": "Corpo", "en": "Body"}, "type": "material", "kinds": ["wood", "paint"], "default": "walnut_warm"},
   {"id": "front", "name": {"pt": "Material das frentes", "en": "Front material"}, "type": "material", "kinds": ["wood", "paint", "metal"], "default": "walnut_warm"},
   {"id": "top", "name": {"pt": "Tampo", "en": "Top"}, "type": "material", "kinds": ["stone", "wood", "metal"], "default": "walnut_warm"},
-  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass"}
+  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass", "when": "pull < 2 || feet == 2 || things"}
  ],
  "let": [
   {"id": "foot", "is": "feet == 0 ? 0.15 : feet == 1 ? 0.07 : 0.1"},

@@ -10,7 +10,7 @@
   {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.9, "max": 14, "step": 0.001, "default": 3, "handle": {"axis": "x", "still": "middle"}},
   {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 1, "max": 12, "step": 0.001, "default": 2, "handle": {"axis": "z", "still": "middle"}},
   {"id": "h", "name": {"pt": "Altura no ponto mais alto", "en": "Height at the highest point"}, "type": "length", "unit": "m", "min": 0.24, "max": 2.4, "step": 0.001, "default": 0.3, "handle": {"axis": "y", "still": "floor"}},
-  {"id": "arr", "name": {"pt": "Arranjo", "en": "Arrangement"}, "type": "choice", "default": "one", "options": [{"id": "one", "name": {"pt": "Um só plano", "en": "One plane"}}, {"id": "rows", "name": {"pt": "Fileiras com corredor", "en": "Rows with aisles"}}]},
+  {"id": "arr", "name": {"pt": "Arranjo", "en": "Arrangement"}, "type": "choice", "default": "one", "options": [{"id": "one", "name": {"pt": "Um só plano", "en": "One plane"}}, {"id": "rows", "name": {"pt": "Fileiras com corredor", "en": "Rows with aisles"}}], "when": "d >= 3.5"},
   {"id": "base", "name": {"pt": "Apoio", "en": "Support"}, "type": "choice", "default": "ballast", "options": [{"id": "ballast", "name": {"pt": "Lastro de concreto", "en": "Concrete ballast"}}, {"id": "bolted", "name": {"pt": "Chapas fixadas", "en": "Bolted plates"}}]},
   {"id": "cell", "name": {"pt": "Células", "en": "Cells"}, "type": "material", "kinds": ["solar"], "default": "solar_blue"},
   {"id": "metal", "name": {"pt": "Moldura e estrutura", "en": "Frame and structure"}, "type": "material", "kinds": ["metal", "paint"], "default": "alu_natural"}

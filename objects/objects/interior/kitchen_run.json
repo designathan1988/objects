@@ -12,7 +12,7 @@
   {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.6, "max": 7, "step": 0.001, "default": 3, "handle": {"axis": "x", "still": "middle"}},
   {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.52, "max": 0.75, "step": 0.001, "default": 0.6, "handle": {"axis": "z", "still": "middle"}},
   {"id": "h", "name": {"pt": "Altura do tampo", "en": "Worktop height"}, "type": "length", "unit": "m", "min": 0.8, "max": 1, "step": 0.001, "default": 0.9, "handle": {"axis": "y", "still": "floor"}},
-  {"id": "each", "name": {"pt": "Largura dos módulos", "en": "Module width"}, "type": "length", "unit": "m", "min": 0.45, "max": 0.8, "step": 0.01, "default": 0.6},
+  {"id": "each", "name": {"pt": "Largura dos módulos", "en": "Module width"}, "type": "length", "unit": "m", "min": 0.45, "max": 0.8, "step": 0.01, "default": 0.6, "when": "w >= 1.35"},
   {"id": "base", "name": {"pt": "Módulos", "en": "Modules"}, "type": "choice", "default": "mixed", "options": [{"id": "mixed", "name": {"pt": "Misturados", "en": "Mixed"}}, {"id": "doors", "name": {"pt": "Portas", "en": "Doors"}}, {"id": "over", "name": {"pt": "Gaveta e porta", "en": "Drawer over doors"}}, {"id": "drawers", "name": {"pt": "Gavetas", "en": "Drawers"}}]},
   {"id": "sink", "name": {"pt": "Cuba", "en": "Sink"}, "type": "choice", "default": "one", "options": [{"id": "none", "name": {"pt": "Sem", "en": "None"}}, {"id": "one", "name": {"pt": "Uma", "en": "One"}}, {"id": "two", "name": {"pt": "Dupla", "en": "Double"}}]},
   {"id": "sink_at", "name": {"pt": "Posição da cuba", "en": "Sink position"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.25, "when": "sink > 0"},

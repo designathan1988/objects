@@ -16,7 +16,7 @@
   {"id": "top", "name": {"pt": "Ponta", "en": "Finial"}, "type": "switch", "default": true},
   {"id": "tile", "name": {"pt": "Cobertura", "en": "Covering"}, "type": "material", "kinds": ["roofing", "sheet", "metal", "stone", "wall", "tile"], "default": "gold"},
   {"id": "body", "name": {"pt": "Tambor e anéis", "en": "Drum and rings"}, "type": "material", "kinds": ["stone", "wall", "metal", "wood", "paint", "masonry"], "default": "painted_white"},
-  {"id": "metal", "name": {"pt": "Remate", "en": "Finial"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass"}
+  {"id": "metal", "name": {"pt": "Remate", "en": "Finial"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass", "when": "top"}
  ],
  "let": [
   {"id": "dm", "is": "min(drum, h * 0.45)"},

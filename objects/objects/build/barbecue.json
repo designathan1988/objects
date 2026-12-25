@@ -14,7 +14,7 @@
   {"id": "h", "name": {"pt": "Altura com a chaminé", "en": "Height with the chimney"}, "type": "length", "unit": "m", "min": 2.2, "max": 4.5, "step": 0.001, "default": 2.6, "handle": {"axis": "y", "still": "floor"}, "when": "kind == 0"},
   {"id": "kind", "name": {"pt": "Tipo", "en": "Kind"}, "type": "choice", "default": "brick", "options": [{"id": "brick", "name": {"pt": "De alvenaria", "en": "Brick"}}, {"id": "steel", "name": {"pt": "De aço, com rodas", "en": "Steel, on wheels"}}]},
   {"id": "side", "name": {"pt": "Bancada ao lado (0 = sem)", "en": "Worktop beside it (0 = none)"}, "type": "length", "unit": "m", "min": 0, "max": 2, "step": 0.05, "default": 0.9, "when": "kind == 0"},
-  {"id": "spits", "name": {"pt": "Espetos", "en": "Skewers"}, "type": "switch", "default": true},
+  {"id": "spits", "name": {"pt": "Espetos", "en": "Skewers"}, "type": "switch", "default": true, "when": "kind != 1"},
   {"id": "body", "name": {"pt": "Alvenaria", "en": "Masonry"}, "type": "material", "kinds": ["masonry", "wall", "stone"], "default": "brick_red", "when": "kind == 0"},
   {"id": "lining", "name": {"pt": "Tijolo do braseiro", "en": "Fire bricks"}, "type": "material", "kinds": ["masonry"], "default": "brick_fire", "when": "kind == 0"},
   {"id": "top", "name": {"pt": "Bancada", "en": "Worktop"}, "type": "material", "kinds": ["stone", "wood"], "default": "granite_black"},

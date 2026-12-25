@@ -14,8 +14,8 @@
   {"id": "kind", "name": {"pt": "Tipo", "en": "Kind"}, "type": "choice", "default": "wall", "options": [{"id": "wall", "name": {"pt": "Concreto armado", "en": "Reinforced concrete"}}, {"id": "gravity", "name": {"pt": "Pedra (gravidade)", "en": "Stone gravity"}}, {"id": "gabion", "name": {"pt": "Gabião", "en": "Gabions"}}, {"id": "blocks", "name": {"pt": "Blocos encaixados", "en": "Interlocking blocks"}}]},
   {"id": "drains", "name": {"pt": "Barbacãs (drenos)", "en": "Weep holes"}, "type": "switch", "default": true, "when": "kind < 2"},
   {"id": "rail", "name": {"pt": "Guarda-corpo em cima", "en": "Guard rail on top"}, "type": "switch", "default": true},
-  {"id": "body", "name": {"pt": "Material", "en": "Material"}, "type": "material", "kinds": ["stone", "masonry"], "default": "concrete_fair"},
-  {"id": "metal", "name": {"pt": "Guarda-corpo e tela", "en": "Rail and mesh"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised"}
+  {"id": "body", "name": {"pt": "Material", "en": "Material"}, "type": "material", "kinds": ["stone", "masonry"], "default": "concrete_fair", "when": "kind != 2"},
+  {"id": "metal", "name": {"pt": "Guarda-corpo e tela", "en": "Rail and mesh"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised", "when": "kind == 2 || rail"}
  ],
  "let": [
   {"id": "d", "is": "kind == 0 ? clamp(h * 0.6, 0.8, 3) : kind == 1 ? clamp(h * 0.5, 0.6, 2.5) : kind == 2 ? max(1, h * 0.5) : clamp(0.3 + h * 0.12, 0.35, 0.9)"},
