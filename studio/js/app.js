@@ -62,14 +62,27 @@ function set(item, change) { const before = { ...item.values }; Object.assign(it
 const NO_ROOM = { wall: 'Não cabe: encosta na parede', opening: 'Não cabe: encosta em outra janela', object: 'Não cabe: encosta em outro objeto', floor: 'Fora do piso' };
 const snapped = (v, free) => free || !app.snap ? Math.round(v * 1000) / 1000 : Math.round(Math.round(v / app.snap) * app.snap * 1000) / 1000;
 async function add(id) {
-  if (app.place === 'object') return go('object', id); const recipe = await library.recipe(id); if (recipe.place === 'run') return drawPath(id); const plan = { id, seed: 1 + Math.floor(Math.random() * 999) };
-  if (recipe.place === 'opening') { for (const w of [...world.walls].sort((a, b) => b.group.visible - a.group.visible)) for (const y of w.storeys ?? [0]) for (let s = 0; s < w.len / 2; s += 0.25) for (const way of [1, -1]) { const i = world.put({ ...plan, wall: w.index, s: s * way, y }); if (!world.clash(i)) { choose(i); after(); commit(); return } world.remove(i) } return say('Não há parede livre para mais uma janela') }
+  if (app.place === 'object') return go('object', id); const recipe = await library.recipe(id); if (recipe.place === 'run') return drawPath(id); const plan = { id, seed: 1 + Math.floor(Math.random() * 999) }, near = controls.target;
+  /** Built once, then moved from place to place until there is room. */
+  const attempt = (first, poses) => {
+    const i = world.put({ ...plan, ...first }, true);
+    for (const pose of poses(i)) { Object.assign(i, pose); if (i.wall === null) i.y = world.heightOf(i); world.set(i); if (world.clash(i)) continue; world.upstairs = false; if (i.wall !== null) world.refresh(i); choose(i); after(); commit(); return true }
+    world.remove(i); return false;
+  };
+  const along = function* (w, high) { for (const y of w.storeys ?? [0]) for (let s = 0; s < w.len / 2; s += 0.25) for (const way of s ? [1, -1] : [1]) yield { s: s * way, y: y + high } };
+  if (recipe.place === 'opening') { for (const w of [...world.walls].sort((a, b) => b.group.visible - a.group.visible)) if (attempt({ wall: w.index }, () => along(w, 0))) return; return say('Não há parede livre para mais uma janela') }
   if (world.hangs({ recipe })) { // on the wall one is looking at, at the height such a thing is usually hung
-    const e = stage.camera.position, seen = w => ((e.x - w.at[0]) * Math.sin(w.turn * RAD) + (e.z - w.at[2]) * Math.cos(w.turn * RAD)) * world.hangs({ recipe }) > 0; for (const w of [...world.walls].filter(w => w.group.visible && seen(w)).sort((a, b) => b.len - a.len)) for (const y of w.storeys ?? [0]) for (let s = 0; s < w.len / 2; s += 0.25) for (const way of [1, -1]) { const i = world.put({ ...plan, wall: w.index, s: s * way, y }); i.y += world.mountOf(i); world.set(i); if (!world.clash(i)) { choose(i); after(); commit(); return } world.remove(i) } return say('Não há parede livre para isto') }
-  const near = controls.target; if (world.small({ recipe })) for (const t of world.tops().sort((a, b) => Math.hypot(a.item.at[0] - near.x, a.item.at[1] - near.z) - Math.hypot(b.item.at[0] - near.x, b.item.at[1] - near.z))) for (let r = 0; r < Math.max(t.hx, t.hz); r += 0.15) for (let a = 0; a < 360; a += r ? 45 : 360) { // on the nearest table that has room
-    const p = t.item.view.group.localToWorld(new THREE.Vector3(r * Math.cos(a * RAD), 0, r * Math.sin(a * RAD))), i = world.put({ ...plan, at: [p.x, p.z], turn: t.item.turn }), [low, high] = i.view.model.bounds, inside = world.carrier(i, [p.x, p.z])?.item === t.item && Math.abs(r * Math.cos(a * RAD)) + high[0] < t.hx + 0.03 && Math.abs(r * Math.sin(a * RAD)) + high[2] < t.hz + 0.03; if (inside && low && !world.clash(i)) { choose(i); after(); commit(); return } world.remove(i)
+    const e = stage.camera.position, seen = w => ((e.x - w.at[0]) * Math.sin(w.turn * RAD) + (e.z - w.at[2]) * Math.cos(w.turn * RAD)) * world.hangs({ recipe }) > 0;
+    for (const w of world.walls.filter(w => w.group.visible && seen(w)).sort((a, b) => b.len - a.len)) if (attempt({ wall: w.index }, i => along(w, world.mountOf(i)))) return; return say('Não há parede livre para isto');
   }
-  const top = recipe.place === 'roof' && world.scene.floors.filter(f => f.y > 2).sort((a, b) => b.y - a.y)[0], c = top ? { x: (top.x0 + top.x1) / 2, z: (top.z0 + top.z1) / 2 } : controls.target; if (recipe.place === 'roof') world.upstairs = true; for (let r = 0; r < 9; r += 0.4) for (let a = 0; a < 360; a += r ? 30 : 360) { const i = world.put({ ...plan, at: [snapped(c.x + r * Math.cos(a * RAD)), snapped(c.z + r * Math.sin(a * RAD))] }); if (!world.clash(i)) { world.upstairs = false; choose(i); after(); commit(); return } world.remove(i) } world.upstairs = false; say('Não cabe em nenhum lugar livre desta cena. Tire algo, ou veja este objeto sozinho');
+  const ring = function* (reach, step, corner) { for (let r = 0; r < reach; r += step) for (let a = 0; a < 360; a += r ? corner : 360) yield [r * Math.cos(a * RAD), r * Math.sin(a * RAD)] }, away = t => Math.hypot(t.item.at[0] - near.x, t.item.at[1] - near.z);
+  if (world.small({ recipe })) for (const t of world.tops().sort((a, b) => away(a) - away(b))) { // on the nearest table that has room
+    const onTop = function* (i) { const high = i.view.model.bounds[1]; for (const [x, z] of ring(Math.max(t.hx, t.hz), 0.15, 45)) { if (Math.abs(x) + high[0] > t.hx + 0.03 || Math.abs(z) + high[2] > t.hz + 0.03) continue; const p = t.item.view.group.localToWorld(new THREE.Vector3(x, 0, z)); if (world.carrier(i, [p.x, p.z])?.item === t.item) yield { at: [p.x, p.z] } } };
+    if (attempt({ at: t.item.at, turn: t.item.turn }, onTop)) return;
+  }
+  const top = recipe.place === 'roof' && world.scene.floors.filter(f => f.y > 2).sort((a, b) => b.y - a.y)[0], c = top ? { x: (top.x0 + top.x1) / 2, z: (top.z0 + top.z1) / 2 } : near; world.upstairs = recipe.place === 'roof';
+  const about = function* () { for (const [x, z] of ring(9, 0.4, 30)) yield { at: [snapped(c.x + x), snapped(c.z + z)] } };
+  if (attempt({ at: [c.x, c.z] }, about)) return; world.upstairs = false; say('Não cabe em nenhum lugar livre desta cena. Tire algo, ou veja este objeto sozinho');
 }
 function remove(item) { if (app.place === 'object') return; world.remove(item); choose(null); after(); commit() }
 function copy(item) { app.clip = world.save()[world.items.indexOf(item)]; say('Copiado. Ctrl+V cola em qualquer cena') }
