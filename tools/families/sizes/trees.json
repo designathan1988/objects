@@ -1,0 +1,23 @@
+{"nature.trees": {
+ "tree_broadleaf": [
+  [{"h": 2.2, "w": 1.2, "bole": 0.9, "age": 0}, "2,20 m, recém-plantada"],
+  [{"h": 3.6, "w": 2.2, "bole": 1.4, "age": 0.2}, "3,60 m, jovem"],
+  [{}, "5 m, como vem"],
+  [{"h": 8, "w": 7, "bole": 2.2, "age": 0.6}, "8 x 7 m, adulta"],
+  [{"h": 12, "w": 12, "bole": 2.6, "age": 0.9, "leaf": "crown_gold"}, "12 x 12 m, velha, no outono"],
+  [{"h": 16, "w": 15, "bole": 3, "age": 1, "season": "bare"}, "16 x 15 m, velha, sem folhas"]],
+ "tree_araucaria": [
+  [{"h": 2.5, "w": 2, "bole": 0.2, "age": 0}, "2,50 m, muda em cone"],
+  [{"h": 7, "w": 4.6, "bole": 0.8, "age": 0.2}, "7 m, jovem"],
+  [{"h": 12, "w": 7.5, "bole": 6, "age": 0.45}, "12 m, a copa sobe"],
+  [{}, "16 m, como vem"],
+  [{"h": 24, "w": 12, "bole": 18, "age": 0.85}, "24 m, taça alta"],
+  [{"h": 34, "w": 15, "bole": 27, "age": 1}, "34 m, centenária"]],
+ "tree_palm": [
+  [{"h": 2, "w": 2.4, "fronds": 9, "d": 0.12}, "2 m, muda"],
+  [{"h": 4, "w": 3.6, "stems": 3, "fronds": 12, "d": 0.16}, "4 m, três estipes"],
+  [{}, "7,50 m, jerivá, como vem"],
+  [{"kind": "fan", "h": 8, "w": 3.6, "fronds": 24, "leaf": "crown_blue"}, "8 m, carnaúba"],
+  [{"h": 10, "w": 8, "stems": 5, "d": 0.2}, "10 m, touceira de cinco"],
+  [{"h": 15, "w": 7, "d": 0.32, "fronds": 24, "lean": 8}, "15 m, inclinada"]]
+}}
