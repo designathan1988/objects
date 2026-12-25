@@ -1,6 +1,6 @@
 # Continue the city objects
 
-You are taking over the parametric objects of a commercial city-building game (Godot 4.7.2, Forward+, Direct3D 12, C++ core). This archive is the whole project. **Phase 1 is finished: 614 of 1,048 objects.** Your work is what stands under "What to do now", then phase 2, then phase 3.
+You are taking over the parametric objects of a commercial city-building game (Godot 4.7.2, Forward+, Direct3D 12, C++ core). `city-objects-source.zip` is the whole project; `city-objects-sheets.zip` holds only the large sheets of phase 1 (`sheets/phase1/`), to be laid over it. **Phase 1 is finished: 614 of 1,048 objects.** Your work is what stands under "What to do now", then phase 2, then phase 3.
 
 ## Read first, in this order
 
