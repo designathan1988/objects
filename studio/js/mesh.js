@@ -156,7 +156,7 @@ function prism(p, level) {
   const deep = p.size[0], z = deep / 2, near = level === 0, rings = [flat(p.points, level), ...(p.holes ?? []).map(h => flat([...h].reverse().map((q, k, all) => [q[0], q[1], q[2] ?? 0, -(all[(k + 1) % all.length][3] ?? 0)]), level))];
   let lx = Infinity, hx = -Infinity, ly = Infinity, hy = -Infinity; for (const q of rings[0]) { lx = Math.min(lx, q[0]); hx = Math.max(hx, q[0]); ly = Math.min(ly, q[1]); hy = Math.max(hy, q[1]) }
   const grain = grainOf(p, [hx - lx, hy - ly, deep]), e = near && p.round > 0 ? Math.min(p.round, z * 0.9, (hx - lx) * 0.4, (hy - ly) * 0.4) : 0;
-  const inset = rings.map(r => e ? r.map(q => { const d = Math.max(0.3, 1 + q[2] * q[4] + q[3] * q[5]); return [q[0] - e * (q[2] + q[4]) / d, q[1] - e * (q[3] + q[5]) / d] }) : r), key = JSON.stringify(inset); if (key !== lastOutline) { lastOutline = key; lastCut = cut(inset[0], inset.slice(1)) }
+  const inset = rings.map(r => e ? r.map(q => { const d = Math.max(0.3, 1 + q[2] * q[4] + q[3] * q[5]); return [q[0] - e * (q[2] + q[4]) / d, q[1] - e * (q[3] + q[5]) / d] }) : r), key = JSON.stringify(rings.map(r => r.map(q => [q[0], q[1]]))); if (key !== lastOutline) { lastOutline = key; lastCut = cut(rings[0], rings.slice(1)) } // cut as drawn, not as eased: a corner rounder than its edge is soft would fold over
   for (const way of [1, -1]) { const first = to.vertices; for (const r of inset) for (const q of r) vertex(q[0], q[1], way * z, 0, 0, way, grain === 1 ? q[1] : q[0], grain === 1 ? q[0] : q[1]); for (const [a, b, c] of lastCut) way > 0 ? tri(first + a, first + b, first + c) : tri(first + a, first + c, first + b) }
   rings.forEach((r, w) => { let run = 0; const n = r.length;
     for (let k = 0; k < n; k++) {

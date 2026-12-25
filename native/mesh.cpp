@@ -834,17 +834,18 @@ class Mesh::Maker {
     if (e != last_ease_) {
       last_ease_ = e;
       cutter_.clear();
+      inset_.clear();
       for (std::size_t w = 0; w < rings.size(); ++w) {
         if (w) cutter_.starts.push_back(cutter_.all.size());
         for (const Lined& q : rings[w]) {
-          if (e == 0) { cutter_.all.push_back({q.x, q.y}); continue; }
+          cutter_.all.push_back({q.x, q.y});
           const double d = std::max(0.3, 1 + q.in_x * q.out_x + q.in_y * q.out_y);
-          cutter_.all.push_back({q.x - e * (q.in_x + q.out_x) / d, q.y - e * (q.in_y + q.out_y) / d});
+          inset_.push_back(e == 0 ? Flat2{q.x, q.y} : Flat2{q.x - e * (q.in_x + q.out_x) / d, q.y - e * (q.in_y + q.out_y) / d});
         }
       }
-      cutter_.cut();
+      cutter_.cut();  // as drawn, not as eased: a corner rounder than its edge is soft would fold over
     }
-    const std::vector<Flat2>& inset = cutter_.all;
+    const std::vector<Flat2>& inset = inset_;
     open(p.material, points * (e != 0 ? 14 : 6), cutter_.out.size() * 6 + points * (e != 0 ? 18 : 6));
     for (const int way : {1, -1}) {
       const Id first = next_;
@@ -1238,6 +1239,7 @@ class Mesh::Maker {
   int last_level_ = -1;
   double last_ease_ = -1, wide_ = 0, high_ = 0;
   std::vector<std::vector<Lined>> rings_;
+  std::vector<Flat2> inset_;  // the outline drawn in by the ease of its edge
   Cutter cutter_;
 };
 

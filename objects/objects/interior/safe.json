@@ -1,0 +1,74 @@
+{
+ "id": "safe",
+ "name": {"pt": "Cofre", "en": "Safe"},
+ "group": "interior.office",
+ "place": "floor",
+ "source": "Medidas de mercado: cofre de 30 a 60 cm de largura e 30 cm a 1,80 m de altura, corpo de 4 a 7 cm, porta de 6 a 9 cm com trincos de aço de 25 a 30 mm, prateleira a cada 30 cm",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 0.7},
+ "over": 0.055,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.32, "max": 1.1, "step": 0.001, "default": 0.46, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.32, "max": 0.8, "step": 0.001, "default": 0.44, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.28, "max": 1.8, "step": 0.001, "default": 0.56, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "lock", "name": {"pt": "Segredo", "en": "Lock"}, "type": "choice", "default": "dial", "options": [{"id": "dial", "name": {"pt": "Disco", "en": "Dial"}}, {"id": "keys", "name": {"pt": "Teclado", "en": "Keypad"}}, {"id": "both", "name": {"pt": "Os dois", "en": "Both"}}]},
+  {"id": "fill", "name": {"pt": "Guardados", "en": "Things inside"}, "type": "switch", "default": true},
+  {"id": "body", "name": {"pt": "Corpo e porta", "en": "Body and door"}, "type": "material", "kinds": ["metal", "paint"], "default": "lacquer_graphite"},
+  {"id": "metal", "name": {"pt": "Metais", "en": "Metal parts"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass"}
+ ],
+ "let": [
+  {"id": "foot", "is": "0.02"},
+  {"id": "t", "is": "clamp(0.03 + 0.02 * h, 0.036, 0.06)"},
+  {"id": "td", "is": "clamp(0.05 + 0.02 * h, 0.055, 0.085)"},
+  {"id": "iw", "is": "w - 2 * t"},
+  {"id": "id_", "is": "d - td - t - 0.03"},
+  {"id": "zi", "is": "-d / 2 + t + id_ / 2"},
+  {"id": "shelves", "is": "floor((h - 0.12) / 0.32)"},
+  {"id": "bolts", "is": "max(2, round(h / 0.22))"},
+  {"id": "big", "is": "h >= 0.8 && w >= 0.42 ? 1 : 0"},
+  {"id": "reach", "is": "big ? 0.085 : 0.05"},
+  {"id": "hx", "is": "w * 0.14"},
+  {"id": "dx", "is": "-w * 0.19"},
+  {"id": "hy", "is": "foot + (h - foot) * (big ? 0.52 : 0.5)"},
+  {"id": "ky", "is": "hy + (lock == 2 ? 0.075 : -0.065)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["t", "h - foot", "d - td"], "at": ["(i == 0 ? -1 : 1) * (w - t) / 2", "foot", "-td / 2"], "count": 2, "round": 0.005, "grain": "y", "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 2 * t", "t", "d - td"], "at": [0, "i == 0 ? foot : h - t", "-td / 2"], "count": 2, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 2 * t", "h - foot - 2 * t", "t"], "at": [0, "foot + t", "-d / 2 + t / 2"], "hide": ["left", "right", "top", "bottom"], "material": "body", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.02, "foot", 0.02], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.05)", 0, "i < 2 ? -d / 2 + 0.05 : d / 2 - td - 0.04"], "count": 4, "hide": ["top"], "material": "rubber", "levels": [0, 1]},
+  {"shape": "box", "size": ["iw - 0.001", 0.003, "id_"], "at": [0, "foot + t", "zi"], "hide": ["left", "right", "bottom"], "material": "felt", "levels": [0, 0]},
+  {"shape": "box", "size": ["iw", 0.012, "id_ - 0.03"], "at": [0, "foot + t + (h - foot - 2 * t) / (shelves + 1) * (i + 1)", "zi - 0.015"], "count": "shelves", "hide": ["left", "right"], "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": ["min(0.2, iw * 0.55)", 0.075, "min(0.15, id_ - 0.1)"], "at": ["-iw / 2 + min(0.2, iw * 0.55) / 2 + 0.02", "foot + t + 0.003", "zi"], "round": 0.004, "material": "lacquer_terracotta", "levels": [0, 0], "when": "fill"},
+  {"shape": "box", "size": [0.05, 0.008, 0.012], "at": ["-iw / 2 + min(0.2, iw * 0.55) / 2 + 0.02", "foot + t + 0.078", "zi"], "round": 0.002, "material": "metal", "levels": [0, 0], "when": "fill"},
+  {"shape": "box", "size": [0.03, 0.022, 0.085], "at": ["iw / 2 - 0.035 - 0.034 * (i % 3) - 0.017 * floor(i / 3)", "foot + t + 0.003 + 0.0225 * floor(i / 3)", "zi + 0.02"], "count": "iw < 0.32 ? 2 : 5", "taper": 0.8, "material": "gold", "levels": [0, 0], "when": "fill"},
+  {"shape": "box", "size": [0.012, "min(0.24, (h - foot - 2 * t) / (shelves + 1) - 0.03)", "min(0.2, id_ - 0.06)"], "at": ["-iw / 2 + 0.03 + 0.0145 * (i % 9)", "foot + t + (h - foot - 2 * t) / (shelves + 1) * (floor(i / 9) + 1) + 0.0125", "zi - 0.01"], "count": "shelves * 9", "when": "(rand(floor(i / 9)) * 9 + 4 > i % 9) && (fill)", "pick": "floor(rand(i) * 4)", "hide": ["bottom"], "material": ["book_navy", "paper_manila", "book_wine", "paper_manila"], "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.004", "h - foot - 0.004", "td - 0.004"], "at": [0, "foot + 0.002", "d / 2 - td / 2"], "round": 0.006, "grain": "y", "material": "body", "levels": [0, 2], "moves": "door"},
+  {"shape": "box", "size": ["iw - 0.012", "h - foot - 2 * t - 0.012", 0.028], "at": [0, "foot + t + 0.006", "d / 2 - td - 0.012"], "round": 0.002, "material": "steel", "levels": [0, 1], "moves": "door"},
+  {"shape": "box", "size": ["w - 0.05", "h - foot - 0.05", 0.0025], "at": [0, "foot + 0.025", "d / 2 - 0.0013"], "round": 0.0012, "material": "body", "levels": [0, 0], "moves": "door"},
+  {"shape": "cyl", "size": [0.013, 0.05, 0.013], "at": ["iw / 2 - 0.006", "foot + t + 0.05 + (h - foot - 2 * t - 0.1) * i / max(1, bolts - 1) - 0.025", "d / 2 - td - 0.013"], "count": "bolts", "turn": [0, 0, 90], "material": "chrome", "levels": [0, 0], "moves": "door"},
+  {"shape": "lathe", "points": [[0, 0], [0.028, 0], [0.026, 0.012], [0.012, 0.016], [0.012, 0.042], [0, 0.044]], "at": ["hx", "hy", "d / 2 - 0.0005"], "turn": [90, 0, 0], "material": "metal", "levels": [0, 0], "moves": "door"},
+  {"shape": "tube", "let": [{"id": "a", "is": "i * 360 / n + 18"}], "path": [["0.008 * sin(a)", "0.008 * cos(a)", 0], ["reach * sin(a)", "reach * cos(a)", 0.006]], "at": ["hx", "hy", "d / 2 + 0.034"], "radius": 0.0075, "count": "big ? 5 : 3", "material": "metal", "levels": [0, 1], "moves": "door"},
+  {"shape": "tube", "path": [["reach * 1.0", "reach * 0.0", 0.006], ["reach * 0.9511", "reach * 0.309", 0.006], ["reach * 0.809", "reach * 0.5878", 0.006], ["reach * 0.5878", "reach * 0.809", 0.006], ["reach * 0.309", "reach * 0.9511", 0.006], ["reach * 0.0", "reach * 1.0", 0.006], ["reach * -0.309", "reach * 0.9511", 0.006], ["reach * -0.5878", "reach * 0.809", 0.006], ["reach * -0.809", "reach * 0.5878", 0.006], ["reach * -0.9511", "reach * 0.309", 0.006], ["reach * -1.0", "reach * 0.0", 0.006], ["reach * -0.9511", "reach * -0.309", 0.006], ["reach * -0.809", "reach * -0.5878", 0.006], ["reach * -0.5878", "reach * -0.809", 0.006], ["reach * -0.309", "reach * -0.9511", 0.006], ["reach * -0.0", "reach * -1.0", 0.006], ["reach * 0.309", "reach * -0.9511", 0.006], ["reach * 0.5878", "reach * -0.809", 0.006], ["reach * 0.809", "reach * -0.5878", 0.006], ["reach * 0.9511", "reach * -0.309", 0.006], ["reach * 1.0", "reach * 0.0", 0.006]], "at": ["hx", "hy", "d / 2 + 0.034"], "radius": 0.008, "when": "big", "material": "metal", "levels": [0, 1], "moves": "door"},
+  {"shape": "ball", "size": [0.0105], "at": ["hx + reach * sin(i * 120 + 18)", "hy + reach * cos(i * 120 + 18)", "d / 2 + 0.04"], "count": "big ? 0 : 3", "material": "metal", "levels": [0, 0], "moves": "door"},
+  {"shape": "lathe", "points": [[0, 0], [0.043, 0], [0.043, 0.006], [0.037, 0.012], [0.024, 0.014], [0.022, 0.032], [0, 0.034]], "at": ["dx", "hy", "d / 2 - 0.0005"], "turn": [90, 0, 0], "material": "plastic_black", "levels": [0, 1], "when": "lock != 1", "moves": "door"},
+  {"shape": "box", "size": [0.0016, "i % 5 == 0 ? 0.008 : 0.0045", 0.0008], "at": ["dx + 0.0385 * sin(i * 18)", "hy + 0.0385 * cos(i * 18) - (i % 5 == 0 ? 0.004 : 0.00225)", "d / 2 + 0.0092"], "count": 20, "turn": [0, 0, "-i * 18"], "material": "signal_white", "levels": [0, 0], "when": "lock != 1", "moves": "door"},
+  {"shape": "prism", "size": [0.001], "points": [[-0.005, 0.01], [0, 0], [0.005, 0.01]], "at": ["dx", "hy + 0.047", "d / 2 + 0.0008"], "material": "metal", "levels": [0, 0], "when": "lock != 1", "moves": "door"},
+  {"shape": "box", "size": [0.086, 0.13, 0.016], "at": ["dx", "ky", "d / 2 + 0.0075"], "round": 0.004, "material": "plastic_black", "levels": [0, 1], "when": "lock == 1 || (lock == 2 && h >= 0.45)", "moves": "door"},
+  {"shape": "box", "size": [0.066, 0.022, 0.0008], "at": ["dx", "ky + 0.099", "d / 2 + 0.0158"], "hide": ["back", "left", "right", "top", "bottom"], "material": "screen_dark", "levels": [0, 0], "when": "lock == 1 || (lock == 2 && h >= 0.45)", "moves": "door"},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 7)"}, {"id": "g", "is": "i % 7"}, {"id": "q", "is": "floor(rand(k + 4) * 10)"}, {"id": "code", "is": "q == 0 ? 63 : q == 1 ? 6 : q == 2 ? 91 : q == 3 ? 79 : q == 4 ? 102 : q == 5 ? 109 : q == 6 ? 125 : q == 7 ? 7 : q == 8 ? 127 : 111"}], "size": ["(g == 1 || g == 2 || g == 4 || g == 5) ? 0.00136 : 0.00544", "(g == 1 || g == 2 || g == 4 || g == 5) ? 0.00544 : 0.00136", 0.001], "at": ["(dx - 0.021 + 0.014 * k) + ((g == 1 || g == 2 ? 0.5 : g == 4 || g == 5 ? -0.5 : 0) * 0.0068)", "(ky + 0.1035) + ((g == 0 ? 1.9 : g == 6 ? 0.9 : g == 3 ? -0.1 : g == 1 || g == 5 ? 1.1 : 0.1) * 0.0068)", "d / 2 + 0.0166"], "count": "(4) * 7", "when": "(floor(code / pow(2, g)) % 2 == 1) && (lock == 1 || (lock == 2 && h >= 0.45))", "hide": ["back", "left", "right", "top", "bottom"], "material": "led_green", "levels": [0, 0], "moves": "door"},
+  {"shape": "box", "size": [0.017, 0.015, 0.004], "at": ["dx + 0.022 * (i % 3 - 1)", "ky + 0.012 + 0.0205 * floor(i / 3)", "d / 2 + 0.0172"], "count": 12, "round": 0.0012, "hide": ["back"], "material": "plastic_grey", "levels": [0, 0], "when": "lock == 1 || (lock == 2 && h >= 0.45)", "moves": "door"},
+  {"shape": "cyl", "size": [0.011, "min(0.09, h * 0.16)", 0.011], "at": ["-w / 2 - 0.004", "i == 0 ? foot + h * 0.1 : h - h * 0.1 - min(0.09, h * 0.16)", "d / 2 - td + 0.004"], "count": 2, "round": 0.002, "material": "metal", "levels": [0, 1]}
+ ],
+ "moving": [
+  {"id": "door", "name": {"pt": "Porta", "en": "Door"}, "kind": "hinge", "axis": [0, 1, 0], "at": ["-w / 2 - 0.004", 0, "d / 2 - td + 0.004"], "open": -108, "seconds": 1.4}
+ ],
+ "anchors": [
+  {"id": "open", "kind": "stand", "at": [0, 0, "d / 2 + 0.5"], "face": 180},
+  {"id": "top", "kind": "surface", "at": [0, "h", 0], "face": 0, "when": "h < 1.3"}
+ ],
+ "facts": [
+  {"id": "shelves", "name": {"pt": "Prateleiras", "en": "Shelves"}, "is": "shelves", "unit": "count"},
+  {"id": "bolts", "name": {"pt": "Trincos", "en": "Bolts"}, "is": "bolts", "unit": "count"}
+ ]
+}

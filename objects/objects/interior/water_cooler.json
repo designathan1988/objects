@@ -1,0 +1,62 @@
+{
+ "id": "water_cooler",
+ "name": {"pt": "Bebedouro de galão", "en": "Water cooler"},
+ "group": "interior.office",
+ "place": "floor",
+ "source": "Medidas de mercado: bebedouro de coluna de 31 x 33 cm e cerca de 1,00 m de altura, galão de 20 litros com 27 cm de diâmetro por 38 cm, torneiras a 80 cm do piso",
+ "box": ["w", "h + 0.37", "d"],
+ "clear": {"front": 0.6},
+ "over": 0.095,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.29, "max": 0.38, "step": 0.001, "default": 0.31, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.3, "max": 0.4, "step": 0.001, "default": 0.33, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do gabinete", "en": "Cabinet height"}, "type": "length", "unit": "m", "min": 0.85, "max": 1.1, "step": 0.001, "default": 0.98, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "taps", "name": {"pt": "Torneiras", "en": "Taps"}, "type": "count", "unit": "count", "min": 1, "max": 3, "step": 1, "default": 2},
+  {"id": "full", "name": {"pt": "Água no galão", "en": "Water in the bottle"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.7},
+  {"id": "cups", "name": {"pt": "Porta-copos", "en": "Cup holder"}, "type": "switch", "default": true},
+  {"id": "body", "name": {"pt": "Gabinete", "en": "Cabinet"}, "type": "material", "kinds": ["plastic", "paint", "metal"], "default": "plastic_white"},
+  {"id": "panel_", "name": {"pt": "Painel das torneiras", "en": "Tap panel"}, "type": "material", "kinds": ["plastic", "paint", "metal"], "default": "plastic_grey"}
+ ],
+ "let": [
+  {"id": "low", "is": "h - 0.42"}
+ ],
+ "parts": [
+  {"shape": "box", "size": [0.018, "low", "d"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.009)", 0.02, 0], "count": 2, "round": 0.006, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.0362", 0.018, "d - 0.004"], "at": [0, "i == 0 ? 0.021 : low + 0.0015", 0], "count": 2, "hide": ["left", "right"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.0362", "low - 0.018", 0.01], "at": [0, 0.039, "-d / 2 + 0.007"], "hide": ["left", "right"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.0362", 0.008, "d - 0.06"], "at": [0, "low * 0.55", -0.01], "hide": ["left", "right"], "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.032, 0.17, 0.036], "at": ["-0.06 + 0.075 * i", "low * 0.55 + 0.0085", 0.02], "count": 2, "material": "plastic_white", "levels": [0, 0]},
+  {"shape": "lathe", "points": [[0, 0], [0.05, 0], [0.055, 0.17], [0.04, 0.2], [0, 0.2]], "at": [-0.04, 0.0395, 0.02], "material": "plastic_blue", "levels": [0, 0]},
+  {"shape": "box", "size": [0.03, 0.021, 0.03], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.035)", 0, "(i < 2 ? -1 : 1) * (d / 2 - 0.035)"], "count": 4, "hide": ["top"], "material": "rubber", "levels": [0, 0]},
+  {"shape": "box", "size": [0.022, 0.2505, "d - 0.006"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.0112)", "low + 0.015", 0], "count": 2, "round": 0.004, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.046", 0.2505, "d - 0.15"], "at": [0, "low + 0.015", -0.072], "hide": ["left", "right", "top", "bottom"], "material": "panel_", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", "h - low - 0.26", "d"], "at": [0, "low + 0.26", 0], "round": 0.012, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.05", 0.018, 0.14], "at": [0, "low + 0.0205", "d / 2 - 0.074"], "round": 0.003, "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.07", 0.003, 0.007], "at": [0, "low + 0.0383", "d / 2 - 0.13 + 0.0145 * i"], "count": 8, "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.06", 0.045, 0.003], "at": [0, "h - 0.09", "d / 2 + 0.0008"], "round": 0.001, "material": "panel_", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.0035, 0.001, 0.0035], "at": ["(i - (taps - 1) / 2) * 0.085", "h - 0.0685", "d / 2 + 0.0024"], "count": "taps", "turn": [90, 0, 0], "pick": "i", "material": ["led_blue", "led_red", "led_green"], "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.013, 0.05, 0.013], "at": ["(i - (taps - 1) / 2) * 0.085", "low + 0.175", "d / 2 - 0.125"], "count": "taps", "turn": [90, 0, 0], "material": "plastic_white", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.01, 0.045, 0.01], "at": ["(i - (taps - 1) / 2) * 0.085", "low + 0.16", "d / 2 - 0.105"], "count": "taps", "material": "plastic_white", "levels": [0, 0]},
+  {"shape": "box", "size": [0.03, 0.012, 0.05], "at": ["(i - (taps - 1) / 2) * 0.085", "low + 0.2125", "d / 2 - 0.098"], "count": "taps", "round": 0.004, "pick": "i", "moves": "tap", "material": ["plastic_blue", "plastic_red", "plastic_green"], "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.006", "low - 0.028", 0.014], "at": [0, 0.034, "d / 2 + 0.0075"], "round": 0.005, "moves": "door", "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": [0.05, 0.012, 0.0008], "at": ["w / 2 - 0.06", "low - 0.06", "d / 2 + 0.0147"], "moves": "door", "hide": ["back", "left", "right", "top", "bottom"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "lathe", "points": [[0.075, 0], [0.105, 0], [0.095, 0.022], [0.06, 0.03], [0.055, 0.0]], "at": [0, "h - 0.0005", 0], "material": "panel_", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0, 0.012], [0.026, 0.012], [0.028, 0.045], [0.09, 0.07], [0.132, 0.105], [0.132, 0.165], [0.125, 0.175], [0.125, 0.185], [0.132, 0.195], [0.132, 0.255], [0.125, 0.265], [0.125, 0.275], [0.132, 0.285], [0.132, 0.34], [0.115, 0.366], [0, 0.366]], "at": [0, "h", 0], "material": "glass_blue", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.06, 0.34, 0.132], "at": [0, "h + 0.01", 0], "material": "glass_blue", "levels": [2, 2]},
+  {"shape": "lathe", "points": [[0, 0.02], [0.022, 0.02], [0.024, 0.048], [0.087, 0.074], [0.121, 0.107], [0.121, "0.108 + 0.225 * full"], [0, "0.108 + 0.225 * full"]], "at": [0, "h", 0], "when": "full > 0.02", "material": "water", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0.034, 0], [0.041, 0], [0.041, 0.3], [0.037, 0.3], [0.034, 0.0]], "at": ["w / 2 + 0.046", "low + 0.02", -0.02], "material": "glass_smoke", "levels": [0, 1], "when": "cups"},
+  {"shape": "box", "size": [0.02, 0.03, 0.05], "at": ["w / 2 + 0.004", "low + 0.07 + 0.16 * i", -0.02], "count": 2, "round": 0.003, "material": "panel_", "levels": [0, 0], "when": "cups"},
+  {"shape": "lathe", "points": [[0, 0], [0.023, 0], [0.034, 0.028], [0, 0.028]], "at": ["w / 2 + 0.046", "low + 0.0285 * i", -0.02], "count": 8, "material": "plastic_white", "levels": [0, 0], "when": "cups"}
+ ],
+ "moving": [
+  {"id": "door", "name": {"pt": "Porta", "en": "Door"}, "kind": "hinge", "axis": [0, 1, 0], "at": ["-w / 2 + 0.004", 0, "d / 2 + 0.0145"], "open": -95, "seconds": 0.6},
+  {"id": "tap", "name": {"pt": "Torneiras", "en": "Taps"}, "kind": "hinge", "axis": [1, 0, 0], "each": "taps", "at": [0, "low + 0.215", "d / 2 - 0.118"], "open": 18, "seconds": 0.3, "say": {"pt": ["Apertar", "Soltar"], "en": ["Press", "Release"]}}
+ ],
+ "anchors": [
+  {"id": "drink", "kind": "stand", "at": [0, 0, "d / 2 + 0.4"], "face": 180},
+  {"id": "water", "kind": "water", "at": [0, "low + 0.16", "d / 2 - 0.09"], "face": 180}
+ ],
+ "facts": [
+  {"id": "litres", "name": {"pt": "Água no galão", "en": "Water in the bottle"}, "is": "20 * full", "unit": "l"}
+ ]
+}

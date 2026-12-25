@@ -1,0 +1,75 @@
+{
+ "id": "lectern",
+ "name": {"pt": "Púlpito", "en": "Lectern"},
+ "group": "interior.school",
+ "place": "floor",
+ "source": "Medidas de mercado: púlpito de 1,10 a 1,25 m de altura, tampo de 50 a 60 cm por 40 a 50 cm inclinado de 12 a 18 graus com apara-folhas, prateleira a 80 cm do piso",
+ "box": ["w", "h", "d"],
+ "clear": {"back": 0.6},
+ "over": "mic ? 0.31 : lamp ? 0.22 : 0.02",
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.45, "max": 1.1, "step": 0.001, "default": 0.6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.38, "max": 0.6, "step": 0.001, "default": 0.5, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.0, "max": 1.3, "step": 0.001, "default": 1.15, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "form", "name": {"pt": "Forma", "en": "Form"}, "type": "choice", "default": "body", "options": [{"id": "body", "name": {"pt": "Corpo fechado", "en": "Closed body"}}, {"id": "post", "name": {"pt": "Coluna", "en": "Column"}}]},
+  {"id": "face_", "name": {"pt": "Frente", "en": "Front"}, "type": "choice", "default": "slats", "options": [{"id": "plain", "name": {"pt": "Lisa", "en": "Plain"}}, {"id": "slats", "name": {"pt": "Ripada", "en": "Slatted"}}, {"id": "inlay", "name": {"pt": "Painel com moldura", "en": "Framed panel"}}], "when": "form == 0"},
+  {"id": "mic", "name": {"pt": "Microfone", "en": "Microphone"}, "type": "switch", "default": true},
+  {"id": "lamp", "name": {"pt": "Luminária", "en": "Reading lamp"}, "type": "switch", "default": false},
+  {"id": "notes_", "name": {"pt": "Folhas e copo", "en": "Notes and glass"}, "type": "switch", "default": true},
+  {"id": "wood", "name": {"pt": "Madeira", "en": "Wood"}, "type": "material", "kinds": ["wood", "paint", "stone"], "default": "walnut_warm"},
+  {"id": "inner", "name": {"pt": "Detalhe da frente", "en": "Front detail"}, "type": "material", "kinds": ["wood", "paint", "stone", "metal"], "default": "lacquer_graphite", "when": "form == 0 && face_ > 0"},
+  {"id": "metal", "name": {"pt": "Metais", "en": "Metal parts"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass"}
+ ],
+ "let": [
+  {"id": "rise", "is": "0.13"},
+  {"id": "sl", "is": "atan2(rise, d - 0.03)"},
+  {"id": "bw", "is": "w * 0.76"},
+  {"id": "bd", "is": "d - 0.16"},
+  {"id": "bz", "is": "0.02"},
+  {"id": "ribs", "is": "max(4, round((bw - 0.03) / 0.045))"},
+  {"id": "rib", "is": "(bw - 0.03) / ribs"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": ["w - 0.036"], "points": [["-d / 2", "h - rise - 0.1"], ["d / 2 - 0.03", "h - rise - 0.1"], ["d / 2 - 0.03", "h - 0.001"], ["-d / 2", "h - rise - 0.001"]], "at": [0, 0, 0], "turn": [0, -90, 0], "material": "wood", "levels": [1, 2], "today": "skip"},
+  {"shape": "prism", "size": [0.018], "points": [["-d / 2", "h - rise - 0.1"], ["d / 2 - 0.018", "h - rise - 0.1"], ["d / 2 - 0.018", "h - 0.005"], ["-d / 2", "h - rise - 0.005"]], "at": ["(i == 0 ? -1 : 1) * (w - 0.018) / 2", 0, 0], "turn": [0, -90, 0], "count": 2, "round": 0.002, "grain": "z", "material": "wood", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "size": ["w - 0.0005", "rise + 0.1", 0.018], "at": [0, "h - rise - 0.1", "d / 2 - 0.009"], "round": 0.002, "grain": "x", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.036", 0.016, "d - 0.02"], "at": [0, "h - rise - 0.1", -0.009], "hide": ["left", "right"], "material": "wood", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "size": ["w - 0.001", 0.018, "(d - 0.02) / cos(sl)"], "at": [0, "h - rise / 2 - 0.009", -0.01], "turn": ["-sl", 0, 0], "round": 0.003, "grain": "x", "material": "wood", "levels": [0, 2], "today": "skip"},
+  {"shape": "box", "size": ["w - 0.08", 0.022, 0.014], "at": [0, "h - rise + 0.0065", "-d / 2 + 0.02"], "turn": ["-sl", 0, 0], "round": 0.003, "material": "metal", "levels": [0, 1], "today": "skip"},
+  {"shape": "box", "size": [0.02, "h - rise - 0.1605", "bd"], "at": ["(i == 0 ? -1 : 1) * (bw - 0.02) / 2", 0.06, "bz"], "count": 2, "round": 0.002, "grain": "y", "material": "wood", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": ["bw - 0.04", "h - rise - 0.1605", 0.02], "at": [0, 0.06, "bz + bd / 2 - 0.013"], "hide": ["left", "right", "top"], "grain": "y", "material": "wood", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": ["bw - 0.04", 0.018, "bd - 0.03"], "at": [0, "0.0605 + (h - rise - 0.2) * 0.42 * i", "bz - 0.012"], "count": 2, "hide": ["left", "right"], "grain": "x", "material": "wood", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "box", "size": ["bw + 0.06", 0.06, "bd + 0.07"], "at": [0, 0, "bz"], "round": 0.004, "grain": "x", "material": "wood", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": [0.02, "h - rise - 0.2", 0.014], "at": ["-(ribs - 1) * rib / 2 + rib * i", 0.08, "bz + bd / 2 + 0.0035"], "count": "face_ == 1 ? ribs : 0", "hide": ["back", "top", "bottom"], "round": 0.003, "grain": "y", "material": "inner", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "box", "size": ["bw * 0.6", "h - rise - 0.36", 0.01], "at": [0, 0.16, "bz + bd / 2 + 0.0015"], "when": "(face_ == 2) && (form == 0)", "round": 0.002, "hide": ["back"], "material": "inner", "levels": [0, 1]},
+  {"shape": "box", "size": ["bw * 0.6 + 0.02", 0.01, 0.014], "at": [0, "(0.15) + (i * ((h - rise - 0.34) - 0.01))", "bz + bd / 2 + 0.002"], "count": 2, "round": 0.002, "grain": "x", "when": "(face_ == 2) && (form == 0)", "material": "metal", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "size": [0.01, "(h - rise - 0.34) - 2 * 0.01", 0.014], "at": ["(i == 0 ? -1 : 1) * ((bw * 0.6 + 0.02) - 0.01) / 2", "(0.15) + (0.01)", "bz + bd / 2 + 0.002"], "count": 2, "hide": ["top", "bottom"], "grain": "y", "when": "(face_ == 2) && (form == 0)", "material": "metal", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "size": [0.14, "h - rise - 0.1305", 0.09], "at": [0, 0.03, "bz"], "round": 0.006, "grain": "y", "material": "wood", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": [0.012, "h - rise - 0.1405", 0.094], "at": ["(i == 0 ? -1 : 1) * 0.045", 0.032, "bz"], "count": 2, "hide": ["top", "bottom"], "material": "metal", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "prism", "size": [0.026], "points": [["-(bw * 0.92) / 2", "-(bd + 0.08) / 2", 0.05], ["(bw * 0.92) / 2", "-(bd + 0.08) / 2", 0.05], ["(bw * 0.92) / 2", "(bd + 0.08) / 2", 0.05], ["-(bw * 0.92) / 2", "(bd + 0.08) / 2", 0.05]], "at": [0, 0.0175, "bz"], "turn": [-90, 0, 0], "round": 0.005, "grain": "x", "material": "wood", "levels": [0, 2], "when": "form == 1", "today": "skip"},
+  {"shape": "cyl", "size": [0.018, 0.0045, 0.018], "at": ["(i % 2 == 0 ? -1 : 1) * bw * 0.36", 0, "bz + (i < 2 ? -1 : 1) * bd * 0.42"], "count": 4, "hide": ["top"], "material": "rubber", "levels": [0, 0], "when": "form == 1", "today": "skip"},
+  {"shape": "cyl", "size": [0.022, 0.012, 0.022], "at": ["-w * 0.26", "h - 0.013", "d / 2 - 0.075"], "round": 0.002, "material": "plastic_black", "levels": [0, 0], "when": "mic", "today": "skip"},
+  {"shape": "tube", "path": [[0, 0, 0], [0, 0.17, -0.005], [0, 0.27, -0.09]], "at": ["-w * 0.26", "h - rise * 0.12", "d / 2 - 0.075"], "radius": 0.0045, "bend": 0.1, "material": "plastic_black", "levels": [0, 1], "when": "mic", "today": "skip"},
+  {"shape": "lathe", "points": [[0, 0], [0.0075, 0.0], [0.0085, 0.05], [0.0125, 0.055], [0.0125, 0.075], [0, 0.085]], "at": ["-w * 0.26", "h - rise * 0.12 + 0.262", "d / 2 - 0.158"], "turn": [-58, 0, 0], "material": "plastic_black", "levels": [0, 1], "when": "mic", "today": "skip"},
+  {"shape": "tube", "path": [[0, 0, 0], [0, 0.16, 0], [0, 0.19, -0.05]], "at": ["w * 0.22", "h - rise * 0.12", "d / 2 - 0.06"], "radius": 0.005, "bend": 0.03, "material": "metal", "levels": [0, 1], "when": "lamp", "today": "skip"},
+  {"shape": "box", "size": ["w * 0.42", 0.022, 0.04], "at": ["w * 0.14", "h - rise * 0.12 + 0.182", "d / 2 - 0.115"], "round": 0.006, "material": "metal", "levels": [0, 1], "when": "lamp"},
+  {"shape": "box", "size": ["w * 0.42 - 0.03", 0.002, 0.02], "at": ["w * 0.14", "h - rise * 0.12 + 0.1805", "d / 2 - 0.115"], "hide": ["top"], "material": "lamp_strip", "levels": [0, 0], "when": "lamp", "today": "skip"},
+  {"shape": "box", "size": [0.205, 0.0014, 0.29], "at": ["((i == 0 ? -1 : 1) * 0.105)", "h - rise / 2 + (-0.03) * sin(sl) + (0.009 + 0.0008) * cos(sl) - 0.0007", "(-0.03) * cos(sl) - (0.009 + 0.0008) * sin(sl) - 0.01"], "count": "w > 0.52 ? 2 : 1", "turn": ["-sl", 0, 0], "material": "paper_white", "levels": [0, 0], "when": "notes_", "today": "skip"},
+  {"shape": "box", "size": ["0.09 + 0.06 * rand(i)", 0.0006, 0.0035], "at": ["(i % 2 == 0 ? -1 : 1) * 0.105 - 0.075 + (0.09 + 0.06 * rand(i)) / 2", "h - rise / 2 + (0.075 - 0.024 * floor(i / 2)) * sin(sl) + (0.009 + 0.0018) * cos(sl) - 0.0003", "(0.075 - 0.024 * floor(i / 2)) * cos(sl) - (0.009 + 0.0018) * sin(sl) - 0.01"], "count": "w > 0.52 ? 18 : 0", "turn": ["-sl", 0, 0], "hide": ["bottom", "left", "right", "front", "back"], "material": "plastic_grey", "levels": [0, 0], "when": "notes_", "today": "skip"},
+  {"shape": "lathe", "points": [[0, 0], [0.026, 0], [0.031, 0.1], [0.029, 0.1], [0.0245, 0.005], [0, 0.005]], "at": ["w * 0.3", "h - rise - 0.0838", 0.02], "material": "glass", "levels": [0, 0], "when": "notes_", "today": "skip"},
+  {"shape": "box", "size": ["w", 0.09, "d"], "at": [0, "h - rise - 0.06", 0], "round": 0.006, "material": "wood", "today": "only"},
+  {"shape": "box", "size": ["w - 0.04", 0.04, "d * 0.5"], "at": [0, "h - rise + 0.03", "d * 0.23"], "material": "wood", "today": "only"},
+  {"shape": "box", "size": ["w - 0.08", 0.03, 0.02], "at": [0, "h - rise + 0.03", "-d / 2 + 0.02"], "material": "metal", "today": "only"}
+ ],
+ "today": {"kind": "lectern", "set": {"w": 0.6, "d": 0.5, "h": 1.15, "mic": false, "notes_": false}},
+ "lights": [
+  {"at": ["w * 0.14", "h + 0.14", "d / 2 - 0.115"], "lumens": "lamp ? 250 : 0", "kelvin": 3000, "cone": 110}
+ ],
+ "anchors": [
+  {"id": "speak", "kind": "stand", "at": [0, 0, "-d / 2 - 0.25"], "face": 0},
+  {"id": "face", "kind": "surface", "at": [0, "h - rise / 2", 0], "face": 180}
+ ],
+ "facts": [
+  {"id": "reading", "name": {"pt": "Altura de leitura", "en": "Reading height"}, "is": "h - rise / 2", "unit": "m"}
+ ]
+}

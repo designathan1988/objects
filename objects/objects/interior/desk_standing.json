@@ -1,0 +1,72 @@
+{
+ "id": "desk_standing",
+ "name": {"pt": "Mesa regulável", "en": "Standing desk"},
+ "group": "interior.office",
+ "place": "floor",
+ "source": "Medidas de mercado: mesa elétrica de 65 cm (sentado) a 1,25 m (em pé), coluna de três estágios de 7 x 5 cm, pés de 55 a 70 cm, tampo de 25 mm, duas colunas até 1,80 m",
+ "box": ["w", "h", "d"],
+ "clear": {"back": 0.8},
+ "over": "pc ? 0.47 : screen_ ? 0.37 : 0.02",
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1.0, "max": 3.6, "step": 0.001, "default": 1.4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.55, "max": 0.9, "step": 0.001, "default": 0.7, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura para trabalhar sentado", "en": "Sitting height"}, "type": "length", "unit": "m", "min": 0.65, "max": 0.85, "step": 0.001, "default": 0.73, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "up", "name": {"pt": "Altura para trabalhar em pé", "en": "Standing height"}, "type": "length", "unit": "m", "min": 0.95, "max": 1.25, "step": 0.01, "default": 1.15},
+  {"id": "screen_", "name": {"pt": "Painel de tecido", "en": "Fabric screen"}, "type": "switch", "default": true},
+  {"id": "pc", "name": {"pt": "Computador", "en": "Computer"}, "type": "switch", "default": true},
+  {"id": "top", "name": {"pt": "Tampo", "en": "Top"}, "type": "material", "kinds": ["stone", "wood", "metal"], "default": "oak_pale"},
+  {"id": "metal", "name": {"pt": "Estrutura", "en": "Frame"}, "type": "material", "kinds": ["metal", "paint"], "default": "lacquer_white"},
+  {"id": "cloth", "name": {"pt": "Tecido do painel", "en": "Screen fabric"}, "type": "material", "kinds": ["fabric", "leather"], "default": "cloth_petrol", "when": "screen_"}
+ ],
+ "let": [
+  {"id": "posts", "is": "w > 1.85 ? 3 : 2"},
+  {"id": "inset", "is": "0.17"},
+  {"id": "places", "is": "max(1, floor(w / 1.5))"},
+  {"id": "seat_", "is": "w / places * (0.5 + (places - 1) / 2) - w / 2"},
+  {"id": "rise", "is": "min(up, 2 * h - 0.09) - h"}
+ ],
+ "parts": [
+  {"shape": "box", "size": [0.075, 0.028, "d - 0.06"], "at": ["-(-w / 2 + inset + (w - 2 * inset) * i / (posts - 1))", 0.012, 0], "count": "posts", "round": 0.004, "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.02, 0.0125, 0.02], "at": ["-(-w / 2 + inset + (w - 2 * inset) * floor(i / 2) / (posts - 1))", 0, "-((i % 2 == 0 ? -1 : 1) * (d / 2 - 0.07))"], "count": "posts * 2", "material": "rubber", "levels": [0, 0]},
+  {"shape": "box", "size": [0.075, "h - 0.19", 0.055], "at": ["-(-w / 2 + inset + (w - 2 * inset) * i / (posts - 1))", 0.0395, "-(-0.03)"], "count": "posts", "round": 0.004, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.064, "0.1", 0.045], "at": ["-(-w / 2 + inset + (w - 2 * inset) * i / (posts - 1))", "h - 0.16", "-(-0.03)"], "count": "posts", "round": 0.003, "hide": ["bottom"], "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": [0.054, "h - 0.05", 0.036], "at": ["-(-w / 2 + inset + (w - 2 * inset) * i / (posts - 1))", 0.015, "-(-0.03)"], "count": "posts", "round": 0.002, "material": "metal", "levels": [0, 1], "moves": "top"},
+  {"shape": "box", "size": ["w", 0.025, "d"], "at": [0, "h - 0.025", 0], "round": 0.004, "grain": "x", "material": "top", "levels": [0, 2], "moves": "top"},
+  {"shape": "box", "size": ["w - 2 * inset + 0.1", 0.035, 0.05], "at": [0, "h - 0.0602", "-(-0.03 + (i == 0 ? -1 : 1) * 0.055)"], "count": 2, "round": 0.002, "material": "metal", "levels": [0, 1], "moves": "top"},
+  {"shape": "box", "size": [0.09, 0.008, "d - 0.14"], "at": ["-(-w / 2 + inset + (w - 2 * inset) * i / (posts - 1))", "h - 0.0335", 0], "count": "posts", "material": "metal", "levels": [0, 0], "moves": "top"},
+  {"shape": "box", "size": [0.115, 0.018, 0.03], "at": ["-(w / 2 - 0.2)", "h - 0.0435", "-(d / 2 - 0.035)"], "round": 0.002, "material": "plastic_black", "levels": [0, 1], "moves": "top"},
+  {"shape": "box", "size": [0.03, 0.01, 0.0008], "at": ["-(w / 2 - 0.227)", "h - 0.0395", "-(d / 2 - 0.0195)"], "hide": ["front"], "material": "led_green", "levels": [0, 0], "moves": "top"},
+  {"shape": "cyl", "size": [0.006, 0.002, 0.006], "at": ["-(w / 2 - 0.195 + 0.018 * i)", "h - 0.0355", "-(d / 2 - 0.0195)"], "count": 3, "turn": [90, 180, 0], "material": "plastic_white", "levels": [0, 0], "moves": "top"},
+  {"shape": "box", "size": ["min(0.9, w - 0.5)", 0.05, 0.09], "at": [0, "h - 0.1", "-(-d / 2 + 0.075)"], "round": 0.002, "material": "metal", "levels": [0, 0], "moves": "top"},
+  {"shape": "box", "size": [0.03, 0.03, 0.09], "at": ["-((i == 0 ? -1 : 1) * (min(0.9, w - 0.5) / 2 - 0.04))", "h - 0.0555", "-(-d / 2 + 0.075)"], "count": 2, "material": "metal", "levels": [0, 0], "moves": "top"},
+  {"shape": "cyl", "size": [0.031, 0.0022, 0.031], "at": ["-(seat_ + 0.36)", "h", "-(-d / 2 + 0.07)"], "hide": ["bottom"], "material": "plastic_black", "levels": [0, 0], "moves": "top"},
+  {"shape": "cyl", "size": [0.02, 0.0024, 0.02], "at": ["-(seat_ + 0.36)", "h", "-(-d / 2 + 0.07)"], "hide": ["bottom"], "material": "shadow_gap", "levels": [0, 0], "moves": "top"},
+  {"shape": "box", "size": [0.05, 0.03, 0.02], "at": ["-((i == 0 ? -1 : 1) * (w / 2 - 0.2))", "h - 0.01", "-(-d / 2 - 0.0115)"], "count": "screen_ ? 2 : 0", "round": 0.002, "material": "metal", "levels": [0, 0], "moves": "top"},
+  {"shape": "puff", "size": ["w - 0.03", 0.48, 0.028], "at": [0, "h - 0.13", "-(-d / 2 - 0.0155)"], "when": "screen_", "round": 0.012, "crown": 0.002, "seam": 0.002, "material": "cloth", "levels": [0, 2], "moves": "top"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [0.22, 0.008, 0.17], "at": ["-(-w / 2 + w / places * (k + 0.5))", "h", "-(-d / 2 + 0.17)"], "count": "places", "round": 0.003, "material": "plastic_black", "levels": [0, 1], "when": "pc", "moves": "top"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [0.05, 0.2, 0.014], "at": ["-(-w / 2 + w / places * (k + 0.5))", "(h) + (0.006)", "-((-d / 2 + 0.17) + ((1) * (-0.035)))"], "count": "places", "hide": ["top", "bottom"], "material": "plastic_black", "levels": [0, 1], "when": "pc", "moves": "top"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [0.06, 0.12, 0.02], "at": ["-(-w / 2 + w / places * (k + 0.5))", "h", "-((-d / 2 + 0.17) + ((1) * (-0.03)))"], "count": "places", "hide": ["top", "bottom"], "material": "plastic_black", "levels": [2, 2], "when": "pc", "moves": "top"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [0.545, 0.325, 0.016], "at": ["-(-w / 2 + w / places * (k + 0.5))", "(h) + (0.115)", "-((-d / 2 + 0.17) + ((1) * (-0.012)))"], "count": "places", "round": 0.004, "material": "plastic_black", "levels": [0, 2], "when": "pc", "moves": "top"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [0.2, 0.16, 0.018], "at": ["-(-w / 2 + w / places * (k + 0.5))", "(h) + (0.19)", "-((-d / 2 + 0.17) + ((1) * (-0.028)))"], "count": "places", "round": 0.006, "material": "plastic_black", "levels": [0, 0], "when": "pc", "moves": "top"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [0.529, 0.299, 0.002], "at": ["-(-w / 2 + w / places * (k + 0.5))", "(h) + (0.132)", "-((-d / 2 + 0.17) + ((1) * (-0.004)))"], "count": "places", "hide": ["right", "left", "top", "bottom"], "material": "screen_dark", "levels": [0, 1], "when": "pc", "moves": "top"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [0.48, 0.022, 0.0008], "at": ["-(-w / 2 + w / places * (k + 0.5))", "(h) + (0.394)", "-((-d / 2 + 0.17) + ((1) * (-0.0026)))"], "count": "places", "hide": ["right", "left", "top", "bottom"], "material": "screen_blue", "levels": [0, 1], "when": "pc", "moves": "top"},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 5)"}], "size": ["0.11 + 0.14 * rand(i + 5)", 0.012, 0.0008], "at": ["-((-w / 2 + w / places * (k + 0.5)) + ((1) * (-0.235 + (0.11 + 0.14 * rand(i + 5)) / 2)))", "(h) + (0.35 - 0.032 * (i % 5))", "-((-d / 2 + 0.17) + ((1) * (-0.0026)))"], "count": "(places) * 5", "hide": ["right", "left", "top", "bottom"], "material": "screen_white", "levels": [0, 1], "when": "pc", "moves": "top"},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 5)"}], "size": [0.032, "0.03 + 0.12 * rand(i + 60)", 0.0008], "at": ["-((-w / 2 + w / places * (k + 0.5)) + ((1) * (0.06 + 0.044 * (i % 5))))", "(h) + (0.21)", "-((-d / 2 + 0.17) + ((1) * (-0.0026)))"], "count": "(places) * 5", "hide": ["right", "left", "top", "bottom"], "pick": "i % 5 % 3", "material": ["screen_green", "screen_orange", "screen_blue"], "levels": [0, 1], "when": "pc", "moves": "top"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [0.44, 0.014, 0.135], "at": ["-(-w / 2 + w / places * (k + 0.5))", "h", "-((-d / 2 + 0.17) + ((1) * (min(0.29, d - 0.27))))"], "count": "places", "round": 0.003, "material": "plastic_black", "levels": [0, 1], "when": "pc", "moves": "top"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [0.062, 0.03, 0.105], "at": ["-((-w / 2 + w / places * (k + 0.5)) + ((1) * 0.3))", "h", "-((-d / 2 + 0.17) + ((1) * (min(0.29, d - 0.27))))"], "count": "places", "round": 0.011, "material": "plastic_black", "levels": [0, 0], "when": "pc", "moves": "top"},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 40)"}], "size": [0.036, 0.005, 0.0245], "at": ["-((-w / 2 + w / places * (k + 0.5)) + (-0.189 + 0.042 * (i % 10)))", "(h) + (0.0135)", "-((-d / 2 + 0.17) + ((1) * ((min(0.29, d - 0.27)) - 0.044 + 0.0293 * (floor(i / 10) % 4))))"], "count": "(places) * 40", "hide": ["bottom"], "material": "desk_pad", "levels": [0, 0], "when": "pc", "moves": "top"}
+ ],
+ "moving": [
+  {"id": "top", "name": {"pt": "Tampo", "en": "Top"}, "kind": "slide", "axis": [0, 1, 0], "open": "rise", "seconds": 3, "say": {"pt": ["Subir", "Descer"], "en": ["Up", "Down"]}}
+ ],
+ "anchors": [
+  {"id": "chair", "kind": "sit_at", "at": ["-(-w / 2 + w / places * (i + 0.5))", 0, "-(d / 2 + 0.2)"], "face": 0, "count": "places"},
+  {"id": "stand", "kind": "stand", "at": ["-(-w / 2 + w / places * (i + 0.5))", 0, "-(d / 2 + 0.25)"], "face": 0, "count": "places"},
+  {"id": "top", "kind": "surface", "at": [0, "h", -0.1], "face": 0},
+  {"id": "power", "kind": "power", "at": ["-(seat_ + 0.36)", "h", "-(-d / 2 + 0.07)"], "face": 0}
+ ],
+ "facts": [
+  {"id": "columns", "name": {"pt": "Colunas que sobem", "en": "Lifting columns"}, "is": "posts", "unit": "count"},
+  {"id": "range", "name": {"pt": "Curso do tampo", "en": "Top travel"}, "is": "rise", "unit": "m"}
+ ]
+}

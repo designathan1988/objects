@@ -1,0 +1,4 @@
+{"materials": [
+ ["oven_black", "porcelain", "#14171a", null, 0.08, 0, "oven_glass", ["Vidro preto", "Black glass"]],
+ ["oven_white", "porcelain", "#e4e7e6", null, 0.08, 0, "oven_glass", ["Vidro branco", "White glass"]]
+]}

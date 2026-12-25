@@ -1,0 +1,63 @@
+{
+ "id": "locker",
+ "name": {"pt": "Armário individual", "en": "Locker"},
+ "group": "interior.office",
+ "place": "floor",
+ "source": "Medidas de mercado: roupeiro de aço com portas de 25 a 40 cm, 1,80 a 1,95 m de altura por 40 a 50 cm de fundo, venezianas para ventilar, prateleira e cabideiro dentro, pés de 10 cm",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 0.7},
+ "over": 0.03,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.25, "max": 3.6, "step": 0.001, "default": 0.5, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.35, "max": 0.6, "step": 0.001, "default": 0.5, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.1, "max": 2.1, "step": 0.001, "default": 1.9, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "wide", "name": {"pt": "Largura de cada porta", "en": "Door width"}, "type": "length", "unit": "m", "min": 0.24, "max": 0.45, "step": 0.005, "default": 0.27},
+  {"id": "tiers", "name": {"pt": "Portas em cada coluna", "en": "Doors in each column"}, "type": "count", "unit": "count", "min": 1, "max": 4, "step": 1, "default": 1},
+  {"id": "feet", "name": {"pt": "Apoio", "en": "Support"}, "type": "choice", "default": "plinth", "options": [{"id": "plinth", "name": {"pt": "Rodapé", "en": "Plinth"}}, {"id": "legs", "name": {"pt": "Pés", "en": "Legs"}}]},
+  {"id": "roof", "name": {"pt": "Topo inclinado", "en": "Sloping top"}, "type": "switch", "default": false},
+  {"id": "body", "name": {"pt": "Corpo", "en": "Body"}, "type": "material", "kinds": ["metal", "paint"], "default": "lacquer_graphite"},
+  {"id": "front", "name": {"pt": "Portas", "en": "Doors"}, "type": "material", "kinds": ["metal", "paint"], "default": "lacquer_blue"},
+  {"id": "metal", "name": {"pt": "Puxadores", "en": "Handles"}, "type": "material", "kinds": ["metal", "paint"], "default": "chrome"}
+ ],
+ "let": [
+  {"id": "foot", "is": "feet == 0 ? 0.07 : 0.12"},
+  {"id": "slope", "is": "roof ? 0.162 : 0"},
+  {"id": "posts", "is": "max(1, ceil(w / 1.2))"},
+  {"id": "cols", "is": "max(1, round(w / wide))"},
+  {"id": "cw", "is": "(w - 0.02) / cols"},
+  {"id": "th", "is": "(h - foot - slope - 0.02) / tiers"},
+  {"id": "cells", "is": "cols * tiers"},
+  {"id": "slits", "is": "2 * clamp(floor(150 / cells), 1, 5)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["0.02", "h - foot - slope", "d - 0.02"], "at": ["-(w) / 2 + 0.02 / 2 + (((w) - 0.02) / (cols)) * i", "foot", 0], "count": "(cols) + 1", "round": "i == 0 || i == n - 1 ? 0.003 : 0", "grain": "y", "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["(w) - 2 * 0.02", "0.02", "(d - 0.02) - 0.002"], "at": [0, "(foot) + (((h - foot - slope) - 0.02) * i)", 0], "count": 2, "hide": ["left", "right"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["(w) - 2 * 0.02", 0.012, "(d - 0.02) - 0.04"], "at": [0, "(foot) + (((h - foot - slope) - 0.02) / (tiers) * (i + 1) + 0.008)", -0.01], "count": "(tiers) - 1", "hide": ["left", "right"], "material": "body", "levels": [0, 1]},
+  {"shape": "box", "size": ["(w) - 2 * 0.02", "(h - foot - slope) - 2 * 0.02", 0.006], "at": [0, "(foot) + (0.02)", "-(d - 0.02) / 2 + 0.006"], "hide": ["left", "right", "top", "bottom"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["cw - 0.012", "th - 0.008 - 0.02 / tiers", 0.018], "at": ["(-w / 2 + 0.01 + cw * (k % cols + 0.5))", "foot + 0.02 + th * floor(k / cols) + 0.004", "d / 2 - 0.011"], "count": "cells", "round": 0.0025, "moves": "door", "material": "front", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / slits)"}], "size": ["cw * 0.42", 0.006, 0.0008], "at": ["(-w / 2 + 0.01 + cw * (k % cols + 0.5))", "foot + 0.02 + th * floor(k / cols) + (i % slits < slits / 2 ? 0.05 : th - 0.05 - 0.018 * (slits - 1)) + 0.018 * (i % slits)", "d / 2 - 0.0017"], "count": "cells * slits", "moves": "door", "hide": ["back", "left", "right", "top", "bottom"], "material": "shadow_gap", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [0.05, 0.03, 0.0015], "at": ["(-w / 2 + 0.01 + cw * (k % cols + 0.5))", "foot + 0.02 + th * floor(k / cols) + th * 0.72", "d / 2 - 0.0014"], "count": "cells", "moves": "door", "hide": ["back"], "material": "steel", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 7)"}, {"id": "g", "is": "i % 7"}, {"id": "f", "is": "k % 2"}, {"id": "o", "is": "floor(k / 2)"}, {"id": "q", "is": "f == 0 ? floor((o + 1) / 10) : (o + 1) % 10"}, {"id": "code", "is": "q == 0 ? 63 : q == 1 ? 6 : q == 2 ? 91 : q == 3 ? 79 : q == 4 ? 102 : q == 5 ? 109 : q == 6 ? 125 : q == 7 ? 7 : q == 8 ? 127 : 111"}], "size": ["(g == 1 || g == 2 || g == 4 || g == 5) ? 0.0018 : 0.0072", "(g == 1 || g == 2 || g == 4 || g == 5) ? 0.0072 : 0.0018", 0.001], "at": ["((-w / 2 + 0.01 + cw * (o % cols + 0.5)) + (f - 0.5) * 0.02) + ((g == 1 || g == 2 ? 0.5 : g == 4 || g == 5 ? -0.5 : 0) * 0.009)", "(foot + 0.02 + th * floor(o / cols) + th * 0.72 + 0.006) + ((g == 0 ? 1.9 : g == 6 ? 0.9 : g == 3 ? -0.1 : g == 1 || g == 5 ? 1.1 : 0.1) * 0.009)", "d / 2 - 0.0002"], "count": "((cells < 11 ? cells * 2 : 0)) * 7", "when": "floor(code / pow(2, g)) % 2 == 1", "hide": ["back", "left", "right", "top", "bottom"], "moves": "door", "material": "plastic_black", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [0.022, 0.09, 0.012], "at": ["(-w / 2 + 0.01 + cw * (k % cols + 0.5)) + cw * 0.5 - 0.032", "foot + 0.02 + th * floor(k / cols) + th * 0.5 - 0.045", "d / 2 + 0.004"], "count": "cells", "round": 0.003, "moves": "door", "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}], "size": [0.0085, 0.006, 0.0085], "at": ["(-w / 2 + 0.01 + cw * (k % cols + 0.5)) + cw * 0.5 - 0.032", "foot + 0.02 + th * floor(k / cols) + th * 0.5 - 0.075", "d / 2 + 0.001"], "count": "cells", "moves": "door", "turn": [90, 0, 0], "hide": ["bottom"], "material": "metal", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["cw - 0.0204", 0.01, "d - 0.09"], "at": ["(-w / 2 + 0.01 + cw * (k % cols + 0.5))", "foot + 0.02 + th * floor(k / cols) + th - 0.32", -0.02], "count": "tiers < 3 ? cells : 0", "hide": ["left", "right"], "material": "body", "levels": [0, 0], "today": "skip"},
+  {"shape": "tube", "let": [{"id": "k", "is": "i"}], "path": [["-cw / 2 + 0.0102", 0, 0], ["cw / 2 - 0.0102", 0, 0]], "at": ["(-w / 2 + 0.01 + cw * (k % cols + 0.5))", "foot + 0.02 + th * floor(k / cols) + th - 0.39", -0.02], "radius": 0.006, "section": "square", "count": "tiers < 3 ? cells : 0", "material": "steel", "levels": [0, 0], "today": "skip"},
+  {"shape": "tube", "let": [{"id": "k", "is": "i"}], "path": [[0, 0, -0.09], [0, 0.076, 0], [0, 0, 0.09], [0, 0, -0.09]], "at": ["(-w / 2 + 0.01 + cw * (k % cols + 0.5))", "foot + 0.02 + th * floor(k / cols) + th - 0.47", -0.02], "radius": 0.0025, "count": "tiers < 3 ? cells : 0", "when": "rand(k + 9) < 0.6", "material": "steel", "levels": [0, 0], "today": "skip"},
+  {"shape": "puff", "let": [{"id": "k", "is": "i"}], "size": [0.05, "min(0.62, th - 0.56)", 0.24], "at": ["(-w / 2 + 0.01 + cw * (k % cols + 0.5))", "foot + 0.02 + th * floor(k / cols) + th - 0.468 - min(0.62, th - 0.56)", -0.02], "count": "tiers < 3 && cells < 9 ? cells : 0", "when": "rand(k + 9) < 0.6 && th > 0.8", "round": 0.022, "crown": 0.004, "pick": "floor(rand(k) * 4)", "material": ["cloth_navy", "cloth_olive", "cloth_terracotta", "cloth_sand"], "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "size": ["w - 0.02", "foot", "d - 0.07"], "at": [0, 0, -0.01], "when": "feet == 0", "hide": ["top", "bottom"], "material": "plastic_black", "levels": [0, 2]},
+  {"shape": "box", "size": [0.03, "foot - 0.004", 0.03], "at": ["-w / 2 + 0.025 + (w - 0.05) * floor(i / 2) / posts", 0.004, "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.035)"], "count": "feet == 1 ? posts * 2 + 2 : 0", "hide": ["top"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": [0.036, 0.0045, 0.036], "at": ["-w / 2 + 0.025 + (w - 0.05) * floor(i / 2) / posts", 0, "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.035)"], "count": "feet == 1 ? posts * 2 + 2 : 0", "hide": ["top"], "material": "rubber", "levels": [0, 0], "today": "skip"},
+  {"shape": "prism", "size": ["w"], "points": [["-d / 2 + 0.01", 0], ["d / 2 - 0.01", 0], ["d / 2 - 0.01", 0.012], ["-d / 2 + 0.01", 0.16]], "at": [0, "h - slope + 0.0005", 0], "turn": [0, -90, 0], "when": "roof", "grain": "x", "material": "body", "levels": [0, 2], "today": "skip"}
+ ],
+ "today": {"kind": "locker", "set": {"w": 0.5, "d": 0.5, "h": 1.9}},
+ "moving": [
+  {"id": "door", "name": {"pt": "Portas", "en": "Doors"}, "kind": "hinge", "axis": [0, 1, 0], "each": "cells", "at": ["-w / 2 + 0.016 + cw * (i % cols)", 0, "d / 2 - 0.004"], "open": -95, "seconds": 0.6}
+ ],
+ "anchors": [
+  {"id": "use", "kind": "stand", "at": ["-w / 2 + 0.01 + cw * (i + 0.5)", 0, "d / 2 + 0.45"], "face": 180, "count": "cols"}
+ ],
+ "facts": [
+  {"id": "doors", "name": {"pt": "Portas", "en": "Doors"}, "is": "cells", "unit": "count"},
+  {"id": "wide_", "name": {"pt": "Largura de cada porta", "en": "Door width"}, "is": "cw", "unit": "m"}
+ ]
+}

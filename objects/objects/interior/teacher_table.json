@@ -1,0 +1,66 @@
+{
+ "id": "teacher_table",
+ "name": {"pt": "Mesa do professor", "en": "Teacher's desk"},
+ "group": "interior.school",
+ "place": "floor",
+ "source": "Medidas de mercado: mesa de professor de 1,20 x 0,70 m a 72-76 cm do piso, painel frontal de 45 cm, gaveteiro de 42 cm com chave, tubo quadrado de 40 mm",
+ "box": ["w", "h", "d"],
+ "clear": {"back": 0.8},
+ "over": "items ? 0.22 : 0.04",
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1.0, "max": 2.2, "step": 0.001, "default": 1.2, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.55, "max": 0.85, "step": 0.001, "default": 0.7, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.68, "max": 0.78, "step": 0.001, "default": 0.72, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "rows", "name": {"pt": "Gavetas", "en": "Drawers"}, "type": "count", "unit": "count", "min": 2, "max": 4, "step": 1, "default": 3},
+  {"id": "front_h", "name": {"pt": "Altura do painel frontal", "en": "Front panel height"}, "type": "length", "unit": "m", "min": 0.2, "max": 0.6, "step": 0.005, "default": 0.42},
+  {"id": "items", "name": {"pt": "Livros, canetas e maçã", "en": "Books, pens and an apple"}, "type": "switch", "default": true},
+  {"id": "pull", "name": {"pt": "Puxador", "en": "Handle"}, "type": "choice", "default": "bar", "options": [{"id": "bar", "name": {"pt": "Barra", "en": "Bar"}}, {"id": "knob", "name": {"pt": "Botão", "en": "Knob"}}, {"id": "cut", "name": {"pt": "Cava", "en": "Finger pull"}}, {"id": "none", "name": {"pt": "Sem (toque)", "en": "None (push)"}}]},
+  {"id": "top", "name": {"pt": "Tampo", "en": "Top"}, "type": "material", "kinds": ["stone", "wood", "metal"], "default": "beech"},
+  {"id": "body", "name": {"pt": "Corpo", "en": "Body"}, "type": "material", "kinds": ["wood", "paint"], "default": "beech"},
+  {"id": "front", "name": {"pt": "Frentes", "en": "Fronts"}, "type": "material", "kinds": ["wood", "paint", "metal"], "default": "beech"},
+  {"id": "metal", "name": {"pt": "Estrutura", "en": "Frame"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite"}
+ ],
+ "let": [
+  {"id": "u", "is": "h - 0.025"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", 0.025, "d"], "at": [0, "u", 0], "round": 0.004, "grain": "x", "material": "top", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": [0.016, "((u - 0.03) - 0.05)", "(d - 0.17) - 0.022"], "at": ["-((w / 2 - 0.075 - 0.21) + ((i % 2 == 0 ? -1 : 1) * ((0.42) - 0.016) / 2))", "(0.05)", "-(((d / 2 - 0.05) + (-(d - 0.17))) + (((d - 0.17) - 0.022) / 2))"], "count": "(1) * 2", "round": 0.001, "grain": "y", "material": "body", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": ["(0.42) - 0.032", 0.016, "(d - 0.17) - 0.022"], "at": ["-(w / 2 - 0.075 - 0.21)", "((0.05)) + (i % 2 == 0 ? 0 : ((u - 0.03) - 0.05) - 0.016)", "-(((d / 2 - 0.05) + (-(d - 0.17))) + (((d - 0.17) - 0.022) / 2))"], "count": "(1) * 2", "hide": ["right", "left"], "material": "body", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["(0.42) - 0.032", "((u - 0.03) - 0.05) - 0.032", 0.006], "at": ["-(w / 2 - 0.075 - 0.21)", "((0.05)) + (0.016)", "-(((d / 2 - 0.05) + (-(d - 0.17))) + (0.004))"], "count": "1", "hide": ["right", "left", "top", "bottom"], "material": "body", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["(0.42) - 0.03", 0.05, "(d - 0.17) - 0.08"], "at": ["-(w / 2 - 0.075 - 0.21)", "0", "-(((d / 2 - 0.05) + (-(d - 0.17))) + ((d - 0.17) / 2 - 0.01))"], "count": "1", "hide": ["top", "bottom"], "material": "plastic_black", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (1) / (rows))"}, {"id": "r", "is": "floor(i / (1)) % (rows)"}], "size": ["(0.42) - 0.003", "(((u - 0.03) - 0.05) / (rows)) - 0.003", 0.018], "at": ["-(w / 2 - 0.075 - 0.21)", "(((0.05)) + ((((u - 0.03) - 0.05) / (rows)) * r)) + (0.0015)", "-((d / 2 - 0.05) + (-0.009))"], "count": "(1) * (rows)", "moves": "drawer", "round": 0.0015, "grain": "x", "material": "front", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["0.42", "((u - 0.03) - 0.05)", "d - 0.17"], "at": ["-(w / 2 - 0.075 - 0.21)", "(0.05)", "-((d / 2 - 0.05) + (-(d - 0.17) / 2))"], "count": "1", "material": "front", "levels": [2, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (2) / (rows))"}, {"id": "r", "is": "floor(i / (2)) % (rows)"}], "size": [0.012, "(((u - 0.03) - 0.05) / (rows)) * 0.62", "(d - 0.17) - 0.06"], "at": ["-((w / 2 - 0.075 - 0.21) + ((i % 2 == 0 ? -1 : 1) * ((0.42) / 2 - 0.03)))", "(((0.05)) + ((((u - 0.03) - 0.05) / (rows)) * r)) + ((((u - 0.03) - 0.05) / (rows)) * 0.12)", "-((d / 2 - 0.05) + (-(d - 0.17) / 2 - 0.004))"], "count": "(1) * (rows) * 2", "moves": "drawer", "hide": ["bottom"], "grain": "z", "material": "body", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (1) / (rows))"}, {"id": "r", "is": "floor(i / (1)) % (rows)"}], "size": ["(0.42) - 0.06", 0.008, "(d - 0.17) - 0.06"], "at": ["-(w / 2 - 0.075 - 0.21)", "(((0.05)) + ((((u - 0.03) - 0.05) / (rows)) * r)) + ((((u - 0.03) - 0.05) / (rows)) * 0.12)", "-((d / 2 - 0.05) + (-(d - 0.17) / 2 - 0.004))"], "count": "(1) * (rows)", "moves": "drawer", "hide": ["right", "left"], "material": "body", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (1) / (rows))"}, {"id": "r", "is": "floor(i / (1)) % (rows)"}], "size": ["(0.42) - 0.06", "(((u - 0.03) - 0.05) / (rows)) * 0.62", 0.012], "at": ["-(w / 2 - 0.075 - 0.21)", "(((0.05)) + ((((u - 0.03) - 0.05) / (rows)) * r)) + ((((u - 0.03) - 0.05) / (rows)) * 0.12)", "-((d / 2 - 0.05) + (-(d - 0.17) + 0.032))"], "count": "(1) * (rows)", "moves": "drawer", "hide": ["bottom", "right", "left"], "material": "body", "levels": [0, 0], "today": "skip"},
+  {"shape": "tube", "let": [{"id": "k", "is": "i"}, {"id": "unit", "is": "floor(i / (rows))"}, {"id": "r", "is": "i % (rows)"}], "path": [["-(min(0.16, (0.42) * 0.4)) / 2", 0, 0], ["-(min(0.16, (0.42) * 0.4)) / 2", 0, 0.028], ["(min(0.16, (0.42) * 0.4)) / 2", 0, 0.028], ["(min(0.16, (0.42) * 0.4)) / 2", 0, 0]], "at": ["-(w / 2 - 0.075 - 0.21)", "(((0.05)) + ((((u - 0.03) - 0.05) / (rows)) * r)) + ((((u - 0.03) - 0.05) / (rows)) * 0.62)", "-(d / 2 - 0.05)"], "radius": 0.0045, "section": "square", "count": "(1) * (rows)", "when": "pull == 0", "moves": "drawer", "material": "metal", "levels": [0, 0], "turn": [0, 180, 0], "today": "skip"},
+  {"shape": "lathe", "let": [{"id": "k", "is": "i"}, {"id": "unit", "is": "floor(i / (rows))"}, {"id": "r", "is": "i % (rows)"}], "points": [[0, 0], [0.006, 0], [0.006, 0.012], [0.014, 0.018], [0.014, 0.026], [0, 0.028]], "at": ["-(w / 2 - 0.075 - 0.21)", "(((0.05)) + ((((u - 0.03) - 0.05) / (rows)) * r)) + ((((u - 0.03) - 0.05) / (rows)) * 0.62)", "-(d / 2 - 0.05)"], "count": "(1) * (rows)", "when": "pull == 1", "turn": [90, 180, 0], "moves": "drawer", "material": "metal", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}, {"id": "unit", "is": "floor(i / (rows))"}, {"id": "r", "is": "i % (rows)"}], "size": ["min(0.16, (0.42) * 0.4)", "0.012", "0.0012"], "at": ["-(w / 2 - 0.075 - 0.21)", "((((0.05)) + ((((u - 0.03) - 0.05) / (rows)) * r)) + ((((u - 0.03) - 0.05) / (rows)) * 0.62)) + (-0.006)", "-((d / 2 - 0.05) + (0.0003))"], "count": "(1) * (rows)", "when": "pull == 2", "moves": "drawer", "material": "shadow_gap", "levels": [0, 0], "today": "skip"},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}], "size": [0.007, 0.003, 0.007], "at": ["-((w / 2 - 0.075 - 0.21) + ((0.42) / 2 - 0.035))", "((0.05)) + (((u - 0.03) - 0.05) - 0.035)", "-((d / 2 - 0.05) + (-0.0005))"], "count": "1", "turn": [90, 180, 0], "hide": ["bottom"], "material": "steel", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "size": [0.04, "u - 0.001", 0.04], "at": ["-((i % 2 == 0 ? -1 : 1) * (w / 2 - 0.035))", 0.0005, "-((i < 2 ? -1 : 1) * (d / 2 - 0.035))"], "count": 4, "round": 0.003, "hide": ["top"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.044, 0.02, 0.044], "at": ["-((i % 2 == 0 ? -1 : 1) * (w / 2 - 0.035))", 0, "-((i < 2 ? -1 : 1) * (d / 2 - 0.035))"], "count": 4, "hide": ["top"], "material": "plastic_black", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "size": ["w - 0.11", 0.04, 0.02], "at": [0, "u - 0.0405", "-((i == 0 ? -1 : 1) * (d / 2 - 0.035))"], "count": 2, "hide": ["right", "left"], "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.02, 0.04, "d - 0.11"], "at": ["-((i == 0 ? -1 : 1) * (w / 2 - 0.035))", "u - 0.0405", 0], "count": 2, "hide": ["back", "front"], "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.112", "front_h", 0.018], "at": [0, "u - 0.05 - front_h", "-(-d / 2 + 0.035)"], "round": 0.002, "grain": "x", "material": "body", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.006, 0.002, 0.006], "at": ["-((i % 2 == 0 ? -1 : 1) * (w / 2 - 0.09))", "u - 0.05 - (i < 2 ? 0.05 : front_h - 0.05)", "-(-d / 2 + 0.0255)"], "count": 4, "turn": [90, 180, 0], "material": "steel", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "size": [0.17, 0.03, 0.235], "at": ["-(-w / 2 + 0.17)", "h + 0.0302 * i", "-(-d / 2 + 0.2)"], "count": 4, "round": 0.002, "turn": [0, "(8 - 13 * rand(i + 3)) + (180)", 0], "faces": {"left": "book_page"}, "pick": "i", "material": ["book_wine", "book_teal", "book_ochre", "book_navy"], "levels": [0, 0], "when": "items", "today": "skip"},
+  {"shape": "lathe", "points": [[0, 0], [0.018, 0.0], [0.034, 0.016], [0.038, 0.036], [0.03, 0.06], [0.012, 0.066], [0, 0.058]], "at": ["-(-w / 2 + 0.17)", "h + 0.1206", "-(-d / 2 + 0.2)"], "material": "plastic_red", "levels": [0, 0], "when": "items", "turn": [0, 180, 0], "today": "skip"},
+  {"shape": "tube", "path": [[0, 0.057, 0], [0.006, 0.08, 0]], "at": ["-(-w / 2 + 0.17)", "h + 0.1206", "-(-d / 2 + 0.2)"], "radius": 0.002, "material": "bark", "levels": [0, 0], "when": "items", "turn": [0, 180, 0], "today": "skip"},
+  {"shape": "box", "size": [0.21, 0.0016, 0.297], "at": ["-(-0.1 + 0.02 * i)", "h + 0.0017 * i", "-(0.06 - 0.01 * i)"], "count": 3, "turn": [0, "(-6 + 9 * i) + (180)", 0], "pick": "i", "material": ["paper_white", "paper_white", "paper_white"], "levels": [0, 0], "when": "items", "today": "skip"},
+  {"shape": "cyl", "size": [0.0042, 0.14, 0.0042], "at": [-0.07, "h - 0.0658", -0.08], "turn": [90, 204, 0], "material": "plastic_red", "levels": [0, 0], "when": "items", "today": "skip"},
+  {"shape": "lathe", "points": [[0, 0], [0.036, 0], [0.038, 0.095], [0.034, 0.095], [0.032, 0.006], [0, 0.006]], "at": ["-(w / 2 - 0.18)", "h", "-(-d / 2 + 0.14)"], "material": "metal", "levels": [0, 0], "when": "items", "turn": [0, 180, 0], "today": "skip"},
+  {"shape": "tube", "path": [[0, 0.007, 0], ["0.028 * cos(i * 73)", "0.14 + 0.03 * rand(i)", "0.026 * sin(i * 73)"]], "at": ["-(w / 2 - 0.18)", "h", "-(-d / 2 + 0.14)"], "radius": 0.0032, "section": "square", "count": 5, "pick": "i", "material": ["plastic_yellow", "plastic_red", "plastic_blue", "plastic_black", "plastic_green"], "levels": [0, 0], "when": "items", "turn": [0, 180, 0], "today": "skip"}
+ ],
+ "today": {"kind": "teacher_table", "set": {"w": 1.2, "d": 0.7, "h": 0.72, "items": false}},
+ "moving": [
+  {"id": "drawer", "name": {"pt": "Gavetas", "en": "Drawers"}, "kind": "slide", "axis": [0, 0, -1], "each": "(1) * (rows)", "open": "(d - 0.17) * 0.75", "seconds": 0.6}
+ ],
+ "anchors": [
+  {"id": "chair", "kind": "sit_at", "at": ["0.21", 0, "-d / 2 - 0.2"], "face": 0},
+  {"id": "top", "kind": "surface", "at": [0, "h", 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "drawers", "name": {"pt": "Gavetas", "en": "Drawers"}, "is": "rows", "unit": "count"}
+ ]
+}

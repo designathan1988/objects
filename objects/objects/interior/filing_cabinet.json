@@ -1,0 +1,58 @@
+{
+ "id": "filing_cabinet",
+ "name": {"pt": "Arquivo", "en": "Filing cabinet"},
+ "group": "interior.office",
+ "place": "floor",
+ "source": "Medidas de mercado: arquivo de aço para pasta suspensa ofício: 47 cm de largura, 62 a 70 cm de fundo, gaveta de 30 a 33 cm, 2 a 5 gavetas, 1,33 m com quatro",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 0.7},
+ "over": 0.03,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.4, "max": 1.9, "step": 0.001, "default": 0.47, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.45, "max": 0.75, "step": 0.001, "default": 0.62, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.7, "max": 1.9, "step": 0.001, "default": 1.33, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "tall", "name": {"pt": "Altura de cada gaveta", "en": "Drawer height"}, "type": "length", "unit": "m", "min": 0.26, "max": 0.36, "step": 0.005, "default": 0.31},
+  {"id": "tags", "name": {"pt": "Etiquetas", "en": "Labels"}, "type": "switch", "default": true},
+  {"id": "full", "name": {"pt": "Pastas nas gavetas", "en": "Folders in the drawers"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.8},
+  {"id": "body", "name": {"pt": "Corpo", "en": "Body"}, "type": "material", "kinds": ["metal", "paint"], "default": "lacquer_graphite"},
+  {"id": "front", "name": {"pt": "Gavetas", "en": "Drawers"}, "type": "material", "kinds": ["metal", "paint"], "default": "lacquer_white"},
+  {"id": "metal", "name": {"pt": "Puxadores", "en": "Handles"}, "type": "material", "kinds": ["metal", "paint"], "default": "chrome"}
+ ],
+ "let": [
+  {"id": "cols", "is": "max(1, round(w / 0.47))"},
+  {"id": "cw", "is": "(w - 0.02) / cols"},
+  {"id": "rows", "is": "max(2, round((h - 0.09) / tall))"},
+  {"id": "lh", "is": "(h - 0.05 - 0.04) / rows"},
+  {"id": "cells", "is": "cols * rows"},
+  {"id": "per", "is": "clamp(floor(110 / cells), 4, 9)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["0.02", "h - 0.05", "d - 0.02"], "at": ["-(w) / 2 + 0.02 / 2 + (((w) - 0.02) / (cols)) * i", "0.05", 0], "count": "(cols) + 1", "round": "i == 0 || i == n - 1 ? 0.003 : 0", "grain": "y", "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["(w) - 2 * 0.02", "0.02", "(d - 0.02) - 0.002"], "at": [0, "(0.05) + (((h - 0.05) - 0.02) * i)", 0], "count": 2, "hide": ["left", "right"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["(w) - 2 * 0.02", 0.012, "(d - 0.02) - 0.04"], "at": [0, "(0.05) + (((h - 0.05) - 0.02) / (rows) * (i + 1) + 0.008)", -0.01], "count": "(rows) - 1", "hide": ["left", "right"], "material": "body", "levels": [0, 1]},
+  {"shape": "box", "size": ["(w) - 2 * 0.02", "(h - 0.05) - 2 * 0.02", 0.006], "at": [0, "(0.05) + (0.02)", "-(d - 0.02) / 2 + 0.006"], "hide": ["left", "right", "top", "bottom"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.03", 0.05, "d - 0.08"], "at": [0, 0, -0.01], "hide": ["top", "bottom"], "material": "plastic_black", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["cw - 0.026", "lh - 0.008", 0.018], "at": ["-w / 2 + 0.01 + cw * (k % cols + 0.5)", "0.05 + 0.02 + lh * floor(k / cols) + 0.004", "d / 2 - 0.011"], "count": "cells", "round": 0.003, "moves": "drawer", "material": "front", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["cw * 0.34", 0.022, 0.001], "at": ["-w / 2 + 0.01 + cw * (k % cols + 0.5)", "0.05 + 0.02 + lh * floor(k / cols) + lh * 0.6", "d / 2 - 0.0019"], "count": "cells", "moves": "drawer", "hide": ["back"], "material": "shadow_gap", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["cw * 0.36", 0.007, 0.016], "at": ["-w / 2 + 0.01 + cw * (k % cols + 0.5)", "0.05 + 0.02 + lh * floor(k / cols) + lh * 0.6 + 0.022", "d / 2 + 0.0045"], "count": "cells", "round": 0.002, "moves": "drawer", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [0.085, 0.046, 0.003], "at": ["-w / 2 + 0.01 + cw * (k % cols + 0.5)", "0.05 + 0.02 + lh * floor(k / cols) + lh * 0.6 + 0.045", "d / 2 - 0.0008"], "count": "cells", "moves": "drawer", "hide": ["back"], "material": "metal", "levels": [0, 1], "when": "tags"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [0.075, 0.036, 0.0008], "at": ["-w / 2 + 0.01 + cw * (k % cols + 0.5)", "0.05 + 0.02 + lh * floor(k / cols) + lh * 0.6 + 0.05", "d / 2 + 0.001"], "count": "cells", "moves": "drawer", "hide": ["back"], "material": "paper_white", "levels": [0, 0], "when": "tags", "today": "skip"},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": [0.05, 0.004, 0.0008], "at": ["-w / 2 + 0.01 + cw * (k % cols + 0.5)", "0.05 + 0.02 + lh * floor(k / cols) + lh * 0.6 + 0.071 - 0.01 * (i % 2)", "d / 2 + 0.0014"], "count": "cells * 2", "moves": "drawer", "hide": ["back", "left", "right", "top", "bottom"], "material": "plastic_black", "levels": [0, 0], "when": "tags", "today": "skip"},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": [0.008, "lh * 0.55", "d - 0.09"], "at": ["-w / 2 + 0.01 + cw * (k % cols + 0.5) + (i % 2 == 0 ? -1 : 1) * (cw / 2 - 0.035)", "0.05 + 0.02 + lh * floor(k / cols) + 0.03", -0.012], "count": "cells * 2", "moves": "drawer", "hide": ["bottom"], "material": "body", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": ["cw - 0.08", "i % 2 == 0 ? 0.006 : lh * 0.55", "i % 2 == 0 ? d - 0.09 : 0.008"], "at": ["-w / 2 + 0.01 + cw * (k % cols + 0.5)", "0.05 + 0.02 + lh * floor(k / cols) + 0.03", "i % 2 == 0 ? -0.012 : -d / 2 + 0.036"], "count": "cells * 2", "moves": "drawer", "hide": ["left", "right"], "material": "body", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / per)"}, {"id": "f", "is": "i % per"}], "size": ["cw - 0.1", "lh * 0.7", 0.01], "at": ["-w / 2 + 0.01 + cw * (k % cols + 0.5)", "0.05 + 0.02 + lh * floor(k / cols) + 0.037", "d / 2 - 0.075 - (d - 0.16) * f / per"], "count": "cells * per", "when": "f < per * full", "pick": "floor(rand(i) * 4)", "moves": "drawer", "hide": ["bottom"], "material": ["paper_manila", "book_teal", "paper_manila", "paper_blue"], "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / per)"}, {"id": "f", "is": "i % per"}], "size": [0.055, 0.018, 0.003], "at": ["-w / 2 + 0.01 + cw * (k % cols + 0.5) + (f % 3 - 1) * 0.09", "0.05 + 0.02 + lh * floor(k / cols) + 0.0365 + lh * 0.7", "d / 2 - 0.075 - (d - 0.16) * f / per"], "count": "cells * per", "when": "f < per * full", "moves": "drawer", "hide": ["bottom"], "material": "paper_white", "levels": [0, 0], "today": "skip"},
+  {"shape": "cyl", "size": [0.009, 0.005, 0.009], "at": ["-w / 2 + 0.01 + cw * (i + 1) - 0.045", "h - 0.02 - 0.055", "d / 2 - 0.0045"], "count": "cols", "turn": [90, 0, 0], "hide": ["bottom"], "material": "metal", "levels": [0, 0], "today": "skip"}
+ ],
+ "today": {"kind": "filing_cabinet", "set": {"w": 0.47, "d": 0.62, "h": 1.33}},
+ "moving": [
+  {"id": "drawer", "name": {"pt": "Gavetas", "en": "Drawers"}, "kind": "slide", "axis": [0, 0, 1], "each": "cells", "open": "d * 0.78", "seconds": 0.7}
+ ],
+ "anchors": [
+  {"id": "use", "kind": "stand", "at": ["-w / 2 + 0.01 + cw * (i + 0.5)", 0, "d / 2 + 0.45"], "face": 180, "count": "cols"},
+  {"id": "top", "kind": "surface", "at": [0, "h", 0], "face": 0, "when": "h < 1.45"}
+ ],
+ "facts": [
+  {"id": "drawers", "name": {"pt": "Gavetas", "en": "Drawers"}, "is": "cells", "unit": "count"}
+ ]
+}

@@ -1,5 +1,6 @@
 // Holds the interpreter to reference/golden.json, then builds and meshes every recipe of objects/objects.
 // Usage: city_objects_test [project folder] [another file in golden.json's form]
+#include <array>
 #include <algorithm>
 #include <atomic>
 #include <bit>
@@ -460,6 +461,44 @@ void cases() {
       }
       if (std::abs(front - 0.64) > 1e-4) fail(what + ": " + std::to_string(front) + " of it, 0.64 wanted");
     }
+  // A soft edge wider than the corner is round: the face still leaves its hole open.
+  for (const double round : {0.004, 0.01, 0.02, 0.03}) {
+    const std::string what = "a plate with an edge of " + std::to_string(round);
+    if (told(R"~({"shape": "prism", "size": [0.1], "points": [[0, 0, 0.01], [1, 0, 0.01], [1, 1, 0.01], [0, 1, 0.01]], "holes": [[[0.3, 0.3, 0.01], [0.7, 0.3, 0.01], [0.7, 0.7, 0.01], [0.3, 0.7, 0.01]]], "round": )~" + std::to_string(round) + R"~(, "material": "a", "levels": [0, 2]})~", built) == "fault") { fail(what + ": it cannot be built"); continue; }
+    if (mesh.make(built, 0)) { fail(what + ": it cannot be drawn"); continue; }
+    struct Spot { double x, y; };
+    const auto side = [](const Spot& a, const Spot& b, const Spot& q) { return (b.x - a.x) * (q.y - a.y) - (b.y - a.y) * (q.x - a.x); };
+    std::vector<std::array<Spot, 3>> faces;
+    for (const Bucket& b : mesh.buckets()) {
+      const auto p = b.position.all(), n = b.normal.all();
+      const auto index = b.index.all();
+      for (std::size_t k = 0; k + 2 < index.size(); k += 3) {
+        std::array<Spot, 3> t{};
+        bool up = true;
+        for (std::size_t w = 0; w < 3; ++w) {
+          const std::size_t v = index[k + w] * 3;
+          up = up && n[v + 2] > 0.99F;
+          t[w] = {p[v], p[v + 1]};
+        }
+        if (up && std::abs(side(t[0], t[1], t[2])) > 1e-12) faces.push_back(t);
+      }
+    }
+    const auto covered = [&](const Spot& q) {
+      return std::any_of(faces.begin(), faces.end(), [&](const std::array<Spot, 3>& t) {
+        const double u = side(t[0], t[1], q), v = side(t[1], t[2], q), w = side(t[2], t[0], q);
+        return (u > -1e-9 && v > -1e-9 && w > -1e-9) || (u < 1e-9 && v < 1e-9 && w < 1e-9);
+      });
+    };
+    int lost = 0, shut = 0;
+    for (int i = 0; i < 40; ++i)
+      for (int j = 0; j < 40; ++j) {
+        const Spot q{(i + 0.5) / 40, (j + 0.5) / 40};
+        const double far = std::max(std::abs(q.x - 0.5), std::abs(q.y - 0.5));
+        if (far < 0.198 && covered(q)) ++shut;
+        if (far > 0.202 + round && far < 0.498 - round && !covered(q)) ++lost;
+      }
+    if (lost || shut) fail(what + ": " + std::to_string(shut) + " places of its hole are shut, " + std::to_string(lost) + " of its face are missing");
+  }
   notes.clear();  // those of the recipes come next
 }
 

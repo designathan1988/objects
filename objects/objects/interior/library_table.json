@@ -1,0 +1,61 @@
+{
+ "id": "library_table",
+ "name": {"pt": "Mesa de leitura", "en": "Reading table"},
+ "group": "interior.school",
+ "place": "floor",
+ "source": "Medidas de mercado: mesa de leitura para biblioteca de 1,80 a 3,60 m por 1,10 a 1,40 m, 75 a 90 cm de borda por leitor, 76 cm de altura, uma luminária a cada 1,20 m com a luz abaixo dos olhos e tomadas na base",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 0.8, "back": 0.8},
+ "over": "lamps ? 0.36 : books_ ? 0.1 : 0.02",
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 1.2, "max": 5.4, "step": 0.001, "default": 2.4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.8, "max": 1.5, "step": 0.001, "default": 1.2, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.7, "max": 0.8, "step": 0.001, "default": 0.76, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "each", "name": {"pt": "Borda por leitor", "en": "Edge for each reader"}, "type": "length", "unit": "m", "min": 0.65, "max": 1.1, "step": 0.01, "default": 0.8},
+  {"id": "lamps", "name": {"pt": "Luminárias", "en": "Lamps"}, "type": "switch", "default": true},
+  {"id": "books_", "name": {"pt": "Livros sobre a mesa", "en": "Books on the table"}, "type": "switch", "default": true},
+  {"id": "top", "name": {"pt": "Tampo", "en": "Top"}, "type": "material", "kinds": ["stone", "wood", "metal"], "default": "walnut_warm"},
+  {"id": "wood", "name": {"pt": "Pés e travessas", "en": "Legs and rails"}, "type": "material", "kinds": ["wood", "paint", "metal"], "default": "walnut_warm"},
+  {"id": "shade", "name": {"pt": "Cúpulas", "en": "Lamp shades"}, "type": "material", "kinds": ["paint", "metal", "glass"], "default": "safety_green", "when": "lamps"},
+  {"id": "metal", "name": {"pt": "Luminárias e tomadas", "en": "Lamps and sockets"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass", "when": "lamps"}
+ ],
+ "let": [
+  {"id": "u", "is": "h - 0.036"},
+  {"id": "spans", "is": "max(1, ceil((w - 0.3) / 2.6))"},
+  {"id": "xl", "is": "w / 2 - 0.09"},
+  {"id": "sides_n", "is": "max(1, floor((w - 0.05) / each))"},
+  {"id": "lamps_n", "is": "max(1, round(w / 1.25))"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": [0.036], "points": [["-w / 2", "-d / 2", 0.03], ["w / 2", "-d / 2", 0.03], ["w / 2", "d / 2", 0.03], ["-w / 2", "d / 2", 0.03]], "at": [0, "h - 0.018", 0], "turn": [-90, 0, 0], "round": 0.005, "grain": "x", "material": "top", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.5", 0.0012, "d - 0.72"], "at": [0, "h - 0.0002", 0], "when": "d > 1.02", "hide": ["bottom"], "material": "leather_black", "levels": [0, 0]},
+  {"shape": "box", "size": [0.075, "u - 0.004", 0.075], "at": ["-xl + 2 * xl * floor(i / 2) / spans", 0.004, "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.09)"], "count": "(spans + 1) * 2", "taper": 0.72, "round": 0.004, "hide": ["top"], "grain": "y", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": [0.05, 0.0045, 0.05], "at": ["-xl + 2 * xl * floor(i / 2) / spans", 0, "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.09)"], "count": "(spans + 1) * 2", "hide": ["top"], "material": "rubber", "levels": [0, 0]},
+  {"shape": "box", "size": ["2 * xl / spans - 0.076", 0.09, 0.022], "at": ["-xl + 2 * xl / spans * (floor(i / 2) + 0.5)", "u - 0.0905", "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.075)"], "count": "spans * 2", "hide": ["left", "right", "top"], "grain": "x", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": [0.022, 0.09, "d - 0.256"], "at": ["-xl + 2 * xl * i / spans", "u - 0.0905", 0], "count": "spans + 1", "hide": ["front", "back", "top"], "grain": "z", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": [0.03, 0.05, "d - 0.24"], "at": ["-xl + 2 * xl * i / spans", 0.16, 0], "count": "spans + 1", "hide": ["front", "back"], "grain": "z", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": ["2 * xl - 0.03", 0.05, 0.03], "at": [0, 0.16, 0], "hide": ["left", "right"], "grain": "x", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [0.24, 0.022, 0.13], "at": ["(-w / 2 + w / lamps_n * (k + 0.5))", "h", 0], "count": "lamps_n", "round": 0.005, "material": "metal", "levels": [0, 1], "when": "lamps"},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}], "size": [0.007, 0.26, 0.007], "at": ["(-w / 2 + w / lamps_n * (floor(k / 2) + 0.5)) + (i % 2 == 0 ? -1 : 1) * 0.075", "h + 0.021", 0], "count": "lamps_n * 2", "hide": ["top", "bottom"], "material": "metal", "levels": [0, 1], "when": "lamps"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [0.16, 0.27, 0.012], "at": ["(-w / 2 + w / lamps_n * (k + 0.5))", "h", 0], "count": "lamps_n", "hide": ["top", "bottom"], "material": "metal", "levels": [2, 2], "when": "lamps"},
+  {"shape": "prism", "let": [{"id": "k", "is": "i"}], "size": [0.34], "points": [[0.068, 0.0], [0.0639, 0.0233], [0.0521, 0.0437], [0.034, 0.0589], [0.0118, 0.067], [-0.0118, 0.067], [-0.034, 0.0589], [-0.0521, 0.0437], [-0.0639, 0.0233], [-0.068, 0.0], [-0.0626, 0.0], [-0.0588, 0.0214], [-0.0479, 0.0402], [-0.0313, 0.0542], [-0.0109, 0.0616], [0.0109, 0.0616], [0.0313, 0.0542], [0.0479, 0.0402], [0.0588, 0.0214], [0.0626, 0.0]], "at": ["(-w / 2 + w / lamps_n * (k + 0.5))", "h + 0.265", 0], "turn": [0, -90, 0], "count": "lamps_n", "grain": "x", "material": "shade", "levels": [0, 2], "when": "lamps"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [0.3, 0.012, 0.03], "at": ["(-w / 2 + w / lamps_n * (k + 0.5))", "h + 0.281", 0], "count": "lamps_n", "hide": ["top"], "material": "lamp_strip", "levels": [0, 1], "when": "lamps"},
+  {"shape": "box", "size": [0.036, 0.0008, 0.036], "at": ["-w / 2 + w / lamps_n * (floor(i / 4) + 0.5) + (i % 2 == 0 ? -1 : 1) * 0.034", "h + 0.0218", "(floor(i / 2) % 2 == 0 ? 1 : -1) * 0.036"], "count": "lamps_n * 4", "hide": ["bottom"], "material": "plastic_black", "levels": [0, 0], "when": "lamps"},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}], "size": [0.004, 0.012, 0.004], "at": ["(-w / 2 + w / lamps_n * (k + 0.5)) + 0.105", "h + 0.02", 0.04], "count": "lamps_n", "hide": ["bottom"], "material": "steel", "levels": [0, 0], "when": "lamps"},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 1)"}], "size": [0.31, 0.003, 0.215], "at": ["(-w / 2 + w / sides_n * (floor(k / 2) + 0.5)) - 0.02", "h", "(k % 2 == 0 ? 1 : -1) * (d / 2 - 0.2)"], "round": 0.001, "count": "(sides_n * 2) * 1", "when": "(rand(k + 11) < 0.55) && (books_)", "material": "book_navy", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": [0.146, 0.011, 0.205], "at": ["((-w / 2 + w / sides_n * (floor(k / 2) + 0.5)) - 0.02) + ((i % 2 == 0 ? -1 : 1) * 0.0745)", "(h) + (0.0028)", "(k % 2 == 0 ? 1 : -1) * (d / 2 - 0.2)"], "round": 0.004, "count": "(sides_n * 2) * 2", "when": "(rand(k + 11) < 0.55) && (books_)", "material": "book_page", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 14)"}], "size": [0.108, 0.0006, 0.004], "at": ["((-w / 2 + w / sides_n * (floor(k / 2) + 0.5)) - 0.02) + ((i % 2 == 0 ? -1 : 1) * 0.0745)", "(h) + (0.0138)", "((k % 2 == 0 ? 1 : -1) * (d / 2 - 0.2)) + (-0.066 + 0.022 * floor((i % 14) / 2))"], "hide": ["bottom", "left", "right", "front", "back"], "count": "(sides_n * 2) * 14", "when": "(rand(k + 11) < 0.55) && (books_)", "material": "plastic_grey", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 3)"}], "size": ["0.15 + 0.03 * rand(i)", 0.028, "0.21 + 0.03 * rand(i + 9)"], "at": ["(-w / 2 + w / sides_n * (floor(k / 2) + 0.5)) + 0.27", "h + 0.0282 * (i % 3)", "(k % 2 == 0 ? 1 : -1) * (d / 2 - 0.3)"], "count": "sides_n * 6", "when": "(rand(k + 31) < 0.45) && (books_)", "round": 0.002, "turn": [0, "16 * rand(i + 20) - 8", 0], "pick": "floor(rand(i + 50) * 5)", "material": ["book_wine", "book_teal", "book_ochre", "book_rust", "book_bone"], "levels": [0, 0]}
+ ],
+ "lights": [
+  {"at": ["-w / 2 + w / lamps_n * (i + 0.5)", "h + 0.27", 0], "lumens": "lamps ? 450 : 0", "kelvin": 2900, "cone": 130, "count": "lamps_n"}
+ ],
+ "anchors": [
+  {"id": "reader", "kind": "sit_at", "at": ["-w / 2 + w / sides_n * (floor(i / 2) + 0.5)", 0, "(i % 2 == 0 ? 1 : -1) * (d / 2 + 0.22)"], "face": "i % 2 == 0 ? 180 : 0", "count": "sides_n * 2"},
+  {"id": "top", "kind": "surface", "at": [0, "h", "d * 0.3"], "face": 0},
+  {"id": "power", "kind": "power", "at": ["-w / 2 + w / lamps_n * (i + 0.5)", "h + 0.022", 0], "face": 0, "count": "lamps_n", "when": "lamps"}
+ ],
+ "facts": [
+  {"id": "readers", "name": {"pt": "Leitores", "en": "Readers"}, "is": "sides_n * 2", "unit": "count"}
+ ]
+}

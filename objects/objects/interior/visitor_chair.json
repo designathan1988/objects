@@ -1,0 +1,49 @@
+{
+ "id": "visitor_chair",
+ "name": {"pt": "Cadeira de visitante", "en": "Visitor chair"},
+ "group": "interior.office",
+ "place": "floor",
+ "source": "Medidas de mercado: assento a 45 cm por 45 a 50 cm, encosto até 80 a 88 cm, tubo de aço de 25 mm dobrado, braço a 65 cm do piso",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 0.45},
+ "over": 0.03,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.48, "max": 0.68, "step": 0.001, "default": 0.55, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.5, "max": 0.7, "step": 0.001, "default": 0.58, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.76, "max": 0.95, "step": 0.001, "default": 0.84, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "sit", "name": {"pt": "Altura do assento", "en": "Seat height"}, "type": "length", "unit": "m", "min": 0.42, "max": 0.48, "step": 0.005, "default": 0.45},
+  {"id": "base", "name": {"pt": "Base", "en": "Base"}, "type": "choice", "default": "canti", "options": [{"id": "canti", "name": {"pt": "Balanço em S", "en": "Cantilever"}}, {"id": "legs", "name": {"pt": "Quatro pés", "en": "Four legs"}}, {"id": "sled", "name": {"pt": "Trenó", "en": "Sled"}}]},
+  {"id": "seat_", "name": {"pt": "Assento e encosto", "en": "Seat and back"}, "type": "choice", "default": "soft", "options": [{"id": "soft", "name": {"pt": "Estofados", "en": "Upholstered"}}, {"id": "shell", "name": {"pt": "Concha lisa", "en": "Plain shell"}}]},
+  {"id": "arms", "name": {"pt": "Braços", "en": "Arms"}, "type": "switch", "default": true},
+  {"id": "cloth", "name": {"pt": "Tecido", "en": "Fabric"}, "type": "material", "kinds": ["fabric", "leather"], "default": "cloth_navy", "when": "seat_ == 0"},
+  {"id": "shell", "name": {"pt": "Concha", "en": "Shell"}, "type": "material", "kinds": ["wood", "plastic", "paint"], "default": "beech", "when": "seat_ == 1"},
+  {"id": "metal", "name": {"pt": "Tubo", "en": "Tube"}, "type": "material", "kinds": ["metal", "paint"], "default": "chrome"}
+ ],
+ "let": [
+  {"id": "low", "is": "sit - 0.071"},
+  {"id": "lean", "is": "8"},
+  {"id": "zf", "is": "d / 2 - 0.022"},
+  {"id": "zr", "is": "-d / 2 + 0.014"},
+  {"id": "zs", "is": "-d / 2 + 0.014 + (h - 0.05 - low) * tan(lean)"},
+  {"id": "zt", "is": "zs - (h - 0.05 - low) * tan(lean)"}
+ ],
+ "parts": [
+  {"shape": "tube", "path": [["-(w / 2 - 0.013)", "h - 0.05", "zt"], ["-(w / 2 - 0.013)", "low", "zs"], ["-(w / 2 - 0.013)", "low", "zf"], ["-(w / 2 - 0.013)", 0.018, "zf - 0.03"], ["-(w / 2 - 0.013)", 0.018, "zr"], ["(w / 2 - 0.013)", 0.018, "zr"], ["(w / 2 - 0.013)", 0.018, "zf - 0.03"], ["(w / 2 - 0.013)", "low", "zf"], ["(w / 2 - 0.013)", "low", "zs"], ["(w / 2 - 0.013)", "h - 0.05", "zt"]], "at": [0, 0, 0], "radius": 0.0125, "bend": 0.055, "material": "metal", "levels": [0, 2], "when": "base == 0"},
+  {"shape": "box", "size": [0.028, 0.0055, 0.06], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.013)", 0, "i < 2 ? zf - 0.11 : zr + 0.1"], "count": 4, "material": "rubber", "levels": [0, 0], "when": "base == 0"},
+  {"shape": "tube", "path": [[0, "h - 0.05", "zt"], [0, "low", "zs"], [0, "low", "zf - 0.02"], [0, "base == 1 ? 0.006 : 0.012", "zf"]], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.013)", 0, 0], "radius": 0.0115, "count": 2, "bend": 0.045, "material": "metal", "levels": [0, 2], "when": "base > 0"},
+  {"shape": "tube", "path": [[0, "low - 0.012", "zs + 0.09"], [0, "base == 1 ? 0.006 : 0.012", "zr"]], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.013)", 0, 0], "radius": 0.0115, "count": 2, "material": "metal", "levels": [0, 2], "when": "base > 0"},
+  {"shape": "box", "size": [0.022, 0.016, "zf - zr"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.013)", 0.004, "(zf + zr) / 2"], "count": "base == 2 ? 2 : 0", "round": 0.004, "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.016, 0.02, 0.016], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.013)", 0, "i < 2 ? zf : zr"], "count": "base == 1 ? 4 : 0", "hide": ["bottom"], "material": "rubber", "levels": [0, 0]},
+  {"shape": "box", "size": [0.024, 0.0045, 0.03], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.013)", 0, "i < 2 ? zf - 0.05 : zr + 0.05"], "count": "base == 2 ? 4 : 0", "hide": ["top"], "material": "rubber", "levels": [0, 0]},
+  {"shape": "tube", "path": [["-(w / 2 - 0.013)", 0, 0], ["(w / 2 - 0.013)", 0, 0]], "at": [0, "low", "i == 0 ? zs + 0.05 : zf - 0.09"], "radius": 0.0095, "count": 2, "material": "metal", "levels": [0, 1]},
+  {"shape": "puff", "size": ["w - 0.02", 0.058, "zf - zs"], "at": [0, "sit - 0.058", "(zf + zs) / 2 + 0.018"], "round": "min(0.045, min(0.058, zf - zs) * 0.42)", "crown": 0.014, "seam": 0.0035, "material": "cloth", "levels": [0, 2], "when": "seat_ == 0"},
+  {"shape": "puff", "size": ["w - 0.05", "h - sit - 0.09", 0.042], "at": [0, "sit + 0.088", "zs + 0.002 - (h - sit - 0.09) * 0.62 * tan(lean)"], "round": "min(0.045, min(h - sit - 0.09, 0.042) * 0.42)", "crown": 0.01, "seam": 0.0035, "turn": ["-lean", 0, 0], "material": "cloth", "levels": [0, 2], "when": "seat_ == 0"},
+  {"shape": "prism", "size": [0.012], "points": [["-w / 2 + 0.01", "-zf - 0.012", 0.06], ["w / 2 - 0.01", "-zf - 0.012", 0.06], ["w / 2 - 0.03", "-zs - 0.03", 0.04], ["-w / 2 + 0.03", "-zs - 0.03", 0.04]], "at": [0, "low + 0.0195", 0], "turn": [-90, 0, 0], "round": 0.003, "grain": "x", "material": "shell", "levels": [0, 2], "when": "seat_ == 1"},
+  {"shape": "prism", "size": [0.012], "points": [["-(w - 0.06) / 2", 0, 0.08], ["(w - 0.06) / 2", 0, 0.08], ["(w - 0.06) / 2", "h - sit - 0.1", 0.08], ["-(w - 0.06) / 2", "h - sit - 0.1", 0.08]], "at": [0, "sit + 0.1", "zs + 0.0178 - (0.1 + sit - low) * tan(lean)"], "turn": ["-lean", 0, 0], "round": 0.003, "grain": "x", "material": "shell", "levels": [0, 2], "when": "seat_ == 1"},
+  {"shape": "tube", "path": [[0, "low", "zf - 0.1"], [0, "sit + 0.195", "zf - 0.11"], [0, "sit + 0.2", "zs - 0.27 * tan(lean)"]], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.013)", 0, 0], "radius": 0.0105, "count": 2, "bend": 0.05, "material": "metal", "levels": [0, 2], "when": "arms"},
+  {"shape": "box", "size": [0.046, 0.02, "zf - zs - 0.17"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.013)", "sit + 0.205", "(zf + zs) / 2 - 0.045"], "count": 2, "round": 0.007, "material": "plastic_black", "levels": [0, 2], "when": "arms"}
+ ],
+ "anchors": [
+  {"id": "seat", "kind": "sit", "at": [0, "sit", "(zf + zs) / 2"], "face": 0}
+ ]
+}

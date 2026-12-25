@@ -1,0 +1,111 @@
+{
+ "pupil_desk": {
+  "shot": {
+   "azimuth": 210,
+   "raise": 22
+  }
+ },
+ "pupil_chair": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 14
+  }
+ },
+ "desk_set": {
+  "shot": {
+   "azimuth": 146,
+   "raise": 20
+  }
+ },
+ "teacher_table": {
+  "shot": {
+   "azimuth": 210,
+   "raise": 22,
+   "open": {
+    "drawer:0": 0.6
+   }
+  }
+ },
+ "blackboard": {
+  "shot": {
+   "azimuth": 12,
+   "raise": 4
+  }
+ },
+ "lectern": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 14
+  }
+ },
+ "school_locker": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 10,
+   "open": {
+    "door:1": 0.9,
+    "door:6": 0.9
+   }
+  }
+ },
+ "lab_bench": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 20
+  }
+ },
+ "fume_hood": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 10,
+   "on": true,
+   "open": {
+    "sash": 0.7
+   }
+  }
+ },
+ "cafeteria_table": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 22
+  }
+ },
+ "art_easel": {
+  "shot": {
+   "azimuth": 24,
+   "raise": 10
+  }
+ },
+ "globe": {
+  "shot": {
+   "azimuth": 24,
+   "raise": 14
+  }
+ },
+ "library_shelf": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 12
+  }
+ },
+ "library_table": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 20,
+   "on": true
+  }
+ },
+ "book_cart": {
+  "shot": {
+   "azimuth": 32,
+   "raise": 14
+  }
+ },
+ "reading_nook": {
+  "shot": {
+   "azimuth": 22,
+   "raise": 8,
+   "on": true
+  }
+ }
+}

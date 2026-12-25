@@ -1,0 +1,64 @@
+{
+ "id": "school_locker",
+ "name": {"pt": "Armário escolar", "en": "School locker"},
+ "group": "interior.school",
+ "place": "floor",
+ "source": "Medidas de mercado: armário escolar de aço de 1,60 a 1,90 m de altura por 45 cm de fundo, portas de 30 cm em duas a quatro alturas, furos de ventilação de 13 mm, fechadura individual, banco opcional a 42 cm",
+ "box": ["w", "h", "d + seat_d"],
+ "clear": {"front": 0.7},
+ "over": 0.03,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.3, "max": 4.5, "step": 0.001, "default": 1.24, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade do armário", "en": "Locker depth"}, "type": "length", "unit": "m", "min": 0.35, "max": 0.55, "step": 0.001, "default": 0.45, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.2, "max": 2.1, "step": 0.001, "default": 1.85, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "wide", "name": {"pt": "Largura de cada porta", "en": "Door width"}, "type": "length", "unit": "m", "min": 0.26, "max": 0.42, "step": 0.005, "default": 0.31},
+  {"id": "tiers", "name": {"pt": "Portas em cada coluna", "en": "Doors in each column"}, "type": "count", "unit": "count", "min": 1, "max": 4, "step": 1, "default": 2},
+  {"id": "bench", "name": {"pt": "Banco na frente", "en": "Bench in front"}, "type": "switch", "default": false},
+  {"id": "body", "name": {"pt": "Corpo", "en": "Body"}, "type": "material", "kinds": ["metal", "paint"], "default": "lacquer_white"},
+  {"id": "front", "name": {"pt": "Portas", "en": "Doors"}, "type": "material", "kinds": ["metal", "paint"], "default": "lacquer_blue"},
+  {"id": "front_b", "name": {"pt": "Portas alternadas", "en": "Every other door"}, "type": "material", "kinds": ["metal", "paint"], "default": "safety_yellow"},
+  {"id": "metal", "name": {"pt": "Puxadores", "en": "Handles"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed"},
+  {"id": "wood", "name": {"pt": "Banco", "en": "Bench"}, "type": "material", "kinds": ["wood"], "default": "beech", "when": "bench"}
+ ],
+ "let": [
+  {"id": "foot", "is": "bench ? 0.36 : 0.12"},
+  {"id": "slope", "is": "0"},
+  {"id": "seat_d", "is": "bench ? 0.38 : 0"},
+  {"id": "posts", "is": "max(1, ceil(w / 1.3))"},
+  {"id": "cols", "is": "max(1, round(w / wide))"},
+  {"id": "cw", "is": "(w - 0.02) / cols"},
+  {"id": "th", "is": "(h - foot - slope - 0.02) / tiers"},
+  {"id": "cells", "is": "cols * tiers"},
+  {"id": "slits", "is": "2 * clamp(floor(150 / cells), 1, 5)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["0.02", "h - foot - slope", "d - 0.02"], "at": ["-(w) / 2 + 0.02 / 2 + (((w) - 0.02) / (cols)) * i", "foot", "(-seat_d / 2)"], "count": "(cols) + 1", "round": "i == 0 || i == n - 1 ? 0.003 : 0", "grain": "y", "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["(w) - 2 * 0.02", "0.02", "(d - 0.02) - 0.002"], "at": [0, "(foot) + (((h - foot - slope) - 0.02) * i)", "(-seat_d / 2)"], "count": 2, "hide": ["left", "right"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["(w) - 2 * 0.02", 0.012, "(d - 0.02) - 0.04"], "at": [0, "(foot) + (((h - foot - slope) - 0.02) / (tiers) * (i + 1) + 0.008)", "(-0.01) + (-seat_d / 2)"], "count": "(tiers) - 1", "hide": ["left", "right"], "material": "body", "levels": [0, 1]},
+  {"shape": "box", "size": ["(w) - 2 * 0.02", "(h - foot - slope) - 2 * 0.02", 0.006], "at": [0, "(foot) + (0.02)", "(-(d - 0.02) / 2 + 0.006) + (-seat_d / 2)"], "hide": ["left", "right", "top", "bottom"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["cw - 0.012", "th - 0.008 - 0.02 / tiers", 0.018], "at": ["(-w / 2 + 0.01 + cw * (k % cols + 0.5))", "foot + 0.02 + th * floor(k / cols) + 0.004", "(d / 2 - 0.011) + (-seat_d / 2)"], "count": "cells", "round": 0.0025, "moves": "door", "pick": "k % 2 + floor(k / cols)", "material": ["front", "front_b"], "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 15)"}], "size": [0.013, 0.013, 0.0008], "at": ["(-w / 2 + 0.01 + cw * (k % cols + 0.5)) + 0.032 * (i % 15 % 5 - 2) * min(1, cw / 0.26)", "foot + 0.02 + th * floor(k / cols) + th - 0.066 - 0.03 * floor(i % 15 / 5)", "(d / 2 - 0.0017) + (-seat_d / 2)"], "count": "cells < 13 ? cells * 15 : 0", "moves": "door", "hide": ["back", "left", "right", "top", "bottom"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 3)"}], "size": ["cw * 0.4", 0.006, 0.0008], "at": ["(-w / 2 + 0.01 + cw * (k % cols + 0.5))", "foot + 0.02 + th * floor(k / cols) + th - 0.07 - 0.02 * (i % 3)", "(d / 2 - 0.0017) + (-seat_d / 2)"], "count": "cells < 13 ? 0 : cells * 3", "moves": "door", "hide": ["back", "left", "right", "top", "bottom"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [0.05, 0.03, 0.0015], "at": ["(-w / 2 + 0.01 + cw * (k % cols + 0.5))", "foot + 0.02 + th * floor(k / cols) + th * 0.72", "(d / 2 - 0.0014) + (-seat_d / 2)"], "count": "cells", "moves": "door", "hide": ["back"], "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 7)"}, {"id": "g", "is": "i % 7"}, {"id": "f", "is": "k % 2"}, {"id": "o", "is": "floor(k / 2)"}, {"id": "q", "is": "f == 0 ? floor((o + 1) / 10) : (o + 1) % 10"}, {"id": "code", "is": "q == 0 ? 63 : q == 1 ? 6 : q == 2 ? 91 : q == 3 ? 79 : q == 4 ? 102 : q == 5 ? 109 : q == 6 ? 125 : q == 7 ? 7 : q == 8 ? 127 : 111"}], "size": ["(g == 1 || g == 2 || g == 4 || g == 5) ? 0.0018 : 0.0072", "(g == 1 || g == 2 || g == 4 || g == 5) ? 0.0072 : 0.0018", 0.001], "at": ["((-w / 2 + 0.01 + cw * (o % cols + 0.5)) + (f - 0.5) * 0.02) + ((g == 1 || g == 2 ? 0.5 : g == 4 || g == 5 ? -0.5 : 0) * 0.009)", "(foot + 0.02 + th * floor(o / cols) + th * 0.72 + 0.006) + ((g == 0 ? 1.9 : g == 6 ? 0.9 : g == 3 ? -0.1 : g == 1 || g == 5 ? 1.1 : 0.1) * 0.009)", "(d / 2 - 0.0002) + (-seat_d / 2)"], "count": "((cells < 11 ? cells * 2 : 0)) * 7", "when": "floor(code / pow(2, g)) % 2 == 1", "hide": ["back", "left", "right", "top", "bottom"], "moves": "door", "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [0.022, 0.09, 0.012], "at": ["(-w / 2 + 0.01 + cw * (k % cols + 0.5)) + cw * 0.5 - 0.032", "foot + 0.02 + th * floor(k / cols) + th * 0.5 - 0.045", "(d / 2 + 0.004) + (-seat_d / 2)"], "count": "cells", "round": 0.003, "moves": "door", "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}], "size": [0.0085, 0.006, 0.0085], "at": ["(-w / 2 + 0.01 + cw * (k % cols + 0.5)) + cw * 0.5 - 0.032", "foot + 0.02 + th * floor(k / cols) + th * 0.5 - 0.075", "(d / 2 + 0.001) + (-seat_d / 2)"], "count": "cells", "moves": "door", "turn": [90, 0, 0], "hide": ["bottom"], "material": "metal", "levels": [0, 0]},
+  {"shape": "puff", "let": [{"id": "k", "is": "i"}], "size": ["min(cw - 0.06, 0.27)", "min(0.36, th - 0.14)", "min(0.2, d - 0.16)"], "at": ["(-w / 2 + 0.01 + cw * (k % cols + 0.5))", "foot + 0.02 + th * floor(k / cols) + 0.0005", "(-0.02) + (-seat_d / 2)"], "count": "cells < 13 ? cells : 0", "when": "rand(k + 5) < 0.55", "round": 0.05, "crown": 0.02, "pick": "floor(rand(k + 30) * 5)", "material": ["cloth_navy", "cloth_terracotta", "cloth_olive", "cloth_mustard", "cloth_wine"], "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 5)"}], "size": [0.03, "min(0.23, th - 0.09)", 0.17], "at": ["(-w / 2 + 0.01 + cw * (k % cols + 0.5)) - cw * 0.34 + 0.034 * (i % 5)", "foot + 0.02 + th * floor(k / cols) + 0.0005", "(-0.01) + (-seat_d / 2)"], "count": "cells < 13 ? cells * 5 : 0", "when": "rand(k + 5) >= 0.55", "round": 0.002, "pick": "floor(rand(i) * 5)", "material": ["book_navy", "book_ochre", "book_teal", "book_wine", "book_bone"], "levels": [0, 0]},
+  {"shape": "box", "size": [0.035, "foot - 0.004", 0.035], "at": ["-w / 2 + 0.03 + (w - 0.06) * floor(i / 2) / posts", 0.004, "((i % 2 == 0 ? -1 : 1) * (d / 2 - 0.04)) + (-seat_d / 2)"], "count": "posts * 2 + 2", "hide": ["top"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": [0.042, 0.0045, 0.042], "at": ["-w / 2 + 0.03 + (w - 0.06) * floor(i / 2) / posts", 0, "((i % 2 == 0 ? -1 : 1) * (d / 2 - 0.04)) + (-seat_d / 2)"], "count": "posts * 2 + 2", "hide": ["top"], "material": "rubber", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.02", 0.03, 0.105], "at": [0, 0.39, "d / 2 - seat_d / 2 + 0.085 + 0.112 * i"], "count": 3, "round": 0.006, "grain": "x", "material": "wood", "levels": [0, 2], "when": "bench"},
+  {"shape": "tube", "path": [[0, 0.374, -0.02], [0, 0.374, "seat_d - 0.03"], [0, 0.006, "seat_d - 0.05"]], "at": ["-w / 2 + 0.05 + (w - 0.1) * i / posts", 0, "d / 2 - seat_d / 2 + 0.02"], "radius": 0.016, "count": "posts + 1", "bend": 0.05, "material": "body", "levels": [0, 2], "when": "bench"},
+  {"shape": "cyl", "size": [0.019, 0.02, 0.019], "at": ["-w / 2 + 0.05 + (w - 0.1) * i / posts", 0, "d / 2 + seat_d / 2 - 0.03"], "count": "posts + 1", "material": "rubber", "levels": [0, 0], "when": "bench"}
+ ],
+ "moving": [
+  {"id": "door", "name": {"pt": "Portas", "en": "Doors"}, "kind": "hinge", "axis": [0, 1, 0], "each": "cells", "at": ["-w / 2 + 0.016 + cw * (i % cols)", 0, "d / 2 - 0.004 - seat_d / 2"], "open": -95, "seconds": 0.6}
+ ],
+ "anchors": [
+  {"id": "use", "kind": "stand", "at": ["-w / 2 + 0.01 + cw * (i + 0.5)", 0, "d / 2 + seat_d / 2 + 0.4"], "face": 180, "count": "cols"},
+  {"id": "sit", "kind": "sit", "at": ["-w / 2 + w / max(1, floor(w / 0.6)) * (i + 0.5)", 0.42, "d / 2 + 0.02"], "face": 0, "count": "max(1, floor(w / 0.6))", "when": "bench"}
+ ],
+ "facts": [
+  {"id": "doors", "name": {"pt": "Portas", "en": "Doors"}, "is": "cells", "unit": "count"}
+ ]
+}

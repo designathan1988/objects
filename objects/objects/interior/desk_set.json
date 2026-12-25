@@ -1,0 +1,66 @@
+{
+ "id": "desk_set",
+ "name": {"pt": "Conjunto escolar", "en": "School desk set"},
+ "group": "interior.school",
+ "place": "floor",
+ "source": "ABNT NBR 14006 (móveis escolares): conjunto aluno por estatura: tamanho 1 (93 cm a 1,16 m) com assento a 26 e mesa a 46 cm; 3 (1,19 a 1,42 m) com 35 e 59; 4 (1,33 a 1,59 m) com 38 e 64; 5 (1,46 a 1,76 m) com 43 e 71; 6 (1,59 a 1,88 m) com 46 e 76 cm. Medidas de mercado: tampo de 60 x 45 cm",
+ "box": ["w", "max(ht, hb)", "d"],
+ "fixed": "y",
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.58, "max": 2.8, "step": 0.001, "default": 0.62, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.9, "max": 1.15, "step": 0.001, "default": 0.98, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "size", "name": {"pt": "Tamanho", "en": "Size"}, "type": "choice", "default": "s5", "options": [{"id": "s1", "name": {"pt": "1: de 0,93 a 1,16 m", "en": "1: 0.93 to 1.16 m"}}, {"id": "s3", "name": {"pt": "3: de 1,19 a 1,42 m", "en": "3: 1.19 to 1.42 m"}}, {"id": "s4", "name": {"pt": "4: de 1,33 a 1,59 m", "en": "4: 1.33 to 1.59 m"}}, {"id": "s5", "name": {"pt": "5: de 1,46 a 1,76 m", "en": "5: 1.46 to 1.76 m"}}, {"id": "s6", "name": {"pt": "6: de 1,59 a 1,88 m", "en": "6: 1.59 to 1.88 m"}}]},
+  {"id": "shelf", "name": {"pt": "Porta-livros", "en": "Book shelf"}, "type": "switch", "default": true},
+  {"id": "work", "name": {"pt": "Caderno e lápis", "en": "Notebook and pencil"}, "type": "switch", "default": true},
+  {"id": "shell", "name": {"pt": "Assento e borda", "en": "Seat and edge band"}, "type": "material", "kinds": ["plastic", "paint", "wood"], "default": "plastic_green"},
+  {"id": "top", "name": {"pt": "Tampo", "en": "Top"}, "type": "material", "kinds": ["wood", "paint"], "default": "lacquer_white"},
+  {"id": "metal", "name": {"pt": "Tubo", "en": "Tube"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite"}
+ ],
+ "let": [
+  {"id": "ht", "is": "size == 0 ? 0.46 : size == 1 ? 0.59 : size == 2 ? 0.64 : size == 3 ? 0.71 : 0.76"},
+  {"id": "sit", "is": "size == 0 ? 0.26 : size == 1 ? 0.35 : size == 2 ? 0.38 : size == 3 ? 0.43 : 0.46"},
+  {"id": "hb", "is": "sit * 1.45 + 0.155"},
+  {"id": "back_y", "is": "clamp((hb - sit) * 0.36, 0.08, 0.16)"},
+  {"id": "places", "is": "max(1, floor(w / 0.58))"},
+  {"id": "pw", "is": "w / places"},
+  {"id": "td", "is": "0.45"},
+  {"id": "zt", "is": "d / 2 - td / 2 - 0.004"},
+  {"id": "zs", "is": "-d / 2 + 0.03 + (hb - sit) * tan(8)"},
+  {"id": "xl", "is": "min(pw - 0.03, 0.75) / 2 - 0.04"},
+  {"id": "xc", "is": "min(pw - 0.2, 0.4) / 2 - 0.035"}
+ ],
+ "parts": [
+  {"shape": "prism", "let": [{"id": "k", "is": "i"}], "size": [0.0188], "points": [["-(min(pw - 0.03, 0.75)) / 2", "-(td) / 2", 0.04], ["(min(pw - 0.03, 0.75)) / 2", "-(td) / 2", 0.04], ["(min(pw - 0.03, 0.75)) / 2", "(td) / 2", 0.04], ["-(min(pw - 0.03, 0.75)) / 2", "(td) / 2", 0.04]], "at": ["(-w / 2 + pw * (k + 0.5))", "ht - 0.022 + (0.0188) / 2", "zt"], "turn": [-90, 0, 0], "round": 0.004, "count": "places", "material": "shell", "levels": [0, 2]},
+  {"shape": "prism", "let": [{"id": "k", "is": "i"}], "size": [0.0014], "points": [["-((min(pw - 0.03, 0.75)) - 0.007) / 2", "-((td) - 0.007) / 2", 0.037], ["((min(pw - 0.03, 0.75)) - 0.007) / 2", "-((td) - 0.007) / 2", 0.037], ["((min(pw - 0.03, 0.75)) - 0.007) / 2", "((td) - 0.007) / 2", 0.037], ["-((min(pw - 0.03, 0.75)) - 0.007) / 2", "((td) - 0.007) / 2", 0.037]], "at": ["(-w / 2 + pw * (k + 0.5))", "ht - 0.022 + 0.018600000000000002 + (0.0014) / 2", "zt"], "turn": [-90, 0, 0], "grain": "x", "count": "places", "material": "top", "levels": [0, 2]},
+  {"shape": "prism", "let": [{"id": "k", "is": "i"}], "size": [0.013], "points": [["-(min(pw - 0.2, 0.4)) / 2 + 0.012", "-(-d / 2 + 0.42)", 0.055], ["(min(pw - 0.2, 0.4)) / 2 - 0.012", "-(-d / 2 + 0.42)", 0.055], ["(min(pw - 0.2, 0.4)) / 2 - 0.02", "-(zs + 0.03)", 0.07], ["-(min(pw - 0.2, 0.4)) / 2 + 0.02", "-(zs + 0.03)", 0.07]], "at": ["(-w / 2 + pw * (k + 0.5))", "sit - 0.013 + (0.013) / 2", 0], "turn": [-90, 0, 0], "round": 0.004, "grain": "x", "count": "places", "material": "shell", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["(min(pw - 0.2, 0.4)) - 0.13", 0.014, 0.012], "at": ["(-w / 2 + pw * (k + 0.5))", "sit - 0.0225", "(-d / 2 + 0.42) + (-0.008)"], "round": 0.005, "count": "places", "material": "shell", "levels": [0, 0]},
+  {"shape": "prism", "let": [{"id": "k", "is": "i"}], "size": [0.012], "points": [["-(min(pw - 0.2, 0.4)) / 2 + 0.02", 0, 0.06], ["(min(pw - 0.2, 0.4)) / 2 - 0.02", 0, 0.06], ["(min(pw - 0.2, 0.4)) / 2 - 0.028", "hb - sit - back_y", 0.06], ["-(min(pw - 0.2, 0.4)) / 2 + 0.028", "hb - sit - back_y", 0.06]], "at": ["(-w / 2 + pw * (k + 0.5))", "sit + back_y", "zs + 0.03 - (back_y + 0.02) * tan(8) + 0.0175"], "turn": ["-(8)", 0, 0], "round": 0.004, "grain": "x", "holes": [[[-0.05, "(hb - sit - back_y) - 0.052", 0.011], [0.05, "(hb - sit - back_y) - 0.052", 0.011], [0.05, "(hb - sit - back_y) - 0.028", 0.011], [-0.05, "(hb - sit - back_y) - 0.028", 0.011]]], "count": "places", "material": "shell", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, 0.017, "-d / 2 + 0.02"], [0, 0.017, "d / 2 - 0.02"]], "at": ["-w / 2 + pw * (floor(i / 2) + 0.5) + (i % 2 == 0 ? -1 : 1) * xl", 0, 0], "radius": 0.015, "count": "places * 2", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, 0.02, "zt + 0.06"], [0, "ht - 0.036", "zt + 0.03"]], "at": ["-w / 2 + pw * (floor(i / 2) + 0.5) + (i % 2 == 0 ? -1 : 1) * xl", 0, 0], "radius": 0.013, "count": "places * 2", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, "ht - 0.035", "zt - td / 2 + 0.05"], [0, "ht - 0.035", "zt + td / 2 - 0.05"]], "at": ["-w / 2 + pw * (floor(i / 2) + 0.5) + (i % 2 == 0 ? -1 : 1) * xl", 0, 0], "radius": 0.012, "count": "places * 2", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [[0, "hb - 0.07", "zs - (hb - 0.07 - sit) * tan(8)"], [0, "sit - 0.026", "zs"], [0, "sit - 0.026", "-d / 2 + 0.36"]], "at": ["-w / 2 + pw * (floor(i / 2) + 0.5) + (i % 2 == 0 ? -1 : 1) * xc", 0, 0], "radius": 0.011, "count": "places * 2", "bend": 0.035, "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "q", "is": "i % 2 == 0 ? -1 : 1"}], "path": [["q * xl", 0.02, "-d / 2 + 0.17"], ["q * xc", "sit * 0.55", "-d / 2 + 0.2"], ["q * xc", "sit - 0.026", "-d / 2 + 0.22"]], "at": ["-w / 2 + pw * (floor(i / 2) + 0.5)", 0, 0], "radius": 0.012, "count": "places * 2", "bend": 0.05, "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [["-xl", 0, 0], ["xl", 0, 0]], "at": ["-w / 2 + pw * (floor(i / 2) + 0.5)", "i % 2 == 0 ? 0.017 : ht * 0.42", "i % 2 == 0 ? d / 2 - 0.05 : zt + 0.044"], "radius": 0.0095, "count": "places * 2", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [["-xc", 0, 0], ["xc", 0, 0]], "at": ["-w / 2 + pw * (floor(i / 2) + 0.5)", "sit - 0.026", "i % 2 == 0 ? -d / 2 + 0.33 : zs + 0.05"], "radius": 0.0095, "count": "places * 2", "material": "metal", "levels": [0, 0]},
+  {"shape": "tube", "path": [["xl", 0, 0], ["pw - xl", 0, 0]], "at": ["-w / 2 + pw * (i + 0.5)", 0.017, "zt + 0.06"], "radius": 0.012, "count": "places - 1", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "j", "is": "floor(i / 2)"}], "size": [0.036, 0.012, 0.05], "at": ["-w / 2 + pw * (floor(j / 2) + 0.5) + (j % 2 == 0 ? -1 : 1) * xl", 0, "i % 2 == 0 ? -d / 2 + 0.045 : d / 2 - 0.045"], "count": "places * 4", "round": 0.003, "material": "rubber", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["2 * xl - 0.03", 0.003, "td * 0.62"], "at": ["(-w / 2 + pw * (k + 0.5))", "ht - 0.15", "zt + td * 0.1"], "count": "places", "material": "metal", "levels": [0, 2], "when": "shelf"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["2 * xl - 0.03", 0.05, 0.003], "at": ["(-w / 2 + pw * (k + 0.5))", "ht - 0.15", "zt + td * 0.41"], "count": "places", "material": "metal", "levels": [0, 1], "when": "shelf"},
+  {"shape": "box", "size": [0.003, 0.118, "td * 0.62"], "at": ["-w / 2 + pw * (floor(i / 2) + 0.5) + (i % 2 == 0 ? -1 : 1) * (xl - 0.015)", "ht - 0.15", "zt + td * 0.1"], "count": "places * 2", "hide": ["top"], "material": "metal", "levels": [0, 1], "when": "shelf"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [0.17, 0.03, 0.2], "at": ["(-w / 2 + pw * (k + 0.5)) - 0.08", "ht - 0.1468", "zt + td * 0.12"], "count": "work ? places : 0", "round": 0.002, "faces": {"back": "book_page"}, "pick": "k", "material": ["book_rust", "book_navy", "book_ochre"], "levels": [0, 0], "when": "shelf"},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 1)"}], "size": [0.31, 0.003, 0.215], "at": ["(-w / 2 + pw * (k + 0.5)) - 0.03", "ht", "zt - 0.04"], "round": 0.001, "count": "(places) * 1", "material": "book_wine", "levels": [0, 0], "when": "work"},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": [0.146, 0.011, 0.205], "at": ["((-w / 2 + pw * (k + 0.5)) - 0.03) + ((i % 2 == 0 ? -1 : 1) * 0.0745)", "(ht) + (0.0028)", "zt - 0.04"], "round": 0.004, "count": "(places) * 2", "material": "book_page", "levels": [0, 0], "when": "work"},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 14)"}], "size": [0.108, 0.0006, 0.004], "at": ["((-w / 2 + pw * (k + 0.5)) - 0.03) + ((i % 2 == 0 ? -1 : 1) * 0.0745)", "(ht) + (0.0138)", "(zt - 0.04) + (-0.066 + 0.022 * floor((i % 14) / 2))"], "hide": ["bottom", "left", "right", "front", "back"], "count": "(places) * 14", "material": "plastic_grey", "levels": [0, 0], "when": "work"},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}], "size": [0.0036, 0.15, 0.0036], "at": ["(-w / 2 + pw * (k + 0.5)) + 0.18", "ht - 0.0712", "zt - 0.03"], "count": "places", "turn": [90, 12, 0], "material": "plastic_yellow", "levels": [0, 0], "when": "work"}
+ ],
+ "anchors": [
+  {"id": "seat", "kind": "sit", "at": ["-w / 2 + pw * (i + 0.5)", "sit", "-d / 2 + 0.26"], "face": 0, "count": "places"},
+  {"id": "top", "kind": "surface", "at": ["-w / 2 + pw * 0.5", "ht", "zt"], "face": 0}
+ ],
+ "facts": [
+  {"id": "places", "name": {"pt": "Alunos", "en": "Pupils"}, "is": "places", "unit": "count"},
+  {"id": "seat_h", "name": {"pt": "Altura do assento", "en": "Seat height"}, "is": "sit", "unit": "m"},
+  {"id": "table_h", "name": {"pt": "Altura da mesa", "en": "Table height"}, "is": "ht", "unit": "m"}
+ ]
+}

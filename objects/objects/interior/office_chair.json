@@ -1,0 +1,72 @@
+{
+ "id": "office_chair",
+ "name": {"pt": "Cadeira de escritório", "en": "Office chair"},
+ "group": "interior.office",
+ "place": "floor",
+ "source": "Medidas de mercado: assento regulável de 42 a 50 cm, base de cinco patas com rodízios de 50 mm, assento de 46 a 50 cm de largura, encosto que inclina, apoio de braço 20 cm acima do assento",
+ "box": ["w", "h", "d"],
+ "over": 0.035,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.5, "max": 0.72, "step": 0.001, "default": 0.55, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.5, "max": 0.72, "step": 0.001, "default": 0.55, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.85, "max": 1.35, "step": 0.001, "default": 1.0, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "sit", "name": {"pt": "Altura do assento", "en": "Seat height"}, "type": "length", "unit": "m", "min": 0.42, "max": 0.5, "step": 0.005, "default": 0.45},
+  {"id": "back_", "name": {"pt": "Encosto", "en": "Back"}, "type": "choice", "default": "mesh", "options": [{"id": "mesh", "name": {"pt": "Tela", "en": "Mesh"}}, {"id": "soft", "name": {"pt": "Estofado", "en": "Upholstered"}}]},
+  {"id": "head", "name": {"pt": "Apoio de cabeça", "en": "Headrest"}, "type": "switch", "default": false, "when": "h > 1.12"},
+  {"id": "arms", "name": {"pt": "Braços", "en": "Arms"}, "type": "switch", "default": true},
+  {"id": "cloth", "name": {"pt": "Assento", "en": "Seat"}, "type": "material", "kinds": ["fabric", "leather"], "default": "cloth_graphite"},
+  {"id": "shell", "name": {"pt": "Plásticos", "en": "Plastic parts"}, "type": "material", "kinds": ["plastic", "paint", "metal"], "default": "plastic_black"},
+  {"id": "metal", "name": {"pt": "Base", "en": "Base"}, "type": "material", "kinds": ["metal", "paint"], "default": "chrome"}
+ ],
+ "let": [
+  {"id": "lean", "is": "7"},
+  {"id": "tall", "is": "head && h > 1.12 ? 1 : 0"},
+  {"id": "reach", "is": "min(w, d) / 2 - 0.028"},
+  {"id": "zb", "is": "-d / 2 + 0.105"},
+  {"id": "yb", "is": "sit + 0.075"},
+  {"id": "bh", "is": "(tall ? h - 0.165 : h - 0.006) - yb"},
+  {"id": "sw", "is": "w - 0.08"},
+  {"id": "bw", "is": "w - 0.1"},
+  {"id": "deep", "is": "d / 2 - zb - 0.02"},
+  {"id": "zs", "is": "(d / 2 + zb) / 2 + 0.01"}
+ ],
+ "parts": [
+  {"shape": "tube", "path": [["0.03 * sin(i * 72)", 0.098, "0.03 * cos(i * 72)"], ["0.12 * sin(i * 72)", 0.092, "0.12 * cos(i * 72)"], ["reach * sin(i * 72)", 0.066, "reach * cos(i * 72)"]], "at": [0, 0, 0], "radius": 0.017, "count": 5, "section": "flat", "thick": 0.022, "material": "metal", "levels": [0, 1], "today": "skip"},
+  {"shape": "box", "size": ["i == 0 ? 0.04 : 2 * reach", 0.03, "i == 0 ? 2 * reach : 0.04"], "at": [0, "0.06 + 0.001 * i", 0], "count": 2, "material": "metal", "levels": [2, 2]},
+  {"shape": "cyl", "size": [0.034, 0.05, 0.03], "at": [0, 0.073, 0], "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "let": [{"id": "a", "is": "floor(i / 2) * 72 + 35"}], "size": [0.024, 0.014, 0.024], "at": ["reach * sin(floor(i / 2) * 72) + (i % 2 == 0 ? -1 : 1) * 0.0125 * cos(a)", 0.017, "reach * cos(floor(i / 2) * 72) - (i % 2 == 0 ? -1 : 1) * 0.0125 * sin(a)"], "count": 10, "turn": [0, "a", 90], "material": "plastic_black", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "size": [0.034, 0.018, 0.034], "at": ["reach * sin(i * 72)", 0.04, "reach * cos(i * 72)"], "count": 5, "turn": [0, "i * 72 + 35", 0], "hide": ["top"], "material": "shell", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "size": [0.045, 0.05, 0.045], "at": ["reach * sin(i * 72)", 0, "reach * cos(i * 72)"], "count": 5, "hide": ["top", "bottom"], "material": "plastic_black", "levels": [1, 2]},
+  {"shape": "cyl", "size": [0.026, "sit - 0.29", 0.026], "at": [0, 0.115, 0], "material": "shell", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.014, 0.15, 0.014], "at": [0, "sit - 0.265", 0], "hide": ["top", "bottom"], "material": "chrome", "levels": [0, 1], "moves": "lift"},
+  {"shape": "box", "size": [0.17, 0.042, 0.2], "at": [0, "sit - 0.116", -0.02], "round": 0.006, "material": "shell", "levels": [0, 1], "moves": "lift"},
+  {"shape": "tube", "path": [[0.08, 0, 0], [0.19, 0, 0]], "at": [0, "sit - 0.1", 0.03], "radius": 0.005, "material": "metal", "levels": [0, 0], "moves": "lift", "today": "skip"},
+  {"shape": "box", "size": [0.05, 0.008, 0.024], "at": [0.2, "sit - 0.104", 0.03], "round": 0.003, "material": "shell", "levels": [0, 0], "moves": "lift", "today": "skip"},
+  {"shape": "box", "size": ["sw - 0.03", 0.016, "deep - 0.03"], "at": [0, "sit - 0.075", "zs"], "round": 0.005, "material": "shell", "levels": [0, 1], "moves": "lift"},
+  {"shape": "puff", "size": ["sw", 0.066, "deep"], "at": [0, "sit - 0.062", "zs"], "round": "min(0.045, min(0.066, deep) * 0.42)", "crown": 0.012, "seam": 0.004, "sag": 0.006, "material": "cloth", "levels": [0, 2], "moves": "lift"},
+  {"shape": "tube", "let": [{"id": "sg_", "is": "(i == 0 ? -1 : 1)"}], "path": [["sg_ * 0.08", "sit - 0.085", -0.01], ["sg_ * (w / 2 - 0.012)", "sit - 0.085", -0.01], ["sg_ * (w / 2 - 0.012)", "sit + 0.18", 0.005]], "at": [0, 0, 0], "radius": 0.014, "count": 2, "bend": 0.04, "section": "flat", "thick": 0.022, "material": "shell", "levels": [0, 2], "when": "arms", "moves": "lift", "today": "skip"},
+  {"shape": "box", "size": [0.062, 0.026, 0.25], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.016)", "sit + 0.178", 0.01], "count": 2, "round": 0.01, "material": "shell", "levels": [0, 2], "when": "arms", "moves": "lift"},
+  {"shape": "tube", "path": [[0, "sit - 0.092", "-0.1"], [0, "sit - 0.092", "zb - 0.035"], [0, "yb + bh * 0.62", "zb - 0.034 - (bh * 0.62 + 0.12) * tan(lean)"]], "at": [0, 0, 0], "radius": 0.028, "bend": 0.06, "section": "flat", "thick": 0.014, "material": "shell", "levels": [0, 2], "moves": "back", "today": "skip"},
+  {"shape": "tube", "path": [["-bw / 2", 0, 0], ["bw / 2", 0, 0], ["bw / 2 - 0.02", "bh", 0], ["-bw / 2 + 0.02", "bh", 0], ["-bw / 2", 0, 0]], "at": [0, "yb", "zb"], "radius": 0.011, "bend": 0.07, "turn": ["-lean", 0, 0], "material": "shell", "levels": [0, 2], "when": "back_ == 0", "moves": "back", "today": "skip"},
+  {"shape": "prism", "size": [0.0025], "points": [["-bw / 2", 0, 0.07], ["bw / 2", 0, 0.07], ["bw / 2 - 0.02", "bh", 0.07], ["-bw / 2 + 0.02", "bh", 0.07]], "at": [0, "yb", "zb"], "turn": ["-lean", 0, 0], "material": "screen_mesh", "levels": [0, 2], "when": "back_ == 0", "moves": "back", "today": "skip"},
+  {"shape": "box", "size": ["bw - 0.01", 0.055, 0.012], "at": [0, "yb + bh * 0.28", "zb - 0.018 - (bh * 0.28 + 0.03) * tan(lean)"], "turn": ["-lean", 0, 0], "round": 0.004, "material": "shell", "levels": [0, 1], "when": "back_ == 0", "moves": "back", "today": "skip"},
+  {"shape": "prism", "size": [0.012], "points": [["-(bw - 0.03) / 2", 0, 0.07], ["(bw - 0.03) / 2", 0, 0.07], ["(bw - 0.03) / 2", "bh - 0.02", 0.07], ["-(bw - 0.03) / 2", "bh - 0.02", 0.07]], "at": [0, "yb + 0.008", "zb - 0.022"], "turn": ["-lean", 0, 0], "round": 0.003, "material": "shell", "levels": [0, 1], "when": "back_ == 1", "moves": "back", "today": "skip"},
+  {"shape": "puff", "size": ["bw", "bh", 0.056], "at": [0, "yb", "zb + 0.012 - bh / 2 * tan(lean)"], "round": "min(0.045, min(bh, 0.056) * 0.42)", "crown": 0.012, "seam": 0.004, "turn": ["-lean", 0, 0], "material": "cloth", "levels": [0, 2], "when": "back_ == 1", "moves": "back", "today": "skip"},
+  {"shape": "box", "size": [0.03, 0.14, 0.01], "at": [0, "yb + bh - 0.05", "zb - 0.018 - (bh + 0.02) * tan(lean)"], "turn": ["-lean", 0, 0], "material": "shell", "levels": [0, 1], "when": "tall", "moves": "back", "today": "skip"},
+  {"shape": "puff", "size": ["min(0.28, bw - 0.1)", 0.13, 0.045], "at": [0, "h - 0.132", "zb + 0.012 - (bh + 0.09) * tan(lean)"], "round": "min(0.045, min(0.13, 0.045) * 0.42)", "crown": 0.008, "seam": 0.004, "turn": ["-lean", 0, 0], "material": "cloth", "levels": [0, 1], "when": "tall", "moves": "back", "today": "skip"},
+  {"shape": "box", "size": ["bw", "bh", 0.05], "at": [0, "yb", "zb"], "round": 0.02, "material": "cloth", "today": "only"},
+  {"shape": "box", "size": [0.06, "yb - sit + 0.12", 0.02], "at": [0, "sit - 0.1", "zb - 0.035"], "material": "shell", "today": "only"},
+  {"shape": "box", "size": [0.04, 0.025, "2 * reach"], "at": [0, 0.055, 0], "material": "metal", "today": "only"},
+  {"shape": "box", "size": ["2 * reach", 0.024, 0.04], "at": [0, 0.0555, 0], "material": "metal", "today": "only"},
+  {"shape": "box", "size": ["i < 2 ? 0.03 : 0.045", 0.055, "i < 2 ? 0.045 : 0.03"], "at": ["i < 2 ? (i == 0 ? -1 : 1) * (reach - 0.02) : 0", 0, "i < 2 ? 0 : (i == 2 ? -1 : 1) * (reach - 0.02)"], "count": 4, "material": "plastic_black", "today": "only"}
+ ],
+ "today": {"kind": "officechair", "set": {"w": 0.55, "d": 0.55, "h": 1.0, "arms": false}},
+ "moving": [
+  {"id": "spin", "name": {"pt": "Giro do assento", "en": "Seat turn"}, "kind": "hinge", "axis": [0, 1, 0], "at": [0, 0, 0], "open": 180, "seconds": 1.2, "say": {"pt": ["Girar", "Voltar"], "en": ["Turn", "Turn back"]}},
+  {"id": "lift", "name": {"pt": "Altura do assento", "en": "Seat height"}, "kind": "slide", "axis": [0, 1, 0], "open": "0.52 - sit", "seconds": 0.8, "on": "spin", "say": {"pt": ["Subir", "Descer"], "en": ["Up", "Down"]}},
+  {"id": "back", "name": {"pt": "Encosto", "en": "Back"}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, "sit - 0.092", "-0.1"], "open": -16, "seconds": 0.8, "on": "lift", "say": {"pt": ["Inclinar", "Endireitar"], "en": ["Lean back", "Sit up"]}}
+ ],
+ "anchors": [
+  {"id": "seat", "kind": "sit", "at": [0, "sit", "zs"], "face": 0}
+ ]
+}

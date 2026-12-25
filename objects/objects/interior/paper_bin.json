@@ -1,0 +1,54 @@
+{
+ "id": "paper_bin",
+ "name": {"pt": "Lixeira de papel", "en": "Waste paper bin"},
+ "group": "interior.office",
+ "place": "floor",
+ "source": "Medidas de mercado: lixeira de escritório de 24 a 35 cm de boca por 28 a 40 cm de altura, 10 a 25 litros, chapa ou tela de aço; tampa basculante opcional",
+ "box": ["w", "h", "w"],
+ "over": 0.04,
+ "params": [
+  {"id": "w", "name": {"pt": "Boca", "en": "Top width"}, "type": "length", "unit": "m", "min": 0.22, "max": 0.42, "step": 0.001, "default": 0.29, "handle": {"axis": "r", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.24, "max": 0.65, "step": 0.001, "default": 0.33, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "form", "name": {"pt": "Formato", "en": "Shape"}, "type": "choice", "default": "round", "options": [{"id": "round", "name": {"pt": "Redonda", "en": "Round"}}, {"id": "square", "name": {"pt": "Quadrada", "en": "Square"}}]},
+  {"id": "side", "name": {"pt": "Parede", "en": "Wall"}, "type": "choice", "default": "wires", "options": [{"id": "solid", "name": {"pt": "Lisa", "en": "Solid"}}, {"id": "wires", "name": {"pt": "Aramada", "en": "Wire"}}]},
+  {"id": "lid", "name": {"pt": "Tampa basculante", "en": "Swing lid"}, "type": "switch", "default": false},
+  {"id": "full", "name": {"pt": "Papel dentro", "en": "Paper inside"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.6, "when": "!lid"},
+  {"id": "body", "name": {"pt": "Corpo", "en": "Body"}, "type": "material", "kinds": ["metal", "paint", "plastic", "wicker"], "default": "iron_black"}
+ ],
+ "let": [
+  {"id": "rt", "is": "w / 2 - 0.004"},
+  {"id": "rb", "is": "rt * 0.78"},
+  {"id": "wires", "is": "4 * round(rt * 2 * pi / 0.022 / 4)"},
+  {"id": "balls", "is": "max(3, round(9 * full * h / 0.33))"}
+ ],
+ "parts": [
+  {"shape": "lathe", "points": [[0, 0], ["rb", 0], ["side == 0 ? rt : rb + (rt - rb) * 0.09", "side == 0 ? h - 0.012 : h * 0.09"], ["side == 0 ? rt - 0.004 : rb + (rt - rb) * 0.09 - 0.004", "side == 0 ? h - 0.012 : h * 0.09"], ["rb - 0.004", 0.005], [0, 0.005]], "at": [0, 0, 0], "material": "body", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "lathe", "points": [["rt - 0.006", "h - 0.014"], ["rt + 0.003", "h - 0.014"], ["rt + 0.003", "h - 0.002"], ["rt", "h"], ["rt - 0.006", "h"], ["rt - 0.006", "h - 0.014"]], "at": [0, 0, 0], "material": "body", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "tube", "let": [{"id": "a", "is": "i * 360 / n"}], "path": [["rb * sin(a)", 0.01, "rb * cos(a)"], ["rt * sin(a)", "h - 0.01", "rt * cos(a)"]], "at": [0, 0, 0], "radius": 0.0016, "count": "side == 1 ? wires : 0", "material": "body", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "lathe", "let": [{"id": "r_", "is": "rb + (rt - rb) * (i + 1) / 4 - 0.0008"}], "points": [["r_ - 0.001", 0], ["r_ + 0.0024", 0], ["r_ + 0.0024", 0.004], ["r_ - 0.001", 0.004], ["r_ - 0.001", 0]], "at": [0, "h * (i + 1) / 4", 0], "count": "side == 1 ? 3 : 0", "material": "body", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "box", "size": ["rb * 2 - 0.004", 0.005, "rb * 2 - 0.004"], "at": [0, 0, 0], "material": "body", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "sheet", "size": [0.004], "points": [["1 * rb", 0.0005, "1 * rb"], ["1 * rb", 0.0005, "-1 * rb"], ["1 * rt", "side == 0 ? h - 0.012 : h * 0.1", "-1 * rt"], ["1 * rt", "side == 0 ? h - 0.012 : h * 0.1", "1 * rt"]], "at": [0, 0, 0], "flat": true, "when": "(side == 0) && (form == 1)", "material": "body", "levels": [0, 2]},
+  {"shape": "sheet", "size": [0.004], "points": [["-1 * rb", 0.0005, "-1 * rb"], ["-1 * rb", 0.0005, "--1 * rb"], ["-1 * rt", "side == 0 ? h - 0.012 : h * 0.1", "--1 * rt"], ["-1 * rt", "side == 0 ? h - 0.012 : h * 0.1", "-1 * rt"]], "at": [0, 0, 0], "flat": true, "when": "(side == 0) && (form == 1)", "material": "body", "levels": [0, 2]},
+  {"shape": "sheet", "size": [0.004], "points": [["-1 * rb", 0.0005, "1 * rb"], ["1 * rb", 0.0005, "1 * rb"], ["1 * rt", "side == 0 ? h - 0.012 : h * 0.1", "1 * rt"], ["-1 * rt", "side == 0 ? h - 0.012 : h * 0.1", "1 * rt"]], "at": [0, 0, 0], "flat": true, "when": "(side == 0) && (form == 1)", "material": "body", "levels": [0, 2]},
+  {"shape": "sheet", "size": [0.004], "points": [["--1 * rb", 0.0005, "-1 * rb"], ["-1 * rb", 0.0005, "-1 * rb"], ["-1 * rt", "side == 0 ? h - 0.012 : h * 0.1", "-1 * rt"], ["--1 * rt", "side == 0 ? h - 0.012 : h * 0.1", "-1 * rt"]], "at": [0, 0, 0], "flat": true, "when": "(side == 0) && (form == 1)", "material": "body", "levels": [0, 2]},
+  {"shape": "tube", "path": [["-rt", 0, "-rt"], ["rt", 0, "-rt"], ["rt", 0, "rt"], ["-rt", 0, "rt"], ["-rt", 0, "-rt"]], "at": [0, "h - 0.007", 0], "radius": 0.006, "section": "square", "material": "body", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "tube", "let": [{"id": "r_", "is": "rb + (rt - rb) * i / 4"}], "path": [["-r_", 0, "-r_"], ["r_", 0, "-r_"], ["r_", 0, "r_"], ["-r_", 0, "r_"], ["-r_", 0, "-r_"]], "at": [0, "0.004 + h * i / 4", 0], "radius": 0.0028, "section": "square", "count": "side == 1 ? 4 : 0", "material": "body", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "tube", "let": [{"id": "q", "is": "i % 4"}, {"id": "s", "is": "q % 2 == 0 ? 1 : -1"}, {"id": "u", "is": "-1 + 2 * (floor(i / 4) + 0.5) / (wires / 4)"}], "path": [["q < 2 ? s * rb : u * rb", 0.006, "q < 2 ? u * rb : s * rb"], ["q < 2 ? s * rt : u * rt", "h - 0.008", "q < 2 ? u * rt : s * rt"]], "at": [0, 0, 0], "radius": 0.0016, "count": "side == 1 ? wires : 0", "material": "body", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "cyl", "size": ["rb", "h - 0.02", "rt"], "at": [0, 0.006, 0], "when": "(form == 0) && (side == 1)", "material": "screen_mesh", "levels": [2, 2]},
+  {"shape": "box", "size": ["rt * 1.9", "h - 0.02", "rt * 1.9"], "at": [0, 0.006, 0], "when": "(form == 1) && (side == 1)", "material": "screen_mesh", "levels": [2, 2]},
+  {"shape": "box", "let": [{"id": "b", "is": "floor(i / 2)"}, {"id": "s", "is": "0.052 + 0.022 * rand(b)"}, {"id": "y_", "is": "(b + 0.4) / balls * full"}, {"id": "r_", "is": "max(0, rb + (rt - rb) * y_ - 0.052) * (0.35 + 0.65 * rand(b + 9))"}, {"id": "a", "is": "b * 137"}], "size": ["s", "s * 0.82", "s * 0.9"], "at": ["r_ * sin(a)", "0.008 + s * 0.12 + (floor(i / 2) + 0.4) / balls * (h - 0.09) * full", "r_ * cos(a)"], "count": "lid ? 0 : balls * 2", "when": "full > 0.05", "turn": ["60 * rand(b + 20) + 45 * (i % 2)", "90 * rand(b + 40)", "60 * rand(b + 60) + 38 * (i % 2)"], "round": 0.009, "pick": "b", "material": ["paper_white", "paper_white", "paper_yellow", "paper_white", "paper_blue"], "levels": [0, 1]},
+  {"shape": "lathe", "points": [["rt * 0.72", 0], ["rt + 0.002", 0], ["rt - 0.002", 0.018], ["rt * 0.72", 0.034], ["rt * 0.72", 0]], "at": [0, "h + 0.0005", 0], "material": "body", "levels": [0, 2], "when": "(form == 0) && (lid)"},
+  {"shape": "cyl", "size": ["rt * 0.71", 0.006, "rt * 0.71"], "at": [0, "h + 0.024", 0], "moves": "flap", "material": "steel_brushed", "levels": [0, 2], "when": "(form == 0) && (lid)"},
+  {"shape": "box", "size": ["i < 2 ? rt * 2 : rt * 0.28", 0.03, "i < 2 ? rt * 0.28 : rt * 1.44"], "at": ["i < 2 ? 0 : (i == 2 ? -1 : 1) * rt * 0.86", "h + 0.0005", "i < 2 ? (i == 0 ? -1 : 1) * rt * 0.86 : 0"], "count": 4, "round": 0.003, "material": "body", "levels": [0, 2], "when": "(form == 1) && (lid)"},
+  {"shape": "box", "size": ["rt * 1.43", 0.006, "rt * 1.43"], "at": [0, "h + 0.02", 0], "moves": "flap", "material": "steel_brushed", "levels": [0, 2], "when": "(form == 1) && (lid)"}
+ ],
+ "moving": [
+  {"id": "flap", "name": {"pt": "Tampa", "en": "Lid"}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, "h + 0.025", 0], "open": 70, "seconds": 0.5, "when": "lid"}
+ ],
+ "anchors": [
+  {"id": "drop", "kind": "stand", "at": [0, 0, "w / 2 + 0.35"], "face": 180}
+ ],
+ "facts": [
+  {"id": "litres", "name": {"pt": "Capacidade", "en": "Capacity"}, "is": "h * (rt + rb) * (rt + rb) * (form == 0 ? 0.785 : 1) * 1000", "unit": "l"}
+ ]
+}

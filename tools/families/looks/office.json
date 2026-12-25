@@ -1,0 +1,146 @@
+{
+ "desk": {
+  "shot": {
+   "azimuth": 212,
+   "raise": 24,
+   "open": {
+    "drawer:1": 0.6
+   }
+  }
+ },
+ "desk_l": {
+  "shot": {
+   "azimuth": 205,
+   "raise": 28
+  }
+ },
+ "desk_standing": {
+  "shot": {
+   "azimuth": 212,
+   "raise": 14,
+   "margin": 1.45,
+   "open": {
+    "top": 0.6
+   }
+  }
+ },
+ "workstation": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 24,
+   "open": {
+    "drawer:1": 0.6
+   }
+  }
+ },
+ "office_chair": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 14
+  }
+ },
+ "visitor_chair": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 14
+  }
+ },
+ "meeting_table": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 24,
+   "open": {
+    "lid": 0.9
+   }
+  }
+ },
+ "meeting_booth": {
+  "shot": {
+   "azimuth": 24,
+   "raise": 10,
+   "open": {
+    "door": 0.75
+   },
+   "on": true
+  }
+ },
+ "filing_cabinet": {
+  "shot": {
+   "azimuth": 32,
+   "raise": 24,
+   "open": {
+    "drawer:2": 0.9
+   }
+  }
+ },
+ "locker": {
+  "values": {
+   "w": 1.1
+  },
+  "shot": {
+   "azimuth": 24,
+   "raise": 10,
+   "open": {
+    "door:1": 1
+   }
+  }
+ },
+ "reception_desk": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 16,
+   "on": true
+  }
+ },
+ "reception_counter": {
+  "shot": {
+   "azimuth": 24,
+   "raise": 12
+  }
+ },
+ "whiteboard": {
+  "shot": {
+   "azimuth": 14,
+   "raise": 6
+  }
+ },
+ "notice_board": {
+  "shot": {
+   "azimuth": 14,
+   "raise": 6
+  }
+ },
+ "paper_bin": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 26
+  }
+ },
+ "water_fountain": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 16
+  }
+ },
+ "water_cooler": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 10
+  }
+ },
+ "safe": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 16,
+   "open": {
+    "door": 0.35
+   }
+  }
+ },
+ "coat_stand": {
+  "shot": {
+   "azimuth": 20,
+   "raise": 8
+  }
+ }
+}

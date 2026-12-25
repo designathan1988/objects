@@ -1,0 +1,53 @@
+{
+ "id": "notice_board",
+ "name": {"pt": "Mural", "en": "Notice board"},
+ "group": "interior.office",
+ "place": "floor",
+ "source": "Medidas de mercado: mural de cortiça de 60 x 40 cm a 2,40 x 1,20 m com moldura de 3 cm, centro a cerca de 1,50 m do piso, folha A4 de 21 x 29,7 cm e bilhete de 10 x 10 cm",
+ "box": ["w", "h", 0.03],
+ "clear": {"front": 0.6},
+ "against": "inside",
+ "mount": 1.05,
+ "fixed": "z",
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.5, "max": 4, "step": 0.001, "default": 1.2, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.4, "max": 1.5, "step": 0.001, "default": 0.9, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "full", "name": {"pt": "Papéis no mural", "en": "Papers on the board"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.75},
+  {"id": "title", "name": {"pt": "Título", "en": "Title"}, "type": "switch", "default": true, "when": "h >= 0.7 && w >= 0.7"},
+  {"id": "board", "name": {"pt": "Fundo", "en": "Back"}, "type": "material", "kinds": ["board", "fabric"], "default": "cork"},
+  {"id": "frame", "name": {"pt": "Moldura", "en": "Frame"}, "type": "material", "kinds": ["wood", "metal", "paint"], "default": "oak_natural"}
+ ],
+ "let": [
+  {"id": "zf", "is": "0.0031"},
+  {"id": "head", "is": "title && h >= 0.7 && w >= 0.7 ? 1 : 0"},
+  {"id": "cols", "is": "max(1, floor((w - 0.12) / 0.25))"},
+  {"id": "rows", "is": "max(1, floor((h - 0.1 - (head ? 0.11 : 0)) / 0.31))"},
+  {"id": "cw", "is": "(w - 0.12) / cols"},
+  {"id": "rh", "is": "(h - 0.1 - (head ? 0.11 : 0)) / rows"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w - 0.04", "h - 0.04", 0.016], "at": [0, 0.02, -0.005], "hide": ["left", "right", "top", "bottom", "back"], "material": "board", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.04", "h - 0.04", 0.004], "at": [0, 0.02, -0.0145], "hide": ["left", "right", "top", "bottom", "front"], "material": "cardboard", "levels": [0, 0]},
+  {"shape": "box", "size": ["w", 0.03, 0.03], "at": [0, "(i * ((h) - 0.03))", "0"], "count": 2, "round": 0.002, "grain": "x", "material": "frame", "levels": [0, 2]},
+  {"shape": "box", "size": [0.03, "(h) - 2 * 0.03", 0.03], "at": ["(i == 0 ? -1 : 1) * ((w) - 0.03) / 2", "(0.03)", "0"], "count": 2, "hide": ["top", "bottom"], "grain": "y", "material": "frame", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "a", "is": "-5 + 10 * rand(i * 5 + 1)"}, {"id": "pw_", "is": "rand(i * 5 + 2) < 0.45 ? 0.21 : rand(i * 5 + 2) < 0.8 ? 0.148 : 0.1"}, {"id": "ph_", "is": "pw_ == 0.1 ? 0.1 : pw_ * 1.414"}, {"id": "px_", "is": "-w / 2 + 0.06 + cw * (i % cols + 0.5) + (rand(i * 5 + 3) - 0.5) * (cw - pw_ - 0.03)"}, {"id": "py_", "is": "0.05 + rh * (floor(i / cols) + 0.5) + (rand(i * 5 + 4) - 0.5) * (rh - ph_ - 0.035)"}], "size": ["pw_", "ph_", 0.0008], "at": ["px_", "py_ - ph_ / 2", "zf + 0.0005 + 0.0004 * rand(i)"], "count": "cols * rows", "when": "rand(i + 700) < full", "turn": [0, 0, "a"], "pick": "pw_ == 0.1 ? 2 + floor(rand(i + 30) * 3) : floor(rand(i + 30) * 6)", "hide": ["back"], "material": ["paper_white", "paper_white", "paper_yellow", "paper_blue", "paper_pink", "paper_white"], "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "p", "is": "floor(i / 1)"}, {"id": "q", "is": "i % 1"}, {"id": "a", "is": "-5 + 10 * rand(p * 5 + 1)"}, {"id": "pw_", "is": "rand(p * 5 + 2) < 0.45 ? 0.21 : rand(p * 5 + 2) < 0.8 ? 0.148 : 0.1"}, {"id": "ph_", "is": "pw_ == 0.1 ? 0.1 : pw_ * 1.414"}, {"id": "px_", "is": "-w / 2 + 0.06 + cw * (p % cols + 0.5) + (rand(p * 5 + 3) - 0.5) * (cw - pw_ - 0.03)"}, {"id": "py_", "is": "0.05 + rh * (floor(p / cols) + 0.5) + (rand(p * 5 + 4) - 0.5) * (rh - ph_ - 0.035)"}], "size": ["pw_ * 0.72", "pw_ * 0.09", 0.0006], "at": ["px_ + (0) * cos(a) - (ph_ * 0.33) * sin(a)", "py_ + (0) * sin(a) + (ph_ * 0.33) * cos(a) - (pw_ * 0.09) / 2", "zf + 0.0019"], "count": "cols * rows * 1", "when": "rand(p + 700) < full && (pw_ > 0.1)", "turn": [0, 0, "a"], "hide": ["back", "left", "right", "top", "bottom"], "pick": "floor(rand(p + 90) * 4)", "material": ["plastic_blue", "plastic_red", "plastic_green", "plastic_black"], "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "p", "is": "floor(i / 5)"}, {"id": "q", "is": "i % 5"}, {"id": "a", "is": "-5 + 10 * rand(p * 5 + 1)"}, {"id": "pw_", "is": "rand(p * 5 + 2) < 0.45 ? 0.21 : rand(p * 5 + 2) < 0.8 ? 0.148 : 0.1"}, {"id": "ph_", "is": "pw_ == 0.1 ? 0.1 : pw_ * 1.414"}, {"id": "px_", "is": "-w / 2 + 0.06 + cw * (p % cols + 0.5) + (rand(p * 5 + 3) - 0.5) * (cw - pw_ - 0.03)"}, {"id": "py_", "is": "0.05 + rh * (floor(p / cols) + 0.5) + (rand(p * 5 + 4) - 0.5) * (rh - ph_ - 0.035)"}], "size": ["pw_ * (0.42 + 0.3 * rand(i))", 0.0035, 0.0006], "at": ["px_ + (-pw_ * 0.36 + pw_ * (0.42 + 0.3 * rand(i)) / 2) * cos(a) - (ph_ * (0.17 - 0.075 * q)) * sin(a)", "py_ + (-pw_ * 0.36 + pw_ * (0.42 + 0.3 * rand(i)) / 2) * sin(a) + (ph_ * (0.17 - 0.075 * q)) * cos(a) - (0.0035) / 2", "zf + 0.0019"], "count": "cols * rows * 5", "when": "rand(p + 700) < full && (pw_ > 0.1 ? 1 : q < 3)", "turn": [0, 0, "a"], "hide": ["back", "left", "right", "top", "bottom"], "material": "plastic_grey", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "p", "is": "floor(i / 1)"}, {"id": "q", "is": "i % 1"}, {"id": "a", "is": "-5 + 10 * rand(p * 5 + 1)"}, {"id": "pw_", "is": "rand(p * 5 + 2) < 0.45 ? 0.21 : rand(p * 5 + 2) < 0.8 ? 0.148 : 0.1"}, {"id": "ph_", "is": "pw_ == 0.1 ? 0.1 : pw_ * 1.414"}, {"id": "px_", "is": "-w / 2 + 0.06 + cw * (p % cols + 0.5) + (rand(p * 5 + 3) - 0.5) * (cw - pw_ - 0.03)"}, {"id": "py_", "is": "0.05 + rh * (floor(p / cols) + 0.5) + (rand(p * 5 + 4) - 0.5) * (rh - ph_ - 0.035)"}], "size": ["pw_ * 0.72", "ph_ * 0.16", 0.0006], "at": ["px_ + (0) * cos(a) - (-ph_ * 0.33) * sin(a)", "py_ + (0) * sin(a) + (-ph_ * 0.33) * cos(a) - (ph_ * 0.16) / 2", "zf + 0.0019"], "count": "cols * rows * 1", "when": "rand(p + 700) < full && (pw_ > 0.2 && rand(p + 50) < 0.6)", "turn": [0, 0, "a"], "hide": ["back", "left", "right", "top", "bottom"], "pick": "floor(rand(p + 91) * 3)", "material": ["paper_yellow", "paper_pink", "paper_blue"], "levels": [0, 0]},
+  {"shape": "ball", "let": [{"id": "a", "is": "-5 + 10 * rand(i * 5 + 1)"}, {"id": "pw_", "is": "rand(i * 5 + 2) < 0.45 ? 0.21 : rand(i * 5 + 2) < 0.8 ? 0.148 : 0.1"}, {"id": "ph_", "is": "pw_ == 0.1 ? 0.1 : pw_ * 1.414"}, {"id": "px_", "is": "-w / 2 + 0.06 + cw * (i % cols + 0.5) + (rand(i * 5 + 3) - 0.5) * (cw - pw_ - 0.03)"}, {"id": "py_", "is": "0.05 + rh * (floor(i / cols) + 0.5) + (rand(i * 5 + 4) - 0.5) * (rh - ph_ - 0.035)"}], "size": [0.0062], "at": ["px_ + (0) * cos(a) - (ph_ / 2 - 0.012) * sin(a)", "py_ + (0) * sin(a) + (ph_ / 2 - 0.012) * cos(a)", "zf + 0.005"], "count": "cols * rows", "when": "rand(i + 700) < full && cols * rows <= 24", "pick": "floor(rand(i + 60) * 4)", "material": ["plastic_red", "plastic_blue", "plastic_yellow", "plastic_green"], "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "a", "is": "-5 + 10 * rand(i * 5 + 1)"}, {"id": "pw_", "is": "rand(i * 5 + 2) < 0.45 ? 0.21 : rand(i * 5 + 2) < 0.8 ? 0.148 : 0.1"}, {"id": "ph_", "is": "pw_ == 0.1 ? 0.1 : pw_ * 1.414"}, {"id": "px_", "is": "-w / 2 + 0.06 + cw * (i % cols + 0.5) + (rand(i * 5 + 3) - 0.5) * (cw - pw_ - 0.03)"}, {"id": "py_", "is": "0.05 + rh * (floor(i / cols) + 0.5) + (rand(i * 5 + 4) - 0.5) * (rh - ph_ - 0.035)"}], "size": [0.009, 0.009, 0.007], "at": ["px_ + (0) * cos(a) - (ph_ / 2 - 0.012) * sin(a)", "py_ + (0) * sin(a) + (ph_ / 2 - 0.012) * cos(a) - 0.0045", "zf + 0.0045"], "count": "cols * rows", "when": "rand(i + 700) < full && cols * rows > 24", "pick": "floor(rand(i + 60) * 4)", "material": ["plastic_red", "plastic_blue", "plastic_yellow", "plastic_green"], "levels": [0, 0]},
+  {"shape": "tube", "path": [[-0.1293, 0.0, 0], [-0.1088, 0.062, 0], [-0.0883, 0.0, 0]], "at": [0, "h - 0.125", "zf + 0.0045"], "radius": 0.0062, "material": "plastic_red", "levels": [0, 1], "when": "head"},
+  {"shape": "tube", "path": [[-0.1218, 0.0223, 0], [-0.0958, 0.0223, 0]], "at": [0, "h - 0.125", "zf + 0.0045"], "radius": 0.0062, "material": "plastic_red", "levels": [0, 1], "when": "head"},
+  {"shape": "tube", "path": [[-0.0759, 0.0658, 0], [-0.0566, 0.0014, 0], [-0.0373, 0.0658, 0]], "at": [0, "h - 0.125", "zf + 0.0045"], "radius": 0.0062, "material": "plastic_red", "levels": [0, 1], "when": "head"},
+  {"shape": "tube", "path": [[-0.0233, -0.0018, 0], [-0.0233, 0.0595, 0]], "at": [0, "h - 0.125", "zf + 0.0045"], "radius": 0.0062, "material": "plastic_red", "levels": [0, 1], "when": "head"},
+  {"shape": "tube", "path": [[0.0202, 0.0524, 0], [0.0071, 0.0608, 0], [-0.0079, 0.0524, 0], [-0.0061, 0.0369, 0], [0.0166, 0.0262, 0], [0.019, 0.0106, 0], [0.0047, 0.0011, 0], [-0.0108, 0.0094, 0]], "at": [0, "h - 0.125", "zf + 0.0045"], "radius": 0.0062, "material": "plastic_red", "levels": [0, 1], "when": "head"},
+  {"shape": "tube", "path": [[0.0528, 0.0636, 0], [0.0388, 0.0542, 0], [0.0338, 0.032, 0], [0.0388, 0.0099, 0], [0.0528, 0.0004, 0], [0.0679, 0.0099, 0], [0.073, 0.032, 0], [0.0679, 0.0542, 0], [0.0528, 0.0636, 0]], "at": [0, "h - 0.125", "zf + 0.0045"], "radius": 0.0062, "material": "plastic_red", "levels": [0, 1], "when": "head"},
+  {"shape": "tube", "path": [[0.1179, 0.0534, 0], [0.1038, 0.0624, 0], [0.0878, 0.0534, 0], [0.0897, 0.0368, 0], [0.1141, 0.0252, 0], [0.1166, 0.0086, 0], [0.1013, -0.0016, 0], [0.0846, 0.0073, 0]], "at": [0, "h - 0.125", "zf + 0.0045"], "radius": 0.0062, "material": "plastic_red", "levels": [0, 1], "when": "head"}
+ ],
+ "anchors": [
+  {"id": "read", "kind": "stand", "at": ["-w / 2 + w / max(1, round(w / 0.9)) * (i + 0.5)", -1.05, 0.6], "face": 180, "count": "max(1, round(w / 0.9))"}
+ ],
+ "facts": [
+  {"id": "papers", "name": {"pt": "Lugares para papéis", "en": "Room for papers"}, "is": "cols * rows", "unit": "count"}
+ ]
+}

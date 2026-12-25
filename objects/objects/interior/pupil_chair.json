@@ -1,0 +1,50 @@
+{
+ "id": "pupil_chair",
+ "name": {"pt": "Cadeira escolar", "en": "Pupil chair"},
+ "group": "interior.school",
+ "place": "floor",
+ "source": "ABNT NBR 14006 (móveis escolares): assento a 43 cm do piso no tamanho 5 e a 46 cm no tamanho 6. Medidas de mercado: 40 cm de largura, concha de plástico ou compensado sobre tubo de 22 mm; prancheta de 30 x 40 cm a 68 cm do piso",
+ "box": ["w", "h", "d"],
+ "over": "tablet > 0 ? 0.14 : 0.02",
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.34, "max": 0.52, "step": 0.001, "default": 0.44, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.38, "max": 0.56, "step": 0.001, "default": 0.48, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.52, "max": 0.9, "step": 0.001, "default": 0.82, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "sit", "name": {"pt": "Altura do assento", "en": "Seat height"}, "type": "length", "unit": "m", "min": 0.26, "max": 0.48, "step": 0.005, "default": 0.43},
+  {"id": "tablet", "name": {"pt": "Prancheta", "en": "Writing tablet"}, "type": "choice", "default": "none", "options": [{"id": "none", "name": {"pt": "Sem", "en": "None"}}, {"id": "right", "name": {"pt": "À direita", "en": "Right"}}, {"id": "left", "name": {"pt": "À esquerda", "en": "Left"}}]},
+  {"id": "rack", "name": {"pt": "Porta-livros embaixo", "en": "Book rack below"}, "type": "switch", "default": false},
+  {"id": "shell", "name": {"pt": "Concha", "en": "Shell"}, "type": "material", "kinds": ["plastic", "wood", "paint"], "default": "shell_blue"},
+  {"id": "metal", "name": {"pt": "Tubo", "en": "Tube"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite"},
+  {"id": "top", "name": {"pt": "Prancheta", "en": "Tablet"}, "type": "material", "kinds": ["wood", "paint"], "default": "beech", "when": "tablet > 0"}
+ ],
+ "let": [
+  {"id": "seat", "is": "min(sit, h - 0.26)"},
+  {"id": "back_y", "is": "clamp((h - seat) * 0.36, 0.08, 0.16)"},
+  {"id": "xl", "is": "w / 2 - 0.045"},
+  {"id": "zf", "is": "d / 2 - 0.018"},
+  {"id": "zs", "is": "-d / 2 + 0.03 + (h - seat) * tan(9)"},
+  {"id": "st", "is": "tablet == 2 ? -1 : 1"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": [0.013], "points": [["-(w) / 2 + 0.012", "-(zf + 0.012)", 0.055], ["(w) / 2 - 0.012", "-(zf + 0.012)", 0.055], ["(w) / 2 - 0.02", "-(zs + 0.03)", 0.07], ["-(w) / 2 + 0.02", "-(zs + 0.03)", 0.07]], "at": ["0", "seat - 0.013 + (0.013) / 2", 0], "turn": [-90, 0, 0], "round": 0.004, "grain": "x", "material": "shell", "levels": [0, 2], "today": "skip"},
+  {"shape": "box", "size": ["(w) - 0.13", 0.014, 0.012], "at": ["0", "seat - 0.0225", "(zf + 0.012) + (-0.008)"], "round": 0.005, "material": "shell", "levels": [0, 0], "today": "skip"},
+  {"shape": "prism", "size": [0.012], "points": [["-(w) / 2 + 0.02", 0, 0.06], ["(w) / 2 - 0.02", 0, 0.06], ["(w) / 2 - 0.028", "h - seat - back_y", 0.06], ["-(w) / 2 + 0.028", "h - seat - back_y", 0.06]], "at": ["0", "seat + back_y", "zs + 0.03 - (back_y + 0.02) * tan(9) + 0.0175"], "turn": ["-(9)", 0, 0], "round": 0.004, "grain": "x", "holes": [[[-0.05, "(h - seat - back_y) - 0.052", 0.011], [0.05, "(h - seat - back_y) - 0.052", 0.011], [0.05, "(h - seat - back_y) - 0.028", 0.011], [-0.05, "(h - seat - back_y) - 0.028", 0.011]]], "material": "shell", "levels": [0, 2], "today": "skip"},
+  {"shape": "tube", "path": [[0, "h - 0.075", "zs - (h - 0.075 - seat) * tan(9)"], [0, "seat - 0.026", "zs"], [0, "seat - 0.026", "zf - 0.02"], [0, 0.01, "zf"]], "at": ["(i == 0 ? -1 : 1) * xl", 0, 0], "radius": 0.011, "count": 2, "bend": 0.04, "material": "metal", "levels": [0, 2], "today": "skip"},
+  {"shape": "tube", "path": [[0, "seat - 0.034", "zs + 0.075"], [0, 0.01, "-d / 2 + 0.016"]], "at": ["(i == 0 ? -1 : 1) * xl", 0, 0], "radius": 0.011, "count": 2, "material": "metal", "levels": [0, 2], "today": "skip"},
+  {"shape": "cyl", "size": [0.0145, 0.02, 0.0145], "at": ["(i % 2 == 0 ? -1 : 1) * xl", 0, "i < 2 ? zf : -d / 2 + 0.017"], "count": 4, "material": "plastic_black", "levels": [0, 0], "today": "skip"},
+  {"shape": "tube", "path": [["-xl", 0, 0], ["xl", 0, 0]], "at": [0, "i == 0 ? seat - 0.026 : i == 1 ? seat - 0.026 : seat * 0.42", "i == 0 ? zf - 0.09 : i == 1 ? zs + 0.05 : -d / 2 + 0.016 + (zs + 0.075 + d / 2) * 0.42"], "radius": 0.009, "count": 3, "material": "metal", "levels": [0, 1], "today": "skip"},
+  {"shape": "cyl", "size": [0.006, 0.003, 0.006], "at": ["(i % 2 == 0 ? -1 : 1) * (w * 0.28)", "seat - 0.0005", "i < 2 ? zf - 0.09 : zs + 0.05"], "count": 4, "hide": ["bottom"], "material": "steel", "levels": [0, 0], "today": "skip"},
+  {"shape": "tube", "path": [["-xl", 0, 0], ["xl", 0, 0]], "at": [0, "seat * 0.55", "zf - 0.03 - (zf - zs - 0.09) * i / 6"], "radius": 0.0035, "count": 7, "material": "metal", "levels": [0, 0], "when": "rack", "today": "skip"},
+  {"shape": "tube", "path": [[0, "seat * 0.55 + 0.05", "zf - 0.01"], [0, "seat * 0.55", "zf - 0.025"], [0, "seat * 0.55", "zs + 0.05"]], "at": ["(i == 0 ? -1 : 1) * xl", 0, 0], "radius": 0.005, "count": 2, "bend": 0.02, "material": "metal", "levels": [0, 0], "when": "rack", "today": "skip"},
+  {"shape": "prism", "size": [0.016], "points": [["-0.13", "-0.2", 0.05], ["0.13", "-0.2", 0.05], ["0.13", "0.19", 0.07], ["-0.13", "0.19", 0.07]], "at": ["st * (w / 2 + 0.005)", "seat + 0.235 + (0.016) / 2", 0.05], "turn": [-90, 0, 0], "round": 0.004, "grain": "y", "material": "top", "levels": [0, 2], "when": "tablet > 0", "today": "skip"},
+  {"shape": "tube", "path": [["st * xl", "seat - 0.026", "0.03"], ["st * (w / 2 + 0.03)", "seat - 0.02", "0.03"], ["st * (w / 2 + 0.03)", "seat + 0.224", "0.04"], ["st * (w / 2 - 0.03)", "seat + 0.2245", "-0.08"]], "at": [0, 0, 0], "radius": 0.0105, "bend": 0.035, "material": "metal", "levels": [0, 2], "when": "tablet > 0", "today": "skip"},
+  {"shape": "box", "size": ["w - 0.02", 0.025, "zf - zs"], "at": [0, "seat - 0.025", "(zf + zs) / 2"], "round": 0.008, "material": "shell", "today": "only"},
+  {"shape": "box", "size": ["w - 0.04", "h - seat - back_y", 0.02], "at": [0, "seat + back_y", "zs - 0.02"], "round": 0.008, "material": "shell", "today": "only"},
+  {"shape": "cyl", "size": [0.011, "seat - 0.02", 0.011], "at": ["(i % 2 == 0 ? -1 : 1) * xl", 0, "i < 2 ? zf - 0.01 : zs"], "count": 4, "material": "metal", "today": "only"},
+  {"shape": "cyl", "size": [0.011, "h - seat - 0.05", 0.011], "at": ["(i == 0 ? -1 : 1) * xl", "seat - 0.02", "zs - 0.02"], "count": 2, "material": "metal", "today": "only"}
+ ],
+ "today": {"kind": "pupil_chair", "set": {"w": 0.44, "d": 0.48, "h": 0.82}},
+ "anchors": [
+  {"id": "seat", "kind": "sit", "at": [0, "seat", "(zf + zs) / 2"], "face": 0}
+ ]
+}

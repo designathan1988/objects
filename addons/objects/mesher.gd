@@ -919,14 +919,18 @@ func _prism(p: ObjectRecipe.Part, level: int) -> void:
 	var e: float = minf(f.rounding, minf(z * 0.9, minf(wide.x, wide.y) * 0.4)) if eases else 0.0
 	var inset: PackedFloat64Array = PackedFloat64Array()
 	var _error: int = inset.resize(n * 2)
+	var drawn: PackedFloat64Array = PackedFloat64Array()
+	_error = drawn.resize(n * 2)
 	for k: int in n:
 		var o: int = k * 6
 		var d: float = maxf(0.3, 1.0 + q[o + 2] * q[o + 4] + q[o + 3] * q[o + 5])
 		inset[k * 2] = q[o] - e * (q[o + 2] + q[o + 4]) / d
 		inset[k * 2 + 1] = q[o + 1] - e * (q[o + 3] + q[o + 5]) / d
-	if inset != _cut_of:
-		_cut_of = inset
-		_cut_made = cut(inset, rings.from)
+		drawn[k * 2] = q[o]
+		drawn[k * 2 + 1] = q[o + 1]
+	if drawn != _cut_of: # cut as drawn, not as eased: a corner rounder than its edge is soft would fold over
+		_cut_of = drawn
+		_cut_made = cut(drawn, rings.from)
 	_room(2 * n + (12 if eases else 4) * n, 2 * int(_cut_made.size() / 3.0) + (6 if eases else 2) * n)
 	for way: float in [1.0, -1.0]:
 		var first: int = _n

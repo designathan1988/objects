@@ -1,0 +1,60 @@
+{
+ "id": "hood",
+ "name": {"pt": "Coifa", "en": "Range hood"},
+ "group": "interior.kitchen",
+ "place": "floor",
+ "source": "Medidas de mercado: largura igual ou maior que a do fogão (60, 75, 90 ou 120 cm), 65 a 75 cm acima das bocas, duto de 15 a 25 cm até o forro; de ilha, 5 a 10 cm maior; slim com 6 a 8 cm de altura",
+ "box": ["w", "form == 2 ? 0.12 : h", "d"],
+ "against": "inside",
+ "mount": 1.6,
+ "over": 0.025,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.6, "max": 1.8, "step": 0.001, "default": 0.9, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.4, "max": 0.9, "step": 0.001, "default": 0.5, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura até o forro", "en": "Height to the ceiling"}, "type": "length", "unit": "m", "min": 0.5, "max": 1.6, "step": 0.001, "default": 0.95, "handle": {"axis": "y", "still": "floor"}, "when": "form != 2"},
+  {"id": "form", "name": {"pt": "Modelo", "en": "Model"}, "type": "choice", "default": "pyramid", "options": [{"id": "pyramid", "name": {"pt": "Chaminé inclinada", "en": "Sloped chimney"}}, {"id": "tee", "name": {"pt": "Chaminé reta", "en": "Straight chimney"}}, {"id": "slim", "name": {"pt": "Slim, sob o armário", "en": "Slim, under a cabinet"}}]},
+  {"id": "island", "name": {"pt": "De ilha", "en": "Island"}, "type": "switch", "default": false, "when": "form != 2"},
+  {"id": "lit", "name": {"pt": "Luz", "en": "Lights"}, "type": "switch", "default": true},
+  {"id": "front", "name": {"pt": "Acabamento", "en": "Finish"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed"},
+  {"id": "duct", "name": {"pt": "Duto", "en": "Duct"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed", "when": "form != 2"}
+ ],
+ "let": [
+  {"id": "sl", "is": "form == 0 ? min(0.32, h * 0.45) : 0.073"},
+  {"id": "sleeve", "is": "min(0.4, (h - sl) * 0.5)"},
+  {"id": "dw_", "is": "clamp(w * 0.28, 0.22, 0.34)"},
+  {"id": "dd_", "is": "min(0.28, d * 0.6)"},
+  {"id": "zd", "is": "island ? 0 : -d / 2 + dd_ / 2 + 0.002"},
+  {"id": "cells", "is": "max(1, round((w - 0.09) / 0.3))"},
+  {"id": "spots", "is": "max(2, round(w / 0.45))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", "(form == 2 ? 0.06 : form == 1 ? 0.07 : 0.05)", 0.012], "at": [0, 0, "(i == 0 ? -1 : 1) * (d / 2 - 0.006)"], "count": 2, "round": 0.0015, "material": "front", "levels": [0, 2]},
+  {"shape": "box", "size": [0.012, "(form == 2 ? 0.06 : form == 1 ? 0.07 : 0.05)", "d - 0.024"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.006)", 0, 0], "count": 2, "round": 0.0015, "hide": ["front", "back"], "material": "front", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.024", 0.006, "d - 0.024"], "at": [0, 0.022, 0], "hide": ["left", "right", "front", "back"], "material": "steel_brushed", "levels": [0, 2]},
+  {"shape": "box", "size": ["(w - 0.09) / cells - 0.012", 0.006, "d - 0.19"], "at": ["(i - (cells - 1) / 2) * (w - 0.09) / cells", 0.0165, -0.045], "count": "cells", "material": "inox_dark", "levels": [0, 1]},
+  {"shape": "box", "size": ["(w - 0.09) / cells - 0.03", 0.004, 0.008], "at": ["(i % cells - (cells - 1) / 2) * (w - 0.09) / cells", 0.0135, "-d / 2 + 0.07 + (d - 0.24) * floor(i / cells) / 9"], "count": "cells * 10", "hide": ["left", "right"], "material": "steel_brushed", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.032, 0.006, 0.032], "at": ["(i - (spots - 1) / 2) * (w - 0.16) / max(1, spots - 1)", 0.0165, "d / 2 - 0.07"], "count": "spots", "when": "lit", "round": 0.001, "material": "steel_brushed", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.024, 0.0015, 0.024], "at": ["(i - (spots - 1) / 2) * (w - 0.16) / max(1, spots - 1)", 0.0155, "d / 2 - 0.07"], "count": "spots", "when": "lit", "material": "lamp_strip", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.0075, 0.004, 0.0075], "at": ["(i - 2) * 0.03", "(form == 2 ? 0.06 : form == 1 ? 0.07 : 0.05) / 2 - 0.002", "d / 2 + 0.0015"], "count": 5, "turn": [90, 0, 0], "material": ["steel", "steel", "steel", "steel", "led_blue"], "levels": [0, 0]},
+  {"shape": "sheet", "size": [0.002], "points": [["-w / 2 + 0.002", 0.05, "d / 2 - 0.002"], ["w / 2 - 0.002", 0.05, "d / 2 - 0.002"], ["dw_ / 2", "sl", "zd + dd_ / 2"], ["-dw_ / 2", "sl", "zd + dd_ / 2"]], "at": [0, 0, 0], "flat": true, "material": "front", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "sheet", "size": [0.002], "points": [["w / 2 - 0.002", 0.05, "-d / 2 + 0.002"], ["-w / 2 + 0.002", 0.05, "-d / 2 + 0.002"], ["-dw_ / 2", "sl", "zd - dd_ / 2"], ["dw_ / 2", "sl", "zd - dd_ / 2"]], "at": [0, 0, 0], "flat": true, "material": "front", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "sheet", "size": [0.002], "points": [["w / 2 - 0.002", 0.05, "d / 2 - 0.002"], ["w / 2 - 0.002", 0.05, "-d / 2 + 0.002"], ["dw_ / 2", "sl", "zd - dd_ / 2"], ["dw_ / 2", "sl", "zd + dd_ / 2"]], "at": [0, 0, 0], "flat": true, "material": "front", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "sheet", "size": [0.002], "points": [["-w / 2 + 0.002", 0.05, "-d / 2 + 0.002"], ["-w / 2 + 0.002", 0.05, "d / 2 - 0.002"], ["-dw_ / 2", "sl", "zd + dd_ / 2"], ["-dw_ / 2", "sl", "zd - dd_ / 2"]], "at": [0, 0, 0], "flat": true, "material": "front", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": ["w - 0.001", 0.003, "d - 0.001"], "at": [0, "(form == 2 ? 0.06 : form == 1 ? 0.07 : 0.05)", 0], "when": "form > 0", "round": 0.001, "material": "front", "levels": [0, 2]},
+  {"shape": "box", "size": ["dw_", "h - sl - sleeve", "dd_"], "at": [0, "sl", "zd"], "when": "form != 2", "round": 0.002, "material": "duct", "levels": [0, 2]},
+  {"shape": "box", "size": ["dw_ + 0.012", "sleeve", "dd_ + 0.006"], "at": [0, "h - sleeve", "zd + (island ? 0 : 0.003)"], "when": "form != 2", "round": 0.002, "material": "duct", "levels": [0, 1]},
+  {"shape": "box", "size": ["w * 0.6", 0.057, "d * 0.6"], "at": [0, 0.063, "-d * 0.12"], "when": "form == 2", "round": 0.003, "material": "front", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.02", 0.03, 0.014], "at": [0, 0.012, "d / 2 + 0.008"], "when": "form == 2", "round": 0.003, "material": "front", "levels": [0, 1]}
+ ],
+ "lights": [
+  {"at": ["(i - (spots - 1) / 2) * (w - 0.16) / max(1, spots - 1)", 0.012, "d / 2 - 0.07"], "count": "spots", "lumens": 260, "kelvin": 3000, "cone": 80, "when": "lit"}
+ ],
+ "anchors": [
+  {"id": "switch", "kind": "hand", "at": [0, 0.03, "d / 2 + 0.05"], "face": 180},
+  {"id": "plug", "kind": "power", "at": [0, "form == 2 ? 0.1 : h - 0.1", "-d / 2"], "face": 0}
+ ],
+ "facts": [
+  {"id": "filters", "name": {"pt": "Filtros", "en": "Filters"}, "is": "cells", "unit": "count"},
+  {"id": "lamps", "name": {"pt": "Lâmpadas", "en": "Lamps"}, "is": "spots", "unit": "count", "when": "lit"}
+ ]
+}

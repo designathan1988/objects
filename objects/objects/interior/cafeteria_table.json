@@ -1,0 +1,59 @@
+{
+ "id": "cafeteria_table",
+ "name": {"pt": "Mesa de refeitório", "en": "Canteen table"},
+ "group": "interior.school",
+ "place": "floor",
+ "source": "Medidas de mercado: mesa de refeitório com assentos presos: 60 cm de borda por pessoa, tampo de 75 cm a 75 cm do piso, banco de 30 cm a 45 cm do piso, 1,50 a 1,60 m de fundo no total, uma estrutura a cada 1,50 m",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 0.6, "back": 0.6},
+ "over": "seats == 2 ? 0.12 : trays ? 0.1 : 0.02",
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 1.2, "max": 6, "step": 0.001, "default": 2.4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 1.35, "max": 1.75, "step": 0.001, "default": 1.5, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.55, "max": 0.78, "step": 0.001, "default": 0.75, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "seats", "name": {"pt": "Assentos", "en": "Seats"}, "type": "choice", "default": "stools", "options": [{"id": "bench", "name": {"pt": "Bancos corridos", "en": "Benches"}}, {"id": "stools", "name": {"pt": "Banquetas", "en": "Stools"}}, {"id": "backs", "name": {"pt": "Com encosto", "en": "With backs"}}]},
+  {"id": "trays", "name": {"pt": "Bandejas servidas", "en": "Served trays"}, "type": "switch", "default": true},
+  {"id": "top", "name": {"pt": "Tampo", "en": "Top"}, "type": "material", "kinds": ["paint", "wood", "stone"], "default": "lacquer_white"},
+  {"id": "edge", "name": {"pt": "Borda", "en": "Edge band"}, "type": "material", "kinds": ["plastic", "paint", "wood"], "default": "plastic_blue"},
+  {"id": "seat_", "name": {"pt": "Assentos", "en": "Seats"}, "type": "material", "kinds": ["plastic", "wood", "paint"], "default": "plastic_blue"},
+  {"id": "metal", "name": {"pt": "Estrutura", "en": "Frame"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite"}
+ ],
+ "let": [
+  {"id": "tw", "is": "0.76"},
+  {"id": "sit", "is": "h - 0.3"},
+  {"id": "places", "is": "max(2, floor(w / 0.58))"},
+  {"id": "pw", "is": "w / places"},
+  {"id": "frames", "is": "1 + max(1, ceil((w - 0.6) / 1.7))"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": [0.0288], "points": [["-(w) / 2", "-(tw) / 2", 0.06], ["(w) / 2", "-(tw) / 2", 0.06], ["(w) / 2", "(tw) / 2", 0.06], ["-(w) / 2", "(tw) / 2", 0.06]], "at": [0, "h - 0.03 + (0.0288) / 2", 0], "turn": [-90, 0, 0], "round": 0.004, "material": "edge", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.0014], "points": [["-((w) - 0.007) / 2", "-((tw) - 0.007) / 2", 0.056999999999999995], ["((w) - 0.007) / 2", "-((tw) - 0.007) / 2", 0.056999999999999995], ["((w) - 0.007) / 2", "((tw) - 0.007) / 2", 0.056999999999999995], ["-((w) - 0.007) / 2", "((tw) - 0.007) / 2", 0.056999999999999995]], "at": [0, "h - 0.03 + 0.0286 + (0.0014) / 2", 0], "turn": [-90, 0, 0], "grain": "x", "material": "top", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, 0.024, "-d / 2 + 0.12"], [0, 0.024, "d / 2 - 0.12"]], "at": ["-w / 2 + 0.3 + (w - 0.6) * i / (frames - 1)", 0, 0], "radius": 0.022, "count": "frames", "section": "flat", "thick": 0.03, "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, 0.036, "-0.16"], [0, "h - 0.0505", "-0.2"], [0, "h - 0.0505", "0.2"], [0, 0.036, "0.16"]], "at": ["-w / 2 + 0.3 + (w - 0.6) * i / (frames - 1)", 0, 0], "radius": 0.02, "count": "frames", "section": "square", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.05, 0.0115, 0.06], "at": ["-w / 2 + 0.3 + (w - 0.6) * floor(i / 2) / (frames - 1)", 0, "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.16)"], "count": "frames * 2", "hide": ["top"], "material": "rubber", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.6", 0.04, 0.03], "at": [0, "h - 0.0705", 0], "hide": ["left", "right"], "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.04", 0.03, 0.3], "at": [0, "sit - 0.03", "(i == 0 ? -1 : 1) * (d / 2 - 0.15)"], "count": 2, "round": 0.008, "grain": "x", "material": "seat_", "levels": [0, 2], "when": "seats == 0"},
+  {"shape": "tube", "let": [{"id": "s", "is": "(i % 2 == 0 ? -1 : 1)"}], "path": [[0, 0.036, "s * (d / 2 - 0.2)"], [0, "sit - 0.049", "s * (d / 2 - 0.15)"], [0, "sit - 0.049", "s * (d / 2 - 0.04)"]], "at": ["-w / 2 + 0.3 + (w - 0.6) * floor(i / 2) / (frames - 1)", 0, 0], "radius": 0.017, "count": "frames * 2", "section": "square", "bend": 0.03, "material": "metal", "levels": [0, 2], "when": "seats == 0"},
+  {"shape": "box", "size": ["w - 0.5", 0.04, 0.03], "at": [0, 0.19, "(i == 0 ? -1 : 1) * (d / 2 - 0.27)"], "count": 2, "hide": ["left", "right"], "material": "metal", "levels": [0, 2], "when": "seats > 0"},
+  {"shape": "box", "size": [0.035, 0.155, 0.035], "at": ["-w / 2 + 0.3 + (w - 0.6) * floor(i / 2) / (frames - 1)", 0.037, "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.27)"], "count": "frames * 2", "hide": ["top", "bottom"], "material": "metal", "levels": [0, 1], "when": "seats > 0"},
+  {"shape": "tube", "let": [{"id": "k", "is": "i"}, {"id": "s", "is": "(k % 2 == 0 ? 1 : -1)"}], "path": [[0, 0.21, "s * (d / 2 - 0.27)"], [0, "sit - 0.05", "s * (d / 2 - 0.19)"], [0, "sit - 0.02", "s * (d / 2 - 0.19)"]], "at": ["(-w / 2 + pw * (floor(k / 2) + 0.5))", 0, 0], "radius": 0.016, "count": "places * 2", "material": "metal", "levels": [0, 1], "when": "seats > 0"},
+  {"shape": "box", "size": ["w - 0.2", 0.03, 0.28], "at": [0, "sit - 0.03", "(i == 0 ? -1 : 1) * (d / 2 - 0.165)"], "count": 2, "material": "seat_", "levels": [2, 2], "when": "seats > 0"},
+  {"shape": "lathe", "let": [{"id": "k", "is": "i"}], "points": [[0, 0], [0.145, 0], [0.16, 0.024], [0, 0.032]], "at": ["(-w / 2 + pw * (floor(k / 2) + 0.5))", "sit - 0.032", "(k % 2 == 0 ? 1 : -1) * (d / 2 - 0.165)"], "count": "places * 2", "material": "seat_", "levels": [0, 1], "when": "seats == 1"},
+  {"shape": "prism", "let": [{"id": "k", "is": "i"}], "size": [0.016], "points": [["-(0.36) / 2", "-(0.32) / 2", 0.07], ["(0.36) / 2", "-(0.32) / 2", 0.07], ["(0.36) / 2", "(0.32) / 2", 0.07], ["-(0.36) / 2", "(0.32) / 2", 0.07]], "at": ["(-w / 2 + pw * (floor(k / 2) + 0.5))", "sit - 0.016 + (0.016) / 2", "(k % 2 == 0 ? 1 : -1) * (d / 2 - 0.16)"], "turn": [-90, 0, 0], "count": "places * 2", "round": 0.004, "material": "seat_", "levels": [0, 1], "when": "seats == 2"},
+  {"shape": "tube", "let": [{"id": "k", "is": "i"}, {"id": "s", "is": "(k % 2 == 0 ? 1 : -1)"}], "path": [[0, "sit - 0.03", "s * (d / 2 - 0.12)"], [0, "sit - 0.03", "s * (d / 2 + 0.01)"], [0, "sit + 0.3", "s * (d / 2 + 0.05)"]], "at": ["(-w / 2 + pw * (floor(k / 2) + 0.5))", 0, 0], "radius": 0.012, "count": "places * 2", "bend": 0.04, "material": "metal", "levels": [0, 1], "when": "seats == 2"},
+  {"shape": "prism", "let": [{"id": "k", "is": "i"}], "size": [0.014], "points": [["-(0.34) / 2", 0, 0.05], ["(0.34) / 2", 0, 0.05], ["(0.34) / 2", "0.15", 0.05], ["-(0.34) / 2", "0.15", 0.05]], "at": ["(-w / 2 + pw * (floor(k / 2) + 0.5))", "sit + 0.17", "(k % 2 == 0 ? 1 : -1) * (d / 2 + 0.018)"], "count": "places * 2", "turn": ["(k % 2 == 0 ? 1 : -1) * 7", 0, 0], "round": 0.004, "material": "seat_", "levels": [0, 2], "when": "seats == 2"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [0.4, 0.012, 0.29], "at": ["(-w / 2 + pw * (floor(k / 2) + 0.5))", "h", "(k % 2 == 0 ? 1 : -1) * (tw / 2 - 0.165)"], "count": "places * 2", "when": "(rand(k + 3) < 0.7) && (trays)", "round": 0.004, "pick": "floor(rand(k) * 3)", "material": ["plastic_grey", "plastic_green", "plastic_grey"], "levels": [0, 1]},
+  {"shape": "prism", "let": [{"id": "k", "is": "i"}], "size": [0.009], "points": [[0.108, 0.0], [0.0998, 0.0413], [0.0764, 0.0764], [0.0413, 0.0998], [0.0, 0.108], [-0.0413, 0.0998], [-0.0764, 0.0764], [-0.0998, 0.0413], [-0.108, 0.0], [-0.0998, -0.0413], [-0.0764, -0.0764], [-0.0413, -0.0998], [-0.0, -0.108], [0.0413, -0.0998], [0.0764, -0.0764], [0.0998, -0.0413]], "at": ["(-w / 2 + pw * (floor(k / 2) + 0.5)) - 0.05", "h + 0.0115 + (0.009) / 2", "(k % 2 == 0 ? 1 : -1) * (tw / 2 - 0.16)"], "turn": [-90, 0, 0], "count": "places * 2", "when": "(rand(k + 3) < 0.7) && (trays)", "material": "ceramic_white", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [0.066, 0.02, 0.06], "at": ["(-w / 2 + pw * (floor(k / 2) + 0.5)) - 0.09", "h + 0.02", "(k % 2 == 0 ? 1 : -1) * (tw / 2 - 0.175)"], "count": "places * 2", "when": "(rand(k + 3) < 0.7) && (trays)", "round": 0.006, "material": "signal_white", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [0.075, 0.014, 0.06], "at": ["(-w / 2 + pw * (floor(k / 2) + 0.5)) - 0.01", "h + 0.022", "(k % 2 == 0 ? 1 : -1) * (tw / 2 - 0.14)"], "count": "places * 2", "when": "(rand(k + 3) < 0.7) && (trays)", "round": 0.005, "turn": [0, "50 * rand(k + 8)", 0], "pick": "k", "material": ["plastic_orange", "lacquer_terracotta"], "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [0.07, 0.012, 0.045], "at": ["(-w / 2 + pw * (floor(k / 2) + 0.5)) - 0.05", "h + 0.022", "(k % 2 == 0 ? 1 : -1) * (tw / 2 - 0.215)"], "count": "places * 2", "when": "(rand(k + 3) < 0.7) && (trays)", "round": 0.005, "material": "plastic_green", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [0.052, 0.085, 0.036], "at": ["(-w / 2 + pw * (floor(k / 2) + 0.5)) + 0.13", "h + 0.0115", "(k % 2 == 0 ? 1 : -1) * (tw / 2 - 0.22)"], "count": "places * 2", "when": "(rand(k + 3) < 0.7) && (trays)", "hide": ["bottom"], "label": {"material": "signal_white", "at": [0.15, 0.3, 0.85, 0.75]}, "pick": "floor(rand(k + 12) * 3)", "material": ["plastic_yellow", "plastic_red", "plastic_blue"], "levels": [0, 0]}
+ ],
+ "anchors": [
+  {"id": "seat", "kind": "sit", "at": ["-w / 2 + pw * (floor(i / 2) + 0.5)", "sit", "(i % 2 == 0 ? 1 : -1) * (d / 2 - 0.16)"], "face": "i % 2 == 0 ? 180 : 0", "count": "places * 2"},
+  {"id": "top", "kind": "surface", "at": [0, "h", 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "places_", "name": {"pt": "Lugares", "en": "Seats"}, "is": "places * 2", "unit": "count"}
+ ]
+}

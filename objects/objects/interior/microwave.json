@@ -1,0 +1,60 @@
+{
+ "id": "microwave",
+ "name": {"pt": "Micro-ondas", "en": "Microwave"},
+ "group": "interior.kitchen",
+ "place": "floor",
+ "source": "Medidas de mercado: 20 a 32 litros: 45 a 54 cm de largura, 26 a 32 cm de altura e 33 a 42 cm de fundo, prato giratório de 25 a 32 cm; na bancada (90 cm) ou em nicho",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 0.5},
+ "mount": 0.9,
+ "over": 0.04,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.44, "max": 0.62, "step": 0.001, "default": 0.5, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.32, "max": 0.48, "step": 0.001, "default": 0.38, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.25, "max": 0.38, "step": 0.001, "default": 0.29, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "panel_", "name": {"pt": "Comando", "en": "Controls"}, "type": "choice", "default": "keys", "options": [{"id": "keys", "name": {"pt": "Teclas", "en": "Keypad"}}, {"id": "dials", "name": {"pt": "Botões", "en": "Dials"}}]},
+  {"id": "dish", "name": {"pt": "Prato com comida", "en": "Dish inside"}, "type": "switch", "default": true},
+  {"id": "front", "name": {"pt": "Acabamento", "en": "Finish"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed"},
+  {"id": "glassy", "name": {"pt": "Porta", "en": "Door"}, "type": "material", "kinds": ["oven_glass", "paint", "metal"], "default": "oven_black"},
+  {"id": "metal", "name": {"pt": "Puxador", "en": "Handle"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed"}
+ ],
+ "let": [
+  {"id": "side", "is": "clamp(w * 0.2, 0.09, 0.12)"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": ["(d) - 0.036"], "points": [["-((w) - 0.002) / 2", 0, 0.006], ["((w) - 0.002) / 2", 0, 0.006], ["((w) - 0.002) / 2", "h - 0.012", 0.006], ["-((w) - 0.002) / 2", "h - 0.012", 0.006]], "at": ["0", 0.012, "(-0.016)"], "holes": [[["-((w) - 0.002) / 2 + 0.008", 0.008, 0], ["((w) - 0.002) / 2 - 0.008", 0.008, 0], ["((w) - 0.002) / 2 - 0.008", "(h - 0.012) - 0.008", 0], ["-((w) - 0.002) / 2 + 0.008", "(h - 0.012) - 0.008", 0]]], "round": 0.0015, "material": "front", "levels": [0, 1]},
+  {"shape": "box", "size": ["(w) - 0.003", "h - 0.012", "(d) - 0.035"], "at": ["0", 0.012, "(-0.018)"], "material": "front", "levels": [2, 2]},
+  {"shape": "prism", "size": ["(d) - 0.04"], "points": [["-(w) / 2 + 0.0095", 0.0085, 0], ["(w) / 2 - 0.0095", 0.0085, 0], ["(w) / 2 - 0.0095", "(h - 0.012) - 0.0085", 0], ["-(w) / 2 + 0.0095", "(h - 0.012) - 0.0085", 0]], "at": ["0", 0.012, "(-0.0155)"], "holes": [[["-(w) / 2 + 0.03", 0.028, 0.01], ["(w) / 2 - (side) - 0.03", 0.028, 0.01], ["(w) / 2 - (side) - 0.03", "(h - 0.012) - 0.018", 0.01], ["-(w) / 2 + 0.03", "(h - 0.012) - 0.018", 0.01]]], "material": "plastic_white", "levels": [0, 1]},
+  {"shape": "box", "size": ["((w) - (side) - 0.002) - 0.056", "(h - 0.012) - 0.044", 0.006], "at": ["0 - (side) / 2", "(0.012) + (0.027)", "(-(d) / 2 + 0.03)"], "hide": ["left", "right", "top", "bottom"], "material": "plastic_white", "levels": [0, 1]},
+  {"shape": "box", "size": ["(w) - 0.004", "(h - 0.012) - 0.004", 0.002], "at": ["0", "(0.012) + (0.002)", "(-(d) / 2 + 0.001)"], "material": "front", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0, 0], ["min((w - (side)) / 2 - 0.045, (d) / 2 - 0.045) - 0.02", 0], ["min((w - (side)) / 2 - 0.045, (d) / 2 - 0.045)", 0.01], ["min((w - (side)) / 2 - 0.045, (d) / 2 - 0.045) - 0.004", 0.011], ["min((w - (side)) / 2 - 0.045, (d) / 2 - 0.045) - 0.022", 0.004], [0, 0.004]], "at": ["0 - (side) / 2", "(0.012) + (0.033)", "(-0.005)"], "moves": "door_plate", "material": "glass_frosted", "levels": [0, 0]},
+  {"shape": "prism", "size": [0.03], "points": [["-(((w) - (side) - 0.002)) / 2", 0, 0.004], ["(((w) - (side) - 0.002)) / 2", 0, 0.004], ["(((w) - (side) - 0.002)) / 2", "(h - 0.012) - 0.002", 0.004], ["-(((w) - (side) - 0.002)) / 2", "(h - 0.012) - 0.002", 0.004]], "at": ["0 - (side) / 2 - 0.0005", "(0.012) + (0.001)", "(((d) / 2)) + (-0.0155)"], "holes": [[["-(((w) - (side) - 0.002)) / 2 + 0.034", 0.034, 0], ["(((w) - (side) - 0.002)) / 2 - 0.034", 0.034, 0], ["(((w) - (side) - 0.002)) / 2 - 0.034", "((h - 0.012) - 0.002) - 0.034", 0], ["-(((w) - (side) - 0.002)) / 2 + 0.034", "((h - 0.012) - 0.002) - 0.034", 0]]], "round": 0.002, "moves": "door", "material": "glassy", "levels": [0, 1]},
+  {"shape": "box", "size": ["((w) - (side) - 0.002) - 0.066", "(h - 0.012) - 0.068", 0.004], "at": ["0 - (side) / 2 - 0.0005", "(0.012) + (0.034)", "(((d) / 2)) + (-0.008)"], "hide": ["left", "right", "top", "bottom"], "moves": "door", "material": "screen_mesh", "levels": [0, 1]},
+  {"shape": "box", "size": ["((w) - (side) - 0.002)", "(h - 0.012) - 0.002", 0.03], "at": ["0 - (side) / 2", "(0.012) + (0.001)", "(((d) / 2)) + (-0.0155)"], "hide": ["back"], "material": "glassy", "levels": [2, 2]},
+  {"shape": "tube", "path": [[0, "-((h - 0.012) * 0.72) / 2", 0], [0, "-((h - 0.012) * 0.72) / 2", "0.034"], [0, "((h - 0.012) * 0.72) / 2", "0.034"], [0, "((h - 0.012) * 0.72) / 2", 0]], "at": ["0 + (w) / 2 - (side) - 0.018", "(0.012) + ((h - 0.012) / 2)", "(((d) / 2)) + (-0.001)"], "radius": 0.006, "bend": 0.014, "moves": "door", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["(side) - 0.003", "(h - 0.012) - 0.002", 0.03], "at": ["0 + (w) / 2 - (side) / 2 - 0.001", "(0.012) + (0.001)", "(((d) / 2)) + (-0.0155)"], "round": 0.002, "material": "front", "levels": [0, 2]},
+  {"shape": "box", "size": ["(side) - 0.03", 0.032, 0.002], "at": ["(0 + (w) / 2 - (side) / 2 - 0.001)", "((0.012) + ((h - 0.012) - 0.038)) + (-(0.032) / 2)", "((((d) / 2)) + (-0.0005)) + (0.0008)"], "hide": ["back"], "material": "oven_black", "levels": [0, 1]},
+  {"shape": "box", "size": [0.0045, "(0.032) * 0.46", 0.0006], "at": ["(0 + (w) / 2 - (side) / 2 - 0.001) + (i - 1.5) * 0.016 + (i < 2 ? -0.004 : 0.004)", "((0.012) + ((h - 0.012) - 0.038)) + (-(0.032) * 0.23)", "((((d) / 2)) + (-0.0005)) + (0.0026)"], "count": 4, "hide": ["back", "left", "right", "top", "bottom"], "material": "led_blue", "levels": [0, 0]},
+  {"shape": "box", "size": ["((side) - 0.036) / 3 - 0.004", 0.017, 0.0016], "at": ["0 + (w) / 2 - (side) / 2 - 0.001 + (i % 3 - 1) * ((side) - 0.036) / 3", "(0.012) + (0.073) + (0.0235 * floor(i / 3))", "(((d) / 2)) + (-0.0002)"], "count": "3 * max(3, floor(((h - 0.012) - 0.158) / 0.0235))", "pick": "i < 3 ? 0 : 1", "when": "panel_ == 0", "hide": ["back"], "material": ["plastic_grey", "plastic_white"], "levels": [0, 0]},
+  {"shape": "box", "size": ["((side) - 0.042) / 2", 0.02, 0.0018], "at": ["0 + (w) / 2 - (side) / 2 - 0.001 + (i == 0 ? -1 : 1) * ((side) - 0.036) / 4", "(0.012) + (0.033)", "(((d) / 2)) + (-0.0002)"], "count": 2, "when": "panel_ == 0", "hide": ["back"], "material": ["pack_coral", "pack_leaf"], "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.022, 0.024, 0.01892], "at": ["0 + (w) / 2 - (side) / 2 - 0.001", "((0.012) + (0.048) + (0.075 * i)) + (-0.012)", "((((d) / 2)) + (-0.001)) + (0.012)"], "count": "(panel_ == 0) ? 0 : 2", "turn": [90, 0, 0], "round": 0.002, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.003, 0.019799999999999998, 0.0012], "at": ["0 + (w) / 2 - (side) / 2 - 0.001", "(0.012) + (0.048) + (0.075 * i)", "((((d) / 2)) + (-0.001)) + (0.024) + (-0.0002)"], "count": "(panel_ == 0) ? 0 : 2", "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.012, 0.0125, 0.012], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.05)", 0, "(i < 2 ? -1 : 1) * (d / 2 - 0.06)"], "count": 4, "material": "rubber", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0, 0], [0.045, 0], [0.085, 0.045], [0.081, 0.045], [0.045, 0.006], [0, 0.006]], "at": ["-side / 2", 0.0495, -0.005], "moves": "door_plate", "material": "ceramic_sand", "levels": [0, 0], "when": "dish"},
+  {"shape": "lathe", "points": [[0, 0.03], [0.072, 0.03], [0.05, 0.042], [0, 0.048]], "at": ["-side / 2", 0.0495, -0.005], "moves": "door_plate", "material": "food_orange", "levels": [0, 0], "when": "dish"}
+ ],
+ "lights": [
+  {"at": ["0 - (side) / 2", "(0.012) + ((h - 0.012) - 0.04)", 0], "lumens": 150, "kelvin": 3000}
+ ],
+ "moving": [
+  {"id": "door", "name": {"pt": "Porta do micro-ondas", "en": "Microwave door"}, "kind": "hinge", "axis": [0, 1, 0], "at": ["0 - (w) / 2 + 0.002", 0, "((d) / 2)"], "open": -100, "seconds": 0.6},
+  {"id": "door_plate", "name": {"pt": "Prato giratório", "en": "Turntable"}, "kind": "hinge", "axis": [0, 1, 0], "at": ["0 - (side) / 2", 0, "(-0.005)"], "open": 360, "seconds": 10, "loop": true}
+ ],
+ "anchors": [
+  {"id": "open", "kind": "hand", "at": ["w / 2 - side", "h / 2", "d / 2 + 0.05"], "face": 180},
+  {"id": "plug", "kind": "power", "at": [0, 0.1, "-d / 2"], "face": 0}
+ ],
+ "facts": [
+  {"id": "litres", "name": {"pt": "Litros", "en": "Litres"}, "is": "round((w - side - 0.06) * (h - 0.07) * (d - 0.07) * 1000)", "unit": "count"}
+ ]
+}
