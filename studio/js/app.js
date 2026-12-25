@@ -52,7 +52,7 @@ function shelf() {
 }
 function bar() {
   const g = (label, list, told = true) => `<div class="group" role="group" aria-label="${label}">${told ? `<span class="label">${label}</span>` : ''}${list.map(([act, name, on]) => `<button data-act="${act}" aria-pressed="${!!on}">${name}</button>`).join('')}</div>`;
-  $('bar').innerHTML = g('Encaixe', [[0.01, '1 cm'], [0.05, '5 cm'], [0.1, '10 cm'], [0, 'Livre']].map(([v, n]) => [`snap:${v}`, n, app.snap === v])) + g('Distância', ['Perto', 'Médio', 'Longe'].map((n, k) => [`level:${k}`, n, app.level === k])) + g('Mostrar', [['person', 'Pessoa', app.person], ['uses', 'Pontos de uso', app.uses]], false) + (app.place === 'object' ? g('Câmera', [['view:far', 'Enquadrar']], false) : g('Câmera', [['view:far', 'Vista geral'], ['view:near', 'De perto']], false));
+  $('bar').innerHTML = g('Encaixe', [[0.01, '1 cm'], [0.05, '5 cm'], [0.1, '10 cm'], [0, 'Livre']].map(([v, n]) => [`snap:${v}`, n, app.snap === v])) + g('Distância', ['Perto', 'Médio', 'Longe'].map((n, k) => [`level:${k}`, n, app.level === k])) + g('Mostrar', [['person', 'Pessoa', app.person], ['uses', 'Pontos de uso', app.uses]], false) + (app.place === 'object' ? g('Câmera', [['view:far', 'Enquadrar']], false) : g('Câmera', [['view:far', 'Vista geral'], ['view:near', 'De perto']], false) + g('Cena', [['scene:empty', 'Esvaziar'], ['scene:back', 'Como veio']], false));
 }
 
 // ---------------------------------------------------------------- choosing and changing
@@ -81,12 +81,18 @@ async function add(id) {
     if (attempt({ at: t.item.at, turn: t.item.turn }, onTop)) return;
   }
   const top = recipe.place === 'roof' && world.scene.floors.filter(f => f.y > 2).sort((a, b) => b.y - a.y)[0], c = top ? { x: (top.x0 + top.x1) / 2, z: (top.z0 + top.z1) / 2 } : near; world.upstairs = recipe.place === 'roof';
-  const about = function* () { for (const [x, z] of ring(17, 0.5, 30)) yield { at: [snapped(c.x + x), snapped(c.z + z)] } };
+  const about = function* () { for (const turn of [0, 90]) for (const [x, z] of ring(17, 0.5, 30)) yield { at: [snapped(c.x + x), snapped(c.z + z)], turn } };
   for (const share of [1, 0.75, 0.55, 0.4]) { // what is too large for the room left comes smaller, by its own measures
     const grown = recipe.group.startsWith('nature.'), values = share < 1 ? Object.fromEntries(recipe.params.filter(p => p.type === 'length' && p.handle && (grown || p.handle.axis !== 'y') && typeof p.min === 'number' && p.default * share >= p.min).map(p => [p.id, Math.round(p.default * share * 20) / 20])) : {};
     if (share < 1 && !Object.keys(values).length) break; world.upstairs = recipe.place === 'roof'; if (attempt({ at: [c.x, c.z], values }, about)) { if (share < 1) say('Veio menor, para caber no espaço livre'); return }
   }
   world.upstairs = false; say('Não cabe em nenhum lugar livre desta cena. Tire algo, ou veja este objeto sozinho');
+}
+/** Takes away all but the doors and windows, or brings back the scene as it came. Both can be undone. */
+async function scene(what) {
+  if (what === 'empty') { choose(null); for (const i of [...world.items]) if (i.recipe.place !== 'opening') world.remove(i); after() }
+  else { delete app.saved[app.place]; await go(app.place, app.object, null, false) }
+  commit(); stage.touch();
 }
 function remove(item) { if (app.place === 'object') return; world.remove(item); choose(null); after(); commit() }
 function copy(item) { app.clip = world.save()[world.items.indexOf(item)]; say('Copiado. Ctrl+V cola em qualquer cena') }
@@ -196,7 +202,7 @@ function cook(id, text) {
 $('places').onclick = e => { const b = e.target.closest('[data-place]'); if (b && b.dataset.place !== app.place) { keep(); go(b.dataset.place).then(() => recipePane(false)) } };
 $('moods').onclick = e => { const b = e.target.closest('[data-mood]'); if (!b) return; app.mood[app.place] = b.dataset.mood; stage.mood(b.dataset.mood); world.setNight(b.dataset.mood === 'night'); places(); stage.touch() };
 $('list').onclick = e => { const b = e.target.closest('[data-object]'); if (!b) return; keep(); add(b.dataset.object).then(() => { if (!$('recipe').hidden && app.place === 'object') recipePane(true) }) }; $('search').oninput = () => shelf(); $('kind').onchange = () => { shelf(); $('shelf').scrollTop = 0 }; $('search').onkeydown = e => e.stopPropagation();
-$('bar').onclick = e => { const b = e.target.closest('[data-act]'); if (!b) return; const [act, v] = b.dataset.act.split(':'); if (act === 'snap') app.snap = +v; if (act === 'level') { app.level = +v; world.setLevel(+v); after() } if (act === 'person') { app.person = !app.person; world.showPerson(app.person) } if (act === 'uses') { app.uses = !app.uses; uses() } if (act === 'view') view(v); bar(); stage.overlayDirty = true; stage.touch() };
+$('bar').onclick = e => { const b = e.target.closest('[data-act]'); if (!b) return; const [act, v] = b.dataset.act.split(':'); if (act === 'snap') app.snap = +v; if (act === 'level') { app.level = +v; world.setLevel(+v); after() } if (act === 'person') { app.person = !app.person; world.showPerson(app.person) } if (act === 'uses') { app.uses = !app.uses; uses() } if (act === 'view') view(v); if (act === 'scene') scene(v); bar(); stage.overlayDirty = true; stage.touch() };
 $('undo').innerHTML = icon.undo; $('redo').innerHTML = icon.redo; $('undo').onclick = () => travel(app.past, app.future); $('redo').onclick = () => travel(app.future, app.past); $('show-recipe').onclick = () => recipePane($('recipe').hidden);
 $('tabs').innerHTML = [['shelf', 'Objetos'], ['panel', 'Ajustes'], ['recipe', 'Receita']].map(([id, n]) => `<button role="tab" data-tab="${id}">${n}</button>`).join(''); const tab = id => { document.querySelector('main').dataset.tab = id; $('tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === id)); recipePane(id === 'recipe') }; $('tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (b) tab(b.dataset.tab) };
 addEventListener('keydown', e => {
