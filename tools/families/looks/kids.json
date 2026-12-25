@@ -1,0 +1,12 @@
+{
+ "cot": {"shot": {"azimuth": 30, "raise": 18}},
+ "changing_table": {"shot": {"azimuth": 28, "raise": 24, "open": {"drawer:0": 0.5}}},
+ "toy_shelf": {"shot": {"azimuth": 26, "raise": 14, "open": {"bin:1": 0.6}}},
+ "toy_box": {"shot": {"azimuth": 28, "raise": 24, "open": {"lid": 1}}},
+ "kids_table": {"shot": {"azimuth": 30, "raise": 26}},
+ "kids_chair": {"shot": {"azimuth": 30, "raise": 16}},
+ "play_mat": {"shot": {"azimuth": 28, "raise": 38}},
+ "playpen": {"shot": {"azimuth": 28, "raise": 26, "open": {"gate": 0.6}}},
+ "child_toilet": {"shot": {"azimuth": 28, "raise": 28}},
+ "child_washbasin": {"shot": {"azimuth": 28, "raise": 24}}
+}

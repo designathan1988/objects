@@ -47,6 +47,8 @@ export class Stage {
     this.renderer.setPixelRatio(ratio); this.renderer.setSize(w, h, false); this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); const W = Math.max(2, Math.floor(w * ratio)), H = Math.max(2, Math.floor(h * ratio)); if (this.wide === W && this.high === H) return; this.wide = W; this.high = H; for (const t of ['nowA', 'nowB', 'one', 'sumA', 'sumB']) this[t]?.dispose();
     const make = (type, samples = 0, depth = true) => new THREE.WebGLRenderTarget(W, H, { type, samples, depthBuffer: depth, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }); this.nowA = make(THREE.HalfFloatType, this.headless ? 0 : 4); this.nowB = make(THREE.HalfFloatType, 0, false); this.one = make(THREE.HalfFloatType); this.sumA = make(THREE.FloatType, 0, false); this.sumB = make(THREE.FloatType, 0, false); this.touch();
   }
+  /** Whether the browser draws with the processor alone, for want of a graphics card or of leave to use it. */
+  byHand() { const gl = this.renderer.getContext(), told = gl.getExtension('WEBGL_debug_renderer_info'); return /swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(told ? told.UNMASKED_RENDERER_WEBGL : gl.RENDERER)) }
   /** Something changed: draw at once again, and settle later. */
   touch() { this.stale = true; this.look() }
   /** Only the eye moved. */

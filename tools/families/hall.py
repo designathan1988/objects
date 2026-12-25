@@ -20,14 +20,18 @@ def facing(r, long, at, m, lv=MID, top=None, **k):
     return cyl(r, long, [at[0], v(at[1], f"-({long}) / 2"), at[2]], m, lv, top=top, turn=[90, 0, 0], **k)
 
 
+def pleat(p, deep, n=6):
+    """The outline of one soft fold seen from above (x, -z): `p` wide, its back flat, its front swollen by `deep`."""
+    return [[f"({p}) * {-0.5 * math.cos(math.pi * k / n):.4f}", f"-({deep}) * {math.sin(math.pi * k / n) ** 0.8:.4f}"] for k in range(n + 1)]
+
+
 def drape(id, name, x0, wide, y, tall, z, pleats, m="cloth", halves=2, let=None, count="1", gather=0.034, bow=0.42, seconds=2.4, when="1", lv=MID):
     """A curtain of soft pleats that opens: `halves` is 2 when it parts in the middle, 1 when all goes to the left. x0: its left edge, y: its hem, `pleats` in each half.
     `count` curtains, the c-th at the x0 that speaks of c."""
     per = f"(({pleats}) * {halves})"
     own = dict(c=f"floor(i / {per})", j=f"i % {per}", **(let or {}), pp=f"({wide}) / {per}", way=f"j < ({pleats}) ? 1 : -1" if halves == 2 else "1", q=f"j < ({pleats}) ? j : {per} - 1 - j" if halves == 2 else "j", px=v(x0, "pp * (j + 0.5)"))
     n = f"({when}) ? ({count}) * {per} : 0"
-    outline = [["-pp / 2", 0, 0, f"pp * ({bow} + 0.12 * rand(i + 5))"], ["pp / 2", 0], ["pp / 2", 0.016], ["-pp / 2", 0.016]]
-    parts = [upright(outline, tall, ["px", y, z], m, lv, let=own, count=n, moves=id, grain="y"), box("pp", tall, "pp * 0.5", ["px", y, v(z, "pp * 0.12")], m, FAR, let=own, count=n, moves=id, hide="top bottom left right back" if lv == MID else None)]
+    parts = [upright(pleat("pp", f"pp * ({bow} + 0.12 * rand(i + 5))"), tall, ["px", y, z], m, lv, let=own, count=n, moves=id, grain="y"), box("pp", tall, "pp * 0.5", ["px", y, v(z, "pp * 0.12")], m, FAR, let=own, count=n, moves=id, hide="top bottom left right back" if lv == MID else None)]
     m_own = {a: b for a, b in own.items() if a in ("c", "j", "q", "way", "pp")}
     flat_sum = "(({q}) * (({wide}) / {per} - {gather}))".format(q=f"(i % {per}) < ({pleats}) ? (i % {per}) : {per} - 1 - (i % {per})" if halves == 2 else f"i % {per}", wide=wide, per=per, gather=gather)
     side = f"((i % {per}) < ({pleats}) ? -1 : 1)" if halves == 2 else "-1"

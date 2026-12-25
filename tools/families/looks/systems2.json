@@ -1,0 +1,101 @@
+{
+ "socket": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 10
+  }
+ },
+ "switch": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 10
+  }
+ },
+ "intercom": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 6
+  }
+ },
+ "camera": {
+  "shot": {
+   "azimuth": 34,
+   "raise": -6,
+   "on": true
+  }
+ },
+ "alarm": {
+  "shot": {
+   "azimuth": 28,
+   "raise": -4,
+   "on": true
+  }
+ },
+ "smoke_detector": {
+  "shot": {
+   "azimuth": 28,
+   "raise": -28,
+   "on": true
+  }
+ },
+ "sprinkler": {
+  "shot": {
+   "azimuth": 28,
+   "raise": -14
+  }
+ },
+ "extinguisher": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 4
+  }
+ },
+ "hose_reel": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 4,
+   "open": {
+    "door": 0.7
+   }
+  }
+ },
+ "emergency_light": {
+  "shot": {
+   "azimuth": 30,
+   "raise": -4,
+   "on": true
+  }
+ },
+ "exit_sign": {
+  "shot": {
+   "azimuth": 26,
+   "raise": -4,
+   "on": true
+  }
+ },
+ "generator": {
+  "shot": {
+   "azimuth": 32,
+   "raise": 14,
+   "open": {
+    "door:0": 0.8
+   }
+  }
+ },
+ "server_rack": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 10,
+   "on": true
+  }
+ },
+ "gas_cage": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 10,
+   "open": {
+    "door:1": 0.6
+   }
+  }
+ }
+}

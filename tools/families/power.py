@@ -11,7 +11,7 @@ D = lambda d, lo, hi, pt="Profundidade", en="Depth", **k: length("d", pt, en, d,
 H = lambda d, lo, hi, pt="Altura", en="Height", **k: length("h", pt, en, d, lo, hi, "y", **k)
 CONC = lambda d="concrete_fair", pt="Concreto", en="Concrete", id="conc", k="stone wall masonry", when=None: stuff(id, pt, en, d, k, when)
 GUARD = lambda d="safety_yellow", when=None: stuff("guard", "Guarda-corpo", "Guard rail", d, "paint metal", when)
-SKIN = lambda d="ceramic_terracotta", when=None: stuff("skin", "Isoladores", "Insulators", d, "ceramic glass", when)
+SKIN = lambda d="ceramic_brown", when=None: stuff("skin", "Isoladores", "Insulators", d, "ceramic glass", when)
 LAY = dict(x=[0, 0, 90], y=None, z=[90, 0, 0])
 
 # ------------------------------------------------------------------ the kit: rods, plates and struts
@@ -20,6 +20,22 @@ LAY = dict(x=[0, 0, 90], y=None, z=[90, 0, 0])
 def rod(r, long, mid, axis, m, lv=MID, top=None, **k):
     """A round bar or a disc about its middle, along an axis."""
     return cyl(r, long, [mid[0], v(mid[1], f"-({long}) / 2"), mid[2]], m, lv, top, turn=LAY[axis], **k)
+
+
+EIGHT = [[math.cos(math.radians(a * 45 + 22.5)), math.sin(math.radians(a * 45 + 22.5))] for a in range(8)]
+
+
+def rod8(r, long, mid, axis, m, lv=MID, **k):
+    """A thin pipe of eight flat sides about its middle: for many, a quarter of what a turned one costs."""
+    return prism(long, [[f"({r}) * {a:.4f}", f"({r}) * {b:.4f}"] for a, b in EIGHT], mid, m, lv, turn=dict(x=[0, 90, 0], y=[90, 0, 0], z=None)[axis], **k)
+
+
+FOURTEEN = [[math.cos(math.radians(a * 360 / 14)), math.sin(math.radians(a * 360 / 14))] for a in range(14)]
+
+
+def disc(r, long, mid, axis, m, lv=MID, **k):
+    """A flange, a cap or a collar about its middle: fourteen flat sides, a third of what a turned one costs."""
+    return prism(long, [[f"({r}) * {a:.4f}", f"({r}) * {b:.4f}"] for a, b in FOURTEEN], mid, m, lv, turn=dict(x=[0, 90, 0], y=[90, 0, 0], z=None)[axis], **k)
 
 
 def hoop(r, t, at, m, lv=MID, up=None, **k):
@@ -33,9 +49,9 @@ def round_at(r, a, y="0", x="0", z="0"):
     return [v(x, f"({r}) * sin({a})"), y, v(z, f"({r}) * cos({a})")]
 
 
-def slab(points, h, y, m, lv=ALL, **k):
-    """An outline (x, z) seen from above, raised by h from y."""
-    return upright([[p[0], f"-({p[1]})", *p[2:]] for p in points][::-1], h, [0, y, 0], m, lv, **k)
+def slab(points, h, y, m, lv=ALL, x=0, z=0, **k):
+    """An outline (x, z), anticlockwise seen from above, raised by h from y."""
+    return upright([[p[0], f"-({p[1]})", *p[2:]] for p in points], h, [x, y, z], m, lv, **k)
 
 
 def strut(ends, count, wide, m, lv=ALL, thick=0.012, let=None, hide="top bottom front back", **k):
@@ -65,10 +81,7 @@ def lattice(n, y0, y1, b0, b1, wide=0.09, leg=0.16, m="metal", pick=None, towers
     if levels:
         out.append(strut(dict(x1="tx_ - wb * c + wb * e", y1="yb", z1="wb * c + wb * e", x2="tx_ + wb * c + wb * e", y2="yb", z2="wb * c - wb * e"), f"4 * ({n}) * ({towers})", wide, m, MID, let=dict(base(4), f="j % 4", **face), **kw))
     if legs:
-        q = dict(base(8), f="floor(j / 2) % 4", s="j % 2", **face)
-        ax, az = lambda w, a: f"s * ({w} - ({a})) + (1 - s) * {w}", lambda w, a: f"s * {w} + (1 - s) * ({w} - ({a}))"
-        put = lambda w, a, y: [f"tx_ + ({ax(w, a)}) * c + ({az(w, a)}) * e", y, f"({az(w, a)}) * c - ({ax(w, a)}) * e"]
-        out.append(sheet(0.03, [put("wa", 0, "ya"), put("wa", leg, "ya"), put("wb", leg, "yb"), put("wb", 0, "yb")], [0, 0, 0], m, MID, let=q, count=f"8 * ({n}) * ({towers})", **kw))
+        out.append(strut(dict(x1="tx_ + wa * c", y1="ya", z1="wa * e", x2="tx_ + wb * c", y2="yb", z2="wb * e"), f"4 * ({n}) * ({towers})", leg, m, MID, thick=leg, let=dict(base(4), c="j % 2 * 2 - 1", e="j % 4 < 2 ? -1 : 1"), **POST, **kw))
         out.append(strut(dict(x1=f"tx_ + ({b0}) * c", y1=y0, z1=f"({b0}) * e", x2=f"tx_ + ({b1}) * c", y2=y1, z2=f"({b1}) * e"), f"4 * ({towers})", leg, m if isinstance(m, str) else m[:2], FAR, thick=leg, let=dict(g="floor(i / 4)", tx_=tx, c="(i % 2) * 2 - 1", e="(i % 4 < 2 ? -1 : 1)"), **POST, **({"pick": pick.split("?")[0] + "? 1 : 0"} if pick else {})))
     return out
 
@@ -85,20 +98,21 @@ def bolts(r, n, mid, axis, long, m="steel", size=0.034, many=None, let=None, lv=
     return box(*size_, at, m, lv, let=own, count=f"({n}) * ({many})" if many else n, **k)
 
 
-def flange(r, mid, axis="x", m="metal", thick=0.07, n=10, many=None, let=None, lv=MID, bolt=0.034, **k):
+def flange(r, mid, axis="x", m="metal", thick=0.07, n=10, many=None, let=None, lv=MID, bolt=0.034, make=disc, **k):
     """Two bolted flanges round a pipe of radius r, drawn as one disc with its bolts through."""
     own = dict(let=dict(k="i", **(let or {})), count=many) if many else (dict(let=let) if let else {})
-    return [rod(f"({r}) * 1.26 + 0.035", thick, mid, axis, m, lv, **own, **k), bolts(f"({r}) * 1.13 + 0.018", n, mid, axis, f"({thick}) + 0.05", many=many, let=let, size=bolt, **k)]
+    return [make(f"({r}) * 1.26 + 0.035", thick, mid, axis, m, lv, **own, **k), bolts(f"({r}) * 1.13 + 0.018", n, mid, axis, f"({thick}) + 0.05", many=many, let=let, size=bolt, **k)]
 
 
-RING = [(math.cos(math.radians(a * 30)), math.sin(math.radians(a * 30))) for a in range(12)]
+RING = [(math.cos(math.radians(a * 22.5)), math.sin(math.radians(a * 22.5))) for a in range(16)]
 FACE = dict(y=None, z=[90, 0, 0], x=[0, 0, 90])
 
 
 def handwheel(r, at, m="safety_red", axis="y", thick=0.013, lv=MID, **k):
-    """A wheel with three spokes and its hub, turning about `axis`."""
-    ring = [[f"({r}) * {c:.4f}", 0, f"({r}) * {s:.4f}"] for c, s in RING]
-    return [bar(thick, ring + ring[:1], at, m, lv, turn=FACE[axis], **k), *[bar(thick * 0.8, [[f"({r}) * {-RING[a][0]:.4f}", 0, f"({r}) * {-RING[a][1]:.4f}"], [f"({r}) * {RING[a][0]:.4f}", 0, f"({r}) * {RING[a][1]:.4f}"]], at, m, lv, turn=FACE[axis], **k) for a in (0, 3)], rod(thick * 2.2, thick * 4, at, axis, "steel", NEAR, **k)]
+    """A wheel with four spokes and its hub, turning about `axis`."""
+    ring = lambda step: [[f"({r}) * {c:.4f}", 0, f"({r}) * {s:.4f}"] for c, s in (RING + RING[:1])[::step]]
+    spoke = lambda a: [[f"({r}) * {-RING[a][0]:.4f}", 0, f"({r}) * {-RING[a][1]:.4f}"], [f"({r}) * {RING[a][0]:.4f}", 0, f"({r}) * {RING[a][1]:.4f}"]]
+    return [bar(thick, ring(1), at, m, NEAR, turn=FACE[axis], **k), *([bar(thick, ring(2), at, m, [1, 1], turn=FACE[axis], **k)] if lv != NEAR else []), *[bar(thick * 0.8, spoke(a), at, m, lv, turn=FACE[axis], **k) for a in (0, 4)], rod(thick * 2.2, thick * 4, at, axis, "steel", NEAR, **k)]
 
 
 def turning(id, pt, en, at, axis="y", open_=1080, seconds=4, each=1, **k):
@@ -108,21 +122,23 @@ def turning(id, pt, en, at, axis="y", open_=1080, seconds=4, each=1, **k):
 SHUT = dict(pt=["Fechar", "Abrir"], en=["Close", "Open"])
 
 
-def gate_valve(r, at, m="paint", axis="x", moves="wheel", wheel="safety_red", **k):
+def gate_valve(r, at, m="paint", axis="x", moves="wheel", wheel="safety_red", make=disc, **k):
     """A gate valve on a pipe of radius r: body, flanges, bonnet, yoke, stem and handwheel. Its height above the pipe's axis is 4.7 r + 0.16; the wheel turns about y through `at`."""
     x, y, z = at
     up = lambda e: v(y, e)
     end = lambda s: [v(x, f"{s} * ({r}) * 1.25") if axis == "x" else x, y, v(z, f"{s} * ({r}) * 1.25") if axis == "z" else z]
-    return [rod(f"({r}) * 1.12", f"({r}) * 2.5", at, axis, m, ALL, **k), flange(r, end("(-1)"), axis, m, thick=0.05, n=8, **k), flange(r, end("1"), axis, m, thick=0.05, n=8, **k), cyl(f"({r}) * 0.95", f"({r}) * 1.7", at, m, ALL, top=f"({r}) * 0.72", **k), cyl(f"({r}) * 1.12", 0.05, [x, up(f"({r}) * 1.7"), z], m, MID, round=0.005, **k), bolts(f"({r}) * 0.98", 8, [x, up(f"({r}) * 1.7 + 0.025"), z], "y", 0.09, size=0.026, **k),
-            cyl(f"({r}) * 0.8", f"({r}) * 0.7", [x, up(f"({r}) * 1.7 + 0.05"), z], m, MID, top=f"({r}) * 0.34", **k), *[box(f"({r}) * 0.14 + 0.012", f"({r}) * 1.7", f"({r}) * 0.2 + 0.012", [v(x, f"{s} * ({r}) * 0.36"), up(f"({r}) * 2.3 + 0.05"), z], m, MID, **k) for s in (-1, 1)], cyl(f"({r}) * 0.5 + 0.01", 0.04, [x, up(f"({r}) * 4 + 0.04"), z], m, MID, **k), cyl(f"({r}) * 0.1 + 0.008", f"({r}) * 2.4 + 0.1", [x, up(f"({r}) * 2.3 + 0.05"), z], "steel", MID, **k), handwheel(f"({r}) * 1.05 + 0.05", [x, up(f"({r}) * 4.2 + 0.1"), z], wheel, thick=0.014, moves=moves, **k)]
+    return [rod(f"({r}) * 1.12", f"({r}) * 2.5", at, axis, m, ALL, **k), flange(r, end("(-1)"), axis, m, thick=0.05, n=8, make=make, **k), flange(r, end("1"), axis, m, thick=0.05, n=8, make=make, **k), cyl(f"({r}) * 0.95", f"({r}) * 1.7", at, m, ALL, top=f"({r}) * 0.72", **k), make(f"({r}) * 1.12", 0.05, [x, up(f"({r}) * 1.7 + 0.025"), z], "y", m, MID, **k), bolts(f"({r}) * 0.98", 8, [x, up(f"({r}) * 1.7 + 0.025"), z], "y", 0.09, size=0.026, **k),
+            cyl(f"({r}) * 0.8", f"({r}) * 0.7", [x, up(f"({r}) * 1.7 + 0.05"), z], m, MID, top=f"({r}) * 0.34", **k), *[box(f"({r}) * 0.14 + 0.012", f"({r}) * 1.7", f"({r}) * 0.2 + 0.012", [v(x, f"{s} * ({r}) * 0.36"), up(f"({r}) * 2.3 + 0.05"), z], m, NEAR, **k) for s in (-1, 1)], make(f"({r}) * 0.5 + 0.01", 0.04, [x, up(f"({r}) * 4 + 0.06"), z], "y", m, NEAR, **k), rod8(f"({r}) * 0.1 + 0.008", f"({r}) * 2.4 + 0.1", [x, up(f"({r}) * 3.5 + 0.1"), z], "y", "steel", MID, **k), handwheel(f"({r}) * 1.05 + 0.05", [x, up(f"({r}) * 4.2 + 0.1"), z], wheel, thick=0.014, moves=moves, **k)]
 
 
-def dial(r, at, m="steel", moves=None, needle=40, lv=MID, **k):
-    """A pressure gauge that looks to the front: case, white dial with its marks, needle. `at`: the middle of its face."""
+def dial(r, at, m="steel", moves=None, needle=40, lv=MID, many=None, let=None, **k):
+    """A pressure gauge that looks to the front: case, white dial with its marks, needle. `at`: the middle of its face; `many`: how many, k tells them apart."""
     x, y, z = at
+    one = dict(let=dict(k="i", **(let or {})), count=many) if many else dict(let=let)
+    marks = dict(let=dict(k="floor(i / 10)", q="i % 10", **(let or {})), count=f"10 * ({many or 1})")
     fr = lambda dz: v(z, dz)
-    return [rod(r, 0.035, [x, y, fr(-0.0175)], "z", m, lv, **k), rod(f"({r}) * 0.88", 0.002, [x, y, fr(0.001)], "z", "sign_white", lv, **k), box(f"({r}) * 0.035", f"({r}) * 0.16", 0.001, [v(x, f"({r}) * 0.72 * sin(i * 30 - 135)"), v(y, f"({r}) * 0.72 * cos(i * 30 - 135) - ({r}) * 0.08"), fr(0.0028)], ["sign_black", "sign_black", "safety_red"], NEAR, pick="i > 6 ? 2 : 0", count=10, turn=[0, 0, "135 - i * 30"], hide="back", **k),
-            box(f"({r}) * 0.06", f"({r}) * 0.8", 0.002, [v(x, f"({r}) * 0.26 * sin({needle})"), v(y, f"({r}) * 0.26 * cos({needle}) - ({r}) * 0.4"), fr(0.0042)], "safety_red", NEAR, turn=[0, 0, f"-({needle})"], moves=moves, **k), rod(f"({r}) * 0.1", 0.004, [x, y, fr(0.0055)], "z", "sign_black", NEAR, **k)]
+    return [rod(r, 0.035, [x, y, fr(-0.0175)], "z", m, lv, **one, **k), rod(f"({r}) * 0.88", 0.002, [x, y, fr(0.001)], "z", "sign_white", lv, **one, **k), box(f"({r}) * 0.035", f"({r}) * 0.16", 0.001, [v(x, f"({r}) * 0.72 * sin(q * 30 - 135)"), v(y, f"({r}) * 0.72 * cos(q * 30 - 135) - ({r}) * 0.08"), fr(0.0028)], ["sign_black", "safety_red"], NEAR, pick="q > 6 ? 1 : 0", turn=[0, 0, "135 - q * 30"], hide="back", **marks, **k),
+            box(f"({r}) * 0.06", f"({r}) * 0.8", 0.002, [v(x, f"({r}) * 0.26 * sin({needle})"), v(y, f"({r}) * 0.26 * cos({needle}) - ({r}) * 0.4"), fr(0.0042)], "safety_red", NEAR, turn=[0, 0, f"-({needle})"], moves=moves, **one, **k), rod(f"({r}) * 0.1", 0.004, [x, y, fr(0.0055)], "z", "sign_black", NEAR, **one, **k)]
 
 
 # ------------------------------------------------------------------ the kit: to walk and to climb
@@ -134,10 +150,13 @@ def rail(x0, z0, x1, z1, y, n, m="guard", toe=True, lv=ALL, when=None, foot_="0"
     return out + ([sheet(0.005, [[x0, v(y, 0.01), z0], [x1, v(y, 0.01), z1], [x1, v(y, 0.16), z1], [x0, v(y, 0.16), z0]], [0, 0, 0], m, MID, **w)] if toe else [])
 
 
-def rail_ring(r, y, n, m="guard", x="0", z="0", lv=ALL, when=None, toe=True, **k):
-    """The same guard on a circle."""
+def rail_ring(r, y, n, m="guard", x="0", z="0", lv=ALL, when=None, toe=True, gap=None, **k):
+    """The same guard on a circle. `gap`: (angle, degrees) of an opening, for the head of a stair."""
     w = dict(when=when, **k)
-    return [box(0.04, 1.09, 0.04, round_at(r, f"i * 360 / ({n})", y, x, z), m, MID, count=n, turn=[0, f"i * 360 / ({n})", 0], hide="top bottom", **w), hoop(r, 0.02, [x, v(y, 1.1), z], m, lv, **w), hoop(r, 0.013, [x, v(y, 0.65), z], m, MID, **w)] + ([hoop(r, 0.004, [x, v(y, 0.09), z], m, NEAR, up=0.075, **w)] if toe else [])
+    at, wide = gap or ("0", "0")
+    ring = lambda t, up, yy, lv_: lathe([[f"({r}) - {t}", f"-({up})"], [f"({r}) + {t}", f"-({up})"], [f"({r}) + {t}", up], [f"({r}) - {t}", up], [f"({r}) - {t}", f"-({up})"]], [x, v(y, yy), z], m, lv_, **(dict(sweep=f"360 - ({wide})", turn=[0, f"{at} - 90 + ({wide}) / 2", 0]) if gap else {}), **w)
+    a = f"({at} + ({wide}) / 2 + (360 - ({wide})) * i / ({n}))"
+    return [box(0.04, 1.09, 0.04, round_at(r, a, y, x, z), m, MID, count=f"({n}) + 1" if gap else n, turn=[0, a, 0], hide="top bottom", **w), ring(0.02, 0.02, 1.1, lv), ring(0.013, 0.013, 0.65, NEAR)] + ([ring(0.004, 0.075, 0.09, NEAR)] if toe else [])
 
 
 HALF_CAGE = [[-0.3, 0.02], [-0.34, 0.34], [-0.17, 0.68], [0.17, 0.68], [0.34, 0.34], [0.3, 0.02]]
@@ -149,11 +168,12 @@ def ladder(at, y0, y1, yaw="0", m="metal", cage="1", above=1.05, when=None, out=
     w, t = dict(when=when), [0, yaw, 0]
     top = f"({y1}) + {above}"
     caged = f"({y1}) - ({y0}) > 3.5 && ({cage})"
+    nr = f"clamp(floor((({y1}) - ({y0})) / 0.28), 1, 90)"  # on a chimney of 200 m nobody counts them
     nh = f"max(1, ceil(({top} - ({y0}) - 2.2) / 1.25))"
     cw = dict(when=f"({when}) && {caged}" if when else caged)
-    parts = [bar(0.022, [[f"{sg} * 0.21", y0, out], [f"{sg} * 0.21", top, out]], [x, 0, z], m, ALL, turn=t, count=2, **w), bar(0.011, [[-0.2, 0, out], [0.2, 0, out]], [x, f"({y0}) + 0.28 * (i + 0.7)", z], m, MID, turn=t, count=f"floor((({y1}) - ({y0})) / 0.28)", **w),
+    parts = [bar(0.022, [[f"{sg} * 0.21", y0, out], [f"{sg} * 0.21", top, out]], [x, 0, z], m, ALL, turn=t, count=2, **w), box(0.4, 0.024, 0.024, [v(x, f"{out} * sin({yaw})"), f"({y0}) + (({y1}) - ({y0})) * (i + 0.7) / ({nr})", v(z, f"{out} * cos({yaw})")], m, MID, turn=t, count=nr, hide="left right bottom", **w),
              bar(0.014, [[f"{sx} * 0.21", 0, out], [f"{sx} * 0.21", 0, 0.004]], [x, f"({y0}) + 0.5 + (({y1}) - ({y0}) - 0.7) * floor(i / 2) / max(1, round((({y1}) - ({y0})) / 3))", z], m, MID, turn=t, count=f"2 * (max(1, round((({y1}) - ({y0})) / 3)) + 1)", **w),
-             tube(0.028, [[a, 0, v(out, b)] for a, b in HALF_CAGE], [x, f"({y0}) + 2.2 + ({top} - ({y0}) - 2.25) * i / ({nh})", z], m, MID, turn=t, count=f"{nh} + 1", section="square", **{**cw}), *[bar(0.012, [[a, f"({y0}) + 2.18", v(out, b)], [a, f"{top} - 0.03", v(out, b)]], [x, 0, z], m, ALL if q in (0, 2) else MID, turn=t, **cw) for q, (a, b) in enumerate(HALF_CAGE[1:5])]]
+             tube(0.028, [[a, 0, v(out, b)] for a, b in HALF_CAGE], [x, f"({y0}) + 2.2 + ({top} - ({y0}) - 2.25) * i / ({nh})", z], m, NEAR, turn=t, count=f"{nh} + 1", section="square", **cw), *[bar(0.012, [[a, f"({y0}) + 2.18", v(out, b)], [a, f"{top} - 0.03", v(out, b)]], [x, 0, z], m, ALL if q in (0, 2) else MID, turn=t, **cw) for q, (a, b) in enumerate(HALF_CAGE[1:5])]]
     return parts
 
 
@@ -175,36 +195,39 @@ def warning(at, size, yaw="0", m="sign_yellow", count=None, let=None, **k):
     kw = dict(turn=[0, yaw, 0], count=count, let=let, **k)
     front = lambda e: [v(x, f"{e} * sin({yaw})"), y, v(z, f"{e} * cos({yaw})")]
     tri = lambda q: [[f"-{s} * {0.5 * q:.3f}", f"-{s} * {0.3 * q:.3f}"], [f"{s} * {0.5 * q:.3f}", f"-{s} * {0.3 * q:.3f}"], [0, f"{s} * {0.56 * q:.3f}"]]
-    bolt = [[0.02, -0.21], [0.0, -0.09], [0.11, -0.0], [-0.03, 0.24], [-0.02, 0.06], [-0.1, 0.03]]
+    bolt = [[0.06, 0.25], [-0.03, 0.25], [-0.1, -0.01], [-0.015, -0.01], [-0.06, -0.24], [0.11, 0.07], [0.02, 0.07]]
     return [prism(0.004, tri(1), front(0.003), "sign_black", MID, **kw), prism(0.002, tri(0.84), front(0.006), m, MID, **kw), prism(0.002, [[f"{s} * {a}", f"{s} * {b}"] for a, b in bolt], front(0.008), "sign_black", NEAR, **kw)]
 
 
 # ------------------------------------------------------------------ the kit: insulators
-OCTO = [[math.cos(math.radians(a * 45 + 22.5)), math.sin(math.radians(a * 45 + 22.5))] for a in range(8)]
-FOURTEEN = [[math.cos(math.radians(a * 360 / 14)), math.sin(math.radians(a * 360 / 14))] for a in range(14)]
+
+
+def drum(r, h, at, m, lv=MID, **k):
+    """A short round of fourteen flat sides: a cap, a collar, a shed. A third of what a turned one costs."""
+    return upright([[f"({r}) * {a:.4f}", f"({r}) * {b:.4f}"] for a, b in FOURTEEN], h, at, m, lv, **k)
 
 
 def string(at, nd, count, let=None, m="skin", r=0.14, when=None, most=110):
     """Suspension strings: `nd` discs 146 mm apart that hang from `at` (k tells the strings apart), with the clamp that holds the wire.
-    Where there would be more than `most` discs, a string is one long-rod insulator."""
-    discs = f"({count}) * ({nd}) <= {most}"
+    Where all the strings together would have more than `most` discs, each has as many as leave them within it."""
     x, y, z = at
-    own, kw = let or {}, dict(when=when)
-    return [upright([[f"{r * a:.4f}", f"{r * b:.4f}"] for a, b in OCTO], 0.05, [x, v(y, "-0.25 - 0.146 * q"), z], m, NEAR, let=dict(k=f"floor(i / ({nd}))", q=f"i % ({nd})", **own), count=f"{discs} ? ({count}) * ({nd}) : 0", **kw), cyl(0.085, f"0.146 * ({nd}) - 0.02", [x, v(y, f"-0.146 * ({nd}) - 0.14"), z], m, NEAR, let=dict(k="i", **own), count=f"{discs} ? 0 : {count}", **kw), box(0.03, f"0.146 * ({nd}) + 0.36", 0.03, [x, v(y, f"-0.146 * ({nd}) - 0.36"), z], "steel", NEAR, let=dict(k="i", **own), count=count, **kw),
-            box(0.2, f"0.146 * ({nd}) - 0.02", 0.2, [x, v(y, f"-0.146 * ({nd}) - 0.14"), z], m, FROM_MID, let=dict(k="i", **own), count=count, hide="top bottom", **kw), box(0.3, 0.09, 0.08, [x, v(y, f"-0.146 * ({nd}) - 0.44"), z], "steel", MID, let=dict(k="i", **own), count=count, round=0.01, **kw)]
+    own, kw, few = let or {}, dict(when=when), f"min({nd}, floor({most} / max({count}, 1)))"
+    long = f"0.146 * ({nd})"
+    return [upright([[f"{r * a:.4f}", f"{r * b:.4f}"] for a, b in EIGHT], 0.05, [x, v(y, f"-0.18 - {long} * (q + 0.5) / {few}"), z], m, NEAR, let=dict(k=f"floor(i / {few})", q=f"i % {few}", **own), count=f"({count}) * {few}", **kw), box(0.05, f"{long} + 0.36", 0.05, [x, v(y, f"-{long} - 0.36"), z], m, NEAR, let=dict(k="i", **own), count=count, **kw),
+            box(0.2, f"{long} - 0.02", 0.2, [x, v(y, f"-{long} - 0.14"), z], m, FROM_MID, let=dict(k="i", **own), count=count, hide="top bottom", **kw), box(0.3, 0.09, 0.08, [x, v(y, f"-{long} - 0.44"), z], "steel", MID, let=dict(k="i", **own), count=count, round=0.01, **kw)]
 
 
 hang = lambda nd: f"(0.146 * ({nd}) + 0.4)"  # how far under the arm the wire runs
 
 
-def post(r, h, at, ns, count="1", let=None, m="skin", fine=False, when=None, lv=ALL):
+def post(r, h, at, ns, count="1", let=None, m="skin", fine=False, when=None):
     """Post insulators h high with ns sheds, steel caps at both ends. `at`: the foot; k tells them apart. `fine`: turned sheds, for few."""
     x, y, z = at
     own, kw = let or {}, dict(when=when)
     one, each = dict(let=dict(k="i", **own), count=count), dict(let=dict(k=f"floor(i / ({ns}))", q=f"i % ({ns})", **own), count=f"({count}) * ({ns})")
     yq = v(y, f"0.08 + (({h}) - 0.2) * (q + 0.5) / ({ns})")
-    shed = cyl(r, 0.04, [x, yq, z], m, NEAR, top=f"({r}) * 0.62", **each, **kw) if fine else upright([[f"({r}) * {a:.4f}", f"({r}) * {b:.4f}"] for a, b in FOURTEEN], 0.03, [x, yq, z], m, NEAR, **each, **kw)
-    return [cyl(f"({r}) * 0.6", h, at, m, NEAR, **one, **kw), shed, cyl(f"({r}) * 0.88", h, at, m, [1, lv[1]], **one, **kw), cyl(f"({r}) * 0.8", 0.07, at, "galvanised", MID, **one, **kw), cyl(f"({r}) * 0.8", 0.06, [x, v(y, f"({h}) - 0.06"), z], "galvanised", MID, **one, **kw)]
+    shed = cyl(r, 0.04, [x, yq, z], m, NEAR, top=f"({r}) * 0.62", **each, **kw) if fine else drum(r, 0.03, [x, yq, z], m, NEAR, **each, **kw)
+    return [drum(f"({r}) * 0.62", h, at, m, NEAR, **one, **kw), shed, cyl(f"({r}) * 0.88", h, at, m, [1, 1], **one, **kw), box(f"({r}) * 1.5", h, f"({r}) * 1.5", at, m, FAR, hide="bottom", **one, **kw), drum(f"({r}) * 0.8", 0.07, at, "galvanised", NEAR, **one, **kw), drum(f"({r}) * 0.8", 0.06, [x, v(y, f"({h}) - 0.06"), z], "galvanised", NEAR, **one, **kw)]
 
 
 # ------------------------------------------------------------------ lattice towers of the high voltage
@@ -276,9 +299,9 @@ corner_ = recipe("pylon_corner", "Angle tower", M + "torre de ancoragem em ângu
      strut(dict(x1=f"{sx} * ht", y1="yt", z1="s * ht", x2=f"{sx} * 0.07", y2="h", z2="s * arm * 0.52"), 4, 0.12, "metal", ALL, thick=0.12, let=dict(s=sz), **POST), strut(dict(x1=f"{sx} * ht", y1="yt - 1.1", z1="s * ht", x2=f"{sx} * 0.07", y2="h - 0.1", z2="s * arm * 0.52"), 4, 0.1, "metal", MID, thick=0.1, let=dict(s=sz), **POST), box(0.24, 0.12, 0.2, [0, "h - 0.13", f"{sg} * arm * 0.52"], "metal", MID, count=2), strut(dict(x1=f"{sx} * lerp(ht, 0.07, 0.45)", y1="lerp(yt, h, 0.45)", z1="s * lerp(ht, arm * 0.52, 0.45)", x2="x1", y2="lerp(yt - 1.1, h - 0.1, 0.45)", z2="z1"), 4, 0.07, "metal", MID, let=dict(s=sz)),
      arms(reach="arm * (a == 1 ? 1 : 0.86)", blunt="0.42", up="1.1", m=MAST, pick="paint_on ? 1 + a % 2 : 0"), box(0.98, 0.14, 0.12, [0, "ay_ - 0.02", "(i % 2 == 0 ? 1 : -1) * arm * (a == 1 ? 1 : 0.86)"], "metal", MID, let=dict(a="floor(i / 2)", ay_=ARM_Y), count=6),
      # twelve strings, their yoke and clamp, a stub of wire, the jumpers underneath
-     prism(0.05, [[0.135 * a, 0.135 * b] for a, b in OCTO], along("0.2 + 0.146 * q"), "skin", NEAR, let=dict(k="floor(i / nd)", q="i % nd", **TEN), count="nd > 9 ? 0 : 12 * nd", turn=[8, "atan2(ux, uz)", 0]),
+     prism(0.05, [[0.135 * a, 0.135 * b] for a, b in EIGHT], along("0.2 + 0.146 * q"), "skin", NEAR, let=dict(k="floor(i / nd)", q="i % nd", **TEN), count="nd > 9 ? 0 : 12 * nd", turn=[8, "atan2(ux, uz)", 0]),
      tube(0.1, [along(0.15), along("0.146 * nd + 0.15")], [0, 0, 0], "skin", [1, 1], let=dict(k="i", **TEN), count=12), strut({f"{c}{w}": e for w, t in ((1, "0.15"), (2, "0.146 * nd + 0.15")) for c, e in zip("xyz", along(t))}, 12, 0.22, "skin", FAR, thick=0.2, let=dict(k="i", **TEN), **POST), tube(0.1, [along(0.15), along("0.146 * nd + 0.15")], [0, 0, 0], "skin", NEAR, let=dict(k="i", **TEN), count="nd > 9 ? 12 : 0"), tube(0.02, [along(0), along(f"{STR} + 0.1"), along(f"{STR} + 2.6")], [0, 0, 0], "alu_natural", MID, let=dict(k="i", **TEN), count=12), box(0.12, 0.12, 0.3, [along(STR)[0], f"{along(STR)[1]} - 0.06", along(STR)[2]], "steel", MID, let=dict(k="i", **TEN), count=12, turn=[8, "atan2(ux, uz)", 0], round=0.02),
-     tube(0.02, [[f"-({x})", y, z] if w < 0 else [x, y, z] for w, (x, y, z) in ((-1, ("j_ + 0.42", "ay_ - 0.146 * nd * 0.14 - 0.08", "zj")), (-1, ("j_ * 0.8 + 0.3", "ay_ - dj * 0.75", "zj + s_ * 0.05")), (1, (0, "ay_ - dj", "zj + s_ * 0.1")), (1, ("j_ * 0.8 + 0.3", "ay_ - dj * 0.75", "zj + s_ * 0.05")), (1, ("j_ + 0.42", "ay_ - 0.146 * nd * 0.14 - 0.08", "zj")))], [0, 0, 0], "alu_natural", MID, let=JUMP, count=6, bend=0.5),
+     bar(0.022, [[f"(j_ + 0.42) * {t}", f"ay_ - 0.02 * nd - 0.08 - (dj - 0.02 * nd - 0.08) * {1 - t * t:.4f}", f"zj + s_ * {0.1 * (1 - t * t):.4f}"] for t in (-1, -0.92, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 0.92, 1)], [0, 0, 0], "alu_natural", MID, let=JUMP, count=6),
      tube(0.025, [["-j_ - 0.42", "ay_ - 0.02 * nd - 0.08", "zj"], [0, "ay_ - dj", "zj + s_ * 0.1"], ["j_ + 0.42", "ay_ - 0.02 * nd - 0.08", "zj"]], [0, 0, 0], "alu_natural", FAR, let=JUMP, count=6),
      signs("3.0"), climbing(), lamp_red([0, "yt + 0.02", 0]), box(0.5, 0.06, 0.5, [0, "yt - 0.04", 0], "metal", MID, when="lit"), box("2 * ht", 0.08, 0.08, [0, "yt - 0.1", 0], "metal", MID, when="lit")],
     dict(hb="w / 2", arm="reach / 2", **{**TOWER, "n2": "3", "hw": "clamp(h * 0.04, 0.9, 1.8)", "yt": "h - 2.4"}), loose=True, over=2.6,
@@ -297,7 +320,7 @@ DAVIT = dict(g="floor(i / 6)", s_="i % 2 == 0 ? 1 : -1", a="floor(i / 2) % 3", a
 line_ = recipe("power_line", "Transmission line", M + "poste tubular de aço de 22 a 45 m com 60 cm a 1,40 m de diâmetro no pé, vãos de 60 a 200 m em área urbana e 300 a 450 m no campo, flecha de 1,5 a 4% do vão, esferas laranja de 60 cm a cada 30 m no cabo para-raios", ["l + (hold == 2 ? 0.1 : 1.6)", "h", "max(reach + 0.2, hold == 1 ? h * 0.2 + 0.9 : 1.6)"],
     [length("l", "Comprimento da linha", "Line length", 90, 40, 360, "x"), H(30, 24, 48), length("reach", "Envergadura dos braços", "Arm span", 8.4, 6, 16, "z"), length("gap", "Vão máximo", "Longest span", 120, 60, 200, step=5, when="hold != 1"), number("sag", "Flecha dos cabos", "Sag", "ratio", "ratio", 0.03, 0.01, 0.06, 0.005), choice("hold", "Apoios", "Supports", "mono", ("mono", "Postes tubulares de aço", "Tubular steel poles"), ("lattice", "Torres treliçadas", "Lattice towers"), ("none", "Só os cabos", "Wires only")), choice("form2", "Circuitos", "Circuits", "double", ("double", "Dois", "Two"), ("single", "Um", "One")), KV, switch("balls", "Esferas de sinalização", "Marker balls", True), stuff("metal", "Aço", "Steel", "galvanised", "metal paint", "hold < 2"), SKIN(when="hold < 2")],
     [conductor([k / 14 for k in range(15)], MID, 0.022), conductor([0, 0.2, 0.5, 0.8, 1], FAR, 0.03), ball(0.3, ["(g + (q + 1) / (nb + 1) - spans / 2) * span", "h - 0.1 - sag * span * 0.8 * 4 * ((q + 1) / (nb + 1)) * (1 - (q + 1) / (nb + 1))", 0], ["signal_orange", "sign_white"], ALL, let=dict(g="floor(i / nb)", q="i % nb"), pick="i % 2", count="balls ? nb * spans : 0"),
-     string([TX, "ay_ - 0.02", "s_ * (arm * (a == 1 ? 1 : 0.8) - 0.04)"], "nd", "6 * nt", dict(g="floor(k / 6)", s_="k % 2 == 0 ? 1 : -1", a="floor(k / 2) % 3", ay_=ARM_Y), when="form2 == 0 || s_ == (a == 1 ? 1 : -1)"),
+     string([TX, "ay_ - 0.02", "s_ * (arm * (a == 1 ? 1 : 0.8) - 0.04)"], "nd", "6 * nt", dict(g="floor(k / 6)", s_="k % 2 == 0 ? 1 : -1", a="floor(k / 2) % 3", ay_=ARM_Y), when="form2 == 0 || s_ == (a == 1 ? 1 : -1)", most=80),
      # tubular poles: three lengths slipped into each other, arms that rise a little
      on("hold == 0", [cyl("r0 + 0.55", 0.5, [TX, 0, 0], "concrete_fair", ALL, let=dict(g="i"), count="nt", round=0.03), cyl("r0 + 0.2", 0.06, [TX, 0.5, 0], "metal", MID, let=dict(g="i"), count="nt"), bolts("r0 + 0.12", 8, [TX.replace("g", "k"), 0.56, 0], "y", 0.2, many="nt", size=0.05), cyl("lerp(r0, r1, q / 3) + 0.012 * (3 - q)", "(h - 0.5) / 3 + 0.03", [TX, "0.5 + (h - 0.53) * q / 3", 0], "metal", MID, top="lerp(r0, r1, (q + 1) / 3) + 0.012 * (3 - q)", let=dict(g="floor(i / 3)", q="i % 3"), count="3 * nt"), cyl("r0 + 0.02", "h - 0.5", [TX, 0.5, 0], "metal", FAR, top="r1", let=dict(g="i"), count="nt"),
         tube("0.1", [[0, "ay_ + 0.02 - r_ * 0.16", "s_ * r1 * 0.9"], [0, "ay_ + 0.09", "s_ * r_ * 0.62"], [0, "ay_ + 0.09", "s_ * r_"]], [TX, 0, 0], "metal", MID, let=DAVIT, count="6 * nt", when="form2 == 0 || s_ == (a == 1 ? 1 : -1)"), strut(dict(x1=TX, y1="ay_ + 0.02 - r_ * 0.16", z1="0", x2=TX, y2="ay_ + 0.09", z2="s_ * r_"), "6 * nt", 0.2, "metal", FAR, thick=0.2, let=DAVIT, when="form2 == 0 || s_ == (a == 1 ? 1 : -1)", **POST), upright([[f"rc * {a:.4f}", f"rc * {b:.4f}"] for a, b in FOURTEEN], 0.34, [TX, "ay_ - r_ * 0.16 - 0.15", 0], "metal", MID, let=dict(g="floor(i / 3)", a="i % 3", ay_=ARM_Y, r_="arm * (a == 1 ? 1 : 0.8)", rc="lerp(r0, r1, (ay_ - r_ * 0.16) / h) + 0.06"), count="3 * nt"), box(0.02, 0.5, 0.5, [f"{TX} + r0 + 0.02", 2.4, 0], "sign_yellow", MID, let=dict(g="i"), count="nt")]),
@@ -305,7 +328,121 @@ line_ = recipe("power_line", "Transmission line", M + "poste tubular de aço de 
     dict(spans="hold == 1 ? (l > 180 ? 2 : 1) : clamp(ceil(l / gap - 0.001), 1, 3)", span="l / spans", nt="hold == 2 ? 0 : spans + 1", hb="h * 0.1", arm="reach / 2", **{**TOWER, "n1": "3", "n2": "2"}, r0="clamp(h * 0.0165, 0.36, 0.75)", r1="r0 * 0.42", nb="clamp(round(span / 30) - 1, 1, 6)"), loose=True, over="h * 0.1 + 0.6",
     anchors=[anchor("ends", "power", ["(i - 0.5) * l", "yt - 1.1 - sp", "arm"], "i == 0 ? -90 : 90", count=2)], facts=[fact("spans", "Vãos", "Spans", "spans"), fact("span", "Comprimento de cada vão", "Length of each span", "span", "m"), fact("clear", "Altura livre no meio do vão", "Clear height at mid-span", f"yt - 1.1 - 2 * sp - {hang('nd')} - sag * span", "m")])
 
+# ------------------------------------------------------------------ the substation
+def fan(r, at, axis="z", moves="fans", count=None, let=None, m="lacquer_graphite", when=None, guard_="steel", way="1"):
+    """An axial fan in its ring behind a guard: the blades turn about `axis` (y or z). `way`: 1 when the guard looks forward, -1 back."""
+    own = lambda q=1: dict(let=dict(k="i" if q == 1 else f"floor(i / {q})", q="0" if q == 1 else f"i % {q}", **(let or {})), count=f"({count or 1}) * {q}", when=when)
+    x, y, z = at
+    wall_ = [[f"({r}) + 0.012", -0.09], [f"({r}) + 0.03", 0.09], [r, 0.09], [r, -0.09]]
+    blade = box(f"({r}) * 1.84", f"({r}) * 0.3", 0.012, [x, v(y, f"-({r}) * 0.15"), z], m, MID, turn=[0, 22, "q * 90"], moves=moves, **own(2)) if axis == "z" else box(f"({r}) * 1.84", 0.012, f"({r}) * 0.3", [x, v(y, -0.006), z], m, MID, turn=[0, "q * 90", 0], moves=moves, **own(2))
+    ring = [lathe(q, at, m, lv, turn=[90, 0, 0] if axis == "z" else None, **own()) for q, lv in ((wall_, NEAR), (wall_[:2], [1, 1]))]
+    front = [x, y, v(z, f"({way}) * 0.1")] if axis == "z" else [x, v(y, 0.1), z]
+    hoops = lathe([[f"({r}) * 0.6 + 0.005", 0], [f"({r}) * 0.6", 0.006], [f"({r}) * 0.6 - 0.005", 0]], front, guard_, NEAR, turn=[90, 0, 0] if axis == "z" else None, **own())
+    bars = box(f"({r}) * 2.05", 0.008, 0.008, [front[0], v(front[1], -0.004), front[2]], guard_, NEAR, turn=[0, 0, "q * 60"] if axis == "z" else [0, "q * 60", 0], **own(3))
+    return [ring, blade, rod8(f"({r}) * 0.2", 0.1, at, axis, m, MID, moves=moves, **own()), hoops, bars, rod8(f"({r}) + 0.02", 0.17, at, axis, "shadow_gap", FAR, **own())]
+
+
+FIN = dict(b="floor(i / (2 * nf))", s="floor(i / nf) % 2 == 0 ? 1 : -1", q="i % nf", xb="-tl / 2 + tl * (b + 0.5) / nb")
+BANK = dict(b="floor(k / 2)", s="k % 2 == 0 ? 1 : -1", xb="-tl / 2 + tl * (b + 0.5) / nb")
+KTWO = dict(b="floor(i / 4)", s="floor(i / 2) % 2 == 0 ? 1 : -1", top_="i % 2", xb="-tl / 2 + tl * (b + 0.5) / nb")
+PAINTED = lambda d="lacquer_sage", pt="Pintura", en="Paint", id="paint", when=None: stuff(id, pt, en, d, "paint metal", when)
+transformer = recipe("substation_transformer", "Power transformer", M + "transformador de força de 15 a 60 MVA, 138/13,8 kV: 5 a 9 m por 4 a 6 m por 4,50 a 6,50 m, radiadores de aletas a cada 5 cm com ventiladores de 60 cm, conservador de óleo de 70 a 90 cm, buchas de alta de 1,50 a 2,20 m, bacia de contenção com brita", ["w", "h", "d"],
+    [W(6.8, 5, 11, "Comprimento", "Length"), D(5, 4.2, 7, "Largura", "Width"), H(5.4, 4.4, 7), switch("cool", "Ventiladores", "Cooling fans", True), switch("fire", "Parede corta-fogo", "Fire wall", False), switch("basin", "Bacia de contenção", "Oil basin", True), PAINTED("lacquer_sage", "Tanque e radiadores", "Tank and radiators"), SKIN(), CONC("concrete_fair", "Bacia e parede", "Basin and wall", when="basin || fire")],
+    [on("basin", [box("w", 0.26, 0.2, [0, 0, f"{sg} * (d / 2 - 0.1)"], "conc", ALL, count=2, round=0.015, joined=True), box(0.2, 0.26, "d - 0.4", [f"{sg} * (w / 2 - 0.1)", 0, 0], "conc", ALL, count=2, round=0.015, joined=True, hide="front back"), box("w - 0.4", 0.14, "d - 0.4", [0, 0, 0], "gravel", ALL, hide="bottom left right front back", joined=True)]),
+     box("w - 0.42", "h * 0.86", 0.24, [0, 0, "-d / 2 + 0.33"], "conc", ALL, when="fire", round=0.015, joined=True), box("w - 0.3", 0.08, 0.36, [0, "h * 0.86", "-d / 2 + 0.33"], "conc", MID, when="fire", round=0.015),
+     # rails, wheels, plinths
+     box("w - 0.8", 0.3, 0.4, [0, 0, f"zc + {sg} * td * 0.32"], "concrete_fair", ALL, count=2, round=0.012), box("w - 0.8", 0.12, 0.06, [0, 0.3, f"zc + {sg} * td * 0.32"], "steel", MID, count=2), rod8(0.14, 0.09, [f"{sx} * tl * 0.36", 0.55, f"zc + {sz} * td * 0.32"], "z", "lacquer_graphite", MID, count=4),
+     # tank: ribs, rim, cover with its bolts
+     box("tl", "th", "td", [0, "y0", "zc"], "paint", ALL, round=0.02), box("0.05", "th - 0.12", "td + 0.14", ["-tl / 2 + 0.1 + (tl - 0.2) * i / nr", "y0 + 0.02", "zc"], "paint", MID, count="nr + 1"), box("tl + 0.14", 0.06, "td * 0.7", [0, "y0 + 0.3 + (th - 0.7) * i", "zc"], "paint", MID, count=2), box("tl + 0.22", 0.05, "td + 0.22", [0, "y1 - 0.05", "zc"], "paint", ALL, round=0.004), box("tl + 0.18", 0.05, "td + 0.18", [0, "y1 + 0.004", "zc"], "paint", MID, round=0.004),
+     box(0.035, 0.14, 0.035, ["-tl / 2 - 0.02 + (tl + 0.04) * (i % 13 + 0.5) / 13", "y1 - 0.07", "zc + (i < 13 ? -1 : 1) * (td / 2 + 0.085)"], "steel", NEAR, count=26), box(0.18, 0.2, 0.12, [f"{sx} * (tl / 2 - 0.3)", "y1 + 0.05", f"zc + {sz} * td * 0.36"], "paint", NEAR, count=4, round=0.02),
+     # radiators on both long sides, their headers, their fans
+     box(0.022, "rh", "rd", ["xb - bw / 2 + bw * (q + 0.5) / nf", "yr", "zc + s * (td / 2 + 0.24 + rd / 2)"], "paint", NEAR, let=FIN, count="2 * nb * nf", hide="bottom"), box("bw / 13", "rh", "rd", ["xb - bw / 2 + bw * (q + 0.5) / 6", "yr", "zc + s * (td / 2 + 0.24 + rd / 2)"], "paint", [1, 1], let=dict(b="floor(i / 12)", s="floor(i / 6) % 2 == 0 ? 1 : -1", q="i % 6", xb="-tl / 2 + tl * (b + 0.5) / nb"), count="12 * nb", hide="bottom"), box("bw / 7", "rh", "rd", ["-tl / 2 + tl * (floor(i / 8) + 0.5) / nb + bw * (i % 4 - 1.5) / 4", "yr", "zc + (floor(i / 4) % 2 == 0 ? 1 : -1) * (td / 2 + 0.24 + rd / 2)"], "paint", FAR, count="8 * nb", hide="bottom"), rod8(0.06, "bw", ["xb", "yr + 0.1 + top_ * (rh - 0.2)", "zc + s * (td / 2 + 0.24)"], "x", "paint", MID, let=KTWO, count="4 * nb"), rod8(0.05, 0.26, ["xb", "yr + 0.1 + top_ * (rh - 0.2)", "zc + s * (td / 2 + 0.12)"], "z", "paint", MID, let=KTWO, count="4 * nb"), handwheel(0.07, ["-tl / 2 + tl * (i + 0.5) / nb + 0.09", "yr + rh - 0.1", "zc + td / 2 + 0.13"], axis="x", thick=0.008, lv=NEAR, count="nb"),
+     on("cool", [fan("rf", ["xb", "yr + rh * 0.36", "zc + s * (td / 2 + 0.34 + rd)"], count="2 * nb", let=BANK, way="s"), box("0.04", "rh * 0.94", "0.05", ["xb + (i % 2 == 0 ? -1 : 1) * bw * 0.4", "yr + rh * 0.03", "zc + s * (td / 2 + 0.24 + rd + 0.03)"], "galvanised", NEAR, let=dict(b="floor(i / 4)", s="i % 4 < 2 ? 1 : -1", xb="-tl / 2 + tl * (b + 0.5) / nb"), count="4 * nb")]),
+     # high voltage bushings with their turrets and terminals, low voltage ones behind
+     drum(0.24, 0.34, ["-tl * 0.28 + tl * 0.28 * i", "y1 + 0.05", "zc + td * 0.24"], "paint", MID, count=3), drum(0.29, 0.05, ["-tl * 0.28 + tl * 0.28 * i", "y1 + 0.39", "zc + td * 0.24"], "paint", MID, count=3), post(0.15, "hb", ["-tl * 0.28 + tl * 0.28 * k", "y1 + 0.44", "zc + td * 0.24"], "nsh", 3), rod(0.03, 0.22, ["-tl * 0.28 + tl * 0.28 * i", "h - 0.11", "zc + td * 0.24"], "y", "alu_natural", MID, count=3),
+     post(0.1, 0.5, ["tl * 0.4 - 0.42 * k", "y1 + 0.054", "zc - td * 0.3"], 3, 4), box(0.07, 0.16, 0.02, ["tl * 0.4 - 0.42 * i", "y1 + 0.55", "zc - td * 0.3"], "copper", MID, count=4),
+     # the oil conservator on its brackets, its level gauge, the pipe with the gas relay
+     rod("rc", "lc", ["-tl / 2 + lc / 2 - 0.25", "yc", "zc - td * 0.28"], "x", "paint", ALL), box(0.1, "yc - y1 - rc * 0.8", "rc * 1.5", ["-tl / 2 - 0.25 + lc * (0.22 + 0.56 * i)", "y1 + 0.05", "zc - td * 0.28"], "paint", MID, count=2), rod(0.13, 0.03, ["-tl / 2 - 0.262", "yc + 0.02", "zc - td * 0.28"], "x", "sign_white", MID), box(0.012, 0.16, 0.02, ["-tl / 2 - 0.28", "yc - 0.05", "zc - td * 0.28"], "safety_red", NEAR, turn=[40, 0, 0]), tube(0.045, [["-tl / 2 + lc - 0.4", "yc - rc * 0.9", "zc - td * 0.28"], ["-tl / 2 + lc - 0.4", "y1 + 0.24", "zc - td * 0.28"], ["-tl / 2 + lc + 0.1", "y1 + 0.2", "zc - td * 0.05"], ["-tl / 2 + lc + 0.1", "y1 + 0.03", "zc - td * 0.05"]], [0, 0, 0], "paint", MID), box(0.22, 0.18, 0.16, ["-tl / 2 + lc - 0.15", "y1 + 0.13", "zc - td * 0.17"], "safety_red", MID, round=0.015),
+     # the control box with its door, dials beside it, the ladder at the other end
+     box(0.42, 1.24, "cd", ["tl / 2 + 0.3", 0.95, "zc"], "paint", ALL, round=0.008), box(0.02, 1.16, "cd - 0.06", ["tl / 2 + 0.515", 0.99, "zc"], "plastic_white", MID), box(0.03, 1.2, "cd - 0.02", ["tl / 2 + 0.54", 0.97, "zc"], "paint", ALL, round=0.006, moves="door"), box(0.03, 0.2, 0.03, ["tl / 2 + 0.57", 1.5, "zc + cd / 2 - 0.12"], "steel", NEAR, moves="door", round=0.006), warning(["tl / 2 + 0.556", 1.8, "zc - 0.05"], 0.34, "90", moves="door"), box(0.03, 0.08, 0.1, ["tl / 2 + 0.52", "1.12 + 0.3 * floor(i / 4)", "zc - cd / 2 + 0.16 + (cd - 0.32) * (i % 4) / 3"], ["plastic_grey", "plastic_black", "lacquer_blue"], NEAR, count=12),
+     rod(0.11, 0.05, ["tl / 2 + 0.05", "2.42", "zc + 0.2 - 0.4 * i"], "x", "steel", MID, count="th > 1.95 ? 2 : 0"), rod(0.095, 0.004, ["tl / 2 + 0.078", "2.42", "zc + 0.2 - 0.4 * i"], "x", "sign_white", MID, count="th > 1.95 ? 2 : 0"), box(0.003, 0.09, 0.007, ["tl / 2 + 0.082", 2.4, "zc + 0.2 - 0.4 * i"], "safety_red", NEAR, count="th > 1.95 ? 2 : 0", turn=["40 - 70 * i", 0, 0]), box(0.003, 0.02, 0.006, ["tl / 2 + 0.081", "2.41 + 0.075 * cos((i % 8) * 34 - 120)", "zc + 0.2 - 0.4 * floor(i / 8) + 0.075 * sin((i % 8) * 34 - 120)"], "sign_black", NEAR, count="th > 1.95 ? 16 : 0", turn=["(i % 8) * 34 - 120", 0, 0]), tube(0.02, [["tl / 2 + 0.3", 0.95, "zc - 0.2 + 0.2 * i"], ["tl / 2 + 0.3", 0.12, "zc - 0.2 + 0.2 * i"]], [0, 0, 0], "plastic_black", MID, count=3), ladder(["-tl / 2 - 0.03", "zc + td * 0.22"], "0.14", "y1", "-90", "galvanised", above=0.5), box(0.5, 0.32, 0.01, ["tl * 0.1", "y0 + th - 0.6", "zc + td / 2 + 0.08"], "steel_brushed", NEAR, when="nb == 1")],
+    dict(zc="fire ? 0.16 : 0", tl="w - 2.3", td="(d - 0.7) * 0.36", y0="0.7", hb="clamp(h * 0.34, 1.5, 2.3)", y1="h - hb - 0.5", th="y1 - y0", nr="max(3, round(tl / 0.7))", nb="clamp(round(tl / 1.9), 2, 4)", bw="min(tl / nb - 0.16, 1.6)", nf="floor(clamp(bw / 0.095, 8, min(16, 80 / nb)))", rd="(d - 0.7 - td) / 2 - 0.5 - (fire ? 0.12 : 0)", rh="th * 0.92", yr="y0 - 0.06", rf="min(0.36, bw * 0.3)", nsh="round(hb / 0.17)", rc="clamp(h * 0.075, 0.33, 0.48)", lc="tl * 0.62", yc="y1 + rc + 0.5", cd="min(0.9, td)"), loose=True, over=0.03,
+    moving=[dict(id="fans", name=two("Ventiladores", "Fans"), kind="hinge", loop=True, axis=[0, 0, 1], each="cool ? 2 * nb : 0", at=["-tl / 2 + tl * (floor(i / 2) + 0.5) / nb", "yr + rh * 0.36", 0], open=360, seconds=0.8), dict(id="door", name=two("Porta do painel", "Panel door"), kind="hinge", axis=[0, 1, 0], each=1, at=["tl / 2 + 0.525", 0, "zc - cd / 2 + 0.01"], open=105, seconds=1.2)],
+    anchors=[anchor("panel", "hand", ["tl / 2 + 0.6", 1.5, "zc"], -90), anchor("line", "power", [0, "h", "zc + td * 0.24"], 0)], facts=[fact("power", "Potência (MVA)", "Power (MVA)", "round(tl * td * th * 3.2)"), fact("oil", "Óleo (litros)", "Oil (litres)", "round(tl * td * th * 720 / 100) * 100"), fact("fins", "Aletas", "Fins", "2 * nb * nf")])
+
+PX = "(k - 1) * ps"
+breaker = recipe("switchgear", "Circuit breaker", M + "disjuntor a gás SF6 de 145 kV: três polos a cada 1,70 a 2,50 m, coluna de porcelana de 1,20 a 1,60 m sob a câmara de 1,20 a 1,50 m, estrutura de 2 a 2,50 m, altura total de 4,60 a 6,50 m; comando a mola em armário a 1 m do chão", ["w", "h", "form == 0 ? 1.24 : d"],
+    [W(4.4, 3.2, 8, "Largura dos três polos", "Width of the three poles"), H(5.4, 4.6, 7.5), D(1.3, 1, 3.4, "Comprimento da câmara", "Chamber length", when="form == 1"), choice("form", "Câmaras", "Chambers", "one", ("one", "Uma por polo, de pé", "One a pole, upright"), ("two", "Duas por polo, em T", "Two a pole, T-shaped")), switch("closed", "Indicador de ligado", "Closed indicator", True), SKIN("ceramic_brown"), METAL("galvanised", "Estrutura", "Frame"), PAINTED("alu_white", "Armário", "Drive box")],
+    [box(0.62, 0.3, 0.62, ["(i * 2 - 1) * lx", 0, 0], "concrete_fair", ALL, count=2, round=0.015, hide="bottom"), box(0.42, 0.025, 0.42, ["(i * 2 - 1) * lx", 0.3, 0], "metal", MID, count=2), box(0.2, "hf - 0.325", 0.2, ["(i * 2 - 1) * lx", 0.325, 0], "metal", ALL, count=2, hide="top bottom", round=0.01), prism(0.014, [[0, 0], [0.12, 0], [0, 0.26]], ["(i < 4 ? -1 : 1) * lx + 0.1 * cos(i * 90)", 0.325, "-0.1 * sin(i * 90)"], "metal", NEAR, count=8, turn=[0, "i * 90", 0]), box(0.035, 0.08, 0.035, [f"(i < 4 ? -1 : 1) * lx + {sx} * 0.16", 0.325, "(i % 4 < 2 ? -1 : 1) * 0.16"], "steel", NEAR, count=8),
+     box("w - 0.5", 0.26, 0.22, [0, "hf", 0], "metal", ALL, round=0.008), box("w - 0.52", 0.02, 0.3, [0, "hf + 0.26 * i - 0.02 * i", 0], "metal", MID, count=2), bar(0.03, [["(i * 2 - 1) * lx", "hf - 0.7", 0], ["(i * 2 - 1) * (lx - 0.6)", "hf", 0]], [0, 0, 0], "metal", MID, count=2),
+     # the poles: crank case, column, chamber
+     box(0.36, 0.2, 0.36, ["(i - 1) * ps", "hf + 0.26", 0], "alu_natural", ALL, count=3, round=0.03), drum(0.2, 0.05, ["(i - 1) * ps", "hf + 0.46", 0], "alu_natural", MID, count=3), post(0.15, "hs", [PX, "hf + 0.5", 0], "n1", 3),
+     on("form == 0", [cyl(0.21, 0.24, ["(i - 1) * ps", "hf + 0.5 + hs", 0], "alu_natural", ALL, count=3), post(0.18, "hc", [PX, "hf + 0.74 + hs", 0], "n2", 3), cyl(0.2, 0.12, ["(i - 1) * ps", "h - 0.12", 0], "alu_natural", MID, count=3, round=0.03), box(0.1, 0.03, 0.5, ["(floor(i / 2) - 1) * ps", "i % 2 == 0 ? hf + 0.6 + hs : h - 0.09", "i % 2 == 0 ? 0.36 : -0.36"], "alu_natural", MID, count=6), cyl(0.012, 0.05, ["(floor(i / 4) - 1) * ps + (i % 2 == 0 ? -0.025 : 0.025)", "(i % 4 < 2 ? hf + 0.6 + hs : h - 0.09) + 0.005", "(i % 4 < 2 ? 1 : -1) * 0.54"], "steel", NEAR, count=12)]),
+     on("form == 1", [box(0.44, 0.44, 0.44, ["(i - 1) * ps", "h - 0.5", 0], "alu_natural", ALL, count=3, round=0.05), rod(0.11, "d / 2 - 0.34", ["(floor(i / 2) - 1) * ps", "h - 0.28", f"{sx} * (d / 4 + 0.04)"], "z", "skin", NEAR, count=6), rod(0.16, "d / 2 - 0.34", ["(floor(i / 2) - 1) * ps", "h - 0.28", f"{sx} * (d / 4 + 0.04)"], "z", "skin", FROM_MID, count=6), prism(0.03, [[0.18 * a, 0.18 * b] for a, b in FOURTEEN], ["(floor(i / (2 * n3)) - 1) * ps", "h - 0.28", "(floor(i / n3) % 2 == 0 ? -1 : 1) * (0.26 + (d / 2 - 0.42) * (i % n3 + 0.5) / n3)"], "skin", NEAR, count="6 * n3"), rod(0.17, 0.12, ["(floor(i / 2) - 1) * ps", "h - 0.28", f"{sx} * (d / 2 - 0.08)"], "z", "alu_natural", ALL, count=6, round=0.02), box(0.1, 0.24, 0.03, ["(floor(i / 2) - 1) * ps", "h - 0.24", f"{sx} * (d / 2 - 0.05)"], "alu_natural", MID, count=6), tube(0.05, [[0, "h - 0.05", "-d * 0.32"], [0, "h - 0.05", "d * 0.32"]], ["(i - 1) * ps", 0, 0], "skin", MID, count=3, when="d > 2")]),
+     # the rod under the beam, the gas pipe, the drive box with its indicator, handle and gauge
+     rod(0.03, "2 * ps", [0, "hf + 0.36", 0.26], "x", "steel", MID), box(0.05, 0.12, 0.12, ["(i - 1) * ps", "hf + 0.3", 0.22], "steel", NEAR, count=3), tube(0.012, [["-ps", "hf + 0.31", 0.1], ["-ps", "hf + 0.31", 0.31], ["-ps", "hf - 0.06", 0.31], ["0.36", "hf - 0.06", 0.31], ["0.36", "yb + 1.0", 0.31]], [0, 0, 0], "copper", NEAR, bend=0.05), box(0.12, "hf - yb - 1.02", 0.12, [0, "yb + 1.02", 0], "metal", ALL, hide="top bottom"), box(0.86, 1.02, 0.5, [0, "yb", 0.08], "paint", ALL, round=0.012), box(0.94, 0.03, 0.6, [0, "yb + 1.02", 0.09], "paint", MID, round=0.006), box(0.78, 0.94, 0.012, [0, "yb + 0.04", 0.332], "plastic_grey", MID),
+     box(0.05, 0.13, 0.05, [f"-0.28 + 0.14 * i", "yb + 0.62", 0.345], ["plastic_black", "safety_yellow", "plastic_black", "plastic_black", "lacquer_blue"], NEAR, count=5), rod(0.12, 0.05, [-0.15, "yb + 0.32", 0.35], "z", "steel", NEAR), rod(0.09, 0.05, [0.2, "yb + 0.32", 0.35], "z", "copper", NEAR),
+     box(0.82, 0.98, 0.03, [0, "yb + 0.02", 0.395], "paint", ALL, round=0.006, moves="door"), box(0.2, 0.14, 0.006, [-0.2, "yb + 0.72", 0.413], "sign_black", NEAR, moves="door"), box(0.16, 0.1, 0.004, [-0.2, "yb + 0.74", 0.417], ["led_green", "led_red"], NEAR, pick="closed", moves="door"), dial(0.07, [0.18, "yb + 0.79", 0.446], needle=20, moves="door"), box(0.03, 0.16, 0.04, [0.34, "yb + 0.42", 0.428], "steel", NEAR, round=0.008, moves="door"), warning([-0.1, "yb + 0.36", 0.411], 0.3, moves="door"), tube(0.025, [[-0.25, "yb", 0], [-0.25, 0.03, 0]], ["0.25 * i", 0, 0.05], "plastic_black", MID, count=3), box(0.84, 0.1, 0.36, [0, 0, 0.05], "concrete_fair", MID, round=0.015, hide="bottom")],
+    dict(ps="(w - 0.8) / 2", lx="ps * 0.62", hf="clamp(h * 0.4, 1.9, 2.8)", hs="form == 0 ? (h - hf - 0.86) * 0.52 : h - hf - 1", hc="form == 0 ? h - hf - 0.86 - hs : 1", n1="clamp(round(hs / 0.1), 6, 20)", n2="clamp(round(hc / 0.1), 6, 20)", n3="clamp(round((d / 2 - 0.3) / 0.1), 2, 14)", yb="0.85"), loose=True, over=0.05,
+    moving=[dict(id="door", name=two("Porta do comando", "Drive box door"), kind="hinge", axis=[0, 1, 0], each=1, at=[-0.4, 0, 0.385], open=-110, seconds=1.2)],
+    anchors=[anchor("drive", "hand", [0.34, "yb + 0.5", 0.5], 180), anchor("line", "power", ["(i - 1) * ps", "h - 0.08", 0], 0, count=3)], facts=[fact("poles", "Polos", "Poles", 3), fact("spacing", "Distância entre polos", "Pole spacing", "ps", "m")])
+
+
+BX = "(-l / 2 + 0.3 + (l - 0.6) * %s / nb)"
+COLOURS = ["lacquer_blue", "sign_white", "safety_red"]
+bus = recipe("busbar", "Substation busbar", M + "barramento rígido de tubo de alumínio de 80 a 160 mm sobre isoladores de pedestal, fases a cada 1,50 a 3 m, pórticos a cada 5 a 7 m, condutor a 4,50 a 6 m do chão; seccionadora com lâmina de 1,40 a 2 m; cores usuais das fases: azul, branco e vermelho", ["l", "h + (blade ? 0.06 : 0)", "d"],
+    [length("l", "Comprimento", "Length", 12, 7, 48, "x"), D(4.6, 3.2, 9, "Largura das três fases", "Width of the three phases"), H(5, 4.2, 8), length("pitch", "Distância entre pórticos", "Support spacing", 6, 4, 8, step=0.1), length("across", "Diâmetro do tubo", "Tube diameter", 0.12, 0.08, 0.2), switch("blade", "Chave seccionadora", "Disconnector", True), switch("cover", "Capas com a cor da fase", "Phase colour sleeves", True), SKIN(), METAL("galvanised", "Pórticos", "Supports")],
+    [# portals: two lattice-braced posts and a beam
+     box(0.6, 0.3, 0.6, [BX % "floor(i / 2)", 0, f"{sx} * lz"], "concrete_fair", ALL, count="2 * (nb + 1)", round=0.015, hide="bottom"), box(0.4, 0.02, 0.4, [BX % "floor(i / 2)", 0.3, f"{sx} * lz"], "metal", NEAR, count="2 * (nb + 1)"), box(0.18, "hf - 0.32", 0.18, [BX % "floor(i / 2)", 0.32, f"{sx} * lz"], "metal", ALL, count="2 * (nb + 1)", hide="top bottom"), box(0.2, 0.2, "d - 0.3", [BX % "i", "hf", 0], "metal", ALL, count="nb + 1"),
+     strut(dict(x1=BX % "floor(i / 2)", y1="hf - 0.75", z1=f"{sx} * lz", x2="x1", y2="hf + 0.02", z2=f"{sx} * (lz - 0.75)"), "2 * (nb + 1)", 0.08, "metal", MID, thick=0.08, **POST), box(0.34, 0.02, 0.34, [BX % "floor(i / 3)", "hf + 0.2", "(i % 3 - 1) * pz"], "metal", NEAR, count="3 * (nb + 1)"),
+     post(0.13, "hi", [BX % "floor(k / 3)", "hf + 0.22", "(k % 3 - 1) * pz"], "ns", "3 * (nb + 1)"),
+     # tubes with their clamps, sleeves in the colour of the phase and rounded ends
+     rod("across / 2", "l / 2 - x0", ["(l / 2 + x0) / 2", "yt", "(i - 1) * pz"], "x", "alu_natural", ALL, count=3), rod("across * 0.62", 0.05, ["l / 2 - 0.02", "yt", "(i - 1) * pz"], "x", "alu_natural", NEAR, count=3, round=0.02), box(0.16, "across * 0.5 + 0.08", "across + 0.06", [BX % "(floor(i / 3) + blade)", "yt - across / 2 - 0.05", "(i % 3 - 1) * pz"], "alu_natural", MID, count="3 * (nb + 1 - blade)", round=0.01), rod("across / 2 + 0.004", 0.5, ["x0 + (l / 2 - x0) * 0.5 - 0.1", "yt", "(i - 1) * pz"], "x", COLOURS, ALL, count="cover ? 3 : 0"), rod("across / 2 + 0.02", 0.1, [BX % "(floor(i / 3) + 0.5)", "yt", "(i % 3 - 1) * pz"], "x", "steel", NEAR, count="3 * nb", when="floor(i / 3) >= blade"),
+     # the disconnector: jaw on the first portal, blade hinged on a post of its own, the rod and crank that move it
+     on("blade", [box(0.6, 0.3, 0.6, ["xh", 0, f"{sg} * lz"], "concrete_fair", ALL, count=2, round=0.015, hide="bottom"), box(0.18, "hf - 0.3", 0.18, ["xh", 0.3, f"{sg} * lz"], "metal", ALL, count=2, hide="top bottom"), box(0.2, 0.2, "d - 0.3", ["xh", "hf", 0], "metal", ALL), post(0.13, "hi", ["xh", "hf + 0.22", "(k - 1) * pz"], "ns", 3), box(0.3, 0.1, 0.16, ["i < 3 ? xh + 0.02 : -l / 2 + 0.3", "yt - across / 2 - 0.05", "(i % 3 - 1) * pz"], "alu_natural", MID, count=6, round=0.01),
+        box("xh + l / 2 - 0.36", 0.07, 0.035, ["(xh - l / 2 + 0.36) / 2", "yt - 0.02", f"(floor(i / 2) - 1) * pz + {sx} * 0.035"], "copper", ALL, count=6, moves="blades"), box(0.16, 0.15, 0.03, ["-l / 2 + 0.36", "yt - 0.06", f"(floor(i / 2) - 1) * pz + {sx} * 0.075"], "copper", MID, count=6), rod(0.05, 0.2, ["xh", "yt", "(i - 1) * pz"], "z", "steel", MID, count=3), rod(0.035, "2 * pz + 0.5", ["xh + 0.16", "hf + 0.1", 0], "z", "steel", MID), rod(0.025, "hf - 1.05", ["xh + 0.16", "(hf + 1.15) / 2", "lz + 0.16"], "y", "steel", MID), box(0.34, 0.42, 0.24, ["xh + 0.12", 0.8, "lz + 0.21"], "alu_white", MID, round=0.012), box(0.03, 0.03, 0.26, ["xh + 0.12", 0.98, "lz + 0.45"], "steel", NEAR), box(0.035, 0.3, 0.035, ["xh + 0.12", 0.98, "lz + 0.56"], "safety_red", MID, round=0.006), warning(["xh + 0.02", 1.06, "lz + 0.33"], 0.13)])],
+    dict(nb="clamp(round((l - 0.6) / pitch), 1, 8)", pz="(d - 0.6) / 2", lz="min(pz * 0.75, 2.6)", hi="clamp(h * 0.27, 1.15, 1.9)", hf="h - hi - 0.22 - across - 0.03", yt="h - across / 2", ns="clamp(floor(130 / (nb + 1) / 3), 3, clamp(round(hi / 0.17), 5, 9))", xh="-l / 2 + 2.05", x0="blade ? xh + 0.02 : -l / 2"), loose=True, over=0.12,
+    moving=[dict(id="blades", name=two("Seccionadora", "Disconnector"), kind="hinge", axis=[0, 0, 1], each="blade ? 1 : 0", at=["xh", "yt", 0], open=-82, seconds=3)],
+    anchors=[anchor("ends", "power", ["l / 2", "yt", "(i - 1) * pz"], 90, count=3), anchor("crank", "hand", ["xh", 1.0, "lz + 0.7"], 180, when="blade")], facts=[fact("supports", "Pórticos", "Supports", "nb + 1 + blade"), fact("current", "Corrente do tubo (A)", "Tube current (A)", "round(across * 180) * 100")])
+
+IX = "(k - (many - 1) / 2) * gap"
+SECT = dict(p="floor(i / nh)", k="floor(p / ns)", q="i % nh", y_="yi + (p % ns) * hs")
+stack = recipe("insulator_stack", "Post insulator", M + "isolador de pedestal de porcelana: gomos de 1 a 1,50 m com 25 a 36 cm de diâmetro, saias a cada 5 a 7 cm em dois tamanhos, 1,20 m em 138 kV e 2,30 m em 230 kV, anel anticorona de 40 a 80 cm, base de aço de 1 a 2,50 m sobre bloco de concreto", ["(many - 1) * gap + side", "h", "side"],
+    [H(3.4, 1.6, 8), length("size", "Diâmetro das saias", "Shed diameter", 0.34, 0.2, 0.5, step=0.01), length("stand", "Altura da base", "Stand height", 1.3, 0, 3, step=0.05), count("many", "Quantidade", "How many", 1, 1, 6), length("gap", "Distância entre eles", "Spacing", 1.6, 0.9, 4, step=0.05, when="many > 1"), switch("corona", "Anel anticorona", "Grading ring", True), switch("wire", "Conector com cabo", "Clamp with its cable", True), SKIN(), METAL("galvanised", "Base", "Stand")],
+    [box("side", 0.3, "side", ["(i - (many - 1) / 2) * gap", 0, 0], "concrete_fair", ALL, count="many", round=0.02, hide="bottom"),
+     # a small lattice stand: four angles and their braces, plates at both ends
+     on("st > 0.25", [box("side - 0.2", 0.02, "side - 0.2", ["(floor(i / 2) - (many - 1) / 2) * gap", "i % 2 == 0 ? 0.3 : 0.28 + st", 0], "metal", MID, count="2 * many", round=0.003), box(0.05, "st - 0.04", 0.05, ["(floor(i / 4) - (many - 1) / 2) * gap + (i % 2 == 0 ? -1 : 1) * ws", 0.32, "(i % 4 < 2 ? -1 : 1) * ws"], "metal", ALL, count="4 * many", hide="top bottom"),
+        strut(dict(x1=f"{IX} + s * ws * c + ws * e", y1="0.33 + (st - 0.06) * f_ / nl", z1="ws * c - s * ws * e", x2=f"{IX} - s * ws * c + ws * e", y2="0.33 + (st - 0.06) * (f_ + 1) / nl", z2="ws * c + s * ws * e"), "4 * nl * many", 0.04, "metal", MID, let=dict(k="floor(i / (4 * nl))", f_="floor(i / 4) % nl", s="(i + f_) % 2 == 0 ? 1 : -1", c="cos(i * 90)", e="sin(i * 90)")), box(0.03, 0.07, 0.03, [f"(floor(i / 4) - (many - 1) / 2) * gap + {sx} * (ws + 0.055)", 0.32, "(i % 4 < 2 ? -1 : 1) * (ws + 0.055)"], "steel", NEAR, count="4 * many")]),
+     # the porcelain, in sections bolted one on the other
+     cyl("size * 0.29", "ns * hs", ["(i - (many - 1) / 2) * gap", "yi", 0], "skin", NEAR, count="many"), cyl("size * 0.45", "ns * hs", ["(i - (many - 1) / 2) * gap", "yi", 0], "skin", [1, 1], count="many"), cyl("size * 0.42", "ns * hs", ["(i - (many - 1) / 2) * gap", "yi", 0], "skin", FAR, count="many"), cyl("size * (q % 2 == 0 ? 0.5 : 0.43)", 0.034, [IX, "y_ + 0.09 + (hs - 0.18) * (q + 0.5) / nh", 0], "skin", NEAR, top="size * 0.32", let=SECT, count="many * ns * nh"),
+     drum("size * 0.4", 0.07, [IX, "yi + p_ * hs + (p_ == ns ? -0.07 : 0)", 0], "metal", MID, let=dict(k="floor(i / (ns + 1))", p_="i % (ns + 1)"), count="many * (ns + 1)"), drum("size * 0.4", 0.07, [IX, "yi + (i % max(1, ns - 1) + 1) * hs - 0.075", 0], "metal", MID, let=dict(k="floor(i / max(1, ns - 1))"), count="many * (ns - 1)"), bolts("size * 0.34", 6, [IX, "yi + 0.075", 0], "y", 0.05, many="many", size=0.026),
+     # what holds the conductor, and the ring that shares out the field
+     box("size * 0.5", 0.025, "size * 0.5", ["(i - (many - 1) / 2) * gap", "h - 0.12", 0], "alu_natural", MID, count="many", round=0.004), on("wire", [box(0.16, 0.05, 0.1, ["(i - (many - 1) / 2) * gap", "h - 0.095", 0], "alu_natural", MID, count="many", round=0.008), rod(0.024, "max(0.5, side - 0.1)", ["(i - (many - 1) / 2) * gap", "h - 0.03", 0], "z", "alu_natural", ALL, count="many"), box(0.16, 0.022, 0.08, ["(i - (many - 1) / 2) * gap", "h - 0.022", 0], "alu_natural", NEAR, count="many", round=0.004)]),
+     on("corona", [tube(0.028, [[f"size * {c:.4f} * 0.95", 0, f"size * {s:.4f} * 0.95"] for c, s in RING + RING[:1]], ["(i - (many - 1) / 2) * gap", "h - 0.3", 0], "alu_natural", ALL, count="many"), bar(0.01, [["size * 0.93", "h - 0.3", 0], ["size * 0.24", "h - 0.11", 0]], ["(floor(i / 4) - (many - 1) / 2) * gap", 0, 0], "alu_natural", MID, count="4 * many", turn=[0, "i * 90 + 45", 0])])],
+    dict(side="max(0.62, size * 1.95)", ws="size * 0.4", st="min(stand, h - 1.5)", yi="0.3 + (st > 0.25 ? st : 0)", ns="max(1, round((h - 0.12 - yi) / 1.25))", hs="(h - 0.12 - yi) / ns", nh="clamp(round((hs - 0.18) / 0.065), 5, floor(min(18, 180 / (many * ns))))", nl="max(1, min(4, round(st / 0.5)))"), fixed="xz", loose=True, over=0.02,
+    anchors=[anchor("wire", "power", ["(i - (many - 1) / 2) * gap", "h", 0], 0, count="many")], facts=[fact("sections", "Gomos em cada um", "Sections in each", "ns"), fact("kv", "Tensão suportada (kV)", "Voltage held (kV)", "round((h - yi) * 105 / 5) * 5"), fact("sheds", "Saias em cada um", "Sheds on each", "ns * nh")])
+
+BAY = lambda q: dict(k=f"floor(i / {q})", q=f"i % {q}", xk="-w / 2 + bw * (k + 0.5)")
+bay = lambda q=1: dict(let=BAY(q), count=f"nb * {q}")
+cabinet = recipe("control_cabinet", "Control cabinet", M + "painel de comando de aço de 60 a 80 cm por porta, 1,80 a 2,20 m de altura, 40 a 80 cm de fundo, base de 10 cm, grau de proteção IP54 ou mais, botões entre 80 cm e 1,60 m do chão, porta que abre 120 graus", ["w", "h", "d + 0.12"],
+    [W(1.6, 0.6, 6), H(2.15, 1.4, 2.6), D(0.6, 0.35, 1.2), length("leaf", "Largura de cada porta", "Width of each door", 0.8, 0.5, 1, step=0.05), switch("rain", "Pingadeira para ficar ao tempo", "Rain hood, for outdoors", True), switch("duct", "Eletrodutos na lateral", "Conduits at the side", True), PAINTED("alu_white", "Painel", "Cabinet"), METAL("lacquer_graphite", "Base e fechos", "Plinth and handles")],
+    [box("w - 0.02", 0.1, "d - 0.04", [0, 0, "zc"], "metal", ALL, round=0.004), box("w", "ht - 0.1", 0.02, [0, 0.1, "zc - d / 2 + 0.01"], "paint", ALL), box("0.02", "ht - 0.1", "d - 0.02", [f"{sg} * (w / 2 - 0.01)", 0.1, "zc + 0.01"], "paint", ALL, count=2, round=0.002), box("w - 0.04", 0.02, "d - 0.02", [0, "i == 0 ? 0.1 : ht - 0.02", "zc + 0.01"], "paint", ALL, count=2, hide="left right"), box(0.03, "ht - 0.14", 0.03, ["-w / 2 + bw * (i + 1)", 0.12, "zc + d / 2 - 0.02"], "paint", MID, count="nb - 1"), box("w - 0.05", "ht - 0.16", 0.01, [0, 0.13, "zc + d / 2 - 0.03"], "shadow_gap", FAR),
+     on("rain", [prism("d + 0.12", [["-w / 2 - 0.05", "ht"], ["w / 2 + 0.05", "ht"], ["w / 2 + 0.05", "ht + 0.03"], [0, "h"], ["-w / 2 - 0.05", "ht + 0.03"]], [0, 0, 0], "paint", ALL, round=0.003)]), box(0.05, 0.05, 0.02, [f"{sx} * (w / 2 - 0.08)", "ht - 0.0", f"zc + {sz} * d * 0.35"], "steel", NEAR, count=4, when="!rain", round=0.006),
+     # inside: the plate with three rows of devices, their ducts and a lamp
+     box("bw - 0.08", "ht - 0.3", 0.004, ["xk", 0.2, "zc - d / 2 + 0.06"], "signal_orange", MID, **bay()), box("bw - 0.12", 0.05, 0.05, ["xk", "0.24 + (ht - 0.42) * q / 4", "zc - d / 2 + 0.09"], "plastic_grey", NEAR, **bay(5)), box("bw - 0.16", 0.012, 0.03, ["xk", "0.24 + (ht - 0.42) * (q + 0.55) / 4", "zc - d / 2 + 0.077"], "steel", NEAR, **bay(4)),
+     box("wd * (0.7 + 0.24 * rand(i * 3 + 1))", "0.09 + 0.05 * rand(floor(q / 7) + k * 5)", "0.07 + 0.03 * rand(floor(q / 7))", ["xk - bw / 2 + 0.08 + wd * (q % 7 + 0.5)", "0.24 + (ht - 0.42) * (floor(q / 7) + 0.55) / 4 - 0.05", "zc - d / 2 + 0.13"], ["plastic_white", "plastic_grey", "plastic_black", "lacquer_blue"], NEAR, pick="floor(rand(i * 3) * 3.99)", let=dict(BAY(28), wd="(bw - 0.16) / 7"), count="fine ? nb * 28 : 0"), box(0.014, 0.02, 0.004, ["xk - bw / 2 + 0.08 + (bw - 0.16) * (q % 7 + 0.5) / 7", "0.24 + (ht - 0.42) * (floor(q / 7) + 0.55) / 4 + 0.02", "zc - d / 2 + 0.184"], ["led_green", "led_red", "led_green"], NEAR, pick="i % 3", let=BAY(14), count="fine ? nb * 14 : 0"), box("bw * 0.5", 0.03, 0.04, ["xk", "ht - 0.056", "zc + d / 2 - 0.12"], "lamp_strip", NEAR, **bay()),
+     # doors: hinges, swing handle, vents, screen or meters, lamps and buttons
+     box("bw - 0.006", "ht - 0.112", 0.022, ["xk", 0.106, "zf"], "paint", ALL, round=0.004, moves="door", **bay()), box("bw - 0.05", "ht - 0.16", 0.012, ["xk", 0.13, "zf - 0.017"], "plastic_grey", NEAR, moves="door", **bay()), box("bw * 0.5", 0.24, 0.03, ["xk", "ht * 0.42", "zf - 0.036"], "plastic_white", NEAR, round=0.004, moves="door", **bay()), box("bw - 0.2", 0.03, 0.02, ["xk", "0.3 + (ht - 0.7) * q", "zf - 0.03"], "steel", NEAR, moves="door", let=BAY(2), count="fine ? 2 * nb : 0"), tube(0.012, [["xk - bw / 2 + 0.06", "ht - 0.5", "zf - 0.03"], ["xk - bw / 2 + 0.1", "ht - 0.6", "zf - 0.05"], ["xk - bw / 2 + 0.1", "ht * 0.55", "zf - 0.04"], ["xk", "ht * 0.55", "zf - 0.035"]], [0, 0, 0], "plastic_black", NEAR, bend=0.04, moves="door", **bay()), rod(0.011, 0.09, ["xk - bw / 2 + 0.006", "0.35 + (ht - 0.6) * q / 2", "zf + 0.012"], "y", "metal", NEAR, moves="door", **bay(3)), box(0.04, 0.2, 0.012, ["xk + bw / 2 - 0.06", "ht * 0.5 - 0.1", "zf + 0.016"], "metal", MID, round=0.004, moves="door", **bay()), box(0.022, 0.15, 0.018, ["xk + bw / 2 - 0.06", "ht * 0.5 - 0.09", "zf + 0.03"], "steel", NEAR, round=0.006, moves="door", **bay()),
+     box("bw * 0.4", 0.008, 0.012, ["xk", "0.2 + 0.024 * q", "zf + 0.014"], "metal", NEAR, moves="door", **bay(6)), box("bw * 0.44", 0.17, 0.008, ["xk", 0.18, "zf + 0.012"], "metal", FROM_MID, moves="door", **bay()),
+     [{**p, "moves": "door", "let": lets(**BAY(1)), "count": "nb", "when": "k % 2 == 0"} for p in screen("min(0.34, bw * 0.5)", 0.22, ["xk - 0.02", "min(1.55, ht - 0.35)", "zf + 0.013"], look="chart") if "count" not in p], box("0.022", "0.02 + 0.1 * rand(i)", 0.001, ["xk - 0.13 + 0.032 * q", "min(1.55, ht - 0.35) - 0.08", "zf + 0.0152"], "screen_blue", NEAR, moves="door", when="k % 2 == 0", **bay(8)),
+     rod(0.052, 0.012, ["xk - 0.02 + (q - 1) * min(0.16, bw * 0.26)", "min(1.6, ht - 0.3)", "zf + 0.016"], "z", "sign_black", MID, moves="door", when="k % 2 == 1", **bay(3)), rod(0.045, 0.002, ["xk - 0.02 + (q - 1) * min(0.16, bw * 0.26)", "min(1.6, ht - 0.3)", "zf + 0.0235"], "z", "sign_white", MID, moves="door", when="k % 2 == 1", **bay(3)), box(0.003, 0.036, 0.001, ["xk - 0.02 + (q - 1) * min(0.16, bw * 0.26) - 0.008", "min(1.6, ht - 0.3) - 0.012", "zf + 0.0252"], "safety_red", NEAR, moves="door", when="k % 2 == 1", turn=[0, 0, "40 - 30 * q"], **bay(3)),
+     rod(0.016, 0.02, ["xk - 0.02 + (q - 1.5) * min(0.085, bw * 0.13)", "min(1.38, ht - 0.52)", "zf + 0.02"], "z", ["led_green", "lens_amber", "led_red", "sign_white"], NEAR, pick="q", moves="door", **bay(4)), rod(0.019, 0.026, ["xk - 0.02 + (q - 1) * min(0.1, bw * 0.16)", "min(1.26, ht - 0.62)", "zf + 0.022"], "z", ["safety_green", "sign_black", "safety_red"], NEAR, pick="q", moves="door", **bay(3)), warning(["xk", "ht * 0.42", "zf + 0.011"], "min(0.2, bw * 0.3)", count="nb", let=dict(k="i", xk="-w / 2 + bw * (k + 0.5)"), moves="door"),
+     on("duct", [tube(0.025, [["w / 2 + 0.0", "ht * 0.7", "zc - 0.1 + 0.1 * i"], ["w / 2 + 0.06", "ht * 0.7", "zc - 0.1 + 0.1 * i"], ["w / 2 + 0.06", 0, "zc - 0.1 + 0.1 * i"]], [0, 0, 0], "galvanised", MID, count=3, bend=0.05), box(0.03, 0.04, 0.32, ["w / 2 + 0.03", 0.4, "zc"], "steel", NEAR), box(0.09, "ht * 0.7", 0.26, ["w / 2 + 0.05", 0, "zc"], "galvanised", FAR)])],
+    dict(nb="max(1, round(w / leaf))", bw="w / nb", ht="h - (rain ? 0.12 : 0)", zc="-0.05", zf="zc + d / 2 + 0.014", fine="nb < 5"), over=0.11,
+    moving=[dict(id="door", name=two("Portas", "Doors"), kind="hinge", axis=[0, 1, 0], each="nb", at=["-w / 2 + bw * i", 0, "zf + 0.012"], open=-115, seconds=1)],
+    lights=[dict(at=["-w / 2 + bw * (i + 0.5)", "ht - 0.1", "zc + d / 2 - 0.12"], lumens=300, kelvin=5000, count="min(nb, 3)")], anchors=[anchor("panel", "hand", ["-w / 2 + bw * (i + 0.5)", "min(1.26, ht - 0.62)", "d / 2 + 0.3"], 180, count="nb"), anchor("feed", "power", ["w / 2 + 0.05", 0.05, "zc"], 90)], clear=dict(front="bw"), facts=[fact("doors", "Portas", "Doors", "nb")])
+
 if __name__ == "__main__":
     sys.modules["power"] = sys.modules["__main__"]
 
-    save(pylon, corner_, line_)
+    save(pylon, corner_, line_, transformer, breaker, bus, stack, cabinet)

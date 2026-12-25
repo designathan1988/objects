@@ -1,0 +1,6 @@
+{"materials": [
+ ["bone_fossil", "plaster", "#9a7b57", "concrete", 0.7, 0, "bone", ["Osso fóssil", "Fossil bone"]],
+ ["bone_pale", "plaster", "#d6c6a2", "concrete", 0.72, 0, "bone", ["Osso claro", "Pale bone"]],
+ ["pool_green", "plaster", "#1f6e4c", "cloth_weave", 0.94, 0, "fabric", ["Verde de sinuca", "Billiard green"], {"sheen": 0.3}],
+ ["bone_dark", "plaster", "#54402f", "concrete", 0.62, 0, "bone", ["Osso escuro", "Dark bone"]]
+]}

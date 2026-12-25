@@ -1,0 +1,18 @@
+{"materials": [
+ ["rust_light", "metal", "#8a5638", "render", 0.92, 0.1, "rust", ["Ferrugem clara", "Light rust"], {"vary": 0.3}],
+ ["rust_dark", "metal", "#59382a", "render", 0.92, 0.1, "rust", ["Ferrugem escura", "Dark rust"], {"vary": 0.3}],
+ ["leachate", "glass", "#241b10", "ripple", 0.06, 0, null, null, {"alpha": 0.94}],
+ ["geomembrane", "none", "#232628", null, 0.36, 0, "membrane", ["Geomembrana preta", "Black geomembrane"], {"vary": 0.15}],
+ ["geomembrane_white", "none", "#d8dad6", null, 0.4, 0, "membrane", ["Geomembrana branca", "White geomembrane"], {"vary": 0.12}],
+ ["bag_black", "none", "#1d1f21", null, 0.28, 0],
+ ["bag_blue", "none", "#335f8f", null, 0.3, 0],
+ ["gas_flame", "none", "#ff9a3c", null, 0.6, 0, null, null, {"glow": 1.2}],
+ ["compost_mat", "none", "#4a3626", "soil", 0.98, 0, "compost", ["Composto maduro", "Ripe compost"], {"vary": 0.25}],
+ ["compost_fresh", "none", "#6b5433", "gravel", 0.98, 0, "compost", ["Composto novo", "Fresh compost"], {"vary": 0.25}],
+ ["bale_paper", "none", "#b8ad98", "gravel", 0.95, 0, null, null, {"vary": 0.2, "detail": 0.5}],
+ ["bale_mix", "none", "#8d9aa0", "gravel", 0.7, 0, null, null, {"vary": 0.4, "detail": 0.9}],
+ ["bale_pet", "none", "#8fb0a6", "gravel", 0.35, 0, null, null, {"vary": 0.35, "detail": 0.8}],
+ ["bale_pet_pale", "none", "#b4c9c4", "gravel", 0.35, 0, null, null, {"vary": 0.35, "detail": 0.7}],
+ ["bale_can_dark", "metal", "#8f8d88", "gravel", 0.45, 0.6, null, null, {"vary": 0.35, "detail": 0.9}],
+ ["bale_can", "metal", "#c4c6c4", "gravel", 0.4, 0.7, null, null, {"vary": 0.3, "detail": 0.9}]
+]}

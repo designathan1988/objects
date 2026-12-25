@@ -1,0 +1,16 @@
+{
+ "rocks": {"shot": {"raise": 20}},
+ "boulder": {"shot": {"azimuth": 12, "raise": 14}},
+ "rock_wall": {"shot": {"azimuth": 26, "raise": 12}},
+ "pebbles": {"shot": {"raise": 34}},
+ "gravel": {"shot": {"raise": 26}},
+ "dry_leaves": {"shot": {"raise": 28}},
+ "sand_dune": {"shot": {"azimuth": 24, "raise": 16}},
+ "cliff_piece": {"shot": {"azimuth": 34, "raise": 22}},
+ "stepping_stones": {"shot": {"raise": 30}},
+ "pond": {"shot": {"raise": 30}},
+ "waterfall": {"shot": {"azimuth": 22, "raise": 16}},
+ "stream_bed": {"shot": {"azimuth": 28, "raise": 34}},
+ "driftwood": {"shot": {"raise": 20}},
+ "termite_mound": {"shot": {"raise": 14}}
+}

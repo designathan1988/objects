@@ -1,0 +1,91 @@
+{
+ "wind_turbine": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 6,
+   "open": {
+    "rotor": 0.05
+   }
+  }
+ },
+ "solar_table": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 14
+  }
+ },
+ "solar_farm": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 30,
+   "open": {
+    "gate": 0.4
+   }
+  }
+ },
+ "battery_bank": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 22,
+   "open": {
+    "door": 0.8,
+    "door:1": 0.8
+   },
+   "on": true
+  }
+ },
+ "turbine_hall_unit": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 18,
+   "open": {
+    "rotor": 0.05
+   }
+  }
+ },
+ "cooling_tower_large": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 14
+  }
+ },
+ "smokestack": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 8
+  }
+ },
+ "coal_conveyor": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 16
+  }
+ },
+ "fuel_tank": {
+  "shot": {
+   "azimuth": 24,
+   "raise": 20
+  }
+ },
+ "hydro_gate": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 18,
+   "open": {
+    "gate:1": 0.8
+   }
+  }
+ },
+ "gas_holder": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 14
+  }
+ },
+ "pipeline": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 22
+  }
+ }
+}

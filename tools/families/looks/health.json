@@ -1,0 +1,85 @@
+{
+ "ward_bed": {
+  "shot": {
+   "azimuth": 38,
+   "raise": 24,
+   "open": {
+    "back": 0.55
+   }
+  }
+ },
+ "icu_bed": {
+  "shot": {
+   "azimuth": 38,
+   "raise": 22
+  }
+ },
+ "exam_couch": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 24,
+   "open": {
+    "back": 0.5
+   }
+  }
+ },
+ "stretcher": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 24,
+   "open": {
+    "back": 0.35
+   }
+  }
+ },
+ "operating_table": {
+  "values": {
+   "arms": true
+  },
+  "shot": {
+   "azimuth": 32,
+   "raise": 26,
+   "open": {
+    "back": 0.25,
+    "legs": 0.12
+   }
+  }
+ },
+ "surgical_light": {
+  "shot": {
+   "raise": -16,
+   "azimuth": 24,
+   "on": true
+  }
+ },
+ "bedside_cabinet": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 22,
+   "open": {
+    "drawer": 0.5,
+    "table": 1
+   }
+  }
+ },
+ "iv_stand": {
+  "shot": {
+   "raise": 10
+  }
+ },
+ "patient_monitor": {
+  "shot": {
+   "azimuth": -26,
+   "raise": 10
+  }
+ },
+ "privacy_curtain": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 12,
+   "open": {
+    "left": 0.8
+   }
+  }
+ }
+}

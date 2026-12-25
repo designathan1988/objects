@@ -137,5 +137,55 @@
    "azimuth": 24,
    "raise": 8
   }
+ },
+ "switch_track": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 34
+  }
+ },
+ "crossing_diamond": {
+  "shot": {
+   "azimuth": 18,
+   "raise": 40
+  }
+ },
+ "buffer_stop": {
+  "shot": {
+   "on": true
+  }
+ },
+ "rail_signal": {
+  "shot": {
+   "azimuth": 24,
+   "raise": 8,
+   "on": true
+  }
+ },
+ "level_crossing": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 24,
+   "on": true,
+   "open": {
+    "arm:0": 0,
+    "arm:1": 0.75
+   }
+  }
+ },
+ "cable_car_tower": {
+  "shot": {
+   "azimuth": 32,
+   "raise": 8
+  }
+ },
+ "signal_cabinet": {
+  "shot": {
+   "open": {
+    "door:0": 0.95
+   },
+   "on": true,
+   "raise": 14
+  }
  }
 }

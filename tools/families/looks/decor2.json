@@ -1,0 +1,14 @@
+{
+ "plant": {"shot": {"azimuth": 28, "raise": 10}},
+ "plant_hanging": {"shot": {"azimuth": 24, "raise": 4}},
+ "vase": {"shot": {"azimuth": 24, "raise": 12}},
+ "flower_arrangement": {"shot": {"azimuth": 24, "raise": 14}},
+ "books": {"shot": {"azimuth": 26, "raise": 18}},
+ "candle": {"shot": {"azimuth": 24, "raise": 18}},
+ "sculpture": {"shot": {"azimuth": 26, "raise": 14}},
+ "fruit_bowl": {"shot": {"azimuth": 26, "raise": 28}},
+ "tableware": {"shot": {"azimuth": 26, "raise": 36}},
+ "bottles": {"shot": {"azimuth": 22, "raise": 14}},
+ "aquarium": {"shot": {"azimuth": 24, "raise": 10, "on": true}},
+ "umbrella_stand": {"shot": {"azimuth": 26, "raise": 16}}
+}

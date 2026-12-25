@@ -70,15 +70,17 @@ gl_FragColor = vec4( ( totalDiffuse * opacity + totalSpecular ) / glassSolid, gl
   material.customProgramCacheKey = () => `studio ${glass ? 1 : 0} ${vary} ${detail}`; return material;
 }
 
+/** What a texture is until its picture comes: the middle of its kind, so that nothing is ever black. */
+const blanks = new Map(), plain = c => { const key = c.join(); if (!blanks.has(key)) { const x = document.createElement('canvas'); x.width = x.height = 4; const g = x.getContext('2d'); g.fillStyle = `rgb(${key})`; g.fillRect(0, 0, 4, 4); blanks.set(key, x) } return blanks.get(key) };
 export class Materials {
   constructor(book, root) { this.root = root; this.entries = new Map(book.materials.map(m => [m.name, m])); this.list = book.materials; this.made = new Map(); this.textures = new Map(); this.loading = []; this.changed = () => {} }
   get(name) { const [base] = name.split('#'); return this.entries.get(base) }
   has(name) { return this.entries.has(name.split('#')[0]) }
   rgb(name) { const [base, own] = name.split('#'); return own ? `#${own}` : this.entries.get(base)?.rgb ?? '#ff00ff' }
   texture(path, colour, repeat) {
-    const key = `${path}|${repeat}`; let t = this.textures.get(key); if (t) return t; const other = [...this.textures].find(([k]) => k.startsWith(`${path}|`))?.[1]; if (other) { t = other.clone(); t.repeat.set(1 / repeat, 1 / repeat); this.textures.set(key, t); if (!other.image) (other.userData.also ??= []).push(t); return t }
-    t = new THREE.Texture(); t.flipY = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / repeat, 1 / repeat); t.anisotropy = 8; if (colour) t.colorSpace = THREE.SRGBColorSpace; this.textures.set(key, t);
-    this.loading.push(fetch(new URL(path, this.root)).then(r => { if (!r.ok) throw new Error(r.status); return r.blob() }).then(b => createImageBitmap(b, { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' })).then(im => { for (const x of [t, ...(t.userData.also ?? [])]) { x.image = im; x.needsUpdate = true } this.changed() }, e => console.error(`no picture ${path}: ${e.message}`))); return t; // unpacked beside the page's own work, not in its way
+    const key = `${path}|${repeat}`; let t = this.textures.get(key); if (t) return t; const other = [...this.textures].find(([k]) => k.startsWith(`${path}|`))?.[1]; if (other) { t = other.clone(); t.repeat.set(1 / repeat, 1 / repeat); this.textures.set(key, t); t.needsUpdate = true; if (!other.userData.here) (other.userData.also ??= []).push(t); return t }
+    t = new THREE.Texture(plain(/_normal/.test(path) ? [128, 128, 255] : /_orm/.test(path) ? [255, 128, 128] : [128, 128, 128])); t.needsUpdate = true; t.flipY = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / repeat, 1 / repeat); t.anisotropy = 8; if (colour) t.colorSpace = THREE.SRGBColorSpace; this.textures.set(key, t);
+    this.loading.push(fetch(new URL(path, this.root)).then(r => { if (!r.ok) throw new Error(r.status); return r.blob() }).then(b => createImageBitmap(b, { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' })).then(im => { t.userData.here = true; for (const x of [t, ...(t.userData.also ?? [])]) { x.dispose(); x.source = new THREE.Source(im); x.needsUpdate = true } this.changed() }, e => console.error(`no picture ${path}: ${e.message}`))); return t; // unpacked beside the page's own work, not in its way
   }
   /** `lit`: the object's lamps are on, so what glows does. */
   three(name, { double = false, lit = false, picture = '', ground = false, blades = false } = {}) {

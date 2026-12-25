@@ -1,1 +1,160 @@
-{"lathe_machine": {"shot": {"azimuth": 24, "raise": 22}}, "cnc_machine": {"shot": {"azimuth": -26, "raise": 14, "open": {"doors": 0.8}, "on": true}}, "machine": {"shot": {"azimuth": 28, "raise": 16}}}
+{
+ "lathe_machine": {
+  "shot": {
+   "azimuth": 24,
+   "raise": 22
+  }
+ },
+ "cnc_machine": {
+  "shot": {
+   "azimuth": -26,
+   "raise": 14,
+   "open": {
+    "doors": 0.8
+   },
+   "on": true
+  }
+ },
+ "machine": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 16
+  }
+ },
+ "robot_arm": {
+  "shot": {
+   "azimuth": 24,
+   "raise": 12
+  }
+ },
+ "assembly_line": {
+  "shot": {
+   "azimuth": 24,
+   "raise": 20,
+   "on": true,
+   "open": {
+    "belt": 0.2
+   }
+  }
+ },
+ "workbench": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 20,
+   "open": {
+    "drawer:1": 0.5
+   }
+  }
+ },
+ "tool_wall": {
+  "shot": {
+   "azimuth": 18,
+   "raise": 6
+  }
+ },
+ "tool_cabinet": {
+  "shot": {
+   "azimuth": 20,
+   "raise": 12,
+   "open": {
+    "door": 1,
+    "low:3": 0.6
+   }
+  }
+ },
+ "crate": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 24,
+   "margin": 1.45,
+   "open": {
+    "lid": 0.7
+   }
+  }
+ },
+ "rack": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 12
+  }
+ },
+ "welding_station": {
+  "shot": {
+   "azimuth": 24,
+   "raise": 16,
+   "on": true
+  }
+ },
+ "overhead_crane": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 14,
+   "open": {
+    "hook": 0.45,
+    "trolley": 0.35,
+    "bridge": 0.4
+   }
+  }
+ },
+ "hoist": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 10,
+   "open": {
+    "hook": 0.2,
+    "trolley": 0.4
+   }
+  }
+ },
+ "boiler": {
+  "shot": {
+   "azimuth": -28,
+   "raise": 16,
+   "open": {
+    "door": 0.0
+   }
+  }
+ },
+ "mixing_tank": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 24,
+   "open": {
+    "lid": 0.7
+   }
+  }
+ },
+ "loading_table": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 14
+  }
+ },
+ "car_lift": {
+  "shot": {
+   "azimuth": 24,
+   "raise": 14,
+   "open": {
+    "lift": 0.4
+   }
+  }
+ },
+ "tyre_stack": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 26
+  }
+ },
+ "stairs": {
+  "shot": {
+   "azimuth": 38,
+   "raise": 14
+  }
+ },
+ "stairwell": {
+  "shot": {
+   "azimuth": 24,
+   "raise": 40
+  }
+ }
+}

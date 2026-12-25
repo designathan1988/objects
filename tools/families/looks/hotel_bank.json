@@ -1,0 +1,60 @@
+{
+ "luggage_rack": {
+  "shot": {
+   "azimuth": 32,
+   "raise": 18
+  }
+ },
+ "luggage_cart": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 12
+  }
+ },
+ "minibar": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 18,
+   "open": {
+    "door": 0.45
+   }
+  }
+ },
+ "hotel_desk": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 18,
+   "on": true
+  }
+ },
+ "key_rack": {
+  "shot": {
+   "azimuth": 18,
+   "raise": 4
+  }
+ },
+ "teller_window": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 14
+  }
+ },
+ "queue_barrier": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 18
+  }
+ },
+ "queue_totem": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 14
+  }
+ },
+ "lobby_sofa": {
+  "shot": {
+   "azimuth": 24,
+   "raise": 22
+  }
+ }
+}

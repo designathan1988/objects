@@ -1,0 +1,16 @@
+{
+ "picture": {"shot": {"azimuth": 24, "raise": 6}},
+ "picture_set": {"shot": {"azimuth": 20, "raise": 6}},
+ "mirror": {"shot": {"azimuth": 24, "raise": 6}},
+ "curtain": {"shot": {"azimuth": 26, "raise": 8, "open": {"left": 1}}},
+ "blind_roller": {"shot": {"azimuth": 26, "raise": 6, "open": {"blind": 0.3}}},
+ "blind_venetian": {"shot": {"azimuth": 26, "raise": 6}},
+ "blind_vertical": {"shot": {"azimuth": 26, "raise": 8}},
+ "rug": {"shot": {"azimuth": 28, "raise": 42}},
+ "rug_round": {"shot": {"azimuth": 28, "raise": 42}},
+ "doormat": {"shot": {"azimuth": 24, "raise": 48}},
+ "wall_clock": {"shot": {"azimuth": 20, "raise": 6}},
+ "wall_art_panel": {"shot": {"azimuth": 24, "raise": 8}},
+ "cushion": {"shot": {"azimuth": 24, "raise": 16}},
+ "throw": {"shot": {"azimuth": 32, "raise": 26}}
+}

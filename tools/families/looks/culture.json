@@ -1,0 +1,11 @@
+{
+ "seat": {"shot": {"azimuth": 32, "raise": 18}},
+ "seat_row": {"shot": {"azimuth": 28, "raise": 18, "on": true, "open": {"tip:1": 1, "tip:2": 1}}},
+ "stage": {"shot": {"azimuth": 28, "raise": 20, "on": true}},
+ "stage_curtain": {"shot": {"azimuth": 24, "raise": 8, "open": {"curtain": 0.45}}},
+ "screen": {"shot": {"azimuth": 26, "raise": 8, "on": true}},
+ "stage_light": {"shot": {"azimuth": 32, "raise": 4, "on": true}},
+ "sound_desk": {"shot": {"azimuth": 26, "raise": 30, "on": true}},
+ "dj_booth": {"shot": {"azimuth": 26, "raise": 18, "on": true}},
+ "dance_floor": {"shot": {"azimuth": 28, "raise": 34, "on": true}}
+}

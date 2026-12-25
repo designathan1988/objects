@@ -1,0 +1,10 @@
+{"materials": [
+ ["flame_deep", "none", "#ee6a08", null, 0.9, 0, null, null, {"glow": 0.1, "alpha": 0.62}],
+ ["flame_bright", "none", "#ffa81c", null, 0.9, 0, null, null, {"glow": 0.14, "alpha": 0.85}],
+ ["flame_core", "none", "#ffdf70", null, 0.9, 0, null, null, {"glow": 0.16}],
+ ["flame_gas", "none", "#3f8fe8", null, 0.9, 0, null, null, {"glow": 0.3, "alpha": 0.8}],
+ ["quartz_hot", "none", "#f04a08", null, 0.4, 0, null, null, {"glow": 0.12}],
+ ["exit_green", "none", "#0f8f4e", null, 0.4, 0, null, null, {"glow": 0.07}],
+ ["exit_white", "none", "#eef6ee", null, 0.4, 0, null, null, {"glow": 0.12}],
+ ["lens_flash", "glass", "#c81e14", null, 0.15, 0, null, null, {"glow": 0.09, "alpha": 0.9}]
+]}

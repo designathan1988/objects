@@ -68,7 +68,7 @@ export const SCENES = {
       cameras: { far: { from: [15.5, 9.0, 21], to: [0.4, 1.2, -2.6], fov: 36 }, near: { from: [4.4, 1.65, 3.6], to: [-3.6, 1.5, -3.4], fov: 46 } }, focus: [0, 2, -2.5, 16] };
   },
   /** Nothing but ground, to build on from the first wall. */
-  free() { return { name: 'Terreno livre', title: 'Terreno livre: 60 x 40 m para construir', fill: { day: [0, 0, 0], night: [0, 0, 0] }, walls: [], ground: 'sky', parts: [slab(-30, 30, -20, 20, 0, 0.12, 'grass')], floors: [{ x0: -30, x1: 30, z0: -20, z1: 20, y: 0, kind: 'ground' }], items: [], cameras: { far: { from: [13, 11, 21], to: [0, 0, 0], fov: 36 }, near: { from: [4, 2.2, 8], to: [0, 0.8, 0], fov: 42 } }, focus: [0, 1, 0, 14] } },
+  free() { return { name: 'Terreno livre', title: 'Terreno livre: 100 x 100 m para construir', fill: { day: [0, 0, 0], night: [0, 0, 0] }, walls: [], ground: 'sky', parts: [slab(-90, 90, -90, 90, 0, 0.12, 'grass')], floors: [{ x0: -50, x1: 50, z0: -50, z1: 50, y: 0, kind: 'ground' }], items: [], cameras: { far: { from: [8, 6.5, 13], to: [0, 0.4, 0], fov: 38 }, near: { from: [4, 2.2, 8], to: [0, 0.8, 0], fov: 42 } }, focus: [0, 1, 0, 14] } },
 };
 /** Where one object is looked at alone. An opening is shown in a piece of wall, a fence round a corner, a stair up to its floor. */
 export function bench(recipe) {

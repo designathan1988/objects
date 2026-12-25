@@ -1,0 +1,11 @@
+{"materials": [
+ ["mat_yellow", "vinyl_sheet", "#d6ad34", "cloth_weave", 0.6, 0, "mat", ["Amarelo de tatame", "Mat yellow"]],
+ ["mat_red", "vinyl_sheet", "#a8362d", "cloth_weave", 0.6, 0, "mat", ["Vermelho de tatame", "Mat red"]],
+ ["mat_green", "vinyl_sheet", "#4f8a58", "cloth_weave", 0.6, 0, "mat", ["Verde de tatame", "Mat green"]],
+ ["mat_blue", "vinyl_sheet", "#2f619c", "cloth_weave", 0.6, 0, "mat", ["Azul de tatame", "Mat blue"]],
+ ["mat_grey", "vinyl_sheet", "#8c9294", "cloth_weave", 0.6, 0, "mat", ["Cinza de lona", "Canvas grey"]],
+ ["mat_black", "vinyl_sheet", "#2a2c2e", "cloth_weave", 0.6, 0, "mat", ["Preto de tatame", "Mat black"]],
+ ["table_blue", "paint", "#2b5688", null, 0.42, 0, "table", ["Azul de mesa", "Table blue"]],
+ ["table_green", "paint", "#2c6149", null, 0.42, 0, "table", ["Verde de mesa", "Table green"]],
+ ["net_mesh", "none", "#2e3b44", null, 0.9, 0, null, null, {"alpha": 0.45}]
+]}

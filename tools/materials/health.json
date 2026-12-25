@@ -1,0 +1,10 @@
+{"materials": [
+ ["machine_blue", "none", "#7fa9bf", null, 0.42, 0, "plastic", ["Azul hospital", "Hospital blue"]],
+ ["machine_mint", "none", "#a9c9b8", null, 0.42, 0, "plastic", ["Verde hospital", "Hospital green"]],
+ ["cloth_sage_light", "plaster", "#a9c2b4", "cloth_weave", 0.92, 0, "fabric", ["Verde-claro", "Pale green"], {"sheen": 0.5}],
+ ["screen_mist", "none", "#8fa3ad", null, 0.3, 0, null, null, {"glow": 0.15}],
+ ["laminate_grey", "laminate", "#b9bdbd", null, 0.4, 0],
+ ["lacquer_green_deep", "paint", "#2f7a57", null, 0.38, 0, "paint", ["Laca verde", "Green lacquer"]],
+ ["strap_orange", "none", "#c9552f", null, 0.85, 0],
+ ["bottle_steel_green", "metal", "#2f6b4a", null, 0.35, 0.2]
+]}

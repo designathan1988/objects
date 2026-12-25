@@ -1,0 +1,52 @@
+{
+ "well": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 16
+  }
+ },
+ "water_intake": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 22
+  }
+ },
+ "pump": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 18
+  }
+ },
+ "pump_house": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 14,
+   "open": {
+    "door": 0.9
+   },
+   "on": true
+  }
+ },
+ "settling_tank": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 26,
+   "open": {
+    "bridge": 0.3
+   }
+  }
+ },
+ "filter_bed": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 26
+  }
+ },
+ "chlorinator": {
+  "shot": {
+   "azimuth": 24,
+   "raise": 10,
+   "on": false
+  }
+ }
+}

@@ -1,0 +1,177 @@
+{
+ "nature.ground": {
+  "rocks": [
+   [
+    {
+     "w": 0.6,
+     "d": 0.6,
+     "h": 0.25,
+     "num": 3
+    },
+    "0,60 m, 3 pedras"
+   ],
+   [
+    {},
+    "1,60 m, como vem"
+   ],
+   [
+    {
+     "w": 2.2,
+     "d": 1.6,
+     "h": 0.5,
+     "num": 10,
+     "flat": 0.9,
+     "rock": "rock_ochre",
+     "apart": 1
+    },
+    "2,20 m, arenito achatado"
+   ],
+   [
+    {
+     "w": 3,
+     "d": 2.4,
+     "h": 1.4,
+     "num": 5,
+     "moss": 0.9,
+     "rock": "rock_dark"
+    },
+    "3,00 m, basalto com musgo"
+   ],
+   [
+    {
+     "w": 4,
+     "d": 3,
+     "h": 1.6,
+     "num": 12,
+     "rock": "rock_red",
+     "grass": 1
+    },
+    "4,00 m, 12 pedras"
+   ],
+   [
+    {
+     "w": 5,
+     "d": 5,
+     "h": 2.6,
+     "num": 8,
+     "rock": "rock_pale",
+     "moss": 0
+    },
+    "5,00 m, calcário"
+   ]
+  ],
+  "pond": [
+   [
+    {
+     "w": 1.6,
+     "d": 1.4,
+     "size": 0.24
+    },
+    "1,60 m"
+   ],
+   [
+    {},
+    "3,60 m, como vem"
+   ],
+   [
+    {
+     "w": 3,
+     "d": 4.5,
+     "rock": "rock_ochre",
+     "water": "water_clear",
+     "flower": "flower_yellow"
+    },
+    "3,00 x 4,50 m, água clara"
+   ],
+   [
+    {
+     "w": 5,
+     "d": 3.4,
+     "size": 0.6,
+     "rock": "rock_dark",
+     "moss": 0.9
+    },
+    "5,00 m, pedras grandes"
+   ],
+   [
+    {
+     "w": 7,
+     "d": 5,
+     "water": "water_brown",
+     "pads": 0.2,
+     "rushes": 1
+    },
+    "7,00 m, água barrenta"
+   ],
+   [
+    {
+     "w": 9,
+     "d": 8,
+     "pads": 1,
+     "size": 0.7,
+     "flower": "flower_white"
+    },
+    "9,00 x 8,00 m"
+   ]
+  ],
+  "waterfall": [
+   [
+    {
+     "w": 1.8,
+     "h": 1.1,
+     "d": 1.8,
+     "tiers": 1
+    },
+    "1,10 m, uma queda"
+   ],
+   [
+    {},
+    "2,70 m, como vem"
+   ],
+   [
+    {
+     "w": 5,
+     "h": 2.4,
+     "d": 4,
+     "tiers": 3,
+     "rock": "rock_ochre",
+     "flow": 0.9
+    },
+    "2,40 m, 3 quedas largas"
+   ],
+   [
+    {
+     "w": 4,
+     "h": 5,
+     "d": 4,
+     "tiers": 1,
+     "flow": 0.2,
+     "moss": 0.9
+    },
+    "5,00 m, queda fina"
+   ],
+   [
+    {
+     "w": 7,
+     "h": 6,
+     "d": 6,
+     "tiers": 2,
+     "rock": "rock_brown",
+     "flow": 0.7
+    },
+    "6,00 m"
+   ],
+   [
+    {
+     "w": 12,
+     "h": 10,
+     "d": 10,
+     "tiers": 3,
+     "rock": "rock_grey",
+     "ferns": 1
+    },
+    "10,00 m, 3 quedas"
+   ]
+  ]
+ }
+}

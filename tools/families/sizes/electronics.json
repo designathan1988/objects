@@ -1,0 +1,200 @@
+{
+ "interior.electronics": {
+  "computer": [
+   [
+    {
+     "ns": 1,
+     "form": "one"
+    },
+    "dentro da tela",
+    {
+     "person": false
+    }
+   ],
+   [
+    {},
+    "gabinete, como vem",
+    {
+     "person": false
+    }
+   ],
+   [
+    {
+     "ns": 2,
+     "form": "mini"
+    },
+    "compacto, duas telas",
+    {
+     "person": false
+    }
+   ],
+   [
+    {
+     "ns": 3
+    },
+    "três telas",
+    {
+     "person": false
+    }
+   ],
+   [
+    {
+     "sw": 0.72,
+     "h": 0.55
+    },
+    "tela de 32",
+    {
+     "person": false
+    }
+   ],
+   [
+    {
+     "ns": 3,
+     "form": "one",
+     "shell": "plastic_white",
+     "sw": 0.44,
+     "lit": false
+    },
+    "apagado",
+    {
+     "person": false
+    }
+   ]
+  ],
+  "speaker": [
+   [
+    {
+     "form": "tube",
+     "w": 0.16
+    },
+    "portátil de 16 cm",
+    {
+     "person": false
+    }
+   ],
+   [
+    {
+     "form": "tube",
+     "w": 0.32,
+     "cloth": "cloth_terracotta"
+    },
+    "portátil de 32 cm",
+    {
+     "person": false
+    }
+   ],
+   [
+    {},
+    "caixa de estante, como vem",
+    {
+     "person": false
+    }
+   ],
+   [
+    {
+     "grille": true,
+     "w": 0.26,
+     "h": 0.45,
+     "d": 0.3,
+     "body": "oak_natural"
+    },
+    "45 cm, com tela",
+    {
+     "person": false
+    }
+   ],
+   [
+    {
+     "w": 0.24,
+     "h": 1.1,
+     "d": 0.35,
+     "gap2": 1.0
+    },
+    "torres de 1,10 m",
+    {
+     "person": false
+    }
+   ],
+   [
+    {
+     "many": 5,
+     "w": 0.16,
+     "h": 0.24,
+     "d": 0.18,
+     "body": "lacquer_white"
+    },
+    "cinco pequenas",
+    {
+     "person": false
+    }
+   ]
+  ],
+  "kettle": [
+   [
+    {
+     "w": 0.14,
+     "h": 0.19
+    },
+    "14 cm",
+    {
+     "person": false
+    }
+   ],
+   [
+    {},
+    "como vem",
+    {
+     "person": false
+    }
+   ],
+   [
+    {
+     "form": "glass",
+     "w": 0.18,
+     "h": 0.26
+    },
+    "vidro",
+    {
+     "person": false
+    }
+   ],
+   [
+    {
+     "form": "glass",
+     "w": 0.18,
+     "h": 0.3,
+     "full": 1,
+     "lit": false
+    },
+    "vidro, cheia",
+    {
+     "person": false
+    }
+   ],
+   [
+    {
+     "form": "stove",
+     "w": 0.2,
+     "h": 0.2,
+     "shell": "lacquer_terracotta",
+     "trim": "walnut_warm"
+    },
+    "de fogão, 20 cm",
+    {
+     "person": false
+    }
+   ],
+   [
+    {
+     "form": "stove",
+     "w": 0.24,
+     "h": 0.27
+    },
+    "de fogão, 24 cm",
+    {
+     "person": false
+    }
+   ]
+  ]
+ }
+}

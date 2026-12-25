@@ -1,0 +1,78 @@
+{
+ "futsal_court": {
+  "shot": {
+   "raise": 30,
+   "on": true
+  }
+ },
+ "football_pitch": {
+  "shot": {
+   "raise": 30
+  }
+ },
+ "tennis_court": {
+  "shot": {
+   "raise": 28
+  }
+ },
+ "beach_court": {
+  "shot": {
+   "raise": 24
+  }
+ },
+ "running_track": {
+  "shot": {
+   "raise": 36
+  }
+ },
+ "football_goal": {
+  "shot": {
+   "raise": 12
+  }
+ },
+ "basketball_hoop": {
+  "shot": {
+   "azimuth": 38,
+   "raise": 6
+  }
+ },
+ "volleyball_net": {
+  "shot": {
+   "raise": 10
+  }
+ },
+ "starting_block": {
+  "shot": {
+   "raise": 24
+  }
+ },
+ "diving_board": {
+  "shot": {
+   "azimuth": 52,
+   "raise": 14
+  }
+ },
+ "bleachers": {
+  "shot": {
+   "raise": 14
+  }
+ },
+ "floodlight_mast": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 6,
+   "on": true
+  }
+ },
+ "ball_fence": {
+  "shot": {
+   "raise": 24
+  }
+ },
+ "dugout": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 10
+  }
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "medicine_cabinet": {
+  "shot": {
+   "open": {
+    "door:1": 0.6
+   }
+  }
+ },
+ "vaccine_fridge": {
+  "shot": {
+   "open": {
+    "door": 0.35
+   }
+  }
+ },
+ "autoclave": {
+  "shot": {
+   "open": {
+    "door": 0.35
+   }
+  }
+ },
+ "wheelchair": {
+  "shot": {
+   "azimuth": 38,
+   "raise": 16
+  }
+ },
+ "dental_chair": {
+  "shot": {
+   "azimuth": 40,
+   "raise": 18
+  }
+ },
+ "xray_machine": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 16
+  }
+ },
+ "mri_scanner": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 14
+  }
+ },
+ "ultrasound": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 14
+  }
+ },
+ "pharmacy_shelf": {
+  "shot": {
+   "azimuth": 24,
+   "raise": 10,
+   "open": {
+    "drawer:4": 0.6
+   }
+  }
+ },
+ "waiting_seats": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 18
+  }
+ }
+}

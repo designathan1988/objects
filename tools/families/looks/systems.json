@@ -69,5 +69,60 @@
    "azimuth": 28,
    "raise": -6
   }
+ },
+ "pipe_run": {
+  "shot": {
+   "azimuth": -30,
+   "raise": 10
+  }
+ },
+ "conduit_run": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 8
+  }
+ },
+ "cable_tray": {
+  "shot": {
+   "azimuth": -28,
+   "raise": 14
+  }
+ },
+ "electric_panel": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 6,
+   "open": {
+    "door": 1
+   }
+  }
+ },
+ "meter_panel": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 4,
+   "open": {
+    "doors:1": 0.8
+   }
+  }
+ },
+ "water_heater": {
+  "shot": {
+   "azimuth": 32,
+   "raise": 6
+  }
+ },
+ "radiator": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 14
+  }
+ },
+ "fireplace": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 10,
+   "on": true
+  }
  }
 }

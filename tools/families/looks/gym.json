@@ -1,0 +1,11 @@
+{
+ "treadmill": {"shot": {"azimuth": 40, "raise": 22, "on": true}},
+ "exercise_bike": {"shot": {"azimuth": 118, "raise": 14}},
+ "elliptical": {"shot": {"azimuth": 58, "raise": 14}},
+ "weight_bench": {"shot": {"azimuth": 32, "raise": 20}},
+ "weight_rack": {"shot": {"azimuth": 26, "raise": 16}},
+ "power_rack": {"shot": {"azimuth": 34, "raise": 12}},
+ "cable_machine": {"shot": {"azimuth": 48, "raise": 12}},
+ "yoga_mat": {"shot": {"azimuth": 34, "raise": 30}},
+ "wall_bars": {"shot": {"azimuth": 32, "raise": 10}}
+}

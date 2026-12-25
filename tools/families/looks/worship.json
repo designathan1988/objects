@@ -1,0 +1,8 @@
+{
+ "baptismal_font": {"shot": {"azimuth": 38, "raise": 34, "open": {"lid": 1}}},
+ "confessional": {"shot": {"azimuth": 26, "raise": 14, "on": true, "open": {"door": 0.6, "curtain": 0.0}}},
+ "organ": {"shot": {"azimuth": 26, "raise": 16}},
+ "candle_stand": {"shot": {"azimuth": 24, "raise": 12, "on": true}},
+ "kneeler": {"shot": {"azimuth": 38, "raise": 24}},
+ "bell": {"shot": {"azimuth": 38, "raise": 10}}
+}

@@ -1,0 +1,4 @@
+{"materials": [
+ ["water_green", "glass", "#5c7a45", "ripple", 0.08, 0, null, null, {"alpha": 0.88}],
+ ["liner_black", "vinyl_sheet", "#24282a", null, 0.42, 0]
+]}

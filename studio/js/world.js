@@ -133,6 +133,6 @@ export class World {
     if (s.arrive && i.recipe.arrive !== false) { const a = d.anchors.find(q => q.id === 'top'); if (a) { const n = i.view.names(), f = a.face * RAD, wide = 1.2; put([(n.w ?? 1) + wide, 0.16, 1.3], [a.at[0] + Math.sin(f) * 0.255, a.at[1] - 0.16, a.at[2] + Math.cos(f) * 0.255], 'concrete_fair', { round: 0.004, turn: [0, a.face, 0] }) } } // it begins 40 cm before where one stands
     if (!parts.length) return; const g = this.upper = new THREE.Group(); draw(parts, this.library.materials, g); this.group.add(g);
   }
-  save() { return this.items.map(({ id, values, seed, at, y, lift, turn, wall, s, path, shares, on }) => ({ id, values, seed, at, y, lift, turn, wall, s, path, shares, on })) }
-  counts() { return this.items.reduce((c, i) => ({ triangles: c.triangles + i.view.model.triangles, parts: c.parts + i.view.model.partCount }), { triangles: 0, parts: 0 }) }
+  save() { return this.items.filter(i => !i.ghost).map(({ id, values, seed, at, y, lift, turn, wall, s, path, shares, on }) => ({ id, values, seed, at, y, lift, turn, wall, s, path, shares, on })) }
+  counts() { return this.items.filter(i => !i.ghost).reduce((c, i) => ({ triangles: c.triangles + i.view.model.triangles, parts: c.parts + i.view.model.partCount }), { triangles: 0, parts: 0 }) }
 }
