@@ -36,6 +36,17 @@ const NOISE = /* glsl */`
 float vHash( vec2 p ) { return fract( sin( dot( p, vec2( 127.1, 311.7 ) ) ) * 43758.5453 ); }
 float vNoise( vec2 p ) { vec2 i = floor( p ), f = fract( p ); f = f * f * ( 3.0 - 2.0 * f ); return mix( mix( vHash( i ), vHash( i + vec2( 1, 0 ) ), f.x ), mix( vHash( i + vec2( 0, 1 ) ), vHash( i + vec2( 1, 1 ) ), f.x ), f.y ); }
 `;
+/** The ground opens where a pool or a pit goes down into it: `pits` holds (x, z, half width, half depth) and `pitTurns` (cos, sin, height of the ground). */
+export const PITS = 6, pits = { uPits: { value: Array.from({ length: PITS }, () => new THREE.Vector4()) }, uPitTurns: { value: Array.from({ length: PITS }, () => new THREE.Vector3()) }, uPitCount: { value: 0 } };
+export function dig(material) {
+  const before = material.onBeforeCompile, key = material.customProgramCacheKey?.bind(material);
+  material.onBeforeCompile = (shader, renderer) => {
+    before?.call(material, shader, renderer); Object.assign(shader.uniforms, pits);
+    shader.vertexShader = shader.vertexShader.replace('void main() {', 'varying vec3 vPitAt;\nvoid main() {').replace('#include <project_vertex>', '#include <project_vertex>\nvec4 pitAt = vec4( transformed, 1.0 );\n#ifdef USE_INSTANCING\npitAt = instanceMatrix * pitAt;\n#endif\nvPitAt = ( modelMatrix * pitAt ).xyz;');
+    shader.fragmentShader = shader.fragmentShader.replace('void main() {', `varying vec3 vPitAt; uniform vec4 uPits[ ${PITS} ]; uniform vec3 uPitTurns[ ${PITS} ]; uniform int uPitCount;\nvoid main() {\nfor ( int i = 0; i < ${PITS}; i ++ ) { if ( i >= uPitCount ) break; vec2 q = vPitAt.xz - uPits[ i ].xy; vec3 t = uPitTurns[ i ]; q = vec2( q.x * t.x - q.y * t.y, q.x * t.y + q.y * t.x ); if ( abs( q.x ) < uPits[ i ].z && abs( q.y ) < uPits[ i ].w && vPitAt.y < t.z + 0.05 ) discard; }`);
+  };
+  material.customProgramCacheKey = () => `${key ? key() : ''} dug`; return material;
+}
 function patch(material, glass, vary, detail) {
   material.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, shared); let f = shader.fragmentShader, begin = THREE.ShaderChunk.lights_fragment_begin; const from = begin.indexOf('#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )'), to = begin.indexOf('#pragma unroll_loop_end', from); begin = begin.slice(0, from) + DIRECT + begin.slice(begin.indexOf('#endif', to) + 6);
@@ -68,8 +79,8 @@ export class Materials {
     this.loading.push(new Promise(done => { const im = new Image(); im.onload = () => { t.image = im; t.needsUpdate = true; this.changed(); done() }; im.onerror = () => { console.error(`no picture ${path}`); done() }; im.src = new URL(path, this.root).href })); return t;
   }
   /** `lit`: the object's lamps are on, so what glows does. */
-  three(name, { double = false, lit = false, picture = '' } = {}) {
-    const key = `${name}|${double}|${lit}|${picture}`; let m = this.made.get(key); if (m) return m;
+  three(name, { double = false, lit = false, picture = '', ground = false } = {}) {
+    const key = `${name}|${double}|${lit}|${picture}|${ground}`; let m = this.made.get(key); if (m) return m;
     const e = this.get(name) ?? { rgb: '#ff00ff', rough: 0.8, metal: 0, maps: null, tile_m: 1 }, glass = e.finish === 'glass', k = e.maps ? 2 : 1;
     m = new THREE.MeshPhysicalMaterial({ roughness: (e.rough ?? 0.6) * k, metalness: e.metal ?? 0, side: double ? THREE.DoubleSide : THREE.FrontSide }); m.name = name; m.shadowSide = double ? THREE.DoubleSide : THREE.FrontSide;
     m.color.set(this.rgb(name)).multiplyScalar(k);
@@ -79,7 +90,7 @@ export class Materials {
     if (e.coat) { m.clearcoat = e.coat; m.clearcoatRoughness = 0.28 }
     if (glass) { m.transparent = true; m.opacity = e.alpha ?? 0.3; m.premultipliedAlpha = true; m.depthWrite = false; m.ior = 1.85; m.color.multiplyScalar(e.alpha > 0.5 ? 0.8 : 0.22) } // two faces shine: a pane throws back twice what one surface does
     if (e.glow) { m.emissive.set(this.rgb(name)); m.emissiveIntensity = lit ? e.glow * (e.maps ? 1.5 : 9) : 0; if (e.maps) m.emissiveMap = m.map }
-    patch(m, glass, e.vary ?? 0, e.maps && !picture ? e.detail ?? 1 : 1); this.made.set(key, m); return m;
+    patch(m, glass, e.vary ?? 0, e.maps && !picture ? e.detail ?? 1 : 1); if (ground) dig(m); this.made.set(key, m); return m;
   }
   ready() { return Promise.all(this.loading) }
 }

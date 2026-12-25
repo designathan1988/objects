@@ -1,0 +1,67 @@
+{
+ "id": "washbasin_counter",
+ "name": {"pt": "Bancada com cubas", "en": "Counter with basins"},
+ "group": "interior.bathroom",
+ "place": "floor",
+ "source": "Medidas de mercado: bancada a 85 cm com 45 a 55 cm de fundo, cuba de 40 a 50 cm a cada 60 a 80 cm, espelho com base a 1,00 m; NBR 9050: lavatório acessível a 78-80 cm com vão livre de 73 cm embaixo",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 0.7},
+ "over": "max(splash, 0.23) + 0.01",
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.6, "max": 4, "step": 0.001, "default": 1.2, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.4, "max": 0.65, "step": 0.001, "default": 0.5, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.75, "max": 0.95, "step": 0.001, "default": 0.85, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "bowls", "name": {"pt": "Cubas", "en": "Basins"}, "type": "count", "unit": "count", "min": 1, "max": 6, "step": 1, "default": 1},
+  {"id": "under", "name": {"pt": "Embaixo", "en": "Below"}, "type": "choice", "default": "doors", "options": [{"id": "doors", "name": {"pt": "Armário", "en": "Cabinet"}}, {"id": "open", "name": {"pt": "Livre", "en": "Open"}}]},
+  {"id": "splash", "name": {"pt": "Frontão", "en": "Upstand"}, "type": "length", "unit": "m", "min": 0, "max": 0.6, "step": 0.05, "default": 0.1},
+  {"id": "pull", "name": {"pt": "Puxador", "en": "Handle"}, "type": "choice", "default": "bar", "options": [{"id": "bar", "name": {"pt": "Barra", "en": "Bar"}}, {"id": "knob", "name": {"pt": "Botão", "en": "Knob"}}, {"id": "cut", "name": {"pt": "Cava", "en": "Finger pull"}}, {"id": "none", "name": {"pt": "Sem (toque)", "en": "None (push)"}}]},
+  {"id": "body", "name": {"pt": "Corpo", "en": "Body"}, "type": "material", "kinds": ["wood", "paint"], "default": "oak_natural"},
+  {"id": "front", "name": {"pt": "Frentes", "en": "Fronts"}, "type": "material", "kinds": ["wood", "paint", "metal"], "default": "lacquer_sage"},
+  {"id": "top", "name": {"pt": "Tampo", "en": "Top"}, "type": "material", "kinds": ["stone", "wood", "metal"], "default": "marble_white"},
+  {"id": "sink", "name": {"pt": "Cubas", "en": "Basins"}, "type": "material", "kinds": ["ceramic", "metal", "stone"], "default": "porcelain"},
+  {"id": "metal", "name": {"pt": "Metais", "en": "Taps and handles"}, "type": "material", "kinds": ["metal", "paint"], "default": "chrome"}
+ ],
+ "let": [
+  {"id": "nb", "is": "max(1, min(bowls, floor(w / 0.55)))"},
+  {"id": "sw", "is": "min(0.46, w / nb - 0.1)"},
+  {"id": "tall", "is": "0.52"},
+  {"id": "lift", "is": "h - 0.03 - tall"},
+  {"id": "cols", "is": "max(1, 2 * round((w - 0.02) / 0.9))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", "0.03", "((d) / 2 - (0.02) - (0.32) / 2)"], "at": ["0", "h - 0.03", "((d) / 2 - ((d) / 2 - (0.02) - (0.32) / 2) / 2)"], "round": 0.002, "joined": true, "material": "top", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", "0.03", "((d) / 2 + (0.02) - (0.32) / 2)"], "at": ["0", "h - 0.03", "(-(d) / 2 + ((d) / 2 + (0.02) - (0.32) / 2) / 2)"], "round": 0.002, "joined": true, "material": "top", "levels": [0, 2]},
+  {"shape": "box", "size": ["((w) - ((nb) * (sw) + ((nb) - 1) * (w / nb - sw))) / 2", "0.03", "0.32"], "at": ["((i == 0 ? -1 : 1) * ((w) + ((nb) * (sw) + ((nb) - 1) * (w / nb - sw))) / 4)", "h - 0.03", "(0.02)"], "count": 2, "hide": ["front", "back"], "joined": true, "material": "top", "levels": [0, 2]},
+  {"shape": "box", "size": ["w / nb - sw", "0.03", "0.32"], "at": ["(-((nb) * (sw) + ((nb) - 1) * (w / nb - sw)) / 2 + ((sw) + (w / nb - sw)) * (i + 1) - (w / nb - sw) / 2)", "h - 0.03", "(0.02)"], "count": "(nb) - 1", "hide": ["front", "back"], "joined": true, "material": "top", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 4)"}, {"id": "q", "is": "i % 4"}], "size": ["q < 2 ? (sw) + 0.006 : 0.004", "0.14", "q < 2 ? 0.004 : (0.32)"], "at": ["((-((nb) * (sw) + ((nb) - 1) * (w / nb - sw)) / 2 + ((sw) + (w / nb - sw)) * k + (sw) / 2)) + (q < 2 ? 0 : (q == 2 ? -1 : 1) * ((sw) / 2 + 0.001))", "(h - 0.03) + (0.03) + (-(0.14) + 0.001)", "((0.02)) + (q < 2 ? (q == 0 ? -1 : 1) * ((0.32) / 2 + 0.001) : 0)"], "count": "(nb) * 4", "material": "sink", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["sw", 0.004, "0.32"], "at": ["(-((nb) * (sw) + ((nb) - 1) * (w / nb - sw)) / 2 + ((sw) + (w / nb - sw)) * k + (sw) / 2)", "(h - 0.03) + (0.03) + (-(0.14))", "(0.02)"], "count": "nb", "hide": ["bottom", "left", "right", "front", "back"], "material": "sink", "levels": [0, 2]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}], "size": [0.04, 0.003, 0.04], "at": ["(-((nb) * (sw) + ((nb) - 1) * (w / nb - sw)) / 2 + ((sw) + (w / nb - sw)) * k + (sw) / 2)", "(h - 0.03) + (0.03) + (-(0.14) + 0.004)", "((0.02)) + (-(0.32) * 0.18)"], "count": "nb", "hide": ["bottom"], "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}], "size": [0.026, 0.0035, 0.026], "at": ["(-((nb) * (sw) + ((nb) - 1) * (w / nb - sw)) / 2 + ((sw) + (w / nb - sw)) * k + (sw) / 2)", "(h - 0.03) + (0.03) + (-(0.14) + 0.004)", "((0.02)) + (-(0.32) * 0.18)"], "count": "nb", "hide": ["bottom"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": ["w", "splash", 0.015], "at": [0, "h", "-d / 2 + 0.0075"], "when": "splash > 0.02", "round": 0.002, "joined": true, "material": "top", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.023, 0.008, 0.023], "at": ["-w / 2 + w / nb * (i + 0.5)", "h", "-d / 2 + 0.07"], "round": 0.002, "count": "nb", "material": "metal", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, 0, 0], [0, 0.11, 0], [0, 0.125, "(0.17) * 0.5"], [0, 0.1, "(0.17) * 0.8"]], "at": ["-w / 2 + w / nb * (i + 0.5)", "h", "-d / 2 + 0.07"], "radius": 0.014, "bend": 0.03, "count": "nb", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [[0, 0.12, -0.005], [0, 0.165, -0.03]], "at": ["-w / 2 + w / nb * (i + 0.5)", "h", "-d / 2 + 0.07"], "radius": 0.006, "count": "nb", "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": ["0.018", "(tall) - (0)", "d - 0.03"], "at": ["((i == 0 ? -1 : 1) * ((w) - 0.018) / 2)", "(lift) + ((0))", -0.007], "count": 2, "round": 0.001, "grain": "y", "material": "body", "levels": [0, 2], "when": "under == 0"},
+  {"shape": "box", "size": ["((w) - 2 * 0.018)", "0.018", "(d - 0.03) - 0.001"], "at": [0, "(lift) + (i == 0 ? (0) : (tall) - 0.018)", -0.007], "count": 1, "hide": ["left", "right"], "grain": "x", "material": "body", "levels": [0, 2], "when": "under == 0"},
+  {"shape": "box", "size": ["0.018", "(tall) - (0) - 2 * 0.018", "(d - 0.03) - 0.012"], "at": ["(-((w) - 2 * 0.018) / 2 + (((w) - 2 * 0.018) / (cols)) * (i + 1))", "(lift) + ((0)) + (0.018)", "(-0.007) + (-0.005)"], "count": "(cols) - 1", "hide": ["top", "bottom"], "grain": "y", "material": "body", "levels": [0, 1], "when": "under == 0"},
+  {"shape": "box", "size": ["(((w) - 2 * 0.018) / (cols)) - 0.018", "0.016", "(d - 0.03) - 0.03"], "at": ["(-((w) - 2 * 0.018) / 2 + (((w) - 2 * 0.018) / (cols)) * (i % (cols) + 0.5))", "(lift) + ((0)) + (((tall) - (0)) * (floor(i / (cols)) + 1) / ((1) + 1))", "(-0.007) + (-0.008)"], "count": "(1) * (cols)", "hide": ["left", "right"], "grain": "x", "material": "body", "levels": [0, 0], "when": "under == 0"},
+  {"shape": "box", "size": ["((w) - 2 * 0.018)", "(tall) - (0) - 2 * 0.018", "0.006"], "at": [0, "(lift) + ((0)) + (0.018)", "(-0.007) + (-(d - 0.03) / 2 + 0.004)"], "hide": ["left", "right", "top", "bottom"], "grain": "y", "material": "body", "levels": [0, 1], "when": "under == 0"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["((w - 0.004) / (cols)) - 0.003", "(tall - 0.02) - 0.003", "0.018"], "at": ["(-(w - 0.004) / 2 + ((w - 0.004) / (cols)) * (k + 0.5))", "(lift + 0.018) + (0.0015)", "(d / 2 - 0.022) + (0.018 / 2)"], "count": "cols", "round": 0.0015, "grain": "y", "moves": "door", "material": "front", "levels": [0, 2], "when": "under == 0"},
+  {"shape": "tube", "let": [{"id": "k", "is": "i"}], "path": [[0, "-(0.14) / 2", 0], [0, "-(0.14) / 2", 0.028], [0, "(0.14) / 2", 0.028], [0, "(0.14) / 2", 0]], "at": ["(-(w - 0.004) / 2 + ((w - 0.004) / (cols)) * (k + 0.5) + (((cols) == 1 || k % 2 == 0) ? 1 : -1) * (((w - 0.004) / (cols)) / 2 - 0.035))", "(lift + 0.018) + ((tall - 0.02) - 0.14)", "(d / 2 - 0.022) + (0.018)"], "radius": 0.0045, "section": "square", "count": "cols", "when": "(pull == 0) && (under == 0)", "moves": "door", "material": "metal", "levels": [0, 0]},
+  {"shape": "lathe", "let": [{"id": "k", "is": "i"}], "points": [[0, 0], [0.006, 0], [0.006, 0.012], [0.014, 0.018], [0.014, 0.026], [0, 0.028]], "at": ["(-(w - 0.004) / 2 + ((w - 0.004) / (cols)) * (k + 0.5) + (((cols) == 1 || k % 2 == 0) ? 1 : -1) * (((w - 0.004) / (cols)) / 2 - 0.035))", "(lift + 0.018) + ((tall - 0.02) - 0.14)", "(d / 2 - 0.022) + (0.018)"], "count": "cols", "when": "(pull == 1) && (under == 0)", "turn": [90, 0, 0], "moves": "door", "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["0.012", "0.14", "0.0012"], "at": ["(-(w - 0.004) / 2 + ((w - 0.004) / (cols)) * (k + 0.5) + (((cols) == 1 || k % 2 == 0) ? 1 : -1) * (((w - 0.004) / (cols)) / 2 - 0.035))", "((lift + 0.018) + ((tall - 0.02) - 0.14)) + (-(0.14) / 2)", "((d / 2 - 0.022) + (0.018)) + (0.0003)"], "count": "cols", "when": "(pull == 2) && (under == 0)", "moves": "door", "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": [0.04, "h - 0.03", "d - 0.08"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.02)", 0, 0], "count": "under == 1 ? 2 : 0", "round": 0.002, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.08", 0.04, 0.02], "at": [0, "h - 0.075", "d / 2 - 0.09"], "when": "under == 1", "round": 0.002, "material": "metal", "levels": [0, 1]}
+ ],
+ "moving": [
+  {"id": "door", "name": {"pt": "Portas", "en": "Doors"}, "kind": "hinge", "axis": [0, 1, 0], "each": "cols", "at": ["(-(w - 0.004) / 2 + ((w - 0.004) / (cols)) * (((cols) == 1 || i % 2 == 0) ? i : i + 1))", 0, "(d / 2 - 0.022) + (0.018)"], "open": "((cols) == 1 || i % 2 == 0) ? -95 : 95", "seconds": 0.7}
+ ],
+ "anchors": [
+  {"id": "water", "kind": "water", "at": ["-w / 2 + w / nb * (i + 0.5)", "h - 0.02", 0], "face": 0, "count": "nb"},
+  {"id": "stand", "kind": "stand", "at": ["-w / 2 + w / nb * (i + 0.5)", 0, "d / 2 + 0.3"], "face": 180, "count": "nb"}
+ ],
+ "facts": [
+  {"id": "basins", "name": {"pt": "Cubas", "en": "Basins"}, "is": "nb", "unit": "count"}
+ ]
+}

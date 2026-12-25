@@ -28,6 +28,14 @@ Useful fields of a part: `round`, `taper`, `bow`, `turn` (degrees about X, then 
 
 For the bench and for placing: `against="outside"|"inside"` shows a wall behind (its face at z = -depth / 2; objects of place `facade` and `wall` get it alone), `recess=True` puts the wall's face at the front (a loggia, a shop window) and cuts `cut=dict(w, h)` in it, `mount` is the height a thing is usually hung at, `rest="ceiling"` hangs it from above.
 
+## Furniture and equipment: `parts.py`
+
+`from parts import *` (it brings `lib` too) and look at `home_base.py`, three finished pieces made with it. It has: parameters `PULL`, `CABINET()`, `FRONT()`, `METAL()`, `TOP()`, `CLOTH()`; `carcass(w, h, d, at, ...)` (boards, uprights, shelves; `top=False` under a sink); `doors(...)` and `drawers(...)`, which give `(parts, moving)` with their handles and boxes; `worktop(...)`, `counter_with_sink(...)` (real holes and bowls), `tap(at, kind="high"|"low"|"wall")`, `ring_box(...)` (an open box); `cushion(...)`, `legs4(...)`, `castors(...)`; `screen(w, h, at, lean, look="app"|"chart"|"list")`; `boxes_on(...)`, `bottles(...)`, `GOODS`; `v(a, b, ...)` adds formulas, `on(cond, parts)` puts a `when` on many parts. A handle stands out 28 mm: give `over=0.035`.
+
+Real measures that must hold: seat 42 to 46 cm, table 73 to 76 cm, worktop 85 to 92 cm by 60 cm, bar 1.05 to 1.10 m, eye level 1.60 m, 60 cm of table for each person, 5 mm gaps round appliances. Things hung on a wall belong to place `floor` in the list: they still hang at their real height from the floor (their box begins at y = 0 of the object; give `mount`, the height, and `against="inside"` so that the bench shows the wall behind them).
+
+The pieces with a `today` name in `reference/objects.csv` also need `today=dict(kind="<that name>", set=dict(w=..., d=..., h=...))` with the list's size, and `plain_today(parts, plain boxes...)` round their parts; then `python3 tools/bake_today.py` must say it baked them, with no error. Their size in the list is their default size unless it is plainly wrong for a real one (then say so).
+
 ## What goes wrong, and what to do
 
 - `if False else`, dead code and unused parameters are not left behind.

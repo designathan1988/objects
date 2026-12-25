@@ -1,0 +1,7 @@
+{"materials": [
+["solar_blue", "epoxy", "#1d3357", null, 0.16, 0, "solar", ["Azul", "Blue"]],
+["solar_black", "epoxy", "#14171d", null, 0.16, 0, "solar", ["Preto", "Black"]],
+["poly_blue", "paint", "#2f68a3", null, 0.55, 0, "polymer", ["Polietileno azul", "Blue polyethylene"]],
+["poly_grey", "paint", "#a9b0b2", null, 0.55, 0, "polymer", ["Polietileno cinza", "Grey polyethylene"]],
+["poly_sand", "paint", "#d8cba9", null, 0.55, 0, "polymer", ["Polietileno areia", "Sand polyethylene"]]
+]}

@@ -19,7 +19,7 @@ function floor(colour = 0xb5b8b7, radius = 14) {
 }
 function frame(low, high, { azimuth = 36, raise = 24, fov = 20, margin = 1.06, look = null, distance = null } = {}) {
   const cam = stage.camera, a = azimuth * Math.PI / 180, e = raise * Math.PI / 180, way = new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)), c = look ? new THREE.Vector3(...look) : new THREE.Vector3((low[0] + high[0]) / 2, (low[1] + high[1]) / 2, (low[2] + high[2]) / 2);
-  cam.fov = fov; cam.updateProjectionMatrix(); let d = distance ?? 1; if (!distance) for (let k = 0; k < 24; k++) { // step back, and slide, until the box just fits
+  cam.fov = fov; cam.near = 0.05; cam.far = 4000; cam.updateProjectionMatrix(); let d = distance ?? 1; if (!distance) for (let k = 0; k < 24; k++) { // step back, and slide, until the box just fits
     cam.position.copy(c).addScaledVector(way, d); cam.lookAt(c); cam.updateMatrixWorld(); let l = 9, r = -9, b = 9, t = -9; for (const x of [low[0], high[0]]) for (const y of [low[1], high[1]]) for (const z of [low[2], high[2]]) { const q = new THREE.Vector3(x, y, z).project(cam); if (q.z > 1) { r = 9; continue } l = Math.min(l, q.x); r = Math.max(r, q.x); b = Math.min(b, q.y); t = Math.max(t, q.y) }
     const size = Math.max((r - l) / 2, (t - b) / 2) * margin; if (!Number.isFinite(size) || size > 4) { d *= 2; continue } const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1), H = Math.tan(fov * Math.PI / 360) * d; c.addScaledVector(right, (l + r) / 2 * H * cam.aspect).addScaledVector(up, (b + t) / 2 * H); d *= size;
   }

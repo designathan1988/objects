@@ -1,0 +1,54 @@
+{
+ "id": "dresser",
+ "name": {"pt": "Cômoda", "en": "Chest of drawers"},
+ "group": "interior.bedroom",
+ "place": "floor",
+ "source": "Medidas de mercado: cômoda de 80 cm a 1,60 m por 45 a 50 cm e 75 cm a 1,00 m de altura, gaveta de 14 a 25 cm, frente de 18 mm com folga de 3 mm",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 0.7},
+ "over": 0.035,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.5, "max": 2.4, "step": 0.001, "default": 1.2, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.35, "max": 0.65, "step": 0.001, "default": 0.46, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.5, "max": 1.4, "step": 0.001, "default": 0.85, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "tall", "name": {"pt": "Altura de cada gaveta", "en": "Drawer height"}, "type": "length", "unit": "m", "min": 0.12, "max": 0.35, "step": 0.005, "default": 0.18},
+  {"id": "feet", "name": {"pt": "Pés", "en": "Feet"}, "type": "choice", "default": "legs", "options": [{"id": "plinth", "name": {"pt": "Rodapé", "en": "Plinth"}}, {"id": "legs", "name": {"pt": "Palito", "en": "Tapered legs"}}]},
+  {"id": "pull", "name": {"pt": "Puxador", "en": "Handle"}, "type": "choice", "default": "bar", "options": [{"id": "bar", "name": {"pt": "Barra", "en": "Bar"}}, {"id": "knob", "name": {"pt": "Botão", "en": "Knob"}}, {"id": "cut", "name": {"pt": "Cava", "en": "Finger pull"}}, {"id": "none", "name": {"pt": "Sem (toque)", "en": "None (push)"}}]},
+  {"id": "body", "name": {"pt": "Corpo", "en": "Body"}, "type": "material", "kinds": ["wood", "paint"], "default": "oak_natural"},
+  {"id": "front", "name": {"pt": "Frentes", "en": "Fronts"}, "type": "material", "kinds": ["wood", "paint", "metal"], "default": "lacquer_white"},
+  {"id": "metal", "name": {"pt": "Puxadores", "en": "Handles"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass"}
+ ],
+ "let": [
+  {"id": "foot", "is": "feet == 0 ? 0.06 : 0.14"},
+  {"id": "cols", "is": "max(1, round((w - 0.02) / 0.62))"},
+  {"id": "rows", "is": "max(2, round((h - foot - 0.045) / tall))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["0.018", "(h - foot - 0.02) - (0)", "d - 0.022"], "at": ["((i == 0 ? -1 : 1) * ((w) - 0.018) / 2)", "(foot) + ((0))", -0.011], "count": 2, "round": 0.001, "grain": "y", "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["((w) - 2 * 0.018)", "0.018", "(d - 0.022) - 0.001"], "at": [0, "(foot) + (i == 0 ? (0) : (h - foot - 0.02) - 0.018)", -0.011], "count": 2, "hide": ["left", "right"], "grain": "x", "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["0.018", "(h - foot - 0.02) - (0) - 2 * 0.018", "(d - 0.022) - 0.012"], "at": ["(-((w) - 2 * 0.018) / 2 + (((w) - 2 * 0.018) / (cols)) * (i + 1))", "(foot) + ((0)) + (0.018)", "(-0.011) + (-0.005)"], "count": "(cols) - 1", "hide": ["top", "bottom"], "grain": "y", "material": "body", "levels": [0, 1]},
+  {"shape": "box", "size": ["(((w) - 2 * 0.018) / (cols)) - 0.018", "0.016", "(d - 0.022) - 0.03"], "at": ["(-((w) - 2 * 0.018) / 2 + (((w) - 2 * 0.018) / (cols)) * (i % (cols) + 0.5))", "(foot) + ((0)) + (((h - foot - 0.02) - (0)) * (floor(i / (cols)) + 1) / ((0) + 1))", "(-0.011) + (-0.008)"], "count": "(0) * (cols)", "hide": ["left", "right"], "grain": "x", "material": "body", "levels": [0, 0]},
+  {"shape": "box", "size": ["((w) - 2 * 0.018)", "(h - foot - 0.02) - (0) - 2 * 0.018", "0.006"], "at": [0, "(foot) + ((0)) + (0.018)", "(-0.011) + (-(d - 0.022) / 2 + 0.004)"], "hide": ["left", "right", "top", "bottom"], "grain": "y", "material": "body", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", "0.02", "d"], "at": [0, "h - 0.02", 0], "round": 0.003, "grain": "x", "material": "body", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["((w - 0.006) / (cols)) - 0.003", "((h - foot - 0.045) / (rows)) - 0.003", "0.018"], "at": ["(-(w - 0.006) / 2 + ((w - 0.006) / (cols)) * (k % (cols) + 0.5))", "((foot + 0.02) + (((h - foot - 0.045) / (rows)) * floor(k / (cols)))) + (0.0015)", "(d / 2 - 0.02) + (0.018 / 2)"], "count": "(cols) * (rows)", "round": 0.0015, "grain": "x", "moves": "drawer", "material": "front", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": ["0.012", "((h - foot - 0.045) / (rows)) * 0.62", "(d - 0.07) - 0.02"], "at": ["((-(w - 0.006) / 2 + ((w - 0.006) / (cols)) * (k % (cols) + 0.5))) + ((i % 2 == 0 ? -1 : 1) * (((w - 0.006) / (cols)) / 2 - 0.03))", "((foot + 0.02) + (((h - foot - 0.045) / (rows)) * floor(k / (cols)))) + (((h - foot - 0.045) / (rows)) * 0.12)", "(d / 2 - 0.02) + (-(d - 0.07) / 2)"], "count": "(cols) * (rows) * 2", "hide": ["bottom"], "grain": "z", "moves": "drawer", "material": "body", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["((w - 0.006) / (cols)) - 0.06", "0.008", "(d - 0.07) - 0.02"], "at": ["(-(w - 0.006) / 2 + ((w - 0.006) / (cols)) * (k % (cols) + 0.5))", "((foot + 0.02) + (((h - foot - 0.045) / (rows)) * floor(k / (cols)))) + (((h - foot - 0.045) / (rows)) * 0.12)", "(d / 2 - 0.02) + (-(d - 0.07) / 2)"], "count": "(cols) * (rows)", "hide": ["left", "right"], "moves": "drawer", "material": "body", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["((w - 0.006) / (cols)) - 0.06", "((h - foot - 0.045) / (rows)) * 0.62", "0.012"], "at": ["(-(w - 0.006) / 2 + ((w - 0.006) / (cols)) * (k % (cols) + 0.5))", "((foot + 0.02) + (((h - foot - 0.045) / (rows)) * floor(k / (cols)))) + (((h - foot - 0.045) / (rows)) * 0.12)", "(d / 2 - 0.02) + (-(d - 0.07) + 0.016)"], "count": "(cols) * (rows)", "hide": ["bottom", "left", "right"], "moves": "drawer", "material": "body", "levels": [0, 0]},
+  {"shape": "tube", "let": [{"id": "k", "is": "i"}], "path": [["-(min(0.16, ((w - 0.006) / (cols)) * 0.45)) / 2", 0, 0], ["-(min(0.16, ((w - 0.006) / (cols)) * 0.45)) / 2", 0, 0.028], ["(min(0.16, ((w - 0.006) / (cols)) * 0.45)) / 2", 0, 0.028], ["(min(0.16, ((w - 0.006) / (cols)) * 0.45)) / 2", 0, 0]], "at": ["(-(w - 0.006) / 2 + ((w - 0.006) / (cols)) * (k % (cols) + 0.5))", "((foot + 0.02) + (((h - foot - 0.045) / (rows)) * floor(k / (cols)))) + (((h - foot - 0.045) / (rows)) * 0.62)", "(d / 2 - 0.02) + (0.018)"], "radius": 0.0045, "section": "square", "count": "(cols) * (rows)", "when": "pull == 0", "moves": "drawer", "material": "metal", "levels": [0, 0]},
+  {"shape": "lathe", "let": [{"id": "k", "is": "i"}], "points": [[0, 0], [0.006, 0], [0.006, 0.012], [0.014, 0.018], [0.014, 0.026], [0, 0.028]], "at": ["(-(w - 0.006) / 2 + ((w - 0.006) / (cols)) * (k % (cols) + 0.5))", "((foot + 0.02) + (((h - foot - 0.045) / (rows)) * floor(k / (cols)))) + (((h - foot - 0.045) / (rows)) * 0.62)", "(d / 2 - 0.02) + (0.018)"], "count": "(cols) * (rows)", "when": "pull == 1", "turn": [90, 0, 0], "moves": "drawer", "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["min(0.16, ((w - 0.006) / (cols)) * 0.45)", "0.012", "0.0012"], "at": ["(-(w - 0.006) / 2 + ((w - 0.006) / (cols)) * (k % (cols) + 0.5))", "(((foot + 0.02) + (((h - foot - 0.045) / (rows)) * floor(k / (cols)))) + (((h - foot - 0.045) / (rows)) * 0.62)) + (-0.006)", "((d / 2 - 0.02) + (0.018)) + (0.0003)"], "count": "(cols) * (rows)", "when": "pull == 2", "moves": "drawer", "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.05", "foot", "d - 0.09"], "at": [0, 0, -0.02], "when": "feet == 0", "hide": ["top", "bottom"], "grain": "x", "material": "body", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.011, "foot", 0.019], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.07)", 0, "(i < 2 ? -1 : 1) * (d / 2 - 0.07)"], "count": 4, "grain": "y", "material": "body", "levels": [0, 2], "when": "feet == 1"},
+  {"shape": "cyl", "size": [0.012, 0.004, 0.012], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.07)", 0, "(i < 2 ? -1 : 1) * (d / 2 - 0.07)"], "count": 4, "material": "rubber", "levels": [0, 0], "when": "feet == 1"}
+ ],
+ "moving": [
+  {"id": "drawer", "name": {"pt": "Gavetas", "en": "Drawers"}, "kind": "slide", "axis": [0, 0, 1], "each": "(cols) * (rows)", "open": "(d - 0.07) * 0.8", "seconds": 0.6}
+ ],
+ "anchors": [
+  {"id": "top", "kind": "surface", "at": [0, "h", 0], "face": 0},
+  {"id": "open", "kind": "stand", "at": [0, 0, "d / 2 + 0.45"], "face": 180}
+ ],
+ "facts": [
+  {"id": "drawers", "name": {"pt": "Gavetas", "en": "Drawers"}, "is": "cols * rows", "unit": "count"}
+ ]
+}
