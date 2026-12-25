@@ -1,6 +1,6 @@
 # City objects
 
-Parametric objects for a city-building game. Every object is a text recipe; the same recipe is drawn by the studio page now, and by the Godot add-on and the C++ core in the next stages.
+Parametric objects for a city-building game. Every object is a text recipe. The same recipe is drawn by the studio page, by the Godot add-on and by the C++ core. Phase 1 is whole: 614 objects.
 
 ```
 python studio/serve.py        opens the studio at http://localhost:8000
@@ -8,24 +8,34 @@ python studio/serve.py        opens the studio at http://localhost:8000
 
 | Where | What |
 |---|---|
-| `objects/objects/<group>/<id>.json` | the recipes |
+| `objects/objects/<build, interior, city, nature>/<id>.json` | the recipes |
 | `objects/materials.json`, `objects/textures/` | materials, shared textures, licences |
 | `objects/pictures/<id>.png` | 512 x 512 pictures for the game's list |
 | `objects/export/today_furniture.json` | the 73 pieces in the form the game reads today |
-| `recipe.py`, `recipe.js` | the interpreters, held to `reference/golden.json` |
+| `addons/objects/` | the Godot 4.7.2 add-on, with its own README and tests |
+| `demo/` | four places and a measurement in Godot: start with `demo/README.md` |
+| `native/` | the C++20 interpreter and mesher, with its own README and tests |
 | `studio/` | the page |
+| `recipe.py`, `recipe.js` | the interpreters, held to `reference/golden.json` |
 | `check_objects.py` | holds a delivery to the contract |
+| `tools/families/` | how the recipes are written, group by group: see `docs/FAMILIES.md` |
 | `tools/` | textures, materials, pictures, sheets, measures |
 | `docs/HOW_TO_ADD.md` | how to make a new object |
-| `sheets/` | what was looked at before each stage was shown |
+| `sheets/phase1/` | every object as it comes, and three of each group in six sizes |
 
-Tests:
+## Tests
 
 ```
-python check_objects.py objects
-node recipe.js
-node tools/test_mesh.mjs
-node tools/bench.mjs
+python check_objects.py objects --phase 1          the contract, about a minute
+node recipe.js                                     the numbers of golden.json
+node tools/test_mesh.mjs                           the mesher, on the shapes of golden.json
+node tools/test_mesh.mjs recipes 0 3               the mesher, on a third of the recipes (then 1 3 and 2 3)
+node tools/levels.mjs 0 4                          near, medium and far against each other, on a quarter of the objects
+node tools/bench.mjs                               how long a rebuild takes
 ```
+
+`addons/objects/README.md` and `native/README.md` tell how to run theirs.
+
+A family of recipes (`python tools/families/<name>.py`) never writes over a recipe that was changed by hand. After writing recipes run `python tools/build_index.py` and `python tools/bake_today.py`.
 
 `examples/` and `reference/` came with the kit. `golden.json` kept every value it had and gained the new fields.

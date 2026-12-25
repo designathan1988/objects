@@ -48,6 +48,8 @@ The pieces with a `today` name in `reference/objects.csv` also need `today=dict(
 - Costly shapes: `puff` (about 330 triangles near), `ball`, `lathe` with many points, a `box` with `round` above 0.011 (92 instead of 44), many round `cyl`. Use `bar` for thin rods, `hide="top bottom"`, `NEAR` for details, no `round` when there are over 100 copies (`round="cond ? 0 : 0.003"`).
 - Leaves: a card must look up and out to be lit (`turn=[-3 - 14 * rand, yaw, roll]`), outside a body that has the same leaf material.
 - Glass is hard to see on a plain ground: give it a frame, or use `glass_smoke`.
+- A plate's corner may be less round than its edge is soft, and its holes may stand in line: the three meshers see to it (`tools/test_mesh.mjs` holds them to that).
+- The far view of a `sheet` has one face only. Look at every object at `"level": 1` and `2` too, or run `node tools/levels.mjs 0 1 id,id`: it tells how far outline and tone move away.
 - Rows of things: vary with `rand(i * 7 + k)`; the seed gives each object its own.
 
 ## Commands

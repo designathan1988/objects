@@ -85,10 +85,10 @@ Each part may also have:
 `place` comes from the list: `floor`, `ground`, `surface`, `structure`, `flight`, `opening`, `wall`, `facade`, `ceiling`, `roof`, `run`, `area`. A `facade` hangs on the outside of a wall and a `wall` on its inside. These fields of the recipe say the rest, each only where it is true:
 
 - `against`: `outside`, `inside` or `wall`. It leans on that face of a wall, with its back at z = -depth / 2. The studio shows the wall behind it.
-- `mount`: the height it is usually hung at, a number or a formula.
+- `mount`: the height it is usually hung at, a number or a formula (parameters and `let` sums both count). Without `against` it is the height of the worktop a small thing stands on: a microwave oven. The studio puts such things, and those of place `surface`, on the nearest top that has an anchor of kind `surface`.
 - `rest`: `ceiling` hangs from above, `top` stands on the top of a wall.
 - `recess`: it goes into the wall, not out of it: a loggia, a shop window.
-- `cut`: the hole it opens. In a wall: `w` and `h`, with `rise` for an arched head, `foot` for a round foot, `y` for how high it begins, `back` and `side` for a corner window. In the ground or in a floor: `w` and `d` (a pool, a trapdoor). How high a window stands is its own parameter, called `sill`.
+- `cut`: the hole it opens. In a wall: `w` and `h`, with `rise` for an arched head, `foot` for a round foot, `y` for how high it begins, `back` and `side` for a corner window. In the ground or in a floor: `w` and `d` (a pool, a trapdoor). If its flat rim is a `prism` with a hole, turned -90 about x at y = 0, the ground opens along that hole: that is how a round pool is made. How high a window stands is its own parameter, called `sill`.
 - `below`: how far it goes under y = 0. `over`: how far small parts leave the box. `loose`: it does not fill its box.
 - `beside`: one side of it leans on a wall. `arrive: false`: a stair that needs no landing at its top.
 
