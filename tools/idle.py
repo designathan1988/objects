@@ -1,12 +1,13 @@
 """Controls that change nothing: every parameter is moved through its range, in the object as it comes and in some drawn by chance, wherever
 the panel shows it ("when"). Usage: python3 tools/idle.py [part of] [--only id,id]
-Says how often a parameter made no difference to parts, runs, lamps, moving parts, facts or places, when that is more than a third of the times."""
+Says how often a parameter made no difference to parts, runs, lamps, moving parts, facts or places, and which other choice it follows: that
+one belongs in its "when". Ends that only thin out at the largest sizes are told too, when they are a third of the times or more."""
 import glob, json, os, random, sys
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
 import recipe as R
 
-TIMES = 7
+TIMES = 9
 
 
 def drawn(recipe, chance):
@@ -23,27 +24,46 @@ def drawn(recipe, chance):
 
 def seen(recipe, chosen, extra):
     whole = [R.build(recipe, chosen, 7, extra, which) for which in ("parts", "corner", "end")] + [R.details(recipe, chosen, 7, extra)]
-    return json.dumps(whole, sort_keys=True, default=str)
+    return json.dumps(whole + [R.value(recipe[k], R.named(recipe, chosen, 7, extra), 7) for k in ("mount", "sill") if k in recipe], sort_keys=True, default=str)
+
+
+def values(p):
+    if p["type"] == "material":
+        return ["one", "another"]
+    if p["type"] == "choice":
+        return [o["id"] for o in p["options"]]
+    return [False, True] if p["type"] == "switch" else [p["min"] + (p["max"] - p["min"]) * k / 3 for k in range(4)]
+
+
+def reason(recipe, still, alive):
+    """The one choice or switch that tells the idle times from the others."""
+    for q in recipe["params"]:
+        if q["type"] in ("choice", "switch"):
+            idle, busy = ({str(c.get(q["id"], q["default"])) for c in some} for some in (still, alive))
+            if idle and busy and not idle & busy:
+                return f", idle when {q['id']} is {' or '.join(sorted(idle))}"
+    return ""
 
 
 def idle(recipe):
     chance, extra, out = random.Random("idle" + recipe["id"]), ({"len": 3.0, "turn": 90.0} if recipe["place"] == "run" else {}), []
     for p in recipe["params"]:
-        if p["type"] == "material":
+        if p.get("from") or recipe["place"] == "opening" and p["id"] == "sill":  # what the wall gives, and where the opening sits in it
             continue
-        still, shown, tries = 0, 0, 0
-        while shown < TIMES and tries < 60:
+        still, alive, tries = [], [], 0
+        while len(still) + len(alive) < TIMES and tries < 60:
             chosen, tries = ({} if tries == 0 else drawn(recipe, chance)), tries + 1
-            names = R.settle(recipe, chosen)[0]
-            if not R.value(p.get("when", 1), names):
+            if not R.value(p.get("when", 1), R.settle(recipe, chosen)[0]):
                 continue
-            shown += 1
-            values = [o["id"] for o in p["options"]] if p["type"] == "choice" else [False, True] if p["type"] == "switch" else [p["min"], p["max"]]
-            still += len({seen(recipe, {**chosen, p["id"]: v}, extra) for v in values}) < 2
-        if not shown:
+            first, *others = values(p)
+            base = seen(recipe, {**chosen, p["id"]: first}, extra)
+            (alive if any(seen(recipe, {**chosen, p["id"]: v}, extra) != base for v in reversed(others)) else still).append(chosen)
+        if not still and not alive:
             out.append(f"{recipe['id']}.{p['id']}: never shown")
-        elif still > shown / 3:
-            out.append(f"{recipe['id']}.{p['id']}: no difference {still} times in {shown}")
+        elif still:
+            why = reason(recipe, still, alive)
+            if why or len(still) >= TIMES / 3:
+                out.append(f"{recipe['id']}.{p['id']}: no difference {len(still)} times in {len(still) + len(alive)}{why}")
     return out
 
 

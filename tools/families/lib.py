@@ -49,6 +49,11 @@ def stuff(id, pt, en, default, kinds, when=None):
     return {**p, "when": when} if when else p
 
 
+def only(cond, p):
+    """The parameter, shown in the panel only while it does something."""
+    return {**p, "when": f"({p['when']}) && ({cond})" if "when" in p else cond}
+
+
 wall = lambda default=0.15: {**length("wall", "Espessura da parede", "Wall thickness", default, 0.09, 0.5, step=0.01), "from": "host"}
 lets = lambda **k: [dict([("id", a), ("is", str(b))]) for a, b in k.items()]
 fact = lambda id, pt, en, is_, unit="count", **k: dict([("id", id), ("name", two(pt, en)), ("is", str(is_)), ("unit", unit)], **k)
