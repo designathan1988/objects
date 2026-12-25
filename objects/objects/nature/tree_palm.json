@@ -25,7 +25,7 @@
   {"id": "spread_", "is": "stems_ > 1 ? cr * 0.30 : 0"},
   {"id": "lf", "is": "min((cr - spread_) / (kind == 1 ? 1.06 : 0.90), 0.85 * h)"},
   {"id": "ls", "is": "0"},
-  {"id": "yt", "is": "h - 0.66 * lf"},
+  {"id": "yt", "is": "h - (kind == 1 ? 0.80 : 0.66) * lf"},
   {"id": "off", "is": "tan(lean) * yt"},
   {"id": "r0", "is": "d / 2 / (stems > 1 ? 1.6 : 1)"},
   {"id": "nf", "is": "stems > 1 ? min(fronds, 14) : fronds"},

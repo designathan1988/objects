@@ -26,7 +26,7 @@
   {"id": "span", "is": "(w - 2 * bx) / spans"},
   {"id": "fat", "is": "clamp(d * 0.36, 0.09, 0.15)"},
   {"id": "bh", "is": "h - yb - 0.162"},
-  {"id": "nb", "is": "max(1, min(floor(24 / (spans * sqrt(fat))) - 2, round((span - pier) / (fat + 0.11))))"},
+  {"id": "nb", "is": "max(1, min(floor(22 / (spans * sqrt(fat))) - 2, round((span - pier) / (fat + 0.11))))"},
   {"id": "fh", "is": "clamp(h * 0.62, 0.38, pier * 2)"},
   {"id": "top_", "is": "finial > 0 ? fh : 0"}
  ],

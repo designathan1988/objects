@@ -5,7 +5,7 @@
  "place": "ground",
  "source": "Medidas usuais: colmos de 2 a 12 cm de diâmetro e 2 a 15 m de altura, nós a cada 25 a 50 cm, folhas de 8 a 25 cm, touceira que se abre no alto",
  "box": ["w", "h", "d"],
- "over": "0.03 + 0.48 * spray",
+ "over": "0.03 + 0.56 * spray",
  "loose": true,
  "params": [
   {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.8, "max": 6, "step": 0.001, "default": 2.4, "handle": {"axis": "x", "still": "middle"}},

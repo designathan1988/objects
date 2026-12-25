@@ -84,7 +84,7 @@ topiary = recipe("tree_topiary", "Clipped tree", "Medidas usuais de jardim forma
                   ball("rc * 0.90", ["xc", "yc", "zc"], "leaf", ALL, let=dict(k="i", **CLIMB), count=BENDS, when=SPIRAL),
                   coat("round(dense * 330)", MID, 1, 100), coat("round(dense * 160)", NEAR, 0.72, 900), coat("round(dense * 90)", FAR, 1.7, 1700)],
                  dict(wt="min(w, h)", ph="pot ? clamp(0.32 * wt + 0.1, 0.16, 0.6) : 0", g0="pot ? ph - 0.05 : 0", ys="min(g0 + stem, 0.5 * h)", rr="min(wt / 2, (h - ys) / (1 + 1.72 * (1 - pow(0.78, tiers - 1)) / 0.22 + pow(0.78, tiers - 1)))", wide="shape == 0 ? min(wt, 2.5 * rr) : wt", pr="min(0.12 + 0.30 * wide, 0.46 * wide)", loops="clamp(round((h - ys) / wt * 1.5), 1, 5)", a0="360 * rand(3)", cs="0.06 + 0.14 * wide"),
-                 over="0.07 + 0.55 * cs", loose=True, below=0.04)
+                 over="0.08 + 0.6 * cs", loose=True, below=0.04)
 
 # ------------------------------------------------------------------ small ones
 bonsai_let, bonsai_parts = spreading("smallleaf", high="h - g0", first=dict(tw="clamp(0.62 * w, 0.12, 0.6)", td="clamp(0.42 * w, 0.09, 0.42)", th="clamp(0.10 * h + 0.012, 0.03, 0.09)", g0="th + 0.006"),

@@ -116,7 +116,7 @@ strelitzia = recipe("bird_of_paradise", "Bird of paradise", M + "estrelícia de 
      pointing("bk * 0.1", "bk", "0.0015", ["tx - 0.012 * sin(az_)", "ty", "tz - 0.012 * cos(az_)"], "80", "az_", "cane_purple", MID, BIRD, count="birds"),
      prism(0.0025, lance("bk * 0.12", "(bk * (0.78 + 0.1 * (k_ % 2)))"), ["tx + (0.008 + 0.009 * k_) * sin(az_)", "ty + 0.01", "tz + (0.008 + 0.009 * k_) * cos(az_)"], "flower", MID, let={**SEPAL, **fan}, turn=fan_turn, count="birds * 5"), card_("petal", "flower", "bk * 0.6", "bk", "birds * 2", {}, ["tx + 0.01 * sin(az_)", "ty", "tz + 0.01 * cos(az_)"], ["-10 - 34 * (i % 2)", "az_ + 90 * (i % 2)", 0], FAR, more={k: v.replace("i ", "floor(i / 2) ") for k, v in BIRD.items()}),
      prism(0.004, lance("bk * 0.055", "(bk * 0.62)"), ["tx + 0.03 * sin(az_)", "ty + 0.012", "tz + 0.03 * cos(az_)"], "flower_blue", MID, let={**BIRD, **(tongue := along("52", "az_", "90"))[0]}, turn=tongue[1], count="birds")],
-    dict(many="clamp(round((12 + 22 * dense) * (0.4 + 0.45 * w)), 10, 90)", birds="round(bloom * (3 + 5 * w))", open_="clamp(w / h * 0.8, 0.2, 1)", room="min(1, w / h * 1.1)", bk="min(clamp(h * 0.15, 0.09, 0.2), w * 0.3)"), over="0.04 + 1.3 * bk", loose=True)
+    dict(many="clamp(round((12 + 22 * dense) * (0.4 + 0.45 * w)), 10, 90)", birds="round(bloom * (3 + 5 * w))", open_="clamp(w / h * 0.8, 0.2, 1)", room="min(1, w / h * 1.1)", bk="min(clamp(h * 0.15, 0.09, 0.2), w * 0.3)"), over="0.05 + 1.4 * bk", loose=True)
 
 # ------------------------------------------------------------------ ivy
 WALL = dict(SPOT, x_="ux * (w - max(0.24, mat * 0.8))", top_="h * (0.70 + 0.12 * sin(x_ * 150 + 360 * rand(1)) + 0.10 * sin(x_ * 340 + 360 * rand(2)))", y_="mat * 0.42 + (uz + 0.5) * (top_ - mat * 0.5)")
@@ -172,7 +172,7 @@ clover = recipe("clover", "Clover", M + "trevo-branco de 5 a 20 cm de altura, fo
      lying("clovers", "leaf", "round(many * 1.6)", OVAL_AT("round(many * 1.6)", less="max(0.08, size_ * 0.3)"), ["px", "h * (0.84 - 0.36 * pow(q_, 6)) - 0.14 * h * rand(i * 11 + 4)", "pz"], "87 - (30 * pow(q_, 6) + 14 * rand(i * 11 + 5)) * tip_", "atan2(px, pz) + 200 * (rand(i * 11 + 6) - 0.5)", "size_ * (0.55 + 0.25 * rand(i * 11 + 7))", NEAR),
      tube(0.001, [[0, 0, 0], [0.004, "h * 0.97 - 0.01", 0]], ["px", 0, "pz"], "leaf_fresh", NEAR, let=OVAL_AT("heads"), count="heads"),
      [lying("pompom", "flower", "heads", OVAL_AT("heads"), ["px + 0.004", f"h * 0.97 - {0.002 + 0.004 * k}", "pz"], f"{84 - 46 * k}", f"i * 77 + {k} * 180", "clamp(h * 0.24, 0.022, 0.034)", lv) for k, lv in ((0, MID), (1, NEAR))]],
-    dict(many="clamp(round(w * d * (45 + 45 * dense)), 12, 150)", size_="clamp(sqrt(w * d / many) * 2.1, 0.12, 0.74)", tip_="clamp(h * 1.4 / size_, 0.15, 1)", heads="round(bloom * clamp(w * d * 60, 6, 70))"), over="0.05 + 0.24 * size_", loose=True, facts=[area("pi * w * d / 4")])
+    dict(many="clamp(round(w * d * (45 + 45 * dense)), 12, 150)", size_="clamp(sqrt(w * d / many) * 2.1, 0.12, 0.74)", tip_="clamp(h * 1.4 / size_, 0.15, 1)", heads="round(bloom * clamp(w * d * 60, 6, 70))"), over="0.055 + 0.26 * size_", loose=True, facts=[area("pi * w * d / 4")])
 
 # ------------------------------------------------------------------ cattail
 HEAD = dict(SPOT, px="ux * (w - 0.3)", pz="uz * (d - 0.3)", az_="360 * rand(i * 7 + 30)", ln="1 + 6 * rand(i * 7 + 31)", sl="h * (0.70 + 0.12 * rand(i * 7 + 32))", hl="clamp(h * 0.09, 0.09, 0.22)", hr="clamp(h * 0.0075, 0.009, 0.017)", tx="px + sl * sin(ln) * sin(az_)", ty="sl * cos(ln)", tz="pz + sl * sin(ln) * cos(az_)")
@@ -215,6 +215,6 @@ mushrooms = recipe("mushrooms", "Mushrooms", M + "cogumelos de 4 a 25 cm de altu
      lathe([["cr * st_ * 1.36", "sy * 0.60"], ["cr * st_ * 1.44", "sy * 0.60"], ["cr * st_ * 0.9", "sy * 0.77"]], ["px", 0.008, "pz"], "mushroom_flesh", NEAR, let=CAP, count="kind == 1 ? many : 0"),
      # the pale spots: small discs that lie on the cap
      cyl("cr * (0.07 + 0.05 * rand(i * 3 + 300))", "cr * 0.05", ["px + cr * 0.96 * cos(el_) * sin(a_)", "cy_ + ch * (0.06 + 0.92 * sin(el_)) - cr * 0.025", "pz + cr * 0.96 * cos(el_) * cos(a_)"], "mushroom_flesh", NEAR, let=dict(m_="floor(i / 11)", **DOT, j_="i % 11", el_="j_ < 1 ? 86 : j_ < 5 ? 56 + 10 * rand(i) : 24 + 14 * rand(i)", a_="(j_ < 5 ? 90 : 60) * j_ + 40 * rand(i + 400) + m_ * 30"), count="kind == 1 ? min(22, many) * 11 : 0", when="cr > 0.011", turn=["90 - el_", "a_", 0])],
-    dict(st_="kind == 0 ? 0.36 : kind == 1 ? 0.2 : 0.16"), over="0.01 + 0.08 * w", loose=True, facts=[fact("caps", "Cogumelos", "Mushrooms", "many")])
+    dict(st_="kind == 0 ? 0.36 : kind == 1 ? 0.2 : 0.16"), over="0.01 + 0.05 * w", loose=True, facts=[fact("caps", "Cogumelos", "Mushrooms", "many")])
 
 MORE = [agave, cactus, banana, strelitzia, ivy, climber, clover, reeds, lily_, mushrooms]

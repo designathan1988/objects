@@ -16,9 +16,6 @@ def corners(recipe):
     for n in range(CORNERS):
         chosen = {p["id"]: p[chance.choice(("min", "max"))] for p in span}
         chosen.update({p["id"]: chance.choice([o["id"] for o in p["options"]] if p["type"] == "choice" else [False, True]) for p in pick})
-        for p in span:  # an end that follows from another measure is written as a sum
-            if isinstance(chosen[p["id"]], str):
-                chosen[p["id"]] = 1e9 if chosen[p["id"]] == p["max"] else -1e9
         yield f"corner {chosen}", chosen
 
 
