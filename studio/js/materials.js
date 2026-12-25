@@ -77,8 +77,8 @@ export class Materials {
   rgb(name) { const [base, own] = name.split('#'); return own ? `#${own}` : this.entries.get(base)?.rgb ?? '#ff00ff' }
   texture(path, colour, repeat) {
     const key = `${path}|${repeat}`; let t = this.textures.get(key); if (t) return t; const other = [...this.textures].find(([k]) => k.startsWith(`${path}|`))?.[1]; if (other) { t = other.clone(); t.repeat.set(1 / repeat, 1 / repeat); this.textures.set(key, t); if (!other.image) (other.userData.also ??= []).push(t); return t }
-    t = new THREE.Texture(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / repeat, 1 / repeat); t.anisotropy = 8; if (colour) t.colorSpace = THREE.SRGBColorSpace; this.textures.set(key, t);
-    this.loading.push(new Promise(done => { const im = new Image(); im.onload = () => { for (const x of [t, ...(t.userData.also ?? [])]) { x.image = im; x.needsUpdate = true } this.changed(); done() }; im.onerror = () => { console.error(`no picture ${path}`); done() }; im.src = new URL(path, this.root).href })); return t;
+    t = new THREE.Texture(); t.flipY = false; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / repeat, 1 / repeat); t.anisotropy = 8; if (colour) t.colorSpace = THREE.SRGBColorSpace; this.textures.set(key, t);
+    this.loading.push(fetch(new URL(path, this.root)).then(r => { if (!r.ok) throw new Error(r.status); return r.blob() }).then(b => createImageBitmap(b, { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' })).then(im => { for (const x of [t, ...(t.userData.also ?? [])]) { x.image = im; x.needsUpdate = true } this.changed() }, e => console.error(`no picture ${path}: ${e.message}`))); return t; // unpacked beside the page's own work, not in its way
   }
   /** `lit`: the object's lamps are on, so what glows does. */
   three(name, { double = false, lit = false, picture = '', ground = false, blades = false } = {}) {

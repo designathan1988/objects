@@ -1,0 +1,73 @@
+{
+ "ac_split": {
+  "shot": {
+   "azimuth": 32,
+   "raise": 6
+  }
+ },
+ "ac_condenser": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 14
+  }
+ },
+ "ac_window": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 8
+  }
+ },
+ "ac_cassette": {
+  "shot": {
+   "azimuth": 28,
+   "raise": -34,
+   "open": {
+    "flaps": 1
+   }
+  }
+ },
+ "ac_double": {
+  "values": {
+   "w": 2.1
+  },
+  "shot": {
+   "azimuth": 34,
+   "raise": 10
+  }
+ },
+ "ceiling_fan": {
+  "shot": {
+   "azimuth": 24,
+   "raise": -26,
+   "on": true,
+   "margin": 1.0
+  }
+ },
+ "extractor_fan": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 6
+  }
+ },
+ "duct_round": {
+  "shot": {
+   "azimuth": 26,
+   "raise": -8
+  }
+ },
+ "duct_square": {
+  "shot": {
+   "azimuth": -26,
+   "raise": -8,
+   "open": {
+    "door": 0.6
+   }
+  }
+ },
+ "air_grille": {
+  "shot": {
+   "azimuth": 28,
+   "raise": -6
+  }
+ }
+}

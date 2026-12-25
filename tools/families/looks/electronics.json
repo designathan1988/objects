@@ -1,0 +1,1 @@
+{"printer": {"shot": {"raise": 24}}, "copier": {"shot": {"raise": 20, "open": {"tray:1": 0.6}}}, "phone_desk": {"shot": {"raise": 34, "azimuth": 24}}}

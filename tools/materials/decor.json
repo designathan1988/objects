@@ -1,0 +1,16 @@
+{"materials": [
+ ["carpet_cream", "fibre", "#d9ccb0", "carpet", 0.98, 0, "carpet", ["Lã creme", "Cream wool"]],
+ ["carpet_wine", "fibre", "#7a2c38", "carpet", 0.98, 0, "carpet", ["Lã vinho", "Wine wool"]],
+ ["carpet_navy", "fibre", "#2c4260", "carpet", 0.98, 0, "carpet", ["Lã marinho", "Navy wool"]],
+ ["carpet_ochre", "fibre", "#c18a35", "carpet", 0.98, 0, "carpet", ["Lã ocre", "Ochre wool"]],
+ ["carpet_terracotta", "fibre", "#a9553a", "carpet", 0.98, 0, "carpet", ["Lã terracota", "Terracotta wool"]],
+ ["carpet_green", "fibre", "#5c7358", "carpet", 0.98, 0, "carpet", ["Lã verde", "Green wool"]],
+ ["carpet_blush", "fibre", "#c58f80", "carpet", 0.98, 0, "carpet", ["Lã rosada", "Blush wool"]],
+ ["coir", "fibre", "#a07c4d", "carpet", 0.98, 0, "carpet", ["Fibra de coco", "Coir"]],
+ ["voile", "glass", "#f4efe4", null, 0.95, 0, null, null, {"alpha": 0.5}],
+ ["wax_ivory", "none", "#efe3c8", null, 0.45, 0, "wax", ["Cera marfim", "Ivory wax"]],
+ ["wax_rust", "none", "#a84f35", null, 0.45, 0, "wax", ["Cera terracota", "Terracotta wax"]],
+ ["wax_green", "none", "#5f7a63", null, 0.45, 0, "wax", ["Cera verde", "Green wax"]],
+ ["wax_plum", "none", "#5b3148", null, 0.45, 0, "wax", ["Cera ameixa", "Plum wax"]],
+ ["flame", "none", "#ffb347", null, 0.5, 0, null, null, {"glow": 1.0}]
+]}

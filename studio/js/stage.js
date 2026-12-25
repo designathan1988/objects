@@ -1,8 +1,8 @@
 // Light, shadow and the picture. Two ways to draw the same scene: at once while something moves, and settled when nothing does (many sky rays averaged).
 import * as THREE from 'three';
-import { GTAOPass } from '../vendor/three/addons/postprocessing/GTAOPass.js';
 import { shared } from './materials.js';
 
+const SPOTS = 3, POINTS = 2; // lamps with a shadow of their own: a shader reads sixteen pictures at most
 const SKIES = new URL('../skies/', import.meta.url);
 export const MOODS = {
   studio: { sun: [-0.62, 1.05, 0.72], sunColour: [1.0, 0.965, 0.92], sunPower: 2.5, spread: 0.075, sky: 1.0, back: [0.70, 0.71, 0.68], exposure: 0.96, fill: [0.075, 0.073, 0.068], lumen: 0.012 },
@@ -35,7 +35,7 @@ export class Stage {
     const size = headless ? 1536 : 2048; this.sun = new THREE.DirectionalLight(0xffffff, 1); this.dome = new THREE.DirectionalLight(0xffffff, 1); for (const l of [this.sun, this.dome]) { l.castShadow = true; l.shadow.mapSize.set(size, size); this.scene.add(l, l.target) }
     this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ ...OUTPUT, uniforms: { tNow: { value: null }, tStill: { value: null }, uMix: { value: 0 }, uClear: { value: 0 }, toneMappingExposure: { value: 1 } }, depthTest: false, depthWrite: false, toneMapped: false, blending: THREE.NoBlending })); this.quad.frustumCulled = false; this.blend = new THREE.ShaderMaterial({ ...BLEND, uniforms: { tOld: { value: null }, tNew: { value: null }, uShare: { value: 1 } }, depthTest: false, depthWrite: false, blending: THREE.NoBlending }); this.output = this.quad.material; this.flat = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
     this.skyMesh = new THREE.Mesh(new THREE.SphereGeometry(100, 48, 24), new THREE.ShaderMaterial({ ...SKY, uniforms: { uSun: { value: new THREE.Vector3(0, 1, 0) }, uNight: { value: 0 }, uGround: { value: new THREE.Color(0.3, 0.3, 0.28) } }, side: THREE.BackSide, depthWrite: false })); this.skyMesh.frustumCulled = false; this.skyMesh.renderOrder = -10;
-    this.focus = new THREE.Sphere(new THREE.Vector3(0, 0.5, 0), 2); this.skies = {}; this.dirty = true; this.count = 0; this.goal = 160; this.quiet = 0; this.quality = 1; this.lastFrame = 0; this.extraFill = [0, 0, 0]; this.clear = false; this.stats = { ms: 0 };
+    this.focus = new THREE.Sphere(new THREE.Vector3(0, 0.5, 0), 2); this.skies = {}; this.dirty = true; this.count = 0; this.goal = 96; this.quiet = 0; this.lastFrame = 0; this.extraFill = [0, 0, 0]; this.clear = false; this.stats = { ms: 0 };
   }
   async load() { this.skies.studio = studioSky(); for (const name of ['day', 'night']) this.skies[name] = await pictureSky(name, name === 'day' ? 6 : 0.3, name === 'day' ? [0.34, 0.33, 0.30] : [0.018, 0.018, 0.02]); const pm = new THREE.PMREMGenerator(this.renderer); for (const s of Object.values(this.skies)) { const t = new THREE.DataTexture(s.data, s.wide, s.high, THREE.RGBAFormat, THREE.FloatType); t.mapping = THREE.EquirectangularReflectionMapping; t.minFilter = t.magFilter = THREE.LinearFilter; t.wrapS = THREE.RepeatWrapping; t.needsUpdate = true; s.env = pm.fromEquirectangular(t).texture; t.dispose() } pm.dispose(); this.mood('studio') }
   mood(name, change = {}) {
@@ -45,18 +45,30 @@ export class Stage {
   fill(colour) { this.extraFill = colour; shared.uFill.value.setRGB(...this.now.fill.map((v, k) => v + colour[k])); this.touch() }
   size(w, h, ratio = 1) {
     this.renderer.setPixelRatio(ratio); this.renderer.setSize(w, h, false); this.camera.aspect = w / h; this.camera.updateProjectionMatrix(); const W = Math.max(2, Math.floor(w * ratio)), H = Math.max(2, Math.floor(h * ratio)); if (this.wide === W && this.high === H) return; this.wide = W; this.high = H; for (const t of ['nowA', 'nowB', 'one', 'sumA', 'sumB']) this[t]?.dispose();
-    const make = (type, samples = 0, depth = true) => new THREE.WebGLRenderTarget(W, H, { type, samples, depthBuffer: depth, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }); this.nowA = make(THREE.HalfFloatType, this.headless ? 0 : 4); this.nowB = make(THREE.HalfFloatType, 0, false); this.one = make(THREE.HalfFloatType); this.sumA = make(THREE.FloatType, 0, false); this.sumB = make(THREE.FloatType, 0, false); this.gtao?.dispose(); this.gtao = null; this.touch();
+    const make = (type, samples = 0, depth = true) => new THREE.WebGLRenderTarget(W, H, { type, samples, depthBuffer: depth, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter }); this.nowA = make(THREE.HalfFloatType, this.headless ? 0 : 4); this.nowB = make(THREE.HalfFloatType, 0, false); this.one = make(THREE.HalfFloatType); this.sumA = make(THREE.FloatType, 0, false); this.sumB = make(THREE.FloatType, 0, false); this.touch();
   }
   /** Something changed: draw at once again, and settle later. */
-  touch() { this.dirty = true; this.count = 0; this.quiet = 0 }
+  touch() { this.stale = true; this.look() }
+  /** Only the eye moved. */
+  look() { this.dirty = true; this.count = 0; this.quiet = 0 }
   aim(light, way, spin = 0) { const { center: c, radius: r } = this.focus, s = light.shadow.camera; light.target.position.copy(c); light.position.copy(c).addScaledVector(way, r * 2 + 1); light.up.set(Math.sin(spin), 0, Math.cos(spin)); light.updateMatrixWorld(); light.target.updateMatrixWorld(); s.left = s.bottom = -r; s.right = s.top = r; s.near = 0.05; s.far = r * 4 + 2; s.up.copy(light.up); s.updateProjectionMatrix(); const texel = 2 * r / light.shadow.mapSize.x; light.shadow.normalBias = texel * 1.1 + 0.0006; const lean = Math.min(4, Math.hypot(way.x, way.z) / Math.max(0.12, way.y) + 1); light.shadow.bias = -Math.min(0.0012, texel / (s.far - s.near) * 0.7 * lean); light.shadow.radius = 2.2 }
   draw(target) { this.renderer.setRenderTarget(target); this.renderer.setClearColor(0x000000, 0); this.renderer.clear(); this.renderer.render(this.scene, this.camera) }
+  /** While something moves: one pass. The shadows are drawn again only when the scene has changed, not when one only looks from elsewhere. */
   atOnce() {
-    shared.uStill.value = 0; this.aim(this.sun, this.toSun); this.dome.intensity = 0; this.dome.shadow.autoUpdate = false; this.sun.shadow.needsUpdate = true; this.renderer.shadowMap.needsUpdate = true; this.renderer.info.reset(); this.draw(this.nowA); this.drawn = { calls: this.renderer.info.render.calls, triangles: this.renderer.info.render.triangles };
-    if (this.quality > 0) { if (!this.gtao) { this.gtao = new GTAOPass(this.scene, this.camera, this.wide, this.high); this.gtao.updateGtaoMaterial({ radius: 0.28, distanceExponent: 1.4, thickness: 0.5, scale: 1.15, samples: 12, screenSpaceRadius: false }); this.gtao.updatePdMaterial({ lumaPhi: 10, depthPhi: 2, normalPhi: 3, radius: 6, rings: 2, samples: 12 }) } this.gtao.camera = this.camera; this.gtao.render(this.renderer, this.nowB, this.nowA); this.output.uniforms.tNow.value = this.nowB.texture } else this.output.uniforms.tNow.value = this.nowA.texture;
+    shared.uStill.value = 0; this.dome.intensity = 0; this.dome.shadow.autoUpdate = this.sun.shadow.autoUpdate = false; if (this.stale) { this.lamps(); this.aim(this.sun, this.toSun); this.sun.shadow.needsUpdate = true; this.renderer.shadowMap.needsUpdate = true; this.stale = false } this.renderer.info.reset(); this.draw(this.nowA); this.drawn = { calls: this.renderer.info.render.calls, triangles: this.renderer.info.render.triangles }; this.output.uniforms.tNow.value = this.nowA.texture;
   }
+  /** Lamps are many and a shader has room for few shadows: the strongest get them. Their number goes up in steps, with dark lamps to fill, so that a lamp more does not make every shader anew. */
+  lamps() {
+    const lit = { isSpotLight: [], isPointLight: [] }; this.scene.traverseVisible(o => { if (o.userData.at) for (const kind in lit) if (o[kind]) lit[kind].push(o) }); const any = lit.isSpotLight.length + lit.isPointLight.length; this.spare ??= { isSpotLight: [], isPointLight: [] };
+    for (const [kind, shadows, make] of [['isSpotLight', SPOTS, () => new THREE.SpotLight(0, 0)], ['isPointLight', POINTS, () => new THREE.PointLight(0, 0)]]) {
+      const own = lit[kind].sort((p, q) => q.intensity - p.intensity), spare = this.spare[kind], want = any ? shadows + 4 * Math.ceil(Math.max(0, own.length - shadows) / 4) : 0; own.forEach((l, k) => { l.castShadow = k < shadows });
+      while (spare.length < want - own.length) { const l = make(); l.shadow.autoUpdate = false; spare.push(l); this.scene.add(l) } spare.forEach((l, k) => { l.visible = k < want - own.length; l.castShadow = own.length + k < shadows }) }
+  }
+  /** Makes the shaders the scene needs without holding up the page. */
+  async prepare() { this.lamps(); await this.renderer.compileAsync(this.scene, this.camera); this.touch() }
   /** One more ray of sky, one more point of the sun's disc, a hair's shift of the camera; averaged into the rest. */
   settle() {
+    this.stale = true;
     const k = this.count, g = 0.7548776662466927, q = 0.5698402909980532, u = (0.5 + k * g) % 1, v = (0.5 + k * q) % 1, a = 2 * Math.PI * u, y = 0.03 + 0.97 * v, s = Math.sqrt(1 - y * y), way = new THREE.Vector3(Math.cos(a) * s, y, Math.sin(a) * s), sky = this.skies[this.now.name], L = look(sky, way);
     shared.uStill.value = 1; shared.uSeed.value = k; this.dome.intensity = 1; this.dome.color.setRGB(...L.map(x => x * this.now.sky)); this.aim(this.dome, way, k * 2.4); const u2 = (0.25 + k * q) % 1, r = Math.sqrt((0.1 + k * 0.618034) % 1) * this.now.spread, side = new THREE.Vector3(this.toSun.z, 0, -this.toSun.x).normalize(), up = new THREE.Vector3().crossVectors(this.toSun, side); this.aim(this.sun, this.toSun.clone().addScaledVector(side, Math.cos(u2 * 6.28318) * r).addScaledVector(up, Math.sin(u2 * 6.28318) * r).normalize(), k * 1.7);
     for (const l of [this.sun, this.dome]) { l.shadow.autoUpdate = true; l.shadow.needsUpdate = true; l.shadow.radius = 1 } this.scene.traverseVisible(o => { if (o.isPointLight && o.userData.at) { const [x, yy, z] = o.userData.at, f = i => ((0.5 + k * [0.8191725, 0.6710436, 0.5497005][i]) % 1 - 0.5) * 0.09; o.position.set(x + f(0), yy + f(1), z + f(2)) } }); this.renderer.shadowMap.needsUpdate = true;
@@ -67,11 +79,11 @@ export class Stage {
   /** Called for every frame of the screen. */
   frame(time) {
     if (this.dirty) { const t = performance.now(); this.atOnce(); this.show(0); this.dirty = false; this.quiet = time; this.stats.ms = performance.now() - t; return true }
-    if (this.count >= this.goal || time - this.quiet < 260) { if (this.overlayDirty) { this.overlayDirty = false; this.show(Math.min(1, this.count / 24)); return true } return false }
-    for (let k = 0; k < (this.perFrame ?? 2); k++) this.settle(); this.show(Math.min(1, Math.max(0, this.count - 4) / 24)); this.overlayDirty = false; return true;
+    if (this.count >= this.goal || time - this.quiet < 350) { if (this.overlayDirty) { this.overlayDirty = false; this.show(Math.min(1, this.count / 24)); return true } return false }
+    this.settle(); this.show(Math.min(1, Math.max(0, this.count - 4) / 24)); this.overlayDirty = false; return true;
   }
   /** A settled picture, all at once, for the photographs. */
-  still(samples = 96) { this.count = 0; for (let k = 0; k < samples; k++) this.settle(); this.show(1); this.dirty = false }
+  still(samples = 96) { this.lamps(); this.count = 0; for (let k = 0; k < samples; k++) this.settle(); this.show(1); this.dirty = false }
 }
 
 // ---------------------------------------------------------------- skies: value = (picture / 255) squared x most

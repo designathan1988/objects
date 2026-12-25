@@ -1,0 +1,5 @@
+{"materials": [
+ ["rail_rust", "metal", "#55433a", "metal_brushed", 0.8, 0.15, null, null],
+ ["rail_head", "metal", "#c3c7c9", "metal_brushed", 0.3, 0.6, null, null],
+ ["ballast", "stone", "#8d8a84", "gravel", 0.95, 0, null, null, {"vary": 0.12}]
+]}

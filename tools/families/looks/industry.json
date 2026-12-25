@@ -1,0 +1,1 @@
+{"lathe_machine": {"shot": {"azimuth": 24, "raise": 22}}, "cnc_machine": {"shot": {"azimuth": -26, "raise": 14, "open": {"doors": 0.8}, "on": true}}, "machine": {"shot": {"azimuth": 28, "raise": 16}}}

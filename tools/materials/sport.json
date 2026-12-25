@@ -1,0 +1,10 @@
+{"materials": [
+ ["court_blue", "epoxy", "#2f6b98", "asphalt", 0.8, 0, "court", ["Azul de quadra", "Court blue"], {"detail": 0.35}],
+ ["court_green", "epoxy", "#33785a", "asphalt", 0.8, 0, "court", ["Verde de quadra", "Court green"], {"detail": 0.35}],
+ ["court_red", "epoxy", "#a8492f", "asphalt", 0.8, 0, "court", ["Vermelho de quadra", "Court red"], {"detail": 0.35}],
+ ["court_grey", "epoxy", "#8b9090", "asphalt", 0.8, 0, "court", ["Cinza de quadra", "Court grey"], {"detail": 0.35}],
+ ["court_clay", "none", "#b7643e", "asphalt", 0.95, 0, "court", ["Saibro", "Clay"], {"vary": 0.12, "detail": 0.5}],
+ ["court_grass", "none", "#5f8a3e", "grass", 0.95, 0, "court", ["Grama", "Grass"], {"vary": 0.1}],
+ ["turf_deep", "none", "#4d7a34", "grass", 0.95, 0, null, null, {"vary": 0.1}],
+ ["net_white", "none", "#f2f4f2", null, 0.9, 0, null, null, {"alpha": 0.3}]
+]}

@@ -105,7 +105,7 @@ export class ObjectView {
   open(id, share) { this.shares[id] = share; this.pose() }
   light(on) { if (this.on === on) return; this.on = on; this.dress() }
   shine() {
-    this.lamps ??= []; const list = this.on ? this.model.details.lights : []; while (this.lamps.length > list.length) this.lamps.pop().removeFromParent();
+    this.lamps ??= []; const list = this.on && this.library.dark ? this.model.details.lights : []; while (this.lamps.length > list.length) this.lamps.pop().removeFromParent();
     list.forEach((l, k) => { // a lamp that throws its light one way is a spot: straight down, unless it is turned
       const spot = (l.cone ?? 360) <= 170, half = Math.min(l.cone ?? 360, 170) * RAD / 2; let x = this.lamps[k]; if (x && x.isSpotLight !== (spot || undefined)) { x.removeFromParent(); x = null }
       if (!x) { x = spot ? new THREE.SpotLight() : new THREE.PointLight(); this.lamps[k] = x; this.group.add(x); if (spot) x.add(x.target); x.castShadow = true; x.shadow.mapSize.set(512, 512); x.shadow.camera.near = spot ? 0.06 : 0.03; x.shadow.bias = spot ? -0.0012 : -0.002; x.shadow.normalBias = 0.02; x.shadow.radius = 3; x.shadow.intensity = 0.72; x.decay = 2 }
@@ -123,7 +123,7 @@ export function kelvin(k) { const t = k / 100, c = x => Math.max(0, Math.min(255
 /** A sheet seen from afar has one face, drawn from both sides: it casts its shadow from a little behind, or it would lie in its own shade. */
 const THIN = new THREE.MeshDepthMaterial({ side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 6 });
 export class Library {
-  constructor(materials, index, root) { this.materials = materials; this.index = index; this.root = root; this.recipes = new Map(); this.files = new Map(); this.models = new Models(); this.lumen = 0.016 }
+  constructor(materials, index, root) { this.materials = materials; this.index = index; this.root = root; this.recipes = new Map(); this.files = new Map(); this.models = new Models(); this.lumen = 0.016; this.dark = true }
   /** A recipe as it is written: a file of its own, or, in the packed page, one entry (`file#id`) of its group's file. */
   async text(id) { const [file, key] = this.index.objects.find(o => o.id === id).path.split('#'); if (!this.files.has(file)) this.files.set(file, fetch(new URL(file, this.root)).then(r => { if (!r.ok) throw new Error(`${file}: ${r.status}`); return key ? r.json() : r.text() })); try { const t = await this.files.get(file); return key ? t[key] : t } catch (e) { this.files.delete(file); throw e } }
   async recipe(id) { if (!this.recipes.has(id)) this.recipes.set(id, JSON.parse(await this.text(id))); return this.recipes.get(id) }

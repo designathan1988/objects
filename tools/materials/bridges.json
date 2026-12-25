@@ -1,0 +1,5 @@
+{"materials": [
+ ["corten", "metal", "#80452c", "render", 0.85, 0.1, "metal", ["Aço patinável", "Weathering steel"], {"vary": 0.2}],
+ ["bridge_green", "paint", "#4e6f61", null, 0.45, 0, "paint", ["Verde de ponte", "Bridge green"]],
+ ["bridge_red", "paint", "#a03a2a", null, 0.45, 0, "paint", ["Vermelho de ponte", "Bridge red"]]
+]}
