@@ -2,7 +2,7 @@
 //        node tools/test_mesh.mjs recipes [part of the work, of how many]      every recipe as it comes, at its least and at its most: counts, normals, no number missing
 import { readFileSync, readdirSync } from 'node:fs';
 import { build, triangles, bounds } from '../recipe.js';
-import { mesh } from '../studio/js/mesh.js';
+import { cut, mesh } from '../studio/js/mesh.js';
 const gold = JSON.parse(readFileSync(new URL('../reference/golden.json', import.meta.url), 'utf8')); let bad = 0, seen = 0;
 const fail = text => { if (bad++ < 40) console.log(text) };
 const recipes = process.argv[2] === 'recipes', share = +(process.argv[3] ?? 0), of = +(process.argv[4] ?? 1);
@@ -25,5 +25,9 @@ if (recipes) {
   if (nan) fail(`${name}: NaN`); if (facing < all * 0.98) fail(`${name}: ${all - facing} of ${all} faces look the wrong way`);
   const openEdges = [...edges.values()].reduce((a, b) => a + b, 0), solid = !p.hide && p.shape !== 'card' && !(p.shape === 'sheet' && level) && !(p.shape === 'puff' && p.seam && !level) && !(p.shape === 'lathe' && p.part === 8);
   if (solid && openEdges) fail(`${name}: ${openEdges} open edges`); if (solid && volume <= 0) fail(`${name}: turned inside out`);
+}
+if (!recipes) for (let columns = 1; columns < 7; columns++) for (let rows = 1; rows < 7; rows++) { // plates with holes in straight rows: nothing is lost and nothing is covered twice
+  const w = 1 / columns, h = 1 / rows, holes = []; for (let i = 0; i < columns; i++) for (let j = 0; j < rows; j++) { const x = i * w + w * 0.2, y = j * h + h * 0.2; holes.push([[x, y], [x, y + h * 0.6], [x + w * 0.6, y + h * 0.6], [x + w * 0.6, y]]) }
+  const plate = [[0, 0], [1, 0], [1, 1], [0, 1]], all = [...plate, ...holes.flat()]; let sum = 0; for (const [a, b, c] of cut(plate, holes)) sum += Math.abs((all[b][0] - all[a][0]) * (all[c][1] - all[a][1]) - (all[b][1] - all[a][1]) * (all[c][0] - all[a][0])) / 2; if (Math.abs(sum - 0.64) > 1e-9) fail(`a plate with ${columns} x ${rows} holes: ${sum.toFixed(4)} of it, 0.64 wanted`);
 }
 console.log(bad ? `${bad} faults` : `${seen} meshes, no fault`); process.exitCode = bad ? 1 : 0;

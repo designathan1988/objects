@@ -1,0 +1,74 @@
+{
+ "id": "boom_gate",
+ "name": {"pt": "Cancela automática", "en": "Automatic barrier"},
+ "group": "build.lot_access",
+ "place": "ground",
+ "source": "Medidas de mercado: gabinete de 30 x 34 cm por 1,05 m, haste de alumínio de 2,50 a 6,00 m por 8 x 4,5 cm a 85 cm do piso, faixas de 30 a 40 cm, abre em 1,5 a 6 s, laço indutivo de 1,00 x 2,00 m",
+ "box": ["w + cw", "h", "loop ? 2.5 : 0.5"],
+ "clear": {"front": 1.5, "back": 1.5},
+ "fixed": "z",
+ "over": "signal ? 0.5 : 0.06",
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Vão de passagem", "en": "Clear width"}, "type": "length", "unit": "m", "min": 2, "max": 6, "step": 0.001, "default": 3.2, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do gabinete", "en": "Cabinet height"}, "type": "length", "unit": "m", "min": 0.95, "max": 1.4, "step": 0.001, "default": 1.08, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "paint", "name": {"pt": "Faixas", "en": "Stripes"}, "type": "choice", "default": "red", "options": [{"id": "red", "name": {"pt": "Vermelho e branco", "en": "Red and white"}}, {"id": "yellow", "name": {"pt": "Amarelo e preto", "en": "Yellow and black"}}]},
+  {"id": "signal", "name": {"pt": "Semáforo", "en": "Traffic light"}, "type": "switch", "default": true},
+  {"id": "fork", "name": {"pt": "Apoio na ponta", "en": "Tip support"}, "type": "switch", "default": true},
+  {"id": "loop", "name": {"pt": "Laço indutivo no piso", "en": "Induction loop"}, "type": "switch", "default": true},
+  {"id": "body", "name": {"pt": "Gabinete", "en": "Cabinet"}, "type": "material", "kinds": ["metal", "paint"], "default": "safety_yellow"},
+  {"id": "metal", "name": {"pt": "Base e suportes", "en": "Base and supports"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite"}
+ ],
+ "let": [
+  {"id": "cw", "is": "0.44"},
+  {"id": "xc", "is": "-(w + cw) / 2 + cw / 2"},
+  {"id": "ya", "is": "h - 0.23"},
+  {"id": "al", "is": "w + 0.06 + 0.12 + (fork ? 0 : -0.15)"},
+  {"id": "ns", "is": "max(3, 2 * floor(al / 0.72) + 1)"},
+  {"id": "sl", "is": "al / ns"},
+  {"id": "xf", "is": "(w + cw) / 2 - 0.09"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["cw", 0.08, 0.46], "at": ["xc", 0, 0], "round": 0.01, "material": "concrete_fair", "levels": [0, 2]},
+  {"shape": "box", "size": [0.33, 0.012, 0.29], "at": ["xc", 0.08, 0], "round": 0.002, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.3, "h - 0.152", 0.26], "at": ["xc", 0.092, 0], "round": 0.012, "grain": "y", "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": [0.34, 0.06, 0.3], "at": ["xc", "h - 0.06", 0], "round": 0.014, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.004, "h - 0.3", 0.2], "at": ["xc - 0.1512", 0.15, 0], "round": 0.0015, "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.012, 0.006, 0.012], "at": ["xc - 0.155", "(h - 0.24) - (0.006) / 2", "0.07"], "turn": [0, 0, 90], "material": "steel_brushed", "levels": [0, 0]},
+  {"shape": "box", "size": [0.003, 0.004, 0.13], "at": ["xc + 0.1515", "0.2 + 0.018 * i", 0], "count": 6, "material": "rubber", "levels": [0, 0]},
+  {"shape": "box", "size": [0.18, 0.09, 0.002], "at": ["xc", "h - 0.42", 0.1312], "material": "signal_white", "levels": [0, 0]},
+  {"shape": "prism", "size": [0.002], "points": [[-0.035, -0.02], [0.035, -0.02], [0, 0.036]], "at": ["xc", "h - 0.375", 0.1332], "material": "safety_yellow", "levels": [0, 0]},
+  {"shape": "box", "size": [0.006, 0.026, 0.002], "at": ["xc", "h - 0.386", 0.1352], "material": "rubber", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.055, 0.05, 0.055], "at": ["xc", "(ya) - (0.05) / 2", 0.156], "turn": [90, 0, 0], "material": "steel_brushed", "levels": [0, 1]},
+  {"shape": "box", "size": [0.2, 0.12, 0.012], "at": ["xc", "ya - 0.06", 0.186], "count": 1, "round": 0.003, "moves": "arm", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.2, 0.12, 0.012], "at": ["xc", "ya - 0.06", 0.254], "count": 1, "round": 0.003, "moves": "arm", "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.011, 0.092, 0.011], "at": ["xc + (i == 0 ? -0.07 : 0.07)", "(ya) - (0.092) / 2", 0.22], "turn": [90, 0, 0], "count": 2, "moves": "arm", "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": ["sl", 0.08, 0.045], "at": ["xc + sl * (i + 0.5) - 0.12", "ya - 0.04", 0.22], "count": "ns", "pick": "paint * 2 + i % 2", "hide": ["left", "right"], "moves": "arm", "material": ["safety_red", "signal_white", "safety_yellow", "rubber"], "levels": [0, 2]},
+  {"shape": "box", "size": ["al + 0.004", 0.012, 0.03], "at": ["xc + al / 2 - 0.12", "ya - 0.052", 0.22], "count": 1, "moves": "arm", "material": "rubber", "levels": [0, 1]},
+  {"shape": "box", "size": [0.012, 0.088, 0.051], "at": ["xc - 0.12 + (i == 0 ? -0.006 : al + 0.006)", "ya - 0.044", 0.22], "count": 2, "round": 0.003, "moves": "arm", "material": "rubber", "levels": [0, 0]},
+  {"shape": "box", "size": ["sl * 0.5", 0.03, 0.002], "at": ["xc + sl * (2 * i + 1.5) - 0.12", "ya - 0.012", 0.2436], "count": "floor(ns / 2)", "pick": "paint", "moves": "arm", "material": ["safety_red", "signal_white"], "levels": [0, 0]},
+  {"shape": "box", "size": [0.05, "ya - 0.062", 0.05], "at": ["xf", 0, 0.22], "round": 0.003, "grain": "y", "material": "metal", "levels": [0, 2], "when": "fork"},
+  {"shape": "box", "size": [0.12, 0.01, 0.12], "at": ["xf", 0, 0.22], "round": 0.002, "material": "metal", "levels": [0, 1], "when": "fork"},
+  {"shape": "box", "size": [0.046, 0.009, 0.081], "at": ["xf", "ya - 0.062", 0.22], "hide": ["bottom"], "material": "rubber", "levels": [0, 1], "when": "fork"},
+  {"shape": "box", "size": [0.05, 0.1, 0.01], "at": ["xf", "ya - 0.062", "0.22 + (i == 0 ? -1 : 1) * 0.046"], "count": 2, "round": 0.002, "material": "metal", "levels": [0, 1], "when": "fork"},
+  {"shape": "cyl", "size": [0.006, 0.006, 0.006], "at": ["xf + (i % 2 == 0 ? -1 : 1) * (0.045)", 0.01, "0.22 + (i < 2 ? -1 : 1) * (0.045)"], "count": 4, "material": "steel", "levels": [0, 0], "when": "fork"},
+  {"shape": "cyl", "size": [0.022, 0.42, 0.022], "at": ["xc", "h", -0.05], "material": "metal", "levels": [0, 2], "when": "signal"},
+  {"shape": "box", "size": [0.13, 0.27, 0.09], "at": ["xc", "h + 0.2", -0.02], "round": 0.012, "material": "rubber", "levels": [0, 2], "when": "signal"},
+  {"shape": "cyl", "size": [0.045, 0.008, 0.045], "at": ["xc", "(h + 0.395 - 0.12 * i) - (0.008) / 2", 0.028], "turn": [90, 0, 0], "count": 2, "pick": "i", "material": ["led_red", "safety_green"], "levels": [0, 1], "when": "signal"},
+  {"shape": "lathe", "points": [[0.049, 0], [0.053, 0], [0.053, 0.05], [0.049, 0.05], [0.049, 0]], "at": ["xc", "h + 0.395 - 0.12 * i", 0.025], "count": 2, "sweep": 200, "turn": [90, 0, -10], "material": "rubber", "levels": [0, 0], "when": "signal"},
+  {"shape": "box", "size": ["i % 4 < 2 ? w - 0.7 : 0.012", 0.002, "i % 4 < 2 ? 0.012 : 0.95"], "at": ["cw / 2 + (i % 4 < 2 ? 0 : (i % 2 == 0 ? -1 : 1) * (w - 0.7) / 2)", 0, "(i < 4 ? 0.72 : -0.72) + (i % 4 < 2 ? (i % 2 == 0 ? -1 : 1) * 0.475 : 0)"], "count": 8, "hide": ["bottom"], "material": "rubber", "levels": [0, 1], "when": "loop"}
+ ],
+ "moving": [
+  {"id": "arm", "name": {"pt": "Cancela", "en": "Barrier"}, "kind": "hinge", "axis": [0, 0, 1], "each": 1, "at": ["xc", "ya", 0.22], "open": 88, "seconds": 2.5}
+ ],
+ "lights": [
+  {"at": ["xc", "h + 0.395", 0.14], "lumens": 25, "kelvin": 1200, "when": "signal"}
+ ],
+ "anchors": [
+  {"id": "through", "kind": "walk", "at": ["cw / 2", 0, "(i == 0 ? 1 : -1) * 2"], "face": "i == 0 ? 180 : 0", "count": 2},
+  {"id": "power", "kind": "power", "at": ["xc", 0.1, 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "clear", "name": {"pt": "Passagem livre", "en": "Clear width"}, "is": "w", "unit": "m"}
+ ]
+}

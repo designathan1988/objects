@@ -1,0 +1,95 @@
+{
+ "bed": {
+  "shot": {
+   "azimuth": 38,
+   "raise": 24
+  }
+ },
+ "single_bed": {
+  "shot": {
+   "azimuth": 38,
+   "raise": 24
+  }
+ },
+ "canopy_bed": {
+  "shot": {
+   "azimuth": 36,
+   "raise": 14
+  }
+ },
+ "bunk_bed": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 16
+  }
+ },
+ "loft_bed": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 10
+  }
+ },
+ "wardrobe": {
+  "shot": {
+   "azimuth": 24,
+   "raise": 12,
+   "open": {
+    "door:0": 1,
+    "door:1": 1,
+    "door:3": 0.9,
+    "drawer:0": 0.5
+   }
+  }
+ },
+ "bedside_table": {
+  "values": {
+   "form": "niche"
+  },
+  "shot": {
+   "azimuth": 32,
+   "raise": 22,
+   "open": {
+    "drawer:0": 0.4
+   }
+  }
+ },
+ "walk_in_closet": {
+  "shot": {
+   "azimuth": 18,
+   "raise": 10,
+   "on": true,
+   "open": {
+    "drawer:5": 0.6
+   }
+  }
+ },
+ "vanity": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 16,
+   "on": true
+  }
+ },
+ "chest": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 22,
+   "margin": 1.4,
+   "open": {
+    "lid": 0.75
+   }
+  }
+ },
+ "coat_rack": {
+  "shot": {
+   "azimuth": 24,
+   "raise": 12
+  }
+ },
+ "floor_mirror": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 10
+  }
+ }
+}

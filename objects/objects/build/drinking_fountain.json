@@ -1,0 +1,69 @@
+{
+ "id": "drinking_fountain",
+ "name": {"pt": "Bebedouro externo", "en": "Drinking fountain"},
+ "group": "build.lot_access",
+ "place": "ground",
+ "source": "ABNT NBR 9050: duas alturas de bica, uma a 0,90 m e outra entre 1,00 e 1,10 m do piso, com altura livre de 0,73 m sob a mais baixa; medidas de mercado: cuba de 30 a 40 cm, comedouro para cães a 10 cm do piso",
+ "box": ["left + right", "h", "w"],
+ "clear": {"front": 0.9},
+ "over": 0.03,
+ "params": [
+  {"id": "w", "name": {"pt": "Diâmetro da cuba", "en": "Basin diameter"}, "type": "length", "unit": "m", "min": 0.28, "max": 0.44, "step": 0.001, "default": 0.36, "handle": {"axis": "r", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura da bica alta", "en": "Height of the high spout"}, "type": "length", "unit": "m", "min": 1, "max": 1.1, "step": 0.001, "default": 1.05, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "style", "name": {"pt": "Coluna", "en": "Column"}, "type": "choice", "default": "round", "options": [{"id": "round", "name": {"pt": "Redonda", "en": "Round"}}, {"id": "block", "name": {"pt": "Quadrada", "en": "Square"}}]},
+  {"id": "low", "name": {"pt": "Cuba baixa acessível", "en": "Low accessible basin"}, "type": "switch", "default": true},
+  {"id": "dog", "name": {"pt": "Bebedouro para cães", "en": "Dog bowl"}, "type": "switch", "default": true},
+  {"id": "body", "name": {"pt": "Coluna", "en": "Column"}, "type": "material", "kinds": ["metal", "paint", "stone"], "default": "graphite"},
+  {"id": "metal", "name": {"pt": "Cubas e bicas", "en": "Basins and spouts"}, "type": "material", "kinds": ["metal", "paint"], "default": "inox"}
+ ],
+ "let": [
+  {"id": "yt", "is": "h - 0.086"},
+  {"id": "yl", "is": "0.83"},
+  {"id": "left", "is": "dog ? 0.41 : w / 2"},
+  {"id": "right", "is": "low ? 0.42 + w / 2 : w / 2"},
+  {"id": "xo", "is": "(left - right) / 2"},
+  {"id": "xl", "is": "xo + 0.42"},
+  {"id": "xd", "is": "xo - 0.28"}
+ ],
+ "parts": [
+  {"shape": "cyl", "size": [0.105, "yt - 0.095", 0.075], "at": ["xo", 0, 0], "when": "style == 0", "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": [0.19, "yt - 0.095", 0.19], "at": ["xo", 0, 0], "when": "style == 1", "round": 0.012, "grain": "y", "material": "body", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.15, 0.014, 0.15], "at": ["xo", 0, 0], "when": "style == 0", "round": 0.003, "material": "body", "levels": [0, 1]},
+  {"shape": "box", "size": [0.27, 0.014, 0.27], "at": ["xo", 0, 0], "when": "style == 1", "round": 0.003, "material": "body", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.008, 0.009, 0.008], "at": ["xo + 0.128 * cos(i * 90 + 45)", 0.014, "0.128 * sin(i * 90 + 45)"], "count": 4, "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": [0.09, 0.2, 0.004], "at": ["xo", 0.3, "style == 0 ? 0.0965 : 0.096"], "round": 0.001, "turn": ["style == 0 ? -1.9 : 0", 0, 0], "material": "metal", "levels": [0, 0]},
+  {"shape": "lathe", "points": [[0.076, 0], [0.09, 0.012], [0.09, 0.02], [0.076, 0.03]], "at": ["xo", "yt - 0.12", 0], "when": "style == 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0.045, "-0.1"], ["(w / 2) * 0.62", "-0.094", 0.03], ["(w / 2) * 0.94", "-0.028", 0.02], ["(w / 2)", "0", 0.004], ["(w / 2) - 0.012", "0.002", 0.003], ["(w / 2) * 0.86", "-0.024", 0.02], ["(w / 2) * 0.5", "-0.07", 0.03], [0, "-0.078"]], "at": ["xo", "yt", 0], "material": "metal", "levels": [0, 0]},
+  {"shape": "lathe", "points": [[0.045, "-0.1"], ["(w / 2) * 0.7", "-0.084"], ["(w / 2)", "0"], ["(w / 2) - 0.012", "0"], ["(w / 2) * 0.6", "-0.066"], [0, "-0.078"]], "at": ["xo", "yt", 0], "material": "metal", "levels": [1, 2]},
+  {"shape": "cyl", "size": [0.026, 0.003, 0.026], "at": ["xo", "yt - 0.0765", 0], "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.0035, 0.0036, 0.0035], "at": ["xo + 0.014 * cos(i * 60)", "yt - 0.0763", "0.014 * sin(i * 60)"], "count": 6, "material": "rubber", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, -0.02, 0], [0, 0.07, 0], [0, 0.07, 0.05]], "at": ["xo", "yt", "-(w / 2) * 0.82"], "radius": 0.0105, "bend": 0.03, "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.018, 0.012, 0.018], "at": ["xo", "yt - 0.018", "-(w / 2) * 0.82"], "round": 0.003, "material": "metal", "levels": [0, 0]},
+  {"shape": "ball", "size": [0.016], "at": ["xo", "yt + 0.07", "-(w / 2) * 0.82 + 0.05"], "material": "metal", "levels": [0, 0]},
+  {"shape": "lathe", "points": [[0.045, "-0.1"], ["(w / 2 - 0.01) * 0.62", "-0.094", 0.03], ["(w / 2 - 0.01) * 0.94", "-0.028", 0.02], ["(w / 2 - 0.01)", "0", 0.004], ["(w / 2 - 0.01) - 0.012", "0.002", 0.003], ["(w / 2 - 0.01) * 0.86", "-0.024", 0.02], ["(w / 2 - 0.01) * 0.5", "-0.07", 0.03], [0, "-0.078"]], "at": ["xl", "yl", 0], "when": "low", "material": "metal", "levels": [0, 0]},
+  {"shape": "lathe", "points": [[0.045, "-0.1"], ["(w / 2 - 0.01) * 0.7", "-0.084"], ["(w / 2 - 0.01)", "0"], ["(w / 2 - 0.01) - 0.012", "0"], ["(w / 2 - 0.01) * 0.6", "-0.066"], [0, "-0.078"]], "at": ["xl", "yl", 0], "when": "low", "material": "metal", "levels": [1, 2]},
+  {"shape": "cyl", "size": [0.026, 0.003, 0.026], "at": ["xl", "yl - 0.0765", 0], "when": "low", "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.0035, 0.0036, 0.0035], "at": ["xl + 0.014 * cos(i * 60)", "yl - 0.0763", "0.014 * sin(i * 60)"], "count": 6, "when": "low", "material": "rubber", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, -0.02, 0], [0, 0.07, 0], [0, 0.07, 0.05]], "at": ["xl", "yl", "-(w / 2 - 0.01) * 0.82"], "radius": 0.0105, "bend": 0.03, "when": "low", "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.018, 0.012, 0.018], "at": ["xl", "yl - 0.018", "-(w / 2 - 0.01) * 0.82"], "round": 0.003, "when": "low", "material": "metal", "levels": [0, 0]},
+  {"shape": "ball", "size": [0.016], "at": ["xl", "yl + 0.07", "-(w / 2 - 0.01) * 0.82 + 0.05"], "when": "low", "material": "metal", "levels": [0, 0]},
+  {"shape": "tube", "path": [["xo", "yl - 0.07", 0], ["xl - w * 0.32", "yl - 0.07", 0]], "at": [0, 0, 0], "radius": 0.026, "material": "body", "levels": [0, 2], "when": "low"},
+  {"shape": "tube", "path": [["xo", 0.08, 0.02], ["xd", 0.08, 0.02]], "at": [0, 0, 0], "radius": 0.022, "material": "body", "levels": [0, 2], "when": "dog"},
+  {"shape": "lathe", "points": [[0.04, 0], [0.09, 0.008], [0.128, 0.06, 0.004], [0.12, 0.062, 0.003], [0.085, 0.018], [0, 0.014]], "at": ["xd", 0.072, 0.02], "material": "metal", "levels": [0, 1], "when": "dog"},
+  {"shape": "cyl", "size": [0.05, 0.06, 0.128], "at": ["xd", 0.072, 0.02], "material": "metal", "levels": [2, 2], "when": "dog"},
+  {"shape": "cyl", "size": [0.108, 0.002, 0.108], "at": ["xd", 0.115, 0.02], "material": "water", "levels": [0, 1], "when": "dog"},
+  {"shape": "tube", "path": [[0, 0, 0], ["-0.03", 0, 0], ["-0.05", -0.03, 0]], "at": ["xo - 0.09", 0.24, 0.02], "radius": 0.008, "bend": 0.02, "material": "metal", "levels": [0, 0], "when": "dog"},
+  {"shape": "cyl", "let": [{"id": "bx_", "is": "i == 0 ? xo : i == 1 ? xl : xo - 0.1"}, {"id": "by_", "is": "i == 0 ? yt - 0.055 : i == 1 ? yl - 0.055 : 0.34"}, {"id": "bz_", "is": "i < 2 ? w / 2 - 0.018 - (i == 1 ? 0.01 : 0) : 0"}], "size": [0.017, 0.016, 0.017], "at": ["bx_", "by_", "bz_"], "count": 3, "when": "i == 0 || i == 1 && low || i == 2 && dog", "turn": ["i == 2 ? 0 : 70", 0, "i == 2 ? 90 : 0"], "round": 0.003, "moves": "button", "material": "metal", "levels": [0, 1]}
+ ],
+ "moving": [
+  {"id": "button", "name": {"pt": "Acionar", "en": "Press"}, "kind": "slide", "axis": ["i == 2 ? 1 : 0", "i == 2 ? 0 : -0.34", "i == 2 ? 0 : -0.94"], "each": 3, "open": 0.007, "seconds": 0.3}
+ ],
+ "anchors": [
+  {"id": "drink", "kind": "hand", "at": ["i == 0 ? xo : xl", "i == 0 ? h : yl + 0.09", "w / 2"], "face": 180, "count": "low ? 2 : 1"},
+  {"id": "water", "kind": "water", "at": ["xo", 0, 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "high", "name": {"pt": "Bica alta", "en": "High spout"}, "is": "h", "unit": "m"},
+  {"id": "low_", "name": {"pt": "Bica baixa", "en": "Low spout"}, "is": "yl + 0.07", "unit": "m", "when": "low"}
+ ]
+}

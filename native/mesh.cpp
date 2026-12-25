@@ -73,6 +73,16 @@ class Cutter {
 
   const Flat2& at(Id id) const { return all[id]; }
 
+  /// Whether an edge from c to e stands between a and b: it lies across the way, or its first corner is on it.
+  static bool stops(const Flat2& a, const Flat2& b, const Flat2& c, const Flat2& e) {
+    const auto same = [](const Flat2& p, const Flat2& q) { return p.x == q.x && p.y == q.y; };
+    if (same(c, a) || same(c, b)) return false;
+    const double x = b.x - a.x, y = b.y - a.y, whole = x * x + y * y, side = cross(a, b, c), t = (c.x - a.x) * x + (c.y - a.y) * y;
+    if (std::abs(side) <= 1e-9 * whole && t > 0 && t < whole) return true;
+    if (same(e, a) || same(e, b)) return false;
+    return side * cross(a, b, e) < 0 && cross(c, e, a) * cross(c, e, b) < 0;
+  }
+
   /// Joins every hole to the outline by a bridge from the hole's rightmost point to a point that sees it.
   void bridge() {
     holes_.clear();
@@ -82,7 +92,8 @@ class Cutter {
       if (hole.to == hole.from) continue;
       holes_.insert(std::upper_bound(holes_.begin(), holes_.end(), hole, [](const Hole& a, const Hole& b) { return a.right > b.right; }), hole);
     }
-    for (const Hole& hole : holes_) {  // the rightmost first
+    for (std::size_t h = 0; h < holes_.size(); ++h) {  // the rightmost first
+      const Hole& hole = holes_[h];
       std::size_t far = hole.from;
       for (std::size_t k = hole.from; k < hole.to; ++k)
         if (all[k].x > all[far].x) far = k;
@@ -97,14 +108,10 @@ class Cutter {
         const Flat2 i = at(loop_[(k + loop_.size() - 1) % loop_.size()]), j = at(loop_[(k + 1) % loop_.size()]);
         const bool inside = cross(i, b, j) >= 0 ? cross(i, b, a) >= 0 && cross(b, j, a) >= 0 : cross(i, b, a) >= 0 || cross(b, j, a) >= 0;
         if (!inside) continue;
-        const auto stops = [&](std::size_t c, std::size_t e) {  // whether the edge from c to e lies across the bridge
-          if (c == id || e == id || c == far || e == far) return false;
-          const Flat2 &p = all[c], &q = all[e];
-          return cross(a, b, p) * cross(a, b, q) < 0 && cross(p, q, a) * cross(p, q, b) < 0;
-        };
         bool seen = true;
-        for (std::size_t q = 0; seen && q < loop_.size(); ++q) seen = !stops(loop_[q], loop_[(q + 1) % loop_.size()]);
-        for (std::size_t q = hole.from; seen && q < hole.to; ++q) seen = !stops(q, q + 1 < hole.to ? q + 1 : hole.from);
+        for (std::size_t q = 0; seen && q < loop_.size(); ++q) seen = !stops(a, b, at(loop_[q]), at(loop_[(q + 1) % loop_.size()]));
+        for (std::size_t w = h; seen && w < holes_.size(); ++w)  // this hole and those still to come
+          for (std::size_t q = holes_[w].from; seen && q < holes_[w].to; ++q) seen = !stops(a, b, all[q], all[q + 1 < holes_[w].to ? q + 1 : holes_[w].from]);
         if (!seen) continue;
         best = k;
         least = d;

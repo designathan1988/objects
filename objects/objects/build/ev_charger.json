@@ -1,0 +1,62 @@
+{
+ "id": "ev_charger",
+ "name": {"pt": "Estação de recarga", "en": "Charging station"},
+ "group": "build.lot_access",
+ "place": "ground",
+ "source": "Medidas de mercado: totem de carga CA de 7 a 22 kW com 1,30 a 1,80 m de altura, 35 a 45 cm de largura, tela a 1,30 m, conector tipo 2 e cabo de 4 a 5 m, base de concreto",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 0.9},
+ "over": "guard ? 0.35 : 0.14",
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.34, "max": 0.6, "step": 0.001, "default": 0.42, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.35, "max": 2.1, "step": 0.001, "default": 1.6, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.2, "max": 0.4, "step": 0.001, "default": 0.26, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "plugs", "name": {"pt": "Conectores", "en": "Plugs"}, "type": "count", "unit": "count", "min": 1, "max": 2, "step": 1, "default": 1},
+  {"id": "guard", "name": {"pt": "Proteção na frente", "en": "Guard rail"}, "type": "switch", "default": false},
+  {"id": "body", "name": {"pt": "Corpo", "en": "Body"}, "type": "material", "kinds": ["metal", "paint"], "default": "alu_white"},
+  {"id": "metal", "name": {"pt": "Frente e base", "en": "Front and base"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite"}
+ ],
+ "let": [
+  {"id": "bw", "is": "w - 0.06"},
+  {"id": "ys", "is": "min(h - 0.24, 1.36)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", 0.07, "d + 0.06"], "at": [0, 0, 0], "round": 0.01, "material": "concrete_fair", "levels": [0, 2]},
+  {"shape": "box", "size": ["bw - 0.03", 0.05, "d - 0.06"], "at": [0, 0.07, 0], "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["bw", "h - 0.12", "d - 0.02"], "at": [0, 0.12, -0.01], "round": 0.026, "grain": "y", "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["bw - 0.06", "h - 0.2", 0.012], "at": [0, 0.16, "d / 2 - 0.018"], "round": 0.004, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.012, "h - 0.24", 0.006], "at": ["(i == 0 ? -1 : 1) * (bw / 2 - 0.045)", 0.18, "d / 2 - 0.01"], "count": 2, "round": 0.002, "material": "led_green", "levels": [0, 2]},
+  {"shape": "box", "size": ["bw - 0.15", "(bw - 0.15) * 0.72", 0.003], "at": [0, "(ys) + (-((bw - 0.15) * 0.72) / 2)", "d / 2 - 0.0095"], "material": "screen_dark", "levels": [0, 2]},
+  {"shape": "box", "size": ["(bw - 0.15) * 0.06", "((bw - 0.15) * 0.72) * (0.12 + 0.4 * rand(i + 3))", 0.0008], "at": ["(-(bw - 0.15) * 0.36 + (bw - 0.15) * 0.09 * i)", "((ys) + ((-((bw - 0.15) * 0.72) * 0.34 + ((bw - 0.15) * 0.72) * (0.12 + 0.4 * rand(i + 3)) / 2) * cos(0)) + (-(0.0018) * sin(0))) + (-(((bw - 0.15) * 0.72) * (0.12 + 0.4 * rand(i + 3))) / 2)", "(d / 2 - 0.0095) + ((-((bw - 0.15) * 0.72) * 0.34 + ((bw - 0.15) * 0.72) * (0.12 + 0.4 * rand(i + 3)) / 2) * sin(0)) + ((0.0018) * cos(0))"], "hide": ["back", "left", "right", "top", "bottom"], "count": 9, "material": "screen_blue", "levels": [0, 0]},
+  {"shape": "box", "size": ["(bw - 0.15) * 0.86", "((bw - 0.15) * 0.72) * 0.06", 0.0008], "at": ["0", "((ys) + ((((bw - 0.15) * 0.72) * 0.38) * cos(0)) + (-(0.0018) * sin(0))) + (-(((bw - 0.15) * 0.72) * 0.06) / 2)", "(d / 2 - 0.0095) + ((((bw - 0.15) * 0.72) * 0.38) * sin(0)) + ((0.0018) * cos(0))"], "hide": ["back", "left", "right", "top", "bottom"], "material": "screen_white", "levels": [0, 0]},
+  {"shape": "box", "size": [0.075, 0.075, 0.003], "at": [0, "ys - 0.27", "d / 2 - 0.0105"], "round": 0.001, "material": "plastic_grey", "levels": [0, 1]},
+  {"shape": "tube", "path": [[-0.008, 0, 0], [0, 0.00496, 0], [0.008, 0, 0]], "at": [0, "ys - 0.255 + 0.0", "d / 2 - 0.0075"], "radius": 0.0022, "bend": 0.01, "section": "square", "material": "signal_white", "levels": [0, 0]},
+  {"shape": "tube", "path": [[-0.015, 0, 0], [0, 0.0093, 0], [0.015, 0, 0]], "at": [0, "ys - 0.255 + 0.0125", "d / 2 - 0.0075"], "radius": 0.0022, "bend": 0.01, "section": "square", "material": "signal_white", "levels": [0, 0]},
+  {"shape": "tube", "path": [[-0.022, 0, 0], [0, 0.01364, 0], [0.022, 0, 0]], "at": [0, "ys - 0.255 + 0.025", "d / 2 - 0.0075"], "radius": 0.0022, "bend": 0.01, "section": "square", "material": "signal_white", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.024, 0.006, 0.024], "at": ["0", "(ys - 0.37) - (0.006) / 2", "d / 2 - 0.009"], "turn": [90, 0, 0], "material": "safety_yellow", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.016, 0.02, 0.016], "at": ["0", "(ys - 0.37) - (0.02) / 2", "d / 2 + 0.002"], "turn": [90, 0, 0], "round": 0.003, "material": "safety_red", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.004], "points": [[0.006000000000000005, 0.15], [-0.03, 0.066], [-0.003999999999999998, 0.066], [-0.014000000000000002, 0.0], [0.031999999999999994, 0.09], [0.0040000000000000036, 0.09], [0.024, 0.15]], "at": [0, 0.42, "d / 2 - 0.0105"], "material": "led_green", "levels": [0, 1]},
+  {"shape": "box", "size": ["bw - 0.12", 0.003, 0.002], "at": [0, "0.24 + 0.022 * i", "d / 2 - 0.0112"], "count": 5, "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": [0.03, 0.17, 0.1], "at": ["(i == 0 ? 1 : -1) * (bw / 2 + 0.012)", 0.92, 0.02], "count": "plugs", "round": 0.006, "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.036, 0.04, 0.036], "at": ["(i == 0 ? 1 : -1) * (bw / 2 + 0.044)", "(1.02) - (0.04) / 2", "0.02"], "turn": [0, 0, 90], "count": "plugs", "round": 0.004, "material": "plastic_black", "levels": [0, 1]},
+  {"shape": "tube", "path": [["(i == 0 ? 1 : -1) * 0.06", 0, 0], ["(i == 0 ? 1 : -1) * 0.115", 0, 0], ["(i == 0 ? 1 : -1) * 0.135", -0.15, 0]], "at": ["(i == 0 ? 1 : -1) * bw / 2", 1.02, 0.02], "radius": 0.021, "count": "plugs", "bend": 0.04, "material": "plastic_black", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.03, 0.012, 0.03], "at": ["(i == 0 ? 1 : -1) * (bw / 2 + 0.072)", "(1.02) - (0.012) / 2", "0.02"], "turn": [0, 0, 90], "count": "plugs", "material": "led_green", "levels": [0, 0]},
+  {"shape": "tube", "path": [["(i == 0 ? 1 : -1) * 0.134", 0.88, 0.02], ["(i == 0 ? 1 : -1) * 0.14", 0.16, 0.05], ["(i == 0 ? 1 : -1) * 0.12", 0.1, -0.05], ["(i == 0 ? 1 : -1) * 0.09", 0.5, -0.07], ["(i == 0 ? 1 : -1) * -0.01", 0.5, -0.07]], "at": ["(i == 0 ? 1 : -1) * bw / 2", 0, 0], "radius": 0.012, "count": "plugs", "bend": 0.06, "material": "plastic_black", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.02, 0.03, 0.02], "at": ["(i == 0 ? 1 : -1) * (bw / 2 + 0.012)", "(0.5) - (0.03) / 2", "-0.07"], "turn": [0, 0, 90], "count": "plugs", "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.009, 0.01, 0.009], "at": ["0 + (i % 2 == 0 ? -1 : 1) * (d / 2 - 0.01)", 0.07, "0 + (i < 2 ? -1 : 1) * (d / 2 - 0.01)"], "count": 4, "material": "steel", "levels": [0, 0]},
+  {"shape": "tube", "path": [["-w / 2 - 0.08", 0, 0], ["-w / 2 - 0.08", 0.55, 0], ["w / 2 + 0.08", 0.55, 0], ["w / 2 + 0.08", 0, 0]], "at": [0, 0, "d / 2 + 0.28"], "radius": 0.035, "when": "guard", "bend": 0.12, "material": "safety_yellow", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.0352, 0.08, 0.0352], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 + 0.08)", "i < 2 ? 0.12 : 0.28", "d / 2 + 0.28"], "count": "guard ? 4 : 0", "hide": ["top", "bottom"], "material": "rubber", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.065, 0.01, 0.065], "at": ["(i == 0 ? -1 : 1) * (w / 2 + 0.08)", 0, "d / 2 + 0.28"], "count": "guard ? 2 : 0", "round": 0.003, "material": "safety_yellow", "levels": [0, 0]}
+ ],
+ "lights": [
+  {"at": [0, "h * 0.55", "d / 2 + 0.15"], "lumens": 60, "kelvin": 6500}
+ ],
+ "anchors": [
+  {"id": "screen", "kind": "hand", "at": [0, "ys", "d / 2 + 0.05"], "face": 180},
+  {"id": "plug", "kind": "hand", "at": ["(i == 0 ? 1 : -1) * (bw / 2 + 0.12)", 0.98, 0.02], "face": "-90 * (i == 0 ? 1 : -1)", "count": "plugs"},
+  {"id": "power", "kind": "power", "at": [0, 0.07, 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "plugs", "name": {"pt": "Conectores", "en": "Plugs"}, "is": "plugs", "unit": "count"}
+ ]
+}

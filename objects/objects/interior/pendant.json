@@ -1,0 +1,51 @@
+{
+ "id": "pendant",
+ "name": {"pt": "Pendente", "en": "Pendant"},
+ "group": "interior.lighting",
+ "place": "ceiling",
+ "source": "Medidas de mercado: cúpula de 15 a 60 cm, base da luz de 70 a 90 cm acima da mesa ou bancada, um pendente a cada 50 a 70 cm; lâmpada de 806 lm equivale a 60 W incandescentes",
+ "box": ["(many - 1) * gap + sw", "top_y", "sw"],
+ "rest": "ceiling",
+ "params": [
+  {"id": "sw", "name": {"pt": "Diâmetro da cúpula", "en": "Shade diameter"}, "type": "length", "unit": "m", "min": 0.12, "max": 0.8, "step": 0.001, "default": 0.36, "handle": {"axis": "r", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura total com o fio", "en": "Total drop"}, "type": "length", "unit": "m", "min": 0.45, "max": 3, "step": 0.001, "default": 1.0, "handle": {"axis": "y", "still": "top"}},
+  {"id": "many", "name": {"pt": "Quantidade em linha", "en": "How many in a row"}, "type": "count", "unit": "count", "min": 1, "max": 6, "step": 1, "default": 1},
+  {"id": "gap", "name": {"pt": "Distância entre eles", "en": "Spacing"}, "type": "length", "unit": "m", "min": 0.3, "max": 1.5, "step": 0.01, "default": 0.85, "when": "many > 1"},
+  {"id": "form", "name": {"pt": "Formato", "en": "Form"}, "type": "choice", "default": "dome", "options": [{"id": "dome", "name": {"pt": "Meia esfera", "en": "Dome"}}, {"id": "cone", "name": {"pt": "Cone", "en": "Cone"}}, {"id": "drum", "name": {"pt": "Tambor de tecido", "en": "Cloth drum"}}, {"id": "globe", "name": {"pt": "Globo de vidro", "en": "Glass globe"}}, {"id": "tube", "name": {"pt": "Cilindro", "en": "Cylinder"}}]},
+  {"id": "lumens", "name": {"pt": "Força de cada luz", "en": "Brightness of each"}, "type": "number", "unit": "lm", "min": 100, "max": 4000, "step": 50, "default": 800},
+  {"id": "kelvin", "name": {"pt": "Temperatura da luz", "en": "Colour temperature"}, "type": "number", "unit": "K", "min": 2200, "max": 6500, "step": 100, "default": 2700},
+  {"id": "shade", "name": {"pt": "Cúpula", "en": "Shade"}, "type": "material", "kinds": ["fabric", "metal", "paint"], "default": "lacquer_sage", "when": "form != 3"},
+  {"id": "globe", "name": {"pt": "Globo", "en": "Globe"}, "type": "material", "kinds": ["glass"], "default": "opal_glass", "when": "form == 3"},
+  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass"}
+ ],
+ "let": [
+  {"id": "r1", "is": "sw / 2"},
+  {"id": "sh", "is": "form == 0 ? sw * 0.52 : form == 1 ? sw * 0.62 : form == 2 ? sw * 0.56 : form == 3 ? sw : clamp(sw * 2, 0.24, 0.45)"},
+  {"id": "top_y", "is": "max(h, sh + 0.12)"}
+ ],
+ "parts": [
+  {"shape": "lathe", "points": [[0, -0.026], ["(0.05) * 0.35", -0.026], ["0.05", -0.008], ["0.05", 0], [0, 0]], "at": ["(-(many - 1) * gap / 2 + gap * i)", "top_y", 0], "count": "many == 1 ? 1 : 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["(many - 1) * gap + 0.12", 0.028, 0.06], "at": [0, "top_y - 0.028", 0], "when": "many > 1", "round": 0.003, "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.0022, "top_y - sh - 0.03", 0.0022], "at": ["(-(many - 1) * gap / 2 + gap * i)", "sh + 0.02", 0], "count": "many", "material": "plastic_black", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["form == 3 ? 0.045 : 0.026", "sh - 0.016"], ["form == 3 ? 0.045 : 0.026", "sh - 0.004"], [0.013, "sh + 0.006"], [0.011, "sh + 0.036"], [0.006, "sh + 0.045"], [0, "sh + 0.045"]], "at": ["(-(many - 1) * gap / 2 + gap * i)", 0, 0], "count": "many", "material": "metal", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["r1", 0], ["r1", "sh", "r1 * 0.96"], [0.02, "sh"]], "at": ["(-(many - 1) * gap / 2 + gap * i)", 0, 0], "count": "form == 0 ? many : 0", "material": "shade", "levels": [0, 2]},
+  {"shape": "lathe", "points": [[0, "sh - 0.004"], ["r1 - 0.004", "sh - 0.004", "r1 * 0.95"], ["r1 - 0.004", 0], ["r1", 0]], "at": ["(-(many - 1) * gap / 2 + gap * i)", 0, 0], "count": "form == 0 ? many : 0", "material": "alu_white", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["r1", 0], ["r1", 0.02], ["r1 * 0.24", "sh - 0.01", 0.02], [0.015, "sh"]], "at": ["(-(many - 1) * gap / 2 + gap * i)", 0, 0], "count": "form == 1 ? many : 0", "material": "shade", "levels": [0, 2]},
+  {"shape": "lathe", "points": [[0, "sh - 0.014"], ["r1 * 0.24 - 0.003", "sh - 0.014"], ["r1 - 0.004", 0.019], ["r1 - 0.004", 0], ["r1", 0]], "at": ["(-(many - 1) * gap / 2 + gap * i)", 0, 0], "count": "form == 1 ? many : 0", "material": "alu_white", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["r1", 0], ["r1", "sh"], ["r1 - 0.0025", "sh"], ["r1 - 0.0025", 0]], "at": ["(-(many - 1) * gap / 2 + gap * i)", 0, 0], "count": "many", "material": "shade", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "cyl", "size": ["r1 - 0.004", 0.003, "r1 - 0.004"], "at": ["(-(many - 1) * gap / 2 + gap * i)", 0.014, 0], "count": "many", "material": "lamp_strip", "levels": [0, 1], "when": "form == 2"},
+  {"shape": "tube", "path": [[0.01, 0, 0], ["r1 - 0.002", 0, 0]], "at": ["-(many - 1) * gap / 2 + gap * floor(i / 3)", "sh - 0.006", 0], "radius": 0.0022, "count": "many * 3", "turn": [0, "i * 120", 0], "material": "metal", "levels": [0, 0], "when": "form == 2"},
+  {"shape": "ball", "size": ["r1"], "at": ["(-(many - 1) * gap / 2 + gap * i)", "r1", 0], "count": "form == 3 ? many : 0", "material": "globe", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["r1", 0], ["r1", "sh", 0.008], [0, "sh"]], "at": ["(-(many - 1) * gap / 2 + gap * i)", 0, 0], "count": "form == 4 ? many : 0", "material": "shade", "levels": [0, 2]},
+  {"shape": "lathe", "points": [[0, 0.05], ["r1 - 0.006", 0.05], ["r1 - 0.004", 0], ["r1", 0]], "at": ["(-(many - 1) * gap / 2 + gap * i)", 0, 0], "count": "form == 4 ? many : 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["(form == 4 ? min(0.03, r1 * 0.6) : 0.03) * 0.52", "(form == 4 ? min(0.03, r1 * 0.6) : 0.03) * 1.5", "(form == 4 ? min(0.03, r1 * 0.6) : 0.03) * 0.52"], "at": ["(-(many - 1) * gap / 2 + gap * i)", "(form == 4 ? 0.05 : form == 3 ? r1 : max(sh * 0.42, 0.045)) + ((form == 4 ? min(0.03, r1 * 0.6) : 0.03) * 0.85)", 0], "count": "form == 2 ? 0 : many", "material": "metal", "levels": [0, 0]},
+  {"shape": "ball", "size": ["form == 4 ? min(0.03, r1 * 0.6) : 0.03"], "at": ["(-(many - 1) * gap / 2 + gap * i)", "form == 4 ? 0.05 : form == 3 ? r1 : max(sh * 0.42, 0.045)", 0], "count": "form == 2 ? 0 : many", "material": "bulb_warm", "levels": [0, 1]}
+ ],
+ "lights": [
+  {"at": ["(-(many - 1) * gap / 2 + gap * i)", "form == 3 ? r1 : 0.02", 0], "lumens": "lumens", "kelvin": "kelvin", "cone": "form == 0 || form == 1 || form == 4 ? 130 : 360", "count": "many"}
+ ],
+ "facts": [
+  {"id": "total", "name": {"pt": "Luz total", "en": "Total light"}, "is": "lumens * many", "unit": "lm"},
+  {"id": "watt", "name": {"pt": "Consumo com LED (100 lm por watt)", "en": "LED power (100 lm per watt)"}, "is": "(lumens * many) / 100", "unit": "W"}
+ ]
+}

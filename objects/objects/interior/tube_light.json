@@ -1,0 +1,51 @@
+{
+ "id": "tube_light",
+ "name": {"pt": "Luminária tubular", "en": "Tube light"},
+ "group": "interior.lighting",
+ "place": "ceiling",
+ "source": "Medidas de mercado: calha de 1,24 m para tubos T8 de 26 mm: LED de 18 W com 1.850 lm e 4.000 a 6.500 K, tubos a cada 9 cm, aletas de alumínio nos escritórios (UGR até 19)",
+ "box": ["w", "h", "bw"],
+ "rest": "ceiling",
+ "fixed": "z",
+ "over": 0.004,
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.6, "max": 7.5, "step": 0.001, "default": 1.24, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura total", "en": "Total drop"}, "type": "length", "unit": "m", "min": 0.09, "max": 1.5, "step": 0.001, "default": 0.095, "handle": {"axis": "y", "still": "top"}},
+  {"id": "tubes", "name": {"pt": "Tubos lado a lado", "en": "Tubes side by side"}, "type": "count", "unit": "count", "min": 1, "max": 4, "step": 1, "default": 2},
+  {"id": "cover", "name": {"pt": "Tipo", "en": "Type"}, "type": "choice", "default": "louvre", "options": [{"id": "bare", "name": {"pt": "Calha simples", "en": "Bare batten"}}, {"id": "louvre", "name": {"pt": "Com aletas", "en": "With louvres"}}, {"id": "opal", "name": {"pt": "Com difusor", "en": "With diffuser"}}]},
+  {"id": "lumens", "name": {"pt": "Força de cada tubo", "en": "Brightness of each tube"}, "type": "number", "unit": "lm", "min": 600, "max": 4000, "step": 50, "default": 1850},
+  {"id": "kelvin", "name": {"pt": "Temperatura da luz", "en": "Colour temperature"}, "type": "number", "unit": "K", "min": 2200, "max": 6500, "step": 100, "default": 4000},
+  {"id": "metal", "name": {"pt": "Corpo", "en": "Body"}, "type": "material", "kinds": ["metal", "paint"], "default": "alu_white"}
+ ],
+ "let": [
+  {"id": "bh", "is": "h > 0.14 ? 0.085 : h"},
+  {"id": "bw", "is": "tubes == 1 && cover == 0 ? 0.06 : 0.09 * tubes + 0.012"},
+  {"id": "ns", "is": "max(1, round(w / 1.24))"},
+  {"id": "nv", "is": "max(4, round(w / 0.075))"},
+  {"id": "nc", "is": "max(2, round(w / 1.8) + 1)"},
+  {"id": "nl", "is": "min(5, ns * 3)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", "cover == 0 ? 0.045 : 0.03", "cover == 0 ? 0.05 + 0.09 * (tubes - 1) : bw"], "at": [0, "cover == 0 ? bh - 0.045 : bh - 0.03", 0], "round": 0.002, "grain": "x", "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "let": [{"id": "s_", "is": "floor(i / tubes)"}, {"id": "q", "is": "i % tubes"}], "size": [0.013, "w / ns - 0.05", 0.013], "at": ["-w / 2 + w / ns * (s_ + 0.5)", "(cover == 0 ? 0.024 : 0.028) - (w / ns - 0.05) / 2", "(q - (tubes - 1) / 2) * 0.09"], "count": "cover == 2 ? 0 : ns * tubes", "turn": [0, 0, 90], "material": "lamp_cool", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 2)"}, {"id": "q", "is": "k % tubes"}], "size": [0.018, 0.045, 0.03], "at": ["-w / 2 + w / ns * (floor(k / tubes) + 0.5) + (i % 2 == 0 ? -1 : 1) * (w / ns / 2 - 0.0165)", "cover == 0 ? 0.007 : 0.012", "(q - (tubes - 1) / 2) * 0.09"], "count": "cover == 2 ? 0 : ns * tubes * 2", "round": 0.002, "material": "plastic_white", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.004", 0.022, 0.05], "at": [0, 0.021, 0], "material": "lamp_cool", "levels": [2, 2]},
+  {"shape": "box", "size": ["w - 0.004", 0.05, 0.0016], "at": [0, 0.0005, "(i - tubes / 2) * 0.09"], "count": "tubes + 1", "hide": ["left", "right"], "material": "alu_white", "levels": [0, 1], "when": "cover == 1"},
+  {"shape": "box", "size": [0.0016, 0.028, 0.0875], "at": ["-w / 2 + w * (floor(i / tubes) + 0.5) / nv", 0.001, "(i % tubes - (tubes - 1) / 2) * 0.09"], "count": "nv * tubes", "hide": ["front", "back"], "material": "alu_white", "levels": [0, 0], "when": "cover == 1"},
+  {"shape": "box", "size": [0.002, 0.055, "bw"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.001)", 0.001, 0], "count": 2, "material": "metal", "levels": [0, 2], "when": "cover == 1"},
+  {"shape": "prism", "size": ["w - 0.006"], "points": [["-bw / 2 + 0.004", "bh - 0.034"], ["-bw / 2 + 0.02", 0, 0.02], ["bw / 2 - 0.02", 0, 0.02], ["bw / 2 - 0.004", "bh - 0.034"], ["bw / 2 - 0.004", "bh - 0.03"], ["-bw / 2 + 0.004", "bh - 0.03"]], "at": [0, 0, 0], "turn": [0, 90, 0], "round": 0.003, "material": "opal_glass", "levels": [0, 2], "when": "cover == 2"},
+  {"shape": "prism", "size": [0.003], "points": [["-bw / 2 + 0.002", "bh - 0.032"], ["-bw / 2 + 0.018", -0.0012, 0.02], ["bw / 2 - 0.018", -0.0012, 0.02], ["bw / 2 - 0.002", "bh - 0.032"]], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.0016)", 0, 0], "count": 2, "turn": [0, 90, 0], "material": "metal", "levels": [0, 1], "when": "cover == 2"},
+  {"shape": "box", "size": [0.03, 0.0008, "bw * 0.5"], "at": ["w / 2 - 0.12", "bh - 0.0002", 0], "when": "h - bh > 0.03", "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.0014, "h - bh", 0.0014], "at": ["-w / 2 + 0.16 + (w - 0.32) * floor(i / 2) / (nc - 1)", "bh", "(i % 2 == 0 ? -1 : 1) * (bw / 2 - 0.02)"], "count": "h - bh > 0.03 ? nc * 2 : 0", "material": "steel", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.012, 0.01, 0.012], "at": ["-w / 2 + 0.16 + (w - 0.32) * floor(i / 2) / (nc - 1)", "h - 0.01", "(i % 2 == 0 ? -1 : 1) * (bw / 2 - 0.02)"], "count": "h - bh > 0.03 ? nc * 2 : 0", "material": "steel", "levels": [0, 0]},
+  {"shape": "tube", "path": [["w * 0.2", "bh - 0.005", 0], ["w * 0.2 + 0.03", "(bh + h) / 2", 0.01], ["w * 0.2", "h - 0.002", 0]], "at": [0, 0, 0], "radius": 0.004, "bend": 0.1, "when": "h - bh > 0.03", "material": "plastic_white", "levels": [0, 0]}
+ ],
+ "lights": [
+  {"at": ["-w / 2 + w / nl * (i + 0.5)", -0.03, 0], "lumens": "lumens * tubes * w / 1.24 / nl", "kelvin": "kelvin", "cone": "cover == 0 ? 360 : 130", "count": "nl"}
+ ],
+ "facts": [
+  {"id": "tubes_all", "name": {"pt": "Tubos", "en": "Tubes"}, "is": "ns * tubes", "unit": "count"},
+  {"id": "total", "name": {"pt": "Luz total", "en": "Total light"}, "is": "lumens * tubes * w / 1.24", "unit": "lm"},
+  {"id": "watt", "name": {"pt": "Consumo com LED (100 lm por watt)", "en": "LED power (100 lm per watt)"}, "is": "(lumens * tubes * w / 1.24) / 100", "unit": "W"}
+ ]
+}

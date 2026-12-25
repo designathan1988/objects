@@ -30,6 +30,7 @@ func _initialize() -> void:
 	var recipes: RecipesTest = RecipesTest.new(report, library)
 	recipes.run(ids)
 	_materials(report, library)
+	_plates(report)
 	var views: ViewsTest = ViewsTest.new(report, library, self)
 	await views.run(ids)
 	print("no fault" if report.faults == 0 else "%d faults" % report.faults)
@@ -44,6 +45,31 @@ func _process(_delta: float) -> bool:
 		print("the tests broke off")
 		quit(1)
 	return false
+
+
+## Plates with holes in straight rows: nothing is lost and nothing is covered twice.
+func _plates(report: Report) -> void:
+	for columns: int in range(1, 7):
+		for rows: int in range(1, 7):
+			var w: float = 1.0 / columns
+			var h: float = 1.0 / rows
+			var all: PackedFloat64Array = PackedFloat64Array([0.0, 0.0, 1.0, 0.0, 1.0, 1.0, 0.0, 1.0])
+			var from: Array[int] = [0, 4]
+			for i: int in columns:
+				for j: int in rows:
+					var x: float = (i + 0.2) * w
+					var y: float = (j + 0.2) * h
+					all.append_array(PackedFloat64Array([x, y, x, y + h * 0.6, x + w * 0.6, y + h * 0.6, x + w * 0.6, y]))
+					from.append(from[-1] + 4)
+			var sum: float = 0.0
+			var faces: PackedInt32Array = ObjectMesher.cut(all, from)
+			for k: int in range(0, faces.size(), 3):
+				var a: int = faces[k] * 2
+				var b: int = faces[k + 1] * 2
+				var c: int = faces[k + 2] * 2
+				sum += absf((all[b] - all[a]) * (all[c + 1] - all[a + 1]) - (all[b + 1] - all[a + 1]) * (all[c] - all[a])) / 2.0
+			if absf(sum - 0.64) > 1e-9:
+				report.wrong("a plate with %d x %d holes: %.4f of it, 0.64 wanted" % [columns, rows, sum])
 
 
 ## Every material can be made, both ways and lit, and finds its pictures.

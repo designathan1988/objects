@@ -1,0 +1,69 @@
+{
+ "id": "lamp",
+ "name": {"pt": "Poste de pátio", "en": "Yard lamp post"},
+ "group": "build.lot_access",
+ "place": "ground",
+ "source": "Medidas de mercado: poste de jardim de 2,50 a 4,00 m, tubo de 2 a 4 pol., luminária de 30 a 60 cm, 2000 a 4000 lm a 3000 K, um poste a cada 8 a 12 m",
+ "box": ["heads == 1 ? w : 2 * w + 0.32", "h", "heads == 1 ? w : 2 * w + 0.32"],
+ "over": "0.06 + max(0, 0.15 - w / 2)",
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura da luminária", "en": "Lantern width"}, "type": "length", "unit": "m", "min": 0.3, "max": 0.7, "step": 0.001, "default": 0.5, "handle": {"axis": "r", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 2.2, "max": 5, "step": 0.001, "default": 3.4, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "style", "name": {"pt": "Luminária", "en": "Lantern"}, "type": "choice", "default": "lantern", "options": [{"id": "lantern", "name": {"pt": "Lampião", "en": "Lantern"}}, {"id": "globe", "name": {"pt": "Globo", "en": "Globe"}}, {"id": "disc", "name": {"pt": "Disco de LED", "en": "LED disc"}}, {"id": "tube", "name": {"pt": "Cilindro", "en": "Cylinder"}}]},
+  {"id": "post", "name": {"pt": "Poste", "en": "Post"}, "type": "choice", "default": "classic", "options": [{"id": "classic", "name": {"pt": "Clássico", "en": "Classic"}}, {"id": "plain", "name": {"pt": "Liso", "en": "Plain"}}]},
+  {"id": "heads", "name": {"pt": "Luminárias", "en": "Lanterns"}, "type": "count", "unit": "count", "min": 1, "max": 3, "step": 1, "default": 1},
+  {"id": "tone", "name": {"pt": "Cor da luz", "en": "Light colour"}, "type": "choice", "default": "warm", "options": [{"id": "warm", "name": {"pt": "Quente", "en": "Warm"}}, {"id": "neutral", "name": {"pt": "Neutra", "en": "Neutral"}}]},
+  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black"}
+ ],
+ "let": [
+  {"id": "b0", "is": "w * 0.24"},
+  {"id": "b1", "is": "w * 0.4"},
+  {"id": "hl", "is": "w * 0.62"},
+  {"id": "hh", "is": "style == 0 ? 0.172 + w * 0.88 : style == 1 ? w + 0.075 : style == 2 ? 0.23 : 0.465"},
+  {"id": "yh", "is": "h - hh"},
+  {"id": "ht", "is": "heads == 1 ? h - hh : h - hh - 0.02"}
+ ],
+ "parts": [
+  {"shape": "lathe", "points": [[0.15, 0], [0.15, 0.05, 0.008], [0.125, 0.07], [0.125, 0.11], [0.1, 0.16], [0.08, 0.42], [0.092, 0.45], [0.092, 0.5], [0.06, 0.55], [0.052, 0.8], [0.062, 0.83], [0.062, 0.86], [0.046, 0.9], [0.034, "ht - 0.16"], [0.05, "ht - 0.13"], [0.05, "ht - 0.1"], [0.03, "ht - 0.07"], [0.03, "ht"]], "at": [0, 0, 0], "material": "metal", "levels": [0, 1], "when": "post == 0"},
+  {"shape": "cyl", "size": [0.055, "ht", 0.034], "at": [0, 0, 0], "material": "metal", "levels": [2, 2], "when": "post == 0"},
+  {"shape": "tube", "path": [["0.044 * cos(i * 45)", 0.93, "0.044 * sin(i * 45)"], ["0.0335 * cos(i * 45)", "ht - 0.17", "0.0335 * sin(i * 45)"]], "at": [0, 0, 0], "radius": 0.0055, "count": 8, "material": "metal", "levels": [0, 0], "when": "post == 0"},
+  {"shape": "box", "size": [0.24, 0.016, 0.24], "at": [0, 0, 0], "round": 0.003, "material": "metal", "levels": [0, 1], "when": "post == 1"},
+  {"shape": "cyl", "size": [0.011, 0.014, 0.011], "at": ["0 + (i % 2 == 0 ? -1 : 1) * (0.09)", 0.016, "0 + (i < 2 ? -1 : 1) * (0.09)"], "count": 4, "material": "steel", "levels": [0, 0], "when": "post == 1"},
+  {"shape": "cyl", "size": [0.056, "ht - 0.016", 0.038], "at": [0, 0.016, 0], "material": "metal", "levels": [0, 2], "when": "post == 1"},
+  {"shape": "box", "size": [0.05, 0.22, 0.006], "at": [0, 0.5, 0.053], "round": 0.002, "turn": [-0.35, 0, 0], "material": "metal", "levels": [0, 0], "when": "post == 1"},
+  {"shape": "cyl", "size": [0.006, 0.004, 0.006], "at": [0, "0.52 + 0.17 * i", 0.057], "count": 2, "turn": [90, 0, 0], "material": "steel", "levels": [0, 0], "when": "post == 1"},
+  {"shape": "tube", "let": [{"id": "a", "is": "i * 360 / heads"}, {"id": "ra", "is": "w / 2 + 0.16"}], "path": [["0.02 * cos(a)", -0.32, "-0.02 * sin(a)"], ["ra * cos(a)", -0.12, "-ra * sin(a)"], ["ra * cos(a)", 0, "-ra * sin(a)"]], "at": [0, "yh", 0], "radius": 0.02, "count": "heads", "bend": 0.14, "material": "metal", "levels": [0, 2], "when": "heads > 1"},
+  {"shape": "ball", "size": [0.05], "at": [0, "ht + 0.03", 0], "material": "metal", "levels": [0, 1], "when": "heads > 1"},
+  {"shape": "cyl", "size": [0.05, 0.05, 0.05], "at": [0, "ht - 0.3", 0], "round": 0.01, "material": "metal", "levels": [0, 0], "when": "heads > 1"},
+  {"shape": "box", "size": ["b0 * 2 + 0.03", 0.02, "b0 * 2 + 0.03"], "at": ["((heads > 1 ? (w / 2 + 0.16) * cos(i * 360 / heads) : 0))", "(yh) + (0.05)", "((heads > 1 ? -(w / 2 + 0.16) * sin(i * 360 / heads) : 0))"], "count": "heads", "round": 0.004, "material": "metal", "levels": [0, 2], "when": "style == 0"},
+  {"shape": "lathe", "points": [[0.03, 0], [0.034, 0], [0.05, 0.03], [0.09, 0.05], [0, 0.05]], "at": ["((heads > 1 ? (w / 2 + 0.16) * cos(i * 360 / heads) : 0))", "(yh)", "((heads > 1 ? -(w / 2 + 0.16) * sin(i * 360 / heads) : 0))"], "count": "heads", "material": "metal", "levels": [0, 1], "when": "style == 0"},
+  {"shape": "box", "size": ["b1 * 2", "hl", "b1 * 2"], "at": ["((heads > 1 ? (w / 2 + 0.16) * cos(i * 360 / heads) : 0))", "(yh) + (0.07)", "((heads > 1 ? -(w / 2 + 0.16) * sin(i * 360 / heads) : 0))"], "count": "heads", "taper": "b0 / b1", "hide": ["top", "bottom"], "material": "glass_frosted", "levels": [0, 2], "when": "style == 0"},
+  {"shape": "tube", "let": [{"id": "a", "is": "i % 2 == 0 ? -1 : 1"}, {"id": "c", "is": "i % 4 < 2 ? -1 : 1"}], "path": [["a * b0", 0, "c * b0"], ["a * b1", "hl", "c * b1"]], "at": ["((heads > 1 ? (w / 2 + 0.16) * cos(floor(i / (4)) * 360 / heads) : 0))", "(yh) + (0.07)", "((heads > 1 ? -(w / 2 + 0.16) * sin(floor(i / (4)) * 360 / heads) : 0))"], "radius": 0.007, "section": "square", "count": "heads * 4", "material": "metal", "levels": [0, 1], "when": "style == 0"},
+  {"shape": "box", "size": ["b1 * 2 + 0.03", 0.022, "b1 * 2 + 0.03"], "at": ["((heads > 1 ? (w / 2 + 0.16) * cos(i * 360 / heads) : 0))", "(yh) + (0.07 + hl)", "((heads > 1 ? -(w / 2 + 0.16) * sin(i * 360 / heads) : 0))"], "count": "heads", "round": 0.004, "material": "metal", "levels": [0, 2], "when": "style == 0"},
+  {"shape": "box", "size": ["b1 * 2 + 0.07", "w * 0.26", "b1 * 2 + 0.07"], "at": ["((heads > 1 ? (w / 2 + 0.16) * cos(i * 360 / heads) : 0))", "(yh) + (0.092 + hl)", "((heads > 1 ? -(w / 2 + 0.16) * sin(i * 360 / heads) : 0))"], "count": "heads", "turn": [180, 0, 0], "taper": 0.3, "hide": ["top"], "material": "metal", "levels": [0, 2], "when": "style == 0"},
+  {"shape": "box", "size": ["b1 * 0.62", 0.03, "b1 * 0.62"], "at": ["((heads > 1 ? (w / 2 + 0.16) * cos(i * 360 / heads) : 0))", "(yh) + (0.092 + hl + w * 0.26)", "((heads > 1 ? -(w / 2 + 0.16) * sin(i * 360 / heads) : 0))"], "count": "heads", "round": 0.004, "material": "metal", "levels": [0, 1], "when": "style == 0"},
+  {"shape": "lathe", "points": [[0.012, 0], [0.02, 0.012], [0.02, 0.02], [0.009, 0.032], [0, 0.05]], "at": ["((heads > 1 ? (w / 2 + 0.16) * cos(i * 360 / heads) : 0))", "(yh) + (0.122 + hl + w * 0.26)", "((heads > 1 ? -(w / 2 + 0.16) * sin(i * 360 / heads) : 0))"], "count": "heads", "material": "metal", "levels": [0, 0], "when": "style == 0"},
+  {"shape": "ball", "size": [0.05], "at": ["((heads > 1 ? (w / 2 + 0.16) * cos(i * 360 / heads) : 0))", "(yh) + (0.07 + hl * 0.55)", "((heads > 1 ? -(w / 2 + 0.16) * sin(i * 360 / heads) : 0))"], "count": "heads", "material": "lamp_strip", "levels": [0, 1], "when": "style == 0"},
+  {"shape": "cyl", "size": [0.022, "hl * 0.55 - 0.03", 0.022], "at": ["((heads > 1 ? (w / 2 + 0.16) * cos(i * 360 / heads) : 0))", "(yh) + (0.07)", "((heads > 1 ? -(w / 2 + 0.16) * sin(i * 360 / heads) : 0))"], "count": "heads", "material": "white", "levels": [0, 0], "when": "style == 0"},
+  {"shape": "lathe", "points": [[0.03, 0], [0.04, 0], [0.05, 0.03], [0.09, 0.05], [0.09, 0.065], [0, 0.065]], "at": ["((heads > 1 ? (w / 2 + 0.16) * cos(i * 360 / heads) : 0))", "(yh)", "((heads > 1 ? -(w / 2 + 0.16) * sin(i * 360 / heads) : 0))"], "count": "heads", "material": "metal", "levels": [0, 2], "when": "style == 1"},
+  {"shape": "ball", "size": ["w / 2"], "at": ["((heads > 1 ? (w / 2 + 0.16) * cos(i * 360 / heads) : 0))", "(yh) + (0.05 + w / 2)", "((heads > 1 ? -(w / 2 + 0.16) * sin(i * 360 / heads) : 0))"], "count": "heads", "material": "lamp_strip", "levels": [0, 2], "when": "style == 1"},
+  {"shape": "lathe", "points": [[0.05, 0], [0.05, 0.008], [0.015, 0.02], [0, 0.03]], "at": ["((heads > 1 ? (w / 2 + 0.16) * cos(i * 360 / heads) : 0))", "(yh) + (w + 0.045)", "((heads > 1 ? -(w / 2 + 0.16) * sin(i * 360 / heads) : 0))"], "count": "heads", "material": "metal", "levels": [0, 0], "when": "style == 1"},
+  {"shape": "cyl", "size": [0.05, 0.05, 0.05], "at": ["((heads > 1 ? (w / 2 + 0.16) * cos(i * 360 / heads) : 0))", "(yh)", "((heads > 1 ? -(w / 2 + 0.16) * sin(i * 360 / heads) : 0))"], "count": "heads", "round": 0.006, "material": "metal", "levels": [0, 1], "when": "style == 2"},
+  {"shape": "cyl", "size": ["w * 0.12", 0.12, "w * 0.12"], "at": ["((heads > 1 ? (w / 2 + 0.16) * cos(i * 360 / heads) : 0))", "(yh) + (0.05)", "((heads > 1 ? -(w / 2 + 0.16) * sin(i * 360 / heads) : 0))"], "count": "heads", "hide": ["top", "bottom"], "material": "glass_frosted", "levels": [0, 2], "when": "style == 2"},
+  {"shape": "cyl", "size": ["w * 0.05", 0.12, "w * 0.05"], "at": ["((heads > 1 ? (w / 2 + 0.16) * cos(i * 360 / heads) : 0))", "(yh) + (0.05)", "((heads > 1 ? -(w / 2 + 0.16) * sin(i * 360 / heads) : 0))"], "count": "heads", "hide": ["top", "bottom"], "material": "lamp_strip", "levels": [0, 1], "when": "style == 2"},
+  {"shape": "lathe", "points": [[0, 0], ["w / 2 - 0.012", 0], ["w / 2", 0.006], ["w / 2", 0.018, 0.006], ["w * 0.2", 0.05, 0.04], [0, 0.06]], "at": ["((heads > 1 ? (w / 2 + 0.16) * cos(i * 360 / heads) : 0))", "(yh) + (0.17)", "((heads > 1 ? -(w / 2 + 0.16) * sin(i * 360 / heads) : 0))"], "count": "heads", "material": "metal", "levels": [0, 2], "when": "style == 2"},
+  {"shape": "lathe", "points": [["w * 0.16", 0], ["w * 0.43", 0], ["w * 0.43", 0.004], ["w * 0.16", 0.004], ["w * 0.16", 0]], "at": ["((heads > 1 ? (w / 2 + 0.16) * cos(i * 360 / heads) : 0))", "(yh) + (0.166)", "((heads > 1 ? -(w / 2 + 0.16) * sin(i * 360 / heads) : 0))"], "count": "heads", "material": "lamp_strip", "levels": [0, 2], "when": "style == 2"},
+  {"shape": "cyl", "size": ["w * 0.24", 0.03, "w * 0.24"], "at": ["((heads > 1 ? (w / 2 + 0.16) * cos(i * 360 / heads) : 0))", "(yh)", "((heads > 1 ? -(w / 2 + 0.16) * sin(i * 360 / heads) : 0))"], "count": "heads", "round": 0.005, "material": "metal", "levels": [0, 2], "when": "style == 3"},
+  {"shape": "cyl", "size": ["w * 0.2", 0.4, "w * 0.2"], "at": ["((heads > 1 ? (w / 2 + 0.16) * cos(i * 360 / heads) : 0))", "(yh) + (0.03)", "((heads > 1 ? -(w / 2 + 0.16) * sin(i * 360 / heads) : 0))"], "count": "heads", "hide": ["top", "bottom"], "material": "glass_frosted", "levels": [0, 2], "when": "style == 3"},
+  {"shape": "cyl", "size": ["w * 0.09", 0.36, "w * 0.09"], "at": ["((heads > 1 ? (w / 2 + 0.16) * cos(i * 360 / heads) : 0))", "(yh) + (0.05)", "((heads > 1 ? -(w / 2 + 0.16) * sin(i * 360 / heads) : 0))"], "count": "heads", "material": "lamp_strip", "levels": [0, 1], "when": "style == 3"},
+  {"shape": "lathe", "points": [["w * 0.2 + 0.001", 0], ["w * 0.24", -0.01], ["w * 0.24", -0.004], ["w * 0.2 + 0.001", 0.006], ["w * 0.2 + 0.001", 0]], "at": ["((heads > 1 ? (w / 2 + 0.16) * cos(floor(i / (4)) * 360 / heads) : 0))", "(yh) + (0.1 + 0.08 * (i % 4))", "((heads > 1 ? -(w / 2 + 0.16) * sin(floor(i / (4)) * 360 / heads) : 0))"], "count": "heads * 4", "material": "metal", "levels": [0, 1], "when": "style == 3"},
+  {"shape": "cyl", "size": ["w / 2", 0.035, "w / 2"], "at": ["((heads > 1 ? (w / 2 + 0.16) * cos(i * 360 / heads) : 0))", "(yh) + (0.43)", "((heads > 1 ? -(w / 2 + 0.16) * sin(i * 360 / heads) : 0))"], "count": "heads", "round": 0.01, "material": "metal", "levels": [0, 2], "when": "style == 3"}
+ ],
+ "lights": [
+  {"at": ["(heads > 1 ? (w / 2 + 0.16) * cos(i * 360 / heads) : 0)", "yh + hh * 0.45", "(heads > 1 ? -(w / 2 + 0.16) * sin(i * 360 / heads) : 0)"], "lumens": "2800 / heads", "kelvin": "tone == 0 ? 3000 : 4000", "count": "heads"}
+ ],
+ "facts": [
+  {"id": "light", "name": {"pt": "Luz", "en": "Light"}, "is": "2800", "unit": "lm"}
+ ]
+}

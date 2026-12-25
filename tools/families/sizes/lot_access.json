@@ -1,0 +1,205 @@
+{
+ "build.lot_access": {
+  "car_gate": [
+   [
+    {
+     "w": 2.4,
+     "h": 1.1,
+     "tips": "flat"
+    },
+    "2,40 x 1,10 m"
+   ],
+   [
+    {
+     "style": "slats",
+     "h": 1.8,
+     "fill": "weathered"
+    },
+    "ripas, 1,80 m",
+    {
+     "open": {
+      "leaf:1": 0.4
+     }
+    }
+   ],
+   [
+    {},
+    "3,50 x 1,55 m, como vem"
+   ],
+   [
+    {
+     "w": 4.5,
+     "h": 2.0,
+     "style": "boards",
+     "posts": "pier"
+    },
+    "4,50 m, tábuas e pilares"
+   ],
+   [
+    {
+     "w": 5,
+     "h": 2.2,
+     "kind": "slide",
+     "style": "sheet",
+     "fill": "lacquer_graphite"
+    },
+    "5,00 m, de correr com motor",
+    {
+     "open": {
+      "leaf": 0.3
+     },
+     "azimuth": 208,
+     "margin": 0.95
+    }
+   ],
+   [
+    {
+     "w": 8,
+     "h": 3,
+     "kind": "slide",
+     "tips": "ball",
+     "posts": "pier",
+     "front": "brick_white"
+    },
+    "8,00 x 3,00 m, de correr",
+    {
+     "open": {
+      "leaf": 0.15
+     },
+     "margin": 0.95
+    }
+   ]
+  ],
+  "bin_store": [
+   [
+    {
+     "w": 1.55
+    },
+    "1,55 m, dois contentores",
+    {
+     "open": {
+      "door:0": 0.6
+     }
+    }
+   ],
+   [
+    {
+     "w": 2.4,
+     "infill": "sheet",
+     "leaf": "lacquer_sage",
+     "body": "brick_white"
+    },
+    "2,40 m, chapa"
+   ],
+   [
+    {},
+    "3,20 m, como vem",
+    {
+     "open": {
+      "door:1": 0.7
+     }
+    }
+   ],
+   [
+    {
+     "w": 3.2,
+     "h": 2.2,
+     "d": 1.4,
+     "body": "brick_red"
+    },
+    "3,20 x 2,20 m, 1,40 m de fundo"
+   ],
+   [
+    {
+     "w": 4,
+     "leaf": "weathered",
+     "body": "stone_rubble",
+     "roof": "graphite"
+    },
+    "4,00 m, cinco contentores",
+    {
+     "open": {
+      "door:3": 0.7
+     }
+    }
+   ],
+   [
+    {
+     "w": 5,
+     "leaf": "pine",
+     "body": "wall_olive"
+    },
+    "5,00 m, seis cores",
+    {
+     "open": {
+      "door": 0.7
+     }
+    }
+   ]
+  ],
+  "parking_area": [
+   [
+    {
+     "w": 2.8,
+     "access": 0
+    },
+    "2,80 m, uma vaga",
+    {
+     "raise": 42
+    }
+   ],
+   [
+    {},
+    "6,00 x 5,00 m, como vem",
+    {
+     "raise": 42
+    }
+   ],
+   [
+    {
+     "w": 12,
+     "d": 10.5,
+     "ground": "pavers"
+    },
+    "12 x 10,50 m, com corredor",
+    {
+     "raise": 42
+    }
+   ],
+   [
+    {
+     "w": 18,
+     "d": 15.7,
+     "access": 2
+    },
+    "18 x 15,70 m, duas fileiras",
+    {
+     "raise": 45
+    }
+   ],
+   [
+    {
+     "w": 28,
+     "d": 26,
+     "access": 4,
+     "ground": "concrete"
+    },
+    "28 x 26 m, três fileiras",
+    {
+     "raise": 50
+    }
+   ],
+   [
+    {
+     "w": 40,
+     "d": 36,
+     "access": 6
+    },
+    "40 x 36 m, quatro fileiras",
+    {
+     "raise": 50
+    }
+   ]
+  ]
+ }
+}

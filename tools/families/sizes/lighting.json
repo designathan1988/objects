@@ -1,0 +1,266 @@
+{
+ "interior.lighting": {
+  "pendant": [
+   [
+    {
+     "sw": 0.14,
+     "h": 0.7,
+     "form": "tube",
+     "shade": "iron_black"
+    },
+    "cilindro de 14 cm",
+    {
+     "raise": -4,
+     "azimuth": 22,
+     "on": true,
+     "person": false
+    }
+   ],
+   [
+    {},
+    "meia esfera de 36 cm, como vem",
+    {
+     "raise": -4,
+     "azimuth": 22,
+     "on": true,
+     "person": false
+    }
+   ],
+   [
+    {
+     "sw": 0.25,
+     "many": 3,
+     "gap": 0.5,
+     "h": 0.9,
+     "form": "globe"
+    },
+    "três globos de 25 cm",
+    {
+     "raise": -4,
+     "azimuth": 22,
+     "on": true,
+     "person": false
+    }
+   ],
+   [
+    {
+     "sw": 0.3,
+     "many": 4,
+     "gap": 0.6,
+     "h": 1.2,
+     "form": "cone",
+     "shade": "iron_black"
+    },
+    "quatro cones",
+    {
+     "raise": -4,
+     "azimuth": 22,
+     "on": true,
+     "person": false
+    }
+   ],
+   [
+    {
+     "sw": 0.6,
+     "h": 1.3,
+     "form": "drum",
+     "shade": "shade_cloth"
+    },
+    "tambor de 60 cm",
+    {
+     "raise": -4,
+     "azimuth": 22,
+     "on": true,
+     "person": false
+    }
+   ],
+   [
+    {
+     "sw": 0.45,
+     "many": 6,
+     "gap": 0.85,
+     "h": 1.6,
+     "shade": "copper",
+     "metal": "iron_black"
+    },
+    "seis cúpulas em 4,70 m",
+    {
+     "raise": -4,
+     "azimuth": 22,
+     "on": true,
+     "person": false
+    }
+   ]
+  ],
+  "chandelier": [
+   [
+    {
+     "w": 0.45,
+     "h": 0.6,
+     "crystals": false,
+     "metal": "iron_black"
+    },
+    "45 cm, quatro velas",
+    {
+     "raise": -4,
+     "azimuth": 22,
+     "on": true,
+     "person": false
+    }
+   ],
+   [
+    {},
+    "80 cm, como vem",
+    {
+     "raise": -4,
+     "azimuth": 22,
+     "on": true,
+     "person": false
+    }
+   ],
+   [
+    {
+     "w": 0.9,
+     "h": 1.1,
+     "top_": "shade",
+     "crystals": false
+    },
+    "90 cm, com cúpulas",
+    {
+     "raise": -4,
+     "azimuth": 22,
+     "on": true,
+     "person": false
+    }
+   ],
+   [
+    {
+     "w": 1.2,
+     "h": 1.3,
+     "metal": "chrome"
+    },
+    "1,20 m, dois andares",
+    {
+     "raise": -4,
+     "azimuth": 22,
+     "on": true,
+     "person": false
+    }
+   ],
+   [
+    {
+     "w": 1.4,
+     "h": 1.6,
+     "top_": "shade",
+     "shade": "cloth_wine",
+     "metal": "gold"
+    },
+    "1,40 m, cúpulas vinho",
+    {
+     "raise": -4,
+     "azimuth": 22,
+     "on": true,
+     "person": false
+    }
+   ],
+   [
+    {
+     "w": 1.8,
+     "h": 2.2,
+     "metal": "brass"
+    },
+    "1,80 m, com corrente longa",
+    {
+     "raise": -4,
+     "azimuth": 22,
+     "on": true,
+     "person": false
+    }
+   ]
+  ],
+  "track_light": [
+   [
+    {
+     "w": 0.5
+    },
+    "0,50 m",
+    {
+     "raise": -16,
+     "azimuth": 26,
+     "on": true,
+     "person": false
+    }
+   ],
+   [
+    {},
+    "1,50 m, como vem",
+    {
+     "raise": -16,
+     "azimuth": 26,
+     "on": true,
+     "person": false
+    }
+   ],
+   [
+    {
+     "w": 2.4,
+     "form": "bell",
+     "metal": "alu_white",
+     "fan": 0
+    },
+    "2,40 m, campânula",
+    {
+     "raise": -16,
+     "azimuth": 26,
+     "on": true,
+     "person": false
+    }
+   ],
+   [
+    {
+     "w": 3,
+     "h": 0.6,
+     "lean": 60,
+     "metal": "steel_brushed"
+    },
+    "3,00 m, pendurado a 60 cm",
+    {
+     "raise": -16,
+     "azimuth": 26,
+     "on": true,
+     "person": false
+    }
+   ],
+   [
+    {
+     "w": 4,
+     "gap": 0.8,
+     "lean": 15,
+     "fan": 60
+    },
+    "4,00 m, spots a cada 80 cm",
+    {
+     "raise": -16,
+     "azimuth": 26,
+     "on": true,
+     "person": false
+    }
+   ],
+   [
+    {
+     "w": 6,
+     "h": 1,
+     "gap": 0.35,
+     "form": "bell"
+    },
+    "6,00 m, dezessete spots",
+    {
+     "raise": -16,
+     "azimuth": 26,
+     "on": true,
+     "person": false
+    }
+   ]
+  ]
+ }
+}

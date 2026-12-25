@@ -1,0 +1,58 @@
+{
+ "id": "table_lamp",
+ "name": {"pt": "Abajur", "en": "Table lamp"},
+ "group": "interior.lighting",
+ "place": "surface",
+ "source": "Medidas de mercado: abajur de 40 a 65 cm, cúpula de 25 a 40 cm com a borda na altura dos olhos de quem lê, base de 12 a 18 cm; 400 a 800 lm a 2.700 K",
+ "box": ["max(w, bw)", "h", "max(w, bw)"],
+ "over": 0.005,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura da cúpula", "en": "Shade width"}, "type": "length", "unit": "m", "min": 0.18, "max": 0.55, "step": 0.001, "default": 0.35, "handle": {"axis": "r", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.3, "max": 0.85, "step": 0.001, "default": 0.55, "handle": {"axis": "y", "still": "top"}},
+  {"id": "base", "name": {"pt": "Base", "en": "Base"}, "type": "choice", "default": "ball", "options": [{"id": "ball", "name": {"pt": "Bola de cerâmica", "en": "Ceramic ball"}}, {"id": "vase", "name": {"pt": "Vaso torneado", "en": "Turned vase"}}, {"id": "stem", "name": {"pt": "Haste fina", "en": "Slim stem"}}, {"id": "tripod", "name": {"pt": "Tripé", "en": "Tripod"}}]},
+  {"id": "form", "name": {"pt": "Cúpula", "en": "Shade form"}, "type": "choice", "default": "cone", "options": [{"id": "cone", "name": {"pt": "Cônica", "en": "Cone"}}, {"id": "drum", "name": {"pt": "Cilíndrica", "en": "Drum"}}, {"id": "dome", "name": {"pt": "Cogumelo", "en": "Mushroom"}}]},
+  {"id": "lumens", "name": {"pt": "Força da luz", "en": "Brightness"}, "type": "number", "unit": "lm", "min": 100, "max": 1500, "step": 10, "default": 470},
+  {"id": "kelvin", "name": {"pt": "Temperatura da luz", "en": "Colour temperature"}, "type": "number", "unit": "K", "min": 2200, "max": 6500, "step": 100, "default": 2700},
+  {"id": "shade", "name": {"pt": "Cúpula", "en": "Shade"}, "type": "material", "kinds": ["fabric", "metal", "paint", "glass"], "default": "shade_cloth"},
+  {"id": "body", "name": {"pt": "Base", "en": "Base"}, "type": "material", "kinds": ["ceramic", "wood", "metal", "stone", "paint"], "default": "porcelain"},
+  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass"}
+ ],
+ "let": [
+  {"id": "r1", "is": "w / 2"},
+  {"id": "r2", "is": "form == 1 ? r1 : r1 * 0.68"},
+  {"id": "sh", "is": "min(h * 0.5, form == 0 ? clamp(w * 0.6, 0.13, 0.32) : form == 1 ? clamp(w * 0.58, 0.13, 0.3) : w * 0.46)"},
+  {"id": "bw", "is": "base == 3 ? clamp(w * 0.62, 0.14, 0.3) : clamp(w * 0.44, 0.11, 0.2)"},
+  {"id": "neck", "is": "h - sh - 0.02"},
+  {"id": "bh", "is": "base == 1 ? h - sh - 0.035 : min((h - sh) * 0.62, 0.17)"},
+  {"id": "bb", "is": "base == 0 ? bh * 0.5 : clamp(bh * 0.36, 0.04, 0.085)"}
+ ],
+ "parts": [
+  {"shape": "lathe", "points": [[0, 0], ["bw / 2", 0], ["bw / 2", 0.01, 0.004], [0.02, 0.016], [0, 0.016]], "at": [0, 0, 0], "when": "base != 3", "material": "metal", "levels": [0, 2], "today": "skip"},
+  {"shape": "lathe", "points": [[0.022, 0.014], ["bb", "0.014 + bh * 0.16", "bb"], ["bb", "0.014 + bh * 0.84", "bb"], [0.02, "0.014 + bh"], [0, "0.014 + bh"]], "at": [0, 0, 0], "when": "base == 0", "material": "body", "levels": [0, 2], "today": "skip"},
+  {"shape": "lathe", "points": [[0.034, 0.014], [0.04, 0.026], [0.026, 0.04, 0, "bb * 0.1"], ["bb", "0.014 + bh * 0.6", 0, "bb * 0.28"], [0.02, "0.014 + bh * 0.93"], [0.028, "0.014 + bh"], [0, "0.014 + bh"]], "at": [0, 0, 0], "when": "base == 1", "material": "body", "levels": [0, 2], "today": "skip"},
+  {"shape": "tube", "path": [["0.014 * cos(i * 120 + 90)", "neck", "0.014 * sin(i * 120 + 90)"], ["(bw / 2 - 0.008) * cos(i * 120 + 90)", 0.0075, "(bw / 2 - 0.008) * sin(i * 120 + 90)"]], "at": [0, 0, 0], "radius": 0.007, "count": "base == 3 ? 3 : 0", "material": "body", "levels": [0, 2], "today": "skip"},
+  {"shape": "cyl", "size": [0.022, 0.016, 0.022], "at": [0, "neck - 0.008", 0], "when": "base == 3", "round": 0.002, "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "ny", "is": "base < 2 ? 0.012 + bh : base == 2 ? 0.015 : neck"}], "size": ["base == 2 ? 0.0085 : 0.0065", "h - sh * 0.42 - ny", "base == 2 ? 0.0085 : 0.0065"], "at": [0, "ny", 0], "material": "metal", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["r1", 0], ["r2", "sh"], ["r2 - 0.0022", "sh"], ["r1 - 0.0022", 0]], "at": [0, "h - sh", 0], "when": "form < 2", "material": "shade", "levels": [0, 2], "today": "skip"},
+  {"shape": "lathe", "points": [["r1 + 0.001", 0], ["r1 + 0.0006", 0.006], ["r1 - 0.0035", 0.006], ["r1 - 0.0035", 0]], "at": [0, "h - sh", 0], "when": "form < 2", "material": "metal", "levels": [0, 0], "today": "skip"},
+  {"shape": "lathe", "points": [["r1", 0], ["r1", "sh", "r1 * 0.9"], [0, "sh"], [0, "sh - 0.003"], ["r1 - 0.003", "sh - 0.003", "r1 * 0.89"], ["r1 - 0.003", 0]], "at": [0, "h - sh", 0], "when": "form == 2", "material": "shade", "levels": [0, 2], "today": "skip"},
+  {"shape": "tube", "path": [[0.006, 0, 0], ["r2 - 0.002", "sh * 0.42 - 0.005", 0]], "at": [0, "h - sh * 0.42", 0], "radius": 0.0016, "count": "form < 2 ? 3 : 0", "turn": [0, "i * 120", 0], "material": "metal", "levels": [0, 0], "today": "skip"},
+  {"shape": "cyl", "size": [0.014, 0.045, 0.014], "at": [0, "h - sh * 0.95", 0], "material": "metal", "levels": [0, 0], "today": "skip"},
+  {"shape": "ball", "size": [0.028], "at": [0, "h - sh * 0.56", 0], "material": "bulb_warm", "levels": [0, 0], "today": "skip"},
+  {"shape": "cyl", "size": ["bw / 2", 0.015, "bw / 2"], "at": [0, 0, 0], "material": "metal", "today": "only"},
+  {"shape": "ball", "size": ["0.075"], "at": [0, 0.085, 0], "material": "body", "today": "only"},
+  {"shape": "cyl", "size": [0.012, "h - sh * 0.5 - 0.15", 0.012], "at": [0, 0.15, 0], "material": "metal", "today": "only"},
+  {"shape": "cyl", "size": ["r1", "sh", "r2"], "at": [0, "h - sh", 0], "material": "shade", "today": "only"}
+ ],
+ "today": {"kind": "tablelamp", "set": {"w": 0.35, "h": 0.55}},
+ "lights": [
+  {"at": [0, "h - sh * 0.5", 0], "lumens": "lumens", "kelvin": "kelvin"}
+ ],
+ "anchors": [
+  {"id": "switch", "kind": "hand", "at": [0, "h - sh - 0.02", 0.02], "face": 180},
+  {"id": "plug", "kind": "power", "at": [0, 0.02, "-bw / 2"], "face": 180}
+ ],
+ "facts": [
+  {"id": "watt", "name": {"pt": "Consumo com LED (100 lm por watt)", "en": "LED power (100 lm per watt)"}, "is": "(lumens) / 100", "unit": "W"}
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "id": "garden_light",
+ "name": {"pt": "Luz de jardim", "en": "Garden light"},
+ "group": "build.lot_access",
+ "place": "ground",
+ "source": "Medidas de mercado: espeto de 15 a 20 cm, luminária baixa de 30 a 80 cm, foco de 5 a 10 W com facho de 24 a 38 graus, embutido de solo de 10 a 20 cm com vidro temperado de 8 mm",
+ "box": ["kind == 2 ? 0.09 : w", "kind < 2 ? h : kind == 2 ? 0.34 : 0.014", "kind == 2 ? 0.09 : w"],
+ "below": 0.17,
+ "over": 0.1,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Diâmetro", "en": "Diameter"}, "type": "length", "unit": "m", "min": 0.1, "max": 0.32, "step": 0.001, "default": 0.17, "handle": {"axis": "r", "still": "middle"}, "when": "kind != 2"},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.25, "max": 1, "step": 0.001, "default": 0.55, "handle": {"axis": "y", "still": "floor"}, "when": "kind < 2"},
+  {"id": "kind", "name": {"pt": "Modelo", "en": "Model"}, "type": "choice", "default": "path", "options": [{"id": "path", "name": {"pt": "Chapéu", "en": "Path light"}}, {"id": "block", "name": {"pt": "Baliza com aletas", "en": "Louvred post"}}, {"id": "spot", "name": {"pt": "Foco de espeto", "en": "Spike spot"}}, {"id": "floor", "name": {"pt": "Embutido no solo", "en": "Ground light"}}]},
+  {"id": "tilt", "name": {"pt": "Inclinação do foco", "en": "Spot tilt"}, "type": "angle", "unit": "deg", "min": 0, "max": 85, "step": 5, "default": 40, "when": "kind == 2"},
+  {"id": "tone", "name": {"pt": "Cor da luz", "en": "Light colour"}, "type": "choice", "default": "warm", "options": [{"id": "warm", "name": {"pt": "Quente", "en": "Warm"}}, {"id": "neutral", "name": {"pt": "Neutra", "en": "Neutral"}}]},
+  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite"}
+ ],
+ "let": [
+  {"id": "ce", "is": "cos(tilt)"},
+  {"id": "se", "is": "sin(tilt)"}
+ ],
+ "parts": [
+  {"shape": "cyl", "size": [0.004, 0.16, 0.014], "at": [0, -0.16, 0], "when": "kind == 0 || kind == 2", "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.032, 0.01, 0.032], "at": [0, 0, 0], "round": 0.003, "material": "metal", "levels": [0, 1], "when": "kind == 0"},
+  {"shape": "cyl", "size": [0.011, "h - 0.11", 0.011], "at": [0, 0.008, 0], "material": "metal", "levels": [0, 2], "when": "kind == 0"},
+  {"shape": "cyl", "size": [0.03, 0.012, 0.03], "at": [0, "h - 0.108", 0], "round": 0.003, "material": "metal", "levels": [0, 0], "when": "kind == 0"},
+  {"shape": "cyl", "size": [0.024, 0.052, 0.024], "at": [0, "h - 0.096", 0], "material": "lamp_strip", "levels": [0, 2], "when": "kind == 0"},
+  {"shape": "lathe", "points": [[0, "h - 0.05"], ["w / 2 - 0.004", "h - 0.056"], ["w / 2", "h - 0.052"], ["w * 0.3", "h - 0.026", 0.03], [0.012, "h - 0.012"], [0.012, "h - 0.004", 0.002], [0, "h"]], "at": [0, 0, 0], "material": "metal", "levels": [0, 2], "when": "kind == 0"},
+  {"shape": "box", "size": ["w", 0.012, "w"], "at": [0, 0, 0], "round": 0.003, "material": "metal", "levels": [0, 1], "when": "kind == 1"},
+  {"shape": "box", "size": ["w * 0.86", "h - 0.18", "w * 0.86"], "at": [0, 0.012, 0], "round": 0.004, "material": "metal", "levels": [0, 2], "when": "kind == 1"},
+  {"shape": "box", "size": ["w * 0.5", 0.14, "w * 0.5"], "at": [0, "h - 0.168", 0], "hide": ["top", "bottom"], "material": "lamp_strip", "levels": [0, 2], "when": "kind == 1"},
+  {"shape": "box", "size": ["w * 0.86", 0.006, "w * 0.86"], "at": [0, "h - 0.142 + 0.028 * i", 0], "count": 4, "material": "metal", "levels": [0, 1], "when": "kind == 1"},
+  {"shape": "tube", "path": [[0, 0, 0], [0, 0.14, 0]], "at": ["(i % 2 == 0 ? -1 : 1) * w * 0.36", "h - 0.168", "(i < 2 ? -1 : 1) * w * 0.36"], "radius": 0.005, "section": "square", "count": 4, "material": "metal", "levels": [0, 0], "when": "kind == 1"},
+  {"shape": "box", "size": ["w", 0.03, "w"], "at": [0, "h - 0.03", 0], "round": 0.005, "material": "metal", "levels": [0, 2], "when": "kind == 1"},
+  {"shape": "box", "size": ["w * 0.86 + 0.002", 0.004, "w * 0.86 + 0.002"], "at": [0, "h * 0.3", 0], "material": "shadow_gap", "levels": [0, 0], "when": "kind == 1"},
+  {"shape": "cyl", "size": [0.03, 0.008, 0.03], "at": [0, 0, 0], "round": 0.002, "material": "metal", "levels": [0, 1], "when": "kind == 2"},
+  {"shape": "cyl", "size": [0.009, 0.15, 0.009], "at": [0, 0.008, 0], "material": "metal", "levels": [0, 2], "when": "kind == 2"},
+  {"shape": "ball", "size": [0.016], "at": [0, 0.165, 0], "material": "metal", "levels": [0, 0], "when": "kind == 2"},
+  {"shape": "box", "size": [0.012, 0.05, 0.03], "at": [0, 0.16, "-0.01 * ce"], "round": 0.003, "turn": ["90 - tilt", 0, 0], "material": "metal", "levels": [0, 0], "when": "kind == 2"},
+  {"shape": "lathe", "points": [[0, -0.045], [0.028, -0.045, 0.006], [0.036, -0.03, 0.006], [0.036, 0.08], [0.033, 0.08], [0.033, 0.066]], "at": [0, "0.165 + 0.052 * ce", "0.03 * se + 0.012"], "turn": ["90 - tilt", 0, 0], "material": "metal", "levels": [0, 2], "when": "kind == 2"},
+  {"shape": "cyl", "size": [0.0332, 0.006, 0.0332], "at": [0, "0.165 + 0.052 * ce + 0.066 * se - 0.003", "0.03 * se + 0.012 + 0.066 * ce"], "turn": ["90 - tilt", 0, 0], "material": "lamp_strip", "levels": [0, 2], "when": "kind == 2"},
+  {"shape": "lathe", "points": [[0.0362, 0], [0.039, 0], [0.039, 0.004], [0.0362, 0.004], [0.0362, 0]], "at": [0, "0.165 + 0.052 * ce + (0.02 - 0.012 * i) * se", "0.03 * se + 0.012 + (0.02 - 0.012 * i) * ce"], "count": 4, "turn": ["90 - tilt", 0, 0], "material": "metal", "levels": [0, 0], "when": "kind == 2"},
+  {"shape": "cyl", "size": ["w * 0.42", 0.11, "w * 0.42"], "at": [0, -0.11, 0], "material": "metal", "levels": [0, 1], "when": "kind == 3"},
+  {"shape": "lathe", "points": [["w * 0.36", 0.002], ["w / 2", 0.002], ["w / 2", 0.008, 0.004], ["w * 0.47", 0.014, 0.003], ["w * 0.38", 0.014], ["w * 0.36", 0.01]], "at": [0, 0, 0], "material": "steel_brushed", "levels": [0, 2], "when": "kind == 3"},
+  {"shape": "cyl", "size": ["w * 0.362", 0.003, "w * 0.362"], "at": [0, 0.002, 0], "material": "well", "levels": [0, 1], "when": "kind == 3"},
+  {"shape": "cyl", "size": ["w * 0.22", 0.003, "w * 0.22"], "at": [0, 0.0045, 0], "material": "lamp_strip", "levels": [0, 2], "when": "kind == 3"},
+  {"shape": "cyl", "size": ["w * 0.36", 0.002, "w * 0.36"], "at": [0, 0.0095, 0], "material": "glass", "levels": [0, 1], "when": "kind == 3"},
+  {"shape": "cyl", "size": [0.005, 0.002, 0.005], "at": ["w * 0.43 * cos(i * 90 + 45)", 0.0135, "w * 0.43 * sin(i * 90 + 45)"], "count": 4, "material": "steel", "levels": [0, 0], "when": "kind == 3"}
+ ],
+ "lights": [
+  {"at": [0, "kind == 0 ? h - 0.09 : kind == 1 ? h - 0.09 : kind == 2 ? 0.165 + 0.14 * se : 0.06", "kind == 1 ? w * 0.7 : kind == 2 ? 0.05 + 0.12 * ce : kind == 0 ? 0.05 : 0"], "lumens": "kind == 2 ? 500 : 250", "kelvin": "tone == 0 ? 2700 : 4000", "cone": "kind == 2 ? 38 : kind == 3 ? 60 : 360", "turn": ["kind == 2 ? -90 - tilt : kind == 3 ? 180 : 0", 0, 0]}
+ ]
+}

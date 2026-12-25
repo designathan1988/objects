@@ -1,0 +1,147 @@
+{
+ "gate": {
+  "shot": {
+   "open": {
+    "leaf": 0.35
+   }
+  }
+ },
+ "car_gate": {
+  "shot": {
+   "open": {
+    "leaf:0": 0.3
+   }
+  }
+ },
+ "boom_gate": {
+  "shot": {
+   "open": {
+    "arm": 0.12
+   },
+   "on": true
+  }
+ },
+ "turnstile": {
+  "shot": {
+   "azimuth": 38,
+   "on": true
+  }
+ },
+ "guard_booth": {
+  "shot": {
+   "open": {
+    "door": 0.4
+   },
+   "azimuth": 36
+  }
+ },
+ "lamp": {
+  "shot": {
+   "on": true
+  }
+ },
+ "garden_light": {
+  "shot": {
+   "on": true
+  }
+ },
+ "bin": {
+  "shot": {
+   "open": {
+    "lid": 0.3
+   },
+   "margin": 1.45,
+   "azimuth": 36
+  }
+ },
+ "bin_store": {
+  "shot": {
+   "open": {
+    "door:0": 0.8,
+    "door:2": 0.4
+   }
+  }
+ },
+ "stall": {
+  "values": {
+   "kind": "access"
+  },
+  "shot": {
+   "raise": 48,
+   "azimuth": 14
+  }
+ },
+ "parking_area": {
+  "shot": {
+   "raise": 45,
+   "azimuth": 20
+  }
+ },
+ "carport": {
+  "shot": {
+   "raise": 12,
+   "on": true
+  }
+ },
+ "bike_shelter": {
+  "shot": {
+   "raise": 13
+  }
+ },
+ "wheel_stop": {
+  "shot": {
+   "raise": 24
+  }
+ },
+ "speed_bump": {
+  "shot": {
+   "raise": 28
+  }
+ },
+ "dock": {
+  "shot": {
+   "azimuth": -32,
+   "raise": 24,
+   "open": {
+    "plate": 0.7,
+    "lip": 1
+   }
+  }
+ },
+ "drain": {
+  "shot": {
+   "raise": 42,
+   "open": {
+    "grate": 0.35
+   }
+  }
+ },
+ "mailbox": {
+  "shot": {
+   "azimuth": 38,
+   "open": {
+    "flap": 0.6,
+    "flag": 1
+   },
+   "margin": 1.2
+  }
+ },
+ "ev_charger": {
+  "shot": {
+   "on": true
+  }
+ },
+ "drinking_fountain": {
+  "shot": {
+   "raise": 22
+  }
+ },
+ "yard_hydrant": {
+  "shot": {
+   "azimuth": 28,
+   "open": {
+    "cap:1": 1
+   }
+  }
+ }
+}

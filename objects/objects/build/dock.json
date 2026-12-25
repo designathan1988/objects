@@ -1,0 +1,74 @@
+{
+ "id": "dock",
+ "name": {"pt": "Doca de carga", "en": "Loading dock"},
+ "group": "build.lot_access",
+ "place": "ground",
+ "source": "Medidas de mercado: plataforma de 1,20 a 1,30 m para carreta e de 20 a 50 cm para furgão, niveladora de 1,80 x 2,00 m, batentes de borracha de 25 x 45 x 10 cm, um vão a cada 3,30 a 4,00 m, degrau de até 18 cm (NBR 9050), balizadores de 1,00 m",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 3, "back": 1},
+ "over": "posts || steps && h > 0.45 ? 1 : 0.03",
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 3.4, "max": 20, "step": 0.001, "default": 3.6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.2, "max": 1.4, "step": 0.001, "default": 0.32, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 4, "max": 14, "step": 0.001, "default": 9, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "leveller", "name": {"pt": "Niveladora", "en": "Dock leveller"}, "type": "switch", "default": true},
+  {"id": "steps", "name": {"pt": "Escada", "en": "Steps"}, "type": "switch", "default": true},
+  {"id": "posts", "name": {"pt": "Balizadores", "en": "Protective posts"}, "type": "switch", "default": true},
+  {"id": "marks", "name": {"pt": "Pintura de segurança", "en": "Safety paint"}, "type": "switch", "default": true},
+  {"id": "stone", "name": {"pt": "Plataforma", "en": "Platform"}, "type": "material", "kinds": ["stone", "wall"], "default": "concrete_fair"},
+  {"id": "plate", "name": {"pt": "Chapa da niveladora", "en": "Leveller plate"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_tread"}
+ ],
+ "let": [
+  {"id": "ns", "is": "ceil(h / 0.18)"},
+  {"id": "run", "is": "steps ? (ns - 1) * 0.3 : 0"},
+  {"id": "nt", "is": "steps ? 0.95 : 0"},
+  {"id": "zf", "is": "d / 2 - 0.1"},
+  {"id": "nb", "is": "max(1, floor((w - nt) / 3.2))"},
+  {"id": "lw", "is": "min(1.8, (w - nt) / nb - 0.7)"},
+  {"id": "lp", "is": "min(2, d * 0.4)"},
+  {"id": "sk", "is": "min(h - 0.015, 0.3)"},
+  {"id": "lip", "is": "min(h - 0.05, 0.4)"},
+  {"id": "bh", "is": "min(h - 0.06, 0.45)"},
+  {"id": "nj", "is": "max(2, round(d / 3))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", "h", "d - run - 0.1"], "at": [0, 0, "-d / 2 + (d - run - 0.1) / 2"], "joined": true, "hide": ["bottom", "front"], "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - nt", "h", "run"], "at": ["nt / 2", 0, "zf - run / 2"], "joined": true, "hide": ["bottom", "back"], "when": "run > 0", "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", "h - 0.002", 0.004], "at": [0, 0, "zf - run - 0.0022"], "joined": true, "hide": ["bottom", "back"], "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.02", 0.0015, 0.008], "at": [0, "h", "-d / 2 + (d - run - 0.1) * (i + 1) / nj"], "count": "nj - 1", "hide": ["bottom"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - nt - 0.004", 0.1, 0.012], "at": ["nt / 2", "h - 0.099", "zf - 0.004"], "round": 0.002, "material": "galvanised", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - nt - 0.004", 0.012, 0.1], "at": ["nt / 2", "h - 0.01", "zf - 0.05"], "hide": ["front"], "material": "galvanised", "levels": [0, 2]},
+  {"shape": "box", "size": ["nt - 0.01", "h * (ns - i - 1) / ns", 0.3], "at": ["-w / 2 + nt / 2 - 0.005", 0, "zf - run + 0.3 * (i + 0.5)"], "count": "ns - 1", "joined": true, "hide": ["bottom", "back"], "material": "stone", "levels": [0, 2], "when": "steps"},
+  {"shape": "box", "size": ["nt - 0.02", 0.002, 0.04], "at": ["-w / 2 + nt / 2 - 0.005", "h * (ns - i - 1) / ns", "zf - run + 0.3 * (i + 1) - 0.025"], "count": "marks ? ns - 1 : 0", "hide": ["bottom"], "material": "safety_yellow", "levels": [0, 1], "when": "steps"},
+  {"shape": "tube", "path": [[0, 0, "0.1"], [0, 0.92, "0.1"], [0, "h + 0.92", "-run - 0.05"], [0, "h + 0.92", "-run - 0.4"], [0, "h", "-run - 0.4"]], "at": ["-w / 2 + 0.05", 0, "zf - 0.2"], "radius": 0.019, "bend": 0.08, "when": "(h > 0.45) && (steps)", "material": "galvanised", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.045, 0.008, 0.045], "at": ["-w / 2 + 0.05", "i == 0 ? 0 : h", "i == 0 ? zf - 0.1 : zf - 0.6 - run"], "count": "h > 0.45 ? 2 : 0", "round": 0.002, "material": "galvanised", "levels": [0, 0], "when": "steps"},
+  {"shape": "box", "size": ["lw", 0.012, "lp"], "at": ["(w / 2 - (w - nt) + (w - nt) / nb * (i + 0.5))", "h + 0.003", "zf - lp / 2"], "count": "nb", "round": 0.002, "moves": "plate", "material": "plate", "levels": [0, 2], "when": "leveller"},
+  {"shape": "box", "size": [0.012, "sk", "lp - 0.02"], "at": ["(w / 2 - (w - nt) + (w - nt) / nb * (floor(i / 2) + 0.5)) + (i % 2 == 0 ? -1 : 1) * (lw / 2 - 0.02)", "h + 0.002 - sk", "zf - lp / 2 - 0.012"], "count": "nb * 2", "moves": "plate", "material": "galvanised", "levels": [0, 1], "when": "leveller"},
+  {"shape": "box", "size": ["lw - 0.05", "sk", 0.012], "at": ["(w / 2 - (w - nt) + (w - nt) / nb * (i + 0.5))", "h + 0.002 - sk", "zf - 0.02"], "count": "nb", "moves": "plate", "material": "galvanised", "levels": [0, 1], "when": "leveller"},
+  {"shape": "box", "size": [0.05, 0.0015, "lp - 0.04"], "at": ["(w / 2 - (w - nt) + (w - nt) / nb * (floor(i / 2) + 0.5)) + (i % 2 == 0 ? -1 : 1) * (lw / 2 - 0.035)", "h + 0.0152", "zf - lp / 2"], "count": "marks ? nb * 2 : 0", "hide": ["bottom"], "moves": "plate", "material": "safety_yellow", "levels": [0, 1], "when": "leveller"},
+  {"shape": "cyl", "size": [0.014, 0.12, 0.014], "at": ["(w / 2 - (w - nt) + (w - nt) / nb * (floor(i / 5) + 0.5)) - lw / 2 + 0.2 + (lw - 0.4) * (i % 5) / 4", "(h + 0.004) - (0.12) / 2", "zf - lp - 0.012"], "turn": [0, 0, 90], "count": "nb * 5", "material": "galvanised", "levels": [0, 0], "when": "leveller"},
+  {"shape": "box", "size": ["lw - 0.1", "lip", 0.018], "at": ["(w / 2 - (w - nt) + (w - nt) / nb * (i + 0.5))", "h - 0.012 - lip", "zf + 0.022"], "count": "nb", "round": 0.003, "moves": "lip", "material": "plate", "levels": [0, 2], "when": "leveller"},
+  {"shape": "cyl", "size": [0.013, "lw - 0.1", 0.013], "at": ["(w / 2 - (w - nt) + (w - nt) / nb * (i + 0.5))", "(h - 0.002) - (lw - 0.1) / 2", "zf + 0.016"], "turn": [0, 0, 90], "count": "nb", "moves": "lip", "material": "galvanised", "levels": [0, 1], "when": "leveller"},
+  {"shape": "box", "size": [0.24, "bh", 0.092], "at": ["(w / 2 - (w - nt) + (w - nt) / nb * (floor(i / 2) + 0.5)) + (i % 2 == 0 ? -1 : 1) * (lw / 2 + 0.16)", "h - bh - 0.03", "zf + 0.05"], "count": "nb * 2", "round": 0.012, "material": "rubber", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.013, 0.006, 0.013], "at": ["(w / 2 - (w - nt) + (w - nt) / nb * (floor(i / 4) + 0.5)) + (i % 2 == 0 ? -1 : 1) * (lw / 2 + 0.16)", "h - 0.03 - bh * (i % 4 < 2 ? 0.25 : 0.75) - 0.003", "zf + 0.097"], "count": "nb * 4", "turn": [90, 0, 0], "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - nt - 0.12 - (leveller ? nb * lw : 0)", 0.002, 0.1], "at": ["nt / 2", "h", "zf - 0.16"], "hide": ["bottom"], "when": "(!leveller) && (marks)", "material": "safety_yellow", "levels": [0, 2]},
+  {"shape": "box", "size": ["((w - nt) / nb - lw) / 2 - 0.03", 0.002, 0.1], "at": ["(w / 2 - (w - nt) + (w - nt) / nb * (floor(i / 2) + 0.5)) + (i % 2 == 0 ? -1 : 1) * ((w - nt) / nb + lw) / 4", "h", "zf - 0.16"], "count": "leveller ? nb * 2 : 0", "hide": ["bottom"], "material": "safety_yellow", "levels": [0, 2], "when": "marks"},
+  {"shape": "box", "size": [0.1, 0.002, "d - 0.5 - (i == 0 ? run : 0)"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.1)", "h", "-0.16 - (i == 0 ? run / 2 : 0)"], "count": 2, "hide": ["bottom"], "material": "safety_yellow", "levels": [0, 2], "when": "marks"},
+  {"shape": "cyl", "size": [0.07, 0.92, 0.07], "at": ["(w / 2 - (w - nt) + (w - nt) / nb * (floor(i / 2) + 0.5)) + (i % 2 == 0 ? -1 : 1) * min(lw / 2 + 0.22, (w - nt) / nb / 2 - 0.12)", "h", "zf - lp - 0.35"], "count": "nb * 2", "material": "safety_yellow", "levels": [0, 2], "when": "posts"},
+  {"shape": "lathe", "points": [[0.07, 0], [0.06, 0.03], [0.035, 0.05], [0, 0.058]], "at": ["(w / 2 - (w - nt) + (w - nt) / nb * (floor(i / 2) + 0.5)) + (i % 2 == 0 ? -1 : 1) * min(lw / 2 + 0.22, (w - nt) / nb / 2 - 0.12)", "h + 0.92", "zf - lp - 0.35"], "count": "nb * 2", "material": "safety_yellow", "levels": [0, 1], "when": "posts"},
+  {"shape": "cyl", "size": [0.0712, 0.1, 0.0712], "at": ["(w / 2 - (w - nt) + (w - nt) / nb * (floor(i / 4) + 0.5)) + (i % 2 == 0 ? -1 : 1) * min(lw / 2 + 0.22, (w - nt) / nb / 2 - 0.12)", "h + (i % 4 < 2 ? 0.45 : 0.7)", "zf - lp - 0.35"], "count": "nb * 4", "hide": ["top", "bottom"], "material": "rubber", "levels": [0, 2], "when": "posts"},
+  {"shape": "cyl", "size": [0.11, 0.012, 0.11], "at": ["(w / 2 - (w - nt) + (w - nt) / nb * (floor(i / 2) + 0.5)) + (i % 2 == 0 ? -1 : 1) * min(lw / 2 + 0.22, (w - nt) / nb / 2 - 0.12)", "h", "zf - lp - 0.35"], "count": "nb * 2", "round": 0.003, "material": "safety_yellow", "levels": [0, 0], "when": "posts"}
+ ],
+ "moving": [
+  {"id": "plate", "name": {"pt": "Niveladora", "en": "Leveller"}, "kind": "hinge", "axis": [1, 0, 0], "each": "leveller ? nb : 0", "at": ["(w / 2 - (w - nt) + (w - nt) / nb * (i + 0.5))", "h + 0.004", "zf - lp"], "open": "-atan2(sk - 0.02, lp)", "seconds": 3, "say": {"pt": ["Levantar", "Baixar"], "en": ["Raise", "Lower"]}},
+  {"id": "lip", "name": {"pt": "Aba", "en": "Lip"}, "kind": "hinge", "axis": [1, 0, 0], "each": "leveller ? nb : 0", "at": ["(w / 2 - (w - nt) + (w - nt) / nb * (i + 0.5))", "h - 0.002", "zf + 0.016"], "open": -90, "seconds": 1.5, "on": "plate"}
+ ],
+ "anchors": [
+  {"id": "load", "kind": "stand", "at": ["(w / 2 - (w - nt) + (w - nt) / nb * (i + 0.5))", "h", "zf - 1"], "face": 0, "count": "nb"},
+  {"id": "steps", "kind": "walk", "at": ["-w / 2 + nt / 2", 0, "d / 2 + 0.4"], "face": 180, "when": "steps"}
+ ],
+ "facts": [
+  {"id": "bays", "name": {"pt": "Vãos de carga", "en": "Loading bays"}, "is": "nb", "unit": "count"},
+  {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * d", "unit": "m2"}
+ ]
+}

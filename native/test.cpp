@@ -436,6 +436,30 @@ void cases() {
     if (told(s.part, built) == "fault" || built.parts.empty()) { fail(std::string(s.what) + ": it cannot be built"); continue; }
     for (int level = 0; level < 3; ++level) one(built, built.parts[0], level, mesh, s.what, false);
   }
+  // Plates with holes in straight rows: nothing is lost and nothing is covered twice.
+  for (int columns = 1; columns < 7; ++columns)
+    for (int rows = 1; rows < 7; ++rows) {
+      const double w = 1.0 / columns, h = 1.0 / rows;
+      std::string holes;
+      for (int i = 0; i < columns; ++i)
+        for (int j = 0; j < rows; ++j) {
+          const std::string x = std::to_string((i + 0.2) * w), y = std::to_string((j + 0.2) * h), r = std::to_string((i + 0.8) * w), t = std::to_string((j + 0.8) * h);
+          holes += (holes.empty() ? "[[" : ", [[") + x + ", " + y + "], [" + r + ", " + y + "], [" + r + ", " + t + "], [" + x + ", " + t + "]]";
+        }
+      const std::string what = "a plate with " + std::to_string(columns) + " x " + std::to_string(rows) + " holes";
+      if (told(R"~({"shape": "prism", "size": [0.1], "points": [[0, 0], [1, 0], [1, 1], [0, 1]], "holes": [)~" + holes + R"~(], "material": "a", "levels": [0, 2]})~", built) == "fault") { fail(what + ": it cannot be built"); continue; }
+      if (mesh.make(built, 1)) { fail(what + ": it cannot be drawn"); continue; }
+      double front = 0;
+      for (const Bucket& b : mesh.buckets()) {
+        const auto p = b.position.all(), n = b.normal.all();
+        const auto index = b.index.all();
+        for (std::size_t k = 0; k + 2 < index.size(); k += 3) {
+          const std::size_t a = index[k] * 3, c = index[k + 1] * 3, e = index[k + 2] * 3;
+          if (n[a + 2] > 0.9F) front += std::abs(double(p[c] - p[a]) * double(p[e + 1] - p[a + 1]) - double(p[c + 1] - p[a + 1]) * double(p[e] - p[a])) / 2;
+        }
+      }
+      if (std::abs(front - 0.64) > 1e-4) fail(what + ": " + std::to_string(front) + " of it, 0.64 wanted");
+    }
   notes.clear();  // those of the recipes come next
 }
 

@@ -771,21 +771,26 @@ static func cut(all: PackedFloat64Array, from: Array[int]) -> PackedInt32Array:
 				far = k
 		holes.append(PackedFloat64Array([all[far * 2], far, from[h], from[h + 1]]))
 	holes.sort_custom(func(a: PackedFloat64Array, b: PackedFloat64Array) -> bool: return a[0] > b[0] or (a[0] == b[0] and a[2] < b[2]))
+	var waiting: Array[Array] = []
 	for hole: PackedFloat64Array in holes:
-		loop = _bridged(all, loop, int(hole[1]), int(hole[2]), int(hole[3]))
+		var ring: Array[int] = []
+		for k: int in range(int(hole[2]), int(hole[3])):
+			ring.append(k)
+		waiting.append(ring)
+	for hole: PackedFloat64Array in holes:
+		loop = _bridged(all, loop, int(hole[1]), int(hole[2]), int(hole[3]), waiting)
+		waiting.pop_front()
 	return _clipped(all, loop)
 
 
 ## The loop with a hole joined to it, by a bridge from the hole's rightmost point to the nearest point that sees it.
-static func _bridged(all: PackedFloat64Array, loop: Array[int], far: int, first: int, end: int) -> Array[int]:
+## `waiting`: this hole and those still to come, which no bridge may cross either.
+static func _bridged(all: PackedFloat64Array, loop: Array[int], far: int, first: int, end: int, waiting: Array[Array]) -> Array[int]:
 	var n: int = loop.size()
 	var ax: float = all[far * 2]
 	var ay: float = all[far * 2 + 1]
 	var best: int = 0
 	var least: float = INF
-	var ring: Array[int] = []
-	for k: int in range(first, end):
-		ring.append(k)
 	for k: int in n:
 		var id: int = loop[k]
 		var dx: float = all[id * 2] - ax
@@ -798,7 +803,7 @@ static func _bridged(all: PackedFloat64Array, loop: Array[int], far: int, first:
 		var left: bool = _cross(all, i, id, far) >= 0.0
 		var right: bool = _cross(all, id, j, far) >= 0.0
 		if (left and right) if _cross(all, i, id, j) >= 0.0 else (left or right):
-			if not _crossed(all, loop, far, id) and not _crossed(all, ring, far, id):
+			if not _crossed(all, loop, far, id) and not waiting.any(func(ring: Array[int]) -> bool: return _crossed(all, ring, far, id)):
 				best = k
 				least = d
 	var out: Array[int] = loop.slice(0, best + 1)
@@ -810,16 +815,29 @@ static func _bridged(all: PackedFloat64Array, loop: Array[int], far: int, first:
 	return out
 
 
-## Whether a ring's edge lies across the straight from a to b.
+## Whether something of a ring stands between a and b: an edge across the way, or a corner on it.
 static func _crossed(all: PackedFloat64Array, ring: Array[int], a: int, b: int) -> bool:
+	var x: float = all[b * 2] - all[a * 2]
+	var y: float = all[b * 2 + 1] - all[a * 2 + 1]
+	var whole: float = x * x + y * y
 	for q: int in ring.size():
 		var c: int = ring[q - 1]
 		var e: int = ring[q]
-		if c == a or c == b or e == a or e == b:
+		if _same(all, c, a) or _same(all, c, b):
 			continue
-		if _cross(all, a, b, c) * _cross(all, a, b, e) < 0.0 and _cross(all, c, e, a) * _cross(all, c, e, b) < 0.0:
+		var side: float = _cross(all, a, b, c)
+		var t: float = (all[c * 2] - all[a * 2]) * x + (all[c * 2 + 1] - all[a * 2 + 1]) * y
+		if absf(side) <= 1e-9 * whole and t > 0.0 and t < whole:
+			return true
+		if _same(all, e, a) or _same(all, e, b):
+			continue
+		if side * _cross(all, a, b, e) < 0.0 and _cross(all, c, e, a) * _cross(all, c, e, b) < 0.0:
 			return true
 	return false
+
+
+static func _same(p: PackedFloat64Array, a: int, b: int) -> bool:
+	return p[a * 2] == p[b * 2] and p[a * 2 + 1] == p[b * 2 + 1]
 
 
 ## Cuts ears off a loop until nothing is left.

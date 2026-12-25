@@ -1,0 +1,49 @@
+{
+ "id": "high_bay",
+ "name": {"pt": "Luminária industrial", "en": "High bay light"},
+ "group": "interior.lighting",
+ "place": "ceiling",
+ "source": "Medidas de mercado: luminária para pé-direito de 5 a 12 m: 100 a 200 W com 13.000 a 28.000 lm, corpo de alumínio com aletas de 25 a 45 cm, gancho e cabo de segurança, uma a cada 5 a 8 m",
+ "box": ["w", "h", "w"],
+ "rest": "ceiling",
+ "params": [
+  {"id": "w", "name": {"pt": "Diâmetro", "en": "Diameter"}, "type": "length", "unit": "m", "min": 0.26, "max": 0.7, "step": 0.001, "default": 0.38, "handle": {"axis": "r", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura total com a corrente", "en": "Total drop"}, "type": "length", "unit": "m", "min": 0.42, "max": 3, "step": 0.001, "default": 0.75, "handle": {"axis": "y", "still": "top"}},
+  {"id": "form", "name": {"pt": "Tipo", "en": "Type"}, "type": "choice", "default": "ufo", "options": [{"id": "ufo", "name": {"pt": "Disco com aletas", "en": "Finned disc"}}, {"id": "bell", "name": {"pt": "Campânula de alumínio", "en": "Aluminium bell"}}]},
+  {"id": "lumens", "name": {"pt": "Força da luz", "en": "Brightness"}, "type": "number", "unit": "lm", "min": 4000, "max": 30000, "step": 500, "default": 15000},
+  {"id": "kelvin", "name": {"pt": "Temperatura da luz", "en": "Colour temperature"}, "type": "number", "unit": "K", "min": 2200, "max": 6500, "step": 100, "default": 5000},
+  {"id": "metal", "name": {"pt": "Corpo", "en": "Body"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite"}
+ ],
+ "let": [
+  {"id": "r1", "is": "w / 2"},
+  {"id": "bt", "is": "clamp(w * 0.55, 0.16, 0.34)"},
+  {"id": "ht", "is": "form == 0 ? 0.111 : bt + 0.15"}
+ ],
+ "parts": [
+  {"shape": "lathe", "points": [["r1 - 0.012", 0.004], ["r1 - 0.012", 0], ["r1", 0, 0.004], ["r1", 0.03, 0.006], ["r1 - 0.02", 0.036], ["r1 * 0.5", 0.036], ["r1 * 0.42", 0.05], ["r1 * 0.42", 0.105, 0.012], [0, 0.112]], "at": [0, 0, 0], "material": "metal", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "prism", "size": [0.0032], "points": [["r1 * 0.4", 0.034], ["r1 - 0.014", 0.034], ["r1 - 0.02", 0.05, 0.006], ["r1 * 0.46", 0.094, 0.01], ["r1 * 0.4", 0.094]], "at": [0, 0, 0], "count": "clamp(round(w * 60), 14, 36)", "turn": [0, "i * 360 / clamp(round(w * 60), 14, 36)", 0], "material": "metal", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "cyl", "size": ["r1 - 0.013", 0.004, "r1 - 0.013"], "at": [0, 0.0025, 0], "material": "glass_frosted", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "cyl", "size": ["r1 - 0.0135", 0.003, "r1 - 0.0135"], "at": [0, 0.0072, 0], "material": "lamp_cool", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "cyl", "size": ["r1 * 0.24", 0.003, "r1 * 0.24"], "at": [0, -0.0002, 0], "round": 0.001, "material": "metal", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "cyl", "size": [0.0045, 0.004, 0.0045], "at": ["(r1 - 0.006) * cos(i * 60)", -0.0028, "(r1 - 0.006) * sin(i * 60)"], "count": 6, "material": "steel", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "cyl", "size": [0.0075, 0.004, 0.0075], "at": ["r1 * 0.12 * cos(i * 120)", 0.1095, "r1 * 0.12 * sin(i * 120)"], "count": 3, "material": "steel", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "lathe", "points": [["r1", 0], ["r1 + 0.002", 0.006], ["r1 - 0.002", 0.008], ["r1 * 0.86", "r1 * 0.55", "r1 * 0.5"], [0.07, "bt - 0.02"], [0.07, "bt"]], "at": [0, 0, 0], "material": "steel_brushed", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "lathe", "points": [[0, "bt - 0.026"], [0.066, "bt - 0.026"], ["r1 * 0.86 - 0.004", "r1 * 0.55", "r1 * 0.5"], ["r1 - 0.003", 0.002]], "at": [0, 0, 0], "material": "alu_white", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "cyl", "size": [0.074, 0.15, 0.074], "at": [0, "bt - 0.012", 0], "round": 0.006, "material": "metal", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": [0.0035, 0.12, 0.02], "at": ["0.081 * cos(i * 18)", "bt + 0.002", "0.081 * sin(i * 18)"], "count": 20, "turn": [0, "90 - i * 18", 0], "material": "metal", "levels": [0, 0], "when": "form == 1"},
+  {"shape": "cyl", "size": ["0.06", 0.004, "0.06"], "at": [0, "bt - 0.032", 0], "material": "lamp_cool", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "cyl", "size": [0.012, 0.016, 0.012], "at": [0, "bt + 0.136", 0], "material": "steel", "levels": [0, 0], "when": "form == 1"},
+  {"shape": "tube", "path": [[0, 0, 0], [0, 0.025, 0], [0.02, 0.045, 0], [0, 0.065, 0], [-0.016, 0.05, 0]], "at": [0, "ht", 0], "radius": 0.005, "bend": 0.014, "material": "steel", "levels": [0, 1]},
+  {"shape": "tube", "path": [[-0.0075, -0.019, 0], [0.0075, -0.019, 0], [0.0075, 0.019, 0], [-0.0075, 0.019, 0], [-0.0075, -0.019, 0]], "at": [0, "ht + 0.06 + ((h - ht - 0.08) / max(1, round((h - ht - 0.08) / 0.033))) * (i + 0.5)", 0], "radius": 0.002, "section": "square", "count": "max(1, round((h - ht - 0.08) / 0.033))", "turn": [0, "i % 2 * 90 + 20", 0], "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.003, "h - ht - 0.07", 0.003], "at": [0, "ht + 0.065", 0], "material": "steel", "levels": [1, 2]},
+  {"shape": "box", "size": [0.08, 0.006, 0.05], "at": [0, "h - 0.006", 0], "round": 0.001, "material": "steel", "levels": [0, 1]},
+  {"shape": "tube", "path": [[0, 0, 0], [0, -0.018, 0]], "at": [0, "h - 0.004", 0], "radius": 0.005, "material": "steel", "levels": [0, 0]},
+  {"shape": "tube", "path": [["form == 0 ? 0.03 : 0.045", "ht - 0.006", 0.01], ["0.06", "ht + 0.06", 0.02], ["0.02", "(h + ht) / 2", 0.022], [0.025, "h - 0.003", 0.012]], "at": [0, 0, 0], "radius": 0.005, "bend": 0.08, "material": "plastic_black", "levels": [0, 1]}
+ ],
+ "lights": [
+  {"at": [0, -0.03, 0], "lumens": "lumens", "kelvin": "kelvin", "cone": "form == 0 ? 110 : 80"}
+ ],
+ "facts": [
+  {"id": "watt", "name": {"pt": "Consumo com LED (140 lm por watt)", "en": "LED power (140 lm per watt)"}, "is": "(lumens) / 140", "unit": "W"}
+ ]
+}

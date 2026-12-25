@@ -1,0 +1,55 @@
+{
+ "id": "wall_lamp",
+ "name": {"pt": "Arandela", "en": "Wall lamp"},
+ "group": "interior.lighting",
+ "place": "wall",
+ "source": "Medidas de mercado: arandela de 10 a 25 cm de largura que avança 10 a 25 cm, a 1,60-1,80 m do piso no corredor e a 1,10-1,30 m ao lado da cama; 300 a 800 lm",
+ "box": ["w", "h", "d"],
+ "against": "inside",
+ "mount": 1.6,
+ "over": 0.02,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.08, "max": 0.4, "step": 0.001, "default": 0.16, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.16, "max": 0.6, "step": 0.001, "default": 0.28, "handle": {"axis": "y", "still": "top"}},
+  {"id": "d", "name": {"pt": "Avanço da parede", "en": "Reach"}, "type": "length", "unit": "m", "min": 0.09, "max": 0.45, "step": 0.001, "default": 0.2, "handle": {"axis": "z", "still": "back"}},
+  {"id": "form", "name": {"pt": "Tipo", "en": "Type"}, "type": "choice", "default": "shade", "options": [{"id": "shade", "name": {"pt": "Cúpula em braço", "en": "Shade on an arm"}}, {"id": "updown", "name": {"pt": "Facho para cima e para baixo", "en": "Up and down light"}}, {"id": "globe", "name": {"pt": "Globo", "en": "Globe"}}]},
+  {"id": "lumens", "name": {"pt": "Força da luz", "en": "Brightness"}, "type": "number", "unit": "lm", "min": 100, "max": 1500, "step": 50, "default": 450},
+  {"id": "kelvin", "name": {"pt": "Temperatura da luz", "en": "Colour temperature"}, "type": "number", "unit": "K", "min": 2200, "max": 6500, "step": 100, "default": 2700},
+  {"id": "shade", "name": {"pt": "Cúpula", "en": "Shade"}, "type": "material", "kinds": ["fabric", "metal", "paint"], "default": "shade_cloth", "when": "form == 0"},
+  {"id": "globe", "name": {"pt": "Globo", "en": "Globe"}, "type": "material", "kinds": ["glass"], "default": "opal_glass", "when": "form == 2"},
+  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass"}
+ ],
+ "let": [
+  {"id": "r1", "is": "min(w / 2, d / 2 - 0.012)"},
+  {"id": "sh", "is": "min(h - 0.05, r1 * 1.5)"},
+  {"id": "rg", "is": "min(min(w / 2, d / 2 - 0.012), (h - 0.034) / 3)"},
+  {"id": "sz_", "is": "form == 2 ? d / 2 - rg : d / 2 - r1"},
+  {"id": "rt", "is": "min(w / 2, d / 2 - 0.012) - 0.003"},
+  {"id": "uz", "is": "d / 2 - rt - 0.003"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["form == 1 ? min(0.07, w * 0.7) : 0.075", "form == 1 ? h * 0.6 : 0.13", 0.014], "at": [0, "form == 1 ? h * 0.2 : form == 0 ? 0 : max(0, rg - 0.065)", "(-d / 2) + 0.007"], "round": 0.004, "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, 0.065, "(-d / 2) + 0.012"], [0, 0.065, "sz_"], [0, "h - sh * 0.45", "sz_"]], "at": [0, 0, 0], "radius": 0.0065, "bend": 0.035, "material": "metal", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "lathe", "points": [["r1", 0], ["r1 * 0.68", "sh"], ["r1 * 0.68 - 0.002", "sh"], ["r1 - 0.002", 0]], "at": [0, "h - sh", "sz_"], "material": "shade", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "lathe", "points": [["r1 + 0.001", 0], ["r1 - 0.002", 0.006], ["r1 - 0.004", 0]], "at": [0, "h - sh", "sz_"], "material": "metal", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "tube", "path": [[0, 0, 0], ["r1 * 0.68 - 0.001", "sh * 0.4 - 0.005", 0]], "at": [0, "h - sh * 0.4", "sz_"], "radius": 0.0016, "count": 3, "turn": [0, "i * 120", 0], "material": "metal", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "cyl", "size": [0.013, 0.035, 0.013], "at": [0, "h - sh * 0.86", "sz_"], "material": "metal", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "ball", "size": ["min(0.024, r1 * 0.4)"], "at": [0, "h - sh * 0.48", "sz_"], "material": "bulb_warm", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "cyl", "size": [0.012, 0.006, 0.012], "at": [0, 0.033, "(-d / 2) + 0.0145"], "turn": [90, 0, 0], "round": 0.0015, "material": "metal", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "box", "size": [0.02, 0.05, "d / 2 - r1 * 0.5"], "at": [0, "h / 2 - 0.025", "(-d / 2) + 0.012 + (d / 2 - r1 * 0.5) / 2"], "round": 0.002, "material": "metal", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "lathe", "points": [["rt", 0.0], ["rt + 0.003", 0.0], ["rt + 0.003", "h"], ["rt", "h"], ["rt", "h - 0.03"], [0, "h - 0.03"]], "at": [0, 0, "uz"], "material": "metal", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "lathe", "points": [[0, 0.03], ["rt", 0.03], ["rt", 0.0]], "at": [0, 0, "uz"], "material": "metal", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "cyl", "size": ["rt - 0.004", 0.003, "rt - 0.004"], "at": [0, "i == 0 ? 0.0265 : h - 0.0295", "uz"], "count": 2, "material": "lamp_strip", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "tube", "path": [[0, "h * 0.5", "(-d / 2) + 0.012"], [0, "h * 0.5", "sz_"], [0, "h * 0.5 + 0.03", "sz_"]], "at": [0, "rg - h * 0.5", 0], "radius": 0.007, "bend": 0.02, "material": "metal", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "lathe", "points": [[0, 0], [0.03, 0.006], [0.036, 0.022], [0.033, 0.022], [0, 0.012]], "at": [0, "rg + 0.028", "sz_"], "material": "metal", "levels": [0, 1], "when": "form == 2"},
+  {"shape": "ball", "size": ["rg"], "at": [0, "rg * 2 + 0.032", "sz_"], "material": "globe", "levels": [0, 2], "when": "form == 2"}
+ ],
+ "lights": [
+  {"at": [0, "form == 0 ? h - sh * 0.5 : h - rg", "sz_"], "lumens": "lumens", "kelvin": "kelvin", "when": "form != 1"},
+  {"at": [0, "i == 0 ? -0.02 : h + 0.02", "uz"], "lumens": "lumens / 2", "kelvin": "kelvin", "cone": 70, "turn": ["i == 0 ? 0 : 180", 0, 0], "count": 2, "when": "form == 1"}
+ ],
+ "facts": [
+  {"id": "watt", "name": {"pt": "Consumo com LED (100 lm por watt)", "en": "LED power (100 lm per watt)"}, "is": "(lumens) / 100", "unit": "W"}
+ ]
+}

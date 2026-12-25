@@ -1,0 +1,101 @@
+{
+ "ceiling_lamp": {
+  "shot": {
+   "raise": -18,
+   "on": true
+  }
+ },
+ "pendant": {
+  "values": {
+   "many": 3
+  },
+  "shot": {
+   "raise": -16,
+   "azimuth": 24,
+   "on": true
+  }
+ },
+ "chandelier": {
+  "shot": {
+   "raise": -4,
+   "on": true
+  }
+ },
+ "track_light": {
+  "shot": {
+   "raise": -18,
+   "azimuth": 28,
+   "on": true,
+   "margin": 1.0
+  }
+ },
+ "linear_light": {
+  "shot": {
+   "raise": -24,
+   "azimuth": 30,
+   "on": true
+  }
+ },
+ "tube_light": {
+  "shot": {
+   "raise": -28,
+   "azimuth": 34,
+   "on": true
+  }
+ },
+ "high_bay": {
+  "shot": {
+   "raise": -24,
+   "on": true
+  }
+ },
+ "downlight": {
+  "shot": {
+   "raise": -34,
+   "azimuth": 24,
+   "on": true
+  }
+ },
+ "wall_lamp": {
+  "shot": {
+   "raise": 8,
+   "azimuth": 36,
+   "on": true
+  }
+ },
+ "table_lamp": {
+  "shot": {
+   "raise": 12,
+   "on": true
+  }
+ },
+ "desk_lamp": {
+  "shot": {
+   "raise": 14,
+   "azimuth": 62,
+   "on": true
+  }
+ },
+ "led_strip": {
+  "values": {
+   "w": 1.2
+  },
+  "shot": {
+   "raise": 12,
+   "azimuth": 24,
+   "on": true,
+   "mood": "night"
+  }
+ },
+ "string_lights": {
+  "values": {
+   "w": 2.2
+  },
+  "shot": {
+   "raise": 4,
+   "azimuth": 14,
+   "on": true,
+   "mood": "night"
+  }
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "id": "drain",
+ "name": {"pt": "Grelha de drenagem", "en": "Drain grate"},
+ "group": "build.lot_access",
+ "place": "ground",
+ "source": "Medidas de mercado: ralo de 15 x 15 a 40 x 40 cm e canaleta de 13 a 30 cm de largura em módulos de 50 cm, vão de até 1,5 cm entre barras (NBR 9050), grelha de 1 a 2 cm de ferro ou inox; a caixa fica abaixo do piso",
+ "box": ["w", "h", "d"],
+ "below": "h",
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.15, "max": 8, "step": 0.001, "default": 0.32, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.12, "max": 0.6, "step": 0.001, "default": 0.32, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura da caixa", "en": "Channel depth"}, "type": "length", "unit": "m", "min": 0.05, "max": 0.4, "step": 0.001, "default": 0.08, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "style", "name": {"pt": "Grelha", "en": "Grate"}, "type": "choice", "default": "bars", "options": [{"id": "bars", "name": {"pt": "Barras", "en": "Bars"}}, {"id": "grid", "name": {"pt": "Quadriculada", "en": "Grid"}}, {"id": "slots", "name": {"pt": "Chapa com rasgos", "en": "Slotted plate"}}]},
+  {"id": "rim", "name": {"pt": "Moldura de concreto", "en": "Concrete surround"}, "type": "switch", "default": true},
+  {"id": "metal", "name": {"pt": "Grelha", "en": "Grate"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised"},
+  {"id": "stone", "name": {"pt": "Moldura", "en": "Surround"}, "type": "material", "kinds": ["stone", "wall"], "default": "concrete_fair", "when": "rim"}
+ ],
+ "let": [
+  {"id": "lift", "is": "0.0175"},
+  {"id": "rw", "is": "rim ? clamp(d * 0.12, 0.02, 0.05) : 0"},
+  {"id": "ed", "is": "rw + 0.012"},
+  {"id": "gd", "is": "d - 2 * ed"},
+  {"id": "nm", "is": "max(1, round((w - 2 * ed) / 0.5))"},
+  {"id": "mw", "is": "(w - 2 * ed) / nm"},
+  {"id": "nr", "is": "max(2, min(floor(500 / nm), round((mw - 0.024) / (style == 2 ? 0.032 : 0.02)) - 1))"},
+  {"id": "nq", "is": "style == 0 ? 2 : max(2, round((gd - 0.024) / 0.022) - 1)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w - 0.02", "h - lift - 0.002", "d - 0.02"], "at": [0, "-(h - lift)", 0], "joined": true, "hide": ["top"], "material": "concrete_dark", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 2 * ed", 0.0015, "d - 2 * ed"], "at": [0, 0, 0], "hide": ["bottom"], "material": "well", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", "lift - 0.002", "rw"], "at": [0, 0, "(i == 0 ? -1 : 1) * (d / 2 - rw / 2)"], "count": 2, "round": 0.004, "joined": true, "hide": ["bottom"], "material": "stone", "levels": [0, 2], "when": "rim"},
+  {"shape": "box", "size": ["rw", "lift - 0.002", "d - 2 * rw"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - rw / 2)", 0, 0], "count": 2, "round": 0.004, "joined": true, "hide": ["bottom"], "material": "stone", "levels": [0, 2], "when": "rim"},
+  {"shape": "box", "size": ["w - 2 * rw", "lift", "ed - rw"], "at": [0, 0, "(i == 0 ? -1 : 1) * (d / 2 - (ed + rw) / 2)"], "count": 2, "round": 0.001, "hide": ["bottom"], "grain": "x", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["ed - rw", "lift", "d - 2 * ed"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - (ed + rw) / 2)", 0, 0], "count": 2, "round": 0.001, "hide": ["bottom"], "grain": "z", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["mw - 0.004", 0.0125, 0.01], "at": ["(-w / 2 + ed + mw * (floor(i / 2) + 0.5))", 0.003, "(i % 2 == 0 ? -1 : 1) * (gd / 2 - 0.007)"], "count": "nm * 2", "moves": "grate", "grain": "x", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.01, 0.0125, "gd - 0.024"], "at": ["(-w / 2 + ed + mw * (floor(i / 2) + 0.5)) + (i % 2 == 0 ? -1 : 1) * (mw / 2 - 0.007)", 0.003, 0], "count": "nm * 2", "moves": "grate", "grain": "z", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.006, 0.012, "gd - 0.024"], "at": ["(-w / 2 + ed + mw * (floor(i / nr) + 0.5)) + (mw - 0.024) * ((i % nr + 1) / (nr + 1) - 0.5)", 0.003, 0], "count": "style < 2 ? nm * nr : 0", "moves": "grate", "hide": ["front", "back"], "grain": "z", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["mw - 0.024", "style == 0 ? 0.006 : 0.0112", 0.006], "at": ["(-w / 2 + ed + mw * (floor(i / nq) + 0.5))", "0.0032", "(gd - 0.024) * ((i % nq + 1) / (nq + 1) - 0.5)"], "count": "style < 2 ? nm * nq : 0", "moves": "grate", "hide": ["left", "right"], "grain": "x", "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": ["(mw - 0.024) / nr - 0.012", 0.009, "gd - 0.024"], "at": ["(-w / 2 + ed + mw * (floor(i / nr) + 0.5)) + (mw - 0.024) * ((i % nr + 0.5) / nr - 0.5)", 0.006, 0], "count": "nm * nr", "moves": "grate", "grain": "z", "material": "metal", "levels": [0, 1], "when": "style == 2"},
+  {"shape": "box", "size": ["mw - 0.024", 0.0086, "gd * 0.12"], "at": ["(-w / 2 + ed + mw * (floor(i / 3) + 0.5))", 0.006, "(i % 3 - 1) * (gd - 0.024) * 0.44"], "count": "nm * 3", "moves": "grate", "grain": "z", "material": "metal", "levels": [0, 1], "when": "style == 2"},
+  {"shape": "box", "size": ["mw - 0.004", 0.011, "gd - 0.004"], "at": ["(-w / 2 + ed + mw * (i + 0.5))", 0.003, 0], "count": "nm", "moves": "grate", "hide": ["bottom", "left", "right"], "material": "metal", "levels": [2, 2]}
+ ],
+ "moving": [
+  {"id": "grate", "name": {"pt": "Grelha", "en": "Grate"}, "kind": "hinge", "axis": [1, 0, 0], "each": "nm", "at": ["(-w / 2 + ed + mw * (i + 0.5))", 0.009, "-gd / 2"], "open": -95, "seconds": 0.8}
+ ],
+ "anchors": [
+  {"id": "water", "kind": "water", "at": [0, 0, 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "modules", "name": {"pt": "Módulos", "en": "Modules"}, "is": "nm", "unit": "count"}
+ ]
+}

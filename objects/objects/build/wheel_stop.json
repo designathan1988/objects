@@ -1,0 +1,35 @@
+{
+ "id": "wheel_stop",
+ "name": {"pt": "Batente de vaga", "en": "Wheel stop"},
+ "group": "build.lot_access",
+ "place": "ground",
+ "source": "Medidas de mercado: batente de borracha ou concreto de 55 cm a 1,80 m por 15 cm de largura e 9 a 12 cm de altura, faixas amarelas refletivas, fixado por parafusos a cada 50 a 80 cm",
+ "box": ["w", "h", "d"],
+ "over": 0.03,
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.5, "max": 2.4, "step": 0.001, "default": 1.65, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.08, "max": 0.15, "step": 0.001, "default": 0.1, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.12, "max": 0.22, "step": 0.001, "default": 0.15, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "kind", "name": {"pt": "Modelo", "en": "Model"}, "type": "choice", "default": "rubber", "options": [{"id": "rubber", "name": {"pt": "Borracha", "en": "Rubber"}}, {"id": "concrete", "name": {"pt": "Concreto", "en": "Concrete"}}, {"id": "steel", "name": {"pt": "Tubo de aço", "en": "Steel tube"}}]},
+  {"id": "marks", "name": {"pt": "Faixas", "en": "Stripes"}, "type": "switch", "default": true},
+  {"id": "mark", "name": {"pt": "Cor das faixas", "en": "Stripe colour"}, "type": "material", "kinds": ["paint"], "default": "safety_yellow", "when": "marks"}
+ ],
+ "let": [
+  {"id": "rt", "is": "0.028"},
+  {"id": "ns", "is": "max(2, round(w / 0.27))"},
+  {"id": "sw", "is": "0.11"},
+  {"id": "fl", "is": "sqrt(d * d * 0.0676 + h * h * 0.49)"},
+  {"id": "nk", "is": "max(2, round(w / 0.7) + 1)"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": ["w"], "points": [["-d / 2", 0], ["d / 2", 0], ["d / 2", "h * 0.3", 0.006], ["d * 0.24", "h", 0.012], ["-d * 0.24", "h", 0.012], ["-d / 2", "h * 0.3", 0.006]], "at": [0, 0, 0], "turn": [0, -90, 0], "count": "kind < 2 ? 1 : 0", "pick": "kind", "round": 0.008, "material": ["rubber", "concrete_fair"], "levels": [0, 2]},
+  {"shape": "prism", "let": [{"id": "k", "is": "i % 2"}, {"id": "k2", "is": "floor(i / 2)"}], "size": [0.0012], "points": [["-sw * 0.5", "-fl / 2 + 0.006"], ["sw * 0.1", "-fl / 2 + 0.006"], ["sw * 0.5", "fl / 2 - 0.012"], ["-sw * 0.1", "fl / 2 - 0.012"]], "at": ["(k % 2 == 0 ? 1 : -1) * (-w / 2 + w * (k2 + 0.5) / ns)", "h * 0.65 + 0.0006", "(k % 2 == 0 ? 1 : -1) * (d * 0.37 + 0.0004)"], "count": "ns * 2", "turn": ["-atan2(d * 0.26, h * 0.7)", "k == 0 ? 0 : 180", 0], "material": "mark", "levels": [0, 2], "when": "marks && kind < 2"},
+  {"shape": "cyl", "size": [0.014, 0.002, 0.014], "at": ["-w / 2 + 0.12 + (w - 0.24) * i / (nk - 1)", "h - 0.0005", 0], "count": "kind < 2 ? nk : 0", "material": "steel", "levels": [0, 0]},
+  {"shape": "tube", "path": [["-w / 2 + rt", 0, 0], ["-w / 2 + rt", "h - rt", 0], ["w / 2 - rt", "h - rt", 0], ["w / 2 - rt", 0, 0]], "at": [0, 0, 0], "radius": "rt", "bend": 0.05, "material": "galvanised", "levels": [0, 2], "when": "kind == 2"},
+  {"shape": "box", "size": ["d - 0.01", 0.006, "d"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - d / 2)", 0, 0], "count": 2, "round": 0.001, "material": "galvanised", "levels": [0, 1], "when": "kind == 2"},
+  {"shape": "cyl", "size": [0.006, 0.008, 0.006], "at": ["-w / 2 + d / 2 + (i % 2 == 0 ? -1 : 1) * (d / 2 - 0.022)", 0.006, "0 + (i < 2 ? -1 : 1) * (d / 2 - 0.022)"], "count": 4, "material": "steel", "levels": [0, 0], "when": "kind == 2"},
+  {"shape": "cyl", "size": [0.006, 0.008, 0.006], "at": ["w / 2 - d / 2 + (i % 2 == 0 ? -1 : 1) * (d / 2 - 0.022)", 0.006, "0 + (i < 2 ? -1 : 1) * (d / 2 - 0.022)"], "count": 4, "material": "steel", "levels": [0, 0], "when": "kind == 2"},
+  {"shape": "box", "size": [0.05, "h - 2 * rt + 0.008", 0.05], "at": ["-w / 2 + d / 2 + (w - d) * (i + 1) / nk", 0, 0], "count": "nk - 1", "hide": ["top", "bottom"], "material": "galvanised", "levels": [0, 1], "when": "kind == 2"},
+  {"shape": "cyl", "size": ["rt + 0.0012", 0.1, "rt + 0.0012"], "at": ["-w / 2 + 0.16 + (w - 0.32) * i / (nk * 2 - 1)", "(h - rt) - (0.1) / 2", "0"], "turn": [0, 0, 90], "count": "marks ? nk * 2 : 0", "hide": ["top", "bottom"], "material": "mark", "levels": [0, 2], "when": "kind == 2"}
+ ]
+}

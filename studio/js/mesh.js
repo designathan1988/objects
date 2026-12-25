@@ -124,13 +124,22 @@ function puff(p, level) {
 
 // ---------------------------------------------------------------- prism
 const cross = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+/** Whether something of `rings` stands between a and b: an edge across the way, or a corner on it. */
+function blocked(a, b, all, rings) {
+  const same = (p, q) => p[0] === q[0] && p[1] === q[1], x = b[0] - a[0], y = b[1] - a[1], long = x * x + y * y;
+  for (const ring of rings) for (let k = 0; k < ring.length; k++) {
+    const c = all[ring[k]], e = all[ring[(k + 1) % ring.length]], C = cross(a, b, c); if (same(c, a) || same(c, b)) continue; const t = (c[0] - a[0]) * x + (c[1] - a[1]) * y;
+    if (Math.abs(C) <= 1e-9 * long && t > 0 && t < long) return true; if (same(e, a) || same(e, b)) continue; if (C * cross(a, b, e) < 0 && cross(c, e, a) * cross(c, e, b) < 0) return true;
+  }
+  return false;
+}
 /** Cuts an outline (anticlockwise, holes clockwise) into triangles; gives places in the list of all points, outline first. */
 export function cut(outline, holes = []) {
   const all = [...outline, ...holes.flat()]; let loop = outline.map((_, k) => k), start = outline.length;
   const parts = holes.map(h => { const ids = h.map((_, k) => start + k); start += h.length; return ids }).sort((a, b) => Math.max(...b.map(k => all[k][0])) - Math.max(...a.map(k => all[k][0])));
-  for (const ids of parts) { // a bridge from the hole's rightmost point to a point that sees it
+  for (const [at, ids] of parts.entries()) { // a bridge from the hole's rightmost point to a point that sees it
     let far = 0; ids.forEach((id, k) => { if (all[id][0] > all[ids[far]][0]) far = k }); const a = all[ids[far]]; let best = -1, least = Infinity;
-    loop.forEach((id, k) => { const b = all[id], d = Math.hypot(b[0] - a[0], b[1] - a[1]); if (d >= least) return; const i = all[loop[(k + loop.length - 1) % loop.length]], j = all[loop[(k + 1) % loop.length]]; const inside = cross(i, b, j) >= 0 ? cross(i, b, a) >= 0 && cross(b, j, a) >= 0 : cross(i, b, a) >= 0 || cross(b, j, a) >= 0; if (!inside) return; for (const ring of [loop, ids]) for (let q = 0; q < ring.length; q++) { const c = ring[q], e = ring[(q + 1) % ring.length]; if (c === id || e === id || c === ids[far] || e === ids[far]) continue; if (cross(a, b, all[c]) * cross(a, b, all[e]) < 0 && cross(all[c], all[e], a) * cross(all[c], all[e], b) < 0) return } best = k; least = d });
+    loop.forEach((id, k) => { const b = all[id], d = Math.hypot(b[0] - a[0], b[1] - a[1]); if (d >= least) return; const i = all[loop[(k + loop.length - 1) % loop.length]], j = all[loop[(k + 1) % loop.length]]; const inside = cross(i, b, j) >= 0 ? cross(i, b, a) >= 0 && cross(b, j, a) >= 0 : cross(i, b, a) >= 0 || cross(b, j, a) >= 0; if (!inside) return; if (blocked(a, b, all, [loop, ...parts.slice(at)])) return; best = k; least = d });
     if (best < 0) best = 0; loop = [...loop.slice(0, best + 1), ...ids.slice(far), ...ids.slice(0, far + 1), ...loop.slice(best)];
   }
   const out = []; let guard = loop.length * loop.length + 8, k = 0;

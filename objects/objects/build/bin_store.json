@@ -1,0 +1,67 @@
+{
+ "id": "bin_store",
+ "name": {"pt": "Abrigo de resíduos", "en": "Bin store"},
+ "group": "build.lot_access",
+ "place": "ground",
+ "source": "Resolução CONAMA 275/2001 (azul papel, vermelho plástico, verde vidro, amarelo metal, marrom orgânico, cinza rejeito); medidas de mercado: 70 a 80 cm por contentor de 120 a 240 L, 90 cm a 1,00 m de fundo, 1,40 a 1,60 m de altura, piso lavável com caimento",
+ "box": ["w", "h", "d"],
+ "clear": {"front": "bw + 0.4"},
+ "over": 0.05,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1.55, "max": 5, "step": 0.001, "default": 3.2, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.35, "max": 2.2, "step": 0.001, "default": 1.55, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.85, "max": 1.4, "step": 0.001, "default": 1.0, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "infill", "name": {"pt": "Portas", "en": "Doors"}, "type": "choice", "default": "slats", "options": [{"id": "slats", "name": {"pt": "Ripas", "en": "Slats"}}, {"id": "sheet", "name": {"pt": "Chapa", "en": "Sheet"}}]},
+  {"id": "plates", "name": {"pt": "Placas das cores", "en": "Colour plates"}, "type": "switch", "default": true},
+  {"id": "body", "name": {"pt": "Paredes", "en": "Walls"}, "type": "material", "kinds": ["wall", "masonry", "stone", "wood"], "default": "wall_render"},
+  {"id": "leaf", "name": {"pt": "Portas", "en": "Doors"}, "type": "material", "kinds": ["wood", "paint", "metal"], "default": "teak"},
+  {"id": "roof", "name": {"pt": "Cobertura", "en": "Roof"}, "type": "material", "kinds": ["stone", "metal", "sheet", "paint"], "default": "concrete_fair"},
+  {"id": "metal", "name": {"pt": "Quadros", "en": "Frames"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite"}
+ ],
+ "let": [
+  {"id": "yr", "is": "h - 0.115"},
+  {"id": "nb", "is": "max(2, round((w - 0.26) / 0.74))"},
+  {"id": "bw", "is": "(w - 0.26) / nb"},
+  {"id": "lw", "is": "bw - 0.058"},
+  {"id": "lh", "is": "yr - 0.16"},
+  {"id": "zd", "is": "d / 2 - 0.075"},
+  {"id": "zp", "is": "infill == 0 ? 0.0125 : 0.0095"},
+  {"id": "ns", "is": "max(5, round((lh - 0.07) / 0.09))"},
+  {"id": "sh", "is": "(lh - 0.07) / ns"},
+  {"id": "gw", "is": "min(0.56, bw - 0.14)"},
+  {"id": "gd", "is": "min(0.62, d - 0.36)"},
+  {"id": "gh", "is": "min(0.86, yr - 0.34)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", 0.08, "d"], "at": [0, 0, 0], "round": 0.01, "joined": true, "hide": ["bottom"], "material": "concrete_fair", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.06", "yr - 0.08", 0.1], "at": [0, 0.08, "-d / 2 + 0.1"], "joined": true, "grain": "z", "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": [0.1, "yr - 0.08", "d - 0.21"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.08)", 0.08, 0.045], "count": 2, "joined": true, "grain": "z", "material": "body", "levels": [0, 2]},
+  {"shape": "prism", "size": ["w + 0.06"], "points": [["-d / 2 - 0.02", "h - 0.13"], ["d / 2 + 0.04", "h - 0.07"], ["d / 2 + 0.04", "h"], ["-d / 2 - 0.02", "h - 0.06"]], "at": [0, 0, 0], "turn": [0, -90, 0], "round": 0.006, "material": "roof", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.26", 0.05, 0.05], "at": [0, "yr - 0.05", "d / 2 - 0.075"], "hide": ["left", "right"], "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.05, "yr - 0.13", 0.05], "at": ["-w / 2 + 0.13 + bw * i", 0.08, "d / 2 - 0.075"], "count": "nb + 1", "hide": ["top", "bottom"], "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "dx", "is": "-w / 2 + 0.13 + bw * (floor(i / 4) + 0.5)"}], "size": ["i % 4 < 2 ? 0.035 : lw - 0.07", "i % 4 < 2 ? lh : 0.035", 0.03], "at": ["dx + (i % 4 < 2 ? (i % 2 == 0 ? -1 : 1) * (lw / 2 - 0.0175) : 0)", "0.1 + (i % 4 == 3 ? lh - 0.035 : 0)", "zd"], "count": "nb * 4", "round": 0.002, "moves": "door", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["lw - 0.068", "sh - 0.014", 0.018], "at": ["-w / 2 + 0.13 + bw * (floor(i / ns) + 0.5)", "0.135 + sh * (i % ns) + 0.007", "zd"], "count": "infill == 0 ? nb * ns : 0", "round": 0.003, "hide": ["left", "right"], "grain": "x", "moves": "door", "material": "leaf", "levels": [0, 1]},
+  {"shape": "box", "size": ["lw - 0.068", "lh - 0.068", 0.012], "at": ["-w / 2 + 0.13 + bw * (i + 0.5)", 0.134, "zd"], "count": "nb", "when": "infill == 1", "hide": ["left", "right", "top", "bottom"], "grain": "y", "moves": "door", "material": "leaf", "levels": [0, 2]},
+  {"shape": "box", "size": ["lw - 0.068", "lh - 0.068", 0.01], "at": ["-w / 2 + 0.13 + bw * (i + 0.5)", 0.134, "zd"], "count": "nb", "when": "infill == 0", "hide": ["left", "right", "top", "bottom"], "grain": "x", "moves": "door", "material": "leaf", "levels": [2, 2]},
+  {"shape": "box", "size": [0.09, 0.008, 0.0012], "at": ["-w / 2 + 0.13 + bw * (floor(i / 5) + 0.5)", "0.3 + 0.02 * (i % 5)", "zd + 0.0064"], "count": "infill == 1 ? nb * 5 : 0", "moves": "door", "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": [0.2, 0.2, 0.006], "at": ["-w / 2 + 0.13 + bw * (i + 0.5)", "0.1 + lh * 0.66", "zd + zp"], "count": "plates ? nb : 0", "round": 0.002, "moves": "door", "material": ["plastic_blue", "plastic_red", "plastic_green", "plastic_yellow", "bin_brown", "plastic_grey"], "levels": [0, 2]},
+  {"shape": "prism", "size": [0.0014], "points": [[-0.0612, -0.0612], [0.0204, -0.0612], [0.0204, -0.0799], [0.068, -0.0476], [0.0204, -0.0153], [0.0204, -0.034], [-0.0459, -0.034]], "at": ["-w / 2 + 0.13 + bw * (k + 0.5)", "0.2 + lh * 0.66", "zd + zp + 0.0037"], "material": "signal_white", "levels": [0, 1], "let": [{"id": "k", "is": "i"}], "count": "plates ? nb : 0", "moves": "door"},
+  {"shape": "prism", "size": [0.0014], "points": [[0.0836, -0.0224], [0.0428, 0.0483], [0.059, 0.0576], [0.0072, 0.0827], [0.0031, 0.0253], [0.0192, 0.0347], [0.0524, -0.0228]], "at": ["-w / 2 + 0.13 + bw * (k + 0.5)", "0.2 + lh * 0.66", "zd + zp + 0.0037"], "material": "signal_white", "levels": [0, 1], "let": [{"id": "k", "is": "i"}], "count": "plates ? nb : 0", "moves": "door"},
+  {"shape": "prism", "size": [0.0014], "points": [[-0.0224, 0.0836], [-0.0632, 0.0129], [-0.0794, 0.0223], [-0.0752, -0.0351], [-0.0235, -0.01], [-0.0396, -0.0007], [-0.0065, 0.0568]], "at": ["-w / 2 + 0.13 + bw * (k + 0.5)", "0.2 + lh * 0.66", "zd + zp + 0.0037"], "material": "signal_white", "levels": [0, 1], "let": [{"id": "k", "is": "i"}], "count": "plates ? nb : 0", "moves": "door"},
+  {"shape": "tube", "path": [[0, -0.07, 0], [0, -0.07, 0.035], [0, 0.07, 0.035], [0, 0.07, 0]], "at": ["-w / 2 + 0.13 + bw * (i + 0.5) + lw / 2 - 0.018", "0.1 + lh * 0.55", "zd + 0.013"], "radius": 0.007, "count": "nb", "bend": 0.014, "moves": "door", "material": "steel_brushed", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.008, 0.08, 0.008], "at": ["-w / 2 + 0.13 + bw * (floor(i / 2) + 0.5) - lw / 2 - 0.002", "i % 2 == 0 ? 0.22 : lh - 0.14", "zd + 0.019"], "count": "nb * 2", "material": "steel_brushed", "levels": [0, 0]},
+  {"shape": "box", "size": ["gw", "gh", "gd"], "at": ["-w / 2 + 0.13 + bw * (i + 0.5)", 0.14, -0.03], "count": "nb", "round": 0.012, "taper": 0.82, "material": ["plastic_blue", "plastic_red", "plastic_green", "plastic_yellow", "bin_brown", "plastic_grey"], "levels": [0, 2]},
+  {"shape": "box", "size": ["gw + 0.03", 0.04, "gd + 0.03"], "at": ["-w / 2 + 0.13 + bw * (i + 0.5)", "0.142 + gh", -0.03], "count": "nb", "round": 0.012, "material": ["plastic_blue", "plastic_red", "plastic_green", "plastic_yellow", "bin_brown", "plastic_grey"], "levels": [0, 2]},
+  {"shape": "box", "size": ["gw * 0.7", 0.055, 0.05], "at": ["-w / 2 + 0.13 + bw * (i + 0.5)", 0.086, "gd * 0.3 - 0.03"], "count": "nb", "material": ["plastic_blue", "plastic_red", "plastic_green", "plastic_yellow", "bin_brown", "plastic_grey"], "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.085, 0.045, 0.085], "at": ["-w / 2 + 0.13 + bw * (floor(i / 2) + 0.5) + (i % 2 == 0 ? -1 : 1) * gw * 0.44", "(0.166) - (0.045) / 2", "-0.03 - gd * 0.34"], "turn": [0, 0, 90], "count": "nb * 2", "material": "rubber", "levels": [0, 1]}
+ ],
+ "moving": [
+  {"id": "door", "name": {"pt": "Portas", "en": "Doors"}, "kind": "hinge", "axis": [0, 1, 0], "each": "nb", "at": ["-w / 2 + 0.13 + bw * (i + 0.5) - lw / 2 - 0.002", 0, "zd + 0.019"], "open": -100, "seconds": 0.8}
+ ],
+ "anchors": [
+  {"id": "open", "kind": "hand", "at": ["-w / 2 + 0.13 + bw * (i + 0.5) + lw / 2 - 0.02", 0.9, "d / 2"], "face": 180, "count": "nb"}
+ ],
+ "facts": [
+  {"id": "bins", "name": {"pt": "Contentores", "en": "Bins"}, "is": "nb", "unit": "count"}
+ ]
+}

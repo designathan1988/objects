@@ -1,0 +1,48 @@
+{
+ "id": "linear_light",
+ "name": {"pt": "Perfil de luz", "en": "Linear light"},
+ "group": "interior.lighting",
+ "place": "ceiling",
+ "source": "Medidas de mercado: perfil de alumínio de 2 a 7 cm, barras de até 3 m, fita de 1.200 a 2.500 lm por metro, difusor leitoso; pendente a 70-90 cm da mesa ou 2,10 m do piso",
+ "box": ["w", "hung == 0 ? h : ph", "d"],
+ "rest": "ceiling",
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.4, "max": 6, "step": 0.001, "default": 1.5, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Largura do perfil", "en": "Profile width"}, "type": "length", "unit": "m", "min": 0.025, "max": 0.12, "step": 0.001, "default": 0.05, "handle": {"axis": "z", "still": "middle", "at": [0, 0, "d / 2"]}},
+  {"id": "ph", "name": {"pt": "Altura do perfil", "en": "Profile height"}, "type": "length", "unit": "m", "min": 0.03, "max": 0.14, "step": 0.005, "default": 0.07},
+  {"id": "hung", "name": {"pt": "Fixação", "en": "Fixing"}, "type": "choice", "default": "cables", "options": [{"id": "cables", "name": {"pt": "Pendente", "en": "Hung on cables"}}, {"id": "surface", "name": {"pt": "No teto", "en": "On the ceiling"}}]},
+  {"id": "h", "name": {"pt": "Altura total com os cabos", "en": "Total drop"}, "type": "length", "unit": "m", "min": 0.25, "max": 2.5, "step": 0.001, "default": 0.8, "handle": {"axis": "y", "still": "top"}, "when": "hung == 0"},
+  {"id": "both", "name": {"pt": "Luz também para cima", "en": "Light upwards too"}, "type": "switch", "default": true, "when": "hung == 0"},
+  {"id": "lumens", "name": {"pt": "Luz por metro", "en": "Light per metre"}, "type": "number", "unit": "lm/m", "min": 400, "max": 4000, "step": 100, "default": 1800},
+  {"id": "kelvin", "name": {"pt": "Temperatura da luz", "en": "Colour temperature"}, "type": "number", "unit": "K", "min": 2200, "max": 6500, "step": 100, "default": 4000},
+  {"id": "metal", "name": {"pt": "Perfil", "en": "Profile"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black"}
+ ],
+ "let": [
+  {"id": "nj", "is": "max(1, ceil(w / 3))"},
+  {"id": "nc", "is": "max(2, ceil((w - 0.24) / 1.5) + 1)"},
+  {"id": "up", "is": "hung == 0 && both"},
+  {"id": "nl", "is": "min(up ? 3 : 5, max(1, round(w / 0.7)))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", "ph - 0.008", 0.003], "at": [0, 0.004, "(i == 0 ? -1 : 1) * (d / 2 - 0.0015)"], "count": 2, "grain": "x", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.004", 0.0035, "d - 0.0065"], "at": [0, "ph * 0.55", 0], "hide": ["left", "right", "front", "back"], "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.003, "ph - 0.004", "d - 0.0002"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.0012)", 0.002, 0], "count": 2, "round": 0.001, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.005", 0.006, 0.0035], "at": [0, 0, "(i == 0 ? -1 : 1) * (d / 2 - 0.00175)"], "count": 2, "round": 0.001, "hide": ["left", "right"], "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.006", 0.012, "d - 0.0072"], "at": [0, 0.002, 0], "hide": ["left", "right"], "material": "lamp_strip", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.006", 0.004, "d - 0.0072"], "at": [0, "ph - 0.007", 0], "when": "up", "hide": ["left", "right"], "material": "lamp_strip", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.005, "d - 0.001"], "at": [0, "ph - 0.005", 0], "when": "!up", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.0008, "ph - 0.009", 0.0006], "at": ["-w / 2 + w * (i % (nj - 1) + 1) / nj", 0.0045, "(i < nj - 1 ? -1 : 1) * (d / 2 + 0.0001)"], "count": "(nj - 1) * 2", "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": [0.02, 0.006, "d + 0.0006"], "at": ["-w / 2 + 0.12 + (w - 0.24) * i / (nc - 1)", "ph - 0.004", 0], "count": "nc", "round": 0.001, "material": "metal", "levels": [0, 1], "when": "hung == 0"},
+  {"shape": "cyl", "size": [0.0009, "h - ph - 0.004", 0.0009], "at": ["-w / 2 + 0.12 + (w - 0.24) * i / (nc - 1)", "ph", 0], "count": "nc", "material": "steel", "levels": [0, 2], "when": "hung == 0"},
+  {"shape": "cyl", "size": [0.004, 0.018, 0.004], "at": ["-w / 2 + 0.12 + (w - 0.24) * i / (nc - 1)", "ph + 0.0015", 0], "count": "nc", "material": "steel", "levels": [0, 0], "when": "hung == 0"},
+  {"shape": "cyl", "size": [0.019, 0.012, 0.019], "at": ["-w / 2 + 0.12 + (w - 0.24) * i / (nc - 1)", "h - 0.012", 0], "count": "nc", "round": 0.002, "material": "metal", "levels": [0, 1], "when": "hung == 0"},
+  {"shape": "tube", "path": [["w / 2 - 0.09", "ph", 0], ["w / 2 - 0.1", "(h + ph) / 2", 0.004], ["w / 2 - 0.12", "h - 0.01", 0]], "at": [0, 0, 0], "radius": 0.0016, "bend": 0.1, "material": "plastic_black", "levels": [0, 0], "when": "hung == 0"}
+ ],
+ "lights": [
+  {"at": ["-w / 2 + w / nl * (i % nl + 0.5)", "i < nl ? -0.02 : ph + 0.02", 0], "lumens": "lumens * w / nl * (up ? (i < nl ? 0.65 : 0.35) : 1)", "kelvin": "kelvin", "cone": 120, "turn": ["i < nl ? 0 : 180", 0, 0], "count": "up ? nl * 2 : nl"}
+ ],
+ "facts": [
+  {"id": "total", "name": {"pt": "Luz total", "en": "Total light"}, "is": "lumens * w", "unit": "lm"},
+  {"id": "watt", "name": {"pt": "Consumo com LED (120 lm por watt)", "en": "LED power (120 lm per watt)"}, "is": "(lumens * w) / 120", "unit": "W"}
+ ]
+}

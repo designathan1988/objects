@@ -1,0 +1,63 @@
+{
+ "id": "chest",
+ "name": {"pt": "Baú", "en": "Chest"},
+ "group": "interior.bedroom",
+ "place": "floor",
+ "source": "Medidas de mercado: baú de 80 cm a 1,20 m por 40 a 50 cm e 45 a 55 cm de altura, tábua de 18 mm, tampa que abre 80 graus com dobradiça atrás",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 0.6},
+ "over": 0.035,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.5, "max": 1.6, "step": 0.001, "default": 1.0, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.34, "max": 0.65, "step": 0.001, "default": 0.48, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.36, "max": 0.75, "step": 0.001, "default": 0.5, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "lid", "name": {"pt": "Tampa", "en": "Lid"}, "type": "choice", "default": "dome", "options": [{"id": "flat", "name": {"pt": "Reta", "en": "Flat"}}, {"id": "dome", "name": {"pt": "Curva", "en": "Domed"}}, {"id": "bench", "name": {"pt": "Estofada, para sentar", "en": "Padded seat"}}]},
+  {"id": "straps", "name": {"pt": "Cintas de metal", "en": "Metal straps"}, "type": "switch", "default": true},
+  {"id": "frame", "name": {"pt": "Madeira", "en": "Wood"}, "type": "material", "kinds": ["wood", "paint"], "default": "oak_smoked"},
+  {"id": "metal", "name": {"pt": "Ferragens", "en": "Fittings"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass"},
+  {"id": "cloth", "name": {"pt": "Estofado", "en": "Upholstery"}, "type": "material", "kinds": ["fabric", "leather"], "default": "cloth_petrol", "when": "lid == 2"}
+ ],
+ "let": [
+  {"id": "lh", "is": "lid == 1 ? 0.06 + d * 0.26 : 0.075"},
+  {"id": "hb", "is": "h - 0.03 - lh - (lid == 2 ? 0.07 : 0)"},
+  {"id": "ht", "is": "0.03 + hb"},
+  {"id": "np", "is": "max(2, round(hb / 0.1))"},
+  {"id": "ns", "is": "max(2, round(w / 0.42))"},
+  {"id": "nf", "is": "max(1, round(w / 0.45))"},
+  {"id": "ns_", "is": "max(1, floor(w / 0.55))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w - 0.012", "hb / np - 0.0015", 0.018], "at": [0, "0.03 + hb / np * (i % np)", "(i < np ? 1 : -1) * (d / 2 - 0.015)"], "count": "np * 2", "round": 0.003, "grain": "x", "material": "frame", "levels": [0, 2]},
+  {"shape": "box", "size": [0.018, "hb / np - 0.0015", "d - 0.049"], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.015)", "0.03 + hb / np * floor(i / 2)", 0], "count": "np * 2", "round": 0.003, "hide": ["front", "back"], "grain": "z", "material": "frame", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.05", 0.012, "d - 0.05"], "at": [0, 0.034, 0], "hide": ["left", "right", "front", "back"], "material": "pine", "levels": [0, 0]},
+  {"shape": "box", "size": [0.07, 0.03, 0.07], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.05)", 0, "(i < 2 ? -1 : 1) * (d / 2 - 0.05)"], "count": 4, "round": 0.004, "material": "frame", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.022, "d"], "at": [0, "ht + lh - 0.022", 0], "round": 0.005, "grain": "x", "moves": "lid", "material": "frame", "levels": [0, 2], "when": "lid != 1"},
+  {"shape": "box", "size": ["w - 0.012", "lh - 0.023", 0.018], "at": [0, "ht + 0.002", "(i == 0 ? -1 : 1) * (d / 2 - 0.015)"], "count": 2, "round": 0.003, "grain": "x", "moves": "lid", "material": "frame", "levels": [0, 2], "when": "lid != 1"},
+  {"shape": "box", "size": [0.018, "lh - 0.023", "d - 0.049"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.015)", "ht + 0.002", 0], "count": 2, "round": 0.003, "hide": ["front", "back"], "grain": "z", "moves": "lid", "material": "frame", "levels": [0, 2], "when": "lid != 1"},
+  {"shape": "puff", "size": ["w - 0.01", 0.07, "d - 0.01"], "at": [0, "ht + lh - 0.001", 0], "round": "min(0.045, min(0.07, d - 0.01) * 0.42)", "crown": 0.014, "seam": 0.004, "when": "lid == 2", "moves": "lid", "material": "cloth", "levels": [0, 2]},
+  {"shape": "prism", "size": ["w - 0.014"], "points": [["(d / 2 - 0.006)", 0], ["(d / 2 - 0.006)", 0.035, 0, "lh - 0.037"], ["-(d / 2 - 0.006)", 0.035], ["-(d / 2 - 0.006)", 0], ["-(d / 2 - 0.006) + 0.018", 0], ["-(d / 2 - 0.006) + 0.018", 0.035, 0, "-(lh - 0.057)"], ["(d / 2 - 0.006) - 0.018", 0.035], ["(d / 2 - 0.006) - 0.018", 0]], "at": [0, "ht + 0.002", 0], "turn": [0, -90, 0], "round": 0.002, "moves": "lid", "grain": "z", "material": "frame", "levels": [0, 2], "when": "lid == 1"},
+  {"shape": "prism", "size": [0.016], "points": [["-(d / 2 - 0.006) + 0.0185", 0], ["(d / 2 - 0.006) - 0.0185", 0], ["(d / 2 - 0.006) - 0.0185", 0.035, 0, "lh - 0.0575"], ["-(d / 2 - 0.006) + 0.0185", 0.035]], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.018)", "ht + 0.002", 0], "turn": [0, -90, 0], "count": 2, "moves": "lid", "material": "frame", "levels": [0, 2], "when": "lid == 1"},
+  {"shape": "prism", "size": [0.034], "points": [["(d / 2 - 0.006) + 0.0025", 0], ["(d / 2 - 0.006) + 0.0025", 0.035, 0, "lh - 0.0355"], ["-(d / 2 - 0.006) - 0.0025", 0.035], ["-(d / 2 - 0.006) - 0.0025", 0], ["-(d / 2 - 0.006) + 0.001", 0], ["-(d / 2 - 0.006) + 0.001", 0.035, 0, "-(lh - 0.0385)"], ["(d / 2 - 0.006) - 0.001", 0.035], ["(d / 2 - 0.006) - 0.001", 0]], "at": ["-(w - 0.16) / 2 + (w - 0.16) * i / (ns - 1)", "ht + 0.002", 0], "turn": [0, -90, 0], "count": "straps ? ns : 0", "moves": "lid", "material": "metal", "levels": [0, 1], "when": "lid == 1"},
+  {"shape": "box", "size": [0.034, "hb - 0.002", 0.0025], "at": ["-(w - 0.16) / 2 + (w - 0.16) * i / (ns - 1)", 0.03, "d / 2 - 0.0048"], "count": "ns", "material": "metal", "levels": [0, 1], "when": "straps"},
+  {"shape": "box", "size": [0.034, "lh - 0.026", 0.0025], "at": ["-(w - 0.16) / 2 + (w - 0.16) * i / (ns - 1)", "ht + 0.002", "d / 2 - 0.0048"], "count": "lid == 1 ? 0 : ns", "moves": "lid", "material": "metal", "levels": [0, 1], "when": "straps"},
+  {"shape": "box", "size": [0.05, 0.05, 0.05], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.0295)", 0.0285, "(i < 2 ? -1 : 1) * (d / 2 - 0.0295)"], "count": 4, "round": 0.003, "material": "metal", "levels": [0, 1], "when": "straps"},
+  {"shape": "cyl", "size": [0.0045, 0.003, 0.0025], "at": ["-(w - 0.16) / 2 + (w - 0.16) * floor(i / 3) / (ns - 1)", "0.07 + (hb - 0.08) * (i % 3) / 2", "d / 2 - 0.0035"], "count": "ns * 3", "turn": [90, 0, 0], "material": "metal", "levels": [0, 0], "when": "straps"},
+  {"shape": "cyl", "size": [0.0055, "w - 0.06", 0.0055], "at": [0, "ht + 0.001 - (w - 0.06) / 2", "-d / 2 + 0.0015"], "turn": [0, 0, 90], "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": [0.07, 0.075, 0.003], "at": [0, "ht - 0.08", "d / 2 - 0.0045"], "round": 0.001, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.03, 0.075, 0.006], "at": [0, "ht - 0.045", "d / 2 + 0.0005"], "round": 0.0015, "moves": "lid", "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.0055, 0.002, 0.0055], "at": [0, "ht - 0.066", "d / 2 - 0.0025"], "turn": [90, 0, 0], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, 0, -0.06], [0.03, -0.035, -0.05], [0.03, -0.035, 0.05], [0, 0, 0.06]], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.006)", "0.03 + hb * 0.7", 0], "radius": 0.007, "count": 2, "turn": [0, "i == 0 ? 180 : 0", 0], "bend": 0.015, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.004, 0.03, 0.03], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.0045)", "0.015 + hb * 0.7", "(i < 2 ? -1 : 1) * 0.06"], "count": 4, "round": 0.001, "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": ["(w - 0.12) / nf - 0.03", 0.055, "d - 0.12"], "at": ["-(w - 0.12) / 2 + (w - 0.12) / nf * (i % nf + 0.5)", "0.047 + 0.056 * floor(i / nf)", 0], "count": "nf * max(1, floor((hb - 0.09) / 0.056))", "pick": "floor(rand(i + 8) * 7.99)", "round": 0.012, "material": ["cloth_navy", "cloth_cream", "cloth_terracotta", "cloth_petrol", "cloth_graphite", "cloth_blush", "cloth_sand", "cloth_olive"], "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "lid", "name": {"pt": "Tampa", "en": "Lid"}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, "ht", "-d / 2 + 0.006"], "open": -82, "seconds": 1.2}
+ ],
+ "anchors": [
+  {"id": "open", "kind": "hand", "at": [0, "ht", "d / 2"], "face": 180},
+  {"id": "seat", "kind": "sit", "at": ["(i - (ns_ - 1) / 2) * 0.55", "h", 0.02], "face": 0, "count": "ns_", "when": "lid == 2"}
+ ],
+ "facts": [
+  {"id": "litres", "name": {"pt": "Volume interno", "en": "Inside"}, "is": "(w - 0.05) * (d - 0.05) * hb * 1000", "unit": "L"}
+ ]
+}

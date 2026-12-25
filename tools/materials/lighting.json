@@ -1,0 +1,4 @@
+{"materials": [
+ ["opal_glass", "none", "#f5f1e6", null, 0.2, 0, "glass", ["Vidro leitoso", "Opal glass"], {"glow": 0.3}],
+ ["crystal", "glass", "#f2f8fa", null, 0.02, 0, null, null, {"alpha": 0.5}]
+]}

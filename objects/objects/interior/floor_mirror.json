@@ -1,0 +1,49 @@
+{
+ "id": "floor_mirror",
+ "name": {"pt": "Espelho de chão", "en": "Floor mirror"},
+ "group": "interior.bedroom",
+ "place": "floor",
+ "source": "Medidas de mercado: espelho de corpo inteiro de 50 a 90 cm por 1,60 a 2,00 m, encostado na parede com 5 a 8 graus, vidro de 4 mm, moldura de 2 a 8 cm",
+ "box": ["w", "h", "dz"],
+ "clear": {"front": 0.8},
+ "against": "inside",
+ "fixed": "z",
+ "over": 0.02,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.4, "max": 1.4, "step": 0.001, "default": 0.72, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.3, "max": 2.3, "step": 0.001, "default": 1.8, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "form", "name": {"pt": "Formato", "en": "Shape"}, "type": "choice", "default": "arch", "options": [{"id": "arch", "name": {"pt": "Arco", "en": "Arch"}}, {"id": "rect", "name": {"pt": "Retangular", "en": "Rectangular"}}, {"id": "pill", "name": {"pt": "Oval", "en": "Pill"}}]},
+  {"id": "stand", "name": {"pt": "Apoio", "en": "Support"}, "type": "choice", "default": "lean", "options": [{"id": "lean", "name": {"pt": "Encostado na parede", "en": "Leaning on the wall"}}, {"id": "frame", "name": {"pt": "Cavalete que inclina", "en": "Tilting stand"}}]},
+  {"id": "rim", "name": {"pt": "Largura da moldura", "en": "Frame width"}, "type": "length", "unit": "m", "min": 0.012, "max": 0.12, "step": 0.005, "default": 0.03},
+  {"id": "frame", "name": {"pt": "Moldura", "en": "Frame"}, "type": "material", "kinds": ["wood", "paint", "metal"], "default": "oak_natural"}
+ ],
+ "let": [
+  {"id": "lean", "is": "5.5"},
+  {"id": "gw", "is": "stand == 0 ? w : w - 0.1"},
+  {"id": "gh", "is": "stand == 0 ? (h - 0.006) / cos(lean) : h - 0.09"},
+  {"id": "dz", "is": "stand == 0 ? h * sin(lean) + 0.045 : 0.48"},
+  {"id": "rt", "is": "form == 1 ? 0.006 : gw / 2 - 0.001"},
+  {"id": "rb", "is": "form == 2 ? gw / 2 - 0.001 : 0.006"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": [0.032], "points": [["-gw / 2 + 0", "0", "max(0.004, rb - 0)"], ["gw / 2 - 0", "0", "max(0.004, rb - 0)"], ["gw / 2 - 0", "gh - 0", "max(0.004, rt - 0)"], ["-gw / 2 + 0", "gh - 0", "max(0.004, rt - 0)"]], "at": [0, "stand == 0 ? 0.002 : 0.09", "stand == 0 ? dz / 2 - 0.02 : 0"], "holes": [[["-gw / 2 + rim", "rim", "max(0.004, rb - rim)"], ["gw / 2 - rim", "rim", "max(0.004, rb - rim)"], ["gw / 2 - rim", "gh - rim", "max(0.004, rt - rim)"], ["-gw / 2 + rim", "gh - rim", "max(0.004, rt - rim)"]]], "round": 0.004, "turn": ["stand == 0 ? -lean : 0", 0, 0], "moves": "tilt", "material": "frame", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.004], "points": [["-gw / 2 + rim - 0.003", "rim - 0.003", "max(0.004, rb - rim - 0.003)"], ["gw / 2 - rim - 0.003", "rim - 0.003", "max(0.004, rb - rim - 0.003)"], ["gw / 2 - rim - 0.003", "gh - rim - 0.003", "max(0.004, rt - rim - 0.003)"], ["-gw / 2 + rim - 0.003", "gh - rim - 0.003", "max(0.004, rt - rim - 0.003)"]], "at": [0, "stand == 0 ? 0.002 : 0.09", "stand == 0 ? dz / 2 - 0.02 : 0"], "turn": ["stand == 0 ? -lean : 0", 0, 0], "moves": "tilt", "material": "mirror_clean", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.003], "points": [["-gw / 2 + rim - 0.003", "rim - 0.003", "max(0.004, rb - rim - 0.003)"], ["gw / 2 - rim - 0.003", "rim - 0.003", "max(0.004, rb - rim - 0.003)"], ["gw / 2 - rim - 0.003", "gh - rim - 0.003", "max(0.004, rt - rim - 0.003)"], ["-gw / 2 + rim - 0.003", "gh - rim - 0.003", "max(0.004, rt - rim - 0.003)"]], "at": [0, "stand == 0 ? 0.002 : 0.09", "stand == 0 ? dz / 2 - 0.02 : 0 - 0.008"], "turn": ["stand == 0 ? -lean : 0", 0, 0], "moves": "tilt", "material": "laminate", "levels": [0, 0]},
+  {"shape": "box", "size": [0.09, 0.012, 0.034], "at": ["(i == 0 ? -1 : 1) * gw * 0.32", 0, "dz / 2 - 0.021"], "count": "stand == 0 && form != 2 ? 2 : 0", "material": "rubber", "levels": [0, 0]},
+  {"shape": "box", "size": [0.032, "h * 0.62", 0.032], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.0175)", 0.03, 0], "count": 2, "round": 0.004, "grain": "y", "material": "frame", "levels": [0, 2], "when": "stand == 1"},
+  {"shape": "box", "size": [0.034, 0.034, "dz"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.017)", 0.004, 0], "count": 2, "round": 0.006, "grain": "z", "material": "frame", "levels": [0, 2], "when": "stand == 1"},
+  {"shape": "box", "size": ["w - 0.064", 0.03, 0.022], "at": [0, 0.03, 0], "round": 0.003, "hide": ["left", "right"], "grain": "x", "material": "frame", "levels": [0, 1], "when": "stand == 1"},
+  {"shape": "cyl", "size": [0.017, 0.02, 0.017], "at": ["(i == 0 ? -1 : 1) * (w / 2 + 0.008)", "h * 0.55 - 0.01", 0], "count": 2, "turn": [0, 0, 90], "round": 0.003, "material": "brass", "levels": [0, 0], "when": "stand == 1"},
+  {"shape": "cyl", "size": [0.006, 0.05, 0.006], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.035)", "h * 0.55 - 0.025", 0], "count": 2, "turn": [0, 0, 90], "material": "brass", "levels": [0, 0], "when": "stand == 1"},
+  {"shape": "cyl", "size": [0.01, 0.005, 0.01], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.017)", 0, "(i < 2 ? -1 : 1) * (dz / 2 - 0.03)"], "count": 4, "material": "rubber", "levels": [0, 0], "when": "stand == 1"}
+ ],
+ "moving": [
+  {"id": "tilt", "name": {"pt": "Inclinação", "en": "Tilt"}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, "h * 0.55", 0], "open": -14, "seconds": 1, "when": "stand == 1"}
+ ],
+ "anchors": [
+  {"id": "look", "kind": "stand", "at": [0, 0, "dz / 2 + 0.7"], "face": 180}
+ ],
+ "facts": [
+  {"id": "glass", "name": {"pt": "Área do espelho", "en": "Mirror area"}, "is": "gw * gh", "unit": "m2"}
+ ]
+}

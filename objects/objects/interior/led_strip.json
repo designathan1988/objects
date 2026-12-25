@@ -1,0 +1,53 @@
+{
+ "id": "led_strip",
+ "name": {"pt": "Fita de LED", "en": "LED strip"},
+ "group": "interior.lighting",
+ "place": "wall",
+ "source": "Medidas de mercado: fita de 8 a 12 mm com 60 a 120 LEDs por metro, 5 a 14 W/m e 450 a 1.400 lm/m em 12 ou 24 V, corte a cada 5 cm, uma fonte a cada 5 m; perfil de alumínio de 17 x 8 mm",
+ "box": ["w", 0.03, 0.03],
+ "below": "driver ? 0.13 : 0",
+ "against": "inside",
+ "mount": 2.2,
+ "fixed": "yz",
+ "over": "driver ? 0.31 : 0.006",
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.3, "max": 10, "step": 0.001, "default": 2, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "form", "name": {"pt": "Acabamento", "en": "Finish"}, "type": "choice", "default": "profile", "options": [{"id": "bare", "name": {"pt": "Só a fita", "en": "Bare strip"}}, {"id": "profile", "name": {"pt": "Perfil com difusor", "en": "Profile with diffuser"}}, {"id": "corner", "name": {"pt": "Perfil de canto", "en": "Corner profile"}}]},
+  {"id": "tone", "name": {"pt": "Cor da luz", "en": "Light colour"}, "type": "choice", "default": "white", "options": [{"id": "white", "name": {"pt": "Branca", "en": "White"}}, {"id": "blue", "name": {"pt": "Azul", "en": "Blue"}}, {"id": "red", "name": {"pt": "Vermelha", "en": "Red"}}, {"id": "green", "name": {"pt": "Verde", "en": "Green"}}]},
+  {"id": "lumens", "name": {"pt": "Luz por metro", "en": "Light per metre"}, "type": "number", "unit": "lm/m", "min": 200, "max": 2000, "step": 50, "default": 900},
+  {"id": "kelvin", "name": {"pt": "Temperatura da luz", "en": "Colour temperature"}, "type": "number", "unit": "K", "min": 2200, "max": 6500, "step": 100, "default": 3000, "when": "tone == 0"},
+  {"id": "driver", "name": {"pt": "Fonte aparente", "en": "Visible power supply"}, "type": "switch", "default": true},
+  {"id": "metal", "name": {"pt": "Perfil", "en": "Profile"}, "type": "material", "kinds": ["metal", "paint"], "default": "alu_natural"}
+ ],
+ "let": [
+  {"id": "nd", "is": "min(260, max(6, round(w * 40)))"},
+  {"id": "nk", "is": "min(200, max(2, round(w / 0.05)))"},
+  {"id": "nl", "is": "min(6, max(2, round(w / 0.35)))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", 0.01, 0.0012], "at": [0, 0.008, "-0.0144"], "hide": ["back"], "material": "plastic_white", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": ["w / nd * 0.45", 0.005, 0.0016], "at": ["-w / 2 + w / nd * (i + 0.5)", 0.0105, "-0.0131"], "count": "nd", "pick": "tone", "hide": ["back", "left", "right"], "material": ["lamp_strip", "led_blue", "led_red", "led_green"], "levels": [0, 0], "when": "form == 0"},
+  {"shape": "box", "size": ["w", 0.004, 0.001], "at": [0, 0.011, "-0.0134"], "pick": "tone", "hide": ["back"], "material": ["lamp_strip", "led_blue", "led_red", "led_green"], "levels": [1, 2], "when": "form == 0"},
+  {"shape": "box", "size": [0.0008, 0.0098, 0.0006], "at": ["-w / 2 + w / nk * (i + 1)", 0.0081, "-0.01368"], "count": "nk - 1", "hide": ["back"], "material": "copper", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "box", "size": ["w", 0.018, 0.002], "at": [0, 0.005, "-0.0139"], "hide": ["back"], "round": 0.0005, "material": "metal", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["w", 0.0022, 0.0075], "at": [0, "i == 0 ? 0.005 : 0.0208", "-0.0093"], "count": 2, "round": 0.0005, "material": "metal", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["w - 0.004", 0.0132, 0.006], "at": [0, 0.0074, "-0.0094"], "pick": "tone", "hide": ["back", "left", "right"], "material": ["lamp_strip", "led_blue", "led_red", "led_green"], "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": [0.003, 0.0185, 0.0098], "at": ["(i == 0 ? -1 : 1) * (w / 2 + 0.0012)", 0.0047, "-0.0099"], "count": 2, "round": 0.0008, "material": "plastic_white", "levels": [0, 0], "when": "form == 1"},
+  {"shape": "prism", "size": ["w"], "points": [["-0.015", 0.0], ["-0.0135", 0.0], ["-0.0135", 0.0135], [0.0, 0.0135], [0.0, 0.015], ["-0.015", 0.015]], "at": [0, 0.012, 0], "turn": [0, -90, 0], "material": "metal", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "prism", "size": ["w - 0.004"], "points": [["-0.0134", 0.0], ["-0.008", 0.0005, 0.006], [0.0, 0.0134], ["-0.0134", 0.0134]], "at": [0, 0.012, 0], "pick": "tone", "turn": [0, -90, 0], "material": ["lamp_strip", "led_blue", "led_red", "led_green"], "levels": [0, 2], "when": "form == 2"},
+  {"shape": "box", "size": [0.003, 0.0165, 0.0165], "at": ["(i == 0 ? -1 : 1) * (w / 2 + 0.0012)", 0.011, "-0.0068"], "count": 2, "round": 0.0008, "material": "plastic_white", "levels": [0, 0], "when": "form == 2"},
+  {"shape": "box", "size": [0.16, 0.03, 0.022], "at": ["w / 2 + 0.16", 0.0, "-0.004"], "round": 0.003, "material": "plastic_white", "levels": [0, 2], "when": "driver"},
+  {"shape": "box", "size": [0.07, 0.014, 0.0006], "at": ["w / 2 + 0.16", 0.008, 0.0071], "hide": ["back"], "material": "label_cream", "levels": [0, 0], "when": "driver"},
+  {"shape": "tube", "path": [["w / 2 + 0.002", 0.014, "-0.012"], ["w / 2 + 0.04", 0.006, "-0.011"], ["w / 2 + 0.082", 0.015, "-0.006"]], "at": [0, 0, 0], "radius": 0.0016, "bend": 0.03, "material": "plastic_white", "levels": [0, 0], "when": "driver"},
+  {"shape": "tube", "path": [["w / 2 + 0.238", 0.015, "-0.006"], ["w / 2 + 0.29", 0.012, "-0.0115"], ["w / 2 + 0.3", -0.12, "-0.0115"]], "at": [0, 0, 0], "radius": 0.0024, "bend": 0.03, "material": "plastic_white", "levels": [0, 0], "when": "driver"}
+ ],
+ "lights": [
+  {"at": ["-w / 2 + w / nl * (i + 0.5)", 0.012, 0.11], "lumens": "lumens * w / nl", "kelvin": "tone == 0 ? kelvin : tone == 1 ? 6500 : 2200", "cone": 150, "turn": [-60, 0, 0], "count": "nl"}
+ ],
+ "facts": [
+  {"id": "total", "name": {"pt": "Luz total", "en": "Total light"}, "is": "lumens * w", "unit": "lm"},
+  {"id": "watt", "name": {"pt": "Consumo com LED (90 lm por watt)", "en": "LED power (90 lm per watt)"}, "is": "(lumens * w) / 90", "unit": "W"},
+  {"id": "supplies", "name": {"pt": "Fontes de alimentação", "en": "Power supplies"}, "is": "ceil(w / 5)", "unit": "count"}
+ ]
+}

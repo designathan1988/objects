@@ -1,0 +1,65 @@
+{
+ "id": "desk_lamp",
+ "name": {"pt": "Luminária de mesa", "en": "Desk lamp"},
+ "group": "interior.lighting",
+ "place": "surface",
+ "source": "Medidas de mercado: dois braços de 30 a 45 cm com molas, base de 15 a 20 cm e 2 kg ou grampo, cúpula de 12 a 18 cm a 40-50 cm da mesa; 500 lx no papel pedem 450 a 800 lm a 4.000 K",
+ "box": ["max(hd, 0.17)", "h", "d"],
+ "over": 0.12,
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.35, "max": 0.8, "step": 0.001, "default": 0.52, "handle": {"axis": "y", "still": "top"}},
+  {"id": "d", "name": {"pt": "Alcance", "en": "Reach"}, "type": "length", "unit": "m", "min": 0.32, "max": 0.8, "step": 0.001, "default": 0.48, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "hd", "name": {"pt": "Tamanho da cúpula", "en": "Head size"}, "type": "length", "unit": "m", "min": 0.1, "max": 0.24, "step": 0.001, "default": 0.15, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "form", "name": {"pt": "Cúpula", "en": "Head"}, "type": "choice", "default": "cone", "options": [{"id": "cone", "name": {"pt": "Cônica", "en": "Cone"}}, {"id": "bar", "name": {"pt": "Barra de LED", "en": "LED bar"}}]},
+  {"id": "lumens", "name": {"pt": "Força da luz", "en": "Brightness"}, "type": "number", "unit": "lm", "min": 200, "max": 1500, "step": 50, "default": 600},
+  {"id": "kelvin", "name": {"pt": "Temperatura da luz", "en": "Colour temperature"}, "type": "number", "unit": "K", "min": 2200, "max": 6500, "step": 100, "default": 4000},
+  {"id": "metal", "name": {"pt": "Corpo", "en": "Body"}, "type": "material", "kinds": ["metal", "paint"], "default": "lacquer_terracotta"},
+  {"id": "accent_m", "name": {"pt": "Juntas", "en": "Joints"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed"}
+ ],
+ "let": [
+  {"id": "rb", "is": "0.085"},
+  {"id": "y0", "is": "0.045"},
+  {"id": "z0", "is": "-d / 2 + rb"},
+  {"id": "y1", "is": "h * 0.62"},
+  {"id": "z1", "is": "-d / 2 + 0.03"},
+  {"id": "y2", "is": "h - 0.05"},
+  {"id": "z2", "is": "d / 2 - hd * 0.62"}
+ ],
+ "parts": [
+  {"shape": "lathe", "points": [[0, 0], ["rb", 0], ["rb", 0.014, 0.005], ["rb - 0.012", 0.02], [0.016, 0.024], [0.016, 0.03], [0, 0.03]], "at": [0, 0, "z0"], "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["rb - 0.004", 0.002, "rb - 0.004"], "at": [0, -0.0008, "z0"], "material": "rubber", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.011, 0.02, 0.011], "at": [0, 0.026, "z0"], "moves": "turn_", "material": "accent_m", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.013, 0.034, 0.013], "at": [0, "y0 - 0.017", "z0"], "turn": [0, 0, 90], "round": 0.002, "moves": "turn_", "material": "accent_m", "levels": [0, 1]},
+  {"shape": "tube", "path": [["(i == 0 ? -1 : 1) * 0.011", "y0", "z0"], ["(i == 0 ? -1 : 1) * 0.011", "y1", "z1"]], "at": [0, 0, 0], "radius": 0.0042, "section": "square", "count": 2, "moves": "low", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, "y0 + 0.02", "z0 + 0.004"], [0, "lerp(y0, y1, 0.42)", "lerp(z0, z1, 0.42)"]], "at": [0, 0, 0], "radius": 0.0036, "moves": "low", "material": "accent_m", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.0145, 0.034, 0.0145], "at": [0, "y1 - 0.017", "z1"], "turn": [0, 0, 90], "round": 0.002, "moves": "low", "material": "accent_m", "levels": [0, 1]},
+  {"shape": "tube", "path": [["(i == 0 ? -1 : 1) * 0.0055", "y1", "z1"], ["(i == 0 ? -1 : 1) * 0.0055", "y2", "z2"]], "at": [0, 0, 0], "radius": 0.0042, "section": "square", "count": 2, "moves": "high", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, "lerp(y1, y2, 0.06)", "lerp(z1, z2, 0.06)"], [0, "lerp(y1, y2, 0.36)", "lerp(z1, z2, 0.36)"]], "at": [0, 0, 0], "radius": 0.0036, "moves": "high", "material": "accent_m", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, "y1 + 0.016", "z1"], [0, "lerp(y1, y2, 0.5) - 0.012", "lerp(z1, z2, 0.5)"], [0, "y2 - 0.003", "z2 - 0.012"]], "at": [0, 0, 0], "radius": 0.002, "moves": "high", "bend": 0.4, "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.012, 0.034, 0.012], "at": [0, "y2 - 0.017", "z2"], "turn": [0, 0, 90], "round": 0.002, "moves": "aim", "material": "accent_m", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["hd / 2", "-hd * 0.62"], ["hd / 2 + 0.001", "-hd * 0.6"], ["hd * 0.2", "-hd * 0.16", 0.02], ["hd * 0.17", 0.02], ["hd * 0.12", 0.03], [0, 0.03]], "at": [0, "y2 - 0.004", "z2 + 0.01"], "turn": [-16, 0, 0], "moves": "aim", "material": "metal", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "lathe", "points": [[0, "-hd * 0.1"], ["hd * 0.2 - 0.003", "-hd * 0.17", 0.02], ["hd / 2 - 0.002", "-hd * 0.618"]], "at": [0, "y2 - 0.004", "z2 + 0.01"], "turn": [-16, 0, 0], "moves": "aim", "material": "alu_white", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "lathe", "points": [[0, "-hd * 0.5"], ["hd * 0.13", "-hd * 0.42"], ["hd * 0.15", "-hd * 0.32"], ["hd * 0.08", "-hd * 0.16"], [0, "-hd * 0.15"]], "at": [0, "y2 - 0.004", "z2 + 0.01"], "turn": [-16, 0, 0], "moves": "aim", "material": "lamp_strip", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "box", "size": ["max(0.3, hd * 2)", 0.014, 0.036], "at": [0, "y2 - 0.032", "z2 + 0.008"], "round": 0.004, "moves": "aim", "material": "metal", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["max(0.3, hd * 2) - 0.03", 0.003, 0.022], "at": [0, "y2 - 0.0335", "z2 + 0.008"], "moves": "aim", "material": "lamp_strip", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "box", "size": [0.02, 0.022, 0.02], "at": [0, "y2 - 0.022", "z2 + 0.004"], "moves": "aim", "material": "accent_m", "levels": [0, 0], "when": "form == 1"},
+  {"shape": "cyl", "size": [0.008, 0.005, 0.008], "at": [0.045, 0.0175, "z0 + 0.03"], "round": 0.001, "material": "accent_m", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "turn_", "name": {"pt": "Girar a base", "en": "Turn the base"}, "kind": "hinge", "axis": [0, 1, 0], "at": [0, 0, "z0"], "open": 70, "seconds": 1},
+  {"id": "low", "name": {"pt": "Braço de baixo", "en": "Lower arm"}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, "y0", "z0"], "open": 28, "seconds": 0.8, "on": "turn_"},
+  {"id": "high", "name": {"pt": "Braço de cima", "en": "Upper arm"}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, "y1", "z1"], "open": 24, "seconds": 0.8, "on": "low"},
+  {"id": "aim", "name": {"pt": "Cúpula", "en": "Head"}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, "y2", "z2"], "open": -45, "seconds": 0.6, "on": "high"}
+ ],
+ "lights": [
+  {"at": [0, "y2 - (form == 0 ? hd * 0.62 : 0.05)", "z2 + 0.02"], "lumens": "lumens", "kelvin": "kelvin", "cone": 110, "turn": ["form == 0 ? -16 : 0", 0, 0]}
+ ],
+ "anchors": [
+  {"id": "switch", "kind": "hand", "at": [0.045, 0.03, "z0 + 0.03"], "face": 180},
+  {"id": "plug", "kind": "power", "at": [0, 0.02, "-d / 2"], "face": 180}
+ ],
+ "facts": [
+  {"id": "watt", "name": {"pt": "Consumo com LED (100 lm por watt)", "en": "LED power (100 lm per watt)"}, "is": "(lumens) / 100", "unit": "W"}
+ ]
+}

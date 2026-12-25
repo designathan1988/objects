@@ -1,0 +1,59 @@
+{
+ "id": "track_light",
+ "name": {"pt": "Trilho de luz", "en": "Track light"},
+ "group": "interior.lighting",
+ "place": "ceiling",
+ "source": "Medidas de mercado: trilho eletrificado de 35 mm em barras de 1 e 2 m, um spot a cada 30 a 60 cm, facho de 15 a 40 graus inclinado até 90; spot de 7 a 12 W com 600 a 1.000 lm",
+ "box": ["w", "h", "0.12"],
+ "rest": "ceiling",
+ "fixed": "z",
+ "over": 0.05,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.5, "max": 6, "step": 0.001, "default": 1.5, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura total", "en": "Total drop"}, "type": "length", "unit": "m", "min": 0.19, "max": 1.5, "step": 0.001, "default": 0.2, "handle": {"axis": "y", "still": "top"}},
+  {"id": "gap", "name": {"pt": "Distância entre os spots", "en": "Spot spacing"}, "type": "length", "unit": "m", "min": 0.2, "max": 1.2, "step": 0.01, "default": 0.42},
+  {"id": "lean", "name": {"pt": "Inclinação dos spots", "en": "Spot tilt"}, "type": "angle", "unit": "deg", "min": 0, "max": 80, "step": 1, "default": 35},
+  {"id": "fan", "name": {"pt": "Abertura para os lados", "en": "Sideways spread"}, "type": "angle", "unit": "deg", "min": 0, "max": 80, "step": 1, "default": 30},
+  {"id": "form", "name": {"pt": "Spot", "en": "Spot"}, "type": "choice", "default": "can", "options": [{"id": "can", "name": {"pt": "Cilindro", "en": "Cylinder"}}, {"id": "bell", "name": {"pt": "Campânula", "en": "Bell"}}]},
+  {"id": "lumens", "name": {"pt": "Força de cada spot", "en": "Brightness of each"}, "type": "number", "unit": "lm", "min": 200, "max": 3000, "step": 50, "default": 800},
+  {"id": "kelvin", "name": {"pt": "Temperatura da luz", "en": "Colour temperature"}, "type": "number", "unit": "K", "min": 2200, "max": 6500, "step": 100, "default": 3000},
+  {"id": "metal", "name": {"pt": "Trilho e spots", "en": "Track and spots"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black"},
+  {"id": "inner", "name": {"pt": "Dentro do spot", "en": "Inside the spot"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass"}
+ ],
+ "let": [
+  {"id": "nh", "is": "max(1, round(w / gap))"},
+  {"id": "ty", "is": "min(h - 0.02, 0.18)"},
+  {"id": "py", "is": "ty - 0.07"},
+  {"id": "nc", "is": "max(2, ceil(w / 1.2) + 1)"},
+  {"id": "nl", "is": "min(nh, 5)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", 0.02, 0.036], "at": [0, "ty", 0], "round": 0.002, "grain": "x", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.02", 0.0008, 0.012], "at": [0, "ty - 0.0006", 0], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": ["w", 0.004, 0.009], "at": [0, "ty - 0.004", "(i == 0 ? -1 : 1) * 0.0125"], "count": 2, "hide": ["top"], "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": [0.12, 0.024, 0.038], "at": ["-w / 2 + 0.058", "ty - 0.003", 0], "round": 0.002, "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.0012, "h - ty - 0.02", 0.0012], "at": ["-w / 2 + 0.12 + (w - 0.24) * i / (nc - 1)", "ty + 0.02", 0], "count": "h - ty > 0.03 ? nc : 0", "material": "steel", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.018, 0.012, 0.018], "at": ["-w / 2 + 0.12 + (w - 0.24) * i / (nc - 1)", "h - 0.012", 0], "count": "h - ty > 0.045 ? nc : 0", "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": [0.06, 0.13, 0.06], "at": ["(-w / 2 + w / nh * (i + 0.5))", "ty - 0.15", 0.01], "count": "nh", "material": "metal", "levels": [2, 2]},
+  {"shape": "box", "size": [0.07, 0.022, 0.024], "at": ["(-w / 2 + w / nh * (i + 0.5))", "ty - 0.024", 0], "count": "nh", "round": 0.003, "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.006, 0.05, 0.006], "at": ["(-w / 2 + w / nh * (i + 0.5))", "py - 0.004", 0], "count": "nh", "moves": "aim", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.012, 0.03, "form == 0 ? 0.06 : 0.036"], "at": ["(-w / 2 + w / nh * (i + 0.5))", "py - 0.018", 0], "count": "nh", "round": 0.003, "moves": "aim", "turn": ["-lean", "(fan * (nh > 1 ? 2 * i / max(nh - 1, 1) - 1 : 0) + 6 * (rand(i) - 0.5))", 0], "material": "metal", "levels": [0, 0]},
+  {"shape": "lathe", "points": [[0.027, -0.075], [0.03, -0.075], [0.03, 0.052], [0.027, 0.055], [0, 0.055]], "at": ["(-w / 2 + w / nh * (i + 0.5))", "py", 0], "count": "nh", "turn": ["-lean", "(fan * (nh > 1 ? 2 * i / max(nh - 1, 1) - 1 : 0) + 6 * (rand(i) - 0.5))", 0], "moves": "aim", "material": "metal", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "lathe", "points": [[0, -0.055], [0.02, -0.055], [0.027, -0.075]], "at": ["(-w / 2 + w / nh * (i + 0.5))", "py", 0], "count": "nh", "turn": ["-lean", "(fan * (nh > 1 ? 2 * i / max(nh - 1, 1) - 1 : 0) + 6 * (rand(i) - 0.5))", 0], "moves": "aim", "material": "inner", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "lathe", "points": [[0.043, -0.078], [0.044, -0.078], [0.036, -0.03, 0.02], [0.018, 0.0], [0.018, 0.045, 0.004], [0, 0.045]], "at": ["(-w / 2 + w / nh * (i + 0.5))", "py", 0], "count": "nh", "turn": ["-lean", "(fan * (nh > 1 ? 2 * i / max(nh - 1, 1) - 1 : 0) + 6 * (rand(i) - 0.5))", 0], "moves": "aim", "material": "metal", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "lathe", "points": [[0, -0.02], [0.018, -0.02], [0.034, -0.032, 0.02], [0.0432, -0.078]], "at": ["(-w / 2 + w / nh * (i + 0.5))", "py", 0], "count": "nh", "turn": ["-lean", "(fan * (nh > 1 ? 2 * i / max(nh - 1, 1) - 1 : 0) + 6 * (rand(i) - 0.5))", 0], "moves": "aim", "material": "inner", "levels": [0, 0], "when": "form == 1"},
+  {"shape": "lathe", "let": [{"id": "dp", "is": "form == 0 ? -0.058 : -0.036"}], "points": [[0, "dp"], [0.0195, "dp + 0.0005"], [0, "dp + 0.004"]], "at": ["(-w / 2 + w / nh * (i + 0.5))", "py", 0], "count": "nh", "turn": ["-lean", "(fan * (nh > 1 ? 2 * i / max(nh - 1, 1) - 1 : 0) + 6 * (rand(i) - 0.5))", 0], "moves": "aim", "material": "lamp_strip", "levels": [0, 1]}
+ ],
+ "moving": [
+  {"id": "aim", "name": {"pt": "Girar o spot", "en": "Turn the spot"}, "kind": "hinge", "axis": [0, 1, 0], "at": ["(-w / 2 + w / nh * (i + 0.5))", 0, 0], "each": "nh", "open": 60, "seconds": 1}
+ ],
+ "lights": [
+  {"at": ["-w / 2 + w / nl * (i + 0.5)", "py - 0.06", 0.05], "lumens": "lumens * nh / nl", "kelvin": "kelvin", "cone": 36, "turn": ["-lean", 0, 0], "count": "nl"}
+ ],
+ "facts": [
+  {"id": "spots", "name": {"pt": "Spots", "en": "Spots"}, "is": "nh", "unit": "count"},
+  {"id": "total", "name": {"pt": "Luz total", "en": "Total light"}, "is": "lumens * nh", "unit": "lm"},
+  {"id": "watt", "name": {"pt": "Consumo com LED (100 lm por watt)", "en": "LED power (100 lm per watt)"}, "is": "(lumens * nh) / 100", "unit": "W"}
+ ]
+}

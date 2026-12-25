@@ -1,0 +1,51 @@
+{
+ "id": "bollard",
+ "name": {"pt": "Balizador", "en": "Bollard"},
+ "group": "build.lot_access",
+ "place": "ground",
+ "source": "Medidas de mercado: balizador de 75 cm a 1,00 m, tubo de aço de 4 a 6 pol., concreto de 18 a 30 cm, madeira de 12 x 12 cm, faixa refletiva de 5 a 10 cm; vão livre de 90 cm a 1,50 m entre peças",
+ "box": ["w", "h", "w"],
+ "params": [
+  {"id": "w", "name": {"pt": "Largura da base", "en": "Base width"}, "type": "length", "unit": "m", "min": 0.12, "max": 0.45, "step": 0.001, "default": 0.18, "handle": {"axis": "r", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.45, "max": 1.3, "step": 0.001, "default": 0.95, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "style", "name": {"pt": "Modelo", "en": "Style"}, "type": "choice", "default": "steel", "options": [{"id": "steel", "name": {"pt": "Aço", "en": "Steel"}}, {"id": "concrete", "name": {"pt": "Concreto", "en": "Concrete"}}, {"id": "timber", "name": {"pt": "Madeira", "en": "Timber"}}, {"id": "light", "name": {"pt": "Com luz", "en": "Lit"}}, {"id": "retract", "name": {"pt": "Retrátil", "en": "Retractable"}}]},
+  {"id": "band", "name": {"pt": "Faixa refletiva", "en": "Reflective band"}, "type": "switch", "default": true},
+  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite", "when": "style != 1"},
+  {"id": "stone", "name": {"pt": "Concreto ou pedra", "en": "Concrete or stone"}, "type": "material", "kinds": ["stone", "wall"], "default": "concrete_fair", "when": "style == 1"},
+  {"id": "wood", "name": {"pt": "Madeira", "en": "Wood"}, "type": "material", "kinds": ["wood"], "default": "teak", "when": "style == 2"},
+  {"id": "mark", "name": {"pt": "Cor da faixa", "en": "Band colour"}, "type": "material", "kinds": ["paint"], "default": "safety_yellow", "when": "band"}
+ ],
+ "let": [
+  {"id": "rb", "is": "w * (style == 4 ? 0.42 : 0.33)"},
+  {"id": "rm", "is": "style == 1 ? w * 0.41 : rb"}
+ ],
+ "parts": [
+  {"shape": "cyl", "size": ["w / 2", 0.012, "w / 2"], "at": [0, 0, 0], "round": 0.003, "material": "metal", "levels": [0, 2], "when": "style == 0 || style == 3"},
+  {"shape": "cyl", "size": [0.007, 0.007, 0.007], "at": ["0 + (i % 2 == 0 ? -1 : 1) * (w * 0.3)", 0.012, "0 + (i < 2 ? -1 : 1) * (w * 0.3)"], "count": 4, "material": "steel", "levels": [0, 0], "when": "style == 0 || style == 3"},
+  {"shape": "lathe", "points": [["rb", 0.012], ["rb", "h - rb * 0.55"], ["rb * 0.86", "h - rb * 0.25"], ["rb * 0.5", "h - rb * 0.06"], [0, "h"]], "at": [0, 0, 0], "when": "style == 0", "material": "metal", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["rb", 0], ["rb + 0.004", 0], ["rb + 0.004", 0.012], ["rb", 0.012]], "at": [0, "h - rb * 0.55 - 0.02", 0], "when": "style == 0", "material": "steel_brushed", "levels": [0, 0]},
+  {"shape": "lathe", "points": [["w / 2", 0], ["w / 2", 0.1, 0.012], ["w * 0.45", 0.115], ["w * 0.4", "h - w * 0.62"], ["w * 0.35", "h - w * 0.6"], ["w * 0.35", "h - w * 0.52"], ["w * 0.42", "h - w * 0.48", 0.01], ["w * 0.42", "h - w * 0.22", 0.02], ["w * 0.3", "h - w * 0.06", 0.04], [0, "h"]], "at": [0, 0, 0], "when": "style == 1", "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.09, "w"], "at": [0, 0, 0], "round": 0.003, "material": "metal", "levels": [0, 2], "when": "style == 2"},
+  {"shape": "box", "size": ["w - 0.014", "h - 0.09 - w * 0.16", "w - 0.014"], "at": [0, 0.09, 0], "round": 0.006, "grain": "y", "hide": ["bottom"], "material": "wood", "levels": [0, 2], "when": "style == 2"},
+  {"shape": "box", "size": ["w - 0.014", "w * 0.16", "w - 0.014"], "at": [0, "h - w * 0.16", 0], "turn": [180, 0, 0], "taper": 0.45, "hide": ["top"], "grain": "x", "material": "wood", "levels": [0, 2], "when": "style == 2"},
+  {"shape": "box", "size": ["w - 0.012", 0.008, "w - 0.012"], "at": [0, "h - w * 0.16 - 0.03", 0], "material": "shadow_gap", "levels": [0, 0], "when": "style == 2"},
+  {"shape": "cyl", "size": [0.008, 0.006, 0.008], "at": ["(i == 0 ? -1 : 1) * w * 0.26", 0.042, "w / 2 + 0.002"], "count": 2, "turn": [90, 0, 0], "material": "steel", "levels": [0, 0], "when": "style == 2"},
+  {"shape": "cyl", "size": ["rb", "h - 0.212", "rb"], "at": [0, 0.012, 0], "material": "metal", "levels": [0, 2], "when": "style == 3"},
+  {"shape": "cyl", "size": ["rb - 0.014", 0.15, "rb - 0.014"], "at": [0, "h - 0.2", 0], "material": "lamp_strip", "levels": [0, 2], "when": "style == 3"},
+  {"shape": "lathe", "points": [["rb - 0.012", 0], ["rb + 0.003", -0.012], ["rb + 0.003", -0.006], ["rb - 0.012", 0.006], ["rb - 0.012", 0]], "at": [0, "h - 0.175 + 0.034 * i", 0], "count": 4, "material": "metal", "levels": [0, 1], "when": "style == 3"},
+  {"shape": "cyl", "size": ["rb + 0.006", 0.05, "rb + 0.006"], "at": [0, "h - 0.05", 0], "round": 0.012, "material": "metal", "levels": [0, 2], "when": "style == 3"},
+  {"shape": "lathe", "points": [["rb + 0.004", 0], ["w / 2", 0], ["w / 2", 0.006, 0.003], ["rb + 0.004", 0.006]], "at": [0, 0, 0], "material": "steel_brushed", "levels": [0, 2], "when": "style == 4"},
+  {"shape": "cyl", "size": ["rb", "h - 0.03", "rb"], "at": [0, 0, 0], "count": 1, "moves": "post", "material": "metal", "levels": [0, 2], "when": "style == 4"},
+  {"shape": "cyl", "size": ["rb - 0.004", 0.012, "rb - 0.004"], "at": [0, "h - 0.03", 0], "count": 1, "moves": "post", "material": "led_red", "levels": [0, 2], "when": "style == 4"},
+  {"shape": "cyl", "size": ["rb", 0.018, "rb"], "at": [0, "h - 0.018", 0], "count": 1, "round": 0.006, "moves": "post", "material": "metal", "levels": [0, 2], "when": "style == 4"},
+  {"shape": "cyl", "size": ["rm + 0.0015", 0.07, "rm + 0.0015"], "at": [0, "h - rb * 0.55 - 0.13 - (style == 3 ? 0.1 : 0) - (style == 1 ? w * 0.45 : 0)", 0], "count": "band && style != 2 ? 1 : 0", "hide": ["top", "bottom"], "moves": "post", "material": "mark", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.011", 0.06, "w - 0.011"], "at": [0, "h - w * 0.16 - 0.13", 0], "when": "band && style == 2", "round": 0.002, "material": "mark", "levels": [0, 2]}
+ ],
+ "moving": [
+  {"id": "post", "name": {"pt": "Balizador", "en": "Bollard"}, "kind": "slide", "axis": [0, -1, 0], "each": "style == 4 ? 1 : 0", "open": "h - 0.006", "seconds": 2.5, "say": {"pt": ["Baixar", "Subir"], "en": ["Lower", "Raise"]}}
+ ],
+ "lights": [
+  {"at": [0, "h - 0.12", "w * 0.7"], "lumens": 350, "kelvin": 3000, "when": "style == 3"},
+  {"at": [0, "h", 0], "lumens": 20, "kelvin": 1500, "when": "style == 4"}
+ ]
+}
