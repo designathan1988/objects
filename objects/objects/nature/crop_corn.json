@@ -24,7 +24,7 @@
   {"id": "bed", "is": "gap * 0.32"},
   {"id": "ridge", "is": "0.05"},
   {"id": "runs", "is": "max(1, min(floor(100 / rows), round(w / 0.55)))"},
-  {"id": "stalks", "is": "max(1, min(floor(110 / rows), round(w * (2.2 + 2.2 * dense))))"},
+  {"id": "stalks", "is": "max(1, min(floor(110 / rows), round(min(w, 25 / rows) * (2.2 + 2.2 * dense))))"},
   {"id": "blades", "is": "clamp(floor((560 - rows * (runs + 3 * stalks)) / 3), 0, 100)"}
  ],
  "parts": [

@@ -27,7 +27,7 @@
   {"id": "b", "is": "d - 2 * eg"},
   {"id": "nx", "is": "clamp(round(w / (edge == 1 ? 0.3 : edge == 2 ? 0.21 : 1.4)), 1, 12)"},
   {"id": "nz", "is": "clamp(round((d - 2 * eg) / (edge == 1 ? 0.3 : edge == 2 ? 0.21 : 1.4)), 1, 12)"},
-  {"id": "cells", "is": "clamp(round(a * b * (16 + 28 * dense)), 6, 70)"},
+  {"id": "cells", "is": "clamp(round(min(a * b, 1.58) * (16 + 28 * dense)), 6, 70)"},
   {"id": "gx", "is": "max(1, round(sqrt(cells * a / b)))"},
   {"id": "gz", "is": "max(1, round(cells / gx))"},
   {"id": "beds", "is": "gx * gz"},

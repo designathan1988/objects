@@ -28,7 +28,7 @@
   {"id": "bars_h", "is": "max(3, round((h - 0.22) / 0.24) + 1)"},
   {"id": "bars_v", "is": "max(1, round((w - 0.09) / 0.22) - 1)"},
   {"id": "cover", "is": "support == 0 ? 1.5 * w * h * 0.8 : run_ * (d + 0.5)"},
-  {"id": "many", "is": "clamp(round(cover * (18 + 16 * dense)), 24, 170)"},
+  {"id": "many", "is": "clamp(round(min(cover, 5) * (18 + 16 * dense)), 24, 170)"},
   {"id": "size_", "is": "clamp(sqrt(cover / many) * 1.5, 0.22, 0.6)"},
   {"id": "heads", "is": "round(bloom * clamp(cover * 9, 10, 70))"}
  ],

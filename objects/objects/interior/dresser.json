@@ -16,7 +16,7 @@
   {"id": "pull", "name": {"pt": "Puxador", "en": "Handle"}, "type": "choice", "default": "bar", "options": [{"id": "bar", "name": {"pt": "Barra", "en": "Bar"}}, {"id": "knob", "name": {"pt": "Botão", "en": "Knob"}}, {"id": "cut", "name": {"pt": "Cava", "en": "Finger pull"}}, {"id": "none", "name": {"pt": "Sem (toque)", "en": "None (push)"}}]},
   {"id": "body", "name": {"pt": "Corpo", "en": "Body"}, "type": "material", "kinds": ["wood", "paint"], "default": "oak_natural"},
   {"id": "front", "name": {"pt": "Frentes", "en": "Fronts"}, "type": "material", "kinds": ["wood", "paint", "metal"], "default": "lacquer_white"},
-  {"id": "metal", "name": {"pt": "Puxadores", "en": "Handles"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass"}
+  {"id": "metal", "name": {"pt": "Puxadores", "en": "Handles"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass", "when": "pull != 2 && pull != 3"}
  ],
  "let": [
   {"id": "foot", "is": "feet == 0 ? 0.06 : 0.14"},

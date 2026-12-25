@@ -18,7 +18,7 @@
   {"id": "ear", "name": {"pt": "Cor das espigas", "en": "Seed head colour"}, "type": "material", "kinds": ["plume"], "default": "reed_head", "when": "heads > 0"}
  ],
  "let": [
-  {"id": "many", "is": "clamp(round(w * d * (24 + 24 * dense)), 12, 190)"},
+  {"id": "many", "is": "clamp(round(min(w * d, 3.95) * (24 + 24 * dense)), 12, 190)"},
   {"id": "ears", "is": "round(heads * (3 + clamp(w * d * 6, 1, 26)))"},
   {"id": "open_", "is": "clamp(min(w, d) / h * 1.4, 0.2, 1)"}
  ],

@@ -16,7 +16,7 @@
   {"id": "seat_", "name": {"pt": "Assento", "en": "Seat"}, "type": "choice", "default": "cushion", "options": [{"id": "wood", "name": {"pt": "Madeira", "en": "Wood"}}, {"id": "cushion", "name": {"pt": "Estofado", "en": "Upholstered"}}]},
   {"id": "arms", "name": {"pt": "Braços", "en": "Arms"}, "type": "switch", "default": false},
   {"id": "frame", "name": {"pt": "Estrutura", "en": "Frame"}, "type": "material", "kinds": ["wood", "paint", "metal"], "default": "walnut_warm"},
-  {"id": "cloth", "name": {"pt": "Estofado", "en": "Upholstery"}, "type": "material", "kinds": ["fabric", "leather"], "default": "cloth_sand"}
+  {"id": "cloth", "name": {"pt": "Estofado", "en": "Upholstery"}, "type": "material", "kinds": ["fabric", "leather"], "default": "cloth_sand", "when": "seat_ == 1 || back_ == 2"}
  ],
  "let": [
   {"id": "ang", "is": "7"},

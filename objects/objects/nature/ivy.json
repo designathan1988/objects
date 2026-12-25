@@ -21,7 +21,7 @@
   {"id": "thick_", "is": "0.24"},
   {"id": "wall_h", "is": "h * 0.86"},
   {"id": "cover", "is": "on == 1 ? w * h * 0.75 : w * d"},
-  {"id": "many", "is": "clamp(round(cover * (18 + 16 * dense)), 14, 170)"},
+  {"id": "many", "is": "clamp(round(min(cover, 5) * (18 + 16 * dense)), 14, 170)"},
   {"id": "mat", "is": "sqrt(cover / many) * 1.75"},
   {"id": "trails", "is": "clamp(round(w * 4), 3, 24)"}
  ],

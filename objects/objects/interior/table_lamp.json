@@ -14,7 +14,7 @@
   {"id": "lumens", "name": {"pt": "Força da luz", "en": "Brightness"}, "type": "number", "unit": "lm", "min": 100, "max": 1500, "step": 10, "default": 470},
   {"id": "kelvin", "name": {"pt": "Temperatura da luz", "en": "Colour temperature"}, "type": "number", "unit": "K", "min": 2200, "max": 6500, "step": 100, "default": 2700},
   {"id": "shade", "name": {"pt": "Cúpula", "en": "Shade"}, "type": "material", "kinds": ["fabric", "metal", "paint", "glass"], "default": "shade_cloth"},
-  {"id": "body", "name": {"pt": "Base", "en": "Base"}, "type": "material", "kinds": ["ceramic", "wood", "metal", "stone", "paint"], "default": "porcelain"},
+  {"id": "body", "name": {"pt": "Base", "en": "Base"}, "type": "material", "kinds": ["ceramic", "wood", "metal", "stone", "paint"], "default": "porcelain", "when": "base != 2"},
   {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass"}
  ],
  "let": [

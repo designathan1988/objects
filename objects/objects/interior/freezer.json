@@ -17,7 +17,7 @@
   {"id": "full", "name": {"pt": "Congelados", "en": "Frozen food"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.7},
   {"id": "pull", "name": {"pt": "Puxador", "en": "Handle"}, "type": "choice", "default": "bar", "options": [{"id": "bar", "name": {"pt": "Barra", "en": "Bar"}}, {"id": "cut", "name": {"pt": "Cava", "en": "Finger pull"}}], "when": "kind == 1"},
   {"id": "front", "name": {"pt": "Acabamento", "en": "Finish"}, "type": "material", "kinds": ["metal", "paint"], "default": "lacquer_white"},
-  {"id": "metal", "name": {"pt": "Puxador", "en": "Handle"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed"}
+  {"id": "metal", "name": {"pt": "Puxador", "en": "Handle"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed", "when": "kind == 0 || pull == 0"}
  ],
  "let": [
   {"id": "iw", "is": "w - 0.12"},

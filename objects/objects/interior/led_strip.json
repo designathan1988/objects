@@ -18,7 +18,7 @@
   {"id": "lumens", "name": {"pt": "Luz por metro", "en": "Light per metre"}, "type": "number", "unit": "lm/m", "min": 200, "max": 2000, "step": 50, "default": 900},
   {"id": "kelvin", "name": {"pt": "Temperatura da luz", "en": "Colour temperature"}, "type": "number", "unit": "K", "min": 2200, "max": 6500, "step": 100, "default": 3000, "when": "tone == 0"},
   {"id": "driver", "name": {"pt": "Fonte aparente", "en": "Visible power supply"}, "type": "switch", "default": true},
-  {"id": "metal", "name": {"pt": "Perfil", "en": "Profile"}, "type": "material", "kinds": ["metal", "paint"], "default": "alu_natural"}
+  {"id": "metal", "name": {"pt": "Perfil", "en": "Profile"}, "type": "material", "kinds": ["metal", "paint"], "default": "alu_natural", "when": "form != 0"}
  ],
  "let": [
   {"id": "nd", "is": "min(260, max(6, round(w * 40)))"},

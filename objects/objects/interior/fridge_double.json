@@ -17,7 +17,7 @@
   {"id": "pull", "name": {"pt": "Puxador", "en": "Handle"}, "type": "choice", "default": "bar", "options": [{"id": "bar", "name": {"pt": "Barra", "en": "Bar"}}, {"id": "cut", "name": {"pt": "Cava", "en": "Finger pull"}}]},
   {"id": "full", "name": {"pt": "Mantimentos", "en": "Food inside"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.7},
   {"id": "front", "name": {"pt": "Acabamento", "en": "Finish"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed"},
-  {"id": "metal", "name": {"pt": "Puxadores", "en": "Handles"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed"}
+  {"id": "metal", "name": {"pt": "Puxadores", "en": "Handles"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed", "when": "pull == 0 || water"}
  ],
  "let": [
   {"id": "drs", "is": "rows_"},

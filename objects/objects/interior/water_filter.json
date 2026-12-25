@@ -15,7 +15,7 @@
   {"id": "stool", "name": {"pt": "Suporte de madeira", "en": "Wooden stand"}, "type": "switch", "default": true, "when": "kind == 0"},
   {"id": "glass_", "name": {"pt": "Copo", "en": "Glass"}, "type": "switch", "default": true, "when": "kind == 1 || kind == 0 && stool"},
   {"id": "clay_", "name": {"pt": "Barro", "en": "Clay"}, "type": "material", "kinds": ["clay", "ceramic"], "default": "terracotta", "when": "kind == 0"},
-  {"id": "front", "name": {"pt": "Gabinete", "en": "Housing"}, "type": "material", "kinds": ["metal", "paint"], "default": "lacquer_white"},
+  {"id": "front", "name": {"pt": "Gabinete", "en": "Housing"}, "type": "material", "kinds": ["metal", "paint"], "default": "lacquer_white", "when": "kind != 0"},
   {"id": "metal", "name": {"pt": "Torneira", "en": "Tap"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed"}
  ],
  "let": [
