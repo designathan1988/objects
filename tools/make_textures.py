@@ -99,6 +99,20 @@ def ambient(name, out, contrast=1.0, even=0.6, strength=1.0, hue=1.0, crop=None)
     save(out, neutral(c, contrast, even, hue), tuned(n, strength), rough, ao)
 
 
+def leaf(name, size=256):
+    """A leaf's picture for `card`: neutral colour, its outline in the alpha. The foot is at the bottom."""
+    y, x = np.mgrid[0:size, 0:size].astype(np.float32)
+    v, u = 1 - (y + 0.5) / size, (x + 0.5) / size - 0.5
+    wide = 0.40 * np.sin(np.pi * np.clip((v - 0.06) / 0.92, 0, 1) ** 0.72)
+    inside = np.clip((wide - np.abs(u)) * size * 0.5, 0, 1) * (v > 0.06)
+    stalk = np.clip((0.012 - np.abs(u)) * size * 0.6, 0, 1) * (v < 0.4)
+    vein = np.exp(-(((v - 0.75 * np.abs(u)) * 9 % 1 - 0.5) / 0.09) ** 2) * 0.16 + np.exp(-(u / 0.008) ** 2) * 0.28
+    c = np.clip(0.5 * (0.86 + 0.5 * v * 0.4 + vein + 0.10 * (np.abs(u) / np.maximum(wide, 1e-3))), 0, 1)
+    a = np.clip(inside + stalk, 0, 1)
+    rgba = np.dstack([srgb(c)] * 3 + [a])
+    Image.fromarray(np.uint8(np.clip(rgba, 0, 1) * 255 + 0.5), "RGBA").save(os.path.join(OUT, f"card_{name}.png"), optimize=True)
+
+
 # --- woods
 haven("oak_veneer_01", "wood_oak", upright=True, contrast=0.7, strength=1.2)
 haven("walnut_veneer", "wood_walnut", upright=True, contrast=1.9, strength=1.2)
@@ -179,6 +193,7 @@ def sky(name, out, most, gain):
     Image.fromarray(np.uint8(np.sqrt(np.clip(rgb / most, 0, 1)) * 255 + 0.5)).save(os.path.join(ROOT, "studio", "skies", out + ".jpg"), quality=93, subsampling=0)
 
 
+leaf("leaf")
 os.makedirs(os.path.join(ROOT, "studio", "skies"), exist_ok=True)
 sky("kloofendal_48d_partly_cloudy_puresky", "day", 6.0, 2.6)
 # the night: deep blue above, a town's glow along the horizon, a dark ground

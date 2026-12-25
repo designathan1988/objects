@@ -45,6 +45,8 @@ window.photographer = {
     clear(); stage.size(o.width ?? 1600, o.height ?? 900); stage.clear = false; world ??= new World(stage, library); world.night = o.mood === 'night'; world.level = o.level ?? 0; await world.open(name, o.items ?? null); stage.mood(o.mood ?? 'day'); world.setNight(o.mood === 'night'); if (o.person) world.showPerson(true); const c = o.camera?.from ? o.camera : world.scene.cameras[o.camera ?? 'far'], cam = stage.camera;
     cam.fov = c.fov; cam.position.set(...c.from); cam.lookAt(...c.to); cam.near = 0.1; cam.far = 220; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); world.aside(cam); await materials.ready(); const f = world.scene.focus; stage.focus.center.set(f[0], f[1], f[2]); stage.focus.radius = f[3]; const url = shoot(o.samples ?? 64); const counts = world.counts(); world.clear(); return { url, triangles: counts.triangles, parts: counts.parts };
   },
+  /** A recipe that is not in the list. */
+  async loose(recipe, o = {}) { library.recipes.set(recipe.id, recipe); return this.object(recipe.id, {}, o) },
   async bounds(id, values, path) { const r = await library.recipe(id), v = new ObjectView(library).setup(r, { ...defaults(r), ...values }, 1, path), b = v.model.bounds; v.release(); return b },
   stage, library, THREE,
 };

@@ -167,7 +167,7 @@ export const labelled = p => !!p.label && p.label.at[2] > p.label.at[0] && p.lab
 export const eased = r => r <= 0.006 ? 1 : r <= 0.02 ? 2 : r <= 0.045 ? 3 : 4;
 export function tubeSides(p, level = 0) { if ((p.section ?? 'round') !== 'round') return level === 0 ? 8 : 4; const n = Math.max(6, Math.min(16, Math.ceil(90 * Math.sqrt(p.radius ?? 0)))); return level === 0 ? n : level === 1 ? Math.max(4, n >> 1) : 3 }
 export const latheSides = (p, points, level) => Math.max(2, Math.ceil(sides(Math.max(...points.map(q => q[0])), level) * (p.sweep ?? 360) / 360 - 1e-9));
-export const ballSides = (r, level) => [Math.min(16, Math.floor(sides(r) / 2) * 2), 10, 6][level];
+export const ballSides = (r, level) => [Math.max(12, Math.min(28, Math.floor(sides(r) * 0.36) * 2)), 10, 6][level];
 /** What a part costs at a level: the count mesh.js gives (recipe.py `triangles`). */
 export function triangles(p, level = 0) {
   const s = p.size, kind = p.shape, near = level === 0, hidden = p.hide?.length ?? 0;

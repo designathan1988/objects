@@ -69,8 +69,8 @@ export class ObjectView {
     m.pieces.forEach((piece, k) => { for (const [key, geometry] of piece.geometry) want.push({ key, geometry, place: m.places[k] }) });
     while (this.meshes.length > want.length) { const x = this.meshes.pop(); x.removeFromParent() }
     want.forEach(({ key, geometry, place }, k) => {
-      let x = this.meshes[k]; if (!x) { x = new THREE.Mesh(); this.meshes.push(x); this.group.add(x) } const [material, , double, moves, which] = key.split('|');
-      x.geometry = geometry; x.material = book.three(material, { double: double === '1', lit: this.on }); const glass = x.material.transparent; x.castShadow = !glass; x.receiveShadow = !glass; x.renderOrder = glass ? 2 : 0; x.userData.view = this; x.userData.moves = moves; x.userData.which = +which; x.userData.place = place;
+      let x = this.meshes[k]; if (!x) { x = new THREE.Mesh(); this.meshes.push(x); this.group.add(x) } const [material, picture, double, moves, which] = key.split('|');
+      x.geometry = geometry; x.material = book.three(material, { double: double === '1', lit: this.on, picture }); const glass = x.material.transparent; x.castShadow = !glass; x.receiveShadow = !glass; x.renderOrder = glass ? 2 : 0; x.userData.view = this; x.userData.moves = moves; x.userData.which = +which; x.userData.place = place;
       x.position.set(place.at[0], 0, place.at[1]); x.rotation.set(0, place.turn * RAD, 0); x.matrixAutoUpdate = true;
     }); this.pose(); this.shine();
   }

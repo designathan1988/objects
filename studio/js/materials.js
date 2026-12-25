@@ -64,17 +64,18 @@ export class Materials {
     this.loading.push(new Promise(done => { const im = new Image(); im.onload = () => { t.image = im; t.needsUpdate = true; this.changed(); done() }; im.onerror = () => { console.error(`no picture ${path}`); done() }; im.src = new URL(path, this.root).href })); return t;
   }
   /** `lit`: the object's lamps are on, so what glows does. */
-  three(name, { double = false, lit = false } = {}) {
-    const key = `${name}|${double}|${lit}`; let m = this.made.get(key); if (m) return m;
+  three(name, { double = false, lit = false, picture = '' } = {}) {
+    const key = `${name}|${double}|${lit}|${picture}`; let m = this.made.get(key); if (m) return m;
     const e = this.get(name) ?? { rgb: '#ff00ff', rough: 0.8, metal: 0, maps: null, tile_m: 1 }, glass = e.finish === 'glass', k = e.maps ? 2 : 1;
     m = new THREE.MeshPhysicalMaterial({ roughness: (e.rough ?? 0.6) * k, metalness: e.metal ?? 0, side: double ? THREE.DoubleSide : THREE.FrontSide }); m.name = name; m.shadowSide = double ? THREE.DoubleSide : THREE.FrontSide;
     m.color.set(this.rgb(name)).multiplyScalar(k);
     if (e.maps) { m.map = this.texture(e.maps.color, true, e.tile_m); m.normalMap = this.texture(e.maps.normal, false, e.tile_m); m.roughnessMap = m.metalnessMap = m.aoMap = this.texture(e.maps.orm, false, e.tile_m); m.normalScale.setScalar(e.normal ?? 1) }
+    if (picture) { m.map = this.texture(`textures/card_${picture}.png`, true, 1); m.color.set(this.rgb(name)).multiplyScalar(2); m.normalMap = m.roughnessMap = m.metalnessMap = m.aoMap = null; m.roughness = e.rough ?? 0.6; m.alphaTest = 0.5 } // a card's own picture, cut by its alpha
     if (e.sheen) { m.sheen = e.sheen; m.sheenRoughness = 0.45; m.sheenColor.set(this.rgb(name)).lerp(new THREE.Color(1, 1, 1), 0.35).multiplyScalar(0.6) }
     if (e.coat) { m.clearcoat = e.coat; m.clearcoatRoughness = 0.28 }
     if (glass) { m.transparent = true; m.opacity = e.alpha ?? 0.3; m.premultipliedAlpha = true; m.depthWrite = false; m.ior = 1.85; m.color.multiplyScalar(e.alpha > 0.5 ? 0.8 : 0.22) } // two faces shine: a pane throws back twice what one surface does
     if (e.glow) { m.emissive.set(this.rgb(name)); m.emissiveIntensity = lit ? e.glow * (e.maps ? 1.5 : 9) : 0; if (e.maps) m.emissiveMap = m.map }
-    patch(m, glass, e.vary ?? 0, e.maps ? e.detail ?? 1 : 1); this.made.set(key, m); return m;
+    patch(m, glass, e.vary ?? 0, e.maps && !picture ? e.detail ?? 1 : 1); this.made.set(key, m); return m;
   }
   ready() { return Promise.all(this.loading) }
 }

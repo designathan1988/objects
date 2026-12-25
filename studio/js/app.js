@@ -75,17 +75,17 @@ const dot = (fill, arrows) => { const c = document.createElement('canvas'); c.wi
 const ART = { axis: dot('#d98c12', 'line'), corner: dot('#d98c12', 'cross'), point: dot('#1f5f70', 'cross'), more: dot('#7d9196', 'plus') };
 /** The handles of what is chosen: where, along what, and which values they move. */
 function gripsOf(item) {
-  const out = []; if (!item || app.drawing) return out; const { recipe, view: v } = item, d = v.model.details, names = v.names(), all = () => ({ ...names, ...Object.fromEntries((recipe.let ?? []).map(l => [l.id, 0])) }); void all; const handles = recipe.params.filter(p => p.handle), by = a => handles.find(p => p.handle.axis === a && !p.handle.at), opening = recipe.place === 'opening', box = opening ? [d.cut.w, d.cut.h, (names.wall ?? 0.15) + 0.06] : d.box, share = p => p.handle.still === 'middle' ? 2 : 1, y0 = opening ? 0 : v.model.bounds[0][1];
+  const out = []; if (!item || app.drawing) return out; const { recipe, view: v } = item, d = v.model.details, names = v.names(), handles = recipe.params.filter(p => p.handle), by = a => handles.find(p => p.handle.axis === a && !p.handle.at), opening = recipe.place === 'opening', box = opening ? [d.cut.w, d.cut.h, (names.wall ?? 0.15) + 0.06] : d.box, share = p => p.handle.still === 'middle' ? 2 : 1;
   const put = (kind, at, moves) => out.push({ kind, at: new THREE.Vector3(...at), moves, item });
   if (recipe.place === 'run') { const p = item.path, h = by('y'), first = v.model.places.find(q => q.which === 'parts'); if (h && first) put('axis', [first.at[0], box[1], first.at[1]], [{ p: h, axis: [0, 1, 0], rate: 1, tag: true }]); p.forEach(([x, z], k) => put('point', [x, 0.02, z], [{ point: k }])); for (let k = 1; k < p.length; k++) put('more', [(p[k - 1][0] + p[k][0]) / 2, 0.02, (p[k - 1][1] + p[k][1]) / 2], [{ after: k }]); return out }
-  const X = by('x') ?? by('r'), Y = by('y'), Z = by('z') ?? (by('r') ? null : undefined), hx = box[0] / 2, hz = box[2] / 2, hy = box[1], round = by('r');
+  const X = by('x') ?? by('r'), Y = by('y'), Z = by('z'), hx = box[0] / 2, hz = box[2] / 2, hy = box[1], round = by('r');
   if (X) for (const s of X.handle.still === 'left' ? [1] : [-1, 1]) put('axis', [s * (round ? names[X.id] / 2 : hx), round ? hy * 0.86 : opening ? hy / 2 : Math.min(hy * 0.5, 1.1), opening ? hz : 0], [{ p: X, axis: [s, 0, 0], rate: share(X), tag: s > 0 }]);
   if (Y) put('axis', [0, hy, opening ? hz : 0], [{ p: Y, axis: [0, 1, 0], rate: 1, tag: true }]);
   if (Z) for (const s of [-1, 1]) put('axis', [0, Math.min(hy * 0.3, 0.5), s * hz], [{ p: Z, axis: [0, 0, s], rate: share(Z), tag: s > 0 }]);
   if (X && Z) for (const a of [-1, 1]) for (const b of [-1, 1]) put('corner', [a * hx, 0.015, b * hz], [{ p: X, axis: [a, 0, 0], rate: share(X) }, { p: Z, axis: [0, 0, b], rate: share(Z) }]);
   if (opening && X && Y) for (const a of [-1, 1]) put('corner', [a * hx, hy, hz], [{ p: X, axis: [a, 0, 0], rate: share(X) }, { p: Y, axis: [0, 1, 0], rate: 1 }]);
   for (const p of handles) if (p.handle.at) { const full = named(item); put('axis', p.handle.at.map(q => value(q, full, item.seed)).map((q, k) => opening && k === 2 ? hz : q), [{ p, axis: ['x', 'y', 'z'].map(a => +(a === p.handle.axis)), rate: 1, tag: true, place: p.handle.moves === 'place' }]) }
-  void y0; return out;
+  return out;
 }
 const named = item => { const n = { ...item.view.names() }; for (const l of item.recipe.let ?? []) n[l.id] = value(l.is, n, item.seed); return n };
 function grip() {

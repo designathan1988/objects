@@ -403,7 +403,7 @@ def triangles(p, level=0):
     if kind == "cyl":
         return (8 if near and p["round"] > 0 else 4) * sides(max(s[0], s[2]), level) - 4
     if kind == "ball":
-        n = (min(16, sides(s[0]) // 2 * 2), 10, 6)[level]
+        n = (max(12, min(28, math.floor(sides(s[0]) * 0.36) * 2)), 10, 6)[level]
         return 2 * n * (n // 2 - 1)
     if kind == "puff":
         return (336 + (192 if p.get("seam", 0) > 0 else 0), 108, 12)[level]
