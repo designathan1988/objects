@@ -1,0 +1,1288 @@
+class_name ObjectRecipe
+extends RefCounted
+## A recipe (objects/<group>/<id>.json) and its interpreter: recipe.py in GDScript, the same numbers (tests/golden.json).
+##
+## Metres and degrees; X right, Y up, Z to the front. Every number is a 64-bit float: Vector3 holds 32 bits and is left to the mesher.
+## GDScript has no exceptions: a call that cannot be answered gives an empty list and says why in `fault`.
+
+const MOST_COPIES: int = 512
+const SHAPES: Array[StringName] = [&"box", &"cyl", &"ball", &"puff", &"prism", &"lathe", &"tube", &"sheet", &"card"]
+## A straight longer than this is built in stretches.
+const LONGEST_STRAIGHT: float = 10.0
+const _NUMBERS: Array[StringName] = [&"radius", &"bend", &"sag", &"thick", &"sweep", &"taper", &"bow", &"crown", &"seam"]
+const _PLACED: int = 6 # a row of numbers begins with a part's place and turn; what follows is its form
+
+
+## Something the player may change.
+class Param extends RefCounted:
+	var id: StringName
+	## length, angle, count, ratio, number, choice, switch or material.
+	var type: StringName
+	## Its name by language: pt, en.
+	var name: Dictionary
+	var unit: String
+	var fallback: Variant
+	## The ids of a choice.
+	var options: Array[String] = []
+	## All that the file says of it: handle, kinds, when, from, the options' names.
+	var data: Dictionary
+	var _limits: ObjectFormula.Sums = null
+
+
+## What all copies of a part share.
+class Common extends RefCounted:
+	var part: int
+	var shape: StringName
+	var levels: PackedInt32Array
+	var of: int
+	var moves: StringName
+	var picture: StringName
+	var section: StringName
+	var grain: StringName
+	var hide: PackedStringArray
+	var joined: bool
+	var fit: bool
+	var flat: bool
+	var faces: Dictionary[StringName, StringName]
+	## "skip" where the game of today does without it.
+	var today: StringName
+
+
+## What makes a part's shape. Copies of equal form share one, so their triangles are worked out once.
+class Form extends RefCounted:
+	## Every number of it in a row, to tell equal forms by.
+	var row: PackedFloat64Array
+	var size: PackedFloat64Array
+	var rounding: float
+	var points: Array[PackedFloat64Array] = []
+	var path: Array[PackedFloat64Array] = []
+	var holes: Array[Array] = []
+	var label_at: PackedFloat64Array = PackedFloat64Array()
+	## NAN where the recipe says nothing.
+	var radius: float = NAN
+	var thick: float = NAN
+	var crown: float = NAN
+	var bend: float = 0.0
+	var sag: float = 0.0
+	var sweep: float = 360.0
+	var taper: float = 1.0
+	var bow: float = 0.0
+	var seam: float = 0.0
+
+	func labelled() -> bool:
+		return label_at.size() == 4 and label_at[2] > label_at[0] and label_at[3] > label_at[1]
+
+
+## One copy of a part, with plain numbers.
+class Part extends RefCounted:
+	var common: Common
+	var form: Form
+	var copy: int
+	var at: PackedFloat64Array
+	var turn: PackedFloat64Array
+	var material: StringName
+	var label_material: StringName
+
+
+class Moving extends RefCounted:
+	var id: StringName
+	var index: int
+	var of: int
+	## hinge, slide, track or fold.
+	var kind: StringName
+	var axis: PackedFloat64Array
+	var at: PackedFloat64Array
+	var open: float
+	var seconds: float
+	var start: float = 0.0
+	var span: float = 0.0
+	var width: float = 0.0
+	## Runs round and round, as the steps of an escalator.
+	var loop: bool
+	## Carried along its path always upright.
+	var level: bool
+	## The moving thing it rides on.
+	var on: StringName
+	var path: Array[PackedFloat64Array] = []
+
+
+class Lamp extends RefCounted:
+	var at: PackedFloat64Array
+	var lumens: float
+	var kelvin: float
+	var cone: float
+	var turn: PackedFloat64Array
+
+
+## A point of use: sit, lie, hand, power, water... `face` is where the person looks.
+class Anchor extends RefCounted:
+	var id: StringName
+	var kind: StringName
+	var at: PackedFloat64Array
+	var face: float
+
+
+class Fact extends RefCounted:
+	var id: StringName
+	var value: float
+	var unit: String
+
+
+## All that is not a part.
+class Details extends RefCounted:
+	var box: PackedFloat64Array
+	var below: float
+	var clear: Dictionary[StringName, float] = {}
+	## The opening a door or a window cuts; empty for all others.
+	var cut: Dictionary[StringName, float] = {}
+	var moving: Array[Moving] = []
+	var lights: Array[Lamp] = []
+	var anchors: Array[Anchor] = []
+	var facts: Array[Fact] = []
+
+
+## A piece of a run: a straight ("parts"), a "corner" or an "end", where it stands and what it is told.
+class Place extends RefCounted:
+	var which: StringName = &"parts"
+	var extra: Dictionary[StringName, float] = {}
+	var at: Vector3 = Vector3.ZERO
+	var turn: float = 0.0
+
+
+## The chosen values held to their limits.
+class Settled extends RefCounted:
+	var numbers: Array[float] = []
+	var materials: Dictionary[StringName, StringName] = {}
+
+	func own(m: StringName) -> StringName:
+		return materials.get(m, m)
+
+
+## A sum with a name, and where its number goes.
+class _Let extends RefCounted:
+	var slots: Array[int] = []
+	var sums: ObjectFormula.Sums
+
+
+## Every name a formula sees once the place has said its own (`len` and `turn` of a run).
+class _Scope extends RefCounted:
+	var names: Array[String]
+	var lets: Array[_Let] = []
+	var plans: Dictionary[StringName, Array] = {}
+	var loose: Dictionary[String, ObjectFormula.Sums] = {}
+
+
+## A part of the recipe made ready: what never changes, what is the same for all copies, and what each copy works out.
+class _Plan extends RefCounted:
+	var common: Common
+	var names: Array[String]
+	var count: ObjectFormula.Sums
+	var slot_i: int
+	var slot_n: int
+	var once: Array[_Let] = []
+	var each: Array[_Let] = []
+	var when: ObjectFormula.Sums = null
+	var row: PackedFloat64Array = PackedFloat64Array()
+	var still: ObjectFormula.Sums = null
+	var still_at: Array[int] = []
+	var moving: ObjectFormula.Sums = null
+	var moving_at: Array[int] = []
+	var ends: int
+	var size: int
+	var round_at: int
+	var points: Array[int] = []
+	var path: Array[int] = []
+	var holes: Array[Array] = []
+	var numbers: Dictionary[StringName, int] = {}
+	var label_at: int = -1
+	var materials: Array[StringName] = []
+	var pick_at: int = -1
+	var label_materials: Array[StringName] = []
+	var label_pick_at: int = -1
+	var faces: Dictionary[StringName, StringName] = {}
+
+
+var id: StringName
+## run, opening, facade, structure, flight, roof, area, wall, ground, floor, ceiling or surface.
+var place: StringName
+var params: Array[Param] = []
+## The file as it is.
+var data: Dictionary
+## Whether the seed changes anything: without rand() in it, all seeds give the same object.
+var has_chance: bool
+## Why the last call gave nothing; empty when all went well.
+var fault: String = ""
+
+var _number_names: Array[String] = []
+var _scopes: Dictionary[String, _Scope] = {}
+
+
+func _init(said: Dictionary) -> void:
+	data = said
+	id = _word(said, "id")
+	place = _word(said, "place")
+	has_chance = JSON.stringify(said).contains("rand(")
+	for d: Dictionary in _list(said, "params"):
+		var p: Param = Param.new()
+		p.id = _word(d, "id")
+		p.type = _word(d, "type")
+		p.name = d.get("name", {})
+		p.unit = d.get("unit", "")
+		p.fallback = d.get("default")
+		p.data = d
+		for o: Dictionary in _list(d, "options"):
+			p.options.append(_word(o, "id"))
+		params.append(p)
+		if p.type == &"material":
+			continue
+		if p.type != &"choice" and p.type != &"switch":
+			p._limits = ObjectFormula.Sums.new([ObjectFormula.read(d.get("min")), ObjectFormula.read(d.get("max")), ObjectFormula.read(d.get("step"))], _number_names)
+		_number_names.append(p.id)
+
+
+## Reads a recipe's file; null where it cannot be read.
+static func from_file(path: String) -> ObjectRecipe:
+	var read: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not read is Dictionary:
+		return null
+	var said: Dictionary = read
+	return ObjectRecipe.new(said)
+
+
+## The number a formula says, or NAN. For what is not in a recipe; a recipe's own formulas are read once and kept.
+static func value(formula: Variant, names: Dictionary = {}, object_seed: int = 0) -> float:
+	var known: Array[String] = []
+	var numbers: Array[float] = []
+	for k: String in names:
+		known.append(k)
+		numbers.append(names[k])
+	var chance: ObjectFormula.Chance = ObjectFormula.Chance.new(object_seed)
+	var out: PackedFloat64Array = ObjectFormula.Sums.new([ObjectFormula.read(formula)], known).work(numbers, chance)
+	return out[0] if out.size() == 1 else NAN
+
+
+# ---------------------------------------------------------------- values
+
+## Every parameter's value: the chosen one held to its limits and its step, else its own. A choice is its place in the list, a switch 0 or
+## 1; a material keeps its name.
+func settle(chosen: Dictionary = {}) -> Settled:
+	fault = ""
+	var out: Settled = Settled.new()
+	var chance: ObjectFormula.Chance = ObjectFormula.Chance.new()
+	for p: Param in params:
+		var v: Variant = chosen.get(p.id, p.fallback)
+		match p.type:
+			&"material":
+				out.materials[p.id] = StringName(str(v))
+			&"choice":
+				var k: int = p.options.find(str(v))
+				if k < 0:
+					chance.fail("%s: no option '%s'" % [p.id, v])
+				out.numbers.append(float(k))
+			&"switch":
+				out.numbers.append(1.0 if v else 0.0)
+			_:
+				if not (v is float or v is int):
+					chance.fail("%s: no number: %s" % [p.id, v])
+					break
+				var limits: PackedFloat64Array = p._limits.work(out.numbers, chance)
+				if limits.is_empty():
+					break
+				var x: float = v
+				x = maxf(limits[0], minf(limits[1], x))
+				if limits[2] > 0.0:
+					x = maxf(limits[0], minf(limits[1], limits[0] + _rounded((x - limits[0]) / limits[2]) * limits[2]))
+				out.numbers.append(x)
+	fault = chance.fault
+	return out
+
+
+## A number parameter's least, most and step as things stand now.
+func limits_of(param: StringName, chosen: Dictionary = {}) -> PackedFloat64Array:
+	var settled: Settled = settle(chosen)
+	for p: Param in params:
+		if p.id == param and p._limits != null:
+			return p._limits.work(settled.numbers.slice(0, _number_names.find(param)), ObjectFormula.Chance.new())
+	return PackedFloat64Array()
+
+
+## Every name a formula of the recipe may use, with its number.
+func named(chosen: Dictionary = {}, object_seed: int = 0, extra: Dictionary[StringName, float] = {}) -> Dictionary[StringName, float]:
+	var out: Dictionary[StringName, float] = {}
+	var settled: Settled = settle(chosen)
+	if not fault.is_empty():
+		return out
+	var chance: ObjectFormula.Chance = ObjectFormula.Chance.new(object_seed)
+	var scope: _Scope = _scope(extra)
+	var numbers: Array[float] = _begin(settled, extra, scope, chance)
+	fault = chance.fault
+	for k: int in (scope.names.size() if fault.is_empty() else 0):
+		out[StringName(scope.names[k])] = numbers[k]
+	return out
+
+
+func _scope(extra: Dictionary[StringName, float]) -> _Scope:
+	var key: String = ",".join(PackedStringArray(extra.keys()))
+	var scope: _Scope = _scopes.get(key)
+	if scope != null:
+		return scope
+	scope = _Scope.new()
+	_scopes[key] = scope
+	scope.names = _number_names.duplicate()
+	for k: StringName in extra:
+		if not scope.names.has(k):
+			scope.names.append(k)
+	scope.lets = _read_lets(_list(data, "let"), scope.names)
+	return scope
+
+
+## The sums of a "let" in as few goes as their order allows. `names` gains theirs.
+static func _read_lets(list: Array, names: Array[String]) -> Array[_Let]:
+	var out: Array[_Let] = []
+	var known: Array[String] = names.duplicate()
+	var now: Array[String] = []
+	var formulas: Array[ObjectFormula] = []
+	var slots: Array[int] = []
+	for k: int in list.size() + 1:
+		var name: String = ""
+		var f: ObjectFormula = null
+		if k < list.size():
+			var l: Dictionary = list[k]
+			name = l["id"]
+			f = ObjectFormula.read(l["is"])
+		var waits: bool = f == null or now.has(name)
+		if f != null:
+			for n: String in f.names:
+				waits = waits or now.has(n)
+		if waits and not formulas.is_empty():
+			var let: _Let = _Let.new()
+			let.sums = ObjectFormula.Sums.new(formulas, known)
+			let.slots = slots
+			out.append(let)
+			for n: String in now:
+				if not known.has(n):
+					known.append(n)
+			now = []
+			formulas = []
+			slots = []
+		if f != null:
+			if not names.has(name):
+				names.append(name)
+			now.append(name)
+			formulas.append(f)
+			slots.append(names.find(name))
+	return out
+
+
+func _begin(settled: Settled, extra: Dictionary[StringName, float], scope: _Scope, chance: ObjectFormula.Chance) -> Array[float]:
+	var numbers: Array[float] = settled.numbers.duplicate()
+	var _error: int = numbers.resize(scope.names.size())
+	for k: StringName in extra:
+		numbers[scope.names.find(k)] = extra[k]
+	for l: _Let in scope.lets:
+		_work_let(l, numbers, chance)
+	return numbers
+
+
+static func _work_let(l: _Let, numbers: Array[float], chance: ObjectFormula.Chance) -> void:
+	var got: PackedFloat64Array = l.sums.work(numbers, chance)
+	var k: int = 0
+	for x: float in got:
+		numbers[l.slots[k]] = x
+		k += 1
+
+
+# ---------------------------------------------------------------- parts
+
+## The parts with their numbers. `extra`: what the place gives: `len`, a run's length between two corners, and `turn`, a corner's degrees.
+## `which`: "parts", or a run's "corner" or "end".
+func build(chosen: Dictionary = {}, object_seed: int = 0, extra: Dictionary[StringName, float] = {}, which: StringName = &"parts") -> Array[Part]:
+	var out: Array[Part] = []
+	var settled: Settled = settle(chosen)
+	if not fault.is_empty():
+		return out
+	var chance: ObjectFormula.Chance = ObjectFormula.Chance.new(object_seed)
+	var scope: _Scope = _scope(extra)
+	var numbers: Array[float] = _begin(settled, extra, scope, chance)
+	if not scope.plans.has(which):
+		scope.plans[which] = _plans(which, scope.names)
+	for plan: _Plan in scope.plans[which]:
+		if not chance.fault.is_empty():
+			break
+		_copies(plan, numbers.duplicate(), settled, chance, out)
+	fault = chance.fault
+	if not fault.is_empty():
+		out.clear()
+	return out
+
+
+func _copies(plan: _Plan, numbers: Array[float], settled: Settled, chance: ObjectFormula.Chance, out: Array[Part]) -> void:
+	if not SHAPES.has(plan.common.shape):
+		chance.fail("part %d: no shape '%s'" % [plan.common.part, plan.common.shape])
+		return
+	var _error: int = numbers.resize(plan.names.size())
+	numbers[plan.slot_i] = 0.0
+	var counted: PackedFloat64Array = plan.count.work(numbers, chance)
+	if counted.is_empty():
+		return
+	var count: int = int(_rounded(counted[0]))
+	if count > MOST_COPIES:
+		chance.fail("part %d: %d copies (%d at most)" % [plan.common.part, count, MOST_COPIES])
+	if count < 1 or count > MOST_COPIES:
+		return
+	numbers[plan.slot_n] = float(count)
+	var c: Common = plan.common
+	if c.of != count or not plan.faces.is_empty(): # what is shared changes with the count and the chosen materials
+		c = _common_again(plan, count, settled)
+	for l: _Let in plan.once:
+		_work_let(l, numbers, chance)
+	var row: PackedFloat64Array = PackedFloat64Array()
+	var last: Form = null
+	for i: int in count:
+		numbers[plan.slot_i] = float(i)
+		for l: _Let in plan.each:
+			_work_let(l, numbers, chance)
+		if plan.when != null:
+			var there: PackedFloat64Array = plan.when.work(numbers, chance)
+			if there.is_empty():
+				return
+			if there[0] == 0.0:
+				continue
+		if row.is_empty(): # only now: what no copy needs is never worked out
+			row = plan.row.duplicate()
+			if plan.still != null and not plan.still.work_into(numbers, chance, row, plan.still_at):
+				return
+		if plan.moving != null and not plan.moving.work_into(numbers, chance, row, plan.moving_at):
+			return
+		var p: Part = Part.new()
+		p.common = c
+		p.copy = i
+		p.at = row.slice(0, 3)
+		p.turn = row.slice(3, _PLACED)
+		p.material = settled.own(plan.materials[0] if plan.pick_at < 0 else plan.materials[posmod(floori(row[plan.pick_at]), plan.materials.size())])
+		if plan.label_at >= 0:
+			p.label_material = settled.own(plan.label_materials[0] if plan.label_pick_at < 0 else plan.label_materials[posmod(floori(row[plan.label_pick_at]), plan.label_materials.size())])
+		var form: PackedFloat64Array = row.slice(_PLACED, plan.ends)
+		if last == null or form != last.row:
+			last = _formed(plan, row, form)
+		p.form = last
+		out.append(p)
+
+
+static func _common_again(plan: _Plan, count: int, settled: Settled) -> Common:
+	var old: Common = plan.common
+	var c: Common = Common.new()
+	c.part = old.part
+	c.shape = old.shape
+	c.levels = old.levels
+	c.of = count
+	c.moves = old.moves
+	c.picture = old.picture
+	c.section = old.section
+	c.grain = old.grain
+	c.hide = old.hide
+	c.joined = old.joined
+	c.fit = old.fit
+	c.flat = old.flat
+	c.today = old.today
+	for side: StringName in plan.faces:
+		c.faces[side] = settled.own(plan.faces[side])
+	plan.common = c
+	return c
+
+
+static func _formed(plan: _Plan, row: PackedFloat64Array, form: PackedFloat64Array) -> Form:
+	var f: Form = Form.new()
+	f.row = form
+	f.size = row.slice(_PLACED, _PLACED + plan.size)
+	f.rounding = row[plan.round_at]
+	var at: int = plan.round_at + 1
+	for n: int in plan.points:
+		f.points.append(row.slice(at, at + n))
+		at += n
+	for n: int in plan.path:
+		f.path.append(row.slice(at, at + n))
+		at += n
+	for hole: Array[int] in plan.holes:
+		var ring_points: Array[PackedFloat64Array] = []
+		for n: int in hole:
+			ring_points.append(row.slice(at, at + n))
+			at += n
+		f.holes.append(ring_points)
+	if plan.label_at >= 0:
+		f.label_at = row.slice(plan.label_at, plan.label_at + 4)
+	for k: StringName in plan.numbers:
+		var x: float = row[plan.numbers[k]]
+		match k:
+			&"radius": f.radius = x
+			&"thick": f.thick = x
+			&"crown": f.crown = x
+			&"bend": f.bend = x
+			&"sag": f.sag = x
+			&"sweep": f.sweep = x
+			&"taper": f.taper = x
+			&"bow": f.bow = x
+			&"seam": f.seam = x
+	return f
+
+
+func _plans(which: StringName, names: Array[String]) -> Array[_Plan]:
+	var out: Array[_Plan] = []
+	var list: Array = _list(data, which)
+	for k: int in list.size():
+		var d: Dictionary = list[k]
+		if _word(d, "today") != &"only": # that one is for the table the game of today reads
+			out.append(_plan(k, d, names))
+	return out
+
+
+static func _plan(k: int, d: Dictionary, base: Array[String]) -> _Plan:
+	var plan: _Plan = _Plan.new()
+	var c: Common = Common.new()
+	c.part = k
+	c.shape = _word(d, "shape")
+	var levels: Array = _list(d, "levels")
+	c.levels = PackedInt32Array(levels) if levels.size() == 2 else PackedInt32Array([0, 0])
+	c.moves = _word(d, "moves")
+	c.picture = _word(d, "picture")
+	c.section = _word(d, "section") if d.has("section") else &"round"
+	c.grain = _word(d, "grain")
+	c.hide = PackedStringArray(_list(d, "hide"))
+	c.joined = _yes(d, "joined")
+	c.fit = _yes(d, "fit")
+	c.flat = _yes(d, "flat")
+	c.today = _word(d, "today")
+	c.of = -1
+	plan.common = c
+	# Its names: the recipe's, then i and n, then its own.
+	plan.names = base.duplicate()
+	for n: String in ["i", "n"]:
+		if not plan.names.has(n):
+			plan.names.append(n)
+	plan.slot_i = plan.names.find("i")
+	plan.slot_n = plan.names.find("n")
+	var counting: Array[String] = plan.names.duplicate()
+	if not base.has("n"): # the count cannot ask how many there are; a name nobody can write keeps the place
+		counting[plan.slot_n] = "0"
+	plan.count = ObjectFormula.Sums.new([ObjectFormula.read(d.get("count", 1.0))], counting)
+	# What changes from copy to copy is worked out for each; all else once.
+	var moving: Array[String] = ["i"]
+	var once: Array = []
+	var each: Array = []
+	for l: Dictionary in _list(d, "let"):
+		if _moves(ObjectFormula.read(l["is"]), moving):
+			moving.append(_word(l, "id"))
+			each.append(l)
+		else:
+			once.append(l)
+	plan.once = _read_lets(once, plan.names)
+	plan.each = _read_lets(each, plan.names)
+	if d.has("when"):
+		plan.when = ObjectFormula.Sums.new([ObjectFormula.read(d["when"])], plan.names)
+	var said: Array = []
+	said.append_array(_row(d, "at"))
+	said.append_array(_row(d, "turn"))
+	var size: Array = _list(d, "size")
+	plan.size = size.size()
+	said.append_array(size)
+	plan.round_at = said.size()
+	said.append(d.get("round", 0.0))
+	for q: Array in _list(d, "points"):
+		plan.points.append(q.size())
+		said.append_array(q)
+	for q: Array in _list(d, "path"):
+		plan.path.append(q.size())
+		said.append_array(q)
+	for hole: Array in _list(d, "holes"):
+		var sizes: Array[int] = []
+		for q: Array in hole:
+			sizes.append(q.size())
+			said.append_array(q)
+		plan.holes.append(sizes)
+	for name: StringName in _NUMBERS:
+		if d.has(name):
+			plan.numbers[name] = said.size()
+			said.append(d[name])
+	plan.ends = said.size()
+	if d.has("label"):
+		var label: Dictionary = d["label"]
+		plan.label_at = said.size()
+		said.append_array(_list(label, "at"))
+		plan.ends = said.size()
+		plan.label_materials = _materials(label["material"])
+		if label["material"] is Array:
+			plan.label_pick_at = said.size()
+			said.append(label.get("pick", "i"))
+	plan.materials = _materials(d["material"])
+	if d["material"] is Array:
+		plan.pick_at = said.size()
+		said.append(d.get("pick", "i"))
+	if d.has("faces"):
+		var faces: Dictionary = d["faces"]
+		for side: String in faces:
+			plan.faces[StringName(side)] = _word(faces, side)
+	# The numbers that are formulas, in two goes.
+	var still: Array[ObjectFormula] = []
+	var each_time: Array[ObjectFormula] = []
+	var _error: int = plan.row.resize(said.size())
+	for q: int in said.size():
+		if said[q] is float or said[q] is int:
+			plan.row[q] = said[q]
+			continue
+		var f: ObjectFormula = ObjectFormula.read(said[q])
+		if _moves(f, moving):
+			each_time.append(f)
+			plan.moving_at.append(q)
+		else:
+			still.append(f)
+			plan.still_at.append(q)
+	if not still.is_empty():
+		plan.still = ObjectFormula.Sums.new(still, plan.names)
+	if not each_time.is_empty():
+		plan.moving = ObjectFormula.Sums.new(each_time, plan.names)
+	return plan
+
+
+static func _moves(f: ObjectFormula, moving: Array[String]) -> bool:
+	for n: String in f.names:
+		if moving.has(n):
+			return true
+	return false
+
+
+static func _materials(said: Variant) -> Array[StringName]:
+	var out: Array[StringName] = []
+	if said is Array:
+		for m: String in said:
+			out.append(StringName(m))
+	else:
+		out.append(StringName(str(said)))
+	return out
+
+
+# ---------------------------------------------------------------- details
+
+## All that is not a part: the box, what moves, lights, points of use, the opening cut, the free space and the facts told to the player.
+## What repeats is written out one by one, so nobody works out `each` or `count` again. Null where it cannot be worked out.
+func details(chosen: Dictionary = {}, object_seed: int = 0, extra: Dictionary[StringName, float] = {}) -> Details:
+	var settled: Settled = settle(chosen)
+	if not fault.is_empty():
+		return null
+	var chance: ObjectFormula.Chance = ObjectFormula.Chance.new(object_seed)
+	var scope: _Scope = _scope(extra)
+	var ask: _Ask = _Ask.new()
+	ask.scope = scope
+	ask.chance = chance
+	ask.numbers = _begin(settled, extra, scope, chance)
+	var out: Details = Details.new()
+	out.box = ask.row(_list(data, "box"))
+	out.below = ask.one(data.get("below", 0.0))
+	out.clear = ask.all(_table(data, "clear"))
+	out.cut = ask.all(_table(data, "cut"))
+	for m: Dictionary in _list(data, "moving"):
+		var n: int = ask.many(m.get("each", 1.0))
+		for i: int in n:
+			if ask.copy(m, i, n):
+				out.moving.append(_moving(m, i, n, ask))
+	for l: Dictionary in _list(data, "lights"):
+		var n: int = ask.many(l.get("count", 1.0))
+		for i: int in n:
+			if ask.copy(l, i, n):
+				var x: Lamp = Lamp.new()
+				x.at = ask.row(_list(l, "at"))
+				x.lumens = ask.one(l["lumens"])
+				x.kelvin = ask.one(l["kelvin"])
+				x.cone = ask.one(l.get("cone", 360.0))
+				x.turn = ask.row(_row(l, "turn"))
+				out.lights.append(x)
+	for a: Dictionary in _list(data, "anchors"):
+		var n: int = ask.many(a.get("count", 1.0))
+		for i: int in n:
+			if ask.copy(a, i, n):
+				var x: Anchor = Anchor.new()
+				x.id = _word(a, "id")
+				x.kind = _word(a, "kind")
+				x.at = ask.row(_list(a, "at"))
+				x.face = ask.one(a.get("face", 0.0))
+				out.anchors.append(x)
+	ask.alone()
+	for q: Dictionary in _list(data, "facts"):
+		if ask.one(q.get("when", 1.0)) != 0.0:
+			var x: Fact = Fact.new()
+			x.id = _word(q, "id")
+			x.value = ask.one(q["is"])
+			x.unit = q.get("unit", "")
+			out.facts.append(x)
+	fault = chance.fault
+	return out if fault.is_empty() else null
+
+
+## The numbers of a list of formulas of this recipe, NAN where one cannot be worked out: where a handle stands.
+func numbers_of(said: Array, chosen: Dictionary, object_seed: int, extra: Dictionary[StringName, float] = {}) -> PackedFloat64Array:
+	var settled: Settled = settle(chosen)
+	var ask: _Ask = _Ask.new()
+	ask.scope = _scope(extra)
+	ask.chance = ObjectFormula.Chance.new(object_seed)
+	ask.numbers = _begin(settled, extra, ask.scope, ask.chance)
+	return ask.row(said)
+
+
+static func _moving(m: Dictionary, i: int, n: int, ask: _Ask) -> Moving:
+	var x: Moving = Moving.new()
+	x.id = _word(m, "id")
+	x.index = i
+	x.of = n
+	x.kind = _word(m, "kind")
+	x.axis = ask.row(_list(m, "axis"))
+	x.at = ask.row(_row(m, "at"))
+	x.open = ask.one(m["open"])
+	x.seconds = ask.one(m["seconds"])
+	x.start = ask.one(m.get("start", 0.0))
+	x.span = ask.one(m.get("span", 0.0))
+	x.width = ask.one(m.get("width", 0.0))
+	x.loop = _yes(m, "loop")
+	x.level = _yes(m, "level")
+	x.on = _word(m, "on")
+	for q: Array in _list(m, "path"):
+		x.path.append(ask.row(q))
+	return x
+
+
+## Works out loose formulas against a recipe's names, with i and n behind them.
+class _Ask extends RefCounted:
+	var scope: _Scope
+	var chance: ObjectFormula.Chance
+	var numbers: Array[float]
+	var i: float = NAN
+	var n: float = NAN
+
+	func alone() -> void:
+		i = NAN
+		n = NAN
+
+	func many(said: Variant) -> int:
+		i = 0.0
+		n = NAN
+		return int(ObjectRecipe._rounded(one(said)))
+
+	func copy(d: Dictionary, k: int, of: int) -> bool:
+		i = float(k)
+		n = float(of)
+		return one(d.get("when", 1.0)) != 0.0
+
+	func one(said: Variant) -> float:
+		if said is float or said is int:
+			return said
+		var key: String = "%d%d %s" % [int(is_nan(i)), int(is_nan(n)), said]
+		var sums: ObjectFormula.Sums = scope.loose.get(key)
+		var here: Array[float] = numbers.duplicate()
+		if not is_nan(i):
+			here.append(i)
+		if not is_nan(n):
+			here.append(n)
+		if sums == null: # the copy's own i and n stand before anything of that name
+			var names: Array[String] = scope.names.duplicate()
+			for name: String in (["i", "n"] if not is_nan(n) else ["i"] if not is_nan(i) else []) as Array[String]:
+				if names.has(name):
+					names[names.find(name)] = "0"
+				names.append(name)
+			sums = ObjectFormula.Sums.new([ObjectFormula.read(said)], names)
+			scope.loose[key] = sums
+		var out: PackedFloat64Array = sums.work(here, chance)
+		return out[0] if not out.is_empty() else 0.0
+
+	func row(said: Array) -> PackedFloat64Array:
+		var out: Array[float] = []
+		for x: Variant in said:
+			out.append(one(x))
+		return PackedFloat64Array(out)
+
+	func all(said: Dictionary) -> Dictionary[StringName, float]:
+		var out: Dictionary[StringName, float] = {}
+		for k: String in said:
+			out[StringName(k)] = one(said[k])
+		return out
+
+
+# ---------------------------------------------------------------- runs
+
+## The pieces of a run along `path` (x and z in metres): one per straight, one per corner, one per end. Anything else is one piece.
+func pieces(path: PackedVector2Array) -> Array[Place]:
+	var out: Array[Place] = []
+	if place != &"run":
+		out.append(Place.new())
+		return out
+	var p: PackedVector2Array = stretched(path if path.size() > 1 else PackedVector2Array([Vector2(-1.5, 0.0), Vector2(1.5, 0.0)]))
+	var n: int = p.size() - 1
+	var closed: bool = p.size() > 3 and p[0].distance_to(p[n]) < 0.01
+	var way: Array[float] = []
+	for k: int in n:
+		var d: Vector2 = p[k + 1] - p[k]
+		way.append(rad_to_deg(atan2(-d.y, d.x)))
+		if d.length() > 0.05:
+			out.append(_place(&"parts", d.length(), 0.0, (p[k] + p[k + 1]) / 2.0, way[k]))
+	for k: int in range(1, n):
+		out.append(_place(&"corner", 1.0, _bend(way[k - 1], way[k]), p[k], way[k - 1]))
+	if closed:
+		out.append(_place(&"corner", 1.0, _bend(way[n - 1], way[0]), p[0], way[n - 1]))
+	else:
+		out.append(_place(&"end", 1.0, 0.0, p[0], way[0] + 180.0))
+		out.append(_place(&"end", 1.0, 0.0, p[n], way[n - 1]))
+	return out
+
+
+## The path with its long straights broken into stretches.
+static func stretched(path: PackedVector2Array) -> PackedVector2Array:
+	var out: Array[Vector2] = [path[0]]
+	for k: int in range(1, path.size()):
+		var n: int = maxi(1, ceili(path[k - 1].distance_to(path[k]) / LONGEST_STRAIGHT - 1e-6))
+		for i: int in range(1, n + 1):
+			out.append(path[k - 1].lerp(path[k], float(i) / n))
+	return PackedVector2Array(out)
+
+
+static func _place(which: StringName, length: float, corner: float, at: Vector2, turned_by: float) -> Place:
+	var q: Place = Place.new()
+	q.which = which
+	q.extra = {&"len": length, &"turn": corner}
+	q.at = Vector3(at.x, 0.0, at.y)
+	q.turn = turned_by
+	return q
+
+
+static func _bend(a: float, b: float) -> float:
+	return fposmod(b - a + 540.0, 360.0) - 180.0
+
+
+# ---------------------------------------------------------------- outlines
+
+## How many flat faces a round of radius `r` is drawn with: its edge strays less than half a millimetre near.
+static func sides(r: float, level: int = 0) -> int:
+	var n: int = maxi(8, mini(48, ceili(111.0 * sqrt(maxf(r, 0.0)))))
+	return n if level == 0 else maxi(6, n >> 1) if level == 1 else maxi(4, n >> 2)
+
+
+## In how many steps a box's rounded edge is drawn.
+static func eased(r: float) -> int:
+	return 1 if r <= 0.006 else 2 if r <= 0.02 else 3 if r <= 0.045 else 4
+
+
+## Twice an outline's area: above nought where it runs anticlockwise.
+static func area(points: Array[PackedFloat64Array]) -> float:
+	var sum: float = 0.0
+	for k: int in points.size():
+		sum += points[k - 1][0] * points[k][1] - points[k][0] * points[k - 1][1]
+	return sum
+
+
+## An outline's points [x, y, round, bow] as plain points, six numbers each: x, y, the normal of the edge that ends there and of the edge
+## that begins there. `round` eases a corner by an arc of that radius (held to what its two edges have room for); `bow` swells the edge to
+## the next point by that many metres, outwards where the outline runs anticlockwise. A corner beside a bowed edge is never rounded.
+static func flat(points: Array[PackedFloat64Array], level: int = 0, closed: bool = true) -> PackedFloat64Array:
+	var n: int = points.size()
+	var out: PackedFloat64Array = PackedFloat64Array()
+	var came: Dictionary[int, Vector2] = {} # the normal a bowed edge brings to the point it ends at
+	for i: int in n:
+		var p: PackedFloat64Array = points[i]
+		var x: float = p[0]
+		var y: float = p[1]
+		var bow: float = p[3] if p.size() > 3 else 0.0
+		var before: PackedFloat64Array = points[i - 1]
+		var after: PackedFloat64Array = points[(i + 1) % n]
+		var placed: bool = false
+		if p.size() > 2 and p[2] > 0.0 and (closed or (i > 0 and i < n - 1)) and (before.size() < 4 or before[3] == 0.0) and bow == 0.0:
+			var r_before: float = before[2] if before.size() > 2 and (closed or i > 1) else 0.0
+			var r_after: float = after[2] if after.size() > 2 and (closed or i < n - 2) else 0.0
+			placed = _ease(x, y, p[2], before, after, r_before, r_after, level, out)
+		if not placed:
+			_put(out, x, y, NAN, NAN)
+		if bow != 0.0 and (closed or i < n - 1):
+			var dx: float = after[0] - x
+			var dy: float = after[1] - y
+			var half: float = sqrt(dx * dx + dy * dy) / 2.0
+			if half > 1e-9:
+				var b: float = absf(bow)
+				var way: float = 1.0 if bow > 0.0 else -1.0
+				var radius: float = (half * half + b * b) / (2.0 * b)
+				var turn: float = 4.0 * atan(b / half)
+				var cx: float = x + dx / 2.0 + way * dy / (2.0 * half) * (b - radius)
+				var cy: float = y + dy / 2.0 - way * dx / (2.0 * half) * (b - radius)
+				var steps: int = maxi(2, ceili(sides(radius, level) * turn / TAU - 1e-9))
+				out[-2] = way * (x - cx) / radius
+				out[-1] = way * (y - cy) / radius
+				for j: int in range(1, steps + 1):
+					var c: float = cos(turn * j / steps)
+					var s: float = way * sin(turn * j / steps)
+					var ox: float = (x - cx) * c - (y - cy) * s
+					var oy: float = (x - cx) * s + (y - cy) * c
+					if j < steps:
+						_put(out, cx + ox, cy + oy, way * ox / radius, way * oy / radius)
+					else:
+						came[(i + 1) % n] = Vector2(way * ox / radius, way * oy / radius)
+	return _smoothed(_kept(out, closed), points, came, closed)
+
+
+static func _put(out: PackedFloat64Array, x: float, y: float, nx: float, ny: float) -> void:
+	out.append_array(PackedFloat64Array([x, y, nx, ny, nx, ny]))
+
+
+## The arc that eases a corner; false where there is no room or no corner.
+static func _ease(x: float, y: float, r: float, before: PackedFloat64Array, after: PackedFloat64Array, r_before: float, r_after: float, level: int, out: PackedFloat64Array) -> bool:
+	var ax: float = before[0] - x
+	var ay: float = before[1] - y
+	var bx: float = after[0] - x
+	var by: float = after[1] - y
+	var la: float = sqrt(ax * ax + ay * ay)
+	var lb: float = sqrt(bx * bx + by * by)
+	if la <= 1e-9 or lb <= 1e-9:
+		return false
+	ax /= la
+	ay /= la
+	bx /= lb
+	by /= lb
+	var between: float = acos(clampf(ax * bx + ay * by, -1.0, 1.0))
+	if between <= 1e-3 or between >= PI - 1e-3:
+		return false
+	var half: float = tan(between / 2.0)
+	var reach: float = minf(r / half, minf(la * r / (r + r_before), lb * r / (r + r_after)))
+	var ease_by: float = reach * half
+	var turn: float = PI - between
+	var mx: float = ax + bx
+	var my: float = ay + by
+	var lm: float = sqrt(mx * mx + my * my)
+	var far: float = ease_by / sin(between / 2.0)
+	var cx: float = x + mx / lm * far
+	var cy: float = y + my / lm * far
+	var sx: float = x + ax * reach - cx
+	var sy: float = y + ay * reach - cy
+	var way: float = 1.0 if ay * bx - ax * by > 0.0 else -1.0
+	var steps: int = maxi(1, ceili(sides(ease_by, level) * turn / TAU - 1e-9))
+	for j: int in steps + 1:
+		var c: float = cos(turn * j / steps)
+		var s: float = way * sin(turn * j / steps)
+		var dx: float = sx * c - sy * s
+		var dy: float = sx * s + sy * c
+		_put(out, cx + dx, cy + dy, way * dx / ease_by, way * dy / ease_by)
+	return true
+
+
+## Without the points that stand on the one before.
+static func _kept(all: PackedFloat64Array, closed: bool) -> PackedFloat64Array:
+	var size: int = all.size()
+	var out: PackedFloat64Array = PackedFloat64Array()
+	var last: int = size - 6
+	for k: int in range(0, size, 6):
+		var dx: float = all[k] - all[last]
+		var dy: float = all[k + 1] - all[last + 1]
+		if (k == 0 and not closed) or sqrt(dx * dx + dy * dy) > 1e-7:
+			out.append_array(all.slice(k, k + 6))
+		last = k
+	return out
+
+
+## The normals the arcs left open: a turn under 40 degrees is drawn as a curve, any other as an edge.
+static func _smoothed(q: PackedFloat64Array, points: Array[PackedFloat64Array], came: Dictionary[int, Vector2], closed: bool) -> PackedFloat64Array:
+	var m: int = _count(q)
+	for i: int in came:
+		for k: int in m:
+			if q[k * 6] == points[i][0] and q[k * 6 + 1] == points[i][1]:
+				q[k * 6 + 2] = came[i].x
+				q[k * 6 + 3] = came[i].y
+				break
+	var edges: PackedFloat64Array = PackedFloat64Array()
+	for k: int in m: # the outward normal of the edge that begins at k
+		var o: int = (k + 1) % m * 6
+		var dx: float = q[o] - q[k * 6]
+		var dy: float = q[o + 1] - q[k * 6 + 1]
+		var l: float = sqrt(dx * dx + dy * dy)
+		edges.append_array(PackedFloat64Array([dy / l, -dx / l] if l > 0.0 else [0.0, 0.0]))
+	for k: int in m:
+		var at: int = k * 6
+		var first: bool = not closed and k == 0
+		var final: bool = not closed and k == m - 1
+		var e: int = (k + m - 1) % m * 2
+		var f: int = k * 2
+		if is_nan(q[at + 2]) and is_nan(q[at + 4]) and not first and not final and edges[e] * edges[f] + edges[e + 1] * edges[f + 1] >= 0.766:
+			var sx: float = edges[e] + edges[f]
+			var sy: float = edges[e + 1] + edges[f + 1]
+			var l: float = sqrt(sx * sx + sy * sy)
+			q[at + 2] = sx / l
+			q[at + 3] = sy / l
+			q[at + 4] = sx / l
+			q[at + 5] = sy / l
+			continue
+		if is_nan(q[at + 2]):
+			q[at + 2] = edges[f if first else e]
+			q[at + 3] = edges[(f if first else e) + 1]
+		if is_nan(q[at + 4]):
+			q[at + 4] = edges[e if final else f]
+			q[at + 5] = edges[(e if final else f) + 1]
+	return q
+
+
+## A path that ends where it begins.
+static func ring(path: PackedFloat64Array) -> bool:
+	var n: int = path.size()
+	return n > 9 and absf(path[0] - path[n - 3]) < 1e-9 and absf(path[1] - path[n - 2]) < 1e-9 and absf(path[2] - path[n - 1]) < 1e-9
+
+
+## A tube's path with its corners bent by the radius `bend`, three numbers a point.
+static func bent(path: Array[PackedFloat64Array], bend: float, level: int = 0) -> PackedFloat64Array:
+	var all: PackedFloat64Array = PackedFloat64Array()
+	for q: PackedFloat64Array in path:
+		all.append_array(q)
+	var loop: bool = ring(all)
+	var n: int = path.size() - 1 if loop else path.size()
+	if bend <= 0.0:
+		return all
+	var out: PackedFloat64Array = PackedFloat64Array()
+	for i: int in n:
+		var q: PackedFloat64Array = path[i]
+		if not (loop or (i > 0 and i < n - 1)):
+			out.append_array(q)
+			continue
+		var a: PackedFloat64Array = _less(path[(i + n - 1) % n], q)
+		var b: PackedFloat64Array = _less(path[(i + 1) % n], q)
+		var la: float = sqrt(_dot(a, a))
+		var lb: float = sqrt(_dot(b, b))
+		var between: float = acos(clampf(_dot(a, b) / maxf(la * lb, 1e-12), -1.0, 1.0))
+		if not (between > 1e-2 and between < PI - 1e-2):
+			out.append_array(q)
+			continue
+		var half: float = tan(between / 2.0)
+		var reach: float = minf(bend / half, minf(la * (0.5 if loop or i > 1 else 1.0), lb * (0.5 if loop or i < n - 2 else 1.0)))
+		var turn: float = PI - between
+		var steps: int = maxi(1, ceili(sides(reach * half, level) * turn / TAU / (1.0 if level == 0 else 2.0) - 1e-9))
+		var middle: PackedFloat64Array = PackedFloat64Array([a[0] / la + b[0] / lb, a[1] / la + b[1] / lb, a[2] / la + b[2] / lb])
+		var far: float = reach * half / sin(between / 2.0) / sqrt(_dot(middle, middle))
+		for j: int in steps + 1:
+			var t: float = turn * j / steps
+			var u: float = sin(turn - t) / sin(turn)
+			var v: float = sin(t) / sin(turn)
+			var on: PackedFloat64Array = q.duplicate()
+			for k: int in 3:
+				var c: float = q[k] + middle[k] * far
+				on[k] = c + (q[k] + a[k] / la * reach - c) * u + (q[k] + b[k] / lb * reach - c) * v
+			out.append_array(on)
+	if loop:
+		out.append_array(out.slice(0, 3))
+	return out
+
+
+static func _less(a: PackedFloat64Array, b: PackedFloat64Array) -> PackedFloat64Array:
+	return PackedFloat64Array([a[0] - b[0], a[1] - b[1], a[2] - b[2]])
+
+
+static func _dot(a: PackedFloat64Array, b: PackedFloat64Array) -> float:
+	return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+
+
+# ---------------------------------------------------------------- where a part reaches
+
+## The points a part reaches, in the object's axes, three numbers each: enough for its box.
+static func corners(p: Part) -> PackedFloat64Array:
+	var f: Form = p.form
+	var s: PackedFloat64Array = f.size
+	var local: PackedFloat64Array = PackedFloat64Array()
+	var lift: float = 0.0
+	match p.common.shape:
+		&"box", &"puff":
+			lift = s[1] / 2.0
+			for x: float in [-0.5, 0.5]:
+				for y: float in [-0.5, 0.5]:
+					for z: float in [-0.5, 0.5]:
+						local.append_array([x * s[0], y * s[1], z * s[2]])
+		&"cyl":
+			lift = s[1] / 2.0
+			for a: int in 16:
+				var c: float = cos(a * PI / 8.0)
+				var d: float = sin(a * PI / 8.0)
+				local.append_array([s[0] * c, -s[1] / 2.0, s[0] * d, s[2] * c, s[1] / 2.0, s[2] * d])
+		&"ball":
+			for axis: int in 3:
+				for way: float in [-1.0, 1.0]:
+					var q: PackedFloat64Array = p.at.duplicate()
+					q[axis] += way * s[0]
+					local.append_array(q)
+			return local
+		&"prism": # an outline (x, y) pushed `size[0]` deep, half each way along z
+			var line: PackedFloat64Array = flat(f.points)
+			for k: int in range(0, line.size(), 6):
+				local.append_array([line[k], line[k + 1], -s[0] / 2.0, line[k], line[k + 1], s[0] / 2.0])
+		&"lathe": # an outline (radius, y) turned about y, `sweep` degrees from +x towards -z
+			var line: PackedFloat64Array = flat(f.points, 0, false)
+			for k: int in range(0, line.size(), 6):
+				for a: int in 17:
+					var t: float = deg_to_rad(a * f.sweep / 16.0)
+					local.append_array([line[k] * cos(t), line[k + 1], -line[k] * sin(t)])
+		&"tube": # a round, square or flat bar along a path
+			var r: float = 0.0 if is_nan(f.radius) else f.radius
+			for q: PackedFloat64Array in f.points:
+				r = maxf(r, maxf(absf(q[0]), absf(q[1])))
+			for q: PackedFloat64Array in f.path:
+				for x: float in [-r, r]:
+					for y: float in [-r, r]:
+						for z: float in [-r, r]:
+							local.append_array([q[0] + x, q[1] + y, q[2] + z])
+		&"sheet":
+			if p.common.flat:
+				_panel_corners(f, local)
+			else:
+				_cloth_corners(f, local)
+		_: # card: a leaf's or a cloth's picture, wide and high from its foot
+			local.append_array([-s[0] / 2.0, 0.0, 0.0, -s[0] / 2.0, s[1], 0.0, s[0] / 2.0, 0.0, 0.0, s[0] / 2.0, s[1], 0.0])
+	var b: PackedFloat64Array = turning(p.turn)
+	var out: PackedFloat64Array = PackedFloat64Array()
+	for k: int in range(0, local.size(), 3):
+		var x: float = local[k]
+		var y: float = local[k + 1]
+		var z: float = local[k + 2]
+		out.append_array([p.at[0] + b[0] * x + b[1] * y + b[2] * z, p.at[1] + lift + b[3] * x + b[4] * y + b[5] * z, p.at[2] + b[6] * x + b[7] * y + b[8] * z])
+	return out
+
+
+## A plain panel between four corners: its own thickness counts.
+static func _panel_corners(f: Form, local: PackedFloat64Array) -> void:
+	var thick: float = f.size[0] if is_nan(f.thick) else f.thick
+	for k: int in 4: # at each corner, the panel's two edges
+		var u: PackedFloat64Array = _less(f.points[1], f.points[0]) if k < 2 else _less(f.points[2], f.points[3])
+		var w: PackedFloat64Array = _less(f.points[3], f.points[0]) if k == 0 or k == 3 else _less(f.points[2], f.points[1])
+		var across: PackedFloat64Array = PackedFloat64Array([w[1] * u[2] - w[2] * u[1], w[2] * u[0] - w[0] * u[2], w[0] * u[1] - w[1] * u[0]])
+		var long: float = sqrt(_dot(across, across))
+		if long == 0.0:
+			long = 1.0
+		for way: float in [-0.5, 0.5]:
+			var on: PackedFloat64Array = f.points[k].duplicate()
+			for a: int in 3:
+				on[a] += across[a] / long * way * thick
+			local.append_array(on)
+
+
+## Four corners, a sag at its middle.
+static func _cloth_corners(f: Form, local: PackedFloat64Array) -> void:
+	for i: int in 7:
+		for j: int in 7:
+			var s: float = i / 6.0
+			var t: float = j / 6.0
+			var on: PackedFloat64Array = f.points[0].duplicate()
+			for k: int in 3:
+				var x: float = (f.points[0][k] * (1.0 - s) + f.points[1][k] * s) * (1.0 - t) + (f.points[3][k] * (1.0 - s) + f.points[2][k] * s) * t
+				on[k] = x - (f.sag * 16.0 * s * (1.0 - s) * t * (1.0 - t) if k == 1 else 0.0)
+			local.append_array(on)
+
+
+## The rows of the matrix that turns about X, then Y, then Z, in degrees.
+static func turning(turn: PackedFloat64Array) -> PackedFloat64Array:
+	var cx: float = cos(deg_to_rad(turn[0]))
+	var sx: float = sin(deg_to_rad(turn[0]))
+	var cy: float = cos(deg_to_rad(turn[1]))
+	var sy: float = sin(deg_to_rad(turn[1]))
+	var cz: float = cos(deg_to_rad(turn[2]))
+	var sz: float = sin(deg_to_rad(turn[2]))
+	return PackedFloat64Array([cz * cy, cz * sy * sx - sz * cx, cz * sy * cx + sz * sx, sz * cy, sz * sy * sx + cz * cx, sz * sy * cx - cz * sx, -sy, cy * sx, cy * cx])
+
+
+## The box round some parts: its lowest point, then its highest.
+static func bounds(parts: Array[Part]) -> PackedFloat64Array:
+	var out: PackedFloat64Array = PackedFloat64Array([INF, INF, INF, -INF, -INF, -INF])
+	for p: Part in parts:
+		var q: PackedFloat64Array = corners(p)
+		for k: int in q.size():
+			var a: int = k % 3
+			out[a] = minf(out[a], q[k])
+			out[a + 3] = maxf(out[a + 3], q[k])
+	return out
+
+
+# ---------------------------------------------------------------- what it costs
+
+## What a part costs at a level (0 near, 1 medium, 2 far): the count the mesher gives. Only the near one draws eased edges; round parts
+## lose sides.
+static func triangles(p: Part, level: int = 0) -> int:
+	var f: Form = p.form
+	var s: PackedFloat64Array = f.size
+	var near: bool = level == 0
+	match p.common.shape:
+		&"box":
+			var label: int = 2 if f.labelled() else 0
+			var hide: PackedStringArray = p.common.hide
+			if near and f.bow > 0.0: # a front that swells: three faces across it
+				var less: int = 0
+				for side: String in hide:
+					less += 4 if side == "top" or side == "bottom" else 2
+				return label + 20 - less
+			var e: int = eased(f.rounding) if near and f.rounding > 0.0 else 0
+			return label + 12 + 24 * e + 8 * e * e - 2 * hide.size()
+		&"cyl":
+			return (8 if near and f.rounding > 0.0 else 4) * sides(maxf(s[0], s[2]), level) - 4
+		&"ball":
+			var n: int = ball_sides(s[0], level)
+			return 2 * n * ((n >> 1) - 1)
+		&"puff":
+			return 336 + (192 if f.seam > 0.0 else 0) if near else 108 if level == 1 else 12
+		&"prism":
+			var n: int = _count(flat(f.points, level))
+			for hole: Array[PackedFloat64Array] in f.holes:
+				n += _count(flat(hole, level))
+			return 2 * n + 2 * (n - 2 + 2 * f.holes.size()) + (4 * n if near and f.rounding > 0.0 else 0)
+		&"lathe":
+			var points: PackedFloat64Array = flat(f.points, level, false)
+			return 2 * (_count(points) - 1) * lathe_sides(points, f.sweep, level) + (0 if f.sweep >= 360.0 else 2 * (_count(points) - 2))
+		&"tube":
+			var path: PackedFloat64Array = bent(f.path, f.bend, level)
+			var n: int = tube_sides(p, level)
+			return 2 * n * (int(path.size() / 3.0) - 1) + (0 if ring(path) else 2 * (n - 2))
+		&"sheet":
+			return ([12, 4, 2] if p.common.flat else [192, 16, 2])[level]
+	return 2
+
+
+static func _count(line: PackedFloat64Array) -> int:
+	return int(line.size() / 6.0)
+
+
+static func ball_sides(r: float, level: int) -> int:
+	return maxi(12, mini(28, floori(sides(r) * 0.36) * 2)) if level == 0 else 10 if level == 1 else 6
+
+
+static func lathe_sides(points: PackedFloat64Array, sweep: float, level: int) -> int:
+	var wide: float = -INF
+	for k: int in range(0, points.size(), 6):
+		wide = maxf(wide, points[k])
+	return maxi(2, ceili(sides(wide, level) * sweep / 360.0 - 1e-9))
+
+
+static func tube_sides(p: Part, level: int = 0) -> int:
+	if not p.form.points.is_empty(): # a moulding: its own outline drawn along the path
+		return _count(flat(p.form.points, level))
+	if p.common.section != &"round":
+		return 8 if level == 0 else 4
+	var n: int = maxi(6, mini(16, ceili(90.0 * sqrt(0.0 if is_nan(p.form.radius) else p.form.radius))))
+	return n if level == 0 else maxi(4, n >> 1) if level == 1 else 3
+
+
+# ---------------------------------------------------------------- reading the file
+
+static func _rounded(x: float) -> float:
+	return floorf(x + 0.5)
+
+
+static func _word(d: Dictionary, key: String) -> StringName:
+	return StringName(str(d.get(key, "")))
+
+
+static func _yes(d: Dictionary, key: String) -> bool:
+	return true if d.get(key, false) else false
+
+
+static func _list(d: Dictionary, key: String) -> Array:
+	return d.get(key, [])
+
+
+static func _table(d: Dictionary, key: String) -> Dictionary:
+	return d.get(key, {})
+
+
+## Three numbers or formulas, noughts where the file says nothing.
+static func _row(d: Dictionary, key: String) -> Array:
+	return d.get(key, [0.0, 0.0, 0.0])

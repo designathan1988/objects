@@ -1,0 +1,290 @@
+{
+ "id": "sofa",
+ "name": {
+  "pt": "Sofá",
+  "en": "Sofa"
+ },
+ "group": "interior.living",
+ "place": "floor",
+ "box": [
+  "w",
+  "h",
+  "d"
+ ],
+ "clear": {
+  "front": 0.5
+ },
+ "params": [
+  {
+   "id": "w",
+   "name": {
+    "pt": "Largura",
+    "en": "Width"
+   },
+   "type": "length",
+   "unit": "m",
+   "min": 0.8,
+   "max": 4.2,
+   "step": 0.05,
+   "default": 2.2,
+   "handle": {
+    "axis": "x",
+    "still": "middle"
+   }
+  },
+  {
+   "id": "d",
+   "name": {
+    "pt": "Profundidade",
+    "en": "Depth"
+   },
+   "type": "length",
+   "unit": "m",
+   "min": 0.75,
+   "max": 1.2,
+   "step": 0.01,
+   "default": 0.9,
+   "handle": {
+    "axis": "z",
+    "still": "middle"
+   }
+  },
+  {
+   "id": "h",
+   "name": {
+    "pt": "Altura",
+    "en": "Height"
+   },
+   "type": "length",
+   "unit": "m",
+   "min": 0.65,
+   "max": 1.05,
+   "step": 0.01,
+   "default": 0.8,
+   "handle": {
+    "axis": "y",
+    "still": "floor"
+   }
+  },
+  {
+   "id": "arm",
+   "name": {
+    "pt": "Largura do braço",
+    "en": "Arm width"
+   },
+   "type": "length",
+   "unit": "m",
+   "min": 0.06,
+   "max": 0.3,
+   "step": 0.01,
+   "default": 0.18
+  },
+  {
+   "id": "foot",
+   "name": {
+    "pt": "Altura do pé",
+    "en": "Foot height"
+   },
+   "type": "length",
+   "unit": "m",
+   "min": 0.03,
+   "max": 0.18,
+   "step": 0.01,
+   "default": 0.1
+  },
+  {
+   "id": "cloth",
+   "name": {
+    "pt": "Tecido",
+    "en": "Fabric"
+   },
+   "type": "material",
+   "default": "fabric"
+  },
+  {
+   "id": "wood",
+   "name": {
+    "pt": "Pés",
+    "en": "Feet"
+   },
+   "type": "material",
+   "default": "walnut"
+  }
+ ],
+ "let": [
+  {
+   "id": "seats",
+   "is": "max(1, round((w - 2 * arm) / 0.68))"
+  },
+  {
+   "id": "each",
+   "is": "(w - 2 * arm) / seats"
+  },
+  {
+   "id": "sit",
+   "is": "0.43"
+  },
+  {
+   "id": "back",
+   "is": "0.16"
+  }
+ ],
+ "parts": [
+  {
+   "shape": "box",
+   "size": [
+    "w - 0.02",
+    "sit - 0.15 - foot",
+    "d - 0.04"
+   ],
+   "at": [
+    0,
+    "foot",
+    0
+   ],
+   "material": "cloth",
+   "round": "0.02",
+   "levels": [
+    0,
+    2
+   ]
+  },
+  {
+   "shape": "box",
+   "size": [
+    "arm",
+    "sit + 0.17 - foot",
+    "d"
+   ],
+   "at": [
+    "(i == 0 ? -1 : 1) * (w - arm) / 2",
+    "foot",
+    0
+   ],
+   "material": "cloth",
+   "count": 2,
+   "round": "0.05",
+   "levels": [
+    0,
+    2
+   ]
+  },
+  {
+   "shape": "box",
+   "size": [
+    "w - 2 * arm",
+    "h - 0.06 - foot",
+    "back"
+   ],
+   "at": [
+    0,
+    "foot",
+    "-(d - back) / 2"
+   ],
+   "material": "cloth",
+   "round": "0.05",
+   "levels": [
+    0,
+    2
+   ]
+  },
+  {
+   "shape": "puff",
+   "size": [
+    "each - 0.01",
+    0.16,
+    "d - back - 0.02"
+   ],
+   "at": [
+    "-w / 2 + arm + each * (i + 0.5)",
+    "sit - 0.15",
+    "back / 2 + 0.01"
+   ],
+   "material": "cloth",
+   "count": "seats",
+   "levels": [
+    0,
+    1
+   ]
+  },
+  {
+   "shape": "puff",
+   "size": [
+    "each - 0.02",
+    "h - sit - 0.01",
+    0.17
+   ],
+   "at": [
+    "-w / 2 + arm + each * (i + 0.5)",
+    "sit",
+    "-d / 2 + back + 0.07"
+   ],
+   "material": "cloth",
+   "count": "seats",
+   "levels": [
+    0,
+    1
+   ]
+  },
+  {
+   "shape": "cyl",
+   "size": [
+    0.018,
+    "foot",
+    0.025
+   ],
+   "at": [
+    "(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.08)",
+    0,
+    "(i < 2 ? -1 : 1) * (d / 2 - 0.08)"
+   ],
+   "material": "wood",
+   "count": 4,
+   "levels": [
+    0,
+    0
+   ]
+  },
+  {
+   "shape": "cyl",
+   "size": [
+    0.018,
+    "foot",
+    0.025
+   ],
+   "at": [
+    "-w / 2 + arm + each * (i + 1)",
+    0,
+    0
+   ],
+   "material": "wood",
+   "count": "max(0, seats - 1)",
+   "when": "w > 2",
+   "levels": [
+    0,
+    0
+   ]
+  }
+ ],
+ "anchors": [
+  {
+   "id": "seat",
+   "kind": "sit",
+   "count": "seats",
+   "at": [
+    "-w / 2 + arm + each * (i + 0.5)",
+    "sit",
+    0.05
+   ],
+   "face": 0
+  }
+ ],
+ "today": {
+  "kind": "sofa",
+  "set": {
+   "w": 2.2,
+   "d": 0.9,
+   "h": 0.8
+  }
+ }
+}

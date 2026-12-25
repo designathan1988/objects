@@ -1,0 +1,294 @@
+{
+ "id": "fence_picket",
+ "name": {
+  "pt": "Cerca de ripas",
+  "en": "Picket fence"
+ },
+ "group": "build.fences",
+ "place": "run",
+ "box": [
+  "len",
+  "h",
+  "post + 0.05"
+ ],
+ "params": [
+  {
+   "id": "h",
+   "name": {
+    "pt": "Altura",
+    "en": "Height"
+   },
+   "type": "length",
+   "unit": "m",
+   "min": 0.5,
+   "max": 2.2,
+   "step": 0.05,
+   "default": 1.1,
+   "handle": {
+    "axis": "y",
+    "still": "floor"
+   }
+  },
+  {
+   "id": "bay",
+   "name": {
+    "pt": "Distância dos montantes",
+    "en": "Post spacing"
+   },
+   "type": "length",
+   "unit": "m",
+   "min": 1,
+   "max": 3,
+   "step": 0.1,
+   "default": 2,
+   "handle": {
+    "axis": "x",
+    "still": "middle"
+   }
+  },
+  {
+   "id": "slat",
+   "name": {
+    "pt": "Largura da ripa",
+    "en": "Slat width"
+   },
+   "type": "length",
+   "unit": "m",
+   "min": 0.04,
+   "max": 0.16,
+   "step": 0.01,
+   "default": 0.08
+  },
+  {
+   "id": "open",
+   "name": {
+    "pt": "Vão entre ripas",
+    "en": "Gap"
+   },
+   "type": "ratio",
+   "unit": "ratio",
+   "min": 0,
+   "max": 2,
+   "step": 0.05,
+   "default": 0.7
+  },
+  {
+   "id": "head",
+   "name": {
+    "pt": "Ponta",
+    "en": "Head"
+   },
+   "type": "choice",
+   "options": [
+    {
+     "id": "flat",
+     "name": {
+      "pt": "Reta",
+      "en": "Flat"
+     }
+    },
+    {
+     "id": "point",
+     "name": {
+      "pt": "Em bico",
+      "en": "Pointed"
+     }
+    }
+   ],
+   "default": "flat"
+  },
+  {
+   "id": "wood",
+   "name": {
+    "pt": "Madeira",
+    "en": "Wood"
+   },
+   "type": "material",
+   "default": "white"
+  }
+ ],
+ "let": [
+  {
+   "id": "post",
+   "is": "0.09"
+  },
+  {
+   "id": "spans",
+   "is": "max(1, round(len / bay))"
+  },
+  {
+   "id": "span",
+   "is": "len / spans"
+  },
+  {
+   "id": "per",
+   "is": "max(1, floor((span - post) / (slat * (1 + open))))"
+  },
+  {
+   "id": "pitch",
+   "is": "(span - post) / per"
+  }
+ ],
+ "parts": [
+  {
+   "shape": "box",
+   "size": [
+    "post",
+    "h",
+    "post"
+   ],
+   "at": [
+    "-len / 2 + span * (i + 0.5) - span / 2 + (i == 0 ? post / 2 : 0)",
+    0,
+    0
+   ],
+   "material": "wood",
+   "count": "spans",
+   "round": "0.004",
+   "levels": [
+    0,
+    2
+   ]
+  },
+  {
+   "shape": "box",
+   "size": [
+    "span - post * 0.5",
+    0.07,
+    0.03
+   ],
+   "at": [
+    "-len / 2 + span * (floor(i / 2) + 0.5)",
+    "i % 2 == 0 ? 0.18 : h - 0.28",
+    0
+   ],
+   "material": "wood",
+   "count": "spans * 2",
+   "levels": [
+    0,
+    2
+   ]
+  },
+  {
+   "shape": "box",
+   "size": [
+    "slat",
+    "h - 0.09",
+    0.018
+   ],
+   "at": [
+    "-len / 2 + span * floor(i / per) + post / 2 + pitch * (i % per + 0.5)",
+    0.05,
+    0.024
+   ],
+   "material": "wood",
+   "count": "min(500, spans * per)",
+   "levels": [
+    0,
+    0
+   ],
+   "when": "head == 0"
+  },
+  {
+   "shape": "prism",
+   "size": [
+    0.018
+   ],
+   "points": [
+    [
+     "-slat / 2",
+     0
+    ],
+    [
+     "slat / 2",
+     0
+    ],
+    [
+     "slat / 2",
+     "h - 0.09 - slat / 2"
+    ],
+    [
+     0,
+     "h - 0.09"
+    ],
+    [
+     "-slat / 2",
+     "h - 0.09 - slat / 2"
+    ]
+   ],
+   "at": [
+    "-len / 2 + span * floor(i / per) + post / 2 + pitch * (i % per + 0.5)",
+    0.05,
+    0.024
+   ],
+   "material": "wood",
+   "count": "min(500, spans * per)",
+   "levels": [
+    0,
+    0
+   ],
+   "when": "head == 1"
+  },
+  {
+   "shape": "box",
+   "size": [
+    "span - post",
+    "(h - 0.09) * 0.98",
+    0.012
+   ],
+   "at": [
+    "-len / 2 + span * (i + 0.5)",
+    0.05,
+    0.024
+   ],
+   "material": "wood",
+   "count": "spans",
+   "levels": [
+    1,
+    2
+   ]
+  }
+ ],
+ "corner": [
+  {
+   "shape": "box",
+   "size": [
+    "post",
+    "h",
+    "post"
+   ],
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "material": "wood",
+   "round": "0.004",
+   "levels": [
+    0,
+    2
+   ]
+  }
+ ],
+ "end": [
+  {
+   "shape": "box",
+   "size": [
+    "post",
+    "h",
+    "post"
+   ],
+   "at": [
+    "-post / 2",
+    0,
+    0
+   ],
+   "material": "wood",
+   "round": "0.004",
+   "levels": [
+    0,
+    2
+   ]
+  }
+ ]
+}

@@ -77,7 +77,7 @@ function bowed(p, h, grain, open) { // a front that swells by p.bow: spines of b
 // ---------------------------------------------------------------- cyl, ball
 function cyl(p, level) {
   const [r0, h, r1] = p.size, n = sides(Math.max(r0, r1), level), e = level === 0 && p.round > 0 ? Math.min(p.round, r0 * 0.9, r1 * 0.9, h * 0.45) : 0, slope = (r0 - r1) / h, l = Math.hypot(1, slope), along = p.grain ? p.grain === 'y' : h >= 2 * Math.max(r0, r1);
-  const rings = e ? [[r0 - e, 0, 0, -1], [r0, e, 1 / l, slope / l], [r1, h - e, 1 / l, slope / l], [r1 - e, h, 0, 1]] : [[r0, 0, 1 / l, slope / l], [r1, h, 1 / l, slope / l]], first = [], wide = 2 * Math.PI * Math.max(r0, r1);
+  const rings = level === 0 && p.round > 0 ? [[r0 - e, 0, 0, -1], [r0, e, 1 / l, slope / l], [r1, h - e, 1 / l, slope / l], [r1 - e, h, 0, 1]] : [[r0, 0, 1 / l, slope / l], [r1, h, 1 / l, slope / l]], first = [], wide = 2 * Math.PI * Math.max(r0, r1);
   for (const [r, y, out, up] of rings) { first.push(to.vertices); for (let k = 0; k <= n; k++) { const a = k / n * 2 * Math.PI, c = Math.cos(a), s = Math.sin(a), round = k / n * wide; vertex(r * c, y, r * s, c * out, up, s * out, along ? y : round, along ? round : y) } }
   for (let q = 0; q + 1 < rings.length; q++) for (let k = 0; k < n; k++) { const a = first[q] + k, b = first[q + 1] + k; quad(a, b, b + 1, a + 1) }
   for (const [r, y, way] of [[rings[0][0], 0, -1], [rings[rings.length - 1][0], h, 1]]) { const c = to.vertices; for (let k = 0; k < n; k++) { const a = k / n * 2 * Math.PI; vertex(r * Math.cos(a), y, r * Math.sin(a), 0, way, 0, r * Math.cos(a), r * Math.sin(a)) } for (let k = 1; k + 1 < n; k++) way > 0 ? tri(c, c + k + 1, c + k) : tri(c, c + k, c + k + 1) }
@@ -170,10 +170,15 @@ function lathe(p, level) {
 }
 
 // ---------------------------------------------------------------- tube
+/** Which way each stretch of a path goes, and how far. Two bends may meet in one point: a stretch of no length goes the way of its neighbour. */
+function straights(path, dir) {
+  for (let k = 0; k + 1 < path.length; k++) { const d = path[k + 1].map((v, w) => v - path[k][w]), l = Math.hypot(...d); dir.push(l > 1e-9 ? [d[0] / l, d[1] / l, d[2] / l, l] : null) }
+  for (let k = 0; k < dir.length; k++) dir[k] ??= [...(dir[k - 1] ?? dir.find(Boolean) ?? [0, 1, 0, 0]).slice(0, 3), 0];
+}
 /** An outline (side, up) drawn along a path, mitred at its corners: mouldings, casings, gutters. */
 function sweep(p, level) {
   const path = bent(p.path, p.bend ?? 0, level), closed = ring(path), line = flat(p.points, level), n = line.length, segs = path.length - 1, dir = [], X = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l) }, dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; let run = 0;
-  for (let k = 0; k < segs; k++) { const d = path[k + 1].map((v, w) => v - path[k][w]), l = Math.hypot(...d) || 1; dir.push([d[0] / l, d[1] / l, d[2] / l, l]) } let side = unit(X(dir[0], Math.abs(dir[0][1]) > 0.95 ? [0, 0, 1] : [0, 1, 0])), ends = [];
+  straights(path, dir); let side = unit(X(dir[0], Math.abs(dir[0][1]) > 0.95 ? [0, 0, 1] : [0, 1, 0])), ends = [];
   for (let k = 0; k < segs; k++) {
     const d = dir[k]; if (k > 0) { const b = dir[k - 1], axis = X(b, d), s = Math.hypot(...axis), c = dot(b, d); if (s > 1e-6) { const u = axis.map(v => v / s), w = X(u, side), g = dot(u, side) * (1 - c); side = unit(side.map((v, z) => v * c + w[z] * s + u[z] * g)) } } const up = X(side, d), first = to.vertices; let around = 0;
     const spot = (end, x, y) => { const q = path[k + end]; let o = side.map((v, z) => v * x + up[z] * y); if (closed || (k + end > 0 && k + end < segs)) { const a = dir[(k + end + segs - 1) % segs], b = dir[(k + end) % segs], plane = unit([a[0] + b[0], a[1] + b[1], a[2] + b[2]]), f = dot(o, plane) / dot(d, plane); o = o.map((v, z) => v - d[z] * f) } return q.map((v, z) => v + o[z]) };
@@ -185,7 +190,7 @@ function sweep(p, level) {
 function tube(p, level) {
   if (p.points) return sweep(p, level);
   const path = bent(p.path, p.bend ?? 0, level), closed = ring(path), n = tubeSides(p, level), r = p.radius ?? 0.01, kind = p.section ?? 'round', segs = path.length - 1, dir = [];
-  for (let k = 0; k < segs; k++) { const d = path[k + 1].map((v, w) => v - path[k][w]), l = Math.hypot(...d) || 1; dir.push([d[0] / l, d[1] / l, d[2] / l, l]) }
+  straights(path, dir);
   const section = []; // across (side, up) with normals
   if (kind === 'round') for (let k = 0; k < n; k++) { const a = k / n * 2 * Math.PI; section.push([Math.cos(a) * r, Math.sin(a) * r, Math.cos(a), Math.sin(a)]) }
   else { const w = r, t = kind === 'flat' ? (p.thick ?? r) / 2 : r; if (n === 4) for (const [i, j] of [[1, -1], [1, 1], [-1, 1], [-1, -1]]) section.push([i * w, j * t, i * 0.707, j * 0.707]); else { const e = Math.min(w, t) * 0.25; for (const [x, y, nx, ny] of [[w, -t + e, 1, 0], [w, t - e, 1, 0], [w - e, t, 0, 1], [-w + e, t, 0, 1], [-w, t - e, -1, 0], [-w, -t + e, -1, 0], [-w + e, -t, 0, -1], [w - e, -t, 0, -1]]) section.push([x, y, nx, ny]) } }
@@ -204,10 +209,11 @@ function tube(p, level) {
 // ---------------------------------------------------------------- sheet, card
 function sheet(p, level) {
   const [a, b, c, d] = p.points, n = p.flat ? 1 : [6, 2, 1][level], sag = level < 2 ? p.sag ?? 0 : 0, thick = p.thick ?? p.size[0], grid = [], lu = Math.hypot(...b.map((v, k) => v - a[k])), lv = Math.hypot(...d.map((v, k) => v - a[k]));
+  const X = (v, w) => [v[1] * w[2] - v[2] * w[1], v[2] * w[0] - v[0] * w[2], v[0] * w[1] - v[1] * w[0]], whole = X(d.map((v, k) => v - b[k]), a.map((v, k) => v - c[k])); // the sheet as a whole: what a corner looks to where two corners are one
   const at = (s, t) => { const q = [0, 1, 2].map(k => (a[k] * (1 - s) + b[k] * s) * (1 - t) + (d[k] * (1 - s) + c[k] * s) * t); q[1] -= sag * 16 * s * (1 - s) * t * (1 - t); return q };
-  for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const s = i / n, t = j / n, e = 1e-3, q = at(s, t), u = at(s + e, t).map((v, k) => v - q[k]), w = at(s, t + e).map((v, k) => v - q[k]), N = [w[1] * u[2] - w[2] * u[1], w[2] * u[0] - w[0] * u[2], w[0] * u[1] - w[1] * u[0]], l = Math.hypot(...N) || 1; grid.push([q, N.map(v => v / l), s * lu, t * lv]) }
+  for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const s = i / n, t = j / n, e = 1e-3, q = at(s, t), u = at(s + e, t).map((v, k) => v - q[k]), w = at(s, t + e).map((v, k) => v - q[k]), S = X(w, u), N = Math.hypot(...S) > 1e-14 ? S : whole, l = Math.hypot(...N) || 1; grid.push([q, N.map(v => v / l), s * lu, t * lv]) }
   for (const way of level === 2 ? [1] : [1, -1]) { const first = to.vertices; for (const [q, N, u, v] of grid) vertex(...q.map((x, k) => x + N[k] * way * thick / 2), N[0] * way, N[1] * way, N[2] * way, u, v); for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const k = first + j * (n + 1) + i; way > 0 ? quad(k, k + n + 1, k + n + 2, k + 1) : quad(k, k + 1, k + n + 2, k + n + 1) } }
-  if (level === 0) for (const [from, step, count] of [[0, 1, n], [n, n + 1, n], [(n + 1) * (n + 1) - 1, -1, n], [n * (n + 1), -(n + 1), n]]) for (let k = 0; k < count; k++) { const g = grid[from + step * k], h = grid[from + step * (k + 1)], t = h[0].map((v, w) => v - g[0][w]), N = g[1], o = [t[1] * N[2] - t[2] * N[1], t[2] * N[0] - t[0] * N[2], t[0] * N[1] - t[1] * N[0]], l = Math.hypot(...o) || 1, c = [[g, 1], [g, -1], [h, -1], [h, 1]].map(([q, w]) => vertex(...q[0].map((x, z) => x + q[1][z] * w * thick / 2), -o[0] / l, -o[1] / l, -o[2] / l, q[2], q[3] + w * thick / 2)); quad(c[0], c[3], c[2], c[1]) }
+  if (level === 0) for (const [from, step, count] of [[0, 1, n], [n, n + 1, n], [(n + 1) * (n + 1) - 1, -1, n], [n * (n + 1), -(n + 1), n]]) for (let k = 0; k < count; k++) { const g = grid[from + step * k], h = grid[from + step * (k + 1)], t = h[0].map((v, w) => v - g[0][w]), N = g[1], T = Math.hypot(...t) > 1e-9 ? t : [-N[1] || 1e-3, N[0], 0], o = [T[1] * N[2] - T[2] * N[1], T[2] * N[0] - T[0] * N[2], T[0] * N[1] - T[1] * N[0]], l = Math.hypot(...o) || 1, c = [[g, 1], [g, -1], [h, -1], [h, 1]].map(([q, w]) => vertex(...q[0].map((x, z) => x + q[1][z] * w * thick / 2), -o[0] / l, -o[1] / l, -o[2] / l, q[2], q[3] + w * thick / 2)); quad(c[0], c[3], c[2], c[1]) }
 }
 function card(p) { const [w, h] = p.size, c = [[-1, 0], [1, 0], [1, 1], [-1, 1]].map(([x, y]) => vertex(x * w / 2, y * h, 0, 0, 0, 1, (x + 1) / 2 - ou, y - ov)); quad(...c) }
 
