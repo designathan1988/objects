@@ -17,7 +17,7 @@
   {"id": "stone", "name": {"pt": "Revestimento", "en": "Finish"}, "type": "material", "kinds": ["stone", "vinyl", "carpet", "wall"], "default": "wall_grey", "when": "top != 1"}
  ],
  "let": [
-  {"id": "k0", "is": "max(1, sqrt(w * d / (size * size) / 150))"},
+  {"id": "k0", "is": "max(1, sqrt(w * d / (size * size) / 80))"},
   {"id": "nx", "is": "max(1, round(w / (size * k0)))"},
   {"id": "nz", "is": "max(1, round(d / (size * k0)))"},
   {"id": "px", "is": "w / nx"},

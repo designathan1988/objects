@@ -91,6 +91,10 @@ licences += [dict(what=f"textures/{o}_*.jpg", source=f"https://ambientcg.com/a/{
 licences += [dict(what="textures/paint_rolled_*.jpg, floor_porcelain_*.jpg, tile_small_*.jpg, paper_edge_*.jpg, corrugated_*.jpg, parquet_*.jpg (from wood_oak), foliage_*.jpg, ripple_*.jpg, card_*.png", source="made by tools/make_textures.py", licence="CC0-1.0", holder="this project"),
              dict(what="studio/skies/day.jpg", source="https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky", licence="CC0-1.0", holder="Greg Zaal, Jarod Guest, Poly Haven"), dict(what="studio/skies/night.jpg", source="made by tools/make_textures.py", licence="CC0-1.0", holder="this project"),
              dict(what="studio/vendor/three (the studio page only)", source="https://github.com/mrdoob/three.js, 0.178.0", licence="MIT", holder="three.js authors"), dict(what="recipes and pictures of the objects", source="made for this project", licence="the project's own", holder="the game's owner")]
+extra = os.path.join(ROOT, "tools", "materials")  # what a family needs besides: one file each, {"materials": [[name, finish, rgb, set, rough, metal, family, [pt, en], {more}]]}
+for f in sorted(os.listdir(extra)) if os.path.isdir(extra) else []:
+    for m in json.load(open(os.path.join(extra, f), encoding="utf8"))["materials"]:
+        materials.append(entry(*m[:6], m[6] if len(m) > 6 else None, m[7] if len(m) > 7 else None, **(m[8] if len(m) > 8 else {})))
 names = [m["name"] for m in materials]
 assert len(set(names)) == len(names), [n for n in names if names.count(n) > 1]
 with open(os.path.join(ROOT, "objects", "materials.json"), "w", encoding="utf8") as f:

@@ -1,0 +1,55 @@
+{
+ "id": "balcony",
+ "name": {"pt": "Sacada", "en": "Balcony"},
+ "group": "build.facade",
+ "place": "facade",
+ "source": "ABNT NBR 14718: guarda-corpo de 1,10 m, vão de até 11 cm; avanço de 1,00 a 1,50 m, laje de 10 a 15 cm com caimento de 1% e buzinote",
+ "box": ["w", "h", "d"],
+ "clear": {"back": 0.6},
+ "below": "under == 1 ? 0.33 : 0",
+ "mount": 2.7,
+ "over": 0.08,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1, "max": 8, "step": 0.001, "default": 2.6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura (laje e guarda-corpo)", "en": "Height (slab and railing)"}, "type": "length", "unit": "m", "min": 1.15, "max": 1.7, "step": 0.001, "default": 1.24, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Avanço", "en": "Projection"}, "type": "length", "unit": "m", "min": 0.5, "max": 2.5, "step": 0.001, "default": 1.2, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "t", "name": {"pt": "Espessura da laje", "en": "Slab thickness"}, "type": "length", "unit": "m", "min": 0.08, "max": 0.3, "step": 0.005, "default": 0.14},
+  {"id": "guard", "name": {"pt": "Guarda-corpo", "en": "Railing"}, "type": "choice", "default": "bars", "options": [{"id": "bars", "name": {"pt": "Barras", "en": "Bars"}}, {"id": "glass", "name": {"pt": "Vidro", "en": "Glass"}}, {"id": "wall", "name": {"pt": "Alvenaria", "en": "Masonry"}}]},
+  {"id": "under", "name": {"pt": "Por baixo", "en": "Underneath"}, "type": "choice", "default": "brackets", "options": [{"id": "plain", "name": {"pt": "Liso", "en": "Plain"}}, {"id": "brackets", "name": {"pt": "Consoles", "en": "Brackets"}}]},
+  {"id": "body", "name": {"pt": "Laje", "en": "Slab"}, "type": "material", "kinds": ["wall", "stone", "masonry", "wood"], "default": "wall_render"},
+  {"id": "stone", "name": {"pt": "Piso e topo", "en": "Floor and coping"}, "type": "material", "kinds": ["stone", "wall", "wood", "clay"], "default": "floor_porcelain_light"},
+  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black"},
+  {"id": "glass", "name": {"pt": "Vidro", "en": "Glass"}, "type": "material", "kinds": ["glass"], "default": "glass", "when": "guard == 1"}
+ ],
+ "let": [
+  {"id": "nk", "is": "max(2, round(w / 1.1))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", "t", "d"], "at": [0, 0, 0], "round": 0.008, "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.12", 0.012, "d - 0.08"], "at": [0, "t - 0.004", -0.03], "hide": ["bottom"], "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.0065, "(h - t) - 0.14", 0.0065], "at": ["-(w) / 2 + 0.04 + (w - 0.08) * i / (max(2, min(90, ceil((w - 0.08) / 0.115))))", "t + 0.1", "(d) / 2 - 0.04"], "count": "max(2, min(90, ceil((w - 0.08) / 0.115))) + 1", "hide": ["top", "bottom"], "material": "metal", "levels": [0, 0], "when": "guard == 0"},
+  {"shape": "cyl", "size": [0.0065, "(h - t) - 0.14", 0.0065], "at": ["(i % 2 == 0 ? -1 : 1) * ((w) / 2 - 0.04)", "t + 0.1", "-(d) / 2 + (d - 0.06) * (floor(i / 2) + 0.5) / (max(2, min(50, ceil((d - 0.06) / 0.115))))"], "count": "(max(2, min(50, ceil((d - 0.06) / 0.115)))) * 2", "hide": ["top", "bottom"], "material": "metal", "levels": [0, 0], "when": "guard == 0"},
+  {"shape": "box", "size": ["w - 0.06", "(h - t) - 0.14", 0.006], "at": [0, "t + 0.1", "(d) / 2 - 0.04"], "hide": ["left", "right", "top", "bottom"], "material": "screen_mesh", "levels": [1, 2], "when": "guard == 0"},
+  {"shape": "box", "size": ["w - 0.1", "(h - t) - 0.1", 0.016], "at": [0, "t + 0.06", "(d) / 2 - 0.04"], "hide": ["left", "right"], "material": "glass", "levels": [0, 2], "when": "guard == 1"},
+  {"shape": "box", "size": [0.016, "(h - t) - 0.1", "d - 0.06"], "at": ["(i == 0 ? -1 : 1) * ((w) / 2 - 0.04)", "t + 0.06", -0.02], "count": 2, "hide": ["front", "back"], "material": "glass", "levels": [0, 2], "when": "guard == 1"},
+  {"shape": "box", "size": ["w", "(h - t) - 0.04", 0.12], "at": [0, "t", "(d) / 2 - 0.06"], "joined": true, "material": "body", "levels": [0, 2], "when": "guard == 2"},
+  {"shape": "box", "size": [0.12, "(h - t) - 0.04", "d - 0.12"], "at": ["(i == 0 ? -1 : 1) * ((w) / 2 - 0.06)", "t", -0.06], "count": 2, "joined": true, "material": "body", "levels": [0, 2], "when": "guard == 2"},
+  {"shape": "box", "size": ["w + 0.03", 0.04, 0.16], "at": [0, "t + (h - t) - 0.04", "(d) / 2 - 0.06"], "round": 0.006, "material": "stone", "levels": [0, 2], "when": "guard == 2"},
+  {"shape": "box", "size": [0.16, 0.04, "d - 0.14"], "at": ["(i == 0 ? -1 : 1) * ((w) / 2 - 0.06)", "t + (h - t) - 0.04", -0.07], "count": 2, "round": 0.006, "material": "stone", "levels": [0, 2], "when": "guard == 2"},
+  {"shape": "box", "size": ["w", 0.035, 0.05], "at": [0, "t + (h - t) - 0.035", "(d) / 2 - 0.04"], "round": 0.005, "material": "metal", "levels": [0, 2], "when": "guard < 2"},
+  {"shape": "box", "size": [0.05, 0.035, "d - 0.06"], "at": ["(i == 0 ? -1 : 1) * ((w) / 2 - 0.04)", "t + (h - t) - 0.035", -0.03], "count": 2, "round": 0.005, "material": "metal", "levels": [0, 2], "when": "guard < 2"},
+  {"shape": "box", "size": ["w - 0.06", 0.025, 0.035], "at": [0, "t + 0.075", "(d) / 2 - 0.04"], "material": "metal", "levels": [0, 1], "when": "guard < 2"},
+  {"shape": "box", "size": [0.035, 0.025, "d - 0.06"], "at": ["(i == 0 ? -1 : 1) * ((w) / 2 - 0.04)", "t + 0.075", -0.03], "count": 2, "material": "metal", "levels": [0, 1], "when": "guard < 2"},
+  {"shape": "box", "size": [0.045, "(h - t)", 0.045], "at": ["(i == 0 ? -1 : 1) * ((w) / 2 - 0.04)", "t", "(d) / 2 - 0.04"], "count": 2, "round": 0.004, "grain": "y", "material": "metal", "levels": [0, 2], "when": "guard < 2"},
+  {"shape": "prism", "size": [0.16], "points": [["-d / 2", -0.32], ["-d / 2 + 0.14", -0.32, 0, "0.05"], ["d * 0.28", -0.06], ["d * 0.28", 0], ["-d / 2", 0]], "at": ["-w / 2 + 0.25 + (w - 0.5) * i / (nk - 1)", 0, 0], "turn": [0, -90, 0], "count": "under == 1 ? nk : 0", "material": "body", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.02, 0.09, 0.02], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.14)", "t * 0.6 - 0.045", "d / 2 + 0.03"], "count": 2, "turn": [90, 0, 0], "material": "galvanised", "levels": [0, 1]}
+ ],
+ "anchors": [
+  {"id": "stand", "kind": "stand", "at": [0, "t", 0], "face": 0},
+  {"id": "floor", "kind": "surface", "at": [0, "t + 0.01", 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * d", "unit": "m2"}
+ ]
+}

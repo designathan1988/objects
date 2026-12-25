@@ -986,6 +986,50 @@
    "picture": "objects/pictures/window.png"
   },
   {
+   "id": "balcony",
+   "name": {
+    "pt": "Sacada",
+    "en": "Balcony"
+   },
+   "group": "build.facade",
+   "place": "facade",
+   "path": "objects/objects/build/balcony.json",
+   "picture": "objects/pictures/balcony.png"
+  },
+  {
+   "id": "gourmet_balcony",
+   "name": {
+    "pt": "Varanda gourmet",
+    "en": "Terrace with a grill"
+   },
+   "group": "build.facade",
+   "place": "facade",
+   "path": "objects/objects/build/gourmet_balcony.json",
+   "picture": "objects/pictures/gourmet_balcony.png"
+  },
+  {
+   "id": "loggia",
+   "name": {
+    "pt": "Sacada recuada",
+    "en": "Loggia"
+   },
+   "group": "build.facade",
+   "place": "facade",
+   "path": "objects/objects/build/loggia.json",
+   "picture": "objects/pictures/loggia.png"
+  },
+  {
+   "id": "shopfront",
+   "name": {
+    "pt": "Vitrine",
+    "en": "Shopfront"
+   },
+   "group": "build.facade",
+   "place": "facade",
+   "path": "objects/objects/build/shopfront.json",
+   "picture": "objects/pictures/shopfront.png"
+  },
+  {
    "id": "beam",
    "name": {
     "pt": "Viga de concreto",

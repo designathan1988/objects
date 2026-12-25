@@ -2,3 +2,4 @@ sheets/work/
 __pycache__/
 *.pyc
 dist/
+tools/families/.lock
