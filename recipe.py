@@ -192,13 +192,17 @@ def build(recipe, chosen=None, seed=0, extra=None, which="parts", today=False):
             for k in ("radius", "bend", "sag", "thick", "sweep", "taper", "bow", "crown", "seam"):
                 if k in p:
                     made[k] = f(p[k])
-            for k in ("moves", "today", "picture", "section", "grain", "hide"):
+            for k in ("moves", "today", "picture", "section", "grain", "hide", "joined"):
                 if k in p:
                     made[k] = p[k]
             if "moves" in p:
                 made["of"] = count  # copy i belongs to the moving thing floor(i * each / of)
             if "holes" in p:
                 made["holes"] = [[[f(v) for v in point] for point in hole] for hole in p["holes"]]
+            if "label" in p:  # a picture's worth of colour laid on a box's front: a title, a price, a brand
+                l = p["label"]
+                own = l["material"][int(math.floor(f(l.get("pick", "i")))) % len(l["material"])] if isinstance(l["material"], list) else l["material"]
+                made["label"] = dict(material=materials.get(own, own), at=[f(v) for v in l["at"]])
             if "faces" in p:
                 made["faces"] = {side: materials.get(m, m) for side, m in p["faces"].items()}
             out.append(made)
@@ -326,7 +330,7 @@ def bent(path, bend, level=0):
         half = math.tan(between / 2)
         reach = min(bend / half, la * (0.5 if ring or i > 1 else 1.0), lb * (0.5 if ring or i < n - 2 else 1.0))
         turn = math.pi - between
-        steps = max(1, min(8, math.ceil(turn / 0.3))) if level == 0 else 1
+        steps = max(1, math.ceil(sides(reach * half, level) * turn / (2 * math.pi) / (1 if level == 0 else 2) - 1e-9))
         middle = [u + v for u, v in zip(a, b)]
         lm = math.sqrt(sum(v * v for v in middle))
         far = reach * half / math.sin(between / 2)
@@ -372,6 +376,11 @@ def bounds(parts):
     return [min(q[k] for q in points) for k in range(3)], [max(q[k] for q in points) for k in range(3)]
 
 
+def labelled(p):
+    l = p.get("label")
+    return bool(l) and l["at"][2] > l["at"][0] and l["at"][3] > l["at"][1]
+
+
 def eased(r):
     """In how many steps a box's rounded edge is drawn."""
     return 1 if r <= 0.006 else 2 if r <= 0.02 else 3 if r <= 0.045 else 4
@@ -382,6 +391,8 @@ def triangles(p, level=0):
     round parts lose sides."""
     s, kind, near = p["size"], p["shape"], level == 0
     hidden = len(p.get("hide", []))
+    if kind == "box" and labelled(p):
+        return 2 + triangles({k: v for k, v in p.items() if k != "label"}, level)
     if kind == "box":
         if near and p.get("bow", 0) > 0:  # a front that swells: three faces across it
             return 20 - sum(4 if h in ("top", "bottom") else 2 for h in p.get("hide", []))

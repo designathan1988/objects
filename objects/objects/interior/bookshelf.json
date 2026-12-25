@@ -1,0 +1,77 @@
+{
+ "id": "bookshelf",
+ "name": {"pt": "Estante", "en": "Bookshelf"},
+ "group": "interior.living",
+ "place": "floor",
+ "source": "Medidas de mercado: chapa de 18 a 25 mm, vão de até 90 cm sem apoio, nicho de 28 a 36 cm, livro de 18 a 28 cm de altura e 13 a 20 cm de profundidade",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 0.6},
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.4, "max": 5, "step": 0.001, "default": 2.4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.75, "max": 3, "step": 0.001, "default": 2.2, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.24, "max": 0.6, "step": 0.001, "default": 0.36, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "bay", "name": {"pt": "Vão entre divisórias", "en": "Bay width"}, "type": "length", "unit": "m", "min": 0.35, "max": 1.0, "step": 0.01, "default": 0.8},
+  {"id": "gap", "name": {"pt": "Altura do nicho", "en": "Shelf spacing"}, "type": "length", "unit": "m", "min": 0.26, "max": 0.5, "step": 0.01, "default": 0.33},
+  {"id": "base", "name": {"pt": "Parte de baixo", "en": "Lower part"}, "type": "choice", "default": "open", "options": [{"id": "open", "name": {"pt": "Nichos abertos", "en": "Open shelves"}}, {"id": "doors", "name": {"pt": "Portas", "en": "Doors"}}, {"id": "drawers", "name": {"pt": "Gavetas", "en": "Drawers"}}]},
+  {"id": "full", "name": {"pt": "Quantidade de livros", "en": "How many books"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.9},
+  {"id": "closed", "name": {"pt": "Fundo fechado", "en": "Back panel"}, "type": "switch", "default": true},
+  {"id": "wood", "name": {"pt": "Estrutura", "en": "Carcass"}, "type": "material", "kinds": ["wood", "paint"], "default": "oak_natural"},
+  {"id": "front", "name": {"pt": "Portas e gavetas", "en": "Doors and drawers"}, "type": "material", "kinds": ["wood", "paint"], "default": "lacquer_white", "when": "base > 0"}
+ ],
+ "let": [
+  {"id": "t", "is": "0.022"},
+  {"id": "foot", "is": "0.07"},
+  {"id": "bays", "is": "max(1, round((w - t) / bay))"},
+  {"id": "bw", "is": "(w - t) / bays"},
+  {"id": "clear_w", "is": "bw - t"},
+  {"id": "low", "is": "base > 0 && h > 1 ? 0.44 : 0"},
+  {"id": "from", "is": "foot + low"},
+  {"id": "rows", "is": "max(1, floor((h - from - t) / gap))"},
+  {"id": "rh", "is": "(h - from - t) / rows"},
+  {"id": "cells", "is": "bays * rows"},
+  {"id": "pitch", "is": "0.037"},
+  {"id": "fit", "is": "floor((clear_w - 0.012) / pitch)"},
+  {"id": "per", "is": "min(fit, floor(270 / cells))"},
+  {"id": "tall", "is": "rh - t - 0.025"},
+  {"id": "pair", "is": "clear_w > 0.55 ? 2 : 1"},
+  {"id": "leaves", "is": "low > 0 && base == 1 ? bays * pair : 0"},
+  {"id": "lw", "is": "(clear_w - 0.003 * (pair + 1)) / pair"},
+  {"id": "pull", "is": "low > 0 && base == 2 ? bays * 2 : 0"},
+  {"id": "dh", "is": "(low - t - 0.009) / 2"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["t", "h", "d"], "at": ["i == 0 ? -w / 2 + t / 2 : w / 2 - t / 2", 0, 0], "count": 2, "round": 0.0018, "grain": "y", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 2 * t", "t", "d"], "at": [0, "h - t", 0], "round": 0.0018, "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["t", "h - t - foot", "d - 0.012"], "at": ["-w / 2 + t / 2 + bw * (i + 1)", "foot", "-0.004"], "count": "bays - 1", "round": 0.0018, "grain": "y", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["clear_w", "t", "d - 0.014"], "at": ["-w / 2 + t / 2 + bw * (i % bays + 0.5)", "from + rh * floor(i / bays)", "-0.003"], "count": "cells", "round": 0.0018, "hide": ["left", "right", "back"], "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 2 * t", "t", "d - 0.02"], "at": [0, "from + rh * i", "-0.005"], "count": "rows", "hide": ["left", "right", "back"], "material": "wood", "levels": [2, 2]},
+  {"shape": "box", "size": ["w - 2 * t", "t", "d - 0.014"], "at": [0, "foot", "-0.003"], "when": "low > 0", "round": 0.0018, "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 2 * t", "foot", 0.016], "at": [0, 0, "d / 2 - 0.035"], "hide": ["left", "right"], "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 2 * t", "h - foot - t", 0.006], "at": [0, "foot", "-d / 2 + 0.006"], "when": "closed", "grain": "y", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["pitch * (1 + 0.62 * ((i % per == per - 1 ? 0.5 : rand(i + 1)) - (i % per == 0 ? 0.5 : rand(i)))) - 0.0008", "min(tall, 0.185 + 0.03 * floor(rand(floor(i / 3) + 5000) * 3.4) + 0.012 * rand(i + 5400))", "min(d - 0.05, 0.135 + 0.055 * rand(floor(i / 3) + 9000))"], "at": ["-w / 2 + t + 0.006 + bw * (floor(i / per) % bays) + (fit - per > 3 && floor(i / per) % 2 == 1 ? clear_w - 0.012 - per * pitch : 0) + pitch * (i % per + 0.5 + 0.31 * ((i % per == per - 1 ? 0.5 : rand(i + 1)) + (i % per == 0 ? 0.5 : rand(i)) - 1))", "from + t + rh * floor(i / per / bays)", "d / 2 - 0.032 - 0.014 * rand(i + 300) - min(d - 0.05, 0.135 + 0.055 * rand(floor(i / 3) + 9000)) / 2"], "count": "cells * per", "when": "i % per < per * min(1, full * (0.72 + 0.56 * rand(floor(i / per) + 700)))", "bow": 0.0035, "hide": ["back", "bottom"], "faces": {"top": "book_page"}, "label": {"material": ["label_gold", "label_cream", "label_cream"], "pick": "floor(rand(floor(i / 3) + 41) * 3)", "at": [0.28, "0.66 + 0.1 * rand(floor(i / 3) + 77)", "rand(floor(i / 3) + 60) < 0.62 ? 0.72 : 0", "0.8 + 0.06 * rand(floor(i / 3) + 77)"]}, "material": ["book_navy", "book_teal", "book_ochre", "book_slate", "book_rust", "book_bone", "book_navy", "book_teal", "book_wine", "book_bone"], "pick": "floor(rand(floor(i / 2) + 3000) * 10)", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "size": ["clear_w * 0.235", "min(tall, 0.2 + 0.05 * rand(i + 40))", 0.15], "at": ["-w / 2 + t + bw * (floor(i / 4) % bays) + clear_w * (i % 4 + 0.5) / 4", "from + t + rh * floor(i / 4 / bays)", "d / 2 - 0.115"], "count": "cells * 4", "when": "i % 4 < 4.4 * full && per * pitch > clear_w * 0.24 * (i % 4 + 0.5)", "hide": ["back", "bottom"], "material": ["book_navy", "book_teal", "book_rust", "book_bone", "book_ochre", "book_slate"], "pick": "floor(rand(i + 90) * 6)", "levels": [1, 1], "today": "skip"},
+  {"shape": "box", "size": ["w * 0.94", "min(tall, 0.22)", 0.15], "at": [0, "from + t + rh * i", "d / 2 - 0.12"], "count": "rows", "when": "full > 0.1", "hide": ["back", "bottom"], "material": ["book_slate", "book_navy", "book_teal"], "pick": "i", "levels": [2, 2], "today": "skip"},
+  {"shape": "box", "size": ["clear_w * 0.9 * max(0.15, full)", "tall * 0.8", 0.16], "at": ["-w / 2 + t / 2 + bw * (i % bays + 0.5)", "from + t + rh * floor(i / bays)", "d / 2 - 0.13"], "count": "cells", "material": ["book0", "book1", "book2", "book3", "book4", "book5"], "pick": "i", "today": "only"},
+  {"shape": "lathe", "points": [[0, 0], [0.036, 0], [0.056, 0.04], [0.06, 0.075], [0.046, 0.115], [0.028, 0.14], [0.026, 0.155], [0.034, 0.172], [0, 0.168]], "at": ["-w / 2 + t + bw * (i % bays) + (floor(i) % 2 == 1 ? 0.09 : clear_w - 0.09)", "from + t + rh * floor(i / bays)", 0.02], "count": "cells", "when": "(fit - max(1, per * min(1, full * (0.72 + 0.56 * rand(i + 700))))) * pitch > 0.24 && rand(i + 410) < 0.14 && tall > 0.18", "material": ["lacquer_terracotta", "lacquer_sage", "ceramic"], "pick": "floor(rand(i + 220) * 3)", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "size": ["lw", "low - t - 0.006", 0.018], "at": ["-w / 2 + t + 0.003 + lw / 2 + bw * floor(i / pair) + (lw + 0.003) * (i % pair)", "foot + t + 0.003", "d / 2 - 0.021"], "count": "leaves", "round": 0.0015, "grain": "y", "material": "front", "levels": [0, 2], "moves": "door"},
+  {"shape": "tube", "radius": 0.005, "bend": 0.008, "path": [[0, 0, 0], [0, 0, 0.026], [0, 0.13, 0.026], [0, 0.13, 0]], "at": ["-w / 2 + t + 0.003 + bw * floor(i / pair) + (lw + 0.003) * (i % pair) + (i % pair == 0 ? lw - 0.03 : 0.03)", "foot + low - 0.19", "d / 2 - 0.014"], "count": "leaves", "material": "brass", "levels": [0, 0], "moves": "door", "today": "skip"},
+  {"shape": "box", "size": ["clear_w - 0.006", "dh", 0.018], "at": ["-w / 2 + t / 2 + bw * (floor(i / 2) + 0.5)", "foot + t + 0.003 + (dh + 0.003) * (i % 2)", "d / 2 - 0.021"], "count": "pull", "round": 0.0015, "material": "front", "levels": [0, 2], "moves": "drawer"},
+  {"shape": "tube", "radius": 0.005, "bend": 0.008, "path": [[-0.08, 0, 0], [-0.08, 0, 0.026], [0.08, 0, 0.026], [0.08, 0, 0]], "at": ["-w / 2 + t / 2 + bw * (floor(i / 2) + 0.5)", "foot + t + 0.003 + (dh + 0.003) * (i % 2) + dh * 0.68", "d / 2 - 0.014"], "count": "pull", "material": "brass", "levels": [0, 0], "moves": "drawer", "today": "skip"},
+  {"shape": "box", "size": [0.012, "dh * 0.72", "d - 0.07"], "at": ["-w / 2 + t / 2 + bw * (floor(i / 4) + 0.5) + (i % 2 == 0 ? -1 : 1) * (clear_w / 2 - 0.02)", "foot + t + 0.018 + (dh + 0.003) * (floor(i / 2) % 2)", 0.012], "count": "pull * 2", "material": "maple", "levels": [0, 0], "moves": "drawer", "today": "skip"},
+  {"shape": "box", "size": ["clear_w - 0.05", "i % 2 == 0 ? 0.008 : dh * 0.72", "i % 2 == 0 ? d - 0.07 : 0.012"], "at": ["-w / 2 + t / 2 + bw * (floor(i / 4) + 0.5)", "foot + t + 0.018 + (dh + 0.003) * (floor(i / 2) % 2)", "i % 2 == 0 ? 0.012 : -d / 2 + 0.05"], "count": "pull * 2", "material": "maple", "levels": [0, 0], "moves": "drawer", "today": "skip"}
+ ],
+ "moving": [
+  {"id": "door", "name": {"pt": "Portas", "en": "Doors"}, "kind": "hinge", "axis": [0, 1, 0], "each": "leaves", "at": ["-w / 2 + t + 0.003 + bw * floor(i / pair) + (lw + 0.003) * (i % pair) + (i % pair == 0 ? 0 : lw)", 0, "d / 2 - 0.012"], "open": "i % pair == 0 ? -105 : 105", "seconds": 0.6},
+  {"id": "drawer", "name": {"pt": "Gavetas", "en": "Drawers"}, "kind": "slide", "axis": [0, 0, 1], "each": "pull", "open": "d * 0.72", "seconds": 0.5}
+ ],
+ "anchors": [
+  {"id": "browse", "kind": "stand", "count": "bays", "at": ["-w / 2 + t / 2 + bw * (i + 0.5)", 0, "d / 2 + 0.4"], "face": 180},
+  {"id": "top", "kind": "surface", "when": "h < 1.5", "at": [0, "h", 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "shelves", "name": {"pt": "Prateleiras", "en": "Shelves"}, "is": "rows", "unit": "count"},
+  {"id": "bays", "name": {"pt": "Colunas", "en": "Bays"}, "is": "bays", "unit": "count"},
+  {"id": "rh", "name": {"pt": "Altura livre do nicho", "en": "Clear shelf height"}, "is": "rh - t", "unit": "m"}
+ ],
+ "today": {"kind": "bookshelf", "set": {"w": 2.4, "d": 0.4, "h": 2.2}}
+}

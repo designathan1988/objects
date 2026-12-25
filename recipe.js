@@ -56,8 +56,8 @@ export function build(recipe, chosen = {}, seed = 0, extra = {}, which = 'parts'
       const here = { ...names, i, n: count }, f = v => value(v, here, seed); if (!f(p.when ?? 1)) continue;
       const own = Array.isArray(p.material) ? p.material[Math.floor(f(p.pick ?? 'i')) % p.material.length] : p.material;
       const q = { part, copy: i, shape: p.shape, size: (p.size ?? []).map(f), at: (p.at ?? [0, 0, 0]).map(f), turn: (p.turn ?? [0, 0, 0]).map(f), round: f(p.round ?? 0), material: materials[own] ?? own, levels: p.levels ?? [0, 0] };
-      for (const k of ['points', 'path']) if (p[k]) q[k] = p[k].map(point => point.map(f)); for (const k of ['radius', 'bend', 'sag', 'thick', 'sweep', 'taper', 'bow', 'crown', 'seam']) if (k in p) q[k] = f(p[k]); for (const k of ['moves', 'today', 'picture', 'section', 'grain', 'hide']) if (k in p) q[k] = p[k]; if (p.moves) q.of = count;
-      if (p.holes) q.holes = p.holes.map(h => h.map(point => point.map(f))); if (p.faces) q.faces = Object.fromEntries(Object.entries(p.faces).map(([side, m]) => [side, materials[m] ?? m])); out.push(q);
+      for (const k of ['points', 'path']) if (p[k]) q[k] = p[k].map(point => point.map(f)); for (const k of ['radius', 'bend', 'sag', 'thick', 'sweep', 'taper', 'bow', 'crown', 'seam']) if (k in p) q[k] = f(p[k]); for (const k of ['moves', 'today', 'picture', 'section', 'grain', 'hide', 'joined']) if (k in p) q[k] = p[k]; if (p.moves) q.of = count;
+      if (p.holes) q.holes = p.holes.map(h => h.map(point => point.map(f))); if (p.label) { const l = p.label, mine = Array.isArray(l.material) ? l.material[Math.floor(f(l.pick ?? 'i')) % l.material.length] : l.material; q.label = { material: materials[mine] ?? mine, at: l.at.map(f) } } if (p.faces) q.faces = Object.fromEntries(Object.entries(p.faces).map(([side, m]) => [side, materials[m] ?? m])); out.push(q);
     }
   }); return out;
 }
@@ -111,6 +111,8 @@ export function flat(points, level = 0, closed = true) {
   const kept = out.filter((q, k) => (k === 0 && !closed) || Math.hypot(q[0] - out[(k + out.length - 1) % out.length][0], q[1] - out[(k + out.length - 1) % out.length][1]) > 1e-7), m = kept.length;
   for (let i = 0; i < n; i++) if (p[i].came) { const q = kept.find(k => k[0] === p[i][0] && k[1] === p[i][1]); if (q) q[2] = p[i].came }
   const edge = k => { const a = kept[k], b = kept[(k + 1) % m], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return [dy / l, -dx / l] };
+  const mild = kept.map((q, k) => { if (q[2] || q[3] || (!closed && (k === 0 || k === m - 1))) return null; const a = edge((k + m - 1) % m), b = edge(k); if (a[0] * b[0] + a[1] * b[1] < 0.766) return null; const l = Math.hypot(a[0] + b[0], a[1] + b[1]); return [(a[0] + b[0]) / l, (a[1] + b[1]) / l] }); // a turn under 40 degrees is drawn as a curve
+  kept.forEach((q, k) => { if (mild[k]) q[2] = q[3] = mild[k] });
   return kept.map((q, k) => { const a = q[2] ?? (k > 0 || closed ? edge((k + m - 1) % m) : edge(0)), b = q[3] ?? (k < m - 1 || closed ? edge(k) : edge(m - 2)); return [q[0], q[1], a[0], a[1], b[0], b[1]] });
 }
 export const area = p => p.reduce((sum, q, k) => { const o = p[(k + p.length - 1) % p.length]; return sum + o[0] * q[1] - q[0] * o[1] }, 0);
@@ -121,7 +123,7 @@ export function bent(path, bend, level = 0) {
     const q = p[i]; if (bend <= 0 || !(loop || (i > 0 && i < n - 1))) { out.push([...q]); continue }
     let a = p[(i + n - 1) % n].map((v, k) => v - q[k]), b = p[(i + 1) % n].map((v, k) => v - q[k]); const la = Math.hypot(...a), lb = Math.hypot(...b), wide = Math.acos(Math.max(-1, Math.min(1, (a[0] * b[0] + a[1] * b[1] + a[2] * b[2]) / Math.max(la * lb, 1e-12))));
     if (!(wide > 1e-2 && wide < Math.PI - 1e-2)) { out.push([...q]); continue }
-    a = a.map(v => v / la); b = b.map(v => v / lb); const half = Math.tan(wide / 2), reach = Math.min(bend / half, la * (loop || i > 1 ? 0.5 : 1), lb * (loop || i < n - 2 ? 0.5 : 1)), turn = Math.PI - wide, steps = level === 0 ? Math.max(1, Math.min(8, Math.ceil(turn / 0.3))) : 1;
+    a = a.map(v => v / la); b = b.map(v => v / lb); const half = Math.tan(wide / 2), reach = Math.min(bend / half, la * (loop || i > 1 ? 0.5 : 1), lb * (loop || i < n - 2 ? 0.5 : 1)), turn = Math.PI - wide, steps = Math.max(1, Math.ceil(sides(reach * half, level) * turn / (2 * Math.PI) / (level === 0 ? 1 : 2) - 1e-9));
     const m = a.map((v, k) => v + b[k]), lm = Math.hypot(...m), far = reach * half / Math.sin(wide / 2), c = q.map((v, k) => v + m[k] / lm * far), s = q.map((v, k) => v + a[k] * reach - c[k]), e = q.map((v, k) => v + b[k] * reach - c[k]);
     for (let j = 0; j <= steps; j++) { const t = turn * j / steps, u = Math.sin(turn - t) / Math.sin(turn), v = Math.sin(t) / Math.sin(turn); out.push(c.map((w, k) => w + s[k] * u + e[k] * v)) }
   }
@@ -146,6 +148,7 @@ export function bounds(parts) {
   const low = [Infinity, Infinity, Infinity], high = [-Infinity, -Infinity, -Infinity];
   for (const p of parts) for (const q of corners(p)) for (let k = 0; k < 3; k++) { if (q[k] < low[k]) low[k] = q[k]; if (q[k] > high[k]) high[k] = q[k] } return [low, high];
 }
+export const labelled = p => !!p.label && p.label.at[2] > p.label.at[0] && p.label.at[3] > p.label.at[1];
 export const eased = r => r <= 0.006 ? 1 : r <= 0.02 ? 2 : r <= 0.045 ? 3 : 4;
 export function tubeSides(p, level = 0) { if ((p.section ?? 'round') !== 'round') return level === 0 ? 8 : 4; const n = Math.max(6, Math.min(16, Math.ceil(90 * Math.sqrt(p.radius ?? 0)))); return level === 0 ? n : level === 1 ? Math.max(4, n >> 1) : 3 }
 export const latheSides = (p, points, level) => Math.max(2, Math.ceil(sides(Math.max(...points.map(q => q[0])), level) * (p.sweep ?? 360) / 360 - 1e-9));
@@ -153,6 +156,7 @@ export const ballSides = (r, level) => [Math.min(16, Math.floor(sides(r) / 2) * 
 /** What a part costs at a level: the count mesh.js gives (recipe.py `triangles`). */
 export function triangles(p, level = 0) {
   const s = p.size, kind = p.shape, near = level === 0, hidden = p.hide?.length ?? 0;
+  if (kind === 'box' && labelled(p)) return 2 + triangles({ ...p, label: null }, level);
   if (kind === 'box') { if (near && p.bow > 0) return 20 - (p.hide ?? []).reduce((n, h) => n + (h === 'top' || h === 'bottom' ? 4 : 2), 0); const e = near && p.round > 0 ? eased(p.round) : 0; return 12 + 24 * e + 8 * e * e - 2 * hidden }
   if (kind === 'cyl') return (near && p.round > 0 ? 8 : 4) * sides(Math.max(s[0], s[2]), level) - 4;
   if (kind === 'ball') { const n = ballSides(s[0], level); return 2 * n * (n / 2 - 1) }
@@ -168,7 +172,7 @@ if (typeof process !== 'undefined' && process.argv?.[1]?.endsWith('recipe.js')) 
   const same = (a, b, where) => { seen++; if (typeof b === 'number' ? !(Math.abs(a - b) <= 2e-6) : Array.isArray(b) ? !(Array.isArray(a) && a.length === b.length && b.every((x, k) => same(a[k], x, where))) : a !== b) { if (wrong++ < 10) console.log(where, a, b); return false } return true };
   for (const g of gold.formulas) same(value(g.formula, g.names, g.seed), g.value, g.formula);
   for (const g of gold.builds) { const parts = build(read(`examples/objects/${g.object}.json`), g.chosen, g.seed, g.extra); same(parts.length, g.count, g.object); g.parts.forEach((p, k) => { for (const f in p) same(parts[k]?.[f], p[f], `${g.object} part ${k} ${f}`) }) }
-  for (const g of gold.shapes ?? []) { const parts = build(g.recipe, g.chosen, g.seed, g.extra), at = g.recipe.id; same(parts.length, g.parts.length, at); g.parts.forEach((p, k) => { for (const f in p) if (f === 'faces') same(JSON.stringify(parts[k].faces), JSON.stringify(p.faces), at); else same(parts[k]?.[f], p[f], `${at} part ${k} ${f}`) }); same(bounds(parts), g.bounds, `${at} bounds`); same(parts.map(p => [0, 1, 2].map(l => triangles(p, l))), g.triangles, `${at} triangles`) }
+  for (const g of gold.shapes ?? []) { const parts = build(g.recipe, g.chosen, g.seed, g.extra), at = g.recipe.id; same(parts.length, g.parts.length, at); g.parts.forEach((p, k) => { for (const f in p) if (f === 'faces' || f === 'label') same(JSON.stringify(Object.entries(parts[k][f] ?? {}).flat()), JSON.stringify(Object.entries(p[f]).flat()), at); else same(parts[k]?.[f], p[f], `${at} part ${k} ${f}`) }); same(bounds(parts), g.bounds, `${at} bounds`); same(parts.map(p => [0, 1, 2].map(l => triangles(p, l))), g.triangles, `${at} triangles`) }
   for (const g of gold.outlines ?? []) same(flat(g.points, g.level, g.closed).map(q => q.slice(0, 2)), g.flat, 'outline'); for (const g of gold.paths ?? []) same(bent(g.path, g.bend, g.level), g.bent, 'path');
   for (const g of gold.details ?? []) { const d = details(g.recipe, g.chosen, g.seed, g.extra); const deep = (a, b, where) => { if (b && typeof b === 'object' && !Array.isArray(b)) for (const k in b) deep(a?.[k], b[k], `${where}.${k}`); else if (Array.isArray(b) && b.some(x => typeof x === 'object')) { same(a?.length, b.length, where); b.forEach((x, k) => deep(a?.[k], x, `${where}[${k}]`)) } else same(a, b, where) }; deep(d, g.details, 'details') }
   console.log(wrong ? `${wrong} differ` : `golden.json: ${seen} values, all the same`); process.exitCode = wrong ? 1 : 0;

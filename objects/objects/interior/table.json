@@ -1,0 +1,60 @@
+{
+ "id": "table",
+ "name": {"pt": "Mesa", "en": "Table"},
+ "group": "interior.dining",
+ "place": "floor",
+ "source": "Medidas de mercado: altura 74-76 cm, 60 cm de borda por pessoa, tampo de 25 a 40 mm; 60 cm livres atrás de cada cadeira",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 0.6, "back": 0.6},
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.6, "max": 4, "step": 0.001, "default": 1.6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.55, "max": 1.4, "step": 0.001, "default": 0.9, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.4, "max": 1.1, "step": 0.001, "default": 0.75, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "shape", "name": {"pt": "Formato do tampo", "en": "Top shape"}, "type": "choice", "default": "square", "options": [{"id": "square", "name": {"pt": "Reto", "en": "Straight"}}, {"id": "soft", "name": {"pt": "Cantos redondos", "en": "Soft corners"}}, {"id": "pill", "name": {"pt": "Pontas redondas", "en": "Round ends"}}, {"id": "boat", "name": {"pt": "Lados curvos", "en": "Curved sides"}}]},
+  {"id": "legs", "name": {"pt": "Pés", "en": "Legs"}, "type": "choice", "default": "tapered", "options": [{"id": "tapered", "name": {"pt": "Quadrados afinados", "en": "Tapered square"}}, {"id": "splayed", "name": {"pt": "Redondos inclinados", "en": "Splayed round"}}, {"id": "portal", "name": {"pt": "Pórtico de metal", "en": "Metal frame"}}, {"id": "slab", "name": {"pt": "Painel cheio", "en": "Solid panel"}}]},
+  {"id": "thick", "name": {"pt": "Espessura do tampo", "en": "Top thickness"}, "type": "length", "unit": "m", "min": 0.018, "max": 0.06, "step": 0.001, "default": 0.03},
+  {"id": "inset", "name": {"pt": "Recuo dos pés", "en": "Leg inset"}, "type": "length", "unit": "m", "min": 0, "max": 0.3, "step": 0.01, "default": 0.05},
+  {"id": "apron", "name": {"pt": "Travessa sob o tampo", "en": "Apron"}, "type": "switch", "default": true},
+  {"id": "top", "name": {"pt": "Tampo", "en": "Top"}, "type": "material", "kinds": ["wood", "stone", "paint", "glass"], "default": "oak_natural"},
+  {"id": "frame", "name": {"pt": "Estrutura", "en": "Frame"}, "type": "material", "kinds": ["wood", "metal", "paint"], "default": "walnut_warm"}
+ ],
+ "let": [
+  {"id": "leg", "is": "clamp(0.042 + w * 0.008, 0.045, 0.07)"},
+  {"id": "under", "is": "h - thick"},
+  {"id": "spans", "is": "ceil(w / 2.4)"},
+  {"id": "half", "is": "legs == 0 ? leg / 2 : legs == 1 ? 0.03 : 0.025"},
+  {"id": "bulge", "is": "shape == 3 ? min(d * 0.09, 0.09) : 0"},
+  {"id": "corner_r", "is": "shape == 0 ? 0.006 : shape == 1 ? min(0.12, d * 0.2) : shape == 2 ? min(w, d) / 2 : 0"},
+  {"id": "tuck", "is": "shape == 2 ? min(w, d) * 0.16 : shape == 1 ? 0.02 : 0"},
+  {"id": "kick", "is": "legs == 1 ? under * 0.105 : 0"},
+  {"id": "x0", "is": "w / 2 - half - kick - max(0.012, min(inset, w / 6)) - tuck"},
+  {"id": "z0", "is": "d / 2 - half - kick - bulge - max(0.012, min(inset, d / 6)) - tuck * 0.5"},
+  {"id": "ap", "is": "clamp(under * 0.12, 0.055, 0.085)"},
+  {"id": "sides_n", "is": "max(1, floor((w - 0.08) / 0.6))"},
+  {"id": "heads", "is": "d >= 0.7 && w >= 1.1 ? 1 : 0"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": ["thick"], "points": [["-w / 2", "-d / 2 + bulge", "corner_r", "bulge"], ["w / 2", "-d / 2 + bulge", "corner_r"], ["w / 2", "d / 2 - bulge", "corner_r", "bulge"], ["-w / 2", "d / 2 - bulge", "corner_r"]], "at": [0, "h - thick / 2", 0], "turn": [-90, 0, 0], "round": 0.0035, "grain": "x", "material": "top", "levels": [0, 2], "today": "skip"},
+  {"shape": "box", "size": ["w", "thick", "d"], "at": [0, "under", 0], "round": 0.004, "material": "top", "today": "only"},
+  {"shape": "box", "size": ["leg", "under", "leg"], "at": ["-x0 + 2 * x0 * floor(i / 2) / spans", 0, "i % 2 == 0 ? z0 : -z0"], "count": "(spans + 1) * 2", "when": "legs == 0", "taper": 0.66, "round": 0.004, "material": "frame", "levels": [0, 1]},
+  {"shape": "box", "size": ["leg", "under", "leg"], "at": ["-x0 + 2 * x0 * floor(i / 2) / spans", 0, "i % 2 == 0 ? z0 : -z0"], "count": "(spans + 1) * 2", "when": "legs == 0", "hide": ["top", "bottom"], "material": "frame", "levels": [2, 2]},
+  {"shape": "cyl", "size": [0.016, "under / cos(6) / cos(6) - 0.004", 0.028], "at": ["(-x0 + 2 * x0 * floor(i / 2) / spans) + kick / 2 * (floor(i / 2) == 0 ? -1 : floor(i / 2) == spans ? 1 : 0)", 0.001, "(i % 2 == 0 ? 1 : -1) * (z0 + kick / 2)"], "turn": ["i % 2 == 0 ? -6 : 6", 0, "floor(i / 2) == 0 ? -6 : floor(i / 2) == spans ? 6 : 0"], "count": "(spans + 1) * 2", "when": "legs == 1", "round": 0.003, "material": "frame", "levels": [0, 2], "today": "skip"},
+  {"shape": "tube", "section": "square", "radius": 0.025, "path": [[0, 0.025, "-z0"], [0, "under - 0.03", "-z0"], [0, "under - 0.03", "z0"], [0, 0.025, "z0"], [0, 0.025, "-z0"]], "at": ["-x0 + 2 * x0 * i / spans", 0, 0], "count": "spans + 1", "when": "legs == 2", "material": "frame", "levels": [0, 2], "today": "skip"},
+  {"shape": "box", "size": [0.09, 0.005, "min(0.3, z0)"], "at": ["-x0 + 2 * x0 * floor(i / 2) / spans", "under - 0.005", "(i % 2 == 0 ? 1 : -1) * z0 * 0.55"], "count": "(spans + 1) * 2", "when": "legs == 2", "material": "frame", "levels": [0, 0]},
+  {"shape": "box", "size": [0.05, "under", "2 * z0 * 0.86"], "at": ["-x0 + 2 * x0 * i / spans", 0, 0], "count": "spans + 1", "when": "legs == 3", "round": 0.004, "grain": "y", "material": "frame", "levels": [0, 2]},
+  {"shape": "box", "size": ["2 * x0 / spans - (legs == 0 ? leg : 0.05)", "ap", 0.02], "at": ["-x0 + 2 * x0 * (floor(i / 2) + 0.5) / spans", "under - ap", "(i % 2 == 0 ? 1 : -1) * (z0 + (legs == 0 ? leg / 2 - 0.016 : 0))"], "count": "spans * 2", "when": "apron && legs < 2", "round": 0.002, "hide": ["top"], "material": "frame", "levels": [0, 1]},
+  {"shape": "box", "size": [0.02, "ap", "2 * z0 - (legs == 0 ? leg : 0.05)"], "at": ["(i == 0 ? -1 : 1) * (x0 + (legs == 0 ? leg / 2 - 0.016 : 0))", "under - ap", 0], "count": 2, "when": "apron && legs < 2", "round": 0.002, "hide": ["top"], "material": "frame", "levels": [0, 1]},
+  {"shape": "box", "size": [0.03, "ap * 0.8", "2 * z0"], "at": ["-x0 + 2 * x0 * (i + 1) / spans", "under - ap * 0.8", 0], "count": "spans - 1", "when": "apron && legs < 2", "material": "frame", "levels": [0, 0]},
+  {"shape": "box", "size": ["2 * x0 - 0.05", "legs == 2 ? 0.04 : 0.09", "legs == 2 ? 0.025 : 0.03"], "at": [0, "legs == 2 ? under - 0.05 : under - 0.09", 0], "when": "apron && legs >= 2", "round": 0.003, "material": "frame", "levels": [0, 1]}
+ ],
+ "anchors": [
+  {"id": "side_seat", "kind": "sit_at", "count": "2 * sides_n", "at": ["(floor(i / 2) + 0.5) * w / sides_n - w / 2", 0, "i % 2 == 0 ? d / 2 + 0.25 : -d / 2 - 0.25"], "face": "i % 2 == 0 ? 180 : 0"},
+  {"id": "head_seat", "kind": "sit_at", "count": 2, "when": "heads", "at": ["(i == 0 ? -1 : 1) * (w / 2 + 0.25)", 0, 0], "face": "i == 0 ? 90 : -90"},
+  {"id": "top", "kind": "surface", "at": [0, "h", 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "seats", "name": {"pt": "Lugares", "en": "Seats"}, "is": "2 * sides_n + 2 * heads", "unit": "count"},
+  {"id": "legs", "name": {"pt": "Pés", "en": "Legs"}, "is": "legs < 2 ? (spans + 1) * 2 : spans + 1", "unit": "count"}
+ ],
+ "today": {"kind": "table", "set": {"w": 1.6, "d": 0.9, "h": 0.75}}
+}

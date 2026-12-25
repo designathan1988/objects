@@ -10,7 +10,7 @@ near = lambda x: round(x, 9) if isinstance(x, float) else [near(v) for v in x] i
 num = lambda i, default, low, high: dict(id=i, type="length", min=low, max=high, step=0.01, unit="m", default=default)
 shapes = dict(id="golden_shapes", box=["w", "h", "w"], params=[num("w", 1.2, 0.2, 4), num("h", 0.8, 0.2, 3), dict(id="skin", type="material", default="oak")], parts=[
     dict(shape="box", size=["w", 0.03, 0.4], at=[0, "h", 0], round=0.004, material="skin", grain="x", hide=["bottom", "back"], faces=dict(top="skin", front="white"), levels=[0, 2]),
-    dict(shape="box", size=[0.03, 0.2, 0.15], bow=0.004, count=5, at=["i * 0.04", 0, 0], material=["red", "blue", "skin"], pick="floor(rand(i) * 3)", hide=["back", "bottom"], levels=[0, 0]),
+    dict(shape="box", size=[0.03, 0.2, 0.15], bow=0.004, count=5, at=["i * 0.04", 0, 0], material=["red", "blue", "skin"], pick="floor(rand(i) * 3)", hide=["back", "bottom"], label=dict(material=["gold", "skin"], pick="floor(rand(i + 50) * 2)", at=[0.3, 0.7, "i % 2 == 0 ? 0.7 : 0", 0.8]), levels=[0, 0]),
     dict(shape="box", size=[0.05, "h", 0.05], taper=0.6, round=0.03, material="skin"),
     dict(shape="cyl", size=[0.02, "h", 0.03], round=0.002, material="skin", levels=[0, 2]),
     dict(shape="ball", size=["w * 0.02"], material="skin", levels=[0, 2]),

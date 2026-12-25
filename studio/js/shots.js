@@ -1,0 +1,51 @@
+// Photographs for tools/shoot.mjs: the same recipes, materials and light as the page, with nobody at the screen.
+import * as THREE from 'three';
+import { Stage } from './stage.js';
+import { Materials } from './materials.js';
+import { Library, ObjectView, defaults } from './view.js';
+import { World } from './world.js';
+
+const ROOT = new URL('../../', import.meta.url), json = async path => (await fetch(new URL(path, ROOT))).json();
+const stage = new Stage(document.getElementById('view'), { headless: true }); await stage.load();
+const materials = new Materials(await json('objects/materials.json'), new URL('objects/', ROOT)), library = new Library(materials, await json('objects/index.json'), ROOT), used = [];
+const clear = () => { while (used.length) { const v = used.pop(); if (v.release) v.release(); else v.removeFromParent() } };
+async function place(id, values = {}, { seed = 1, x = 0, z = 0, turn = 0, open = {}, on = false, path = null, level = 0 } = {}) {
+  const recipe = await library.recipe(id), v = new ObjectView(library); v.level = level; v.shares = { ...open }; v.on = on; v.setup(recipe, { ...defaults(recipe), ...values }, seed, path); v.group.position.set(x, 0, z); v.group.rotation.y = turn * Math.PI / 180; stage.scene.add(v.group); used.push(v); return v;
+}
+/** A floor that fades into the backdrop. */
+function floor(colour = 0xb9bab2, radius = 14) {
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), r = g.createRadialGradient(128, 128, 20, 128, 128, 127); r.addColorStop(0, '#fff'); r.addColorStop(0.55, '#fff'); r.addColorStop(1, '#000'); g.fillStyle = r; g.fillRect(0, 0, 256, 256);
+  const m = new THREE.Mesh(new THREE.CircleGeometry(radius, 64), materials.three('person').clone()); m.material.onBeforeCompile = materials.three('person').onBeforeCompile; m.material.customProgramCacheKey = () => 'floor'; m.material.color.set(colour); m.material.alphaMap = new THREE.CanvasTexture(c); m.material.transparent = true; m.material.roughness = 1; m.material.specularIntensity = 0; m.rotation.x = -Math.PI / 2; m.position.y = -0.001; m.receiveShadow = true; m.renderOrder = -5; stage.scene.add(m); used.push(m); return m;
+}
+function frame(low, high, { azimuth = 36, raise = 24, fov = 20, margin = 1.06, look = null, distance = null } = {}) {
+  const cam = stage.camera, a = azimuth * Math.PI / 180, e = raise * Math.PI / 180, way = new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)), c = look ? new THREE.Vector3(...look) : new THREE.Vector3((low[0] + high[0]) / 2, (low[1] + high[1]) / 2, (low[2] + high[2]) / 2);
+  cam.fov = fov; cam.updateProjectionMatrix(); let d = distance ?? 1; if (!distance) for (let k = 0; k < 24; k++) { // step back, and slide, until the box just fits
+    cam.position.copy(c).addScaledVector(way, d); cam.lookAt(c); cam.updateMatrixWorld(); let l = 9, r = -9, b = 9, t = -9; for (const x of [low[0], high[0]]) for (const y of [low[1], high[1]]) for (const z of [low[2], high[2]]) { const q = new THREE.Vector3(x, y, z).project(cam); if (q.z > 1) { r = 9; continue } l = Math.min(l, q.x); r = Math.max(r, q.x); b = Math.min(b, q.y); t = Math.max(t, q.y) }
+    const size = Math.max((r - l) / 2, (t - b) / 2) * margin; if (!Number.isFinite(size) || size > 4) { d *= 2; continue } const right = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 0), up = new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld, 1), H = Math.tan(fov * Math.PI / 360) * d; c.addScaledVector(right, (l + r) / 2 * H * cam.aspect).addScaledVector(up, (b + t) / 2 * H); d *= size;
+  }
+  cam.position.copy(c).addScaledVector(way, d); cam.lookAt(c); cam.near = Math.max(0.05, d * 0.1); cam.far = d * 6 + 60; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+}
+const reach = list => { const b = new THREE.Box3(); for (const v of list) { const [low, high] = v.model.bounds; for (const x of [low[0], high[0]]) for (const y of [low[1], high[1]]) for (const z of [low[2], high[2]]) b.expandByPoint(v.group.updateMatrixWorld() ?? new THREE.Vector3(x, y, z).applyMatrix4(v.group.matrixWorld)) } return [b.min.toArray(), b.max.toArray()] };
+const shoot = (samples, type = 'image/png') => { stage.still(samples); return stage.renderer.domElement.toDataURL(type, 0.95) };
+
+let world = null;
+window.photographer = {
+  /** One object. `clear`: nothing behind it, for the game's list. */
+  async object(id, values, o = {}) {
+    clear(); stage.size(o.width ?? 512, o.height ?? 512); stage.mood(o.mood ?? 'studio'); stage.clear = !!o.clear; stage.scene.background = o.clear ? null : stage.scene.background; const v = await place(id, values, o); if (!o.clear) floor(); await materials.ready(); const [low, high] = reach([v]); frame(low, high, o); if (o.zoom) { stage.camera.zoom = o.zoom; stage.camera.updateProjectionMatrix() }
+    stage.focus.center.set((low[0] + high[0]) / 2, (low[1] + high[1]) / 2, (low[2] + high[2]) / 2); stage.focus.radius = Math.hypot(high[0] - low[0], high[1] - low[1], high[2] - low[2]) / 2 * 1.15 + 0.1; const url = shoot(o.samples ?? 64); stage.camera.zoom = 1; return { url, triangles: v.model.triangles, parts: v.model.partCount };
+  },
+  /** Many in one picture: [{ id, values, x, z, turn, ... }]. */
+  async group(list, o = {}) {
+    clear(); stage.size(o.width ?? 1920, o.height ?? 1080); stage.mood(o.mood ?? 'studio'); stage.clear = false; const views = []; for (const q of list) views.push(await place(q.id, q.values, q)); floor(undefined, o.floor ?? 30); await materials.ready(); const [low, high] = reach(views); frame(low, high, o);
+    stage.focus.center.set((low[0] + high[0]) / 2, (low[1] + high[1]) / 2, (low[2] + high[2]) / 2); stage.focus.radius = Math.hypot(high[0] - low[0], high[1] - low[1], high[2] - low[2]) / 2 * 1.1; return { url: shoot(o.samples ?? 64, 'image/png'), triangles: views.map(v => v.model.triangles) };
+  },
+  /** One of the four places, as the page opens it. */
+  async scene(name, o = {}) {
+    clear(); stage.size(o.width ?? 1600, o.height ?? 900); stage.clear = false; world ??= new World(stage, library); world.night = o.mood === 'night'; world.level = o.level ?? 0; await world.open(name, o.items ?? null); stage.mood(o.mood ?? 'day'); world.setNight(o.mood === 'night'); if (o.person) world.showPerson(true); const c = o.camera?.from ? o.camera : world.scene.cameras[o.camera ?? 'far'], cam = stage.camera;
+    cam.fov = c.fov; cam.position.set(...c.from); cam.lookAt(...c.to); cam.near = 0.1; cam.far = 220; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); world.aside(cam); await materials.ready(); const f = world.scene.focus; stage.focus.center.set(f[0], f[1], f[2]); stage.focus.radius = f[3]; const url = shoot(o.samples ?? 64); const counts = world.counts(); world.clear(); return { url, triangles: counts.triangles, parts: counts.parts };
+  },
+  async bounds(id, values, path) { const r = await library.recipe(id), v = new ObjectView(library).setup(r, { ...defaults(r), ...values }, 1, path), b = v.model.bounds; v.release(); return b },
+  stage, library, THREE,
+};
+window.ready = true;

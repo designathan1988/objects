@@ -1,0 +1,373 @@
+{
+ "groups": [
+  {
+   "id": "build.walls",
+   "name": "Paredes",
+   "total": 18
+  },
+  {
+   "id": "build.doors",
+   "name": "Portas",
+   "total": 23
+  },
+  {
+   "id": "build.windows",
+   "name": "Janelas",
+   "total": 22
+  },
+  {
+   "id": "build.facade",
+   "name": "Fachada",
+   "total": 34
+  },
+  {
+   "id": "build.structure",
+   "name": "Estrutura",
+   "total": 44
+  },
+  {
+   "id": "build.stairs",
+   "name": "Escadas e elevadores",
+   "total": 16
+  },
+  {
+   "id": "build.guards",
+   "name": "Guarda-corpos",
+   "total": 8
+  },
+  {
+   "id": "build.roofs",
+   "name": "Telhados",
+   "total": 18
+  },
+  {
+   "id": "build.roof_gear",
+   "name": "Sobre o telhado",
+   "total": 24
+  },
+  {
+   "id": "build.finishes",
+   "name": "Acabamentos",
+   "total": 16
+  },
+  {
+   "id": "build.systems",
+   "name": "Instalações",
+   "total": 32
+  },
+  {
+   "id": "build.lot_access",
+   "name": "Acesso ao lote",
+   "total": 23
+  },
+  {
+   "id": "build.lot_leisure",
+   "name": "Lazer do lote",
+   "total": 29
+  },
+  {
+   "id": "build.lot_special",
+   "name": "Lote especial",
+   "total": 18
+  },
+  {
+   "id": "build.fences",
+   "name": "Cercas e muros",
+   "total": 14
+  },
+  {
+   "id": "interior.living",
+   "name": "Sala",
+   "total": 20
+  },
+  {
+   "id": "interior.dining",
+   "name": "Jantar",
+   "total": 7
+  },
+  {
+   "id": "interior.kitchen",
+   "name": "Cozinha",
+   "total": 19
+  },
+  {
+   "id": "interior.bedroom",
+   "name": "Quarto",
+   "total": 13
+  },
+  {
+   "id": "interior.kids",
+   "name": "Infantil",
+   "total": 10
+  },
+  {
+   "id": "interior.bathroom",
+   "name": "Banheiro",
+   "total": 18
+  },
+  {
+   "id": "interior.laundry",
+   "name": "Lavanderia",
+   "total": 8
+  },
+  {
+   "id": "interior.lighting",
+   "name": "Iluminação",
+   "total": 14
+  },
+  {
+   "id": "interior.decor",
+   "name": "Decoração",
+   "total": 26
+  },
+  {
+   "id": "interior.electronics",
+   "name": "Eletrônicos",
+   "total": 17
+  },
+  {
+   "id": "interior.office",
+   "name": "Escritório",
+   "total": 19
+  },
+  {
+   "id": "interior.school",
+   "name": "Escola",
+   "total": 16
+  },
+  {
+   "id": "interior.health",
+   "name": "Saúde",
+   "total": 20
+  },
+  {
+   "id": "interior.shop",
+   "name": "Loja",
+   "total": 22
+  },
+  {
+   "id": "interior.restaurant",
+   "name": "Restaurante",
+   "total": 18
+  },
+  {
+   "id": "interior.hotel_bank",
+   "name": "Hotel e banco",
+   "total": 9
+  },
+  {
+   "id": "interior.worship",
+   "name": "Culto",
+   "total": 11
+  },
+  {
+   "id": "interior.culture",
+   "name": "Cultura",
+   "total": 18
+  },
+  {
+   "id": "interior.sport",
+   "name": "Esporte",
+   "total": 17
+  },
+  {
+   "id": "interior.industry",
+   "name": "Indústria",
+   "total": 25
+  },
+  {
+   "id": "interior.security_transit",
+   "name": "Segurança e embarque",
+   "total": 17
+  },
+  {
+   "id": "interior.beauty_pets",
+   "name": "Beleza e pets",
+   "total": 10
+  },
+  {
+   "id": "city.street",
+   "name": "Rua",
+   "total": 28
+  },
+  {
+   "id": "city.lamps",
+   "name": "Postes de luz",
+   "total": 14
+  },
+  {
+   "id": "city.signals",
+   "name": "Sinalização",
+   "total": 19
+  },
+  {
+   "id": "city.barriers",
+   "name": "Barreiras",
+   "total": 8
+  },
+  {
+   "id": "city.transit",
+   "name": "Ônibus e metrô",
+   "total": 15
+  },
+  {
+   "id": "city.rail",
+   "name": "Trilhos",
+   "total": 15
+  },
+  {
+   "id": "city.bridges",
+   "name": "Pontes",
+   "total": 14
+  },
+  {
+   "id": "city.park",
+   "name": "Parque",
+   "total": 23
+  },
+  {
+   "id": "city.sport",
+   "name": "Esporte na cidade",
+   "total": 14
+  },
+  {
+   "id": "city.water",
+   "name": "Água",
+   "total": 24
+  },
+  {
+   "id": "city.power",
+   "name": "Energia",
+   "total": 20
+  },
+  {
+   "id": "city.telecom",
+   "name": "Telefonia",
+   "total": 8
+  },
+  {
+   "id": "city.waste",
+   "name": "Lixo",
+   "total": 12
+  },
+  {
+   "id": "city.works",
+   "name": "Obras",
+   "total": 20
+  },
+  {
+   "id": "city.waterfront",
+   "name": "Orla",
+   "total": 14
+  },
+  {
+   "id": "city.airport",
+   "name": "Aeroporto",
+   "total": 10
+  },
+  {
+   "id": "city.farm",
+   "name": "Campo",
+   "total": 15
+  },
+  {
+   "id": "city.events",
+   "name": "Eventos",
+   "total": 16
+  },
+  {
+   "id": "nature.trees",
+   "name": "Árvores",
+   "total": 26
+  },
+  {
+   "id": "nature.plants",
+   "name": "Plantas",
+   "total": 26
+  },
+  {
+   "id": "nature.ground",
+   "name": "Terreno",
+   "total": 14
+  }
+ ],
+ "objects": [
+  {
+   "id": "casement",
+   "name": {
+    "pt": "Janela de abrir",
+    "en": "Casement window"
+   },
+   "group": "build.windows",
+   "place": "opening",
+   "path": "objects/objects/build/casement.json",
+   "picture": "objects/pictures/casement.png"
+  },
+  {
+   "id": "stair_straight",
+   "name": {
+    "pt": "Escada reta",
+    "en": "Straight stair"
+   },
+   "group": "build.stairs",
+   "place": "flight",
+   "path": "objects/objects/build/stair_straight.json",
+   "picture": "objects/pictures/stair_straight.png"
+  },
+  {
+   "id": "fence_picket",
+   "name": {
+    "pt": "Cerca de ripas",
+    "en": "Picket fence"
+   },
+   "group": "build.fences",
+   "place": "run",
+   "path": "objects/objects/build/fence_picket.json",
+   "picture": "objects/pictures/fence_picket.png"
+  },
+  {
+   "id": "bookshelf",
+   "name": {
+    "pt": "Estante",
+    "en": "Bookshelf"
+   },
+   "group": "interior.living",
+   "place": "floor",
+   "path": "objects/objects/interior/bookshelf.json",
+   "picture": "objects/pictures/bookshelf.png"
+  },
+  {
+   "id": "sofa",
+   "name": {
+    "pt": "Sofá",
+    "en": "Sofa"
+   },
+   "group": "interior.living",
+   "place": "floor",
+   "path": "objects/objects/interior/sofa.json",
+   "picture": "objects/pictures/sofa.png"
+  },
+  {
+   "id": "table",
+   "name": {
+    "pt": "Mesa",
+    "en": "Table"
+   },
+   "group": "interior.dining",
+   "place": "floor",
+   "path": "objects/objects/interior/table.json",
+   "picture": "objects/pictures/table.png"
+  },
+  {
+   "id": "floor_lamp",
+   "name": {
+    "pt": "Luminária de pé",
+    "en": "Floor lamp"
+   },
+   "group": "interior.lighting",
+   "place": "floor",
+   "path": "objects/objects/interior/floor_lamp.json",
+   "picture": "objects/pictures/floor_lamp.png"
+  }
+ ]
+}

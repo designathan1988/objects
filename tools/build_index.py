@@ -1,0 +1,19 @@
+"""Writes objects/index.json, the studio's list of what exists, and studio/catalogue.json, the whole list with what is still to come.
+Usage: python tools/build_index.py"""
+import csv, json, os
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+GROUPS = {"build.walls": "Paredes", "build.doors": "Portas", "build.windows": "Janelas", "build.facade": "Fachada", "build.structure": "Estrutura", "build.stairs": "Escadas e elevadores", "build.guards": "Guarda-corpos", "build.roofs": "Telhados", "build.roof_gear": "Sobre o telhado", "build.finishes": "Acabamentos", "build.systems": "Instalações", "build.lot_access": "Acesso ao lote", "build.lot_leisure": "Lazer do lote", "build.lot_special": "Lote especial", "build.fences": "Cercas e muros",
+          "interior.living": "Sala", "interior.dining": "Jantar", "interior.kitchen": "Cozinha", "interior.bedroom": "Quarto", "interior.kids": "Infantil", "interior.bathroom": "Banheiro", "interior.laundry": "Lavanderia", "interior.lighting": "Iluminação", "interior.decor": "Decoração", "interior.electronics": "Eletrônicos", "interior.office": "Escritório", "interior.school": "Escola", "interior.health": "Saúde", "interior.shop": "Loja", "interior.restaurant": "Restaurante", "interior.hotel_bank": "Hotel e banco", "interior.worship": "Culto", "interior.culture": "Cultura", "interior.sport": "Esporte", "interior.industry": "Indústria", "interior.security_transit": "Segurança e embarque", "interior.beauty_pets": "Beleza e pets",
+          "city.street": "Rua", "city.lamps": "Postes de luz", "city.signals": "Sinalização", "city.barriers": "Barreiras", "city.transit": "Ônibus e metrô", "city.rail": "Trilhos", "city.bridges": "Pontes", "city.park": "Parque", "city.sport": "Esporte na cidade", "city.water": "Água", "city.power": "Energia", "city.telecom": "Telefonia", "city.waste": "Lixo", "city.works": "Obras", "city.waterfront": "Orla", "city.airport": "Aeroporto", "city.farm": "Campo", "city.events": "Eventos",
+          "nature.trees": "Árvores", "nature.plants": "Plantas", "nature.ground": "Terreno"}
+rows, objects = list(csv.DictReader(open(os.path.join(ROOT, "reference", "objects.csv"), encoding="utf-8-sig"), delimiter=";")), []
+for place, _, files in sorted(os.walk(os.path.join(ROOT, "objects", "objects"))):
+    for name in sorted(files):
+        path = os.path.join(place, name)
+        r = json.load(open(path, encoding="utf8"))
+        objects.append(dict(id=r["id"], name=r["name"], group=r["group"], place=r["place"], path=os.path.relpath(path, ROOT).replace(os.sep, "/"), picture=f"objects/pictures/{r['id']}.png"))
+order = list(dict.fromkeys(r["group"] for r in rows))
+objects.sort(key=lambda o: order.index(o["group"]))
+json.dump(dict(groups=[dict(id=g, name=GROUPS[g], total=sum(r["group"] == g for r in rows)) for g in order], objects=objects), open(os.path.join(ROOT, "objects", "index.json"), "w", encoding="utf8"), ensure_ascii=False, indent=1)
+print(len(objects), "objects in the index")

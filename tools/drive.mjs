@@ -1,0 +1,7 @@
+// Opens the studio page as a person would and takes pictures of it. Usage: node tools/drive.mjs steps.mjs   (steps export default async ({ page, shot }) => ...)
+import { resolve } from 'node:path';
+import { serve, browser } from './shoot.mjs';
+const [server, url] = await serve(), b = await browser(), steps = (await import(resolve(process.argv[2]))).default, wide = +(process.env.WIDE ?? 1440), high = +(process.env.HIGH ?? 860), page = await b.newPage({ viewport: { width: wide, height: high }, hasTouch: wide < 700 }); let faults = 0;
+page.on('console', m => { if (['error', 'warning'].includes(m.type()) && !/GPU stall|GL Driver|fonts\.g|ERR_|net::/.test(m.text())) { faults++; console.log(`[${m.type()}] ${m.text().slice(0, 700)}`) } }); page.on('pageerror', e => { faults++; console.log('[page]', e.stack?.slice(0, 900)) });
+await page.goto(`${url}/studio/index.html`); await page.waitForFunction('window.studio', null, { timeout: 60000 });
+try { await steps({ page, shot: async (path, wait = 1200) => { await page.waitForTimeout(wait); await page.screenshot({ path }) } }) } finally { await b.close(); server.close(); console.log(faults ? `${faults} faults on the page` : 'no fault on the page') }

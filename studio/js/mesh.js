@@ -1,6 +1,6 @@
 // Turns the plain parts of a recipe (recipe.js `build`) into triangles. No library: the add-on and the game's core carry the same code.
 // Texture coordinates are metres: u runs along the grain. Every count is the one recipe.js `triangles` tells.
-import { flat, bent, ring, eased, sides, tubeSides, latheSides, ballSides, hashed } from '../../recipe.js';
+import { flat, bent, ring, eased, labelled, triangles, sides, tubeSides, latheSides, ballSides, hashed } from '../../recipe.js';
 
 const RAD = Math.PI / 180, SIDE = { left: 0, right: 1, bottom: 2, top: 3, back: 4, front: 5 };
 
@@ -15,11 +15,13 @@ export class Bucket {
 }
 
 // The part being drawn: its bucket, its turn, its place and where its texture starts.
+let joined = false, along = 0; // a joined part takes its texture from where it stands, so that its neighbours carry it on
 let to = null, m = null, ax = 0, ay = 0, az = 0, ou = 0, ov = 0;
 function vertex(x, y, z, nx, ny, nz, u, v) {
   const at = to.vertices++, p = at * 3, q = at * 2;
   if (m) { [x, y, z] = [m[0] * x + m[1] * y + m[2] * z, m[3] * x + m[4] * y + m[5] * z, m[6] * x + m[7] * y + m[8] * z]; [nx, ny, nz] = [m[0] * nx + m[1] * ny + m[2] * nz, m[3] * nx + m[4] * ny + m[5] * nz, m[6] * nx + m[7] * ny + m[8] * nz] }
-  to.position[p] = x + ax; to.position[p + 1] = y + ay; to.position[p + 2] = z + az; to.normal[p] = nx; to.normal[p + 1] = ny; to.normal[p + 2] = nz; to.uv[q] = u + ou; to.uv[q + 1] = v + ov; return at;
+  to.position[p] = x + ax; to.position[p + 1] = y + ay; to.position[p + 2] = z + az; to.normal[p] = nx; to.normal[p + 1] = ny; to.normal[p + 2] = nz; if (joined) { const X = x + ax, Y = y + ay, Z = z + az, a = Math.abs(nx), b = Math.abs(ny), c = Math.abs(nz); if (a >= b && a >= c) { u = along === 2 ? Z : Y; v = along === 2 ? Y : Z } else if (b >= c) { u = along === 2 ? Z : X; v = along === 2 ? X : Z } else { u = along === 1 ? Y : X; v = along === 1 ? X : Y } }
+  to.uv[q] = u + ou; to.uv[q + 1] = v + ov; return at;
 }
 function tri(a, b, c) { to.index[to.indices++] = a; to.index[to.indices++] = b; to.index[to.indices++] = c }
 function quad(a, b, c, d) { tri(a, b, c); tri(a, c, d) }
@@ -48,6 +50,7 @@ function box(p, near, open) {
     for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { at[k] = way * h[k]; at[a] = i * (h[a] - r); at[b] = j * (h[b] - r); n[0] = n[1] = n[2] = 0; n[k] = way; c.push(put(at[gu], at[gv])) }
     quad(...c);
   }
+  if (labelled(p)) stick(p, h, h[2], h[1], open);
   if (!e) return; open(p.material);
   for (let k = 0; k < 3; k++) for (const i of [-1, 1]) for (const j of [-1, 1]) { // the edges that run along k
     const a = (k + 1) % 3, b = (k + 2) % 3, turn = i * j, f = a * 2 + (i > 0 ? 1 : 0), [gu, gv] = axes(f), row = [];
@@ -60,11 +63,14 @@ function box(p, near, open) {
     for (let q = 0; q < e; q++) for (let w = 0; w <= q; w++) { const a = rows[q][w], b = rows[q + 1][w], c = rows[q + 1][w + 1]; out ? tri(a, b, c) : tri(a, c, b); if (w < q) { const d = rows[q][w + 1]; out ? tri(a, c, d) : tri(a, d, c) } }
   }
 }
+/** The label on the front: four shares of its width and height, a hair above the face. */
+function stick(p, h, z, lift, open) { const [x0, y0, x1, y1] = p.label.at, w = h[0] * 2, t = h[1] * 2, up = lift - h[1]; open(p.label.material); quad(...[[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(([x, y]) => vertex((x - 0.5) * w, y * t + up, z + 0.0004, 0, 0, 1, x * w, y * t))) }
 function bowed(p, h, grain, open) { // a front that swells by p.bow: spines of books, old screens
   const b = Math.min(p.bow, h[2]), plan = [[-h[0], h[2] - b], [-h[0] * 0.5, h[2] - b * 0.22], [h[0] * 0.5, h[2] - b * 0.22], [h[0], h[2] - b], [h[0], -h[2]], [-h[0], -h[2]]], hidden = p.hide ?? [], H = h[1] * 2, lean = Math.min(0.9, b / h[0] * 1.4);
   const is = side => !hidden.includes(side) && (open(p.faces?.[side] ?? p.material), true), wall = (i, j, na, nb) => { const [x0, z0] = plan[i], [x1, z1] = plan[j], l = Math.hypot(x1 - x0, z1 - z0), g = grain === 1; quad(...[[x0, 0, z0, na, 0], [x1, 0, z1, nb, l], [x1, H, z1, nb, l], [x0, H, z0, na, 0]].map(([x, y, z, n, u]) => vertex(x, y, z, n[0], 0, n[1], g ? y : u + x0, g ? u + x0 : y))) }, lay = a => { const l = Math.hypot(a, 1); return [a / l, 1 / l] };
   if (is('front')) { wall(0, 1, lay(-lean), lay(-lean * 0.4)); wall(1, 2, lay(-lean * 0.4), lay(lean * 0.4)); wall(2, 3, lay(lean * 0.4), lay(lean)) }
   if (is('right')) wall(3, 4, [1, 0], [1, 0]); if (is('back')) wall(4, 5, [0, -1], [0, -1]); if (is('left')) wall(5, 0, [-1, 0], [-1, 0]);
+  if (labelled(p)) stick(p, h, h[2] - b * 0.22, h[1], open);
   for (const [side, y, way] of [['top', H, 1], ['bottom', 0, -1]]) if (is(side)) { const c = plan.map(([x, z]) => vertex(x, y, z, 0, way, 0, x, z)); for (let k = 1; k < 5; k++) way > 0 ? tri(c[0], c[k], c[k + 1]) : tri(c[0], c[k + 1], c[k]) }
 }
 
@@ -84,11 +90,11 @@ function ball(p, level) {
 
 // ---------------------------------------------------------------- puff: a cushion
 function puff(p, level) {
-  const s = p.size, thin = longest([-s[0], -s[1], -s[2]]), h = s.map(v => v / 2), r = Math.min(p.round > 0 ? p.round : Math.min(...h) * 0.6, Math.min(...h) * 0.98), crown = Math.min(p.crown ?? s[thin] * 0.12, s[thin] * 0.46), sag = Math.min(p.sag ?? 0, s[thin] * 0.4), wideA = (thin + 1) % 3, wideB = (thin + 2) % 3, bulge = crown * 0.5;
+  const s = p.size, thin = longest([-s[0], -s[1], -s[2]]), h = s.map(v => v / 2), r = Math.min(p.round > 0 ? p.round : Math.min(...h) * 0.6, Math.min(...h) * 0.98), crown = Math.min(p.crown ?? s[thin] * 0.12, s[thin] * 0.46), sag = Math.min(p.sag ?? 0, s[thin] * 0.4), wideA = (thin + 1) % 3, wideB = (thin + 2) % 3, bulge = crown * 0.5, plump = crown / (s[thin] * 0.46), power = 2.6 - plump, pull = plump > 0.6 ? 0.07 * plump : 0; // a loose pillow: thin rim, full middle, sides drawn in between its corners
   if (level === 2) return box({ ...p, round: 0 }, false, () => {});
   const shape = q => { // from the eased box to the swollen cushion
-    const a = q[wideA] / h[wideA], b = q[wideB] / h[wideB], t = q[thin] / h[thin], full = (1 - Math.pow(Math.min(1, Math.abs(a)), 2.4)) * (1 - Math.pow(Math.min(1, Math.abs(b)), 2.4)), o = [0, 0, 0];
-    o[wideA] = q[wideA] * (1 - bulge / h[wideA] * t * t); o[wideB] = q[wideB] * (1 - bulge / h[wideB] * t * t); o[thin] = q[thin] * (1 - crown / h[thin] * (1 - full)); if (t > 0 && sag) o[thin] -= sag * t * Math.exp(-2.6 * (a * a + b * b)); return o;
+    const a = q[wideA] / h[wideA], b = q[wideB] / h[wideB], t = q[thin] / h[thin], full = (1 - Math.pow(Math.min(1, Math.abs(a)), power)) * (1 - Math.pow(Math.min(1, Math.abs(b)), power)), o = [0, 0, 0], soft = pull ? 0 : 1;
+    o[wideA] = q[wideA] * (1 - soft * bulge / h[wideA] * t * t) * (1 - pull * (1 - b * b)); o[wideB] = q[wideB] * (1 - soft * bulge / h[wideB] * t * t) * (1 - pull * (1 - a * a)); o[thin] = q[thin] * (1 - crown / h[thin] * (1 - full)); if (t > 0 && sag) o[thin] -= sag * t * Math.exp(-2.6 * (a * a + b * b)); return o;
   };
   const near = level === 0, list = k => { const i = h[k] - r; return near ? k === thin ? [[-1, -i], [0, -i], [0, 0], [0, i], [1, i]] : [[-1, -i], [0, -i], [0, -i * 0.55], [0, 0], [0, i * 0.55], [0, i], [1, i]] : [[-1, -i], [0, -i], [0, i], [1, i]] };
   const seams = [], e = Math.min(...h) * 0.002 + 1e-5, d = [0, 0, 0], q = [0, 0, 0];
@@ -200,10 +206,10 @@ export function mesh(parts, level = 0, each = {}, kept = new Map()) {
   for (const p of parts) {
     if (level < p.levels[0] || level > p.levels[1]) continue;
     const which = p.moves ? Math.floor(p.copy * (each[p.moves] ?? 1) / p.of) : 0, tail = `|${p.picture ?? ''}|${p.shape === 'card' || (p.shape === 'sheet' && level === 2) ? 1 : 0}|${p.moves ?? ''}|${which}`;
-    const open = material => { const key = material + tail; to = kept.get(key); if (!to) kept.set(key, to = new Bucket()); to.roomFor(2600, 9000) };
+    const room = triangles(p, level), open = material => { const key = material + tail; to = kept.get(key); if (!to) kept.set(key, to = new Bucket()); to.roomFor(room * 3 + 64, room * 3) };
     open(p.material); const lift = p.shape === 'box' || p.shape === 'puff' ? p.size[1] / 2 : p.shape === 'cyl' ? p.size[1] / 2 : 0; m = turning(p.turn);
     [ax, ay, az] = p.at; if (m && lift) { ax -= m[1] * lift; ay += lift - m[4] * lift; az -= m[7] * lift } // boxes and rounds turn about their middle
-    ou = hashed(p.part * 131 + p.copy, 1) * 3; ov = hashed(p.part * 131 + p.copy, 2) * 3;
+    joined = !!p.joined; along = p.grain ? 'xyz'.indexOf(p.grain) : 0; ou = joined ? 0 : hashed(p.part * 131 + p.copy, 1) * 3; ov = joined ? 0 : hashed(p.part * 131 + p.copy, 2) * 3;
     if (p.shape === 'box') box(p, near, open); else if (p.shape === 'cyl') cyl(p, level); else if (p.shape === 'ball') ball(p, level); else if (p.shape === 'puff') puff(p, level); else if (p.shape === 'prism') prism(p, level); else if (p.shape === 'lathe') lathe(p, level); else if (p.shape === 'tube') tube(p, level); else if (p.shape === 'sheet') sheet(p, level); else card(p);
   }
   for (const [key, b] of kept) if (!b.indices) kept.delete(key); return kept;

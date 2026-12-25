@@ -9,7 +9,7 @@ RULES = json.load(open(os.path.join(HERE, "reference", "rules.json"), encoding="
 TODAY = json.load(open(os.path.join(HERE, "reference", "today_furniture.json"), encoding="utf8"))
 LIST = {row["id"]: row for row in csv.DictReader(open(os.path.join(HERE, "reference", "objects.csv"), encoding="utf-8-sig"), delimiter=";")}
 TRIES = 40
-PART_FIELDS = {"shape", "size", "at", "turn", "round", "material", "levels", "count", "when", "points", "path", "holes", "radius", "bend", "sag", "thick", "sweep", "taper", "bow", "crown", "seam", "moves", "today", "picture", "section", "grain", "hide", "faces", "pick"}
+PART_FIELDS = {"shape", "size", "at", "turn", "round", "material", "levels", "count", "when", "points", "path", "holes", "radius", "bend", "sag", "thick", "sweep", "taper", "bow", "crown", "seam", "moves", "today", "picture", "section", "grain", "hide", "faces", "pick", "label", "joined"}
 SIDES = {"left", "right", "bottom", "top", "back", "front"}
 KINDS = {"length", "angle", "count", "ratio", "number", "choice", "switch", "material"}
 
@@ -77,6 +77,9 @@ def check(recipe, path, materials, say):
                 return say(f"{path}: {p['id']} needs min, max, step and unit")
             if not isinstance(p["min"], str) and not isinstance(p["max"], str) and not p["min"] <= p["default"] <= p["max"]:
                 say(f"{path}: {p['id']}: its own value lies outside its limits")
+    for l in recipe.get("let", []):
+        if l["id"] in seen or l["id"] in R.FUNCTIONS or l["id"] in ("i", "n", "len", "turn", "pi", "rand") or not re.fullmatch(r"[a-z][a-z0-9_]*", l["id"]):
+            say(f"{path}: \"let\" cannot use the name {l['id']!r}")
     for which in ("parts", "corner", "end"):
         for n, p in enumerate(recipe.get(which, [])):
             if set(p) - PART_FIELDS:
@@ -84,7 +87,7 @@ def check(recipe, path, materials, say):
             if set(p.get("hide", [])) - SIDES or set(p.get("faces", {})) - SIDES:
                 return say(f"{path}: {which} {n}: a box has the faces {sorted(SIDES)}")
             own = {q["id"] for q in recipe["params"] if q["type"] == "material"}
-            for m in (p["material"] if isinstance(p["material"], list) else [p["material"]]) + list(p.get("faces", {}).values()):
+            for m in (p["material"] if isinstance(p["material"], list) else [p["material"]]) + list(p.get("faces", {}).values()) + (lambda l: l if isinstance(l, list) else [l])(p.get("label", {}).get("material", [])):
                 if m not in materials and m not in own:
                     return say(f"{path}: {which} {n}: no material {m!r}")
     dragged = {a for p in recipe["params"] if "handle" in p for a in ("xz" if p["handle"]["axis"] == "r" else p["handle"]["axis"])}
@@ -98,6 +101,8 @@ def check(recipe, path, materials, say):
             for which in ("corner", "end"):
                 R.bounds(R.build(recipe, chosen, 7, extra, which) or parts)
             R.details(recipe, chosen, 7, extra)
+            for p in recipe["params"]:  # "when": the panel shows it only while it does something
+                R.value(p.get("when", 1), R.settle(recipe, chosen)[0])
             box = [R.value(v, names, 7) for v in recipe["box"]]
             under = R.value(recipe.get("below", 0), names, 7)
             over = R.value(recipe.get("over", RULES["over_m"]), names, 7)
