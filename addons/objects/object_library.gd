@@ -364,3 +364,11 @@ static func kelvin(k: float) -> Color:
 	var g: float = 99.47 * log(t) - 161.12 if t <= 66.0 else 288.12 * pow(t - 60.0, -0.0755)
 	var b: float = 255.0 if t >= 66.0 else 0.0 if t <= 19.0 else 138.52 * log(t - 10.0) - 305.04
 	return Color(clampf(r / 255.0, 0.0, 1.0), clampf(g / 255.0, 0.0, 1.0), clampf(b / 255.0, 0.0, 1.0))
+
+
+## The colour a lamp of that temperature is given: the eye makes up for part of its warmth, and a little green keeps it amber where a
+## screen would turn it pink.
+static func lamp_colour(k: float) -> Color:
+	var c: Color = kelvin(k).srgb_to_linear().lerp(Color.WHITE, 0.3)
+	c.g = minf(1.0, c.g * 1.16)
+	return c.linear_to_srgb()

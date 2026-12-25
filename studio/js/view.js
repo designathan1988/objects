@@ -1,6 +1,6 @@
 // An object of the studio: a recipe, its values and its triangles. Equal objects share one Model.
 import * as THREE from 'three';
-import { build, details, bounds, triangles, settle } from '../../recipe.js';
+import { build, details, bounds, triangles, settle, turned } from '../../recipe.js';
 import { mesh } from './mesh.js';
 
 const RAD = Math.PI / 180, HEAD = 2.1;
@@ -81,7 +81,7 @@ export class ObjectView {
     while (this.meshes.length > want.length) { const x = this.meshes.pop(); x.removeFromParent() }
     want.forEach(({ key, geometry, place }, k) => {
       let x = this.meshes[k]; if (!x) { x = new THREE.Mesh(); this.meshes.push(x); this.group.add(x) } const [material, picture, double, moves, which] = key.split('|');
-      x.geometry = geometry; x.material = book.three(material, { double: double === '1', lit: this.on, picture }); const glass = x.material.transparent; x.customDepthMaterial = double === '1' && !picture ? THIN : undefined; x.castShadow = !glass; x.receiveShadow = !glass; x.renderOrder = glass ? 2 : 0; x.userData.view = this; x.userData.moves = moves; x.userData.which = +which; x.userData.place = place;
+      x.geometry = geometry; x.material = book.three(material, { double: double === '1', lit: this.on, picture }); const glass = x.material.transparent; x.customDepthMaterial = double === '1' && !picture ? THIN : undefined; x.castShadow = !glass && !(this.on && book.get(material)?.glow); x.receiveShadow = !glass; x.renderOrder = glass ? 2 : 0; x.userData.view = this; x.userData.moves = moves; x.userData.which = +which; x.userData.place = place;
       x.position.set(place.at[0], 0, place.at[1]); x.rotation.set(0, place.turn * RAD, 0); x.matrixAutoUpdate = true;
     }); this.pose(); this.shine();
   }
@@ -106,8 +106,11 @@ export class ObjectView {
   light(on) { if (this.on === on) return; this.on = on; this.dress() }
   shine() {
     this.lamps ??= []; const list = this.on ? this.model.details.lights : []; while (this.lamps.length > list.length) this.lamps.pop().removeFromParent();
-    list.forEach((l, k) => { let x = this.lamps[k]; if (!x) { x = new THREE.PointLight(); this.lamps.push(x); this.group.add(x); x.castShadow = true; x.shadow.mapSize.set(512, 512); x.shadow.camera.near = 0.03; x.shadow.camera.far = 14; x.shadow.bias = -0.002; x.shadow.normalBias = 0.02; x.shadow.radius = 3; x.shadow.intensity = 0.72 } x.position.set(...l.at); x.userData.at = [...l.at]; x.color.copy(kelvin(l.kelvin)).lerp(WHITE, 0.3); x.color.g = Math.min(1, x.color.g * 1.16); // the eye makes up for part of the warmth, and the film turns the rest from orange to pink: a little green keeps it amber
-      x.userData.lumens = l.lumens; x.intensity = l.lumens / (4 * Math.PI) * this.library.lumen; x.decay = 2; x.distance = 14 });
+    list.forEach((l, k) => { // a lamp that throws its light one way is a spot: straight down, unless it is turned
+      const spot = (l.cone ?? 360) <= 170, half = Math.min(l.cone ?? 360, 170) * RAD / 2; let x = this.lamps[k]; if (x && x.isSpotLight !== (spot || undefined)) { x.removeFromParent(); x = null }
+      if (!x) { x = spot ? new THREE.SpotLight() : new THREE.PointLight(); this.lamps[k] = x; this.group.add(x); if (spot) x.add(x.target); x.castShadow = true; x.shadow.mapSize.set(512, 512); x.shadow.camera.near = spot ? 0.06 : 0.03; x.shadow.bias = spot ? -0.0012 : -0.002; x.shadow.normalBias = 0.02; x.shadow.radius = 3; x.shadow.intensity = 0.72; x.decay = 2 }
+      x.position.set(...l.at); x.userData.at = [...l.at]; x.distance = Math.max(14, l.at[1] * 2.6); x.shadow.camera.far = x.distance; x.color.copy(kelvin(l.kelvin)).lerp(WHITE, 0.3); x.color.g = Math.min(1, x.color.g * 1.16); // the eye makes up for part of the warmth, and the film turns the rest from orange to pink: a little green keeps it amber
+      if (spot) { x.angle = half; x.penumbra = 0.6; x.target.position.set(...turned([0, -1, 0], l.turn ?? [0, 0, 0])) } x.userData.lumens = l.lumens; x.intensity = l.lumens / (spot ? 2 * Math.PI * (1 - Math.cos(half)) : 4 * Math.PI) * this.library.lumen * (l.at[1] > 4 ? 2.4 : 1) }); // out of doors at night the eye opens: a street lamp counts for more
   }
   setLevel(level) { if (level === this.level) return; this.level = level; this.refresh() }
   release() { this.library.models.drop(this.model); this.model = null; this.group.removeFromParent() }

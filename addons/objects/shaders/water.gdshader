@@ -15,7 +15,6 @@ void fragment() {
 	METALLIC = 0.0;
 	SPECULAR = 0.745;
 	vec2 way = vec2(TIME * drift / tile_m);
-	NORMAL_MAP = mix(texture(normal_map, uv + way).rgb, texture(normal_map, uv.yx * 1.31 - way * 0.8).rgb, 0.5);
-	NORMAL_MAP_DEPTH = relief;
+	NORMAL_MAP = mix(raised(uv + way), raised(uv.yx * 1.31 - way * 0.8), 0.5);
 	ALPHA = clamp(alpha + (1.0 - alpha) * (0.04 + 0.96 * edge), 0.0, 1.0);
 }

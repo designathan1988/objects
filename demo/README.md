@@ -7,6 +7,9 @@ The four places of the studio in Godot 4.7.2, and a measurement for your own gra
 2. Open this folder in Godot 4.7.2. The first import takes about a minute; then the plugin imports the textures once more, for 3D.
 3. Press F5.
 
+The four places are the studio's own: `places.json` holds their walls, scenery, objects and cameras as `studio/js/scenes.js` has them. After a
+change there, `node demo/from_studio.mjs` writes it again; the game's side needs no Node.
+
 | Key | |
 |---|---|
 | 1 2 3 4 | room, front, lot, street |

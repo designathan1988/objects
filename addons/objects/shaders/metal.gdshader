@@ -11,6 +11,5 @@ void fragment() {
 	AO = wear.r;
 	ROUGHNESS = wear.g;
 	METALLIC = wear.b;
-	NORMAL_MAP = texture(normal_map, uv).rgb;
-	NORMAL_MAP_DEPTH = relief;
+	NORMAL_MAP = raised(uv);
 }

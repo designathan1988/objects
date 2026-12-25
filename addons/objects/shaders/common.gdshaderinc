@@ -22,3 +22,9 @@ vec3 worn(vec2 uv) { // shade, roughness, metal
 	vec3 orm = texture(orm_map, uv).rgb;
 	return vec3(orm.r, clamp(orm.g * rough * neutral, 0.03, 1.0), orm.b * metal);
 }
+
+vec3 raised(vec2 uv) { // the normal map, its slopes `relief` times as steep
+	vec2 lean = texture(normal_map, uv).xy * 2.0 - 1.0;
+	float up = sqrt(max(0.0, 1.0 - dot(lean, lean)));
+	return normalize(vec3(lean * relief, max(up, 0.01))) * 0.5 + 0.5;
+}

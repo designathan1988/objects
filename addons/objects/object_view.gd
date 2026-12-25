@@ -11,7 +11,8 @@ extends Node3D
 ## window.open(&"leaf", 0.5)
 ## [/codeblock]
 
-const _LAMP_REACH: float = 14.0
+const _LAMP_REACH: float = 14.0 # and further for what hangs high
+const _HIGH: float = 4.0 # above this a lamp lights a street: the eye opens at night, and it counts for more
 
 ## The meshes, the points of use, the opening it cuts and the facts, all shared and only to be read; null before `setup` and after `release`.
 var model: ObjectLibrary.Model = null
@@ -304,9 +305,12 @@ func _shine() -> void:
 		return
 	for l: ObjectRecipe.Lamp in model.details.lights:
 		var lamp: Light3D
+		var reach: float = maxf(_LAMP_REACH, l.at[1] * 2.6)
+		var whole: float = 4.0 * PI # how much of all round it shines into
 		if l.cone < 175.0: # hangs down unless it is turned
 			var spot: SpotLight3D = SpotLight3D.new()
-			spot.spot_range = _LAMP_REACH
+			spot.spot_range = reach
+			whole = TAU * (1.0 - cos(deg_to_rad(l.cone / 2.0)))
 			spot.spot_attenuation = 2.0
 			spot.spot_angle = l.cone / 2.0
 			var r: PackedFloat64Array = ObjectRecipe.turning(l.turn)
@@ -315,14 +319,13 @@ func _shine() -> void:
 			lamp = spot
 		else:
 			var bulb: OmniLight3D = OmniLight3D.new()
-			bulb.omni_range = _LAMP_REACH
+			bulb.omni_range = reach
 			bulb.omni_attenuation = 2.0 # as the square of the distance
 			lamp = bulb
 		lamp.position = _vector(l.at)
-		lamp.light_color = ObjectLibrary.kelvin(l.kelvin)
-		lamp.light_energy = l.lumens / (4.0 * PI) * library.lumen / PI # Godot's 1 is pi times a candela's worth
-		lamp.light_intensity_lumens = l.lumens # both only where the project uses physical light units
-		lamp.light_temperature = l.kelvin
+		lamp.light_color = ObjectLibrary.lamp_colour(l.kelvin)
+		lamp.light_energy = l.lumens / whole * library.lumen / PI * (2.4 if l.at[1] > _HIGH else 1.0) # Godot's 1 is pi times a candela's worth
+		lamp.light_intensity_lumens = l.lumens # only where the project uses physical light units
 		lamp.shadow_enabled = library.lamp_shadows
 		add_child(lamp, false, Node.INTERNAL_MODE_BACK)
 		_lamps.append(lamp)

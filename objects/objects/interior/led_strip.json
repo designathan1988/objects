@@ -43,7 +43,7 @@
   {"shape": "tube", "path": [["w / 2 + 0.238", 0.015, "-0.006"], ["w / 2 + 0.29", 0.012, "-0.0115"], ["w / 2 + 0.3", -0.12, "-0.0115"]], "at": [0, 0, 0], "radius": 0.0024, "bend": 0.03, "material": "plastic_white", "levels": [0, 0], "when": "driver"}
  ],
  "lights": [
-  {"at": ["-w / 2 + w / nl * (i + 0.5)", 0.012, 0.11], "lumens": "lumens * w / nl", "kelvin": "tone == 0 ? kelvin : tone == 1 ? 6500 : 2200", "cone": 150, "turn": [-60, 0, 0], "count": "nl"}
+  {"at": ["-w / 2 + w / nl * (i + 0.5)", 0.012, 0.11], "lumens": "lumens * w / nl", "kelvin": "tone == 0 ? kelvin : tone == 1 ? 6500 : 2200", "count": "nl"}
  ],
  "facts": [
   {"id": "total", "name": {"pt": "Luz total", "en": "Total light"}, "is": "lumens * w", "unit": "lm"},
