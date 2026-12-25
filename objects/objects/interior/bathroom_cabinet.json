@@ -1,0 +1,57 @@
+{
+ "id": "bathroom_cabinet",
+ "name": {"pt": "Armário de banheiro", "en": "Bathroom cabinet"},
+ "group": "interior.bathroom",
+ "place": "floor",
+ "source": "Medidas de mercado: armário de parede de 40 cm a 1,50 m por 60 a 80 cm de altura e 12 a 18 cm de fundo, centro do espelho a 1,60 m do piso, portas de 30 a 50 cm, prateleiras a cada 18 a 25 cm",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 0.6},
+ "against": "inside",
+ "mount": "up",
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.35, "max": 2, "step": 0.001, "default": 0.8, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.12, "max": 0.25, "step": 0.001, "default": 0.15, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.45, "max": 1.1, "step": 0.001, "default": 0.7, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "up", "name": {"pt": "Altura do piso", "en": "Height from the floor"}, "type": "length", "unit": "m", "min": 0.9, "max": 1.6, "step": 0.01, "default": 1.25},
+  {"id": "doors", "name": {"pt": "Portas", "en": "Doors"}, "type": "choice", "default": "mirror", "options": [{"id": "mirror", "name": {"pt": "Com espelho", "en": "Mirror"}}, {"id": "plain", "name": {"pt": "Lisas", "en": "Plain"}}, {"id": "open", "name": {"pt": "Sem portas", "en": "None"}}]},
+  {"id": "full", "name": {"pt": "Quanto está cheio", "en": "How full"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.75},
+  {"id": "lamp", "name": {"pt": "Luz embutida", "en": "Built-in light"}, "type": "switch", "default": true},
+  {"id": "body", "name": {"pt": "Corpo", "en": "Body"}, "type": "material", "kinds": ["wood", "paint"], "default": "lacquer_white"},
+  {"id": "front", "name": {"pt": "Portas lisas", "en": "Plain doors"}, "type": "material", "kinds": ["wood", "paint", "metal"], "default": "oak_natural", "when": "doors == 1"}
+ ],
+ "let": [
+  {"id": "nd", "is": "max(1, round(w / 0.42))"},
+  {"id": "rows", "is": "max(1, round(h / 0.23) - 1)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["0.018", "(h) - (0)", "(doors == 2 ? d : d - 0.021)"], "at": ["((i == 0 ? -1 : 1) * ((w) - 0.018) / 2)", "((0))", "doors == 2 ? 0 : -0.0105"], "count": 2, "round": 0.001, "grain": "y", "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["((w) - 2 * 0.018)", "0.018", "((doors == 2 ? d : d - 0.021)) - 0.001"], "at": [0, "(i == 0 ? (0) : (h) - 0.018)", "doors == 2 ? 0 : -0.0105"], "count": 2, "hide": ["left", "right"], "grain": "x", "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["0.018", "(h) - (0) - 2 * 0.018", "((doors == 2 ? d : d - 0.021)) - 0.012"], "at": ["(-((w) - 2 * 0.018) / 2 + (((w) - 2 * 0.018) / (nd)) * (i + 1))", "((0)) + (0.018)", "(doors == 2 ? 0 : -0.0105) + (0.0005)"], "count": "(nd) - 1", "hide": ["top", "bottom"], "grain": "y", "material": "body", "levels": [0, 1]},
+  {"shape": "box", "size": ["(((w) - 2 * 0.018) / (nd)) - 0.018", "0.016", "((doors == 2 ? d : d - 0.021)) - 0.03"], "at": ["(-((w) - 2 * 0.018) / 2 + (((w) - 2 * 0.018) / (nd)) * (i % (nd) + 0.5))", "((0)) + (((h) - (0)) * (floor(i / (nd)) + 1) / ((rows) + 1))", "(doors == 2 ? 0 : -0.0105) + (-0.008)"], "count": "(rows) * (nd)", "hide": ["left", "right"], "grain": "x", "material": "body", "levels": [0, 1]},
+  {"shape": "box", "size": ["((w) - 2 * 0.018)", "(h) - (0) - 2 * 0.018", "0.006"], "at": [0, "((0)) + (0.018)", "(doors == 2 ? 0 : -0.0105) + (-((doors == 2 ? d : d - 0.021)) / 2 + 0.004)"], "hide": ["left", "right", "top", "bottom"], "grain": "y", "material": "body", "levels": [0, 1]},
+  {"shape": "box", "size": ["((w - 0.004) / nd) - 0.003", "h - 0.003", 0.018], "at": ["-w / 2 + 0.002 + ((w - 0.004) / nd) * (i + 0.5)", 0.0015, "d / 2 - 0.009"], "count": "nd", "when": "(doors == 1) && (doors < 2)", "round": 0.0015, "grain": "y", "moves": "door", "material": "front", "levels": [0, 2]},
+  {"shape": "box", "size": ["((w - 0.004) / nd) - 0.003", "h - 0.003", 0.014], "at": ["-w / 2 + 0.002 + ((w - 0.004) / nd) * (i + 0.5)", 0.0015, "d / 2 - 0.0125"], "count": "nd", "when": "(doors == 0) && (doors < 2)", "round": 0.001, "moves": "door", "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["((w - 0.004) / nd) - 0.004", "h - 0.004", 0.004], "at": ["-w / 2 + 0.002 + ((w - 0.004) / nd) * (i + 0.5)", 0.002, "d / 2 - 0.0033"], "count": "nd", "when": "(doors == 0) && (doors < 2)", "round": 0.0012, "moves": "door", "material": "mirror_clean", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.013, 0.009, 0.013], "at": ["-w / 2 + 0.002 + ((w - 0.004) / nd) * (floor(i / 2) + ((nd == 1 || floor(i / 2) % 2 == 0) ? 0.012 / ((w - 0.004) / nd) : 1 - 0.012 / ((w - 0.004) / nd)))", "i % 2 == 0 ? 0.09 : h - 0.1", "d / 2 - 0.03"], "count": "nd * 2", "hide": ["top", "bottom"], "material": "steel", "levels": [0, 0], "when": "doors < 2"},
+  {"shape": "lathe", "let": [{"id": "q", "is": "floor(i / 3)"}, {"id": "c", "is": "q % nd"}, {"id": "r", "is": "floor(q / nd)"}, {"id": "x0", "is": "-w / 2 + 0.002 + ((w - 0.004) / nd) * c"}, {"id": "y0", "is": "0.0185 + ((h - 0.036) / (rows + 1)) * r"}, {"id": "u", "is": "(i % 3) * 0.17"}, {"id": "rb", "is": "0.015 + 0.008 * rand(i * 3 + 1)"}, {"id": "tall", "is": "((h - 0.036) / (rows + 1)) * (0.5 + 0.28 * rand(i * 3 + 2))"}], "points": [[0, 0], ["rb", 0], ["rb", "tall * 0.78", 0.006], ["rb * 0.6", "tall * 0.85"], ["rb * 0.6", "tall"], [0, "tall"]], "at": ["x0 + 0.045 + (((w - 0.004) / nd) - 0.09) * u", "y0", "-0.02 + 0.02 * rand(i + 5)"], "count": "nd * (rows + 1) * 3", "when": "rand(i + 40) < full && q % 3 != 1", "pick": "floor(rand(i * 5 + 7) * 5.99)", "material": ["plastic_white", "plastic_green", "glass_amber", "plastic_blue", "plastic_orange", "ceramic_sand"], "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "c", "is": "i % nd"}, {"id": "r", "is": "floor(i / nd)"}, {"id": "x0", "is": "-w / 2 + 0.002 + ((w - 0.004) / nd) * c"}, {"id": "y0", "is": "0.0185 + ((h - 0.036) / (rows + 1)) * r"}], "size": ["0.05 + 0.02 * rand(i + 60)", "((h - 0.036) / (rows + 1)) * (0.42 + 0.25 * rand(i + 70))", 0.05], "at": ["x0 + ((w - 0.004) / nd) - 0.075", "y0", "-0.015"], "count": "nd * (rows + 1)", "when": "rand(i + 90) < full && i % 3 != 1", "pick": "floor(rand(i + 80) * 3.99)", "round": 0.002, "material": ["paper_white", "plastic_blue", "cardboard", "plastic_green"], "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "q", "is": "i % 3"}, {"id": "k", "is": "floor(i / 3)"}, {"id": "c", "is": "k % nd"}, {"id": "r", "is": "floor(k / nd)"}, {"id": "x0", "is": "-w / 2 + 0.002 + ((w - 0.004) / nd) * c"}, {"id": "y0", "is": "0.0185 + ((h - 0.036) / (rows + 1)) * r"}], "size": [0.032, "d - 0.06", 0.032], "at": ["x0 + ((w - 0.004) / nd) * 0.5 + (q % 3 == 2 ? 0 : q % 3 - 0.5) * 0.066", "y0 + 0.032 + (q % 3 == 2 ? 0.056 : 0) - (d - 0.06) / 2", -0.012], "count": "nd * (rows + 1) * 3", "when": "(q + 0.5) / 3 < full && k % 3 == 1", "pick": "i", "turn": [90, 0, 0], "round": 0.008, "material": ["cloth_cream", "cloth_blush", "cloth_sand"], "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.06", 0.008, 0.02], "at": [0, -0.009, "d / 2 - 0.05"], "round": 0.002, "material": "lamp_strip", "levels": [0, 1], "when": "lamp"},
+  {"shape": "box", "size": ["w - 0.05", 0.004, 0.03], "at": [0, -0.0045, "d / 2 - 0.05"], "material": "alu_white", "levels": [0, 0], "when": "lamp"}
+ ],
+ "moving": [
+  {"id": "door", "name": {"pt": "Portas", "en": "Doors"}, "kind": "hinge", "axis": [0, 1, 0], "each": "nd", "at": ["-w / 2 + 0.002 + ((w - 0.004) / nd) * ((nd == 1 || i % 2 == 0) ? i : i + 1)", 0, "d / 2 - 0.001"], "open": "(nd == 1 || i % 2 == 0) ? -95 : 95", "seconds": 0.7, "when": "doors < 2"}
+ ],
+ "lights": [
+  {"at": [0, -0.09, "d / 2 - 0.05"], "lumens": 350, "kelvin": 5000, "cone": 160, "when": "lamp"}
+ ],
+ "anchors": [
+  {"id": "open", "kind": "hand", "at": [0, "h * 0.3", "d / 2"], "face": 0},
+  {"id": "stand", "kind": "stand", "at": [0, "0 - up", "d / 2 + 0.45"], "face": 180},
+  {"id": "power", "kind": "power", "at": [0, "h / 2", "-d / 2"], "face": 0, "when": "lamp"}
+ ],
+ "facts": [
+  {"id": "doors", "name": {"pt": "Portas", "en": "Doors"}, "is": "doors == 2 ? 0 : nd", "unit": "count"},
+  {"id": "shelves", "name": {"pt": "Prateleiras", "en": "Shelves"}, "is": "rows * nd", "unit": "count"}
+ ]
+}

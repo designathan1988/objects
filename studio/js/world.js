@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { ObjectView, defaults } from './view.js';
 import { mesh } from './mesh.js';
 import { PITS, dig, pits } from './materials.js';
-import { value } from '../../recipe.js';
+import { value, named } from '../../recipe.js';
 import { SCENES, bench, person } from './scenes.js';
 
 const RAD = Math.PI / 180, RUN = 10; // a straight longer than this is built in stretches
@@ -63,7 +63,7 @@ export class World {
   refresh(item) { const v = item.view; v.values = { ...defaults(item.recipe), ...item.values }; v.seed = item.seed; v.path = this.stretched(item.path); v.host = item.wall !== null ? this.hosted(item) : {}; v.shares = item.shares; v.on = item.on; v.refresh(); this.set(item); if (item.wall !== null) this.cut(this.walls[item.wall]); this.deck(); this.pits() }
   /** The height a thing stands at: on its floor, under the ceiling, sunk in the ground, on the roof. */
   heightOf(item) { const r = item.recipe, floor = this.floorAt(...item.at, r.place === 'roof')?.y ?? 0; if (r.rest === 'ceiling') return floor + (this.scene.ceiling ?? 2.7) - item.view.model.details.box[1]; if (typeof r.mount === 'string') return floor + this.number(item, r.mount); return floor }
-  number(item, id) { const n = item.view.names(); return typeof id === 'string' && !(id in n) && /[^a-z0-9_]/.test(id) ? value(id, n, item.seed) : n[id] }
+  number(item, id) { const n = item.view.names(); return typeof id === 'string' && !(id in n) && (/[^a-z0-9_]/.test(id) || item.recipe.let?.some(l => l.id === id)) ? value(id, named(item.recipe, item.view.chosen(), item.seed), item.seed) : n[id] }
   set(item) {
     const g = item.view.group; if (item.wall !== null) { const w = this.walls[item.wall], way = this.hangs(item), y = way ? 0 : this.number(item, 'sill') ?? 0, c = Math.cos(w.turn * RAD), s = Math.sin(w.turn * RAD), d = item.view.model.details.box[2], out = !way ? 0 : way * (w.t / 2 + (item.recipe.recess ? -d / 2 + 0.003 : d / 2 + 0.002)); g.position.set(w.at[0] + item.s * c + out * s, w.at[1] + item.y + y, w.at[2] - item.s * s + out * c); g.rotation.y = (w.turn + (way < 0 ? 180 : 0)) * RAD } else if (item.path) { g.position.set(0, item.y, 0); g.rotation.y = 0 } else { g.position.set(item.at[0], item.y, item.at[1]); g.rotation.y = item.turn * RAD } g.updateMatrixWorld(true); this.pits();
   }

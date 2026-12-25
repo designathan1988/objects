@@ -1,0 +1,124 @@
+{
+ "toilet": {
+  "shot": {
+   "open": {
+    "lid": 1
+   },
+   "raise": 28,
+   "azimuth": 36
+  }
+ },
+ "toilet_wall": {
+  "shot": {
+   "raise": 22,
+   "azimuth": 34
+  }
+ },
+ "toilet_accessible": {
+  "shot": {
+   "raise": 22,
+   "azimuth": 34,
+   "open": {
+    "lid": 1
+   }
+  }
+ },
+ "bidet": {
+  "shot": {
+   "raise": 34,
+   "azimuth": 36
+  }
+ },
+ "washbasin": {
+  "shot": {
+   "raise": 26,
+   "azimuth": 32
+  }
+ },
+ "urinal": {
+  "shot": {
+   "raise": 24,
+   "azimuth": 36
+  }
+ },
+ "bath": {
+  "shot": {
+   "raise": 34,
+   "azimuth": 56
+  }
+ },
+ "bath_freestanding": {
+  "shot": {
+   "raise": 28,
+   "azimuth": 58
+  }
+ },
+ "shower": {
+  "shot": {
+   "raise": 16,
+   "azimuth": -30
+  }
+ },
+ "shower_box": {
+  "shot": {
+   "raise": 16,
+   "azimuth": 34,
+   "open": {
+    "leaf": 0.45
+   }
+  }
+ },
+ "bathroom_cabinet": {
+  "shot": {
+   "raise": 8,
+   "azimuth": 34,
+   "margin": 1.2,
+   "open": {
+    "door:0": 0.8
+   }
+  }
+ },
+ "bathroom_mirror": {
+  "shot": {
+   "raise": 8,
+   "azimuth": 32,
+   "on": true,
+   "margin": 1.35
+  }
+ },
+ "towel_rail": {
+  "shot": {
+   "raise": 14,
+   "azimuth": 34,
+   "margin": 1.25
+  }
+ },
+ "grab_bar": {
+  "shot": {
+   "raise": 18,
+   "azimuth": 34,
+   "margin": 1.25
+  }
+ },
+ "hand_dryer": {
+  "shot": {
+   "raise": 4,
+   "azimuth": 36,
+   "margin": 1.4
+  }
+ },
+ "soap_dispenser": {
+  "shot": {
+   "raise": 12,
+   "azimuth": 36,
+   "margin": 1.4
+  }
+ },
+ "paper_holder": {
+  "shot": {
+   "raise": 8,
+   "azimuth": 36,
+   "margin": 1.4
+  }
+ }
+}

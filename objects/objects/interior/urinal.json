@@ -1,0 +1,71 @@
+{
+ "id": "urinal",
+ "name": {"pt": "Mictório", "en": "Urinal"},
+ "group": "interior.bathroom",
+ "place": "floor",
+ "source": "Medidas de mercado: mictório de 34 a 45 cm por 30 a 38 cm, borda a 60-65 cm do piso para adultos e 40-50 cm para crianças; NBR 9050: borda a 60-65 cm e duas barras verticais de 70 cm, a 60 cm uma da outra e a 75 cm do piso",
+ "box": ["bars ? 0.64 : w", "max(h, bars * (1.45 - hang))", "d"],
+ "clear": {"front": 0.6},
+ "against": "inside",
+ "mount": "lip - 0.29",
+ "over": 0.04,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.34, "max": 0.46, "step": 0.001, "default": 0.4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.3, "max": 0.4, "step": 0.001, "default": 0.35, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do conjunto", "en": "Height of the set"}, "type": "length", "unit": "m", "min": 0.62, "max": 0.9, "step": 0.001, "default": 0.72, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "lip", "name": {"pt": "Altura da borda até o piso", "en": "Lip height from the floor"}, "type": "length", "unit": "m", "min": 0.4, "max": 0.65, "step": 0.01, "default": 0.62},
+  {"id": "flush", "name": {"pt": "Descarga", "en": "Flush"}, "type": "choice", "default": "push", "options": [{"id": "push", "name": {"pt": "Válvula de pressão", "en": "Push valve"}}, {"id": "sensor", "name": {"pt": "Sensor na parede", "en": "Wall sensor"}}]},
+  {"id": "bars", "name": {"pt": "Barras de apoio (NBR 9050)", "en": "Grab bars"}, "type": "switch", "default": false},
+  {"id": "ware", "name": {"pt": "Louça", "en": "Ware"}, "type": "material", "kinds": ["ceramic"], "default": "porcelain"},
+  {"id": "metal", "name": {"pt": "Metais", "en": "Fittings"}, "type": "material", "kinds": ["metal", "paint"], "default": "chrome"}
+ ],
+ "let": [
+  {"id": "hang", "is": "lip - 0.29"},
+  {"id": "hb", "is": "h - 0.15"},
+  {"id": "pf", "is": "(0.13) + ((w / 2 - 0.002) - (0.13)) / sin(40)"},
+  {"id": "pz", "is": "(d / 2) - pf"},
+  {"id": "pc", "is": "pz + (pf - (0.13)) * cos(40)"}
+ ],
+ "parts": [
+  {"shape": "lathe", "points": [["(pf) + (-0.085)", 0], ["(pf) + (-0.045)", 0.004, 0.04], ["(pf)", 0.16, 0.12], ["(pf)", 0.29, 0.013], ["(pf) + (-0.03)", 0.29, 0.013], ["(pf) + (-0.036)", 0.22, 0.05], ["(pf) + (-0.07)", 0.1, 0.05], ["(pf) + (-0.098)", 0.075]], "at": ["0", "0", "(pz)"], "sweep": 80, "turn": [0, -130, 0], "material": "ware", "levels": [0, 1], "today": "skip"},
+  {"shape": "lathe", "points": [["(0.13) + (-0.085)", 0], ["(0.13) + (-0.045)", 0.004, 0.04], ["(0.13)", 0.16, 0.12], ["(0.13)", 0.29, 0.013], ["(0.13) + (-0.03)", 0.29, 0.013], ["(0.13) + (-0.036)", 0.22, 0.05], ["(0.13) + (-0.07)", 0.1, 0.05], ["(0.13) + (-0.098)", 0.075]], "at": ["((w / 2 - 0.002) - (0.13))", "0", "(pc)"], "sweep": 50, "turn": [0, -50, 0], "material": "ware", "levels": [0, 1], "today": "skip"},
+  {"shape": "lathe", "points": [["(0.13) + (-0.085)", 0], ["(0.13) + (-0.045)", 0.004, 0.04], ["(0.13)", 0.16, 0.12], ["(0.13)", 0.29, 0.013], ["(0.13) + (-0.03)", 0.29, 0.013], ["(0.13) + (-0.036)", 0.22, 0.05], ["(0.13) + (-0.07)", 0.1, 0.05], ["(0.13) + (-0.098)", 0.075]], "at": ["(-((w / 2 - 0.002) - (0.13)))", "0", "(pc)"], "sweep": 50, "turn": [0, -180, 0], "material": "ware", "levels": [0, 1], "today": "skip"},
+  {"shape": "prism", "size": ["max(0.001, pc - (-((d / 2) - (0))))"], "points": [[-0.085, 0], [-0.045, 0.004, 0.04], [0, 0.16, 0.12], [0, 0.29, 0.013], [-0.03, 0.29, 0.013], [-0.036, 0.22, 0.05], [-0.07, 0.1, 0.05], [-0.098, 0.075]], "at": ["(w / 2 - 0.002)", "0", "((pc + (-((d / 2) - (0)))) / 2)"], "turn": [0, 0, 0], "when": "(pc - (-((d / 2) - (0)))) > 0.002", "material": "ware", "levels": [0, 1], "today": "skip"},
+  {"shape": "prism", "size": ["max(0.001, pc - (-((d / 2) - (0))))"], "points": [[-0.085, 0], [-0.045, 0.004, 0.04], [0, 0.16, 0.12], [0, 0.29, 0.013], [-0.03, 0.29, 0.013], [-0.036, 0.22, 0.05], [-0.07, 0.1, 0.05], [-0.098, 0.075]], "at": ["(-(w / 2 - 0.002))", "0", "((pc + (-((d / 2) - (0)))) / 2)"], "turn": [0, -180, 0], "when": "(pc - (-((d / 2) - (0)))) > 0.002", "material": "ware", "levels": [0, 1], "today": "skip"},
+  {"shape": "prism", "size": [0.012], "points": [["(pf + (-0.084)) * sin(40)", "-(pz + (pf + (-0.084)) * cos(40))", 0, "((0.13) + (-0.084)) * (1 - cos(25.0))"], ["((w / 2 - 0.002) + (-0.084))", "-pc"], ["((w / 2 - 0.002) + (-0.084))", "(d / 2) + (0)", 0], ["-((w / 2 - 0.002) + (-0.084))", "(d / 2) + (0)", 0], ["-((w / 2 - 0.002) + (-0.084))", "-pc", 0, "((0.13) + (-0.084)) * (1 - cos(25.0))"], ["-((pf + (-0.084)) * sin(40))", "-(pz + (pf + (-0.084)) * cos(40))", 0, "(pf + (-0.084)) * (1 - cos(40))"]], "at": ["0", "(0.012) / 2", "0"], "turn": [-90, 0, 0], "material": "ware", "levels": [0, 0], "today": "skip"},
+  {"shape": "prism", "size": [0.01], "points": [["(pf + (-0.096)) * sin(40)", "-(pz + (pf + (-0.096)) * cos(40))", 0, "((0.13) + (-0.096)) * (1 - cos(25.0))"], ["((w / 2 - 0.002) + (-0.096))", "-pc"], ["((w / 2 - 0.002) + (-0.096))", "(d / 2) + (0)", 0], ["-((w / 2 - 0.002) + (-0.096))", "(d / 2) + (0)", 0], ["-((w / 2 - 0.002) + (-0.096))", "-pc", 0, "((0.13) + (-0.096)) * (1 - cos(25.0))"], ["-((pf + (-0.096)) * sin(40))", "-(pz + (pf + (-0.096)) * cos(40))", 0, "(pf + (-0.096)) * (1 - cos(40))"]], "at": ["0", "0.0655 + (0.01) / 2", "0"], "turn": [-90, 0, 0], "material": "ware", "levels": [0, 1], "today": "skip"},
+  {"shape": "prism", "size": [0.03], "points": [["-d / 2", 0.21], ["-d / 2 + 0.2", 0.21], ["-d / 2 + 0.2", 0.284], ["-d / 2 + 0.14", 0.33, 0.12], ["-d / 2 + 0.105", "hb - 0.06", 0.2], ["-d / 2 + 0.085", "hb", 0.04], ["-d / 2", "hb"]], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.018)", 0, 0], "turn": [0, -90, 0], "count": 2, "round": 0.012, "material": "ware", "levels": [0, 1], "today": "skip"},
+  {"shape": "prism", "size": ["hb - 0.09"], "points": [["-w / 2 + 0.03", "d / 2 - 0.055", 0, -0.01], ["w / 2 - 0.03", "d / 2 - 0.055"], ["w / 2 - 0.03", "d / 2 - 0.001"], ["-w / 2 + 0.03", "d / 2 - 0.001"]], "at": [0, "0.07 + (hb - 0.09) / 2", 0], "turn": [-90, 0, 0], "material": "ware", "levels": [0, 1], "today": "skip"},
+  {"shape": "prism", "size": ["w - 0.043"], "points": [["-d / 2", "hb - 0.05"], ["-d / 2 + 0.07", "hb - 0.045", 0.02], ["-d / 2 + 0.084", "hb - 0.0015", 0.02], ["-d / 2", "hb - 0.0015"]], "at": [0, 0, 0], "turn": [0, -90, 0], "material": "ware", "levels": [0, 1], "today": "skip"},
+  {"shape": "cyl", "size": [0.03, 0.003, 0.03], "at": [0, 0.0752, "0.02"], "hide": ["bottom"], "material": "metal", "levels": [0, 0], "today": "skip"},
+  {"shape": "cyl", "size": [0.0035, 0.0012, 0.0035], "at": ["0.017 * cos(i * 60)", 0.078, "0.02 + 0.017 * sin(i * 60)"], "count": 6, "hide": ["bottom"], "material": "shadow_gap", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "size": ["w * 0.4", 0.012, 0.012], "at": [0, "hb - 0.07", "-d / 2 + 0.055"], "round": 0.005, "material": "ware", "levels": [0, 0], "today": "skip"},
+  {"shape": "cyl", "size": [0.03, 0.01, 0.03], "at": [0, "hb - 0.002", "-d / 2 + 0.045"], "round": 0.003, "material": "metal", "levels": [0, 0], "when": "flush == 0", "today": "skip"},
+  {"shape": "cyl", "size": [0.0125, "h - 0.055 - hb", 0.0125], "at": [0, "hb", "-d / 2 + 0.045"], "material": "metal", "levels": [0, 1], "when": "flush == 0"},
+  {"shape": "cyl", "size": [0.024, 0.06, 0.024], "at": [0, "h - 0.06", "-d / 2 + 0.045"], "round": 0.004, "material": "metal", "levels": [0, 1], "when": "flush == 0"},
+  {"shape": "cyl", "size": [0.016, 0.045, 0.016], "at": [0, "h - 0.0525", "-d / 2 + 0.0225"], "turn": [90, 0, 0], "material": "metal", "levels": [0, 0], "when": "flush == 0", "today": "skip"},
+  {"shape": "cyl", "size": [0.017, 0.024, 0.017], "at": [0, "h - 0.042", "-d / 2 + 0.08"], "turn": [90, 0, 0], "round": 0.004, "material": "metal", "levels": [0, 0], "when": "flush == 0", "today": "skip"},
+  {"shape": "box", "size": [0.12, 0.12, 0.01], "at": [0, "h - 0.12", "-d / 2 + 0.0055"], "round": 0.004, "material": "metal", "levels": [0, 1], "when": "flush == 1"},
+  {"shape": "box", "size": [0.05, 0.026, 0.0015], "at": [0, "h - 0.07", "-d / 2 + 0.0113"], "material": "screen_dark", "levels": [0, 0], "when": "flush == 1", "today": "skip"},
+  {"shape": "cyl", "size": [0.0025, 0.0015, 0.0025], "at": [0.0, "h - 0.0585", "-d / 2 + 0.0125"], "turn": [90, 0, 0], "material": "led_red", "levels": [0, 0], "when": "flush == 1", "today": "skip"},
+  {"shape": "tube", "path": [["i * 0.6 - 0.3", "0.75 - hang", "-d / 2 + 0.0035"], ["i * 0.6 - 0.3", "0.75 - hang", "-d / 2 + 0.0625"], ["i * 0.6 - 0.3", "1.45 - hang", "-d / 2 + 0.0625"], ["i * 0.6 - 0.3", "1.45 - hang", "-d / 2 + 0.0035"]], "at": [0, 0, 0], "radius": 0.0175, "bend": 0.035, "when": "bars", "count": 2, "material": "metal", "levels": [0, 2], "today": "skip"},
+  {"shape": "cyl", "size": [0.036, 0.006, 0.036], "at": ["i * 0.6 - 0.3", "(0.75 - hang) + (-0.003)", "-d / 2 + 0.0035"], "turn": [90, 0, 0], "when": "bars", "count": 2, "material": "metal", "levels": [0, 0], "today": "skip"},
+  {"shape": "cyl", "size": [0.036, 0.006, 0.036], "at": ["i * 0.6 - 0.3", "(1.45 - hang) + (-0.003)", "-d / 2 + 0.0035"], "turn": [90, 0, 0], "when": "bars", "count": 2, "material": "metal", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "size": ["w", 0.29, "d * 0.85"], "at": [0, 0, "-d * 0.075"], "material": "ware", "levels": [2, 2]},
+  {"shape": "box", "size": ["w", "hb - 0.29", 0.1], "at": [0, 0.29, "-d / 2 + 0.05"], "material": "ware", "levels": [2, 2]},
+  {"shape": "box", "size": ["w * 0.9", "hb", 0.1], "at": [0, 0, "-d / 2 + 0.05"], "round": 0.03, "material": "ware", "today": "only"},
+  {"shape": "box", "size": ["w * 0.9", 0.29, "d - 0.09"], "at": [0, 0, 0.035], "round": 0.06, "material": "ware", "today": "only"},
+  {"shape": "box", "size": ["w * 0.68", 0.004, "d - 0.17"], "at": [0, 0.29, 0.04], "round": 0.001, "material": "shadow_gap", "today": "only"},
+  {"shape": "cyl", "size": [0.016, "h - hb - 0.05", 0.016], "at": [0, "hb", "-d / 2 + 0.045"], "material": "metal", "today": "only"},
+  {"shape": "box", "size": [0.05, 0.06, 0.05], "at": [0, "h - 0.06", "-d / 2 + 0.045"], "round": 0.01, "material": "metal", "today": "only"}
+ ],
+ "today": {"kind": "urinal", "set": {"w": 0.4, "d": 0.35, "h": 0.72}, "lift": "lip - 0.29"},
+ "anchors": [
+  {"id": "stand", "kind": "stand", "at": [0, "0 - hang", "d / 2 + 0.2"], "face": 180},
+  {"id": "flush", "kind": "hand", "at": [0, "h - 0.04", "-d / 2 + 0.09"], "face": 0},
+  {"id": "water", "kind": "water", "at": [0, "h - 0.04", "-d / 2"], "face": 0}
+ ],
+ "facts": [
+  {"id": "lip", "name": {"pt": "Altura da borda", "en": "Lip height"}, "is": "lip", "unit": "m"}
+ ]
+}

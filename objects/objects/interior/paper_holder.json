@@ -1,0 +1,70 @@
+{
+ "id": "paper_holder",
+ "name": {"pt": "Papeleira", "en": "Paper holder"},
+ "group": "interior.bathroom",
+ "place": "floor",
+ "source": "Medidas de mercado: rolo de 10 cm por 10 a 12 cm, rolo jumbo de 18 a 26 cm numa caixa de 28 cm, toalha interfolhada de 21 a 23 cm numa caixa de 26 a 30 cm por 30 a 40 cm; NBR 9050: papel entre 1,00 e 1,20 m do piso, alinhado à borda da bacia",
+ "box": ["bw", "hh", "d"],
+ "clear": {"front": 0.3},
+ "against": "inside",
+ "mount": "up",
+ "over": 0.08,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.14, "max": 0.4, "step": 0.001, "default": 0.16, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.13, "max": 0.17, "step": 0.001, "default": 0.14, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.13, "max": 0.42, "step": 0.001, "default": 0.15, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "form", "name": {"pt": "Tipo", "en": "Kind"}, "type": "choice", "default": "roll", "options": [{"id": "roll", "name": {"pt": "Rolo comum", "en": "Single roll"}}, {"id": "jumbo", "name": {"pt": "Rolo jumbo", "en": "Jumbo roll"}}, {"id": "towel", "name": {"pt": "Toalha interfolhada", "en": "Folded towels"}}]},
+  {"id": "full", "name": {"pt": "Papel", "en": "Paper"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.85},
+  {"id": "flap", "name": {"pt": "Tampa sobre o rolo", "en": "Cover over the roll"}, "type": "switch", "default": true, "when": "form == 0"},
+  {"id": "up", "name": {"pt": "Altura do piso", "en": "Height from the floor"}, "type": "length", "unit": "m", "min": 0.5, "max": 1.2, "step": 0.01, "default": 1.05},
+  {"id": "case", "name": {"pt": "Caixa", "en": "Case"}, "type": "material", "kinds": ["plastic", "metal", "paint", "ceramic"], "default": "lacquer_white"},
+  {"id": "metal", "name": {"pt": "Suporte", "en": "Bracket"}, "type": "material", "kinds": ["metal", "paint"], "default": "chrome"}
+ ],
+ "let": [
+  {"id": "bw", "is": "form == 0 ? w : max(w, 0.26)"},
+  {"id": "hh", "is": "form == 0 ? min(h, 0.17) : form == 1 ? bw : max(h, 0.34)"},
+  {"id": "nr", "is": "max(1, floor(bw / 0.135))"},
+  {"id": "pr", "is": "0.024 + 0.033 * full"},
+  {"id": "ry", "is": "hh - 0.066"},
+  {"id": "cr2", "is": "0.0625"},
+  {"id": "jr", "is": "0.03 + (bw / 2 - 0.045) * full"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["bw - 0.004", 0.045, 0.006], "at": [0, "hh - 0.052", "-d / 2 + 0.0035"], "round": 0.002, "material": "metal", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "box", "size": [0.006, 0.068, "d / 2 + 0.01"], "at": ["-bw / 2 + bw / nr * i + (i == 0 ? 0.004 : i == nr ? -0.004 : 0)", "ry - 0.012", "-d / 4 + 0.0085"], "count": "nr + 1", "round": 0.002, "material": "metal", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "cyl", "size": [0.008, "bw - 0.014", 0.008], "at": [0, "ry - (bw - 0.014) / 2", "0.006"], "turn": [0, 0, 90], "material": "metal", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "lathe", "points": [[0.019, "-0.05"], ["pr", "-0.05", 0.002], ["pr", "0.05", 0.002], [0.019, "0.05"], [0.019, "-0.05"]], "at": ["-bw / 2 + bw / nr * (i + 0.5)", "ry", "0.006"], "count": "nr", "turn": [0, 0, 90], "material": "paper_white", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "lathe", "points": [[0.0185, "0.0495"], [0.0185, "-0.0495"]], "at": ["-bw / 2 + bw / nr * (i + 0.5)", "ry", "0.006"], "count": "nr", "turn": [0, 0, 90], "material": "cardboard", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "box", "size": [0.098, "ry + 0.004", 0.001], "at": ["-bw / 2 + bw / nr * (i + 0.5)", -0.004, "0.006 + pr - 0.0004"], "count": "nr", "material": "paper_white", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "lathe", "points": [["cr2", "-(bw - 0.002) / 2"], ["cr2", "(bw - 0.002) / 2"], ["cr2 - 0.0016", "(bw - 0.002) / 2"], ["cr2 - 0.0016", "-(bw - 0.002) / 2"], ["cr2", "-(bw - 0.002) / 2"]], "at": [0, "ry", "0.006"], "sweep": 118, "turn": [0, -106, 90], "when": "(flap) && (form == 0)", "moves": "flap", "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["bw / 2 - 0.0065", 0.004, "bw / 2 - 0.0065"], "at": [0, "(bw / 2) + (-(0.004) / 2)", "-d / 2 + 0.0025"], "turn": [90, 0, 0], "material": "case", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "lathe", "points": [["bw / 2 - 0.004", 0], ["bw / 2 - 0.004", "d - 0.03"], ["bw / 2 - 0.007", "d - 0.03"], ["bw / 2 - 0.007", 0], ["bw / 2 - 0.004", 0]], "at": [0, "bw / 2", "-d / 2 + 0.0005"], "turn": [90, 0, 0], "material": "case", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "lathe", "points": [[0.02, 0], ["jr", 0, 0.003], ["jr", 0.095, 0.003], [0.02, 0.095], [0.02, 0]], "at": [0, "bw / 2", "-d / 2 + 0.012"], "turn": [90, 0, 0], "material": "paper_white", "levels": [0, 0], "when": "form == 1"},
+  {"shape": "cyl", "size": [0.018, "d - 0.05", 0.018], "at": [0, "(bw / 2) + (-(d - 0.05) / 2)", "-0.022"], "turn": [90, 0, 0], "material": "plastic_grey", "levels": [0, 0], "when": "form == 1"},
+  {"shape": "cyl", "size": ["bw / 2", 0.028, "bw / 2"], "at": [0, "(bw / 2) + (-(0.028) / 2)", "d / 2 - 0.0145"], "turn": [90, 0, 0], "round": 0.01, "moves": "case", "material": "case", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["bw * 0.56", 0.03, "d - 0.036"], "at": [0, -0.002, "-0.0175"], "round": 0.006, "material": "case", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "box", "size": ["0.1", 0.075, 0.001], "at": [0, -0.07, "-0.02"], "material": "paper_white", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "box", "size": ["0.12", 0.004, "d * 0.4"], "at": [0, -0.0045, "-0.02"], "material": "steel", "levels": [0, 0], "when": "form == 1"},
+  {"shape": "lathe", "points": [["bw * 0.19", 0], ["bw * 0.4", 0], ["bw * 0.4", 0.0015], ["bw * 0.19", 0.0015], ["bw * 0.19", 0]], "at": [0, "bw / 2", "d / 2 - 0.0006"], "sweep": 55, "turn": [90, 0, 20], "moves": "case", "material": "glass_smoke", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "cyl", "size": [0.0065, 0.003, 0.0065], "at": [0, "(bw - 0.022) + (-(0.003) / 2)", "d / 2 + 0.0004"], "turn": [90, 0, 0], "moves": "case", "material": "shadow_gap", "levels": [0, 0], "when": "form == 1"},
+  {"shape": "box", "size": ["bw", "hh - 0.012", 0.004], "at": [0, 0.012, "-d / 2 + 0.0025"], "material": "case", "levels": [0, 1], "when": "form == 2"},
+  {"shape": "box", "size": [0.003, "hh - 0.012", "d - 0.012"], "at": ["(i == 0 ? -1 : 1) * (bw / 2 - 0.0016)", 0.012, "-0.002"], "count": 2, "material": "case", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "box", "size": ["bw - 0.006", 0.003, "d - 0.012"], "at": [0, "hh - 0.003", -0.002], "material": "case", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "box", "size": ["bw - 0.006", 0.003, "d * 0.4"], "at": [0, 0.012, "(i == 0 ? -1 : 1) * (d * 0.3 - 0.006) - 0.002"], "count": 2, "material": "case", "levels": [0, 1], "when": "form == 2"},
+  {"shape": "box", "size": ["bw - 0.0005", "hh - 0.0125", 0.012], "at": [0, 0.0125, "d / 2 - 0.0065"], "round": 0.005, "moves": "case", "material": "case", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "box", "size": ["bw * 0.1", "hh * 0.36", 0.0012], "at": [0, "hh * 0.3", "d / 2 - 0.0001"], "moves": "case", "material": "glass_smoke", "levels": [0, 0], "when": "form == 2"},
+  {"shape": "cyl", "size": [0.0065, 0.003, 0.0065], "at": [0, "(hh - 0.03) + (-(0.003) / 2)", "d / 2 + 0.0004"], "turn": [90, 0, 0], "moves": "case", "material": "shadow_gap", "levels": [0, 0], "when": "form == 2"},
+  {"shape": "box", "size": ["bw - 0.05", 0.0022, "d * 0.6"], "at": ["0.002 * rand(i)", "0.018 + 0.0052 * i", -0.012], "count": "max(2, round((hh - 0.06) / 0.0052 * full))", "hide": ["left", "right", "back"], "material": "paper_white", "levels": [0, 0], "when": "form == 2"},
+  {"shape": "sheet", "size": [0.0008], "points": [["-bw / 2 + 0.035", -0.045, 0.018], ["bw / 2 - 0.035", -0.052, 0.02], ["bw / 2 - 0.035", 0.02, -0.004], ["-bw / 2 + 0.035", 0.02, -0.004]], "at": [0, 0, 0], "flat": true, "material": "paper_white", "levels": [0, 1], "when": "form == 2"}
+ ],
+ "moving": [
+  {"id": "flap", "name": {"pt": "Tampa", "en": "Cover"}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, "ry", "0.006"], "open": -60, "seconds": 0.4, "when": "form == 0 && flap"},
+  {"id": "case", "name": {"pt": "Frente", "en": "Front"}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, "form == 1 ? 0.01 : 0.0125", "d / 2 - 0.013"], "open": 85, "seconds": 0.8, "when": "form > 0"}
+ ],
+ "anchors": [
+  {"id": "paper", "kind": "hand", "at": [0, 0, "d / 2"], "face": 0}
+ ],
+ "facts": [
+  {"id": "rolls", "name": {"pt": "Rolos", "en": "Rolls"}, "is": "form == 0 ? nr : form == 1 ? 1 : 0", "unit": "count"}
+ ]
+}

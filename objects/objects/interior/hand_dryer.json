@@ -1,0 +1,71 @@
+{
+ "id": "hand_dryer",
+ "name": {"pt": "Secador de mãos", "en": "Hand dryer"},
+ "group": "interior.bathroom",
+ "place": "floor",
+ "source": "Medidas de mercado: secador de parede de 24 a 32 cm por 22 a 35 cm e 14 a 20 cm de fundo, saída de ar a 1,00-1,20 m do piso (NBR 9050: comandos entre 80 cm e 1,20 m); secador de lâmina de 30 cm por 65 cm e 22 a 25 cm de fundo, 1.600 W",
+ "box": ["bw", "hh", "d"],
+ "clear": {"front": 0.5},
+ "against": "inside",
+ "mount": "form == 2 ? up - max(h, 0.62) : up",
+ "over": 0.07,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.22, "max": 0.36, "step": 0.001, "default": 0.27, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.14, "max": 0.26, "step": 0.001, "default": 0.17, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.22, "max": 0.75, "step": 0.001, "default": 0.28, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "form", "name": {"pt": "Tipo", "en": "Kind"}, "type": "choice", "default": "auto", "options": [{"id": "auto", "name": {"pt": "Automático", "en": "Automatic"}}, {"id": "button", "name": {"pt": "Com botão e bico", "en": "With button and nozzle"}}, {"id": "blade", "name": {"pt": "De lâmina", "en": "Blade"}}]},
+  {"id": "up", "name": {"pt": "Altura da saída de ar", "en": "Height of the air outlet"}, "type": "length", "unit": "m", "min": 0.8, "max": 1.2, "step": 0.01, "default": 1.05},
+  {"id": "case", "name": {"pt": "Corpo", "en": "Body"}, "type": "material", "kinds": ["plastic", "metal", "paint", "ceramic"], "default": "steel_brushed"},
+  {"id": "metal", "name": {"pt": "Bico e botão", "en": "Nozzle and button"}, "type": "material", "kinds": ["metal", "paint"], "default": "chrome", "when": "form == 1"}
+ ],
+ "let": [
+  {"id": "bw", "is": "form == 2 ? max(w, 0.28) : w"},
+  {"id": "hh", "is": "form == 2 ? max(h, 0.62) : min(h, 0.36)"},
+  {"id": "rd", "is": "min(0.03, d * 0.2)"},
+  {"id": "sz0", "is": "0.03"},
+  {"id": "pf", "is": "(min(0.05, d * 0.4)) + ((bw / 2) - (min(0.05, d * 0.4))) / sin(30)"},
+  {"id": "pz", "is": "(d / 2) - pf"},
+  {"id": "pc", "is": "pz + (pf - (min(0.05, d * 0.4))) * cos(30)"}
+ ],
+ "parts": [
+  {"shape": "lathe", "points": [["(pf) + (-rd)", "0.012"], ["(pf) + (-rd * 0.3)", "(0.012) + (rd * 0.25)", "rd * 0.5"], ["(pf)", "(0.012) + (rd * 1.4)", "rd * 2"], ["(pf)", "(hh) + (-rd * 1.6)", "rd * 2"], ["(pf) + (-rd * 0.35)", "(hh) + (-rd * 0.25)", "rd * 0.5"], ["(pf) + (-rd)", "hh"]], "at": ["0", "0", "(pz)"], "sweep": 60, "turn": [0, -120, 0], "when": "form < 2", "material": "case", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["(min(0.05, d * 0.4)) + (-rd)", "0.012"], ["(min(0.05, d * 0.4)) + (-rd * 0.3)", "(0.012) + (rd * 0.25)", "rd * 0.5"], ["(min(0.05, d * 0.4))", "(0.012) + (rd * 1.4)", "rd * 2"], ["(min(0.05, d * 0.4))", "(hh) + (-rd * 1.6)", "rd * 2"], ["(min(0.05, d * 0.4)) + (-rd * 0.35)", "(hh) + (-rd * 0.25)", "rd * 0.5"], ["(min(0.05, d * 0.4)) + (-rd)", "hh"]], "at": ["((bw / 2) - (min(0.05, d * 0.4)))", "0", "(pc)"], "sweep": 60, "turn": [0, -60, 0], "when": "form < 2", "material": "case", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["(min(0.05, d * 0.4)) + (-rd)", "0.012"], ["(min(0.05, d * 0.4)) + (-rd * 0.3)", "(0.012) + (rd * 0.25)", "rd * 0.5"], ["(min(0.05, d * 0.4))", "(0.012) + (rd * 1.4)", "rd * 2"], ["(min(0.05, d * 0.4))", "(hh) + (-rd * 1.6)", "rd * 2"], ["(min(0.05, d * 0.4)) + (-rd * 0.35)", "(hh) + (-rd * 0.25)", "rd * 0.5"], ["(min(0.05, d * 0.4)) + (-rd)", "hh"]], "at": ["(-((bw / 2) - (min(0.05, d * 0.4))))", "0", "(pc)"], "sweep": 60, "turn": [0, -180, 0], "when": "form < 2", "material": "case", "levels": [0, 1]},
+  {"shape": "prism", "size": ["max(0.001, pc - (-((d / 2) - (0))))"], "points": [["-rd", "0.012"], ["-rd * 0.3", "(0.012) + (rd * 0.25)", "rd * 0.5"], [0, "(0.012) + (rd * 1.4)", "rd * 2"], [0, "(hh) + (-rd * 1.6)", "rd * 2"], ["-rd * 0.35", "(hh) + (-rd * 0.25)", "rd * 0.5"], ["-rd", "hh"]], "at": ["(bw / 2)", "0", "((pc + (-((d / 2) - (0)))) / 2)"], "turn": [0, 0, 0], "when": "(pc - (-((d / 2) - (0)))) > 0.002 && (form < 2)", "material": "case", "levels": [0, 1]},
+  {"shape": "prism", "size": ["max(0.001, pc - (-((d / 2) - (0))))"], "points": [["-rd", "0.012"], ["-rd * 0.3", "(0.012) + (rd * 0.25)", "rd * 0.5"], [0, "(0.012) + (rd * 1.4)", "rd * 2"], [0, "(hh) + (-rd * 1.6)", "rd * 2"], ["-rd * 0.35", "(hh) + (-rd * 0.25)", "rd * 0.5"], ["-rd", "hh"]], "at": ["(-(bw / 2))", "0", "((pc + (-((d / 2) - (0)))) / 2)"], "turn": [0, -180, 0], "when": "(pc - (-((d / 2) - (0)))) > 0.002 && (form < 2)", "material": "case", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.004], "points": [["(pf + (0.0005 - rd)) * sin(30)", "-(pz + (pf + (0.0005 - rd)) * cos(30))", 0, "((min(0.05, d * 0.4)) + (0.0005 - rd)) * (1 - cos(30.0))"], ["((bw / 2) + (0.0005 - rd))", "-pc"], ["((bw / 2) + (0.0005 - rd))", "(d / 2) + (0)", 0], ["-((bw / 2) + (0.0005 - rd))", "(d / 2) + (0)", 0], ["-((bw / 2) + (0.0005 - rd))", "-pc", 0, "((min(0.05, d * 0.4)) + (0.0005 - rd)) * (1 - cos(30.0))"], ["-((pf + (0.0005 - rd)) * sin(30))", "-(pz + (pf + (0.0005 - rd)) * cos(30))", 0, "(pf + (0.0005 - rd)) * (1 - cos(30))"]], "at": ["0", "(0.012) + (0.0002) + (0.004) / 2", "0"], "turn": [-90, 0, 0], "when": "form < 2", "material": "case", "levels": [0, 0]},
+  {"shape": "prism", "size": [0.004], "points": [["(pf + (0.0005 - rd)) * sin(30)", "-(pz + (pf + (0.0005 - rd)) * cos(30))", 0, "((min(0.05, d * 0.4)) + (0.0005 - rd)) * (1 - cos(30.0))"], ["((bw / 2) + (0.0005 - rd))", "-pc"], ["((bw / 2) + (0.0005 - rd))", "(d / 2) + (0)", 0], ["-((bw / 2) + (0.0005 - rd))", "(d / 2) + (0)", 0], ["-((bw / 2) + (0.0005 - rd))", "-pc", 0, "((min(0.05, d * 0.4)) + (0.0005 - rd)) * (1 - cos(30.0))"], ["-((pf + (0.0005 - rd)) * sin(30))", "-(pz + (pf + (0.0005 - rd)) * cos(30))", 0, "(pf + (0.0005 - rd)) * (1 - cos(30))"]], "at": ["0", "(hh) + (-0.0042) + (0.004) / 2", "0"], "turn": [-90, 0, 0], "when": "form < 2", "material": "case", "levels": [0, 1]},
+  {"shape": "box", "size": ["bw", "(hh) - (0.012)", "d * 0.86"], "at": [0, "0.012", "-d * 0.07"], "when": "form < 2", "material": "case", "levels": [2, 2]},
+  {"shape": "box", "size": ["bw * 0.62", 0.014, "d * 0.62"], "at": [0, 0.0, "-d * 0.12"], "when": "form < 2", "round": 0.003, "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "box", "size": ["bw * 0.34", 0.006, 0.05], "at": [0, -0.0035, "d * 0.06"], "material": "shadow_gap", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "box", "size": ["bw * 0.34", 0.022, 0.004], "at": [0, "hh * 0.2", "d / 2 - 0.0012"], "round": 0.001, "material": "screen_dark", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "cyl", "size": [0.0035, 0.002, 0.0035], "at": ["bw * 0.1", "hh * 0.2 + 0.01", "d / 2 + 0.0012"], "turn": [90, 0, 0], "material": "led_blue", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "box", "size": ["bw * 0.5", 0.003, 0.002], "at": [0, "hh * 0.66 + 0.012 * i", "d / 2 - 0.0002"], "count": 4, "material": "shadow_gap", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "tube", "path": [[0, 0.03, "d / 2 - 0.03"], [0, 0.03, "d / 2 + 0.028"], [0, -0.008, "d / 2 + 0.034"]], "at": [0, 0, 0], "radius": 0.024, "bend": 0.02, "moves": "nozzle", "material": "metal", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "cyl", "size": [0.032, 0.006, 0.032], "at": [0, "(0.03) + (-(0.006) / 2)", "d / 2 + 0.003"], "turn": [90, 0, 0], "round": 0.002, "material": "metal", "levels": [0, 0], "when": "form == 1"},
+  {"shape": "cyl", "size": [0.019, 0.001, 0.019], "at": [0, -0.0092, "d / 2 + 0.0338"], "hide": ["top"], "moves": "nozzle", "material": "shadow_gap", "levels": [0, 0], "when": "form == 1"},
+  {"shape": "cyl", "size": [0.036, 0.008, 0.036], "at": [0, "(hh * 0.62) + (-(0.008) / 2)", "d / 2 + 0.002"], "turn": [90, 0, 0], "round": 0.002, "material": "metal", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "cyl", "size": [0.027, 0.014, 0.027], "at": [0, "(hh * 0.62) + (-(0.014) / 2)", "d / 2 + 0.011"], "turn": [90, 0, 0], "round": 0.004, "moves": "push", "material": "metal", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "prism", "size": ["bw"], "points": [["-d / 2", 0.03], ["-d / 2 + 0.03", 0, 0.03], ["d / 2 - 0.07", 0, 0.05], ["d / 2 - 0.004", 0.16, 0.12], ["d / 2", "hh - 0.05", 0.05], ["d / 2 - 0.022", "hh - 0.03", 0.012], ["sz0 + 0.03", "hh - 0.045", 0.01], ["sz0 + 0.024", "hh - 0.29", 0.02], ["sz0 - 0.024", "hh - 0.29", 0.02], ["sz0 - 0.032", "hh", 0.012], ["-d / 2", "hh"]], "at": [0, 0, 0], "turn": [0, -90, 0], "round": 0.006, "material": "case", "levels": [0, 1], "when": "form == 2"},
+  {"shape": "box", "size": ["bw", "hh", "d * 0.9"], "at": [0, 0, 0], "material": "case", "levels": [2, 2], "when": "form == 2"},
+  {"shape": "box", "size": ["bw - 0.03", 0.006, 0.002], "at": [0, "hh - 0.075", "sz0 + (i == 0 ? -0.0286 : 0.0285)"], "count": 2, "material": "led_blue", "levels": [0, 0], "when": "form == 2"},
+  {"shape": "box", "size": ["bw - 0.03", 0.0022, 0.0022], "at": [0, "hh - 0.09", "sz0 + (i == 0 ? -0.0282 : 0.0282)"], "count": 2, "material": "shadow_gap", "levels": [0, 0], "when": "form == 2"},
+  {"shape": "box", "size": ["bw - 0.012", 0.008, 0.046], "at": [0, "hh - 0.2895", "sz0"], "material": "rubber", "levels": [0, 0], "when": "form == 2"},
+  {"shape": "box", "size": ["bw * 0.3", 0.018, 0.003], "at": [0, "hh * 0.7", "d / 2 - 0.0008"], "round": 0.001, "material": "screen_dark", "levels": [0, 0], "when": "form == 2"}
+ ],
+ "moving": [
+  {"id": "nozzle", "name": {"pt": "Bico", "en": "Nozzle"}, "kind": "hinge", "axis": [0, 0, 1], "at": [0, 0.032, 0], "open": 180, "seconds": 0.8, "when": "form == 1"},
+  {"id": "push", "name": {"pt": "Botão", "en": "Button"}, "kind": "slide", "axis": [0, 0, -1], "open": 0.006, "seconds": 0.2, "when": "form == 1"}
+ ],
+ "lights": [
+  {"at": [0, "form == 2 ? hh - 0.08 : -0.03", "form == 2 ? sz0 : d * 0.1"], "lumens": 60, "kelvin": 9000, "cone": 120, "when": "form != 1"}
+ ],
+ "anchors": [
+  {"id": "hands", "kind": "hand", "at": [0, "form == 2 ? hh - 0.12 : -0.12", "form == 2 ? sz0 : d * 0.2"], "face": 0},
+  {"id": "stand", "kind": "stand", "at": [0, "0 - (form == 2 ? up - hh : up)", "d / 2 + 0.35"], "face": 180},
+  {"id": "power", "kind": "power", "at": [0, "hh / 2", "-d / 2"], "face": 0}
+ ],
+ "facts": [
+  {"id": "power", "name": {"pt": "Potência", "en": "Power"}, "is": "form == 2 ? 1600 : 1800", "unit": "W"}
+ ]
+}
