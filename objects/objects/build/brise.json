@@ -1,0 +1,55 @@
+{
+ "id": "brise",
+ "name": {"pt": "Brise horizontal", "en": "Horizontal louvres"},
+ "group": "build.facade",
+ "place": "facade",
+ "source": "Medidas de mercado: lâmina de 10 a 40 cm de largura por 2 a 5 cm, vão de até 1,50 m entre montantes, afastada 6 cm ou mais da parede, giro de 0 a 84 graus",
+ "box": ["w", "h", "d"],
+ "mount": 0.9,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.8, "max": 12, "step": 0.001, "default": 2.4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.5, "max": 6, "step": 0.001, "default": 1.6, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Avanço", "en": "Projection"}, "type": "length", "unit": "m", "min": 0.17, "max": 0.9, "step": 0.001, "default": 0.34, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "pitch", "name": {"pt": "Distância entre lâminas", "en": "Blade spacing"}, "type": "length", "unit": "m", "min": 0.08, "max": 0.5, "step": 0.01, "default": 0.18},
+  {"id": "blade", "name": {"pt": "Largura da lâmina", "en": "Blade width"}, "type": "length", "unit": "m", "min": 0.08, "max": 0.45, "step": 0.01, "default": 0.18},
+  {"id": "tilt", "name": {"pt": "Inclinação", "en": "Tilt"}, "type": "angle", "unit": "deg", "min": 0, "max": 80, "step": 5, "default": 25},
+  {"id": "bay", "name": {"pt": "Vão entre montantes", "en": "Distance between posts"}, "type": "length", "unit": "m", "min": 0.8, "max": 2, "step": 0.1, "default": 1.2},
+  {"id": "form", "name": {"pt": "Lâmina", "en": "Blade"}, "type": "choice", "default": "wing", "options": [{"id": "wing", "name": {"pt": "Asa de avião", "en": "Aerofoil"}}, {"id": "flat", "name": {"pt": "Chapa", "en": "Flat plate"}}, {"id": "box", "name": {"pt": "Caixão", "en": "Box section"}}]},
+  {"id": "fin", "name": {"pt": "Lâminas", "en": "Blades"}, "type": "material", "kinds": ["wood", "metal", "paint"], "default": "teak"},
+  {"id": "metal", "name": {"pt": "Quadro", "en": "Frame"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite"}
+ ],
+ "let": [
+  {"id": "nb", "is": "max(1, round((w - 0.04) / bay))"},
+  {"id": "bw", "is": "(w - 0.04) / nb"},
+  {"id": "nf", "is": "max(2, min(floor(330 / nb), round((h - 0.1) / pitch)))"},
+  {"id": "sp", "is": "(h - 0.1) / nf"},
+  {"id": "bl", "is": "min(min(blade, d - 0.08), sp + 0.015)"},
+  {"id": "th", "is": "form == 0 ? clamp(bl * 0.17, 0.014, 0.05) : form == 1 ? 0.006 : clamp(bl * 0.2, 0.02, 0.05)"},
+  {"id": "cc", "is": "min(1, (th + 0.004) / sp)"},
+  {"id": "shut", "is": "min(84, atan2(sqrt(1 - cc * cc), cc))"},
+  {"id": "ta", "is": "min(tilt, shut)"},
+  {"id": "fd", "is": "bl + 0.02"},
+  {"id": "zf", "is": "d / 2 - fd / 2"},
+  {"id": "nk", "is": "max(2, ceil((h - 0.2) / 1.9) + 1)"},
+  {"id": "na", "is": "nk * (nb + 1)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": [0.03, "h", "fd"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.015)", 0, "zf"], "count": 2, "round": 0.003, "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.06", 0.03, "fd"], "at": [0, "i == 0 ? 0.001 : h - 0.031", "zf"], "count": 2, "round": 0.003, "hide": ["left", "right"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.03, "h - 0.062", "fd * 0.6"], "at": ["-w / 2 + 0.02 + bw * (i + 1)", 0.031, "zf"], "count": "nb - 1", "hide": ["top", "bottom"], "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "prism", "size": ["bw - 0.05"], "points": [["-bl / 2 * cos(ta)", "bl / 2 * sin(ta)", 0, "th / 2"], ["bl / 2 * cos(ta)", "-bl / 2 * sin(ta)", 0, "th / 2"]], "at": ["-w / 2 + 0.02 + bw * (i % nb + 0.5)", "0.05 + sp * (floor(i / nb) + 0.5)", "zf"], "turn": [0, -90, 0], "count": "form == 0 ? nf * nb : 0", "moves": "blades", "material": "fin", "levels": [0, 1]},
+  {"shape": "box", "size": ["bw - 0.05", "th", "bl"], "at": ["-w / 2 + 0.02 + bw * (i % nb + 0.5)", "0.05 + sp * (floor(i / nb) + 0.5) - th / 2", "zf"], "count": "form == 0 ? 0 : nf * nb", "round": "nf * nb > 120 ? 0 : 0.002", "turn": ["ta", 0, 0], "moves": "blades", "material": "fin", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.06", "max(0.012, th * 0.7)", "bl"], "at": [0, "0.05 + sp * (i + 0.5) - th * 0.35", "zf"], "count": "nf", "hide": ["left", "right"], "turn": ["ta", 0, 0], "moves": "blades", "material": "fin", "levels": [2, 2]},
+  {"shape": "tube", "path": [["-w / 2 + 0.03", 0, 0], ["w / 2 - 0.03", 0, 0]], "at": [0, "0.05 + sp * (i + 0.5)", "zf"], "radius": 0.005, "count": "nf", "material": "steel_brushed", "levels": [0, 0]},
+  {"shape": "box", "size": [0.04, 0.05, "d - fd"], "at": ["clamp(-w / 2 + 0.02 + bw * (i % (nb + 1)), -w / 2 + 0.03, w / 2 - 0.03)", "0.05 + (h - 0.22) * floor(i / (nb + 1)) / (nk - 1) + 0.035", "-fd / 2"], "count": "nk * (nb + 1)", "hide": ["front", "back"], "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.06, 0.12, 0.008], "at": ["clamp(-w / 2 + 0.02 + bw * (i % (nb + 1)), -w / 2 + 0.03, w / 2 - 0.03)", "0.05 + (h - 0.22) * floor(i / (nb + 1)) / (nk - 1)", "-d / 2 + 0.004"], "count": "nk * (nb + 1)", "round": 0.002, "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.007, 0.007, 0.007], "at": ["clamp(-w / 2 + 0.02 + bw * (i % (nb + 1)), -w / 2 + 0.03, w / 2 - 0.03)", "(0.05 + (h - 0.22) * floor((i % na) / (nb + 1)) / (nk - 1) + (i < na ? 0.018 : 0.102)) - (0.007) / 2", "-d / 2 + 0.0115"], "turn": [90, 0, 0], "count": "nb < 5 ? 2 * na : 0", "material": "steel_brushed", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "blades", "name": {"pt": "Lâminas", "en": "Blades"}, "kind": "hinge", "axis": [1, 0, 0], "each": "nf", "at": [0, "0.05 + sp * (i + 0.5)", "zf"], "open": "shut - ta", "seconds": 2.5, "say": {"pt": ["Fechar", "Abrir"], "en": ["Close", "Open"]}}
+ ],
+ "facts": [
+  {"id": "blades", "name": {"pt": "Lâminas", "en": "Blades"}, "is": "nf", "unit": "count"},
+  {"id": "area", "name": {"pt": "Área protegida", "en": "Shaded area"}, "is": "w * h", "unit": "m2"}
+ ]
+}

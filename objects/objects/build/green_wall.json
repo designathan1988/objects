@@ -1,0 +1,62 @@
+{
+ "id": "green_wall",
+ "name": {"pt": "Jardim vertical", "en": "Green wall"},
+ "group": "build.facade",
+ "place": "facade",
+ "source": "Medidas de mercado: módulo de 40 a 60 cm com 8 a 15 cm de fundo, 25 a 40 mudas por metro quadrado, irrigação por gotejo com tubo de 16 a 20 mm e calha embaixo",
+ "box": ["w", "h", "d"],
+ "mount": 0.3,
+ "over": "0.1 + cs * 0.65",
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.8, "max": 6, "step": 0.001, "default": 3.0, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.8, "max": 4, "step": 0.001, "default": 2.6, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Avanço", "en": "Projection"}, "type": "length", "unit": "m", "min": 0.22, "max": 0.5, "step": 0.001, "default": 0.3, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "dense", "name": {"pt": "Folhagem", "en": "Foliage"}, "type": "ratio", "unit": "ratio", "min": 0.2, "max": 1, "step": 0.05, "default": 0.9},
+  {"id": "bloom", "name": {"pt": "Flores", "en": "Flowers"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.3},
+  {"id": "drip", "name": {"pt": "Irrigação à vista", "en": "Visible irrigation"}, "type": "switch", "default": true},
+  {"id": "leaf1", "name": {"pt": "Planta principal", "en": "Main plant"}, "type": "material", "kinds": ["leaf"], "default": "leaf_hedge"},
+  {"id": "leaf2", "name": {"pt": "Folhagem de fundo", "en": "Background foliage"}, "type": "material", "kinds": ["leaf"], "default": "leaf_deep"},
+  {"id": "leaf3", "name": {"pt": "Planta de destaque", "en": "Accent plant"}, "type": "material", "kinds": ["leaf"], "default": "leaf_wine"},
+  {"id": "flower", "name": {"pt": "Flor", "en": "Flower"}, "type": "material", "kinds": ["flower"], "default": "flower_white", "when": "bloom > 0"},
+  {"id": "metal", "name": {"pt": "Quadro e calha", "en": "Frame and trough"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite"}
+ ],
+ "let": [
+  {"id": "size_m", "is": "max(0.5, sqrt(w * h / 24))"},
+  {"id": "cols", "is": "max(1, round((w - 0.05) / size_m))"},
+  {"id": "rows", "is": "max(1, round((h - 0.15) / size_m))"},
+  {"id": "mw", "is": "(w - 0.05) / cols"},
+  {"id": "mh", "is": "(h - 0.152) / rows"},
+  {"id": "bc", "is": "max(1, round(w / 0.8))"},
+  {"id": "br", "is": "max(1, round(h / 0.75))"},
+  {"id": "fz", "is": "d / 2 - 0.13"},
+  {"id": "many", "is": "round(dense * clamp(w * h * 62, 70, 255))"},
+  {"id": "cs", "is": "min(clamp(2.7 * sqrt(w * h / (many + 20)), 0.28, 0.75), w * 0.35)"},
+  {"id": "nd", "is": "max(2, min(24, round(w / 0.4)))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w - 0.05", "h - 0.13", 0.03], "at": [0, 0.1, "-d / 2 + 0.015"], "hide": ["back"], "material": "felt", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.05", "h - 0.134", "fz + d / 2 - 0.02"], "at": [0, 0.102, "(fz - d / 2 + 0.03) / 2"], "hide": ["back", "left", "right"], "material": "leaf2", "levels": [0, 0]},
+  {"shape": "puff", "size": ["(w - 0.08) / bc * (0.86 + 0.12 * rand(i + 700))", "(h - 0.17) / br * (0.86 + 0.12 * rand(i + 720))", "0.1 + 0.07 * rand(i + 740)"], "at": ["-w / 2 + 0.04 + (w - 0.08) / bc * (i % bc + 0.5)", "0.13 + (h - 0.17) / br * floor(i / bc)", "fz - 0.02"], "count": "bc * br", "round": 0.05, "crown": 0.04, "material": "leaf2", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "px", "is": "-w / 2 + 0.025 + mw * (i % cols + 0.5)"}, {"id": "py", "is": "0.13 + mh * (floor(i / cols) + 0.5)"}, {"id": "chance", "is": "rand(floor((px + py * 0.45 + 40) / 0.75) * 13 + floor((py - px * 0.3 + 40) / 0.5) * 57)"}, {"id": "kind", "is": "(chance > 0.36 ? 1 : 0) + (chance > 0.62 ? 1 : 0) + (chance > 0.86 ? 1 : 0)"}], "size": ["mw - 0.006", "mh - 0.006", "fz + d / 2 - 0.034 + 0.03 * rand(i)"], "at": ["-w / 2 + 0.025 + mw * (i % cols + 0.5)", "0.13 + mh * floor(i / cols)", "(fz - d / 2 + 0.034 + 0.03 * rand(i)) / 2"], "pick": "kind", "count": "cols * rows", "hide": ["back"], "material": ["leaf1", "leaf2", "leaf_lime", "leaf3"], "levels": [1, 2]},
+  {"shape": "box", "size": [0.02, "h - 0.1", "fz + d / 2"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.01)", 0.1, "(fz - d / 2) / 2"], "count": 2, "round": 0.003, "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.04", 0.02, "fz + d / 2"], "at": [0, "h - 0.021", "(fz - d / 2) / 2"], "round": 0.003, "hide": ["left", "right"], "material": "metal", "levels": [0, 2]},
+  {"shape": "prism", "size": ["w"], "points": [["-d / 2", 0], ["fz + 0.02", 0], ["fz + 0.03", 0.09], ["fz + 0.026", 0.09], ["fz + 0.016", 0.006], ["-d / 2 + 0.004", 0.006], ["-d / 2 + 0.004", 0.09], ["-d / 2", 0.09]], "at": [0, 0, 0], "turn": [0, -90, 0], "material": "metal", "levels": [0, 2]},
+  {"shape": "card", "let": [{"id": "a", "is": "360 * rand(i * 5 + 903)"}], "size": ["cs * 1.2", "cs * 1.2"], "at": ["-w / 2 + cs * 0.55 + (w - cs * 1.1) * rand(i * 5 + 900) + cs * 0.6 * sin(a)", "0.05 + cs * 0.55 + (h - 0.05 - cs * 1.1) * rand(i * 5 + 901) - cs * 0.6 * cos(a)", "fz + 0.03 + 0.03 * rand(i * 5 + 904)"], "count": "round(many * 0.24)", "turn": [-3, 0, "a"], "picture": "clump", "pick": "rand(i * 5 + 905) < 0.8 ? 0 : 1", "material": ["leaf2", "leaf1"], "levels": [0, 0]},
+  {"shape": "card", "let": [{"id": "cw", "is": "cs * 0.85 * (0.7 + 0.6 * rand(i * 9 + 1))"}, {"id": "ch", "is": "cs * 0.8 * (0.7 + 0.6 * rand(i * 9 + 2))"}, {"id": "px", "is": "-w / 2 + cs * 0.42 + (w - cs * 0.84) * rand(i * 9 + 3)"}, {"id": "py", "is": "0.06 + (h - 0.09) * rand(i * 9 + 4)"}, {"id": "chance", "is": "rand(floor((px + py * 0.45 + 40) / 0.75) * 13 + floor((py - px * 0.3 + 40) / 0.5) * 57)"}, {"id": "kind", "is": "(chance > 0.36 ? 1 : 0) + (chance > 0.62 ? 1 : 0) + (chance > 0.86 ? 1 : 0)"}], "size": ["cw", "ch"], "at": ["px", "clamp(py - ch * 0.5, 0.05 + cw * 0.3, h - ch * 0.9)", "fz + 0.05 + 0.05 * rand(i * 9 + 5)"], "count": "min(500, round(many * 1.0))", "turn": ["-min(24 * (0.3 + rand(i * 9 + 6)), atan2(0.14, ch))", "(2 * rand(i * 9 + 7) - 1) * min(40, atan2(0.12, cw * 0.5))", "(rand(i * 9 + 8) - 0.5) * 90"], "picture": "clump", "when": "kind == 0", "pick": "rand(i * 9 + 9) < 0.55 ? 0 : 1", "material": ["leaf1", "leaf_hedge"], "levels": [0, 1]},
+  {"shape": "card", "let": [{"id": "cw", "is": "cs * 0.4 * (0.7 + 0.6 * rand(i * 9 + 5001))"}, {"id": "ch", "is": "cs * 0.48 * (0.7 + 0.6 * rand(i * 9 + 5002))"}, {"id": "px", "is": "-w / 2 + cs * 0.42 + (w - cs * 0.84) * rand(i * 9 + 5003)"}, {"id": "py", "is": "0.06 + (h - 0.09) * rand(i * 9 + 5004)"}, {"id": "chance", "is": "rand(floor((px + py * 0.45 + 40) / 0.75) * 13 + floor((py - px * 0.3 + 40) / 0.5) * 57)"}, {"id": "kind", "is": "(chance > 0.36 ? 1 : 0) + (chance > 0.62 ? 1 : 0) + (chance > 0.86 ? 1 : 0)"}], "size": ["cw", "ch"], "at": ["px", "clamp(py - ch * 0.5, 0.05 + cw * 0.3, h - ch * 0.9)", "fz + 0.05 + 0.05 * rand(i * 9 + 5005)"], "count": "min(500, round(many * 2.1))", "turn": ["-min(26 * (0.3 + rand(i * 9 + 5006)), atan2(0.14, ch))", "(2 * rand(i * 9 + 5007) - 1) * min(40, atan2(0.12, cw * 0.5))", "(rand(i * 9 + 5008) - 0.5) * 150"], "picture": "leaf", "when": "kind == 1", "pick": "rand(i * 9 + 5009) < 0.55 ? 0 : 1", "material": ["leaf2", "leaf_hedge"], "levels": [0, 1]},
+  {"shape": "card", "let": [{"id": "cw", "is": "cs * 0.95 * (0.7 + 0.6 * rand(i * 9 + 10001))"}, {"id": "ch", "is": "cs * 0.85 * (0.7 + 0.6 * rand(i * 9 + 10002))"}, {"id": "px", "is": "-w / 2 + cs * 0.42 + (w - cs * 0.84) * rand(i * 9 + 10003)"}, {"id": "py", "is": "0.06 + (h - 0.09) * rand(i * 9 + 10004)"}, {"id": "chance", "is": "rand(floor((px + py * 0.45 + 40) / 0.75) * 13 + floor((py - px * 0.3 + 40) / 0.5) * 57)"}, {"id": "kind", "is": "(chance > 0.36 ? 1 : 0) + (chance > 0.62 ? 1 : 0) + (chance > 0.86 ? 1 : 0)"}], "size": ["cw", "ch"], "at": ["px", "clamp(py - ch * 0.5, 0.05 + cw * 0.3, h - ch * 0.9)", "fz + 0.045 + 0.05 * rand(i * 9 + 10005)"], "count": "min(500, round(many * 1.1))", "turn": ["-min(16 * (0.3 + rand(i * 9 + 10006)), atan2(0.14, ch))", "(2 * rand(i * 9 + 10007) - 1) * min(40, atan2(0.12, cw * 0.5))", "(rand(i * 9 + 10008) - 0.5) * 80"], "picture": "tuft", "when": "kind == 2", "pick": "rand(i * 9 + 10009) < 0.55 ? 0 : 1", "material": ["leaf_lime", "leaf_hedge"], "levels": [0, 1]},
+  {"shape": "card", "let": [{"id": "cw", "is": "cs * 0.36 * (0.7 + 0.6 * rand(i * 9 + 15001))"}, {"id": "ch", "is": "cs * 0.42 * (0.7 + 0.6 * rand(i * 9 + 15002))"}, {"id": "px", "is": "-w / 2 + cs * 0.42 + (w - cs * 0.84) * rand(i * 9 + 15003)"}, {"id": "py", "is": "0.06 + (h - 0.09) * rand(i * 9 + 15004)"}, {"id": "chance", "is": "rand(floor((px + py * 0.45 + 40) / 0.75) * 13 + floor((py - px * 0.3 + 40) / 0.5) * 57)"}, {"id": "kind", "is": "(chance > 0.36 ? 1 : 0) + (chance > 0.62 ? 1 : 0) + (chance > 0.86 ? 1 : 0)"}], "size": ["cw", "ch"], "at": ["px", "clamp(py - ch * 0.5, 0.05 + cw * 0.3, h - ch * 0.9)", "fz + 0.05 + 0.05 * rand(i * 9 + 15005)"], "count": "min(500, round(many * 2.1))", "turn": ["-min(26 * (0.3 + rand(i * 9 + 15006)), atan2(0.14, ch))", "(2 * rand(i * 9 + 15007) - 1) * min(40, atan2(0.12, cw * 0.5))", "(rand(i * 9 + 15008) - 0.5) * 150"], "picture": "leaf", "when": "kind == 3", "pick": "rand(i * 9 + 15009) < 0.55 ? 0 : 1", "material": ["leaf3", "leaf2"], "levels": [0, 1]},
+  {"shape": "prism", "let": [{"id": "fs", "is": "0.034 + 0.018 * rand(i + 300)"}, {"id": "px", "is": "-w / 2 + 0.12 + (w - 0.24) * rand(i * 9 + 304)"}, {"id": "py", "is": "0.2 + (h - 0.35) * rand(i * 9 + 303)"}], "size": [0.004], "points": [["fs * 0.324", "fs * -0.235"], ["fs * 0.940", "fs * -0.342"], ["fs * 0.940", "fs * 0.342"], ["fs * 0.324", "fs * 0.235"], ["fs * 0.616", "fs * 0.788"], ["fs * -0.035", "fs * 0.999"], ["fs * -0.124", "fs * 0.380"], ["fs * -0.559", "fs * 0.829"], ["fs * -0.961", "fs * 0.276"], ["fs * -0.400", "fs * 0.000"], ["fs * -0.961", "fs * -0.276"], ["fs * -0.559", "fs * -0.829"], ["fs * -0.124", "fs * -0.380"], ["fs * -0.035", "fs * -0.999"], ["fs * 0.616", "fs * -0.788"]], "at": ["px", "py", "d / 2 - 0.012"], "count": "round(bloom * 24)", "turn": ["-15 + 20 * rand(i + 340)", "(rand(i + 320) - 0.5) * 60", "360 * rand(i)"], "material": "flower", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "fs", "is": "0.034 + 0.018 * rand(i + 300)"}, {"id": "px", "is": "-w / 2 + 0.12 + (w - 0.24) * rand(i * 9 + 304)"}, {"id": "py", "is": "0.2 + (h - 0.35) * rand(i * 9 + 303)"}], "size": ["fs * 0.5", "fs * 0.5", 0.012], "at": ["px", "py - fs * 0.25", "d / 2 - 0.012"], "count": "round(bloom * 24)", "turn": ["-15 + 20 * rand(i + 340)", "(rand(i + 320) - 0.5) * 60", "360 * rand(i)"], "material": "label_gold", "levels": [0, 0]},
+  {"shape": "tube", "path": [["-w / 2 + 0.05", "h + 0.012", "fz - 0.02"], ["w / 2 + 0.018", "h + 0.012", "fz - 0.02"], ["w / 2 + 0.018", "h + 0.012", "-d / 2 + 0.02"], ["w / 2 + 0.018", 0.03, "-d / 2 + 0.02"]], "at": [0, 0, 0], "radius": 0.01, "when": "drip", "bend": 0.03, "material": "rubber", "levels": [0, 1]},
+  {"shape": "box", "size": [0.03, 0.026, 0.034], "at": ["-w / 2 + 0.05 + (w - 0.15) * (i + 0.5) / nd", "h - 0.0005", "fz - 0.02"], "count": "drip ? nd : 0", "round": 0.003, "material": "lacquer_blue", "levels": [0, 0]},
+  {"shape": "box", "size": [0.045, 0.07, 0.045], "at": ["w / 2 + 0.022", "h * 0.45", "-d / 2 + 0.023"], "when": "drip", "round": 0.004, "material": "lacquer_blue", "levels": [0, 0]}
+ ],
+ "anchors": [
+  {"id": "water", "kind": "water", "at": ["w / 2", "h * 0.45", "-d / 2 + 0.05"], "face": 90}
+ ],
+ "facts": [
+  {"id": "plants", "name": {"pt": "Mudas", "en": "Plants"}, "is": "round(w * h * 30)", "unit": "count"},
+  {"id": "area", "name": {"pt": "Área verde", "en": "Green area"}, "is": "w * h", "unit": "m2"}
+ ]
+}

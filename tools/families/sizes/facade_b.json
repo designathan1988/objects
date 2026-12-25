@@ -1,0 +1,170 @@
+{
+ "build.facade": {
+  "shop_sign": [
+   [
+    {
+     "w": 1.4,
+     "h": 0.4,
+     "text": "moda",
+     "light": "none"
+    },
+    "1,40 x 0,40 m, sem luz"
+   ],
+   [
+    {
+     "base": "rails",
+     "light": "glow",
+     "text": "cafe",
+     "letter": "iron_black"
+    },
+    "letras soltas, noite",
+    {
+     "mood": "night",
+     "on": true
+    }
+   ],
+   [
+    {},
+    "3,00 x 0,70 m, como vem"
+   ],
+   [
+    {},
+    "como vem, noite",
+    {
+     "mood": "night",
+     "on": true
+    }
+   ],
+   [
+    {
+     "base": "case",
+     "light": "glow",
+     "text": "flores",
+     "letter": "lacquer_sage",
+     "w": 4,
+     "h": 0.9
+    },
+    "4,00 m, caixa de luz, noite",
+    {
+     "mood": "night",
+     "on": true
+    }
+   ],
+   [
+    {
+     "w": 8,
+     "h": 1.4,
+     "text": "mercado",
+     "light": "bulbs",
+     "front": "lacquer_terracotta",
+     "letter": "lacquer_white"
+    },
+    "8,00 x 1,40 m, lâmpadas em volta"
+   ]
+  ],
+  "flower_box": [
+   [
+    {
+     "w": 0.4,
+     "hb": 0.14,
+     "tall": 0.16
+    },
+    "0,40 m"
+   ],
+   [
+    {
+     "form": "trough",
+     "body": "terracotta",
+     "flower": "flower_white"
+    },
+    "barro, flor branca"
+   ],
+   [
+    {},
+    "1,00 m, como vem"
+   ],
+   [
+    {
+     "form": "basket",
+     "body": "terracotta",
+     "flower": "flower_pink",
+     "trail": false
+    },
+    "grade com vasos"
+   ],
+   [
+    {
+     "form": "trough",
+     "body": "lacquer_graphite",
+     "bloom": 0,
+     "leaf": "leaf_lime",
+     "w": 1.6
+    },
+    "1,60 m, sem flores"
+   ],
+   [
+    {
+     "w": 3,
+     "hb": 0.4,
+     "d": 0.5,
+     "tall": 0.5
+    },
+    "3,00 x 0,50 m"
+   ]
+  ],
+  "entrance_porch": [
+   [
+    {
+     "w": 1.6,
+     "d": 0.9,
+     "steps": 0,
+     "top": "flat",
+     "form": "square"
+    },
+    "1,60 m, plano"
+   ],
+   [
+    {
+     "top": "flat",
+     "cols": "four",
+     "w": 3.4
+    },
+    "3,40 m, quatro colunas, plano"
+   ],
+   [
+    {},
+    "2,60 m, como vem"
+   ],
+   [
+    {},
+    "como vem, noite",
+    {
+     "mood": "night",
+     "on": true,
+     "raise": 2
+    }
+   ],
+   [
+    {
+     "form": "square",
+     "body": "walnut_warm",
+     "roof": "roof_clay",
+     "pitch": 20,
+     "cw0": 0.14
+    },
+    "madeira e telha de barro"
+   ],
+   [
+    {
+     "w": 6,
+     "h": 3.8,
+     "d": 3,
+     "cols": "four",
+     "steps": 4,
+     "cw0": 0.4
+    },
+    "6,00 x 3,00 m, quatro degraus"
+   ]
+  ]
+ }
+}

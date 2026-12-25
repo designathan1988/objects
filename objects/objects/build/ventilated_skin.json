@@ -1,0 +1,47 @@
+{
+ "id": "ventilated_skin",
+ "name": {"pt": "Fachada ventilada", "en": "Ventilated facade"},
+ "group": "build.facade",
+ "place": "facade",
+ "source": "Medidas de mercado: placa de 60 a 120 cm por 30 a 120 cm com 1 a 3 cm, junta aberta de 6 a 10 mm, câmara de ar de 5 a 15 cm, perfis a cada 60 cm e ancoragens a cada 1,20 m",
+ "box": ["w", "h", "d"],
+ "mount": 0.15,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.8, "max": 12, "step": 0.001, "default": 3.6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.6, "max": 10, "step": 0.001, "default": 3.0, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Distância até a frente", "en": "Distance to the front"}, "type": "length", "unit": "m", "min": 0.12, "max": 0.45, "step": 0.001, "default": 0.2, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "pw0", "name": {"pt": "Largura da placa", "en": "Panel width"}, "type": "length", "unit": "m", "min": 0.3, "max": 1.8, "step": 0.05, "default": 0.9},
+  {"id": "ph0", "name": {"pt": "Altura da placa", "en": "Panel height"}, "type": "length", "unit": "m", "min": 0.2, "max": 1.5, "step": 0.05, "default": 0.5},
+  {"id": "gap", "name": {"pt": "Junta aberta", "en": "Open joint"}, "type": "length", "unit": "m", "min": 0.005, "max": 0.03, "step": 0.001, "default": 0.01},
+  {"id": "lay", "name": {"pt": "Paginação", "en": "Layout"}, "type": "choice", "default": "brick", "options": [{"id": "stack", "name": {"pt": "Alinhada", "en": "Stacked"}}, {"id": "brick", "name": {"pt": "Amarrada", "en": "Staggered"}}, {"id": "free", "name": {"pt": "Livre", "en": "Free"}}]},
+  {"id": "mix", "name": {"pt": "Quanto do segundo tom", "en": "Share of the second tone"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.3},
+  {"id": "relief", "name": {"pt": "Relevo do segundo tom", "en": "Relief of the second tone"}, "type": "length", "unit": "m", "min": 0, "max": 0.06, "step": 0.005, "default": 0.02, "when": "mix > 0"},
+  {"id": "front", "name": {"pt": "Placas", "en": "Panels"}, "type": "material", "kinds": ["stone", "wall", "wood", "paint", "metal", "clay"], "default": "granite_beige"},
+  {"id": "second", "name": {"pt": "Segundo tom", "en": "Second tone"}, "type": "material", "kinds": ["stone", "wall", "wood", "paint", "metal", "clay"], "default": "teak", "when": "mix > 0"}
+ ],
+ "let": [
+  {"id": "big", "is": "max(1, sqrt(w * h / (pw0 * ph0 * 165)))"},
+  {"id": "cols", "is": "max(1, round(w / (pw0 * big)))"},
+  {"id": "rows", "is": "max(1, min(floor(330 / (cols + 1)), round(h / (ph0 * big))))"},
+  {"id": "pw", "is": "w / cols"},
+  {"id": "ph", "is": "h / rows"},
+  {"id": "rl", "is": "mix > 0 ? relief : 0"},
+  {"id": "zp", "is": "d / 2 - rl"},
+  {"id": "ins", "is": "clamp((d - rl) * 0.35, 0.02, 0.1)"},
+  {"id": "nv", "is": "max(2, ceil(w / 0.6) + 1)"},
+  {"id": "ny", "is": "max(2, ceil(h / 1.4) + 1)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w - 0.02", "h - 0.02", "ins"], "at": [0, 0.01, "-d / 2 + ins / 2"], "hide": ["back"], "material": "felt", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "r", "is": "floor(i / (cols + 1))"}, {"id": "c", "is": "i % (cols + 1)"}, {"id": "off", "is": "lay == 1 ? 0.5 * (r % 2) : lay == 2 ? 0.25 + 0.5 * rand(r * 31) : 0"}, {"id": "x0", "is": "clamp(-w / 2 + pw * (c - off), -w / 2, w / 2)"}, {"id": "x1", "is": "clamp(-w / 2 + pw * (c + 1 - off), -w / 2, w / 2)"}, {"id": "other", "is": "rand(i + 400) < mix ? 1 : 0"}], "size": ["x1 - x0 - gap", "ph - gap", "0.02 + 0 * rl"], "at": ["(x0 + x1) / 2", "ph * r + gap / 2", "zp - 0.01 + 0 * rl / 2"], "count": "(cols + 1) * rows", "when": "x1 - x0 > gap + 0.02 && other == 0", "round": 0.002, "hide": ["back"], "material": "front", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "r", "is": "floor(i / (cols + 1))"}, {"id": "c", "is": "i % (cols + 1)"}, {"id": "off", "is": "lay == 1 ? 0.5 * (r % 2) : lay == 2 ? 0.25 + 0.5 * rand(r * 31) : 0"}, {"id": "x0", "is": "clamp(-w / 2 + pw * (c - off), -w / 2, w / 2)"}, {"id": "x1", "is": "clamp(-w / 2 + pw * (c + 1 - off), -w / 2, w / 2)"}, {"id": "other", "is": "rand(i + 400) < mix ? 1 : 0"}], "size": ["x1 - x0 - gap", "ph - gap", "0.02 + 1 * rl"], "at": ["(x0 + x1) / 2", "ph * r + gap / 2", "zp - 0.01 + 1 * rl / 2"], "count": "(cols + 1) * rows", "when": "x1 - x0 > gap + 0.02 && other == 1", "round": 0.002, "hide": ["back"], "material": "second", "levels": [0, 2]},
+  {"shape": "box", "size": [0.05, "h", 0.03], "at": ["clamp(-w / 2 + (w - 0.06) * i / (nv - 1) + 0.03, -w / 2 + 0.03, w / 2 - 0.03)", 0, "zp - 0.036"], "count": "nv", "round": 0.002, "grain": "y", "material": "alu_natural", "levels": [0, 1]},
+  {"shape": "box", "size": [0.044, 0.09, "zp - 0.051 + d / 2"], "at": ["clamp(-w / 2 + (w - 0.06) * (i % nv) / (nv - 1) + 0.03, -w / 2 + 0.03, w / 2 - 0.03)", "0.08 + (h - 0.25) * floor(i / nv) / (ny - 1)", "(zp - 0.051 - d / 2) / 2"], "count": "nv * ny", "hide": ["front", "back"], "material": "galvanised", "levels": [0, 0]},
+  {"shape": "box", "size": [0.04, "gap - 0.001", 0.014], "at": ["clamp(-w / 2 + (w - 0.06) * (i % nv) / (nv - 1) + 0.03, -w / 2 + 0.03, w / 2 - 0.03)", "ph * (floor(i / nv) + 1) - gap / 2 + 0.0005", "zp - 0.014"], "count": "nv * (rows - 1) < 150 ? nv * (rows - 1) : 0", "hide": ["back"], "material": "steel_brushed", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.012", 0.004, "zp - 0.022 + d / 2 - ins"], "at": [0, "i == 0 ? 0.0005 : h - 0.0045", "(zp - 0.022 - d / 2 + ins) / 2"], "count": 2, "material": "screen_mesh", "levels": [0, 1]}
+ ],
+ "facts": [
+  {"id": "panels", "name": {"pt": "Placas inteiras", "en": "Whole panels"}, "is": "cols * rows", "unit": "count"},
+  {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * h", "unit": "m2"}
+ ]
+}

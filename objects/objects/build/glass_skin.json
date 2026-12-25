@@ -1,0 +1,56 @@
+{
+ "id": "glass_skin",
+ "name": {"pt": "Pele de vidro", "en": "Glass curtain wall"},
+ "group": "build.facade",
+ "place": "facade",
+ "source": "Medidas de mercado: módulos de 1,00 a 1,50 m, montante de 5 cm por 10 a 20 cm, peitoril opaco de 80 cm a 1,10 m, vidro laminado (ABNT NBR 7199), folha maxim-ar que abre até 25 graus",
+ "box": ["w", "h", "d"],
+ "cut": {"w": "w - 0.1", "h": "h - 0.1", "y": "0.05"},
+ "mount": 0,
+ "over": 0.03,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1.2, "max": 14, "step": 0.001, "default": 4.8, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 2.4, "max": 13, "step": 0.001, "default": 3.2, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.12, "max": 0.45, "step": 0.001, "default": 0.2, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "bay", "name": {"pt": "Largura do módulo", "en": "Module width"}, "type": "length", "unit": "m", "min": 0.8, "max": 2, "step": 0.05, "default": 1.2},
+  {"id": "story", "name": {"pt": "Altura do andar", "en": "Storey height"}, "type": "length", "unit": "m", "min": 2.6, "max": 4.5, "step": 0.05, "default": 3.2},
+  {"id": "low", "name": {"pt": "Altura da faixa opaca", "en": "Spandrel height"}, "type": "length", "unit": "m", "min": 0, "max": 1.5, "step": 0.05, "default": 0.9},
+  {"id": "caps", "name": {"pt": "Perfis por fora", "en": "Outer profiles"}, "type": "choice", "default": "grid", "options": [{"id": "grid", "name": {"pt": "Em grade", "en": "Grid"}}, {"id": "upright", "name": {"pt": "Só montantes", "en": "Uprights only"}}, {"id": "flush", "name": {"pt": "Vidro colado", "en": "Flush glass"}}]},
+  {"id": "vent", "name": {"pt": "Folhas que abrem", "en": "Opening lights"}, "type": "choice", "default": "some", "options": [{"id": "none", "name": {"pt": "Nenhuma", "en": "None"}}, {"id": "some", "name": {"pt": "Uma sim, outra não", "en": "Every other one"}}, {"id": "all", "name": {"pt": "Todas", "en": "All"}}]},
+  {"id": "glass", "name": {"pt": "Vidro", "en": "Glass"}, "type": "material", "kinds": ["glass"], "default": "glass_blue"},
+  {"id": "spandrel", "name": {"pt": "Faixa opaca", "en": "Spandrel"}, "type": "material", "kinds": ["glass", "paint", "metal"], "default": "glass_smoke", "when": "low > 0"},
+  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite"}
+ ],
+ "let": [
+  {"id": "nb", "is": "max(1, min(14, round(w / bay)))"},
+  {"id": "bw", "is": "w / nb"},
+  {"id": "ns", "is": "max(1, min(4, round(h / story)))"},
+  {"id": "sh", "is": "h / ns"},
+  {"id": "lo", "is": "low < 0.1 ? 0 : min(low, sh - 1.1)"},
+  {"id": "vh", "is": "sh - lo"},
+  {"id": "vt", "is": "vh > 1.7 ? 0.95 : vh"},
+  {"id": "zg", "is": "d / 2 - 0.034"}
+ ],
+ "parts": [
+  {"shape": "box", "size": [0.05, "h", "d - 0.045"], "at": ["clamp(-w / 2 + bw * i, -w / 2 + 0.025, w / 2 - 0.025)", 0, -0.0225], "count": "nb + 1", "round": 0.003, "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.004", 0.048, "d - 0.05"], "at": [0, "clamp(sh * floor(i / 2) + (i % 2) * lo - 0.025, 0, h - 0.05) + 0.001", -0.025], "count": "2 * ns + 1", "when": "lo > 0 || i % 2 == 0", "hide": ["left", "right"], "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "i % nb"}, {"id": "s", "is": "floor(i / nb)"}, {"id": "opens", "is": "vent == 2 || (vent == 1 && (k + s) % 2 == 1) ? 1 : 0"}], "size": ["bw - 0.012", "vh - opens * vt - 0.012", 0.014], "at": ["-w / 2 + bw * (k + 0.5)", "sh * s + lo + 0.006", "zg"], "count": "nb * ns", "when": "vh - opens * vt > 0.1", "hide": ["left", "right", "top", "bottom"], "material": "glass", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "i % nb"}, {"id": "s", "is": "floor(i / nb)"}, {"id": "opens", "is": "vent == 2 || (vent == 1 && (k + s) % 2 == 1) ? 1 : 0"}], "size": ["bw - 0.012", "lo - 0.012", 0.014], "at": ["-w / 2 + bw * (k + 0.5)", "sh * s + 0.006", "zg"], "count": "lo > 0 ? nb * ns : 0", "hide": ["back"], "material": "spandrel", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.06", "lo - 0.052", 0.01], "at": [0, "sh * i + 0.026", "zg - 0.03"], "count": "lo > 0 ? ns : 0", "hide": ["left", "right", "top", "bottom"], "material": "galvanised", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "i % nb"}, {"id": "s", "is": "floor(i / nb)"}, {"id": "opens", "is": "vent == 2 || (vent == 1 && (k + s) % 2 == 1) ? 1 : 0"}], "size": ["bw - 0.052", 0.04, "d - 0.052"], "at": ["-w / 2 + bw * (k + 0.5)", "sh * (s + 1) - vt - 0.02", -0.026], "count": "nb * ns", "when": "opens && vh > vt", "hide": ["left", "right"], "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "i % nb"}, {"id": "s", "is": "floor(i / nb)"}, {"id": "opens", "is": "vent == 2 || (vent == 1 && (k + s) % 2 == 1) ? 1 : 0"}], "size": ["bw - 0.05", "vt - 0.05", 0.012], "at": ["-w / 2 + bw * (k + 0.5)", "sh * (s + 1) - vt + 0.025", "zg - 0.004"], "count": "nb * ns", "when": "opens", "moves": "vent", "hide": ["left", "right", "top", "bottom"], "material": "glass", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "q", "is": "i % 4"}, {"id": "c", "is": "floor(i / 4)"}, {"id": "k", "is": "c % nb"}, {"id": "s", "is": "floor(c / nb)"}, {"id": "opens", "is": "vent == 2 || (vent == 1 && (k + s) % 2 == 1) ? 1 : 0"}], "size": ["q < 2 ? 0.045 : bw - 0.148", "q < 2 ? vt - 0.056 : 0.045", 0.045], "at": ["-w / 2 + bw * (k + 0.5) + (q == 0 ? -1 : q == 1 ? 1 : 0) * (bw / 2 - 0.0505)", "sh * (s + 1) - vt + 0.028 + (q == 3 ? vt - 0.101 : 0)", "zg - 0.004"], "count": "nb * ns <= 30 ? 4 * nb * ns : 0", "when": "opens", "round": 0.002, "moves": "vent", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "i % nb"}, {"id": "s", "is": "floor(i / nb)"}, {"id": "opens", "is": "vent == 2 || (vent == 1 && (k + s) % 2 == 1) ? 1 : 0"}], "size": [0.12, 0.02, 0.012], "at": ["-w / 2 + bw * (k + 0.5)", "sh * (s + 1) - vt + 0.04", "zg - 0.034"], "count": "nb * ns", "when": "opens", "moves": "vent", "material": "steel_brushed", "levels": [0, 0]},
+  {"shape": "box", "size": [0.06, "h", 0.022], "at": ["clamp(-w / 2 + bw * i, -w / 2 + 0.03, w / 2 - 0.03)", 0, "d / 2 - 0.011"], "count": "caps < 2 ? nb + 1 : 0", "round": 0.003, "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.004", 0.056, 0.018], "at": [0, "clamp(sh * floor(i / 2) + (i % 2) * lo - 0.028, 0.001, h - 0.057)", "d / 2 - 0.013"], "count": "caps == 0 ? 2 * ns + 1 : 0", "when": "lo > 0 || i % 2 == 0", "hide": ["left", "right"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.012, "h - 0.01", 0.01], "at": ["-w / 2 + bw * (i + 1)", 0.005, "zg - 0.001"], "count": "caps == 2 ? nb - 1 : 0", "hide": ["top", "bottom"], "material": "gasket", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.01", 0.012, 0.01], "at": [0, "sh * floor((i + 1) / 2) + ((i + 1) % 2) * lo - 0.006", "zg - 0.0015"], "count": "caps > 0 ? 2 * ns - 1 : 0", "when": "lo > 0 || i % 2 == 1", "hide": ["left", "right"], "material": "gasket", "levels": [0, 1]}
+ ],
+ "moving": [
+  {"id": "vent", "name": {"pt": "Folhas maxim-ar", "en": "Top-hung lights"}, "kind": "hinge", "axis": [1, 0, 0], "each": "nb * ns", "at": [0, "sh * (floor(i / nb) + 1) - 0.03", "zg"], "open": -25, "seconds": 1}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área de vidro", "en": "Glass area"}, "is": "w * (h - lo * ns)", "unit": "m2"},
+  {"id": "opening", "name": {"pt": "Folhas que abrem", "en": "Opening lights"}, "is": "vent == 0 ? 0 : vent == 2 ? nb * ns : floor(nb * ns / 2)", "unit": "count"}
+ ]
+}

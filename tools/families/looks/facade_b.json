@@ -1,0 +1,101 @@
+{
+ "brise": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 8
+  }
+ },
+ "brise_vertical": {
+  "values": {
+   "wave": 0.6
+  },
+  "shot": {
+   "azimuth": 30,
+   "raise": 8
+  }
+ },
+ "cobogo_panel": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 8
+  }
+ },
+ "ventilated_skin": {
+  "shot": {
+   "azimuth": 38,
+   "raise": 8
+  }
+ },
+ "glass_skin": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 6,
+   "open": {
+    "vent": 1
+   }
+  }
+ },
+ "green_wall": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 6
+  }
+ },
+ "flower_box": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 14
+  }
+ },
+ "shop_sign": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 4
+  }
+ },
+ "blade_sign": {
+  "shot": {
+   "azimuth": -52,
+   "raise": 4
+  }
+ },
+ "house_number": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 6
+  }
+ },
+ "clock": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 4
+  }
+ },
+ "facade_lamp": {
+  "shot": {
+   "azimuth": 40,
+   "raise": 8
+  }
+ },
+ "downpipe": {
+  "values": {
+   "h": 3.2
+  },
+  "shot": {
+   "azimuth": 44,
+   "raise": 8
+  }
+ },
+ "ac_ledge": {
+  "shot": {
+   "azimuth": 36,
+   "raise": 10
+  }
+ },
+ "entrance_porch": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 8
+  }
+ }
+}
