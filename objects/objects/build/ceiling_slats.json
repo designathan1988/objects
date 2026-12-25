@@ -1,0 +1,44 @@
+{
+ "id": "ceiling_slats",
+ "name": {"pt": "Forro ripado", "en": "Slatted ceiling"},
+ "group": "build.finishes",
+ "place": "area",
+ "source": "Medidas de mercado: ripa de 2 a 5 cm por 4 a 10 cm com vão de 3 a 10 cm, fundo preto, perfil de fixação a cada 60 a 90 cm",
+ "box": ["w", "h", "d"],
+ "mount": 2.5,
+ "rest": "ceiling",
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.5, "max": 16, "step": 0.001, "default": 3.6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.5, "max": 16, "step": 0.001, "default": 3, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do rebaixo", "en": "Drop"}, "type": "length", "unit": "m", "min": 0.1, "max": 0.8, "step": 0.001, "default": 0.25, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "slat", "name": {"pt": "Largura da ripa", "en": "Slat width"}, "type": "length", "unit": "m", "min": 0.015, "max": 0.12, "step": 0.005, "default": 0.035},
+  {"id": "gap", "name": {"pt": "Vão entre ripas", "en": "Gap"}, "type": "length", "unit": "m", "min": 0.02, "max": 0.2, "step": 0.005, "default": 0.065},
+  {"id": "tall", "name": {"pt": "Altura da ripa", "en": "Slat depth"}, "type": "length", "unit": "m", "min": 0.03, "max": 0.2, "step": 0.005, "default": 0.07},
+  {"id": "way", "name": {"pt": "Direção", "en": "Direction"}, "type": "choice", "default": "x", "options": [{"id": "x", "name": {"pt": "Ao longo da largura", "en": "Along the width"}}, {"id": "z", "name": {"pt": "Ao longo do comprimento", "en": "Along the length"}}]},
+  {"id": "spots", "name": {"pt": "Fitas de luz entre as ripas", "en": "Light lines between slats"}, "type": "switch", "default": true},
+  {"id": "wood", "name": {"pt": "Ripas", "en": "Slats"}, "type": "material", "kinds": ["wood", "paint", "metal"], "default": "oak_natural"}
+ ],
+ "let": [
+  {"id": "tl", "is": "min(tall, h - 0.05)"},
+  {"id": "across", "is": "way == 0 ? d : w"},
+  {"id": "ns", "is": "max(2, min(180, round(across / (slat + gap))))"},
+  {"id": "pitch", "is": "across / ns"},
+  {"id": "sw", "is": "min(slat, pitch * 0.8)"},
+  {"id": "nr", "is": "max(2, min(20, round((way == 0 ? w : d) / 0.8)))"},
+  {"id": "nl", "is": "max(1, min(8, round(across / 1.2)))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["way == 0 ? w : sw", "tl", "way == 0 ? sw : d"], "at": ["way == 0 ? 0 : -w / 2 + pitch * (i + 0.5)", 0, "way == 0 ? -d / 2 + pitch * (i + 0.5) : 0"], "count": "ns", "round": 0.0018, "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", "tl", "d"], "at": [0, 0, 0], "material": "wood", "levels": [2, 2]},
+  {"shape": "box", "size": ["way == 0 ? 0.03 : w - 0.04", 0.03, "way == 0 ? d - 0.04 : 0.03"], "at": ["way == 0 ? -w / 2 + w * (i + 0.5) / nr : 0", "tl", "way == 0 ? 0 : -d / 2 + d * (i + 0.5) / nr"], "count": "nr", "material": "lacquer_black", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.01, "d"], "at": [0, "h - 0.01", 0], "hide": ["top"], "material": "lacquer_black", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "round(ns * (i + 1) / (nl + 1))"}], "size": ["way == 0 ? w - 0.3 : min(0.02, (pitch - sw) * 0.6)", 0.012, "way == 0 ? min(0.02, (pitch - sw) * 0.6) : d - 0.3"], "at": ["way == 0 ? 0 : -w / 2 + pitch * k", "tl * 0.6", "way == 0 ? -d / 2 + pitch * k : 0"], "count": "spots ? nl : 0", "material": "lamp_strip", "levels": [0, 1]}
+ ],
+ "lights": [
+  {"at": ["way == 0 ? 0 : -w / 2 + across * (i + 1) / (nl + 1)", 0.02, "way == 0 ? -d / 2 + across * (i + 1) / (nl + 1) : 0"], "lumens": 900, "kelvin": 3000, "count": "spots ? nl : 0"}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * d", "unit": "m2"},
+  {"id": "slats", "name": {"pt": "Ripas", "en": "Slats"}, "is": "ns", "unit": "count"}
+ ]
+}

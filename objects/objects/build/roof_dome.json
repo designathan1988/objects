@@ -1,0 +1,44 @@
+{
+ "id": "roof_dome",
+ "name": {"pt": "Cúpula", "en": "Dome"},
+ "group": "build.roofs",
+ "place": "roof",
+ "source": "Medidas de mercado: cúpula de meia esfera ou abatida (flecha de 1/4 a 1/2 do diâmetro), nervuras a cada 30 a 45 graus, tambor com janelas",
+ "box": ["w", "h", "w"],
+ "over": "w * 0.33",
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Diâmetro", "en": "Diameter"}, "type": "length", "unit": "m", "min": 1.5, "max": 30, "step": 0.001, "default": 6, "handle": {"axis": "r", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do telhado", "en": "Roof height"}, "type": "length", "unit": "m", "min": 0.8, "max": 18, "step": 0.001, "default": 3.6, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "drum", "name": {"pt": "Altura do tambor", "en": "Drum height"}, "type": "length", "unit": "m", "min": 0.1, "max": 5, "step": 0.05, "default": 0.5},
+  {"id": "ribs", "name": {"pt": "Nervuras", "en": "Ribs"}, "type": "count", "unit": "count", "min": 0, "max": 24, "step": 1, "default": 12},
+  {"id": "windows", "name": {"pt": "Janelas no tambor", "en": "Drum windows"}, "type": "switch", "default": false},
+  {"id": "top", "name": {"pt": "No alto", "en": "At the top"}, "type": "choice", "default": "ball", "options": [{"id": "none", "name": {"pt": "Nada", "en": "Nothing"}}, {"id": "ball", "name": {"pt": "Esfera e ponta", "en": "Ball and spike"}}, {"id": "lantern", "name": {"pt": "Lanternim", "en": "Lantern"}}]},
+  {"id": "tile", "name": {"pt": "Cobertura", "en": "Covering"}, "type": "material", "kinds": ["roofing", "sheet", "metal", "stone", "wall", "tile"], "default": "roof_scales_copper"},
+  {"id": "body", "name": {"pt": "Tambor e anéis", "en": "Drum and rings"}, "type": "material", "kinds": ["stone", "wall", "metal", "wood", "paint", "masonry"], "default": "concrete_fair"},
+  {"id": "metal", "name": {"pt": "Remate", "en": "Finial"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass"}
+ ],
+ "let": [
+  {"id": "dm", "is": "min(drum, h * 0.6)"},
+  {"id": "hd", "is": "h - dm - 0.03"},
+  {"id": "rb", "is": "w / 2 - 0.09"}
+ ],
+ "parts": [
+  {"shape": "cyl", "size": ["rb", "dm", "rb"], "at": [0, 0, 0], "hide": ["top", "bottom"], "material": "body", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["w / 2", 0.09, "w / 2"], "at": [0, "dm - 0.05", 0], "round": 0.02, "material": "body", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["rb + 0.05", 0.1, "rb + 0.05"], "at": [0, 0, 0], "round": 0.012, "material": "body", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["rb * 1.00000", "hd * 0.00000"], ["rb * 0.98163", "hd * 0.19081"], ["rb * 0.92718", "hd * 0.37461"], ["rb * 0.83867", "hd * 0.54464"], ["rb * 0.71934", "hd * 0.69466"], ["rb * 0.57358", "hd * 0.81915"], ["rb * 0.40674", "hd * 0.91355"], ["rb * 0.22495", "hd * 0.97437"], ["rb * 0.05234", "hd * 0.99863"], [0, "hd"]], "at": [0, "dm + 0.03", 0], "material": "tile", "levels": [0, 2]},
+  {"shape": "tube", "path": [["(rb + 0.004) * 0.99939", "hd * 0.03490", 0], ["(rb + 0.004) * 0.93969", "hd * 0.34202", 0], ["(rb + 0.004) * 0.78801", "hd * 0.61566", 0], ["(rb + 0.004) * 0.55919", "hd * 0.82904", 0], ["(rb + 0.004) * 0.27564", "hd * 0.96126", 0], ["(rb + 0.004) * 0.05234", "hd * 0.99863", 0]], "at": [0, "dm + 0.035", 0], "radius": "clamp(w * 0.007, 0.018, 0.09)", "turn": [0, "i * 360 / ribs", 0], "count": "ribs", "material": "tile", "levels": [0, 1]},
+  {"shape": "box", "size": ["0.1", "dm * 0.56", "clamp(w * 0.07, 0.3, 1)"], "at": ["(rb - 0.03) * cos(i * 30)", "dm * 0.2", "-(rb - 0.03) * sin(i * 30)"], "count": "windows && dm > 0.8 ? 12 : 0", "turn": [0, "i * 30", 0], "material": "glass_smoke", "levels": [0, 1]},
+  {"shape": "box", "size": ["0.16", 0.06, "clamp(w * 0.07, 0.3, 1) + 0.12"], "at": ["(rb - 0.03) * cos(i * 30)", "dm * 0.2 - 0.05", "-(rb - 0.03) * sin(i * 30)"], "count": "windows && dm > 0.8 ? 12 : 0", "turn": [0, "i * 30", 0], "round": 0.006, "material": "body", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0, 0], ["clamp(w * 0.03, 0.06, 0.5) * 1.1", 0], ["clamp(w * 0.03, 0.06, 0.5) * 0.5", "clamp(w * 0.03, 0.06, 0.5) * 0.5"], ["clamp(w * 0.03, 0.06, 0.5) * 0.45", "clamp(w * 0.03, 0.06, 0.5) * 0.8"], ["clamp(w * 0.03, 0.06, 0.5) * 0.9", "clamp(w * 0.03, 0.06, 0.5) * 1.4"], ["clamp(w * 0.03, 0.06, 0.5) * 0.9", "clamp(w * 0.03, 0.06, 0.5) * 1.9"], ["clamp(w * 0.03, 0.06, 0.5) * 0.3", "clamp(w * 0.03, 0.06, 0.5) * 2.6"], ["clamp(w * 0.03, 0.06, 0.5) * 0.08", "clamp(w * 0.03, 0.06, 0.5) * 5"], [0, "clamp(w * 0.03, 0.06, 0.5) * 5"]], "at": [0, "dm + 0.03 + hd - 0.02", 0], "when": "top == 1", "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["w * 0.085", 0.12, "w * 0.085"], "at": [0, "dm + 0.03 + hd - 0.04", 0], "when": "top == 2", "round": 0.01, "material": "body", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["w * 0.075", "w * 0.13", "w * 0.075"], "at": [0, "dm + 0.03 + hd + 0.08", 0], "when": "top == 2", "hide": ["top", "bottom"], "material": "glass", "levels": [0, 2]},
+  {"shape": "box", "size": ["w * 0.012", "w * 0.13", "w * 0.012"], "at": ["w * 0.076 * cos(i * 45)", "dm + 0.03 + hd + 0.08", "w * 0.076 * sin(i * 45)"], "count": "top == 2 ? 8 : 0", "turn": [0, "-i * 45", 0], "material": "body", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0, 0], ["w * 0.1", 0], ["w * 0.085", "w * 0.03"], ["w * 0.03", "w * 0.075"], [0.01, "w * 0.1"], [0, "w * 0.1"]], "at": [0, "dm + 0.03 + hd + 0.08 + w * 0.13", 0], "when": "top == 2", "material": "tile", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "rise", "name": {"pt": "Flecha sobre diâmetro", "en": "Rise over span"}, "is": "hd / w * 100", "unit": "%"},
+  {"id": "area", "name": {"pt": "Área coberta", "en": "Covered area"}, "is": "pi * w * w / 4", "unit": "m2"}
+ ]
+}

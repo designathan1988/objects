@@ -1,0 +1,37 @@
+{
+ "id": "ceiling_beams",
+ "name": {"pt": "Vigas aparentes", "en": "Beamed ceiling"},
+ "group": "build.finishes",
+ "place": "area",
+ "source": "Medidas de mercado: vigas aparentes de 10 x 20 a 20 x 35 cm a cada 60 cm a 1,50 m, forro de tábua por cima",
+ "box": ["w", "h", "d"],
+ "below": "cross && (way == 0 ? w : d) > 2.5 ? h * 0.36 : 0",
+ "mount": 2.4,
+ "rest": "ceiling",
+ "over": 0.004,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.5, "max": 16, "step": 0.001, "default": 4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.5, "max": 16, "step": 0.001, "default": 3.6, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura total", "en": "Total depth"}, "type": "length", "unit": "m", "min": 0.12, "max": 0.7, "step": 0.001, "default": 0.28, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "bw", "name": {"pt": "Largura da viga", "en": "Beam width"}, "type": "length", "unit": "m", "min": 0.06, "max": 0.35, "step": 0.005, "default": 0.12},
+  {"id": "gap", "name": {"pt": "Distância entre vigas", "en": "Beam spacing"}, "type": "length", "unit": "m", "min": 0.4, "max": 2, "step": 0.05, "default": 0.9},
+  {"id": "way", "name": {"pt": "Vigas", "en": "Beams"}, "type": "choice", "default": "z", "options": [{"id": "x", "name": {"pt": "Ao longo da largura", "en": "Along the width"}}, {"id": "z", "name": {"pt": "Ao longo do comprimento", "en": "Along the length"}}]},
+  {"id": "cross", "name": {"pt": "Viga principal", "en": "Main beam"}, "type": "switch", "default": true},
+  {"id": "wood", "name": {"pt": "Vigas", "en": "Beams"}, "type": "material", "kinds": ["wood", "stone", "paint"], "default": "oak_smoked"},
+  {"id": "board_m", "name": {"pt": "Forro entre as vigas", "en": "Boards between"}, "type": "material", "kinds": ["wood", "paint", "wall"], "default": "pine"}
+ ],
+ "let": [
+  {"id": "nb", "is": "max(2, round(((way == 0 ? d : w) - bw) / gap) + 1)"},
+  {"id": "nk", "is": "max(2, min(120, round((way == 0 ? w : d) / 0.14)))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["way == 0 ? w : bw", "h - 0.02", "way == 0 ? bw : d"], "at": ["way == 0 ? 0 : -w / 2 + bw / 2 + (w - bw) * i / (nb - 1)", 0, "way == 0 ? -d / 2 + bw / 2 + (d - bw) * i / (nb - 1) : 0"], "count": "nb", "round": 0.006, "hide": ["top"], "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["way == 0 ? w / nk - 0.0012 : w", 0.02, "way == 0 ? d : d / nk - 0.0012"], "at": ["way == 0 ? -w / 2 + w / nk * (i + 0.5) : 0", "h - 0.02", "way == 0 ? 0 : -d / 2 + d / nk * (i + 0.5)"], "count": "nk", "round": 0.002, "hide": ["top"], "material": "board_m", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.02, "d"], "at": [0, "h - 0.02", 0], "material": "board_m", "levels": [2, 2]},
+  {"shape": "box", "size": ["way == 0 ? bw * 1.5 : w", "h * 0.9", "way == 0 ? d : bw * 1.5"], "at": [0, "-h * 0.35", 0], "when": "cross && (way == 0 ? w : d) > 2.5", "round": 0.008, "material": "wood", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * d", "unit": "m2"},
+  {"id": "beams", "name": {"pt": "Vigas", "en": "Beams"}, "is": "nb", "unit": "count"}
+ ]
+}

@@ -5,6 +5,7 @@
  "place": "structure",
  "source": "ABNT NBR 9050 e NBR 7188: largura livre de 1,20 m ou mais, carga de multidão de 5 kN/m2, altura livre de 5,50 m sobre rodovia, guarda-corpo de 1,10 m",
  "box": ["w", "h + 1.14", "d"],
+ "below": "kind == 2 ? 0.1 : 0",
  "over": 0.1,
  "loose": true,
  "params": [
@@ -22,7 +23,7 @@
   {"id": "nb", "is": "min(160, round(w / 0.15))"},
   {"id": "nj", "is": "max(2, 2 * round(w / 2.6))"},
   {"id": "bh", "is": "kind == 0 ? 0.16 : min(clamp(w / 22, 0.2, 1), h - 0.2)"},
-  {"id": "rs", "is": "min(h * 0.55, w * 0.14)"},
+  {"id": "rs", "is": "max(0.06, min(min(h * 0.55, w * 0.14), h - bh - 0.1))"},
   {"id": "ra", "is": "(w * w * 0.9 / 4 + rs * rs) / (2 * rs)"},
   {"id": "aa", "is": "atan2(w * 0.4743, ra - rs)"}
  ],

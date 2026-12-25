@@ -1,0 +1,46 @@
+{
+ "id": "floor_raised",
+ "name": {"pt": "Piso elevado", "en": "Raised floor"},
+ "group": "build.finishes",
+ "place": "area",
+ "source": "ABNT NBR 11802: placa de 60 x 60 cm em aço com concreto leve, pedestal regulável de 7 a 60 cm ou mais, carga de 5 kN/m2",
+ "box": ["w", "h", "d"],
+ "over": 0.004,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.5, "max": 16, "step": 0.001, "default": 3, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.5, "max": 16, "step": 0.001, "default": 3, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.07, "max": 1.2, "step": 0.001, "default": 0.2, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "size", "name": {"pt": "Tamanho da placa", "en": "Panel size"}, "type": "length", "unit": "m", "min": 0.4, "max": 0.8, "step": 0.05, "default": 0.6},
+  {"id": "top", "name": {"pt": "Revestimento", "en": "Finish"}, "type": "choice", "default": "laminate", "options": [{"id": "laminate", "name": {"pt": "Laminado", "en": "Laminate"}}, {"id": "steel", "name": {"pt": "Aço nu", "en": "Bare steel"}}, {"id": "carpet", "name": {"pt": "Carpete", "en": "Carpet"}}]},
+  {"id": "grilles", "name": {"pt": "Placas perfuradas", "en": "Perforated panels"}, "type": "count", "unit": "count", "min": 0, "max": 6, "step": 1, "default": 1},
+  {"id": "cables", "name": {"pt": "Cabos por baixo", "en": "Cables underneath"}, "type": "switch", "default": true},
+  {"id": "stone", "name": {"pt": "Revestimento", "en": "Finish"}, "type": "material", "kinds": ["stone", "vinyl", "carpet", "wall"], "default": "wall_grey", "when": "top != 1"}
+ ],
+ "let": [
+  {"id": "k0", "is": "max(1, sqrt(w * d / (size * size) / 150))"},
+  {"id": "nx", "is": "max(1, round(w / (size * k0)))"},
+  {"id": "nz", "is": "max(1, round(d / (size * k0)))"},
+  {"id": "px", "is": "w / nx"},
+  {"id": "pz", "is": "d / nz"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["px - 0.002", 0.032, "pz - 0.002"], "at": ["-w / 2 + px * (i % nx + 0.5)", "h - 0.034", "-d / 2 + pz * (floor(i / nx) + 0.5)"], "count": "nx * nz", "round": 0.0015, "moves": "panels", "material": "steel", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.034, "d"], "at": [0, "h - 0.034", 0], "material": "steel", "levels": [2, 2]},
+  {"shape": "box", "size": ["px - 0.004", 0.002, "pz - 0.004"], "at": ["-w / 2 + px * (i % nx + 0.5)", "h - 0.002", "-d / 2 + pz * (floor(i / nx) + 0.5)"], "count": "top == 1 ? 0 : nx * nz", "hide": ["bottom"], "moves": "panels", "material": "stone", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.002, "d"], "at": [0, "h - 0.0005", 0], "when": "top != 1", "hide": ["bottom"], "material": "stone", "levels": [2, 2]},
+  {"shape": "cyl", "size": [0.011, "h - 0.034", 0.011], "at": ["-w / 2 + clamp(px * (i % (nx + 1)), 0.05, w - 0.05)", 0, "-d / 2 + clamp(pz * floor(i / (nx + 1)), 0.05, d - 0.05)"], "count": "min(400, (nx + 1) * (nz + 1))", "hide": ["top", "bottom"], "material": "galvanised", "levels": [0, 1]},
+  {"shape": "box", "size": [0.1, 0.004, 0.1], "at": ["-w / 2 + clamp(px * (i % (nx + 1)), 0.05, w - 0.05)", 0, "-d / 2 + clamp(pz * floor(i / (nx + 1)), 0.05, d - 0.05)"], "count": "min(400, (nx + 1) * (nz + 1))", "material": "galvanised", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "gx_", "is": "(floor(i / 40) * 2 + 1) % nx"}], "size": [0.05, 0.0008, 0.012], "at": ["-w / 2 + px * (gx_ + 0.5) + (i % 5 - 2) * px * 0.17", "h", "-d / 2 + pz * (0.5 + min(1, nz - 1)) + (floor(i / 5) % 8 - 3.5) * pz * 0.1"], "count": "min(grilles, ceil(nx / 2)) * 40", "hide": ["bottom", "left", "right", "front", "back"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "tube", "path": [["-w / 2 + 0.05", 0, 0], ["-w * 0.2", 0, "0.03 * (i - 2)"], ["w * 0.15", 0, "-0.02 * (i - 2)"], ["w / 2 - 0.05", 0, 0]], "at": [0, "0.012 + 0.004 * (i % 2)", "-d * 0.15 + 0.035 * i"], "radius": 0.007, "count": "cables ? 5 : 0", "pick": "i % 3", "bend": 0.1, "material": ["lacquer_blue", "safety_yellow", "rubber"], "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "panels", "name": {"pt": "Placas (duplo clique levanta uma)", "en": "Panels (double click lifts one)"}, "kind": "hinge", "axis": [1, 0, 0], "each": "nx * nz", "at": ["-w / 2 + px * (i % nx + 0.5)", "h - 0.034", "-d / 2 + pz * floor(i / nx)"], "open": -70, "seconds": 1}
+ ],
+ "anchors": [
+  {"id": "top", "kind": "surface", "at": [0, "h", 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * d", "unit": "m2"},
+  {"id": "pieces", "name": {"pt": "Peças", "en": "Pieces"}, "is": "nx * nz", "unit": "count"}
+ ]
+}

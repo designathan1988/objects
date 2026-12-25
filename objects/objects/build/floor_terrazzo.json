@@ -1,0 +1,39 @@
+{
+ "id": "floor_terrazzo",
+ "name": {"pt": "Granilite", "en": "Terrazzo floor"},
+ "group": "build.finishes",
+ "place": "area",
+ "source": "Medidas de mercado: granilite de 8 a 12 mm com juntas de latão ou plástico em quadros de até 1,20 x 1,20 m, polido em 3 etapas",
+ "box": ["w", "0.012", "d"],
+ "fixed": "y",
+ "over": 0.004,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.5, "max": 16, "step": 0.001, "default": 4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.5, "max": 16, "step": 0.001, "default": 4, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "tw", "name": {"pt": "Largura do quadro", "en": "Panel width"}, "type": "length", "unit": "m", "min": 0.5, "max": 2.4, "step": 0.05, "default": 1.0},
+  {"id": "td", "name": {"pt": "Comprimento do quadro", "en": "Panel length"}, "type": "length", "unit": "m", "min": 0.5, "max": 2.4, "step": 0.05, "default": 1.0},
+  {"id": "joint", "name": {"pt": "Largura do filete", "en": "Strip width"}, "type": "length", "unit": "m", "min": 0.002, "max": 0.01, "step": 0.001, "default": 0.003},
+  {"id": "pattern", "name": {"pt": "Desenho", "en": "Pattern"}, "type": "choice", "default": "border", "options": [{"id": "plain", "name": {"pt": "Liso", "en": "Plain"}}, {"id": "border", "name": {"pt": "Com faixa", "en": "With a border"}}, {"id": "check", "name": {"pt": "Xadrez", "en": "Chequered"}}]},
+  {"id": "stone", "name": {"pt": "Granilite", "en": "Terrazzo"}, "type": "material", "kinds": ["stone"], "default": "terrazzo_light"},
+  {"id": "second", "name": {"pt": "Segunda cor", "en": "Second colour"}, "type": "material", "kinds": ["stone"], "default": "terrazzo_green", "when": "pattern > 0"},
+  {"id": "strip", "name": {"pt": "Filete", "en": "Strip"}, "type": "material", "kinds": ["metal", "rubber"], "default": "brass"}
+ ],
+ "let": [
+  {"id": "t", "is": "0.012"},
+  {"id": "nx", "is": "max(1, round(w / tw))"},
+  {"id": "nz", "is": "max(1, round(d / td))"},
+  {"id": "px", "is": "w / nx"},
+  {"id": "pz", "is": "d / nz"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", "t", "d"], "at": [0, 0, 0], "joined": true, "hide": ["bottom"], "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["px", 0.0006, "pz"], "at": ["-w / 2 + px * (i % nx + 0.5)", "t", "-d / 2 + pz * (floor(i / nx) + 0.5)"], "count": "pattern == 2 ? min(400, nx * nz) : 0", "when": "(i % nx + floor(i / nx)) % 2 == 0", "hide": ["bottom", "left", "right", "front", "back"], "material": "second", "levels": [0, 2]},
+  {"shape": "box", "size": ["i < 2 ? w - 0.4 : 0.15", 0.0006, "i < 2 ? 0.15 : d - 0.7"], "at": ["i < 2 ? 0 : (i == 2 ? -1 : 1) * (w / 2 - 0.275)", "t", "i < 2 ? (i == 0 ? -1 : 1) * (d / 2 - 0.275) : 0"], "count": "pattern == 1 && min(w, d) > 1.2 ? 4 : 0", "hide": ["bottom", "left", "right", "front", "back"], "material": "second", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.0008, "joint"], "at": [0, "t", "-d / 2 + pz * (i + 1)"], "count": "nz - 1", "hide": ["left", "right", "bottom"], "material": "strip", "levels": [0, 1]},
+  {"shape": "box", "size": ["joint", 0.0008, "d"], "at": ["-w / 2 + px * (i + 1)", "t", 0], "count": "nx - 1", "hide": ["front", "back", "bottom"], "material": "strip", "levels": [0, 1]}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * d", "unit": "m2"},
+  {"id": "strips", "name": {"pt": "Filete no total", "en": "Strip in all"}, "is": "(nx - 1) * d + (nz - 1) * w", "unit": "m"}
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "id": "roof_flat",
+ "name": {"pt": "Laje plana", "en": "Flat roof"},
+ "group": "build.roofs",
+ "place": "roof",
+ "source": "ABNT NBR 9575 e NBR 6118: caimento de 1 a 2% para o ralo, manta, isolante e proteção mecânica de 3 cm, platibanda de 20 a 60 cm com rufo",
+ "box": ["w", "h", "d"],
+ "over": 0.021,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura (sem o beiral)", "en": "Width (without eaves)"}, "type": "length", "unit": "m", "min": 2, "max": 24, "step": 0.001, "default": 6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade (sem o beiral)", "en": "Depth (without eaves)"}, "type": "length", "unit": "m", "min": 2, "max": 24, "step": 0.001, "default": 5, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura total", "en": "Total height"}, "type": "length", "unit": "m", "min": 0.25, "max": 1.6, "step": 0.001, "default": 0.55, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "t", "name": {"pt": "Espessura da laje", "en": "Slab thickness"}, "type": "length", "unit": "m", "min": 0.08, "max": 0.4, "step": 0.005, "default": 0.15},
+  {"id": "edge", "name": {"pt": "Espessura da platibanda", "en": "Parapet thickness"}, "type": "length", "unit": "m", "min": 0.1, "max": 0.4, "step": 0.005, "default": 0.15},
+  {"id": "top", "name": {"pt": "Acabamento", "en": "Finish"}, "type": "choice", "default": "screed", "options": [{"id": "screed", "name": {"pt": "Proteção de concreto", "en": "Screed"}}, {"id": "gravel", "name": {"pt": "Pedrisco", "en": "Gravel"}}, {"id": "membrane", "name": {"pt": "Manta branca", "en": "White membrane"}}]},
+  {"id": "drains", "name": {"pt": "Ralos", "en": "Drains"}, "type": "count", "unit": "count", "min": 1, "max": 6, "step": 1, "default": 2},
+  {"id": "body", "name": {"pt": "Platibanda e laje", "en": "Parapet and slab"}, "type": "material", "kinds": ["wall", "stone", "masonry"], "default": "wall_render"},
+  {"id": "stone", "name": {"pt": "Rufo", "en": "Coping"}, "type": "material", "kinds": ["metal", "stone", "paint"], "default": "galvanised"}
+ ],
+ "let": [
+  {"id": "tt", "is": "min(t, h - 0.12)"},
+  {"id": "nx", "is": "max(1, round(w / 2))"},
+  {"id": "nz", "is": "max(1, round(d / 2))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", "tt", "d"], "at": [0, 0, 0], "joined": true, "hide": ["top"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 2 * edge", 0.05, "d - 2 * edge"], "at": [0, "tt", 0], "when": "top == 0", "hide": ["left", "right", "front", "back", "bottom"], "joined": true, "material": "concrete_fair", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 2 * edge", 0.05, "d - 2 * edge"], "at": [0, "tt", 0], "when": "top == 1", "hide": ["left", "right", "front", "back", "bottom"], "joined": true, "material": "gravel", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 2 * edge", 0.05, "d - 2 * edge"], "at": [0, "tt", 0], "when": "top == 2", "hide": ["left", "right", "front", "back", "bottom"], "joined": true, "material": "alu_white", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", "h - tt - 0.03", "edge"], "at": [0, "tt", "(i == 0 ? -1 : 1) * (d - edge) / 2"], "count": 2, "joined": true, "hide": ["bottom"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["edge", "h - tt - 0.03", "d - 2 * edge"], "at": ["(i == 0 ? -1 : 1) * (w - edge) / 2", "tt", 0], "count": 2, "joined": true, "hide": ["bottom", "front", "back"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w + 0.04", 0.03, "edge + 0.04"], "at": [0, "h - 0.03", "(i == 0 ? -1 : 1) * (d - edge) / 2"], "count": 2, "round": 0.003, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["edge + 0.04", 0.03, "d - 2 * edge"], "at": ["(i == 0 ? -1 : 1) * (w - edge) / 2", "h - 0.03", 0], "count": 2, "round": 0.003, "hide": ["front", "back"], "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 2 * edge", 0.002, 0.012], "at": [0, "tt + 0.0495", "-d / 2 + edge + (d - 2 * edge) * (i + 1) / nz"], "count": "top == 0 ? nz - 1 : 0", "hide": ["bottom"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": [0.012, 0.002, "d - 2 * edge"], "at": ["-w / 2 + edge + (w - 2 * edge) * (i + 1) / nx", "tt + 0.0495", 0], "count": "top == 0 ? nx - 1 : 0", "hide": ["bottom"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "lathe", "points": [[0.01, 0], [0.09, 0], [0.09, 0.012], [0.06, 0.05], [0.01, 0.06]], "at": ["-w / 2 + edge + 0.25 + (w - 2 * edge - 0.5) * (drains == 1 ? 0.5 : i / max(1, drains - 1))", "tt + 0.045", "d / 2 - edge - 0.25"], "count": "drains", "material": "steel", "levels": [0, 1]}
+ ],
+ "anchors": [
+  {"id": "top", "kind": "surface", "at": [0, "tt + 0.05", 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * d", "unit": "m2"}
+ ]
+}

@@ -1734,6 +1734,380 @@
    "picture": "objects/pictures/wall_handrail.png"
   },
   {
+   "id": "eaves",
+   "name": {
+    "pt": "Beiral",
+    "en": "Eaves"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/eaves.json",
+   "picture": "objects/pictures/eaves.png"
+  },
+  {
+   "id": "fascia",
+   "name": {
+    "pt": "Testeira",
+    "en": "Fascia"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/fascia.json",
+   "picture": "objects/pictures/fascia.png"
+  },
+  {
+   "id": "ridge",
+   "name": {
+    "pt": "Cumeeira",
+    "en": "Ridge"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/ridge.json",
+   "picture": "objects/pictures/ridge.png"
+  },
+  {
+   "id": "roof_barrel",
+   "name": {
+    "pt": "Abóbada de berço",
+    "en": "Barrel vault"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/roof_barrel.json",
+   "picture": "objects/pictures/roof_barrel.png"
+  },
+  {
+   "id": "roof_butterfly",
+   "name": {
+    "pt": "Telhado borboleta",
+    "en": "Butterfly roof"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/roof_butterfly.json",
+   "picture": "objects/pictures/roof_butterfly.png"
+  },
+  {
+   "id": "roof_cone",
+   "name": {
+    "pt": "Cobertura cônica",
+    "en": "Conical roof"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/roof_cone.json",
+   "picture": "objects/pictures/roof_cone.png"
+  },
+  {
+   "id": "roof_dome",
+   "name": {
+    "pt": "Cúpula",
+    "en": "Dome"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/roof_dome.json",
+   "picture": "objects/pictures/roof_dome.png"
+  },
+  {
+   "id": "roof_flat",
+   "name": {
+    "pt": "Laje plana",
+    "en": "Flat roof"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/roof_flat.json",
+   "picture": "objects/pictures/roof_flat.png"
+  },
+  {
+   "id": "roof_gable",
+   "name": {
+    "pt": "Duas águas",
+    "en": "Gable roof"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/roof_gable.json",
+   "picture": "objects/pictures/roof_gable.png"
+  },
+  {
+   "id": "roof_glass",
+   "name": {
+    "pt": "Cobertura de vidro",
+    "en": "Glass roof"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/roof_glass.json",
+   "picture": "objects/pictures/roof_glass.png"
+  },
+  {
+   "id": "roof_green",
+   "name": {
+    "pt": "Telhado verde",
+    "en": "Green roof"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/roof_green.json",
+   "picture": "objects/pictures/roof_green.png"
+  },
+  {
+   "id": "roof_hip",
+   "name": {
+    "pt": "Quatro águas",
+    "en": "Hip roof"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/roof_hip.json",
+   "picture": "objects/pictures/roof_hip.png"
+  },
+  {
+   "id": "roof_mansard",
+   "name": {
+    "pt": "Mansarda",
+    "en": "Mansard roof"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/roof_mansard.json",
+   "picture": "objects/pictures/roof_mansard.png"
+  },
+  {
+   "id": "roof_onion",
+   "name": {
+    "pt": "Cúpula bulbosa",
+    "en": "Onion dome"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/roof_onion.json",
+   "picture": "objects/pictures/roof_onion.png"
+  },
+  {
+   "id": "roof_ribbed",
+   "name": {
+    "pt": "Abóbada nervurada",
+    "en": "Ribbed vault"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/roof_ribbed.json",
+   "picture": "objects/pictures/roof_ribbed.png"
+  },
+  {
+   "id": "roof_sawtooth",
+   "name": {
+    "pt": "Dente de serra",
+    "en": "Sawtooth roof"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/roof_sawtooth.json",
+   "picture": "objects/pictures/roof_sawtooth.png"
+  },
+  {
+   "id": "roof_shed",
+   "name": {
+    "pt": "Uma água",
+    "en": "Shed roof"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/roof_shed.json",
+   "picture": "objects/pictures/roof_shed.png"
+  },
+  {
+   "id": "roof_terrace",
+   "name": {
+    "pt": "Terraço",
+    "en": "Roof terrace"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/roof_terrace.json",
+   "picture": "objects/pictures/roof_terrace.png"
+  },
+  {
+   "id": "ceiling_beams",
+   "name": {
+    "pt": "Vigas aparentes",
+    "en": "Beamed ceiling"
+   },
+   "group": "build.finishes",
+   "place": "area",
+   "path": "objects/objects/build/ceiling_beams.json",
+   "picture": "objects/pictures/ceiling_beams.png"
+  },
+  {
+   "id": "ceiling_board",
+   "name": {
+    "pt": "Forro liso",
+    "en": "Plasterboard ceiling"
+   },
+   "group": "build.finishes",
+   "place": "area",
+   "path": "objects/objects/build/ceiling_board.json",
+   "picture": "objects/pictures/ceiling_board.png"
+  },
+  {
+   "id": "ceiling_cove",
+   "name": {
+    "pt": "Sanca iluminada",
+    "en": "Lit cove ceiling"
+   },
+   "group": "build.finishes",
+   "place": "area",
+   "path": "objects/objects/build/ceiling_cove.json",
+   "picture": "objects/pictures/ceiling_cove.png"
+  },
+  {
+   "id": "ceiling_modular",
+   "name": {
+    "pt": "Forro modular",
+    "en": "Suspended tile ceiling"
+   },
+   "group": "build.finishes",
+   "place": "area",
+   "path": "objects/objects/build/ceiling_modular.json",
+   "picture": "objects/pictures/ceiling_modular.png"
+  },
+  {
+   "id": "ceiling_slats",
+   "name": {
+    "pt": "Forro ripado",
+    "en": "Slatted ceiling"
+   },
+   "group": "build.finishes",
+   "place": "area",
+   "path": "objects/objects/build/ceiling_slats.json",
+   "picture": "objects/pictures/ceiling_slats.png"
+  },
+  {
+   "id": "ceiling_wood",
+   "name": {
+    "pt": "Forro de madeira",
+    "en": "Timber ceiling"
+   },
+   "group": "build.finishes",
+   "place": "area",
+   "path": "objects/objects/build/ceiling_wood.json",
+   "picture": "objects/pictures/ceiling_wood.png"
+  },
+  {
+   "id": "floor_carpet",
+   "name": {
+    "pt": "Carpete",
+    "en": "Carpet"
+   },
+   "group": "build.finishes",
+   "place": "area",
+   "path": "objects/objects/build/floor_carpet.json",
+   "picture": "objects/pictures/floor_carpet.png"
+  },
+  {
+   "id": "floor_porcelain",
+   "name": {
+    "pt": "Porcelanato",
+    "en": "Porcelain floor"
+   },
+   "group": "build.finishes",
+   "place": "area",
+   "path": "objects/objects/build/floor_porcelain.json",
+   "picture": "objects/pictures/floor_porcelain.png"
+  },
+  {
+   "id": "floor_raised",
+   "name": {
+    "pt": "Piso elevado",
+    "en": "Raised floor"
+   },
+   "group": "build.finishes",
+   "place": "area",
+   "path": "objects/objects/build/floor_raised.json",
+   "picture": "objects/pictures/floor_raised.png"
+  },
+  {
+   "id": "floor_stone",
+   "name": {
+    "pt": "Piso de pedra",
+    "en": "Stone floor"
+   },
+   "group": "build.finishes",
+   "place": "area",
+   "path": "objects/objects/build/floor_stone.json",
+   "picture": "objects/pictures/floor_stone.png"
+  },
+  {
+   "id": "floor_tactile",
+   "name": {
+    "pt": "Piso tátil",
+    "en": "Tactile paving"
+   },
+   "group": "build.finishes",
+   "place": "area",
+   "path": "objects/objects/build/floor_tactile.json",
+   "picture": "objects/pictures/floor_tactile.png"
+  },
+  {
+   "id": "floor_terrazzo",
+   "name": {
+    "pt": "Granilite",
+    "en": "Terrazzo floor"
+   },
+   "group": "build.finishes",
+   "place": "area",
+   "path": "objects/objects/build/floor_terrazzo.json",
+   "picture": "objects/pictures/floor_terrazzo.png"
+  },
+  {
+   "id": "floor_tile",
+   "name": {
+    "pt": "Piso cerâmico",
+    "en": "Ceramic floor"
+   },
+   "group": "build.finishes",
+   "place": "area",
+   "path": "objects/objects/build/floor_tile.json",
+   "picture": "objects/pictures/floor_tile.png"
+  },
+  {
+   "id": "floor_vinyl",
+   "name": {
+    "pt": "Piso vinílico",
+    "en": "Vinyl floor"
+   },
+   "group": "build.finishes",
+   "place": "area",
+   "path": "objects/objects/build/floor_vinyl.json",
+   "picture": "objects/pictures/floor_vinyl.png"
+  },
+  {
+   "id": "floor_wood",
+   "name": {
+    "pt": "Piso de madeira",
+    "en": "Timber floor"
+   },
+   "group": "build.finishes",
+   "place": "area",
+   "path": "objects/objects/build/floor_wood.json",
+   "picture": "objects/pictures/floor_wood.png"
+  },
+  {
+   "id": "wall_tiles",
+   "name": {
+    "pt": "Azulejo",
+    "en": "Wall tiles"
+   },
+   "group": "build.finishes",
+   "place": "area",
+   "path": "objects/objects/build/wall_tiles.json",
+   "picture": "objects/pictures/wall_tiles.png"
+  },
+  {
    "id": "edging",
    "name": {
     "pt": "Guia de jardim",

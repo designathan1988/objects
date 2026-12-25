@@ -1,0 +1,41 @@
+{
+ "id": "floor_stone",
+ "name": {"pt": "Piso de pedra", "en": "Stone floor"},
+ "group": "build.finishes",
+ "place": "area",
+ "source": "Medidas de mercado: pedra de 2 a 3 cm: placa serrada de 30 a 60 cm, caco com junta de 1 a 2 cm, paralelepípedo de 10 x 10 x 20 cm",
+ "box": ["w", "0.03", "d"],
+ "fixed": "y",
+ "over": 0.01,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.5, "max": 16, "step": 0.001, "default": 4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.5, "max": 16, "step": 0.001, "default": 4, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "cut_", "name": {"pt": "Corte", "en": "Cut"}, "type": "choice", "default": "crazy", "options": [{"id": "crazy", "name": {"pt": "Cacos", "en": "Crazy paving"}}, {"id": "sawn", "name": {"pt": "Placas serradas", "en": "Sawn slabs"}}, {"id": "mixed", "name": {"pt": "Tamanhos misturados", "en": "Random sizes"}}]},
+  {"id": "size", "name": {"pt": "Tamanho da pedra", "en": "Stone size"}, "type": "length", "unit": "m", "min": 0.2, "max": 1.2, "step": 0.05, "default": 0.45},
+  {"id": "joint", "name": {"pt": "Junta", "en": "Joint"}, "type": "length", "unit": "m", "min": 0.001, "max": 0.02, "step": 0.001, "default": 0.012},
+  {"id": "stone", "name": {"pt": "Pedra", "en": "Stone"}, "type": "material", "kinds": ["stone", "paving"], "default": "travertine"},
+  {"id": "second", "name": {"pt": "Segunda pedra", "en": "Second stone"}, "type": "material", "kinds": ["stone", "paving"], "default": "granite_beige"},
+  {"id": "mix", "name": {"pt": "Quanto da segunda", "en": "Share of the second"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.3},
+  {"id": "grout", "name": {"pt": "Rejunte", "en": "Grout"}, "type": "material", "kinds": ["grout"], "default": "grout_grey"}
+ ],
+ "let": [
+  {"id": "k0", "is": "max(1, sqrt(w * d / (size * size) / 215))"},
+  {"id": "nx", "is": "max(1, round(w / (size * k0)))"},
+  {"id": "nz", "is": "max(1, round(d / (size * k0)))"},
+  {"id": "cx", "is": "w / nx"},
+  {"id": "cz", "is": "d / nz"},
+  {"id": "jj", "is": "joint / 2"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", 0.026, "d"], "at": [0, 0, 0], "hide": ["bottom"], "material": "grout", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.03], "points": [["-cx * (0.46 + 0.03 * rand(i * 9)) + jj", "-cz * (0.46 + 0.03 * rand(i * 9 + 1)) + jj"], ["cx * (0.24 * rand(i * 9 + 2) - 0.12)", "-cz * 0.5 + jj"], ["cx * (0.46 + 0.03 * rand(i * 9 + 3)) - jj", "-cz * (0.44 + 0.05 * rand(i * 9 + 4)) + jj"], ["cx * 0.5 - jj", "cz * (0.3 * rand(i * 9 + 5) - 0.15)"], ["cx * (0.45 + 0.04 * rand(i * 9 + 6)) - jj", "cz * (0.46 + 0.03 * rand(i * 9 + 7)) - jj"], ["-cx * (0.44 + 0.05 * rand(i * 9 + 8)) + jj", "cz * (0.46 + 0.03 * rand(i * 9)) - jj"]], "at": ["-w / 2 + cx * (i % nx + 0.5)", "(0.03) / 2", "-d / 2 + cz * (floor(i / nx) + 0.5)"], "turn": [-90, 0, 0], "count": "cut_ == 0 ? nx * nz : 0", "when": "rand(i + 700) >= mix", "material": "stone", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.03], "points": [["-cx * (0.46 + 0.03 * rand(i * 9)) + jj", "-cz * (0.46 + 0.03 * rand(i * 9 + 1)) + jj"], ["cx * (0.24 * rand(i * 9 + 2) - 0.12)", "-cz * 0.5 + jj"], ["cx * (0.46 + 0.03 * rand(i * 9 + 3)) - jj", "-cz * (0.44 + 0.05 * rand(i * 9 + 4)) + jj"], ["cx * 0.5 - jj", "cz * (0.3 * rand(i * 9 + 5) - 0.15)"], ["cx * (0.45 + 0.04 * rand(i * 9 + 6)) - jj", "cz * (0.46 + 0.03 * rand(i * 9 + 7)) - jj"], ["-cx * (0.44 + 0.05 * rand(i * 9 + 8)) + jj", "cz * (0.46 + 0.03 * rand(i * 9)) - jj"]], "at": ["-w / 2 + cx * (i % nx + 0.5)", "(0.03) / 2", "-d / 2 + cz * (floor(i / nx) + 0.5)"], "turn": [-90, 0, 0], "count": "cut_ == 0 ? nx * nz : 0", "when": "rand(i + 700) < mix", "material": "second", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "q", "is": "cut_ == 1 ? i : floor(i / 2)"}, {"id": "c_", "is": "q % nx"}, {"id": "r_", "is": "floor(q / nx)"}, {"id": "s_", "is": "0.3 + 0.4 * rand(q + 50)"}], "size": ["cut_ == 1 ? cx - joint : i % 2 == 0 ? cx * s_ - joint : cx * (1 - s_) - joint", 0.03, "cz - joint"], "at": ["-w / 2 + cx * c_ + (cut_ == 1 ? cx / 2 : i % 2 == 0 ? cx * s_ / 2 : cx * s_ + cx * (1 - s_) / 2)", 0, "-d / 2 + cz * (r_ + 0.5)"], "count": "cut_ == 1 ? nx * nz : cut_ == 2 ? nx * nz * 2 : 0", "when": "rand(i + 700) >= mix", "round": 0.002, "hide": ["bottom"], "material": "stone", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "q", "is": "cut_ == 1 ? i : floor(i / 2)"}, {"id": "c_", "is": "q % nx"}, {"id": "r_", "is": "floor(q / nx)"}, {"id": "s_", "is": "0.3 + 0.4 * rand(q + 50)"}], "size": ["cut_ == 1 ? cx - joint : i % 2 == 0 ? cx * s_ - joint : cx * (1 - s_) - joint", 0.03, "cz - joint"], "at": ["-w / 2 + cx * c_ + (cut_ == 1 ? cx / 2 : i % 2 == 0 ? cx * s_ / 2 : cx * s_ + cx * (1 - s_) / 2)", 0, "-d / 2 + cz * (r_ + 0.5)"], "count": "cut_ == 1 ? nx * nz : cut_ == 2 ? nx * nz * 2 : 0", "when": "rand(i + 700) < mix", "round": 0.002, "hide": ["bottom"], "material": "second", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.029, "d"], "at": [0, 0, 0], "hide": ["bottom"], "material": "stone", "levels": [2, 2]}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * d", "unit": "m2"},
+  {"id": "pieces", "name": {"pt": "Peças", "en": "Pieces"}, "is": "cut_ == 2 ? nx * nz * 2 : nx * nz", "unit": "count"}
+ ]
+}

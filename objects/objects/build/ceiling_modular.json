@@ -1,0 +1,43 @@
+{
+ "id": "ceiling_modular",
+ "name": {"pt": "Forro modular", "en": "Suspended tile ceiling"},
+ "group": "build.finishes",
+ "place": "area",
+ "source": "Medidas de mercado: placa mineral de 62,5 x 62,5 cm ou 62,5 x 1,25 m, perfil T de 24 mm, luminária de encaixe a cada 2 ou 3 módulos, rebaixo de 15 cm ou mais",
+ "box": ["w", "h", "d"],
+ "mount": 2.5,
+ "rest": "ceiling",
+ "over": 0.004,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.5, "max": 16, "step": 0.001, "default": 3.75, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.5, "max": 16, "step": 0.001, "default": 3.75, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do rebaixo", "en": "Drop"}, "type": "length", "unit": "m", "min": 0.08, "max": 0.8, "step": 0.001, "default": 0.2, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "size", "name": {"pt": "Largura da placa", "en": "Tile width"}, "type": "length", "unit": "m", "min": 0.3, "max": 1.25, "step": 0.005, "default": 0.625},
+  {"id": "shape", "name": {"pt": "Placa", "en": "Tile"}, "type": "choice", "default": "square", "options": [{"id": "square", "name": {"pt": "Quadrada", "en": "Square"}}, {"id": "long", "name": {"pt": "Dupla", "en": "Double"}}]},
+  {"id": "every", "name": {"pt": "Uma luminária a cada (0 = sem)", "en": "One light panel in (0 = none)"}, "type": "count", "unit": "count", "min": 0, "max": 6, "step": 1, "default": 3},
+  {"id": "front", "name": {"pt": "Placa", "en": "Tile"}, "type": "material", "kinds": ["wall", "wood", "metal", "paint"], "default": "ceiling_mineral"},
+  {"id": "metal", "name": {"pt": "Perfis", "en": "Grid"}, "type": "material", "kinds": ["metal", "paint"], "default": "alu_white"}
+ ],
+ "let": [
+  {"id": "k0", "is": "max(1, sqrt(w * d / (size * size * (shape + 1)) / 190))"},
+  {"id": "e_", "is": "max(1, every)"},
+  {"id": "nx", "is": "max(1, round(w / (size * k0)))"},
+  {"id": "nz", "is": "max(1, round(d / (size * k0 * (shape + 1))))"},
+  {"id": "px", "is": "w / nx"},
+  {"id": "pz", "is": "d / nz"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["px - 0.022", 0.012, "pz - 0.022"], "at": ["-w / 2 + px * (i % nx + 0.5)", 0.002, "-d / 2 + pz * (floor(i / nx) + 0.5)"], "count": "nx * nz", "when": "every == 0 || !((i % nx) % e_ == floor(e_ / 2) && floor(i / nx) % e_ == floor(e_ / 2))", "hide": ["left", "right", "front", "back"], "material": "front", "levels": [0, 2]},
+  {"shape": "box", "size": ["px - 0.022", 0.03, "pz - 0.022"], "at": ["-w / 2 + px * (i % nx + 0.5)", 0.001, "-d / 2 + pz * (floor(i / nx) + 0.5)"], "count": "every > 0 ? nx * nz : 0", "when": "(i % nx) % e_ == floor(e_ / 2) && floor(i / nx) % e_ == floor(e_ / 2)", "hide": ["left", "right", "front", "back"], "material": "lamp_strip", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.03, 0.024], "at": [0, 0, "-d / 2 + clamp(pz * i, 0.012, d - 0.012)"], "count": "nz + 1", "hide": ["left", "right"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.024, 0.03, "d"], "at": ["-w / 2 + clamp(px * i, 0.012, w - 0.012)", 0.0002, 0], "count": "nx + 1", "hide": ["front", "back"], "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.002, "h - 0.03", 0.002], "at": ["-w / 2 + px * (i % (nx + 1))", 0.03, "-d / 2 + pz * floor(i / (nx + 1))"], "count": "min(200, (nx + 1) * (nz + 1))", "hide": ["top", "bottom"], "material": "steel", "levels": [0, 0]}
+ ],
+ "lights": [
+  {"at": ["-w / 2 + w * (i % 2 + 0.5) / 2", -0.02, "-d / 2 + d * (floor(i / 2) + 0.5) / 2"], "lumens": 2400, "kelvin": 4000, "count": "every > 0 ? 4 : 0"}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * d", "unit": "m2"},
+  {"id": "pieces", "name": {"pt": "Peças", "en": "Pieces"}, "is": "nx * nz", "unit": "count"}
+ ]
+}

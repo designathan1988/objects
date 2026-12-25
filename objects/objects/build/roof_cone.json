@@ -1,0 +1,34 @@
+{
+ "id": "roof_cone",
+ "name": {"pt": "Cobertura cônica", "en": "Conical roof"},
+ "group": "build.roofs",
+ "place": "roof",
+ "source": "Referência: torre e quiosque; inclinação de 45 a 70 graus em ardósia, 40 a 50 graus em sapê",
+ "box": ["ww", "h", "ww"],
+ "below": 0.05,
+ "over": "max(0.33, w * 0.16)",
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Diâmetro", "en": "Diameter"}, "type": "length", "unit": "m", "min": 1, "max": 16, "step": 0.001, "default": 4, "handle": {"axis": "r", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do telhado", "en": "Roof height"}, "type": "length", "unit": "m", "min": 0.5, "max": 14, "step": 0.001, "default": 3.6, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "eave", "name": {"pt": "Beiral", "en": "Eaves"}, "type": "length", "unit": "m", "min": 0, "max": 1.2, "step": 0.05, "default": 0.35},
+  {"id": "flare", "name": {"pt": "Curva na barra", "en": "Flare at the foot"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.4},
+  {"id": "top", "name": {"pt": "No alto", "en": "At the top"}, "type": "choice", "default": "ball", "options": [{"id": "none", "name": {"pt": "Nada", "en": "Nothing"}}, {"id": "ball", "name": {"pt": "Esfera e ponta", "en": "Ball and spike"}}]},
+  {"id": "rafters_on", "name": {"pt": "Caibros por baixo", "en": "Rafters underneath"}, "type": "switch", "default": true},
+  {"id": "tile", "name": {"pt": "Cobertura", "en": "Covering"}, "type": "material", "kinds": ["roofing", "sheet", "metal", "stone", "wall", "tile"], "default": "roof_slate"},
+  {"id": "wood", "name": {"pt": "Madeira", "en": "Timber"}, "type": "material", "kinds": ["wood", "paint"], "default": "oak_smoked"},
+  {"id": "metal", "name": {"pt": "Remate", "en": "Finial"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass"}
+ ],
+ "let": [
+  {"id": "ww", "is": "w + 2 * eave"},
+  {"id": "nr", "is": "clamp(round(ww * 3.14 / 0.9), 8, 40)"}
+ ],
+ "parts": [
+  {"shape": "lathe", "points": [["ww / 2 - 0.04", 0], ["ww / 2", 0], ["ww / 2", 0.05], ["ww * (0.5 - 0.10) - flare * ww * 0.03", "h * 0.2 - flare * h * 0.075"], ["ww * 0.3 - flare * ww * 0.035", "h * 0.4 - flare * h * 0.05"], ["ww * 0.15 - flare * ww * 0.02", "h * 0.7"], [0.012, "h"], [0, "h"], [0, "h - 0.1"], ["ww * 0.15 - flare * ww * 0.02 - 0.03", "h * 0.7 - 0.1"], ["ww * 0.3 - flare * ww * 0.035 - 0.04", "h * 0.4 - flare * h * 0.05 - 0.09"], ["ww * 0.4 - flare * ww * 0.03 - 0.03", "h * 0.2 - flare * h * 0.075 - 0.07"], ["ww / 2 - 0.04", 0]], "at": [0, 0, 0], "material": "tile", "levels": [0, 2]},
+  {"shape": "tube", "path": [["ww / 2 - 0.1", -0.01, 0], ["ww * 0.4 - flare * ww * 0.03 - 0.06", "h * 0.2 - flare * h * 0.075 - 0.12", 0], ["ww * 0.3 - flare * ww * 0.035 - 0.08", "h * 0.4 - flare * h * 0.05 - 0.15", 0], [0.03, "h - 0.3", 0]], "at": [0, 0, 0], "radius": 0.03, "section": "square", "turn": [0, "i * 360 / nr", 0], "count": "rafters_on && h > 1 ? nr : 0", "material": "wood", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0, 0], ["clamp(w * 0.03, 0.06, 0.5) * 1.1", 0], ["clamp(w * 0.03, 0.06, 0.5) * 0.5", "clamp(w * 0.03, 0.06, 0.5) * 0.5"], ["clamp(w * 0.03, 0.06, 0.5) * 0.45", "clamp(w * 0.03, 0.06, 0.5) * 0.8"], ["clamp(w * 0.03, 0.06, 0.5) * 0.9", "clamp(w * 0.03, 0.06, 0.5) * 1.4"], ["clamp(w * 0.03, 0.06, 0.5) * 0.9", "clamp(w * 0.03, 0.06, 0.5) * 1.9"], ["clamp(w * 0.03, 0.06, 0.5) * 0.3", "clamp(w * 0.03, 0.06, 0.5) * 2.6"], ["clamp(w * 0.03, 0.06, 0.5) * 0.08", "clamp(w * 0.03, 0.06, 0.5) * 5"], [0, "clamp(w * 0.03, 0.06, 0.5) * 5"]], "at": [0, "h - 0.02", 0], "when": "top == 1", "material": "metal", "levels": [0, 1]}
+ ],
+ "facts": [
+  {"id": "pitch", "name": {"pt": "Inclinação média", "en": "Mean pitch"}, "is": "atan2(h, ww / 2)", "unit": "deg"}
+ ]
+}

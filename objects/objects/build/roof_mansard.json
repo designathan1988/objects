@@ -1,0 +1,60 @@
+{
+ "id": "roof_mansard",
+ "name": {"pt": "Mansarda", "en": "Mansard roof"},
+ "group": "build.roofs",
+ "place": "roof",
+ "source": "Referência clássica: água de baixo com 60 a 75 graus, água de cima com 15 a 30 graus, quebra a 2/3 da altura",
+ "box": ["ww", "h", "dd"],
+ "below": 0.03,
+ "over": 0.2,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura (sem o beiral)", "en": "Width (without eaves)"}, "type": "length", "unit": "m", "min": 3, "max": 24, "step": 0.001, "default": 8, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade (sem o beiral)", "en": "Depth (without eaves)"}, "type": "length", "unit": "m", "min": 3, "max": 24, "step": 0.001, "default": 7, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do telhado", "en": "Roof height"}, "type": "length", "unit": "m", "min": 1.6, "max": 8, "step": 0.001, "default": 3.2, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "break_", "name": {"pt": "Altura da quebra", "en": "Height of the break"}, "type": "ratio", "unit": "ratio", "min": 0.4, "max": 0.9, "step": 0.05, "default": 0.72},
+  {"id": "inset", "name": {"pt": "Recuo da água de baixo", "en": "Lower slope set-back"}, "type": "length", "unit": "m", "min": 0.2, "max": 2.5, "step": 0.05, "default": 0.7},
+  {"id": "eave", "name": {"pt": "Beiral", "en": "Eaves"}, "type": "length", "unit": "m", "min": 0, "max": 0.8, "step": 0.05, "default": 0.25},
+  {"id": "gutter", "name": {"pt": "Calha e condutor", "en": "Gutter"}, "type": "switch", "default": true},
+  {"id": "tile", "name": {"pt": "Telha", "en": "Covering material"}, "type": "material", "kinds": ["roofing", "sheet", "metal"], "default": "roof_slate"},
+  {"id": "body", "name": {"pt": "Cimalha", "en": "Cornice"}, "type": "material", "kinds": ["stone", "wood", "paint", "wall"], "default": "concrete_fair"},
+  {"id": "metal_g", "name": {"pt": "Calha", "en": "Gutter"}, "type": "material", "kinds": ["metal", "paint"], "default": "alu_white", "when": "gutter"}
+ ],
+ "let": [
+  {"id": "ww", "is": "w + 2 * eave"},
+  {"id": "dd", "is": "d + 2 * eave"},
+  {"id": "hb", "is": "h * break_"},
+  {"id": "st", "is": "min(inset, min(ww, dd) * 0.3)"},
+  {"id": "p1", "is": "atan2(hb - 0.1, st)"},
+  {"id": "s1", "is": "sqrt((hb - 0.1) * (hb - 0.1) + st * st)"},
+  {"id": "w2", "is": "ww - 2 * st"},
+  {"id": "d2", "is": "dd - 2 * st"},
+  {"id": "mm", "is": "min(w2, d2) / 2"},
+  {"id": "rx", "is": "max(0.004, w2 / 2 - mm)"},
+  {"id": "rz", "is": "max(0.004, d2 / 2 - mm)"},
+  {"id": "p2", "is": "atan2(h - 0.05 - hb, mm)"},
+  {"id": "s2", "is": "sqrt((h - 0.05 - hb) * (h - 0.05 - hb) + mm * mm)"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": ["0.07"], "points": [["-(ww) / 2", 0], ["(ww) / 2", 0], ["(ww) / 2 - st", "s1"], ["-((ww) / 2 - st)", "s1"]], "at": ["(0) - sin(0) * (0.07) / 2 * sin(p1)", "(0.1) - (0.07) / 2 * cos(p1)", "(dd / 2) - cos(0) * (0.07) / 2 * sin(p1)"], "turn": ["(p1) - 90", "0", 0], "fit": true, "material": "tile", "levels": [0, 2]},
+  {"shape": "prism", "size": ["0.07"], "points": [["-(ww) / 2", 0], ["(ww) / 2", 0], ["(ww) / 2 - st", "s1"], ["-((ww) / 2 - st)", "s1"]], "at": ["(0) - sin(180) * (0.07) / 2 * sin(p1)", "(0.1) - (0.07) / 2 * cos(p1)", "(-dd / 2) - cos(180) * (0.07) / 2 * sin(p1)"], "turn": ["(p1) - 90", "180", 0], "fit": true, "material": "tile", "levels": [0, 2]},
+  {"shape": "prism", "size": ["0.07"], "points": [["-(dd) / 2", 0], ["(dd) / 2", 0], ["(dd) / 2 - st", "s1"], ["-((dd) / 2 - st)", "s1"]], "at": ["(ww / 2) - sin(90) * (0.07) / 2 * sin(p1)", "(0.1) - (0.07) / 2 * cos(p1)", "(0) - cos(90) * (0.07) / 2 * sin(p1)"], "turn": ["(p1) - 90", "90", 0], "fit": true, "material": "tile", "levels": [0, 2]},
+  {"shape": "prism", "size": ["0.07"], "points": [["-(dd) / 2", 0], ["(dd) / 2", 0], ["(dd) / 2 - st", "s1"], ["-((dd) / 2 - st)", "s1"]], "at": ["(-ww / 2) - sin(-90) * (0.07) / 2 * sin(p1)", "(0.1) - (0.07) / 2 * cos(p1)", "(0) - cos(-90) * (0.07) / 2 * sin(p1)"], "turn": ["(p1) - 90", "-90", 0], "fit": true, "material": "tile", "levels": [0, 2]},
+  {"shape": "prism", "size": ["0.07"], "points": [["-(w2) / 2", 0], ["(w2) / 2", 0], ["rx", "s2"], ["-(rx)", "s2"]], "at": ["(0) - sin(0) * (0.07) / 2 * sin(p2)", "(hb) - (0.07) / 2 * cos(p2)", "(d2 / 2) - cos(0) * (0.07) / 2 * sin(p2)"], "turn": ["(p2) - 90", "0", 0], "fit": true, "material": "tile", "levels": [0, 2]},
+  {"shape": "prism", "size": ["0.07"], "points": [["-(w2) / 2", 0], ["(w2) / 2", 0], ["rx", "s2"], ["-(rx)", "s2"]], "at": ["(0) - sin(180) * (0.07) / 2 * sin(p2)", "(hb) - (0.07) / 2 * cos(p2)", "(-d2 / 2) - cos(180) * (0.07) / 2 * sin(p2)"], "turn": ["(p2) - 90", "180", 0], "fit": true, "material": "tile", "levels": [0, 2]},
+  {"shape": "prism", "size": ["0.07"], "points": [["-(d2) / 2", 0], ["(d2) / 2", 0], ["rz", "s2"], ["-(rz)", "s2"]], "at": ["(w2 / 2) - sin(90) * (0.07) / 2 * sin(p2)", "(hb) - (0.07) / 2 * cos(p2)", "(0) - cos(90) * (0.07) / 2 * sin(p2)"], "turn": ["(p2) - 90", "90", 0], "fit": true, "material": "tile", "levels": [0, 2]},
+  {"shape": "prism", "size": ["0.07"], "points": [["-(d2) / 2", 0], ["(d2) / 2", 0], ["rz", "s2"], ["-(rz)", "s2"]], "at": ["(-w2 / 2) - sin(-90) * (0.07) / 2 * sin(p2)", "(hb) - (0.07) / 2 * cos(p2)", "(0) - cos(-90) * (0.07) / 2 * sin(p2)"], "turn": ["(p2) - 90", "-90", 0], "fit": true, "material": "tile", "levels": [0, 2]},
+  {"shape": "box", "size": ["w2 + 0.1", 0.1, 0.1], "at": [0, "hb - 0.07", "(i == 0 ? -1 : 1) * d2 / 2"], "count": 2, "round": 0.02, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": [0.1, 0.1, "d2 - 0.1"], "at": ["(i == 0 ? -1 : 1) * w2 / 2", "hb - 0.07", 0], "count": 2, "round": 0.02, "hide": ["front", "back"], "material": "body", "levels": [0, 2]},
+  {"shape": "tube", "path": [["(i % 2 == 0 ? -1 : 1) * ww / 2", 0.09, "(i < 2 ? -1 : 1) * dd / 2"], ["(i % 2 == 0 ? -1 : 1) * w2 / 2", "hb", "(i < 2 ? -1 : 1) * d2 / 2"], ["(i % 2 == 0 ? -1 : 1) * rx", "h - 0.05", "(i < 2 ? -1 : 1) * rz"]], "at": [0, 0, 0], "radius": 0.045, "count": 4, "material": "body", "levels": [0, 2]},
+  {"shape": "tube", "path": [["-rx", 0, "-rz"], ["rx", 0, "rz"]], "at": [0, "h - 0.055", 0], "radius": 0.055, "when": "max(rx, rz) > 0.05", "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["ww + 0.06", 0.12, 0.2], "at": [0, -0.02, "(i == 0 ? -1 : 1) * (dd / 2 - 0.07)"], "count": 2, "round": 0.03, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": [0.2, 0.12, "dd - 0.34"], "at": ["(i == 0 ? -1 : 1) * (ww / 2 - 0.07)", -0.02, 0], "count": 2, "round": 0.03, "hide": ["front", "back"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["ww - 0.1", 0.02, "dd - 0.1"], "at": [0, 0, 0], "hide": ["top"], "material": "body", "levels": [0, 2]},
+  {"shape": "tube", "points": [[-0.06, 0], [0.06, 0], [0.06, 0.085], [0.05, 0.085], [0.05, 0.01], [-0.05, 0.01], [-0.05, 0.095], [-0.06, 0.095]], "path": [["-(ww) / 2", 0, 0], ["(ww) / 2", 0, 0]], "at": [0, 0.0, "dd / 2 + 0.09"], "turn": [0, "0", 0], "when": "gutter", "material": "metal_g", "levels": [0, 2]},
+  {"shape": "tube", "points": [[-0.06, 0], [0.06, 0], [0.06, 0.085], [0.05, 0.085], [0.05, 0.01], [-0.05, 0.01], [-0.05, 0.095], [-0.06, 0.095]], "path": [["-(ww) / 2", 0, 0], ["(ww) / 2", 0, 0]], "at": [0, 0.0, "-dd / 2 - 0.09"], "turn": [0, "180", 0], "when": "gutter", "material": "metal_g", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "low", "name": {"pt": "Inclinação de baixo", "en": "Lower pitch"}, "is": "p1", "unit": "deg"},
+  {"id": "high", "name": {"pt": "Inclinação de cima", "en": "Upper pitch"}, "is": "p2", "unit": "deg"}
+ ]
+}

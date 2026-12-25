@@ -1,0 +1,42 @@
+{
+ "id": "floor_wood",
+ "name": {"pt": "Piso de madeira", "en": "Timber floor"},
+ "group": "build.finishes",
+ "place": "area",
+ "source": "ABNT NBR 15799 e medidas de mercado: tábua de 10 a 20 cm por 1,20 a 2,40 m e 15 a 20 mm; espinha de peixe de 9 x 36 cm; folga de 10 mm na parede sob o rodapé",
+ "box": ["w", "0.02", "d"],
+ "fixed": "y",
+ "over": 0.004,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.5, "max": 16, "step": 0.001, "default": 4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.5, "max": 16, "step": 0.001, "default": 4, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "lay", "name": {"pt": "Paginação", "en": "Laying"}, "type": "choice", "default": "boards", "options": [{"id": "boards", "name": {"pt": "Tábuas corridas", "en": "Boards"}}, {"id": "pattern", "name": {"pt": "Espinha de peixe ou tacos", "en": "Herringbone or parquet"}}]},
+  {"id": "board", "name": {"pt": "Largura da tábua", "en": "Board width"}, "type": "length", "unit": "m", "min": 0.07, "max": 0.3, "step": 0.005, "default": 0.14, "when": "lay == 0"},
+  {"id": "long", "name": {"pt": "Comprimento da tábua", "en": "Board length"}, "type": "length", "unit": "m", "min": 0.6, "max": 3, "step": 0.1, "default": 1.8, "when": "lay == 0"},
+  {"id": "way", "name": {"pt": "Direção", "en": "Direction"}, "type": "choice", "default": "x", "options": [{"id": "x", "name": {"pt": "Ao longo da largura", "en": "Along the width"}}, {"id": "z", "name": {"pt": "Ao longo do comprimento", "en": "Along the length"}}]},
+  {"id": "border", "name": {"pt": "Faixa em volta", "en": "Border"}, "type": "switch", "default": false},
+  {"id": "wood", "name": {"pt": "Madeira", "en": "Wood"}, "type": "material", "kinds": ["wood"], "default": "oak_natural", "when": "lay == 0 || border"},
+  {"id": "parquet", "name": {"pt": "Desenho", "en": "Pattern"}, "type": "material", "kinds": ["parquet"], "default": "parquet_oak", "when": "lay == 1"}
+ ],
+ "let": [
+  {"id": "a", "is": "w - (border ? 0.24 : 0)"},
+  {"id": "b", "is": "d - (border ? 0.24 : 0)"},
+  {"id": "across", "is": "way == 0 ? b : a"},
+  {"id": "run", "is": "way == 0 ? a : b"},
+  {"id": "nb", "is": "max(1, min(160, round(across / board)))"},
+  {"id": "bw", "is": "across / nb"},
+  {"id": "nj", "is": "max(1, round(run / long))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["way == 0 ? a : bw - 0.0008", 0.02, "way == 0 ? bw - 0.0008 : b"], "at": ["way == 0 ? 0 : -a / 2 + bw * (i + 0.5)", 0, "way == 0 ? -b / 2 + bw * (i + 0.5) : 0"], "count": "lay == 0 ? nb : 0", "round": 0.0012, "hide": ["bottom"], "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "r_", "is": "floor(i / nj)"}, {"id": "u", "is": "-run / 2 + run / nj * (i % nj + 0.25 + 0.5 * rand(i))"}], "size": ["way == 0 ? 0.0014 : bw - 0.001", 0.0005, "way == 0 ? bw - 0.001 : 0.0014"], "at": ["way == 0 ? u : -a / 2 + bw * (r_ + 0.5)", 0.02, "way == 0 ? -b / 2 + bw * (r_ + 0.5) : u"], "count": "lay == 0 ? min(420, nb * nj) : 0", "hide": ["left", "right", "front", "back", "bottom"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": ["a", 0.02, "b"], "at": [0, 0, 0], "when": "lay == 0", "hide": ["bottom"], "material": "wood", "levels": [2, 2]},
+  {"shape": "box", "size": ["a", 0.02, "b"], "at": [0, 0, 0], "when": "lay == 1", "hide": ["bottom"], "joined": true, "material": "parquet", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.02, 0.119], "at": [0, 0, "(i == 0 ? -1 : 1) * (d / 2 - 0.0595)"], "count": "border ? 2 : 0", "round": 0.0012, "hide": ["bottom"], "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": [0.119, 0.02, "d - 0.24"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.0595)", 0, 0], "count": "border ? 2 : 0", "round": 0.0012, "hide": ["bottom"], "grain": "z", "material": "wood", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * d", "unit": "m2"},
+  {"id": "boards", "name": {"pt": "Fiadas de tábua", "en": "Rows of boards"}, "is": "lay == 0 ? nb : 0", "unit": "count"}
+ ]
+}

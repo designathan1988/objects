@@ -1,0 +1,47 @@
+{
+ "id": "roof_green",
+ "name": {"pt": "Telhado verde", "en": "Green roof"},
+ "group": "build.roofs",
+ "place": "roof",
+ "source": "Medidas de mercado: telhado verde extensivo: manta antirraiz, dreno de 3 a 5 cm, substrato de 8 a 15 cm; intensivo de 20 a 60 cm; faixa de brita de 30 cm nas bordas; 80 a 180 kg/m2 saturado",
+ "box": ["w", "h", "d"],
+ "over": 0.75,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura (sem o beiral)", "en": "Width (without eaves)"}, "type": "length", "unit": "m", "min": 2, "max": 24, "step": 0.001, "default": 6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade (sem o beiral)", "en": "Depth (without eaves)"}, "type": "length", "unit": "m", "min": 2, "max": 24, "step": 0.001, "default": 5, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura total", "en": "Total height"}, "type": "length", "unit": "m", "min": 0.3, "max": 1.4, "step": 0.001, "default": 0.5, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "soil_t", "name": {"pt": "Altura da terra", "en": "Soil depth"}, "type": "length", "unit": "m", "min": 0.06, "max": 0.6, "step": 0.005, "default": 0.12},
+  {"id": "plants", "name": {"pt": "Plantas", "en": "Planting"}, "type": "choice", "default": "mixed", "options": [{"id": "grass", "name": {"pt": "Grama", "en": "Lawn"}}, {"id": "mixed", "name": {"pt": "Forração e capim", "en": "Ground cover and grasses"}}, {"id": "shrubs", "name": {"pt": "Com arbustos", "en": "With shrubs"}}]},
+  {"id": "path", "name": {"pt": "Caminho no meio (0 = sem)", "en": "Path in the middle (0 = none)"}, "type": "length", "unit": "m", "min": 0, "max": 2, "step": 0.05, "default": 0.8},
+  {"id": "body", "name": {"pt": "Laje e borda", "en": "Slab and edge"}, "type": "material", "kinds": ["stone", "wall", "masonry", "metal"], "default": "concrete_fair"},
+  {"id": "stone", "name": {"pt": "Caminho", "en": "Path"}, "type": "material", "kinds": ["stone", "paving", "wood"], "default": "floor_porcelain_light", "when": "path > 0.2"},
+  {"id": "leaf", "name": {"pt": "Folhagem", "en": "Foliage"}, "type": "material", "kinds": ["leaf"], "default": "leaf_lime"},
+  {"id": "flower", "name": {"pt": "Flores", "en": "Flowers"}, "type": "material", "kinds": ["flower"], "default": "flower_yellow", "when": "plants > 0"}
+ ],
+ "let": [
+  {"id": "ys", "is": "0.15 + min(soil_t, h - 0.2) + 0.03"},
+  {"id": "pt_", "is": "path > 0.2 && w > path + 1.6 ? path : 0"},
+  {"id": "gw", "is": "(w - 0.8 - pt_) / 2"},
+  {"id": "np", "is": "max(1, round((d - 0.8) / 0.62))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", 0.15, "d"], "at": [0, 0, 0], "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", "h - 0.15", 0.1], "at": [0, 0.15, "(i == 0 ? -1 : 1) * (d / 2 - 0.05)"], "count": 2, "round": 0.004, "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": [0.1, "h - 0.15", "d - 0.2"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.05)", 0.15, 0], "count": 2, "joined": true, "hide": ["front", "back"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.2", "ys - 0.15 - 0.02", "d - 0.2"], "at": [0, 0.15, 0], "hide": ["bottom", "left", "right", "front", "back"], "joined": true, "material": "gravel", "levels": [0, 2]},
+  {"shape": "box", "size": ["gw", "ys - 0.15", "d - 0.8"], "at": ["(i == 0 ? -1 : 1) * (pt_ / 2 + gw / 2)", 0.15, 0], "count": 2, "when": "plants > 0", "joined": true, "hide": ["bottom"], "material": "moss", "levels": [0, 2]},
+  {"shape": "box", "size": ["gw", "ys - 0.15", "d - 0.8"], "at": ["(i == 0 ? -1 : 1) * (pt_ / 2 + gw / 2)", 0.15, 0], "count": 2, "when": "plants == 0", "joined": true, "hide": ["bottom"], "material": "grass", "levels": [0, 2]},
+  {"shape": "box", "size": ["pt_ - 0.04", 0.05, "(d - 0.8) / np - 0.04"], "at": [0, "ys - 0.02", "-d / 2 + 0.4 + (d - 0.8) * (i + 0.5) / np"], "count": "pt_ > 0.2 ? np : 0", "round": 0.006, "material": "stone", "levels": [0, 2]},
+  {"shape": "card", "size": ["0.12 + 0.14 * rand(i * 7)", "(plants == 0 ? 0.06 : 0.1) + (plants == 0 ? 0.05 : 0.3) * rand(i * 7 + 1) * rand(i * 7 + 2)"], "at": ["(i % 2 == 0 ? -1 : 1) * (pt_ / 2 + 0.04 + (gw - 0.08) * rand(i * 7 + 3))", "ys - 0.01", "(rand(i * 7 + 4) - 0.5) * (d - 0.9)"], "count": "min(330, round(w * d * 14))", "turn": [0, "rand(i * 7 + 5) * 180", 0], "picture": "tuft", "material": "leaf", "levels": [0, 1]},
+  {"shape": "card", "let": [{"id": "g", "is": "floor(i / 3)"}, {"id": "s_", "is": "plants == 2 ? 1 : 0.5"}], "size": ["0.5 + 0.4 * rand(i * 5)", "0.4 + 0.4 * rand(i * 5 + 1)"], "at": ["(g % 2 == 0 ? -1 : 1) * (pt_ / 2 + 0.25 + max(0, gw - 0.5) * rand(g * 5 + 2))", "ys - 0.04", "(rand(g * 5 + 3) - 0.5) * (d - 1.3)"], "count": "plants == 2 ? min(90, round(w * d * 2.4)) : plants == 1 ? min(40, round(w * d)) : 0", "turn": [0, "60 * i + 40 * rand(g)", 0], "picture": "clump", "material": "leaf_deep", "levels": [0, 2]},
+  {"shape": "ball", "size": ["0.02 + 0.012 * rand(i)"], "at": ["(i % 2 == 0 ? -1 : 1) * (pt_ / 2 + 0.06 + (gw - 0.12) * rand(i * 3 + 200))", "ys + 0.08 + 0.12 * rand(i * 3 + 201)", "(rand(i * 3 + 202) - 0.5) * (d - 1)"], "count": "plants > 0 ? min(50, round(w * d * 1.4)) : 0", "material": "flower", "levels": [0, 0]}
+ ],
+ "anchors": [
+  {"id": "top", "kind": "surface", "at": [0, "ys + 0.03", 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área plantada", "en": "Planted area"}, "is": "2 * gw * (d - 0.8)", "unit": "m2"},
+  {"id": "load", "name": {"pt": "Carga saturada", "en": "Saturated load"}, "is": "(ys - 0.15) * 1500", "unit": "count"}
+ ]
+}

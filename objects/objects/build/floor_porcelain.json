@@ -1,0 +1,40 @@
+{
+ "id": "floor_porcelain",
+ "name": {"pt": "Porcelanato", "en": "Porcelain floor"},
+ "group": "build.finishes",
+ "place": "area",
+ "source": "ABNT NBR 15463: porcelanato retificado de 60 x 60 cm a 1,20 x 2,40 m, junta de 1 a 2 mm, absorção de até 0,5%",
+ "box": ["w", "0.012", "d"],
+ "fixed": "y",
+ "over": 0.004,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.5, "max": 16, "step": 0.001, "default": 4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.5, "max": 16, "step": 0.001, "default": 4, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "tw", "name": {"pt": "Largura da peça", "en": "Tile width"}, "type": "length", "unit": "m", "min": 0.3, "max": 2.4, "step": 0.01, "default": 0.9},
+  {"id": "td", "name": {"pt": "Comprimento da peça", "en": "Tile length"}, "type": "length", "unit": "m", "min": 0.2, "max": 2.4, "step": 0.01, "default": 0.9},
+  {"id": "joint", "name": {"pt": "Junta", "en": "Joint"}, "type": "length", "unit": "m", "min": 0.001, "max": 0.02, "step": 0.001, "default": 0.002},
+  {"id": "lay", "name": {"pt": "Paginação", "en": "Laying"}, "type": "choice", "default": "straight", "options": [{"id": "straight", "name": {"pt": "Alinhada", "en": "Straight"}}, {"id": "brick", "name": {"pt": "Amarração", "en": "Brick bond"}}, {"id": "third", "name": {"pt": "Um terço", "en": "One-third offset"}}]},
+  {"id": "mirror", "name": {"pt": "Peças viradas", "en": "Turned pieces"}, "type": "choice", "default": "plain", "options": [{"id": "plain", "name": {"pt": "Todas iguais", "en": "All alike"}}, {"id": "mixed", "name": {"pt": "Tons alternados", "en": "Mixed tones"}}]},
+  {"id": "stone", "name": {"pt": "Porcelanato", "en": "Porcelain"}, "type": "material", "kinds": ["stone", "wood"], "default": "marble_white"},
+  {"id": "second", "name": {"pt": "Segundo tom", "en": "Second tone"}, "type": "material", "kinds": ["stone", "wood"], "default": "marble_warm", "when": "mirror == 1"},
+  {"id": "grout", "name": {"pt": "Rejunte", "en": "Grout"}, "type": "material", "kinds": ["grout"], "default": "grout_white"}
+ ],
+ "let": [
+  {"id": "t", "is": "0.012"},
+  {"id": "k0", "is": "max(1, sqrt(w * d / (tw * td) / 430))"},
+  {"id": "nx", "is": "max(1, round(w / (tw * k0)))"},
+  {"id": "nz", "is": "max(1, round(d / (td * k0)))"},
+  {"id": "px", "is": "w / nx"},
+  {"id": "pz", "is": "d / nz"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", "t", "d"], "at": [0, 0, 0], "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.0006, "joint"], "at": [0, "t", "-d / 2 + pz * (i + 1)"], "count": "nz - 1", "hide": ["left", "right", "front", "back", "bottom"], "material": "grout", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "r_", "is": "floor(i / nx)"}, {"id": "xj", "is": "-w / 2 + px * (i % nx) + px * (lay == 0 ? 0 : lay == 1 ? (r_ % 2) / 2 : (r_ % 3) / 3)"}], "size": ["joint", 0.0006, "pz - joint"], "at": ["xj", "t", "-d / 2 + pz * (r_ + 0.5)"], "count": "min(500, nx * nz)", "when": "xj > -w / 2 + 0.01 && xj < w / 2 - 0.01", "hide": ["left", "right", "front", "back", "bottom"], "material": "grout", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "c_", "is": "i % nx"}, {"id": "r_", "is": "floor(i / nx)"}], "size": ["px - joint", 0.0006, "pz - joint"], "at": ["-w / 2 + px * (c_ + 0.5)", "t - 0.0002", "-d / 2 + pz * (r_ + 0.5)"], "count": "mirror == 1 && lay == 0 ? min(300, nx * nz) : 0", "when": "rand(i) > 0.6", "hide": ["bottom", "left", "right", "front", "back"], "material": "second", "levels": [0, 1]}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * d", "unit": "m2"},
+  {"id": "pieces", "name": {"pt": "Peças", "en": "Pieces"}, "is": "nx * nz", "unit": "count"}
+ ]
+}

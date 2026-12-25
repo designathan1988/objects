@@ -210,10 +210,10 @@ ambient("Ground048", "soil", contrast=0.8, even=0.8)
 ambient("Rock030", "rock", contrast=0.8, even=0.7, hue=0.7)
 ambient("TactilePaving002", "tactile", contrast=0.6, even=0.9, hue=0.3)
 
-S = 512  # corrugated sheet: eight waves, along u
-h = np.repeat(np.sin(2 * np.pi * 8 * (np.arange(S) + 0.5) / S)[:, None], S, 1)
-g = np.gradient(h, axis=0) * S / (8 * 76) * 9 * 0.115
-n = np.dstack([np.zeros((S, S)), g, np.ones((S, S))])
+S = 512  # corrugated sheet: eight waves across u, that run down the slope along v
+h = np.repeat(np.sin(2 * np.pi * 8 * (np.arange(S) + 0.5) / S)[None, :], S, 0)
+g = -np.gradient(h, axis=1) * S / (8 * 76) * 9 * 0.115
+n = np.dstack([g, np.zeros((S, S)), np.ones((S, S))])
 save("corrugated", np.dstack([0.5 + 0.0 * h] * 3), n / np.linalg.norm(n, axis=2, keepdims=True) * 0.5 + 0.5, np.ones((S, S)), 0.78 + 0.22 * h, size=S)
 
 S = 512  # water: small waves that close on themselves

@@ -1,0 +1,42 @@
+{
+ "id": "wall_tiles",
+ "name": {"pt": "Azulejo", "en": "Wall tiles"},
+ "group": "build.finishes",
+ "place": "area",
+ "source": "ABNT NBR 13754: azulejo de 7,5 x 15 a 30 x 60 cm, junta de 1,5 a 5 mm, junta de movimentação a cada 3 m; meia altura de 1,20 a 1,50 m",
+ "box": ["w", "h", "0.012"],
+ "against": "inside",
+ "fixed": "z",
+ "over": 0.004,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.3, "max": 12, "step": 0.001, "default": 2.4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.2, "max": 4, "step": 0.001, "default": 1.5, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "tw", "name": {"pt": "Largura da peça", "en": "Tile width"}, "type": "length", "unit": "m", "min": 0.05, "max": 1.2, "step": 0.01, "default": 0.15},
+  {"id": "td", "name": {"pt": "Altura da peça", "en": "Tile height"}, "type": "length", "unit": "m", "min": 0.05, "max": 1.2, "step": 0.005, "default": 0.075},
+  {"id": "joint", "name": {"pt": "Junta", "en": "Joint"}, "type": "length", "unit": "m", "min": 0.001, "max": 0.02, "step": 0.001, "default": 0.003},
+  {"id": "lay", "name": {"pt": "Paginação", "en": "Laying"}, "type": "choice", "default": "brick", "options": [{"id": "straight", "name": {"pt": "Alinhada", "en": "Straight"}}, {"id": "brick", "name": {"pt": "Amarração", "en": "Brick bond"}}, {"id": "third", "name": {"pt": "Um terço", "en": "One-third offset"}}]},
+  {"id": "band_", "name": {"pt": "Faixa decorada", "en": "Decorative band"}, "type": "choice", "default": "top", "options": [{"id": "none", "name": {"pt": "Sem", "en": "None"}}, {"id": "top", "name": {"pt": "No topo", "en": "At the top"}}, {"id": "middle", "name": {"pt": "No meio", "en": "In the middle"}}]},
+  {"id": "stone", "name": {"pt": "Azulejo", "en": "Tile"}, "type": "material", "kinds": ["ceramic", "tile", "stone"], "default": "ceramic_white"},
+  {"id": "second", "name": {"pt": "Faixa", "en": "Band"}, "type": "material", "kinds": ["ceramic", "tile", "stone", "metal"], "default": "ceramic_blue", "when": "band_ > 0"},
+  {"id": "grout", "name": {"pt": "Rejunte", "en": "Grout"}, "type": "material", "kinds": ["grout"], "default": "grout_white"}
+ ],
+ "let": [
+  {"id": "k0", "is": "max(1, sqrt(w * h / (tw * td) / 420))"},
+  {"id": "nx", "is": "max(1, round(w / (tw * k0)))"},
+  {"id": "ny", "is": "max(1, round(h / (td * k0)))"},
+  {"id": "px", "is": "w / nx"},
+  {"id": "py", "is": "h / ny"},
+  {"id": "rb", "is": "band_ == 0 ? -1 : band_ == 1 ? ny - 1 : min(ny - 1, round(ny * 0.6))"},
+  {"id": "nk", "is": "max(1, min(60, round(w / (px * 0.75))))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", "h", 0.009], "at": [0, 0, -0.0015], "hide": ["back"], "joined": true, "material": "grout", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "r_", "is": "floor(i / (nx + 1))"}, {"id": "o_", "is": "lay == 0 ? 0 : lay == 1 ? (r_ % 2) / 2 : (r_ % 3) / 3"}, {"id": "x0", "is": "max(0, px * (i % (nx + 1) - o_))"}, {"id": "x1", "is": "min(w, px * (i % (nx + 1) + 1 - o_))"}], "size": ["max(0.004, x1 - x0 - joint)", "py - joint", 0.0055], "at": ["-w / 2 + (x0 + x1) / 2", "py * r_ + joint / 2", 0.00325], "count": "(nx + 1) * ny", "when": "x1 - x0 > joint + 0.006 && r_ != rb", "round": "nx * ny > 260 ? 0 : 0.0018", "hide": ["back"], "material": "stone", "levels": [0, 0]},
+  {"shape": "box", "size": ["w / nk - joint", "py - joint", 0.007], "at": ["-w / 2 + w / nk * (i + 0.5)", "py * rb + joint / 2", 0.0025], "count": "band_ > 0 ? nk : 0", "round": 0.002, "hide": ["back"], "material": "second", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", "h", 0.0115], "at": [0, 0, -0.0003], "hide": ["back"], "material": "stone", "levels": [1, 2]}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * h", "unit": "m2"},
+  {"id": "pieces", "name": {"pt": "Peças", "en": "Pieces"}, "is": "nx * ny", "unit": "count"}
+ ]
+}

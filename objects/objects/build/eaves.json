@@ -1,0 +1,40 @@
+{
+ "id": "eaves",
+ "name": {"pt": "Beiral", "en": "Eaves"},
+ "group": "build.roofs",
+ "place": "roof",
+ "source": "ABNT NBR 15310 (cerâmica) e NBR 14513 (metálica): telha capa e canal com 25 a 40% de inclinação, ardósia e shingle com 35% ou mais, metálica a partir de 5%; beiral de 50 cm a 1,00 m; caibro a cada 50 cm, forro de lambri e testeira de 15 a 20 cm",
+ "box": ["w", "h", "d"],
+ "against": "outside",
+ "mount": 2.4,
+ "over": 0.16,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.5, "max": 16, "step": 0.001, "default": 3, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Avanço do beiral", "en": "Overhang"}, "type": "length", "unit": "m", "min": 0.35, "max": 2, "step": 0.001, "default": 0.8, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Queda", "en": "Fall"}, "type": "length", "unit": "m", "min": 0.16, "max": 1.6, "step": 0.001, "default": 0.42, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "under", "name": {"pt": "Por baixo", "en": "Underneath"}, "type": "choice", "default": "rafters", "options": [{"id": "rafters", "name": {"pt": "Caibros à vista", "en": "Exposed rafters"}}, {"id": "boards", "name": {"pt": "Forro reto", "en": "Flat soffit"}}]},
+  {"id": "cover", "name": {"pt": "Cobertura", "en": "Covering"}, "type": "choice", "default": "tiles", "options": [{"id": "tiles", "name": {"pt": "Telhas com canal", "en": "Barrel tiles"}}, {"id": "flat", "name": {"pt": "Placas ou chapa lisa", "en": "Flat covering"}}, {"id": "sheet", "name": {"pt": "Telha ondulada", "en": "Corrugated sheet"}}]},
+  {"id": "gutter", "name": {"pt": "Calha", "en": "Gutter"}, "type": "switch", "default": true},
+  {"id": "tile", "name": {"pt": "Telha", "en": "Covering material"}, "type": "material", "kinds": ["roofing", "sheet", "metal"], "default": "roof_clay"},
+  {"id": "wood", "name": {"pt": "Testeira e forro do beiral", "en": "Fascia and soffit"}, "type": "material", "kinds": ["wood", "paint"], "default": "oak_natural"},
+  {"id": "metal_g", "name": {"pt": "Calha", "en": "Gutter"}, "type": "material", "kinds": ["metal", "paint"], "default": "alu_white", "when": "gutter"}
+ ],
+ "let": [
+  {"id": "pe", "is": "atan2(h - 0.18, d - 0.12)"},
+  {"id": "se", "is": "sqrt((h - 0.18) * (h - 0.18) + (d - 0.12) * (d - 0.12))"},
+  {"id": "nr", "is": "max(2, round(w / 0.5) + 1)"},
+  {"id": "nb", "is": "max(2, round((d - 0.18) / 0.1))"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": ["0.07"], "points": [["-(w) / 2", 0], ["(w) / 2", 0], ["(w) / 2", "se"], ["-(w) / 2", "se"]], "at": ["(0) - sin(0) * (0.07) / 2 * sin(pe)", "(0.1) - (0.07) / 2 * cos(pe)", "(d / 2 - 0.12) - cos(0) * (0.07) / 2 * sin(pe)"], "turn": ["(pe) - 90", "0", 0], "fit": true, "material": "tile", "levels": [0, 2]},
+  {"shape": "tube", "path": [["sin(0) * -(-0.05) * cos(pe)", "(-0.05) * sin(pe)", "cos(0) * -(-0.05) * cos(pe)"], ["sin(0) * -(min(0.4, (se) * 0.85)) * cos(pe)", "(min(0.4, (se) * 0.85)) * sin(pe)", "cos(0) * -(min(0.4, (se) * 0.85)) * cos(pe)"]], "at": ["(0) + (-(w) / 2 + (w) * (i + 0.5) / max(3, min(96, round((w) / 0.28)))) * cos(0)", "(0.1) + 0.012", "(d / 2 - 0.12) - (-(w) / 2 + (w) * (i + 0.5) / max(3, min(96, round((w) / 0.28)))) * sin(0)"], "radius": 0.07, "count": "max(3, min(96, round((w) / 0.28)))", "when": "cover == 0", "material": "tile", "levels": [0, 0]},
+  {"shape": "box", "size": ["w", 0.17, 0.025], "at": [0, 0, "d / 2 - 0.15"], "round": 0.003, "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": [0.05, 0.1, "se - 0.08"], "at": ["-w / 2 + 0.05 + (w - 0.1) * i / (nr - 1)", "0.1 + (h - 0.18) / 2 - 0.06 - 0.125 * cos(pe)", "-0.06 - 0.12 * sin(pe)"], "count": "under == 0 ? nr : 0", "turn": ["pe", 0, 0], "grain": "z", "hide": ["top"], "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.015, "(d - 0.18) / nb - 0.003"], "at": [0, 0.02, "-d / 2 + (d - 0.18) * (i + 0.5) / nb"], "count": "under == 1 ? nb : 0", "round": 0.002, "grain": "x", "material": "wood", "levels": [0, 1]},
+  {"shape": "tube", "points": [[-0.06, 0], [0.06, 0], [0.06, 0.085], [0.05, 0.085], [0.05, 0.01], [-0.05, 0.01], [-0.05, 0.095], [-0.06, 0.095]], "path": [["-(w) / 2", 0, 0], ["(w) / 2", 0, 0]], "at": [0, 0.05, "d / 2 - 0.07"], "turn": [0, "0", 0], "when": "gutter", "material": "metal_g", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "slope", "name": {"pt": "Inclinação", "en": "Slope"}, "is": "(tan(pe)) * 100", "unit": "%"}
+ ]
+}

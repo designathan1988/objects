@@ -1,0 +1,37 @@
+{
+ "id": "floor_carpet",
+ "name": {"pt": "Carpete", "en": "Carpet"},
+ "group": "build.finishes",
+ "place": "area",
+ "source": "ABNT NBR 14606 e medidas de mercado: placa de 50 x 50 cm por 6 a 8 mm, rolo de 3,66 m, tapete com barra de 2 a 5 cm",
+ "box": ["w", "0.012", "d"],
+ "fixed": "y",
+ "over": 0.004,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.5, "max": 16, "step": 0.001, "default": 3, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.5, "max": 16, "step": 0.001, "default": 2.4, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "kind", "name": {"pt": "Tipo", "en": "Kind"}, "type": "choice", "default": "tiles", "options": [{"id": "roll", "name": {"pt": "Rolo", "en": "Broadloom"}}, {"id": "tiles", "name": {"pt": "Placas", "en": "Tiles"}}, {"id": "rug", "name": {"pt": "Tapete com barra", "en": "Bound rug"}}]},
+  {"id": "size", "name": {"pt": "Tamanho da placa", "en": "Tile size"}, "type": "length", "unit": "m", "min": 0.4, "max": 1, "step": 0.05, "default": 0.5, "when": "kind == 1"},
+  {"id": "mix", "name": {"pt": "Placas da segunda cor", "en": "Tiles in the second colour"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.3, "when": "kind == 1"},
+  {"id": "cloth", "name": {"pt": "Carpete", "en": "Carpet"}, "type": "material", "kinds": ["carpet"], "default": "carpet_graphite"},
+  {"id": "second", "name": {"pt": "Segunda cor ou barra", "en": "Second colour or binding"}, "type": "material", "kinds": ["carpet", "fabric"], "default": "carpet_sand", "when": "kind > 0"}
+ ],
+ "let": [
+  {"id": "k0", "is": "max(1, sqrt(w * d / (size * size) / 400))"},
+  {"id": "nx", "is": "max(1, round(w / (size * k0)))"},
+  {"id": "nz", "is": "max(1, round(d / (size * k0)))"},
+  {"id": "px", "is": "w / nx"},
+  {"id": "pz", "is": "d / nz"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["kind == 2 ? w - 0.05 : w", 0.01, "kind == 2 ? d - 0.05 : d"], "at": [0, 0, 0], "joined": true, "hide": ["bottom"], "round": 0.002, "material": "cloth", "levels": [0, 2]},
+  {"shape": "box", "size": ["px - 0.001", 0.0006, "pz - 0.001"], "at": ["-w / 2 + px * (i % nx + 0.5)", 0.01, "-d / 2 + pz * (floor(i / nx) + 0.5)"], "count": "kind == 1 ? nx * nz : 0", "when": "rand(i) < mix", "hide": ["bottom", "left", "right", "front", "back"], "material": "second", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.0007, 0.0025], "at": [0, 0.01, "-d / 2 + pz * (i + 1)"], "count": "kind == 1 ? nz - 1 : 0", "hide": ["left", "right", "front", "back", "bottom"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": [0.0025, 0.0007, "d"], "at": ["-w / 2 + px * (i + 1)", 0.01, 0], "count": "kind == 1 ? nx - 1 : 0", "hide": ["left", "right", "front", "back", "bottom"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": ["i < 2 ? w : 0.03", 0.012, "i < 2 ? 0.03 : d - 0.06"], "at": ["i < 2 ? 0 : (i == 2 ? -1 : 1) * (w / 2 - 0.015)", 0, "i < 2 ? (i == 0 ? -1 : 1) * (d / 2 - 0.015) : 0"], "count": "kind == 2 ? 4 : 0", "round": 0.005, "hide": ["bottom"], "material": "second", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * d", "unit": "m2"},
+  {"id": "pieces", "name": {"pt": "Peças", "en": "Pieces"}, "is": "kind == 1 ? nx * nz : 1", "unit": "count"}
+ ]
+}

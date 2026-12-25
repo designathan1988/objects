@@ -1,0 +1,44 @@
+{
+ "id": "ceiling_wood",
+ "name": {"pt": "Forro de madeira", "en": "Timber ceiling"},
+ "group": "build.finishes",
+ "place": "area",
+ "source": "Medidas de mercado: lambri de 7 a 15 cm por 10 mm, macho e fêmea, sobre ripas a cada 50 cm, meia-cana junto à parede",
+ "box": ["w", "h", "d"],
+ "mount": 2.5,
+ "rest": "ceiling",
+ "over": 0.035,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.5, "max": 16, "step": 0.001, "default": 3.6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.5, "max": 16, "step": 0.001, "default": 3, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do rebaixo", "en": "Drop"}, "type": "length", "unit": "m", "min": 0.04, "max": 0.5, "step": 0.001, "default": 0.08, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "board", "name": {"pt": "Largura da régua", "en": "Board width"}, "type": "length", "unit": "m", "min": 0.05, "max": 0.25, "step": 0.005, "default": 0.1},
+  {"id": "way", "name": {"pt": "Direção", "en": "Direction"}, "type": "choice", "default": "x", "options": [{"id": "x", "name": {"pt": "Ao longo da largura", "en": "Along the width"}}, {"id": "z", "name": {"pt": "Ao longo do comprimento", "en": "Along the length"}}]},
+  {"id": "spots", "name": {"pt": "Luzes embutidas", "en": "Recessed lights"}, "type": "switch", "default": true},
+  {"id": "wood", "name": {"pt": "Madeira", "en": "Wood"}, "type": "material", "kinds": ["wood", "paint"], "default": "pine"}
+ ],
+ "let": [
+  {"id": "across", "is": "way == 0 ? d : w"},
+  {"id": "nb", "is": "max(1, min(170, round(across / board)))"},
+  {"id": "bw", "is": "across / nb"},
+  {"id": "nr", "is": "max(2, min(30, round((way == 0 ? w : d) / 0.5)))"},
+  {"id": "lx", "is": "max(1, round(w / 1.3))"},
+  {"id": "lz", "is": "max(1, round(d / 1.3))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["way == 0 ? w : bw - 0.001", 0.012, "way == 0 ? bw - 0.001 : d"], "at": ["way == 0 ? 0 : -w / 2 + bw * (i + 0.5)", 0, "way == 0 ? -d / 2 + bw * (i + 0.5) : 0"], "count": "nb", "round": 0.003, "hide": ["top"], "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.012, "d"], "at": [0, 0, 0], "material": "wood", "levels": [2, 2]},
+  {"shape": "box", "size": ["way == 0 ? 0.04 : w - 0.04", "h - 0.012", "way == 0 ? d - 0.04 : 0.04"], "at": ["way == 0 ? -w / 2 + w * (i + 0.5) / nr : 0", 0.012, "way == 0 ? 0 : -d / 2 + d * (i + 0.5) / nr"], "count": "nr", "hide": ["top"], "material": "pine", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.03, 0.02], "at": [0, -0.03, "(i == 0 ? -1 : 1) * (d / 2 - 0.01)"], "count": 2, "round": 0.008, "hide": ["top"], "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": [0.02, 0.03, "d - 0.04"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.01)", -0.03, 0], "count": 2, "round": 0.008, "hide": ["top"], "material": "wood", "levels": [0, 2]},
+  {"shape": "lathe", "points": [[0.0, 0.006], [0.036, 0.006], [0.038, 0], [0.052, 0], [0.052, 0.006], [0, 0.008]], "at": ["-w / 2 + w * (i % lx + 0.5) / lx", -0.006, "-d / 2 + d * (floor(i / lx) + 0.5) / lz"], "count": "spots ? min(60, lx * lz) : 0", "material": "alu_white", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.034, 0.003, 0.034], "at": ["-w / 2 + w * (i % lx + 0.5) / lx", "-0.006 + 0.0015", "-d / 2 + d * (floor(i / lx) + 0.5) / lz"], "count": "spots ? min(60, lx * lz) : 0", "material": "lamp_strip", "levels": [0, 0]}
+ ],
+ "lights": [
+  {"at": ["-w / 2 + w * (i % lx + 0.5) / lx", -0.02, "-d / 2 + d * (floor(i / lx) + 0.5) / lz"], "lumens": 450, "kelvin": 3000, "cone": 90, "count": "spots ? min(8, lx * lz) : 0"}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * d", "unit": "m2"},
+  {"id": "boards", "name": {"pt": "Réguas", "en": "Boards"}, "is": "nb", "unit": "count"}
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "id": "roof_terrace",
+ "name": {"pt": "Terraço", "en": "Roof terrace"},
+ "group": "build.roofs",
+ "place": "roof",
+ "source": "ABNT NBR 14718: guarda-corpo de 1,10 m; piso sobre calços com caimento de 1 a 2%, deck de 10 a 14 cm com junta de 5 mm",
+ "box": ["w", "h", "d"],
+ "over": 0.021,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura (sem o beiral)", "en": "Width (without eaves)"}, "type": "length", "unit": "m", "min": 2, "max": 24, "step": 0.001, "default": 6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade (sem o beiral)", "en": "Depth (without eaves)"}, "type": "length", "unit": "m", "min": 2, "max": 24, "step": 0.001, "default": 5, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura total", "en": "Total height"}, "type": "length", "unit": "m", "min": 1.35, "max": 2.2, "step": 0.001, "default": 1.4, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "floor_k", "name": {"pt": "Piso", "en": "Floor"}, "type": "choice", "default": "deck", "options": [{"id": "deck", "name": {"pt": "Deck", "en": "Decking"}}, {"id": "slabs", "name": {"pt": "Placas", "en": "Slabs"}}, {"id": "grass", "name": {"pt": "Grama", "en": "Lawn"}}]},
+  {"id": "guard", "name": {"pt": "Guarda-corpo", "en": "Guard"}, "type": "choice", "default": "wall", "options": [{"id": "wall", "name": {"pt": "Mureta", "en": "Parapet"}}, {"id": "glass", "name": {"pt": "Vidro", "en": "Glass"}}, {"id": "bars", "name": {"pt": "Barras", "en": "Bars"}}]},
+  {"id": "planters", "name": {"pt": "Floreiras nos cantos", "en": "Corner planters"}, "type": "switch", "default": true},
+  {"id": "wood", "name": {"pt": "Deck", "en": "Decking"}, "type": "material", "kinds": ["wood"], "default": "teak", "when": "floor_k == 0"},
+  {"id": "stone", "name": {"pt": "Placas e topo", "en": "Slabs and coping"}, "type": "material", "kinds": ["stone", "paving", "tile"], "default": "floor_porcelain_light"},
+  {"id": "body", "name": {"pt": "Laje e mureta", "en": "Slab and parapet"}, "type": "material", "kinds": ["wall", "stone", "masonry"], "default": "wall_render"},
+  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite", "when": "guard > 0"}
+ ],
+ "let": [
+  {"id": "gh", "is": "guard == 0 ? h - 0.23 : 0.12"},
+  {"id": "yg", "is": "0.35"},
+  {"id": "nb", "is": "max(4, min(110, round((d - 0.3) / 0.13)))"},
+  {"id": "nx", "is": "max(1, round((w - 0.3) / max(0.6, sqrt(w * d / 220))))"},
+  {"id": "nz", "is": "max(1, round((d - 0.3) / max(0.6, sqrt(w * d / 220))))"},
+  {"id": "na", "is": "min(76, ceil((w - 0.15) / 0.115))"},
+  {"id": "nc", "is": "min(76, ceil((d - 0.15) / 0.115))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", 0.2, "d"], "at": [0, 0, 0], "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.3", 0.03, "(d - 0.3) / nb - 0.006"], "at": [0, 0.22, "-d / 2 + 0.15 + (d - 0.3) * (i + 0.5) / nb"], "count": "floor_k == 0 ? nb : 0", "grain": "x", "hide": ["bottom"], "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.3", 0.045, "d - 0.3"], "at": [0, 0.2, 0], "when": "floor_k == 0", "hide": ["bottom"], "material": "wood", "levels": [2, 2]},
+  {"shape": "box", "size": ["(w - 0.3) / nx - 0.006", 0.05, "(d - 0.3) / nz - 0.006"], "at": ["-w / 2 + 0.15 + (w - 0.3) * (i % nx + 0.5) / nx", 0.2, "-d / 2 + 0.15 + (d - 0.3) * (floor(i / nx) + 0.5) / nz"], "count": "floor_k == 1 ? nx * nz : 0", "hide": ["bottom"], "material": "stone", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.3", 0.045, "d - 0.3"], "at": [0, 0.2, 0], "when": "floor_k == 1", "hide": ["bottom"], "material": "stone", "levels": [2, 2]},
+  {"shape": "box", "size": ["w - 0.3", 0.06, "d - 0.3"], "at": [0, 0.2, 0], "when": "floor_k == 2", "hide": ["bottom"], "joined": true, "material": "grass", "levels": [0, 2]},
+  {"shape": "card", "size": [0.12, "0.05 + 0.05 * rand(i + 5)"], "at": ["(rand(i * 3) - 0.5) * (w - 0.4)", 0.255, "(rand(i * 3 + 1) - 0.5) * (d - 0.4)"], "count": "floor_k == 2 ? min(250, floor(w * d * 14)) : 0", "turn": [0, "rand(i * 3 + 2) * 180", 0], "picture": "tuft", "material": "leaf_hedge", "levels": [0, 0]},
+  {"shape": "box", "size": ["w", "gh", 0.15], "at": [0, 0.2, "(i == 0 ? -1 : 1) * (d / 2 - 0.075)"], "count": 2, "hide": ["bottom"], "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": [0.15, "gh", "d - 0.3"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.075)", 0.2, 0], "count": 2, "hide": ["bottom", "front", "back"], "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w + 0.04", 0.03, 0.19], "at": [0, "0.2 + gh", "(i == 0 ? -1 : 1) * (d / 2 - 0.075)"], "count": 2, "round": 0.004, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": [0.19, 0.03, "d - 0.3"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.075)", "0.2 + gh", 0], "count": 2, "round": 0.004, "hide": ["front", "back"], "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.12", "h - yg - 0.04", 0.016], "at": [0, "yg", "(i == 0 ? -1 : 1) * (d / 2 - 0.075)"], "count": "guard == 1 ? 2 : 0", "hide": ["bottom"], "material": "glass", "levels": [0, 2]},
+  {"shape": "box", "size": [0.016, "h - yg - 0.04", "d - 0.16"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.075)", "yg", 0], "count": "guard == 1 ? 2 : 0", "hide": ["bottom"], "material": "glass", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.1", 0.03, 0.045], "at": [0, "h - 0.03", "(i == 0 ? -1 : 1) * (d / 2 - 0.075)"], "count": "guard > 0 ? 2 : 0", "round": 0.003, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.045, 0.03, "d - 0.19"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.075)", "h - 0.03", 0], "count": "guard > 0 ? 2 : 0", "round": 0.003, "hide": ["front", "back"], "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.0065, "h - yg - 0.03", 0.0065], "at": ["-w / 2 + 0.075 + (w - 0.15) * floor(i / 2) / na", "yg", "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.075)"], "count": "guard == 2 ? (na + 1) * 2 : 0", "hide": ["top", "bottom"], "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.0065, "h - yg - 0.03", 0.0065], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.075)", "yg", "-d / 2 + 0.075 + (d - 0.15) * (floor(i / 2) + 0.5) / nc"], "count": "guard == 2 ? nc * 2 : 0", "hide": ["top", "bottom"], "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": [0.7, 0.45, 0.4], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.55)", 0.25, "-d / 2 + 0.4"], "count": "planters ? 2 : 0", "round": 0.012, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": [0.62, 0.02, 0.32], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.55)", 0.67, "-d / 2 + 0.4"], "count": "planters ? 2 : 0", "hide": ["bottom"], "material": "soil", "levels": [0, 1]},
+  {"shape": "card", "size": ["0.42 + 0.2 * rand(i)", "0.4 + 0.25 * rand(i + 3)"], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.55) + (rand(i + 11) - 0.5) * 0.4", 0.66, "-d / 2 + 0.4 + (rand(i + 17) - 0.5) * 0.16"], "count": "planters ? 16 : 0", "turn": [0, "rand(i + 23) * 180", 0], "picture": "clump", "material": "leaf_deep", "levels": [0, 2]}
+ ],
+ "anchors": [
+  {"id": "top", "kind": "surface", "at": [0, 0.25, 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área útil", "en": "Usable area"}, "is": "(w - 0.3) * (d - 0.3)", "unit": "m2"}
+ ]
+}

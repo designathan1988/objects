@@ -1,0 +1,49 @@
+{
+ "id": "ceiling_board",
+ "name": {"pt": "Forro liso", "en": "Plasterboard ceiling"},
+ "group": "build.finishes",
+ "place": "area",
+ "source": "ABNT NBR 15758: chapa de 12,5 mm em perfis a cada 60 cm, tabica ou negativo de 1 a 3 cm junto à parede, alçapão de inspeção",
+ "box": ["w", "h", "d"],
+ "mount": 2.5,
+ "rest": "ceiling",
+ "over": 0.07,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.5, "max": 16, "step": 0.001, "default": 3.6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.5, "max": 16, "step": 0.001, "default": 3, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do rebaixo", "en": "Drop"}, "type": "length", "unit": "m", "min": 0.05, "max": 0.6, "step": 0.001, "default": 0.12, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "edge", "name": {"pt": "Junto à parede", "en": "At the wall"}, "type": "choice", "default": "gap", "options": [{"id": "plain", "name": {"pt": "Encostado", "en": "Tight"}}, {"id": "gap", "name": {"pt": "Negativo", "en": "Shadow gap"}}, {"id": "mould", "name": {"pt": "Moldura", "en": "Cornice"}}]},
+  {"id": "spots", "name": {"pt": "Luzes embutidas", "en": "Recessed lights"}, "type": "switch", "default": true},
+  {"id": "hatch_", "name": {"pt": "Alçapão de inspeção", "en": "Access panel"}, "type": "switch", "default": false},
+  {"id": "front", "name": {"pt": "Forro", "en": "Ceiling"}, "type": "material", "kinds": ["wall", "wood"], "default": "wall_white"}
+ ],
+ "let": [
+  {"id": "eg", "is": "edge == 1 ? 0.014 : 0"},
+  {"id": "nr", "is": "max(2, min(28, round(w / 0.6)))"},
+  {"id": "nh", "is": "max(1, min(12, round(d / 1.2)))"},
+  {"id": "lx", "is": "max(1, round(w / 1.3))"},
+  {"id": "lz", "is": "max(1, round(d / 1.3))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w - eg * 2", 0.0125, "d - eg * 2"], "at": [0, 0, 0], "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "box", "size": [0.05, 0.03, "d - 0.04"], "at": ["-w / 2 + 0.02 + (w - 0.04) * (i + 0.5) / nr", 0.0125, 0], "count": "nr", "material": "galvanised", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.002, "h - 0.0425", 0.002], "at": ["-w / 2 + 0.02 + (w - 0.04) * (i % nr + 0.5) / nr", 0.0425, "-d / 2 + d * (floor(i / nr) + 0.5) / nh"], "count": "nr * nh", "hide": ["top", "bottom"], "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": ["w", "h - 0.001", 0.0126], "at": [0, 0, "(i == 0 ? -1 : 1) * (d / 2 - 0.0063)"], "count": "edge == 1 ? 2 : 0", "hide": ["top"], "material": "shadow_gap", "levels": [0, 1]},
+  {"shape": "box", "size": [0.0126, "h - 0.001", "d - 0.03"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.0063)", 0, 0], "count": "edge == 1 ? 2 : 0", "hide": ["top"], "material": "shadow_gap", "levels": [0, 1]},
+  {"shape": "prism", "size": ["d"], "points": [[0, 0], [0, -0.06], [0.012, -0.06], [0.06, -0.012], [0.06, 0]], "at": ["(i == 0 ? -1 : 1) * w / 2", 0, 0], "count": "edge == 2 ? 2 : 0", "turn": [0, "i == 0 ? 0 : 180", 0], "material": "front", "levels": [0, 1]},
+  {"shape": "prism", "size": ["w"], "points": [[0, 0], [0, -0.06], [0.012, -0.06], [0.06, -0.012], [0.06, 0]], "at": [0, 0, "(i == 0 ? -1 : 1) * d / 2"], "count": "edge == 2 ? 2 : 0", "turn": [0, "i == 0 ? -90 : 90", 0], "material": "front", "levels": [0, 1]},
+  {"shape": "box", "size": [0.6, 0.0015, 0.6], "at": ["w * 0.25", -0.0012, "-d * 0.2"], "when": "hatch_ && w > 1.6 && d > 1.4", "moves": "access", "material": "front", "levels": [0, 1]},
+  {"shape": "box", "size": ["i < 2 ? 0.606 : 0.003", 0.0008, "i < 2 ? 0.003 : 0.606"], "at": ["w * 0.25 + (i < 2 ? 0 : (i == 2 ? -1 : 1) * 0.302)", -0.0006, "-d * 0.2 + (i < 2 ? (i == 0 ? -1 : 1) * 0.302 : 0)"], "count": "hatch_ && w > 1.6 && d > 1.4 ? 4 : 0", "hide": ["top"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "lathe", "points": [[0.0, 0.006], [0.036, 0.006], [0.038, 0], [0.052, 0], [0.052, 0.006], [0, 0.008]], "at": ["-w / 2 + w * (i % lx + 0.5) / lx", -0.006, "-d / 2 + d * (floor(i / lx) + 0.5) / lz"], "count": "spots ? min(60, lx * lz) : 0", "material": "alu_white", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.034, 0.003, 0.034], "at": ["-w / 2 + w * (i % lx + 0.5) / lx", "-0.006 + 0.0015", "-d / 2 + d * (floor(i / lx) + 0.5) / lz"], "count": "spots ? min(60, lx * lz) : 0", "material": "lamp_strip", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "access", "name": {"pt": "Alçapão", "en": "Access panel"}, "kind": "hinge", "axis": [1, 0, 0], "each": 1, "at": ["w * 0.25", 0, "-d * 0.2 - 0.3"], "open": 85, "seconds": 1}
+ ],
+ "lights": [
+  {"at": ["-w / 2 + w * (i % lx + 0.5) / lx", -0.02, "-d / 2 + d * (floor(i / lx) + 0.5) / lz"], "lumens": 450, "kelvin": 3000, "cone": 90, "count": "spots ? min(8, lx * lz) : 0"}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * d", "unit": "m2"}
+ ]
+}

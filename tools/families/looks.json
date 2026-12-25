@@ -553,5 +553,188 @@
   "shot": {
    "raise": 26
   }
+ },
+ "roof_flat": {
+  "shot": {
+   "azimuth": 36,
+   "raise": 26
+  }
+ },
+ "roof_terrace": {
+  "shot": {
+   "azimuth": 36,
+   "raise": 26
+  },
+  "values": {
+   "guard": "glass"
+  }
+ },
+ "roof_gable": {
+  "shot": {
+   "azimuth": 36,
+   "raise": 26
+  }
+ },
+ "roof_hip": {
+  "shot": {
+   "azimuth": 36,
+   "raise": 26
+  }
+ },
+ "roof_shed": {
+  "shot": {
+   "azimuth": 36,
+   "raise": 26
+  }
+ },
+ "roof_sawtooth": {
+  "shot": {
+   "azimuth": 36,
+   "raise": 26
+  }
+ },
+ "roof_butterfly": {
+  "shot": {
+   "azimuth": 36,
+   "raise": 26
+  }
+ },
+ "roof_mansard": {
+  "shot": {
+   "azimuth": 36,
+   "raise": 26
+  }
+ },
+ "roof_glass": {
+  "shot": {
+   "azimuth": 36,
+   "raise": 26
+  }
+ },
+ "roof_green": {
+  "shot": {
+   "azimuth": 36,
+   "raise": 26
+  }
+ },
+ "roof_ribbed": {
+  "shot": {
+   "azimuth": 30,
+   "raise": -14
+  }
+ },
+ "floor_wood": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 40
+  },
+  "values": {
+   "lay": "pattern",
+   "border": true
+  }
+ },
+ "floor_tile": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 40
+  },
+  "values": {
+   "inset": true
+  }
+ },
+ "floor_porcelain": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 40
+  }
+ },
+ "floor_stone": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 40
+  }
+ },
+ "floor_terrazzo": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 40
+  },
+  "values": {
+   "pattern": "border"
+  }
+ },
+ "floor_vinyl": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 40
+  }
+ },
+ "floor_carpet": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 40
+  }
+ },
+ "floor_tactile": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 40
+  }
+ },
+ "floor_raised": {
+  "shot": {
+   "raise": 30,
+   "open": {
+    "panels:7": 0.8
+   }
+  }
+ },
+ "ceiling_board": {
+  "shot": {
+   "azimuth": 28,
+   "raise": -32,
+   "on": true
+  }
+ },
+ "ceiling_modular": {
+  "shot": {
+   "azimuth": 28,
+   "raise": -32,
+   "on": true
+  }
+ },
+ "ceiling_wood": {
+  "shot": {
+   "azimuth": 28,
+   "raise": -32,
+   "on": true
+  }
+ },
+ "ceiling_slats": {
+  "shot": {
+   "azimuth": 28,
+   "raise": -32,
+   "on": true
+  }
+ },
+ "ceiling_cove": {
+  "shot": {
+   "azimuth": 28,
+   "raise": -32,
+   "on": true
+  }
+ },
+ "ceiling_beams": {
+  "shot": {
+   "azimuth": 28,
+   "raise": -32,
+   "on": true
+  }
+ },
+ "wall_tiles": {
+  "shot": {
+   "azimuth": 24,
+   "raise": 10
+  }
  }
 }

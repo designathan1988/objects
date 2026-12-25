@@ -936,5 +936,295 @@
 "24 m, 12 fileiras"
 ]
 ]
+},
+"build.roofs": {
+"roof_gable": [
+[
+{
+"w": 3,
+"d": 2.5,
+"h": 0.8,
+"eave": 0.3
+},
+"3,0 x 2,5 m"
+],
+[
+{
+"h": 0.9,
+"cover": "sheet",
+"tile": "sheet_galvanised"
+},
+"telha metálica, 25%"
+],
+[
+{},
+"8 x 6 m, como vem"
+],
+[
+{
+"h": 3.4,
+"cover": "flat",
+"tile": "roof_slate",
+"body": "brick_red"
+},
+"ardósia, 94%"
+],
+[
+{
+"w": 14,
+"d": 8,
+"h": 2.2,
+"tile": "roof_clay_aged"
+},
+"14 x 8 m"
+],
+[
+{
+"w": 24,
+"d": 14,
+"h": 3.5,
+"eave": 1,
+"cover": "sheet",
+"tile": "sheet_white"
+},
+"24 x 14 m"
+]
+],
+"roof_hip": [
+[
+{
+"w": 3,
+"d": 3,
+"h": 1
+},
+"3 x 3 m, pirâmide"
+],
+[
+{
+"w": 5,
+"d": 9
+},
+"5 x 9 m"
+],
+[
+{},
+"8 x 6 m, como vem"
+],
+[
+{
+"cover": "flat",
+"tile": "roof_shingle",
+"h": 2.4
+},
+"shingle"
+],
+[
+{
+"w": 16,
+"d": 8,
+"h": 2
+},
+"16 x 8 m"
+],
+[
+{
+"w": 24,
+"d": 16,
+"h": 4,
+"cover": "flat",
+"tile": "roof_concrete"
+},
+"24 x 16 m"
+]
+],
+"roof_dome": [
+[
+{
+"w": 1.5,
+"h": 1
+},
+"1,50 m"
+],
+[
+{
+"h": 2,
+"drum": 0.3,
+"tile": "alu_white",
+"ribs": 24
+},
+"abatida"
+],
+[
+{},
+"6 m, como vem"
+],
+[
+{
+"w": 8,
+"h": 7,
+"drum": 2.4,
+"windows": true,
+"top": "lantern",
+"tile": "roof_scales"
+},
+"8 m, tambor com janelas"
+],
+[
+{
+"w": 12,
+"h": 7,
+"tile": "gold",
+"ribs": 0
+},
+"12 m, dourada"
+],
+[
+{
+"w": 24,
+"h": 15,
+"drum": 3,
+"windows": true
+},
+"24 m"
+]
+]
+},
+"build.finishes": {
+"floor_wood": [
+[
+{
+"w": 1.5,
+"d": 1.5
+},
+"1,5 x 1,5 m"
+],
+[
+{
+"board": 0.09,
+"long": 1.2,
+"wood": "walnut_warm"
+},
+"tábua de 9 cm"
+],
+[
+{},
+"4 x 4 m, como vem"
+],
+[
+{
+"lay": "pattern",
+"border": true
+},
+"espinha de peixe com faixa"
+],
+[
+{
+"lay": "pattern",
+"parquet": "parquet_blocks"
+},
+"tacos"
+],
+[
+{
+"w": 12,
+"d": 8,
+"way": "z",
+"board": 0.2,
+"long": 2.4,
+"wood": "oak_pale"
+},
+"12 x 8 m"
+]
+],
+"ceiling_cove": [
+[
+{
+"w": 2,
+"d": 2,
+"band_w": 0.35
+},
+"2 x 2 m"
+],
+[
+{
+"form": "inverted"
+},
+"luz para a parede"
+],
+[
+{},
+"4,0 x 3,4 m, como vem"
+],
+[
+{
+"front": "oak_natural"
+},
+"madeira"
+],
+[
+{
+"band_w": 1,
+"h": 0.4
+},
+"faixa de 1 m"
+],
+[
+{
+"w": 10,
+"d": 6
+},
+"10 x 6 m"
+]
+],
+"floor_tile": [
+[
+{
+"w": 1.2,
+"d": 1.2,
+"tw": 0.2,
+"td": 0.2,
+"stone": "ceramic_blue",
+"grout": "grout_white"
+},
+"1,2 x 1,2 m"
+],
+[
+{
+"lay": "brick",
+"tw": 0.4,
+"td": 0.2,
+"stone": "ceramic_terracotta"
+},
+"amarração"
+],
+[
+{},
+"4 x 4 m, como vem"
+],
+[
+{
+"inset": true,
+"stone": "ceramic_white"
+},
+"com tozetos"
+],
+[
+{
+"tw": 0.6,
+"td": 0.6,
+"stone": "ceramic_grey"
+},
+"60 x 60 cm"
+],
+[
+{
+"w": 14,
+"d": 10,
+"tw": 0.6,
+"td": 0.6
+},
+"14 x 10 m"
+]
+]
 }
 }

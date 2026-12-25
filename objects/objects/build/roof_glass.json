@@ -1,0 +1,54 @@
+{
+ "id": "roof_glass",
+ "name": {"pt": "Cobertura de vidro", "en": "Glass roof"},
+ "group": "build.roofs",
+ "place": "roof",
+ "source": "ABNT NBR 7199: vidro laminado em cobertura, inclinação de 5% ou mais, caibro de alumínio a cada 80 cm a 1,20 m",
+ "box": ["w", "h", "d"],
+ "over": 0.04,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura (sem o beiral)", "en": "Width (without eaves)"}, "type": "length", "unit": "m", "min": 1, "max": 16, "step": 0.001, "default": 5, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade (sem o beiral)", "en": "Depth (without eaves)"}, "type": "length", "unit": "m", "min": 1, "max": 16, "step": 0.001, "default": 4, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do telhado", "en": "Roof height"}, "type": "length", "unit": "m", "min": 0.15, "max": 6, "step": 0.001, "default": 1.2, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "form", "name": {"pt": "Forma", "en": "Shape"}, "type": "choice", "default": "gable", "options": [{"id": "gable", "name": {"pt": "Duas águas", "en": "Gable"}}, {"id": "shed", "name": {"pt": "Uma água", "en": "Lean-to"}}, {"id": "pyramid", "name": {"pt": "Pirâmide", "en": "Pyramid"}}]},
+  {"id": "bay", "name": {"pt": "Distância entre caibros", "en": "Bar spacing"}, "type": "length", "unit": "m", "min": 0.5, "max": 1.5, "step": 0.05, "default": 0.9},
+  {"id": "glass", "name": {"pt": "Vidro", "en": "Glass"}, "type": "material", "kinds": ["glass"], "default": "glass"},
+  {"id": "metal", "name": {"pt": "Caixilho", "en": "Frame"}, "type": "material", "kinds": ["metal", "paint", "wood"], "default": "alu_white"}
+ ],
+ "let": [
+  {"id": "nx", "is": "max(2, round(w / bay))"},
+  {"id": "nz", "is": "max(2, round(d / bay))"},
+  {"id": "hg", "is": "h - 0.15"},
+  {"id": "pg", "is": "atan2(hg, d / 2 - 0.03)"},
+  {"id": "sg_", "is": "sqrt(hg * hg + (d / 2 - 0.03) * (d / 2 - 0.03))"},
+  {"id": "ps", "is": "atan2(hg, d - 0.06)"},
+  {"id": "ss", "is": "sqrt(hg * hg + (d - 0.06) * (d - 0.06))"},
+  {"id": "pz", "is": "pg"},
+  {"id": "sz_", "is": "sg_"},
+  {"id": "px_", "is": "atan2(hg, w / 2 - 0.03)"},
+  {"id": "sx_", "is": "sqrt(hg * hg + (w / 2 - 0.03) * (w / 2 - 0.03))"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": ["0.012"], "points": [["-(w - 0.08) / 2", 0], ["(w - 0.08) / 2", 0], ["(w - 0.08) / 2", "sg_"], ["-(w - 0.08) / 2", "sg_"]], "at": ["(0) - sin(0) * (0.012) / 2 * sin(pg)", "(0.12) - (0.012) / 2 * cos(pg)", "(1 * (d / 2 - 0.03)) - cos(0) * (0.012) / 2 * sin(pg)"], "turn": ["(pg) - 90", "0", 0], "fit": true, "when": "form == 0", "material": "glass", "levels": [0, 2]},
+  {"shape": "prism", "size": ["0.012"], "points": [["-(w - 0.08) / 2", 0], ["(w - 0.08) / 2", 0], ["(w - 0.08) / 2", "sg_"], ["-(w - 0.08) / 2", "sg_"]], "at": ["(0) - sin(180) * (0.012) / 2 * sin(pg)", "(0.12) - (0.012) / 2 * cos(pg)", "(-1 * (d / 2 - 0.03)) - cos(180) * (0.012) / 2 * sin(pg)"], "turn": ["(pg) - 90", "180", 0], "fit": true, "when": "form == 0", "material": "glass", "levels": [0, 2]},
+  {"shape": "prism", "size": ["0.012"], "points": [["-(w - 0.08) / 2", 0], ["(w - 0.08) / 2", 0], ["(w - 0.08) / 2", "ss"], ["-(w - 0.08) / 2", "ss"]], "at": ["(0) - sin(0) * (0.012) / 2 * sin(ps)", "(0.12) - (0.012) / 2 * cos(ps)", "(d / 2 - 0.03) - cos(0) * (0.012) / 2 * sin(ps)"], "turn": ["(ps) - 90", "0", 0], "fit": true, "when": "form == 1", "material": "glass", "levels": [0, 2]},
+  {"shape": "prism", "size": ["0.012"], "points": [["-(w / 2 - 0.03)", 0], ["(w / 2 - 0.03)", 0], [0, "sz_"]], "at": ["(0) - sin(0) * (0.012) / 2 * sin(pz)", "(0.12) - (0.012) / 2 * cos(pz)", "(d / 2 - 0.03) - cos(0) * (0.012) / 2 * sin(pz)"], "turn": ["(pz) - 90", "0", 0], "fit": true, "when": "form == 2", "material": "glass", "levels": [0, 2]},
+  {"shape": "prism", "size": ["0.012"], "points": [["-(w / 2 - 0.03)", 0], ["(w / 2 - 0.03)", 0], [0, "sz_"]], "at": ["(0) - sin(180) * (0.012) / 2 * sin(pz)", "(0.12) - (0.012) / 2 * cos(pz)", "(-d / 2 + 0.03) - cos(180) * (0.012) / 2 * sin(pz)"], "turn": ["(pz) - 90", "180", 0], "fit": true, "when": "form == 2", "material": "glass", "levels": [0, 2]},
+  {"shape": "prism", "size": ["0.012"], "points": [["-(d / 2 - 0.03)", 0], ["(d / 2 - 0.03)", 0], [0, "sx_"]], "at": ["(w / 2 - 0.03) - sin(90) * (0.012) / 2 * sin(px_)", "(0.12) - (0.012) / 2 * cos(px_)", "(0) - cos(90) * (0.012) / 2 * sin(px_)"], "turn": ["(px_) - 90", "90", 0], "fit": true, "when": "form == 2", "material": "glass", "levels": [0, 2]},
+  {"shape": "prism", "size": ["0.012"], "points": [["-(d / 2 - 0.03)", 0], ["(d / 2 - 0.03)", 0], [0, "sx_"]], "at": ["(-w / 2 + 0.03) - sin(-90) * (0.012) / 2 * sin(px_)", "(0.12) - (0.012) / 2 * cos(px_)", "(0) - cos(-90) * (0.012) / 2 * sin(px_)"], "turn": ["(px_) - 90", "-90", 0], "fit": true, "when": "form == 2", "material": "glass", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.13, 0.06], "at": [0, 0, "(i == 0 ? -1 : 1) * (d / 2 - 0.03)"], "count": 2, "round": 0.003, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.06, 0.13, "d - 0.12"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.03)", 0, 0], "count": 2, "round": 0.003, "hide": ["front", "back"], "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "xk", "is": "-w / 2 + 0.03 + (w - 0.06) * floor(i / 2) / nx"}], "path": [["xk", 0.13, "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.03)"], ["xk", "h - 0.02", 0]], "at": [0, 0, 0], "radius": 0.022, "section": "square", "count": "form == 0 ? (nx + 1) * 2 : 0", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [["-w / 2 + 0.03 + (w - 0.06) * i / nx", 0.13, "d / 2 - 0.03"], ["-w / 2 + 0.03 + (w - 0.06) * i / nx", "h - 0.02", "-d / 2 + 0.03"]], "at": [0, 0, 0], "radius": 0.022, "section": "square", "count": "form == 1 ? nx + 1 : 0", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.06, 0.07], "at": [0, "h - 0.06", "form == 0 ? 0 : -d / 2 + 0.035"], "when": "form < 2", "round": 0.004, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.1", "h - 0.18", 0.012], "at": [0, 0.12, "-d / 2 + 0.03"], "when": "form == 1", "hide": ["top", "bottom", "left", "right"], "material": "glass", "levels": [0, 2]},
+  {"shape": "box", "size": [0.05, "h - 0.15", 0.05], "at": ["-w / 2 + 0.03 + (w - 0.06) * i / nx", 0.1, "-d / 2 + 0.03"], "count": "form == 1 ? nx + 1 : 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.03)", 0.13, "(i < 2 ? -1 : 1) * (d / 2 - 0.03)"], [0, "h - 0.03", 0]], "at": [0, 0, 0], "radius": 0.026, "section": "square", "count": "form == 2 ? 4 : 0", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "sd", "is": "(i % 2 == 0 ? -1 : 1)"}, {"id": "xk", "is": "-w / 2 + 0.03 + (w - 0.06) * (floor(i / 2) + 0.5) / nx"}], "path": [["xk", 0.13, "sd * (d / 2 - 0.03)"], ["xk", "0.13 + (h - 0.16) * (1 - abs(xk) / (w / 2 - 0.03))", "sd * (d / 2 - 0.03) * abs(xk) / (w / 2 - 0.03)"]], "at": [0, 0, 0], "radius": 0.018, "section": "square", "count": "form == 2 ? nx * 2 : 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "sd", "is": "(i % 2 == 0 ? -1 : 1)"}, {"id": "zk", "is": "(-d / 2 + 0.03 + (d - 0.06) * (floor(i / 2) + 0.5) / nz)"}], "path": [["sd * (w / 2 - 0.03)", 0.13, "zk"], ["sd * (w / 2 - 0.03) * abs(zk) / (d / 2 - 0.03)", "0.13 + (h - 0.16) * (1 - abs(zk) / (d / 2 - 0.03))", "zk"]], "at": [0, 0, 0], "radius": 0.018, "section": "square", "count": "form == 2 ? nz * 2 : 0", "material": "metal", "levels": [0, 1]}
+ ],
+ "facts": [
+  {"id": "slope", "name": {"pt": "Inclinação", "en": "Slope"}, "is": "(tan(form == 1 ? ps : pg)) * 100", "unit": "%"},
+  {"id": "bars", "name": {"pt": "Caibros", "en": "Bars"}, "is": "nx + 1", "unit": "count"}
+ ]
+}
