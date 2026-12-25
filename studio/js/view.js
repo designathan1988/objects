@@ -98,12 +98,14 @@ export class ObjectView {
   light(on) { if (this.on === on) return; this.on = on; this.dress() }
   shine() {
     this.lamps ??= []; const list = this.on ? this.model.details.lights : []; while (this.lamps.length > list.length) this.lamps.pop().removeFromParent();
-    list.forEach((l, k) => { let x = this.lamps[k]; if (!x) { x = new THREE.PointLight(); this.lamps.push(x); this.group.add(x); x.castShadow = true; x.shadow.mapSize.set(512, 512); x.shadow.camera.near = 0.03; x.shadow.camera.far = 14; x.shadow.bias = -0.002; x.shadow.normalBias = 0.02; x.shadow.radius = 3; x.shadow.intensity = 0.72 } x.position.set(...l.at); x.userData.at = [...l.at]; x.color.copy(kelvin(l.kelvin)); x.userData.lumens = l.lumens; x.intensity = l.lumens / (4 * Math.PI) * this.library.lumen; x.decay = 2; x.distance = 14 });
+    list.forEach((l, k) => { let x = this.lamps[k]; if (!x) { x = new THREE.PointLight(); this.lamps.push(x); this.group.add(x); x.castShadow = true; x.shadow.mapSize.set(512, 512); x.shadow.camera.near = 0.03; x.shadow.camera.far = 14; x.shadow.bias = -0.002; x.shadow.normalBias = 0.02; x.shadow.radius = 3; x.shadow.intensity = 0.72 } x.position.set(...l.at); x.userData.at = [...l.at]; x.color.copy(kelvin(l.kelvin)).lerp(WHITE, 0.3); x.color.g = Math.min(1, x.color.g * 1.16); // the eye makes up for part of the warmth, and the film turns the rest from orange to pink: a little green keeps it amber
+      x.userData.lumens = l.lumens; x.intensity = l.lumens / (4 * Math.PI) * this.library.lumen; x.decay = 2; x.distance = 14 });
   }
   setLevel(level) { if (level === this.level) return; this.level = level; this.refresh() }
   release() { this.library.models.drop(this.model); this.model = null; this.group.removeFromParent() }
 }
 /** The colour of a lamp by its temperature, brightest channel 1. */
+const WHITE = new THREE.Color(1, 1, 1);
 export function kelvin(k) { const t = k / 100, c = x => Math.max(0, Math.min(255, x)) / 255; const r = t <= 66 ? 255 : 329.7 * Math.pow(t - 60, -0.1332), g = t <= 66 ? 99.47 * Math.log(t) - 161.12 : 288.12 * Math.pow(t - 60, -0.0755), b = t >= 66 ? 255 : t <= 19 ? 0 : 138.52 * Math.log(t - 10) - 305.04; return new THREE.Color().setRGB(c(r), c(g), c(b), THREE.SRGBColorSpace) }
 
 /** Recipes, materials and models of the studio. */
