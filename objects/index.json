@@ -997,6 +997,149 @@
    "picture": "objects/pictures/stair_straight.png"
   },
   {
+   "id": "balustrade",
+   "name": {
+    "pt": "Balaustrada",
+    "en": "Balustrade"
+   },
+   "group": "build.guards",
+   "place": "run",
+   "path": "objects/objects/build/balustrade.json",
+   "picture": "objects/pictures/balustrade.png"
+  },
+  {
+   "id": "masonry_guard",
+   "name": {
+    "pt": "Guarda-corpo de alvenaria",
+    "en": "Masonry guard"
+   },
+   "group": "build.guards",
+   "place": "run",
+   "path": "objects/objects/build/masonry_guard.json",
+   "picture": "objects/pictures/masonry_guard.png"
+  },
+  {
+   "id": "parapet_guard",
+   "name": {
+    "pt": "Parapeito",
+    "en": "Parapet with rail"
+   },
+   "group": "build.guards",
+   "place": "run",
+   "path": "objects/objects/build/parapet_guard.json",
+   "picture": "objects/pictures/parapet_guard.png"
+  },
+  {
+   "id": "railing_bars",
+   "name": {
+    "pt": "Guarda-corpo de barras",
+    "en": "Bar railing"
+   },
+   "group": "build.guards",
+   "place": "run",
+   "path": "objects/objects/build/railing_bars.json",
+   "picture": "objects/pictures/railing_bars.png"
+  },
+  {
+   "id": "railing_cable",
+   "name": {
+    "pt": "Guarda-corpo de cabos",
+    "en": "Cable railing"
+   },
+   "group": "build.guards",
+   "place": "run",
+   "path": "objects/objects/build/railing_cable.json",
+   "picture": "objects/pictures/railing_cable.png"
+  },
+  {
+   "id": "railing_glass",
+   "name": {
+    "pt": "Guarda-corpo de vidro",
+    "en": "Glass railing"
+   },
+   "group": "build.guards",
+   "place": "run",
+   "path": "objects/objects/build/railing_glass.json",
+   "picture": "objects/pictures/railing_glass.png"
+  },
+  {
+   "id": "railing_wood",
+   "name": {
+    "pt": "Guarda-corpo de madeira",
+    "en": "Timber railing"
+   },
+   "group": "build.guards",
+   "place": "run",
+   "path": "objects/objects/build/railing_wood.json",
+   "picture": "objects/pictures/railing_wood.png"
+  },
+  {
+   "id": "wall_handrail",
+   "name": {
+    "pt": "Corrimão de parede",
+    "en": "Wall handrail"
+   },
+   "group": "build.guards",
+   "place": "run",
+   "path": "objects/objects/build/wall_handrail.json",
+   "picture": "objects/pictures/wall_handrail.png"
+  },
+  {
+   "id": "edging",
+   "name": {
+    "pt": "Guia de jardim",
+    "en": "Garden edging"
+   },
+   "group": "build.fences",
+   "place": "run",
+   "path": "objects/objects/build/edging.json",
+   "picture": "objects/pictures/edging.png"
+  },
+  {
+   "id": "fence_bars",
+   "name": {
+    "pt": "Gradil",
+    "en": "Metal fence"
+   },
+   "group": "build.fences",
+   "place": "run",
+   "path": "objects/objects/build/fence_bars.json",
+   "picture": "objects/pictures/fence_bars.png"
+  },
+  {
+   "id": "fence_electric",
+   "name": {
+    "pt": "Cerca elétrica",
+    "en": "Electric fence"
+   },
+   "group": "build.fences",
+   "place": "run",
+   "path": "objects/objects/build/fence_electric.json",
+   "picture": "objects/pictures/fence_electric.png"
+  },
+  {
+   "id": "fence_glass",
+   "name": {
+    "pt": "Fechamento de vidro",
+    "en": "Glass fence"
+   },
+   "group": "build.fences",
+   "place": "run",
+   "path": "objects/objects/build/fence_glass.json",
+   "picture": "objects/pictures/fence_glass.png"
+  },
+  {
+   "id": "fence_mesh",
+   "name": {
+    "pt": "Alambrado",
+    "en": "Chain-link fence"
+   },
+   "group": "build.fences",
+   "place": "run",
+   "path": "objects/objects/build/fence_mesh.json",
+   "picture": "objects/pictures/fence_mesh.png"
+  },
+  {
    "id": "fence_picket",
    "name": {
     "pt": "Cerca de ripas",
@@ -1006,6 +1149,94 @@
    "place": "run",
    "path": "objects/objects/build/fence_picket.json",
    "picture": "objects/pictures/fence_picket.png"
+  },
+  {
+   "id": "fence_pier",
+   "name": {
+    "pt": "Gradil sobre mureta",
+    "en": "Railing on a low wall"
+   },
+   "group": "build.fences",
+   "place": "run",
+   "path": "objects/objects/build/fence_pier.json",
+   "picture": "objects/pictures/fence_pier.png"
+  },
+  {
+   "id": "fence_wire",
+   "name": {
+    "pt": "Cerca de arame",
+    "en": "Wire fence"
+   },
+   "group": "build.fences",
+   "place": "run",
+   "path": "objects/objects/build/fence_wire.json",
+   "picture": "objects/pictures/fence_wire.png"
+  },
+  {
+   "id": "fence_wood",
+   "name": {
+    "pt": "Cerca de madeira",
+    "en": "Timber fence"
+   },
+   "group": "build.fences",
+   "place": "run",
+   "path": "objects/objects/build/fence_wood.json",
+   "picture": "objects/pictures/fence_wood.png"
+  },
+  {
+   "id": "hedge",
+   "name": {
+    "pt": "Sebe",
+    "en": "Hedge"
+   },
+   "group": "build.fences",
+   "place": "run",
+   "path": "objects/objects/build/hedge.json",
+   "picture": "objects/pictures/hedge.png"
+  },
+  {
+   "id": "path_paving",
+   "name": {
+    "pt": "Calçada",
+    "en": "Path"
+   },
+   "group": "build.fences",
+   "place": "run",
+   "path": "objects/objects/build/path_paving.json",
+   "picture": "objects/pictures/path_paving.png"
+  },
+  {
+   "id": "wall_masonry",
+   "name": {
+    "pt": "Muro",
+    "en": "Boundary wall"
+   },
+   "group": "build.fences",
+   "place": "run",
+   "path": "objects/objects/build/wall_masonry.json",
+   "picture": "objects/pictures/wall_masonry.png"
+  },
+  {
+   "id": "wall_screen",
+   "name": {
+    "pt": "Muro vazado",
+    "en": "Screen wall"
+   },
+   "group": "build.fences",
+   "place": "run",
+   "path": "objects/objects/build/wall_screen.json",
+   "picture": "objects/pictures/wall_screen.png"
+  },
+  {
+   "id": "wall_stone",
+   "name": {
+    "pt": "Muro de pedra",
+    "en": "Stone wall"
+   },
+   "group": "build.fences",
+   "place": "run",
+   "path": "objects/objects/build/wall_stone.json",
+   "picture": "objects/pictures/wall_stone.png"
   },
   {
    "id": "bookshelf",

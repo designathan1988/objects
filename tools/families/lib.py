@@ -84,6 +84,11 @@ sheet = lambda thick, points, at, material, levels=MID, **k: part("sheet", mater
 bar = lambda r, path, at, material, levels=MID, **k: tube(r, path, at, material, levels, section="square", **k)
 
 
+def card_(picture, m, w, h, count, let, at, turn, levels=NEAR, more=None, **k):
+    """Leaves: a picture, `count` times, each one leaning its own way."""
+    return part("card", m, levels, at, size=[w, h], let={**(more or {}), **let} or None, count=count, turn=turn, picture=picture, **k)
+
+
 def profile(points, long, at, material, levels=MID, **k):
     """An outline (z forward, y up), anticlockwise, drawn out along x."""
     return prism(long, points, at, material, levels, turn=[0, -90, 0], **k)

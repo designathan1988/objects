@@ -1,0 +1,50 @@
+{
+ "id": "fence_glass",
+ "name": {"pt": "Fechamento de vidro", "en": "Glass fence"},
+ "group": "build.fences",
+ "place": "run",
+ "source": "ABNT NBR 7199: vidro laminado de segurança de 8+8 ou 10+10 mm; altura de 1,20 m em piscina a 2,40 m na divisa",
+ "box": ["len", "h", "post + 0.06"],
+ "over": 0.03,
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.9, "max": 3, "step": 0.001, "default": 1.9, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "bay", "name": {"pt": "Distância entre pilares", "en": "Post spacing"}, "type": "length", "unit": "m", "min": 0.8, "max": 2.2, "step": 0.05, "default": 1.4},
+  {"id": "post", "name": {"pt": "Montante", "en": "Post size"}, "type": "length", "unit": "m", "min": 0.04, "max": 0.12, "step": 0.005, "default": 0.06},
+  {"id": "kerb", "name": {"pt": "Altura da mureta (0 = sem)", "en": "Low wall height (0 = none)"}, "type": "length", "unit": "m", "min": 0, "max": 1, "step": 0.05, "default": 0.2},
+  {"id": "frost", "name": {"pt": "Parte jateada", "en": "Frosted share"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.35},
+  {"id": "rail", "name": {"pt": "Travessa em cima", "en": "Top rail"}, "type": "switch", "default": true},
+  {"id": "glass", "name": {"pt": "Vidro", "en": "Glass"}, "type": "material", "kinds": ["glass"], "default": "glass"},
+  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite"},
+  {"id": "stone", "name": {"pt": "Mureta", "en": "Low wall"}, "type": "material", "kinds": ["stone", "wood", "clay"], "default": "concrete_fair"}
+ ],
+ "let": [
+  {"id": "spans", "is": "max(1, round(len / bay))"},
+  {"id": "span", "is": "len / spans"},
+  {"id": "y0", "is": "(kerb >= 0.05 ? kerb : 0) + 0.04"},
+  {"id": "gh", "is": "h - y0 - (rail ? 0.045 : 0.01)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["post", "h", "post"], "at": ["-len / 2 + span * (i + 1)", 0, 0], "count": "spans - 1", "round": 0.003, "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["post + 0.06", 0.012, "post + 0.06"], "at": ["-len / 2 + span * (i + 1)", 0, 0], "count": "spans - 1", "round": 0.002, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["len", "kerb", 0.16], "at": [0, 0, 0], "when": "kerb >= 0.05", "hide": ["left", "right"], "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["span - post - 0.02", "gh", 0.016], "at": ["-len / 2 + span * (i + 0.5)", "y0", 0], "count": "spans", "hide": ["left", "right"], "material": "glass", "levels": [0, 2]},
+  {"shape": "box", "size": ["span - post - 0.02", "gh * frost", 0.0175], "at": ["-len / 2 + span * (i + 0.5)", "y0", 0], "count": "frost > 0.02 ? spans : 0", "hide": ["left", "right", "bottom"], "material": "glass_frosted", "levels": [0, 1]},
+  {"shape": "box", "size": ["len", 0.04, 0.05], "at": [0, "h - 0.04", 0], "when": "rail", "round": 0.003, "hide": ["left", "right"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.04, 0.05, 0.036], "at": ["-len / 2 + span * floor(i / 4) + (i % 2 == 0 ? post / 2 + 0.012 : span - post / 2 - 0.012)", "y0 + (i % 4 < 2 ? gh * 0.14 : gh * 0.82)", 0], "count": "spans * 4", "round": 0.004, "material": "metal", "levels": [0, 0]}
+ ],
+ "corner": [
+  {"shape": "box", "size": ["post", "h", "post"], "at": ["0", 0, 0], "turn": [0, "abs(turn) % 90 < 1 ? 0 : turn / 2", 0], "round": 0.003, "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["post + 0.06", 0.012, "post + 0.06"], "at": ["0", 0, 0], "turn": [0, "abs(turn) % 90 < 1 ? 0 : turn / 2", 0], "round": 0.002, "material": "metal", "levels": [0, 1]},
+  {"shape": "prism", "size": ["kerb"], "points": [[0, 0], [0, "-(0.08)"], ["(0.08) * tan(min(abs(turn), 150) / 2)", "-(0.08)"], ["(0.08) * sin(min(abs(turn), 150))", "-(0.08) * cos(min(abs(turn), 150))"]], "at": [0, "(kerb) / 2", 0], "turn": [-90, 0, 0], "when": "(turn > 0.5) && (kerb >= 0.05)", "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "prism", "size": ["kerb"], "points": [[0, 0], ["(0.08) * sin(min(abs(turn), 150))", "(0.08) * cos(min(abs(turn), 150))"], ["(0.08) * tan(min(abs(turn), 150) / 2)", 0.08], [0, 0.08]], "at": [0, "(kerb) / 2", 0], "turn": [-90, 0, 0], "when": "(turn < -0.5) && (kerb >= 0.05)", "joined": true, "material": "stone", "levels": [0, 2]}
+ ],
+ "end": [
+  {"shape": "box", "size": ["post", "h", "post"], "at": ["-(post / 2)", 0, 0], "round": 0.003, "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["post + 0.06", 0.012, "post + 0.06"], "at": ["-(post / 2)", 0, 0], "round": 0.002, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.004, "max(kerb, 0.01)", 0.16], "at": [-0.002, 0, 0], "joined": true, "material": "stone", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "panes", "name": {"pt": "Vidros", "en": "Panes"}, "is": "spans", "unit": "count"}
+ ]
+}

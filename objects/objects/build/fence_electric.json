@@ -1,0 +1,53 @@
+{
+ "id": "fence_electric",
+ "name": {"pt": "Cerca elétrica", "en": "Electric fence"},
+ "group": "build.fences",
+ "place": "run",
+ "source": "ABNT NBR IEC 60335-2-76 e leis municipais: primeiro fio a 2,10 m do piso ou mais, 4 a 8 fios a cada 10 a 20 cm, haste a cada 2,50 a 3,00 m, placa de aviso a cada 4 a 10 m",
+ "box": ["len", "h", "0.2 + 2 * hw * sin(lean)"],
+ "over": 0.03,
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 2.4, "max": 4.5, "step": 0.001, "default": 2.9, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "hw", "name": {"pt": "Altura da haste", "en": "Rod height"}, "type": "length", "unit": "m", "min": 0.4, "max": 1.2, "step": 0.05, "default": 0.75},
+  {"id": "wires", "name": {"pt": "Fios", "en": "Wires"}, "type": "count", "unit": "count", "min": 3, "max": 10, "step": 1, "default": 6},
+  {"id": "bay", "name": {"pt": "Distância entre pilares", "en": "Post spacing"}, "type": "length", "unit": "m", "min": 1.5, "max": 3, "step": 0.05, "default": 2.5},
+  {"id": "lean", "name": {"pt": "Inclinação para fora", "en": "Outward lean"}, "type": "angle", "unit": "deg", "min": 0, "max": 45, "step": 5, "default": 0},
+  {"id": "signs", "name": {"pt": "Placas de aviso", "en": "Warning signs"}, "type": "switch", "default": true},
+  {"id": "front", "name": {"pt": "Muro", "en": "Wall"}, "type": "material", "kinds": ["wall", "masonry", "stone", "tile"], "default": "wall_render"},
+  {"id": "stone", "name": {"pt": "Capeamento", "en": "Coping"}, "type": "material", "kinds": ["stone", "wood", "clay"], "default": "concrete_fair"},
+  {"id": "metal", "name": {"pt": "Hastes e fios", "en": "Rods and wires"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised"}
+ ],
+ "let": [
+  {"id": "spans", "is": "max(1, round(len / bay))"},
+  {"id": "span", "is": "len / spans"},
+  {"id": "wall_h", "is": "h - hw * cos(lean)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["len", "wall_h - 0.05", 0.15], "at": [0, 0, 0], "hide": ["left", "right"], "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "prism", "size": ["len"], "points": [["-(0.1)", 0], [0.1, 0], [0.1, 0.05, 0.006], ["-(0.1)", 0.05, 0.006]], "at": [0, "wall_h - 0.05", 0], "turn": [0, -90, 0], "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, "wall_h - 0.02", 0], [0, "wall_h + 0.1", 0], [0, "wall_h + hw * cos(lean)", "hw * sin(lean)"]], "at": ["-len / 2 + span * (i + 1)", 0, 0], "radius": 0.009, "count": "spans - 1", "section": "square", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "q", "is": "i"}], "path": [["-len / 2", 0, 0], ["len / 2", 0, 0]], "at": [0, "wall_h + 0.12 + (hw * cos(lean) - 0.15) * q / max(1, wires - 1)", "(hw * sin(lean)) * (0.12 + (hw * cos(lean) - 0.15) * q / max(1, wires - 1) - 0.1) / max(0.05, hw * cos(lean) - 0.1) + 0.022"], "radius": 0.0012, "count": "wires", "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "q", "is": "i % wires"}], "size": [0.011, 0.03, 0.011], "at": ["-len / 2 + span * (floor(i / wires) + 1)", "wall_h + 0.12 + (hw * cos(lean) - 0.15) * q / max(1, wires - 1) - 0.015", "(hw * sin(lean)) * (0.12 + (hw * cos(lean) - 0.15) * q / max(1, wires - 1) - 0.1) / max(0.05, hw * cos(lean) - 0.1) + 0.014"], "count": "(spans - 1) * wires", "turn": [90, 0, 0], "material": "lacquer_black", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "q", "is": "i"}], "size": ["len", 0.003, 0.003], "at": [0, "wall_h + 0.12 + (hw * cos(lean) - 0.15) * q / max(1, wires - 1)", "(hw * sin(lean)) * (0.12 + (hw * cos(lean) - 0.15) * q / max(1, wires - 1) - 0.1) / max(0.05, hw * cos(lean) - 0.1) + 0.022"], "count": "wires", "hide": ["left", "right", "top", "bottom"], "material": "metal", "levels": [2, 2]},
+  {"shape": "box", "let": [{"id": "q", "is": "wires * 0.45"}], "size": [0.3, 0.2, 0.003], "at": ["-len / 2 + len * (i + 0.5) / max(1, round(len / 5))", "wall_h + 0.12 + (hw * cos(lean) - 0.15) * q / max(1, wires - 1) - 0.12", "(hw * sin(lean)) * (0.12 + (hw * cos(lean) - 0.15) * q / max(1, wires - 1) - 0.1) / max(0.05, hw * cos(lean) - 0.1) + 0.03"], "count": "signs ? max(1, round(len / 5)) : 0", "round": 0.001, "label": {"material": "lacquer_black", "at": [0.08, 0.16, 0.92, 0.28]}, "turn": ["lean", 0, 0], "material": "safety_yellow", "levels": [0, 1]},
+  {"shape": "prism", "let": [{"id": "q", "is": "wires * 0.45"}], "size": [0.0045], "points": [[-0.015, 0.0], [0.02, 0.045], [0.004, 0.045], [0.018, 0.09], [-0.022, 0.035], [-0.004, 0.035]], "at": ["-len / 2 + len * (i + 0.5) / max(1, round(len / 5))", "wall_h + 0.12 + (hw * cos(lean) - 0.15) * q / max(1, wires - 1) - 0.035", "(hw * sin(lean)) * (0.12 + (hw * cos(lean) - 0.15) * q / max(1, wires - 1) - 0.1) / max(0.05, hw * cos(lean) - 0.1) + 0.031"], "count": "signs ? max(1, round(len / 5)) : 0", "turn": ["lean", 0, 0], "material": "lacquer_black", "levels": [0, 0]}
+ ],
+ "corner": [
+  {"shape": "prism", "size": ["wall_h - 0.05"], "points": [[0, 0], [0, "-(0.075)"], ["(0.075) * tan(min(abs(turn), 150) / 2)", "-(0.075)"], ["(0.075) * sin(min(abs(turn), 150))", "-(0.075) * cos(min(abs(turn), 150))"]], "at": [0, "(wall_h - 0.05) / 2", 0], "turn": [-90, 0, 0], "when": "turn > 0.5", "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "prism", "size": ["wall_h - 0.05"], "points": [[0, 0], ["(0.075) * sin(min(abs(turn), 150))", "(0.075) * cos(min(abs(turn), 150))"], ["(0.075) * tan(min(abs(turn), 150) / 2)", 0.075], [0, 0.075]], "at": [0, "(wall_h - 0.05) / 2", 0], "turn": [-90, 0, 0], "when": "turn < -0.5", "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.05], "points": [[0, 0], [0, "-(0.1)"], ["(0.1) * tan(min(abs(turn), 150) / 2)", "-(0.1)"], ["(0.1) * sin(min(abs(turn), 150))", "-(0.1) * cos(min(abs(turn), 150))"]], "at": [0, "wall_h - 0.05 + (0.05) / 2", 0], "turn": [-90, 0, 0], "when": "turn > 0.5", "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.05], "points": [[0, 0], ["(0.1) * sin(min(abs(turn), 150))", "(0.1) * cos(min(abs(turn), 150))"], ["(0.1) * tan(min(abs(turn), 150) / 2)", 0.1], [0, 0.1]], "at": [0, "wall_h - 0.05 + (0.05) / 2", 0], "turn": [-90, 0, 0], "when": "turn < -0.5", "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, "wall_h - 0.02", 0], [0, "wall_h + 0.1", 0], [0, "wall_h + hw * cos(lean)", "hw * sin(lean)"]], "at": ["0", 0, 0], "radius": 0.009, "turn": [0, "abs(turn) % 90 < 1 ? 0 : turn / 2", 0], "section": "square", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "q", "is": "i"}, {"id": "wz", "is": "(hw * sin(lean)) * (0.12 + (hw * cos(lean) - 0.15) * q / max(1, wires - 1) - 0.1) / max(0.05, hw * cos(lean) - 0.1) + 0.022"}], "path": [[0, 0, "wz"], ["wz * tan(turn / 2)", 0, "wz"], ["wz * sin(turn)", 0, "wz * cos(turn)"]], "at": [0, "wall_h + 0.12 + (hw * cos(lean) - 0.15) * q / max(1, wires - 1)", 0], "radius": 0.0012, "count": "wires", "when": "turn > 1", "material": "metal", "levels": [0, 1]}
+ ],
+ "end": [
+  {"shape": "tube", "path": [[0, "wall_h - 0.02", 0], [0, "wall_h + 0.1", 0], [0, "wall_h + hw * cos(lean)", "hw * sin(lean)"]], "at": ["-(0.02)", 0, 0], "radius": 0.009, "section": "square", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.004, "wall_h - 0.05", 0.15], "at": [-0.002, 0, 0], "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "box", "size": [0.012, 0.05, 0.2], "at": [0, "wall_h - 0.05", 0], "material": "stone", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "low", "name": {"pt": "Altura do primeiro fio", "en": "Height of the lowest wire"}, "is": "wall_h + 0.12", "unit": "m"},
+  {"id": "wire", "name": {"pt": "Fio no trecho", "en": "Wire in the run"}, "is": "len * wires", "unit": "m"}
+ ]
+}

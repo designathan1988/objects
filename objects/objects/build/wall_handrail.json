@@ -1,0 +1,40 @@
+{
+ "id": "wall_handrail",
+ "name": {"pt": "Corrimão de parede", "en": "Wall handrail"},
+ "group": "build.guards",
+ "place": "run",
+ "source": "ABNT NBR 9050: corrimão de 3 a 4,5 cm de diâmetro, a 92 e 70 cm do piso, afastado 4 cm da parede, prolongado 30 cm e com ponta voltada para a parede",
+ "box": ["len", "h", "0.085"],
+ "against": "wall",
+ "over": 0.03,
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.6, "max": 1.1, "step": 0.001, "default": 0.92, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "rails", "name": {"pt": "Barras", "en": "Rails"}, "type": "count", "unit": "count", "min": 1, "max": 2, "step": 1, "default": 1},
+  {"id": "thick", "name": {"pt": "Diâmetro", "en": "Diameter"}, "type": "length", "unit": "m", "min": 0.03, "max": 0.05, "step": 0.001, "default": 0.04},
+  {"id": "bay", "name": {"pt": "Distância entre montantes", "en": "Post spacing"}, "type": "length", "unit": "m", "min": 0.5, "max": 1.4, "step": 0.05, "default": 0.9},
+  {"id": "form", "name": {"pt": "Seção", "en": "Section"}, "type": "choice", "default": "round", "options": [{"id": "round", "name": {"pt": "Redonda", "en": "Round"}}, {"id": "square", "name": {"pt": "Quadrada", "en": "Square"}}, {"id": "moulded", "name": {"pt": "Boleada", "en": "Rounded flat"}}]},
+  {"id": "wood", "name": {"pt": "Corrimão", "en": "Handrail"}, "type": "material", "kinds": ["wood", "metal", "paint"], "default": "oak_natural"},
+  {"id": "metal", "name": {"pt": "Suportes", "en": "Brackets"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed"}
+ ],
+ "let": [
+  {"id": "spans", "is": "max(1, round(len / bay))"},
+  {"id": "span", "is": "len / spans"},
+  {"id": "zc", "is": "0.0425 - thick / 2 - 0.001"}
+ ],
+ "parts": [
+  {"shape": "tube", "let": [{"id": "yr", "is": "h - thick / 2 - 0.22 * i"}], "path": [["-len / 2", 0, 0], ["len / 2", 0, 0]], "at": [0, "yr", "zc"], "radius": "thick / 2", "count": "rails", "when": "form == 0", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", "thick", "form == 1 ? thick : thick * 1.05"], "at": [0, "h - thick - 0.22 * i", "zc"], "count": "rails", "when": "form > 0", "round": "form == 1 ? 0.003 : 0.014", "hide": ["left", "right"], "material": "wood", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, 0, -0.04], [0, 0, "zc"], [0, 0.03, "zc"]], "at": ["-len / 2 + span * (floor(i / rails) + 0.5)", "h - thick - 0.03 - 0.22 * (i % rails)", 0], "radius": 0.007, "count": "spans * rails", "bend": 0.02, "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.03, 0.006, 0.03], "at": ["-len / 2 + span * (floor(i / rails) + 0.5)", "h - thick - 0.033 - 0.22 * (i % rails)", -0.0395], "count": "spans * rails", "turn": [90, 0, 0], "material": "metal", "levels": [0, 0]}
+ ],
+ "corner": [
+  {"shape": "tube", "path": [[-0.001, 0, "zc"], ["zc * tan(turn / 2)", 0, "zc"], ["zc * sin(turn) + 0.001 * cos(turn)", 0, "zc * cos(turn) - 0.001 * sin(turn)"]], "at": [0, "h - thick / 2 - 0.22 * i", 0], "radius": "thick / 2", "count": "rails", "when": "abs(turn) > 0.5", "material": "wood", "levels": [0, 2]}
+ ],
+ "end": [
+  {"shape": "tube", "path": [[0, 0, "zc"], [0.05, 0, "zc"], [0.05, 0, -0.042]], "at": [0, "h - thick / 2 - 0.22 * i", 0], "radius": "thick / 2", "count": "rails", "bend": 0.03, "material": "wood", "levels": [0, 1]}
+ ],
+ "facts": [
+  {"id": "brackets", "name": {"pt": "Suportes", "en": "Brackets"}, "is": "spans * rails", "unit": "count"}
+ ]
+}

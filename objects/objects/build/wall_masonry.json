@@ -1,0 +1,63 @@
+{
+ "id": "wall_masonry",
+ "name": {"pt": "Muro", "en": "Boundary wall"},
+ "group": "build.fences",
+ "place": "run",
+ "source": "Medidas de mercado: muro de 1,80 a 2,50 m por 14 a 20 cm, pilar a cada 2,50 a 3,00 m, junta de dilatação, pingadeira ou telha no topo",
+ "box": ["len", "h", "max(t + (cap == 2 ? 0.26 : 0.06), pier + 0.06)"],
+ "over": 0.07,
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.6, "max": 4, "step": 0.001, "default": 2.0, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "t", "name": {"pt": "Espessura", "en": "Thickness"}, "type": "length", "unit": "m", "min": 0.1, "max": 0.4, "step": 0.005, "default": 0.15},
+  {"id": "bay", "name": {"pt": "Distância entre pilares", "en": "Post spacing"}, "type": "length", "unit": "m", "min": 1.2, "max": 4, "step": 0.05, "default": 2.8},
+  {"id": "pier", "name": {"pt": "Largura do pilar (0 = sem)", "en": "Pier width (0 = none)"}, "type": "length", "unit": "m", "min": 0, "max": 0.5, "step": 0.005, "default": 0.25},
+  {"id": "plinth", "name": {"pt": "Altura do barrado", "en": "Plinth height"}, "type": "length", "unit": "m", "min": 0, "max": 1.2, "step": 0.05, "default": 0.3},
+  {"id": "cap", "name": {"pt": "Topo", "en": "Top"}, "type": "choice", "default": "coping", "options": [{"id": "none", "name": {"pt": "Reto", "en": "Plain"}}, {"id": "coping", "name": {"pt": "Pingadeira", "en": "Coping"}}, {"id": "tiles", "name": {"pt": "Telhas", "en": "Tiles"}}]},
+  {"id": "front", "name": {"pt": "Lado da rua", "en": "Street side"}, "type": "material", "kinds": ["wall", "masonry", "stone", "tile"], "default": "wall_render"},
+  {"id": "back", "name": {"pt": "Lado de dentro", "en": "Inner side"}, "type": "material", "kinds": ["wall", "masonry", "stone", "tile"], "default": "wall_white"},
+  {"id": "stone", "name": {"pt": "Barrado e topo", "en": "Plinth and coping"}, "type": "material", "kinds": ["stone", "wood", "clay"], "default": "concrete_fair"},
+  {"id": "tile", "name": {"pt": "Telha", "en": "Tile"}, "type": "material", "kinds": ["roofing", "clay"], "default": "roof_clay", "when": "cap == 2"}
+ ],
+ "let": [
+  {"id": "spans", "is": "max(1, round(len / bay))"},
+  {"id": "span", "is": "len / spans"},
+  {"id": "ch", "is": "cap == 0 ? 0 : cap == 1 ? 0.05 : 0.17"},
+  {"id": "pl", "is": "min(plinth, h - ch - 0.1)"},
+  {"id": "nt", "is": "min(60, max(2, round(len / 0.2)))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["len", "h - ch", "(t) / 2"], "at": [0, 0, "(t) / 4"], "hide": ["left", "right", "back"], "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", "h - ch", "(t) / 2"], "at": [0, 0, "-(t) / 4"], "hide": ["left", "right", "front"], "joined": true, "material": "back", "levels": [0, 2]},
+  {"shape": "box", "size": ["pier", "h - ch + 0.001", "pier"], "at": ["-len / 2 + span * (i + 1)", 0, 0], "count": "spans - 1", "joined": true, "material": "front", "levels": [0, 2], "when": "pier >= 0.05"},
+  {"shape": "box", "size": ["pier + 0.06", 0.06, "pier + 0.06"], "at": ["-len / 2 + span * (i + 1)", "h - 0.056", 0], "count": "spans - 1", "round": 0.01, "when": "(cap == 1) && (pier >= 0.05)", "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", "pl", "t + 0.03"], "at": [0, 0, 0], "when": "pl > 0.02", "hide": ["left", "right"], "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "prism", "size": ["len"], "points": [["-(t / 2 + 0.03)", 0], ["t / 2 + 0.03", 0], ["t / 2 + 0.03", 0.05, 0.006], ["-(t / 2 + 0.03)", 0.05, 0.006]], "at": [0, "h - 0.05", 0], "turn": [0, -90, 0], "joined": true, "material": "stone", "levels": [0, 2], "when": "cap == 1"},
+  {"shape": "box", "size": ["len", 0.03, "t + 0.08"], "at": [0, "h - ch", 0], "when": "cap == 2", "hide": ["left", "right"], "material": "stone", "levels": [0, 2]},
+  {"shape": "sheet", "size": [0.014], "points": [["-len / 2", "h - 0.02", 0], ["-len / 2", "h - ch + 0.03", "1 * (t / 2 + 0.12)"], ["len / 2", "h - ch + 0.03", "1 * (t / 2 + 0.12)"], ["len / 2", "h - 0.02", 0]], "at": [0, 0, 0], "thick": 0.014, "when": "cap == 2", "fit": true, "material": "tile", "levels": [0, 2]},
+  {"shape": "sheet", "size": [0.014], "points": [["len / 2", "h - 0.02", 0], ["len / 2", "h - ch + 0.03", "-1 * (t / 2 + 0.12)"], ["-len / 2", "h - ch + 0.03", "-1 * (t / 2 + 0.12)"], ["-len / 2", "h - 0.02", 0]], "at": [0, 0, 0], "thick": 0.014, "when": "cap == 2", "fit": true, "material": "tile", "levels": [0, 2]},
+  {"shape": "tube", "path": [["-len / 2", 0, 0], ["len / 2", 0, 0]], "at": [0, "h - 0.055", 0], "radius": 0.055, "when": "cap == 2", "material": "tile", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "sd", "is": "i % 2 == 0 ? 1 : -1"}], "path": [[0, "h - 0.03", "sd * 0.01"], [0, "h - ch + 0.05", "sd * (t / 2 + 0.125)"]], "at": ["-len / 2 + len * (floor(i / 2) + 0.5) / nt", 0, 0], "radius": 0.05, "count": "cap == 2 ? nt * 2 : 0", "material": "tile", "levels": [0, 0]}
+ ],
+ "corner": [
+  {"shape": "prism", "size": ["h - ch"], "points": [[0, 0], [0, "-((t) / 2)"], ["((t) / 2) * tan(min(abs(turn), 150) / 2)", "-((t) / 2)"], ["((t) / 2) * sin(min(abs(turn), 150))", "-((t) / 2) * cos(min(abs(turn), 150))"]], "at": [0, "(h - ch) / 2", 0], "turn": [-90, 0, 0], "when": "turn > 0.5", "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "prism", "size": ["h - ch"], "points": [[0, 0], ["((t) / 2) * sin(min(abs(turn), 150))", "((t) / 2) * cos(min(abs(turn), 150))"], ["((t) / 2) * tan(min(abs(turn), 150) / 2)", "(t) / 2"], [0, "(t) / 2"]], "at": [0, "(h - ch) / 2", 0], "turn": [-90, 0, 0], "when": "turn < -0.5", "joined": true, "material": "back", "levels": [0, 2]},
+  {"shape": "box", "size": ["pier", "h - ch + 0.001", "pier"], "at": ["0", 0, 0], "turn": [0, "abs(turn) % 90 < 1 ? 0 : turn / 2", 0], "joined": true, "material": "front", "levels": [0, 2], "when": "pier >= 0.05"},
+  {"shape": "box", "size": ["pier + 0.06", 0.06, "pier + 0.06"], "at": ["0", "h - 0.056", 0], "turn": [0, "abs(turn) % 90 < 1 ? 0 : turn / 2", 0], "round": 0.01, "when": "(cap == 1) && (pier >= 0.05)", "material": "stone", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.05], "points": [[0, 0], [0, "-(t / 2 + 0.03)"], ["(t / 2 + 0.03) * tan(min(abs(turn), 150) / 2)", "-(t / 2 + 0.03)"], ["(t / 2 + 0.03) * sin(min(abs(turn), 150))", "-(t / 2 + 0.03) * cos(min(abs(turn), 150))"]], "at": [0, "h - 0.05 + (0.05) / 2", 0], "turn": [-90, 0, 0], "when": "(turn > 0.5) && (cap == 1)", "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.05], "points": [[0, 0], ["(t / 2 + 0.03) * sin(min(abs(turn), 150))", "(t / 2 + 0.03) * cos(min(abs(turn), 150))"], ["(t / 2 + 0.03) * tan(min(abs(turn), 150) / 2)", "t / 2 + 0.03"], [0, "t / 2 + 0.03"]], "at": [0, "h - 0.05 + (0.05) / 2", 0], "turn": [-90, 0, 0], "when": "(turn < -0.5) && (cap == 1)", "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "prism", "size": ["pl"], "points": [[0, 0], [0, "-(t / 2 + 0.015)"], ["(t / 2 + 0.015) * tan(min(abs(turn), 150) / 2)", "-(t / 2 + 0.015)"], ["(t / 2 + 0.015) * sin(min(abs(turn), 150))", "-(t / 2 + 0.015) * cos(min(abs(turn), 150))"]], "at": [0, "(pl) / 2", 0], "turn": [-90, 0, 0], "when": "(turn > 0.5) && (pl > 0.02)", "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "prism", "size": ["pl"], "points": [[0, 0], ["(t / 2 + 0.015) * sin(min(abs(turn), 150))", "(t / 2 + 0.015) * cos(min(abs(turn), 150))"], ["(t / 2 + 0.015) * tan(min(abs(turn), 150) / 2)", "t / 2 + 0.015"], [0, "t / 2 + 0.015"]], "at": [0, "(pl) / 2", 0], "turn": [-90, 0, 0], "when": "(turn < -0.5) && (pl > 0.02)", "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["t + 0.2", "ch", "t + 0.2"], "at": [0, "h - ch", 0], "when": "cap == 2 && abs(turn) > 0.5", "turn": [0, "turn / 2", 0], "round": 0.01, "material": "stone", "levels": [0, 2]}
+ ],
+ "end": [
+  {"shape": "box", "size": ["pier", "h - ch + 0.001", "pier"], "at": ["-(pier / 2)", 0, 0], "joined": true, "material": "front", "levels": [0, 2], "when": "pier >= 0.05"},
+  {"shape": "box", "size": ["pier + 0.06", 0.06, "pier + 0.06"], "at": ["-(pier / 2)", "h - 0.056", 0], "round": 0.01, "when": "(cap == 1) && (pier >= 0.05)", "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": [0.004, "h - ch", "t"], "at": [-0.002, 0, 0], "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "box", "size": [0.03, 0.05, "t + 0.06"], "at": [0.005, "h - 0.05", 0], "when": "cap == 1", "round": 0.006, "material": "stone", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.03], "points": [["-t / 2 - 0.1", 0], ["t / 2 + 0.1", 0], [0, "ch - 0.03"]], "at": [0, "h - ch", 0], "when": "cap == 2", "turn": [0, 90, 0], "material": "stone", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área de cada face", "en": "Area of each face"}, "is": "len * h", "unit": "m2"}
+ ]
+}

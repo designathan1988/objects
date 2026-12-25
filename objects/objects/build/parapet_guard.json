@@ -1,0 +1,47 @@
+{
+ "id": "parapet_guard",
+ "name": {"pt": "Parapeito", "en": "Parapet with rail"},
+ "group": "build.guards",
+ "place": "run",
+ "source": "ABNT NBR 14718: altura de 1,10 m, vão de até 11 cm entre barras, sem desenho que sirva de escada; NBR 9050: corrimão de 3 a 4,5 cm de diâmetro; platibanda de 60 a 90 cm com barra até 1,10 m",
+ "box": ["len", "h", "t + 0.06"],
+ "over": 0.03,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.9, "max": 1.6, "step": 0.001, "default": 1.1, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "wall_h", "name": {"pt": "Altura da mureta", "en": "Wall height"}, "type": "length", "unit": "m", "min": 0.3, "max": 1.5, "step": 0.05, "default": 0.8},
+  {"id": "t", "name": {"pt": "Espessura", "en": "Thickness"}, "type": "length", "unit": "m", "min": 0.1, "max": 0.3, "step": 0.005, "default": 0.15},
+  {"id": "bay", "name": {"pt": "Distância entre montantes", "en": "Post spacing"}, "type": "length", "unit": "m", "min": 0.6, "max": 2, "step": 0.05, "default": 1.2},
+  {"id": "rails", "name": {"pt": "Barras", "en": "Rails"}, "type": "count", "unit": "count", "min": 1, "max": 3, "step": 1, "default": 1},
+  {"id": "front", "name": {"pt": "Lado de fora", "en": "Outside"}, "type": "material", "kinds": ["wall", "masonry", "stone", "tile"], "default": "wall_render"},
+  {"id": "back", "name": {"pt": "Lado de dentro", "en": "Inside"}, "type": "material", "kinds": ["wall", "masonry", "stone", "tile"], "default": "wall_render"},
+  {"id": "stone", "name": {"pt": "Capeamento", "en": "Coping"}, "type": "material", "kinds": ["stone", "wood", "clay"], "default": "granite_grey"},
+  {"id": "metal", "name": {"pt": "Barra", "en": "Rail"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed"}
+ ],
+ "let": [
+  {"id": "spans", "is": "max(1, round(len / bay))"},
+  {"id": "span", "is": "len / spans"},
+  {"id": "low", "is": "min(wall_h, h - 0.12)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["len", "low", "(t) / 2"], "at": [0, 0, "(t) / 4"], "hide": ["left", "right", "back"], "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", "low", "(t) / 2"], "at": [0, 0, "-(t) / 4"], "hide": ["left", "right", "front"], "joined": true, "material": "back", "levels": [0, 2]},
+  {"shape": "prism", "size": ["len"], "points": [["-(t / 2 + 0.03)", 0], ["t / 2 + 0.03", 0], ["t / 2 + 0.03", 0.05, 0.006], ["-(t / 2 + 0.03)", 0.05, 0.006]], "at": [0, "low", 0], "turn": [0, -90, 0], "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "tube", "path": [["-len / 2", 0, 0], ["len / 2", 0, 0]], "at": [0, "h - 0.021 - (h - low - 0.071) * i / rails", 0], "radius": 0.021, "count": "rails", "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.012, "h - low - 0.071", 0.012], "at": ["-len / 2 + span * (i + 0.5)", "low + 0.05", 0], "count": "spans", "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.035, 0.008, 0.035], "at": ["-len / 2 + span * (i + 0.5)", "low + 0.05", 0], "count": "spans", "material": "metal", "levels": [0, 0]}
+ ],
+ "corner": [
+  {"shape": "prism", "size": ["low"], "points": [[0, 0], [0, "-((t) / 2)"], ["((t) / 2) * tan(min(abs(turn), 150) / 2)", "-((t) / 2)"], ["((t) / 2) * sin(min(abs(turn), 150))", "-((t) / 2) * cos(min(abs(turn), 150))"]], "at": [0, "(low) / 2", 0], "turn": [-90, 0, 0], "when": "turn > 0.5", "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "prism", "size": ["low"], "points": [[0, 0], ["((t) / 2) * sin(min(abs(turn), 150))", "((t) / 2) * cos(min(abs(turn), 150))"], ["((t) / 2) * tan(min(abs(turn), 150) / 2)", "(t) / 2"], [0, "(t) / 2"]], "at": [0, "(low) / 2", 0], "turn": [-90, 0, 0], "when": "turn < -0.5", "joined": true, "material": "back", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.05], "points": [[0, 0], [0, "-(t / 2 + 0.03)"], ["(t / 2 + 0.03) * tan(min(abs(turn), 150) / 2)", "-(t / 2 + 0.03)"], ["(t / 2 + 0.03) * sin(min(abs(turn), 150))", "-(t / 2 + 0.03) * cos(min(abs(turn), 150))"]], "at": [0, "low + (0.05) / 2", 0], "turn": [-90, 0, 0], "when": "turn > 0.5", "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.05], "points": [[0, 0], ["(t / 2 + 0.03) * sin(min(abs(turn), 150))", "(t / 2 + 0.03) * cos(min(abs(turn), 150))"], ["(t / 2 + 0.03) * tan(min(abs(turn), 150) / 2)", "t / 2 + 0.03"], [0, "t / 2 + 0.03"]], "at": [0, "low + (0.05) / 2", 0], "turn": [-90, 0, 0], "when": "turn < -0.5", "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "ball", "size": [0.021], "at": [0, "h - 0.021 - (h - low - 0.071) * i / rails", 0], "count": "rails", "material": "metal", "levels": [0, 1]}
+ ],
+ "end": [
+  {"shape": "box", "size": [0.004, "low", "t"], "at": [-0.002, 0, 0], "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "ball", "size": [0.021], "at": [0, "h - 0.021 - (h - low - 0.071) * i / rails", 0], "count": "rails", "material": "metal", "levels": [0, 1]}
+ ],
+ "facts": [
+  {"id": "posts", "name": {"pt": "Montantes no trecho", "en": "Posts in the run"}, "is": "spans + 1", "unit": "count"}
+ ]
+}

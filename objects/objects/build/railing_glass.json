@@ -1,0 +1,46 @@
+{
+ "id": "railing_glass",
+ "name": {"pt": "Guarda-corpo de vidro", "en": "Glass railing"},
+ "group": "build.guards",
+ "place": "run",
+ "source": "ABNT NBR 7199 e NBR 14718: vidro laminado (temperado ou não) de 8+8 a 10+10 mm, altura de 1,10 m; perfil de base de 10 a 12 cm ou pinças a cada 30-60 cm",
+ "box": ["len", "h", "0.09"],
+ "over": 0.03,
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.9, "max": 1.5, "step": 0.001, "default": 1.1, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "bay", "name": {"pt": "Distância entre montantes", "en": "Post spacing"}, "type": "length", "unit": "m", "min": 0.6, "max": 2, "step": 0.05, "default": 1.2},
+  {"id": "fix", "name": {"pt": "Fixação", "en": "Fixing"}, "type": "choice", "default": "channel", "options": [{"id": "channel", "name": {"pt": "Perfil no piso", "en": "Floor channel"}}, {"id": "spigot", "name": {"pt": "Pinças", "en": "Spigots"}}, {"id": "posts", "name": {"pt": "Montantes", "en": "Posts"}}]},
+  {"id": "rail", "name": {"pt": "Corrimão em cima", "en": "Top rail"}, "type": "switch", "default": true},
+  {"id": "glass", "name": {"pt": "Vidro", "en": "Glass"}, "type": "material", "kinds": ["glass"], "default": "glass"},
+  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed"}
+ ],
+ "let": [
+  {"id": "spans", "is": "max(1, round(len / bay))"},
+  {"id": "span", "is": "len / spans"},
+  {"id": "yg", "is": "fix == 0 ? 0.03 : 0.06"}
+ ],
+ "parts": [
+  {"shape": "box", "size": [0.012, "h - 0.05", 0.05], "at": ["-len / 2 + span * (i + 1)", 0, 0], "count": "spans - 1", "when": "fix == 2", "round": 0.002, "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", "0.11", 0.07], "at": [0, 0, 0], "when": "fix == 0", "round": 0.003, "hide": ["left", "right", "bottom"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["span - 0.012", "h - yg - (rail ? 0.02 : 0)", 0.018], "at": ["-len / 2 + span * (i + 0.5)", "yg", 0], "count": "spans", "hide": ["bottom"], "round": 0.002, "material": "glass", "levels": [0, 2]},
+  {"shape": "box", "size": [0.05, 0.16, 0.055], "at": ["-len / 2 + span * (floor(i / 2) + (i % 2 == 0 ? 0.2 : 0.8))", 0, 0], "count": "fix == 1 ? spans * 2 : 0", "round": 0.006, "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.045, 0.008, 0.045], "at": ["-len / 2 + span * (floor(i / 2) + (i % 2 == 0 ? 0.2 : 0.8))", 0, 0], "count": "fix == 1 ? spans * 2 : 0", "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": [0.05, 0.045, 0.035], "at": ["-len / 2 + span * floor(i / 4) + (i % 2 == 0 ? 0.02 : span - 0.02)", "i % 4 < 2 ? 0.2 : h - 0.28", 0], "count": "fix == 2 ? spans * 4 : 0", "round": 0.004, "material": "metal", "levels": [0, 0]},
+  {"shape": "tube", "path": [["-len / 2", 0, 0], ["len / 2", 0, 0]], "at": [0, "h - 0.021", 0], "radius": 0.021, "when": "rail", "material": "metal", "levels": [0, 2]}
+ ],
+ "corner": [
+  {"shape": "box", "size": [0.012, "h - 0.05", 0.05], "at": ["0", 0, 0], "turn": [0, "abs(turn) % 90 < 1 ? 0 : turn / 2", 0], "when": "fix == 2", "round": 0.002, "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "ball", "size": [0.021], "at": [0, "h - 0.021", 0], "when": "rail", "material": "metal", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.11], "points": [[0, 0], [0, "-(0.035)"], ["(0.035) * tan(min(abs(turn), 150) / 2)", "-(0.035)"], ["(0.035) * sin(min(abs(turn), 150))", "-(0.035) * cos(min(abs(turn), 150))"]], "at": [0, "(0.11) / 2", 0], "turn": [-90, 0, 0], "when": "(turn > 0.5) && (fix == 0)", "joined": true, "material": "metal", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.11], "points": [[0, 0], ["(0.035) * sin(min(abs(turn), 150))", "(0.035) * cos(min(abs(turn), 150))"], ["(0.035) * tan(min(abs(turn), 150) / 2)", 0.035], [0, 0.035]], "at": [0, "(0.11) / 2", 0], "turn": [-90, 0, 0], "when": "(turn < -0.5) && (fix == 0)", "joined": true, "material": "metal", "levels": [0, 2]}
+ ],
+ "end": [
+  {"shape": "box", "size": [0.012, "h - 0.05", 0.05], "at": ["-0.008", 0, 0], "when": "fix == 2", "round": 0.002, "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "ball", "size": [0.021], "at": [0, "h - 0.021", 0], "when": "rail", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.004, 0.11, 0.07], "at": [-0.002, 0, 0], "when": "fix == 0", "material": "metal", "levels": [0, 1]}
+ ],
+ "facts": [
+  {"id": "panes", "name": {"pt": "Vidros", "en": "Panes"}, "is": "spans", "unit": "count"}
+ ]
+}

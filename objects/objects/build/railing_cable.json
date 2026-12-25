@@ -1,0 +1,47 @@
+{
+ "id": "railing_cable",
+ "name": {"pt": "Guarda-corpo de cabos", "en": "Cable railing"},
+ "group": "build.guards",
+ "place": "run",
+ "source": "ABNT NBR 14718: altura de 1,10 m, vão de até 11 cm entre barras, sem desenho que sirva de escada; NBR 9050: corrimão de 3 a 4,5 cm de diâmetro. Cabos deitados servem de escada: em prédio, só com anteparo; em casa, cabo de 4 a 5 mm a cada 8 a 10 cm",
+ "box": ["len", "h", "post + 0.06"],
+ "over": 0.05,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.9, "max": 1.4, "step": 0.001, "default": 1.1, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "bay", "name": {"pt": "Distância entre montantes", "en": "Post spacing"}, "type": "length", "unit": "m", "min": 0.8, "max": 2, "step": 0.05, "default": 1.4},
+  {"id": "gap", "name": {"pt": "Distância entre cabos", "en": "Cable spacing"}, "type": "length", "unit": "m", "min": 0.06, "max": 0.11, "step": 0.005, "default": 0.09},
+  {"id": "post", "name": {"pt": "Montante", "en": "Post size"}, "type": "length", "unit": "m", "min": 0.03, "max": 0.08, "step": 0.005, "default": 0.045},
+  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite"},
+  {"id": "cable", "name": {"pt": "Cabos", "en": "Cables"}, "type": "material", "kinds": ["metal"], "default": "steel_brushed"},
+  {"id": "wood", "name": {"pt": "Corrimão", "en": "Handrail"}, "type": "material", "kinds": ["wood", "paint"], "default": "teak"}
+ ],
+ "let": [
+  {"id": "spans", "is": "max(1, round(len / bay))"},
+  {"id": "span", "is": "len / spans"},
+  {"id": "nc", "is": "max(2, ceil((h - 0.2) / gap))"},
+  {"id": "cs_", "is": "(h - 0.16) / nc"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["post", "h - 0.03", "post"], "at": ["-len / 2 + span * (i + 1)", 0, 0], "count": "spans - 1", "round": 0.002, "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["post + 0.06", 0.008, "post + 0.06"], "at": ["-len / 2 + span * (i + 1)", 0, 0], "count": "spans - 1", "round": 0.002, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["len", 0.035, 0.07], "at": [0, "h - 0.035", 0], "round": 0.01, "hide": ["left", "right"], "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", 0.008, "post"], "at": [0, "h - 0.043", 0], "hide": ["left", "right"], "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [["-len / 2", 0, 0], ["len / 2", 0, 0]], "at": [0, "0.09 + cs_ * i", 0], "radius": 0.0024, "count": "nc", "material": "cable", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.0055, "post + 0.024", 0.0055], "at": ["-len / 2 + span * (floor(i / nc) + 1)", "0.09 + cs_ * (i % nc) - post / 2 - 0.012", 0], "count": "(spans - 1) * nc", "turn": [0, 0, 90], "material": "cable", "levels": [0, 0]}
+ ],
+ "corner": [
+  {"shape": "box", "size": ["post", "h - 0.03", "post"], "at": ["0", 0, 0], "turn": [0, "abs(turn) % 90 < 1 ? 0 : turn / 2", 0], "round": 0.002, "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["post + 0.06", 0.008, "post + 0.06"], "at": ["0", 0, 0], "turn": [0, "abs(turn) % 90 < 1 ? 0 : turn / 2", 0], "round": 0.002, "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.035, 0.035, 0.035], "at": [0, "h - 0.035", 0], "round": 0.008, "material": "wood", "levels": [0, 1]}
+ ],
+ "end": [
+  {"shape": "box", "size": ["post", "h - 0.03", "post"], "at": ["-(post / 2)", 0, 0], "round": 0.002, "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["post + 0.06", 0.008, "post + 0.06"], "at": ["-(post / 2)", 0, 0], "round": 0.002, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["post + 0.03", 0.035, 0.07], "at": ["-post / 2 + 0.015", "h - 0.035", 0], "round": 0.01, "material": "wood", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.0055, 0.03, 0.0055], "at": [0.012, "0.09 + cs_ * i - 0.015", 0], "count": "nc", "turn": [0, 0, 90], "material": "cable", "levels": [0, 0]}
+ ],
+ "facts": [
+  {"id": "posts", "name": {"pt": "Montantes no trecho", "en": "Posts in the run"}, "is": "spans + 1", "unit": "count"},
+  {"id": "cables", "name": {"pt": "Cabos", "en": "Cables"}, "is": "nc", "unit": "count"}
+ ]
+}

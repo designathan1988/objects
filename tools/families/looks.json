@@ -364,5 +364,54 @@
     "vent": 0.7
    }
   }
+ },
+ "railing_glass": {
+  "values": {
+   "fix": "spigot"
+  }
+ },
+ "wall_handrail": {
+  "values": {
+   "rails": 2
+  },
+  "shot": {
+   "zoom": 1.2
+  }
+ },
+ "masonry_guard": {
+  "values": {
+   "style": "holes"
+  }
+ },
+ "wall_masonry": {
+  "values": {
+   "cap": "tiles",
+   "front": "wall_clay"
+  }
+ },
+ "fence_wood": {
+  "values": {
+   "style": "cross"
+  }
+ },
+ "fence_electric": {
+  "values": {
+   "lean": 20
+  }
+ },
+ "hedge": {
+  "values": {
+   "bloom": 0.4
+  }
+ },
+ "path_paving": {
+  "shot": {
+   "raise": 34
+  }
+ },
+ "edging": {
+  "shot": {
+   "zoom": 1.8
+  }
  }
 }

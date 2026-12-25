@@ -406,5 +406,263 @@
 "7,00 x 4,50 m"
 ]
 ]
+},
+"build.guards": {
+"railing_bars": [
+[
+{
+"h": 0.9,
+"style": "flat"
+},
+"0,90 m, barra chata"
+],
+[
+{
+"style": "rings"
+},
+"com argolas"
+],
+[
+{},
+"1,10 m, como vem"
+],
+[
+{
+"cap": "wood",
+"metal": "graphite"
+},
+"corrimão de madeira"
+],
+[
+{
+"bay": 0.6,
+"post": 0.06
+},
+"montante a cada 60 cm"
+],
+[
+{
+"h": 1.4,
+"bay": 2.5,
+"metal": "painted_white"
+},
+"1,40 m, vãos de 2,50 m"
+]
+],
+"railing_wood": [
+[
+{
+"h": 0.9,
+"style": "cross"
+},
+"0,90 m, em X"
+],
+[
+{
+"style": "turned"
+},
+"torneado"
+],
+[
+{},
+"1,10 m, como vem"
+],
+[
+{
+"style": "boards",
+"wood": "painted_sage"
+},
+"tábuas recortadas"
+],
+[
+{
+"post": 0.14,
+"wood": "teak"
+},
+"montante de 14 cm"
+],
+[
+{
+"h": 1.4,
+"bay": 2.2,
+"wood": "weathered",
+"style": "cross"
+},
+"1,40 m"
+]
+],
+"balustrade": [
+[
+{
+"h": 0.7,
+"bay": 1.2
+},
+"0,70 m"
+],
+[
+{
+"figure": "double"
+},
+"duplo"
+],
+[
+{},
+"1,10 m, como vem"
+],
+[
+{
+"figure": "square"
+},
+"quadrado"
+],
+[
+{
+"fat": 0.2,
+"pier": 0.45
+},
+"balaústre de 20 cm"
+],
+[
+{
+"h": 1.5,
+"bay": 3,
+"stone": "travertine"
+},
+"1,50 m, travertino"
+]
+]
+},
+"build.fences": {
+"wall_masonry": [
+[
+{
+"h": 0.6,
+"plinth": 0
+},
+"0,60 m"
+],
+[
+{
+"cap": "none",
+"front": "block_grey",
+"pier": 0
+},
+"bloco sem pilar"
+],
+[
+{},
+"2,00 m, como vem"
+],
+[
+{
+"cap": "tiles",
+"front": "wall_clay"
+},
+"telhas no topo"
+],
+[
+{
+"h": 2.5,
+"front": "brick_red",
+"bay": 2
+},
+"2,50 m, tijolo"
+],
+[
+{
+"h": 4,
+"t": 0.3,
+"plinth": 1.2,
+"pier": 0.5
+},
+"4,00 m, 30 cm"
+]
+],
+"fence_bars": [
+[
+{
+"h": 0.8,
+"tips": "ball"
+},
+"0,80 m, esferas"
+],
+[
+{
+"style": "welded",
+"metal": "safety_green"
+},
+"painel soldado"
+],
+[
+{},
+"1,80 m, como vem"
+],
+[
+{
+"style": "slats",
+"metal": "graphite"
+},
+"ripas metálicas"
+],
+[
+{
+"gap": 0.05,
+"tips": "flat"
+},
+"vão de 5 cm"
+],
+[
+{
+"h": 3,
+"bay": 3,
+"post": 0.1
+},
+"3,00 m"
+]
+],
+"fence_wood": [
+[
+{
+"h": 0.7
+},
+"0,70 m"
+],
+[
+{
+"style": "cross",
+"wood": "weathered"
+},
+"em X"
+],
+[
+{},
+"1,10 m, como vem"
+],
+[
+{
+"h": 1.8,
+"style": "level",
+"gap": 0.02,
+"wood": "teak"
+},
+"1,80 m, tábuas deitadas"
+],
+[
+{
+"h": 1.8,
+"style": "upright",
+"gap": 0
+},
+"1,80 m, fechada"
+],
+[
+{
+"h": 2.2,
+"style": "lattice",
+"wood": "painted_white"
+},
+"2,20 m, treliça em cima"
+]
+]
 }
 }

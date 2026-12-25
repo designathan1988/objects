@@ -224,7 +224,7 @@ export function mesh(parts, level = 0, each = {}, kept = new Map()) {
     const room = triangles(p, level), open = material => { const key = material + tail; to = kept.get(key); if (!to) kept.set(key, to = new Bucket()); to.roomFor(room * 3 + 64, room * 3) };
     open(p.material); const lift = p.shape === 'box' || p.shape === 'puff' ? p.size[1] / 2 : p.shape === 'cyl' ? p.size[1] / 2 : 0; m = turning(p.turn);
     [ax, ay, az] = p.at; if (m && lift) { ax -= m[1] * lift; ay += lift - m[4] * lift; az -= m[7] * lift } // boxes and rounds turn about their middle
-    joined = !!p.joined; along = p.grain ? 'xyz'.indexOf(p.grain) : 0; ou = joined ? 0 : hashed(p.part * 131 + p.copy, 1) * 3; ov = joined ? 0 : hashed(p.part * 131 + p.copy, 2) * 3;
+    joined = !!p.joined; along = p.grain ? 'xyz'.indexOf(p.grain) : 0; ou = joined || p.fit ? 0 : hashed(p.part * 131 + p.copy, 1) * 3; ov = joined || p.fit ? 0 : hashed(p.part * 131 + p.copy, 2) * 3;
     if (p.shape === 'box') box(p, near, open); else if (p.shape === 'cyl') cyl(p, level); else if (p.shape === 'ball') ball(p, level); else if (p.shape === 'puff') puff(p, level); else if (p.shape === 'prism') prism(p, level); else if (p.shape === 'lathe') lathe(p, level); else if (p.shape === 'tube') tube(p, level); else if (p.shape === 'sheet') sheet(p, level); else card(p);
   }
   for (const [key, b] of kept) if (!b.indices) kept.delete(key); return kept;

@@ -219,7 +219,7 @@ def build(recipe, chosen=None, seed=0, extra=None, which="parts", today=False):
             for k in ("radius", "bend", "sag", "thick", "sweep", "taper", "bow", "crown", "seam"):
                 if k in p:
                     made[k] = f(p[k])
-            for k in ("moves", "today", "picture", "section", "grain", "hide", "joined"):
+            for k in ("moves", "today", "picture", "section", "grain", "hide", "joined", "fit"):
                 if k in p:
                     made[k] = p[k]
             if "moves" in p:

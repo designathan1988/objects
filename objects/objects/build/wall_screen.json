@@ -1,0 +1,58 @@
+{
+ "id": "wall_screen",
+ "name": {"pt": "Muro vazado", "en": "Screen wall"},
+ "group": "build.fences",
+ "place": "run",
+ "source": "Medidas de mercado: mureta de 40 a 80 cm, elementos vazados de 25 a 40 cm por 7 a 10 cm até 2,20 m, pilar a cada 2 a 3 m",
+ "box": ["len", "h", "pier + 0.06"],
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1, "max": 3.5, "step": 0.001, "default": 2.0, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "base", "name": {"pt": "Altura da mureta", "en": "Low wall height"}, "type": "length", "unit": "m", "min": 0.1, "max": 1.8, "step": 0.05, "default": 0.6},
+  {"id": "bay", "name": {"pt": "Distância entre pilares", "en": "Post spacing"}, "type": "length", "unit": "m", "min": 1.4, "max": 3.5, "step": 0.05, "default": 2.4},
+  {"id": "block", "name": {"pt": "Tamanho do vazado", "en": "Block size"}, "type": "length", "unit": "m", "min": 0.2, "max": 0.5, "step": 0.01, "default": 0.3},
+  {"id": "figure", "name": {"pt": "Desenho", "en": "Pattern"}, "type": "choice", "default": "round", "options": [{"id": "round", "name": {"pt": "Redondo", "en": "Round"}}, {"id": "diamond", "name": {"pt": "Losango", "en": "Diamond"}}, {"id": "slats", "name": {"pt": "Ripas de concreto", "en": "Concrete slats"}}, {"id": "bricks", "name": {"pt": "Tijolos alternados", "en": "Alternate bricks"}}]},
+  {"id": "pier", "name": {"pt": "Largura do pilar", "en": "Pier width"}, "type": "length", "unit": "m", "min": 0.15, "max": 0.5, "step": 0.005, "default": 0.25},
+  {"id": "front", "name": {"pt": "Mureta e pilares", "en": "Wall and piers"}, "type": "material", "kinds": ["wall", "masonry", "stone", "tile"], "default": "wall_render"},
+  {"id": "cell", "name": {"pt": "Vazados", "en": "Blocks"}, "type": "material", "kinds": ["clay", "stone", "masonry", "paint"], "default": "terracotta"},
+  {"id": "stone", "name": {"pt": "Capeamento", "en": "Coping"}, "type": "material", "kinds": ["stone", "wood", "clay"], "default": "concrete_fair"}
+ ],
+ "let": [
+  {"id": "spans", "is": "max(1, round(len / bay))"},
+  {"id": "span", "is": "len / spans"},
+  {"id": "low", "is": "min(base, h - 0.45)"},
+  {"id": "tall", "is": "h - low - 0.1"},
+  {"id": "size_b", "is": "max(block, sqrt((len - spans * pier) * tall / 230))"},
+  {"id": "nc", "is": "max(1, round((span - pier) / size_b))"},
+  {"id": "nr", "is": "max(1, round(tall / size_b))"},
+  {"id": "bw", "is": "(span - pier) / nc"},
+  {"id": "bh", "is": "tall / nr"},
+  {"id": "ns", "is": "max(3, round((span - pier) / 0.13))"},
+  {"id": "nq", "is": "max(2, round(tall / 0.08))"},
+  {"id": "nh", "is": "max(2, min(floor(480 / spans / nq), round((span - pier) / 0.3)))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["pier", "h - 0.06", "pier"], "at": ["-len / 2 + span * (i + 1)", 0, 0], "count": "spans - 1", "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "box", "size": ["pier + 0.06", 0.06, "pier + 0.06"], "at": ["-len / 2 + span * (i + 1)", "h - 0.06", 0], "count": "spans - 1", "round": 0.01, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["span - pier", "low", 0.15], "at": ["-len / 2 + span * (i + 0.5)", 0, 0], "count": "spans", "hide": ["left", "right"], "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "box", "size": ["span - pier", 0.04, 0.2], "at": ["-len / 2 + span * (i + 0.5)", "low", 0], "count": "spans", "round": 0.006, "hide": ["left", "right"], "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["span - pier", 0.06, 0.2], "at": ["-len / 2 + span * (i + 0.5)", "h - 0.06", 0], "count": "spans", "round": 0.008, "hide": ["left", "right"], "material": "stone", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.08], "points": [["-bw / 2 + 0.002", "-bh / 2 + 0.002"], ["bw / 2 - 0.002", "-bh / 2 + 0.002"], ["bw / 2 - 0.002", "bh / 2 - 0.002"], ["-bw / 2 + 0.002", "bh / 2 - 0.002"]], "at": ["-len / 2 + span * floor(i / (nc * nr)) + pier / 2 + bw * (i % (nc * nr) % nc + 0.5)", "low + 0.04 + bh * (floor(i % (nc * nr) / nc) + 0.5)", 0], "holes": [[["(min(bw, bh) / 2 - 0.03) * 0.95106", "(min(bw, bh) / 2 - 0.03) * 0.30902"], ["(min(bw, bh) / 2 - 0.03) * 0.58779", "(min(bw, bh) / 2 - 0.03) * 0.80902"], ["(min(bw, bh) / 2 - 0.03) * 0.00000", "(min(bw, bh) / 2 - 0.03) * 1.00000"], ["(min(bw, bh) / 2 - 0.03) * -0.58779", "(min(bw, bh) / 2 - 0.03) * 0.80902"], ["(min(bw, bh) / 2 - 0.03) * -0.95106", "(min(bw, bh) / 2 - 0.03) * 0.30902"], ["(min(bw, bh) / 2 - 0.03) * -0.95106", "(min(bw, bh) / 2 - 0.03) * -0.30902"], ["(min(bw, bh) / 2 - 0.03) * -0.58779", "(min(bw, bh) / 2 - 0.03) * -0.80902"], ["(min(bw, bh) / 2 - 0.03) * -0.00000", "(min(bw, bh) / 2 - 0.03) * -1.00000"], ["(min(bw, bh) / 2 - 0.03) * 0.58779", "(min(bw, bh) / 2 - 0.03) * -0.80902"], ["(min(bw, bh) / 2 - 0.03) * 0.95106", "(min(bw, bh) / 2 - 0.03) * -0.30902"]]], "count": "figure == 0 ? spans * nc * nr : 0", "material": "cell", "levels": [0, 0]},
+  {"shape": "prism", "size": [0.08], "points": [["-bw / 2 + 0.002", "-bh / 2 + 0.002"], ["bw / 2 - 0.002", "-bh / 2 + 0.002"], ["bw / 2 - 0.002", "bh / 2 - 0.002"], ["-bw / 2 + 0.002", "bh / 2 - 0.002"]], "at": ["-len / 2 + span * floor(i / (nc * nr)) + pier / 2 + bw * (i % (nc * nr) % nc + 0.5)", "low + 0.04 + bh * (floor(i % (nc * nr) / nc) + 0.5)", 0], "holes": [[["-(min(bw, bh) / 2 - 0.03)", 0], [0, "-(min(bw, bh) / 2 - 0.03)"], ["min(bw, bh) / 2 - 0.03", 0], [0, "min(bw, bh) / 2 - 0.03"]]], "count": "figure == 1 ? spans * nc * nr : 0", "material": "cell", "levels": [0, 0]},
+  {"shape": "box", "size": [0.05, "tall", 0.12], "at": ["-len / 2 + span * floor(i / ns) + pier / 2 + (span - pier) * (i % ns + 0.5) / ns", "low + 0.04", 0], "count": "figure == 2 ? spans * ns : 0", "round": 0.004, "hide": ["top", "bottom"], "grain": "y", "material": "cell", "levels": [0, 2]},
+  {"shape": "box", "size": [0.16, "tall / nq + 0.0005", 0.1], "at": ["-len / 2 + span * floor(i / (nh * nq)) + pier / 2 + (span - pier) * (i % (nh * nq) % nh + 0.25 + (floor(i % (nh * nq) / nh) % 2) * 0.5) / nh", "low + 0.04 + tall / nq * floor(i % (nh * nq) / nh)", 0], "count": "figure == 3 ? min(480, spans * nh * nq) : 0", "joined": true, "material": "cell", "levels": [0, 1]},
+  {"shape": "box", "size": [0.07, "tall", 0.08], "at": ["-len / 2 + span * floor(i / (nc + 1)) + pier / 2 + clamp(bw * (i % (nc + 1)), 0.035, span - pier - 0.035)", "low + 0.04", 0], "count": "figure < 2 ? spans * (nc + 1) : 0", "hide": ["top", "bottom"], "material": "cell", "levels": [1, 2]},
+  {"shape": "box", "size": ["span - pier", 0.07, 0.078], "at": ["-len / 2 + span * (floor(i / (nr + 1)) + 0.5)", "low + 0.04 + clamp(bh * (i % (nr + 1)) - 0.035, 0, tall - 0.07)", 0], "count": "figure < 2 ? spans * (nr + 1) : 0", "hide": ["left", "right"], "material": "cell", "levels": [1, 2]}
+ ],
+ "corner": [
+  {"shape": "box", "size": ["pier", "h - 0.06", "pier"], "at": ["0", 0, 0], "turn": [0, "abs(turn) % 90 < 1 ? 0 : turn / 2", 0], "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "box", "size": ["pier + 0.06", 0.06, "pier + 0.06"], "at": ["0", "h - 0.06", 0], "turn": [0, "abs(turn) % 90 < 1 ? 0 : turn / 2", 0], "round": 0.01, "material": "stone", "levels": [0, 2]}
+ ],
+ "end": [
+  {"shape": "box", "size": ["pier", "h - 0.06", "pier"], "at": ["-(pier / 2)", 0, 0], "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "box", "size": ["pier + 0.06", 0.06, "pier + 0.06"], "at": ["-(pier / 2)", "h - 0.06", 0], "round": 0.01, "material": "stone", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "blocks", "name": {"pt": "Elementos", "en": "Blocks"}, "is": "figure < 2 ? spans * nc * nr : spans * ns", "unit": "count"}
+ ]
+}

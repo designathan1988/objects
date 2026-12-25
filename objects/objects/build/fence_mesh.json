@@ -1,0 +1,58 @@
+{
+ "id": "fence_mesh",
+ "name": {"pt": "Alambrado", "en": "Chain-link fence"},
+ "group": "build.fences",
+ "place": "run",
+ "source": "Medidas de mercado: tubo galvanizado de 2 pol. a cada 2,50 a 3,00 m, malha de 5 a 7,5 cm em fio de 2,1 a 3,4 mm, altura de 2 a 4 m; quadra pede de 3 a 4 m",
+ "box": ["len", "h + 0.02", "dia + 0.12"],
+ "over": "arms ? 0.32 : 0.06",
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1, "max": 5, "step": 0.001, "default": 2.0, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "bay", "name": {"pt": "Distância entre pilares", "en": "Post spacing"}, "type": "length", "unit": "m", "min": 1.5, "max": 3.5, "step": 0.05, "default": 2.5},
+  {"id": "dia", "name": {"pt": "Diâmetro do tubo", "en": "Tube diameter"}, "type": "length", "unit": "m", "min": 0.035, "max": 0.1, "step": 0.005, "default": 0.06},
+  {"id": "cell", "name": {"pt": "Abertura da malha", "en": "Mesh opening"}, "type": "length", "unit": "m", "min": 0.05, "max": 0.2, "step": 0.01, "default": 0.09},
+  {"id": "kerb", "name": {"pt": "Altura da mureta (0 = sem)", "en": "Low wall height (0 = none)"}, "type": "length", "unit": "m", "min": 0, "max": 1, "step": 0.05, "default": 0},
+  {"id": "arms", "name": {"pt": "Braço com arame farpado", "en": "Barbed wire arms"}, "type": "switch", "default": false},
+  {"id": "metal", "name": {"pt": "Tubo", "en": "Tube"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised"},
+  {"id": "wire", "name": {"pt": "Malha", "en": "Mesh"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised"},
+  {"id": "stone", "name": {"pt": "Mureta e sapata", "en": "Low wall and footing"}, "type": "material", "kinds": ["stone", "wood", "clay"], "default": "concrete_fair"}
+ ],
+ "let": [
+  {"id": "spans", "is": "max(1, round(len / bay))"},
+  {"id": "span", "is": "len / spans"},
+  {"id": "y0", "is": "kerb >= 0.05 ? kerb : 0.05"},
+  {"id": "hm", "is": "h - y0 - 0.05"},
+  {"id": "nd", "is": "min(250, max(6, round((len + hm) / (cell * 1.414))))"}
+ ],
+ "parts": [
+  {"shape": "cyl", "size": ["dia / 2", "h", "dia / 2"], "at": ["-len / 2 + span * (i + 1)", 0, 0], "count": "spans - 1", "hide": ["bottom"], "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["dia / 2 + 0.006", 0.02, "dia / 2 + 0.006"], "at": ["-len / 2 + span * (i + 1)", "h", 0], "count": "spans - 1", "round": 0.008, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["dia + 0.12", 0.05, "dia + 0.12"], "at": ["-len / 2 + span * (i + 1)", 0, 0], "count": "spans - 1", "round": 0.01, "when": "kerb < 0.05", "material": "stone", "levels": [0, 1]},
+  {"shape": "tube", "path": [["-len / 2", 0, 0], ["len / 2", 0, 0]], "at": [0, "i == 0 ? h - dia * 0.4 : y0 + dia * 0.4", 0], "radius": "dia * 0.4", "count": 2, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", "kerb", 0.15], "at": [0, 0, 0], "when": "kerb >= 0.05", "hide": ["left", "right"], "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "up", "is": "i % 2 == 0 ? 1 : -1"}, {"id": "c0", "is": "-len / 2 - hm + (len + hm) * (floor(i / 2) + 0.5) / nd"}, {"id": "ta", "is": "max(0, -len / 2 - c0)"}, {"id": "tb", "is": "min(hm, len / 2 - c0)"}, {"id": "xa", "is": "up * (c0 + ta)"}, {"id": "ya", "is": "ta"}, {"id": "xb", "is": "up * (c0 + max(tb, ta + 0.01))"}, {"id": "yb", "is": "max(tb, ta + 0.01)"}], "path": [["xa", "ya", 0], ["xb", "yb", 0]], "at": [0, "y0 + 0.02", "i % 2 == 0 ? 0.0014 : -0.0014"], "radius": 0.0014, "section": "square", "count": "nd * 2", "when": "tb - ta > 0.02", "material": "wire", "levels": [0, 1]},
+  {"shape": "box", "size": ["len", "hm", 0.003], "at": [0, "y0 + 0.02", 0], "hide": ["left", "right", "top", "bottom"], "material": "screen_mesh", "levels": [2, 2]},
+  {"shape": "tube", "path": [[0, 0, 0], [0, 0.28, 0.28]], "at": ["-len / 2 + span * (i + 1)", "h", 0], "radius": 0.014, "count": "arms ? spans - 1 : 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [["-len / 2", 0, 0], ["len / 2", 0, 0]], "at": [0, "h + 0.09 * (i + 1)", "0.09 * (i + 1)"], "radius": 0.0018, "count": "arms ? 3 : 0", "material": "wire", "levels": [0, 1]}
+ ],
+ "corner": [
+  {"shape": "cyl", "size": ["dia / 2", "h", "dia / 2"], "at": ["0", 0, 0], "hide": ["bottom"], "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["dia / 2 + 0.006", 0.02, "dia / 2 + 0.006"], "at": ["0", "h", 0], "round": 0.008, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["dia + 0.12", 0.05, "dia + 0.12"], "at": ["0", 0, 0], "turn": [0, "abs(turn) % 90 < 1 ? 0 : turn / 2", 0], "round": 0.01, "when": "kerb < 0.05", "material": "stone", "levels": [0, 1]},
+  {"shape": "prism", "size": ["kerb"], "points": [[0, 0], [0, "-(0.075)"], ["(0.075) * tan(min(abs(turn), 150) / 2)", "-(0.075)"], ["(0.075) * sin(min(abs(turn), 150))", "-(0.075) * cos(min(abs(turn), 150))"]], "at": [0, "(kerb) / 2", 0], "turn": [-90, 0, 0], "when": "(turn > 0.5) && (kerb >= 0.05)", "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "prism", "size": ["kerb"], "points": [[0, 0], ["(0.075) * sin(min(abs(turn), 150))", "(0.075) * cos(min(abs(turn), 150))"], ["(0.075) * tan(min(abs(turn), 150) / 2)", 0.075], [0, 0.075]], "at": [0, "(kerb) / 2", 0], "turn": [-90, 0, 0], "when": "(turn < -0.5) && (kerb >= 0.05)", "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, 0, 0], [0, 0.28, 0.28]], "at": [0, "h", 0], "radius": 0.014, "turn": [0, "turn / 2", 0], "when": "arms", "material": "metal", "levels": [0, 1]}
+ ],
+ "end": [
+  {"shape": "cyl", "size": ["dia / 2", "h", "dia / 2"], "at": ["-(dia / 2)", 0, 0], "hide": ["bottom"], "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["dia / 2 + 0.006", 0.02, "dia / 2 + 0.006"], "at": ["-(dia / 2)", "h", 0], "round": 0.008, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["dia + 0.12", 0.05, "dia + 0.12"], "at": ["-(dia / 2)", 0, 0], "round": 0.01, "when": "kerb < 0.05", "material": "stone", "levels": [0, 1]},
+  {"shape": "box", "size": [0.004, "max(kerb, 0.01)", 0.15], "at": [-0.002, 0, 0], "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, 0, 0], [0, 0.28, 0.28]], "at": ["-dia / 2", "h", 0], "radius": 0.014, "when": "arms", "material": "metal", "levels": [0, 1]}
+ ],
+ "facts": [
+  {"id": "posts", "name": {"pt": "Montantes no trecho", "en": "Posts in the run"}, "is": "spans + 1", "unit": "count"},
+  {"id": "area", "name": {"pt": "Malha no trecho", "en": "Mesh in the run"}, "is": "len * hm", "unit": "m2"}
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "id": "railing_bars",
+ "name": {"pt": "Guarda-corpo de barras", "en": "Bar railing"},
+ "group": "build.guards",
+ "place": "run",
+ "source": "ABNT NBR 14718: altura de 1,10 m, vão de até 11 cm entre barras, sem desenho que sirva de escada; NBR 9050: corrimão de 3 a 4,5 cm de diâmetro",
+ "box": ["len", "h", "post + 0.06"],
+ "over": 0.04,
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.9, "max": 1.4, "step": 0.001, "default": 1.1, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "bay", "name": {"pt": "Distância entre montantes", "en": "Post spacing"}, "type": "length", "unit": "m", "min": 0.6, "max": 3, "step": 0.05, "default": 1.2},
+  {"id": "post", "name": {"pt": "Montante", "en": "Post size"}, "type": "length", "unit": "m", "min": 0.03, "max": 0.08, "step": 0.005, "default": 0.04},
+  {"id": "style", "name": {"pt": "Fechamento", "en": "Infill"}, "type": "choice", "default": "round", "options": [{"id": "round", "name": {"pt": "Barra redonda", "en": "Round bars"}}, {"id": "flat", "name": {"pt": "Barra chata", "en": "Flat bars"}}, {"id": "rings", "name": {"pt": "Com argolas", "en": "With rings"}}]},
+  {"id": "cap", "name": {"pt": "Corrimão", "en": "Handrail"}, "type": "choice", "default": "round", "options": [{"id": "round", "name": {"pt": "Tubo redondo", "en": "Round tube"}}, {"id": "flat", "name": {"pt": "Chato", "en": "Flat"}}, {"id": "wood", "name": {"pt": "Madeira", "en": "Timber"}}]},
+  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black"},
+  {"id": "wood", "name": {"pt": "Corrimão de madeira", "en": "Timber handrail"}, "type": "material", "kinds": ["wood", "paint"], "default": "teak", "when": "cap == 2"}
+ ],
+ "let": [
+  {"id": "spans", "is": "max(1, round(len / bay))"},
+  {"id": "span", "is": "len / spans"},
+  {"id": "nb", "is": "max(1, min(floor(480 / spans), ceil(span / (0.11 + 0.013))))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["post", "h - 0.02", "post"], "at": ["-len / 2 + span * (i + 1)", 0, 0], "count": "spans - 1", "round": 0.002, "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["post + 0.06", 0.008, "post + 0.06"], "at": ["-len / 2 + span * (i + 1)", 0, 0], "count": "spans - 1", "round": 0.002, "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.006, 0.006, 0.006], "at": ["-len / 2 + span * (i + 1)", 0.008, "post / 2 + 0.018"], "count": "spans - 1", "material": "steel", "levels": [0, 0]},
+  {"shape": "tube", "path": [["-len / 2", 0, 0], ["len / 2", 0, 0]], "at": [0, "h - 0.021", 0], "radius": 0.021, "when": "cap == 0", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", 0.012, 0.06], "at": [0, "h - 0.012", 0], "when": "cap == 1", "round": 0.003, "hide": ["left", "right"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", 0.035, 0.065], "at": [0, "h - 0.035", 0], "when": "cap == 2", "round": 0.01, "hide": ["left", "right"], "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", 0.022, 0.03], "at": [0, "i == 0 ? 0.09 : h - (style == 2 ? 0.17 : 0.09)", 0], "count": 2, "hide": ["left", "right"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", 0.018, 0.026], "at": [0, "h - 0.065", 0], "when": "style == 2", "hide": ["left", "right"], "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["0.0065", "h - (style == 2 ? 0.282 : 0.202)", "0.0065"], "at": ["-len / 2 + span * floor(i / nb) + span * (i % nb + 0.5) / nb", 0.112, "0"], "count": "spans * nb", "hide": ["top", "bottom"], "when": "style != 1", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.008, "h - 0.202", 0.03], "at": ["-len / 2 + span * floor(i / nb) + span * (i % nb + 0.5) / nb", 0.112, 0], "count": "style == 1 ? spans * nb : 0", "hide": ["top", "bottom"], "grain": "y", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [["0.038 * 1.0000", "0.038 * 0.0000", 0], ["0.038 * 0.7071", "0.038 * 0.7071", 0], ["0.038 * 0.0000", "0.038 * 1.0000", 0], ["0.038 * -0.7071", "0.038 * 0.7071", 0], ["0.038 * -1.0000", "0.038 * 0.0000", 0], ["0.038 * -0.7071", "0.038 * -0.7071", 0], ["0.038 * -0.0000", "0.038 * -1.0000", 0], ["0.038 * 0.7071", "0.038 * -0.7071", 0], ["0.038 * 1.0000", "0.038 * -0.0000", 0]], "at": ["-len / 2 + span * floor(i / nb) + span * (i % nb + 0.5) / nb", "h - 0.107", 0], "radius": 0.004, "count": "style == 2 ? min(64, spans * nb) : 0", "material": "metal", "levels": [0, 0]}
+ ],
+ "corner": [
+  {"shape": "box", "size": ["post", "h - 0.02", "post"], "at": ["0", 0, 0], "turn": [0, "abs(turn) % 90 < 1 ? 0 : turn / 2", 0], "round": 0.002, "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["post + 0.06", 0.008, "post + 0.06"], "at": ["0", 0, 0], "turn": [0, "abs(turn) % 90 < 1 ? 0 : turn / 2", 0], "round": 0.002, "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.006, 0.006, 0.006], "at": ["0", 0.008, "post / 2 + 0.018"], "material": "steel", "levels": [0, 0]},
+  {"shape": "ball", "size": [0.021], "at": [0, "h - 0.021", 0], "when": "cap == 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["cap == 1 ? 0.03 : 0.0325", "cap == 1 ? 0.012 : 0.035", "cap == 1 ? 0.03 : 0.0325"], "at": [0, "h - (cap == 1 ? 0.012 : 0.035)", 0], "when": "cap == 1", "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.0325, 0.035, 0.0325], "at": [0, "h - 0.035", 0], "when": "cap == 2", "round": 0.008, "material": "wood", "levels": [0, 1]}
+ ],
+ "end": [
+  {"shape": "box", "size": ["post", "h - 0.02", "post"], "at": ["-(post / 2)", 0, 0], "round": 0.002, "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["post + 0.06", 0.008, "post + 0.06"], "at": ["-(post / 2)", 0, 0], "round": 0.002, "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.006, 0.006, 0.006], "at": ["-(post / 2)", 0.008, "post / 2 + 0.018"], "material": "steel", "levels": [0, 0]},
+  {"shape": "tube", "path": [["-post", 0, 0], [0.005, 0, 0]], "at": [0, "h - 0.021", 0], "radius": 0.021, "when": "cap == 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["post + 0.02", 0.012, 0.06], "at": ["-post / 2 + 0.01", "h - 0.012", 0], "when": "cap == 1", "round": 0.003, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["post + 0.03", 0.035, 0.065], "at": ["-post / 2 + 0.015", "h - 0.035", 0], "when": "cap == 2", "round": 0.01, "material": "wood", "levels": [0, 1]}
+ ],
+ "facts": [
+  {"id": "posts", "name": {"pt": "Montantes no trecho", "en": "Posts in the run"}, "is": "spans + 1", "unit": "count"},
+  {"id": "bars", "name": {"pt": "Barras", "en": "Bars"}, "is": "spans * nb", "unit": "count"},
+  {"id": "gap", "name": {"pt": "Vão real entre barras", "en": "Actual gap"}, "is": "span / nb - 0.013", "unit": "m"}
+ ]
+}

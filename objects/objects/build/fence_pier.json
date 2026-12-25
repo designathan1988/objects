@@ -1,0 +1,55 @@
+{
+ "id": "fence_pier",
+ "name": {"pt": "Gradil sobre mureta", "en": "Railing on a low wall"},
+ "group": "build.fences",
+ "place": "run",
+ "source": "Medidas de mercado: mureta de 40 a 80 cm, pilar de 30 a 45 cm a cada 2,50 a 3,50 m, gradil até 2,20 m",
+ "box": ["len", "h + 0.05", "pier + 0.07"],
+ "over": 0.06,
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.1, "max": 3.2, "step": 0.001, "default": 2.0, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "base", "name": {"pt": "Altura da mureta", "en": "Low wall height"}, "type": "length", "unit": "m", "min": 0.15, "max": 1.5, "step": 0.05, "default": 0.5},
+  {"id": "bay", "name": {"pt": "Distância entre pilares", "en": "Post spacing"}, "type": "length", "unit": "m", "min": 1.6, "max": 4, "step": 0.05, "default": 2.8},
+  {"id": "pier", "name": {"pt": "Largura do pilar", "en": "Pier width"}, "type": "length", "unit": "m", "min": 0.2, "max": 0.6, "step": 0.005, "default": 0.32},
+  {"id": "gap", "name": {"pt": "Vão entre barras", "en": "Gap between bars"}, "type": "length", "unit": "m", "min": 0.05, "max": 0.15, "step": 0.005, "default": 0.1},
+  {"id": "tips", "name": {"pt": "Ponta das barras", "en": "Bar tips"}, "type": "choice", "default": "spear", "options": [{"id": "flat", "name": {"pt": "Reta", "en": "Flat"}}, {"id": "spear", "name": {"pt": "Lança", "en": "Spear"}}, {"id": "ball", "name": {"pt": "Esfera", "en": "Ball"}}]},
+  {"id": "front", "name": {"pt": "Mureta e pilares", "en": "Wall and piers"}, "type": "material", "kinds": ["wall", "masonry", "stone", "tile"], "default": "brick_red"},
+  {"id": "stone", "name": {"pt": "Capeamento", "en": "Coping"}, "type": "material", "kinds": ["stone", "wood", "clay"], "default": "concrete_fair"},
+  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black"}
+ ],
+ "let": [
+  {"id": "spans", "is": "max(1, round(len / bay))"},
+  {"id": "span", "is": "len / spans"},
+  {"id": "low", "is": "min(base, h - 0.6)"},
+  {"id": "bt", "is": "0.02"},
+  {"id": "tip_h", "is": "tips == 1 ? 0.075 : tips == 2 ? 0.026 : 0"},
+  {"id": "nb", "is": "max(2, min(floor(300 / spans), ceil((span - pier) / (gap + 0.02))))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["pier", "h - 0.06", "pier"], "at": ["-len / 2 + span * (i + 1)", 0, 0], "count": "spans - 1", "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "box", "size": ["pier + 0.07", 0.05, "pier + 0.07"], "at": ["-len / 2 + span * (i + 1)", "h - 0.06", 0], "count": "spans - 1", "round": 0.01, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["pier - 0.02", "0.06", "pier - 0.02"], "at": ["-len / 2 + span * (i + 1)", "h - 0.012", 0], "count": "spans - 1", "turn": [180, 0, 0], "taper": 0.12, "hide": ["top"], "material": "stone", "levels": [0, 1]},
+  {"shape": "box", "size": ["span - pier", "low", 0.18], "at": ["-len / 2 + span * (i + 0.5)", 0, 0], "count": "spans", "hide": ["left", "right"], "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "box", "size": ["span - pier", 0.05, 0.24], "at": ["-len / 2 + span * (i + 0.5)", "low", 0], "count": "spans", "round": 0.01, "hide": ["left", "right"], "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["span - pier", 0.03, 0.035], "at": ["-len / 2 + span * (floor(i / 2) + 0.5)", "low + 0.05 + 0.04 + (i % 2 == 0 ? 0.08 : (h - low - 0.17) - 0.17)", "0"], "count": "spans * 2", "hide": ["left", "right"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["bt", "(h - low - 0.17) - tip_h", "bt"], "at": ["-len / 2 + span * floor(i / nb) + pier / 2 + (span - pier) * (i % nb + 0.5) / nb", "low + 0.05 + 0.04", "0"], "count": "spans * nb", "hide": ["bottom"], "grain": "y", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["span - pier", "(h - low - 0.17)", 0.006], "at": ["-len / 2 + span * (i + 0.5)", "low + 0.05 + 0.04", "0"], "count": "spans", "hide": ["left", "right", "top", "bottom"], "material": "screen_mesh", "levels": [2, 2]},
+  {"shape": "prism", "size": [0.007], "points": [[-0.016, 0], [0, -0.012], [0.016, 0], [0, 0.075]], "at": ["-len / 2 + span * floor(i / nb) + pier / 2 + (span - pier) * (i % nb + 0.5) / nb", "low + 0.05 + 0.04 + (h - low - 0.17) - tip_h", "0"], "count": "tips == 1 ? spans * nb : 0", "material": "metal", "levels": [0, 0]},
+  {"shape": "ball", "size": [0.016], "at": ["-len / 2 + span * floor(i / nb) + pier / 2 + (span - pier) * (i % nb + 0.5) / nb", "low + 0.05 + 0.04 + (h - low - 0.17) - 0.016", "0"], "count": "tips == 2 ? min(90, spans * nb) : 0", "material": "metal", "levels": [0, 0]}
+ ],
+ "corner": [
+  {"shape": "box", "size": ["pier", "h - 0.06", "pier"], "at": ["0", 0, 0], "turn": [0, "abs(turn) % 90 < 1 ? 0 : turn / 2", 0], "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "box", "size": ["pier + 0.07", 0.05, "pier + 0.07"], "at": ["0", "h - 0.06", 0], "turn": [0, "abs(turn) % 90 < 1 ? 0 : turn / 2", 0], "round": 0.01, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["pier - 0.02", "0.06", "pier - 0.02"], "at": ["0", "h - 0.012", 0], "turn": [180, "abs(turn) % 90 < 1 ? 0 : turn / 2", 0], "taper": 0.12, "hide": ["top"], "material": "stone", "levels": [0, 1]}
+ ],
+ "end": [
+  {"shape": "box", "size": ["pier", "h - 0.06", "pier"], "at": ["-(pier / 2)", 0, 0], "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "box", "size": ["pier + 0.07", 0.05, "pier + 0.07"], "at": ["-(pier / 2)", "h - 0.06", 0], "round": 0.01, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["pier - 0.02", "0.06", "pier - 0.02"], "at": ["-(pier / 2)", "h - 0.012", 0], "turn": [180, 0, 0], "taper": 0.12, "hide": ["top"], "material": "stone", "levels": [0, 1]}
+ ],
+ "facts": [
+  {"id": "piers", "name": {"pt": "Pilares", "en": "Piers"}, "is": "spans + 1", "unit": "count"},
+  {"id": "gap", "name": {"pt": "Vão real entre barras", "en": "Actual gap"}, "is": "(span - pier) / nb - 0.02", "unit": "m"}
+ ]
+}

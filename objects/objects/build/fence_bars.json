@@ -1,0 +1,57 @@
+{
+ "id": "fence_bars",
+ "name": {"pt": "Gradil", "en": "Metal fence"},
+ "group": "build.fences",
+ "place": "run",
+ "source": "Medidas de mercado: gradil de 1,00 a 2,40 m, painel de 2,00 a 2,50 m, barra de 13 a 25 mm com vão de 8 a 12 cm; painel soldado com fio de 5 mm e vincos",
+ "box": ["len", "h + 0.02", "post + 0.08"],
+ "over": 0.03,
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.8, "max": 3, "step": 0.001, "default": 1.8, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "bay", "name": {"pt": "Distância entre pilares", "en": "Post spacing"}, "type": "length", "unit": "m", "min": 1.2, "max": 3, "step": 0.05, "default": 2.2},
+  {"id": "post", "name": {"pt": "Montante", "en": "Post size"}, "type": "length", "unit": "m", "min": 0.04, "max": 0.12, "step": 0.005, "default": 0.06},
+  {"id": "style", "name": {"pt": "Modelo", "en": "Style"}, "type": "choice", "default": "bars", "options": [{"id": "bars", "name": {"pt": "Barras", "en": "Bars"}}, {"id": "welded", "name": {"pt": "Painel soldado com vincos", "en": "Welded panel"}}, {"id": "slats", "name": {"pt": "Ripas metálicas", "en": "Metal slats"}}]},
+  {"id": "gap", "name": {"pt": "Vão entre barras", "en": "Gap between bars"}, "type": "length", "unit": "m", "min": 0.05, "max": 0.15, "step": 0.005, "default": 0.1},
+  {"id": "tips", "name": {"pt": "Ponta das barras", "en": "Bar tips"}, "type": "choice", "default": "spear", "options": [{"id": "flat", "name": {"pt": "Reta", "en": "Flat"}}, {"id": "spear", "name": {"pt": "Lança", "en": "Spear"}}, {"id": "ball", "name": {"pt": "Esfera", "en": "Ball"}}], "when": "style == 0"},
+  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black"}
+ ],
+ "let": [
+  {"id": "spans", "is": "max(1, round(len / bay))"},
+  {"id": "span", "is": "len / spans"},
+  {"id": "bt", "is": "0.02"},
+  {"id": "tip_h", "is": "tips == 1 ? 0.075 : tips == 2 ? 0.026 : 0"},
+  {"id": "nb", "is": "max(2, min(floor(300 / spans), ceil((span - post) / (gap + 0.02))))"},
+  {"id": "nw", "is": "max(4, round((h - 0.1) / 0.17))"},
+  {"id": "nu", "is": "max(6, min(floor(400 / spans), round((span - post) / 0.055)))"},
+  {"id": "nl", "is": "max(3, round((h - 0.13) / (0.06 + gap)) + 1)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["post", "h", "post"], "at": ["-len / 2 + span * (i + 1)", 0, 0], "count": "spans - 1", "round": 0.003, "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["post + 0.02", 0.02, "post + 0.02"], "at": ["-len / 2 + span * (i + 1)", "h", 0], "count": "spans - 1", "round": 0.003, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["post + 0.08", 0.01, "post + 0.08"], "at": ["-len / 2 + span * (i + 1)", 0, 0], "count": "spans - 1", "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": ["span - post", 0.03, 0.035], "at": ["-len / 2 + span * (floor(i / 2) + 0.5)", "0.06 + (i % 2 == 0 ? 0.08 : (h - 0.06 - 0.02) - 0.17)", "0"], "count": "spans * 2", "hide": ["left", "right"], "material": "metal", "levels": [0, 2], "when": "style == 0"},
+  {"shape": "box", "size": ["bt", "(h - 0.06 - 0.02) - tip_h", "bt"], "at": ["-len / 2 + span * floor(i / nb) + post / 2 + (span - post) * (i % nb + 0.5) / nb", "0.06", "0"], "count": "spans * nb", "hide": ["bottom"], "grain": "y", "material": "metal", "levels": [0, 1], "when": "style == 0"},
+  {"shape": "box", "size": ["span - post", "(h - 0.06 - 0.02)", 0.006], "at": ["-len / 2 + span * (i + 0.5)", "0.06", "0"], "count": "spans", "hide": ["left", "right", "top", "bottom"], "material": "screen_mesh", "levels": [2, 2], "when": "style == 0"},
+  {"shape": "prism", "size": [0.007], "points": [[-0.016, 0], [0, -0.012], [0.016, 0], [0, 0.075]], "at": ["-len / 2 + span * floor(i / nb) + post / 2 + (span - post) * (i % nb + 0.5) / nb", "0.06 + (h - 0.06 - 0.02) - tip_h", "0"], "count": "tips == 1 ? spans * nb : 0", "material": "metal", "levels": [0, 0], "when": "style == 0"},
+  {"shape": "ball", "size": [0.016], "at": ["-len / 2 + span * floor(i / nb) + post / 2 + (span - post) * (i % nb + 0.5) / nb", "0.06 + (h - 0.06 - 0.02) - 0.016", "0"], "count": "tips == 2 ? min(90, spans * nb) : 0", "material": "metal", "levels": [0, 0], "when": "style == 0"},
+  {"shape": "tube", "path": [["-(span - post) / 2", 0, 0], ["(span - post) / 2", 0, 0]], "at": ["-len / 2 + span * (floor(i / nw) + 0.5)", "0.06 + (h - 0.1) * (i % nw) / (nw - 1)", "(i % nw) % 5 == 2 ? 0.02 : 0"], "radius": 0.0025, "count": "style == 1 ? spans * nw : 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [[0, 0, 0], [0, "h - 0.08", 0]], "at": ["-len / 2 + span * floor(i / nu) + post / 2 + (span - post) * (i % nu + 0.5) / nu", 0.05, 0.003], "radius": 0.0024, "section": "square", "count": "style == 1 ? spans * nu : 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["span - post", "h - 0.1", 0.004], "at": ["-len / 2 + span * (i + 0.5)", 0.06, 0], "count": "style == 1 ? spans : 0", "hide": ["left", "right", "top", "bottom"], "material": "screen_mesh", "levels": [2, 2]},
+  {"shape": "box", "size": ["span - post", 0.06, 0.02], "at": ["-len / 2 + span * (floor(i / nl) + 0.5)", "0.06 + (h - 0.13) * (i % nl) / (nl - 1)", 0], "count": "style == 2 ? spans * nl : 0", "round": 0.003, "hide": ["left", "right"], "material": "metal", "levels": [0, 2]}
+ ],
+ "corner": [
+  {"shape": "box", "size": ["post", "h", "post"], "at": ["0", 0, 0], "turn": [0, "abs(turn) % 90 < 1 ? 0 : turn / 2", 0], "round": 0.003, "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["post + 0.02", 0.02, "post + 0.02"], "at": ["0", "h", 0], "turn": [0, "abs(turn) % 90 < 1 ? 0 : turn / 2", 0], "round": 0.003, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["post + 0.08", 0.01, "post + 0.08"], "at": ["0", 0, 0], "turn": [0, "abs(turn) % 90 < 1 ? 0 : turn / 2", 0], "material": "metal", "levels": [0, 0]}
+ ],
+ "end": [
+  {"shape": "box", "size": ["post", "h", "post"], "at": ["-(post / 2)", 0, 0], "round": 0.003, "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["post + 0.02", 0.02, "post + 0.02"], "at": ["-(post / 2)", "h", 0], "round": 0.003, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["post + 0.08", 0.01, "post + 0.08"], "at": ["-(post / 2)", 0, 0], "material": "metal", "levels": [0, 0]}
+ ],
+ "facts": [
+  {"id": "posts", "name": {"pt": "Montantes no trecho", "en": "Posts in the run"}, "is": "spans + 1", "unit": "count"},
+  {"id": "gap", "name": {"pt": "Vão real entre barras", "en": "Actual gap"}, "is": "(span - post) / nb - 0.02", "unit": "m"}
+ ]
+}

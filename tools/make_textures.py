@@ -1,4 +1,4 @@
-"""Makes objects/textures/ from CC0 sources and from nothing at all (procedural). Usage: python tools/make_textures.py folder/of/sources
+"""Makes objects/textures/ from CC0 sources and from nothing at all (procedural). Usage: python tools/make_textures.py folder/of/sources [name ...] (only these)
 Every picture: colour is neutral, its mean is 0.5 in linear light, so albedo = rgb x map x 2 and a colour changes without a new texture;
 normal has Y up; orm holds occlusion, roughness (0.5 = what the material says) and metal. The grain runs along u."""
 import os, sys
@@ -8,6 +8,7 @@ from PIL import Image, ImageFile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "objects", "textures")
 SRC = sys.argv[1]
+ONLY = set(sys.argv[2:])
 rng = np.random.default_rng(7)
 ImageFile.MAXBLOCK = 1 << 24  # room for a whole picture: the encoder cannot wait
 
@@ -56,6 +57,8 @@ def neutral(colour, contrast=1.0, even=0.0, hue=1.0):
 
 
 def save(name, colour, normal, rough, ao=None, metal=None, size=1024):
+    if ONLY and name not in ONLY:
+        return
     os.makedirs(OUT, exist_ok=True)
     n = lambda a: Image.fromarray(np.uint8(np.clip(a, 0, 1) * 255 + 0.5))
     fit = lambda im: im if im.size == (size, size) else im.resize((size, size), Image.LANCZOS)
@@ -89,6 +92,8 @@ def turned(colour, normal, *flat):
 
 
 def haven(name, out, upright=False, contrast=1.0, even=0.6, strength=1.0, hue=1.0):
+    if ONLY and out not in ONLY:
+        return
     p = lambda k: os.path.join(SRC, f"{name}_{k}.jpg")
     c, n, arm = picture(p("diffuse")), picture(p("nor_gl")), picture(p("arm"))
     ao, rough = arm[..., 0], arm[..., 1]
@@ -97,10 +102,14 @@ def haven(name, out, upright=False, contrast=1.0, even=0.6, strength=1.0, hue=1.
     save(out, neutral(c, contrast, even, hue), tuned(n, strength), rough, ao)
 
 
-def ambient(name, out, contrast=1.0, even=0.6, strength=1.0, hue=1.0, crop=None):
+def ambient(name, out, contrast=1.0, even=0.6, strength=1.0, hue=1.0, crop=None, upright=False):
+    if ONLY and out not in ONLY:
+        return
     p = lambda k: os.path.join(SRC, name, f"{name}_1K-JPG_{k}.jpg")
     c, n, rough = picture(p("Color")), picture(p("NormalGL")), picture(p("Roughness"))[..., 0]
     ao = picture(p("AmbientOcclusion"))[..., 0] if os.path.exists(p("AmbientOcclusion")) else None
+    if upright:
+        c, n, rough, ao = turned(c, n, rough, np.ones_like(rough) if ao is None else ao)
     save(out, neutral(c, contrast, even, hue), tuned(n, strength), rough, ao)
 
 
@@ -186,6 +195,139 @@ n[..., 0] += tipx * joint * 0.5
 n[..., 1] += tipy * joint * 0.5
 save("tile_small", np.dstack([c] * 3), n / np.linalg.norm(n, axis=2, keepdims=True) * 0.5 + 0.5, np.where(joint > 0.5, 0.35, 1.0), 0.6 + 0.4 * np.clip(edge / 5, 0, 1))
 
+ambient("RoofingTiles014A", "tile_barrel", contrast=1.0, even=0.6)
+ambient("RoofingTiles012A", "tile_roman", contrast=1.0, even=0.7)
+ambient("RoofingTiles003", "slate", contrast=0.6, even=0.7, hue=0.5)
+ambient("RoofingTiles001", "scales", contrast=0.6, even=0.8, hue=0.4)
+ambient("ThatchedRoof001A", "thatch", contrast=1.1, even=0.7)
+ambient("PavingStones070", "cobble", contrast=0.8, even=0.6, hue=0.8)
+ambient("PavingStones147", "mosaic", contrast=1.0, even=0.8, hue=0.6)
+ambient("PavingStones092", "paver", contrast=0.8, even=0.6)
+ambient("Bark012", "bark", contrast=0.9, even=0.7, upright=True)
+ambient("OfficeCeiling001", "ceiling_tile", contrast=1.0, even=0.9)
+ambient("Moss002", "moss", contrast=0.8, even=0.8, hue=0.8)
+ambient("Ground048", "soil", contrast=0.8, even=0.8)
+ambient("Rock030", "rock", contrast=0.8, even=0.7, hue=0.7)
+ambient("TactilePaving002", "tactile", contrast=0.6, even=0.9, hue=0.3)
+
+S = 512  # corrugated sheet: eight waves, along u
+h = np.repeat(np.sin(2 * np.pi * 8 * (np.arange(S) + 0.5) / S)[:, None], S, 1)
+g = np.gradient(h, axis=0) * S / (8 * 76) * 9 * 0.115
+n = np.dstack([np.zeros((S, S)), g, np.ones((S, S))])
+save("corrugated", np.dstack([0.5 + 0.0 * h] * 3), n / np.linalg.norm(n, axis=2, keepdims=True) * 0.5 + 0.5, np.ones((S, S)), 0.78 + 0.22 * h, size=S)
+
+S = 512  # water: small waves that close on themselves
+y, x = np.mgrid[0:S, 0:S] / S * 2 * np.pi
+h = sum(a * np.sin(kx * x + ky * y + f) for kx, ky, a, f in ((3, 1, 0.5, 0.2), (-2, 4, 0.4, 1.1), (5, -3, 0.25, 2.3), (1, 6, 0.3, 0.7), (-7, -4, 0.16, 3.1), (9, 5, 0.1, 4.0), (-6, 10, 0.08, 5.2), (13, -8, 0.05, 1.9)))
+save("ripple", np.full((S, S, 3), 0.5), from_height(h, 1.6), np.ones((S, S)), size=S)
+
+
+def sprays(name, size, draws, wide, long, shade, lean, stems=True, narrow=False):
+    """Leaves on their twigs, or a tuft of grass, for `card`: neutral colour, outline in the alpha, foot at the bottom."""
+    if ONLY and f"card_{name}" not in ONLY:
+        return
+    from PIL import ImageDraw
+    k, chance = 3, np.random.default_rng(11)
+    im = Image.new("RGBA", (size * k, size * k), (128, 128, 128, 0))
+    d = ImageDraw.Draw(im)
+    at = lambda u, v: (u * size * k, (1 - v) * size * k)
+    tone = lambda f: tuple([int(255 * float(srgb(np.float32(min(1, 0.5 * f)))))] * 3) + (255,)
+    for i in range(draws):
+        t = i / draws
+        if narrow:  # blades from one foot
+            u0, a, l = 0.5 + 0.14 * (chance.random() - 0.5), (chance.random() - 0.5) * lean, long * (0.55 + 0.45 * chance.random())
+            p = [(u0 + a * s * s * l, 0.0 + l * s) for s in np.linspace(0, 1, 9)]
+            left, right = [], []
+            for j, (u, v) in enumerate(p):
+                w = wide * (1 - (j / 8) ** 1.6) / 2
+                left.append(at(u - w, v))
+                right.append(at(u + w, v))
+            d.polygon(left + right[::-1], fill=tone(shade[0] + (shade[1] - shade[0]) * chance.random()))
+            continue
+        twig, s = i % 5, 0.12 + 0.86 * t
+        a = (twig - 2) * 0.33
+        root = (0.5 + np.sin(a) * s * 0.52, s * np.cos(a * 0.8) * 0.94 + 0.02)
+        if stems and i < 5:
+            d.line([at(0.5, 0), at(0.5 + np.sin(a) * 0.5, np.cos(a * 0.8) * 0.9)], fill=tone(0.7), width=max(2, int(size * k * 0.008)))
+        way = a + (chance.random() - 0.5) * lean
+        l, w = long * (0.75 + 0.5 * chance.random()), wide * (0.8 + 0.4 * chance.random())
+        axis, side = np.array([np.sin(way), np.cos(way)]), np.array([np.cos(way), -np.sin(way)])
+        c = np.array(root)
+        outline = [c + axis * l * q + side * w * np.sin(np.pi * q ** 0.8) * sg / 2 for sg in (1, -1) for q in (np.linspace(0, 1, 9) if sg > 0 else np.linspace(1, 0, 9))]
+        f = shade[0] + (shade[1] - shade[0]) * (0.35 * chance.random() + 0.65 * t)
+        d.polygon([at(*q) for q in outline], fill=tone(f))
+        d.line([at(*c), at(*(c + axis * l * 0.9))], fill=tone(f * 1.25), width=max(1, int(size * k * 0.003)))
+    im = im.resize((size, size), Image.LANCZOS)
+    a = np.asarray(im, np.float32)
+    im = Image.fromarray(np.uint8(np.dstack([np.where(a[..., 3:] > 0, a[..., :3], 128), a[..., 3:]])), "RGBA")
+    im.save(os.path.join(OUT, f"card_{name}.png"), optimize=True)
+    print("card", name)
+
+
+def clump(name, size, draws, long, wide, shade):
+    """A dense cushion of small leaves that points every way: hedges, shrubs and crowns."""
+    if ONLY and f"card_{name}" not in ONLY:
+        return
+    from PIL import ImageDraw
+    k, chance = 3, np.random.default_rng(23)
+    im = Image.new("RGBA", (size * k, size * k), (128, 128, 128, 0))
+    d = ImageDraw.Draw(im)
+    tone = lambda f: tuple([int(255 * float(srgb(np.float32(min(1, 0.5 * f)))))] * 3) + (255,)
+    for i in range(draws):
+        t = i / draws  # from the dark inside to the light outside
+        r, a = 0.47 * chance.random() ** 0.72, chance.random() * 6.2832
+        c = np.array([0.5 + r * np.cos(a), 0.5 + r * np.sin(a) * 0.96])
+        way = a + (chance.random() - 0.5) * 2.4
+        l, w = long * (0.7 + 0.6 * chance.random()), wide * (0.8 + 0.4 * chance.random())
+        axis, side = np.array([np.cos(way), np.sin(way)]), np.array([-np.sin(way), np.cos(way)])
+        q = np.linspace(0, 1, 9)
+        half = lambda g, grow=1.0, off=0.0: [c + np.array([off, -off]) + axis * l * grow * (e - 0.3) + side * w * grow * np.sin(np.pi * e ** 0.8) * g / 2 for e in q]
+        f = shade[0] + (shade[1] - shade[0]) * (0.5 * chance.random() + 0.5 * t)
+        at = lambda p: (float(np.clip(p[0], 0.004, 0.996)) * size * k, (1 - float(np.clip(p[1], 0.004, 0.996))) * size * k)
+        d.polygon([at(p) for p in half(1, 1.1, 0.004) + half(-1, 1.1, 0.004)[::-1]], fill=tone(f * 0.42))  # its shadow on those below
+        lit = 0.8 + 0.4 * (side @ np.array([-0.5, 0.86]))
+        d.polygon([at(p) for p in half(1) + [c + axis * l * (e - 0.3) for e in q[::-1]]], fill=tone(f * lit))
+        d.polygon([at(p) for p in half(-1) + [c + axis * l * (e - 0.3) for e in q[::-1]]], fill=tone(f * (1.6 - lit)))
+    a = np.asarray(im.resize((size, size), Image.LANCZOS), np.float32)
+    Image.fromarray(np.uint8(np.dstack([np.where(a[..., 3:] > 0, a[..., :3], 128), a[..., 3:]])), "RGBA").save(os.path.join(OUT, f"card_{name}.png"), optimize=True)
+    print("card", name)
+
+
+def foliage(name, size, draws, long, wide):
+    """A wall of the same leaves that closes on itself: what stands behind the cards, and all there is from afar."""
+    if ONLY and name not in ONLY:
+        return
+    from PIL import ImageDraw
+    chance = np.random.default_rng(31)
+    im, tall = Image.new("L", (size, size), 26), Image.new("L", (size, size), 0)
+    d, e = ImageDraw.Draw(im), ImageDraw.Draw(tall)
+    for i in range(draws):
+        t, c, way = i / draws, chance.random(2), chance.random() * 6.2832
+        l, w = long * (0.7 + 0.6 * chance.random()), wide * (0.8 + 0.4 * chance.random())
+        axis, side, q = np.array([np.cos(way), np.sin(way)]), np.array([-np.sin(way), np.cos(way)]), np.linspace(0, 1, 9)
+        half = lambda g, grow=1.0, off=0.0: [c + off + axis * l * grow * (k - 0.3) + side * w * grow * np.sin(np.pi * k ** 0.8) * g / 2 for k in q]
+        f, lit = 0.42 + 1.0 * (0.4 * chance.random() + 0.6 * t), 0.8 + 0.4 * (side @ np.array([-0.5, -0.86]))
+        tone = lambda v: int(255 * float(srgb(np.float32(min(1, 0.5 * v)))))
+        for ox in (-1, 0, 1):
+            for oy in (-1, 0, 1):
+                at = lambda p: (float(p[0] + ox) * size, float(p[1] + oy) * size)
+                if not (-0.15 < c[0] + ox < 1.15 and -0.15 < c[1] + oy < 1.15):
+                    continue
+                spine = [c + axis * l * (k - 0.3) for k in q[::-1]]
+                d.polygon([at(p) for p in half(1, 1.12, 0.004) + half(-1, 1.12, 0.004)[::-1]], fill=tone(f * 0.35))
+                d.polygon([at(p) for p in half(1) + spine], fill=tone(f * lit))
+                d.polygon([at(p) for p in half(-1) + spine], fill=tone(f * (1.6 - lit)))
+                e.polygon([at(p) for p in half(1) + half(-1)[::-1]], fill=int(40 + 215 * t))
+    c, h = lin(np.asarray(im, np.float32) / 255), np.asarray(tall, np.float32) / 255
+    save(name, np.dstack([c * 0.5 / c.mean()] * 3).clip(0, 1), from_height(blurred(h, 1.2), 1.6), np.ones_like(h), 0.35 + 0.65 * h)
+
+
+foliage("foliage", 1024, 1500, 0.075, 0.044)
+clump("clump", 512, 430, 0.085, 0.05, (0.45, 1.75))
+sprays("spray", 512, 90, 0.085, 0.15, (0.55, 1.35), 1.9)
+sprays("vine", 512, 46, 0.17, 0.2, (0.6, 1.3), 2.2)
+sprays("tuft", 256, 46, 0.035, 0.98, (0.55, 1.35), 0.9, narrow=True)
+
 S = 256  # the edges of a book's pages
 line = np.repeat(rng.normal(0, 1, (S, 1)), S, 1) * 0.10 + band(S, 2, 6, 6) * 0.02
 c = np.clip(0.5 * (1 + line), 0, 1)
@@ -222,6 +364,8 @@ def sky(name, out, most, gain):
     Image.fromarray(np.uint8(np.sqrt(np.clip(rgb / most, 0, 1)) * 255 + 0.5)).save(os.path.join(ROOT, "studio", "skies", out + ".jpg"), quality=93, subsampling=0)
 
 
+if ONLY:
+    sys.exit()
 leaf("leaf")
 os.makedirs(os.path.join(ROOT, "studio", "skies"), exist_ok=True)
 sky("kloofendal_48d_partly_cloudy_puresky", "day", 6.0, 2.6)
