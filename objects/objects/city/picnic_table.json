@@ -1,0 +1,56 @@
+{
+ "id": "picnic_table",
+ "name": {"pt": "Mesa de piquenique", "en": "Picnic table"},
+ "group": "city.park",
+ "place": "ground",
+ "source": "Medidas de mercado: tampo a 77 cm por 74 cm de largura, bancos a 45 cm por 25 cm, 60 cm por pessoa; ponta livre de 55 cm para cadeira de rodas (ABNT NBR 9050: vão livre de 73 cm sob o tampo)",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 0.6, "back": 0.6},
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 1.2, "max": 4.8, "step": 0.001, "default": 1.8, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Largura com os bancos", "en": "Width with the benches"}, "type": "length", "unit": "m", "min": 1.36, "max": 1.9, "step": 0.001, "default": 1.52, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.7, "max": 0.8, "step": 0.001, "default": 0.77, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "frame", "name": {"pt": "Pés", "en": "Legs"}, "type": "choice", "default": "cross", "options": [{"id": "cross", "name": {"pt": "Madeira em A", "en": "Timber A-frame"}}, {"id": "steel", "name": {"pt": "Tubo de aço", "en": "Steel tube"}}, {"id": "slab", "name": {"pt": "Placas de concreto", "en": "Concrete slabs"}}]},
+  {"id": "access", "name": {"pt": "Ponta livre para cadeira de rodas", "en": "Open end for a wheelchair"}, "type": "switch", "default": false},
+  {"id": "wood", "name": {"pt": "Tábuas", "en": "Boards"}, "type": "material", "kinds": ["wood", "paint"], "default": "teak"},
+  {"id": "metal", "name": {"pt": "Tubos", "en": "Tubes"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite", "when": "frame == 1"},
+  {"id": "stone", "name": {"pt": "Concreto", "en": "Concrete"}, "type": "material", "kinds": ["stone", "masonry", "wall"], "default": "concrete_fair", "when": "frame == 2"}
+ ],
+ "let": [
+  {"id": "free", "is": "access ? 0.55 : 0"},
+  {"id": "bl", "is": "w - free"},
+  {"id": "bx", "is": "-free / 2"},
+  {"id": "x1", "is": "-w / 2 + 0.28"},
+  {"id": "x2", "is": "w / 2 - 0.28 - (access ? 0.36 : 0)"},
+  {"id": "sets", "is": "max(2, round((x2 - x1) / 1.45) + 1)"},
+  {"id": "zf", "is": "d / 2 - 0.13"},
+  {"id": "places", "is": "max(1, floor(bl / 0.58))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", 0.038, "0.74 / 5 - 0.006"], "at": [0, "h - 0.038", "0.148 * (i - 2)"], "count": 5, "round": 0.005, "grain": "x", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["bl", 0.038, 0.122], "at": ["bx", 0.412, "(i < 2 ? -1 : 1) * (d / 2 - 0.061 - 0.128 * (i % 2))"], "count": 4, "round": 0.005, "grain": "x", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": [0.07, 0.03, 0.7], "at": ["x1 + (x2 - x1) * (i + 0.5) / (sets - 1)", "h - 0.069", 0], "count": "sets - 1", "round": 0.003, "grain": "z", "material": "wood", "levels": [0, 0]},
+  {"shape": "box", "size": [0.07, 0.03, 0.22], "at": ["x1 + (x2 - x1) * (floor(i / 2) + 0.5) / (sets - 1)", 0.381, "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.125)"], "count": "(sets - 1) * 2", "round": 0.003, "grain": "z", "material": "wood", "levels": [0, 0]},
+  {"shape": "prism", "let": [{"id": "e_", "is": "(i % 2 == 0 ? -1 : 1)"}, {"id": "xk", "is": "x1 + (x2 - x1) * floor(i / 2) / (sets - 1)"}], "size": [0.042], "points": [["e_ * zf - 0.05", 0], ["e_ * zf + 0.05", 0], ["e_ * 0.2 + 0.05", "h - 0.039"], ["e_ * 0.2 - 0.05", "h - 0.039"]], "at": ["xk", 0, 0], "turn": [0, -90, 0], "count": "frame == 0 ? sets * 2 : 0", "round": 0.004, "grain": "y", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": [0.042, 0.115, "d - 0.05"], "at": ["x1 + (x2 - x1) * i / (sets - 1) + (i == sets - 1 ? -0.043 : 0.043)", 0.296, 0], "count": "frame == 0 ? sets : 0", "round": 0.004, "grain": "z", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": [0.042, 0.09, 0.7], "at": ["x1 + (x2 - x1) * i / (sets - 1) + (i == sets - 1 ? -0.043 : 0.043)", "h - 0.129", 0], "count": "frame == 0 ? sets : 0", "round": 0.004, "grain": "z", "material": "wood", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, 0.36, 0], ["(i == sets - 1 ? -1 : 1) * min(0.42, (x2 - x1) / (sets - 1) / 2 - 0.03)", "h - 0.075", 0]], "at": ["x1 + (x2 - x1) * i / (sets - 1) + (i == sets - 1 ? -0.066 : 0.066)", 0, 0], "radius": 0.022, "section": "square", "count": "frame == 0 ? sets : 0", "material": "wood", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.011, 0.012, 0.011], "at": ["x1 + (x2 - x1) * floor(i / 4) / (sets - 1) + (floor(i / 4) == sets - 1 ? 1 : -1) * 0.026", "(i % 4 < 2 ? 0.355 : h - 0.085) - 0.006", "(i % 2 == 0 ? -1 : 1) * (i % 4 < 2 ? zf + (0.2 - zf) * 0.355 / h : 0.235)"], "count": "frame == 0 ? sets * 4 : 0", "turn": [0, 0, 90], "material": "steel", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, 0.026, "-d / 2 + 0.12"], [0, 0.026, "d / 2 - 0.12"]], "at": ["x1 + (x2 - x1) * i / (sets - 1)", 0, 0], "radius": 0.024, "section": "square", "count": "frame == 1 ? sets : 0", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, 0.05, "(i % 2 == 0 ? -1 : 1) * 0.3"], [0, "h - 0.063", "(i % 2 == 0 ? -1 : 1) * 0.3"]], "at": ["x1 + (x2 - x1) * floor(i / 2) / (sets - 1)", 0, 0], "radius": 0.024, "section": "square", "count": "frame == 1 ? sets * 2 : 0", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, 0.387, "(i % 2 == 0 ? -1 : 1) * 0.325"], [0, 0.387, "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.02)"]], "at": ["x1 + (x2 - x1) * floor(i / 2) / (sets - 1)", 0, 0], "radius": 0.024, "section": "square", "count": "frame == 1 ? sets * 2 : 0", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, "h - 0.063", -0.34], [0, "h - 0.063", 0.34]], "at": ["x1 + (x2 - x1) * i / (sets - 1)", 0, 0], "radius": 0.024, "section": "square", "count": "frame == 1 ? sets : 0", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [["x1", 0.387, 0], ["x2", 0.387, 0]], "at": [0, 0, "(i == 0 ? -1 : 1) * 0.3"], "radius": 0.02, "section": "square", "count": "frame == 1 ? 2 : 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.07, 0.012, 0.07], "at": ["x1 + (x2 - x1) * floor(i / 2) / (sets - 1)", 0, "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.14)"], "count": "frame == 1 ? sets * 2 : 0", "material": "rubber", "levels": [0, 0]},
+  {"shape": "prism", "size": [0.09], "points": [["-d / 2 + 0.07", 0, 0.02], ["-0.3", 0, 0.02], ["-0.24", 0.08, 0.04], ["0.24", 0.08, 0.04], ["0.3", 0, 0.02], ["d / 2 - 0.07", 0, 0.02], ["d / 2 - 0.02", 0.411, 0.015], ["d / 2 - 0.26", 0.411, 0.02], ["d / 2 - 0.33", 0.26, 0.05], [0.31, 0.26, 0.05], [0.33, "h - 0.039", 0.015], [-0.33, "h - 0.039", 0.015], [-0.31, 0.26, 0.05], ["-d / 2 + 0.33", 0.26, 0.05], ["-d / 2 + 0.26", 0.411, 0.02], ["-d / 2 + 0.02", 0.411, 0.015]], "at": ["x1 + (x2 - x1) * i / (sets - 1)", 0, 0], "turn": [0, -90, 0], "count": "frame == 2 ? sets : 0", "round": 0.006, "material": "stone", "levels": [0, 2]}
+ ],
+ "anchors": [
+  {"id": "seat", "kind": "sit", "at": ["bx + bl * ((floor(i / 2) + 0.5) / places - 0.5)", 0.45, "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.125)"], "face": "i % 2 == 0 ? 0 : 180", "count": "places * 2"},
+  {"id": "chair", "kind": "sit_at", "at": ["w / 2 + 0.1", 0, 0], "face": -90, "when": "access"},
+  {"id": "top", "kind": "surface", "at": [0, "h", 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "places", "name": {"pt": "Lugares", "en": "Places"}, "is": "places * 2 + access", "unit": "count"},
+  {"id": "under", "name": {"pt": "Altura livre sob o tampo", "en": "Clear height under the top"}, "is": "h - 0.038", "unit": "m"}
+ ]
+}

@@ -73,7 +73,7 @@ export class ObjectView {
     while (this.meshes.length > want.length) { const x = this.meshes.pop(); x.removeFromParent() }
     want.forEach(({ key, geometry, place }, k) => {
       let x = this.meshes[k]; if (!x) { x = new THREE.Mesh(); this.meshes.push(x); this.group.add(x) } const [material, picture, double, moves, which] = key.split('|');
-      x.geometry = geometry; x.material = book.three(material, { double: double === '1', lit: this.on, picture }); const glass = x.material.transparent; x.castShadow = !glass; x.receiveShadow = !glass; x.renderOrder = glass ? 2 : 0; x.userData.view = this; x.userData.moves = moves; x.userData.which = +which; x.userData.place = place;
+      x.geometry = geometry; x.material = book.three(material, { double: double === '1', lit: this.on, picture }); const glass = x.material.transparent; x.customDepthMaterial = double === '1' && !picture ? THIN : undefined; x.castShadow = !glass; x.receiveShadow = !glass; x.renderOrder = glass ? 2 : 0; x.userData.view = this; x.userData.moves = moves; x.userData.which = +which; x.userData.place = place;
       x.position.set(place.at[0], 0, place.at[1]); x.rotation.set(0, place.turn * RAD, 0); x.matrixAutoUpdate = true;
     }); this.pose(); this.shine();
   }
@@ -107,6 +107,8 @@ export class ObjectView {
 export function kelvin(k) { const t = k / 100, c = x => Math.max(0, Math.min(255, x)) / 255; const r = t <= 66 ? 255 : 329.7 * Math.pow(t - 60, -0.1332), g = t <= 66 ? 99.47 * Math.log(t) - 161.12 : 288.12 * Math.pow(t - 60, -0.0755), b = t >= 66 ? 255 : t <= 19 ? 0 : 138.52 * Math.log(t - 10) - 305.04; return new THREE.Color().setRGB(c(r), c(g), c(b), THREE.SRGBColorSpace) }
 
 /** Recipes, materials and models of the studio. */
+/** A sheet seen from afar has one face, drawn from both sides: it casts its shadow from a little behind, or it would lie in its own shade. */
+const THIN = new THREE.MeshDepthMaterial({ side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 6 });
 export class Library {
   constructor(materials, index, root) { this.materials = materials; this.index = index; this.root = root; this.recipes = new Map(); this.files = new Map(); this.models = new Models(); this.lumen = 0.016 }
   /** A recipe as it is written: a file of its own, or, in the packed page, one entry (`file#id`) of its group's file. */

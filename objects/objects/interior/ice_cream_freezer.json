@@ -1,0 +1,66 @@
+{
+ "id": "ice_cream_freezer",
+ "name": {"pt": "Freezer de sorvete", "en": "Ice cream display"},
+ "group": "interior.restaurant",
+ "place": "floor",
+ "source": "Medidas de mercado: vitrine de sorvete de 1,00 a 2,00 m por 70 a 90 cm e 1,20 a 1,35 m de altura, cuba de 36 x 16,5 cm em 2 fileiras, 10 a 24 sabores a -14 graus",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 0.9, "back": 0.9},
+ "over": "cones ? 0.26 : 0.02",
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.85, "max": 3.4, "step": 0.001, "default": 1.35, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.75, "max": 1.0, "step": 0.001, "default": 0.85, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.12, "max": 1.4, "step": 0.001, "default": 1.25, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "cones", "name": {"pt": "Casquinhas em cima", "en": "Cones on top"}, "type": "switch", "default": true},
+  {"id": "front", "name": {"pt": "Frente", "en": "Front"}, "type": "material", "kinds": ["paint", "wood", "tile"], "default": "lacquer_terracotta"},
+  {"id": "top", "name": {"pt": "Balcão", "en": "Service top"}, "type": "material", "kinds": ["stone", "wood", "metal"], "default": "marble_white"},
+  {"id": "metal", "name": {"pt": "Perfis", "en": "Frame"}, "type": "material", "kinds": ["metal"], "default": "steel_brushed"}
+ ],
+ "let": [
+  {"id": "low", "is": "h * 0.66"},
+  {"id": "mg", "is": "max(1, round(w / 1.25))"},
+  {"id": "nt", "is": "max(3, round((w - 0.1) / 0.2))"},
+  {"id": "tw", "is": "(w - 0.1) / nt"},
+  {"id": "rl", "is": "(d - 0.12) / 2 / cos(8)"},
+  {"id": "stacks", "is": "clamp(floor((w - 0.6) / 0.25), 1, 6)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w - 0.08", 0.1, "d - 0.14"], "at": [0, 0, 0], "hide": ["top", "bottom"], "material": "plastic_black", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", "(low) - 0.1", "d"], "at": [0, 0.1, 0], "round": 0.006, "material": "front", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.002", 0.026, 0.012], "at": [0, "(low) - 0.05", "d / 2 + 0.002"], "round": 0.003, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.003, "(low) - 0.17", 0.001], "at": ["-w / 2 + w / max(1, round(w)) * (i + 1)", 0.11, "d / 2 + 0.0002"], "count": "max(1, round(w)) - 1", "hide": ["left", "right", "back", "top", "bottom"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "prism", "size": ["w / mg - 0.004"], "points": [["d / 2 - 0.02", "low"], ["d / 2 - 0.02", "h - 0.004", "0.2"], ["-d / 2 + 0.02 + d * 0.36 - 0.01", "h - 0.004"], ["-d / 2 + 0.02 + d * 0.36 - 0.01", "(h - 0.004) - 0.008"], ["(d / 2 - 0.02) - 0.008", "(h - 0.004) - 0.008", "(0.2) - 0.008"], ["(d / 2 - 0.02) - 0.008", "low"]], "at": ["-w / 2 + w / mg * (i + 0.5)", 0, 0], "turn": [0, -90, 0], "count": "mg", "material": "glass", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.008], "points": [["-d / 2 + 0.02", "low"], ["d / 2 - 0.02 - 0.009", "low"], ["d / 2 - 0.02 - 0.009", "h - 0.013", "max(0.001, (0.2) - 0.01)"], ["-d / 2 + 0.02", "h - 0.013"]], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.012)", 0, 0], "turn": [0, -90, 0], "count": 2, "material": "glass", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.018, "d * 0.36"], "at": [0, "h - 0.018", "-d / 2 + (d * 0.36) / 2"], "round": 0.003, "material": "top", "levels": [0, 2]},
+  {"shape": "box", "size": [0.024, "(h - (low)) - 0.018", 0.024], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.012)", "low", "-d / 2 + 0.012"], "count": 2, "round": 0.002, "hide": ["top", "bottom"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.014, 0.022], "at": [0, "low", "(i == 0 ? -1 : 1) * (d / 2 - 0.016)"], "count": 2, "round": 0.002, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["w / (2 * mg) + 0.012", "(h - (low)) - 0.04", 0.005], "at": ["-w / 2 + w / (2 * mg) * (i + 0.5)", "(low) + 0.018", "-d / 2 + 0.008 + (i % 2) * 0.008"], "count": "2 * mg", "hide": ["top", "bottom"], "moves": "back", "material": "glass", "levels": [0, 1]},
+  {"shape": "box", "size": [0.014, 0.1, 0.006], "at": ["-w / 2 + w / (2 * mg) * (i + (i % 2 == 0 ? 0.12 : 0.88))", "(low) + (h - (low)) * 0.45", "-d / 2 + 0.003 + (i % 2) * 0.008"], "count": "2 * mg", "moves": "back", "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.08", 0.008, 0.02], "at": [0, "h - 0.0265", "-d / 2 + (d * 0.36) - 0.03"], "hide": ["left", "right", "top"], "material": "lamp_strip", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.05", 0.02, "d - 0.08"], "at": [0, "low + 0.013", 0], "turn": [8, 0, 0], "hide": ["left", "right", "bottom"], "material": "steel_brushed", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "row", "is": "floor(i / nt)"}, {"id": "x", "is": "-w / 2 + 0.05 + tw * (i % nt + 0.5)"}, {"id": "q", "is": "rl * (row == 0 ? 0.5 : -0.5)"}], "size": ["tw - 0.012", 0.026, "rl - 0.014"], "at": ["x", "(low + 0.01) + (-(q) * sin(8)) + ((0.03) * cos(8)) - 0.024", "(0.03) + ((q) * cos(8)) + ((0.03) * sin(8))"], "count": "2 * nt", "turn": [8, 0, 0], "material": "steel", "levels": [0, 1]},
+  {"shape": "sheet", "let": [{"id": "row", "is": "floor(i / nt)"}, {"id": "x", "is": "-w / 2 + 0.05 + tw * (i % nt + 0.5)"}, {"id": "q", "is": "rl * (row == 0 ? 0.5 : -0.5)"}, {"id": "tn", "is": "(i + 3 * row) % 10"}, {"id": "bulge", "is": "0.05 + 0.02 * rand(i)"}], "size": [0.02], "points": [["-tw / 2 + 0.013", 0, "rl / 2 - 0.013"], ["tw / 2 - 0.013", 0, "rl / 2 - 0.013"], ["tw / 2 - 0.013", 0, "-rl / 2 + 0.013"], ["-tw / 2 + 0.013", 0, "-rl / 2 + 0.013"]], "at": ["x", "(low + 0.01) + (-(q) * sin(8)) + ((0.03) * cos(8))", "(0.03) + ((q) * cos(8)) + ((0.03) * sin(8))"], "count": "2 * nt", "sag": "-bulge", "turn": [8, 0, 0], "pick": "tn", "material": ["food_pink", "food_cream", "food_choco", "food_mint", "food_yellow", "food_red", "food_potato", "food_aubergine", "food_rice", "food_orange"], "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "row", "is": "floor(i / nt)"}, {"id": "x", "is": "-w / 2 + 0.05 + tw * (i % nt + 0.5)"}, {"id": "q", "is": "rl * (row == 0 ? 0.5 : -0.5)"}, {"id": "tn", "is": "(i + 3 * row) % 10"}], "size": ["tw - 0.02", 0.04, "rl - 0.03"], "at": ["x", "(low + 0.01) + (-(q) * sin(8)) + ((0.03) * cos(8))", "(0.03) + ((q) * cos(8)) + ((0.03) * sin(8))"], "count": "2 * nt", "turn": [8, 0, 0], "pick": "tn", "hide": ["bottom"], "material": ["food_pink", "food_cream", "food_choco", "food_mint", "food_yellow", "food_red", "food_potato", "food_aubergine", "food_rice", "food_orange"], "levels": [2, 2]},
+  {"shape": "tube", "let": [{"id": "row", "is": "floor(i / nt)"}, {"id": "x", "is": "-w / 2 + 0.05 + tw * (i % nt + 0.5)"}, {"id": "q", "is": "rl * (row == 0 ? 0.5 : -0.5)"}, {"id": "tn", "is": "(i + 3 * row) % 10"}, {"id": "bulge", "is": "0.05 + 0.02 * rand(i)"}], "path": [["-tw * 0.26", "bulge * 0.41 + 0.011", "rl * 0.3"], ["tw * 0.2", "bulge * 0.74 + 0.012", "rl * 0.12"], ["-tw * 0.2", "bulge * 0.77 + 0.012", "-rl * 0.08"], ["tw * 0.22", "bulge * 0.48 + 0.011", "-rl * 0.3"]], "at": ["x", "(low + 0.01) + (-(q) * sin(8)) + ((0.03) * cos(8))", "(0.03) + ((q) * cos(8)) + ((0.03) * sin(8))"], "radius": 0.013, "count": "2 * nt", "turn": [8, 0, 0], "pick": "tn", "material": ["food_pink", "food_cream", "food_choco", "food_mint", "food_yellow", "food_red", "food_potato", "food_aubergine", "food_rice", "food_orange"], "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "row", "is": "floor(i / nt)"}, {"id": "x", "is": "-w / 2 + 0.05 + tw * (i % nt + 0.5)"}, {"id": "q", "is": "rl * (row == 0 ? 0.5 : -0.5)"}, {"id": "tn", "is": "(i + 3 * row) % 10"}], "size": ["tw * 0.7", 0.05, 0.003], "at": ["x", "(low + 0.01) + (-(q) * sin(8)) + ((0.03) * cos(8)) + 0.04 - 0.5 * rl * sin(8)", "(0.03) + ((q) * cos(8)) + ((0.03) * sin(8)) + rl / 2 - 0.012"], "count": "2 * nt", "turn": [-10, 0, 0], "hide": ["bottom"], "label": {"material": ["food_pink", "food_cream", "food_choco", "food_mint", "food_yellow", "food_red", "food_potato", "food_aubergine", "food_rice", "food_orange"], "pick": "tn", "at": [0.08, 0.5, 0.92, 0.88]}, "material": "paper_white", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.004, 0.1, 0.029], "at": ["-w / 2 + 0.16 + 0.1 * floor(i / 4)", "h + 0.022 * (i % 4)", "-d / 2 + d * 0.18"], "count": "4 * stacks", "material": "food_bread", "levels": [0, 0], "when": "cones"},
+  {"shape": "cyl", "size": [0.045, 0.012, 0.045], "at": ["-w / 2 + 0.16 + 0.1 * i", "h - 0.0005", "-d / 2 + d * 0.18"], "count": "stacks", "round": 0.003, "material": "metal", "levels": [0, 0], "when": "cones"},
+  {"shape": "box", "size": [0.16, 0.14, 0.11], "at": ["w / 2 - 0.2", "h - 0.0005", "-d / 2 + d * 0.18"], "round": 0.004, "faces": {"top": "shadow_gap"}, "material": "metal", "levels": [0, 1], "when": "cones"},
+  {"shape": "box", "size": [0.1, 0.05, 0.004], "at": ["w / 2 - 0.2", "h + 0.05", "-d / 2 + d * 0.18 + 0.056"], "hide": ["back"], "material": "paper_white", "levels": [0, 0], "when": "cones"},
+  {"shape": "tube", "path": [[0, 0, 0], ["0.02 * (i - 1)", 0.11, "0.01 * (i - 1)"]], "at": ["w / 2 - 0.2 + 0.035 * (i - 1)", "h + 0.13", "-d / 2 + d * 0.18"], "radius": 0.0055, "count": 3, "material": ["pack_teal", "pack_coral", "pack_mustard"], "levels": [0, 0], "when": "cones"}
+ ],
+ "moving": [
+  {"id": "back", "name": {"pt": "Portas de trás", "en": "Rear doors"}, "kind": "slide", "axis": [1, 0, 0], "each": "2 * mg", "open": "(i % 2 == 0 ? 1 : -1) * (w / (2 * mg) - 0.03)", "seconds": 0.6}
+ ],
+ "lights": [
+  {"at": ["-w / 2 + w / mg * (i + 0.5)", "h - 0.05", 0], "lumens": 700, "kelvin": 4000, "cone": 150, "count": "mg"}
+ ],
+ "anchors": [
+  {"id": "choose", "kind": "stand", "at": ["-w / 2 + w / mg * (i + 0.5)", 0, "d / 2 + 0.35"], "face": 180, "count": "mg"},
+  {"id": "serve", "kind": "stand", "at": [0, 0, "-d / 2 - 0.35"], "face": 0},
+  {"id": "power", "kind": "power", "at": [0, 0.1, "-d / 2"], "face": 180}
+ ],
+ "facts": [
+  {"id": "flavours", "name": {"pt": "Sabores", "en": "Flavours"}, "is": "2 * nt", "unit": "count"}
+ ]
+}

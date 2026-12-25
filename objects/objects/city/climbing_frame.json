@@ -1,0 +1,60 @@
+{
+ "id": "climbing_frame",
+ "name": {"pt": "Trepa-trepa", "en": "Climbing frame"},
+ "group": "city.park",
+ "place": "ground",
+ "source": "ABNT NBR 16071 (parques infantis), em linhas gerais: guarda a partir de 60 cm de altura, vãos que não prendem a cabeça (menos de 8,9 cm ou mais de 23 cm). Trepa-trepa: tubos de 33 mm, malha de 45 a 60 cm, altura de até 2,50 a 3,00 m com piso que amortece a queda",
+ "box": ["w", "h", "form == 1 ? w : d"],
+ "clear": {"front": 1.8, "back": 1.8, "left": 1.8, "right": 1.8},
+ "over": 0.03,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1.2, "max": 5.4, "step": 0.001, "default": 2.4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 1, "max": 5.4, "step": 0.001, "default": 2.4, "handle": {"axis": "z", "still": "middle"}, "when": "form != 1"},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.1, "max": 3, "step": 0.001, "default": 2, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "form", "name": {"pt": "Forma", "en": "Shape"}, "type": "choice", "default": "cube", "options": [{"id": "cube", "name": {"pt": "Cubo", "en": "Cube"}}, {"id": "dome", "name": {"pt": "Cúpula", "en": "Dome"}}, {"id": "arch", "name": {"pt": "Arco", "en": "Arch"}}]},
+  {"id": "cell", "name": {"pt": "Tamanho da malha", "en": "Cell size"}, "type": "length", "unit": "m", "min": 0.4, "max": 0.7, "step": 0.05, "default": 0.5},
+  {"id": "crown", "name": {"pt": "Torre no meio", "en": "Turret in the middle"}, "type": "switch", "default": true, "when": "form == 0"},
+  {"id": "metal", "name": {"pt": "Tubos em pé", "en": "Uprights"}, "type": "material", "kinds": ["paint", "metal"], "default": "safety_red"},
+  {"id": "colour", "name": {"pt": "Tubos deitados", "en": "Cross tubes"}, "type": "material", "kinds": ["paint", "metal"], "default": "safety_yellow"},
+  {"id": "accent", "name": {"pt": "Abraçadeiras", "en": "Clamps"}, "type": "material", "kinds": ["plastic", "metal", "paint"], "default": "plastic_black"}
+ ],
+ "let": [
+  {"id": "nx", "is": "max(1, round(w / cell))"},
+  {"id": "nz", "is": "max(1, round(d / cell))"},
+  {"id": "layers", "is": "max(2, round(h / cell))"},
+  {"id": "turret", "is": "crown && form == 0 && nx > 2 && nz > 2"},
+  {"id": "ny", "is": "turret ? layers - 1 : layers"},
+  {"id": "yc", "is": "turret ? h * (layers - 1) / layers : h - 0.018"},
+  {"id": "a_", "is": "w / 2 - 0.022"},
+  {"id": "c_", "is": "d / 2 - 0.022"},
+  {"id": "cx", "is": "floor((nx - 1) / 2)"},
+  {"id": "cz", "is": "floor((nz - 1) / 2)"},
+  {"id": "rr", "is": "w / 2 - 0.02"},
+  {"id": "hd", "is": "h - 0.018"},
+  {"id": "nr", "is": "clamp(round(h / cell), 2, 5)"},
+  {"id": "lat", "is": "74 / nr"},
+  {"id": "na", "is": "clamp(round(w * 3.1416 / (cell * 1.65)), 7, 24)"},
+  {"id": "rungs", "is": "max(5, round((w + h) * 1.2 / 0.3))"}
+ ],
+ "parts": [
+  {"shape": "tube", "path": [["-a_ + 2 * a_ * floor(i / (nz + 1)) / nx", 0.004, "-c_ + 2 * c_ * (i % (nz + 1)) / nz"], ["-a_ + 2 * a_ * floor(i / (nz + 1)) / nx", "yc", "-c_ + 2 * c_ * (i % (nz + 1)) / nz"]], "at": [0, 0, 0], "radius": 0.0165, "count": "form == 0 ? (nx + 1) * (nz + 1) : 0", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [["-a_", "yc * (floor(i / (nz + 1)) + 1) / ny", "-c_ + 2 * c_ * (i % (nz + 1)) / nz"], ["a_", "yc * (floor(i / (nz + 1)) + 1) / ny", "-c_ + 2 * c_ * (i % (nz + 1)) / nz"]], "at": [0, 0, 0], "radius": 0.0165, "count": "form == 0 ? ny * (nz + 1) : 0", "material": "colour", "levels": [0, 2]},
+  {"shape": "tube", "path": [["-a_ + 2 * a_ * (i % (nx + 1)) / nx", "yc * (floor(i / (nx + 1)) + 1) / ny", "-c_"], ["-a_ + 2 * a_ * (i % (nx + 1)) / nx", "yc * (floor(i / (nx + 1)) + 1) / ny", "c_"]], "at": [0, 0, 0], "radius": 0.0165, "count": "form == 0 ? ny * (nx + 1) : 0", "material": "colour", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "g", "is": "i % ((nx + 1) * (nz + 1))"}], "size": [0.044, 0.044, 0.044], "at": ["-a_ + 2 * a_ * floor(g / (nz + 1)) / nx", "yc * (floor(i / ((nx + 1) * (nz + 1))) + 1) / ny - 0.022", "-c_ + 2 * c_ * (g % (nz + 1)) / nz"], "count": "form == 0 && (nx + 1) * (nz + 1) * (ny + 1) + ny * (nx + nz + 2) < 560 ? (nx + 1) * (nz + 1) * ny : 0", "material": "accent", "levels": [0, 0]},
+  {"shape": "tube", "path": [["-a_ + 2 * a_ * (cx + i % 2) / nx", "yc", "-c_ + 2 * c_ * (cz + floor(i / 2)) / nz"], ["-a_ + 2 * a_ * (cx + i % 2) / nx", "h - 0.018", "-c_ + 2 * c_ * (cz + floor(i / 2)) / nz"]], "at": [0, 0, 0], "radius": 0.0165, "count": "turret ? 4 : 0", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "x1_", "is": "i == 1 || i == 2 ? 1 : 0"}, {"id": "z1_", "is": "i > 1 ? 1 : 0"}, {"id": "x2_", "is": "i < 2 ? 1 : 0"}, {"id": "z2_", "is": "i == 1 || i == 2 ? 1 : 0"}], "path": [["-a_ + 2 * a_ * (cx + x1_) / nx", "h - 0.02", "-c_ + 2 * c_ * (cz + z1_) / nz"], ["-a_ + 2 * a_ * (cx + x2_) / nx", "h - 0.02", "-c_ + 2 * c_ * (cz + z2_) / nz"]], "at": [0, 0, 0], "radius": 0.0165, "count": "turret ? 4 : 0", "material": "colour", "levels": [0, 2]},
+  {"shape": "box", "size": [0.044, 0.044, 0.044], "at": ["-a_ + 2 * a_ * (cx + i % 2) / nx", "h - 0.045", "-c_ + 2 * c_ * (cz + floor(i / 2)) / nz"], "count": "turret ? 4 : 0", "material": "accent", "levels": [0, 0]},
+  {"shape": "tube", "let": [{"id": "g", "is": "floor(i / 2)"}, {"id": "q", "is": "floor(g / na)"}, {"id": "s_", "is": "g % na + 0.5 * (q % 2)"}], "path": [["rr * cos((q) * lat) * cos(s_ * 360 / na)", "(q) * lat < 0.01 ? 0.02 : 0.02 + (hd - 0.02) * sin((q) * lat) / sin(74)", "-rr * cos((q) * lat) * sin(s_ * 360 / na)"], ["rr * cos((q + 1) * lat) * cos((s_ + (i % 2 == 0 ? 0.5 : -0.5)) * 360 / na)", "(q + 1) * lat < 0.01 ? 0.02 : 0.02 + (hd - 0.02) * sin((q + 1) * lat) / sin(74)", "-rr * cos((q + 1) * lat) * sin((s_ + (i % 2 == 0 ? 0.5 : -0.5)) * 360 / na)"]], "at": [0, 0, 0], "radius": 0.0165, "count": "form == 1 ? na * nr * 2 : 0", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "q", "is": "floor(i / na)"}, {"id": "s_", "is": "i % na + 0.5 * (q % 2)"}], "path": [["rr * cos((q) * lat) * cos(s_ * 360 / na)", "(q) * lat < 0.01 ? 0.02 : 0.02 + (hd - 0.02) * sin((q) * lat) / sin(74)", "-rr * cos((q) * lat) * sin(s_ * 360 / na)"], ["rr * cos((q) * lat) * cos((s_ + 1) * 360 / na)", "(q) * lat < 0.01 ? 0.02 : 0.02 + (hd - 0.02) * sin((q) * lat) / sin(74)", "-rr * cos((q) * lat) * sin((s_ + 1) * 360 / na)"]], "at": [0, 0, 0], "radius": 0.0165, "count": "form == 1 ? na * (nr + 1) : 0", "material": "colour", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "q", "is": "floor(i / na)"}, {"id": "s_", "is": "i % na + 0.5 * (q % 2)"}], "size": [0.05, 0.05, 0.05], "at": ["rr * cos((q) * lat) * cos(s_ * 360 / na)", "(q) * lat < 0.01 ? 0 : -0.005 + (hd - 0.02) * sin((q) * lat) / sin(74)", "-rr * cos((q) * lat) * sin(s_ * 360 / na)"], "count": "form == 1 ? na * (nr + 1) : 0", "turn": [0, "s_ * 360 / na", 0], "material": "accent", "levels": [0, 0]},
+  {"shape": "tube", "path": [["-(w / 2 - 0.03) * 1.00000", "0.01 + (h - 0.03) * 0.00000", 0], ["-(w / 2 - 0.03) * 0.97815", "0.01 + (h - 0.03) * 0.20791", 0], ["-(w / 2 - 0.03) * 0.91355", "0.01 + (h - 0.03) * 0.40674", 0], ["-(w / 2 - 0.03) * 0.80902", "0.01 + (h - 0.03) * 0.58779", 0], ["-(w / 2 - 0.03) * 0.66913", "0.01 + (h - 0.03) * 0.74314", 0], ["-(w / 2 - 0.03) * 0.50000", "0.01 + (h - 0.03) * 0.86603", 0], ["-(w / 2 - 0.03) * 0.30902", "0.01 + (h - 0.03) * 0.95106", 0], ["-(w / 2 - 0.03) * 0.10453", "0.01 + (h - 0.03) * 0.99452", 0], ["-(w / 2 - 0.03) * -0.10453", "0.01 + (h - 0.03) * 0.99452", 0], ["-(w / 2 - 0.03) * -0.30902", "0.01 + (h - 0.03) * 0.95106", 0], ["-(w / 2 - 0.03) * -0.50000", "0.01 + (h - 0.03) * 0.86603", 0], ["-(w / 2 - 0.03) * -0.66913", "0.01 + (h - 0.03) * 0.74314", 0], ["-(w / 2 - 0.03) * -0.80902", "0.01 + (h - 0.03) * 0.58779", 0], ["-(w / 2 - 0.03) * -0.91355", "0.01 + (h - 0.03) * 0.40674", 0], ["-(w / 2 - 0.03) * -0.97815", "0.01 + (h - 0.03) * 0.20791", 0], ["-(w / 2 - 0.03) * -1.00000", "0.01 + (h - 0.03) * 0.00000", 0]], "at": [0, 0, "(i == 0 ? -1 : 1) * (d / 2 - 0.022)"], "radius": 0.021, "count": "form == 2 ? 2 : 0", "bend": 0.5, "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "av", "is": "180 * (i + 1) / (rungs + 1)"}], "path": [[0, 0, "-d / 2 + 0.022"], [0, 0, "d / 2 - 0.022"]], "at": ["-(w / 2 - 0.03) * cos(av)", "0.01 + (h - 0.03) * sin(av)", 0], "radius": 0.0165, "count": "form == 2 ? rungs : 0", "material": "colour", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "tubes", "name": {"pt": "Tubos", "en": "Tubes"}, "is": "form == 0 ? (nx + 1) * (nz + 1) + ny * (nx + nz + 2) + turret * 8 : form == 1 ? na * (3 * nr + 1) : rungs + 2", "unit": "count"}
+ ],
+ "anchors": [
+  {"id": "hand", "kind": "hand", "at": [0, "h * 0.6", "form == 1 ? w * 0.4 : d / 2"], "face": 180}
+ ]
+}

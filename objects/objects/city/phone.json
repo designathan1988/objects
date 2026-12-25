@@ -1,0 +1,68 @@
+{
+ "id": "phone",
+ "name": {"pt": "Orelhão", "en": "Telephone hood"},
+ "group": "city.street",
+ "place": "ground",
+ "source": "ABNT NBR 9283 (mobiliário urbano); NBR 9050: comandos entre 80 cm e 1,20 m do piso; Medidas de mercado: cúpula de fibra de vidro de 90 cm de diâmetro com o topo a 2,10 m, poste de 76 mm",
+ "box": ["w", "h", "0.92 * q"],
+ "clear": {"front": 0.8},
+ "fixed": "z",
+ "over": 0.03,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.75, "max": 4.2, "step": 0.001, "default": 0.9, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.75, "max": 2.3, "step": 0.001, "default": 2.1, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "stand", "name": {"pt": "Poste", "en": "Post"}, "type": "choice", "default": "one", "options": [{"id": "one", "name": {"pt": "Um para cada cúpula", "en": "One for each hood"}}, {"id": "shared", "name": {"pt": "Um para cada duas", "en": "One for every two"}}], "when": "w >= 1.5 && round(w) % 2 == 0"},
+  {"id": "tray", "name": {"pt": "Prateleira", "en": "Shelf"}, "type": "switch", "default": true},
+  {"id": "body", "name": {"pt": "Cúpula", "en": "Hood"}, "type": "material", "kinds": ["paint", "metal", "plastic"], "default": "plastic_orange"},
+  {"id": "metal", "name": {"pt": "Poste", "en": "Post"}, "type": "material", "kinds": ["metal", "paint"], "default": "lacquer_blue"},
+  {"id": "set", "name": {"pt": "Aparelho", "en": "Telephone"}, "type": "material", "kinds": ["paint", "metal", "plastic"], "default": "graphite"}
+ ],
+ "let": [
+  {"id": "nh", "is": "max(1, round(w / 1))"},
+  {"id": "pitch", "is": "w / nh"},
+  {"id": "q", "is": "min(1, nh > 1 ? (pitch - 0.1) / 0.89 : pitch / 0.89)"},
+  {"id": "share", "is": "nh > 1 && stand == 1 && nh % 2 == 0"},
+  {"id": "posts", "is": "share ? nh / 2 : nh"},
+  {"id": "yc", "is": "h - 0.615 * q"},
+  {"id": "zc", "is": "0.188 * q"},
+  {"id": "zp", "is": "zc - 0.2 * q"},
+  {"id": "yp", "is": "min(1.2, yc - 0.28 * q)"}
+ ],
+ "parts": [
+  {"shape": "lathe", "points": [["0.402 * q", "0 * q"], ["0.428 * q", "0.07 * q"], ["0.444 * q", "0.16 * q"], ["0.446 * q", "0.26 * q"], ["0.43 * q", "0.36 * q"], ["0.395 * q", "0.46 * q"], ["0.335 * q", "0.55 * q"], ["0.25 * q", "0.625 * q"], ["0.14 * q", "0.675 * q"], ["0 * q", "0.695 * q"], ["max(0, 0 * q - 0.014)", "0.695 * q - 0.014"], ["max(0, 0.14 * q - 0.014)", "0.675 * q - 0.014"], ["max(0, 0.25 * q - 0.014)", "0.625 * q - 0.014"], ["max(0, 0.335 * q - 0.014)", "0.55 * q - 0.014"], ["max(0, 0.395 * q - 0.014)", "0.46 * q - 0.000"], ["max(0, 0.43 * q - 0.014)", "0.36 * q - 0.000"], ["max(0, 0.446 * q - 0.014)", "0.26 * q - 0.000"], ["max(0, 0.444 * q - 0.014)", "0.16 * q - 0.000"], ["max(0, 0.428 * q - 0.014)", "0.07 * q - 0.000"], ["max(0, 0.402 * q - 0.014)", "0 * q - 0.000"], ["0.402 * q", 0]], "at": ["-w / 2 + pitch * (i + 0.5)", "yc", "zc"], "count": "nh", "turn": [-50, 0, 0], "material": "body", "levels": [0, 2]},
+  {"shape": "tube", "path": [["0.395 * q * 1.0000", "0.395 * q * 0.0000 * cos(40)", "0.395 * q * 0.0000 * sin(40)"], ["0.395 * q * 0.9749", "0.395 * q * 0.2225 * cos(40)", "0.395 * q * 0.2225 * sin(40)"], ["0.395 * q * 0.9010", "0.395 * q * 0.4339 * cos(40)", "0.395 * q * 0.4339 * sin(40)"], ["0.395 * q * 0.7818", "0.395 * q * 0.6235 * cos(40)", "0.395 * q * 0.6235 * sin(40)"], ["0.395 * q * 0.6235", "0.395 * q * 0.7818 * cos(40)", "0.395 * q * 0.7818 * sin(40)"], ["0.395 * q * 0.4339", "0.395 * q * 0.9010 * cos(40)", "0.395 * q * 0.9010 * sin(40)"], ["0.395 * q * 0.2225", "0.395 * q * 0.9749 * cos(40)", "0.395 * q * 0.9749 * sin(40)"], ["0.395 * q * 0.0000", "0.395 * q * 1.0000 * cos(40)", "0.395 * q * 1.0000 * sin(40)"], ["0.395 * q * -0.2225", "0.395 * q * 0.9749 * cos(40)", "0.395 * q * 0.9749 * sin(40)"], ["0.395 * q * -0.4339", "0.395 * q * 0.9010 * cos(40)", "0.395 * q * 0.9010 * sin(40)"], ["0.395 * q * -0.6235", "0.395 * q * 0.7818 * cos(40)", "0.395 * q * 0.7818 * sin(40)"], ["0.395 * q * -0.7818", "0.395 * q * 0.6235 * cos(40)", "0.395 * q * 0.6235 * sin(40)"], ["0.395 * q * -0.9010", "0.395 * q * 0.4339 * cos(40)", "0.395 * q * 0.4339 * sin(40)"], ["0.395 * q * -0.9749", "0.395 * q * 0.2225 * cos(40)", "0.395 * q * 0.2225 * sin(40)"], ["0.395 * q * -1.0000", "0.395 * q * 0.0000 * cos(40)", "0.395 * q * 0.0000 * sin(40)"], ["0.395 * q * -0.9749", "0.395 * q * -0.2225 * cos(40)", "0.395 * q * -0.2225 * sin(40)"], ["0.395 * q * -0.9010", "0.395 * q * -0.4339 * cos(40)", "0.395 * q * -0.4339 * sin(40)"], ["0.395 * q * -0.7818", "0.395 * q * -0.6235 * cos(40)", "0.395 * q * -0.6235 * sin(40)"], ["0.395 * q * -0.6235", "0.395 * q * -0.7818 * cos(40)", "0.395 * q * -0.7818 * sin(40)"], ["0.395 * q * -0.4339", "0.395 * q * -0.9010 * cos(40)", "0.395 * q * -0.9010 * sin(40)"], ["0.395 * q * -0.2225", "0.395 * q * -0.9749 * cos(40)", "0.395 * q * -0.9749 * sin(40)"], ["0.395 * q * -0.0000", "0.395 * q * -1.0000 * cos(40)", "0.395 * q * -1.0000 * sin(40)"], ["0.395 * q * 0.2225", "0.395 * q * -0.9749 * cos(40)", "0.395 * q * -0.9749 * sin(40)"], ["0.395 * q * 0.4339", "0.395 * q * -0.9010 * cos(40)", "0.395 * q * -0.9010 * sin(40)"], ["0.395 * q * 0.6235", "0.395 * q * -0.7818 * cos(40)", "0.395 * q * -0.7818 * sin(40)"], ["0.395 * q * 0.7818", "0.395 * q * -0.6235 * cos(40)", "0.395 * q * -0.6235 * sin(40)"], ["0.395 * q * 0.9010", "0.395 * q * -0.4339 * cos(40)", "0.395 * q * -0.4339 * sin(40)"], ["0.395 * q * 0.9749", "0.395 * q * -0.2225 * cos(40)", "0.395 * q * -0.2225 * sin(40)"], ["0.395 * q * 1.0000", "0.395 * q * 0.0000 * cos(40)", "0.395 * q * 0.0000 * sin(40)"]], "at": ["-w / 2 + pitch * (i + 0.5)", "yc", "zc"], "radius": 0.011, "count": "nh", "material": "body", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.038, "yc + 0.2 * q", 0.038], "at": ["share ? (i * 2 + 1) * pitch - w / 2 : -w / 2 + pitch * (i + 0.5)", 0, "zp"], "count": "posts", "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.04, 0.02, 0.04], "at": ["share ? (i * 2 + 1) * pitch - w / 2 : -w / 2 + pitch * (i + 0.5)", "yc + 0.2 * q", "zp"], "count": "share ? posts : 0", "round": 0.008, "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [0.22, 0.012, 0.22], "at": ["share ? (k * 2 + 1) * pitch - w / 2 : -w / 2 + pitch * (k + 0.5)", "0", "zp"], "count": "posts", "round": 0.002, "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "floor(i / 4)"}], "size": [0.009, 0.012, 0.009], "at": ["(share ? (k * 2 + 1) * pitch - w / 2 : -w / 2 + pitch * (k + 0.5)) + ((i % 2 == 0 ? -1 : 1) * ((0.22) / 2 - 0.022))", "(0.0115)", "(zp) + ((i % 4 < 2 ? -1 : 1) * ((0.22) / 2 - 0.022))"], "count": "(posts) * 4", "hide": ["bottom"], "material": "galvanised", "levels": [0, 0]},
+  {"shape": "box", "size": [0.05, 0.05, "0.42 * q"], "at": ["-w / 2 + pitch * (i + 0.5)", "yc + 0.14 * q", "zp - 0.21 * q"], "count": "nh", "hide": ["front"], "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.16, 0.16, 0.012], "at": ["-w / 2 + pitch * (i + 0.5)", "yp - 0.08", "zp + 0.043"], "count": "nh", "round": 0.003, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["pitch + 0.05", 0.05, 0.05], "at": ["(i * 2 + 1) * pitch - w / 2", "yp - 0.085", "zp"], "count": "share ? posts : 0", "round": 0.003, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.05, "yc + 0.2 * q - yp + 0.084", 0.05], "at": ["-w / 2 + pitch * (i + 0.5)", "yp - 0.084", "zp"], "count": "share ? nh : 0", "round": 0.003, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.26, 0.4, 0.1], "at": ["-w / 2 + pitch * (i + 0.5)", "yp - 0.2", "zp + 0.099"], "count": "nh", "round": 0.012, "material": "set", "levels": [0, 2]},
+  {"shape": "box", "size": [0.11, 0.035, 0.003], "at": ["-w / 2 + pitch * (i + 0.5) + 0.045", "yp + 0.12", "zp + 0.1505"], "count": "nh", "material": "screen_green", "levels": [0, 1]},
+  {"shape": "box", "size": [0.12, 0.17, 0.003], "at": ["-w / 2 + pitch * (i + 0.5) + 0.045", "yp - 0.07", "zp + 0.1498"], "count": "nh", "round": 0.001, "material": "steel_brushed", "levels": [0, 1]},
+  {"shape": "box", "size": [0.026, 0.022, 0.006], "at": ["-w / 2 + pitch * (floor(i / 12) + 0.5) + 0.045 + (i % 3 - 1) * 0.036", "yp - 0.052 + 0.037 * floor((i % 12) / 3)", "zp + 0.1535"], "count": "nh * 12", "round": 0.0015, "hide": ["back"], "material": "plastic_white", "levels": [0, 0]},
+  {"shape": "box", "size": [0.09, 0.012, 0.006], "at": ["-w / 2 + pitch * (i + 0.5) + 0.045", "yp - 0.12", "zp + 0.151"], "count": "nh", "round": 0.001, "material": "steel_brushed", "levels": [0, 0]},
+  {"shape": "box", "size": [0.07, 0.003, 0.0014], "at": ["-w / 2 + pitch * (i + 0.5) + 0.045", "yp - 0.1155", "zp + 0.1545"], "count": "nh", "hide": ["back"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, -0.095, 0], [0, -0.06, 0.018], [0, 0.06, 0.018], [0, 0.095, 0]], "at": ["-w / 2 + pitch * (i + 0.5) - 0.082", "yp + 0.04", "zp + 0.18"], "radius": 0.014, "count": "nh", "bend": 0.03, "moves": "receiver", "material": "plastic_black", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.026, 0.024, 0.026], "at": ["-w / 2 + pitch * (floor(i / 2) + 0.5) - 0.082", "yp + 0.04 - 0.012 + (i % 2 == 0 ? -1 : 1) * 0.095", "zp + 0.17"], "count": "nh * 2", "turn": [90, 0, 0], "round": 0.005, "moves": "receiver", "material": "plastic_black", "levels": [0, 1]},
+  {"shape": "box", "size": [0.03, 0.03, 0.022], "at": ["-w / 2 + pitch * (i + 0.5) - 0.082", "yp + 0.025", "zp + 0.158"], "count": "nh", "round": 0.003, "material": "steel_brushed", "levels": [0, 0]},
+  {"shape": "tube", "path": [[-0.082, -0.075, 0.17], [-0.088, -0.17, 0.175], [-0.05, -0.27, 0.15], [0.01, -0.255, 0.12], [0.03, -0.195, 0.1]], "at": ["-w / 2 + pitch * (i + 0.5)", "yp", "zp"], "radius": 0.0045, "count": "nh", "bend": 0.06, "material": "rubber", "levels": [0, 0]},
+  {"shape": "box", "size": [0.34, 0.02, 0.2], "at": ["-w / 2 + pitch * (i + 0.5)", "yp - 0.36", "zp + 0.13"], "count": "tray ? nh : 0", "round": 0.006, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.04, 0.02, 0.08], "at": ["-w / 2 + pitch * (i + 0.5)", "yp - 0.379", "zp + 0.07"], "count": "tray ? nh : 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.05, 0.3, 0.062], "at": ["-w / 2 + pitch * (i + 0.5)", "yp - 0.38", "zp"], "count": "tray && share ? nh : 0", "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": [0.24, 0.022, 0.16], "at": ["-w / 2 + pitch * (i + 0.5)", "yp - 0.3395", "zp + 0.13"], "count": "tray ? nh : 0", "when": "rand(i + 5) > 0.5", "turn": [0, "8 * rand(i) - 4", 0], "round": 0.002, "material": ["paper_white", "label_cream"], "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "receiver", "name": {"pt": "Fone", "en": "Receiver"}, "kind": "slide", "axis": [-0.2, 0.4, 0.9], "each": "nh", "open": 0.28, "seconds": 0.6, "say": {"pt": ["Atender", "Desligar"], "en": ["Pick up", "Hang up"]}}
+ ],
+ "anchors": [
+  {"id": "call", "kind": "stand", "at": ["-w / 2 + pitch * (i + 0.5)", 0, "zp + 0.62"], "face": 180, "count": "nh"},
+  {"id": "keys", "kind": "hand", "at": ["-w / 2 + pitch * (i + 0.5)", "yp", "zp + 0.16"], "face": 180, "count": "nh"}
+ ],
+ "facts": [
+  {"id": "phones", "name": {"pt": "Aparelhos", "en": "Telephones"}, "is": "nh", "unit": "count"}
+ ]
+}

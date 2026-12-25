@@ -1,0 +1,71 @@
+{
+ "id": "slide",
+ "name": {"pt": "Escorregador", "en": "Slide"},
+ "group": "city.park",
+ "place": "ground",
+ "source": "ABNT NBR 16071 (parques infantis), em linhas gerais: guarda a partir de 60 cm de altura, vãos que não prendem a cabeça (menos de 8,9 cm ou mais de 23 cm). Escorregador: inclinação média de até 40 graus, laterais de 15 a 20 cm, saída plana a 25 a 35 cm do chão, pista de 45 a 55 cm, degraus a cada 24 cm",
+ "box": ["w", "h + 0.86", "dd"],
+ "clear": {"front": 2, "back": 1},
+ "over": "lane / 2 + 0.01",
+ "params": [
+  {"id": "w", "name": {"pt": "Largura (uma pista a cada 60 cm)", "en": "Width (a lane every 60 cm)"}, "type": "length", "unit": "m", "min": 0.5, "max": 2.4, "step": 0.001, "default": 0.6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura da plataforma", "en": "Platform height"}, "type": "length", "unit": "m", "min": 0.8, "max": 3, "step": 0.001, "default": 1.5, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 2.4, "max": 9, "step": 0.001, "default": 4.1, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "form", "name": {"pt": "Pista", "en": "Chute"}, "type": "choice", "default": "straight", "options": [{"id": "straight", "name": {"pt": "Reta", "en": "Straight"}}, {"id": "wavy", "name": {"pt": "Ondulada", "en": "Wavy"}}]},
+  {"id": "panels", "name": {"pt": "Painéis na plataforma", "en": "Panels at the platform"}, "type": "switch", "default": true},
+  {"id": "metal", "name": {"pt": "Estrutura", "en": "Frame"}, "type": "material", "kinds": ["paint", "metal", "wood"], "default": "lacquer_blue"},
+  {"id": "colour", "name": {"pt": "Pista", "en": "Chute"}, "type": "material", "kinds": ["plastic", "metal", "paint"], "default": "plastic_yellow"},
+  {"id": "accent", "name": {"pt": "Painéis e tampas", "en": "Panels and caps"}, "type": "material", "kinds": ["plastic", "paint", "wood"], "default": "plastic_red"}
+ ],
+ "let": [
+  {"id": "lanes", "is": "max(1, round((w + 0.08) / 0.62))"},
+  {"id": "lane", "is": "w / lanes"},
+  {"id": "xl", "is": "w / 2 - 0.0255"},
+  {"id": "ladder", "is": "h * 0.34 + 0.05"},
+  {"id": "yt", "is": "h - 0.026"},
+  {"id": "lo", "is": "0.26"},
+  {"id": "dd", "is": "max(d, ladder + 1.3 + (yt - lo) / 0.8)"},
+  {"id": "zs", "is": "-dd / 2 + 0.025"},
+  {"id": "z0", "is": "zs + ladder"},
+  {"id": "z1", "is": "z0 + 0.6"},
+  {"id": "zb", "is": "z1 + 0.14"},
+  {"id": "zc", "is": "dd / 2 - 0.48"},
+  {"id": "waves", "is": "form == 1 ? max(1, round((zc - zb) / 1.5)) : 1"},
+  {"id": "amp", "is": "form == 1 ? 0.14 * (yt - lo) / waves : 0"},
+  {"id": "props", "is": "max(1, floor((zc - zb) / 1.5))"},
+  {"id": "strings", "is": "max(2, ceil(w / 1.1) + 1)"},
+  {"id": "risers", "is": "max(2, ceil(h / 0.25) - 1)"}
+ ],
+ "parts": [
+  {"shape": "tube", "points": [["-(lane / 2 - 0.004)", 0, 0.03], ["lane / 2 - 0.004", 0, 0.03], ["lane / 2 - 0.004", 0.2, 0.012], ["(lane / 2 - 0.004) - 0.026", 0.2, 0.012], ["(lane / 2 - 0.004) - 0.026", 0.026], ["-(lane / 2 - 0.004) + 0.026", 0.026], ["-(lane / 2 - 0.004) + 0.026", 0.2, 0.012], ["-(lane / 2 - 0.004)", 0.2, 0.012]], "path": [["0", "yt", "z1 + 0.004"], ["0", "yt", "z1 + 0.14"], ["0", "yt - (yt - lo) * 0.08333 + amp * sin(30.0000 * waves)", "zb + (zc - zb) * 0.08333"], ["0", "yt - (yt - lo) * 0.16667 + amp * sin(60.0000 * waves)", "zb + (zc - zb) * 0.16667"], ["0", "yt - (yt - lo) * 0.25000 + amp * sin(90.0000 * waves)", "zb + (zc - zb) * 0.25000"], ["0", "yt - (yt - lo) * 0.33333 + amp * sin(120.0000 * waves)", "zb + (zc - zb) * 0.33333"], ["0", "yt - (yt - lo) * 0.41667 + amp * sin(150.0000 * waves)", "zb + (zc - zb) * 0.41667"], ["0", "yt - (yt - lo) * 0.50000 + amp * sin(180.0000 * waves)", "zb + (zc - zb) * 0.50000"], ["0", "yt - (yt - lo) * 0.58333 + amp * sin(210.0000 * waves)", "zb + (zc - zb) * 0.58333"], ["0", "yt - (yt - lo) * 0.66667 + amp * sin(240.0000 * waves)", "zb + (zc - zb) * 0.66667"], ["0", "yt - (yt - lo) * 0.75000 + amp * sin(270.0000 * waves)", "zb + (zc - zb) * 0.75000"], ["0", "yt - (yt - lo) * 0.83333 + amp * sin(300.0000 * waves)", "zb + (zc - zb) * 0.83333"], ["0", "yt - (yt - lo) * 0.91667 + amp * sin(330.0000 * waves)", "zb + (zc - zb) * 0.91667"], ["0", "lo", "zc"], ["0", "lo - 0.02", "dd / 2 - 0.005"]], "at": ["-w / 2 + lane * (i + 0.5)", 0, 0], "bend": 0.32, "count": "lanes", "material": "colour", "levels": [0, 1]},
+  {"shape": "tube", "path": [["0", "yt", "z1 + 0.004"], ["0", "yt - (yt - lo) * 0.08333 + amp * sin(30.0000 * waves)", "zb + (zc - zb) * 0.08333"], ["0", "yt - (yt - lo) * 0.25000 + amp * sin(90.0000 * waves)", "zb + (zc - zb) * 0.25000"], ["0", "yt - (yt - lo) * 0.41667 + amp * sin(150.0000 * waves)", "zb + (zc - zb) * 0.41667"], ["0", "yt - (yt - lo) * 0.58333 + amp * sin(210.0000 * waves)", "zb + (zc - zb) * 0.58333"], ["0", "yt - (yt - lo) * 0.75000 + amp * sin(270.0000 * waves)", "zb + (zc - zb) * 0.75000"], ["0", "yt - (yt - lo) * 0.91667 + amp * sin(330.0000 * waves)", "zb + (zc - zb) * 0.91667"], ["0", "lo - 0.02", "dd / 2 - 0.005"], ["0", "lo - 0.02", "dd / 2 - 0.005"]], "at": ["-w / 2 + lane * (i + 0.5)", 0.07, 0], "radius": "lane / 2 - 0.004", "section": "flat", "thick": 0.14, "count": "lanes", "material": "colour", "levels": [2, 2]},
+  {"shape": "tube", "let": [{"id": "q", "is": "floor(i / 2)"}, {"id": "t", "is": "(q + 1) / (props + 1)"}, {"id": "zk", "is": "q == props ? dd / 2 - 0.3 : zb + (zc - zb) * t"}, {"id": "yk", "is": "q == props ? lo - 0.01 : yt - (yt - lo) * t + amp * sin(360 * t * waves)"}], "path": [["(i % 2 == 0 ? -1 : 1) * xl", 0.005, "zk"], ["(i % 2 == 0 ? -1 : 1) * xl", "yk - 0.028", "zk"]], "at": [0, 0, 0], "radius": 0.024, "count": "(props + 1) * 2", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "t", "is": "(i + 1) / (props + 1)"}, {"id": "zk", "is": "i == props ? dd / 2 - 0.3 : zb + (zc - zb) * t"}, {"id": "yk", "is": "i == props ? lo - 0.01 : yt - (yt - lo) * t + amp * sin(360 * t * waves)"}], "path": [["-xl", "yk - 0.028", "zk"], ["xl", "yk - 0.028", "zk"]], "at": [0, 0, 0], "radius": 0.024, "count": "props + 1", "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "j", "is": "i"}, {"id": "q", "is": "floor(j / 2)"}, {"id": "xq", "is": "(j % 2 == 0 ? -1 : 1) * xl"}, {"id": "zk", "is": "q == props ? dd / 2 - 0.3 : zb + (zc - zb) * (q + 1) / (props + 1)"}], "size": [0.06, 0.01, 0.06], "at": ["xq", 0, "zk"], "count": "(props + 1) * 2", "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "j", "is": "floor(i / 4)"}, {"id": "q", "is": "floor(j / 2)"}, {"id": "xq", "is": "(j % 2 == 0 ? -1 : 1) * xl"}, {"id": "zk", "is": "q == props ? dd / 2 - 0.3 : zb + (zc - zb) * (q + 1) / (props + 1)"}], "size": [0.008, 0.012, 0.008], "at": ["xq + 0.042 * cos(i * 90 + 45)", 0.01, "zk + 0.042 * sin(i * 90 + 45)"], "count": "((props + 1) * 2) * 4", "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.102", 0.045, "z1 - z0"], "at": [0, "h - 0.045", "(z0 + z1) / 2"], "round": 0.003, "material": "steel_tread", "levels": [0, 2]},
+  {"shape": "tube", "path": [["(i % 2 == 0 ? -1 : 1) * xl", 0.005, "i < 2 ? z0 + 0.025 : z1 - 0.025"], ["(i % 2 == 0 ? -1 : 1) * xl", "h + 0.84", "i < 2 ? z0 + 0.025 : z1 - 0.025"]], "at": [0, 0, 0], "radius": 0.024, "count": 4, "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.028, 0.03, 0.028], "at": ["(i % 2 == 0 ? -1 : 1) * xl", "h + 0.83", "i < 2 ? z0 + 0.025 : z1 - 0.025"], "count": 4, "round": 0.008, "material": "accent", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "j", "is": "i"}, {"id": "xq", "is": "(j % 2 == 0 ? -1 : 1) * xl"}, {"id": "zk", "is": "j < 2 ? z0 + 0.025 : z1 - 0.025"}], "size": [0.06, 0.01, 0.06], "at": ["xq", 0, "zk"], "count": 4, "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "j", "is": "floor(i / 4)"}, {"id": "xq", "is": "(j % 2 == 0 ? -1 : 1) * xl"}, {"id": "zk", "is": "j < 2 ? z0 + 0.025 : z1 - 0.025"}], "size": [0.008, 0.012, 0.008], "at": ["xq + 0.042 * cos(i * 90 + 45)", 0.01, "zk + 0.042 * sin(i * 90 + 45)"], "count": "(4) * 4", "material": "steel", "levels": [0, 0]},
+  {"shape": "tube", "path": [["-xl", "h + 0.76", "z1 - 0.025"], ["xl", "h + 0.76", "z1 - 0.025"]], "at": [0, 0, 0], "radius": 0.02, "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [["(i == 0 ? -1 : 1) * xl", "h + 0.76", "z0 + 0.025"], ["(i == 0 ? -1 : 1) * xl", "h + 0.76", "z1 - 0.025"]], "at": [0, 0, 0], "radius": 0.02, "count": 2, "material": "metal", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.016], "points": [["z0 + 0.055", 0.07, 0.03], ["z1 - 0.055", 0.07, 0.03], ["z1 - 0.055", 0.72, 0.03], ["z0 + 0.055", 0.72, 0.03]], "at": ["(i == 0 ? -1 : 1) * xl", "h", 0], "turn": [0, -90, 0], "count": "panels ? 2 : 0", "round": 0.003, "holes": [[["(z0 + z1) / 2 - 0.12", 0.3, 0.12], ["(z0 + z1) / 2 + 0.12", 0.3, 0.12], ["(z0 + z1) / 2 + 0.12", 0.54, 0.12], ["(z0 + z1) / 2 - 0.12", 0.54, 0.12]]], "material": "accent", "levels": [0, 1]},
+  {"shape": "box", "size": [0.016, 0.65, 0.49], "at": ["(i == 0 ? -1 : 1) * xl", "h + 0.07", "(z0 + z1) / 2"], "count": "panels ? 2 : 0", "material": "accent", "levels": [2, 2]},
+  {"shape": "tube", "path": [[0, "h + 0.05", 0], [0, "h + 0.75", 0]], "at": ["(i % 2 == 0 ? -1 : 1) * xl", 0, "z0 + 0.025 + (z1 - z0 - 0.05) * (floor(i / 2) + 1) / 7"], "radius": 0.0085, "count": "panels ? 0 : 12", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [["(i == 0 ? -1 : 1) * xl", "h + 0.05", "z0 + 0.025"], ["(i == 0 ? -1 : 1) * xl", "h + 0.05", "z1 - 0.025"]], "at": [0, 0, 0], "radius": 0.014, "count": "panels ? 0 : 2", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "xs", "is": "-xl + 2 * xl * i / (strings - 1)"}], "path": [["xs", 0.005, "zs"], ["xs", "h + 0.02", "z0 - 0.05"], ["xs", "h + 0.68", "z0 - 0.05"], ["xs", "h + 0.68", "z0 + 0.025"]], "at": [0, 0, 0], "radius": 0.021, "count": "strings", "when": "i == 0 || i == strings - 1", "bend": 0.07, "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [["-xl + 2 * xl * (i + 1) / (strings - 1)", 0.005, "zs"], ["-xl + 2 * xl * (i + 1) / (strings - 1)", "h - 0.05", "z0 - 0.05 - 0.07 * ladder / h"], ["-xl + 2 * xl * (i + 1) / (strings - 1)", "h - 0.03", "z0 + 0.02"]], "at": [0, 0, 0], "radius": 0.021, "count": "strings - 2", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["2 * xl - 0.04", 0.028, 0.13], "at": [0, "h * (i + 1) / (risers + 1) - 0.014", "zs + (ladder - 0.05) * (i + 1) / (risers + 1) + 0.02"], "count": "risers", "round": 0.003, "hide": ["left", "right"], "material": "steel_tread", "levels": [0, 2]}
+ ],
+ "anchors": [
+  {"id": "top", "kind": "stand", "at": [0, "h", "(z0 + z1) / 2"], "face": 0},
+  {"id": "seat", "kind": "sit", "at": ["-w / 2 + lane * (i + 0.5)", "h", "z1 + 0.1"], "face": 0, "count": "lanes"},
+  {"id": "out", "kind": "stand", "at": [0, 0, "dd / 2 + 0.4"], "face": 0}
+ ],
+ "facts": [
+  {"id": "slope", "name": {"pt": "Inclinação média", "en": "Mean slope"}, "is": "atan2(yt - lo, zc - zb)", "unit": "deg"},
+  {"id": "lanes", "name": {"pt": "Pistas", "en": "Lanes"}, "is": "lanes", "unit": "count"},
+  {"id": "steps", "name": {"pt": "Degraus", "en": "Steps"}, "is": "risers", "unit": "count"}
+ ]
+}

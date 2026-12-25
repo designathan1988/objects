@@ -1,0 +1,72 @@
+{
+ "id": "park_pergola",
+ "name": {"pt": "Pergolado de parque", "en": "Park pergola"},
+ "group": "city.park",
+ "place": "ground",
+ "source": "Medidas de mercado: pergolado de 2,40 a 3,60 m de largura, pilar a cada 2,40 a 3,00 m, pé-direito de 2,40 m, vigas duplas de 5 por 18 cm, caibros de 5 por 15 cm a cada 45 cm, bancos a 45 cm",
+ "box": ["w", "h", "d"],
+ "clear": {"left": 0.8, "right": 0.8},
+ "over": 0.65,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 2.4, "max": 20, "step": 0.001, "default": 6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 1.8, "max": 4.5, "step": 0.001, "default": 2.8, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 2.4, "max": 3.6, "step": 0.001, "default": 2.75, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "post", "name": {"pt": "Pilares", "en": "Posts"}, "type": "choice", "default": "pillar", "options": [{"id": "pillar", "name": {"pt": "Pilar de pedra", "en": "Stone pillar"}}, {"id": "timber", "name": {"pt": "Madeira", "en": "Timber"}}, {"id": "steel", "name": {"pt": "Tubo de aço", "en": "Steel tube"}}]},
+  {"id": "bench", "name": {"pt": "Bancos", "en": "Benches"}, "type": "choice", "default": "one", "options": [{"id": "none", "name": {"pt": "Sem", "en": "None"}}, {"id": "one", "name": {"pt": "De um lado", "en": "One side"}}, {"id": "both", "name": {"pt": "Dos dois lados", "en": "Both sides"}}]},
+  {"id": "dense", "name": {"pt": "Trepadeira", "en": "Climbing plant"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.75},
+  {"id": "wood", "name": {"pt": "Vigas e bancos", "en": "Beams and benches"}, "type": "material", "kinds": ["wood", "paint"], "default": "teak"},
+  {"id": "stone", "name": {"pt": "Pilares", "en": "Pillars"}, "type": "material", "kinds": ["masonry", "stone", "wall"], "default": "brick_red", "when": "post == 0"},
+  {"id": "metal", "name": {"pt": "Tubos", "en": "Tubes"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite", "when": "post == 2"},
+  {"id": "flower", "name": {"pt": "Flores", "en": "Flowers"}, "type": "material", "kinds": ["flower"], "default": "flower_pink", "when": "dense > 0"}
+ ],
+ "let": [
+  {"id": "bays", "is": "max(1, round((w - 0.84) / 2.6))"},
+  {"id": "zp", "is": "d / 2 - 0.36"},
+  {"id": "yb", "is": "h - 0.37"},
+  {"id": "hp", "is": "yb - 0.16"},
+  {"id": "rafters", "is": "max(4, round(w / 0.45) + 1)"},
+  {"id": "battens", "is": "max(3, round((d - 0.44) / 0.4) + 1)"},
+  {"id": "stems", "is": "min(4, floor(bays / 2) + 1)"},
+  {"id": "reach_", "is": "post == 0 ? 0.2 : post == 1 ? 0.075 : 0.045"},
+  {"id": "lb", "is": "(w - 0.84) / bays - (post == 0 ? 0.42 : 0.24)"},
+  {"id": "seats", "is": "floor(lb / 0.6)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": [0.34, "hp", 0.34], "at": ["(-w / 2 + 0.42 + (w - 0.84) * (floor(i / 2)) / bays)", 0, "(i % 2 == 0 ? -1 : 1) * zp"], "count": "post == 0 ? (bays + 1) * 2 : 0", "hide": ["bottom", "top"], "joined": true, "round": 0.004, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": [0.4, 0.07, 0.4], "at": ["(-w / 2 + 0.42 + (w - 0.84) * (floor(i / 2)) / bays)", "hp - 0.001", "(i % 2 == 0 ? -1 : 1) * zp"], "count": "post == 0 ? (bays + 1) * 2 : 0", "round": 0.008, "material": "concrete_fair", "levels": [0, 1]},
+  {"shape": "box", "size": [0.4, 0.14, 0.4], "at": ["(-w / 2 + 0.42 + (w - 0.84) * (floor(i / 2)) / bays)", 0, "(i % 2 == 0 ? -1 : 1) * zp"], "count": "post == 0 ? (bays + 1) * 2 : 0", "round": 0.008, "material": "concrete_fair", "levels": [0, 1]},
+  {"shape": "box", "size": [0.1, "yb - hp - 0.079", 0.08], "at": ["(-w / 2 + 0.42 + (w - 0.84) * (floor(i / 2)) / bays)", "hp + 0.069", "(i % 2 == 0 ? -1 : 1) * zp"], "count": "post == 0 ? (bays + 1) * 2 : 0", "material": "graphite", "levels": [0, 1]},
+  {"shape": "box", "size": [0.3, "yb - hp + 0.02", 0.3], "at": ["(-w / 2 + 0.42 + (w - 0.84) * (floor(i / 2)) / bays)", "hp - 0.01", "(i % 2 == 0 ? -1 : 1) * zp"], "count": "post == 0 ? (bays + 1) * 2 : 0", "hide": ["top", "bottom"], "material": "concrete_fair", "levels": [2, 2]},
+  {"shape": "box", "size": [0.13, 0.012, 0.2], "at": ["(-w / 2 + 0.42 + (w - 0.84) * (floor(i / 2)) / bays)", "yb - 0.0115", "(i % 2 == 0 ? -1 : 1) * zp"], "count": "post == 0 ? (bays + 1) * 2 : 0", "material": "graphite", "levels": [0, 1]},
+  {"shape": "box", "size": [0.15, "yb + 0.18 - 0.03", 0.079], "at": ["(-w / 2 + 0.42 + (w - 0.84) * (floor(i / 2)) / bays)", 0.03, "(i % 2 == 0 ? -1 : 1) * zp"], "count": "post == 1 ? (bays + 1) * 2 : 0", "round": 0.005, "grain": "y", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": [0.17, 0.12, 0.11], "at": ["(-w / 2 + 0.42 + (w - 0.84) * (floor(i / 2)) / bays)", 0, "(i % 2 == 0 ? -1 : 1) * zp"], "count": "post == 1 ? (bays + 1) * 2 : 0", "round": 0.003, "material": "graphite", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.041, "yb + 0.17", 0.041], "at": ["(-w / 2 + 0.42 + (w - 0.84) * (floor(i / 2)) / bays)", 0, "(i % 2 == 0 ? -1 : 1) * zp"], "count": "post == 2 ? (bays + 1) * 2 : 0", "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.1, 0.012, 0.1], "at": ["(-w / 2 + 0.42 + (w - 0.84) * (floor(i / 2)) / bays)", 0, "(i % 2 == 0 ? -1 : 1) * zp"], "count": "post == 2 ? (bays + 1) * 2 : 0", "round": 0.003, "material": "metal", "levels": [0, 0]},
+  {"shape": "tube", "let": [{"id": "e_", "is": "(i % 2 == 0 ? -1 : 1)"}], "path": [["(-w / 2 + 0.42 + (w - 0.84) * (bays * (e_ > 0)) / bays) - e_ * 0.05", "yb - 0.5", 0], ["(-w / 2 + 0.42 + (w - 0.84) * (bays * (e_ > 0)) / bays) - e_ * 0.55", "yb + 0.03", 0]], "at": [0, 0, "(i < 2 ? -1 : 1) * zp"], "radius": 0.028, "section": "square", "count": "post == 1 ? 4 : 0", "material": "wood", "levels": [0, 1]},
+  {"shape": "prism", "size": ["w - 0.06"], "points": [["-0.025", 0], ["0.025", 0], ["0.025", 0.18], ["-0.025", 0.18]], "at": [0, "yb", "(i < 2 ? -1 : 1) * zp + (i % 2 == 0 ? -1 : 1) * 0.066"], "turn": [0, -90, 0], "count": 4, "round": 0.004, "grain": "z", "material": "wood", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.05], "points": [["-d / 2 + 0.16", 0.0], ["d / 2 - 0.16", 0.0], ["d / 2 - 0.05", 0.045], ["d / 2", 0.1], ["d / 2", 0.15], ["-d / 2", 0.15], ["-d / 2", 0.1], ["-d / 2 + 0.05", 0.045]], "at": ["-w / 2 + 0.08 + (w - 0.16) * i / (rafters - 1)", "yb + 0.1805", 0], "turn": [0, -90, 0], "count": "rafters", "round": "rafters > 40 ? 0 : 0.004", "grain": "x", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": [0.07, 0.15, "d"], "at": ["-w / 2 + 0.08 + (w - 0.16) * i / (ceil(rafters / 2) - 1)", "yb + 0.181", 0], "count": "ceil(rafters / 2)", "hide": ["top"], "material": "wood", "levels": [2, 2]},
+  {"shape": "box", "size": ["w", 0.03, 0.04], "at": [0, "yb + 0.331", "-d / 2 + 0.22 + (d - 0.44) * i / (battens - 1)"], "count": "battens", "grain": "x", "material": "wood", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.01, 0.2, 0.01], "at": ["(-w / 2 + 0.42 + (w - 0.84) * (floor(i / 4)) / bays)", "yb + (i % 2 == 0 ? 0.03 : 0.12) - 0.1", "(i % 4 < 2 ? -1 : 1) * zp"], "count": "bays <= 5 ? (bays + 1) * 4 : 0", "turn": [90, 0, 0], "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "q", "is": "i"}], "size": ["lb", 0.036, 0.105], "at": ["(-w / 2 + 0.42 + (w - 0.84) * (floor(q / 4) % bays + 0.5) / bays)", 0.414, "(q >= bays * 4 ? 1 : -1) * (zp + (q % 4 - 1.5) * 0.115)"], "count": "bench * bays * 4", "round": "bays > 5 ? 0 : 0.005", "grain": "x", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": [0.07, 0.36, 0.4], "at": ["(-w / 2 + 0.42 + (w - 0.84) * (floor(floor(i / 2) % bays) + 0.5) / bays) + (i % 2 == 0 ? -1 : 1) * (lb / 2 - 0.3)", 0, "(i >= bays * 2 ? 1 : -1) * zp"], "count": "bench * bays * 2", "round": 0.008, "material": "concrete_fair", "levels": [0, 1]},
+  {"shape": "box", "size": [0.05, 0.055, 0.42], "at": ["(-w / 2 + 0.42 + (w - 0.84) * (floor(floor(i / 2) % bays) + 0.5) / bays) + (i % 2 == 0 ? -1 : 1) * (lb / 2 - 0.3)", 0.3595, "(i >= bays * 2 ? 1 : -1) * zp"], "count": "bench * bays * 2", "hide": ["top"], "material": "wood", "levels": [0, 0]},
+  {"shape": "tube", "let": [{"id": "c_", "is": "(i % 2 == 0 ? 1 : -1)"}], "path": [[0.02, 0, "0"], ["0.09 * c_", "yb * 0.25", "0.03"], ["-0.06 * c_", "yb * 0.5", "0"], ["0.08 * c_", "yb * 0.75", "0.03"], [0.0, "yb + 0.3", "0"], ["0.3 * c_", "yb + 0.39", "-((0) + 0.3)"]], "at": ["(-w / 2 + 0.42 + (w - 0.84) * (i * 2) / bays) + reach_ * 0.72", 0, "(i % 2 == 0 ? 1 : -1) * (zp + reach_ + 0.02)"], "radius": 0.02, "count": "dense > 0 ? stems : 0", "bend": 0.25, "material": "bark", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "c_", "is": "(i % 2 == 0 ? 1 : -1)"}], "path": [[0.02, 0, "0.045"], ["0.09 * c_", "yb * 0.25", "0.01"], ["-0.06 * c_", "yb * 0.5", "0.045"], ["0.08 * c_", "yb * 0.75", "0.01"], [0.0, "yb + 0.3", "0.045"], ["0.3 * c_", "yb + 0.39", "-((0.045) + 0.3)"]], "at": ["(-w / 2 + 0.42 + (w - 0.84) * (i * 2) / bays) + reach_ * 0.72", 0, "(i % 2 == 0 ? 1 : -1) * (zp + reach_ + 0.02)"], "radius": 0.013, "count": "dense > 0 ? stems : 0", "bend": 0.25, "material": "bark", "levels": [0, 1]},
+  {"shape": "card", "let": [{"id": "s_", "is": "(0.75) * clamp(sqrt(w * d / 16), 1, 1.3) * (0.75 + 0.5 * rand(i * 7))"}, {"id": "ya_", "is": "360 * rand(i * 7 + 5)"}], "size": ["s_", "s_"], "at": ["(w - s_) * (rand(i * 7 + 1) - 0.5) + s_ / 2 * sin(ya_)", "yb + 0.4 + 0.12 * rand(i * 7 + 2)", "(rand(i * 7 + 3) - 0.5) * max(0.4, d + 0.1 - s_) + s_ / 2 * cos(ya_)"], "count": "round(dense * min(150, w * d * 9))", "turn": ["-90 + 24 * (rand(i * 7 + 4) - 0.35)", "ya_", 0], "picture": "clump", "material": "leaf", "levels": [0, 1]},
+  {"shape": "card", "let": [{"id": "s_", "is": "(1.1) * clamp(sqrt(w * d / 16), 1, 1.3) * (0.75 + 0.5 * rand(i * 7))"}, {"id": "ya_", "is": "360 * rand(i * 7 + 5)"}], "size": ["s_", "s_"], "at": ["(w - s_) * (rand(i * 7 + 1) - 0.5) + s_ / 2 * sin(ya_)", "yb + 0.4 + 0.12 * rand(i * 7 + 2)", "(rand(i * 7 + 3) - 0.5) * max(0.4, d + 0.1 - s_) + s_ / 2 * cos(ya_)"], "count": "round(dense * min(40, w * d * 2.6))", "turn": ["-90 + 24 * (rand(i * 7 + 4) - 0.35)", "ya_", 0], "picture": "clump", "material": "leaf", "levels": [2, 2]},
+  {"shape": "card", "let": [{"id": "e_", "is": "(i % 2 == 0 ? -1 : 1)"}], "size": ["0.34 + 0.2 * rand(i * 5)", "0.4 + 0.45 * rand(i * 5 + 1)"], "at": ["(rand(i * 5 + 2) - 0.5) * (w - 0.3)", "yb + 0.38", "e_ * (d / 2 - 0.03 - 0.25 * rand(i * 5 + 4))"], "count": "round(dense * min(75, w * 9))", "turn": ["e_ * (168 + 14 * rand(i * 5 + 3))", "40 * (rand(i * 5 + 6) - 0.5)", 0], "picture": "vine", "material": "leaf_lime", "levels": [0, 1]},
+  {"shape": "card", "let": [{"id": "p_", "is": "floor(i / 9)"}, {"id": "c_", "is": "(p_ % 2 == 0 ? 1 : -1)"}], "size": ["0.3 + 0.16 * rand(i * 6)", "0.3 + 0.16 * rand(i * 6)"], "at": ["(-w / 2 + 0.42 + (w - 0.84) * (min(p_, stems - 1) * 2) / bays) + reach_ * 0.72 + 0.16 * (rand(i * 6 + 1) - 0.5)", "0.25 + (yb - 0.1) * ((i % 9) + rand(i * 6 + 2)) / 9", "c_ * (zp + reach_ + 0.04 + 0.05 * rand(i * 6 + 3))"], "count": "round(dense * stems * 9)", "turn": ["-12 - 10 * rand(i * 6 + 4)", "(c_ > 0 ? 0 : 180) + 50 * (rand(i * 6 + 5) - 0.5)", 0], "picture": "clump", "material": "leaf", "levels": [0, 1]},
+  {"shape": "card", "let": [{"id": "o_", "is": "rand(i * 5 + 302)"}, {"id": "e_", "is": "(i % 2 == 0 ? -1 : 1)"}], "size": ["0.13 + 0.12 * rand(i * 5 + 300)", "0.13 + 0.12 * rand(i * 5 + 300)"], "at": ["-w / 2 + 0.2 + (w - 0.4) * rand(i * 5 + 301)", "o_ < 0.5 ? yb + 0.5 + 0.08 * rand(i * 5 + 303) : yb + 0.1 + 0.3 * rand(i * 5 + 303)", "o_ < 0.5 ? (rand(i * 5 + 304) - 0.5) * (d - 0.4) : e_ * (d / 2 + 0.02 + 0.05 * rand(i * 5 + 304))"], "count": "round(dense * min(50, w * d * 3.4))", "turn": ["o_ < 0.5 ? -62 - 20 * o_ : -14", "o_ < 0.5 ? 0 : e_ > 0 ? 0 : 180", 0], "picture": "clump", "material": "flower", "levels": [0, 1]}
+ ],
+ "anchors": [
+  {"id": "seat", "kind": "sit", "at": ["(-w / 2 + 0.42 + (w - 0.84) * (floor(i / seats) % bays + 0.5) / bays) + lb * ((i % max(1, seats) + 0.5) / max(1, seats) - 0.5)", 0.45, "(i >= bays * seats ? 1 : -1) * zp"], "face": "i >= bays * seats ? 180 : 0", "count": "bench * bays * seats"},
+  {"id": "way", "kind": "walk", "at": [0, 0, 0], "face": 90}
+ ],
+ "facts": [
+  {"id": "bays", "name": {"pt": "Vãos", "en": "Bays"}, "is": "bays", "unit": "count"},
+  {"id": "seats", "name": {"pt": "Lugares", "en": "Seats"}, "is": "bench * bays * seats", "unit": "count"},
+  {"id": "clear", "name": {"pt": "Altura livre", "en": "Clear height"}, "is": "yb", "unit": "m"}
+ ]
+}

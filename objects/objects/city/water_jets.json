@@ -1,0 +1,55 @@
+{
+ "id": "water_jets",
+ "name": {"pt": "Jatos de água", "en": "Water jets"},
+ "group": "city.park",
+ "place": "ground",
+ "source": "Medidas de mercado: fonte seca: bicos no piso a cada 1,00 a 1,50 m, jatos de 0,40 a 2,50 m, grelha de inox de 30 cm, piso antiderrapante com caimento de 1%, luz em anel de LED em cada bico",
+ "box": ["w", "0.04 + h", "d"],
+ "clear": {"front": 1, "back": 1},
+ "over": 0.03,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1.5, "max": 15, "step": 0.001, "default": 6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 1.5, "max": 15, "step": 0.001, "default": 4.2, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do maior jato", "en": "Height of the tallest jet"}, "type": "length", "unit": "m", "min": 0.5, "max": 4, "step": 0.001, "default": 1.8, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "gap", "name": {"pt": "Distância entre bicos", "en": "Nozzle spacing"}, "type": "length", "unit": "m", "min": 0.9, "max": 2, "step": 0.05, "default": 1.2},
+  {"id": "play", "name": {"pt": "Desenho", "en": "Pattern"}, "type": "choice", "default": "chance", "options": [{"id": "chance", "name": {"pt": "Cada um a seu tempo", "en": "Each in its own time"}}, {"id": "wave", "name": {"pt": "Onda", "en": "Wave"}}, {"id": "dome", "name": {"pt": "Mais altos no meio", "en": "Tallest in the middle"}}]},
+  {"id": "lit", "name": {"pt": "Luzes", "en": "Lights"}, "type": "switch", "default": true},
+  {"id": "floor_m", "name": {"pt": "Piso", "en": "Paving"}, "type": "material", "kinds": ["paving", "stone", "tile"], "default": "granite_beige"},
+  {"id": "metal", "name": {"pt": "Grelhas", "en": "Grates"}, "type": "material", "kinds": ["metal", "paint"], "default": "inox"}
+ ],
+ "let": [
+  {"id": "nx", "is": "clamp(round((w - 0.6) / gap), 1, 12)"},
+  {"id": "nz", "is": "clamp(round((d - 0.6) / gap), 1, 7)"},
+  {"id": "px", "is": "(w - 0.7) / nx"},
+  {"id": "pz", "is": "(d - 0.7) / nz"},
+  {"id": "cx_", "is": "max(2, round(w / 0.6))"},
+  {"id": "cz_", "is": "max(2, round(d / 0.6))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", 0.04, "d"], "at": [0, 0, 0], "joined": true, "round": 0.006, "material": "floor_m", "levels": [0, 2]},
+  {"shape": "box", "size": [0.004, 0.0015, "d - 0.002"], "at": ["-w / 2 + w * (i + 1) / cx_", 0.0395, 0], "count": "cx_ - 1", "hide": ["bottom", "left", "right", "front", "back"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.002", 0.0015, 0.004], "at": [0, 0.0395, "-d / 2 + d * (i + 1) / cz_"], "count": "cz_ - 1", "hide": ["bottom", "left", "right", "front", "back"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.3", 0.0025, 0.09], "at": [0, 0.0395, "(i == 0 ? -1 : 1) * (d / 2 - 0.2)"], "count": 2, "hide": ["bottom"], "grain": "x", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.32", 0.0015, 0.014], "at": [0, 0.0416, "(i < 3 ? -1 : 1) * (d / 2 - 0.2) + 0.026 * (i % 3 - 1)"], "count": 6, "hide": ["bottom"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "xk", "is": "-(nx - 1) * px / 2 + px * (i % nx)"}, {"id": "zk", "is": "-(nz - 1) * pz / 2 + pz * floor(i / nx)"}], "size": [0.3, 0.0025, 0.3], "at": ["xk", 0.0395, "zk"], "count": "nx * nz", "hide": ["bottom"], "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "q", "is": "floor(i / 4)"}, {"id": "xk", "is": "-(nx - 1) * px / 2 + px * (q % nx)"}, {"id": "zk", "is": "-(nz - 1) * pz / 2 + pz * floor(q / nx)"}], "size": [0.24, 0.0015, 0.013], "at": ["xk", 0.0416, "zk + 0.05 * ((i % 4) - 1.5) * (abs((i % 4) - 1.5) > 1 ? 1.45 : 1.95)"], "count": "nx * nz <= 50 ? nx * nz * 4 : 0", "hide": ["bottom", "left", "right", "front", "back"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "lathe", "let": [{"id": "xk", "is": "-(nx - 1) * px / 2 + px * (i % nx)"}, {"id": "zk", "is": "-(nz - 1) * pz / 2 + pz * floor(i / nx)"}], "points": [[0.05, 0.0], [0.05, 0.0065], [0.032, 0.0065]], "at": ["xk", 0.0395, "zk"], "count": "lit ? nx * nz : 0", "material": "lamp_strip", "levels": [0, 0]},
+  {"shape": "lathe", "let": [{"id": "ix", "is": "i % nx"}, {"id": "iz", "is": "floor(i / nx)"}, {"id": "xk", "is": "-(nx - 1) * px / 2 + px * ix"}, {"id": "zk", "is": "-(nz - 1) * pz / 2 + pz * iz"}, {"id": "hj", "is": "h * (play == 0 ? 0.3 + 0.7 * rand(i * 3 + 1) : play == 1 ? 0.62 + 0.38 * sin(ix * 62 + iz * 25 + 20) : 0.3 + 0.7 * (1 - min(1, sqrt(xk * xk + zk * zk) / sqrt(w * w + d * d) * 2.2)))"}], "points": [[0.018, 0], [0.022, "hj * 0.4"], [0.03, "hj * 0.7"], [0.038, "hj * 0.88"], [0.026, "hj * 0.965"], [0, "hj"]], "at": ["xk", 0.041, "zk"], "count": "nx * nz", "material": "water_white", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "ix", "is": "i % nx"}, {"id": "iz", "is": "floor(i / nx)"}, {"id": "xk", "is": "-(nx - 1) * px / 2 + px * ix"}, {"id": "zk", "is": "-(nz - 1) * pz / 2 + pz * iz"}, {"id": "hj", "is": "h * (play == 0 ? 0.3 + 0.7 * rand(i * 3 + 1) : play == 1 ? 0.62 + 0.38 * sin(ix * 62 + iz * 25 + 20) : 0.3 + 0.7 * (1 - min(1, sqrt(xk * xk + zk * zk) / sqrt(w * w + d * d) * 2.2)))"}], "size": [0.018, "hj", 0.04], "at": ["xk", 0.041, "zk"], "count": "nx * nz", "material": "water_white", "levels": [2, 2]},
+  {"shape": "lathe", "let": [{"id": "ix", "is": "i % nx"}, {"id": "iz", "is": "floor(i / nx)"}, {"id": "xk", "is": "-(nx - 1) * px / 2 + px * ix"}, {"id": "zk", "is": "-(nz - 1) * pz / 2 + pz * iz"}, {"id": "hj", "is": "h * (play == 0 ? 0.3 + 0.7 * rand(i * 3 + 1) : play == 1 ? 0.62 + 0.38 * sin(ix * 62 + iz * 25 + 20) : 0.3 + 0.7 * (1 - min(1, sqrt(xk * xk + zk * zk) / sqrt(w * w + d * d) * 2.2)))"}], "points": [[0.026, 0.02], [0.05, "hj * 0.76"], [0.03, "hj * 0.95"]], "at": ["xk", 0.041, "zk"], "count": "nx * nz <= 60 ? nx * nz : 0", "material": "water", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "q", "is": "floor(i / 4)"}, {"id": "ix", "is": "q % nx"}, {"id": "iz", "is": "floor(q / nx)"}, {"id": "xk", "is": "-(nx - 1) * px / 2 + px * ix"}, {"id": "zk", "is": "-(nz - 1) * pz / 2 + pz * iz"}, {"id": "hj", "is": "h * (play == 0 ? 0.3 + 0.7 * rand(q * 3 + 1) : play == 1 ? 0.62 + 0.38 * sin(ix * 62 + iz * 25 + 20) : 0.3 + 0.7 * (1 - min(1, sqrt(xk * xk + zk * zk) / sqrt(w * w + d * d) * 2.2)))"}, {"id": "rr_", "is": "0.05 + 0.07 * rand(i * 5 + 4)"}], "size": [0.012, 0.018, 0.012], "at": ["xk + rr_ * cos(i * 77)", "0.05 + hj * (0.45 + 0.52 * rand(i * 5 + 3))", "zk + rr_ * sin(i * 77)"], "count": "nx * nz <= 40 ? nx * nz * 4 : 0", "material": "water_white", "levels": [0, 0]},
+  {"shape": "lathe", "let": [{"id": "xk", "is": "-(nx - 1) * px / 2 + px * (i % nx)"}, {"id": "zk", "is": "-(nz - 1) * pz / 2 + pz * floor(i / nx)"}, {"id": "r_", "is": "0.24 + 0.08 * rand(i + 40)"}], "points": [["r_", 0.0006], [0, 0.0018]], "at": ["xk", 0.0428, "zk"], "count": "nx * nz", "material": "water", "levels": [0, 0]}
+ ],
+ "lights": [
+  {"at": ["-w / 2 + w * (i % 2 + 0.5) / 2", 0.3, "-d / 2 + d * (floor(i / 2) + 0.5) / 2"], "lumens": 500, "kelvin": 4000, "count": 4, "when": "lit"}
+ ],
+ "facts": [
+  {"id": "jets", "name": {"pt": "Jatos", "en": "Jets"}, "is": "nx * nz", "unit": "count"},
+  {"id": "flow", "name": {"pt": "Vazão", "en": "Flow"}, "is": "round(nx * nz * 45 * sqrt(h / 1.8))", "unit": "l/min"}
+ ],
+ "anchors": [
+  {"id": "play", "kind": "stand", "at": [0, 0.04, "d * 0.15"], "face": 0},
+  {"id": "water", "kind": "water", "at": [0, 0.04, 0], "face": 0}
+ ]
+}

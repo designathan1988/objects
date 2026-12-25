@@ -1,0 +1,67 @@
+{
+ "id": "atm",
+ "name": {"pt": "Caixa eletrônico", "en": "Cash machine"},
+ "group": "interior.shop",
+ "place": "floor",
+ "source": "ABNT NBR 15250 (acessibilidade em caixa de autoatendimento bancário); medidas de mercado: 60 a 75 cm por 55 a 90 cm e 1,40 a 1,70 m, tela de 15 a 19 polegadas, teclado a 90 cm do piso",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 1.2},
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.6, "max": 3.6, "step": 0.001, "default": 0.7, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.52, "max": 0.9, "step": 0.001, "default": 0.6, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.48, "max": 1.95, "step": 0.001, "default": 1.6, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "wings", "name": {"pt": "Abas de privacidade", "en": "Privacy wings"}, "type": "switch", "default": true},
+  {"id": "body", "name": {"pt": "Corpo", "en": "Body"}, "type": "material", "kinds": ["paint", "metal"], "default": "atm"},
+  {"id": "accent", "name": {"pt": "Frente", "en": "Face"}, "type": "material", "kinds": ["paint", "wood", "metal"], "default": "lacquer_white"},
+  {"id": "metal", "name": {"pt": "Inox", "en": "Stainless steel"}, "type": "material", "kinds": ["metal"], "default": "steel_brushed"}
+ ],
+ "let": [
+  {"id": "machines", "is": "max(1, floor(w / 0.68))"},
+  {"id": "mw", "is": "(w - 0.026) / machines + 0.0001"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w - 0.03", 0.06, "d - 0.09"], "at": [0, 0, -0.02], "hide": ["top", "bottom"], "material": "plastic_black", "levels": [0, 2]},
+  {"shape": "prism", "let": [{"id": "mx", "is": "-w / 2 + mw * (floor(i / 1) + 0.5)"}], "size": ["mw - 0.052"], "points": [["-d / 2", 0.06], ["d / 2 - 0.05", 0.06], ["d / 2 - 0.05", 0.72], ["d / 2 - 0.01", 0.82, 0.02], ["d / 2 - 0.01", 0.9, 0.01], ["d / 2 - 0.195", 0.953], ["d / 2 - 0.31", 1.31], ["d / 2 - 0.31", "h - 0.2"], ["-d / 2", "h - 0.2"]], "at": ["(mx)", 0, 0], "turn": [0, -90, 0], "count": "machines * 1", "material": "body", "levels": [0, 2], "today": "skip"},
+  {"shape": "box", "let": [{"id": "mx", "is": "-w / 2 + mw * (floor(i / 1) + 0.5)"}], "size": ["mw - 0.052", 0.199, "d - 0.04"], "at": ["(mx)", "h - 0.2", -0.02], "round": 0.006, "count": "machines * 1", "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": [0.026, "h - 0.06", "wings ? d : d - 0.1"], "at": ["-w / 2 + 0.013 + (w - 0.026) / machines * i", 0.06, "wings ? 0 : -0.05"], "count": "machines + 1", "round": 0.004, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "mx", "is": "-w / 2 + mw * (floor(i / 1) + 0.5)"}], "size": ["mw - 0.12", 0.13, 0.012], "at": ["(mx)", "h - 0.165", "d / 2 - 0.036"], "hide": ["back"], "count": "machines * 1", "material": "lamp_cool", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "i % 3"}, {"id": "mx", "is": "-w / 2 + mw * (floor(i / 3) + 0.5)"}], "size": ["k == 0 ? 0.07 : 0.2 - 0.05 * k", "k == 0 ? 0.07 : 0.018", 0.002], "at": ["(mx) + (k == 0 ? -mw * 0.24 : mw * 0.04)", "h - 0.135 + (k == 0 ? 0 : k == 1 ? 0.045 : 0.012)", "d / 2 - 0.0292"], "hide": ["back"], "count": "machines * 3", "material": "body", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "let": [{"id": "mx", "is": "-w / 2 + mw * (floor(i / 1) + 0.5)"}], "size": ["mw - 0.09", 0.35, 0.012], "at": ["(mx)", "(1.13) + (-(-0.0) * sin(72)) + ((0.004) * cos(72)) + (-(0.35) / 2)", "(d / 2 - 0.235) + ((-0.0) * cos(72)) + ((0.004) * sin(72))"], "turn": [-18, 0, 0], "round": 0.003, "count": "machines * 1", "material": "accent", "levels": [0, 1], "today": "skip"},
+  {"shape": "box", "let": [{"id": "mx", "is": "-w / 2 + mw * (floor(i / 1) + 0.5)"}], "size": [0.34, 0.26, 0.006], "at": ["(mx)", "(1.13) + (-(-0.035) * sin(72)) + ((0.012) * cos(72)) + (-(0.26) / 2)", "(d / 2 - 0.235) + ((-0.035) * cos(72)) + ((0.012) * sin(72))"], "turn": [-18, 0, 0], "round": 0.002, "count": "machines * 1", "material": "screen_dark", "levels": [0, 1], "today": "skip"},
+  {"shape": "box", "let": [{"id": "k", "is": "i % 7"}, {"id": "mx", "is": "-w / 2 + mw * (floor(i / 7) + 0.5)"}], "size": ["k == 0 ? 0.31 : 0.145", "k == 0 ? 0.045 : 0.05", 0.001], "at": ["(mx) + (k == 0 ? 0 : ((k - 1) % 2 - 0.5) * 0.16)", "(1.13) + (-(-0.035 + (k == 0 ? -0.095 : -0.025 + 0.06 * floor((k - 1) / 2))) * sin(72)) + ((0.0157) * cos(72)) + (-(k == 0 ? 0.045 : 0.05) / 2)", "(d / 2 - 0.235) + ((-0.035 + (k == 0 ? -0.095 : -0.025 + 0.06 * floor((k - 1) / 2))) * cos(72)) + ((0.0157) * sin(72))"], "turn": [-18, 0, 0], "pick": "k == 0 ? 0 : k == 6 ? 3 : 1", "hide": ["back", "left", "right", "top", "bottom"], "count": "machines * 7", "material": ["screen_blue", "screen_white", "screen_white", "screen_green"], "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "let": [{"id": "k", "is": "i % 8"}, {"id": "mx", "is": "-w / 2 + mw * (floor(i / 8) + 0.5)"}], "size": [0.032, 0.022, 0.01], "at": ["(mx) + ((k % 2 == 0 ? -1 : 1) * 0.198)", "(1.13) + (-(-0.035 + (-0.025 + 0.06 * (floor(k / 2) - 0.5))) * sin(72)) + ((0.014) * cos(72)) + (-(0.022) / 2)", "(d / 2 - 0.235) + ((-0.035 + (-0.025 + 0.06 * (floor(k / 2) - 0.5))) * cos(72)) + ((0.014) * sin(72))"], "turn": [-18, 0, 0], "round": 0.002, "hide": ["back"], "count": "machines * 8", "material": "metal", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "let": [{"id": "mx", "is": "-w / 2 + mw * (floor(i / 1) + 0.5)"}], "size": [0.19, 0.01, 0.15], "at": ["(mx) + (-0.05)", "(0.93) + (-(0) * sin(16)) + ((0.004) * cos(16)) + (-(0.01) / 2)", "(d / 2 - 0.115) + ((0) * cos(16)) + ((0.004) * sin(16))"], "turn": [16, 0, 0], "round": 0.002, "count": "machines * 1", "material": "metal", "levels": [0, 1], "today": "skip"},
+  {"shape": "box", "let": [{"id": "k", "is": "i % 16"}, {"id": "mx", "is": "-w / 2 + mw * (floor(i / 16) + 0.5)"}], "size": ["k % 4 == 3 ? 0.044 : 0.03", 0.007, 0.026], "at": ["(mx) + (-0.05 - 0.071 + 0.037 * (k % 4) + (k % 4 == 3 ? 0.01 : 0))", "(0.93) + (-((floor(k / 4) - 1.5) * 0.034) * sin(16)) + ((0.012) * cos(16)) + (-(0.007) / 2)", "(d / 2 - 0.115) + (((floor(k / 4) - 1.5) * 0.034) * cos(16)) + ((0.012) * sin(16))"], "turn": [16, 0, 0], "pick": "k % 4 == 3 && k < 12 ? 1 + floor(k / 4) : 0", "hide": ["bottom"], "round": 0.001, "count": "machines * 16", "material": ["metal", "safety_red", "safety_yellow", "safety_green"], "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "let": [{"id": "mx", "is": "-w / 2 + mw * (floor(i / 1) + 0.5)"}], "size": [0.1, 0.035, 0.03], "at": ["(mx) + (min(mw / 2 - 0.1, 0.2))", "(0.93) + (-(-0.02) * sin(16)) + ((0.02) * cos(16)) + (-(0.035) / 2)", "(d / 2 - 0.115) + ((-0.02) * cos(16)) + ((0.02) * sin(16))"], "turn": [16, 0, 0], "round": 0.005, "count": "machines * 1", "material": "plastic_black", "levels": [0, 1], "today": "skip"},
+  {"shape": "box", "let": [{"id": "mx", "is": "-w / 2 + mw * (floor(i / 1) + 0.5)"}], "size": [0.07, 0.004, 0.002], "at": ["(mx) + (min(mw / 2 - 0.1, 0.2))", "((0.93) + (-(-0.02) * sin(16)) + ((0.02) * cos(16)) + (-(0.004) / 2))", "d / 2 - 0.0995"], "turn": [16, 0, 0], "hide": ["back"], "count": "machines * 1", "material": "led_green", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "let": [{"id": "mx", "is": "-w / 2 + mw * (floor(i / 1) + 0.5)"}], "size": [0.3, 0.085, 0.02], "at": ["(mx)", 0.6, "d / 2 - 0.045"], "round": 0.004, "count": "machines * 1", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "mx", "is": "-w / 2 + mw * (floor(i / 1) + 0.5)"}], "size": [0.25, 0.038, 0.004], "at": ["(mx)", 0.622, "d / 2 - 0.0355"], "hide": ["back", "left", "right", "top", "bottom"], "count": "machines * 1", "material": "shadow_gap", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "let": [{"id": "mx", "is": "-w / 2 + mw * (floor(i / 1) + 0.5)"}], "size": [0.246, 0.034, 0.003], "at": ["(mx)", 0.624, "d / 2 - 0.0335"], "moves": "cash", "count": "machines * 1", "material": "alu_natural", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "let": [{"id": "k", "is": "i % 3"}, {"id": "mx", "is": "-w / 2 + mw * (floor(i / 3) + 0.5)"}], "size": [0.15, 0.003, 0.05], "at": ["(mx)", "0.632 + 0.0035 * k", "d / 2 - 0.0625"], "pick": "k", "moves": "notes", "count": "machines * 3", "material": ["food_mint", "pack_sky", "food_mint"], "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "let": [{"id": "mx", "is": "-w / 2 + mw * (floor(i / 1) + 0.5)"}], "size": [0.28, 0.006, 0.002], "at": ["(mx)", 0.693, "d / 2 - 0.034"], "hide": ["back"], "count": "machines * 1", "material": "led_blue", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "let": [{"id": "mx", "is": "-w / 2 + mw * (floor(i / 1) + 0.5)"}], "size": [0.12, 0.05, 0.01], "at": ["(mx) + (-0.12)", "(1.13) + (-(0.148) * sin(72)) + ((0.012) * cos(72)) + (-(0.05) / 2)", "(d / 2 - 0.235) + ((0.148) * cos(72)) + ((0.012) * sin(72))"], "turn": [-18, 0, 0], "round": 0.003, "count": "machines * 1", "material": "plastic_black", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "let": [{"id": "mx", "is": "-w / 2 + mw * (floor(i / 1) + 0.5)"}], "size": [0.085, 0.022, 0.0405], "at": ["(mx) + (-0.12)", "(1.13) + (-(0.148) * sin(72)) + ((0.03) * cos(72)) + (-(0.022) / 2)", "(d / 2 - 0.235) + ((0.148) * cos(72)) + ((0.03) * sin(72))"], "turn": [62, 0, 0], "count": "machines * 1", "material": "paper_white", "levels": [0, 0], "today": "skip"},
+  {"shape": "cyl", "let": [{"id": "mx", "is": "-w / 2 + mw * (floor(i / 1) + 0.5)"}], "size": [0.016, 0.008, 0.016], "at": ["(mx)", "h - 0.219", "d / 2 - 0.13"], "round": 0.003, "count": "machines * 1", "material": "screen_dark", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "let": [{"id": "mx", "is": "-w / 2 + mw * (floor(i / 1) + 0.5)"}], "size": ["mw - 0.13", 0.42, 0.006], "at": ["(mx)", 0.12, "d / 2 - 0.0485"], "round": 0.002, "count": "machines * 1", "material": "accent", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "mx", "is": "-w / 2 + mw * (floor(i / 1) + 0.5)"}], "size": [0.012, 0.008, 0.012], "at": ["(mx) + (mw * 0.32)", 0.34, "d / 2 - 0.045"], "turn": [90, 0, 0], "count": "machines * 1", "material": "metal", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "size": ["mw - 0.01", 0.9, "d - 0.1"], "at": ["-w / 2 + mw * (i + 0.5)", 0.06, 0], "count": "machines", "material": "body", "today": "only"},
+  {"shape": "box", "size": ["mw - 0.01", "h - 0.96", "d * 0.55"], "at": ["-w / 2 + mw * (i + 0.5)", 0.96, "-d * 0.2"], "count": "machines", "material": "body", "today": "only"},
+  {"shape": "box", "size": [0.36, 0.26, 0.02], "at": ["-w / 2 + mw * (i + 0.5)", 1.05, "d * 0.08"], "count": "machines", "material": "screen", "today": "only"}
+ ],
+ "moving": [
+  {"id": "cash", "name": {"pt": "Saída de dinheiro", "en": "Cash shutter"}, "kind": "slide", "axis": [0, 1, 0], "each": "machines", "open": 0.036, "seconds": 0.4},
+  {"id": "notes", "name": {"pt": "Notas", "en": "Notes"}, "kind": "slide", "axis": [0, 0, 1], "each": "machines", "open": 0.07, "seconds": 0.8}
+ ],
+ "lights": [
+  {"at": ["-w / 2 + mw * (i + 0.5)", "h - 0.23", "d / 2 - 0.12"], "lumens": 220, "kelvin": 4500, "cone": 120, "count": "machines"}
+ ],
+ "anchors": [
+  {"id": "use", "kind": "stand", "at": ["-w / 2 + mw * (i + 0.5)", 0, "d / 2 + 0.35"], "face": 180, "count": "machines"},
+  {"id": "keys", "kind": "hand", "at": ["-w / 2 + mw * (i + 0.5)", 0.95, "d / 2 - 0.1"], "face": 180, "count": "machines"},
+  {"id": "power", "kind": "power", "at": [0, 0.1, "-d / 2"], "face": 180}
+ ],
+ "facts": [
+  {"id": "machines", "name": {"pt": "Caixas", "en": "Machines"}, "is": "machines", "unit": "count"}
+ ],
+ "today": {"kind": "atm", "set": {"w": 0.7, "d": 0.6, "h": 1.6}}
+}

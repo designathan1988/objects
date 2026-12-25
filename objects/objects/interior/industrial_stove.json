@@ -1,0 +1,75 @@
+{
+ "id": "industrial_stove",
+ "name": {"pt": "Fogão industrial", "en": "Commercial range"},
+ "group": "interior.restaurant",
+ "place": "floor",
+ "source": "Medidas de mercado: fogão industrial de 2 a 8 bocas com grelha de 30 a 40 cm, 80 a 90 cm de altura por 80 a 90 cm de fundo, queimador de 7 a 12 kW, forno de 60 a 100 litros",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 0.9},
+ "over": 0.26,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.46, "max": 3.3, "step": 0.001, "default": 1.25, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.75, "max": 1.0, "step": 0.001, "default": 0.86, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.78, "max": 0.92, "step": 0.001, "default": 0.86, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "under", "name": {"pt": "Embaixo", "en": "Below"}, "type": "choice", "default": "oven", "options": [{"id": "oven", "name": {"pt": "Forno", "en": "Oven"}}, {"id": "shelf", "name": {"pt": "Prateleira", "en": "Shelf"}}]},
+  {"id": "pots", "name": {"pt": "Panelas", "en": "Pots"}, "type": "switch", "default": true},
+  {"id": "metal", "name": {"pt": "Inox", "en": "Stainless steel"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed"},
+  {"id": "iron", "name": {"pt": "Grelhas", "en": "Grates"}, "type": "material", "kinds": ["metal"], "default": "iron_black"}
+ ],
+ "let": [
+  {"id": "cols", "is": "max(1, floor((w - 0.06) / 0.38))"},
+  {"id": "pitch", "is": "(w - 0.06) / cols"},
+  {"id": "deep", "is": "d - 0.12"},
+  {"id": "gs", "is": "min(0.36, min(pitch - 0.016, deep / 2 - 0.012))"},
+  {"id": "ow", "is": "w - 0.02"},
+  {"id": "doors_", "is": "max(1, round(w / 1.1))"},
+  {"id": "dw", "is": "ow / doors_"},
+  {"id": "spans", "is": "max(1, round(w / 1.6))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", 0.13, "d - 0.03"], "at": [0, "h - 0.17", -0.015], "round": 0.004, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.03", 0.004, "deep + 0.02"], "at": [0, "h - 0.04", 0.02], "hide": ["bottom"], "material": "inox_dark", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.09, 0.02], "at": [0, "h - 0.0405", "-d / 2 + 0.012"], "round": 0.003, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.004", 0.03, 0.03], "at": [0, "h - 0.07", "d / 2 - 0.018"], "round": 0.008, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.038, "(h - 0.17) - 0.04", 0.038], "at": ["((w) / 2 - 0.03) * (i % (spans + 1) / spans * 2 - 1)", 0.04, "((i <= spans ? -1 : 1) * ((d) / 2 - 0.035))"], "count": "2 * (spans + 1)", "round": 0.003, "hide": ["top"], "when": "under == 1", "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.017, 0.042, 0.013], "at": ["((w) / 2 - 0.03) * (i % (spans + 1) / spans * 2 - 1)", 0, "((i <= spans ? -1 : 1) * ((d) / 2 - 0.035))"], "count": "2 * (spans + 1)", "when": "under == 1", "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "box", "size": ["(w) - 0.024", 0.024, "(d) - 0.034"], "at": [0, "0.2", "0"], "round": 0.003, "when": "under == 1", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["ow", "h - 0.29", "d - 0.08"], "at": [0, 0.115, -0.03], "count": "under == 0 ? 1 : 0", "round": 0.003, "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.022, 0.116, 0.022], "at": ["(i % 2 == 0 ? -1 : 1) * (ow / 2 - 0.05)", 0, "(i < 2 ? -1 : 1) * (d / 2 - 0.09) - 0.02"], "count": "under == 0 ? 4 : 0", "material": "steel", "levels": [0, 1]},
+  {"shape": "box", "size": ["dw - 0.012", "h - 0.36", 0.035], "at": ["-ow / 2 + dw * (i + 0.5)", 0.145, "d / 2 - 0.051"], "count": "under == 0 ? doors_ : 0", "round": 0.004, "moves": "door", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["dw - 0.2", "h - 0.58", 0.004], "at": ["-ow / 2 + dw * (i + 0.5)", 0.235, "d / 2 - 0.034"], "count": "under == 0 ? doors_ : 0", "hide": ["back"], "moves": "door", "material": "screen_dark", "levels": [0, 1]},
+  {"shape": "tube", "path": [["-dw / 2 + 0.09", 0, 0], ["-dw / 2 + 0.09", 0, 0.034], ["dw / 2 - 0.09", 0, 0.034], ["dw / 2 - 0.09", 0, 0]], "at": ["-ow / 2 + dw * (i + 0.5)", "h - 0.265", "d / 2 - 0.035"], "radius": 0.008, "section": "square", "count": "under == 0 ? doors_ : 0", "moves": "door", "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": ["dw - 0.06", "h - 0.42", 0.002], "at": ["-ow / 2 + dw * (i + 0.5)", 0.175, "d / 2 - 0.0695"], "count": "under == 0 ? doors_ : 0", "hide": ["left", "right", "top", "bottom"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.026250000000000002, 0.004, 0.026250000000000002], "at": ["-w / 2 + 0.03 + pitch * (floor(i / 2) + 0.36 + 0.28 * (i % 2))", "(h - 0.115) + (-0.002)", "(d / 2 - 0.0295) + (0.002)"], "turn": [90, 0, 0], "count": "2 * cols", "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.021, 0.022, 0.01785], "at": ["-w / 2 + 0.03 + pitch * (floor(i / 2) + 0.36 + 0.28 * (i % 2))", "(h - 0.115) + (-0.011)", "(d / 2 - 0.0295) + (0.0145)"], "turn": [90, 0, 0], "count": "2 * cols", "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "box", "size": [0.004, 0.016800000000000002, 0.001], "at": ["-w / 2 + 0.03 + pitch * (floor(i / 2) + 0.36 + 0.28 * (i % 2))", "(h - 0.115) + (0.00315)", "(d / 2 - 0.0295) + (0.0258)"], "count": "2 * cols", "hide": ["back", "left", "right", "top", "bottom"], "material": "paper_white", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.06", 0.02, 0.012], "at": [0, "h - 0.158", "d / 2 - 0.026"], "round": 0.004, "material": "brass", "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "bx", "is": "-w / 2 + 0.03 + pitch * (i % cols + 0.5)"}, {"id": "bz", "is": "0.02 + (i < cols ? 1 : -1) * deep / 4"}], "size": [0.062, 0.012, 0.062], "at": ["bx", "h - 0.036", "bz"], "count": "2 * cols", "material": "iron", "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "bx", "is": "-w / 2 + 0.03 + pitch * (i % cols + 0.5)"}, {"id": "bz", "is": "0.02 + (i < cols ? 1 : -1) * deep / 4"}], "size": [0.042, 0.016, 0.034], "at": ["bx", "h - 0.024", "bz"], "count": "2 * cols", "material": "brass", "levels": [0, 0]},
+  {"shape": "tube", "let": [{"id": "bx", "is": "-w / 2 + 0.03 + pitch * (i % cols + 0.5)"}, {"id": "bz", "is": "0.02 + (i < cols ? 1 : -1) * deep / 4"}], "path": [["-gs / 2", 0, "-gs / 2"], ["gs / 2", 0, "-gs / 2"], ["gs / 2", 0, "gs / 2"], ["-gs / 2", 0, "gs / 2"], ["-gs / 2", 0, "-gs / 2"]], "at": ["bx", "h - 0.008", "bz"], "radius": 0.0065, "section": "square", "count": "2 * cols", "material": "iron", "levels": [0, 0]},
+  {"shape": "box", "size": ["0.011", 0.013, "gs * 0.36"], "at": ["-w / 2 + 0.03 + pitch * (floor(i / 4) % cols + 0.5) + cos(i * 90) * gs * 0.31", "h - 0.013", "0.02 + (floor(i / 4) < cols ? 1 : -1) * deep / 4 + sin(i * 90) * gs * 0.31"], "count": "8 * cols", "turn": [0, "i % 2 == 0 ? 90 : 0", 0], "hide": ["bottom"], "material": "iron", "levels": [0, 0]},
+  {"shape": "box", "size": [0.012, 0.024, 0.012], "at": ["-w / 2 + 0.03 + pitch * (floor(i / 4) % cols + 0.5) + (i % 2 == 0 ? -1 : 1) * (gs / 2 - 0.01)", "h - 0.037", "0.02 + (floor(i / 4) < cols ? 1 : -1) * deep / 4 + (i % 4 < 2 ? -1 : 1) * (gs / 2 - 0.01)"], "count": "8 * cols", "hide": ["top", "bottom"], "material": "iron", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "bx", "is": "-w / 2 + 0.03 + pitch * (i % cols + 0.5)"}, {"id": "bz", "is": "0.02 + (i < cols ? 1 : -1) * deep / 4"}], "size": ["gs", 0.012, "gs"], "at": ["bx", "h - 0.013", "bz"], "count": "2 * cols", "material": "iron", "levels": [1, 2]},
+  {"shape": "cyl", "size": [0.15, 0.24, 0.15], "at": ["-w / 2 + 0.03 + pitch * 0.5", "h", "0.02 - deep / 4"], "material": "steel_brushed", "levels": [0, 1], "when": "pots"},
+  {"shape": "tube", "path": [[-0.148, 0, -0.045], [-0.18, 0, -0.04], [-0.18, 0, 0.04], [-0.148, 0, 0.045]], "at": ["-w / 2 + 0.03 + pitch * 0.5", "(h) + (0.17279999999999998)", "0.02 - deep / 4"], "radius": 0.006, "material": "steel_brushed", "levels": [0, 0], "when": "pots"},
+  {"shape": "tube", "path": [[0.148, 0, 0.045], [0.18, 0, 0.04], [0.18, 0, -0.04], [0.148, 0, -0.045]], "at": ["-w / 2 + 0.03 + pitch * 0.5", "(h) + (0.17279999999999998)", "0.02 - deep / 4"], "radius": 0.006, "material": "steel_brushed", "levels": [0, 0], "when": "pots"},
+  {"shape": "cyl", "size": [0.144, 0.0015, 0.144], "at": ["-w / 2 + 0.03 + pitch * 0.5", "(h) + (0.24)", "0.02 - deep / 4"], "material": "food_bean", "levels": [0, 0], "when": "pots"},
+  {"shape": "cyl", "size": [0.12, 0.16, 0.12], "at": ["-w / 2 + 0.03 + pitch * (cols - 0.5)", "h", "0.02 - deep / 4"], "material": "copper", "levels": [0, 1], "when": "(cols > 1) && (pots)"},
+  {"shape": "tube", "path": [[-0.118, 0, -0.045], [-0.15, 0, -0.04], [-0.15, 0, 0.04], [-0.118, 0, 0.045]], "at": ["-w / 2 + 0.03 + pitch * (cols - 0.5)", "(h) + (0.1152)", "0.02 - deep / 4"], "radius": 0.006, "material": "copper", "levels": [0, 0], "when": "(cols > 1) && (pots)"},
+  {"shape": "tube", "path": [[0.118, 0, 0.045], [0.15, 0, 0.04], [0.15, 0, -0.04], [0.118, 0, -0.045]], "at": ["-w / 2 + 0.03 + pitch * (cols - 0.5)", "(h) + (0.1152)", "0.02 - deep / 4"], "radius": 0.006, "material": "copper", "levels": [0, 0], "when": "(cols > 1) && (pots)"},
+  {"shape": "cyl", "size": [0.11399999999999999, 0.0015, 0.11399999999999999], "at": ["-w / 2 + 0.03 + pitch * (cols - 0.5)", "(h) + (0.16)", "0.02 - deep / 4"], "material": "food_red", "levels": [0, 0], "when": "(cols > 1) && (pots)"},
+  {"shape": "lathe", "points": [[0.1, 0], [0.138, 0.045], [0.132, 0.045], [0, 0.008]], "at": ["-w / 2 + 0.03 + pitch * (cols - 0.5)", "h", "0.02 + deep / 4"], "material": "iron_black", "levels": [0, 1], "when": "pots"},
+  {"shape": "box", "size": [0.026, 0.014, 0.2], "at": ["-w / 2 + 0.03 + pitch * (cols - 0.5) + 0.1", "h + 0.038", "0.02 + deep / 4 + 0.19"], "turn": [-8, 28, 0], "round": 0.004, "material": "iron_black", "levels": [0, 0], "when": "pots"}
+ ],
+ "moving": [
+  {"id": "door", "name": {"pt": "Forno", "en": "Oven door"}, "kind": "hinge", "axis": [1, 0, 0], "each": "under == 0 ? doors_ : 0", "at": [0, 0.145, "d / 2 - 0.066"], "open": 88, "seconds": 0.8}
+ ],
+ "anchors": [
+  {"id": "cook", "kind": "stand", "at": ["-w / 2 + 0.03 + pitch * (i + 0.5)", 0, "d / 2 + 0.35"], "face": 180, "count": "cols"},
+  {"id": "top", "kind": "surface", "at": [0, "h", 0], "face": 0},
+  {"id": "power", "kind": "power", "at": [0, 0.4, "-d / 2"], "face": 180}
+ ],
+ "facts": [
+  {"id": "burners", "name": {"pt": "Bocas", "en": "Burners"}, "is": "2 * cols", "unit": "count"}
+ ]
+}

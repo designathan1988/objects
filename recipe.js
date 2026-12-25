@@ -65,12 +65,12 @@ export function settle(recipe, chosen = {}) {
   return { names, materials };
 }
 export function build(recipe, chosen = {}, seed = 0, extra = {}, which = 'parts', today = false) {
-  const { names, materials } = settle(recipe, chosen); Object.assign(names, extra); for (const l of recipe.let ?? []) names[l.id] = value(l.is, names, seed); const out = [], own = m => materials[m] ?? m, one = (m, pick, n) => own(pick ? m[Math.floor(pick(n, seed)) % m.length] : m);
+  const { names, materials } = settle(recipe, chosen); Object.assign(names, extra); for (const l of recipe.let ?? []) names[l.id] = value(l.is, names, seed); const out = [], own = m => materials[m] ?? m, one = (m, pick, n) => own(pick ? m[(Math.floor(pick(n, seed)) % m.length + m.length) % m.length] : m);
   (recipe[which] ?? []).forEach((p, part) => {
     if (p.today === (today ? 'skip' : 'only')) return; if (!Object.hasOwn(SHAPES, p.shape)) throw Error(`part ${part}: no shape ${p.shape}`); const here = { ...names, i: 0 };
     const count = rounded(value(p.count ?? 1, here, seed)); if (count > MOST_COPIES) throw Error(`part ${part}: ${count} copies`); if (count < 1) return; here.n = count; const g = planned(p); turnOf++;
     for (let i = 0; i < count; i++) {
-      here.i = i; for (const [id, f] of g.let) here[id] = f(here, seed); if (!g.when(here, seed)) continue;
+      here.i = i; for (const [id] of g.let) if (id in names) here[id] = names[id]; for (const [id, f] of g.let) here[id] = f(here, seed); if (!g.when(here, seed)) continue;
       const q = { part, copy: i, shape: p.shape, size: g.size(here, seed), at: g.at(here, seed), turn: g.turn(here, seed), round: g.round(here, seed), material: one(p.material, g.pick, here), levels: g.levels };
       for (const [k, f] of g.lists) q[k] = f(here, seed); for (const [k, f] of g.numbers) q[k] = f(here, seed); for (const k of g.words) q[k] = p[k]; if (p.moves) q.of = count; // copy i belongs to the moving thing floor(i * each / of)
       if (g.holes) q.holes = g.holes.map(f => f(here, seed)); if (g.label) q.label = { material: one(p.label.material, g.label.pick, here), at: g.label.at(here, seed) }; if (p.faces) q.faces = Object.fromEntries(Object.entries(p.faces).map(([side, m]) => [side, own(m)])); out.push(q);

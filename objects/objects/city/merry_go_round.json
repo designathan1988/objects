@@ -1,0 +1,56 @@
+{
+ "id": "merry_go_round",
+ "name": {"pt": "Gira-gira", "en": "Merry-go-round"},
+ "group": "city.park",
+ "place": "ground",
+ "source": "ABNT NBR 16071 (parques infantis), em linhas gerais: guarda a partir de 60 cm de altura, vãos que não prendem a cabeça (menos de 8,9 cm ou mais de 23 cm). Gira-gira: plataforma de 1,50 a 3,00 m de diâmetro a 15 cm do chão, assento a 42 cm, roda central a 75 cm, piso antiderrapante",
+ "box": ["w", "h", "w"],
+ "clear": {"front": 1.5, "back": 1.5, "left": 1.5, "right": 1.5},
+ "params": [
+  {"id": "w", "name": {"pt": "Diâmetro", "en": "Diameter"}, "type": "length", "unit": "m", "min": 1.4, "max": 3.4, "step": 0.001, "default": 1.9, "handle": {"axis": "r", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.78, "max": 1.1, "step": 0.001, "default": 0.88, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "form", "name": {"pt": "Lugares", "en": "Places"}, "type": "choice", "default": "seats", "options": [{"id": "seats", "name": {"pt": "Bancos com encosto", "en": "Benches with backrest"}}, {"id": "bars", "name": {"pt": "Barras para ficar em pé", "en": "Bars to stand at"}}]},
+  {"id": "wheel", "name": {"pt": "Volante no centro", "en": "Wheel in the middle"}, "type": "switch", "default": true},
+  {"id": "metal", "name": {"pt": "Estrutura", "en": "Frame"}, "type": "material", "kinds": ["paint", "metal", "wood"], "default": "lacquer_blue"},
+  {"id": "deck", "name": {"pt": "Piso", "en": "Deck"}, "type": "material", "kinds": ["plastic", "paint", "wood"], "default": "plastic_yellow"},
+  {"id": "deck2", "name": {"pt": "Piso alternado", "en": "Every other sector"}, "type": "material", "kinds": ["plastic", "paint", "wood"], "default": "plastic_orange"},
+  {"id": "colour", "name": {"pt": "Bancos", "en": "Benches"}, "type": "material", "kinds": ["plastic", "paint", "wood"], "default": "plastic_red", "when": "form == 0"}
+ ],
+ "let": [
+  {"id": "ro", "is": "w / 2"},
+  {"id": "yd", "is": "0.17"},
+  {"id": "places", "is": "max(4, 2 * round(w * 3.1416 / 1.95))"}
+ ],
+ "parts": [
+  {"shape": "cyl", "size": ["w * 0.17", 0.012, "w * 0.17"], "at": [0, 0, 0], "round": 0.003, "material": "steel", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.09, "yd - 0.05", 0.09], "at": [0, 0, 0], "material": "graphite", "levels": [0, 2]},
+  {"shape": "lathe", "points": [[0.1, 0], ["ro - 0.012", 0], ["ro - 0.012", 0.03], [0.1, 0.03], [0.1, 0]], "at": [0, "yd - 0.03", 0], "count": "places", "pick": "i % 2", "sweep": "360 / places - 0.35", "turn": [0, "i * 360 / places", 0], "moves": "turntable", "material": ["deck", "deck2"], "levels": [0, 2]},
+  {"shape": "lathe", "points": [["ro - 0.05", 0], ["ro - 0.002", 0], ["ro - 0.002", 0.036], ["ro - 0.011", 0.036], ["ro - 0.011", 0.004], ["ro - 0.05", 0.004], ["ro - 0.05", 0]], "at": [0, "yd - 0.035", 0], "moves": "turntable", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [[0.08, 0, 0], ["ro - 0.05", 0, 0]], "at": [0, "yd - 0.052", 0], "radius": 0.02, "section": "square", "count": "places", "turn": [0, "i * 360 / places", 0], "moves": "turntable", "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.13, 0.02, 0.13], "at": [0, "yd - 0.002", 0], "round": 0.004, "moves": "turntable", "material": "metal", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["i * 0.09 + 0.24", 0], ["i * 0.09 + 0.246", 0], ["i * 0.09 + 0.246", 0.0025], ["i * 0.09 + 0.24", 0.0025]], "at": [0, "yd - 0.0005", 0], "count": "min(8, floor((ro - 0.3) / 0.09))", "moves": "turntable", "material": "rubber", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.036, "0.74 - yd", 0.036], "at": [0, "yd", 0], "when": "wheel", "material": "metal", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["(0.21) + 0.00000", -0.016], ["(0.21) + 0.01392", -0.008], ["(0.21) + 0.01392", 0.008], ["(0.21) + 0.00000", 0.016], ["(0.21) + -0.01392", 0.008], ["(0.21) + -0.01392", -0.008], ["(0.21) + 0.00000", -0.016]], "at": [0, 0.74, 0], "when": "wheel", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0.03, 0.73, 0], [0.2, 0.74, 0]], "at": [0, 0, 0], "radius": 0.011, "count": "wheel ? 4 : 0", "turn": [0, "i * 90", 0], "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.05, 0.03, 0.05], "at": [0, 0.725, 0], "when": "wheel", "round": 0.008, "material": "deck", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["ro - 0.36", 0], ["ro - 0.1", 0], ["ro - 0.1", 0.03], ["ro - 0.36", 0.03], ["ro - 0.36", 0]], "at": [0, 0.39, 0], "count": "form == 0 ? places - 1 : 0", "sweep": "360 / places - 1.6", "turn": [0, "i * 360 / places + 0.8", 0], "moves": "turntable", "material": "colour", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["ro - 0.052", 0], ["ro - 0.03", 0], ["ro - 0.03", "h - 0.68"], ["ro - 0.052", "h - 0.68"], ["ro - 0.052", 0]], "at": [0, 0.6, 0], "count": "form == 0 ? places - 1 : 0", "sweep": "360 / places - 1.95 / ro", "turn": [0, "i * 360 / places + 0.975 / ro", 0], "moves": "turntable", "material": "colour", "levels": [0, 2]},
+  {"shape": "tube", "path": [["ro - 0.04", "yd", 0], ["ro - 0.04", "h - 0.02", 0]], "at": [0, 0, 0], "radius": 0.018, "count": "form == 0 ? places : 0", "turn": [0, "i * 360 / places", 0], "moves": "turntable", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [["ro - 0.34", 0.377, 0], ["ro - 0.045", 0.377, 0]], "at": [0, 0, 0], "radius": 0.013, "section": "square", "count": "form == 0 ? places : 0", "turn": [0, "i * 360 / places", 0], "moves": "turntable", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [["ro - 0.33", "yd", 0], ["ro - 0.33", 0.37, 0]], "at": [0, 0, 0], "radius": 0.014, "count": "form == 0 ? places : 0", "turn": [0, "i * 360 / places", 0], "moves": "turntable", "material": "metal", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["(ro - 0.04) + 0.00000", -0.02], ["(ro - 0.04) + 0.01740", -0.01], ["(ro - 0.04) + 0.01740", 0.01], ["(ro - 0.04) + 0.00000", 0.02], ["(ro - 0.04) + -0.01740", 0.01], ["(ro - 0.04) + -0.01740", -0.01], ["(ro - 0.04) + 0.00000", -0.02]], "at": [0, "h - 0.02", 0], "sweep": "360 - 360 / places", "when": "form == 0", "moves": "turntable", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [["0.27", "yd", 0], ["0.27", "h - 0.018", 0], ["ro - 0.05", "h - 0.018", 0], ["ro - 0.05", "yd", 0]], "at": [0, 0, 0], "radius": 0.017, "count": "form == 1 ? places : 0", "bend": 0.12, "turn": [0, "i * 360 / places + 180 / places", 0], "moves": "turntable", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [["0.27", "h * 0.6", 0], ["ro - 0.05", "h * 0.6", 0]], "at": [0, 0, 0], "radius": 0.013, "count": "form == 1 ? places : 0", "turn": [0, "i * 360 / places + 180 / places", 0], "moves": "turntable", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [["ro * 0.5", "h - 0.018", 0], ["ro - 0.19", "h - 0.018", 0]], "at": [0, 0, 0], "radius": 0.022, "count": "form == 1 ? places : 0", "turn": [0, "i * 360 / places + 180 / places", 0], "moves": "turntable", "material": "deck", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "turntable", "name": {"pt": "Girar", "en": "Turn"}, "kind": "hinge", "axis": [0, 1, 0], "at": [0, 0, 0], "each": 1, "open": 360, "loop": true, "seconds": 5}
+ ],
+ "anchors": [
+  {"id": "seat", "kind": "sit", "at": ["(ro - 0.24) * cos((i + 0.5) * 360 / places)", 0.42, "-(ro - 0.24) * sin((i + 0.5) * 360 / places)"], "face": "(i + 0.5) * 360 / places - 90", "count": "places - 1", "when": "form == 0"},
+  {"id": "place", "kind": "stand", "at": ["(ro - 0.3) * cos(i * 360 / places)", "yd", "-(ro - 0.3) * sin(i * 360 / places)"], "face": "i * 360 / places - 90", "count": "places", "when": "form == 1"}
+ ],
+ "facts": [
+  {"id": "places", "name": {"pt": "Lugares", "en": "Places"}, "is": "form == 0 ? places - 1 : places", "unit": "count"}
+ ]
+}

@@ -1,0 +1,66 @@
+{
+ "id": "obelisk",
+ "name": {"pt": "Obelisco", "en": "Obelisk"},
+ "group": "city.park",
+ "place": "ground",
+ "source": "Referência clássica: fuste com 1/10 da altura na base e 2/3 desse lado no alto, piramídio de altura igual ao lado; degraus de 18 por 35 cm; pedestal de 1,5 vez o lado",
+ "box": ["ww", "h", "ww"],
+ "clear": {"front": 1.5},
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura da base", "en": "Base width"}, "type": "length", "unit": "m", "min": 1.2, "max": 14, "step": 0.001, "default": 3.8, "handle": {"axis": "r", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura total", "en": "Total height"}, "type": "length", "unit": "m", "min": 2.4, "max": 40, "step": 0.001, "default": 9, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "shaft", "name": {"pt": "Fuste", "en": "Shaft"}, "type": "choice", "default": "one", "options": [{"id": "one", "name": {"pt": "Uma só pedra", "en": "One stone"}}, {"id": "courses", "name": {"pt": "Fiadas de blocos", "en": "Courses of blocks"}}]},
+  {"id": "chain", "name": {"pt": "Frades com corrente", "en": "Bollards and chain"}, "type": "switch", "default": true},
+  {"id": "lit", "name": {"pt": "Luzes", "en": "Lights"}, "type": "switch", "default": true},
+  {"id": "stone", "name": {"pt": "Fuste e pedestal", "en": "Shaft and pedestal"}, "type": "material", "kinds": ["stone", "masonry"], "default": "granite_beige"},
+  {"id": "stone2", "name": {"pt": "Degraus", "en": "Steps"}, "type": "material", "kinds": ["stone", "masonry"], "default": "granite_grey"},
+  {"id": "metal", "name": {"pt": "Ponta e placa", "en": "Tip and plate"}, "type": "material", "kinds": ["metal", "paint"], "default": "gold"},
+  {"id": "iron", "name": {"pt": "Frades", "en": "Bollards"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black", "when": "chain"}
+ ],
+ "let": [
+  {"id": "s0", "is": "0.082 * h"},
+  {"id": "pw", "is": "s0 * 1.5"},
+  {"id": "pd", "is": "s0 * 1.35"},
+  {"id": "ww", "is": "max(w, pw * 1.16 + 0.75)"},
+  {"id": "tiers", "is": "clamp(floor((ww - pw * 1.16) / 0.75), 1, 6)"},
+  {"id": "run", "is": "min(0.42, (ww - pw * 1.16 - 0.4) / 2 / tiers)"},
+  {"id": "yp", "is": "0.18 * tiers"},
+  {"id": "ys", "is": "yp + pd * 0.98"},
+  {"id": "hp", "is": "s0 * 0.72"},
+  {"id": "hs", "is": "h - ys - hp"},
+  {"id": "rows", "is": "max(3, min(40, round(hs / 0.62)))"},
+  {"id": "lw", "is": "min(0.8, pw * 0.5)"},
+  {"id": "mids", "is": "clamp(floor((ww - 0.26) / 2.1), 0, 5)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["ww - 2 * run * i", 0.18, "ww - 2 * run * i"], "at": [0, "0.18 * i", 0], "count": "tiers", "round": 0.012, "joined": true, "material": "stone2", "levels": [0, 2]},
+  {"shape": "box", "size": ["pw * 1.16", "pd * 0.16", "pw * 1.16"], "at": [0, "yp", 0], "round": 0.012, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["pw * 1.06", "pd * 0.08", "pw * 1.06"], "at": [0, "yp + pd * 0.155", 0], "round": 0.015, "material": "stone", "levels": [0, 1]},
+  {"shape": "box", "size": ["pw * 0.94", "pd * 0.62", "pw * 0.94"], "at": [0, "yp + pd * 0.23", 0], "round": 0.006, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["pw * 1.04", "pd * 0.07", "pw * 1.04"], "at": [0, "yp + pd * 0.84", 0], "round": 0.012, "material": "stone", "levels": [0, 1]},
+  {"shape": "box", "size": ["pw * 1.12", "pd * 0.08", "pw * 1.12"], "at": [0, "yp + pd * 0.9", 0], "round": 0.012, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["s0 * 1.12", "s0 * 0.14", "s0 * 1.12"], "at": [0, "ys - 0.002", 0], "round": 0.012, "material": "stone", "levels": [0, 1]},
+  {"shape": "box", "size": ["s0", "hs", "s0"], "at": [0, "ys", 0], "taper": 0.68, "turn": [180, 0, 0], "round": 0.008, "grain": "y", "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["s0 * 0.68", "hp", "s0 * 0.68"], "at": [0, "ys + hs - 0.001", 0], "taper": 0.01, "turn": [180, 0, 0], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["(s0 * (1 - 0.32 * (hs * (i + 1) / rows) / hs)) + 0.003", 0.012, "(s0 * (1 - 0.32 * (hs * (i + 1) / rows) / hs)) + 0.003"], "at": [0, "ys + hs * (i + 1) / rows - 0.006", 0], "count": "shaft == 1 ? rows - 1 : 0", "hide": ["top", "bottom"], "material": "shadow_gap", "levels": [0, 1]},
+  {"shape": "box", "size": ["pw * 0.7", "pd * 0.44", 0.012], "at": ["pw * 0.47 * sin(i * 90)", "yp + pd * 0.32", "pw * 0.47 * cos(i * 90)"], "count": 4, "turn": [0, "i * 90", 0], "round": 0.004, "material": "stone2", "levels": [0, 1]},
+  {"shape": "box", "size": ["lw", "lw * 0.56", 0.014], "at": [0, "yp + pd * 0.54 - lw * 0.28", "pw * 0.47 + 0.012"], "round": 0.003, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["lw * (i == 0 ? 0.5 : 0.6 + 0.16 * rand(i + 3))", "lw * (i == 0 ? 0.06 : 0.026)", 0.002], "at": [0, "yp + pd * 0.54 + lw * (i == 0 ? 0.11 : 0.055 - 0.075 * i)", "pw * 0.47 + 0.0195"], "count": 4, "hide": ["back"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "lathe", "points": [[0.07, 0], [0.07, 0.05], [0.045, 0.08], [0.04, 0.5], [0.055, 0.53], [0.055, 0.56], [0.03, 0.6], [0.045, 0.66], [0, 0.71]], "at": ["(i % 2 == 0 ? -1 : 1) * (ww / 2 - 0.13)", 0.18, "(i < 2 ? -1 : 1) * (ww / 2 - 0.13)"], "count": "chain ? 4 : 0", "material": "iron", "levels": [0, 1]},
+  {"shape": "lathe", "let": [{"id": "f_", "is": "ww / 2 - 0.13"}, {"id": "u_", "is": "(ww - 0.26) * ((i % max(1, mids) + 1) / (mids + 1) - 0.5)"}], "points": [[0.07, 0], [0.07, 0.05], [0.045, 0.08], [0.04, 0.5], [0.055, 0.53], [0.055, 0.56], [0.03, 0.6], [0.045, 0.66], [0, 0.71]], "at": ["f_ * cos(floor(i / max(1, mids)) * 90) + u_ * sin(floor(i / max(1, mids)) * 90)", 0.18, "f_ * sin(floor(i / max(1, mids)) * 90) - u_ * cos(floor(i / max(1, mids)) * 90)"], "count": "chain ? 4 * mids : 0", "material": "iron", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "q", "is": "i % (mids + 1)"}, {"id": "link_", "is": "(ww - 0.26) / (mids + 1)"}], "path": [["(ww - 0.26) * (q / (mids + 1) - 0.5) + 0.05 + (link_ - 0.1) * 0", "0.72 - 0.0 * min(1, link_ * 0.7)", "ww / 2 - 0.13"], ["(ww - 0.26) * (q / (mids + 1) - 0.5) + 0.05 + (link_ - 0.1) * 0.17", "0.72 - 0.1016 * min(1, link_ * 0.7)", "ww / 2 - 0.13"], ["(ww - 0.26) * (q / (mids + 1) - 0.5) + 0.05 + (link_ - 0.1) * 0.34", "0.72 - 0.1616 * min(1, link_ * 0.7)", "ww / 2 - 0.13"], ["(ww - 0.26) * (q / (mids + 1) - 0.5) + 0.05 + (link_ - 0.1) * 0.5", "0.72 - 0.18 * min(1, link_ * 0.7)", "ww / 2 - 0.13"], ["(ww - 0.26) * (q / (mids + 1) - 0.5) + 0.05 + (link_ - 0.1) * 0.66", "0.72 - 0.1616 * min(1, link_ * 0.7)", "ww / 2 - 0.13"], ["(ww - 0.26) * (q / (mids + 1) - 0.5) + 0.05 + (link_ - 0.1) * 0.83", "0.72 - 0.1016 * min(1, link_ * 0.7)", "ww / 2 - 0.13"], ["(ww - 0.26) * (q / (mids + 1) - 0.5) + 0.05 + (link_ - 0.1) * 1", "0.72 - 0.0 * min(1, link_ * 0.7)", "ww / 2 - 0.13"]], "at": [0, 0, 0], "radius": 0.011, "count": "chain ? 4 * (mids + 1) : 0", "turn": [0, "floor(i / (mids + 1)) * 90", 0], "material": "iron", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.08, 0.1, 0.08], "at": ["(i == 0 ? -1 : 1) * (pw * 0.58 + 0.12)", "yp", "pw * 0.58 + 0.12"], "count": "lit ? 2 : 0", "round": 0.006, "material": "graphite", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.066, 0.004, 0.066], "at": ["(i == 0 ? -1 : 1) * (pw * 0.58 + 0.12)", "yp + 0.098", "pw * 0.58 + 0.12"], "count": "lit ? 2 : 0", "material": "lamp_strip", "levels": [0, 0]}
+ ],
+ "lights": [
+  {"at": ["(i == 0 ? -1 : 1) * (pw * 0.58 + 0.12)", "yp + 0.3", "pw * 0.58 + 0.2"], "lumens": 1800, "kelvin": 3000, "count": 2, "when": "lit"}
+ ],
+ "anchors": [
+  {"id": "read", "kind": "stand", "at": [0, 0, "ww / 2 + 0.6"], "face": 180}
+ ],
+ "facts": [
+  {"id": "ratio", "name": {"pt": "Altura do fuste sobre a largura", "en": "Shaft height over width"}, "is": "(hs + hp) / s0", "unit": "count"},
+  {"id": "shaft", "name": {"pt": "Lado do fuste", "en": "Shaft side"}, "is": "s0", "unit": "m"}
+ ]
+}

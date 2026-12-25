@@ -1,0 +1,62 @@
+{
+ "id": "footbridge_garden",
+ "name": {"pt": "Ponte de jardim", "en": "Garden bridge"},
+ "group": "city.park",
+ "place": "ground",
+ "source": "Medidas de mercado: ponte de jardim de 2 a 8 m, largura livre de 90 cm a 1,50 m, flecha de 1/12 a 1/6 do vão, tábuas de 14 cm com junta de 8 mm, corrimão a 90 cm; montante a cada 1,00 a 1,20 m",
+ "box": ["w", "top_", "d + 0.18"],
+ "clear": {"left": 1, "right": 1},
+ "over": 0.17,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 2, "max": 11, "step": 0.001, "default": 4.2, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Largura livre", "en": "Clear width"}, "type": "length", "unit": "m", "min": 0.9, "max": 2.6, "step": 0.001, "default": 1.35, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "rise", "name": {"pt": "Flecha do arco", "en": "Rise of the arch"}, "type": "length", "unit": "m", "min": 0.12, "max": 1.4, "step": 0.001, "default": 0.5, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "rail", "name": {"pt": "Guarda-corpo", "en": "Railing"}, "type": "choice", "default": "cross", "options": [{"id": "cross", "name": {"pt": "Em xis", "en": "Crosses"}}, {"id": "bars", "name": {"pt": "Barras", "en": "Balusters"}}, {"id": "rails", "name": {"pt": "Travessas", "en": "Rails"}}]},
+  {"id": "cap", "name": {"pt": "Pontas dos montantes", "en": "Post tops"}, "type": "choice", "default": "ball", "options": [{"id": "flat", "name": {"pt": "Chanfro", "en": "Flat cap"}}, {"id": "ball", "name": {"pt": "Esfera", "en": "Ball"}}]},
+  {"id": "deck", "name": {"pt": "Piso", "en": "Deck"}, "type": "material", "kinds": ["wood", "paint"], "default": "teak"},
+  {"id": "wood", "name": {"pt": "Vigas e guarda-corpo", "en": "Beams and railing"}, "type": "material", "kinds": ["wood", "paint"], "default": "safety_red"},
+  {"id": "stone", "name": {"pt": "Apoios", "en": "Abutments"}, "type": "material", "kinds": ["masonry", "stone"], "default": "stone_ashlar"}
+ ],
+ "let": [
+  {"id": "y0", "is": "0.17"},
+  {"id": "half", "is": "w / 2 - 0.3"},
+  {"id": "f_", "is": "min(rise, half * 0.3)"},
+  {"id": "ro", "is": "(half * half + f_ * f_) / (2 * f_)"},
+  {"id": "yc", "is": "y0 + f_ - ro"},
+  {"id": "am", "is": "atan2(half, ro - f_)"},
+  {"id": "xp", "is": "half - 0.1"},
+  {"id": "zr", "is": "d / 2 + 0.0435"},
+  {"id": "arc", "is": "ro * am * 2 * 0.0174533"},
+  {"id": "boards", "is": "min(90, round(arc / 0.15))"},
+  {"id": "bays", "is": "max(2, round(arc / 1.15))"},
+  {"id": "bars", "is": "max(4, round(arc / bays / 0.105))"},
+  {"id": "top_", "is": "y0 + f_ + 1.05"}
+ ],
+ "parts": [
+  {"shape": "lathe", "points": [["ro - 0.25", "-(0.035)"], ["ro - 0.0335", "-(0.035)"], ["ro - 0.0335", 0.035], ["ro - 0.25", 0.035], ["ro - 0.25", "-(0.035)"]], "at": [0, "yc", "(d / 2 - 0.08) * (i - 1)"], "count": 3, "sweep": "2 * am", "turn": [90, 0, "90 - am"], "material": "wood", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["ro - 0.17", "-(0.014)"], ["ro + 0.028", "-(0.014)"], ["ro + 0.028", 0.014], ["ro - 0.17", 0.014], ["ro - 0.17", "-(0.014)"]], "at": [0, "yc", "(i == 0 ? -1 : 1) * (d / 2 - 0.0145)"], "count": 2, "sweep": "2 * am", "turn": [90, 0, "90 - am"], "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "a_", "is": "am * (2 * (i + 0.5) / boards - 1)"}], "size": ["arc / boards - 0.008", 0.034, "d - 0.062"], "at": ["(ro - 0.017) * sin(a_)", "yc + (ro - 0.017) * cos(a_) - 0.017", 0], "count": "boards", "turn": [0, 0, "-a_"], "round": "boards > 50 ? 0 : 0.004", "grain": "z", "material": "deck", "levels": [0, 0]},
+  {"shape": "lathe", "points": [["ro - 0.035", "-(d / 2 - 0.031)"], ["ro - 0.001", "-(d / 2 - 0.031)"], ["ro - 0.001", "d / 2 - 0.031"], ["ro - 0.035", "d / 2 - 0.031"], ["ro - 0.035", "-(d / 2 - 0.031)"]], "at": [0, "yc", 0], "count": 1, "sweep": "2 * am", "turn": [90, 0, "90 - am"], "material": "deck", "levels": [1, 2]},
+  {"shape": "box", "let": [{"id": "x_", "is": "xp * (2 * floor(i / 2) / bays - 1)"}], "size": [0.085, "(yc + sqrt((ro + 0.93) * (ro + 0.93) - (x_) * (x_))) - (yc + sqrt((ro - 0.2) * (ro - 0.2) - (x_) * (x_)))", 0.085], "at": ["x_", "(yc + sqrt((ro - 0.2) * (ro - 0.2) - (x_) * (x_)))", "(i % 2 == 0 ? -1 : 1) * zr"], "count": "(bays + 1) * 2", "round": 0.005, "grain": "y", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "x_", "is": "xp * (2 * floor(i / 2) / bays - 1)"}], "size": [0.115, 0.03, 0.115], "at": ["x_", "(yc + sqrt((ro + 0.93) * (ro + 0.93) - (x_) * (x_))) - 0.001", "(i % 2 == 0 ? -1 : 1) * zr"], "count": "(bays + 1) * 2", "round": 0.006, "material": "wood", "levels": [0, 1]},
+  {"shape": "ball", "let": [{"id": "x_", "is": "xp * (2 * floor(i / 2) / bays - 1)"}], "size": [0.05], "at": ["x_", "(yc + sqrt((ro + 0.93) * (ro + 0.93) - (x_) * (x_))) + 0.068", "(i % 2 == 0 ? -1 : 1) * zr"], "count": "cap == 1 ? (bays + 1) * 2 : 0", "material": "wood", "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "x_", "is": "xp * (2 * floor(i / 2) / bays - 1)"}], "size": [0.012, 0.01, 0.012], "at": ["x_", "(yc + sqrt((ro - 0.07) * (ro - 0.07) - (x_) * (x_))) - 0.005", "(i % 2 == 0 ? -1 : 1) * (zr + 0.046)"], "count": "(bays + 1) * 2", "turn": [90, 0, 0], "material": "steel", "levels": [0, 0]},
+  {"shape": "lathe", "points": [["ro + 0.84", "-(0.03)"], ["ro + 0.905", "-(0.03)"], ["ro + 0.905", 0.03], ["ro + 0.84", 0.03], ["ro + 0.84", "-(0.03)"]], "at": [0, "yc", "(i == 0 ? -1 : 1) * zr"], "count": 2, "sweep": "2 * (atan2(xp + 0.09, sqrt((ro + 0.905) * (ro + 0.905) - (xp + 0.09) * (xp + 0.09))))", "turn": [90, 0, "90 - (atan2(xp + 0.09, sqrt((ro + 0.905) * (ro + 0.905) - (xp + 0.09) * (xp + 0.09))))"], "material": "wood", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["ro + 0.1", "-(0.02)"], ["ro + 0.15", "-(0.02)"], ["ro + 0.15", 0.02], ["ro + 0.1", 0.02], ["ro + 0.1", "-(0.02)"]], "at": [0, "yc", "(i == 0 ? -1 : 1) * zr"], "count": 2, "sweep": "2 * (atan2(xp + 0.09, sqrt((ro + 0.15) * (ro + 0.15) - (xp + 0.09) * (xp + 0.09))))", "turn": [90, 0, "90 - (atan2(xp + 0.09, sqrt((ro + 0.15) * (ro + 0.15) - (xp + 0.09) * (xp + 0.09))))"], "material": "wood", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["ro + 0.34", "-(0.018)"], ["ro + 0.39", "-(0.018)"], ["ro + 0.39", 0.018], ["ro + 0.34", 0.018], ["ro + 0.34", "-(0.018)"]], "at": [0, "yc", "(i == 0 ? -1 : 1) * zr"], "count": 2, "sweep": "2 * (atan2(xp + 0.09, sqrt((ro + 0.39) * (ro + 0.39) - (xp + 0.09) * (xp + 0.09))))", "turn": [90, 0, "90 - (atan2(xp + 0.09, sqrt((ro + 0.39) * (ro + 0.39) - (xp + 0.09) * (xp + 0.09))))"], "when": "rail == 2", "material": "wood", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["ro + 0.59", "-(0.018)"], ["ro + 0.64", "-(0.018)"], ["ro + 0.64", 0.018], ["ro + 0.59", 0.018], ["ro + 0.59", "-(0.018)"]], "at": [0, "yc", "(i == 0 ? -1 : 1) * zr"], "count": 2, "sweep": "2 * (atan2(xp + 0.09, sqrt((ro + 0.64) * (ro + 0.64) - (xp + 0.09) * (xp + 0.09))))", "turn": [90, 0, "90 - (atan2(xp + 0.09, sqrt((ro + 0.64) * (ro + 0.64) - (xp + 0.09) * (xp + 0.09))))"], "when": "rail == 2", "material": "wood", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "e_", "is": "(i % 2 == 0 ? -1 : 1)"}, {"id": "x_", "is": "xp * (2 * floor(i / 4) / bays - 1)"}], "path": [["x_ + 0.045", "(yc + sqrt((e_ > 0 ? ro + 0.16 : ro + 0.83) * (e_ > 0 ? ro + 0.16 : ro + 0.83) - (x_ + 0.045) * (x_ + 0.045)))", 0], ["x_ + 2 * xp / bays - 0.045", "(yc + sqrt((e_ > 0 ? ro + 0.83 : ro + 0.16) * (e_ > 0 ? ro + 0.83 : ro + 0.16) - (x_ + 2 * xp / bays - 0.045) * (x_ + 2 * xp / bays - 0.045)))", 0]], "at": [0, 0, "(floor(i / 2) % 2 == 0 ? -1 : 1) * zr + e_ * 0.0175"], "radius": 0.017, "section": "square", "count": "rail == 0 ? bays * 4 : 0", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "x_", "is": "xp * (2 * (floor(i / 2) + 0.5) / (bays * bars) - 1)"}], "size": [0.026, "(yc + sqrt((ro + 0.845) * (ro + 0.845) - (x_) * (x_))) - (yc + sqrt((ro + 0.145) * (ro + 0.145) - (x_) * (x_)))", 0.026], "at": ["x_", "(yc + sqrt((ro + 0.145) * (ro + 0.145) - (x_) * (x_)))", "(i % 2 == 0 ? -1 : 1) * zr"], "count": "rail == 1 ? bays * bars * 2 : 0", "hide": ["top", "bottom"], "grain": "y", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": [0.42, "y0 - 0.02", "d + 0.18"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.21)", 0, 0], "count": 2, "round": 0.012, "joined": true, "material": "stone", "levels": [0, 2]}
+ ],
+ "anchors": [
+  {"id": "left", "kind": "walk", "at": ["-w / 2 - 0.3", 0, 0], "face": 90},
+  {"id": "right", "kind": "walk", "at": ["w / 2 + 0.3", 0, 0], "face": -90},
+  {"id": "top", "kind": "stand", "at": [0, "y0 + f_", 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "free", "name": {"pt": "Largura livre", "en": "Clear width"}, "is": "d", "unit": "m"},
+  {"id": "slope", "name": {"pt": "Inclinação na ponta", "en": "Slope at the end"}, "is": "tan(am) * 100", "unit": "%"}
+ ]
+}

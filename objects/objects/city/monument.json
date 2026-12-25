@@ -1,0 +1,64 @@
+{
+ "id": "monument",
+ "name": {"pt": "Monumento", "en": "Monument"},
+ "group": "city.park",
+ "place": "ground",
+ "source": "Medidas de mercado: degraus de 16 por 32 cm, pedestal com 15 a 25% da altura, placa de bronze de 50 por 34 cm na altura dos olhos ou abaixo, chapa e tubo de 8 a 20 mm; forma abstrata, sem retratar ninguém",
+ "box": ["w", "h", "w"],
+ "clear": {"front": 1.5},
+ "over": 0.15,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura da base", "en": "Base width"}, "type": "length", "unit": "m", "min": 1.8, "max": 10, "step": 0.001, "default": 3.6, "handle": {"axis": "r", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura total", "en": "Total height"}, "type": "length", "unit": "m", "min": 2.2, "max": 16, "step": 0.001, "default": 5, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "form", "name": {"pt": "Escultura", "en": "Sculpture"}, "type": "choice", "default": "helix", "options": [{"id": "helix", "name": {"pt": "Hélice de barras", "en": "Helix of bars"}}, {"id": "sails", "name": {"pt": "Velas ao vento", "en": "Sails in the wind"}}, {"id": "arches", "name": {"pt": "Arcos cruzados", "en": "Crossed arches"}}]},
+  {"id": "twist", "name": {"pt": "Giro da hélice", "en": "Twist of the helix"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.55, "when": "form == 0"},
+  {"id": "lit", "name": {"pt": "Luzes", "en": "Lights"}, "type": "switch", "default": true},
+  {"id": "stone", "name": {"pt": "Degraus", "en": "Steps"}, "type": "material", "kinds": ["stone", "masonry"], "default": "granite_grey"},
+  {"id": "stone2", "name": {"pt": "Pedestal", "en": "Pedestal"}, "type": "material", "kinds": ["stone", "masonry"], "default": "granite_black"},
+  {"id": "metal", "name": {"pt": "Escultura", "en": "Sculpture"}, "type": "material", "kinds": ["metal", "paint"], "default": "safety_red"},
+  {"id": "plate", "name": {"pt": "Placa", "en": "Plate"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass"}
+ ],
+ "let": [
+  {"id": "tiers", "is": "clamp(floor((w - 1.1) / 0.75), 1, 5)"},
+  {"id": "pw", "is": "clamp((w - 0.64 * tiers) * 0.72, 0.6, 3.4)"},
+  {"id": "ph", "is": "clamp(h * 0.2, 0.62, 1.7)"},
+  {"id": "y0", "is": "0.16 * tiers + ph"},
+  {"id": "hb", "is": "h - y0"},
+  {"id": "sb", "is": "min(min(pw * 0.62, hb * 0.34), (w / 2 - 0.1) / 1.35)"},
+  {"id": "lw", "is": "min(0.62, pw * 0.6)"},
+  {"id": "bars", "is": "clamp(round(hb / 0.105), 12, 90)"},
+  {"id": "sails", "is": "clamp(2 * round(pw / 0.55), 4, 8)"},
+  {"id": "hoops", "is": "clamp(round(pw / 0.4), 3, 6)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w - 0.64 * i", 0.16, "w - 0.64 * i"], "at": [0, "0.16 * i", 0], "count": "tiers", "round": 0.012, "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["pw + 0.14", 0.12, "pw + 0.14"], "at": [0, "0.16 * tiers", 0], "round": 0.012, "material": "stone2", "levels": [0, 1]},
+  {"shape": "box", "size": ["pw", "ph - 0.12", "pw"], "at": [0, "0.16 * tiers + 0.1", 0], "round": 0.006, "material": "stone2", "levels": [0, 2]},
+  {"shape": "box", "size": ["pw + 0.1", 0.09, "pw + 0.1"], "at": [0, "y0 - 0.09", 0], "round": 0.015, "material": "stone2", "levels": [0, 1]},
+  {"shape": "box", "size": ["lw", "lw * 0.62", 0.018], "at": [0, "0.16 * tiers + 0.12 + (ph - 0.21 - lw * 0.62) / 2", "pw / 2 + 0.008"], "round": 0.003, "material": "plate", "levels": [0, 1]},
+  {"shape": "box", "size": ["lw * (i == 0 ? 0.5 : 0.62 + 0.14 * rand(i + 3))", "lw * (i == 0 ? 0.06 : 0.026)", 0.002], "at": [0, "0.16 * tiers + 0.12 + (ph - 0.21) / 2 + lw * (i == 0 ? 0.13 : 0.075 - 0.07 * i)", "pw / 2 + 0.0175"], "count": 4, "hide": ["back"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.007, 0.006, 0.007], "at": ["(i % 2 == 0 ? -1 : 1) * (lw / 2 - 0.025)", "0.16 * tiers + 0.12 + (ph - 0.21) / 2 + (i < 2 ? -1 : 1) * (lw * 0.31 - 0.025) - 0.003", "pw / 2 + 0.019"], "count": 4, "turn": [90, 0, 0], "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.05, "hb - 0.05", 0.05], "at": [0, "y0", 0], "when": "form == 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "t", "is": "(i + 0.5) / bars"}], "size": ["sb * 2 * (0.42 + 0.58 * sin(24 + 150 * t))", "hb / bars * 0.62", "clamp(sb * 0.26, 0.07, 0.4)"], "at": [0, "y0 + hb * (i + 0.45) / bars", 0], "count": "form == 0 ? bars : 0", "turn": [0, "360 * twist * t - 30", 0], "round": "bars > 40 ? 0 : 0.005", "grain": "x", "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "t", "is": "(i + 0.5) / ceil(bars / 2)"}], "size": ["sb * 2 * (0.42 + 0.58 * sin(24 + 150 * t))", "hb / bars * 1.24", "clamp(sb * 0.26, 0.07, 0.4)"], "at": [0, "y0 + hb * (i + 0.05) / ceil(bars / 2)", 0], "count": "form == 0 ? ceil(bars / 2) : 0", "turn": [0, "360 * twist * t - 30", 0], "grain": "x", "material": "metal", "levels": [1, 2]},
+  {"shape": "prism", "let": [{"id": "hk", "is": "hb * (i % 2 == 0 ? 1 : 0.72)"}], "size": ["clamp(hb * 0.012, 0.02, 0.08)"], "points": [["-sb * 0.16", 0], ["sb", 0, 0, "min(hb * 0.13, sb * 0.5)"], ["sb * 0.3", "hk", 0, "-hb * 0.05"]], "at": [0, "y0", 0], "count": "form == 1 ? sails : 0", "turn": [0, "i * 360 / sails + 20", 0], "round": 0.004, "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["sb * 0.24", 0.03, "sb * 0.24"], "at": [0, "y0 - 0.001", 0], "when": "form == 1", "round": 0.004, "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "hk", "is": "(hb - 0.05) * (1 - 0.13 * i)"}, {"id": "qa", "is": "sb * (1 - 0.1 * i)"}], "path": [["-qa * 1.00000", "hk * 0.00000", 0], ["-qa * 0.97815", "hk * 0.20791", 0], ["-qa * 0.91355", "hk * 0.40674", 0], ["-qa * 0.80902", "hk * 0.58779", 0], ["-qa * 0.66913", "hk * 0.74314", 0], ["-qa * 0.50000", "hk * 0.86603", 0], ["-qa * 0.30902", "hk * 0.95106", 0], ["-qa * 0.10453", "hk * 0.99452", 0], ["-qa * -0.10453", "hk * 0.99452", 0], ["-qa * -0.30902", "hk * 0.95106", 0], ["-qa * -0.50000", "hk * 0.86603", 0], ["-qa * -0.66913", "hk * 0.74314", 0], ["-qa * -0.80902", "hk * 0.58779", 0], ["-qa * -0.91355", "hk * 0.40674", 0], ["-qa * -0.97815", "hk * 0.20791", 0], ["-qa * -1.00000", "hk * 0.00000", 0]], "at": [0, "y0", 0], "radius": "clamp(hb * 0.016, 0.03, 0.1)", "bend": 0.6, "count": "form == 2 ? hoops : 0", "turn": [0, "i * 180 / hoops + 25", 0], "section": "flat", "thick": 0.03, "material": "metal", "levels": [0, 2]},
+  {"shape": "ball", "size": ["sb * 0.3"], "at": [0, "y0 + hb * 0.36", 0], "when": "form == 2", "material": "plate", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.04, "hb * 0.36 - sb * 0.29", 0.04], "at": [0, "y0", 0], "when": "form == 2", "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.07, 0.11, 0.07], "at": ["(i % 2 == 0 ? -1 : 1) * (pw / 2 + 0.17)", "0.16 * tiers", "(i < 2 ? -1 : 1) * (pw / 2 + 0.17)"], "count": "lit ? 4 : 0", "turn": ["(i < 2 ? -1 : 1) * -20", 0, "(i % 2 == 0 ? -1 : 1) * 20"], "material": "graphite", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.055, 0.004, 0.055], "at": ["(i % 2 == 0 ? -1 : 1) * (pw / 2 + 0.17 - 0.021)", "0.16 * tiers + 0.106", "(i < 2 ? -1 : 1) * (pw / 2 + 0.17 - 0.021)"], "count": "lit ? 4 : 0", "turn": ["(i < 2 ? -1 : 1) * -20", 0, "(i % 2 == 0 ? -1 : 1) * 20"], "material": "lamp_strip", "levels": [0, 0]}
+ ],
+ "lights": [
+  {"at": ["(i % 2 == 0 ? -1 : 1) * (pw / 2 + 0.17)", "0.16 * tiers + 0.25", "(i < 2 ? -1 : 1) * (pw / 2 + 0.17)"], "lumens": 900, "kelvin": 3000, "count": 4, "when": "lit"}
+ ],
+ "anchors": [
+  {"id": "read", "kind": "stand", "at": [0, 0, "w / 2 + 0.6"], "face": 180},
+  {"id": "step", "kind": "sit", "at": ["(i == 0 ? -1 : 1) * w * 0.3", 0.16, "w / 2 - 0.16"], "face": 0, "count": 2}
+ ],
+ "facts": [
+  {"id": "sculpture", "name": {"pt": "Altura da escultura", "en": "Sculpture height"}, "is": "hb", "unit": "m"},
+  {"id": "steps", "name": {"pt": "Degraus", "en": "Steps"}, "is": "tiers", "unit": "count"}
+ ]
+}

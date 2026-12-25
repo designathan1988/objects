@@ -1,0 +1,74 @@
+{
+ "id": "beer_tap",
+ "name": {"pt": "Chopeira", "en": "Beer tower"},
+ "group": "interior.restaurant",
+ "place": "floor",
+ "source": "Medidas de mercado: torre de chope de 45 a 55 cm acima do balcão, torneiras a cada 11 a 13 cm, chopeira com gabinete de 60 a 90 cm por 60 a 70 cm e 85 a 95 cm de altura, barril de 30 litros com 38 cm por 40 cm",
+ "box": ["max(w, tw)", "h", "d"],
+ "clear": {"front": 0.7},
+ "over": 0.05,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.55, "max": 1.8, "step": 0.001, "default": 0.7, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.55, "max": 0.75, "step": 0.001, "default": 0.65, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.3, "max": 1.55, "step": 0.001, "default": 1.42, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "taps", "name": {"pt": "Torneiras", "en": "Taps"}, "type": "count", "unit": "count", "min": 1, "max": 8, "step": 1, "default": 3},
+  {"id": "form", "name": {"pt": "Torre", "en": "Tower"}, "type": "choice", "default": "bar", "options": [{"id": "bar", "name": {"pt": "Em T", "en": "T-bar"}}, {"id": "box", "name": {"pt": "Coluna larga", "en": "Wide column"}}]},
+  {"id": "body", "name": {"pt": "Gabinete", "en": "Cabinet"}, "type": "material", "kinds": ["paint", "metal", "wood"], "default": "lacquer_graphite"},
+  {"id": "grip", "name": {"pt": "Alavancas", "en": "Tap handles"}, "type": "material", "kinds": ["wood", "paint", "plastic"], "default": "walnut_warm"},
+  {"id": "metal", "name": {"pt": "Metal da torre", "en": "Tower metal"}, "type": "material", "kinds": ["metal"], "default": "brass"}
+ ],
+ "let": [
+  {"id": "deck", "is": "h - 0.52"},
+  {"id": "sp", "is": "0.12"},
+  {"id": "tw", "is": "taps * sp + 0.09"},
+  {"id": "nd", "is": "max(1, round(w / 0.7))"},
+  {"id": "dw", "is": "w / nd"},
+  {"id": "kegs", "is": "max(1, floor((w - 0.06) / 0.4))"},
+  {"id": "legs", "is": "taps > 4 ? 2 : 1"},
+  {"id": "bar_y", "is": "deck + 0.3"},
+  {"id": "tz", "is": "-d / 2 + 0.24"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", "deck - 0.115", 0.03], "at": [0, 0.085, "-d / 2 + 0.015"], "hide": ["top", "bottom"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": [0.03, "deck - 0.03", "d - 0.055"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.015)", 0, 0.0025], "count": 2, "round": 0.002, "hide": ["top"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.06", 0.03, "d - 0.09"], "at": [0, 0.085, 0.0], "hide": ["left", "right"], "material": "body", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.062", 0.07, 0.02], "at": [0, 0.005, "d / 2 - 0.06"], "material": "plastic_black", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.12", 0.01, 0.002], "at": [0, "0.018 + 0.017 * i", "d / 2 - 0.0495"], "count": 3, "hide": ["left", "right", "top", "bottom", "back"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": ["w + 0.004", 0.03, "d"], "at": [0, "deck - 0.03", 0], "round": 0.004, "material": "steel_brushed", "levels": [0, 2]},
+  {"shape": "box", "size": ["dw - 0.004", "deck - 0.125", 0.028], "at": ["-w / 2 + dw * (i + 0.5)", 0.09, "d / 2 - 0.018"], "count": "nd", "round": 0.003, "moves": "door", "material": "body", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, 0, 0], [0, 0, 0.03], [0, 0.3, 0.03], [0, 0.3, 0]], "at": ["-w / 2 + dw * (i + 0.5) + (i % 2 == 0 ? 1 : -1) * (dw / 2 - 0.035)", "deck - 0.45", "d / 2 - 0.004"], "radius": 0.007, "section": "square", "count": "nd", "moves": "door", "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": [0.09, 0.035, 0.004], "at": ["-w / 2 + 0.09", "deck - 0.09", "d / 2 - 0.0025"], "moves": "door", "count": "nd", "when": "i == 0", "material": "screen_dark", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.18, 0.36, 0.18], "at": ["-w / 2 + 0.03 + (w - 0.06) / kegs * (i + 0.5)", 0.135, -0.02], "count": "kegs", "round": 0.02, "material": "steel_brushed", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.186, 0.02, 0.186], "at": ["-w / 2 + 0.03 + (w - 0.06) / kegs * (floor(i / 3) + 0.5)", "0.12 + 0.19 * (i % 3)", -0.02], "count": "kegs * 3", "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.03, 0.05, 0.03], "at": ["-w / 2 + 0.03 + (w - 0.06) / kegs * (i + 0.5)", 0.495, -0.02], "count": "kegs", "material": "plastic_red", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, 0.54, 0], [0, 0.62, 0], [0.05, 0.7, -0.05], [0.04, "deck - 0.03", -0.03]], "at": ["-w / 2 + 0.03 + (w - 0.06) / kegs * (i + 0.5)", 0, -0.02], "radius": 0.006, "count": "kegs", "bend": 0.04, "material": "rubber", "levels": [0, 0]},
+  {"shape": "box", "size": ["max(0.2, tw - 0.02)", 0.022, 0.2], "at": [0, "deck + 0.0005", "d / 2 - 0.15"], "round": 0.003, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["max(0.2, tw - 0.02) - 0.03", 0.002, 0.17], "at": [0, "deck + 0.0225", "d / 2 - 0.15"], "hide": ["bottom"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": ["max(0.2, tw - 0.02) - 0.03", 0.003, 0.006], "at": [0, "deck + 0.0235", "d / 2 - 0.15 - 0.0735 + 0.0163 * i"], "count": 10, "hide": ["bottom"], "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "cxs", "is": "legs == 1 ? 0 : (i == 0 ? -1 : 1) * tw * 0.3"}], "size": [0.075, 0.014, 0.075], "at": ["cxs", "deck + 0.0005", "tz"], "count": "legs", "round": 0.003, "material": "metal", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "cyl", "size": [0.04, "bar_y - deck", 0.04], "at": ["legs == 1 ? 0 : (i == 0 ? -1 : 1) * tw * 0.3", "deck + 0.01", "tz"], "count": "legs", "material": "metal", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "tube", "path": [["-tw / 2 + 0.01", 0, 0], ["tw / 2 - 0.01", 0, 0]], "at": [0, "bar_y", "tz"], "radius": 0.047, "material": "metal", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "cyl", "size": [0.052, 0.014, 0.052], "at": ["(i == 0 ? -1 : 1) * (tw / 2 - 0.012)", "bar_y - 0.007", "tz"], "count": 2, "turn": [0, 0, 90], "round": 0.004, "material": "metal", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "box", "size": ["tw", "bar_y + 0.05 - deck", 0.13], "at": [0, "deck + 0.0005", "tz"], "round": 0.01, "material": "metal", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["tw - 0.05", 0.05, 0.003], "at": [0, "deck + 0.08", "tz + 0.0655"], "hide": ["back"], "material": "body", "levels": [0, 0], "when": "form == 1"},
+  {"shape": "tube", "let": [{"id": "tx", "is": "(i - (taps - 1) / 2) * sp"}], "path": [[0, 0, 0.04], [0, 0, 0.115], [0, -0.075, 0.135]], "at": ["tx", "bar_y", "tz"], "radius": 0.0095, "count": "taps", "bend": 0.03, "material": "chrome", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "tx", "is": "(i - (taps - 1) / 2) * sp"}], "size": [0.014, 0.03, 0.014], "at": ["tx", "bar_y + 0.004", "tz + 0.1"], "count": "taps", "moves": "tap", "material": "chrome", "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "tx", "is": "(i - (taps - 1) / 2) * sp"}], "size": [0.0105, 0.13, 0.019], "at": ["tx", "bar_y + 0.032", "tz + 0.1"], "count": "taps", "moves": "tap", "material": "grip", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "tx", "is": "(i - (taps - 1) / 2) * sp"}], "size": [0.02, 0.008, 0.02], "at": ["tx", "bar_y + 0.162", "tz + 0.1"], "count": "taps", "moves": "tap", "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "tx", "is": "(i - (taps - 1) / 2) * sp"}], "size": [0.019, 0.004, 0.019], "at": ["tx", "bar_y + (form == 0 ? -0.002 : 0.012)", "tz + (form == 0 ? 0.047 : 0.066)"], "count": "form == 0 ? 0 : taps", "pick": "i", "turn": [90, 0, 0], "material": ["pack_coral", "pack_teal", "pack_mustard", "pack_navy"], "levels": [0, 0]},
+  {"shape": "lathe", "points": [[0.031, 0], [0.037, 0.12], [0, 0.12]], "at": ["-0.045 + 0.1 * i", "deck + 0.0265", "d / 2 - 0.13 + 0.03 * i"], "count": "tw > 0.3 ? 2 : 1", "material": "glass_amber", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.0372, 0.022, 0.0372], "at": ["-0.045 + 0.1 * i", "deck + 0.147", "d / 2 - 0.13 + 0.03 * i"], "count": "tw > 0.3 ? 2 : 1", "round": 0.005, "material": "food_cream", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "door", "name": {"pt": "Portas", "en": "Doors"}, "kind": "hinge", "axis": [0, 1, 0], "each": "nd", "at": ["i % 2 == 0 ? -w / 2 + dw * i : -w / 2 + dw * (i + 1)", 0, "d / 2 - 0.02"], "open": "i % 2 == 0 ? -100 : 100", "seconds": 0.8},
+  {"id": "tap", "name": {"pt": "Torneiras", "en": "Taps"}, "kind": "hinge", "axis": [1, 0, 0], "each": "taps", "at": [0, "bar_y + 0.01", "tz + 0.1"], "open": 32, "seconds": 0.4}
+ ],
+ "anchors": [
+  {"id": "pour", "kind": "stand", "at": [0, 0, "d / 2 + 0.35"], "face": 180},
+  {"id": "power", "kind": "power", "at": [0, 0.1, "-d / 2"], "face": 180}
+ ],
+ "facts": [
+  {"id": "taps", "name": {"pt": "Torneiras", "en": "Taps"}, "is": "taps", "unit": "count"},
+  {"id": "kegs", "name": {"pt": "Barris", "en": "Kegs"}, "is": "kegs", "unit": "count"}
+ ]
+}

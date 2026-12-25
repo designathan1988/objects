@@ -1,0 +1,65 @@
+{
+ "id": "fryer",
+ "name": {"pt": "Fritadeira", "en": "Fryer"},
+ "group": "interior.restaurant",
+ "place": "floor",
+ "source": "Medidas de mercado: fritadeira de 35 a 45 cm por cuba, 70 a 85 cm de fundo e 85 a 95 cm de altura, 15 a 25 litros de óleo a 160-190 graus, 2 cestos por cuba",
+ "box": ["w", "h + 0.2", "d"],
+ "clear": {"front": 0.9},
+ "over": 0.09,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.38, "max": 2, "step": 0.001, "default": 0.8, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.65, "max": 0.9, "step": 0.001, "default": 0.76, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.82, "max": 0.96, "step": 0.001, "default": 0.9, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "goods", "name": {"pt": "Com batatas", "en": "With chips"}, "type": "switch", "default": true},
+  {"id": "metal", "name": {"pt": "Inox", "en": "Stainless steel"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed"},
+  {"id": "grip", "name": {"pt": "Cabos", "en": "Grips"}, "type": "material", "kinds": ["plastic"], "default": "plastic_red"}
+ ],
+ "let": [
+  {"id": "wells", "is": "max(1, round(w / 0.4))"},
+  {"id": "fw", "is": "w / wells"},
+  {"id": "bw", "is": "fw * 0.4"},
+  {"id": "bl", "is": "d - 0.31"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w - 0.004", "h - 0.33", "d - 0.06"], "at": [0, 0.11, -0.03], "round": 0.003, "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.024, 0.112, 0.024], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.05)", 0, "(i < 2 ? -1 : 1) * (d / 2 - 0.09) - 0.02"], "count": 4, "material": "steel", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.235, 0.025], "at": [0, "h - 0.235", "((i == 0 ? -1 : 1) * ((d) - (0.025)) / 2)"], "count": 2, "round": 0.0015, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.025, 0.235, "(d) - 2 * (0.025)"], "at": ["((i == 0 ? -1 : 1) * ((w) - (0.025)) / 2)", "h - 0.235", 0], "count": 2, "round": 0.0015, "hide": ["front", "back"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["(w) - 2 * (0.025)", "0.008", "(d) - 2 * (0.025)"], "at": [0, "h - 0.235", 0], "hide": ["left", "right", "front", "back"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.04", 0.012, 0.13], "at": [0, "h - 0.014", "d / 2 - 0.09"], "hide": ["left", "right"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.04", 0.012, 0.09], "at": [0, "h - 0.014", "-d / 2 + 0.07"], "hide": ["left", "right"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.05, 0.19, "d - 0.05"], "at": ["-w / 2 + fw * (i + 1)", "h - 0.1925", 0], "count": "wells - 1", "hide": ["front", "back", "bottom"], "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["fw - 0.048", 0.004, "d - 0.25"], "at": ["-w / 2 + fw * (i + 0.5)", "h - 0.075", -0.02], "count": "wells", "hide": ["bottom", "left", "right", "front", "back"], "material": "oil", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.2, 0.03], "at": [0, "h", "-d / 2 + 0.015"], "round": 0.003, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.06", 0.02, 0.02], "at": [0, "h + 0.15", "-d / 2 + 0.04"], "round": 0.003, "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": ["fw - 0.02", "h - 0.36", 0.022], "at": ["-w / 2 + fw * (i + 0.5)", 0.12, "d / 2 - 0.0485"], "count": "wells", "round": 0.003, "moves": "door", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, 0, 0], [0, 0, 0.03], [0, 0.16, 0.03], [0, 0.16, 0]], "at": ["-w / 2 + fw * (i + 0.5) + fw / 2 - 0.05", "h - 0.44", "d / 2 - 0.0375"], "radius": 0.007, "section": "square", "count": "wells", "moves": "door", "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.0325, 0.004, 0.0325], "at": ["-w / 2 + fw * (i + 0.5)", "(h - 0.13) + (-0.002)", "(d / 2) + (0.002)"], "turn": [90, 0, 0], "count": "wells", "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.026, 0.022, 0.022099999999999998], "at": ["-w / 2 + fw * (i + 0.5)", "(h - 0.13) + (-0.011)", "(d / 2) + (0.0145)"], "turn": [90, 0, 0], "count": "wells", "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "box", "size": [0.004, 0.0208, 0.001], "at": ["-w / 2 + fw * (i + 0.5)", "(h - 0.13) + (0.0039)", "(d / 2) + (0.0258)"], "count": "wells", "hide": ["back", "left", "right", "top", "bottom"], "material": "paper_white", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.007, 0.006, 0.007], "at": ["-w / 2 + fw * (floor(i / 2) + 0.5) + 0.065 + 0.028 * (i % 2)", "h - 0.133", "d / 2 + 0.002"], "count": "2 * wells", "turn": [90, 0, 0], "material": ["led_green", "led_red"], "levels": [0, 0]},
+  {"shape": "tube", "let": [{"id": "fx", "is": "-w / 2 + fw * (floor(i / 2) + 0.5) + (i % 2 == 0 ? -1 : 1) * fw * 0.215"}], "path": [["-bw / 2", 0, "-bl / 2"], ["bw / 2", 0, "-bl / 2"], ["bw / 2", 0, "bl / 2"], ["-bw / 2", 0, "bl / 2"], ["-bw / 2", 0, "-bl / 2"]], "at": ["fx", "h - 0.02", "-0.01"], "radius": 0.0035, "count": "2 * wells", "material": "chrome", "levels": [0, 1], "moves": "basket"},
+  {"shape": "tube", "let": [{"id": "fx", "is": "-w / 2 + fw * (floor(i / 2) + 0.5) + (i % 2 == 0 ? -1 : 1) * fw * 0.215"}], "path": [["-bw / 2 + 0.008", 0, "-bl / 2 + 0.01"], ["bw / 2 - 0.008", 0, "-bl / 2 + 0.01"], ["bw / 2 - 0.008", 0, "bl / 2 - 0.01"], ["-bw / 2 + 0.008", 0, "bl / 2 - 0.01"], ["-bw / 2 + 0.008", 0, "-bl / 2 + 0.01"]], "at": ["fx", "h - 0.14", "-0.01"], "radius": 0.0025, "count": "2 * wells", "material": "chrome", "levels": [0, 0], "moves": "basket"},
+  {"shape": "sheet", "let": [{"id": "fx", "is": "-w / 2 + fw * (floor(i / 2) + 0.5) + (i % 2 == 0 ? -1 : 1) * fw * 0.215"}], "size": [0.0015], "points": [["1 * (bw / 2 - 0.004)", -0.02, "1 * (bl / 2 - 0.005)"], ["-1 * (bw / 2 - 0.004)", -0.02, "1 * (bl / 2 - 0.005)"], ["-1 * (bw / 2 - 0.008)", -0.14, "1 * (bl / 2 - 0.01)"], ["1 * (bw / 2 - 0.008)", -0.14, "1 * (bl / 2 - 0.01)"]], "at": ["fx", "h", "-0.01"], "flat": true, "count": "2 * wells", "material": "screen_mesh", "levels": [0, 1], "moves": "basket"},
+  {"shape": "sheet", "let": [{"id": "fx", "is": "-w / 2 + fw * (floor(i / 2) + 0.5) + (i % 2 == 0 ? -1 : 1) * fw * 0.215"}], "size": [0.0015], "points": [["1 * (bw / 2 - 0.004)", -0.02, "-1 * (bl / 2 - 0.005)"], ["1 * (bw / 2 - 0.004)", -0.02, "1 * (bl / 2 - 0.005)"], ["1 * (bw / 2 - 0.008)", -0.14, "1 * (bl / 2 - 0.01)"], ["1 * (bw / 2 - 0.008)", -0.14, "-1 * (bl / 2 - 0.01)"]], "at": ["fx", "h", "-0.01"], "flat": true, "count": "2 * wells", "material": "screen_mesh", "levels": [0, 1], "moves": "basket"},
+  {"shape": "sheet", "let": [{"id": "fx", "is": "-w / 2 + fw * (floor(i / 2) + 0.5) + (i % 2 == 0 ? -1 : 1) * fw * 0.215"}], "size": [0.0015], "points": [["-1 * (bw / 2 - 0.004)", -0.02, "-1 * (bl / 2 - 0.005)"], ["1 * (bw / 2 - 0.004)", -0.02, "-1 * (bl / 2 - 0.005)"], ["1 * (bw / 2 - 0.008)", -0.14, "-1 * (bl / 2 - 0.01)"], ["-1 * (bw / 2 - 0.008)", -0.14, "-1 * (bl / 2 - 0.01)"]], "at": ["fx", "h", "-0.01"], "flat": true, "count": "2 * wells", "material": "screen_mesh", "levels": [0, 1], "moves": "basket"},
+  {"shape": "sheet", "let": [{"id": "fx", "is": "-w / 2 + fw * (floor(i / 2) + 0.5) + (i % 2 == 0 ? -1 : 1) * fw * 0.215"}], "size": [0.0015], "points": [["-1 * (bw / 2 - 0.004)", -0.02, "1 * (bl / 2 - 0.005)"], ["-1 * (bw / 2 - 0.004)", -0.02, "-1 * (bl / 2 - 0.005)"], ["-1 * (bw / 2 - 0.008)", -0.14, "-1 * (bl / 2 - 0.01)"], ["-1 * (bw / 2 - 0.008)", -0.14, "1 * (bl / 2 - 0.01)"]], "at": ["fx", "h", "-0.01"], "flat": true, "count": "2 * wells", "material": "screen_mesh", "levels": [0, 1], "moves": "basket"},
+  {"shape": "tube", "let": [{"id": "fx", "is": "-w / 2 + fw * (floor(i / 2) + 0.5) + (i % 2 == 0 ? -1 : 1) * fw * 0.215"}], "path": [["-0.03", 0, 0], ["0", 0.05, 0.09], ["0", 0.075, 0.2]], "at": ["fx", "h - 0.02", "bl / 2 - 0.01"], "radius": 0.0045, "count": "2 * wells", "material": "chrome", "levels": [0, 0], "moves": "basket"},
+  {"shape": "tube", "let": [{"id": "fx", "is": "-w / 2 + fw * (floor(i / 2) + 0.5) + (i % 2 == 0 ? -1 : 1) * fw * 0.215"}], "path": [["0.03", 0, 0], ["0", 0.05, 0.09]], "at": ["fx", "h - 0.02", "bl / 2 - 0.01"], "radius": 0.0045, "count": "2 * wells", "material": "chrome", "levels": [0, 0], "moves": "basket"},
+  {"shape": "tube", "let": [{"id": "fx", "is": "-w / 2 + fw * (floor(i / 2) + 0.5) + (i % 2 == 0 ? -1 : 1) * fw * 0.215"}], "path": [[0, 0.058, 0.13], [0, 0.082, 0.235]], "at": ["fx", "h - 0.02", "bl / 2 - 0.01"], "radius": 0.012, "count": "2 * wells", "material": "grip", "levels": [0, 0], "moves": "basket"},
+  {"shape": "box", "let": [{"id": "fx", "is": "-w / 2 + fw * (floor(i / 2) + 0.5) + (i % 2 == 0 ? -1 : 1) * fw * 0.215"}], "size": ["bw - 0.02", 0.05, "bl - 0.03"], "at": ["fx", "h - 0.13", "-0.01"], "count": "goods ? 2 * wells : 0", "hide": ["bottom"], "material": "food_yellow", "levels": [0, 1], "moves": "basket"},
+  {"shape": "box", "size": [0.011, 0.011, "0.06 + 0.03 * rand(i)"], "at": ["-w / 2 + fw * (floor(i / 28) + 0.5) + (floor(i / 14) % 2 == 0 ? -1 : 1) * fw * 0.215 + (rand(i + 1) - 0.5) * (bw - 0.06)", "h - 0.079 + 0.022 * rand(i + 2)", "(rand(i + 3) - 0.5) * (bl - 0.09) - 0.01"], "count": "goods ? 28 * wells : 0", "pick": "i", "turn": ["50 * (rand(i + 4) - 0.5)", "180 * rand(i + 5)", 0], "hide": ["bottom"], "material": ["food_yellow", "food_bread", "food_yellow"], "levels": [0, 0], "moves": "basket"}
+ ],
+ "moving": [
+  {"id": "basket", "name": {"pt": "Cestos", "en": "Baskets"}, "kind": "slide", "axis": [0, 1, 0], "each": "2 * wells", "open": 0.17, "seconds": 0.8, "say": {"pt": ["Levantar", "Baixar"], "en": ["Lift", "Lower"]}},
+  {"id": "door", "name": {"pt": "Portas", "en": "Doors"}, "kind": "hinge", "axis": [0, 1, 0], "each": "wells", "at": ["-w / 2 + fw * i + 0.01", 0, "d / 2 - 0.05"], "open": -100, "seconds": 0.7}
+ ],
+ "anchors": [
+  {"id": "fry", "kind": "stand", "at": ["-w / 2 + fw * (i + 0.5)", 0, "d / 2 + 0.35"], "face": 180, "count": "wells"},
+  {"id": "power", "kind": "power", "at": [0, 0.3, "-d / 2"], "face": 180}
+ ],
+ "facts": [
+  {"id": "wells", "name": {"pt": "Cubas", "en": "Wells"}, "is": "wells", "unit": "count"}
+ ]
+}

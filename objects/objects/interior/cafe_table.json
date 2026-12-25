@@ -1,0 +1,56 @@
+{
+ "id": "cafe_table",
+ "name": {"pt": "Mesa de café", "en": "Café table"},
+ "group": "interior.restaurant",
+ "place": "floor",
+ "source": "Medidas de mercado: mesa de 60 a 80 cm de diâmetro a 73-76 cm do piso, base de 40 a 45 cm com coluna de 6 a 8 cm, cadeira com assento a 45 cm e 42 cm de largura",
+ "box": ["chairs == 0 ? w : 2 * reach", "h", "chairs == 0 || chairs == 2 ? w : 2 * reach"],
+ "clear": {"front": 0.5, "back": 0.5},
+ "over": 0.16,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Diâmetro ou lado", "en": "Diameter or side"}, "type": "length", "unit": "m", "min": 0.55, "max": 1.1, "step": 0.001, "default": 0.7, "handle": {"axis": "r", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.7, "max": 1.08, "step": 0.001, "default": 0.75, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "form", "name": {"pt": "Formato do tampo", "en": "Top shape"}, "type": "choice", "default": "round", "options": [{"id": "round", "name": {"pt": "Redondo", "en": "Round"}}, {"id": "square", "name": {"pt": "Quadrado", "en": "Square"}}]},
+  {"id": "base", "name": {"pt": "Base", "en": "Base"}, "type": "choice", "default": "disc", "options": [{"id": "disc", "name": {"pt": "Disco", "en": "Disc"}}, {"id": "cross", "name": {"pt": "Cruzeta", "en": "Cross"}}]},
+  {"id": "chairs", "name": {"pt": "Cadeiras", "en": "Chairs"}, "type": "count", "unit": "count", "min": 0, "max": 4, "step": 1, "default": 2},
+  {"id": "cups", "name": {"pt": "Xícaras", "en": "Cups"}, "type": "switch", "default": true},
+  {"id": "top", "name": {"pt": "Tampo", "en": "Top"}, "type": "material", "kinds": ["stone", "wood", "metal"], "default": "marble_white"},
+  {"id": "seat_m", "name": {"pt": "Assentos", "en": "Seats"}, "type": "material", "kinds": ["wood", "paint", "plastic"], "default": "oak_natural", "when": "chairs > 0"},
+  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal"], "default": "iron_black"}
+ ],
+ "let": [
+  {"id": "br", "is": "clamp(w * 0.3, 0.19, 0.27)"},
+  {"id": "far", "is": "w / 2 + 0.16"},
+  {"id": "reach", "is": "far + 0.235"}
+ ],
+ "parts": [
+  {"shape": "cyl", "size": ["w / 2", 0.026, "w / 2"], "at": [0, "h - 0.026", 0], "when": "form == 0", "round": 0.005, "material": "top", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.026], "points": [["-w / 2", "-w / 2", 0.04], ["w / 2", "-w / 2", 0.04], ["w / 2", "w / 2", 0.04], ["-w / 2", "w / 2", 0.04]], "at": [0, "h - 0.026 + (0.026) / 2", 0], "turn": [-90, 0, 0], "when": "form == 1", "round": 0.004, "material": "top", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["w * 0.2", 0.008, "w * 0.2"], "at": [0, "h - 0.034", 0], "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.034, "h - 0.06", 0.034], "at": [0, 0.028, 0], "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["br", 0.012, "br"], "at": [0, 0.003, 0], "when": "base == 0", "round": 0.003, "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["br * 0.92", 0.02, 0.04], "at": [0, 0.015, 0], "when": "base == 0", "material": "metal", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0.02, 0.05, 0], ["br", 0.022, 0]], "at": [0, 0, 0], "radius": 0.019, "section": "square", "count": "base == 1 ? 4 : 0", "turn": [0, "45 + i * 90", 0], "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.018, 0.006, 0.018], "at": ["cos(45 + i * 90) * (br - 0.02)", 0, "sin(45 + i * 90) * (br - 0.02)"], "count": "base == 1 ? 4 : 0", "material": "rubber", "levels": [0, 0]},
+  {"shape": "tube", "let": [{"id": "k", "is": "floor(i / 2)"}, {"id": "j", "is": "i % 2"}, {"id": "a", "is": "chairs == 2 ? 180 * k : 90 + 360 / max(chairs, 1) * k"}, {"id": "cx", "is": "cos(a) * far"}, {"id": "cz", "is": "sin(a) * far"}, {"id": "yaw", "is": "atan2(-cos(a), -sin(a))"}], "path": [["(j == 0 ? -1 : 1) * 0.19", 0.004, 0.2], ["(j == 0 ? -1 : 1) * 0.165", 0.44, 0.16]], "at": ["cx", 0, "cz"], "radius": 0.0095, "turn": [0, "yaw", 0], "count": "chairs * 2", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "k", "is": "floor(i / 2)"}, {"id": "j", "is": "i % 2"}, {"id": "a", "is": "chairs == 2 ? 180 * k : 90 + 360 / max(chairs, 1) * k"}, {"id": "cx", "is": "cos(a) * far"}, {"id": "cz", "is": "sin(a) * far"}, {"id": "yaw", "is": "atan2(-cos(a), -sin(a))"}], "path": [["(j == 0 ? -1 : 1) * 0.185", 0.004, -0.22], ["(j == 0 ? -1 : 1) * 0.168", 0.44, -0.165], ["(j == 0 ? -1 : 1) * 0.175", 0.84, -0.225]], "at": ["cx", 0, "cz"], "radius": 0.0095, "turn": [0, "yaw", 0], "count": "chairs * 2", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "k", "is": "floor(i / 1)"}, {"id": "a", "is": "chairs == 2 ? 180 * k : 90 + 360 / max(chairs, 1) * k"}, {"id": "cx", "is": "cos(a) * far"}, {"id": "cz", "is": "sin(a) * far"}, {"id": "yaw", "is": "atan2(-cos(a), -sin(a))"}], "path": [[-0.18, 0.24, -0.187], [0.18, 0.24, -0.187]], "at": ["cx", 0, "cz"], "radius": 0.007, "turn": [0, "yaw", 0], "count": "chairs * 1", "material": "metal", "levels": [0, 0]},
+  {"shape": "tube", "let": [{"id": "k", "is": "floor(i / 1)"}, {"id": "a", "is": "chairs == 2 ? 180 * k : 90 + 360 / max(chairs, 1) * k"}, {"id": "cx", "is": "cos(a) * far"}, {"id": "cz", "is": "sin(a) * far"}, {"id": "yaw", "is": "atan2(-cos(a), -sin(a))"}], "path": [[-0.176, 0.24, 0.178], [0.176, 0.24, 0.178]], "at": ["cx", 0, "cz"], "radius": 0.007, "turn": [0, "yaw", 0], "count": "chairs * 1", "material": "metal", "levels": [0, 0]},
+  {"shape": "prism", "let": [{"id": "k", "is": "floor(i / 1)"}, {"id": "a", "is": "chairs == 2 ? 180 * k : 90 + 360 / max(chairs, 1) * k"}, {"id": "cx", "is": "cos(a) * far"}, {"id": "cz", "is": "sin(a) * far"}, {"id": "yaw", "is": "atan2(-cos(a), -sin(a))"}], "size": [0.024], "points": [[-0.2, -0.205, 0.05], [0.2, -0.205, 0.05], [0.185, 0.18, 0.07], [-0.185, 0.18, 0.07]], "at": ["cx", 0.447, "cz"], "turn": [-90, "yaw", 0], "round": 0.007, "count": "chairs * 1", "material": "seat_m", "levels": [0, 2]},
+  {"shape": "sheet", "let": [{"id": "k", "is": "floor(i / 1)"}, {"id": "a", "is": "chairs == 2 ? 180 * k : 90 + 360 / max(chairs, 1) * k"}, {"id": "cx", "is": "cos(a) * far"}, {"id": "cz", "is": "sin(a) * far"}, {"id": "yaw", "is": "atan2(-cos(a), -sin(a))"}], "size": [0.012], "points": [[-0.178, 0.66, -0.188], [0.178, 0.66, -0.188], [0.182, 0.83, -0.214], [-0.182, 0.83, -0.214]], "at": ["cx", 0, "cz"], "flat": true, "turn": [0, "yaw", 0], "count": "chairs * 1", "material": "seat_m", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.05, 0.007, 0.066], "at": ["(i == 0 ? -1 : 1) * w * 0.27", "h", "(i == 0 ? 1 : -1) * w * 0.05"], "count": 2, "material": "ceramic_white", "levels": [0, 0], "when": "cups"},
+  {"shape": "lathe", "points": [[0.022, 0.006], [0.038, 0.058], [0.034, 0.058], [0, 0.046]], "at": ["(i == 0 ? -1 : 1) * w * 0.27", "h", "(i == 0 ? 1 : -1) * w * 0.05"], "count": 2, "material": "ceramic_white", "levels": [0, 0], "when": "cups"},
+  {"shape": "cyl", "size": [0.0325, 0.001, 0.0325], "at": ["(i == 0 ? -1 : 1) * w * 0.27", "h + 0.05", "(i == 0 ? 1 : -1) * w * 0.05"], "count": 2, "material": "food_choco", "levels": [0, 0], "when": "cups"},
+  {"shape": "tube", "path": [[0.033, 0.048, 0], [0.055, 0.044, 0], [0.05, 0.02, 0], [0.028, 0.018, 0]], "at": ["(i == 0 ? -1 : 1) * w * 0.27", "h", "(i == 0 ? 1 : -1) * w * 0.05"], "radius": 0.0045, "count": 2, "turn": [0, "i * 180 - 30", 0], "material": "ceramic_white", "levels": [0, 0], "when": "cups"},
+  {"shape": "cyl", "size": [0.032, 0.06, 0.038], "at": [0, "h", "-w * 0.18"], "material": "ceramic_terracotta", "levels": [0, 0], "when": "cups"},
+  {"shape": "box", "size": [0.06, 0.05, 0.06], "at": [0, "h + 0.05", "-w * 0.18"], "round": 0.018, "hide": ["bottom"], "material": "food_leaf", "levels": [0, 0], "when": "cups"}
+ ],
+ "anchors": [
+  {"id": "seat", "kind": "sit", "at": ["cos(chairs == 2 ? 180 * i : 90 + 360 / max(chairs, 1) * i) * far", 0.46, "sin(chairs == 2 ? 180 * i : 90 + 360 / max(chairs, 1) * i) * far"], "face": "atan2(-cos(chairs == 2 ? 180 * i : 90 + 360 / max(chairs, 1) * i), -sin(chairs == 2 ? 180 * i : 90 + 360 / max(chairs, 1) * i))", "count": "chairs"},
+  {"id": "top", "kind": "surface", "at": [0, "h", 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "seats", "name": {"pt": "Lugares", "en": "Seats"}, "is": "chairs", "unit": "count"}
+ ]
+}

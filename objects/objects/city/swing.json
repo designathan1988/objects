@@ -1,0 +1,62 @@
+{
+ "id": "swing",
+ "name": {"pt": "Balanço", "en": "Swing"},
+ "group": "city.park",
+ "place": "ground",
+ "source": "ABNT NBR 16071 (parques infantis), em linhas gerais: guarda a partir de 60 cm de altura, vãos que não prendem a cabeça (menos de 8,9 cm ou mais de 23 cm). Balanço: dois assentos por vão, assento a 40 a 50 cm do chão, viga a 2,00 a 2,50 m, corrente de elo curto",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 1.8, "back": 1.8},
+ "over": 0.03,
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 2.6, "max": 9.6, "step": 0.001, "default": 3.4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.9, "max": 3, "step": 0.001, "default": 2.3, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Abertura dos pés", "en": "Leg spread"}, "type": "length", "unit": "m", "min": 1.4, "max": 2.8, "step": 0.001, "default": 1.9, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "seat_h", "name": {"pt": "Altura do assento", "en": "Seat height"}, "type": "length", "unit": "m", "min": 0.36, "max": 0.6, "step": 0.005, "default": 0.45},
+  {"id": "seat", "name": {"pt": "Assento", "en": "Seat"}, "type": "choice", "default": "belt", "options": [{"id": "belt", "name": {"pt": "Cinta", "en": "Belt"}}, {"id": "board", "name": {"pt": "Prancha", "en": "Board"}}, {"id": "baby", "name": {"pt": "Cadeirinha de bebê", "en": "Toddler seat"}}, {"id": "mixed", "name": {"pt": "Metade de cada", "en": "Half of each"}}]},
+  {"id": "metal", "name": {"pt": "Estrutura", "en": "Frame"}, "type": "material", "kinds": ["paint", "metal", "wood"], "default": "lacquer_blue"},
+  {"id": "accent", "name": {"pt": "Luvas e tampas", "en": "Sleeves and caps"}, "type": "material", "kinds": ["plastic", "paint", "wood"], "default": "plastic_yellow"},
+  {"id": "colour", "name": {"pt": "Assentos", "en": "Seats"}, "type": "material", "kinds": ["plastic", "paint", "wood"], "default": "plastic_red"}
+ ],
+ "let": [
+  {"id": "seats", "is": "clamp(floor(w / 1.3), 2, 6)"},
+  {"id": "bays", "is": "ceil(seats / 2)"},
+  {"id": "x0", "is": "-w / 2 + 0.16"},
+  {"id": "cell", "is": "(w - 0.32) / seats"},
+  {"id": "yb", "is": "h - 0.05"},
+  {"id": "zf", "is": "d / 2 - 0.07"},
+  {"id": "zc", "is": "zf + (0.028 - zf) * h * 0.36 / (yb - 0.01)"},
+  {"id": "links", "is": "clamp(round((yb - 0.17 - seat_h) / 0.062), 10, seats > 4 ? 28 : 40)"}
+ ],
+ "parts": [
+  {"shape": "tube", "path": [["-w / 2 + 0.03", "yb", 0], ["w / 2 - 0.03", "yb", 0]], "at": [0, 0, 0], "radius": 0.045, "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.051, 0.035, 0.051], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.0175)", "yb - 0.0175", 0], "count": 2, "turn": [0, 0, 90], "round": 0.006, "material": "accent", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "xf", "is": "x0 + cell * min(2 * floor(i / 2), seats)"}], "path": [["xf", 0.005, "(i % 2 == 0 ? -1 : 1) * zf"], ["xf", "yb - 0.01", "(i % 2 == 0 ? -1 : 1) * 0.028"]], "at": [0, 0, 0], "radius": 0.03, "count": "(bays + 1) * 2", "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.06, 0.16, 0.06], "at": ["x0 + cell * min(2 * i, seats)", "yb - 0.08", 0], "count": "bays + 1", "turn": [0, 0, 90], "round": 0.006, "material": "accent", "levels": [0, 1]},
+  {"shape": "tube", "path": [["x0 + cell * min(2 * i, seats)", "h * 0.36", "-zc"], ["x0 + cell * min(2 * i, seats)", "h * 0.36", "zc"]], "at": [0, 0, 0], "radius": 0.02, "count": "bays + 1", "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "let": [{"id": "j", "is": "i"}, {"id": "xf", "is": "x0 + cell * min(2 * floor(j / 2), seats)"}, {"id": "zs", "is": "(j % 2 == 0 ? -1 : 1)"}], "size": [0.06, 0.01, 0.06], "at": ["xf", 0, "zs * zf"], "count": "(bays + 1) * 2", "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "j", "is": "floor(i / 4)"}, {"id": "xf", "is": "x0 + cell * min(2 * floor(j / 2), seats)"}, {"id": "zs", "is": "(j % 2 == 0 ? -1 : 1)"}], "size": [0.008, 0.012, 0.008], "at": ["xf + 0.042 * cos(i * 90 + 45)", 0.01, "zs * zf + 0.042 * sin(i * 90 + 45)"], "count": "((bays + 1) * 2) * 4", "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "floor(i / 2)"}, {"id": "sk", "is": "seat == 3 ? (k % 2) * 2 : seat"}, {"id": "xc", "is": "sk == 2 ? 0.17 : 0.235"}, {"id": "xs", "is": "x0 + cell * (k + 0.5)"}], "size": [0.054, 0.05, 0.054], "at": ["xs + (i % 2 == 0 ? -1 : 1) * xc", "yb - 0.025", 0], "count": "seats * 2", "turn": [0, 0, 90], "round": 0.004, "material": "steel", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 2)"}, {"id": "sk", "is": "seat == 3 ? (k % 2) * 2 : seat"}, {"id": "xc", "is": "sk == 2 ? 0.17 : 0.235"}, {"id": "xs", "is": "x0 + cell * (k + 0.5)"}], "size": [0.014, 0.055, 0.04], "at": ["xs + (i % 2 == 0 ? -1 : 1) * xc", "yb - 0.1", 0], "count": "seats * 2", "round": 0.003, "material": "steel", "levels": [0, 0]},
+  {"shape": "tube", "let": [{"id": "c", "is": "floor(i / links)"}, {"id": "k", "is": "floor(c / 2)"}, {"id": "q", "is": "c % 2"}, {"id": "sk", "is": "seat == 3 ? (k % 2) * 2 : seat"}, {"id": "xc", "is": "sk == 2 ? 0.17 : 0.235"}, {"id": "xs", "is": "x0 + cell * (k + 0.5)"}, {"id": "y0", "is": "seat_h + (sk == 2 ? 0.25 : 0.075)"}, {"id": "p", "is": "(yb - 0.095 - y0) / links"}], "path": [[-0.011, -0.007, 0], [0.011, -0.007, 0], [0.011, "p + 0.007", 0], [-0.011, "p + 0.007", 0], [-0.011, -0.007, 0]], "at": ["xs + (q == 0 ? -1 : 1) * xc", "y0 + p * (i % links)", 0], "radius": 0.0035, "section": "square", "count": "seats * 2 * links", "turn": [0, "(i % links) % 2 * 90", 0], "moves": "seat", "material": "steel", "levels": [0, 0]},
+  {"shape": "tube", "let": [{"id": "k", "is": "floor(i / 2)"}, {"id": "sk", "is": "seat == 3 ? (k % 2) * 2 : seat"}, {"id": "xc", "is": "sk == 2 ? 0.17 : 0.235"}, {"id": "xs", "is": "x0 + cell * (k + 0.5)"}], "path": [["xs + (i % 2 == 0 ? -1 : 1) * xc", "seat_h + (sk == 2 ? 0.25 : 0.075)", 0], ["xs + (i % 2 == 0 ? -1 : 1) * xc", "yb - 0.09", 0]], "at": [0, 0, 0], "radius": 0.006, "section": "square", "count": "seats * 2", "moves": "seat", "material": "steel", "levels": [1, 2]},
+  {"shape": "prism", "size": [0.17], "points": [[-0.235, 0.05, 0, 0.055], [0.235, 0.05], [0.235, 0.064, 0, -0.055], [-0.235, 0.064]], "at": ["x0 + cell * (i + 0.5)", "seat_h", 0], "count": "seats", "when": "(seat == 3 ? (i % 2) * 2 : seat) == 0", "round": 0.003, "moves": "seat", "material": "colour", "levels": [0, 2]},
+  {"shape": "box", "size": [0.47, 0.028, 0.18], "at": ["x0 + cell * (i + 0.5)", "seat_h - 0.012", 0], "count": "seats", "when": "seat == 1", "round": 0.006, "moves": "seat", "material": "colour", "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "k", "is": "floor(i / 4)"}, {"id": "q", "is": "(i % 2 == 0 ? -1 : 1)"}, {"id": "s_", "is": "(floor(i / 2) % 2 == 0 ? -1 : 1)"}], "path": [["q * 0.235", 0.08, 0], ["q * 0.235", "seat == 1 ? 0.012 : 0.055", "s_ * 0.06"]], "at": ["x0 + cell * (k + 0.5)", "seat_h", 0], "radius": 0.005, "count": "seats * 4", "when": "(seat == 3 ? (k % 2) * 2 : seat) < 2", "moves": "seat", "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": [0.3, 0.025, 0.26], "at": ["x0 + cell * (i + 0.5)", "seat_h", 0], "count": "seats", "when": "(seat == 3 ? (i % 2) * 2 : seat) == 2", "round": 0.008, "moves": "seat", "material": "colour", "levels": [0, 2]},
+  {"shape": "box", "size": [0.32, 0.25, 0.022], "at": ["x0 + cell * (i + 0.5)", "seat_h + 0.012", -0.138], "count": "seats", "when": "(seat == 3 ? (i % 2) * 2 : seat) == 2", "round": 0.009, "moves": "seat", "material": "colour", "levels": [0, 2]},
+  {"shape": "box", "size": [0.32, 0.09, 0.022], "at": ["x0 + cell * (i + 0.5)", "seat_h + 0.172", 0.138], "count": "seats", "when": "(seat == 3 ? (i % 2) * 2 : seat) == 2", "round": 0.009, "moves": "seat", "material": "colour", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": [0.022, 0.2, 0.254], "at": ["x0 + cell * (k + 0.5) + (i % 2 == 0 ? -1 : 1) * 0.149", "seat_h + 0.062", 0], "count": "seats * 2", "when": "(seat == 3 ? (k % 2) * 2 : seat) == 2", "round": 0.009, "moves": "seat", "material": "colour", "levels": [0, 1]},
+  {"shape": "box", "size": [0.03, 0.17, 0.02], "at": ["x0 + cell * (i + 0.5)", "seat_h + 0.022", 0.136], "count": "seats", "when": "(seat == 3 ? (i % 2) * 2 : seat) == 2", "round": 0.006, "moves": "seat", "material": "colour", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "seat", "name": {"pt": "Balanço", "en": "Seat"}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, "yb - 0.09", 0], "each": "seats", "open": "i % 2 == 0 ? -34 : 34", "seconds": 1.1}
+ ],
+ "anchors": [
+  {"id": "seat", "kind": "sit", "at": ["x0 + cell * (i + 0.5)", "seat_h + 0.02", 0], "face": 0, "count": "seats"}
+ ],
+ "facts": [
+  {"id": "seats", "name": {"pt": "Lugares", "en": "Seats"}, "is": "seats", "unit": "count"},
+  {"id": "bays", "name": {"pt": "Vãos", "en": "Bays"}, "is": "bays", "unit": "count"},
+  {"id": "chain", "name": {"pt": "Comprimento da corrente", "en": "Chain length"}, "is": "yb - 0.17 - seat_h", "unit": "m"}
+ ]
+}

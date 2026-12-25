@@ -1,0 +1,128 @@
+{
+ "bar_counter": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 16,
+   "on": true
+  }
+ },
+ "back_bar": {
+  "shot": {
+   "azimuth": 24,
+   "raise": 10,
+   "on": true
+  }
+ },
+ "beer_tap": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 18,
+   "open": {
+    "door": 0.5
+   }
+  }
+ },
+ "booth_seat": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 18
+  }
+ },
+ "cafe_table": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 24
+  }
+ },
+ "buffet_line": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 26,
+   "on": true
+  }
+ },
+ "menu_board": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 10
+  }
+ },
+ "ice_cream_freezer": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 28,
+   "on": true
+  }
+ },
+ "tray_return": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 14
+  }
+ },
+ "industrial_stove": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 26
+  }
+ },
+ "industrial_oven": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 12,
+   "open": {
+    "deck:1": 1
+   }
+  }
+ },
+ "fryer": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 28,
+   "open": {
+    "basket:0": 1
+   }
+  }
+ },
+ "griddle": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 30
+  }
+ },
+ "industrial_sink": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 20
+  }
+ },
+ "prep_table": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 22
+  }
+ },
+ "cold_room": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 12,
+   "on": true,
+   "open": {
+    "door": 0.8
+   }
+  }
+ },
+ "exhaust_hood": {
+  "shot": {
+   "azimuth": 30,
+   "raise": -14,
+   "on": true
+  }
+ },
+ "dish_rack": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 14
+  }
+ }
+}

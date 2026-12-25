@@ -1,0 +1,168 @@
+{
+ "checkout": {
+  "shot": {
+   "azimuth": 24,
+   "raise": 24,
+   "open": {
+    "cash": 0.7
+   }
+  }
+ },
+ "gondola_shelf": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 14
+  }
+ },
+ "display_case": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 16,
+   "on": true
+  }
+ },
+ "display_table": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 24
+  }
+ },
+ "clothes_rack": {
+  "shot": {
+   "azimuth": 40,
+   "raise": 14
+  }
+ },
+ "mannequin": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 8
+  }
+ },
+ "fitting_room": {
+  "shot": {
+   "azimuth": 24,
+   "raise": 12,
+   "open": {
+    "curtain": 0,
+    "curtain:10": 0.85,
+    "curtain:11": 0.85,
+    "curtain:12": 0.85,
+    "curtain:13": 0.85,
+    "curtain:14": 0.85,
+    "curtain:15": 0.85,
+    "curtain:16": 0.85,
+    "curtain:17": 0.85,
+    "curtain:18": 0.85,
+    "curtain:19": 0.85
+   },
+   "on": true
+  }
+ },
+ "shop_counter": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 20,
+   "on": true
+  }
+ },
+ "produce_stand": {
+  "shot": {
+   "azimuth": 24,
+   "raise": 26
+  }
+ },
+ "refrigerated_display": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 10,
+   "on": true
+  }
+ },
+ "freezer_island": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 30,
+   "open": {
+    "lid:0": 0.7
+   }
+  }
+ },
+ "meat_counter": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 26,
+   "on": true
+  }
+ },
+ "bakery_case": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 18,
+   "on": true
+  }
+ },
+ "wine_rack": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 12
+  }
+ },
+ "shoe_rack": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 14
+  }
+ },
+ "jewelry_case": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 24,
+   "on": true
+  }
+ },
+ "shopping_cart": {
+  "shot": {
+   "azimuth": 48,
+   "raise": 20
+  }
+ },
+ "shopping_basket": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 28,
+   "open": {
+    "handle": 1
+   },
+   "margin": 1.45
+  }
+ },
+ "price_board": {
+  "shot": {
+   "azimuth": 16,
+   "raise": 4,
+   "on": true
+  }
+ },
+ "security_gate": {
+  "shot": {
+   "azimuth": 36,
+   "raise": 14,
+   "on": true
+  }
+ },
+ "atm": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 14,
+   "on": true
+  }
+ },
+ "vending_machine": {
+  "shot": {
+   "azimuth": 22,
+   "raise": 8,
+   "on": true
+  }
+ }
+}

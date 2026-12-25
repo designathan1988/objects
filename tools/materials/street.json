@@ -1,0 +1,9 @@
+{"materials": [
+["print_sky", "none", "#8cc0d4", null, 0.6, 0],
+["print_sand", "none", "#e2c48f", null, 0.6, 0],
+["print_coral", "none", "#d4573b", null, 0.6, 0],
+["print_sun", "none", "#efb338", null, 0.6, 0],
+["print_cream", "none", "#f1e7d0", null, 0.6, 0],
+["print_leaf", "none", "#3b784d", null, 0.6, 0],
+["print_night", "none", "#26314f", null, 0.6, 0]
+]}

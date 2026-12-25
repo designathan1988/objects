@@ -1,0 +1,71 @@
+{
+ "id": "amphitheatre",
+ "name": {"pt": "Anfiteatro", "en": "Amphitheatre"},
+ "group": "city.park",
+ "place": "ground",
+ "source": "Medidas de mercado: degrau de 40 a 45 cm por 80 a 90 cm, 50 cm por pessoa, corredor de 1,20 m com meio degrau, palco a 30 a 60 cm, guarda-corpo de 1,10 m no alto",
+ "box": ["2 * max(rout * sin(min(half, 90)), (half > 89 ? r0 + 0.02 : rs + 0.35))", "rows * rh + (rail ? 1.12 : 0)", "deep"],
+ "clear": {"front": 1.5},
+ "over": 0.16,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Diâmetro", "en": "Diameter"}, "type": "length", "unit": "m", "min": 8, "max": 44, "step": 0.001, "default": 17, "handle": {"axis": "r", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do último degrau", "en": "Height of the top row"}, "type": "length", "unit": "m", "min": 0.8, "max": 6, "step": 0.001, "default": 2.1, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "open_", "name": {"pt": "Abertura do arco", "en": "Angle of the arc"}, "type": "angle", "unit": "deg", "min": 60, "max": 220, "step": 5, "default": 160},
+  {"id": "aisles", "name": {"pt": "Corredores", "en": "Aisles"}, "type": "count", "unit": "count", "min": 0, "max": 5, "step": 1, "default": 2},
+  {"id": "seat", "name": {"pt": "Assento", "en": "Seat"}, "type": "choice", "default": "slats", "options": [{"id": "stone", "name": {"pt": "Pedra", "en": "Stone"}}, {"id": "slats", "name": {"pt": "Ripas de madeira", "en": "Timber slats"}}]},
+  {"id": "stage", "name": {"pt": "Altura do palco (0 = no chão)", "en": "Stage height (0 = on the ground)"}, "type": "length", "unit": "m", "min": 0, "max": 0.9, "step": 0.06, "default": 0.36},
+  {"id": "rail", "name": {"pt": "Guarda-corpo no alto", "en": "Guard rail at the top"}, "type": "switch", "default": true},
+  {"id": "stone", "name": {"pt": "Degraus", "en": "Steps"}, "type": "material", "kinds": ["stone", "masonry"], "default": "concrete_fair"},
+  {"id": "wood", "name": {"pt": "Assentos e palco", "en": "Seats and stage"}, "type": "material", "kinds": ["wood", "paint"], "default": "teak"},
+  {"id": "metal", "name": {"pt": "Guarda-corpo", "en": "Guard rail"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite", "when": "rail"}
+ ],
+ "let": [
+  {"id": "rout", "is": "w / 2"},
+  {"id": "half", "is": "open_ / 2"},
+  {"id": "rd", "is": "0.86"},
+  {"id": "rows", "is": "clamp(round(h / 0.42), 1, floor((rout - 1.9) / rd))"},
+  {"id": "rh", "is": "h / rows > 0.5 ? 0.45 : h / rows"},
+  {"id": "r0", "is": "rout - rows * rd"},
+  {"id": "rs", "is": "r0 - 1.15"},
+  {"id": "zmax", "is": "max(half > 89 ? r0 + 0.02 : rs + 0.35, -rout * cos(half))"},
+  {"id": "deep", "is": "rout + zmax"},
+  {"id": "zc", "is": "deep / 2 - zmax"},
+  {"id": "part_", "is": "2 * half / (aisles + 1)"},
+  {"id": "few", "is": "rows * (aisles + 1) <= 36"},
+  {"id": "planks", "is": "max(6, min(60, round(2 * rs / 0.2)))"},
+  {"id": "segs", "is": "max(3, round(rout * half * 2 * 0.0174533 / 1.7))"},
+  {"id": "per", "is": "max(1, floor((part_ * 0.0174533 * r0 - 1.3) / 0.55))"}
+ ],
+ "parts": [
+  {"shape": "lathe", "points": [["r0 + rd * i", 0], ["r0 + rd * (i + 1)", 0], ["r0 + rd * (i + 1)", "rh * (i + 1)"], ["r0 + rd * i", "rh * (i + 1)"], ["r0 + rd * i", 0]], "at": [0, 0, "zc"], "sweep": "2 * half", "turn": [0, "90 - half", 0], "count": "rows", "material": "stone", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["r0 + rd * i - 0.025", "rh * (i + 1) - 0.055"], ["r0 + rd * i + 0.44", "rh * (i + 1) - 0.055"], ["r0 + rd * i + 0.44", "rh * (i + 1) + 0.006"], ["r0 + rd * i - 0.025", "rh * (i + 1) + 0.006"], ["r0 + rd * i - 0.025", "rh * (i + 1) - 0.055"]], "at": [0, 0, "zc"], "sweep": "2 * half", "turn": [0, "90 - half", 0], "count": "rows", "material": "stone", "levels": [0, 0]},
+  {"shape": "lathe", "let": [{"id": "g", "is": "floor(i / 3)"}, {"id": "rw", "is": "floor(g / (aisles + 1))"}, {"id": "rk", "is": "r0 + rd * rw - 0.02"}, {"id": "yk", "is": "rh * (rw + 1) + 0.026"}, {"id": "gapd", "is": "(aisles > 0 ? 0.66 : 0.1) / (r0 + rd * rw) * 57.3"}], "points": [["rk + 0.145 * (i % 3)", "yk"], ["rk + 0.145 * (i % 3) + 0.125", "yk"], ["rk + 0.145 * (i % 3) + 0.125", "yk + 0.035"], ["rk + 0.145 * (i % 3)", "yk + 0.035"], ["rk + 0.145 * (i % 3)", "yk"]], "at": [0, 0, "zc"], "sweep": "part_ - 2 * gapd", "turn": [0, "90 - half + part_ * floor(g % (aisles + 1)) + gapd", 0], "count": "seat == 1 && few ? rows * (aisles + 1) * 3 : 0", "material": "wood", "levels": [0, 0]},
+  {"shape": "lathe", "let": [{"id": "rw", "is": "floor(i / (aisles + 1))"}, {"id": "rk", "is": "r0 + rd * rw - 0.02"}, {"id": "yk", "is": "rh * (rw + 1) + 0.026"}, {"id": "gapd", "is": "(aisles > 0 ? 0.66 : 0.1) / (r0 + rd * rw) * 57.3"}], "points": [["rk", "yk"], ["rk + 0.415", "yk"], ["rk + 0.415", "yk + 0.035"], ["rk", "yk + 0.035"], ["rk", "yk"]], "at": [0, 0, "zc"], "sweep": "part_ - 2 * gapd", "turn": [0, "90 - half + part_ * floor(i % (aisles + 1)) + gapd", 0], "count": "seat == 1 && few ? rows * (aisles + 1) : 0", "material": "wood", "levels": [1, 1]},
+  {"shape": "lathe", "let": [{"id": "rw", "is": "floor(i / (aisles + 1))"}, {"id": "rk", "is": "r0 + rd * rw - 0.02"}, {"id": "yk", "is": "rh * (rw + 1) + 0.026"}, {"id": "gapd", "is": "(aisles > 0 ? 0.66 : 0.1) / (r0 + rd * rw) * 57.3"}], "points": [["rk", "yk"], ["rk + 0.415", "yk"], ["rk + 0.415", "yk + 0.035"], ["rk", "yk + 0.035"], ["rk", "yk"]], "at": [0, 0, "zc"], "sweep": "part_ - 2 * gapd", "turn": [0, "90 - half + part_ * floor(i % (aisles + 1)) + gapd", 0], "count": "seat == 1 && !few ? rows * (aisles + 1) : 0", "material": "wood", "levels": [0, 1]},
+  {"shape": "lathe", "let": [{"id": "rw", "is": "floor(i / (aisles + 1))"}, {"id": "rk", "is": "r0 + rd * rw - 0.02"}, {"id": "yk", "is": "rh * (rw + 1) + 0.026"}, {"id": "gapd", "is": "(aisles > 0 ? 0.66 : 0.1) / (r0 + rd * rw) * 57.3"}], "points": [["rk + 0.03", "yk - 0.021"], ["rk + 0.4", "yk - 0.021"], ["rk + 0.4", "yk + 0.001"], ["rk + 0.03", "yk + 0.001"], ["rk + 0.03", "yk - 0.021"]], "at": [0, 0, "zc"], "sweep": "part_ - 2 * gapd - 0.4", "turn": [0, "90 - half + part_ * floor(i % (aisles + 1)) + gapd + 0.2", 0], "count": "seat == 1 && few ? rows * (aisles + 1) : 0", "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "rw", "is": "floor(i / max(1, aisles))"}, {"id": "ak", "is": "90 - half + part_ * (i % max(1, aisles) + 1)"}], "size": [1.2, "rh / 2", 0.42], "at": ["(r0 + rd * rw - 0.19) * cos(ak)", "rh * rw + (rw > 0 ? 0.0055 : 0)", "zc - (r0 + rd * rw - 0.19) * sin(ak)"], "count": "aisles * rows", "turn": [0, "90 + ak", 0], "round": 0.008, "material": "stone", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "rw", "is": "floor(i / max(1, aisles))"}, {"id": "ak", "is": "90 - half + part_ * (i % max(1, aisles) + 1)"}], "size": [1.2, 0.003, 0.05], "at": ["(r0 + rd * rw - 0.36) * cos(ak)", "rh * rw + rh / 2 + (rw > 0 ? 0.0055 : 0) - 0.001", "zc - (r0 + rd * rw - 0.36) * sin(ak)"], "count": "aisles * rows", "turn": [0, "90 + ak", 0], "hide": ["bottom"], "material": "tactile_yellow", "levels": [0, 0]},
+  {"shape": "lathe", "points": [["r0 + 0.02", 0], ["r0 + 0.02", 0.012], [0, 0.012]], "at": [0, 0, "zc"], "when": "half > 89", "material": "paver_grey", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["rs + 0.35", 0], ["rs + 0.35", 0.012], [0, 0.012]], "at": [0, 0, "zc"], "when": "half <= 89", "material": "paver_grey", "levels": [0, 2]},
+  {"shape": "lathe", "points": [[0.01, 0], ["r0 + 0.02", 0], ["r0 + 0.02", 0.009], [0.01, 0.009], [0.01, 0]], "at": [0, 0, "zc"], "sweep": "2 * half", "turn": [0, "90 - half", 0], "when": "half <= 89", "material": "paver_grey", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["rs - 0.05", 0.011], ["rs - 0.05", "stage - 0.04"], [0, "stage - 0.04"]], "at": [0, 0, "zc"], "when": "stage > 0.05", "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "zk", "is": "(rs - 0.07) * (2 * (i + 0.5) / planks - 1)"}], "size": ["2 * sqrt(max(0.01, (rs - 0.07) * (rs - 0.07) - zk * zk))", 0.04, "2 * (rs - 0.07) / planks - 0.008"], "at": [0, "stage - 0.0405", "zc + zk"], "count": "stage > 0.05 ? planks : 0", "grain": "x", "material": "wood", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["rs - 0.05", "stage - 0.05"], ["rs", "stage - 0.05"], ["rs", "stage + 0.004"], ["rs - 0.16", "stage + 0.004"], ["rs - 0.16", "stage - 0.01"]], "at": [0, 0, "zc"], "when": "stage > 0.05", "material": "wood", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["rs", "stage - 0.04"], ["rs", "stage"], [0, "stage"]], "at": [0, 0, "zc"], "when": "stage > 0.05", "material": "wood", "levels": [2, 2]},
+  {"shape": "box", "size": [1.6, "stage / 2", 0.36], "at": [0, 0.0115, "zc - rs - 0.13"], "when": "stage > 0.2", "round": 0.008, "material": "stone", "levels": [0, 1]},
+  {"shape": "tube", "path": [["(rout - 0.08) * cos(90 - half + 2 * half * (i % segs) / segs)", 0, "-(rout - 0.08) * sin(90 - half + 2 * half * (i % segs) / segs)"], ["(rout - 0.08) * cos(90 - half + 2 * half * (i % segs + 1) / segs)", 0, "-(rout - 0.08) * sin(90 - half + 2 * half * (i % segs + 1) / segs)"]], "at": [0, "rows * rh + 1.08", "zc"], "radius": 0.024, "count": "rail ? segs : 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [["(rout - 0.08) * cos(90 - half + 2 * half * (i % segs) / segs)", 0, "-(rout - 0.08) * sin(90 - half + 2 * half * (i % segs) / segs)"], ["(rout - 0.08) * cos(90 - half + 2 * half * (i % segs + 1) / segs)", 0, "-(rout - 0.08) * sin(90 - half + 2 * half * (i % segs + 1) / segs)"]], "at": [0, "rows * rh + 0.56", "zc"], "radius": 0.013, "count": "rail ? segs : 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [["(rout - 0.08) * cos(90 - half + 2 * half * (i % segs) / segs)", 0, "-(rout - 0.08) * sin(90 - half + 2 * half * (i % segs) / segs)"], ["(rout - 0.08) * cos(90 - half + 2 * half * (i % segs + 1) / segs)", 0, "-(rout - 0.08) * sin(90 - half + 2 * half * (i % segs + 1) / segs)"]], "at": [0, "rows * rh + 0.12", "zc"], "radius": 0.013, "count": "rail ? segs : 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.021, 1.07, 0.021], "at": ["(rout - 0.08) * cos(90 - half + 2 * half * i / segs)", "rows * rh", "zc - (rout - 0.08) * sin(90 - half + 2 * half * i / segs)"], "count": "rail ? segs + 1 : 0", "material": "metal", "levels": [0, 1]}
+ ],
+ "anchors": [
+  {"id": "seat", "kind": "sit", "at": ["(r0 + rd * floor(i / (per * (aisles + 1))) + 0.2) * cos(90 - half + part_ * (floor(i % (per * (aisles + 1)) / per) + (i % per + 1) / (per + 1)))", "rh * (floor(i / (per * (aisles + 1))) + 1) + 0.06", "zc - (r0 + rd * floor(i / (per * (aisles + 1))) + 0.2) * sin(90 - half + part_ * (floor(i % (per * (aisles + 1)) / per) + (i % per + 1) / (per + 1)))"], "face": "90 - (90 - half + part_ * (floor(i % (per * (aisles + 1)) / per) + (i % per + 1) / (per + 1)))", "count": "min(400, rows * per * (aisles + 1))"},
+  {"id": "stage", "kind": "stand", "at": [0, "max(0.012, stage)", "zc"], "face": 180}
+ ],
+ "facts": [
+  {"id": "rows", "name": {"pt": "Fileiras", "en": "Rows"}, "is": "rows", "unit": "count"},
+  {"id": "places", "name": {"pt": "Lugares", "en": "Places"}, "is": "round(rows * (r0 + rows * rd / 2) * 2 * half * 0.0174533 / 0.55 - rows * aisles * 2.2)", "unit": "count"},
+  {"id": "rise", "name": {"pt": "Altura do degrau", "en": "Riser"}, "is": "rh", "unit": "m"}
+ ]
+}

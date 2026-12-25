@@ -1,0 +1,21 @@
+{
+ "swing": {"values": {"seat": "mixed"}, "shot": {"open": {"seat:0": 0.5, "seat:1": -0.35}}},
+ "slide": {"values": {"form": "wavy", "d": 4.6}, "shot": {"azimuth": 48}},
+ "merry_go_round": {"shot": {"raise": 26}},
+ "sandbox": {"shot": {"raise": 30}},
+ "zip_line": {"shot": {"open": {"carriage": 0.3}, "azimuth": 50}},
+ "rope_pyramid": {"shot": {"raise": 12}},
+ "picnic_table": {"shot": {"raise": 22}},
+ "chess_table": {"shot": {"raise": 28}},
+ "bandstand": {"shot": {"raise": 10}},
+ "fountain": {"shot": {"raise": 16}},
+ "water_jets": {"shot": {"raise": 18}},
+ "monument": {"shot": {"raise": 12}},
+ "obelisk": {"shot": {"raise": 8}},
+ "park_pergola": {"shot": {"raise": 14}},
+ "footbridge_garden": {"shot": {"raise": 14}},
+ "outdoor_gym": {"shot": {"azimuth": 28, "raise": 14}},
+ "dog_agility": {"shot": {"raise": 30}},
+ "skate_ramp": {"shot": {"azimuth": 38}},
+ "amphitheatre": {"shot": {"raise": 32}}
+}

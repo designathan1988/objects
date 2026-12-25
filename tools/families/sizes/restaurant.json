@@ -1,0 +1,141 @@
+{
+ "interior.restaurant": {
+  "bar_counter": [
+   [
+    {
+     "w": 1.2
+    },
+    "1,20 m, duas pessoas"
+   ],
+   [
+    {
+     "w": 2,
+     "face": "slats",
+     "body": "oak_natural",
+     "top": "oak_smoked"
+    },
+    "2,00 m, ripado"
+   ],
+   [
+    {
+     "w": 3,
+     "face": "soft",
+     "cloth": "leather_red"
+    },
+    "3,00 m, estofado"
+   ],
+   [
+    {},
+    "4,00 m, como vem"
+   ],
+   [
+    {
+     "w": 5.5,
+     "d": 0.8,
+     "face": "slats",
+     "metal": "chrome",
+     "top": "marble_white"
+    },
+    "5,50 x 0,80 m"
+   ],
+   [
+    {
+     "w": 8,
+     "d": 0.95,
+     "h": 1.15,
+     "body": "lacquer_graphite"
+    },
+    "8,00 x 0,95 m"
+   ]
+  ],
+  "industrial_stove": [
+   [
+    {
+     "w": 0.46
+    },
+    "0,46 m, 2 bocas"
+   ],
+   [
+    {
+     "w": 0.86
+    },
+    "0,86 m, 4 bocas"
+   ],
+   [
+    {},
+    "1,25 m, 6 bocas, como vem"
+   ],
+   [
+    {
+     "w": 1.6,
+     "under": "shelf"
+    },
+    "1,60 m, 8 bocas, prateleira"
+   ],
+   [
+    {
+     "w": 2.4,
+     "d": 0.95
+    },
+    "2,40 m, 12 bocas, dois fornos",
+    {
+     "open": {
+      "door:0": 0.7
+     }
+    }
+   ],
+   [
+    {
+     "w": 3.3,
+     "d": 1.0,
+     "under": "shelf"
+    },
+    "3,30 x 1,00 m"
+   ]
+  ],
+  "buffet_line": [
+   [
+    {
+     "w": 0.95
+    },
+    "0,95 m, 2 cubas"
+   ],
+   [
+    {
+     "w": 1.5,
+     "rail": false
+    },
+    "1,50 m, sem corre-bandeja"
+   ],
+   [
+    {},
+    "2,20 m, como vem"
+   ],
+   [
+    {
+     "w": 3,
+     "cold": "cold",
+     "body": "lacquer_white"
+    },
+    "3,00 m, saladas"
+   ],
+   [
+    {
+     "w": 4.2,
+     "body": "walnut_warm",
+     "metal": "brass"
+    },
+    "4,20 m"
+   ],
+   [
+    {
+     "w": 6,
+     "d": 1.25,
+     "h": 1.55,
+     "body": "lacquer_graphite"
+    },
+    "6,00 x 1,25 m"
+   ]
+  ]
+ }
+}

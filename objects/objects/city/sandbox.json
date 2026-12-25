@@ -1,0 +1,78 @@
+{
+ "id": "sandbox",
+ "name": {"pt": "Caixa de areia", "en": "Sandbox"},
+ "group": "city.park",
+ "place": "ground",
+ "source": "Medidas de mercado: caixa de areia de 1,50 a 6,00 m, borda de 25 a 40 cm que serve de banco de 24 cm, areia de 20 a 30 cm de altura, tampa contra animais e folhas",
+ "box": ["w", "top_", "d"],
+ "over": 0.031,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1.2, "max": 6, "step": 0.001, "default": 2.4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 1.2, "max": 6, "step": 0.001, "default": 2.4, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura da borda", "en": "Edge height"}, "type": "length", "unit": "m", "min": 0.2, "max": 0.5, "step": 0.001, "default": 0.32, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "cover", "name": {"pt": "Cobertura", "en": "Cover"}, "type": "choice", "default": "none", "options": [{"id": "none", "name": {"pt": "Sem", "en": "None"}}, {"id": "lid", "name": {"pt": "Tampa de duas folhas", "en": "Two-leaf lid"}}, {"id": "sail", "name": {"pt": "Vela de sombra", "en": "Shade sail"}}]},
+  {"id": "toys", "name": {"pt": "Castelo e brinquedos", "en": "Castle and toys"}, "type": "switch", "default": true, "when": "cover != 1"},
+  {"id": "wood", "name": {"pt": "Borda", "en": "Edge"}, "type": "material", "kinds": ["wood", "paint", "plastic"], "default": "pine"},
+  {"id": "seat_m", "name": {"pt": "Assento e tampa", "en": "Seat and lid"}, "type": "material", "kinds": ["paint", "wood", "plastic"], "default": "lacquer_blue"},
+  {"id": "cloth", "name": {"pt": "Vela", "en": "Sail"}, "type": "material", "kinds": ["fabric"], "default": "cloth_mustard", "when": "cover == 2"},
+  {"id": "metal", "name": {"pt": "Mastros", "en": "Masts"}, "type": "material", "kinds": ["paint", "metal", "wood"], "default": "alu_white", "when": "cover == 2"},
+  {"id": "colour", "name": {"pt": "Balde e pá", "en": "Bucket and spade"}, "type": "material", "kinds": ["plastic"], "default": "plastic_red", "when": "toys && cover != 1"}
+ ],
+ "let": [
+  {"id": "layers", "is": "max(1, round((h - 0.035) / 0.14))"},
+  {"id": "hb", "is": "(h - 0.034) / layers"},
+  {"id": "ys", "is": "h - 0.1"},
+  {"id": "play", "is": "toys && cover != 1 && min(w, d) > 1.7"},
+  {"id": "cx", "is": "-(w - 0.5) / 2 + 0.42"},
+  {"id": "cz", "is": "-(d - 0.5) / 2 + 0.42"},
+  {"id": "slats", "is": "max(2, round(w / 2 / 0.14))"},
+  {"id": "top_", "is": "cover == 2 ? 2.38 : cover == 1 ? h + 0.055 : play ? ys + 0.63 : h"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w - 0.1", "hb - 0.002", 0.04], "at": [0, "hb * floor(i / 2)", "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.07)"], "count": "layers * 2", "round": 0.004, "grain": "x", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": [0.04, "hb - 0.002", "d - 0.18"], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.07)", "hb * floor(i / 2)", 0], "count": "layers * 2", "round": 0.004, "grain": "z", "hide": ["front", "back"], "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.1", "h - 0.04", "d - 0.1"], "at": [0, 0, 0], "hide": ["bottom"], "material": "wood", "levels": [2, 2]},
+  {"shape": "box", "size": [0.07, "h - 0.036", 0.07], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.125)", 0, "(i < 2 ? -1 : 1) * (d / 2 - 0.125)"], "count": "cover == 2 ? 0 : 4", "hide": ["bottom"], "grain": "y", "material": "wood", "levels": [0, 0]},
+  {"shape": "box", "size": ["w", 0.035, 0.117], "at": [0, "h - 0.035", "(i < 2 ? -1 : 1) * (d / 2 - 0.0585 - 0.123 * (i % 2))"], "count": 4, "round": 0.005, "grain": "x", "material": "seat_m", "levels": [0, 2]},
+  {"shape": "box", "size": [0.117, 0.035, "d - 0.49"], "at": ["(i < 2 ? -1 : 1) * (w / 2 - 0.0585 - 0.123 * (i % 2))", "h - 0.035", 0], "count": 4, "round": 0.005, "grain": "z", "material": "seat_m", "levels": [0, 2]},
+  {"shape": "cyl", "let": [{"id": "q", "is": "i % 4"}], "size": [0.007, 0.003, 0.007], "at": ["(q % 2 == 0 ? -1 : 1) * (w / 2 - 0.0585 - 0.123 * floor(i / 8))", "h - 0.001", "(q < 2 ? -1 : 1) * (d / 2 - 0.0585 - 0.123 * floor(i / 4) % 2)"], "count": 16, "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.18", "ys", "d - 0.18"], "at": [0, 0, 0], "hide": ["bottom", "left", "right", "front", "back"], "joined": true, "material": "sand_loose", "levels": [0, 2]},
+  {"shape": "lathe", "let": [{"id": "r_", "is": "(0.18 + 0.16 * rand(i * 5 + 3)) * min(1, (min(w, d) - 0.5) / 0.9)"}, {"id": "t_", "is": "0.03 + 0.05 * rand(i * 5 + 4)"}], "points": [["r_", 0], ["r_ * 0.72", "t_ * 0.28"], ["r_ * 0.45", "t_ * 0.72"], ["r_ * 0.2", "t_ * 0.95"], [0, "t_"]], "at": ["(rand(i * 5 + 1) - 0.5) * (w - 0.5 - 2 * r_)", "ys - 0.001", "(rand(i * 5 + 2) - 0.5) * (d - 0.5 - 2 * r_)"], "count": "clamp(round(w * d * 0.8), 2, 16)", "material": "sand_loose", "levels": [0, 1]},
+  {"shape": "box", "size": [0.6, 0.09, 0.6], "at": ["cx + 0", "ys - 0.005", "cz + 0"], "when": "play", "taper": 0.86, "turn": [180, 0, 0], "material": "sand_wet", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.078, 0.2, 0.066], "at": ["cx + (i % 2 == 0 ? -1 : 1) * 0.17", "ys + 0.08", "cz + (i < 2 ? -1 : 1) * 0.17"], "count": "play ? 4 : 0", "material": "sand_wet", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.078, 0.03, 0.078], "at": ["cx + (i % 2 == 0 ? -1 : 1) * 0.17", "ys + 0.279", "cz + (i < 2 ? -1 : 1) * 0.17"], "count": "play ? 4 : 0", "material": "sand_wet", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "q", "is": "floor(i / 4)"}], "size": [0.03, 0.026, 0.03], "at": ["cx + (q % 2 == 0 ? -1 : 1) * 0.17 + 0.056 * cos(i * 90 + 45)", "ys + 0.305", "cz + (q < 2 ? -1 : 1) * 0.17 + 0.056 * sin(i * 90 + 45)"], "count": "play ? 16 : 0", "turn": [0, 45, 0], "material": "sand_wet", "levels": [0, 0]},
+  {"shape": "box", "size": ["i < 2 ? 0.2 : 0.045", 0.12, "i < 2 ? 0.045 : 0.2"], "at": ["cx + (i < 2 ? 0 : i == 2 ? -0.17 : 0.17)", "ys + 0.08", "cz + (i == 0 ? -0.17 : i == 1 ? 0.17 : 0)"], "count": "play ? 4 : 0", "material": "sand_wet", "levels": [0, 0]},
+  {"shape": "prism", "size": [0.004], "points": [[-0.035, 0], [0.035, 0], [0.035, 0.05, 0, 0.03], [-0.035, 0.05]], "at": ["cx", "ys + 0.082", "cz + 0.1935"], "when": "play", "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.095, 0.3, 0.08], "at": ["cx", "ys + 0.08", "cz"], "when": "play", "material": "sand_wet", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.1, 0.13, 0.004], "at": ["cx", "ys + 0.379", "cz"], "when": "play", "material": "sand_wet", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.003, 0.14, 0.003], "at": ["cx", "ys + 0.49", "cz"], "when": "play", "material": "oak_pale", "levels": [0, 0]},
+  {"shape": "prism", "size": [0.003], "points": [[0, 0], [0.075, 0.025], [0, 0.05]], "at": ["cx + 0.003", "ys + 0.575", "cz"], "when": "play", "material": "colour", "levels": [0, 0]},
+  {"shape": "lathe", "points": [[0.062, 0], [0.047, 0.06], [0.043, 0.066], [0, 0.066]], "at": ["cx + 0.52 + 0.1 * cos(i * 120 + 20)", "ys", "cz + 0.32 + 0.1 * sin(i * 120 + 20)"], "count": "play ? 3 : 0", "material": "sand_wet", "levels": [0, 0]},
+  {"shape": "lathe", "points": [[0, 0], [0.07, 0], [0.098, 0.18], [0.106, 0.18], [0.106, 0.194], [0.092, 0.194], [0.089, 0.15]], "at": ["-cx + 0.1", "ys - 0.004", "cz + 0.1"], "when": "play", "material": "colour", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.0895, 0.004, 0.0895], "at": ["-cx + 0.1", "ys + 0.148", "cz + 0.1"], "when": "play", "material": "sand_wet", "levels": [0, 0]},
+  {"shape": "tube", "path": [[-0.104, 0, 0], [-0.085, 0.075, 0], [0, 0.12, 0], [0.085, 0.075, 0], [0.104, 0, 0]], "at": ["-cx + 0.1", "ys + 0.18", "cz + 0.1"], "radius": 0.004, "when": "play", "bend": 0.05, "turn": [35, 20, 0], "material": "plastic_white", "levels": [0, 0]},
+  {"shape": "prism", "size": [0.012], "points": [[-0.045, 0, 0.02], [0.045, 0, 0.02], [0.05, 0.13, 0.008], [-0.05, 0.13, 0.008]], "at": ["-cx - 0.16", "ys + 0.006", "-cz + 0.1"], "when": "play", "turn": [-78, 30, 0], "round": 0.003, "material": "colour", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, 0.12, 0], [0, 0.29, 0.02]], "at": ["-cx - 0.16", "ys + 0.006", "-cz + 0.1"], "radius": 0.011, "when": "play", "turn": [-78, 30, 0], "material": "colour", "levels": [0, 0]},
+  {"shape": "tube", "path": [[-0.04, 0.29, 0.02], [0.04, 0.29, 0.02]], "at": ["-cx - 0.16", "ys + 0.006", "-cz + 0.1"], "radius": 0.009, "when": "play", "turn": [-78, 30, 0], "material": "colour", "levels": [0, 0]},
+  {"shape": "ball", "size": [0.11], "at": ["cx - 0.02", "ys + 0.1", "-cz + 0.16"], "when": "play", "material": "plastic_yellow", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "leaf", "is": "floor(i / slats)"}], "size": ["w / 2 / slats - 0.005", 0.022, "d - 0.01"], "at": ["(leaf == 0 ? -1 : 1) * (w / 2 - w / 2 * (i % slats + 0.5) / slats)", "h + 0.001", 0], "count": "cover == 1 ? slats * 2 : 0", "round": 0.003, "grain": "z", "moves": "lid", "material": "seat_m", "levels": [0, 1]},
+  {"shape": "box", "size": ["w / 2 - 0.006", 0.022, "d - 0.01"], "at": ["(i == 0 ? -1 : 1) * w / 4", "h + 0.001", 0], "count": "cover == 1 ? 2 : 0", "moves": "lid", "material": "seat_m", "levels": [2, 2]},
+  {"shape": "box", "size": ["w / 2 - 0.08", 0.022, 0.07], "at": ["(i < 2 ? -1 : 1) * w / 4", "h + 0.023", "(i % 2 == 0 ? -1 : 1) * d * 0.32"], "count": "cover == 1 ? 4 : 0", "round": 0.003, "moves": "lid", "material": "wood", "levels": [0, 1]},
+  {"shape": "tube", "path": [[0, 0, -0.07], [0, 0.03, -0.055], [0, 0.03, 0.055], [0, 0, 0.07]], "at": ["(i == 0 ? -1 : 1) * 0.07", "h + 0.02", 0], "radius": 0.008, "count": "cover == 1 ? 2 : 0", "bend": 0.015, "moves": "lid", "material": "steel", "levels": [0, 0]},
+  {"shape": "tube", "path": [["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.125)", 0, "(i < 2 ? -1 : 1) * (d / 2 - 0.125)"], ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.05)", "i == 1 || i == 2 ? 2.35 : 1.95", "(i < 2 ? -1 : 1) * (d / 2 - 0.05)"]], "at": [0, 0, 0], "radius": 0.03, "count": "cover == 2 ? 4 : 0", "material": "metal", "levels": [0, 2]},
+  {"shape": "sheet", "size": [0.004], "points": [["-w / 2 + 0.16", 1.9, "-d / 2 + 0.16"], ["-w / 2 + 0.16", 2.3, "d / 2 - 0.16"], ["w / 2 - 0.16", 1.9, "d / 2 - 0.16"], ["w / 2 - 0.16", 2.3, "-d / 2 + 0.16"]], "at": [0, 0, 0], "sag": 0.02, "when": "cover == 2", "material": "cloth", "levels": [0, 2]},
+  {"shape": "tube", "path": [["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.052)", "i == 1 || i == 2 ? 2.31 : 1.91", "(i < 2 ? -1 : 1) * (d / 2 - 0.052)"], ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.17)", "i == 1 || i == 2 ? 2.3 : 1.9", "(i < 2 ? -1 : 1) * (d / 2 - 0.17)"]], "at": [0, 0, 0], "radius": 0.005, "count": "cover == 2 ? 4 : 0", "material": "steel", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "lid", "name": {"pt": "Tampa", "en": "Lid"}, "kind": "hinge", "axis": [0, 0, 1], "at": ["(i == 0 ? -1 : 1) * w / 2", "h", 0], "each": 2, "open": "i == 0 ? 105 : -105", "seconds": 1, "when": "cover == 1"}
+ ],
+ "anchors": [
+  {"id": "edge", "kind": "sit", "at": ["i < 2 ? 0 : (i == 2 ? -1 : 1) * (w / 2 - 0.12)", "h", "i < 2 ? (i == 0 ? 1 : -1) * (d / 2 - 0.12) : 0"], "face": "i == 0 ? 180 : i == 1 ? 0 : i == 2 ? 90 : -90", "count": 4, "when": "cover != 1"},
+  {"id": "sand", "kind": "sit", "at": ["w * 0.15", "ys", "d * 0.1"], "face": 180, "when": "cover != 1"}
+ ],
+ "facts": [
+  {"id": "sand", "name": {"pt": "Areia", "en": "Sand"}, "is": "(w - 0.18) * (d - 0.18) * ys", "unit": "m3"}
+ ]
+}

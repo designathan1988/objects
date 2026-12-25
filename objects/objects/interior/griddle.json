@@ -1,0 +1,61 @@
+{
+ "id": "griddle",
+ "name": {"pt": "Chapa", "en": "Griddle"},
+ "group": "interior.restaurant",
+ "place": "floor",
+ "source": "Medidas de mercado: chapa de 60 cm a 1,20 m por 50 a 70 cm em aço de 10 a 20 mm, borda de proteção de 8 a 12 cm, um comando a cada 30 a 40 cm, altura de trabalho de 85 a 92 cm",
+ "box": ["w", "h + 0.12", "d"],
+ "clear": {"front": 0.9},
+ "over": 0.03,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.5, "max": 2.2, "step": 0.001, "default": 0.95, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.6, "max": 0.9, "step": 0.001, "default": 0.72, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.82, "max": 0.96, "step": 0.001, "default": 0.9, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "plate", "name": {"pt": "Superfície", "en": "Surface"}, "type": "choice", "default": "flat", "options": [{"id": "flat", "name": {"pt": "Lisa", "en": "Flat"}}, {"id": "half", "name": {"pt": "Metade canelada", "en": "Half ribbed"}}]},
+  {"id": "goods", "name": {"pt": "Com alimentos", "en": "With food"}, "type": "switch", "default": true},
+  {"id": "metal", "name": {"pt": "Inox", "en": "Stainless steel"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed"}
+ ],
+ "let": [
+  {"id": "spans", "is": "max(1, round(w / 1.5))"},
+  {"id": "zones", "is": "max(1, round(w / 0.35))"},
+  {"id": "ribs", "is": "round((w / 2 - 0.05) / 0.022)"},
+  {"id": "burgers", "is": "max(1, floor((w - 0.42) / 0.135))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": [0.038, "(h - 0.2) - 0.04", 0.038], "at": ["((w) / 2 - 0.03) * (i % (spans + 1) / spans * 2 - 1)", 0.04, "((i <= spans ? -1 : 1) * ((d) / 2 - 0.035))"], "count": "2 * (spans + 1)", "round": 0.003, "hide": ["top"], "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.017, 0.042, 0.013], "at": ["((w) / 2 - 0.03) * (i % (spans + 1) / spans * 2 - 1)", 0, "((i <= spans ? -1 : 1) * ((d) / 2 - 0.035))"], "count": "2 * (spans + 1)", "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "box", "size": ["(w) - 0.024", 0.024, "(d) - 0.034"], "at": [0, "0.22", "0"], "round": 0.003, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.2, "d - 0.02"], "at": [0, "h - 0.23", -0.01], "round": 0.004, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.03", 0.028, "d - 0.13"], "at": [0, "h - 0.0295", -0.035], "round": 0.002, "material": "hot_plate", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.03", 0.004, 0.05], "at": [0, "h - 0.0295", "d / 2 - 0.058"], "hide": ["bottom", "left", "right"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": ["w", 0.15, 0.014], "at": [0, "h - 0.03", "-d / 2 + 0.007"], "round": 0.002, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.014, 0.15, "d - 0.13"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.007)", "h - 0.03", -0.05], "count": 2, "round": 0.002, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.004", 0.03, 0.024], "at": [0, "h - 0.035", "d / 2 - 0.018"], "round": 0.006, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.007, 0.004, "d - 0.15"], "at": ["w * 0.02 + (w / 2 - 0.05) / ribs * (i + 0.5)", "h - 0.002", -0.035], "count": "plate == 1 ? ribs : 0", "hide": ["bottom", "front", "back"], "material": "hot_plate", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.028749999999999998, 0.004, 0.028749999999999998], "at": ["-w / 2 + w / zones * (i + 0.5)", "(h - 0.125) + (-0.002)", "(d / 2 - 0.0195) + (0.002)"], "turn": [90, 0, 0], "count": "zones", "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.023, 0.022, 0.019549999999999998], "at": ["-w / 2 + w / zones * (i + 0.5)", "(h - 0.125) + (-0.011)", "(d / 2 - 0.0195) + (0.0145)"], "turn": [90, 0, 0], "count": "zones", "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "box", "size": [0.004, 0.0184, 0.001], "at": ["-w / 2 + w / zones * (i + 0.5)", "(h - 0.125) + (0.00345)", "(d / 2 - 0.0195) + (0.0258)"], "count": "zones", "hide": ["back", "left", "right", "top", "bottom"], "material": "paper_white", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.007, 0.006, 0.007], "at": ["-w / 2 + w / zones * (i + 0.5) + 0.06", "h - 0.128", "d / 2 - 0.018"], "count": "zones", "turn": [90, 0, 0], "material": "led_red", "levels": [0, 0]},
+  {"shape": "box", "size": ["min(0.3, w * 0.4)", 0.05, 0.012], "at": [0, "h - 0.215", "d / 2 - 0.016"], "round": 0.003, "moves": "fat", "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": ["min(0.3, w * 0.4) - 0.02", 0.03, "d * 0.5"], "at": [0, "h - 0.21", "d / 2 - 0.023 - d * 0.25"], "moves": "fat", "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": [0.08, 0.01, 0.02], "at": [0, "h - 0.19", "d / 2 - 0.002"], "round": 0.003, "moves": "fat", "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.055, 0.018, 0.055], "at": ["-w / 2 + 0.1 + 0.135 * (i % burgers)", "h - 0.001", "-0.17 + 0.135 * floor(i / burgers)"], "count": "2 * burgers", "round": 0.005, "material": "food_crust", "levels": [0, 0], "when": "goods"},
+  {"shape": "cyl", "size": [0.056, 0.004, 0.056], "at": ["-w / 2 + 0.1 + 0.135 * i", "h + 0.0175", -0.17], "count": "burgers", "when": "(i % 2 == 0) && (goods)", "material": "food_yellow", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.05, 0.004, 0.05], "at": ["w / 2 - 0.1 - 0.13 * i", "h + 0.003 * plate", 0.1], "count": "w > 0.7 ? 2 : 1", "material": "food_rice", "levels": [0, 0], "when": "goods"},
+  {"shape": "lathe", "points": [["(0.019) * 0.966", "(0.019) * 0.8 * 0.26"], ["(0.019) * 0.61", "(0.019) * 0.8 * 0.79"], [0, "(0.019) * 0.8"]], "at": ["w / 2 - 0.095 - 0.13 * i", "h + 0.002 + 0.003 * plate", 0.105], "count": "w > 0.7 ? 2 : 1", "material": "food_yellow", "levels": [0, 0], "when": "goods"},
+  {"shape": "box", "size": [0.034, 0.012, 0.2], "at": ["w / 2 - 0.09 - 0.045 * i", "h + 0.004 * plate", -0.17], "count": "w > 0.7 ? 4 : 2", "round": 0.004, "material": ["food_ham", "food_meat"], "levels": [0, 0], "when": "goods"},
+  {"shape": "box", "size": [0.08, 0.002, 0.09], "at": ["w * 0.05", "h + 0.004 * plate + 0.0005", 0.04], "turn": [0, 20, 0], "material": "steel", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, 0.004, 0], [0.01, 0.03, 0.06], [0.05, 0.05, 0.2]], "at": ["w * 0.05 + 0.012", "h", 0.08], "radius": 0.006, "material": "plastic_black", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "fat", "name": {"pt": "Gaveta de gordura", "en": "Grease drawer"}, "kind": "slide", "axis": [0, 0, 1], "open": "d * 0.42", "seconds": 0.5}
+ ],
+ "anchors": [
+  {"id": "cook", "kind": "stand", "at": [0, 0, "d / 2 + 0.35"], "face": 180},
+  {"id": "top", "kind": "surface", "at": [0, "h", 0], "face": 0},
+  {"id": "power", "kind": "power", "at": [0, 0.3, "-d / 2"], "face": 180}
+ ],
+ "facts": [
+  {"id": "zones", "name": {"pt": "Zonas de calor", "en": "Heat zones"}, "is": "zones", "unit": "count"}
+ ]
+}

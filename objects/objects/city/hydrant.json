@@ -1,0 +1,57 @@
+{
+ "id": "hydrant",
+ "name": {"pt": "Hidrante", "en": "Fire hydrant"},
+ "group": "city.street",
+ "place": "ground",
+ "source": "ABNT NBR 5667 (hidrantes urbanos de coluna, ferro fundido dúctil): corpo de 100 mm, duas bocas de 60 mm e uma de 100 mm; Medidas de mercado: 75 cm a 1,00 m acima do piso, sem obstáculo a menos de 50 cm",
+ "box": ["pad ? w + 0.44 : w", "h", "pad ? w + 0.44 : d"],
+ "clear": {"front": 0.5},
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura entre as bocas", "en": "Width across the outlets"}, "type": "length", "unit": "m", "min": 0.34, "max": 0.6, "step": 0.001, "default": 0.42, "handle": {"axis": "x", "still": "middle", "at": ["w / 2", "yn", 0]}},
+  {"id": "d", "name": {"pt": "Avanço da boca da frente", "en": "Reach of the front outlet"}, "type": "length", "unit": "m", "min": 0.3, "max": 0.5, "step": 0.001, "default": 0.36, "handle": {"axis": "z", "still": "middle"}, "when": "!pad && front"},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.62, "max": 1.2, "step": 0.001, "default": 0.8, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "front", "name": {"pt": "Boca grande na frente", "en": "Large front outlet"}, "type": "switch", "default": true},
+  {"id": "chains", "name": {"pt": "Correntes nas tampas", "en": "Chains on the caps"}, "type": "switch", "default": true},
+  {"id": "pad", "name": {"pt": "Base de concreto pintada", "en": "Painted concrete pad"}, "type": "switch", "default": true},
+  {"id": "body", "name": {"pt": "Corpo", "en": "Body"}, "type": "material", "kinds": ["paint", "metal", "plastic"], "default": "safety_red"},
+  {"id": "caps", "name": {"pt": "Tampas", "en": "Caps"}, "type": "material", "kinds": ["paint", "metal", "plastic"], "default": "safety_yellow"},
+  {"id": "stone", "name": {"pt": "Base", "en": "Pad"}, "type": "material", "kinds": ["stone", "masonry"], "default": "concrete_fair", "when": "pad"}
+ ],
+ "let": [
+  {"id": "yf", "is": "pad ? 0.05 : 0"},
+  {"id": "yn", "is": "h - 0.29"},
+  {"id": "zb_", "is": "pad ? 0 : front ? -d / 2 + 0.137 : 0"},
+  {"id": "nl", "is": "w / 2"},
+  {"id": "fl", "is": "pad ? w / 2 + 0.02 : d - 0.137"},
+  {"id": "nr", "is": "max(1, round((h - 0.62) / 0.14) + 1)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w + 0.44", 0.05, "w + 0.44"], "at": [0, 0, 0], "when": "pad", "round": 0.012, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["i < 2 ? w + 0.32 : 0.05", 0.0012, "i < 2 ? 0.05 : w + 0.22"], "at": ["i < 2 ? 0 : (i % 2 == 0 ? -1 : 1) * (w + 0.27) / 2", 0.0502, "i < 2 ? (i % 2 == 0 ? -1 : 1) * (w + 0.27) / 2 : 0"], "count": "pad ? 4 : 0", "hide": ["bottom", "left", "right", "front", "back"], "material": "road_paint", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0, "yf"], [0.135, "yf"], [0.135, "yf + 0.028", 0.006], [0.098, "yf + 0.034", 0.01], [0.086, "yf + 0.075"], [0.084, "yn - 0.12"], [0.098, "yn - 0.1", 0.012], [0.1, "yn + 0.085", 0.01], [0.128, "yn + 0.094", 0.004], [0.128, "yn + 0.12", 0.004], [0, "yn + 0.12"]], "at": [0, 0, "zb_"], "grain": "y", "material": "body", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["i == 0 ? 0.09 : 0.085", 0], [0.096, 0.008], [0.096, 0.02], ["i == 0 ? 0.09 : 0.085", 0.028]], "at": [0, "yf + 0.11 + (yn - yf - 0.28) * i / max(1, nr - 1)", "zb_"], "count": "nr", "material": "body", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0, "yn + 0.1205"], [0.126, "yn + 0.1205"], [0.126, "yn + 0.138", 0.005], [0.104, "yn + 0.146", 0.008], [0.092, "yn + 0.186"], [0.058, "yn + 0.224"], [0.034, "yn + 0.234"], [0.034, "h - 0.04"], [0, "h - 0.04"]], "at": [0, 0, "zb_"], "grain": "y", "material": "caps", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.041], "points": [["0.02 * 1.0000", "0.02 * 0.0000"], ["0.02 * 0.3090", "0.02 * 0.9511"], ["0.02 * -0.8090", "0.02 * 0.5878"], ["0.02 * -0.8090", "0.02 * -0.5878"], ["0.02 * 0.3090", "0.02 * -0.9511"]], "at": [0, "h - 0.0405 + (0.041) / 2", "zb_"], "turn": [-90, 0, 0], "round": 0.003, "material": "caps", "levels": [0, 1]},
+  {"shape": "box", "size": [0.014, 0.075, 0.016], "at": ["0.083 * sin(i * 60 + 30)", "yn + 0.142", "zb_ + 0.083 * cos(i * 60 + 30)"], "count": 6, "turn": [-28, "i * 60 + 30", 0], "round": 0.003, "material": "caps", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.009, 0.016, 0.009], "at": ["0.117 * sin(i * 45)", "i < 8 ? yf + 0.0275 : yn + 0.1375", "zb_ + 0.117 * cos(i * 45)"], "count": 16, "hide": ["bottom"], "material": "galvanised", "levels": [0, 0]},
+  {"shape": "lathe", "points": [[0, 0.06], [0.05, 0.06], [0.05, "nl - 0.075"], [0.062, "nl - 0.074", 0.004], [0.062, "nl - 0.058", 0.004], [0, "nl - 0.058"]], "at": [0, "yn", "zb_"], "count": 2, "turn": [0, 0, "(i == 0 ? -1 : 1) * -90"], "material": "body", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0, 0], [0.058, 0], [0.058, 0.034, 0.008], [0.02, 0.04], [0, 0.04]], "at": ["(i == 0 ? -1 : 1) * (nl - 0.0578)", "yn", "zb_"], "count": 2, "turn": [0, 0, "(i == 0 ? -1 : 1) * -90"], "material": "caps", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.056, 0.07, 0.056], "at": ["(i == 0 ? -1 : 1) * (nl - 0.05)", "yn - 0.035", "zb_"], "count": 2, "turn": [0, 0, 90], "material": "caps", "levels": [2, 2]},
+  {"shape": "box", "size": [0.026, 0.024, 0.024], "at": ["(i == 0 ? -1 : 1) * (nl - 0.0125)", "yn - 0.012", "zb_"], "count": 2, "round": 0.003, "material": "caps", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0, 0.06], [0.07, 0.06], [0.07, "fl - 0.08"], [0.085, "fl - 0.079", 0.004], [0.085, "fl - 0.062", 0.004], [0, "fl - 0.062"]], "at": [0, "yn - 0.01", "zb_"], "when": "front", "turn": [90, 0, 0], "material": "body", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0, 0], [0.08, 0], [0.08, 0.038, 0.009], [0.026, 0.045], [0, 0.045]], "at": [0, "yn - 0.01", "zb_ + fl - 0.0618"], "when": "front", "turn": [90, 0, 0], "material": "caps", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.078, 0.07, 0.078], "at": [0, "yn - 0.045", "zb_ + fl - 0.05"], "when": "front", "turn": [90, 0, 0], "material": "caps", "levels": [2, 2]},
+  {"shape": "box", "size": [0.028, 0.028, 0.02], "at": [0, "yn - 0.024", "zb_ + fl - 0.0098"], "when": "front", "round": 0.003, "material": "caps", "levels": [0, 1]},
+  {"shape": "box", "size": [0.03, 0.012, 0.008], "at": ["(i < 8 ? -1 : 1) * (nl - 0.04)", "yn - 0.006 + 0.058 * sin(i * 45)", "zb_ + 0.058 * cos(i * 45)"], "count": 16, "turn": ["90 - i * 45", 0, 0], "round": 0.002, "material": "caps", "levels": [0, 0]},
+  {"shape": "tube", "path": [["(i == 0 ? -1 : 1) * (nl - 0.035)", "yn - 0.058", "zb_ + 0.01"], ["(i == 0 ? -1 : 1) * (nl - 0.05)", "yn - 0.12", "zb_ + 0.03"], ["(i == 0 ? -1 : 1) * (nl * 0.45 + 0.04)", "yn - 0.165", "zb_ + 0.045"], ["(i == 0 ? -1 : 1) * 0.07", "yn - 0.115", "zb_ + 0.052"]], "at": [0, 0, 0], "radius": 0.004, "count": "chains ? 2 : 0", "bend": 0.05, "material": "galvanised", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0.03, "yn - 0.082", "zb_ + fl - 0.04"], [0.04, "yn - 0.17", "zb_ + fl * 0.75"], [0.035, "yn - 0.19", "zb_ + fl * 0.5"], [0.03, "yn - 0.118", "zb_ + 0.084"]], "at": [0, 0, 0], "radius": 0.004, "when": "chains && front", "bend": 0.05, "material": "galvanised", "levels": [0, 0]}
+ ],
+ "anchors": [
+  {"id": "hose", "kind": "water", "at": [0, "yn", "zb_ + fl"], "face": 0},
+  {"id": "open", "kind": "stand", "at": [0, 0, "zb_ + 0.75"], "face": 180}
+ ],
+ "facts": [
+  {"id": "outlets", "name": {"pt": "Bocas", "en": "Outlets"}, "is": "front ? 3 : 2", "unit": "count"}
+ ]
+}

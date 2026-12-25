@@ -1,0 +1,59 @@
+{
+ "id": "exhaust_hood",
+ "name": {"pt": "Coifa industrial", "en": "Exhaust hood"},
+ "group": "interior.restaurant",
+ "place": "floor",
+ "source": "Medidas de mercado: coifa com 10 a 15 cm além do equipamento de cada lado, borda inferior a 1,90-2,10 m do piso, filtro inercial de 50 x 50 cm a 45-60 graus, calha de gordura, duto de 30 a 45 cm",
+ "box": ["w", "h + pipe", "d"],
+ "below": 0.05,
+ "against": "inside",
+ "mount": 1.95,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.8, "max": 5, "step": 0.001, "default": 1.8, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.75, "max": 1.8, "step": 0.001, "default": 1.05, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura da coifa", "en": "Hood height"}, "type": "length", "unit": "m", "min": 0.42, "max": 0.75, "step": 0.001, "default": 0.55, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "pipe", "name": {"pt": "Altura do duto", "en": "Duct height"}, "type": "length", "unit": "m", "min": 0.1, "max": 1.6, "step": 0.05, "default": 0.4},
+  {"id": "form", "name": {"pt": "Modelo", "en": "Form"}, "type": "choice", "default": "wall_", "options": [{"id": "wall_", "name": {"pt": "De parede", "en": "Wall"}}, {"id": "island", "name": {"pt": "De ilha", "en": "Island"}}]},
+  {"id": "metal", "name": {"pt": "Inox", "en": "Stainless steel"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed"},
+  {"id": "duct", "name": {"pt": "Duto", "en": "Duct"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised"}
+ ],
+ "let": [
+  {"id": "zt", "is": "form == 0 ? -d / 2 + 0.42 : 0.21"},
+  {"id": "nf", "is": "max(1, round((w - 0.026) / 0.5))"},
+  {"id": "fw", "is": "(w - 0.026) / nf"},
+  {"id": "nl", "is": "max(1, round(w / 1.4))"},
+  {"id": "ducts", "is": "max(1, round(w / 2.4))"},
+  {"id": "fa", "is": "form == 0 ? atan2(h - 0.2, d - 0.55) : 50"},
+  {"id": "fl", "is": "form == 0 ? (h - 0.2) / sin(fa) : min((h - 0.16) / sin(fa), (d / 2 - 0.1) / cos(fa))"},
+  {"id": "fy", "is": "0.07 + fl / 2 * sin(fa)"},
+  {"id": "fz_", "is": "form == 0 ? -d / 2 + 0.03 + fl / 2 * cos(fa) : 0.03 + fl / 2 * cos(fa)"},
+  {"id": "ns", "is": "7"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": [0.012], "points": [["-d / 2", 0], ["d / 2", 0], ["d / 2", 0.09], ["-d / 2 + 0.42", "h"], ["-d / 2", "h"]], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.006)", 0, 0], "turn": [0, -90, 0], "count": "form == 0 ? 2 : 0", "round": 0.002, "material": "metal", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.012], "points": [["-d / 2", 0], ["d / 2", 0], ["d / 2", 0.09], [0.21, "h"], [-0.21, "h"], ["-d / 2", 0.09]], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.006)", 0, 0], "turn": [0, -90, 0], "count": "form == 1 ? 2 : 0", "round": 0.002, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.024", 0.09, 0.012], "at": [0, 0, "(i == 0 ? 1 : -1) * (d / 2 - 0.006)"], "count": "form + 1", "hide": ["left", "right"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.024", "h", 0.012], "at": [0, 0, "-d / 2 + 0.006"], "when": "form == 0", "hide": ["left", "right"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.024", 0.012, 0.42], "at": [0, "h - 0.012", "form == 0 ? -d / 2 + 0.21 : 0"], "hide": ["left", "right"], "material": "metal", "levels": [0, 2]},
+  {"shape": "sheet", "size": [0.01], "points": [["-w / 2 + 0.012", 0.089, "d / 2 - 0.007"], ["w / 2 - 0.012", 0.089, "d / 2 - 0.007"], ["w / 2 - 0.012", "h - 0.006", "zt"], ["-w / 2 + 0.012", "h - 0.006", "zt"]], "at": [0, 0, 0], "flat": true, "material": "metal", "levels": [0, 2]},
+  {"shape": "sheet", "size": [0.01], "points": [["w / 2 - 0.012", 0.089, "-d / 2 + 0.007"], ["-w / 2 + 0.012", 0.089, "-d / 2 + 0.007"], ["-w / 2 + 0.012", "h - 0.006", -0.21], ["w / 2 - 0.012", "h - 0.006", -0.21]], "at": [0, 0, 0], "flat": true, "when": "form == 1", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.026", 0.03, 0.05], "at": [0, 0.004, "(i == 0 ? 1 : -1) * (d / 2 - 0.038)"], "count": "form + 1", "hide": ["left", "right"], "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["fw - 0.008", 0.024, "fl"], "at": ["-w / 2 + 0.013 + fw * (i % nf + 0.5)", "fy - 0.012", "i < nf ? fz_ : -fz_"], "count": "nf * (form + 1)", "turn": ["i < nf ? -fa : fa", 0, 0], "round": 0.002, "material": "steel", "levels": [0, 1]},
+  {"shape": "box", "size": ["fw - 0.05", 0.006, "fl / ns * 0.45"], "at": ["-w / 2 + 0.013 + fw * (floor(i / ns) % nf + 0.5)", "fy + (0.5 - (i % ns + 0.5) / ns) * fl * sin(fa) - 0.0145 * cos(fa) - 0.003", "(floor(i / ns) < nf ? 1 : -1) * (fz_ + (0.5 - (i % ns + 0.5) / ns) * fl * cos(fa) + 0.0145 * sin(fa))"], "count": "nf * (form + 1) * ns", "turn": ["floor(i / ns) < nf ? -fa : fa", 0, 0], "hide": ["top", "left", "right"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": [0.6, 0.04, 0.09], "at": ["-w / 2 + w / nl * (i % nl + 0.5)", "0.09 + (h - 0.096) * 0.24 - 0.045", "(i < nl ? 1 : -1) * (d / 2 - (d / 2 - zt) * 0.24 - 0.055)"], "count": "nl * (form + 1)", "round": 0.003, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.54, 0.006, 0.06], "at": ["-w / 2 + w / nl * (i % nl + 0.5)", "0.09 + (h - 0.096) * 0.24 - 0.0505", "(i < nl ? 1 : -1) * (d / 2 - (d / 2 - zt) * 0.24 - 0.055)"], "count": "nl * (form + 1)", "hide": ["top"], "material": "lamp_strip", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.17, "pipe - 0.001", 0.17], "at": ["-w / 2 + w / ducts * (i + 0.5)", "h", "form == 0 ? -d / 2 + 0.21 : 0"], "count": "ducts", "material": "duct", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.192, 0.014, 0.192], "at": ["-w / 2 + w / ducts * (floor(i / 2) + 0.5)", "i % 2 == 0 ? h - 0.0005 : h + pipe - 0.03", "form == 0 ? -d / 2 + 0.21 : 0"], "count": "2 * ducts", "material": "duct", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.03, 0.045, 0.034], "at": ["w / 2 - 0.1", -0.0415, "d / 2 - 0.045"], "material": "steel", "levels": [0, 0]}
+ ],
+ "lights": [
+  {"at": ["-w / 2 + w / nl * (i % nl + 0.5)", "0.07", "(i < nl ? 1 : -1) * d * 0.25"], "lumens": 900, "kelvin": 4000, "cone": 130, "count": "nl * (form + 1)"}
+ ],
+ "anchors": [
+  {"id": "cook", "kind": "stand", "at": [0, -1.95, "d / 2"], "face": 180},
+  {"id": "power", "kind": "power", "at": ["w / 2 - 0.2", "h", "-d / 2"], "face": 180}
+ ],
+ "facts": [
+  {"id": "filters", "name": {"pt": "Filtros", "en": "Filters"}, "is": "nf * (form + 1)", "unit": "count"}
+ ]
+}

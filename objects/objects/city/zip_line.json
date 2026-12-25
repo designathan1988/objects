@@ -1,0 +1,74 @@
+{
+ "id": "zip_line",
+ "name": {"pt": "Tirolesa", "en": "Zip line"},
+ "group": "city.park",
+ "place": "ground",
+ "source": "ABNT NBR 16071 (parques infantis), em linhas gerais: guarda a partir de 60 cm de altura, vãos que não prendem a cabeça (menos de 8,9 cm ou mais de 23 cm). Tirolesa: percurso de 10 a 30 m, cabo de aço de 12 mm com queda de 2 a 4%, assento a 40 a 60 cm do chão, rampa de partida, mola de parada e pista de 2,00 m de cada lado",
+ "box": ["w", "h + 0.03", "d"],
+ "clear": {"front": 1, "back": 1},
+ "below": 0.07,
+ "over": 0.06,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 7, "max": 32, "step": 0.001, "default": 12, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do cabo", "en": "Cable height"}, "type": "length", "unit": "m", "min": 2.5, "max": 4.2, "step": 0.001, "default": 3, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Largura (um cabo a cada 2 m)", "en": "Width (a cable every 2 m)"}, "type": "length", "unit": "m", "min": 1.8, "max": 5, "step": 0.001, "default": 2.4, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "ramp", "name": {"pt": "Plataforma de partida", "en": "Starting platform"}, "type": "switch", "default": true},
+  {"id": "ride", "name": {"pt": "Assento", "en": "Seat"}, "type": "choice", "default": "disc", "options": [{"id": "disc", "name": {"pt": "Disco", "en": "Disc"}}, {"id": "tyre", "name": {"pt": "Pneu", "en": "Tyre"}}]},
+  {"id": "metal", "name": {"pt": "Pórticos", "en": "Frames"}, "type": "material", "kinds": ["wood", "paint", "metal"], "default": "pine"},
+  {"id": "colour", "name": {"pt": "Assento e topes", "en": "Seat and stops"}, "type": "material", "kinds": ["plastic", "paint", "wood"], "default": "plastic_red"}
+ ],
+ "let": [
+  {"id": "lanes", "is": "max(1, floor(d / 1.75))"},
+  {"id": "xa", "is": "-w / 2 + 1.0"},
+  {"id": "xb", "is": "w / 2 - 1.0"},
+  {"id": "ya", "is": "h - 0.2"},
+  {"id": "drop", "is": "min(0.03 * (xb - xa), 0.45)"},
+  {"id": "dip", "is": "0.011 * (xb - xa)"},
+  {"id": "low", "is": "ya - max(drop, drop / 2 + dip)"},
+  {"id": "rope", "is": "low - 0.45"},
+  {"id": "hp", "is": "clamp(ya - rope - 0.42, 0.18, 0.55)"},
+  {"id": "xp", "is": "-w / 2 + 1.75"},
+  {"id": "t0_", "is": "1.05 / (xb - xa)"},
+  {"id": "xs", "is": "xa + 1.05"},
+  {"id": "ys", "is": "ya - drop * t0_ - 4 * dip * t0_ * (1 - t0_)"},
+  {"id": "seat_y", "is": "ys - rope"},
+  {"id": "way", "is": "sqrt((xb - xa) * (xb - xa) + drop * drop)"}
+ ],
+ "parts": [
+  {"shape": "tube", "let": [{"id": "e", "is": "(i % 2 == 0 ? -1 : 1)"}, {"id": "s_", "is": "(i < 2 ? -1 : 1)"}], "path": [["e * (w / 2 - 0.95)", 0, "s_ * (d / 2 - 0.075)"], ["e * (w / 2 - 0.95)", "h - 0.09", "s_ * (d / 2 - 0.36)"]], "at": [0, 0, 0], "radius": 0.065, "count": 4, "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "e", "is": "(i % 2 == 0 ? -1 : 1)"}, {"id": "s_", "is": "(i < 2 ? -1 : 1)"}], "path": [["e * (w / 2 - 0.07)", 0, "s_ * (d / 2 - 0.2)"], ["e * (w / 2 - 0.88)", "h - 0.42", "s_ * (d / 2 - 0.31)"]], "at": [0, 0, 0], "radius": 0.055, "count": 4, "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [["0", 0, "-d / 2 + 0.16"], ["0", 0, "d / 2 - 0.16"]], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.95)", "h - 0.07", 0], "radius": 0.07, "count": 2, "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.074, 0.02, 0.074], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.95)", "h - 0.08", "(i < 2 ? -1 : 1) * (d / 2 - 0.15)"], "count": 4, "turn": [90, 0, 0], "round": 0.005, "material": "colour", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.1, 0.09, 0.1], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.95)", 0, "(i < 2 ? -1 : 1) * (d / 2 - 0.073)"], "count": 4, "material": "galvanised", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.013, 0.17, 0.013], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.95)", "h - 0.155", "(i < 2 ? -1 : 1) * (d / 2 - 0.365)"], "count": 4, "turn": [0, 0, 90], "material": "steel", "levels": [0, 0]},
+  {"shape": "tube", "path": [["xa + (xb - xa) * 0.0", "ya - drop * 0.0 - 4 * dip * 0.00000", 0], ["xa + (xb - xa) * 0.125", "ya - drop * 0.125 - 4 * dip * 0.10938", 0], ["xa + (xb - xa) * 0.25", "ya - drop * 0.25 - 4 * dip * 0.18750", 0], ["xa + (xb - xa) * 0.375", "ya - drop * 0.375 - 4 * dip * 0.23438", 0], ["xa + (xb - xa) * 0.5", "ya - drop * 0.5 - 4 * dip * 0.25000", 0], ["xa + (xb - xa) * 0.625", "ya - drop * 0.625 - 4 * dip * 0.23438", 0], ["xa + (xb - xa) * 0.75", "ya - drop * 0.75 - 4 * dip * 0.18750", 0], ["xa + (xb - xa) * 0.875", "ya - drop * 0.875 - 4 * dip * 0.10938", 0], ["xa + (xb - xa) * 1.0", "ya - drop * 1.0 - 4 * dip * 0.00000", 0]], "at": [0, 0, "-d / 2 + d / lanes * (i + 0.5)"], "radius": 0.007, "count": "lanes", "material": "steel", "levels": [0, 2]},
+  {"shape": "box", "size": [0.09, 0.14, 0.012], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.95 - 0.08)", "(i % 2 == 0 ? ya : ya - drop) - 0.07", "-d / 2 + d / lanes * (floor(i / 2) + 0.5)"], "count": "lanes * 2", "round": 0.003, "material": "galvanised", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.045, 0.028, 0.045], "at": ["xb - 0.12 - 0.045 * (i % 9)", "ya - drop - 0.012 - 0.003 * (i % 9) * dip / 0.15 * 0.3", "-d / 2 + d / lanes * (floor(i / 9) + 0.5)"], "count": "lanes * 9", "turn": [0, 0, 90], "material": "graphite", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.06, 0.07, 0.06], "at": ["(i % 2 == 0 ? xa + 0.34 : xb - 0.56)", "(i % 2 == 0 ? ya - (drop + 4 * dip) * 0.34 / (xb - xa) : ya - drop + (drop - 4 * dip) * -0.56 / (xb - xa)) - 0.035", "-d / 2 + d / lanes * (floor(i / 2) + 0.5)"], "count": "lanes * 2", "turn": [0, 0, 90], "round": 0.008, "material": "colour", "levels": [0, 1]},
+  {"shape": "box", "size": [0.2, 0.09, 0.05], "at": ["xs", "ys - 0.075", "-d / 2 + d / lanes * (i + 0.5)"], "count": "lanes", "round": 0.01, "moves": "carriage", "material": "colour", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.032, 0.058, 0.032], "at": ["xs + (i % 2 == 0 ? -1 : 1) * 0.055", "ys - 0.006", "-d / 2 + d / lanes * (floor(i / 2) + 0.5)"], "count": "lanes * 2", "turn": [90, 0, 0], "round": 0.004, "moves": "carriage", "material": "steel", "levels": [0, 0]},
+  {"shape": "tube", "path": [["xs", "ys - 0.07", 0], ["xs", "seat_y + 0.02", 0]], "at": [0, 0, "-d / 2 + d / lanes * (i + 0.5)"], "radius": 0.012, "count": "lanes", "moves": "carriage", "material": "plastic_black", "levels": [0, 2]},
+  {"shape": "tube", "path": [["xs", "seat_y + 0.62", 0], ["xs", "seat_y + 0.9", 0]], "at": [0, 0, "-d / 2 + d / lanes * (i + 0.5)"], "radius": 0.02, "count": "lanes", "moves": "carriage", "material": "colour", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0, 0], [0.05, 0], [0.14, 0.012], [0.155, 0.03], [0.14, 0.048], [0.045, 0.055], [0.03, 0.11], [0.014, 0.12]], "at": ["xs", "seat_y - 0.05", "-d / 2 + d / lanes * (i + 0.5)"], "count": "ride == 0 ? lanes : 0", "moves": "carriage", "material": "colour", "levels": [0, 2]},
+  {"shape": "lathe", "points": [[0.14, -0.05], [0.24, -0.07], [0.28, -0.035], [0.28, 0.035], [0.24, 0.07], [0.14, 0.05], [0.14, -0.05]], "at": ["xs", "seat_y - 0.05", "-d / 2 + d / lanes * (i + 0.5)"], "count": "ride == 1 ? lanes : 0", "moves": "carriage", "material": "rubber", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, 0.35, 0], ["0.19 * cos(i * 120)", 0.03, "0.19 * sin(i * 120)"]], "at": ["xs", "seat_y - 0.04", "-d / 2 + d / lanes * (floor(i / 3) + 0.5)"], "radius": 0.008, "count": "ride == 1 ? lanes * 3 : 0", "moves": "carriage", "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": [0.13, 0.035, "d - 0.55"], "at": ["xp - 0.0675 - 0.135 * i", "hp - 0.035", 0], "count": "ramp ? 8 : 0", "round": 0.004, "grain": "z", "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": [1.08, 0.035, "d - 0.55"], "at": ["xp - 0.54", "hp - 0.035", 0], "when": "ramp", "grain": "z", "material": "metal", "levels": [1, 2]},
+  {"shape": "box", "size": [1.08, "hp - 0.036", 0.05], "at": ["xp - 0.54", 0, "(d / 2 - 0.33) * (i - 1)"], "count": "ramp ? 3 : 0", "round": 0.003, "grain": "x", "material": "metal", "levels": [0, 1]},
+  {"shape": "prism", "size": ["d - 0.55"], "points": [["xp + 0.002", 0], ["xp + hp * 2.4", 0], ["xp + 0.002", "hp - 0.003"]], "at": [0, 0, 0], "when": "ramp", "grain": "z", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "t", "is": "(i + 0.6) / 5"}], "path": [["xp + hp * 2.4 * t", "(hp - 0.003) * (1 - t) + 0.006", "-d / 2 + 0.36"], ["xp + hp * 2.4 * t", "(hp - 0.003) * (1 - t) + 0.006", "d / 2 - 0.36"]], "at": [0, 0, 0], "radius": 0.012, "section": "square", "count": "ramp ? 5 : 0", "material": "metal", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "carriage", "name": {"pt": "Descer", "en": "Ride"}, "say": {"pt": ["Descer", "Voltar"], "en": ["Ride down", "Bring back"]}, "kind": "track", "level": true, "axis": [1, 0, 0], "each": "lanes", "at": [0, 0, 0], "start": 1.05, "span": 0.2, "path": [["xa + (xb - xa) * 0.0", "ya - drop * 0.0 - 4 * dip * 0.00000", 0], ["xa + (xb - xa) * 0.125", "ya - drop * 0.125 - 4 * dip * 0.10938", 0], ["xa + (xb - xa) * 0.25", "ya - drop * 0.25 - 4 * dip * 0.18750", 0], ["xa + (xb - xa) * 0.375", "ya - drop * 0.375 - 4 * dip * 0.23438", 0], ["xa + (xb - xa) * 0.5", "ya - drop * 0.5 - 4 * dip * 0.25000", 0], ["xa + (xb - xa) * 0.625", "ya - drop * 0.625 - 4 * dip * 0.23438", 0], ["xa + (xb - xa) * 0.75", "ya - drop * 0.75 - 4 * dip * 0.18750", 0], ["xa + (xb - xa) * 0.875", "ya - drop * 0.875 - 4 * dip * 0.10938", 0], ["xa + (xb - xa) * 1.0", "ya - drop * 1.0 - 4 * dip * 0.00000", 0]], "open": "way - 1.8", "seconds": "way / 3.5"}
+ ],
+ "anchors": [
+  {"id": "seat", "kind": "sit", "at": ["xs", "seat_y", "-d / 2 + d / lanes * (i + 0.5)"], "face": 90, "count": "lanes"},
+  {"id": "start", "kind": "stand", "at": ["xp - 0.4", "ramp ? hp : 0", "-d / 2 + d / lanes * (i + 0.5)"], "face": 90, "count": "lanes"}
+ ],
+ "facts": [
+  {"id": "ride", "name": {"pt": "Percurso", "en": "Ride"}, "is": "way - 1.8", "unit": "m"},
+  {"id": "fall", "name": {"pt": "Queda do cabo", "en": "Cable fall"}, "is": "drop", "unit": "m"},
+  {"id": "lanes", "name": {"pt": "Cabos", "en": "Cables"}, "is": "lanes", "unit": "count"}
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "id": "storm_drain",
+ "name": {"pt": "Boca de lobo", "en": "Kerb inlet"},
+ "group": "city.street",
+ "place": "ground",
+ "source": "ABNT NBR 10160 (tampões e grelhas de ferro fundido dúctil, classe C250 na sarjeta); NBR 9050: vãos da grelha de até 15 mm na rota do pedestre; Medidas de mercado: guia de 15 cm, abertura de 80 cm por 10 cm, caixa de 60 cm a 1,20 m de fundo",
+ "box": ["w", "h", "d"],
+ "cut": {"w": "w - 0.02", "d": "d - 0.02"},
+ "below": "deep + 0.09",
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.8, "max": 5, "step": 0.001, "default": 1.2, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.95, "max": 1.6, "step": 0.001, "default": 1.15, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura da guia", "en": "Kerb height"}, "type": "length", "unit": "m", "min": 0.12, "max": 0.25, "step": 0.001, "default": 0.15, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "deep", "name": {"pt": "Fundo da caixa", "en": "Depth of the pit"}, "type": "length", "unit": "m", "min": 0.4, "max": 1.5, "step": 0.05, "default": 0.8},
+  {"id": "kind", "name": {"pt": "Entrada da água", "en": "Inlet"}, "type": "choice", "default": "both", "options": [{"id": "both", "name": {"pt": "Guia e grelha", "en": "Kerb and grate"}}, {"id": "kerb", "name": {"pt": "Só pela guia", "en": "Kerb only"}}, {"id": "grate", "name": {"pt": "Só pela grelha", "en": "Grate only"}}]},
+  {"id": "stone", "name": {"pt": "Concreto", "en": "Concrete"}, "type": "material", "kinds": ["stone", "masonry"], "default": "concrete_fair"},
+  {"id": "metal", "name": {"pt": "Grelha", "en": "Grate"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black", "when": "kind != 1"}
+ ],
+ "let": [
+  {"id": "nm", "is": "max(1, round(w / 1.1))"},
+  {"id": "m_", "is": "w / nm"},
+  {"id": "gd", "is": "0.52"},
+  {"id": "zk", "is": "d / 2 - gd"},
+  {"id": "gw_", "is": "gd - 0.13"},
+  {"id": "zg", "is": "zk + 0.05 + gw_ / 2"},
+  {"id": "nq", "is": "max(6, round((m_ - 0.21) / 0.034))"},
+  {"id": "lz", "is": "d - gd - 0.162 - 0.07 - (kind == 2 ? 0.07 : 0)"},
+  {"id": "zl", "is": "-d / 2 + 0.07 + lz / 2"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", 0.105, "i == 0 ? 0.08 : 0.05"], "at": [0, -0.1, "i == 0 ? d / 2 - 0.04 : zk + 0.025"], "count": "kind == 1 ? 0 : 2", "joined": true, "round": 0.004, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["i == 0 || i == nm ? 0.09 : 0.16", 0.105, "gd - 0.13"], "at": ["-w / 2 + (i == 0 ? 0.045 : i == nm ? w - 0.045 : m_ * i)", -0.1, "zk + 0.05 + (gd - 0.13) / 2"], "count": "kind == 1 ? 0 : nm + 1", "joined": true, "hide": ["front", "back"], "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.105, "gd"], "at": [0, -0.1, "zk + gd / 2"], "when": "kind == 1", "joined": true, "round": 0.004, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}, {"id": "xl", "is": "-w / 2 + (k == 0 ? 0.09 : m_ * k + 0.08)"}, {"id": "xr", "is": "k == nm - 1 ? w / 2 - 0.09 : -w / 2 + m_ * (k + 1) - 0.08"}, {"id": "gx", "is": "(xl + xr) / 2"}, {"id": "gl", "is": "xr - xl - 0.004"}], "size": ["gl - 0.02", 0.01, "gw_ - 0.02"], "at": ["gx", -0.012, "zg"], "count": "nm", "hide": ["bottom", "left", "right", "front", "back"], "material": "metal", "levels": [2, 2], "when": "kind != 1"},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 4)"}, {"id": "xl", "is": "-w / 2 + (k == 0 ? 0.09 : m_ * k + 0.08)"}, {"id": "xr", "is": "k == nm - 1 ? w / 2 - 0.09 : -w / 2 + m_ * (k + 1) - 0.08"}, {"id": "gx", "is": "(xl + xr) / 2"}, {"id": "gl", "is": "xr - xl - 0.004"}], "size": ["i % 4 < 2 ? gl : 0.022", 0.04, "i % 4 < 2 ? 0.022 : gw_ - 0.044"], "at": ["gx + (i % 4 < 2 ? 0 : (i % 4 == 2 ? -1 : 1) * (gl / 2 - 0.011))", -0.036, "zg + (i % 4 < 2 ? (i % 4 == 0 ? -1 : 1) * (gw_ / 2 - 0.011) : 0)"], "count": "nm * 4", "round": 0.003, "material": "metal", "levels": [0, 2], "when": "kind != 1"},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / nq)"}, {"id": "xl", "is": "-w / 2 + (k == 0 ? 0.09 : m_ * k + 0.08)"}, {"id": "xr", "is": "k == nm - 1 ? w / 2 - 0.09 : -w / 2 + m_ * (k + 1) - 0.08"}, {"id": "gx", "is": "(xl + xr) / 2"}, {"id": "gl", "is": "xr - xl - 0.004"}], "size": ["0.55 * (gl - 0.044) / nq", 0.034, "gw_ - 0.044"], "at": ["gx - gl / 2 + 0.022 + (gl - 0.044) * (i % nq + 0.5) / nq", -0.031, "zg"], "count": "nm * nq", "hide": ["front", "back", "bottom"], "round": "nm * nq > 60 ? 0 : 0.003", "material": "metal", "levels": [0, 1], "when": "kind != 1"},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 2)"}, {"id": "xl", "is": "-w / 2 + (k == 0 ? 0.09 : m_ * k + 0.08)"}, {"id": "xr", "is": "k == nm - 1 ? w / 2 - 0.09 : -w / 2 + m_ * (k + 1) - 0.08"}, {"id": "gx", "is": "(xl + xr) / 2"}, {"id": "gl", "is": "xr - xl - 0.004"}], "size": ["gl - 0.044", 0.02, 0.022], "at": ["gx", -0.0345, "zg + (i % 2 == 0 ? -1 : 1) * gw_ * 0.17"], "count": "nm * 2", "hide": ["left", "right"], "material": "metal", "levels": [0, 0], "when": "kind != 1"},
+  {"shape": "box", "size": ["m_ - 0.006", "kind == 2 ? h + 0.1 : 0.075", 0.16], "at": ["-w / 2 + m_ * (i + 0.5)", "kind == 2 ? -0.1 : h - 0.075", "zk - 0.08"], "count": "nm", "round": 0.014, "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["i == 0 || i == nm ? 0.13 : 0.22", "h + 0.024", 0.15], "at": ["-w / 2 + (i == 0 ? 0.065 : i == nm ? w - 0.065 : m_ * i)", -0.1, "zk - 0.085"], "count": "kind == 2 ? 0 : nm + 1", "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.05, 0.15], "at": [0, -0.1, "zk - 0.085"], "when": "kind != 2", "joined": true, "material": "stone", "levels": [0, 1]},
+  {"shape": "box", "size": ["m_ - 0.2", 0.012, 0.012], "at": ["-w / 2 + m_ * (i + 0.5)", 0.03, "zk - 0.03"], "count": "kind == 0 ? nm : 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["i < 2 ? w : 0.07", "h + 0.1", "i < 2 ? 0.07 : lz"], "at": ["i < 2 ? 0 : (i == 2 ? -1 : 1) * (w / 2 - 0.035)", -0.1, "i == 0 ? -d / 2 + 0.035 : i == 1 ? zk - 0.197 : zl"], "count": 4, "when": "i != 1 || kind == 2", "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "lx", "is": "-w / 2 + 0.075 + (w - 0.15) / nm * (i + 0.5)"}], "size": ["(w - 0.15) / nm - 0.008", 0.075, "lz - 0.01"], "at": ["lx", "h - 0.077", "zl"], "count": "nm", "round": 0.006, "moves": "lid", "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.14", 0.03, 0.03], "at": [0, "h - 0.11", "zl + (i == 0 ? -1 : 1) * (lz / 2 - 0.016)"], "count": 2, "hide": ["left", "right"], "material": "stone", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.022, 0.003, 0.022], "at": ["-w / 2 + 0.075 + (w - 0.15) / nm * (floor(i / 2) + 0.5) + (i % 2 == 0 ? -1 : 1) * (w - 0.15) / nm * 0.3", "h - 0.0045", "zl"], "count": "nm * 2", "hide": ["bottom"], "moves": "lid", "material": "shadow_gap", "levels": [0, 1]},
+  {"shape": "tube", "path": [[-0.016, 0, 0], [-0.016, 0.004, 0], [0.016, 0.004, 0], [0.016, 0, 0]], "at": ["-w / 2 + 0.075 + (w - 0.15) / nm * (floor(i / 2) + 0.5) + (i % 2 == 0 ? -1 : 1) * (w - 0.15) / nm * 0.3", "h - 0.003", "zl"], "radius": 0.006, "count": "nm * 2", "moves": "lid", "material": "galvanised", "levels": [0, 0]},
+  {"shape": "box", "size": ["i < 2 ? w - 0.02 : 0.1", "deep - 0.1", "i < 2 ? 0.1 : d - 0.22"], "at": ["i < 2 ? 0 : (i == 2 ? -1 : 1) * (w / 2 - 0.06)", "-deep", "i < 2 ? (i == 0 ? -1 : 1) * (d / 2 - 0.06) : 0"], "count": 4, "joined": true, "material": "concrete_dark", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.02", 0.08, "d - 0.02"], "at": [0, "-deep - 0.08", 0], "joined": true, "material": "concrete_dark", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.22", 0.004, "d - 0.22"], "at": [0, "-deep + 0.03", 0], "hide": ["bottom", "left", "right", "front", "back"], "material": "water", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0.15, 0], [0.18, 0], [0.18, 0.03], [0.15, 0.03], [0.15, 0]], "at": [0, "-deep + 0.2", "-d / 2 + 0.1105"], "turn": [90, 0, 0], "material": "stone", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.15, 0.004, 0.15], "at": [0, "-deep + 0.198", "-d / 2 + 0.114"], "turn": [90, 0, 0], "hide": ["bottom"], "material": "shadow_gap", "levels": [0, 1]}
+ ],
+ "moving": [
+  {"id": "lid", "name": {"pt": "Laje", "en": "Slab"}, "kind": "hinge", "axis": [1, 0, 0], "each": "nm", "at": [0, "h", "-d / 2 + 0.073"], "open": -78, "seconds": 1.2}
+ ],
+ "anchors": [
+  {"id": "inlet", "kind": "water", "at": ["-w / 2 + m_ * (i + 0.5)", 0.02, "zk + 0.1"], "face": 0, "count": "nm"}
+ ],
+ "facts": [
+  {"id": "inlets", "name": {"pt": "Entradas", "en": "Inlets"}, "is": "nm", "unit": "count"},
+  {"id": "litres", "name": {"pt": "Volume da caixa", "en": "Volume of the pit"}, "is": "round((w - 0.22) * (d - 0.22) * deep * 1000)", "unit": "L"}
+ ]
+}

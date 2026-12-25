@@ -1,0 +1,72 @@
+{
+ "id": "industrial_sink",
+ "name": {"pt": "Pia industrial", "en": "Commercial sink"},
+ "group": "interior.restaurant",
+ "place": "floor",
+ "source": "Medidas de mercado: pia de aço inox de 1,00 a 2,80 m por 60 a 75 cm e 85 a 90 cm de altura, cuba de 50 x 40 x 30 cm, frontão de 10 cm, ducha de pré-lavagem a 1,00-1,20 m acima da bancada",
+ "box": ["w", "h + 0.1", "d"],
+ "clear": {"front": 0.9},
+ "over": "spray ? 1.05 : 0.3",
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.65, "max": 3.2, "step": 0.001, "default": 1.5, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.58, "max": 0.8, "step": 0.001, "default": 0.7, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.8, "max": 0.95, "step": 0.001, "default": 0.88, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "bowls", "name": {"pt": "Cubas", "en": "Bowls"}, "type": "count", "unit": "count", "min": 1, "max": 4, "step": 1, "default": 2},
+  {"id": "side", "name": {"pt": "Cubas ficam", "en": "Bowls stand"}, "type": "choice", "default": "middle", "options": [{"id": "left", "name": {"pt": "À esquerda", "en": "Left"}}, {"id": "middle", "name": {"pt": "No meio", "en": "Middle"}}, {"id": "right", "name": {"pt": "À direita", "en": "Right"}}]},
+  {"id": "spray", "name": {"pt": "Ducha", "en": "Spray tap"}, "type": "switch", "default": true},
+  {"id": "shelf", "name": {"pt": "Prateleira embaixo", "en": "Lower shelf"}, "type": "switch", "default": true},
+  {"id": "metal", "name": {"pt": "Inox", "en": "Stainless steel"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed"}
+ ],
+ "let": [
+  {"id": "nb", "is": "max(1, min(bowls, floor((w - 0.06) / 0.42)))"},
+  {"id": "sw", "is": "min(0.5, (w - 0.06) / nb - 0.05)"},
+  {"id": "span", "is": "nb * sw + (nb - 1) * 0.05"},
+  {"id": "ws", "is": "side == 1 ? w - 0.002 : min(w - 0.002, span + 0.1)"},
+  {"id": "cx", "is": "side == 1 ? 0 : side == 0 ? -(w - ws) / 2 : (w - ws) / 2"},
+  {"id": "spans", "is": "max(1, round(w / 1.6))"},
+  {"id": "sx_", "is": "cx - span / 2 + sw / 2"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["ws", "0.03", "((d - 0.002) / 2 - (0.02) - (0.42) / 2)"], "at": ["cx", "h - 0.03", "((d - 0.002) / 2 - ((d - 0.002) / 2 - (0.02) - (0.42) / 2) / 2)"], "round": 0.002, "joined": true, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["ws", "0.03", "((d - 0.002) / 2 + (0.02) - (0.42) / 2)"], "at": ["cx", "h - 0.03", "(-(d - 0.002) / 2 + ((d - 0.002) / 2 + (0.02) - (0.42) / 2) / 2)"], "round": 0.002, "joined": true, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["((ws) - ((nb) * (sw) + ((nb) - 1) * (0.05))) / 2", "0.03", "0.42"], "at": ["(cx) + ((i == 0 ? -1 : 1) * ((ws) + ((nb) * (sw) + ((nb) - 1) * (0.05))) / 4)", "h - 0.03", "(0.02)"], "count": 2, "hide": ["front", "back"], "joined": true, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["0.05", "0.03", "0.42"], "at": ["(cx) + (-((nb) * (sw) + ((nb) - 1) * (0.05)) / 2 + ((sw) + (0.05)) * (i + 1) - (0.05) / 2)", "h - 0.03", "(0.02)"], "count": "(nb) - 1", "hide": ["front", "back"], "joined": true, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 4)"}, {"id": "q", "is": "i % 4"}], "size": ["q < 2 ? (sw) + 0.006 : 0.004", "0.3", "q < 2 ? 0.004 : (0.42)"], "at": ["((cx) + (-((nb) * (sw) + ((nb) - 1) * (0.05)) / 2 + ((sw) + (0.05)) * k + (sw) / 2)) + (q < 2 ? 0 : (q == 2 ? -1 : 1) * ((sw) / 2 + 0.001))", "(h - 0.03) + (0.03) + (-(0.3) + 0.001)", "((0.02)) + (q < 2 ? (q == 0 ? -1 : 1) * ((0.42) / 2 + 0.001) : 0)"], "count": "(nb) * 4", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["sw", 0.004, "0.42"], "at": ["(cx) + (-((nb) * (sw) + ((nb) - 1) * (0.05)) / 2 + ((sw) + (0.05)) * k + (sw) / 2)", "(h - 0.03) + (0.03) + (-(0.3))", "(0.02)"], "count": "nb", "hide": ["bottom", "left", "right", "front", "back"], "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}], "size": [0.04, 0.003, 0.04], "at": ["(cx) + (-((nb) * (sw) + ((nb) - 1) * (0.05)) / 2 + ((sw) + (0.05)) * k + (sw) / 2)", "(h - 0.03) + (0.03) + (-(0.3) + 0.004)", "((0.02)) + (-(0.42) * 0.18)"], "count": "nb", "hide": ["bottom"], "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}], "size": [0.026, 0.0035, 0.026], "at": ["(cx) + (-((nb) * (sw) + ((nb) - 1) * (0.05)) / 2 + ((sw) + (0.05)) * k + (sw) / 2)", "(h - 0.03) + (0.03) + (-(0.3) + 0.004)", "((0.02)) + (-(0.42) * 0.18)"], "count": "nb", "hide": ["bottom"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - ws", 0.03, "d - 0.002"], "at": ["side == 0 ? w / 2 - (w - ws) / 2 : -w / 2 + (w - ws) / 2", "h - 0.03", 0], "count": "side == 1 ? 0 : 1", "round": 0.002, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.006, 0.002, "d * 0.62"], "at": ["(side == 0 ? 1 : -1) * (w / 2 - 0.06 - 0.035 * i)", "h - 0.0008", 0.02], "count": "side == 1 ? 0 : min(12, floor((w - ws - 0.08) / 0.035))", "hide": ["bottom", "front", "back"], "material": "inox_dark", "levels": [0, 0]},
+  {"shape": "box", "size": ["w", 0.13, 0.014], "at": [0, "h - 0.03", "-d / 2 + 0.007"], "round": 0.003, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.055, 0.012], "at": [0, "h - 0.054", "d / 2 - 0.004"], "round": 0.005, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.012, 0.05, "d - 0.02"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.005)", "h - 0.052", 0], "count": 2, "hide": ["front", "back"], "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.038, "(h - 0.03) - 0.04", 0.038], "at": ["((w) / 2 - 0.03) * (i % (spans + 1) / spans * 2 - 1)", 0.04, "((i <= spans ? -1 : 1) * ((d) / 2 - 0.035))"], "count": "2 * (spans + 1)", "round": 0.003, "hide": ["top"], "when": "shelf", "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.017, 0.042, 0.013], "at": ["((w) / 2 - 0.03) * (i % (spans + 1) / spans * 2 - 1)", 0, "((i <= spans ? -1 : 1) * ((d) / 2 - 0.035))"], "count": "2 * (spans + 1)", "when": "shelf", "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "box", "size": ["(w) - 0.1", 0.018, 0.05], "at": [0, "0.18", "(((d) - 0.12) * ((i + 0.5) / 5 - 0.5))"], "count": 5, "hide": ["left", "right"], "when": "shelf", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.03, 0.02, "(d) - 0.108"], "at": ["(i == 0 ? -1 : 1) * ((w) / 2 - 0.03)", "(0.18) + (-0.02)", "0"], "count": 2, "hide": ["front", "back"], "when": "shelf", "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": [0.038, "h - 0.07", 0.038], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.03)", 0.04, "(i < 2 ? -1 : 1) * (d / 2 - 0.035)"], "count": "shelf ? 0 : 4", "round": 0.003, "hide": ["top"], "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.013, 0.042, 0.017], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.03)", 0, "(i < 2 ? -1 : 1) * (d / 2 - 0.035)"], "count": "shelf ? 0 : 4", "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.06", 0.03, 0.03], "at": [0, 0.22, "-d / 2 + 0.035"], "count": "shelf ? 0 : 1", "hide": ["left", "right"], "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "bx", "is": "cx - span / 2 + (sw + 0.05) * i + sw / 2"}], "path": [[0, "h - 0.333", 0], [0, "h - 0.42", 0], [0, "h - 0.42", "-d / 2 + 0.06"]], "at": ["bx", 0, "-0.055"], "radius": 0.021, "count": "nb", "bend": 0.03, "material": "plastic_white", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.034, 0.05, 0.034], "at": ["cx - span / 2 + (sw + 0.05) * i + sw / 2", "h - 0.385", "-0.055"], "count": "nb", "material": "plastic_white", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.024, 0.01, 0.024], "at": ["cx - span / 2 + (sw + 0.05) * (i + (spray ? 1 : 0)) + sw / 2", "h", "-d / 2 + 0.075"], "round": 0.002, "count": "spray ? nb - 1 : nb", "material": "chrome", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, 0, 0], [0, 0.3, 0], [0, 0.36, "(0.22) * 0.35"], [0, 0.3, "0.22"], [0, 0.24, "0.22"]], "at": ["cx - span / 2 + (sw + 0.05) * (i + (spray ? 1 : 0)) + sw / 2", "h", "-d / 2 + 0.075"], "radius": 0.012, "bend": 0.06, "count": "spray ? nb - 1 : nb", "material": "chrome", "levels": [0, 1]},
+  {"shape": "tube", "path": [[0.02, 0.06, 0], [0.085, 0.085, 0]], "at": ["cx - span / 2 + (sw + 0.05) * (i + (spray ? 1 : 0)) + sw / 2", "h", "-d / 2 + 0.075"], "radius": 0.007, "count": "spray ? nb - 1 : nb", "material": "chrome", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.026, 0.05, 0.026], "at": ["sx_", "h", "-d / 2 + 0.075"], "round": 0.004, "material": "chrome", "levels": [0, 0], "when": "spray"},
+  {"shape": "tube", "path": [[0, 0.04, 0], [0, 1.08, 0], [0, 1.12, 0.05], [0, 1.02, 0.12]], "at": ["sx_", "h", "-d / 2 + 0.075"], "radius": 0.0095, "bend": 0.05, "material": "chrome", "levels": [0, 1], "when": "spray"},
+  {"shape": "tube", "path": [[0, 1.02, 0.12], [0.01, 0.8, 0.2], [0.02, 0.58, 0.2], [0.012, 0.47, 0.16]], "at": ["sx_", "h", "-d / 2 + 0.075"], "radius": 0.0145, "bend": 0.12, "material": "steel", "levels": [0, 1], "when": "spray"},
+  {"shape": "cyl", "size": [0.0165, 0.007, 0.0165], "at": ["sx_ + 0.0072 + 0.0008 * i", "h + 0.86 - 0.028 * i", "-d / 2 + 0.075 + 0.176 + 0.0022 * i"], "count": 10, "material": "chrome", "levels": [0, 0], "when": "spray"},
+  {"shape": "tube", "path": [[0.012, 0.48, 0.165], [0.012, 0.4, 0.14], [0.012, 0.34, 0.175]], "at": ["sx_", "h", "-d / 2 + 0.075"], "radius": 0.012, "bend": 0.03, "material": "plastic_black", "levels": [0, 0], "when": "spray"},
+  {"shape": "cyl", "size": [0.022, 0.03, 0.016], "at": ["sx_ + 0.012", "h + 0.32", "-d / 2 + 0.075 + 0.182"], "turn": [-28, 0, 0], "material": "plastic_blue", "levels": [0, 0], "when": "spray"},
+  {"shape": "tube", "path": [[0, 0.6, 0], [0, 0.6, "-0.052"]], "at": ["sx_", "h", "-d / 2 + 0.075"], "radius": 0.006, "material": "chrome", "levels": [0, 0], "when": "spray"},
+  {"shape": "tube", "path": [[0, 0.11, 0], [0, 0.14, 0.1], [0, 0.12, 0.2], [0, 0.085, 0.2]], "at": ["sx_ + 0.004", "h", "-d / 2 + 0.075"], "radius": 0.011, "bend": 0.025, "material": "chrome", "levels": [0, 1], "when": "spray"},
+  {"shape": "tube", "path": [[-0.06, 0.08, 0.01], [0.06, 0.08, 0.01]], "at": ["sx_", "h", "-d / 2 + 0.075"], "radius": 0.007, "material": "chrome", "levels": [0, 0], "when": "spray"}
+ ],
+ "anchors": [
+  {"id": "wash", "kind": "stand", "at": ["cx - span / 2 + (sw + 0.05) * i + sw / 2", 0, "d / 2 + 0.3"], "face": 180, "count": "nb"},
+  {"id": "water", "kind": "water", "at": ["cx - span / 2 + (sw + 0.05) * i + sw / 2", "h - 0.05", 0], "face": 0, "count": "nb"}
+ ],
+ "facts": [
+  {"id": "bowls", "name": {"pt": "Cubas", "en": "Bowls"}, "is": "nb", "unit": "count"}
+ ]
+}

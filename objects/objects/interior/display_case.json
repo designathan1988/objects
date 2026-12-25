@@ -1,0 +1,72 @@
+{
+ "id": "display_case",
+ "name": {"pt": "Vitrine de balcão", "en": "Showcase counter"},
+ "group": "interior.shop",
+ "place": "floor",
+ "source": "Medidas de mercado: vitrine de balcão com 1,00 a 2,00 m por 45 a 60 cm e 90 cm a 1,10 m de altura, vidro de 6 a 8 mm, prateleira a cada 25 a 30 cm",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 0.8, "back": 0.7},
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.6, "max": 4, "step": 0.001, "default": 1.0, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.4, "max": 0.8, "step": 0.001, "default": 0.55, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.8, "max": 1.5, "step": 0.001, "default": 1.0, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "low", "name": {"pt": "Altura do armário de baixo", "en": "Cabinet height"}, "type": "length", "unit": "m", "min": 0.18, "max": 0.6, "step": 0.02, "default": 0.4},
+  {"id": "goods", "name": {"pt": "Mercadoria", "en": "Goods"}, "type": "choice", "default": "gifts", "options": [{"id": "gifts", "name": {"pt": "Perfumes e caixas", "en": "Perfume and boxes"}}, {"id": "pots", "name": {"pt": "Louça", "en": "Crockery"}}, {"id": "phones", "name": {"pt": "Celulares", "en": "Telephones"}}]},
+  {"id": "body", "name": {"pt": "Corpo", "en": "Body"}, "type": "material", "kinds": ["wood", "paint", "metal"], "default": "laminate"},
+  {"id": "metal", "name": {"pt": "Perfis", "en": "Frame"}, "type": "material", "kinds": ["metal"], "default": "alu_natural"},
+  {"id": "glass", "name": {"pt": "Vidro", "en": "Glass"}, "type": "material", "kinds": ["glass"], "default": "glass"}
+ ],
+ "let": [
+  {"id": "gl", "is": "h - low"},
+  {"id": "mods", "is": "max(1, round(w))"},
+  {"id": "mw", "is": "w / mods"},
+  {"id": "lvls", "is": "max(1, round((gl - 0.02) / 0.29))"},
+  {"id": "lh", "is": "(gl - 0.02) / lvls"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w - 0.06", 0.07, "d - 0.08"], "at": [0, 0, 0], "hide": ["top", "bottom"], "material": "plastic_black", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.004", "low - 0.09", "d - 0.004"], "at": [0, 0.07, 0], "round": 0.003, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.02, "d"], "at": [0, "low - 0.02", 0], "round": 0.002, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": [0.003, "low - 0.11", 0.001], "at": ["-w / 2 + mw * i", 0.08, "d / 2 - 0.0018"], "count": "mods + 1", "when": "i > 0 && i < mods", "hide": ["left", "right", "top", "bottom"], "material": "shadow_gap", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "size": ["mw - 0.03", "low - 0.13", 0.012], "at": ["-w / 2 + mw * (i + 0.5)", 0.09, "-d / 2 - 0.004"], "count": "mods", "round": 0.002, "material": "body", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "size": [0.1, 0.012, 0.001], "at": ["-w / 2 + mw * (i + 0.5)", "low - 0.075", "-d / 2 - 0.0105"], "count": "mods", "hide": ["left", "right", "top", "bottom"], "material": "shadow_gap", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "size": [0.018, "gl - 0.02", 0.018], "at": ["-w / 2 + 0.009 + (w - 0.018) / mods * (i % (mods + 1))", "low", "(i <= mods ? 1 : -1) * (d / 2 - 0.009)"], "count": "(mods + 1) * 2", "round": 0.002, "hide": ["top", "bottom"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.02, 0.02], "at": [0, "h - 0.02", "(i == 0 ? -1 : 1) * (d / 2 - 0.01)"], "count": 2, "round": 0.002, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.02, 0.02, "d - 0.04"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.01)", "h - 0.02", 0], "count": 2, "hide": ["front", "back"], "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["(w - 0.018) / mods - 0.02", "gl - 0.022", 0.006], "at": ["-w / 2 + 0.009 + (w - 0.018) / mods * (i + 0.5)", "low + 0.001", "d / 2 - 0.009"], "count": "mods", "hide": ["left", "right", "top", "bottom"], "material": "glass", "levels": [0, 2]},
+  {"shape": "box", "size": [0.006, "gl - 0.022", "d - 0.038"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.009)", "low + 0.001", 0], "count": 2, "hide": ["front", "back", "top", "bottom"], "material": "glass", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.042", 0.006, "d - 0.042"], "at": [0, "h - 0.012", 0], "hide": ["left", "right", "front", "back"], "material": "glass", "levels": [0, 2]},
+  {"shape": "box", "size": ["mw / 2 + 0.004", "gl - 0.024", 0.005], "at": ["-w / 2 + mw * (floor(i / 2) + 0.25 + 0.5 * (i % 2))", "low + 0.002", "-d / 2 + 0.0055 + (i % 2) * 0.007"], "count": "mods * 2", "moves": "back", "material": "glass", "levels": [0, 1]},
+  {"shape": "box", "size": [0.012, 0.07, 0.006], "at": ["-w / 2 + mw * (floor(i / 2) + 0.5 * (i % 2)) + (i % 2 == 0 ? 0.05 : mw / 2 - 0.05)", "low + gl * 0.5", "-d / 2 - 0.0005 + (i % 2) * 0.007"], "count": "mods * 2", "moves": "back", "material": "metal", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "size": ["w - 0.04", 0.008, "d - 0.1"], "at": [0, "low + lh * (i + 1)", 0.01], "count": "lvls - 1", "hide": ["left", "right"], "material": "glass", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.04", 0.008, 0.002], "at": [0, "low + lh * (i + 1)", "d / 2 - 0.0385"], "count": "lvls - 1", "hide": ["left", "right", "back"], "material": "glass_edge", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "size": [0.02, 0.012, 0.012], "at": ["-w / 2 + 0.028 + (w - 0.056) * (i % 2)", "low + lh * (floor(i / 4) + 1) - 0.0125", "(floor(i / 2) % 2 == 0 ? 1 : -1) * (d / 2 - 0.09) + 0.01"], "count": "(lvls - 1) * 4", "material": "metal", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "size": ["w - 0.05", 0.008, 0.02], "at": [0, "h - 0.0285", "d / 2 - 0.032"], "hide": ["left", "right", "top"], "material": "lamp_strip", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "c", "is": "floor(i / (5))"}, {"id": "k", "is": "i % (5)"}, {"id": "tn", "is": "c * 5 + k"}, {"id": "px", "is": "(-w / 2 + mw * (c % mods + 0.5)) + ((mw - 0.1) * ((k + 0.5) / (5) - 0.5))"}, {"id": "pz", "is": "(0.005) + ((rand(i + 3) - 0.5) * 0.04)"}, {"id": "s", "is": "0.82 + 0.3 * rand(i + 9)"}], "size": ["0.075 * s", "0.125 * s", "0.05 * s"], "at": ["px", "low + lh * floor(c / mods) + (c < mods ? 0.001 : 0.009)", "pz"], "when": "((goods) == 0 && k % 2 == 0) && (1)", "pick": "floor(rand(tn + 20) * 7.99)", "hide": ["bottom"], "round": 0.002, "label": {"material": ["label_cream", "label_gold"], "pick": "k / 2", "at": [0.18, 0.3, 0.82, 0.62]}, "count": "(mods * lvls) * (5)", "material": ["pack_coral", "pack_teal", "pack_mustard", "pack_cream", "pack_navy", "pack_leaf", "pack_rose", "pack_sky"], "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "let": [{"id": "c", "is": "floor(i / (5))"}, {"id": "k", "is": "i % (5)"}, {"id": "tn", "is": "c * 5 + k"}, {"id": "px", "is": "(-w / 2 + mw * (c % mods + 0.5)) + ((mw - 0.1) * ((k + 0.5) / (5) - 0.5))"}, {"id": "pz", "is": "(0.005) + ((rand(i + 3) - 0.5) * 0.04)"}, {"id": "s", "is": "0.82 + 0.3 * rand(i + 9)"}], "size": ["0.06 * s", "0.075 * s", "0.034 * s"], "at": ["px", "(low + lh * floor(c / mods) + (c < mods ? 0.001 : 0.009)) + (0.0005)", "pz"], "when": "((goods) == 0 && k % 2 == 1) && (1)", "pick": "floor(rand(tn + 20) * 3.99)", "round": 0.005, "count": "(mods * lvls) * (5)", "material": ["glass_amber", "glass_cobalt", "glass_ruby", "glass_green"], "levels": [0, 0], "today": "skip"},
+  {"shape": "cyl", "let": [{"id": "c", "is": "floor(i / (5))"}, {"id": "k", "is": "i % (5)"}, {"id": "px", "is": "(-w / 2 + mw * (c % mods + 0.5)) + ((mw - 0.1) * ((k + 0.5) / (5) - 0.5))"}, {"id": "pz", "is": "(0.005) + ((rand(i + 3) - 0.5) * 0.04)"}, {"id": "s", "is": "0.82 + 0.3 * rand(i + 9)"}], "size": ["0.012 * s", "0.03 * s", "0.012 * s"], "at": ["px", "(low + lh * floor(c / mods) + (c < mods ? 0.001 : 0.009)) + (0.077 * s)", "pz"], "when": "((goods) == 0 && k % 2 == 1) && (1)", "count": "(mods * lvls) * (5)", "material": "gold", "levels": [0, 0], "today": "skip"},
+  {"shape": "lathe", "let": [{"id": "c", "is": "floor(i / (5))"}, {"id": "k", "is": "i % (5)"}, {"id": "tn", "is": "c * 5 + k"}, {"id": "px", "is": "(-w / 2 + mw * (c % mods + 0.5)) + ((mw - 0.1) * ((k + 0.5) / (5) - 0.5))"}, {"id": "pz", "is": "(0.005) + ((rand(i + 3) - 0.5) * 0.04)"}, {"id": "s", "is": "0.82 + 0.3 * rand(i + 9)"}], "points": [["0.03 * s", "0 * s"], ["0.054 * s", "0.045 * s"], ["0.046 * s", "0.1 * s"], ["0.027 * s", "0.135 * s"], ["0 * s", "0.125 * s"]], "at": ["px", "low + lh * floor(c / mods) + (c < mods ? 0.001 : 0.009)", "pz"], "when": "((goods) == 1 && k % 2 == 0) && (1)", "pick": "floor(rand(tn + 20) * 3.99)", "count": "(mods * lvls) * (5)", "material": ["ceramic_terracotta", "ceramic_blue", "ceramic_white", "ceramic_green"], "levels": [0, 0], "today": "skip"},
+  {"shape": "lathe", "let": [{"id": "c", "is": "floor(i / (5))"}, {"id": "k", "is": "i % (5)"}, {"id": "tn", "is": "c * 5 + k"}, {"id": "px", "is": "(-w / 2 + mw * (c % mods + 0.5)) + ((mw - 0.1) * ((k + 0.5) / (5) - 0.5))"}, {"id": "pz", "is": "(0.005) + ((rand(i + 3) - 0.5) * 0.04)"}, {"id": "s", "is": "0.82 + 0.3 * rand(i + 9)"}], "points": [["0.028 * s", "0 * s"], ["0.05 * s", "0.028 * s"], ["0.06 * s", "0.062 * s"], ["0.054 * s", "0.06 * s"], ["0 * s", "0.014 * s"]], "at": ["px", "low + lh * floor(c / mods) + (c < mods ? 0.001 : 0.009)", "pz"], "when": "((goods) == 1 && k % 2 == 1) && (1)", "pick": "floor(rand(tn + 20) * 3.99)", "count": "(mods * lvls) * (5)", "material": ["ceramic_sand", "ceramic_blue", "ceramic_white", "ceramic_black"], "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "let": [{"id": "c", "is": "floor(i / (5))"}, {"id": "k", "is": "i % (5)"}, {"id": "tn", "is": "c * 5 + k"}, {"id": "px", "is": "(-w / 2 + mw * (c % mods + 0.5)) + ((mw - 0.1) * ((k + 0.5) / (5) - 0.5))"}, {"id": "pz", "is": "(0.005) + ((rand(i + 3) - 0.5) * 0.04)"}], "size": [0.075, 0.15, 0.008], "at": ["px", "(low + lh * floor(c / mods) + (c < mods ? 0.001 : 0.009)) + (0.008)", "pz"], "when": "((goods) == 2) && (1)", "pick": "floor(rand(tn + 20) * 2.99)", "turn": [-22, 0, 0], "round": 0.003, "label": {"material": ["screen_blue", "screen_white", "screen_green", "screen_orange"], "pick": "floor(rand(tn + 41) * 3.99)", "at": [0.05, 0.03, 0.95, 0.97]}, "count": "(mods * lvls) * (5)", "material": ["plastic_black", "plastic_white", "pack_navy"], "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "let": [{"id": "c", "is": "floor(i / (5))"}, {"id": "k", "is": "i % (5)"}, {"id": "px", "is": "(-w / 2 + mw * (c % mods + 0.5)) + ((mw - 0.1) * ((k + 0.5) / (5) - 0.5))"}, {"id": "pz", "is": "(0.005) + ((rand(i + 3) - 0.5) * 0.04)"}], "size": [0.06, 0.02, 0.06], "at": ["px", "low + lh * floor(c / mods) + (c < mods ? 0.001 : 0.009)", "(pz) + (-0.012)"], "when": "((goods) == 2) && (1)", "round": 0.003, "hide": ["bottom"], "count": "(mods * lvls) * (5)", "material": "plastic_white", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "let": [{"id": "c", "is": "floor(i / (5))"}, {"id": "k", "is": "i % (5)"}, {"id": "px", "is": "(-w / 2 + mw * (c % mods + 0.5)) + ((mw - 0.1) * ((k + 0.5) / (5) - 0.5))"}], "size": [0.036, 0.022, 0.003], "at": ["px", "low + lh * floor(c / mods) + (c < mods ? 0.001 : 0.009)", "(0.005) + (0.095)"], "turn": [-18, 0, 0], "hide": ["bottom"], "count": "(mods * lvls) * (5)", "material": "paper_white", "levels": [0, 0], "when": "1", "today": "skip"},
+  {"shape": "box", "let": [{"id": "c", "is": "i"}], "size": ["(mw - 0.1) * 0.8", 0.09, 0.07], "at": ["-w / 2 + mw * (c % mods + 0.5)", "low + lh * floor(c / mods) + (c < mods ? 0.001 : 0.009)", "0.005"], "count": "mods * lvls", "pick": "floor(rand(i + 5) * 7.99)", "hide": ["bottom"], "material": ["pack_coral", "pack_teal", "pack_mustard", "pack_cream", "pack_navy", "pack_leaf", "pack_rose", "pack_sky"], "levels": [1, 2], "when": "1"},
+  {"shape": "box", "size": ["mw * 0.13", "0.08 + 0.03 * rand(i)", 0.12], "at": ["-w / 2 + mw * (i % 5 + 0.8) / 5.6", "low + lh * floor(i / 5) + 0.009", 0], "count": "lvls * 5", "pick": "floor(rand(i + 3) * 2.99)", "material": ["goods1", "goods4", "goods2"], "today": "only"}
+ ],
+ "moving": [
+  {"id": "back", "name": {"pt": "Portas de trás", "en": "Rear doors"}, "kind": "slide", "axis": [1, 0, 0], "each": "mods * 2", "open": "(i % 2 == 0 ? 1 : -1) * (mw / 2 - 0.02)", "seconds": 0.6}
+ ],
+ "lights": [
+  {"at": ["-w / 2 + mw * (i + 0.5)", "h - 0.04", "d / 2 - 0.04"], "lumens": 350, "kelvin": 4000, "cone": 150, "count": "mods"}
+ ],
+ "anchors": [
+  {"id": "look", "kind": "stand", "at": ["-w / 2 + mw * (i + 0.5)", 0, "d / 2 + 0.35"], "face": 180, "count": "mods"},
+  {"id": "seller", "kind": "stand", "at": [0, 0, "-d / 2 - 0.35"], "face": 0},
+  {"id": "top", "kind": "surface", "at": [0, "h", 0], "face": 0},
+  {"id": "power", "kind": "power", "at": ["w / 2 - 0.1", 0.05, "-d / 2"], "face": 180}
+ ],
+ "facts": [
+  {"id": "shelves", "name": {"pt": "Prateleiras", "en": "Shelves"}, "is": "lvls", "unit": "count"}
+ ],
+ "today": {"kind": "display_case", "set": {"w": 1.0, "d": 0.55, "h": 1.0}}
+}

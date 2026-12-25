@@ -1,0 +1,4 @@
+{"materials": [
+ ["sand_wet", "none", "#a5875b", "asphalt", 0.95, 0, null, null, {"vary": 0.1, "detail": 0.55}],
+ ["water_white", "glass", "#e9f2f3", null, 0.35, 0, null, null, {"alpha": 0.72}]
+]}

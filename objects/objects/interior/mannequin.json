@@ -1,0 +1,60 @@
+{
+ "id": "mannequin",
+ "name": {"pt": "Manequim", "en": "Mannequin"},
+ "group": "interior.shop",
+ "place": "floor",
+ "source": "Medidas de mercado: manequim adulto de 1,75 a 1,90 m com a base, sem cabeça 1,55 m, infantil de 1,00 a 1,40 m; busto em haste regulável de 1,30 a 1,70 m; base de 30 a 40 cm",
+ "box": ["0.58 * u", "h", "0.52 * u"],
+ "clear": {"front": 0.5},
+ "fixed": "xz",
+ "over": 0.05,
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.0, "max": 1.95, "step": 0.001, "default": 1.8, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "form", "name": {"pt": "Modelo", "en": "Form"}, "type": "choice", "default": "whole", "options": [{"id": "whole", "name": {"pt": "Com cabeça", "en": "With head"}}, {"id": "headless", "name": {"pt": "Sem cabeça", "en": "Headless"}}, {"id": "bust", "name": {"pt": "Busto na haste", "en": "Bust on a stand"}}]},
+  {"id": "outfit", "name": {"pt": "Roupa", "en": "Outfit"}, "type": "choice", "default": "dress", "options": [{"id": "dress", "name": {"pt": "Vestido", "en": "Dress"}}, {"id": "shirt", "name": {"pt": "Camiseta e calça", "en": "T-shirt and trousers"}}, {"id": "coat", "name": {"pt": "Casaco e cachecol", "en": "Coat and scarf"}}]},
+  {"id": "skin", "name": {"pt": "Manequim", "en": "Dummy"}, "type": "material", "kinds": ["paint", "plastic", "wood", "metal"], "default": "lacquer_white"},
+  {"id": "cloth", "name": {"pt": "Peça principal", "en": "Main garment"}, "type": "material", "kinds": ["fabric", "leather"], "default": "cloth_terracotta"},
+  {"id": "second", "name": {"pt": "Segunda peça", "en": "Second garment"}, "type": "material", "kinds": ["fabric", "leather"], "default": "cloth_navy"},
+  {"id": "metal", "name": {"pt": "Base", "en": "Stand"}, "type": "material", "kinds": ["metal"], "default": "chrome"}
+ ],
+ "let": [
+  {"id": "u", "is": "form == 0 ? h / 1.805 : form == 1 ? h / 1.565 : clamp(h / 1.5, 0.75, 1)"},
+  {"id": "yn", "is": "form == 0 ? 1.51 * u : h - 0.062 * u"},
+  {"id": "pole", "is": "form == 2 ? 0 : 0.082 * u"},
+  {"id": "pz_", "is": "form == 2 ? 0 : -0.1 * u"}
+ ],
+ "parts": [
+  {"shape": "cyl", "size": ["0.17 * u", 0.01, "0.17 * u"], "at": [0, 0, 0], "round": 0.002, "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [["pole", 0.008, "pz_"], ["pole", "form == 2 ? yn - 0.55 * u : 0.42 * u", "pz_"]], "at": [0, 0, 0], "radius": 0.009, "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [["pole", "0.415 * u", "pz_"], ["pole", "0.415 * u", "-0.035 * u"]], "at": [0, 0, 0], "radius": 0.006, "when": "form < 2", "material": "metal", "levels": [0, 0]},
+  {"shape": "lathe", "points": [["0.036 * u", 0], ["0.07 * u", "0.055 * u"], ["0.081 * u", "0.125 * u"], ["0.07 * u", "0.19 * u"], ["0.036 * u", "0.23 * u"], [0, "0.24 * u"]], "at": [0, "yn + 0.055 * u", "0.012 * u"], "when": "form == 0", "material": "skin", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["0.047 * u", "(form == 0 ? 0.1 : 0.06) * u", "0.04 * u"], "at": [0, "yn - 0.012 * u", 0], "material": "skin", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["0.041 * u", "0.012 * u", "0.041 * u"], "at": [0, "yn + 0.048 * u", 0], "when": "form > 0", "round": 0.003, "material": "metal", "levels": [0, 0]},
+  {"shape": "lathe", "points": [["0 * u", "yn - 0.9 * u"], ["0.25 * u", "yn - 0.93 * u"], ["0.2 * u", "yn - 0.7 * u"], ["0.15 * u", "yn - 0.52 * u"], ["0.104 * u", "yn - 0.39 * u"], ["0.122 * u", "yn - 0.27 * u"], ["0.138 * u", "yn - 0.18 * u"], ["0.125 * u", "yn - 0.07 * u"], ["0.06 * u", "yn - 0.008 * u"], ["0.044 * u", "yn - 0.004 * u"]], "at": [0, 0, 0], "material": "cloth", "levels": [0, 1], "when": "outfit == 0"},
+  {"shape": "lathe", "points": [["0 * u", "yn - 0.93 * u"], ["0.25 * u", "yn - 0.93 * u"], ["0.104 * u", "yn - 0.39 * u"], ["0.138 * u", "yn - 0.18 * u"], ["0.044 * u", "yn - 0.004 * u"]], "at": [0, 0, 0], "material": "cloth", "levels": [2, 2], "when": "outfit == 0"},
+  {"shape": "lathe", "points": [["0.105 * u", "yn - 0.42 * u"], ["0.111 * u", "yn - 0.415 * u"], ["0.111 * u", "yn - 0.375 * u"], ["0.105 * u", "yn - 0.37 * u"]], "at": [0, 0, 0], "material": "second", "levels": [0, 0], "when": "outfit == 0"},
+  {"shape": "lathe", "points": [["0.05 * u", "0 * u"], ["0.056 * u", "0.04 * u"], ["0.04 * u", "0.09 * u"], ["0 * u", "0.108 * u"]], "at": ["(i == 0 ? -1 : 1) * 0.147 * u", "yn - 0.136 * u", 0], "count": 2, "turn": [0, 0, "(i == 0 ? -1 : 1) * 20"], "material": "cloth", "levels": [0, 1], "when": "outfit == 0"},
+  {"shape": "prism", "size": ["0.21 * u"], "points": [["-0.165 * u", "0 * u", "0.02 * u"], ["0.165 * u", "0 * u", "0.02 * u"], ["0.165 * u", "0.28 * u", "0.1 * u"], ["0.2 * u", "0.5 * u", "0.05 * u"], ["0.18 * u", "0.615 * u", "0.05 * u"], ["0.06 * u", "0.66 * u", "0.02 * u"], ["-0.06 * u", "0.66 * u", "0.02 * u"], ["-0.18 * u", "0.615 * u", "0.05 * u"], ["-0.2 * u", "0.5 * u", "0.05 * u"], ["-0.165 * u", "0.28 * u", "0.1 * u"]], "at": [0, "yn - 0.66 * u", 0], "round": "0.05 * u", "material": "cloth", "levels": [0, 2], "when": "outfit == 1"},
+  {"shape": "lathe", "points": [["0.07 * u", "0 * u"], ["0.066 * u", "0.17 * u"], ["0.045 * u", "0.225 * u"], ["0 * u", "0.24 * u"]], "at": ["(i == 0 ? -1 : 1) * 0.225 * u", "yn - 0.275 * u", 0], "count": 2, "turn": [0, 0, "(i == 0 ? -1 : 1) * 14"], "material": "cloth", "levels": [0, 1], "when": "outfit == 1"},
+  {"shape": "tube", "path": [["0.056 * 1.0000 * u", "yn + 0.0 * u", "(0 + 0.056 * 0.0000) * u"], ["0.056 * 0.8090 * u", "yn + 0.0 * u", "(0 + 0.056 * 0.5878) * u"], ["0.056 * 0.3090 * u", "yn + 0.0 * u", "(0 + 0.056 * 0.9511) * u"], ["0.056 * -0.3090 * u", "yn + 0.0 * u", "(0 + 0.056 * 0.9511) * u"], ["0.056 * -0.8090 * u", "yn + 0.0 * u", "(0 + 0.056 * 0.5878) * u"], ["0.056 * -1.0000 * u", "yn + 0.0 * u", "(0 + 0.056 * 0.0000) * u"], ["0.056 * -0.8090 * u", "yn + 0.0 * u", "(0 + 0.056 * -0.5878) * u"], ["0.056 * -0.3090 * u", "yn + 0.0 * u", "(0 + 0.056 * -0.9511) * u"], ["0.056 * 0.3090 * u", "yn + 0.0 * u", "(0 + 0.056 * -0.9511) * u"], ["0.056 * 0.8090 * u", "yn + 0.0 * u", "(0 + 0.056 * -0.5878) * u"], ["0.056 * 1.0000 * u", "yn + 0.0 * u", "(0 + 0.056 * 0.0000) * u"]], "at": [0, 0, 0], "radius": "0.009 * u", "material": "second", "levels": [0, 0], "when": "outfit == 1"},
+  {"shape": "box", "size": ["0.3 * u", "0.17 * u", "0.155 * u"], "at": [0, "yn - 0.79 * u", 0], "round": "0.04 * u", "material": "second", "levels": [0, 2], "when": "outfit == 1 && form < 2"},
+  {"shape": "cyl", "size": ["0.062 * u", "yn - 0.7 * u - 0.09 * u", "0.08 * u"], "at": ["(i == 0 ? -1 : 1) * 0.086 * u", "0.09 * u", 0], "count": 2, "turn": [0, 0, "(i == 0 ? -1 : 1) * 0.8"], "material": "second", "levels": [0, 2], "when": "outfit == 1 && form < 2"},
+  {"shape": "lathe", "points": [["0 * u", "yn - 0.84 * u"], ["0.2 * u", "yn - 0.86 * u"], ["0.172 * u", "yn - 0.6 * u"], ["0.14 * u", "yn - 0.4 * u"], ["0.152 * u", "yn - 0.2 * u"], ["0.14 * u", "yn - 0.07 * u"], ["0.062 * u", "yn - 0.004 * u"], ["0.044 * u", "yn - 0.002 * u"]], "at": [0, 0, 0], "material": "cloth", "levels": [0, 1], "when": "outfit == 2"},
+  {"shape": "lathe", "points": [["0 * u", "yn - 0.86 * u"], ["0.2 * u", "yn - 0.86 * u"], ["0.14 * u", "yn - 0.4 * u"], ["0.152 * u", "yn - 0.2 * u"], ["0.044 * u", "yn - 0.002 * u"]], "at": [0, 0, 0], "material": "cloth", "levels": [2, 2], "when": "outfit == 2"},
+  {"shape": "lathe", "points": [["0.054 * u", "0 * u"], ["0.064 * u", "0.42 * u"], ["0.048 * u", "0.485 * u"], ["0 * u", "0.51 * u"]], "at": ["(i == 0 ? -1 : 1) * 0.215 * u", "yn - 0.57 * u", 0], "count": 2, "turn": [0, 0, "(i == 0 ? -1 : 1) * 7"], "material": "cloth", "levels": [0, 1], "when": "outfit == 2"},
+  {"shape": "tube", "path": [["0.062 * 1.0000 * u", "yn + 0.008 * u", "(0.006 + 0.062 * 0.0000) * u"], ["0.062 * 0.8090 * u", "yn + 0.008 * u", "(0.006 + 0.062 * 0.5878) * u"], ["0.062 * 0.3090 * u", "yn + 0.008 * u", "(0.006 + 0.062 * 0.9511) * u"], ["0.062 * -0.3090 * u", "yn + 0.008 * u", "(0.006 + 0.062 * 0.9511) * u"], ["0.062 * -0.8090 * u", "yn + 0.008 * u", "(0.006 + 0.062 * 0.5878) * u"], ["0.062 * -1.0000 * u", "yn + 0.008 * u", "(0.006 + 0.062 * 0.0000) * u"], ["0.062 * -0.8090 * u", "yn + 0.008 * u", "(0.006 + 0.062 * -0.5878) * u"], ["0.062 * -0.3090 * u", "yn + 0.008 * u", "(0.006 + 0.062 * -0.9511) * u"], ["0.062 * 0.3090 * u", "yn + 0.008 * u", "(0.006 + 0.062 * -0.9511) * u"], ["0.062 * 0.8090 * u", "yn + 0.008 * u", "(0.006 + 0.062 * -0.5878) * u"], ["0.062 * 1.0000 * u", "yn + 0.008 * u", "(0.006 + 0.062 * 0.0000) * u"]], "at": [0, 0, 0], "radius": "0.034 * u", "material": "second", "levels": [0, 1], "when": "outfit == 2"},
+  {"shape": "box", "size": ["0.085 * u", "0.36 * u", "0.022 * u"], "at": ["0.035 * u", "yn - 0.36 * u", "0.158 * u"], "round": 0.006, "turn": [-4, 0, 3], "material": "second", "levels": [0, 1], "when": "outfit == 2"},
+  {"shape": "cyl", "size": ["0.011 * u", 0.006, "0.011 * u"], "at": ["-0.05 * u", "yn - (0.3 + 0.12 * i) * u", "0.139 * u"], "count": 3, "turn": [90, 0, 0], "material": "second", "levels": [0, 0], "when": "outfit == 2"},
+  {"shape": "cyl", "size": ["0.028 * u", "yn - 0.6 * u - 0.07 * u", "0.056 * u"], "at": ["(i == 0 ? -1 : 1) * 0.075 * u", "0.07 * u", 0], "count": 2, "material": "skin", "levels": [0, 2], "when": "form < 2 && outfit != 1"},
+  {"shape": "prism", "size": ["0.075 * u"], "points": [["-0.06 * u", "0 * u"], ["0.155 * u", "0 * u"], ["0.165 * u", "0.022 * u"], ["0.06 * u", "0.062 * u"], ["0.03 * u", "0.1 * u"], ["-0.052 * u", "0.1 * u"]], "at": ["(i == 0 ? -1 : 1) * 0.082 * u", 0.0105, 0], "turn": [0, -90, 0], "count": 2, "when": "form < 2", "round": "0.012 * u", "material": "second", "levels": [0, 1]},
+  {"shape": "tube", "path": [["-0.165 * u", "yn - 0.08 * u", 0], ["-0.262 * u", "yn - 0.33 * u", "-0.045 * u"], ["-0.175 * u", "yn - 0.5 * u", "0.055 * u"]], "at": [0, 0, 0], "radius": "0.031 * u", "bend": "0.05 * u", "material": "skin", "levels": [0, 2], "when": "form < 2 && outfit < 2"},
+  {"shape": "tube", "path": [["0.165 * u", "yn - 0.08 * u", 0], ["0.225 * u", "yn - 0.34 * u", "0.01 * u"], ["0.238 * u", "yn - 0.58 * u", "0.06 * u"]], "at": [0, 0, 0], "radius": "0.031 * u", "bend": "0.08 * u", "material": "skin", "levels": [0, 2], "when": "form < 2 && outfit < 2"},
+  {"shape": "box", "size": ["0.03 * u", "0.13 * u", "0.066 * u"], "at": ["0.243 * u", "yn - 0.69 * u", "0.074 * u"], "turn": [-10, 0, 2], "round": "0.013 * u", "material": "skin", "levels": [0, 1], "when": "form < 2 && outfit < 2"},
+  {"shape": "box", "size": ["0.1 * u", "0.03 * u", "0.06 * u"], "at": ["-0.142 * u", "yn - 0.525 * u", "0.082 * u"], "turn": [0, 40, 18], "round": "0.013 * u", "material": "skin", "levels": [0, 1], "when": "form < 2 && outfit < 2"},
+  {"shape": "box", "size": ["0.03 * u", "0.12 * u", "0.066 * u"], "at": ["(i == 0 ? -1 : 1) * 0.248 * u", "yn - 0.655 * u", 0], "count": 2, "when": "form < 2 && outfit == 2", "round": "0.013 * u", "material": "skin", "levels": [0, 1]}
+ ],
+ "anchors": [
+  {"id": "look", "kind": "stand", "at": [0, 0, 0.9], "face": 180}
+ ]
+}

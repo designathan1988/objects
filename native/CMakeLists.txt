@@ -1,0 +1,33 @@
+cmake_minimum_required(VERSION 3.20)
+project(city_objects LANGUAGES CXX)
+
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+
+add_library(city_objects STATIC recipe.cpp mesh.cpp)
+target_include_directories(city_objects PUBLIC ${CMAKE_CURRENT_SOURCE_DIR})
+target_compile_features(city_objects PUBLIC cxx_std_20)
+set_target_properties(city_objects PROPERTIES CXX_EXTENSIONS OFF POSITION_INDEPENDENT_CODE ON)
+
+add_library(city_objects_strict INTERFACE)
+if(MSVC)
+  target_compile_options(city_objects_strict INTERFACE /W4 /WX /fp:precise)
+else()
+  # No joining of a product and a sum into one step: every processor must give the same numbers as recipe.py.
+  target_compile_options(city_objects_strict INTERFACE -Wall -Wextra -Wpedantic -Werror -ffp-contract=off)
+endif()
+target_link_libraries(city_objects PRIVATE city_objects_strict)
+
+option(CITY_OBJECTS_TOOLS "Build the test and the bench" ${PROJECT_IS_TOP_LEVEL})
+if(CITY_OBJECTS_TOOLS)
+  find_package(Threads REQUIRED)
+  get_filename_component(CITY_ROOT ${CMAKE_CURRENT_SOURCE_DIR} DIRECTORY)
+  foreach(tool test bench)
+    add_executable(city_objects_${tool} ${tool}.cpp)
+    target_link_libraries(city_objects_${tool} PRIVATE city_objects city_objects_strict Threads::Threads)
+    target_compile_definitions(city_objects_${tool} PRIVATE CITY_ROOT="${CITY_ROOT}")
+  endforeach()
+  enable_testing()
+  add_test(NAME city_objects COMMAND city_objects_test)
+endif()
