@@ -1,0 +1,23 @@
+{"build.roof_gear": {
+ "solar": [
+  [{"w": 1.1, "d": 1.1, "h": 0.3}, "1,10 x 1,10 m, um módulo"],
+  [{}, "3,00 x 2,00 m, como vem"],
+  [{"w": 4.4, "d": 1.9, "h": 1.1, "base": "bolted"}, "4,40 m, inclinado, chapas fixadas"],
+  [{"w": 6.6, "d": 4.2, "h": 0.6, "cell": "solar_black"}, "6,60 x 4,20 m, células pretas"],
+  [{"w": 7, "d": 6, "h": 0.8, "arr": "rows"}, "7,00 x 6,00 m, duas fileiras"],
+  [{"w": 14, "d": 12, "h": 1.0, "arr": "rows", "cell": "solar_black"}, "14,00 x 12,00 m, cinco fileiras"]],
+ "tank": [
+  [{"w": 0.9, "d": 0.9, "h": 0.9, "stand": 0.1}, "0,90 m, sobre a laje"],
+  [{"w": 1.5, "d": 1.5, "h": 1.5, "skin": "poly_sand"}, "1,50 m, areia"],
+  [{}, "2,20 m, como vem"],
+  [{"w": 2.4, "d": 2.4, "h": 4.2, "stand": 2.2, "skin": "poly_grey"}, "2,40 m sobre torre de 2,20 m"],
+  [{"w": 4.8, "d": 2.2, "h": 1.7}, "4,80 m, duas caixas ligadas"],
+  [{"w": 7, "d": 3.2, "h": 3.4, "form": "square", "stand": 0.6, "skin": "galvanised"}, "7,00 x 3,20 m, de painéis"]],
+ "dormer": [
+  [{"w": 1, "d": 1, "h": 1.3, "bars": 0}, "1,00 m"],
+  [{}, "1,60 m, como vem"],
+  [{"form": "arch", "tile": "roof_scales_copper", "body": "wall_white"}, "em arco, escama de cobre"],
+  [{"w": 2.6, "d": 2, "h": 2, "form": "shed", "tile": "sheet_graphite"}, "2,60 m, uma água"],
+  [{"w": 3.2, "d": 2.4, "h": 2.6, "tile": "roof_clay", "wood": "oak_natural", "bars": 2}, "3,20 m, telha de barro"],
+  [{"w": 5, "d": 3.4, "h": 3.2, "form": "arch", "body": "brick_red", "bars": 3}, "5,00 m, em arco, tijolo"]]
+}}

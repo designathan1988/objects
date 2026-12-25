@@ -1,0 +1,59 @@
+{
+ "id": "solar_heater",
+ "name": {"pt": "Aquecedor solar de tubos", "en": "Vacuum tube solar heater"},
+ "group": "build.roof_gear",
+ "place": "roof",
+ "source": "Medidas de mercado: tubo a vácuo de 58 mm por 1,80 m a cada 7,5 a 8 cm, 10 a 30 tubos, reservatório de 100 a 300 L com 36 a 48 cm de diâmetro, inclinação de 20 a 50 graus",
+ "box": ["w", "h", "d"],
+ "over": 0.03,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.9, "max": 5, "step": 0.001, "default": 2, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 1.2, "max": 2.6, "step": 0.001, "default": 1.75, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.8, "max": 2.2, "step": 0.001, "default": 1.35, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "tank", "name": {"pt": "Diâmetro do reservatório", "en": "Tank diameter"}, "type": "length", "unit": "m", "min": 0.34, "max": 0.6, "step": 0.005, "default": 0.44},
+  {"id": "mirror_on", "name": {"pt": "Chapa refletora", "en": "Reflector sheet"}, "type": "switch", "default": true},
+  {"id": "skin", "name": {"pt": "Reservatório", "en": "Tank"}, "type": "material", "kinds": ["metal", "paint"], "default": "alu_white"},
+  {"id": "glass", "name": {"pt": "Tubos", "en": "Tubes"}, "type": "material", "kinds": ["solar", "glass"], "default": "solar_blue"},
+  {"id": "metal", "name": {"pt": "Estrutura", "en": "Frame"}, "type": "material", "kinds": ["metal", "paint"], "default": "alu_natural"}
+ ],
+ "let": [
+  {"id": "rt", "is": "tank / 2"},
+  {"id": "yt", "is": "h - rt"},
+  {"id": "zk", "is": "-d / 2 + rt + 0.01"},
+  {"id": "zf", "is": "d / 2 - 0.05"},
+  {"id": "tl", "is": "atan2(yt - 0.13, zf - zk)"},
+  {"id": "lt", "is": "sqrt((yt - 0.13) * (yt - 0.13) + (zf - zk) * (zf - zk)) - rt * 0.86"},
+  {"id": "nv", "is": "max(6, round((w - 0.18) / 0.082))"},
+  {"id": "nb", "is": "max(2, round(w / 1.6) + 1)"}
+ ],
+ "parts": [
+  {"shape": "cyl", "size": ["rt", "w - 0.1", "rt"], "at": [0, "(yt) - (w - 0.1) / 2", "zk"], "turn": [0, 0, 90], "round": 0.025, "material": "skin", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["rt + 0.004", 0.03, "rt + 0.004"], "at": ["-w / 2 + 0.2 + (w - 0.4) * i / (nb - 1)", "(yt) - (0.03) / 2", "zk"], "turn": [0, 0, 90], "count": "nb", "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["rt * 0.8", 0.02, "rt * 0.8"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.045)", "(yt) - (0.02) / 2", "zk"], "turn": [0, 0, 90], "count": 2, "round": 0.006, "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.02, 0.05, 0.02], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.022)", "(yt + rt * 0.45) - (0.05) / 2", "zk"], "turn": [0, 0, 90], "count": 2, "material": "copper", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.016, 0.1, 0.016], "at": ["w * 0.18", "h - 0.09", "zk"], "material": "copper", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.026, 0.02, 0.026], "at": ["w * 0.18", "h", "zk"], "material": "copper", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.029, "lt", 0.029], "at": ["-w / 2 + 0.09 + (w - 0.18) * (i + 0.5) / nv", "0.13 + lt / 2 * sin(tl) - lt / 2", "zf - lt / 2 * cos(tl)"], "turn": ["tl - 90", 0, 0], "count": "nv", "hide": ["top"], "material": "glass", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.034, 0.045, 0.034], "at": ["-w / 2 + 0.09 + (w - 0.18) * (i + 0.5) / nv", "0.13 + (lt - 0.03) * sin(tl) - 0.0225", "zf - (lt - 0.03) * cos(tl)"], "turn": ["tl - 90", 0, 0], "count": "nv", "material": "rubber", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.032, 0.06, 0.032], "at": ["-w / 2 + 0.09 + (w - 0.18) * (i + 0.5) / nv", "0.13 + 0.03 * sin(tl) - 0.03", "zf - 0.03 * cos(tl)"], "turn": ["tl - 90", 0, 0], "count": "nv", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.06", 0.07, 0.03], "at": [0, "(0.13 - 0.012 * sin(tl)) - (0.07) / 2", "zf + 0.014 * cos(tl)"], "turn": ["tl", 0, 0], "round": 0.003, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.04, 0.05, "lt + 0.02"], "at": ["-w / 2 + 0.06 + (w - 0.12) * i / (nb - 1)", "(0.13 + lt / 2 * sin(tl) - 0.075 * cos(tl)) - (0.05) / 2", "zf - lt / 2 * cos(tl) - 0.075 * sin(tl)"], "turn": ["tl", 0, 0], "count": "nb", "grain": "z", "round": 0.003, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.08", 0.014, 0.05], "at": [0, "(0.13 + lt * (0.28 + 0.4 * i) * sin(tl) - 0.042 * cos(tl)) - (0.014) / 2", "zf - lt * (0.28 + 0.4 * i) * cos(tl) - 0.042 * sin(tl)"], "turn": ["tl", 0, 0], "count": 2, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.1", 0.002, "lt - 0.12"], "at": [0, "(0.13 + lt / 2 * sin(tl) - 0.052 * cos(tl)) - (0.002) / 2", "zf - lt / 2 * cos(tl) - 0.052 * sin(tl)"], "turn": ["tl", 0, 0], "when": "mirror_on", "material": "alu_natural", "levels": [0, 2]},
+  {"shape": "box", "size": [0.04, "yt - rt * 0.8", 0.04], "at": ["-w / 2 + 0.06 + (w - 0.12) * floor(i / 2) / (nb - 1)", 0.006, "zk + (i % 2 == 0 ? -1 : 1) * rt * 0.62"], "count": "nb * 2", "hide": ["top"], "grain": "y", "round": 0.003, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.045, 0.05, "rt * 1.5"], "at": ["-w / 2 + 0.06 + (w - 0.12) * i / (nb - 1)", "yt - rt * 0.8 - 0.03", "zk"], "count": "nb", "round": 0.003, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.04, 0.03, "d - 0.1"], "at": ["-w / 2 + 0.06 + (w - 0.12) * i / (nb - 1)", 0.006, -0.02], "count": "nb", "grain": "z", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.04, 0.09, 0.04], "at": ["-w / 2 + 0.06 + (w - 0.12) * i / (nb - 1)", 0.006, "zf - 0.05"], "count": "nb", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.11, 0.006, 0.1], "at": ["-w / 2 + 0.06 + (w - 0.12) * floor(i / 2) / (nb - 1)", 0, "i % 2 == 0 ? zf - 0.05 : zk"], "count": "nb * 2", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [["-w / 2 + 0.09", 0.05, "zk - rt * 0.62"], ["w / 2 - 0.09", "yt - rt", "zk - rt * 0.62"]], "at": [0, 0, 0], "radius": 0.012, "section": "square", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [["w / 2 - 0.09", 0.05, "zk - rt * 0.62 + 0.026"], ["-w / 2 + 0.09", "yt - rt", "zk - rt * 0.62 + 0.026"]], "at": [0, 0, 0], "radius": 0.012, "section": "square", "material": "metal", "levels": [0, 1]}
+ ],
+ "anchors": [
+  {"id": "hot", "kind": "water", "at": ["w / 2", "yt + rt * 0.45", "zk"], "face": 90}
+ ],
+ "facts": [
+  {"id": "tubes", "name": {"pt": "Tubos", "en": "Tubes"}, "is": "nv", "unit": "count"},
+  {"id": "volume", "name": {"pt": "Reservatório (litros)", "en": "Tank (litres)"}, "is": "pi * rt * rt * (w - 0.1) * 730", "unit": "count"},
+  {"id": "tilt", "name": {"pt": "Inclinação", "en": "Tilt"}, "is": "tl", "unit": "deg"}
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "id": "gutter",
+ "name": {"pt": "Calha", "en": "Gutter"},
+ "group": "build.roof_gear",
+ "place": "roof",
+ "source": "ABNT NBR 10844: declividade de 0,5% ou mais, condutor de 70 mm ou mais; Medidas de mercado: calha de 10 a 20 cm de boca, chapa de 0,5 a 0,8 mm ou PVC, suporte a cada 50 a 60 cm, peças de 3,00 m",
+ "box": ["w", "h", "d"],
+ "below": "side == 0 ? 0 : drop",
+ "against": "outside",
+ "mount": 2.4,
+ "over": "max(h, d / 2) + 0.012",
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.5, "max": 16, "step": 0.001, "default": 3, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Boca", "en": "Opening"}, "type": "length", "unit": "m", "min": 0.09, "max": 0.4, "step": 0.001, "default": 0.16, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.07, "max": 0.35, "step": 0.001, "default": 0.12, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "form", "name": {"pt": "Perfil", "en": "Profile"}, "type": "choice", "default": "half", "options": [{"id": "half", "name": {"pt": "Meia-cana", "en": "Half round"}}, {"id": "box", "name": {"pt": "Retangular", "en": "Box"}}, {"id": "ogee", "name": {"pt": "Moldurada", "en": "Moulded"}}]},
+  {"id": "side", "name": {"pt": "Condutor", "en": "Downpipe"}, "type": "choice", "default": "right", "options": [{"id": "none", "name": {"pt": "Nenhum", "en": "None"}}, {"id": "left", "name": {"pt": "À esquerda", "en": "Left"}}, {"id": "middle", "name": {"pt": "No meio", "en": "Middle"}}, {"id": "right", "name": {"pt": "À direita", "en": "Right"}}, {"id": "both", "name": {"pt": "Nas duas pontas", "en": "Both ends"}}]},
+  {"id": "drop", "name": {"pt": "Descida do condutor", "en": "Downpipe length"}, "type": "length", "unit": "m", "min": 0.12, "max": 6, "step": 0.05, "default": 0.5, "when": "side > 0"},
+  {"id": "guard", "name": {"pt": "Tela contra folhas", "en": "Leaf guard"}, "type": "switch", "default": false},
+  {"id": "skin", "name": {"pt": "Calha e condutor", "en": "Gutter and downpipe"}, "type": "material", "kinds": ["metal", "paint"], "default": "alu_white"},
+  {"id": "metal", "name": {"pt": "Suportes", "en": "Brackets"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite"}
+ ],
+ "let": [
+  {"id": "zo", "is": "0.007"},
+  {"id": "hz", "is": "d / 2 - 0.007"},
+  {"id": "yb", "is": "min(h - 0.015, hz * 0.998)"},
+  {"id": "nj", "is": "max(0, ceil(w / 3 - 0.01) - 1)"},
+  {"id": "nk", "is": "max(2, round((w - 0.24) / 0.6) + 1)"},
+  {"id": "rp", "is": "clamp(d * 0.26, 0.03, 0.06)"},
+  {"id": "ns", "is": "side == 4 ? 2 : 1"},
+  {"id": "nc", "is": "max(1, round((drop - 0.2) / 1.5))"}
+ ],
+ "parts": [
+  {"shape": "tube", "points": [["-(hz + 0)", "h"], ["-(hz + 0)", "yb", 0, "yb + 0"], ["(hz + 0)", "yb"], ["(hz + 0)", "h"], ["(hz - 0.004)", "h"], ["(hz - 0.004)", "yb", 0, "-(yb - 0.004)"], ["-(hz - 0.004)", "yb"], ["-(hz - 0.004)", "h"]], "path": [["-(w) / 2", 0, 0], ["(w) / 2", 0, 0]], "at": [0, 0, "zo"], "when": "form == 0", "material": "skin", "levels": [0, 2]},
+  {"shape": "tube", "points": [["-(hz + 0)", "h"], ["-(hz + 0)", 0], ["(hz + 0)", 0], ["(hz + 0)", "h"], ["(hz - 0.004)", "h"], ["(hz - 0.004)", 0.004], ["-(hz - 0.004)", 0.004], ["-(hz - 0.004)", "h"]], "path": [["-(w) / 2", 0, 0], ["(w) / 2", 0, 0]], "at": [0, 0, "zo"], "when": "form == 1", "material": "skin", "levels": [0, 2]},
+  {"shape": "tube", "points": [["-(hz + 0)", "h"], ["-(hz + 0)", 0], ["hz * 0.2 + 0", 0], ["hz * 0.3 + 0", "h * 0.14", 0, "hz * 0.12"], ["(hz + 0) * 0.9", "h * 0.66"], ["(hz + 0)", "h * 0.7"], ["(hz + 0)", "h"], ["(hz - 0.004)", "h"], ["(hz - 0.004)", "h * 0.7 + 0.004"], ["hz * 0.9 - 0.004", "h * 0.66 + 0.004", 0, "-hz * 0.12"], ["hz * 0.3 - 0.004", "h * 0.14 + 0.002"], ["hz * 0.2 - 0.004", 0.004], ["-(hz - 0.004)", 0.004], ["-(hz - 0.004)", "h"]], "path": [["-(w) / 2", 0, 0], ["(w) / 2", 0, 0]], "at": [0, 0, "zo"], "when": "form == 2", "material": "skin", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.003], "points": [["-hz", "h"], ["-hz", "yb", 0, "yb"], ["hz", "yb"], ["hz", "h"]], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.0005)", 0, "zo"], "turn": [0, -90, 0], "when": "form == 0", "count": 2, "material": "skin", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.003], "points": [["-hz", "h"], ["-hz", 0], ["hz", 0], ["hz", "h"]], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.0005)", 0, "zo"], "turn": [0, -90, 0], "when": "form == 1", "count": 2, "material": "skin", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.003], "points": [["-hz", "h"], ["-hz", 0], ["hz * 0.2", 0], ["hz * 0.3", "h * 0.14", 0, "hz * 0.12"], ["hz * 0.9", "h * 0.66"], ["hz", "h * 0.7"], ["hz", "h"]], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.0005)", 0, "zo"], "turn": [0, -90, 0], "when": "form == 2", "count": 2, "material": "skin", "levels": [0, 2]},
+  {"shape": "tube", "path": [["-w / 2", 0, 0], ["w / 2", 0, 0]], "at": [0, "h - 0.002", "zo + hz - 0.002"], "radius": 0.007, "material": "skin", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.03, 0.007], "at": [0, "h - 0.012", "zo - hz + 0.0015"], "round": 0.002, "material": "skin", "levels": [0, 2]},
+  {"shape": "tube", "points": [["-(hz + 0.002)", "h"], ["-(hz + 0.002)", "yb", 0, "yb + 0.002"], ["(hz + 0.002)", "yb"], ["(hz + 0.002)", "h"], ["(hz - 0.002)", "h"], ["(hz - 0.002)", "yb", 0, "-(yb - 0.002)"], ["-(hz - 0.002)", "yb"], ["-(hz - 0.002)", "h"]], "path": [["-(0.05) / 2", 0, 0], ["(0.05) / 2", 0, 0]], "at": ["-w / 2 + w * (i + 1) / (nj + 1)", 0, "zo"], "when": "form == 0", "count": "nj", "material": "skin", "levels": [0, 1]},
+  {"shape": "tube", "points": [["-(hz + 0.002)", "h"], ["-(hz + 0.002)", -0.002], ["(hz + 0.002)", -0.002], ["(hz + 0.002)", "h"], ["(hz - 0.002)", "h"], ["(hz - 0.002)", 0.002], ["-(hz - 0.002)", 0.002], ["-(hz - 0.002)", "h"]], "path": [["-(0.05) / 2", 0, 0], ["(0.05) / 2", 0, 0]], "at": ["-w / 2 + w * (i + 1) / (nj + 1)", 0, "zo"], "when": "form == 1", "count": "nj", "material": "skin", "levels": [0, 1]},
+  {"shape": "tube", "points": [["-(hz + 0.002)", "h"], ["-(hz + 0.002)", -0.002], ["hz * 0.2 + 0.002", -0.002], ["hz * 0.3 + 0.002", "h * 0.14", 0, "hz * 0.12"], ["(hz + 0.002) * 0.9", "h * 0.66"], ["(hz + 0.002)", "h * 0.7"], ["(hz + 0.002)", "h"], ["(hz - 0.002)", "h"], ["(hz - 0.002)", "h * 0.7 + 0.002"], ["hz * 0.9 - 0.002", "h * 0.66 + 0.002", 0, "-hz * 0.12"], ["hz * 0.3 - 0.002", "h * 0.14 + 0.001"], ["hz * 0.2 - 0.002", 0.002], ["-(hz - 0.002)", 0.002], ["-(hz - 0.002)", "h"]], "path": [["-(0.05) / 2", 0, 0], ["(0.05) / 2", 0, 0]], "at": ["-w / 2 + w * (i + 1) / (nj + 1)", 0, "zo"], "when": "form == 2", "count": "nj", "material": "skin", "levels": [0, 1]},
+  {"shape": "tube", "points": [["-(hz + 0.004)", "h"], ["-(hz + 0.004)", "yb", 0, "yb + 0.004"], ["(hz + 0.004)", "yb"], ["(hz + 0.004)", "h"], ["(hz - 0.002)", "h"], ["(hz - 0.002)", "yb", 0, "-(yb - 0.002)"], ["-(hz - 0.002)", "yb"], ["-(hz - 0.002)", "h"]], "path": [["-(0.024) / 2", 0, 0], ["(0.024) / 2", 0, 0]], "at": ["-w / 2 + 0.12 + (w - 0.24) * i / (nk - 1)", 0, "zo"], "when": "form == 0", "count": "nk", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "points": [["-(hz + 0.004)", "h"], ["-(hz + 0.004)", -0.004], ["(hz + 0.004)", -0.004], ["(hz + 0.004)", "h"], ["(hz - 0.002)", "h"], ["(hz - 0.002)", 0.002], ["-(hz - 0.002)", 0.002], ["-(hz - 0.002)", "h"]], "path": [["-(0.024) / 2", 0, 0], ["(0.024) / 2", 0, 0]], "at": ["-w / 2 + 0.12 + (w - 0.24) * i / (nk - 1)", 0, "zo"], "when": "form == 1", "count": "nk", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "points": [["-(hz + 0.004)", "h"], ["-(hz + 0.004)", -0.004], ["hz * 0.2 + 0.004", -0.004], ["hz * 0.3 + 0.004", "h * 0.14", 0, "hz * 0.12"], ["(hz + 0.004) * 0.9", "h * 0.66"], ["(hz + 0.004)", "h * 0.7"], ["(hz + 0.004)", "h"], ["(hz - 0.002)", "h"], ["(hz - 0.002)", "h * 0.7 + 0.002"], ["hz * 0.9 - 0.002", "h * 0.66 + 0.002", 0, "-hz * 0.12"], ["hz * 0.3 - 0.002", "h * 0.14 + 0.001"], ["hz * 0.2 - 0.002", 0.002], ["-(hz - 0.002)", 0.002], ["-(hz - 0.002)", "h"]], "path": [["-(0.024) / 2", 0, 0], ["(0.024) / 2", 0, 0]], "at": ["-w / 2 + 0.12 + (w - 0.24) * i / (nk - 1)", 0, "zo"], "when": "form == 2", "count": "nk", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.024, 0.004, "2 * hz - 0.004"], "at": ["-w / 2 + 0.12 + (w - 0.24) * i / (nk - 1)", "h + 0.0055", "zo + 0.003"], "count": "nk", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.03, 0.11, 0.008], "at": ["-w / 2 + 0.12 + (w - 0.24) * i / (nk - 1)", "h - 0.075", "-d / 2 + 0.005"], "count": "nk", "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.01", 0.002, "2 * hz - 0.012"], "at": [0, "h - 0.008", "zo + 0.003"], "when": "guard", "material": "screen_mesh", "levels": [0, 2]},
+  {"shape": "lathe", "let": [{"id": "xo", "is": "side == 1 || side == 4 && i == 0 ? -w / 2 + 0.2 : side == 2 ? 0 : w / 2 - 0.2"}], "points": [["rp", -0.12], ["rp + 0.004", -0.12], ["rp + 0.004", -0.06], ["rp + 0.02", 0.004], ["rp + 0.016", 0.004], ["rp", -0.06], ["rp", -0.12]], "at": ["xo", 0, "zo"], "count": "side == 0 ? 0 : side == 4 ? 2 : 1", "material": "skin", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "xo", "is": "side == 1 || side == 4 && i == 0 ? -w / 2 + 0.2 : side == 2 ? 0 : w / 2 - 0.2"}], "size": ["rp", "drop - 0.08", "rp"], "at": ["xo", "-drop", "zo"], "count": "side == 0 ? 0 : side == 4 ? 2 : 1", "hide": ["top"], "material": "skin", "levels": [0, 2]},
+  {"shape": "lathe", "let": [{"id": "xo", "is": "side == 1 || side == 4 && i % ns == 0 ? -w / 2 + 0.2 : side == 2 ? 0 : w / 2 - 0.2"}], "points": [["rp + 0.0015", 0], ["rp + 0.005", 0], ["rp + 0.005", 0.03], ["rp + 0.0015", 0.03]], "at": ["xo", "-0.24 - (drop - 0.3) * floor(i / ns) / nc", "zo"], "count": "side > 0 && drop > 0.4 ? ns * nc : 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "xo", "is": "side == 1 || side == 4 && i % ns == 0 ? -w / 2 + 0.2 : side == 2 ? 0 : w / 2 - 0.2"}], "size": [0.02, 0.03, "d / 2 + zo - rp - 0.001"], "at": ["xo", "-0.24 - (drop - 0.3) * floor(i / ns) / nc", "(zo - rp - 0.001 - d / 2) / 2 + 0.001"], "count": "side > 0 && drop > 0.4 ? ns * nc : 0", "material": "metal", "levels": [0, 1]}
+ ],
+ "anchors": [
+  {"id": "out", "kind": "water", "at": ["side == 1 ? -w / 2 + 0.2 : side == 2 ? 0 : w / 2 - 0.2", "side == 0 ? 0 : -drop", 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "section", "name": {"pt": "Seção", "en": "Section"}, "is": "d * h * 10000 * (form == 0 ? 0.79 : form == 1 ? 1 : 0.8)", "unit": "cm2"},
+  {"id": "brackets", "name": {"pt": "Suportes", "en": "Brackets"}, "is": "nk", "unit": "count"}
+ ]
+}

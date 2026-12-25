@@ -1,0 +1,60 @@
+{
+ "id": "pergola_roof",
+ "name": {"pt": "Pergolado de cobertura", "en": "Roof pergola"},
+ "group": "build.roof_gear",
+ "place": "roof",
+ "source": "Medidas de mercado: pérgola bioclimática de alumínio: vão de até 4,50 m entre colunas, coluna de 12 a 15 cm, viga de 20 a 25 cm com calha embutida, lâminas de 16 a 21 cm que giram de 0 a 110 graus, fita de LED na viga",
+ "box": ["w", "h", "d"],
+ "over": "max(0.03, pitch / 2 - 0.08)",
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1.8, "max": 12, "step": 0.001, "default": 4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 1.8, "max": 6, "step": 0.001, "default": 3, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 2.2, "max": 3.6, "step": 0.001, "default": 2.7, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "blade", "name": {"pt": "Largura da lâmina", "en": "Blade width"}, "type": "length", "unit": "m", "min": 0.12, "max": 0.3, "step": 0.01, "default": 0.2},
+  {"id": "lean", "name": {"pt": "Abertura das lâminas", "en": "Blade opening"}, "type": "angle", "unit": "deg", "min": 0, "max": 90, "step": 5, "default": 35},
+  {"id": "back_on", "name": {"pt": "Ripado no fundo", "en": "Slatted back"}, "type": "switch", "default": true},
+  {"id": "lit", "name": {"pt": "Fita de LED", "en": "LED strip"}, "type": "switch", "default": true},
+  {"id": "metal", "name": {"pt": "Estrutura", "en": "Frame"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite"},
+  {"id": "slat", "name": {"pt": "Lâminas", "en": "Blades"}, "type": "material", "kinds": ["metal", "paint", "wood"], "default": "alu_white"},
+  {"id": "wood", "name": {"pt": "Ripado", "en": "Slats"}, "type": "material", "kinds": ["wood", "paint", "metal"], "default": "teak", "when": "back_on"}
+ ],
+ "let": [
+  {"id": "nm", "is": "max(1, ceil((w - 0.2) / 4.4))"},
+  {"id": "nl", "is": "max(4, round((w / nm - 0.2) / blade))"},
+  {"id": "pitch", "is": "(w / nm - 0.2) / nl"},
+  {"id": "xl0", "is": "-w / 2 + 0.1"},
+  {"id": "yb", "is": "h - 0.09"},
+  {"id": "ns", "is": "round((h - 0.5) / 0.09)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": [0.13, "h - 0.22", 0.13], "at": ["-w / 2 + 0.065 + (w - 0.13) * floor(i / 2) / nm", 0.012, "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.065)"], "count": "(nm + 1) * 2", "round": 0.006, "hide": ["top"], "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.2, 0.012, 0.2], "at": ["-w / 2 + 0.065 + (w - 0.13) * floor(i / 2) / nm + (floor(i / 2) == 0 ? 0.035 : floor(i / 2) == nm ? -0.035 : 0)", 0, "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.1)"], "count": "(nm + 1) * 2", "round": 0.003, "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.009, 0.016, 0.009], "at": ["-w / 2 + 0.065 + (w - 0.13) * floor(i / 2) / nm + (floor(i / 2) == 0 ? 0.115 : floor(i / 2) == nm ? -0.115 : 0.082)", 0.012, "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.18)"], "count": "(nm + 1) * 2", "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": ["w", 0.21, 0.09], "at": [0, "h - 0.21", "(i == 0 ? -1 : 1) * (d / 2 - 0.045)"], "count": 2, "round": 0.006, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["i == 0 || i == nm ? 0.09 : 0.13", 0.21, "d - 0.18"], "at": ["i == 0 ? -w / 2 + 0.045 : i == nm ? w / 2 - 0.045 : -w / 2 + w * i / nm", "h - 0.21", 0], "count": "nm + 1", "round": 0.006, "hide": ["front", "back"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.2", 0.02, 0.06], "at": [0, "h - 0.19", "(i == 0 ? -1 : 1) * (d / 2 - 0.12)"], "count": 2, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["w + 0.004", 0.008, 0.003], "at": [0, "h - 0.06", "(i == 0 ? -1 : 1) * (d / 2 + 0.0008)"], "count": 2, "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "b", "is": "floor(i / nl)"}, {"id": "k", "is": "i % nl"}, {"id": "xb", "is": "xl0 + w / nm * b + pitch * (k + 0.5)"}], "size": ["pitch - 0.006", 0.028, "d - 0.184"], "at": ["xb", "yb - 0.014", 0], "count": "nl * nm", "turn": [0, 0, "-lean"], "round": "nl * nm > 60 ? 0 : 0.008", "grain": "z", "moves": "blades", "material": "slat", "levels": [0, 2]},
+  {"shape": "cyl", "let": [{"id": "q", "is": "floor(i / 2)"}, {"id": "b", "is": "floor(q / nl)"}, {"id": "k", "is": "q % nl"}, {"id": "xb", "is": "xl0 + w / nm * b + pitch * (k + 0.5)"}], "size": [0.008, 0.03, 0.008], "at": ["xb", "(yb) - (0.03) / 2", "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.1)"], "turn": [90, 0, 0], "count": "nl * nm * 2 > 80 ? 0 : nl * nm * 2", "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.3", 0.008, 0.02], "at": [0, "h - 0.1985", "(i == 0 ? -1 : 1) * (d / 2 - 0.12)"], "count": 2, "when": "lit", "material": "lamp_strip", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.3", 0.008, 0.02], "at": [0, "h - 0.1985", "(i == 0 ? -1 : 1) * (d / 2 - 0.12)"], "count": 2, "when": "!lit", "material": "glass_frosted", "levels": [0, 1]},
+  {"shape": "box", "size": ["w / nm - 0.14", 0.045, 0.03], "at": ["-w / 2 + w * (floor(i / ns) + 0.5) / nm", "0.12 + (h - 0.5) * (i % ns) / (ns - 1)", "-d / 2 + 0.05"], "count": "ns * nm", "round": "ns * nm > 60 ? 0 : 0.003", "grain": "x", "hide": ["left", "right"], "material": "wood", "levels": [0, 2], "when": "back_on"},
+  {"shape": "box", "size": [0.04, "h - 0.42", 0.03], "at": ["-w / 2 + w * (floor(i / 2) + 0.5) / nm + (i % 2 == 0 ? -1 : 1) * (w / nm / 2 - 0.35)", 0.1, "-d / 2 + 0.081"], "count": "nm * 2", "grain": "y", "material": "metal", "levels": [0, 1], "when": "back_on"},
+  {"shape": "box", "size": [0.26, 0.06, 0.05], "at": ["w / 2 - 0.35", "h - 0.271", "-d / 2 + 0.1"], "round": 0.006, "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": [0.07, 0.11, 0.012], "at": ["w / 2 - 0.065", 1.1, "d / 2 - 0.136"], "round": 0.003, "material": "alu_white", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "blades", "name": {"pt": "Lâminas", "en": "Blades"}, "say": {"pt": ["Girar", "Voltar"], "en": ["Turn", "Back"]}, "kind": "hinge", "axis": [0, 0, 1], "each": "nl * nm", "at": ["xl0 + w / nm * floor(i / nl) + pitch * (i % nl + 0.5)", "yb", 0], "open": "lean < 45 ? lean - 90 : lean", "seconds": 2}
+ ],
+ "lights": [
+  {"at": ["-w / 2 + w * (i + 0.5) / 3", "h - 0.28", 0], "lumens": 500, "kelvin": 3000, "count": 3, "when": "lit"}
+ ],
+ "anchors": [
+  {"id": "shade", "kind": "stand", "at": [0, 0, 0], "face": 0},
+  {"id": "switch", "kind": "hand", "at": ["w / 2 - 0.065", 1.15, "d / 2 - 0.2"], "face": 180}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área coberta", "en": "Covered area"}, "is": "w * d", "unit": "m2"},
+  {"id": "blades", "name": {"pt": "Lâminas", "en": "Blades"}, "is": "nl * nm", "unit": "count"}
+ ]
+}

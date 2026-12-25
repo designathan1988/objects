@@ -1,0 +1,107 @@
+{
+ "gutter": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 34,
+   "zoom": 1.15
+  }
+ },
+ "dormer": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 14,
+   "open": {
+    "leaf:1": 0.6
+   }
+  }
+ },
+ "lantern": {
+  "shot": {
+   "azimuth": 24,
+   "raise": 6,
+   "open": {
+    "lens": 0.1
+   },
+   "on": true
+  }
+ },
+ "spire": {
+  "shot": {
+   "azimuth": 24,
+   "raise": 8
+  }
+ },
+ "roof_hatch": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 30,
+   "open": {
+    "lid": 1,
+    "post": 0.8
+   },
+   "margin": 1.34
+  }
+ },
+ "cell_antenna": {
+  "shot": {
+   "azimuth": 40,
+   "raise": 6
+  }
+ },
+ "lift_house": {
+  "shot": {
+   "azimuth": -28,
+   "open": {
+    "door": 0.5
+   },
+   "on": true
+  }
+ },
+ "helipad": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 32,
+   "on": true
+  }
+ },
+ "pergola_roof": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 24,
+   "on": true
+  }
+ },
+ "roof_walkway": {
+  "shot": {
+   "azimuth": 32,
+   "raise": 24
+  }
+ },
+ "flagpole": {
+  "shot": {
+   "azimuth": 24,
+   "raise": 10
+  }
+ },
+ "lightning_rod": {
+  "shot": {
+   "azimuth": 35,
+   "raise": 8
+  }
+ },
+ "cooling_tower": {
+  "shot": {
+   "azimuth": -32,
+   "raise": 16,
+   "open": {
+    "fans": 0.1
+   }
+  }
+ },
+ "chiller": {
+  "shot": {
+   "azimuth": 36,
+   "raise": 24
+  }
+ }
+}

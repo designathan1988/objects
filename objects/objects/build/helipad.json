@@ -1,0 +1,88 @@
+{
+ "id": "helipad",
+ "name": {"pt": "Heliponto", "en": "Helipad"},
+ "group": "build.roof_gear",
+ "place": "roof",
+ "source": "ANAC RBAC 155: letra H de 3,00 x 1,80 m com traço de 40 cm (vermelha sobre cruz branca em hospital), círculo amarelo, borda branca de 30 cm, luzes verdes no contorno a cada 3 m, rede de segurança de 1,50 m e biruta",
+ "box": ["w", "h + ts + 0.3", "w"],
+ "over": 0.75,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 11, "max": 30, "step": 0.001, "default": 16, "handle": {"axis": "r", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura da plataforma", "en": "Deck height"}, "type": "length", "unit": "m", "min": 0.5, "max": 1.9, "step": 0.001, "default": 1.2, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "form", "name": {"pt": "Forma", "en": "Shape"}, "type": "choice", "default": "round", "options": [{"id": "round", "name": {"pt": "Redonda", "en": "Round"}}, {"id": "square", "name": {"pt": "Quadrada", "en": "Square"}}]},
+  {"id": "mark", "name": {"pt": "Pintura", "en": "Marking"}, "type": "choice", "default": "general", "options": [{"id": "general", "name": {"pt": "H branco", "en": "White H"}}, {"id": "hospital", "name": {"pt": "Hospital", "en": "Hospital"}}]},
+  {"id": "sock_on", "name": {"pt": "Biruta", "en": "Windsock"}, "type": "switch", "default": true},
+  {"id": "lit", "name": {"pt": "Luzes do contorno", "en": "Edge lights"}, "type": "switch", "default": true},
+  {"id": "deck", "name": {"pt": "Piso", "en": "Deck"}, "type": "material", "kinds": ["stone", "paint", "metal"], "default": "concrete_dark"},
+  {"id": "metal", "name": {"pt": "Estrutura e rede", "en": "Frame and net"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised"}
+ ],
+ "let": [
+  {"id": "rd", "is": "w / 2 - 1.45"},
+  {"id": "ts", "is": "sock_on ? 3.4 : -0.29"},
+  {"id": "gp", "is": "clamp(rd * 0.42, 2.4, 4)"},
+  {"id": "ng", "is": "2 * floor((rd - 0.2) / gp) + 1"},
+  {"id": "qc", "is": "min(3, rd * 0.44)"},
+  {"id": "gap", "is": "2 * atan2(0.75, w / 2)"},
+  {"id": "na", "is": "round(rd * 6.28 / 2)"},
+  {"id": "st", "is": "max(2, round(h / 0.2) - 1)"},
+  {"id": "rn_", "is": "min(1.4, st * 0.24)"},
+  {"id": "nlt", "is": "round((rd - 0.1) * 6.28 / 3)"},
+  {"id": "ml_", "is": "max(3, round(rd * 2 / 3))"},
+  {"id": "px", "is": "form == 0 ? w / 2 * 0.86 : w / 2 + 0.3"}
+ ],
+ "parts": [
+  {"shape": "cyl", "size": ["rd", 0.3, "rd"], "at": [0, "h - 0.3", 0], "when": "form == 0", "round": 0.02, "material": "deck", "levels": [0, 2]},
+  {"shape": "box", "size": ["rd * 2", 0.3, "rd * 2"], "at": [0, "h - 0.3", 0], "when": "form == 1", "round": 0.02, "joined": true, "material": "deck", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "gx", "is": "i % ng - (ng - 1) / 2"}, {"id": "gz", "is": "floor(i / ng) - (ng - 1) / 2"}], "size": [0.22, "h - 0.3", 0.22], "at": ["gx * gp", 0, "gz * gp"], "when": "form == 1 || sqrt(gx * gx + gz * gz) * gp < rd - 0.3", "count": "ng * ng", "hide": ["top", "bottom"], "grain": "y", "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["rd * 0.86", "h - 0.3", "rd * 0.86"], "at": [0, 0, 0], "material": "shadow_gap", "levels": [2, 2]},
+  {"shape": "box", "let": [{"id": "xg", "is": "(i - (ng - 1) / 2) * gp"}], "size": [0.16, "min(0.22, (h - 0.3) * 0.6)", "2 * sqrt(max(0.1, (rd - 0.4) * (rd - 0.4) - (form == 0 ? xg * xg : 0)))"], "at": ["xg", "h - 0.3 - min(0.22, (h - 0.3) * 0.6)", 0], "count": "ng", "hide": ["top"], "material": "metal", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["rd - 0.15", 0], ["rd - 0.15", 0.004], ["rd - 0.45", 0.004], ["rd - 0.45", 0]], "at": [0, "h", 0], "when": "form == 0", "material": "signal_white", "levels": [0, 2]},
+  {"shape": "box", "size": ["rd * 2 - 0.3", 0.004, 0.3], "at": [0, "h", "(i == 0 ? -1 : 1) * (rd - 0.3)"], "count": 2, "hide": ["bottom"], "material": "signal_white", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": [0.3, 0.004, "rd * 2 - 0.9"], "at": ["(i == 0 ? -1 : 1) * (rd - 0.3)", "h", 0], "count": 2, "hide": ["bottom"], "material": "signal_white", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "lathe", "points": [["rd * 0.58 + clamp(rd * 0.06, 0.3, 0.5)", 0], ["rd * 0.58 + clamp(rd * 0.06, 0.3, 0.5)", 0.004], ["rd * 0.58", 0.004], ["rd * 0.58", 0]], "at": [0, "h", 0], "when": "mark == 0", "material": "safety_yellow", "levels": [0, 2]},
+  {"shape": "box", "size": ["i == 0 ? qc : 3 * qc", 0.004, "i == 0 ? 3 * qc : qc"], "at": [0, "h + 0.001 * i", 0], "count": "mark == 1 ? 2 : 0", "hide": ["bottom"], "material": "signal_white", "levels": [0, 2]},
+  {"shape": "box", "size": [0.4, 0.004, 3], "at": ["(i == 0 ? -1 : 1) * 0.7", "h + mark * 0.004", 0], "count": 2, "pick": "mark", "hide": ["bottom"], "material": ["signal_white", "safety_red"], "levels": [0, 2]},
+  {"shape": "box", "size": [1, 0.004, 0.4], "at": [0, "h + mark * 0.004", 0], "pick": "mark", "hide": ["bottom", "left", "right"], "material": ["signal_white", "safety_red"], "levels": [0, 2]},
+  {"shape": "lathe", "points": [["rd + 0.01", -0.2], ["rd + 0.01", -0.19], ["w / 2 - 0.04", -0.06], ["w / 2 - 0.04", -0.07]], "at": [0, "h", 0], "turn": [0, "gap / 2 - 90", 0], "sweep": "360 - gap", "material": "screen_mesh", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "lathe", "points": [["w / 2 - 0.06", -0.1], ["w / 2", -0.1], ["w / 2", -0.04], ["w / 2 - 0.06", -0.04], ["w / 2 - 0.06", -0.1]], "at": [0, "h", 0], "turn": [0, "gap / 2 - 90", 0], "sweep": "360 - gap", "material": "metal", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "tube", "path": [["rd - 0.02", "h - 0.22", 0], ["w / 2 - 0.05", "h - 0.09", 0]], "at": [0, 0, 0], "radius": 0.02, "section": "square", "turn": [0, "gap / 2 - 90 + (360 - gap) * i / na", 0], "count": "na + 1", "material": "metal", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "sheet", "size": [0.01], "points": [["-rd", "h - 0.2", "rd + 0.01"], ["rd", "h - 0.2", "rd + 0.01"], ["w / 2 - 0.05", "h - 0.07", "w / 2 - 0.05"], ["-w / 2 + 0.05", "h - 0.07", "w / 2 - 0.05"]], "at": [0, 0, 0], "flat": true, "turn": [0, "(i + 1) * 90", 0], "count": 3, "material": "screen_mesh", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "sheet", "size": [0.01], "points": [["-rd", "h - 0.2", "rd + 0.01"], [-0.75, "h - 0.2", "rd + 0.01"], [-0.75, "h - 0.07", "w / 2 - 0.05"], ["-w / 2 + 0.05", "h - 0.07", "w / 2 - 0.05"]], "at": [0, 0, 0], "flat": true, "material": "screen_mesh", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "sheet", "size": [0.01], "points": [[0.75, "h - 0.2", "rd + 0.01"], ["rd", "h - 0.2", "rd + 0.01"], ["w / 2 - 0.05", "h - 0.07", "w / 2 - 0.05"], [0.75, "h - 0.07", "w / 2 - 0.05"]], "at": [0, 0, 0], "flat": true, "material": "screen_mesh", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "tube", "path": [[-0.75, 0, "w / 2 - 0.03"], ["-w / 2 + 0.03", 0, "w / 2 - 0.03"], ["-w / 2 + 0.03", 0, "-w / 2 + 0.03"], ["w / 2 - 0.03", 0, "-w / 2 + 0.03"], ["w / 2 - 0.03", 0, "w / 2 - 0.03"], [0.75, 0, "w / 2 - 0.03"]], "at": [0, "h - 0.07", 0], "radius": 0.03, "section": "square", "material": "metal", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "tube", "let": [{"id": "ms", "is": "max(2, round(rd * 2 / 2))"}, {"id": "xa", "is": "-rd + 2 * rd * (floor(i / 4) + 0.5) / ms"}], "path": [["xa", "h - 0.22", "rd - 0.02"], ["xa", "h - 0.09", "w / 2 - 0.05"]], "at": [0, 0, 0], "radius": 0.02, "section": "square", "turn": [0, "i * 90", 0], "when": "(i % 4 > 0 || abs(xa) > 0.8) && (form == 1)", "count": "max(2, round(rd)) * 4", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [1.1, 0.04, "rn_ / st + 0.02"], "at": [0, "h * (i + 1) / (st + 1) - 0.04", "rd + rn_ - rn_ * (i + 0.5) / st"], "count": "st", "round": 0.004, "material": "steel_tread", "levels": [0, 1]},
+  {"shape": "box", "size": [1.1, 0.006, 0.04], "at": [0, "h * (i + 1) / (st + 1) - 0.0005", "rd + rn_ - rn_ * i / st - 0.02"], "count": "st", "material": "safety_yellow", "levels": [0, 0]},
+  {"shape": "prism", "size": [0.03], "points": [["rd + 0.005", "h - 0.3"], ["rd + rn_ + 0.02", 0], ["rd + rn_ + 0.02", 0.16], ["rd + 0.005", "h - 0.06"]], "at": ["(i == 0 ? -1 : 1) * 0.565", 0, 0], "turn": [0, -90, 0], "count": 2, "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.1, 0.05, 0.08], "at": ["(rd - 0.1) * sin(i * 360 / nlt)", "h", "(rd - 0.1) * cos(i * 360 / nlt)"], "count": "nlt", "material": "safety_yellow", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "box", "size": [0.12, 0.07, 0.12], "at": ["(rd - 0.1) * sin(i * 360 / nlt)", "h + 0.05", "(rd - 0.1) * cos(i * 360 / nlt)"], "taper": 0.75, "turn": [180, 0, 0], "hide": ["top"], "count": "nlt", "when": "(lit) && (form == 0)", "material": "led_green", "levels": [0, 1]},
+  {"shape": "box", "size": [0.12, 0.07, 0.12], "at": ["(rd - 0.1) * sin(i * 360 / nlt)", "h + 0.05", "(rd - 0.1) * cos(i * 360 / nlt)"], "taper": 0.75, "turn": [180, 0, 0], "hide": ["top"], "count": "nlt", "when": "(!lit) && (form == 0)", "material": "glass_green", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "u", "is": "(rd - 0.1) * (2 * floor(i / 4) / ml_ - 1)"}], "size": [0.1, 0.05, 0.08], "at": ["(u) * cos(i % 4 * 90) + (rd - 0.1) * sin(i % 4 * 90)", "h", "(rd - 0.1) * cos(i % 4 * 90) - (u) * sin(i % 4 * 90)"], "count": "ml_ * 4", "material": "safety_yellow", "levels": [0, 0], "when": "form == 1"},
+  {"shape": "box", "let": [{"id": "u", "is": "(rd - 0.1) * (2 * floor(i / 4) / ml_ - 1)"}], "size": [0.12, 0.07, 0.12], "at": ["(u) * cos(i % 4 * 90) + (rd - 0.1) * sin(i % 4 * 90)", "h + 0.05", "(rd - 0.1) * cos(i % 4 * 90) - (u) * sin(i % 4 * 90)"], "taper": 0.75, "turn": [180, 0, 0], "hide": ["top"], "count": "ml_ * 4", "when": "(lit) && (form == 1)", "material": "led_green", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "u", "is": "(rd - 0.1) * (2 * floor(i / 4) / ml_ - 1)"}], "size": [0.12, 0.07, 0.12], "at": ["(u) * cos(i % 4 * 90) + (rd - 0.1) * sin(i % 4 * 90)", "h + 0.05", "(rd - 0.1) * cos(i % 4 * 90) - (u) * sin(i % 4 * 90)"], "taper": 0.75, "turn": [180, 0, 0], "hide": ["top"], "count": "ml_ * 4", "when": "(!lit) && (form == 1)", "material": "glass_green", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.06, "h + ts", 0.035], "at": ["px", 0.02, "-px"], "material": "metal", "levels": [0, 2], "when": "sock_on"},
+  {"shape": "box", "size": [0.4, 0.02, 0.4], "at": ["px", 0, "-px"], "material": "metal", "levels": [0, 1], "when": "sock_on"},
+  {"shape": "cyl", "size": [0.05, 0.1, 0.05], "at": ["px", "h + ts + 0.1", "-px"], "when": "(lit) && (sock_on)", "material": "led_red", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.05, 0.1, 0.05], "at": ["px", "h + ts + 0.1", "-px"], "when": "(!lit) && (sock_on)", "material": "glass_ruby", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.07, 0.08, 0.07], "at": ["px", "h + ts + 0.02", "-px"], "material": "metal", "levels": [0, 1], "when": "sock_on"},
+  {"shape": "lathe", "points": [["(0.25) - 0.012", -0.012], ["(0.25) + 0.012", -0.012], ["(0.25) + 0.012", 0.012], ["(0.25) - 0.012", 0.012], ["(0.25) - 0.012", -0.012]], "at": ["px - 0.3", "h + ts - 0.33", "-px"], "turn": [0, 0, 80], "moves": "sock", "material": "metal", "levels": [0, 1], "when": "sock_on"},
+  {"shape": "tube", "let": [{"id": "yb", "is": "h + ts - 0.33 + (i == 0 ? -1 : 1) * 0.24"}], "path": [["px", "yb", "-px"], ["px - 0.3", "yb", "-px"]], "at": [0, 0, 0], "radius": 0.012, "section": "square", "count": 2, "moves": "sock", "material": "metal", "levels": [0, 1], "when": "sock_on"},
+  {"shape": "cyl", "size": ["0.245 - 0.026 * i", 0.4, "0.219 - 0.026 * i"], "at": ["px - 0.3 - 0.4 * (i + 0.5) * cos(12)", "h + ts - 0.33 - 0.4 * (i + 0.5) * sin(12) - 0.2", "-px"], "count": 5, "pick": "i", "turn": [0, 0, 102], "moves": "sock", "material": ["signal_orange", "signal_white"], "levels": [0, 1], "when": "sock_on"},
+  {"shape": "cyl", "size": [0.245, 2, 0.115], "at": ["px - 0.3 - cos(12)", "h + ts - 1.33 - sin(12)", "-px"], "turn": [0, 0, 102], "moves": "sock", "material": "signal_orange", "levels": [2, 2], "when": "sock_on"}
+ ],
+ "moving": [
+  {"id": "sock", "name": {"pt": "Biruta", "en": "Windsock"}, "say": {"pt": ["Virar o vento", "Voltar"], "en": ["Turn the wind", "Back"]}, "kind": "hinge", "axis": [0, 1, 0], "each": "sock_on ? 1 : 0", "at": ["px", 0, "-px"], "open": 100, "seconds": 4}
+ ],
+ "lights": [
+  {"at": ["(rd - 0.1) * sin(i * 60)", "h + 0.2", "(rd - 0.1) * cos(i * 60)"], "lumens": 90, "kelvin": 6500, "count": 6, "when": "lit"}
+ ],
+ "anchors": [
+  {"id": "land", "kind": "surface", "at": [0, "h", 0], "face": 0},
+  {"id": "steps", "kind": "walk", "at": [0, 0, "w / 2 + 0.5"], "face": 180}
+ ],
+ "facts": [
+  {"id": "free", "name": {"pt": "Diâmetro da área de toque", "en": "Touchdown diameter"}, "is": "rd * 2", "unit": "m"},
+  {"id": "lights", "name": {"pt": "Luzes no contorno", "en": "Edge lights"}, "is": "form == 0 ? nlt : ml_ * 4", "unit": "count"}
+ ]
+}

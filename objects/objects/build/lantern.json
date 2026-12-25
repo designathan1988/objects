@@ -1,0 +1,88 @@
+{
+ "id": "lantern",
+ "name": {"pt": "Farol", "en": "Lighthouse"},
+ "group": "build.roof_gear",
+ "place": "roof",
+ "source": "Medidas de mercado: farol de costa com torre de 10 a 40 m, base de 4 a 9 m, galeria com guarda-corpo de 1,10 m, lanterna de 2 a 4 m com vidro em 10 a 16 lados, lente que gira em 5 a 20 s",
+ "box": ["w", "h", "w"],
+ "over": 0.68,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Diâmetro da base", "en": "Base diameter"}, "type": "length", "unit": "m", "min": 2.4, "max": 8, "step": 0.001, "default": 4, "handle": {"axis": "r", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 8, "max": 50, "step": 0.001, "default": 19.4, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "bands", "name": {"pt": "Faixas na torre", "en": "Bands on the tower"}, "type": "count", "unit": "count", "min": 1, "max": 9, "step": 1, "default": 5},
+  {"id": "lit", "name": {"pt": "Lâmpada acesa", "en": "Lamp lit"}, "type": "switch", "default": true},
+  {"id": "body", "name": {"pt": "Torre", "en": "Tower"}, "type": "material", "kinds": ["wall", "paint", "masonry", "stone"], "default": "wall_white"},
+  {"id": "band", "name": {"pt": "Faixas", "en": "Bands"}, "type": "material", "kinds": ["paint", "wall"], "default": "safety_red"},
+  {"id": "tile", "name": {"pt": "Cúpula", "en": "Dome"}, "type": "material", "kinds": ["paint", "metal", "roofing"], "default": "safety_red"},
+  {"id": "metal", "name": {"pt": "Galeria e caixilhos", "en": "Gallery and glazing bars"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite"},
+  {"id": "stone", "name": {"pt": "Base e galeria", "en": "Base and gallery"}, "type": "material", "kinds": ["stone"], "default": "concrete_fair"}
+ ],
+ "let": [
+  {"id": "rb", "is": "min(w / 2 - 0.28, h * 0.2)"},
+  {"id": "rk", "is": "rb * 0.64"},
+  {"id": "hl", "is": "clamp(h * 0.24, 3.6, 7)"},
+  {"id": "ht", "is": "h - hl"},
+  {"id": "rg", "is": "rk + clamp(w * 0.14, 0.5, 0.9)"},
+  {"id": "rl", "is": "rk * 0.78"},
+  {"id": "hd", "is": "min(rl * 0.8, hl * 0.22)"},
+  {"id": "vv", "is": "min(rl, 1.2)"},
+  {"id": "hg", "is": "hl - 1.07 - hd - vv * 0.3 - 0.75"},
+  {"id": "yo", "is": "ht + 0.97 + hg * 0.52"},
+  {"id": "nv", "is": "max(1, floor((ht - 3) / 3.4))"},
+  {"id": "np", "is": "max(10, round(rg * 6.28 / 0.6))"},
+  {"id": "nl", "is": "clamp(round(rl * 6.28 / 0.6), 8, 20)"}
+ ],
+ "parts": [
+  {"shape": "cyl", "size": ["w / 2", 0.3, "w / 2"], "at": [0, 0, 0], "round": 0.03, "material": "stone", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["w / 2 - 0.1", 0.22, "w / 2 - 0.1"], "at": [0, 0.3, 0], "material": "stone", "levels": [0, 1]},
+  {"shape": "box", "size": ["1.5 + 0.2 * i", "0.16 * (3 - i)", 0.6], "at": [0, 0, "w / 2 + 0.27 * i - 0.2"], "count": 3, "joined": true, "material": "stone", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["lerp(rb, rk, i / bands)", "(ht - 0.5) / bands", "lerp(rb, rk, (i + 1) / bands)"], "at": [0, "0.5 + (ht - 0.5) * i / bands", 0], "grain": "x", "pick": "i", "count": "bands", "material": ["body", "band"], "levels": [0, 2]},
+  {"shape": "box", "size": [1.24, 2.4, 0.7], "at": [0, 0.5, "rb - 0.25"], "round": 0.02, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": [1.5, 0.3, 0.9], "at": [0, 2.9, "rb - 0.24"], "taper": 0.6, "turn": [180, 0, 0], "hide": ["top"], "material": "tile", "levels": [0, 2]},
+  {"shape": "box", "size": [0.96, 2.12, 0.02], "at": [0, 0.52, "rb + 0.105"], "material": "shadow_gap", "levels": [0, 1]},
+  {"shape": "box", "size": [0.92, 2.08, 0.05], "at": [0, 0.53, "rb + 0.14"], "round": 0.006, "moves": "door", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.72, 0.8, 0.012], "at": [0, "0.65 + 0.96 * i", "rb + 0.17"], "count": 2, "round": 0.004, "moves": "door", "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": [0.03, 0.2, 0.05], "at": [0.36, 1.45, "rb + 0.185"], "round": 0.006, "moves": "door", "material": "brass", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "aw", "is": "(i + 1) * 100 - 60"}, {"id": "yw", "is": "3.6 + (ht - 5.2) * i / max(1, nv - 1)"}, {"id": "rw", "is": "lerp(rb, rk, (yw + 0.5) / ht)"}], "size": [0.62, 1.0, 0.4], "at": ["(rw - 0.1) * sin(aw)", "yw", "(rw - 0.1) * cos(aw)"], "count": "nv", "turn": [0, "aw", 0], "material": "stone", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "aw", "is": "(i + 1) * 100 - 60"}, {"id": "yw", "is": "3.6 + (ht - 5.2) * i / max(1, nv - 1)"}, {"id": "rw", "is": "lerp(rb, rk, (yw + 0.5) / ht)"}], "size": [0.42, 0.8, 0.01], "at": ["(rw + 0.104) * sin(aw)", "yw + 0.1", "(rw + 0.104) * cos(aw)"], "count": "nv", "turn": [0, "aw", 0], "material": "glass_smoke", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 2)"}, {"id": "aw", "is": "(k + 1) * 100 - 60"}, {"id": "yw", "is": "3.6 + (ht - 5.2) * k / max(1, nv - 1)"}, {"id": "rw", "is": "lerp(rb, rk, (yw + 0.5) / ht)"}], "size": ["i % 2 == 0 ? 0.03 : 0.42", "i % 2 == 0 ? 0.8 : 0.03", 0.02], "at": ["(rw + 0.112) * sin(aw)", "yw + (i % 2 == 0 ? 0.1 : 0.5)", "(rw + 0.112) * cos(aw)"], "count": "nv * 2", "turn": [0, "aw", 0], "material": "metal", "levels": [0, 0]},
+  {"shape": "lathe", "points": [["rk", -0.7], ["rk + 0.06", -0.66], ["rk + 0.1", -0.45], ["rg - 0.12", -0.1], ["rg - 0.05", 0]], "at": [0, "ht", 0], "material": "stone", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["rg", 0.16, "rg"], "at": [0, "ht", 0], "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": [0.03, 1.1, 0.03], "at": ["(rg - 0.09) * sin(i * 360 / np)", "ht + 0.16", "(rg - 0.09) * cos(i * 360 / np)"], "turn": [0, "i * 360 / np", 0], "count": "np", "hide": ["top", "bottom"], "grain": "y", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.013, 1.0, 0.013], "at": ["(rg - 0.09) * sin(i * 120 / np)", "ht + 0.26", "(rg - 0.09) * cos(i * 120 / np)"], "turn": [0, "i * 120 / np", 0], "when": "i % 3 > 0", "count": "np * 3", "hide": ["top", "bottom"], "grain": "y", "material": "metal", "levels": [0, 0]},
+  {"shape": "lathe", "points": [["(rg - 0.09) - 0.022", -0.022], ["(rg - 0.09) + 0.022", -0.022], ["(rg - 0.09) + 0.022", 0.022], ["(rg - 0.09) - 0.022", 0.022], ["(rg - 0.09) - 0.022", -0.022]], "at": [0, "ht + 1.27", 0], "material": "metal", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["(rg - 0.09) - 0.012", -0.012], ["(rg - 0.09) + 0.012", -0.012], ["(rg - 0.09) + 0.012", 0.012], ["(rg - 0.09) - 0.012", 0.012], ["(rg - 0.09) - 0.012", -0.012]], "at": [0, "ht + 0.26", 0], "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "size": ["rl", 0.75, "rl"], "at": [0, "ht + 0.16", 0], "grain": "x", "material": "body", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["rl + 0.05", 0.07, "rl + 0.05"], "at": [0, "ht + 0.9", 0], "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "size": ["rl - 0.03", "hg", "rl - 0.03"], "at": [0, "ht + 0.97", 0], "material": "glass", "levels": [0, 2]},
+  {"shape": "tube", "path": [["rl - 0.02", 0, 0], ["rl - 0.02", "hg", 0]], "at": [0, "ht + 0.97", 0], "radius": 0.022, "section": "square", "turn": [0, "i * 360 / nl", 0], "count": "nl", "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["rl + 0.22", 0.1, "rl + 0.22"], "at": [0, "ht + 0.97 + hg", 0], "round": 0.02, "material": "metal", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["rl + 0.16", 0], ["rl + 0.02", "hd * 0.2"], ["rl * 0.8", "hd * 0.5"], ["rl * 0.45", "hd * 0.8"], ["rl * 0.2", "hd * 0.92"], ["rl * 0.2", "hd"], [0, "hd"]], "at": [0, "ht + 1.07 + hg", 0], "material": "tile", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["rl + 0.16", "hd", "rl * 0.2"], "at": [0, "ht + 1.07 + hg", 0], "material": "tile", "levels": [2, 2]},
+  {"shape": "cyl", "size": ["vv * 0.15", "vv * 0.22", "vv * 0.15"], "at": [0, "ht + 1.07 + hg + hd", 0], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "cyl", "size": ["vv * 0.26", "vv * 0.1", 0.02], "at": [0, "ht + 1.07 + hg + hd + vv * 0.2", 0], "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.02, "h - (ht + 1.07 + hg + hd + vv * 0.3)", 0.006], "at": [0, "ht + 1.07 + hg + hd + vv * 0.3", 0], "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["rl * 0.32", 0.4, "rl * 0.32"], "at": [0, "ht + 0.91", 0], "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "size": ["rl * 0.16", "hg * 0.42", "rl * 0.16"], "at": [0, "yo - hg * 0.21", 0], "when": "lit", "material": "lamp_strip", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["rl * 0.16", "hg * 0.42", "rl * 0.16"], "at": [0, "yo - hg * 0.21", 0], "when": "!lit", "material": "glass_frosted", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["rl * 0.42", 0.05, "rl * 0.42"], "at": [0, "yo + (i == 0 ? -1 : 1) * hg * 0.3 - 0.025", 0], "count": 2, "moves": "lens", "material": "brass", "levels": [0, 0]},
+  {"shape": "lathe", "points": [[0, 0.13], ["hg * 0.1", 0.11], ["hg * 0.13", 0.05], ["hg * 0.19", 0.07], ["hg * 0.22", 0.02], ["hg * 0.27", 0.03], ["hg * 0.27", 0]], "at": ["(rl * 0.4) * sin(i * 180)", "yo", "(rl * 0.4) * cos(i * 180)"], "count": 2, "turn": [90, "i * 180", 0], "moves": "lens", "material": "glass_block", "levels": [0, 0]},
+  {"shape": "tube", "path": [["rl * 0.38", "-hg * 0.28", 0], ["rl * 0.38", "hg * 0.28", 0]], "at": [0, "yo", 0], "radius": 0.014, "section": "square", "turn": [0, "45 + i * 90", 0], "count": 4, "moves": "lens", "material": "brass", "levels": [0, 1]}
+ ],
+ "moving": [
+  {"id": "lens", "name": {"pt": "Lente", "en": "Lens"}, "kind": "hinge", "loop": true, "axis": [0, 1, 0], "each": 1, "at": [0, 0, 0], "open": 360, "seconds": 9},
+  {"id": "door", "name": {"pt": "Porta", "en": "Door"}, "kind": "hinge", "axis": [0, 1, 0], "each": 1, "at": [-0.46, 0, "rb + 0.165"], "open": -100, "seconds": 1.4}
+ ],
+ "lights": [
+  {"at": [0, "yo", 0], "lumens": 9000, "kelvin": 4000, "when": "lit"}
+ ],
+ "anchors": [
+  {"id": "enter", "kind": "walk", "at": [0, 0, "w / 2 + 0.9"], "face": 180},
+  {"id": "gallery", "kind": "stand", "at": [0, "ht + 0.16", "(rg + rl) / 2"], "face": 0}
+ ],
+ "facts": [
+  {"id": "lamp", "name": {"pt": "Altura da luz", "en": "Height of the light"}, "is": "yo", "unit": "m"},
+  {"id": "reach", "name": {"pt": "Alcance geográfico (milhas náuticas)", "en": "Range (nautical miles)"}, "is": "2.08 * (sqrt(yo) + 2)", "unit": "count"}
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "id": "exhaust_rotor",
+ "name": {"pt": "Exaustor eólico", "en": "Turbine ventilator"},
+ "group": "build.roof_gear",
+ "place": "roof",
+ "source": "Medidas de mercado: exaustor eólico de 30 cm a 1,00 m de garganta (24 polegadas o mais usado), alumínio, 24 a 40 aletas, vazão de 1.000 a 4.000 m3/h, base plana ou com a inclinação da telha",
+ "box": ["w", "h", "w"],
+ "over": 0.05,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Diâmetro", "en": "Diameter"}, "type": "length", "unit": "m", "min": 0.35, "max": 1.5, "step": 0.001, "default": 0.8, "handle": {"axis": "r", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.45, "max": 1.8, "step": 0.001, "default": 0.85, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "tilt", "name": {"pt": "Inclinação do telhado", "en": "Roof pitch"}, "type": "angle", "unit": "deg", "min": 0, "max": 35, "step": 1, "default": 0},
+  {"id": "metal", "name": {"pt": "Aletas", "en": "Vanes"}, "type": "material", "kinds": ["metal", "paint"], "default": "alu_natural"},
+  {"id": "skin", "name": {"pt": "Base", "en": "Base"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised"}
+ ],
+ "let": [
+  {"id": "rv", "is": "w / 2 - 0.02"},
+  {"id": "ht", "is": "min(w * 0.6, (h - w * 0.5 * sin(tilt)) * 0.66)"},
+  {"id": "yt", "is": "h - ht * 1.11"},
+  {"id": "rn", "is": "rv * 0.6"},
+  {"id": "nv", "is": "clamp(round(rv * 6.28 / 0.085), 16, 48)"},
+  {"id": "sp", "is": "360 / nv * 1.45"},
+  {"id": "ec", "is": "0.09 * rv"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w * 0.98", 0.006, "w * 0.98"], "at": [0, "(w * 0.5 * sin(tilt) + 0.006) - (0.006) / 2", 0], "turn": ["tilt", 0, 0], "material": "skin", "levels": [0, 2]},
+  {"shape": "box", "size": ["rn * 2 + 0.1", 0.03, "rn * 2 + 0.1"], "at": [0, "(w * 0.5 * sin(tilt) + 0.022) - (0.03) / 2", 0], "turn": ["tilt", 0, 0], "round": 0.006, "material": "skin", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["rn", "yt - 0.01 - (w * 0.5 - rn) * sin(tilt)", "rn"], "at": [0, "0.006 + (w * 0.5 - rn) * sin(tilt)", 0], "material": "skin", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["(rn) - 0.008", -0.008], ["(rn) + 0.008", -0.008], ["(rn) + 0.008", 0.008], ["(rn) - 0.008", 0.008], ["(rn) - 0.008", -0.008]], "at": [0, "yt - 0.05", 0], "material": "skin", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["(rn) - 0.006", -0.006], ["(rn) + 0.006", -0.006], ["(rn) + 0.006", 0.006], ["(rn) - 0.006", 0.006], ["(rn) - 0.006", -0.006]], "at": [0, "(yt + w * 0.5 * sin(tilt)) / 2", 0], "material": "skin", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.008, 0.012, 0.008], "at": ["(i % 2 == 0 ? -1 : 1) * w * 0.45", "w * 0.5 * sin(tilt) + 0.004 - (i < 2 ? -1 : 1) * w * 0.45 * sin(tilt)", "(i < 2 ? -1 : 1) * w * 0.45 * cos(tilt)"], "count": 4, "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "size": ["rv * 0.56", "ht * 0.9", "rv * 0.56"], "at": [0, "yt", 0], "moves": "head", "material": "shadow_gap", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["(rv * 0.62) - 0.009", -0.009], ["(rv * 0.62) + 0.009", -0.009], ["(rv * 0.62) + 0.009", 0.009], ["(rv * 0.62) - 0.009", 0.009], ["(rv * 0.62) - 0.009", -0.009]], "at": [0, "yt + 0.006", 0], "moves": "head", "material": "metal", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["rv * 0.62", "ht * 0"], ["rv * 0.86", "ht * 0.16"], ["rv * 0.985", "ht * 0.36"], ["rv * 1.0", "ht * 0.52"], ["rv * 0.93", "ht * 0.7"], ["rv * 0.74", "ht * 0.86"], ["rv * 0.5", "ht * 0.95"], ["rv * 0.5 - 0.004", "ht * 0.95 - 0.001"], ["rv * 0.74 - 0.004", "ht * 0.86 - 0.001"], ["rv * 0.93 - 0.004", "ht * 0.7 - 0.001"], ["rv * 1.0 - 0.004", "ht * 0.52 - 0.001"], ["rv * 0.985 - 0.004", "ht * 0.36 - 0.001"], ["rv * 0.86 - 0.004", "ht * 0.16 - 0.001"], ["rv * 0.62 - 0.004", "ht * 0 - 0.001"], ["rv * 0.62", 0]], "at": ["ec * cos(i * 360 / nv + 90 + sp / 2)", "yt + 0.004", "-ec * sin(i * 360 / nv + 90 + sp / 2)"], "turn": [0, "i * 360 / nv", 0], "sweep": "sp", "count": "nv", "moves": "head", "material": "metal", "levels": [0, 0]},
+  {"shape": "tube", "path": [["rv * 0.62", "ht * 0", 0], ["rv * 0.985", "ht * 0.36", 0], ["rv * 0.93", "ht * 0.7", 0], ["rv * 0.5", "ht * 0.95", 0]], "at": [0, "yt", 0], "radius": "rv * 2.6 / nv", "section": "flat", "thick": 0.004, "turn": [0, "i * 360 / nv", 0], "count": "nv", "moves": "head", "material": "metal", "levels": [1, 1]},
+  {"shape": "lathe", "points": [["rv * 0.62", "ht * 0"], ["rv * 0.985", "ht * 0.36"], ["rv * 0.93", "ht * 0.7"], ["rv * 0.5", "ht * 0.95"]], "at": [0, "yt", 0], "moves": "head", "material": "metal", "levels": [2, 2]},
+  {"shape": "lathe", "points": [["rv * 0.54", 0], ["rv * 0.55", "ht * 0.012"], ["rv * 0.46", "ht * 0.05"], ["rv * 0.12", "ht * 0.1"], ["rv * 0.1", "ht * 0.13"], [0, "ht * 0.13"]], "at": [0, "yt + ht * 0.94", 0], "moves": "head", "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.012, "ht * 0.05", 0.012], "at": [0, "yt + ht * 1.06", 0], "moves": "head", "material": "steel", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "head", "name": {"pt": "Exaustor", "en": "Turbine"}, "kind": "hinge", "loop": true, "axis": [0, 1, 0], "each": 1, "at": [0, 0, 0], "open": 360, "seconds": 1.8}
+ ],
+ "facts": [
+  {"id": "vanes", "name": {"pt": "Aletas", "en": "Vanes"}, "is": "nv", "unit": "count"},
+  {"id": "flow", "name": {"pt": "Vazão com vento de 15 km/h (m3/h)", "en": "Flow in a 15 km/h wind (m3/h)"}, "is": "pi * rn * rn * 14400", "unit": "count"}
+ ]
+}

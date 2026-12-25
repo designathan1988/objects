@@ -1,0 +1,63 @@
+{
+ "id": "chimney",
+ "name": {"pt": "Chaminé", "en": "Chimney"},
+ "group": "build.roof_gear",
+ "place": "roof",
+ "source": "Medidas de mercado: duto de 20 x 20 a 40 x 40 cm por lareira ou churrasqueira, parede de 10 a 15 cm, saída 60 cm ou mais acima da cumeeira, coroamento com 5 cm de balanço",
+ "box": ["w", "h", "d"],
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.5, "max": 4, "step": 0.001, "default": 1, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.5, "max": 2.5, "step": 0.001, "default": 1, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.8, "max": 7, "step": 0.001, "default": 2.25, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "top", "name": {"pt": "No alto", "en": "At the top"}, "type": "choice", "default": "pots", "options": [{"id": "pots", "name": {"pt": "Potes de barro", "en": "Clay pots"}}, {"id": "slab", "name": {"pt": "Tampa sobre pilaretes", "en": "Slab on piers"}}, {"id": "hood", "name": {"pt": "Chapéu de metal", "en": "Metal hood"}}]},
+  {"id": "rows", "name": {"pt": "Fiadas salientes", "en": "Corbelled courses"}, "type": "count", "unit": "count", "min": 0, "max": 5, "step": 1, "default": 3},
+  {"id": "base_on", "name": {"pt": "Embasamento", "en": "Plinth"}, "type": "switch", "default": true},
+  {"id": "body", "name": {"pt": "Fuste", "en": "Shaft"}, "type": "material", "kinds": ["masonry", "wall", "stone"], "default": "brick_red"},
+  {"id": "stone", "name": {"pt": "Coroamento", "en": "Crown"}, "type": "material", "kinds": ["stone", "wall", "masonry"], "default": "concrete_fair"},
+  {"id": "pot", "name": {"pt": "Potes ou chapéu", "en": "Pots or hood"}, "type": "material", "kinds": ["clay", "metal", "paint"], "default": "terracotta", "when": "top != 1"}
+ ],
+ "let": [
+  {"id": "hp", "is": "clamp(h * 0.2, 0.22, 0.5)"},
+  {"id": "yk", "is": "top == 0 ? h - 0.1 - hp : top == 1 ? h - hp - 0.16 : h - hp - 0.12"},
+  {"id": "sw", "is": "w - 0.12 - 0.05 * rows"},
+  {"id": "sd", "is": "d - 0.12 - 0.05 * rows"},
+  {"id": "nr", "is": "rows"},
+  {"id": "nf", "is": "max(1, round((w - 0.1) / 0.55))"},
+  {"id": "nd", "is": "max(1, round((d - 0.1) / 1.2))"},
+  {"id": "rp", "is": "min(0.16, min((w - 0.1) / nf, (d - 0.1) / nd) * 0.36)"},
+  {"id": "ns", "is": "yk > 3 ? floor(yk / 1.6) : 0"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["sw", "yk", "sd"], "at": [0, 0, 0], "joined": true, "grain": "z", "hide": ["bottom"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.02", "min(0.35, h * 0.16)", "d - 0.02"], "at": [0, 0, 0], "when": "base_on", "round": 0.012, "joined": true, "grain": "z", "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.02", 0.035, "d - 0.02"], "at": [0, "min(0.35, h * 0.16)", 0], "taper": 0.9, "turn": [180, 0, 0], "hide": ["top"], "when": "base_on", "grain": "z", "material": "body", "levels": [0, 1]},
+  {"shape": "box", "size": ["sw + 0.05 * (i + 1)", 0.068, "sd + 0.05 * (i + 1)"], "at": [0, "yk - 0.068 * (nr - i)", 0], "count": "nr", "joined": true, "grain": "z", "round": 0.004, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["sw + 0.03", 0.05, "sd + 0.03"], "at": [0, "yk - 0.068 * nr - 0.22", 0], "when": "nr > 0", "joined": true, "grain": "z", "round": 0.004, "material": "body", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.07, "d"], "at": [0, "yk", 0], "round": 0.012, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.04", 0.05, "d - 0.04"], "at": [0, "yk + 0.07", 0], "taper": 0.86, "turn": [180, 0, 0], "hide": ["top"], "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["sw + 0.012", 0.05, "sd + 0.012"], "at": [0, "min(0.35, h * 0.16) + (yk - 0.8) * (i + 1) / (ns + 1)", 0], "count": "ns", "round": 0.002, "material": "iron_black", "levels": [0, 1]},
+  {"shape": "lathe", "let": [{"id": "fx", "is": "-w / 2 + 0.05 + (w - 0.1) * (i % nf + 0.5) / nf"}, {"id": "fz", "is": "-d / 2 + 0.05 + (d - 0.1) * (floor(i / nf) + 0.5) / nd"}], "points": [["rp * 1.12", 0], ["rp * 1.12", 0.04], ["rp", 0.06], ["rp * 0.92", "hp * 0.72"], ["rp * 1.1", "hp * 0.78"], ["rp * 1.1", "hp * 0.86"], ["rp * 0.96", "hp * 0.9"], ["rp * 0.98", "hp"], ["rp * 0.76", "hp"], ["rp * 0.76", "hp * 0.55"], [0, "hp * 0.55"]], "at": ["fx", "yk + 0.1", "fz"], "count": "nf * nd", "material": "pot", "levels": [0, 1], "when": "top == 0"},
+  {"shape": "cyl", "size": ["rp", "hp", "rp"], "at": ["-w / 2 + 0.05 + (w - 0.1) * (i % nf + 0.5) / nf", "yk + 0.1", "-d / 2 + 0.05 + (d - 0.1) * (floor(i / nf) + 0.5) / nd"], "count": "nf * nd", "material": "pot", "levels": [2, 2], "when": "top == 0"},
+  {"shape": "cyl", "size": ["rp * 0.75", 0.004, "rp * 0.75"], "at": ["-w / 2 + 0.05 + (w - 0.1) * (i % nf + 0.5) / nf", "yk + 0.1 + hp * 0.56", "-d / 2 + 0.05 + (d - 0.1) * (floor(i / nf) + 0.5) / nd"], "count": "nf * nd", "material": "shadow_gap", "levels": [0, 1], "when": "top == 0"},
+  {"shape": "box", "size": [0.11, "hp - 0.03", 0.11], "at": ["-w / 2 + 0.13 + (w - 0.26) * floor(i / 2) / nf", "yk + 0.11", "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.13)"], "count": "(nf + 1) * 2", "joined": true, "grain": "z", "material": "body", "levels": [0, 2], "when": "top == 1"},
+  {"shape": "box", "size": ["w - 0.36", 0.012, "d - 0.36"], "at": [0, "yk + 0.115", 0], "material": "shadow_gap", "levels": [0, 1], "when": "top == 1"},
+  {"shape": "box", "size": ["w", 0.06, "d"], "at": [0, "yk + hp + 0.07", 0], "round": 0.01, "material": "stone", "levels": [0, 2], "when": "top == 1"},
+  {"shape": "box", "size": ["w - 0.02", 0.03, "d - 0.02"], "at": [0, "yk + hp + 0.13", 0], "taper": 0.8, "turn": [180, 0, 0], "hide": ["top"], "material": "stone", "levels": [0, 2], "when": "top == 1"},
+  {"shape": "box", "size": ["w - 0.4", 0.03, "d - 0.4"], "at": [0, "yk + 0.11", 0], "material": "shadow_gap", "levels": [0, 1], "when": "top == 2"},
+  {"shape": "box", "size": [0.03, "hp - 0.1", 0.004], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.19)", "yk + 0.1", "(i < 2 ? -1 : 1) * (d / 2 - 0.17)"], "count": 4, "material": "pot", "levels": [0, 1], "when": "top == 2"},
+  {"shape": "box", "size": ["w - 0.4", "hp - 0.12", 0.004], "at": [0, "yk + 0.11", "(i == 0 ? -1 : 1) * (d / 2 - 0.175)"], "count": 2, "material": "screen_mesh", "levels": [0, 1], "when": "top == 2"},
+  {"shape": "box", "size": [0.004, "hp - 0.12", "d - 0.36"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.175)", "yk + 0.11", 0], "count": 2, "material": "screen_mesh", "levels": [0, 1], "when": "top == 2"},
+  {"shape": "box", "size": ["w - 0.16", 0.02, "d - 0.16"], "at": [0, "yk + hp - 0.02", 0], "round": 0.003, "material": "pot", "levels": [0, 2], "when": "top == 2"},
+  {"shape": "box", "size": ["w - 0.17", 0.12, "d - 0.17"], "at": [0, "yk + hp", 0], "taper": 0.25, "turn": [180, 0, 0], "hide": ["top"], "material": "pot", "levels": [0, 2], "when": "top == 2"},
+  {"shape": "box", "size": ["sw + 0.03", 0.16, 0.012], "at": ["0", 0, "(0) + (i == 0 ? -1 : 1) * ((sd + 0.03) - (0.012)) / 2"], "count": 2, "material": "galvanised", "levels": [0, 1], "when": "!base_on"},
+  {"shape": "box", "size": [0.012, 0.16, "(sd + 0.03) - 2 * (0.012)"], "at": ["(0) + (i == 0 ? -1 : 1) * ((sw + 0.03) - (0.012)) / 2", 0, "0"], "count": 2, "hide": ["front", "back"], "material": "galvanised", "levels": [0, 1], "when": "!base_on"},
+  {"shape": "box", "size": ["sw + 0.14", 0.006, 0.07], "at": ["0", 0, "(0) + (i == 0 ? -1 : 1) * ((sd + 0.14) - (0.07)) / 2"], "count": 2, "material": "galvanised", "levels": [0, 1], "when": "!base_on"},
+  {"shape": "box", "size": [0.07, 0.006, "(sd + 0.14) - 2 * (0.07)"], "at": ["(0) + (i == 0 ? -1 : 1) * ((sw + 0.14) - (0.07)) / 2", 0, "0"], "count": 2, "hide": ["front", "back"], "material": "galvanised", "levels": [0, 1], "when": "!base_on"}
+ ],
+ "anchors": [
+  {"id": "smoke", "kind": "surface", "at": [0, "h", 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "flues", "name": {"pt": "Dutos", "en": "Flues"}, "is": "nf * (top == 0 ? nd : 1)", "unit": "count"}
+ ]
+}

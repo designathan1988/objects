@@ -1,0 +1,79 @@
+{
+ "id": "dormer",
+ "name": {"pt": "Água-furtada", "en": "Dormer"},
+ "group": "build.roof_gear",
+ "place": "roof",
+ "source": "Medidas de mercado: água-furtada de 1,00 a 2,40 m de frente, janela de 60 cm a 1,60 m, telhado de 35 a 60 graus que a recebe, beiral de 10 cm, rufo de 10 cm nas laterais",
+ "box": ["w", "h", "d"],
+ "over": 0.06,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.95, "max": 5, "step": 0.001, "default": 1.6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.8, "max": 4, "step": 0.001, "default": 1.4, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.2, "max": 3.4, "step": 0.001, "default": 1.8, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "form", "name": {"pt": "Telhado", "en": "Roof"}, "type": "choice", "default": "gable", "options": [{"id": "gable", "name": {"pt": "Duas águas", "en": "Gable"}}, {"id": "shed", "name": {"pt": "Uma água", "en": "Shed"}}, {"id": "arch", "name": {"pt": "Em arco", "en": "Arched"}}]},
+  {"id": "bars", "name": {"pt": "Travessas no vidro", "en": "Glazing bars"}, "type": "count", "unit": "count", "min": 0, "max": 3, "step": 1, "default": 1},
+  {"id": "body", "name": {"pt": "Frente e lados", "en": "Front and cheeks"}, "type": "material", "kinds": ["wall", "masonry", "stone"], "default": "wall_render"},
+  {"id": "tile", "name": {"pt": "Cobertura", "en": "Covering"}, "type": "material", "kinds": ["roofing", "sheet", "metal"], "default": "roof_slate"},
+  {"id": "wood", "name": {"pt": "Janela e testeira", "en": "Window and fascia"}, "type": "material", "kinds": ["wood", "paint"], "default": "painted_white"},
+  {"id": "glass", "name": {"pt": "Vidro", "en": "Glass"}, "type": "material", "kinds": ["glass"], "default": "glass_smoke"}
+ ],
+ "let": [
+  {"id": "zf", "is": "d / 2 - 0.12"},
+  {"id": "wb", "is": "w - 0.2"},
+  {"id": "yt", "is": "h - 0.05"},
+  {"id": "cp", "is": "(zf + d / 2) / yt"},
+  {"id": "pit", "is": "atan2(1, cp)"},
+  {"id": "rs", "is": "form == 0 ? min(w * 0.34, h * 0.42) : form == 1 ? min(d * 0.27, h * 0.25) : min(w * 0.4, h * 0.42)"},
+  {"id": "g", "is": "form == 1 ? atan2(rs, d - 0.03) : atan2(rs, w / 2)"},
+  {"id": "sl", "is": "form == 1 ? sqrt(rs * rs + (d - 0.03) * (d - 0.03)) : sqrt(rs * rs + w * w / 4)"},
+  {"id": "ra", "is": "(w * w / 4 + rs * rs) / (2 * rs)"},
+  {"id": "yc", "is": "yt - ra"},
+  {"id": "ha", "is": "atan2(w / 2, ra - rs)"},
+  {"id": "hw", "is": "form == 0 ? yt - 0.05 / cos(g) - wb / 2 * tan(g) : form == 1 ? yt - rs - 0.055 + 0.12 * tan(g) : yc + sqrt((ra - 0.05) * (ra - 0.05) - wb * wb / 4)"},
+  {"id": "ww", "is": "wb - 0.34"},
+  {"id": "ys", "is": "min(0.3, h * 0.17)"},
+  {"id": "yw", "is": "form == 1 ? hw - 0.16 : hw - 0.03"},
+  {"id": "nl", "is": "max(2, 2 * round(ww / 1.2))"},
+  {"id": "lw", "is": "(ww - 0.06) / nl"},
+  {"id": "lh", "is": "yw - ys - 0.06"},
+  {"id": "lf", "is": "(form == 1 ? h - 0.24 : hw) / sin(pit) - 0.09"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": [0.08], "points": [["-wb / 2", 0], ["wb / 2", 0], ["wb / 2", "hw"], [0, "hw + wb / 2 * tan(g)"], ["-wb / 2", "hw"]], "at": [0, 0, "zf - 0.04"], "holes": [[["-ww / 2", "ys"], ["ww / 2", "ys"], ["ww / 2", "yw"], ["-ww / 2", "yw"]]], "when": "form == 0", "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.08], "points": [["-wb / 2", 0], ["wb / 2", 0], ["wb / 2", "hw"], ["-wb / 2", "hw"]], "at": [0, 0, "zf - 0.04"], "holes": [[["-ww / 2", "ys"], ["ww / 2", "ys"], ["ww / 2", "yw"], ["-ww / 2", "yw"]]], "when": "form == 1", "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.08], "points": [["-wb / 2", 0], ["wb / 2", 0], ["wb / 2", "hw", 0, "yc + ra - 0.05 - hw"], ["-wb / 2", "hw"]], "at": [0, 0, "zf - 0.04"], "holes": [[["-ww / 2", "ys"], ["ww / 2", "ys"], ["ww / 2", "yw"], ["-ww / 2", "yw"]]], "when": "form == 2", "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.06], "points": [["zf - 0.08", "0.08 / cp"], ["zf - 0.08", "hw"], ["form == 1 ? -d / 2 + 0.03 : (zf - (hw) * cp)", "form == 1 ? h - 0.12 : hw"]], "at": ["(i == 0 ? -1 : 1) * (wb / 2 - 0.03)", 0, 0], "turn": [0, -90, 0], "count": 2, "joined": true, "grain": "z", "material": "body", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.01], "points": [["-wb / 2 + 0.061", "0.1 / cos(pit)"], ["wb / 2 - 0.061", "0.1 / cos(pit)"], ["wb / 2 - 0.061", "(form == 1 ? h - 0.14 : hw - 0.01) / sin(pit)"], [0, "(form == 1 ? h - 0.139 : h - 0.18) / sin(pit)"], ["-wb / 2 + 0.061", "(form == 1 ? h - 0.14 : hw - 0.01) / sin(pit)"]], "at": [0, 0, "zf + 0.012"], "turn": ["pit - 90", 0, 0], "material": "well", "levels": [0, 2]},
+  {"shape": "box", "size": [0.05, 0.05, "lf"], "at": ["(i == 0 ? -1 : 1) * (wb / 2 + 0.018)", "(0.07 + lf / 2) * sin(pit) - 0.025", "zf - (0.07 + lf / 2) * cos(pit)"], "count": 2, "turn": ["pit", 0, 0], "grain": "z", "material": "galvanised", "levels": [0, 1]},
+  {"shape": "box", "size": ["wb + 0.09", 0.1, 0.006], "at": [0, 0, "zf + 0.004"], "material": "galvanised", "levels": [0, 1]},
+  {"shape": "prism", "size": ["0.05"], "points": [["-d / 2 + 0.03", 0], ["-(zf - (yt - rs) * cp)", 0], ["d / 2", "sl"], ["-d / 2 + 0.03", "sl"]], "at": ["(w / 2) - sin(90) * (0.05) / 2 * sin(g)", "(yt - rs) - (0.05) / 2 * cos(g)", "(0) - cos(90) * (0.05) / 2 * sin(g)"], "turn": ["(g) - 90", "90", 0], "fit": true, "material": "tile", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "prism", "size": ["0.05"], "points": [["(zf - (yt - rs) * cp)", 0], ["d / 2 - 0.03", 0], ["d / 2 - 0.03", "sl"], ["-d / 2", "sl"]], "at": ["(-w / 2) - sin(-90) * (0.05) / 2 * sin(g)", "(yt - rs) - (0.05) / 2 * cos(g)", "(0) - cos(-90) * (0.05) / 2 * sin(g)"], "turn": ["(g) - 90", "-90", 0], "fit": true, "material": "tile", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "prism", "size": [0.03], "points": [["w / 2 + 0.005", "yt - rs + 0.01"], [0, "yt + 0.014"], ["-w / 2 - 0.005", "yt - rs + 0.01"], ["-w / 2 - 0.005", "yt - rs - 0.13"], [0, "yt - 0.126"], ["w / 2 + 0.005", "yt - rs - 0.13"]], "at": [0, 0, "d / 2 - 0.0145"], "round": 0.003, "material": "wood", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "tube", "path": [[0, 0, "d / 2 - 0.02"], [0, 0, "-d / 2"]], "at": [0, "h - 0.05", 0], "radius": 0.045, "material": "tile", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "cyl", "size": ["rs * 0.16", 0.02, "rs * 0.16"], "at": [0, "yt - rs * 0.5 - 0.01", "zf + 0.006"], "turn": [90, 0, 0], "when": "(rs > 0.5) && (form == 0)", "round": 0.004, "material": "wood", "levels": [0, 1]},
+  {"shape": "prism", "size": ["0.05"], "points": [["-(w) / 2", 0], ["(w) / 2", 0], ["(w) / 2", "sl"], ["-(w) / 2", "sl"]], "at": ["(0) - sin(0) * (0.05) / 2 * sin(g)", "(yt - rs) - (0.05) / 2 * cos(g)", "(d / 2 - 0.03) - cos(0) * (0.05) / 2 * sin(g)"], "turn": ["(g) - 90", "0", 0], "fit": true, "material": "tile", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["w + 0.01", 0.14, 0.03], "at": [0, "yt - rs - 0.128", "d / 2 - 0.015"], "round": 0.003, "material": "wood", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": [0.025, 0.12, "sl"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.0135)", "yt - rs / 2 - 0.055 - 0.06 * cos(g) - 0.06 * (1 - cos(g))", "-0.015 - 0.06 * sin(g)"], "count": 2, "turn": ["g", 0, 0], "round": 0.003, "grain": "z", "material": "wood", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "sheet", "let": [{"id": "rc", "is": "ra - 0.02"}, {"id": "x0", "is": "rc * sin(ha * (i / 6 - 1))"}, {"id": "y0", "is": "yc + rc * cos(ha * (i / 6 - 1))"}, {"id": "x1", "is": "rc * sin(ha * ((i + 1) / 6 - 1))"}, {"id": "y1", "is": "yc + rc * cos(ha * ((i + 1) / 6 - 1))"}], "size": [0.05], "points": [["x0", "y0", "d / 2 - 0.03"], ["x0", "y0", "zf - y0 * cp"], ["x1", "y1", "zf - y1 * cp"], ["x1", "y1", "d / 2 - 0.03"]], "at": [0, 0, 0], "flat": true, "count": 12, "material": "tile", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "prism", "size": [0.03], "points": [["w / 2", "yt - rs", 0, "rs + 0.012"], ["-w / 2", "yt - rs"], ["-w / 2 + 0.07", "yt - rs", 0, "0.075 - rs"], ["w / 2 - 0.07", "yt - rs"]], "at": [0, 0, "d / 2 - 0.0145"], "material": "wood", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "box", "size": ["ww + 0.14", 0.07, 0.03], "at": [0, "yw", "zf + 0.012"], "round": 0.003, "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": [0.07, "yw - ys", 0.03], "at": ["(i == 0 ? -1 : 1) * (ww / 2 + 0.035)", "ys", "zf + 0.012"], "count": 2, "round": 0.003, "grain": "y", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["ww + 0.2", 0.045, 0.14], "at": [0, "ys - 0.045", "zf + 0.01"], "round": 0.006, "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["ww", 0.03, 0.07], "at": [0, "i == 0 ? ys : yw - 0.03", "zf - 0.045"], "count": 2, "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": [0.03, "yw - ys - 0.06", 0.07], "at": ["(i == 0 ? -1 : 1) * (ww / 2 - 0.015)", "ys + 0.03", "zf - 0.045"], "count": 2, "grain": "y", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["lw - 0.08", "lh - 0.08", 0.006], "at": ["-ww / 2 + 0.03 + lw * (i + 0.5)", "ys + 0.07", "zf - 0.035"], "count": "nl", "hide": ["left", "right", "top", "bottom"], "moves": "leaf", "material": "glass", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 4)"}, {"id": "q", "is": "i % 4"}, {"id": "xk", "is": "-ww / 2 + 0.03 + lw * (k + 0.5)"}], "size": ["q < 2 ? 0.045 : lw - 0.094", "q < 2 ? lh - 0.004 : 0.05", 0.036], "at": ["xk + (q < 2 ? (q == 0 ? -1 : 1) * (lw / 2 - 0.0245) : 0)", "ys + 0.032 + (q == 3 ? lh - 0.054 : 0)", "zf - 0.035"], "count": "nl * 4", "round": 0.002, "moves": "leaf", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["lw - 0.094", 0.022, 0.024], "at": ["-ww / 2 + 0.03 + lw * (floor(i / bars) + 0.5)", "ys + 0.032 + lh * (i % bars + 1) / (bars + 1) - 0.011", "zf - 0.035"], "count": "bars > 0 ? nl * bars : 0", "moves": "leaf", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": [0.012, 0.09, 0.02], "at": ["-ww / 2 + 0.03 + lw * (i + (i % 2 == 0 ? 1 : 0)) + (i % 2 == 0 ? -0.022 : 0.022)", "ys + lh / 2 - 0.02", "zf - 0.063"], "count": "nl", "round": 0.003, "moves": "leaf", "material": "brass", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "leaf", "name": {"pt": "Janela", "en": "Window"}, "kind": "hinge", "axis": [0, 1, 0], "each": "nl", "at": ["-ww / 2 + 0.03 + lw * (i + (i % 2))", 0, "zf - 0.02"], "open": "i % 2 == 0 ? -100 : 100", "seconds": 1}
+ ],
+ "anchors": [
+  {"id": "latch", "kind": "hand", "at": [0, "ys + lh / 2", "zf - 0.1"], "face": 0}
+ ],
+ "facts": [
+  {"id": "pitch", "name": {"pt": "Inclinação do telhado que a recebe", "en": "Pitch of the roof it stands on"}, "is": "pit", "unit": "deg"},
+  {"id": "light", "name": {"pt": "Área de vidro", "en": "Glass area"}, "is": "nl * (lw - 0.09) * (lh - 0.09)", "unit": "m2"}
+ ]
+}

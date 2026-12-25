@@ -1,0 +1,59 @@
+{
+ "id": "vent",
+ "name": {"pt": "Ventilação", "en": "Roof vent"},
+ "group": "build.roof_gear",
+ "place": "roof",
+ "source": "Medidas de mercado: torre de ventilação com venezianas de 7 a 10 cm a 45 graus, pescoço de ganso de 15 a 50 cm de diâmetro, cogumelo de 20 a 80 cm; base de 15 a 30 cm acima da laje",
+ "box": ["w", "h", "d"],
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.3, "max": 3, "step": 0.001, "default": 1, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.3, "max": 3, "step": 0.001, "default": 1, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.4, "max": 3, "step": 0.001, "default": 1, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "form", "name": {"pt": "Forma", "en": "Shape"}, "type": "choice", "default": "louvre", "options": [{"id": "louvre", "name": {"pt": "Torre com venezianas", "en": "Louvred turret"}}, {"id": "goose", "name": {"pt": "Pescoço de ganso", "en": "Gooseneck"}}, {"id": "mushroom", "name": {"pt": "Cogumelo", "en": "Mushroom"}}]},
+  {"id": "blade", "name": {"pt": "Altura de cada lâmina", "en": "Blade height"}, "type": "length", "unit": "m", "min": 0.05, "max": 0.16, "step": 0.005, "default": 0.08, "when": "form == 0"},
+  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised"},
+  {"id": "body", "name": {"pt": "Base", "en": "Base"}, "type": "material", "kinds": ["wall", "masonry", "stone"], "default": "concrete_fair"}
+ ],
+ "let": [
+  {"id": "hb", "is": "clamp(h * 0.18, 0.1, 0.3)"},
+  {"id": "mx", "is": "max(1, round(w / 1.1))"},
+  {"id": "mz", "is": "max(1, round(d / 1.1))"},
+  {"id": "nb", "is": "max(2, floor((h - hb - 0.13) / blade))"},
+  {"id": "bp", "is": "(h - hb - 0.13) / nb"},
+  {"id": "s", "is": "min(min(min(w, d), (h - hb) * 1.5), hb / 0.17)"},
+  {"id": "bs", "is": "form == 1 ? s * 0.9 : min(w, d) * 0.8"},
+  {"id": "rp", "is": "s * 0.17"},
+  {"id": "bn", "is": "s * 0.24"},
+  {"id": "mg", "is": "min(0.06, s * 0.085)"},
+  {"id": "rm", "is": "min(min(w, d) / 2, (h - hb) * 0.9)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["form == 0 ? w - 0.1 : bs", "hb", "form == 0 ? d - 0.1 : bs"], "at": [0, 0, 0], "round": 0.008, "joined": true, "grain": "z", "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.06", 0.02, "d - 0.06"], "at": [0, "hb", 0], "round": 0.002, "material": "metal", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": ["w - 0.2", "h - hb - 0.12", "d - 0.2"], "at": [0, "hb + 0.02", 0], "hide": ["top", "bottom"], "material": "shadow_gap", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": [0.05, "h - hb - 0.1", 0.05], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.075)", "hb + 0.02", "(i < 2 ? -1 : 1) * (d / 2 - 0.075)"], "count": 4, "round": 0.003, "grain": "y", "material": "metal", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": [0.03, "h - hb - 0.1", 0.036], "at": ["-w / 2 + 0.075 + (w - 0.15) * (floor(i / 2) + 1) / mx", "hb + 0.02", "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.075)"], "count": "(mx - 1) * 2", "grain": "y", "material": "metal", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "box", "size": [0.036, "h - hb - 0.1", 0.03], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.075)", "hb + 0.02", "-d / 2 + 0.075 + (d - 0.15) * (floor(i / 2) + 1) / mz"], "count": "(mz - 1) * 2", "grain": "y", "material": "metal", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "box", "size": ["w - 0.2", 0.004, "bp * 1.15"], "at": [0, "hb + 0.03 + bp * (floor(i / 2) + 0.5)", "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.082)"], "count": "nb * 2", "turn": ["(i % 2 == 0 ? -1 : 1) * 48", 0, 0], "hide": ["left", "right"], "material": "metal", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "box", "size": ["bp * 1.15", 0.004, "d - 0.2"], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.082)", "hb + 0.03 + bp * (floor(i / 2) + 0.5)", 0], "count": "nb * 2", "turn": [0, 0, "(i % 2 == 0 ? -1 : 1) * -48"], "hide": ["front", "back"], "material": "metal", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "box", "size": ["w", 0.05, "d"], "at": [0, "h - 0.085", 0], "round": 0.004, "material": "metal", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": ["w - 0.05", 0.035, "d - 0.05"], "at": [0, "h - 0.035", 0], "taper": 0.6, "turn": [180, 0, 0], "hide": ["top"], "material": "metal", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "tube", "path": [[0, "hb", "-bn"], [0, "h - rp", "-bn"], [0, "h - rp", "bn"], [0, "h - rp - bn - s * 0.12", "bn"]], "at": [0, 0, 0], "radius": "rp", "bend": "bn * 0.96", "material": "metal", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["rp * 2 + 2 * mg", 0.012, "rp * 2 + 2 * mg"], "at": [0, "hb", "-bn"], "round": 0.002, "material": "metal", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "cyl", "size": ["rp + 0.02", 0.05, "rp + 0.02"], "at": [0, "hb + 0.012", "-bn"], "round": 0.004, "material": "metal", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "lathe", "points": [["rp + 0.001", 0], ["rp + 0.022", 0], ["rp + 0.022", 0.012], ["rp + 0.001", 0.012]], "at": [0, "h - rp - bn - s * 0.12 - 0.002", "bn"], "material": "metal", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "lathe", "points": [["rp + 0.001", 0], ["rp + 0.02", 0], ["rp + 0.02", 0.01], ["rp + 0.001", 0.01]], "at": [0, "h - rp - bn - 0.012", "-bn"], "material": "metal", "levels": [0, 0], "when": "form == 1"},
+  {"shape": "cyl", "size": ["rp * 0.96", 0.004, "rp * 0.96"], "at": [0, "h - rp - bn - s * 0.12 - 0.006", "bn"], "material": "shadow_gap", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "cyl", "size": [0.008, 0.01, 0.008], "at": ["(rp + mg * 0.7) * (i % 2 == 0 ? -1 : 1)", "hb + 0.012", "-bn + (rp + mg * 0.7) * (i < 2 ? -1 : 1)"], "count": 4, "material": "steel", "levels": [0, 0], "when": "form == 1"},
+  {"shape": "cyl", "size": ["rm * 0.55", "h - hb - rm * 0.5", "rm * 0.55"], "at": [0, "hb", 0], "material": "metal", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "box", "size": ["rm * 1.1 + 0.1", 0.012, "rm * 1.1 + 0.1"], "at": [0, "hb", 0], "round": 0.002, "material": "metal", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "lathe", "points": [["rm * 0.62", "-rm * 0.02"], ["rm - 0.006", 0], ["rm", 0.006], ["rm", 0.05], ["rm * 0.93", "rm * 0.2"], ["rm * 0.72", "rm * 0.36"], ["rm * 0.42", "rm * 0.46"], ["rm * 0.1", "rm * 0.5"], [0, "rm * 0.5"]], "at": [0, "h - rm * 0.5", 0], "material": "metal", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "cyl", "size": ["rm * 0.7", "rm * 0.18", "rm * 0.7"], "at": [0, "h - rm * 0.7", 0], "hide": ["top", "bottom"], "material": "screen_mesh", "levels": [0, 1], "when": "form == 2"},
+  {"shape": "box", "size": [0.012, "rm * 0.26", 0.03], "at": ["rm * 0.72 * cos(i * 45)", "h - rm * 0.76", "rm * 0.72 * sin(i * 45)"], "turn": [0, "-i * 45", 0], "count": 8, "material": "metal", "levels": [0, 1], "when": "form == 2"},
+  {"shape": "lathe", "points": [["rm * 0.55", 0], ["rm * 0.76", "rm * 0.05"], ["rm * 0.76", "rm * 0.05 + 0.02"], ["rm * 0.55", "rm * 0.05 + 0.01"]], "at": [0, "h - rm * 0.82", 0], "material": "metal", "levels": [0, 1], "when": "form == 2"}
+ ],
+ "facts": [
+  {"id": "air", "name": {"pt": "Área de passagem", "en": "Free area"}, "is": "form == 0 ? (w + d) * 2 * (h - hb - 0.13) * 0.45 : form == 1 ? pi * rp * rp : pi * rm * rm * 0.3", "unit": "m2"}
+ ]
+}

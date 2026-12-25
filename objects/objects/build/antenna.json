@@ -1,0 +1,60 @@
+{
+ "id": "antenna",
+ "name": {"pt": "Antena de TV", "en": "TV antenna"},
+ "group": "build.roof_gear",
+ "place": "roof",
+ "source": "Medidas de mercado: antena UHF digital (470 a 698 MHz): elementos de 20 a 32 cm, barra de 60 cm a 1,60 m, 10 a 28 elementos; log-periódica com elementos de 15 a 90 cm; mastro de 1 a 2 polegadas",
+ "box": ["w", "h", "d"],
+ "over": 0.4,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura dos elementos", "en": "Element width"}, "type": "length", "unit": "m", "min": 0.3, "max": 1.6, "step": 0.001, "default": 0.62, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Comprimento da barra", "en": "Boom length"}, "type": "length", "unit": "m", "min": 0.5, "max": 3, "step": 0.001, "default": 1.2, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do mastro", "en": "Mast height"}, "type": "length", "unit": "m", "min": 0.8, "max": 6, "step": 0.001, "default": 2.4, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "form", "name": {"pt": "Tipo", "en": "Type"}, "type": "choice", "default": "yagi", "options": [{"id": "yagi", "name": {"pt": "Yagi com refletor em V", "en": "Yagi with a V reflector"}}, {"id": "log", "name": {"pt": "Log-periódica", "en": "Log-periodic"}}]},
+  {"id": "amp", "name": {"pt": "Amplificador", "en": "Amplifier"}, "type": "switch", "default": true},
+  {"id": "metal", "name": {"pt": "Elementos e barra", "en": "Elements and boom"}, "type": "material", "kinds": ["metal", "paint"], "default": "alu_natural"},
+  {"id": "pole", "name": {"pt": "Mastro e pés", "en": "Mast and feet"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised"}
+ ],
+ "let": [
+  {"id": "yb", "is": "h - 0.12 - (form == 0 ? 0.17 : 0)"},
+  {"id": "nb", "is": "form == 0 ? max(4, round((d - 0.3) / 0.075)) : max(6, round(d / 0.09))"},
+  {"id": "zm", "is": "-d * 0.08"},
+  {"id": "np", "is": "max(1, ceil(h / 2.2))"},
+  {"id": "ht", "is": "clamp(h * 0.3, 0.3, 1.1)"},
+  {"id": "rt", "is": "clamp(h * 0.12, 0.14, 0.36)"}
+ ],
+ "parts": [
+  {"shape": "tube", "path": [[0, 0, "-d / 2 + 0.03"], [0, 0, "d / 2"]], "at": [0, "yb", 0], "radius": 0.011, "section": "square", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.026, 0.026, 0.012], "at": [0, "yb - 0.013", "d / 2"], "material": "gasket", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.0045, "w * (0.62 - 0.2 * i / nb)", 0.0045], "at": [0, "(yb + 0.016) - (w * (0.62 - 0.2 * i / nb)) / 2", "-d / 2 + 0.3 + (d - 0.33) * i / (nb - 1)"], "turn": [0, 0, 90], "count": "nb", "material": "metal", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": [0.018, 0.024, 0.014], "at": [0, "yb + 0.004", "-d / 2 + 0.3 + (d - 0.33) * i / (nb - 1)"], "count": "nb", "material": "gasket", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "tube", "path": [["-w * 0.36", 0.03, 0], ["w * 0.36", 0.03, 0], ["w * 0.36", 0.09, 0], ["-w * 0.36", 0.09, 0], ["-w * 0.36", 0.03, 0]], "at": [0, "yb", "-d / 2 + 0.22"], "radius": 0.006, "bend": 0.028, "material": "metal", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": [0.07, 0.08, 0.05], "at": [0, "yb + 0.012", "-d / 2 + 0.22"], "round": 0.005, "material": "gasket", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "cyl", "size": [0.0045, "w", 0.0045], "at": [0, "(yb + (i % 2 == 0 ? -1 : 1) * (0.05 + 0.055 * floor(i / 2))) - (w) / 2", "-d / 2 + 0.11 + 0.032 * floor(i / 2)"], "turn": [0, 0, 90], "count": 10, "material": "metal", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "tube", "let": [{"id": "xs", "is": "(i == 0 ? -1 : 1) * w * 0.28"}], "path": [["xs", "yb", "-d / 2 + 0.08"], ["xs", "yb + 0.29", "-d / 2 + 0.25"]], "at": [0, 0, 0], "radius": 0.007, "section": "square", "count": 2, "material": "metal", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "tube", "let": [{"id": "xs", "is": "(i == 0 ? -1 : 1) * w * 0.28"}], "path": [["xs", "yb", "-d / 2 + 0.08"], ["xs", "yb - 0.29", "-d / 2 + 0.25"]], "at": [0, 0, 0], "radius": 0.007, "section": "square", "count": 2, "material": "metal", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "cyl", "size": [0.008, "w * 0.6", 0.008], "at": [0, "(yb) - (w * 0.6) / 2", "-d / 2 + 0.08"], "turn": [0, 0, 90], "material": "metal", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "tube", "path": [[0, 0, "-d / 2 + 0.03"], [0, 0, "d / 2"]], "at": [0, "yb + 0.045", 0], "radius": 0.009, "section": "square", "material": "metal", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "cyl", "let": [{"id": "k", "is": "floor(i / 2)"}, {"id": "u", "is": "1 - (1 - k / (nb - 1)) * (0.6 + 0.4 * (1 - k / (nb - 1)))"}], "size": [0.005, "w * (1 - 0.72 * u) / 2", 0.005], "at": ["(i % 2 == 0 ? -1 : 1) * (floor(i / 2) % 2 == 0 ? 1 : -1) * w * (1 - 0.72 * u) / 4", "(yb + (i % 2 == 0 ? 0 : 0.045)) - (w * (1 - 0.72 * u) / 2) / 2", "-d / 2 + 0.05 + (d - 0.08) * u"], "turn": [0, 0, 90], "count": "nb * 2", "material": "metal", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": [0.03, 0.09, 0.02], "at": [0, "yb - 0.02", "-d / 2 + 0.03 + (d - 0.06) * i"], "count": 2, "round": 0.003, "material": "gasket", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "cyl", "size": ["0.024 - 0.004 * i", "h / np + (i < np - 1 ? 0.12 : 0)", "0.024 - 0.004 * i"], "at": [0, "0.01 + (h - 0.01) * i / np", "zm"], "count": "np", "material": "pole", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["0.03 - 0.004 * i", 0.04, "0.03 - 0.004 * i"], "at": [0, "(h - 0.01) * (i + 1) / np + 0.08", "zm"], "count": "np - 1", "round": 0.004, "material": "pole", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.021, 0.02, 0.021], "at": [0, "h - 0.02", "zm"], "material": "gasket", "levels": [0, 0]},
+  {"shape": "box", "size": [0.06, 0.08, 0.06], "at": [0, "yb - 0.045", "zm"], "round": 0.004, "material": "pole", "levels": [0, 1]},
+  {"shape": "box", "size": [0.012, 0.012, 0.09], "at": [0.036, "yb - 0.03 + 0.04 * i", "zm"], "count": 2, "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": [0.09, 0.12, 0.05], "at": [0, "min(yb - 0.4, h * 0.62)", "zm - 0.052"], "round": 0.006, "material": "alu_white", "levels": [0, 1], "when": "amp"},
+  {"shape": "box", "size": [0.07, 0.004, 0.003], "at": [0, "min(yb - 0.4, h * 0.62) + 0.03 + 0.03 * i", "zm - 0.078"], "count": 3, "material": "shadow_gap", "levels": [0, 0], "when": "amp"},
+  {"shape": "tube", "path": [[0.012, "yb - 0.01", "-d / 2 + 0.24"], [0.012, "yb - 0.05", "-d / 2 + 0.3"], [0.012, "yb - 0.09", "zm - 0.03"], [0.012, 0.03, "zm - 0.03"], [0.012, 0.012, "zm - 0.2"]], "at": [0, 0, 0], "radius": 0.0035, "bend": 0.03, "material": "gasket", "levels": [0, 1]},
+  {"shape": "tube", "path": [[0.02, "ht", 0], ["rt", 0.02, 0]], "at": [0, 0, "zm"], "radius": 0.012, "turn": [0, "i * 120 + 30", 0], "count": 3, "material": "pole", "levels": [0, 2]},
+  {"shape": "box", "size": [0.08, 0.01, 0.08], "at": ["rt * cos(i * 120 + 30)", 0, "zm - rt * sin(i * 120 + 30)"], "turn": [0, "i * 120 + 30", 0], "count": 3, "material": "pole", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0.025, 0], [0.04, 0], [0.04, 0.05], [0.025, 0.05]], "at": [0, "ht - 0.03", "zm"], "material": "pole", "levels": [0, 1]},
+  {"shape": "box", "size": [0.12, 0.01, 0.12], "at": [0, 0, "zm"], "material": "pole", "levels": [0, 1]}
+ ],
+ "anchors": [
+  {"id": "cable", "kind": "power", "at": [0.012, 0.02, "zm - 0.2"], "face": 180}
+ ],
+ "facts": [
+  {"id": "elements", "name": {"pt": "Elementos", "en": "Elements"}, "is": "form == 0 ? nb + 11 : nb", "unit": "count"}
+ ]
+}

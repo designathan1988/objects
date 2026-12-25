@@ -1,0 +1,59 @@
+{
+ "id": "solar",
+ "name": {"pt": "Painéis solares", "en": "Solar panels"},
+ "group": "build.roof_gear",
+ "place": "roof",
+ "source": "Medidas de mercado: módulo de 72 a 144 células com 1,00 a 1,15 m por 2,00 a 2,28 m e 35 mm de moldura; inclinação de 5 a 25 graus; 0,21 kWp por m2; corredor de 60 cm entre fileiras",
+ "box": ["w", "h", "d"],
+ "over": 0.045,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.9, "max": 14, "step": 0.001, "default": 3, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 1, "max": 12, "step": 0.001, "default": 2, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura no ponto mais alto", "en": "Height at the highest point"}, "type": "length", "unit": "m", "min": 0.24, "max": 2.4, "step": 0.001, "default": 0.3, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "arr", "name": {"pt": "Arranjo", "en": "Arrangement"}, "type": "choice", "default": "one", "options": [{"id": "one", "name": {"pt": "Um só plano", "en": "One plane"}}, {"id": "rows", "name": {"pt": "Fileiras com corredor", "en": "Rows with aisles"}}]},
+  {"id": "base", "name": {"pt": "Apoio", "en": "Support"}, "type": "choice", "default": "ballast", "options": [{"id": "ballast", "name": {"pt": "Lastro de concreto", "en": "Concrete ballast"}}, {"id": "bolted", "name": {"pt": "Chapas fixadas", "en": "Bolted plates"}}]},
+  {"id": "cell", "name": {"pt": "Células", "en": "Cells"}, "type": "material", "kinds": ["solar"], "default": "solar_blue"},
+  {"id": "metal", "name": {"pt": "Moldura e estrutura", "en": "Frame and structure"}, "type": "material", "kinds": ["metal", "paint"], "default": "alu_natural"}
+ ],
+ "let": [
+  {"id": "nk", "is": "arr == 0 ? 1 : max(1, round((d + 0.6) / 2.7))"},
+  {"id": "rr", "is": "(d - (nk - 1) * 0.6) / nk"},
+  {"id": "tl", "is": "atan2(h - 0.14, rr)"},
+  {"id": "sr", "is": "rr / cos(tl)"},
+  {"id": "ym", "is": "(h + 0.14) / 2"},
+  {"id": "nc", "is": "max(1, round(w / 1.1))"},
+  {"id": "mw", "is": "w / nc"},
+  {"id": "nm", "is": "max(1, round(sr / 2.1))"},
+  {"id": "ml", "is": "sr / nm"},
+  {"id": "nl", "is": "max(2, round(w / 1.5) + 1)"},
+  {"id": "fine", "is": "nc * nm * nk < 40"}
+ ],
+ "parts": [
+  {"shape": "box", "let": [{"id": "q", "is": "i % (nc * nm)"}, {"id": "zt", "is": "d / 2 - rr / 2 - floor(i / (nc * nm)) * (rr + 0.6)"}], "size": ["mw - 0.02", 0.035, "ml - 0.02"], "at": ["-w / 2 + mw * (q % nc + 0.5)", "(ym + (-0.0175) * cos(tl) + (-sr / 2 + ml * (floor(q / nc) + 0.5)) * sin(tl)) - (0.035) / 2", "zt + (-0.0175) * sin(tl) - (-sr / 2 + ml * (floor(q / nc) + 0.5)) * cos(tl)"], "turn": ["tl", 0, 0], "count": "nc * nm * nk", "round": "nc * nm * nk > 12 ? 0 : 0.002", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "q", "is": "i % (nc * nm)"}, {"id": "zt", "is": "d / 2 - rr / 2 - floor(i / (nc * nm)) * (rr + 0.6)"}], "size": ["mw - 0.046", 0.004, "ml - 0.046"], "at": ["-w / 2 + mw * (q % nc + 0.5)", "(ym + (-0.0005) * cos(tl) + (-sr / 2 + ml * (floor(q / nc) + 0.5)) * sin(tl)) - (0.004) / 2", "zt + (-0.0005) * sin(tl) - (-sr / 2 + ml * (floor(q / nc) + 0.5)) * cos(tl)"], "turn": ["tl", 0, 0], "count": "nc * nm * nk", "hide": ["bottom", "left", "right", "front", "back"], "material": "cell", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "zt", "is": "d / 2 - rr / 2 - i * (rr + 0.6)"}], "size": ["w - 0.02", 0.035, "sr - 0.02"], "at": [0, "(ym + (-0.0175) * cos(tl) + (0) * sin(tl)) - (0.035) / 2", "zt + (-0.0175) * sin(tl) - (0) * cos(tl)"], "turn": ["tl", 0, 0], "count": "nk", "hide": ["bottom"], "material": "cell", "levels": [2, 2]},
+  {"shape": "box", "let": [{"id": "q", "is": "i % (nc - 1 > 0 ? nc - 1 : 1)"}, {"id": "zt", "is": "d / 2 - rr / 2 - floor(i / (nc - 1 > 0 ? nc - 1 : 1)) * (rr + 0.6)"}], "size": [0.021, 0.02, "sr - 0.03"], "at": ["-w / 2 + mw * (q + 1)", "(ym + (-0.0085) * cos(tl) + (0) * sin(tl)) - (0.02) / 2", "zt + (-0.0085) * sin(tl) - (0) * cos(tl)"], "turn": ["tl", 0, 0], "count": "(nc - 1) * nk", "hide": ["bottom"], "material": "gasket", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "q", "is": "i % (nm - 1 > 0 ? nm - 1 : 1)"}, {"id": "zt", "is": "d / 2 - rr / 2 - floor(i / (nm - 1 > 0 ? nm - 1 : 1)) * (rr + 0.6)"}], "size": ["w - 0.03", 0.02, 0.021], "at": [0, "(ym + (-0.0085) * cos(tl) + (-sr / 2 + ml * (q + 1)) * sin(tl)) - (0.02) / 2", "zt + (-0.0085) * sin(tl) - (-sr / 2 + ml * (q + 1)) * cos(tl)"], "turn": ["tl", 0, 0], "count": "(nm - 1) * nk", "hide": ["bottom"], "material": "gasket", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "q", "is": "i % (nc * 5)"}, {"id": "zt", "is": "d / 2 - rr / 2 - floor(i / (nc * 5)) * (rr + 0.6)"}], "size": [0.003, 0.001, "sr - 0.07"], "at": ["-w / 2 + mw * floor(q / 5) + 0.023 + (mw - 0.046) * (q % 5 + 1) / 6", "(ym + (0.002) * cos(tl) + (0) * sin(tl)) - (0.001) / 2", "zt + (0.002) * sin(tl) - (0) * cos(tl)"], "turn": ["tl", 0, 0], "count": "fine ? nc * 5 * nk : 0", "hide": ["bottom", "left", "right", "front", "back"], "material": "alu_natural", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "q", "is": "i % (nm * 12)"}, {"id": "zt", "is": "d / 2 - rr / 2 - floor(i / (nm * 12)) * (rr + 0.6)"}], "size": ["w - 0.07", 0.001, "q % 12 == 5 ? 0.014 : 0.003"], "at": [0, "(ym + (0.002) * cos(tl) + (-sr / 2 + ml * floor(q / 12) + 0.023 + (ml - 0.046) * (q % 12 + 1) / 12) * sin(tl)) - (0.001) / 2", "zt + (0.002) * sin(tl) - (-sr / 2 + ml * floor(q / 12) + 0.023 + (ml - 0.046) * (q % 12 + 1) / 12) * cos(tl)"], "turn": ["tl", 0, 0], "count": "fine ? nm * 12 * nk : 0", "when": "q % 12 < 11", "hide": ["bottom", "left", "right", "front", "back"], "material": "alu_natural", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "q", "is": "i % ((nc + 1) * nm * 2)"}, {"id": "zt", "is": "d / 2 - rr / 2 - floor(i / ((nc + 1) * nm * 2)) * (rr + 0.6)"}], "size": [0.05, 0.006, 0.04], "at": ["-w / 2 + mw * floor(q / (nm * 2)) + (floor(q / (nm * 2)) == 0 ? 0.03 : floor(q / (nm * 2)) == nc ? -0.03 : 0)", "(ym + (0.005) * cos(tl) + (-sr / 2 + ml * (floor(q % (nm * 2) / 2) + 0.5) + (q % 2 == 0 ? -1 : 1) * ml * 0.27) * sin(tl)) - (0.006) / 2", "zt + (0.005) * sin(tl) - (-sr / 2 + ml * (floor(q % (nm * 2) / 2) + 0.5) + (q % 2 == 0 ? -1 : 1) * ml * 0.27) * cos(tl)"], "turn": ["tl", 0, 0], "count": "nc * nm * nk > 24 ? 0 : (nc + 1) * nm * 2 * nk", "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "q", "is": "i % (nm * 2)"}, {"id": "zt", "is": "d / 2 - rr / 2 - floor(i / (nm * 2)) * (rr + 0.6)"}], "size": ["w + 0.02", 0.034, 0.04], "at": [0, "(ym + (-0.053) * cos(tl) + (-sr / 2 + ml * (floor(q / 2) + 0.5) + (q % 2 == 0 ? -1 : 1) * ml * 0.27) * sin(tl)) - (0.034) / 2", "zt + (-0.053) * sin(tl) - (-sr / 2 + ml * (floor(q / 2) + 0.5) + (q % 2 == 0 ? -1 : 1) * ml * 0.27) * cos(tl)"], "turn": ["tl", 0, 0], "count": "nm * 2 * nk", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "q", "is": "i % (nl)"}, {"id": "zt", "is": "d / 2 - rr / 2 - floor(i / (nl)) * (rr + 0.6)"}], "size": [0.04, 0.03, "sr * 0.86"], "at": ["-w / 2 + 0.14 + (w - 0.28) * q / (nl - 1)", "(ym + (-0.086) * cos(tl) + (0) * sin(tl)) - (0.03) / 2", "zt + (-0.086) * sin(tl) - (0) * cos(tl)"], "turn": ["tl", 0, 0], "count": "nl * nk", "grain": "z", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "q", "is": "i % (nl)"}, {"id": "zt", "is": "d / 2 - rr / 2 - floor(i / (nl)) * (rr + 0.6)"}], "size": [0.05, 0.025, "rr * 0.92"], "at": ["-w / 2 + 0.14 + (w - 0.28) * q / (nl - 1)", 0.004, "zt"], "count": "nl * nk", "grain": "z", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "q", "is": "i % (nl * 2)"}, {"id": "zt", "is": "d / 2 - rr / 2 - floor(i / (nl * 2)) * (rr + 0.6)"}, {"id": "s", "is": "(q % 2 == 0 ? -1 : 1) * sr * 0.36"}], "size": [0.036, "max(0.01, ym + s * sin(tl) - 0.1 / cos(tl) - 0.026)", 0.036], "at": ["-w / 2 + 0.14 + (w - 0.28) * floor(q / 2) / (nl - 1)", 0.028, "zt - s * cos(tl) - 0.1 * sin(tl)"], "count": "nl * 2 * nk", "hide": ["top", "bottom"], "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "q", "is": "i % (nl)"}, {"id": "zt", "is": "d / 2 - rr / 2 - floor(i / (nl)) * (rr + 0.6)"}, {"id": "xl", "is": "-w / 2 + 0.17 + (w - 0.28) * q / (nl - 1)"}], "path": [["xl", 0.035, "zt + rr * 0.06"], ["xl", "(ym + sr * 0.36 * sin(tl) - 0.1 / cos(tl)) * 0.72", "zt - sr * 0.36 * cos(tl) - 0.1 * sin(tl)"]], "at": [0, 0, 0], "radius": 0.013, "section": "square", "count": "h > 0.8 ? nl * nk : 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "q", "is": "i % (nl * 2)"}, {"id": "zt", "is": "d / 2 - rr / 2 - floor(i / (nl * 2)) * (rr + 0.6)"}], "size": [0.4, 0.07, 0.19], "at": ["-w / 2 + 0.14 + (w - 0.28) * floor(q / 2) / (nl - 1) + (floor(q / 2) == 0 ? 0.07 : floor(q / 2) == nl - 1 ? -0.07 : 0)", 0.03, "zt + (q % 2 == 0 ? 1 : -1) * rr * 0.3"], "count": "base == 0 ? nl * 2 * nk : 0", "round": "nl * nk > 8 ? 0 : 0.006", "material": "concrete_fair", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "q", "is": "i % (nl * 2)"}, {"id": "zt", "is": "d / 2 - rr / 2 - floor(i / (nl * 2)) * (rr + 0.6)"}], "size": [0.14, 0.006, 0.12], "at": ["-w / 2 + 0.14 + (w - 0.28) * floor(q / 2) / (nl - 1)", 0, "zt + (q % 2 == 0 ? 1 : -1) * rr * 0.36"], "count": "base == 1 ? nl * 2 * nk : 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "q", "is": "floor(i / 2) % (nl * 2)"}, {"id": "zt", "is": "d / 2 - rr / 2 - floor(i / 4 / nl) * (rr + 0.6)"}], "size": [0.009, 0.014, 0.009], "at": ["-w / 2 + 0.14 + (w - 0.28) * floor(q / 2) / (nl - 1) + (i % 2 == 0 ? -0.048 : 0.048)", 0.006, "zt + (floor(i / 2) % 2 == 0 ? 1 : -1) * rr * 0.36"], "count": "base == 1 && nl * nk < 13 ? nl * 4 * nk : 0", "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "zt", "is": "d / 2 - rr / 2 - i * (rr + 0.6)"}], "size": [0.12, 0.03, 0.1], "at": ["w / 2 - mw / 2", "(ym + (-0.052) * cos(tl) + (sr / 2 - 0.12) * sin(tl)) - (0.03) / 2", "zt + (-0.052) * sin(tl) - (sr / 2 - 0.12) * cos(tl)"], "turn": ["tl", 0, 0], "count": "nk", "material": "gasket", "levels": [0, 0]},
+  {"shape": "tube", "path": [["w / 2 - mw / 2", "h - 0.085 - 0.1 * tan(tl)", "-d / 2 + 0.12"], ["w / 2 - 0.1", "h - 0.11 - 0.1 * tan(tl)", "-d / 2 + 0.12"], ["w / 2 - 0.1", 0.013, "-d / 2 + 0.12"], ["w / 2 - 0.1", 0.013, "-d / 2 + 0.01"]], "at": [0, 0, 0], "radius": 0.011, "bend": 0.05, "material": "gasket", "levels": [0, 1]}
+ ],
+ "anchors": [
+  {"id": "wires", "kind": "power", "at": ["w / 2 - 0.1", 0.02, "-d / 2"], "face": 0}
+ ],
+ "facts": [
+  {"id": "modules", "name": {"pt": "Módulos", "en": "Modules"}, "is": "nc * nm * nk", "unit": "count"},
+  {"id": "tilt", "name": {"pt": "Inclinação", "en": "Tilt"}, "is": "tl", "unit": "deg"},
+  {"id": "power", "name": {"pt": "Potência de pico (kWp)", "en": "Peak power (kWp)"}, "is": "w * sr * nk * 0.21", "unit": "count"}
+ ]
+}
