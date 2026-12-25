@@ -28,14 +28,19 @@
   {"id": "bars_n", "is": "figure == 0 ? 0 : figure == 1 ? 2 : 4"}
  ],
  "parts": [
-  {"shape": "lathe", "points": [["r - 0.02", "-wall / 2"], ["r", "-wall / 2"], ["r", "wall / 2"], ["r - 0.02", "wall / 2"], ["r - 0.02", "-wall / 2"]], "at": [0, "r", 0], "turn": [90, 0, 0], "material": "stone", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["r - 0.02", "-wall / 2"], ["r", "-wall / 2"], ["r", "wall / 2"], ["r - 0.02", "wall / 2"], ["r - 0.02", "-wall / 2"]], "at": [0, "r", 0], "turn": [90, 0, 0], "material": "stone", "levels": [0, 1]},
   {"shape": "lathe", "points": [["r - 0.01", 0], ["r + 0.1", 0], ["r + 0.1", 0.03], ["r + 0.085", 0.04], ["r - 0.01", 0.04], ["r - 0.01", 0]], "at": [0, "r", "wall / 2"], "turn": [90, 0, 0], "when": "trim", "material": "stone", "levels": [0, 1]},
   {"shape": "lathe", "points": [["r - 0.01", 0], ["r + 0.05", 0], ["r + 0.05", 0.012], ["r - 0.01", 0.012], ["r - 0.01", 0]], "at": [0, "r", "-wall / 2 - 0.012"], "turn": [90, 0, 0], "material": "metal", "levels": [0, 1]},
   {"shape": "lathe", "points": [["r - 0.02 - frame", -0.03], ["r - 0.02", -0.03], ["r - 0.02", 0.03], ["r - 0.02 - frame", 0.03], ["r - 0.02 - frame", -0.03]], "at": [0, "r", "zf"], "turn": [90, 0, 0], "moves": "pane", "material": "metal", "levels": [0, 1]},
-  {"shape": "cyl", "size": ["r - 0.02 - frame + 0.004", 0.008, "r - 0.02 - frame + 0.004"], "at": [0, "r - 0.004", "zf"], "turn": [90, 0, 0], "moves": "pane", "material": "glass", "levels": [0, 2]},
-  {"shape": "box", "size": ["2 * (r - 0.02 - frame)", 0.022, 0.028], "at": [0, "r - 0.011", "zf"], "turn": [0, 0, "i * 180 / bars_n"], "count": "bars_n", "round": 0.0018, "hide": ["left", "right"], "moves": "pane", "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["r - 0.02 - frame + 0.004", 0.008, "r - 0.02 - frame + 0.004"], "at": [0, "r - 0.004", "zf"], "turn": [90, 0, 0], "moves": "pane", "material": "glass", "levels": [0, 1]},
+  {"shape": "box", "size": ["2 * (r - 0.02 - frame)", 0.022, 0.028], "at": [0, "r - 0.011", "zf"], "turn": [0, 0, "i * 180 / bars_n"], "count": "bars_n", "round": 0.0018, "hide": ["left", "right"], "moves": "pane", "material": "metal", "levels": [0, 2]},
   {"shape": "lathe", "points": [["r * 0.36", -0.013], ["r * 0.36 + 0.022", -0.013], ["r * 0.36 + 0.022", 0.013], ["r * 0.36", 0.013], ["r * 0.36", -0.013]], "at": [0, "r", "zf"], "turn": [90, 0, 0], "when": "figure == 3", "moves": "pane", "material": "metal", "levels": [0, 1]},
-  {"shape": "box", "size": [0.05, 0.016, 0.03], "at": [0, "0.02 + frame * 0.5 - 0.008", "zf - 0.04"], "round": 0.003, "moves": "pane", "material": "brass", "levels": [0, 0]}
+  {"shape": "box", "size": [0.05, 0.016, 0.03], "at": [0, "0.02 + frame * 0.5 - 0.008", "zf - 0.04"], "round": 0.003, "moves": "pane", "material": "brass", "levels": [0, 0]},
+  {"shape": "lathe", "points": [["trim ? r + 0.1 : r", "trim ? wall / 2 : wall / 2 - 0.02"], ["trim ? r + 0.1 : r", "trim ? wall / 2 + 0.04 : wall / 2"], ["r - 0.02", "trim ? wall / 2 + 0.04 : wall / 2"], ["r - 0.02", "-wall / 2 - 0.012"]], "at": [0, "r", 0], "turn": [90, 0, 0], "material": "stone", "levels": [2, 2]},
+  {"shape": "lathe", "points": [["r - 0.02", 0], ["r + 0.05", 0]], "at": [0, "r", "-wall / 2 - 0.012"], "turn": [90, 0, 0], "material": "metal", "levels": [2, 2]},
+  {"shape": "lathe", "points": [["r - 0.02", 0.03], ["r - 0.02 - frame", 0.03]], "at": [0, "r", "zf"], "turn": [90, 0, 0], "moves": "pane", "material": "metal", "levels": [2, 2]},
+  {"shape": "lathe", "points": [["r - 0.02 - frame", -0.03], ["r - 0.02", -0.03]], "at": [0, "r", "zf"], "turn": [90, 0, 0], "moves": "pane", "material": "metal", "levels": [2, 2]},
+  {"shape": "prism", "size": [0.008], "points": [["(r - 0.03) * 0.92388", "(r - 0.03) * 0.38268"], ["(r - 0.03) * 0.38268", "(r - 0.03) * 0.92388"], ["(r - 0.03) * -0.38268", "(r - 0.03) * 0.92388"], ["(r - 0.03) * -0.92388", "(r - 0.03) * 0.38268"], ["(r - 0.03) * -0.92388", "(r - 0.03) * -0.38268"], ["(r - 0.03) * -0.38268", "(r - 0.03) * -0.92388"], ["(r - 0.03) * 0.38268", "(r - 0.03) * -0.92388"], ["(r - 0.03) * 0.92388", "(r - 0.03) * -0.38268"]], "at": [0, "r", "zf"], "moves": "pane", "material": "glass", "levels": [2, 2]}
  ],
  "moving": [
   {"id": "pane", "name": {"pt": "Vidro", "en": "Pane"}, "kind": "hinge", "axis": [1, 0, 0], "each": 1, "at": [0, "r", "zf"], "open": "-55", "seconds": 0.8}

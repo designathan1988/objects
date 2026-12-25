@@ -13,6 +13,7 @@ BODY = lambda d="lacquer_white", pt="Corpo", en="Body", id="body": stuff(id, pt,
 ACCENT = lambda d="lacquer_blue", pt="Destaque", en="Accent", id="accent", when=None: stuff(id, pt, en, d, "paint wood metal", when)
 INOX = lambda d="steel_brushed", pt="Inox", en="Stainless steel", id="metal", when=None: stuff(id, pt, en, d, "metal", when)
 PACKS = ["pack_coral", "pack_teal", "pack_mustard", "pack_cream", "pack_navy", "pack_leaf", "pack_rose", "pack_sky"]
+FLASKS = ["glass_green", "pack_sky", "glass_amber", "pack_cream", "pack_leaf", "pack_mustard"]
 FLAT = "left right back top bottom"
 rides = lambda id, parts: [{**p, "moves": id} for p in flat_list(parts)]  # parts that go with a moving thing
 
@@ -32,8 +33,9 @@ def keep(*recipes):
     save(*recipes)
 
 
-def stock(cells, per, x, y, z, cw, ch, deep, face="1", full="1", seed="0", mid="4"):
-    """Goods in shelf cells: boxes high and low, tins and bottles near (one kind to a cell, sold side by side), `mid` blocks to a cell at medium distance, one from afar.
+def stock(cells, per, x, y, z, cw, ch, deep, face="1", full="1", seed="0", mid="4", far="1"):
+    """Goods in shelf cells: boxes high and low, tins and bottles near (one kind to a cell, sold side by side); `mid` blocks to a cell at medium distance and `far` from afar, each as
+    high, as deep and of the colour of the goods it stands for.
     x: the middle of cell c; y: the top of its shelf; z: the line the goods stand on, their backs `deep` behind it; face: 1 to the front, -1 to the back."""
     lay = f"({per}) < 7 ? (c % 3 == 1 ? 3 : 0) : (c + floor(rand({seed} + 1) * 5)) % 5"  # few to a cell: boxes alone, so that the shelf is still full
     own = dict(c=f"floor(i / ({per}))", k=f"i % ({per})", kd=lay, pw=f"({cw}) / ({per})", tn=f"c * 7 + floor(k / 2) * 3 + {seed}", px=v(x, f"-({cw}) / 2 + pw * (k + 0.5)"))
@@ -44,12 +46,23 @@ def stock(cells, per, x, y, z, cw, ch, deep, face="1", full="1", seed="0", mid="
     n = f"({cells}) * ({per})"
     pz = lambda half: v(z, f"-({face}) * ({half})")
     r = f"min(pw * 0.44, 0.04)"
+    of_block = lambda m: {**own, "c": f"floor(i / ({m}))", "k": f"floor((i % ({m}) + 0.5) * ({per}) / ({m}))", "px": v(x, f"({cw}) * ((i % ({m}) + 0.5) / ({m}) - 0.5)")}  # the thing in the middle of one of a cell's m blocks
+    seen = lambda m: f"(i % ({m}) + 0.5) / ({m}) < ({full})"
+
+    def blocks(m, lv):
+        own, wide = of_block(m), f"({cw}) / ({m})"
+        kw = dict(count=f"({cells}) * ({m})", let=own)
+        out = [box(f"{wide} * 0.93", ph, dp, ["px", y, pz(f"({dp}) / 2 + 0.003")], PACKS, lv, when=f"(kd == 0 || kd == 2 || kd == 3) && {seen(m)}", pick=pick, turn=[0, f"({face}) > 0 ? 0 : 180", 0], hide="bottom", label=dict(material=["label_cream", "label_cream", "label_gold", "paper_white"], pick="floor(rand(tn + 30) * 3.99)", at=[0.12, 0.4, 0.88, 0.72]), **kw),
+               box(f"{wide} - pw + {r} * 1.9", f"min(({ch}) * 0.72, 0.17)", f"{r} * 1.8", ["px", y, pz(f"{r} + 0.004")], PACKS, lv, when=f"kd == 1 && {seen(m)}", pick=pick, hide="bottom", **kw)]
+        return out + [box(f"{wide} - pw + {r} * 1.7", f"({ch}) * 0.68", f"{r} * 1.7", ["px", y, pz(f"{r} + 0.004")], FLASKS, lv, when=f"kd == 4 && {seen(m)}", pick="floor(rand(tn + 20) * 5.99)", hide="bottom", **kw)] * (lv == FAR)
+
     return [box("pw * (0.86 + 0.08 * rand(tn + 80))", ph, dp, ["px", y, pz(f"({dp}) / 2 + 0.006 * rand(i + 90)")], PACKS, NEAR, let=own, count=n, when=f"(kd == 0 || kd == 2 || kd == 3) && {there}", pick=pick, turn=[0, f"({face}) > 0 ? 0 : 180", 0], round=0.003, hide="bottom back", label=dict(material=["label_cream", "label_cream", "label_gold", "paper_white"], pick="floor(rand(tn + 30) * 3.99)", at=[0.14, "0.34 + 0.14 * rand(tn + 31)", 0.86, "0.66 + 0.16 * rand(tn + 32)"])),
             cyl(r, f"min(({ch}) * 0.72, 0.17)", ["px", y, pz(f"{r} + 0.004")], PACKS, NEAR, let=own, count=n, when=f"kd == 1 && {there}", pick=pick),
-            lathe([[r, 0], [r, f"({ch}) * 0.56"], [f"{r} * 0.4", f"({ch}) * 0.76"], [f"{r} * 0.4", f"({ch}) * 0.86"]], ["px", y, pz(f"{r} + 0.004")], ["glass_green", "pack_sky", "glass_amber", "pack_cream", "pack_leaf", "pack_mustard"], NEAR, let=own, count=n, when=f"kd == 4 && {there}", pick="floor(rand(tn + 20) * 5.99)"),
+            lathe([[r, 0], [r, f"({ch}) * 0.56"], [f"{r} * 0.4", f"({ch}) * 0.76"], [f"{r} * 0.4", f"({ch}) * 0.86"]], ["px", y, pz(f"{r} + 0.004")], FLASKS, NEAR, let=own, count=n, when=f"kd == 4 && {there}", pick="floor(rand(tn + 20) * 5.99)"),
             box(f"{r} * 0.9", f"({ch}) * 0.08", f"{r} * 0.9", ["px", v(y, f"({ch}) * 0.84"), pz(f"{r} + 0.004")], ["pack_navy", "pack_coral", "paper_white"], NEAR, let=own, count=n, when=f"kd == 4 && {there}", pick="floor(rand(tn + 21) * 2.99)", hide="bottom"),
-            box(f"({cw}) / ({mid}) * 0.93", f"({ch}) * (0.62 + 0.24 * rand(i + 7 + {seed}))", f"({deep}) * 0.8", [v(x, f"({cw}) * ((i % ({mid}) + 0.5) / ({mid}) - 0.5)"), y, pz(f"({deep}) * 0.42")], PACKS, [1, 1], let=dict(c=f"floor(i / ({mid}))"), count=f"({cells}) * ({mid})", when=f"(i % ({mid}) + 0.5) / ({mid}) < ({full})", pick="floor(rand(i * 3 + 5) * 7.99)", hide="bottom"),
-            box(f"({cw}) * 0.96", f"({ch}) * 0.76", f"({deep}) * 0.8", [x, y, pz(f"({deep}) * 0.42")], PACKS, FAR, let=dict(c="i"), count=cells, when=f"({full}) > 0.3", pick="floor(rand(i * 3 + 5) * 7.99)", hide="bottom")]
+            [blocks(m, lv) for m, lv in ((mid, [1, 1]), (far, FAR))],
+            # two bottles in one outline
+            prism(f"{r} * 1.7", [["-e - q", 0], ["e + q", 0], ["e + q", f"({ch}) * 0.56"], ["e + q * 0.4", f"({ch}) * 0.82"], ["e - q * 0.4", f"({ch}) * 0.82"], ["e - q", f"({ch}) * 0.56"], ["q - e", f"({ch}) * 0.56"], ["q * 0.4 - e", f"({ch}) * 0.82"], ["-e - q * 0.4", f"({ch}) * 0.82"], ["-e - q", f"({ch}) * 0.56"]], ["px", y, pz(f"{r} + 0.004")], FLASKS, [1, 1], count=f"({cells}) * ({mid})", let=dict(**of_block(mid), e=f"({cw}) / ({mid}) / 4", q=f"min({r} * ({per}) / ({mid}) / 2, e * 0.95)"), when=f"kd == 4 && {seen(mid)}", pick="floor(rand(tn + 20) * 5.99)")]
 
 
 def price_rail(cells, x, y, z, cw, face="1", m="accent", tags="2"):

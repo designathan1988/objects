@@ -20,13 +20,15 @@
   {"id": "plates", "is": "ceil(h / 2.75)"},
   {"id": "rows", "is": "clamp(round(whole / (slat + gap)), 1, floor(440 / (way == 0 ? plates : 1)))"},
   {"id": "pitch", "is": "whole / rows"},
-  {"id": "sw", "is": "min(slat, pitch * 0.92)"}
+  {"id": "sw", "is": "min(slat, pitch * 0.92)"},
+  {"id": "far_n", "is": "min(rows, 120)"}
  ],
  "parts": [
   {"shape": "box", "size": ["len", "h", 0.01], "at": [0, 0, "-t / 2 + 0.005"], "hide": ["left", "right", "back"], "material": "backing", "levels": [0, 2]},
   {"shape": "box", "size": ["sw", "h / plates - 0.002", "t - 0.01"], "at": ["-len / 2 + pitch * (i % rows + 0.5)", "h / plates * floor(i / rows) + 0.001", 0.005], "count": "way == 0 ? rows * plates : 0", "round": 0.0018, "hide": ["back"], "grain": "y", "material": "wood", "levels": [0, 1]},
   {"shape": "box", "size": ["len", "sw", "t - 0.01"], "at": [0, "pitch * (i + 0.5) - sw / 2", 0.005], "count": "way == 1 ? rows : 0", "hide": ["back", "left", "right"], "grain": "x", "material": "wood", "levels": [0, 1]},
-  {"shape": "box", "size": ["len", "h", "t * 0.7"], "at": [0, 0, 0], "hide": ["left", "right", "back"], "grain": "y", "material": "wood", "levels": [2, 2]}
+  {"shape": "box", "size": ["sw * rows / far_n", "h", "t - 0.01"], "at": ["-len / 2 + len * (i + 0.5) / far_n", 0, 0.005], "count": "way == 0 ? far_n : 0", "hide": ["back", "top", "bottom"], "grain": "y", "material": "wood", "levels": [2, 2]},
+  {"shape": "box", "size": ["len", "sw * rows / far_n", "t - 0.01"], "at": [0, "h * (i + 0.5) / far_n - sw * rows / far_n / 2", 0.005], "count": "way == 1 ? far_n : 0", "hide": ["back", "left", "right"], "grain": "x", "material": "wood", "levels": [2, 2]}
  ],
  "corner": [
   {"shape": "prism", "size": ["h"], "points": [[0, 0], [0, "-(t / 2)"], ["(t / 2) * tan(min(abs(turn), 150) / 2)", "-(t / 2)"], ["(t / 2) * sin(min(abs(turn), 150))", "-(t / 2) * cos(min(abs(turn), 150))"]], "at": [0, "(h) / 2", 0], "turn": [-90, 0, 0], "when": "turn > 0.5", "joined": true, "material": "wood", "levels": [0, 2]},

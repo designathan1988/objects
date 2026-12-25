@@ -33,7 +33,7 @@
  ],
  "parts": [
   {"shape": "lathe", "points": [["r - rim * 1.6", 0], ["r - 0.006", 0, 0.004], ["r - 0.006", "dd * 0.55"], ["r - rim * 0.3", "dd * 0.62"], ["r - rim * 0.3", "dd * 0.68"], ["r", "dd * 0.76"], ["r", "dd - rim * 0.3", "rim * 0.3"], ["r - rim * 0.45", "dd", "rim * 0.3"], ["r - rim", "dd - 0.02", 0.004], ["r - rim", "dd * 0.3"]], "at": [0, "w / 2", "-dd / 2"], "turn": [90, 0, 0], "when": "shape == 0", "material": "metal", "levels": [0, 1]},
-  {"shape": "cyl", "size": ["r", "dd - 0.03", "r"], "at": [0, "r - (dd - 0.03) / 2", -0.015], "turn": [90, 0, 0], "when": "shape == 0", "material": "metal", "levels": [2, 2]},
+  {"shape": "lathe", "points": [["r", "-dd / 2"], ["r", "dd / 2"], ["r - rim", "dd / 2"], ["r - rim", "zd - 0.01"]], "at": [0, "w / 2", 0], "turn": [90, 0, 0], "when": "shape == 0", "material": "metal", "levels": [2, 2]},
   {"shape": "prism", "size": ["dd"], "points": [["-r", "-r", "rim * 0.4"], ["r", "-r", "rim * 0.4"], ["r", "r", "rim * 0.4"], ["-r", "r", "rim * 0.4"]], "at": [0, "w / 2", 0], "holes": [[["-r + rim", "-r + rim"], ["r - rim", "-r + rim"], ["r - rim", "r - rim"], ["-r + rim", "r - rim"]]], "round": 0.006, "when": "shape == 1", "material": "metal", "levels": [0, 2]},
   {"shape": "cyl", "size": ["r - rim + 0.003", 0.012, "r - rim + 0.003"], "at": [0, "(w / 2) - (0.012) / 2", "zd - 0.006"], "turn": [90, 0, 0], "when": "shape == 0 && lit", "material": "opal_lit", "levels": [0, 2]},
   {"shape": "box", "size": ["w - 2 * rim + 0.006", "w - 2 * rim + 0.006", 0.012], "at": [0, "rim - 0.003", "zd - 0.006"], "when": "shape == 1 && lit", "hide": ["back", "left", "right", "top", "bottom"], "material": "opal_lit", "levels": [0, 2]},
@@ -100,7 +100,9 @@
   {"shape": "lathe", "points": [["nr - nh * 0.62", "zd - 0.001"], ["nr - nh * 0.62 + rd * 0.012", "zd - 0.001"], ["nr - nh * 0.62 + rd * 0.012", "zd + 0.003"], ["nr - nh * 0.62", "zd + 0.003"], ["nr - nh * 0.62", "zd - 0.001"]], "at": [0, "w / 2", 0], "turn": [90, 0, 0], "when": "marks == 1", "material": "ink", "levels": [0, 1]},
   {"shape": "prism", "size": ["tk"], "points": [["-rd * 0.045 * 0.55", "-rd * 0.1"], ["rd * 0.045 * 0.55", "-rd * 0.1"], ["rd * 0.045 * 0.4", 0], ["rd * 0.045", "rd * 0.52 * 0.62"], [0, "rd * 0.52"], ["-rd * 0.045", "rd * 0.52 * 0.62"], ["-rd * 0.045 * 0.4", 0]], "at": [0, "w / 2", "zd + 0.006 + tk / 2 + over_ink"], "turn": [0, 0, "-30 * time"], "round": "tk * 0.2", "moves": "hour", "material": "ink", "levels": [0, 2]},
   {"shape": "prism", "size": ["tk"], "points": [["-rd * 0.03 * 0.55", "-rd * 0.16"], ["rd * 0.03 * 0.55", "-rd * 0.16"], ["rd * 0.03 * 0.4", 0], ["rd * 0.03", "rd * 0.84 * 0.62"], [0, "rd * 0.84"], ["-rd * 0.03", "rd * 0.84 * 0.62"], ["-rd * 0.03 * 0.4", 0]], "at": [0, "w / 2", "zd + 0.012 + tk * 1.5 + over_ink"], "turn": [0, 0, "-360 * (time % 1)"], "round": "tk * 0.2", "moves": "minute", "material": "ink", "levels": [0, 2]},
-  {"shape": "cyl", "size": ["rd * 0.05", "stack - 0.002", "rd * 0.05"], "at": [0, "(w / 2) - (stack - 0.002) / 2", "zd + (stack - 0.002) / 2"], "turn": [90, 0, 0], "round": 0.003, "material": "ink", "levels": [0, 1]}
+  {"shape": "cyl", "size": ["rd * 0.05", "stack - 0.002", "rd * 0.05"], "at": [0, "(w / 2) - (stack - 0.002) / 2", "zd + (stack - 0.002) / 2"], "turn": [90, 0, 0], "round": 0.003, "material": "ink", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["rd * 0.973 + rd * 0.012", 0], ["rd * 0.973", 0]], "at": [0, "w / 2", "zd + 0.003"], "turn": [90, 0, 0], "when": "marks < 3", "material": "ink", "levels": [2, 2]},
+  {"shape": "lathe", "points": [["nr - nh * 0.62 + rd * 0.012", 0], ["nr - nh * 0.62", 0]], "at": [0, "w / 2", "zd + 0.003"], "turn": [90, 0, 0], "when": "marks == 1", "material": "ink", "levels": [2, 2]}
  ],
  "moving": [
   {"id": "minute", "name": {"pt": "Ponteiro dos minutos", "en": "Minute hand"}, "kind": "hinge", "axis": [0, 0, 1], "each": 1, "at": [0, "w / 2", 0], "open": -360, "seconds": 60, "loop": true},

@@ -30,7 +30,7 @@
   {"shape": "lathe", "points": [[0.021, 0.001], [0.052, 0.001], [0.052, 0.006], [0.03, 0.022], [0.021, 0.024]], "at": ["(i == 0 ? -1 : 1) * xr", 0, "-zr"], "count": 2, "material": "metal", "levels": [0, 1]},
   {"shape": "cyl", "size": [0.0045, 0.004, 0.0045], "at": ["(i % 2 == 0 ? -1 : 1) * xr + (i < 2 ? 0.04 : -0.04)", 0.007, "-zr"], "count": 4, "material": "steel", "levels": [0, 0]},
   {"shape": "box", "size": ["2 * xr - 0.03", 0.03, 0.085], "at": [0, "ys + gap * i", "zr - 0.022"], "count": "ns", "round": 0.006, "grain": "x", "material": "tread", "levels": [0, 2]},
-  {"shape": "box", "size": ["2 * xr - 0.09", 0.002, 0.008], "at": [0, "ys + gap * floor(i / 3) + 0.0295", "zr - 0.044 + 0.022 * (i % 3)"], "count": "grip ? 3 * ns : 0", "hide": ["bottom"], "material": "rubber", "levels": [0, 0]},
+  {"shape": "box", "size": ["2 * xr - 0.09", 0.002, 0.008], "at": [0, "ys + gap * floor(i / 3) + 0.0295", "zr - 0.044 + 0.022 * (i % 3)"], "count": "grip ? 3 * ns : 0", "hide": ["bottom"], "material": "rubber", "levels": [0, 2]},
   {"shape": "box", "size": [0.05, 0.036, 0.05], "at": ["(i % 2 == 0 ? -1 : 1) * (xr - 0.004)", "ys + gap * floor(i / 2) - 0.003", "zr - 0.003"], "count": "2 * ns", "round": 0.004, "material": "metal", "levels": [0, 0]},
   {"shape": "tube", "path": [[0, 0, 0], [0, 0, "-stand"]], "at": ["(i % 2 == 0 ? -1 : 1) * xr", "-deep + (i < 2 ? 0.08 : deep * 0.55)", "zr - 0.01"], "radius": 0.016, "count": 4, "material": "metal", "levels": [0, 1]},
   {"shape": "cyl", "size": [0.034, 0.018, 0.034], "at": ["(i % 2 == 0 ? -1 : 1) * xr", "-deep + (i < 2 ? 0.08 : deep * 0.55) - 0.009", "zr - 0.012 - stand"], "count": 4, "turn": [90, 0, 0], "round": 0.004, "material": "rubber", "levels": [0, 1]},

@@ -29,7 +29,7 @@
   {"shape": "box", "size": ["post + 0.06", 0.012, "post + 0.06"], "at": ["-len / 2 + span * (i + 1)", 0, 0], "count": "spans - 1", "round": 0.002, "material": "metal", "levels": [0, 1]},
   {"shape": "box", "size": ["len", "kerb", 0.16], "at": [0, 0, 0], "when": "kerb >= 0.05", "hide": ["left", "right"], "joined": true, "material": "stone", "levels": [0, 2]},
   {"shape": "box", "size": ["span - post - 0.02", "gh", 0.016], "at": ["-len / 2 + span * (i + 0.5)", "y0", 0], "count": "spans", "hide": ["left", "right"], "material": "glass", "levels": [0, 2]},
-  {"shape": "box", "size": ["span - post - 0.02", "gh * frost", 0.0175], "at": ["-len / 2 + span * (i + 0.5)", "y0", 0], "count": "frost > 0.02 ? spans : 0", "hide": ["left", "right", "bottom"], "material": "glass_frosted", "levels": [0, 1]},
+  {"shape": "box", "size": ["span - post - 0.02", "gh * frost", 0.0175], "at": ["-len / 2 + span * (i + 0.5)", "y0", 0], "count": "frost > 0.02 ? spans : 0", "hide": ["left", "right", "bottom"], "material": "glass_frosted", "levels": [0, 2]},
   {"shape": "box", "size": ["len", 0.04, 0.05], "at": [0, "h - 0.04", 0], "when": "rail", "round": 0.003, "hide": ["left", "right"], "material": "metal", "levels": [0, 2]},
   {"shape": "box", "size": [0.04, 0.05, 0.036], "at": ["-len / 2 + span * floor(i / 4) + (i % 2 == 0 ? post / 2 + 0.012 : span - post / 2 - 0.012)", "y0 + (i % 4 < 2 ? gh * 0.14 : gh * 0.82)", 0], "count": "spans * 4", "round": 0.004, "material": "metal", "levels": [0, 0]}
  ],

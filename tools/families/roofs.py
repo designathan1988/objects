@@ -26,14 +26,14 @@ def slope(outline, at, lean, yaw="0", m="tile", t=T, lv=ALL, **k):
     return prism(t, outline, [f"({x}) - sin({yaw}) * {back} * sin({lean})", f"({y}) - {back} * cos({lean})", f"({z}) - cos({yaw}) * {back} * sin({lean})"], m, lv, turn=[f"({lean}) - 90", yaw, 0], fit=True, **k)
 
 
-def rows_of_tiles(wide, long, at, lean, yaw="0", side="w", when="cover == 0"):
+def rows_of_tiles(wide, long, at, lean, yaw="0", side="w", when="cover == 0", lv=NEAR):
     """The barrel tiles that show their round ends along the eaves."""
     x, y, z = at
     n = f"max(3, min(96, round(({wide}) / 0.28)))"
     u = f"(-({wide}) / 2 + ({wide}) * (i + 0.5) / {n})"
     cy, sy = f"cos({yaw})", f"sin({yaw})"
     p = lambda s: [f"{sy} * -({s}) * cos({lean})", f"({s}) * sin({lean})", f"{cy} * -({s}) * cos({lean})"]
-    return tube(0.07, [p(-0.05), p(f"min(0.4, ({long}) * 0.85)")], [f"({x}) + {u} * {cy}", f"({y}) + 0.012", f"({z}) - {u} * {sy}"], "tile", NEAR, count=n, when=when)
+    return tube(0.07, [p(-0.05), p(f"min(0.4, ({long}) * 0.85)")], [f"({x}) + {u} * {cy}", f"({y}) + 0.012", f"({z}) - {u} * {sy}"], "tile", lv, count=n, when=when)
 
 
 def gutter(wide, at, yaw="0", when="gutter"):

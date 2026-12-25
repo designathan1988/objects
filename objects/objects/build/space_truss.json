@@ -20,16 +20,19 @@
   {"id": "nx", "is": "max(2, round(w / (module * k0)))"},
   {"id": "nz", "is": "max(2, round(d / (module * k0)))"},
   {"id": "mx", "is": "(w - 2 * r) / nx"},
-  {"id": "mz", "is": "(d - 2 * r) / nz"}
+  {"id": "mz", "is": "(d - 2 * r) / nz"},
+  {"id": "far_d", "is": "clamp(floor((590 - 5 * nx * nz - 4 * (nx + nz)) / (nx * nz)), 1, 4)"}
  ],
  "parts": [
-  {"shape": "tube", "path": [["-w / 2 + r", 0, 0], ["w / 2 - r", 0, 0]], "at": [0, "h - r", "-d / 2 + r + mz * i"], "radius": "size / 2", "section": "square", "count": "nz + 1", "material": "metal", "levels": [0, 2]},
-  {"shape": "tube", "path": [[0, 0, "-d / 2 + r"], [0, 0, "d / 2 - r"]], "at": ["-w / 2 + r + mx * i", "h - r", 0], "radius": "size / 2", "section": "square", "count": "nx + 1", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [["-w / 2 + r", 0, 0], ["w / 2 - r", 0, 0]], "at": [0, "h - r", "-d / 2 + r + mz * i"], "radius": "size / 2", "section": "square", "count": "nz + 1", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [[0, 0, "-d / 2 + r"], [0, 0, "d / 2 - r"]], "at": ["-w / 2 + r + mx * i", "h - r", 0], "radius": "size / 2", "section": "square", "count": "nx + 1", "material": "metal", "levels": [0, 1]},
   {"shape": "tube", "path": [["-w / 2 + r + mx / 2", 0, 0], ["w / 2 - r - mx / 2", 0, 0]], "at": [0, "r", "-d / 2 + r + mz * (i + 0.5)"], "radius": "size / 2", "section": "square", "count": "nz", "material": "metal", "levels": [0, 1]},
   {"shape": "tube", "path": [[0, 0, "-d / 2 + r + mz / 2"], [0, 0, "d / 2 - r - mz / 2"]], "at": ["-w / 2 + r + mx * (i + 0.5)", "r", 0], "radius": "size / 2", "section": "square", "count": "nx", "material": "metal", "levels": [0, 1]},
   {"shape": "tube", "let": [{"id": "c", "is": "floor(i / 4)"}, {"id": "qx", "is": "i % 2 == 0 ? -1 : 1"}, {"id": "qz", "is": "i % 4 < 2 ? -1 : 1"}], "path": [[0, "r", 0], ["qx * mx / 2", "h - r", "qz * mz / 2"]], "at": ["-w / 2 + r + mx * (c % nx + 0.5)", 0, "-d / 2 + r + mz * (floor(c / nx) + 0.5)"], "radius": "size * 0.36", "section": "square", "count": "nx * nz * 4", "material": "metal", "levels": [0, 1]},
   {"shape": "box", "size": ["size * 1.7", "size * 1.7", "size * 1.7"], "at": ["-w / 2 + r + mx * (i % nx + 0.5)", "r - size * 0.85", "-d / 2 + r + mz * (floor(i / nx) + 0.5)"], "count": "nx * nz", "round": "min(0.0115, size * 0.4)", "material": "metal", "levels": [0, 0]},
-  {"shape": "box", "size": ["w - 0.1", 0.004, "d - 0.1"], "at": [0, "h * 0.5", 0], "hide": ["left", "right", "front", "back", "bottom"], "material": "screen_mesh", "levels": [2, 2]}
+  {"shape": "sheet", "let": [{"id": "c", "is": "floor(i / 4)"}, {"id": "qx", "is": "i % 2 == 0 ? -1 : 1"}, {"id": "qz", "is": "i % 4 < 2 ? -1 : 1"}, {"id": "wide_", "is": "size * 1.68 / far_d / sqrt(mx * mx + mz * mz)"}], "size": ["size * 0.6"], "points": [["0 * qx * mx / 2 + (-wide_) * qz * mz", "r", "0 * qz * mz / 2 - (-wide_) * qx * mx"], ["0 * qx * mx / 2 + (wide_) * qz * mz", "r", "0 * qz * mz / 2 - (wide_) * qx * mx"], ["1 * qx * mx / 2 + (wide_) * qz * mz", "h - r", "1 * qz * mz / 2 - (wide_) * qx * mx"], ["1 * qx * mx / 2 + (-wide_) * qz * mz", "h - r", "1 * qz * mz / 2 - (-wide_) * qx * mx"]], "at": ["-w / 2 + r + mx * (c % nx + 0.5)", 0, "-d / 2 + r + mz * (floor(c / nx) + 0.5)"], "flat": true, "count": "nx * nz * 4", "when": "i % 4 < far_d", "material": "metal", "levels": [2, 2]},
+  {"shape": "box", "let": [{"id": "low_", "is": "i > nz"}], "size": ["w - 2 * r - low_ * mx", "size", "size"], "at": [0, "low_ ? r - size / 2 : h - r - size / 2", "-d / 2 + r + mz * (i - low_ * (nz + 0.5))"], "count": "2 * nz + 1", "hide": ["left", "right"], "material": "metal", "levels": [2, 2]},
+  {"shape": "box", "let": [{"id": "low_", "is": "i > nx"}], "size": ["size", "size", "d - 2 * r - low_ * mz"], "at": ["-w / 2 + r + mx * (i - low_ * (nx + 0.5))", "low_ ? r - size / 2 : h - r - size / 2", 0], "count": "2 * nx + 1", "hide": ["front", "back"], "material": "metal", "levels": [2, 2]}
  ],
  "facts": [
   {"id": "modules", "name": {"pt": "Módulos", "en": "Modules"}, "is": "nx * nz", "unit": "count"},

@@ -29,7 +29,7 @@
   {"shape": "cyl", "size": ["rp", "yb", "rp"], "at": ["(nx == 1 ? 0 : -w / 2 + rp + 0.15 + (w - 2 * rp - 0.3) * (i % nx) / max(1, nx - 1))", 0, "(nz == 1 ? 0 : -d / 2 + rp + 0.15 + (d - 2 * rp - 0.3) * floor(i / nx) / max(1, nz - 1))"], "count": "nx * nz", "hide": ["top"], "material": "body", "levels": [0, 2]},
   {"shape": "box", "size": ["w", "hc", "d"], "at": [0, "yb", 0], "round": 0.012, "material": "body", "levels": [0, 2]},
   {"shape": "box", "size": ["cs", 0.25, "cs"], "at": [0, "h - 0.25", 0], "round": 0.012, "material": "body", "levels": [0, 2]},
-  {"shape": "cyl", "size": [0.008, 0.45, 0.008], "at": ["(i % 2 == 0 ? -1 : 1) * ((cs) / 2 - 0.05)", "h - 0.02", "(i < 2 ? -1 : 1) * ((cs) / 2 - 0.05)"], "count": 4, "when": "bars", "hide": ["bottom"], "material": "bark", "levels": [0, 1]}
+  {"shape": "cyl", "size": [0.008, 0.45, 0.008], "at": ["(i % 2 == 0 ? -1 : 1) * ((cs) / 2 - 0.05)", "h - 0.02", "(i < 2 ? -1 : 1) * ((cs) / 2 - 0.05)"], "count": 4, "when": "bars", "hide": ["bottom"], "material": "bark", "levels": [0, 2]}
  ],
  "facts": [
   {"id": "piles", "name": {"pt": "Estacas", "en": "Piles"}, "is": "nx * nz", "unit": "count"},

@@ -19,7 +19,8 @@ GEO = dict(y0="0.022", fd="0.07", zf="wall / 2 - fd / 2 - 0.004 - setback * (wal
 RISE = dict(rise="clamp(arch, 0.05, min(w / 2, h - 0.35))", spring="h - rise", ro="(w * w / 4 + rise * rise) / (2 * rise)", yc="h - ro", half="atan2(w / 2, spring - yc)")
 ARCH = lambda d, lo=0.05, hi=1.5: length("arch", "Altura do arco", "Arch height", d, lo, hi, step=0.05)
 BOX = lambda out="0", x="0.1", y="0.05": [f"w + {x}", f"h + {y}", f"wall + 0.1 + 2 * ({out})"]
-band = lambda r0, r1, z0, z1, m, lv=ALL, z="0", **k: lathe([[r0, z0], [r1, z0], [r1, z1], [r0, z1], [r0, z0]], [0, "yc", z], m, lv, sweep="2 * half", turn=[90, 0, "90 - half"], **k)
+bow = lambda points, m, lv, z="0", **k: lathe(points, [0, "yc", z], m, lv, sweep="2 * half", turn=[90, 0, "90 - half"], **k)
+band = lambda r0, r1, z0, z1, m, lv=ALL, z="0", **k: bow([[r0, z0], [r1, z0], [r1, z1], [r0, z1], [r0, z0]], m, lv, z, **k)
 
 
 def surround(arch=False, sill=True, casing=True):
@@ -38,11 +39,12 @@ def rim(arch=False, m="metal", bottom=True):
     out = [box("frame", ("spring" if arch else "h") + " - y0", "fd", ["(i == 0 ? -1 : 1) * (w - frame) / 2", "y0", "zf"], m, ALL, count=2, round=0.0022, hide="bottom", grain="y")]
     if bottom:
         out += [box("iw", "frame", "fd", [0, "y0", "zf"], m, ALL, round=0.0022, hide="left right")]
-    return out + ([band("ro - frame", "ro", "-fd / 2", "fd / 2", m, z="zf")] if arch else [box("iw", "frame", "fd", [0, "h - frame", "zf"], m, ALL, round=0.0022, hide="left right")])
+    return out + ([band("ro - frame", "ro", "-fd / 2", "fd / 2", m, MID, z="zf"), bow([["ro", "fd / 2"], ["ro - frame", "fd / 2"], ["ro - frame", "-fd / 2"], ["ro", "-fd / 2"]], m, FAR, "zf")] if arch else [box("iw", "frame", "fd", [0, "h - frame", "zf"], m, ALL, round=0.0022, hide="left right")])
 
 
-def sash(n, x0, y1, sw, sh, z="zf", moves=None, cols=None, rows=None, m="metal", glass="glass", s="s", bt="0.02", deep="0.044", on=None, gasket=True, when=None, more=None, sashlv=MID, low=None, panes=ALL):
-    """A leaf of glass in its own frame, in `n` copies; k is which. `cols`, `rows`: how many panes. `on`: (x, z, turn) of the face it lies in."""
+def sash(n, x0, y1, sw, sh, z="zf", moves=None, cols=None, rows=None, m="metal", glass="glass", s="s", bt="0.02", deep="0.044", on=None, gasket=True, when=None, more=None, low=None, panes=ALL, far=2):
+    """A leaf of glass in its own frame, in `n` copies; k is which. `cols`, `rows`: how many panes. `on`: (x, z, turn) of the face it lies in.
+    `far`: what is left of it from afar, its front and back alone: 0 the glass, 1 its frame too, 2 its bars too."""
     out, more = [], more or {}
     fits = lambda u, y: [u, y, z] if not on else [f"{on[0]} + ({u}) * cos({on[2]})", y, f"{on[1]} - ({u}) * sin({on[2]})"]
     turn = dict(turn=[0, on[2], 0]) if on else {}
@@ -50,8 +52,8 @@ def sash(n, x0, y1, sw, sh, z="zf", moves=None, cols=None, rows=None, m="metal",
     b = lambda per: dict(k=f"floor(i / ({per}))", q=f"i % ({per})", **more, x0=x0, y1=y1, sw=sw, sh=sh)
     lo = low or s
     gw, gh = f"(sw - 2 * {s})", f"(sh - {s} - {lo})"
-    out.append(box(s, "sh", deep, fits(f"x0 + (q == 0 ? {s} / 2 : sw - {s} / 2)", "y1"), m, sashlv, let=b(2), count=f"({n}) * 2", round=0.0018, grain="y", **kw))
-    out.append(box(gw, f"q == 0 ? {lo} : {s}", deep, fits("x0 + sw / 2", f"y1 + q * (sh - {s})"), m, sashlv, let=b(2), count=f"({n}) * 2", round=0.0018, hide="left right", **kw))
+    out.append(box(s, "sh", deep, fits(f"x0 + (q == 0 ? {s} / 2 : sw - {s} / 2)", "y1"), m, MID, let=b(2), count=f"({n}) * 2", round=0.0018, grain="y", **kw))
+    out.append(box(gw, f"q == 0 ? {lo} : {s}", deep, fits("x0 + sw / 2", f"y1 + q * (sh - {s})"), m, MID, let=b(2), count=f"({n}) * 2", round=0.0018, hide="left right", **kw))
     out.append(box(f"{gw} + 0.004", f"{gh} + 0.004", 0.006, fits("x0 + sw / 2", f"y1 + {lo} - 0.002"), glass, panes, let=b(1), count=n, hide="left right top bottom", **kw))
     if gasket and not on:
         out.append(box(f"q < 2 ? 0.005 : {gw}", f"q < 2 ? {gh} : 0.005", 0.012, [f"x0 + sw / 2 + (q < 2 ? (q == 0 ? -1 : 1) * ({gw} / 2 - 0.0025) : 0)", f"y1 + {lo} + (q == 3 ? {gh} - 0.005 : 0)", f"({z}) + 0.0085"], "gasket", NEAR, let=b(4), count=f"({n}) * 4", hide="back", **kw))
@@ -59,6 +61,13 @@ def sash(n, x0, y1, sw, sh, z="zf", moves=None, cols=None, rows=None, m="metal",
         out.append(box(gw, bt, 0.03, fits("x0 + sw / 2", f"y1 + {lo} + {gh} * (q + 1) / ({rows}) - {bt} / 2"), m, MID, let=b(f"max(1, {rows} - 1)"), count=f"{rows} > 1 ? ({n}) * ({rows} - 1) : 0", round=0.0018, hide="left right", **kw))
     if cols:
         out.append(box(bt, gh, 0.028, fits(f"x0 + {s} + {gw} * (q + 1) / ({cols})", f"y1 + {lo}"), m, MID, let=b(f"max(1, {cols} - 1)"), count=f"{cols} > 1 ? ({n}) * ({cols} - 1) : 0", round=0.0018, hide="top bottom", grain="y", **kw))
+    flat_ = lambda w, h, d, u, y, per, count: out.append(box(w, h, d, fits(u, y), m, FAR, let=b(per), count=count, hide="left right top bottom", **kw))
+    if far:
+        flat_(f"q < 2 ? {s} : {gw}", f"q < 2 ? sh : q == 2 ? {lo} : {s}", deep, f"x0 + (q == 0 ? {s} / 2 : q == 1 ? sw - {s} / 2 : sw / 2)", f"y1 + (q == 3 ? sh - {s} : 0)", 4, f"({n}) * 4")
+    if rows and far > 1:
+        flat_(gw, bt, 0.03, "x0 + sw / 2", f"y1 + {lo} + {gh} * (q + 1) / ({rows}) - {bt} / 2", f"max(1, {rows} - 1)", f"{rows} > 1 ? ({n}) * ({rows} - 1) : 0")
+    if cols and far > 1:
+        flat_(bt, gh, 0.028, f"x0 + {s} + {gw} * (q + 1) / ({cols})", f"y1 + {lo}", f"max(1, {cols} - 1)", f"{cols} > 1 ? ({n}) * ({cols} - 1) : 0")
     return out
 
 
@@ -89,7 +98,7 @@ sash_w["moving"][0]["each"] = 2
 french = recipe("french", "French window", M + "porta-janela de 1,20 a 2,00 m por 2,10 a 2,40 m, almofada de 30 a 45 cm embaixo; guarda-corpo de 1,10 m por fora em andar alto (NBR 14718)", BOX("rail ? 0.03 : 0", "0.16"), [W(1.4, 0.7, 3.2), H(2.3, 2.0, 3.2), SILL(0.02, 0.6), wall(0.2), BACK, COLS(2, 3), ROWS(4, 7), length("low", "Altura da almofada", "Bottom panel height", 0.4, 0.1, 1.0, step=0.05), switch("rail", "Guarda-corpo por fora", "Railing outside", True), METAL("painted_white"), stuff("iron", "Guarda-corpo", "Railing", "iron_black", "metal paint", "rail"), STONE()],
     [surround(), rim(),
      sash("nl", "-iw / 2 + lw * k + g", "yb + g", "lw - 2 * g", "lh - 2 * g", moves="leaf", cols="cols", rows="rows", s="st", low="low"), box("lw - 2 * st - 0.09", "low - 0.12", 0.058, ["-iw / 2 + lw * (i + 0.5)", "yb + 0.07", "zf"], "metal", NEAR, count="low > 0.2 ? nl : 0", round=0.006, moves="leaf"), lever("nl", "-iw / 2 + lw * k + (k % 2 == 0 ? lw - st / 2 : st / 2)", "1.05"),
-     tube(0.016, [["-w / 2 - 0.06", 0, 0], ["w / 2 + 0.06", 0, 0]], [0, "i == 0 ? 1.1 - 0.016 : 0.12", "wall / 2 + 0.05"], "iron", ALL, count="rail ? 2 : 0", section="square"), cyl(0.007, "0.95", ["-w / 2 + w * (i + 0.5) / nbar", 0.13, "wall / 2 + 0.05"], "iron", MID, count="rail ? nbar : 0"), box(0.03, 0.03, 0.06, ["(i < 2 ? -1 : 1) * (w / 2 + 0.045)", "i % 2 == 0 ? 0.105 : 1.069", "wall / 2 + 0.03"], "iron", NEAR, count="rail ? 4 : 0")],
+     tube(0.016, [["-w / 2 - 0.06", 0, 0], ["w / 2 + 0.06", 0, 0]], [0, "i == 0 ? 1.1 - 0.016 : 0.12", "wall / 2 + 0.05"], "iron", ALL, count="rail ? 2 : 0", section="square"), cyl(0.007, "0.95", ["-w / 2 + w * (i + 0.5) / nbar", 0.13, "wall / 2 + 0.05"], "iron", MID, count="rail ? nbar : 0"), box(0.014, "0.95", 0.014, ["-w / 2 + w * (i + 0.5) / nbar", 0.13, "wall / 2 + 0.05"], "iron", FAR, count="rail ? nbar : 0", hide="left right top bottom"), box(0.03, 0.03, 0.06, ["(i < 2 ? -1 : 1) * (w / 2 + 0.045)", "i % 2 == 0 ? 0.105 : 1.069", "wall / 2 + 0.03"], "iron", NEAR, count="rail ? 4 : 0")],
     dict(frame="0.045", **{**GEO, "s": "0.05"}, st="0.085", g="0.003", nl="iw < 0.9 ? 1 : 2 * max(1, round(iw / 1.5))", lw="iw / nl", lh="ih", nbar="ceil(w / 0.115)"), over=0.06, **CUT, clear=dict(back="lw"),
     moving=[hinged("nl", ["-iw / 2 + lw * (i % 2 == 0 ? i : i + 1)", 0, "zf - 0.024"], "i % 2 == 0 ? 92 : -92")], anchors=[grab("-iw / 2 + lw * i + (i % 2 == 0 ? lw - st / 2 : st / 2)", "1.0", "nl")], facts=[panes("nl"), area("nl * (lw - 2 * st) * (lh - low - st)")])
 SL = dict(nl="2 * max(1, round(iw / (2 * leaf)))", lw="iw / nl + s / 2", step_l="iw / nl")
@@ -102,7 +111,7 @@ sliding = recipe("sliding_window", "Sliding window", M + "folha de 50 cm a 1,00 
 
 ribbon = recipe("ribbon", "Ribbon window", M + "faixa contínua de 3 a 12 m por 60 cm a 1,20 m, folhas de 1,00 a 1,25 m, montante de 50 mm" + N, BOX(), [W(4.2, 2, 12), H(1.1, 0.4, 2), SILL(), wall(0.2), BACK, length("leaf", "Largura do módulo", "Module width", 1.05, 0.6, 1.6, step=0.05), choice("open_every", "Folhas que abrem", "Opening leaves", "alternate", ("none", "Nenhuma", "None"), ("alternate", "Uma sim, uma não", "Every other"), ("all", "Todas", "All")), switch("eyebrow", "Pala de concreto em cima", "Concrete eyebrow above", True), FR(0.04), METAL("graphite"), GLASS("glass"), STONE("concrete_fair")],
     [surround(casing=False), rim(), box("0.05", "ih", "fd", ["-iw / 2 + md * (i + 1)", "yb", "zf"], "metal", ALL, count="nl - 1", round=0.002, hide="top bottom", grain="y"), box("md - 0.05", "ih", 0.008, ["-iw / 2 + md * (i + 0.5)", "yb", "zf"], "glass", ALL, count="nl", when="open_every == 0 || open_every == 1 && i % 2 == 0", hide="left right top bottom"),
-     sash("nl", "-iw / 2 + md * k + 0.027", "yb + 0.002", "md - 0.054", "ih - 0.004", moves="leaf", when="open_every == 2 || open_every == 1 && k % 2 == 1", panes=ALL, sashlv=MID), box("w + 0.3", 0.08, 0.35, [0, "h", "wall / 2 + 0.175"], "stone", ALL, when="eyebrow", round=0.008, joined=True)],
+     sash("nl", "-iw / 2 + md * k + 0.027", "yb + 0.002", "md - 0.054", "ih - 0.004", moves="leaf", when="open_every == 2 || open_every == 1 && k % 2 == 1"), box("w + 0.3", 0.08, 0.35, [0, "h", "wall / 2 + 0.175"], "stone", ALL, when="eyebrow", round=0.008, joined=True)],
     dict(**GEO, nl="max(2, round(iw / leaf))", md="iw / nl"), over=0.4, **CUT, moving=[hinged("nl", [0, "h - frame", "zf + 0.022"], "-30", (1, 0, 0))], facts=[panes("nl", "Módulos", "Modules"), area("iw * ih")])
 
 wide = recipe("wide", "Picture window", M + "vidro fixo de até 3,00 x 2,40 m laminado de 8 a 10 mm (NBR 7199), laterais que abrem de 40 a 70 cm" + N, BOX(), [W(3.2, 1.6, 6), H(1.9, 1.0, 3), SILL(0.5), wall(0.2), BACK, length("wing", "Largura das laterais (0 = sem)", "Side leaves (0 = none)", 0.6, 0, 0.9, step=0.05), length("seat", "Banco por dentro (0 = sem)", "Window seat inside (0 = none)", 0.45, 0, 0.7, step=0.05), FR(0.05), METAL("oak_natural"), GLASS(), STONE("oak_natural")],
@@ -113,7 +122,8 @@ wide = recipe("wide", "Picture window", M + "vidro fixo de até 3,00 x 2,40 m la
 # ------------------------------------------------------------------ those that tilt
 TILT = lambda n, y, z, open_: hinged(n, [0, y, z], open_, (1, 0, 0))
 hopper = recipe("hopper", "Louvred sash window", M + "basculante de 40 cm a 1,20 m por 40 cm a 1,00 m, báscula de 15 a 25 cm que gira no meio, alavanca lateral" + N, BOX(), [W(0.8, 0.4, 2.4), H(0.6, 0.3, 2), SILL(1.5, 2.2), wall(), BACK, length("flap", "Altura da báscula", "Flap height", 0.2, 0.12, 0.4), length("span", "Largura da báscula", "Flap width", 0.8, 0.3, 1.2, step=0.05), FR(0.035, 0.02), METAL("alu_white"), GLASS("glass_frosted"), STONE()],
-    [surround(), rim(), box("0.03", "ih", "fd", ["-iw / 2 + cw * (i + 1)", "yb", "zf"], "metal", ALL, count="nc - 1", round=0.0015, hide="top bottom", grain="y"), sash("nc * nr", "-iw / 2 + cw * (k % nc) + (k % nc > 0 ? 0.015 : 0) + 0.002", "yb + fh * floor(k / nc) + 0.0015", "cw - (nc > 1 ? (k % nc == 0 || k % nc == nc - 1 ? 0.015 : 0.03) : 0) - 0.004", "fh - 0.003", s="0.018", deep="0.024", moves="leaf", gasket=False), bar(0.004, [[0, "fh * 0.5", 0], [0, "ih - fh * 0.5", 0]], ["iw / 2 - 0.02", "yb", "zf - 0.03"], "steel", NEAR), tube(0.006, [[0, 0, 0], [0, -0.06, -0.02], [0, -0.14, -0.02]], ["iw / 2 - 0.02", "yb + ih * 0.45", "zf - 0.03"], "steel", NEAR, bend=0.01)],
+    [surround(), rim(), box("0.03", "ih", "fd", ["-iw / 2 + cw * (i + 1)", "yb", "zf"], "metal", ALL, count="nc - 1", round=0.0015, hide="top bottom", grain="y"), sash("nc * nr", "-iw / 2 + cw * (k % nc) + (k % nc > 0 ? 0.015 : 0) + 0.002", "yb + fh * floor(k / nc) + 0.0015", "cw - (nc > 1 ? (k % nc == 0 || k % nc == nc - 1 ? 0.015 : 0.03) : 0) - 0.004", "fh - 0.003", s="0.018", deep="0.024", moves="leaf", gasket=False, far=0), bar(0.004, [[0, "fh * 0.5", 0], [0, "ih - fh * 0.5", 0]], ["iw / 2 - 0.02", "yb", "zf - 0.03"], "steel", NEAR), tube(0.006, [[0, 0, 0], [0, -0.06, -0.02], [0, -0.14, -0.02]], ["iw / 2 - 0.02", "yb + ih * 0.45", "zf - 0.03"], "steel", NEAR, bend=0.01),
+     box("iw", 0.038, 0.024, [0, "clamp(yb + fh * i - 0.019, yb, yb + ih - 0.038)", "zf"], "metal", FAR, count="nr + 1", hide="left right top bottom"), box("0.066", "ih", 0.022, ["clamp(-iw / 2 + cw * i, 0.033 - iw / 2, iw / 2 - 0.033)", "yb", "zf"], "metal", FAR, count="nc + 1", hide="left right top bottom")],
     dict(**GEO, nr="clamp(round(ih / flap), 1, 10)", fh="ih / nr", nc="clamp(ceil(iw / (span + 0.03)), 1, 6)", cw="iw / nc"), **CUT, moving=[TILT("nc * nr", "yb + fh * (floor(i / nc) + 0.5)", "zf", "-50")], anchors=[grab("iw / 2 - 0.02", "yb + ih * 0.35")], facts=[panes("nc * nr", "Básculas", "Flaps"), area("iw * ih")])
 
 awning = recipe("awning_window", "Awning window", M + "maxim-ar de 60 cm a 1,00 m por 40 a 80 cm, dobradiça em cima, abre até 60 a 90 graus para fora" + N, BOX(), [W(1.2, 0.4, 4), H(0.8, 0.35, 2.4), SILL(1.2, 2.2), wall(), BACK, length("leaf", "Largura de cada folha", "Leaf width", 0.6, 0.35, 1.2, step=0.05), ROWS(1, 3, "Fileiras", "Rows"), switch("fixed_low", "Fileira de baixo fixa", "Fixed bottom row", False, "rows > 1"), FR(0.04), METAL("graphite"), GLASS(), STONE()],

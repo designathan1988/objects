@@ -26,14 +26,15 @@ def isection(l, h, b, at, m, turn=None, lv=ALL, tw=0.012, tf=0.016, axis="x", **
 
 
 bolt = lambda at, count=1, turn=None, r=0.014, **k: cyl(r, 0.012, at, "steel", NEAR, count=count, turn=turn, **k)
-starters = lambda x, z, y, when="bars": cyl(0.008, 0.45, [f"{sx} * (({x}) / 2 - 0.05)", y, f"{sz} * (({z}) / 2 - 0.05)"], "bark", MID, count=4, when=when, hide="bottom")
+starters = lambda x, z, y, when="bars": cyl(0.008, 0.45, [f"{sx} * (({x}) / 2 - 0.05)", y, f"{sz} * (({z}) / 2 - 0.05)"], "bark", ALL, count=4, when=when, hide="bottom")
 
 # ------------------------------------------------------------------ below the ground
-def pyramid(w0, d0, w1, d1, y0, y1, m, when=None, lv=ALL):
+def pyramid(w0, d0, w1, d1, y0, y1, m, when=None):
     """A block that narrows both ways: four sloping faces and a top."""
     p = lambda sx_, sz_, top: [f"{sx_} * ({w1 if top else w0}) / 2", y1 if top else y0, f"{sz_} * ({d1 if top else d0}) / 2"]
-    out = [sheet(0.004, [p(a, b, False), p(c, e, False), p(c, e, True), p(a, b, True)], [0, 0, 0], m, lv, when=when) for a, b, c, e in ((-1, 1, 1, 1), (1, 1, 1, -1), (1, -1, -1, -1), (-1, -1, -1, 1))]
-    return out + [box(w1, 0.004, d1, [0, f"({y1}) - 0.003", 0], m, lv, when=when, hide="bottom")]
+    out = [sheet(0.004, [p(a, b, False), p(c, e, False), p(c, e, True), p(a, b, True)], [0, 0, 0], m, MID, when=when) for a, b, c, e in ((-1, 1, 1, 1), (1, 1, 1, -1), (1, -1, -1, -1), (-1, -1, -1, 1))]
+    return out + [box(w1, 0.004, d1, [0, f"({y1}) - 0.003", 0], m, ALL, when=when, hide="bottom"),
+                  box(w0, f"({y1}) - ({y0})", d0, [0, y0, 0], m, FAR, when=when, turn=[180, 0, 0], taper=f"max(({w1}) / ({w0}), ({d1}) / ({d0}))")]
 
 
 footing = recipe("footing", "Pad footing", C + "sapata com lado de 60 cm ou mais, altura de 25 cm ou mais, topo inclinado até 3:4; lastro de concreto magro de 5 cm (NBR 6122)", ["w + 0.2", "h", "d + 0.2"], [X(1.4, 0.6, 4), Z(1.4, 0.6, 4), Y(1.0, 0.5, 3), length("pad", "Altura da sapata", "Pad height", 0.45, 0.25, 1.2), length("col", "Largura do arranque", "Stub width", 0.3, 0.14, 0.8), choice("form", "Topo", "Top", "slope", ("flat", "Reto", "Flat"), ("slope", "Inclinado", "Sloped"), ("step", "Em degrau", "Stepped")), switch("bars", "Ferros de espera", "Starter bars", True), BODY()],
@@ -50,7 +51,7 @@ raft = recipe("raft", "Raft slab", C + "radier de 10 a 30 cm com bordo engrossad
     dict(nx="max(3, round(w / 0.6))", nj="max(1, ceil(d / 6))"), over=0.32, mount="-(h - 0.1)", facts=[vol("w * d * t + 2 * (w + d) * rib * (h - t)"), fact("area", "Área", "Area", "w * d", "m2")])
 
 grade = recipe("grade_beam", "Grade beam", C + "viga baldrame de 15 a 30 cm por 30 a 60 cm sobre estacas ou sapatas a cada 2 a 4 m, topo impermeabilizado", ["w", "h", "d"], [X(4, 1, 12, "Comprimento", "Length"), Y(0.8, 0.4, 2), Z(0.25, 0.14, 0.6, "Largura", "Width"), length("tall", "Altura da viga", "Beam height", 0.4, 0.2, 1), length("gap", "Distância entre apoios", "Support spacing", 2.5, 1, 4, step=0.1), switch("seal", "Topo impermeabilizado", "Waterproofed top", True), BODY()],
-    [box("w", "tl", "d", [0, "h - tl", 0], "body", ALL, round=RB, joined=True), box("w - 0.004", 0.004, "d + 0.006", [0, "h - 0.003", 0], "lacquer_black", ALL, when="seal", hide="bottom"), box("w - 0.004", 0.12, 0.003, [0, "h - 0.12", f"{sgn()} * (d / 2 + 0.0015)"], "lacquer_black", MID, count="seal ? 2 : 0", hide="left right"), cyl("rp", "h - tl", ["-w / 2 + rp + 0.05 + (w - 2 * rp - 0.1) * i / (ns - 1)", 0, 0], "body", ALL, count="ns", hide="top")],
+    [box("w", "tl", "d", [0, "h - tl", 0], "body", ALL, round=RB, joined=True), box("w - 0.004", 0.004, "d + 0.006", [0, "h - 0.003", 0], "lacquer_black", ALL, when="seal", hide="bottom"), box("w - 0.004", 0.12, 0.003, [0, "h - 0.12", f"{sgn()} * (d / 2 + 0.0015)"], "lacquer_black", ALL, count="seal ? 2 : 0", hide="left right"), cyl("rp", "h - tl", ["-w / 2 + rp + 0.05 + (w - 2 * rp - 0.1) * i / (ns - 1)", 0, 0], "body", ALL, count="ns", hide="top")],
     dict(tl="min(tall, h - 0.12)", ns="max(2, round(w / gap) + 1)", rp="max(0.06, d * 0.44)"), mount="-(h - 0.05)", facts=[vol("w * d * tl"), fact("supports", "Apoios", "Supports", "ns")])
 
 pilecap = recipe("pile_cap", "Pile cap", C + "bloco com altura de 0,6 vez a distância entre estacas ou mais; estacas a 3 diâmetros de eixo a eixo e 15 cm de borda (NBR 6122)", ["w", "h", "d"], [X(1.6, 0.6, 5), Z(1.6, 0.6, 5), Y(1.6, 0.8, 4), length("cap", "Altura do bloco", "Cap height", 0.6, 0.3, 1.6), length("dia", "Diâmetro da estaca", "Pile diameter", 0.3, 0.2, 0.8), length("col", "Largura do arranque", "Stub width", 0.35, 0.14, 0.8), switch("bars", "Ferros de espera", "Starter bars", True), BODY()],

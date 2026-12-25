@@ -20,8 +20,8 @@ BASE = dict(fj="0.035", cs="0.06", top="transom > 0 ? h - transom : h", g="0.003
 def frame(casing=True, transom=True, m="frame", stop=True, wide="w", high="h"):
     out = [box("fj", high, "wall", [f"(i == 0 ? -1 : 1) * ({wide} - fj) / 2", 0, 0], m, ALL, count=2, round=0.002, hide="top bottom", grain="y"), box(f"{wide} - 2 * fj", "fj", "wall", [0, f"{high} - fj", 0], m, ALL, round=0.002, hide="left right", grain="x")]
     if casing:
-        out += [box("cs", f"{high} + cs - 0.013", 0.012, [f"(i % 2 == 0 ? -1 : 1) * ({wide} / 2 + cs / 2 - 0.012)", 0, "(i < 2 ? 1 : -1) * (wall / 2 + 0.006)"], m, MID, count=4, round=0.0025, hide="bottom", grain="y"),
-                box(f"{wide} - 0.024", "cs", 0.012, [0, f"{high} - 0.012", "(i == 0 ? 1 : -1) * (wall / 2 + 0.006)"], m, MID, count=2, round=0.0025, hide="left right", grain="x")]
+        out += [box("cs", f"{high} + cs - 0.013", 0.012, [f"(i % 2 == 0 ? -1 : 1) * ({wide} / 2 + cs / 2 - 0.012)", 0, "(i < 2 ? 1 : -1) * (wall / 2 + 0.006)"], m, ALL, count=4, round=0.0025, hide="bottom", grain="y"),
+                box(f"{wide} - 0.024", "cs", 0.012, [0, f"{high} - 0.012", "(i == 0 ? 1 : -1) * (wall / 2 + 0.006)"], m, ALL, count=2, round=0.0025, hide="left right", grain="x")]
     if stop:
         out += [box(0.012, "top - fj", 0.03, [f"(i == 0 ? -1 : 1) * ({wide} / 2 - fj - 0.006)", 0, "zl - (way == 0 ? -1 : 1) * (lt / 2 + 0.016)"], m, NEAR, count=2, hide="top bottom", grain="y"), box(f"{wide} - 2 * fj", 0.012, 0.03, [0, "top - fj - 0.012", "zl - (way == 0 ? -1 : 1) * (lt / 2 + 0.016)"], m, NEAR, hide="left right", grain="x")]
     if transom:
@@ -39,28 +39,27 @@ def leaves(n, x0, styles, hs, y0="0.006", z="zl", m="leaf", moves="leaf", handle
     add = lambda cond, p: out.append({**p, "when": f"({p['when']}) && {cond}" if "when" in p and cond != "1" else p.get("when", cond)} if cond != "1" or "when" in p else p) if cond != "0" else None
     y = lambda e: f"{y0} + {e}"
     add(on("flat"), box("lw", "lh", "lt", ["x0 + lw / 2", y0, z], m, NEAR, let=base("1"), count=n, round=0.002, grain="y", moves=moves))
-    out.append(box("lw", "lh", "lt", ["x0 + lw / 2", y0, z], m, FROM_MID, let=base("1"), count=n, grain="y", moves=moves, when="1" if on("glass", "half") == "0" else f"!{on('glass', 'half')}"))
-    add(framed, box(st, "lh", "lt", [f"x0 + (q == 0 ? {st} / 2 : lw - {st} / 2)", y0, z], m, NEAR if on("glass", "half") == "0" else MID, let=base("2"), count=f"({n}) * 2", round=0.002, grain="y", moves=moves))
-    add(framed, box(f"lw - 2 * {st}", "q == 0 ? rb : st", "lt", ["x0 + lw / 2", y("(q == 0 ? 0 : lh - st)"), z], m, NEAR if on("glass", "half") == "0" else MID, let=base("2"), count=f"({n}) * 2", round=0.002, hide="left right", grain="x", moves=moves))
+    whole = on("flat", "boards")  # from afar: a slab, or what fills the frame: thin behind the raised panels, thick in place of the slats
+    out.append(box(f"{whole} ? lw : lw - 2 * st + 0.004", f"{whole} ? lh : {on('half')} ? ceil(rows / 2) * (ch + mr) : lh - rb - st", f"lt * ({whole} ? 1 : {on('louver')} ? 0.8 : 0.36)", ["x0 + lw / 2", y(f"({whole} ? 0 : rb)"), z], m, FROM_MID, let=base("1"), count=n, grain="y", moves=moves, when=f"!{on('glass')}"))
+    add(framed, box(st, "lh", "lt", [f"x0 + (q == 0 ? {st} / 2 : lw - {st} / 2)", y0, z], m, ALL, let=base("2"), count=f"({n}) * 2", round=0.002, grain="y", moves=moves))
+    add(framed, box(f"lw - 2 * {st}", "q == 0 ? rb : st", "lt", ["x0 + lw / 2", y("(q == 0 ? 0 : lh - st)"), z], m, ALL, let=base("2"), count=f"({n}) * 2", round=0.002, hide="left right", grain="x", moves=moves))
     cell = dict(r="floor(q / cols)", c="q % cols", ix="x0 + st + (cw + mu) * (c + 0.5) - mu / 2", iy=f"{y0} + rb + (ch + mr) * r")
     if on("panels", "glass", "half") != "0":
         grid = on("panels", "glass", "half")
-        add(grid, box(f"lw - 2 * {st}", "mr", "lt * 0.9", ["x0 + lw / 2", y("rb + ch + (ch + mr) * q"), z], m, NEAR, let=base("max(1, rows - 1)"), count=f"rows > 1 ? ({n}) * (rows - 1) : 0", round=0.002, hide="left right", grain="x", moves=moves))
-        add(grid, box("mu", "lh - rb - st", "lt * 0.9", ["x0 + st + cw + mu / 2 + (cw + mu) * q", y("rb"), z], m, NEAR, let=base("max(1, cols - 1)"), count=f"cols > 1 ? ({n}) * (cols - 1) : 0", round=0.002, hide="top bottom", grain="y", moves=moves))
+        add(grid, box(f"lw - 2 * {st}", "mr", "lt * 0.9", ["x0 + lw / 2", y("rb + ch + (ch + mr) * q"), z], m, MID, let=base("max(1, rows - 1)"), count=f"rows > 1 ? ({n}) * (rows - 1) : 0", round=0.002, hide="left right", grain="x", moves=moves))
+        add(grid, box("mu", "lh - rb - st", "lt * 0.9", ["x0 + st + cw + mu / 2 + (cw + mu) * q", y("rb"), z], m, MID, let=base("max(1, cols - 1)"), count=f"cols > 1 ? ({n}) * (cols - 1) : 0", round=0.002, hide="top bottom", grain="y", moves=moves))
         solid = on("panels") if on("half") == "0" else f"({on('panels')} || {on('half')} && r < rows / 2)" if on("panels") != "0" else f"({on('half')} && r < rows / 2)"
         clear = on("glass") if on("half") == "0" else f"({on('glass')} || {on('half')} && r >= rows / 2)" if on("glass") != "0" else f"({on('half')} && r >= rows / 2)"
         if on("panels", "half") != "0":
             add(solid, box("cw + 0.008", "ch + 0.008", "lt * 0.36", ["ix", "iy - 0.004", z], m, NEAR, let=base("rows * cols", **cell), count=f"({n}) * rows * cols", hide="left right top bottom", grain="y", moves=moves))
-            add(solid, box("max(0.02, cw - 0.07)", "max(0.02, ch - 0.07)", "lt * 0.74", ["ix", "iy + ch / 2 - max(0.02, ch - 0.07) / 2", z], m, NEAR, let=base("rows * cols", **cell), count=f"({n}) * rows * cols", round=0.006, grain="y", moves=moves))
+            add(solid, box("max(0.02, cw - 0.07)", "max(0.02, ch - 0.07)", "lt * 0.74", ["ix", "iy + ch / 2 - max(0.02, ch - 0.07) / 2", z], m, MID, let=base("rows * cols", **cell), count=f"({n}) * rows * cols", round=0.006, grain="y", moves=moves))
         if on("glass", "half") != "0":
             add(clear, box("cw + 0.004", "ch + 0.004", 0.006, ["ix", "iy - 0.002", z], glass, NEAR, let=base("rows * cols", **cell), count=f"({n}) * rows * cols", hide="left right top bottom", moves=moves))
             out.append(box("lw - 2 * st + 0.004", "lh - rb - st", 0.006, ["x0 + lw / 2", y("rb"), z], glass, FROM_MID, let=base("1"), count=n, hide="left right top bottom", moves=moves, when=on("glass", "half")))
-            if on("half") != "0":
-                out.append(box("lw - 2 * st + 0.004", "(lh - rb - st) * 0.5", "lt * 0.8", ["x0 + lw / 2", y("rb"), z], m, FROM_MID, let=base("1"), count=n, hide="left right", moves=moves, when=on("half"), grain="y"))
     if on("louver") != "0":
         slats = "max(4, floor(min((lh - rb - st - 0.07) / 0.048, 200 / (" + n + "))))"
-        add(on("louver"), box("lw - 2 * st + 0.004", 0.008, "lt * 1.25", ["x0 + lw / 2", y("rb + (q < ns / 2 ? 0 : 0.07) + (lh - rb - st - 0.07) * (q + 0.5) / ns - 0.004"), z], m, NEAR, let=base(slats, ns=slats), count=f"({n}) * {slats}", turn=[38, 0, 0], hide="left right", moves=moves))
-        add(on("louver"), box("lw - 2 * st", 0.07, "lt", ["x0 + lw / 2", y("rb + (lh - rb - st - 0.07) * ceil(ns / 2) / ns"), z], m, NEAR, let=base("1", ns=slats), count=n, round=0.002, hide="left right", grain="x", moves=moves))
+        add(on("louver"), box("lw - 2 * st + 0.004", 0.008, "lt * 1.25", ["x0 + lw / 2", y("rb + (q < ns / 2 ? 0 : 0.07) + (lh - rb - st - 0.07) * (q + 0.5) / ns - 0.004"), z], m, MID, let=base(slats, ns=slats), count=f"({n}) * {slats}", turn=[38, 0, 0], hide="left right", moves=moves))
+        add(on("louver"), box("lw - 2 * st", 0.07, "lt", ["x0 + lw / 2", y("rb + (lh - rb - st - 0.07) * ceil(ns / 2) / ns"), z], m, MID, let=base("1", ns=slats), count=n, round=0.002, hide="left right", grain="x", moves=moves))
     if on("boards") != "0":
         nb = "max(3, round(lw / 0.12))"
         add(on("boards"), box(f"lw / {nb} - 0.002", "lh", "lt * 0.65", [f"x0 + lw * (q + 0.5) / {nb}", y0, f"{z} + lt * 0.17"], m, NEAR, let=base(nb), count=f"({n}) * {nb}", round=0.003, grain="y", moves=moves))

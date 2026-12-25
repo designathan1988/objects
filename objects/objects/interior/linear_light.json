@@ -29,14 +29,14 @@
   {"shape": "box", "size": [0.003, "ph - 0.004", "d - 0.0002"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.0012)", 0.002, 0], "count": 2, "round": 0.001, "material": "metal", "levels": [0, 2]},
   {"shape": "box", "size": ["w - 0.005", 0.006, 0.0035], "at": [0, 0, "(i == 0 ? -1 : 1) * (d / 2 - 0.00175)"], "count": 2, "round": 0.001, "hide": ["left", "right"], "material": "metal", "levels": [0, 0]},
   {"shape": "box", "size": ["w - 0.006", 0.012, "d - 0.0072"], "at": [0, 0.002, 0], "hide": ["left", "right"], "material": "lamp_strip", "levels": [0, 2]},
-  {"shape": "box", "size": ["w - 0.006", 0.004, "d - 0.0072"], "at": [0, "ph - 0.007", 0], "when": "up", "hide": ["left", "right"], "material": "lamp_strip", "levels": [0, 1]},
-  {"shape": "box", "size": ["w", 0.005, "d - 0.001"], "at": [0, "ph - 0.005", 0], "when": "!up", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.006", 0.004, "d - 0.0072"], "at": [0, "ph - 0.007", 0], "when": "up", "hide": ["left", "right"], "material": "lamp_strip", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.005, "d - 0.001"], "at": [0, "ph - 0.005", 0], "when": "!up", "material": "metal", "levels": [0, 2]},
   {"shape": "box", "size": [0.0008, "ph - 0.009", 0.0006], "at": ["-w / 2 + w * (i % (nj - 1) + 1) / nj", 0.0045, "(i < nj - 1 ? -1 : 1) * (d / 2 + 0.0001)"], "count": "(nj - 1) * 2", "material": "shadow_gap", "levels": [0, 0]},
-  {"shape": "box", "size": [0.02, 0.006, "d + 0.0006"], "at": ["-w / 2 + 0.12 + (w - 0.24) * i / (nc - 1)", "ph - 0.004", 0], "count": "nc", "round": 0.001, "material": "metal", "levels": [0, 1], "when": "hung == 0"},
+  {"shape": "box", "size": [0.02, 0.006, "d + 0.0006"], "at": ["-w / 2 + 0.12 + (w - 0.24) * i / (nc - 1)", "ph - 0.004", 0], "count": "nc", "round": 0.001, "material": "metal", "levels": [0, 2], "when": "hung == 0"},
   {"shape": "cyl", "size": [0.0009, "h - ph - 0.004", 0.0009], "at": ["-w / 2 + 0.12 + (w - 0.24) * i / (nc - 1)", "ph", 0], "count": "nc", "material": "steel", "levels": [0, 2], "when": "hung == 0"},
   {"shape": "cyl", "size": [0.004, 0.018, 0.004], "at": ["-w / 2 + 0.12 + (w - 0.24) * i / (nc - 1)", "ph + 0.0015", 0], "count": "nc", "material": "steel", "levels": [0, 0], "when": "hung == 0"},
-  {"shape": "cyl", "size": [0.019, 0.012, 0.019], "at": ["-w / 2 + 0.12 + (w - 0.24) * i / (nc - 1)", "h - 0.012", 0], "count": "nc", "round": 0.002, "material": "metal", "levels": [0, 1], "when": "hung == 0"},
-  {"shape": "tube", "path": [["w / 2 - 0.09", "ph", 0], ["w / 2 - 0.1", "(h + ph) / 2", 0.004], ["w / 2 - 0.12", "h - 0.01", 0]], "at": [0, 0, 0], "radius": 0.0016, "bend": 0.1, "material": "plastic_black", "levels": [0, 0], "when": "hung == 0"}
+  {"shape": "cyl", "size": [0.019, 0.012, 0.019], "at": ["-w / 2 + 0.12 + (w - 0.24) * i / (nc - 1)", "h - 0.012", 0], "count": "nc", "round": 0.002, "material": "metal", "levels": [0, 2], "when": "hung == 0"},
+  {"shape": "tube", "path": [["w / 2 - 0.09", "ph", 0], ["w / 2 - 0.1", "(h + ph) / 2", 0.004], ["w / 2 - 0.12", "h - 0.01", 0]], "at": [0, 0, 0], "radius": 0.0016, "bend": 0.1, "material": "plastic_black", "levels": [0, 1], "when": "hung == 0"}
  ],
  "lights": [
   {"at": ["-w / 2 + w / nl * (i % nl + 0.5)", "i < nl ? -0.02 : ph + 0.02", 0], "lumens": "lumens * w / nl * (up ? (i < nl ? 0.65 : 0.35) : 1)", "kelvin": "kelvin", "cone": 120, "turn": ["i < nl ? 0 : 180", 0, 0], "count": "up ? nl * 2 : nl"}

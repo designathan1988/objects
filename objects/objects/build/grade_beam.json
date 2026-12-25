@@ -23,7 +23,7 @@
  "parts": [
   {"shape": "box", "size": ["w", "tl", "d"], "at": [0, "h - tl", 0], "round": 0.012, "joined": true, "material": "body", "levels": [0, 2]},
   {"shape": "box", "size": ["w - 0.004", 0.004, "d + 0.006"], "at": [0, "h - 0.003", 0], "when": "seal", "hide": ["bottom"], "material": "lacquer_black", "levels": [0, 2]},
-  {"shape": "box", "size": ["w - 0.004", 0.12, 0.003], "at": [0, "h - 0.12", "(i == 0 ? -1 : 1) * (d / 2 + 0.0015)"], "count": "seal ? 2 : 0", "hide": ["left", "right"], "material": "lacquer_black", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.004", 0.12, 0.003], "at": [0, "h - 0.12", "(i == 0 ? -1 : 1) * (d / 2 + 0.0015)"], "count": "seal ? 2 : 0", "hide": ["left", "right"], "material": "lacquer_black", "levels": [0, 2]},
   {"shape": "cyl", "size": ["rp", "h - tl", "rp"], "at": ["-w / 2 + rp + 0.05 + (w - 2 * rp - 0.1) * i / (ns - 1)", 0, 0], "count": "ns", "hide": ["top"], "material": "body", "levels": [0, 2]}
  ],
  "facts": [

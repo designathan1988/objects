@@ -195,26 +195,28 @@ loft = recipe("loft_bed", "Loft bed", M + "colchão solteiro 0,88 x 1,88 m a 1,6
     anchors=[anchor("sleep", "lie", [0, "up + 0.17", "zm"], 90), anchor("climb", "stand", ["side_ * (w / 2 - ps - gate / 2)", 0, "d / 2 + 0.3"], 180), anchor("desk", "sit_at", [0, 0, "zm - db / 2 + dd + 0.2"], 180, when="under_ == 0"), anchor("top", "surface", [0, 0.74, "zm - db / 2 + dd / 2"], when="under_ == 0")], facts=[fact("places", "Lugares", "Sleeps", "1"), fact("below", "Altura livre embaixo", "Headroom below", "up - 0.09", "m")])
 
 # ------------------------------------------------------------------ clothes
-def clothes(count, x, y, z, width, long, let=None, when=None, seed="0"):
+def clothes(count, x, y, z, width, long, let=None, when=None, seed="0", lv=NEAR):
     """Garments on hangers, one behind another along a rod: x: the left end, y: the rod, width: how much of it they fill, long: the longest one."""
     k = dict(**(let or {}), g=f"i + {seed}", ln=f"({long}) * (0.62 + 0.38 * rand(g * 3 + 1))", hw="0.19 + 0.04 * rand(g * 3 + 2)")
     at = [f"{x} + ({width}) * (i + 0.5) / ({count})", y, z]
-    return [profile([["-hw", "-ln"], ["hw", "-ln"], [0.215, -0.13, 0.03], [0.05, -0.05], [-0.05, -0.05], [-0.215, -0.13, 0.03]], f"min(0.045, ({width}) / ({count}) * 0.8)", at, CLOTHES, NEAR, let=k, count=count, when=when, round=0.011, pick=f"floor(rand(g * 3 + 3) * {len(CLOTHES) - 0.01})"),
+    return [profile([["-hw", "-ln"], ["hw", "-ln"], [0.215, -0.13, 0.03], [0.05, -0.05], [-0.05, -0.05], [-0.215, -0.13, 0.03]], f"min(0.045, ({width}) / ({count}) * 0.8)", at, CLOTHES, lv, let=k, count=count, when=when, round=0.011, pick=f"floor(rand(g * 3 + 3) * {len(CLOTHES) - 0.01})"),
             box(0.003, 0.07, 0.003, [at[0], f"{y} - 0.055", at[2]], "steel", NEAR, let=k, count=count, when=when, hide="top bottom")]
 
 
-def folded(count, x, y, z, let, when, seed="0"):
+def folded(count, x, y, z, let, when, seed="0", lv=NEAR):
     """Piles of folded clothes: `count` piles of two to four pieces; x, y and `let` speak of k, the number of the pile."""
-    return box("0.27 - 0.03 * rand(i + 5)", 0.034, "0.33 - 0.04 * rand(i + 9)", [x, f"{y} + 0.0355 * (i % 4)", z], CLOTHES, NEAR, let=dict(k="floor(i / 4)", **let), count=f"({count}) * 4", when=f"({when}) && i % 4 < 2 + rand(k * 7 + {seed}) * 3", pick=f"floor(rand(i * 5 + {seed}) * {len(CLOTHES) - 0.01})", round=0.006)
+    return box("0.27 - 0.03 * rand(i + 5)", 0.034, "0.33 - 0.04 * rand(i + 9)", [x, f"{y} + 0.0355 * (i % 4)", z], CLOTHES, lv, let=dict(k="floor(i / 4)", **let), count=f"({count}) * 4", when=f"({when}) && i % 4 < 2 + rand(k * 7 + {seed}) * 3", pick=f"floor(rand(i * 5 + {seed}) * {len(CLOTHES) - 0.01})", round=0.006)
 
 
 SHOE = [[-0.13, 0], [0.135, 0], [0.142, 0.028], [0.09, 0.052], [0.03, 0.068], [-0.01, 0.1], [-0.12, 0.092], [-0.135, 0.04]]
 
 
-def shoes(pairs, x, y, z, let, when, seed):
+LEATHER = ["leather_black", "leather_brown", "leather_white", "leather_tan", "leather_red"]
+
+
+def shoes(pairs, x, y, z, let, when, seed, lv=NEAR):
     """Pairs of shoes, their toes out: x, y and `let` speak of k, the number of the pair."""
-    mats = ["leather_black", "leather_brown", "leather_white", "leather_tan", "leather_red"]
-    return profile(SHOE, 0.078, [f"{x} + {sx} * 0.046", y, z], mats, NEAR, let=dict(k="floor(i / 2)", **let), count=f"({pairs}) * 2", when=when, round=0.012, pick=f"floor(rand(k * 3 + {seed}) * 4.99)")
+    return profile(SHOE, 0.078, [f"{x} + {sx} * 0.046", y, z], LEATHER, lv, let=dict(k="floor(i / 2)", **let), count=f"({pairs}) * 2", when=when, round=0.012, pick=f"floor(rand(k * 3 + {seed}) * 4.99)")
 
 
 # ------------------------------------------------------------------ bedside table
@@ -252,19 +254,23 @@ def bays(long, x, z, first, count, drawer):
     kind = lambda k: f"({k} + {first}) % 4"
     k = dict(mw=e)
     rail = lambda y, t: cyl(0.0125, "mw - 0.018", [at("i"), f"{y} - (mw - 0.018) / 2", z], "metal", NEAR, let=k, count=count, when=f"{kind('i')} == {t}", turn=[0, 0, 90])
-    board = lambda y, t, per, dz=0, dy=0: box("mw - 0.0185", 0.018, f"d - 0.03", [at("floor(i / per)"), y, v(z, -0.012)], "body", MID, let=dict(per=per, **k), count=f"({count}) * ({per})", when=f"{kind('floor(i / per)')} == {t}", hide="left right", grain="x")
-    hang = lambda y, t, long_, sd: clothes(f"({count}) * ng", f"{at('floor(i / ng)')} - (mw - 0.06) / 2 - (mw - 0.06) * floor(i / ng)", y, z, f"(mw - 0.06) * ({count})", long_, let=k, when=f"{kind('floor(i / ng)')} == {t} && rand(i + {sd}) < full + 0.02", seed=sd)
+    board = lambda y, t, per, dz=0, dy=0: box("mw - 0.0185", 0.018, f"d - 0.03", [at("floor(i / per)"), y, v(z, -0.012)], "body", ALL, let=dict(per=per, **k), count=f"({count}) * ({per})", when=f"{kind('floor(i / per)')} == {t}", hide="left right", grain="x")
+    hang = lambda y, t, long_, sd: [clothes(f"({count}) * ng", f"{at('floor(i / ng)')} - (mw - 0.06) / 2 - (mw - 0.06) * floor(i / ng)", y, z, f"(mw - 0.06) * ({count})", long_, let=k, when=f"{kind('floor(i / ng)')} == {t} && rand(i + {sd}) < full + 0.02", seed=sd, lv=MID),
+        # from afar three garments stand for all those of a rail
+        box("mw * 0.17", "ln - 0.09", 0.41, [f"{at('floor(i / 3)')} + (i % 3 - 1) * (mw - 0.06) / 3", f"{y} - ln", z], CLOTHES, FAR, let=dict(g=f"floor((i + 0.5) * ng / 3) + {sd}", ln=f"({long_}) * (0.62 + 0.38 * rand(g * 3 + 1))", **k), count=f"({count}) * 3", when=f"{kind('floor(i / 3)')} == {t} && full > 0.1", pick=f"floor(rand(g * 3 + 3) * {len(CLOTHES) - 0.01})", hide="bottom back")]
     kd = dict(k="floor(i / 3)", **k)
+    kn = dict(k="i", **k)
     df = dict(count=f"({count}) * 3", when=f"{kind('k')} == 1", moves=drawer)
     return [box(0.018, "h", "d", [f"{v(x)} - ({long}) / 2 + 0.009 + mw * i", 0, z], "body", ALL, let=k, count=f"({count}) + 1", round=0.0015, grain="y"), box(f"({long}) - 0.037", "h - 0.07", 0.008, [x, 0.06, v(z, f"-d / 2 + 0.005")], "back_m", ALL, hide="left right top bottom", grain="y"),
             box("mw - 0.0185", 0.018, f"d - 0.004", [at("floor(i / 2)"), "i % 2 == 0 ? 0.06 : h - 0.018", z], "body", ALL, let=k, count=f"({count}) * 2", hide="left right", grain="x"), box("mw - 0.019", 0.06, 0.016, [at("i"), 0, v(z, f"d / 2 - 0.05")], "body", MID, let=k, count=count, hide="left right top bottom"),
             board("h - 0.38", 0, "1"), rail("h - 0.44", 0), hang("h - 0.44", 0, "h - 0.95", "300"), board("0.3", 0, "1"),
             board("0.078 + dh + 0.0005 + (h - 0.1 - dh) * (i % per) / per", 1, "ns1"), rail("h - 0.16", 2), hang("h - 0.16", 2, "(h - 0.3) / 2 - 0.1", "400"), board("h / 2 - 0.035", 2, "1"), rail("h / 2 - 0.1", 2), hang("h / 2 - 0.1", 2, "(h - 0.3) / 2 - 0.1", "500"), board("0.078 + (h - 0.1) * (i % per + 1) / (per + 1)", 3, "ns2"),
             box("mw - 0.024", "dh / 3 - 0.004", 0.018, [at("k"), "0.079 + dh / 3 * (i % 3)", v(z, f"d / 2 - 0.012")], "front", ALL, let=kd, round=0.002, grain="x", **df), box("mw * 0.4", 0.012, 0.014, [at("k"), "0.079 + dh / 3 * (i % 3 + 0.78)", v(z, f"d / 2 + 0.004")], "metal", NEAR, let=kd, round=0.003, **df), box("mw - 0.05", "dh / 3 - 0.07", 0.012, [at("k"), "0.095 + dh / 3 * (i % 3)", v(z, f"-d / 2 + 0.04")], "pine", NEAR, let=kd, **df), box("mw - 0.053", 0.01, f"d - 0.06", [at("k"), "0.09 + dh / 3 * (i % 3)", v(z, 0.008)], "pine", NEAR, let=kd, **df),
-            folded(f"({count}) * (ns1 - 1) * 2", f"{at('floor(k / (ns1 * 2 - 2))')} + (k % 2 == 0 ? -1 : 1) * min(0.18, mw / 4)", "0.0965 + dh + (h - 0.1 - dh) * (floor(k / 2) % (ns1 - 1)) / ns1", v(z, 0.03), k, when=f"{kind('floor(k / (ns1 * 2 - 2))')} == 1 && rand(k + 77) < full + 0.02", seed="600"),
-            shoes(f"({count}) * 3", f"{at('floor(k / 3)')} + (k % 3 - 1) * mw * 0.29", 0.0785, v(z, 0.03), k, when=f"{kind('floor(k / 3)')} == 0 && rand(k + 31) < full + 0.02", seed="700"), shoes(f"({count}) * ns2 * 3", f"{at('floor(k / (ns2 * 3))')} + (k % 3 - 1) * mw * 0.29", "0.0965 + (h - 0.1) * (floor(k / 3) % ns2 + 1) / (ns2 + 1)", v(z, 0.03), k, when=f"{kind('floor(k / (ns2 * 3))')} == 3 && rand(k + 131) < full + 0.02", seed="800"),
-            box("(mw - 0.08) / 4", "q == 0 ? h - 1 : (h - 0.3) / 2 - 0.25", 0.4, [f"{at('floor(i / 8)')} + ((i % 4) - 1.5) * (mw - 0.08) / 4", "q == 0 ? 0.42 : i % 8 < 4 ? h - 0.25 - ((h - 0.3) / 2 - 0.25) : h / 2 - 0.19 - ((h - 0.3) / 2 - 0.25)", z], CLOTHES, FROM_MID, let=dict(q=kind("floor(i / 8)"), **k), count=f"full > 0.1 ? ({count}) * 8 : 0", when="(q == 0 && i % 8 < 4) || q == 2", pick="i * 3 + floor(i / 4)", hide="top bottom"),
-            box("0.3 + 0.06 * rand(i + 5)", 0.17, 0.3, [f"{at('floor(i / 2)')} + {sx} * min(0.2, mw / 4)", "h - 0.3615", v(z, 0.02)], ["cloth_sand", "cloth_cream", "wicker_honey"], NEAR, let=k, count=f"({count}) * 2", when=f"{kind('floor(i / 2)')} == 0 && rand(i + 11) < full + 0.02", pick="floor(rand(i + 9) * 2.99)", round=0.006, label=dict(at=[0.38, 0.4, 0.62, 0.62], material="label_cream"))]
+            folded(f"({count}) * (ns1 - 1) * 2", f"{at('floor(k / (ns1 * 2 - 2))')} + (k % 2 == 0 ? -1 : 1) * min(0.18, mw / 4)", "0.0965 + dh + (h - 0.1 - dh) * (floor(k / 2) % (ns1 - 1)) / ns1", v(z, 0.03), k, when=f"{kind('floor(k / (ns1 * 2 - 2))')} == 1 && rand(k + 77) < full + 0.02", seed="600", lv=MID),
+            shoes(f"({count}) * 3", f"{at('floor(k / 3)')} + (k % 3 - 1) * mw * 0.29", 0.0785, v(z, 0.03), k, when=f"{kind('floor(k / 3)')} == 0 && rand(k + 31) < full + 0.02", seed="700", lv=MID), shoes(f"({count}) * ns2 * 3", *(row := (f"{at('floor(k / (ns2 * 3))')} + (k % 3 - 1) * mw * 0.29", "0.0965 + (h - 0.1) * (floor(k / 3) % ns2 + 1) / (ns2 + 1)", v(z, 0.03))), k, when=(there := f"{kind('floor(k / (ns2 * 3))')} == 3 && rand(k + 131) < full + 0.02"), seed="800"), box(0.165, 0.075, 0.27, list(row), LEATHER, FROM_MID, let=kn, count=f"({count}) * ns2 * 3", when=there, pick="floor(rand(k * 3 + 800) * 4.99)", hide="bottom back left right"),
+            # from afar one block for each pile of clothes, or one for each shelf in a closet of many modules
+            box("piles == 1 ? 0.26 + 2 * min(0.18, mw / 4) : 0.26", 0.105, 0.31, [f"{at('floor(i / ((ns1 - 1) * piles))')} + (piles == 1 ? 0 : i % 2 == 0 ? -1 : 1) * min(0.18, mw / 4)", "0.0965 + dh + (h - 0.1 - dh) * (floor(k / 2) % (ns1 - 1)) / ns1", v(z, 0.03)], CLOTHES, FAR, let=dict(k="i * 2 / piles", **k), count=f"({count}) * (ns1 - 1) * piles", when=f"{kind('floor(i / ((ns1 - 1) * piles))')} == 1 && rand(k + 77) < full + 0.02", pick=f"floor(rand(k * 20 + 605) * {len(CLOTHES) - 0.01})", hide="bottom back left right"),
+            box("0.3 + 0.06 * rand(i + 5)", 0.17, 0.3, [f"{at('floor(i / 2)')} + {sx} * min(0.2, mw / 4)", "h - 0.3615", v(z, 0.02)], ["cloth_sand", "cloth_cream", "wicker_honey"], ALL, let=k, count=f"({count}) * 2", when=f"{kind('floor(i / 2)')} == 0 && rand(i + 11) < full + 0.02", pick="floor(rand(i + 9) * 2.99)", round=0.006, label=dict(at=[0.38, 0.4, 0.62, 0.62], material="label_cream"))]
 
 
 def led(long, x, z):
@@ -274,7 +280,7 @@ def led(long, x, z):
 
 closet = recipe("walk_in_closet", "Walk-in closet", M + "módulos de 60 cm a 1,00 m por 45 a 60 cm de fundo, cabideiro longo a 1,75 m ou mais, dois curtos com 1,00 m cada, prateleira a cada 30 a 40 cm, sapateira a cada 18 a 25 cm", ["w", "h", "leg == 0 ? d : side"], [W(2.7, 1.2, 6), D(0.5, 0.4, 0.65), H(2.3, 2.0, 3.0), choice("leg", "Formato", "Shape", "straight", ("straight", "Reto", "Straight"), ("left", "Em L à esquerda", "L to the left"), ("right", "Em L à direita", "L to the right")), length("side", "Comprimento da perna do L", "Length of the L", 2.1, 1.5, 5, "z", at=["leg == 1 ? -w / 2 + d / 2 : w / 2 - d / 2", 0.4, "side / 2"], when="leg > 0"), length("bay", "Largura de cada módulo", "Module width", 0.9, 0.6, 1.1), ratio("full", "Roupas", "Clothes", 0.85), switch("led_", "Luz embutida", "Built-in light", True), CABINET("oak_natural"), stuff("back_m", "Fundo", "Back", "lacquer_graphite", WOODS), FRONT("lacquer_graphite", "Frente das gavetas", "Drawer fronts"), METAL("iron_black", "Metais", "Metalwork")],
     [bays("w", 0, "zb", 0, "nm", "drawer"), led("w", 0, "zb"), on("leg == 1", across(bays("side - d - 0.002", "d / 2 + 0.001", "-w / 2 + d / 2", 1, "nw", "drawer_side") + [led("side - d - 0.002", "d / 2 + 0.001", "-w / 2 + d / 2")])), on("leg == 2", across(bays("side - d - 0.002", "d / 2 + 0.001", "-w / 2 + d / 2", 1, "nw", "drawer_side") + [led("side - d - 0.002", "d / 2 + 0.001", "-w / 2 + d / 2")], -1))],
-    dict(zb="leg == 0 ? 0 : -side / 2 + d / 2", nm="max(1, round(w / bay))", nw="leg > 0 ? max(1, round((side - d) / bay)) : 1", ng="max(5, round(bay / 0.085))", dh="0.6", ns1="max(3, round((h - 0.7) / 0.36))", ns2="max(5, round((h - 0.1) / 0.24)) - 1"), over=0.03, clear=dict(front=0.8), moving=[dict(id="drawer", name=two("Gavetas", "Drawers"), kind="slide", axis=[0, 0, 1], each="nm * 3", open="d * 0.7", seconds=0.6, when="floor(i / 3) % 4 == 1"), dict(id="drawer_side", name=two("Gavetas da perna do L", "Drawers of the L"), kind="slide", axis=["leg == 2 ? -1 : 1", 0, 0], each="nw * 3", open="d * 0.7", seconds=0.6, when="leg > 0 && (floor(i / 3) + 1) % 4 == 1")],
+    dict(zb="leg == 0 ? 0 : -side / 2 + d / 2", nm="max(1, round(w / bay))", nw="leg > 0 ? max(1, round((side - d) / bay)) : 1", ng="max(5, round(bay / 0.085))", dh="0.6", ns1="max(3, round((h - 0.7) / 0.36))", ns2="max(5, round((h - 0.1) / 0.24)) - 1", piles="(leg > 0 ? nm + nw : nm) > 8 ? 1 : 2"), over=0.03, clear=dict(front=0.8), moving=[dict(id="drawer", name=two("Gavetas", "Drawers"), kind="slide", axis=[0, 0, 1], each="nm * 3", open="d * 0.7", seconds=0.6, when="floor(i / 3) % 4 == 1"), dict(id="drawer_side", name=two("Gavetas da perna do L", "Drawers of the L"), kind="slide", axis=["leg == 2 ? -1 : 1", 0, 0], each="nw * 3", open="d * 0.7", seconds=0.6, when="leg > 0 && (floor(i / 3) + 1) % 4 == 1")],
     lights=[dict(at=["(i - 1) * w / 3", "h - 0.06", "zb + d / 2"], lumens="w * 250", kelvin=3500, count="led_ ? 3 : 0"), dict(at=["(leg == 2 ? 1 : -1) * (w / 2 - d)", "h - 0.06", "d / 2"], lumens="side * 600", kelvin=3500, when="led_ && leg > 0")], anchors=[anchor("open", "stand", ["leg == 0 ? 0 : leg == 1 ? d / 2 : -d / 2", 0, "zb + d / 2 + 0.6"], 180)], facts=[fact("bays", "Módulos", "Modules", "nm + (leg > 0 ? nw : 0)"), fact("long", "Frente de armários", "Storage front", "w + (leg > 0 ? side - d : 0)", "m")])
 
 # ------------------------------------------------------------------ vanity

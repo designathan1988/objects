@@ -22,10 +22,10 @@
  "parts": [
   {"shape": "box", "size": ["len", 0.04, "t"], "at": [0, "i == 0 ? 0 : (h) - 0.04", 0], "count": 2, "hide": ["left", "right"], "grain": "x", "material": "metal", "levels": [0, 2]},
   {"shape": "box", "size": ["span - 0.003", "h - 0.06", 0.01], "at": ["-len / 2 + span * (i + 0.5)", 0.03, 0], "count": "spans", "hide": ["top", "bottom"], "material": "glass", "levels": [0, 2]},
-  {"shape": "box", "size": [0.003, "h - 0.08", 0.011], "at": ["-len / 2 + span * (i + 1)", 0.04, 0], "count": "joint == 0 ? spans - 1 : 0", "hide": ["top", "bottom"], "material": "gasket", "levels": [0, 0]},
+  {"shape": "box", "size": [0.003, "h - 0.08", 0.011], "at": ["-len / 2 + span * (i + 1)", 0.04, 0], "count": "joint == 0 ? spans - 1 : 0", "hide": ["top", "bottom"], "material": "gasket", "levels": [0, 2]},
   {"shape": "box", "size": [0.03, "h - 0.08", "t * 0.8"], "at": ["-len / 2 + span * (i + 1)", 0.04, 0], "count": "joint == 1 ? spans - 1 : 0", "hide": ["top", "bottom"], "round": 0.002, "grain": "y", "material": "metal", "levels": [0, 2]},
   {"shape": "box", "size": ["len", 0.03, "t * 0.8"], "at": [0, "0.04 + (h - 0.08) * (i + 1) / (rows + 1) - 0.015", 0], "count": "rows", "hide": ["left", "right"], "grain": "x", "material": "metal", "levels": [0, 2]},
-  {"shape": "box", "size": ["len", "film == 1 ? 0.08 : 1.16", 0.0115], "at": [0, "film == 1 ? 0.92 : 0.04", 0], "when": "film > 0", "hide": ["left", "right"], "material": "glass_frosted", "levels": [0, 1]}
+  {"shape": "box", "size": ["len", "film == 1 ? 0.08 : 1.16", 0.0115], "at": [0, "film == 1 ? 0.92 : 0.04", 0], "when": "film > 0", "hide": ["left", "right"], "material": "glass_frosted", "levels": [0, 2]}
  ],
  "corner": [
   {"shape": "prism", "size": [0.04], "points": [[0, 0], [0, "-((t) / 2)"], ["((t) / 2) * tan(min(abs(turn), 150) / 2)", "-((t) / 2)"], ["((t) / 2) * sin(min(abs(turn), 150))", "-((t) / 2) * cos(min(abs(turn), 150))"]], "at": [0, "(0.04) / 2", 0], "turn": [-90, 0, 0], "when": "turn > 0.5", "joined": true, "material": "metal", "levels": [0, 2]},

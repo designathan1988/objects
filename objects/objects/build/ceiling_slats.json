@@ -29,10 +29,11 @@
  ],
  "parts": [
   {"shape": "box", "size": ["way == 0 ? w : sw", "tl", "way == 0 ? sw : d"], "at": ["way == 0 ? 0 : -w / 2 + pitch * (i + 0.5)", 0, "way == 0 ? -d / 2 + pitch * (i + 0.5) : 0"], "count": "ns", "round": 0.0018, "material": "wood", "levels": [0, 1]},
-  {"shape": "box", "size": ["w", "tl", "d"], "at": [0, 0, 0], "material": "wood", "levels": [2, 2]},
-  {"shape": "box", "size": ["way == 0 ? 0.03 : w - 0.04", 0.03, "way == 0 ? d - 0.04 : 0.03"], "at": ["way == 0 ? -w / 2 + w * (i + 0.5) / nr : 0", "tl", "way == 0 ? 0 : -d / 2 + d * (i + 0.5) / nr"], "count": "nr", "material": "lacquer_black", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", "tl", "sw"], "at": [0, 0, "-d / 2 + pitch * (i + 0.5)"], "count": "way == 0 ? ns : 0", "hide": ["left", "right"], "material": "wood", "levels": [2, 2]},
+  {"shape": "box", "size": ["sw", "tl", "d"], "at": ["-w / 2 + pitch * (i + 0.5)", 0, 0], "count": "way == 1 ? ns : 0", "hide": ["front", "back"], "material": "wood", "levels": [2, 2]},
+  {"shape": "box", "size": ["way == 0 ? 0.03 : w - 0.04", 0.03, "way == 0 ? d - 0.04 : 0.03"], "at": ["way == 0 ? -w / 2 + w * (i + 0.5) / nr : 0", "tl", "way == 0 ? 0 : -d / 2 + d * (i + 0.5) / nr"], "count": "nr", "material": "lacquer_black", "levels": [0, 2]},
   {"shape": "box", "size": ["w", 0.01, "d"], "at": [0, "h - 0.01", 0], "hide": ["top"], "material": "lacquer_black", "levels": [0, 2]},
-  {"shape": "box", "let": [{"id": "k", "is": "round(ns * (i + 1) / (nl + 1))"}], "size": ["way == 0 ? w - 0.3 : min(0.02, (pitch - sw) * 0.6)", 0.012, "way == 0 ? min(0.02, (pitch - sw) * 0.6) : d - 0.3"], "at": ["way == 0 ? 0 : -w / 2 + pitch * k", "tl * 0.6", "way == 0 ? -d / 2 + pitch * k : 0"], "count": "spots ? nl : 0", "material": "lamp_strip", "levels": [0, 1]}
+  {"shape": "box", "let": [{"id": "k", "is": "round(ns * (i + 1) / (nl + 1))"}], "size": ["way == 0 ? w - 0.3 : min(0.02, (pitch - sw) * 0.6)", 0.012, "way == 0 ? min(0.02, (pitch - sw) * 0.6) : d - 0.3"], "at": ["way == 0 ? 0 : -w / 2 + pitch * k", "tl * 0.6", "way == 0 ? -d / 2 + pitch * k : 0"], "count": "spots ? nl : 0", "material": "lamp_strip", "levels": [0, 2]}
  ],
  "lights": [
   {"at": ["way == 0 ? 0 : -w / 2 + across * (i + 1) / (nl + 1)", 0.02, "way == 0 ? -d / 2 + across * (i + 1) / (nl + 1) : 0"], "lumens": 900, "kelvin": 3000, "count": "spots ? nl : 0"}

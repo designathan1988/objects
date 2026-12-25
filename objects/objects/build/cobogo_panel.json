@@ -28,6 +28,8 @@
   {"id": "bh", "is": "ih / rows"},
   {"id": "zb", "is": "d / 2 - td / 2 - 0.01"},
   {"id": "zp", "is": "d / 2 - td - 0.04"},
+  {"id": "many", "is": "figure == 2 ? 2 : 1"},
+  {"id": "hole", "is": "(min(bw, bh) / 2 - rim) * (figure == 0 ? 1.75 : figure == 1 ? 1.41 : figure == 2 ? 0.62 : figure == 3 ? 1.43 : 1.8)"},
   {"id": "np", "is": "max(2, ceil(w / 1.6) + 1)"},
   {"id": "nq", "is": "max(2, ceil((h - 0.3) / 1.6) + 1)"}
  ],
@@ -42,8 +44,8 @@
   {"shape": "prism", "let": [{"id": "hb", "is": "min(bw, bh) / 2 - rim"}], "size": ["td"], "points": [["-bw / 2 + 0.003", "-bh / 2 + 0.003"], ["bw / 2 - 0.003", "-bh / 2 + 0.003"], ["bw / 2 - 0.003", "bh / 2 - 0.003"], ["-bw / 2 + 0.003", "bh / 2 - 0.003"]], "at": ["-iw / 2 + bw * (i % cols + 0.5)", "0.041 + bh * (floor(i / cols) + 0.5)", "zb"], "holes": [[["hb * 1.0000", "hb * 0.8000"], ["hb * -0.8000", "hb * -1.0000"], ["hb * 1.0000", "hb * -1.0000"]], [["hb * -1.0000", "hb * -0.8000"], ["hb * 0.8000", "hb * 1.0000"], ["hb * -1.0000", "hb * 1.0000"]]], "count": "figure == 4 ? cols * rows : 0", "when": "(i % cols + floor(i / cols)) % 2 == 1", "material": "front", "levels": [0, 0]},
   {"shape": "box", "size": ["iw", 0.0062, "td - 0.014"], "at": [0, "0.041 + bh * (i + 1) - 0.0031", "zb"], "count": "rows - 1", "hide": ["left", "right"], "material": "concrete_fair", "levels": [0, 0]},
   {"shape": "box", "size": [0.0062, "ih", "td - 0.014"], "at": ["-iw / 2 + bw * (i + 1)", 0.041, "zb"], "count": "cols - 1", "hide": ["top", "bottom"], "material": "concrete_fair", "levels": [0, 0]},
-  {"shape": "box", "size": ["rim * 2.8", "ih", "td"], "at": ["-iw / 2 + bw * i + (i == 0 ? rim * 1.4 : i == cols ? -rim * 1.4 : 0)", 0.041, "zb"], "count": "cols + 1", "hide": ["top", "bottom"], "material": "front", "levels": [1, 2]},
-  {"shape": "box", "size": ["iw", "rim * 2.8", "td * 0.98"], "at": [0, "clamp(0.041 + bh * i - rim * 1.4, 0.041, 0.041 + ih - rim * 2.8)", "zb"], "count": "rows + 1", "hide": ["left", "right"], "material": "front", "levels": [1, 2]},
+  {"shape": "box", "size": ["bw / many - hole", "ih", "td"], "at": ["clamp(-iw / 2 + bw / many * i, (bw / many - hole - iw) / 2, (iw - bw / many + hole) / 2)", 0.041, "zb"], "count": "cols * many + 1", "hide": ["top", "bottom"], "material": "front", "levels": [1, 2]},
+  {"shape": "box", "size": ["iw", "bh / many - hole", "td * 0.98"], "at": [0, "clamp(0.041 + bh / many * (i - 0.5) + hole / 2, 0.041, 0.041 + ih - bh / many + hole)", "zb"], "count": "rows * many + 1", "hide": ["left", "right"], "material": "front", "levels": [1, 2]},
   {"shape": "box", "let": [{"id": "px", "is": "clamp(-iw / 2 + bw * round(cols * i / (np - 1)), -w / 2 + 0.021, w / 2 - 0.021)"}], "size": [0.04, "h - 0.02", 0.04], "at": ["px", 0.01, "zp"], "count": "np", "grain": "y", "material": "metal", "levels": [0, 1]},
   {"shape": "box", "let": [{"id": "px", "is": "clamp(-iw / 2 + bw * round(cols * (i % np) / (np - 1)), -w / 2 + 0.021, w / 2 - 0.021)"}], "size": [0.034, 0.034, "zp - 0.02 + d / 2"], "at": ["px", "0.12 + (h - 0.27) * floor(i / np) / (nq - 1)", "(zp - 0.02 - d / 2) / 2"], "count": "np * nq", "hide": ["front", "back"], "material": "metal", "levels": [0, 1]},
   {"shape": "box", "let": [{"id": "px", "is": "clamp(-iw / 2 + bw * round(cols * (i % np) / (np - 1)), -w / 2 + 0.026, w / 2 - 0.026)"}], "size": [0.05, 0.13, 0.008], "at": ["px", "0.072 + (h - 0.27) * floor(i / np) / (nq - 1)", "-d / 2 + 0.004"], "count": "np * nq", "round": 0.002, "material": "metal", "levels": [0, 1]}

@@ -27,7 +27,7 @@
  "parts": [
   {"shape": "box", "size": ["way == 0 ? w : bw", "h - 0.02", "way == 0 ? bw : d"], "at": ["way == 0 ? 0 : -w / 2 + bw / 2 + (w - bw) * i / (nb - 1)", 0, "way == 0 ? -d / 2 + bw / 2 + (d - bw) * i / (nb - 1) : 0"], "count": "nb", "round": 0.006, "hide": ["top"], "material": "wood", "levels": [0, 2]},
   {"shape": "box", "size": ["way == 0 ? w / nk - 0.0012 : w", 0.02, "way == 0 ? d : d / nk - 0.0012"], "at": ["way == 0 ? -w / 2 + w / nk * (i + 0.5) : 0", "h - 0.02", "way == 0 ? 0 : -d / 2 + d / nk * (i + 0.5)"], "count": "nk", "round": 0.002, "hide": ["top"], "material": "board_m", "levels": [0, 1]},
-  {"shape": "box", "size": ["w", 0.02, "d"], "at": [0, "h - 0.02", 0], "material": "board_m", "levels": [2, 2]},
+  {"shape": "box", "size": ["w", 0.02, "d"], "at": [0, "h - 0.02", 0], "hide": ["top"], "material": "board_m", "levels": [2, 2]},
   {"shape": "box", "size": ["way == 0 ? bw * 1.5 : w", "h * 0.9", "way == 0 ? d : bw * 1.5"], "at": [0, "-h * 0.35", 0], "when": "cross && (way == 0 ? w : d) > 2.5", "round": 0.008, "material": "wood", "levels": [0, 2]}
  ],
  "facts": [

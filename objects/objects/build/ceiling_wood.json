@@ -27,8 +27,8 @@
  ],
  "parts": [
   {"shape": "box", "size": ["way == 0 ? w : bw - 0.001", 0.012, "way == 0 ? bw - 0.001 : d"], "at": ["way == 0 ? 0 : -w / 2 + bw * (i + 0.5)", 0, "way == 0 ? -d / 2 + bw * (i + 0.5) : 0"], "count": "nb", "round": 0.003, "hide": ["top"], "material": "wood", "levels": [0, 1]},
-  {"shape": "box", "size": ["w", 0.012, "d"], "at": [0, 0, 0], "material": "wood", "levels": [2, 2]},
-  {"shape": "box", "size": ["way == 0 ? 0.04 : w - 0.04", "h - 0.012", "way == 0 ? d - 0.04 : 0.04"], "at": ["way == 0 ? -w / 2 + w * (i + 0.5) / nr : 0", 0.012, "way == 0 ? 0 : -d / 2 + d * (i + 0.5) / nr"], "count": "nr", "hide": ["top"], "material": "pine", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.012, "d"], "at": [0, 0, 0], "hide": ["top"], "material": "wood", "levels": [2, 2]},
+  {"shape": "box", "size": ["way == 0 ? 0.04 : w - 0.04", "h - 0.012", "way == 0 ? d - 0.04 : 0.04"], "at": ["way == 0 ? -w / 2 + w * (i + 0.5) / nr : 0", 0.012, "way == 0 ? 0 : -d / 2 + d * (i + 0.5) / nr"], "count": "nr", "hide": ["top"], "material": "pine", "levels": [0, 2]},
   {"shape": "box", "size": ["w", 0.03, 0.02], "at": [0, -0.03, "(i == 0 ? -1 : 1) * (d / 2 - 0.01)"], "count": 2, "round": 0.008, "hide": ["top"], "material": "wood", "levels": [0, 2]},
   {"shape": "box", "size": [0.02, 0.03, "d - 0.04"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.01)", -0.03, 0], "count": 2, "round": 0.008, "hide": ["top"], "material": "wood", "levels": [0, 2]},
   {"shape": "lathe", "points": [[0.0, 0.006], [0.036, 0.006], [0.038, 0], [0.052, 0], [0.052, 0.006], [0, 0.008]], "at": ["-w / 2 + w * (i % lx + 0.5) / lx", -0.006, "-d / 2 + d * (floor(i / lx) + 0.5) / lz"], "count": "spots ? min(60, lx * lz) : 0", "material": "alu_white", "levels": [0, 0]},

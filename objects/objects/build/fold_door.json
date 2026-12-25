@@ -29,8 +29,8 @@
  "parts": [
   {"shape": "box", "size": ["fj", "h", "wall"], "at": ["(i == 0 ? -1 : 1) * (w - fj) / 2", 0, 0], "count": 2, "round": 0.002, "hide": ["top", "bottom"], "grain": "y", "material": "frame", "levels": [0, 2]},
   {"shape": "box", "size": ["w - 2 * fj", "fj", "wall"], "at": [0, "h - fj", 0], "round": 0.002, "hide": ["left", "right"], "grain": "x", "material": "frame", "levels": [0, 2]},
-  {"shape": "box", "size": ["cs", "h + cs - 0.013", 0.012], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 + cs / 2 - 0.012)", 0, "(i < 2 ? 1 : -1) * (wall / 2 + 0.006)"], "count": 4, "round": 0.0025, "hide": ["bottom"], "grain": "y", "material": "frame", "levels": [0, 1]},
-  {"shape": "box", "size": ["w - 0.024", "cs", 0.012], "at": [0, "h - 0.012", "(i == 0 ? 1 : -1) * (wall / 2 + 0.006)"], "count": 2, "round": 0.0025, "hide": ["left", "right"], "grain": "x", "material": "frame", "levels": [0, 1]},
+  {"shape": "box", "size": ["cs", "h + cs - 0.013", 0.012], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 + cs / 2 - 0.012)", 0, "(i < 2 ? 1 : -1) * (wall / 2 + 0.006)"], "count": 4, "round": 0.0025, "hide": ["bottom"], "grain": "y", "material": "frame", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.024", "cs", 0.012], "at": [0, "h - 0.012", "(i == 0 ? 1 : -1) * (wall / 2 + 0.006)"], "count": 2, "round": 0.0025, "hide": ["left", "right"], "grain": "x", "material": "frame", "levels": [0, 2]},
   {"shape": "box", "size": ["w - 2 * fj", 0.03, 0.04], "at": [0, "h - fj - 0.03", 0], "hide": ["left", "right"], "material": "metal", "levels": [0, 1]},
   {"shape": "box", "size": ["bw - 0.006", "lh", 0.012], "at": ["(hand == 0 ? 1 : -1) * (-w / 2 + fj + bw * (i + 0.5))", 0.008, 0], "count": "nb", "round": 0.003, "grain": "y", "moves": "fold", "material": "leaf", "levels": [0, 2]},
   {"shape": "box", "size": ["bw * 0.5", "lh * 0.62", 0.0145], "at": ["(hand == 0 ? 1 : -1) * (-w / 2 + fj + bw * (i + 0.5))", "lh * 0.24", 0], "count": "glazed ? nb : 0", "hide": ["left", "right", "top", "bottom"], "moves": "fold", "material": "glass_frosted", "levels": [0, 1]},

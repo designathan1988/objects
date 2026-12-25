@@ -22,8 +22,8 @@
  "parts": [
   {"shape": "box", "size": ["fj", "h", "wall"], "at": ["(i == 0 ? -1 : 1) * (w - fj) / 2", 0, 0], "count": 2, "round": 0.002, "hide": ["top", "bottom"], "grain": "y", "material": "frame", "levels": [0, 2]},
   {"shape": "box", "size": ["w - 2 * fj", "fj", "wall"], "at": [0, "h - fj", 0], "round": 0.002, "hide": ["left", "right"], "grain": "x", "material": "frame", "levels": [0, 2]},
-  {"shape": "box", "size": ["cs", "h + cs - 0.013", 0.012], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 + cs / 2 - 0.012)", 0, "(i < 2 ? 1 : -1) * (wall / 2 + 0.006)"], "count": 4, "round": 0.0025, "hide": ["bottom"], "grain": "y", "material": "frame", "levels": [0, 1]},
-  {"shape": "box", "size": ["w - 0.024", "cs", 0.012], "at": [0, "h - 0.012", "(i == 0 ? 1 : -1) * (wall / 2 + 0.006)"], "count": 2, "round": 0.0025, "hide": ["left", "right"], "grain": "x", "material": "frame", "levels": [0, 1]},
+  {"shape": "box", "size": ["cs", "h + cs - 0.013", 0.012], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 + cs / 2 - 0.012)", 0, "(i < 2 ? 1 : -1) * (wall / 2 + 0.006)"], "count": 4, "round": 0.0025, "hide": ["bottom"], "grain": "y", "material": "frame", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.024", "cs", 0.012], "at": [0, "h - 0.012", "(i == 0 ? 1 : -1) * (wall / 2 + 0.006)"], "count": 2, "round": 0.0025, "hide": ["left", "right"], "grain": "x", "material": "frame", "levels": [0, 2]},
   {"shape": "prism", "size": ["w + 2 * cs - 0.03"], "points": [["wall / 2 + 0.012 - 0.03", 0], ["wall / 2 + 0.012", 0], ["wall / 2 + 0.012", 0.02, 0.006], ["wall / 2 + 0.012", 0.02], ["wall / 2 + 0.012", 0.03], ["wall / 2 - 0.018", 0.03]], "at": [0, "h + cs - 0.042", 0], "turn": [0, -90, 0], "when": "crown == 1", "grain": "z", "material": "frame", "levels": [0, 1]},
   {"shape": "box", "size": ["w - 2 * fj", 0.012, "wall"], "at": [0, 0, 0], "when": "sillb", "round": 0.002, "hide": ["left", "right", "bottom"], "material": "stone", "levels": [0, 1]}
  ],
