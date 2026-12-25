@@ -15,7 +15,7 @@ float stillOpen = 1.0; vec3 stillSky = vec3( 0.0 );
 	directionalLight = directionalLights[ 0 ]; getDirectionalLightInfo( directionalLight, directLight );
 	#if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 0
 	directionalLightShadow = directionalLightShadows[ 0 ];
-	directLight.color *= receiveShadow ? getShadow( directionalShadowMap[ 0 ], directionalLightShadow.shadowMapSize, directionalLightShadow.shadowIntensity, directionalLightShadow.shadowBias, directionalLightShadow.shadowRadius, vDirectionalShadowCoord[ 0 ] + shaken( 2.0 / directionalLightShadow.shadowMapSize.x ) ) : 1.0;
+	directLight.color *= receiveShadow ? getShadow( directionalShadowMap[ 0 ], directionalLightShadow.shadowMapSize, directionalLightShadow.shadowIntensity, directionalLightShadow.shadowBias, directionalLightShadow.shadowRadius, shaken( vDirectionalShadowCoord[ 0 ], 2.0 / directionalLightShadow.shadowMapSize.x ) ) : 1.0;
 	#endif
 	RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );
 	#if NUM_DIR_LIGHTS > 1
@@ -23,7 +23,7 @@ float stillOpen = 1.0; vec3 stillSky = vec3( 0.0 );
 		directionalLight = directionalLights[ 1 ]; getDirectionalLightInfo( directionalLight, directLight ); float skySeen = 1.0;
 		#if defined( USE_SHADOWMAP ) && NUM_DIR_LIGHT_SHADOWS > 1
 		directionalLightShadow = directionalLightShadows[ 1 ];
-		skySeen = receiveShadow ? getShadow( directionalShadowMap[ 1 ], directionalLightShadow.shadowMapSize, directionalLightShadow.shadowIntensity, directionalLightShadow.shadowBias, directionalLightShadow.shadowRadius, vDirectionalShadowCoord[ 1 ] + shaken( 4.0 / directionalLightShadow.shadowMapSize.x ) ) : 1.0;
+		skySeen = receiveShadow ? getShadow( directionalShadowMap[ 1 ], directionalLightShadow.shadowMapSize, directionalLightShadow.shadowIntensity, directionalLightShadow.shadowBias, directionalLightShadow.shadowRadius, shaken( vDirectionalShadowCoord[ 1 ], 4.0 / directionalLightShadow.shadowMapSize.x ) ) : 1.0;
 		#endif
 		float facing = dot( geometryNormal, directLight.direction ), upward = inverseTransformDirection( geometryNormal, viewMatrix ).y, skyShare = 2.0 * max( facing, 0.0 ) * skySeen;
 		float groundShare = ( 0.5 - 0.5 * upward ) * mix( facing > 0.0 ? 2.0 * skySeen : 0.0, 0.4, smoothstep( -0.2, -0.7, upward ) ); // light off the ground reaches only what is open to the outside
@@ -41,7 +41,11 @@ function patch(material, glass, vary, detail) {
     Object.assign(shader.uniforms, shared); let f = shader.fragmentShader, begin = THREE.ShaderChunk.lights_fragment_begin; const from = begin.indexOf('#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )'), to = begin.indexOf('#pragma unroll_loop_end', from); begin = begin.slice(0, from) + DIRECT + begin.slice(begin.indexOf('#endif', to) + 6);
     const maps = THREE.ShaderChunk.lights_fragment_maps.replace('iblIrradiance += getIBLIrradiance( geometryNormal );', 'iblIrradiance += mix( getIBLIrradiance( geometryNormal ), PI * stillSky, uStill ) + PI * uFill * mix( 1.0, 0.4 + 0.6 * stillOpen, uStill );').replaceAll('radiance += getIBLRadiance(', 'radiance += mix( 1.0, stillOpen, uStill ) * getIBLRadiance(').replaceAll('clearcoatRadiance += getIBLRadiance(', 'clearcoatRadiance += mix( 1.0, stillOpen, uStill ) * getIBLRadiance(');
     f = f.replace('#include <lights_fragment_begin>', begin).replace('#include <lights_fragment_maps>', maps).replace('void main() {', `uniform float uStill, uSeed; uniform vec3 uGround; uniform vec3 uFill;
-vec4 shaken( float wide ) { if ( uStill < 0.5 ) return vec4( 0.0 ); vec2 p = gl_FragCoord.xy; float a = fract( 52.9829189 * fract( dot( p, vec2( 0.06711056, 0.00583715 ) ) ) + uSeed * 0.61803399 ), b = fract( 52.9829189 * fract( dot( p + 47.0, vec2( 0.00583715, 0.06711056 ) ) ) + uSeed * 0.75487767 ); return vec4( a - 0.5, b - 0.5, 0.0, 0.0 ) * wide; } // shadow edges of single rays melt into one another
+vec4 shaken( vec4 at, float wide ) { // shadow edges of single rays melt into one another; the depth follows the face, so that it never shades itself
+	if ( uStill < 0.5 ) return at; vec2 p = gl_FragCoord.xy; float a = fract( 52.9829189 * fract( dot( p, vec2( 0.06711056, 0.00583715 ) ) ) + uSeed * 0.61803399 ), b = fract( 52.9829189 * fract( dot( p + 47.0, vec2( 0.00583715, 0.06711056 ) ) ) + uSeed * 0.75487767 );
+	vec2 by = vec2( a - 0.5, b - 0.5 ) * wide; vec3 dx = dFdx( at.xyz ), dy = dFdy( at.xyz ); float det = dx.x * dy.y - dx.y * dy.x; vec2 lean = abs( det ) < 1e-14 ? vec2( 0.0 ) : vec2( dy.y * dx.z - dx.y * dy.z, dx.x * dy.z - dy.x * dx.z ) / det;
+	return at + vec4( by, clamp( dot( lean, by ), - 0.004, 0.004 ), 0.0 );
+}
 ${vary ? `varying vec3 vWorldAt;${NOISE}` : ''}\nvoid main() {`);
     if (detail < 1) f = f.replace('#include <map_fragment>', `diffuseColor.rgb *= mix( vec3( 0.5 ), texture2D( map, vMapUv ).rgb, ${detail.toFixed(3)} );`); // paint lets little of the grain through
     if (vary) { shader.vertexShader = shader.vertexShader.replace('void main() {', 'varying vec3 vWorldAt;\nvoid main() {').replace('#include <project_vertex>', '#include <project_vertex>\nvec4 wAt = vec4( transformed, 1.0 );\n#ifdef USE_INSTANCING\nwAt = instanceMatrix * wAt;\n#endif\nvWorldAt = ( modelMatrix * wAt ).xyz;'); f = f.replace('#include <map_fragment>', `#include <map_fragment>\n{ vec2 q = vWorldAt.xz + vWorldAt.y; float n = vNoise( q * 0.45 ) * 0.5 + vNoise( q * 1.7 + 9.0 ) * 0.3 + vNoise( q * 6.0 ) * 0.2; diffuseColor.rgb *= 1.0 + ( n - 0.5 ) * ${(vary * 2).toFixed(3)}; }`) }

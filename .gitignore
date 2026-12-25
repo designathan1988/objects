@@ -1,3 +1,4 @@
 sheets/work/
 __pycache__/
 *.pyc
+dist/

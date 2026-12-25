@@ -85,7 +85,7 @@ export class ObjectView {
   light(on) { if (this.on === on) return; this.on = on; this.dress() }
   shine() {
     this.lamps ??= []; const list = this.on ? this.model.details.lights : []; while (this.lamps.length > list.length) this.lamps.pop().removeFromParent();
-    list.forEach((l, k) => { let x = this.lamps[k]; if (!x) { x = new THREE.PointLight(); this.lamps.push(x); this.group.add(x); x.castShadow = true; x.shadow.mapSize.set(512, 512); x.shadow.camera.near = 0.03; x.shadow.camera.far = 14; x.shadow.bias = -0.002; x.shadow.normalBias = 0.02; x.shadow.radius = 3 } x.position.set(...l.at); x.userData.at = [...l.at]; x.color.copy(kelvin(l.kelvin)); x.userData.lumens = l.lumens; x.intensity = l.lumens / (4 * Math.PI) * this.library.lumen; x.decay = 2; x.distance = 14 });
+    list.forEach((l, k) => { let x = this.lamps[k]; if (!x) { x = new THREE.PointLight(); this.lamps.push(x); this.group.add(x); x.castShadow = true; x.shadow.mapSize.set(512, 512); x.shadow.camera.near = 0.03; x.shadow.camera.far = 14; x.shadow.bias = -0.002; x.shadow.normalBias = 0.02; x.shadow.radius = 3; x.shadow.intensity = 0.72 } x.position.set(...l.at); x.userData.at = [...l.at]; x.color.copy(kelvin(l.kelvin)); x.userData.lumens = l.lumens; x.intensity = l.lumens / (4 * Math.PI) * this.library.lumen; x.decay = 2; x.distance = 14 });
   }
   setLevel(level) { if (level === this.level) return; this.level = level; this.refresh() }
   release() { this.library.models.drop(this.model); this.model = null; this.group.removeFromParent() }
