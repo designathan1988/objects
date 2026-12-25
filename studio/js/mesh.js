@@ -170,7 +170,20 @@ function lathe(p, level) {
 }
 
 // ---------------------------------------------------------------- tube
+/** An outline (side, up) drawn along a path, mitred at its corners: mouldings, casings, gutters. */
+function sweep(p, level) {
+  const path = bent(p.path, p.bend ?? 0, level), closed = ring(path), line = flat(p.points, level), n = line.length, segs = path.length - 1, dir = [], X = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], unit = v => { const l = Math.hypot(...v) || 1; return v.map(x => x / l) }, dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; let run = 0;
+  for (let k = 0; k < segs; k++) { const d = path[k + 1].map((v, w) => v - path[k][w]), l = Math.hypot(...d) || 1; dir.push([d[0] / l, d[1] / l, d[2] / l, l]) } let side = unit(X(dir[0], Math.abs(dir[0][1]) > 0.95 ? [0, 0, 1] : [0, 1, 0])), ends = [];
+  for (let k = 0; k < segs; k++) {
+    const d = dir[k]; if (k > 0) { const b = dir[k - 1], axis = X(b, d), s = Math.hypot(...axis), c = dot(b, d); if (s > 1e-6) { const u = axis.map(v => v / s), w = X(u, side), g = dot(u, side) * (1 - c); side = unit(side.map((v, z) => v * c + w[z] * s + u[z] * g)) } } const up = X(side, d), first = to.vertices; let around = 0;
+    const spot = (end, x, y) => { const q = path[k + end]; let o = side.map((v, z) => v * x + up[z] * y); if (closed || (k + end > 0 && k + end < segs)) { const a = dir[(k + end + segs - 1) % segs], b = dir[(k + end) % segs], plane = unit([a[0] + b[0], a[1] + b[1], a[2] + b[2]]), f = dot(o, plane) / dot(d, plane); o = o.map((v, z) => v - d[z] * f) } return q.map((v, z) => v + o[z]) };
+    for (let w = 0; w < n; w++) { const a = line[w], b = line[(w + 1) % n], l = Math.hypot(b[0] - a[0], b[1] - a[1]); for (const end of [0, 1]) for (const [q, nx, ny, v] of [[a, a[4], a[5], around], [b, b[2], b[3], around + l]]) { const at = spot(end, q[0], q[1]); vertex(at[0], at[1], at[2], side[0] * nx + up[0] * ny, side[1] * nx + up[1] * ny, side[2] * nx + up[2] * ny, run + end * d[3], v) } const i = first + w * 4; quad(i, i + 2, i + 3, i + 1); around += l }
+    if (!closed) for (const end of [0, 1]) if ((k === 0 && !end) || (k === segs - 1 && end)) ends.push([end, line.map(q => spot(end, q[0], q[1])), d]); run += d[3];
+  }
+  const faces = ends.length ? cut(line) : []; for (const [end, list, d] of ends) { const way = end ? 1 : -1, first = to.vertices; list.forEach((q, k) => vertex(q[0], q[1], q[2], d[0] * way, d[1] * way, d[2] * way, line[k][0], line[k][1])); for (const [a, b, c] of faces) end ? tri(first + a, first + c, first + b) : tri(first + a, first + b, first + c) }
+}
 function tube(p, level) {
+  if (p.points) return sweep(p, level);
   const path = bent(p.path, p.bend ?? 0, level), closed = ring(path), n = tubeSides(p, level), r = p.radius ?? 0.01, kind = p.section ?? 'round', segs = path.length - 1, dir = [];
   for (let k = 0; k < segs; k++) { const d = path[k + 1].map((v, w) => v - path[k][w]), l = Math.hypot(...d) || 1; dir.push([d[0] / l, d[1] / l, d[2] / l, l]) }
   const section = []; // across (side, up) with normals

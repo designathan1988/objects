@@ -1,0 +1,34 @@
+{
+ "id": "half_wall",
+ "name": {"pt": "Meia parede", "en": "Half wall"},
+ "group": "build.walls",
+ "place": "run",
+ "source": "Medidas de mercado: 90 cm a 1,20 m de altura, tampo 2 a 4 cm mais largo que a parede; como guarda-corpo, a NBR 14718 pede 1,10 m",
+ "box": ["len", "h", "t + 0.04"],
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.4, "max": 1.6, "step": 0.001, "default": 1.05, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "t", "name": {"pt": "Espessura", "en": "Thickness"}, "type": "length", "unit": "m", "min": 0.08, "max": 0.5, "step": 0.005, "default": 0.12},
+  {"id": "base", "name": {"pt": "Altura do rodapé (0 = sem)", "en": "Skirting height (0 = none)"}, "type": "length", "unit": "m", "min": 0, "max": 0.3, "step": 0.005, "default": 0.08},
+  {"id": "front", "name": {"pt": "Acabamento da frente", "en": "Front finish"}, "type": "material", "kinds": ["wall", "masonry", "stone", "tile", "wood"], "default": "wall_paint"},
+  {"id": "back", "name": {"pt": "Acabamento do outro lado", "en": "Back finish"}, "type": "material", "kinds": ["wall", "masonry", "stone", "tile", "wood"], "default": "wall_paint"},
+  {"id": "coping", "name": {"pt": "Tampo", "en": "Top"}, "type": "material", "kinds": ["wood", "stone"], "default": "oak_natural"},
+  {"id": "trim", "name": {"pt": "Rodapé", "en": "Skirting"}, "type": "material", "kinds": ["wood", "stone", "paint"], "default": "painted_white", "when": "base > 0"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": ["len"], "points": [[0, 0], ["(t) / 2", 0], ["(t) / 2", "(0) + (h - 0.03)", 0], [0, "(0) + (h - 0.03)"]], "at": [0, 0, 0], "turn": [0, -90, 0], "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "prism", "size": ["len"], "points": [["-(t) / 2", 0], [0, 0], [0, "(0) + (h - 0.03)"], ["-(t) / 2", "(0) + (h - 0.03)", 0]], "at": [0, 0, 0], "turn": [0, -90, 0], "joined": true, "material": "back", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", "base", 0.014], "at": [0, 0, "(i == 0 ? 1 : -1) * ((t) / 2 + 0.007)"], "count": 2, "when": "base > 0", "hide": ["left", "right"], "grain": "x", "material": "trim", "levels": [0, 1]},
+  {"shape": "prism", "size": ["len"], "points": [["-((t) / 2 + 0.02)", 0], ["(t) / 2 + 0.02", 0], ["(t) / 2 + 0.02", 0.03, 0.006], ["-((t) / 2 + 0.02)", 0.03, 0.006]], "at": [0, "h - 0.03", 0], "turn": [0, -90, 0], "joined": true, "material": "coping", "levels": [0, 2]}
+ ],
+ "corner": [
+  {"shape": "prism", "size": ["h - 0.03"], "points": [[0, 0], [0, "-((t) / 2)"], ["((t) / 2) * tan(min(abs(turn), 150) / 2)", "-((t) / 2)"], ["((t) / 2) * sin(min(abs(turn), 150))", "-((t) / 2) * cos(min(abs(turn), 150))"]], "at": [0, "(h - 0.03) / 2", 0], "turn": [-90, 0, 0], "when": "turn > 0.5", "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "prism", "size": ["h - 0.03"], "points": [[0, 0], ["((t) / 2) * sin(min(abs(turn), 150))", "((t) / 2) * cos(min(abs(turn), 150))"], ["((t) / 2) * tan(min(abs(turn), 150) / 2)", "(t) / 2"], [0, "(t) / 2"]], "at": [0, "(h - 0.03) / 2", 0], "turn": [-90, 0, 0], "when": "turn < -0.5", "joined": true, "material": "back", "levels": [0, 2]},
+  {"shape": "prism", "size": ["base"], "points": [[0, 0], [0, "-((t) / 2 + 0.014)"], ["((t) / 2 + 0.014) * tan(min(abs(turn), 150) / 2)", "-((t) / 2 + 0.014)"], ["((t) / 2 + 0.014) * sin(min(abs(turn), 150))", "-((t) / 2 + 0.014) * cos(min(abs(turn), 150))"]], "at": [0, "(base) / 2", 0], "turn": [-90, 0, 0], "when": "(turn > 0.5) && (base > 0)", "joined": true, "material": "trim", "levels": [0, 1]},
+  {"shape": "prism", "size": ["base"], "points": [[0, 0], ["((t) / 2 + 0.014) * sin(min(abs(turn), 150))", "((t) / 2 + 0.014) * cos(min(abs(turn), 150))"], ["((t) / 2 + 0.014) * tan(min(abs(turn), 150) / 2)", "(t) / 2 + 0.014"], [0, "(t) / 2 + 0.014"]], "at": [0, "(base) / 2", 0], "turn": [-90, 0, 0], "when": "(turn < -0.5) && (base > 0)", "joined": true, "material": "trim", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.03], "points": [[0, 0], [0, "-((t) / 2 + 0.02)"], ["((t) / 2 + 0.02) * tan(min(abs(turn), 150) / 2)", "-((t) / 2 + 0.02)"], ["((t) / 2 + 0.02) * sin(min(abs(turn), 150))", "-((t) / 2 + 0.02) * cos(min(abs(turn), 150))"]], "at": [0, "h - 0.03 + (0.03) / 2", 0], "turn": [-90, 0, 0], "when": "turn > 0.5", "joined": true, "material": "coping", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.03], "points": [[0, 0], ["((t) / 2 + 0.02) * sin(min(abs(turn), 150))", "((t) / 2 + 0.02) * cos(min(abs(turn), 150))"], ["((t) / 2 + 0.02) * tan(min(abs(turn), 150) / 2)", "(t) / 2 + 0.02"], [0, "(t) / 2 + 0.02"]], "at": [0, "h - 0.03 + (0.03) / 2", 0], "turn": [-90, 0, 0], "when": "turn < -0.5", "joined": true, "material": "coping", "levels": [0, 2]}
+ ],
+ "anchors": [
+  {"id": "top", "kind": "surface", "at": [0, "h", 0], "face": 0}
+ ]
+}

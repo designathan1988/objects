@@ -1,0 +1,149 @@
+"""What the families of objects share: short names for parameters and parts, and the pieces that many recipes repeat (wall layers, corners,
+door leaves). A family writes plain recipes; the recipe is what the studio and the game read.
+A recipe edited by hand is safe: `save` leaves it alone and says so (its `hand` field, or a content that is not what the family last wrote)."""
+import csv, hashlib, json, os, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path[:0] = [ROOT, os.path.join(ROOT, "tools")]
+from tidy import dump
+
+LIST = {r["id"]: r for r in csv.DictReader(open(os.path.join(ROOT, "reference", "objects.csv"), encoding="utf-8-sig"), delimiter=";")}
+WRITTEN = os.path.join(HERE, "written.json")
+NEAR, MID, ALL, FAR, FROM_MID = [0, 0], [0, 1], [0, 2], [2, 2], [1, 2]
+
+# ------------------------------------------------------------------ parameters
+two = lambda pt, en: dict(pt=pt, en=en)
+
+
+def number(id, pt, en, kind, unit, default, low, high, step, axis=None, still=None, at=None, when=None, **more):
+    p = dict(id=id, name=two(pt, en), type=kind, unit=unit, min=low, max=high, step=step, default=default)
+    if axis:
+        p["handle"] = dict(axis=axis, still=still or {"y": "floor"}.get(axis, "middle"), **({"at": at} if at else {}), **more)
+    if when:
+        p["when"] = when
+    return p
+
+
+def length(id, pt, en, default, low, high, axis=None, still=None, step=None, **more):
+    return number(id, pt, en, "length", "m", default, low, high, step or (0.001 if axis else 0.005 if high <= 0.6 else 0.01), axis, still, **more)
+
+
+count = lambda id, pt, en, default, low, high, when=None: number(id, pt, en, "count", "count", default, low, high, 1, when=when)
+ratio = lambda id, pt, en, default, low=0, high=1, when=None: number(id, pt, en, "ratio", "ratio", default, low, high, 0.05, when=when)
+angle = lambda id, pt, en, default, low, high, when=None, step=1: number(id, pt, en, "angle", "deg", default, low, high, step, when=when)
+
+
+def choice(id, pt, en, default, *options, when=None):
+    p = dict(id=id, name=two(pt, en), type="choice", default=default, options=[dict(id=a, name=two(b, c)) for a, b, c in options])
+    return {**p, "when": when} if when else p
+
+
+def switch(id, pt, en, default, when=None):
+    p = dict(id=id, name=two(pt, en), type="switch", default=default)
+    return {**p, "when": when} if when else p
+
+
+def stuff(id, pt, en, default, kinds, when=None):
+    p = dict(id=id, name=two(pt, en), type="material", kinds=kinds.split(), default=default)
+    return {**p, "when": when} if when else p
+
+
+wall = lambda default=0.15: {**length("wall", "Espessura da parede", "Wall thickness", default, 0.09, 0.5, step=0.01), "from": "host"}
+lets = lambda **k: [dict([("id", a), ("is", str(b))]) for a, b in k.items()]
+fact = lambda id, pt, en, is_, unit="count", **k: dict([("id", id), ("name", two(pt, en)), ("is", str(is_)), ("unit", unit)], **k)
+anchor = lambda id, kind, at, face=0, **k: dict(id=id, kind=kind, at=at, face=face, **k)
+
+# ------------------------------------------------------------------ parts
+
+
+def part(shape, material, levels, at=(0, 0, 0), **k):
+    k = {a: b for a, b in k.items() if b is not None}
+    for a in ("hide",):
+        if isinstance(k.get(a), str):
+            k[a] = k[a].split()
+    if isinstance(k.get("let"), dict):
+        k["let"] = lets(**k["let"])
+    return dict(shape=shape, **{a: k.pop(a) for a in ("let", "size", "points", "path") if a in k}, at=list(at), **k, material=material, levels=levels)
+
+
+def box(w, h, d, at, material, levels=MID, **k):
+    return part("box", material, levels, at, size=[w, h, d], **k)
+
+
+def cyl(r, h, at, material, levels=MID, top=None, **k):
+    return part("cyl", material, levels, at, size=[r, h, r if top is None else top], **k)
+
+
+ball = lambda r, at, material, levels=NEAR, **k: part("ball", material, levels, at, size=[r], **k)
+puff = lambda w, h, d, at, material, levels=MID, **k: part("puff", material, levels, at, size=[w, h, d], **k)
+prism = lambda deep, points, at, material, levels=MID, **k: part("prism", material, levels, at, size=[deep], points=points, **k)
+lathe = lambda points, at, material, levels=MID, **k: part("lathe", material, levels, at, points=points, **k)
+tube = lambda r, path, at, material, levels=MID, **k: part("tube", material, levels, at, radius=r, path=path, **k)
+sheet = lambda thick, points, at, material, levels=MID, **k: part("sheet", material, levels, at, size=[thick], thick=thick, points=points, **k)
+bar = lambda r, path, at, material, levels=MID, **k: tube(r, path, at, material, levels, section="square", **k)
+
+
+def profile(points, long, at, material, levels=MID, **k):
+    """An outline (z forward, y up), anticlockwise, drawn out along x."""
+    return prism(long, points, at, material, levels, turn=[0, -90, 0], **k)
+
+
+def upright(points, h, at, material, levels=MID, **k):
+    """An outline seen from above (x, -z), anticlockwise, raised by h."""
+    return prism(h, points, [at[0], f"{at[1]} + ({h}) / 2" if at[1] else f"({h}) / 2", at[2]], material, levels, turn=[-90, 0, 0], **k)
+
+
+def corner(front, back, y, h, material, back_material=None, levels=ALL, **k):
+    """What two straights leave open outside their corner: `front` and `back` are how far each face stands from the path."""
+    out, a = [], "min(abs(turn), 150)"
+    if front:
+        out.append(upright([[0, 0], [0, f"-({front})"], [f"({front}) * tan({a} / 2)", f"-({front})"], [f"({front}) * sin({a})", f"-({front}) * cos({a})"]], h, [0, y, 0], material, levels, when="turn > 0.5", joined=True, **k))
+    if back:
+        out.append(upright([[0, 0], [f"({back}) * sin({a})", f"({back}) * cos({a})"], [f"({back}) * tan({a} / 2)", back], [0, back]], h, [0, y, 0], back_material or material, levels, when="turn < -0.5", joined=True, **k))
+    return out
+
+
+def mitre(points, y, material, levels=ALL, **k):
+    """The same moulding turned round a corner, inner or outer. `points`: (z, y), as in `profile`."""
+    return part("tube", material, levels, [0, y, 0], points=points, path=[[-0.002, 0, 0], [0, 0, 0], ["0.002 * cos(turn)", 0, "-0.002 * sin(turn)"]], when="abs(turn) > 0.5", **k)
+
+
+# ------------------------------------------------------------------ a recipe
+
+
+def flat_list(parts):
+    return [p for q in parts for p in (flat_list(q) if isinstance(q, list) else [q])]
+
+
+def recipe(id, en, source, box_, params, parts, let=None, pt=None, place=None, **more):
+    row = LIST[id]
+    r = dict(id=id, name=two(pt or row["name_pt"].replace("’", "'"), en), group=row["group"], place=place or row["place"], source=source, box=box_)
+    order = ("cut", "clear", "below", "against", "rest", "fixed", "over", "loose", "plain")
+    r.update({k: more[k] for k in order if k in more})
+    r["params"] = params
+    if let:
+        r["let"] = lets(**let) if isinstance(let, dict) else let
+    r["parts"] = flat_list(parts)
+    r.update({k: (flat_list(v) if k in ("corner", "end") else v) for k, v in more.items() if k not in order})
+    return r
+
+
+def save(*recipes):
+    known = json.load(open(WRITTEN)) if os.path.exists(WRITTEN) else {}
+    mark = lambda t: hashlib.sha1(t.encode()).hexdigest()[:16]
+    done, kept = 0, []
+    for r in recipes:
+        folder = os.path.join(ROOT, "objects", "objects", r["group"].split(".")[0])
+        os.makedirs(folder, exist_ok=True)
+        path, text = os.path.join(folder, r["id"] + ".json"), dump(r)
+        if os.path.exists(path):
+            now = open(path, encoding="utf8").read()
+            if now != text and known.get(r["id"]) != mark(now):
+                kept.append(r["id"])
+                continue
+        open(path, "w", encoding="utf8").write(text)
+        known[r["id"]] = mark(text)
+        done += 1
+    json.dump(known, open(WRITTEN, "w"), indent=0, sort_keys=True)
+    print(f"{done} recipes written" + (f"; edited by hand and left alone: {', '.join(kept)}" if kept else ""))

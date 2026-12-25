@@ -1,7 +1,7 @@
 """Checks a delivery of parametric objects against the game's contract (PROMPT.md, section 5).
-Usage: python check_objects.py path/to/objects [--phase N]      N: every object of the list up to that phase must be there
+Usage: python check_objects.py path/to/objects [--phase N] [--only id,id]      N: every object of the list up to that phase must be there
 Prints one line per fault and exits with 1 when there is any. No library needed."""
-import csv, json, os, random, re, struct, sys
+import csv, json, multiprocessing, os, random, re, struct, sys
 import recipe as R
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -178,8 +178,16 @@ def check_today(folder, recipes, materials, say):
                 say(f"{path}: {m['kind']}: {fault}")
 
 
-def main(folder, phase):
-    faults, recipes = [], []
+def check_one(job):
+    """One recipe, in a process of its own: the same checks, on as many objects at a time as there are cores to spare."""
+    recipe, path, materials = job
+    faults = []
+    check(recipe, path, materials, faults.append)
+    return faults
+
+
+def main(folder, phase, only=None):
+    faults, recipes, jobs, pictures = [], [], [], []
     say = faults.append
     book = json.load(open(os.path.join(folder, "materials.json"), encoding="utf8"))
     materials = {m["name"]: m for m in book["materials"]}
@@ -198,11 +206,17 @@ def main(folder, phase):
                 say(f"{path}: {fault}")
                 continue
             recipes.append(r)
-            check(r, os.path.relpath(path, folder), materials, say)
+            if only and r.get("id") not in only:
+                continue
+            jobs.append((r, os.path.relpath(path, folder), materials))
             picture = os.path.join(folder, "pictures", f"{r.get('id')}.png")
             head = open(picture, "rb").read(26) if os.path.exists(picture) else b""
             if len(head) < 26 or struct.unpack(">II", head[16:24]) != (512, 512) or head[25] != 6:
-                say(f"pictures/{r.get('id')}.png must be a PNG of 512 x 512 with transparency")
+                pictures.append(f"pictures/{r.get('id')}.png must be a PNG of 512 x 512 with transparency")
+    with multiprocessing.Pool(max(1, (os.cpu_count() or 2) - 1)) as pool:
+        for found in pool.imap(check_one, jobs, chunksize=1):
+            faults.extend(found)
+    faults.extend(pictures)
     ids = [r.get("id") for r in recipes]
     for i in sorted({i for i in ids if ids.count(i) > 1}):
         say(f"two objects are called {i}")
@@ -220,4 +234,4 @@ def main(folder, phase):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    main(args[0], int(args[args.index("--phase") + 1]) if "--phase" in args else 0)
+    main(args[0], int(args[args.index("--phase") + 1]) if "--phase" in args else 0, set(args[args.index("--only") + 1].split(",")) if "--only" in args else None)

@@ -1,0 +1,27 @@
+{
+ "id": "skirting",
+ "name": {"pt": "Rodapé", "en": "Skirting"},
+ "group": "build.walls",
+ "place": "run",
+ "source": "Medidas de mercado: rodapé de 7 a 20 cm de altura por 12 a 20 mm",
+ "box": ["len", "h", "t"],
+ "against": "wall",
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.03, "max": 0.3, "step": 0.001, "default": 0.1, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "t", "name": {"pt": "Espessura", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.008, "max": 0.04, "step": 0.001, "default": 0.015},
+  {"id": "form", "name": {"pt": "Perfil", "en": "Profile"}, "type": "choice", "default": "flat", "options": [{"id": "flat", "name": {"pt": "Reto", "en": "Flat"}}, {"id": "round", "name": {"pt": "Boleado", "en": "Rounded"}}, {"id": "classic", "name": {"pt": "Clássico", "en": "Classic"}}, {"id": "groove", "name": {"pt": "Com friso", "en": "Grooved"}}]},
+  {"id": "wood", "name": {"pt": "Material", "en": "Material"}, "type": "material", "kinds": ["wood", "paint", "stone", "wall"], "default": "painted_white"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": ["len"], "points": [["-t / 2", 0], ["t / 2", 0], ["t / 2", "h", 0.002], ["-t / 2", "h"]], "at": [0, 0, 0], "turn": [0, -90, 0], "when": "form == 0", "grain": "z", "material": "wood", "levels": [0, 2]},
+  {"shape": "prism", "size": ["len"], "points": [["-t / 2", 0], ["t / 2", 0], ["t / 2", "h", "t * 0.8"], ["-t / 2", "h"]], "at": [0, 0, 0], "turn": [0, -90, 0], "when": "form == 1", "grain": "z", "material": "wood", "levels": [0, 2]},
+  {"shape": "prism", "size": ["len"], "points": [["-t / 2", 0], ["t / 2", 0], ["t / 2", "h * 0.66"], ["t * 0.3", "h * 0.7", 0.003], ["t * 0.3", "h * 0.78"], ["t * 0.05", "h * 0.84", 0.004], ["-t * 0.1", "h", 0.003], ["-t / 2", "h"]], "at": [0, 0, 0], "turn": [0, -90, 0], "when": "form == 2", "grain": "z", "material": "wood", "levels": [0, 2]},
+  {"shape": "prism", "size": ["len"], "points": [["-t / 2", 0], ["t / 2", 0], ["t / 2", "h * 0.7"], ["t * 0.2", "h * 0.71"], ["t * 0.2", "h * 0.75"], ["t / 2", "h * 0.76"], ["t / 2", "h", 0.003], ["-t / 2", "h"]], "at": [0, 0, 0], "turn": [0, -90, 0], "when": "form == 3", "grain": "z", "material": "wood", "levels": [0, 2]}
+ ],
+ "corner": [
+  {"shape": "tube", "points": [["-t / 2", 0], ["t / 2", 0], ["t / 2", "h", 0.002], ["-t / 2", "h"]], "path": [[-0.002, 0, 0], [0, 0, 0], ["0.002 * cos(turn)", 0, "-0.002 * sin(turn)"]], "at": [0, 0, 0], "when": "form == 0 && abs(turn) > 0.5", "material": "wood", "levels": [0, 2]},
+  {"shape": "tube", "points": [["-t / 2", 0], ["t / 2", 0], ["t / 2", "h", "t * 0.8"], ["-t / 2", "h"]], "path": [[-0.002, 0, 0], [0, 0, 0], ["0.002 * cos(turn)", 0, "-0.002 * sin(turn)"]], "at": [0, 0, 0], "when": "form == 1 && abs(turn) > 0.5", "material": "wood", "levels": [0, 2]},
+  {"shape": "tube", "points": [["-t / 2", 0], ["t / 2", 0], ["t / 2", "h * 0.66"], ["t * 0.3", "h * 0.7", 0.003], ["t * 0.3", "h * 0.78"], ["t * 0.05", "h * 0.84", 0.004], ["-t * 0.1", "h", 0.003], ["-t / 2", "h"]], "path": [[-0.002, 0, 0], [0, 0, 0], ["0.002 * cos(turn)", 0, "-0.002 * sin(turn)"]], "at": [0, 0, 0], "when": "form == 2 && abs(turn) > 0.5", "material": "wood", "levels": [0, 2]},
+  {"shape": "tube", "points": [["-t / 2", 0], ["t / 2", 0], ["t / 2", "h * 0.7"], ["t * 0.2", "h * 0.71"], ["t * 0.2", "h * 0.75"], ["t / 2", "h * 0.76"], ["t / 2", "h", 0.003], ["-t / 2", "h"]], "path": [[-0.002, 0, 0], [0, 0, 0], ["0.002 * cos(turn)", 0, "-0.002 * sin(turn)"]], "at": [0, 0, 0], "when": "form == 3 && abs(turn) > 0.5", "material": "wood", "levels": [0, 2]}
+ ]
+}

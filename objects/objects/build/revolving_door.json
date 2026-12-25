@@ -1,0 +1,51 @@
+{
+ "id": "revolving_door",
+ "name": {"pt": "Porta giratória", "en": "Revolving door"},
+ "group": "build.doors",
+ "place": "opening",
+ "source": "Medidas de mercado: diâmetro de 1,80 a 3,60 m, 3 ou 4 asas, até 4 a 6 voltas por minuto; precisa de porta comum ao lado para acessibilidade",
+ "box": ["w", "h", "w"],
+ "cut": {"w": "w", "h": "h"},
+ "clear": {"front": 1.5, "back": 1.5},
+ "params": [
+  {"id": "w", "name": {"pt": "Largura do vão", "en": "Opening width"}, "type": "length", "unit": "m", "min": 1.8, "max": 4, "step": 0.001, "default": 2.4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do vão", "en": "Opening height"}, "type": "length", "unit": "m", "min": 2.3, "max": 3.6, "step": 0.001, "default": 2.6, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "wall", "name": {"pt": "Espessura da parede", "en": "Wall thickness"}, "type": "length", "unit": "m", "min": 0.09, "max": 0.5, "step": 0.01, "default": 0.2, "from": "host"},
+  {"id": "wings", "name": {"pt": "Asas", "en": "Wings"}, "type": "count", "unit": "count", "min": 3, "max": 4, "step": 1, "default": 4},
+  {"id": "crown", "name": {"pt": "Altura da coroa", "en": "Crown height"}, "type": "length", "unit": "m", "min": 0.12, "max": 0.8, "step": 0.05, "default": 0.3},
+  {"id": "lit", "name": {"pt": "Luz na coroa", "en": "Crown light"}, "type": "switch", "default": true},
+  {"id": "glass", "name": {"pt": "Vidro", "en": "Glass"}, "type": "material", "kinds": ["glass"], "default": "glass"},
+  {"id": "metal", "name": {"pt": "Ferragens", "en": "Hardware"}, "type": "material", "kinds": ["metal", "paint"], "default": "alu_bronze"},
+  {"id": "mat", "name": {"pt": "Piso", "en": "Floor"}, "type": "material", "kinds": ["stone", "carpet", "metal"], "default": "rubber"}
+ ],
+ "let": [
+  {"id": "r", "is": "w / 2"},
+  {"id": "side_a", "is": "wings == 4 ? 45 : 50"}
+ ],
+ "parts": [
+  {"shape": "cyl", "size": ["r", "crown", "r"], "at": [0, "h - crown", 0], "round": 0.008, "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["r - 0.02", 0.012, "r - 0.02"], "at": [0, 0, 0], "material": "mat", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["r - 0.02", 0], ["r", 0], ["r", 0.02], ["r - 0.02", 0.02]], "at": [0, 0, 0], "material": "metal", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["r - 0.018", 0.02], ["r - 0.008", 0.02], ["r - 0.008", "h - crown"], ["r - 0.018", "h - crown"], ["r - 0.018", 0.02]], "at": [0, 0, 0], "sweep": "2 * side_a", "turn": [0, "i == 0 ? -side_a : 180 - side_a", 0], "count": 2, "material": "glass", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "a", "is": "(i < 2 ? 0 : 180) + (i % 2 == 0 ? -1 : 1) * side_a"}], "size": [0.05, "h - crown", 0.05], "at": ["(r - 0.012) * cos(a)", 0, "-(r - 0.012) * sin(a)"], "turn": [0, "(i < 2 ? 0 : 180) + (i % 2 == 0 ? -1 : 1) * side_a", 0], "count": 4, "round": 0.003, "hide": ["top", "bottom"], "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.045, "h - crown - 0.012", 0.045], "at": [0, 0.012, 0], "moves": "wings", "count": "1", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "a", "is": "i * 360 / wings + 45"}], "size": ["r - 0.09", "h - crown - 0.13", 0.01], "at": ["(r / 2 + 0.01) * cos(a)", 0.09, "-(r / 2 + 0.01) * sin(a)"], "turn": [0, "i * 360 / wings + 45", 0], "count": "wings", "hide": ["left", "right", "top", "bottom"], "moves": "wings", "material": "glass", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "a", "is": "i * 360 / wings + 45"}], "size": ["r - 0.07", "0.07", 0.04], "at": ["(r / 2 + 0.005) * cos(a)", "floor(i / wings) == 0 ? 0.02 : h - crown - 0.075", "-(r / 2 + 0.005) * sin(a)"], "turn": [0, "i * 360 / wings + 45", 0], "count": "wings * 2", "round": 0.002, "moves": "wings", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "a", "is": "i * 360 / wings + 45"}], "size": [0.05, "h - crown - 0.03", 0.04], "at": ["(r - 0.055) * cos(a)", 0.018, "-(r - 0.055) * sin(a)"], "turn": [0, "i * 360 / wings + 45", 0], "count": "wings", "round": 0.002, "grain": "y", "moves": "wings", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [["r * 0.3", 0, 0.05], ["r * 0.75", 0, 0.05]], "at": [0, 1.0, 0], "radius": 0.014, "turn": [0, "i * 360 / wings + 45", 0], "count": "wings", "moves": "wings", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [["r * (i % 2 == 0 ? 0.32 : 0.73)", 0, 0], ["r * (i % 2 == 0 ? 0.32 : 0.73)", 0, 0.05]], "at": [0, 1.0, 0], "radius": 0.008, "turn": [0, "floor(i / 2) * 360 / wings + 45", 0], "count": "wings * 2", "moves": "wings", "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.05, 0.006, 0.05], "at": ["r * 0.55 * cos(i * 90 + 45)", "h - crown - 0.006", "r * 0.55 * sin(i * 90 + 45)"], "count": "lit ? 4 : 0", "material": "lamp_strip", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "wings", "name": {"pt": "Girar", "en": "Turn"}, "kind": "hinge", "axis": [0, 1, 0], "each": 1, "at": [0, 0, 0], "open": "360 / wings", "seconds": 3}
+ ],
+ "lights": [
+  {"at": [0, "h - crown - 0.05", 0], "lumens": 1200, "kelvin": 3500, "when": "lit"}
+ ],
+ "anchors": [
+  {"id": "through", "kind": "walk", "at": [0, 0, "(i == 0 ? 1 : -1) * (r + 0.4)"], "face": "i == 0 ? 180 : 0", "count": 2}
+ ],
+ "facts": [
+  {"id": "each", "name": {"pt": "Espaço por asa", "en": "Room for each wing"}, "is": "r * 6.283 / wings", "unit": "m"}
+ ]
+}

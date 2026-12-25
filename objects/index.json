@@ -293,6 +293,512 @@
  ],
  "objects": [
   {
+   "id": "acoustic_panel",
+   "name": {
+    "pt": "Painel acústico",
+    "en": "Acoustic panel"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/acoustic_panel.json",
+   "picture": "objects/pictures/acoustic_panel.png"
+  },
+  {
+   "id": "boiserie",
+   "name": {
+    "pt": "Boiserie",
+    "en": "Boiserie"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/boiserie.json",
+   "picture": "objects/pictures/boiserie.png"
+  },
+  {
+   "id": "cobogo_wall",
+   "name": {
+    "pt": "Parede de cobogó",
+    "en": "Breeze-block wall"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/cobogo_wall.json",
+   "picture": "objects/pictures/cobogo_wall.png"
+  },
+  {
+   "id": "crown_moulding",
+   "name": {
+    "pt": "Rodateto",
+    "en": "Crown moulding"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/crown_moulding.json",
+   "picture": "objects/pictures/crown_moulding.png"
+  },
+  {
+   "id": "glass_block_wall",
+   "name": {
+    "pt": "Parede de tijolo de vidro",
+    "en": "Glass block wall"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/glass_block_wall.json",
+   "picture": "objects/pictures/glass_block_wall.png"
+  },
+  {
+   "id": "half_wall",
+   "name": {
+    "pt": "Meia parede",
+    "en": "Half wall"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/half_wall.json",
+   "picture": "objects/pictures/half_wall.png"
+  },
+  {
+   "id": "partition_drywall",
+   "name": {
+    "pt": "Divisória leve",
+    "en": "Drywall partition"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/partition_drywall.json",
+   "picture": "objects/pictures/partition_drywall.png"
+  },
+  {
+   "id": "partition_folding",
+   "name": {
+    "pt": "Divisória retrátil",
+    "en": "Folding partition"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/partition_folding.json",
+   "picture": "objects/pictures/partition_folding.png"
+  },
+  {
+   "id": "partition_glass",
+   "name": {
+    "pt": "Divisória de vidro",
+    "en": "Glass partition"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/partition_glass.json",
+   "picture": "objects/pictures/partition_glass.png"
+  },
+  {
+   "id": "partition_office",
+   "name": {
+    "pt": "Divisória de escritório",
+    "en": "Office partition"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/partition_office.json",
+   "picture": "objects/pictures/partition_office.png"
+  },
+  {
+   "id": "partition_toilet",
+   "name": {
+    "pt": "Divisória de banheiro",
+    "en": "Toilet partition"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/partition_toilet.json",
+   "picture": "objects/pictures/partition_toilet.png"
+  },
+  {
+   "id": "skirting",
+   "name": {
+    "pt": "Rodapé",
+    "en": "Skirting"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/skirting.json",
+   "picture": "objects/pictures/skirting.png"
+  },
+  {
+   "id": "slat_panel",
+   "name": {
+    "pt": "Painel ripado",
+    "en": "Slatted panel"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/slat_panel.json",
+   "picture": "objects/pictures/slat_panel.png"
+  },
+  {
+   "id": "stone_cladding",
+   "name": {
+    "pt": "Revestimento de pedra",
+    "en": "Stone cladding"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/stone_cladding.json",
+   "picture": "objects/pictures/stone_cladding.png"
+  },
+  {
+   "id": "wainscot",
+   "name": {
+    "pt": "Lambri",
+    "en": "Wainscot"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/wainscot.json",
+   "picture": "objects/pictures/wainscot.png"
+  },
+  {
+   "id": "wall_curved",
+   "name": {
+    "pt": "Parede curva",
+    "en": "Curved wall"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/wall_curved.json",
+   "picture": "objects/pictures/wall_curved.png"
+  },
+  {
+   "id": "wall_niche",
+   "name": {
+    "pt": "Nicho de parede",
+    "en": "Wall niche"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/wall_niche.json",
+   "picture": "objects/pictures/wall_niche.png"
+  },
+  {
+   "id": "wall_solid",
+   "name": {
+    "pt": "Parede reta",
+    "en": "Straight wall"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/wall_solid.json",
+   "picture": "objects/pictures/wall_solid.png"
+  },
+  {
+   "id": "arch",
+   "name": {
+    "pt": "Arco",
+    "en": "Arch"
+   },
+   "group": "build.doors",
+   "place": "opening",
+   "path": "objects/objects/build/arch.json",
+   "picture": "objects/pictures/arch.png"
+  },
+  {
+   "id": "auto_door",
+   "name": {
+    "pt": "Porta automática",
+    "en": "Automatic door"
+   },
+   "group": "build.doors",
+   "place": "opening",
+   "path": "objects/objects/build/auto_door.json",
+   "picture": "objects/pictures/auto_door.png"
+  },
+  {
+   "id": "coil_door",
+   "name": {
+    "pt": "Porta de enrolar",
+    "en": "Rolling shutter"
+   },
+   "group": "build.doors",
+   "place": "opening",
+   "path": "objects/objects/build/coil_door.json",
+   "picture": "objects/pictures/coil_door.png"
+  },
+  {
+   "id": "door",
+   "name": {
+    "pt": "Porta",
+    "en": "Door"
+   },
+   "group": "build.doors",
+   "place": "opening",
+   "path": "objects/objects/build/door.json",
+   "picture": "objects/pictures/door.png"
+  },
+  {
+   "id": "doorway",
+   "name": {
+    "pt": "Portal sem porta",
+    "en": "Doorway"
+   },
+   "group": "build.doors",
+   "place": "opening",
+   "path": "objects/objects/build/doorway.json",
+   "picture": "objects/pictures/doorway.png"
+  },
+  {
+   "id": "double_door",
+   "name": {
+    "pt": "Porta dupla",
+    "en": "Double door"
+   },
+   "group": "build.doors",
+   "place": "opening",
+   "path": "objects/objects/build/double_door.json",
+   "picture": "objects/pictures/double_door.png"
+  },
+  {
+   "id": "dutch_door",
+   "name": {
+    "pt": "Porta holandesa",
+    "en": "Dutch door"
+   },
+   "group": "build.doors",
+   "place": "opening",
+   "path": "objects/objects/build/dutch_door.json",
+   "picture": "objects/pictures/dutch_door.png"
+  },
+  {
+   "id": "fire_door",
+   "name": {
+    "pt": "Porta corta-fogo",
+    "en": "Fire door"
+   },
+   "group": "build.doors",
+   "place": "opening",
+   "path": "objects/objects/build/fire_door.json",
+   "picture": "objects/pictures/fire_door.png"
+  },
+  {
+   "id": "fold_door",
+   "name": {
+    "pt": "Porta sanfonada",
+    "en": "Accordion door"
+   },
+   "group": "build.doors",
+   "place": "opening",
+   "path": "objects/objects/build/fold_door.json",
+   "picture": "objects/pictures/fold_door.png"
+  },
+  {
+   "id": "garage_door",
+   "name": {
+    "pt": "Portão de garagem",
+    "en": "Garage door"
+   },
+   "group": "build.doors",
+   "place": "opening",
+   "path": "objects/objects/build/garage_door.json",
+   "picture": "objects/pictures/garage_door.png"
+  },
+  {
+   "id": "glass_door",
+   "name": {
+    "pt": "Porta de vidro",
+    "en": "Glass door"
+   },
+   "group": "build.doors",
+   "place": "opening",
+   "path": "objects/objects/build/glass_door.json",
+   "picture": "objects/pictures/glass_door.png"
+  },
+  {
+   "id": "hatch",
+   "name": {
+    "pt": "Passa-pratos",
+    "en": "Serving hatch"
+   },
+   "group": "build.doors",
+   "place": "opening",
+   "path": "objects/objects/build/hatch.json",
+   "picture": "objects/pictures/hatch.png"
+  },
+  {
+   "id": "loading_door",
+   "name": {
+    "pt": "Porta de doca",
+    "en": "Loading dock door"
+   },
+   "group": "build.doors",
+   "place": "opening",
+   "path": "objects/objects/build/loading_door.json",
+   "picture": "objects/pictures/loading_door.png"
+  },
+  {
+   "id": "louver_door",
+   "name": {
+    "pt": "Porta veneziana",
+    "en": "Louvre door"
+   },
+   "group": "build.doors",
+   "place": "opening",
+   "path": "objects/objects/build/louver_door.json",
+   "picture": "objects/pictures/louver_door.png"
+  },
+  {
+   "id": "pass",
+   "name": {
+    "pt": "Passagem sem moldura",
+    "en": "Open passage"
+   },
+   "group": "build.doors",
+   "place": "opening",
+   "path": "objects/objects/build/pass.json",
+   "picture": "objects/pictures/pass.png"
+  },
+  {
+   "id": "pivot_door",
+   "name": {
+    "pt": "Porta pivotante",
+    "en": "Pivot door"
+   },
+   "group": "build.doors",
+   "place": "opening",
+   "path": "objects/objects/build/pivot_door.json",
+   "picture": "objects/pictures/pivot_door.png"
+  },
+  {
+   "id": "rail_door",
+   "name": {
+    "pt": "Porta de correr aparente",
+    "en": "Barn door"
+   },
+   "group": "build.doors",
+   "place": "opening",
+   "path": "objects/objects/build/rail_door.json",
+   "picture": "objects/pictures/rail_door.png"
+  },
+  {
+   "id": "revolving_door",
+   "name": {
+    "pt": "Porta giratória",
+    "en": "Revolving door"
+   },
+   "group": "build.doors",
+   "place": "opening",
+   "path": "objects/objects/build/revolving_door.json",
+   "picture": "objects/pictures/revolving_door.png"
+  },
+  {
+   "id": "screen_door",
+   "name": {
+    "pt": "Porta de tela",
+    "en": "Screen door"
+   },
+   "group": "build.doors",
+   "place": "opening",
+   "path": "objects/objects/build/screen_door.json",
+   "picture": "objects/pictures/screen_door.png"
+  },
+  {
+   "id": "sliding_door",
+   "name": {
+    "pt": "Porta de correr embutida",
+    "en": "Pocket door"
+   },
+   "group": "build.doors",
+   "place": "opening",
+   "path": "objects/objects/build/sliding_door.json",
+   "picture": "objects/pictures/sliding_door.png"
+  },
+  {
+   "id": "trapdoor",
+   "name": {
+    "pt": "Alçapão",
+    "en": "Trapdoor"
+   },
+   "group": "build.doors",
+   "place": "opening",
+   "path": "objects/objects/build/trapdoor.json",
+   "picture": "objects/pictures/trapdoor.png"
+  },
+  {
+   "id": "vault_door",
+   "name": {
+    "pt": "Porta de cofre",
+    "en": "Vault door"
+   },
+   "group": "build.doors",
+   "place": "opening",
+   "path": "objects/objects/build/vault_door.json",
+   "picture": "objects/pictures/vault_door.png"
+  },
+  {
+   "id": "ward_door",
+   "name": {
+    "pt": "Porta hospitalar",
+    "en": "Hospital door"
+   },
+   "group": "build.doors",
+   "place": "opening",
+   "path": "objects/objects/build/ward_door.json",
+   "picture": "objects/pictures/ward_door.png"
+  },
+  {
+   "id": "arched_window",
+   "name": {
+    "pt": "Janela em arco",
+    "en": "Arched window"
+   },
+   "group": "build.windows",
+   "place": "opening",
+   "path": "objects/objects/build/arched_window.json",
+   "picture": "objects/pictures/arched_window.png"
+  },
+  {
+   "id": "awning_window",
+   "name": {
+    "pt": "Maxim-ar",
+    "en": "Awning window"
+   },
+   "group": "build.windows",
+   "place": "opening",
+   "path": "objects/objects/build/awning_window.json",
+   "picture": "objects/pictures/awning_window.png"
+  },
+  {
+   "id": "barred_window",
+   "name": {
+    "pt": "Janela gradeada",
+    "en": "Barred window"
+   },
+   "group": "build.windows",
+   "place": "opening",
+   "path": "objects/objects/build/barred_window.json",
+   "picture": "objects/pictures/barred_window.png"
+  },
+  {
+   "id": "bay_window",
+   "name": {
+    "pt": "Bay window",
+    "en": "Bay window"
+   },
+   "group": "build.windows",
+   "place": "opening",
+   "path": "objects/objects/build/bay_window.json",
+   "picture": "objects/pictures/bay_window.png"
+  },
+  {
+   "id": "brise_window",
+   "name": {
+    "pt": "Janela com brise",
+    "en": "Window with louvres"
+   },
+   "group": "build.windows",
+   "place": "opening",
+   "path": "objects/objects/build/brise_window.json",
+   "picture": "objects/pictures/brise_window.png"
+  },
+  {
    "id": "casement",
    "name": {
     "pt": "Janela de abrir",
@@ -302,6 +808,182 @@
    "place": "opening",
    "path": "objects/objects/build/casement.json",
    "picture": "objects/pictures/casement.png"
+  },
+  {
+   "id": "clerestory",
+   "name": {
+    "pt": "Clerestório",
+    "en": "Clerestory window"
+   },
+   "group": "build.windows",
+   "place": "opening",
+   "path": "objects/objects/build/clerestory.json",
+   "picture": "objects/pictures/clerestory.png"
+  },
+  {
+   "id": "colonial_window",
+   "name": {
+    "pt": "Janela colonial",
+    "en": "Colonial window"
+   },
+   "group": "build.windows",
+   "place": "opening",
+   "path": "objects/objects/build/colonial_window.json",
+   "picture": "objects/pictures/colonial_window.png"
+  },
+  {
+   "id": "corner_window",
+   "name": {
+    "pt": "Janela de canto",
+    "en": "Corner window"
+   },
+   "group": "build.windows",
+   "place": "opening",
+   "path": "objects/objects/build/corner_window.json",
+   "picture": "objects/pictures/corner_window.png"
+  },
+  {
+   "id": "factory_sash",
+   "name": {
+    "pt": "Caixilho fabril",
+    "en": "Steel factory window"
+   },
+   "group": "build.windows",
+   "place": "opening",
+   "path": "objects/objects/build/factory_sash.json",
+   "picture": "objects/pictures/factory_sash.png"
+  },
+  {
+   "id": "french",
+   "name": {
+    "pt": "Porta-janela",
+    "en": "French window"
+   },
+   "group": "build.windows",
+   "place": "opening",
+   "path": "objects/objects/build/french.json",
+   "picture": "objects/pictures/french.png"
+  },
+  {
+   "id": "glass_block",
+   "name": {
+    "pt": "Tijolos de vidro",
+    "en": "Glass blocks"
+   },
+   "group": "build.windows",
+   "place": "opening",
+   "path": "objects/objects/build/glass_block.json",
+   "picture": "objects/pictures/glass_block.png"
+  },
+  {
+   "id": "hopper",
+   "name": {
+    "pt": "Basculante",
+    "en": "Louvred sash window"
+   },
+   "group": "build.windows",
+   "place": "opening",
+   "path": "objects/objects/build/hopper.json",
+   "picture": "objects/pictures/hopper.png"
+  },
+  {
+   "id": "oculus",
+   "name": {
+    "pt": "Óculo",
+    "en": "Round window"
+   },
+   "group": "build.windows",
+   "place": "opening",
+   "path": "objects/objects/build/oculus.json",
+   "picture": "objects/pictures/oculus.png"
+  },
+  {
+   "id": "ribbon",
+   "name": {
+    "pt": "Janela em fita",
+    "en": "Ribbon window"
+   },
+   "group": "build.windows",
+   "place": "opening",
+   "path": "objects/objects/build/ribbon.json",
+   "picture": "objects/pictures/ribbon.png"
+  },
+  {
+   "id": "sash",
+   "name": {
+    "pt": "Guilhotina",
+    "en": "Sash window"
+   },
+   "group": "build.windows",
+   "place": "opening",
+   "path": "objects/objects/build/sash.json",
+   "picture": "objects/pictures/sash.png"
+  },
+  {
+   "id": "shuttered",
+   "name": {
+    "pt": "Janela com veneziana",
+    "en": "Shuttered window"
+   },
+   "group": "build.windows",
+   "place": "opening",
+   "path": "objects/objects/build/shuttered.json",
+   "picture": "objects/pictures/shuttered.png"
+  },
+  {
+   "id": "sliding_shutter",
+   "name": {
+    "pt": "Persiana de correr",
+    "en": "Sliding shutters"
+   },
+   "group": "build.windows",
+   "place": "opening",
+   "path": "objects/objects/build/sliding_shutter.json",
+   "picture": "objects/pictures/sliding_shutter.png"
+  },
+  {
+   "id": "sliding_window",
+   "name": {
+    "pt": "Janela de correr",
+    "en": "Sliding window"
+   },
+   "group": "build.windows",
+   "place": "opening",
+   "path": "objects/objects/build/sliding_window.json",
+   "picture": "objects/pictures/sliding_window.png"
+  },
+  {
+   "id": "stained_glass",
+   "name": {
+    "pt": "Vitral",
+    "en": "Stained glass"
+   },
+   "group": "build.windows",
+   "place": "opening",
+   "path": "objects/objects/build/stained_glass.json",
+   "picture": "objects/pictures/stained_glass.png"
+  },
+  {
+   "id": "wide",
+   "name": {
+    "pt": "Janela ampla",
+    "en": "Picture window"
+   },
+   "group": "build.windows",
+   "place": "opening",
+   "path": "objects/objects/build/wide.json",
+   "picture": "objects/pictures/wide.png"
+  },
+  {
+   "id": "window",
+   "name": {
+    "pt": "Janela",
+    "en": "Window"
+   },
+   "group": "build.windows",
+   "place": "opening",
+   "path": "objects/objects/build/window.json",
+   "picture": "objects/pictures/window.png"
   },
   {
    "id": "stair_straight",

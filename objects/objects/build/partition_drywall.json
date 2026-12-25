@@ -1,0 +1,42 @@
+{
+ "id": "partition_drywall",
+ "name": {"pt": "Divisória leve", "en": "Drywall partition"},
+ "group": "build.walls",
+ "place": "run",
+ "source": "ABNT NBR 15758: montantes a cada 40 ou 60 cm, chapa de 12,5 mm; paredes prontas de 7,3 a 12 cm",
+ "box": ["len", "h", "t + (base > 0 ? 0.02 : 0)"],
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.5, "max": 6, "step": 0.001, "default": 2.7, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "t", "name": {"pt": "Espessura", "en": "Thickness"}, "type": "length", "unit": "m", "min": 0.073, "max": 0.16, "step": 0.005, "default": 0.095},
+  {"id": "look", "name": {"pt": "Etapa", "en": "Stage"}, "type": "choice", "default": "done", "options": [{"id": "done", "name": {"pt": "Pronta", "en": "Finished"}}, {"id": "open", "name": {"pt": "Um lado sem chapa", "en": "One side open"}}]},
+  {"id": "pitch", "name": {"pt": "Montantes a cada", "en": "Studs every"}, "type": "choice", "default": "sixty", "options": [{"id": "sixty", "name": {"pt": "60 cm", "en": "60 cm"}}, {"id": "forty", "name": {"pt": "40 cm", "en": "40 cm"}}]},
+  {"id": "base", "name": {"pt": "Altura do rodapé (0 = sem)", "en": "Skirting height (0 = none)"}, "type": "length", "unit": "m", "min": 0, "max": 0.3, "step": 0.005, "default": 0.07},
+  {"id": "joint", "name": {"pt": "Juntas das chapas à vista", "en": "Visible board joints"}, "type": "switch", "default": true},
+  {"id": "front", "name": {"pt": "Acabamento da frente", "en": "Front finish"}, "type": "material", "kinds": ["wall", "masonry", "stone", "tile", "wood"], "default": "wall_white", "when": "look == 0"},
+  {"id": "back", "name": {"pt": "Acabamento do outro lado", "en": "Back finish"}, "type": "material", "kinds": ["wall", "masonry", "stone", "tile", "wood"], "default": "wall_white"},
+  {"id": "trim", "name": {"pt": "Rodapé", "en": "Skirting"}, "type": "material", "kinds": ["wood", "stone", "paint"], "default": "painted_white", "when": "base > 0"}
+ ],
+ "let": [
+  {"id": "studs", "is": "max(1, ceil((len - 0.04) / (pitch == 0 ? 0.6 : 0.4)))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["len", "h", 0.0125], "at": [0, 0, "t / 2 - 0.00625"], "when": "look == 0", "hide": ["left", "right"], "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", "h", 0.0125], "at": [0, 0, "-t / 2 + 0.00625"], "joined": true, "hide": ["left", "right"], "material": "back", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", 0.03, "t - 0.025"], "at": [0, "i == 0 ? 0 : h - 0.03", 0], "count": 2, "hide": ["left", "right"], "grain": "x", "material": "galvanised", "levels": [0, 1]},
+  {"shape": "box", "size": [0.035, "h - 0.004", "t - 0.027"], "at": ["-len / 2 + 0.02 + (len - 0.04) * i / studs", 0.002, 0], "count": "look == 1 ? studs + 1 : 2", "when": "look == 1", "grain": "y", "material": "galvanised", "levels": [0, 1]},
+  {"shape": "puff", "size": ["(len - 0.04) / studs - 0.04", "h - 0.08", "t - 0.05"], "at": ["-len / 2 + 0.02 + (len - 0.04) * (i + 0.5) / studs", 0.04, -0.004], "count": "look == 1 ? studs : 0", "round": 0.012, "crown": 0.008, "material": "cloth_sand", "levels": [0, 1]},
+  {"shape": "box", "size": [0.003, "h - 0.01", 0.0008], "at": ["-len / 2 + 1.2 * (i + 1)", 0.005, "t / 2 + 0.0002"], "count": "joint && look == 0 ? max(0, ceil(len / 1.2) - 1) : 0", "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": [0.003, "h - 0.01", 0.0008], "at": ["-len / 2 + 0.6 + 1.2 * i", 0.005, "-t / 2 - 0.0002"], "count": "joint ? max(0, ceil((len - 0.6) / 1.2)) : 0", "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": ["len", "base", 0.01], "at": [0, 0, "(i == 0 ? 1 : -1) * ((t) / 2 + 0.005)"], "count": 2, "when": "base > 0 && (i == 1 || look == 0)", "hide": ["left", "right"], "grain": "x", "material": "trim", "levels": [0, 1]}
+ ],
+ "corner": [
+  {"shape": "prism", "size": ["h"], "points": [[0, 0], [0, "-((t) / 2)"], ["((t) / 2) * tan(min(abs(turn), 150) / 2)", "-((t) / 2)"], ["((t) / 2) * sin(min(abs(turn), 150))", "-((t) / 2) * cos(min(abs(turn), 150))"]], "at": [0, "(h) / 2", 0], "turn": [-90, 0, 0], "when": "turn > 0.5", "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "prism", "size": ["h"], "points": [[0, 0], ["((t) / 2) * sin(min(abs(turn), 150))", "((t) / 2) * cos(min(abs(turn), 150))"], ["((t) / 2) * tan(min(abs(turn), 150) / 2)", "(t) / 2"], [0, "(t) / 2"]], "at": [0, "(h) / 2", 0], "turn": [-90, 0, 0], "when": "turn < -0.5", "joined": true, "material": "back", "levels": [0, 2]},
+  {"shape": "prism", "size": ["base"], "points": [[0, 0], [0, "-((t) / 2 + 0.01)"], ["((t) / 2 + 0.01) * tan(min(abs(turn), 150) / 2)", "-((t) / 2 + 0.01)"], ["((t) / 2 + 0.01) * sin(min(abs(turn), 150))", "-((t) / 2 + 0.01) * cos(min(abs(turn), 150))"]], "at": [0, "(base) / 2", 0], "turn": [-90, 0, 0], "when": "(turn > 0.5) && (base > 0)", "joined": true, "material": "trim", "levels": [0, 1]},
+  {"shape": "prism", "size": ["base"], "points": [[0, 0], ["((t) / 2 + 0.01) * sin(min(abs(turn), 150))", "((t) / 2 + 0.01) * cos(min(abs(turn), 150))"], ["((t) / 2 + 0.01) * tan(min(abs(turn), 150) / 2)", "(t) / 2 + 0.01"], [0, "(t) / 2 + 0.01"]], "at": [0, "(base) / 2", 0], "turn": [-90, 0, 0], "when": "(turn < -0.5) && (base > 0)", "joined": true, "material": "trim", "levels": [0, 1]}
+ ],
+ "facts": [
+  {"id": "studs", "name": {"pt": "Montantes", "en": "Studs"}, "is": "studs + 1", "unit": "count"},
+  {"id": "boards", "name": {"pt": "Chapas por face", "en": "Boards on each face"}, "is": "ceil(len / 1.2)", "unit": "count"}
+ ]
+}

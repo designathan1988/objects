@@ -1,0 +1,51 @@
+{
+ "id": "garage_door",
+ "name": {"pt": "Portão de garagem", "en": "Garage door"},
+ "group": "build.doors",
+ "place": "opening",
+ "source": "Medidas de mercado: vão de 2,40 a 2,80 m para um carro e 4,80 a 5,50 m para dois, altura de 2,20 a 2,50 m, painel de 40 a 60 cm",
+ "box": ["w + 0.16", "h + 0.2", "wall + 2 * h + 0.2"],
+ "cut": {"w": "w", "h": "h"},
+ "clear": {"front": 0.6, "back": "h"},
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura do vão", "en": "Opening width"}, "type": "length", "unit": "m", "min": 2.2, "max": 6, "step": 0.001, "default": 2.6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do vão", "en": "Opening height"}, "type": "length", "unit": "m", "min": 2.0, "max": 3.2, "step": 0.001, "default": 2.3, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "wall", "name": {"pt": "Espessura da parede", "en": "Wall thickness"}, "type": "length", "unit": "m", "min": 0.09, "max": 0.5, "step": 0.01, "default": 0.2, "from": "host"},
+  {"id": "look", "name": {"pt": "Painel", "en": "Panel"}, "type": "choice", "default": "raised", "options": [{"id": "plain", "name": {"pt": "Liso", "en": "Plain"}}, {"id": "ribs", "name": {"pt": "Frisado", "en": "Ribbed"}}, {"id": "raised", "name": {"pt": "Almofadado", "en": "Raised"}}, {"id": "carriage", "name": {"pt": "Com ferragem", "en": "Carriage house"}}]},
+  {"id": "windows", "name": {"pt": "Janelas no alto", "en": "Windows on top"}, "type": "switch", "default": true},
+  {"id": "handle", "name": {"pt": "Puxador", "en": "Handle"}, "type": "switch", "default": true},
+  {"id": "leaf", "name": {"pt": "Painéis", "en": "Panels"}, "type": "material", "kinds": ["paint", "wood", "metal"], "default": "lacquer_white"},
+  {"id": "frame", "name": {"pt": "Guarnição e trilhos", "en": "Trim and tracks"}, "type": "material", "kinds": ["metal", "paint", "wood"], "default": "alu_white"}
+ ],
+ "let": [
+  {"id": "lt", "is": "0.042"},
+  {"id": "nc", "is": "max(2, round(w / 0.65))"},
+  {"id": "cw", "is": "w / nc"},
+  {"id": "np", "is": "max(3, round(h / 0.55))"},
+  {"id": "ph", "is": "(h - 0.012) / np"},
+  {"id": "zc", "is": "-wall / 2 - lt / 2 - 0.004"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w + 0.02", "ph - 0.004", "lt"], "at": [0, "0.012 + ph * i", "zc"], "count": "np", "round": 0.0025, "hide": ["left", "right"], "grain": "x", "moves": "panel", "material": "leaf", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.06", 0.02, 0.03], "at": [0, 0.0, "zc"], "count": "np", "when": "i == 0", "hide": ["left", "right"], "moves": "panel", "material": "rubber", "levels": [0, 0]},
+  {"shape": "box", "size": [0.05, "h - 0.05", 0.03], "at": ["(i == 0 ? -1 : 1) * (w / 2 + 0.045)", 0, "zc - lt / 2 - 0.02"], "count": 2, "grain": "y", "material": "frame", "levels": [0, 1]},
+  {"shape": "tube", "path": [[0, "h - 0.1", 0], [0, "h + 0.14", 0], [0, "h + 0.14", "-h"]], "at": ["(i == 0 ? -1 : 1) * (w / 2 + 0.045)", 0, "zc - 0.01"], "radius": 0.018, "count": 2, "bend": 0.22, "section": "square", "material": "frame", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.022, 0.03, 0.022], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 + 0.025)", "0.012 + ph * (floor(i / 2) + 0.5) - 0.015", "zc - lt / 2 - 0.012"], "count": "np * 2", "turn": [0, 0, 90], "moves": "panel", "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": ["w + 0.02", 0.006, 0.0012], "at": [0, "0.012 + ph * (floor(i / 3) + (i % 3 + 1) / 4)", "zc + lt / 2 + 0.0002"], "count": "look == 1 ? np * 3 : 0", "moves": "panel", "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": ["cw - 0.12", "ph - 0.14", 0.01], "at": ["-w / 2 + cw * (i % nc + 0.5)", "0.012 + ph * floor(i / nc) + 0.068", "zc + lt / 2 + 0.003"], "count": "look >= 2 ? np * nc : 0", "when": "!windows || floor(i / nc) < np - 1", "round": 0.006, "hide": ["back"], "grain": "x", "moves": "panel", "material": "leaf", "levels": [0, 0]},
+  {"shape": "box", "size": ["cw - 0.13", "ph - 0.16", 0.006], "at": ["-w / 2 + cw * (i % nc + 0.5)", "0.012 + ph * floor(i / nc) + 0.078", "zc + lt / 2 + 0.001"], "count": "windows ? np * nc : 0", "when": "floor(i / nc) == np - 1", "moves": "panel", "material": "glass_smoke", "levels": [0, 2]},
+  {"shape": "box", "size": ["i % 2 == 0 ? cw - 0.1 : 0.02", "i % 2 == 0 ? 0.02 : ph - 0.13", 0.012], "at": ["-w / 2 + cw * (floor(i / 4) % nc + 0.5) + (i % 2 == 0 ? 0 : (i % 4 == 1 ? -1 : 1) * (cw / 2 - 0.06))", "0.012 + ph * floor(i / 4 / nc) + (i % 2 == 0 ? (i % 4 == 0 ? 0.062 : ph - 0.082) : 0.065)", "zc + lt / 2 + 0.006"], "count": "windows ? min(500, np * nc * 4) : 0", "when": "floor(i / 4 / nc) == np - 1", "round": 0.003, "moves": "panel", "material": "frame", "levels": [0, 0]},
+  {"shape": "box", "size": [0.24, 0.03, 0.03], "at": [0, "0.012 + ph + 0.12", "zc + lt / 2 + 0.018"], "count": "handle ? np : 0", "when": "i == 1", "round": 0.006, "moves": "panel", "material": "iron_black", "levels": [0, 0]},
+  {"shape": "box", "size": [0.035, 0.22, 0.008], "at": ["(i % 2 == 0 ? -1 : 1) * 0.07", "0.012 + ph * 1.5 - 0.11", "zc + lt / 2 + 0.012"], "count": "look == 3 ? np * 2 : 0", "when": "floor(i / 2) == 1", "round": 0.003, "moves": "panel", "material": "iron_black", "levels": [0, 0]},
+  {"shape": "box", "size": [0.42, 0.04, 0.006], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.22)", "0.012 + ph * (floor(i / 2) + 0.5) - 0.02", "zc + lt / 2 + 0.01"], "count": "look == 3 ? np * 2 : 0", "when": "floor(i / 2) == 0 || floor(i / 2) == np - (windows ? 2 : 1)", "round": 0.002, "moves": "panel", "material": "iron_black", "levels": [0, 0]},
+  {"shape": "box", "size": [0.09, "h + 0.08", 0.018], "at": ["(i == 0 ? -1 : 1) * (w / 2 + 0.035)", 0, "wall / 2 + 0.009"], "count": 2, "round": 0.003, "grain": "y", "material": "frame", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.02", 0.09, 0.018], "at": [0, "h - 0.01", "wall / 2 + 0.009"], "round": 0.003, "hide": ["left", "right"], "material": "frame", "levels": [0, 2]}
+ ],
+ "moving": [
+  {"id": "panel", "name": {"pt": "Portão", "en": "Door"}, "kind": "track", "axis": [1, 0, 0], "each": "np", "at": [0, "0.012 + ph * (i + 0.5)", "zc"], "start": "0.012 + ph * (i + 0.5)", "span": "ph", "path": [[0, 0, "zc"], [0, "h - 0.08", "zc"], [0, "h + 0.04", "zc - 0.05"], [0, "h + 0.13", "zc - 0.14"], [0, "h + 0.16", "zc - 0.26"], [0, "h + 0.16", "zc - 2 * h - 1"]], "open": "h + 0.08", "seconds": 5}
+ ],
+ "facts": [
+  {"id": "panels", "name": {"pt": "Painéis", "en": "Panels"}, "is": "np", "unit": "count"}
+ ]
+}

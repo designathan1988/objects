@@ -1,0 +1,368 @@
+{
+ "wall_solid": {
+  "values": {
+   "base": 0.1,
+   "front": "brick_red"
+  }
+ },
+ "wall_curved": {
+  "values": {
+   "bulge": 0.5
+  },
+  "shot": {
+   "path": [
+    [
+     -1.5,
+     0
+    ],
+    [
+     1.5,
+     0
+    ]
+   ]
+  }
+ },
+ "partition_toilet": {
+  "shot": {
+   "path": [
+    [
+     -1.5,
+     0
+    ],
+    [
+     1.5,
+     0
+    ]
+   ],
+   "open": {
+    "door:1": 0.6
+   }
+  }
+ },
+ "partition_drywall": {
+  "values": {
+   "look": "open"
+  },
+  "shot": {
+   "azimuth": 28
+  }
+ },
+ "partition_folding": {
+  "values": {
+   "open": 0.4
+  },
+  "shot": {
+   "path": [
+    [
+     -2,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ]
+  }
+ },
+ "skirting": {
+  "values": {
+   "form": "classic",
+   "h": 0.14
+  },
+  "shot": {
+   "zoom": 2.2
+  }
+ },
+ "crown_moulding": {
+  "values": {
+   "form": "classic",
+   "h": 0.16,
+   "t": 0.14
+  },
+  "shot": {
+   "zoom": 1.6,
+   "raise": 4
+  }
+ },
+ "door": {
+  "shot": {
+   "open": {
+    "leaf": 0.35
+   }
+  }
+ },
+ "double_door": {
+  "values": {
+   "transom": 0.4,
+   "h": 2.6
+  },
+  "shot": {
+   "open": {
+    "leaf:0": 0.4
+   }
+  }
+ },
+ "doorway": {
+  "values": {
+   "crown": "cap"
+  }
+ },
+ "arch": {
+  "values": {
+   "trim": "key"
+  }
+ },
+ "hatch": {
+  "shot": {
+   "open": {
+    "leaf": 0.7
+   }
+  }
+ },
+ "sliding_door": {
+  "shot": {
+   "open": {
+    "leaf": 0.45
+   }
+  }
+ },
+ "pivot_door": {
+  "shot": {
+   "open": {
+    "leaf": 0.3
+   }
+  }
+ },
+ "rail_door": {
+  "shot": {
+   "open": {
+    "leaf": 0.4
+   }
+  }
+ },
+ "fold_door": {
+  "shot": {
+   "open": {
+    "fold": 0.55
+   }
+  }
+ },
+ "auto_door": {
+  "shot": {
+   "open": {
+    "leaf": 0.6
+   }
+  }
+ },
+ "fire_door": {
+  "shot": {
+   "open": {
+    "leaf": 0.2
+   }
+  }
+ },
+ "louver_door": {
+  "values": {
+   "w": 1.4
+  },
+  "shot": {
+   "open": {
+    "leaf:1": 0.5
+   }
+  }
+ },
+ "screen_door": {
+  "shot": {
+   "open": {
+    "leaf": 0.3
+   }
+  }
+ },
+ "ward_door": {
+  "shot": {
+   "open": {
+    "leaf:0": 0.35
+   }
+  }
+ },
+ "dutch_door": {
+  "shot": {
+   "open": {
+    "half:1": 0.6
+   }
+  }
+ },
+ "glass_door": {
+  "shot": {
+   "open": {
+    "leaf:0": 0.3
+   }
+  }
+ },
+ "coil_door": {
+  "shot": {
+   "open": {
+    "curtain": 0.4
+   }
+  }
+ },
+ "garage_door": {
+  "shot": {
+   "open": {
+    "panel": 0.25
+   }
+  }
+ },
+ "loading_door": {
+  "shot": {
+   "open": {
+    "panel": 0.4
+   }
+  }
+ },
+ "revolving_door": {
+  "shot": {}
+ },
+ "vault_door": {
+  "shot": {
+   "open": {
+    "door": 0.35
+   }
+  }
+ },
+ "trapdoor": {
+  "shot": {
+   "open": {
+    "lid": 0.5
+   },
+   "margin": 2.2
+  }
+ },
+ "window": {
+  "shot": {
+   "open": {
+    "flag": 0.8,
+    "leaf:0": 0.3
+   }
+  }
+ },
+ "sash": {
+  "shot": {
+   "open": {
+    "sash": 0.4
+   }
+  }
+ },
+ "french": {
+  "shot": {
+   "open": {
+    "leaf:0": 0.4
+   }
+  }
+ },
+ "sliding_window": {
+  "values": {
+   "blind": 0.3
+  },
+  "shot": {
+   "open": {
+    "leaf:0": 0.4
+   }
+  }
+ },
+ "ribbon": {
+  "shot": {
+   "open": {
+    "leaf": 0.6
+   }
+  }
+ },
+ "wide": {
+  "shot": {
+   "azimuth": 205,
+   "open": {
+    "leaf:0": 0.4
+   }
+  }
+ },
+ "hopper": {
+  "shot": {
+   "open": {
+    "leaf": 0.6
+   }
+  }
+ },
+ "awning_window": {
+  "shot": {
+   "open": {
+    "leaf": 0.6
+   }
+  }
+ },
+ "clerestory": {
+  "shot": {
+   "open": {
+    "leaf": 0.8
+   }
+  }
+ },
+ "glass_block": {
+  "shot": {
+   "open": {
+    "vent": 0.8
+   }
+  }
+ },
+ "oculus": {
+  "shot": {
+   "open": {
+    "pane": 0.4
+   }
+  }
+ },
+ "colonial_window": {
+  "shot": {
+   "open": {
+    "sash": 0.5
+   }
+  }
+ },
+ "shuttered": {
+  "shot": {
+   "open": {
+    "shutter": 0.8,
+    "leaf:0": 0.2
+   }
+  }
+ },
+ "sliding_shutter": {
+  "shot": {
+   "open": {
+    "shutter:0": 0,
+    "shutter:1": 0.75
+   }
+  }
+ },
+ "brise_window": {
+  "shot": {}
+ },
+ "corner_window": {
+  "shot": {
+   "azimuth": 40
+  }
+ },
+ "arched_window": {
+  "shot": {
+   "open": {
+    "leaf:0": 0.3
+   }
+  }
+ },
+ "factory_sash": {
+  "shot": {
+   "open": {
+    "vent": 0.7
+   }
+  }
+ }
+}

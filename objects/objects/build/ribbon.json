@@ -1,0 +1,57 @@
+{
+ "id": "ribbon",
+ "name": {"pt": "Janela em fita", "en": "Ribbon window"},
+ "group": "build.windows",
+ "place": "opening",
+ "source": "Medidas de mercado: faixa contínua de 3 a 12 m por 60 cm a 1,20 m, folhas de 1,00 a 1,25 m, montante de 50 mm; peitoril abaixo de 1,10 m em andar alto pede proteção (NBR 14718)",
+ "box": ["w + 0.1", "h + 0.05", "wall + 0.1 + 2 * (0)"],
+ "cut": {"w": "w", "h": "h"},
+ "over": 0.4,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 2, "max": 12, "step": 0.001, "default": 4.2, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.4, "max": 2, "step": 0.001, "default": 1.1, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "sill", "name": {"pt": "Peitoril (altura do piso)", "en": "Sill height"}, "type": "length", "unit": "m", "min": 0, "max": 2.0, "step": 0.001, "default": 1.0, "handle": {"axis": "y", "still": "floor", "at": [0, 0, 0], "moves": "place"}},
+  {"id": "wall", "name": {"pt": "Espessura da parede", "en": "Wall thickness"}, "type": "length", "unit": "m", "min": 0.09, "max": 0.5, "step": 0.01, "default": 0.2, "from": "host"},
+  {"id": "setback", "name": {"pt": "Recuo do caixilho", "en": "Frame setback"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.4},
+  {"id": "leaf", "name": {"pt": "Largura do módulo", "en": "Module width"}, "type": "length", "unit": "m", "min": 0.6, "max": 1.6, "step": 0.05, "default": 1.05},
+  {"id": "open_every", "name": {"pt": "Folhas que abrem", "en": "Opening leaves"}, "type": "choice", "default": "alternate", "options": [{"id": "none", "name": {"pt": "Nenhuma", "en": "None"}}, {"id": "alternate", "name": {"pt": "Uma sim, uma não", "en": "Every other"}}, {"id": "all", "name": {"pt": "Todas", "en": "All"}}]},
+  {"id": "eyebrow", "name": {"pt": "Pala de concreto em cima", "en": "Concrete eyebrow above"}, "type": "switch", "default": true},
+  {"id": "frame", "name": {"pt": "Largura do perfil", "en": "Frame width"}, "type": "length", "unit": "m", "min": 0.025, "max": 0.08, "step": 0.005, "default": 0.04},
+  {"id": "metal", "name": {"pt": "Caixilho", "en": "Frame material"}, "type": "material", "kinds": ["metal", "wood", "paint"], "default": "graphite"},
+  {"id": "glass", "name": {"pt": "Vidro", "en": "Glass"}, "type": "material", "kinds": ["glass"], "default": "glass"},
+  {"id": "stone", "name": {"pt": "Peitoril e soleira", "en": "Sill"}, "type": "material", "kinds": ["stone", "wood"], "default": "concrete_fair"}
+ ],
+ "let": [
+  {"id": "y0", "is": "0.022"},
+  {"id": "fd", "is": "0.07"},
+  {"id": "zf", "is": "wall / 2 - fd / 2 - 0.004 - setback * (wall - fd - 0.008)"},
+  {"id": "s", "is": "clamp(frame * 0.9, 0.024, 0.06)"},
+  {"id": "iw", "is": "w - 2 * frame"},
+  {"id": "yb", "is": "y0 + frame"},
+  {"id": "ih", "is": "h - frame - yb"},
+  {"id": "nl", "is": "max(2, round(iw / leaf))"},
+  {"id": "md", "is": "iw / nl"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", "y0", "wall"], "at": [0, 0, 0], "hide": ["left", "right"], "joined": true, "material": "stone", "levels": [0, 1]},
+  {"shape": "box", "size": ["w + 0.06", "y0 + 0.008", 0.045], "at": [0, -0.008, "wall / 2 + 0.0225"], "round": 0.005, "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["w + 0.1", "y0", 0.034], "at": [0, 0, "-wall / 2 - 0.017"], "round": 0.004, "joined": true, "material": "stone", "levels": [0, 1]},
+  {"shape": "box", "size": ["frame", "h - y0", "fd"], "at": ["(i == 0 ? -1 : 1) * (w - frame) / 2", "y0", "zf"], "count": 2, "round": 0.0022, "hide": ["bottom"], "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["iw", "frame", "fd"], "at": [0, "y0", "zf"], "round": 0.0022, "hide": ["left", "right"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["iw", "frame", "fd"], "at": [0, "h - frame", "zf"], "round": 0.0022, "hide": ["left", "right"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["0.05", "ih", "fd"], "at": ["-iw / 2 + md * (i + 1)", "yb", "zf"], "count": "nl - 1", "round": 0.002, "hide": ["top", "bottom"], "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["md - 0.05", "ih", 0.008], "at": ["-iw / 2 + md * (i + 0.5)", "yb", "zf"], "count": "nl", "when": "open_every == 0 || open_every == 1 && i % 2 == 0", "hide": ["left", "right", "top", "bottom"], "material": "glass", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (2))"}, {"id": "q", "is": "i % (2)"}, {"id": "x0", "is": "-iw / 2 + md * k + 0.027"}, {"id": "y1", "is": "yb + 0.002"}, {"id": "sw", "is": "md - 0.054"}, {"id": "sh", "is": "ih - 0.004"}], "size": ["s", "sh", "0.044"], "at": ["x0 + (q == 0 ? s / 2 : sw - s / 2)", "y1", "zf"], "count": "(nl) * 2", "round": 0.0018, "grain": "y", "moves": "leaf", "when": "open_every == 2 || open_every == 1 && k % 2 == 1", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (2))"}, {"id": "q", "is": "i % (2)"}, {"id": "x0", "is": "-iw / 2 + md * k + 0.027"}, {"id": "y1", "is": "yb + 0.002"}, {"id": "sw", "is": "md - 0.054"}, {"id": "sh", "is": "ih - 0.004"}], "size": ["(sw - 2 * s)", "q == 0 ? s : s", "0.044"], "at": ["x0 + sw / 2", "y1 + q * (sh - s)", "zf"], "count": "(nl) * 2", "round": 0.0018, "hide": ["left", "right"], "moves": "leaf", "when": "open_every == 2 || open_every == 1 && k % 2 == 1", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (1))"}, {"id": "q", "is": "i % (1)"}, {"id": "x0", "is": "-iw / 2 + md * k + 0.027"}, {"id": "y1", "is": "yb + 0.002"}, {"id": "sw", "is": "md - 0.054"}, {"id": "sh", "is": "ih - 0.004"}], "size": ["(sw - 2 * s) + 0.004", "(sh - s - s) + 0.004", 0.006], "at": ["x0 + sw / 2", "y1 + s - 0.002", "zf"], "count": "nl", "hide": ["left", "right", "top", "bottom"], "moves": "leaf", "when": "open_every == 2 || open_every == 1 && k % 2 == 1", "material": "glass", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (4))"}, {"id": "q", "is": "i % (4)"}, {"id": "x0", "is": "-iw / 2 + md * k + 0.027"}, {"id": "y1", "is": "yb + 0.002"}, {"id": "sw", "is": "md - 0.054"}, {"id": "sh", "is": "ih - 0.004"}], "size": ["q < 2 ? 0.005 : (sw - 2 * s)", "q < 2 ? (sh - s - s) : 0.005", 0.012], "at": ["x0 + sw / 2 + (q < 2 ? (q == 0 ? -1 : 1) * ((sw - 2 * s) / 2 - 0.0025) : 0)", "y1 + s + (q == 3 ? (sh - s - s) - 0.005 : 0)", "(zf) + 0.0085"], "count": "(nl) * 4", "hide": ["back"], "moves": "leaf", "when": "open_every == 2 || open_every == 1 && k % 2 == 1", "material": "gasket", "levels": [0, 0]},
+  {"shape": "box", "size": ["w + 0.3", 0.08, 0.35], "at": [0, "h", "wall / 2 + 0.175"], "when": "eyebrow", "round": 0.008, "joined": true, "material": "stone", "levels": [0, 2]}
+ ],
+ "moving": [
+  {"id": "leaf", "name": {"pt": "Folhas", "en": "Leaves"}, "kind": "hinge", "axis": [1, 0, 0], "each": "nl", "at": [0, "h - frame", "zf + 0.022"], "open": "-30", "seconds": 0.8}
+ ],
+ "facts": [
+  {"id": "leaves", "name": {"pt": "Módulos", "en": "Modules"}, "is": "nl", "unit": "count"},
+  {"id": "glass_m2", "name": {"pt": "Área de vidro", "en": "Glass area"}, "is": "iw * ih", "unit": "m2"}
+ ]
+}

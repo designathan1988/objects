@@ -1,0 +1,82 @@
+{
+ "id": "arched_window",
+ "name": {"pt": "Janela em arco", "en": "Arched window"},
+ "group": "build.windows",
+ "place": "opening",
+ "source": "Medidas de mercado: arco pleno com flecha de meio vão, leque de 3 a 7 raios na bandeira, folhas de 40 a 70 cm; peitoril abaixo de 1,10 m em andar alto pede proteção (NBR 14718)",
+ "box": ["w + 0.3", "h + 0.14", "wall + 0.12"],
+ "cut": {"w": "w", "h": "h", "rise": "rise"},
+ "clear": {"back": "lw"},
+ "over": 0.16,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.6, "max": 3.5, "step": 0.001, "default": 1.3, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.0, "max": 3.6, "step": 0.001, "default": 2.1, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "sill", "name": {"pt": "Peitoril (altura do piso)", "en": "Sill height"}, "type": "length", "unit": "m", "min": 0, "max": 2.0, "step": 0.001, "default": 0.7, "handle": {"axis": "y", "still": "floor", "at": [0, 0, 0], "moves": "place"}},
+  {"id": "wall", "name": {"pt": "Espessura da parede", "en": "Wall thickness"}, "type": "length", "unit": "m", "min": 0.09, "max": 0.5, "step": 0.01, "default": 0.25, "from": "host"},
+  {"id": "arch", "name": {"pt": "Altura do arco", "en": "Arch height"}, "type": "length", "unit": "m", "min": 0.05, "max": 1.5, "step": 0.05, "default": 0.65},
+  {"id": "setback", "name": {"pt": "Recuo do caixilho", "en": "Frame setback"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.4},
+  {"id": "rays", "name": {"pt": "Raios da bandeira", "en": "Fan bars"}, "type": "count", "unit": "count", "min": 0, "max": 9, "step": 1, "default": 3},
+  {"id": "rows", "name": {"pt": "Divisões na altura", "en": "Panes upwards"}, "type": "count", "unit": "count", "min": 1, "max": 6, "step": 1, "default": 3},
+  {"id": "trim", "name": {"pt": "Moldura com pedra de fecho", "en": "Surround with keystone"}, "type": "switch", "default": true},
+  {"id": "frame", "name": {"pt": "Largura do perfil", "en": "Frame width"}, "type": "length", "unit": "m", "min": 0.025, "max": 0.08, "step": 0.005, "default": 0.05},
+  {"id": "metal", "name": {"pt": "Caixilho", "en": "Frame material"}, "type": "material", "kinds": ["metal", "wood", "paint"], "default": "painted_white"},
+  {"id": "glass", "name": {"pt": "Vidro", "en": "Glass"}, "type": "material", "kinds": ["glass"], "default": "glass"},
+  {"id": "stone", "name": {"pt": "Peitoril e soleira", "en": "Sill"}, "type": "material", "kinds": ["stone", "wood"], "default": "concrete_fair"}
+ ],
+ "let": [
+  {"id": "y0", "is": "0.022"},
+  {"id": "fd", "is": "0.07"},
+  {"id": "zf", "is": "wall / 2 - fd / 2 - 0.004 - setback * (wall - fd - 0.008)"},
+  {"id": "s", "is": "clamp(frame * 0.9, 0.024, 0.06)"},
+  {"id": "iw", "is": "w - 2 * frame"},
+  {"id": "yb", "is": "y0 + frame"},
+  {"id": "ih", "is": "h - frame - yb"},
+  {"id": "rise", "is": "clamp(arch, 0.05, min(w / 2, h - 0.35))"},
+  {"id": "spring", "is": "h - rise"},
+  {"id": "ro", "is": "(w * w / 4 + rise * rise) / (2 * rise)"},
+  {"id": "yc", "is": "h - ro"},
+  {"id": "half", "is": "atan2(w / 2, spring - yc)"},
+  {"id": "yg", "is": "spring + frame * 0.5"},
+  {"id": "xa", "is": "sqrt(max(0.0004, (ro - frame) * (ro - frame) - (yg - yc) * (yg - yc)))"},
+  {"id": "sg_", "is": "max(0.012, yc + ro - frame - yg)"},
+  {"id": "hub", "is": "min(0.14 * iw, sg_ * 0.4)"},
+  {"id": "nl", "is": "iw < 0.75 ? 1 : 2 * max(1, round(iw / 1.3))"},
+  {"id": "lw", "is": "iw / nl"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", "y0", "wall"], "at": [0, 0, 0], "hide": ["left", "right"], "joined": true, "material": "stone", "levels": [0, 1]},
+  {"shape": "box", "size": ["w + 0.06", "y0 + 0.008", 0.045], "at": [0, -0.008, "wall / 2 + 0.0225"], "round": 0.005, "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["w + 0.1", "y0", 0.034], "at": [0, 0, "-wall / 2 - 0.017"], "round": 0.004, "joined": true, "material": "stone", "levels": [0, 1]},
+  {"shape": "box", "size": [0.05, "spring - y0", 0.012], "at": ["(i == 0 ? -1 : 1) * (w / 2 + 0.025)", "y0", "-wall / 2 - 0.006"], "count": 2, "round": 0.002, "hide": ["front"], "grain": "y", "material": "painted_white", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["ro", "-0.006"], ["ro + 0.05", "-0.006"], ["ro + 0.05", "0.006"], ["ro", "0.006"], ["ro", "-0.006"]], "at": [0, "yc", "-wall / 2 - 0.006"], "sweep": "2 * half", "turn": [90, 0, "90 - half"], "material": "painted_white", "levels": [0, 1]},
+  {"shape": "box", "size": ["frame", "spring - y0", "fd"], "at": ["(i == 0 ? -1 : 1) * (w - frame) / 2", "y0", "zf"], "count": 2, "round": 0.0022, "hide": ["bottom"], "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["iw", "frame", "fd"], "at": [0, "y0", "zf"], "round": 0.0022, "hide": ["left", "right"], "material": "metal", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["ro - frame", "-fd / 2"], ["ro", "-fd / 2"], ["ro", "fd / 2"], ["ro - frame", "fd / 2"], ["ro - frame", "-fd / 2"]], "at": [0, "yc", "zf"], "sweep": "2 * half", "turn": [90, 0, "90 - half"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["iw", "frame", "fd"], "at": [0, "yg - frame", "zf"], "round": 0.002, "hide": ["left", "right"], "material": "metal", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.006], "points": [["-xa", 0], ["xa", 0, 0, "sg_"]], "at": [0, "yg", "zf"], "material": "glass", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (2))"}, {"id": "q", "is": "i % (2)"}, {"id": "x0", "is": "-iw / 2 + lw * k + 0.0025"}, {"id": "y1", "is": "yb + 0.0025"}, {"id": "sw", "is": "lw - 0.005"}, {"id": "sh", "is": "yg - frame - yb - 0.005"}], "size": ["s", "sh", "0.044"], "at": ["x0 + (q == 0 ? s / 2 : sw - s / 2)", "y1", "zf"], "count": "(nl) * 2", "round": 0.0018, "grain": "y", "moves": "leaf", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (2))"}, {"id": "q", "is": "i % (2)"}, {"id": "x0", "is": "-iw / 2 + lw * k + 0.0025"}, {"id": "y1", "is": "yb + 0.0025"}, {"id": "sw", "is": "lw - 0.005"}, {"id": "sh", "is": "yg - frame - yb - 0.005"}], "size": ["(sw - 2 * s)", "q == 0 ? s : s", "0.044"], "at": ["x0 + sw / 2", "y1 + q * (sh - s)", "zf"], "count": "(nl) * 2", "round": 0.0018, "hide": ["left", "right"], "moves": "leaf", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (1))"}, {"id": "q", "is": "i % (1)"}, {"id": "x0", "is": "-iw / 2 + lw * k + 0.0025"}, {"id": "y1", "is": "yb + 0.0025"}, {"id": "sw", "is": "lw - 0.005"}, {"id": "sh", "is": "yg - frame - yb - 0.005"}], "size": ["(sw - 2 * s) + 0.004", "(sh - s - s) + 0.004", 0.006], "at": ["x0 + sw / 2", "y1 + s - 0.002", "zf"], "count": "nl", "hide": ["left", "right", "top", "bottom"], "moves": "leaf", "material": "glass", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (4))"}, {"id": "q", "is": "i % (4)"}, {"id": "x0", "is": "-iw / 2 + lw * k + 0.0025"}, {"id": "y1", "is": "yb + 0.0025"}, {"id": "sw", "is": "lw - 0.005"}, {"id": "sh", "is": "yg - frame - yb - 0.005"}], "size": ["q < 2 ? 0.005 : (sw - 2 * s)", "q < 2 ? (sh - s - s) : 0.005", 0.012], "at": ["x0 + sw / 2 + (q < 2 ? (q == 0 ? -1 : 1) * ((sw - 2 * s) / 2 - 0.0025) : 0)", "y1 + s + (q == 3 ? (sh - s - s) - 0.005 : 0)", "(zf) + 0.0085"], "count": "(nl) * 4", "hide": ["back"], "moves": "leaf", "material": "gasket", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (max(1, rows - 1)))"}, {"id": "q", "is": "i % (max(1, rows - 1))"}, {"id": "x0", "is": "-iw / 2 + lw * k + 0.0025"}, {"id": "y1", "is": "yb + 0.0025"}, {"id": "sw", "is": "lw - 0.005"}, {"id": "sh", "is": "yg - frame - yb - 0.005"}], "size": ["(sw - 2 * s)", "0.02", 0.03], "at": ["x0 + sw / 2", "y1 + s + (sh - s - s) * (q + 1) / (rows) - 0.02 / 2", "zf"], "count": "rows > 1 ? (nl) * (rows - 1) : 0", "round": 0.0018, "hide": ["left", "right"], "moves": "leaf", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}, {"id": "hx", "is": "-iw / 2 + lw * k + (k % 2 == 0 ? lw - s / 2 : s / 2)"}, {"id": "hy", "is": "yb + (yg - yb) * 0.42"}], "size": [0.024, 0.07, 0.008], "at": ["hx", "hy - 0.035", "zf - 0.026"], "count": "nl", "round": 0.002, "moves": "leaf", "material": "steel_brushed", "levels": [0, 0]},
+  {"shape": "tube", "let": [{"id": "k", "is": "i"}, {"id": "hx", "is": "-iw / 2 + lw * k + (k % 2 == 0 ? lw - s / 2 : s / 2)"}, {"id": "hy", "is": "yb + (yg - yb) * 0.42"}], "path": [[0, 0, 0], [0, 0, -0.03], [0, -0.105, -0.03]], "at": ["hx", "hy", "zf - 0.028"], "radius": 0.0065, "count": "nl", "bend": 0.01, "moves": "leaf", "material": "steel_brushed", "levels": [0, 0]},
+  {"shape": "tube", "let": [{"id": "a", "is": "180 * (i + 1) / (rays + 1)"}, {"id": "dy", "is": "yc - yg"}, {"id": "rg", "is": "ro - frame"}, {"id": "tip", "is": "max(hub + 0.02, dy * sin(a) + sqrt(max(0, rg * rg - dy * dy * cos(a) * cos(a))))"}], "path": [["hub * cos(a)", "hub * sin(a)", 0], ["tip * cos(a)", "tip * sin(a)", 0]], "at": [0, "yg", "zf"], "radius": 0.011, "section": "square", "count": "sg_ > 0.12 ? rays : 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["hub - 0.011", -0.013], ["hub + 0.011", -0.013], ["hub + 0.011", 0.013], ["hub - 0.011", 0.013], ["hub - 0.011", -0.013]], "at": [0, "yg", "zf"], "turn": [90, 0, 0], "sweep": 180, "when": "rays > 0 && sg_ > 0.12", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.12, "spring - y0", 0.035], "at": ["(i == 0 ? -1 : 1) * (w / 2 + 0.06)", "y0", "wall / 2 + 0.0175"], "count": "trim ? 2 : 0", "round": 0.004, "hide": ["back"], "grain": "y", "material": "stone", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["ro", "wall / 2"], ["ro + 0.12", "wall / 2"], ["ro + 0.12", "wall / 2 + 0.035"], ["ro", "wall / 2 + 0.035"], ["ro", "wall / 2"]], "at": [0, "yc", "0"], "sweep": "2 * half", "turn": [90, 0, "90 - half"], "when": "trim", "material": "stone", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.055], "points": [[-0.06, 0], [0.06, 0], [0.085, 0.17], [-0.085, 0.17]], "at": [0, "h - 0.02", "wall / 2 + 0.0275"], "when": "trim", "round": 0.004, "material": "stone", "levels": [0, 1]},
+  {"shape": "box", "size": [0.15, 0.07, 0.05], "at": ["(i == 0 ? -1 : 1) * (w / 2 + 0.065)", "spring - 0.035", "wall / 2 + 0.025"], "count": "trim ? 2 : 0", "round": 0.004, "material": "stone", "levels": [0, 1]}
+ ],
+ "moving": [
+  {"id": "leaf", "name": {"pt": "Folhas", "en": "Leaves"}, "kind": "hinge", "axis": [0, 1, 0], "each": "nl", "at": ["-iw / 2 + lw * (i % 2 == 0 ? i : i + 1)", 0, "zf - 0.024"], "open": "i % 2 == 0 ? 88 : -88", "seconds": 0.8}
+ ],
+ "anchors": [
+  {"id": "handle", "kind": "hand", "at": ["-iw / 2 + lw * i + (i % 2 == 0 ? lw - s / 2 : s / 2)", "yb + (yg - yb) * 0.4", "-wall / 2 - 0.05"], "face": 0, "count": "nl"}
+ ],
+ "facts": [
+  {"id": "leaves", "name": {"pt": "Folhas", "en": "Leaves"}, "is": "nl", "unit": "count"},
+  {"id": "radius", "name": {"pt": "Raio do arco", "en": "Arch radius"}, "is": "ro", "unit": "m"}
+ ]
+}

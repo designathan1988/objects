@@ -1,0 +1,49 @@
+{
+ "id": "fold_door",
+ "name": {"pt": "Porta sanfonada", "en": "Accordion door"},
+ "group": "build.doors",
+ "place": "opening",
+ "source": "Medidas de mercado: lâminas de 12 a 18 cm em PVC, trilho no alto, recolhida ocupa cerca de 15% do vão",
+ "box": ["w + 2 * cs - 0.024", "h + cs - 0.012", "wall + 0.024"],
+ "cut": {"w": "w", "h": "h"},
+ "params": [
+  {"id": "w", "name": {"pt": "Largura do vão", "en": "Opening width"}, "type": "length", "unit": "m", "min": 0.6, "max": 3, "step": 0.001, "default": 0.9, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do vão", "en": "Opening height"}, "type": "length", "unit": "m", "min": 1.9, "max": 3.2, "step": 0.001, "default": 2.1, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "wall", "name": {"pt": "Espessura da parede", "en": "Wall thickness"}, "type": "length", "unit": "m", "min": 0.09, "max": 0.5, "step": 0.01, "default": 0.15, "from": "host"},
+  {"id": "blade", "name": {"pt": "Largura da lâmina", "en": "Blade width"}, "type": "length", "unit": "m", "min": 0.1, "max": 0.4, "step": 0.005, "default": 0.14},
+  {"id": "hand", "name": {"pt": "Recolhe para", "en": "Stacks to"}, "type": "choice", "default": "left", "options": [{"id": "left", "name": {"pt": "A esquerda", "en": "The left"}}, {"id": "right", "name": {"pt": "A direita", "en": "The right"}}]},
+  {"id": "glazed", "name": {"pt": "Lâminas com visor", "en": "Glazed blades"}, "type": "switch", "default": false},
+  {"id": "leaf", "name": {"pt": "Folha", "en": "Leaf"}, "type": "material", "kinds": ["wood", "paint", "fabric"], "default": "maple"},
+  {"id": "frame", "name": {"pt": "Batente", "en": "Frame"}, "type": "material", "kinds": ["wood", "paint", "metal"], "default": "painted_white"},
+  {"id": "metal", "name": {"pt": "Ferragens", "en": "Hardware"}, "type": "material", "kinds": ["metal", "paint"], "default": "alu_natural"}
+ ],
+ "let": [
+  {"id": "fj", "is": "0.03"},
+  {"id": "cs", "is": "0.05"},
+  {"id": "nb", "is": "max(3, round((w - 2 * fj) / blade))"},
+  {"id": "bw", "is": "(w - 2 * fj) / nb"},
+  {"id": "lh", "is": "h - fj - 0.045"},
+  {"id": "zl", "is": "0"},
+  {"id": "lt", "is": "0.02"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["fj", "h", "wall"], "at": ["(i == 0 ? -1 : 1) * (w - fj) / 2", 0, 0], "count": 2, "round": 0.002, "hide": ["top", "bottom"], "grain": "y", "material": "frame", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 2 * fj", "fj", "wall"], "at": [0, "h - fj", 0], "round": 0.002, "hide": ["left", "right"], "grain": "x", "material": "frame", "levels": [0, 2]},
+  {"shape": "box", "size": ["cs", "h + cs - 0.013", 0.012], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 + cs / 2 - 0.012)", 0, "(i < 2 ? 1 : -1) * (wall / 2 + 0.006)"], "count": 4, "round": 0.0025, "hide": ["bottom"], "grain": "y", "material": "frame", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.024", "cs", 0.012], "at": [0, "h - 0.012", "(i == 0 ? 1 : -1) * (wall / 2 + 0.006)"], "count": 2, "round": 0.0025, "hide": ["left", "right"], "grain": "x", "material": "frame", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 2 * fj", 0.03, 0.04], "at": [0, "h - fj - 0.03", 0], "hide": ["left", "right"], "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["bw - 0.006", "lh", 0.012], "at": ["(hand == 0 ? 1 : -1) * (-w / 2 + fj + bw * (i + 0.5))", 0.008, 0], "count": "nb", "round": 0.003, "grain": "y", "moves": "fold", "material": "leaf", "levels": [0, 2]},
+  {"shape": "box", "size": ["bw * 0.5", "lh * 0.62", 0.0145], "at": ["(hand == 0 ? 1 : -1) * (-w / 2 + fj + bw * (i + 0.5))", "lh * 0.24", 0], "count": "glazed ? nb : 0", "hide": ["left", "right", "top", "bottom"], "moves": "fold", "material": "glass_frosted", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.006, "lh", 0.006], "at": ["(hand == 0 ? 1 : -1) * (-w / 2 + fj + bw * (i + 1))", 0.008, 0], "count": "nb", "moves": "fold", "material": "leaf", "levels": [0, 0]},
+  {"shape": "box", "size": [0.02, 0.14, 0.04], "at": ["(hand == 0 ? 1 : -1) * (w / 2 - fj - 0.03)", 0.95, 0], "count": "nb", "when": "i == nb - 1", "round": 0.004, "moves": "fold", "material": "metal", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "fold", "name": {"pt": "Porta", "en": "Door"}, "kind": "fold", "axis": [0, 1, 0], "each": "nb", "at": ["hand == 0 ? -w / 2 + fj + bw * i : w / 2 - fj - bw * i", 0, 0], "width": "hand == 0 ? bw : -bw", "open": 80, "seconds": 1}
+ ],
+ "anchors": [
+  {"id": "handle", "kind": "hand", "at": ["(hand == 0 ? 1 : -1) * (w / 2 - 0.08)", 1.0, "(i == 0 ? 1 : -1) * 0.06"], "face": "i == 0 ? 180 : 0", "count": 2}
+ ],
+ "facts": [
+  {"id": "blades", "name": {"pt": "Lâminas", "en": "Blades"}, "is": "nb", "unit": "count"}
+ ]
+}

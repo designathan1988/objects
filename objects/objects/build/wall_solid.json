@@ -1,0 +1,40 @@
+{
+ "id": "wall_solid",
+ "name": {"pt": "Parede reta", "en": "Straight wall"},
+ "group": "build.walls",
+ "place": "run",
+ "source": "Medidas de mercado: parede interna de 10 a 15 cm e externa de 15 a 25 cm acabadas, pé-direito de 2,50 a 2,80 m, junta de movimentação a cada 6 m no máximo (aqui, juntas aparentes de até 3 m)",
+ "box": ["len", "h + (cap ? 0.03 : 0)", "t + (cap ? 0.05 : base > 0 ? 0.028 : 0)"],
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.5, "max": 6, "step": 0.001, "default": 2.7, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "t", "name": {"pt": "Espessura", "en": "Thickness"}, "type": "length", "unit": "m", "min": 0.08, "max": 0.5, "step": 0.005, "default": 0.15},
+  {"id": "base", "name": {"pt": "Altura do rodapé (0 = sem)", "en": "Skirting height (0 = none)"}, "type": "length", "unit": "m", "min": 0, "max": 0.3, "step": 0.005, "default": 0.08},
+  {"id": "cap", "name": {"pt": "Pingadeira no topo", "en": "Coping"}, "type": "switch", "default": false},
+  {"id": "joint", "name": {"pt": "Junta a cada (0 = sem junta)", "en": "Joint every (0 = none)"}, "type": "length", "unit": "m", "min": 0, "max": 3, "step": 0.05, "default": 0},
+  {"id": "front", "name": {"pt": "Acabamento da frente", "en": "Front finish"}, "type": "material", "kinds": ["wall", "masonry", "stone", "tile", "wood"], "default": "wall_paint"},
+  {"id": "back", "name": {"pt": "Acabamento do outro lado", "en": "Back finish"}, "type": "material", "kinds": ["wall", "masonry", "stone", "tile", "wood"], "default": "wall_white"},
+  {"id": "trim", "name": {"pt": "Rodapé", "en": "Skirting"}, "type": "material", "kinds": ["wood", "stone", "paint"], "default": "painted_white", "when": "base > 0"},
+  {"id": "coping", "name": {"pt": "Pingadeira", "en": "Coping"}, "type": "material", "kinds": ["stone", "clay"], "default": "granite_grey", "when": "cap"}
+ ],
+ "let": [
+  {"id": "joints_n", "is": "max(1, round(len / max(joint, 0.1)))"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": ["len"], "points": [[0, 0], ["(t) / 2", 0], ["(t) / 2", "(0) + (h)", 0.01], [0, "(0) + (h)"]], "at": [0, 0, 0], "turn": [0, -90, 0], "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "prism", "size": ["len"], "points": [["-(t) / 2", 0], [0, 0], [0, "(0) + (h)"], ["-(t) / 2", "(0) + (h)", 0.01]], "at": [0, 0, 0], "turn": [0, -90, 0], "joined": true, "material": "back", "levels": [0, 2]},
+  {"shape": "box", "size": [0.012, "h", 0.0012], "at": ["-len / 2 + len / joints_n * (floor(i / 2) + 1)", 0, "(i % 2 == 0 ? 1 : -1) * ((t) / 2 + 0.0002)"], "count": "joint > 0 ? min(200, (joints_n - 1) * 2) : 0", "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": ["len", "base", 0.014], "at": [0, 0, "(i == 0 ? 1 : -1) * ((t) / 2 + 0.007)"], "count": 2, "when": "base > 0", "hide": ["left", "right"], "grain": "x", "material": "trim", "levels": [0, 1]},
+  {"shape": "prism", "size": ["len"], "points": [["-((t) / 2 + 0.025)", 0], ["(t) / 2 + 0.025", 0], ["(t) / 2 + 0.025", 0.03, 0.006], ["-((t) / 2 + 0.025)", 0.03, 0.006]], "at": [0, "h", 0], "turn": [0, -90, 0], "joined": true, "when": "cap", "material": "coping", "levels": [0, 2]}
+ ],
+ "corner": [
+  {"shape": "prism", "size": ["h"], "points": [[0, 0], [0, "-((t) / 2)"], ["((t) / 2) * tan(min(abs(turn), 150) / 2)", "-((t) / 2)"], ["((t) / 2) * sin(min(abs(turn), 150))", "-((t) / 2) * cos(min(abs(turn), 150))"]], "at": [0, "(h) / 2", 0], "turn": [-90, 0, 0], "when": "turn > 0.5", "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "prism", "size": ["h"], "points": [[0, 0], ["((t) / 2) * sin(min(abs(turn), 150))", "((t) / 2) * cos(min(abs(turn), 150))"], ["((t) / 2) * tan(min(abs(turn), 150) / 2)", "(t) / 2"], [0, "(t) / 2"]], "at": [0, "(h) / 2", 0], "turn": [-90, 0, 0], "when": "turn < -0.5", "joined": true, "material": "back", "levels": [0, 2]},
+  {"shape": "prism", "size": ["base"], "points": [[0, 0], [0, "-((t) / 2 + 0.014)"], ["((t) / 2 + 0.014) * tan(min(abs(turn), 150) / 2)", "-((t) / 2 + 0.014)"], ["((t) / 2 + 0.014) * sin(min(abs(turn), 150))", "-((t) / 2 + 0.014) * cos(min(abs(turn), 150))"]], "at": [0, "(base) / 2", 0], "turn": [-90, 0, 0], "when": "(turn > 0.5) && (base > 0)", "joined": true, "material": "trim", "levels": [0, 1]},
+  {"shape": "prism", "size": ["base"], "points": [[0, 0], ["((t) / 2 + 0.014) * sin(min(abs(turn), 150))", "((t) / 2 + 0.014) * cos(min(abs(turn), 150))"], ["((t) / 2 + 0.014) * tan(min(abs(turn), 150) / 2)", "(t) / 2 + 0.014"], [0, "(t) / 2 + 0.014"]], "at": [0, "(base) / 2", 0], "turn": [-90, 0, 0], "when": "(turn < -0.5) && (base > 0)", "joined": true, "material": "trim", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.03], "points": [[0, 0], [0, "-((t) / 2 + 0.025)"], ["((t) / 2 + 0.025) * tan(min(abs(turn), 150) / 2)", "-((t) / 2 + 0.025)"], ["((t) / 2 + 0.025) * sin(min(abs(turn), 150))", "-((t) / 2 + 0.025) * cos(min(abs(turn), 150))"]], "at": [0, "h + (0.03) / 2", 0], "turn": [-90, 0, 0], "when": "(turn > 0.5) && (cap)", "joined": true, "material": "coping", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.03], "points": [[0, 0], ["((t) / 2 + 0.025) * sin(min(abs(turn), 150))", "((t) / 2 + 0.025) * cos(min(abs(turn), 150))"], ["((t) / 2 + 0.025) * tan(min(abs(turn), 150) / 2)", "(t) / 2 + 0.025"], [0, "(t) / 2 + 0.025"]], "at": [0, "h + (0.03) / 2", 0], "turn": [-90, 0, 0], "when": "(turn < -0.5) && (cap)", "joined": true, "material": "coping", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área de cada face", "en": "Area of each face"}, "is": "len * h", "unit": "m2"}
+ ]
+}

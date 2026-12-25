@@ -1,0 +1,40 @@
+{
+ "id": "partition_folding",
+ "name": {"pt": "Divisória retrátil", "en": "Folding partition"},
+ "group": "build.walls",
+ "place": "run",
+ "source": "Medidas de mercado: painéis de 60 cm a 1,20 m por 8 a 10 cm, trilho no teto, até 4 m de altura; recolhidos ocupam cerca de 10 cm cada um",
+ "box": ["len", "h", "pw + 0.12"],
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 2, "max": 4.5, "step": 0.001, "default": 2.7, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "panel", "name": {"pt": "Largura do painel", "en": "Panel width"}, "type": "length", "unit": "m", "min": 0.5, "max": 1.2, "step": 0.05, "default": 0.9},
+  {"id": "t", "name": {"pt": "Espessura do painel", "en": "Panel thickness"}, "type": "length", "unit": "m", "min": 0.04, "max": 0.1, "step": 0.005, "default": 0.075},
+  {"id": "open", "name": {"pt": "Quanto fica recolhida", "en": "How far folded"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 0.95, "step": 0.05, "default": 0.15},
+  {"id": "front", "name": {"pt": "Painel", "en": "Panel"}, "type": "material", "kinds": ["fabric", "wood", "paint"], "default": "cloth_sand"},
+  {"id": "metal", "name": {"pt": "Perfis", "en": "Profiles"}, "type": "material", "kinds": ["metal", "paint", "wood"], "default": "alu_natural"}
+ ],
+ "let": [
+  {"id": "panels", "is": "max(2, 2 * round(len / panel / 2))"},
+  {"id": "pw", "is": "(len - t) / panels"},
+  {"id": "fold", "is": "open * 86"},
+  {"id": "step_x", "is": "pw * cos(fold)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["len", 0.07, 0.1], "at": [0, "h - 0.07", 0], "hide": ["left", "right"], "grain": "x", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", 0.004, 0.03], "at": [0, 0, 0], "hide": ["left", "right"], "grain": "x", "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": ["pw - 0.012", "h - 0.1", "t"], "at": ["-len / 2 + t / 2 + step_x * (i + 0.5)", 0.02, 0], "turn": [0, "i % 2 == 0 ? -fold : fold", 0], "count": "panels", "round": 0.004, "grain": "y", "material": "front", "levels": [0, 2]},
+  {"shape": "box", "size": [0.012, "h - 0.1", "t + 0.006"], "at": ["-len / 2 + t / 2 + step_x * i", 0.02, "(i % 2 == 0 ? -1 : 1) * pw / 2 * sin(fold)"], "count": "panels + 1", "round": 0.002, "grain": "y", "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.012, 0.05, 0.012], "at": ["-len / 2 + t / 2 + step_x * (i + 0.5)", "h - 0.09", 0], "count": "panels", "material": "metal", "levels": [0, 0]}
+ ],
+ "corner": [
+  {"shape": "box", "size": [0.12, "h", 0.12], "at": [0, 0, 0], "turn": [0, "turn / 2", 0], "round": 0.004, "material": "metal", "levels": [0, 2]}
+ ],
+ "end": [
+  {"shape": "box", "size": [0.03, "h", 0.1], "at": [-0.015, 0, 0], "round": 0.003, "grain": "y", "material": "metal", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "panels", "name": {"pt": "Painéis", "en": "Panels"}, "is": "panels", "unit": "count"},
+  {"id": "free", "name": {"pt": "Passagem livre", "en": "Free opening"}, "is": "max(0, len - t - step_x * panels)", "unit": "m"}
+ ]
+}

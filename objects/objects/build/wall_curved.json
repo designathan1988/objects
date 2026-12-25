@@ -1,0 +1,46 @@
+{
+ "id": "wall_curved",
+ "name": {"pt": "Parede curva", "en": "Curved wall"},
+ "group": "build.walls",
+ "place": "run",
+ "source": "Medidas de mercado: raio mínimo de 60 cm para bloco cortado e de 1,20 m para placa de gesso curvada a seco; espessura de 10 a 25 cm",
+ "box": ["len", "h", "2 * b + 2 * t"],
+ "over": "0.02 + (t / 2 + 0.014) * sin(fi)",
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.5, "max": 6, "step": 0.001, "default": 2.7, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "t", "name": {"pt": "Espessura", "en": "Thickness"}, "type": "length", "unit": "m", "min": 0.08, "max": 0.5, "step": 0.005, "default": 0.15},
+  {"id": "bulge", "name": {"pt": "Curva (negativa vira para o outro lado)", "en": "Curve (negative bends the other way)"}, "type": "ratio", "unit": "ratio", "min": -1, "max": 1, "step": 0.05, "default": 0.35},
+  {"id": "base", "name": {"pt": "Altura do rodapé (0 = sem)", "en": "Skirting height (0 = none)"}, "type": "length", "unit": "m", "min": 0, "max": 0.3, "step": 0.005, "default": 0.08},
+  {"id": "front", "name": {"pt": "Acabamento da frente", "en": "Front finish"}, "type": "material", "kinds": ["wall", "masonry", "stone", "tile", "wood"], "default": "wall_clay"},
+  {"id": "back", "name": {"pt": "Acabamento do outro lado", "en": "Back finish"}, "type": "material", "kinds": ["wall", "masonry", "stone", "tile", "wood"], "default": "wall_white"},
+  {"id": "trim", "name": {"pt": "Rodapé", "en": "Skirting"}, "type": "material", "kinds": ["wood", "stone", "paint"], "default": "painted_white", "when": "base > 0"}
+ ],
+ "let": [
+  {"id": "b", "is": "max(0.02, abs(bulge) * len / 2)"},
+  {"id": "c_", "is": "len / 2"},
+  {"id": "rad", "is": "(c_ * c_ + b * b) / (2 * b)"},
+  {"id": "fi", "is": "2 * atan2(b, c_)"},
+  {"id": "s", "is": "bulge >= 0 ? 1 : -1"},
+  {"id": "ro", "is": "rad + t / 2"},
+  {"id": "ri", "is": "rad - t / 2"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": ["h"], "points": [["-1 * (ro) * sin(fi)", "-(ro) * cos(fi) + (rad - b)", 0, "(ro) * (1 - cos(fi))"], ["1 * (ro) * sin(fi)", "-(ro) * cos(fi) + (rad - b)"], ["1 * (rad) * sin(fi)", "-(rad) * cos(fi) + (rad - b)", 0, "-(rad) * (1 - cos(fi))"], ["-1 * (rad) * sin(fi)", "-(rad) * cos(fi) + (rad - b)"]], "at": [0, "(h) / 2", 0], "turn": [-90, 0, 0], "when": "s > 0", "material": "front", "levels": [0, 2]},
+  {"shape": "prism", "size": ["h"], "points": [["-1 * (rad) * sin(fi)", "-(rad) * cos(fi) + (rad - b)", 0, "(rad) * (1 - cos(fi))"], ["1 * (rad) * sin(fi)", "-(rad) * cos(fi) + (rad - b)"], ["1 * (ri) * sin(fi)", "-(ri) * cos(fi) + (rad - b)", 0, "-(ri) * (1 - cos(fi))"], ["-1 * (ri) * sin(fi)", "-(ri) * cos(fi) + (rad - b)"]], "at": [0, "(h) / 2", 0], "turn": [-90, 0, 0], "when": "s > 0", "material": "back", "levels": [0, 2]},
+  {"shape": "prism", "size": ["h"], "points": [["1 * (ro) * sin(fi)", "-(-(ro) * cos(fi) + (rad - b))", 0, "(ro) * (1 - cos(fi))"], ["-1 * (ro) * sin(fi)", "-(-(ro) * cos(fi) + (rad - b))"], ["-1 * (rad) * sin(fi)", "-(-(rad) * cos(fi) + (rad - b))", 0, "-(rad) * (1 - cos(fi))"], ["1 * (rad) * sin(fi)", "-(-(rad) * cos(fi) + (rad - b))"]], "at": [0, "(h) / 2", 0], "turn": [-90, 0, 0], "when": "s < 0", "material": "back", "levels": [0, 2]},
+  {"shape": "prism", "size": ["h"], "points": [["1 * (rad) * sin(fi)", "-(-(rad) * cos(fi) + (rad - b))", 0, "(rad) * (1 - cos(fi))"], ["-1 * (rad) * sin(fi)", "-(-(rad) * cos(fi) + (rad - b))"], ["-1 * (ri) * sin(fi)", "-(-(ri) * cos(fi) + (rad - b))", 0, "-(ri) * (1 - cos(fi))"], ["1 * (ri) * sin(fi)", "-(-(ri) * cos(fi) + (rad - b))"]], "at": [0, "(h) / 2", 0], "turn": [-90, 0, 0], "when": "s < 0", "material": "front", "levels": [0, 2]},
+  {"shape": "prism", "size": ["base"], "points": [["-1 * (ro + 0.014) * sin(fi)", "-(ro + 0.014) * cos(fi) + (rad - b)", 0, "(ro + 0.014) * (1 - cos(fi))"], ["1 * (ro + 0.014) * sin(fi)", "-(ro + 0.014) * cos(fi) + (rad - b)"], ["1 * (ro) * sin(fi)", "-(ro) * cos(fi) + (rad - b)", 0, "-(ro) * (1 - cos(fi))"], ["-1 * (ro) * sin(fi)", "-(ro) * cos(fi) + (rad - b)"]], "at": [0, "(base) / 2", 0], "turn": [-90, 0, 0], "when": "s > 0 && base > 0", "material": "trim", "levels": [0, 1]},
+  {"shape": "prism", "size": ["base"], "points": [["1 * (ro + 0.014) * sin(fi)", "-(-(ro + 0.014) * cos(fi) + (rad - b))", 0, "(ro + 0.014) * (1 - cos(fi))"], ["-1 * (ro + 0.014) * sin(fi)", "-(-(ro + 0.014) * cos(fi) + (rad - b))"], ["-1 * (ro) * sin(fi)", "-(-(ro) * cos(fi) + (rad - b))", 0, "-(ro) * (1 - cos(fi))"], ["1 * (ro) * sin(fi)", "-(-(ro) * cos(fi) + (rad - b))"]], "at": [0, "(base) / 2", 0], "turn": [-90, 0, 0], "when": "s < 0 && base > 0", "material": "trim", "levels": [0, 1]},
+  {"shape": "prism", "size": ["base"], "points": [["-1 * (ri) * sin(fi)", "-(ri) * cos(fi) + (rad - b)", 0, "(ri) * (1 - cos(fi))"], ["1 * (ri) * sin(fi)", "-(ri) * cos(fi) + (rad - b)"], ["1 * (ri - 0.014) * sin(fi)", "-(ri - 0.014) * cos(fi) + (rad - b)", 0, "-(ri - 0.014) * (1 - cos(fi))"], ["-1 * (ri - 0.014) * sin(fi)", "-(ri - 0.014) * cos(fi) + (rad - b)"]], "at": [0, "(base) / 2", 0], "turn": [-90, 0, 0], "when": "s > 0 && base > 0", "material": "trim", "levels": [0, 1]},
+  {"shape": "prism", "size": ["base"], "points": [["1 * (ri) * sin(fi)", "-(-(ri) * cos(fi) + (rad - b))", 0, "(ri) * (1 - cos(fi))"], ["-1 * (ri) * sin(fi)", "-(-(ri) * cos(fi) + (rad - b))"], ["-1 * (ri - 0.014) * sin(fi)", "-(-(ri - 0.014) * cos(fi) + (rad - b))", 0, "-(ri - 0.014) * (1 - cos(fi))"], ["1 * (ri - 0.014) * sin(fi)", "-(-(ri - 0.014) * cos(fi) + (rad - b))"]], "at": [0, "(base) / 2", 0], "turn": [-90, 0, 0], "when": "s < 0 && base > 0", "material": "trim", "levels": [0, 1]}
+ ],
+ "corner": [
+  {"shape": "prism", "size": ["h"], "points": [[0, 0], [0, "-((t) / 2)"], ["((t) / 2) * tan(min(abs(turn), 150) / 2)", "-((t) / 2)"], ["((t) / 2) * sin(min(abs(turn), 150))", "-((t) / 2) * cos(min(abs(turn), 150))"]], "at": [0, "(h) / 2", 0], "turn": [-90, 0, 0], "when": "turn > 0.5", "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "prism", "size": ["h"], "points": [[0, 0], ["((t) / 2) * sin(min(abs(turn), 150))", "((t) / 2) * cos(min(abs(turn), 150))"], ["((t) / 2) * tan(min(abs(turn), 150) / 2)", "(t) / 2"], [0, "(t) / 2"]], "at": [0, "(h) / 2", 0], "turn": [-90, 0, 0], "when": "turn < -0.5", "joined": true, "material": "back", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "rad", "name": {"pt": "Raio", "en": "Radius"}, "is": "rad", "unit": "m"},
+  {"id": "arc", "name": {"pt": "Comprimento da curva", "en": "Length of the curve"}, "is": "rad * 2 * fi * pi / 180", "unit": "m"}
+ ]
+}

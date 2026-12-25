@@ -1,0 +1,38 @@
+{
+ "id": "slat_panel",
+ "name": {"pt": "Painel ripado", "en": "Slatted panel"},
+ "group": "build.walls",
+ "place": "run",
+ "source": "Medidas de mercado: ripa de 2 a 5 cm por 2 a 4 cm, vão igual à ripa, chapa de fundo de 6 a 15 mm, altura de 2,40 a 2,75 m",
+ "box": ["len", "h", "t"],
+ "against": "wall",
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.4, "max": 5, "step": 0.001, "default": 2.7, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "slat", "name": {"pt": "Largura da ripa", "en": "Slat width"}, "type": "length", "unit": "m", "min": 0.015, "max": 0.12, "step": 0.005, "default": 0.03},
+  {"id": "gap", "name": {"pt": "Vão entre ripas", "en": "Gap"}, "type": "length", "unit": "m", "min": 0.005, "max": 0.12, "step": 0.005, "default": 0.02},
+  {"id": "t", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.02, "max": 0.12, "step": 0.005, "default": 0.04},
+  {"id": "way", "name": {"pt": "Direção", "en": "Direction"}, "type": "choice", "default": "up", "options": [{"id": "up", "name": {"pt": "Em pé", "en": "Upright"}}, {"id": "across", "name": {"pt": "Deitada", "en": "Level"}}]},
+  {"id": "wood", "name": {"pt": "Ripas", "en": "Slats"}, "type": "material", "kinds": ["wood", "paint"], "default": "oak_natural"},
+  {"id": "backing", "name": {"pt": "Fundo", "en": "Backing"}, "type": "material", "kinds": ["wood", "paint", "wall"], "default": "felt"}
+ ],
+ "let": [
+  {"id": "whole", "is": "way == 0 ? len : h"},
+  {"id": "plates", "is": "ceil(h / 2.75)"},
+  {"id": "rows", "is": "clamp(round(whole / (slat + gap)), 1, floor(440 / (way == 0 ? plates : 1)))"},
+  {"id": "pitch", "is": "whole / rows"},
+  {"id": "sw", "is": "min(slat, pitch * 0.92)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["len", "h", 0.01], "at": [0, 0, "-t / 2 + 0.005"], "hide": ["left", "right", "back"], "material": "backing", "levels": [0, 2]},
+  {"shape": "box", "size": ["sw", "h / plates - 0.002", "t - 0.01"], "at": ["-len / 2 + pitch * (i % rows + 0.5)", "h / plates * floor(i / rows) + 0.001", 0.005], "count": "way == 0 ? rows * plates : 0", "round": 0.0018, "hide": ["back"], "grain": "y", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": ["len", "sw", "t - 0.01"], "at": [0, "pitch * (i + 0.5) - sw / 2", 0.005], "count": "way == 1 ? rows : 0", "hide": ["back", "left", "right"], "grain": "x", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": ["len", "h", "t * 0.7"], "at": [0, 0, 0], "hide": ["left", "right", "back"], "grain": "y", "material": "wood", "levels": [2, 2]}
+ ],
+ "corner": [
+  {"shape": "prism", "size": ["h"], "points": [[0, 0], [0, "-(t / 2)"], ["(t / 2) * tan(min(abs(turn), 150) / 2)", "-(t / 2)"], ["(t / 2) * sin(min(abs(turn), 150))", "-(t / 2) * cos(min(abs(turn), 150))"]], "at": [0, "(h) / 2", 0], "turn": [-90, 0, 0], "when": "turn > 0.5", "joined": true, "material": "wood", "levels": [0, 2]},
+  {"shape": "prism", "size": ["h"], "points": [[0, 0], ["(t / 2) * sin(min(abs(turn), 150))", "(t / 2) * cos(min(abs(turn), 150))"], ["(t / 2) * tan(min(abs(turn), 150) / 2)", "t / 2"], [0, "t / 2"]], "at": [0, "(h) / 2", 0], "turn": [-90, 0, 0], "when": "turn < -0.5", "joined": true, "material": "wood", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "n_slats", "name": {"pt": "Ripas", "en": "Slats"}, "is": "rows", "unit": "count"}
+ ]
+}

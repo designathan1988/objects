@@ -17,6 +17,11 @@ srgb = lambda l: np.where(l <= 0.0031308, l * 12.92, 1.055 * np.clip(l, 0, None)
 
 def picture(path, size=1024):
     im = Image.open(path).convert("RGB")
+    if im.size[0] == 2 * im.size[1]:  # half a picture: laid twice, never stretched
+        two = Image.new("RGB", (im.size[0], im.size[0]))
+        two.paste(im, (0, 0))
+        two.paste(im, (0, im.size[1]))
+        im = two
     if im.size != (size, size):
         im = im.resize((size, size), Image.LANCZOS)
     return np.asarray(im, np.float32) / 255
@@ -130,6 +135,19 @@ ambient("Asphalt031", "asphalt", contrast=0.8, even=0.95)
 ambient("Grass005", "grass", contrast=0.9, even=0.85)
 ambient("Metal009", "metal_brushed", contrast=0.35, even=0.9, hue=0.0, strength=0.6)
 
+# --- masonry and floors
+ambient("Bricks059", "brick", contrast=0.9, even=0.6)
+ambient("Bricks066", "block", contrast=0.9, even=0.6)
+ambient("Bricks075A", "rubble", contrast=0.9, even=0.5)
+ambient("Bricks076A", "ashlar", contrast=0.9, even=0.5)
+ambient("Marble012", "marble", contrast=0.8, even=0.3)
+ambient("Marble016", "marble_dark", contrast=0.8, even=0.3)
+ambient("Travertine009", "travertine", contrast=1.0, even=0.4)
+ambient("Terrazzo005", "terrazzo", contrast=1.0, even=0.6)
+ambient("Gravel022", "gravel", contrast=0.9, even=0.7)
+ambient("Carpet016", "carpet", contrast=0.8, even=0.9, hue=0.3)
+ambient("DiamondPlate008C", "tread_plate", contrast=0.6, even=0.9, hue=0.0)
+
 # --- from nothing
 S = 512  # a rolled emulsion: the skin a paint roller leaves
 h = band(S, 3, 9) * 0.7 + band(S, 10, 30) * 0.5
@@ -156,6 +174,17 @@ grit = band(S, 1.2, 3)
 c = conc * ((1 + tone + 0.045 * grit) * (0.42 + 0.58 * joint))[..., None]
 c = c / c.mean((0, 1)) * 0.5
 save("paving", np.clip(c, 0, 1), from_height(np.clip((edge - 0.6) / 4, 0, 1) * 1.2 + grit * 0.035, 0.9), np.where(joint > 0.5, 0.8, 0.95) * (1 + 0.04 * grit), 0.45 + 0.55 * np.clip(edge / 4, 0, 1))
+
+cells = 4  # glazed tiles, 15 cm, a 3 mm joint, each a hair out of true
+plate = S // cells
+edge = np.minimum(np.minimum(x % plate, plate - 1 - x % plate), np.minimum(y % plate, plate - 1 - y % plate)).astype(np.float32)
+joint = np.clip((edge - 2.2) / 1.6, 0, 1)
+tone, tipx, tipy = (rng.uniform(-0.03, 0.03, (cells, cells))[y // plate, x // plate] for _ in range(3))
+c = 0.5 * (1 + tone) * (0.72 + 0.28 * joint)
+n = from_height(np.clip((edge - 2.0) / 7, 0, 1) ** 0.6 * 1.5, 0.8) * 2 - 1
+n[..., 0] += tipx * joint * 0.5
+n[..., 1] += tipy * joint * 0.5
+save("tile_small", np.dstack([c] * 3), n / np.linalg.norm(n, axis=2, keepdims=True) * 0.5 + 0.5, np.where(joint > 0.5, 0.35, 1.0), 0.6 + 0.4 * np.clip(edge / 5, 0, 1))
 
 S = 256  # the edges of a book's pages
 line = np.repeat(rng.normal(0, 1, (S, 1)), S, 1) * 0.10 + band(S, 2, 6, 6) * 0.02

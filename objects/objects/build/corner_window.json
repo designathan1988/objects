@@ -1,0 +1,54 @@
+{
+ "id": "corner_window",
+ "name": {"pt": "Janela de canto", "en": "Corner window"},
+ "group": "build.windows",
+ "place": "opening",
+ "source": "Medidas de mercado: vão que dobra a esquina, de 1,00 a 3,00 m de cada lado, com ou sem pilar de 10 a 15 cm; peitoril abaixo de 1,10 m em andar alto pede proteção (NBR 14718)",
+ "box": ["w + 0.1", "h + 0.05", "2 * ret + 0.1"],
+ "cut": {"w": "w", "h": "h", "back": "ret", "side": "sg"},
+ "over": 0.08,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.8, "max": 5, "step": 0.001, "default": 2.0, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.6, "max": 2.8, "step": 0.001, "default": 1.4, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "ret", "name": {"pt": "Largura do outro lado", "en": "Length of the other side"}, "type": "length", "unit": "m", "min": 0.5, "max": 4, "step": 0.001, "default": 1.4, "handle": {"axis": "z", "still": "left"}},
+  {"id": "sill", "name": {"pt": "Peitoril (altura do piso)", "en": "Sill height"}, "type": "length", "unit": "m", "min": 0, "max": 2.0, "step": 0.001, "default": 0.9, "handle": {"axis": "y", "still": "floor", "at": [0, 0, 0], "moves": "place"}},
+  {"id": "wall", "name": {"pt": "Espessura da parede", "en": "Wall thickness"}, "type": "length", "unit": "m", "min": 0.09, "max": 0.5, "step": 0.01, "default": 0.2, "from": "host"},
+  {"id": "side", "name": {"pt": "Esquina", "en": "Corner"}, "type": "choice", "default": "right", "options": [{"id": "right", "name": {"pt": "À direita", "en": "Right"}}, {"id": "left", "name": {"pt": "À esquerda", "en": "Left"}}]},
+  {"id": "post", "name": {"pt": "Na quina", "en": "At the corner"}, "type": "choice", "default": "glass", "options": [{"id": "glass", "name": {"pt": "Vidro com vidro", "en": "Glass to glass"}}, {"id": "slim", "name": {"pt": "Montante fino", "en": "Slim post"}}, {"id": "column", "name": {"pt": "Pilar", "en": "Column"}}]},
+  {"id": "leaf", "name": {"pt": "Largura do módulo", "en": "Module width"}, "type": "length", "unit": "m", "min": 0.5, "max": 1.8, "step": 0.05, "default": 1.0},
+  {"id": "frame", "name": {"pt": "Largura do perfil", "en": "Frame width"}, "type": "length", "unit": "m", "min": 0.025, "max": 0.08, "step": 0.005, "default": 0.045},
+  {"id": "metal", "name": {"pt": "Caixilho", "en": "Frame material"}, "type": "material", "kinds": ["metal", "wood", "paint"], "default": "graphite"},
+  {"id": "glass", "name": {"pt": "Vidro", "en": "Glass"}, "type": "material", "kinds": ["glass"], "default": "glass"},
+  {"id": "stone", "name": {"pt": "Peitoril e soleira", "en": "Sill"}, "type": "material", "kinds": ["stone", "wood"], "default": "granite_grey"}
+ ],
+ "let": [
+  {"id": "y0", "is": "0.022"},
+  {"id": "sg", "is": "side == 0 ? 1 : -1"},
+  {"id": "xs", "is": "sg * (w / 2 - wall / 2)"},
+  {"id": "pz", "is": "wall / 2"},
+  {"id": "la", "is": "w - wall / 2"},
+  {"id": "lb", "is": "ret - wall / 2"},
+  {"id": "gh", "is": "h - y0 - 2 * frame"},
+  {"id": "na", "is": "max(1, round(la / leaf))"},
+  {"id": "nb", "is": "max(1, round(lb / leaf))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w - wall", "y0", "wall"], "at": ["-sg * wall / 2", 0, 0], "joined": true, "material": "stone", "levels": [0, 1]},
+  {"shape": "box", "size": ["wall", "y0", "ret"], "at": ["xs", 0, "wall / 2 - ret / 2"], "joined": true, "material": "stone", "levels": [0, 1]},
+  {"shape": "box", "size": ["w + 0.03", "y0 + 0.008", 0.04], "at": ["sg * 0.02", -0.008, "wall / 2 + 0.02"], "round": 0.005, "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": [0.04, "y0 + 0.008", "ret + 0.02"], "at": ["sg * (w / 2 + 0.02)", -0.008, "wall / 2 - ret / 2 + 0.01"], "round": 0.005, "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - pz", "frame", 0.06], "at": ["-sg * pz / 2", "i == 0 ? y0 : h - frame", 0], "count": 2, "round": 0.002, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.06, "frame", "ret - wall / 2 - 0.03"], "at": ["xs", "i == 0 ? y0 : h - frame", "-(ret - wall / 2) / 2 - 0.015"], "count": 2, "round": 0.002, "grain": "z", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["i == 0 ? frame : 0.06", "h - y0 - 2 * frame", "i == 0 ? 0.06 : frame"], "at": ["i == 0 ? -sg * (w - frame) / 2 : xs", "y0 + frame", "i == 0 ? 0 : wall / 2 - ret + frame / 2"], "count": 2, "round": 0.002, "hide": ["top", "bottom"], "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["(la - frame) / na - (i < na - 1 ? 0.04 : 0)", "gh", 0.008], "at": ["-sg * (w / 2 - frame - (la - frame) / na * (i + 0.5) + (i < na - 1 ? 0.02 : 0))", "y0 + frame", 0], "count": "na", "hide": ["left", "right", "top", "bottom"], "material": "glass", "levels": [0, 2]},
+  {"shape": "box", "size": [0.008, "gh", "(lb - frame) / nb - (i < nb - 1 ? 0.04 : 0)"], "at": ["xs", "y0 + frame", "wall / 2 - ret + frame + (lb - frame) / nb * (i + 0.5) - (i < nb - 1 ? 0.02 : 0)"], "count": "nb", "hide": ["front", "back", "top", "bottom"], "material": "glass", "levels": [0, 2]},
+  {"shape": "box", "size": [0.04, "gh", 0.06], "at": ["-sg * (w / 2 - frame - (la - frame) / na * (i + 1) + 0.02)", "y0 + frame", 0], "count": "na - 1", "round": 0.002, "hide": ["top", "bottom"], "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.06, "gh", 0.04], "at": ["xs", "y0 + frame", "wall / 2 - ret + frame + (lb - frame) / nb * (i + 1) - 0.02"], "count": "nb - 1", "round": 0.002, "hide": ["top", "bottom"], "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["post == 2 ? wall : 0.05", "h - y0", "post == 2 ? wall : 0.05"], "at": ["xs", "y0", 0], "when": "post > 0", "round": 0.003, "hide": ["top", "bottom"], "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.012, "gh", 0.012], "at": ["xs", "y0 + frame", 0], "when": "post == 0", "hide": ["top", "bottom"], "material": "gasket", "levels": [0, 0]}
+ ],
+ "facts": [
+  {"id": "glass_m2", "name": {"pt": "Área de vidro", "en": "Glass area"}, "is": "(la + lb) * gh", "unit": "m2"}
+ ]
+}

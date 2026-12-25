@@ -1,0 +1,44 @@
+{
+ "id": "partition_glass",
+ "name": {"pt": "Divisória de vidro", "en": "Glass partition"},
+ "group": "build.walls",
+ "place": "run",
+ "source": "ABNT NBR 7199: vidro de segurança laminado ou temperado de 10 a 12 mm em divisória até o piso; faixa de sinalização entre 0,90 e 1,00 m (NBR 9050)",
+ "box": ["len", "h", "t"],
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.8, "max": 4, "step": 0.001, "default": 2.7, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "t", "name": {"pt": "Largura do perfil", "en": "Profile width"}, "type": "length", "unit": "m", "min": 0.03, "max": 0.12, "step": 0.005, "default": 0.05},
+  {"id": "bay", "name": {"pt": "Largura do painel", "en": "Panel width"}, "type": "length", "unit": "m", "min": 0.5, "max": 1.8, "step": 0.05, "default": 1.0},
+  {"id": "rows", "name": {"pt": "Travessas", "en": "Cross bars"}, "type": "count", "unit": "count", "min": 0, "max": 5, "step": 1, "default": 0},
+  {"id": "joint", "name": {"pt": "Junta entre vidros", "en": "Joint between panes"}, "type": "choice", "default": "clear", "options": [{"id": "clear", "name": {"pt": "Só silicone", "en": "Silicone only"}}, {"id": "post", "name": {"pt": "Com montante", "en": "With mullion"}}]},
+  {"id": "film", "name": {"pt": "Faixa de sinalização", "en": "Safety band"}, "type": "choice", "default": "band", "options": [{"id": "none", "name": {"pt": "Sem faixa", "en": "None"}}, {"id": "band", "name": {"pt": "Uma faixa", "en": "One band"}}, {"id": "frost", "name": {"pt": "Jateado até 1,20 m", "en": "Frosted to 1.20 m"}}]},
+  {"id": "glass", "name": {"pt": "Vidro", "en": "Glass"}, "type": "material", "kinds": ["glass"], "default": "glass"},
+  {"id": "metal", "name": {"pt": "Perfis", "en": "Profiles"}, "type": "material", "kinds": ["metal", "paint", "wood"], "default": "graphite"}
+ ],
+ "let": [
+  {"id": "spans", "is": "max(1, round(len / bay))"},
+  {"id": "span", "is": "len / spans"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["len", 0.04, "t"], "at": [0, "i == 0 ? 0 : (h) - 0.04", 0], "count": 2, "hide": ["left", "right"], "grain": "x", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["span - 0.003", "h - 0.06", 0.01], "at": ["-len / 2 + span * (i + 0.5)", 0.03, 0], "count": "spans", "hide": ["top", "bottom"], "material": "glass", "levels": [0, 2]},
+  {"shape": "box", "size": [0.003, "h - 0.08", 0.011], "at": ["-len / 2 + span * (i + 1)", 0.04, 0], "count": "joint == 0 ? spans - 1 : 0", "hide": ["top", "bottom"], "material": "gasket", "levels": [0, 0]},
+  {"shape": "box", "size": [0.03, "h - 0.08", "t * 0.8"], "at": ["-len / 2 + span * (i + 1)", 0.04, 0], "count": "joint == 1 ? spans - 1 : 0", "hide": ["top", "bottom"], "round": 0.002, "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", 0.03, "t * 0.8"], "at": [0, "0.04 + (h - 0.08) * (i + 1) / (rows + 1) - 0.015", 0], "count": "rows", "hide": ["left", "right"], "grain": "x", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", "film == 1 ? 0.08 : 1.16", 0.0115], "at": [0, "film == 1 ? 0.92 : 0.04", 0], "when": "film > 0", "hide": ["left", "right"], "material": "glass_frosted", "levels": [0, 1]}
+ ],
+ "corner": [
+  {"shape": "prism", "size": [0.04], "points": [[0, 0], [0, "-((t) / 2)"], ["((t) / 2) * tan(min(abs(turn), 150) / 2)", "-((t) / 2)"], ["((t) / 2) * sin(min(abs(turn), 150))", "-((t) / 2) * cos(min(abs(turn), 150))"]], "at": [0, "(0.04) / 2", 0], "turn": [-90, 0, 0], "when": "turn > 0.5", "joined": true, "material": "metal", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.04], "points": [[0, 0], ["((t) / 2) * sin(min(abs(turn), 150))", "((t) / 2) * cos(min(abs(turn), 150))"], ["((t) / 2) * tan(min(abs(turn), 150) / 2)", "(t) / 2"], [0, "(t) / 2"]], "at": [0, "(0.04) / 2", 0], "turn": [-90, 0, 0], "when": "turn < -0.5", "joined": true, "material": "metal", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.04], "points": [[0, 0], [0, "-((t) / 2)"], ["((t) / 2) * tan(min(abs(turn), 150) / 2)", "-((t) / 2)"], ["((t) / 2) * sin(min(abs(turn), 150))", "-((t) / 2) * cos(min(abs(turn), 150))"]], "at": [0, "(h) - 0.04 + (0.04) / 2", 0], "turn": [-90, 0, 0], "when": "turn > 0.5", "joined": true, "material": "metal", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.04], "points": [[0, 0], ["((t) / 2) * sin(min(abs(turn), 150))", "((t) / 2) * cos(min(abs(turn), 150))"], ["((t) / 2) * tan(min(abs(turn), 150) / 2)", "(t) / 2"], [0, "(t) / 2"]], "at": [0, "(h) - 0.04 + (0.04) / 2", 0], "turn": [-90, 0, 0], "when": "turn < -0.5", "joined": true, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["t", "h - 0.06", "t"], "at": [0, 0.03, 0], "turn": [0, "turn / 2", 0], "when": "abs(turn) > 0.5", "hide": ["top", "bottom"], "round": 0.002, "grain": "y", "material": "metal", "levels": [0, 2]}
+ ],
+ "end": [
+  {"shape": "box", "size": ["0.03", "h - 0.06", "t"], "at": [-0.015, 0.03, 0], "hide": ["top", "bottom"], "grain": "y", "material": "metal", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "panes", "name": {"pt": "Vidros", "en": "Panes"}, "is": "spans", "unit": "count"},
+  {"id": "span", "name": {"pt": "Largura de cada vidro", "en": "Width of each pane"}, "is": "span", "unit": "m"}
+ ]
+}

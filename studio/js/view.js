@@ -54,6 +54,9 @@ export class Models {
   drop(m) { if (m && --m.uses === 0) { this.made.delete(m.key); m.dispose() } }
 }
 
+/** The point of a path at a distance from its start; past its end it stays there. */
+function along(path, s) { let at = new THREE.Vector3(...path[0]); if (s < 0) { const d = new THREE.Vector3(...path[1]).sub(at).normalize(); return at.addScaledVector(d, s) } for (let k = 1; k < path.length; k++) { const to = new THREE.Vector3(...path[k]), l = to.distanceTo(at); if (s <= l) return at.lerp(to, l ? s / l : 0); s -= l; at = to } return at }
+
 export class ObjectView {
   constructor(library) { this.library = library; this.group = new THREE.Group(); this.meshes = []; this.shares = {}; this.on = false; this.level = 0; this.path = null; this.host = {}; this.time = 0 }
   setup(recipe, values, seed, path = null) { this.recipe = recipe; this.values = { ...values }; this.seed = seed; this.path = path; this.refresh(); return this }
@@ -78,6 +81,10 @@ export class ObjectView {
   pose() {
     for (const x of this.meshes) {
       const { moves, which } = x.userData; if (!moves) continue; const m = this.model.details.moving.find(q => q.id === moves && q.index === which); if (!m) continue; const share = this.shares[`${moves}:${which}`] ?? this.shares[moves] ?? 0, axis = new THREE.Vector3(...m.axis);
+      if (m.kind === 'track') { // both ends of a panel stay on the rail
+        const half = m.span / 2, was = along(m.path, m.start - half), end = along(m.path, m.start + half), s = m.start + m.open * share, a = along(m.path, s - half), b = along(m.path, s + half), from = end.sub(was), to = b.clone().sub(a), size = to.length(); x.quaternion.setFromUnitVectors(from.clone().normalize(), size > 1e-5 ? to.normalize() : from.clone().normalize()); x.position.copy(a).sub(was.applyQuaternion(x.quaternion)); x.visible = size > m.span * 0.25; continue }
+      if (m.kind === 'fold') { // panels that close like a concertina, hung from the first one's edge
+        const t = m.open * share * RAD, odd = m.index % 2, turn = odd ? t : -t, edge = new THREE.Vector3(...m.at), first = m.at[0] - m.index * m.width; x.quaternion.setFromAxisAngle(axis.normalize(), turn); x.position.set(first + m.index * m.width * Math.cos(t), edge.y, edge.z + (odd ? m.width * Math.sin(t) : 0)).sub(edge.applyQuaternion(x.quaternion)); continue }
       if (m.kind === 'slide') { x.position.copy(axis.normalize().multiplyScalar(m.open * share)); x.quaternion.identity() } else { x.quaternion.setFromAxisAngle(axis.normalize(), m.open * share * RAD); const at = new THREE.Vector3(...m.at); x.position.copy(at).sub(at.clone().applyQuaternion(x.quaternion)) }
     }
   }

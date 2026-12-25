@@ -1,0 +1,45 @@
+{
+ "id": "coil_door",
+ "name": {"pt": "Porta de enrolar", "en": "Rolling shutter"},
+ "group": "build.doors",
+ "place": "opening",
+ "source": "Medidas de mercado: lâmina de 7,5 a 10 cm, guia lateral de 5 a 8 cm, tambor de 25 a 40 cm acima do vão",
+ "box": ["w + 0.16", "h + drum", "wall + 2 * drum + 0.08"],
+ "cut": {"w": "w", "h": "h"},
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura do vão", "en": "Opening width"}, "type": "length", "unit": "m", "min": 1.0, "max": 6, "step": 0.001, "default": 3.0, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do vão", "en": "Opening height"}, "type": "length", "unit": "m", "min": 1.9, "max": 4.5, "step": 0.001, "default": 2.6, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "wall", "name": {"pt": "Espessura da parede", "en": "Wall thickness"}, "type": "length", "unit": "m", "min": 0.09, "max": 0.5, "step": 0.01, "default": 0.2, "from": "host"},
+  {"id": "slat", "name": {"pt": "Altura da lâmina", "en": "Slat height"}, "type": "length", "unit": "m", "min": 0.06, "max": 0.15, "step": 0.005, "default": 0.09},
+  {"id": "look", "name": {"pt": "Lâmina", "en": "Slat"}, "type": "choice", "default": "solid", "options": [{"id": "solid", "name": {"pt": "Fechada", "en": "Solid"}}, {"id": "holes", "name": {"pt": "Vazada (transvision)", "en": "See-through"}}]},
+  {"id": "box_on", "name": {"pt": "Caixa do tambor", "en": "Drum cover"}, "type": "switch", "default": true},
+  {"id": "leaf", "name": {"pt": "Folha", "en": "Leaf"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised"},
+  {"id": "frame", "name": {"pt": "Batente", "en": "Frame"}, "type": "material", "kinds": ["metal", "paint"], "default": "lacquer_graphite"}
+ ],
+ "let": [
+  {"id": "drum", "is": "clamp(0.18 + h * 0.05, 0.24, 0.42)"},
+  {"id": "zc", "is": "-wall / 2 - 0.04"},
+  {"id": "ns", "is": "min(80, round((h - 0.06) / slat))"},
+  {"id": "sh", "is": "(h - 0.06) / ns"},
+  {"id": "links", "is": "max(4, min(floor(480 / ns), round(w / 0.12)))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w - 0.02", "sh - 0.004", 0.012], "at": [0, "0.06 + sh * i", "zc"], "count": "look == 0 ? ns : 0", "bow": 0.006, "hide": ["left", "right"], "moves": "curtain", "grain": "x", "material": "leaf", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.02", "sh * 0.42", 0.012], "at": [0, "0.06 + sh * floor(i / 2) + (i % 2) * sh * 0.58", "zc"], "count": "look == 1 ? ns * 2 : 0", "hide": ["left", "right"], "moves": "curtain", "grain": "x", "material": "leaf", "levels": [0, 1]},
+  {"shape": "box", "size": [0.03, "sh * 0.18", 0.008], "at": ["-w / 2 + 0.05 + (w - 0.1) * (i % links) / (links - 1)", "0.06 + sh * floor(i / links) + sh * 0.41", "zc"], "count": "look == 1 ? min(480, ns * links) : 0", "moves": "curtain", "material": "leaf", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.02", "h", 0.01], "at": [0, 0, "zc"], "hide": ["left", "right"], "material": "leaf", "levels": [2, 2]},
+  {"shape": "box", "size": ["w - 0.02", 0.06, 0.03], "at": [0, 0.002, "zc"], "count": "ns", "when": "i == 0", "round": 0.002, "hide": ["left", "right"], "moves": "curtain", "material": "frame", "levels": [0, 1]},
+  {"shape": "box", "size": [0.14, 0.03, 0.02], "at": [0, 0.02, "zc + 0.022"], "count": "ns", "when": "i == 0", "round": 0.004, "moves": "curtain", "material": "frame", "levels": [0, 0]},
+  {"shape": "box", "size": [0.07, "h + 0.02", 0.05], "at": ["(i == 0 ? -1 : 1) * (w / 2 + 0.03)", 0, "zc"], "count": 2, "round": 0.002, "grain": "y", "material": "frame", "levels": [0, 2]},
+  {"shape": "box", "size": ["w + 0.16", "drum", "drum"], "at": [0, "h", "-wall / 2 - drum / 2 - 0.002"], "when": "box_on", "round": 0.004, "grain": "x", "material": "frame", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["drum * 0.4", "w + 0.04", "drum * 0.4"], "at": [0, "h + drum / 2 - (w + 0.04) / 2", "-wall / 2 - drum / 2"], "when": "!box_on", "turn": [0, 0, 90], "material": "leaf", "levels": [0, 2]},
+  {"shape": "box", "size": [0.02, "drum", "drum"], "at": ["(i == 0 ? -1 : 1) * (w / 2 + 0.05)", "h", "-wall / 2 - drum / 2 - 0.002"], "count": "box_on ? 0 : 2", "round": 0.002, "material": "frame", "levels": [0, 1]}
+ ],
+ "moving": [
+  {"id": "curtain", "name": {"pt": "Porta", "en": "Door"}, "kind": "track", "axis": [1, 0, 0], "each": "ns", "at": [0, "0.06 + sh * (i + 0.5)", "zc"], "start": "0.06 + sh * (i + 0.5)", "span": "sh", "path": [[0, 0, "zc"], [0, "h + 0.02", "zc"], [0, "h + drum * 0.5", "zc - drum * 0.3"], [0, "h + drum * 0.5", "zc - drum * 0.45"]], "open": "h", "seconds": 5}
+ ],
+ "facts": [
+  {"id": "slats", "name": {"pt": "Lâminas", "en": "Slats"}, "is": "ns", "unit": "count"}
+ ]
+}

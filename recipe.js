@@ -85,7 +85,7 @@ export function details(recipe, chosen = {}, seed = 0, extra = {}) {
   const names = named(recipe, chosen, seed, extra), f = (v, here = names) => value(v, here, seed), all = o => Object.fromEntries(Object.entries(o ?? {}).map(([k, v]) => [k, f(v)]));
   const many = (things, count, make) => (things ?? []).flatMap(t => { const n = rounded(f(t[count] ?? 1, { ...names, i: 0 })), out = []; for (let i = 0; i < n; i++) { const h = { ...names, i, n }; if (f(t.when ?? 1, h)) out.push(make(t, v => f(v, h), i, n)) } return out });
   const out = { box: recipe.box.map(v => f(v)), below: f(recipe.below ?? 0), clear: all(recipe.clear) }; if (recipe.cut) out.cut = all(recipe.cut);
-  out.moving = many(recipe.moving, 'each', (m, g, index, of) => ({ id: m.id, index, of, kind: m.kind, axis: m.axis.map(g), at: (m.at ?? [0, 0, 0]).map(g), open: g(m.open), seconds: g(m.seconds) }));
+  out.moving = many(recipe.moving, 'each', (m, g, index, of) => ({ id: m.id, index, of, kind: m.kind, axis: m.axis.map(g), at: (m.at ?? [0, 0, 0]).map(g), open: g(m.open), seconds: g(m.seconds), ...Object.fromEntries(['start', 'span', 'width'].filter(k => k in m).map(k => [k, g(m[k])])), ...(m.path ? { path: m.path.map(q => q.map(g)) } : {}) }));
   out.lights = many(recipe.lights, 'count', (l, g) => ({ at: l.at.map(g), lumens: g(l.lumens), kelvin: g(l.kelvin), cone: g(l.cone ?? 360), turn: (l.turn ?? [0, 0, 0]).map(g) }));
   out.anchors = many(recipe.anchors, 'count', (a, g) => ({ id: a.id, kind: a.kind, at: a.at.map(g), face: g(a.face ?? 0) }));
   out.facts = (recipe.facts ?? []).filter(x => f(x.when ?? 1)).map(x => ({ id: x.id, value: f(x.is), unit: x.unit ?? '' }));
@@ -155,7 +155,7 @@ export function corners(p) {
   else if (kind === 'ball') return [0, 1, 2].flatMap(axis => both.map(d => at.map((v, k) => v + (k === axis ? d * s[0] : 0))));
   else if (kind === 'prism') { if (area(p.points) < 0) throw Error(`part ${p.part}: a prism's outline runs anticlockwise`); for (const [x, y] of flat(p.points)) for (const z of both) local.push([x, y, z * s[0] / 2]) }
   else if (kind === 'lathe') { const sweep = p.sweep ?? 360; for (const [r, y] of flat(p.points, 0, false)) for (let a = 0; a < 17; a++) local.push([r * Math.cos(a * sweep / 16 * RAD), y, -r * Math.sin(a * sweep / 16 * RAD)]) }
-  else if (kind === 'tube') { const r = p.radius ?? 0; for (const [x, y, z] of p.path) for (const a of both) for (const b of both) for (const c of both) local.push([x + a * r, y + b * r, z + c * r]) }
+  else if (kind === 'tube') { const r = Math.max(p.radius ?? 0, ...(p.points ?? []).flatMap(q => [Math.abs(q[0]), Math.abs(q[1])])); for (const [x, y, z] of p.path) for (const a of both) for (const b of both) for (const c of both) local.push([x + a * r, y + b * r, z + c * r]) }
   else if (kind === 'sheet') { const [a, b, c, d] = p.points; for (let i = 0; i < 7; i++) for (let l = 0; l < 7; l++) { const s = i / 6, t = l / 6; local.push([0, 1, 2].map(k => (a[k] * (1 - s) + b[k] * s) * (1 - t) + (d[k] * (1 - s) + c[k] * s) * t - (k === 1 ? (p.sag ?? 0) * 16 * s * (1 - s) * t * (1 - t) : 0))) } } else for (const x of both) for (const y of [0, 1]) local.push([x * s[0] / 2, y * s[1], 0]);
   return local.map(q => turned(q, p.turn).map((v, k) => v + middle[k]));
 }
@@ -165,7 +165,7 @@ export function bounds(parts) {
 }
 export const labelled = p => !!p.label && p.label.at[2] > p.label.at[0] && p.label.at[3] > p.label.at[1];
 export const eased = r => r <= 0.006 ? 1 : r <= 0.02 ? 2 : r <= 0.045 ? 3 : 4;
-export function tubeSides(p, level = 0) { if ((p.section ?? 'round') !== 'round') return level === 0 ? 8 : 4; const n = Math.max(6, Math.min(16, Math.ceil(90 * Math.sqrt(p.radius ?? 0)))); return level === 0 ? n : level === 1 ? Math.max(4, n >> 1) : 3 }
+export function tubeSides(p, level = 0) { if (p.points) return flat(p.points, level).length; if ((p.section ?? 'round') !== 'round') return level === 0 ? 8 : 4; const n = Math.max(6, Math.min(16, Math.ceil(90 * Math.sqrt(p.radius ?? 0)))); return level === 0 ? n : level === 1 ? Math.max(4, n >> 1) : 3 }
 export const latheSides = (p, points, level) => Math.max(2, Math.ceil(sides(Math.max(...points.map(q => q[0])), level) * (p.sweep ?? 360) / 360 - 1e-9));
 export const ballSides = (r, level) => [Math.max(12, Math.min(28, Math.floor(sides(r) * 0.36) * 2)), 10, 6][level];
 /** What a part costs at a level: the count mesh.js gives (recipe.py `triangles`). */

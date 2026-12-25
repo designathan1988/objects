@@ -1,0 +1,46 @@
+{
+ "id": "partition_toilet",
+ "name": {"pt": "Divisória de banheiro", "en": "Toilet partition"},
+ "group": "build.walls",
+ "place": "run",
+ "source": "Medidas de mercado: boxe de 80 a 90 cm por 1,20 a 1,60 m, porta de 60 cm, painel de 10 a 18 mm, 15 a 20 cm acima do piso, 1,80 a 2,10 m de altura; boxe acessível pela NBR 9050 tem 1,50 x 1,70 m",
+ "box": ["len", "h", "2 * deep + 0.1"],
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.6, "max": 2.4, "step": 0.001, "default": 2.0, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "bay", "name": {"pt": "Largura de cada boxe", "en": "Width of each stall"}, "type": "length", "unit": "m", "min": 0.8, "max": 1.7, "step": 0.05, "default": 0.9},
+  {"id": "deep", "name": {"pt": "Profundidade do boxe", "en": "Stall depth"}, "type": "length", "unit": "m", "min": 0, "max": 1.9, "step": 0.05, "default": 1.4},
+  {"id": "lift", "name": {"pt": "Vão sob o painel", "en": "Gap under the panel"}, "type": "length", "unit": "m", "min": 0.05, "max": 0.3, "step": 0.005, "default": 0.15},
+  {"id": "t", "name": {"pt": "Espessura do painel", "en": "Panel thickness"}, "type": "length", "unit": "m", "min": 0.01, "max": 0.03, "step": 0.001, "default": 0.018},
+  {"id": "front", "name": {"pt": "Painel", "en": "Panel"}, "type": "material", "kinds": ["paint", "wood", "stone", "wall"], "default": "wall_grey"},
+  {"id": "metal", "name": {"pt": "Ferragens", "en": "Hardware"}, "type": "material", "kinds": ["metal", "paint", "wood"], "default": "steel_brushed"}
+ ],
+ "let": [
+  {"id": "spans", "is": "max(1, round(len / bay))"},
+  {"id": "span", "is": "len / spans"},
+  {"id": "door", "is": "clamp(span - 0.3, 0.55, 0.8)"},
+  {"id": "jamb", "is": "(span - door) / 2"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["len", 0.03, 0.03], "at": [0, "h - 0.03", 0], "hide": ["left", "right"], "grain": "x", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["jamb", "h - lift - 0.03", "t"], "at": ["-len / 2 + span * floor(i / 2) + (i % 2 == 0 ? jamb / 2 : span - jamb / 2)", "lift", 0], "count": "spans * 2", "round": 0.0015, "grain": "y", "material": "front", "levels": [0, 2]},
+  {"shape": "box", "size": ["door - 0.006", "h - lift - 0.13", "t"], "at": ["-len / 2 + span * (i + 0.5)", "lift + 0.02", 0], "count": "spans", "round": 0.0015, "grain": "y", "moves": "door", "material": "front", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.012, 0.03, 0.012], "at": ["-len / 2 + span * (i + 0.5) + door / 2 - 0.05", "lift + 0.88", "t / 2 + 0.012"], "count": "spans", "turn": [90, 0, 0], "moves": "door", "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": [0.07, 0.045, 0.012], "at": ["-len / 2 + span * (i + 0.5) + door / 2 - 0.045", "lift + 0.95", "-t / 2 - 0.006"], "count": "spans", "round": 0.003, "moves": "door", "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.006, 0.05, 0.006], "at": ["-len / 2 + span * (floor(i / 2) + 0.5) - door / 2 - 0.003", "i % 2 == 0 ? lift + 0.15 : h - 0.35", "t / 2 + 0.004"], "count": "spans * 2", "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.012, "lift", 0.012], "at": ["-len / 2 + span * floor(i / 2) + (i % 2 == 0 ? 0.05 : span - 0.05)", 0, 0], "count": "spans * 2", "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.026, 0.008, 0.026], "at": ["-len / 2 + span * floor(i / 2) + (i % 2 == 0 ? 0.05 : span - 0.05)", 0, 0], "count": "spans * 2", "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": ["t", "h - lift - 0.03", "deep"], "at": ["-len / 2 + span * i + (i == 0 ? t / 2 : i == spans ? -t / 2 : 0)", "lift", "-deep / 2 - t / 2"], "count": "deep > 0.05 ? spans + 1 : 0", "round": 0.0015, "grain": "y", "material": "front", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.012, "lift", 0.012], "at": ["-len / 2 + span * i + (i == 0 ? 0.012 : i == spans ? -0.012 : 0)", 0, "-deep + 0.12"], "count": "deep > 0.3 ? spans + 1 : 0", "material": "metal", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "door", "name": {"pt": "Portas", "en": "Doors"}, "kind": "hinge", "axis": [0, 1, 0], "each": "spans", "at": ["-len / 2 + span * (i + 0.5) - door / 2", 0, "t / 2"], "open": "-100", "seconds": 0.6}
+ ],
+ "corner": [
+  {"shape": "box", "size": [0.05, "h - lift", 0.05], "at": [0, "lift", 0], "round": 0.003, "turn": [0, "turn / 2", 0], "when": "abs(turn) > 0.5", "material": "metal", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "stalls", "name": {"pt": "Boxes", "en": "Stalls"}, "is": "spans", "unit": "count"},
+  {"id": "door", "name": {"pt": "Vão da porta", "en": "Door opening"}, "is": "door", "unit": "m"}
+ ]
+}

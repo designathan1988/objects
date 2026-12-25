@@ -1,0 +1,52 @@
+{
+ "id": "pivot_door",
+ "name": {"pt": "Porta pivotante", "en": "Pivot door"},
+ "group": "build.doors",
+ "place": "opening",
+ "source": "Medidas de mercado: folha de 1,00 a 1,80 m por 2,10 a 3,20 m e 45 a 60 mm, eixo a 20-30 cm da borda, puxador de 60 cm a 2 m",
+ "box": ["w", "h", "max(wall, 0.18)"],
+ "cut": {"w": "w", "h": "h"},
+ "clear": {"front": "w", "back": "w"},
+ "params": [
+  {"id": "w", "name": {"pt": "Largura do vão", "en": "Opening width"}, "type": "length", "unit": "m", "min": 0.9, "max": 2.2, "step": 0.001, "default": 1.2, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do vão", "en": "Opening height"}, "type": "length", "unit": "m", "min": 2.1, "max": 3.6, "step": 0.001, "default": 2.4, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "wall", "name": {"pt": "Espessura da parede", "en": "Wall thickness"}, "type": "length", "unit": "m", "min": 0.09, "max": 0.5, "step": 0.01, "default": 0.2, "from": "host"},
+  {"id": "face", "name": {"pt": "Folha", "en": "Leaf face"}, "type": "choice", "default": "slats", "options": [{"id": "flat", "name": {"pt": "Lisa", "en": "Flush"}}, {"id": "slats", "name": {"pt": "Ripada", "en": "Slatted"}}, {"id": "bands", "name": {"pt": "Frisos deitados", "en": "Level grooves"}}, {"id": "glass", "name": {"pt": "Com visor alto", "en": "Tall glass slot"}}]},
+  {"id": "bar_h", "name": {"pt": "Altura do puxador", "en": "Handle height"}, "type": "length", "unit": "m", "min": 0.3, "max": 2.4, "step": 0.05, "default": 1.2},
+  {"id": "hand", "name": {"pt": "Dobradiça", "en": "Hinge side"}, "type": "choice", "default": "left", "options": [{"id": "left", "name": {"pt": "À esquerda", "en": "Left"}}, {"id": "right", "name": {"pt": "À direita", "en": "Right"}}]},
+  {"id": "way", "name": {"pt": "Abre para", "en": "Opens"}, "type": "choice", "default": "in", "options": [{"id": "in", "name": {"pt": "Dentro", "en": "Inwards"}}, {"id": "out", "name": {"pt": "Fora", "en": "Outwards"}}]},
+  {"id": "leaf", "name": {"pt": "Folha", "en": "Leaf"}, "type": "material", "kinds": ["wood", "paint", "metal"], "default": "walnut_warm"},
+  {"id": "frame", "name": {"pt": "Batente", "en": "Frame"}, "type": "material", "kinds": ["wood", "paint", "metal"], "default": "graphite"},
+  {"id": "metal", "name": {"pt": "Ferragens", "en": "Hardware"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black"}
+ ],
+ "let": [
+  {"id": "fj", "is": "0.04"},
+  {"id": "cs", "is": "0.0"},
+  {"id": "g", "is": "0.004"},
+  {"id": "lt", "is": "0.052"},
+  {"id": "lw", "is": "w - 2 * fj - 2 * g"},
+  {"id": "lh", "is": "h - fj - g - 0.008"},
+  {"id": "ns", "is": "max(6, round(lw / 0.06))"},
+  {"id": "nb", "is": "max(4, round(lh / 0.3))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["fj", "h", "wall"], "at": ["(i == 0 ? -1 : 1) * (w - fj) / 2", 0, 0], "count": 2, "round": 0.002, "hide": ["top", "bottom"], "grain": "y", "material": "frame", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 2 * fj", "fj", "wall"], "at": [0, "h - fj", 0], "round": 0.002, "hide": ["left", "right"], "grain": "x", "material": "frame", "levels": [0, 2]},
+  {"shape": "box", "size": ["lw", "lh", "lt"], "at": ["0", 0.008, 0], "round": 0.002, "grain": "y", "moves": "leaf", "material": "leaf", "levels": [0, 2]},
+  {"shape": "box", "size": ["lw / ns - 0.012", "lh", 0.012], "at": ["-lw / 2 + lw * (floor(i / 2) + 0.5) / ns", 0.008, "(i % 2 == 0 ? 1 : -1) * (lt / 2 + 0.006)"], "count": "face == 1 ? ns * 2 : 0", "round": 0.002, "grain": "y", "moves": "leaf", "material": "leaf", "levels": [0, 0]},
+  {"shape": "box", "size": ["lw", 0.008, 0.0012], "at": [0, "0.008 + lh * (floor(i / 2) + 1) / nb", "(i % 2 == 0 ? 1 : -1) * (lt / 2 + 0.0002)"], "count": "face == 2 ? (nb - 1) * 2 : 0", "moves": "leaf", "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": [0.12, "lh * 0.8", "lt + 0.004"], "at": ["(hand == 0 ? 1 : -1) * (lw / 2 - 0.3)", "lh * 0.1", 0], "when": "face == 3", "hide": ["left", "right", "top", "bottom"], "moves": "leaf", "material": "glass_smoke", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "k", "is": "floor(i / (2))"}, {"id": "q", "is": "i % (2)"}, {"id": "x0", "is": "-lw / 2"}], "path": [[0, "-min(bar_h, lh - 0.3) / 2", 0], [0, "min(bar_h, lh - 0.3) / 2", 0]], "at": ["x0 + ((hand == 0 ? 1 : -1) > 0 ? lw - 0.055 : 0.055)", "max(1.05, min(bar_h, lh - 0.3) / 2 + 0.15)", "0 + (q % 2 == 0 ? 1 : -1) * (lt / 2 + 0.045)"], "radius": 0.014, "count": "(1) * 2", "moves": "leaf", "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "floor(i / (4))"}, {"id": "q", "is": "i % (4)"}, {"id": "x0", "is": "-lw / 2"}], "size": [0.007, 0.045, 0.007], "at": ["x0 + ((hand == 0 ? 1 : -1) > 0 ? lw - 0.055 : 0.055)", "max(1.05, min(bar_h, lh - 0.3) / 2 + 0.15) + (q < 2 ? -1 : 1) * min(bar_h, lh - 0.3) * 0.36 - 0.0225", "0 + (q % 2 == 0 ? 1 : -1) * (lt / 2 + 0.0225)"], "count": "(1) * 4", "turn": [90, 0, 0], "moves": "leaf", "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.03, 0.004, 0.03], "at": ["(hand == 0 ? -1 : 1) * (lw / 2 - 0.22)", 0.0, 0], "material": "metal", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "leaf", "name": {"pt": "Porta", "en": "Door"}, "kind": "hinge", "axis": [0, 1, 0], "each": 1, "at": ["(hand == 0 ? -1 : 1) * (lw / 2 - 0.22)", 0, 0], "open": "(hand == 0 ? 1 : -1) * (way == 0 ? 1 : -1) * 92", "seconds": 1.4}
+ ],
+ "anchors": [
+  {"id": "handle", "kind": "hand", "at": ["hand == 0 ? lw / 2 - 0.05 : -lw / 2 + 0.05", 1.0, "i == 0 ? wall / 2 + 0.08 : -wall / 2 - 0.08"], "face": "i == 0 ? 180 : 0", "count": 2}
+ ],
+ "facts": [
+  {"id": "clear", "name": {"pt": "Vão livre", "en": "Clear opening"}, "is": "(1) * lw", "unit": "m"}
+ ]
+}

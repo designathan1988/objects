@@ -4,6 +4,7 @@ the game (C++) must all compute, to the last decimal that matters. No library, n
     recipe = json.load(open("objects/interior/bookshelf.json"))
     parts = build(recipe, {"w": 2.4, "h": 2.0}, seed=7)      # a list of parts with plain numbers, ready to be drawn
 """
+import functools
 import math
 import re
 
@@ -43,10 +44,19 @@ FUNCTIONS = {
 
 def value(text, names, seed=0):
     """The number a formula says. Numbers pass as they are; comparisons give 1 or 0; angles are degrees; rand(k) is the object's own chance."""
-    if isinstance(text, bool) or not isinstance(text, (int, float, str)):
-        raise RecipeError(f"not a formula: {text!r}")
     if not isinstance(text, str):
+        if isinstance(text, bool) or not isinstance(text, (int, float)):
+            raise RecipeError(f"not a formula: {text!r}")
         return float(text)
+    out = read(text)(names, seed)
+    if not math.isfinite(out):
+        raise RecipeError(f"{text!r}: no number")
+    return out
+
+
+@functools.lru_cache(maxsize=65536)
+def read(text):
+    """A formula read once, as a function of the names and the seed. Both sides of a "? :" are always worked out."""
     tokens, at = [], 0
     while at < len(text.rstrip()):
         m = TOKEN.match(text, at)
@@ -75,29 +85,39 @@ def value(text, names, seed=0):
         yes = choice()
         take(":")
         no = choice()
-        return yes if test else no
+
+        def chosen(names, seed):
+            t, a, b = test(names, seed), yes(names, seed), no(names, seed)
+            return a if t else b
+        return chosen
+
+    def pair(f, left, right):
+        return lambda names, seed: f(left(names, seed), right(names, seed))
 
     def chain(below, signs):
         def level():
             left = below()
             while peek() in signs:
                 sign, right = take(), below()
-                left = signs[sign](left, right)
+                left = pair(signs[sign], left, right)
             return left
         return level
 
     def one():
         t = take()
         if t == "-":
-            return -one()
+            inner = one()
+            return lambda names, seed: -inner(names, seed)
         if t == "!":
-            return 0.0 if one() else 1.0
+            inner = one()
+            return lambda names, seed: 0.0 if inner(names, seed) else 1.0
         if t == "(":
             inside = choice()
             take(")")
             return inside
         if t and (t[0].isdigit() or t[0] == "."):
-            return float(t)
+            number = float(t)
+            return lambda names, seed: number
         if peek() == "(":
             take()
             given = [] if peek() == ")" else [choice()]
@@ -106,18 +126,25 @@ def value(text, names, seed=0):
                 given.append(choice())
             take(")")
             if t == "rand":
-                return hashed(seed, given[0])
+                return lambda names, seed: hashed(seed, given[0](names, seed))
             if t not in FUNCTIONS:
                 raise RecipeError(f"{text!r}: no function {t}")
-            try:
-                return float(FUNCTIONS[t](*given))
-            except TypeError:
-                raise RecipeError(f"{text!r}: {t} takes other values") from None
+            function = FUNCTIONS[t]
+
+            def call(names, seed):
+                try:
+                    return float(function(*[g(names, seed) for g in given]))
+                except TypeError:
+                    raise RecipeError(f"{text!r}: {t} takes other values") from None
+            return call
         if t == "pi":
-            return math.pi
-        if t not in names:
-            raise RecipeError(f"{text!r}: nothing is called {t!r}")
-        return float(names[t])
+            return lambda names, seed: math.pi
+
+        def named_value(names, seed):
+            if t not in names:
+                raise RecipeError(f"{text!r}: nothing is called {t!r}")
+            return float(names[t])
+        return named_value
 
     def share(a, b):
         if b == 0:
@@ -133,8 +160,6 @@ def value(text, names, seed=0):
     either = chain(both, {"||": truth(lambda a, b: a or b)})
     out = choice()
     take("")
-    if not math.isfinite(out):
-        raise RecipeError(f"{text!r}: no number")
     return out
 
 
@@ -230,7 +255,7 @@ def details(recipe, chosen=None, seed=0, extra=None):
     out = dict(box=[f(v) for v in recipe["box"]], below=f(recipe.get("below", 0)), clear={k: f(v) for k, v in recipe.get("clear", {}).items()})
     if "cut" in recipe:
         out["cut"] = {k: f(v) for k, v in recipe["cut"].items()}
-    out["moving"] = [dict(id=m["id"], index=int(h["i"]), of=int(h["n"]), kind=m["kind"], axis=row(m["axis"], h), at=row(m.get("at", [0, 0, 0]), h), open=f(m["open"], h), seconds=f(m["seconds"], h)) for m, h in many(recipe.get("moving", []), "each") if f(m.get("when", 1), h)]
+    out["moving"] = [dict(id=m["id"], index=int(h["i"]), of=int(h["n"]), kind=m["kind"], axis=row(m["axis"], h), at=row(m.get("at", [0, 0, 0]), h), open=f(m["open"], h), seconds=f(m["seconds"], h), **{k: f(m[k], h) for k in ("start", "span", "width") if k in m}, **({"path": [row(q, h) for q in m["path"]]} if "path" in m else {})) for m, h in many(recipe.get("moving", []), "each") if f(m.get("when", 1), h)]
     out["lights"] = [dict(at=row(l["at"], h), lumens=f(l["lumens"], h), kelvin=f(l["kelvin"], h), cone=f(l.get("cone", 360), h), turn=row(l.get("turn", [0, 0, 0]), h)) for l, h in many(recipe.get("lights", []), "count") if f(l.get("when", 1), h)]
     out["anchors"] = [dict(id=a["id"], kind=a["kind"], at=row(a["at"], h), face=f(a.get("face", 0), h)) for a, h in many(recipe.get("anchors", []), "count") if f(a.get("when", 1), h)]
     out["facts"] = [dict(id=x["id"], value=f(x["is"]), unit=x.get("unit", "")) for x in recipe.get("facts", []) if f(x.get("when", 1))]
@@ -363,7 +388,7 @@ def corners(p):
         sweep = p.get("sweep", 360)
         middle, local = at, [(r * math.cos(math.radians(a * sweep / 16)), y, -r * math.sin(math.radians(a * sweep / 16))) for r, y in flat(p["points"], 0, False) for a in range(17)]
     elif kind == "tube":  # a round, square or flat bar along a path
-        r = p.get("radius", 0)
+        r = max([p.get("radius", 0)] + [abs(v) for q in p.get("points", []) for v in q[:2]])
         middle, local = at, [(x + dx * r, y + dy * r, z + dz * r) for x, y, z in p["path"] for dx in (-1, 1) for dy in (-1, 1) for dz in (-1, 1)]
     elif kind == "sheet":  # four corners, a sag at its middle, a thickness
         a, b, c, d = p["points"]
@@ -424,6 +449,8 @@ def triangles(p, level=0):
 
 
 def tube_sides(p, level=0):
+    if "points" in p:  # a moulding: its own outline drawn along the path
+        return len(flat(p["points"], level))
     if p.get("section", "round") != "round":
         return 8 if level == 0 else 4
     n = max(6, min(16, math.ceil(90 * math.sqrt(p.get("radius", 0)))))

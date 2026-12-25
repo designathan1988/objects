@@ -1,0 +1,47 @@
+{
+ "id": "trapdoor",
+ "name": {"pt": "Alçapão", "en": "Trapdoor"},
+ "group": "build.doors",
+ "place": "opening",
+ "source": "Medidas de mercado: alçapão de 60 x 60 cm a 1,00 x 1,50 m, tampa de 25 a 40 mm, com escada ou amortecedor",
+ "box": ["w", "0.07", "d"],
+ "cut": {"w": "w - 0.1", "d": "d - 0.1"},
+ "clear": {"front": 0.6},
+ "fixed": "y",
+ "over": 0.02,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.5, "max": 1.6, "step": 0.001, "default": 0.8, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.5, "max": 2.2, "step": 0.001, "default": 1.0, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "leaves", "name": {"pt": "Tampas", "en": "Lids"}, "type": "count", "unit": "count", "min": 1, "max": 2, "step": 1, "default": 1},
+  {"id": "face", "name": {"pt": "Tampa", "en": "Lid"}, "type": "choice", "default": "boards", "options": [{"id": "boards", "name": {"pt": "Tábuas", "en": "Boards"}}, {"id": "steel", "name": {"pt": "Chapa de aço", "en": "Steel plate"}}, {"id": "glass", "name": {"pt": "Vidro", "en": "Glass"}}]},
+  {"id": "strut", "name": {"pt": "Amortecedor", "en": "Gas strut"}, "type": "switch", "default": true},
+  {"id": "leaf", "name": {"pt": "Folha", "en": "Leaf"}, "type": "material", "kinds": ["wood", "paint", "metal"], "default": "oak_natural"},
+  {"id": "frame", "name": {"pt": "Batente", "en": "Frame"}, "type": "material", "kinds": ["wood", "paint", "metal"], "default": "oak_smoked"},
+  {"id": "metal", "name": {"pt": "Ferragens", "en": "Hardware"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black"}
+ ],
+ "let": [
+  {"id": "lw", "is": "(w - 0.126 - (leaves - 1) * 0.003) / leaves"},
+  {"id": "nb", "is": "max(2, round(lw / 0.12))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", 0.05, 0.06], "at": [0, 0, "(i == 0 ? -1 : 1) * (d / 2 - 0.03)"], "count": 2, "round": 0.002, "grain": "x", "material": "frame", "levels": [0, 2]},
+  {"shape": "box", "size": [0.06, 0.05, "d - 0.12"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.03)", 0, 0], "count": 2, "round": 0.002, "grain": "z", "material": "frame", "levels": [0, 2]},
+  {"shape": "box", "size": ["lw / nb - 0.002", 0.028, "d - 0.126"], "at": ["-w / 2 + 0.063 + (lw + 0.003) * floor(i / nb) + lw * (i % nb + 0.5) / nb", 0.024, 0], "count": "face == 0 ? nb * leaves : 0", "round": 0.002, "grain": "z", "moves": "lid", "material": "leaf", "levels": [0, 2]},
+  {"shape": "box", "size": ["lw", 0.012, "d - 0.126"], "at": ["-w / 2 + 0.063 + (lw + 0.003) * i + lw / 2", 0.038, 0], "count": "face == 1 ? leaves : 0", "moves": "lid", "material": "steel_tread", "levels": [0, 2]},
+  {"shape": "box", "size": ["lw", 0.02, "d - 0.126"], "at": ["-w / 2 + 0.063 + (lw + 0.003) * i + lw / 2", 0.031, 0], "count": "face == 2 ? leaves : 0", "moves": "lid", "material": "glass", "levels": [0, 2]},
+  {"shape": "box", "size": ["lw", 0.03, 0.05], "at": ["-w / 2 + 0.063 + (lw + 0.003) * floor(i / 2) + lw / 2", -0.006, "(i % 2 == 0 ? -1 : 1) * d * 0.28"], "count": "leaves * 2", "round": 0.002, "moves": "lid", "material": "frame", "levels": [0, 0]},
+  {"shape": "lathe", "let": [{"id": "rx", "is": "leaves == 2 ? (i == 0 ? -0.09 : 0.09) : w / 2 - 0.16"}], "points": [[0.026, 0], [0.036, 0, 0.004], [0.036, 0.008, 0.004], [0.026, 0.008, 0.004], [0.026, 0]], "at": ["rx", 0.0525, 0], "count": "leaves", "moves": "lid", "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": [0.09, 0.003, 0.09], "at": ["leaves == 2 ? (i == 0 ? -0.09 : 0.09) : w / 2 - 0.16", 0.05, 0], "count": "leaves", "moves": "lid", "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.008, 0.09, 0.008], "at": ["(i < 2 ? -1 : 1) * (w / 2 - 0.0615)", "0.053 - 0.045", "(i % 2 == 0 ? -1 : 1) * d * 0.28"], "count": "leaves * 2", "turn": [90, 0, 0], "material": "metal", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, 0, 0], ["lw * 0.45", -0.004, 0]], "at": ["-w / 2 + 0.07", 0.012, "d / 2 - 0.09"], "radius": 0.009, "when": "strut && leaves == 1", "material": "steel", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "lid", "name": {"pt": "Tampa", "en": "Lid"}, "kind": "hinge", "axis": [0, 0, 1], "each": "leaves", "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.062)", 0.053, 0], "open": "i == 0 ? 95 : -95", "seconds": 1.2}
+ ],
+ "anchors": [
+  {"id": "ring", "kind": "hand", "at": ["leaves == 2 ? 0 : w / 2 - 0.16", 0.06, 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "clear", "name": {"pt": "Passagem livre", "en": "Clear opening"}, "is": "w - 0.12", "unit": "m"}
+ ]
+}

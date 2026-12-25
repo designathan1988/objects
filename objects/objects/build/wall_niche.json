@@ -1,0 +1,51 @@
+{
+ "id": "wall_niche",
+ "name": {"pt": "Nicho de parede", "en": "Wall niche"},
+ "group": "build.walls",
+ "place": "run",
+ "source": "Medidas de mercado: nicho de 30 a 60 cm de largura, 20 a 40 cm de altura e 10 a 20 cm de profundidade, com borda de pedra de 2 cm",
+ "box": ["len", "h", "t"],
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.2, "max": 4, "step": 0.001, "default": 2.7, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "t", "name": {"pt": "Espessura", "en": "Thickness"}, "type": "length", "unit": "m", "min": 0.15, "max": 0.5, "step": 0.005, "default": 0.25},
+  {"id": "from_y", "name": {"pt": "Altura do primeiro nicho", "en": "Height of the first niche"}, "type": "length", "unit": "m", "min": 0.1, "max": 2.5, "step": 0.05, "default": 0.9},
+  {"id": "nw", "name": {"pt": "Largura do nicho", "en": "Niche width"}, "type": "length", "unit": "m", "min": 0.25, "max": 1.5, "step": 0.05, "default": 0.6},
+  {"id": "nh", "name": {"pt": "Altura do nicho", "en": "Niche height"}, "type": "length", "unit": "m", "min": 0.15, "max": 1.2, "step": 0.05, "default": 0.35},
+  {"id": "rows", "name": {"pt": "Fileiras", "en": "Rows"}, "type": "count", "unit": "count", "min": 1, "max": 4, "step": 1, "default": 2},
+  {"id": "led", "name": {"pt": "Fita de luz", "en": "Light strip"}, "type": "switch", "default": true},
+  {"id": "front", "name": {"pt": "Acabamento da frente", "en": "Front finish"}, "type": "material", "kinds": ["wall", "masonry", "stone", "tile", "wood"], "default": "wall_paint"},
+  {"id": "back", "name": {"pt": "Acabamento do outro lado", "en": "Back finish"}, "type": "material", "kinds": ["wall", "masonry", "stone", "tile", "wood"], "default": "wall_white"},
+  {"id": "lining", "name": {"pt": "Borda do nicho", "en": "Niche lining"}, "type": "material", "kinds": ["stone", "wood", "paint"], "default": "granite_beige"}
+ ],
+ "let": [
+  {"id": "rows_n", "is": "clamp(rows, 1, floor((h - 0.2) / (nh + 0.1)))"},
+  {"id": "tall", "is": "nh"},
+  {"id": "y0", "is": "clamp(from_y, 0.1, h - 0.1 - rows_n * (tall + 0.1))"},
+  {"id": "cols", "is": "max(1, floor(len / (nw + 0.25)))"},
+  {"id": "pitch", "is": "len / cols"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["len", "h", "t * 0.4"], "at": [0, 0, "-t * 0.3"], "hide": ["left", "right"], "joined": true, "material": "back", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", "y0", "t * 0.6"], "at": [0, 0, "t * 0.2"], "hide": ["left", "right"], "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", "h - y0 - rows_n * (tall + 0.1) + 0.1", "t * 0.6"], "at": [0, "y0 + rows_n * (tall + 0.1) - 0.1", "t * 0.2"], "hide": ["left", "right"], "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", 0.1, "t * 0.6"], "at": [0, "y0 + (tall + 0.1) * (i + 1) - 0.1", "t * 0.2"], "count": "rows_n - 1", "hide": ["left", "right"], "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "box", "size": ["i == 0 || i == cols ? (pitch - nw) / 2 : pitch - nw", "rows_n * (tall + 0.1) - 0.1", "t * 0.6"], "at": ["i == 0 ? -len / 2 + (pitch - nw) / 4 : i == cols ? len / 2 - (pitch - nw) / 4 : -len / 2 + pitch * i", "y0", "t * 0.2"], "count": "cols + 1", "hide": ["top", "bottom"], "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "cell", "is": "floor(i / 2)"}, {"id": "k", "is": "i % 2"}, {"id": "cx", "is": "-len / 2 + pitch * (cell % cols + 0.5)"}, {"id": "cy", "is": "y0 + (tall + 0.1) * floor(cell / cols)"}], "size": ["nw", 0.02, "t * 0.6 + 0.01"], "at": ["cx", "cy + (k == 0 ? 0 : tall - 0.02)", "t * 0.2 + 0.005"], "count": "cols * rows_n * 2", "round": 0.002, "material": "lining", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "cell", "is": "floor(i / 2)"}, {"id": "k", "is": "i % 2"}, {"id": "cx", "is": "-len / 2 + pitch * (cell % cols + 0.5)"}, {"id": "cy", "is": "y0 + (tall + 0.1) * floor(cell / cols)"}], "size": [0.02, "tall", "t * 0.6 + 0.01"], "at": ["cx + (k == 0 ? -1 : 1) * (nw / 2 - 0.01)", "cy", "t * 0.2 + 0.005"], "count": "cols * rows_n * 2", "round": 0.002, "grain": "y", "material": "lining", "levels": [0, 1]},
+  {"shape": "box", "size": ["nw - 0.04", "tall - 0.04", 0.006], "at": ["-len / 2 + pitch * (i % cols + 0.5)", "y0 + (tall + 0.1) * floor(i / cols) + 0.02", "-t * 0.1 + 0.003"], "count": "cols * rows_n", "hide": ["left", "right", "top", "bottom", "back"], "material": "lining", "levels": [0, 2]},
+  {"shape": "box", "size": ["nw - 0.06", 0.006, 0.01], "at": ["-len / 2 + pitch * (i % cols + 0.5)", "y0 + (tall + 0.1) * floor(i / cols) + tall - 0.026", "-t * 0.1 + 0.02"], "count": "led ? cols * rows_n : 0", "material": "lamp_strip", "levels": [0, 0]}
+ ],
+ "lights": [
+  {"at": ["-len / 2 + pitch * (i + 0.5)", "y0 + tall * 0.8", "t * 0.3"], "lumens": 180, "kelvin": 3000, "count": "led ? min(cols, 4) : 0"}
+ ],
+ "corner": [
+  {"shape": "prism", "size": ["h"], "points": [[0, 0], [0, "-((t) / 2)"], ["((t) / 2) * tan(min(abs(turn), 150) / 2)", "-((t) / 2)"], ["((t) / 2) * sin(min(abs(turn), 150))", "-((t) / 2) * cos(min(abs(turn), 150))"]], "at": [0, "(h) / 2", 0], "turn": [-90, 0, 0], "when": "turn > 0.5", "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "prism", "size": ["h"], "points": [[0, 0], ["((t) / 2) * sin(min(abs(turn), 150))", "((t) / 2) * cos(min(abs(turn), 150))"], ["((t) / 2) * tan(min(abs(turn), 150) / 2)", "(t) / 2"], [0, "(t) / 2"]], "at": [0, "(h) / 2", 0], "turn": [-90, 0, 0], "when": "turn < -0.5", "joined": true, "material": "back", "levels": [0, 2]}
+ ],
+ "anchors": [
+  {"id": "shelf", "kind": "surface", "at": ["-len / 2 + pitch * (i % cols + 0.5)", "y0 + (tall + 0.1) * floor(i / cols) + 0.02", "t * 0.2"], "face": 0, "count": "cols * rows_n"}
+ ],
+ "facts": [
+  {"id": "niches", "name": {"pt": "Nichos", "en": "Niches"}, "is": "cols * rows_n", "unit": "count"}
+ ]
+}

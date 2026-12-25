@@ -1,0 +1,69 @@
+{
+ "id": "screen_door",
+ "name": {"pt": "Porta de tela", "en": "Screen door"},
+ "group": "build.doors",
+ "place": "opening",
+ "source": "Medidas de mercado: folha leve de 20 a 28 mm com tela mosquiteira, travessa a 90 cm",
+ "box": ["w + 2 * cs - 0.024", "h + cs - 0.012", "wall + 0.12"],
+ "cut": {"w": "w", "h": "h"},
+ "clear": {"front": "lw", "back": "lw"},
+ "params": [
+  {"id": "w", "name": {"pt": "Largura do vão", "en": "Opening width"}, "type": "length", "unit": "m", "min": 0.6, "max": 1.8, "step": 0.001, "default": 0.85, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do vão", "en": "Opening height"}, "type": "length", "unit": "m", "min": 1.9, "max": 3.2, "step": 0.001, "default": 2.1, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "wall", "name": {"pt": "Espessura da parede", "en": "Wall thickness"}, "type": "length", "unit": "m", "min": 0.09, "max": 0.5, "step": 0.01, "default": 0.15, "from": "host"},
+  {"id": "style", "name": {"pt": "Modelo", "en": "Style"}, "type": "choice", "default": "glass", "options": [{"id": "glass", "name": {"pt": "Tela inteira", "en": "Full screen"}}, {"id": "half", "name": {"pt": "Tela em cima", "en": "Screen above"}}]},
+  {"id": "rows", "name": {"pt": "Divisões na altura", "en": "Divisions upwards"}, "type": "count", "unit": "count", "min": 1, "max": 6, "step": 1, "default": 2},
+  {"id": "cols", "name": {"pt": "Divisões na largura", "en": "Divisions across"}, "type": "count", "unit": "count", "min": 1, "max": 4, "step": 1, "default": 1},
+  {"id": "hand", "name": {"pt": "Dobradiça", "en": "Hinge side"}, "type": "choice", "default": "left", "options": [{"id": "left", "name": {"pt": "À esquerda", "en": "Left"}}, {"id": "right", "name": {"pt": "À direita", "en": "Right"}}]},
+  {"id": "way", "name": {"pt": "Abre para", "en": "Opens"}, "type": "choice", "default": "out", "options": [{"id": "in", "name": {"pt": "Dentro", "en": "Inwards"}}, {"id": "out", "name": {"pt": "Fora", "en": "Outwards"}}]},
+  {"id": "leaf", "name": {"pt": "Folha", "en": "Leaf"}, "type": "material", "kinds": ["wood", "paint", "metal"], "default": "painted_white"},
+  {"id": "frame", "name": {"pt": "Batente", "en": "Frame"}, "type": "material", "kinds": ["wood", "paint", "metal"], "default": "painted_white"},
+  {"id": "metal", "name": {"pt": "Ferragens", "en": "Hardware"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black"}
+ ],
+ "let": [
+  {"id": "fj", "is": "0.035"},
+  {"id": "cs", "is": "0.06"},
+  {"id": "top", "is": "h"},
+  {"id": "g", "is": "0.003"},
+  {"id": "lt", "is": "0.025"},
+  {"id": "zl", "is": "(way == 0 ? -1 : 1) * (wall / 2 - lt / 2)"},
+  {"id": "n_l", "is": "w > 1.15 ? 2 : 1"},
+  {"id": "lw", "is": "(w - 2 * fj - (n_l + 1) * g) / n_l"},
+  {"id": "lh", "is": "top - fj - g - 0.006"},
+  {"id": "st", "is": "0.065"},
+  {"id": "rb", "is": "0.16"},
+  {"id": "mr", "is": "0.045"},
+  {"id": "mu", "is": "0.045"},
+  {"id": "cw", "is": "(lw - 2 * st - (cols - 1) * mu) / cols"},
+  {"id": "ch", "is": "(lh - rb - st - (rows - 1) * mr) / rows"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["fj", "h", "wall"], "at": ["(i == 0 ? -1 : 1) * (w - fj) / 2", 0, 0], "count": 2, "round": 0.002, "hide": ["top", "bottom"], "grain": "y", "material": "frame", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 2 * fj", "fj", "wall"], "at": [0, "h - fj", 0], "round": 0.002, "hide": ["left", "right"], "grain": "x", "material": "frame", "levels": [0, 2]},
+  {"shape": "box", "size": ["cs", "h + cs - 0.013", 0.012], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 + cs / 2 - 0.012)", 0, "(i < 2 ? 1 : -1) * (wall / 2 + 0.006)"], "count": 4, "round": 0.0025, "hide": ["bottom"], "grain": "y", "material": "frame", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.024", "cs", 0.012], "at": [0, "h - 0.012", "(i == 0 ? 1 : -1) * (wall / 2 + 0.006)"], "count": 2, "round": 0.0025, "hide": ["left", "right"], "grain": "x", "material": "frame", "levels": [0, 1]},
+  {"shape": "box", "size": [0.012, "top - fj", 0.03], "at": ["(i == 0 ? -1 : 1) * (w / 2 - fj - 0.006)", 0, "zl - (way == 0 ? -1 : 1) * (lt / 2 + 0.016)"], "count": 2, "hide": ["top", "bottom"], "grain": "y", "material": "frame", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 2 * fj", 0.012, 0.03], "at": [0, "top - fj - 0.012", "zl - (way == 0 ? -1 : 1) * (lt / 2 + 0.016)"], "hide": ["left", "right"], "grain": "x", "material": "frame", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (1))"}, {"id": "q", "is": "i % (1)"}, {"id": "x0", "is": "-w / 2 + fj + g + (lw + g) * k"}], "size": ["lw", "lh", "lt"], "at": ["x0 + lw / 2", "0.006", "zl"], "count": "n_l", "grain": "y", "moves": "leaf", "when": "!(style == 0 || style == 1)", "material": "leaf", "levels": [1, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (2))"}, {"id": "q", "is": "i % (2)"}, {"id": "x0", "is": "-w / 2 + fj + g + (lw + g) * k"}], "size": ["st", "lh", "lt"], "at": ["x0 + (q == 0 ? st / 2 : lw - st / 2)", "0.006", "zl"], "count": "(n_l) * 2", "round": 0.002, "grain": "y", "moves": "leaf", "material": "leaf", "levels": [0, 1], "when": "(style == 0 || style == 1)"},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (2))"}, {"id": "q", "is": "i % (2)"}, {"id": "x0", "is": "-w / 2 + fj + g + (lw + g) * k"}], "size": ["lw - 2 * st", "q == 0 ? rb : st", "lt"], "at": ["x0 + lw / 2", "0.006 + (q == 0 ? 0 : lh - st)", "zl"], "count": "(n_l) * 2", "round": 0.002, "hide": ["left", "right"], "grain": "x", "moves": "leaf", "material": "leaf", "levels": [0, 1], "when": "(style == 0 || style == 1)"},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (max(1, rows - 1)))"}, {"id": "q", "is": "i % (max(1, rows - 1))"}, {"id": "x0", "is": "-w / 2 + fj + g + (lw + g) * k"}], "size": ["lw - 2 * st", "mr", "lt * 0.9"], "at": ["x0 + lw / 2", "0.006 + rb + ch + (ch + mr) * q", "zl"], "count": "rows > 1 ? (n_l) * (rows - 1) : 0", "round": 0.002, "hide": ["left", "right"], "grain": "x", "moves": "leaf", "material": "leaf", "levels": [0, 0], "when": "(style == 0 || style == 1)"},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (max(1, cols - 1)))"}, {"id": "q", "is": "i % (max(1, cols - 1))"}, {"id": "x0", "is": "-w / 2 + fj + g + (lw + g) * k"}], "size": ["mu", "lh - rb - st", "lt * 0.9"], "at": ["x0 + st + cw + mu / 2 + (cw + mu) * q", "0.006 + rb", "zl"], "count": "cols > 1 ? (n_l) * (cols - 1) : 0", "round": 0.002, "hide": ["top", "bottom"], "grain": "y", "moves": "leaf", "material": "leaf", "levels": [0, 0], "when": "(style == 0 || style == 1)"},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (rows * cols))"}, {"id": "q", "is": "i % (rows * cols)"}, {"id": "x0", "is": "-w / 2 + fj + g + (lw + g) * k"}, {"id": "r", "is": "floor(q / cols)"}, {"id": "c", "is": "q % cols"}, {"id": "ix", "is": "x0 + st + (cw + mu) * (c + 0.5) - mu / 2"}, {"id": "iy", "is": "0.006 + rb + (ch + mr) * r"}], "size": ["cw + 0.008", "ch + 0.008", "lt * 0.36"], "at": ["ix", "iy - 0.004", "zl"], "count": "(n_l) * rows * cols", "hide": ["left", "right", "top", "bottom"], "grain": "y", "moves": "leaf", "material": "leaf", "levels": [0, 0], "when": "((style == 1) && r < rows / 2)"},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (rows * cols))"}, {"id": "q", "is": "i % (rows * cols)"}, {"id": "x0", "is": "-w / 2 + fj + g + (lw + g) * k"}, {"id": "r", "is": "floor(q / cols)"}, {"id": "c", "is": "q % cols"}, {"id": "ix", "is": "x0 + st + (cw + mu) * (c + 0.5) - mu / 2"}, {"id": "iy", "is": "0.006 + rb + (ch + mr) * r"}], "size": ["max(0.02, cw - 0.07)", "max(0.02, ch - 0.07)", "lt * 0.74"], "at": ["ix", "iy + ch / 2 - max(0.02, ch - 0.07) / 2", "zl"], "count": "(n_l) * rows * cols", "round": 0.006, "grain": "y", "moves": "leaf", "material": "leaf", "levels": [0, 0], "when": "((style == 1) && r < rows / 2)"},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (rows * cols))"}, {"id": "q", "is": "i % (rows * cols)"}, {"id": "x0", "is": "-w / 2 + fj + g + (lw + g) * k"}, {"id": "r", "is": "floor(q / cols)"}, {"id": "c", "is": "q % cols"}, {"id": "ix", "is": "x0 + st + (cw + mu) * (c + 0.5) - mu / 2"}, {"id": "iy", "is": "0.006 + rb + (ch + mr) * r"}], "size": ["cw + 0.004", "ch + 0.004", 0.006], "at": ["ix", "iy - 0.002", "zl"], "count": "(n_l) * rows * cols", "hide": ["left", "right", "top", "bottom"], "moves": "leaf", "material": "screen_mesh", "levels": [0, 0], "when": "((style == 0) || (style == 1) && r >= rows / 2)"},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (1))"}, {"id": "q", "is": "i % (1)"}, {"id": "x0", "is": "-w / 2 + fj + g + (lw + g) * k"}], "size": ["lw - 2 * st + 0.004", "lh - rb - st", 0.006], "at": ["x0 + lw / 2", "0.006 + rb", "zl"], "count": "n_l", "hide": ["left", "right", "top", "bottom"], "moves": "leaf", "when": "(style == 0 || style == 1)", "material": "screen_mesh", "levels": [1, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (1))"}, {"id": "q", "is": "i % (1)"}, {"id": "x0", "is": "-w / 2 + fj + g + (lw + g) * k"}], "size": ["lw - 2 * st + 0.004", "(lh - rb - st) * 0.5", "lt * 0.8"], "at": ["x0 + lw / 2", "0.006 + rb", "zl"], "count": "n_l", "hide": ["left", "right"], "moves": "leaf", "when": "(style == 1)", "grain": "y", "material": "leaf", "levels": [1, 2]},
+  {"shape": "lathe", "let": [{"id": "k", "is": "floor(i / (2))"}, {"id": "q", "is": "i % (2)"}, {"id": "x0", "is": "-w / 2 + fj + g + (lw + g) * k"}], "points": [[0, 0], [0.024, 0], [0.024, 0.005], [0.01, 0.008], [0.01, 0.03], [0.027, 0.042], [0.029, 0.054], [0.02, 0.066], [0, 0.068]], "at": ["x0 + ((n_l == 2 ? (k == 0 ? 1 : -1) : hand == 0 ? 1 : -1) > 0 ? lw - 0.055 : 0.055)", 1.0, "zl + (q % 2 == 0 ? 1 : -1) * lt / 2"], "count": "(n_l) * 2", "turn": ["(q % 2 == 0 ? 1 : -1) * 90", 0, 0], "moves": "leaf", "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "floor(i / (3))"}, {"id": "q", "is": "i % (3)"}, {"id": "x0", "is": "-w / 2 + fj + g + (lw + g) * k"}], "size": [0.0075, 0.09, 0.0075], "at": ["x0 + ((n_l == 2 ? (k == 0 ? 1 : -1) : hand == 0 ? 1 : -1) > 0 ? -0.002 : lw + 0.002)", "0.006 + (q == 0 ? 0.18 : q == 1 ? lh * 0.55 : lh - 0.27)", "zl + (way == 0 ? -1 : 1) * (lt / 2 + 0.004)"], "count": "(n_l) * 3", "material": "metal", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "leaf", "name": {"pt": "Folhas", "en": "Leaves"}, "kind": "hinge", "axis": [0, 1, 0], "each": "n_l", "at": ["(n_l == 2 ? (i == 0 ? -1 : 1) : hand == 0 ? -1 : 1) * (w / 2 - fj - g / 2)", 0, "zl + (way == 0 ? -1 : 1) * lt / 2"], "open": "(n_l == 2 ? (i == 0 ? 1 : -1) : hand == 0 ? 1 : -1) * (way == 0 ? 1 : -1) * 92", "seconds": 0.6}
+ ],
+ "anchors": [
+  {"id": "handle", "kind": "hand", "at": ["hand == 0 ? lw / 2 - 0.05 : -lw / 2 + 0.05", 1.0, "i == 0 ? wall / 2 + 0.08 : -wall / 2 - 0.08"], "face": "i == 0 ? 180 : 0", "count": 2}
+ ],
+ "facts": [
+  {"id": "leaves", "name": {"pt": "Folhas", "en": "Leaves"}, "is": "n_l", "unit": "count"}
+ ]
+}
