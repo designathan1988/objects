@@ -29,7 +29,7 @@ export const SCENES = {
   },
   facade() {
     const b = house({ x: 0, z: -4, w: 13, d: 8, floors: 3, rise: 3, cells: 4, base: 0.5, lit: [0, 1, 3, 5, 6, 8, 11] }), items = [];
-    for (let f = 1; f < 3; f++) for (let c = 0; c < 4; c++) items.push({ id: 'casement', wall: 0, s: -4.75 + c * 3.17, values: { w: 1.5, h: f === 1 ? 1.9 : 1.35, sill: f === 1 ? 0.45 : 1.0, bars: f === 1 ? 2 : 1, shutter: f === 1, metal: 'painted_white', timber: 'painted_sage', setback: 0.55 }, y: 0.5 + f * 3, seed: f * 4 + c });
+    for (let f = 1; f < 3; f++) for (let c = 0; c < 4; c++) items.push({ id: 'casement', wall: 0, s: -4.8 + c * 3.2, values: { w: f === 1 ? 1.45 : 1.5, h: f === 1 ? 1.9 : 1.35, sill: f === 1 ? 0.45 : 1.0, bars: f === 1 ? 2 : 1, shutter: f === 1, metal: 'painted_white', timber: 'painted_sage', setback: 0.55 }, y: 0.5 + f * 3, seed: f * 4 + c });
     items.push({ id: 'casement', wall: 0, s: -4.35, y: 0.5, values: { w: 2.6, h: 2.35, sill: 0.25, arch: 0.55, bars: 2, metal: 'painted_white', leaf: 0.65 } }, { id: 'casement', wall: 0, s: 4.35, y: 0.5, values: { w: 2.6, h: 2.35, sill: 0.25, arch: 0.55, bars: 2, metal: 'painted_white', leaf: 0.65 } }, { id: 'casement', wall: 0, s: 0, y: 0.5, values: { w: 1.6, h: 2.6, sill: 0, arch: 0.4, bars: 3, metal: 'painted_white', leaf: 0.75 }, shares: { leaf: 0 } });
     items.push({ id: 'stair_straight', at: [0, 0.46], turn: 0, values: { w: 2.4, h: 0.5, l: 0.6, rail: 'none', tread: 'granite_grey', body: 'concrete_fair' } });
     const band = y => box([13.08, 0.16, 0.07], [0, y, 0.035], 'concrete_fair', { round: 0.01 });

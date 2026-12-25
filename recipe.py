@@ -179,6 +179,8 @@ def build(recipe, chosen=None, seed=0, extra=None, which="parts", today=False):
         for i in range(max(count, 0)):
             here = {**names, "i": float(i), "n": float(count)}
             f = lambda v: value(v, here, seed)
+            for l in p.get("let", []):  # the part's own names, worked out for each copy
+                here[l["id"]] = f(l["is"])
             if not f(p.get("when", 1)):
                 continue
             material = p["material"]

@@ -2,7 +2,7 @@
 // Texture coordinates are metres: u runs along the grain. Every count is the one recipe.js `triangles` tells.
 import { flat, bent, ring, eased, labelled, triangles, sides, tubeSides, latheSides, ballSides, hashed } from '../../recipe.js';
 
-const RAD = Math.PI / 180, SIDE = { left: 0, right: 1, bottom: 2, top: 3, back: 4, front: 5 };
+const RAD = Math.PI / 180, ENDS = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
 
 /** Triangles that share one material and move together. */
 export class Bucket {
@@ -19,7 +19,7 @@ let joined = false, along = 0; // a joined part takes its texture from where it 
 let to = null, m = null, ax = 0, ay = 0, az = 0, ou = 0, ov = 0;
 function vertex(x, y, z, nx, ny, nz, u, v) {
   const at = to.vertices++, p = at * 3, q = at * 2;
-  if (m) { [x, y, z] = [m[0] * x + m[1] * y + m[2] * z, m[3] * x + m[4] * y + m[5] * z, m[6] * x + m[7] * y + m[8] * z]; [nx, ny, nz] = [m[0] * nx + m[1] * ny + m[2] * nz, m[3] * nx + m[4] * ny + m[5] * nz, m[6] * nx + m[7] * ny + m[8] * nz] }
+  if (m) { const X = x, Y = y, Z = z, a = nx, b = ny, c = nz; x = m[0] * X + m[1] * Y + m[2] * Z; y = m[3] * X + m[4] * Y + m[5] * Z; z = m[6] * X + m[7] * Y + m[8] * Z; nx = m[0] * a + m[1] * b + m[2] * c; ny = m[3] * a + m[4] * b + m[5] * c; nz = m[6] * a + m[7] * b + m[8] * c }
   to.position[p] = x + ax; to.position[p + 1] = y + ay; to.position[p + 2] = z + az; to.normal[p] = nx; to.normal[p + 1] = ny; to.normal[p + 2] = nz; if (joined) { const X = x + ax, Y = y + ay, Z = z + az, a = Math.abs(nx), b = Math.abs(ny), c = Math.abs(nz); if (a >= b && a >= c) { u = along === 2 ? Z : Y; v = along === 2 ? Y : Z } else if (b >= c) { u = along === 2 ? Z : X; v = along === 2 ? X : Z } else { u = along === 1 ? Y : X; v = along === 1 ? X : Y } }
   to.uv[q] = u + ou; to.uv[q + 1] = v + ov; return at;
 }
@@ -32,23 +32,23 @@ function turning(t) { // about x, then y, then z
 const longest = s => s[0] >= s[1] && s[0] >= s[2] ? 0 : s[1] >= s[2] ? 1 : 2, grainOf = (p, s) => p.grain ? 'xyz'.indexOf(p.grain) : longest(s);
 
 // ---------------------------------------------------------------- box
-const FACES = [[0, -1, 2, 1], [0, 1, 1, 2], [1, -1, 0, 2], [1, 1, 2, 0], [2, -1, 1, 0], [2, 1, 0, 1]]; // normal axis, way, and the two axes that run anticlockwise seen from outside
+const NAMES = ['left', 'right', 'bottom', 'top', 'back', 'front'], FACES = [[0, -1, 2, 1], [0, 1, 1, 2], [1, -1, 0, 2], [1, 1, 2, 0], [2, -1, 1, 0], [2, 1, 0, 1]]; // normal axis, way, and the two axes that run anticlockwise seen from outside
 function box(p, near, open) {
   const s = p.size, h = [s[0] / 2, s[1] / 2, s[2] / 2], grain = grainOf(p, s), hidden = p.hide ?? [];
   if (near && p.bow > 0) return bowed(p, h, grain, open);
   const e = near && p.round > 0 ? eased(p.round) : 0, r = e ? Math.min(p.round, Math.min(...h) * 0.98) : 0, taper = p.taper ?? 1;
   const at = [0, 0, 0], n = [0, 0, 0];
   const put = (u, v) => { // at, n: from the middle of the box
-    let [x, y, z] = at, [nx, ny, nz] = n;
+    if (taper === 1) return vertex(at[0], at[1] + h[1], at[2], n[0], n[1], n[2], u, v); let [x, y, z] = at, [nx, ny, nz] = n;
     if (taper !== 1) { const k = taper + (1 - taper) * (y / s[1] + 0.5); x *= k; z *= k; ny -= (1 - taper) * (Math.abs(nx) * h[0] + Math.abs(nz) * h[2]) / s[1]; const l = Math.hypot(nx, ny, nz); nx /= l; ny /= l; nz /= l }
     return vertex(x, y + h[1], z, nx, ny, nz, u, v);
   };
   const axes = f => { const [k, , a, b] = FACES[f]; return grain === b ? [b, a] : grain === a ? [a, b] : h[a] >= h[b] ? [a, b] : [b, a] }; // which way u and v run on a face
   for (let f = 0; f < 6; f++) {
-    const [k, way, a, b] = FACES[f]; let name = null; for (const side in SIDE) if (SIDE[side] === f) name = side; if (hidden.includes(name)) continue;
-    open(p.faces?.[name] ?? p.material); const [gu, gv] = axes(f), c = [];
-    for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { at[k] = way * h[k]; at[a] = i * (h[a] - r); at[b] = j * (h[b] - r); n[0] = n[1] = n[2] = 0; n[k] = way; c.push(put(at[gu], at[gv])) }
-    quad(...c);
+    const [k, way, a, b] = FACES[f], name = NAMES[f]; if (hidden.includes(name)) continue;
+    open(p.faces?.[name] ?? p.material); const [gu, gv] = axes(f), c = to.vertices;
+    for (const [i, j] of ENDS) { at[k] = way * h[k]; at[a] = i * (h[a] - r); at[b] = j * (h[b] - r); n[0] = n[1] = n[2] = 0; n[k] = way; put(at[gu], at[gv]) }
+    quad(c, c + 1, c + 2, c + 3);
   }
   if (labelled(p)) stick(p, h, h[2], h[1], open);
   if (!e) return; open(p.material);
@@ -89,32 +89,34 @@ function ball(p, level) {
 }
 
 // ---------------------------------------------------------------- puff: a cushion
+let px = 0, py = 0, pz = 0; // where `swell` puts a point
 function puff(p, level) {
-  const s = p.size, thin = longest([-s[0], -s[1], -s[2]]), h = s.map(v => v / 2), r = Math.min(p.round > 0 ? p.round : Math.min(...h) * 0.6, Math.min(...h) * 0.98), crown = Math.min(p.crown ?? s[thin] * 0.12, s[thin] * 0.46), sag = Math.min(p.sag ?? 0, s[thin] * 0.4), wideA = (thin + 1) % 3, wideB = (thin + 2) % 3, bulge = crown * 0.5, plump = crown / (s[thin] * 0.46), power = 2.6 - plump, pull = plump > 0.6 ? 0.07 * plump : 0; // a loose pillow: thin rim, full middle, sides drawn in between its corners
+  const s = p.size, thin = longest([-s[0], -s[1], -s[2]]), h = [s[0] / 2, s[1] / 2, s[2] / 2], least = Math.min(h[0], h[1], h[2]), r = Math.min(p.round > 0 ? p.round : least * 0.6, least * 0.98), crown = Math.min(p.crown ?? s[thin] * 0.12, s[thin] * 0.46), sag = Math.min(p.sag ?? 0, s[thin] * 0.4), A = (thin + 1) % 3, B = (thin + 2) % 3;
   if (level === 2) return box({ ...p, round: 0 }, false, () => {});
-  const shape = q => { // from the eased box to the swollen cushion
-    const a = q[wideA] / h[wideA], b = q[wideB] / h[wideB], t = q[thin] / h[thin], full = (1 - Math.pow(Math.min(1, Math.abs(a)), power)) * (1 - Math.pow(Math.min(1, Math.abs(b)), power)), o = [0, 0, 0], soft = pull ? 0 : 1;
-    o[wideA] = q[wideA] * (1 - soft * bulge / h[wideA] * t * t) * (1 - pull * (1 - b * b)); o[wideB] = q[wideB] * (1 - soft * bulge / h[wideB] * t * t) * (1 - pull * (1 - a * a)); o[thin] = q[thin] * (1 - crown / h[thin] * (1 - full)); if (t > 0 && sag) o[thin] -= sag * t * Math.exp(-2.6 * (a * a + b * b)); return o;
+  const plump = crown / (s[thin] * 0.46), power = 2.6 - plump, pull = plump > 0.6 ? 0.07 * plump : 0, side = pull ? 0 : crown * 0.5, hA = h[A], hB = h[B], hT = h[thin]; // a loose pillow: thin rim, full middle, sides drawn in between its corners
+  const swell = (x, y, z) => { // from the eased box to the swollen cushion
+    const qa = A === 0 ? x : A === 1 ? y : z, qb = B === 0 ? x : B === 1 ? y : z, qt = thin === 0 ? x : thin === 1 ? y : z, a = qa / hA, b = qb / hB, t = qt / hT, full = (1 - Math.pow(Math.min(1, Math.abs(a)), power)) * (1 - Math.pow(Math.min(1, Math.abs(b)), power));
+    const oa = qa * (1 - side / hA * t * t) * (1 - pull * (1 - b * b)), ob = qb * (1 - side / hB * t * t) * (1 - pull * (1 - a * a)); let ot = qt * (1 - crown / hT * (1 - full)); if (t > 0 && sag) ot -= sag * t * Math.exp(-2.6 * (a * a + b * b));
+    if (thin === 1) { px = ob; py = ot; pz = oa } else if (thin === 2) { px = oa; py = ob; pz = ot } else { px = ot; py = oa; pz = ob }
   };
   const near = level === 0, list = k => { const i = h[k] - r; return near ? k === thin ? [[-1, -i], [0, -i], [0, 0], [0, i], [1, i]] : [[-1, -i], [0, -i], [0, -i * 0.55], [0, 0], [0, i * 0.55], [0, i], [1, i]] : [[-1, -i], [0, -i], [0, i], [1, i]] };
-  const seams = [], e = Math.min(...h) * 0.002 + 1e-5, d = [0, 0, 0], q = [0, 0, 0];
+  const seams = [], e = least * 0.002 + 1e-5, d = [0, 0, 0], q = [0, 0, 0];
   for (let f = 0; f < 6; f++) {
-    const [k, way, a, b] = FACES[f], la = list(a), lb = list(b), first = to.vertices, rim = k === thin && near && p.seam > 0 ? [] : null;
-    for (let j = 0; j < lb.length; j++) for (let i = 0; i < la.length; i++) {
-      d[k] = way; d[a] = la[i][0]; d[b] = lb[j][0]; const l = Math.hypot(d[0], d[1], d[2]), n = d.map(v => v / l); q[k] = way * (h[k] - r) + r * n[k]; q[a] = la[i][1] + r * n[a]; q[b] = lb[j][1] + r * n[b];
-      const o = shape(q), t1 = [0, 0, 0], u1 = [0, 0, 0], big = Math.abs(n[0]) > 0.7 ? 1 : 0; t1[big] = 1; let dot = t1[0] * n[0] + t1[1] * n[1] + t1[2] * n[2]; for (let w = 0; w < 3; w++) t1[w] -= dot * n[w]; // two ways along the surface, moved as the cushion swells
-      u1[0] = n[1] * t1[2] - n[2] * t1[1]; u1[1] = n[2] * t1[0] - n[0] * t1[2]; u1[2] = n[0] * t1[1] - n[1] * t1[0];
-      const A = shape(q.map((v, w) => v + t1[w] * e)).map((v, w) => v - o[w]), B = shape(q.map((v, w) => v + u1[w] * e)).map((v, w) => v - o[w]), nx = A[1] * B[2] - A[2] * B[1], ny = A[2] * B[0] - A[0] * B[2], nz = A[0] * B[1] - A[1] * B[0], ln = Math.hypot(nx, ny, nz) || 1;
-      vertex(o[0], o[1] + h[1], o[2], nx / ln, ny / ln, nz / ln, q[a], q[b]); if (rim) rim[j * la.length + i] = [o, [nx / ln, ny / ln, nz / ln]];
+    const [k, way, a, b] = FACES[f], la = list(a), lb = list(b), first = to.vertices, rim = k === thin && near && p.seam > 0 ? [] : null, w = la.length;
+    for (let j = 0; j < lb.length; j++) for (let i = 0; i < w; i++) {
+      d[k] = way; d[a] = la[i][0]; d[b] = lb[j][0]; const l = Math.hypot(d[0], d[1], d[2]), nx = d[0] / l, ny = d[1] / l, nz = d[2] / l; q[k] = way * (h[k] - r) + r * d[k] / l; q[a] = la[i][1] + r * d[a] / l; q[b] = lb[j][1] + r * d[b] / l;
+      const big = Math.abs(nx) > 0.7, u = big ? ny : nx; let tx = (big ? 0 : 1) - u * nx, ty = (big ? 1 : 0) - u * ny, tz = -u * nz; const vx = ny * tz - nz * ty, vy = nz * tx - nx * tz, vz = nx * ty - ny * tx; // two ways along the surface, moved as the cushion swells
+      swell(q[0], q[1], q[2]); const ox = px, oy = py, oz = pz; swell(q[0] + tx * e, q[1] + ty * e, q[2] + tz * e); const ax1 = px - ox, ay1 = py - oy, az1 = pz - oz; swell(q[0] + vx * e, q[1] + vy * e, q[2] + vz * e); const bx = px - ox, by = py - oy, bz = pz - oz, cx = ay1 * bz - az1 * by, cy = az1 * bx - ax1 * bz, cz = ax1 * by - ay1 * bx, ln = Math.hypot(cx, cy, cz) || 1;
+      vertex(ox, oy + h[1], oz, cx / ln, cy / ln, cz / ln, q[a], q[b]); if (rim && (i === 0 || j === 0 || i === w - 1 || j === lb.length - 1)) rim[j * w + i] = [[ox, oy, oz], [cx / ln, cy / ln, cz / ln]];
     }
-    const w = la.length; for (let j = 0; j + 1 < lb.length; j++) for (let i = 0; i + 1 < w; i++) { const c = first + j * w + i; quad(c, c + 1, c + w + 1, c + w) }
+    for (let j = 0; j + 1 < lb.length; j++) for (let i = 0; i + 1 < w; i++) { const c = first + j * w + i; quad(c, c + 1, c + w + 1, c + w) }
     if (rim) { const loop = [], v = lb.length; for (let i = 0; i < w - 1; i++) loop.push(rim[i]); for (let j = 0; j < v - 1; j++) loop.push(rim[j * w + w - 1]); for (let i = w - 1; i > 0; i--) loop.push(rim[(v - 1) * w + i]); for (let j = v - 1; j > 0; j--) loop.push(rim[j * w]); seams.push(loop) }
   }
   for (const loop of seams) { // the cord sewn round the edge
     const n = loop.length, c = p.seam, first = to.vertices; let run = 0;
     for (let k = 0; k <= n; k++) {
-      const [o, up] = loop[k % n], back = loop[(k + n - 1) % n][0], ahead = loop[(k + 1) % n][0], t = ahead.map((v, w) => v - back[w]), l = Math.hypot(...t) || 1, side = [(up[1] * t[2] - up[2] * t[1]) / l, (up[2] * t[0] - up[0] * t[2]) / l, (up[0] * t[1] - up[1] * t[0]) / l]; run += Math.hypot(...o.map((v, w) => v - back[w]));
-      for (const [i, w] of [[-1, 0], [0, 1], [1, 2]]) { const x = up.map((v, z) => v * (i ? 0.35 : 1) + side[z] * i * 0.94), ln = Math.hypot(...x), b = o.map((v, z) => v + side[z] * i * c + up[z] * (i ? -c * 0.25 : c)); vertex(b[0], b[1] + h[1], b[2], x[0] / ln, x[1] / ln, x[2] / ln, run, w * c) }
+      const [o, N] = loop[k % n], B = loop[(k + n - 1) % n][0], F = loop[(k + 1) % n][0], x = F[0] - B[0], y = F[1] - B[1], z = F[2] - B[2], l = Math.hypot(x, y, z) || 1, sx = (N[1] * z - N[2] * y) / l, sy = (N[2] * x - N[0] * z) / l, sz = (N[0] * y - N[1] * x) / l; run += Math.hypot(o[0] - B[0], o[1] - B[1], o[2] - B[2]);
+      for (let i = -1; i < 2; i++) { const f = i ? 0.35 : 1, g = i * 0.94, a = N[0] * f + sx * g, b = N[1] * f + sy * g, d = N[2] * f + sz * g, ln = Math.hypot(a, b, d), u = i ? -c * 0.25 : c; vertex(o[0] + sx * i * c + N[0] * u, o[1] + sy * i * c + N[1] * u + h[1], o[2] + sz * i * c + N[2] * u, a / ln, b / ln, d / ln, run, (i + 1) * c) }
     }
     for (let k = 0; k < n; k++) for (const w of [0, 1]) { const a = first + k * 3 + w; quad(a, a + 3, a + 4, a + 1) }
   }

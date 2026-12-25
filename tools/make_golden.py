@@ -12,7 +12,7 @@ shapes = dict(id="golden_shapes", box=["w", "h", "w"], params=[num("w", 1.2, 0.2
     dict(shape="box", size=["w", 0.03, 0.4], at=[0, "h", 0], round=0.004, material="skin", grain="x", hide=["bottom", "back"], faces=dict(top="skin", front="white"), levels=[0, 2]),
     dict(shape="box", size=[0.03, 0.2, 0.15], bow=0.004, count=5, at=["i * 0.04", 0, 0], material=["red", "blue", "skin"], pick="floor(rand(i) * 3)", hide=["back", "bottom"], label=dict(material=["gold", "skin"], pick="floor(rand(i + 50) * 2)", at=[0.3, 0.7, "i % 2 == 0 ? 0.7 : 0", 0.8]), levels=[0, 0]),
     dict(shape="box", size=[0.05, "h", 0.05], taper=0.6, round=0.03, material="skin"),
-    dict(shape="cyl", size=[0.02, "h", 0.03], round=0.002, material="skin", levels=[0, 2]),
+    dict(shape="cyl", size=[0.02, "tall", 0.03], count=3, let=[dict(id="tall", **{"is": "h * (0.5 + rand(i))"}), dict(id="half", **{"is": "tall / 2"})], at=["i * half", 0, 0], when="half > 0.05", round=0.002, material="skin", levels=[0, 2]),
     dict(shape="ball", size=["w * 0.02"], material="skin", levels=[0, 2]),
     dict(shape="puff", size=["w / 2", 0.16, 0.6], round=0.04, crown=0.02, sag=0.01, seam=0.004, material="skin", levels=[0, 2]),
     dict(shape="prism", size=[0.05], points=[["-w / 2", 0], ["w / 2", 0, 0.05], ["w / 2", "h", 0, "w * 0.2"], ["-w / 2", "h"]], holes=[[[-0.1, 0.1, 0.02], [0.1, 0.1, 0.02], [0.1, 0.3, 0.02], [-0.1, 0.3, 0.02]]], round=0.003, turn=[0, 30, 10], material="skin", levels=[0, 2]),

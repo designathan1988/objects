@@ -14,29 +14,46 @@ export const FUNCTIONS = {
   sqrt: x => Math.sqrt(Math.max(x, 0)), pow: (x, y) => Math.pow(Math.max(x, 0), y),
   sin: d => Math.sin(d * RAD), cos: d => Math.cos(d * RAD), tan: d => Math.tan(d * RAD), atan2: (y, x) => Math.atan2(y, x) / RAD,
 };
-const LEVELS = [
-  { '||': (a, b) => a || b ? 1 : 0 }, { '&&': (a, b) => a && b ? 1 : 0 }, { '==': (a, b) => +(a === b), '!=': (a, b) => +(a !== b) },
-  { '<': (a, b) => +(a < b), '>': (a, b) => +(a > b), '<=': (a, b) => +(a <= b), '>=': (a, b) => +(a >= b) },
-  { '+': (a, b) => a + b, '-': (a, b) => a - b }, { '*': (a, b) => a * b, '/': (a, b) => { if (b === 0) throw Error('divides by nought'); return a / b }, '%': (a, b) => { if (b === 0) throw Error('divides by nought'); return a - b * Math.floor(a / b) } },
+const nought = () => { throw Error('divides by nought') };
+const SIGNS = [
+  { '||': (a, b) => (n, s) => { const x = a(n, s), y = b(n, s); return x || y ? 1 : 0 } }, { '&&': (a, b) => (n, s) => { const x = a(n, s), y = b(n, s); return x && y ? 1 : 0 } },
+  { '==': (a, b) => (n, s) => a(n, s) === b(n, s) ? 1 : 0, '!=': (a, b) => (n, s) => a(n, s) !== b(n, s) ? 1 : 0 },
+  { '<': (a, b) => (n, s) => a(n, s) < b(n, s) ? 1 : 0, '>': (a, b) => (n, s) => a(n, s) > b(n, s) ? 1 : 0, '<=': (a, b) => (n, s) => a(n, s) <= b(n, s) ? 1 : 0, '>=': (a, b) => (n, s) => a(n, s) >= b(n, s) ? 1 : 0 },
+  { '+': (a, b) => (n, s) => a(n, s) + b(n, s), '-': (a, b) => (n, s) => a(n, s) - b(n, s) },
+  { '*': (a, b) => (n, s) => a(n, s) * b(n, s), '/': (a, b) => (n, s) => { const x = a(n, s), y = b(n, s); return y === 0 ? nought() : x / y }, '%': (a, b) => (n, s) => { const x = a(n, s), y = b(n, s); return y === 0 ? nought() : x - y * Math.floor(x / y) } },
 ];
-const made = new Map(); // a formula is read once: dragging evaluates it again and again
+const made = new Map(); // a formula is read once: dragging works it out again and again
+let turnOf = 0; // grows whenever the names a formula sees may have changed; what does not hold a moving name is worked out once a turn
 
-function compile(text) { // (names, seed) => number
+/** Reads a formula. `moving`: the names that change from copy to copy (i, and the part's own "let"). Gives (names, seed) => number. */
+function compile(text, moving) {
   const tokens = []; TOKEN.lastIndex = 0; const end = text.trimEnd().length;
   while (TOKEN.lastIndex < end) { const at = TOKEN.lastIndex, m = TOKEN.exec(text); if (!m) throw Error(`cannot read ${text} at ${text.slice(at)}`); tokens.push(m[1] ?? m[2] ?? m[3]) }
   tokens.push(''); let place = 0; const peek = () => tokens[place], take = wanted => { const t = tokens[place]; if (wanted !== undefined && t !== wanted) throw Error(`${text}: wanted ${wanted}, found ${t}`); place++; return t };
-  const choice = () => { const test = level(0); if (peek() !== '?') return test; take(); const yes = choice(); take(':'); const no = choice(); return (n, s) => { const a = yes(n, s), b = no(n, s); return test(n, s) ? a : b } };
-  const level = k => { if (k === LEVELS.length) return one(); let left = level(k + 1); while (Object.hasOwn(LEVELS[k], peek())) { const f = LEVELS[k][take()], a = left, b = level(k + 1); left = (n, s) => { const x = a(n, s), y = b(n, s); return f(x, y) } } return left };
+  const q = (run, moves, plain = false) => ({ run, moves, plain }), once = x => { if (x.moves || x.plain) return x.run; const f = x.run; let when = -1, v = 0; return (n, s) => { if (when !== turnOf) { v = f(n, s); when = turnOf } return v } };
+  const join = (make, ...parts) => { const moves = parts.some(x => x.moves); return q(make(...parts.map(x => moves ? once(x) : x.run)), moves) };
+  const choice = () => { const test = level(0); if (peek() !== '?') return test; take(); const yes = choice(); take(':'); const no = choice(); return join((t, y, z) => (n, s) => { const a = y(n, s), b = z(n, s); return t(n, s) ? a : b }, test, yes, no) };
+  const level = k => { if (k === SIGNS.length) return one(); let left = level(k + 1); while (Object.hasOwn(SIGNS[k], peek())) { const f = SIGNS[k][take()]; left = join(f, left, level(k + 1)) } return left };
   const one = () => {
-    const t = take(); if (t === '-') { const a = one(); return (n, s) => -a(n, s) } if (t === '!') { const a = one(); return (n, s) => a(n, s) ? 0 : 1 } if (t === '(') { const a = choice(); take(')'); return a } if (/^[\d.]/.test(t)) { const v = parseFloat(t); return () => v }
-    if (peek() === '(') { take(); const given = peek() === ')' ? [] : [choice()]; while (peek() === ',') { take(); given.push(choice()) } take(')'); if (t === 'rand') return (n, s) => hashed(s, Math.trunc(given[0](n, s))); if (!Object.hasOwn(FUNCTIONS, t)) throw Error(`${text}: no function ${t}`); return (n, s) => FUNCTIONS[t](...given.map(g => g(n, s))) }
-    if (t === 'pi') return () => Math.PI; if (!/^[A-Za-z_]/.test(t)) throw Error(`${text}: a value is missing`); return n => { if (!Object.hasOwn(n, t)) throw Error(`${text}: nothing is called ${t}`); return n[t] }
+    const t = take(); if (t === '-') return join(a => (n, s) => -a(n, s), one()); if (t === '!') return join(a => (n, s) => a(n, s) ? 0 : 1, one()); if (t === '(') { const a = choice(); take(')'); return a } if (/^[\d.]/.test(t)) { const v = parseFloat(t); return q(() => v, false, true) }
+    if (peek() === '(') {
+      take(); const given = peek() === ')' ? [] : [choice()]; while (peek() === ',') { take(); given.push(choice()) } take(')'); if (t === 'rand') return join(a => (n, s) => hashed(s, Math.trunc(a(n, s))), given[0]); if (!Object.hasOwn(FUNCTIONS, t)) throw Error(`${text}: no function ${t}`); const f = FUNCTIONS[t];
+      return join((a, b, c, ...more) => more.length ? (n, s) => f(a(n, s), b(n, s), c(n, s), ...more.map(g => g(n, s))) : c ? (n, s) => f(a(n, s), b(n, s), c(n, s)) : b ? (n, s) => f(a(n, s), b(n, s)) : a ? (n, s) => f(a(n, s)) : () => f(), ...given);
+    }
+    if (t === 'pi') return q(() => Math.PI, false, true); if (!/^[A-Za-z_]/.test(t)) throw Error(`${text}: a value is missing`); return q(n => { const v = n[t]; if (v === undefined) throw Error(`${text}: nothing is called ${t}`); return v }, moving.includes(t), true);
   };
-  const out = choice(); take(''); return out;
+  const out = choice(); take(''); return once(out);
 }
-export function value(text, names, seed = 0) {
-  if (typeof text === 'number') return text; if (typeof text !== 'string') throw Error(`not a formula: ${text}`);
-  let f = made.get(text); if (!f) made.set(text, f = compile(text)); const v = f(names, seed); if (!Number.isFinite(v)) throw Error(`${text}: no number`); return v;
+const NONE = [], COPY = ['i'];
+function read(text, moving) { const key = moving === NONE ? text : `${moving.join()}|${text}`; let f = made.get(key); if (!f) made.set(key, f = compile(text, moving)); return f }
+const sound = (v, text) => { if (!Number.isFinite(v)) throw Error(`${text}: no number`); return v };
+export function value(text, names, seed = 0) { if (typeof text === 'number') return text; if (typeof text !== 'string') throw Error(`not a formula: ${text}`); turnOf++; return sound(read(text, NONE)(names, seed), text) }
+/** A field of a part, read once: a number, or a list of them, gives back a function of the names. */
+const field = (x, moving) => { if (typeof x === 'number') return () => x; if (typeof x !== 'string') throw Error(`not a formula: ${x}`); const f = read(x, moving); return (n, s) => sound(f(n, s), x) }, row = (list, moving) => { const fs = list.map(x => field(x, moving)), k = fs.length; return (n, s) => { const out = new Array(k); for (let i = 0; i < k; i++) out[i] = fs[i](n, s); return out } }, rows = (list, moving) => { const fs = list.map(x => row(x, moving)); return (n, s) => fs.map(f => f(n, s)) };
+const plans = new WeakMap(), NUMBERS = ['radius', 'bend', 'sag', 'thick', 'sweep', 'taper', 'bow', 'crown', 'seam'], WORDS = ['moves', 'today', 'picture', 'section', 'grain', 'hide', 'joined'];
+function planned(p) {
+  let plan = plans.get(p); if (plan) return plan; const own = p.let ?? [], moving = own.length ? [...COPY, ...own.map(l => l.id)] : COPY, F = x => field(x, moving); plan = { let: own.map(l => [l.id, F(l.is)]), when: F(p.when ?? 1), size: row(p.size ?? [], moving), at: row(p.at ?? [0, 0, 0], moving), turn: row(p.turn ?? [0, 0, 0], moving), round: F(p.round ?? 0), levels: p.levels ?? [0, 0], lists: [], numbers: [], words: WORDS.filter(k => k in p), pick: Array.isArray(p.material) ? F(p.pick ?? 'i') : null };
+  for (const k of ['points', 'path']) if (p[k]) plan.lists.push([k, rows(p[k], moving)]); for (const k of NUMBERS) if (k in p) plan.numbers.push([k, F(p[k])]); if (p.holes) plan.holes = p.holes.map(h => rows(h, moving)); if (p.label) plan.label = { at: row(p.label.at, moving), pick: Array.isArray(p.label.material) ? F(p.label.pick ?? 'i') : null }; plans.set(p, plan); return plan;
 }
 export function settle(recipe, chosen = {}) {
   const names = {}, materials = {};
@@ -48,20 +65,18 @@ export function settle(recipe, chosen = {}) {
   return { names, materials };
 }
 export function build(recipe, chosen = {}, seed = 0, extra = {}, which = 'parts', today = false) {
-  const { names, materials } = settle(recipe, chosen); Object.assign(names, extra); for (const l of recipe.let ?? []) names[l.id] = value(l.is, names, seed); const out = [];
+  const { names, materials } = settle(recipe, chosen); Object.assign(names, extra); for (const l of recipe.let ?? []) names[l.id] = value(l.is, names, seed); const out = [], own = m => materials[m] ?? m, one = (m, pick, n) => own(pick ? m[Math.floor(pick(n, seed)) % m.length] : m);
   (recipe[which] ?? []).forEach((p, part) => {
-    if (p.today === (today ? 'skip' : 'only')) return; if (!Object.hasOwn(SHAPES, p.shape)) throw Error(`part ${part}: no shape ${p.shape}`);
-    const count = rounded(value(p.count ?? 1, { ...names, i: 0 }, seed)); if (count > MOST_COPIES) throw Error(`part ${part}: ${count} copies`);
+    if (p.today === (today ? 'skip' : 'only')) return; if (!Object.hasOwn(SHAPES, p.shape)) throw Error(`part ${part}: no shape ${p.shape}`); const here = { ...names, i: 0 };
+    const count = rounded(value(p.count ?? 1, here, seed)); if (count > MOST_COPIES) throw Error(`part ${part}: ${count} copies`); if (count < 1) return; here.n = count; const g = planned(p); turnOf++;
     for (let i = 0; i < count; i++) {
-      const here = { ...names, i, n: count }, f = v => value(v, here, seed); if (!f(p.when ?? 1)) continue;
-      const own = Array.isArray(p.material) ? p.material[Math.floor(f(p.pick ?? 'i')) % p.material.length] : p.material;
-      const q = { part, copy: i, shape: p.shape, size: (p.size ?? []).map(f), at: (p.at ?? [0, 0, 0]).map(f), turn: (p.turn ?? [0, 0, 0]).map(f), round: f(p.round ?? 0), material: materials[own] ?? own, levels: p.levels ?? [0, 0] };
-      for (const k of ['points', 'path']) if (p[k]) q[k] = p[k].map(point => point.map(f)); for (const k of ['radius', 'bend', 'sag', 'thick', 'sweep', 'taper', 'bow', 'crown', 'seam']) if (k in p) q[k] = f(p[k]); for (const k of ['moves', 'today', 'picture', 'section', 'grain', 'hide', 'joined']) if (k in p) q[k] = p[k]; if (p.moves) q.of = count;
-      if (p.holes) q.holes = p.holes.map(h => h.map(point => point.map(f))); if (p.label) { const l = p.label, mine = Array.isArray(l.material) ? l.material[Math.floor(f(l.pick ?? 'i')) % l.material.length] : l.material; q.label = { material: materials[mine] ?? mine, at: l.at.map(f) } } if (p.faces) q.faces = Object.fromEntries(Object.entries(p.faces).map(([side, m]) => [side, materials[m] ?? m])); out.push(q);
+      here.i = i; for (const [id, f] of g.let) here[id] = f(here, seed); if (!g.when(here, seed)) continue;
+      const q = { part, copy: i, shape: p.shape, size: g.size(here, seed), at: g.at(here, seed), turn: g.turn(here, seed), round: g.round(here, seed), material: one(p.material, g.pick, here), levels: g.levels };
+      for (const [k, f] of g.lists) q[k] = f(here, seed); for (const [k, f] of g.numbers) q[k] = f(here, seed); for (const k of g.words) q[k] = p[k]; if (p.moves) q.of = count; // copy i belongs to the moving thing floor(i * each / of)
+      if (g.holes) q.holes = g.holes.map(f => f(here, seed)); if (g.label) q.label = { material: one(p.label.material, g.label.pick, here), at: g.label.at(here, seed) }; if (p.faces) q.faces = Object.fromEntries(Object.entries(p.faces).map(([side, m]) => [side, own(m)])); out.push(q);
     }
   }); return out;
 }
-
 export function named(recipe, chosen = {}, seed = 0, extra = {}) {
   const { names } = settle(recipe, chosen); Object.assign(names, extra); for (const l of recipe.let ?? []) names[l.id] = value(l.is, names, seed); return names;
 }
