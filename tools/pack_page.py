@@ -40,5 +40,7 @@ book = open(at("objects/materials.json"), encoding="utf8").read()
 for name in sorted(os.listdir(at("objects/textures"))):
     if name[5:-4] in cards if name.startswith("card_") else f"textures/{name}" in book:
         shutil.copy(at("objects/textures", name), out("objects/textures", name))
+        if name.endswith(".jpg") and os.path.getsize(out("objects/textures", name)) > 250_000:  # over a network, half the weight for a loss nobody sees
+            Image.open(at("objects/textures", name)).save(out("objects/textures", name), quality=80, optimize=True, progressive=False)
 files = [os.path.join(p, f) for p, _, fs in os.walk(OUT) for f in fs]
 print(len(files), "files,", round(sum(os.path.getsize(f) for f in files) / 1e6, 1), "MB in dist/page")
