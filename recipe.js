@@ -50,7 +50,7 @@ const sound = (v, text) => { if (!Number.isFinite(v)) throw Error(`${text}: no n
 export function value(text, names, seed = 0) { if (typeof text === 'number') return text; if (typeof text !== 'string') throw Error(`not a formula: ${text}`); turnOf++; return sound(read(text, NONE)(names, seed), text) }
 /** A field of a part, read once: a number, or a list of them, gives back a function of the names. */
 const field = (x, moving) => { if (typeof x === 'number') return () => x; if (typeof x !== 'string') throw Error(`not a formula: ${x}`); const f = read(x, moving); return (n, s) => sound(f(n, s), x) }, row = (list, moving) => { const fs = list.map(x => field(x, moving)), k = fs.length; return (n, s) => { const out = new Array(k); for (let i = 0; i < k; i++) out[i] = fs[i](n, s); return out } }, rows = (list, moving) => { const fs = list.map(x => row(x, moving)); return (n, s) => fs.map(f => f(n, s)) };
-const plans = new WeakMap(), NUMBERS = ['radius', 'bend', 'sag', 'thick', 'sweep', 'taper', 'bow', 'crown', 'seam'], WORDS = ['moves', 'today', 'picture', 'section', 'grain', 'hide', 'joined', 'fit'];
+const plans = new WeakMap(), NUMBERS = ['radius', 'bend', 'sag', 'thick', 'sweep', 'taper', 'bow', 'crown', 'seam'], WORDS = ['moves', 'today', 'picture', 'section', 'grain', 'hide', 'joined', 'fit', 'flat'];
 function planned(p) {
   let plan = plans.get(p); if (plan) return plan; const own = p.let ?? [], moving = own.length ? [...COPY, ...own.map(l => l.id)] : COPY, F = x => field(x, moving); plan = { let: own.map(l => [l.id, F(l.is)]), when: F(p.when ?? 1), size: row(p.size ?? [], moving), at: row(p.at ?? [0, 0, 0], moving), turn: row(p.turn ?? [0, 0, 0], moving), round: F(p.round ?? 0), levels: p.levels ?? [0, 0], lists: [], numbers: [], words: WORDS.filter(k => k in p), pick: Array.isArray(p.material) ? F(p.pick ?? 'i') : null };
   for (const k of ['points', 'path']) if (p[k]) plan.lists.push([k, rows(p[k], moving)]); for (const k of NUMBERS) if (k in p) plan.numbers.push([k, F(p[k])]); if (p.holes) plan.holes = p.holes.map(h => rows(h, moving)); if (p.label) plan.label = { at: row(p.label.at, moving), pick: Array.isArray(p.label.material) ? F(p.label.pick ?? 'i') : null }; plans.set(p, plan); return plan;
@@ -85,7 +85,7 @@ export function details(recipe, chosen = {}, seed = 0, extra = {}) {
   const names = named(recipe, chosen, seed, extra), f = (v, here = names) => value(v, here, seed), all = o => Object.fromEntries(Object.entries(o ?? {}).map(([k, v]) => [k, f(v)]));
   const many = (things, count, make) => (things ?? []).flatMap(t => { const n = rounded(f(t[count] ?? 1, { ...names, i: 0 })), out = []; for (let i = 0; i < n; i++) { const h = { ...names, i, n }; if (f(t.when ?? 1, h)) out.push(make(t, v => f(v, h), i, n)) } return out });
   const out = { box: recipe.box.map(v => f(v)), below: f(recipe.below ?? 0), clear: all(recipe.clear) }; if (recipe.cut) out.cut = all(recipe.cut);
-  out.moving = many(recipe.moving, 'each', (m, g, index, of) => ({ id: m.id, index, of, kind: m.kind, axis: m.axis.map(g), at: (m.at ?? [0, 0, 0]).map(g), open: g(m.open), seconds: g(m.seconds), ...Object.fromEntries(['start', 'span', 'width'].filter(k => k in m).map(k => [k, g(m[k])])), ...(m.path ? { path: m.path.map(q => q.map(g)) } : {}) }));
+  out.moving = many(recipe.moving, 'each', (m, g, index, of) => ({ id: m.id, index, of, kind: m.kind, axis: m.axis.map(g), at: (m.at ?? [0, 0, 0]).map(g), open: g(m.open), seconds: g(m.seconds), ...Object.fromEntries(['start', 'span', 'width'].filter(k => k in m).map(k => [k, g(m[k])])), ...Object.fromEntries(['loop', 'level', 'on'].filter(k => k in m).map(k => [k, m[k]])), ...(m.path ? { path: m.path.map(q => q.map(g)) } : {}) }));
   out.lights = many(recipe.lights, 'count', (l, g) => ({ at: l.at.map(g), lumens: g(l.lumens), kelvin: g(l.kelvin), cone: g(l.cone ?? 360), turn: (l.turn ?? [0, 0, 0]).map(g) }));
   out.anchors = many(recipe.anchors, 'count', (a, g) => ({ id: a.id, kind: a.kind, at: a.at.map(g), face: g(a.face ?? 0) }));
   out.facts = (recipe.facts ?? []).filter(x => f(x.when ?? 1)).map(x => ({ id: x.id, value: f(x.is), unit: x.unit ?? '' }));
@@ -156,6 +156,7 @@ export function corners(p) {
   else if (kind === 'prism') { if (area(p.points) < 0) throw Error(`part ${p.part}: a prism's outline runs anticlockwise`); for (const [x, y] of flat(p.points)) for (const z of both) local.push([x, y, z * s[0] / 2]) }
   else if (kind === 'lathe') { const sweep = p.sweep ?? 360; for (const [r, y] of flat(p.points, 0, false)) for (let a = 0; a < 17; a++) local.push([r * Math.cos(a * sweep / 16 * RAD), y, -r * Math.sin(a * sweep / 16 * RAD)]) }
   else if (kind === 'tube') { const r = Math.max(p.radius ?? 0, ...(p.points ?? []).flatMap(q => [Math.abs(q[0]), Math.abs(q[1])])); for (const [x, y, z] of p.path) for (const a of both) for (const b of both) for (const c of both) local.push([x + a * r, y + b * r, z + c * r]) }
+  else if (kind === 'sheet' && p.flat) { const [a, b, c, d] = p.points, less = (q, o) => q.map((x, k) => x - o[k]); for (const [corner, u, w] of [[a, less(b, a), less(d, a)], [b, less(b, a), less(c, b)], [c, less(c, d), less(c, b)], [d, less(c, d), less(d, a)]]) { const across = [w[1] * u[2] - w[2] * u[1], w[2] * u[0] - w[0] * u[2], w[0] * u[1] - w[1] * u[0]], long = Math.sqrt(across[0] * across[0] + across[1] * across[1] + across[2] * across[2]) || 1; for (const way of both) local.push(corner.map((q, k) => q + across[k] / long * way * (p.thick ?? s[0]) / 2)) } }
   else if (kind === 'sheet') { const [a, b, c, d] = p.points; for (let i = 0; i < 7; i++) for (let l = 0; l < 7; l++) { const s = i / 6, t = l / 6; local.push([0, 1, 2].map(k => (a[k] * (1 - s) + b[k] * s) * (1 - t) + (d[k] * (1 - s) + c[k] * s) * t - (k === 1 ? (p.sag ?? 0) * 16 * s * (1 - s) * t * (1 - t) : 0))) } } else for (const x of both) for (const y of [0, 1]) local.push([x * s[0] / 2, y * s[1], 0]);
   return local.map(q => turned(q, p.turn).map((v, k) => v + middle[k]));
 }
@@ -179,7 +180,7 @@ export function triangles(p, level = 0) {
   if (kind === 'prism') { const holes = p.holes ?? [], n = flat(p.points, level).length + holes.reduce((m, h) => m + flat(h, level).length, 0); return 2 * n + 2 * (n - 2 + 2 * holes.length) + (near && p.round > 0 ? 4 * n : 0) }
   if (kind === 'lathe') { const points = flat(p.points, level, false); return 2 * (points.length - 1) * latheSides(p, points, level) + ((p.sweep ?? 360) >= 360 ? 0 : 2 * (points.length - 2)) }
   if (kind === 'tube') { const path = bent(p.path, p.bend ?? 0, level), n = tubeSides(p, level); return 2 * n * (path.length - 1) + (ring(path) ? 0 : 2 * (n - 2)) }
-  return kind === 'sheet' ? [192, 16, 2][level] : 2;
+  return kind === 'sheet' ? (p.flat ? [12, 4, 2] : [192, 16, 2])[level] : 2;
 }
 
 if (typeof process !== 'undefined' && process.argv?.[1]?.endsWith('recipe.js')) {

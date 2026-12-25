@@ -986,6 +986,149 @@
    "picture": "objects/pictures/window.png"
   },
   {
+   "id": "escalator",
+   "name": {
+    "pt": "Escada rolante",
+    "en": "Escalator"
+   },
+   "group": "build.stairs",
+   "place": "flight",
+   "path": "objects/objects/build/escalator.json",
+   "picture": "objects/pictures/escalator.png"
+  },
+  {
+   "id": "lift",
+   "name": {
+    "pt": "Elevador",
+    "en": "Lift"
+   },
+   "group": "build.stairs",
+   "place": "flight",
+   "path": "objects/objects/build/lift.json",
+   "picture": "objects/pictures/lift.png"
+  },
+  {
+   "id": "lift_panoramic",
+   "name": {
+    "pt": "Elevador panorâmico",
+    "en": "Panoramic lift"
+   },
+   "group": "build.stairs",
+   "place": "flight",
+   "path": "objects/objects/build/lift_panoramic.json",
+   "picture": "objects/pictures/lift_panoramic.png"
+  },
+  {
+   "id": "moving_walk",
+   "name": {
+    "pt": "Esteira rolante",
+    "en": "Moving walkway"
+   },
+   "group": "build.stairs",
+   "place": "flight",
+   "path": "objects/objects/build/moving_walk.json",
+   "picture": "objects/pictures/moving_walk.png"
+  },
+  {
+   "id": "platform_lift",
+   "name": {
+    "pt": "Plataforma elevatória",
+    "en": "Platform lift"
+   },
+   "group": "build.stairs",
+   "place": "flight",
+   "path": "objects/objects/build/platform_lift.json",
+   "picture": "objects/pictures/platform_lift.png"
+  },
+  {
+   "id": "ramp_return",
+   "name": {
+    "pt": "Rampa com retorno",
+    "en": "Switchback ramp"
+   },
+   "group": "build.stairs",
+   "place": "flight",
+   "path": "objects/objects/build/ramp_return.json",
+   "picture": "objects/pictures/ramp_return.png"
+  },
+  {
+   "id": "ramp_straight",
+   "name": {
+    "pt": "Rampa",
+    "en": "Ramp"
+   },
+   "group": "build.stairs",
+   "place": "flight",
+   "path": "objects/objects/build/ramp_straight.json",
+   "picture": "objects/pictures/ramp_straight.png"
+  },
+  {
+   "id": "stair_exterior",
+   "name": {
+    "pt": "Escada externa metálica",
+    "en": "Exterior steel stair"
+   },
+   "group": "build.stairs",
+   "place": "flight",
+   "path": "objects/objects/build/stair_exterior.json",
+   "picture": "objects/pictures/stair_exterior.png"
+  },
+  {
+   "id": "stair_floating",
+   "name": {
+    "pt": "Escada flutuante",
+    "en": "Floating stair"
+   },
+   "group": "build.stairs",
+   "place": "flight",
+   "path": "objects/objects/build/stair_floating.json",
+   "picture": "objects/pictures/stair_floating.png"
+  },
+  {
+   "id": "stair_helical",
+   "name": {
+    "pt": "Escada helicoidal",
+    "en": "Helical stair"
+   },
+   "group": "build.stairs",
+   "place": "flight",
+   "path": "objects/objects/build/stair_helical.json",
+   "picture": "objects/pictures/stair_helical.png"
+  },
+  {
+   "id": "stair_l",
+   "name": {
+    "pt": "Escada em L",
+    "en": "L-shaped stair"
+   },
+   "group": "build.stairs",
+   "place": "flight",
+   "path": "objects/objects/build/stair_l.json",
+   "picture": "objects/pictures/stair_l.png"
+  },
+  {
+   "id": "stair_ladder",
+   "name": {
+    "pt": "Escada de marinheiro",
+    "en": "Fixed ladder"
+   },
+   "group": "build.stairs",
+   "place": "flight",
+   "path": "objects/objects/build/stair_ladder.json",
+   "picture": "objects/pictures/stair_ladder.png"
+  },
+  {
+   "id": "stair_spiral",
+   "name": {
+    "pt": "Escada caracol",
+    "en": "Spiral stair"
+   },
+   "group": "build.stairs",
+   "place": "flight",
+   "path": "objects/objects/build/stair_spiral.json",
+   "picture": "objects/pictures/stair_spiral.png"
+  },
+  {
    "id": "stair_straight",
    "name": {
     "pt": "Escada reta",
@@ -995,6 +1138,28 @@
    "place": "flight",
    "path": "objects/objects/build/stair_straight.json",
    "picture": "objects/pictures/stair_straight.png"
+  },
+  {
+   "id": "stair_u",
+   "name": {
+    "pt": "Escada em U",
+    "en": "U-shaped stair"
+   },
+   "group": "build.stairs",
+   "place": "flight",
+   "path": "objects/objects/build/stair_u.json",
+   "picture": "objects/pictures/stair_u.png"
+  },
+  {
+   "id": "steps_entrance",
+   "name": {
+    "pt": "Degraus de entrada",
+    "en": "Entrance steps"
+   },
+   "group": "build.stairs",
+   "place": "flight",
+   "path": "objects/objects/build/steps_entrance.json",
+   "picture": "objects/pictures/steps_entrance.png"
   },
   {
    "id": "balustrade",

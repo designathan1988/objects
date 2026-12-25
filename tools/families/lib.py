@@ -80,7 +80,7 @@ puff = lambda w, h, d, at, material, levels=MID, **k: part("puff", material, lev
 prism = lambda deep, points, at, material, levels=MID, **k: part("prism", material, levels, at, size=[deep], points=points, **k)
 lathe = lambda points, at, material, levels=MID, **k: part("lathe", material, levels, at, points=points, **k)
 tube = lambda r, path, at, material, levels=MID, **k: part("tube", material, levels, at, radius=r, path=path, **k)
-sheet = lambda thick, points, at, material, levels=MID, **k: part("sheet", material, levels, at, size=[thick], thick=thick, points=points, **k)
+sheet = lambda thick, points, at, material, levels=MID, **k: part("sheet", material, levels, at, size=[thick], points=points, flat=True if "sag" not in k else None, **k)
 bar = lambda r, path, at, material, levels=MID, **k: tube(r, path, at, material, levels, section="square", **k)
 
 
@@ -124,7 +124,7 @@ def flat_list(parts):
 def recipe(id, en, source, box_, params, parts, let=None, pt=None, place=None, **more):
     row = LIST[id]
     r = dict(id=id, name=two(pt or row["name_pt"].replace("’", "'"), en), group=row["group"], place=place or row["place"], source=source, box=box_)
-    order = ("cut", "clear", "below", "against", "rest", "fixed", "over", "loose", "plain")
+    order = ("cut", "clear", "below", "against", "beside", "arrive", "mount", "rest", "fixed", "over", "loose", "plain")
     r.update({k: more[k] for k in order if k in more})
     r["params"] = params
     if let:

@@ -1,0 +1,52 @@
+{
+ "id": "ramp_straight",
+ "name": {"pt": "Rampa", "en": "Ramp"},
+ "group": "build.stairs",
+ "place": "flight",
+ "source": "ABNT NBR 9050:2020: inclinação de até 8,33% (1:12) com desnível de até 80 cm por segmento, patamar de 1,20 m, largura de 1,20 m ou mais, corrimão a 0,92 e 0,70 m prolongado 30 cm, guia de 5 cm, piso tátil a 25-32 cm",
+ "box": ["w", "h + 0.94", "tz"],
+ "clear": {"front": 1.5, "back": 1.5},
+ "over": 0.04,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.9, "max": 4, "step": 0.001, "default": 1.5, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura a vencer", "en": "Rise"}, "type": "length", "unit": "m", "min": 0.05, "max": 1.5, "step": 0.001, "default": 0.5, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "l", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.6, "max": 30, "step": 0.001, "default": 6, "handle": {"axis": "z", "still": "left"}},
+  {"id": "rail", "name": {"pt": "Corrimão", "en": "Handrail"}, "type": "choice", "default": "both", "options": [{"id": "none", "name": {"pt": "Sem", "en": "None"}}, {"id": "both", "name": {"pt": "Dos dois lados", "en": "Both sides"}}]},
+  {"id": "tactile", "name": {"pt": "Piso tátil", "en": "Tactile paving"}, "type": "switch", "default": true},
+  {"id": "tread", "name": {"pt": "Piso", "en": "Surface"}, "type": "material", "kinds": ["stone", "tile", "paving", "wood", "wall"], "default": "concrete_fair"},
+  {"id": "body", "name": {"pt": "Laterais", "en": "Sides"}, "type": "material", "kinds": ["wall", "stone", "metal", "wood", "paint"], "default": "concrete_dark"},
+  {"id": "metal", "name": {"pt": "Corrimão", "en": "Handrail"}, "type": "material", "kinds": ["metal", "paint", "wood"], "default": "steel_brushed"}
+ ],
+ "let": [
+  {"id": "slope", "is": "min(0.0833, h / max(0.1, l))"},
+  {"id": "n_s", "is": "h <= 0.8 ? 1 : ceil(h / 0.8)"},
+  {"id": "hs", "is": "h / n_s"},
+  {"id": "sl", "is": "hs / slope"},
+  {"id": "ext", "is": "tactile || rail ? 0.32 : 0"},
+  {"id": "td", "is": "n_s * sl + (n_s - 1) * 1.2"},
+  {"id": "tz", "is": "td + 2 * ext"},
+  {"id": "xr", "is": "w / 2 - 0.05"},
+  {"id": "npo", "is": "max(2, ceil(td / 1.5) + 1)"}
+ ],
+ "parts": [
+  {"shape": "prism", "let": [{"id": "k", "is": "i"}], "size": ["w"], "points": [[0, "-k * hs"], ["sl", "-k * hs"], ["sl", "hs"], [0, 0.004]], "at": [0, "k * hs", "tz / 2 - ext - k * (sl + 1.2)"], "count": "n_s", "turn": [0, 90, 0], "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", "(i + 1) * hs", 1.2], "at": [0, 0, "tz / 2 - ext - (i + 1) * sl - i * 1.2 - 0.6"], "count": "n_s - 1", "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "prism", "let": [{"id": "k", "is": "i"}], "size": ["w - 0.2"], "points": [[0, 0.004], ["sl", "hs + 0.002"], ["sl", "hs + 0.006"], [0, 0.008]], "at": [0, "k * hs", "tz / 2 - ext - k * (sl + 1.2)"], "count": "n_s", "turn": [0, 90, 0], "joined": true, "material": "tread", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.2", 0.005, 1.2], "at": [0, "(i + 1) * hs", "tz / 2 - ext - (i + 1) * sl - i * 1.2 - 0.6"], "count": "n_s - 1", "joined": true, "material": "tread", "levels": [0, 2]},
+  {"shape": "prism", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": [0.1], "points": [[0, 0.0], ["sl", "hs"], ["sl", "hs + 0.055"], [0, 0.055]], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.05)", "k * hs", "tz / 2 - ext - k * (sl + 1.2)"], "count": "n_s * 2", "turn": [0, 90, 0], "round": 0.004, "joined": true, "material": "body", "levels": [0, 1]},
+  {"shape": "box", "size": [0.1, 0.055, 1.2], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.05)", "(floor(i / 2) + 1) * hs", "tz / 2 - ext - (floor(i / 2) + 1) * sl - floor(i / 2) * 1.2 - 0.6"], "count": "(n_s - 1) * 2", "round": 0.004, "joined": true, "material": "body", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "k", "is": "floor(i / 4)"}, {"id": "sd", "is": "i % 2 == 0 ? -1 : 1"}, {"id": "hy", "is": "i % 4 < 2 ? 0.9 : 0.68"}, {"id": "zk", "is": "tz / 2 - ext - k * (sl + 1.2)"}], "path": [["sd * xr", "k * hs + hy", "zk + (k == 0 ? 0.3 : 0.01)"], ["sd * xr", "k * hs + hy", "zk"], ["sd * xr", "(k + 1) * hs + hy", "zk - sl"], ["sd * xr", "(k + 1) * hs + hy", "zk - sl - (k == n_s - 1 ? 0.3 : 1.2)"]], "at": [0, 0, 0], "radius": "i % 4 < 2 ? 0.02 : 0.018", "count": "rail ? n_s * 4 : 0", "bend": 0.06, "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "let": [{"id": "j", "is": "floor(i / 2)"}, {"id": "u", "is": "0.05 + (td - 0.1) * j / (npo - 1)"}, {"id": "seg", "is": "min(n_s - 1, floor(u / (sl + 1.2)))"}, {"id": "uu", "is": "u - seg * (sl + 1.2)"}, {"id": "yk", "is": "seg * hs + min(1, uu / sl) * hs + 0.005"}, {"id": "zk", "is": "tz / 2 - ext - u"}], "size": [0.018, "0.88", 0.018], "at": ["(i % 2 == 0 ? -1 : 1) * xr", "yk", "zk"], "count": "rail ? npo * 2 : 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.24", 0.006, 0.25], "at": [0, "i == 0 ? 0.0 : h", "i == 0 ? tz / 2 - 0.13 : -tz / 2 + 0.13"], "count": "tactile ? 2 : 0", "joined": true, "material": "tactile_yellow", "levels": [0, 2]}
+ ],
+ "anchors": [
+  {"id": "bottom", "kind": "walk", "at": [0, 0, "tz / 2 + 0.6"], "face": 180},
+  {"id": "top", "kind": "walk", "at": [0, "h", "-tz / 2 - 0.4"], "face": 180}
+ ],
+ "facts": [
+  {"id": "slope", "name": {"pt": "Inclinação", "en": "Slope"}, "is": "slope * 100", "unit": "%"},
+  {"id": "parts", "name": {"pt": "Segmentos", "en": "Segments"}, "is": "n_s", "unit": "count"},
+  {"id": "total", "name": {"pt": "Comprimento total", "en": "Total length"}, "is": "td", "unit": "m"}
+ ]
+}

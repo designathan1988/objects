@@ -21,12 +21,13 @@ shapes = dict(id="golden_shapes", box=["w", "h", "w"], params=[num("w", 1.2, 0.2
     dict(shape="tube", radius=0.02, bend=0.08, path=[[0, 0, 0], ["w", 0, 0], ["w", "h", 0]], material="skin", levels=[0, 2]),
     dict(shape="tube", radius=0.015, thick=0.006, section="flat", bend=0.05, path=[[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, 0]], material="skin", levels=[0, 1]),
     dict(shape="tube", points=[[-0.05, 0], [0.05, 0], [0.05, 0.04, 0.01], [-0.05, 0.08]], path=[[-0.5, 0, 0], [0, 0, 0], [0.3, 0, -0.4]], material="skin", levels=[0, 2]),
+    dict(shape="sheet", flat=True, size=[0.03], points=[[-0.5, 0, 0.2], [0.4, 0.1, 0.3], [0.5, 0.6, -0.1], [-0.4, 0.5, -0.2]], material="skin", levels=[0, 2]),
     dict(shape="sheet", size=[0.002], points=[[0, 0, 0], [1, 0, 0], [1, 0.2, 1], [0, 0.2, 1]], sag=0.1, thick=0.002, material="skin", levels=[0, 2]),
     dict(shape="card", size=[0.2, 0.3], picture="leaf", material="skin", levels=[0, 2])])
 shapes["let"] = [dict(id="leaves", **{"is": "ceil(w / 0.7)"})]
 shapes["cut"] = dict(w="w", h="h")
 shapes["clear"] = dict(front="w / 2")
-shapes["moving"] = [dict(id="leaf", kind="hinge", axis=[0, 1, 0], each="leaves", at=["i * w / leaves", 0, 0.03], open="i % 2 == 0 ? -85 : 85", seconds=0.8), dict(id="roll", kind="track", axis=[1, 0, 0], each=3, at=[0, "i * 0.4 + 0.2", 0], start="i * 0.4 + 0.2", span=0.4, path=[[0, 0, 0], [0, "h", 0], [0, "h + 0.2", -0.2], [0, "h + 0.2", -2]], open="h", seconds=3), dict(id="folds", kind="fold", axis=[0, 1, 0], each=4, at=["i * 0.2", 0, 0], width=0.2, open=80, seconds=1)]
+shapes["moving"] = [dict(id="leaf", kind="hinge", axis=[0, 1, 0], each="leaves", at=["i * w / leaves", 0, 0.03], open="i % 2 == 0 ? -85 : 85", seconds=0.8), dict(id="roll", kind="track", axis=[1, 0, 0], each=3, at=[0, "i * 0.4 + 0.2", 0], start="i * 0.4 + 0.2", span=0.4, path=[[0, 0, 0], [0, "h", 0], [0, "h + 0.2", -0.2], [0, "h + 0.2", -2]], open="h", seconds=3), dict(id="folds", kind="fold", axis=[0, 1, 0], each=4, at=["i * 0.2", 0, 0], width=0.2, open=80, seconds=1), dict(id="steps", kind="track", level=True, loop=True, axis=[1, 0, 0], each=3, at=[0, 0, 0], start="i * 0.4", span=0.4, path=[[0, 0, 0], [0, "h", -1]], open=0.4, seconds=0.8, on="leaf")]
 shapes["lights"] = [dict(at=[0, "h", 0], lumens=800, kelvin=2700, count=2, when="i == 0 || w > 1")]
 shapes["anchors"] = [dict(id="seat", kind="sit", count="leaves", at=["(i + 0.5) * w / n", 0.4, 0], face="i * 90")]
 shapes["facts"] = [dict(id="leaves", **{"is": "leaves"}, unit="count")]

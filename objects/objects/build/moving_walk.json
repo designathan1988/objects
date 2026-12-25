@@ -1,0 +1,49 @@
+{
+ "id": "moving_walk",
+ "name": {"pt": "Esteira rolante", "en": "Moving walkway"},
+ "group": "build.stairs",
+ "place": "flight",
+ "source": "ABNT NBR NM 195: inclinação de até 12 graus, largura de 80 cm a 1,10 m, até 0,75 m/s, corrimão a 0,90-1,10 m",
+ "box": ["w + 0.56", "h + 1.02", "l"],
+ "clear": {"front": 2.5, "back": 2.5},
+ "over": 0.06,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura da esteira", "en": "Pallet width"}, "type": "length", "unit": "m", "min": 0.8, "max": 1.4, "step": 0.001, "default": 1.0, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura a vencer (0 = plana)", "en": "Rise (0 = level)"}, "type": "length", "unit": "m", "min": 0, "max": 5, "step": 0.001, "default": 0.5, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "l", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 6, "max": 24, "step": 0.001, "default": 9, "handle": {"axis": "z", "still": "left"}},
+  {"id": "glass_on", "name": {"pt": "Laterais de vidro", "en": "Glass sides"}, "type": "switch", "default": true},
+  {"id": "metal", "name": {"pt": "Rodapé e estrutura", "en": "Decking and frame"}, "type": "material", "kinds": ["metal", "paint", "wood"], "default": "steel_brushed"}
+ ],
+ "let": [
+  {"id": "hh", "is": "min(h, (l - 2.6) * 0.2126)"},
+  {"id": "run", "is": "l - 2.6"},
+  {"id": "ang", "is": "atan2(hh, run)"},
+  {"id": "rl", "is": "run / cos(ang)"},
+  {"id": "sp", "is": "0.27"},
+  {"id": "n_s", "is": "ceil((rl + 0.8) / sp) + 1"},
+  {"id": "xb", "is": "w / 2 + 0.1"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", 0.008, 0.9], "at": [0, "i == 0 ? 0 : hh", "(i == 0 ? 1 : -1) * (l / 2 - 0.45)"], "count": 2, "material": "steel_tread", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.012, 0.08], "at": [0, "i == 0 ? 0.004 : hh + 0.004", "(i == 0 ? 1 : -1) * (l / 2 - 0.9)"], "count": 2, "round": 0.002, "material": "safety_yellow", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "u", "is": "(i - 0.5) * sp"}, {"id": "zs", "is": "u < 0.4 ? l / 2 - 0.9 - u : l / 2 - 0.9 - 0.4 - min(u - 0.4, rl) * cos(ang) - max(0, u - 0.4 - rl)"}, {"id": "ys", "is": "hh * clamp((u - 0.4) / rl, 0, 1)"}], "size": ["w - 0.01", 0.03, "sp * 0.985"], "at": [0, "ys - 0.03", "zs"], "count": "n_s", "turn": ["ang", 0, 0], "moves": "pallets", "material": "alu_natural", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "sd", "is": "i == 0 ? -1 : 1"}], "path": [["sd * xb", 0.35, "l / 2 - 0.62"], ["sd * xb", 0.4, "l / 2 - 0.3"], ["sd * xb", 0.98, "l / 2 - 0.3"], ["sd * xb", 0.98, "l / 2 - 1.3"], ["sd * xb", "hh + 0.98", "-l / 2 + 1.3"], ["sd * xb", "hh + 0.98", "-l / 2 + 0.3"], ["sd * xb", "hh + 0.4", "-l / 2 + 0.3"], ["sd * xb", "hh + 0.35", "-l / 2 + 0.62"]], "at": [0, 0, 0], "radius": 0.04, "count": 2, "bend": 0.2, "material": "rubber", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.02, "rl"], "at": [0, "hh / 2 - 0.02", 0], "turn": ["ang", 0, 0], "material": "alu_natural", "levels": [2, 2]},
+  {"shape": "prism", "size": [0.012], "points": [[0.36, 0.1], [1.3, 0.1], ["l - 1.3", "hh + 0.1"], ["l - 0.36", "hh + 0.1"], ["l - 0.36", "hh + 0.94"], ["l - 1.3", "hh + 0.94"], [1.3, 0.94], [0.36, 0.94]], "at": ["(i == 0 ? -1 : 1) * xb", 0, "l / 2"], "count": 2, "turn": [0, 90, 0], "when": "glass_on", "material": "glass_smoke", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.05], "points": [[0.36, 0.1], [1.3, 0.1], ["l - 1.3", "hh + 0.1"], ["l - 0.36", "hh + 0.1"], ["l - 0.36", "hh + 0.94"], ["l - 1.3", "hh + 0.94"], [1.3, 0.94], [0.36, 0.94]], "at": ["(i == 0 ? -1 : 1) * xb", 0, "l / 2"], "count": 2, "turn": [0, 90, 0], "when": "!glass_on", "material": "metal", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.24], "points": [[0, 0], ["l", 0], ["l", "hh + 0.14"], ["l - 1.3", "hh + 0.14"], [1.3, 0.14], [0, 0.14]], "at": ["(i == 0 ? -1 : 1) * (w / 2 + 0.15)", 0, "l / 2"], "count": 2, "turn": [0, 90, 0], "round": 0.004, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w + 0.5", "max(0.01, hh - 0.1)", 0.02], "at": [0, 0, "-l / 2 + 0.02"], "when": "hh > 0.12", "material": "metal", "levels": [0, 1]}
+ ],
+ "moving": [
+  {"id": "pallets", "name": {"pt": "Esteira", "en": "Pallets"}, "kind": "track", "level": true, "loop": true, "axis": [1, 0, 0], "each": "n_s", "at": [0, 0, 0], "start": "(i + 0.5) * sp", "span": "sp", "path": [[0, 0, "l / 2 - 0.9 + sp"], [0, 0, "l / 2 - 1.3"], [0, "hh", "-l / 2 + 1.3"], [0, "hh", "-l / 2 + 0.3"]], "open": "sp", "seconds": 0.42}
+ ],
+ "anchors": [
+  {"id": "bottom", "kind": "walk", "at": [0, 0, "l / 2 + 0.4"], "face": 180},
+  {"id": "top", "kind": "walk", "at": [0, "hh", "-l / 2 - 0.4"], "face": 180}
+ ],
+ "facts": [
+  {"id": "tilt", "name": {"pt": "Inclinação", "en": "Incline"}, "is": "ang", "unit": "deg"},
+  {"id": "rise", "name": {"pt": "Desnível vencido", "en": "Rise"}, "is": "hh", "unit": "m"}
+ ]
+}

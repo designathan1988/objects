@@ -9,7 +9,7 @@ RULES = json.load(open(os.path.join(HERE, "reference", "rules.json"), encoding="
 TODAY = json.load(open(os.path.join(HERE, "reference", "today_furniture.json"), encoding="utf8"))
 LIST = {row["id"]: row for row in csv.DictReader(open(os.path.join(HERE, "reference", "objects.csv"), encoding="utf-8-sig"), delimiter=";")}
 TRIES = 40
-PART_FIELDS = {"shape", "let", "size", "at", "turn", "round", "material", "levels", "count", "when", "points", "path", "holes", "radius", "bend", "sag", "thick", "sweep", "taper", "bow", "crown", "seam", "moves", "today", "picture", "section", "grain", "hide", "faces", "pick", "label", "joined", "fit"}
+PART_FIELDS = {"shape", "let", "size", "at", "turn", "round", "material", "levels", "count", "when", "points", "path", "holes", "radius", "bend", "sag", "thick", "sweep", "taper", "bow", "crown", "seam", "moves", "today", "picture", "section", "grain", "hide", "faces", "pick", "label", "joined", "fit", "flat"}
 SIDES = {"left", "right", "bottom", "top", "back", "front"}
 KINDS = {"length", "angle", "count", "ratio", "number", "choice", "switch", "material"}
 
@@ -130,7 +130,10 @@ def check(recipe, path, materials, say):
             if high[axis] - low[axis] < (b - a) * 0.9 - 0.06 and not recipe.get("loose"):
                 return say(f"{path}: {title}: fills {high[axis] - low[axis]:.3f} m of the {b - a:.3f} it was asked along {name}")
         for level, name in enumerate(("near", "medium", "far")):
-            count = sum(R.triangles(p, level) for p in parts if p["levels"][0] <= level <= p["levels"][1])
+            try:
+                count = sum(R.triangles(p, level) for p in parts if p["levels"][0] <= level <= p["levels"][1])
+            except ZeroDivisionError:
+                return say(f"{path}: {title}: a path has two points in one place")
             if title == "as it comes" and count == 0:
                 say(f"{path}: nothing is drawn at the {name} level")
             if count > most[level] * (1 if title == "as it comes" else RULES["grown"]):

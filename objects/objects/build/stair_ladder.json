@@ -1,0 +1,44 @@
+{
+ "id": "stair_ladder",
+ "name": {"pt": "Escada de marinheiro", "en": "Fixed ladder"},
+ "group": "build.stairs",
+ "place": "flight",
+ "source": "NR 12 e NR 35 (escada fixa vertical): largura de 40 a 60 cm, degrau de 20 mm ou mais a cada 25 a 30 cm, 15 cm ou mais da parede, gaiola a partir de 2,00 m quando passa de 3,50 m, prolongada 1,10 m acima da chegada",
+ "box": ["w + 0.26", "h + 1.1", "dz"],
+ "against": "outside",
+ "rest": "top",
+ "fixed": "z",
+ "over": 0.06,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.4, "max": 0.6, "step": 0.001, "default": 0.5, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura a vencer", "en": "Rise"}, "type": "length", "unit": "m", "min": 1.5, "max": 12, "step": 0.001, "default": 4.5, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "pitch", "name": {"pt": "Distância entre degraus", "en": "Rung spacing"}, "type": "length", "unit": "m", "min": 0.25, "max": 0.3, "step": 0.005, "default": 0.28},
+  {"id": "off", "name": {"pt": "Distância da parede", "en": "Distance from the wall"}, "type": "length", "unit": "m", "min": 0.15, "max": 0.35, "step": 0.005, "default": 0.2},
+  {"id": "cage", "name": {"pt": "Gaiola", "en": "Safety cage"}, "type": "choice", "default": "auto", "options": [{"id": "auto", "name": {"pt": "Pela norma", "en": "As the norm asks"}}, {"id": "yes", "name": {"pt": "Sempre", "en": "Always"}}, {"id": "no", "name": {"pt": "Nunca", "en": "Never"}}]},
+  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint", "wood"], "default": "galvanised"}
+ ],
+ "let": [
+  {"id": "cage_on", "is": "cage == 1 || cage == 0 && h > 3.5 ? (h > 2.4 ? 1 : 0) : 0"},
+  {"id": "dz", "is": "off + (cage_on ? 0.78 : 0.05)"},
+  {"id": "zl", "is": "-dz / 2 + off"},
+  {"id": "nk", "is": "max(2, ceil(h / 1.8))"},
+  {"id": "nh", "is": "max(2, ceil((h - 1.1) / 0.9))"}
+ ],
+ "parts": [
+  {"shape": "tube", "let": [{"id": "sd", "is": "i == 0 ? -1 : 1"}], "path": [["sd * w / 2", 0, "zl"], ["sd * w / 2", "h + 0.02", "zl"], ["sd * (w / 2 + 0.08)", "h + 0.25", "zl"], ["sd * (w / 2 + 0.08)", "h + 1.08", "zl"], ["sd * (w / 2 + 0.08)", "h + 1.08", "-dz / 2 + 0.03"], ["sd * (w / 2 + 0.08)", "h + 0.02", "-dz / 2 + 0.03"]], "at": [0, 0, 0], "radius": 0.022, "count": 2, "bend": 0.09, "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.012, "w", 0.012], "at": [0, "h - pitch * i - w / 2", "zl"], "count": "floor((h - 0.1) / pitch) + 1", "turn": [0, 0, 90], "hide": ["top", "bottom"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.05, 0.006, "off"], "at": ["(i % 2 == 0 ? -1 : 1) * w / 2", "0.4 + (h - 0.8) * floor(i / 2) / (nk - 1)", "zl - off / 2"], "count": "nk * 2", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.1, 0.1, 0.006], "at": ["(i % 2 == 0 ? -1 : 1) * w / 2", "0.36 + (h - 0.8) * floor(i / 2) / (nk - 1)", "-dz / 2 + 0.004"], "count": "nk * 2", "material": "metal", "levels": [0, 0]},
+  {"shape": "tube", "path": [["-w / 2", 0, 0], ["-w / 2 - 0.09", 0, 0.16], ["-w * 0.42 - 0.04", 0, 0.52], [0, 0, 0.7], ["w * 0.42 + 0.04", 0, 0.52], ["w / 2 + 0.09", 0, 0.16], ["w / 2", 0, 0]], "at": [0, "2.1 + (h + 1.0 - 2.1) * i / max(1, nh - 1)", "zl"], "radius": 0.025, "count": "cage_on ? nh : 0", "bend": 0.12, "section": "flat", "thick": 0.005, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "xs", "is": "i == 0 ? 0 : (i % 2 == 0 ? -1 : 1) * (i < 3 ? w * 0.42 + 0.035 : w / 2 + 0.085)"}, {"id": "zs", "is": "i == 0 ? 0.69 : i < 3 ? 0.5 : 0.17"}], "size": [0.03, "h + 1.0 - 2.1", 0.005], "at": ["xs", 2.1, "zl + zs"], "count": "cage_on ? 5 : 0", "grain": "y", "material": "metal", "levels": [0, 2]}
+ ],
+ "anchors": [
+  {"id": "bottom", "kind": "walk", "at": [0, 0, "zl + 0.5"], "face": 180},
+  {"id": "top", "kind": "walk", "at": [0, "h", "-dz / 2 - 0.4"], "face": 180},
+  {"id": "rung", "kind": "hand", "at": [0, 1.4, "zl"], "face": 180}
+ ],
+ "facts": [
+  {"id": "rungs", "name": {"pt": "Degraus", "en": "Rungs"}, "is": "floor((h - 0.1) / pitch) + 1", "unit": "count"}
+ ]
+}

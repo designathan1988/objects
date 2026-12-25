@@ -413,5 +413,88 @@
   "shot": {
    "zoom": 1.8
   }
+ },
+ "stair_l": {
+  "shot": {
+   "azimuth": 38,
+   "raise": 22
+  }
+ },
+ "stair_u": {
+  "shot": {
+   "azimuth": 38,
+   "raise": 24
+  }
+ },
+ "stair_spiral": {
+  "shot": {
+   "azimuth": 30
+  }
+ },
+ "stair_helical": {
+  "shot": {
+   "raise": 26
+  }
+ },
+ "stair_floating": {
+  "shot": {
+   "azimuth": 48
+  }
+ },
+ "stair_exterior": {
+  "shot": {
+   "azimuth": 52
+  }
+ },
+ "stair_ladder": {
+  "shot": {
+   "azimuth": 40
+  }
+ },
+ "ramp_straight": {
+  "shot": {
+   "azimuth": 50
+  }
+ },
+ "ramp_return": {
+  "shot": {
+   "azimuth": 40,
+   "raise": 28
+  }
+ },
+ "escalator": {
+  "shot": {
+   "azimuth": 48
+  }
+ },
+ "moving_walk": {
+  "shot": {
+   "azimuth": 48
+  }
+ },
+ "lift": {
+  "values": {},
+  "shot": {
+   "open": {
+    "doors:0": 0.8,
+    "doors:1": 0.8,
+    "car_doors": 0.8
+   },
+   "azimuth": 28
+  }
+ },
+ "lift_panoramic": {
+  "shot": {
+   "open": {
+    "car": 0.55
+   }
+  }
+ },
+ "platform_lift": {
+  "shot": {
+   "open": {
+    "deck": 0.3
+   }
+  }
  }
 }

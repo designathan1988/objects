@@ -1,0 +1,57 @@
+{
+ "id": "stair_helical",
+ "name": {"pt": "Escada helicoidal", "en": "Helical stair"},
+ "group": "build.stairs",
+ "place": "flight",
+ "source": "ABNT NBR 9050:2020: espelho de 16 a 18 cm, piso de 28 a 32 cm, 0,63 <= piso + 2 x espelho <= 0,65 m, largura mínima de 1,20 m em rota acessível, corrimão a 0,92 e 0,70 m; escada curva: piso de 28 cm medido a 55 cm da borda interna",
+ "box": ["2 * ro", "h + 0.96", "2 * ro"],
+ "clear": {"front": 1.2},
+ "over": 0.05,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura do lance", "en": "Flight width"}, "type": "length", "unit": "m", "min": 0.8, "max": 2, "step": 0.05, "default": 1.1},
+  {"id": "h", "name": {"pt": "Altura a vencer", "en": "Rise"}, "type": "length", "unit": "m", "min": 1.2, "max": 4.5, "step": 0.001, "default": 2.88, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "ri", "name": {"pt": "Raio do vão central", "en": "Inner radius"}, "type": "length", "unit": "m", "min": 0.3, "max": 3, "step": 0.001, "default": 0.8, "handle": {"axis": "r", "still": "middle"}},
+  {"id": "sweep_a", "name": {"pt": "Quanto gira", "en": "Turn"}, "type": "angle", "unit": "deg", "min": 90, "max": 360, "step": 5, "default": 200},
+  {"id": "side", "name": {"pt": "Sobe para", "en": "Climbs"}, "type": "choice", "default": "left", "options": [{"id": "left", "name": {"pt": "A esquerda", "en": "Anticlockwise"}}, {"id": "right", "name": {"pt": "A direita", "en": "Clockwise"}}]},
+  {"id": "fill", "name": {"pt": "Guarda-corpo", "en": "Railing"}, "type": "choice", "default": "bars", "options": [{"id": "bars", "name": {"pt": "Barras", "en": "Bars"}}, {"id": "glass", "name": {"pt": "Vidro curvo", "en": "Curved glass"}}]},
+  {"id": "tread", "name": {"pt": "Degraus", "en": "Treads"}, "type": "material", "kinds": ["wood", "stone", "metal", "tile"], "default": "oak_natural"},
+  {"id": "body", "name": {"pt": "Estrutura", "en": "Structure"}, "type": "material", "kinds": ["wall", "stone", "metal", "wood", "paint"], "default": "wall_white"},
+  {"id": "metal", "name": {"pt": "Corrimão e barras", "en": "Handrail and bars"}, "type": "material", "kinds": ["metal", "paint", "wood"], "default": "brass"}
+ ],
+ "let": [
+  {"id": "steps", "is": "max(5, round(h / 0.175))"},
+  {"id": "e", "is": "h / steps"},
+  {"id": "dirn", "is": "side == 0 ? 1 : -1"},
+  {"id": "ro", "is": "ri + w"},
+  {"id": "da", "is": "max(sweep_a / (steps - 1), 0.24 / (ri + min(0.55, w / 2)) * 57.3)"},
+  {"id": "dw", "is": "da + 1.2"},
+  {"id": "a0", "is": "-90 - da / 2"},
+  {"id": "hr", "is": "0.92"},
+  {"id": "ae", "is": "dirn * ((steps - 1) * da + a0)"},
+  {"id": "fe", "is": "dirn > 0 ? ae + 180 : ae"}
+ ],
+ "parts": [
+  {"shape": "prism", "let": [{"id": "k", "is": "i"}], "size": ["0.05"], "points": [["(ri + 0.02) * cos(dirn * (k * da + a0))", "(ri + 0.02) * sin(dirn * (k * da + a0))"], ["(ro - 0.02) * cos(dirn * (k * da + a0))", "(ro - 0.02) * sin(dirn * (k * da + a0))", 0, "(ro - 0.02) * (1 - cos(dw / 2))"], ["(ro - 0.02) * cos(dirn * (k * da + a0) + dirn * dw)", "(ro - 0.02) * sin(dirn * (k * da + a0) + dirn * dw)"], ["(ri + 0.02) * cos(dirn * (k * da + a0) + dirn * dw)", "(ri + 0.02) * sin(dirn * (k * da + a0) + dirn * dw)"]], "at": [0, "(k + 1) * e - 0.05 + (0.05) / 2", 0], "turn": [-90, 0, 0], "count": "steps - 1", "when": "dirn > 0", "round": 0.004, "material": "tread", "levels": [0, 2]},
+  {"shape": "prism", "let": [{"id": "k", "is": "i"}], "size": ["0.05"], "points": [["(ro - 0.02) * cos(dirn * (k * da + a0))", "(ro - 0.02) * sin(dirn * (k * da + a0))"], ["(ri + 0.02) * cos(dirn * (k * da + a0))", "(ri + 0.02) * sin(dirn * (k * da + a0))"], ["(ri + 0.02) * cos(dirn * (k * da + a0) + dirn * dw)", "(ri + 0.02) * sin(dirn * (k * da + a0) + dirn * dw)"], ["(ro - 0.02) * cos(dirn * (k * da + a0) + dirn * dw)", "(ro - 0.02) * sin(dirn * (k * da + a0) + dirn * dw)", 0, "(ro - 0.02) * (1 - cos(dw / 2))"]], "at": [0, "(k + 1) * e - 0.05 + (0.05) / 2", 0], "turn": [-90, 0, 0], "count": "steps - 1", "when": "dirn < 0", "round": 0.004, "material": "tread", "levels": [0, 2]},
+  {"shape": "prism", "let": [{"id": "k", "is": "i"}], "size": ["e - 0.05"], "points": [["(ri + 0.03) * cos(dirn * (k * da + a0))", "(ri + 0.03) * sin(dirn * (k * da + a0))"], ["(ro - 0.03) * cos(dirn * (k * da + a0))", "(ro - 0.03) * sin(dirn * (k * da + a0))", 0, "(ro - 0.03) * (1 - cos(dw / 2))"], ["(ro - 0.03) * cos(dirn * (k * da + a0) + dirn * dw)", "(ro - 0.03) * sin(dirn * (k * da + a0) + dirn * dw)"], ["(ri + 0.03) * cos(dirn * (k * da + a0) + dirn * dw)", "(ri + 0.03) * sin(dirn * (k * da + a0) + dirn * dw)"]], "at": [0, "k * e + (e - 0.05) / 2", 0], "turn": [-90, 0, 0], "count": "steps - 1", "when": "dirn > 0", "material": "body", "levels": [0, 1]},
+  {"shape": "prism", "let": [{"id": "k", "is": "i"}], "size": ["e - 0.05"], "points": [["(ro - 0.03) * cos(dirn * (k * da + a0))", "(ro - 0.03) * sin(dirn * (k * da + a0))"], ["(ri + 0.03) * cos(dirn * (k * da + a0))", "(ri + 0.03) * sin(dirn * (k * da + a0))"], ["(ri + 0.03) * cos(dirn * (k * da + a0) + dirn * dw)", "(ri + 0.03) * sin(dirn * (k * da + a0) + dirn * dw)"], ["(ro - 0.03) * cos(dirn * (k * da + a0) + dirn * dw)", "(ro - 0.03) * sin(dirn * (k * da + a0) + dirn * dw)", 0, "(ro - 0.03) * (1 - cos(dw / 2))"]], "at": [0, "k * e + (e - 0.05) / 2", 0], "turn": [-90, 0, 0], "count": "steps - 1", "when": "dirn < 0", "material": "body", "levels": [0, 1]},
+  {"shape": "sheet", "size": [0.03], "points": [["(ri + 0.015) * cos(dirn * (i * da / 2 + a0))", "i * e / 2 + -0.02 + max(-i * e / 2 + 0.02, -0.12)", "-(ri + 0.015) * sin(dirn * (i * da / 2 + a0))"], ["(ri + 0.015) * cos(dirn * ((i + 1) * da / 2 + a0))", "(i + 1) * e / 2 + -0.02 + max(-i * e / 2 + 0.02, -0.12)", "-(ri + 0.015) * sin(dirn * ((i + 1) * da / 2 + a0))"], ["(ri + 0.015) * cos(dirn * ((i + 1) * da / 2 + a0))", "(i + 1) * e / 2 + e + 0.05", "-(ri + 0.015) * sin(dirn * ((i + 1) * da / 2 + a0))"], ["(ri + 0.015) * cos(dirn * (i * da / 2 + a0))", "i * e / 2 + e + 0.05", "-(ri + 0.015) * sin(dirn * (i * da / 2 + a0))"]], "at": [0, 0, 0], "flat": true, "count": "(steps - 1) * 2", "material": "body", "levels": [0, 2]},
+  {"shape": "sheet", "size": [0.03], "points": [["(ro - 0.015) * cos(dirn * (i * da / 2 + a0))", "i * e / 2 + -0.02 + max(-i * e / 2 + 0.02, -0.12)", "-(ro - 0.015) * sin(dirn * (i * da / 2 + a0))"], ["(ro - 0.015) * cos(dirn * ((i + 1) * da / 2 + a0))", "(i + 1) * e / 2 + -0.02 + max(-i * e / 2 + 0.02, -0.12)", "-(ro - 0.015) * sin(dirn * ((i + 1) * da / 2 + a0))"], ["(ro - 0.015) * cos(dirn * ((i + 1) * da / 2 + a0))", "(i + 1) * e / 2 + e + 0.05", "-(ro - 0.015) * sin(dirn * ((i + 1) * da / 2 + a0))"], ["(ro - 0.015) * cos(dirn * (i * da / 2 + a0))", "i * e / 2 + e + 0.05", "-(ro - 0.015) * sin(dirn * (i * da / 2 + a0))"]], "at": [0, 0, 0], "flat": true, "count": "(steps - 1) * 2", "material": "body", "levels": [0, 2]},
+  {"shape": "tube", "path": [["(ri + 0.04) * cos(dirn * (i * da + a0))", "(i + 1) * e + hr", "-(ri + 0.04) * sin(dirn * (i * da + a0))"], ["(ri + 0.04) * cos(dirn * (i * da + a0 + da / 2))", "(i + 1.5) * e + hr", "-(ri + 0.04) * sin(dirn * (i * da + a0 + da / 2))"], ["(ri + 0.04) * cos(dirn * (i * da + a0 + da))", "(i + 2) * e + hr", "-(ri + 0.04) * sin(dirn * (i * da + a0 + da))"]], "at": [0, 0, 0], "radius": 0.021, "count": "steps - 1", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [["(ro - 0.04) * cos(dirn * (i * da + a0))", "(i + 1) * e + hr", "-(ro - 0.04) * sin(dirn * (i * da + a0))"], ["(ro - 0.04) * cos(dirn * (i * da + a0 + da / 2))", "(i + 1.5) * e + hr", "-(ro - 0.04) * sin(dirn * (i * da + a0 + da / 2))"], ["(ro - 0.04) * cos(dirn * (i * da + a0 + da))", "(i + 2) * e + hr", "-(ro - 0.04) * sin(dirn * (i * da + a0 + da))"]], "at": [0, 0, 0], "radius": 0.021, "count": "steps - 1", "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "a", "is": "dirn * ((floor(i / 3) + (i % 3 + 0.5) / 3) * da + a0)"}], "size": [0.0065, "hr + e * 0.5 - 0.02 + e * (i % 3 - 1) / 3", 0.0065], "at": ["(ro - 0.04) * cos(a)", "(floor(i / 3) + 1) * e", "-(ro - 0.04) * sin(a)"], "count": "fill == 0 ? (steps - 1) * 3 : 0", "hide": ["top", "bottom"], "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "a", "is": "dirn * ((i + 0.5) * da + a0)"}], "size": [0.0065, "hr + e * 0.5 - 0.02", 0.0065], "at": ["(ri + 0.04) * cos(a)", "(i + 1) * e", "-(ri + 0.04) * sin(a)"], "count": "fill == 0 ? steps - 1 : 0", "hide": ["top", "bottom"], "material": "metal", "levels": [0, 0]},
+  {"shape": "sheet", "size": [0.012], "points": [["(ro - 0.04) * cos(dirn * (i * da / 2 + a0))", "i * e / 2 + e + 0.1", "-(ro - 0.04) * sin(dirn * (i * da / 2 + a0))"], ["(ro - 0.04) * cos(dirn * ((i + 1) * da / 2 + a0))", "(i + 1) * e / 2 + e + 0.1", "-(ro - 0.04) * sin(dirn * ((i + 1) * da / 2 + a0))"], ["(ro - 0.04) * cos(dirn * ((i + 1) * da / 2 + a0))", "(i + 1) * e / 2 + e + hr - 0.02", "-(ro - 0.04) * sin(dirn * ((i + 1) * da / 2 + a0))"], ["(ro - 0.04) * cos(dirn * (i * da / 2 + a0))", "i * e / 2 + e + hr - 0.02", "-(ro - 0.04) * sin(dirn * (i * da / 2 + a0))"]], "at": [0, 0, 0], "flat": true, "count": "(steps - 1) * 2", "material": "glass", "levels": [0, 2], "when": "fill == 1"},
+  {"shape": "sheet", "size": [0.012], "points": [["(ri + 0.04) * cos(dirn * (i * da / 2 + a0))", "i * e / 2 + e + 0.1", "-(ri + 0.04) * sin(dirn * (i * da / 2 + a0))"], ["(ri + 0.04) * cos(dirn * ((i + 1) * da / 2 + a0))", "(i + 1) * e / 2 + e + 0.1", "-(ri + 0.04) * sin(dirn * ((i + 1) * da / 2 + a0))"], ["(ri + 0.04) * cos(dirn * ((i + 1) * da / 2 + a0))", "(i + 1) * e / 2 + e + hr - 0.02", "-(ri + 0.04) * sin(dirn * ((i + 1) * da / 2 + a0))"], ["(ri + 0.04) * cos(dirn * (i * da / 2 + a0))", "i * e / 2 + e + hr - 0.02", "-(ri + 0.04) * sin(dirn * (i * da / 2 + a0))"]], "at": [0, 0, 0], "flat": true, "count": "(steps - 1) * 2", "material": "glass", "levels": [0, 2], "when": "fill == 1"}
+ ],
+ "anchors": [
+  {"id": "bottom", "kind": "walk", "at": [0, 0, "ri + w / 2"], "face": "dirn * 90"},
+  {"id": "top", "kind": "walk", "at": ["(ri + w / 2) * cos(ae) + 0.4 * sin(fe)", "h", "-(ri + w / 2) * sin(ae) + 0.4 * cos(fe)"], "face": "fe"}
+ ],
+ "facts": [
+  {"id": "steps", "name": {"pt": "Degraus", "en": "Steps"}, "is": "steps", "unit": "count"},
+  {"id": "rise", "name": {"pt": "Espelho", "en": "Riser"}, "is": "e", "unit": "m"},
+  {"id": "going", "name": {"pt": "Piso a 55 cm da borda interna", "en": "Going 55 cm from the inside"}, "is": "(ri + min(0.55, w / 2)) * da * 0.01745", "unit": "m"}
+ ]
+}

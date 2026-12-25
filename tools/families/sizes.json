@@ -664,5 +664,134 @@
 "2,20 m, treliça em cima"
 ]
 ]
+},
+"build.stairs": {
+"stair_l": [
+[
+{
+"h": 1.6,
+"lx": 1.8,
+"lz": 1.8
+},
+"vence 1,60 m"
+],
+[
+{
+"structure": "strings",
+"body": "iron_black"
+},
+"vigas de aço"
+],
+[
+{},
+"vence 2,88 m, como vem"
+],
+[
+{
+"side": "left",
+"rail": "inner"
+},
+"para a esquerda"
+],
+[
+{
+"lx": 5,
+"lz": 2.2
+},
+"quase toda para o lado"
+],
+[
+{
+"h": 4.5,
+"w": 1.8,
+"lx": 5,
+"lz": 5
+},
+"vence 4,50 m, 1,80 m de largura"
+]
+],
+"stair_spiral": [
+[
+{
+"w": 1.2,
+"h": 2
+},
+"1,20 m, vence 2,00 m"
+],
+[
+{
+"face": "plate",
+"tread": "steel_tread"
+},
+"chapa dobrada"
+],
+[
+{},
+"1,60 m, como vem"
+],
+[
+{
+"side": "right",
+"tread": "granite_grey"
+},
+"para a direita"
+],
+[
+{
+"w": 2.4,
+"h": 3.2,
+"per": 16
+},
+"2,40 m"
+],
+[
+{
+"w": 3,
+"h": 5
+},
+"3,00 m, vence 5,00 m"
+]
+],
+"ramp_return": [
+[
+{
+"h": 0.4,
+"l": 4
+},
+"vence 0,40 m"
+],
+[
+{
+"h": 0.8,
+"l": 6.5
+},
+"vence 0,80 m"
+],
+[
+{},
+"vence 1,10 m, como vem"
+],
+[
+{
+"side": "left",
+"rail": "none"
+},
+"sem corrimão"
+],
+[
+{
+"h": 1.8,
+"l": 10
+},
+"vence 1,80 m, mais lances"
+],
+[
+{
+"h": 2.4,
+"w": 2
+},
+"vence 2,40 m, faixa de 2 m"
+]
+]
 }
 }

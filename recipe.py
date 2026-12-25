@@ -219,7 +219,7 @@ def build(recipe, chosen=None, seed=0, extra=None, which="parts", today=False):
             for k in ("radius", "bend", "sag", "thick", "sweep", "taper", "bow", "crown", "seam"):
                 if k in p:
                     made[k] = f(p[k])
-            for k in ("moves", "today", "picture", "section", "grain", "hide", "joined", "fit"):
+            for k in ("moves", "today", "picture", "section", "grain", "hide", "joined", "fit", "flat"):
                 if k in p:
                     made[k] = p[k]
             if "moves" in p:
@@ -255,7 +255,7 @@ def details(recipe, chosen=None, seed=0, extra=None):
     out = dict(box=[f(v) for v in recipe["box"]], below=f(recipe.get("below", 0)), clear={k: f(v) for k, v in recipe.get("clear", {}).items()})
     if "cut" in recipe:
         out["cut"] = {k: f(v) for k, v in recipe["cut"].items()}
-    out["moving"] = [dict(id=m["id"], index=int(h["i"]), of=int(h["n"]), kind=m["kind"], axis=row(m["axis"], h), at=row(m.get("at", [0, 0, 0]), h), open=f(m["open"], h), seconds=f(m["seconds"], h), **{k: f(m[k], h) for k in ("start", "span", "width") if k in m}, **({"path": [row(q, h) for q in m["path"]]} if "path" in m else {})) for m, h in many(recipe.get("moving", []), "each") if f(m.get("when", 1), h)]
+    out["moving"] = [dict(id=m["id"], index=int(h["i"]), of=int(h["n"]), kind=m["kind"], axis=row(m["axis"], h), at=row(m.get("at", [0, 0, 0]), h), open=f(m["open"], h), seconds=f(m["seconds"], h), **{k: f(m[k], h) for k in ("start", "span", "width") if k in m}, **{k: m[k] for k in ("loop", "level", "on") if k in m}, **({"path": [row(q, h) for q in m["path"]]} if "path" in m else {})) for m, h in many(recipe.get("moving", []), "each") if f(m.get("when", 1), h)]
     out["lights"] = [dict(at=row(l["at"], h), lumens=f(l["lumens"], h), kelvin=f(l["kelvin"], h), cone=f(l.get("cone", 360), h), turn=row(l.get("turn", [0, 0, 0]), h)) for l, h in many(recipe.get("lights", []), "count") if f(l.get("when", 1), h)]
     out["anchors"] = [dict(id=a["id"], kind=a["kind"], at=row(a["at"], h), face=f(a.get("face", 0), h)) for a, h in many(recipe.get("anchors", []), "count") if f(a.get("when", 1), h)]
     out["facts"] = [dict(id=x["id"], value=f(x["is"]), unit=x.get("unit", "")) for x in recipe.get("facts", []) if f(x.get("when", 1))]
@@ -390,6 +390,14 @@ def corners(p):
     elif kind == "tube":  # a round, square or flat bar along a path
         r = max([p.get("radius", 0)] + [abs(v) for q in p.get("points", []) for v in q[:2]])
         middle, local = at, [(x + dx * r, y + dy * r, z + dz * r) for x, y, z in p["path"] for dx in (-1, 1) for dy in (-1, 1) for dz in (-1, 1)]
+    elif kind == "sheet" and p.get("flat"):  # a plain panel between four corners: its own thickness counts
+        a, b, c, d = p["points"]
+        middle, local = at, []
+        less = lambda q, o: [x - y for x, y in zip(q, o)]
+        for corner, u, w in ((a, less(b, a), less(d, a)), (b, less(b, a), less(c, b)), (c, less(c, d), less(c, b)), (d, less(c, d), less(d, a))):
+            across = [w[1] * u[2] - w[2] * u[1], w[2] * u[0] - w[0] * u[2], w[0] * u[1] - w[1] * u[0]]
+            long = math.sqrt(sum(v * v for v in across)) or 1.0
+            local += [tuple(q + v / long * way * p.get("thick", s[0]) / 2 for q, v in zip(corner, across)) for way in (-1, 1)]
     elif kind == "sheet":  # four corners, a sag at its middle, a thickness
         a, b, c, d = p["points"]
         middle, local = at, [tuple((a[k] * (1 - s) + b[k] * s) * (1 - t) + (d[k] * (1 - s) + c[k] * s) * t - (p.get("sag", 0) * 16 * s * (1 - s) * t * (1 - t) if k == 1 else 0) for k in range(3)) for s in (i / 6 for i in range(7)) for t in (j / 6 for j in range(7))]
@@ -445,7 +453,7 @@ def triangles(p, level=0):
         ring = len(path) > 3 and all(abs(a - b) < 1e-9 for a, b in zip(path[0], path[-1]))
         n = tube_sides(p, level)
         return 2 * n * (len(path) - 1) + (0 if ring else 2 * (n - 2))
-    return (192, 16, 2)[level] if kind == "sheet" else 2
+    return ((12, 4, 2) if p.get("flat") else (192, 16, 2))[level] if kind == "sheet" else 2
 
 
 def tube_sides(p, level=0):

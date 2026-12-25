@@ -1,0 +1,47 @@
+{
+ "id": "platform_lift",
+ "name": {"pt": "Plataforma elevatória", "en": "Platform lift"},
+ "group": "build.stairs",
+ "place": "flight",
+ "source": "ABNT NBR ISO 9386-1 e NBR 9050: plataforma de 90 cm x 1,40 m ou mais, percurso de até 2,00 m aberto, proteção de 1,10 m, 0,15 m/s",
+ "box": ["w + 0.34", "h + 1.35", "d + 0.1"],
+ "clear": {"front": 1.5, "back": 1.2},
+ "over": 0.12,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Platform width"}, "type": "length", "unit": "m", "min": 0.8, "max": 1.3, "step": 0.001, "default": 0.95, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Comprimento", "en": "Platform length"}, "type": "length", "unit": "m", "min": 1.2, "max": 2, "step": 0.001, "default": 1.4, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura a vencer", "en": "Rise"}, "type": "length", "unit": "m", "min": 0.3, "max": 2, "step": 0.001, "default": 1.2, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "glass_on", "name": {"pt": "Laterais de vidro", "en": "Glass sides"}, "type": "switch", "default": true},
+  {"id": "metal", "name": {"pt": "Estrutura", "en": "Frame"}, "type": "material", "kinds": ["metal", "paint", "wood"], "default": "alu_white"}
+ ],
+ "parts": [
+  {"shape": "box", "size": [0.24, "h + 1.3", 0.5], "at": ["w / 2 + 0.05", 0, 0], "round": 0.012, "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w + 0.02", 0.06, "d"], "at": [-0.08, 0.02, 0], "round": 0.004, "moves": "deck", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.06", 0.004, "d - 0.04"], "at": [-0.08, 0.08, 0], "moves": "deck", "material": "steel_tread", "levels": [0, 2]},
+  {"shape": "box", "size": [0.035, 1.1, 0.035], "at": ["-0.08 + (i % 2 == 0 ? -1 : 1) * (w / 2 - 0.02)", 0.08, "(i < 2 ? -1 : 1) * (d / 2 - 0.03)"], "count": 4, "round": 0.003, "grain": "y", "moves": "deck", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.035, 0.035, "d - 0.095"], "at": ["-0.08 + (i % 2 == 0 ? -1 : 1) * (w / 2 - 0.02)", "i < 2 ? 1.145 : 0.12", 0], "count": 4, "round": 0.003, "moves": "deck", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.008, 0.98, "d - 0.1"], "at": ["-0.08 + (i == 0 ? -1 : 1) * (w / 2 - 0.02)", 0.155, 0], "count": "glass_on ? 2 : 0", "moves": "deck", "material": "glass", "levels": [0, 2]},
+  {"shape": "box", "size": [0.015, 0.98, "d - 0.1"], "at": ["-0.08 + (i == 0 ? -1 : 1) * (w / 2 - 0.02)", 0.155, 0], "count": "glass_on ? 0 : 2", "moves": "deck", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.08", 0.03, 0.03], "at": [-0.08, "i == 0 ? 0.2 : 1.12", "d / 2 - 0.03"], "count": 2, "round": 0.003, "moves": "gate", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.1", 0.9, 0.008], "at": [-0.08, 0.225, "d / 2 - 0.03"], "moves": "gate", "material": "glass", "levels": [0, 2]},
+  {"shape": "box", "size": [0.03, 0.95, 0.03], "at": ["-0.08 + (i == 0 ? -1 : 1) * (w / 2 - 0.055)", 0.2, "d / 2 - 0.03"], "count": 2, "round": 0.003, "moves": "gate", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.06", 0.006, 0.18], "at": [-0.08, 0.03, "d / 2 + 0.06"], "moves": "deck", "turn": [20, 0, 0], "material": "steel_tread", "levels": [0, 1]},
+  {"shape": "box", "size": [0.05, 0.14, 0.22], "at": ["w / 2 - 0.1", 0.98, 0.12], "round": 0.006, "moves": "deck", "material": "lacquer_black", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.018, 0.012, 0.018], "at": ["w / 2 - 0.128", "1.05", "0.06 + 0.055 * i"], "count": 3, "pick": "i", "turn": [0, 0, 90], "moves": "deck", "material": ["safety_green", "signal_white", "safety_red"], "levels": [0, 0]},
+  {"shape": "box", "size": [0.03, 0.16, 0.09], "at": ["w / 2 + 0.05", "1.0", 0.262], "round": 0.004, "turn": [0, 90, 0], "material": "lacquer_black", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "deck", "name": {"pt": "Plataforma", "en": "Platform"}, "say": {"pt": ["Subir", "Descer"], "en": ["Up", "Down"]}, "kind": "slide", "axis": [0, 1, 0], "each": 1, "open": "h - 0.084", "seconds": "h / 0.15"},
+  {"id": "gate", "name": {"pt": "Porteira", "en": "Gate"}, "on": "deck", "kind": "hinge", "axis": [0, 1, 0], "each": 1, "at": ["-0.08 - w / 2 + 0.04", 0, "d / 2 - 0.03"], "open": -90, "seconds": 1.2}
+ ],
+ "anchors": [
+  {"id": "bottom", "kind": "walk", "at": [-0.08, 0, "d / 2 + 0.8"], "face": 180},
+  {"id": "top", "kind": "walk", "at": [-0.08, "h", "-d / 2 - 0.45"], "face": 180},
+  {"id": "wheelchair", "kind": "stand", "at": [-0.08, 0.084, 0], "face": 180},
+  {"id": "panel", "kind": "hand", "at": ["w / 2 - 0.13", 1.05, 0.12], "face": 90}
+ ],
+ "facts": [
+  {"id": "time", "name": {"pt": "Tempo de percurso", "en": "Travel time"}, "is": "h / 0.15", "unit": "s"}
+ ]
+}

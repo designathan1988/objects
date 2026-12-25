@@ -1,0 +1,48 @@
+{
+ "id": "stair_floating",
+ "name": {"pt": "Escada flutuante", "en": "Floating stair"},
+ "group": "build.stairs",
+ "place": "flight",
+ "source": "ABNT NBR 9050:2020: espelho de 16 a 18 cm, piso de 28 a 32 cm, 0,63 <= piso + 2 x espelho <= 0,65 m, largura mínima de 1,20 m em rota acessível, corrimão a 0,92 e 0,70 m; degrau em balanço de 6 a 10 cm de espessura engastado 20 cm ou mais na parede; vão entre degraus de até 11 cm (NBR 14718)",
+ "box": ["w", "h + 0.94", "td"],
+ "clear": {"front": 1.2},
+ "beside": "sg",
+ "over": 0.05,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.7, "max": 1.6, "step": 0.001, "default": 1.0, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura a vencer", "en": "Rise"}, "type": "length", "unit": "m", "min": 1.2, "max": 4.5, "step": 0.001, "default": 2.88, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "l", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 1.5, "max": 9, "step": 0.001, "default": 4.4, "handle": {"axis": "z", "still": "left"}},
+  {"id": "thick", "name": {"pt": "Espessura do degrau", "en": "Tread thickness"}, "type": "length", "unit": "m", "min": 0.04, "max": 0.16, "step": 0.005, "default": 0.08},
+  {"id": "side", "name": {"pt": "Parede", "en": "Wall side"}, "type": "choice", "default": "left", "options": [{"id": "left", "name": {"pt": "À esquerda", "en": "Left"}}, {"id": "right", "name": {"pt": "À direita", "en": "Right"}}]},
+  {"id": "fill", "name": {"pt": "Guarda-corpo", "en": "Railing"}, "type": "choice", "default": "glass", "options": [{"id": "glass", "name": {"pt": "Vidro", "en": "Glass"}}, {"id": "cables", "name": {"pt": "Cabos até o teto", "en": "Cables to the ceiling"}}, {"id": "bars", "name": {"pt": "Barras", "en": "Bars"}}]},
+  {"id": "tread", "name": {"pt": "Degraus", "en": "Treads"}, "type": "material", "kinds": ["wood", "stone", "metal", "tile"], "default": "walnut_warm"},
+  {"id": "metal", "name": {"pt": "Corrimão e barras", "en": "Handrail and bars"}, "type": "material", "kinds": ["metal", "paint", "wood"], "default": "steel_brushed"}
+ ],
+ "let": [
+  {"id": "sg", "is": "side == 0 ? 1 : -1"},
+  {"id": "steps", "is": "max(4, round(h / 0.175))"},
+  {"id": "e", "is": "h / steps"},
+  {"id": "p", "is": "clamp((l) / max(1, (steps - 1)), clamp(0.63 - 2 * e, 0.28, 0.32), clamp(0.65 - 2 * e, 0.28, 0.32))"},
+  {"id": "td", "is": "(steps - 1) * p"},
+  {"id": "hr", "is": "0.92"}
+ ],
+ "parts": [
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["p + 0.03", "thick", "w"], "at": ["(0) + (0)", "(k + 1) * e - thick", "(td / 2) - (k * p + p / 2)"], "turn": [0, "90", 0], "count": "steps - 1", "round": 0.005, "grain": "z", "material": "tread", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["p - 0.06", "thick + 0.06", 0.008], "at": ["(0) + (-sg * (w / 2 - 0.004))", "(k + 1) * e - thick - 0.03", "(td / 2) - (k * p + p / 2)"], "turn": [0, "90", 0], "count": "steps - 1", "round": 0.002, "material": "metal", "levels": [0, 0]},
+  {"shape": "prism", "size": [0.012], "points": [[0.02, "e + 0.02"], ["td - 0.02", "h - e + 0.02 + e * 0.9"], ["td - 0.02", "h + hr - 0.03"], [0.02, "e + hr - 0.03"]], "at": ["(0) + (sg * (w / 2 + 0.012))", "0", "(td / 2) - (0)"], "turn": [0, "90", 0], "when": "fill == 0", "round": 0.001, "material": "glass", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.013, 0.026, 0.013], "at": ["sg * (w / 2 + 0.012)", "(i + 1) * e - thick / 2 - 0.013", "td / 2 - (i + 0.5) * p"], "count": "fill == 0 ? steps - 1 : 0", "turn": [0, 0, 90], "material": "metal", "levels": [0, 0]},
+  {"shape": "tube", "path": [["(0) + (sg * (w / 2 + 0.012))", "e + hr", "(td / 2) - (0)"], ["(0) + (sg * (w / 2 + 0.012))", "h + hr", "(td / 2) - (td)"]], "at": [0, 0, 0], "radius": 0.021, "bend": 0.05, "when": "fill != 1", "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.004, "h + hr - (floor(i / 2) + 1) * e", 0.004], "at": ["sg * (w / 2 - 0.03)", "(floor(i / 2) + 1) * e - thick", "td / 2 - (floor(i / 2) + (i % 2 + 0.5) / 2) * p"], "count": "fill == 1 ? (steps - 1) * 2 : 0", "hide": ["top", "bottom"], "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.0065, "hr + e * (i % 3 + 0.5) / 3 - 0.02", 0.0065], "at": ["sg * (w / 2 + 0.012)", "(floor(i / 3) + 1) * e - 0.03", "td / 2 - (floor(i / 3) + (i % 3 + 0.5) / 3) * p"], "count": "fill == 2 ? (steps - 1) * 3 : 0", "hide": ["top", "bottom"], "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [["(0) + (-sg * (w / 2 - 0.045))", "e + hr", "(td / 2) - (0)"], ["(0) + (-sg * (w / 2 - 0.045))", "h + hr", "(td / 2) - (td)"]], "at": [0, 0, 0], "radius": 0.021, "bend": 0.05, "material": "metal", "levels": [0, 2]}
+ ],
+ "anchors": [
+  {"id": "bottom", "kind": "walk", "at": [0, 0, "td / 2 + 0.6"], "face": 180},
+  {"id": "top", "kind": "walk", "at": [0, "h", "-td / 2 - 0.4"], "face": 180}
+ ],
+ "facts": [
+  {"id": "steps", "name": {"pt": "Degraus", "en": "Steps"}, "is": "steps", "unit": "count"},
+  {"id": "rise", "name": {"pt": "Espelho", "en": "Riser"}, "is": "e", "unit": "m"},
+  {"id": "going", "name": {"pt": "Piso", "en": "Going"}, "is": "p", "unit": "m"}
+ ]
+}

@@ -78,15 +78,21 @@ export class ObjectView {
     }); this.pose(); this.shine();
   }
   /** Puts every moving mesh where its share says. */
+  /** Where a moving thing is now: { q, p, seen }. What rides on another one (`on`) goes with it. */
+  placed(m) {
+    const share = this.shares[`${m.id}:${m.index}`] ?? this.shares[m.id] ?? 0, axis = new THREE.Vector3(...m.axis), q = new THREE.Quaternion(), p = new THREE.Vector3(); let seen = true;
+    if (m.kind === 'track' && m.level) p.copy(along(m.path, m.start + m.open * share)).sub(along(m.path, m.start)); // carried along, always upright: the steps of an escalator
+    else if (m.kind === 'track') { // both ends of a panel stay on the rail
+      const half = m.span / 2, was = along(m.path, m.start - half), end = along(m.path, m.start + half), s = m.start + m.open * share, a = along(m.path, s - half), b = along(m.path, s + half), from = end.sub(was), to = b.clone().sub(a), size = to.length(); q.setFromUnitVectors(from.clone().normalize(), size > 1e-5 ? to.normalize() : from.clone().normalize()); p.copy(a).sub(was.applyQuaternion(q)); seen = size > m.span * 0.25 }
+    else if (m.kind === 'fold') { // panels that close like a concertina, hung from the first one's edge
+      const t = m.open * share * RAD, odd = m.index % 2, turn = odd ? t : -t, edge = new THREE.Vector3(...m.at), first = m.at[0] - m.index * m.width; q.setFromAxisAngle(axis.normalize(), turn); p.set(first + m.index * m.width * Math.cos(t), edge.y, edge.z + (odd ? m.width * Math.sin(t) : 0)).sub(edge.applyQuaternion(q)) }
+    else if (m.kind === 'slide') p.copy(axis.normalize().multiplyScalar(m.open * share));
+    else { q.setFromAxisAngle(axis.normalize(), m.open * share * RAD); const at = new THREE.Vector3(...m.at); p.copy(at).sub(at.clone().applyQuaternion(q)) }
+    if (m.on) { const under = this.model.details.moving.filter(x => x.id === m.on), carrier = under[Math.floor(m.index * under.length / m.of)]; if (carrier) { const c = this.placed(carrier); p.applyQuaternion(c.q).add(c.p); q.premultiply(c.q); seen &&= c.seen } }
+    return { q, p, seen };
+  }
   pose() {
-    for (const x of this.meshes) {
-      const { moves, which } = x.userData; if (!moves) continue; const m = this.model.details.moving.find(q => q.id === moves && q.index === which); if (!m) continue; const share = this.shares[`${moves}:${which}`] ?? this.shares[moves] ?? 0, axis = new THREE.Vector3(...m.axis);
-      if (m.kind === 'track') { // both ends of a panel stay on the rail
-        const half = m.span / 2, was = along(m.path, m.start - half), end = along(m.path, m.start + half), s = m.start + m.open * share, a = along(m.path, s - half), b = along(m.path, s + half), from = end.sub(was), to = b.clone().sub(a), size = to.length(); x.quaternion.setFromUnitVectors(from.clone().normalize(), size > 1e-5 ? to.normalize() : from.clone().normalize()); x.position.copy(a).sub(was.applyQuaternion(x.quaternion)); x.visible = size > m.span * 0.25; continue }
-      if (m.kind === 'fold') { // panels that close like a concertina, hung from the first one's edge
-        const t = m.open * share * RAD, odd = m.index % 2, turn = odd ? t : -t, edge = new THREE.Vector3(...m.at), first = m.at[0] - m.index * m.width; x.quaternion.setFromAxisAngle(axis.normalize(), turn); x.position.set(first + m.index * m.width * Math.cos(t), edge.y, edge.z + (odd ? m.width * Math.sin(t) : 0)).sub(edge.applyQuaternion(x.quaternion)); continue }
-      if (m.kind === 'slide') { x.position.copy(axis.normalize().multiplyScalar(m.open * share)); x.quaternion.identity() } else { x.quaternion.setFromAxisAngle(axis.normalize(), m.open * share * RAD); const at = new THREE.Vector3(...m.at); x.position.copy(at).sub(at.clone().applyQuaternion(x.quaternion)) }
-    }
+    for (const x of this.meshes) { const { moves, which } = x.userData; if (!moves) continue; const m = this.model.details.moving.find(q => q.id === moves && q.index === which); if (!m) continue; const { q, p, seen } = this.placed(m); x.quaternion.copy(q); x.position.copy(p); x.visible = seen }
   }
   open(id, share) { this.shares[id] = share; this.pose() }
   light(on) { if (this.on === on) return; this.on = on; this.dress() }
