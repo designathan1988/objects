@@ -21,7 +21,10 @@ python studio/serve.py        opens the studio at http://localhost:8000
 | `tools/families/` | how the recipes are written, group by group: see `docs/FAMILIES.md` |
 | `tools/` | textures, materials, pictures, sheets, measures |
 | `docs/HOW_TO_ADD.md` | how to make a new object |
+| `docs/BRIEF.md` | what the owner asked for, in the owner's words |
+| `CONTINUE.md` | where the work stands and how to go on with it |
 | `sheets/phase1/` | every object as it comes, and three of each group in six sizes |
+| `tools/godot_view/` | pictures of the demo in Godot on a machine without a graphics card |
 
 ## Tests
 
@@ -31,6 +34,7 @@ python tools/extremes.py 0 4                       the same questions where seve
 node recipe.js                                     the numbers of golden.json
 node tools/test_mesh.mjs                           the mesher, on the shapes of golden.json
 node tools/test_mesh.mjs recipes 0 3               the mesher, on a third of the recipes (then 1 3 and 2 3)
+python tools/idle.py 0 3                           controls that change nothing, on a third of the objects
 node tools/levels.mjs 0 4                          near, medium and far against each other, on a quarter of the objects
 node tools/bench.mjs                               how long a rebuild takes
 node tools/test_page.mjs                           the studio, driven as a person would; needs Playwright

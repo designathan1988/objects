@@ -48,7 +48,7 @@ def species(id, en, source, sizes, leaf, colours, *, season=None, lean=15, dense
     in_leaf = f"!({shape['bare']})" if season else None
     if blooms:
         shape["bloom"] = IN_BLOOM
-    params = [H(*sizes[0]), W(*sizes[1]), BOLE(*sizes[2]), AGE(age), *given, *options, DENSE(dense, in_leaf), LEAN(0, lean), LEAF(colours[0], in_leaf), *([FLOWER(colours[2], IN_BLOOM)] if blooms else []), BARK(colours[1])]
+    params = [H(*sizes[0]), W(*sizes[1]), BOLE(*sizes[2]), AGE(age), *given, *options, DENSE(dense, in_leaf), LEAN(0, lean), LEAF(colours[0], "season == 0" if shape.get("blossom", ("", ""))[1] == "2" else in_leaf), *([FLOWER(colours[2], IN_BLOOM)] if blooms else []), BARK(colours[1])]
     return tree(id, en, source, params, spreading(leaf, **shape))
 
 

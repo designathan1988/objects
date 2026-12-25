@@ -1,7 +1,11 @@
 """What the families of objects share: short names for parameters and parts, and the pieces that many recipes repeat (wall layers, corners,
 door leaves). A family writes plain recipes; the recipe is what the studio and the game read.
 A recipe edited by hand is safe: `save` leaves it alone and says so (its `hand` field, or a content that is not what the family last wrote)."""
-import csv, fcntl, hashlib, json, os, sys
+import csv, hashlib, json, os, sys
+try:
+    import fcntl
+except ImportError:  # Windows has none: there, write one family at a time
+    fcntl = None
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -141,7 +145,8 @@ def recipe(id, en, source, box_, params, parts, let=None, pt=None, place=None, *
 
 def save(*recipes):
     lock = open(os.path.join(HERE, ".lock"), "w")
-    fcntl.flock(lock, fcntl.LOCK_EX)  # families may be written side by side
+    if fcntl:
+        fcntl.flock(lock, fcntl.LOCK_EX)  # families may be written side by side
     known = json.load(open(WRITTEN)) if os.path.exists(WRITTEN) else {}
     mark = lambda t: hashlib.sha1(t.encode()).hexdigest()[:16]
     done, kept = 0, []

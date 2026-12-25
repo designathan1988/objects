@@ -16,7 +16,7 @@
   {"id": "season", "name": {"pt": "Estação", "en": "Season"}, "type": "choice", "default": "bloom", "options": [{"id": "leaf", "name": {"pt": "Com folhas", "en": "In leaf"}}, {"id": "bloom", "name": {"pt": "Florida", "en": "In bloom"}}, {"id": "bare", "name": {"pt": "Sem folhas", "en": "Bare"}}]},
   {"id": "dense", "name": {"pt": "Folhagem", "en": "Foliage"}, "type": "ratio", "unit": "ratio", "min": 0.3, "max": 1, "step": 0.05, "default": 0.85, "when": "!(season == 2)"},
   {"id": "lean", "name": {"pt": "Inclinação", "en": "Lean"}, "type": "angle", "unit": "deg", "min": 0, "max": 15, "step": 1, "default": 0},
-  {"id": "leaf", "name": {"pt": "Folha", "en": "Leaf"}, "type": "material", "kinds": ["crown"], "default": "crown_dark", "when": "!(season == 2)"},
+  {"id": "leaf", "name": {"pt": "Folha", "en": "Leaf"}, "type": "material", "kinds": ["crown"], "default": "crown_dark", "when": "season == 0"},
   {"id": "flower", "name": {"pt": "Flor", "en": "Flower"}, "type": "material", "kinds": ["blossom"], "default": "bloom_magenta", "when": "season == 1"},
   {"id": "bark", "name": {"pt": "Casca", "en": "Bark"}, "type": "material", "kinds": ["bark"], "default": "bark_grey"}
  ],
