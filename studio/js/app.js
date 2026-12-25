@@ -61,21 +61,25 @@ function choose(item) { app.chosen = item; panel.show(item); frameOf(item); grip
 function set(item, change) { const before = { ...item.values }; Object.assign(item.values, change); try { world.refresh(item) } catch (e) { item.values = before; world.refresh(item); say(`Receita: ${e.message}`); return false } const why = world.clash(item); if (why) { item.values = before; world.refresh(item); say(NO_ROOM[why]); return false } if (item === app.chosen) { panel.sync(); frameOf(item) } after(); return true }
 const NO_ROOM = { wall: 'Não cabe: encosta na parede', opening: 'Não cabe: encosta em outra janela', object: 'Não cabe: encosta em outro objeto', floor: 'Fora do piso' };
 const snapped = (v, free) => free || !app.snap ? Math.round(v * 1000) / 1000 : Math.round(Math.round(v / app.snap) * app.snap * 1000) / 1000;
+/** Built once, then moved from place to place until there is room. */
+function fit(plan, poses) {
+  const i = world.put(plan, true);
+  for (const pose of poses(i)) { Object.assign(i, pose); if (i.wall === null) i.y = world.heightOf(i); world.set(i); if (world.clash(i)) continue; world.upstairs = false; if (i.wall !== null) world.refresh(i); choose(i); after(); commit(); return true }
+  world.remove(i); return false;
+}
+/** Places ever further away, all round. */
+function* ring(reach, step, corner) { for (let r = 0; r < reach; r += step) for (let a = 0, by = r ? Math.min(corner, 60 / r) : 360; a < 359.9; a += by) yield [r * Math.cos(a * RAD), r * Math.sin(a * RAD)] }
+/** Places along a wall, from its middle outwards, floor by floor. */
+function* onWall(w, high) { for (const y of w.storeys ?? [0]) for (let s = 0; s < w.len / 2; s += 0.25) for (const way of s ? [1, -1] : [1]) yield { s: s * way, y: y + high } }
 async function add(id) {
   if (app.place === 'object') return go('object', id); const recipe = await library.recipe(id); if (recipe.place === 'run') return drawPath(id); const plan = { id, seed: 1 + Math.floor(Math.random() * 999) }, near = controls.target;
-  /** Built once, then moved from place to place until there is room. */
-  const attempt = (first, poses) => {
-    const i = world.put({ ...plan, ...first }, true);
-    for (const pose of poses(i)) { Object.assign(i, pose); if (i.wall === null) i.y = world.heightOf(i); world.set(i); if (world.clash(i)) continue; world.upstairs = false; if (i.wall !== null) world.refresh(i); choose(i); after(); commit(); return true }
-    world.remove(i); return false;
-  };
-  const along = function* (w, high) { for (const y of w.storeys ?? [0]) for (let s = 0; s < w.len / 2; s += 0.25) for (const way of s ? [1, -1] : [1]) yield { s: s * way, y: y + high } };
-  if (recipe.place === 'opening') { for (const w of [...world.walls].sort((a, b) => b.group.visible - a.group.visible)) if (attempt({ wall: w.index }, () => along(w, 0))) return; return say('Não há parede livre para mais uma janela') }
+  const attempt = (first, poses) => fit({ ...plan, ...first }, poses);
+  if (recipe.place === 'opening') { for (const w of [...world.walls].sort((a, b) => b.group.visible - a.group.visible)) if (attempt({ wall: w.index }, () => onWall(w, 0))) return; return say('Não há parede livre para mais uma janela') }
   if (world.hangs({ recipe })) { // on the wall one is looking at, at the height such a thing is usually hung
     const e = stage.camera.position, seen = w => ((e.x - w.at[0]) * Math.sin(w.turn * RAD) + (e.z - w.at[2]) * Math.cos(w.turn * RAD)) * world.hangs({ recipe }) > 0;
-    for (const w of world.walls.filter(w => w.group.visible && seen(w)).sort((a, b) => b.len - a.len)) if (attempt({ wall: w.index }, i => along(w, world.mountOf(i)))) return; return say('Não há parede livre para isto');
+    for (const w of world.walls.filter(w => w.group.visible && seen(w)).sort((a, b) => b.len - a.len)) if (attempt({ wall: w.index }, i => onWall(w, world.mountOf(i)))) return; return say('Não há parede livre para isto');
   }
-  const ring = function* (reach, step, corner) { for (let r = 0; r < reach; r += step) for (let a = 0, by = r ? Math.min(corner, 60 / r) : 360; a < 359.9; a += by) yield [r * Math.cos(a * RAD), r * Math.sin(a * RAD)] }, away = t => Math.hypot(t.item.at[0] - near.x, t.item.at[1] - near.z);
+  const away = t => Math.hypot(t.item.at[0] - near.x, t.item.at[1] - near.z);
   if (world.small({ recipe })) for (const t of world.tops().sort((a, b) => away(a) - away(b))) { // on the nearest table that has room
     const onTop = function* (i) { const high = i.view.model.bounds[1]; for (const [x, z] of ring(Math.max(t.hx, t.hz), 0.15, 45)) { if (Math.abs(x) + high[0] > t.hx + 0.03 || Math.abs(z) + high[2] > t.hz + 0.03) continue; const p = t.item.view.group.localToWorld(new THREE.Vector3(x, 0, z)); if (world.carrier(i, [p.x, p.z])?.item === t.item) yield { at: [p.x, p.z] } } };
     if (attempt({ at: t.item.at, turn: t.item.turn }, onTop)) return;
@@ -96,7 +100,15 @@ async function scene(what) {
 }
 function remove(item) { if (app.place === 'object') return; world.remove(item); choose(null); after(); commit() }
 function copy(item) { app.clip = world.save()[world.items.indexOf(item)]; say('Copiado. Ctrl+V cola em qualquer cena') }
-async function paste(plan = app.clip) { if (!plan || app.place === 'object') return say(plan ? 'Abra uma cena para colar' : 'Nada copiado'); await library.recipe(plan.id); const recipe = library.recipes.get(plan.id); for (let k = 1; k < 30; k++) { const p = structuredClone(plan); if (recipe.place === 'run') p.path = (p.path ?? [[0, 0], [2, 0]]).map(([x, z]) => [x + k * 0.5, z + k * 0.5]); else if (recipe.place === 'opening' || world.hangs({ recipe })) { p.wall = Math.min(p.wall ?? 0, world.walls.length - 1); p.s = (p.s ?? 0) + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 0.5 } else p.at = [p.at[0] + Math.cos(k * 1.1) * 0.35 * k, p.at[1] + Math.sin(k * 1.1) * 0.35 * k].map(v => snapped(v)); const i = world.put(p); if (!world.clash(i)) { choose(i); after(); commit(); return } world.remove(i) } say('Não há lugar livre para a cópia') }
+async function paste(plan = app.clip) {
+  if (!plan || app.place === 'object') return say(plan ? 'Abra uma cena para colar' : 'Nada copiado'); const recipe = await library.recipe(plan.id), p = structuredClone(plan), full = () => say('Não há lugar livre para a cópia');
+  if (recipe.place === 'run') { for (let k = 1; k < 30; k++) { const i = world.put({ ...p, path: (p.path ?? [[0, 0], [2, 0]]).map(([x, z]) => [x + k * 0.5, z + k * 0.5]) }); if (!world.clash(i)) { choose(i); after(); return commit() } world.remove(i) } return full() }
+  if (recipe.place === 'opening' || world.hangs({ recipe })) { // beside it, then on the other floors, then on the other walls
+    const own = world.walls[Math.min(p.wall ?? 0, world.walls.length - 1)], y = p.y ?? 0, high = y - Math.max(0, ...(own.storeys ?? [0]).filter(f => f <= y + 0.01)), beside = function* () { for (let k = 1; k < 60; k++) yield { s: (p.s ?? 0) + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 0.25, y } };
+    return [own, ...world.walls.filter(w => w !== own)].some(w => fit({ ...p, wall: w.index }, function* () { if (w === own) yield* beside(); yield* onWall(w, high) })) || full();
+  }
+  return fit(p, function* () { for (const more of [0, 90]) for (const [x, z] of ring(17, 0.25, 30)) if (x || z) yield { at: [snapped(p.at[0] + x), snapped(p.at[1] + z)], turn: ((p.turn ?? 0) + more) % 360 } }) || full();
+}
 function turn(item, by) { if (item.wall !== null || item.path) return; const was = item.turn, riders = world.riders(item); for (let k = 1; k <= 24; k++) { item.turn = (was + by * k + 360) % 360; world.set(item); world.carry(item, riders); if (!world.clash(item) && !riders.some(q => world.clash(q.item))) { frameOf(item); after(); commit(); return } } item.turn = was; world.set(item); world.carry(item, riders); say(NO_ROOM.object) }
 /** Opens or shuts, in the time the recipe says. */
 function swing(item, id, to) { const m = item.view.model.details.moving.find(x => `${x.id}:${x.index}` === id || x.id === id), key = `${world.items.indexOf(item)}|${m?.loop ? m.id : id}`; if (m?.loop) { if (app.moving.delete(key)) { commit(); panel.sync(); return } app.moving.set(key, { item, id: m.id, loop: true, from: item.shares[m.id] ?? 0, start: performance.now(), ms: m.seconds * 1000 }); return } app.moving.set(`${world.items.indexOf(item)}|${id}`, { item, id, from: item.shares[id] ?? item.shares[id.split(':')[0]] ?? 0, to, start: performance.now(), ms: (m?.seconds ?? 0.6) * 1000 }) }
