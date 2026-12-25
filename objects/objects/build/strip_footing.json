@@ -1,0 +1,33 @@
+{
+ "id": "strip_footing",
+ "name": {"pt": "Sapata corrida", "en": "Strip footing"},
+ "group": "build.structure",
+ "place": "structure",
+ "source": "ABNT NBR 6118: sapata corrida de 40 cm a 1,00 m sob parede; alvenaria de embasamento em bloco cheio",
+ "box": ["w", "h", "d"],
+ "mount": "-(h)",
+ "over": 0.21,
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.8, "max": 12, "step": 0.001, "default": 3, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.35, "max": 1.6, "step": 0.001, "default": 0.6, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.4, "max": 2.5, "step": 0.001, "default": 0.9, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "pad", "name": {"pt": "Altura da sapata", "en": "Pad height"}, "type": "length", "unit": "m", "min": 0.15, "max": 0.6, "step": 0.005, "default": 0.25},
+  {"id": "t", "name": {"pt": "Espessura da parede", "en": "Wall thickness"}, "type": "length", "unit": "m", "min": 0.1, "max": 0.5, "step": 0.005, "default": 0.2},
+  {"id": "bars", "name": {"pt": "Ferros na ponta", "en": "Bars at the ends"}, "type": "switch", "default": true},
+  {"id": "body", "name": {"pt": "Sapata", "en": "Footing"}, "type": "material", "kinds": ["stone", "wall", "masonry"], "default": "concrete_fair"},
+  {"id": "wall_m", "name": {"pt": "Embasamento", "en": "Stem wall"}, "type": "material", "kinds": ["masonry", "wall", "stone"], "default": "block_grey"}
+ ],
+ "let": [
+  {"id": "hp", "is": "min(pad, h - 0.25)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", 0.05, "d"], "at": [0, 0, 0], "round": 0.003, "material": "concrete_dark", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", "hp", "d - 0.1"], "at": [0, 0.05, 0], "round": 0.012, "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", "h - hp - 0.17", "min(t, d - 0.12)"], "at": [0, "0.05 + hp", 0], "joined": true, "material": "wall_m", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.12, "min(t, d - 0.12) + 0.004"], "at": [0, "h - 0.12", 0], "round": 0.006, "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.006, 0.3, 0.006], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 + 0.05)", "0.05 + hp * 0.3 - 0.15", "(i < 2 ? -1 : 1) * (d / 2 - 0.12)"], "count": 4, "when": "bars", "turn": [0, 0, 90], "material": "bark", "levels": [0, 1]}
+ ],
+ "facts": [
+  {"id": "volume", "name": {"pt": "Volume de concreto", "en": "Concrete volume"}, "is": "w * (d - 0.1) * hp", "unit": "m3"}
+ ]
+}

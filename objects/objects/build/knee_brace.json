@@ -1,0 +1,32 @@
+{
+ "id": "knee_brace",
+ "name": {"pt": "Mão-francesa", "en": "Knee brace"},
+ "group": "build.structure",
+ "place": "structure",
+ "source": "Medidas de mercado: mão-francesa de 30 a 90 cm a 45 graus, peças de 6 a 12 cm, para beiral, prateleira e marquise leve",
+ "box": ["w", "h", "d"],
+ "against": "outside",
+ "mount": 1.8,
+ "over": 0.02,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura das peças", "en": "Member width"}, "type": "length", "unit": "m", "min": 0.03, "max": 0.25, "step": 0.001, "default": 0.08, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Avanço", "en": "Projection"}, "type": "length", "unit": "m", "min": 0.15, "max": 2, "step": 0.001, "default": 0.6, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.15, "max": 2.5, "step": 0.001, "default": 0.7, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "form", "name": {"pt": "Escora", "en": "Brace"}, "type": "choice", "default": "curved", "options": [{"id": "straight", "name": {"pt": "Reta", "en": "Straight"}}, {"id": "curved", "name": {"pt": "Curva", "en": "Curved"}}, {"id": "steel", "name": {"pt": "Aço em L", "en": "Steel angle"}}]},
+  {"id": "tip", "name": {"pt": "Ponta", "en": "End"}, "type": "choice", "default": "round", "options": [{"id": "plain", "name": {"pt": "Reta", "en": "Plain"}}, {"id": "round", "name": {"pt": "Boleada", "en": "Rounded"}}]},
+  {"id": "wood", "name": {"pt": "Material", "en": "Material"}, "type": "material", "kinds": ["wood", "metal", "paint"], "default": "oak_natural"}
+ ],
+ "let": [
+  {"id": "bt", "is": "form == 2 ? clamp(w * 0.2, 0.006, 0.02) : clamp(w, 0.03, min(d, h) * 0.25)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", "h", "bt"], "at": [0, 0, "-d / 2 + bt / 2"], "round": 0.003, "grain": "y", "material": "wood", "levels": [0, 2]},
+  {"shape": "prism", "size": ["w"], "points": [["-d / 2 + bt", "h - bt"], ["d / 2", "h - bt", "tip == 1 ? bt * 0.7 : 0"], ["d / 2", "h"], ["-d / 2 + bt", "h"]], "at": [0, 0, 0], "turn": [0, -90, 0], "grain": "z", "material": "wood", "levels": [0, 2]},
+  {"shape": "prism", "size": ["w * 0.8"], "points": [["-d / 2 + bt * 0.9", "h * 0.1", 0, "form == 1 ? min(d, h) * 0.1 : 0"], ["d / 2 - bt * 0.6", "h - bt * 0.99"], ["d / 2 - bt * 2", "h - bt * 0.99", 0, "form == 1 ? -min(d, h) * 0.1 : 0"], ["-d / 2 + bt * 0.9", "h * 0.1 + bt * 1.3"]], "at": [0, 0, 0], "turn": [0, -90, 0], "when": "form < 2", "grain": "z", "material": "wood", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, "h * 0.12", "-d / 2 + bt"], [0, "h - bt * 0.6", "d / 2 - bt * 1.5"]], "at": [0, 0, 0], "radius": "bt * 0.35", "section": "square", "when": "form == 2", "material": "wood", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["min(0.012, w * 0.2)", 0.01, "min(0.012, w * 0.2)"], "at": [0, "h * (i == 0 ? 0.06 : 0.6)", "-d / 2 + bt + 0.003"], "count": 2, "turn": [90, 0, 0], "material": "iron_black", "levels": [0, 0]}
+ ],
+ "facts": [
+  {"id": "ang", "name": {"pt": "Ângulo da escora", "en": "Brace angle"}, "is": "atan2(h, d)", "unit": "deg"}
+ ]
+}

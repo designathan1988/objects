@@ -1,0 +1,32 @@
+{
+ "id": "column",
+ "name": {"pt": "Coluna circular", "en": "Round column"},
+ "group": "build.structure",
+ "place": "structure",
+ "source": "ABNT NBR 6118: pilar com 360 cm2 de seção ou mais e lado de 19 cm ou mais (14 cm com coeficiente extra); diâmetro usual de 25 a 60 cm",
+ "box": ["cw", "h", "cw"],
+ "params": [
+  {"id": "w", "name": {"pt": "Diâmetro", "en": "Diameter"}, "type": "length", "unit": "m", "min": 0.2, "max": 1.5, "step": 0.001, "default": 0.4, "handle": {"axis": "r", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1, "max": 12, "step": 0.001, "default": 3, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "base", "name": {"pt": "Altura da base (0 = sem)", "en": "Base height (0 = none)"}, "type": "length", "unit": "m", "min": 0, "max": 1, "step": 0.05, "default": 0},
+  {"id": "cap", "name": {"pt": "Capitel", "en": "Capital"}, "type": "choice", "default": "none", "options": [{"id": "none", "name": {"pt": "Sem", "en": "None"}}, {"id": "drop", "name": {"pt": "Engrossado", "en": "Drop"}}, {"id": "mushroom", "name": {"pt": "Cogumelo", "en": "Mushroom"}}]},
+  {"id": "body", "name": {"pt": "Fuste", "en": "Shaft"}, "type": "material", "kinds": ["stone", "wall", "metal", "wood"], "default": "concrete_fair"},
+  {"id": "foot", "name": {"pt": "Base", "en": "Base"}, "type": "material", "kinds": ["stone", "metal", "wood"], "default": "granite_grey", "when": "base > 0"}
+ ],
+ "let": [
+  {"id": "hc", "is": "min(0.5 + w * 0.3, h * 0.4)"},
+  {"id": "cw", "is": "cap == 0 ? w + (base > 0.02 ? 0.06 : 0) : cap == 1 ? w + 0.3 : w * 2.2"}
+ ],
+ "parts": [
+  {"shape": "cyl", "size": ["w / 2", "h", "w / 2"], "at": [0, 0, 0], "grain": "y", "material": "body", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["w / 2 + 0.03", "base", "w / 2 + 0.03"], "at": [0, 0, 0], "when": "base > 0.02", "round": 0.012, "material": "foot", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["w / 2 - 0.01", 0], ["w / 2", 0], ["cw / 2", "hc - 0.06"], ["cw / 2", "hc"], ["w / 2 - 0.01", "hc"]], "at": [0, "h - hc", 0], "when": "cap == 2", "material": "body", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["cw / 2", 0.12, "cw / 2"], "at": [0, "h - 0.12", 0], "when": "cap == 1", "round": 0.012, "material": "body", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "volume", "name": {"pt": "Volume de concreto", "en": "Concrete volume"}, "is": "pi * w * w / 4 * h", "unit": "m3"}
+ ],
+ "anchors": [
+  {"id": "top", "kind": "surface", "at": [0, "h", 0], "face": 0}
+ ]
+}

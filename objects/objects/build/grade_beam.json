@@ -1,0 +1,33 @@
+{
+ "id": "grade_beam",
+ "name": {"pt": "Baldrame", "en": "Grade beam"},
+ "group": "build.structure",
+ "place": "structure",
+ "source": "ABNT NBR 6118: viga baldrame de 15 a 30 cm por 30 a 60 cm sobre estacas ou sapatas a cada 2 a 4 m, topo impermeabilizado",
+ "box": ["w", "h", "d"],
+ "mount": "-(h - 0.05)",
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 1, "max": 12, "step": 0.001, "default": 4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.4, "max": 2, "step": 0.001, "default": 0.8, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.14, "max": 0.6, "step": 0.001, "default": 0.25, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "tall", "name": {"pt": "Altura da viga", "en": "Beam height"}, "type": "length", "unit": "m", "min": 0.2, "max": 1, "step": 0.01, "default": 0.4},
+  {"id": "gap", "name": {"pt": "Distância entre apoios", "en": "Support spacing"}, "type": "length", "unit": "m", "min": 1, "max": 4, "step": 0.1, "default": 2.5},
+  {"id": "seal", "name": {"pt": "Topo impermeabilizado", "en": "Waterproofed top"}, "type": "switch", "default": true},
+  {"id": "body", "name": {"pt": "Material", "en": "Material"}, "type": "material", "kinds": ["stone", "wall", "masonry"], "default": "concrete_fair"}
+ ],
+ "let": [
+  {"id": "tl", "is": "min(tall, h - 0.12)"},
+  {"id": "ns", "is": "max(2, round(w / gap) + 1)"},
+  {"id": "rp", "is": "max(0.06, d * 0.44)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", "tl", "d"], "at": [0, "h - tl", 0], "round": 0.012, "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.004", 0.004, "d + 0.006"], "at": [0, "h - 0.003", 0], "when": "seal", "hide": ["bottom"], "material": "lacquer_black", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.004", 0.12, 0.003], "at": [0, "h - 0.12", "(i == 0 ? -1 : 1) * (d / 2 + 0.0015)"], "count": "seal ? 2 : 0", "hide": ["left", "right"], "material": "lacquer_black", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["rp", "h - tl", "rp"], "at": ["-w / 2 + rp + 0.05 + (w - 2 * rp - 0.1) * i / (ns - 1)", 0, 0], "count": "ns", "hide": ["top"], "material": "body", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "volume", "name": {"pt": "Volume de concreto", "en": "Concrete volume"}, "is": "w * d * tl", "unit": "m3"},
+  {"id": "supports", "name": {"pt": "Apoios", "en": "Supports"}, "is": "ns", "unit": "count"}
+ ]
+}

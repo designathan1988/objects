@@ -1,0 +1,33 @@
+{
+ "id": "core",
+ "name": {"pt": "Núcleo estrutural", "en": "Core"},
+ "group": "build.structure",
+ "place": "structure",
+ "source": "ABNT NBR 6118: núcleo de elevador e escada com paredes de 15 a 30 cm, vão de porta de 90 cm por 2,10 m em cada andar",
+ "box": ["w", "h * floors", "d"],
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 2, "max": 12, "step": 0.001, "default": 4.5, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 2, "max": 12, "step": 0.001, "default": 3, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura de cada andar", "en": "Storey height"}, "type": "length", "unit": "m", "min": 2.5, "max": 5, "step": 0.001, "default": 3, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "floors", "name": {"pt": "Andares", "en": "Storeys"}, "type": "count", "unit": "count", "min": 1, "max": 12, "step": 1, "default": 2},
+  {"id": "t", "name": {"pt": "Espessura das paredes", "en": "Wall thickness"}, "type": "length", "unit": "m", "min": 0.12, "max": 0.5, "step": 0.005, "default": 0.2},
+  {"id": "cells", "name": {"pt": "Poços lado a lado", "en": "Shafts side by side"}, "type": "count", "unit": "count", "min": 1, "max": 4, "step": 1, "default": 2},
+  {"id": "dw", "name": {"pt": "Largura das portas", "en": "Door width"}, "type": "length", "unit": "m", "min": 0.7, "max": 2, "step": 0.05, "default": 1.0},
+  {"id": "body", "name": {"pt": "Material", "en": "Material"}, "type": "material", "kinds": ["stone", "wall", "masonry"], "default": "concrete_fair"}
+ ],
+ "let": [
+  {"id": "ht", "is": "h * floors"},
+  {"id": "cw", "is": "(w - t * (cells + 1)) / cells"},
+  {"id": "ow", "is": "min(dw, cw - 0.1)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", "ht", "t"], "at": [0, 0, "-d / 2 + t / 2"], "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["t", "ht", "d - t"], "at": ["-w / 2 + t / 2 + (w - t) * i / cells", 0, "t / 2"], "count": "cells + 1", "joined": true, "hide": ["back"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["(cw - ow) / 2", "ht", "t"], "at": ["-w / 2 + t + (cw + t) * floor(i / 2) + (i % 2 == 0 ? (cw - ow) / 4 : cw - (cw - ow) / 4)", 0, "d / 2 - t / 2"], "count": "cells * 2", "joined": true, "hide": ["left", "right"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["ow", "h - 2.14", "t"], "at": ["-w / 2 + t + (cw + t) * (i % cells) + cw / 2", "h * floor(i / cells) + 2.14", "d / 2 - t / 2"], "count": "cells * floors", "joined": true, "hide": ["left", "right"], "material": "body", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "shaft", "name": {"pt": "Largura livre do poço", "en": "Clear shaft width"}, "is": "cw", "unit": "m"},
+  {"id": "volume", "name": {"pt": "Volume de concreto", "en": "Concrete volume"}, "is": "ht * t * (2 * w + (cells + 1) * d)", "unit": "m3"}
+ ]
+}

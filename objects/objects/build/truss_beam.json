@@ -1,0 +1,41 @@
+{
+ "id": "truss_beam",
+ "name": {"pt": "Viga treliçada", "en": "Truss beam"},
+ "group": "build.structure",
+ "place": "structure",
+ "source": "ABNT NBR 8800: altura de 1/10 a 1/15 do vão, diagonais entre 40 e 60 graus",
+ "box": ["w", "h", "d"],
+ "over": "d * 0.8",
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 2, "max": 30, "step": 0.001, "default": 8, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura da viga", "en": "Beam depth"}, "type": "length", "unit": "m", "min": 0.3, "max": 3, "step": 0.001, "default": 0.8, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.05, "max": 0.3, "step": 0.001, "default": 0.1, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "pattern", "name": {"pt": "Desenho", "en": "Pattern"}, "type": "choice", "default": "warren", "options": [{"id": "warren", "name": {"pt": "Warren", "en": "Warren"}}, {"id": "pratt", "name": {"pt": "Pratt", "en": "Pratt"}}, {"id": "howe", "name": {"pt": "Howe", "en": "Howe"}}, {"id": "cross", "name": {"pt": "Em X", "en": "Crossed"}}]},
+  {"id": "panels", "name": {"pt": "Painéis (0 = automático)", "en": "Panels (0 = automatic)"}, "type": "count", "unit": "count", "min": 0, "max": 24, "step": 1, "default": 0},
+  {"id": "kind", "name": {"pt": "Perfil", "en": "Section"}, "type": "choice", "default": "square", "options": [{"id": "square", "name": {"pt": "Tubo quadrado", "en": "Square tube"}}, {"id": "round", "name": {"pt": "Tubo redondo", "en": "Round tube"}}]},
+  {"id": "metal", "name": {"pt": "Aço", "en": "Steel"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite"}
+ ],
+ "let": [
+  {"id": "rc", "is": "min(d / 2, h * 0.16)"},
+  {"id": "nr", "is": "panels >= 2 ? panels : max(2, 2 * round(w / h / 2.2))"},
+  {"id": "pc", "is": "w / nr"}
+ ],
+ "parts": [
+  {"shape": "tube", "path": [["-w / 2", "i == 0 ? rc : h - rc", 0], ["w / 2", "i == 0 ? rc : h - rc", 0]], "at": [0, 0, 0], "radius": "rc", "section": "square", "when": "kind == 0", "count": 2, "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [["-w / 2", "i == 0 ? rc : h - rc", 0], ["w / 2", "i == 0 ? rc : h - rc", 0]], "at": [0, 0, 0], "radius": "rc", "when": "kind == 1", "count": 2, "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [["(i == 0 ? -1 : 1) * (w / 2 - rc)", "rc", 0], ["(i == 0 ? -1 : 1) * (w / 2 - rc)", "h - rc", 0]], "at": [0, 0, 0], "radius": "rc * 0.8", "section": "square", "when": "kind == 0", "count": 2, "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [["(i == 0 ? -1 : 1) * (w / 2 - rc)", "rc", 0], ["(i == 0 ? -1 : 1) * (w / 2 - rc)", "h - rc", 0]], "at": [0, 0, 0], "radius": "rc * 0.8", "when": "kind == 1", "count": 2, "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "k", "is": "i"}, {"id": "lft", "is": "k < nr / 2 ? 1 : 0"}, {"id": "up", "is": "pattern == 0 || pattern == 3 ? k % 2 : pattern == 1 ? 1 - lft : lft"}, {"id": "xa", "is": "-w / 2 + pc * k"}, {"id": "xb", "is": "xa + pc"}, {"id": "ya", "is": "up ? rc : h - rc"}], "path": [["xa", "ya", 0], ["xb", "h - ya", 0]], "at": [0, 0, 0], "radius": "rc * 0.62", "section": "square", "when": "kind == 0", "count": "nr", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "k", "is": "i"}, {"id": "lft", "is": "k < nr / 2 ? 1 : 0"}, {"id": "up", "is": "pattern == 0 || pattern == 3 ? k % 2 : pattern == 1 ? 1 - lft : lft"}, {"id": "xa", "is": "-w / 2 + pc * k"}, {"id": "xb", "is": "xa + pc"}, {"id": "ya", "is": "up ? rc : h - rc"}], "path": [["xa", "ya", 0], ["xb", "h - ya", 0]], "at": [0, 0, 0], "radius": "rc * 0.62", "when": "kind == 1", "count": "nr", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "k", "is": "i"}], "path": [["-w / 2 + pc * k", "k % 2 ? h - rc : rc", 0], ["-w / 2 + pc * (k + 1)", "k % 2 ? rc : h - rc", 0]], "at": [0, 0, 0], "radius": "rc * 0.62", "section": "square", "when": "kind == 0", "count": "pattern == 3 ? nr : 0", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "k", "is": "i"}], "path": [["-w / 2 + pc * k", "k % 2 ? h - rc : rc", 0], ["-w / 2 + pc * (k + 1)", "k % 2 ? rc : h - rc", 0]], "at": [0, 0, 0], "radius": "rc * 0.62", "when": "kind == 1", "count": "pattern == 3 ? nr : 0", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [["-w / 2 + pc * (i + 1)", "rc", 0], ["-w / 2 + pc * (i + 1)", "h - rc", 0]], "at": [0, 0, 0], "radius": "rc * 0.55", "section": "square", "when": "(kind == 0) && (pattern > 0)", "count": "nr - 1", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [["-w / 2 + pc * (i + 1)", "rc", 0], ["-w / 2 + pc * (i + 1)", "h - rc", 0]], "at": [0, 0, 0], "radius": "rc * 0.55", "when": "(kind == 1) && (pattern > 0)", "count": "nr - 1", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["rc * 6", "rc * 4.4", 0.01], "at": ["-w / 2 + pc * (floor(i / 2) + 1)", "i % 2 == 0 ? rc * 0.4 : h - rc * 4.8", 0], "count": "(nr - 1) * 2", "round": 0.001, "material": "metal", "levels": [0, 0]}
+ ],
+ "facts": [
+  {"id": "panels", "name": {"pt": "Painéis", "en": "Panels"}, "is": "nr", "unit": "count"},
+  {"id": "ratio", "name": {"pt": "Vão dividido pela altura", "en": "Span over depth"}, "is": "w / h", "unit": "count"}
+ ]
+}

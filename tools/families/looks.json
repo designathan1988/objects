@@ -496,5 +496,62 @@
     "deck": 0.3
    }
   }
+ },
+ "footing": {
+  "shot": {
+   "raise": 24
+  }
+ },
+ "tie_rod": {
+  "shot": {
+   "azimuth": 10
+  }
+ },
+ "i_beam": {
+  "values": {
+   "web": "hex"
+  }
+ },
+ "ribbed_slab": {
+  "shot": {
+   "raise": -16
+  }
+ },
+ "precast_slab": {
+  "values": {},
+  "shot": {
+   "azimuth": 20
+  }
+ },
+ "plate_opening": {
+  "shot": {
+   "raise": 26
+  }
+ },
+ "retaining_wall": {
+  "shot": {
+   "azimuth": 36
+  }
+ },
+ "tensile": {
+  "shot": {
+   "azimuth": 40
+  }
+ },
+ "tiers": {
+  "values": {
+   "seat": "shell",
+   "colour": "lacquer_blue"
+  }
+ },
+ "space_truss": {
+  "shot": {
+   "raise": 24
+  }
+ },
+ "core": {
+  "shot": {
+   "raise": 26
+  }
  }
 }

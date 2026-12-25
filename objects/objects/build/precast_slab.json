@@ -1,0 +1,41 @@
+{
+ "id": "precast_slab",
+ "name": {"pt": "Laje pré-fabricada", "en": "Precast slab"},
+ "group": "build.structure",
+ "place": "structure",
+ "source": "ABNT NBR 14861: painel alveolar de 1,20 m por 15 a 32 cm de altura, capa de 5 cm; vigota treliçada com lajota a cada 42 a 50 cm (NBR 14859)",
+ "box": ["w", "h", "d"],
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1.2, "max": 18, "step": 0.001, "default": 4.8, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Vão", "en": "Span"}, "type": "length", "unit": "m", "min": 1, "max": 14, "step": 0.001, "default": 5, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura total", "en": "Total depth"}, "type": "length", "unit": "m", "min": 0.15, "max": 0.5, "step": 0.001, "default": 0.25, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "kind", "name": {"pt": "Tipo", "en": "Kind"}, "type": "choice", "default": "core", "options": [{"id": "core", "name": {"pt": "Painel alveolar", "en": "Hollow-core plank"}}, {"id": "joist", "name": {"pt": "Vigota e lajota", "en": "Joist and block"}}, {"id": "tee", "name": {"pt": "Painel duplo T", "en": "Double T"}}]},
+  {"id": "cover", "name": {"pt": "Capa de concreto", "en": "Topping"}, "type": "length", "unit": "m", "min": 0.03, "max": 0.12, "step": 0.005, "default": 0.05},
+  {"id": "body", "name": {"pt": "Painéis", "en": "Planks"}, "type": "material", "kinds": ["stone", "wall", "masonry"], "default": "concrete_fair"},
+  {"id": "fill", "name": {"pt": "Lajota", "en": "Block"}, "type": "material", "kinds": ["clay", "stone", "masonry"], "default": "terracotta", "when": "kind == 1"}
+ ],
+ "let": [
+  {"id": "hp", "is": "h - cover"},
+  {"id": "np", "is": "max(1, round(w / 1.2))"},
+  {"id": "pw", "is": "w / np"},
+  {"id": "nj", "is": "max(2, min(40, round((w - 0.12) / 0.45)))"},
+  {"id": "jw", "is": "(w - 0.12) / nj"},
+  {"id": "nt", "is": "max(1, round(w / 2.4))"},
+  {"id": "tw", "is": "w / nt"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", "cover", "d"], "at": [0, "h - cover", 0], "round": 0.004, "joined": true, "material": "concrete_dark", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", "hp", "d"], "at": [0, 0, 0], "when": "kind < 2", "hide": ["top"], "material": "body", "levels": [2, 2]},
+  {"shape": "box", "size": ["w - 0.02", 0.002, 0.008], "at": [0, "h - 0.0008", "-d / 2 + d * (i + 1) / max(1, round(d / 2.5))"], "count": "max(1, round(d / 2.5)) - 1", "hide": ["bottom"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "prism", "size": ["d"], "points": [["-pw / 2 + 0.005", 0], ["pw / 2 - 0.005", 0], ["pw / 2 - 0.005", "hp"], ["-pw / 2 + 0.005", "hp"]], "at": ["-w / 2 + pw * (i + 0.5)", 0, 0], "count": "kind == 0 ? np : 0", "holes": [[["pw * -0.36 + hp * 0.3 * 0.9239", "hp / 2 + hp * 0.3 * 0.3827"], ["pw * -0.36 + hp * 0.3 * 0.3827", "hp / 2 + hp * 0.3 * 0.9239"], ["pw * -0.36 + hp * 0.3 * -0.3827", "hp / 2 + hp * 0.3 * 0.9239"], ["pw * -0.36 + hp * 0.3 * -0.9239", "hp / 2 + hp * 0.3 * 0.3827"], ["pw * -0.36 + hp * 0.3 * -0.9239", "hp / 2 + hp * 0.3 * -0.3827"], ["pw * -0.36 + hp * 0.3 * -0.3827", "hp / 2 + hp * 0.3 * -0.9239"], ["pw * -0.36 + hp * 0.3 * 0.3827", "hp / 2 + hp * 0.3 * -0.9239"], ["pw * -0.36 + hp * 0.3 * 0.9239", "hp / 2 + hp * 0.3 * -0.3827"]], [["pw * -0.12 + hp * 0.3 * 0.9239", "hp / 2 + hp * 0.3 * 0.3827"], ["pw * -0.12 + hp * 0.3 * 0.3827", "hp / 2 + hp * 0.3 * 0.9239"], ["pw * -0.12 + hp * 0.3 * -0.3827", "hp / 2 + hp * 0.3 * 0.9239"], ["pw * -0.12 + hp * 0.3 * -0.9239", "hp / 2 + hp * 0.3 * 0.3827"], ["pw * -0.12 + hp * 0.3 * -0.9239", "hp / 2 + hp * 0.3 * -0.3827"], ["pw * -0.12 + hp * 0.3 * -0.3827", "hp / 2 + hp * 0.3 * -0.9239"], ["pw * -0.12 + hp * 0.3 * 0.3827", "hp / 2 + hp * 0.3 * -0.9239"], ["pw * -0.12 + hp * 0.3 * 0.9239", "hp / 2 + hp * 0.3 * -0.3827"]], [["pw * 0.12 + hp * 0.3 * 0.9239", "hp / 2 + hp * 0.3 * 0.3827"], ["pw * 0.12 + hp * 0.3 * 0.3827", "hp / 2 + hp * 0.3 * 0.9239"], ["pw * 0.12 + hp * 0.3 * -0.3827", "hp / 2 + hp * 0.3 * 0.9239"], ["pw * 0.12 + hp * 0.3 * -0.9239", "hp / 2 + hp * 0.3 * 0.3827"], ["pw * 0.12 + hp * 0.3 * -0.9239", "hp / 2 + hp * 0.3 * -0.3827"], ["pw * 0.12 + hp * 0.3 * -0.3827", "hp / 2 + hp * 0.3 * -0.9239"], ["pw * 0.12 + hp * 0.3 * 0.3827", "hp / 2 + hp * 0.3 * -0.9239"], ["pw * 0.12 + hp * 0.3 * 0.9239", "hp / 2 + hp * 0.3 * -0.3827"]], [["pw * 0.36 + hp * 0.3 * 0.9239", "hp / 2 + hp * 0.3 * 0.3827"], ["pw * 0.36 + hp * 0.3 * 0.3827", "hp / 2 + hp * 0.3 * 0.9239"], ["pw * 0.36 + hp * 0.3 * -0.3827", "hp / 2 + hp * 0.3 * 0.9239"], ["pw * 0.36 + hp * 0.3 * -0.9239", "hp / 2 + hp * 0.3 * 0.3827"], ["pw * 0.36 + hp * 0.3 * -0.9239", "hp / 2 + hp * 0.3 * -0.3827"], ["pw * 0.36 + hp * 0.3 * -0.3827", "hp / 2 + hp * 0.3 * -0.9239"], ["pw * 0.36 + hp * 0.3 * 0.3827", "hp / 2 + hp * 0.3 * -0.9239"], ["pw * 0.36 + hp * 0.3 * 0.9239", "hp / 2 + hp * 0.3 * -0.3827"]]], "material": "body", "levels": [0, 1]},
+  {"shape": "box", "size": [0.12, 0.05, "d"], "at": ["-w / 2 + 0.06 + (w - 0.12) * i / nj", 0, 0], "count": "kind == 1 ? nj + 1 : 0", "joined": true, "material": "body", "levels": [0, 1]},
+  {"shape": "box", "size": [0.05, "hp - 0.05", "d"], "at": ["-w / 2 + 0.06 + (w - 0.12) * i / nj", 0.05, 0], "count": "kind == 1 ? nj + 1 : 0", "hide": ["top", "bottom", "left", "right"], "material": "concrete_dark", "levels": [0, 1]},
+  {"shape": "prism", "size": ["d - 0.02"], "points": [["-jw / 2 + 0.035", 0.012], ["-jw / 2 + 0.06", 0], ["jw / 2 - 0.06", 0], ["jw / 2 - 0.035", 0.012], ["jw / 2 - 0.035", "hp * 0.55"], ["jw / 2 - 0.08", "hp"], ["-jw / 2 + 0.08", "hp"], ["-jw / 2 + 0.035", "hp * 0.55"]], "at": ["-w / 2 + 0.06 + jw * (i + 0.5)", 0, 0], "count": "kind == 1 ? nj : 0", "holes": [[["-jw / 2 + 0.07", 0.03], [-0.01, 0.03], [-0.01, "hp - 0.03"], ["-jw / 2 + 0.09", "hp - 0.03"]], [[0.01, 0.03], ["jw / 2 - 0.07", 0.03], ["jw / 2 - 0.09", "hp - 0.03"], [0.01, "hp - 0.03"]]], "material": "fill", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.004, 0.006], "at": [0, -0.001, "-d / 2 + 0.2 * (i + 1)"], "count": "kind == 1 ? min(80, floor(d / 0.2) - 1) : 0", "hide": ["top"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "prism", "size": ["d"], "points": [["-tw / 2 + 0.005", "hp - 0.05"], ["-tw * 0.31", "hp - 0.05"], ["-tw * 0.28", 0], ["-tw * 0.22", 0], ["-tw * 0.19", "hp - 0.05"], ["tw * 0.19", "hp - 0.05"], ["tw * 0.22", 0], ["tw * 0.28", 0], ["tw * 0.31", "hp - 0.05"], ["tw / 2 - 0.005", "hp - 0.05"], ["tw / 2 - 0.005", "hp"], ["-tw / 2 + 0.005", "hp"]], "at": ["-w / 2 + tw * (i + 0.5)", 0, 0], "count": "kind == 2 ? nt : 0", "joined": true, "material": "body", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "units", "name": {"pt": "Peças", "en": "Units"}, "is": "kind == 0 ? np : kind == 1 ? nj + 1 : nt", "unit": "count"},
+  {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * d", "unit": "m2"}
+ ]
+}

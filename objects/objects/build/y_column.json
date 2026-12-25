@@ -1,0 +1,33 @@
+{
+ "id": "y_column",
+ "name": {"pt": "Pilar em Y", "en": "Y column"},
+ "group": "build.structure",
+ "place": "structure",
+ "source": "Medidas de mercado: tronco até 50 a 65% da altura, 2 a 6 galhos (pilar árvore)",
+ "box": ["w + size", "h", "w + size"],
+ "fixed": "z",
+ "over": "size * 0.7",
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Abertura no topo", "en": "Spread at the top"}, "type": "length", "unit": "m", "min": 0.8, "max": 7, "step": 0.001, "default": 2.4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.5, "max": 12, "step": 0.001, "default": 3.6, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "fork", "name": {"pt": "Altura da forquilha", "en": "Fork height"}, "type": "ratio", "unit": "ratio", "min": 0.2, "max": 0.85, "step": 0.05, "default": 0.55},
+  {"id": "arms", "name": {"pt": "Galhos", "en": "Arms"}, "type": "count", "unit": "count", "min": 2, "max": 6, "step": 1, "default": 4},
+  {"id": "size", "name": {"pt": "Diâmetro do tronco", "en": "Trunk size"}, "type": "length", "unit": "m", "min": 0.1, "max": 0.9, "step": 0.01, "default": 0.3},
+  {"id": "kind", "name": {"pt": "Seção", "en": "Section"}, "type": "choice", "default": "round", "options": [{"id": "round", "name": {"pt": "Redonda", "en": "Round"}}, {"id": "square", "name": {"pt": "Quadrada", "en": "Square"}}, {"id": "steel", "name": {"pt": "Tubo de aço com ponteira", "en": "Tapered steel tube"}}]},
+  {"id": "body", "name": {"pt": "Material", "en": "Material"}, "type": "material", "kinds": ["stone", "wall", "metal", "wood"], "default": "concrete_fair"}
+ ],
+ "parts": [
+  {"shape": "tube", "path": [["0", 0.02, "0"], ["0", "h * fork", "0"]], "at": [0, 0, 0], "radius": "size / 2", "when": "kind == 0", "material": "body", "levels": [0, 2]},
+  {"shape": "tube", "path": [["0", 0.02, "0"], ["0", "h * fork", "0"]], "at": [0, 0, 0], "radius": "size / 2", "when": "kind == 1", "section": "square", "material": "body", "levels": [0, 2]},
+  {"shape": "tube", "path": [["(0) + ((0) - (0)) * 0.1", "(0.02) + ((h * fork) - (0.02)) * 0.1", "(0) + ((0) - (0)) * 0.1"], ["(0) + ((0) - (0)) * 0.9", "(0.02) + ((h * fork) - (0.02)) * 0.9", "(0) + ((0) - (0)) * 0.9"]], "at": [0, 0, 0], "radius": "(size / 2) * 0.8", "when": "kind == 2", "material": "body", "levels": [0, 2]},
+  {"shape": "tube", "path": [["0", 0.02, "0"], ["0", "h * fork", "0"]], "at": [0, 0, 0], "radius": "(size / 2) * 0.35", "when": "kind == 2", "material": "body", "levels": [0, 2]},
+  {"shape": "tube", "path": [["0", "h * fork - size * 0.15", "0"], ["w / 2 * cos(i * 360 / arms)", "h - 0.012", "w / 2 * sin(i * 360 / arms)"]], "at": [0, 0, 0], "radius": "size * 0.32", "when": "kind == 0", "count": "arms", "material": "body", "levels": [0, 2]},
+  {"shape": "tube", "path": [["0", "h * fork - size * 0.15", "0"], ["w / 2 * cos(i * 360 / arms)", "h - 0.012", "w / 2 * sin(i * 360 / arms)"]], "at": [0, 0, 0], "radius": "size * 0.32", "when": "kind == 1", "section": "square", "count": "arms", "material": "body", "levels": [0, 2]},
+  {"shape": "tube", "path": [["(0) + ((w / 2 * cos(i * 360 / arms)) - (0)) * 0.1", "(h * fork - size * 0.15) + ((h - 0.012) - (h * fork - size * 0.15)) * 0.1", "(0) + ((w / 2 * sin(i * 360 / arms)) - (0)) * 0.1"], ["(0) + ((w / 2 * cos(i * 360 / arms)) - (0)) * 0.9", "(h * fork - size * 0.15) + ((h - 0.012) - (h * fork - size * 0.15)) * 0.9", "(0) + ((w / 2 * sin(i * 360 / arms)) - (0)) * 0.9"]], "at": [0, 0, 0], "radius": "(size * 0.32) * 0.8", "when": "kind == 2", "count": "arms", "material": "body", "levels": [0, 2]},
+  {"shape": "tube", "path": [["0", "h * fork - size * 0.15", "0"], ["w / 2 * cos(i * 360 / arms)", "h - 0.012", "w / 2 * sin(i * 360 / arms)"]], "at": [0, 0, 0], "radius": "(size * 0.32) * 0.35", "when": "kind == 2", "count": "arms", "material": "body", "levels": [0, 2]},
+  {"shape": "ball", "size": ["size * 0.52"], "at": [0, "h * fork", 0], "material": "body", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["size / 2 + 0.09", 0.03, "size / 2 + 0.09"], "at": ["0", 0, "0"], "round": 0.006, "material": "steel", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["size * 0.4 + 0.05", 0.024, "size * 0.4 + 0.05"], "at": ["w / 2 * cos(i * 360 / arms)", "h - 0.024", "w / 2 * sin(i * 360 / arms)"], "count": "arms", "material": "steel", "levels": [0, 2]}
+ ]
+}

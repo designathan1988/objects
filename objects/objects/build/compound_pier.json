@@ -1,0 +1,38 @@
+{
+ "id": "compound_pier",
+ "name": {"pt": "Pilar composto", "en": "Compound column"},
+ "group": "build.structure",
+ "place": "structure",
+ "source": "ABNT NBR 8800: pilar treliçado com 2 ou 4 perfis ligados por diagonais ou chapas",
+ "box": ["w", "h", "d"],
+ "over": 0.06,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.3, "max": 2, "step": 0.001, "default": 0.6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.3, "max": 2, "step": 0.001, "default": 0.6, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.5, "max": 14, "step": 0.001, "default": 4.5, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "size", "name": {"pt": "Largura de cada perfil", "en": "Chord size"}, "type": "length", "unit": "m", "min": 0.05, "max": 0.25, "step": 0.005, "default": 0.09},
+  {"id": "lace", "name": {"pt": "Ligação", "en": "Lacing"}, "type": "choice", "default": "diagonal", "options": [{"id": "diagonal", "name": {"pt": "Diagonais", "en": "Diagonals"}}, {"id": "batten", "name": {"pt": "Chapas", "en": "Battens"}}, {"id": "cross", "name": {"pt": "Em X", "en": "Crossed"}}]},
+  {"id": "chord", "name": {"pt": "Perfil", "en": "Chord"}, "type": "choice", "default": "angle", "options": [{"id": "angle", "name": {"pt": "Cantoneira", "en": "Angle"}}, {"id": "tube", "name": {"pt": "Tubo", "en": "Tube"}}]},
+  {"id": "metal", "name": {"pt": "Aço", "en": "Steel"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite"}
+ ],
+ "let": [
+  {"id": "nh", "is": "max(2, min(20, round(h / max(w, d) / 0.9)))"},
+  {"id": "hp", "is": "h / nh"}
+ ],
+ "parts": [
+  {"shape": "box", "let": [{"id": "q", "is": "floor(i / 2)"}, {"id": "cx", "is": "q % 2 == 0 ? -1 : 1"}, {"id": "cz", "is": "q < 2 ? -1 : 1"}], "size": ["i % 2 == 0 ? size : 0.009", "h", "i % 2 == 0 ? 0.009 : size"], "at": ["cx * (w / 2 - (i % 2 == 0 ? size / 2 : 0.0045))", 0, "cz * (d / 2 - (i % 2 == 0 ? 0.0045 : size / 2))"], "count": "chord == 0 ? 8 : 0", "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["size / 2", "h", "size / 2"], "at": ["(i % 2 == 0 ? -1 : 1) * (w - size) / 2", 0, "(i < 2 ? -1 : 1) * (d - size) / 2"], "count": "chord == 1 ? 4 : 0", "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - size", "lace == 1 ? size * 1.2 : 0.012", 0.008], "at": [0, "hp * floor(i / 2) + (lace == 1 ? hp / 2 - size * 0.6 : 0.03)", "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.006)"], "count": "nh * 2", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.008, "lace == 1 ? size * 1.2 : 0.012", "d - size"], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.006)", "hp * floor(i / 2) + (lace == 1 ? hp / 2 - size * 0.6 : 0.03)", 0], "count": "nh * 2", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "sd", "is": "i % 2 == 0 ? -1 : 1"}, {"id": "k", "is": "floor(i / 2) % nh"}, {"id": "q", "is": "floor(i / 2 / nh)"}], "size": ["sqrt((w - size) * (w - size) + hp * hp)", 0.035, 0.007], "at": [0, "hp * (k + 0.5) - 0.0175", "sd * (d / 2 - 0.008 - (q == 1 ? 0.008 : 0))"], "count": "lace == 1 ? 0 : lace == 0 ? nh * 2 : nh * 4", "turn": [0, 0, "(k + q) % 2 == 0 ? atan2(hp, w - size) : -atan2(hp, w - size)"], "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "sd", "is": "i % 2 == 0 ? -1 : 1"}, {"id": "k", "is": "floor(i / 2) % nh"}, {"id": "q", "is": "floor(i / 2 / nh)"}], "size": [0.007, 0.035, "sqrt((d - size) * (d - size) + hp * hp)"], "at": ["sd * (w / 2 - 0.008 - (q == 1 ? 0.008 : 0))", "hp * (k + 0.5) - 0.0175", 0], "count": "lace == 1 ? 0 : lace == 0 ? nh * 2 : nh * 4", "turn": ["(k + q) % 2 == 0 ? atan2(hp, d - size) : -atan2(hp, d - size)", 0, 0], "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["w + 0.1", 0.022, "d + 0.1"], "at": [0, 0, 0], "round": 0.003, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w + 0.02", 0.016, "d + 0.02"], "at": [0, "h - 0.016", 0], "round": 0.002, "material": "metal", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "panels", "name": {"pt": "Painéis", "en": "Panels"}, "is": "nh", "unit": "count"}
+ ],
+ "anchors": [
+  {"id": "top", "kind": "surface", "at": [0, "h", 0], "face": 0}
+ ]
+}

@@ -1,0 +1,57 @@
+{
+ "id": "portal_frame",
+ "name": {"pt": "Pórtico", "en": "Portal frame"},
+ "group": "build.structure",
+ "place": "structure",
+ "source": "ABNT NBR 8800: pórtico de alma cheia de 10 a 30 m de vão, pórticos a cada 5 a 7 m, inclinação de 10%, terças a cada 1,50 a 2,00 m",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 2},
+ "over": 0.16,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Vão", "en": "Span"}, "type": "length", "unit": "m", "min": 4, "max": 30, "step": 0.001, "default": 10, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.4, "max": 40, "step": 0.001, "default": 10, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura na cumeeira", "en": "Ridge height"}, "type": "length", "unit": "m", "min": 2.8, "max": 14, "step": 0.001, "default": 5, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "slope", "name": {"pt": "Inclinação do telhado", "en": "Roof slope"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 0.6, "step": 0.05, "default": 0.1},
+  {"id": "bay", "name": {"pt": "Distância entre pórticos", "en": "Frame spacing"}, "type": "length", "unit": "m", "min": 3, "max": 8, "step": 0.1, "default": 5},
+  {"id": "purlins", "name": {"pt": "Terças e contraventos", "en": "Purlins and bracing"}, "type": "switch", "default": true},
+  {"id": "metal", "name": {"pt": "Aço", "en": "Steel"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite"}
+ ],
+ "let": [
+  {"id": "slp", "is": "min(slope, (h - 2.2) / (w / 2))"},
+  {"id": "he", "is": "h - w / 2 * slp"},
+  {"id": "nf", "is": "d < 1 ? 1 : max(2, round((d - 0.2) / bay) + 1)"},
+  {"id": "zl", "is": "nf > 1 ? d - 0.18 : 0"},
+  {"id": "zb", "is": "nf > 1 ? zl / max(1, nf - 1) : 0"},
+  {"id": "c0", "is": "clamp(h * 0.05, 0.16, 0.5)"},
+  {"id": "c1", "is": "clamp(w * 0.045, 0.25, 1)"},
+  {"id": "yq", "is": "he + w * 0.25 * slp - c1 * 0.72"},
+  {"id": "np", "is": "max(2, round(w / 2 / 1.7))"},
+  {"id": "ng", "is": "max(1, floor((he - 0.9) / 1.4) + 1)"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": [0.012], "points": [["w / 2 - c0", 0], ["w / 2", 0], ["w / 2", "he"], [0, "h"], [0, "h - c1 * 0.6"], ["w * 0.25", "yq"], ["w / 2 - c1", "he - c1"]], "at": [0, 0, "-zl / 2 + zb * i"], "count": "nf", "material": "metal", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.012], "points": [["-(w / 2 - c1)", "he - c1"], ["-(w * 0.25)", "yq"], [0, "h - c1 * 0.6"], [0, "h"], ["-(w / 2)", "he"], ["-(w / 2)", 0], ["-(w / 2 - c0)", 0]], "at": [0, 0, "-zl / 2 + zb * i"], "count": "nf", "material": "metal", "levels": [0, 2]},
+  {"shape": "sheet", "size": [0.014], "points": [["-(w / 2 - 0.007)", 0, -0.09], ["-(w / 2 - 0.007)", "he", -0.09], ["-(w / 2 - 0.007)", "he", 0.09], ["-(w / 2 - 0.007)", 0, 0.09]], "at": [0, 0, "-zl / 2 + zb * i"], "flat": true, "count": "nf", "material": "metal", "levels": [0, 2]},
+  {"shape": "sheet", "size": [0.014], "points": [["(w / 2 - 0.007)", 0, -0.09], ["(w / 2 - 0.007)", "he", -0.09], ["(w / 2 - 0.007)", "he", 0.09], ["(w / 2 - 0.007)", 0, 0.09]], "at": [0, 0, "-zl / 2 + zb * i"], "flat": true, "count": "nf", "material": "metal", "levels": [0, 2]},
+  {"shape": "sheet", "size": [0.014], "points": [["-(w / 2)", "he - 0.007", -0.09], ["-(0)", "h - 0.007", -0.09], ["-(0)", "h - 0.007", 0.09], ["-(w / 2)", "he - 0.007", 0.09]], "at": [0, 0, "-zl / 2 + zb * i"], "flat": true, "count": "nf", "material": "metal", "levels": [0, 2]},
+  {"shape": "sheet", "size": [0.014], "points": [["(w / 2)", "he - 0.007", -0.09], ["(0)", "h - 0.007", -0.09], ["(0)", "h - 0.007", 0.09], ["(w / 2)", "he - 0.007", 0.09]], "at": [0, 0, "-zl / 2 + zb * i"], "flat": true, "count": "nf", "material": "metal", "levels": [0, 2]},
+  {"shape": "sheet", "size": [0.014], "points": [["-(w / 2 - c0)", 0, -0.09], ["-(w / 2 - c1)", "he - c1", -0.09], ["-(w / 2 - c1)", "he - c1", 0.09], ["-(w / 2 - c0)", 0, 0.09]], "at": [0, 0, "-zl / 2 + zb * i"], "flat": true, "count": "nf", "material": "metal", "levels": [0, 1]},
+  {"shape": "sheet", "size": [0.014], "points": [["(w / 2 - c0)", 0, -0.09], ["(w / 2 - c1)", "he - c1", -0.09], ["(w / 2 - c1)", "he - c1", 0.09], ["(w / 2 - c0)", 0, 0.09]], "at": [0, 0, "-zl / 2 + zb * i"], "flat": true, "count": "nf", "material": "metal", "levels": [0, 1]},
+  {"shape": "sheet", "size": [0.014], "points": [["-(w / 2 - c1)", "he - c1", -0.09], ["-(w * 0.25)", "yq", -0.09], ["-(w * 0.25)", "yq", 0.09], ["-(w / 2 - c1)", "he - c1", 0.09]], "at": [0, 0, "-zl / 2 + zb * i"], "flat": true, "count": "nf", "material": "metal", "levels": [0, 1]},
+  {"shape": "sheet", "size": [0.014], "points": [["(w / 2 - c1)", "he - c1", -0.09], ["(w * 0.25)", "yq", -0.09], ["(w * 0.25)", "yq", 0.09], ["(w / 2 - c1)", "he - c1", 0.09]], "at": [0, 0, "-zl / 2 + zb * i"], "flat": true, "count": "nf", "material": "metal", "levels": [0, 1]},
+  {"shape": "sheet", "size": [0.014], "points": [["-(w * 0.25)", "yq", -0.09], ["-(0)", "h - c1 * 0.6", -0.09], ["-(0)", "h - c1 * 0.6", 0.09], ["-(w * 0.25)", "yq", 0.09]], "at": [0, 0, "-zl / 2 + zb * i"], "flat": true, "count": "nf", "material": "metal", "levels": [0, 1]},
+  {"shape": "sheet", "size": [0.014], "points": [["(w * 0.25)", "yq", -0.09], ["(0)", "h - c1 * 0.6", -0.09], ["(0)", "h - c1 * 0.6", 0.09], ["(w * 0.25)", "yq", 0.09]], "at": [0, 0, "-zl / 2 + zb * i"], "flat": true, "count": "nf", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["c0 + 0.12", 0.025, 0.3], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - c0 / 2)", 0, "-zl / 2 + zb * floor(i / 2)"], "count": "nf * 2", "round": 0.003, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "sd", "is": "(i % 2 == 0 ? -1 : 1)"}, {"id": "k", "is": "floor(i / 2)"}], "size": [0.06, 0.15, "zl"], "at": ["sd * (w / 2 - (w / 2) * (k + 0.5) / np)", "he + (w / 2) * (k + 0.5) / np * slp", 0], "count": "purlins && nf > 1 ? np * 2 : 0", "hide": ["front", "back"], "turn": [0, 0, "-sd * atan2(slp, 1)"], "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.06, 0.15, "zl"], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 + 0.025)", "0.9 + 1.4 * floor(i / 2)", 0], "count": "purlins && nf > 1 ? ng * 2 : 0", "hide": ["front", "back"], "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "sd", "is": "(i % 2 == 0 ? -1 : 1)"}, {"id": "q", "is": "floor(i / 2)"}], "path": [["sd * (w / 2 - 0.05)", "q == 0 ? 0.1 : he - 0.2", "-zl / 2"], ["sd * (w / 2 - 0.05)", "q == 0 ? he - 0.2 : 0.1", "-zl / 2 + zb"]], "at": [0, 0, 0], "radius": 0.012, "count": "purlins && nf > 1 ? 4 : 0", "material": "metal", "levels": [0, 1]}
+ ],
+ "anchors": [
+  {"id": "inside", "kind": "stand", "at": [0, 0, 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "frames", "name": {"pt": "Pórticos", "en": "Frames"}, "is": "nf", "unit": "count"},
+  {"id": "eaves", "name": {"pt": "Altura no pé do telhado", "en": "Eaves height"}, "is": "he", "unit": "m"}
+ ]
+}

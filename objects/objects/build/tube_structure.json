@@ -1,0 +1,47 @@
+{
+ "id": "tube_structure",
+ "name": {"pt": "Estrutura tubular", "en": "Tubular structure"},
+ "group": "build.structure",
+ "place": "structure",
+ "source": "Medidas de mercado: estrutura tubular de 48 ou 60 mm, módulos de 1,50 a 2,50 m por 1,00 a 2,00 m de altura, contraventada; palco, andaime e cobertura leve",
+ "box": ["w", "h", "d"],
+ "over": 0.03,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1, "max": 20, "step": 0.001, "default": 5, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 1, "max": 20, "step": 0.001, "default": 3, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1, "max": 14, "step": 0.001, "default": 4, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "bay", "name": {"pt": "Largura do módulo", "en": "Bay"}, "type": "length", "unit": "m", "min": 1, "max": 3, "step": 0.05, "default": 2},
+  {"id": "lift", "name": {"pt": "Altura do módulo", "en": "Lift"}, "type": "length", "unit": "m", "min": 0.8, "max": 2.5, "step": 0.05, "default": 1.8},
+  {"id": "size", "name": {"pt": "Diâmetro do tubo", "en": "Tube diameter"}, "type": "length", "unit": "m", "min": 0.04, "max": 0.15, "step": 0.005, "default": 0.05},
+  {"id": "deck", "name": {"pt": "Piso", "en": "Deck"}, "type": "choice", "default": "top", "options": [{"id": "none", "name": {"pt": "Sem", "en": "None"}}, {"id": "top", "name": {"pt": "Só em cima", "en": "Top only"}}, {"id": "each", "name": {"pt": "Em cada nível", "en": "Every lift"}}]},
+  {"id": "metal", "name": {"pt": "Tubos", "en": "Tubes"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised"},
+  {"id": "wood", "name": {"pt": "Piso", "en": "Deck"}, "type": "material", "kinds": ["wood", "paint"], "default": "weathered", "when": "deck > 0"}
+ ],
+ "let": [
+  {"id": "r", "is": "size * 1.3"},
+  {"id": "nx", "is": "max(1, min(6, round((w - 2 * r) / bay)))"},
+  {"id": "nz", "is": "max(1, min(6, round((d - 2 * r) / bay)))"},
+  {"id": "ny", "is": "max(1, min(6, round(h / lift)))"},
+  {"id": "px", "is": "(w - 2 * r) / nx"},
+  {"id": "pz", "is": "(d - 2 * r) / nz"},
+  {"id": "ph", "is": "h / ny"},
+  {"id": "nb", "is": "max(2, round((d - 2 * size) / (deck == 2 ? max(0.25, d * ny / 60) : max(0.25, d / 60))))"}
+ ],
+ "parts": [
+  {"shape": "cyl", "size": ["size / 2", "h", "size / 2"], "at": ["-w / 2 + r + px * (i % (nx + 1))", 0, "-d / 2 + r + pz * floor(i / (nx + 1))"], "count": "(nx + 1) * (nz + 1)", "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["size * 2.6", 0.01, "size * 2.6"], "at": ["-w / 2 + r + px * (i % (nx + 1))", 0, "-d / 2 + r + pz * floor(i / (nx + 1))"], "count": "(nx + 1) * (nz + 1)", "material": "metal", "levels": [0, 0]},
+  {"shape": "tube", "path": [["-w / 2 + r", 0, 0], ["w / 2 - r", 0, 0]], "at": [0, "ph * (i % ny + 1) - r - 0.03", "-d / 2 + r + pz * floor(i / ny)"], "radius": "size * 0.42", "section": "square", "count": "ny * (nz + 1)", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, 0, "-d / 2 + r"], [0, 0, "d / 2 - r"]], "at": ["-w / 2 + r + px * floor(i / ny)", "ph * (i % ny + 1) - r - 0.03", 0], "radius": "size * 0.42", "section": "square", "count": "ny * (nx + 1)", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "q", "is": "floor(i / 2)"}, {"id": "bx", "is": "q % nx"}, {"id": "by", "is": "floor(q / nx)"}, {"id": "zf", "is": "(i % 2 == 0 ? -1 : 1) * (d / 2 - r - size * 0.8)"}], "path": [["-w / 2 + r + px * bx", "ph * by + 0.1", "zf"], ["-w / 2 + r + px * (bx + 1)", "ph * (by + 1) - 0.1", "zf"]], "at": [0, 0, 0], "radius": "size * 0.34", "section": "square", "count": "nx * ny * 2", "when": "(bx + by) % 2 == 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "q", "is": "floor(i / 2)"}, {"id": "bz", "is": "q % nz"}, {"id": "by", "is": "floor(q / nz)"}, {"id": "xf", "is": "(i % 2 == 0 ? -1 : 1) * (w / 2 - r - size * 0.8)"}], "path": [["xf", "ph * by + 0.1", "-d / 2 + r + pz * bz"], ["xf", "ph * (by + 1) - 0.1", "-d / 2 + r + pz * (bz + 1)"]], "at": [0, 0, 0], "radius": "size * 0.34", "section": "square", "count": "nz * ny * 2", "when": "(bz + by) % 2 == 1", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 2 * size", 0.04, "(d - 2 * size) / nb - 0.008"], "at": [0, "ph * (deck == 1 ? ny : floor(i / nb) + 1) - 0.03", "-d / 2 + size + (d - 2 * size) * (i % nb + 0.5) / nb"], "count": "deck == 0 ? 0 : deck == 1 ? nb : nb * ny", "grain": "x", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 2 * size", 0.04, "d - 2 * size"], "at": [0, "h - 0.03", 0], "when": "deck > 0", "material": "wood", "levels": [2, 2]},
+  {"shape": "cyl", "size": ["size * 0.75", 0.05, "size * 0.75"], "at": ["-w / 2 + r + px * (i % (nx + 1))", "ph * (floor(i / (nx + 1)) + 1) - r - 0.055", "d / 2 - r"], "count": "(nx + 1) * ny <= 30 ? (nx + 1) * ny : 0", "material": "metal", "levels": [0, 0]}
+ ],
+ "anchors": [
+  {"id": "deck", "kind": "surface", "at": [0, "h + 0.01", 0], "face": 0, "when": "deck > 0"}
+ ],
+ "facts": [
+  {"id": "tubes", "name": {"pt": "Módulos", "en": "Bays"}, "is": "nx * nz * ny", "unit": "count"}
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "id": "footing",
+ "name": {"pt": "Sapata isolada", "en": "Pad footing"},
+ "group": "build.structure",
+ "place": "structure",
+ "source": "ABNT NBR 6118: sapata com lado de 60 cm ou mais, altura de 25 cm ou mais, topo inclinado até 3:4; lastro de concreto magro de 5 cm (NBR 6122)",
+ "box": ["w + 0.2", "h", "d + 0.2"],
+ "mount": "-(h)",
+ "over": 0.45,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.6, "max": 4, "step": 0.001, "default": 1.4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.6, "max": 4, "step": 0.001, "default": 1.4, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.5, "max": 3, "step": 0.001, "default": 1.0, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "pad", "name": {"pt": "Altura da sapata", "en": "Pad height"}, "type": "length", "unit": "m", "min": 0.25, "max": 1.2, "step": 0.01, "default": 0.45},
+  {"id": "col", "name": {"pt": "Largura do arranque", "en": "Stub width"}, "type": "length", "unit": "m", "min": 0.14, "max": 0.8, "step": 0.01, "default": 0.3},
+  {"id": "form", "name": {"pt": "Topo", "en": "Top"}, "type": "choice", "default": "slope", "options": [{"id": "flat", "name": {"pt": "Reto", "en": "Flat"}}, {"id": "slope", "name": {"pt": "Inclinado", "en": "Sloped"}}, {"id": "step", "name": {"pt": "Em degrau", "en": "Stepped"}}]},
+  {"id": "bars", "name": {"pt": "Ferros de espera", "en": "Starter bars"}, "type": "switch", "default": true},
+  {"id": "body", "name": {"pt": "Material", "en": "Material"}, "type": "material", "kinds": ["stone", "wall", "masonry"], "default": "concrete_fair"}
+ ],
+ "let": [
+  {"id": "hp", "is": "min(pad, h - 0.2)"},
+  {"id": "cs", "is": "min(col, min(w, d) * 0.6)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w + 0.2", 0.05, "d + 0.2"], "at": [0, 0, 0], "round": 0.004, "material": "concrete_dark", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", "form == 0 ? hp : hp * 0.45", "d"], "at": [0, 0.05, 0], "round": 0.012, "material": "body", "levels": [0, 2]},
+  {"shape": "sheet", "size": [0.004], "points": [["-1 * (w) / 2", "0.05 + hp * 0.45", "1 * (d) / 2"], ["1 * (w) / 2", "0.05 + hp * 0.45", "1 * (d) / 2"], ["1 * (cs + 0.08) / 2", "0.05 + hp", "1 * (cs + 0.08) / 2"], ["-1 * (cs + 0.08) / 2", "0.05 + hp", "1 * (cs + 0.08) / 2"]], "at": [0, 0, 0], "flat": true, "when": "form == 1", "material": "body", "levels": [0, 2]},
+  {"shape": "sheet", "size": [0.004], "points": [["1 * (w) / 2", "0.05 + hp * 0.45", "1 * (d) / 2"], ["1 * (w) / 2", "0.05 + hp * 0.45", "-1 * (d) / 2"], ["1 * (cs + 0.08) / 2", "0.05 + hp", "-1 * (cs + 0.08) / 2"], ["1 * (cs + 0.08) / 2", "0.05 + hp", "1 * (cs + 0.08) / 2"]], "at": [0, 0, 0], "flat": true, "when": "form == 1", "material": "body", "levels": [0, 2]},
+  {"shape": "sheet", "size": [0.004], "points": [["1 * (w) / 2", "0.05 + hp * 0.45", "-1 * (d) / 2"], ["-1 * (w) / 2", "0.05 + hp * 0.45", "-1 * (d) / 2"], ["-1 * (cs + 0.08) / 2", "0.05 + hp", "-1 * (cs + 0.08) / 2"], ["1 * (cs + 0.08) / 2", "0.05 + hp", "-1 * (cs + 0.08) / 2"]], "at": [0, 0, 0], "flat": true, "when": "form == 1", "material": "body", "levels": [0, 2]},
+  {"shape": "sheet", "size": [0.004], "points": [["-1 * (w) / 2", "0.05 + hp * 0.45", "-1 * (d) / 2"], ["-1 * (w) / 2", "0.05 + hp * 0.45", "1 * (d) / 2"], ["-1 * (cs + 0.08) / 2", "0.05 + hp", "1 * (cs + 0.08) / 2"], ["-1 * (cs + 0.08) / 2", "0.05 + hp", "-1 * (cs + 0.08) / 2"]], "at": [0, 0, 0], "flat": true, "when": "form == 1", "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["cs + 0.08", 0.004, "cs + 0.08"], "at": [0, "(0.05 + hp) - 0.003", 0], "when": "form == 1", "hide": ["bottom"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["(w + cs) / 2", "hp * 0.55", "(d + cs) / 2"], "at": [0, "0.05 + hp * 0.45", 0], "when": "form == 2", "round": 0.012, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["cs", "h - 0.05 - hp", "cs"], "at": [0, "0.05 + hp", 0], "round": 0.012, "grain": "y", "material": "body", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.008, 0.45, 0.008], "at": ["(i % 2 == 0 ? -1 : 1) * ((cs) / 2 - 0.05)", "h - 0.02", "(i < 2 ? -1 : 1) * ((cs) / 2 - 0.05)"], "count": 4, "when": "bars", "hide": ["bottom"], "material": "bark", "levels": [0, 1]}
+ ],
+ "facts": [
+  {"id": "volume", "name": {"pt": "Volume de concreto", "en": "Concrete volume"}, "is": "w * d * hp * (form == 0 ? 1 : 0.7) + cs * cs * (h - hp)", "unit": "m3"},
+  {"id": "area", "name": {"pt": "Área de apoio", "en": "Bearing area"}, "is": "w * d", "unit": "m2"}
+ ]
+}

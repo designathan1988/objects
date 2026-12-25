@@ -793,5 +793,148 @@
 "vence 2,40 m, faixa de 2 m"
 ]
 ]
+},
+"build.structure": {
+"retaining_wall": [
+[
+{
+"h": 0.6,
+"w": 3
+},
+"0,60 m"
+],
+[
+{
+"kind": "gravity",
+"body": "stone_rubble"
+},
+"de pedra"
+],
+[
+{},
+"2,20 m, como vem"
+],
+[
+{
+"kind": "gabion",
+"h": 3
+},
+"3,00 m, gabião"
+],
+[
+{
+"kind": "blocks",
+"body": "concrete_dark",
+"h": 2.5
+},
+"blocos encaixados"
+],
+[
+{
+"h": 5,
+"w": 8
+},
+"5,00 m"
+]
+],
+"portal_frame": [
+[
+{
+"w": 4,
+"d": 4,
+"h": 2.8
+},
+"4 x 4 m"
+],
+[
+{
+"w": 8,
+"d": 6,
+"h": 4,
+"slope": 0.3
+},
+"8 x 6 m, telhado de 30%"
+],
+[
+{},
+"10 x 10 m, como vem"
+],
+[
+{
+"w": 15,
+"d": 20,
+"h": 6.5
+},
+"15 x 20 m"
+],
+[
+{
+"w": 20,
+"d": 30,
+"h": 8
+},
+"20 x 30 m"
+],
+[
+{
+"w": 30,
+"d": 40,
+"h": 12,
+"metal": "safety_red"
+},
+"30 x 40 m"
+]
+],
+"tiers": [
+[
+{
+"w": 3,
+"d": 1.6,
+"h": 0.8,
+"seat": "none"
+},
+"2 fileiras"
+],
+[
+{
+"w": 4,
+"d": 2.4,
+"h": 1.2,
+"aisles": 0
+},
+"3 fileiras, ripas"
+],
+[
+{},
+"4 fileiras, como vem"
+],
+[
+{
+"seat": "shell",
+"colour": "safety_red"
+},
+"cadeiras"
+],
+[
+{
+"w": 12,
+"d": 5,
+"h": 2.6,
+"aisles": 2,
+"seat": "shell",
+"colour": "lacquer_blue"
+},
+"12 m, dois corredores"
+],
+[
+{
+"w": 24,
+"d": 10,
+"h": 5,
+"aisles": 4
+},
+"24 m, 12 fileiras"
+]
+]
 }
 }

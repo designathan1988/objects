@@ -1,0 +1,27 @@
+{
+ "id": "v_column",
+ "name": {"pt": "Pilar em V", "en": "V column"},
+ "group": "build.structure",
+ "place": "structure",
+ "source": "Medidas de mercado: abertura de 25 a 60 graus entre os braços, base única",
+ "box": ["w + size", "h", "size + 0.18"],
+ "fixed": "z",
+ "over": "size * 0.7 + (legs == 1 ? w / 2 : 0)",
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Abertura no topo", "en": "Spread at the top"}, "type": "length", "unit": "m", "min": 0.6, "max": 5, "step": 0.001, "default": 1.8, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1, "max": 10, "step": 0.001, "default": 3.2, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "size", "name": {"pt": "Diâmetro ou lado", "en": "Diameter or side"}, "type": "length", "unit": "m", "min": 0.1, "max": 0.8, "step": 0.01, "default": 0.26},
+  {"id": "legs", "name": {"pt": "Braços", "en": "Arms"}, "type": "choice", "default": "two", "options": [{"id": "two", "name": {"pt": "Dois", "en": "Two"}}, {"id": "four", "name": {"pt": "Quatro", "en": "Four"}}]},
+  {"id": "kind", "name": {"pt": "Seção", "en": "Section"}, "type": "choice", "default": "round", "options": [{"id": "round", "name": {"pt": "Redonda", "en": "Round"}}, {"id": "square", "name": {"pt": "Quadrada", "en": "Square"}}, {"id": "steel", "name": {"pt": "Tubo de aço com ponteira", "en": "Tapered steel tube"}}]},
+  {"id": "body", "name": {"pt": "Material", "en": "Material"}, "type": "material", "kinds": ["stone", "wall", "metal", "wood"], "default": "concrete_fair"}
+ ],
+ "parts": [
+  {"shape": "tube", "path": [["0", 0.03, "0"], ["(legs == 0 ? (i == 0 ? -1 : 1) : (i % 2 == 0 ? -1 : 1)) * w / 2", "h - 0.012", "legs == 0 ? 0 : (i < 2 ? -1 : 1) * w / 2"]], "at": [0, 0, 0], "radius": "size / 2", "when": "kind == 0", "count": "legs == 0 ? 2 : 4", "material": "body", "levels": [0, 2]},
+  {"shape": "tube", "path": [["0", 0.03, "0"], ["(legs == 0 ? (i == 0 ? -1 : 1) : (i % 2 == 0 ? -1 : 1)) * w / 2", "h - 0.012", "legs == 0 ? 0 : (i < 2 ? -1 : 1) * w / 2"]], "at": [0, 0, 0], "radius": "size / 2", "when": "kind == 1", "section": "square", "count": "legs == 0 ? 2 : 4", "material": "body", "levels": [0, 2]},
+  {"shape": "tube", "path": [["(0) + (((legs == 0 ? (i == 0 ? -1 : 1) : (i % 2 == 0 ? -1 : 1)) * w / 2) - (0)) * 0.1", "(0.03) + ((h - 0.012) - (0.03)) * 0.1", "(0) + ((legs == 0 ? 0 : (i < 2 ? -1 : 1) * w / 2) - (0)) * 0.1"], ["(0) + (((legs == 0 ? (i == 0 ? -1 : 1) : (i % 2 == 0 ? -1 : 1)) * w / 2) - (0)) * 0.9", "(0.03) + ((h - 0.012) - (0.03)) * 0.9", "(0) + ((legs == 0 ? 0 : (i < 2 ? -1 : 1) * w / 2) - (0)) * 0.9"]], "at": [0, 0, 0], "radius": "(size / 2) * 0.8", "when": "kind == 2", "count": "legs == 0 ? 2 : 4", "material": "body", "levels": [0, 2]},
+  {"shape": "tube", "path": [["0", 0.03, "0"], ["(legs == 0 ? (i == 0 ? -1 : 1) : (i % 2 == 0 ? -1 : 1)) * w / 2", "h - 0.012", "legs == 0 ? 0 : (i < 2 ? -1 : 1) * w / 2"]], "at": [0, 0, 0], "radius": "(size / 2) * 0.35", "when": "kind == 2", "count": "legs == 0 ? 2 : 4", "material": "body", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["size / 2 + 0.09", 0.03, "size / 2 + 0.09"], "at": ["0", 0, "0"], "round": 0.006, "material": "steel", "levels": [0, 2]},
+  {"shape": "box", "size": ["size + 0.1", 0.024, "size + 0.1"], "at": ["(legs == 0 ? (i == 0 ? -1 : 1) : (i % 2 == 0 ? -1 : 1)) * w / 2", "h - 0.024", "legs == 0 ? 0 : (i < 2 ? -1 : 1) * w / 2"], "count": "legs == 0 ? 2 : 4", "round": 0.004, "material": "steel", "levels": [0, 2]}
+ ]
+}

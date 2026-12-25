@@ -1,0 +1,44 @@
+{
+ "id": "structural_arch",
+ "name": {"pt": "Arco estrutural", "en": "Structural arch"},
+ "group": "build.structure",
+ "place": "structure",
+ "source": "ABNT NBR 6118: arco com flecha de 1/4 a 1/8 do vão no mínimo, tirante ou bloco para o empuxo; pleno quando a flecha é meio vão",
+ "box": ["w", "h", "d"],
+ "below": "0.3 + tk * cos(half)",
+ "over": 0.31,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Vão por fora", "en": "Outer span"}, "type": "length", "unit": "m", "min": 1, "max": 40, "step": 0.001, "default": 5, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.8, "max": 20, "step": 0.001, "default": 3, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.15, "max": 30, "step": 0.001, "default": 0.4, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "t", "name": {"pt": "Espessura do arco", "en": "Arch thickness"}, "type": "length", "unit": "m", "min": 0.1, "max": 2, "step": 0.01, "default": 0.35},
+  {"id": "gap", "name": {"pt": "Distância entre arcos", "en": "Arch spacing"}, "type": "length", "unit": "m", "min": 1, "max": 8, "step": 0.1, "default": 3},
+  {"id": "deep", "name": {"pt": "Largura de cada arco", "en": "Width of each arch"}, "type": "length", "unit": "m", "min": 0.15, "max": 1.5, "step": 0.01, "default": 0.4},
+  {"id": "tie", "name": {"pt": "Tirante", "en": "Tie rod"}, "type": "switch", "default": false},
+  {"id": "body", "name": {"pt": "Material", "en": "Material"}, "type": "material", "kinds": ["stone", "wall", "masonry", "wood", "metal"], "default": "concrete_fair"},
+  {"id": "metal", "name": {"pt": "Tirante", "en": "Tie"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black"}
+ ],
+ "let": [
+  {"id": "dk", "is": "min(deep, d)"},
+  {"id": "tk", "is": "min(t, min(w * 0.2, h * 0.4))"},
+  {"id": "nr", "is": "d <= deep + 0.4 ? 1 : max(2, min(8, round((d - deep) / gap) + 1))"},
+  {"id": "zs", "is": "nr > 1 ? (d - dk) / max(1, nr - 1) : 0"},
+  {"id": "rise", "is": "min(h, w / 2)"},
+  {"id": "leg_", "is": "h - rise"},
+  {"id": "ro", "is": "(w * w / 4 + rise * rise) / (2 * rise)"},
+  {"id": "yc", "is": "h - ro"},
+  {"id": "half", "is": "atan2(w / 2, h - rise - yc)"}
+ ],
+ "parts": [
+  {"shape": "lathe", "points": [["ro - tk", "-dk / 2"], ["ro", "-dk / 2"], ["ro", "dk / 2"], ["ro - tk", "dk / 2"], ["ro - tk", "-dk / 2"]], "at": [0, "yc", "-d / 2 + dk / 2 + zs * i"], "count": "nr", "sweep": "2 * half", "turn": [90, 0, "90 - half"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["tk", "leg_ + 0.01", "dk"], "at": ["(i % 2 == 0 ? -1 : 1) * (w - tk) / 2", 0, "-d / 2 + dk / 2 + zs * floor(i / 2)"], "count": "leg_ > 0.02 ? nr * 2 : 0", "hide": ["top", "bottom"], "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["min(tk, w * 0.3) + 0.3", 0.3, "dk + 0.2"], "at": ["(i % 2 == 0 ? -1 : 1) * (w - tk) / 2", -0.3, "-d / 2 + dk / 2 + zs * floor(i / 2)"], "count": "nr * 2", "round": 0.01, "material": "concrete_fair", "levels": [0, 2]},
+  {"shape": "tube", "path": [["-w / 2 + tk * 0.5", 0, 0], ["w / 2 - tk * 0.5", 0, 0]], "at": [0, "leg_ + 0.12", "-d / 2 + dk / 2 + zs * i"], "radius": 0.018, "count": "tie ? nr : 0", "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.04, 0.2, 0.04], "at": [0, "leg_ + 0.02", "-d / 2 + dk / 2 + zs * i"], "count": "tie ? nr : 0", "turn": [0, 0, 90], "material": "metal", "levels": [0, 1]}
+ ],
+ "facts": [
+  {"id": "arches", "name": {"pt": "Arcos", "en": "Arches"}, "is": "nr", "unit": "count"},
+  {"id": "free", "name": {"pt": "Vão livre", "en": "Clear span"}, "is": "w - 2 * tk", "unit": "m"}
+ ]
+}

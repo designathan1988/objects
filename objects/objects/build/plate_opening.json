@@ -1,0 +1,45 @@
+{
+ "id": "plate_opening",
+ "name": {"pt": "Vão na laje", "en": "Slab with an opening"},
+ "group": "build.structure",
+ "place": "structure",
+ "source": "ABNT NBR 6118: furo em laje com reforço nas bordas; proteção de 1,10 m em volta (NBR 14718)",
+ "box": ["w", "h", "d"],
+ "below": 0.13,
+ "over": "edge == 2 ? 1.12 : 0.21",
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1, "max": 20, "step": 0.001, "default": 4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 1, "max": 20, "step": 0.001, "default": 4, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Espessura", "en": "Thickness"}, "type": "length", "unit": "m", "min": 0.06, "max": 0.6, "step": 0.001, "default": 0.15, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "hw", "name": {"pt": "Largura do vão", "en": "Opening width"}, "type": "length", "unit": "m", "min": 0.3, "max": 8, "step": 0.05, "default": 1.4},
+  {"id": "hd", "name": {"pt": "Profundidade do vão", "en": "Opening depth"}, "type": "length", "unit": "m", "min": 0.3, "max": 8, "step": 0.05, "default": 1.4},
+  {"id": "px", "name": {"pt": "Posição para o lado", "en": "Position sideways"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.5},
+  {"id": "pz", "name": {"pt": "Posição para a frente", "en": "Position forwards"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.5},
+  {"id": "edge", "name": {"pt": "Borda do vão", "en": "Opening edge"}, "type": "choice", "default": "guard", "options": [{"id": "plain", "name": {"pt": "Só reforço", "en": "Trim only"}}, {"id": "kerb", "name": {"pt": "Mureta baixa", "en": "Kerb"}}, {"id": "guard", "name": {"pt": "Guarda-corpo", "en": "Guard rail"}}]},
+  {"id": "body", "name": {"pt": "Material", "en": "Material"}, "type": "material", "kinds": ["stone", "wall", "masonry"], "default": "concrete_fair"},
+  {"id": "metal", "name": {"pt": "Guarda-corpo", "en": "Guard"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black"}
+ ],
+ "let": [
+  {"id": "ow", "is": "clamp(hw, 0.2, max(0.2, w - 0.5))"},
+  {"id": "od", "is": "clamp(hd, 0.2, max(0.2, d - 0.5))"},
+  {"id": "cx", "is": "(px - 0.5) * (w - ow - 0.4)"},
+  {"id": "cz", "is": "(pz - 0.5) * (d - od - 0.4)"},
+  {"id": "nx", "is": "max(2, min(90, ceil((ow + 0.12) / 0.115)))"},
+  {"id": "nz", "is": "max(2, min(90, ceil((od + 0.12) / 0.115)))"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": ["h"], "points": [["-w / 2", "-d / 2"], ["w / 2", "-d / 2"], ["w / 2", "d / 2"], ["-w / 2", "d / 2"]], "at": [0, "h / 2", 0], "turn": [-90, 0, 0], "holes": [[["cx - ow / 2", "-cz - od / 2"], ["cx + ow / 2", "-cz - od / 2"], ["cx + ow / 2", "-cz + od / 2"], ["cx - ow / 2", "-cz + od / 2"]]], "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["ow + 0.36", 0.12, 0.18], "at": ["cx", -0.12, "cz + (i == 0 ? -1 : 1) * (od / 2 + 0.09)"], "count": 2, "hide": ["top"], "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": [0.18, 0.12, "od"], "at": ["cx + (i == 0 ? -1 : 1) * (ow / 2 + 0.09)", -0.12, "cz"], "count": 2, "hide": ["top", "front", "back"], "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["ow + 0.24", 0.2, 0.12], "at": ["cx", "h", "cz + (i == 0 ? -1 : 1) * (od / 2 + 0.06)"], "count": "edge == 1 ? 2 : 0", "round": 0.008, "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": [0.12, 0.2, "od"], "at": ["cx + (i == 0 ? -1 : 1) * (ow / 2 + 0.06)", "h", "cz"], "count": "edge == 1 ? 2 : 0", "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "tube", "path": [["cx - ow / 2 - 0.06", 0, "cz - od / 2 - 0.06"], ["cx + ow / 2 + 0.06", 0, "cz - od / 2 - 0.06"], ["cx + ow / 2 + 0.06", 0, "cz + od / 2 + 0.06"], ["cx - ow / 2 - 0.06", 0, "cz + od / 2 + 0.06"], ["cx - ow / 2 - 0.06", 0, "cz - od / 2 - 0.06"]], "at": [0, "h + (i == 0 ? 1.08 : 0.1)", 0], "radius": 0.019, "count": "edge == 2 ? 2 : 0", "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.0065, 0.98, 0.0065], "at": ["cx - ow / 2 - 0.06 + (ow + 0.12) * floor(i / 2) / nx", "h + 0.1", "cz + (i % 2 == 0 ? -1 : 1) * (od / 2 + 0.06)"], "count": "edge == 2 ? (nx + 1) * 2 : 0", "hide": ["top", "bottom"], "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.0065, 0.98, 0.0065], "at": ["cx + (i % 2 == 0 ? -1 : 1) * (ow / 2 + 0.06)", "h + 0.1", "cz - od / 2 - 0.06 + (od + 0.12) * (floor(i / 2) + 1) / nz"], "count": "edge == 2 ? (nz - 1) * 2 : 0", "hide": ["top", "bottom"], "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.019, 1.08, 0.019], "at": ["cx + (i % 2 == 0 ? -1 : 1) * (ow / 2 + 0.06)", "h", "cz + (i < 2 ? -1 : 1) * (od / 2 + 0.06)"], "count": "edge == 2 ? 4 : 0", "material": "metal", "levels": [0, 1]}
+ ],
+ "facts": [
+  {"id": "free", "name": {"pt": "Vão livre", "en": "Clear opening"}, "is": "ow * od", "unit": "m2"},
+  {"id": "area", "name": {"pt": "Área que sobra", "en": "Area left"}, "is": "w * d - ow * od", "unit": "m2"}
+ ]
+}

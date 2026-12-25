@@ -1,0 +1,43 @@
+{
+ "id": "pilotis_frame",
+ "name": {"pt": "Pilotis", "en": "Pilotis"},
+ "group": "build.structure",
+ "place": "structure",
+ "source": "ABNT NBR 6118: pilares a cada 4 a 7 m, pé-direito de 2,80 a 4,50 m, laje de transição",
+ "box": ["w", "h", "d"],
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 3, "max": 24, "step": 0.001, "default": 8, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 3, "max": 24, "step": 0.001, "default": 6, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 2.4, "max": 7, "step": 0.001, "default": 3.4, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "gap", "name": {"pt": "Distância entre pilares", "en": "Column spacing"}, "type": "length", "unit": "m", "min": 2.5, "max": 8, "step": 0.1, "default": 4.5},
+  {"id": "size", "name": {"pt": "Largura do pilar", "en": "Column size"}, "type": "length", "unit": "m", "min": 0.2, "max": 1.2, "step": 0.01, "default": 0.4},
+  {"id": "kind", "name": {"pt": "Pilar", "en": "Column"}, "type": "choice", "default": "round", "options": [{"id": "round", "name": {"pt": "Redondo", "en": "Round"}}, {"id": "square", "name": {"pt": "Quadrado", "en": "Square"}}, {"id": "fin", "name": {"pt": "Lâmina", "en": "Fin"}}]},
+  {"id": "t", "name": {"pt": "Altura da laje e das vigas", "en": "Slab and beam depth"}, "type": "length", "unit": "m", "min": 0.2, "max": 1.2, "step": 0.01, "default": 0.5},
+  {"id": "over_", "name": {"pt": "Balanço da laje", "en": "Slab overhang"}, "type": "length", "unit": "m", "min": 0, "max": 2.5, "step": 0.05, "default": 0.8},
+  {"id": "body", "name": {"pt": "Laje", "en": "Slab"}, "type": "material", "kinds": ["stone", "wall", "masonry"], "default": "concrete_fair"},
+  {"id": "shaft", "name": {"pt": "Pilares", "en": "Columns"}, "type": "material", "kinds": ["stone", "wall", "tile", "metal"], "default": "concrete_fair"}
+ ],
+ "let": [
+  {"id": "ov", "is": "max(kind == 2 ? size * 1.2 : size * 0.6, min(over_, min(w, d) * 0.25))"},
+  {"id": "nx", "is": "max(2, min(5, round((w - 2 * ov) / gap) + 1))"},
+  {"id": "nz", "is": "max(2, min(5, round((d - 2 * ov) / gap) + 1))"},
+  {"id": "px", "is": "(w - 2 * ov) / (nx - 1)"},
+  {"id": "pz", "is": "(d - 2 * ov) / (nz - 1)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", "min(0.2, t)", "d"], "at": [0, "h - min(0.2, t)", 0], "round": 0.012, "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 2 * ov + size", "t - 0.2", "min(size, 0.3)"], "at": [0, "h - t", "-d / 2 + ov + pz * i"], "count": "t > 0.25 ? nz : 0", "hide": ["top"], "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["min(size, 0.3)", "t - 0.2", "d - 2 * ov + size"], "at": ["-w / 2 + ov + px * i", "h - t + 0.0005", 0], "count": "t > 0.25 ? nx : 0", "hide": ["top"], "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["size / 2", "h - t", "size / 2"], "at": ["-w / 2 + ov + px * (i % nx)", 0, "-d / 2 + ov + pz * floor(i / nx)"], "count": "kind == 0 ? nx * nz : 0", "hide": ["top", "bottom"], "grain": "y", "material": "shaft", "levels": [0, 1]},
+  {"shape": "box", "size": ["size * 0.9", "h - t", "size * 0.9"], "at": ["-w / 2 + ov + px * (i % nx)", 0, "-d / 2 + ov + pz * floor(i / nx)"], "count": "kind == 0 ? nx * nz : 0", "hide": ["top", "bottom"], "grain": "y", "material": "shaft", "levels": [2, 2]},
+  {"shape": "box", "size": ["kind == 1 ? size : 0.22", "h - t", "kind == 1 ? size : size * 2.2"], "at": ["-w / 2 + ov + px * (i % nx)", 0, "-d / 2 + ov + pz * floor(i / nx)"], "count": "kind > 0 ? nx * nz : 0", "round": 0.012, "hide": ["top", "bottom"], "grain": "y", "material": "shaft", "levels": [0, 2]}
+ ],
+ "anchors": [
+  {"id": "top", "kind": "surface", "at": [0, "h", 0], "face": 0},
+  {"id": "under", "kind": "stand", "at": [0, 0, 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "columns", "name": {"pt": "Pilares", "en": "Columns"}, "is": "nx * nz", "unit": "count"},
+  {"id": "area", "name": {"pt": "Área coberta", "en": "Covered area"}, "is": "w * d", "unit": "m2"}
+ ]
+}

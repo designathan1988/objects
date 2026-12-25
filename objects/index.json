@@ -986,6 +986,490 @@
    "picture": "objects/pictures/window.png"
   },
   {
+   "id": "beam",
+   "name": {
+    "pt": "Viga de concreto",
+    "en": "Concrete beam"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/beam.json",
+   "picture": "objects/pictures/beam.png"
+  },
+  {
+   "id": "bearing_wall",
+   "name": {
+    "pt": "Parede estrutural",
+    "en": "Bearing wall"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/bearing_wall.json",
+   "picture": "objects/pictures/bearing_wall.png"
+  },
+  {
+   "id": "buttress",
+   "name": {
+    "pt": "Contraforte",
+    "en": "Buttress"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/buttress.json",
+   "picture": "objects/pictures/buttress.png"
+  },
+  {
+   "id": "cantilever",
+   "name": {
+    "pt": "Laje em balanço",
+    "en": "Cantilever slab"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/cantilever.json",
+   "picture": "objects/pictures/cantilever.png"
+  },
+  {
+   "id": "classical_column",
+   "name": {
+    "pt": "Coluna clássica",
+    "en": "Classical column"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/classical_column.json",
+   "picture": "objects/pictures/classical_column.png"
+  },
+  {
+   "id": "column",
+   "name": {
+    "pt": "Coluna circular",
+    "en": "Round column"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/column.json",
+   "picture": "objects/pictures/column.png"
+  },
+  {
+   "id": "compound_pier",
+   "name": {
+    "pt": "Pilar composto",
+    "en": "Compound column"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/compound_pier.json",
+   "picture": "objects/pictures/compound_pier.png"
+  },
+  {
+   "id": "corbel",
+   "name": {
+    "pt": "Console",
+    "en": "Corbel"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/corbel.json",
+   "picture": "objects/pictures/corbel.png"
+  },
+  {
+   "id": "core",
+   "name": {
+    "pt": "Núcleo estrutural",
+    "en": "Core"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/core.json",
+   "picture": "objects/pictures/core.png"
+  },
+  {
+   "id": "edge_beam",
+   "name": {
+    "pt": "Viga de borda",
+    "en": "Edge beam"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/edge_beam.json",
+   "picture": "objects/pictures/edge_beam.png"
+  },
+  {
+   "id": "footbridge",
+   "name": {
+    "pt": "Passarela",
+    "en": "Footbridge"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/footbridge.json",
+   "picture": "objects/pictures/footbridge.png"
+  },
+  {
+   "id": "footing",
+   "name": {
+    "pt": "Sapata isolada",
+    "en": "Pad footing"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/footing.json",
+   "picture": "objects/pictures/footing.png"
+  },
+  {
+   "id": "grade_beam",
+   "name": {
+    "pt": "Baldrame",
+    "en": "Grade beam"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/grade_beam.json",
+   "picture": "objects/pictures/grade_beam.png"
+  },
+  {
+   "id": "i_beam",
+   "name": {
+    "pt": "Viga metálica",
+    "en": "Steel beam"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/i_beam.json",
+   "picture": "objects/pictures/i_beam.png"
+  },
+  {
+   "id": "knee_brace",
+   "name": {
+    "pt": "Mão-francesa",
+    "en": "Knee brace"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/knee_brace.json",
+   "picture": "objects/pictures/knee_brace.png"
+  },
+  {
+   "id": "lintel",
+   "name": {
+    "pt": "Verga",
+    "en": "Lintel"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/lintel.json",
+   "picture": "objects/pictures/lintel.png"
+  },
+  {
+   "id": "mezzanine",
+   "name": {
+    "pt": "Mezanino",
+    "en": "Mezzanine"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/mezzanine.json",
+   "picture": "objects/pictures/mezzanine.png"
+  },
+  {
+   "id": "pier",
+   "name": {
+    "pt": "Pilar retangular",
+    "en": "Rectangular pillar"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/pier.json",
+   "picture": "objects/pictures/pier.png"
+  },
+  {
+   "id": "pile",
+   "name": {
+    "pt": "Estaca",
+    "en": "Pile"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/pile.json",
+   "picture": "objects/pictures/pile.png"
+  },
+  {
+   "id": "pile_cap",
+   "name": {
+    "pt": "Bloco sobre estacas",
+    "en": "Pile cap"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/pile_cap.json",
+   "picture": "objects/pictures/pile_cap.png"
+  },
+  {
+   "id": "pilotis_frame",
+   "name": {
+    "pt": "Pilotis",
+    "en": "Pilotis"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/pilotis_frame.json",
+   "picture": "objects/pictures/pilotis_frame.png"
+  },
+  {
+   "id": "plate",
+   "name": {
+    "pt": "Laje",
+    "en": "Slab"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/plate.json",
+   "picture": "objects/pictures/plate.png"
+  },
+  {
+   "id": "plate_opening",
+   "name": {
+    "pt": "Vão na laje",
+    "en": "Slab with an opening"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/plate_opening.json",
+   "picture": "objects/pictures/plate_opening.png"
+  },
+  {
+   "id": "portal_frame",
+   "name": {
+    "pt": "Pórtico",
+    "en": "Portal frame"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/portal_frame.json",
+   "picture": "objects/pictures/portal_frame.png"
+  },
+  {
+   "id": "precast_slab",
+   "name": {
+    "pt": "Laje pré-fabricada",
+    "en": "Precast slab"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/precast_slab.json",
+   "picture": "objects/pictures/precast_slab.png"
+  },
+  {
+   "id": "raft",
+   "name": {
+    "pt": "Radier",
+    "en": "Raft slab"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/raft.json",
+   "picture": "objects/pictures/raft.png"
+  },
+  {
+   "id": "raised_base",
+   "name": {
+    "pt": "Fundação elevada",
+    "en": "Raised base"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/raised_base.json",
+   "picture": "objects/pictures/raised_base.png"
+  },
+  {
+   "id": "raking_column",
+   "name": {
+    "pt": "Pilar inclinado",
+    "en": "Raking column"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/raking_column.json",
+   "picture": "objects/pictures/raking_column.png"
+  },
+  {
+   "id": "retaining_wall",
+   "name": {
+    "pt": "Muro de contenção",
+    "en": "Retaining wall"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/retaining_wall.json",
+   "picture": "objects/pictures/retaining_wall.png"
+  },
+  {
+   "id": "ribbed_slab",
+   "name": {
+    "pt": "Laje nervurada",
+    "en": "Ribbed slab"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/ribbed_slab.json",
+   "picture": "objects/pictures/ribbed_slab.png"
+  },
+  {
+   "id": "roof_truss",
+   "name": {
+    "pt": "Tesoura de telhado",
+    "en": "Roof truss"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/roof_truss.json",
+   "picture": "objects/pictures/roof_truss.png"
+  },
+  {
+   "id": "sill_beam",
+   "name": {
+    "pt": "Contraverga",
+    "en": "Sill beam"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/sill_beam.json",
+   "picture": "objects/pictures/sill_beam.png"
+  },
+  {
+   "id": "space_truss",
+   "name": {
+    "pt": "Treliça espacial",
+    "en": "Space truss"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/space_truss.json",
+   "picture": "objects/pictures/space_truss.png"
+  },
+  {
+   "id": "steel_column",
+   "name": {
+    "pt": "Pilar metálico",
+    "en": "Steel column"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/steel_column.json",
+   "picture": "objects/pictures/steel_column.png"
+  },
+  {
+   "id": "strip_footing",
+   "name": {
+    "pt": "Sapata corrida",
+    "en": "Strip footing"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/strip_footing.json",
+   "picture": "objects/pictures/strip_footing.png"
+  },
+  {
+   "id": "structural_arch",
+   "name": {
+    "pt": "Arco estrutural",
+    "en": "Structural arch"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/structural_arch.json",
+   "picture": "objects/pictures/structural_arch.png"
+  },
+  {
+   "id": "tensile",
+   "name": {
+    "pt": "Tenso-estrutura",
+    "en": "Tensile canopy"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/tensile.json",
+   "picture": "objects/pictures/tensile.png"
+  },
+  {
+   "id": "tie_rod",
+   "name": {
+    "pt": "Tirante",
+    "en": "Tie rod"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/tie_rod.json",
+   "picture": "objects/pictures/tie_rod.png"
+  },
+  {
+   "id": "tiers",
+   "name": {
+    "pt": "Arquibancada",
+    "en": "Bleachers"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/tiers.json",
+   "picture": "objects/pictures/tiers.png"
+  },
+  {
+   "id": "truss_beam",
+   "name": {
+    "pt": "Viga treliçada",
+    "en": "Truss beam"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/truss_beam.json",
+   "picture": "objects/pictures/truss_beam.png"
+  },
+  {
+   "id": "tube_structure",
+   "name": {
+    "pt": "Estrutura tubular",
+    "en": "Tubular structure"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/tube_structure.json",
+   "picture": "objects/pictures/tube_structure.png"
+  },
+  {
+   "id": "v_column",
+   "name": {
+    "pt": "Pilar em V",
+    "en": "V column"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/v_column.json",
+   "picture": "objects/pictures/v_column.png"
+  },
+  {
+   "id": "wood_beam",
+   "name": {
+    "pt": "Viga de madeira laminada",
+    "en": "Glulam beam"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/wood_beam.json",
+   "picture": "objects/pictures/wood_beam.png"
+  },
+  {
+   "id": "y_column",
+   "name": {
+    "pt": "Pilar em Y",
+    "en": "Y column"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/y_column.json",
+   "picture": "objects/pictures/y_column.png"
+  },
+  {
    "id": "escalator",
    "name": {
     "pt": "Escada rolante",

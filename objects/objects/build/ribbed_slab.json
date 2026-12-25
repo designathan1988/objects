@@ -1,0 +1,36 @@
+{
+ "id": "ribbed_slab",
+ "name": {"pt": "Laje nervurada", "en": "Ribbed slab"},
+ "group": "build.structure",
+ "place": "structure",
+ "source": "ABNT NBR 6118: nervura de 8 cm ou mais a cada 60 a 90 cm, mesa de 5 a 10 cm, faixa maciça na borda",
+ "box": ["w", "h", "d"],
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1.5, "max": 16, "step": 0.001, "default": 4.8, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 1.5, "max": 16, "step": 0.001, "default": 4.8, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura total", "en": "Total depth"}, "type": "length", "unit": "m", "min": 0.2, "max": 0.9, "step": 0.001, "default": 0.35, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "pitch", "name": {"pt": "Distância entre nervuras", "en": "Rib spacing"}, "type": "length", "unit": "m", "min": 0.5, "max": 1.5, "step": 0.05, "default": 0.8},
+  {"id": "rib", "name": {"pt": "Largura da nervura", "en": "Rib width"}, "type": "length", "unit": "m", "min": 0.08, "max": 0.3, "step": 0.005, "default": 0.12},
+  {"id": "way", "name": {"pt": "Nervuras", "en": "Ribs"}, "type": "choice", "default": "both", "options": [{"id": "both", "name": {"pt": "Nos dois sentidos", "en": "Both ways"}}, {"id": "one", "name": {"pt": "Num sentido", "en": "One way"}}]},
+  {"id": "solid", "name": {"pt": "Faixa maciça na borda", "en": "Solid edge band"}, "type": "length", "unit": "m", "min": 0.1, "max": 0.8, "step": 0.01, "default": 0.2},
+  {"id": "body", "name": {"pt": "Material", "en": "Material"}, "type": "material", "kinds": ["stone", "wall", "masonry"], "default": "concrete_fair"}
+ ],
+ "let": [
+  {"id": "tf", "is": "clamp(h * 0.22, 0.05, 0.12)"},
+  {"id": "nx", "is": "max(2, round((w - 2 * solid) / pitch))"},
+  {"id": "nz", "is": "max(2, round((d - 2 * solid) / pitch))"},
+  {"id": "px", "is": "(w - 2 * solid) / nx"},
+  {"id": "pz", "is": "(d - 2 * solid) / nz"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", "tf", "d"], "at": [0, "h - tf", 0], "round": 0.01, "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", "h - tf", "solid"], "at": [0, 0, "(i == 0 ? -1 : 1) * (d - solid) / 2"], "count": 2, "joined": true, "hide": ["top"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["solid", "h - tf", "d - 2 * solid"], "at": ["(i == 0 ? -1 : 1) * (w - solid) / 2", 0, 0], "count": 2, "joined": true, "hide": ["top", "front", "back"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["rib", "h - tf", "d - 2 * solid"], "at": ["-w / 2 + solid + px * (i + 1)", 0, 0], "count": "nx - 1", "hide": ["top", "front", "back"], "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 2 * solid", "h - tf - 0.001", "rib"], "at": [0, 0.001, "-d / 2 + solid + pz * (i + 1)"], "count": "way == 0 ? nz - 1 : 0", "hide": ["top", "left", "right"], "joined": true, "material": "body", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "ribs", "name": {"pt": "Nervuras", "en": "Ribs"}, "is": "nx - 1 + (way == 0 ? nz - 1 : 0)", "unit": "count"},
+  {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * d", "unit": "m2"}
+ ]
+}

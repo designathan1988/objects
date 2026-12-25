@@ -1,0 +1,50 @@
+{
+ "id": "retaining_wall",
+ "name": {"pt": "Muro de contenção", "en": "Retaining wall"},
+ "group": "build.structure",
+ "place": "structure",
+ "source": "ABNT NBR 11682: base de 50 a 70% da altura, dreno e barbacãs de 5 a 10 cm a cada 1,5 a 2 m; gabião em caixas de 1 x 1 x 2 m; acima de 3 m pede projeto específico",
+ "box": ["w", "h", "d"],
+ "fixed": "z",
+ "over": "rail ? 1.11 : 0.05",
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 1, "max": 16, "step": 0.001, "default": 5, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.6, "max": 5, "step": 0.001, "default": 2.2, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "kind", "name": {"pt": "Tipo", "en": "Kind"}, "type": "choice", "default": "wall", "options": [{"id": "wall", "name": {"pt": "Concreto armado", "en": "Reinforced concrete"}}, {"id": "gravity", "name": {"pt": "Pedra (gravidade)", "en": "Stone gravity"}}, {"id": "gabion", "name": {"pt": "Gabião", "en": "Gabions"}}, {"id": "blocks", "name": {"pt": "Blocos encaixados", "en": "Interlocking blocks"}}]},
+  {"id": "drains", "name": {"pt": "Barbacãs (drenos)", "en": "Weep holes"}, "type": "switch", "default": true, "when": "kind < 2"},
+  {"id": "rail", "name": {"pt": "Guarda-corpo em cima", "en": "Guard rail on top"}, "type": "switch", "default": true},
+  {"id": "body", "name": {"pt": "Material", "en": "Material"}, "type": "material", "kinds": ["stone", "masonry"], "default": "concrete_fair"},
+  {"id": "metal", "name": {"pt": "Guarda-corpo e tela", "en": "Rail and mesh"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised"}
+ ],
+ "let": [
+  {"id": "d", "is": "kind == 0 ? clamp(h * 0.6, 0.8, 3) : kind == 1 ? clamp(h * 0.5, 0.6, 2.5) : kind == 2 ? max(1, h * 0.5) : clamp(0.3 + h * 0.12, 0.35, 0.9)"},
+  {"id": "nj", "is": "max(1, ceil(w / 5))"},
+  {"id": "nr", "is": "max(1, round(h / 0.75))"},
+  {"id": "ng", "is": "max(1, round(w / 1.6))"},
+  {"id": "nl", "is": "max(2, round(h / 0.2))"},
+  {"id": "nk", "is": "max(2, min(floor(210 / nl), round(w / 0.45)))"},
+  {"id": "nd", "is": "max(1, round(w / 1.8))"},
+  {"id": "ndr", "is": "max(1, floor((h - 0.6) / 1.2) + 1)"},
+  {"id": "np", "is": "max(2, ceil(w / 1.5) + 1)"},
+  {"id": "zr", "is": "kind == 0 ? d / 2 - 0.4 : -d / 2 + 0.2"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", 0.3, "d"], "at": [0, 0, 0], "round": 0.012, "joined": true, "material": "body", "levels": [0, 2], "when": "kind == 0"},
+  {"shape": "prism", "size": ["w"], "points": [["d / 2 - 0.55", 0.3], ["d / 2 - 0.25", 0.3], ["d / 2 - 0.3", "h", 0.01], ["d / 2 - 0.5", "h", 0.01]], "at": [0, 0, 0], "turn": [0, -90, 0], "joined": true, "material": "body", "levels": [0, 2], "when": "kind == 0"},
+  {"shape": "box", "size": [0.012, "h - 0.3", 0.003], "at": ["-w / 2 + w * (i + 1) / nj", 0.3, "d / 2 - 0.273"], "count": "nj - 1", "turn": ["-atan2(0.05, h - 0.3)", 0, 0], "material": "shadow_gap", "levels": [0, 0], "when": "kind == 0"},
+  {"shape": "prism", "size": ["w"], "points": [["-d / 2", 0], ["d / 2", 0], ["-d / 2 + 0.45", "h", 0.02], ["-d / 2", "h"]], "at": [0, 0, 0], "turn": [0, -90, 0], "when": "kind == 1", "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "dr", "is": "d - (d - 0.6) * floor(i / ng) / max(1, nr - 1)"}], "size": ["w / ng - 0.02", "h / nr - 0.01", "dr - 0.02"], "at": ["-w / 2 + w / ng * (i % ng + 0.5)", "h / nr * floor(i / ng)", "-d / 2 + dr / 2"], "count": "kind == 2 ? ng * nr : 0", "round": 0.011, "joined": true, "material": "stone_rubble", "levels": [0, 1]},
+  {"shape": "prism", "size": ["w"], "points": [["-d / 2", 0], ["d / 2", 0], ["-d / 2 + 0.6", "h"], ["-d / 2", "h"]], "at": [0, 0, 0], "turn": [0, -90, 0], "when": "kind == 2", "material": "stone_rubble", "levels": [2, 2]},
+  {"shape": "box", "size": ["w", 0.008, 0.008], "at": [0, "clamp(h / nr * floor(i / 2) - 0.004, 0, h - 0.008)", "-d / 2 + d - (d - 0.6) * min(nr - 1, max(0, floor(i / 2) - i % 2)) / max(1, nr - 1) - 0.004"], "count": "kind == 2 ? (nr + 1) * 2 : 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.008, "h / nr", 0.008], "at": ["-w / 2 + clamp(w / ng * (i % (ng + 1)), 0.004, w - 0.004)", "h / nr * floor(i / (ng + 1))", "d / 2 - (d - 0.6) * floor(i / (ng + 1)) / max(1, nr - 1) - 0.004"], "count": "kind == 2 ? (ng + 1) * nr : 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["w / nk - 0.008", "h / nl - 0.004", 0.3], "at": ["-w / 2 + w / nk * (i % nk + 0.5)", "h / nl * floor(i / nk)", "d / 2 - 0.15 - (d - 0.3) * floor(i / nk) / max(1, nl - 1)"], "count": "kind == 3 ? nk * nl : 0", "round": "nk * nl > 110 ? 0 : 0.011", "hide": ["bottom", "back"], "material": "body", "levels": [0, 1]},
+  {"shape": "prism", "size": ["w - 0.02"], "points": [["-d / 2", 0], ["d / 2 - 0.02", 0], ["-d / 2 + 0.28", "h - 0.02"], ["-d / 2", "h - 0.02"]], "at": [0, 0, 0], "turn": [0, -90, 0], "when": "kind == 3", "material": "body", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.04, 0.12, 0.04], "at": ["-w / 2 + w * (i % nd + 0.5) / nd", "0.5 + (h - 0.9) * floor(i / nd) / max(1, ndr - 1) - 0.06", "kind == 0 ? d / 2 - 0.29 : d / 2 - (d - 0.45) * (0.5 + (h - 0.9) * floor(i / nd) / max(1, ndr - 1)) / h - 0.03"], "count": "drains && kind < 2 && h > 1 ? nd * ndr : 0", "turn": [90, 0, 0], "material": "rubber", "levels": [0, 1]},
+  {"shape": "tube", "path": [["-w / 2 + 0.05", 0, 0], ["w / 2 - 0.05", 0, 0]], "at": [0, "h + (i == 0 ? 1.076 : 0.55)", "zr"], "radius": 0.024, "count": "rail ? 2 : 0", "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.02, 1.07, 0.02], "at": ["-w / 2 + 0.08 + (w - 0.16) * i / (np - 1)", "h", "zr"], "count": "rail ? np : 0", "material": "metal", "levels": [0, 1]}
+ ],
+ "facts": [
+  {"id": "base", "name": {"pt": "Largura da base", "en": "Base width"}, "is": "d", "unit": "m"}
+ ]
+}

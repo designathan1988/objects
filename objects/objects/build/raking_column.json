@@ -1,0 +1,32 @@
+{
+ "id": "raking_column",
+ "name": {"pt": "Pilar inclinado", "en": "Raking column"},
+ "group": "build.structure",
+ "place": "structure",
+ "source": "Medidas de mercado: inclinação de 5 a 30 graus com a vertical, base articulada ou engastada",
+ "box": ["run + size + 0.18", "h", "size + 0.18"],
+ "fixed": "z",
+ "over": "size * 0.7",
+ "loose": true,
+ "params": [
+  {"id": "lean", "name": {"pt": "Inclinação", "en": "Lean"}, "type": "angle", "unit": "deg", "min": 0, "max": 40, "step": 1, "default": 15},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1, "max": 10, "step": 0.001, "default": 3.2, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "size", "name": {"pt": "Diâmetro ou lado", "en": "Diameter or side"}, "type": "length", "unit": "m", "min": 0.1, "max": 1, "step": 0.001, "default": 0.3, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "kind", "name": {"pt": "Seção", "en": "Section"}, "type": "choice", "default": "round", "options": [{"id": "round", "name": {"pt": "Redonda", "en": "Round"}}, {"id": "square", "name": {"pt": "Quadrada", "en": "Square"}}, {"id": "steel", "name": {"pt": "Tubo de aço com ponteira", "en": "Tapered steel tube"}}]},
+  {"id": "body", "name": {"pt": "Material", "en": "Material"}, "type": "material", "kinds": ["stone", "wall", "metal", "wood"], "default": "concrete_fair"}
+ ],
+ "let": [
+  {"id": "run", "is": "h * tan(lean)"}
+ ],
+ "parts": [
+  {"shape": "tube", "path": [["-run / 2", 0.02, 0], ["run / 2", "h - 0.012", 0]], "at": [0, 0, 0], "radius": "size / 2", "when": "kind == 0", "material": "body", "levels": [0, 2]},
+  {"shape": "tube", "path": [["-run / 2", 0.02, 0], ["run / 2", "h - 0.012", 0]], "at": [0, 0, 0], "radius": "size / 2", "when": "kind == 1", "section": "square", "material": "body", "levels": [0, 2]},
+  {"shape": "tube", "path": [["(-run / 2) + ((run / 2) - (-run / 2)) * 0.1", "(0.02) + ((h - 0.012) - (0.02)) * 0.1", "(0) + ((0) - (0)) * 0.1"], ["(-run / 2) + ((run / 2) - (-run / 2)) * 0.9", "(0.02) + ((h - 0.012) - (0.02)) * 0.9", "(0) + ((0) - (0)) * 0.9"]], "at": [0, 0, 0], "radius": "(size / 2) * 0.8", "when": "kind == 2", "material": "body", "levels": [0, 2]},
+  {"shape": "tube", "path": [["-run / 2", 0.02, 0], ["run / 2", "h - 0.012", 0]], "at": [0, 0, 0], "radius": "(size / 2) * 0.35", "when": "kind == 2", "material": "body", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["size / 2 + 0.09", 0.03, "size / 2 + 0.09"], "at": ["-run / 2", 0, "0"], "round": 0.006, "material": "steel", "levels": [0, 2]},
+  {"shape": "box", "size": ["size + 0.14", 0.024, "size + 0.14"], "at": ["run / 2", "h - 0.024", 0], "round": 0.004, "material": "steel", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "shift", "name": {"pt": "Deslocamento no topo", "en": "Shift at the top"}, "is": "run", "unit": "m"}
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "id": "roof_truss",
+ "name": {"pt": "Tesoura de telhado", "en": "Roof truss"},
+ "group": "build.structure",
+ "place": "structure",
+ "source": "ABNT NBR 7190: tesoura de vão de 6 a 14 m, inclinação de 25 a 40% para telha de barro, distância de 2,50 a 4,00 m entre tesouras",
+ "box": ["w", "h", "d"],
+ "over": "0.02 + d * 0.1",
+ "params": [
+  {"id": "w", "name": {"pt": "Vão", "en": "Span"}, "type": "length", "unit": "m", "min": 3, "max": 20, "step": 0.001, "default": 7, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.6, "max": 8, "step": 0.001, "default": 1.5, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Espessura das peças", "en": "Member thickness"}, "type": "length", "unit": "m", "min": 0.04, "max": 0.25, "step": 0.001, "default": 0.08, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "tall", "name": {"pt": "Altura das peças", "en": "Member depth"}, "type": "length", "unit": "m", "min": 0.08, "max": 0.3, "step": 0.005, "default": 0.16},
+  {"id": "form", "name": {"pt": "Tipo", "en": "Type"}, "type": "choice", "default": "king", "options": [{"id": "king", "name": {"pt": "Com pendural", "en": "King post"}}, {"id": "queen", "name": {"pt": "Dois pendurais", "en": "Queen post"}}, {"id": "fink", "name": {"pt": "Fink (W)", "en": "Fink (W)"}}]},
+  {"id": "plates", "name": {"pt": "Ferragens", "en": "Steel straps"}, "type": "switch", "default": true},
+  {"id": "wood", "name": {"pt": "Madeira", "en": "Wood"}, "type": "material", "kinds": ["wood", "paint"], "default": "pine"},
+  {"id": "metal", "name": {"pt": "Ferragens", "en": "Straps"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black"}
+ ],
+ "let": [
+  {"id": "tv", "is": "tall / cos(atan2(h - tall, w / 2))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", "tall", "d"], "at": [0, 0, 0], "round": 0.003, "grain": "x", "material": "wood", "levels": [0, 2]},
+  {"shape": "prism", "size": ["d - 0.006"], "points": [["-w / 2", "tall * 0.55"], ["-w / 2 + tall * 1.2", "tall * 0.55"], [0, "h - tv"], [0, "h"], ["-w / 2", "tall"]], "at": [0, 0, 0], "grain": "x", "material": "wood", "levels": [0, 2]},
+  {"shape": "prism", "size": ["d - 0.006"], "points": [["-(-w / 2)", "tall"], [0, "h"], [0, "h - tv"], ["-(-w / 2 + tall * 1.2)", "tall * 0.55"], ["-(-w / 2)", "tall * 0.55"]], "at": [0, 0, 0], "grain": "x", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["tall * 0.9", "h - tv * 0.6 - tall * 0.4", "d * 1.03"], "at": [0, "tall * 0.4", 0], "when": "form == 0", "round": 0.003, "grain": "y", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["tall * 0.8", "(tall + (h - tall) * (1 - 2 * (w / 6) / w)) - tall * 0.8", "d * 1.03"], "at": ["(i == 0 ? -1 : 1) * w / 6", "tall * 0.4", 0], "count": "form == 1 ? 2 : 0", "round": 0.003, "grain": "y", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["w / 3", "tall * 0.8", "d * 0.94"], "at": [0, "(tall + (h - tall) * (1 - 2 * (w / 6) / w)) - tv - tall * 0.6", 0], "when": "form == 1", "round": 0.003, "grain": "x", "material": "wood", "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "sd", "is": "i % 2 == 0 ? -1 : 1"}, {"id": "xa", "is": "form == 0 ? tall * 0.4 : form == 1 ? w / 6 + tall * 0.3 : w / 6"}, {"id": "ya", "is": "form == 0 ? tall * 1.1 : tall * 0.9"}, {"id": "xb", "is": "form == 0 ? w / 4 : form == 1 ? w * 0.32 : i < 2 ? w / 4 : 0.03"}, {"id": "ytop_", "is": "(tall + (h - tall) * (1 - 2 * (xb) / w))"}], "path": [["sd * xa", "ya", 0], ["sd * xb", "ytop_ - tv * 0.7", 0]], "at": [0, 0, 0], "radius": "d * 0.42", "section": "square", "count": "form == 2 ? 4 : 2", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["tall * 1.5", "tall * 0.8", "d + 0.016"], "at": ["(i - 1) * (w / 2 - tall * 0.9)", "tall * 0.1", 0], "count": "plates ? 3 : 0", "round": 0.002, "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.012, "d + 0.036", 0.012], "at": ["(floor(i / 2) - 1) * (w / 2 - tall * 0.9) + (i % 2 == 0 ? -1 : 1) * tall * 0.4", "tall * 0.5 - d / 2 - 0.018", 0], "count": "plates ? 6 : 0", "turn": [90, 0, 0], "material": "metal", "levels": [0, 0]}
+ ],
+ "facts": [
+  {"id": "slope", "name": {"pt": "Inclinação", "en": "Slope"}, "is": "(h - tall) / (w / 2) * 100", "unit": "%"}
+ ]
+}

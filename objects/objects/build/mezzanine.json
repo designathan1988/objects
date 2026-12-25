@@ -1,0 +1,48 @@
+{
+ "id": "mezzanine",
+ "name": {"pt": "Mezanino", "en": "Mezzanine"},
+ "group": "build.structure",
+ "place": "structure",
+ "source": "Medidas de mercado: pé-direito livre de 2,30 m ou mais embaixo e em cima, viga principal a cada 4 a 6 m, barrote a cada 60 cm a 1,20 m, guarda-corpo de 1,10 m (NBR 14718)",
+ "box": ["w", "h + 1.1", "d"],
+ "clear": {"front": 1},
+ "over": 0.06,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 2, "max": 14, "step": 0.001, "default": 5, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 1.5, "max": 10, "step": 0.001, "default": 3.5, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do piso", "en": "Floor height"}, "type": "length", "unit": "m", "min": 2, "max": 5, "step": 0.001, "default": 2.7, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "gap", "name": {"pt": "Distância entre pilares", "en": "Column spacing"}, "type": "length", "unit": "m", "min": 2, "max": 6, "step": 0.1, "default": 4},
+  {"id": "open_side", "name": {"pt": "Lado sem guarda-corpo", "en": "Side without a guard"}, "type": "choice", "default": "back", "options": [{"id": "back", "name": {"pt": "Fundo", "en": "Back"}}, {"id": "left", "name": {"pt": "Fundo e esquerda", "en": "Back and left"}}, {"id": "none", "name": {"pt": "Nenhum", "en": "None"}}]},
+  {"id": "deck", "name": {"pt": "Piso", "en": "Deck"}, "type": "material", "kinds": ["wood", "metal", "stone"], "default": "oak_natural"},
+  {"id": "metal", "name": {"pt": "Estrutura", "en": "Frame"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite"}
+ ],
+ "let": [
+  {"id": "nx", "is": "max(2, round((w - 0.12) / gap) + 1)"},
+  {"id": "nz", "is": "max(2, round((d - 0.12) / gap) + 1)"},
+  {"id": "nj", "is": "max(2, min(40, round(w / 0.6) + 1))"},
+  {"id": "na", "is": "min(110, ceil((w - 0.1) / 0.12))"},
+  {"id": "nb", "is": "min(80, ceil((d - 0.1) / 0.12))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", 0.035, "d"], "at": [0, "h - 0.035", 0], "round": 0.003, "joined": true, "material": "deck", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "q", "is": "i"}], "size": ["w", 0.012, 0.11], "at": [0, "q % 2 == 0 ? h - 0.255 : h - 0.047", "(q < 2 ? -1 : 1) * (d / 2 - 0.055)"], "count": 4, "grain": "x", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.196, 0.008], "at": [0, "h - 0.243", "(i == 0 ? -1 : 1) * (d / 2 - 0.055)"], "count": 2, "hide": ["top", "bottom"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.05, 0.12, "d - 0.12"], "at": ["-w / 2 + 0.03 + (w - 0.06) * i / (nj - 1)", "h - 0.157", 0], "count": "nj", "hide": ["front", "back", "top"], "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.12, "h - 0.255", 0.12], "at": ["-w / 2 + 0.06 + (w - 0.12) * (i % nx) / (nx - 1)", 0, "-d / 2 + 0.06 + (d - 0.12) * floor(i / nx) / (nz - 1)"], "count": "nx * nz", "round": 0.006, "hide": ["top"], "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.2, 0.014, 0.2], "at": ["-w / 2 + 0.06 + (w - 0.12) * (i % nx) / (nx - 1)", 0, "-d / 2 + 0.06 + (d - 0.12) * floor(i / nx) / (nz - 1)"], "count": "nx * nz", "round": 0.002, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.03, 0.045], "at": [0, "h + (i == 0 ? 1.07 : 0.09)", "d / 2 - 0.03"], "count": 2, "round": 0.003, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.045, 0.03, "d"], "at": ["(i < 2 ? 1 : -1) * (w / 2 - 0.0225)", "h + (i % 2 == 0 ? 1.07 : 0.09)", 0], "count": "open_side == 1 ? 2 : 4", "round": 0.003, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.03, 0.045], "at": [0, "h + (i == 0 ? 1.07 : 0.09)", "-d / 2 + 0.03"], "count": "open_side == 2 ? 2 : 0", "round": 0.003, "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.0065, 0.95, 0.0065], "at": ["-w / 2 + 0.05 + (w - 0.1) * (i + 0.5) / na", "h + 0.12", "d / 2 - 0.03"], "count": "na", "hide": ["top", "bottom"], "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.0065, 0.95, 0.0065], "at": ["(i < nb ? 1 : -1) * (w / 2 - 0.0225)", "h + 0.12", "-d / 2 + 0.05 + (d - 0.1) * (i % nb + 0.5) / nb"], "count": "open_side == 1 ? nb : nb * 2", "hide": ["top", "bottom"], "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.0065, 0.95, 0.0065], "at": ["-w / 2 + 0.05 + (w - 0.1) * (i + 0.5) / na", "h + 0.12", "-d / 2 + 0.03"], "count": "open_side == 2 ? na : 0", "hide": ["top", "bottom"], "material": "metal", "levels": [0, 0]}
+ ],
+ "anchors": [
+  {"id": "top", "kind": "surface", "at": [0, "h", 0], "face": 0},
+  {"id": "under", "kind": "stand", "at": [0, 0, 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * d", "unit": "m2"},
+  {"id": "columns", "name": {"pt": "Pilares", "en": "Columns"}, "is": "nx * nz", "unit": "count"}
+ ]
+}

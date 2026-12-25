@@ -1,0 +1,54 @@
+{
+ "id": "footbridge",
+ "name": {"pt": "Passarela", "en": "Footbridge"},
+ "group": "build.structure",
+ "place": "structure",
+ "source": "ABNT NBR 9050 e NBR 7188: largura livre de 1,20 m ou mais, carga de multidão de 5 kN/m2, altura livre de 5,50 m sobre rodovia, guarda-corpo de 1,10 m",
+ "box": ["w", "h + 1.14", "d"],
+ "over": 0.1,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Vão", "en": "Span"}, "type": "length", "unit": "m", "min": 3, "max": 40, "step": 0.001, "default": 12, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 1.2, "max": 6, "step": 0.001, "default": 2.2, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do piso", "en": "Deck height"}, "type": "length", "unit": "m", "min": 0.5, "max": 9, "step": 0.001, "default": 3.2, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "kind", "name": {"pt": "Estrutura", "en": "Structure"}, "type": "choice", "default": "truss", "options": [{"id": "truss", "name": {"pt": "Treliça lateral", "en": "Side trusses"}}, {"id": "beam", "name": {"pt": "Viga por baixo", "en": "Beams below"}}, {"id": "arch", "name": {"pt": "Arco por baixo", "en": "Arch below"}}]},
+  {"id": "ends", "name": {"pt": "Apoios", "en": "Supports"}, "type": "choice", "default": "piers", "options": [{"id": "piers", "name": {"pt": "Pilares", "en": "Piers"}}, {"id": "none", "name": {"pt": "Sem", "en": "None"}}]},
+  {"id": "lit", "name": {"pt": "Fita de luz no guarda-corpo", "en": "Light strip on the rail"}, "type": "switch", "default": true},
+  {"id": "deck", "name": {"pt": "Piso", "en": "Deck"}, "type": "material", "kinds": ["wood", "metal", "stone"], "default": "teak"},
+  {"id": "metal", "name": {"pt": "Estrutura", "en": "Structure"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite"},
+  {"id": "body", "name": {"pt": "Pilares", "en": "Piers"}, "type": "material", "kinds": ["stone", "wall"], "default": "concrete_fair"}
+ ],
+ "let": [
+  {"id": "nb", "is": "min(160, round(w / 0.15))"},
+  {"id": "nj", "is": "max(2, 2 * round(w / 2.6))"},
+  {"id": "bh", "is": "kind == 0 ? 0.16 : min(clamp(w / 22, 0.2, 1), h - 0.2)"},
+  {"id": "rs", "is": "min(h * 0.55, w * 0.14)"},
+  {"id": "ra", "is": "(w * w * 0.9 / 4 + rs * rs) / (2 * rs)"},
+  {"id": "aa", "is": "atan2(w * 0.4743, ra - rs)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w / nb - 0.008", 0.04, "d - 0.24"], "at": ["-w / 2 + w * (i + 0.5) / nb", "h - 0.04", 0], "count": "nb", "grain": "z", "material": "deck", "levels": [0, 0]},
+  {"shape": "box", "size": ["w", 0.04, "d - 0.24"], "at": [0, "h - 0.04", 0], "material": "deck", "levels": [1, 2]},
+  {"shape": "box", "size": ["w", "bh", 0.1], "at": [0, "h - 0.04 - bh + (kind == 0 ? 0.06 : 0)", "(i == 0 ? -1 : 1) * (d / 2 - 0.07)"], "count": 2, "round": 0.004, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.08, 0.1, "d - 0.2"], "at": ["-w / 2 + 0.04 + (w - 0.08) * i / nj", "h - 0.14", 0], "count": "nj + 1", "hide": ["front", "back", "top"], "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.06, 0.08], "at": [0, "h + 1.07", "(i == 0 ? -1 : 1) * (d / 2 - 0.07)"], "count": 2, "round": 0.006, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.05, 1.07, 0.05], "at": ["-w / 2 + 0.025 + (w - 0.05) * floor(i / 2) / nj", "h", "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.07)"], "count": "(nj + 1) * 2", "grain": "y", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "q", "is": "floor(i / 2)"}], "path": [["-w / 2 + 0.025 + (w - 0.05) * q / nj", "q % 2 == 0 ? h + 0.04 : h + 1.06", 0], ["-w / 2 + 0.025 + (w - 0.05) * (q + 1) / nj", "q % 2 == 0 ? h + 1.06 : h + 0.04", 0]], "at": [0, 0, "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.07)"], "radius": 0.02, "section": "square", "count": "kind == 0 ? nj * 2 : 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [["-w / 2", 0, 0], ["w / 2", 0, 0]], "at": [0, "h + 0.12 + 0.105 * floor(i / 2)", "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.1)"], "radius": 0.005, "count": 18, "material": "steel", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.1", 0.008, 0.016], "at": [0, "h + 1.062", "(i == 0 ? -1 : 1) * (d / 2 - 0.07)"], "count": "lit ? 2 : 0", "material": "lamp_strip", "levels": [0, 0]},
+  {"shape": "lathe", "points": [["ra - 0.2", -0.08], ["ra", -0.08], ["ra", 0.08], ["ra - 0.2", 0.08], ["ra - 0.2", -0.08]], "at": [0, "h - 0.04 - bh - ra", "(i == 0 ? -1 : 1) * (d / 2 - 0.15)"], "count": "kind == 2 ? 2 : 0", "sweep": "2 * aa", "turn": [90, 0, "90 - aa"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "xk", "is": "-w / 2 + w * (floor(i / 2) + 0.5) / 8"}], "size": [0.08, "max(0.02, ra - sqrt(max(0, ra * ra - xk * xk)))", 0.08], "at": ["xk", "h - 0.04 - bh - max(0.02, ra - sqrt(max(0, ra * ra - xk * xk)))", "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.15)"], "count": "kind == 2 ? 16 : 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.35, "h - 0.05 - (kind == 0 ? 0.08 : bh)", "d - 0.3"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.35)", 0, 0], "count": "ends == 0 ? 2 : 0", "round": 0.012, "joined": true, "material": "body", "levels": [0, 2]}
+ ],
+ "lights": [
+  {"at": ["-w / 2 + w * (i + 0.5) / 4", "h + 1", 0], "lumens": 300, "kelvin": 3000, "count": "lit ? 4 : 0"}
+ ],
+ "anchors": [
+  {"id": "left", "kind": "walk", "at": ["-w / 2 - 0.4", "h", 0], "face": 90},
+  {"id": "right", "kind": "walk", "at": ["w / 2 + 0.4", "h", 0], "face": -90}
+ ],
+ "facts": [
+  {"id": "free", "name": {"pt": "Largura livre", "en": "Clear width"}, "is": "d - 0.24", "unit": "m"},
+  {"id": "under", "name": {"pt": "Altura livre embaixo", "en": "Clearance below"}, "is": "max(0, h - 0.04 - bh)", "unit": "m"}
+ ]
+}

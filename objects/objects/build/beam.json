@@ -1,0 +1,36 @@
+{
+ "id": "beam",
+ "name": {"pt": "Viga de concreto", "en": "Concrete beam"},
+ "group": "build.structure",
+ "place": "structure",
+ "source": "ABNT NBR 6118: largura de 12 cm ou mais, altura de 1/10 a 1/12 do vão, mísula de até 1/10 do vão",
+ "box": ["w", "h", "bw"],
+ "below": "hh",
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.5, "max": 14, "step": 0.001, "default": 4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura da viga", "en": "Beam depth"}, "type": "length", "unit": "m", "min": 0.2, "max": 1.5, "step": 0.001, "default": 0.4, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.12, "max": 0.8, "step": 0.001, "default": 0.2, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "kind", "name": {"pt": "Seção", "en": "Section"}, "type": "choice", "default": "rect", "options": [{"id": "rect", "name": {"pt": "Retangular", "en": "Rectangular"}}, {"id": "tee", "name": {"pt": "Em T", "en": "T-shaped"}}, {"id": "inverted", "name": {"pt": "Em T invertido", "en": "Inverted T"}}, {"id": "angle", "name": {"pt": "Em L", "en": "L-shaped"}}]},
+  {"id": "haunch", "name": {"pt": "Mísula nas pontas (0 = sem)", "en": "Haunch at the ends (0 = none)"}, "type": "length", "unit": "m", "min": 0, "max": 1.5, "step": 0.05, "default": 0},
+  {"id": "ease", "name": {"pt": "Quina chanfrada", "en": "Chamfered edge"}, "type": "length", "unit": "m", "min": 0.003, "max": 0.05, "step": 0.001, "default": 0.015},
+  {"id": "body", "name": {"pt": "Material", "en": "Material"}, "type": "material", "kinds": ["stone", "wall", "wood"], "default": "concrete_fair"}
+ ],
+ "let": [
+  {"id": "tf", "is": "clamp(h * 0.25, 0.08, 0.2)"},
+  {"id": "bw", "is": "kind == 0 ? d : d + min(0.8, h * 1.2)"},
+  {"id": "hl", "is": "min(haunch, w * 0.3)"},
+  {"id": "hh", "is": "hl * 0.33"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", "h", "d"], "at": [0, 0, 0], "round": "min(ease, d * 0.4)", "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.004", "tf", "bw"], "at": [0, "kind == 2 ? 0 : h - tf", 0], "when": "kind == 1 || kind == 2", "round": "min(ease, tf * 0.4)", "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.004", "tf", "(bw - d) / 2 + 0.01"], "at": [0, 0, "bw / 2 - (bw - d) / 4 - 0.005"], "when": "kind == 3", "round": "min(ease, tf * 0.4)", "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "prism", "size": ["d - 0.002"], "points": [[0, 0], ["hl", "hh"], [0, "hh"]], "at": ["-w / 2", "-hh", 0], "when": "hl > 0.05", "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "prism", "size": ["d - 0.002"], "points": [[0, 0], [0, "hh"], ["-hl", "hh"]], "at": ["w / 2", "-hh", 0], "when": "hl > 0.05", "joined": true, "material": "body", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "ratio", "name": {"pt": "Vão dividido pela altura", "en": "Span over depth"}, "is": "w / h", "unit": "count"},
+  {"id": "volume", "name": {"pt": "Volume de concreto", "en": "Concrete volume"}, "is": "w * h * d", "unit": "m3"}
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "id": "pile_cap",
+ "name": {"pt": "Bloco sobre estacas", "en": "Pile cap"},
+ "group": "build.structure",
+ "place": "structure",
+ "source": "ABNT NBR 6118: bloco com altura de 0,6 vez a distância entre estacas ou mais; estacas a 3 diâmetros de eixo a eixo e 15 cm de borda (NBR 6122)",
+ "box": ["w", "h", "d"],
+ "mount": "-(h)",
+ "over": 0.45,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.6, "max": 5, "step": 0.001, "default": 1.6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.6, "max": 5, "step": 0.001, "default": 1.6, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.8, "max": 4, "step": 0.001, "default": 1.6, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "cap", "name": {"pt": "Altura do bloco", "en": "Cap height"}, "type": "length", "unit": "m", "min": 0.3, "max": 1.6, "step": 0.01, "default": 0.6},
+  {"id": "dia", "name": {"pt": "Diâmetro da estaca", "en": "Pile diameter"}, "type": "length", "unit": "m", "min": 0.2, "max": 0.8, "step": 0.01, "default": 0.3},
+  {"id": "col", "name": {"pt": "Largura do arranque", "en": "Stub width"}, "type": "length", "unit": "m", "min": 0.14, "max": 0.8, "step": 0.01, "default": 0.35},
+  {"id": "bars", "name": {"pt": "Ferros de espera", "en": "Starter bars"}, "type": "switch", "default": true},
+  {"id": "body", "name": {"pt": "Material", "en": "Material"}, "type": "material", "kinds": ["stone", "wall", "masonry"], "default": "concrete_fair"}
+ ],
+ "let": [
+  {"id": "hc", "is": "min(cap, h - 0.45)"},
+  {"id": "yb", "is": "h - 0.25 - hc"},
+  {"id": "rp", "is": "min(dia, min(w, d) - 0.32) / 2"},
+  {"id": "nx", "is": "max(1, min(5, floor((w - 0.3 - 2 * rp) / (6 * rp)) + 1))"},
+  {"id": "nz", "is": "max(1, min(5, floor((d - 0.3 - 2 * rp) / (6 * rp)) + 1))"},
+  {"id": "cs", "is": "min(col, min(w, d) * 0.6)"}
+ ],
+ "parts": [
+  {"shape": "cyl", "size": ["rp", "yb", "rp"], "at": ["(nx == 1 ? 0 : -w / 2 + rp + 0.15 + (w - 2 * rp - 0.3) * (i % nx) / max(1, nx - 1))", 0, "(nz == 1 ? 0 : -d / 2 + rp + 0.15 + (d - 2 * rp - 0.3) * floor(i / nx) / max(1, nz - 1))"], "count": "nx * nz", "hide": ["top"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", "hc", "d"], "at": [0, "yb", 0], "round": 0.012, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["cs", 0.25, "cs"], "at": [0, "h - 0.25", 0], "round": 0.012, "material": "body", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.008, 0.45, 0.008], "at": ["(i % 2 == 0 ? -1 : 1) * ((cs) / 2 - 0.05)", "h - 0.02", "(i < 2 ? -1 : 1) * ((cs) / 2 - 0.05)"], "count": 4, "when": "bars", "hide": ["bottom"], "material": "bark", "levels": [0, 1]}
+ ],
+ "facts": [
+  {"id": "piles", "name": {"pt": "Estacas", "en": "Piles"}, "is": "nx * nz", "unit": "count"},
+  {"id": "volume", "name": {"pt": "Volume de concreto", "en": "Concrete volume"}, "is": "w * d * hc", "unit": "m3"}
+ ]
+}

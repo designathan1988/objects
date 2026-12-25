@@ -1,0 +1,43 @@
+{
+ "id": "raised_base",
+ "name": {"pt": "Fundação elevada", "en": "Raised base"},
+ "group": "build.structure",
+ "place": "structure",
+ "source": "Medidas de mercado: pilotis baixo de 40 cm a 1,50 m, pilares a cada 2 a 3 m, piso ventilado; aberturas de ventilação de 1/150 da área",
+ "box": ["w", "h", "d"],
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1.5, "max": 14, "step": 0.001, "default": 5, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 1.5, "max": 14, "step": 0.001, "default": 4, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.35, "max": 2, "step": 0.001, "default": 0.8, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "gap", "name": {"pt": "Distância entre pilares", "en": "Pier spacing"}, "type": "length", "unit": "m", "min": 1.2, "max": 4, "step": 0.1, "default": 2.4},
+  {"id": "pier", "name": {"pt": "Largura do pilar", "en": "Pier width"}, "type": "length", "unit": "m", "min": 0.15, "max": 0.6, "step": 0.005, "default": 0.3},
+  {"id": "skirt", "name": {"pt": "Fechamento", "en": "Skirt"}, "type": "choice", "default": "vents", "options": [{"id": "open", "name": {"pt": "Aberto", "en": "Open"}}, {"id": "vents", "name": {"pt": "Com respiros", "en": "With vents"}}, {"id": "slats", "name": {"pt": "Ripado", "en": "Slatted"}}]},
+  {"id": "body", "name": {"pt": "Pilares e laje", "en": "Piers and slab"}, "type": "material", "kinds": ["stone", "wall", "masonry"], "default": "concrete_fair"},
+  {"id": "wall_m", "name": {"pt": "Fechamento", "en": "Skirt"}, "type": "material", "kinds": ["masonry", "wall", "stone", "wood"], "default": "brick_red", "when": "skirt > 0"}
+ ],
+ "let": [
+  {"id": "nx", "is": "max(2, round((w - pier) / gap) + 1)"},
+  {"id": "nz", "is": "max(2, round((d - pier) / gap) + 1)"},
+  {"id": "bw", "is": "min(0.2, pier)"},
+  {"id": "nv", "is": "max(1, round(w / 1.8))"},
+  {"id": "ns", "is": "max(6, min(120, round(w / 0.09)))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", 0.12, "d"], "at": [0, "h - 0.12", 0], "round": 0.012, "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.1", 0.2, "bw"], "at": [0, "h - 0.32", "-d / 2 + pier / 2 + 0.05 + (d - pier - 0.1) * i / (nz - 1)"], "count": "nz", "hide": ["top"], "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["pier", "h - 0.32", "pier"], "at": ["-w / 2 + pier / 2 + 0.05 + (w - pier - 0.1) * (i % nx) / (nx - 1)", 0, "-d / 2 + pier / 2 + 0.05 + (d - pier - 0.1) * floor(i / nx) / (nz - 1)"], "count": "nx * nz", "round": 0.012, "hide": ["top", "bottom"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.1", "h - 0.32", 0.12], "at": [0, 0, "(i == 0 ? -1 : 1) * (d / 2 - 0.12)"], "count": "skirt == 1 ? 2 : 0", "hide": ["top", "bottom"], "joined": true, "material": "wall_m", "levels": [0, 2]},
+  {"shape": "box", "size": [0.12, "h - 0.32", "d - 0.3"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.12)", 0, 0], "count": "skirt == 1 ? 2 : 0", "hide": ["top", "bottom", "front", "back"], "joined": true, "material": "wall_m", "levels": [0, 2]},
+  {"shape": "box", "size": [0.3, 0.14, 0.02], "at": ["-w / 2 + w * (floor(i / 2) + 0.5) / nv", "(h - 0.32) * 0.55", "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.055)"], "count": "skirt == 1 ? nv * 2 : 0", "round": 0.002, "material": "iron_black", "levels": [0, 1]},
+  {"shape": "box", "size": [0.3, 0.008, 0.012], "at": ["-w / 2 + w * (floor(i / 8) + 0.5) / nv", "(h - 0.32) * 0.55 + 0.02 + 0.033 * (floor(i / 2) % 4)", "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.043)"], "count": "skirt == 1 ? nv * 8 : 0", "turn": [25, 0, 0], "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": [0.05, "h - 0.34", 0.02], "at": ["-w / 2 + 0.08 + (w - 0.16) * (floor(i / 2) + 0.5) / ns", 0, "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.06)"], "count": "skirt == 2 ? ns * 2 : 0", "hide": ["top", "bottom"], "grain": "y", "material": "wall_m", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.12", "h - 0.34", 0.012], "at": [0, 0, "(i == 0 ? -1 : 1) * (d / 2 - 0.09)"], "count": "skirt == 2 ? 2 : 0", "hide": ["top", "bottom"], "material": "lacquer_black", "levels": [0, 2]}
+ ],
+ "anchors": [
+  {"id": "top", "kind": "surface", "at": [0, "h", 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "piers", "name": {"pt": "Pilares", "en": "Piers"}, "is": "nx * nz", "unit": "count"},
+  {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * d", "unit": "m2"}
+ ]
+}
