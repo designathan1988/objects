@@ -1,0 +1,48 @@
+{
+ "id": "light_bollard",
+ "name": {"pt": "Balizador luminoso", "en": "Light bollard"},
+ "group": "city.lamps",
+ "place": "ground",
+ "source": "Medidas de mercado: balizador de 40 cm a 1,10 m por 8 a 22 cm de diâmetro, luz quente de 200 a 1.500 lm, um a cada 3 a 5 m do caminho",
+ "box": ["w + 0.05", "h", "w + 0.05"],
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.35, "max": 1.3, "step": 0.001, "default": 0.9, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "w", "name": {"pt": "Diâmetro", "en": "Diameter"}, "type": "length", "unit": "m", "min": 0.08, "max": 0.28, "step": 0.001, "default": 0.14, "handle": {"axis": "r", "still": "middle"}},
+  {"id": "form", "name": {"pt": "Formato", "en": "Form"}, "type": "choice", "default": "louvre", "options": [{"id": "louvre", "name": {"pt": "Aletas", "en": "Louvres"}}, {"id": "hat", "name": {"pt": "Chapéu", "en": "Mushroom cap"}}, {"id": "slot", "name": {"pt": "Quadrado com fenda", "en": "Square with a slot"}}]},
+  {"id": "lumens", "name": {"pt": "Força da luz", "en": "Brightness"}, "type": "number", "unit": "lm", "min": 100, "max": 2500, "step": 100, "default": 500},
+  {"id": "kelvin", "name": {"pt": "Temperatura da luz", "en": "Colour temperature"}, "type": "number", "unit": "K", "min": 2000, "max": 6500, "step": 100, "default": 3000},
+  {"id": "metal", "name": {"pt": "Corpo", "en": "Body"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite"}
+ ],
+ "let": [
+  {"id": "lz", "is": "clamp(h * 0.24, 0.1, 0.26)"},
+  {"id": "nv", "is": "max(3, round(lz / 0.034))"}
+ ],
+ "parts": [
+  {"shape": "cyl", "size": ["w / 2 + 0.025", 0.012, "w / 2 + 0.025"], "at": [0, 0, 0], "when": "form < 2", "round": 0.003, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w + 0.05", 0.012, "w + 0.05"], "at": [0, 0, 0], "when": "form == 2", "round": 0.003, "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.006, 0.006, 0.006], "at": ["(w / 2 + 0.013) * cos(i * 90 + 45)", 0.012, "(w / 2 + 0.013) * sin(i * 90 + 45)"], "count": "form < 2 ? 4 : 0", "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "size": ["w / 2", "h - 0.05 - lz", "w / 2"], "at": [0, 0.012, 0], "round": 0.003, "material": "metal", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "cyl", "size": ["w * 0.36", "lz + 0.02", "w * 0.36"], "at": [0, "h - 0.05 - lz", 0], "pick": "kelvin < 2600 ? 0 : kelvin < 4600 ? 1 : 2", "material": ["lamp_sodium", "lamp_strip", "lamp_cool"], "levels": [0, 2], "when": "form == 0"},
+  {"shape": "lathe", "points": [["w * 0.34", 0.008], ["w / 2", 0], ["w / 2", 0.004], ["w * 0.34", 0.016]], "at": [0, "h - 0.045 - lz + lz * (i + 0.6) / nv", 0], "count": "nv", "material": "metal", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "cyl", "size": ["w / 2", 0.036, "w / 2"], "at": [0, "h - 0.036", 0], "round": 0.008, "material": "metal", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "tube", "path": [[0, 0, 0], [0, "lz + 0.02", 0]], "at": ["w * 0.44 * cos(i * 120 + 30)", "h - 0.055 - lz", "w * 0.44 * sin(i * 120 + 30)"], "radius": 0.004, "section": "square", "count": 3, "material": "metal", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "cyl", "size": ["w * 0.3", "h - 0.13", "w * 0.3"], "at": [0, 0.012, 0], "round": 0.003, "material": "metal", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "cyl", "size": ["w * 0.34", 0.05, "w * 0.34"], "at": [0, "h - 0.118", 0], "pick": "kelvin < 2600 ? 0 : kelvin < 4600 ? 1 : 2", "round": 0.004, "material": ["lamp_sodium", "lamp_strip", "lamp_cool"], "levels": [0, 2], "when": "form == 1"},
+  {"shape": "lathe", "points": [["w / 2 + 0.018", 0], ["w / 2 + 0.024", 0.004, 0.002], ["w / 2 + 0.018", 0.014, 0, 0.01], ["w * 0.2", 0.062, 0, 0.004], [0, 0.068], [0, 0.03], ["w / 2 + 0.01", 0.004], ["w / 2 + 0.018", 0]], "at": [0, "h - 0.068", 0], "material": "metal", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["w", "h - 0.012 - lz - 0.05", "w"], "at": [0, 0.012, 0], "round": 0.004, "material": "metal", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "box", "size": ["w", 0.05, "w"], "at": [0, "h - 0.05", 0], "round": 0.004, "material": "metal", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "box", "size": ["w", "lz + 0.004", "w * 0.42"], "at": [0, "h - 0.052 - lz", "-w * 0.29"], "material": "metal", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "box", "size": ["w * 0.9", "lz + 0.002", 0.006], "at": [0, "h - 0.051 - lz", "-w * 0.08 + 0.0045"], "pick": "kelvin < 2600 ? 0 : kelvin < 4600 ? 1 : 2", "hide": ["top", "bottom", "back"], "material": ["lamp_sodium", "lamp_strip", "lamp_cool"], "levels": [0, 2], "when": "form == 2"},
+  {"shape": "box", "size": [0.006, "lz + 0.004", "w * 0.5"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.0035)", "h - 0.052 - lz", "w * 0.17"], "count": 2, "material": "metal", "levels": [0, 1], "when": "form == 2"}
+ ],
+ "lights": [
+  {"at": [0, "h - 0.05 - lz / 2", "form == 0 ? w * 0.6 : form == 1 ? w * 0.6 : w * 0.3"], "lumens": "lumens", "kelvin": "kelvin"}
+ ],
+ "anchors": [
+  {"id": "feed", "kind": "power", "at": [0, 0.02, 0], "face": 180}
+ ],
+ "facts": [
+  {"id": "watt", "name": {"pt": "Consumo com LED (130 lm por watt)", "en": "LED power (130 lm per watt)"}, "is": "lumens * (1) / 130", "unit": "W"}
+ ]
+}

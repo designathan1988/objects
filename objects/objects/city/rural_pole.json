@@ -1,0 +1,75 @@
+{
+ "id": "rural_pole",
+ "name": {"pt": "Poste rural", "en": "Rural pole"},
+ "group": "city.lamps",
+ "place": "ground",
+ "source": "Medidas de mercado: poste de eucalipto tratado de 8 a 11 m com 18 a 26 cm no pé, rede de um fio com neutro ou de três fios em cruzeta, estai de aço com capa amarela de 2 m",
+ "box": ["guy ? out_ + 0.6 : 0.7", "h + 0.2", "phases == 1 ? w + 0.1 : lamp ? 1.8 : 0.6"],
+ "over": 0.25,
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura fora do chão", "en": "Height above ground"}, "type": "length", "unit": "m", "min": 6, "max": 11, "step": 0.001, "default": 8.5, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "phases", "name": {"pt": "Rede", "en": "Line"}, "type": "choice", "default": "one", "options": [{"id": "one", "name": {"pt": "Um fio e neutro", "en": "One wire and neutral"}}, {"id": "three", "name": {"pt": "Três fios", "en": "Three wires"}}]},
+  {"id": "w", "name": {"pt": "Comprimento da cruzeta", "en": "Cross-arm length"}, "type": "length", "unit": "m", "min": 1.4, "max": 2.6, "step": 0.001, "default": 2, "handle": {"axis": "z", "still": "middle"}, "when": "phases == 1"},
+  {"id": "guy", "name": {"pt": "Estai", "en": "Guy wire"}, "type": "switch", "default": true},
+  {"id": "out_", "name": {"pt": "Avanço do estai", "en": "Guy reach"}, "type": "length", "unit": "m", "min": 1.5, "max": 5, "step": 0.001, "default": 3, "handle": {"axis": "x", "still": "middle"}, "when": "guy"},
+  {"id": "lamp", "name": {"pt": "Luminária de prato", "en": "Dish lamp"}, "type": "switch", "default": true},
+  {"id": "lumens", "name": {"pt": "Força da luz", "en": "Brightness"}, "type": "number", "unit": "lm", "min": 500, "max": 8000, "step": 100, "default": 3000, "when": "lamp"},
+  {"id": "kelvin", "name": {"pt": "Temperatura da luz", "en": "Colour temperature"}, "type": "number", "unit": "K", "min": 2000, "max": 6500, "step": 100, "default": 2700, "when": "lamp"},
+  {"id": "wood", "name": {"pt": "Poste", "en": "Pole"}, "type": "material", "kinds": ["wood"], "default": "weathered"},
+  {"id": "timber", "name": {"pt": "Cruzeta", "en": "Cross-arm"}, "type": "material", "kinds": ["wood"], "default": "weathered", "when": "phases == 1"}
+ ],
+ "let": [
+  {"id": "b0", "is": "clamp(h * 0.027, 0.17, 0.28)"},
+  {"id": "b1", "is": "0.15"},
+  {"id": "a0", "is": "b0"},
+  {"id": "a1", "is": "b1"},
+  {"id": "xp", "is": "guy ? 0 - out_ / 2 : 0"},
+  {"id": "yg", "is": "h - 1.0"},
+  {"id": "ge", "is": "min(0.45, 2.1 / sqrt(out_ * out_ + yg * yg))"},
+  {"id": "yl", "is": "min(h - 2.2, 5.5)"}
+ ],
+ "parts": [
+  {"shape": "cyl", "size": ["b0 / 2", "h", "b1 / 2"], "at": ["xp", 0, 0], "grain": "y", "material": "wood", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["b1 / 2 + 0.006", 0.05, "b1 / 2 + 0.006"], "at": ["xp", "h - 0.03", 0], "round": 0.006, "material": "galvanised", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["b0 / 2 + 0.3", 0], ["b0 / 2 + 0.16", 0.05, 0, 0.02], ["b0 / 2 - 0.01", 0.09]], "at": ["xp", 0, 0], "material": "soil", "levels": [0, 2]},
+  {"shape": "box", "size": [0.002, 0.09, 0.12], "at": ["xp + ((b0 + (b1 - b0) * (2.2) / h) / 2) + 0.002", 2.2, 0], "round": 0.0005, "material": "alu_natural", "levels": [0, 0]},
+  {"shape": "box", "size": [0.0015, 0.05, 0.012], "at": ["xp + ((b0 + (b1 - b0) * (2.2) / h) / 2) + 0.0036", 2.22, "0.03 - 0.03 * i"], "count": 3, "material": "sign_black", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "p", "is": "floor(i / 1)"}, {"id": "a", "is": "p % (phases)"}, {"id": "k", "is": "floor(p / max(phases, 1))"}, {"id": "q", "is": "i % 1"}, {"id": "sd", "is": "q * 2 - 1"}, {"id": "ya", "is": "h - 0.35"}, {"id": "xa", "is": "xp + ((b0 + (b1 - b0) * (ya) / h) / 2)"}], "size": [0.09, 0.115, "w"], "at": ["xa + 0.045", "ya", 0], "round": 0.006, "grain": "z", "count": "(1) * (phases) * 1", "material": "timber", "levels": [0, 2]},
+  {"shape": "sheet", "let": [{"id": "p", "is": "floor(i / 2)"}, {"id": "a", "is": "p % (phases)"}, {"id": "k", "is": "floor(p / max(phases, 1))"}, {"id": "q", "is": "i % 2"}, {"id": "sd", "is": "q * 2 - 1"}, {"id": "ya", "is": "h - 0.35"}, {"id": "xa", "is": "xp + ((b0 + (b1 - b0) * (ya) / h) / 2)"}], "size": [0.006], "points": [["xa + 0.094", "ya + 0.045", "sd * w * 0.3"], ["xa + 0.094", "ya + 0.005", "sd * w * 0.3"], ["xa + 0.026", "ya - 0.46", "sd * 0.012"], ["xa + 0.026", "ya - 0.42", "sd * 0.012"]], "at": [0, 0, 0], "flat": true, "count": "(1) * (phases) * 2", "material": "galvanised", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "p", "is": "floor(i / 1)"}, {"id": "a", "is": "p % (phases)"}, {"id": "k", "is": "floor(p / max(phases, 1))"}, {"id": "q", "is": "i % 1"}, {"id": "sd", "is": "q * 2 - 1"}, {"id": "ya", "is": "h - 0.35"}, {"id": "xa", "is": "xp + ((b0 + (b1 - b0) * (ya) / h) / 2)"}], "size": [0.016, 0.012, 0.016], "at": ["xa + 0.094", "ya + 0.055", 0], "turn": [0, 0, 90], "count": "(1) * (phases) * 1", "material": "galvanised", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "p", "is": "floor(i / 1)"}, {"id": "a", "is": "p % (phases)"}, {"id": "k", "is": "floor(p / max(phases, 1))"}, {"id": "q", "is": "i % 1"}, {"id": "sd", "is": "q * 2 - 1"}, {"id": "ya", "is": "h - 0.35"}, {"id": "xa", "is": "xp + ((b0 + (b1 - b0) * (ya) / h) / 2)"}], "size": [0.06, 0.05, "2 * ((a0 + (a1 - a0) * (ya - 0.44) / h) / 2) + 0.02"], "at": ["xa - 0.012", "ya - 0.465", 0], "round": 0.003, "count": "(1) * (phases) * 1", "material": "galvanised", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "p", "is": "floor(i / 3)"}, {"id": "a", "is": "p % (phases)"}, {"id": "k", "is": "floor(p / max(phases, 1))"}, {"id": "q", "is": "i % 3"}, {"id": "sd", "is": "q * 2 - 1"}, {"id": "ya", "is": "h - 0.35"}, {"id": "xa", "is": "xp + ((b0 + (b1 - b0) * (ya) / h) / 2)"}], "size": [0.011, 0.06, 0.011], "at": ["xa + 0.045", "ya + 0.112", "(q == 0 ? 0.1 - w / 2 : q == 1 ? w * 0.16 + 0.1 : w / 2 - 0.1)"], "count": "(1) * (phases) * 3", "material": "galvanised", "levels": [0, 1]},
+  {"shape": "lathe", "let": [{"id": "p", "is": "floor(i / 3)"}, {"id": "a", "is": "p % (phases)"}, {"id": "k", "is": "floor(p / max(phases, 1))"}, {"id": "q", "is": "i % 3"}, {"id": "sd", "is": "q * 2 - 1"}, {"id": "ya", "is": "h - 0.35"}, {"id": "xa", "is": "xp + ((b0 + (b1 - b0) * (ya) / h) / 2)"}], "points": [[0.02, 0.03], [0.07, 0.044], [0.066, 0.062], [0.036, 0.08], [0.055, 0.1], [0.02, 0.155]], "at": ["xa + 0.045", "ya + 0.122", "(q == 0 ? 0.1 - w / 2 : q == 1 ? w * 0.16 + 0.1 : w / 2 - 0.1)"], "count": "(1) * (phases) * 3", "material": "ceramic_terracotta", "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "p", "is": "floor(i / 3)"}, {"id": "a", "is": "p % (phases)"}, {"id": "k", "is": "floor(p / max(phases, 1))"}, {"id": "q", "is": "i % 3"}, {"id": "sd", "is": "q * 2 - 1"}, {"id": "ya", "is": "h - 0.35"}, {"id": "xa", "is": "xp + ((b0 + (b1 - b0) * (ya) / h) / 2)"}], "size": [0.05, 0.12, 0.05], "at": ["xa + 0.045", "ya + 0.15", "(q == 0 ? 0.1 - w / 2 : q == 1 ? w * 0.16 + 0.1 : w / 2 - 0.1)"], "count": "(1) * (phases) * 3", "material": "ceramic_terracotta", "levels": [1, 2]},
+  {"shape": "box", "size": [0.05, 0.34, 0.012], "at": ["xp", "h - 0.24", "b1 / 2 + 0.008"], "round": 0.002, "material": "galvanised", "levels": [0, 1], "when": "phases == 0"},
+  {"shape": "cyl", "size": [0.013, 0.12, 0.013], "at": ["xp", "h + 0.02", "b1 / 2 + 0.03"], "material": "galvanised", "levels": [0, 1], "when": "phases == 0"},
+  {"shape": "box", "size": [0.04, 0.012, 0.05], "at": ["xp", "h + 0.02", "b1 / 2 + 0.02"], "material": "galvanised", "levels": [0, 1], "when": "phases == 0"},
+  {"shape": "lathe", "points": [[0.02, 0.03], [0.07, 0.044], [0.066, 0.062], [0.036, 0.08], [0.055, 0.1], [0.02, 0.155]], "at": ["xp", "h + 0.08", "b1 / 2 + 0.03"], "material": "ceramic_white", "levels": [0, 1], "when": "phases == 0"},
+  {"shape": "box", "size": [0.05, 0.12, 0.008], "at": ["xp", "h - 1.36", "((a0 + (a1 - a0) * (h - 1.3) / h) / 2) + 0.006"], "round": 0.002, "material": "galvanised", "levels": [0, 1]},
+  {"shape": "box", "size": [0.045, 0.005, 0.1], "at": ["xp", "h - 1.345 + 0.085 * i", "((a0 + (a1 - a0) * (h - 1.3) / h) / 2) + 0.055"], "count": 2, "material": "galvanised", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.036, 0.034, 0.036], "at": ["xp", "h - 1.338 + 0.042 * i", "((a0 + (a1 - a0) * (h - 1.3) / h) / 2) + 0.066"], "count": 2, "material": "ceramic_white", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.02, 0.01, 0.02], "at": ["xp", "h - 1.305", "((a0 + (a1 - a0) * (h - 1.3) / h) / 2) + 0.066"], "material": "ceramic_white", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, "h - 1.4", 0], [0, 0.05, "(b0 - b1) / 2 * (h - 1.45) / h"]], "at": ["xp - 0.03", 0, "((a0 + (a1 - a0) * (h - 1.4) / h) / 2) + 0.001"], "radius": 0.004, "material": "copper", "levels": [0, 0]},
+  {"shape": "tube", "path": [["xp + b1 / 2", "yg", 0], ["xp + out_", 0.32, 0]], "at": [0, 0, 0], "radius": 0.006, "material": "galvanised", "levels": [0, 2], "when": "guy"},
+  {"shape": "tube", "path": [["lerp(xp + out_, xp + b1 / 2, 0.02)", "lerp(0.32, yg, 0.02)", 0], ["lerp(xp + out_, xp + b1 / 2, ge)", "lerp(0.32, yg, ge)", 0]], "at": [0, 0, 0], "radius": 0.024, "material": "safety_yellow", "levels": [0, 2], "when": "guy"},
+  {"shape": "tube", "path": [["xp + out_ + 0.1", 0.0, 0], ["xp + out_", 0.32, 0]], "at": [0, 0, 0], "radius": 0.011, "material": "galvanised", "levels": [0, 1], "when": "guy"},
+  {"shape": "tube", "path": [[0.03, 0, 0], [0, 0.03, 0], [-0.03, 0, 0], [0, -0.03, 0], [0.03, 0, 0]], "at": ["xp + out_", 0.32, 0], "radius": 0.007, "material": "galvanised", "levels": [0, 0], "when": "guy"},
+  {"shape": "cyl", "size": ["b1 / 2 + 0.018", 0.05, "b1 / 2 + 0.018"], "at": ["xp", "yg - 0.02", 0], "material": "galvanised", "levels": [0, 1], "when": "guy"},
+  {"shape": "cyl", "size": [0.04, 0.11, 0.04], "at": ["lerp(xp + out_, xp + b1 / 2, 0.8)", "lerp(0.32, yg, 0.8) - 0.055", 0], "turn": [0, 0, "atan2(out_ - b1 / 2, yg - 0.32)"], "round": 0.012, "material": "ceramic_white", "levels": [0, 1], "when": "guy"},
+  {"shape": "tube", "path": [["xp", "yl - 0.1", "((a0 + (a1 - a0) * (yl) / h) / 2) * 0.8"], ["xp", "yl + 0.12", 0.3], ["xp", "yl + 0.12", 0.62], ["xp", "yl + 0.04", 0.7]], "at": [0, 0, 0], "radius": 0.014, "bend": 0.12, "material": "galvanised", "levels": [0, 2], "when": "lamp"},
+  {"shape": "lathe", "points": [[0.2, 0], [0.204, 0.004], [0.07, 0.07, 0, -0.012], [0.045, 0.13], [0.018, 0.14], [0.018, 0.12], [0.03, 0.06], [0.2, 0]], "at": ["xp", "yl - 0.09", 0.7], "material": "lacquer_graphite", "levels": [0, 2], "when": "lamp"},
+  {"shape": "ball", "size": [0.045], "at": ["xp", "yl - 0.065", 0.7], "pick": "kelvin < 2600 ? 0 : kelvin < 4600 ? 1 : 2", "material": ["lamp_sodium", "lamp_strip", "lamp_cool"], "levels": [0, 2], "when": "lamp"}
+ ],
+ "lights": [
+  {"at": ["xp", "yl - 0.15", 0.7], "lumens": "lumens", "kelvin": "kelvin", "cone": 160, "when": "lamp"}
+ ],
+ "anchors": [
+  {"id": "feed", "kind": "power", "at": ["xp", 0.05, 0], "face": 180},
+  {"id": "wires", "kind": "power", "at": ["xp", "h - 1.3", 0.15], "face": 0}
+ ],
+ "facts": [
+  {"id": "whole", "name": {"pt": "Comprimento do poste", "en": "Whole length of the pole"}, "is": "(h + 0.6) / 0.9", "unit": "m"},
+  {"id": "buried", "name": {"pt": "Parte enterrada", "en": "Buried part"}, "is": "(h + 0.6) / 0.9 - h", "unit": "m"}
+ ]
+}

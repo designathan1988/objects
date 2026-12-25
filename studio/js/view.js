@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { build, details, bounds, triangles, settle } from '../../recipe.js';
 import { mesh } from './mesh.js';
 
-const RAD = Math.PI / 180;
+const RAD = Math.PI / 180, HEAD = 2.1;
 /** The pieces of a run along `path` ([x, z] in metres): one per straight, one per corner, one per end. Anything else is one piece. */
 function pieces(recipe, values, seed, path) {
   if (recipe.place !== 'run') return [{ which: 'parts', extra: {}, at: [0, 0], turn: 0 }];
@@ -38,7 +38,13 @@ class Model {
     this.places = list; this.details = details(recipe, values, seed, list[0].extra); const each = {}; for (const m of this.details.moving) each[m.id] = m.of; this.each = each; this.triangles = 0; this.partCount = 0; const low = [Infinity, Infinity, Infinity], high = [-Infinity, -Infinity, -Infinity];
     list.forEach((place, k) => { const parts = build(recipe, values, seed, place.extra, place.which); this.pieces[k].parts = parts; this.partCount += parts.length; this.pieces[k].fill(parts, level, each); for (const p of parts) if (p.levels[0] <= level && level <= p.levels[1]) this.triangles += triangles(p, level);
       if (parts.length) { const [a, b] = bounds(parts), c = Math.cos(place.turn * RAD), s = Math.sin(place.turn * RAD); for (const x of [a[0], b[0]]) for (const z of [a[2], b[2]]) { const X = place.at[0] + x * c + z * s, Z = place.at[1] - x * s + z * c; low[0] = Math.min(low[0], X); high[0] = Math.max(high[0], X); low[2] = Math.min(low[2], Z); high[2] = Math.max(high[2], Z) } low[1] = Math.min(low[1], a[1]); high[1] = Math.max(high[1], b[1]) } });
-    this.bounds = [low, high];
+    this.bounds = [low, high]; this.halves = null;
+  }
+  /** What it takes of the ground and what it takes above one's head: under a crown, an arm or a parasol there is room for other things. */
+  get room() {
+    if (this.halves) return this.halves; const [low, high] = this.bounds; if (high[1] < HEAD + 0.4 || this.pieces.length !== 1) return this.halves = [this.bounds]; const under = [[Infinity, low[1], Infinity], [-Infinity, HEAD, -Infinity]], over = [[Infinity, HEAD, Infinity], [-Infinity, high[1], -Infinity]];
+    for (const p of this.pieces[0].parts) { const [a, b] = bounds([p]); for (const [half, there] of [[under, a[1] < HEAD - 0.05], [over, b[1] > HEAD]]) if (there) for (const k of [0, 2]) { half[0][k] = Math.min(half[0][k], a[k]); half[1][k] = Math.max(half[1][k], b[k]) } }
+    return this.halves = [under, over].filter(h => h[0][0] < h[1][0]);
   }
   dispose() { for (const p of this.pieces) p.dispose() }
 }

@@ -1,0 +1,41 @@
+{
+ "id": "sign_no_entry",
+ "name": {"pt": "Contramão", "en": "No entry sign"},
+ "group": "city.signals",
+ "place": "ground",
+ "source": "Manual Brasileiro de Sinalização de Trânsito (CONTRAN), R-3 Sentido proibido: círculo vermelho com faixa branca; medidas usuais de 50 cm a 1,00 m, poste de 5 a 7,5 cm, borda de baixo entre 2,00 e 2,50 m na cidade",
+ "box": ["w * 1", "yc + w * 0.5", 0.14],
+ "fixed": "z",
+ "over": 0.09,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura da placa", "en": "Sign width"}, "type": "length", "unit": "m", "min": 0.4, "max": 1.2, "step": 0.001, "default": 0.6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "low", "name": {"pt": "Altura livre sob a placa", "en": "Clear height under the sign"}, "type": "length", "unit": "m", "min": 0.8, "max": 3, "step": 0.001, "default": 2.1, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "post", "name": {"pt": "Poste", "en": "Post"}, "type": "choice", "default": "round", "options": [{"id": "round", "name": {"pt": "Tubo redondo", "en": "Round tube"}}, {"id": "square", "name": {"pt": "Quadrado", "en": "Square"}}]},
+  {"id": "pole", "name": {"pt": "Material do poste", "en": "Post material"}, "type": "material", "kinds": ["metal", "paint", "wood"], "default": "galvanised"},
+  {"id": "both", "name": {"pt": "Placa nos dois lados", "en": "Sign on both sides"}, "type": "switch", "default": false}
+ ],
+ "let": [
+  {"id": "yc", "is": "low + w * 0.5"},
+  {"id": "pr", "is": "0.03 + post * 0.005"},
+  {"id": "zf", "is": "pr + 0.0151"}
+ ],
+ "parts": [
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}], "size": [0.14, 0.045, 0.14], "at": ["0", 0, 0], "round": 0.01, "count": "1", "material": "concrete_fair", "levels": [0, 2]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}], "size": ["pr", "(yc + w * 0.4)", "pr"], "at": ["0", 0, 0], "when": "post == 0", "count": "1", "material": "pole", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["2 * pr", "(yc + w * 0.4)", "2 * pr"], "at": ["0", 0, 0], "when": "post == 1", "round": 0.006, "grain": "y", "count": "1", "material": "pole", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["2 * pr + 0.006", 0.014, "2 * pr + 0.006"], "at": ["0", "(yc + w * 0.4) - 0.004", 0], "when": "post == 1", "round": 0.004, "count": "1", "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}], "size": ["pr + 0.003", 0.014, "pr + 0.003"], "at": ["0", "(yc + w * 0.4) - 0.004", 0], "when": "post == 0", "round": 0.005, "count": "1", "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["2 * pr + 0.05", 0.034, "2 * pr + 0.024"], "at": ["0", "(yc + w * -0.28) - 0.017", 0], "round": 0.003, "count": "1", "material": "galvanised", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["2 * pr + 0.05", 0.034, "2 * pr + 0.024"], "at": ["0", "(yc + w * 0.28) - 0.017", 0], "round": 0.003, "count": "1", "material": "galvanised", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": [0.006, 0.05, 0.006], "at": ["0 + (i % 2 == 0 ? -1 : 1) * (pr + 0.014)", "(yc + w * -0.28) - 0.025", 0], "count": "(1) * 2", "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": [0.006, 0.05, 0.006], "at": ["0 + (i % 2 == 0 ? -1 : 1) * (pr + 0.014)", "(yc + w * 0.28) - 0.025", 0], "count": "(1) * 2", "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}, {"id": "yw", "is": "k * 180"}, {"id": "tl", "is": "0"}, {"id": "ca", "is": "cos(yw)"}, {"id": "sa", "is": "sin(yw)"}, {"id": "ct", "is": "cos(tl)"}, {"id": "st", "is": "sin(tl)"}], "size": ["w / 2 - (0)", 0.003, "w / 2 - (0)"], "at": ["((zf - 0.0015) * (ct)) * (sa)", "yc + (zf - 0.0015) * (st) - (0.003) / 2", "((zf - 0.0015) * (ct)) * (ca)"], "count": "1 + both", "turn": ["90 - tl", "yw", 0], "material": "alu_natural", "levels": [0, 2]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}, {"id": "yw", "is": "k * 180"}, {"id": "tl", "is": "0"}, {"id": "ca", "is": "cos(yw)"}, {"id": "sa", "is": "sin(yw)"}, {"id": "ct", "is": "cos(tl)"}, {"id": "st", "is": "sin(tl)"}], "size": ["w / 2 - (0)", 0.0014, "w / 2 - (0)"], "at": ["((zf + 0.0007) * (ct)) * (sa)", "yc + (zf + 0.0007) * (st) - (0.0014) / 2", "((zf + 0.0007) * (ct)) * (ca)"], "count": "1 + both", "turn": ["90 - tl", "yw", 0], "material": "sign_white", "levels": [0, 2]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}, {"id": "yw", "is": "k * 180"}, {"id": "tl", "is": "0"}, {"id": "ca", "is": "cos(yw)"}, {"id": "sa", "is": "sin(yw)"}, {"id": "ct", "is": "cos(tl)"}, {"id": "st", "is": "sin(tl)"}], "size": ["w / 2 - (w * 0.018)", 0.0014, "w / 2 - (w * 0.018)"], "at": ["((zf + 0.0021) * (ct)) * (sa)", "yc + (zf + 0.0021) * (st) - (0.0014) / 2", "((zf + 0.0021) * (ct)) * (ca)"], "count": "1 + both", "turn": ["90 - tl", "yw", 0], "material": "sign_red", "levels": [0, 2]},
+  {"shape": "prism", "let": [{"id": "k", "is": "i"}, {"id": "yw", "is": "k * 180"}, {"id": "tl", "is": "0"}, {"id": "ca", "is": "cos(yw)"}, {"id": "sa", "is": "sin(yw)"}, {"id": "ct", "is": "cos(tl)"}, {"id": "st", "is": "sin(tl)"}], "size": [0.0014], "points": [["w * -0.36", "w * -0.075", "w * 0.012"], ["w * 0.36", "w * -0.075", "w * 0.012"], ["w * 0.36", "w * 0.075", "w * 0.012"], ["w * -0.36", "w * 0.075", "w * 0.012"]], "at": ["((zf + 0.0035) * (ct)) * (sa)", "yc + (zf + 0.0035) * (st)", "((zf + 0.0035) * (ct)) * (ca)"], "count": "1 + both", "turn": ["-tl", "yw", 0], "material": "sign_white", "levels": [0, 2]}
+ ],
+ "anchors": [
+  {"id": "read", "kind": "stand", "at": [0, 0, 2], "face": 180}
+ ]
+}

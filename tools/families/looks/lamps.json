@@ -1,0 +1,16 @@
+{
+ "street_lamp": {"values": {"h": 7}, "shot": {"azimuth": 58, "raise": 10, "margin": 1.04, "on": true}},
+ "street_lamp_double": {"values": {"h": 8, "style": "curved", "low": true}, "shot": {"azimuth": 62, "raise": 8, "margin": 1.04}},
+ "plaza_lamp": {"shot": {"azimuth": 24, "raise": 8, "margin": 1.04, "on": true, "mood": "night"}},
+ "historic_lamp": {"shot": {"azimuth": 24, "raise": 8, "margin": 1.04}},
+ "bike_lamp": {"shot": {"azimuth": 52, "raise": 8, "margin": 1.04, "on": true, "mood": "night"}},
+ "floodlight": {"values": {"h": 4.5, "lamps": 6, "w": 2, "lumens": 8000}, "shot": {"azimuth": 28, "raise": 6, "margin": 1.04, "open": {"aim:1": 0.8, "aim:4": 0.8}, "on": true}},
+ "high_mast": {"shot": {"azimuth": 30, "raise": -8, "look": [0, 23.4, 0], "distance": 15}},
+ "tunnel_light": {"shot": {"azimuth": -28, "raise": -10, "look": [-1.2, 4.55, 0], "distance": 13, "on": true, "mood": "night"}, "values": {"lumens": 3000}},
+ "solar_lamp": {"values": {"h": 4.5}, "shot": {"azimuth": 48, "raise": 16, "margin": 1.04}},
+ "light_bollard": {"shot": {"azimuth": 30, "raise": 14, "margin": 1.1, "on": true, "mood": "night"}},
+ "utility_pole": {"shot": {"azimuth": 58, "raise": 8, "look": [0, 6.6, 0.3], "distance": 21}},
+ "rural_pole": {"values": {"h": 7}, "shot": {"azimuth": 38, "raise": 8, "margin": 1.04}},
+ "wire_run": {"values": {"l": 15}, "shot": {"azimuth": 28, "raise": 6, "margin": 1.04}},
+ "pole_transformer": {"shot": {"azimuth": 62, "raise": 10, "look": [0.1, 7.2, 0], "distance": 15}}
+}

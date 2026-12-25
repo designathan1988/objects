@@ -98,7 +98,7 @@ export class World {
   // ------------------------------------------------------------ room to be
   boxes(item) {
     const v = item.view, out = []; if (item.path) { v.model.pieces.forEach((p, k) => { const place = v.model.places[k]; if (place.which !== 'parts') return; out.push({ x: place.at[0], z: place.at[1], hx: place.extra.len / 2, hz: 0.06, turn: place.turn * RAD, y0: item.y, y1: item.y + v.model.bounds[1][1] }) }); return out }
-    const [low, high] = v.model.bounds, t = item.turn * RAD, c = Math.cos(t), s = Math.sin(t), mx = (low[0] + high[0]) / 2, mz = (low[2] + high[2]) / 2; return [{ x: item.at[0] + mx * c + mz * s, z: item.at[1] - mx * s + mz * c, hx: (high[0] - low[0]) / 2, hz: (high[2] - low[2]) / 2, turn: t, y0: item.y + low[1], y1: item.y + high[1] }];
+    const t = item.turn * RAD, c = Math.cos(t), s = Math.sin(t); return v.model.room.map(([low, high]) => { const mx = (low[0] + high[0]) / 2, mz = (low[2] + high[2]) / 2; return { x: item.at[0] + mx * c + mz * s, z: item.at[1] - mx * s + mz * c, hx: (high[0] - low[0]) / 2, hz: (high[2] - low[2]) / 2, turn: t, y0: item.y + low[1], y1: item.y + high[1] } });
   }
   /** How much of its wall an item takes. */
   span(item) { const d = item.view.model.details; return this.hangs(item) ? { w: d.box[0], y0: item.y + Math.min(0, item.view.model.bounds[0][1]), y1: item.y + d.box[1] } : { w: d.cut.w, y0: item.y + (this.number(item, 'sill') ?? 0), y1: item.y + (this.number(item, 'sill') ?? 0) + d.cut.h } }

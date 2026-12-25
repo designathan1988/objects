@@ -1,0 +1,60 @@
+{
+ "id": "tunnel_light",
+ "name": {"pt": "Luz de túnel", "en": "Tunnel light"},
+ "group": "city.lamps",
+ "place": "ground",
+ "source": "Medidas de mercado: luminária estanque de 60 cm a 1,20 m em fila contínua ou a cada 3 a 6 m, eletrocalha de 15 a 20 cm, montagem entre 4 e 6 m do piso",
+ "box": ["l", 0.42, 0.42],
+ "against": "outside",
+ "mount": 4.5,
+ "fixed": "yz",
+ "over": 0.03,
+ "loose": true,
+ "params": [
+  {"id": "l", "name": {"pt": "Comprimento da fila", "en": "Row length"}, "type": "length", "unit": "m", "min": 1.5, "max": 40, "step": 0.001, "default": 9, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "where", "name": {"pt": "Fixação", "en": "Fixing"}, "type": "choice", "default": "wall", "options": [{"id": "wall", "name": {"pt": "Na parede", "en": "On the wall"}}, {"id": "ceiling", "name": {"pt": "No teto", "en": "On the ceiling"}}]},
+  {"id": "gap", "name": {"pt": "Distância entre luminárias", "en": "Lamp spacing"}, "type": "length", "unit": "m", "min": 1, "max": 6, "step": 0.1, "default": 1.5},
+  {"id": "size", "name": {"pt": "Comprimento da luminária", "en": "Lamp length"}, "type": "length", "unit": "m", "min": 0.4, "max": 1.5, "step": 0.01, "default": 0.9},
+  {"id": "lumens", "name": {"pt": "Força de cada luz", "en": "Brightness of each lamp"}, "type": "number", "unit": "lm", "min": 1000, "max": 30000, "step": 100, "default": 8000},
+  {"id": "kelvin", "name": {"pt": "Temperatura da luz", "en": "Colour temperature"}, "type": "number", "unit": "K", "min": 2000, "max": 6500, "step": 100, "default": 5000},
+  {"id": "metal", "name": {"pt": "Eletrocalha", "en": "Cable tray"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised"},
+  {"id": "shell", "name": {"pt": "Luminária", "en": "Lamp head"}, "type": "material", "kinds": ["metal", "paint"], "default": "alu_white"}
+ ],
+ "let": [
+  {"id": "ls", "is": "min(size, l - 0.1)"},
+  {"id": "nl", "is": "max(1, round(l / max(gap, ls + 0.06)))"},
+  {"id": "step_", "is": "l / nl"},
+  {"id": "nq", "is": "min(4, nl)"},
+  {"id": "ns", "is": "max(2, ceil(l / 2) + 1)"},
+  {"id": "yt", "is": "where == 0 ? 0.33 : 0.2"},
+  {"id": "zt", "is": "where == 0 ? -0.1 : 0"},
+  {"id": "yl", "is": "where == 0 ? 0.13 : 0.1"},
+  {"id": "zl", "is": "where == 0 ? -0.05 : 0"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["l", 0.004, 0.16], "at": [0, "yt", "zt"], "round": 0.001, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["l", 0.06, 0.004], "at": [0, "yt", "zt + (i == 0 ? -1 : 1) * 0.08"], "count": 2, "round": 0.001, "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [["-l / 2", 0, 0], ["l / 2", 0, 0]], "at": [0, "yt + 0.0135", "zt - 0.05 + 0.025 * i"], "radius": 0.009, "count": 4, "material": ["rubber", "plastic_black", "plastic_blue", "rubber"], "levels": [0, 1]},
+  {"shape": "box", "size": [0.04, 0.05, 0.2], "at": ["-l / 2 + 0.2 + (l - 0.4) * i / (ns - 1)", "yt - 0.051", -0.11], "count": "ns", "round": 0.003, "material": "metal", "levels": [0, 1], "when": "where == 0"},
+  {"shape": "box", "size": [0.05, 0.16, 0.008], "at": ["-l / 2 + 0.2 + (l - 0.4) * i / (ns - 1)", "yt - 0.11", -0.206], "count": "ns", "round": 0.002, "material": "metal", "levels": [0, 1], "when": "where == 0"},
+  {"shape": "cyl", "size": [0.006, 0.2, 0.006], "at": ["-l / 2 + 0.2 + (l - 0.4) * floor(i / 2) / (ns - 1)", 0.21, "zt + (i % 2 == 0 ? -1 : 1) * 0.1"], "count": "ns * 2", "material": "metal", "levels": [0, 1], "when": "where == 1"},
+  {"shape": "box", "size": [0.04, 0.012, 0.26], "at": ["-l / 2 + 0.2 + (l - 0.4) * i / (ns - 1)", "yt - 0.0125", "zt"], "count": "ns", "round": 0.002, "material": "metal", "levels": [0, 1], "when": "where == 1"},
+  {"shape": "box", "size": [0.06, 0.01, 0.06], "at": ["-l / 2 + 0.2 + (l - 0.4) * floor(i / 2) / (ns - 1)", 0.41, "zt + (i % 2 == 0 ? -1 : 1) * 0.1"], "count": "ns * 2", "round": 0.002, "material": "metal", "levels": [0, 1], "when": "where == 1"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}, {"id": "yw", "is": "0"}, {"id": "tl", "is": "where == 0 ? -40 : -90"}, {"id": "ca", "is": "cos(yw)"}, {"id": "sa", "is": "sin(yw)"}, {"id": "ct", "is": "cos(tl)"}, {"id": "st", "is": "sin(tl)"}], "size": ["ls", 0.17, 0.075], "at": ["-l / 2 + step_ * (k + 0.5)", "yl - (0.17) / 2", "zl"], "count": "nl", "turn": ["-tl", "yw", 0], "round": 0.01, "material": "shell", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}, {"id": "yw", "is": "0"}, {"id": "tl", "is": "where == 0 ? -40 : -90"}, {"id": "ca", "is": "cos(yw)"}, {"id": "sa", "is": "sin(yw)"}, {"id": "ct", "is": "cos(tl)"}, {"id": "st", "is": "sin(tl)"}], "size": ["ls - 0.03", 0.14, 0.005], "at": ["-l / 2 + step_ * (k + 0.5) + ((0.0385) * (ct)) * (sa)", "yl + (0.0385) * (st) - (0.14) / 2", "zl + ((0.0385) * (ct)) * (ca)"], "count": "nl", "turn": ["-tl", "yw", 0], "pick": "kelvin < 2600 ? 0 : kelvin < 4600 ? 1 : 2", "round": 0.002, "hide": ["back"], "material": ["lamp_sodium", "lamp_strip", "lamp_cool"], "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (2))"}, {"id": "q", "is": "i % (2)"}, {"id": "yw", "is": "0"}, {"id": "tl", "is": "where == 0 ? -40 : -90"}, {"id": "ca", "is": "cos(yw)"}, {"id": "sa", "is": "sin(yw)"}, {"id": "ct", "is": "cos(tl)"}, {"id": "st", "is": "sin(tl)"}], "size": [0.012, 0.172, 0.02], "at": ["-l / 2 + step_ * (k + 0.5) + ((0.034) * (ct)) * (sa) + (((q == 0 ? -1 : 1) * ls * 0.3) * (ca))", "yl + (0.034) * (st) - (0.172) / 2", "zl + ((0.034) * (ct)) * (ca) + ((-((q == 0 ? -1 : 1) * ls * 0.3)) * (sa))"], "count": "(nl) * (2)", "turn": ["-tl", "yw", 0], "round": 0.003, "material": "steel_brushed", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (3))"}, {"id": "q", "is": "i % (3)"}, {"id": "yw", "is": "0"}, {"id": "tl", "is": "where == 0 ? -40 : -90"}, {"id": "ca", "is": "cos(yw)"}, {"id": "sa", "is": "sin(yw)"}, {"id": "ct", "is": "cos(tl)"}, {"id": "st", "is": "sin(tl)"}], "size": ["ls * 0.94", 0.012, 0.012], "at": ["-l / 2 + step_ * (k + 0.5) + ((-0.042) * (ct) + (-(0.03 * (q - 1))) * (st)) * (sa)", "yl + (-0.042) * (st) + (0.03 * (q - 1)) * (ct) - (0.012) / 2", "zl + ((-0.042) * (ct) + (-(0.03 * (q - 1))) * (st)) * (ca)"], "count": "(nl) * (3)", "turn": ["-tl", "yw", 0], "material": "shell", "levels": [0, 0]},
+  {"shape": "box", "size": [0.03, "where == 0 ? 0.03 : 0.045", "where == 0 ? 0.11 : 0.05"], "at": ["-l / 2 + step_ * (floor(i / 2) + 0.5) + (i % 2 == 0 ? -1 : 1) * ls * 0.3", "where == 0 ? yl - 0.03 : yt - 0.055", "where == 0 ? -0.16 : zt"], "count": "nl * 2", "round": 0.002, "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [[0, "yl + 0.04", "zl - 0.02"], [0, "yt - 0.02", "zl + 0.04"], [0, "yt + 0.05", "zt + 0.075"]], "at": ["-l / 2 + step_ * (i + 0.5) + ls * 0.4", 0, 0], "radius": 0.007, "bend": 0.03, "count": "where == 0 ? nl : 0", "material": "rubber", "levels": [0, 0]}
+ ],
+ "lights": [
+  {"at": ["-l / 2 + l * (i + 0.5) / nq", 0.02, "zl + 0.12"], "lumens": "lumens * nl / nq", "kelvin": "kelvin", "cone": 120, "count": "nq"}
+ ],
+ "anchors": [
+  {"id": "feed", "kind": "power", "at": ["-l / 2", "yt", "zt"], "face": 180}
+ ],
+ "facts": [
+  {"id": "lamps", "name": {"pt": "Luminárias", "en": "Lamps"}, "is": "nl", "unit": "count"},
+  {"id": "watt", "name": {"pt": "Consumo com LED (130 lm por watt)", "en": "LED power (130 lm per watt)"}, "is": "lumens * (nl) / 130", "unit": "W"}
+ ]
+}

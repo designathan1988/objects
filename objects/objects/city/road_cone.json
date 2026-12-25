@@ -1,0 +1,52 @@
+{
+ "id": "road_cone",
+ "name": {"pt": "Cone", "en": "Traffic cone"},
+ "group": "city.signals",
+ "place": "ground",
+ "source": "ABNT NBR 15071 (cones para sinalização viária); medidas de mercado: 50 ou 75 cm de altura, base quadrada de 30 a 40 cm, duas faixas brancas refletivas, um cone a cada 1 a 3 m",
+ "box": ["l", "h + (lamp ? 0.17 : 0)", "base"],
+ "fixed": "z",
+ "over": 0.02,
+ "loose": true,
+ "params": [
+  {"id": "l", "name": {"pt": "Comprimento da fila", "en": "Row length"}, "type": "length", "unit": "m", "min": 0.4, "max": 20, "step": 0.001, "default": 3.6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do cone", "en": "Cone height"}, "type": "length", "unit": "m", "min": 0.3, "max": 1, "step": 0.001, "default": 0.75, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "gap", "name": {"pt": "Distância entre cones", "en": "Cone spacing"}, "type": "length", "unit": "m", "min": 0.8, "max": 4, "step": 0.1, "default": 1.6},
+  {"id": "tape", "name": {"pt": "Fita zebrada", "en": "Striped tape"}, "type": "switch", "default": false},
+  {"id": "lamp", "name": {"pt": "Pisca no topo", "en": "Flashing lamp on top"}, "type": "switch", "default": false},
+  {"id": "cone_", "name": {"pt": "Cone", "en": "Cone"}, "type": "material", "kinds": ["plastic", "paint"], "default": "plastic_orange"},
+  {"id": "stripe", "name": {"pt": "Faixas", "en": "Bands"}, "type": "material", "kinds": ["paint", "plastic"], "default": "sign_white"}
+ ],
+ "let": [
+  {"id": "base", "is": "clamp(h * 0.52, 0.22, 0.42)"},
+  {"id": "hc", "is": "h - 0.038"},
+  {"id": "r0", "is": "base * 0.36"},
+  {"id": "r1", "is": "clamp(h * 0.036, 0.018, 0.034)"},
+  {"id": "cones", "is": "1 + floor((l - base) / gap + 0.001)"},
+  {"id": "each_", "is": "cones > 1 ? (l - base) / max(cones - 1, 1) : 0"},
+  {"id": "drop", "is": "each_ * 0.045"},
+  {"id": "yt", "is": "h - 0.09"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["base", 0.028, "base"], "at": ["-(l - base) / 2 + each_ * i", 0, 0], "count": "cones", "round": 0.008, "material": "rubber", "levels": [0, 2]},
+  {"shape": "box", "size": ["base * 0.86", 0.012, "base * 0.86"], "at": ["-(l - base) / 2 + each_ * i", 0.027, 0], "count": "cones", "round": 0.005, "material": "cone_", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["r0", 0], ["r0 * 0.94", 0.012, 0.004], ["r1", "hc - 0.006", 0.003], ["r1 - 0.005", "hc"], ["r1 - 0.006", "hc - 0.05"], [0, "hc - 0.05"]], "at": ["-(l - base) / 2 + each_ * i", 0.038, 0], "count": "cones", "material": "cone_", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["r0", "hc", "r1"], "at": ["-(l - base) / 2 + each_ * i", 0.038, 0], "count": "cones", "material": "cone_", "levels": [2, 2]},
+  {"shape": "cyl", "let": [{"id": "y_", "is": "i % 2 == 0 ? 0.36 : 0.66"}], "size": ["lerp(r0 * 0.94, r1, y_) + 0.003", "hc * 0.17", "lerp(r0 * 0.94, r1, y_ + 0.17) + 0.003"], "at": ["-(l - base) / 2 + each_ * floor(i / 2)", "0.038 + hc * y_", 0], "count": "cones * 2", "material": "stripe", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["lerp(r0, r1, 0.36) + 0.004", "hc * 0.45", "lerp(r0, r1, 0.81) + 0.004"], "at": ["-(l - base) / 2 + each_ * i", "0.038 + hc * 0.36", 0], "count": "cones", "material": "stripe", "levels": [2, 2]},
+  {"shape": "cyl", "size": ["r1 * 0.8", 0.07, "r1 * 0.8"], "at": ["-(l - base) / 2 + each_ * i", "h - 0.045", 0], "count": "cones", "round": 0.004, "material": "plastic_black", "levels": [0, 1], "when": "lamp"},
+  {"shape": "box", "size": [0.1, 0.045, 0.05], "at": ["-(l - base) / 2 + each_ * i", "h + 0.02", 0], "count": "cones", "round": 0.006, "material": "safety_yellow", "levels": [0, 1], "when": "lamp"},
+  {"shape": "cyl", "size": [0.048, 0.055, 0.048], "at": ["-(l - base) / 2 + each_ * i", "h + 0.085", 0], "count": "cones", "turn": [90, 0, 0], "round": 0.012, "material": "signal_amber", "levels": [0, 2], "when": "lamp"},
+  {"shape": "sheet", "let": [{"id": "bay", "is": "floor(i / 10)"}, {"id": "t0", "is": "(i % 10) / 10"}, {"id": "t1", "is": "t0 + 0.1"}], "size": [0.0012], "points": [["-(l - base) / 2 + each_ * (bay + t0)", "yt - 4 * drop * t0 * (1 - t0) - 0.035", 0], ["-(l - base) / 2 + each_ * (bay + t1)", "yt - 4 * drop * t1 * (1 - t1) - 0.035", 0], ["-(l - base) / 2 + each_ * (bay + t1)", "yt - 4 * drop * t1 * (1 - t1) + 0.035", 0], ["-(l - base) / 2 + each_ * (bay + t0)", "yt - 4 * drop * t0 * (1 - t0) + 0.035", 0]], "at": [0, 0, 0], "flat": true, "count": "tape ? (cones - 1) * 10 : 0", "pick": "i % 2", "material": ["sign_orange", "sign_white"], "levels": [0, 1]},
+  {"shape": "box", "size": ["each_ - r1", 0.05, 0.002], "at": ["-(l - base) / 2 + each_ * (i + 0.5)", "yt - drop * 0.7 - 0.025", 0], "count": "tape ? cones - 1 : 0", "hide": ["left", "right", "top", "bottom"], "material": "sign_orange", "levels": [2, 2]}
+ ],
+ "lights": [
+  {"at": ["-(l - base) / 2 + each_ * i", "h + 0.1", 0.14], "lumens": 10, "kelvin": 2000, "count": "min(cones, 4)", "when": "lamp"}
+ ],
+ "anchors": [
+  {"id": "carry", "kind": "hand", "at": ["-(l - base) / 2", "h", 0], "face": 180}
+ ],
+ "facts": [
+  {"id": "cones", "name": {"pt": "Cones", "en": "Cones"}, "is": "cones", "unit": "count"}
+ ]
+}

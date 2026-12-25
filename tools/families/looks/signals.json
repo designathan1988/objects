@@ -1,0 +1,21 @@
+{
+ "traffic_signal": {"values": {"arm": 3.6}, "shot": {"azimuth": -26, "raise": 5, "margin": 1.03, "on": true}},
+ "pedestrian_signal": {"shot": {"azimuth": -26, "raise": 6, "margin": 1.03, "on": true}},
+ "signal_gantry": {"values": {"lit": "red"}, "shot": {"azimuth": -22, "raise": 4, "margin": 1.03, "on": true, "mood": "night"}},
+ "flashing_signal": {"shot": {"azimuth": -26, "raise": 6, "margin": 1.03, "on": true}},
+ "speed_camera": {"shot": {"azimuth": -28, "raise": 6, "margin": 1.03}},
+ "sign_stop": {"shot": {"azimuth": -24, "raise": 6, "margin": 1.03}},
+ "sign_yield": {"shot": {"azimuth": -24, "raise": 6, "margin": 1.03}},
+ "sign_speed": {"shot": {"azimuth": -24, "raise": 6, "margin": 1.03}},
+ "sign_no_parking": {"values": {"stretch": "right"}, "shot": {"azimuth": -24, "raise": 6, "margin": 1.03}},
+ "sign_no_entry": {"shot": {"azimuth": -24, "raise": 6, "margin": 1.03}},
+ "sign_pedestrian": {"shot": {"azimuth": -24, "raise": 6, "margin": 1.03}},
+ "sign_school": {"shot": {"azimuth": -24, "raise": 6, "margin": 1.03}},
+ "sign_warning": {"values": {"kind": "slippery", "post": "square", "pole": "weathered"}, "shot": {"azimuth": -24, "raise": 6, "margin": 1.03}},
+ "sign_direction": {"shot": {"azimuth": -20, "raise": 5, "margin": 1.03}},
+ "sign_street": {"shot": {"azimuth": 34, "raise": 8, "look": [0, 2.35, 0], "distance": 4.6}},
+ "sign_gantry": {"shot": {"azimuth": -18, "raise": 4, "margin": 1.03}},
+ "sign_info": {"values": {"kind": "fuel", "way": "right"}, "shot": {"azimuth": -24, "raise": 6, "margin": 1.03}},
+ "road_cone": {"shot": {"azimuth": 24, "raise": 16, "margin": 1.08}},
+ "road_barrier": {"shot": {"azimuth": -26, "raise": 12, "margin": 1.08, "on": true}}
+}

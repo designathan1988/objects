@@ -1,0 +1,18 @@
+{"materials": [
+["lamp_sodium", "none", "#ffb35c", null, 0.4, 0, null, null, {"glow": 0.5}],
+["globe_opal", "none", "#f2efe6", null, 0.22, 0, null, null, {"glow": 0.3}],
+["sign_red", "paint", "#b0181f", null, 0.36, 0, null, null],
+["sign_white", "paint", "#f4f4ef", null, 0.4, 0, null, null],
+["sign_black", "paint", "#17191a", null, 0.45, 0, null, null],
+["sign_yellow", "paint", "#f0b310", null, 0.36, 0, null, null],
+["sign_orange", "paint", "#ea6a16", null, 0.36, 0, null, null],
+["sign_green", "paint", "#0e6a40", null, 0.36, 0, "sign", ["Verde de placa", "Sign green"]],
+["sign_blue", "paint", "#134f97", null, 0.36, 0, "sign", ["Azul de placa", "Sign blue"]],
+["sign_brown", "paint", "#6a3e22", null, 0.36, 0, "sign", ["Marrom de placa", "Sign brown"]],
+["signal_red", "none", "#ff1c0e", null, 0.25, 0, null, null, {"glow": 0.13}],
+["signal_amber", "none", "#ffb400", null, 0.25, 0, null, null, {"glow": 0.08}],
+["signal_green", "none", "#06d97c", null, 0.25, 0, null, null, {"glow": 0.11}],
+["lens_red", "none", "#4d1512", null, 0.2, 0, null, null],
+["lens_amber", "none", "#5b3d10", null, 0.2, 0, null, null],
+["lens_green", "none", "#12402f", null, 0.2, 0, null, null]
+]}

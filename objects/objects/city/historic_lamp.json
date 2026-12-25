@@ -1,0 +1,63 @@
+{
+ "id": "historic_lamp",
+ "name": {"pt": "Poste histórico", "en": "Historic lamp"},
+ "group": "city.lamps",
+ "place": "ground",
+ "source": "Medidas de mercado: poste de ferro fundido de 3 a 5 m, base ornada, uma a cinco lanternas de 30 a 40 cm, luz de 2.200 a 3.000 K",
+ "box": ["wide", "h", "ring_ == 4 ? wide : max(size * 1.12, 2 * rb + 0.14)"],
+ "over": 0.03,
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 2.8, "max": 6.5, "step": 0.001, "default": 4.2, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "lamps", "name": {"pt": "Quantidade de lanternas", "en": "Number of lanterns"}, "type": "count", "unit": "count", "min": 1, "max": 5, "step": 1, "default": 3},
+  {"id": "form", "name": {"pt": "Lanterna", "en": "Lantern"}, "type": "choice", "default": "square", "options": [{"id": "square", "name": {"pt": "Quatro faces", "en": "Four-sided"}}, {"id": "globe", "name": {"pt": "Globo", "en": "Globe"}}, {"id": "acorn", "name": {"pt": "Bolota", "en": "Acorn"}}]},
+  {"id": "size", "name": {"pt": "Tamanho da lanterna", "en": "Lantern size"}, "type": "length", "unit": "m", "min": 0.25, "max": 0.5, "step": 0.005, "default": 0.34},
+  {"id": "w", "name": {"pt": "Abertura dos braços", "en": "Spread of the arms"}, "type": "length", "unit": "m", "min": 0.9, "max": 2.4, "step": 0.001, "default": 1.4, "handle": {"axis": "r", "still": "middle"}, "when": "lamps > 1"},
+  {"id": "lumens", "name": {"pt": "Força de cada luz", "en": "Brightness of each lamp"}, "type": "number", "unit": "lm", "min": 500, "max": 8000, "step": 100, "default": 3000},
+  {"id": "kelvin", "name": {"pt": "Temperatura da luz", "en": "Colour temperature"}, "type": "number", "unit": "K", "min": 2000, "max": 6500, "step": 100, "default": 2700},
+  {"id": "metal", "name": {"pt": "Ferro fundido", "en": "Cast iron"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black"},
+  {"id": "stone", "name": {"pt": "Pedestal", "en": "Pedestal"}, "type": "material", "kinds": ["stone"], "default": "granite_grey"}
+ ],
+ "let": [
+  {"id": "ring_", "is": "lamps - lamps % 2"},
+  {"id": "lh", "is": "size * (form == 0 ? 1.91 : form == 1 ? 1.42 : 1.54)"},
+  {"id": "drop", "is": "lamps % 2 && ring_ > 0 ? lh * 0.55 : 0"},
+  {"id": "ra", "is": "max((w - size * 1.12) / 2, size * 1.16)"},
+  {"id": "rb", "is": "clamp(h * 0.042, 0.12, 0.2)"},
+  {"id": "wide", "is": "lamps == 1 ? max(size * 1.12, 2 * rb + 0.14) : 2 * ra + size * 1.12"},
+  {"id": "bh", "is": "clamp(h * 0.21, 0.6, 1.1)"},
+  {"id": "rc", "is": "clamp(h * 0.0125, 0.045, 0.07)"},
+  {"id": "arm_", "is": "h - lh - drop - 0.11"},
+  {"id": "top", "is": "lamps % 2 ? h - lh + 0.01 : arm_ + 0.05"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["2 * rb + 0.14", 0.1, "2 * rb + 0.14"], "at": [0, 0, 0], "round": 0.015, "hide": ["bottom"], "material": "stone", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["rb", 0], ["rb", 0.05, 0.008], ["rb * 0.9", 0.07, 0.006], ["rb * 0.9", "bh * 0.16", 0.006], ["rb * 0.98", "bh * 0.18", 0, 0.008], ["rb * 0.98", "bh * 0.24"], ["rb * 0.62", "bh * 0.34", 0, "-rb * 0.06"], ["rb * 0.7", "bh * 0.62", 0, "rb * 0.05"], ["rb * 0.46", "bh * 0.8", 0, "-rb * 0.03"], ["rb * 0.62", "bh * 0.84", 0, 0.006], ["rb * 0.62", "bh * 0.89"], ["rc + 0.006", "bh * 0.97"], ["rc - 0.004", "bh"]], "at": [0, 0.1, 0], "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["rc", "top - bh - 0.08", "rc * 0.72"], "at": [0, "bh + 0.08", 0], "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [["rc", "bh + 0.12", 0], ["rc * 0.88", "bh + 0.12 + (top - bh) * 0.44", 0]], "at": [0, 0, 0], "radius": 0.0055, "section": "square", "count": 8, "turn": [0, "i * 45", 0], "material": "metal", "levels": [0, 0]},
+  {"shape": "lathe", "let": [{"id": "rr", "is": "rc * (i == 0 ? 0.87 : 0.74)"}], "points": [["rr - 0.004", 0], ["rr + 0.012", 0.012, 0, 0.005], ["rr + 0.012", 0.03], ["rr + 0.022", 0.036, 0, 0.007], ["rr + 0.022", 0.056], ["rr + 0.01", 0.064], ["rr - 0.004", 0.085]], "at": [0, "bh + 0.1 + (top - bh) * (i == 0 ? 0.46 : 0.98) - (i == 0 ? 0 : 0.2)", 0], "count": 2, "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [["rc * 0.4", "arm_", 0], ["ra", "arm_", 0], ["ra", "h - lh - drop + 0.01", 0]], "at": [0, 0, 0], "radius": 0.017, "bend": 0.07, "count": "ring_", "turn": [0, "i * 360 / ring_", 0], "material": "metal", "levels": [0, 2], "when": "ring_ > 0"},
+  {"shape": "tube", "path": [["ra * 0.05", "arm_ - 0.026 + ra * -0.59", 0], ["ra * 0.34", "arm_ - 0.026 + ra * -0.53", 0], ["ra * 0.6", "arm_ - 0.026 + ra * -0.35", 0], ["ra * 0.7", "arm_ - 0.026 + ra * -0.15", 0], ["ra * 0.6", "arm_ - 0.026 + ra * -0.01", 0], ["ra * 0.44", "arm_ - 0.026 + ra * 0.00", 0], ["ra * 0.35", "arm_ - 0.026 + ra * -0.10", 0], ["ra * 0.4", "arm_ - 0.026 + ra * -0.21", 0], ["ra * 0.5", "arm_ - 0.026 + ra * -0.20", 0]], "at": [0, 0, 0], "radius": 0.0095, "bend": "ra * 0.1", "count": "ring_", "turn": [0, "i * 360 / ring_", 0], "material": "metal", "levels": [0, 1], "when": "ring_ > 0"},
+  {"shape": "lathe", "points": [["rc * 0.72 - 0.004", 0], ["rc * 0.72 + 0.012", 0.012, 0.004], ["rc * 0.72 + 0.012", 0.03, 0.004], [0.016, 0.05], [0.03, 0.085, 0, 0.012], [0.008, 0.13], [0, 0.17]], "at": [0, "top - 0.01", 0], "when": "lamps % 2 == 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "lathe", "let": [{"id": "k", "is": "i"}, {"id": "mid", "is": "k >= ring_"}, {"id": "an", "is": "k * 360 / max(ring_, 1)"}, {"id": "lx", "is": "mid ? 0 : ra * cos(an)"}, {"id": "lz", "is": "mid ? 0 : -ra * sin(an)"}, {"id": "ly", "is": "mid ? h - lh : h - lh - drop"}], "points": [["size * 0.09", "size * 0"], ["size * 0.12", "size * 0.02"], ["size * 0.08", "size * 0.06"], ["size * 0.27", "size * 0.13"], ["size * 0.3", "size * 0.15"], ["size * 0.3", "size * 0.17"], ["size * 0.0", "size * 0.17"]], "at": ["(lx)", "(ly) + (size * 0)", "(lz)"], "count": "lamps", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}, {"id": "mid", "is": "k >= ring_"}, {"id": "an", "is": "k * 360 / max(ring_, 1)"}, {"id": "lx", "is": "mid ? 0 : ra * cos(an)"}, {"id": "lz", "is": "mid ? 0 : -ra * sin(an)"}, {"id": "ly", "is": "mid ? h - lh : h - lh - drop"}], "size": ["size * 0.92", "size", "size * 0.92"], "at": ["(lx)", "(ly) + (size * 0.17)", "(lz)"], "taper": 0.62, "hide": ["top", "bottom"], "count": "lamps", "material": "globe_opal", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "tube", "let": [{"id": "k", "is": "floor(i / 4)"}, {"id": "mid", "is": "k >= ring_"}, {"id": "an", "is": "k * 360 / max(ring_, 1)"}, {"id": "lx", "is": "mid ? 0 : ra * cos(an)"}, {"id": "lz", "is": "mid ? 0 : -ra * sin(an)"}, {"id": "ly", "is": "mid ? h - lh : h - lh - drop"}, {"id": "sx_", "is": "(i % 2 == 0 ? -1 : 1)"}, {"id": "sz_", "is": "i % 4 < 2 ? -1 : 1"}], "path": [["size * 0.29 * sx_", 0, "size * 0.29 * sz_"], ["size * 0.465 * sx_", "size", "size * 0.465 * sz_"]], "at": ["(lx)", "(ly) + (size * 0.17)", "(lz)"], "radius": "size * 0.022", "section": "square", "count": "lamps * 4", "material": "metal", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}, {"id": "mid", "is": "k >= ring_"}, {"id": "an", "is": "k * 360 / max(ring_, 1)"}, {"id": "lx", "is": "mid ? 0 : ra * cos(an)"}, {"id": "lz", "is": "mid ? 0 : -ra * sin(an)"}, {"id": "ly", "is": "mid ? h - lh : h - lh - drop"}], "size": ["size * 1.12", "size * 0.05", "size * 1.12"], "at": ["(lx)", "(ly) + (size * 1.17)", "(lz)"], "round": "size * 0.012", "count": "lamps", "material": "metal", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}, {"id": "mid", "is": "k >= ring_"}, {"id": "an", "is": "k * 360 / max(ring_, 1)"}, {"id": "lx", "is": "mid ? 0 : ra * cos(an)"}, {"id": "lz", "is": "mid ? 0 : -ra * sin(an)"}, {"id": "ly", "is": "mid ? h - lh : h - lh - drop"}], "size": ["size * 1.02", "size * 0.36", "size * 1.02"], "at": ["(lx)", "(ly) + (size * 1.22)", "(lz)"], "taper": 0.3, "turn": [180, 0, 0], "count": "lamps", "material": "metal", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}, {"id": "mid", "is": "k >= ring_"}, {"id": "an", "is": "k * 360 / max(ring_, 1)"}, {"id": "lx", "is": "mid ? 0 : ra * cos(an)"}, {"id": "lz", "is": "mid ? 0 : -ra * sin(an)"}, {"id": "ly", "is": "mid ? h - lh : h - lh - drop"}], "size": ["size * 0.36", "size * 0.05", "size * 0.36"], "at": ["(lx)", "(ly) + (size * 1.58)", "(lz)"], "round": "size * 0.012", "count": "lamps", "material": "metal", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "ball", "let": [{"id": "k", "is": "i"}, {"id": "mid", "is": "k >= ring_"}, {"id": "an", "is": "k * 360 / max(ring_, 1)"}, {"id": "lx", "is": "mid ? 0 : ra * cos(an)"}, {"id": "lz", "is": "mid ? 0 : -ra * sin(an)"}, {"id": "ly", "is": "mid ? h - lh : h - lh - drop"}], "size": ["size * 0.5"], "at": ["(lx)", "(ly) + (size * 0.65)", "(lz)"], "when": "form == 1", "count": "lamps", "material": "globe_opal", "levels": [0, 2]},
+  {"shape": "lathe", "let": [{"id": "k", "is": "i"}, {"id": "mid", "is": "k >= ring_"}, {"id": "an", "is": "k * 360 / max(ring_, 1)"}, {"id": "lx", "is": "mid ? 0 : ra * cos(an)"}, {"id": "lz", "is": "mid ? 0 : -ra * sin(an)"}, {"id": "ly", "is": "mid ? h - lh : h - lh - drop"}], "points": [["size * 0.22", "size * 0"], ["size * 0.25", "size * 0.02"], ["size * 0.2", "size * 0.06"], ["size * 0", "size * 0.08"]], "at": ["(lx)", "(ly) + (size * 1.07)", "(lz)"], "when": "form == 1", "count": "lamps", "material": "metal", "levels": [0, 1]},
+  {"shape": "lathe", "let": [{"id": "k", "is": "i"}, {"id": "mid", "is": "k >= ring_"}, {"id": "an", "is": "k * 360 / max(ring_, 1)"}, {"id": "lx", "is": "mid ? 0 : ra * cos(an)"}, {"id": "lz", "is": "mid ? 0 : -ra * sin(an)"}, {"id": "ly", "is": "mid ? h - lh : h - lh - drop"}], "points": [["size * 0.28", "size * 0.17"], ["size * 0.5", "size * 0.52", 0, "size * 0.05"], ["size * 0.47", "size * 0.78", 0, "size * 0.02"]], "at": ["(lx)", "(ly) + (size * 0)", "(lz)"], "when": "form == 2", "count": "lamps", "material": "globe_opal", "levels": [0, 2]},
+  {"shape": "lathe", "let": [{"id": "k", "is": "i"}, {"id": "mid", "is": "k >= ring_"}, {"id": "an", "is": "k * 360 / max(ring_, 1)"}, {"id": "lx", "is": "mid ? 0 : ra * cos(an)"}, {"id": "lz", "is": "mid ? 0 : -ra * sin(an)"}, {"id": "ly", "is": "mid ? h - lh : h - lh - drop"}], "points": [["size * 0.45", "size * 0.76"], ["size * 0.52", "size * 0.77"], ["size * 0.52", "size * 0.83"], ["size * 0.49", "size * 0.85"], ["size * 0.3", "size * 1.14", 0, "size * 0.05"], ["size * 0", "size * 1.26", 0, "size * 0.03"]], "at": ["(lx)", "(ly) + (size * 0)", "(lz)"], "when": "form == 2", "count": "lamps", "material": "metal", "levels": [0, 2]},
+  {"shape": "lathe", "let": [{"id": "k", "is": "i"}, {"id": "mid", "is": "k >= ring_"}, {"id": "an", "is": "k * 360 / max(ring_, 1)"}, {"id": "lx", "is": "mid ? 0 : ra * cos(an)"}, {"id": "lz", "is": "mid ? 0 : -ra * sin(an)"}, {"id": "ly", "is": "mid ? h - lh : h - lh - drop"}], "points": [["size * 0.08", "size * 0"], ["size * 0.04", "size * 0.05"], ["size * 0.09", "size * 0.13", 0, "size * 0.03"], ["size * 0.03", "size * 0.2"], ["size * 0", "size * 0.3"]], "at": ["(lx)", "(ly) + (size * (form == 0 ? 1.61 : form == 1 ? 1.12 : 1.24))", "(lz)"], "count": "lamps", "material": "metal", "levels": [0, 1]}
+ ],
+ "lights": [
+  {"at": ["i >= ring_ ? 0 : ra * cos(i * 360 / max(ring_, 1))", "h - lh * 1.02 - (i >= ring_ ? 0 : drop)", "i >= ring_ ? 0 : -ra * sin(i * 360 / max(ring_, 1))"], "lumens": "lumens", "kelvin": "kelvin", "count": "min(lamps, 4)"}
+ ],
+ "anchors": [
+  {"id": "feed", "kind": "power", "at": [0, 0.05, 0], "face": 180}
+ ],
+ "facts": [
+  {"id": "watt", "name": {"pt": "Consumo com LED (130 lm por watt)", "en": "LED power (130 lm per watt)"}, "is": "lumens * (lamps) / 130", "unit": "W"}
+ ]
+}

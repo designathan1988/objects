@@ -1,0 +1,80 @@
+{
+ "id": "floodlight",
+ "name": {"pt": "Refletor", "en": "Floodlight"},
+ "group": "city.lamps",
+ "place": "ground",
+ "source": "Medidas de mercado: refletor LED de 100 a 500 W com 25 a 60 cm, poste de quadra de 6 a 10 m, tripé de obra de 1 a 5 m, inclinação de 20 a 60 graus abaixo do horizonte",
+ "box": ["max(max(wide, 0.5), mount * 1.8 * spread)", "h", "max(max(0.5, 2 * z0 + 0.4), mount * 2 * spread)"],
+ "fixed": "z",
+ "over": 0.12,
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1, "max": 10, "step": 0.001, "default": 6, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "w", "name": {"pt": "Largura da travessa", "en": "Crossbar width"}, "type": "length", "unit": "m", "min": 0.3, "max": 4, "step": 0.001, "default": 1.5, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "lamps", "name": {"pt": "Refletores", "en": "Floodlights"}, "type": "count", "unit": "count", "min": 1, "max": 8, "step": 1, "default": 3},
+  {"id": "mount", "name": {"pt": "Apoio", "en": "Support"}, "type": "choice", "default": "pole", "options": [{"id": "pole", "name": {"pt": "Poste", "en": "Pole"}}, {"id": "tripod", "name": {"pt": "Tripé", "en": "Tripod"}}]},
+  {"id": "tilt", "name": {"pt": "Inclinação para baixo", "en": "Downward tilt"}, "type": "angle", "unit": "deg", "min": 0, "max": 80, "step": 1, "default": 35},
+  {"id": "lumens", "name": {"pt": "Força de cada luz", "en": "Brightness of each lamp"}, "type": "number", "unit": "lm", "min": 2000, "max": 60000, "step": 100, "default": 20000},
+  {"id": "kelvin", "name": {"pt": "Temperatura da luz", "en": "Colour temperature"}, "type": "number", "unit": "K", "min": 2000, "max": 6500, "step": 100, "default": 5000},
+  {"id": "metal", "name": {"pt": "Apoio", "en": "Support"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised"},
+  {"id": "shell", "name": {"pt": "Refletores", "en": "Floodlights"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite"}
+ ],
+ "let": [
+  {"id": "rows", "is": "lamps > 4 && h > 2.4 ? 2 : 1"},
+  {"id": "per", "is": "ceil(lamps / rows)"},
+  {"id": "wide", "is": "max(w, per * 0.27)"},
+  {"id": "fw", "is": "clamp(min(wide / per - 0.05, h * 0.3), 0.2, 0.55)"},
+  {"id": "drop", "is": "fw * 0.74 + 0.28"},
+  {"id": "fh_", "is": "fw * 0.74 + 0.01"},
+  {"id": "r0", "is": "clamp(h * 0.0125, 0.045, 0.1)"},
+  {"id": "r1", "is": "mount == 0 ? 0.045 : r0 * 0.45"},
+  {"id": "yb", "is": "h - fw * 0.42"},
+  {"id": "z0", "is": "rows > 1 ? r0 + fw * 0.4 + 0.03 : 0"},
+  {"id": "leg_", "is": "clamp(h * 0.24, 0.35, 2.4)"},
+  {"id": "spread", "is": "clamp(h * 0.22, 0.38, 2)"},
+  {"id": "mid_", "is": "max(leg_ + 0.14, (h - fh_) * 0.55)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": [0.46, 0.06, 0.46], "at": ["0", 0, "0"], "round": 0.012, "hide": ["bottom"], "material": "concrete_fair", "levels": [0, 2], "when": "mount == 0"},
+  {"shape": "box", "size": [0.32, 0.018, 0.32], "at": ["0", 0.06, "0"], "round": 0.003, "material": "metal", "levels": [0, 1], "when": "mount == 0"},
+  {"shape": "cyl", "size": [0.011, 0.05, 0.011], "at": ["((i % 2 == 0 ? -1 : 1) * 0.115)", 0.078, "((i < 2 ? -1 : 1) * 0.115)"], "count": 4, "material": "galvanised", "levels": [0, 0], "when": "mount == 0"},
+  {"shape": "cyl", "size": [0.02, 0.016, 0.02], "at": ["((i % 2 == 0 ? -1 : 1) * 0.115)", 0.078, "((i < 2 ? -1 : 1) * 0.115)"], "count": 4, "material": "galvanised", "levels": [0, 0], "when": "mount == 0"},
+  {"shape": "prism", "size": [0.01], "points": [[0, 0], [0.14, 0], ["r0 * 0.9", 0.16], [0, 0.16]], "at": ["0", 0.078, "0"], "count": 4, "turn": [0, "i * 90", 0], "material": "metal", "levels": [0, 0], "when": "mount == 0"},
+  {"shape": "box", "size": [0.085, 0.34, 0.03], "at": ["0", 0.52, "(r0) + (-0.012)"], "round": 0.004, "when": "(h > 2) && (mount == 0)", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.071, 0.326, 0.002], "at": ["0", 0.527, "(r0) + (0.0035)"], "round": 0.001, "when": "(h > 2) && (mount == 0)", "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.009, 0.006, 0.009], "at": ["0", 0.8, "(r0) + (0.004)"], "turn": [90, 0, 0], "when": "(h > 2) && (mount == 0)", "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "size": ["r0", "h - fh_ - 0.12 - 0.078", "r1"], "at": [0, 0.078, 0], "material": "metal", "levels": [0, 2], "when": "mount == 0"},
+  {"shape": "cyl", "size": ["r0 * 0.62", "mid_ - 0.12", "r0 * 0.62"], "at": [0, 0.12, 0], "material": "metal", "levels": [0, 2], "when": "mount == 1"},
+  {"shape": "cyl", "size": ["r0 * 0.45", "h - fh_ - 0.12 - mid_", "r0 * 0.45"], "at": [0, "mid_", 0], "material": "metal", "levels": [0, 2], "when": "mount == 1"},
+  {"shape": "cyl", "size": ["r0 * 0.62 + 0.008", 0.07, "r0 * 0.62 + 0.008"], "at": [0, "mid_ - 0.06", 0], "round": 0.004, "material": "plastic_black", "levels": [0, 1], "when": "mount == 1"},
+  {"shape": "cyl", "size": ["r0 * 0.62 + 0.008", 0.07, "r0 * 0.62 + 0.008"], "at": [0, "leg_", 0], "round": 0.004, "material": "plastic_black", "levels": [0, 1], "when": "mount == 1"},
+  {"shape": "tube", "path": [["r0 * 0.6", "leg_ + 0.03", 0], ["spread", 0.018, 0]], "at": [0, 0, 0], "radius": 0.014, "count": 3, "turn": [0, "i * 120 + 90", 0], "material": "metal", "levels": [0, 2], "when": "mount == 1"},
+  {"shape": "tube", "path": [["r0 * 0.6", 0.16, 0], ["spread * 0.55", "leg_ * 0.45 + 0.022", 0]], "at": [0, 0, 0], "radius": 0.008, "section": "square", "count": 3, "turn": [0, "i * 120 + 90", 0], "material": "metal", "levels": [0, 1], "when": "mount == 1"},
+  {"shape": "box", "size": [0.05, 0.02, 0.05], "at": ["spread * cos(i * 120 + 90)", 0, "-spread * sin(i * 120 + 90)"], "count": 3, "round": 0.006, "material": "rubber", "levels": [0, 1], "when": "mount == 1"},
+  {"shape": "cyl", "size": [0.022, 0.03, 0.022], "at": ["r0 * 0.62 + 0.02", "mid_ - 0.04", 0], "turn": [0, 0, 90], "material": "plastic_black", "levels": [0, 0], "when": "mount == 1"},
+  {"shape": "box", "size": ["max(wide, 0.12)", 0.06, 0.06], "at": [0, "yb - i * drop - fw * 0.37 - 0.126", "z0"], "count": "rows", "round": 0.004, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["2 * r1 + 0.05", 0.09, "z0 + 0.09"], "at": [0, "yb - i * drop - fw * 0.37 - 0.141", "z0 / 2"], "count": "rows", "round": 0.005, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}, {"id": "yw", "is": "0"}, {"id": "tl", "is": "-tilt"}, {"id": "ca", "is": "cos(yw)"}, {"id": "sa", "is": "sin(yw)"}, {"id": "ct", "is": "cos(tl)"}, {"id": "st", "is": "sin(tl)"}], "size": ["fw", "(fw) * 0.74", 0.05], "at": ["-wide / 2 + wide * (k % per + 0.5) / per + ((0.01) * (ct)) * (sa)", "yb - floor(k / per) * drop + (0.01) * (st) - ((fw) * 0.74) / 2", "z0 + ((0.01) * (ct)) * (ca)"], "count": "lamps", "turn": ["-tl", "yw", 0], "round": 0.008, "moves": "aim", "material": "shell", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}, {"id": "yw", "is": "0"}, {"id": "tl", "is": "-tilt"}, {"id": "ca", "is": "cos(yw)"}, {"id": "sa", "is": "sin(yw)"}, {"id": "ct", "is": "cos(tl)"}, {"id": "st", "is": "sin(tl)"}], "size": ["(fw) * 0.5", "(fw) * 0.34", 0.045], "at": ["-wide / 2 + wide * (k % per + 0.5) / per + ((-0.035) * (ct)) * (sa)", "yb - floor(k / per) * drop + (-0.035) * (st) - ((fw) * 0.34) / 2", "z0 + ((-0.035) * (ct)) * (ca)"], "count": "lamps", "turn": ["-tl", "yw", 0], "round": 0.008, "moves": "aim", "material": "shell", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (4))"}, {"id": "q", "is": "i % (4)"}, {"id": "yw", "is": "0"}, {"id": "tl", "is": "-tilt"}, {"id": "ca", "is": "cos(yw)"}, {"id": "sa", "is": "sin(yw)"}, {"id": "ct", "is": "cos(tl)"}, {"id": "st", "is": "sin(tl)"}], "size": [0.006, "(fw) * 0.66", 0.03], "at": ["-wide / 2 + wide * (k % per + 0.5) / per + ((-0.028) * (ct)) * (sa) + (((fw) * (0.32 + 0.11 * floor(q / 2)) * (q % 2 == 0 ? -1 : 1)) * (ca))", "yb - floor(k / per) * drop + (-0.028) * (st) - ((fw) * 0.66) / 2", "z0 + ((-0.028) * (ct)) * (ca) + ((-((fw) * (0.32 + 0.11 * floor(q / 2)) * (q % 2 == 0 ? -1 : 1))) * (sa))"], "count": "(lamps) * (4)", "turn": ["-tl", "yw", 0], "moves": "aim", "material": "shell", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}, {"id": "yw", "is": "0"}, {"id": "tl", "is": "-tilt"}, {"id": "ca", "is": "cos(yw)"}, {"id": "sa", "is": "sin(yw)"}, {"id": "ct", "is": "cos(tl)"}, {"id": "st", "is": "sin(tl)"}], "size": ["(fw) - 0.03", "(fw) * 0.74 - 0.03", 0.004], "at": ["-wide / 2 + wide * (k % per + 0.5) / per + ((0.0362) * (ct)) * (sa)", "yb - floor(k / per) * drop + (0.0362) * (st) - ((fw) * 0.74 - 0.03) / 2", "z0 + ((0.0362) * (ct)) * (ca)"], "count": "lamps", "turn": ["-tl", "yw", 0], "pick": "kelvin < 2600 ? 0 : kelvin < 4600 ? 1 : 2", "hide": ["back"], "moves": "aim", "material": ["lamp_sodium", "lamp_strip", "lamp_cool"], "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (2))"}, {"id": "q", "is": "i % (2)"}, {"id": "yw", "is": "0"}, {"id": "tl", "is": "-tilt"}, {"id": "ca", "is": "cos(yw)"}, {"id": "sa", "is": "sin(yw)"}, {"id": "ct", "is": "cos(tl)"}, {"id": "st", "is": "sin(tl)"}], "size": [0.006, "(fw) * 0.74 - 0.03", 0.006], "at": ["-wide / 2 + wide * (k % per + 0.5) / per + ((0.039) * (ct)) * (sa) + ((fw) * (q - 0.5) * 0.32) * (ca)", "yb - floor(k / per) * drop + (0.039) * (st) - ((fw) * 0.74 - 0.03) / 2", "z0 + ((0.039) * (ct)) * (ca) + (-((fw) * (q - 0.5) * 0.32)) * (sa)"], "count": "(lamps) * (2)", "turn": ["-tl", "yw", 0], "hide": ["back"], "moves": "aim", "material": "shell", "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "floor(i / (2))"}, {"id": "q", "is": "i % (2)"}, {"id": "yw", "is": "0"}, {"id": "tl", "is": "-tilt"}, {"id": "ca", "is": "cos(yw)"}, {"id": "sa", "is": "sin(yw)"}, {"id": "ct", "is": "cos(tl)"}, {"id": "st", "is": "sin(tl)"}], "size": [0.016, 0.02, 0.016], "at": ["-wide / 2 + wide * (k % per + 0.5) / per + (((q == 0 ? -1 : 1) * ((fw) / 2 + 0.012)) * (ca))", "yb - floor(k / per) * drop - (0.02) / 2", "z0 + ((-((q == 0 ? -1 : 1) * ((fw) / 2 + 0.012))) * (sa))"], "count": "(lamps) * (2)", "turn": ["90 - tl", "yw", 0], "moves": "aim", "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (2))"}, {"id": "q", "is": "i % (2)"}, {"id": "yw", "is": "0"}, {"id": "tl", "is": "0"}, {"id": "ca", "is": "cos(yw)"}, {"id": "sa", "is": "sin(yw)"}, {"id": "ct", "is": "cos(tl)"}, {"id": "st", "is": "sin(tl)"}], "size": [0.006, "(fw) * 0.74 / 2 + 0.075", 0.04], "at": ["-wide / 2 + wide * (k % per + 0.5) / per + ((-(1 * 0.01 + -1 * ((fw) * 0.74 / 2 + 0.065) / 2)) * (st)) * (sa) + (((q == 0 ? -1 : 1) * ((fw) / 2 + 0.006)) * (ca))", "yb - floor(k / per) * drop + (1 * 0.01 + -1 * ((fw) * 0.74 / 2 + 0.065) / 2) * (ct) - ((fw) * 0.74 / 2 + 0.075) / 2", "z0 + ((-(1 * 0.01 + -1 * ((fw) * 0.74 / 2 + 0.065) / 2)) * (st)) * (ca) + ((-((q == 0 ? -1 : 1) * ((fw) / 2 + 0.006))) * (sa))"], "count": "(lamps) * (2)", "turn": ["-tl", "yw", 0], "round": 0.001, "material": "galvanised", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}, {"id": "yw", "is": "0"}, {"id": "tl", "is": "0"}, {"id": "ca", "is": "cos(yw)"}, {"id": "sa", "is": "sin(yw)"}, {"id": "ct", "is": "cos(tl)"}, {"id": "st", "is": "sin(tl)"}], "size": ["(fw) + 0.018", 0.006, 0.04], "at": ["-wide / 2 + wide * (k % per + 0.5) / per + ((-(-1 * ((fw) * 0.74 / 2 + 0.063))) * (st)) * (sa)", "yb - floor(k / per) * drop + (-1 * ((fw) * 0.74 / 2 + 0.063)) * (ct) - (0.006) / 2", "z0 + ((-(-1 * ((fw) * 0.74 / 2 + 0.063))) * (st)) * (ca)"], "count": "lamps", "turn": ["-tl", "yw", 0], "round": 0.001, "material": "galvanised", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "k", "is": "i"}], "path": [[0, "-fw * 0.2", -0.06], [0, "-fw * 0.42", -0.1], [0, "-fw * 0.37 - 0.1", -0.032]], "at": ["-wide / 2 + wide * (k % per + 0.5) / per", "yb - floor(k / per) * drop", "z0"], "radius": 0.006, "bend": 0.04, "count": "lamps", "material": "rubber", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "aim", "name": {"pt": "Inclinar", "en": "Tilt"}, "kind": "hinge", "axis": [1, 0, 0], "at": ["-wide / 2 + wide * (i % per + 0.5) / per", "yb - floor(i / per) * drop", "z0"], "open": "min(30, 90 - tilt)", "seconds": 1.5, "each": "lamps"}
+ ],
+ "lights": [
+  {"at": ["-wide / 2 + wide * (i % per + 0.5) / per", "yb - floor(i / per) * drop - 0.05", "z0 + 0.3"], "lumens": "lumens", "kelvin": "kelvin", "cone": 100, "turn": ["90 - tilt", 0, 0], "count": "min(lamps, 4)"}
+ ],
+ "anchors": [
+  {"id": "feed", "kind": "power", "at": [0, 0.05, 0], "face": 180}
+ ],
+ "facts": [
+  {"id": "watt", "name": {"pt": "Consumo com LED (130 lm por watt)", "en": "LED power (130 lm per watt)"}, "is": "lumens * (lamps) / 130", "unit": "W"},
+  {"id": "total", "name": {"pt": "Luz total", "en": "Total light"}, "is": "lamps * lumens", "unit": "lm"}
+ ]
+}
