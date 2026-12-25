@@ -101,7 +101,7 @@ def ambient(name, out, contrast=1.0, even=0.6, strength=1.0, hue=1.0, crop=None)
 
 # --- woods
 haven("oak_veneer_01", "wood_oak", upright=True, contrast=0.7, strength=1.2)
-haven("walnut_veneer", "wood_walnut", upright=True, contrast=1.0, strength=1.2)
+haven("walnut_veneer", "wood_walnut", upright=True, contrast=1.9, strength=1.2)
 haven("teak_veneer", "wood_figured", contrast=1.0, strength=1.2)
 haven("white_maple_veneer", "wood_fine", contrast=1.3, strength=1.5)
 haven("wood_floor", "floor_planks", upright=True, contrast=0.9, even=0.2)
@@ -109,7 +109,7 @@ haven("wood_floor", "floor_planks", upright=True, contrast=0.9, even=0.2)
 ambient("Fabric030", "cloth_weave", contrast=1.45, even=0.9, hue=0.4)
 ambient("Fabric066", "cloth_linen", contrast=0.8, even=0.9, hue=0.4)
 # --- stone, ground, metal
-ambient("Granite002A", "granite", contrast=0.8, even=0.8)
+ambient("Granite002A", "granite", contrast=0.62, even=1.0)
 ambient("Concrete034", "concrete", contrast=0.9, even=0.7)
 ambient("Plaster001", "render", contrast=0.8, even=0.9, strength=0.8)
 ambient("Asphalt031", "asphalt", contrast=0.8, even=0.95)

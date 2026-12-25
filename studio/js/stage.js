@@ -5,7 +5,7 @@ import { shared } from './materials.js';
 
 const SKIES = new URL('../skies/', import.meta.url);
 export const MOODS = {
-  studio: { sun: [-0.62, 1.05, 0.72], sunColour: [1.0, 0.965, 0.92], sunPower: 2.5, spread: 0.075, sky: 1.0, back: [0.70, 0.71, 0.68], exposure: 1.0, fill: [0, 0, 0], lumen: 0.012 },
+  studio: { sun: [-0.62, 1.05, 0.72], sunColour: [1.0, 0.965, 0.92], sunPower: 2.5, spread: 0.075, sky: 1.0, back: [0.70, 0.71, 0.68], exposure: 0.96, fill: [0.075, 0.073, 0.068], lumen: 0.012 },
   day: { sun: [-0.55, 0.92, 0.62], sunColour: [1.0, 0.925, 0.80], sunPower: 4.1, spread: 0.022, sky: 0.8, back: null, exposure: 0.8, fill: [0, 0, 0], lumen: 0.012 },
   night: { sun: [0.5, 0.9, -0.35], sunColour: [0.74, 0.82, 1.0], sunPower: 0.13, spread: 0.03, sky: 1.0, back: null, exposure: 2.3, fill: [0.006, 0.006, 0.007], lumen: 0.03 },
 };

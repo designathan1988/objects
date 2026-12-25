@@ -21,7 +21,7 @@ let last = null;
 function commit() { const now = snapshot(); if (now === last) return; app.past.push(last); if (app.past.length > 200) app.past.shift(); app.future = []; last = now; keep(); history() }
 function keep() { app.saved[app.place === 'object' ? `object:${app.object}` : app.place] = world.save(); try { localStorage.setItem(KEEP, JSON.stringify({ place: app.place, object: app.object, saved: app.saved, snap: app.snap })) } catch { /* a full or closed store only loses the memory of this visit */ } }
 async function travel(from, to) { if (!from.length) return; to.push(last); last = from.pop(); const s = JSON.parse(last); if (s.place !== app.place || (s.place === 'object' && s.object !== app.object)) await go(s.place, s.object, s.items, false); else await restore(s.items); choose(world.items[s.chosen] ?? (app.place === 'object' ? world.items[0] : null)); keep(); history() }
-async function restore(items) { for (const i of items) await library.recipe(i.id); app.chosen = null; app.moving.clear(); for (const i of [...world.items]) world.remove(i); for (const p of items) world.put(p, true); for (const w of world.walls) world.cut(w); world.setLevel(app.level); after() }
+async function restore(items) { for (const i of items) await library.recipe(i.id); app.chosen = null; app.moving.clear(); for (const i of [...world.items]) world.remove(i); for (const p of items) world.put(p, true); for (const w of world.walls) world.cut(w); world.deck(); world.setLevel(app.level); after() }
 function history() { $('undo').disabled = !app.past.length; $('redo').disabled = !app.future.length }
 
 // ---------------------------------------------------------------- places
@@ -47,8 +47,8 @@ function shelf() {
   $('list').innerHTML = shown.map(g => `<h2><span>${g.name}</span><span>${objects.filter(o => o.group === g.id).length} de ${g.total}</span></h2><div class="cards">${g.list.map(o => `<button class="card" data-object="${o.id}" aria-pressed="${app.place === 'object' && o.id === app.object}"><img src="${new URL(o.picture, ROOT).href}" alt="" width="92" height="92" loading="lazy">${o.name.pt}</button>`).join('')}</div>`).join('') || '<p class="none">Nenhum objeto com esse nome.</p>';
 }
 function bar() {
-  const g = (label, list) => `<div class="group" role="group" aria-label="${label}"><span class="label">${label}</span>${list.map(([act, name, on]) => `<button data-act="${act}" aria-pressed="${!!on}">${name}</button>`).join('')}</div>`;
-  $('bar').innerHTML = g('Encaixe', [[0.01, '1 cm'], [0.05, '5 cm'], [0.1, '10 cm'], [0, 'Livre']].map(([v, n]) => [`snap:${v}`, n, app.snap === v])) + g('Distância', ['Perto', 'Médio', 'Longe'].map((n, k) => [`level:${k}`, n, app.level === k])) + g('Mostrar', [['person', 'Pessoa', app.person], ['uses', 'Pontos de uso', app.uses]]) + (app.place === 'object' ? g('Câmera', [['view:far', 'Enquadrar']]) : g('Câmera', [['view:far', 'Geral'], ['view:near', 'De perto']]));
+  const g = (label, list, told = true) => `<div class="group" role="group" aria-label="${label}">${told ? `<span class="label">${label}</span>` : ''}${list.map(([act, name, on]) => `<button data-act="${act}" aria-pressed="${!!on}">${name}</button>`).join('')}</div>`;
+  $('bar').innerHTML = g('Encaixe', [[0.01, '1 cm'], [0.05, '5 cm'], [0.1, '10 cm'], [0, 'Livre']].map(([v, n]) => [`snap:${v}`, n, app.snap === v])) + g('Distância', ['Perto', 'Médio', 'Longe'].map((n, k) => [`level:${k}`, n, app.level === k])) + g('Mostrar', [['person', 'Pessoa', app.person], ['uses', 'Pontos de uso', app.uses]], false) + (app.place === 'object' ? g('Câmera', [['view:far', 'Enquadrar']], false) : g('Câmera', [['view:far', 'Vista geral'], ['view:near', 'De perto']], false));
 }
 
 // ---------------------------------------------------------------- choosing and changing

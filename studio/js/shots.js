@@ -13,7 +13,7 @@ async function place(id, values = {}, { seed = 1, x = 0, z = 0, turn = 0, open =
   const recipe = await library.recipe(id), v = new ObjectView(library); v.level = level; v.shares = { ...open }; v.on = on; v.setup(recipe, { ...defaults(recipe), ...values }, seed, path); v.group.position.set(x, 0, z); v.group.rotation.y = turn * Math.PI / 180; stage.scene.add(v.group); used.push(v); return v;
 }
 /** A floor that fades into the backdrop. */
-function floor(colour = 0xb9bab2, radius = 14) {
+function floor(colour = 0xb5b8b7, radius = 14) {
   const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), r = g.createRadialGradient(128, 128, 20, 128, 128, 127); r.addColorStop(0, '#fff'); r.addColorStop(0.55, '#fff'); r.addColorStop(1, '#000'); g.fillStyle = r; g.fillRect(0, 0, 256, 256);
   const m = new THREE.Mesh(new THREE.CircleGeometry(radius, 64), materials.three('person').clone()); m.material.onBeforeCompile = materials.three('person').onBeforeCompile; m.material.customProgramCacheKey = () => 'floor'; m.material.color.set(colour); m.material.alphaMap = new THREE.CanvasTexture(c); m.material.transparent = true; m.material.roughness = 1; m.material.specularIntensity = 0; m.rotation.x = -Math.PI / 2; m.position.y = -0.001; m.receiveShadow = true; m.renderOrder = -5; stage.scene.add(m); used.push(m); return m;
 }
@@ -32,8 +32,8 @@ let world = null;
 window.photographer = {
   /** One object. `clear`: nothing behind it, for the game's list. */
   async object(id, values, o = {}) {
-    clear(); stage.size(o.width ?? 512, o.height ?? 512); stage.mood(o.mood ?? 'studio'); stage.clear = !!o.clear; stage.scene.background = o.clear ? null : stage.scene.background; const v = await place(id, values, o); if (!o.clear) floor(); await materials.ready(); const [low, high] = reach([v]); frame(low, high, o); if (o.zoom) { stage.camera.zoom = o.zoom; stage.camera.updateProjectionMatrix() }
-    stage.focus.center.set((low[0] + high[0]) / 2, (low[1] + high[1]) / 2, (low[2] + high[2]) / 2); stage.focus.radius = Math.hypot(high[0] - low[0], high[1] - low[1], high[2] - low[2]) / 2 * 1.15 + 0.1; const url = shoot(o.samples ?? 64); stage.camera.zoom = 1; return { url, triangles: v.model.triangles, parts: v.model.partCount };
+    clear(); stage.size(o.width ?? 512, o.height ?? 512); stage.mood(o.mood ?? 'studio'); stage.clear = !!o.clear; stage.scene.background = o.clear ? null : stage.scene.background; const recipe = await library.recipe(id), housed = !o.clear && ['opening', 'flight'].includes(recipe.place); let v; if (housed) { world ??= new World(stage, library); world.night = o.mood === 'night'; const plan = recipe.place === 'opening' ? { wall: 0, s: 0 } : {}; await world.open(recipe, [{ id, values, seed: o.seed ?? 1, shares: o.open, ...plan }]); v = world.items[0].view } else { v = await place(id, values, o); if (!o.clear) floor() } await materials.ready(); const box = reach([v]), W = world?.walls?.[0]; if (housed && W) { box[0][0] = -W.len / 2; box[1][0] = W.len / 2; box[0][1] = 0; box[1][1] = W.h } const [low, high] = box; if (o.room) { const c = [0, 2].map(k => (low[k] + high[k]) / 2), [w, h, d] = o.room; frame([c[0] - w / 2, 0, c[1] - d / 2], [c[0] + w / 2, h, c[1] + d / 2], o) } else frame(low, high, o); if (o.zoom) { stage.camera.zoom = o.zoom; stage.camera.updateProjectionMatrix() }
+    stage.focus.center.set((low[0] + high[0]) / 2, (low[1] + high[1]) / 2, (low[2] + high[2]) / 2); stage.focus.radius = Math.hypot(high[0] - low[0], high[1] - low[1], high[2] - low[2]) / 2 * 1.15 + 0.1; const url = shoot(o.samples ?? 64); stage.camera.zoom = 1; const told = { url, triangles: v.model.triangles, parts: v.model.partCount }; if (housed) world.clear(); return told;
   },
   /** Many in one picture: [{ id, values, x, z, turn, ... }]. */
   async group(list, o = {}) {

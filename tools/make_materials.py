@@ -5,7 +5,7 @@ import json, os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 today = json.load(open(os.path.join(ROOT, "reference", "today_furniture.json"), encoding="utf8"))["palette"]
 # texture set: metres a picture covers, roughness, metal
-SETS = {"wood_oak": 1.83, "wood_walnut": 1.8, "wood_figured": 1.0, "wood_fine": 1.0, "floor_planks": 1.7, "cloth_weave": 0.3, "cloth_linen": 0.25, "granite": 0.5, "concrete": 1.6, "render": 1.2,
+SETS = {"wood_oak": 1.83, "wood_walnut": 1.8, "wood_figured": 1.0, "wood_fine": 1.0, "floor_planks": 1.7, "cloth_weave": 0.3, "cloth_linen": 0.25, "granite": 0.38, "concrete": 1.6, "render": 1.2,
         "asphalt": 2.0, "grass": 1.6, "metal_brushed": 0.35, "paint_rolled": 0.45, "floor_porcelain": 1.2, "paving": 1.6, "paper_edge": 0.12}
 FINISH = {"wood": ("wood_fine", 0.5, 0), "plaster": ("cloth_linen", 0.9, 0), "metal": ("metal_brushed", 0.35, 1), "paint": (None, 0.4, 0), "epoxy": (None, 0.12, 0), "none": (None, 0.5, 0), "stone": ("concrete", 0.6, 0), "terrazzo": ("granite", 0.35, 0),
           "laminate": ("wood_fine", 0.4, 0), "porcelain": (None, 0.25, 0), "concrete": ("concrete", 0.85, 0), "emulsion": ("paint_rolled", 0.9, 0), "glass": (None, 0.05, 0)}
@@ -39,7 +39,7 @@ metal = lambda n, rgb, pt, en, rough=0.36, s=None, m=1: entry(n, "metal", rgb, s
 stone = lambda n, f, rgb, s, pt, en, rough: entry(n, f, rgb, s, rough, 0, "stone", (pt, en))
 materials += [
     wood("oak_natural", "#b98f60", "wood_oak", "Carvalho natural", "Natural oak"), wood("oak_pale", "#d3b58c", "wood_oak", "Carvalho claro", "Pale oak"), wood("oak_smoked", "#6d5139", "wood_oak", "Carvalho defumado", "Smoked oak"),
-    wood("walnut_warm", "#7c5236", "wood_walnut", "Nogueira", "Walnut"), wood("cherry", "#96532f", "wood_fine", "Cerejeira", "Cherry"), wood("teak", "#a9743f", "wood_figured", "Teca", "Teak"), wood("pine", "#d6ae78", "wood_figured", "Pinus", "Pine"),
+    wood("walnut_warm", "#6f472b", "wood_walnut", "Nogueira", "Walnut"), wood("cherry", "#96532f", "wood_fine", "Cerejeira", "Cherry"), wood("teak", "#a9743f", "wood_figured", "Teca", "Teak"), wood("pine", "#d6ae78", "wood_figured", "Pinus", "Pine"),
     wood("maple", "#dcc39c", "wood_fine", "Bordo", "Maple"), wood("ebonised", "#2c2623", "wood_oak", "Preto ebanizado", "Ebonised"), wood("weathered", "#93887a", "wood_figured", "Madeira cinza do tempo", "Weathered wood", 0.8),
     entry("painted_white", "paint", "#e9e7e0", "wood_fine", 0.5, 0, "wood", ("Madeira pintada de branco", "White painted wood"), coat=0.1, detail=0.22), entry("painted_sage", "paint", "#8b9c86", "wood_fine", 0.5, 0, "wood", ("Madeira pintada de sálvia", "Sage painted wood"), coat=0.1, detail=0.3),
     entry("painted_navy", "paint", "#33475c", "wood_fine", 0.5, 0, "wood", ("Madeira pintada de azul", "Navy painted wood"), coat=0.1, detail=0.3),

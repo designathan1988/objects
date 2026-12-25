@@ -66,6 +66,7 @@ export const SCENES = {
 export function bench(recipe) {
   const s = { name: 'Objeto', title: '', walls: [], parts: [], floors: [{ x0: -30, x1: 30, z0: -30, z1: 30, y: 0, kind: 'floor' }], ground: 'studio', fill: { day: [0, 0, 0], night: [0.01, 0.01, 0.012] }, items: [{ id: recipe.id, at: [0, 0], turn: 0 }] };
   if (recipe.place === 'opening') { s.items = [{ id: recipe.id, wall: 0, s: 0 }]; s.follow = true; s.walls = [wall([0, 0, 0], 0, 3, 3, 0.15, 'wall_render', 'wall_paint')] }
+  if (recipe.place === 'flight') s.arrive = true;
   if (recipe.place === 'run') s.items = [{ id: recipe.id, path: [[-3.4, 0], [1.4, 0], [1.4, -2.6]] }];
   return s;
 }
