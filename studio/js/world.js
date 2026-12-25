@@ -50,7 +50,9 @@ export class World {
     v.level = this.level; v.shares = item.shares; v.on = item.on; if (item.wall !== null) v.host = this.hosted(item); v.setup(recipe, { ...defaults(recipe), ...item.values }, item.seed, this.stretched(item.path)); this.items.push(item); this.group.add(v.group); if (item.wall === null && !item.path && !(this.place === 'object' && plan.y)) item.y = this.heightOf(item); this.set(item); if (!quiet && item.wall !== null) this.cut(this.walls[item.wall]); return item;
   }
   /** What an item has to do with a wall: it cuts it, it hangs on its outer or its inner face, or nothing. */
-  hangs(item) { const r = item.recipe; return { facade: 1, wall: -1 }[r.place] ?? (r.place === 'area' && r.against ? { outside: 1, inside: -1 }[r.against] : 0) }
+  hangs(item) { const r = item.recipe; return { facade: 1, wall: -1, run: 0, opening: 0 }[r.place] ?? (r.place === 'area' || r.mount !== undefined && r.rest !== 'ceiling' ? { outside: 1, inside: -1 }[r.against] ?? 0 : 0) }
+  /** How high it is usually hung over its floor. */
+  mountOf(item) { const m = item.recipe.mount; return typeof m === 'string' ? this.number(item, m) : m ?? (item.recipe.place === 'wall' ? 1.2 : 0) }
   hosted(item) { const w = this.walls[item.wall]; return item.recipe.params.some(p => p.from === 'host') && !this.scene.follow ? { wall: w.t } : {} }
   /** Corners where a long straight is broken into stretches. */
   stretched(path) { if (!path) return null; const out = [path[0]]; for (let k = 1; k < path.length; k++) { const [a, b] = [path[k - 1], path[k]], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / RUN); for (let i = 1; i <= n; i++) out.push([a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n]) } return out }
