@@ -1,0 +1,10 @@
+{"materials": [
+ ["screen_sky", "none", "#8fc6e4", null, 0.3, 0, null, null, {"glow": 0.12}],
+ ["screen_sun", "none", "#ffd584", null, 0.3, 0, null, null, {"glow": 0.25}],
+ ["screen_hill", "none", "#3f7d63", null, 0.3, 0, null, null, {"glow": 0.1}],
+ ["screen_deep", "none", "#22405e", null, 0.3, 0, null, null, {"glow": 0.1}],
+ ["screen_grass", "none", "#4a9a52", null, 0.3, 0, null, null, {"glow": 0.12}],
+ ["screen_red", "none", "#d2533f", null, 0.3, 0, null, null, {"glow": 0.25}],
+ ["ivory", "none", "#ece6d6", null, 0.28, 0],
+ ["ebony", "none", "#1b1a1a", null, 0.35, 0]
+]}

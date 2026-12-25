@@ -1,0 +1,306 @@
+{
+ "interior.living": {
+  "sofa_l": [
+   [
+    {
+     "w": 2.0,
+     "d": 1.9,
+     "sd": 0.8,
+     "arm": "slim",
+     "cloth": "cloth_sand"
+    },
+    "2,00 x 1,90 m, braço fino"
+   ],
+   [
+    {},
+    "2,60 x 1,95 m, como vem"
+   ],
+   [
+    {
+     "w": 2.9,
+     "d": 2.4,
+     "side": "left",
+     "arm": "round",
+     "cloth": "cloth_cream",
+     "accent": "cloth_mustard",
+     "pillows": 2
+    },
+    "2,90 x 2,40 m, canto à esquerda"
+   ],
+   [
+    {
+     "w": 3.4,
+     "d": 2.6,
+     "cloth": "leather_brown",
+     "accent": "cloth_cream",
+     "pillows": 3
+    },
+    "3,40 x 2,60 m, couro"
+   ],
+   [
+    {
+     "w": 4.2,
+     "d": 3.2,
+     "h": 0.95,
+     "cloth": "cloth_olive",
+     "accent": "cloth_cream",
+     "pillows": 3
+    },
+    "4,20 x 3,20 m, encosto alto"
+   ],
+   [
+    {
+     "w": 5.0,
+     "d": 4.5,
+     "sd": 1.05,
+     "cloth": "cloth_navy",
+     "pillows": 3
+    },
+    "5,00 x 4,50 m"
+   ]
+  ],
+  "tv_rack": [
+   [
+    {
+     "w": 1.05,
+     "set_": false
+    },
+    "1,05 m, sem TV"
+   ],
+   [
+    {
+     "w": 1.4,
+     "screen_w": 1.0,
+     "layout": "drawers",
+     "show": "music"
+    },
+    "1,40 m, gavetas"
+   ],
+   [
+    {},
+    "1,80 m, como vem"
+   ],
+   [
+    {
+     "w": 2.2,
+     "screen_w": 1.45,
+     "layout": "open",
+     "body": "walnut_warm"
+    },
+    "2,20 m, tudo aberto"
+   ],
+   [
+    {
+     "w": 2.6,
+     "screen_w": 1.6,
+     "show": "match",
+     "front": "lacquer_sage"
+    },
+    "2,60 m, tela de 72 polegadas"
+   ],
+   [
+    {
+     "w": 3.2,
+     "h": 0.6,
+     "screen_w": 1.9,
+     "layout": "drawers",
+     "front": "walnut_warm",
+     "body": "walnut_warm"
+    },
+    "3,20 x 0,60 m"
+   ]
+  ],
+  "shelf": [
+   [
+    {
+     "w": 0.6,
+     "h": 0.8,
+     "d": 0.35
+    },
+    "0,60 x 0,80 m"
+   ],
+   [
+    {
+     "w": 1.0,
+     "h": 1.9,
+     "d": 0.4,
+     "style": "thick",
+     "frame": "oak_smoked"
+    },
+    "1,00 x 1,90 m, montante de madeira"
+   ],
+   [
+    {},
+    "2,00 x 1,90 m, como vem"
+   ],
+   [
+    {
+     "w": 2.4,
+     "h": 1.1,
+     "d": 0.4,
+     "wood": "walnut_warm",
+     "frame": "brass"
+    },
+    "2,40 x 1,10 m, baixa"
+   ],
+   [
+    {
+     "w": 3.2,
+     "h": 2.2,
+     "d": 0.4,
+     "wood": "oak_natural"
+    },
+    "3,20 x 2,20 m"
+   ],
+   [
+    {
+     "w": 5.0,
+     "h": 2.6
+    },
+    "5,00 x 2,60 m"
+   ]
+  ]
+ },
+ "interior.dining": {
+  "table_round": [
+   [
+    {
+     "w": 0.6,
+     "base": "disc",
+     "frame": "iron_black",
+     "top": "marble_white"
+    },
+    "0,60 m, disco de metal"
+   ],
+   [
+    {
+     "w": 0.9,
+     "base": "legs",
+     "top": "oak_natural"
+    },
+    "0,90 m, 4 lugares"
+   ],
+   [
+    {},
+    "1,20 m, 6 lugares, como vem"
+   ],
+   [
+    {
+     "w": 1.5,
+     "base": "drum",
+     "top": "oak_natural",
+     "frame": "oak_natural"
+    },
+    "1,50 m, tambor ripado"
+   ],
+   [
+    {
+     "w": 1.8,
+     "base": "legs"
+    },
+    "1,80 m, seis pés"
+   ],
+   [
+    {
+     "w": 2.2
+    },
+    "2,20 m, cinco pés, 11 lugares"
+   ]
+  ],
+  "stool": [
+   [
+    {
+     "h": 0.45,
+     "seat_": "square"
+    },
+    "45 cm, quadrada"
+   ],
+   [
+    {
+     "h": 0.45,
+     "base": "column",
+     "soft": false
+    },
+    "45 cm, coluna"
+   ],
+   [
+    {},
+    "65 cm, como vem"
+   ],
+   [
+    {
+     "h": 0.65,
+     "seat_": "saddle",
+     "frame": "walnut_warm"
+    },
+    "65 cm, sela"
+   ],
+   [
+    {
+     "h": 0.75,
+     "base": "column",
+     "frame": "chrome",
+     "back_": true,
+     "cloth": "leather_black"
+    },
+    "75 cm, giratória com encosto"
+   ],
+   [
+    {
+     "h": 0.82,
+     "w": 0.46,
+     "back_": true,
+     "cloth": "cloth_navy"
+    },
+    "82 cm, com encosto"
+   ]
+  ],
+  "buffet": [
+   [
+    {
+     "w": 0.8
+    },
+    "0,80 m"
+   ],
+   [
+    {
+     "w": 1.2,
+     "layout": "doors",
+     "front": "lacquer_sage",
+     "body": "oak_natural",
+     "top": "oak_natural"
+    },
+    "1,20 m, só portas"
+   ],
+   [
+    {},
+    "1,60 m, como vem"
+   ],
+   [
+    {
+     "w": 2.0,
+     "layout": "drawers",
+     "feet": "metal"
+    },
+    "2,00 m, só gavetas"
+   ],
+   [
+    {
+     "w": 2.4,
+     "feet": "plinth",
+     "front": "lacquer_white",
+     "body": "lacquer_white",
+     "top": "marble_white"
+    },
+    "2,40 m, laca e mármore"
+   ],
+   [
+    {
+     "w": 3.4,
+     "h": 1.05
+    },
+    "3,40 x 1,05 m"
+   ]
+  ]
+ }
+}

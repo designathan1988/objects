@@ -1,0 +1,57 @@
+{
+ "id": "bar_cart",
+ "name": {"pt": "Carrinho de bar", "en": "Bar cart"},
+ "group": "interior.living",
+ "place": "floor",
+ "source": "Medidas de mercado: 60 a 90 cm por 40 a 45 cm, 80 a 90 cm de altura, bandeja com guarda de 4 a 6 cm, tubo de 19 a 22 mm, rodízio de 50 a 75 mm, garrafa de 28 a 32 cm",
+ "box": ["w", "h", "d"],
+ "over": 0.26,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.55, "max": 1.2, "step": 0.001, "default": 0.78, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.34, "max": 0.55, "step": 0.001, "default": 0.42, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.72, "max": 1.05, "step": 0.001, "default": 0.86, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "trays", "name": {"pt": "Bandejas", "en": "Trays"}, "type": "count", "unit": "count", "min": 2, "max": 3, "step": 1, "default": 2},
+  {"id": "form", "name": {"pt": "Quadro", "en": "Frame"}, "type": "choice", "default": "loop", "options": [{"id": "loop", "name": {"pt": "Em arco", "en": "Loops"}}, {"id": "handle", "name": {"pt": "Com alça de empurrar", "en": "With a push handle"}}]},
+  {"id": "full", "name": {"pt": "Quantidade de garrafas", "en": "How many bottles"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.9},
+  {"id": "top", "name": {"pt": "Material das bandejas", "en": "Tray material"}, "type": "material", "kinds": ["glass", "wood", "stone"], "default": "glass_smoke"},
+  {"id": "metal", "name": {"pt": "Tubo", "en": "Tube"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass"}
+ ],
+ "let": [
+  {"id": "wheel", "is": "0.036"},
+  {"id": "y0", "is": "0.17"},
+  {"id": "gap_", "is": "(h - 0.13 - y0) / (trays - 1)"},
+  {"id": "ytop", "is": "y0 + gap_ * (trays - 1) + 0.0105"},
+  {"id": "rx", "is": "w / 2 - 0.062"},
+  {"id": "rz", "is": "d / 2 - 0.05"},
+  {"id": "posts", "is": "max(2, 1 + round(2 * rx / 0.3))"},
+  {"id": "row_n", "is": "max(3, floor((w - 0.2) / 0.11))"}
+ ],
+ "parts": [
+  {"shape": "tube", "path": [[0, "wheel", "-d / 2 + 0.03"], [0, "form == 0 ? h - 0.011 : h - 0.1", "-d / 2 + 0.03"], [0, "form == 0 ? h - 0.011 : h - 0.1", "d / 2 - 0.03"], [0, "wheel", "d / 2 - 0.03"]], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.045)", 0, 0], "radius": 0.0105, "count": 2, "bend": 0.045, "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, 0, "-d / 2 + 0.03"], [0.03, 0.089, "-d / 2 + 0.03"], [0.03, 0.089, "d / 2 - 0.03"], [0, 0, "d / 2 - 0.03"]], "at": ["w / 2 - 0.045", "h - 0.1", 0], "radius": 0.0105, "bend": 0.03, "material": "metal", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["w - 0.115", 0.01, "d - 0.09"], "at": [0, "y0 + gap_ * i", 0], "count": "trays", "round": 0.002, "material": "top", "levels": [0, 2]},
+  {"shape": "tube", "path": [["-w / 2 + 0.05", 0, "-d / 2 + 0.038"], ["w / 2 - 0.05", 0, "-d / 2 + 0.038"], ["w / 2 - 0.05", 0, "d / 2 - 0.038"], ["-w / 2 + 0.05", 0, "d / 2 - 0.038"], ["-w / 2 + 0.05", 0, "-d / 2 + 0.038"]], "at": [0, "y0 + gap_ * i + 0.004", 0], "radius": 0.007, "count": "trays", "section": "square", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [["-rx", 0, "-rz"], ["rx", 0, "-rz"], ["rx", 0, "rz"], ["-rx", 0, "rz"], ["-rx", 0, "-rz"]], "at": [0, "y0 + gap_ * i + 0.055", 0], "radius": 0.0045, "count": "trays", "section": "square", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.006, 0.046, 0.006], "at": ["-rx + 2 * rx * (i % posts) / (posts - 1)", "y0 + gap_ * floor(i / posts / 2) + 0.009", "(floor(i / posts) % 2 == 0 ? -1 : 1) * rz"], "count": "posts * 2 * trays", "hide": ["top", "bottom"], "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "size": ["wheel - 0.012", 0.018, "wheel - 0.012"], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.045)", "(wheel - 0.012) + (-(0.018) / 2)", "(i < 2 ? -1 : 1) * (d / 2 - 0.03)"], "count": 4, "turn": [0, 0, 90], "material": "rubber", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["wheel * 0.42", 0.022, "wheel * 0.42"], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.045)", "(wheel - 0.012) + (-(0.022) / 2)", "(i < 2 ? -1 : 1) * (d / 2 - 0.03)"], "count": 4, "turn": [0, 0, 90], "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": [0.032, 0.012, 0.03], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.045)", "2 * wheel - 0.0235", "(i < 2 ? -1 : 1) * (d / 2 - 0.03)"], "count": 4, "material": "metal", "levels": [0, 0]},
+  {"shape": "lathe", "let": [{"id": "k", "is": "i"}, {"id": "hb", "is": "(0.29) * (0.85 + 0.2 * rand(k * 3 + 1))"}], "points": [[0, 0], ["0.036", 0], ["0.036", "hb * 0.6"], ["(0.036) * 0.38", "hb * 0.78"], ["(0.036) * 0.38", "hb"], [0, "hb"]], "at": ["(-(w - 0.2) / 2 + (w - 0.2) / (ceil(row_n * full)) * (k + 0.5))", "ytop", "-d / 2 + 0.1"], "count": "ceil(row_n * full)", "pick": "floor(rand(k * 3 + 2) * 2.99)", "material": ["glass_green", "glass_amber", "glass_smoke"], "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.0367, 0.075, 0.0367], "at": ["-(w - 0.2) / 2 + (w - 0.2) / ceil(row_n * full) * (i + 0.5)", "ytop + 0.055", "-d / 2 + 0.1"], "count": "ceil(row_n * full)", "pick": "i", "hide": ["top", "bottom"], "material": ["label_cream", "book_wine", "label_gold"], "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.0145, 0.022, 0.0145], "at": ["-(w - 0.2) / 2 + (w - 0.2) / ceil(row_n * full) * (i + 0.5)", "ytop + 0.29 * (0.85 + 0.2 * rand(i * 3 + 1)) - 0.004", "-d / 2 + 0.1"], "count": "ceil(row_n * full)", "pick": "floor(rand(i + 4) * 2)", "material": ["brass", "iron_black"], "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.026, 0.085, 0.032], "at": ["-w / 2 + 0.14 + 0.08 * (i % 2)", "ytop", "d / 2 - 0.09 - 0.08 * floor(i / 2)"], "count": "w > 0.65 ? 4 : 2", "material": "glass_frosted", "levels": [0, 0]},
+  {"shape": "lathe", "points": [[0, 0], [0.058, 0], [0.074, 0.13], [0.078, 0.134], [0.07, 0.134], [0.055, 0.008], [0, 0.008]], "at": ["w / 2 - 0.17", "ytop", 0.05], "material": "steel_brushed", "levels": [0, 1]},
+  {"shape": "box", "size": [0.03, 0.03, 0.03], "at": ["w / 2 - 0.17 + 0.026 * cos(i * 72)", "ytop + 0.105 + 0.006 * (i % 2)", "0.05 + 0.026 * sin(i * 72)"], "count": 5, "turn": [20, "i * 40", 10], "round": 0.004, "material": "glass_frosted", "levels": [0, 0]},
+  {"shape": "tube", "path": [["w / 2 - 0.215", "ytop + 0.03", 0.05], ["w / 2 - 0.245", "ytop + 0.18", 0.05]], "at": [0.088, 0, 0], "radius": 0.0025, "material": "steel", "levels": [0, 0]},
+  {"shape": "lathe", "let": [{"id": "k", "is": "i"}, {"id": "hb", "is": "(min(0.3, gap_ - 0.04)) * (0.85 + 0.2 * rand(k * 3 + 1))"}], "points": [[0, 0], ["0.036", 0], ["0.036", "hb * 0.6"], ["(0.036) * 0.38", "hb * 0.78"], ["(0.036) * 0.38", "hb"], [0, "hb"]], "at": ["(-w * 0.16) + (-(w * 0.5) / 2 + (w * 0.5) / (ceil(row_n * full * 0.6)) * (k + 0.5))", "y0 + 0.0105", "-d / 2 + 0.11"], "count": "ceil(row_n * full * 0.6)", "pick": "floor(rand(k * 3 + 2) * 2.99)", "material": ["glass_ruby", "glass_green", "glass_smoke"], "levels": [0, 0]},
+  {"shape": "lathe", "points": [[0, 0], ["0.095 * 0.45", 0], ["0.095 * 0.8", "0.055 * 0.42"], [0.095, 0.055], ["0.095 - 0.006", 0.055], ["0.095 * 0.76", "0.055 * 0.5"], [0, "0.055 * 0.16"]], "at": ["w * 0.22", "y0 + 0.0105", 0.02], "material": "ceramic_white", "levels": [0, 0]},
+  {"shape": "ball", "size": [0.034], "at": ["w * 0.22 + 0.04 * cos(i * 120)", "y0 + 0.062", "0.02 + 0.04 * sin(i * 120)"], "count": 3, "pick": "i", "material": ["plastic_orange", "plastic_yellow", "safety_green"], "levels": [0, 0]},
+  {"shape": "box", "size": ["0.15 - 0.004 * i", 0.012, "0.15 - 0.004 * i"], "at": ["-w * 0.2", "y0 + 0.0105 + 0.0122 * i", "d / 2 - 0.12"], "count": 3, "pick": "i", "material": ["cloth_cream", "cloth_navy"], "levels": [0, 0]}
+ ],
+ "anchors": [
+  {"id": "top", "kind": "surface", "at": [0, "ytop", 0], "face": 0},
+  {"id": "push", "kind": "hand", "at": ["w / 2 - 0.02", "h", 0], "face": -90},
+  {"id": "serve", "kind": "stand", "at": [0, 0, "d / 2 + 0.35"], "face": 180}
+ ]
+}

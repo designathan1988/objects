@@ -1,0 +1,56 @@
+{
+ "id": "recliner",
+ "name": {"pt": "Poltrona reclinável", "en": "Recliner"},
+ "group": "interior.living",
+ "place": "floor",
+ "source": "Medidas de mercado: 80 a 100 cm de largura, 90 a 100 cm de profundidade fechada e 1,50 a 1,65 m aberta, assento a 46 cm, 30 a 40 cm livres atrás para deitar o encosto",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 0.6, "back": 0.35},
+ "over": 0.04,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.8, "max": 1.2, "step": 0.001, "default": 0.92, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.88, "max": 1.1, "step": 0.001, "default": 0.98, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.92, "max": 1.2, "step": 0.001, "default": 1.05, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "base", "name": {"pt": "Base", "en": "Base"}, "type": "choice", "default": "closed", "options": [{"id": "closed", "name": {"pt": "Pés baixos", "en": "Low feet"}}, {"id": "swivel", "name": {"pt": "Disco giratório", "en": "Swivel disc"}}]},
+  {"id": "lever", "name": {"pt": "Comando", "en": "Control"}, "type": "choice", "default": "lever", "options": [{"id": "lever", "name": {"pt": "Alavanca", "en": "Lever"}}, {"id": "buttons", "name": {"pt": "Botões", "en": "Buttons"}}]},
+  {"id": "cup", "name": {"pt": "Porta-copos no braço", "en": "Cup holder"}, "type": "switch", "default": true},
+  {"id": "cloth", "name": {"pt": "Revestimento", "en": "Upholstery"}, "type": "material", "kinds": ["fabric", "leather"], "default": "leather_brown"},
+  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed"}
+ ],
+ "let": [
+  {"id": "aw", "is": "0.19"},
+  {"id": "iw", "is": "w - 2 * aw"},
+  {"id": "foot", "is": "base == 0 ? 0.05 : 0.075"},
+  {"id": "zf", "is": "d / 2 - 0.1"},
+  {"id": "zb", "is": "-d / 2 + 0.36"},
+  {"id": "long", "is": "(h - 0.42) / cos(11) + 0.02"}
+ ],
+ "parts": [
+  {"shape": "puff", "size": ["aw", "0.62 - foot", "d - 0.09"], "at": ["(i == 0 ? -1 : 1) * (w - aw) / 2", "foot", -0.025], "count": 2, "round": 0.06, "crown": 0.014, "seam": 0.0045, "material": "cloth", "levels": [0, 2]},
+  {"shape": "box", "size": ["iw + 0.02", "0.296 - foot", "zf + d / 2 - 0.05"], "at": [0, "foot + 0.004", "(zf - d / 2 + 0.03) / 2"], "round": 0.012, "material": "cloth", "levels": [0, 1]},
+  {"shape": "puff", "size": ["iw - 0.01", 0.17, "zf - zb + 0.02"], "at": [0, 0.295, "(zf + zb - 0.03) / 2"], "round": 0.05, "crown": 0.016, "sag": 0.006, "seam": 0.0045, "material": "cloth", "levels": [0, 2]},
+  {"shape": "box", "size": ["iw - 0.02", "long - 0.03", 0.07], "at": [0, "((0.42) + ((long / 2 - 0.01) * cos(11)) + ((-0.14) * sin(11))) + (-(long - 0.03) / 2)", "(zb) + (-(long / 2 - 0.01) * sin(11)) + ((-0.14) * cos(11))"], "turn": [-11, 0, 0], "round": 0.03, "material": "cloth", "levels": [0, 2], "let": [{"id": "k", "is": "i"}], "count": "2 * (1)", "when": "i < (1)", "moves": "recline"},
+  {"shape": "puff", "size": ["iw - 0.012", "long * 0.36", 0.18], "at": [0, "((0.42) + ((long * 0.19) * cos(11)) + ((-0.03) * sin(11))) + (-(long * 0.36) / 2)", "(zb) + (-(long * 0.19) * sin(11)) + ((-0.03) * cos(11))"], "turn": [-11, 0, 0], "crown": 0.03, "round": 0.06, "material": "cloth", "levels": [0, 2], "let": [{"id": "k", "is": "i"}], "count": "2 * (1)", "when": "i < (1)", "moves": "recline"},
+  {"shape": "puff", "size": ["iw - 0.012", "long * 0.33", 0.17], "at": [0, "((0.42) + ((long * 0.53) * cos(11)) + ((-0.045) * sin(11))) + (-(long * 0.33) / 2)", "(zb) + (-(long * 0.53) * sin(11)) + ((-0.045) * cos(11))"], "turn": [-11, 0, 0], "crown": 0.03, "round": 0.06, "material": "cloth", "levels": [0, 2], "let": [{"id": "k", "is": "i"}], "count": "2 * (1)", "when": "i < (1)", "moves": "recline"},
+  {"shape": "puff", "size": ["iw - 0.012", "long * 0.29", 0.2], "at": [0, "((0.42) + ((long * 0.84) * cos(11)) + ((-0.035) * sin(11))) + (-(long * 0.29) / 2)", "(zb) + (-(long * 0.84) * sin(11)) + ((-0.035) * cos(11))"], "turn": [-11, 0, 0], "crown": 0.035, "round": 0.07, "seam": 0.0045, "material": "cloth", "levels": [0, 2], "let": [{"id": "k", "is": "i"}], "count": "2 * (1)", "when": "i < (1)", "moves": "recline"},
+  {"shape": "puff", "size": ["iw - 0.012", 0.17, 0.09], "at": [0, 0.215, "zf + 0.05"], "round": 0.036, "crown": 0.012, "material": "cloth", "levels": [0, 2], "let": [{"id": "k", "is": "i - (1)"}], "count": "2 * (1)", "when": "i >= (1)", "moves": "recline"},
+  {"shape": "puff", "size": ["iw - 0.012", 0.155, 0.09], "at": [0, 0.058, "zf + 0.05"], "round": 0.036, "crown": 0.012, "material": "cloth", "levels": [0, 2], "let": [{"id": "k", "is": "i - (1)"}], "count": "2 * (1)", "when": "i >= (1)", "moves": "recline"},
+  {"shape": "box", "size": [0.03, 0.26, 0.006], "at": ["(k == 0 ? -1 : 1) * iw * 0.36", 0.1, "zf + 0.004"], "count": "2 * (2)", "material": "metal", "levels": [0, 1], "let": [{"id": "k", "is": "i - (2)"}], "when": "i >= (2)", "moves": "recline"},
+  {"shape": "tube", "path": [[0, 0, 0], [0.018, 0, 0], [0.018, 0.075, 0.07]], "at": ["w / 2 - 0.004", 0.3, 0.06], "radius": 0.009, "section": "square", "when": "lever == 0", "material": "metal", "levels": [0, 0]},
+  {"shape": "puff", "size": [0.024, 0.09, 0.05], "at": ["w / 2 + 0.014", 0.36, 0.145], "round": 0.01, "crown": 0.003, "when": "lever == 0", "turn": [42, 0, 0], "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "box", "size": [0.003, 0.03, 0.09], "at": ["w / 2 + 0.0012", 0.45, 0.13], "when": "lever == 1", "round": 0.001, "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.008, 0.004, 0.008], "at": ["w / 2 + 0.0035", 0.463, "0.11 + 0.04 * i"], "count": 2, "when": "lever == 1", "turn": [0, 0, 90], "material": "metal", "levels": [0, 0]},
+  {"shape": "lathe", "points": [[0, 0.002], [0.036, 0.002], [0.038, 0.009], [0.047, 0.009], [0.047, 0], [0, 0]], "at": ["(w - aw) / 2", 0.6185, "d / 2 - 0.23"], "when": "cup", "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.036, 0.0012, 0.036], "at": ["(w - aw) / 2", 0.6205, "d / 2 - 0.23"], "when": "cup", "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.022, "foot + 0.004", 0.022], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.09)", 0, "i < 2 ? -d / 2 + 0.12 : d / 2 - 0.17"], "count": 4, "when": "base == 0", "material": "plastic_black", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["min(w, d) * 0.32", 0.022, "min(w, d) * 0.32"], "at": [0, 0, -0.02], "round": 0.004, "material": "metal", "levels": [0, 2], "when": "base == 1"},
+  {"shape": "cyl", "size": [0.07, "foot - 0.02", 0.07], "at": [0, 0.021, -0.02], "material": "metal", "levels": [0, 1], "when": "base == 1"}
+ ],
+ "moving": [
+  {"id": "recline", "name": {"pt": "Reclinar", "en": "Recline"}, "kind": "hinge", "axis": [1, 0, 0], "each": 2, "at": [0, 0.4, "i == 0 ? zb - 0.1 : zf + 0.05"], "open": "i == 0 ? -34 : -88", "seconds": 1.6, "say": {"pt": ["Reclinar", "Levantar"], "en": ["Recline", "Sit up"]}}
+ ],
+ "anchors": [
+  {"id": "seat", "kind": "sit", "at": [0, 0.46, "zb + 0.25"], "face": 0},
+  {"id": "lever", "kind": "hand", "at": ["w / 2", 0.38, 0.13], "face": -90}
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "id": "table_extending",
+ "name": {"pt": "Mesa extensível", "en": "Extending table"},
+ "group": "interior.dining",
+ "place": "floor",
+ "source": "Medidas de mercado: 1,20 a 2,00 m fechada, cada aba de 35 a 55 cm, 80 a 100 cm de largura, 75 a 77 cm de altura, tampo e abas de 22 a 25 mm; 60 cm de borda por pessoa",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 0.6, "back": 0.6, "left": "leaf", "right": "leaf"},
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento fechada", "en": "Length when closed"}, "type": "length", "unit": "m", "min": 1.2, "max": 2.4, "step": 0.001, "default": 1.5, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.75, "max": 1.1, "step": 0.001, "default": 0.9, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.72, "max": 0.8, "step": 0.001, "default": 0.76, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "leaf", "name": {"pt": "Comprimento de cada aba", "en": "Length of each leaf"}, "type": "length", "unit": "m", "min": 0.3, "max": 0.56, "step": 0.005, "default": 0.42},
+  {"id": "ends", "name": {"pt": "Abas", "en": "Leaves"}, "type": "choice", "default": "two", "options": [{"id": "one", "name": {"pt": "De um lado", "en": "At one end"}}, {"id": "two", "name": {"pt": "Dos dois lados", "en": "At both ends"}}]},
+  {"id": "legs", "name": {"pt": "Pés", "en": "Legs"}, "type": "choice", "default": "tapered", "options": [{"id": "tapered", "name": {"pt": "Quadrados afinados", "en": "Tapered square"}}, {"id": "turned", "name": {"pt": "Torneados", "en": "Turned"}}, {"id": "frame", "name": {"pt": "Quadro", "en": "Frame"}}]},
+  {"id": "top", "name": {"pt": "Tampo", "en": "Top"}, "type": "material", "kinds": ["wood", "stone", "paint", "glass"], "default": "oak_natural"},
+  {"id": "frame", "name": {"pt": "Estrutura", "en": "Frame"}, "type": "material", "kinds": ["wood", "metal", "paint"], "default": "lacquer_white"}
+ ],
+ "let": [
+  {"id": "t", "is": "0.023"},
+  {"id": "leg", "is": "0.062"},
+  {"id": "ft", "is": "h - 2 * t - 0.0025"},
+  {"id": "x0", "is": "w / 2 - 0.075"},
+  {"id": "z0", "is": "d / 2 - 0.075"},
+  {"id": "up", "is": "t + 0.002"},
+  {"id": "side_n", "is": "max(1, floor((w - 0.05) / 0.6))"},
+  {"id": "open_n", "is": "floor((w + (ends + 1) * leaf - 0.05) / 0.6)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", "t", "d"], "at": [0, "h - t", 0], "round": 0.003, "grain": "x", "material": "top", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - leaf * (ends + 1) - 0.004", "t + 0.0015", "d - 0.002"], "at": ["ends == 0 ? -leaf / 2 : 0", "h - 2 * t - 0.002", 0], "round": 0.002, "grain": "x", "material": "top", "levels": [0, 2]},
+  {"shape": "box", "size": ["leaf - 0.002", "t", "d"], "at": ["(i == 0 ? 1 : -1) * (w / 2 - leaf / 2 - 0.001)", "h - 2 * t - 0.002", 0], "count": "ends + 1", "round": 0.003, "grain": "x", "moves": "leaf", "material": "top", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": ["leaf + 0.3", 0.03, 0.024], "at": ["(k == 0 ? 1 : -1) * (w / 2 - 0.05 - (leaf + 0.3) / 2)", "h - 2 * t - 0.0325", "(i % 2 == 0 ? -1 : 1) * (d * 0.27 + k * 0.032)"], "count": "2 * (ends + 1)", "round": 0.002, "grain": "x", "moves": "leaf", "material": "frame", "levels": [0, 1]},
+  {"shape": "box", "size": ["2 * x0 - leg", 0.095, 0.02], "at": [0, "ft - 0.0955", "(i == 0 ? -1 : 1) * (z0 + leg / 2 - 0.014)"], "count": 2, "round": 0.002, "hide": ["left", "right"], "when": "legs < 2", "material": "frame", "levels": [0, 2]},
+  {"shape": "box", "size": [0.02, 0.06, "2 * z0 - leg"], "at": ["(i == 0 ? -1 : 1) * (x0 + leg / 2 - 0.014)", "ft - 0.0955", 0], "count": 2, "round": 0.002, "hide": ["front", "back"], "when": "legs < 2", "material": "frame", "levels": [0, 2]},
+  {"shape": "box", "size": [0.03, 0.05, "2 * z0 + 0.012"], "at": ["(i == 0 ? -1 : 1) * w * 0.12", "ft - 0.09", 0], "count": 2, "hide": ["front", "back"], "when": "legs < 2", "material": "frame", "levels": [0, 0]},
+  {"shape": "box", "size": ["leg", "ft", "leg"], "at": ["(i % 2 == 0 ? -1 : 1) * x0", 0, "(i < 2 ? -1 : 1) * z0"], "count": 4, "taper": 0.62, "round": 0.003, "when": "legs == 0", "material": "frame", "levels": [0, 2]},
+  {"shape": "box", "size": ["leg", 0.11, "leg"], "at": ["(i % 2 == 0 ? -1 : 1) * x0", "ft - 0.11", "(i < 2 ? -1 : 1) * z0"], "count": 4, "round": 0.003, "material": "frame", "levels": [0, 2], "when": "legs == 1"},
+  {"shape": "lathe", "points": [[0, 0.002], [0.014, 0.002], [0.019, 0.04, 0.01], [0.015, 0.09, 0.02], [0.028, "ft * 0.45", 0.1], [0.024, "ft - 0.17", 0.03], [0.031, "ft - 0.145", 0.008], [0.024, "ft - 0.125"], [0.024, "ft - 0.1095"]], "at": ["(i % 2 == 0 ? -1 : 1) * x0", 0, "(i < 2 ? -1 : 1) * z0"], "count": 4, "material": "frame", "levels": [0, 2], "when": "legs == 1"},
+  {"shape": "tube", "path": [[0, 0.02, "-z0"], [0, "ft - 0.0575", "-z0"], [0, "ft - 0.0575", "z0"], [0, 0.02, "z0"], [0, 0.02, "-z0"]], "at": ["(i == 0 ? -1 : 1) * x0", 0, 0], "radius": 0.02, "section": "square", "count": 2, "material": "frame", "levels": [0, 2], "when": "legs == 2"},
+  {"shape": "box", "size": ["2 * x0 - 0.04", 0.04, 0.03], "at": [0, "ft - 0.0775", "(i == 0 ? -1 : 1) * (d * 0.27 - 0.045)"], "count": 2, "hide": ["left", "right"], "material": "frame", "levels": [0, 1], "when": "legs == 2"},
+  {"shape": "box", "size": [0.03, 0.037, 0.03], "at": ["(i % 2 == 0 ? -1 : 1) * x0", "ft - 0.0375", "(i < 2 ? -1 : 1) * (z0 - 0.02)"], "count": 4, "hide": ["top", "bottom"], "material": "frame", "levels": [0, 0], "when": "legs == 2"},
+  {"shape": "cyl", "size": [0.012, 0.0035, 0.012], "at": ["(i % 2 == 0 ? -1 : 1) * x0", 0, "(i < 2 ? -1 : 1) * z0"], "count": "legs == 0 ? 4 : 0", "material": "rubber", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "leaf", "name": {"pt": "Abas", "en": "Leaves"}, "kind": "track", "level": true, "axis": [1, 0, 0], "each": "ends + 1", "at": [0, 0, 0], "start": 0, "span": 0.1, "path": [[0, 0, 0], ["(i == 0 ? 1 : -1) * leaf", 0, 0], ["(i == 0 ? 1 : -1) * leaf", "up", 0]], "open": "leaf + up", "seconds": 1.4}
+ ],
+ "anchors": [
+  {"id": "side_seat", "kind": "sit_at", "at": ["(floor(i / 2) + 0.5) * w / side_n - w / 2", 0, "i % 2 == 0 ? d / 2 + 0.25 : -d / 2 - 0.25"], "face": "i % 2 == 0 ? 180 : 0", "count": "2 * side_n"},
+  {"id": "head_seat", "kind": "sit_at", "at": ["(i == 0 ? -1 : 1) * (w / 2 + 0.25)", 0, 0], "face": "i == 0 ? 90 : -90", "count": 2},
+  {"id": "top", "kind": "surface", "at": [0, "h", 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "closed", "name": {"pt": "Lugares fechada", "en": "Seats when closed"}, "is": "2 * side_n + 2", "unit": "count"},
+  {"id": "opened", "name": {"pt": "Lugares aberta", "en": "Seats when open"}, "is": "2 * open_n + 2", "unit": "count"},
+  {"id": "long", "name": {"pt": "Comprimento aberta", "en": "Length when open"}, "is": "w + (ends + 1) * leaf", "unit": "m"}
+ ]
+}

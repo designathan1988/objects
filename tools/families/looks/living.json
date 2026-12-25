@@ -1,0 +1,145 @@
+{
+ "sofa_l": {
+  "shot": {
+   "azimuth": -24,
+   "raise": 26
+  }
+ },
+ "sofa_bed": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 26,
+   "open": {
+    "bed": 1
+   },
+   "margin": 1.35
+  }
+ },
+ "recliner": {
+  "shot": {
+   "open": {
+    "recline": 0.8
+   },
+   "margin": 1.35,
+   "azimuth": 40
+  }
+ },
+ "bench_indoor": {
+  "shot": {
+   "raise": 12
+  }
+ },
+ "rocking_chair": {
+  "shot": {
+   "azimuth": 36,
+   "raise": 14
+  }
+ },
+ "coffee_table": {
+  "shot": {
+   "raise": 22
+  }
+ },
+ "console_table": {
+  "shot": {
+   "raise": 12
+  }
+ },
+ "side_table": {
+  "shot": {
+   "raise": 16
+  }
+ },
+ "tv": {
+  "shot": {
+   "raise": 8,
+   "azimuth": 26,
+   "on": true
+  }
+ },
+ "tv_rack": {
+  "shot": {
+   "raise": 10,
+   "azimuth": 24,
+   "on": true,
+   "open": {
+    "door:0": 0.6
+   }
+  }
+ },
+ "tv_panel": {
+  "shot": {
+   "raise": 4,
+   "azimuth": 22,
+   "on": true
+  }
+ },
+ "shelf": {
+  "shot": {
+   "raise": 8,
+   "azimuth": 28
+  }
+ },
+ "wall_shelf": {
+  "shot": {
+   "raise": 2,
+   "azimuth": 28
+  }
+ },
+ "display_cabinet": {
+  "shot": {
+   "raise": 6,
+   "azimuth": 26,
+   "on": true,
+   "open": {
+    "door:1": 0.5
+   }
+  }
+ },
+ "bar_cart": {
+  "shot": {
+   "raise": 16
+  }
+ },
+ "piano": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 16
+  }
+ },
+ "table_round": {
+  "shot": {
+   "raise": 18
+  }
+ },
+ "table_extending": {
+  "shot": {
+   "raise": 18,
+   "open": {
+    "leaf": 1
+   },
+   "margin": 1.55
+  }
+ },
+ "stool": {
+  "shot": {
+   "raise": 14
+  }
+ },
+ "high_chair": {
+  "shot": {
+   "raise": 14,
+   "azimuth": 38
+  }
+ },
+ "buffet": {
+  "shot": {
+   "raise": 12,
+   "azimuth": 28,
+   "open": {
+    "drawer:0": 0.5,
+    "door:3": 0.5
+   }
+  }
+ }
+}

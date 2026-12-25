@@ -1,0 +1,59 @@
+{
+ "id": "table_round",
+ "name": {"pt": "Mesa redonda", "en": "Round table"},
+ "group": "interior.dining",
+ "place": "floor",
+ "source": "Medidas de mercado: 90 cm para 4 lugares, 1,20 m para 6, 1,50 m para 7 a 8, 1,80 m para 9; 60 cm de borda por pessoa, 74 a 76 cm de altura, tampo de 25 a 35 mm, centro giratório de 50 a 80 cm",
+ "box": ["w", "h", "w"],
+ "clear": {"front": 0.6, "back": 0.6},
+ "over": "0.13",
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Diâmetro", "en": "Diameter"}, "type": "length", "unit": "m", "min": 0.6, "max": 2.2, "step": 0.001, "default": 1.2, "handle": {"axis": "r", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.7, "max": 0.8, "step": 0.001, "default": 0.75, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "base", "name": {"pt": "Base", "en": "Base"}, "type": "choice", "default": "pedestal", "options": [{"id": "pedestal", "name": {"pt": "Coluna com pés", "en": "Pedestal with feet"}}, {"id": "disc", "name": {"pt": "Coluna com disco", "en": "Column on a disc"}}, {"id": "legs", "name": {"pt": "Pés inclinados", "en": "Splayed legs"}}, {"id": "drum", "name": {"pt": "Tambor ripado", "en": "Slatted drum"}}]},
+  {"id": "t", "name": {"pt": "Espessura do tampo", "en": "Top thickness"}, "type": "length", "unit": "m", "min": 0.02, "max": 0.05, "step": 0.005, "default": 0.03},
+  {"id": "centre", "name": {"pt": "Centro giratório", "en": "Lazy Susan"}, "type": "switch", "default": true, "when": "w >= 1.1"},
+  {"id": "top", "name": {"pt": "Tampo", "en": "Top"}, "type": "material", "kinds": ["wood", "stone", "paint", "glass"], "default": "walnut_warm"},
+  {"id": "frame", "name": {"pt": "Estrutura", "en": "Frame"}, "type": "material", "kinds": ["wood", "metal", "paint"], "default": "walnut_warm"}
+ ],
+ "let": [
+  {"id": "under", "is": "h - t"},
+  {"id": "post", "is": "clamp(0.035 + w * 0.02, 0.045, 0.08)"},
+  {"id": "reach_", "is": "w * (base == 1 ? 0.27 : 0.36)"},
+  {"id": "feet_n", "is": "w > 1.55 ? 5 : 4"},
+  {"id": "legs_n", "is": "w > 1.7 ? 6 : 4"},
+  {"id": "people", "is": "max(2, floor(w * 3.1416 / 0.6))"}
+ ],
+ "parts": [
+  {"shape": "cyl", "size": ["w / 2", "t", "w / 2"], "at": [0, "under", 0], "round": 0.005, "grain": "x", "material": "top", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["w / 2 - 0.09", 0.022, "w / 2 - 0.09"], "at": [0, "under - 0.0225", 0], "when": "base < 2", "hide": ["top"], "material": "frame", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0, 0.055], ["post * 0.62", 0.055], ["post * 0.95", 0.09, 0.012], ["post", 0.2, 0.05], ["post * 0.72", 0.32, 0.03], ["post * 0.6", "under * 0.62", 0.1], ["post * 0.86", "under - 0.1", 0.03], ["post * 1.5", "under - 0.0225"], [0, "under - 0.0225"]], "at": [0, 0, 0], "material": "frame", "levels": [0, 1], "when": "base == 0"},
+  {"shape": "cyl", "size": ["post * 0.8", "under - 0.06", "post * 0.8"], "at": [0, 0.055, 0], "material": "frame", "levels": [2, 2], "when": "base == 0"},
+  {"shape": "prism", "size": [0.052], "points": [["reach_ - 0.075", 0.006], ["reach_", 0.006, 0.008], ["reach_", 0.032, 0, "-0.05 * reach_"], ["post * 0.6", 0.3], ["post * 0.6", 0.13, 0, "-0.03 * reach_"]], "at": [0, 0, 0], "count": "feet_n", "turn": [0, "45 + i * 360 / feet_n", 0], "round": 0.006, "material": "frame", "levels": [0, 2], "when": "base == 0"},
+  {"shape": "cyl", "size": [0.014, 0.0062, 0.014], "at": ["(reach_ - 0.03) * cos(45 + i * 360 / feet_n)", 0, "-(reach_ - 0.03) * sin(45 + i * 360 / feet_n)"], "count": "feet_n", "material": "rubber", "levels": [0, 0], "when": "base == 0"},
+  {"shape": "box", "size": ["w * 0.62", 0.03, 0.05], "at": [0, "under - 0.053", 0], "count": 2, "turn": [0, "45 + 90 * i", 0], "round": 0.003, "material": "frame", "levels": [0, 0], "when": "base == 0"},
+  {"shape": "lathe", "points": [[0, 0], ["reach_", 0], ["reach_", 0.008], ["reach_ * 0.96", 0.014], ["post * 1.4", 0.03, 0.05], ["post * 0.8", 0.09, 0.08], ["post * 0.8", "under - 0.1", 0.08], ["post * 2.2", "under - 0.0225"], [0, "under - 0.0225"]], "at": [0, 0, 0], "material": "frame", "levels": [0, 2], "when": "base == 1"},
+  {"shape": "cyl", "size": ["0.0155", "(under) / cos(8) - 0.004", "0.026"], "at": ["(((w / 2 * 0.8) - (under) / 2 * tan(8)) * cos((i * 360 / (legs_n) + 45)))", "((under) / 2 - (under) / cos(8) / 2 + 0.002)", "(((w / 2 * 0.8) - (under) / 2 * tan(8)) * sin((i * 360 / (legs_n) + 45)))"], "count": "legs_n", "turn": ["-8 * sin((i * 360 / (legs_n) + 45))", 0, "8 * cos((i * 360 / (legs_n) + 45))"], "material": "frame", "levels": [0, 2], "when": "base == 2"},
+  {"shape": "cyl", "size": [0.014, 0.005, 0.014], "at": ["w / 2 * 0.8 * cos(i * 360 / legs_n + 45)", 0, "w / 2 * 0.8 * sin(i * 360 / legs_n + 45)"], "count": "legs_n", "material": "rubber", "levels": [0, 0], "when": "base == 2"},
+  {"shape": "cyl", "size": ["w / 2 * 0.8 - under * tan(8) + 0.045", 0.03, "w / 2 * 0.8 - under * tan(8) + 0.045"], "at": [0, "under - 0.0305", 0], "hide": ["top"], "material": "frame", "levels": [0, 1], "when": "base == 2"},
+  {"shape": "box", "size": [0.026, "under", 0.016], "at": ["((w * 0.24) * sin(i * 360 / (4 * round((w * 0.24) * 1.57 / 0.034))))", 0, "((w * 0.24) * cos(i * 360 / (4 * round((w * 0.24) * 1.57 / 0.034))))"], "count": "(4 * round((w * 0.24) * 1.57 / 0.034))", "turn": [0, "i * 360 / (4 * round((w * 0.24) * 1.57 / 0.034))", 0], "hide": ["top", "bottom"], "grain": "y", "material": "frame", "levels": [0, 1], "when": "base == 3"},
+  {"shape": "cyl", "size": ["(w * 0.24) - 0.009", "(under) + (-0.002)", "(w * 0.24) - 0.009"], "at": [0, "(0.001)", 0], "material": "shadow_gap", "levels": [0, 1], "when": "base == 3"},
+  {"shape": "cyl", "size": ["w * 0.24", "under", "w * 0.24"], "at": [0, 0, 0], "material": "frame", "levels": [2, 2], "when": "base == 3"},
+  {"shape": "cyl", "size": [0.09, 0.014, 0.09], "at": [0, "h + 0.0003", 0], "material": "steel", "levels": [0, 0], "when": "centre && w >= 1.1"},
+  {"shape": "cyl", "size": ["w * 0.24", 0.018, "w * 0.24"], "at": [0, "h + 0.0145", 0], "round": 0.005, "grain": "z", "moves": "turntable", "material": "top", "levels": [0, 2], "when": "centre && w >= 1.1"},
+  {"shape": "lathe", "points": [[0, 0], ["0.13 * 0.45", 0], ["0.13 * 0.8", "0.06 * 0.42"], [0.13, 0.06], ["0.13 - 0.006", 0.06], ["0.13 * 0.76", "0.06 * 0.5"], [0, "0.06 * 0.16"]], "at": [0.0, "h + 0.033", 0.0], "material": "ceramic_white", "levels": [0, 0], "moves": "turntable", "when": "centre && w >= 1.1"},
+  {"shape": "ball", "size": [0.036], "at": ["0.05 * cos(i * 90 + 20)", "h + 0.085", "0.05 * sin(i * 90 + 20)"], "count": 4, "pick": "i", "material": ["safety_green", "plastic_orange", "plastic_red", "plastic_yellow"], "levels": [0, 0], "moves": "turntable", "when": "centre && w >= 1.1"},
+  {"shape": "cyl", "size": [0.02, 0.075, 0.016], "at": ["w * 0.19 * cos(i * 24 + 200)", "h + 0.033", "w * 0.19 * sin(i * 24 + 200)"], "count": 2, "pick": "i", "material": ["steel_brushed", "ebony"], "levels": [0, 0], "moves": "turntable", "when": "centre && w >= 1.1"}
+ ],
+ "moving": [
+  {"id": "turntable", "name": {"pt": "Centro giratório", "en": "Lazy Susan"}, "kind": "hinge", "axis": [0, 1, 0], "each": "centre && w >= 1.1 ? 1 : 0", "at": [0, 0, 0], "open": 360, "seconds": 7, "loop": true}
+ ],
+ "anchors": [
+  {"id": "place", "kind": "sit_at", "at": ["(w / 2 + 0.25) * sin(i * 360 / people)", 0, "(w / 2 + 0.25) * cos(i * 360 / people)"], "face": "i * 360 / people + 180", "count": "people"},
+  {"id": "top", "kind": "surface", "at": [0, "h", 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "seats", "name": {"pt": "Lugares", "en": "Seats"}, "is": "people", "unit": "count"}
+ ]
+}

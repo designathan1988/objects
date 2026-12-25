@@ -39,7 +39,7 @@ def carcass(w, h, d, at=(0, 0, 0), m="body", t="0.018", shelves="1", columns="1"
     iw = f"(({w}) - 2 * {t})"
     cw = f"({iw} / ({columns}))"
     out = [box(t, f"({h}) - {p}", d, [v(x, f"{sg} * (({w}) - {t}) / 2"), v(y, p), z], m, ALL, count=2, round=0.001, grain="y"), box(iw, t, f"({d}) - 0.001", [x, v(y, f"i == 0 ? {p} : ({h}) - {t}"), z], m, ALL, count=2 if top else 1, hide="left right", grain="x"),
-           box(t, f"({h}) - {p} - 2 * {t}", f"({d}) - 0.012", [v(x, f"-{iw} / 2 + {cw} * (i + 1)"), v(y, p, t), v(z, -0.005)], m, lv, count=f"({columns}) - 1", hide="top bottom", grain="y"),
+           box(t, f"({h}) - {p} - 2 * {t}", f"({d}) - 0.012", [v(x, f"-{iw} / 2 + {cw} * (i + 1)"), v(y, p, t), v(z, 0.0005)], m, lv, count=f"({columns}) - 1", hide="top bottom", grain="y"),
            box(f"{cw} - {t}", "0.016", f"({d}) - 0.03", [v(x, f"-{iw} / 2 + {cw} * (i % ({columns}) + 0.5)"), v(y, p, f"(({h}) - {p}) * (floor(i / ({columns})) + 1) / (({shelves}) + 1)"), v(z, -0.008)], m, lv if open_front else NEAR, count=f"({shelves}) * ({columns})", hide="left right", grain="x")]
     if back:
         out.append(box(iw, f"({h}) - {p} - 2 * {t}", "0.006", [x, v(y, p, t), v(z, f"-({d}) / 2 + 0.004")], m, lv, hide="left right top bottom", grain="y"))
@@ -83,7 +83,7 @@ def drawers(columns, rows, x, y, z, w, h, d, m="front", inner="body", id="drawer
     kw = dict(moves=id, when=only)
     one = dict(k="i")
     parts = [box(f"{lw} - 0.003", f"{lh} - 0.003", t, [cx, v(cy, 0.0015), v(z, f"{t} / 2")], m, ALL, let=one, count=n, round=0.0015, grain="x", **kw),
-             box("0.012", f"{lh} * 0.62", f"({d}) - 0.02", [v(cx, f"{sx} * ({lw} / 2 - 0.03)"), v(cy, f"{lh} * 0.12"), v(z, f"-({d}) / 2")], inner, NEAR, let=dict(k="floor(i / 2)"), count=f"{n} * 2", hide="bottom", grain="z", **kw), box(f"{lw} - 0.06", "0.008", f"({d}) - 0.02", [cx, v(cy, f"{lh} * 0.12"), v(z, f"-({d}) / 2")], inner, NEAR, let=one, count=n, hide="left right", **kw), box(f"{lw} - 0.06", f"{lh} * 0.62", "0.012", [cx, v(cy, f"{lh} * 0.12"), v(z, f"-({d}) + 0.016")], inner, NEAR, let=one, count=n, hide="bottom left right", **kw)]
+             box("0.012", f"{lh} * 0.62", f"({d}) - 0.02", [v(cx, f"{sx} * ({lw} / 2 - 0.03)"), v(cy, f"{lh} * 0.12"), v(z, f"-({d}) / 2")], inner, NEAR, let=dict(k="floor(i / 2)"), count=f"{n} * 2", hide="bottom", grain="z", **kw), box(f"{lw} - 0.06", "0.008", f"({d}) - 0.026", [cx, v(cy, f"{lh} * 0.12"), v(z, f"-({d}) / 2")], inner, NEAR, let=one, count=n, hide="left right", **kw), box(f"{lw} - 0.06", f"{lh} * 0.62", "0.012", [cx, v(cy, f"{lh} * 0.12"), v(z, f"-({d}) + 0.0175")], inner, NEAR, let=one, count=n, hide="bottom left right", **kw)]
     hs = handles(n, cx, v(cy, f"{lh} * 0.62"), v(z, t), id, False, pull, metal, long=f"min(0.16, {lw} * 0.45)")
     parts += on(only, hs) if only else hs
     return parts, dict(id=id, name=two(*name), kind="slide", axis=[0, 0, 1], each=n, open=f"({d}) * {out_}", seconds=0.6)

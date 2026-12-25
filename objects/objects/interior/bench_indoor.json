@@ -1,0 +1,61 @@
+{
+ "id": "bench_indoor",
+ "name": {"pt": "Banqueta longa", "en": "Long bench"},
+ "group": "interior.living",
+ "place": "floor",
+ "source": "Medidas de mercado: assento a 44-46 cm, 35 a 45 cm de fundo, 50 cm por pessoa, apoio a cada 1,20 a 1,50 m, sapateira a 15 cm do piso",
+ "box": ["w", "h", "d"],
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.6, "max": 3, "step": 0.001, "default": 1.3, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.32, "max": 0.55, "step": 0.001, "default": 0.4, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.4, "max": 0.5, "step": 0.001, "default": 0.46, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "seat_", "name": {"pt": "Assento", "en": "Seat"}, "type": "choice", "default": "tufted", "options": [{"id": "tufted", "name": {"pt": "Capitonê", "en": "Tufted"}}, {"id": "cushion", "name": {"pt": "Almofada", "en": "Cushion"}}, {"id": "wood", "name": {"pt": "Madeira", "en": "Wood"}}]},
+  {"id": "legs", "name": {"pt": "Pés", "en": "Legs"}, "type": "choice", "default": "wood", "options": [{"id": "wood", "name": {"pt": "Madeira torneada", "en": "Turned wood"}}, {"id": "metal", "name": {"pt": "Quadro de metal", "en": "Metal frame"}}, {"id": "panel", "name": {"pt": "Painel cheio", "en": "Solid panel"}}]},
+  {"id": "below_", "name": {"pt": "Embaixo", "en": "Below"}, "type": "choice", "default": "shoes", "options": [{"id": "none", "name": {"pt": "Livre", "en": "Open"}}, {"id": "shoes", "name": {"pt": "Sapateira", "en": "Shoe rack"}}, {"id": "baskets", "name": {"pt": "Cestos", "en": "Baskets"}}]},
+  {"id": "cloth", "name": {"pt": "Tecido", "en": "Fabric"}, "type": "material", "kinds": ["fabric", "leather"], "default": "cloth_sand", "when": "seat_ < 2"},
+  {"id": "wood", "name": {"pt": "Madeira", "en": "Wood"}, "type": "material", "kinds": ["wood", "paint"], "default": "oak_natural"},
+  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black", "when": "legs == 1 || below_ == 1"},
+  {"id": "basket", "name": {"pt": "Cestos", "en": "Baskets"}, "type": "material", "kinds": ["wicker"], "default": "wicker_honey", "when": "below_ == 2"}
+ ],
+ "let": [
+  {"id": "pad", "is": "seat_ == 0 ? 0.08 : seat_ == 1 ? 0.086 : 0.032"},
+  {"id": "spans", "is": "max(1, ceil((w - 0.2) / 1.5))"},
+  {"id": "x0", "is": "w / 2 - 0.06"},
+  {"id": "nx", "is": "max(4, round(w / 0.145))"},
+  {"id": "nz", "is": "max(3, round(d / 0.14))"},
+  {"id": "places", "is": "max(1, round(w / 0.55))"},
+  {"id": "span_w", "is": "2 * x0 / spans"},
+  {"id": "pp", "is": "max(1, floor((span_w - 0.06) / 0.3))"},
+  {"id": "pairs", "is": "pp * spans"},
+  {"id": "bp", "is": "max(1, round((span_w - 0.06) / 0.4))"},
+  {"id": "baskets", "is": "bp * spans"},
+  {"id": "bw", "is": "(span_w - 0.06) / bp - 0.02"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", "seat_ == 2 ? 0.032 : 0.022", "d"], "at": [0, "h - pad", 0], "round": 0.004, "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["w / nx - 0.002", 0.058, "d / nz - 0.002"], "at": ["-w / 2 + w / nx * (i % nx + 0.5)", "h - 0.062", "-d / 2 + d / nz * (floor(i / nx) + 0.5)"], "count": "seat_ == 0 ? nx * nz : 0", "round": 0.02, "material": "cloth", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.01, 0.007, 0.01], "at": ["-w / 2 + w / nx * (i % (nx - 1) + 1)", "h - 0.018", "-d / 2 + d / nz * (floor(i / (nx - 1)) + 1)"], "count": "seat_ == 0 ? (nx - 1) * (nz - 1) : 0", "material": "cloth", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.01", 0.055, "d - 0.01"], "at": [0, "h - 0.063", 0], "when": "seat_ == 0", "material": "cloth", "levels": [2, 2]},
+  {"shape": "puff", "size": ["w / places - 0.004", 0.068, "d"], "at": ["-w / 2 + w / places * (i + 0.5)", "h - 0.066", 0], "count": "seat_ == 1 ? places : 0", "round": 0.028, "crown": 0.01, "seam": 0.004, "material": "cloth", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.0135, "(h - pad) / cos(5) - 0.002", 0.021], "at": ["-x0 + 2 * x0 * floor(i / 2) / spans", 0.0005, "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.05)"], "count": "2 * spans + 2", "turn": ["(i % 2 == 0 ? -1 : 1) * -5", 0, 0], "material": "wood", "levels": [0, 2], "when": "legs == 0"},
+  {"shape": "box", "size": ["2 * x0 - 0.03", 0.045, 0.02], "at": [0, "h - pad - 0.05", "(i == 0 ? -1 : 1) * (d / 2 - 0.068)"], "count": 2, "round": 0.003, "hide": ["left", "right"], "material": "wood", "levels": [0, 1], "when": "legs == 0"},
+  {"shape": "tube", "path": [[0, 0.0125, "-d / 2 + 0.03"], [0, "h - pad - 0.013", "-d / 2 + 0.03"], [0, "h - pad - 0.013", "d / 2 - 0.03"], [0, 0.0125, "d / 2 - 0.03"], [0, 0.0125, "-d / 2 + 0.03"]], "at": ["-x0 + 2 * x0 * i / spans", 0, 0], "radius": 0.0125, "section": "square", "count": "spans + 1", "material": "metal", "levels": [0, 2], "when": "legs == 1"},
+  {"shape": "box", "size": [0.032, "h - pad - 0.001", "d - 0.03"], "at": ["-x0 + 2 * x0 * i / spans", 0, 0], "count": "legs == 2 ? spans + 1 : 0", "round": 0.003, "grain": "y", "material": "wood", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.006, "2 * x0", 0.006], "at": [0, "(0.13) + (-(2 * x0) / 2)", "-d / 2 + 0.075 + (d - 0.15) * i / 4"], "count": 5, "turn": [0, 0, 90], "material": "metal", "levels": [0, 1], "when": "below_ == 1"},
+  {"shape": "cyl", "size": [0.008, "d - 0.09", 0.008], "at": ["(i == 0 ? -1 : 1) * x0", "(0.13) + (-(d - 0.09) / 2)", 0], "count": "legs == 2 ? 0 : 2", "turn": [90, 0, 0], "material": "metal", "levels": [0, 1], "when": "below_ == 1"},
+  {"shape": "prism", "let": [{"id": "pair", "is": "floor(i / 2)"}], "size": [0.014], "points": [[-0.031, -0.128, 0.026], [0.031, -0.128, 0.026], [0.041, 0.05, 0.05], [0.028, 0.132, 0.026], [-0.028, 0.132, 0.026], [-0.041, 0.05, 0.05]], "at": ["-x0 + span_w * floor(pair / pp) + 0.03 + (span_w - 0.06) / pp * (pair % pp + 0.5) + (i % 2 == 0 ? -0.047 : 0.047)", "0.1365 + (0.014) / 2", 0], "turn": [-90, 0, 0], "count": "pairs * 2", "pick": "pair", "material": ["rubber", "label_cream", "book_wine"], "levels": [0, 0], "when": "below_ == 1"},
+  {"shape": "prism", "let": [{"id": "pair", "is": "floor(i / 2)"}], "size": [0.07], "points": [[-0.125, 0], [0.126, 0], [0.13, 0.02, 0.012], [0.1, 0.04, 0.03], [0.04, 0.053, 0.03], [0, 0.076, 0.012], [-0.112, 0.084, 0.012], [-0.128, 0.04, 0.02]], "at": ["-x0 + span_w * floor(pair / pp) + 0.03 + (span_w - 0.06) / pp * (pair % pp + 0.5) + (i % 2 == 0 ? -0.047 : 0.047)", 0.1507, 0], "turn": [0, -90, 0], "round": 0.016, "count": "pairs * 2", "pick": "pair", "material": ["leather_brown", "cloth_navy", "leather_black"], "levels": [0, 0], "when": "below_ == 1"},
+  {"shape": "box", "let": [{"id": "pair", "is": "floor(i / 2)"}], "size": [0.046, 0.002, 0.075], "at": ["-x0 + span_w * floor(pair / pp) + 0.03 + (span_w - 0.06) / pp * (pair % pp + 0.5) + (i % 2 == 0 ? -0.047 : 0.047)", 0.2303, -0.066], "turn": [-4, 0, 0], "hide": ["bottom"], "count": "pairs * 2", "material": "shadow_gap", "levels": [0, 0], "when": "below_ == 1"},
+  {"shape": "box", "size": ["2 * x0", 0.02, "d - 0.07"], "at": [0, 0.09, 0], "round": 0.002, "material": "wood", "levels": [0, 1], "when": "below_ == 2"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["bw", "min(0.2, h - pad - 0.17)", "d - 0.1"], "at": ["-x0 + span_w * floor(k / bp) + 0.03 + (span_w - 0.06) / bp * (k % bp + 0.5)", 0.111, 0], "round": 0.012, "count": "baskets", "material": "basket", "levels": [0, 1], "when": "below_ == 2"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["(bw) + (0.008)", 0.018, "(d - 0.1) + (0.008)"], "at": ["-x0 + span_w * floor(k / bp) + 0.03 + (span_w - 0.06) / bp * (k % bp + 0.5)", "(0.111) + (min(0.2, h - pad - 0.17)) + (-0.014)", 0], "round": 0.006, "count": "baskets", "material": "basket", "levels": [0, 1], "when": "below_ == 2"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["(bw) + (-0.03)", 0.012, "(d - 0.1) + (-0.03)"], "at": ["-x0 + span_w * floor(k / bp) + 0.03 + (span_w - 0.06) / bp * (k % bp + 0.5)", "(0.111) + (min(0.2, h - pad - 0.17)) + (0.0025)", 0], "pick": "k", "round": 0.005, "count": "baskets", "material": ["cloth_cream", "cloth_sand"], "levels": [0, 1], "when": "below_ == 2"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["(bw) * 0.3", 0.022, 0.002], "at": ["-x0 + span_w * floor(k / bp) + 0.03 + (span_w - 0.06) / bp * (k % bp + 0.5)", "(0.111) + (min(0.2, h - pad - 0.17)) + (-0.055)", "((d - 0.1) / 2 + 0.0002)"], "hide": ["back"], "count": "baskets", "material": "shadow_gap", "levels": [0, 0], "when": "below_ == 2"}
+ ],
+ "anchors": [
+  {"id": "seat", "kind": "sit", "at": ["-w / 2 + w / places * (i + 0.5)", "h", 0], "face": 0, "count": "places"}
+ ],
+ "facts": [
+  {"id": "seats", "name": {"pt": "Lugares", "en": "Seats"}, "is": "places", "unit": "count"}
+ ]
+}

@@ -1,0 +1,63 @@
+{
+ "id": "high_chair",
+ "name": {"pt": "Cadeira alta infantil", "en": "High chair"},
+ "group": "interior.dining",
+ "place": "floor",
+ "source": "Medidas de mercado: assento a 52-58 cm do piso, bandeja 18 a 20 cm acima do assento, 1,00 a 1,05 m de altura, pés abertos em 55 x 60 cm, cinto de cinco pontos, apoio de pé regulável",
+ "box": ["w", "h", "d"],
+ "over": 0.03,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.48, "max": 0.64, "step": 0.001, "default": 0.55, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.57, "max": 0.68, "step": 0.001, "default": 0.6, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.92, "max": 1.12, "step": 0.001, "default": 1.0, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "sit", "name": {"pt": "Altura do assento", "en": "Seat height"}, "type": "length", "unit": "m", "min": 0.48, "max": 0.6, "step": 0.005, "default": 0.56},
+  {"id": "tray", "name": {"pt": "Bandeja", "en": "Tray"}, "type": "switch", "default": true},
+  {"id": "soft", "name": {"pt": "Almofada", "en": "Cushion"}, "type": "switch", "default": true},
+  {"id": "frame", "name": {"pt": "Pés", "en": "Legs"}, "type": "material", "kinds": ["wood", "paint", "metal"], "default": "beech"},
+  {"id": "shell", "name": {"pt": "Assento e encosto", "en": "Seat and back"}, "type": "material", "kinds": ["paint", "wood", "plastic"], "default": "lacquer_white"},
+  {"id": "cloth", "name": {"pt": "Tecido da almofada", "en": "Cushion fabric"}, "type": "material", "kinds": ["fabric", "leather"], "default": "cloth_mustard", "when": "soft"},
+  {"id": "tray_", "name": {"pt": "Material da bandeja", "en": "Tray material"}, "type": "material", "kinds": ["plastic", "wood"], "default": "plastic_white", "when": "tray"}
+ ],
+ "let": [
+  {"id": "tall", "is": "(h - sit) / cos(7) - 0.002"},
+  {"id": "ty", "is": "sit + 0.186"},
+  {"id": "pad", "is": "soft ? 0.046 : 0.012"}
+ ],
+ "parts": [
+  {"shape": "tube", "path": [["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.018)", 0.004, "(i < 2 ? -1 : 1) * (d / 2 - 0.018)"], ["(i % 2 == 0 ? -1 : 1) * 0.165", "sit - 0.03", "(i < 2 ? -1 : 1) * 0.135"]], "at": [0, 0, 0], "radius": 0.0165, "count": 4, "material": "frame", "levels": [0, 2], "today": "skip"},
+  {"shape": "cyl", "size": [0.018, 0.007, 0.018], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.018)", 0, "(i < 2 ? -1 : 1) * (d / 2 - 0.018)"], "count": 4, "material": "rubber", "levels": [0, 0], "today": "skip"},
+  {"shape": "tube", "path": [["-1 * ((w / 2 - 0.018) + ((0.165) - (w / 2 - 0.018)) * ((0.17) / (sit - 0.03)))", 0.17, "-1 * ((d / 2 - 0.018) + ((0.135) - (d / 2 - 0.018)) * ((0.17) / (sit - 0.03)))"], ["1 * ((w / 2 - 0.018) + ((0.165) - (w / 2 - 0.018)) * ((0.17) / (sit - 0.03)))", 0.17, "-1 * ((d / 2 - 0.018) + ((0.135) - (d / 2 - 0.018)) * ((0.17) / (sit - 0.03)))"], ["1 * ((w / 2 - 0.018) + ((0.165) - (w / 2 - 0.018)) * ((0.17) / (sit - 0.03)))", 0.17, "1 * ((d / 2 - 0.018) + ((0.135) - (d / 2 - 0.018)) * ((0.17) / (sit - 0.03)))"], ["-1 * ((w / 2 - 0.018) + ((0.165) - (w / 2 - 0.018)) * ((0.17) / (sit - 0.03)))", 0.17, "1 * ((d / 2 - 0.018) + ((0.135) - (d / 2 - 0.018)) * ((0.17) / (sit - 0.03)))"], ["-1 * ((w / 2 - 0.018) + ((0.165) - (w / 2 - 0.018)) * ((0.17) / (sit - 0.03)))", 0.17, "-1 * ((d / 2 - 0.018) + ((0.135) - (d / 2 - 0.018)) * ((0.17) / (sit - 0.03)))"]], "at": [0, 0, 0], "radius": 0.009, "material": "frame", "levels": [0, 1], "today": "skip"},
+  {"shape": "box", "size": [0.37, 0.028, 0.03], "at": [0, "sit - 0.046", "(i == 0 ? -1 : 1) * 0.135"], "count": 2, "round": 0.003, "material": "frame", "levels": [0, 1]},
+  {"shape": "box", "size": [0.03, 0.028, 0.24], "at": ["(i == 0 ? -1 : 1) * 0.165", "sit - 0.046", 0], "count": 2, "round": 0.003, "hide": ["front", "back"], "material": "frame", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.018], "points": [[-0.18, -0.15, 0.03], [0.18, -0.15, 0.03], [0.18, 0.155, 0.01], [-0.18, 0.155, 0.01]], "at": [0, "sit - 0.0175 + (0.018) / 2", 0], "turn": [-90, 0, 0], "round": 0.004, "material": "shell", "levels": [0, 2], "today": "skip"},
+  {"shape": "prism", "size": [0.014], "points": [[-0.165, 0], [0.115, 0], [0.125, 0.06, 0.03], [0.1, 0.172, 0.03], [-0.19, 0.225, 0.02]], "at": ["(i == 0 ? -1 : 1) * 0.18", "sit - 0.004", 0], "turn": [0, -90, 0], "count": 2, "round": 0.004, "material": "shell", "levels": [0, 2], "today": "skip"},
+  {"shape": "prism", "size": [0.016], "points": [[-0.172, 0, 0.01], [0.172, 0, 0.01], [0.165, "tall", 0.07], [-0.165, "tall", 0.07]], "at": [0, "(sit) + ((0) * cos(7)) + ((0) * sin(7))", "(-0.156) + (-(0) * sin(7)) + ((0) * cos(7))"], "turn": [-7, 0, 0], "round": 0.004, "holes": [[[-0.05, "tall - 0.075", 0.012], [0.05, "tall - 0.075", 0.012], [0.05, "tall - 0.05", 0.012], [-0.05, "tall - 0.05", 0.012]]], "material": "shell", "levels": [0, 2], "today": "skip"},
+  {"shape": "puff", "size": [0.31, 0.034, 0.27], "at": [0, "sit + 0.001", 0.005], "round": 0.016, "crown": 0.006, "seam": 0.0025, "material": "cloth", "levels": [0, 1], "when": "soft"},
+  {"shape": "puff", "size": [0.3, "tall - 0.13", 0.032], "at": [0, "((sit) + ((0.03 + (tall - 0.13) / 2) * cos(7)) + ((0.0245) * sin(7))) + (-(tall - 0.13) / 2)", "(-0.156) + (-(0.03 + (tall - 0.13) / 2) * sin(7)) + ((0.0245) * cos(7))"], "turn": [-7, 0, 0], "round": 0.015, "crown": 0.006, "seam": 0.0025, "material": "cloth", "levels": [0, 1], "when": "soft", "today": "skip"},
+  {"shape": "tube", "path": [["(i == 0 ? -1 : 1) * 0.062", "(sit) + ((min(0.27, tall - 0.12)) * cos(7)) + ((pad) * sin(7))", "(-0.156) + (-(min(0.27, tall - 0.12)) * sin(7)) + ((pad) * cos(7))"], ["(i == 0 ? -1 : 1) * 0.06", "(sit) + ((0.17) * cos(7)) + ((pad) * sin(7))", "(-0.156) + (-(0.17) * sin(7)) + ((pad) * cos(7))"], ["(i == 0 ? -1 : 1) * 0.012", "sit + 0.075", 0.02]], "at": [0, 0, 0], "radius": 0.0125, "section": "flat", "thick": 0.003, "bend": 0.02, "count": 2, "material": "cloth_graphite", "levels": [0, 1], "today": "skip"},
+  {"shape": "tube", "path": [["(i == 0 ? -1 : 1) * 0.145", "sit + 0.05", -0.08], ["(i == 0 ? -1 : 1) * 0.012", "sit + 0.066", 0.025]], "at": [0, 0, 0], "radius": 0.0125, "section": "flat", "thick": 0.003, "bend": 0.02, "count": 2, "material": "cloth_graphite", "levels": [0, 1], "today": "skip"},
+  {"shape": "box", "size": [0.036, 0.036, 0.01], "at": [0, "sit + 0.052", 0.027], "round": 0.003, "material": "plastic_black", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "size": [0.014, 0.014, 0.002], "at": [0, "sit + 0.063", 0.0335], "hide": ["back"], "material": "plastic_red", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "size": [0.028, 0.15, 0.018], "at": [0, "sit + 0.001", 0.105], "round": 0.004, "hide": ["bottom"], "material": "shell", "levels": [0, 1]},
+  {"shape": "box", "size": ["2 * ((w / 2 - 0.018) + ((0.165) - (w / 2 - 0.018)) * ((sit - 0.3) / (sit - 0.03))) - 0.035", 0.016, 0.12], "at": [0, "sit - 0.3", "((d / 2 - 0.018) + ((0.135) - (d / 2 - 0.018)) * ((sit - 0.3) / (sit - 0.03))) - 0.03"], "round": 0.004, "material": "shell", "levels": [0, 2]},
+  {"shape": "box", "size": [0.012, 0.018, 0.09], "at": ["(i == 0 ? -1 : 1) * (((w / 2 - 0.018) + ((0.165) - (w / 2 - 0.018)) * ((sit - 0.3) / (sit - 0.03))) - 0.021)", "sit - 0.318", "((d / 2 - 0.018) + ((0.135) - (d / 2 - 0.018)) * ((sit - 0.3) / (sit - 0.03))) - 0.03"], "count": 2, "hide": ["top"], "material": "frame", "levels": [0, 0], "today": "skip"},
+  {"shape": "prism", "size": [0.012], "points": [[-0.2, -0.3, 0.06], [0.2, -0.3, 0.06], [0.2, -0.095, 0.036], [-0.2, -0.095, 0.036]], "at": [0, "ty + (0.012) / 2", 0], "turn": [-90, 0, 0], "round": 0.004, "material": "tray_", "levels": [0, 2], "moves": "tray", "when": "tray", "today": "skip"},
+  {"shape": "prism", "size": [0.014], "points": [[-0.199, -0.299, 0.058], [0.199, -0.299, 0.058], [0.199, -0.096, 0.0348], [-0.199, -0.096, 0.0348]], "at": [0, "ty + 0.0115 + (0.014) / 2", 0], "turn": [-90, 0, 0], "round": 0.003, "holes": [[[-0.188, -0.288, 0.048], [0.188, -0.288, 0.048], [0.188, -0.107, 0.0288], [-0.188, -0.107, 0.0288]]], "material": "tray_", "levels": [0, 1], "moves": "tray", "when": "tray", "today": "skip"},
+  {"shape": "box", "size": [0.012, 0.022, 0.2], "at": ["(i == 0 ? -1 : 1) * 0.196", "ty - 0.012", 0.03], "count": 2, "round": 0.003, "material": "tray_", "levels": [0, 1], "moves": "tray", "when": "tray"},
+  {"shape": "cyl", "size": [0.013, 0.02, 0.013], "at": ["(i == 0 ? -1 : 1) * 0.196", "(ty) + (-(0.02) / 2)", -0.062], "count": 2, "turn": [0, 0, 90], "round": 0.002, "material": "steel", "levels": [0, 0], "moves": "tray", "when": "tray", "today": "skip"},
+  {"shape": "cyl", "size": [0.018, "sit - 0.04", 0.015], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.05)", 0, "(i < 2 ? -1 : 1) * (d / 2 - 0.05)"], "count": 4, "material": "frame", "today": "only"},
+  {"shape": "box", "size": [0.36, 0.03, 0.31], "at": [0, "sit - 0.03", 0], "round": 0.01, "material": "shell", "today": "only"},
+  {"shape": "box", "size": [0.35, "h - sit", 0.025], "at": [0, "sit", -0.17], "round": 0.01, "material": "shell", "today": "only"},
+  {"shape": "box", "size": [0.02, 0.18, 0.28], "at": ["(i == 0 ? -1 : 1) * 0.18", "sit", -0.02], "count": 2, "material": "shell", "today": "only"},
+  {"shape": "box", "size": [0.4, 0.026, 0.205], "at": [0, "ty", 0.197], "when": "tray", "round": 0.01, "material": "tray_", "today": "only"},
+  {"shape": "puff", "size": [0.3, 0.05, 0.27], "at": [0, "sit", 0.005], "when": "soft", "material": "cloth", "today": "only"},
+  {"shape": "box", "size": ["w - 0.12", 0.016, 0.12], "at": [0, "sit - 0.3", 0.17], "material": "shell", "today": "only"}
+ ],
+ "moving": [
+  {"id": "tray", "name": {"pt": "Bandeja", "en": "Tray"}, "kind": "hinge", "axis": [1, 0, 0], "each": "tray", "at": [0, "ty", -0.062], "open": -95, "seconds": 0.8, "say": {"pt": ["Levantar", "Baixar"], "en": ["Lift", "Lower"]}}
+ ],
+ "today": {"kind": "high_chair", "set": {"w": 0.55, "d": 0.6, "h": 1.0}},
+ "anchors": [
+  {"id": "seat", "kind": "sit", "at": [0, "sit + 0.03", -0.03], "face": 0}
+ ]
+}

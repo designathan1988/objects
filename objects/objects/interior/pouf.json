@@ -1,0 +1,55 @@
+{
+ "id": "pouf",
+ "name": {"pt": "Pufe", "en": "Pouf"},
+ "group": "interior.living",
+ "place": "floor",
+ "source": "Medidas de mercado: 35 a 60 cm como assento e até 1,00 m como apoio, 40 a 45 cm de altura; baú com tampa estofada de 6 a 10 cm",
+ "box": ["w", "h", "form == 0 ? w : d"],
+ "params": [
+  {"id": "form", "name": {"pt": "Formato", "en": "Shape"}, "type": "choice", "default": "round", "options": [{"id": "round", "name": {"pt": "Redondo", "en": "Round"}}, {"id": "square", "name": {"pt": "Quadrado", "en": "Square"}}]},
+  {"id": "w", "name": {"pt": "Largura ou diâmetro", "en": "Width or diameter"}, "type": "length", "unit": "m", "min": 0.34, "max": 1.2, "step": 0.001, "default": 0.52, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.34, "max": 1.0, "step": 0.001, "default": 0.52, "handle": {"axis": "z", "still": "middle"}, "when": "form == 1"},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.3, "max": 0.5, "step": 0.001, "default": 0.42, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "look", "name": {"pt": "Costura", "en": "Stitching"}, "type": "choice", "default": "tufted", "options": [{"id": "plain", "name": {"pt": "Lisa", "en": "Plain"}}, {"id": "tufted", "name": {"pt": "Com botões", "en": "Tufted"}}, {"id": "rolls", "name": {"pt": "Em gomos", "en": "Channelled"}}]},
+  {"id": "chest", "name": {"pt": "Baú com tampa", "en": "Storage lid"}, "type": "switch", "default": false, "when": "form == 1"},
+  {"id": "feet", "name": {"pt": "Pés", "en": "Feet"}, "type": "choice", "default": "none", "options": [{"id": "none", "name": {"pt": "Sem pés", "en": "None"}}, {"id": "wood", "name": {"pt": "Palito", "en": "Tapered"}}]},
+  {"id": "cloth", "name": {"pt": "Tecido", "en": "Fabric"}, "type": "material", "kinds": ["fabric", "leather"], "default": "cloth_mustard"},
+  {"id": "trim", "name": {"pt": "Botões e costuras", "en": "Buttons and seams"}, "type": "material", "kinds": ["fabric", "leather"], "default": "cloth_sand", "when": "look == 1"},
+  {"id": "leg", "name": {"pt": "Material dos pés", "en": "Feet material"}, "type": "material", "kinds": ["wood", "metal", "paint"], "default": "walnut_warm", "when": "feet == 1"}
+ ],
+ "let": [
+  {"id": "base_", "is": "feet == 1 ? 0.12 : 0.004"},
+  {"id": "hb", "is": "h - base_"},
+  {"id": "wedges", "is": "2 * max(3, round(w * 3.14 / 0.4))"},
+  {"id": "lid_y", "is": "h - clamp(h * 0.2, 0.06, 0.09)"},
+  {"id": "hs", "is": "lid_y - base_ - 0.002"},
+  {"id": "nx", "is": "max(3, round(w / 0.125))"},
+  {"id": "nz", "is": "max(3, round(d / 0.125))"}
+ ],
+ "parts": [
+  {"shape": "lathe", "points": [[0, 0.004], ["w / 2 * 0.8", "hb * 0.004"], ["w / 2 * 0.88", "hb * 0.022"], ["w / 2 * 0.94", "hb * 0.075"], ["w / 2 * 0.975", "hb * 0.16"], ["w / 2 * 0.995", "hb * 0.3"], ["w / 2 * 1", "hb * 0.45"], ["w / 2 * 0.995", "hb * 0.6"], ["w / 2 * 0.975", "hb * 0.74"], ["w / 2 * 0.93", "hb * 0.85"], ["w / 2 * 0.86", "hb * 0.915"], ["w / 2 * 0.76", "hb * 0.958"], ["w / 2 * 0.6", "hb * 0.982"], ["w / 2 * 0.4", "hb * 0.994"], [0, "hb"]], "at": [0, "base_", 0], "material": "cloth", "levels": [0, 2], "when": "form == 0 && look < 2"},
+  {"shape": "tube", "path": [["w / 2 * 0.8", "hb * 0.004", 0], ["w / 2 * 0.88", "hb * 0.022", 0], ["w / 2 * 0.94", "hb * 0.075", 0], ["w / 2 * 0.975", "hb * 0.16", 0], ["w / 2 * 0.995", "hb * 0.3", 0], ["w / 2 * 1", "hb * 0.45", 0], ["w / 2 * 0.995", "hb * 0.6", 0], ["w / 2 * 0.975", "hb * 0.74", 0], ["w / 2 * 0.93", "hb * 0.85", 0], ["w / 2 * 0.86", "hb * 0.915", 0], ["w / 2 * 0.76", "hb * 0.958", 0], ["w / 2 * 0.6", "hb * 0.982", 0], ["w / 2 * 0.4", "hb * 0.994", 0], [0.02, "hb", 0]], "at": [0, "base_", 0], "radius": 0.003, "count": "wedges", "turn": [0, "i * 360 / wedges", 0], "material": "trim", "levels": [0, 0], "when": "form == 0 && look == 1"},
+  {"shape": "lathe", "points": [[0, 0], [0.024, 0], [0.021, 0.007], [0, 0.011]], "at": [0, "h - 0.002", 0], "material": "trim", "levels": [0, 1], "when": "form == 0 && look == 1"},
+  {"shape": "lathe", "points": [[0, "base_ + 0.002"], ["w / 2 - 0.03", "base_ + 0.002", 0, 0.028], ["w / 2 - 0.03", "base_ + hb * 0.25", 0, 0.028], ["w / 2 - 0.03", "base_ + hb * 0.5", 0, 0.028], ["w / 2 - 0.03", "base_ + hb * 0.75", 0, 0.028], ["w / 2 - 0.045", "h - 0.004"], [0, "h"]], "at": [0, 0, 0], "material": "cloth", "levels": [0, 2], "when": "form == 0 && look == 2"},
+  {"shape": "box", "size": ["w", "hs", "0.03"], "at": [0, "base_", "((i == 0 ? -1 : 1) * ((d) - (0.03)) / 2)"], "count": 2, "round": 0.0015, "when": "(chest || look == 1) && (form == 1)", "material": "cloth", "levels": [0, 2]},
+  {"shape": "box", "size": ["0.03", "hs", "(d) - 2 * (0.03)"], "at": ["((i == 0 ? -1 : 1) * ((w) - (0.03)) / 2)", "base_", 0], "count": 2, "round": 0.0015, "hide": ["front", "back"], "when": "(chest || look == 1) && (form == 1)", "material": "cloth", "levels": [0, 2]},
+  {"shape": "box", "size": ["(w) - 2 * (0.03)", "0.008", "(d) - 2 * (0.03)"], "at": [0, "base_", 0], "hide": ["left", "right", "front", "back"], "when": "(chest || look == 1) && (form == 1)", "material": "cloth", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.05", 0.02, "d - 0.05"], "at": [0, "base_ + hs - 0.021", 0], "hide": ["left", "right", "front", "back", "bottom"], "material": "cloth", "levels": [0, 1], "when": "(!chest && look == 1) && (form == 1)"},
+  {"shape": "puff", "size": ["w", "hb", "d"], "at": [0, "base_", 0], "when": "(look == 0 && !chest) && (form == 1)", "round": 0.05, "crown": 0.014, "seam": 0.004, "material": "cloth", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", "hb / 3 - 0.001", "d"], "at": [0, "base_ + hb / 3 * i", 0], "count": 3, "when": "(look == 2 && !chest) && (form == 1)", "round": 0.045, "material": "cloth", "levels": [0, 2]},
+  {"shape": "puff", "size": ["w", "h - lid_y - 0.012", "d"], "at": [0, "lid_y + 0.012", 0], "when": "(look != 1 && chest) && (form == 1)", "round": 0.03, "crown": 0.01, "seam": 0.004, "moves": "lid", "material": "cloth", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.006", 0.013, "d - 0.004"], "at": [0, "lid_y", 0], "when": "(look != 1 && chest) && (form == 1)", "moves": "lid", "material": "plastic_black", "levels": [0, 1]},
+  {"shape": "box", "size": [0.05, 0.018, 0.004], "at": ["(i == 0 ? -1 : 1) * w * 0.28", "lid_y - 0.016", "-d / 2 + 0.032"], "count": 2, "when": "(chest) && (form == 1)", "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.012", "0.03", "d - 0.012"], "at": [0, "lid_y", 0], "when": "(look == 1) && (form == 1)", "moves": "lid", "material": "cloth", "levels": [0, 2]},
+  {"shape": "box", "size": ["w / nx - 0.0015", "h - lid_y - 0.006", "d / nz - 0.0015"], "at": ["-w / 2 + w / nx * (i % nx + 0.5)", "lid_y + 0.003", "-d / 2 + d / nz * (floor(i / nx) + 0.5)"], "when": "(look == 1) && (form == 1)", "count": "nx * nz", "round": 0.019, "moves": "lid", "material": "cloth", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0, 0], [0.011, 0], [0.009, 0.006], [0, 0.008]], "at": ["-w / 2 + w / nx * (i % (nx - 1) + 1)", "h - 0.011", "-d / 2 + d / nz * (floor(i / (nx - 1)) + 1)"], "when": "(look == 1) && (form == 1)", "count": "(nx - 1) * (nz - 1)", "moves": "lid", "material": "trim", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.012, "base_ + 0.004", 0.02], "at": ["(i % 2 == 0 ? -1 : 1) * (form == 0 ? w * 0.29 : w / 2 - 0.05)", 0, "(i < 2 ? -1 : 1) * (form == 0 ? w * 0.29 : d / 2 - 0.05)"], "count": 4, "material": "leg", "levels": [0, 1], "when": "feet == 1"},
+  {"shape": "cyl", "size": [0.016, 0.006, 0.016], "at": ["(i % 2 == 0 ? -1 : 1) * (form == 0 ? w * 0.28 : w / 2 - 0.05)", 0, "(i < 2 ? -1 : 1) * (form == 0 ? w * 0.28 : d / 2 - 0.05)"], "count": 4, "material": "plastic_black", "levels": [0, 0], "when": "feet == 0"}
+ ],
+ "moving": [
+  {"id": "lid", "name": {"pt": "Tampa", "en": "Lid"}, "kind": "hinge", "axis": [1, 0, 0], "each": "form == 1 && chest ? 1 : 0", "at": [0, "lid_y", "-d / 2"], "open": -84, "seconds": 0.8}
+ ],
+ "anchors": [
+  {"id": "seat", "kind": "sit", "at": [0, "h", 0], "face": 0}
+ ]
+}

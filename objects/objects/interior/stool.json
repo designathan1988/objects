@@ -1,0 +1,56 @@
+{
+ "id": "stool",
+ "name": {"pt": "Banqueta", "en": "Stool"},
+ "group": "interior.dining",
+ "place": "floor",
+ "source": "Medidas de mercado: assento a 45 cm (mesa), 65 cm (bancada de 90 cm) ou 75 cm (balcão de 1,05 m), 32 a 40 cm de diâmetro, apoio de pé 40 a 45 cm abaixo do assento",
+ "box": ["w", "back_ ? h + 0.2 : h", "w"],
+ "over": 0.03,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.32, "max": 0.5, "step": 0.001, "default": 0.4, "handle": {"axis": "r", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do assento", "en": "Seat height"}, "type": "length", "unit": "m", "min": 0.42, "max": 0.82, "step": 0.001, "default": 0.65, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "seat_", "name": {"pt": "Assento", "en": "Seat"}, "type": "choice", "default": "round", "options": [{"id": "round", "name": {"pt": "Redondo", "en": "Round"}}, {"id": "square", "name": {"pt": "Quadrado", "en": "Square"}}, {"id": "saddle", "name": {"pt": "Sela", "en": "Saddle"}}]},
+  {"id": "soft", "name": {"pt": "Assento estofado", "en": "Upholstered seat"}, "type": "switch", "default": true, "when": "seat_ < 2"},
+  {"id": "base", "name": {"pt": "Base", "en": "Base"}, "type": "choice", "default": "legs", "options": [{"id": "legs", "name": {"pt": "Quatro pés", "en": "Four legs"}}, {"id": "column", "name": {"pt": "Coluna com disco", "en": "Column on a disc"}}]},
+  {"id": "back_", "name": {"pt": "Encosto baixo", "en": "Low back"}, "type": "switch", "default": false},
+  {"id": "swivel", "name": {"pt": "Assento giratório", "en": "Swivel seat"}, "type": "switch", "default": false, "when": "base == 0"},
+  {"id": "wood", "name": {"pt": "Madeira do assento", "en": "Seat wood"}, "type": "material", "kinds": ["wood", "paint"], "default": "oak_natural", "when": "!soft || seat_ == 2"},
+  {"id": "frame", "name": {"pt": "Material da base", "en": "Base material"}, "type": "material", "kinds": ["metal", "wood", "paint"], "default": "iron_black"},
+  {"id": "cloth", "name": {"pt": "Estofado", "en": "Upholstery"}, "type": "material", "kinds": ["fabric", "leather"], "default": "leather_tan", "when": "soft && seat_ < 2"}
+ ],
+ "let": [
+  {"id": "sr", "is": "w / 2 - (base == 0 ? 0.02 : 0.015)"},
+  {"id": "sb", "is": "h - (seat_ == 2 ? 0.0573 : soft ? 0.056 : 0.03)"},
+  {"id": "st", "is": "swivel ? sb - 0.024 : sb - 0.0055"},
+  {"id": "lean", "is": "atan2(w / 2 - 0.016 - sr * (seat_ == 0 ? 0.6 : 0.76), st)"},
+  {"id": "fr", "is": "max(0.17, h - 0.43)"}
+ ],
+ "parts": [
+  {"shape": "cyl", "size": ["sr", 0.03, "sr"], "at": [0, "h - 0.03", 0], "round": 0.008, "when": "seat_ == 0 && !soft", "material": "wood", "levels": [0, 2], "moves": "seat"},
+  {"shape": "prism", "size": [0.03], "points": [["-sr", "-sr", 0.04], ["sr", "-sr", 0.04], ["sr", "sr", 0.04], ["-sr", "sr", 0.04]], "at": [0, "h - 0.03 + (0.03) / 2", 0], "turn": [-90, 0, 0], "when": "seat_ == 1 && !soft", "round": 0.007, "material": "wood", "levels": [0, 2], "moves": "seat"},
+  {"shape": "lathe", "points": [[0, 0], ["sr - 0.012", 0], ["sr", 0.01], ["sr", 0.034, 0.008], ["sr - 0.012", 0.048, 0.012], ["sr * 0.6", 0.055], [0, 0.056]], "at": [0, "h - 0.056", 0], "when": "seat_ == 0 && soft", "material": "cloth", "levels": [0, 2], "moves": "seat"},
+  {"shape": "tube", "path": [["(sr) * 1.0", 0, "(sr) * 0.0"], ["(sr) * 0.9511", 0, "(sr) * 0.309"], ["(sr) * 0.809", 0, "(sr) * 0.5878"], ["(sr) * 0.5878", 0, "(sr) * 0.809"], ["(sr) * 0.309", 0, "(sr) * 0.9511"], ["(sr) * 0.0", 0, "(sr) * 1.0"], ["(sr) * -0.309", 0, "(sr) * 0.9511"], ["(sr) * -0.5878", 0, "(sr) * 0.809"], ["(sr) * -0.809", 0, "(sr) * 0.5878"], ["(sr) * -0.9511", 0, "(sr) * 0.309"], ["(sr) * -1.0", 0, "(sr) * 0.0"], ["(sr) * -0.9511", 0, "(sr) * -0.309"], ["(sr) * -0.809", 0, "(sr) * -0.5878"], ["(sr) * -0.5878", 0, "(sr) * -0.809"], ["(sr) * -0.309", 0, "(sr) * -0.9511"], ["(sr) * -0.0", 0, "(sr) * -1.0"], ["(sr) * 0.309", 0, "(sr) * -0.9511"], ["(sr) * 0.5878", 0, "(sr) * -0.809"], ["(sr) * 0.809", 0, "(sr) * -0.5878"], ["(sr) * 0.9511", 0, "(sr) * -0.309"], ["(sr) * 1.0", 0, "(sr) * 0.0"]], "at": [0, "h - 0.026", 0], "radius": 0.003, "when": "seat_ == 0 && soft", "material": "cloth", "levels": [0, 0], "moves": "seat"},
+  {"shape": "puff", "size": ["2 * sr", 0.058, "2 * sr"], "at": [0, "h - 0.056", 0], "when": "seat_ == 1 && soft", "round": 0.026, "crown": 0.008, "seam": 0.0035, "material": "cloth", "levels": [0, 2], "moves": "seat"},
+  {"shape": "prism", "size": ["1.5 * sr"], "points": [["-sr", 0.01, 0, 0.022], ["sr", 0.01], ["sr", 0.045, 0, -0.022], ["-sr", 0.045]], "at": [0, "h - 0.045", 0], "when": "seat_ == 2", "round": 0.006, "grain": "x", "material": "wood", "levels": [0, 2], "moves": "seat"},
+  {"shape": "tube", "path": [[0, "h - 0.04", "-sr * 0.62"], [0, "h - 0.04", "-sr - 0.004"], [0, "h + 0.17", "-sr - 0.02"]], "at": ["(i == 0 ? -1 : 1) * sr * 0.45", 0, 0], "radius": 0.008, "section": "square", "count": 2, "material": "frame", "levels": [0, 2], "when": "back_", "moves": "seat"},
+  {"shape": "box", "size": ["sr * 1.7", 0.085, 0.02], "at": [0, "(h + 0.145) + (-(0.085) / 2)", "-sr - 0.003"], "pick": "!soft || seat_ == 2", "round": 0.008, "turn": [-4, 0, 0], "material": ["cloth", "wood"], "levels": [0, 2], "when": "back_", "moves": "seat"},
+  {"shape": "cyl", "size": ["sr * 0.55", 0.006, "sr * 0.55"], "at": [0, "sb - 0.0065", 0], "when": "base == 1 || swivel", "material": "frame", "levels": [0, 0], "moves": "seat"},
+  {"shape": "tube", "path": [["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.016 - (0) * tan(lean))", 0.004, "(i < 2 ? -1 : 1) * (w / 2 - 0.016 - (0) * tan(lean))"], ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.016 - (st) * tan(lean))", "st", "(i < 2 ? -1 : 1) * (w / 2 - 0.016 - (st) * tan(lean))"]], "at": [0, 0, 0], "radius": 0.0125, "count": 4, "material": "frame", "levels": [0, 2], "when": "base == 0"},
+  {"shape": "cyl", "size": [0.0145, 0.006, 0.0145], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.016 - (0) * tan(lean))", 0, "(i < 2 ? -1 : 1) * (w / 2 - 0.016 - (0) * tan(lean))"], "count": 4, "material": "rubber", "levels": [0, 0], "when": "base == 0"},
+  {"shape": "tube", "path": [["-1 * (w / 2 - 0.016 - (st - 0.009) * tan(lean))", "st - 0.009", "-1 * (w / 2 - 0.016 - (st - 0.009) * tan(lean))"], ["1 * (w / 2 - 0.016 - (st - 0.009) * tan(lean))", "st - 0.009", "-1 * (w / 2 - 0.016 - (st - 0.009) * tan(lean))"], ["1 * (w / 2 - 0.016 - (st - 0.009) * tan(lean))", "st - 0.009", "1 * (w / 2 - 0.016 - (st - 0.009) * tan(lean))"], ["-1 * (w / 2 - 0.016 - (st - 0.009) * tan(lean))", "st - 0.009", "1 * (w / 2 - 0.016 - (st - 0.009) * tan(lean))"], ["-1 * (w / 2 - 0.016 - (st - 0.009) * tan(lean))", "st - 0.009", "-1 * (w / 2 - 0.016 - (st - 0.009) * tan(lean))"]], "at": [0, 0, 0], "radius": 0.0085, "section": "square", "material": "frame", "levels": [0, 1], "when": "base == 0"},
+  {"shape": "tube", "path": [["-1 * (w / 2 - 0.016 - (fr) * tan(lean))", "fr", "-1 * (w / 2 - 0.016 - (fr) * tan(lean))"], ["1 * (w / 2 - 0.016 - (fr) * tan(lean))", "fr", "-1 * (w / 2 - 0.016 - (fr) * tan(lean))"], ["1 * (w / 2 - 0.016 - (fr) * tan(lean))", "fr", "1 * (w / 2 - 0.016 - (fr) * tan(lean))"], ["-1 * (w / 2 - 0.016 - (fr) * tan(lean))", "fr", "1 * (w / 2 - 0.016 - (fr) * tan(lean))"], ["-1 * (w / 2 - 0.016 - (fr) * tan(lean))", "fr", "-1 * (w / 2 - 0.016 - (fr) * tan(lean))"]], "at": [0, 0, 0], "radius": 0.0085, "when": "(h > 0.52) && (base == 0)", "material": "frame", "levels": [0, 1]},
+  {"shape": "box", "size": ["2 * (w / 2 - 0.016 - (st) * tan(lean))", 0.005, "2 * (w / 2 - 0.016 - (st) * tan(lean))"], "at": [0, "st + 0.0002", 0], "material": "frame", "levels": [0, 1], "when": "base == 0"},
+  {"shape": "cyl", "size": [0.05, "sb - 0.0065 - st - 0.0055", 0.05], "at": [0, "st + 0.0055", 0], "when": "(swivel) && (base == 0)", "round": 0.002, "material": "steel", "levels": [0, 0]},
+  {"shape": "lathe", "points": [[0, 0], ["w / 2", 0], ["w / 2", 0.006], ["w / 2 - 0.01", 0.011], [0.05, 0.026, 0.03], [0.026, 0.05, 0.02], [0.026, "h * 0.62"], [0, "h * 0.62"]], "at": [0, 0, 0], "material": "frame", "levels": [0, 2], "when": "base == 1"},
+  {"shape": "cyl", "size": [0.018, "sb - 0.0065 - h * 0.6", 0.018], "at": [0, "h * 0.6", 0], "material": "steel_brushed", "levels": [0, 1], "when": "base == 1"},
+  {"shape": "tube", "path": [["(w * 0.34) * 1.0", 0, "(w * 0.34) * 0.0"], ["(w * 0.34) * 0.9511", 0, "(w * 0.34) * 0.309"], ["(w * 0.34) * 0.809", 0, "(w * 0.34) * 0.5878"], ["(w * 0.34) * 0.5878", 0, "(w * 0.34) * 0.809"], ["(w * 0.34) * 0.309", 0, "(w * 0.34) * 0.9511"], ["(w * 0.34) * 0.0", 0, "(w * 0.34) * 1.0"], ["(w * 0.34) * -0.309", 0, "(w * 0.34) * 0.9511"], ["(w * 0.34) * -0.5878", 0, "(w * 0.34) * 0.809"], ["(w * 0.34) * -0.809", 0, "(w * 0.34) * 0.5878"], ["(w * 0.34) * -0.9511", 0, "(w * 0.34) * 0.309"], ["(w * 0.34) * -1.0", 0, "(w * 0.34) * 0.0"], ["(w * 0.34) * -0.9511", 0, "(w * 0.34) * -0.309"], ["(w * 0.34) * -0.809", 0, "(w * 0.34) * -0.5878"], ["(w * 0.34) * -0.5878", 0, "(w * 0.34) * -0.809"], ["(w * 0.34) * -0.309", 0, "(w * 0.34) * -0.9511"], ["(w * 0.34) * -0.0", 0, "(w * 0.34) * -1.0"], ["(w * 0.34) * 0.309", 0, "(w * 0.34) * -0.9511"], ["(w * 0.34) * 0.5878", 0, "(w * 0.34) * -0.809"], ["(w * 0.34) * 0.809", 0, "(w * 0.34) * -0.5878"], ["(w * 0.34) * 0.9511", 0, "(w * 0.34) * -0.309"], ["(w * 0.34) * 1.0", 0, "(w * 0.34) * 0.0"]], "at": [0, "fr", 0], "radius": 0.009, "material": "frame", "levels": [0, 1], "when": "(h > 0.52) && (base == 1)"},
+  {"shape": "tube", "path": [[0, 0, 0.026], [0, 0, "w * 0.34"]], "at": [0, "fr", 0], "radius": 0.007, "count": 3, "turn": [0, "i * 120", 0], "material": "frame", "levels": [0, 0], "when": "(h > 0.52) && (base == 1)"},
+  {"shape": "cyl", "size": [0.032, 0.03, 0.032], "at": [0, "fr - 0.015", 0], "round": 0.003, "material": "frame", "levels": [0, 0], "when": "(h > 0.52) && (base == 1)"}
+ ],
+ "moving": [
+  {"id": "seat", "name": {"pt": "Assento", "en": "Seat"}, "kind": "hinge", "axis": [0, 1, 0], "each": "base == 1 || swivel ? 1 : 0", "at": [0, 0, 0], "open": 180, "seconds": 1.2, "say": {"pt": ["Girar", "Voltar"], "en": ["Turn", "Back"]}}
+ ],
+ "anchors": [
+  {"id": "seat", "kind": "sit", "at": [0, "h", 0], "face": 0}
+ ]
+}
