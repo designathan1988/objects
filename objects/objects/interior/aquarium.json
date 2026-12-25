@@ -32,7 +32,7 @@
   {"shape": "box", "size": ["w - 0.01", "h - 0.075", 0.006], "at": [0, 0.0215, "(i == 0 ? -1 : 1) * (d / 2 - 0.008)"], "count": 2, "round": 0.001, "material": "glass", "levels": [0, 2]},
   {"shape": "box", "size": [0.006, "h - 0.075", "d - 0.022"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.008)", 0.0215, 0], "count": 2, "hide": ["front", "back"], "material": "glass", "levels": [0, 2]},
   {"shape": "box", "size": [0.005, "h - 0.076", 0.005], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.0135)", 0.022, "(i < 2 ? -1 : 1) * (d / 2 - 0.0135)"], "count": 4, "hide": ["top", "bottom"], "material": "glass_edge", "levels": [0, 0]},
-  {"shape": "box", "size": ["w - 0.012", "h - 0.0745", 0.002], "at": [0, 0.022, "-d / 2 + 0.0035"], "when": "back", "hide": ["top", "bottom", "left", "right"], "material": "print_night", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.012", "h - 0.0735", 0.002], "at": [0, 0.022, "-d / 2 + 0.0035"], "when": "back", "hide": ["top", "bottom", "left", "right"], "material": "print_night", "levels": [0, 2]},
   {"shape": "box", "size": ["w", 0.052, "d"], "at": [0, "h - 0.052", 0], "round": 0.004, "material": "trim", "levels": [0, 2]},
   {"shape": "box", "size": ["w * 0.34", 0.006, "d * 0.3"], "at": [0, "h + 0.0008", "d * 0.12"], "round": 0.002, "moves": "flap", "material": "plastic_black", "levels": [0, 0]},
   {"shape": "box", "size": ["w * 0.31", 0.0008, "d * 0.26"], "at": [0, "h - 0.0004", "d * 0.12"], "hide": ["bottom"], "material": "shadow_gap", "levels": [0, 0]},

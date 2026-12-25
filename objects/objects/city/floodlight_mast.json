@@ -26,6 +26,7 @@
   {"id": "r1", "is": "0.12"},
   {"id": "ng", "is": "max(2, round(h / 8))"},
   {"id": "yd", "is": "h - 0.75 * nr - 0.95"},
+  {"id": "hoops_", "is": "max(0, floor((yd - 4.6) / 1.2))"},
   {"id": "dw", "is": "max(1.7, nc * 0.72)"}
  ],
  "parts": [
@@ -53,7 +54,8 @@
   {"shape": "tube", "path": [["(i == 0 ? -1 : 1) * dw * 0.4", "yd", -0.7], ["(i == 0 ? -1 : 1) * 0.08", "yd - 0.8", -0.1]], "at": [0, 0, 0], "radius": 0.03, "section": "square", "count": 2, "material": "metal", "levels": [0, 1], "when": "deck"},
   {"shape": "tube", "path": [["(i == 0 ? -1 : 1) * 0.2", 2.5, "-r0 - 0.22"], ["(i == 0 ? -1 : 1) * 0.2", "yd + 0.9", "-r1 - 0.26"]], "at": [0, 0, 0], "radius": 0.02, "section": "square", "count": 2, "material": "metal", "levels": [0, 2]},
   {"shape": "box", "let": [{"id": "yy", "is": "2.7 + 0.3 * i"}], "size": [0.4, 0.024, 0.024], "at": [0, "yy", "-lerp(r0 + 0.22, r1 + 0.26, (yy - 2.5) / (yd - 1.6))"], "count": "floor((yd - 2.6) / 0.3)", "hide": ["left", "right"], "material": "metal", "levels": [0, 1]},
-  {"shape": "tube", "let": [{"id": "yy", "is": "4.6 + 1.2 * i"}], "path": [[-0.2, 0, 0], [-0.36, 0, -0.28], [0, 0, -0.66], [0.36, 0, -0.28], [0.2, 0, 0]], "at": [0, "yy", "-lerp(r0 + 0.22, r1 + 0.26, (yy - 2.5) / (yd - 1.6))"], "radius": 0.011, "count": "max(0, floor((yd - 4.6) / 1.2))", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "yy", "is": "4.6 + 1.2 * i"}], "path": [[-0.2, 0, 0], [-0.36, 0, -0.28], [0, 0, -0.66], [0.36, 0, -0.28], [0.2, 0, 0]], "at": [0, "yy", "-lerp(r0 + 0.22, r1 + 0.26, (yy - 2.5) / (yd - 1.6))"], "radius": 0.011, "count": "hoops_", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [["(i - 1) * 0.36", 4.6, "-lerp(r0 + 0.22, r1 + 0.26, 2.1 / (yd - 1.6)) - (i == 1 ? 0.65 : 0.28)"], ["(i - 1) * 0.36", "4.6 + 1.2 * (hoops_ - 1)", "-lerp(r0 + 0.22, r1 + 0.26, (2.1 + 1.2 * (hoops_ - 1)) / (yd - 1.6)) - (i == 1 ? 0.65 : 0.28)"]], "at": [0, 0, 0], "radius": 0.011, "section": "square", "count": "hoops_ > 1 ? 3 : 0", "material": "metal", "levels": [0, 1]},
   {"shape": "tube", "let": [{"id": "yy", "is": "2.8 + (yd - 3.4) * floor(i / 2) / 5"}], "path": [["(i % 2 * 2 - 1) * 0.2", "yy", "-lerp(r0 + 0.22, r1 + 0.26, (yy - 2.5) / (yd - 1.6))"], ["(i % 2 * 2 - 1) * 0.1", "yy", 0]], "at": [0, 0, 0], "radius": 0.016, "section": "square", "count": 12, "material": "metal", "levels": [0, 0]},
   {"shape": "cyl", "size": [0.012, 0.85, 0.005], "at": [0, "h - 0.85", -0.02], "material": "steel", "levels": [0, 2]},
   {"shape": "cyl", "size": [0.06, 0.14, 0.06], "at": [0.3, "h - 0.2", 0.14], "material": "led_red", "levels": [0, 1], "when": "h > 30"},

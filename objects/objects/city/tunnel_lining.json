@@ -35,9 +35,9 @@
   {"id": "nr", "is": "max(1, round(len / 1.5))"},
   {"id": "nk", "is": "max(1, round(len / 4))"},
   {"id": "h_top", "is": "form == 1 ? yc + rr : h"},
-  {"id": "yl", "is": "(form == 1 ? yc + sqrt(max(0.01, rr * rr - pow(hz * 0.4, 2))) : form == 2 ? h : ys + rise - ra + sqrt(max(0.01, ra * ra - pow(hz * 0.4, 2))))"},
-  {"id": "yt_", "is": "(form == 1 ? yc + sqrt(max(0.01, rr * rr - pow(hz * 0.62, 2))) : form == 2 ? h : ys + rise - ra + sqrt(max(0.01, ra * ra - pow(hz * 0.62, 2)))) - 0.05"},
-  {"id": "zs_", "is": "form == 1 ? sqrt(rr * rr - pow(2.75 - yc, 2)) : hz"}
+  {"id": "yl", "is": "(form == 1 ? yc + sqrt(max(0.01, rr * rr - (hz * 0.4) * (hz * 0.4))) : form == 2 ? h : ys + rise - ra + sqrt(max(0.01, ra * ra - (hz * 0.4) * (hz * 0.4))))"},
+  {"id": "yt_", "is": "(form == 1 ? yc + sqrt(max(0.01, rr * rr - (hz * 0.62) * (hz * 0.62))) : form == 2 ? h : ys + rise - ra + sqrt(max(0.01, ra * ra - (hz * 0.62) * (hz * 0.62)))) - 0.05"},
+  {"id": "zs_", "is": "form == 1 ? sqrt(rr * rr - (2.75 - yc) * (2.75 - yc)) : hz"}
  ],
  "parts": [
   {"shape": "prism", "size": ["max(0.05, len - 2 * cc)"], "points": [["ri", 0], ["ri + t", 0], ["ri + t", "ys", 0, "rise + t"], ["-ri - t", "ys"], ["-ri - t", 0], ["-ri", 0], ["-ri", "ys", 0, "-rise"], ["ri", "ys"]], "at": [0, 0, "0"], "turn": [0, -90, 0], "joined": true, "material": "stone", "levels": [0, 2], "when": "form == 0"},

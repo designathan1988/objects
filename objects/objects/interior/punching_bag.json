@@ -28,7 +28,9 @@
  ],
  "parts": [
   {"shape": "lathe", "points": [[0, 0], ["r_ - 0.03", 0], ["r_ - 0.008", 0.012], ["r_", 0.04], ["r_ + 0.004", "bl * 0.5"], ["r_", "bl - 0.03"], ["r_ - 0.012", "bl - 0.004"], [0, "bl"]], "at": [0, "yb", "zh"], "material": "skin", "levels": [0, 1], "moves": "swing", "when": "form == 0"},
-  {"shape": "box", "size": ["r_ * 1.78", "bl", "r_ * 1.78"], "at": [0, "yb", "zh"], "hide": ["bottom"], "material": "skin", "levels": [2, 2], "moves": "swing", "when": "form == 0"},
+  {"shape": "box", "size": ["r_ * 1.7", "bl", "r_ * 1.7"], "at": [0, "yb", "zh"], "hide": ["bottom"], "material": "skin", "levels": [2, 2], "moves": "swing", "when": "form == 0"},
+  {"shape": "box", "size": ["r_ * 1.74", 0.1, "r_ * 1.74"], "at": [0, "i == 0 ? yb + 0.12 : yb + bl - 0.24", "zh"], "count": 2, "hide": ["top", "bottom"], "material": "accent", "levels": [2, 2], "moves": "swing", "when": "form == 0"},
+  {"shape": "box", "size": [0.27, 0.082, 0.27], "at": ["(i == 0 ? -1 : 1) * 0.24", 0.068, "zp"], "count": 2, "pick": "2", "hide": ["bottom"], "material": ["pack_navy", "pack_mustard", "pack_leaf", "plastic_white"], "levels": [2, 2], "moves": "swing", "when": "form == 0"},
   {"shape": "lathe", "points": [["r_ + 0.0025", 0], ["r_ + 0.0065", 0.004], ["r_ + 0.0065", 0.096], ["r_ + 0.0025", 0.1]], "at": [0, "i == 0 ? yb + 0.12 : yb + bl - 0.24", "zh"], "count": 2, "material": "accent", "levels": [0, 1], "moves": "swing", "when": "form == 0"},
   {"shape": "box", "size": [0.03, 0.13, 0.008], "at": ["(r_ + 0.002) * sin(i * 90 + 45)", "yb + bl - 0.11", "zh + (r_ + 0.002) * cos(i * 90 + 45)"], "count": 4, "turn": [0, "i * 90 + 45", 0], "round": 0.002, "material": "skin", "levels": [0, 1], "moves": "swing", "when": "form == 0"},
   {"shape": "box", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": [0.012, 0.012, 0.004], "at": ["(r_ + 0.007) * sin(k * 90 + 45)", "yb + bl - (i % 2 == 0 ? 0.095 : 0.06)", "zh + (r_ + 0.007) * cos(k * 90 + 45)"], "count": 8, "turn": [0, "k * 90 + 45", 45], "material": "steel", "levels": [0, 0], "moves": "swing", "when": "form == 0"},
@@ -50,7 +52,8 @@
   {"shape": "cyl", "size": [0.028, 0.02, 0.028], "at": ["w * 0.62", 0.31, 0], "turn": [0, 0, -38], "round": 0.004, "material": "accent", "levels": [0, 0], "when": "form == 1"},
   {"shape": "cyl", "size": [0.05, 0.12, 0.05], "at": [0, 0.38, 0], "material": "chrome", "levels": [0, 1], "moves": "swing", "when": "form == 1"},
   {"shape": "lathe", "points": [[0, 0], ["r_ - 0.03", 0], ["r_", 0.03], ["r_", "h - 0.56"], ["r_ - 0.03", "h - 0.5"], ["r_ * 0.5", "h - 0.48"], [0, "h - 0.475"]], "at": [0, 0.475, 0], "material": "skin", "levels": [0, 1], "moves": "swing", "when": "form == 1"},
-  {"shape": "box", "size": ["r_ * 1.78", "h - 0.48", "r_ * 1.78"], "at": [0, 0.475, 0], "hide": ["bottom"], "material": "skin", "levels": [2, 2], "moves": "swing", "when": "form == 1"},
+  {"shape": "box", "size": ["r_ * 1.7", "h - 0.48", "r_ * 1.7"], "at": [0, 0.475, 0], "hide": ["bottom"], "material": "skin", "levels": [2, 2], "moves": "swing", "when": "form == 1"},
+  {"shape": "box", "size": ["r_ * 1.74", 0.08, "r_ * 1.74"], "at": [0, "0.7 + (h - 1.2) * i", 0], "count": 2, "hide": ["top", "bottom"], "material": "accent", "levels": [2, 2], "moves": "swing", "when": "form == 1"},
   {"shape": "lathe", "points": [["r_ + 0.001", 0], ["r_ + 0.004", 0.004], ["r_ + 0.004", 0.076], ["r_ + 0.001", 0.08]], "at": [0, "0.7 + (h - 1.2) * i", 0], "count": 2, "material": "accent", "levels": [0, 1], "moves": "swing", "when": "form == 1"},
   {"shape": "cyl", "size": ["r_ * 0.45", 0.012, "r_ * 0.45"], "at": [0, "h - 0.012", 0], "round": 0.003, "material": "accent", "levels": [0, 0], "moves": "swing", "when": "form == 1"}
  ],

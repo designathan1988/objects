@@ -1,7 +1,8 @@
 {"materials": [
- ["hay", "fibre", "#b5985a", "thatch", 0.98, 0, "hay", ["Feno seco", "Dry hay"], {"tile_m": 0.9}],
- ["hay_green", "fibre", "#8f8f52", "thatch", 0.98, 0, "hay", ["Feno verde", "Green hay"], {"tile_m": 0.9}],
- ["hay_pale", "fibre", "#cfb87c", "thatch", 0.98, 0, "hay", ["Palha clara", "Pale straw"], {"tile_m": 0.9}],
+ ["hay", "fibre", "#b9a77c", "thatch", 0.98, 0, "hay", ["Feno seco", "Dry hay"], {"tile_m": 0.9}],
+ ["hay_green", "fibre", "#96986c", "thatch", 0.98, 0, "hay", ["Feno verde", "Green hay"], {"tile_m": 0.9}],
+ ["hay_pale", "fibre", "#cdbd98", "thatch", 0.98, 0, "hay", ["Palha clara", "Pale straw"], {"tile_m": 0.9}],
  ["painted_red", "paint", "#7e2b22", "wood_fine", 0.55, 0, "wood", ["Madeira pintada de vermelho", "Red painted wood"], {"coat": 0.08, "detail": 0.3}],
- ["tobacco_leaf", "none", "#8a5a2c", "foliage", 0.8, 0, "leaf", ["Folha de fumo curada", "Cured tobacco leaf"], {"tile_m": 0.45}]
+ ["tobacco_leaf", "none", "#8a5a2c", "foliage", 0.8, 0, "leaf", ["Folha de fumo curada", "Cured tobacco leaf"], {"tile_m": 0.45}],
+ ["wire_mesh", "glass", "#c3cac8", null, 0.95, 0, null, null, {"alpha": 0.12}]
 ]}

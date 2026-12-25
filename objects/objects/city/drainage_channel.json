@@ -38,8 +38,10 @@
  "parts": [
   {"shape": "box", "size": ["l", 0.12, "ck"], "at": [0, -0.06, "(i == 0 ? -1 : 1) * (d / 2 - ck / 2)"], "count": 2, "joined": true, "material": "conc", "levels": [0, 2]},
   {"shape": "box", "size": ["l", 0.14, 0.2], "at": [0, 0.0, "(i == 0 ? -1 : 1) * (d / 2 - ck + 0.1)"], "count": 2, "round": 0.015, "material": "conc", "levels": [0, 2]},
-  {"shape": "sheet", "size": [0.14], "points": [["-l / 2", 0.02, "1 * bo_"], ["l / 2", 0.02, "1 * bo_"], ["l / 2", "-deep", "1 * bf_"], ["-l / 2", "-deep", "1 * bf_"]], "at": [0, 0, 0], "flat": true, "when": "form == 0", "material": "conc", "levels": [0, 2]},
-  {"shape": "sheet", "size": [0.14], "points": [["-l / 2", "-deep", "-1 * bf_"], ["l / 2", "-deep", "-1 * bf_"], ["l / 2", 0.02, "-1 * bo_"], ["-l / 2", 0.02, "-1 * bo_"]], "at": [0, 0, 0], "flat": true, "when": "form == 0", "material": "conc", "levels": [0, 2]},
+  {"shape": "sheet", "size": [0.14], "points": [["-l / 2", 0.02, "1 * bo_"], ["l / 2", 0.02, "1 * bo_"], ["l / 2", "-deep", "1 * bf_"], ["-l / 2", "-deep", "1 * bf_"]], "at": [0, 0, 0], "flat": true, "when": "form == 0", "material": "conc", "levels": [0, 1]},
+  {"shape": "sheet", "size": [0.14], "points": [["-l / 2", "-deep", "-1 * bf_"], ["l / 2", "-deep", "-1 * bf_"], ["l / 2", 0.02, "-1 * bo_"], ["-l / 2", 0.02, "-1 * bo_"]], "at": [0, 0, 0], "flat": true, "when": "form == 0", "material": "conc", "levels": [0, 1]},
+  {"shape": "prism", "size": ["l"], "points": [["1 * bf_", "-deep"], ["1 * bo_", "-deep"], ["1 * bo_", 0.02]], "at": [0, 0, 0], "turn": [0, -90, 0], "when": "form == 0", "material": "conc", "levels": [2, 2]},
+  {"shape": "prism", "size": ["l"], "points": [["-1 * bo_", 0.02], ["-1 * bo_", "-deep"], ["-1 * bf_", "-deep"]], "at": [0, 0, 0], "turn": [0, -90, 0], "when": "form == 0", "material": "conc", "levels": [2, 2]},
   {"shape": "box", "size": ["l", "deep + 0.1", 0.25], "at": [0, "-deep", "(i == 0 ? -1 : 1) * (bo_ + 0.12)"], "count": 2, "joined": true, "when": "form == 1", "material": "conc", "levels": [0, 2]},
   {"shape": "box", "size": ["l", 0.12, "bf_ - 0.3"], "at": [0, "-deep - 0.12", "(i == 0 ? -1 : 1) * (bf_ + 0.3) / 2"], "count": 2, "joined": true, "material": "conc", "levels": [0, 2]},
   {"shape": "box", "size": ["l", 0.08, 0.62], "at": [0, "-deep - 0.3", 0], "material": "concrete_dark", "levels": [0, 2]},

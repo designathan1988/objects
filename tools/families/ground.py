@@ -373,8 +373,8 @@ stream_bed = recipe("stream_bed", "Stream bed", M + "riacho de 60 cm a 3 m de la
     cut=dict(w="w", d="d"), below="1.12 * deep + 0.02", over=0.6, loose=True, fixed="y", anchors=[anchor("bank", "water", ["0", "wl", 0], 90)])
 
 # ------------------------------------------------------------------ driftwood
-SEG = 9
-CURVE = lambda t: [f"l_ * (({t}) - 0.5)", f"(rk(TT) + h * lift * pow(({t}), 2) + 0.05 * h * sin(({t}) * 300 + 360 * rand(1)))", f"(d * 0.3 * sin(({t}) * 290 + 360 * rand(2)) - d * 0.15 * sin(360 * rand(2)))"]
+SEG = 12
+CURVE = lambda t: [f"l_ * (({t}) - 0.5)", f"(rk(TT) * 0.95 + 0.7 * h * lift * pow(max(0, ({t}) - 0.4) / 0.6, 2))", f"(d * 0.3 * sin(({t}) * 290 + 360 * rand(2)) - d * 0.15 * sin(360 * rand(2)))"]
 
 
 def on_curve(t):
@@ -384,15 +384,16 @@ def on_curve(t):
 
 RAD = lambda t: f"(thk / 2 * (0.95 - 0.8 * pow(({t}), 0.8)) * (1 + 0.12 * sin(({t}) * 700) + 0.34 * pow(max(0, 1 - 5 * ({t})), 2)))"
 BRANCH = dict(ts="0.22 + 0.62 * (i0 + 0.5 * rand(i0 + 21)) / max(1, arms)", side="i0 % 2 ? 1 : -1", bl="(0.34 + 0.3 * rand(i0 + 22)) * min(l_ * 0.55, d * 1.3)", ba="side * (28 + 36 * rand(i0 + 23))", bu="0.25 + 0.55 * rand(i0 + 24)", rb=f"{RAD('ts')} * 0.62", x0=on_curve("ts")[0], y0=on_curve("ts")[1], z0=on_curve("ts")[2])
-BP = lambda q: [f"x0 + bl * {q} * cos(ba)", f"y0 + (min(h * 0.92 - y0, bl * bu) * {q}) * (1.5 - 0.5 * {q}) * (i0 % 3 == 2 ? 0 : 1)", f"z0 + bl * {q} * sin(ba) * (0.7 + 0.3 * {q}) + 0.06 * bl * sin({q} * 400 + 90 * i0)"]
-ROOTS = dict(ra_a="i * 137.508", rl="thk * (0.5 + 1.2 * rand(i + 42)) * (sin(ra_a) < -0.35 ? 0.4 : 1)", ri="thk * (i % 3 == 0 ? 0.16 : 0.42)")
-RP = lambda q: [f"thk * (0.32 - {q} * (0.42 + 0.7 * rand(i + 41)) + 0.7 * {round(q * q, 3)} * (rand(i + 44) - 0.25)) - l_ / 2", f"thk * 0.62 + (ri + rl * {q}) * sin(ra_a) + {round(q * q, 3)} * 0.3 * thk * cos(i * 71)", f"{on_curve('0')[2]} + (ri + rl * {q}) * cos(ra_a) + {round(q * q, 3)} * 0.6 * thk * sin(i * 130)"]
+BP = lambda q: [f"x0 + bl * {q} * cos(ba)", f"(i0 % 3 == 2 ? y0 + (rb * 0.6 - y0) * {q} : y0 + min(h * 0.92 - y0, bl * bu) * {q} * (1.5 - 0.5 * {q}))", f"z0 + bl * {q} * sin(ba) * (0.7 + 0.3 * {q}) + 0.06 * bl * sin({q} * 400 + 90 * i0)"]
+ROOTS = dict(ra_a="i * 137.508 + 20", rl="thk * (0.9 + 1.0 * rand(i + 42)) * (sin(ra_a) < -0.3 ? 0.42 : 1)")
+RP = lambda q: [f"thk * (0.45 - {q} * (0.75 + 0.5 * rand(i + 41)) + 0.5 * {round(q * q, 3)} * (rand(i + 44) - 0.2)) - l_ / 2", f"{RAD('0')} * 0.95 + rl * {q} * sin(ra_a) + {round(q * q, 3)} * 0.25 * thk * cos(i * 71)", f"{on_curve('0')[2]} + rl * {q} * cos(ra_a) + {round(q * q, 3)} * 0.5 * thk * sin(i * 130)"]
 driftwood = recipe("driftwood", "Driftwood", M + "galho lavado pelo mar ou pelo rio, de 80 cm a 5 m, 8 a 35 cm de grossura na base, sem casca, cinza-claro, pontas gastas", ["l", "h", "d"],
-    [length("l", "Comprimento", "Length", 2.3, 0.7, 6, "x"), H(0.75, 0.25, 2.4), D(1.1, 0.4, 3, "Largura", "Width"), length("thick", "Grossura na base", "Thickness at the root", 0.17, 0.06, 0.5), count("arms", "Galhos", "Branches", 5, 0, 8), switch("roots", "Raízes", "Roots", True), ratio("lift", "Ponta erguida", "Raised end", 0.45), stuff("bark", "Madeira", "Wood", "drift_grey", "bark wood")],
-    [wood(*on_curve("ta"), *on_curve("tb"), RAD("ta"), RAD("tb"), "bark", MID, SEG, dict(ta=f"i / {SEG}", tb=f"(i + 1) / {SEG}"), lap=0.02),
+    [length("l", "Comprimento", "Length", 2.3, 0.7, 6, "x"), H(0.75, 0.25, 2.4), D(1.1, 0.4, 3, "Largura", "Width"), length("thick", "Grossura na base", "Thickness at the root", 0.17, 0.06, 0.5), count("arms", "Galhos", "Branches", 5, 0, 8), switch("roots", "Raízes", "Roots", True), ratio("lift", "Ponta erguida", "Raised end", 0.3), stuff("bark", "Madeira", "Wood", "drift_grey", "bark wood")],
+    [wood(*on_curve("ta"), *on_curve("tb"), RAD("ta"), RAD("tb"), "bark", MID, SEG, dict(ta=f"i / {SEG}", tb=f"(i + 1) / {SEG}"), lap=0.06),
      wood(*BP("qa"), *BP("qb"), "rb * (1.15 - pow(qa, 0.6))", "rb * (1.15 - pow(qb, 0.6))", "bark", MID, "arms * 4", {"i0": "floor(i / 4)", **BRANCH, "qa": "(i % 4) / 4", "qb": "(i % 4 + 1) / 4"}, lap=0.12),
      wood(*BP("0.55"), "x0 + bl * 0.55 * cos(ba) + bl * 0.34 * cos(ba - side * 50)", f"{BP('0.55')[1]} + 0.10 * bl", "z0 + bl * 0.6 * sin(ba) + bl * 0.34 * sin(ba - side * 50)", "rb * 0.45", "rb * 0.10", "bark", MID, "arms", {"i0": "i", **BRANCH}, lap=0),
-     *[wood(*RP(q), *RP(e), f"thk * {ra}", f"thk * {rb}", "bark", MID, "roots ? 15 : 0", ROOTS, lap=0.05) for q, e, ra, rb in ((0, 0.5, 0.19, 0.1), (0.5, 1, 0.1, 0.012))],
+     # the root plate: the butt closed and rounded, roots that begin inside the trunk as thick as they need to be
+     ball(f"{RAD('0')} * 0.99", on_curve("0"), "bark", MID), *[wood(*RP(q), *RP(e), f"thk * {ra}", f"thk * {rb}", "bark", MID if q < 0.6 else NEAR, "roots ? 11 : 0", ROOTS, lap=0.3) for q, e, ra, rb in ((0, 0.36, 0.36, 0.22), (0.36, 0.7, 0.22, 0.12), (0.7, 1, 0.12, 0.02))],
      wood(*on_curve("0.985"), f"{on_curve('1')[0]} + thk * (0.2 + 0.5 * rand(i + 71))", f"{on_curve('1')[1]} + 0.06 * thk * cos(i * 72)", f"{on_curve('1')[2]} + 0.06 * thk * sin(i * 72)", "thk * 0.09", "0.001", "bark", NEAR, 5, lap=0),
      wood(*on_curve("ta"), *on_curve("tb"), RAD("ta"), RAD("tb"), "bark", FAR, 3, dict(ta="i / 3", tb="(i + 1) / 3"), lap=0.1), tube("rb * 0.6", [BP("0"), BP("0.5"), BP("1")], [0, 0, 0], "bark", FAR, let={"i0": "i", **BRANCH}, count="arms"),
      # grain opened by the sun

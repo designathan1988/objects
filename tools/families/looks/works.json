@@ -1,0 +1,60 @@
+{
+ "scaffold": {
+  "shot": {
+   "raise": 14
+  }
+ },
+ "scaffold_net": {
+  "shot": {
+   "raise": 10
+  }
+ },
+ "hoarding": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 12
+  }
+ },
+ "site_fence": {
+  "values": {
+   "cover": 0.4
+  },
+  "shot": {
+   "raise": 14
+  }
+ },
+ "tower_crane": {
+  "shot": {
+   "azimuth": 38,
+   "raise": 8
+  }
+ },
+ "site_hut": {
+  "shot": {
+   "raise": 14
+  }
+ },
+ "site_lift": {
+  "shot": {
+   "raise": 8
+  }
+ },
+ "concrete_mixer": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 18
+  }
+ },
+ "formwork": {
+  "shot": {
+   "azimuth": -34,
+   "raise": 14
+  }
+ },
+ "rebar_pile": {
+  "shot": {
+   "azimuth": 40,
+   "raise": 20
+  }
+ }
+}

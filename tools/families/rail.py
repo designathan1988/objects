@@ -102,8 +102,8 @@ track = recipe("track", "Track", M + GAUGES + "dormente de 2,00 a 2,80 m por 24 
 
 # ------------------------------------------------------------------ two tracks and the drain between them
 two_beds = swept([["-bw", 0], ["bw", 0], ["bw - yb * 1.3", "yb", 0.06], [0.32, "yb", 0.03], [0.28, "yb - 0.05"], [-0.28, "yb - 0.05"], [-0.32, "yb", 0.03], ["-bw + yb * 1.3", "yb", 0.06]], 0, "ballast")
-drain = together(*[swept([[-0.05, 0], [0.05, 0], [0.05, 0.14, 0.008], [-0.05, 0.14, 0.008]], "yb - 0.06", "stone", ALL, z) for z in ("-0.21", "0.21")], swept([[-0.16, 0], [0.16, 0], [0.16, 0.05], [-0.16, 0.05]], "yb + 0.02", "stone", [1, 2]),
-                 spread(lambda c, l, x, z, a: [box("pl - 0.012" if l == {} and x.startswith("-max") else "clamp(0.6 - 0.007 * abs(turn), 0.3, 0.588)", 0.05, 0.32, [x, "yb + 0.02", z], "stone", NEAR, let=dict(k="i", **l), count=c, turn=[0, a, 0], round=0.005, joined=True), box(0.11, 0.002, 0.03, [x, "yb + 0.07", z], "shadow_gap", NEAR, let=dict(k="i", **l), count=c, turn=[0, a, 0], hide="bottom")], "0.6", "4"))
+drain = together(*[swept([[-0.05, 0], [0.05, 0], [0.05, 0.14, 0.008], [-0.05, 0.14, 0.008]], "yb - 0.06", "stone", ALL, z) for z in ("-0.21", "0.21")], swept([[-0.16, 0], [0.16, 0], [0.16, 0.05], [-0.16, 0.05]], "yb + 0.02", "stone", [1, 2]), ([], swept([[-0.16, 0], [0.16, 0], [0.16, 0.05], [-0.16, 0.05]], "yb + 0.02", "stone", NEAR)[1], []),
+                 spread(lambda c, l, x, z, a: [box("pl - 0.012" if x.startswith("-max") else 0.588, 0.05, 0.32, [x, "yb + 0.02", z], "stone", NEAR, let=dict(k="i", **l), count=c, round=0.005, joined=True) if a == "0" else box(0.012, 0.0015, 0.32, [x.replace("(k + 0.5)", "(k + 1)"), "yb + 0.07", z], "shadow_gap", NEAR, let={**dict(k="i", **l), "tt": "(k + 1) / max(1, kn) * turn"}, count=c, turn=[0, a, 0], hide="bottom"), box(0.11, 0.002, 0.03, [x, "yb + 0.07", z], "shadow_gap", NEAR, let=dict(k="i", **l), count=c, turn=[0, a, 0], hide="bottom")], "0.6", "4"))
 st, co, en = together(two_beds, drain, *[together(rails(z), spread(lambda c, l, x, z0, a, z=z: ties(c, l, x, z0, a, zc=z, most=240), per="4")) for z in ("-dist / 2", "dist / 2")])
 double = recipe("track_double", "Double track", M + GAUGES + "entrevia de 3,60 a 4,50 m, canaleta de concreto de 50 cm com tampas de 60 cm entre as vias, dormente a cada 60 cm, lastro único com caimento 1:1,3", ["len", "h", "2 * bw"],
     [H(0.6, 0.45, 1), length("dist", "Entrevia", "Track centres", 4, 3.4, 6, step=0.05), GAUGE("broad"), HEAD, KIND("concrete"), PITCH(), switch("joint", "Emendas com talas", "Bolted joints", False), STONE(), WOOD()],
@@ -128,16 +128,16 @@ paved = recipe("track_paved", "Street track", M + GAUGES + "trilho de fenda de 1
 # ------------------------------------------------------------------ sleepers alone
 def laid(count, let, x, z, yaw):
     made = ties(count, let, x, z, yaw, y="th")
-    return made[:4] + on("plates", made[4:])
+    return on("lay == 1", made[:4] + on("plates", made[4:]))
 
 
-NX = "max(1, round(len / (lay > 1 ? 0.3 : pitch)))"
-row = laid("lay * nx", dict(q="floor(k / nx)"), "-len / 2 + len / nx * (k % nx + 0.5)", "0", "0")
+st, co, en = spread(laid)
+heap = ties("lay * nx", dict(q="floor(k / nx)"), "-ll / 2 + ll / nx * (k % nx + 0.5)", "0", "0", y="th")[:4]
 sleeper = recipe("sleeper", "Sleepers", M + GAUGES + "dormente de madeira de 24 x 17 cm, de concreto monobloco de 26 x 20 cm e de aço em calha de 26 cm, com 2,00 m na bitola métrica e 2,60 a 2,75 m nas outras, a cada 54 a 60 cm; em pilha, camadas a cada 30 cm com sarrafos de 5 cm entre elas", ["len", "h", "sl"],
     [length("h", "Altura (acima de 40 cm, em pilha)", "Height (above 40 cm, stacked)", 0.2, 0.2, 1.8, "y"), GAUGE(), KIND(), only("h < 0.4", PITCH()), switch("plates", "Placas de apoio", "Base plates", True, when="h < 0.4"), only("kind == 1", STONE()), WOOD()],
-    [[{**p, "at": [p["at"][0], f"{p['at'][1]} + (th + 0.05) * q", p["at"][2]]} for p in row[:4]], on("lay == 1", row[4:]), box("len - 0.06", 0.05, 0.07, [0, "0.0002 + (th + 0.05) * (floor(i / 2) + 1) - 0.05", f"{sx} * sl * 0.3"], "pine", ALL, count="2 * (lay - 1)", round=0.003, grain="x")],
-    dict(**GAUGE_LET, th="kind == 0 ? 0.17 : kind == 1 ? 0.2 : 0.1", lay="h < 0.4 ? 1 : max(2, floor((h + 0.05) / (th + 0.05)))", nx=NX), loose=True, over=0.06,
-    facts=[fact("pieces", "Dormentes no trecho", "Sleepers in the run", "lay * nx")])
+    [st, on("lay > 1", [{**p, "at": [p["at"][0], f"{p['at'][1]} + (th + 0.05) * q", p["at"][2]]} for p in heap]), box("ll - 0.06", 0.05, 0.07, [0, "0.0002 + (th + 0.05) * (floor(i / 2) + 1) - 0.05", f"{sx} * sl * 0.3"], "pine", ALL, count="2 * (lay - 1)", round=0.003, grain="x")],
+    dict(**GAUGE_LET, th="kind == 0 ? 0.17 : kind == 1 ? 0.2 : 0.1", lay="h < 0.4 ? 1 : max(2, floor((h + 0.05) / (th + 0.05)))", ll="max(0.4, len - 1)", nx="max(1, round(ll / 0.3))", cc="pitch"), corner=co, end=en, loose=True, over=0.06,
+    facts=[fact("pieces", "Dormentes no trecho", "Sleepers in the run", "lay > 1 ? lay * nx : round(len / pitch)")])
 
 
 # ------------------------------------------------------------------ third rail and monorail

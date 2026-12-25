@@ -37,7 +37,8 @@
  ],
  "parts": [
   {"shape": "prism", "size": ["w - 0.012"], "points": [["-hb * co - th * si", "hb * si - th * co", 0, "-cr"], ["hb * co - th * si", "-hb * si - th * co"], ["hb * co + th * si", "-hb * si + th * co", 0, "cr"], ["-hb * co + th * si", "hb * si + th * co"]], "at": [0, "(0.04 + pitch * (i + 0.5))", "zs"], "count": "ns", "turn": [0, -90, 0], "moves": "tilt", "grain": "z", "material": "slats", "levels": [0, 1]},
-  {"shape": "box", "size": ["w - 0.012", "(h - 0.085) * 0.105", 0.012], "at": [0, "0.04 + (h - 0.085) / 8 * (i + 0.08)", "zs"], "count": 8, "hide": ["top", "bottom", "left", "right"], "moves": "lift", "grain": "x", "material": "slats", "levels": [2, 2]},
+  {"shape": "box", "size": ["w - 0.012", "(h - 0.085) * 0.085", 0.012], "at": [0, "0.04 + (h - 0.085) / 8 * (i + 0.2)", "zs"], "count": 8, "hide": ["top", "bottom", "left", "right"], "moves": "lift", "grain": "x", "material": "slats", "levels": [2, 2]},
+  {"shape": "box", "size": ["w - 0.012", "(h - 0.085) / 8", 0.006], "at": [0, "0.04 + (h - 0.085) / 8 * i", "zs"], "count": 8, "hide": ["top", "bottom", "left", "right"], "moves": "lift", "material": "shadow_gap", "levels": [2, 2]},
   {"shape": "box", "size": ["w - 0.01", 0.02, "2 * hb"], "at": [0, 0.004, "zs"], "count": "ns", "when": "i == 0", "round": 0.003, "moves": "lift", "grain": "x", "material": "rail", "levels": [0, 2]},
   {"shape": "box", "size": ["w", 0.042, 0.052], "at": [0, "h - 0.042", -0.008], "round": 0.002, "grain": "x", "material": "rail", "levels": [0, 2]},
   {"shape": "box", "size": ["w - 0.02", 0.004, 0.02], "at": [0, "h - 0.0435", "zs"], "hide": ["top"], "material": "shadow_gap", "levels": [0, 0]},

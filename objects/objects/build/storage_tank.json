@@ -1,6 +1,6 @@
 {
  "id": "storage_tank",
- "name": {"pt": "Tanque", "en": "Storage tank"},
+ "name": {"pt": "Tanque de armazenamento", "en": "Storage tank"},
  "group": "build.lot_special",
  "place": "ground",
  "source": "Medidas de mercado: tanque cilíndrico horizontal de 5 a 60 m3 com 1,60 a 2,60 m de diâmetro sobre dois ou mais berços, ou vertical de 2,00 a 12,00 m; bacia de contenção com a altura para todo o volume (ABNT NBR 17505), boca de visita de 60 cm, respiro, escada e guarda-corpo de 1,10 m",

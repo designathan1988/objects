@@ -1,0 +1,42 @@
+{
+ "trench_shield": {
+  "shot": {
+   "raise": 46
+  }
+ },
+ "steel_plate": {
+  "shot": {
+   "raise": 24
+  }
+ },
+ "portable_toilet": {
+  "shot": {
+   "open": {
+    "door": 0.75
+   },
+   "azimuth": 24,
+   "raise": 10
+  }
+ },
+ "work_light": {
+  "shot": {
+   "on": true,
+   "raise": 10
+  }
+ },
+ "pipe_pile": {
+  "shot": {
+   "azimuth": 48
+  }
+ },
+ "debris_pile": {
+  "shot": {
+   "raise": 22
+  }
+ },
+ "ruin_wall": {
+  "shot": {
+   "raise": 14
+  }
+ }
+}

@@ -3815,7 +3815,7 @@
   {
    "id": "storage_tank",
    "name": {
-    "pt": "Tanque",
+    "pt": "Tanque de armazenamento",
     "en": "Storage tank"
    },
    "group": "build.lot_special",
@@ -5905,7 +5905,7 @@
   {
    "id": "art_easel",
    "name": {
-    "pt": "Cavalete",
+    "pt": "Cavalete de pintura",
     "en": "Art easel"
    },
    "group": "interior.school",
@@ -10303,6 +10303,28 @@
    "picture": "objects/pictures/breakwater.png"
   },
   {
+   "id": "buoy",
+   "name": {
+    "pt": "Boia",
+    "en": "Navigation buoy"
+   },
+   "group": "city.waterfront",
+   "place": "ground",
+   "path": "objects/objects/city/buoy.json",
+   "picture": "objects/pictures/buoy.png"
+  },
+  {
+   "id": "container_stack",
+   "name": {
+    "pt": "Pilha de contêineres",
+    "en": "Container stack"
+   },
+   "group": "city.waterfront",
+   "place": "ground",
+   "path": "objects/objects/city/container_stack.json",
+   "picture": "objects/pictures/container_stack.png"
+  },
+  {
    "id": "dock_wall",
    "name": {
     "pt": "Cais",
@@ -10314,6 +10336,39 @@
    "picture": "objects/pictures/dock_wall.png"
   },
   {
+   "id": "floating_dock",
+   "name": {
+    "pt": "Flutuante",
+    "en": "Floating dock"
+   },
+   "group": "city.waterfront",
+   "place": "ground",
+   "path": "objects/objects/city/floating_dock.json",
+   "picture": "objects/pictures/floating_dock.png"
+  },
+  {
+   "id": "lighthouse",
+   "name": {
+    "pt": "Farol costeiro",
+    "en": "Lighthouse"
+   },
+   "group": "city.waterfront",
+   "place": "ground",
+   "path": "objects/objects/city/lighthouse.json",
+   "picture": "objects/pictures/lighthouse.png"
+  },
+  {
+   "id": "mooring_bollard",
+   "name": {
+    "pt": "Cabeço de amarração",
+    "en": "Mooring bollard"
+   },
+   "group": "city.waterfront",
+   "place": "ground",
+   "path": "objects/objects/city/mooring_bollard.json",
+   "picture": "objects/pictures/mooring_bollard.png"
+  },
+  {
    "id": "pier_wood",
    "name": {
     "pt": "Píer",
@@ -10323,6 +10378,17 @@
    "place": "run",
    "path": "objects/objects/city/pier_wood.json",
    "picture": "objects/pictures/pier_wood.png"
+  },
+  {
+   "id": "port_crane",
+   "name": {
+    "pt": "Portêiner",
+    "en": "Ship-to-shore crane"
+   },
+   "group": "city.waterfront",
+   "place": "ground",
+   "path": "objects/objects/city/port_crane.json",
+   "picture": "objects/pictures/port_crane.png"
   },
   {
    "id": "airport_sign",
@@ -10490,6 +10556,17 @@
    "picture": "objects/pictures/hay_bale.png"
   },
   {
+   "id": "irrigation_pivot",
+   "name": {
+    "pt": "Pivô de irrigação",
+    "en": "Centre pivot"
+   },
+   "group": "city.farm",
+   "place": "ground",
+   "path": "objects/objects/city/irrigation_pivot.json",
+   "picture": "objects/pictures/irrigation_pivot.png"
+  },
+  {
    "id": "pigsty",
    "name": {
     "pt": "Chiqueiro",
@@ -10510,6 +10587,17 @@
    "place": "ground",
    "path": "objects/objects/city/stable.json",
    "picture": "objects/pictures/stable.png"
+  },
+  {
+   "id": "windmill",
+   "name": {
+    "pt": "Cata-vento",
+    "en": "Windmill"
+   },
+   "group": "city.farm",
+   "place": "ground",
+   "path": "objects/objects/city/windmill.json",
+   "picture": "objects/pictures/windmill.png"
   },
   {
    "id": "bonsai",

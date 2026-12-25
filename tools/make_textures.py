@@ -202,7 +202,7 @@ ambient("RoofingTiles001", "scales", contrast=0.6, even=0.8, hue=0.4)
 ambient("ThatchedRoof001A", "thatch", contrast=1.1, even=0.7)
 ambient("PavingStones070", "cobble", contrast=0.8, even=0.6, hue=0.8)
 ambient("PavingStones147", "mosaic", contrast=1.0, even=0.8, hue=0.6)
-ambient("PavingStones092", "paver", contrast=0.8, even=0.6)
+ambient("PavingStones092", "paver", contrast=0.8, even=0.6, hue=0.3)  # with all its hue the joints turned green
 ambient("Bark012", "bark", contrast=0.9, even=0.7, upright=True)
 ambient("OfficeCeiling001", "ceiling_tile", contrast=1.0, even=0.9)
 ambient("Moss002", "moss", contrast=0.8, even=0.8, hue=0.8)

@@ -1,0 +1,83 @@
+{
+ "id": "windmill",
+ "name": {"pt": "Cata-vento", "en": "Windmill"},
+ "group": "city.farm",
+ "place": "ground",
+ "source": "Medidas de mercado: cata-vento de bombear água com roda de 1,80 a 4,30 m e 18 a 24 pás inclinadas, torre treliçada de 6 a 15 m com base de 1/5 da altura, cauda de comprimento igual ao raio, haste até a bomba do poço",
+ "box": ["max(2 * rw, 2 * foot_ + 0.3)", "h", "dd"],
+ "below": 0.01,
+ "over": 0.12,
+ "loose": true,
+ "params": [
+  {"id": "wheel", "name": {"pt": "Diâmetro da roda", "en": "Wheel diameter"}, "type": "length", "unit": "m", "min": 1.6, "max": 4.4, "step": 0.001, "default": 2.6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura total", "en": "Total height"}, "type": "length", "unit": "m", "min": 5, "max": 15, "step": 0.001, "default": 9, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "base", "name": {"pt": "Largura da base", "en": "Base width"}, "type": "length", "unit": "m", "min": 1.1, "max": 3.4, "step": 0.001, "default": 1.8, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "blades", "name": {"pt": "Pás", "en": "Blades"}, "type": "count", "unit": "count", "min": 12, "max": 30, "step": 1, "default": 18},
+  {"id": "deck", "name": {"pt": "Plataforma no topo", "en": "Platform at the top"}, "type": "switch", "default": true},
+  {"id": "tank", "name": {"pt": "Tanque de água ao pé", "en": "Water tank at its foot"}, "type": "switch", "default": true},
+  {"id": "metal", "name": {"pt": "Torre e roda", "en": "Tower and wheel"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised"},
+  {"id": "tail_m", "name": {"pt": "Cauda", "en": "Tail"}, "type": "material", "kinds": ["paint", "metal"], "default": "safety_red"}
+ ],
+ "let": [
+  {"id": "rw", "is": "wheel / 2"},
+  {"id": "foot_", "is": "base / 2 - 0.2"},
+  {"id": "yh", "is": "h - rw - 0.02"},
+  {"id": "yt", "is": "yh - 0.24"},
+  {"id": "tl", "is": "rw * 0.95"},
+  {"id": "tw_", "is": "rw * 0.62"},
+  {"id": "tv", "is": "rw * 0.5"},
+  {"id": "rt_", "is": "clamp(base * 0.42, 0.55, 1.1)"},
+  {"id": "front_", "is": "tank ? foot_ + 0.4 + 2 * rt_ : max(0.6, foot_ + 0.2)"},
+  {"id": "back_", "is": "max(foot_ + 0.2, 0.2 + tl + tw_ * 1.12 - 0.12)"},
+  {"id": "dd", "is": "front_ + back_"},
+  {"id": "zo", "is": "(back_ - front_) / 2"},
+  {"id": "zw", "is": "zo + 0.46"},
+  {"id": "bw", "is": "2 * 3.1416 * rw / blades * 0.92"},
+  {"id": "levels_", "is": "clamp(round((yt - 0.15) / 1.35), 3, 9)"},
+  {"id": "rungs", "is": "round((yt - 0.7) / 0.32)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": [0.4, 0.16, 0.4], "at": ["(i % 2 == 0 ? -1 : 1) * foot_", 0, "zo + (i < 2 ? 1 : -1) * foot_"], "count": 4, "round": 0.015, "material": "concrete_fair", "levels": [0, 2]},
+  {"shape": "tube", "path": [["foot_", 0.15, "foot_"], [0.14, "yt", 0.14]], "at": [0, 0, "zo"], "radius": 0.032, "section": "square", "count": 4, "turn": [0, "i * 90", 0], "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "ya", "is": "0.15 + (yt - 0.15) * (floor(i / 4) + 1) / levels_"}], "path": [["-(lerp(foot_, 0.14, (ya) / yt))", "ya", "lerp(foot_, 0.14, (ya) / yt)"], ["lerp(foot_, 0.14, (ya) / yt)", "ya", "lerp(foot_, 0.14, (ya) / yt)"]], "at": [0, 0, "zo"], "radius": 0.02, "section": "square", "count": "4 * levels_", "turn": [0, "((i) % 4) * 90", 0], "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "ya", "is": "0.15 + (yt - 0.15) * floor(i / 4) / levels_"}, {"id": "yb", "is": "0.15 + (yt - 0.15) * (floor(i / 4) + 1) / levels_"}], "path": [["-1 * (lerp(foot_, 0.14, (ya) / yt))", "ya", "(lerp(foot_, 0.14, (ya) / yt)) + 0.012"], ["1 * (lerp(foot_, 0.14, (yb) / yt))", "yb", "(lerp(foot_, 0.14, (yb) / yt)) + 0.012"]], "at": [0, 0, "zo"], "radius": 0.0085, "section": "square", "count": "4 * levels_", "turn": [0, "((i) % 4) * 90", 0], "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "ya", "is": "0.15 + (yt - 0.15) * floor(i / 4) / levels_"}, {"id": "yb", "is": "0.15 + (yt - 0.15) * (floor(i / 4) + 1) / levels_"}], "path": [["1 * (lerp(foot_, 0.14, (ya) / yt))", "ya", "(lerp(foot_, 0.14, (ya) / yt)) + -0.012"], ["-1 * (lerp(foot_, 0.14, (yb) / yt))", "yb", "(lerp(foot_, 0.14, (yb) / yt)) + -0.012"]], "at": [0, 0, "zo"], "radius": 0.0085, "section": "square", "count": "4 * levels_", "turn": [0, "((i) % 4) * 90", 0], "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "yr_", "is": "0.5 + (yt - 0.7) * i / rungs"}], "path": [["-0.17", 0, 0], [0.17, 0, 0]], "at": ["lerp(foot_, 0.14, (yr_) / yt) - 0.02", "yr_", "zo + 0"], "radius": 0.012, "section": "square", "count": "rungs + 1", "turn": [0, 90, 0], "material": "metal", "levels": [0, 0]},
+  {"shape": "tube", "path": [["lerp(foot_, 0.14, (0.3) / yt) - 0.02", 0.3, 0], ["0.12", "yt", 0]], "at": [0, 0, "zo + (i % 2 == 0 ? -1 : 1) * 0.17"], "radius": 0.014, "section": "square", "count": 2, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [1.2, 0.035, 0.16], "at": [0, "yt - 0.75", "zo - 0.51 + 0.17 * i"], "count": "7", "when": "(abs(i - 3) > 1.5) && (deck)", "round": 0.003, "grain": "x", "material": "weathered", "levels": [0, 1]},
+  {"shape": "box", "size": ["0.42", 0.035, 0.5], "at": ["(i % 2 == 0 ? -1 : 1) * 0.39", "yt - 0.75", "zo"], "count": 2, "round": 0.003, "material": "weathered", "levels": [0, 1], "when": "deck"},
+  {"shape": "box", "size": [0.05, 0.07, 1.2], "at": ["(i % 2 == 0 ? -1 : 1) * 0.45", "yt - 0.821", "zo"], "count": 2, "material": "weathered", "levels": [0, 1], "when": "deck"},
+  {"shape": "cyl", "size": [0.05, 0.3, 0.05], "at": [0, "yt - 0.06", "zo"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.2, 0.26, 0.42], "at": [0, "yh - 0.13", "zo"], "round": 0.03, "moves": "head", "material": "metal", "levels": [0, 2]},
+  {"shape": "lathe", "points": [[0.1, 0], [0.09, 0.09], [0, 0.13]], "at": [0, "yh + 0.125", "zo"], "moves": "head", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [[0, 0, 0], [0, 0, "zw - zo + 0.06"]], "at": [0, "yh", "zo"], "radius": 0.03, "moves": "head", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, "(i == 0 ? -0.08 : 0.1)", 0], [0, "(i == 0 ? -0.03 : 0.12)", "-tl"]], "at": [0, "yh", "zo - 0.2"], "radius": 0.022, "section": "square", "count": 2, "moves": "head", "material": "metal", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.006], "points": [[0, "-tv * 0.42"], ["tw_", "-tv * 0.7", 0.03], ["tw_ * 1.12", 0, 0.03], ["tw_", "tv * 0.7", 0.03], [0, "tv * 0.42"]], "at": [0, "yh + 0.05", "zo - 0.2 - tl + 0.12"], "turn": [0, 90, 0], "moves": "head", "material": "tail_m", "levels": [0, 2]},
+  {"shape": "box", "size": [0.0085, "tv * 0.13", "tw_ * 0.8"], "at": [0, "yh + 0.05 - tv * 0.065", "zo - 0.2 - tl + 0.12 - tw_ * 0.5"], "moves": "head", "hide": ["top", "bottom", "front", "back"], "material": "painted_white", "levels": [0, 2]},
+  {"shape": "sheet", "size": [0.0025], "points": [["rw * 0.4", 0, "-bw * 0.27"], ["rw * 0.4", 0, "bw * 0.27"], ["rw - 0.02", 0, "bw * 0.52"], ["rw - 0.02", 0, "-bw * 0.52"]], "at": [0, "yh", "zw"], "sag": "bw * 0.13", "count": "blades", "turn": [58, 0, "i * 360 / blades"], "moves": "wheel", "material": "metal", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["rw * 0.86 - 0.014", -0.004], ["rw * 0.86 + 0.014", -0.004], ["rw * 0.86 + 0.014", 0.004], ["rw * 0.86 - 0.014", 0.004], ["rw * 0.86 - 0.014", -0.004]], "at": [0, "yh", "zw - 0.05"], "turn": [90, 0, 0], "moves": "wheel", "material": "metal", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["rw * 0.48 - 0.014", -0.004], ["rw * 0.48 + 0.014", -0.004], ["rw * 0.48 + 0.014", 0.004], ["rw * 0.48 - 0.014", 0.004], ["rw * 0.48 - 0.014", -0.004]], "at": [0, "yh", "zw - 0.05"], "turn": [90, 0, 0], "moves": "wheel", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [[0, 0.06, "-0.02"], [0, "rw * 0.87", 0]], "at": [0, "yh", "zw - 0.062"], "radius": 0.012, "section": "square", "count": 6, "turn": [0, 0, "i * 60"], "moves": "wheel", "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.09, 0.2, 0.09], "at": [0, "yh - 0.1", "zw - 0.04"], "turn": [90, 0, 0], "round": 0.01, "moves": "wheel", "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.014, "yt - 1.2", 0.014], "at": [0, 1.2, "zo"], "material": "weathered", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.05, 0.8, 0.05], "at": [0, 0.42, "zo"], "round": 0.01, "material": "machine_green", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.13, 0.03, 0.13], "at": [0, 0.4, "zo"], "round": 0.005, "material": "machine_green", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.1, 0.42, 0.1], "at": [0, 0, "zo"], "material": "machine_green", "levels": [0, 2]},
+  {"shape": "box", "size": [0.7, 0.1, 0.7], "at": [0, 0, "zo"], "round": 0.012, "material": "concrete_fair", "levels": [0, 1]},
+  {"shape": "tube", "path": [[0, 0.85, 0], [0, 0.85, "tank ? foot_ + 0.75 : 0.5"], [0, 0.76, "tank ? foot_ + 0.75 : 0.5"]], "at": [0, 0, "zo"], "radius": 0.03, "bend": 0.05, "material": "metal", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["rt_", 0], ["rt_ + 0.02", 0.03], ["rt_ + 0.02", 0.54], ["rt_ + 0.045", 0.56], ["rt_ + 0.02", 0.58], ["rt_ - 0.01", 0.58], ["rt_ - 0.01", 0.05], [0, 0.05]], "at": [0, 0.0, "zo + foot_ + 0.3 + rt_"], "material": "metal", "levels": [0, 2], "when": "tank"},
+  {"shape": "cyl", "size": ["rt_ - 0.011", 0.02, "rt_ - 0.011"], "at": [0, 0.44, "zo + foot_ + 0.3 + rt_"], "material": "water", "levels": [0, 2], "when": "tank"},
+  {"shape": "lathe", "points": [["(rt_ + 0.022) - (0.012)", "-(0.012)"], ["(rt_ + 0.022) + (0.012)", "-(0.012)"], ["(rt_ + 0.022) + (0.012)", 0.012], ["(rt_ + 0.022) - (0.012)", 0.012], ["(rt_ + 0.022) - (0.012)", "-(0.012)"]], "at": [0, 0.28, "zo + foot_ + 0.3 + rt_"], "material": "metal", "levels": [0, 1], "when": "tank"}
+ ],
+ "moving": [
+  {"id": "head", "name": {"pt": "Cabeça e cauda", "en": "Head and tail"}, "kind": "hinge", "axis": [0, 1, 0], "at": [0, 0, "zo"], "open": 70, "seconds": 6, "say": {"pt": ["Virar com o vento", "Voltar"], "en": ["Turn to the wind", "Turn back"]}},
+  {"id": "wheel", "name": {"pt": "Roda", "en": "Wheel"}, "kind": "hinge", "axis": [0, 0, -1], "at": [0, "yh", "zw"], "open": 360, "seconds": 3.5, "loop": true, "on": "head"}
+ ],
+ "anchors": [
+  {"id": "spout", "kind": "water", "at": [0, 0.7, "zo + front_ - 0.5"], "face": 180}
+ ],
+ "facts": [
+  {"id": "flow", "name": {"pt": "Vazão com vento de 15 km/h, cerca de", "en": "Flow in a 15 km/h wind, about"}, "is": "round(rw * rw * 900)", "unit": "L/h"},
+  {"id": "hub", "name": {"pt": "Altura do eixo", "en": "Hub height"}, "is": "yh", "unit": "m"}
+ ]
+}
