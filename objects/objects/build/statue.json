@@ -1,0 +1,72 @@
+{
+ "id": "statue",
+ "name": {"pt": "Estátua", "en": "Statue"},
+ "group": "build.lot_leisure",
+ "place": "ground",
+ "source": "Medidas de mercado: peças de jardim de 60 cm a 1,60 m sobre pedestal de 40 cm a 1,00 m; formas próprias, sem modelo de obra existente",
+ "box": ["max(pw + 0.1, reach)", "h", "max(pw + 0.1, reach)"],
+ "over": 0.05,
+ "loose": true,
+ "params": [
+  {"id": "pw", "name": {"pt": "Largura do pedestal", "en": "Plinth width"}, "type": "length", "unit": "m", "min": 0.3, "max": 1.2, "step": 0.001, "default": 0.5, "handle": {"axis": "r", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura total", "en": "Overall height"}, "type": "length", "unit": "m", "min": 0.8, "max": 4, "step": 0.001, "default": 1.8, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "ph", "name": {"pt": "Altura do pedestal", "en": "Plinth height"}, "type": "length", "unit": "m", "min": 0.3, "max": 1.6, "step": 0.001, "default": 0.7, "handle": {"axis": "y", "still": "floor", "at": [0, 0, 0]}},
+  {"id": "form", "name": {"pt": "Peça", "en": "Piece"}, "type": "choice", "default": "rings", "options": [{"id": "rings", "name": {"pt": "Anéis entrelaçados", "en": "Interlocked rings"}}, {"id": "ribbon", "name": {"pt": "Fita torcida", "en": "Twisted ribbon"}}, {"id": "sphere", "name": {"pt": "Esfera", "en": "Sphere"}}, {"id": "obelisk", "name": {"pt": "Obelisco", "en": "Obelisk"}}, {"id": "urn", "name": {"pt": "Urna", "en": "Urn"}}, {"id": "owl", "name": {"pt": "Coruja", "en": "Owl"}}]},
+  {"id": "hoops", "name": {"pt": "Anéis", "en": "Rings"}, "type": "count", "unit": "count", "min": 2, "max": 7, "step": 1, "default": 4, "when": "form == 0"},
+  {"id": "twist", "name": {"pt": "Torção", "en": "Twist"}, "type": "angle", "unit": "deg", "min": 0, "max": 720, "step": 15, "default": 270, "when": "form == 1"},
+  {"id": "art", "name": {"pt": "Peça", "en": "Piece"}, "type": "material", "kinds": ["metal", "stone", "wood", "paint", "clay"], "default": "brass"},
+  {"id": "stone", "name": {"pt": "Pedestal", "en": "Plinth"}, "type": "material", "kinds": ["stone", "masonry"], "default": "granite_grey"}
+ ],
+ "let": [
+  {"id": "ra", "is": "form == 2 ? min((h - min(ph, h - 0.35)) / 2 - 0.02, pw * 0.7) : min((h - min(ph, h - 0.35)) * 0.36, pw * 0.66)"},
+  {"id": "pe", "is": "form == 2 ? h - 2 * ra - 0.03 : max(min(ph, h - 0.35), form > 3 ? h - 3.5 * ra : 0)"},
+  {"id": "tall", "is": "h - pe"},
+  {"id": "rt", "is": "clamp(tall * 0.016, 0.009, 0.03)"},
+  {"id": "foot", "is": "tall * 0.16"},
+  {"id": "big", "is": "(tall - foot - 0.05 - rt) / 2"},
+  {"id": "yc", "is": "h - big - rt - 0.045"},
+  {"id": "bands", "is": "max(4, ceil(twist / 24))"},
+  {"id": "wide", "is": "min(pw * 0.42, tall * 0.18)"},
+  {"id": "by", "is": "pe + 0.1 * tall - 0.004"},
+  {"id": "bird_", "is": "0.9 * tall"},
+  {"id": "reach", "is": "form == 0 ? 2 * (big + rt) : form == 2 ? 2 * ra : form == 4 ? 2.7 * ra : form == 5 ? 2.1 * ra : 0"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["pw + 0.1", 0.06, "pw + 0.1"], "at": [0, 0, 0], "round": 0.008, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["pw + 0.05", 0.035, "pw + 0.05"], "at": [0, 0.06, 0], "round": 0.01, "material": "stone", "levels": [0, 1]},
+  {"shape": "box", "size": ["pw", "pe - 0.165", "pw"], "at": [0, 0.095, 0], "round": 0.006, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["pw + 0.045", 0.025, "pw + 0.045"], "at": [0, "pe - 0.07", 0], "round": 0.008, "material": "stone", "levels": [0, 1]},
+  {"shape": "box", "size": ["pw + 0.08", 0.045, "pw + 0.08"], "at": [0, "pe - 0.045", 0], "round": 0.01, "material": "stone", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["rt * 3.2", 0.02, "rt * 3.2"], "at": [0, "pe", 0], "round": 0.004, "material": "art", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "cyl", "size": ["rt * 1.5", "foot - 0.02", "rt * 1.1"], "at": [0, "pe + 0.02", 0], "material": "art", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "lathe", "points": [["(big - 2.04 * rt * i) + cos(0) * rt", "sin(0) * rt"], ["(big - 2.04 * rt * i) + cos(36) * rt", "sin(36) * rt"], ["(big - 2.04 * rt * i) + cos(72) * rt", "sin(72) * rt"], ["(big - 2.04 * rt * i) + cos(108) * rt", "sin(108) * rt"], ["(big - 2.04 * rt * i) + cos(144) * rt", "sin(144) * rt"], ["(big - 2.04 * rt * i) + cos(180) * rt", "sin(180) * rt"], ["(big - 2.04 * rt * i) + cos(216) * rt", "sin(216) * rt"], ["(big - 2.04 * rt * i) + cos(252) * rt", "sin(252) * rt"], ["(big - 2.04 * rt * i) + cos(288) * rt", "sin(288) * rt"], ["(big - 2.04 * rt * i) + cos(324) * rt", "sin(324) * rt"], ["(big - 2.04 * rt * i) + cos(360) * rt", "sin(360) * rt"]], "at": [0, "yc", 0], "count": "hoops - 1", "turn": [90, "180 * i / max(1, hoops - 1) + 20", 23], "material": "art", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "lathe", "points": [["big + cos(0) * rt", "sin(0) * rt"], ["big + cos(36) * rt", "sin(36) * rt"], ["big + cos(72) * rt", "sin(72) * rt"], ["big + cos(108) * rt", "sin(108) * rt"], ["big + cos(144) * rt", "sin(144) * rt"], ["big + cos(180) * rt", "sin(180) * rt"], ["big + cos(216) * rt", "sin(216) * rt"], ["big + cos(252) * rt", "sin(252) * rt"], ["big + cos(288) * rt", "sin(288) * rt"], ["big + cos(324) * rt", "sin(324) * rt"], ["big + cos(360) * rt", "sin(360) * rt"]], "at": [0, "yc", 0], "turn": [0, 0, 23], "material": "art", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "tube", "path": [["big * cos(0)", 0, "big * sin(0)"], ["big * cos(30)", 0, "big * sin(30)"], ["big * cos(60)", 0, "big * sin(60)"], ["big * cos(90)", 0, "big * sin(90)"], ["big * cos(120)", 0, "big * sin(120)"], ["big * cos(150)", 0, "big * sin(150)"], ["big * cos(180)", 0, "big * sin(180)"], ["big * cos(210)", 0, "big * sin(210)"], ["big * cos(240)", 0, "big * sin(240)"], ["big * cos(270)", 0, "big * sin(270)"], ["big * cos(300)", 0, "big * sin(300)"], ["big * cos(330)", 0, "big * sin(330)"], ["big * cos(0)", 0, "big * sin(0)"]], "at": [0, "yc", 0], "radius": "rt", "count": 3, "turn": ["i > 0 ? 90 : 0", "i * 90 + 20", 23], "material": "art", "levels": [2, 2], "when": "form == 0"},
+  {"shape": "tube", "path": [["(big + 0.05) * sin(23)", "-(big + 0.05) * cos(23)", 0], ["-(big + 0.05) * sin(23)", "(big + 0.05) * cos(23)", 0]], "at": [0, "yc", 0], "radius": "rt * 0.55", "material": "art", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "ball", "size": ["rt * 2.6"], "at": [0, "yc", 0], "material": "art", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "sheet", "size": ["0.03 + 0.012 * tall"], "points": [["-1 * wide * (0.62 + 0.38 * sin(180 * (i) / bands)) * cos((i) * twist / bands)", "tall * (i) / bands", "-1 * wide * (0.62 + 0.38 * sin(180 * (i) / bands)) * sin((i) * twist / bands)"], ["1 * wide * (0.62 + 0.38 * sin(180 * (i) / bands)) * cos((i) * twist / bands)", "tall * (i) / bands", "1 * wide * (0.62 + 0.38 * sin(180 * (i) / bands)) * sin((i) * twist / bands)"], ["1 * wide * (0.62 + 0.38 * sin(180 * (i + 1) / bands)) * cos((i + 1) * twist / bands)", "tall * (i + 1) / bands", "1 * wide * (0.62 + 0.38 * sin(180 * (i + 1) / bands)) * sin((i + 1) * twist / bands)"], ["-1 * wide * (0.62 + 0.38 * sin(180 * (i + 1) / bands)) * cos((i + 1) * twist / bands)", "tall * (i + 1) / bands", "-1 * wide * (0.62 + 0.38 * sin(180 * (i + 1) / bands)) * sin((i + 1) * twist / bands)"]], "at": [0, "pe", 0], "sag": 0, "count": "bands", "material": "art", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "cyl", "size": ["ra * 0.42", 0.05, "ra * 0.34"], "at": [0, "pe", 0], "round": 0.006, "material": "art", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "lathe", "points": [[0, "-ra", 0, "ra"], [0, "ra"]], "at": [0, "h - ra", 0], "material": "art", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "box", "size": ["wide * 2 + 0.05", 0.04, "wide * 2 + 0.05"], "at": [0, "pe", 0], "round": 0.006, "material": "art", "levels": [0, 2], "when": "form == 3"},
+  {"shape": "box", "size": ["wide * 2", "tall - 0.04 - wide * 1.3", "wide * 2"], "at": [0, "pe + 0.04", 0], "turn": [180, 0, 0], "taper": 0.7, "round": 0.004, "grain": "y", "material": "art", "levels": [0, 2], "when": "form == 3"},
+  {"shape": "box", "size": ["wide * 1.4", "wide * 1.3", "wide * 1.4"], "at": [0, "h - wide * 1.3", 0], "turn": [180, 0, 0], "taper": 0.02, "grain": "y", "material": "art", "levels": [0, 2], "when": "form == 3"},
+  {"shape": "lathe", "points": [["ra * 0.62", 0], ["ra * 0.62", "0.05 * tall"], ["ra * 0.3", "0.09 * tall", 0, "-0.02 * tall"], ["ra * 0.2", "0.17 * tall"], ["ra * 0.28", "0.2 * tall", 0, "0.006 * tall"], ["ra * 0.28", "0.225 * tall"], ["ra * 0.96", "0.55 * tall", 0, "ra * 0.16"], ["ra * 0.92", "0.66 * tall", 0, "ra * 0.05"], ["ra * 0.6", "0.75 * tall", 0, "-ra * 0.06"], ["ra * 0.78", "0.82 * tall", 0, "-ra * 0.05"], ["ra * 0.8", "0.845 * tall"], ["ra * 0.6", "0.86 * tall"], ["ra * 0.16", "0.945 * tall", 0, "ra * 0.1"], ["ra * 0.14", "0.955 * tall"], [0, "tall", 0, "0.022 * tall"]], "at": [0, "pe", 0], "material": "art", "levels": [0, 1], "when": "form == 4"},
+  {"shape": "lathe", "points": [["ra * 0.6", 0], ["ra * 0.24", "0.2 * tall"], ["ra", "0.6 * tall"], ["ra * 0.8", "0.84 * tall"], [0, "tall"]], "at": [0, "pe", 0], "material": "art", "levels": [2, 2], "when": "form == 4"},
+  {"shape": "tube", "path": [["ra * 0.88", "0.6 * tall", 0], ["ra * 1.24", "0.66 * tall", 0], ["ra * 1.14", "0.8 * tall", 0], ["ra * 0.72", "0.8 * tall", 0]], "at": [0, "pe", 0], "radius": "max(0.008, ra * 0.07)", "bend": "ra * 0.18", "count": 2, "turn": [0, "180 * i", 0], "material": "art", "levels": [0, 1], "when": "form == 4"},
+  {"shape": "cyl", "size": ["ra * 0.72", "0.1 * tall", "ra * 0.72"], "at": [0, "pe", 0], "round": 0.008, "material": "stone", "levels": [0, 2], "when": "form == 5"},
+  {"shape": "lathe", "points": [["ra * 0.46", 0], ["ra * 0.92", "0.32 * bird_", 0, "ra * 0.1"], ["ra * 0.8", "0.66 * bird_", 0, "ra * 0.05"], ["ra * 0.84", "0.78 * bird_", 0, "ra * 0.05"], [0, "0.97 * bird_", 0, "ra * 0.24"]], "at": [0, "by", 0], "material": "art", "levels": [0, 1], "when": "form == 5"},
+  {"shape": "lathe", "points": [["ra * 0.5", 0], ["ra * 1.05", "0.35 * bird_"], ["ra * 0.95", "0.8 * bird_"], [0, "bird_"]], "at": [0, "by", 0], "material": "art", "levels": [2, 2], "when": "form == 5"},
+  {"shape": "puff", "size": ["ra * 0.34", "0.6 * bird_", "ra * 1.24"], "at": ["(i % 2 == 0 ? -1 : 1) * ra * 0.86", "by + 0.1 * bird_", "-ra * 0.12"], "count": 2, "round": "ra * 0.15", "crown": "ra * 0.05", "turn": [8, 0, "(i % 2 == 0 ? -1 : 1) * -5"], "material": "art", "levels": [0, 1], "when": "form == 5"},
+  {"shape": "cyl", "size": ["ra * 0.36", "ra * 0.12", "ra * 0.36"], "at": ["(i % 2 == 0 ? -1 : 1) * ra * 0.33", "by + 0.755 * bird_ - ra * 0.06", "ra * 0.76"], "count": 2, "turn": [82, "(i % 2 == 0 ? -1 : 1) * 16", 0], "round": "ra * 0.03", "material": "art", "levels": [0, 1], "when": "form == 5"},
+  {"shape": "ball", "size": ["ra * 0.17"], "at": ["(i % 2 == 0 ? -1 : 1) * ra * 0.345", "by + 0.757 * bird_", "ra * 0.79"], "count": 2, "material": "stone", "levels": [0, 1], "when": "form == 5"},
+  {"shape": "cyl", "size": ["ra * 0.13", "ra * 0.34", "ra * 0.012"], "at": [0, "by + 0.68 * bird_ - ra * 0.17", "ra * 0.92"], "turn": [158, 0, 0], "material": "art", "levels": [0, 1], "when": "form == 5"},
+  {"shape": "cyl", "size": ["ra * 0.17", "ra * 0.46", "ra * 0.015"], "at": ["(i % 2 == 0 ? -1 : 1) * ra * 0.44", "by + 0.88 * bird_ - ra * 0.16", "ra * 0.16"], "count": 2, "turn": [8, 0, "(i % 2 == 0 ? -1 : 1) * -20"], "material": "art", "levels": [0, 1], "when": "form == 5"},
+  {"shape": "lathe", "points": [["ra * 0.14", 0], ["ra * 0.2", "ra * 0.06"], [0, "ra * 0.2"]], "at": ["(i % 2 == 0 ? -1 : 1) * ra * 0.26 + (floor(i / 2) - 1) * ra * 0.13", "by - ra * 0.03", "ra * 0.62"], "count": 6, "material": "art", "levels": [0, 0], "when": "form == 5"}
+ ],
+ "anchors": [
+  {"id": "look", "kind": "stand", "at": [0, 0, "max(pw / 2 + 0.05, reach / 2) + 0.9"], "face": 180}
+ ],
+ "facts": [
+  {"id": "piece", "name": {"pt": "Altura da peça", "en": "Height of the piece"}, "is": "tall", "unit": "m"}
+ ]
+}

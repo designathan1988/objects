@@ -1,0 +1,57 @@
+{
+ "id": "hammock",
+ "name": {"pt": "Rede", "en": "Hammock"},
+ "group": "build.lot_leisure",
+ "place": "ground",
+ "source": "Medidas de mercado: rede de casal com pano de 2,40 x 1,60 m, 3,60 a 4,20 m entre ganchos, ganchos a 1,60-1,80 m em postes ou 1,20-1,40 m em suporte, pano a 40-50 cm do chão, varandas de 15 a 20 cm",
+ "box": ["w", "h", "deep"],
+ "clear": {"front": 0.5, "back": 0.5},
+ "over": 0.24,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 2.6, "max": 5, "step": 0.001, "default": 3.5, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Largura do pano", "en": "Cloth width"}, "type": "length", "unit": "m", "min": 0.8, "max": 1.6, "step": 0.001, "default": 1.15, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura dos ganchos", "en": "Hook height"}, "type": "length", "unit": "m", "min": 1.1, "max": 2.2, "step": 0.001, "default": 1.35, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "low", "name": {"pt": "Altura do pano no meio", "en": "Cloth height at the middle"}, "type": "length", "unit": "m", "min": 0.3, "max": 0.75, "step": 0.01, "default": 0.45},
+  {"id": "stand", "name": {"pt": "Suporte", "en": "Stand"}, "type": "choice", "default": "arc", "options": [{"id": "arc", "name": {"pt": "Arco de madeira", "en": "Timber arc"}}, {"id": "steel", "name": {"pt": "Tubo de aço", "en": "Steel tube"}}, {"id": "posts", "name": {"pt": "Dois mourões", "en": "Two posts"}}]},
+  {"id": "weave", "name": {"pt": "Listras", "en": "Stripes"}, "type": "choice", "default": "broad", "options": [{"id": "broad", "name": {"pt": "Largas", "en": "Broad"}}, {"id": "fine", "name": {"pt": "Alternadas", "en": "Alternate"}}, {"id": "none", "name": {"pt": "Pano liso", "en": "Plain"}}]},
+  {"id": "fringe", "name": {"pt": "Varandas com franja", "en": "Fringed sides"}, "type": "switch", "default": true},
+  {"id": "cloth", "name": {"pt": "Pano", "en": "Cloth"}, "type": "material", "kinds": ["fabric"], "default": "cloth_cream"},
+  {"id": "band", "name": {"pt": "Listras", "en": "Stripes"}, "type": "material", "kinds": ["fabric"], "default": "cloth_terracotta", "when": "weave < 2"},
+  {"id": "body", "name": {"pt": "Suporte", "en": "Stand"}, "type": "material", "kinds": ["wood", "metal", "paint"], "default": "walnut_warm"}
+ ],
+ "let": [
+  {"id": "deep", "is": "max(d, stand == 2 ? 0 : 1)"},
+  {"id": "span_", "is": "w / 2 - (stand == 2 ? 0.2 : 0.06)"},
+  {"id": "hook", "is": "stand == 1 ? h - 0.05 : h - 0.04"},
+  {"id": "reach", "is": "span_ - 0.42"},
+  {"id": "along", "is": "round(reach * 2 / 0.13)"},
+  {"id": "across", "is": "7"}
+ ],
+ "parts": [
+  {"shape": "tube", "path": [["span_ * -1", "0.108 + (h - 0.12) * 1.0000", 0], ["span_ * -0.93", "0.108 + (h - 0.12) * 0.8265", 0], ["span_ * -0.85", "0.108 + (h - 0.12) * 0.6451", 0], ["span_ * -0.76", "0.108 + (h - 0.12) * 0.4638", 0], ["span_ * -0.66", "0.108 + (h - 0.12) * 0.2921", 0], ["span_ * -0.55", "0.108 + (h - 0.12) * 0.1427", 0], ["span_ * -0.45", "0.108 + (h - 0.12) * 0.0475", 0], ["span_ * -0.34", "0.108 + (h - 0.12) * 0.0000", 0], ["span_ * 0.34", "0.108 + (h - 0.12) * 0.0000", 0], ["span_ * 0.45", "0.108 + (h - 0.12) * 0.0475", 0], ["span_ * 0.55", "0.108 + (h - 0.12) * 0.1427", 0], ["span_ * 0.66", "0.108 + (h - 0.12) * 0.2921", 0], ["span_ * 0.76", "0.108 + (h - 0.12) * 0.4638", 0], ["span_ * 0.85", "0.108 + (h - 0.12) * 0.6451", 0], ["span_ * 0.93", "0.108 + (h - 0.12) * 0.8265", 0], ["span_ * 1", "0.108 + (h - 0.12) * 1.0000", 0]], "at": [0, 0, 0], "radius": 0.036, "section": "flat", "thick": 0.07, "material": "body", "levels": [0, 2], "when": "stand == 0"},
+  {"shape": "box", "size": [0.09, 0.075, "deep - 0.02"], "at": ["(i % 2 == 0 ? -1 : 1) * span_ * 0.33", 0, 0], "count": 2, "round": 0.008, "grain": "z", "material": "body", "levels": [0, 2], "when": "stand == 0"},
+  {"shape": "cyl", "size": [0.014, 0.009, 0.014], "at": ["(i % 2 == 0 ? -1 : 1) * span_ * 0.33", 0.142, 0], "count": 2, "material": "steel_brushed", "levels": [0, 0], "when": "stand == 0"},
+  {"shape": "tube", "path": [["-span_", "h - 0.01", 0], ["-w * 0.31", 0.036, 0], ["w * 0.31", 0.036, 0], ["span_", "h - 0.01", 0]], "at": [0, 0, 0], "radius": 0.026, "bend": 0.2, "material": "body", "levels": [0, 2], "when": "stand == 1"},
+  {"shape": "tube", "path": [[0, 0.03, "-deep / 2 + 0.03"], [0, 0.03, "deep / 2 - 0.03"]], "at": ["(i % 2 == 0 ? -1 : 1) * w * 0.3", 0, 0], "radius": 0.022, "count": 2, "material": "body", "levels": [0, 2], "when": "stand == 1"},
+  {"shape": "cyl", "size": [0.027, 0.05, 0.027], "at": ["(i % 2 == 0 ? -1 : 1) * w * 0.3", 0.005, "(i < 2 ? 1 : -1) * (deep / 2 - 0.045)"], "count": 4, "turn": [90, 0, 0], "round": 0.004, "material": "rubber", "levels": [0, 0], "when": "stand == 1"},
+  {"shape": "cyl", "size": [0.075, "h + 0.22", 0.066], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.09)", 0, 0], "count": 2, "round": 0.008, "grain": "y", "material": "body", "levels": [0, 2], "when": "stand == 2"},
+  {"shape": "cyl", "size": [0.13, 0.05, 0.13], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.13)", 0, 0], "count": 2, "round": 0.012, "material": "concrete_fair", "levels": [0, 1], "when": "stand == 2"},
+  {"shape": "tube", "path": [[0, 0.0, 0], ["(i == 0 ? 1 : -1) * 0.05", 0.0, 0], ["(i == 0 ? 1 : -1) * 0.075", -0.022, 0], ["(i == 0 ? 1 : -1) * 0.05", -0.044, 0]], "at": ["(i % 2 == 0 ? -1 : 1) * (span_ + 0.03)", "hook + 0.022", 0], "radius": 0.006, "count": 2, "bend": 0.02, "material": "steel_brushed", "levels": [0, 0]},
+  {"shape": "sheet", "let": [{"id": "c", "is": "i % across"}, {"id": "g", "is": "floor(i / across)"}, {"id": "ua", "is": "-1 + 2 * g / along"}, {"id": "ub", "is": "-1 + 2 * (g + 1) / along"}, {"id": "va", "is": "-1 + 2 * c / across"}, {"id": "vb", "is": "-1 + 2 * (c + 1) / across"}], "size": [0.004], "points": [["reach * (ua)", "low + (hook - 0.02 - low) * pow(reach * abs(ua) / span_, 2) + (0.12 + 0.12 * cos(90 * (ua))) * (va) * (va) * min(1, d)", "d / 2 * (0.34 + 0.62 * pow(cos(90 * (ua)), 0.8)) * (va)"], ["reach * (ub)", "low + (hook - 0.02 - low) * pow(reach * abs(ub) / span_, 2) + (0.12 + 0.12 * cos(90 * (ub))) * (va) * (va) * min(1, d)", "d / 2 * (0.34 + 0.62 * pow(cos(90 * (ub)), 0.8)) * (va)"], ["reach * (ub)", "low + (hook - 0.02 - low) * pow(reach * abs(ub) / span_, 2) + (0.12 + 0.12 * cos(90 * (ub))) * (vb) * (vb) * min(1, d)", "d / 2 * (0.34 + 0.62 * pow(cos(90 * (ub)), 0.8)) * (vb)"], ["reach * (ua)", "low + (hook - 0.02 - low) * pow(reach * abs(ua) / span_, 2) + (0.12 + 0.12 * cos(90 * (ua))) * (vb) * (vb) * min(1, d)", "d / 2 * (0.34 + 0.62 * pow(cos(90 * (ua)), 0.8)) * (vb)"]], "at": [0, 0, 0], "flat": true, "count": "along * across", "pick": "weave == 2 ? 0 : weave == 1 ? c % 2 : (c == 1 || c == across - 2 || c == (across - 1) / 2 ? 1 : 0)", "moves": "net", "material": ["cloth", "band"], "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "v_", "is": "-1 + 2 * floor(i / 2) / 8"}], "path": [["(i % 2 == 0 ? -1 : 1) * (span_ - 0.02)", "hook - 0.02", 0], ["(i % 2 == 0 ? -1 : 1) * (reach * 0.5 + span_ * 0.5)", "(low + (hook - 0.02 - low) * pow(reach * abs(1) / span_, 2) + (0.12 + 0.12 * cos(90 * (1))) * (v_) * (v_) * min(1, d) + hook - 0.02) / 2 - 0.02", "d / 2 * (0.34 + 0.62 * pow(cos(90 * (1)), 0.8)) * v_ * 0.62"], ["(i % 2 == 0 ? -1 : 1) * (reach - 0.012)", "low + (hook - 0.02 - low) * pow(reach * abs(1) / span_, 2) + (0.12 + 0.12 * cos(90 * (1))) * (v_) * (v_) * min(1, d)", "d / 2 * (0.34 + 0.62 * pow(cos(90 * (1)), 0.8)) * v_ * 0.98"]], "at": [0, 0, 0], "radius": "0.0045", "count": 18, "moves": "net", "material": "rope_sisal", "levels": [0, 1]},
+  {"shape": "sheet", "let": [{"id": "g", "is": "floor(i / 2)"}, {"id": "s_", "is": "i % 2 == 0 ? -1 : 1"}, {"id": "ua", "is": "-1 + 2 * g / along"}, {"id": "ub", "is": "-1 + 2 * (g + 1) / along"}], "size": [0.002], "points": [["reach * (ua)", "low + (hook - 0.02 - low) * pow(reach * abs(ua) / span_, 2) + (0.12 + 0.12 * cos(90 * (ua))) * (s_) * (s_) * min(1, d)", "d / 2 * (0.34 + 0.62 * pow(cos(90 * (ua)), 0.8)) * (s_)"], ["reach * (ub)", "low + (hook - 0.02 - low) * pow(reach * abs(ub) / span_, 2) + (0.12 + 0.12 * cos(90 * (ub))) * (s_) * (s_) * min(1, d)", "d / 2 * (0.34 + 0.62 * pow(cos(90 * (ub)), 0.8)) * (s_)"], ["reach * (ub)", "low + (hook - 0.02 - low) * pow(reach * abs(ub) / span_, 2) + (0.12 + 0.12 * cos(90 * (ub))) * (s_) * (s_) * min(1, d) - (0.12 + 0.018 * ((g + 1) % 2))", "d / 2 * (0.34 + 0.62 * pow(cos(90 * (ub)), 0.8)) * (s_) + s_ * (0.012)"], ["reach * (ua)", "low + (hook - 0.02 - low) * pow(reach * abs(ua) / span_, 2) + (0.12 + 0.12 * cos(90 * (ua))) * (s_) * (s_) * min(1, d) - (0.12 + 0.018 * (g % 2))", "d / 2 * (0.34 + 0.62 * pow(cos(90 * (ua)), 0.8)) * (s_) + s_ * (0.012)"]], "at": [0, 0, 0], "flat": true, "count": "fringe ? along * 2 : 0", "moves": "net", "material": "cloth", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "o_", "is": "floor(i / 2) % 2 == 0 ? 0.22 : 0.72"}, {"id": "g", "is": "floor(i / 4)"}, {"id": "s_", "is": "i % 2 == 0 ? -1 : 1"}, {"id": "ua", "is": "-1 + 2 * g / along"}, {"id": "ub", "is": "-1 + 2 * (g + 1) / along"}], "size": [0.011, "0.065 + 0.02 * rand(i)", 0.005], "at": ["reach * (ua + (ub - ua) * o_)", "low + (hook - 0.02 - low) * pow(reach * abs(ua + (ub - ua) * o_) / span_, 2) + 0.12 * min(1, d) * (1 + cos(90 * (ua + (ub - ua) * o_))) - 0.2", "d / 2 * (0.34 + 0.62 * pow(cos(90 * (ua + (ub - ua) * o_)), 0.8)) * s_ + s_ * 0.013"], "count": "fringe ? along * 4 : 0", "pick": "weave == 2 ? 0 : 1", "hide": ["top", "bottom"], "moves": "net", "material": ["cloth", "band"], "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "net", "name": {"pt": "Rede", "en": "Hammock"}, "say": {"pt": ["Balançar", "Parar"], "en": ["Swing", "Rest"]}, "kind": "hinge", "axis": [1, 0, 0], "each": 1, "at": [0, "hook", 0], "open": 16, "seconds": 1.4}
+ ],
+ "anchors": [
+  {"id": "rest", "kind": "lie", "at": [0, "low + 0.02", 0], "face": 90},
+  {"id": "seat", "kind": "sit", "at": [0, "low + 0.03", 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "span", "name": {"pt": "Entre ganchos", "en": "Between hooks"}, "is": "2 * span_", "unit": "m"},
+  {"id": "cloth", "name": {"pt": "Comprimento do pano", "en": "Cloth length"}, "is": "2 * reach", "unit": "m"}
+ ]
+}

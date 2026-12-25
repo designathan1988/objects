@@ -1,0 +1,63 @@
+{
+ "id": "doghouse",
+ "name": {"pt": "Casinha de cachorro", "en": "Doghouse"},
+ "group": "build.lot_leisure",
+ "place": "ground",
+ "source": "Medidas de mercado: de 60 x 70 cm para cães pequenos a 1,00 x 1,30 m para grandes, porta 5 cm mais alta que o ombro, piso erguido 5 cm do chão",
+ "box": ["w", "h", "deep"],
+ "clear": {"front": 0.4},
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.5, "max": 1.5, "step": 0.001, "default": 0.8, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.6, "max": 1.8, "step": 0.001, "default": 0.95, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.55, "max": 1.5, "step": 0.001, "default": 0.85, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "door", "name": {"pt": "Largura da porta", "en": "Door width"}, "type": "length", "unit": "m", "min": 0.2, "max": 0.7, "step": 0.01, "default": 0.36},
+  {"id": "bowl", "name": {"pt": "Pote de água", "en": "Water bowl"}, "type": "switch", "default": true},
+  {"id": "bed", "name": {"pt": "Almofada", "en": "Cushion"}, "type": "switch", "default": true},
+  {"id": "wood", "name": {"pt": "Tábuas", "en": "Boards"}, "type": "material", "kinds": ["wood", "paint"], "default": "oak_natural"},
+  {"id": "trim", "name": {"pt": "Molduras", "en": "Trim"}, "type": "material", "kinds": ["wood", "paint"], "default": "painted_white"},
+  {"id": "tile", "name": {"pt": "Telhado", "en": "Roof"}, "type": "material", "kinds": ["roofing", "wood", "paint"], "default": "roof_shingle"},
+  {"id": "cloth", "name": {"pt": "Almofada", "en": "Cushion"}, "type": "material", "kinds": ["fabric"], "default": "cloth_petrol", "when": "bed"}
+ ],
+ "let": [
+  {"id": "deep", "is": "d + (bowl ? 0.27 : 0)"},
+  {"id": "zh", "is": "bowl ? -0.135 : 0"},
+  {"id": "wb", "is": "w - 0.1"},
+  {"id": "db", "is": "d - 0.13"},
+  {"id": "y0", "is": "0.055"},
+  {"id": "slope_", "is": "33"},
+  {"id": "yg", "is": "h - 0.012 - 0.022 / cos(slope_) - 0.001"},
+  {"id": "he", "is": "yg - wb / 2 * tan(slope_)"},
+  {"id": "rows", "is": "max(2, round((he - y0) / 0.095))"},
+  {"id": "rise_", "is": "(he - y0) / rows"},
+  {"id": "peaks", "is": "max(1, round((yg - he) / 0.095))"},
+  {"id": "peak_", "is": "(yg - he) / peaks"},
+  {"id": "r", "is": "min(door / 2, wb / 2 - 0.075)"},
+  {"id": "sp", "is": "clamp(he - r * 0.4, y0 + 0.06, he)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": [0.06, 0.055, "db - 0.06"], "at": ["(i % 2 == 0 ? -1 : 1) * (wb / 2 - 0.09)", 0, "zh"], "count": 2, "round": 0.004, "grain": "z", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": ["wb - 0.036", 0.018, "db - 0.036"], "at": [0, "y0", "zh"], "hide": ["left", "right", "front", "back"], "grain": "x", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": [0.018, "rise_ - 0.003", "db - 0.036"], "at": ["(i % 2 == 0 ? -1 : 1) * (wb / 2 - 0.009)", "y0 + rise_ * floor(i / 2)", "zh"], "count": "rows * 2", "round": 0.003, "grain": "z", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": [0.018, "he - y0", "db - 0.036"], "at": ["(i % 2 == 0 ? -1 : 1) * (wb / 2 - 0.009)", "y0", "zh"], "count": 2, "hide": ["top", "bottom"], "grain": "z", "material": "wood", "levels": [2, 2]},
+  {"shape": "prism", "let": [{"id": "lo", "is": "i < rows ? y0 + i * rise_ : he + (i - rows) * peak_"}, {"id": "hi", "is": "lo + (i < rows ? rise_ : peak_) - 0.003"}, {"id": "whole", "is": "lo >= sp + r ? 1 : 0"}], "size": [0.018], "points": [["-max(0.003, min(1, (yg - (lo)) / (yg - he)) * wb / 2)", "lo"], ["whole ? max(0.003, min(1, (yg - (lo + (hi - lo) * 0 / 3)) / (yg - he)) * wb / 2) : -((lo + (hi - lo) * 0 / 3) < sp ? r : sqrt(max(0, r * r - ((lo + (hi - lo) * 0 / 3) - sp) * ((lo + (hi - lo) * 0 / 3) - sp))))", "lo + (hi - lo) * 0 / 3"], ["whole ? max(0.003, min(1, (yg - (lo + (hi - lo) * 1 / 3)) / (yg - he)) * wb / 2) : -((lo + (hi - lo) * 1 / 3) < sp ? r : sqrt(max(0, r * r - ((lo + (hi - lo) * 1 / 3) - sp) * ((lo + (hi - lo) * 1 / 3) - sp))))", "lo + (hi - lo) * 1 / 3"], ["whole ? max(0.003, min(1, (yg - (lo + (hi - lo) * 2 / 3)) / (yg - he)) * wb / 2) : -((lo + (hi - lo) * 2 / 3) < sp ? r : sqrt(max(0, r * r - ((lo + (hi - lo) * 2 / 3) - sp) * ((lo + (hi - lo) * 2 / 3) - sp))))", "lo + (hi - lo) * 2 / 3"], ["whole ? max(0.003, min(1, (yg - (lo + (hi - lo) * 3 / 3)) / (yg - he)) * wb / 2) : -((lo + (hi - lo) * 3 / 3) < sp ? r : sqrt(max(0, r * r - ((lo + (hi - lo) * 3 / 3) - sp) * ((lo + (hi - lo) * 3 / 3) - sp))))", "lo + (hi - lo) * 3 / 3"], ["-max(0.003, min(1, (yg - (hi)) / (yg - he)) * wb / 2)", "hi"]], "at": [0, 0, "zh + db / 2 - 0.009"], "count": "rows + peaks", "grain": "x", "material": "wood", "levels": [0, 2]},
+  {"shape": "prism", "let": [{"id": "lo", "is": "i < rows ? y0 + i * rise_ : he + (i - rows) * peak_"}, {"id": "hi", "is": "lo + (i < rows ? rise_ : peak_) - 0.003"}, {"id": "whole", "is": "lo >= sp + r ? 1 : 0"}], "size": [0.018], "points": [["((lo) < sp ? r : sqrt(max(0, r * r - ((lo) - sp) * ((lo) - sp))))", "lo"], ["max(0.003, min(1, (yg - (lo)) / (yg - he)) * wb / 2)", "lo"], ["max(0.003, min(1, (yg - (hi)) / (yg - he)) * wb / 2)", "hi"], ["((lo + (hi - lo) * 3 / 3) < sp ? r : sqrt(max(0, r * r - ((lo + (hi - lo) * 3 / 3) - sp) * ((lo + (hi - lo) * 3 / 3) - sp))))", "lo + (hi - lo) * 3 / 3"], ["((lo + (hi - lo) * 2 / 3) < sp ? r : sqrt(max(0, r * r - ((lo + (hi - lo) * 2 / 3) - sp) * ((lo + (hi - lo) * 2 / 3) - sp))))", "lo + (hi - lo) * 2 / 3"], ["((lo + (hi - lo) * 1 / 3) < sp ? r : sqrt(max(0, r * r - ((lo + (hi - lo) * 1 / 3) - sp) * ((lo + (hi - lo) * 1 / 3) - sp))))", "lo + (hi - lo) * 1 / 3"]], "at": [0, 0, "zh + db / 2 - 0.009"], "count": "rows + peaks", "when": "!whole", "grain": "x", "material": "wood", "levels": [0, 2]},
+  {"shape": "prism", "let": [{"id": "lo", "is": "i < rows ? y0 + i * rise_ : he + (i - rows) * peak_"}, {"id": "hi", "is": "lo + (i < rows ? rise_ : peak_) - 0.003"}, {"id": "whole", "is": "lo >= sp + r ? 1 : 0"}], "size": [0.018], "points": [["-max(0.003, min(1, (yg - (lo)) / (yg - he)) * wb / 2)", "lo"], ["max(0.003, min(1, (yg - (lo)) / (yg - he)) * wb / 2)", "lo"], ["max(0.003, min(1, (yg - (hi)) / (yg - he)) * wb / 2)", "hi"], ["-max(0.003, min(1, (yg - (hi)) / (yg - he)) * wb / 2)", "hi"]], "at": [0, 0, "zh - db / 2 + 0.009"], "count": "rows + peaks", "grain": "x", "material": "wood", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["r - 0.006", 0], ["r + 0.034", 0], ["r + 0.034", 0.014, 0.003], ["r - 0.006", 0.014, 0.003], ["r - 0.006", 0]], "at": [0, "sp", "zh + db / 2 - 0.002"], "sweep": 180, "turn": [90, 0, 0], "material": "trim", "levels": [0, 1]},
+  {"shape": "box", "size": [0.04, "sp - y0 - 0.03", 0.014], "at": ["(i % 2 == 0 ? -1 : 1) * (r + 0.014)", "y0 + 0.03", "zh + db / 2 + 0.005"], "count": 2, "round": 0.003, "hide": ["top"], "grain": "y", "material": "trim", "levels": [0, 1]},
+  {"shape": "box", "size": ["2 * r + 0.08", 0.03, 0.03], "at": [0, "y0 - 0.002", "zh + db / 2 + 0.002"], "round": 0.004, "grain": "x", "material": "trim", "levels": [0, 1]},
+  {"shape": "box", "size": [0.022, "he - y0 - 0.004", 0.022], "at": ["(i % 2 == 0 ? -1 : 1) * (wb / 2 + 0.002)", "y0", "zh + (i < 2 ? 1 : -1) * (db / 2 + 0.002)"], "count": 4, "round": 0.003, "grain": "y", "hide": ["top"], "material": "trim", "levels": [0, 1]},
+  {"shape": "prism", "size": ["0.022"], "points": [["-(d - 0.024) / 2", 0], ["(d - 0.024) / 2", 0], ["(d - 0.024) / 2", "(w / 2) / cos(slope_)"], ["-(d - 0.024) / 2", "(w / 2) / cos(slope_)"]], "at": ["(i == 0 ? -1 : 1) * ((w / 2) - (0.022) / 2 * sin(slope_))", "(h - 0.012) - (w / 2) * tan(slope_) - (0.022) / 2 * cos(slope_)", "zh"], "count": 2, "turn": ["(slope_) - 90", "(i == 0 ? -1 : 1) * 90", 0], "fit": true, "grain": "x", "material": "tile", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.014], "points": [["-(w / 2 + 0.002)", "-(w / 2 + 0.002) * tan(slope_) - 0.055"], [0, "-(0.055)"], ["(w / 2 + 0.002)", "-(w / 2 + 0.002) * tan(slope_) - 0.055"], ["(w / 2 + 0.002)", "-(w / 2 + 0.002) * tan(slope_)"], [0, 0], ["-(w / 2 + 0.002)", "-(w / 2 + 0.002) * tan(slope_)"]], "at": [0, "h - 0.008", "zh + (i == 0 ? 1 : -1) * (d / 2 - 0.007)"], "count": 2, "round": 0.002, "material": "trim", "levels": [0, 2]},
+  {"shape": "prism", "size": ["d - 0.03"], "points": [["-(0.06)", "-(0.06) * tan(slope_) - 0.012"], [0, "-(0.012)"], ["(0.06)", "-(0.06) * tan(slope_) - 0.012"], ["(0.06)", "-(0.06) * tan(slope_)"], [0, 0], ["-(0.06)", "-(0.06) * tan(slope_)"]], "at": [0, "h", "zh"], "grain": "z", "material": "trim", "levels": [0, 1]},
+  {"shape": "puff", "size": ["wb - 0.1", 0.075, "db - 0.12"], "at": [0, "y0 + 0.017", "zh"], "when": "bed", "round": 0.03, "crown": 0.014, "seam": 0.004, "material": "cloth", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0, 0], [0.095, 0], [0.105, 0.012, 0.006], [0.09, 0.055, 0.004], [0.08, 0.055, 0.004], [0.068, 0.02, 0.006], [0, 0.018]], "at": ["w / 2 - 0.16", 0, "deep / 2 - 0.115"], "when": "bowl", "material": "ceramic_terracotta", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.0745, 0.004, 0.0745], "at": ["w / 2 - 0.16", 0.038, "deep / 2 - 0.115"], "when": "bowl", "material": "water", "levels": [0, 1]}
+ ],
+ "anchors": [
+  {"id": "in", "kind": "lie", "at": [0, "y0 + 0.09", "zh"], "face": 0},
+  {"id": "drink", "kind": "stand", "at": ["w / 2 - 0.16", 0, "deep / 2 + 0.25"], "face": 180, "when": "bowl"}
+ ],
+ "facts": [
+  {"id": "inside", "name": {"pt": "Área interna", "en": "Inside area"}, "is": "(wb - 0.04) * (db - 0.04)", "unit": "m2"}
+ ]
+}

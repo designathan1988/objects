@@ -1,0 +1,167 @@
+{
+ "build.lot_leisure": {
+  "shed": [
+   [
+    {
+     "w": 1.8,
+     "d": 1.6,
+     "h": 2.15,
+     "leafs": "single"
+    },
+    "1,80 x 1,60 m, porta simples"
+   ],
+   [
+    {
+     "w": 2.4,
+     "d": 2.2,
+     "h": 2.3,
+     "body": "painted_sage",
+     "win": false
+    },
+    "2,40 x 2,20 m, sem janela"
+   ],
+   [
+    {},
+    "3,50 x 3,00 m, como vem"
+   ],
+   [
+    {
+     "w": 4,
+     "d": 3.6,
+     "h": 3,
+     "pitch": 30,
+     "body": "weathered",
+     "tile": "roof_clay"
+    },
+    "4,00 x 3,60 m, 30 graus"
+   ],
+   [
+    {
+     "w": 4.5,
+     "d": 5,
+     "h": 3,
+     "skin": "sheet",
+     "body": "sheet_graphite",
+     "tile": "sheet_galvanised"
+    },
+    "4,50 x 5,00 m, chapa"
+   ],
+   [
+    {
+     "w": 6,
+     "d": 8,
+     "h": 4,
+     "pitch": 25,
+     "body": "walnut_warm"
+    },
+    "6,00 x 8,00 x 4,00 m"
+   ]
+  ],
+  "greenhouse": [
+   [
+    {
+     "w": 3,
+     "d": 4,
+     "h": 2.6,
+     "eave": 1.8
+    },
+    "3,00 x 4,00 m"
+   ],
+   [
+    {
+     "w": 4.5,
+     "d": 6,
+     "h": 3.2,
+     "eave": 2.1,
+     "metal": "iron_black"
+    },
+    "4,50 x 6,00 m, estrutura preta"
+   ],
+   [
+    {},
+    "6,00 x 12,00 m, como vem"
+   ],
+   [
+    {
+     "w": 6,
+     "d": 12,
+     "h": 3.6,
+     "eave": 1.8,
+     "form": "arch",
+     "cover": "film_milky",
+     "metal": "galvanised"
+    },
+    "6,00 x 12,00 m, arco e filme"
+   ],
+   [
+    {
+     "w": 9,
+     "d": 18,
+     "h": 5,
+     "eave": 3
+    },
+    "9,00 x 18,00 m, três bancadas"
+   ],
+   [
+    {
+     "w": 12,
+     "d": 36,
+     "h": 6,
+     "eave": 3.4,
+     "bay": 3
+    },
+    "12,00 x 36,00 m, módulo de 3 m"
+   ]
+  ],
+  "garden_fountain": [
+   [
+    {
+     "w": 0.9,
+     "h": 1,
+     "tiers": 1,
+     "curb": 0.25
+    },
+    "0,90 m, uma taça"
+   ],
+   [
+    {
+     "w": 1.4,
+     "h": 1.5,
+     "stone": "marble_warm",
+     "lining": "tile_navy"
+    },
+    "1,40 m, mármore"
+   ],
+   [
+    {},
+    "1,70 m, como vem"
+   ],
+   [
+    {
+     "w": 2.6,
+     "h": 2.6,
+     "tiers": 3
+    },
+    "2,60 m, três taças"
+   ],
+   [
+    {
+     "form": "wall",
+     "w": 2.4,
+     "h": 1.9,
+     "stone": "stone_ashlar"
+    },
+    "painel de 2,40 m, bicas"
+   ],
+   [
+    {
+     "w": 4,
+     "h": 3.5,
+     "tiers": 4,
+     "flow": 1
+    },
+    "4,00 m, quatro taças"
+   ]
+  ]
+ }
+}

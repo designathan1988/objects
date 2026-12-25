@@ -1,0 +1,57 @@
+{
+ "id": "bench",
+ "name": {"pt": "Banco", "en": "Bench"},
+ "group": "build.lot_leisure",
+ "place": "ground",
+ "source": "Medidas de mercado: assento a 45 cm do piso, 45 a 55 cm por pessoa, ripas de 6 a 8 cm por 3 cm, encosto de 40 cm inclinado 10 graus, apoios a cada 1,20 m",
+ "box": ["w", "back_ ? h + 0.44 : h", "d"],
+ "clear": {"front": 0.6},
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.6, "max": 6, "step": 0.001, "default": 1.6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.36, "max": 0.75, "step": 0.001, "default": 0.5, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do assento", "en": "Seat height"}, "type": "length", "unit": "m", "min": 0.38, "max": 0.52, "step": 0.001, "default": 0.45, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "frame", "name": {"pt": "Apoio", "en": "Support"}, "type": "choice", "default": "iron", "options": [{"id": "iron", "name": {"pt": "Ferro dobrado", "en": "Bent iron"}}, {"id": "blocks", "name": {"pt": "Blocos e ripas", "en": "Blocks and slats"}}, {"id": "solid", "name": {"pt": "Maciço, de uma peça", "en": "Solid slab"}}]},
+  {"id": "back", "name": {"pt": "Encosto", "en": "Back"}, "type": "switch", "default": false, "when": "frame < 2"},
+  {"id": "arms", "name": {"pt": "Braços", "en": "Arms"}, "type": "switch", "default": true, "when": "back && frame < 2"},
+  {"id": "wood", "name": {"pt": "Ripas", "en": "Slats"}, "type": "material", "kinds": ["wood", "paint"], "default": "teak", "when": "frame < 2"},
+  {"id": "metal", "name": {"pt": "Ferro", "en": "Iron"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black", "when": "frame == 0 || back"},
+  {"id": "stone", "name": {"pt": "Blocos", "en": "Blocks"}, "type": "material", "kinds": ["stone", "masonry"], "default": "concrete_fair", "when": "frame > 0"}
+ ],
+ "let": [
+  {"id": "back_", "is": "frame < 2 && back"},
+  {"id": "sd", "is": "back_ ? d - 0.1 : d"},
+  {"id": "zs", "is": "back_ ? 0.05 : 0"},
+  {"id": "zb", "is": "zs - sd / 2 - 0.012"},
+  {"id": "lean", "is": "11"},
+  {"id": "inset", "is": "min(0.24, w * 0.16)"},
+  {"id": "legs", "is": "max(2, 1 + ceil((w - 2 * inset) / 1.25))"},
+  {"id": "gap", "is": "0.012"},
+  {"id": "slats", "is": "max(3, round(sd / 0.082))"},
+  {"id": "pitch", "is": "(sd + gap) / slats"},
+  {"id": "places", "is": "max(1, floor(w / 0.55))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", 0.032, "pitch - gap"], "at": [0, "h - 0.032", "zs - sd / 2 + pitch * (i + 0.5)"], "count": "frame < 2 ? slats : 0", "round": 0.005, "grain": "x", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.032, "sd"], "at": [0, "h - 0.032", "zs"], "when": "frame < 2", "grain": "x", "material": "wood", "levels": [2, 2]},
+  {"shape": "tube", "path": [[0, 0.005, "sd / 2 - 0.01"], [0, 0.005, "sd / 2 - 0.09"], [0, "h - 0.037", "sd / 2 - 0.035"], [0, "h - 0.037", "0.035 - sd / 2"], [0, 0.005, "0.09 - sd / 2"], [0, 0.005, "0.01 - sd / 2"]], "at": ["-w / 2 + inset + (w - 2 * inset) * i / (legs - 1)", 0, "zs"], "radius": 0.022, "bend": 0.04, "section": "flat", "thick": 0.01, "count": "frame == 0 ? legs : 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [[0, 0.0, "sd / 2 - 0.068"], [0, "h * 0.42", 0.05], [0, "h * 0.42", -0.05], [0, 0.0, "0.068 - sd / 2"]], "at": ["-w / 2 + inset + (w - 2 * inset) * i / (legs - 1)", "h * 0.2", "zs"], "radius": 0.014, "bend": 0.1, "section": "flat", "thick": 0.008, "count": "frame == 0 ? legs : 0", "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.0065, 0.004, 0.0065], "at": ["-w / 2 + inset + (w - 2 * inset) * (i % legs) / (legs - 1)", "h - 0.001", "zs - sd / 2 + pitch * (floor(i / legs) + 0.5)"], "count": "frame == 0 ? legs * slats : 0", "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": [0.045, "h - 0.032", 0.012], "at": ["-w / 2 + inset + (w - 2 * inset) * (i % legs) / (legs - 1)", 0, "zs + (i < legs ? 1 : -1) * (sd / 2 - 0.06)"], "count": "frame == 0 ? legs * 2 : 0", "hide": ["top", "bottom"], "material": "metal", "levels": [2, 2]},
+  {"shape": "box", "size": [0.13, "h - 0.032", "sd - 0.05"], "at": ["-w / 2 + inset + (w - 2 * inset) * i / (legs - 1)", 0, "zs"], "count": "frame == 1 ? legs : 0", "round": 0.012, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.1, "sd"], "at": [0, "h - 0.1", "zs"], "when": "frame == 2", "round": 0.014, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": [0.16, "h - 0.118", "sd - 0.12"], "at": ["-w / 2 + inset + (w - 2 * inset) * i / (legs - 1)", 0, "zs"], "count": "frame == 2 ? legs : 0", "round": 0.012, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": [0.12, 0.022, "sd - 0.16"], "at": ["-w / 2 + inset + (w - 2 * inset) * i / (legs - 1)", "h - 0.12", "zs"], "count": "frame == 2 ? legs : 0", "hide": ["top", "bottom"], "material": "iron_black", "levels": [0, 1]},
+  {"shape": "tube", "path": [[0, "h - 0.12", 0], [0, "h - 0.005", 0], [0, "h + 0.385", "-0.395 * tan(lean)"]], "at": ["-w / 2 + inset + (w - 2 * inset) * i / (legs - 1)", 0, "zb"], "radius": 0.022, "bend": 0.12, "section": "flat", "thick": 0.01, "count": "back_ ? legs : 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.075, 0.026], "at": [0, "h + 0.075 + 0.0975 * i - 0.004", "zb + 0.019 - (0.112 + 0.0975 * i) * tan(lean)"], "count": "back_ ? 4 : 0", "turn": ["-lean", 0, 0], "round": 0.005, "grain": "x", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.33, 0.026], "at": [0, "h + 0.08", "zb + 0.019 - 0.245 * tan(lean)"], "when": "back_", "turn": ["-lean", 0, 0], "grain": "x", "material": "wood", "levels": [2, 2]},
+  {"shape": "tube", "path": [[0, "h - 0.02", "zs + sd / 2 - 0.07 - zb"], [0, "h + 0.21", "zs + sd / 2 - 0.045 - zb"], [0, "h + 0.225", 0], [0, "h + 0.225", "-0.225 * tan(lean)"]], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - inset)", 0, "zb"], "radius": 0.019, "bend": 0.07, "section": "flat", "thick": 0.009, "count": "back_ && arms ? 2 : 0", "material": "metal", "levels": [0, 1]}
+ ],
+ "anchors": [
+  {"id": "seat", "kind": "sit", "at": ["(i - (places - 1) / 2) * min(0.62, w / places)", "h", "zs + 0.02"], "face": 0, "count": "places"}
+ ],
+ "facts": [
+  {"id": "seats", "name": {"pt": "Lugares", "en": "Seats"}, "is": "places", "unit": "count"},
+  {"id": "legs", "name": {"pt": "Apoios", "en": "Supports"}, "is": "legs", "unit": "count"}
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "hammock": {
+  "shot": {
+   "raise": 22
+  }
+ },
+ "porch_swing": {
+  "shot": {
+   "azimuth": 28
+  }
+ },
+ "shed": {
+  "shot": {
+   "azimuth": 36,
+   "open": {
+    "door:1": 0.75,
+    "window": 0.7
+   }
+  }
+ },
+ "tool_shed": {
+  "shot": {
+   "azimuth": 7,
+   "open": {
+    "door": 0.95
+   }
+  }
+ },
+ "clothes_line": {
+  "shot": {
+   "azimuth": 26
+  }
+ },
+ "garden_fountain": {
+  "shot": {
+   "raise": 22
+  }
+ },
+ "bird_bath": {
+  "shot": {
+   "raise": 24
+  }
+ },
+ "statue": {
+  "shot": {
+   "raise": 12
+  }
+ },
+ "doghouse": {
+  "shot": {
+   "azimuth": 26
+  }
+ },
+ "greenhouse": {
+  "shot": {
+   "azimuth": 38,
+   "raise": 24,
+   "open": {
+    "light": 0.8,
+    "door": 0.8
+   }
+  }
+ },
+ "vegetable_bed": {
+  "shot": {
+   "raise": 28
+  }
+ },
+ "bench": {
+  "values": {
+   "back": true
+  },
+  "shot": {
+   "azimuth": 38,
+   "raise": 16
+  }
+ },
+ "planter": {
+  "shot": {
+   "raise": 20
+  }
+ },
+ "garden_swing": {
+  "shot": {
+   "azimuth": 36,
+   "open": {
+    "seat:1": 0.4
+   }
+  }
+ }
+}
