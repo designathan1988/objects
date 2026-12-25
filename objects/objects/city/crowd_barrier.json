@@ -1,0 +1,49 @@
+{
+ "id": "crowd_barrier",
+ "name": {"pt": "Grade de evento", "en": "Crowd barrier"},
+ "group": "city.barriers",
+ "place": "run",
+ "source": "Medidas de mercado: grade de 2,00 a 2,50 m por 1,10 m, tubo de 1 1/2 pol. com cantos curvos, barras de 14 mm a cada 10 a 12 cm, pés de 60 cm, ganchos de engate, 15 a 20 kg",
+ "box": ["len", "h", "0.62"],
+ "over": 0.02,
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.9, "max": 1.4, "step": 0.001, "default": 1.1, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "module", "name": {"pt": "Comprimento da peça", "en": "Section length"}, "type": "length", "unit": "m", "min": 1.5, "max": 3, "step": 0.05, "default": 2.2},
+  {"id": "gap", "name": {"pt": "Vão entre barras", "en": "Gap between bars"}, "type": "length", "unit": "m", "min": 0.07, "max": 0.15, "step": 0.005, "default": 0.105},
+  {"id": "feet", "name": {"pt": "Pés", "en": "Feet"}, "type": "choice", "default": "arch", "options": [{"id": "arch", "name": {"pt": "Tubo em arco", "en": "Arched tube"}}, {"id": "flat", "name": {"pt": "Barra chata", "en": "Flat bar"}}, {"id": "plate", "name": {"pt": "Chapa no chão", "en": "Ground plate"}}]},
+  {"id": "cover", "name": {"pt": "Lona na frente", "en": "Banner"}, "type": "switch", "default": false},
+  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised"},
+  {"id": "banner", "name": {"pt": "Lona", "en": "Banner"}, "type": "material", "kinds": ["fabric", "paint", "plastic"], "default": "cloth_navy", "when": "cover"}
+ ],
+ "let": [
+  {"id": "nm", "is": "max(1, round(len / module))"},
+  {"id": "mod", "is": "len / nm"},
+  {"id": "gw", "is": "mod - 0.11"},
+  {"id": "y0", "is": "0.2"},
+  {"id": "nb", "is": "max(4, min(floor(480 / nm), ceil((gw - 0.02) / (gap + 0.014)) - 1))"}
+ ],
+ "parts": [
+  {"shape": "tube", "path": [["-gw / 2", "y0", 0], ["gw / 2", "y0", 0], ["gw / 2", "h - 0.019", 0], ["-gw / 2", "h - 0.019", 0], ["-gw / 2", "y0", 0]], "at": ["-len / 2 + mod * (i + 0.5)", 0, 0], "radius": 0.019, "count": "nm", "bend": 0.12, "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.007, "h - 0.019 - y0", 0.007], "at": ["-len / 2 + mod * (floor(i / nb) + 0.5) + gw * ((i % nb + 1) / (nb + 1) - 0.5)", "y0", 0], "count": "nm * nb", "hide": ["top", "bottom"], "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["gw", "h - y0", 0.006], "at": ["-len / 2 + mod * (i + 0.5)", "y0", 0], "count": "nm", "hide": ["left", "right", "top", "bottom"], "material": "screen_mesh", "levels": [2, 2]},
+  {"shape": "tube", "path": [[0, 0.017, -0.29], [0, "y0 - 0.02", -0.1], [0, "y0 - 0.02", 0.1], [0, 0.017, 0.29]], "at": ["-len / 2 + mod * (floor(i / 2) + 0.5) + (i % 2 == 0 ? -1 : 1) * (gw / 2 - 0.26)", 0, 0], "radius": 0.017, "count": "feet == 0 ? nm * 2 : 0", "bend": 0.08, "material": "metal", "levels": [0, 2]},
+  {"shape": "ball", "size": [0.022], "at": ["-len / 2 + mod * (floor(i / 4) + 0.5) + (i % 2 == 0 ? -1 : 1) * (gw / 2 - 0.26)", 0.02, "(i % 4 < 2 ? -1 : 1) * 0.29"], "count": "feet == 0 ? nm * 4 : 0", "material": "rubber", "levels": [0, 0]},
+  {"shape": "prism", "size": [0.05], "points": [[-0.3, 0], [-0.24, 0], [-0.1, "y0 - 0.032"], [0.1, "y0 - 0.032"], [0.24, 0], [0.3, 0], [0.3, 0.008], [0.245, 0.008], [0.105, "y0 - 0.0235"], [-0.105, "y0 - 0.0235"], [-0.245, 0.008], [-0.3, 0.008]], "at": ["-len / 2 + mod * (floor(i / 2) + 0.5) + (i % 2 == 0 ? -1 : 1) * (gw / 2 - 0.26)", 0, 0], "count": "feet == 1 ? nm * 2 : 0", "turn": [0, 90, 0], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.1, 0.01, 0.6], "at": ["-len / 2 + mod * (floor(i / 2) + 0.5) + (i % 2 == 0 ? -1 : 1) * (gw / 2 - 0.26)", 0, 0], "count": "feet == 2 ? nm * 2 : 0", "round": 0.002, "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.017, "y0 - 0.01", 0.017], "at": ["-len / 2 + mod * (floor(i / 2) + 0.5) + (i % 2 == 0 ? -1 : 1) * (gw / 2 - 0.26)", 0.01, 0], "count": "feet == 2 ? nm * 2 : 0", "hide": ["top", "bottom"], "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [[-0.021, 0, 0], [0.034, 0, 0], [0.034, -0.05, 0]], "at": ["-len / 2 + mod * (floor(i / 2) + 0.5) + gw / 2 + 0.02", "i % 2 == 0 ? y0 + 0.24 : h - 0.24", 0], "radius": 0.006, "count": "nm * 2", "bend": 0.012, "material": "metal", "levels": [0, 0]},
+  {"shape": "lathe", "points": [[0.01, 0], [0.018, 0], [0.018, 0.02], [0.01, 0.02], [0.01, 0]], "at": ["-len / 2 + mod * (floor(i / 2) + 0.5) - gw / 2 - 0.036", "i % 2 == 0 ? y0 + 0.2 : h - 0.28", 0], "count": "nm * 2", "material": "metal", "levels": [0, 0]},
+  {"shape": "sheet", "size": [0.003], "points": [["-gw / 2 + 0.07", "y0 + 0.09", 0], ["gw / 2 - 0.07", "y0 + 0.09", 0], ["gw / 2 - 0.07", "h - 0.09", 0], ["-gw / 2 + 0.07", "h - 0.09", 0]], "at": ["-len / 2 + mod * (i + 0.5)", 0, 0.012], "flat": true, "count": "nm", "material": "banner", "levels": [0, 2], "when": "cover"},
+  {"shape": "box", "size": ["gw * 0.62", 0.08, 0.002], "at": ["-len / 2 + mod * (i + 0.5)", "h * 0.62", 0.0148], "count": "nm", "hide": ["back"], "material": "signal_white", "levels": [0, 1], "when": "cover"},
+  {"shape": "box", "size": ["gw * 0.38", 0.035, 0.002], "at": ["-len / 2 + mod * (i + 0.5)", "h * 0.62 - 0.075", 0.0148], "count": "nm", "hide": ["back"], "material": "signal_white", "levels": [0, 0], "when": "cover"},
+  {"shape": "cyl", "size": [0.012, 0.004, 0.012], "at": ["-len / 2 + mod * (floor(i / 4) + 0.5) + (i % 2 == 0 ? -1 : 1) * (gw / 2 - 0.1)", "i % 4 < 2 ? y0 + 0.118 : h - 0.122", 0.0145], "count": "nm * 4", "turn": [90, 0, 0], "material": "brass", "levels": [0, 0], "when": "cover"}
+ ],
+ "corner": [
+  {"shape": "tube", "path": [[-0.035, 0, 0], [0, 0, 0], ["0.035 * cos(turn)", 0, "-0.035 * sin(turn)"]], "at": [0, "i == 0 ? 0.418 : h - 0.262", 0], "radius": 0.006, "count": 2, "material": "metal", "levels": [0, 0]}
+ ],
+ "facts": [
+  {"id": "sections", "name": {"pt": "Peças no trecho", "en": "Sections in the run"}, "is": "nm", "unit": "count"},
+  {"id": "gap_real", "name": {"pt": "Vão real entre barras", "en": "Actual gap"}, "is": "gw / (nb + 1) - 0.014", "unit": "m"}
+ ]
+}

@@ -1,0 +1,68 @@
+{
+ "id": "platform_doors",
+ "name": {"pt": "Portas de plataforma", "en": "Platform screen doors"},
+ "group": "city.transit",
+ "place": "ground",
+ "source": "Medidas de mercado: porta de 1,80 a 2,20 m a cada 4 a 7 m, conforme o trem, painel de 2,50 a 3,00 m de altura ou meia altura de 1,30 a 1,50 m, caixa de operação de 35 cm, vidro temperado laminado (NBR 7199); ABNT NBR 9050: faixa de sinalização entre 90 cm e 1,00 m",
+ "box": ["w", "h", "0.34"],
+ "clear": {"front": 1, "back": 0.3},
+ "fixed": "z",
+ "over": 0.02,
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 4, "max": 48, "step": 0.001, "default": 9.6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.3, "max": 3.2, "step": 0.001, "default": 2.7, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "pitch", "name": {"pt": "Distância entre portas", "en": "Door spacing"}, "type": "length", "unit": "m", "min": 3.2, "max": 8, "step": 0.1, "default": 4.8},
+  {"id": "dw", "name": {"pt": "Vão de cada porta", "en": "Door width"}, "type": "length", "unit": "m", "min": 1.2, "max": 2.4, "step": 0.05, "default": 1.9},
+  {"id": "exits", "name": {"pt": "Barra de emergência", "en": "Emergency bars"}, "type": "switch", "default": true},
+  {"id": "lit", "name": {"pt": "Iluminação", "en": "Lighting"}, "type": "switch", "default": true},
+  {"id": "metal", "name": {"pt": "Caixilhos", "en": "Frames"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed"},
+  {"id": "sign", "name": {"pt": "Caixa de cima", "en": "Header"}, "type": "material", "kinds": ["paint"], "default": "painted_navy"},
+  {"id": "mark", "name": {"pt": "Cor da linha", "en": "Line colour"}, "type": "material", "kinds": ["paint"], "default": "safety_green"},
+  {"id": "glass", "name": {"pt": "Vidro", "en": "Glass"}, "type": "material", "kinds": ["glass"], "default": "glass"}
+ ],
+ "let": [
+  {"id": "full", "is": "h >= 2"},
+  {"id": "nd", "is": "max(1, round(w / pitch))"},
+  {"id": "mod", "is": "w / nd"},
+  {"id": "dwo", "is": "min(dw, mod - 1.3)"},
+  {"id": "pn", "is": "(mod - dwo) / 2"},
+  {"id": "gh", "is": "full ? h - 0.36 : h - 0.07"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", 0.03, 0.32], "at": [0, 0, 0], "round": 0.003, "material": "steel_tread", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.004, 0.05], "at": [0, 0.0285, 0.125], "hide": ["bottom"], "material": "safety_yellow", "levels": [0, 1]},
+  {"shape": "box", "size": [0.12, "gh - 0.03", 0.1], "at": ["(-w / 2 + mod * (floor(i / 2) + 0.5)) + (i % 2 == 0 ? -1 : 1) * (dwo / 2 + 0.06)", 0.03, 0.045], "count": "nd * 2", "round": 0.005, "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.07, "gh - 0.03", 0.1], "at": ["clamp(-w / 2 + mod * i, -w / 2 + 0.035, w / 2 - 0.035)", 0.03, 0.045], "count": "nd + 1", "round": 0.004, "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["pn - 0.15", "gh - 0.19", 0.014], "at": ["(-w / 2 + mod * (floor(i / 2) + 0.5)) + (i % 2 == 0 ? -1 : 1) * (dwo / 2 + 0.12 + (pn - 0.15) / 2)", 0.13, 0.045], "count": "nd * 2", "hide": ["left", "right"], "material": "glass", "levels": [0, 2]},
+  {"shape": "box", "size": ["pn - 0.15", "i % 4 < 2 ? 0.1 : 0.06", 0.06], "at": ["(-w / 2 + mod * (floor(i / 4) + 0.5)) + (i % 2 == 0 ? -1 : 1) * (dwo / 2 + 0.12 + (pn - 0.15) / 2)", "i % 4 < 2 ? 0.03 : gh - 0.06", 0.045], "count": "nd * 4", "hide": ["left", "right"], "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["pn - 0.17", 0.06, 0.0152], "at": ["(-w / 2 + mod * (floor(i / 2) + 0.5)) + (i % 2 == 0 ? -1 : 1) * (dwo / 2 + 0.12 + (pn - 0.15) / 2)", 0.93, 0.045], "count": "nd * 2", "hide": ["left", "right", "top", "bottom"], "material": "glass_frosted", "levels": [0, 0]},
+  {"shape": "box", "size": ["dwo / 2 - 0.06", "gh - 0.17", 0.014], "at": ["(-w / 2 + mod * (floor(i / 2) + 0.5)) + (i % 2 == 0 ? -1 : 1) * dwo / 4", 0.1, -0.045], "count": "nd * 2", "hide": ["left", "right"], "moves": "doors", "material": "glass", "levels": [0, 2]},
+  {"shape": "box", "size": [0.045, "gh - 0.05", 0.036], "at": ["(-w / 2 + mod * (floor(i / 4) + 0.5)) + (i % 4 < 2 ? -1 : 1) * (i % 2 == 0 ? 0.0235 : dwo / 2 + 0.01)", 0.035, -0.045], "count": "nd * 4", "round": 0.004, "grain": "y", "moves": "doors", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["dwo / 2 - 0.034", "i % 2 == 0 ? 0.07 : 0.05", 0.034], "at": ["(-w / 2 + mod * (floor(i / 4) + 0.5)) + (i % 4 < 2 ? -1 : 1) * (dwo / 4 + 0.017)", "i % 2 == 0 ? 0.035 : gh - 0.066", -0.045], "count": "nd * 4", "hide": ["left", "right"], "moves": "doors", "material": "metal", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.0155], "points": [[-0.09, -0.02], [0.02, -0.02], [0.02, -0.055], [0.1, 0], [0.02, 0.055], [0.02, 0.02], [-0.09, 0.02]], "at": ["(-w / 2 + mod * (floor(i / 2) + 0.5)) + (i % 2 == 0 ? -1 : 1) * dwo / 4", 1.05, -0.045], "count": "nd * 2", "turn": [0, "i % 2 == 0 ? 180 : 0", 0], "moves": "doors", "material": "mark", "levels": [0, 1]},
+  {"shape": "box", "size": ["dwo / 2 - 0.09", 0.06, 0.0152], "at": ["(-w / 2 + mod * (floor(i / 2) + 0.5)) + (i % 2 == 0 ? -1 : 1) * dwo / 4", 0.9, -0.045], "count": "nd * 2", "hide": ["left", "right", "top", "bottom"], "moves": "doors", "material": "glass_frosted", "levels": [0, 0]},
+  {"shape": "box", "size": ["pn - 0.3", 0.05, 0.05], "at": ["(-w / 2 + mod * (floor(i / 2) + 0.5)) + (i % 2 == 0 ? -1 : 1) * (dwo / 2 + 0.12 + (pn - 0.15) / 2)", 1.02, 0.09], "count": "nd * 2", "round": 0.008, "material": "safety_red", "levels": [0, 1], "when": "exits"},
+  {"shape": "box", "size": [0.03, 0.04, 0.03], "at": ["(-w / 2 + mod * (floor(i / 4) + 0.5)) + (i % 2 == 0 ? -1 : 1) * (dwo / 2 + 0.12 + (pn - 0.15) / 2) + (i % 4 < 2 ? -1 : 1) * (pn / 2 - 0.2)", 1.025, 0.062], "count": "nd * 4", "material": "metal", "levels": [0, 0], "when": "exits"},
+  {"shape": "box", "size": ["w", "h - gh", 0.24], "at": [0, "gh", 0.02], "round": 0.006, "material": "sign", "levels": [0, 2], "when": "full"},
+  {"shape": "box", "size": ["w - 0.02", 0.05, 0.246], "at": [0, "gh + 0.03", 0.02], "material": "mark", "levels": [0, 2], "when": "full"},
+  {"shape": "box", "size": ["w - 0.1", 0.012, 0.01], "at": [0, "h - 0.075", 0.137], "material": "metal", "levels": [0, 0], "when": "full"},
+  {"shape": "box", "size": ["mod * 0.5", 0.012, 0.004], "at": ["(-w / 2 + mod * (i + 0.5))", "gh + 0.2", 0.1412], "count": "nd", "hide": ["back"], "material": "signal_white", "levels": [0, 1], "when": "full"},
+  {"shape": "cyl", "size": [0.018, 0.005, 0.018], "at": ["(-w / 2 + mod * (floor(i / 6) + 0.5)) + mod * (i % 6 - 2.5) * 0.1", "(gh + 0.206) - (0.005) / 2", 0.1425], "turn": [90, 0, 0], "count": "nd * 6", "material": "signal_white", "levels": [0, 0], "when": "full"},
+  {"shape": "cyl", "size": [0.011, 0.006, 0.011], "at": ["(-w / 2 + mod * (floor(i / 6) + 0.5)) + mod * (i % 6 - 2.5) * 0.1", "(gh + 0.206) - (0.006) / 2", 0.1432], "turn": [90, 0, 0], "count": "nd * 6", "material": "mark", "levels": [0, 0], "when": "full"},
+  {"shape": "box", "size": [0.16, 0.09, 0.2], "at": ["(-w / 2 + mod * (floor(i / 2) + 0.5)) + (i % 2 == 0 ? -1 : 1) * (dwo / 2 + 0.06)", "h - 0.09", 0.02], "count": "nd * 2", "round": 0.011, "material": "sign", "levels": [0, 2], "when": "!full"},
+  {"shape": "box", "size": ["full ? 0.2 : 0.07", 0.03, 0.012], "at": ["(-w / 2 + mod * (i + 0.5)) + (full ? 0 : dwo / 2 + 0.06)", "full ? h - 0.05 : h - 0.06", "full ? 0.14 : 0.122"], "count": "lit ? nd : 0", "round": 0.004, "material": "led_green", "levels": [0, 1]}
+ ],
+ "moving": [
+  {"id": "doors", "name": {"pt": "Portas", "en": "Doors"}, "kind": "slide", "axis": ["i % 2 == 0 ? -1 : 1", 0, 0], "each": "nd * 2", "open": "min(dwo / 2 - 0.05, pn - 0.02)", "seconds": 2.2}
+ ],
+ "lights": [
+  {"at": ["(-w / 2 + mod * (i + 0.5))", "h - 0.1", 0.3], "lumens": 60, "kelvin": 5000, "count": "lit ? min(nd, 8) : 0"}
+ ],
+ "anchors": [
+  {"id": "board", "kind": "walk", "at": ["(-w / 2 + mod * (i + 0.5))", 0, 0.9], "face": 180, "count": "nd"}
+ ],
+ "facts": [
+  {"id": "doors_", "name": {"pt": "Portas", "en": "Doors"}, "is": "nd", "unit": "count"},
+  {"id": "clear", "name": {"pt": "Vão livre de cada porta", "en": "Clear width of each door"}, "is": "min(dwo / 2 - 0.05, pn - 0.02) * 2", "unit": "m"}
+ ]
+}

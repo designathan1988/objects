@@ -1,0 +1,80 @@
+{
+ "id": "terminal_canopy",
+ "name": {"pt": "Cobertura de terminal", "en": "Terminal canopy"},
+ "group": "city.transit",
+ "place": "ground",
+ "source": "ABNT NBR 8800 (aço) e NBR 6118 (concreto); medidas de mercado: colunas a cada 8 a 12 m, balanço de 2 a 3 m, altura livre de 4,50 m ou mais para ônibus, viga com 1/15 a 1/20 do vão, calha e tubo de queda nas colunas",
+ "box": ["w", "h", "d"],
+ "over": 0.03,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 10, "max": 90, "step": 0.001, "default": 26, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 5, "max": 11, "step": 0.001, "default": 6.6, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 8, "max": 40, "step": 0.001, "default": 14, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "bay", "name": {"pt": "Distância entre colunas", "en": "Column spacing"}, "type": "length", "unit": "m", "min": 7, "max": 12, "step": 0.5, "default": 10},
+  {"id": "form", "name": {"pt": "Cobertura", "en": "Roof shape"}, "type": "choice", "default": "tree", "options": [{"id": "tree", "name": {"pt": "Aço com colunas em árvore", "en": "Steel on tree columns"}}, {"id": "vault", "name": {"pt": "Abóbadas de aço", "en": "Steel vaults"}}, {"id": "slab", "name": {"pt": "Laje de concreto", "en": "Concrete slab"}}]},
+  {"id": "sky", "name": {"pt": "Faixas de luz natural", "en": "Rooflights"}, "type": "switch", "default": true, "when": "form < 2"},
+  {"id": "lit", "name": {"pt": "Iluminação", "en": "Lighting"}, "type": "switch", "default": true},
+  {"id": "metal", "name": {"pt": "Estrutura de aço", "en": "Steel frame"}, "type": "material", "kinds": ["metal", "paint"], "default": "alu_white", "when": "form < 2"},
+  {"id": "top", "name": {"pt": "Cobertura", "en": "Roof"}, "type": "material", "kinds": ["metal", "paint", "sheet"], "default": "sheet_white", "when": "form < 2"},
+  {"id": "stone", "name": {"pt": "Concreto", "en": "Concrete"}, "type": "material", "kinds": ["stone", "paving"], "default": "concrete_fair"}
+ ],
+ "let": [
+  {"id": "nv_", "is": "max(1, round(w / bay))"},
+  {"id": "vw", "is": "w / nv_"},
+  {"id": "vr", "is": "vw * 0.13"},
+  {"id": "nx", "is": "form == 1 ? nv_ + 1 : max(2, round((w - 5) / bay) + 1)"},
+  {"id": "mx", "is": "form == 1 ? 0.32 : clamp((w - (nx - 1) * bay) / 2, 1.2, 2.8)"},
+  {"id": "sx_", "is": "(w - 2 * mx) / (nx - 1)"},
+  {"id": "nz", "is": "d < 11 ? 1 : ceil((d - 5) / 11) + 1"},
+  {"id": "mz", "is": "nz == 1 ? d / 2 : 2.5"},
+  {"id": "sz_", "is": "nz == 1 ? d : (d - 5) / max(1, nz - 1)"},
+  {"id": "yc_", "is": "form == 0 ? (h - 0.6) * 0.66 : form == 1 ? h - 0.3 - vr : h - 0.6"},
+  {"id": "np", "is": "max(4, min(40, round(w / 2.2)))"},
+  {"id": "ns_", "is": "max(1, round(w / 6))"},
+  {"id": "na", "is": "max(3, round(d / 3.5) + 1)"},
+  {"id": "nl_", "is": "form == 1 ? nx : max(2, round(w / 6))"}
+ ],
+ "parts": [
+  {"shape": "cyl", "size": [0.16, "yc_ - 0.45", 0.16], "at": ["(-w / 2 + mx + sx_ * (i % nx))", 0.45, "(-d / 2 + mz + sz_ * (floor(i / nx)))"], "count": "nx * nz", "material": "metal", "levels": [0, 1], "when": "form < 2"},
+  {"shape": "box", "size": [0.28, "yc_", 0.28], "at": ["(-w / 2 + mx + sx_ * (i % nx))", 0, "(-d / 2 + mz + sz_ * (floor(i / nx)))"], "count": "nx * nz", "hide": ["top", "bottom"], "material": "metal", "levels": [2, 2], "when": "form < 2"},
+  {"shape": "box", "size": [0.62, 0.45, 0.62], "at": ["(-w / 2 + mx + sx_ * (i % nx))", 0, "(-d / 2 + mz + sz_ * (floor(i / nx)))"], "count": "nx * nz", "turn": [180, 0, 0], "taper": 0.84, "round": 0.02, "material": "stone", "levels": [0, 1], "when": "form < 2"},
+  {"shape": "box", "size": [0.55, "h - 0.95", 0.55], "at": ["(-w / 2 + mx + sx_ * (i % nx))", 0, "(-d / 2 + mz + sz_ * (floor(i / nx)))"], "count": "nx * nz", "round": 0.025, "grain": "y", "joined": true, "material": "stone", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "box", "size": [1.5, 0.35, 1.5], "at": ["(-w / 2 + mx + sx_ * (i % nx))", "h - 0.96", "(-d / 2 + mz + sz_ * (floor(i / nx)))"], "count": "nx * nz", "taper": 0.42, "joined": true, "material": "stone", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "box", "size": ["form == 2 ? 0.6 : 0.45", 0.12, "form == 2 ? 0.6 : 0.45"], "at": ["(-w / 2 + mx + sx_ * (floor(i / 3) % nx))", "0.55 + 0.24 * (i % 3)", "(-d / 2 + mz + sz_ * (floor(floor(i / 3) / nx)))"], "count": "form == 2 ? nx * nz * 3 : 0", "pick": "i % 3 == 1 ? 1 : 0", "material": ["safety_yellow", "rubber"], "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.164, 0.42, 0.164], "at": ["(-w / 2 + mx + sx_ * (i % nx))", 0.55, "(-d / 2 + mz + sz_ * (floor(i / nx)))"], "count": "form < 2 ? nx * nz : 0", "material": "safety_yellow", "levels": [0, 0]},
+  {"shape": "box", "size": [0.325, 0.42, 0.325], "at": ["(-w / 2 + mx + sx_ * (i % nx))", 0.55, "(-d / 2 + mz + sz_ * (floor(i / nx)))"], "count": "form < 2 ? nx * nz : 0", "hide": ["top", "bottom"], "material": "safety_yellow", "levels": [1, 1]},
+  {"shape": "cyl", "size": [0.166, 0.14, 0.166], "at": ["(-w / 2 + mx + sx_ * (i % nx))", 0.69, "(-d / 2 + mz + sz_ * (floor(i / nx)))"], "count": "form < 2 && nx * nz <= 24 ? nx * nz : 0", "hide": ["top", "bottom"], "material": "rubber", "levels": [0, 0]},
+  {"shape": "tube", "let": [{"id": "bx_", "is": "i % 2 == 0 ? -1 : 1"}, {"id": "bz_", "is": "i % 4 < 2 ? -1 : 1"}], "path": [["0.05 * bx_", 0, "0.05 * bz_"], ["min(sx_ * 0.25, mx - 0.25) * bx_", "h - 0.62 - yc_", "min(sz_, 9) * 0.25 * bz_"]], "at": ["(-w / 2 + mx + sx_ * (floor(i / 4) % nx))", "yc_ - 0.05", "(-d / 2 + mz + sz_ * (floor(floor(i / 4) / nx)))"], "radius": 0.075, "count": "nx * nz * 4", "material": "metal", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": [0.36, 0.1, 0.36], "at": ["(-w / 2 + mx + sx_ * (i % nx))", "yc_ - 0.09", "(-d / 2 + mz + sz_ * (floor(i / nx)))"], "count": "nx * nz", "round": 0.011, "material": "metal", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "box", "size": ["w - 0.5", 0.3, 0.16], "at": [0, "h - 0.62", "(-d / 2 + mz + sz_ * (floor(i / 2))) + (i % 2 == 0 ? -1 : 1) * min(sz_, 9) * 0.25"], "count": "nz * 2", "hide": ["left", "right"], "material": "metal", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": [0.1, 0.16, "d - 0.4"], "at": ["-w / 2 + 0.3 + (w - 0.6) * i / np", "h - 0.32", 0], "count": "np + 1", "hide": ["front", "back"], "material": "metal", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "box", "size": ["w", 0.06, "d"], "at": [0, "h - 0.16", 0], "grain": "z", "hide": ["left", "right", "front", "back"], "material": "top", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": ["w", 0.3, 0.06], "at": [0, "h - 0.34", "(i == 0 ? -1 : 1) * (d / 2 - 0.03)"], "count": 2, "round": 0.006, "material": "metal", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": [0.06, 0.3, "d - 0.12"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.03)", "h - 0.34", 0], "count": 2, "round": 0.006, "material": "metal", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": [1.2, 0.1, "d - 1.6"], "at": ["-w / 2 + (w / ns_) * (i + 0.5)", "h - 0.1", 0], "count": "sky ? ns_ : 0", "round": 0.02, "material": "glass_frosted", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": [1.24, 0.004, "d - 1.56"], "at": ["-w / 2 + (w / ns_) * (i + 0.5)", "h - 0.166", 0], "count": "sky ? ns_ : 0", "hide": ["top"], "material": "lamp_cool", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "prism", "size": ["d"], "points": [["-vw / 2", 0, 0, "-vr"], ["vw / 2", 0], ["vw / 2", 0.06, 0, "vr"], ["-vw / 2", 0.06]], "at": ["-w / 2 + vw * (i + 0.5)", "h - 0.07 - vr", 0], "count": "nv_", "grain": "z", "material": "top", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "prism", "size": [0.1], "points": [["-vw / 2 + 0.1", 0, 0, "-vr"], ["vw / 2 - 0.1", 0], ["vw / 2 - 0.1", 0.14, 0, "vr"], ["-vw / 2 + 0.1", 0.14]], "at": ["-w / 2 + vw * (floor(i / na) + 0.5)", "h - 0.22 - vr", "-d / 2 + 0.1 + (d - 0.2) * (i % na) / (na - 1)"], "count": "nv_ * na", "grain": "x", "material": "metal", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "box", "size": [0.34, 0.24, "d"], "at": ["clamp(-w / 2 + vw * i, -w / 2 + 0.32, w / 2 - 0.32)", "h - 0.3 - vr", 0], "count": "nx", "round": 0.006, "material": "metal", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["vw * 0.16", 0.03, "d - 1.6"], "at": ["-w / 2 + vw * (i + 0.5)", "h - 0.026", 0], "count": "sky ? nv_ : 0", "round": 0.008, "material": "glass_frosted", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["vw * 0.16", 0.004, "d - 1.6"], "at": ["-w / 2 + vw * (i + 0.5)", "h - 0.08", 0], "count": "sky ? nv_ : 0", "hide": ["top"], "material": "lamp_cool", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "box", "size": ["w", 0.24, "d"], "at": [0, "h - 0.24", 0], "round": 0.02, "joined": true, "material": "stone", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "box", "size": ["w - 0.6", 0.4, 0.4], "at": [0, "h - 0.62", "(-d / 2 + mz + sz_ * (i))"], "count": "nz", "joined": true, "material": "stone", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "box", "size": [0.36, 0.36, "d - 0.6"], "at": ["(-w / 2 + mx + sx_ * (i))", "h - 0.58", 0], "count": "nx", "joined": true, "material": "stone", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "box", "size": ["w - 0.7", 0.04, 0.05], "at": [0, "h - 0.262", "(i == 0 ? -1 : 1) * (d / 2 - 0.12)"], "count": 2, "material": "shadow_gap", "levels": [0, 0], "when": "form == 2"},
+  {"shape": "box", "size": ["form == 1 ? 0.16 : 2.4", 0.07, "form == 1 ? 2.4 : 0.16"], "at": ["(form == 1 ? clamp(-w / 2 + vw * (i % nl_), -w / 2 + 0.32, w / 2 - 0.32) : -w / 2 + (w / nl_) * (i % nl_ + 0.5))", "(form == 0 ? h - 0.392 : form == 1 ? h - 0.37 - vr : h - 0.31)", "((i < nl_ ? -1 : 1) * d * 0.22)"], "count": "lit ? nl_ * 2 : 0", "round": 0.006, "material": "lacquer_graphite", "levels": [0, 1]},
+  {"shape": "box", "size": ["form == 1 ? 0.12 : 2.36", 0.012, "form == 1 ? 2.36 : 0.12"], "at": ["(form == 1 ? clamp(-w / 2 + vw * (i % nl_), -w / 2 + 0.32, w / 2 - 0.32) : -w / 2 + (w / nl_) * (i % nl_ + 0.5))", "(form == 0 ? h - 0.392 : form == 1 ? h - 0.37 - vr : h - 0.31) - 0.008", "((i < nl_ ? -1 : 1) * d * 0.22)"], "count": "lit ? nl_ * 2 : 0", "material": "lamp_cool", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.045, "yc_ - 0.3", 0.045], "at": ["(-w / 2 + mx + sx_ * (i % nx)) + (i % nx == nx - 1 ? -0.205 : 0.205)", 0.1, "(-d / 2 + mz + sz_ * (floor(i / nx)))"], "count": "form < 2 ? nx : 0", "material": "galvanised", "levels": [0, 1]}
+ ],
+ "lights": [
+  {"at": ["-w / 2 + (w / 6) * (i % 3 * 2 + 1)", "h - 0.8 - (form == 1 ? vr : 0)", "(i < 3 ? -1 : 1) * d * 0.22"], "lumens": 6000, "kelvin": 5000, "cone": 130, "count": "lit ? 6 : 0"}
+ ],
+ "anchors": [
+  {"id": "under", "kind": "walk", "at": [0, 0, "d / 2 + 0.5"], "face": 180}
+ ],
+ "facts": [
+  {"id": "columns", "name": {"pt": "Colunas", "en": "Columns"}, "is": "nx * nz", "unit": "count"},
+  {"id": "area", "name": {"pt": "Área coberta", "en": "Covered area"}, "is": "w * d", "unit": "m2"}
+ ]
+}

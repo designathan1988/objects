@@ -1,0 +1,110 @@
+{
+ "guardrail": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 14,
+   "margin": 1.0,
+   "path": [
+    [
+     -1.6,
+     0
+    ],
+    [
+     1.8,
+     0
+    ],
+    [
+     3.2,
+     -0.9
+    ]
+   ]
+  }
+ },
+ "jersey_barrier": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 16,
+   "margin": 1.04,
+   "path": [
+    [
+     -3.2,
+     0
+    ],
+    [
+     2.8,
+     0
+    ],
+    [
+     2.8,
+     -2.2
+    ]
+   ]
+  }
+ },
+ "crash_cushion": {
+  "shot": {
+   "azimuth": 48,
+   "raise": 18,
+   "margin": 1.04,
+   "path": [
+    [
+     -1.8,
+     0
+    ],
+    [
+     1.8,
+     0
+    ]
+   ]
+  }
+ },
+ "noise_barrier": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 12,
+   "margin": 1.04,
+   "path": [
+    [
+     -3,
+     0
+    ],
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     -3
+    ]
+   ]
+  }
+ },
+ "pedestrian_railing": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 14,
+   "margin": 1.04
+  }
+ },
+ "delineator": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 16,
+   "margin": 1.04
+  }
+ },
+ "water_barrier": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 16,
+   "margin": 1.04
+  }
+ },
+ "crowd_barrier": {
+  "shot": {
+   "azimuth": 32,
+   "raise": 16,
+   "margin": 1.04
+  }
+ }
+}

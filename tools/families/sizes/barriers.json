@@ -1,0 +1,23 @@
+{"city.barriers": {
+ "guardrail": [
+  [{"h": 0.65, "bay": 1, "tail": "cut"}, "0,65 m, poste a cada 1 m", {"path": [[-1.5, 0], [1.5, 0]]}],
+  [{"tail": "nose"}, "0,75 m, pontas retas alargadas", {"path": [[-2, 0], [2, 0]]}],
+  [{}, "como vem, em curva", {"path": [[-3.5, 0], [0, 0], [2.6, -1.2]]}],
+  [{"sides": "double", "tail": "nose"}, "dupla, ponta arredondada", {"path": [[-2, 0], [2, 0]]}],
+  [{"beam": "thrie", "h": 0.9, "tl": 3.5}, "três ondas, 0,90 m", {"path": [[-2.5, 0], [2.5, 0]]}],
+  [{"sides": "double", "beam": "thrie", "h": 1.15, "bay": 4, "tail": "nose"}, "dupla de três ondas, 1,15 m, canto de 90°", {"path": [[-4, 0], [3, 0], [3, -4]]}]],
+ "jersey_barrier": [
+  [{"h": 0.7, "module": 1.5, "marker": false}, "0,70 m, módulos de 1,50 m", {"path": [[-1.5, 0], [1.5, 0]]}],
+  [{}, "0,81 m, como vem", {"path": [[-3, 0], [3, 0]]}],
+  [{"form": "f"}, "perfil F, canto de 90°", {"path": [[-3, 0], [2, 0], [2, -3]]}],
+  [{"form": "slope", "h": 1.07}, "face única, 1,07 m", {"path": [[-3, 0], [3, 0]]}],
+  [{"h": 1.1, "drains": false, "hooks": false}, "1,10 m, sem aberturas, em curva", {"path": [[-4, 0], [0, 0], [3, -1.8]]}],
+  [{"h": 1.4, "module": 6}, "1,40 m, módulos de 6 m", {"path": [[-6, 0], [6, 0]]}]],
+ "noise_barrier": [
+  [{"h": 2, "kind": "timber", "share": 0}, "2,00 m, madeira", {"path": [[-3, 0], [3, 0]]}],
+  [{}, "3,40 m, como vem, canto de 90°", {"path": [[-3, 0], [3, 0], [3, -3]]}],
+  [{"h": 3, "kind": "clear", "base": 0.8}, "3,00 m, transparente", {"path": [[-4, 0], [4, 0]]}],
+  [{"h": 4, "kind": "concrete", "share": 0}, "4,00 m, concreto", {"path": [[-4, 0], [4, 0]]}],
+  [{"h": 5, "kind": "concrete", "share": 0.4, "bay": 4}, "5,00 m, concreto e faixa transparente", {"path": [[-6, 0], [6, 0]]}],
+  [{"h": 6, "bay": 5, "share": 0.25, "front": "lacquer_blue"}, "6,00 m, postes a cada 5 m", {"path": [[-7.5, 0], [7.5, 0]]}]]
+}}

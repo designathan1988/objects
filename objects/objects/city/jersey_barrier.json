@@ -1,0 +1,50 @@
+{
+ "id": "jersey_barrier",
+ "name": {"pt": "Barreira de concreto", "en": "Concrete barrier"},
+ "group": "city.barriers",
+ "place": "run",
+ "source": "ABNT NBR 15486 (dispositivos de contenção viária); medidas de mercado: perfil New Jersey de 81 cm de altura, 60 cm de base e 15 cm de topo, pé reto de 7,5 cm e quebra a 33 cm; módulo pré-moldado de 3 a 4 m com junta de 1 a 2 cm e passagem de água na base",
+ "box": ["len", "h", "2 * zb"],
+ "over": 0.1,
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.7, "max": 1.4, "step": 0.001, "default": 0.81, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "module", "name": {"pt": "Comprimento do módulo", "en": "Module length"}, "type": "length", "unit": "m", "min": 1.5, "max": 6, "step": 0.25, "default": 3},
+  {"id": "form", "name": {"pt": "Perfil", "en": "Profile"}, "type": "choice", "default": "jersey", "options": [{"id": "jersey", "name": {"pt": "New Jersey", "en": "New Jersey"}}, {"id": "f", "name": {"pt": "Perfil F", "en": "F shape"}}, {"id": "slope", "name": {"pt": "Face única", "en": "Single slope"}}]},
+  {"id": "drains", "name": {"pt": "Passagens de água", "en": "Drainage slots"}, "type": "switch", "default": true},
+  {"id": "hooks", "name": {"pt": "Alças de içamento", "en": "Lifting loops"}, "type": "switch", "default": true},
+  {"id": "eyes", "name": {"pt": "Refletivos", "en": "Reflectors"}, "type": "switch", "default": true},
+  {"id": "marker", "name": {"pt": "Marcador nas pontas", "en": "End markers"}, "type": "switch", "default": true},
+  {"id": "stone", "name": {"pt": "Concreto", "en": "Concrete"}, "type": "material", "kinds": ["stone", "wood", "clay"], "default": "concrete_fair"}
+ ],
+ "let": [
+  {"id": "nm", "is": "max(1, round(len / module))"},
+  {"id": "mod", "is": "len / nm"},
+  {"id": "ys", "is": "drains ? 0.06 : 0"},
+  {"id": "tp", "is": "form == 0 ? 0.075 : 0.1"},
+  {"id": "yu", "is": "form == 0 ? 0.33 : form == 1 ? 0.255 : 0.4"},
+  {"id": "zb", "is": "form == 2 ? tp + (h - 0.075) * 0.19 : tp + (h - yu) * 0.105 + (form == 0 ? 0.175 : 0.126)"},
+  {"id": "zu", "is": "form == 2 ? tp + (h - yu) * 0.19 : tp + (h - yu) * 0.105"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": ["mod - 0.014"], "points": [["-zb", "ys"], ["zb", "ys"], ["zb", 0.075, 0.01], ["zu", "yu", 0.04], ["tp", "h", 0.02], ["-tp", "h", 0.02], ["-zu", "yu", 0.04], ["-zb", 0.075, 0.01]], "at": ["-len / 2 + mod * (i + 0.5)", 0, 0], "turn": [0, -90, 0], "count": "nm", "round": 0.008, "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "q", "is": "i % 3"}], "size": ["(q == 1 ? mod / 2 : mod / 4) - 0.42 + (q == 1 ? 0 : 0.203)", "ys", "2 * zb"], "at": ["-len / 2 + mod * (floor(i / 3) + 0.5) + (q - 1) * (mod * 3 / 8 + 0.0995)", 0, 0], "count": "drains ? nm * 3 : 0", "hide": ["top", "bottom"], "joined": true, "material": "stone", "levels": [0, 1]},
+  {"shape": "tube", "path": [[-0.06, -0.01, 0], [-0.06, 0.055, 0], [0.06, 0.055, 0], [0.06, -0.01, 0]], "at": ["-len / 2 + mod * (floor(i / 2) + 0.5) + (i % 2 == 0 ? -1 : 1) * mod * 0.28", "h", 0], "radius": 0.007, "count": "hooks ? nm * 2 : 0", "bend": 0.045, "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": [0.09, 0.012, 0.1], "at": ["-len / 2 + mod * (i + 0.5)", "h - 0.001", 0], "count": "eyes ? nm : 0", "round": 0.003, "material": "rubber", "levels": [0, 0]},
+  {"shape": "box", "size": [0.022, 0.075, 0.09], "at": ["-len / 2 + mod * (i + 0.5)", "h + 0.01", 0], "count": "eyes ? nm : 0", "round": 0.004, "material": "plastic_white", "levels": [0, 1]},
+  {"shape": "box", "size": [0.026, 0.05, 0.07], "at": ["-len / 2 + mod * (i + 0.5)", "h + 0.022", 0], "count": "eyes ? nm : 0", "round": 0.002, "material": "safety_yellow", "levels": [0, 0]}
+ ],
+ "corner": [
+  {"shape": "lathe", "points": [[0, 0], ["zb + 0.002", 0], ["zb + 0.002", 0.075], ["zu + 0.002", "yu"], ["tp + 0.002", "h + 0.002"], [0, "h + 0.002"]], "at": [0, 0, 0], "when": "abs(turn) > 0.5", "material": "stone", "levels": [0, 2]}
+ ],
+ "end": [
+  {"shape": "box", "size": [0.05, 0.95, 0.05], "at": [0.075, 0.05, 0], "round": 0.004, "material": "galvanised", "levels": [0, 2], "when": "marker"},
+  {"shape": "box", "size": [0.13, 0.05, 0.03], "at": [0.03, "0.3 + 0.35 * i", 0], "count": 2, "material": "galvanised", "levels": [0, 1], "when": "marker"},
+  {"shape": "box", "size": [0.006, 0.62, 0.32], "at": [0.104, 0.36, 0], "round": 0.002, "material": "safety_yellow", "levels": [0, 2], "when": "marker"},
+  {"shape": "prism", "size": [0.003], "points": [["-(0.3) / 2", 0], [0, "(0.3) / 2"], ["(0.3) / 2", 0], ["(0.3) / 2", "((0.6) - (0.3) / 2) / 7"], [0, "(0.3) / 2 + ((0.6) - (0.3) / 2) / 7"], ["-(0.3) / 2", "((0.6) - (0.3) / 2) / 7"]], "at": [0.1075, "(0.37) + 2 * i * ((0.6) - (0.3) / 2) / 7", 0], "count": 4, "turn": [0, 90, 0], "material": "rubber", "levels": [0, 1], "when": "marker"}
+ ],
+ "facts": [
+  {"id": "modules", "name": {"pt": "Módulos no trecho", "en": "Modules in the run"}, "is": "nm", "unit": "count"},
+  {"id": "base", "name": {"pt": "Largura da base", "en": "Width at the foot"}, "is": "2 * zb", "unit": "m"}
+ ]
+}

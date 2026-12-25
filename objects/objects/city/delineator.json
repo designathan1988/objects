@@ -1,0 +1,71 @@
+{
+ "id": "delineator",
+ "name": {"pt": "Balizador de pista", "en": "Flexible delineator"},
+ "group": "city.barriers",
+ "place": "run",
+ "source": "Medidas de mercado: balizador flexível de 45 cm a 1,00 m com base parafusada de 20 cm, 2 a 3 faixas refletivas de 7,5 cm, um a cada 1 a 5 m; segregador de borracha de 18 x 6 cm em peças de 50 cm a 1 m; tachas de 10 x 10 x 2 cm",
+ "box": ["len", "h", "0.2"],
+ "over": 0.02,
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.4, "max": 1.2, "step": 0.001, "default": 0.78, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "bay", "name": {"pt": "Distância entre balizadores", "en": "Spacing"}, "type": "length", "unit": "m", "min": 0.5, "max": 5, "step": 0.25, "default": 1.5},
+  {"id": "form", "name": {"pt": "Modelo", "en": "Model"}, "type": "choice", "default": "tube", "options": [{"id": "tube", "name": {"pt": "Cilíndrico", "en": "Round"}}, {"id": "blade", "name": {"pt": "Lâmina", "en": "Blade"}}, {"id": "loop", "name": {"pt": "Com alça", "en": "With a loop"}}]},
+  {"id": "bands", "name": {"pt": "Faixas refletivas", "en": "Reflective bands"}, "type": "count", "unit": "count", "min": 1, "max": 4, "step": 1, "default": 2},
+  {"id": "low", "name": {"pt": "No chão, entre eles", "en": "On the ground between them"}, "type": "choice", "default": "studs", "options": [{"id": "studs", "name": {"pt": "Tachas refletivas", "en": "Reflective studs"}}, {"id": "kerb", "name": {"pt": "Segregador de borracha", "en": "Rubber kerb"}}, {"id": "line", "name": {"pt": "Faixa pintada", "en": "Painted line"}}]},
+  {"id": "post", "name": {"pt": "Balizador", "en": "Post"}, "type": "material", "kinds": ["plastic", "polymer"], "default": "plastic_orange"},
+  {"id": "band", "name": {"pt": "Faixas", "en": "Bands"}, "type": "material", "kinds": ["paint"], "default": "signal_white"}
+ ],
+ "let": [
+  {"id": "spans", "is": "max(1, round(len / bay))"},
+  {"id": "span", "is": "len / spans"},
+  {"id": "y0", "is": "low == 1 ? 0.055 : 0"},
+  {"id": "hb", "is": "h - y0"},
+  {"id": "nbd", "is": "max(1, min(bands, floor((hb - 0.12) / 0.13)))"},
+  {"id": "nk", "is": "max(1, 2 * round((len - 0.2) / 1.0) - 1)"},
+  {"id": "kl", "is": "max(0.05, len - 0.2) / nk"}
+ ],
+ "parts": [
+  {"shape": "lathe", "points": [[0, 0], [0.1, 0], [0.1, 0.012], [0.062, 0.03], [0.045, 0.05], [0, 0.05]], "at": ["-len / 2 + span * (i + 1)", "y0", 0], "count": "(spans - 1)", "material": "rubber", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.009, 0.006, 0.009], "at": ["-len / 2 + span * (floor(i / 2) + 1) + (i % 2 == 0 ? -1 : 1) * 0.078", "y0 + 0.014", 0], "count": "((spans - 1)) * (2) * (1)", "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.04, "hb - 0.045", 0.036], "at": ["-len / 2 + span * (i + 1)", "y0 + 0.045", 0], "count": "((spans - 1)) * (form == 0)", "round": 0.012, "material": "post", "levels": [0, 2]},
+  {"shape": "lathe", "points": [[0.03, 0], [0.0402, 0], [0.0402, 0.075], [0.03, 0.075]], "at": ["-len / 2 + span * (floor(i / nbd) + 1)", "y0 + hb - 0.11 - 0.13 * (i % nbd)", 0], "count": "((spans - 1)) * (nbd) * (form == 0)", "material": "band", "levels": [0, 1]},
+  {"shape": "prism", "size": ["hb - 0.045"], "points": [[-0.055, -0.02, 0.012], [0.055, -0.02, 0.012], [0.055, 0.02, 0.012], [-0.055, 0.02, 0.012]], "at": ["-len / 2 + span * (i + 1)", "y0 + 0.045 + (hb - 0.045) / 2", 0], "count": "((spans - 1)) * (form == 1)", "turn": [-90, "90 + (0)", 0], "round": 0.008, "material": "post", "levels": [0, 2]},
+  {"shape": "box", "size": [0.044, 0.075, 0.086], "at": ["-len / 2 + span * (floor(i / nbd) + 1)", "y0 + hb - 0.11 - 0.13 * (i % nbd)", 0], "count": "((spans - 1)) * (nbd) * (form == 1)", "turn": [0, 0, 0], "round": 0.002, "material": "band", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.032, "hb - 0.13", 0.028], "at": ["-len / 2 + span * (i + 1)", "y0 + 0.045", 0], "count": "((spans - 1)) * (form == 2)", "material": "post", "levels": [0, 2]},
+  {"shape": "lathe", "points": [[0.02, 0], [0.0325, 0], [0.0325, 0.075], [0.02, 0.075]], "at": ["-len / 2 + span * (floor(i / nbd) + 1)", "y0 + hb - 0.11 - 0.13 * (i % nbd) - 0.08", 0], "count": "((spans - 1)) * (nbd) * (form == 2)", "material": "band", "levels": [0, 1]},
+  {"shape": "tube", "path": [[0, 0, 0], [0, 0.03, -0.045], [0, 0.09, -0.045], [0, 0.09, 0.045], [0, 0.03, 0.045], [0, 0, 0]], "at": ["-len / 2 + span * (i + 1)", "y0 + hb - 0.1", 0], "radius": 0.0125, "count": "((spans - 1)) * (form == 2)", "bend": 0.03, "turn": [0, 0, 0], "material": "post", "levels": [0, 1]},
+  {"shape": "prism", "size": ["kl - 0.012"], "points": [[-0.09, 0], [0.09, 0], [0.06, 0.055, 0.015], [-0.06, 0.055, 0.015]], "at": ["-len / 2 + 0.1 + kl * (i + 0.5)", 0, 0], "turn": [0, -90, 0], "count": "nk", "pick": "i % 2", "round": 0.006, "material": ["rubber", "safety_yellow"], "levels": [0, 2], "when": "low == 1"},
+  {"shape": "box", "size": ["len", 0.003, 0.1], "at": [0, 0, 0], "when": "low == 2", "hide": ["left", "right", "bottom"], "material": "road_paint", "levels": [0, 2]},
+  {"shape": "box", "size": [0.1, 0.022, 0.1], "at": ["-len / 2 + span * (i + 0.5)", 0, 0], "count": "spans", "round": 0.008, "hide": ["bottom"], "material": "plastic_white", "levels": [0, 2], "when": "low == 0"},
+  {"shape": "box", "size": [0.012, 0.012, 0.08], "at": ["-len / 2 + span * (floor(i / 2) + 0.5) + (i % 2 == 0 ? -1 : 1) * 0.0475", 0.005, 0], "count": "spans * 2", "round": 0.002, "material": "safety_yellow", "levels": [0, 0], "when": "low == 0"}
+ ],
+ "corner": [
+  {"shape": "lathe", "points": [[0, 0], [0.1, 0], [0.1, 0.012], [0.062, 0.03], [0.045, 0.05], [0, 0.05]], "at": ["0", "y0", 0], "material": "rubber", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.009, 0.006, 0.009], "at": ["0 + (i % 2 == 0 ? -1 : 1) * 0.078", "y0 + 0.014", 0], "count": "(1) * (2) * (1)", "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.04, "hb - 0.045", 0.036], "at": ["0", "y0 + 0.045", 0], "count": "form == 0", "round": 0.012, "material": "post", "levels": [0, 2]},
+  {"shape": "lathe", "points": [[0.03, 0], [0.0402, 0], [0.0402, 0.075], [0.03, 0.075]], "at": ["0", "y0 + hb - 0.11 - 0.13 * (i % nbd)", 0], "count": "(1) * (nbd) * (form == 0)", "material": "band", "levels": [0, 1]},
+  {"shape": "prism", "size": ["hb - 0.045"], "points": [[-0.055, -0.02, 0.012], [0.055, -0.02, 0.012], [0.055, 0.02, 0.012], [-0.055, 0.02, 0.012]], "at": ["0", "y0 + 0.045 + (hb - 0.045) / 2", 0], "count": "form == 1", "turn": [-90, "90 + (turn / 2)", 0], "round": 0.008, "material": "post", "levels": [0, 2]},
+  {"shape": "box", "size": [0.044, 0.075, 0.086], "at": ["0", "y0 + hb - 0.11 - 0.13 * (i % nbd)", 0], "count": "(1) * (nbd) * (form == 1)", "turn": [0, "turn / 2", 0], "round": 0.002, "material": "band", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.032, "hb - 0.13", 0.028], "at": ["0", "y0 + 0.045", 0], "count": "form == 2", "material": "post", "levels": [0, 2]},
+  {"shape": "lathe", "points": [[0.02, 0], [0.0325, 0], [0.0325, 0.075], [0.02, 0.075]], "at": ["0", "y0 + hb - 0.11 - 0.13 * (i % nbd) - 0.08", 0], "count": "(1) * (nbd) * (form == 2)", "material": "band", "levels": [0, 1]},
+  {"shape": "tube", "path": [[0, 0, 0], [0, 0.03, -0.045], [0, 0.09, -0.045], [0, 0.09, 0.045], [0, 0.03, 0.045], [0, 0, 0]], "at": ["0", "y0 + hb - 0.1", 0], "radius": 0.0125, "count": "form == 2", "bend": 0.03, "turn": [0, "turn / 2", 0], "material": "post", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.1, 0.0555, 0.075], "at": [0, 0, 0], "when": "low == 1", "material": "rubber", "levels": [0, 2]}
+ ],
+ "end": [
+  {"shape": "lathe", "points": [[0, 0], [0.1, 0], [0.1, 0.012], [0.062, 0.03], [0.045, 0.05], [0, 0.05]], "at": ["-0.1", "y0", 0], "material": "rubber", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.009, 0.006, 0.009], "at": ["-0.1 + (i % 2 == 0 ? -1 : 1) * 0.078", "y0 + 0.014", 0], "count": "(1) * (2) * (1)", "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.04, "hb - 0.045", 0.036], "at": ["-0.1", "y0 + 0.045", 0], "count": "form == 0", "round": 0.012, "material": "post", "levels": [0, 2]},
+  {"shape": "lathe", "points": [[0.03, 0], [0.0402, 0], [0.0402, 0.075], [0.03, 0.075]], "at": ["-0.1", "y0 + hb - 0.11 - 0.13 * (i % nbd)", 0], "count": "(1) * (nbd) * (form == 0)", "material": "band", "levels": [0, 1]},
+  {"shape": "prism", "size": ["hb - 0.045"], "points": [[-0.055, -0.02, 0.012], [0.055, -0.02, 0.012], [0.055, 0.02, 0.012], [-0.055, 0.02, 0.012]], "at": ["-0.1", "y0 + 0.045 + (hb - 0.045) / 2", 0], "count": "form == 1", "turn": [-90, "90 + (0)", 0], "round": 0.008, "material": "post", "levels": [0, 2]},
+  {"shape": "box", "size": [0.044, 0.075, 0.086], "at": ["-0.1", "y0 + hb - 0.11 - 0.13 * (i % nbd)", 0], "count": "(1) * (nbd) * (form == 1)", "turn": [0, 0, 0], "round": 0.002, "material": "band", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.032, "hb - 0.13", 0.028], "at": ["-0.1", "y0 + 0.045", 0], "count": "form == 2", "material": "post", "levels": [0, 2]},
+  {"shape": "lathe", "points": [[0.02, 0], [0.0325, 0], [0.0325, 0.075], [0.02, 0.075]], "at": ["-0.1", "y0 + hb - 0.11 - 0.13 * (i % nbd) - 0.08", 0], "count": "(1) * (nbd) * (form == 2)", "material": "band", "levels": [0, 1]},
+  {"shape": "tube", "path": [[0, 0, 0], [0, 0.03, -0.045], [0, 0.09, -0.045], [0, 0.09, 0.045], [0, 0.03, 0.045], [0, 0, 0]], "at": ["-0.1", "y0 + hb - 0.1", 0], "radius": 0.0125, "count": "form == 2", "bend": 0.03, "turn": [0, 0, 0], "material": "post", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.1, 0.0555, 0.075], "at": [-0.1, 0, 0], "when": "low == 1", "material": "rubber", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "posts", "name": {"pt": "Balizadores no trecho", "en": "Posts in the run"}, "is": "spans + 1", "unit": "count"},
+  {"id": "spacing", "name": {"pt": "Distância real", "en": "Actual spacing"}, "is": "span", "unit": "m"}
+ ]
+}

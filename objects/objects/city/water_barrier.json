@@ -1,0 +1,42 @@
+{
+ "id": "water_barrier",
+ "name": {"pt": "Barreira plástica", "en": "Water-filled barrier"},
+ "group": "city.barriers",
+ "place": "run",
+ "source": "Medidas de mercado: barreira de polietileno de 1,00 a 2,00 m por 80 cm a 1,10 m de altura e 40 a 60 cm de base, encaixe macho e fêmea com pino, bocal de enchimento de 10 cm no topo, dreno na base, 10 a 20 kg vazia e 200 a 600 kg cheia",
+ "box": ["len", "h", "d"],
+ "over": 0.035,
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.8, "max": 1.2, "step": 0.001, "default": 0.95, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Largura da base", "en": "Base width"}, "type": "length", "unit": "m", "min": 0.36, "max": 0.7, "step": 0.001, "default": 0.48, "handle": {"axis": "z", "still": "middle", "at": ["0", "0.2", "d / 2"]}},
+  {"id": "module", "name": {"pt": "Comprimento do módulo", "en": "Module length"}, "type": "length", "unit": "m", "min": 0.9, "max": 2.2, "step": 0.05, "default": 1.25},
+  {"id": "bandsw", "name": {"pt": "Faixa refletiva", "en": "Reflective strip"}, "type": "switch", "default": true},
+  {"id": "one", "name": {"pt": "Cor de um módulo", "en": "One colour"}, "type": "material", "kinds": ["plastic", "polymer"], "default": "plastic_orange"},
+  {"id": "two", "name": {"pt": "Cor do outro", "en": "The other colour"}, "type": "material", "kinds": ["plastic", "polymer"], "default": "plastic_white"}
+ ],
+ "let": [
+  {"id": "nm", "is": "max(1, round(len / module))"},
+  {"id": "mod", "is": "len / nm"},
+  {"id": "mb", "is": "mod - 0.05"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": ["mb"], "points": [["-d / 2", 0.09], ["d / 2", 0.09], ["d / 2", 0.2, 0.03], ["d * 0.27", 0.44, 0.06], ["d * 0.24", 0.47], ["-d * 0.24", 0.47], ["-d * 0.27", 0.44, 0.06], ["-d / 2", 0.2, 0.03]], "at": ["-len / 2 + mod * (i + 0.5)", 0, 0], "turn": [0, -90, 0], "count": "nm", "pick": "i % 2", "round": 0.02, "material": ["one", "two"], "levels": [0, 2]},
+  {"shape": "prism", "size": ["d * 0.44"], "points": [["-mb / 2", 0.45], ["mb / 2", 0.45], ["mb / 2", "h - 0.02", 0.05], ["mb / 2 - 0.12", "h - 0.02", 0.02], ["mb / 2 - 0.16", "h", 0.02], ["-mb / 2 + 0.16", "h", 0.02], ["-mb / 2 + 0.12", "h - 0.02", 0.02], ["-mb / 2", "h - 0.02", 0.05]], "at": ["-len / 2 + mod * (i + 0.5)", 0, 0], "count": "nm", "pick": "i % 2", "holes": [[["-1 * mb * 0.24 - mb * 0.13", 0.56, 0.05], ["-1 * mb * 0.24 + mb * 0.13", 0.56, 0.05], ["-1 * mb * 0.24 + mb * 0.13", "h - 0.14", 0.05], ["-1 * mb * 0.24 - mb * 0.13", "h - 0.14", 0.05]], [["1 * mb * 0.24 - mb * 0.13", 0.56, 0.05], ["1 * mb * 0.24 + mb * 0.13", 0.56, 0.05], ["1 * mb * 0.24 + mb * 0.13", "h - 0.14", 0.05], ["1 * mb * 0.24 - mb * 0.13", "h - 0.14", 0.05]]], "round": 0.018, "material": ["one", "two"], "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "q", "is": "i % 3"}], "size": ["q == 1 ? mb * 0.26 : mb * 0.17", 0.1, "d - 0.004"], "at": ["-len / 2 + mod * (floor(i / 3) + 0.5) + (q - 1) * mb * 0.415", 0, 0], "count": "nm * 3", "pick": "floor(i / 3) % 2", "round": 0.01, "hide": ["top"], "material": ["one", "two"], "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.075, "h - 0.12", 0.075], "at": ["-len / 2 + mod * (i + 1)", 0.06, 0], "count": "nm - 1", "round": 0.012, "material": "one", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.018, 0.05, 0.018], "at": ["-len / 2 + mod * (i + 1)", "h - 0.062", 0], "count": "nm - 1", "round": 0.004, "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.055, 0.022, 0.055], "at": ["-len / 2 + mod * (i + 0.5)", "h - 0.002", 0], "count": "nm", "round": 0.005, "material": "plastic_black", "levels": [0, 1]},
+  {"shape": "box", "size": [0.07, 0.014, 0.016], "at": ["-len / 2 + mod * (i + 0.5)", "h + 0.019", 0], "count": "nm", "round": 0.003, "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.026, 0.02, 0.026], "at": ["-len / 2 + mod * (i + 0.5)", 0.135, "d / 2 - 0.004"], "count": "nm", "turn": [90, 0, 0], "round": 0.004, "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "box", "size": ["mb * 0.6", 0.05, 0.002], "at": ["-len / 2 + mod * (floor(i / 2) + 0.5)", "h - 0.105", "(i % 2 == 0 ? -1 : 1) * (d * 0.22 + 0.0012)"], "count": "bandsw ? nm * 2 : 0", "pick": "floor(i / 2) % 2", "round": 0.0008, "material": ["two", "one"], "levels": [0, 1]}
+ ],
+ "corner": [
+  {"shape": "cyl", "size": [0.075, "h - 0.12", 0.075], "at": [0, 0.06, 0], "round": 0.012, "material": "one", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.018, 0.05, 0.018], "at": [0, "h - 0.062", 0], "round": 0.004, "material": "steel", "levels": [0, 0]}
+ ],
+ "facts": [
+  {"id": "modules", "name": {"pt": "Módulos no trecho", "en": "Modules in the run"}, "is": "nm", "unit": "count"},
+  {"id": "water", "name": {"pt": "Água para encher", "en": "Water to fill"}, "is": "len * (d * 0.32 + (h - 0.45) * d * 0.3) * 1000", "unit": "l"}
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "bus_stop": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 10,
+   "margin": 1.04
+  }
+ },
+ "bus_shelter": {
+  "shot": {
+   "azimuth": 32,
+   "raise": 10,
+   "margin": 1.04
+  }
+ },
+ "taxi_stand": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 9,
+   "margin": 1.04
+  }
+ },
+ "station_clock": {
+  "shot": {
+   "azimuth": 24,
+   "raise": 6,
+   "margin": 1.04
+  }
+ },
+ "station_sign": {
+  "shot": {
+   "azimuth": 24,
+   "raise": 6,
+   "margin": 1.04
+  }
+ },
+ "turnstile_line": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 14,
+   "margin": 1.04,
+   "open": {
+    "wide:0": 0.7,
+    "wide:1": 0.7
+   }
+  }
+ },
+ "platform_doors": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 8,
+   "margin": 1.04,
+   "open": {
+    "doors:2": 0.8,
+    "doors:3": 0.8
+   }
+  }
+ },
+ "tram_stop": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 10,
+   "margin": 0.98
+  }
+ },
+ "bus_shelter_double": {
+  "shot": {
+   "azimuth": 32,
+   "raise": 12,
+   "margin": 1.0
+  }
+ },
+ "bus_platform": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 10,
+   "margin": 1.0
+  }
+ },
+ "terminal_canopy": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 8,
+   "margin": 1.05
+  }
+ },
+ "station_canopy": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 6,
+   "margin": 1.08
+  }
+ },
+ "station_platform": {
+  "shot": {
+   "azimuth": 36,
+   "raise": 12,
+   "margin": 1.02
+  }
+ },
+ "metro_entrance": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 22,
+   "margin": 1.0
+  }
+ },
+ "brt_station": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 14,
+   "margin": 1.02,
+   "open": {
+    "doors:0": 0.8,
+    "doors:1": 0.8
+   }
+  }
+ }
+}
