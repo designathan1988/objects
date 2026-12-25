@@ -17,18 +17,24 @@ const canvas = $('view'), stage = new Stage(canvas); let library, world, control
 // ---------------------------------------------------------------- memory
 const snapshot = () => JSON.stringify({ place: app.place, object: app.object, items: world.save(), chosen: app.chosen ? world.items.indexOf(app.chosen) : -1 });
 let last = null, came = null; // the scene at the last step, and as it was made
+let shown = null, stood = null, asked = null; // which scene stands there (null while another is on its way), the one before it, the last one asked for
 /** After a change is finished: remembers how things were before it. */
-function commit() { const now = snapshot(); if (now === last) return; app.past.push(last); if (app.past.length > 200) app.past.shift(); app.future = []; last = now; keep(); history() }
+function commit() { if (!shown) return; const now = snapshot(); if (now === last) return; app.past.push(last); if (app.past.length > 200) app.past.shift(); app.future = []; last = now; keep(); history() }
 /** Remembers a scene only where it was changed, so that one nobody touched is always shown as it is made today. */
-function keep() { const key = app.place === 'object' ? `object:${app.object}` : app.place, items = world.save(); if (JSON.stringify(items) === came) delete app.saved[key]; else app.saved[key] = items; try { localStorage.setItem(KEEP, JSON.stringify({ place: app.place, object: app.object, saved: app.saved, snap: app.snap })) } catch { /* a full or closed store only loses the memory of this visit */ } }
-async function travel(from, to) { if (!from.length) return; to.push(last); last = from.pop(); const s = JSON.parse(last); if (s.place !== app.place || (s.place === 'object' && s.object !== app.object)) await go(s.place, s.object, s.items, false); else await restore(s.items); choose(world.items[s.chosen] ?? (app.place === 'object' ? world.items[0] : null)); keep(); history() }
+function keep() { if (!shown) return; const key = app.place === 'object' ? `object:${app.object}` : app.place, items = world.save(); if (JSON.stringify(items) === came) delete app.saved[key]; else app.saved[key] = items; try { localStorage.setItem(KEEP, JSON.stringify({ place: app.place, object: app.object, saved: app.saved, snap: app.snap })) } catch { /* a full or closed store only loses the memory of this visit */ } }
+async function travel(from, to) { if (!shown || !from.length) return; to.push(last); last = from.pop(); const s = JSON.parse(last); if (s.place !== app.place || (s.place === 'object' && s.object !== app.object)) await go(s.place, s.object, s.items, false); else await restore(s.items); choose(world.items[s.chosen] ?? (app.place === 'object' ? world.items[0] : null)); keep(); history() }
 async function restore(items) { for (const i of items) await library.recipe(i.id); app.chosen = null; app.moving.clear(); for (const i of [...world.items]) world.remove(i); for (const p of items) world.put(p, true); for (const w of world.walls) world.cut(w); world.deck(); world.setLevel(app.level); after() }
 function history() { $('undo').disabled = !app.past.length; $('redo').disabled = !app.future.length }
 
 // ---------------------------------------------------------------- places
+/** Shows a scene, or one object. False when it did not come: another was asked for meanwhile, or the network failed. */
 async function go(place, object = app.object, items = null, fresh = true) {
+  const mine = asked = {}; stood = shown ?? stood; shown = null;
   app.place = place; app.object = object; app.chosen = null; app.drawing = null; app.moving.clear(); const m = app.mood[place], own = items ?? app.saved[place === 'object' ? `object:${object}` : place] ?? null; world.night = m === 'night'; world.level = app.level;
-  await world.open(place === 'object' ? await library.recipe(object) : place, own?.length ? own : null); stage.mood(m); world.setNight(m === 'night'); view('far'); if (place === 'object') choose(world.items[0]); else choose(null); if (fresh) { last = snapshot(); app.past = []; app.future = []; history() } places(); shelf(); bar(); after(); came = own?.length ? null : JSON.stringify(world.save());
+  try { const recipe = place === 'object' && await library.recipe(object); if (mine !== asked || !await world.open(recipe || place, own?.length ? own : null)) return false } catch (e) {
+    console.error(e); if (mine !== asked || !stood) return false; Object.assign(app, stood); shown = stood; world.night = app.mood[app.place] === 'night'; places(); bar(); if (app.place === 'object') choose(world.items[0]); say(OFFLINE); return false;
+  }
+  shown = { place, object }; stage.mood(m); world.setNight(m === 'night'); view('far'); if (place === 'object') choose(world.items[0]); else choose(null); if (fresh) { last = snapshot(); app.past = []; app.future = []; history() } places(); shelf(); bar(); after(); came = own?.length ? null : JSON.stringify(world.save()); return true;
 }
 /** The camera's two standing places in a scene; for one object, just far enough to see it whole. */
 function view(which) {
@@ -60,8 +66,11 @@ function bar() {
 function choose(item) { app.chosen = item; panel.show(item); frameOf(item); grip(); uses(); if (!item) $('count').textContent = $('count').textContent.replace(/, refeito.*/, ''); stage.overlayDirty = true }
 /** Sets values and builds again; gives back false, and leaves all as it was, if there is no room. */
 function set(item, change) { const before = { ...item.values }; Object.assign(item.values, change); try { world.refresh(item) } catch (e) { item.values = before; world.refresh(item); say(`Receita: ${e.message}`); return false } const why = world.clash(item); if (why) { item.values = before; world.refresh(item); say(NO_ROOM[why]); return false } if (item === app.chosen) { panel.sync(); frameOf(item) } after(); return true }
+const OFFLINE = 'Não consegui carregar. Confira a internet e tente de novo';
 const NO_ROOM = { wall: 'Não cabe: encosta na parede', opening: 'Não cabe: encosta em outra janela', object: 'Não cabe: encosta em outro objeto', floor: 'Fora do piso' };
 const snapped = (v, free) => free || !app.snap ? Math.round(v * 1000) / 1000 : Math.round(Math.round(v / app.snap) * app.snap * 1000) / 1000;
+/** A recipe for the scene that stands there: nothing, and a word about why, when the scene or the recipe did not come. */
+async function fetched(id) { const here = shown; if (!here) return say('A cena ainda está abrindo'); try { const r = await library.recipe(id); return here === shown ? r : null } catch (e) { console.error(e); say(OFFLINE) } }
 /** Built once, then moved from place to place until there is room. */
 function fit(plan, poses) {
   const i = world.put(plan, true);
@@ -73,7 +82,7 @@ function* ring(reach, step, corner) { for (let r = 0; r < reach; r += step) for 
 /** Places along a wall, from its middle outwards, floor by floor. */
 function* onWall(w, high) { for (const y of w.storeys ?? [0]) for (let s = 0; s < w.len / 2; s += 0.25) for (const way of s ? [1, -1] : [1]) yield { s: s * way, y: y + high } }
 async function add(id) {
-  if (app.place === 'object') return go('object', id); const recipe = await library.recipe(id); if (recipe.place === 'run') return drawPath(id); const plan = { id, seed: 1 + Math.floor(Math.random() * 999) }, near = controls.target;
+  if (app.place === 'object') return go('object', id); const recipe = await fetched(id); if (!recipe) return; if (recipe.place === 'run') return drawPath(id); const plan = { id, seed: 1 + Math.floor(Math.random() * 999) }, near = controls.target;
   const attempt = (first, poses) => fit({ ...plan, ...first }, poses);
   if (recipe.place === 'opening') { for (const w of [...world.walls].sort((a, b) => b.group.visible - a.group.visible)) if (attempt({ wall: w.index }, () => onWall(w, 0))) return; return say('Não há parede livre para mais uma janela') }
   if (world.hangs({ recipe })) { // on the wall one is looking at, at the height such a thing is usually hung
@@ -102,7 +111,7 @@ async function scene(what) {
 function remove(item) { if (app.place === 'object') return; world.remove(item); choose(null); after(); commit() }
 function copy(item) { app.clip = world.save()[world.items.indexOf(item)]; say('Copiado. Ctrl+V cola em qualquer cena') }
 async function paste(plan = app.clip) {
-  if (!plan || app.place === 'object') return say(plan ? 'Abra uma cena para colar' : 'Nada copiado'); const recipe = await library.recipe(plan.id), p = structuredClone(plan), full = () => say('Não há lugar livre para a cópia');
+  if (!plan || app.place === 'object') return say(plan ? 'Abra uma cena para colar' : 'Nada copiado'); const recipe = await fetched(plan.id), p = structuredClone(plan), full = () => say('Não há lugar livre para a cópia'); if (!recipe) return;
   if (recipe.place === 'run') { for (let k = 1; k < 30; k++) { const i = world.put({ ...p, path: (p.path ?? [[0, 0], [2, 0]]).map(([x, z]) => [x + k * 0.5, z + k * 0.5]) }); if (!world.clash(i)) { choose(i); after(); return commit() } world.remove(i) } return full() }
   if (recipe.place === 'opening' || world.hangs({ recipe })) { // beside it, then on the other floors, then on the other walls
     const own = world.walls[Math.min(p.wall ?? 0, world.walls.length - 1)], y = p.y ?? 0, high = y - Math.max(0, ...(own.storeys ?? [0]).filter(f => f <= y + 0.01)), beside = function* () { for (let k = 1; k < 60; k++) yield { s: (p.s ?? 0) + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 0.25, y } };
@@ -235,6 +244,6 @@ async function start() {
   controls = new OrbitControls(stage.camera, canvas); controls.enableDamping = true; controls.dampingFactor = 0.12; controls.maxPolarAngle = Math.PI * 0.56; controls.minDistance = 0.35; controls.maxDistance = 60; controls.zoomToCursor = true; controls.addEventListener('change', () => { stage.touch(); float() });
   panel = new Panel($('panel'), { runs: (i, id) => app.moving.has(`${world.items.indexOf(i)}|${id}`), materials, app, set, commit, copy, paste, remove, turn, swing, world, stage, reset: i => { i.values = {}; i.seed = 1; world.refresh(i); panel.show(i); after(); commit() }, vary: i => { i.seed = 1 + Math.floor(Math.random() * 9999); world.refresh(i); panel.sync(); after(); commit() }, seed: (i, s) => { i.seed = s; world.refresh(i); after(); commit() }, light: (i, on) => { i.on = on; i.view.light(on); world.setNight(world.night); after(); commit() }, share: (i, id, v) => { i.shares[id] = v; for (const k of Object.keys(i.shares)) if (k.startsWith(`${id}:`)) delete i.shares[k]; i.view.pose(); stage.touch() }, recipePane });
   if (kept?.saved) { app.saved = kept.saved; if (kept.snap !== undefined) app.snap = kept.snap; if (index.objects.some(o => o.id === kept.object)) app.object = kept.object; if (kept.place in SCENES) app.place = kept.place } new ResizeObserver(size).observe(canvas.parentElement); size(); document.querySelector('main').dataset.tab = 'panel'; $('tabs').querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === 'panel'));
-  try { await go(app.place, app.object) } catch (e) { console.error(e); app.saved = {}; await go('object', 'sofa') } $('wait').remove(); requestAnimationFrame(frame); window.__grips = () => grips; window.studio = { size, app, stage, world, library, controls, set, choose, go, commit, worst: () => worst };
+  if (!await go(app.place, app.object) && !await go('object', 'sofa')) return $('wait').textContent = 'Não consegui carregar. Confira a internet e abra de novo.'; $('wait').remove(); requestAnimationFrame(frame); window.__grips = () => grips; window.studio = { size, app, stage, world, library, controls, set, choose, go, commit, worst: () => worst };
 }
 start().catch(e => { console.error(e); $('wait').textContent = 'Não consegui iniciar: este navegador precisa de WebGL 2.' });

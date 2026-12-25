@@ -111,6 +111,8 @@ node tools/pictures.mjs stool                          its picture
 python tools/cost.py objects/objects/interior/stool.json    where its triangles go
 python tools/bake_today.py                             the game's table of today
 python check_objects.py objects                        the contract
+python tools/extremes.py --only stool                  the contract, with several measures at their ends at once
+node tools/side_by_side.mjs stool stool.jpg            near, medium and far beside each other
 node tools/bench.mjs stool                             how long it takes to be built again
 ```
 

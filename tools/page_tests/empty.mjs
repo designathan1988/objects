@@ -1,0 +1,6 @@
+// A scene emptied and brought back.
+import { tools } from './lib.mjs';
+export default async ({ page }) => { const t = tools(page), n = () => page.evaluate(() => studio.world.items.length); await page.click('[data-place="room"]'); await page.waitForFunction(() => studio.world.items.length > 8, null, { timeout: 60000 }); await page.waitForTimeout(400); const full = await n();
+  await page.click('[data-act="scene:empty"]'); await page.waitForTimeout(300); const empty = await n(); t.check(`emptied: ${full} to ${empty}`, empty === 2);
+  for (const id of ['canopy_bed', 'sofa_l']) { await page.evaluate(id => document.querySelector(`[data-object="${id}"]`).click(), id); await page.waitForFunction(id => studio.app.chosen?.id === id, id, { timeout: 30000 }).catch(() => {}); t.check(`${id} has room now`, await page.evaluate(id => studio.app.chosen?.id === id && !studio.world.clash(studio.app.chosen), id)) }
+  await page.click('[data-act="scene:back"]'); await page.waitForFunction(k => studio.world.items.length === k, full, { timeout: 30000 }).catch(() => {}); t.check('back as it came', await n() === full); await page.click('#undo'); await page.waitForFunction(() => studio.world.items.length === 4, null, { timeout: 30000 }).catch(() => {}); t.check(`undone: ${await n()}`, await n() === 4); };

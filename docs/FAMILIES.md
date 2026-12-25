@@ -58,6 +58,8 @@ The pieces with a `today` name in `reference/objects.csv` also need `today=dict(
 python3 tools/families/<file>.py                                       write the recipes
 python3 tools/build_index.py                                           put them in the list
 python3 check_objects.py objects --only id,id | grep -v pictures/      the contract (seconds)
+python3 tools/extremes.py --only id,id                                 the contract, with several measures at their ends at once
+node tools/side_by_side.mjs id,id sheets/work/levels.jpg               near, medium and far beside each other
 python3 tools/cost.py objects/objects/<kind>/<id>.json                 where the triangles go
 flock /tmp/city_render.lock env SHEET=<file> timeout 170 node tools/sheets.mjs group <group> 12 id,id,...       all of them as they come -> sheets/<file>.jpg
 flock /tmp/city_render.lock env SHEET=<file> timeout 170 node tools/sheets.mjs six <group> 8 id,id,id           three of them in six sizes -> sheets/<file>_sizes.jpg

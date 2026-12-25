@@ -1,0 +1,3 @@
+// Nothing overlaps in the four scenes; ONLY=room,street.
+import { tools } from './lib.mjs';
+export default async ({ page }) => { const t = tools(page); for (const place of (process.env.ONLY ?? 'room,facade,lot,street').split(',')) { await page.click(`[data-place="${place}"]`); await page.waitForFunction(p => studio.app.place === p && studio.world.place === p && studio.world.items.length > 5, place, { timeout: 60000 }); await page.waitForTimeout(500); const r = await page.evaluate(() => ({ n: studio.world.items.length, c: studio.world.counts(), bad: studio.world.items.map(i => [i.id, studio.world.clash(i), i.at.map(v => +v.toFixed(2)).join()]).filter(x => x[1]).map(x => x.join(' ')) })); t.log(place, r); t.check(`nothing overlaps: ${place}`, !r.bad.length) } };

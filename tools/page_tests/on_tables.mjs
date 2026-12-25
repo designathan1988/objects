@@ -1,0 +1,10 @@
+// Small things stand on tables and go with them.
+import { tools } from './lib.mjs';
+export default async ({ page }) => { const t = tools(page), it = id => page.evaluate(id => { const i = studio.world.items.find(i => i.id === id); return i && { at: i.at, y: +i.y.toFixed(3), turn: i.turn } }, id), add = async id => { await page.evaluate(id => document.querySelector(`[data-object="${id}"]`).click(), id); await page.waitForFunction(id => studio.app.chosen?.id === id, id, { timeout: 15000 }).catch(() => {}) };
+  await page.click('[data-place="room"]'); await page.waitForFunction(() => studio.world.items.some(i => i.id === 'table')); await page.waitForTimeout(500);
+  await page.evaluate(() => studio.world.remove(studio.world.items.find(i => i.id === 'coffee_table'))); await add('table_lamp'); let l = await it('table_lamp'), a = await it('table'); t.log('lamp', [l, a]); t.check('a lamp stands on the table', l && Math.abs(l.y - 0.75) < 0.01);
+  await add('microwave'); const m = await it('microwave'); t.log('microwave', m); t.check('a microwave oven too', m && m.y > 0.5);
+  await t.pull(await t.at(a.at[0] - 0.75, 0.75, a.at[1] + 0.3), await t.at(a.at[0] - 1.35, 0.75, a.at[1] + 0.7)); const b = await it('table'), k = await it('table_lamp'); t.log('moved', [b, k]); t.check('the lamp goes with its table', Math.hypot(b.at[0] - a.at[0], b.at[1] - a.at[1]) > 0.3 && Math.hypot(k.at[0] - l.at[0] - (b.at[0] - a.at[0]), k.at[1] - l.at[1] - (b.at[1] - a.at[1])) < 0.002);
+  await page.evaluate(() => { const i = studio.world.items.find(i => i.id === 'table'); studio.set(i, { h: 0.9 }) }); t.check('and rises with it', Math.abs((await it('table_lamp')).y - 0.9) < 0.01);
+  await page.evaluate(() => studio.choose(studio.world.items.find(i => i.id === 'table'))); await page.keyboard.press('r'); await page.waitForTimeout(100); t.log('turned', [await it('table'), await it('table_lamp')]);
+  await page.keyboard.press('Delete'); t.check('without a table it is on the floor', (await it('table_lamp')).y < 0.01); };

@@ -26,12 +26,15 @@ python studio/serve.py        opens the studio at http://localhost:8000
 ## Tests
 
 ```
-python check_objects.py objects --phase 1          the contract, about a minute
+python check_objects.py objects --phase 1          the contract, some minutes
+python tools/extremes.py 0 4                       the same questions where several measures are at their ends, on a quarter of the objects
 node recipe.js                                     the numbers of golden.json
 node tools/test_mesh.mjs                           the mesher, on the shapes of golden.json
 node tools/test_mesh.mjs recipes 0 3               the mesher, on a third of the recipes (then 1 3 and 2 3)
 node tools/levels.mjs 0 4                          near, medium and far against each other, on a quarter of the objects
 node tools/bench.mjs                               how long a rebuild takes
+node tools/test_page.mjs                           the studio, driven as a person would; needs Playwright
+GROUP=city node tools/test_page.mjs placing        every object of a group added to its scene, some minutes
 ```
 
 `addons/objects/README.md` and `native/README.md` tell how to run theirs.

@@ -1,0 +1,6 @@
+// What every test of the page uses: read a value, find a handle, pull it, say whether something holds.
+export const tools = page => ({ log: (n, v) => console.log('    ', n, JSON.stringify(v)), get: f => page.evaluate(f), check: (n, ok) => { console.log(ok ? 'ok  ' : 'FAIL', n); if (!ok) process.exitCode = 1 },
+  pickFrom: async id => { await page.evaluate(id => document.querySelector(`[data-object="${id}"]`).click(), id); await page.waitForFunction(id => studio.app.chosen?.id === id, id, { timeout: 60000 }); await page.waitForTimeout(100) }, // from the list, and there
+  grip: (kind, axis) => page.evaluate(([kind, axis]) => { const c = document.getElementById('view').getBoundingClientRect(), g = window.__grips().find(g => g.kind === kind && (!axis || g.moves[0].axis?.join() === axis)); return g && [g.spot[0] + c.left, g.spot[1] + c.top] }, [kind, axis]),
+  at: (x, y, z) => page.evaluate(([x, y, z]) => { const cam = studio.stage.camera, c = document.getElementById('view').getBoundingClientRect(), p = cam.position.clone().set(x, y, z).project(cam); return [(p.x + 1) / 2 * c.width + c.left, (1 - p.y) / 2 * c.height + c.top] }, [x, y, z]),
+  pull: async (from, to, steps = 6) => { await page.mouse.move(...from); await page.mouse.down(); await page.mouse.move(...to, { steps }); await page.mouse.up(); await page.waitForTimeout(80) } });
