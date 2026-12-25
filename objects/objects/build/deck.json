@@ -1,0 +1,78 @@
+{
+ "id": "deck",
+ "name": {"pt": "Deck", "en": "Deck"},
+ "group": "build.lot_leisure",
+ "place": "ground",
+ "source": "Medidas de mercado: réguas de 9 a 14 cm por 2 a 3 cm com 4 a 8 mm de folga, barrotes a cada 40 a 50 cm; ABNT NBR 9050: degrau de 16 a 18 cm por 28 a 32 cm; NBR 14718: guarda-corpo de 1,10 m",
+ "box": ["w", "h + (rail ? 1.1 : 0)", "deep"],
+ "below": 0.02,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.8, "max": 8, "step": 0.001, "default": 3.2, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade (sem a escada)", "en": "Depth (without the steps)"}, "type": "length", "unit": "m", "min": 0.8, "max": 8, "step": 0.001, "default": 2.6, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do piso", "en": "Floor height"}, "type": "length", "unit": "m", "min": 0.08, "max": 1.5, "step": 0.001, "default": 0.36, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "board", "name": {"pt": "Largura da régua", "en": "Board width"}, "type": "length", "unit": "m", "min": 0.09, "max": 0.22, "step": 0.005, "default": 0.14},
+  {"id": "gap", "name": {"pt": "Folga entre réguas", "en": "Gap between boards"}, "type": "length", "unit": "m", "min": 0.003, "max": 0.012, "step": 0.001, "default": 0.006},
+  {"id": "way", "name": {"pt": "Direção das réguas", "en": "Board direction"}, "type": "choice", "default": "x", "options": [{"id": "x", "name": {"pt": "Ao longo da largura", "en": "Along the width"}}, {"id": "z", "name": {"pt": "Ao longo da profundidade", "en": "Along the depth"}}]},
+  {"id": "steps", "name": {"pt": "Escada na frente", "en": "Steps in front"}, "type": "choice", "default": "part", "options": [{"id": "none", "name": {"pt": "Sem escada", "en": "None"}}, {"id": "part", "name": {"pt": "Um trecho", "en": "Part of the front"}}, {"id": "full", "name": {"pt": "A frente toda", "en": "The whole front"}}]},
+  {"id": "rail", "name": {"pt": "Guarda-corpo", "en": "Guard rail"}, "type": "switch", "default": false},
+  {"id": "lamps", "name": {"pt": "Luzes embutidas", "en": "Recessed lights"}, "type": "switch", "default": true},
+  {"id": "wood", "name": {"pt": "Réguas", "en": "Boards"}, "type": "material", "kinds": ["wood"], "default": "teak"},
+  {"id": "frame", "name": {"pt": "Estrutura", "en": "Structure"}, "type": "material", "kinds": ["wood", "metal"], "default": "oak_smoked"},
+  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal"], "default": "steel_brushed", "when": "rail || lamps"}
+ ],
+ "let": [
+  {"id": "ns", "is": "steps == 0 ? 0 : ceil(h / 0.18) - 1"},
+  {"id": "rs", "is": "h / (ns + 1)"},
+  {"id": "sd", "is": "ns * 0.3"},
+  {"id": "deep", "is": "d + sd"},
+  {"id": "zc", "is": "-sd / 2"},
+  {"id": "zf", "is": "zc + d / 2"},
+  {"id": "sw", "is": "steps == 2 ? w : clamp(w * 0.45, min(w, 0.9), 1.8)"},
+  {"id": "across", "is": "way == 0 ? d : w"},
+  {"id": "run", "is": "way == 0 ? w : d"},
+  {"id": "nb", "is": "max(2, floor((across + gap) / (board + gap) + 0.5))"},
+  {"id": "bw", "is": "(across + gap) / nb - gap"},
+  {"id": "np", "is": "max(1, ceil(run / 3.6))"},
+  {"id": "nj", "is": "max(2, ceil((run - 0.11) / 0.48) + 1)"},
+  {"id": "jh", "is": "clamp(h - 0.075, 0.03, 0.11)"},
+  {"id": "ph", "is": "h - 0.026 - jh - 0.03"},
+  {"id": "px", "is": "max(2, ceil((w - 0.2) / 1.9) + 1)"},
+  {"id": "pz", "is": "max(2, ceil((d - 0.2) / 1.9) + 1)"},
+  {"id": "rx", "is": "max(2, ceil((w - 0.1) / 1.3) + 1)"},
+  {"id": "rz", "is": "max(2, ceil((d - 0.1) / 1.3) + 1)"},
+  {"id": "nl_", "is": "clamp(round(w / 1.1), 2, 6)"}
+ ],
+ "parts": [
+  {"shape": "box", "let": [{"id": "r_", "is": "floor(i / (np + 1))"}, {"id": "o_", "is": "np > 1 && r_ % 2 == 1 ? 0.5 : 0"}, {"id": "x0", "is": "max(0, (i % (np + 1) - o_) * run / np)"}, {"id": "x1", "is": "min(run, (i % (np + 1) + 1 - o_) * run / np)"}], "size": ["way == 0 ? x1 - x0 - 0.003 : bw", 0.025, "way == 0 ? bw : x1 - x0 - 0.003"], "at": ["way == 0 ? -w / 2 + (x0 + x1) / 2 : -w / 2 + bw / 2 + (bw + gap) * r_", "h - 0.025", "zc + (way == 0 ? -d / 2 + bw / 2 + (bw + gap) * r_ : -d / 2 + (x0 + x1) / 2)"], "count": "nb * (np + 1)", "when": "x1 - x0 > 0.01", "round": 0.003, "hide": ["bottom"], "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.024, "d"], "at": [0, "h - 0.025", "zc"], "material": "wood", "levels": [2, 2]},
+  {"shape": "box", "let": [{"id": "sd_", "is": "i % 2"}, {"id": "u_", "is": "(bw + gap) * floor(i / 2) + bw / 2"}], "size": [0.006, 0.0008, 0.006], "at": ["-w / 2 + (way == 0 ? (sd_ == 0 ? 0.04 : w - 0.04) : u_)", "h", "zc - d / 2 + (way == 0 ? u_ : sd_ == 0 ? 0.04 : d - 0.04)"], "count": "nb * 2", "hide": ["bottom", "left", "right", "front", "back"], "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": ["way == 0 ? 0.05 : w - 0.06", "jh", "way == 0 ? d - 0.06 : 0.05"], "at": ["way == 0 ? -w / 2 + 0.058 + (w - 0.116) * i / (nj - 1) : 0", "h - 0.026 - jh", "zc + (way == 0 ? 0 : -d / 2 + 0.058 + (d - 0.116) * i / (nj - 1))"], "count": "nj", "hide": ["top"], "material": "frame", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.012", "jh + 0.02", 0.02], "at": [0, "h - 0.0255 - jh - 0.02", "zc + (i == 0 ? -1 : 1) * (d / 2 - 0.016)"], "count": 2, "round": 0.003, "hide": ["top"], "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": [0.02, "jh + 0.02", "d - 0.054"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.016)", "h - 0.0255 - jh - 0.02", "zc"], "count": 2, "round": 0.003, "hide": ["top", "front", "back"], "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": [0.09, "ph", 0.09], "at": ["-w / 2 + 0.09 + (w - 0.18) * (i % px) / (px - 1)", 0.03, "zc - d / 2 + 0.09 + (d - 0.18) * floor(i / px) / (pz - 1)"], "count": "ph > 0.03 ? px * pz : 0", "hide": ["top", "bottom"], "grain": "y", "material": "frame", "levels": [0, 2]},
+  {"shape": "box", "size": [0.2, 0.05, 0.2], "at": ["-w / 2 + 0.09 + (w - 0.18) * (i % px) / (px - 1)", -0.02, "zc - d / 2 + 0.09 + (d - 0.18) * floor(i / px) / (pz - 1)"], "count": "ph > 0.03 ? px * pz : 0", "hide": ["bottom"], "round": 0.004, "material": "concrete_fair", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": ["sw", 0.025, "0.147"], "at": [0, "rs * (k + 1) - 0.025", "zf + 0.3 * (ns - k - 1) + 0.0745 + 0.151 * (i % 2)"], "count": "2 * ns", "round": 0.003, "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": ["sw - 0.052", "i < ns ? rs - 0.026 : max(0.001, rs - 0.047 - jh)", 0.018], "at": [0, "rs * i + 0.0005", "zf + 0.3 * (ns - i) - 0.02"], "count": "ns > 0 ? ns + 1 : 0", "when": "i < ns || rs - 0.047 - jh > 0.004", "round": 0.002, "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": [0.025, "rs * (k + 1) - 0.0255", "0.3 - 0.002"], "at": ["(i % 2 == 0 ? -1 : 1) * (sw / 2 - 0.0255)", 0, "zf + 0.3 * (ns - k - 0.5)"], "count": "2 * ns", "hide": ["top", "bottom"], "material": "frame", "levels": [0, 1]},
+  {"shape": "box", "size": ["sw", "rs * (i + 1)", 0.3], "at": [0, 0, "zf + 0.3 * (ns - i - 0.5)"], "count": "ns", "hide": ["bottom", "back"], "material": "wood", "levels": [2, 2]},
+  {"shape": "box", "size": [0.06, "1.06 + jh", 0.06], "at": ["i < rx ? -w / 2 + 0.05 + (w - 0.1) * i / (rx - 1) : ((i - rx) % 2 == 0 ? -1 : 1) * (w / 2 - 0.05)", "h - jh", "zc + (i < rx ? -d / 2 + 0.05 : -d / 2 + 0.05 + (d - 0.1) * (floor((i - rx) / 2) + 1) / (rz - 1))"], "count": "rail ? rx + 2 * (rz - 1) : 0", "round": 0.004, "grain": "y", "hide": ["bottom"], "material": "frame", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.035, 0.09], "at": [0, "h + 1.0605", "zc - d / 2 + 0.05"], "when": "rail", "round": 0.005, "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": [0.09, 0.035, "d - 0.095"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.045)", "h + 1.0605", "zc + 0.0475"], "count": "rail ? 2 : 0", "round": 0.005, "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.1", 0.006, 0.006], "at": [0, "h + 0.1 + 0.1 * i", "zc - d / 2 + 0.05"], "count": "rail ? 10 : 0", "hide": ["left", "right"], "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.006, 0.006, "d - 0.1"], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.05)", "h + 0.1 + 0.1 * floor(i / 2)", "zc"], "count": "rail ? 20 : 0", "hide": ["front", "back"], "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.034, 0.0025, 0.034], "at": ["-w / 2 + w * (i + 0.5) / nl_", "h - 0.0005", "zf - 0.12"], "count": "lamps ? nl_ : 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.025, 0.0032, 0.025], "at": ["-w / 2 + w * (i + 0.5) / nl_", "h - 0.0002", "zf - 0.12"], "count": "lamps ? nl_ : 0", "material": "lamp_strip", "levels": [0, 1]}
+ ],
+ "lights": [
+  {"at": ["-w / 2 + w * (i + 0.5) / nl_", "h + 0.06", "zf - 0.12"], "lumens": 90, "kelvin": 2800, "count": "lamps ? nl_ : 0"}
+ ],
+ "anchors": [
+  {"id": "top", "kind": "stand", "at": [0, "h", "zc"], "face": 0}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * d", "unit": "m2"},
+  {"id": "boards", "name": {"pt": "Réguas", "en": "Boards"}, "is": "nb", "unit": "count"},
+  {"id": "risers", "name": {"pt": "Degraus até o piso", "en": "Risers to the floor"}, "is": "ns + 1", "unit": "count"},
+  {"id": "rise", "name": {"pt": "Altura de cada degrau", "en": "Height of each step"}, "is": "rs", "unit": "m"}
+ ]
+}

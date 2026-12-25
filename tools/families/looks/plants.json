@@ -1,0 +1,19 @@
+{
+ "tree_fern": {"shot": {"raise": 10}},
+ "bamboo": {"shot": {"raise": 8}},
+ "tall_grass": {"shot": {"raise": 12}},
+ "ornamental_grass": {"shot": {"raise": 12}},
+ "cactus": {"shot": {"raise": 12}},
+ "banana_plant": {"shot": {"raise": 8}},
+ "bird_of_paradise": {"shot": {"raise": 14}},
+ "ivy": {"shot": {"azimuth": 28, "raise": 14}},
+ "climbing_plant": {"shot": {"azimuth": 28, "raise": 10}},
+ "reeds": {"shot": {"raise": 10}},
+ "water_lily": {"shot": {"raise": 28}},
+ "flower_bed": {"shot": {"raise": 26}},
+ "crop_corn": {"shot": {"azimuth": 38, "raise": 16}},
+ "crop_soy": {"shot": {"azimuth": 38, "raise": 24}},
+ "crop_cane": {"shot": {"azimuth": 38, "raise": 14}},
+ "crop_coffee": {"shot": {"azimuth": 38, "raise": 18}},
+ "vegetable_rows": {"shot": {"azimuth": 38, "raise": 24}}
+}

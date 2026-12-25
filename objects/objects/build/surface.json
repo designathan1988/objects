@@ -1,0 +1,57 @@
+{
+ "id": "surface",
+ "name": {"pt": "Cobertura de solo", "en": "Ground cover"},
+ "group": "build.lot_leisure",
+ "place": "ground",
+ "source": "Medidas de mercado: grama com 3 a 6 cm de altura, brita e pedrisco em camada de 5 cm, areia de 5 a 10 cm, casca de pinus de 5 a 8 cm, terra solta de 10 cm; limitador de 5 a 15 cm",
+ "box": ["w", "h", "d"],
+ "over": "0.03 + (kind == 0 ? tall * 1.7 + 0.12 : 0.06)",
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.5, "max": 12, "step": 0.001, "default": 4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.5, "max": 12, "step": 0.001, "default": 4, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura da borda", "en": "Edge height"}, "type": "length", "unit": "m", "min": 0.05, "max": 0.5, "step": 0.001, "default": 0.1, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "kind", "name": {"pt": "Cobertura", "en": "Cover"}, "type": "choice", "default": "grass", "options": [{"id": "grass", "name": {"pt": "Grama", "en": "Grass"}}, {"id": "gravel", "name": {"pt": "Pedrisco", "en": "Gravel"}}, {"id": "sand", "name": {"pt": "Areia", "en": "Sand"}}, {"id": "bark", "name": {"pt": "Casca de pinus", "en": "Bark chips"}}, {"id": "soil", "name": {"pt": "Terra", "en": "Soil"}}]},
+  {"id": "form", "name": {"pt": "Formato", "en": "Shape"}, "type": "choice", "default": "square", "options": [{"id": "square", "name": {"pt": "Reto", "en": "Straight"}}, {"id": "oval", "name": {"pt": "Oval", "en": "Oval"}}]},
+  {"id": "edge", "name": {"pt": "Borda", "en": "Edge"}, "type": "choice", "default": "bricks", "options": [{"id": "none", "name": {"pt": "Sem borda", "en": "None"}}, {"id": "bricks", "name": {"pt": "Tijolos", "en": "Bricks"}}, {"id": "timber", "name": {"pt": "Madeira", "en": "Timber"}}, {"id": "stones", "name": {"pt": "Pedras", "en": "Stones"}}, {"id": "steel", "name": {"pt": "Chapa de metal", "en": "Metal strip"}}]},
+  {"id": "dense", "name": {"pt": "Folhas, pedras, lascas ou ondas", "en": "Blades, pebbles, chips or ripples"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.8},
+  {"id": "tall", "name": {"pt": "Altura da grama", "en": "Grass height"}, "type": "length", "unit": "m", "min": 0.03, "max": 0.4, "step": 0.005, "default": 0.07, "when": "kind == 0"},
+  {"id": "bloom", "name": {"pt": "Flores no gramado", "en": "Flowers in the grass"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.2, "when": "kind == 0"},
+  {"id": "leaf", "name": {"pt": "Grama", "en": "Grass"}, "type": "material", "kinds": ["leaf"], "default": "grass", "when": "kind == 0"},
+  {"id": "flower", "name": {"pt": "Flor", "en": "Flower"}, "type": "material", "kinds": ["flower"], "default": "flower_white", "when": "kind == 0 && bloom > 0"},
+  {"id": "rim", "name": {"pt": "Material da borda", "en": "Edge material"}, "type": "material", "kinds": ["clay", "masonry", "stone", "wood", "metal"], "default": "terracotta", "when": "edge > 0"}
+ ],
+ "let": [
+  {"id": "eg", "is": "edge == 0 ? 0 : edge == 1 ? 0.1 : edge == 2 ? 0.06 : edge == 3 ? 0.14 : 0.008"},
+  {"id": "rx", "is": "w / 2 - eg"},
+  {"id": "rz", "is": "d / 2 - eg"},
+  {"id": "ys", "is": "h - (edge == 0 ? 0 : 0.02)"},
+  {"id": "many", "is": "max(1, dense * min(rx * rz * 340, kind == 0 ? 390 : kind == 3 ? 400 : 160))"},
+  {"id": "gx", "is": "max(1, min(400, floor(sqrt(many * rx / rz))))"},
+  {"id": "gz", "is": "max(1, floor(many / gx))"},
+  {"id": "seg", "is": "edge == 1 ? 0.22 : edge == 2 ? (form == 0 ? 1.6 : 0.35) : edge == 3 ? 0.38 : (form == 0 ? 1.5 : 0.3)"},
+  {"id": "ex", "is": "max(1, min(40, round(w / seg)))"},
+  {"id": "ez", "is": "max(1, min(40, round((d - 2 * eg) / seg)))"},
+  {"id": "eo", "is": "max(12, min(90, round(pi * (w + d) / 2 / seg)))"},
+  {"id": "rh", "is": "(kind == 2 ? 0.014 : 0.075) * dense + 0.001"},
+  {"id": "nr", "is": "max(2, min(60, round(2 * rz / (kind == 2 ? 0.13 : 0.4))))"},
+  {"id": "rs", "is": "2 * rz / nr"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["2 * rx", "ys", "2 * rz"], "at": [0, 0, 0], "pick": "kind", "when": "form == 0", "hide": ["bottom"], "joined": true, "round": "edge == 0 ? 0.03 : 0", "material": ["leaf", "gravel", "sand_loose", "mulch_bed", "soil"], "levels": [0, 2]},
+  {"shape": "prism", "size": ["ys"], "points": [["rx * 1.00000", "rz * 0.00000"], ["rx * 0.98481", "rz * 0.17365"], ["rx * 0.93969", "rz * 0.34202"], ["rx * 0.86603", "rz * 0.50000"], ["rx * 0.76604", "rz * 0.64279"], ["rx * 0.64279", "rz * 0.76604"], ["rx * 0.50000", "rz * 0.86603"], ["rx * 0.34202", "rz * 0.93969"], ["rx * 0.17365", "rz * 0.98481"], ["rx * 0.00000", "rz * 1.00000"], ["rx * -0.17365", "rz * 0.98481"], ["rx * -0.34202", "rz * 0.93969"], ["rx * -0.50000", "rz * 0.86603"], ["rx * -0.64279", "rz * 0.76604"], ["rx * -0.76604", "rz * 0.64279"], ["rx * -0.86603", "rz * 0.50000"], ["rx * -0.93969", "rz * 0.34202"], ["rx * -0.98481", "rz * 0.17365"], ["rx * -1.00000", "rz * 0.00000"], ["rx * -0.98481", "rz * -0.17365"], ["rx * -0.93969", "rz * -0.34202"], ["rx * -0.86603", "rz * -0.50000"], ["rx * -0.76604", "rz * -0.64279"], ["rx * -0.64279", "rz * -0.76604"], ["rx * -0.50000", "rz * -0.86603"], ["rx * -0.34202", "rz * -0.93969"], ["rx * -0.17365", "rz * -0.98481"], ["rx * -0.00000", "rz * -1.00000"], ["rx * 0.17365", "rz * -0.98481"], ["rx * 0.34202", "rz * -0.93969"], ["rx * 0.50000", "rz * -0.86603"], ["rx * 0.64279", "rz * -0.76604"], ["rx * 0.76604", "rz * -0.64279"], ["rx * 0.86603", "rz * -0.50000"], ["rx * 0.93969", "rz * -0.34202"], ["rx * 0.98481", "rz * -0.17365"]], "at": [0, "(ys) / 2", 0], "turn": [-90, 0, 0], "pick": "kind", "when": "form == 1", "joined": true, "round": "edge == 0 ? 0.03 : 0", "material": ["leaf", "gravel", "sand_loose", "mulch_bed", "soil"], "levels": [0, 2]},
+  {"shape": "card", "let": [{"id": "ux", "is": "-1 + 2 * (i % gx + 0.1 + 0.8 * rand(i * 7 + 3)) / gx"}, {"id": "uz", "is": "-1 + 2 * (floor(i / gx) + 0.1 + 0.8 * rand(i * 7 + 4)) / gz"}], "size": ["min(0.42, 4.6 * rx / gx)", "tall * (1.1 + 0.6 * rand(i * 7 + 1)) + 0.04"], "at": ["ux * (rx - 0.1)", "ys + 0.004", "uz * (rz - 0.1)"], "count": "kind == 0 && dense > 0 ? gx * gz : 0", "turn": ["-70 + 48 * clamp((tall - 0.07) / 0.13, 0, 1) - 12 * rand(i * 7 + 2)", "360 * rand(i * 7 + 5)", 0], "picture": "tuft", "when": "form == 0 || ux * ux + uz * uz < 0.93", "material": "leaf", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "ux", "is": "2 * rand(i * 5 + 300) - 1"}, {"id": "uz", "is": "2 * rand(i * 5 + 301) - 1"}], "size": [0.004, 0.007, 0.016], "at": ["ux * (rx - 0.08)", "ys + tall * (0.6 + 0.3 * rand(i))", "uz * (rz - 0.08)"], "count": "kind == 0 ? round(bloom * min(40, w * d * 6)) : 0", "when": "form == 0 || ux * ux + uz * uz < 0.93", "turn": ["14 * rand(i)", 0, "14 * rand(i + 40)"], "material": "flower", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "ux", "is": "-1 + 2 * (i % gx + 0.1 + 0.8 * rand(i * 7 + 3)) / gx"}, {"id": "uz", "is": "-1 + 2 * (floor(i / gx) + 0.1 + 0.8 * rand(i * 7 + 4)) / gz"}, {"id": "sz_", "is": "0.018 + 0.022 * rand(i * 7 + 1)"}], "size": ["sz_", "sz_ * 0.62", "sz_ * 0.8"], "at": ["ux * (rx - 0.03)", "ys - sz_ * 0.2", "uz * (rz - 0.03)"], "pick": "floor(rand(i) * 4)", "count": "kind == 1 && dense > 0 ? gx * gz : 0", "when": "form == 0 || ux * ux + uz * uz < 0.93", "round": "min(0.006, sz_ * 0.29)", "turn": ["20 * rand(i)", "360 * rand(i * 7 + 5)", 0], "material": ["concrete_fair", "rock", "granite_beige", "stone"], "levels": [0, 0]},
+  {"shape": "prism", "let": [{"id": "q", "is": "-rz + rs * (i + 0.5)"}], "size": ["2 * ((form == 0 ? rx : rx * sqrt(max(0.02, 1 - pow(min(1, (abs(q) + rs / 2) / rz), 2)))) - 0.01)"], "points": [["-rs / 2", 0], ["rs / 2", 0, 0, "rh"]], "at": [0, "ys - 0.001", "q"], "turn": [0, -90, 0], "pick": "kind == 2 ? 0 : 1", "count": "kind == 2 || kind == 4 ? nr : 0", "when": "dense > 0", "joined": true, "material": ["sand_loose", "soil"], "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "ux", "is": "-1 + 2 * (i % gx + 0.1 + 0.8 * rand(i * 7 + 3)) / gx"}, {"id": "uz", "is": "-1 + 2 * (floor(i / gx) + 0.1 + 0.8 * rand(i * 7 + 4)) / gz"}], "size": ["0.04 + 0.06 * rand(i * 7 + 1)", 0.008, "0.018 + 0.022 * rand(i * 7 + 2)"], "at": ["ux * (rx - 0.05)", "ys - 0.001 + 0.012 * rand(i * 7)", "uz * (rz - 0.05)"], "pick": "i % 3", "count": "kind == 3 && dense > 0 ? gx * gz : 0", "when": "form == 0 || ux * ux + uz * uz < 0.93", "turn": ["(rand(i * 7 + 8) - 0.5) * 34", "360 * rand(i * 7 + 5)", "(rand(i * 7 + 9) - 0.5) * 30"], "material": ["mulch", "bark", "mulch_bed"], "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "ux", "is": "-1 + 2 * (i % gx + 0.1 + 0.8 * rand(i * 7 + 3)) / gx"}, {"id": "uz", "is": "-1 + 2 * (floor(i / gx) + 0.1 + 0.8 * rand(i * 7 + 4)) / gz"}, {"id": "sz_", "is": "0.02 + 0.03 * rand(i * 7 + 1)"}], "size": ["sz_", "sz_ * 0.7", "sz_ * 0.85"], "at": ["ux * (rx - 0.05)", "ys + rh * 0.3 - sz_ * 0.1", "uz * (rz - 0.05)"], "count": "kind == 4 && dense > 0 ? gx * gz : 0", "when": "form == 0 || ux * ux + uz * uz < 0.93", "round": 0.006, "turn": ["30 * rand(i)", "360 * rand(i * 7 + 5)", "30 * rand(i + 9)"], "material": "soil", "levels": [0, 0]},
+  {"shape": "box", "size": ["w / ex - 0.006", "h * (edge == 3 ? 0.82 + 0.18 * rand(i) : 1)", "eg"], "at": ["-w / 2 + w * (i % ex + 0.5) / ex", 0, "(i < ex ? -1 : 1) * (d / 2 - eg / 2)"], "count": "edge > 0 && form == 0 ? 2 * ex : 0", "round": "edge == 3 ? 0.018 : edge == 4 ? 0.001 : 0.006", "hide": ["bottom"], "grain": "x", "material": "rim", "levels": [0, 1]},
+  {"shape": "box", "size": ["eg", "h * (edge == 3 ? 0.82 + 0.18 * rand(i + 300) : 1)", "(d - 2 * eg) / ez - 0.006"], "at": ["(i < ez ? -1 : 1) * (w / 2 - eg / 2)", 0, "-d / 2 + eg + (d - 2 * eg) * (i % ez + 0.5) / ez"], "count": "edge > 0 && form == 0 ? 2 * ez : 0", "round": "edge == 3 ? 0.018 : edge == 4 ? 0.001 : 0.006", "hide": ["bottom"], "grain": "z", "material": "rim", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "ta", "is": "360 * (i + 0.5) / eo"}], "size": ["sqrt(pow(abs((rx + eg / 2) * sin(ta)), 2) + pow(abs((rz + eg / 2) * cos(ta)), 2)) * 2 * pi / eo - 0.004", "h * (edge == 3 ? 0.82 + 0.18 * rand(i) : 1)", "eg"], "at": ["(rx + eg / 2) * cos(ta)", 0, "(rz + eg / 2) * sin(ta)"], "count": "edge > 0 && form == 1 ? eo : 0", "turn": [0, "atan2((rz + eg / 2) * cos(ta), (rx + eg / 2) * sin(ta))", 0], "round": "edge == 3 ? 0.018 : edge == 4 ? 0.001 : 0.006", "hide": ["bottom"], "grain": "x", "material": "rim", "levels": [0, 1]},
+  {"shape": "box", "size": ["i < 2 ? w : eg", "h * 0.98", "i < 2 ? eg : d - 2 * eg"], "at": ["i < 2 ? 0 : (i == 2 ? -1 : 1) * (w - eg) / 2", 0, "i < 2 ? (i == 0 ? -1 : 1) * (d - eg) / 2 : 0"], "count": "edge > 0 && form == 0 ? 4 : 0", "hide": ["bottom"], "material": "rim", "levels": [2, 2]}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "form == 0 ? w * d : pi * w * d / 4", "unit": "m2"},
+  {"id": "volume", "name": {"pt": "Material solto", "en": "Loose material"}, "is": "(form == 0 ? w * d : pi * w * d / 4) * 0.06", "unit": "m3", "when": "kind > 0"}
+ ]
+}

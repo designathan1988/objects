@@ -1,0 +1,35 @@
+{
+ "id": "reeds",
+ "name": {"pt": "Taboa", "en": "Cattail"},
+ "group": "nature.plants",
+ "place": "ground",
+ "source": "Medidas usuais: taboa de 1,20 a 3,00 m de altura, folhas de 1 a 2 cm de largura, espigas de 12 a 25 cm por 2 a 3,5 cm, na beira da água",
+ "box": ["w", "h", "d"],
+ "over": 0.3,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.5, "max": 5, "step": 0.001, "default": 1.5, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.4, "max": 5, "step": 0.001, "default": 1.1, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.9, "max": 3, "step": 0.001, "default": 2, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "dense", "name": {"pt": "Densidade", "en": "Density"}, "type": "ratio", "unit": "ratio", "min": 0.2, "max": 1, "step": 0.05, "default": 0.7},
+  {"id": "heads", "name": {"pt": "Espigas", "en": "Seed heads"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.6},
+  {"id": "dry", "name": {"pt": "Folhas secas", "en": "Dead leaves"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.15},
+  {"id": "leaf", "name": {"pt": "Cor da folha", "en": "Leaf colour"}, "type": "material", "kinds": ["leaf"], "default": "leaf_hedge"},
+  {"id": "ear", "name": {"pt": "Cor das espigas", "en": "Seed head colour"}, "type": "material", "kinds": ["plume"], "default": "reed_head", "when": "heads > 0"}
+ ],
+ "let": [
+  {"id": "many", "is": "clamp(round(w * d * (24 + 24 * dense)), 12, 190)"},
+  {"id": "ears", "is": "round(heads * (3 + clamp(w * d * 6, 1, 26)))"},
+  {"id": "open_", "is": "clamp(min(w, d) / h * 1.4, 0.2, 1)"}
+ ],
+ "parts": [
+  {"shape": "card", "let": [{"id": "ux", "is": "(i * 0.7548776662 + rand(91)) % 1 - 0.5"}, {"id": "uz", "is": "(i * 0.5698402910 + rand(92)) % 1 - 0.5"}, {"id": "s_", "is": "h * (0.72 + 0.26 * rand(i * 11 + 1))"}], "size": ["min(s_ * 0.34, min(w, d) * 0.7)", "s_"], "at": ["ux * (w - min(0.65, w * 0.7))", 0, "uz * (d - min(0.65, d * 0.7))"], "count": "many", "turn": ["-(1 + 8 * open_ * rand(i * 11 + 2))", "(360 * rand(i * 11 + 3)) + 180", 0], "picture": "reed", "pick": "rand(i * 11 + 9) < dry ? 1 : 0", "material": ["leaf", "leaf_straw"], "levels": [0, 2]},
+  {"shape": "card", "let": [{"id": "ux", "is": "(i * 0.7548776662 + rand(93)) % 1 - 0.5"}, {"id": "uz", "is": "(i * 0.5698402910 + rand(94)) % 1 - 0.5"}, {"id": "s_", "is": "h * (0.5 + 0.4 * rand(i * 11 + 4))"}], "size": ["min(s_ * 0.36, min(w, d) * 0.6)", "s_"], "at": ["ux * (w - min(0.8, w * 0.6))", 0, "uz * (d - min(0.8, d * 0.6))"], "count": "round(many * 1.3)", "turn": ["-(2 + 12 * open_ * rand(i * 11 + 5))", "(360 * rand(i * 11 + 6)) + 180", 0], "picture": "reed", "pick": "rand(i * 11 + 10) < dry * 1.4 ? 1 : 0", "material": ["leaf", "leaf_straw"], "levels": [0, 0]},
+  {"shape": "tube", "let": [{"id": "ux", "is": "(i * 0.7548776662 + rand(91)) % 1 - 0.5"}, {"id": "uz", "is": "(i * 0.5698402910 + rand(92)) % 1 - 0.5"}, {"id": "px", "is": "ux * (w - 0.3)"}, {"id": "pz", "is": "uz * (d - 0.3)"}, {"id": "az_", "is": "360 * rand(i * 7 + 30)"}, {"id": "ln", "is": "1 + 6 * rand(i * 7 + 31)"}, {"id": "sl", "is": "h * (0.70 + 0.12 * rand(i * 7 + 32))"}, {"id": "hl", "is": "clamp(h * 0.09, 0.09, 0.22)"}, {"id": "hr", "is": "clamp(h * 0.0075, 0.009, 0.017)"}, {"id": "tx", "is": "px + sl * sin(ln) * sin(az_)"}, {"id": "ty", "is": "sl * cos(ln)"}, {"id": "tz", "is": "pz + sl * sin(ln) * cos(az_)"}], "path": [["px", 0, "pz"], ["tx", "ty", "tz"]], "at": [0, 0, 0], "radius": 0.004, "count": "ears", "material": "cane_green", "levels": [0, 2]},
+  {"shape": "cyl", "let": [{"id": "ux", "is": "(i * 0.7548776662 + rand(91)) % 1 - 0.5"}, {"id": "uz", "is": "(i * 0.5698402910 + rand(92)) % 1 - 0.5"}, {"id": "px", "is": "ux * (w - 0.3)"}, {"id": "pz", "is": "uz * (d - 0.3)"}, {"id": "az_", "is": "360 * rand(i * 7 + 30)"}, {"id": "ln", "is": "1 + 6 * rand(i * 7 + 31)"}, {"id": "sl", "is": "h * (0.70 + 0.12 * rand(i * 7 + 32))"}, {"id": "hl", "is": "clamp(h * 0.09, 0.09, 0.22)"}, {"id": "hr", "is": "clamp(h * 0.0075, 0.009, 0.017)"}, {"id": "tx", "is": "px + sl * sin(ln) * sin(az_)"}, {"id": "ty", "is": "sl * cos(ln)"}, {"id": "tz", "is": "pz + sl * sin(ln) * cos(az_)"}, {"id": "lp", "is": "ln"}, {"id": "ap", "is": "az_"}, {"id": "pn", "is": "(hl) / 2"}], "size": ["hr", "2 * pn", "hr * 0.96"], "at": ["tx + pn * sin(lp) * sin(ap)", "ty + pn * cos(lp) - pn", "tz + pn * sin(lp) * cos(ap)"], "turn": ["lp", "ap", 0], "count": "ears", "round": 0.006, "material": "ear", "levels": [0, 2]},
+  {"shape": "cyl", "let": [{"id": "ux", "is": "(i * 0.7548776662 + rand(91)) % 1 - 0.5"}, {"id": "uz", "is": "(i * 0.5698402910 + rand(92)) % 1 - 0.5"}, {"id": "px", "is": "ux * (w - 0.3)"}, {"id": "pz", "is": "uz * (d - 0.3)"}, {"id": "az_", "is": "360 * rand(i * 7 + 30)"}, {"id": "ln", "is": "1 + 6 * rand(i * 7 + 31)"}, {"id": "sl", "is": "h * (0.70 + 0.12 * rand(i * 7 + 32))"}, {"id": "hl", "is": "clamp(h * 0.09, 0.09, 0.22)"}, {"id": "hr", "is": "clamp(h * 0.0075, 0.009, 0.017)"}, {"id": "tx", "is": "px + sl * sin(ln) * sin(az_)"}, {"id": "ty", "is": "sl * cos(ln)"}, {"id": "tz", "is": "pz + sl * sin(ln) * cos(az_)"}, {"id": "lp", "is": "ln"}, {"id": "ap", "is": "az_"}, {"id": "pn", "is": "(hl * 0.7) / 2"}], "size": ["hr * 0.3", "2 * pn", "0.0012"], "at": ["tx + hl * sin(ln) * sin(az_) + pn * sin(lp) * sin(ap)", "ty + hl * cos(ln) - 0.002 + pn * cos(lp) - pn", "tz + hl * sin(ln) * cos(az_) + pn * sin(lp) * cos(ap)"], "turn": ["lp", "ap", 0], "count": "ears", "material": "cane_straw", "levels": [0, 1]}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * d", "unit": "m2"}
+ ]
+}

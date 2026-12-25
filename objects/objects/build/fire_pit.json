@@ -1,0 +1,77 @@
+{
+ "id": "fire_pit",
+ "name": {"pt": "Fogueira", "en": "Fire pit"},
+ "group": "build.lot_leisure",
+ "place": "ground",
+ "source": "Medidas de mercado: 80 cm a 1,20 m de diâmetro e 25 a 40 cm de altura, pedras de 15 a 25 cm ou blocos de 30 cm, bacia de aço de 3 a 6 mm; bancos a 60 cm ou mais do fogo com assento a 42 cm",
+ "box": ["ww", "hh", "ww"],
+ "clear": {"front": 0.6, "back": 0.6},
+ "over": "0.02 + max(grate ? 0.12 : 0, max(kind == 2 ? 0.11 : 0, seats == 0 ? 0.03 : 0)) + max(0, yf + 0.1 + 0.72 * ll - hh)",
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Diâmetro da fogueira", "en": "Diameter of the fire"}, "type": "length", "unit": "m", "min": 0.7, "max": 1.8, "step": 0.001, "default": 1.05, "handle": {"axis": "r", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura da borda", "en": "Rim height"}, "type": "length", "unit": "m", "min": 0.2, "max": 0.55, "step": 0.001, "default": 0.32, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "kind", "name": {"pt": "Tipo", "en": "Kind"}, "type": "choice", "default": "stones", "options": [{"id": "stones", "name": {"pt": "Pedras", "en": "Stones"}}, {"id": "blocks", "name": {"pt": "Blocos com tampa", "en": "Blocks with a cap"}}, {"id": "bowl", "name": {"pt": "Bacia de aço", "en": "Steel bowl"}}]},
+  {"id": "seats", "name": {"pt": "Assentos em volta", "en": "Seats round it"}, "type": "choice", "default": "none", "options": [{"id": "none", "name": {"pt": "Sem assentos", "en": "None"}}, {"id": "benches", "name": {"pt": "Bancos curvos", "en": "Curved benches"}}, {"id": "stumps", "name": {"pt": "Tocos de tronco", "en": "Tree stumps"}}]},
+  {"id": "wood_n", "name": {"pt": "Toras no fogo", "en": "Logs on the fire"}, "type": "count", "unit": "count", "min": 0, "max": 8, "step": 1, "default": 5},
+  {"id": "grate", "name": {"pt": "Grelha giratória", "en": "Swinging grate"}, "type": "switch", "default": false},
+  {"id": "stone", "name": {"pt": "Pedra ou bloco", "en": "Stone or block"}, "type": "material", "kinds": ["stone", "clay", "masonry"], "default": "granite_grey", "when": "kind < 2 || seats == 1"},
+  {"id": "steel", "name": {"pt": "Aço", "en": "Steel"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black", "when": "kind == 2 || grate"},
+  {"id": "timber", "name": {"pt": "Assento", "en": "Seat"}, "type": "material", "kinds": ["wood", "stone"], "default": "teak", "when": "seats == 1"}
+ ],
+ "let": [
+  {"id": "r1", "is": "w / 2 + 0.6"},
+  {"id": "ww", "is": "seats == 0 ? w : 2 * (r1 + 0.42)"},
+  {"id": "hh", "is": "grate ? 0.86 : max(h, seats > 0 ? 0.46 : h)"},
+  {"id": "rs", "is": "w / 2 - 0.12"},
+  {"id": "nk", "is": "max(7, round(2 * pi * rs / 0.24))"},
+  {"id": "nl_", "is": "max(1, round(h / 0.17))"},
+  {"id": "nb", "is": "max(9, round(pi * w / 0.27))"},
+  {"id": "nc", "is": "max(1, round((h - 0.05) / 0.14))"},
+  {"id": "bd", "is": "min(h - 0.03, w * 0.24)"},
+  {"id": "rf", "is": "kind == 2 ? w * 0.33 : w / 2 - 0.2"},
+  {"id": "yf", "is": "kind == 2 ? h - bd * 0.68 : 0.03"},
+  {"id": "ll", "is": "clamp(rf * 1.25, 0.24, 0.6)"},
+  {"id": "yg", "is": "max(h + 0.12, 0.5)"},
+  {"id": "rg", "is": "rf * 0.95"},
+  {"id": "nb_", "is": "max(4, round(2 * pi * (r1 + 0.2) / 1.1))"}
+ ],
+ "parts": [
+  {"shape": "box", "let": [{"id": "ta", "is": "360 * (i + 0.5 * floor(i / nk) + 0.12 * rand(i * 5 + 4)) / nk"}], "size": ["2 * pi * rs / nk * (0.9 + 0.22 * rand(i * 5))", "h / nl_ * (0.92 + 0.14 * rand(i * 5 + 1))", "0.19 + 0.05 * rand(i * 5 + 2)"], "at": ["rs * cos(ta)", "h / nl_ * floor(i / nk) * 0.97", "rs * sin(ta)"], "pick": "floor(rand(i * 5 + 3) * 4)", "count": "kind == 0 ? nk * nl_ : 0", "turn": ["(rand(i * 5 + 1) - 0.5) * 8", "90 - ta + (rand(i * 5 + 2) - 0.5) * 12", "(rand(i * 5 + 3) - 0.5) * 7"], "round": 0.03, "material": ["stone", "stone", "stone", "rock"], "levels": [0, 2]},
+  {"shape": "lathe", "points": [["rs - 0.07", 0], ["rs + 0.07", 0], ["rs + 0.07", "h * 0.84"], ["rs - 0.07", "h * 0.84"]], "at": [0, 0, 0], "when": "kind == 0", "material": "concrete_dark", "levels": [0, 1]},
+  {"shape": "prism", "size": ["(h - 0.05) / nc - 0.004"], "points": [["w / 2 - 0.2", "-(w / 2 - 0.2) * tan(180 / nb) - 0.004"], ["w / 2 - 0.02", "-(w / 2 - 0.02) * tan(180 / nb) - 0.004"], ["w / 2 - 0.02", "(w / 2 - 0.02) * tan(180 / nb) - 0.004"], ["w / 2 - 0.2", "(w / 2 - 0.2) * tan(180 / nb) - 0.004"]], "at": [0, "(h - 0.05) / nc * floor(i / nb) + ((h - 0.05) / nc - 0.004) / 2", "0"], "turn": [-90, "360 * (i + 0.5 * floor(i / nb)) / nb", 0], "count": "kind == 1 ? nb * nc : 0", "round": 0.006, "material": "stone", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.05], "points": [["w / 2 - 0.22", "-(w / 2 - 0.22) * tan(180 / nb) - 0.002"], ["w / 2", "-(w / 2) * tan(180 / nb) - 0.002"], ["w / 2", "(w / 2) * tan(180 / nb) - 0.002"], ["w / 2 - 0.22", "(w / 2 - 0.22) * tan(180 / nb) - 0.002"]], "at": [0, "h - 0.05 + (0.05) / 2", "0"], "turn": [-90, "360 * i / nb", 0], "count": "kind == 1 ? nb : 0", "round": 0.007, "material": "stone", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["w / 2 - 0.19", 0], ["w / 2 - 0.05", 0], ["w / 2 - 0.05", "h - 0.055"], ["w / 2 - 0.19", "h - 0.055"], ["w / 2 - 0.19", 0]], "at": [0, 0, 0], "when": "kind == 1", "material": "concrete_dark", "levels": [0, 0]},
+  {"shape": "lathe", "points": [[0, "h - bd"], ["w * 0.2", "h - bd + 0.012"], ["w * 0.36", "h - bd * 0.68"], ["w * 0.47", "h - bd * 0.16"], ["w / 2", "h - 0.004"], ["w / 2", "h"], ["w / 2 - 0.02", "h"], ["w * 0.455", "h - bd * 0.14"], ["w * 0.34", "h - bd * 0.62"], ["w * 0.19", "h - bd + 0.024"], [0, "h - bd + 0.014"]], "at": [0, 0, 0], "when": "kind == 2", "material": "steel", "levels": [0, 2]},
+  {"shape": "tube", "path": [["w * 0.30 * cos(120 * i + 30)", 0.004, "w * 0.30 * sin(120 * i + 30)"], ["w * 0.40 * cos(120 * i + 30)", "h - bd * 0.5", "w * 0.40 * sin(120 * i + 30)"]], "at": [0, 0, 0], "radius": 0.014, "section": "square", "count": "kind == 2 ? 3 : 0", "material": "steel", "levels": [0, 2]},
+  {"shape": "tube", "path": [["w * 0.27 * cos(120 * i + 30)", "h - bd - 0.02 - 0.002 * i", "w * 0.27 * sin(120 * i + 30)"], ["w * 0.27 * cos(120 * i + 150)", "h - bd - 0.02 - 0.002 * i", "w * 0.27 * sin(120 * i + 150)"]], "at": [0, 0, 0], "radius": 0.012, "count": "kind == 2 && h - bd > 0.06 ? 3 : 0", "material": "steel", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0.05, 0], [0.064, 0.0], [0.064, 0.02], [0.05, 0.02], [0.05, 0]], "at": ["(i == 0 ? -1 : 1) * (w / 2 + 0.036)", "h - 0.026", 0], "count": "kind == 2 ? 2 : 0", "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "size": ["rf", 0.03, "rf"], "at": [0, "yf", 0], "material": "charcoal", "levels": [0, 2]},
+  {"shape": "box", "size": ["(0.055) * (0.65 + 0.7 * rand(i * 9 + 1))", "(0.055) * (0.65 + 0.7 * rand(i * 9 + 1)) * 0.7", "(0.055) * (0.65 + 0.7 * rand(i * 9 + 1)) * 0.8"], "at": ["(0) + (rf * 0.92) * sqrt(rand(i * 9 + 2)) * cos(360 * rand(i * 9 + 4))", "(yf + 0.026) + 0.02 * rand(i * 9 + 3)", "(0) + (rf * 0.92) * sqrt(rand(i * 9 + 2)) * sin(360 * rand(i * 9 + 4))"], "pick": "floor(rand(i * 9) * 3)", "count": 54, "round": 0.006, "turn": ["50 * rand(i * 9 + 5)", "360 * rand(i * 9 + 6)", "50 * rand(i * 9 + 7)"], "material": ["charcoal", "ember", "charcoal"], "levels": [0, 0]},
+  {"shape": "cyl", "size": ["rf * 0.62", 0.012, "rf * 0.62"], "at": [0, "yf + 0.026", 0], "material": "ember", "levels": [0, 2]},
+  {"shape": "cyl", "let": [{"id": "ta", "is": "360 * i / max(1, wood_n) + 24 * rand(i + 60)"}, {"id": "lean_", "is": "47"}], "size": ["0.036 + 0.01 * rand(i * 3 + 7)", "ll", "0.036 + 0.01 * rand(i * 3 + 7)"], "at": ["ll * 0.36 * sin(ta)", "yf + 0.034 + ll / 2 * (cos(lean_) - 1) + 0.026", "ll * 0.36 * cos(ta)"], "pick": "i % 3", "count": "wood_n", "turn": ["-lean_", "ta", 0], "material": ["bark", "bark", "charcoal"], "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.017, 0.86, 0.017], "at": ["w / 2 + 0.05", 0, 0], "grain": "y", "material": "steel", "levels": [0, 2], "when": "grate"},
+  {"shape": "cyl", "size": [0.05, 0.012, 0.05], "at": ["w / 2 + 0.05", 0, 0], "material": "steel", "levels": [0, 0], "when": "grate"},
+  {"shape": "cyl", "size": [0.024, 0.07, 0.024], "at": ["w / 2 + 0.05", "yg - 0.035", 0], "moves": "arm", "material": "steel", "levels": [0, 1], "when": "grate"},
+  {"shape": "tube", "path": [["w / 2 + 0.05", "yg", 0], ["rg - 0.005", "yg", 0]], "at": [0, 0, 0], "radius": 0.009, "section": "square", "moves": "arm", "material": "steel", "levels": [0, 1], "when": "grate"},
+  {"shape": "lathe", "points": [["rg - 0.012", 0], ["rg", 0], ["rg", 0.012], ["rg - 0.012", 0.012], ["rg - 0.012", 0]], "at": [0, "yg - 0.006", 0], "moves": "arm", "material": "steel", "levels": [0, 1], "when": "grate"},
+  {"shape": "box", "let": [{"id": "xk", "is": "-rg + 2 * rg * (i + 0.5) / 15"}], "size": [0.006, 0.006, "2 * sqrt(max(0.0004, rg * rg - xk * xk)) - 0.012"], "at": ["xk", "yg - 0.003", 0], "count": 15, "hide": ["front", "back"], "moves": "arm", "material": "steel", "levels": [0, 1], "when": "grate"},
+  {"shape": "lathe", "points": [["r1", 0], ["r1 + 0.4", 0], ["r1 + 0.4", 0.055, 0.008], ["r1", 0.055, 0.008], ["r1", 0]], "at": [0, 0.365, 0], "sweep": 82, "turn": [0, "120 * i + 90 - 41", 0], "count": "seats == 1 ? 3 : 0", "material": "timber", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.365], "points": [["r1 + 0.04", "-(r1 + 0.04) * 0.075"], ["r1 + 0.36", "-(r1 + 0.36) * 0.075"], ["r1 + 0.36", "(r1 + 0.36) * 0.075"], ["r1 + 0.04", "(r1 + 0.04) * 0.075"]], "at": [0, "0 + (0.365) / 2", "0"], "turn": [-90, "120 * floor(i / 2) + 90 + (i % 2 == 0 ? -27 : 27)", 0], "count": "seats == 1 ? 6 : 0", "round": 0.008, "material": "stone", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["0.18 + 0.03 * rand(i * 3)", "0.4 + 0.05 * rand(i * 3 + 1)", "0.18 + 0.03 * rand(i * 3)"], "at": ["(r1 + 0.2) * cos(360 * (i + 0.5) / nb_)", 0, "(r1 + 0.2) * sin(360 * (i + 0.5) / nb_)"], "count": "seats == 2 ? nb_ : 0", "grain": "y", "round": 0.01, "material": "bark", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["0.168 + 0.03 * rand(i * 3)", 0.006, "0.168 + 0.03 * rand(i * 3)"], "at": ["(r1 + 0.2) * cos(360 * (i + 0.5) / nb_)", "0.399 + 0.05 * rand(i * 3 + 1)", "(r1 + 0.2) * sin(360 * (i + 0.5) / nb_)"], "count": "seats == 2 ? nb_ : 0", "grain": "x", "material": "pine", "levels": [0, 2]}
+ ],
+ "moving": [
+  {"id": "arm", "name": {"pt": "Grelha", "en": "Grate"}, "kind": "hinge", "axis": [0, 1, 0], "at": ["w / 2 + 0.05", 0, 0], "open": 95, "seconds": 1.4, "when": "grate"}
+ ],
+ "lights": [
+  {"at": [0, "yf + 0.3", 0], "lumens": 330, "kelvin": 1900}
+ ],
+ "anchors": [
+  {"id": "bench", "kind": "sit", "at": ["(r1 + 0.16) * cos(120 * floor(i / 2) + 90 + (i % 2 == 0 ? -20 : 20))", 0.42, "-(r1 + 0.16) * sin(120 * floor(i / 2) + 90 + (i % 2 == 0 ? -20 : 20))"], "face": "atan2(-cos(120 * floor(i / 2) + 90 + (i % 2 == 0 ? -20 : 20)), sin(120 * floor(i / 2) + 90 + (i % 2 == 0 ? -20 : 20)))", "count": "seats == 1 ? 6 : 0"},
+  {"id": "stump", "kind": "sit", "at": ["(r1 + 0.2) * cos(360 * (i + 0.5) / nb_)", 0.43, "(r1 + 0.2) * sin(360 * (i + 0.5) / nb_)"], "face": "atan2(-cos(360 * (i + 0.5) / nb_), -sin(360 * (i + 0.5) / nb_))", "count": "seats == 2 ? nb_ : 0"}
+ ],
+ "facts": [
+  {"id": "places", "name": {"pt": "Lugares em volta", "en": "Seats round it"}, "is": "seats == 0 ? 0 : seats == 1 ? 6 : nb_", "unit": "count"}
+ ]
+}

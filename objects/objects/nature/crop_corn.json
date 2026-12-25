@@ -1,0 +1,46 @@
+{
+ "id": "crop_corn",
+ "name": {"pt": "Milho", "en": "Corn"},
+ "group": "nature.plants",
+ "place": "ground",
+ "source": "Medidas usuais: milho de 1,80 a 2,80 m de altura, linhas a cada 45 a 90 cm, uma planta a cada 20 a 30 cm, folhas de 50 a 90 cm por 5 a 10 cm, espiga a 1,00 a 1,30 m",
+ "box": ["w", "h", "d"],
+ "over": 0.25,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.8, "max": 8, "step": 0.001, "default": 3.2, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.8, "max": 8, "step": 0.001, "default": 3.2, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.6, "max": 3, "step": 0.001, "default": 2.2, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "row", "name": {"pt": "Distância entre linhas", "en": "Row spacing"}, "type": "length", "unit": "m", "min": 0.45, "max": 1.2, "step": 0.05, "default": 0.8},
+  {"id": "dense", "name": {"pt": "Densidade", "en": "Density"}, "type": "ratio", "unit": "ratio", "min": 0.2, "max": 1, "step": 0.05, "default": 0.7},
+  {"id": "stage", "name": {"pt": "Época", "en": "Season"}, "type": "choice", "default": "green", "options": [{"id": "green", "name": {"pt": "Verde", "en": "Green"}}, {"id": "ripe", "name": {"pt": "Madura, seca", "en": "Ripe and dry"}}]},
+  {"id": "leaf", "name": {"pt": "Cor da folha", "en": "Leaf colour"}, "type": "material", "kinds": ["leaf"], "default": "leaf_hedge", "when": "stage == 0"},
+  {"id": "fruit", "name": {"pt": "Cor das espigas", "en": "Ear colour"}, "type": "material", "kinds": ["fruit"], "default": "fruit_green", "when": "stage == 0"}
+ ],
+ "let": [
+  {"id": "rows", "is": "max(1, round(d / row))"},
+  {"id": "gap", "is": "d / rows"},
+  {"id": "ends", "is": "min(0.5, w * 0.45)"},
+  {"id": "bed", "is": "gap * 0.32"},
+  {"id": "ridge", "is": "0.05"},
+  {"id": "runs", "is": "max(1, min(floor(100 / rows), round(w / 0.55)))"},
+  {"id": "stalks", "is": "max(1, min(floor(110 / rows), round(w * (2.2 + 2.2 * dense))))"},
+  {"id": "blades", "is": "clamp(floor((560 - rows * (runs + 3 * stalks)) / 3), 0, 100)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", 0.03, "d"], "at": [0, 0, 0], "hide": ["bottom"], "joined": true, "material": "soil", "levels": [0, 2]},
+  {"shape": "prism", "let": [{"id": "zr", "is": "-d / 2 + gap * (i + 0.5)"}], "size": ["w - 0.01"], "points": [["-bed", 0], ["bed", 0, 0, "ridge"]], "at": [0, 0.0295, "zr"], "turn": [0, -90, 0], "count": "rows", "joined": true, "material": "soil", "levels": [0, 1]},
+  {"shape": "card", "let": [{"id": "a_", "is": "i % rows"}, {"id": "b_", "is": "floor(i / rows)"}, {"id": "x_", "is": "((b_ + 0.5 + 0.3 * (rand(i * 7 + 1) - 0.5)) / runs - 0.5) * (w - ends)"}, {"id": "z_", "is": "-d / 2 + gap * (a_ + 0.5) + 0.12 * (rand(i * 7 + 2) - 0.5)"}], "size": [0.82, "(h / 0.96) * (0.88 + 0.12 * rand(i * 7 + 10))"], "at": ["x_", 0.028, "z_"], "count": "rows * runs", "turn": ["-6 * rand(i * 7 + 11)", "26 * (rand(i * 7 + 9) - 0.5) + 180 * floor(2 * rand(i * 7 + 12))", 0], "picture": "corn", "pick": "stage", "material": ["leaf", "leaf_straw"], "levels": [0, 2]},
+  {"shape": "card", "let": [{"id": "a_", "is": "i % rows"}, {"id": "b_", "is": "floor(i / rows)"}, {"id": "x_", "is": "((b_ + 0.5 + 0.3 * (rand(i * 7 + 1) - 0.5)) / stalks - 0.5) * (w - ends)"}, {"id": "z_", "is": "-d / 2 + gap * (a_ + 0.5) + 0.12 * (rand(i * 7 + 2) - 0.5)"}], "size": ["min(0.36 * h, gap * 0.95)", "(h / 0.96) * (0.88 + 0.12 * rand(i * 7 + 20))"], "at": ["x_", 0.028, "z_"], "count": "rows * stalks", "turn": ["-6 * rand(i * 7 + 21)", "90 + 80 * (rand(i * 7 + 19) - 0.5) + 180 * floor(2 * rand(i * 7 + 22))", 0], "picture": "corn_one", "pick": "stage", "material": ["leaf", "leaf_straw"], "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "a_", "is": "i % rows"}, {"id": "b_", "is": "floor(i / rows)"}, {"id": "x_", "is": "((b_ + 0.5 + 0.3 * (rand(i * 7 + 1) - 0.5)) / stalks - 0.5) * (w - ends)"}, {"id": "z_", "is": "-d / 2 + gap * (a_ + 0.5) + 0.12 * (rand(i * 7 + 2) - 0.5)"}], "path": [[0, 0, 0], [0, "h * 0.8", 0]], "at": ["x_", 0.028, "z_"], "radius": "0.012 + 0.003 * rand(i)", "count": "rows * stalks", "pick": "stage", "material": ["leaf_fresh", "leaf_straw"], "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "a_", "is": "i % rows"}, {"id": "b_", "is": "floor(i / rows)"}, {"id": "x_", "is": "((b_ + 0.5 + 0.3 * (rand(i * 7 + 1) - 0.5)) / stalks - 0.5) * (w - ends)"}, {"id": "z_", "is": "-d / 2 + gap * (a_ + 0.5) + 0.12 * (rand(i * 7 + 2) - 0.5)"}, {"id": "az_", "is": "360 * rand(i * 7 + 32)"}], "size": [0.025, 0.21, 0.008], "at": ["x_ + 0.036 * sin(az_)", "h * (0.40 + 0.08 * rand(i * 7 + 31))", "z_ + 0.036 * cos(az_)"], "count": "rows * stalks", "when": "rand(i * 7 + 33) < 0.8 && h > 1.2", "turn": [18, "az_", 0], "pick": "stage", "material": ["fruit", "leaf_straw"], "levels": [0, 0]},
+  {"shape": "card", "let": [{"id": "k_", "is": "floor(rand(i * 13 + 5) * (rows * stalks))"}, {"id": "a_", "is": "k_ % rows"}, {"id": "b_", "is": "floor(k_ / rows)"}, {"id": "x_", "is": "((b_ + 0.5 + 0.3 * (rand(k_ * 7 + 1) - 0.5)) / stalks - 0.5) * (w - ends)"}, {"id": "z_", "is": "-d / 2 + gap * (a_ + 0.5) + 0.12 * (rand(k_ * 7 + 2) - 0.5)"}, {"id": "y_", "is": "h * (0.14 + 0.6 * rand(i * 13 + 9))"}, {"id": "az_", "is": "360 * rand(i * 13 + 6)"}, {"id": "lo", "is": "(min(min(h * 0.33, gap * 0.5), w * 0.4) * (0.75 + 0.4 * rand(i * 13 + 8))) / 3"}, {"id": "wi", "is": "h * 0.036 * (0.8 + 0.4 * rand(i * 13 + 7))"}, {"id": "l0", "is": "24 + 16 * rand(i * 13 + 10)"}, {"id": "l1", "is": "l0 + 86"}, {"id": "rr", "is": "0"}, {"id": "yy_", "is": "0"}], "size": ["wi", "lo"], "at": ["x_ + rr * sin(az_)", "y_ + yy_", "z_ + rr * cos(az_)"], "count": "blades", "turn": ["-(l0 + (l1 - l0) * 0.1667)", "az_ + 180", 0], "picture": "strap_1", "pick": "stage", "material": ["leaf", "leaf_straw"], "levels": [0, 0]},
+  {"shape": "card", "let": [{"id": "k_", "is": "floor(rand(i * 13 + 5) * (rows * stalks))"}, {"id": "a_", "is": "k_ % rows"}, {"id": "b_", "is": "floor(k_ / rows)"}, {"id": "x_", "is": "((b_ + 0.5 + 0.3 * (rand(k_ * 7 + 1) - 0.5)) / stalks - 0.5) * (w - ends)"}, {"id": "z_", "is": "-d / 2 + gap * (a_ + 0.5) + 0.12 * (rand(k_ * 7 + 2) - 0.5)"}, {"id": "y_", "is": "h * (0.14 + 0.6 * rand(i * 13 + 9))"}, {"id": "az_", "is": "360 * rand(i * 13 + 6)"}, {"id": "lo", "is": "(min(min(h * 0.33, gap * 0.5), w * 0.4) * (0.75 + 0.4 * rand(i * 13 + 8))) / 3"}, {"id": "wi", "is": "h * 0.036 * (0.8 + 0.4 * rand(i * 13 + 7))"}, {"id": "l0", "is": "24 + 16 * rand(i * 13 + 10)"}, {"id": "l1", "is": "l0 + 86"}, {"id": "rr", "is": "0 + lo * sin(l0 + (l1 - l0) * 0.1667)"}, {"id": "yy_", "is": "0 + lo * cos(l0 + (l1 - l0) * 0.1667)"}], "size": ["wi", "lo"], "at": ["x_ + rr * sin(az_)", "y_ + yy_", "z_ + rr * cos(az_)"], "count": "blades", "turn": ["-(l0 + (l1 - l0) * 0.5)", "az_ + 180", 0], "picture": "strap_2", "pick": "stage", "material": ["leaf", "leaf_straw"], "levels": [0, 0]},
+  {"shape": "card", "let": [{"id": "k_", "is": "floor(rand(i * 13 + 5) * (rows * stalks))"}, {"id": "a_", "is": "k_ % rows"}, {"id": "b_", "is": "floor(k_ / rows)"}, {"id": "x_", "is": "((b_ + 0.5 + 0.3 * (rand(k_ * 7 + 1) - 0.5)) / stalks - 0.5) * (w - ends)"}, {"id": "z_", "is": "-d / 2 + gap * (a_ + 0.5) + 0.12 * (rand(k_ * 7 + 2) - 0.5)"}, {"id": "y_", "is": "h * (0.14 + 0.6 * rand(i * 13 + 9))"}, {"id": "az_", "is": "360 * rand(i * 13 + 6)"}, {"id": "lo", "is": "(min(min(h * 0.33, gap * 0.5), w * 0.4) * (0.75 + 0.4 * rand(i * 13 + 8))) / 3"}, {"id": "wi", "is": "h * 0.036 * (0.8 + 0.4 * rand(i * 13 + 7))"}, {"id": "l0", "is": "24 + 16 * rand(i * 13 + 10)"}, {"id": "l1", "is": "l0 + 86"}, {"id": "rr", "is": "0 + lo * sin(l0 + (l1 - l0) * 0.1667) + lo * sin(l0 + (l1 - l0) * 0.5)"}, {"id": "yy_", "is": "0 + lo * cos(l0 + (l1 - l0) * 0.1667) + lo * cos(l0 + (l1 - l0) * 0.5)"}], "size": ["wi", "lo"], "at": ["x_ + rr * sin(az_)", "y_ + yy_", "z_ + rr * cos(az_)"], "count": "blades", "turn": ["-(l0 + (l1 - l0) * 0.8333)", "az_ + 180", 0], "picture": "strap_3", "pick": "stage", "material": ["leaf", "leaf_straw"], "levels": [0, 0]}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * d", "unit": "m2"},
+  {"id": "rows", "name": {"pt": "Linhas", "en": "Rows"}, "is": "rows", "unit": "count"},
+  {"id": "plants", "name": {"pt": "Plantas", "en": "Plants"}, "is": "round(w / 0.25) * rows", "unit": "count"}
+ ]
+}

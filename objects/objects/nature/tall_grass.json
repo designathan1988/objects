@@ -1,0 +1,35 @@
+{
+ "id": "tall_grass",
+ "name": {"pt": "Capim alto", "en": "Tall grass"},
+ "group": "nature.plants",
+ "place": "ground",
+ "source": "Medidas usuais: capim-colonião de 1,00 a 3,00 m de altura em touceiras, folhas de 1 a 3,5 cm de largura, panículas de 20 a 50 cm",
+ "box": ["w", "h", "d"],
+ "over": "0.2 + 0.12 * h",
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.5, "max": 5, "step": 0.001, "default": 1.6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.5, "max": 5, "step": 0.001, "default": 1.4, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.7, "max": 3.2, "step": 0.001, "default": 1.7, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "dense", "name": {"pt": "Densidade", "en": "Density"}, "type": "ratio", "unit": "ratio", "min": 0.2, "max": 1, "step": 0.05, "default": 0.7},
+  {"id": "seeds", "name": {"pt": "Panículas", "en": "Seed heads"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.5},
+  {"id": "dry", "name": {"pt": "Folhas secas", "en": "Dry leaves"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.25},
+  {"id": "leaf", "name": {"pt": "Cor da folha", "en": "Leaf colour"}, "type": "material", "kinds": ["leaf"], "default": "leaf_hedge"},
+  {"id": "ear", "name": {"pt": "Cor das panículas", "en": "Seed head colour"}, "type": "material", "kinds": ["plume"], "default": "plume_wine", "when": "seeds > 0"}
+ ],
+ "let": [
+  {"id": "many", "is": "clamp(round(w * d * (18 + 26 * dense)), 14, 200)"},
+  {"id": "ears", "is": "round(seeds * clamp(w * d * 12, 4, 55))"},
+  {"id": "open_", "is": "clamp(min(w, d) / h, 0.25, 1)"}
+ ],
+ "parts": [
+  {"shape": "card", "let": [{"id": "ux", "is": "(i * 0.7548776662 + rand(91)) % 1 - 0.5"}, {"id": "uz", "is": "(i * 0.5698402910 + rand(92)) % 1 - 0.5"}, {"id": "s_", "is": "h * (0.72 + 0.26 * rand(i * 11 + 1))"}], "size": ["clamp(s_ * 0.6, 0.25, min(1.1, min(w, d) * 0.6))", "s_"], "at": ["ux * (w - 0.5)", 0, "uz * (d - 0.5)"], "count": "many", "turn": ["-(1 + 8 * open_ * rand(i * 11 + 2))", "(atan2(ux, uz) + 200 * (rand(i * 11 + 3) - 0.5)) + 180", 0], "picture": "arching", "pick": "rand(i * 11 + 9) < dry * 0.7 ? 1 : 0", "material": ["leaf", "leaf_straw"], "levels": [0, 2]},
+  {"shape": "card", "let": [{"id": "ux", "is": "(i * 0.7548776662 + rand(91)) % 1 - 0.5"}, {"id": "uz", "is": "(i * 0.5698402910 + rand(92)) % 1 - 0.5"}, {"id": "s_", "is": "h * (0.5 + 0.4 * rand(i * 11 + 4))"}], "size": ["min(s_ * 0.4, min(w, d) * 0.6)", "s_"], "at": ["ux * (w - 0.3)", 0, "uz * (d - 0.3)"], "count": "many", "turn": ["-(2 + 14 * open_ * rand(i * 11 + 5))", "(atan2(ux, uz) + 220 * (rand(i * 11 + 6) - 0.5)) + 180", 0], "picture": "reed", "pick": "rand(i * 11 + 10) < dry ? 1 : 0", "material": ["leaf", "leaf_straw"], "levels": [0, 0]},
+  {"shape": "tube", "let": [{"id": "ux", "is": "(i * 0.7548776662 + rand(91)) % 1 - 0.5"}, {"id": "uz", "is": "(i * 0.5698402910 + rand(92)) % 1 - 0.5"}, {"id": "px", "is": "ux * (w - 0.45)"}, {"id": "pz", "is": "uz * (d - 0.45)"}, {"id": "az_", "is": "360 * rand(i * 11 + 20)"}, {"id": "sh", "is": "h * (0.6 + 0.16 * rand(i * 11 + 21))"}], "path": [[0, 0, 0], [0, "sh * 0.6", 0], ["0.09 * sin(az_)", "sh", "0.09 * cos(az_)"]], "at": ["px", 0, "pz"], "radius": 0.0035, "count": "ears", "material": "leaf_fresh", "levels": [0, 0]},
+  {"shape": "card", "let": [{"id": "ux", "is": "(i * 0.7548776662 + rand(91)) % 1 - 0.5"}, {"id": "uz", "is": "(i * 0.5698402910 + rand(92)) % 1 - 0.5"}, {"id": "px", "is": "ux * (w - 0.45)"}, {"id": "pz", "is": "uz * (d - 0.45)"}, {"id": "az_", "is": "360 * rand(i * 11 + 20)"}, {"id": "sh", "is": "h * (0.6 + 0.16 * rand(i * 11 + 21))"}], "size": ["clamp(h * 0.16, 0.14, 0.34)", "h * 0.24"], "at": ["px + 0.09 * sin(az_)", "sh - 0.01", "pz + 0.09 * cos(az_)"], "count": "ears", "turn": ["-(5 + 9 * rand(i * 11 + 22))", "(az_) + 180", 0], "picture": "panicle", "material": "ear", "levels": [0, 2]},
+  {"shape": "card", "let": [{"id": "ux", "is": "(i * 0.7548776662 + rand(91)) % 1 - 0.5"}, {"id": "uz", "is": "(i * 0.5698402910 + rand(92)) % 1 - 0.5"}, {"id": "px", "is": "ux * (w - 0.45)"}, {"id": "pz", "is": "uz * (d - 0.45)"}, {"id": "az_", "is": "360 * rand(i * 11 + 20)"}, {"id": "sh", "is": "h * (0.6 + 0.16 * rand(i * 11 + 21))"}], "size": ["clamp(h * 0.16, 0.14, 0.34)", "h * 0.235"], "at": ["px + 0.09 * sin(az_)", "sh - 0.01", "pz + 0.09 * cos(az_)"], "count": "ears", "turn": ["-(4)", "(az_ + 90) + 180", 0], "picture": "panicle", "material": "ear", "levels": [0, 0]}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * d", "unit": "m2"}
+ ]
+}

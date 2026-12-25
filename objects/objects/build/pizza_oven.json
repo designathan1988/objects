@@ -1,0 +1,91 @@
+{
+ "id": "pizza_oven",
+ "name": {"pt": "Forno de pizza", "en": "Pizza oven"},
+ "group": "build.lot_leisure",
+ "place": "ground",
+ "source": "Medidas de mercado: forno a lenha com 80 cm a 1,20 m de diâmetro interno, abóbada de 40 a 50 cm, boca de 45 a 60 cm com 63% da altura da abóbada, lastro de tijolo refratário a 90 cm do piso, chaminé de 15 cm na boca",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 1.2},
+ "over": 0.01,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1.1, "max": 2, "step": 0.001, "default": 1.35, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 1.35, "max": 2.3, "step": 0.001, "default": 1.6, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura com a chaminé", "en": "Height with the chimney"}, "type": "length", "unit": "m", "min": 1.95, "max": 3.6, "step": 0.001, "default": 2.3, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "table", "name": {"pt": "Altura do lastro", "en": "Hearth height"}, "type": "length", "unit": "m", "min": 0.8, "max": 1.05, "step": 0.01, "default": 0.95},
+  {"id": "store", "name": {"pt": "Base", "en": "Base"}, "type": "choice", "default": "arch", "options": [{"id": "arch", "name": {"pt": "Lenheira em arco", "en": "Arched wood store"}}, {"id": "legs", "name": {"pt": "Bancada sobre pilares", "en": "Worktop on piers"}}]},
+  {"id": "door", "name": {"pt": "Porta de ferro", "en": "Iron door"}, "type": "switch", "default": false},
+  {"id": "logs", "name": {"pt": "Lenha guardada", "en": "Stored wood"}, "type": "switch", "default": true},
+  {"id": "dome", "name": {"pt": "Abóbada", "en": "Dome"}, "type": "material", "kinds": ["wall", "clay", "masonry", "paving"], "default": "wall_white"},
+  {"id": "body", "name": {"pt": "Base", "en": "Base material"}, "type": "material", "kinds": ["masonry", "wall", "stone"], "default": "brick_red"},
+  {"id": "top", "name": {"pt": "Bancada", "en": "Worktop"}, "type": "material", "kinds": ["stone"], "default": "granite_grey"},
+  {"id": "metal", "name": {"pt": "Chaminé e porta", "en": "Chimney and door"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black"}
+ ],
+ "let": [
+  {"id": "bt", "is": "0.115"},
+  {"id": "yt", "is": "table - 0.06"},
+  {"id": "ow", "is": "min(w / 2 - 0.05 - bt - 0.02, 0.46)"},
+  {"id": "rd", "is": "min(w / 2 - 0.06, d / 2 - 0.24)"},
+  {"id": "hd", "is": "clamp(rd * 0.86, 0.38, 0.62)"},
+  {"id": "mw", "is": "clamp(rd * 0.8, 0.38, 0.62)"},
+  {"id": "mr", "is": "mw / 2"},
+  {"id": "ms", "is": "clamp(hd * 0.63 - mr, 0.02, 0.2)"},
+  {"id": "zd", "is": "-d / 2 + rd + 0.04"},
+  {"id": "half", "is": "atan2(mw / 2 + 0.05, sqrt(rd * rd - (mw / 2 + 0.05) * (mw / 2 + 0.05)))"},
+  {"id": "zi", "is": "zd + (rd - 0.09) * cos(half) - 0.03"},
+  {"id": "zm", "is": "min(d / 2 - 0.07, zd + rd + 0.2)"},
+  {"id": "yk", "is": "table + ms + mr + 0.09"},
+  {"id": "zk", "is": "zm - 0.12"},
+  {"id": "cutoff", "is": "ms + mr + 0.02"},
+  {"id": "lw", "is": "store == 0 ? 2 * ow - 0.02 : w - 0.46"},
+  {"id": "ll", "is": "d - 0.5"},
+  {"id": "ly", "is": "store == 0 ? 0.03 : 0.35"},
+  {"id": "nw", "is": "max(3, floor(lw / 0.1))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["bt", "yt", "d - 0.1"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.05 - bt / 2)", 0, 0], "count": 2, "when": "store == 0", "joined": true, "grain": "z", "hide": ["top", "bottom"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.1 - 2 * bt", "yt", "bt"], "at": [0, 0, "-d / 2 + 0.05 + bt / 2"], "joined": true, "grain": "z", "hide": ["top", "bottom", "left", "right"], "material": "body", "levels": [0, 2]},
+  {"shape": "prism", "size": ["bt"], "points": [["-w / 2 + 0.05 + bt", 0], ["-ow", 0], ["-ow", "yt * 0.5", 0, "-yt * 0.26"], ["ow", "yt * 0.5"], ["ow", 0], ["w / 2 - 0.05 - bt", 0], ["w / 2 - 0.05 - bt", "yt"], ["-w / 2 + 0.05 + bt", "yt"]], "at": [0, 0, "d / 2 - 0.05 - bt / 2"], "when": "store == 0", "joined": true, "grain": "z", "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": [0.2, "yt", 0.2], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.15)", 0, "i < 2 ? d / 2 - 0.15 : -d / 2 + 0.05 + bt + 0.1"], "count": "store == 1 ? 4 : 0", "joined": true, "grain": "z", "hide": ["top", "bottom"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.36", 0.05, "d - 0.4 - bt"], "at": [0, 0.3, "bt / 2"], "when": "store == 1", "round": 0.004, "material": "top", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.1 - 2 * bt", 0.03, "d - 0.11 - 2 * bt"], "at": [0, 0, 0], "when": "store == 0", "hide": ["bottom", "left", "right"], "material": "concrete_fair", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["0.036 + 0.014 * rand(i * 3)", "ll", "0.036 + 0.014 * rand(i * 3)"], "at": ["-lw / 2 + lw * ((i % nw) + 0.5 + (floor(i / nw) % 2) * 0.35) / (nw + 0.35)", "ly + 0.045 + 0.085 * floor(i / nw) - (ll) / 2", "d / 2 - 0.24 - 0.05 * rand(i * 3 + 1) - (ll) / 2"], "count": "logs ? 2 * nw : 0", "turn": [90, 0, 0], "material": "bark", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.003], "points": [["(0.036 + 0.014 * rand(i * 3) - 0.004) * 1.0000", "(0.036 + 0.014 * rand(i * 3) - 0.004) * 0.0000"], ["(0.036 + 0.014 * rand(i * 3) - 0.004) * 0.7071", "(0.036 + 0.014 * rand(i * 3) - 0.004) * 0.7071"], ["(0.036 + 0.014 * rand(i * 3) - 0.004) * 0.0000", "(0.036 + 0.014 * rand(i * 3) - 0.004) * 1.0000"], ["(0.036 + 0.014 * rand(i * 3) - 0.004) * -0.7071", "(0.036 + 0.014 * rand(i * 3) - 0.004) * 0.7071"], ["(0.036 + 0.014 * rand(i * 3) - 0.004) * -1.0000", "(0.036 + 0.014 * rand(i * 3) - 0.004) * 0.0000"], ["(0.036 + 0.014 * rand(i * 3) - 0.004) * -0.7071", "(0.036 + 0.014 * rand(i * 3) - 0.004) * -0.7071"], ["(0.036 + 0.014 * rand(i * 3) - 0.004) * -0.0000", "(0.036 + 0.014 * rand(i * 3) - 0.004) * -1.0000"], ["(0.036 + 0.014 * rand(i * 3) - 0.004) * 0.7071", "(0.036 + 0.014 * rand(i * 3) - 0.004) * -0.7071"]], "at": ["-lw / 2 + lw * ((i % nw) + 0.5 + (floor(i / nw) % 2) * 0.35) / (nw + 0.35)", "ly + 0.045 + 0.085 * floor(i / nw)", "d / 2 - 0.24 - 0.05 * rand(i * 3 + 1)"], "count": "logs ? 2 * nw : 0", "material": "pine", "levels": [0, 0]},
+  {"shape": "box", "size": ["w", 0.06, "d"], "at": [0, "yt", 0], "round": 0.008, "grain": "x", "material": "top", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["rd * 1.00000", "hd * 0.00000"], ["rd * 0.92388", "hd * 0.38268"], ["rd * 0.70711", "hd * 0.70711"], ["rd * 0.38268", "hd * 0.92388"], ["rd * 0.00000", "hd * 1.00000"]], "at": [0, "table", "zd"], "material": "dome", "levels": [2, 2]},
+  {"shape": "lathe", "points": [["rd * 1.00000", "hd * 0.00000"], ["rd * 0.98079", "hd * 0.19509"], ["rd * 0.92388", "hd * 0.38268"], ["rd * 0.83147", "hd * 0.55557"], ["rd * 0.70711", "hd * 0.70711"], ["rd * 0.55557", "hd * 0.83147"], ["rd * 0.38268", "hd * 0.92388"], ["rd * 0.19509", "hd * 0.98079"], ["rd * 0.00000", "hd * 1.00000"], ["(rd - 0.09) * 0.00000", "(hd - 0.09) * 1.00000"], ["(rd - 0.09) * 0.30902", "(hd - 0.09) * 0.95106"], ["(rd - 0.09) * 0.58779", "(hd - 0.09) * 0.80902"], ["(rd - 0.09) * 0.80902", "(hd - 0.09) * 0.58779"], ["(rd - 0.09) * 0.95106", "(hd - 0.09) * 0.30902"], ["(rd - 0.09) * 1.00000", "(hd - 0.09) * 0.00000"]], "at": [0, "table", "zd"], "sweep": "360 - 2 * half", "turn": [0, "half - 90", 0], "material": "dome", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["rd * cos((atan2(cutoff, sqrt(max(0.0001, hd * hd - cutoff * cutoff))) + (90 - atan2(cutoff, sqrt(max(0.0001, hd * hd - cutoff * cutoff)))) * 0.00))", "hd * sin((atan2(cutoff, sqrt(max(0.0001, hd * hd - cutoff * cutoff))) + (90 - atan2(cutoff, sqrt(max(0.0001, hd * hd - cutoff * cutoff)))) * 0.00))"], ["rd * cos((atan2(cutoff, sqrt(max(0.0001, hd * hd - cutoff * cutoff))) + (90 - atan2(cutoff, sqrt(max(0.0001, hd * hd - cutoff * cutoff)))) * 0.20))", "hd * sin((atan2(cutoff, sqrt(max(0.0001, hd * hd - cutoff * cutoff))) + (90 - atan2(cutoff, sqrt(max(0.0001, hd * hd - cutoff * cutoff)))) * 0.20))"], ["rd * cos((atan2(cutoff, sqrt(max(0.0001, hd * hd - cutoff * cutoff))) + (90 - atan2(cutoff, sqrt(max(0.0001, hd * hd - cutoff * cutoff)))) * 0.40))", "hd * sin((atan2(cutoff, sqrt(max(0.0001, hd * hd - cutoff * cutoff))) + (90 - atan2(cutoff, sqrt(max(0.0001, hd * hd - cutoff * cutoff)))) * 0.40))"], ["rd * cos((atan2(cutoff, sqrt(max(0.0001, hd * hd - cutoff * cutoff))) + (90 - atan2(cutoff, sqrt(max(0.0001, hd * hd - cutoff * cutoff)))) * 0.60))", "hd * sin((atan2(cutoff, sqrt(max(0.0001, hd * hd - cutoff * cutoff))) + (90 - atan2(cutoff, sqrt(max(0.0001, hd * hd - cutoff * cutoff)))) * 0.60))"], ["rd * cos((atan2(cutoff, sqrt(max(0.0001, hd * hd - cutoff * cutoff))) + (90 - atan2(cutoff, sqrt(max(0.0001, hd * hd - cutoff * cutoff)))) * 0.80))", "hd * sin((atan2(cutoff, sqrt(max(0.0001, hd * hd - cutoff * cutoff))) + (90 - atan2(cutoff, sqrt(max(0.0001, hd * hd - cutoff * cutoff)))) * 0.80))"], ["rd * cos((atan2(cutoff, sqrt(max(0.0001, hd * hd - cutoff * cutoff))) + (90 - atan2(cutoff, sqrt(max(0.0001, hd * hd - cutoff * cutoff)))) * 1.00))", "hd * sin((atan2(cutoff, sqrt(max(0.0001, hd * hd - cutoff * cutoff))) + (90 - atan2(cutoff, sqrt(max(0.0001, hd * hd - cutoff * cutoff)))) * 1.00))"], ["(rd - 0.09) * cos((atan2(cutoff, sqrt(max(0.0001, (hd - 0.09) * (hd - 0.09) - cutoff * cutoff))) + (90 - atan2(cutoff, sqrt(max(0.0001, (hd - 0.09) * (hd - 0.09) - cutoff * cutoff)))) * 1.00))", "(hd - 0.09) * sin((atan2(cutoff, sqrt(max(0.0001, (hd - 0.09) * (hd - 0.09) - cutoff * cutoff))) + (90 - atan2(cutoff, sqrt(max(0.0001, (hd - 0.09) * (hd - 0.09) - cutoff * cutoff)))) * 1.00))"], ["(rd - 0.09) * cos((atan2(cutoff, sqrt(max(0.0001, (hd - 0.09) * (hd - 0.09) - cutoff * cutoff))) + (90 - atan2(cutoff, sqrt(max(0.0001, (hd - 0.09) * (hd - 0.09) - cutoff * cutoff)))) * 0.75))", "(hd - 0.09) * sin((atan2(cutoff, sqrt(max(0.0001, (hd - 0.09) * (hd - 0.09) - cutoff * cutoff))) + (90 - atan2(cutoff, sqrt(max(0.0001, (hd - 0.09) * (hd - 0.09) - cutoff * cutoff)))) * 0.75))"], ["(rd - 0.09) * cos((atan2(cutoff, sqrt(max(0.0001, (hd - 0.09) * (hd - 0.09) - cutoff * cutoff))) + (90 - atan2(cutoff, sqrt(max(0.0001, (hd - 0.09) * (hd - 0.09) - cutoff * cutoff)))) * 0.50))", "(hd - 0.09) * sin((atan2(cutoff, sqrt(max(0.0001, (hd - 0.09) * (hd - 0.09) - cutoff * cutoff))) + (90 - atan2(cutoff, sqrt(max(0.0001, (hd - 0.09) * (hd - 0.09) - cutoff * cutoff)))) * 0.50))"], ["(rd - 0.09) * cos((atan2(cutoff, sqrt(max(0.0001, (hd - 0.09) * (hd - 0.09) - cutoff * cutoff))) + (90 - atan2(cutoff, sqrt(max(0.0001, (hd - 0.09) * (hd - 0.09) - cutoff * cutoff)))) * 0.25))", "(hd - 0.09) * sin((atan2(cutoff, sqrt(max(0.0001, (hd - 0.09) * (hd - 0.09) - cutoff * cutoff))) + (90 - atan2(cutoff, sqrt(max(0.0001, (hd - 0.09) * (hd - 0.09) - cutoff * cutoff)))) * 0.25))"], ["(rd - 0.09) * cos((atan2(cutoff, sqrt(max(0.0001, (hd - 0.09) * (hd - 0.09) - cutoff * cutoff))) + (90 - atan2(cutoff, sqrt(max(0.0001, (hd - 0.09) * (hd - 0.09) - cutoff * cutoff)))) * 0.00))", "(hd - 0.09) * sin((atan2(cutoff, sqrt(max(0.0001, (hd - 0.09) * (hd - 0.09) - cutoff * cutoff))) + (90 - atan2(cutoff, sqrt(max(0.0001, (hd - 0.09) * (hd - 0.09) - cutoff * cutoff)))) * 0.00))"]], "at": [0, "table", "zd"], "sweep": "2 * half", "turn": [0, "-90 - half", 0], "material": "dome", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["rd - 0.01", 0], ["rd + 0.035", 0], ["rd + 0.035", 0.05], ["rd + 0.005", 0.075], ["rd - 0.02", 0.075]], "at": [0, "table", "zd"], "sweep": "360 - 2 * half", "turn": [0, "half - 90", 0], "material": "dome", "levels": [0, 0]},
+  {"shape": "prism", "size": ["zm - zi"], "points": [["-mw / 2 - 0.13", 0], ["-mw / 2", 0], ["-mw / 2", "ms", 0, "-mr"], ["mw / 2", "ms"], ["mw / 2", 0], ["mw / 2 + 0.13", 0], ["mw / 2 + 0.13", "ms + 0.02", 0, "mr + 0.13"], ["-mw / 2 - 0.13", "ms + 0.02"]], "at": [0, "table", "(zm + zi) / 2"], "round": 0.006, "material": "dome", "levels": [0, 2]},
+  {"shape": "prism", "let": [{"id": "ta", "is": "180 * (i + 0.5) / 9"}], "size": [0.03], "points": [[-0.032, 0.004], [0.032, 0.004], [0.044, 0.105], [-0.044, 0.105]], "at": ["mr * cos(ta) * 0.99", "table + ms + mr * sin(ta) * 0.99", "zm + 0.012"], "count": 9, "turn": [0, 0, "ta - 90"], "round": 0.004, "material": "body", "levels": [0, 1]},
+  {"shape": "box", "size": [0.1, "ms - 0.006", 0.03], "at": ["(i == 0 ? -1 : 1) * (mw / 2 + 0.054)", "table + 0.001", "zm + 0.012"], "count": "ms > 0.03 ? 2 : 0", "round": 0.004, "material": "body", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["rd - 0.06", 0.012, "rd - 0.06"], "at": [0, "table - 0.004", "zd"], "material": "brick_fire", "levels": [0, 0]},
+  {"shape": "box", "size": ["mw + 0.02", 0.012, "zm - zi + 0.12"], "at": [0, "table - 0.0045", "(zm + zi) / 2 - 0.02"], "hide": ["bottom"], "material": "brick_fire", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.032, 0.34, 0.032], "at": ["-rd * 0.36 + 0.07 * i", "table + 0.045 + 0.05 * (i % 2) - 0.17", "zd - rd * 0.1 + 0.03 * i"], "count": 3, "turn": [90, "24 + 38 * i", 0], "when": "i % 2 == 0", "material": "charcoal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.032, 0.34, 0.032], "at": ["-rd * 0.36 + 0.07 * i", "table + 0.045 + 0.05 * (i % 2) - 0.17", "zd - rd * 0.1 + 0.03 * i"], "count": 3, "turn": [90, "24 + 38 * i", 0], "when": "i % 2 == 1", "material": "bark", "levels": [0, 1]},
+  {"shape": "box", "size": ["(0.055) * (0.65 + 0.7 * rand(i * 9 + 1))", "(0.055) * (0.65 + 0.7 * rand(i * 9 + 1)) * 0.7", "(0.055) * (0.65 + 0.7 * rand(i * 9 + 1)) * 0.8"], "at": ["(-rd * 0.3) + (rd * 0.36) * sqrt(rand(i * 9 + 2)) * cos(360 * rand(i * 9 + 4))", "(table + 0.008) + 0.02 * rand(i * 9 + 3)", "(zd - rd * 0.08) + (rd * 0.36) * sqrt(rand(i * 9 + 2)) * sin(360 * rand(i * 9 + 4))"], "pick": "floor(rand(i * 9) * 3)", "count": 34, "round": 0.006, "turn": ["50 * rand(i * 9 + 5)", "360 * rand(i * 9 + 6)", "50 * rand(i * 9 + 7)"], "material": ["charcoal", "ember", "charcoal"], "levels": [0, 0]},
+  {"shape": "cyl", "size": ["rd * 0.4", 0.006, "rd * 0.4"], "at": ["-rd * 0.3", "table + 0.006", "zd - rd * 0.08"], "material": "charcoal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.082, "h - yk - 0.12", 0.082], "at": [0, "yk", "zk"], "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "lathe", "points": [[0.08, 0], [0.125, 0], [0.125, 0.012], [0.09, 0.05], [0.08, 0.05]], "at": [0, "yk + 0.005", "zk"], "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.0855, 0.02, 0.0855], "at": [0, "yk + (h - yk - 0.12) * 0.55", "zk"], "material": "metal", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0, 0], [0.14, 0], [0.14, 0.01], [0.02, 0.075], [0, 0.075]], "at": [0, "h - 0.075", "zk"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.012, 0.06, 0.004], "at": ["0.08 * cos(120 * i)", "h - 0.13", "zk + 0.08 * sin(120 * i)"], "count": 3, "turn": [0, "90 - 120 * i", 0], "material": "metal", "levels": [0, 0]},
+  {"shape": "prism", "size": [0.012], "points": [["-mw / 2 + 0.006", 0.006], ["mw / 2 - 0.006", 0.006], ["mw / 2 - 0.006", "ms", 0, "mr - 0.01"], ["-mw / 2 + 0.006", "ms"]], "at": [0, "table + 0.004", "zm + 0.004"], "when": "door", "round": 0.002, "moves": "leaf", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, 0, 0.004], [0, 0, 0.05], [0, 0.12, 0.05], [0, 0.12, 0.004]], "at": ["mw / 2 - 0.09", "table + ms * 0.5 + 0.03", "zm + 0.006"], "radius": 0.008, "when": "door", "moves": "leaf", "bend": 0.015, "material": "steel_brushed", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.011, 0.07, 0.011], "at": ["-mw / 2 + 0.002", "table + 0.04 + 0.1 * i", "zm + 0.014"], "count": "door ? 2 : 0", "material": "metal", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "leaf", "name": {"pt": "Porta", "en": "Door"}, "kind": "hinge", "axis": [0, 1, 0], "at": ["-mw / 2 + 0.002", 0, "zm + 0.014"], "open": -115, "seconds": 1, "when": "door"}
+ ],
+ "lights": [
+  {"at": ["-rd * 0.15", "table + 0.24", "zd + rd * 0.2"], "lumens": 380, "kelvin": 1900}
+ ],
+ "anchors": [
+  {"id": "bake", "kind": "stand", "at": [0, 0, "d / 2 + 0.6"], "face": 180},
+  {"id": "hearth", "kind": "surface", "at": [0, "table", "zm + 0.03"], "face": 0}
+ ],
+ "facts": [
+  {"id": "inside", "name": {"pt": "Diâmetro interno", "en": "Inner diameter"}, "is": "2 * (rd - 0.09)", "unit": "m"},
+  {"id": "pizzas", "name": {"pt": "Pizzas de 35 cm por vez", "en": "35 cm pizzas at a time"}, "is": "max(1, floor(pi * (rd - 0.09) * (rd - 0.09) * 0.62 / 0.1225))", "unit": "count"}
+ ]
+}

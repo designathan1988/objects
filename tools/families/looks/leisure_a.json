@@ -1,0 +1,95 @@
+{
+ "pavement": {
+  "shot": {
+   "raise": 30
+  }
+ },
+ "surface": {
+  "shot": {
+   "raise": 25
+  }
+ },
+ "deck": {
+  "shot": {
+   "raise": 22,
+   "on": true
+  }
+ },
+ "pool": {
+  "shot": {
+   "raise": 42,
+   "margin": 1.04
+  }
+ },
+ "pool_ladder": {
+  "shot": {
+   "raise": 14,
+   "azimuth": 40
+  }
+ },
+ "hot_tub": {
+  "values": {
+   "lid": true
+  },
+  "shot": {
+   "raise": 30,
+   "open": {
+    "lid_half": 1
+   }
+  }
+ },
+ "lounger": {
+  "shot": {
+   "raise": 20
+  }
+ },
+ "parasol": {
+  "shot": {
+   "raise": 8,
+   "on": true
+  }
+ },
+ "outdoor_table": {
+  "shot": {
+   "raise": 24
+  }
+ },
+ "outdoor_sofa": {
+  "shot": {
+   "raise": 22
+  }
+ },
+ "barbecue": {
+  "shot": {
+   "raise": 12,
+   "azimuth": 26,
+   "on": true
+  }
+ },
+ "pizza_oven": {
+  "shot": {
+   "raise": 14,
+   "azimuth": 22,
+   "on": true
+  }
+ },
+ "fire_pit": {
+  "shot": {
+   "raise": 28,
+   "on": true
+  }
+ },
+ "pergola": {
+  "shot": {
+   "raise": 12,
+   "on": true
+  }
+ },
+ "gazebo": {
+  "shot": {
+   "raise": 12,
+   "azimuth": 24,
+   "on": true
+  }
+ }
+}

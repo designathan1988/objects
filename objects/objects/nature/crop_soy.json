@@ -1,0 +1,44 @@
+{
+ "id": "crop_soy",
+ "name": {"pt": "Soja", "en": "Soya"},
+ "group": "nature.plants",
+ "place": "ground",
+ "source": "Medidas usuais: soja de 60 cm a 1,10 m de altura, linhas a cada 40 a 60 cm, folhas de três folíolos com 5 a 10 cm, vagens de 3 a 6 cm; amarela e perde as folhas quando madura",
+ "box": ["w", "h", "d"],
+ "over": 0.25,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.6, "max": 7, "step": 0.001, "default": 2.4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.6, "max": 7, "step": 0.001, "default": 2.4, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.25, "max": 1.2, "step": 0.001, "default": 0.8, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "row", "name": {"pt": "Distância entre linhas", "en": "Row spacing"}, "type": "length", "unit": "m", "min": 0.4, "max": 0.9, "step": 0.05, "default": 0.5},
+  {"id": "dense", "name": {"pt": "Densidade", "en": "Density"}, "type": "ratio", "unit": "ratio", "min": 0.2, "max": 1, "step": 0.05, "default": 0.8},
+  {"id": "stage", "name": {"pt": "Época", "en": "Season"}, "type": "choice", "default": "green", "options": [{"id": "green", "name": {"pt": "Verde", "en": "Green"}}, {"id": "ripe", "name": {"pt": "Madura, seca", "en": "Ripe and dry"}}]},
+  {"id": "leaf", "name": {"pt": "Cor da folha", "en": "Leaf colour"}, "type": "material", "kinds": ["leaf"], "default": "leaf_fresh", "when": "stage == 0"},
+  {"id": "dry", "name": {"pt": "Cor das vagens", "en": "Pod colour"}, "type": "material", "kinds": ["leaf", "cane"], "default": "leaf_straw", "when": "stage == 1"}
+ ],
+ "let": [
+  {"id": "rows", "is": "max(1, round(d / row))"},
+  {"id": "gap", "is": "d / rows"},
+  {"id": "ends", "is": "min(0.4, w * 0.4)"},
+  {"id": "bed", "is": "gap * 0.3"},
+  {"id": "ridge", "is": "0.04"},
+  {"id": "many", "is": "clamp(round(w * d * (13 + 14 * dense)), 12, 180)"},
+  {"id": "size_", "is": "clamp(sqrt(w * d / many) * 1.6, 0.2, min(0.7, h * 0.75))"},
+  {"id": "hw", "is": "min(gap * 0.46, 0.3) * clamp(1.3 - size_, 0.5, 1)"},
+  {"id": "stalks", "is": "max(1, min(floor(90 / rows), round(w / 0.2)))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", 0.03, "d"], "at": [0, 0, 0], "hide": ["bottom"], "joined": true, "material": "soil", "levels": [0, 2]},
+  {"shape": "prism", "let": [{"id": "zr", "is": "-d / 2 + gap * (i + 0.5)"}], "size": ["w - 0.01"], "points": [["-bed", 0], ["bed", 0, 0, "ridge"]], "at": [0, 0.0295, "zr"], "turn": [0, -90, 0], "count": "rows", "joined": true, "material": "soil", "levels": [0, 1]},
+  {"shape": "card", "let": [{"id": "a_", "is": "i % rows"}, {"id": "x_", "is": "(rand(i * 11 + 0) - 0.5) * (w - max(0.3, size_ * 1.25))"}, {"id": "side_", "is": "2 * rand(i * 11 + 1) - 1"}, {"id": "z_", "is": "-d / 2 + gap * (a_ + 0.5) + side_ * hw"}, {"id": "y_", "is": "max(size_ * 0.34, 0.04 + (h - 0.06 - size_ * 0.2) * (1 - 0.72 * side_ * side_) * (0.8 + 0.2 * rand(i * 11 + 2)))"}, {"id": "wide_", "is": "size_ * (0.85 + 0.3 * rand(i * 11 + 5))"}, {"id": "up_", "is": "72 - 40 * abs(side_) + 16 * (rand(i * 11 + 3) - 0.5)"}, {"id": "to_", "is": "(side_ > 0 ? 0 : 180) + 90 * (rand(i * 11 + 4) - 0.5)"}, {"id": "ce", "is": "cos(up_)"}, {"id": "se", "is": "sin(up_)"}, {"id": "ca", "is": "cos(to_)"}, {"id": "sa", "is": "sin(to_)"}, {"id": "cf", "is": "cos(360 * rand(i * 11 + 9))"}, {"id": "sf", "is": "sin(360 * rand(i * 11 + 9))"}, {"id": "xx", "is": "ca * cf - se * sa * sf"}, {"id": "xy", "is": "ce * sf"}, {"id": "xz", "is": "-sa * cf - se * ca * sf"}, {"id": "yx", "is": "-se * sa * cf - ca * sf"}, {"id": "yy", "is": "ce * cf"}, {"id": "yz", "is": "sa * sf - se * ca * cf"}], "size": ["wide_", "wide_"], "at": ["x_ - wide_ / 2 * yx", "y_ - wide_ / 2 * yy", "z_ - wide_ / 2 * yz"], "count": "stage == 0 ? many : 0", "turn": ["atan2(yz, ce * ca)", "atan2(-xz, sqrt(xx * xx + xy * xy))", "atan2(xy, xx)"], "picture": "soy", "material": "leaf", "levels": [0, 2]},
+  {"shape": "card", "let": [{"id": "a_", "is": "i % rows"}, {"id": "x_", "is": "(rand(i * 11 + 300) - 0.5) * (w - max(0.3, size_ * 1.25))"}, {"id": "side_", "is": "2 * rand(i * 11 + 301) - 1"}, {"id": "z_", "is": "-d / 2 + gap * (a_ + 0.5) + side_ * hw"}, {"id": "y_", "is": "max(size_ * 0.34, 0.04 + (h - 0.06 - size_ * 0.2) * (1 - 0.72 * side_ * side_) * (0.8 + 0.2 * rand(i * 11 + 302)))"}, {"id": "wide_", "is": "size_ * (0.55 + 0.25 * rand(i * 11 + 305))"}, {"id": "up_", "is": "60 - 44 * abs(side_) + 40 * (rand(i * 11 + 303) - 0.5)"}, {"id": "to_", "is": "(side_ > 0 ? 0 : 180) + 130 * (rand(i * 11 + 304) - 0.5)"}, {"id": "ce", "is": "cos(up_)"}, {"id": "se", "is": "sin(up_)"}, {"id": "ca", "is": "cos(to_)"}, {"id": "sa", "is": "sin(to_)"}, {"id": "cf", "is": "cos(360 * rand(i * 11 + 9))"}, {"id": "sf", "is": "sin(360 * rand(i * 11 + 9))"}, {"id": "xx", "is": "ca * cf - se * sa * sf"}, {"id": "xy", "is": "ce * sf"}, {"id": "xz", "is": "-sa * cf - se * ca * sf"}, {"id": "yx", "is": "-se * sa * cf - ca * sf"}, {"id": "yy", "is": "ce * cf"}, {"id": "yz", "is": "sa * sf - se * ca * cf"}], "size": ["wide_", "wide_"], "at": ["x_ - wide_ / 2 * yx", "y_ * 0.96 + 0.02 - wide_ / 2 * yy", "z_ - wide_ / 2 * yz"], "count": "stage == 0 ? round(many * 1.7) : 0", "turn": ["atan2(yz, ce * ca)", "atan2(-xz, sqrt(xx * xx + xy * xy))", "atan2(xy, xx)"], "picture": "soy", "material": "leaf", "levels": [0, 0]},
+  {"shape": "tube", "let": [{"id": "a_", "is": "i % rows"}, {"id": "b_", "is": "floor(i / rows)"}, {"id": "x_", "is": "((b_ + 0.5 + 0.3 * (rand(i * 7 + 1) - 0.5)) / stalks - 0.5) * (w - ends)"}, {"id": "z_", "is": "-d / 2 + gap * (a_ + 0.5) + 0.05 * (rand(i * 7 + 2) - 0.5)"}], "path": [[0, 0, 0], ["0.02 * sin(i * 70)", "h * 0.6", "0.02 * cos(i * 70)"]], "at": ["x_", 0.03, "z_"], "radius": 0.004, "count": "rows * stalks", "pick": "stage", "material": ["leaf_hedge", "dry"], "levels": [0, 0]},
+  {"shape": "card", "let": [{"id": "a_", "is": "i % rows"}, {"id": "b_", "is": "floor(i / rows)"}, {"id": "x_", "is": "((b_ + 0.5 + 0.3 * (rand(i * 7 + 1) - 0.5)) / max(1, ceil(many / rows)) - 0.5) * (w - ends)"}, {"id": "z_", "is": "-d / 2 + gap * (a_ + 0.5) + 0.1 * (rand(i * 7 + 2) - 0.5)"}], "size": ["h * 0.62", "h * (0.85 + 0.15 * rand(i * 11 + 8))"], "at": ["x_", 0.03, "z_"], "count": "stage == 1 ? many : 0", "turn": ["-(2 + 12 * rand(i * 11 + 6))", "(360 * rand(i * 11 + 7)) + 180", 0], "picture": "pods", "material": "dry", "levels": [0, 2]},
+  {"shape": "card", "let": [{"id": "a_", "is": "i % rows"}, {"id": "b_", "is": "floor(i / rows)"}, {"id": "x_", "is": "((b_ + 0.5 + 0.3 * (rand(i * 7 + 1) - 0.5)) / max(1, ceil(many / rows)) - 0.5) * (w - ends)"}, {"id": "z_", "is": "-d / 2 + gap * (a_ + 0.5) + 0.16 * (rand(i * 7 + 2) - 0.5)"}], "size": ["h * 0.55", "h * (0.7 + 0.2 * rand(i * 11 + 18))"], "at": ["x_", 0.03, "z_"], "count": "stage == 1 ? many : 0", "turn": ["-(2 + 18 * rand(i * 11 + 16))", "(360 * rand(i * 11 + 17)) + 180", 0], "picture": "pods", "material": "dry", "levels": [0, 0]}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * d", "unit": "m2"},
+  {"id": "rows", "name": {"pt": "Linhas", "en": "Rows"}, "is": "rows", "unit": "count"}
+ ]
+}

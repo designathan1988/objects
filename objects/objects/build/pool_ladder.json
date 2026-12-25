@@ -1,0 +1,47 @@
+{
+ "id": "pool_ladder",
+ "name": {"pt": "Escada de piscina", "en": "Pool ladder"},
+ "group": "build.lot_leisure",
+ "place": "ground",
+ "source": "Medidas de mercado: tubo de inox de 43 mm, 50 a 60 cm de largura, alça de 70 a 90 cm acima da borda, degraus a cada 25 cm, apoio na parede da piscina",
+ "box": ["w", "h", "d"],
+ "below": "deep + 0.007",
+ "over": 0.032,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.42, "max": 0.8, "step": 0.001, "default": 0.55, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Alcance sobre a borda", "en": "Reach over the edge"}, "type": "length", "unit": "m", "min": 0.5, "max": 1.1, "step": 0.001, "default": 0.68, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura da alça", "en": "Handrail height"}, "type": "length", "unit": "m", "min": 0.6, "max": 1.1, "step": 0.001, "default": 0.82, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "deep", "name": {"pt": "Parte dentro d'água", "en": "Part under the ground"}, "type": "length", "unit": "m", "min": 0.5, "max": 2.2, "step": 0.05, "default": 1.2},
+  {"id": "form", "name": {"pt": "Curva da alça", "en": "Handrail shape"}, "type": "choice", "default": "arch", "options": [{"id": "arch", "name": {"pt": "Em arco", "en": "Arched"}}, {"id": "square", "name": {"pt": "Quase reta", "en": "Nearly square"}}]},
+  {"id": "grip", "name": {"pt": "Friso antiderrapante", "en": "Non-slip strips"}, "type": "switch", "default": true},
+  {"id": "metal", "name": {"pt": "Corrimãos", "en": "Rails"}, "type": "material", "kinds": ["metal", "paint"], "default": "chrome"},
+  {"id": "tread", "name": {"pt": "Degraus", "en": "Steps"}, "type": "material", "kinds": ["metal", "paint", "wood"], "default": "alu_white"}
+ ],
+ "let": [
+  {"id": "xr", "is": "w / 2 - 0.0215"},
+  {"id": "zr", "is": "d / 2 - 0.0215"},
+  {"id": "ns", "is": "max(2, round((deep - 0.2) / 0.25) + 1)"},
+  {"id": "ys", "is": "-deep + 0.08"},
+  {"id": "gap", "is": "(deep - 0.2) / (ns - 1)"},
+  {"id": "stand", "is": "0.09"}
+ ],
+ "parts": [
+  {"shape": "tube", "path": [[0, 0.004, "-zr"], [0, "h - 0.0215", "-zr"], [0, "h - 0.0215", "zr"], [0, "-deep", "zr"]], "at": ["(i == 0 ? -1 : 1) * xr", 0, 0], "radius": 0.0215, "bend": "form == 0 ? min(0.24, d / 2 - 0.03) : 0.07", "count": 2, "material": "metal", "levels": [0, 2]},
+  {"shape": "lathe", "points": [[0.021, 0.001], [0.052, 0.001], [0.052, 0.006], [0.03, 0.022], [0.021, 0.024]], "at": ["(i == 0 ? -1 : 1) * xr", 0, "-zr"], "count": 2, "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.0045, 0.004, 0.0045], "at": ["(i % 2 == 0 ? -1 : 1) * xr + (i < 2 ? 0.04 : -0.04)", 0.007, "-zr"], "count": 4, "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": ["2 * xr - 0.03", 0.03, 0.085], "at": [0, "ys + gap * i", "zr - 0.022"], "count": "ns", "round": 0.006, "grain": "x", "material": "tread", "levels": [0, 2]},
+  {"shape": "box", "size": ["2 * xr - 0.09", 0.002, 0.008], "at": [0, "ys + gap * floor(i / 3) + 0.0295", "zr - 0.044 + 0.022 * (i % 3)"], "count": "grip ? 3 * ns : 0", "hide": ["bottom"], "material": "rubber", "levels": [0, 0]},
+  {"shape": "box", "size": [0.05, 0.036, 0.05], "at": ["(i % 2 == 0 ? -1 : 1) * (xr - 0.004)", "ys + gap * floor(i / 2) - 0.003", "zr - 0.003"], "count": "2 * ns", "round": 0.004, "material": "metal", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, 0, 0], [0, 0, "-stand"]], "at": ["(i % 2 == 0 ? -1 : 1) * xr", "-deep + (i < 2 ? 0.08 : deep * 0.55)", "zr - 0.01"], "radius": 0.016, "count": 4, "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.034, 0.018, 0.034], "at": ["(i % 2 == 0 ? -1 : 1) * xr", "-deep + (i < 2 ? 0.08 : deep * 0.55) - 0.009", "zr - 0.012 - stand"], "count": 4, "turn": [90, 0, 0], "round": 0.004, "material": "rubber", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.0245, 0.04, 0.0245], "at": ["(i == 0 ? -1 : 1) * xr", "-deep - 0.006", "zr"], "count": 2, "round": 0.004, "material": "rubber", "levels": [0, 1]}
+ ],
+ "anchors": [
+  {"id": "climb", "kind": "walk", "at": [0, 0, "-zr - 0.3"], "face": 0},
+  {"id": "rail", "kind": "hand", "at": ["xr", "h", 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "steps", "name": {"pt": "Degraus", "en": "Steps"}, "is": "ns", "unit": "count"},
+  {"id": "gap", "name": {"pt": "Distância entre degraus", "en": "Step spacing"}, "is": "gap", "unit": "m"}
+ ]
+}

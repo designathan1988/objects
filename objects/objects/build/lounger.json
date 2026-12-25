@@ -1,0 +1,67 @@
+{
+ "id": "lounger",
+ "name": {"pt": "Espreguiçadeira", "en": "Sun lounger"},
+ "group": "build.lot_leisure",
+ "place": "ground",
+ "source": "Medidas de mercado: 60 a 75 cm por 1,85 a 2,05 m, assento a 30 a 38 cm do piso, encosto com 5 posições até 75 graus, ripas de 6 a 8 cm, colchonete de 5 a 8 cm",
+ "box": ["w", "h", "d"],
+ "over": 0.16,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.55, "max": 1.4, "step": 0.001, "default": 0.65, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 1.7, "max": 2.2, "step": 0.001, "default": 1.9, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura com o encosto", "en": "Height with the back raised"}, "type": "length", "unit": "m", "min": 0.55, "max": 1.02, "step": 0.001, "default": 0.85, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "bed", "name": {"pt": "Leito", "en": "Bed"}, "type": "choice", "default": "slats", "options": [{"id": "slats", "name": {"pt": "Ripas", "en": "Slats"}}, {"id": "sling", "name": {"pt": "Tela esticada", "en": "Stretched fabric"}}]},
+  {"id": "cushion", "name": {"pt": "Colchonete", "en": "Cushion"}, "type": "switch", "default": true, "when": "bed == 0"},
+  {"id": "pillow", "name": {"pt": "Almofada de cabeça", "en": "Head pillow"}, "type": "switch", "default": true},
+  {"id": "arms", "name": {"pt": "Braços", "en": "Arms"}, "type": "switch", "default": false},
+  {"id": "wheels", "name": {"pt": "Rodas", "en": "Wheels"}, "type": "switch", "default": true},
+  {"id": "frame", "name": {"pt": "Estrutura", "en": "Frame"}, "type": "material", "kinds": ["wood", "metal", "paint"], "default": "teak"},
+  {"id": "cloth", "name": {"pt": "Tecido", "en": "Fabric"}, "type": "material", "kinds": ["fabric"], "default": "cloth_cream"},
+  {"id": "accent", "name": {"pt": "Almofada", "en": "Pillow fabric"}, "type": "material", "kinds": ["fabric"], "default": "cloth_petrol", "when": "pillow"}
+ ],
+ "let": [
+  {"id": "yh", "is": "0.325"},
+  {"id": "lb", "is": "clamp(d * 0.38, 0.6, 0.8)"},
+  {"id": "ls", "is": "d - lb"},
+  {"id": "zh", "is": "-d / 2 + lb"},
+  {"id": "up", "is": "clamp((h - yh - 0.012) / lb, 0, 0.97)"},
+  {"id": "ang", "is": "atan2(up, sqrt(1 - up * up))"},
+  {"id": "nk", "is": "max(6, round(ls / 0.082))"},
+  {"id": "nb", "is": "max(4, round(lb / 0.082))"},
+  {"id": "cw", "is": "w - (arms ? 0.1 : 0.03)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": [0.036, 0.062, "d"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.018)", "yh - 0.071", 0], "count": 2, "round": 0.004, "grain": "z", "material": "frame", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.073", 0.05, 0.03], "at": [0, "yh - 0.067", "i == 0 ? d / 2 - 0.05 : i == 1 ? zh + 0.05 : -d / 2 + 0.05"], "count": 3, "hide": ["left", "right"], "round": 0.003, "material": "frame", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.002", 0.018, "ls / nk - 0.014"], "at": [0, "yh - 0.009", "zh + ls * (i + 0.5) / nk"], "count": "bed == 0 ? nk : 0", "round": 0.003, "grain": "x", "material": "frame", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.002", 0.018, "lb / nb - 0.014"], "at": [0, "(yh + (lb * (i + 0.5) / nb) * sin(ang) + (0) * cos(ang)) - (0.018) / 2", "(zh - (lb * (i + 0.5) / nb) * cos(ang) + (0) * sin(ang))"], "count": "bed == 0 ? nb : 0", "round": 0.003, "grain": "x", "moves": "back", "turn": ["ang", 0, 0], "material": "frame", "levels": [0, 2]},
+  {"shape": "box", "size": [0.03, 0.03, "lb - 0.03"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.058)", "(yh + (lb / 2) * sin(ang) + (-0.024) * cos(ang)) - (0.03) / 2", "(zh - (lb / 2) * cos(ang) + (-0.024) * sin(ang))"], "count": 2, "round": 0.003, "grain": "z", "moves": "back", "turn": ["ang", 0, 0], "material": "frame", "levels": [0, 1]},
+  {"shape": "sheet", "size": [0.004], "points": [["-w / 2 + 0.035", "yh - 0.012", "d / 2 - 0.036"], ["w / 2 - 0.035", "yh - 0.012", "d / 2 - 0.036"], ["w / 2 - 0.035", "yh - 0.012", "zh + 0.01"], ["-w / 2 + 0.035", "yh - 0.012", "zh + 0.01"]], "at": [0, 0, 0], "sag": 0.02, "when": "bed == 1", "material": "cloth", "levels": [0, 2]},
+  {"shape": "sheet", "size": [0.004], "points": [["-w / 2 + 0.045", "(yh + (0.012) * sin(ang) + (-0.006) * cos(ang))", "(zh - (0.012) * cos(ang) + (-0.006) * sin(ang))"], ["w / 2 - 0.045", "(yh + (0.012) * sin(ang) + (-0.006) * cos(ang))", "(zh - (0.012) * cos(ang) + (-0.006) * sin(ang))"], ["w / 2 - 0.045", "(yh + (lb - 0.012) * sin(ang) + (-0.006) * cos(ang))", "(zh - (lb - 0.012) * cos(ang) + (-0.006) * sin(ang))"], ["-w / 2 + 0.045", "(yh + (lb - 0.012) * sin(ang) + (-0.006) * cos(ang))", "(zh - (lb - 0.012) * cos(ang) + (-0.006) * sin(ang))"]], "at": [0, 0, 0], "sag": 0.012, "when": "bed == 1", "moves": "back", "material": "cloth", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.075", 0.03, 0.03], "at": [0, "(yh + (lb - 0.012) * sin(ang) + (-0.022) * cos(ang)) - (0.03) / 2", "(zh - (lb - 0.012) * cos(ang) + (-0.022) * sin(ang))"], "when": "bed == 1", "round": 0.004, "moves": "back", "turn": ["ang", 0, 0], "material": "frame", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.034, 0.012, 0.034], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.0405)", "yh - 0.03", "zh"], "count": 2, "turn": [0, 0, 90], "material": "steel_brushed", "levels": [0, 0]},
+  {"shape": "box", "size": [0.036, "yh - 0.0705", 0.05], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.018)", 0, "i < 2 ? d / 2 - 0.2 : -d / 2 + 0.24"], "count": "wheels ? 2 : 4", "hide": ["top"], "round": 0.004, "grain": "y", "material": "frame", "levels": [0, 2]},
+  {"shape": "box", "size": [0.036, "yh - 0.13", 0.05], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.018)", 0.06, "-d / 2 + 0.24"], "count": "wheels ? 2 : 0", "hide": ["top"], "round": 0.004, "grain": "y", "material": "frame", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.073", 0.035, 0.022], "at": [0, 0.12, "i == 0 ? d / 2 - 0.2 : -d / 2 + 0.24"], "count": "wheels ? 1 : 2", "hide": ["left", "right"], "material": "frame", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.095, 0.034, 0.095], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.057)", "0.095 - 0.017", "-d / 2 + 0.24"], "count": "wheels ? 2 : 0", "turn": [0, 0, 90], "round": 0.008, "material": "rubber", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.062, 0.037, 0.062], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.057)", "0.095 - 0.0185", "-d / 2 + 0.24"], "count": "wheels ? 2 : 0", "turn": [0, 0, 90], "round": 0.002, "material": "steel_brushed", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.009, "w - 0.06", 0.009], "at": [0, "0.095 - (w - 0.06) / 2", "-d / 2 + 0.24"], "when": "wheels", "turn": [0, 0, 90], "material": "steel_brushed", "levels": [0, 1]},
+  {"shape": "box", "size": [0.055, 0.022, 0.52], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.0275)", "yh + 0.2", "zh + 0.14"], "count": "arms ? 2 : 0", "round": 0.005, "grain": "z", "material": "frame", "levels": [0, 2]},
+  {"shape": "box", "size": [0.028, 0.2085, 0.04], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.018)", "yh - 0.009", "zh + (i < 2 ? 0.34 : -0.06)"], "count": "arms ? 4 : 0", "hide": ["top", "bottom"], "grain": "y", "material": "frame", "levels": [0, 1]},
+  {"shape": "puff", "size": ["cw", 0.075, "ls / 3 - 0.004"], "at": [0, "yh + 0.007", "zh + 0.03 + (ls - 0.04) * (i + 0.5) / 3"], "count": "cushion && bed == 0 ? 3 : 0", "round": 0.03, "crown": 0.014, "sag": 0.004, "seam": 0.0035, "material": "cloth", "levels": [0, 2]},
+  {"shape": "puff", "size": ["cw", 0.075, "lb / 2 - 0.012"], "at": [0, "(yh + (0.045 + (lb - 0.05) * (i + 0.5) / 2) * sin(ang) + (0.0465) * cos(ang)) - (0.075) / 2", "(zh - (0.045 + (lb - 0.05) * (i + 0.5) / 2) * cos(ang) + (0.0465) * sin(ang))"], "count": "cushion && bed == 0 ? 2 : 0", "round": 0.03, "crown": 0.014, "sag": 0.004, "seam": 0.0035, "moves": "back", "turn": ["ang", 0, 0], "material": "cloth", "levels": [0, 2]},
+  {"shape": "puff", "size": ["min(0.46, cw * 0.8)", 0.1, 0.24], "at": [0, "(yh + (lb - 0.15) * sin(ang) + (cushion && bed == 0 ? 0.121 : bed == 0 ? 0.046 : 0.034) * cos(ang)) - (0.1) / 2", "(zh - (lb - 0.15) * cos(ang) + (cushion && bed == 0 ? 0.121 : bed == 0 ? 0.046 : 0.034) * sin(ang))"], "when": "pillow", "round": 0.035, "crown": 0.03, "seam": 0.003, "moves": "back", "turn": ["ang", 0, 0], "material": "accent", "levels": [0, 1]}
+ ],
+ "moving": [
+  {"id": "back", "name": {"pt": "Encosto", "en": "Back"}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, "yh", "zh"], "open": "-ang", "seconds": 1.2, "say": {"pt": ["Deitar", "Levantar"], "en": ["Lower", "Raise"]}}
+ ],
+ "anchors": [
+  {"id": "lie", "kind": "lie", "at": [0, "yh + 0.08", "zh + 0.1"], "face": 0},
+  {"id": "sit", "kind": "sit", "at": [0, "yh + 0.08", "zh + 0.3"], "face": 0}
+ ],
+ "facts": [
+  {"id": "back", "name": {"pt": "Inclinação do encosto", "en": "Back angle"}, "is": "ang", "unit": "deg"},
+  {"id": "slats", "name": {"pt": "Ripas", "en": "Slats"}, "is": "nk + nb", "unit": "count", "when": "bed == 0"}
+ ]
+}

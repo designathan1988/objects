@@ -1,0 +1,33 @@
+{
+ "id": "fern",
+ "name": {"pt": "Samambaia", "en": "Fern"},
+ "group": "nature.plants",
+ "place": "ground",
+ "source": "Medidas usuais: samambaia de 30 cm a 1,20 m de altura, frondes de 40 cm a 1,30 m por 12 a 30 cm, 12 a 30 em cada touceira, uma touceira a cada 80 cm a 1,20 m",
+ "box": ["w", "h", "d"],
+ "over": "0.2 + 0.06 * max(w, d)",
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.4, "max": 4, "step": 0.001, "default": 1.2, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.4, "max": 4, "step": 0.001, "default": 1.2, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.25, "max": 1.3, "step": 0.001, "default": 0.7, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "dense", "name": {"pt": "Densidade", "en": "Density"}, "type": "ratio", "unit": "ratio", "min": 0.2, "max": 1, "step": 0.05, "default": 0.7},
+  {"id": "droop", "name": {"pt": "Caimento das frondes", "en": "Droop of the fronds"}, "type": "angle", "unit": "deg", "min": 40, "max": 110, "step": 1, "default": 85},
+  {"id": "leaf", "name": {"pt": "Cor da folha", "en": "Leaf colour"}, "type": "material", "kinds": ["leaf"], "default": "leaf_fresh"}
+ ],
+ "let": [
+  {"id": "gx", "is": "max(1, round(w / 1.15))"},
+  {"id": "gz", "is": "max(1, round(d / 1.15))"},
+  {"id": "plants", "is": "gx * gz"},
+  {"id": "rx", "is": "min(w / gx, d / gz) * 0.5 * (plants > 1 ? 1.05 : 1)"},
+  {"id": "ry", "is": "h"},
+  {"id": "each", "is": "min(floor(188 / plants), round(16 + 28 * dense))"}
+ ],
+ "parts": [
+  {"shape": "card", "let": [{"id": "c_", "is": "floor(i / (each))"}, {"id": "k_", "is": "i % (each)"}, {"id": "bx", "is": "((c_ % gx + 0.5 + 0.3 * (rand(c_ * 7 + 41) - 0.5) * (gx > 1 ? 1 : 0)) / gx - 0.5) * w"}, {"id": "bz", "is": "((floor(c_ / gx) + 0.5 + 0.3 * (rand(c_ * 7 + 42) - 0.5) * (gz > 1 ? 1 : 0)) / gz - 0.5) * d"}, {"id": "t_", "is": "(k_ + 0.5) / each"}, {"id": "lg", "is": "min(rx * 1.65, ry / 0.74 * (1 - t_) + rx / 0.86 * t_) * (0.82 + 0.18 * rand(i * 11 + 1))"}, {"id": "az_", "is": "k_ * 137.508 + 24 * rand(i * 11 + 2) + c_ * 50"}, {"id": "lo", "is": "(lg) / 3"}, {"id": "wi", "is": "lg * (0.25 + 0.05 * rand(i * 11 + 3))"}, {"id": "l0", "is": "24 * t_ + 9 * rand(i * 11 + 4)"}, {"id": "l1", "is": "l0 + droop * (0.86 + 0.42 * t_) + 20 * (rand(i * 11 + 5) - 0.5)"}, {"id": "rr", "is": "0"}, {"id": "yy_", "is": "0"}], "size": ["wi", "lo"], "at": ["bx + rr * sin(az_)", "0.01 + yy_", "bz + rr * cos(az_)"], "count": "plants * each", "turn": ["-(l0 + (l1 - l0) * 0.1667)", "az_ + 180", 0], "picture": "fern_1", "material": "leaf", "levels": [0, 2]},
+  {"shape": "card", "let": [{"id": "c_", "is": "floor(i / (each))"}, {"id": "k_", "is": "i % (each)"}, {"id": "bx", "is": "((c_ % gx + 0.5 + 0.3 * (rand(c_ * 7 + 41) - 0.5) * (gx > 1 ? 1 : 0)) / gx - 0.5) * w"}, {"id": "bz", "is": "((floor(c_ / gx) + 0.5 + 0.3 * (rand(c_ * 7 + 42) - 0.5) * (gz > 1 ? 1 : 0)) / gz - 0.5) * d"}, {"id": "t_", "is": "(k_ + 0.5) / each"}, {"id": "lg", "is": "min(rx * 1.65, ry / 0.74 * (1 - t_) + rx / 0.86 * t_) * (0.82 + 0.18 * rand(i * 11 + 1))"}, {"id": "az_", "is": "k_ * 137.508 + 24 * rand(i * 11 + 2) + c_ * 50"}, {"id": "lo", "is": "(lg) / 3"}, {"id": "wi", "is": "lg * (0.25 + 0.05 * rand(i * 11 + 3))"}, {"id": "l0", "is": "24 * t_ + 9 * rand(i * 11 + 4)"}, {"id": "l1", "is": "l0 + droop * (0.86 + 0.42 * t_) + 20 * (rand(i * 11 + 5) - 0.5)"}, {"id": "rr", "is": "0 + lo * sin(l0 + (l1 - l0) * 0.1667)"}, {"id": "yy_", "is": "0 + lo * cos(l0 + (l1 - l0) * 0.1667)"}], "size": ["wi", "lo"], "at": ["bx + rr * sin(az_)", "0.01 + yy_", "bz + rr * cos(az_)"], "count": "plants * each", "turn": ["-(l0 + (l1 - l0) * 0.5)", "az_ + 180", 0], "picture": "fern_2", "material": "leaf", "levels": [0, 2]},
+  {"shape": "card", "let": [{"id": "c_", "is": "floor(i / (each))"}, {"id": "k_", "is": "i % (each)"}, {"id": "bx", "is": "((c_ % gx + 0.5 + 0.3 * (rand(c_ * 7 + 41) - 0.5) * (gx > 1 ? 1 : 0)) / gx - 0.5) * w"}, {"id": "bz", "is": "((floor(c_ / gx) + 0.5 + 0.3 * (rand(c_ * 7 + 42) - 0.5) * (gz > 1 ? 1 : 0)) / gz - 0.5) * d"}, {"id": "t_", "is": "(k_ + 0.5) / each"}, {"id": "lg", "is": "min(rx * 1.65, ry / 0.74 * (1 - t_) + rx / 0.86 * t_) * (0.82 + 0.18 * rand(i * 11 + 1))"}, {"id": "az_", "is": "k_ * 137.508 + 24 * rand(i * 11 + 2) + c_ * 50"}, {"id": "lo", "is": "(lg) / 3"}, {"id": "wi", "is": "lg * (0.25 + 0.05 * rand(i * 11 + 3))"}, {"id": "l0", "is": "24 * t_ + 9 * rand(i * 11 + 4)"}, {"id": "l1", "is": "l0 + droop * (0.86 + 0.42 * t_) + 20 * (rand(i * 11 + 5) - 0.5)"}, {"id": "rr", "is": "0 + lo * sin(l0 + (l1 - l0) * 0.1667) + lo * sin(l0 + (l1 - l0) * 0.5)"}, {"id": "yy_", "is": "0 + lo * cos(l0 + (l1 - l0) * 0.1667) + lo * cos(l0 + (l1 - l0) * 0.5)"}], "size": ["wi", "lo"], "at": ["bx + rr * sin(az_)", "0.01 + yy_", "bz + rr * cos(az_)"], "count": "plants * each", "turn": ["-(l0 + (l1 - l0) * 0.8333)", "az_ + 180", 0], "picture": "fern_3", "material": "leaf", "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "c_", "is": "floor(i / (3))"}, {"id": "k_", "is": "i % (3)"}, {"id": "bx", "is": "((c_ % gx + 0.5 + 0.3 * (rand(c_ * 7 + 41) - 0.5) * (gx > 1 ? 1 : 0)) / gx - 0.5) * w"}, {"id": "bz", "is": "((floor(c_ / gx) + 0.5 + 0.3 * (rand(c_ * 7 + 42) - 0.5) * (gz > 1 ? 1 : 0)) / gz - 0.5) * d"}, {"id": "cr", "is": "ry * (0.22 + 0.24 * rand(i + 31))"}], "path": [[0, 0, 0], [0, "cr", 0], [0, "cr + 0.03", 0.012], [0, "cr + 0.04", 0.034], [0, "cr + 0.024", 0.048], [0, "cr + 0.008", 0.036], [0, "cr + 0.016", 0.022]], "at": ["bx + 0.02 * sin(i * 80)", 0, "bz + 0.02 * cos(i * 80)"], "radius": "0.0035 + 0.002 * rand(i + 30)", "count": "3 * plants", "turn": [0, "i * 100 + 40 * rand(i + 32)", 0], "material": "leaf_fresh", "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "c_", "is": "floor(i / (1))"}, {"id": "k_", "is": "i % (1)"}, {"id": "bx", "is": "((c_ % gx + 0.5 + 0.3 * (rand(c_ * 7 + 41) - 0.5) * (gx > 1 ? 1 : 0)) / gx - 0.5) * w"}, {"id": "bz", "is": "((floor(c_ / gx) + 0.5 + 0.3 * (rand(c_ * 7 + 42) - 0.5) * (gz > 1 ? 1 : 0)) / gz - 0.5) * d"}], "size": ["0.05 + 0.02 * rand(i + 8)", 0.05, 0.03], "at": ["bx", 0, "bz"], "count": "plants", "material": "trunk_fern", "levels": [0, 1]}
+ ]
+}
