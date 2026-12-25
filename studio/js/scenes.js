@@ -25,7 +25,7 @@ export const SCENES = {
         { id: 'sofa', at: [-2.4, 0.35], turn: 90, values: { w: 2.9, chaise: 'right', pillows: 3, place: 0.7 }, seed: 3 }, { id: 'floor_lamp', at: [-2.72, -1.86], turn: 0, on: true },
         { id: 'table', at: [1.45, 0.85], turn: 0, values: { w: 2.0, d: 0.95, shape: 'soft', legs: 'splayed' } }, ...[[1.0, 0.09, 0], [1.9, 0.09, 0], [1.0, 1.61, 180], [1.9, 1.61, 180]].map(([x, z, turn]) => ({ id: 'chair', at: [x, z], turn, values: { cloth: 'cloth_mustard' } })), { id: 'pendant', at: [1.45, 0.85], values: { many: 3, h: 0.95 }, on: true }, { id: 'coffee_table', at: [-1.05, 0.6], turn: 90, seed: 4 }, { id: 'armchair', at: [-0.7, -1.5], turn: 0, values: { cloth: 'cloth_sand', accent: 'cloth_terracotta' } }, { id: 'bookshelf', at: [1.85, -2.19], turn: 0, values: { w: 2.4, h: 2.15, base: 'doors', bay: 0.8 }, seed: 5 },
         { id: 'casement', wall: 0, s: 0.95, values: { w: 2.1, h: 1.35, sill: 0.95, leaf: 0.7 } }, { id: 'casement', wall: 1, s: 0.35, values: { w: 1.6, h: 1.4, sill: 1.0, arch: 0.35, bars: 2, metal: 'painted_white' } }],
-      cameras: { far: { from: [6.6, 6.0, 9.4], to: [0, 0.62, -0.1], fov: 33 }, near: { from: [2.6, 1.6, 2.3], to: [-1.5, 0.8, -1.2], fov: 46 } }, focus: [0, 1, 0, 4.6] };
+      cameras: { far: { from: [6.6, 6.0, 9.4], to: [0, 0.62, -0.1], fov: 33 }, near: { from: [0.3, 1.55, 2.3], to: [-1.35, 0.72, -1.3], fov: 52 } }, focus: [0, 1, 0, 4.6] };
   },
   facade() {
     const b = house({ x: 0, z: -4, w: 13, d: 8, floors: 3, rise: 3, cells: 4, base: 0.5, lit: [0, 1, 3, 5, 6, 8, 11] }), items = [];
