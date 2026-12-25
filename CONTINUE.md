@@ -66,7 +66,7 @@ After those runs only the panel's rule for the leaf colour of the two ipês chan
 
 ## What to do now
 
-1. **Update the page online.** The owner tries the objects at https://claude.ai/artifact/PiAepSntwMTN8FUhxtC5Yo (private, slug `b7e87e4d-54b4-4357-a501-96a23acdd88c`). It shows the 614 objects from before the last repairs and lacks the "Esvaziar" and "Como veio" buttons. Run `python tools/pack_page.py`, test it with `PAGE=/dist/page/index.html node tools/test_page.mjs`, then update that same artifact with the files of `dist/page`: 256 files and 64 MB at most in one call, so send the textures apart. If you cannot reach it, make a new one and give the owner the link.
+1. **Keep the page online up to date.** The owner tries the objects at https://claude.ai/artifact/PiAepSntwMTN8FUhxtC5Yo (private, slug `b7e87e4d-54b4-4357-a501-96a23acdd88c`). It holds phase 1 as it is in this archive. After each group: `python tools/pack_page.py`, test it with `PAGE=/dist/page/index.html node tools/test_page.mjs`, then update that same artifact with the files of `dist/page` that changed (256 files and 64 MB at most in one call). If you cannot reach it, make a new one and give the owner the link.
 2. **Look at the demo's lot at night in Godot.** The street, the room and the front were looked at (`sheets/godot/night.jpg`); the lot was not.
 3. **Make the sheets again where they are older than the repairs.** In `sheets/phase1/` only `build_stairs.jpg` is new. The others show the objects as they come, which did not change, except `bay_window`, `bike_station`, `shop_counter`, `shrub_flowering` and `flower_bed`; the `_sizes` sheets may show older extremes.
 4. **Repair the weak points below**, then start phase 2.
