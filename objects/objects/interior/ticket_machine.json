@@ -1,0 +1,90 @@
+{
+ "id": "ticket_machine",
+ "name": {"pt": "Máquina de bilhetes", "en": "Ticket machine"},
+ "group": "interior.security_transit",
+ "place": "floor",
+ "source": "Medidas de mercado: máquina de 70 a 90 cm de largura, 55 a 75 cm de fundo e 1,75 a 1,95 m de altura, tela sensível de 19 a 32 polegadas com centro a 1,10-1,25 m, comandos entre 80 cm e 1,20 m, saída de bilhetes a 60-70 cm",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 1.2},
+ "over": 0.045,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.7, "max": 4.2, "step": 0.001, "default": 0.8, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.55, "max": 0.8, "step": 0.001, "default": 0.62, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.75, "max": 2.1, "step": 0.001, "default": 1.85, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "pay", "name": {"pt": "Pagamento", "en": "Payment"}, "type": "choice", "default": "all", "options": [{"id": "all", "name": {"pt": "Dinheiro e cartão", "en": "Cash and card"}}, {"id": "card", "name": {"pt": "Só cartão", "en": "Card only"}}]},
+  {"id": "lit", "name": {"pt": "Iluminada", "en": "Lit"}, "type": "switch", "default": true},
+  {"id": "body", "name": {"pt": "Corpo", "en": "Body"}, "type": "material", "kinds": ["paint", "metal"], "default": "machine_grey"},
+  {"id": "accent", "name": {"pt": "Frente e letreiro", "en": "Front and sign"}, "type": "material", "kinds": ["paint", "wood", "metal"], "default": "lacquer_blue"}
+ ],
+ "let": [
+  {"id": "nm", "is": "max(1, round(w / 0.82))"},
+  {"id": "mw", "is": "w / nm"},
+  {"id": "zf", "is": "d / 2 - 0.04"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["mw - 0.04", 0.08, "d - 0.1"], "at": ["-w / 2 + mw * (i + 0.5) + (0)", 0, -0.02], "count": "nm", "material": "lacquer_black", "levels": [0, 2]},
+  {"shape": "prism", "size": ["mw - 0.02"], "points": [["-d / 2", 0.08], ["zf", 0.08], ["zf", 0.88], ["zf - 0.17", 1.5], ["zf - 0.17", "h - 0.24"], ["-d / 2", "h - 0.24"]], "at": ["-w / 2 + mw * (i + 0.5) + (0)", 0, 0], "turn": [0, -90, 0], "count": "nm", "round": 0.004, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["mw - 0.01", 0.24, "d - 0.04"], "at": ["-w / 2 + mw * (i + 0.5) + (0)", "h - 0.24", 0], "count": "nm", "round": 0.008, "material": "accent", "levels": [0, 2]},
+  {"shape": "box", "size": ["mw - 0.08", 0.17, 0.004], "at": ["-w / 2 + mw * (i + 0.5) + (0)", "h - 0.205", "d / 2 - 0.0188"], "count": "nm", "material": "screen_deep", "levels": [0, 1]},
+  {"shape": "tube", "path": [[-0.186, 0.0, 0], [-0.186, 0.062, 0], [-0.155, 0.062, 0], [-0.1488, 0.031, 0], [-0.1488, 0.0, 0], [-0.186, 0.0, 0]], "at": ["-w / 2 + mw * (i + 0.5) + (0.05)", "h - 0.15", "d / 2 - 0.0135"], "radius": 0.00434, "section": "square", "count": "nm", "material": "lamp_cool", "levels": [0, 0]},
+  {"shape": "tube", "path": [[-0.186, 0.031, 0], [-0.1488, 0.031, 0]], "at": ["-w / 2 + mw * (i + 0.5) + (0.05)", "h - 0.15", "d / 2 - 0.0135"], "radius": 0.00434, "section": "square", "count": "nm", "material": "lamp_cool", "levels": [0, 0]},
+  {"shape": "tube", "path": [[-0.12958, 0.0, 0], [-0.12958, 0.062, 0]], "at": ["-w / 2 + mw * (i + 0.5) + (0.05)", "h - 0.15", "d / 2 - 0.0135"], "radius": 0.00434, "section": "square", "count": "nm", "material": "lamp_cool", "levels": [0, 0]},
+  {"shape": "tube", "path": [[-0.11036, 0.062, 0], [-0.11036, 0.0, 0], [-0.07812, 0.0, 0]], "at": ["-w / 2 + mw * (i + 0.5) + (0.05)", "h - 0.15", "d / 2 - 0.0135"], "radius": 0.00434, "section": "square", "count": "nm", "material": "lamp_cool", "levels": [0, 0]},
+  {"shape": "tube", "path": [[-0.06076, 0.0, 0], [-0.06076, 0.062, 0]], "at": ["-w / 2 + mw * (i + 0.5) + (0.05)", "h - 0.15", "d / 2 - 0.0135"], "radius": 0.00434, "section": "square", "count": "nm", "material": "lamp_cool", "levels": [0, 0]},
+  {"shape": "tube", "path": [[-0.02356, 0.0, 0], [-0.02356, 0.062, 0]], "at": ["-w / 2 + mw * (i + 0.5) + (0.05)", "h - 0.15", "d / 2 - 0.0135"], "radius": 0.00434, "section": "square", "count": "nm", "material": "lamp_cool", "levels": [0, 0]},
+  {"shape": "tube", "path": [[-0.06076, 0.031, 0], [-0.02356, 0.031, 0]], "at": ["-w / 2 + mw * (i + 0.5) + (0.05)", "h - 0.15", "d / 2 - 0.0135"], "radius": 0.00434, "section": "square", "count": "nm", "material": "lamp_cool", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0.02728, 0.062, 0], [-0.0062, 0.062, 0], [-0.0062, 0.0, 0], [0.02728, 0.0, 0]], "at": ["-w / 2 + mw * (i + 0.5) + (0.05)", "h - 0.15", "d / 2 - 0.0135"], "radius": 0.00434, "section": "square", "count": "nm", "material": "lamp_cool", "levels": [0, 0]},
+  {"shape": "tube", "path": [[-0.0062, 0.031, 0], [0.02232, 0.031, 0]], "at": ["-w / 2 + mw * (i + 0.5) + (0.05)", "h - 0.15", "d / 2 - 0.0135"], "radius": 0.00434, "section": "square", "count": "nm", "material": "lamp_cool", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0.04464, 0.062, 0], [0.08184, 0.062, 0]], "at": ["-w / 2 + mw * (i + 0.5) + (0.05)", "h - 0.15", "d / 2 - 0.0135"], "radius": 0.00434, "section": "square", "count": "nm", "material": "lamp_cool", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0.06324, 0.062, 0], [0.06324, 0.0, 0]], "at": ["-w / 2 + mw * (i + 0.5) + (0.05)", "h - 0.15", "d / 2 - 0.0135"], "radius": 0.00434, "section": "square", "count": "nm", "material": "lamp_cool", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0.13268, 0.062, 0], [0.0992, 0.062, 0], [0.0992, 0.0, 0], [0.13268, 0.0, 0]], "at": ["-w / 2 + mw * (i + 0.5) + (0.05)", "h - 0.15", "d / 2 - 0.0135"], "radius": 0.00434, "section": "square", "count": "nm", "material": "lamp_cool", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0.0992, 0.031, 0], [0.12772, 0.031, 0]], "at": ["-w / 2 + mw * (i + 0.5) + (0.05)", "h - 0.15", "d / 2 - 0.0135"], "radius": 0.00434, "section": "square", "count": "nm", "material": "lamp_cool", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0.186, 0.062, 0], [0.15004, 0.062, 0], [0.15004, 0.031, 0], [0.186, 0.031, 0], [0.186, 0.0, 0], [0.15004, 0.0, 0]], "at": ["-w / 2 + mw * (i + 0.5) + (0.05)", "h - 0.15", "d / 2 - 0.0135"], "radius": 0.00434, "section": "square", "count": "nm", "material": "lamp_cool", "levels": [0, 0]},
+  {"shape": "prism", "size": [0.002], "points": [[-0.045, 0], [0.045, 0], [0.045, 0.022], [0.037, 0.03], [0.045, 0.038], [0.045, 0.06], [-0.045, 0.06], [-0.045, 0.038], [-0.037, 0.03], [-0.045, 0.022]], "at": ["-w / 2 + mw * (i + 0.5) + (-mw / 2 + 0.115)", "h - 0.15", "d / 2 - 0.0145"], "count": "nm", "material": "signal_amber", "levels": [0, 0]},
+  {"shape": "box", "size": ["mw - 0.12", 0.012, 0.05], "at": ["-w / 2 + mw * (i + 0.5) + (0)", "h - 0.2525", "zf - 0.12"], "count": "nm", "when": "lit", "material": "lamp_cool", "levels": [0, 1]},
+  {"shape": "box", "size": ["mw - 0.08", 0.54, 0.012], "at": ["-w / 2 + mw * (i + 0.5) + (0)", "(1.19) + (0.0018508) + (-(0.54) / 2)", "zf - 0.17 * ((1.19) - 0.88) / 0.62 + 0.00675"], "turn": [-15.33, 0, 0], "count": "nm", "round": 0.003, "material": "accent", "levels": [0, 2]},
+  {"shape": "box", "size": ["mw - 0.2", 0.4, 0.003], "at": ["-w / 2 + mw * (i + 0.5) + (0)", "(1.23) + (0.0038338000000000005) + (-(0.4) / 2)", "zf - 0.17 * ((1.23) - 0.88) / 0.62 + 0.01398"], "turn": [-15.33, 0, 0], "count": "nm", "material": "screen_dark", "levels": [0, 2]},
+  {"shape": "box", "size": ["mw - 0.24", 0.05, 0.001], "at": ["-w / 2 + mw * (i + 0.5) + (0)", "(1.39) + (0.004494800000000001) + (-(0.05) / 2)", "zf - 0.17 * ((1.39) - 0.88) / 0.62 + 0.01639"], "turn": [-15.33, 0, 0], "count": "nm", "hide": ["left", "right", "back", "top", "bottom"], "material": "screen_blue", "levels": [0, 1]},
+  {"shape": "box", "size": ["(mw - 0.24) / 2 - 0.015", 0.075, 0.001], "at": ["-w / 2 + mw * (floor(i / 6) + 0.5) + ((i % 2 == 0 ? -1 : 1) * (mw - 0.24) / 4)", "(1.31 - 0.09 * (floor(i / 2) % 3)) + (0.004494800000000001) + (-(0.075) / 2)", "zf - 0.17 * ((1.31 - 0.09 * (floor(i / 2) % 3)) - 0.88) / 0.62 + 0.01639"], "turn": [-15.33, 0, 0], "count": "6 * nm", "pick": "i % 6", "hide": ["left", "right", "back", "top", "bottom"], "material": ["screen_white", "screen_white", "screen_white", "screen_orange", "screen_white", "screen_green"], "levels": [0, 1]},
+  {"shape": "box", "size": ["(mw - 0.24) * 0.3", 0.012, 0.0008], "at": ["-w / 2 + mw * (floor(i / 6) + 0.5) + ((i % 2 == 0 ? -1 : 1) * (mw - 0.24) / 4 - (mw - 0.24) * 0.05)", "(1.318 - 0.09 * (floor(i / 2) % 3)) + (0.004864960000000001) + (-(0.012) / 2)", "zf - 0.17 * ((1.318 - 0.09 * (floor(i / 2) % 3)) - 0.88) / 0.62 + 0.01774"], "turn": [-15.33, 0, 0], "count": "6 * nm", "hide": ["left", "right", "back", "top", "bottom"], "material": "screen_deep", "levels": [0, 0]},
+  {"shape": "box", "size": ["(mw - 0.24) * 0.16", 0.008, 0.0008], "at": ["-w / 2 + mw * (floor(i / 6) + 0.5) + ((i % 2 == 0 ? -1 : 1) * (mw - 0.24) / 4 - (mw - 0.24) * 0.12)", "(1.296 - 0.09 * (floor(i / 2) % 3)) + (0.004864960000000001) + (-(0.008) / 2)", "zf - 0.17 * ((1.296 - 0.09 * (floor(i / 2) % 3)) - 0.88) / 0.62 + 0.01774"], "turn": [-15.33, 0, 0], "count": "6 * nm", "hide": ["left", "right", "back", "top", "bottom"], "material": "plastic_grey", "levels": [0, 0]},
+  {"shape": "box", "size": ["(mw - 0.24) * 0.4", 0.014, 0.0008], "at": ["-w / 2 + mw * (i + 0.5) + (-(mw - 0.24) * 0.24)", "(1.39) + (0.004864960000000001) + (-(0.014) / 2)", "zf - 0.17 * ((1.39) - 0.88) / 0.62 + 0.01774"], "turn": [-15.33, 0, 0], "count": "nm", "hide": ["left", "right", "back", "top", "bottom"], "material": "screen_white", "levels": [0, 0]},
+  {"shape": "box", "size": ["mw - 0.08", 0.26, 0.01], "at": ["-w / 2 + mw * (i + 0.5) + (0)", 0.6, "zf + 0.0045"], "count": "nm", "round": 0.003, "material": "accent", "levels": [0, 2]},
+  {"shape": "box", "size": [0.1, 0.16, 0.03], "at": ["-w / 2 + mw * (i + 0.5) + (mw / 2 - 0.13)", 0.65, "zf + 0.0235"], "count": "nm", "round": 0.006, "material": "plastic_black", "levels": [0, 1]},
+  {"shape": "box", "size": [0.076, 0.05, 0.002], "at": ["-w / 2 + mw * (i + 0.5) + (mw / 2 - 0.13)", 0.745, "zf + 0.0392"], "count": "nm", "hide": ["left", "right", "back", "top", "bottom"], "material": "screen_white", "levels": [0, 0]},
+  {"shape": "box", "size": [0.014, 0.011, 0.004], "at": ["-w / 2 + mw * (floor(i / 9) + 0.5) + (mw / 2 - 0.13 + (i % 3 - 1) * 0.021)", "0.727 - 0.017 * (floor(i / 3) % 3)", "zf + 0.0395"], "count": "9 * nm", "hide": ["back"], "material": "plastic_grey", "levels": [0, 0]},
+  {"shape": "box", "size": [0.07, 0.007, 0.004], "at": ["-w / 2 + mw * (i + 0.5) + (mw / 2 - 0.13)", 0.665, "zf + 0.039"], "count": "nm", "hide": ["back"], "material": "led_green", "levels": [0, 0]},
+  {"shape": "box", "size": [0.12, 0.05, 0.03], "at": ["-w / 2 + mw * (i + 0.5) + (0)", 0.77, "zf + 0.0235"], "count": "nm", "round": 0.004, "material": "plastic_black", "levels": [0, 1], "when": "pay == 0"},
+  {"shape": "box", "size": [0.085, 0.009, 0.002], "at": ["-w / 2 + mw * (i + 0.5) + (0)", 0.79, "zf + 0.039"], "count": "nm", "hide": ["left", "right", "back", "top", "bottom"], "material": "led_green", "levels": [0, 0], "when": "pay == 0"},
+  {"shape": "box", "size": [0.05, 0.09, 0.012], "at": ["-w / 2 + mw * (i + 0.5) + (-mw / 2 + 0.13)", 0.73, "zf + 0.015"], "count": "nm", "round": 0.003, "material": "steel_brushed", "levels": [0, 0], "when": "pay == 0"},
+  {"shape": "box", "size": [0.004, 0.036, 0.001], "at": ["-w / 2 + mw * (i + 0.5) + (-mw / 2 + 0.13)", 0.757, "zf + 0.0215"], "count": "nm", "hide": ["left", "right", "back", "top", "bottom"], "material": "shadow_gap", "levels": [0, 0], "when": "pay == 0"},
+  {"shape": "box", "size": [0.11, 0.075, 0.004], "at": ["-w / 2 + mw * (i + 0.5) + (-mw / 2 + 0.13)", 0.625, "zf + 0.0112"], "count": "nm", "hide": ["back"], "material": "shadow_gap", "levels": [0, 1], "when": "pay == 0"},
+  {"shape": "box", "size": [0.13, 0.012, 0.03], "at": ["-w / 2 + mw * (i + 0.5) + (-mw / 2 + 0.13)", 0.613, "zf + 0.0235"], "count": "nm", "round": 0.003, "material": "steel_brushed", "levels": [0, 0], "when": "pay == 0"},
+  {"shape": "box", "size": [0.17, 0.09, 0.004], "at": ["-w / 2 + mw * (i + 0.5) + (0)", 0.63, "zf + 0.0112"], "count": "nm", "hide": ["back"], "material": "shadow_gap", "levels": [0, 1]},
+  {"shape": "box", "size": [0.19, 0.014, 0.035], "at": ["-w / 2 + mw * (i + 0.5) + (0)", 0.614, "zf + 0.026"], "count": "nm", "round": 0.003, "material": "steel_brushed", "levels": [0, 0]},
+  {"shape": "box", "size": [0.065, 0.045, 0.0015], "at": ["-w / 2 + mw * (i + 0.5) + (-0.01)", 0.632, "zf + 0.0245"], "count": "nm", "turn": [-18, 0, 8], "material": "label_cream", "levels": [0, 0]},
+  {"shape": "box", "size": [0.164, 0.084, 0.004], "at": ["-w / 2 + mw * (i + 0.5) + (0)", 0.633, "zf + 0.0395"], "count": "nm", "moves": "flap", "material": "glass_smoke", "levels": [0, 1]},
+  {"shape": "box", "size": ["mw - 0.12", 0.36, 0.003], "at": ["-w / 2 + mw * (i + 0.5) + (0)", 0.17, "zf + 0.0008"], "count": "nm", "hide": ["back"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": ["(mw - 0.2) / 2", 0.15, 0.006], "at": ["-w / 2 + mw * (floor(i / 4) + 0.5) + ((i % 2 == 0 ? -1 : 1) * (mw - 0.16) / 4)", "0.19 + 0.165 * (floor(i / 2) % 2)", "zf + 0.0045"], "count": "4 * nm", "pick": "i % 4", "hide": ["back"], "material": ["galvanised", "safety_yellow", "galvanised", "galvanised"], "levels": [0, 0]},
+  {"shape": "box", "size": ["mw - 0.1", 0.4, 0.01], "at": ["-w / 2 + mw * (i + 0.5) + (0)", 0.15, "zf + 0.0135"], "count": "nm", "round": 0.003, "moves": "service", "material": "body", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.012, 0.006, 0.012], "at": ["-w / 2 + mw * (i + 0.5) + (mw / 2 - 0.085)", "(0.35) + (-(0.006) / 2)", "zf + 0.0212"], "turn": [90, 0, 0], "count": "nm", "moves": "service", "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": ["mw - 0.14", 1.0, 0.01], "at": ["-w / 2 + mw * (i + 0.5) + (0)", 0.4, "-d / 2 - 0.004"], "count": "nm", "round": 0.003, "material": "body", "levels": [0, 1]},
+  {"shape": "box", "size": ["mw * 0.5", 0.008, 0.002], "at": ["-w / 2 + mw * (floor(i / 8) + 0.5) + (0)", "1.12 + 0.024 * (i % 8)", "-d / 2 - 0.0098"], "count": "8 * nm", "hide": ["front", "left", "right", "top", "bottom"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": [0.02, 0.1, 0.012], "at": ["-w / 2 + mw * (i + 0.5) + (mw / 2 - 0.12)", 0.86, "-d / 2 - 0.014"], "count": "nm", "round": 0.003, "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, 0.2, 0.01], [0, 0.2, -0.02], [0, 0.012, -0.02], [0.1, 0.012, -0.03]], "at": ["-w / 2 + mw * (i + 0.5) + (-mw / 2 + 0.2)", 0, "-d / 2"], "radius": 0.011, "count": "nm", "material": "plastic_black", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "flap", "name": {"pt": "Gaveta de bilhetes", "en": "Ticket flap"}, "kind": "hinge", "axis": [1, 0, 0], "each": "nm", "at": [0, 0.716, "zf + 0.0395"], "open": 48, "seconds": 0.4},
+  {"id": "service", "name": {"pt": "Porta de serviço", "en": "Service door"}, "kind": "hinge", "axis": [0, 1, 0], "each": "nm", "at": ["-w / 2 + mw * i + 0.05", 0, "zf + 0.0185"], "open": -105, "seconds": 0.9}
+ ],
+ "lights": [
+  {"at": ["-w / 2 + mw * (i + 0.5)", "h - 0.27", "d / 2 - 0.1"], "lumens": 60, "kelvin": 5000, "cone": 150, "count": "nm", "when": "lit"}
+ ],
+ "anchors": [
+  {"id": "buy", "kind": "stand", "at": ["-w / 2 + mw * (i + 0.5)", 0, "d / 2 + 0.4"], "face": 180, "count": "nm"},
+  {"id": "power", "kind": "power", "at": [0, 0.3, "-d / 2"], "face": 180}
+ ],
+ "facts": [
+  {"id": "machines", "name": {"pt": "Máquinas", "en": "Machines"}, "is": "nm", "unit": "count"}
+ ]
+}

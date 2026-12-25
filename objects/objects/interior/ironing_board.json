@@ -1,0 +1,63 @@
+{
+ "id": "ironing_board",
+ "name": {"pt": "Tábua de passar", "en": "Ironing board"},
+ "group": "interior.laundry",
+ "place": "floor",
+ "source": "Medidas de mercado: tábua de 1,10 a 1,30 m por 30 a 40 cm, altura de 75 a 95 cm, capa com 6 mm de espuma, pés em X de tubo de 22 mm, apoio de ferro de 24 x 22 cm; ferro a vapor de 28 x 12 x 14 cm",
+ "box": ["w", "h + 0.16", "footd"],
+ "clear": {"front": 0.6},
+ "over": 0.1,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 1.1, "max": 1.7, "step": 0.001, "default": 1.4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Largura da tábua", "en": "Board width"}, "type": "length", "unit": "m", "min": 0.28, "max": 0.46, "step": 0.001, "default": 0.36, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura da tábua", "en": "Board height"}, "type": "length", "unit": "m", "min": 0.7, "max": 0.98, "step": 0.001, "default": 0.88, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "shirt", "name": {"pt": "Camisa na tábua", "en": "Shirt on the board"}, "type": "switch", "default": true},
+  {"id": "cloth", "name": {"pt": "Capa", "en": "Cover"}, "type": "material", "kinds": ["fabric", "leather"], "default": "cloth_petrol"},
+  {"id": "wear", "name": {"pt": "Camisa", "en": "Shirt"}, "type": "material", "kinds": ["fabric", "leather"], "default": "linen", "when": "shirt"},
+  {"id": "frame", "name": {"pt": "Estrutura", "en": "Frame"}, "type": "material", "kinds": ["metal", "paint"], "default": "alu_white"}
+ ],
+ "let": [
+  {"id": "bk", "is": "(w - 0.2) / w"},
+  {"id": "sl_", "is": "0.3 * bk"},
+  {"id": "bx_", "is": "0.1"},
+  {"id": "legx", "is": "min(0.46, w * 0.32)"},
+  {"id": "footd", "is": "max(d, 0.4)"},
+  {"id": "ix", "is": "bx_ + 0.06"},
+  {"id": "iz", "is": "-d * 0.16"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": [0.02], "points": [["bx_ + (-w / 2 + 0.06) * bk", "-d / 2", 0.05], ["bx_ + (w * 0.18) * bk", "-d / 2", 0, "d * 0.06"], ["bx_ + (w / 2 - 0.03) * bk", "-d * 0.14", 0, "d * 0.05"], ["bx_ + (w / 2 - 0.03) * bk", "d * 0.14", 0, "d * 0.06"], ["bx_ + (w * 0.18) * bk", "d / 2"], ["bx_ + (-w / 2 + 0.06) * bk", "d / 2", 0.05]], "at": [0, "h - 0.021 + (0.02) / 2", 0], "turn": [-90, 0, 0], "round": 0.008, "material": "cloth", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.006], "points": [["bx_ + (-w / 2 + 0.06) * bk * 0.985", "(-d / 2) * 0.94", 0.05], ["bx_ + (w * 0.18) * bk * 0.985", "(-d / 2) * 0.94", 0, "d * 0.06"], ["bx_ + (w / 2 - 0.03) * bk * 0.985", "(-d * 0.14) * 0.94", 0, "d * 0.05"], ["bx_ + (w / 2 - 0.03) * bk * 0.985", "(d * 0.14) * 0.94", 0, "d * 0.06"], ["bx_ + (w * 0.18) * bk * 0.985", "(d / 2) * 0.94"], ["bx_ + (-w / 2 + 0.06) * bk * 0.985", "(d / 2) * 0.94", 0.05]], "at": [0, "h - 0.0268 + (0.006) / 2", 0], "turn": [-90, 0, 0], "material": "frame", "levels": [0, 1]},
+  {"shape": "tube", "path": [["(i < 2 ? -1 : 1) * legx", 0.013, "(i % 2 == 0 ? -1 : 1) * 0.045"], ["(i < 2 ? 1 : -1) * (legx - 0.06)", "h - 0.034", "(i % 2 == 0 ? -1 : 1) * 0.045"]], "at": [0, 0, "i < 2 ? 0.012 : -0.012"], "radius": 0.011, "section": "square", "count": 4, "material": "frame", "levels": [0, 2]},
+  {"shape": "tube", "path": [["-legx", 0.012, "-footd / 2 + 0.02"], ["-legx", 0.012, "footd / 2 - 0.02"]], "at": [0, 0, 0], "radius": 0.011, "material": "frame", "levels": [0, 2]},
+  {"shape": "tube", "path": [["legx", 0.012, "-footd * 0.36"], ["legx", 0.012, "footd * 0.36"]], "at": [0, 0, 0], "radius": 0.011, "material": "frame", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.0125, 0.03, 0.0125], "at": ["(i < 2 ? -1 : 1) * legx", -0.0025, "(i % 2 == 0 ? -1 : 1) * (i < 2 ? footd / 2 - 0.022 : footd * 0.34)"], "count": 4, "turn": [90, 0, 0], "material": "rubber", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.007, 0.15, 0.007], "at": [0, "(h - 0.012) / 2 - 0.075", 0], "turn": [90, 0, 0], "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": [0.05, 0.012, 0.14], "at": ["(i == 0 ? -1 : 1) * (legx - 0.06)", "h - 0.0395", 0], "count": 2, "material": "frame", "levels": [0, 1]},
+  {"shape": "tube", "path": [["-legx * 0.2", "h - 0.05", "-d * 0.3"], ["-legx * 0.55", "h - 0.05", "-d * 0.3"]], "at": [0, 0, 0], "radius": 0.004, "section": "square", "material": "steel", "levels": [0, 0]},
+  {"shape": "tube", "path": [["-w / 2 + 0.31", "h - 0.03", "(i - 1.5) * 0.06"], ["-w / 2 + 0.27", "h - 0.03", "(i - 1.5) * 0.06"], ["-w / 2 + 0.012", "h - 0.012", "(i - 1.5) * 0.06"]], "at": [0, 0, 0], "radius": 0.005, "section": "square", "count": 4, "material": "steel", "levels": [0, 1]},
+  {"shape": "tube", "path": [["-w / 2 + 0.012 + 0.21 * i", "h - 0.012 - 0.0147 * i", "-0.11"], ["-w / 2 + 0.012 + 0.21 * i", "h - 0.012 - 0.0147 * i", "0.11"]], "at": [0, 0, 0], "radius": 0.005, "section": "square", "count": 2, "material": "steel", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.012], "points": [[-0.1, -0.052, 0.012], [0.02, -0.056, 0, 0.012], [0.135, 0.0, 0, 0.012], [0.02, 0.056], [-0.1, 0.052, 0.012]], "at": ["ix", "h + 0.0066", "iz"], "turn": [-90, 0, 0], "moves": "iron", "material": "steel_brushed", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.05], "points": [["-0.1 * 0.92", "-0.052 * 0.9", 0.012], ["0.02 * 0.92", "-0.056 * 0.9", 0, 0.012], ["0.135 * 0.92", "0.0 * 0.9", 0, 0.012], ["0.02 * 0.92", "0.056 * 0.9"], ["-0.1 * 0.92", "0.052 * 0.9", 0.012]], "at": ["ix", "h + 0.0375", "iz"], "turn": [-90, 0, 0], "round": 0.012, "moves": "iron", "material": "pack_teal", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0.085, 0.055, 0], [0.055, 0.115, 0], [-0.055, 0.122, 0], [-0.082, 0.05, 0]], "at": ["ix", "h", "iz"], "radius": 0.015, "bend": 0.03, "moves": "iron", "material": "plastic_white", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.014, 0.008, 0.014], "at": ["ix - 0.02", "h + 0.062", "iz"], "moves": "iron", "material": "pack_coral", "levels": [0, 0]},
+  {"shape": "prism", "size": [0.004], "points": [["bx_ - 0.2", "-d / 2 - 0.004"], ["bx_ + sl_", "-d / 2 - 0.004"], ["bx_ + sl_ + 0.07", "-0.075", 0.02], ["bx_ + sl_ + 0.05", 0], ["bx_ + sl_ + 0.07", "0.075", 0.02], ["bx_ + sl_", "d / 2 + 0.004"], ["bx_ - 0.2", "d / 2 + 0.004"]], "at": [0, "h + 0.0025", 0], "turn": [-90, 0, 0], "material": "wear", "levels": [0, 2], "when": "shirt"},
+  {"shape": "prism", "size": [0.004], "points": [["bx_ - 0.2", 0.0, 0], ["bx_ - 0.215", "-0.2", 0.03], ["bx_ - 0.06", "-0.27", 0, "0.012"], ["bx_ + sl_ - 0.03", "-0.23", 0.02], ["bx_ + sl_", 0.0]], "at": [0, "h + 0.0045", "(i == 0 ? -1 : 1) * (d / 2 + 0.006)"], "count": 2, "turn": ["(i == 0 ? -1 : 1) * -3", 0, 0], "round": 0.0012, "material": "wear", "levels": [0, 2], "when": "shirt"},
+  {"shape": "tube", "path": [["bx_ + sl_ - 0.07", "h + 0.001", "d / 2 - 0.03"], ["bx_ + sl_ - 0.07", "h + 0.006", "d / 2 + 0.006"], ["bx_ + sl_ - 0.075", "h - 0.2", "d / 2 + 0.026"], ["bx_ + sl_ - 0.1", "h - 0.4", "d / 2 + 0.03"]], "at": [0, 0, 0], "radius": 0.062, "section": "flat", "thick": 0.01, "bend": 0.02, "material": "wear", "levels": [0, 2], "when": "shirt"},
+  {"shape": "box", "size": [0.128, 0.05, 0.013], "at": ["bx_ + sl_ - 0.099", "h - 0.435", "d / 2 + 0.031"], "turn": [0, 0, -7], "round": 0.003, "material": "wear", "levels": [0, 1], "when": "shirt"},
+  {"shape": "tube", "path": [["bx_ + sl_ + 0.03", "h + 0.008", "-0.075"], ["bx_ + sl_ + 0.075", "h + 0.02", "-0.04"], ["bx_ + sl_ + 0.075", "h + 0.02", "0.04"], ["bx_ + sl_ + 0.03", "h + 0.008", "0.075"]], "at": [0, 0, 0], "radius": 0.014, "bend": 0.03, "section": "flat", "thick": 0.02, "material": "wear", "levels": [0, 1], "when": "shirt"},
+  {"shape": "box", "size": ["sl_ + 0.18", 0.0012, 0.03], "at": ["bx_ + (sl_ - 0.2) / 2 + 0.02", "h + 0.0047", "d * 0.18"], "round": 0.0004, "material": "wear", "levels": [0, 0], "when": "shirt"},
+  {"shape": "cyl", "size": [0.0055, 0.0016, 0.0055], "at": ["bx_ - 0.17 + (sl_ + 0.12) / 5 * i", "h + 0.0058", "d * 0.18"], "count": 6, "material": "ebony", "levels": [0, 0], "when": "shirt"}
+ ],
+ "moving": [
+  {"id": "iron", "name": {"pt": "Ferro", "en": "Iron"}, "kind": "slide", "axis": [1, 0, 0.12], "open": "w * 0.22", "seconds": 1.2}
+ ],
+ "anchors": [
+  {"id": "stand", "kind": "stand", "at": [0, 0, "d / 2 + 0.35"], "face": 180},
+  {"id": "iron", "kind": "hand", "at": ["ix", "h + 0.12", "iz"], "face": 180}
+ ],
+ "facts": [
+  {"id": "board", "name": {"pt": "Altura da tábua", "en": "Board height"}, "is": "h", "unit": "m"}
+ ]
+}

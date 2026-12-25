@@ -1,0 +1,57 @@
+{
+ "id": "platform_bench",
+ "name": {"pt": "Banco de plataforma", "en": "Platform bench"},
+ "group": "interior.security_transit",
+ "place": "floor",
+ "source": "Medidas de mercado: longarina de 3 a 6 lugares com 55 a 62 cm por lugar, assento de chapa de aço perfurada a 43-45 cm, encosto até 85 cm, viga de 60 x 60 mm, pés de alumínio chumbados, braços a 65 cm do piso",
+ "box": ["w", "0.85", "dd"],
+ "clear": {"front": 0.6},
+ "fixed": "y",
+ "over": 0.04,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1.2, "max": 8, "step": 0.001, "default": 2.45, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.56, "max": 0.8, "step": 0.001, "default": 0.62, "handle": {"axis": "z", "still": "middle"}, "when": "back == 0"},
+  {"id": "back", "name": {"pt": "Lados", "en": "Sides"}, "type": "choice", "default": "single", "options": [{"id": "single", "name": {"pt": "De um lado", "en": "One side"}}, {"id": "double", "name": {"pt": "Costas com costas", "en": "Back to back"}}]},
+  {"id": "arms", "name": {"pt": "Braços", "en": "Arms"}, "type": "choice", "default": "all", "options": [{"id": "all", "name": {"pt": "Entre todos os lugares", "en": "Between all seats"}}, {"id": "ends", "name": {"pt": "Só nas pontas", "en": "At the ends"}}]},
+  {"id": "shell", "name": {"pt": "Assentos", "en": "Seats"}, "type": "material", "kinds": ["metal", "paint"], "default": "lacquer_blue"},
+  {"id": "metal", "name": {"pt": "Viga, pés e braços", "en": "Beam, legs and arms"}, "type": "material", "kinds": ["metal", "paint"], "default": "alu_natural"}
+ ],
+ "let": [
+  {"id": "dd", "is": "back == 1 ? 1.2 : d"},
+  {"id": "zo", "is": "back == 1 ? 0.3 : -0.02"},
+  {"id": "ns_", "is": "max(2, round((w - 0.1) / 0.58))"},
+  {"id": "sw", "is": "(w - 0.1) / ns_"},
+  {"id": "nl", "is": "max(2, round(w / 1.8) + 1)"},
+  {"id": "arms_n", "is": "arms == 0 ? ns_ + 1 : 2"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": ["sw - 0.05"], "points": [["(zo + 0.25)", 0.452], ["(zo + -0.082)", 0.436, 0.045], ["(zo + -0.245)", 0.848], ["(zo + -0.265)", 0.84], ["(zo + -0.1)", 0.412, 0.05], ["(zo + 0.25)", 0.43], ["(zo + 0.27)", 0.445]], "at": ["-w / 2 + 0.05 + sw * (i + 0.5)", 0, 0], "turn": [0, -90, 0], "count": "ns_", "round": 0.003, "material": "shell", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.12", 0.025, 0.36], "at": [0, 0.42, "(zo + 0.09)"], "material": "shell", "levels": [2, 2]},
+  {"shape": "box", "size": ["w - 0.12", 0.41, 0.025], "at": [0, 0.43, "(zo + -0.17)"], "turn": [-21.5, 0, 0], "material": "shell", "levels": [2, 2]},
+  {"shape": "box", "size": ["sw - 0.17", 0.0012, 0.016], "at": ["-w / 2 + 0.05 + sw * (floor(i / 6) + 0.5)", "0.4386 + 0.0023 * (i % 6)", "(zo + -0.045 + 0.048 * (i % 6))"], "count": "6 * ns_", "turn": [-2.76, 0, 0], "hide": ["bottom", "left", "right", "front", "back"], "material": "shadow_gap", "levels": [0, 1]},
+  {"shape": "box", "size": ["sw - 0.17", 0.02, 0.0012], "at": ["-w / 2 + 0.05 + sw * (floor(i / 5) + 0.5)", "0.52 + 0.058 * (i % 5)", "(zo + -0.1135 - 0.0229 * (i % 5))"], "count": "5 * ns_", "turn": [-21.5, 0, 0], "hide": ["left", "right", "top", "bottom"], "material": "shadow_gap", "levels": [0, 1]},
+  {"shape": "prism", "size": ["sw - 0.05"], "points": [["-(zo + 0.27)", 0.445], ["-(zo + 0.25)", 0.43], ["-(zo + -0.1)", 0.412, 0.05], ["-(zo + -0.265)", 0.84], ["-(zo + -0.245)", 0.848], ["-(zo + -0.082)", 0.436, 0.045], ["-(zo + 0.25)", 0.452]], "at": ["-w / 2 + 0.05 + sw * (i + 0.5)", 0, 0], "turn": [0, -90, 0], "count": "ns_", "round": 0.003, "material": "shell", "levels": [0, 1], "when": "back == 1"},
+  {"shape": "box", "size": ["w - 0.12", 0.025, 0.36], "at": [0, 0.42, "-(zo + 0.09)"], "material": "shell", "levels": [2, 2], "when": "back == 1"},
+  {"shape": "box", "size": ["w - 0.12", 0.41, 0.025], "at": [0, 0.43, "-(zo + -0.17)"], "turn": [21.5, 0, 0], "material": "shell", "levels": [2, 2], "when": "back == 1"},
+  {"shape": "box", "size": ["sw - 0.17", 0.0012, 0.016], "at": ["-w / 2 + 0.05 + sw * (floor(i / 6) + 0.5)", "0.4386 + 0.0023 * (i % 6)", "-(zo + -0.045 + 0.048 * (i % 6))"], "count": "6 * ns_", "turn": [2.76, 0, 0], "hide": ["bottom", "left", "right", "front", "back"], "material": "shadow_gap", "levels": [0, 1], "when": "back == 1"},
+  {"shape": "box", "size": ["sw - 0.17", 0.02, 0.0012], "at": ["-w / 2 + 0.05 + sw * (floor(i / 5) + 0.5)", "0.52 + 0.058 * (i % 5)", "-(zo + -0.1135 - 0.0229 * (i % 5))"], "count": "5 * ns_", "turn": [21.5, 0, 0], "hide": ["left", "right", "top", "bottom"], "material": "shadow_gap", "levels": [0, 1], "when": "back == 1"},
+  {"shape": "box", "size": ["w", 0.06, 0.06], "at": [0, 0.33, "zo + 0.02"], "round": 0.004, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.06, 0.06], "at": [0, 0.33, "-zo - 0.02"], "round": 0.004, "material": "metal", "levels": [0, 2], "when": "back == 1"},
+  {"shape": "box", "size": ["sw * 0.5", 0.03, 0.2], "at": ["-w / 2 + 0.05 + sw * (i % ns_ + 0.5)", 0.3895, "(i < ns_ ? 1 : -1) * (zo + 0.05)"], "count": "ns_ * (back + 1)", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.07, 0.3, 0.09], "at": ["-w / 2 + 0.35 + (w - 0.7) * (i % nl) / (nl - 1)", 0.03, "(i < nl ? 1 : -1) * (zo + 0.02)"], "count": "nl * (back + 1)", "round": 0.004, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.08, 0.03, "dd - 0.06"], "at": ["-w / 2 + 0.35 + (w - 0.7) * i / (nl - 1)", 0, 0], "count": "nl", "round": 0.008, "material": "metal", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.01], "points": [[0.01, 0.0], [0.005, 0.00866], [-0.005, 0.00866], [-0.01, 0.0], [-0.005, -0.00866], [0.005, -0.00866]], "at": ["-w / 2 + 0.35 + (w - 0.7) * floor(i / 2) / (nl - 1)", 0.034, "(i % 2 == 0 ? -1 : 1) * (dd / 2 - 0.08)"], "turn": [-90, 0, 0], "count": "2 * nl", "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": [0.004, 0.056, 0.056], "at": ["(i == 0 ? -1 : 1) * (w / 2 + 0.001)", 0.332, "zo + 0.02"], "count": 2, "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "tube", "let": [{"id": "zf_", "is": "i < arms_n ? 1 : -1"}], "path": [[0, 0.36, "zf_ * 0.03"], [0, 0.42, "zf_ * 0.24"], [0, 0.65, "zf_ * 0.24"], [0, 0.65, "zf_ * -0.13"], [0, 0.36, "zf_ * -0.02"]], "at": ["-w / 2 + 0.05 + sw * (arms == 0 ? i % (ns_ + 1) : i % 2 == 0 ? 0 : ns_)", 0, "zf_ * zo"], "radius": 0.013, "count": "arms_n * (back + 1)", "section": "square", "bend": 0.03, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.035, 0.02, 0.26], "at": ["-w / 2 + 0.05 + sw * (arms == 0 ? i % (ns_ + 1) : i % 2 == 0 ? 0 : ns_)", 0.658, "(i < arms_n ? 1 : -1) * (zo + 0.06)"], "count": "arms_n * (back + 1)", "round": 0.006, "material": "plastic_black", "levels": [0, 1]},
+  {"shape": "box", "size": [0.03, 0.31, 0.26], "at": ["-w / 2 + 0.05 + sw * (arms == 0 ? i % (ns_ + 1) : i % 2 == 0 ? 0 : ns_)", 0.36, "(i < arms_n ? 1 : -1) * (zo + 0.06)"], "count": "arms_n * (back + 1)", "hide": ["top", "bottom"], "material": "screen_mesh", "levels": [2, 2]}
+ ],
+ "anchors": [
+  {"id": "seat", "kind": "sit", "at": ["-w / 2 + 0.05 + sw * (i + 0.5)", 0.44, "zo + 0.06"], "face": 0, "count": "ns_"},
+  {"id": "seat_back", "kind": "sit", "at": ["-w / 2 + 0.05 + sw * (i + 0.5)", 0.44, "-zo - 0.06"], "face": 180, "count": "back == 1 ? ns_ : 0"}
+ ],
+ "facts": [
+  {"id": "seats", "name": {"pt": "Lugares", "en": "Seats"}, "is": "ns_ * (back + 1)", "unit": "count"}
+ ]
+}

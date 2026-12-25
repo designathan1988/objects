@@ -1,0 +1,91 @@
+{
+ "gauge": {
+  "shot": {
+   "azimuth": 18,
+   "raise": 10
+  }
+ },
+ "flow_meter": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 16
+  }
+ },
+ "dam_gate": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 18,
+   "open": {
+    "gate:0": 0.7
+   }
+  }
+ },
+ "sewage_lift": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 30,
+   "open": {
+    "lid:0": 0.9,
+    "lid:1": 0.9,
+    "door": 0.7
+   }
+  }
+ },
+ "aeration_tank": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 26
+  }
+ },
+ "digester": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 18
+  }
+ },
+ "clarifier": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 30,
+   "open": {
+    "bridge": 0.05
+   }
+  }
+ },
+ "treatment_lagoon": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 28
+  }
+ },
+ "grit_screen": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 20,
+   "open": {
+    "rake": 0.3
+   }
+  }
+ },
+ "outfall": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 20,
+   "open": {
+    "flap": 0.5
+   }
+  }
+ },
+ "drainage_channel": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 28
+  }
+ },
+ "rain_garden": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 30
+  }
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "id": "wall_art_panel",
+ "name": {"pt": "Painel decorativo", "en": "Decorative wall panel"},
+ "group": "interior.decor",
+ "place": "surface",
+ "source": "Medidas de mercado: painel decorativo de 1,00 a 3,00 m por 60 cm a 2,40 m, módulos de 12 a 20 cm com relevo de 2 a 6 cm, ripas de 15 a 20 mm, quadro de musgo com 4 a 8 cm de fundo, fita de LED de 3000 K atrás",
+ "box": ["w", "h", "thick_"],
+ "against": "inside",
+ "mount": "max(0.1, 1.5 - h / 2)",
+ "over": 0.1,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.6, "max": 4, "step": 0.001, "default": 1.8, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.4, "max": 2.6, "step": 0.001, "default": 1.2, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Relevo", "en": "Relief"}, "type": "length", "unit": "m", "min": 0.04, "max": 0.16, "step": 0.001, "default": 0.09, "handle": {"axis": "z", "still": "middle"}, "when": "kind != 2"},
+  {"id": "kind", "name": {"pt": "Desenho", "en": "Design"}, "type": "choice", "default": "waves", "options": [{"id": "waves", "name": {"pt": "Ondas em ripas", "en": "Waves in slats"}}, {"id": "blocks", "name": {"pt": "Mosaico de tacos", "en": "Block mosaic"}}, {"id": "scales", "name": {"pt": "Escamas", "en": "Scales"}}, {"id": "moss", "name": {"pt": "Jardim de musgo", "en": "Moss garden"}}]},
+  {"id": "halo", "name": {"pt": "Luz por trás", "en": "Light behind"}, "type": "switch", "default": true},
+  {"id": "frame", "name": {"pt": "Madeira ou metal", "en": "Wood or metal"}, "type": "material", "kinds": ["wood", "metal", "paint"], "default": "oak_natural"},
+  {"id": "tint", "name": {"pt": "Segunda cor", "en": "Second colour"}, "type": "material", "kinds": ["wood", "paint", "metal"], "default": "walnut_warm", "when": "kind == 1 || kind == 2"},
+  {"id": "leaf", "name": {"pt": "Cor do musgo", "en": "Moss colour"}, "type": "material", "kinds": ["leaf"], "default": "leaf_fresh", "when": "kind == 3"}
+ ],
+ "let": [
+  {"id": "thick_", "is": "kind == 2 ? 0.05 : d + 0.014"},
+  {"id": "zb", "is": "-thick_ / 2 + 0.014"},
+  {"id": "nf", "is": "clamp(round(w / 0.042), 6, 80)"},
+  {"id": "fw_", "is": "0.018"},
+  {"id": "nx", "is": "clamp(round(w / 0.15), 3, 20)"},
+  {"id": "ny", "is": "clamp(round(h / 0.15), 2, 14)"},
+  {"id": "nx_", "is": "max(2, round(w / max(0.23, 2 * sqrt(w * h / 250))))"},
+  {"id": "sr", "is": "w / nx_ / 2"},
+  {"id": "ny_", "is": "max(1, floor((h - sr) / (sr * 0.98)) + 1)"},
+  {"id": "lumps", "is": "clamp(round(w * h * 11), 4, 26)"},
+  {"id": "tufts", "is": "clamp(round(w * h * 52), 10, 160)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w - 0.1", "h - 0.1", 0.014], "at": [0, 0.05, "zb - 0.0065"], "material": "lacquer_graphite", "levels": [0, 2]},
+  {"shape": "box", "size": ["i < 2 ? w - 0.084 : 0.008", "i < 2 ? 0.008 : h - 0.1", 0.006], "at": ["i < 2 ? 0 : (i == 2 ? -1 : 1) * (w / 2 - 0.0455)", "i == 0 ? 0.0415 : i == 1 ? h - 0.0495 : 0.05", "zb - 0.0065"], "count": 4, "when": "halo", "material": "bulb_warm", "levels": [0, 1]},
+  {"shape": "prism", "let": [{"id": "x_", "is": "-w / 2 + fw_ / 2 + (w - fw_) * i / (nf - 1)"}], "size": ["fw_"], "points": [["0.012 + (d - 0.014) * (0.5 + 0.26 * sin(x_ * 210 + 0 * h * 190) + 0.22 * sin(x_ * 95 - 0 * h * 260 + 80))", "h * 0"], ["0.012 + (d - 0.014) * (0.5 + 0.26 * sin(x_ * 210 + 0.125 * h * 190) + 0.22 * sin(x_ * 95 - 0.125 * h * 260 + 80))", "h * 0.125"], ["0.012 + (d - 0.014) * (0.5 + 0.26 * sin(x_ * 210 + 0.25 * h * 190) + 0.22 * sin(x_ * 95 - 0.25 * h * 260 + 80))", "h * 0.25"], ["0.012 + (d - 0.014) * (0.5 + 0.26 * sin(x_ * 210 + 0.375 * h * 190) + 0.22 * sin(x_ * 95 - 0.375 * h * 260 + 80))", "h * 0.375"], ["0.012 + (d - 0.014) * (0.5 + 0.26 * sin(x_ * 210 + 0.5 * h * 190) + 0.22 * sin(x_ * 95 - 0.5 * h * 260 + 80))", "h * 0.5"], ["0.012 + (d - 0.014) * (0.5 + 0.26 * sin(x_ * 210 + 0.625 * h * 190) + 0.22 * sin(x_ * 95 - 0.625 * h * 260 + 80))", "h * 0.625"], ["0.012 + (d - 0.014) * (0.5 + 0.26 * sin(x_ * 210 + 0.75 * h * 190) + 0.22 * sin(x_ * 95 - 0.75 * h * 260 + 80))", "h * 0.75"], ["0.012 + (d - 0.014) * (0.5 + 0.26 * sin(x_ * 210 + 0.875 * h * 190) + 0.22 * sin(x_ * 95 - 0.875 * h * 260 + 80))", "h * 0.875"], ["0.012 + (d - 0.014) * (0.5 + 0.26 * sin(x_ * 210 + 1 * h * 190) + 0.22 * sin(x_ * 95 - 1 * h * 260 + 80))", "h * 1"], [0, "h"], [0, 0]], "at": ["x_", 0, "zb"], "count": "kind == 0 ? nf : 0", "turn": [0, -90, 0], "grain": "y", "material": "frame", "levels": [0, 0]},
+  {"shape": "box", "size": ["fw_", "h", "d * 0.55"], "at": ["-w / 2 + fw_ / 2 + (w - fw_) * i / (nf - 1)", 0, "zb + d * 0.275"], "count": "kind == 0 ? nf : 0", "hide": ["top", "bottom", "back"], "grain": "y", "material": "frame", "levels": [1, 2]},
+  {"shape": "box", "let": [{"id": "c_", "is": "i % nx"}, {"id": "r_", "is": "floor(i / nx)"}, {"id": "bw_", "is": "w / nx"}, {"id": "bh_", "is": "h / ny"}, {"id": "x_", "is": "-w / 2 + bw_ * (c_ + 0.5)"}, {"id": "y_", "is": "bh_ * r_"}, {"id": "dq", "is": "d * (0.35 + 0.63 * rand(i * 7 + 1))"}], "size": ["bw_ - 0.002", "bh_ - 0.002", "dq"], "at": ["x_", "y_ + 0.001", "zb + dq / 2"], "count": "kind == 1 ? nx * ny : 0", "pick": "floor(rand(i * 7 + 2) * 3.99)", "round": "nx * ny > 70 ? 0 : 0.0025", "hide": ["back"], "material": ["frame", "tint", "frame", "oak_smoked"], "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "c_", "is": "i % nx"}, {"id": "r_", "is": "floor(i / nx)"}, {"id": "bw_", "is": "w / nx"}, {"id": "bh_", "is": "h / ny"}, {"id": "x_", "is": "-w / 2 + bw_ * (c_ + 0.5)"}, {"id": "y_", "is": "bh_ * r_"}], "size": ["bw_", "bh_", "d * 0.65"], "at": ["x_", "y_", "zb + d * 0.325"], "count": "kind == 1 ? nx * ny : 0", "pick": "floor(rand(i * 7 + 2) * 3.99)", "hide": ["back", "left", "right", "top", "bottom"], "material": ["frame", "tint", "frame", "oak_smoked"], "levels": [2, 2]},
+  {"shape": "box", "size": ["w", "h", 0.008], "at": [0, 0, "zb + 0.0045"], "round": 0.001, "material": "tint", "levels": [0, 2], "when": "kind == 2"},
+  {"shape": "prism", "let": [{"id": "r_", "is": "floor(i / nx_)"}, {"id": "c_", "is": "i % nx_"}, {"id": "odd", "is": "r_ % 2"}, {"id": "sx_0", "is": "-w / 2 + sr * (1 + 2 * c_ + odd)"}, {"id": "sy_0", "is": "sr * 0.98 * r_"}], "size": [0.006], "points": [["-sr", 0], ["-sr", "-sr * 0.001"], ["sr", "-sr * 0.001"], ["sr", 0, 0, "sr"]], "at": ["sx_0", "sy_0", "zb + 0.012 + 0.0011 * (ny_ - r_)"], "count": "nx_ * ny_", "when": "(c_ < nx_ - odd) && (kind == 2)", "pick": "(floor(i / nx_) + i % nx_) % 3 == 1 ? 1 : 0", "material": ["frame", "tint"], "levels": [0, 1]},
+  {"shape": "box", "size": ["w", "h - 0.001", 0.02], "at": [0, 0, "zb + 0.0125"], "material": "frame", "levels": [2, 2], "when": "kind == 2"},
+  {"shape": "prism", "let": [{"id": "r_", "is": "floor(i / nx_)"}, {"id": "c_", "is": "i % nx_"}, {"id": "odd", "is": "r_ % 2"}, {"id": "sx_0", "is": "-w / 2 + sr * (1 + 2 * c_ + odd)"}, {"id": "sy_0", "is": "sr * 0.98 * r_"}], "size": [0.0012], "points": [["-sr * 0.62", 0], ["sr * 0.62", 0, 0, "sr * 0.62"]], "at": ["sx_0", "sy_0 + 0.001", "zb + 0.0152 + 0.0011 * (ny_ - r_)"], "count": "nx_ * ny_", "when": "(c_ < nx_ - odd) && (kind == 2)", "pick": "(floor(i / nx_) + i % nx_) % 3 == 1 ? 1 : 0", "material": ["tint", "frame"], "levels": [0, 0]},
+  {"shape": "prism", "let": [{"id": "k", "is": "floor(i / 4)"}, {"id": "q_", "is": "i % 4"}, {"id": "lo", "is": "q_ % 2 == 0 ? w : h"}, {"id": "hi_", "is": "q_ % 2 == 0 ? h : w"}, {"id": "fw", "is": "0.024"}], "size": ["d"], "points": [["-lo / 2", "-hi_ / 2"], ["lo / 2", "-hi_ / 2"], ["lo / 2 - fw", "-hi_ / 2 + fw"], ["-lo / 2 + fw", "-hi_ / 2 + fw"]], "at": [0, "h / 2", "zb + d / 2"], "count": "(1) * 4", "turn": [0, 0, "90 * q_"], "round": 0.003, "grain": "x", "material": "frame", "levels": [0, 2], "when": "kind == 3"},
+  {"shape": "box", "size": ["w - 0.044", "h - 0.044", 0.012], "at": [0, 0.022, "zb + 0.0065"], "hide": ["back"], "material": "moss", "levels": [0, 2], "when": "kind == 3"},
+  {"shape": "lathe", "let": [{"id": "lr", "is": "min(min(w, h) * 0.2, 0.05 + 0.09 * rand(i * 7 + 3))"}], "points": [["lr", 0], ["lr * 0.86", "d * 0.36", 0.02], ["lr * 0.45", "d * 0.66", 0.02], [0, "d * 0.72"]], "at": ["(w - 0.07 - 2 * lr) * (rand(i * 7 + 1) - 0.5)", "0.035 + lr + (h - 0.07 - 2 * lr) * rand(i * 7 + 2)", "zb + 0.008"], "count": "lumps", "turn": [90, 0, 0], "pick": "i % 2", "material": ["moss", "leaf"], "levels": [0, 1], "when": "kind == 3"},
+  {"shape": "card", "let": [{"id": "cs_", "is": "min(0.24, min(w, h) * 0.4) * (0.7 + 0.4 * rand(i * 11 + 3))"}, {"id": "px", "is": "(w - 0.05 - cs_) * ((i * 0.7548776662 + rand(91)) % 1 - 0.5)"}, {"id": "py", "is": "0.025 + cs_ / 2 + (h - 0.05 - cs_) * ((i * 0.5698402910 + rand(92)) % 1)"}, {"id": "wide_", "is": "cs_"}, {"id": "up_", "is": "14 + 16 * rand(i * 11 + 5)"}, {"id": "to_", "is": "40 * (rand(i * 11 + 6) - 0.5)"}, {"id": "ce", "is": "cos(up_)"}, {"id": "se", "is": "sin(up_)"}, {"id": "ca", "is": "cos(to_)"}, {"id": "sa", "is": "sin(to_)"}, {"id": "cf", "is": "cos(360 * rand(i * 11 + 9))"}, {"id": "sf", "is": "sin(360 * rand(i * 11 + 9))"}, {"id": "xx", "is": "ca * cf - se * sa * sf"}, {"id": "xy", "is": "ce * sf"}, {"id": "xz", "is": "-sa * cf - se * ca * sf"}, {"id": "yx", "is": "-se * sa * cf - ca * sf"}, {"id": "yy", "is": "ce * cf"}, {"id": "yz", "is": "sa * sf - se * ca * cf"}], "size": ["wide_", "wide_"], "at": ["px - wide_ / 2 * yx", "py - wide_ / 2 * yy", "zb + d * 0.45 + d * 0.4 * rand(i * 11 + 4) - wide_ / 2 * yz"], "count": "tufts", "turn": ["atan2(yz, ce * ca)", "atan2(-xz, sqrt(xx * xx + xy * xy))", "atan2(xy, xx)"], "picture": "clump", "pick": "floor(rand(i * 11 + 7) * 2.99)", "material": ["leaf", "leaf_hedge", "leaf_lime"], "levels": [0, 2], "when": "kind == 3"}
+ ],
+ "lights": [
+  {"at": [0, "i == 0 ? 0.02 : h - 0.02", "zb"], "lumens": "250 * w", "kelvin": 3000, "count": 2, "when": "halo"}
+ ],
+ "anchors": [
+  {"id": "plug", "kind": "power", "at": [0, "h / 2", "-thick_ / 2"], "face": 0, "when": "halo"}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * h", "unit": "m2"}
+ ]
+}

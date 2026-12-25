@@ -1,0 +1,149 @@
+{
+ "city.water": {
+  "elevated_tank": [
+   [
+    {
+     "h": 8,
+     "w": 2.4
+    },
+    "8 m"
+   ],
+   [
+    {},
+    "18 m, taça, como vem"
+   ],
+   [
+    {
+     "h": 20,
+     "w": 8,
+     "form": "legs"
+    },
+    "20 m sobre 6 pés"
+   ],
+   [
+    {
+     "h": 26,
+     "w": 9,
+     "form": "shaft",
+     "skin2": "concrete_fair"
+    },
+    "26 m, concreto"
+   ],
+   [
+    {
+     "h": 35,
+     "w": 12,
+     "form": "legs",
+     "skin2": "lacquer_sage"
+    },
+    "35 m sobre 8 pés"
+   ],
+   [
+    {
+     "h": 45,
+     "w": 14,
+     "form": "shaft",
+     "skin2": "wall_white"
+    },
+    "45 m, 14 m de diâmetro"
+   ]
+  ],
+  "pipe_segment": [
+   [
+    {
+     "l": 6,
+     "dia": 0.3,
+     "h": 0.8,
+     "stile": false
+    },
+    "6 m, 30 cm"
+   ],
+   [
+    {
+     "l": 10,
+     "dia": 0.6,
+     "h": 1.2,
+     "joint": "bell",
+     "skin2": "iron_black"
+    },
+    "10 m, bolsa"
+   ],
+   [
+    {},
+    "14 m, como vem"
+   ],
+   [
+    {
+     "l": 20,
+     "dia": 0.8,
+     "many": 2,
+     "joint": "bell"
+    },
+    "20 m, dois tubos"
+   ],
+   [
+    {
+     "l": 32,
+     "dia": 1.4,
+     "h": 2.4,
+     "joint": "weld"
+    },
+    "32 m, 1,40 m"
+   ],
+   [
+    {
+     "l": 60,
+     "dia": 1.2,
+     "many": 3
+    },
+    "60 m, três tubos"
+   ]
+  ],
+  "reservoir": [
+   [
+    {
+     "w": 6,
+     "h": 3.6
+    },
+    "6 m"
+   ],
+   [
+    {
+     "w": 9,
+     "h": 5,
+     "form": "square"
+    },
+    "9 m, retangular"
+   ],
+   [
+    {},
+    "13 m, como vem"
+   ],
+   [
+    {
+     "w": 20,
+     "h": 7,
+     "form": "square",
+     "band": "safety_green"
+    },
+    "20 m, retangular"
+   ],
+   [
+    {
+     "w": 28,
+     "h": 9,
+     "rib": 4
+    },
+    "28 m"
+   ],
+   [
+    {
+     "w": 40,
+     "h": 12,
+     "rib": 6
+    },
+    "40 x 12 m"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "id": "site_fence",
+ "name": {"pt": "Cerca de obra", "en": "Site fence"},
+ "group": "city.works",
+ "place": "ground",
+ "source": "Medidas de mercado: painel móvel de tela de 2,40 a 3,50 x 2,00 m em tubo de 38 a 42 mm, malha de 10 x 20 a 5 x 20 cm, pés de concreto de 25 a 36 kg, abraçadeira a cada união; tela laranja de 1,20 m em estacas a cada 2,00 m",
+ "box": ["w", "h", "d"],
+ "below": 0.03,
+ "over": 0.16,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 2, "max": 20, "step": 0.001, "default": 9, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.9, "max": 2.4, "step": 0.001, "default": 2, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Comprimento dos pés", "en": "Length of the feet"}, "type": "length", "unit": "m", "min": 0.5, "max": 1, "step": 0.001, "default": 0.72, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "kind", "name": {"pt": "Tipo", "en": "Kind"}, "type": "choice", "default": "mesh", "options": [{"id": "mesh", "name": {"pt": "Painéis de tela", "en": "Mesh panels"}}, {"id": "plastic", "name": {"pt": "Tela laranja em estacas", "en": "Orange net on stakes"}}]},
+  {"id": "cover", "name": {"pt": "Painéis com lona", "en": "Panels covered"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.3, "when": "kind == 0"},
+  {"id": "props", "name": {"pt": "Escoras atrás", "en": "Props behind"}, "type": "switch", "default": true, "when": "kind == 0"},
+  {"id": "signs", "name": {"pt": "Placas", "en": "Signs"}, "type": "switch", "default": true},
+  {"id": "steel", "name": {"pt": "Aço", "en": "Steel"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised", "when": "kind == 0"},
+  {"id": "net", "name": {"pt": "Tela", "en": "Net"}, "type": "material", "kinds": ["net", "tarp"], "default": "veil_orange", "when": "kind == 1 || cover > 0"}
+ ],
+ "let": [
+  {"id": "np", "is": "max(1, min(7, round(w / 3)))"},
+  {"id": "pf", "is": "w / np"},
+  {"id": "nv", "is": "clamp(round(pf / 0.12), 10, 26)"},
+  {"id": "nk", "is": "max(1, round(w / 2))"}
+ ],
+ "parts": [
+  {"shape": "tube", "let": [{"id": "k", "is": "i"}], "path": [["pf / 2 - 0.045", 0.03, 0], ["pf / 2 - 0.045", "h - 0.021", 0], ["0.045 - pf / 2", "h - 0.021", 0], ["0.045 - pf / 2", 0.03, 0]], "at": ["(-w / 2 + pf * (k + 0.5))", 0, 0], "radius": 0.021, "count": "np", "bend": 0.05, "turn": [0, "(k % 2 ? -1 : 1) * 2.2", 0], "moves": "panel", "material": "steel", "levels": [0, 2], "when": "kind == 0"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["pf - 0.1", 0.03, 0.03], "at": ["(-w / 2 + pf * (k + 0.5))", 0.17, 0], "count": "np", "turn": [0, "(k % 2 ? -1 : 1) * 2.2", 0], "moves": "panel", "material": "steel", "levels": [0, 2], "when": "kind == 0"},
+  {"shape": "tube", "let": [{"id": "k", "is": "floor(i / nv)"}, {"id": "q_", "is": "i % nv"}], "path": [["(pf - 0.1) * ((q_ + 0.5) / nv - 0.5)", 0.19, 0], ["(pf - 0.1) * ((q_ + 0.5) / nv - 0.5)", "h - 0.03", 0]], "at": ["(-w / 2 + pf * (k + 0.5))", 0, 0], "radius": 0.0022, "section": "square", "count": "np * nv", "turn": [0, "(k % 2 ? -1 : 1) * 2.2", 0], "moves": "panel", "material": "steel", "levels": [0, 1], "when": "kind == 0"},
+  {"shape": "tube", "let": [{"id": "k", "is": "floor(i / 8)"}], "path": [["0.06 - pf / 2", 0, 0], ["pf / 2 - 0.06", 0, 0]], "at": ["(-w / 2 + pf * (k + 0.5))", "0.3 + (h - 0.42) * (i % 8) / 7", 0.005], "radius": 0.0028, "section": "square", "count": "np * 8", "turn": [0, "(k % 2 ? -1 : 1) * 2.2", 0], "moves": "panel", "material": "steel", "levels": [0, 1], "when": "kind == 0"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["pf - 0.12", "h - 0.24", 0.002], "at": ["(-w / 2 + pf * (k + 0.5))", 0.19, 0], "count": "np", "turn": [0, "(k % 2 ? -1 : 1) * 2.2", 0], "material": "screen_mesh", "levels": [2, 2], "when": "kind == 0"},
+  {"shape": "prism", "size": ["d"], "points": [[-0.11, 0.0], [0.11, 0.0], [0.11, 0.07], [0.07, 0.12], [-0.07, 0.12], [-0.11, 0.07]], "at": ["clamp(-w / 2 + pf * i, 0.11 - w / 2, w / 2 - 0.11)", 0, 0], "count": "np + 1", "round": 0.006, "material": "concrete_dark", "levels": [0, 2], "when": "kind == 0"},
+  {"shape": "box", "size": [0.03, 0.05, 0.12], "at": ["clamp(-w / 2 + pf * i, 0.11 - w / 2, w / 2 - 0.11)", 0.0715, "d * 0.32"], "count": "np + 1", "material": "shadow_gap", "levels": [0, 0], "when": "kind == 0"},
+  {"shape": "box", "size": [0.13, 0.04, 0.012], "at": ["-w / 2 + pf * (floor(i / 2) + 1)", "i % 2 ? h * 0.72 : 0.62", "i % 2 ? 0.026 : 0.026"], "count": "2 * (np - 1)", "round": 0.002, "material": "steel_brushed", "levels": [0, 1], "when": "kind == 0"},
+  {"shape": "cyl", "size": [0.008, 0.06, 0.008], "at": ["-w / 2 + pf * (floor(i / 2) + 1)", "((i % 2 ? h * 0.72 : 0.62) + 0.02) + (0 - (0.06) / 2)", 0.01], "count": "2 * (np - 1)", "turn": [90, 0, 0], "material": "steel_brushed", "levels": [0, 0], "when": "kind == 0"},
+  {"shape": "prism", "let": [{"id": "k", "is": "i"}], "size": [0.004], "points": [["-pf / 2 + 0.06", 0.24], ["pf / 2 - 0.06", 0.24], ["pf / 2 - 0.06", "h - 0.06"], ["-pf / 2 + 0.06", "h - 0.06"]], "at": ["(-w / 2 + pf * (k + 0.5))", 0, 0.012], "count": "np", "when": "(k < round(cover * np)) && (kind == 0)", "turn": [0, "(k % 2 ? -1 : 1) * 2.2", 0], "moves": "panel", "material": "net", "levels": [0, 2]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "floor(i / 10)"}], "size": [0.012, 0.01, 0.012], "at": ["(-w / 2 + pf * (k + 0.5)) + (pf - 0.2) * ((i % 5) / 4 - 0.5)", "floor((i % 10) / 5) ? h - 0.1 : 0.28", 0.022], "count": "10 * np", "when": "(k < round(cover * np)) && (kind == 0)", "turn": [90, 0, 0], "moves": "panel", "material": "steel_brushed", "levels": [0, 0]},
+  {"shape": "tube", "path": [["-w / 2 + pf * (2 * i + 1)", "h * 0.7", -0.03], ["-w / 2 + pf * (2 * i + 1)", 0.1, "-d / 2 + 0.05"]], "at": [0, 0, 0], "radius": 0.018, "section": "square", "count": "floor(np / 2)", "material": "steel", "levels": [0, 2], "when": "(props) && (kind == 0)"},
+  {"shape": "box", "size": [0.3, 0.12, 0.3], "at": ["-w / 2 + pf * (2 * i + 1)", 0, "-d / 2 + 0.02"], "count": "floor(np / 2)", "round": 0.008, "material": "concrete_dark", "levels": [0, 2], "when": "(props) && (kind == 0)"},
+  {"shape": "cyl", "size": [0.02, "h * 0.86", 0.02], "at": ["-w / 2 + 0.04 + (w - 0.08) * i / nk", -0.02, 0], "count": "nk + 1", "material": "rebar_rust", "levels": [0, 2], "when": "kind == 1"},
+  {"shape": "lathe", "points": [[0.022, 0], [0.036, 0.01], [0.03, 0.05], [0, 0.06]], "at": ["-w / 2 + 0.04 + (w - 0.08) * i / nk", "h * 0.84", 0], "count": "nk + 1", "material": "safety_yellow", "levels": [0, 1], "when": "kind == 1"},
+  {"shape": "sheet", "let": [{"id": "xa_", "is": "-w / 2 + 0.04 + (w - 0.08) * i / nk"}, {"id": "xb_", "is": "xa_ + (w - 0.08) / nk"}], "size": [0.003], "points": [["xa_", "h * 0.08", "0.02"], ["xb_", "h * 0.08", "0.02"], ["xb_", "h * 0.45", "0.02"], ["xa_", "h * 0.45", "0.02"]], "at": [0, 0, 0], "count": "nk", "sag": "0.02", "material": "net", "levels": [0, 1], "when": "kind == 1"},
+  {"shape": "sheet", "let": [{"id": "xa_", "is": "-w / 2 + 0.04 + (w - 0.08) * i / nk"}, {"id": "xb_", "is": "xa_ + (w - 0.08) / nk"}], "size": [0.003], "points": [["xa_", "h * 0.45", "0.02"], ["xb_", "h * 0.45", "0.02"], ["xb_", "h * 0.8", "0.02"], ["xa_", "h * 0.8", "0.02"]], "at": [0, 0, 0], "count": "nk", "sag": "0.045", "material": "net", "levels": [0, 1], "when": "kind == 1"},
+  {"shape": "box", "size": ["w - 0.08", "h * 0.7", 0.004], "at": [0, "h * 0.08", 0.02], "material": "net", "levels": [2, 2], "when": "kind == 1"},
+  {"shape": "tube", "let": [{"id": "pk_", "is": "(w - 0.08) / nk"}], "path": [[0, 0, 0], ["pk_ * 0.5", "0 - 0.045 * (1 - (i % 3) / 2)", 0], ["pk_", 0, 0]], "at": ["-w / 2 + 0.04 + pk_ * floor(i / 3)", "h * (0.8 - 0.35 * (i % 3))", 0.024], "radius": 0.004, "count": "3 * nk", "material": "rope_sisal", "levels": [0, 1], "when": "kind == 1"},
+  {"shape": "box", "size": ["0.05", 0.012, "0.012"], "at": ["-w / 2 + 0.04 + (w - 0.08) * (i % (nk + 1)) / nk", "h * (0.78 - 0.33 * floor(i / (nk + 1)))", 0.022], "count": "2 * (nk + 1)", "material": "signal_white", "levels": [0, 0], "when": "kind == 1"},
+  {"shape": "box", "size": [0.42, 0.42, 0.006], "at": ["kind ? 0 : -w / 2 + pf * (floor(np / 2) + 0.5)", "kind ? h * 0.3 : h * 0.5", 0.045], "round": 0.002, "material": "signal_white", "levels": [0, 2], "when": "signs"},
+  {"shape": "cyl", "size": [0.17, 0.002, 0.17], "at": ["kind ? 0 : -w / 2 + pf * (floor(np / 2) + 0.5)", "(kind ? h * 0.3 : h * 0.5) + 0.22", 0.0495], "turn": [90, 0, 0], "material": "safety_red", "levels": [0, 1], "when": "signs"},
+  {"shape": "cyl", "size": [0.13, 0.002, 0.13], "at": ["kind ? 0 : -w / 2 + pf * (floor(np / 2) + 0.5)", "(kind ? h * 0.3 : h * 0.5) + 0.22", 0.0505], "turn": [90, 0, 0], "material": "signal_white", "levels": [0, 1], "when": "signs"},
+  {"shape": "box", "size": [0.29, 0.04, 0.002], "at": ["kind ? 0 : -w / 2 + pf * (floor(np / 2) + 0.5)", "(kind ? h * 0.3 : h * 0.5) + 0.2", 0.0525], "turn": [0, 0, -45], "material": "safety_red", "levels": [0, 1], "when": "signs"},
+  {"shape": "prism", "size": [0.002], "points": [[-0.05, -0.085], [-0.02, -0.085], [0, -0.02], [0.02, -0.085], [0.05, -0.085], [0.03, 0.0], [0.03, 0.05], [-0.03, 0.05], [-0.03, 0.0]], "at": ["kind ? 0 : -w / 2 + pf * (floor(np / 2) + 0.5)", "(kind ? h * 0.3 : h * 0.5) + 0.22", 0.0515], "material": "lacquer_black", "levels": [0, 0], "when": "signs"},
+  {"shape": "cyl", "size": [0.02, 0.002, 0.02], "at": ["kind ? 0 : -w / 2 + pf * (floor(np / 2) + 0.5)", "(kind ? h * 0.3 : h * 0.5) + 0.295", 0.0515], "turn": [90, 0, 0], "material": "lacquer_black", "levels": [0, 0], "when": "signs"}
+ ],
+ "moving": [
+  {"id": "panel", "name": {"pt": "Painéis", "en": "Panels"}, "kind": "hinge", "axis": [0, 1, 0], "each": "kind == 0 ? np : 0", "at": ["-w / 2 + pf * i + 0.045", 0, 0], "open": "i == np - 1 ? -70 : 0.01", "seconds": 1.6}
+ ],
+ "facts": [
+  {"id": "panels", "name": {"pt": "Painéis", "en": "Panels"}, "is": "kind == 0 ? np : nk", "unit": "count"}
+ ]
+}

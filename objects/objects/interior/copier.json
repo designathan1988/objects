@@ -1,0 +1,76 @@
+{
+ "id": "copier",
+ "name": {"pt": "Copiadora", "en": "Copier"},
+ "group": "interior.electronics",
+ "place": "floor",
+ "source": "Medidas de mercado: copiadora multifuncional de piso: 58 a 62 cm de largura, 65 a 75 cm de fundo e 1,10 a 1,20 m de altura com alimentador, 2 a 4 gavetas de 500 folhas, painel de 7 a 10 polegadas a 1 m do piso",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 0.7},
+ "over": 0.03,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.55, "max": 0.75, "step": 0.001, "default": 0.6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.62, "max": 0.85, "step": 0.001, "default": 0.7, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.92, "max": 1.3, "step": 0.001, "default": 1.15, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "feeder", "name": {"pt": "Alimentador de originais", "en": "Document feeder"}, "type": "switch", "default": true},
+  {"id": "paper", "name": {"pt": "Cópias na bandeja", "en": "Copies in the tray"}, "type": "switch", "default": true},
+  {"id": "lit", "name": {"pt": "Ligado", "en": "Switched on"}, "type": "switch", "default": true},
+  {"id": "shell", "name": {"pt": "Corpo", "en": "Body"}, "type": "material", "kinds": ["plastic", "paint", "metal"], "default": "plastic_white"},
+  {"id": "trim", "name": {"pt": "Detalhes", "en": "Trim"}, "type": "material", "kinds": ["plastic", "paint", "metal"], "default": "lacquer_graphite"}
+ ],
+ "let": [
+  {"id": "trays", "is": "clamp(floor((h - 0.31 - 0.17) / 0.135), 2, 4)"},
+  {"id": "th", "is": "min(0.15, (h - 0.31 - 0.15) / trays)"}
+ ],
+ "parts": [
+  {"shape": "cyl", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": ["0.028", 0.016, "0.028"], "at": ["((k % 2 == 0 ? -1 : 1) * (w / 2 - 0.07)) + ((i % 2 == 0 ? -1 : 1) * 0.013)", "((0.028) - 0.008)", "-0.05 + (k < 2 ? -1 : 1) * (d / 2 - 0.13)"], "count": "(4) * 2", "turn": [0, 0, 90], "round": 0.003, "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}], "size": [0.008, "0.03", 0.008], "at": ["(k % 2 == 0 ? -1 : 1) * (w / 2 - 0.07)", "((0.028) * 1.6)", "-0.05 + (k < 2 ? -1 : 1) * (d / 2 - 0.13)"], "count": 4, "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["0.05", "(0.028) * 2", "0.05"], "at": ["(k % 2 == 0 ? -1 : 1) * (w / 2 - 0.07)", "0", "-0.05 + (k < 2 ? -1 : 1) * (d / 2 - 0.13)"], "count": 4, "material": "plastic_black", "levels": [1, 2]},
+  {"shape": "box", "size": ["w - 0.012", "(h - 0.31) - 0.058", "d - 0.16"], "at": [0, 0.058, "-0.05 - 0.029"], "round": 0.003, "faces": {"front": "shadow_gap"}, "material": "shell", "levels": [0, 2]},
+  {"shape": "box", "size": [0.012, "(h - 0.31) - 0.0585", 0.036], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.012)", 0.058, "-0.05 + d / 2 - 0.0915"], "count": 2, "material": "shell", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.036", 0.01, 0.036], "at": [0, "(h - 0.31) - 0.0105", "-0.05 + d / 2 - 0.0915"], "material": "shell", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.004", "th - 0.005", 0.022], "at": [0, "0.075 + th * i", "-0.05 + d / 2 - 0.063"], "count": "trays", "round": 0.003, "moves": "tray", "material": "shell", "levels": [0, 2]},
+  {"shape": "box", "size": [0.17, 0.02, 0.0012], "at": [0, "0.075 + th * i + th * 0.62", "-0.05 + d / 2 - 0.0522"], "count": "trays", "hide": ["back"], "moves": "tray", "material": "shadow_gap", "levels": [0, 1]},
+  {"shape": "box", "size": [0.026, 0.026, 0.0008], "at": ["-w / 2 + 0.05", "0.075 + th * i + th * 0.5", "-0.05 + d / 2 - 0.0518"], "count": "trays", "hide": ["back", "left", "right", "top", "bottom"], "moves": "tray", "material": "screen_blue", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.07", "th * 0.5", "d - 0.2"], "at": [0, "0.075 + th * i + 0.01", "-0.05 - 0.03"], "count": "trays", "hide": ["bottom"], "moves": "tray", "material": "plastic_grey", "levels": [0, 0]},
+  {"shape": "box", "size": [0.297, 0.004, 0.42], "at": [0, "0.075 + th * i + 0.01 + th * 0.5", "-0.05 - 0.03"], "count": "trays", "hide": ["bottom"], "moves": "tray", "material": "paper_white", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.004", "(h - 0.31) - 0.08 - th * trays", 0.022], "at": [0, "0.075 + th * trays", "-0.05 + d / 2 - 0.063"], "round": 0.003, "moves": "front", "material": "shell", "levels": [0, 2]},
+  {"shape": "box", "size": [0.012, 0.09, 0.0012], "at": ["w / 2 - 0.04", "((h - 0.31) + 0.075 + th * trays) / 2 - 0.045", "-0.05 + d / 2 - 0.0522"], "hide": ["back"], "moves": "front", "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.03, 0.028, 0.03], "at": ["-w * 0.27 + w * 0.18 * i", "(((h - 0.31) + 0.075 + th * trays) / 2) + (-(0.028) / 2)", "(-0.05 + d / 2 - 0.1088) + ((0.028) / 2)"], "turn": [90, 0, 0], "count": 4, "round": 0.003, "material": ["pack_teal", "pack_rose", "pack_mustard", "plastic_grey"], "levels": [0, 0]},
+  {"shape": "box", "size": ["w * 0.4", 0.005, 0.001], "at": [0, "(h - 0.31) - 0.1 - 0.014 * i", "-0.05 - d / 2 + 0.0508"], "count": 9, "hide": ["front"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": [0.05, 0.035, 0.002], "at": ["-w * 0.3", 0.12, "-0.05 - d / 2 + 0.0505"], "hide": ["front"], "material": "graphite", "levels": [0, 0]},
+  {"shape": "box", "size": [0.14, 0.09, 0.001], "at": ["w * 0.24", 0.12, "-0.05 - d / 2 + 0.0508"], "hide": ["front"], "material": "paper_white", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.012", 0.1455, 0.12], "at": [0, "(h - 0.31) - 0.0005", "-0.05 - d / 2 + 0.112"], "hide": ["top", "bottom"], "material": "shell", "levels": [0, 2]},
+  {"shape": "box", "size": [0.11, 0.1455, "d - 0.265"], "at": ["w / 2 - 0.061", "(h - 0.31) - 0.0005", "-0.05 + 0.0585"], "hide": ["top", "bottom", "back"], "material": "shell", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.125", 0.004, "d - 0.26"], "at": [-0.056, "(h - 0.31)", "-0.05 + 0.0585"], "hide": ["bottom"], "material": "trim", "levels": [0, 2]},
+  {"shape": "box", "size": [0.21, 0.0009, 0.297], "at": [-0.06, "(h - 0.31) + 0.004 + 0.0012 * i", "-0.05 + 0.05"], "turn": [0, "90 + 5 * (i - 1)", 0], "count": 3, "material": "paper_white", "levels": [0, 1], "when": "paper"},
+  {"shape": "box", "size": [0.075, 0.0005, 0.07], "at": ["(-0.06) + (0.035)", "(h - 0.31) + 0.0084", "(-0.05 + 0.06) + (0.055)"], "hide": ["bottom", "left", "right", "front", "back"], "when": "(0) && (paper)", "material": ["print_sun"], "levels": [0, 0]},
+  {"shape": "box", "size": ["w", 0.06, "d - 0.1"], "at": [0, "(h - 0.165)", "-0.05"], "round": 0.005, "material": "shell", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.06", 0.0012, "d - 0.17"], "at": [0, "h - 0.1052", "-0.05"], "hide": ["bottom"], "material": "black_glass", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.004", 0.03, "d - 0.11"], "at": [0, "h - 0.1035", "-0.05"], "round": 0.005, "moves": "lid", "material": "shell", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.06", 0.0008, "d - 0.17"], "at": [0, "h - 0.1042", "-0.05"], "hide": ["top"], "moves": "lid", "material": "paper_white", "levels": [0, 0]},
+  {"shape": "prism", "size": ["d - 0.2"], "points": [["-w / 2 + 0.03", 0], ["w * 0.02", 0], ["w * 0.02", 0.03, 0.01], ["-w * 0.08", 0.066, 0.02], ["-w / 2 + 0.03", 0.066, 0.03]], "at": [0, "h - 0.0738", "-0.05 - 0.03"], "round": 0.004, "moves": "lid", "material": "shell", "levels": [0, 2], "when": "feeder"},
+  {"shape": "box", "size": ["w * 0.2", 0.003, 0.24], "at": ["-w * 0.27", "h - 0.0082", "-0.05 - 0.03"], "hide": ["bottom"], "moves": "lid", "material": "trim", "levels": [0, 0], "when": "feeder"},
+  {"shape": "sheet", "size": [0.004], "points": [["w * 0.0", 0.036, 0.13], ["w / 2 - 0.02", 0.071, 0.13], ["w / 2 - 0.02", 0.071, -0.13], ["w * 0.0", 0.036, -0.13]], "at": [0, "h - 0.0738", "-0.05 - 0.03"], "flat": true, "moves": "lid", "material": "trim", "levels": [0, 2], "when": "feeder"},
+  {"shape": "sheet", "size": [0.004], "points": [["w * 0.02", 0.0415, 0.105], ["w / 2 - 0.06", 0.071, 0.105], ["w / 2 - 0.06", 0.071, -0.105], ["w * 0.02", 0.0415, -0.105]], "at": [0, "h - 0.0738", "-0.05 - 0.03"], "flat": true, "moves": "lid", "material": "paper_white", "levels": [0, 1], "when": "feeder"},
+  {"shape": "box", "size": [0.07, 0.028, 0.08], "at": ["w * 0.18", "h - 0.187", "d / 2 - 0.1"], "round": 0.004, "material": "trim", "levels": [0, 1]},
+  {"shape": "box", "size": [0.27, 0.15, 0.018], "at": ["w * 0.18", "(h - 0.147) + (((-0.03) + ((0.15) / 2)) * cos(52)) + ((-0.009) * sin(52)) + (-((0.15) / 2))", "(d / 2 - 0.045) + (-((-0.03) + ((0.15) / 2)) * sin(52)) + ((-0.009) * cos(52))"], "round": 0.005, "material": "trim", "levels": [0, 2], "turn": ["(-(52))", 0, 0]},
+  {"shape": "box", "size": [0.19, 0.12, 0.0012], "at": ["w * 0.18 - 0.03", "(h - 0.147) + (((-0.015) + ((0.12) / 2)) * cos(52)) + ((0) * sin(52)) + (-((0.12) / 2))", "(d / 2 - 0.045) + (-((-0.015) + ((0.12) / 2)) * sin(52)) + ((0) * cos(52))"], "hide": ["back"], "material": "screen_dark", "levels": [0, 2], "turn": ["(-(52))", 0, 0]},
+  {"shape": "box", "size": ["(0.18) * 0.94", "(0.11) * 0.13", 0.0006], "at": ["(w * 0.18 - 0.03) + ((0.18) * (0))", "(h - 0.147) + ((((0.045) + ((0.11) * (0.4)) + (-(0.11) * (0.13) / 2)) + (((0.11) * 0.13) / 2)) * cos(52)) + (((0.0012) + (0.0003)) * sin(52)) + (-(((0.11) * 0.13) / 2))", "(d / 2 - 0.045) + (-(((0.045) + ((0.11) * (0.4)) + (-(0.11) * (0.13) / 2)) + (((0.11) * 0.13) / 2)) * sin(52)) + (((0.0012) + (0.0003)) * cos(52))"], "hide": ["back", "left", "right", "top", "bottom"], "when": "lit", "material": "screen_blue", "levels": [0, 2], "turn": ["(-(52))", 0, 0]},
+  {"shape": "box", "size": ["(0.18) * 0.42", "(0.11) * 0.24", 0.0006], "at": ["(w * 0.18 - 0.03) + ((0.18) * ((i % 2 - 0.5) * 0.47))", "(h - 0.147) + ((((0.045) + ((0.11) * (0.17 - 0.29 * floor(i / 2))) + (-(0.11) * (0.24) / 2)) + (((0.11) * 0.24) / 2)) * cos(52)) + (((0.0012) + (0.0003)) * sin(52)) + (-(((0.11) * 0.24) / 2))", "(d / 2 - 0.045) + (-(((0.045) + ((0.11) * (0.17 - 0.29 * floor(i / 2))) + (-(0.11) * (0.24) / 2)) + (((0.11) * 0.24) / 2)) * sin(52)) + (((0.0012) + (0.0003)) * cos(52))"], "hide": ["back", "left", "right", "top", "bottom"], "when": "lit", "count": 6, "material": ["screen_white", "screen_green", "screen_orange", "screen_white", "screen_white", "screen_blue"], "levels": [0, 2], "turn": ["(-(52))", 0, 0]},
+  {"shape": "box", "size": [0.03, 0.014, 0.002], "at": ["w * 0.18 + 0.1", "(h - 0.147) + (((0.02 + 0.025 * i) + ((0.014) / 2)) * cos(52)) + ((0) * sin(52)) + (-((0.014) / 2))", "(d / 2 - 0.045) + (-((0.02 + 0.025 * i) + ((0.014) / 2)) * sin(52)) + ((0) * cos(52))"], "count": 3, "round": 0.0008, "material": ["led_green", "plastic_grey", "plastic_grey"], "levels": [0, 0], "turn": ["(-(52))", 0, 0]}
+ ],
+ "moving": [
+  {"id": "lid", "name": {"pt": "Tampa do vidro", "en": "Scanner lid"}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, "h - 0.1", "-0.05 - d / 2 + 0.06"], "open": -65, "seconds": 1},
+  {"id": "tray", "name": {"pt": "Gavetas de papel", "en": "Paper trays"}, "kind": "slide", "axis": [0, 0, 1], "each": "trays", "open": "d * 0.55", "seconds": 0.8},
+  {"id": "front", "name": {"pt": "Porta do toner", "en": "Toner door"}, "kind": "hinge", "axis": [0, 1, 0], "at": ["-w / 2 + 0.003", 0, "-0.05 + d / 2 - 0.05"], "open": -105, "seconds": 0.8}
+ ],
+ "anchors": [
+  {"id": "use", "kind": "stand", "at": [0, 0, "d / 2 + 0.35"], "face": 180},
+  {"id": "panel", "kind": "hand", "at": ["w * 0.18", "h - 0.09", "d / 2"], "face": 180},
+  {"id": "plug", "kind": "power", "at": [0, "0.3", "-d / 2 + 0.01"], "face": 0}
+ ],
+ "facts": [
+  {"id": "trays_", "name": {"pt": "Gavetas de papel", "en": "Paper trays"}, "is": "trays", "unit": "count"},
+  {"id": "sheets", "name": {"pt": "Folhas", "en": "Sheets"}, "is": "trays * 500", "unit": "count"}
+ ]
+}

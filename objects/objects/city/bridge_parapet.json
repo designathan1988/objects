@@ -1,0 +1,57 @@
+{
+ "id": "bridge_parapet",
+ "name": {"pt": "Guarda-roda", "en": "Bridge parapet"},
+ "group": "city.bridges",
+ "place": "run",
+ "source": "Medidas de mercado: guarda-roda de concreto de 28 cm de altura e 40 cm de largura, guarda-corpo vazado de 80 a 90 cm com pilaretes a cada 1,00 a 2,00 m, barreira tipo New Jersey de 81 cm, tubos de aço de 10 cm sobre pilaretes; ABNT NBR 14718 pede 1,10 m onde passa pedestre",
+ "box": ["len", "h", "0.42"],
+ "over": 0.05,
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.75, "max": 1.4, "step": 0.001, "default": 0.95, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "form", "name": {"pt": "Tipo", "en": "Kind"}, "type": "choice", "default": "open", "options": [{"id": "open", "name": {"pt": "Concreto vazado", "en": "Open concrete"}}, {"id": "jersey", "name": {"pt": "New Jersey com tubo", "en": "Jersey with a tube"}}, {"id": "steel", "name": {"pt": "Tubos de aço", "en": "Steel tubes"}}]},
+  {"id": "bay", "name": {"pt": "Distância entre pilaretes", "en": "Post spacing"}, "type": "length", "unit": "m", "min": 0.8, "max": 2.5, "step": 0.05, "default": 1.5},
+  {"id": "eyes", "name": {"pt": "Refletivos", "en": "Reflectors"}, "type": "switch", "default": true},
+  {"id": "stone", "name": {"pt": "Concreto", "en": "Concrete"}, "type": "material", "kinds": ["stone"], "default": "concrete_fair"},
+  {"id": "steel", "name": {"pt": "Tubos e suportes", "en": "Tubes and brackets"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised", "when": "form > 0"}
+ ],
+ "let": [
+  {"id": "nb", "is": "max(1, round(len / bay))"},
+  {"id": "nt", "is": "max(2, round((h - 0.3) / 0.28))"},
+  {"id": "hj", "is": "h - 0.2"},
+  {"id": "ne_", "is": "max(1, round(len / 3))"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": ["len"], "points": [[-0.2, 0], [0.2, 0], [0.18, 0.28, 0.015], [-0.18, 0.28, 0.015]], "at": [0, 0, 0], "turn": [0, -90, 0], "joined": true, "material": "stone", "levels": [0, 2], "when": "form != 1"},
+  {"shape": "box", "size": [0.26, "h - 0.45", 0.24], "at": ["-len / 2 + len / nb * (i + 1)", 0.28, 0], "count": "nb - 1", "round": 0.015, "joined": true, "hide": ["bottom"], "material": "stone", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": ["len", 0.17, 0.3], "at": [0, "h - 0.17", 0], "round": 0.015, "hide": ["left", "right"], "joined": true, "material": "stone", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": ["len", 0.1, 0.16], "at": [0, "0.28 + (h - 0.45) * 0.45", 0], "when": "(h > 0.85) && (form == 0)", "round": 0.01, "hide": ["left", "right"], "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "prism", "size": ["len"], "points": [[-0.21, 0], [0.21, 0], [0.21, 0.07], [0.1, "hj * 0.42"], [0.075, "hj", 0.015], [-0.075, "hj", 0.015], [-0.1, "hj * 0.42"], [-0.21, 0.07]], "at": [0, 0, 0], "turn": [0, -90, 0], "joined": true, "material": "stone", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "tube", "path": [["-len / 2", 0, 0], ["len / 2", 0, 0]], "at": [0, "h - 0.045", 0], "radius": 0.045, "material": "steel", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": [0.012, "h - hj - 0.07", 0.1], "at": ["-len / 2 + len / nb * (i + 0.5)", "hj", 0], "count": "nb", "material": "steel", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "box", "size": [0.16, 0.014, 0.12], "at": ["-len / 2 + len / nb * (i + 0.5)", "hj - 0.002", 0], "count": "nb", "material": "steel", "levels": [0, 0], "when": "form == 1"},
+  {"shape": "box", "size": [0.02, "h - 0.3", 0.15], "at": ["-len / 2 + len / nb * (i + 1)", 0.28, 0], "count": "nb - 1", "round": 0.003, "material": "steel", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "box", "size": [0.24, 0.02, 0.24], "at": ["-len / 2 + len / nb * (i + 1)", 0.28, 0], "count": "nb - 1", "material": "steel", "levels": [0, 1], "when": "form == 2"},
+  {"shape": "tube", "path": [["-len / 2", 0, 0], ["len / 2", 0, 0]], "at": [0, "h - 0.045 - (h - 0.42) / nt * i", 0.09], "radius": 0.045, "count": "nt", "material": "steel", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "cyl", "size": [0.012, 0.024, 0.012], "at": ["-len / 2 + len / nb * (floor(i / 4) + 1) + (i % 2 * 2 - 1) * 0.085", 0.3, "(floor(i / 2) % 2 * 2 - 1) * 0.085"], "count": "(nb - 1) * 4", "material": "bar_steel", "levels": [0, 0], "when": "form == 2"},
+  {"shape": "box", "size": [0.1, 0.06, 0.012], "at": ["-len / 2 + len / ne_ * (floor(i / 2) + 0.5)", "form == 1 ? hj * 0.72 : 0.12", "(i % 2 == 0 ? -1 : 1) * (form == 1 ? 0.0885 + 0.004 : 0.198)"], "count": "eyes ? 2 * ne_ : 0", "pick": "i % 2", "material": ["safety_yellow", "safety_red"], "levels": [0, 1]}
+ ],
+ "corner": [
+  {"shape": "prism", "size": [0.28], "points": [[0, 0], [0, "-(0.2)"], ["(0.2) * tan(min(abs(turn), 150) / 2)", "-(0.2)"], ["(0.2) * sin(min(abs(turn), 150))", "-(0.2) * cos(min(abs(turn), 150))"]], "at": [0, "(0.28) / 2", 0], "turn": [-90, 0, 0], "when": "(turn > 0.5) && (form != 1)", "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.28], "points": [[0, 0], ["(0.2) * sin(min(abs(turn), 150))", "(0.2) * cos(min(abs(turn), 150))"], ["(0.2) * tan(min(abs(turn), 150) / 2)", 0.2], [0, 0.2]], "at": [0, "(0.28) / 2", 0], "turn": [-90, 0, 0], "when": "(turn < -0.5) && (form != 1)", "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": [0.26, "h - 0.45", 0.24], "at": ["0", 0.28, 0], "round": 0.015, "joined": true, "hide": ["bottom"], "turn": [0, "turn / 2", 0], "material": "stone", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "prism", "size": [0.17], "points": [[0, 0], [0, "-(0.15)"], ["(0.15) * tan(min(abs(turn), 150) / 2)", "-(0.15)"], ["(0.15) * sin(min(abs(turn), 150))", "-(0.15) * cos(min(abs(turn), 150))"]], "at": [0, "h - 0.17 + (0.17) / 2", 0], "turn": [-90, 0, 0], "when": "(turn > 0.5) && (form == 0)", "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.17], "points": [[0, 0], ["(0.15) * sin(min(abs(turn), 150))", "(0.15) * cos(min(abs(turn), 150))"], ["(0.15) * tan(min(abs(turn), 150) / 2)", 0.15], [0, 0.15]], "at": [0, "h - 0.17 + (0.17) / 2", 0], "turn": [-90, 0, 0], "when": "(turn < -0.5) && (form == 0)", "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": [0.3, "h + 0.02", 0.3], "at": [0, 0, 0], "turn": [0, "turn / 2", 0], "round": 0.02, "when": "(abs(turn) > 20) && (form == 1)", "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "ball", "size": [0.045], "at": [0, "h - 0.045", 0], "material": "steel", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "box", "size": [0.05, "h - 0.3", 0.15], "at": [0, 0.28, 0], "turn": [0, "turn / 2", 0], "round": 0.003, "material": "steel", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "ball", "size": [0.045], "at": [0, "h - 0.045 - (h - 0.42) / nt * i", 0.09], "count": "nt", "material": "steel", "levels": [0, 1], "when": "form == 2"}
+ ],
+ "end": [
+  {"shape": "box", "size": [0.42, "h + 0.04", 0.42], "at": [-0.19, 0, 0], "round": 0.02, "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": [0.012, 0.3, 0.2], "at": [0.0255, "h * 0.45", 0], "when": "eyes", "material": "safety_yellow", "levels": [0, 1]}
+ ],
+ "facts": [
+  {"id": "posts", "name": {"pt": "Pilaretes no trecho", "en": "Posts in the run"}, "is": "nb + 1", "unit": "count", "when": "form != 1"}
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "id": "signal_cabinet",
+ "name": {"pt": "Armário de sinalização", "en": "Signalling cabinet"},
+ "group": "city.rail",
+ "place": "ground",
+ "source": "Medidas de mercado: armário de chapa de 1,20 a 2,00 m de altura por 50 a 60 cm de profundidade, módulos de 60 a 90 cm, base de concreto de 20 cm, telhado com beiral, venezianas de ventilação, prateleiras de relés com luzes, bornes e canaletas dentro",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 0.9},
+ "over": 0.1,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.8, "max": 4, "step": 0.001, "default": 1.6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.3, "max": 2.2, "step": 0.001, "default": 1.7, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.45, "max": 0.8, "step": 0.001, "default": 0.55, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "pull", "name": {"pt": "Puxador", "en": "Handle"}, "type": "choice", "default": "bar", "options": [{"id": "bar", "name": {"pt": "Barra", "en": "Bar"}}, {"id": "knob", "name": {"pt": "Botão", "en": "Knob"}}, {"id": "cut", "name": {"pt": "Cava", "en": "Finger pull"}}, {"id": "none", "name": {"pt": "Sem (toque)", "en": "None (push)"}}]},
+  {"id": "fan", "name": {"pt": "Ventiladores no teto", "en": "Roof fans"}, "type": "switch", "default": true},
+  {"id": "lit", "name": {"pt": "Luzes dos relés", "en": "Relay lights"}, "type": "switch", "default": true},
+  {"id": "body", "name": {"pt": "Gabinete", "en": "Cabinet"}, "type": "material", "kinds": ["metal", "paint"], "default": "alu_natural"},
+  {"id": "stone", "name": {"pt": "Base", "en": "Plinth"}, "type": "material", "kinds": ["stone"], "default": "concrete_fair"}
+ ],
+ "let": [
+  {"id": "nm", "is": "max(1, round((w - 0.06) / 0.8))"},
+  {"id": "mw", "is": "(w - 0.06) / nm"},
+  {"id": "ns", "is": "max(2, floor((h - 0.75) / 0.24))"},
+  {"id": "sh", "is": "(h - 0.62) / ns"},
+  {"id": "ys0", "is": "0.4"},
+  {"id": "nr", "is": "max(4, floor((mw - 0.04) / 0.11))"},
+  {"id": "rw", "is": "(mw - 0.04) / nr"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", 0.2, "d"], "at": [0, 0, 0], "round": 0.012, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.06", 0.06, "d - 0.08"], "at": [0, 0.2, 0], "hide": ["top", "bottom"], "material": "graphite", "levels": [0, 1]},
+  {"shape": "box", "size": ["0.02", "(h - 0.36) - (0)", "d - 0.082"], "at": ["((i == 0 ? -1 : 1) * ((w - 0.06) - 0.02) / 2)", "(0.25) + ((0))", 0], "count": 2, "round": 0.001, "grain": "y", "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["((w - 0.06) - 2 * 0.02)", "0.02", "(d - 0.082) - 0.001"], "at": [0, "(0.25) + (i == 0 ? (0) : (h - 0.36) - 0.02)", 0], "count": 2, "hide": ["left", "right"], "grain": "x", "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["0.02", "(h - 0.36) - (0) - 2 * 0.02", "(d - 0.082) - 0.012"], "at": ["(-((w - 0.06) - 2 * 0.02) / 2 + (((w - 0.06) - 2 * 0.02) / (nm)) * (i + 1))", "(0.25) + ((0)) + (0.02)", "(0.0005)"], "count": "(nm) - 1", "hide": ["top", "bottom"], "grain": "y", "material": "body", "levels": [0, 0]},
+  {"shape": "box", "size": ["(((w - 0.06) - 2 * 0.02) / (nm)) - 0.02", "0.016", "(d - 0.082) - 0.03"], "at": ["(-((w - 0.06) - 2 * 0.02) / 2 + (((w - 0.06) - 2 * 0.02) / (nm)) * (i % (nm) + 0.5))", "(0.25) + ((0)) + (((h - 0.36) - (0)) * (floor(i / (nm)) + 1) / ((0) + 1))", "(-0.008)"], "count": "(0) * (nm)", "hide": ["left", "right"], "grain": "x", "material": "body", "levels": [0, 0]},
+  {"shape": "box", "size": ["((w - 0.06) - 2 * 0.02)", "(h - 0.36) - (0) - 2 * 0.02", "0.006"], "at": [0, "(0.25) + ((0)) + (0.02)", "(-(d - 0.082) / 2 + 0.004)"], "hide": ["left", "right", "top", "bottom"], "grain": "y", "material": "body", "levels": [0, 0]},
+  {"shape": "prism", "size": ["w + 0.02"], "points": [["-d / 2 - 0.01", 0], ["d / 2 + 0.01", 0], ["d / 2 + 0.01", 0.02], ["-d / 2 - 0.01", 0.08]], "at": [0, "h - 0.11", 0], "turn": [0, -90, 0], "round": 0.004, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["((w - 0.06) / (nm)) - 0.003", "(h - 0.385) - 0.003", "0.022"], "at": ["(-(w - 0.06) / 2 + ((w - 0.06) / (nm)) * (k + 0.5))", "(0.27) + (0.0015)", "(d / 2 - 0.041) + (0.022 / 2)"], "count": "nm", "round": 0.0015, "grain": "y", "moves": "door", "material": "body", "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "k", "is": "i"}], "path": [[0, "-(0.14) / 2", 0], [0, "-(0.14) / 2", 0.028], [0, "(0.14) / 2", 0.028], [0, "(0.14) / 2", 0]], "at": ["(-(w - 0.06) / 2 + ((w - 0.06) / (nm)) * (k + 0.5) + (((nm) == 1 || k % 2 == 0) ? 1 : -1) * (((w - 0.06) / (nm)) / 2 - 0.035))", "(0.27) + (0.14)", "(d / 2 - 0.041) + (0.022)"], "radius": 0.0045, "section": "square", "count": "nm", "when": "pull == 0", "moves": "door", "material": "bar_steel", "levels": [0, 0]},
+  {"shape": "lathe", "let": [{"id": "k", "is": "i"}], "points": [[0, 0], [0.006, 0], [0.006, 0.012], [0.014, 0.018], [0.014, 0.026], [0, 0.028]], "at": ["(-(w - 0.06) / 2 + ((w - 0.06) / (nm)) * (k + 0.5) + (((nm) == 1 || k % 2 == 0) ? 1 : -1) * (((w - 0.06) / (nm)) / 2 - 0.035))", "(0.27) + (0.14)", "(d / 2 - 0.041) + (0.022)"], "count": "nm", "when": "pull == 1", "turn": [90, 0, 0], "moves": "door", "material": "bar_steel", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["0.012", "0.14", "0.0012"], "at": ["(-(w - 0.06) / 2 + ((w - 0.06) / (nm)) * (k + 0.5) + (((nm) == 1 || k % 2 == 0) ? 1 : -1) * (((w - 0.06) / (nm)) / 2 - 0.035))", "((0.27) + (0.14)) + (-(0.14) / 2)", "((d / 2 - 0.041) + (0.022)) + (0.0003)"], "count": "nm", "when": "pull == 2", "moves": "door", "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "mx", "is": "-w / 2 + 0.03 + mw * (floor(i / 7) + 0.5)"}], "size": ["mw - 0.24", 0.012, 0.012], "at": ["mx", "0.42 + 0.022 * (i % 7)", "d / 2 - 0.017"], "count": "7 * nm", "moves": "door", "turn": [-28, 0, 0], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "prism", "size": [0.0025], "points": [[-0.07, 0], [0.07, 0], [0, 0.12]], "at": ["-w / 2 + 0.03 + mw * (i + 0.5)", "h - 0.5", "d / 2 - 0.0175"], "count": "nm", "moves": "door", "material": "sign_yellow", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.003], "points": [[-0.008, 0.02], [0.006, 0.05], [-0.004, 0.048], [0.008, 0.085], [-0.014, 0.044], [-0.002, 0.046]], "at": ["-w / 2 + 0.03 + mw * (i + 0.5)", "h - 0.5", "d / 2 - 0.0165"], "count": "nm", "moves": "door", "material": "sign_black", "levels": [0, 0]},
+  {"shape": "box", "size": ["mw - 0.03", 0.02, "d * 0.55"], "at": ["-w / 2 + 0.03 + mw * (floor(i / ns) + 0.5)", "ys0 + sh * (i % ns)", "-d * 0.12"], "count": "nm * ns", "material": "galvanised", "levels": [0, 0]},
+  {"shape": "box", "size": ["rw * 0.86", "sh * 0.62", "d * 0.36"], "at": ["-w / 2 + 0.03 + mw * floor(i / (ns * nr)) + 0.02 + rw * (i % nr + 0.5)", "ys0 + 0.02 + sh * (floor(i / nr) % ns)", "-d * 0.1"], "count": "nm * ns * nr", "pick": "floor(rand(i) * 4)", "round": 0.004, "material": ["plastic_grey", "plastic_white", "glass_smoke", "plastic_grey"], "levels": [0, 0]},
+  {"shape": "box", "size": [0.012, 0.012, 0.004], "at": ["-w / 2 + 0.03 + mw * floor(i / (ns * nr)) + 0.02 + rw * (i % nr + 0.35)", "ys0 + 0.02 + sh * (floor(i / nr) % ns) + sh * 0.5", "d * 0.08 + 0.001"], "count": "nm * ns * nr", "pick": "lit ? 1 + floor(rand(i * 3) * 3) : 0", "material": ["lens_green", "led_green", "led_red", "led_green"], "levels": [0, 0]},
+  {"shape": "box", "size": ["mw - 0.06", 0.05, 0.05], "at": ["-w / 2 + 0.03 + mw * (i + 0.5)", 0.32, "-d * 0.05"], "count": "nm", "material": "plastic_green", "levels": [0, 0]},
+  {"shape": "box", "size": [0.05, "h - 0.56", 0.05], "at": ["-w / 2 + 0.03 + mw * i + 0.045", 0.36, "-d / 2 + 0.09"], "count": "nm", "material": "plastic_grey", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.13, 0.05, 0.13], "at": ["-w / 2 + 0.03 + mw * (i + 0.5)", "h - 0.07", 0], "count": "nm", "round": 0.006, "material": "body", "levels": [0, 2], "when": "fan"},
+  {"shape": "cyl", "size": [0.15, 0.014, 0.15], "at": ["-w / 2 + 0.03 + mw * (i + 0.5)", "h - 0.02", 0], "count": "nm", "round": 0.004, "material": "body", "levels": [0, 2], "when": "fan"},
+  {"shape": "tube", "path": [["w / 2 - 0.14 - 0.09 * i", 0, "-d / 2 - 0.05"], ["w / 2 - 0.14 - 0.09 * i", 0.42, "-d / 2 - 0.05"], ["w / 2 - 0.14 - 0.09 * i", 0.42, "-d / 2 + 0.05"]], "at": [0, 0, 0], "radius": 0.03, "count": 2, "bend": 0.05, "material": "plastic_grey", "levels": [0, 1]},
+  {"shape": "tube", "path": [[-0.0714, 0.0492, -0.0], [-0.0822, 0.06, -0.0], [-0.1002, 0.06, -0.0], [-0.1122, 0.0468, -0.0], [-0.1122, 0.0132, -0.0], [-0.1002, 0.0, -0.0], [-0.0822, 0.0, -0.0], [-0.0714, 0.0108, -0.0]], "at": ["-w / 2 + 0.03 + mw / 2", "h - 0.62", "d / 2 - 0.0165"], "radius": 0.0039, "section": "square", "moves": "door", "material": "sign_black", "levels": [0, 0]},
+  {"shape": "tube", "path": [[-0.0198, 0.0504, -0.0], [-0.0282, 0.06, -0.0], [-0.0438, 0.06, -0.0], [-0.0534, 0.0504, -0.0], [-0.0534, 0.0396, -0.0], [-0.045, 0.0324, -0.0], [-0.027, 0.0276, -0.0], [-0.0186, 0.0204, -0.0], [-0.0186, 0.0096, -0.0], [-0.0282, 0.0, -0.0], [-0.045, 0.0, -0.0], [-0.0534, 0.0096, -0.0]], "at": ["-w / 2 + 0.03 + mw / 2", "h - 0.62", "d / 2 - 0.0165"], "radius": 0.0039, "section": "square", "moves": "door", "material": "sign_black", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0.0378, 0.0, 0.0], [0.027, 0.012, 0.0], [0.027, 0.048, 0.0], [0.0378, 0.06, 0.0], [0.0498, 0.06, 0.0], [0.0606, 0.048, 0.0], [0.0606, 0.012, 0.0], [0.0498, 0.0, 0.0], [0.0378, 0.0, 0.0]], "at": ["-w / 2 + 0.03 + mw / 2", "h - 0.62", "d / 2 - 0.0165"], "radius": 0.0039, "section": "square", "moves": "door", "material": "sign_black", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0.0798, 0.06, 0.0], [0.111, 0.06, 0.0], [0.093, 0.036, 0.0], [0.1038, 0.0348, 0.0], [0.1122, 0.0252, 0.0], [0.1122, 0.0108, 0.0], [0.1026, 0.0, 0.0], [0.0882, 0.0, 0.0], [0.0786, 0.0096, 0.0]], "at": ["-w / 2 + 0.03 + mw / 2", "h - 0.62", "d / 2 - 0.0165"], "radius": 0.0039, "section": "square", "moves": "door", "material": "sign_black", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "door", "name": {"pt": "Portas", "en": "Doors"}, "kind": "hinge", "axis": [0, 1, 0], "each": "nm", "at": ["(-(w - 0.06) / 2 + ((w - 0.06) / (nm)) * (((nm) == 1 || i % 2 == 0) ? i : i + 1))", 0, "(d / 2 - 0.041) + (0.022)"], "open": "((nm) == 1 || i % 2 == 0) ? -95 : 95", "seconds": 0.7}
+ ],
+ "lights": [
+  {"at": [0, "h - 0.25", 0.05], "lumens": 150, "kelvin": 4500, "when": "lit"}
+ ],
+ "anchors": [
+  {"id": "work", "kind": "stand", "at": [0, 0, "d / 2 + 0.6"], "face": 180},
+  {"id": "power", "kind": "power", "at": ["w / 2 - 0.14", 0.1, "-d / 2"], "face": 0}
+ ],
+ "facts": [
+  {"id": "modules", "name": {"pt": "Módulos", "en": "Modules"}, "is": "nm", "unit": "count"},
+  {"id": "relays", "name": {"pt": "Relés", "en": "Relays"}, "is": "nm * ns * nr", "unit": "count"}
+ ]
+}

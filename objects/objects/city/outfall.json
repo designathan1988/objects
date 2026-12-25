@@ -1,0 +1,78 @@
+{
+ "id": "outfall",
+ "name": {"pt": "Emissário", "en": "Outfall"},
+ "group": "city.water",
+ "place": "ground",
+ "source": "Medidas usuais: boca de lançamento com muro de testa e alas a 30 a 45 graus, tubos de concreto de 60 cm a 2 m de diâmetro, válvula de retenção tipo flap com 5 a 10 graus de folga, laje de dissipação com blocos, enrocamento de pedra de 30 a 60 cm, guarda-corpo de 1,10 m sobre o muro",
+ "box": ["w", "h + 1.14", "d"],
+ "cut": {"w": "w - 0.3", "d": "d - 0.3"},
+ "below": 1.12,
+ "over": 0.4,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 5, "max": 24, "step": 0.001, "default": 9, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do muro", "en": "Headwall height"}, "type": "length", "unit": "m", "min": 1.6, "max": 5, "step": 0.001, "default": 2.6, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 6, "max": 20, "step": 0.001, "default": 9, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "dia", "name": {"pt": "Diâmetro do tubo", "en": "Pipe diameter"}, "type": "length", "unit": "m", "min": 0.5, "max": 2.4, "step": 0.05, "default": 1.1},
+  {"id": "many", "name": {"pt": "Tubos", "en": "Pipes"}, "type": "count", "unit": "count", "min": 1, "max": 5, "step": 1, "default": 2},
+  {"id": "flap", "name": {"pt": "Válvula flap", "en": "Flap gates"}, "type": "switch", "default": true},
+  {"id": "run", "name": {"pt": "Água correndo", "en": "Running water"}, "type": "switch", "default": true},
+  {"id": "conc", "name": {"pt": "Concreto", "en": "Concrete"}, "type": "material", "kinds": ["stone", "wall", "masonry"], "default": "concrete_fair"},
+  {"id": "paint", "name": {"pt": "Válvulas", "en": "Flaps"}, "type": "material", "kinds": ["paint", "metal"], "default": "lacquer_graphite", "when": "flap"},
+  {"id": "guard", "name": {"pt": "Guarda-corpo", "en": "Guard rail"}, "type": "material", "kinds": ["paint", "metal"], "default": "galvanised"}
+ ],
+ "let": [
+  {"id": "di_", "is": "min(dia, min(w * 0.3, h * 0.62))"},
+  {"id": "nm_", "is": "clamp(floor((w - 2.3) / (di_ + 0.55)), 1, many)"},
+  {"id": "gp", "is": "max(di_ + 0.55, min(di_ + 1.1, (w - 2.3) / nm_))"},
+  {"id": "wh_", "is": "max(nm_ * gp + 0.4, 1.8)"},
+  {"id": "zw_", "is": "-d / 2 + min(2.4, d * 0.27)"},
+  {"id": "zb_", "is": "d / 2 - zw_ - 0.15"},
+  {"id": "lg_", "is": "min((w - wh_) / 2 / cos(38) - 0.15, 3.2)"},
+  {"id": "la_", "is": "min(2.6, d * 0.3)"},
+  {"id": "yp", "is": "max(0.12, min(h - di_ / 2 - 0.5, di_ / 2 - 0.25))"},
+  {"id": "yh", "is": "yp + di_ / 2 + 0.26"},
+  {"id": "nq", "is": "max(2, round(wh_ / 0.9))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w - 0.3", 0.1, "zb_"], "at": [0, -1.1, "d / 2 - zb_ / 2 - 0.15"], "hide": ["bottom", "left", "right", "front", "back"], "joined": true, "material": "sand_wet", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.3", 0.02, "zb_"], "at": [0, -0.3, "d / 2 - zb_ / 2 - 0.15"], "hide": ["bottom", "left", "right", "front", "back"], "joined": true, "material": "water_deep", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.06], "points": [["-w / 2", "-d / 2"], ["w / 2", "-d / 2"], ["w / 2", "d / 2"], ["-w / 2", "d / 2"]], "at": [0, "-0.03 + (0.06) / 2", 0], "turn": [-90, 0, 0], "holes": [[["-w / 2 + 0.15", "-d / 2 + 0.15"], ["w / 2 - 0.15", "-d / 2 + 0.15"], ["w / 2 - 0.15", "zb_ - d / 2 + 0.15"], ["-w / 2 + 0.15", "zb_ - d / 2 + 0.15"]]], "joined": true, "material": "grass", "levels": [0, 2]},
+  {"shape": "box", "size": [0.15, 1.1, "zb_ + 0.15"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.075)", -1.1, "d / 2 - zb_ / 2 - 0.08"], "count": 2, "joined": true, "hide": ["top"], "material": "soil", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.3", 1.1, 0.15], "at": [0, -1.1, "d / 2 - 0.075"], "joined": true, "hide": ["top"], "material": "soil", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "sz_", "is": "0.4 + 0.45 * rand(i + 70)"}], "size": ["sz_", "sz_ * 0.62", "sz_ * 0.8"], "at": ["i < 40 ? (i % 2 * 2 - 1) * (w / 2 - 0.35 - 0.85 * rand(i)) : (rand(i) - 0.5) * (w - 1)", "i < 40 ? -0.32 - 0.12 * rand(i + 40) + 0.15 * step(0.6, rand(i + 11)) : -0.5", "i < 40 ? d / 2 - 0.35 - (zb_ - 0.5) * (floor(i / 2) + rand(i + 9)) / 20 : d / 2 - 0.45 - 0.5 * rand(i + 3)"], "pick": "floor(rand(i + 77) * 2.99)", "count": 54, "turn": ["40 * rand(i)", "360 * rand(i + 3)", "40 * rand(i + 5)"], "round": 0.02, "taper": 0.8, "material": ["rock_grey", "rock_brown", "rock_dark"], "levels": [0, 1]},
+  {"shape": "prism", "size": [0.4], "points": [["-wh_ / 2", -1.1], ["wh_ / 2", -1.1], ["wh_ / 2", "h"], ["-wh_ / 2", "h"]], "at": [0, 0, "zw_"], "joined": true, "material": "conc", "levels": [0, 2]},
+  {"shape": "box", "size": ["wh_ + 0.12", 0.12, 0.52], "at": [0, "h", "zw_"], "round": 0.012, "material": "conc", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.3], "points": [[0, -1.1], ["lg_", -1.1], ["lg_", "h * 0.32"], ["lg_ * 0.86", "h * 0.32"], [0, "h"]], "at": ["1 * (wh_ / 2 - 0.1)", 0, "zw_"], "turn": [0, "-38", 0], "joined": true, "material": "conc", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.3], "points": [[0, -1.1], ["lg_", -1.1], ["lg_", "h * 0.32"], ["lg_ * 0.86", "h * 0.32"], [0, "h"]], "at": ["-1 * (wh_ / 2 - 0.1)", 0, "zw_"], "turn": [0, "-142", 0], "joined": true, "material": "conc", "levels": [0, 2]},
+  {"shape": "prism", "size": ["wh_ + 0.3"], "points": [["-d / 2 + 0.02", 0.02], ["zw_ - 0.2", 0.02], ["zw_ - 0.2", "h - 0.06"], ["zw_ - 1.0", "h - 0.06"]], "at": [0, 0, 0], "turn": [0, -90, 0], "joined": true, "material": "grass", "levels": [0, 2]},
+  {"shape": "box", "size": ["wh_ + 0.4", 0.2, "la_"], "at": [0, -0.62, "zw_ + 0.2 + la_ / 2"], "round": 0.015, "material": "conc", "levels": [0, 2]},
+  {"shape": "box", "size": [0.34, 0.36, 0.34], "at": ["-wh_ / 2 + 0.5 + (wh_ - 1) * (i + 0.5) / nq", -0.42, "zw_ + la_ - 0.3"], "count": "nq", "round": 0.02, "material": "conc", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["di_ / 2", 0], ["di_ / 2 + 0.12", 0], ["di_ / 2 + 0.12", 0.3], ["di_ / 2", 0.3], ["di_ / 2", 0]], "at": ["(i - (nm_ - 1) / 2) * gp", "yp", "zw_ + 0.19"], "count": "nm_", "turn": [90, 0, 0], "material": "conc", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["di_ / 2 - 0.002", 0.02, "di_ / 2 - 0.002"], "at": ["(i - (nm_ - 1) / 2) * gp", "(yp) + (-(0.02) / 2)", "zw_ + 0.22"], "turn": [90, 0, 0], "count": "nm_", "material": "well", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["di_ / 2 + 0.1", 0.05, "di_ / 2 + 0.1"], "at": ["(i - (nm_ - 1) / 2) * gp", "(yp) + (-(0.05) / 2)", "zw_ + 0.53"], "turn": [90, 0, 0], "count": "nm_", "moves": "flap", "material": "paint", "levels": [0, 2], "when": "flap"},
+  {"shape": "box", "size": [0.07, "di_ * 0.92", 0.06], "at": ["(floor(i / 2) - (nm_ - 1) / 2) * gp + (i % 2 == 0 ? -1 : 1) * di_ * 0.22", "yp - di_ * 0.46", "zw_ + 0.58"], "count": "2 * nm_", "moves": "flap", "material": "paint", "levels": [0, 1], "when": "flap"},
+  {"shape": "box", "size": ["di_ * 0.9", 0.07, 0.06], "at": ["(i - (nm_ - 1) / 2) * gp", "yp - 0.03", "zw_ + 0.582"], "count": "nm_", "moves": "flap", "material": "paint", "levels": [0, 1], "when": "flap"},
+  {"shape": "box", "size": [0.09, 0.34, 0.07], "at": ["(floor(i / 2) - (nm_ - 1) / 2) * gp + (i % 2 == 0 ? -1 : 1) * di_ * 0.22", "yp + di_ * 0.46", "zw_ + 0.58"], "count": "2 * nm_", "moves": "flap", "material": "paint", "levels": [0, 1], "when": "flap"},
+  {"shape": "cyl", "size": [0.03, "di_ * 0.62", 0.03], "at": ["(i - (nm_ - 1) / 2) * gp", "(yh) + (-(di_ * 0.62) / 2)", "zw_ + 0.58"], "turn": [0, 0, 90], "count": "nm_", "material": "steel", "levels": [0, 1], "when": "flap"},
+  {"shape": "box", "size": [0.06, 0.12, 0.42], "at": ["(floor(i / 2) - (nm_ - 1) / 2) * gp + (i % 2 == 0 ? -1 : 1) * di_ * 0.3", "yh - 0.05", "zw_ + 0.4"], "count": "2 * nm_", "material": "paint", "levels": [0, 1], "when": "flap"},
+  {"shape": "sheet", "size": [0.05], "points": [["di_ * 0.3", "yp - di_ * 0.38", "zw_ + 0.3"], ["-(di_ * 0.3)", "yp - di_ * 0.38", "zw_ + 0.3"], ["-(di_ * 0.3) * 1.05", "yp - di_ * 0.42", "zw_ + 0.56"], ["(di_ * 0.3) * 1.05", "yp - di_ * 0.42", "zw_ + 0.56"]], "at": ["(i - (nm_ - 1) / 2) * gp", 0, 0], "flat": true, "count": "nm_", "material": "water_foam", "levels": [0, 2], "when": "run"},
+  {"shape": "sheet", "size": [0.05], "points": [["di_ * 0.3", "yp - di_ * 0.42", "zw_ + 0.56"], ["-(di_ * 0.3)", "yp - di_ * 0.42", "zw_ + 0.56"], ["-(di_ * 0.3) * 1.05", "yp - di_ * 0.58", "zw_ + 0.74"], ["(di_ * 0.3) * 1.05", "yp - di_ * 0.58", "zw_ + 0.74"]], "at": ["(i - (nm_ - 1) / 2) * gp", 0, 0], "flat": true, "count": "nm_", "material": "water_foam", "levels": [0, 2], "when": "run"},
+  {"shape": "sheet", "size": [0.05], "points": [["di_ * 0.31", "yp - di_ * 0.58", "zw_ + 0.74"], ["-(di_ * 0.31)", "yp - di_ * 0.58", "zw_ + 0.74"], ["-(di_ * 0.31) * 1.05", "-0.29", "zw_ + 0.9"], ["(di_ * 0.31) * 1.05", "-0.29", "zw_ + 0.9"]], "at": ["(i - (nm_ - 1) / 2) * gp", 0, 0], "flat": true, "count": "nm_", "material": "water_foam", "levels": [0, 2], "when": "run"},
+  {"shape": "prism", "size": [0.02], "points": [["di_ * (0.36 + 0.3 * rand(i * 16 + 0)) * 1.000", "di_ * (0.36 + 0.3 * rand(i * 16 + 0)) * 0.000"], ["di_ * (0.36 + 0.3 * rand(i * 16 + 1)) * 0.924", "di_ * (0.36 + 0.3 * rand(i * 16 + 1)) * 0.383"], ["di_ * (0.36 + 0.3 * rand(i * 16 + 2)) * 0.707", "di_ * (0.36 + 0.3 * rand(i * 16 + 2)) * 0.707"], ["di_ * (0.36 + 0.3 * rand(i * 16 + 3)) * 0.383", "di_ * (0.36 + 0.3 * rand(i * 16 + 3)) * 0.924"], ["di_ * (0.36 + 0.3 * rand(i * 16 + 4)) * 0.000", "di_ * (0.36 + 0.3 * rand(i * 16 + 4)) * 1.000"], ["di_ * (0.36 + 0.3 * rand(i * 16 + 5)) * -0.383", "di_ * (0.36 + 0.3 * rand(i * 16 + 5)) * 0.924"], ["di_ * (0.36 + 0.3 * rand(i * 16 + 6)) * -0.707", "di_ * (0.36 + 0.3 * rand(i * 16 + 6)) * 0.707"], ["di_ * (0.36 + 0.3 * rand(i * 16 + 7)) * -0.924", "di_ * (0.36 + 0.3 * rand(i * 16 + 7)) * 0.383"], ["di_ * (0.36 + 0.3 * rand(i * 16 + 8)) * -1.000", "di_ * (0.36 + 0.3 * rand(i * 16 + 8)) * 0.000"], ["di_ * (0.36 + 0.3 * rand(i * 16 + 9)) * -0.924", "di_ * (0.36 + 0.3 * rand(i * 16 + 9)) * -0.383"], ["di_ * (0.36 + 0.3 * rand(i * 16 + 10)) * -0.707", "di_ * (0.36 + 0.3 * rand(i * 16 + 10)) * -0.707"], ["di_ * (0.36 + 0.3 * rand(i * 16 + 11)) * -0.383", "di_ * (0.36 + 0.3 * rand(i * 16 + 11)) * -0.924"], ["di_ * (0.36 + 0.3 * rand(i * 16 + 12)) * -0.000", "di_ * (0.36 + 0.3 * rand(i * 16 + 12)) * -1.000"], ["di_ * (0.36 + 0.3 * rand(i * 16 + 13)) * 0.383", "di_ * (0.36 + 0.3 * rand(i * 16 + 13)) * -0.924"], ["di_ * (0.36 + 0.3 * rand(i * 16 + 14)) * 0.707", "di_ * (0.36 + 0.3 * rand(i * 16 + 14)) * -0.707"], ["di_ * (0.36 + 0.3 * rand(i * 16 + 15)) * 0.924", "di_ * (0.36 + 0.3 * rand(i * 16 + 15)) * -0.383"]], "at": ["(i - (nm_ - 1) / 2) * gp", "-0.275 + (0.02) / 2", "zw_ + 1.05"], "turn": [-90, 0, 0], "count": "nm_", "material": "water_foam", "levels": [0, 1], "when": "run"},
+  {"shape": "prism", "size": [0.02], "points": [["(0.3 + 0.5 * rand(i + 60)) * 1.000", "-(-(0.12 + 0.14 * rand(i + 90)) * 0.000)"], ["(0.3 + 0.5 * rand(i + 60)) * 0.707", "-(-(0.12 + 0.14 * rand(i + 90)) * 0.707)"], ["(0.3 + 0.5 * rand(i + 60)) * 0.000", "-(-(0.12 + 0.14 * rand(i + 90)) * 1.000)"], ["(0.3 + 0.5 * rand(i + 60)) * -0.707", "-(-(0.12 + 0.14 * rand(i + 90)) * 0.707)"], ["(0.3 + 0.5 * rand(i + 60)) * -1.000", "-(-(0.12 + 0.14 * rand(i + 90)) * 0.000)"], ["(0.3 + 0.5 * rand(i + 60)) * -0.707", "-(-(0.12 + 0.14 * rand(i + 90)) * -0.707)"], ["(0.3 + 0.5 * rand(i + 60)) * -0.000", "-(-(0.12 + 0.14 * rand(i + 90)) * -1.000)"], ["(0.3 + 0.5 * rand(i + 60)) * 0.707", "-(-(0.12 + 0.14 * rand(i + 90)) * -0.707)"]], "at": ["(rand(i) - 0.5) * wh_ * 0.9", "-0.278 + (0.02) / 2", "zw_ + 1.7 + (d / 2 - zw_ - 2.6) * rand(i + 20)"], "turn": [-90, 0, 0], "count": 9, "material": "film_milky", "levels": [0, 1], "when": "run"},
+  {"shape": "box", "size": [0.04, "1.09 + 0", 0.04], "at": ["lerp(-wh_ / 2 + 0.05, wh_ / 2 - 0.05, i / (max(2, round(wh_ / 1.5))))", "(h + 0.12 - 0.08) + (-(0))", "lerp(zw_, zw_, i / (max(2, round(wh_ / 1.5))))"], "count": "(max(2, round(wh_ / 1.5))) + 1", "hide": ["top", "bottom"], "material": "guard", "levels": [0, 1]},
+  {"shape": "tube", "path": [["-wh_ / 2 + 0.05", "(h + 0.12 - 0.08) + (1.1)", "zw_"], ["wh_ / 2 - 0.05", "(h + 0.12 - 0.08) + (1.1)", "zw_"]], "at": [0, 0, 0], "radius": 0.022, "material": "guard", "levels": [0, 2]},
+  {"shape": "tube", "path": [["-wh_ / 2 + 0.05", "(h + 0.12 - 0.08) + (0.65)", "zw_"], ["wh_ / 2 - 0.05", "(h + 0.12 - 0.08) + (0.65)", "zw_"]], "at": [0, 0, 0], "radius": 0.015, "section": "square", "material": "guard", "levels": [0, 2]},
+  {"shape": "box", "size": [0.04, "h + 0.6", 0.2], "at": ["wh_ / 2 - 0.3", -0.5, "zw_ + 0.225"], "material": "sign_yellow", "levels": [0, 1]}
+ ],
+ "moving": [
+  {"id": "flap", "name": {"pt": "Válvulas", "en": "Flaps"}, "say": {"pt": ["Abrir com a água", "Fechar"], "en": ["Open with the water", "Close"]}, "kind": "hinge", "axis": [1, 0, 0], "each": "flap ? nm_ : 0", "at": ["(i - (nm_ - 1) / 2) * gp", "yh", "zw_ + 0.58"], "open": -48, "seconds": 2}
+ ],
+ "anchors": [
+  {"id": "top", "kind": "walk", "at": [0, "h", "zw_ - 0.6"], "face": 0}
+ ],
+ "facts": [
+  {"id": "flow", "name": {"pt": "Vazão a 2 m/s (m³/s)", "en": "Flow at 2 m/s (m³/s)"}, "is": "round(nm_ * 3.1416 * di_ * di_ / 4 * 2 * 10) / 10", "unit": "count"}
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "id": "cell_toilet",
+ "name": {"pt": "Vaso de cela", "en": "Cell toilet"},
+ "group": "interior.security_transit",
+ "place": "floor",
+ "source": "Medidas de mercado: conjunto de aço inox antivandalismo com vaso e lavatório, 38 a 50 cm de largura, 60 a 75 cm de fundo, vaso a 38-42 cm, lavatório a 85-95 cm, chapa de 2 mm, botões pneumáticos, sem parafusos aparentes",
+ "box": ["w", "hh", "d"],
+ "clear": {"front": 0.6},
+ "against": "inside",
+ "over": 0.1,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.4, "max": 0.75, "step": 0.001, "default": 0.46, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.6, "max": 0.85, "step": 0.001, "default": 0.7, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.85, "max": 1.15, "step": 0.001, "default": 1.0, "handle": {"axis": "y", "still": "floor"}, "when": "basin"},
+  {"id": "basin", "name": {"pt": "Lavatório em cima", "en": "Basin on top"}, "type": "switch", "default": true},
+  {"id": "roll", "name": {"pt": "Porta-papel embutido", "en": "Paper recess"}, "type": "switch", "default": true, "when": "basin"},
+  {"id": "metal", "name": {"pt": "Inox", "en": "Stainless steel"}, "type": "material", "kinds": ["metal"], "default": "inox"}
+ ],
+ "let": [
+  {"id": "hh", "is": "basin ? h : 0.62"},
+  {"id": "dp", "is": "0.24"},
+  {"id": "zw", "is": "-d / 2 + dp / 2"},
+  {"id": "zc", "is": "0"},
+  {"id": "zp", "is": "zw + dp / 2 - 0.004"},
+  {"id": "zn", "is": "d / 2"},
+  {"id": "pw", "is": "clamp(w * 0.82, 0.35, 0.42)"},
+  {"id": "rb", "is": "min(0.155, min(w / 2 - 0.05, 0.095))"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": [0.3], "points": [["-pw / 2 + 0.05", "-(zp - zc)"], ["(pw / 2 - 0.05) * -1.0000", "-(zn - pw / 2) - (pw / 2 - 0.07) * 0.0000"], ["(pw / 2 - 0.05) * -0.9659", "-(zn - pw / 2) - (pw / 2 - 0.07) * 0.2588"], ["(pw / 2 - 0.05) * -0.8660", "-(zn - pw / 2) - (pw / 2 - 0.07) * 0.5000"], ["(pw / 2 - 0.05) * -0.7071", "-(zn - pw / 2) - (pw / 2 - 0.07) * 0.7071"], ["(pw / 2 - 0.05) * -0.5000", "-(zn - pw / 2) - (pw / 2 - 0.07) * 0.8660"], ["(pw / 2 - 0.05) * -0.2588", "-(zn - pw / 2) - (pw / 2 - 0.07) * 0.9659"], ["(pw / 2 - 0.05) * 0.0000", "-(zn - pw / 2) - (pw / 2 - 0.07) * 1.0000"], ["(pw / 2 - 0.05) * 0.2588", "-(zn - pw / 2) - (pw / 2 - 0.07) * 0.9659"], ["(pw / 2 - 0.05) * 0.5000", "-(zn - pw / 2) - (pw / 2 - 0.07) * 0.8660"], ["(pw / 2 - 0.05) * 0.7071", "-(zn - pw / 2) - (pw / 2 - 0.07) * 0.7071"], ["(pw / 2 - 0.05) * 0.8660", "-(zn - pw / 2) - (pw / 2 - 0.07) * 0.5000"], ["(pw / 2 - 0.05) * 0.9659", "-(zn - pw / 2) - (pw / 2 - 0.07) * 0.2588"], ["(pw / 2 - 0.05) * 1.0000", "-(zn - pw / 2) - (pw / 2 - 0.07) * 0.0000"], ["pw / 2 - 0.05", "-(zp - zc)"]], "at": [0, 0.15, "zc"], "turn": [-90, 0, 0], "material": "metal", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.1], "points": [["-pw / 2", "-(zp - zc)"], ["pw / 2 * -1.0000", "-(zn - pw / 2) - pw / 2 * 0.0000"], ["pw / 2 * -0.9659", "-(zn - pw / 2) - pw / 2 * 0.2588"], ["pw / 2 * -0.8660", "-(zn - pw / 2) - pw / 2 * 0.5000"], ["pw / 2 * -0.7071", "-(zn - pw / 2) - pw / 2 * 0.7071"], ["pw / 2 * -0.5000", "-(zn - pw / 2) - pw / 2 * 0.8660"], ["pw / 2 * -0.2588", "-(zn - pw / 2) - pw / 2 * 0.9659"], ["pw / 2 * 0.0000", "-(zn - pw / 2) - pw / 2 * 1.0000"], ["pw / 2 * 0.2588", "-(zn - pw / 2) - pw / 2 * 0.9659"], ["pw / 2 * 0.5000", "-(zn - pw / 2) - pw / 2 * 0.8660"], ["pw / 2 * 0.7071", "-(zn - pw / 2) - pw / 2 * 0.7071"], ["pw / 2 * 0.8660", "-(zn - pw / 2) - pw / 2 * 0.5000"], ["pw / 2 * 0.9659", "-(zn - pw / 2) - pw / 2 * 0.2588"], ["pw / 2 * 1.0000", "-(zn - pw / 2) - pw / 2 * 0.0000"], ["pw / 2", "-(zp - zc)"]], "at": [0, 0.349, "zc"], "turn": [-90, 0, 0], "round": 0.008, "holes": [[["0.1125", "-(zn - pw / 2) + 0.03 + 0.0000"], ["0.1039", "-(zn - pw / 2) + 0.03 + 0.0431"], ["0.0795", "-(zn - pw / 2) + 0.03 + 0.0795"], ["0.0431", "-(zn - pw / 2) + 0.03 + 0.1039"], ["0.0000", "-(zn - pw / 2) + 0.03 + 0.1125"], ["-0.0431", "-(zn - pw / 2) + 0.03 + 0.1039"], ["-0.0795", "-(zn - pw / 2) + 0.03 + 0.0795"], ["-0.1039", "-(zn - pw / 2) + 0.03 + 0.0431"], ["-0.1125", "-(zn - pw / 2) + 0.03 + 0.0000"], ["-0.1039", "-(zn - pw / 2) + 0.03 + -0.0431"], ["-0.0795", "-(zn - pw / 2) + 0.03 + -0.0795"], ["-0.0431", "-(zn - pw / 2) + 0.03 + -0.1039"], ["-0.0000", "-(zn - pw / 2) + 0.03 + -0.1125"], ["0.0431", "-(zn - pw / 2) + 0.03 + -0.1039"], ["0.0795", "-(zn - pw / 2) + 0.03 + -0.0795"], ["0.1039", "-(zn - pw / 2) + 0.03 + -0.0431"]]], "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["pw * 0.94", 0.1, "zn - zp - 0.02"], "at": [0, 0.299, "(zn + zp) / 2 - 0.01"], "material": "metal", "levels": [2, 2]},
+  {"shape": "lathe", "points": [[0.112, 0], [0.105, -0.05], [0.07, -0.13], [0, -0.15]], "at": [0, 0.398, "zc + zn - pw / 2 - 0.03"], "material": "inox_dark", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.085, 0.002, 0.085], "at": [0, 0.29, "zc + zn - pw / 2 - 0.03"], "material": "water", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.112, 0.002, 0.112], "at": [0, 0.372, "zc + zn - pw / 2 - 0.03"], "material": "inox_dark", "levels": [1, 2]},
+  {"shape": "box", "size": ["w", "hh", "dp"], "at": [0, 0, "zw"], "round": 0.008, "material": "metal", "levels": [0, 2], "when": "!basin"},
+  {"shape": "box", "size": ["w", "hh - 0.03", 0.012], "at": [0, 0, "zw + dp / 2 - 0.006"], "round": 0.003, "material": "metal", "levels": [0, 2], "when": "basin"},
+  {"shape": "box", "size": [0.012, "hh - 0.03", "dp - 0.012"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.006)", 0, "zw - 0.006"], "count": 2, "hide": ["front"], "material": "metal", "levels": [0, 2], "when": "basin"},
+  {"shape": "box", "size": ["w", 0.09, 0.02], "at": [0, "hh - 0.0005", "-d / 2 + 0.01"], "round": 0.003, "material": "metal", "levels": [0, 2], "when": "basin"},
+  {"shape": "prism", "size": [0.03], "points": [["-w / 2", "-dp / 2", 0.02], ["w / 2", "-dp / 2", 0.02], ["w / 2", "dp / 2"], ["-w / 2", "dp / 2"]], "at": [0, "hh - 0.03 + (0.03) / 2", "zw"], "turn": [-90, 0, 0], "round": 0.005, "holes": [[["rb * 1.0000", "-0.015 + rb * 0.0000"], ["rb * 0.9511", "-0.015 + rb * 0.3090"], ["rb * 0.8090", "-0.015 + rb * 0.5878"], ["rb * 0.5878", "-0.015 + rb * 0.8090"], ["rb * 0.3090", "-0.015 + rb * 0.9511"], ["rb * 0.0000", "-0.015 + rb * 1.0000"], ["rb * -0.3090", "-0.015 + rb * 0.9511"], ["rb * -0.5878", "-0.015 + rb * 0.8090"], ["rb * -0.8090", "-0.015 + rb * 0.5878"], ["rb * -0.9511", "-0.015 + rb * 0.3090"], ["rb * -1.0000", "-0.015 + rb * 0.0000"], ["rb * -0.9511", "-0.015 + rb * -0.3090"], ["rb * -0.8090", "-0.015 + rb * -0.5878"], ["rb * -0.5878", "-0.015 + rb * -0.8090"], ["rb * -0.3090", "-0.015 + rb * -0.9511"], ["rb * -0.0000", "-0.015 + rb * -1.0000"], ["rb * 0.3090", "-0.015 + rb * -0.9511"], ["rb * 0.5878", "-0.015 + rb * -0.8090"], ["rb * 0.8090", "-0.015 + rb * -0.5878"], ["rb * 0.9511", "-0.015 + rb * -0.3090"]]], "material": "metal", "levels": [0, 1], "when": "basin"},
+  {"shape": "box", "size": ["w", 0.03, "dp"], "at": [0, "hh - 0.0305", "zw"], "material": "metal", "levels": [2, 2], "when": "basin"},
+  {"shape": "lathe", "points": [["rb - 0.001", 0], ["rb - 0.012", -0.05], ["rb * 0.55", -0.11], [0, -0.12]], "at": [0, "hh - 0.004", "zw + 0.015"], "material": "inox_dark", "levels": [0, 0], "when": "basin"},
+  {"shape": "cyl", "size": ["rb - 0.004", 0.002, "rb - 0.004"], "at": [0, "hh - 0.001", "zw + 0.015"], "material": "inox_dark", "levels": [1, 2], "when": "basin"},
+  {"shape": "cyl", "size": [0.02, 0.003, 0.02], "at": [0, "hh - 0.123", "zw + 0.015"], "material": "shadow_gap", "levels": [0, 0], "when": "basin"},
+  {"shape": "tube", "path": [[0, 0, 0], [0, 0.045, 0.005], [0, 0.05, 0.06], [0, 0.03, 0.075]], "at": [0, "hh", "-d / 2 + 0.035"], "radius": 0.011, "material": "chrome", "levels": [0, 0], "when": "basin"},
+  {"shape": "cyl", "size": [0.022, 0.008, 0.022], "at": ["-0.09", "(hh - 0.07) + (-(0.008) / 2)", "zw + dp / 2 + 0.004"], "turn": [90, 0, 0], "when": "basin", "material": "chrome", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.022, 0.008, 0.022], "at": ["0.09", "(hh - 0.07) + (-(0.008) / 2)", "zw + dp / 2 + 0.004"], "turn": [90, 0, 0], "when": "basin", "material": "chrome", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.022, 0.008, 0.022], "at": ["w * 0.3", "(hh - 0.17) + (-(0.008) / 2)", "zw + dp / 2 + 0.004"], "turn": [90, 0, 0], "when": "1", "material": "chrome", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.013, 0.006, 0.013], "at": ["-0.09", "(hh - 0.07) + (-(0.006) / 2)", "zw + dp / 2 + 0.011"], "turn": [90, 0, 0], "when": "basin", "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.013, 0.006, 0.013], "at": ["0.09", "(hh - 0.07) + (-(0.006) / 2)", "zw + dp / 2 + 0.011"], "turn": [90, 0, 0], "when": "basin", "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.013, 0.006, 0.013], "at": ["w * 0.3", "(hh - 0.17) + (-(0.006) / 2)", "zw + dp / 2 + 0.011"], "turn": [90, 0, 0], "when": "1", "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": [0.15, 0.13, 0.004], "at": ["-w * 0.18", "hh - 0.31", "zw + dp / 2 + 0.0012"], "round": 0.0015, "material": "metal", "levels": [0, 0], "when": "basin && roll"},
+  {"shape": "box", "size": [0.125, 0.105, 0.002], "at": ["-w * 0.18", "hh - 0.2975", "zw + dp / 2 + 0.0035"], "hide": ["left", "right", "back", "top", "bottom"], "material": "shadow_gap", "levels": [0, 1], "when": "basin && roll"},
+  {"shape": "cyl", "size": [0.043, 0.1, 0.043], "at": ["-w * 0.18", "(hh - 0.245) + (-(0.1) / 2)", "zw + dp / 2 + 0.006"], "turn": [0, 0, 90], "material": "paper_white", "levels": [0, 1], "when": "basin && roll"},
+  {"shape": "box", "size": ["w + 0.02", 0.02, 0.01], "at": [0, 0, "zw + dp / 2 + 0.004"], "material": "inox_dark", "levels": [0, 0]}
+ ],
+ "anchors": [
+  {"id": "seat", "kind": "sit", "at": [0, 0.4, "zn - pw / 2 - 0.03"], "face": 0},
+  {"id": "water", "kind": "water", "at": [0, 0.5, "-d / 2"], "face": 180}
+ ]
+}

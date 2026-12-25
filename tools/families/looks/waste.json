@@ -1,0 +1,78 @@
+{
+ "dumpster": {
+  "shot": {
+   "raise": 24
+  }
+ },
+ "waste_container": {
+  "values": {
+   "sorts": "sorted"
+  },
+  "shot": {
+   "open": {
+    "lid:1": 0.8
+   },
+   "raise": 20
+  }
+ },
+ "underground_bin": {
+  "shot": {
+   "open": {
+    "lift:1": 1
+   },
+   "zoom": 1.0,
+   "raise": 16
+  }
+ },
+ "recycling_station": {
+  "shot": {
+   "raise": 14
+  }
+ },
+ "compactor": {
+  "shot": {
+   "azimuth": -32,
+   "raise": 20
+  }
+ },
+ "baler": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 14
+  }
+ },
+ "bale_stack": {
+  "values": {
+   "goods": "mix_"
+  }
+ },
+ "sorting_line": {
+  "shot": {
+   "azimuth": 36,
+   "raise": 20
+  }
+ },
+ "landfill_vent": {
+  "shot": {
+   "raise": 12
+  }
+ },
+ "compost_row": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 22
+  }
+ },
+ "incinerator_unit": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 12,
+   "on": true
+  }
+ },
+ "leachate_pond": {
+  "shot": {
+   "raise": 26
+  }
+ }
+}

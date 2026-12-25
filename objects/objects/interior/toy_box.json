@@ -1,0 +1,70 @@
+{
+ "id": "toy_box",
+ "name": {"pt": "Caixa de brinquedos", "en": "Toy box"},
+ "group": "interior.kids",
+ "place": "floor",
+ "source": "Medidas de mercado: baú de brinquedos de 60 cm a 1,00 m por 38 a 45 cm e 40 a 50 cm de altura, tampa com amortecedor que não fecha sozinha e vão de 12 mm para os dedos, rodízios de 40 mm",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 0.6},
+ "over": "kind == 1 && toys ? 0.24 : 0.06",
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.5, "max": 1.3, "step": 0.001, "default": 0.8, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.32, "max": 0.6, "step": 0.001, "default": 0.42, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.34, "max": 0.65, "step": 0.001, "default": 0.46, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "kind", "name": {"pt": "Tipo", "en": "Kind"}, "type": "choice", "default": "chest", "options": [{"id": "chest", "name": {"pt": "Baú com assento", "en": "Chest with a seat"}}, {"id": "cart", "name": {"pt": "Caixote com rodas", "en": "Crate on wheels"}}]},
+  {"id": "toys", "name": {"pt": "Brinquedos dentro", "en": "Toys inside"}, "type": "switch", "default": true},
+  {"id": "wood", "name": {"pt": "Caixa", "en": "Box"}, "type": "material", "kinds": ["wood", "paint"], "default": "lacquer_white"},
+  {"id": "panel", "name": {"pt": "Frente e tampa", "en": "Front and lid"}, "type": "material", "kinds": ["wood", "paint"], "default": "oak_pale"},
+  {"id": "cloth", "name": {"pt": "Assento", "en": "Seat"}, "type": "material", "kinds": ["fabric", "leather"], "default": "cloth_mustard", "when": "kind == 0"}
+ ],
+ "let": [
+  {"id": "lift", "is": "kind == 1 ? 0.056 : 0.03"},
+  {"id": "side_h", "is": "kind == 0 ? h - 0.058 : h"},
+  {"id": "dip", "is": "min(0.09, h * 0.2)"},
+  {"id": "fill", "is": "side_h - (kind == 0 ? dip + 0.1 : 0.05)"},
+  {"id": "rows_", "is": "max(2, round((side_h - lift) / 0.098))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": [0.018, "side_h - lift", "d - 0.036"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.009)", "lift", 0], "count": 2, "round": 0.003, "hide": ["front", "back"], "grain": "z", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", "side_h - lift", 0.018], "at": [0, "lift", "-d / 2 + 0.009"], "round": 0.003, "grain": "x", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.037", 0.012, "d - 0.037"], "at": [0, "lift + 0.03", 0], "hide": ["left", "right", "front", "back"], "material": "wood", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.018], "points": [["-w / 2", "lift"], ["w / 2", "lift"], ["w / 2", "side_h", 0.02], ["w * 0.36", "side_h", "w * 0.08"], ["w * 0.24", "side_h - dip", "w * 0.08"], ["-w * 0.24", "side_h - dip", "w * 0.08"], ["-w * 0.36", "side_h", "w * 0.08"], ["-w / 2", "side_h", 0.02]], "at": [0, 0, "d / 2 - 0.009"], "round": 0.004, "grain": "x", "material": "panel", "levels": [0, 2], "when": "kind == 0"},
+  {"shape": "box", "size": [0.05, "lift + 0.002", 0.05], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.04)", 0, "(i < 2 ? -1 : 1) * (d / 2 - 0.04)"], "count": 4, "round": 0.004, "material": "wood", "levels": [0, 2], "when": "kind == 0"},
+  {"shape": "box", "size": ["w + 0.008", 0.018, "d + 0.004"], "at": [0, "side_h + 0.004", 0.002], "round": 0.004, "moves": "lid", "grain": "x", "material": "panel", "levels": [0, 2], "when": "kind == 0"},
+  {"shape": "puff", "size": ["w - 0.03", 0.036, "d - 0.03"], "at": [0, "side_h + 0.0225", 0.002], "round": 0.014, "crown": 0.005, "seam": 0.003, "moves": "lid", "material": "cloth", "levels": [0, 2], "when": "kind == 0"},
+  {"shape": "box", "size": [0.06, 0.004, 0.018], "at": ["(i == 0 ? -1 : 1) * w * 0.32", "side_h + 0.0002", "-d / 2 + 0.011"], "count": 2, "material": "steel", "levels": [0, 0], "when": "kind == 0"},
+  {"shape": "box", "size": ["w", 0.075, 0.018], "at": [0, "lift + (side_h - lift) / rows_ * i + ((side_h - lift) / rows_ - 0.075) / 2", "d / 2 - 0.009"], "count": "rows_", "round": 0.004, "grain": "x", "material": "panel", "levels": [0, 2], "when": "kind == 1"},
+  {"shape": "box", "size": [0.03, "side_h - lift - 0.006", 0.02], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.034)", "lift + 0.003", "d / 2 - 0.0285"], "count": 2, "grain": "y", "material": "wood", "levels": [0, 1], "when": "kind == 1"},
+  {"shape": "cyl", "size": [0.0045, 0.004, 0.0045], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.034)", "lift + (side_h - lift) / rows_ * (floor(i / 2) + 0.5) - 0.002", "d / 2 + 0.0006"], "count": "2 * rows_", "turn": [90, 0, 0], "material": "steel", "levels": [0, 0], "when": "kind == 1"},
+  {"shape": "cyl", "size": [0.028, 0.022, 0.028], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.06)", 0.017, "(i < 2 ? -1 : 1) * (d / 2 - 0.05)"], "count": 4, "turn": [0, 0, 90], "round": 0.004, "material": "pack_coral", "levels": [0, 1], "when": "kind == 1"},
+  {"shape": "box", "size": [0.034, 0.012, 0.03], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.06)", "lift - 0.012", "(i < 2 ? -1 : 1) * (d / 2 - 0.05)"], "count": 4, "material": "steel", "levels": [0, 0], "when": "kind == 1"},
+  {"shape": "tube", "path": [["-w * 0.12", 0, 0], ["-w * 0.1", 0.0, 0.05], ["w * 0.1", 0.0, 0.05], ["w * 0.12", 0, 0]], "at": [0, "side_h * 0.62", "d / 2"], "radius": 0.006, "bend": 0.03, "material": "rope_sisal", "levels": [0, 1], "when": "kind == 1"},
+  {"shape": "box", "size": ["w - 0.045", 0.03, "d - 0.045"], "at": [0, "fill - 0.05", 0], "hide": ["bottom"], "material": "pack_teal", "levels": [0, 1], "when": "toys"},
+  {"shape": "ball", "size": [0.075], "at": ["-w * 0.3 + 0.02", "fill + 0.012", "0.03"], "material": "pack_coral", "levels": [0, 1], "when": "toys"},
+  {"shape": "ball", "size": ["(min(0.24, h * 0.5)) * 0.25"], "at": ["w * 0.02", "(fill - 0.03) + ((min(0.24, h * 0.5)) * 0.25)", "(-0.05) + ((min(0.24, h * 0.5)) * 0)"], "material": "cloth_sand", "levels": [0, 0], "when": "toys"},
+  {"shape": "ball", "size": ["(min(0.24, h * 0.5)) * 0.22"], "at": ["w * 0.02", "(fill - 0.03) + ((min(0.24, h * 0.5)) * 0.66)", "(-0.05) + ((min(0.24, h * 0.5)) * 0.03)"], "material": "cloth_sand", "levels": [0, 0], "when": "toys"},
+  {"shape": "ball", "size": ["(min(0.24, h * 0.5)) * 0.1"], "at": ["(w * 0.02) + ((min(0.24, h * 0.5)) * (i == 0 ? -1 : 1) * 0.17)", "(fill - 0.03) + ((min(0.24, h * 0.5)) * 0.83)", "(-0.05) + ((min(0.24, h * 0.5)) * 0.02)"], "count": 2, "material": "cloth_sand", "levels": [0, 0], "when": "toys"},
+  {"shape": "ball", "size": ["(min(0.24, h * 0.5)) * 0.12"], "at": ["(w * 0.02) + ((min(0.24, h * 0.5)) * (i == 0 ? -1 : 1) * 0.17)", "(fill - 0.03) + ((min(0.24, h * 0.5)) * 0.11)", "(-0.05) + ((min(0.24, h * 0.5)) * 0.22)"], "count": 2, "material": "cloth_sand", "levels": [0, 0], "when": "toys"},
+  {"shape": "ball", "size": ["(min(0.24, h * 0.5)) * 0.09"], "at": ["(w * 0.02) + ((min(0.24, h * 0.5)) * (i == 0 ? -1 : 1) * 0.24)", "(fill - 0.03) + ((min(0.24, h * 0.5)) * 0.36)", "(-0.05) + ((min(0.24, h * 0.5)) * 0.1)"], "count": 2, "material": "cloth_sand", "levels": [0, 0], "when": "toys"},
+  {"shape": "ball", "size": ["(min(0.24, h * 0.5)) * 0.1"], "at": ["w * 0.02", "(fill - 0.03) + ((min(0.24, h * 0.5)) * 0.61)", "(-0.05) + ((min(0.24, h * 0.5)) * 0.2)"], "material": "cloth_cream", "levels": [0, 0], "when": "toys"},
+  {"shape": "ball", "size": ["(min(0.24, h * 0.5)) * 0.03"], "at": ["w * 0.02", "(fill - 0.03) + ((min(0.24, h * 0.5)) * 0.64)", "(-0.05) + ((min(0.24, h * 0.5)) * 0.295)"], "material": "ebony", "levels": [0, 0], "when": "toys"},
+  {"shape": "ball", "size": ["(min(0.24, h * 0.5)) * 0.022"], "at": ["(w * 0.02) + ((min(0.24, h * 0.5)) * (i == 0 ? -1 : 1) * 0.08)", "(fill - 0.03) + ((min(0.24, h * 0.5)) * 0.73)", "(-0.05) + ((min(0.24, h * 0.5)) * 0.22)"], "count": 2, "material": "ebony", "levels": [0, 0], "when": "toys"},
+  {"shape": "box", "size": ["(min(0.24, h * 0.5)) * 0.44", "(min(0.24, h * 0.5)) * 0.82", "(min(0.24, h * 0.5)) * 0.4"], "at": ["w * 0.02", "fill - 0.03", "-0.05"], "material": "cloth_sand", "levels": [1, 2], "when": "toys"},
+  {"shape": "box", "size": ["0.055 + 0.02 * rand(i * 5)", 0.06, 0.06], "at": ["(w - 0.14) * (rand(i * 5 + 1) - 0.5)", "fill - 0.022 + 0.012 * rand(i * 5 + 2)", "(d - 0.14) * (rand(i * 5 + 3) - 0.5)"], "count": "round(w * 14)", "pick": "i", "turn": ["30 * rand(i * 5 + 4)", "90 * rand(i * 5 + 7)", "20 * rand(i)"], "round": 0.003, "material": ["pack_coral", "pack_teal", "pack_mustard", "pack_sky", "pack_leaf"], "levels": [0, 0], "when": "toys"},
+  {"shape": "prism", "size": ["(0.17) * 0.42"], "points": [["-(0.17) * 0.5", "(0.17) * 0.1"], ["(0.17) * 0.5", "(0.17) * 0.1"], ["(0.17) * 0.5", "(0.17) * 0.26", "(0.17) * 0.07"], ["(0.17) * 0.26", "(0.17) * 0.3", "(0.17) * 0.05"], ["(0.17) * 0.14", "(0.17) * 0.5", "(0.17) * 0.08"], ["-(0.17) * 0.22", "(0.17) * 0.5", "(0.17) * 0.08"], ["-(0.17) * 0.36", "(0.17) * 0.3", "(0.17) * 0.05"], ["-(0.17) * 0.5", "(0.17) * 0.28", "(0.17) * 0.07"]], "at": ["w * 0.27", "fill - 0.02", "0.05"], "round": 0.003, "material": "pack_mustard", "levels": [0, 1], "when": "toys"},
+  {"shape": "cyl", "size": ["(0.17) * 0.12", "(0.17) * 0.08", "(0.17) * 0.12"], "at": ["(w * 0.27) + ((i % 2 == 0 ? -1 : 1) * (0.17) * 0.28)", "(fill - 0.02) + ((0.17) * 0.08)", "(0.05) + ((i < 2 ? -1 : 1) * (0.17) * 0.22)"], "count": 4, "turn": [90, 0, 0], "round": 0.002, "material": "beech", "levels": [0, 0], "when": "toys"},
+  {"shape": "box", "size": ["(0.17) * 0.13", "(0.17) * 0.12", "(0.17) * 0.43"], "at": ["(w * 0.27) + ((0.17) * (i == 0 ? -0.11 : 0.05))", "(fill - 0.02) + ((0.17) * 0.32)", "0.05"], "count": 2, "material": "pack_cream", "levels": [0, 0], "when": "toys"},
+  {"shape": "tube", "path": [["w * 0.36", "fill - 0.05", "-d * 0.28"], ["w * 0.36 + 0.02", "fill + 0.1", "-d * 0.28 + 0.02"]], "at": [0, 0, 0], "radius": 0.013, "material": "beech", "levels": [0, 0], "when": "toys"},
+  {"shape": "ball", "size": [0.026], "at": ["w * 0.36 + 0.021", "fill + 0.11", "-d * 0.28 + 0.021"], "material": "pack_sky", "levels": [0, 0], "when": "toys"}
+ ],
+ "moving": [
+  {"id": "lid", "name": {"pt": "Tampa", "en": "Lid"}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, "side_h + 0.002", "-d / 2 + 0.002"], "open": -82, "seconds": 1, "when": "kind == 0"}
+ ],
+ "anchors": [
+  {"id": "seat", "kind": "sit", "at": [0, "h", 0], "face": 0, "when": "kind == 0"},
+  {"id": "reach", "kind": "stand", "at": [0, 0, "d / 2 + 0.3"], "face": 180}
+ ],
+ "facts": [
+  {"id": "litres", "name": {"pt": "Capacidade", "en": "Capacity"}, "is": "round((w - 0.036) * (d - 0.036) * (side_h - lift - 0.042) * 1000)", "unit": "l"}
+ ]
+}

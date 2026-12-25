@@ -1,0 +1,9 @@
+{"materials": [
+ ["sheet_blue", "roofing", "#2f5f8c", "corrugated", 0.5, 0.1, "sheet", ["Chapa ondulada azul", "Blue corrugated sheet"]],
+ ["sheet_rust", "roofing", "#7e3b2b", "corrugated", 0.55, 0.1, "sheet", ["Chapa ondulada vinho", "Oxide red corrugated sheet"]],
+ ["sheet_orange", "roofing", "#c4622c", "corrugated", 0.5, 0.1, "sheet", ["Chapa ondulada laranja", "Orange corrugated sheet"]],
+ ["sheet_teal", "roofing", "#2f7a78", "corrugated", 0.5, 0.1, "sheet", ["Chapa ondulada verde-água", "Teal corrugated sheet"]],
+ ["sheet_grey", "roofing", "#8c9296", "corrugated", 0.5, 0.1, "sheet", ["Chapa ondulada cinza", "Grey corrugated sheet"]],
+ ["rope_marine", "fibre", "#d8cfb6", "cloth_linen", 0.9, 0, null, null],
+ ["pile_tar", "wood", "#4a4038", "wood_figured", 0.9, 0, "wood", ["Madeira tratada escura", "Dark treated timber"]]
+]}

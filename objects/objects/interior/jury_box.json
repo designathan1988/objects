@@ -1,0 +1,76 @@
+{
+ "id": "jury_box",
+ "name": {"pt": "Tribuna de jurados", "en": "Jury box"},
+ "group": "interior.security_transit",
+ "place": "floor",
+ "source": "Medidas de mercado: tribuna para 7 a 21 jurados em fileiras de 85 a 95 cm com desnível de 15 a 18 cm, 58 a 65 cm por lugar, frente de madeira com 85 cm a 1,00 m, assento fixo giratório a 45 cm, portinhola de 70 cm",
+ "box": ["w", "h + tier * (rows - 1)", "d"],
+ "clear": {"right": 0.8},
+ "over": 0.3,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 2.4, "max": 6.5, "step": 0.001, "default": 4.5, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 1.3, "max": 3.1, "step": 0.001, "default": 2.15, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura da frente", "en": "Height of the front"}, "type": "length", "unit": "m", "min": 0.8, "max": 1.05, "step": 0.001, "default": 0.92, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "items", "name": {"pt": "Microfones e blocos", "en": "Microphones and pads"}, "type": "switch", "default": true},
+  {"id": "wood", "name": {"pt": "Madeira", "en": "Wood"}, "type": "material", "kinds": ["wood", "paint"], "default": "walnut_warm"},
+  {"id": "rim", "name": {"pt": "Molduras", "en": "Mouldings"}, "type": "material", "kinds": ["wood", "paint"], "default": "oak_smoked"},
+  {"id": "cloth", "name": {"pt": "Assentos", "en": "Seats"}, "type": "material", "kinds": ["fabric", "leather"], "default": "cloth_wine"}
+ ],
+ "let": [
+  {"id": "nb_", "is": "round(w / 0.9)"},
+  {"id": "rows", "is": "max(1, round((d - 0.25) / 0.9))"},
+  {"id": "deep_", "is": "(d - 0.25) / rows"},
+  {"id": "tier", "is": "0.16"},
+  {"id": "per_", "is": "max(3, floor((w - 0.24) / 0.6))"},
+  {"id": "pitch_", "is": "(w - 0.24) / per_"},
+  {"id": "seats", "is": "rows * per_"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", "h - 0.05", 0.03], "at": ["(1 * (0))", "0", "(d / 2 - 0.03) + (-0.015)"], "round": 0.002, "grain": "y", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.1, 0.012], "at": ["(1 * (0))", "0", "(d / 2 - 0.03) + (0.006)"], "round": 0.003, "grain": "x", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": ["((w) / (round(w / 0.75))) - 0.16", "(h - 0.05) - 0.34", 0.004], "at": ["(1 * (-(w) / 2 + ((w) / (round(w / 0.75))) * (i + 0.5)))", "(0.18)", "(d / 2 - 0.03) + (0.0015)"], "count": "round(w / 0.75)", "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": ["((w) / (round(w / 0.75))) - 0.175", "(h - 0.05) - 0.355", 0.014], "at": ["(1 * (-(w) / 2 + ((w) / (round(w / 0.75))) * (i + 0.5)))", "(0.1875)", "(d / 2 - 0.03) + (0.006)"], "count": "round(w / 0.75)", "round": 0.006, "grain": "y", "material": "wood", "levels": [0, 0]},
+  {"shape": "box", "size": ["w", 0.03, 0.016], "at": ["(1 * (0))", "((h - 0.05) - 0.1)", "(d / 2 - 0.03) + (0.008)"], "round": 0.004, "grain": "x", "material": "wood", "levels": [0, 0]},
+  {"shape": "box", "size": ["w + 0.02", 0.05, 0.2], "at": [0, "h - 0.05", "d / 2 - 0.1"], "round": 0.01, "grain": "x", "material": "rim", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.1", 0.02, 0.2], "at": [0, "h - 0.2", "d / 2 - 0.16"], "grain": "x", "material": "wood", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.09", "tier * (i + 1)", "deep_"], "at": [0, 0, "d / 2 - 0.2 - deep_ * (i + 1.5)"], "count": "rows - 1", "hide": ["bottom"], "material": "carpet_graphite", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.09", 0.025, 0.03], "at": [0, "tier * (i + 1) - 0.0245", "d / 2 - 0.2 - deep_ * (i + 1) - 0.0145"], "count": "rows - 1", "material": "brass", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.09", 0.008, "d - 0.09"], "at": [0, 0, 0], "hide": ["bottom"], "material": "carpet_graphite", "levels": [0, 2]},
+  {"shape": "box", "size": [0.04, "h - 0.05 + tier * floor(i / 2)", "deep_ - 0.004"], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.02)", 0, "d / 2 - 0.2 - deep_ * (floor(i / 2) + 0.5)"], "count": "2 * rows", "when": "i != 1", "round": 0.003, "grain": "y", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": [0.08, 0.05, "deep_"], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.02)", "h - 0.05 + tier * floor(i / 2)", "d / 2 - 0.2 - deep_ * (floor(i / 2) + 0.5)"], "count": "2 * rows", "when": "i != 1", "round": 0.008, "grain": "z", "material": "rim", "levels": [0, 2]},
+  {"shape": "box", "size": [0.016, "h - 0.4", "deep_ - 0.24"], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 + 0.005)", "0.19 + tier * floor(i / 2) * 0.5", "d / 2 - 0.2 - deep_ * (floor(i / 2) + 0.5)"], "count": "2 * rows", "when": "i != 1", "round": 0.006, "grain": "y", "material": "wood", "levels": [0, 0]},
+  {"shape": "box", "size": [0.04, "h - 0.2", "deep_ - 0.03"], "at": ["w / 2 - 0.02", 0.1, "(d / 2 - 0.2 - deep_ / 2)"], "round": 0.003, "grain": "y", "material": "wood", "levels": [0, 2], "moves": "gate"},
+  {"shape": "box", "size": [0.08, 0.05, "deep_ - 0.02"], "at": ["w / 2 - 0.02", "h - 0.1", "(d / 2 - 0.2 - deep_ / 2)"], "round": 0.008, "grain": "z", "material": "rim", "levels": [0, 2], "moves": "gate"},
+  {"shape": "box", "size": [0.016, "h - 0.46", "deep_ - 0.26"], "at": ["w / 2 + 0.005", 0.22, "(d / 2 - 0.2 - deep_ / 2)"], "round": 0.006, "grain": "y", "material": "wood", "levels": [0, 0], "moves": "gate"},
+  {"shape": "cyl", "size": [0.02, 0.05, 0.02], "at": ["w / 2 + 0.025", "(h - 0.18) + (-(0.05) / 2)", "(d / 2 - 0.2 - deep_ / 2) + deep_ / 2 - 0.08"], "turn": [0, 0, 90], "material": "brass", "levels": [0, 0], "moves": "gate"},
+  {"shape": "box", "size": ["w", "h + tier * (rows - 1) - 0.05", 0.04], "at": [0, 0, "-d / 2 + 0.02"], "round": 0.003, "grain": "y", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["w + 0.02", 0.05, 0.08], "at": [0, "h + tier * (rows - 1) - 0.05", "-d / 2 + 0.03"], "round": 0.008, "grain": "x", "material": "rim", "levels": [0, 2]},
+  {"shape": "box", "size": ["w / nb_ - 0.24", "h + tier * (rows - 1) - 0.42", 0.014], "at": ["-w / 2 + w / nb_ * (i + 0.5)", 0.19, "-d / 2 - 0.004"], "count": "nb_", "grain": "y", "material": "wood", "levels": [0, 0]},
+  {"shape": "box", "size": ["w", 0.1, 0.012], "at": [0, 0, "-d / 2 - 0.005"], "grain": "x", "material": "rim", "levels": [0, 1]},
+  {"shape": "box", "size": [0.47, 0.09, 0.44], "at": ["-w / 2 + 0.12 + pitch_ * (i % per_ + 0.5)", "(tier * floor(i / per_)) + (0.36)", "(d / 2 - 0.2 - deep_ * (floor(i / per_) + 0.5))"], "count": "seats", "round": "seats > 14 ? 0.006 : 0.018", "material": "cloth", "levels": [0, 1]},
+  {"shape": "box", "size": [0.45, 0.44, 0.07], "at": ["-w / 2 + 0.12 + pitch_ * (i % per_ + 0.5)", "(tier * floor(i / per_)) + (0.49)", "(d / 2 - 0.2 - deep_ * (floor(i / per_) + 0.5)) - 0.225"], "count": "seats", "round": "seats > 14 ? 0.006 : 0.018", "turn": [-9, 0, 0], "material": "cloth", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "i % 2"}], "size": ["w - 0.4", "k == 0 ? 0.09 : 0.42", "k == 0 ? 0.44 : 0.1"], "at": [0, "tier * floor(i / 2) + (k == 0 ? 0.36 : 0.48)", "d / 2 - 0.2 - deep_ * (floor(i / 2) + 0.5) - (k == 0 ? 0 : 0.24)"], "count": "2 * rows", "hide": ["bottom"], "material": "cloth", "levels": [2, 2]},
+  {"shape": "box", "size": [0.47, 0.5, 0.02], "at": ["-w / 2 + 0.12 + pitch_ * (i % per_ + 0.5)", "(tier * floor(i / per_)) + (0.46)", "(d / 2 - 0.2 - deep_ * (floor(i / per_) + 0.5)) - 0.275"], "count": "seats", "turn": [-9, 0, 0], "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": [0.06, 0.36, 0.06], "at": ["-w / 2 + 0.12 + pitch_ * (i % per_ + 0.5)", "(tier * floor(i / per_)) + (0.005)", "(d / 2 - 0.2 - deep_ * (floor(i / per_) + 0.5))"], "count": "seats", "hide": ["top", "bottom"], "material": "graphite", "levels": [0, 1]},
+  {"shape": "box", "size": [0.24, 0.014, 0.24], "at": ["-w / 2 + 0.12 + pitch_ * (i % per_ + 0.5)", "(tier * floor(i / per_)) + (0.008)", "(d / 2 - 0.2 - deep_ * (floor(i / per_) + 0.5))"], "count": "seats", "material": "graphite", "levels": [0, 0]},
+  {"shape": "box", "size": [0.05, 0.035, 0.34], "at": ["-w / 2 + 0.12 + pitch_ * (i % (per_ + 1))", "tier * floor(i / (per_ + 1)) + 0.6", "(d / 2 - 0.2 - deep_ * (floor(i / (per_ + 1)) + 0.5)) - 0.03"], "count": "rows * (per_ + 1)", "material": "rim", "levels": [0, 1]},
+  {"shape": "box", "size": [0.03, 0.22, 0.05], "at": ["-w / 2 + 0.12 + pitch_ * (i % (per_ + 1))", "tier * floor(i / (per_ + 1)) + 0.38", "(d / 2 - 0.2 - deep_ * (floor(i / (per_ + 1)) + 0.5)) - 0.1"], "count": "rows * (per_ + 1)", "hide": ["top", "bottom"], "material": "graphite", "levels": [0, 0]},
+  {"shape": "box", "size": ["pitch_ - 0.03", 0.03, 0.05], "at": ["-w / 2 + 0.12 + pitch_ * (i % per_ + 0.5)", "(tier * floor(i / per_)) + (0.365)", "(d / 2 - 0.2 - deep_ * (floor(i / per_) + 0.5)) - 0.1"], "count": "seats", "hide": ["left", "right", "top", "back"], "material": "graphite", "levels": [0, 0]},
+  {"shape": "box", "size": [0.05, 0.03, 0.003], "at": ["-w / 2 + 0.12 + pitch_ * (i % per_ + 0.5)", "(tier * floor(i / per_)) + (0.93)", "(d / 2 - 0.2 - deep_ * (floor(i / per_) + 0.5)) - 0.311"], "count": "seats", "turn": [-9, 0, 0], "material": "gold", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.045, 0.016, 0.045], "at": ["-w / 2 + 0.12 + pitch_ * round(per_ * (i + 0.5) / 3)", "h", "d / 2 - 0.05"], "count": 3, "material": "lacquer_black", "levels": [0, 0], "when": "items"},
+  {"shape": "tube", "path": [[0, 0.016, 0], [0, 0.182, -0.018], [0, 0.26, -0.12]], "at": ["-w / 2 + 0.12 + pitch_ * round(per_ * (i + 0.5) / 3)", "h", "d / 2 - 0.05"], "radius": 0.005, "count": 3, "material": "lacquer_black", "levels": [0, 1], "when": "items"},
+  {"shape": "cyl", "size": [0.013, 0.06, 0.013], "at": ["-w / 2 + 0.12 + pitch_ * round(per_ * (i + 0.5) / 3)", "((h) + (0.264)) + (-(0.06) / 2)", "(d / 2 - 0.05) + (-0.145)"], "turn": [90, 0, 0], "count": 3, "material": "lacquer_black", "levels": [0, 0], "when": "items"},
+  {"shape": "box", "size": [0.15, 0.012, 0.21], "at": ["-w / 2 + 0.12 + pitch_ * (i + 0.5)", "h", "d / 2 - 0.11"], "count": "per_", "pick": "floor(rand(i) * 1.99)", "turn": [0, "14 * (rand(i + 9) - 0.5)", 0], "material": ["paper_white", "paper_yellow"], "levels": [0, 0], "when": "items"},
+  {"shape": "tube", "path": [[0, 0, -0.06], [0, 0, 0.06]], "at": ["-w / 2 + 0.24 + pitch_ * (i + 0.5)", "h + 0.004", "d / 2 - 0.1"], "radius": 0.004, "section": "square", "count": "per_", "pick": "i % 2", "turn": [0, "50 * (rand(i + 19) - 0.5)", 0], "material": ["plastic_blue", "plastic_black"], "levels": [0, 0], "when": "items"}
+ ],
+ "moving": [
+  {"id": "gate", "name": {"pt": "Portinhola", "en": "Gate"}, "kind": "hinge", "axis": [0, 1, 0], "at": ["w / 2 - 0.02", 0, "d / 2 - 0.2 - deep_ + 0.01"], "open": 95, "seconds": 0.9}
+ ],
+ "anchors": [
+  {"id": "juror", "kind": "sit", "at": ["-w / 2 + 0.12 + pitch_ * (i % per_ + 0.5)", "tier * floor(i / per_) + 0.45", "d / 2 - 0.2 - deep_ * (floor(i / per_) + 0.5)"], "face": 0, "count": "seats"}
+ ],
+ "facts": [
+  {"id": "seats", "name": {"pt": "Lugares", "en": "Seats"}, "is": "seats", "unit": "count"},
+  {"id": "rows", "name": {"pt": "Fileiras", "en": "Rows"}, "is": "rows", "unit": "count"}
+ ]
+}

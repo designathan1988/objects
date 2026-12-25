@@ -1,0 +1,43 @@
+{
+ "id": "socket",
+ "name": {"pt": "Tomada", "en": "Power socket"},
+ "group": "build.systems",
+ "place": "wall",
+ "source": "ABNT NBR 14136: tomada 2P+T hexagonal, pinos de 4 mm (10 A) ou 4,8 mm (20 A) a 19 mm, pino terra 3 mm fora do eixo; caixa de 4 x 2 polegadas, placa de 7,6 x 12 cm; ABNT NBR 5410 e NBR 9050: baixa a 30 cm, média a 1,10 m, alta a 2,00 m ou mais",
+ "box": ["pw", "ph", 0.012],
+ "mount": "height == 0 ? 0.3 : height == 1 ? 1.1 : 2.1",
+ "fixed": "xyz",
+ "loose": true,
+ "params": [
+  {"id": "plate", "name": {"pt": "Placa", "en": "Plate"}, "type": "choice", "default": "p42", "options": [{"id": "p42", "name": {"pt": "4 x 2, em pé", "en": "4 x 2, upright"}}, {"id": "h42", "name": {"pt": "4 x 2, deitada", "en": "4 x 2, on its side"}}, {"id": "p44", "name": {"pt": "4 x 4", "en": "4 x 4"}}]},
+  {"id": "mods", "name": {"pt": "Módulos por coluna", "en": "Modules in a column"}, "type": "count", "unit": "count", "min": 1, "max": 3, "step": 1, "default": 2},
+  {"id": "amps", "name": {"pt": "Corrente", "en": "Rating"}, "type": "choice", "default": "a10", "options": [{"id": "a10", "name": {"pt": "10 A", "en": "10 A"}}, {"id": "a20", "name": {"pt": "20 A", "en": "20 A"}}]},
+  {"id": "usb", "name": {"pt": "Módulo USB", "en": "USB module"}, "type": "switch", "default": false},
+  {"id": "height", "name": {"pt": "Altura na parede", "en": "Height on the wall"}, "type": "choice", "default": "low", "options": [{"id": "low", "name": {"pt": "Baixa, 30 cm", "en": "Low, 30 cm"}}, {"id": "mid", "name": {"pt": "Média, 1,10 m", "en": "Middle, 1.10 m"}}, {"id": "high", "name": {"pt": "Alta, 2,10 m", "en": "High, 2.10 m"}}]},
+  {"id": "cover", "name": {"pt": "Placa", "en": "Plate"}, "type": "material", "kinds": ["plastic", "paint", "metal"], "default": "plastic_white"},
+  {"id": "front", "name": {"pt": "Módulos", "en": "Modules"}, "type": "material", "kinds": ["plastic", "paint", "metal"], "default": "plastic_white"}
+ ],
+ "let": [
+  {"id": "pw", "is": "plate == 0 ? 0.076 : 0.12"},
+  {"id": "ph", "is": "plate == 1 ? 0.076 : 0.12"},
+  {"id": "cols", "is": "plate == 2 ? 2 : 1"},
+  {"id": "nm", "is": "cols * mods"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["pw", "ph", 0.006], "at": [0, "(ph / 2) + (-(ph) / 2)", "(-0.006) + ((0.006) / 2)"], "round": 0.0024, "material": "cover", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.0008], "points": [["0 + -1 * (plate == 2 ? 0.1 : plate == 1 ? 0.0236 * mods + 0.006 : 0.051) / 2", "0 + -1 * (plate == 1 ? 0.051 : 0.0236 * mods + 0.006) / 2", 0.002], ["0 + 1 * (plate == 2 ? 0.1 : plate == 1 ? 0.0236 * mods + 0.006 : 0.051) / 2", "0 + -1 * (plate == 1 ? 0.051 : 0.0236 * mods + 0.006) / 2", 0.002], ["0 + 1 * (plate == 2 ? 0.1 : plate == 1 ? 0.0236 * mods + 0.006 : 0.051) / 2", "0 + 1 * (plate == 1 ? 0.051 : 0.0236 * mods + 0.006) / 2", 0.002], ["0 + -1 * (plate == 2 ? 0.1 : plate == 1 ? 0.0236 * mods + 0.006 : 0.051) / 2", "0 + 1 * (plate == 1 ? 0.051 : 0.0236 * mods + 0.006) / 2", 0.002]], "at": [0, "ph / 2", "((0.0008) / 2)"], "holes": [[["0 + -1 * ((plate == 2 ? 0.1 : plate == 1 ? 0.0236 * mods + 0.006 : 0.051) - 2 * (0.002)) / 2", "0 + -1 * ((plate == 1 ? 0.051 : 0.0236 * mods + 0.006) - 2 * (0.002)) / 2"], ["0 + 1 * ((plate == 2 ? 0.1 : plate == 1 ? 0.0236 * mods + 0.006 : 0.051) - 2 * (0.002)) / 2", "0 + -1 * ((plate == 1 ? 0.051 : 0.0236 * mods + 0.006) - 2 * (0.002)) / 2"], ["0 + 1 * ((plate == 2 ? 0.1 : plate == 1 ? 0.0236 * mods + 0.006 : 0.051) - 2 * (0.002)) / 2", "0 + 1 * ((plate == 1 ? 0.051 : 0.0236 * mods + 0.006) - 2 * (0.002)) / 2"], ["0 + -1 * ((plate == 2 ? 0.1 : plate == 1 ? 0.0236 * mods + 0.006 : 0.051) - 2 * (0.002)) / 2", "0 + 1 * ((plate == 1 ? 0.051 : 0.0236 * mods + 0.006) - 2 * (0.002)) / 2"]]], "material": "cover", "levels": [0, 0]},
+  {"shape": "prism", "let": [{"id": "k", "is": "i"}, {"id": "mx", "is": "plate == 2 ? (floor(k / mods) - 0.5) * 0.05 : plate == 1 ? (k - (mods - 1) / 2) * 0.0236 : 0"}, {"id": "my", "is": "ph / 2 - (plate == 1 ? 0 : (k % mods - (mods - 1) / 2) * 0.0236)"}], "size": [0.0035], "points": [["0 + -1 * (plate == 1 ? 0.0228 : 0.0448) / 2", "0 + -1 * (plate == 1 ? 0.0448 : 0.0228) / 2", 0.001], ["0 + 1 * (plate == 1 ? 0.0228 : 0.0448) / 2", "0 + -1 * (plate == 1 ? 0.0448 : 0.0228) / 2", 0.001], ["0 + 1 * (plate == 1 ? 0.0228 : 0.0448) / 2", "0 + 1 * (plate == 1 ? 0.0448 : 0.0228) / 2", 0.001], ["0 + -1 * (plate == 1 ? 0.0228 : 0.0448) / 2", "0 + 1 * (plate == 1 ? 0.0448 : 0.0228) / 2", 0.001]], "at": ["mx", "my", 0.00175], "count": "nm - usb", "holes": [[["plate == 1 ? 0 : -0.0135", "plate == 1 ? -0.0135 : 0", 0.003], ["plate == 1 ? 0.0078 : -0.0085", "plate == 1 ? -0.0085 : -0.0078", 0.002], ["plate == 1 ? 0.0078 : 0.0085", "plate == 1 ? 0.0085 : -0.0078", 0.002], ["plate == 1 ? 0 : 0.0135", "plate == 1 ? 0.0135 : 0", 0.003], ["plate == 1 ? -0.0078 : 0.0085", "plate == 1 ? 0.0085 : 0.0078", 0.002], ["plate == 1 ? -0.0078 : -0.0085", "plate == 1 ? -0.0085 : 0.0078", 0.002]]], "material": "front", "levels": [0, 1]},
+  {"shape": "prism", "let": [{"id": "k", "is": "i"}, {"id": "mx", "is": "plate == 2 ? (floor(k / mods) - 0.5) * 0.05 : plate == 1 ? (k - (mods - 1) / 2) * 0.0236 : 0"}, {"id": "my", "is": "ph / 2 - (plate == 1 ? 0 : (k % mods - (mods - 1) / 2) * 0.0236)"}], "size": [0.0006], "points": [["plate == 1 ? 0 : -0.0135", "plate == 1 ? -0.0135 : 0"], ["plate == 1 ? 0.0078 : -0.0085", "plate == 1 ? -0.0085 : -0.0078"], ["plate == 1 ? 0.0078 : 0.0085", "plate == 1 ? 0.0085 : -0.0078"], ["plate == 1 ? 0 : 0.0135", "plate == 1 ? 0.0135 : 0"], ["plate == 1 ? -0.0078 : 0.0085", "plate == 1 ? 0.0085 : 0.0078"], ["plate == 1 ? -0.0078 : -0.0085", "plate == 1 ? -0.0085 : 0.0078"]], "at": ["mx", "my", 0.0006], "count": "nm - usb", "pick": "amps", "material": ["plastic_white", "plastic_red"], "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "floor(i / 3)"}, {"id": "mx", "is": "plate == 2 ? (floor(k / mods) - 0.5) * 0.05 : plate == 1 ? (k - (mods - 1) / 2) * 0.0236 : 0"}, {"id": "my", "is": "ph / 2 - (plate == 1 ? 0 : (k % mods - (mods - 1) / 2) * 0.0236)"}, {"id": "q", "is": "i % 3"}], "size": ["0.0021 + 0.0004 * amps", 0.0006, "0.0021 + 0.0004 * amps"], "at": ["mx + (plate == 1 ? (q == 1 ? 0.003 : 0) : 0.0095 * (q - 1))", "(my + (plate == 1 ? 0.0095 * (q - 1) : (q == 1 ? -0.003 : 0))) + (-(0.0006) / 2)", "(0.0008) + ((0.0006) / 2)"], "turn": [90, 0, 0], "count": "(nm - usb) * 3", "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "nm - 1"}, {"id": "mx", "is": "plate == 2 ? (floor(k / mods) - 0.5) * 0.05 : plate == 1 ? (k - (mods - 1) / 2) * 0.0236 : 0"}, {"id": "my", "is": "ph / 2 - (plate == 1 ? 0 : (k % mods - (mods - 1) / 2) * 0.0236)"}], "size": ["plate == 1 ? 0.0228 : 0.0448", "plate == 1 ? 0.0448 : 0.0228", 0.0035], "at": ["mx", "my - (plate == 1 ? 0.0224 : 0.0114)", 0.00175], "round": 0.0008, "material": "front", "levels": [0, 1], "when": "usb"},
+  {"shape": "box", "let": [{"id": "k", "is": "nm - 1"}, {"id": "mx", "is": "plate == 2 ? (floor(k / mods) - 0.5) * 0.05 : plate == 1 ? (k - (mods - 1) / 2) * 0.0236 : 0"}, {"id": "my", "is": "ph / 2 - (plate == 1 ? 0 : (k % mods - (mods - 1) / 2) * 0.0236)"}], "size": ["plate == 1 ? 0.0055 : 0.0125", "plate == 1 ? 0.0125 : 0.0055", 0.0005], "at": ["mx + (plate == 1 ? 0 : (i - 0.5) * 0.02)", "my + (plate == 1 ? (i - 0.5) * 0.02 - 0.00625 : -0.00275)", 0.0036], "count": 2, "material": "shadow_gap", "levels": [0, 0], "when": "usb"},
+  {"shape": "box", "let": [{"id": "k", "is": "nm - 1"}, {"id": "mx", "is": "plate == 2 ? (floor(k / mods) - 0.5) * 0.05 : plate == 1 ? (k - (mods - 1) / 2) * 0.0236 : 0"}, {"id": "my", "is": "ph / 2 - (plate == 1 ? 0 : (k % mods - (mods - 1) / 2) * 0.0236)"}], "size": ["plate == 1 ? 0.0018 : 0.0095", "plate == 1 ? 0.0095 : 0.0018", 0.0005], "at": ["mx + (plate == 1 ? 0.001 : (i - 0.5) * 0.02)", "my + (plate == 1 ? (i - 0.5) * 0.02 - 0.00475 : 0)", 0.0039], "count": 2, "material": "plastic_blue", "levels": [0, 0], "when": "usb"}
+ ],
+ "anchors": [
+  {"id": "plug", "kind": "power", "at": [0, "ph / 2 + ((i % mods) - (mods - 1) / 2) * 0.0236", 0.004], "face": 180, "count": "nm - usb"}
+ ],
+ "facts": [
+  {"id": "sockets", "name": {"pt": "Tomadas", "en": "Sockets"}, "is": "nm - usb", "unit": "count"},
+  {"id": "amps", "name": {"pt": "Corrente (A)", "en": "Rating (A)"}, "is": "amps == 0 ? 10 : 20", "unit": "count"}
+ ]
+}

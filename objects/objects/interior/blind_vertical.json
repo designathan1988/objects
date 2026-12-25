@@ -1,0 +1,52 @@
+{
+ "id": "blind_vertical",
+ "name": {"pt": "Persiana vertical", "en": "Vertical blind"},
+ "group": "interior.decor",
+ "place": "surface",
+ "source": "Medidas de mercado: persiana vertical com lâminas de tecido de 89 ou 127 mm e 0,5 mm, sobrepostas 1 a 2 cm, peso de 3 cm no pé, trilho de 40 x 25 mm, até 5,00 m de largura e 3,00 m de altura",
+ "box": ["w", "h", "bv * 0.9 + 0.02"],
+ "against": "inside",
+ "mount": "up",
+ "fixed": "z",
+ "over": 0.04,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.6, "max": 5, "step": 0.001, "default": 2.0, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.8, "max": 3, "step": 0.001, "default": 2.3, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "up", "name": {"pt": "Altura da base ao piso", "en": "Height above the floor"}, "type": "length", "unit": "m", "min": 0, "max": 1.6, "step": 0.05, "default": 0},
+  {"id": "vane", "name": {"pt": "Lâmina", "en": "Vane"}, "type": "choice", "default": "wide", "options": [{"id": "narrow", "name": {"pt": "89 mm", "en": "89 mm"}}, {"id": "wide", "name": {"pt": "127 mm", "en": "127 mm"}}]},
+  {"id": "tilt", "name": {"pt": "Ângulo das lâminas", "en": "Vane angle"}, "type": "angle", "unit": "deg", "min": 12, "max": 60, "step": 1, "default": 28},
+  {"id": "side", "name": {"pt": "Recolhe para", "en": "Gathers to the"}, "type": "choice", "default": "left", "options": [{"id": "left", "name": {"pt": "Esquerda", "en": "Left"}}, {"id": "right", "name": {"pt": "Direita", "en": "Right"}}]},
+  {"id": "cloth", "name": {"pt": "Lâminas", "en": "Vanes"}, "type": "material", "kinds": ["fabric", "leather"], "default": "cloth_cream"},
+  {"id": "metal", "name": {"pt": "Trilho", "en": "Rail"}, "type": "material", "kinds": ["metal", "paint"], "default": "alu_white"}
+ ],
+ "let": [
+  {"id": "bv", "is": "vane == 0 ? 0.089 : 0.127"},
+  {"id": "nv", "is": "max(4, round(w / (bv * 0.87)))"},
+  {"id": "pv", "is": "w / nv"},
+  {"id": "dd", "is": "bv * 0.9 + 0.02"},
+  {"id": "zv", "is": "0.01"},
+  {"id": "sd", "is": "side == 0 ? -1 : 1"},
+  {"id": "nk", "is": "max(2, ceil(w / 1.2))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["bv", "h - 0.075", 0.0018], "at": ["(-w / 2 + pv * (i + 0.5))", 0.012, "zv"], "count": "nv", "turn": [0, "tilt", 0], "moves": "tilt_", "hide": ["top", "bottom"], "material": "cloth", "levels": [0, 2]},
+  {"shape": "box", "size": ["bv - 0.006", 0.028, 0.0034], "at": ["(-w / 2 + pv * (i + 0.5))", 0.013, "zv"], "count": "nv", "turn": [0, "tilt", 0], "moves": "tilt_", "round": 0.0008, "material": "cloth", "levels": [0, 0]},
+  {"shape": "box", "size": ["bv * 0.5", 0.02, 0.0042], "at": ["(-w / 2 + pv * (i + 0.5))", "h - 0.074", "zv"], "count": "nv", "turn": [0, "tilt", 0], "moves": "tilt_", "round": 0.001, "material": "plastic_white", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.003, 0.03, 0.003], "at": ["(-w / 2 + pv * (i + 0.5))", "h - 0.056", "zv"], "count": "nv", "moves": "draw", "material": "plastic_white", "levels": [0, 0]},
+  {"shape": "box", "size": ["w", 0.026, 0.042], "at": [0, "h - 0.026", "zv"], "round": 0.002, "grain": "x", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.02", 0.003, 0.012], "at": [0, "h - 0.0275", "zv"], "hide": ["top"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": [0.03, 0.004, "zv + dd / 2 - 0.002"], "at": ["-(w / 2 - 0.1) + (w - 0.2) * i / (nk - 1)", "h - 0.0025", "(zv - dd / 2) / 2"], "count": "nk", "round": 0.001, "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [["sd * (w / 2 - 0.004)", "h - 0.02", "(zv + 0.024) + (-0.012)"], ["sd * (w / 2 - 0.004)", "(h - 0.02) + (-(min(1.3, h * 0.65)))", "(zv + 0.024) + (-0.012)"], ["sd * (w / 2 - 0.004)", "(h - 0.02) + (-(min(1.3, h * 0.65))) + (-0.012)", "zv + 0.024"], ["sd * (w / 2 - 0.004)", "(h - 0.02) + (-(min(1.3, h * 0.65)))", "(zv + 0.024) + (0.012)"], ["sd * (w / 2 - 0.004)", "h - 0.02", "(zv + 0.024) + (0.012)"]], "at": [0, 0, 0], "radius": 0.0016, "section": "square", "material": "plastic_white", "levels": [0, 1]},
+  {"shape": "box", "size": [0.012, 0.05, 0.028], "at": ["sd * (w / 2 - 0.004)", "h - 0.045 - min(1.3, h * 0.65)", "zv + 0.024"], "round": 0.003, "material": "plastic_white", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "tilt_", "name": {"pt": "Lâminas", "en": "Vanes"}, "say": {"pt": ["Girar", "Voltar"], "en": ["Turn", "Turn back"]}, "kind": "hinge", "axis": [0, 1, 0], "each": "nv", "at": ["(-w / 2 + pv * (i + 0.5))", 0, "zv"], "open": "86 - tilt", "seconds": 0.8, "on": "draw"},
+  {"id": "draw", "name": {"pt": "Persiana", "en": "Blind"}, "kind": "slide", "axis": [1, 0, 0], "each": "nv", "open": "(side == 0 ? -w / 2 + 0.05 + 0.014 * i : w / 2 - 0.05 - 0.014 * (nv - 1 - i)) - (-w / 2 + pv * (i + 0.5))", "seconds": 2}
+ ],
+ "anchors": [
+  {"id": "cord", "kind": "hand", "at": ["sd * (w / 2)", "h * 0.45", "zv + 0.03"], "face": 180}
+ ],
+ "facts": [
+  {"id": "vanes", "name": {"pt": "Lâminas", "en": "Vanes"}, "is": "nv", "unit": "count"}
+ ]
+}

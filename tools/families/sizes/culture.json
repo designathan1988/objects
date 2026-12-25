@@ -1,0 +1,159 @@
+{
+ "interior.culture": {
+  "seat_row": [
+   [
+    {
+     "w": 0.8
+    },
+    "um lugar"
+   ],
+   [
+    {
+     "w": 2
+    },
+    "2,00 m, 3 lugares"
+   ],
+   [
+    {},
+    "3,30 m, como vem"
+   ],
+   [
+    {
+     "w": 5.2,
+     "cloth": "leather_red",
+     "trim": "walnut_warm"
+    },
+    "5,20 m, couro"
+   ],
+   [
+    {
+     "w": 3.3,
+     "rows": 2,
+     "rise": 0.2
+    },
+    "2 fileiras"
+   ],
+   [
+    {
+     "w": 5.2,
+     "rows": 4,
+     "rise": 0.4,
+     "cloth": "cloth_wine"
+    },
+    "4 fileiras, 32 lugares"
+   ]
+  ],
+  "stage": [
+   [
+    {
+     "w": 2.4,
+     "d": 2.4,
+     "h": 0.2,
+     "steps": "none",
+     "gear": false,
+     "front": "boards"
+    },
+    "2,40 x 2,40 m, 20 cm"
+   ],
+   [
+    {
+     "w": 4,
+     "d": 2.6,
+     "h": 0.4,
+     "front": "open"
+    },
+    "4,00 m, estrutura à mostra"
+   ],
+   [
+    {},
+    "5,00 x 3,00 m, como vem"
+   ],
+   [
+    {
+     "w": 8,
+     "d": 4,
+     "h": 0.8,
+     "front": "boards",
+     "steps": "left"
+    },
+    "8,00 x 4,00 m"
+   ],
+   [
+    {
+     "w": 10,
+     "d": 6,
+     "h": 1,
+     "front": "open"
+    },
+    "10,00 x 6,00 m"
+   ],
+   [
+    {
+     "w": 14,
+     "d": 9,
+     "h": 1.2,
+     "cloth": "cloth_wine"
+    },
+    "14,00 x 9,00 m"
+   ]
+  ],
+  "stage_curtain": [
+   [
+    {
+     "w": 2.4,
+     "h": 2.5,
+     "valance": "straight"
+    },
+    "2,40 x 2,50 m"
+   ],
+   [
+    {
+     "w": 3.6,
+     "h": 3,
+     "frame": "posts",
+     "cloth": "cloth_navy"
+    },
+    "3,60 m, treliça"
+   ],
+   [
+    {},
+    "5,40 x 3,60 m, como vem"
+   ],
+   [
+    {
+     "w": 8,
+     "h": 5,
+     "cloth": "cloth_wine"
+    },
+    "8,00 x 5,00 m",
+    {
+     "open": {
+      "curtain": 0.7
+     }
+    }
+   ],
+   [
+    {
+     "w": 11,
+     "h": 6,
+     "frame": "posts",
+     "valance": "none",
+     "cloth": "cloth_graphite"
+    },
+    "11,00 x 6,00 m",
+    {
+     "open": {
+      "curtain": 1
+     }
+    }
+   ],
+   [
+    {
+     "w": 14,
+     "h": 8
+    },
+    "14,00 x 8,00 m"
+   ]
+  ]
+ }
+}

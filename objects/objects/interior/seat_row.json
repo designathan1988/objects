@@ -1,0 +1,63 @@
+{
+ "id": "seat_row",
+ "name": {"pt": "Fileira de poltronas", "en": "Row of cinema seats"},
+ "group": "interior.culture",
+ "place": "floor",
+ "source": "Medidas de mercado: poltrona de cinema de 56 a 66 cm de eixo a eixo, encosto alto de 1,05 a 1,15 m, 90 cm a 1,20 m entre fileiras, degraus de plateia de 15 a 40 cm, braço de 10 cm com porta-copos",
+ "box": ["w", "h + rise * (rows - 1)", "full_"],
+ "clear": {"front": 0.35},
+ "fixed": "z",
+ "over": 0.03,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura da fileira", "en": "Row width"}, "type": "length", "unit": "m", "min": 0.8, "max": 5.3, "step": 0.001, "default": 3.3, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "rows", "name": {"pt": "Fileiras", "en": "Rows"}, "type": "count", "unit": "count", "min": 1, "max": 4, "step": 1, "default": 1},
+  {"id": "pitch", "name": {"pt": "Distância entre fileiras", "en": "Row spacing"}, "type": "length", "unit": "m", "min": 0.9, "max": 1.4, "step": 0.01, "default": 1.05, "when": "rows > 1"},
+  {"id": "rise", "name": {"pt": "Degrau entre fileiras", "en": "Step between rows"}, "type": "length", "unit": "m", "min": 0, "max": 0.5, "step": 0.01, "default": 0.3, "when": "rows > 1"},
+  {"id": "h", "name": {"pt": "Altura do encosto", "en": "Back height"}, "type": "length", "unit": "m", "min": 0.95, "max": 1.25, "step": 0.001, "default": 1.1, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "cups", "name": {"pt": "Porta-copos", "en": "Cup holders"}, "type": "switch", "default": true},
+  {"id": "glow", "name": {"pt": "Luz de piso", "en": "Floor light"}, "type": "switch", "default": true},
+  {"id": "cloth", "name": {"pt": "Estofado", "en": "Upholstery"}, "type": "material", "kinds": ["fabric", "leather"], "default": "cloth_navy"},
+  {"id": "trim", "name": {"pt": "Braços", "en": "Arms"}, "type": "material", "kinds": ["leather", "fabric", "wood", "paint"], "default": "leather_black"},
+  {"id": "carpet", "name": {"pt": "Piso dos degraus", "en": "Step covering"}, "type": "material", "kinds": ["carpet", "wood", "stone"], "default": "carpet_graphite", "when": "rows > 1"}
+ ],
+ "let": [
+  {"id": "ax", "is": "0.058"},
+  {"id": "seats", "is": "max(1, round((w - 0.116) / 0.62))"},
+  {"id": "pw", "is": "(w - 0.116) / seats"},
+  {"id": "full_", "is": "0.88 + pitch * (rows - 1)"},
+  {"id": "bl", "is": "(h - 0.42) / cos(14) - 0.02"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", "rise * i", "i == rows - 1 ? 0.9 : pitch"], "at": [0, 0, "full_ / 2 + 0.03 - pitch * i - (i == rows - 1 ? 0.45 : pitch / 2)"], "count": "rows", "when": "i > 0 && rise > 0.02", "round": 0.006, "material": "carpet", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.012, 0.025], "at": [0, "rise * i - 0.0105", "full_ / 2 + 0.0195 - pitch * i"], "count": "rows", "when": "i > 0 && rise > 0.02", "material": "steel_brushed", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 1)"}, {"id": "r", "is": "floor(k / seats)"}, {"id": "px", "is": "-w / 2 + ax + pw * (k % seats + 0.5)"}, {"id": "py", "is": "rise * r"}, {"id": "pz", "is": "full_ / 2 - 0.41 - pitch * r"}], "size": ["pw - ax * 2 - 0.006", 0.15, 0.53], "at": ["px", "py + 0.3", "pz + 0.075"], "round": 0.02, "moves": "tip", "count": "rows * seats * 1", "material": "cloth", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 1)"}, {"id": "r", "is": "floor(k / seats)"}, {"id": "px", "is": "-w / 2 + ax + pw * (k % seats + 0.5)"}, {"id": "py", "is": "rise * r"}, {"id": "pz", "is": "full_ / 2 - 0.41 - pitch * r"}], "size": ["pw - ax * 2 - 0.006", 0.012, 0.012], "at": ["px", "py + 0.375", "pz + 0.341"], "moves": "tip", "hide": ["back"], "count": "rows * seats * 1", "material": "trim", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 1)"}, {"id": "r", "is": "floor(k / seats)"}, {"id": "px", "is": "-w / 2 + ax + pw * (k % seats + 0.5)"}, {"id": "py", "is": "rise * r"}, {"id": "pz", "is": "full_ / 2 - 0.41 - pitch * r"}], "size": ["pw - ax * 2 - 0.04", 0.02, 0.44], "at": ["px", "py + 0.282", "pz + 0.06"], "moves": "tip", "count": "rows * seats * 1", "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 1)"}, {"id": "r", "is": "floor(k / seats)"}, {"id": "px", "is": "-w / 2 + ax + pw * (k % seats + 0.5)"}, {"id": "py", "is": "rise * r"}, {"id": "pz", "is": "full_ / 2 - 0.41 - pitch * r"}], "size": ["pw - ax * 2 - 0.006", "bl * 0.66", 0.15], "at": ["px", "py + 0.42 + (bl * 0.33) * cos(14) + (0) * sin(14) - (bl * 0.66) / 2", "pz - 0.2 - (bl * 0.33) * sin(14) + (0) * cos(14)"], "turn": [-14, 0, 0], "round": 0.02, "count": "rows * seats * 1", "material": "cloth", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 1)"}, {"id": "r", "is": "floor(k / seats)"}, {"id": "px", "is": "-w / 2 + ax + pw * (k % seats + 0.5)"}, {"id": "py", "is": "rise * r"}, {"id": "pz", "is": "full_ / 2 - 0.41 - pitch * r"}], "size": ["pw - ax * 2 + 0.04", "bl * 0.345", 0.16], "at": ["px", "py + 0.42 + (bl * 0.83) * cos(14) + (0.004) * sin(14) - (bl * 0.345) / 2", "pz - 0.2 - (bl * 0.83) * sin(14) + (0.004) * cos(14)"], "turn": [-14, 0, 0], "round": 0.02, "count": "rows * seats * 1", "material": "cloth", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 1)"}, {"id": "r", "is": "floor(k / seats)"}, {"id": "px", "is": "-w / 2 + ax + pw * (k % seats + 0.5)"}, {"id": "py", "is": "rise * r"}, {"id": "pz", "is": "full_ / 2 - 0.41 - pitch * r"}], "size": ["pw - ax * 2", "bl", 0.15], "at": ["px", "py + 0.42 + (bl * 0.5) * cos(14) + (0) * sin(14) - (bl) / 2", "pz - 0.2 - (bl * 0.5) * sin(14) + (0) * cos(14)"], "turn": [-14, 0, 0], "hide": ["bottom", "left", "right"], "count": "rows * seats * 1", "material": "cloth", "levels": [2, 2]},
+  {"shape": "box", "size": ["w - 0.12", 0.15, 0.53], "at": [0, "rise * i + 0.3", "full_ / 2 - 0.41 - pitch * i + 0.075"], "count": "rows", "hide": ["left", "right", "back"], "material": "cloth", "levels": [2, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 1)"}, {"id": "r", "is": "floor(k / seats)"}, {"id": "px", "is": "-w / 2 + ax + pw * (k % seats + 0.5)"}, {"id": "py", "is": "rise * r"}, {"id": "pz", "is": "full_ / 2 - 0.41 - pitch * r"}], "size": ["pw - ax * 2 - 0.05", "bl * 0.9", 0.02], "at": ["px", "py + 0.42 + (bl * 0.5) * cos(14) + (-0.082) * sin(14) - (bl * 0.9) / 2", "pz - 0.2 - (bl * 0.5) * sin(14) + (-0.082) * cos(14)"], "turn": [-14, 0, 0], "round": "rows > 2 ? 0 : 0.004", "hide": ["front"], "count": "rows * seats * 1", "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 1)"}, {"id": "r", "is": "floor(k / (seats + 1))"}, {"id": "px", "is": "-w / 2 + ax + pw * (k % (seats + 1))"}, {"id": "py", "is": "rise * r"}, {"id": "pz", "is": "full_ / 2 - 0.41 - pitch * r"}], "size": ["ax * 1.72", 0.06, 0.5], "at": ["px", "py + 0.57", "pz + 0.08"], "round": 0.018, "grain": "z", "count": "rows * (seats + 1) * 1", "material": "trim", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 1)"}, {"id": "r", "is": "floor(k / (seats + 1))"}, {"id": "px", "is": "-w / 2 + ax + pw * (k % (seats + 1))"}, {"id": "py", "is": "rise * r"}, {"id": "pz", "is": "full_ / 2 - 0.41 - pitch * r"}], "size": ["ax * 1.6", 0.62, 0.46], "at": ["px", "py", "pz + 0.07"], "faces": {"top": "trim"}, "hide": ["bottom", "back"], "count": "rows * (seats + 1) * 1", "material": "cloth", "levels": [2, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 1)"}, {"id": "r", "is": "floor(k / (seats + 1))"}, {"id": "px", "is": "-w / 2 + ax + pw * (k % (seats + 1))"}, {"id": "py", "is": "rise * r"}, {"id": "pz", "is": "full_ / 2 - 0.41 - pitch * r"}], "size": ["ax * 1.1", 0.56, 0.4], "at": ["px", "py + 0.015", "pz + 0.03"], "round": "rows > 2 ? 0 : 0.006", "hide": ["top", "bottom"], "count": "rows * (seats + 1) * 1", "material": "cloth", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 1)"}, {"id": "r", "is": "floor(k / (seats + 1))"}, {"id": "px", "is": "-w / 2 + ax + pw * (k % (seats + 1))"}, {"id": "py", "is": "rise * r"}, {"id": "pz", "is": "full_ / 2 - 0.41 - pitch * r"}], "size": ["ax * 1.3", 0.016, 0.46], "at": ["px", "py", "pz + 0.03"], "count": "rows * (seats + 1) * 1", "material": "iron_black", "levels": [0, 1]},
+  {"shape": "lathe", "let": [{"id": "k", "is": "floor(i / 1)"}, {"id": "r", "is": "floor(k / (seats + 1))"}, {"id": "px", "is": "-w / 2 + ax + pw * (k % (seats + 1))"}, {"id": "py", "is": "rise * r"}, {"id": "pz", "is": "full_ / 2 - 0.41 - pitch * r"}], "points": [[0.043, 0.0012], [0.036, 0.0022]], "at": ["px", "py + 0.63", "pz + 0.265"], "count": "rows * (seats + 1) * 1", "when": "cups", "material": "steel_brushed", "levels": [0, 0]},
+  {"shape": "lathe", "let": [{"id": "k", "is": "floor(i / 1)"}, {"id": "r", "is": "floor(k / (seats + 1))"}, {"id": "px", "is": "-w / 2 + ax + pw * (k % (seats + 1))"}, {"id": "py", "is": "rise * r"}, {"id": "pz", "is": "full_ / 2 - 0.41 - pitch * r"}], "points": [[0.036, 0], [0, 0]], "at": ["px", "py + 0.6308", "pz + 0.265"], "count": "rows * (seats + 1) * 1", "when": "cups", "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 1)"}, {"id": "r", "is": "floor(k / (seats + 1))"}, {"id": "px", "is": "-w / 2 + ax + pw * (k % (seats + 1))"}, {"id": "py", "is": "rise * r"}, {"id": "pz", "is": "full_ / 2 - 0.41 - pitch * r"}], "size": ["ax * 0.8", 0.012, 0.004], "at": ["px", "py + 0.06", "pz + 0.2315"], "hide": ["back"], "count": "rows * (seats + 1) * 1", "when": "glow", "material": "led_blue", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 1)"}, {"id": "r", "is": "floor(k / (seats + 1))"}, {"id": "px", "is": "-w / 2 + ax + pw * (k % (seats + 1))"}, {"id": "py", "is": "rise * r"}, {"id": "pz", "is": "full_ / 2 - 0.41 - pitch * r"}], "size": [0.03, 0.03, 0.003], "at": ["px", "py + 0.53", "pz + 0.2305"], "count": "rows * (seats + 1) * 1", "material": "brass", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "tip", "name": {"pt": "Assentos", "en": "Seats"}, "say": {"pt": ["Rebater", "Baixar"], "en": ["Tip up", "Lower"]}, "kind": "hinge", "axis": [1, 0, 0], "each": "rows * seats", "at": [0, "rise * floor(i / seats) + 0.36", "full_ / 2 - 0.41 - pitch * floor(i / seats) - 0.14"], "open": -68, "seconds": 0.6}
+ ],
+ "lights": [
+  {"at": ["-w / 2 + w * (i % 2 + 0.5) / 2", "rise * floor(i / 2) + 0.12", "full_ / 2 - 0.1 - pitch * floor(i / 2)"], "lumens": 60, "kelvin": 9000, "count": "glow ? 2 * rows : 0"}
+ ],
+ "anchors": [
+  {"id": "seat", "kind": "sit", "at": ["-w / 2 + ax + pw * (i % seats + 0.5)", "rise * floor(i / seats) + 0.46", "full_ / 2 - 0.34 - pitch * floor(i / seats)"], "face": 0, "count": "rows * seats"}
+ ],
+ "facts": [
+  {"id": "seats", "name": {"pt": "Lugares", "en": "Seats"}, "is": "rows * seats", "unit": "count"},
+  {"id": "rows", "name": {"pt": "Fileiras", "en": "Rows"}, "is": "rows", "unit": "count"}
+ ]
+}

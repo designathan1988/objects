@@ -1,0 +1,64 @@
+{
+ "id": "seat",
+ "name": {"pt": "Assento de auditório", "en": "Auditorium seat"},
+ "group": "interior.culture",
+ "place": "floor",
+ "source": "Medidas de mercado: poltrona de auditório com 55 a 60 cm de eixo a eixo, assento rebatível a 44 cm do piso, encosto até 90 cm-1,00 m, 70 cm de fundo aberta e 45 cm fechada, braço a 62 cm",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 0.35},
+ "over": "tablet ? 0.03 : 0.02",
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.54, "max": 0.75, "step": 0.001, "default": 0.6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.56, "max": 0.75, "step": 0.001, "default": 0.6, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.85, "max": 1.15, "step": 0.001, "default": 1.0, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "side", "name": {"pt": "Lateral", "en": "Side"}, "type": "choice", "default": "leg", "options": [{"id": "leg", "name": {"pt": "Pé de ferro", "en": "Iron leg"}}, {"id": "panel", "name": {"pt": "Painel estofado", "en": "Upholstered panel"}}]},
+  {"id": "back", "name": {"pt": "Costas do encosto", "en": "Back shell"}, "type": "choice", "default": "wood", "options": [{"id": "wood", "name": {"pt": "Madeira", "en": "Wood"}}, {"id": "cloth", "name": {"pt": "Estofada", "en": "Upholstered"}}]},
+  {"id": "tablet", "name": {"pt": "Prancheta", "en": "Writing tablet"}, "type": "switch", "default": false},
+  {"id": "tag", "name": {"pt": "Número do lugar", "en": "Seat number"}, "type": "switch", "default": true},
+  {"id": "cloth", "name": {"pt": "Estofado", "en": "Upholstery"}, "type": "material", "kinds": ["fabric", "leather"], "default": "cloth_wine"},
+  {"id": "wood", "name": {"pt": "Braços e concha", "en": "Arms and shell"}, "type": "material", "kinds": ["wood", "paint"], "default": "walnut_warm"},
+  {"id": "metal", "name": {"pt": "Ferragem", "en": "Ironwork"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black"}
+ ],
+ "let": [
+  {"id": "xs", "is": "w / 2 - 0.026"},
+  {"id": "sw", "is": "w - 0.104"},
+  {"id": "sd", "is": "d - 0.18"},
+  {"id": "rise_", "is": "(h - 0.436) / cos(10)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": [0.05, 0.012, "d - 0.14"], "at": ["(i == 0 ? -1 : 1) * xs", 0, -0.02], "count": 2, "round": 0.003, "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.008, 0.008, 0.008], "at": ["(i % 2 == 0 ? -1 : 1) * xs", 0.012, "i < 2 ? d / 2 - 0.12 : -d / 2 + 0.08"], "count": 4, "material": "steel", "levels": [0, 0], "today": "skip"},
+  {"shape": "prism", "size": [0.03], "points": [["-d / 2 + 0.1", 0.01], ["d / 2 - 0.13", 0.01], ["d / 2 - 0.2", 0.05, 0.03], ["-0.0", 0.3, 0.2], ["0.02", 0.52, 0.1], ["d / 2 - 0.14", 0.578], ["-d / 2 + 0.12", 0.578], ["-d / 2 + 0.15", 0.35, 0.2], ["-d / 2 + 0.1", 0.05, 0.03]], "at": ["(i == 0 ? -1 : 1) * xs", 0, 0], "turn": [0, -90, 0], "count": 2, "round": 0.004, "material": "metal", "levels": [0, 2], "when": "side == 0", "today": "skip"},
+  {"shape": "box", "size": [0.045, 0.55, "d - 0.16"], "at": ["(i == 0 ? -1 : 1) * xs", 0.03, -0.02], "count": 2, "round": 0.012, "grain": "y", "material": "cloth", "levels": [0, 2], "when": "side == 1"},
+  {"shape": "box", "size": [0.034, 0.03, "d - 0.2"], "at": ["(i == 0 ? -1 : 1) * xs", 0.008, -0.02], "count": 2, "material": "metal", "levels": [0, 1], "when": "side == 1"},
+  {"shape": "box", "size": [0.052, 0.024, "d - 0.14"], "at": ["(i == 0 ? -1 : 1) * xs", 0.58, 0.005], "count": 2, "round": 0.009, "grain": "z", "material": "wood", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.014, "sw + 0.03", 0.014], "at": [0, "(0.375) + (-(sw + 0.03) / 2)", "-d / 2 + 0.19"], "turn": [0, 0, 90], "material": "metal", "levels": [0, 1], "today": "skip"},
+  {"shape": "box", "size": [0.02, 0.07, 0.09], "at": ["(i == 0 ? -1 : 1) * (sw / 2 + 0.006)", 0.345, "-d / 2 + 0.2"], "count": 2, "round": 0.003, "material": "metal", "levels": [0, 0], "today": "skip"},
+  {"shape": "puff", "size": ["sw - 0.014", 0.11, "sd"], "at": [0, 0.352, "-d / 2 + 0.17 + sd / 2"], "round": 0.042, "crown": 0.016, "seam": 0.004, "material": "cloth", "levels": [0, 2], "moves": "tip"},
+  {"shape": "box", "size": ["sw - 0.05", 0.014, "sd - 0.05"], "at": [0, 0.342, "-d / 2 + 0.17 + sd / 2"], "round": 0.005, "grain": "x", "material": "wood", "levels": [0, 1], "moves": "tip"},
+  {"shape": "puff", "size": ["sw - 0.014", "rise_ + 0.04", 0.085], "at": [0, "(0.43) + ((rise_ / 2 - 0.02) * cos(10)) + ((0.01) * sin(10)) + (-(rise_ + 0.04) / 2)", "(-d / 2 + 0.18) + (-(rise_ / 2 - 0.02) * sin(10)) + ((0.01) * cos(10))"], "turn": [-10, 0, 0], "round": 0.034, "crown": 0.014, "seam": 0.004, "material": "cloth", "levels": [0, 2], "today": "skip"},
+  {"shape": "box", "size": ["sw - 0.02", "rise_ - 0.03", 0.012], "at": [0, "(0.43) + ((rise_ / 2 - 0.02) * cos(10)) + ((-0.038) * sin(10)) + (-(rise_ - 0.03) / 2)", "(-d / 2 + 0.18) + (-(rise_ / 2 - 0.02) * sin(10)) + ((-0.038) * cos(10))"], "turn": [-10, 0, 0], "when": "back == 0", "round": 0.004, "grain": "y", "material": "wood", "levels": [0, 1], "today": "skip"},
+  {"shape": "box", "size": ["sw - 0.02", "rise_ - 0.03", 0.02], "at": [0, "(0.43) + ((rise_ / 2 - 0.02) * cos(10)) + ((-0.036) * sin(10)) + (-(rise_ - 0.03) / 2)", "(-d / 2 + 0.18) + (-(rise_ / 2 - 0.02) * sin(10)) + ((-0.036) * cos(10))"], "turn": [-10, 0, 0], "when": "back == 1", "round": 0.009, "material": "cloth", "levels": [0, 1], "today": "skip"},
+  {"shape": "box", "size": [0.022, 0.2, 0.03], "at": ["(i == 0 ? -1 : 1) * (sw / 2 - 0.004)", 0.4, "-d / 2 + 0.165"], "count": 2, "turn": [-10, 0, 0], "round": 0.003, "material": "metal", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "size": [0.05, 0.034, 0.003], "at": [0, "(0.43) + ((rise_ - 0.08) * cos(10)) + ((back == 0 ? -0.0455 : -0.0475) * sin(10)) + (-(0.034) / 2)", "(-d / 2 + 0.18) + (-(rise_ - 0.08) * sin(10)) + ((back == 0 ? -0.0455 : -0.0475) * cos(10))"], "turn": [-10, 0, 0], "round": 0.001, "material": "brass", "levels": [0, 0], "when": "tag", "today": "skip"},
+  {"shape": "box", "size": [0.003, 0.02, 0.0008], "at": [-0.007, "(0.43) + ((rise_ - 0.08) * cos(10)) + ((back == 0 ? -0.0474 : -0.0494) * sin(10)) + (-(0.02) / 2)", "(-d / 2 + 0.18) + (-(rise_ - 0.08) * sin(10)) + ((back == 0 ? -0.0474 : -0.0494) * cos(10))"], "turn": [-10, 0, 0], "material": "sign_black", "levels": [0, 0], "when": "tag", "today": "skip"},
+  {"shape": "box", "size": [0.003, 0.02, 0.0008], "at": [0.007, "(0.43) + ((rise_ - 0.08) * cos(10)) + ((back == 0 ? -0.0474 : -0.0494) * sin(10)) + (-(0.02) / 2)", "(-d / 2 + 0.18) + (-(rise_ - 0.08) * sin(10)) + ((back == 0 ? -0.0474 : -0.0494) * cos(10))"], "turn": [-10, 0, 0], "material": "sign_black", "levels": [0, 0], "when": "tag", "today": "skip"},
+  {"shape": "box", "size": [0.05, 0.03, 0.003], "at": [0, 0.375, "-d / 2 + 0.17 + sd - 0.0005"], "round": 0.001, "material": "brass", "levels": [0, 0], "moves": "tip", "when": "tag", "today": "skip"},
+  {"shape": "box", "size": [0.003, 0.018, 0.0008], "at": ["-0.007", 0.381, "-d / 2 + 0.17 + sd + 0.0012"], "hide": ["back", "left", "right", "top", "bottom"], "material": "sign_black", "levels": [0, 0], "moves": "tip", "when": "tag", "today": "skip"},
+  {"shape": "box", "size": [0.003, 0.018, 0.0008], "at": ["0.007", 0.381, "-d / 2 + 0.17 + sd + 0.0012"], "hide": ["back", "left", "right", "top", "bottom"], "material": "sign_black", "levels": [0, 0], "moves": "tip", "when": "tag", "today": "skip"},
+  {"shape": "box", "size": [0.012, 0.25, 0.25], "at": ["w / 2 + 0.012", 0.352, 0.165], "round": 0.004, "grain": "z", "material": "wood", "levels": [0, 1], "moves": "tablet", "when": "tablet"},
+  {"shape": "tube", "path": [[0, 0, -0.11], [0, 0, 0.11]], "at": ["w / 2 + 0.008", 0.612, 0.165], "radius": 0.007, "material": "metal", "levels": [0, 0], "when": "tablet", "today": "skip"},
+  {"shape": "box", "size": [0.03, 0.01, 0.03], "at": ["w / 2 - 0.004", 0.604, "i == 0 ? 0.08 : 0.25"], "count": 2, "material": "metal", "levels": [0, 0], "when": "tablet", "today": "skip"},
+  {"shape": "box", "size": ["sw - 0.01", 0.12, "sd"], "at": [0, 0.34, "-d / 2 + 0.17 + sd / 2"], "round": 0.02, "material": "cloth", "today": "only"},
+  {"shape": "box", "size": ["sw - 0.01", "h - 0.42", 0.1], "at": [0, 0.42, "-d / 2 + 0.07"], "round": 0.02, "material": "cloth", "today": "only"},
+  {"shape": "box", "size": [0.045, 0.57, 0.1], "at": ["(i == 0 ? -1 : 1) * xs", 0.01, -0.06], "count": 2, "material": "metal", "today": "only"}
+ ],
+ "moving": [
+  {"id": "tip", "name": {"pt": "Assento", "en": "Seat"}, "say": {"pt": ["Rebater", "Baixar"], "en": ["Tip up", "Lower"]}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, 0.375, "-d / 2 + 0.19"], "open": -76, "seconds": 0.6},
+  {"id": "tablet", "name": {"pt": "Prancheta", "en": "Tablet"}, "kind": "hinge", "axis": [0, 0, 1], "at": ["w / 2 + 0.008", 0.612, 0], "open": 270, "seconds": 1.1, "each": "tablet ? 1 : 0"}
+ ],
+ "anchors": [
+  {"id": "seat", "kind": "sit", "at": [0, 0.46, 0.03], "face": 0}
+ ],
+ "today": {"kind": "seat", "set": {"w": 0.6, "d": 0.6, "h": 1}}
+}

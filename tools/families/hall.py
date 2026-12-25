@@ -1,4 +1,4 @@
-"""What the halls share, those of culture, of worship and of sport: leaning boards, curtains that open, candles, crosses, discs and bars. Writes nothing by itself."""
+"""What the halls share, those of culture, of worship and of sport: leaning boards, curtains that open, candles, crosses and round parts that lie down. Writes nothing by itself."""
 from office import *
 
 CLOTHS = lambda d, pt="Tecido", en="Fabric", id="cloth", when=None: stuff(id, pt, en, d, "fabric leather", when)
@@ -42,18 +42,11 @@ def candle(at, r, tall, count=None, let=None, when=None, lit="1", lv=MID):
     """A wax candle with its wick and its flame, which glows when the object is on."""
     kw = dict(count=count, let=let, when=when)
     x, y, z = at
-    return [cyl(r, tall, at, "ivory", lv, round=0.002, **kw), cyl(0.0012, 0.012, [x, v(y, tall), z], "charcoal", NEAR, **kw), lathe([[0, 0], [0.0055, 0.008], [0.0035, 0.022], [0, 0.036]], [x, v(y, tall, 0.008), z], "ember", NEAR, **kw)]
+    return [cyl(r, tall, at, "ivory", lv, round=0.002, **kw), cyl(0.0012, 0.012, [x, v(y, tall), z], "charcoal", NEAR, **kw), lathe([[0, 0], [0.0055, 0.008], [0.0035, 0.022], [0, 0.036]], [x, v(y, tall, 0.008), z], "bulb_warm", NEAR, **kw)]
 
 
 def cross_flat(x, y, z, tall, m, thick=0.004, bar_=0.09, side=False, lv=NEAR, **k):
     """A small Latin cross in relief; y is its foot, z (or x with `side`) the face it lies on."""
     b = f"({tall}) * {bar_}"
-    a, c = (b, f"({tall}) * 0.62"), (tall, b)
     size = lambda wide, high: (thick, high, wide) if side else (wide, high, thick)
     return [box(*size(b, tall), [x, y, z], m, lv, round=0.001, **k), box(*size(f"({tall}) * 0.6", b), [x, v(y, f"({tall}) * 0.62"), z], m, lv, round=0.001, **k)]
-
-
-def discs(n, x, y, z, r, t, m, let=None, lv=MID, moves=None, when=None):
-    """Weight discs on a bar along x, one at each place of `n`: a body, a raised hub and a steel sleeve. r and t may speak of i."""
-    kw = dict(let=let, count=n, moves=moves, when=when)
-    return [lying(r, t, [x, y, z], m, lv, round=0.003, **kw), lying(f"({r}) * 0.42", f"({t}) + 0.006", [x, y, z], m, NEAR, **kw), lying(f"min(0.032, ({r}) * 0.3)", f"({t}) + 0.01", [x, y, z], "steel", NEAR, **kw), box(t, f"({r}) * 1.8", f"({r}) * 1.8", [x, v(y, f"-({r}) * 0.9"), z], m, FAR, **kw)]

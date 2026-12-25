@@ -1,0 +1,64 @@
+{
+ "id": "speaker",
+ "name": {"pt": "Caixa de som", "en": "Speaker"},
+ "group": "interior.electronics",
+ "place": "surface",
+ "source": "Medidas de mercado: caixa de estante de 16 a 22 cm por 28 a 38 cm e 22 a 30 cm de fundo, alto-falante de 13 a 16 cm e tweeter de 25 mm; torre de 90 cm a 1,10 m; portátil de 20 a 30 cm por 9 cm",
+ "box": ["form == 0 ? w * many + gap2 * (many - 1) : w", "form == 0 ? h : rp * 2 + 0.006", "form == 0 ? d : rp * 2"],
+ "mount": 0.75,
+ "over": 0.03,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.15, "max": 0.38, "step": 0.001, "default": 0.2, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.22, "max": 1.1, "step": 0.001, "default": 0.34, "handle": {"axis": "y", "still": "floor"}, "when": "form == 0"},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.16, "max": 0.4, "step": 0.001, "default": 0.24, "handle": {"axis": "z", "still": "middle"}, "when": "form == 0"},
+  {"id": "form", "name": {"pt": "Modelo", "en": "Model"}, "type": "choice", "default": "box", "options": [{"id": "box", "name": {"pt": "Caixa acústica", "en": "Cabinet"}}, {"id": "tube", "name": {"pt": "Portátil", "en": "Portable"}}]},
+  {"id": "many", "name": {"pt": "Quantas caixas", "en": "How many"}, "type": "count", "unit": "count", "min": 1, "max": 5, "step": 1, "default": 2, "when": "form == 0"},
+  {"id": "gap2", "name": {"pt": "Distância entre elas", "en": "Space between them"}, "type": "length", "unit": "m", "min": 0.02, "max": 1.5, "step": 0.01, "default": 0.16, "when": "form == 0 && many > 1"},
+  {"id": "grille", "name": {"pt": "Tela na frente", "en": "Front grille"}, "type": "switch", "default": false, "when": "form == 0"},
+  {"id": "lit", "name": {"pt": "Ligado", "en": "Switched on"}, "type": "switch", "default": true},
+  {"id": "body", "name": {"pt": "Caixa", "en": "Cabinet"}, "type": "material", "kinds": ["wood", "paint", "plastic"], "default": "walnut_warm", "when": "form == 0"},
+  {"id": "cloth", "name": {"pt": "Tecido", "en": "Cloth"}, "type": "material", "kinds": ["fabric", "leather"], "default": "cloth_graphite", "when": "form == 1 || grille"}
+ ],
+ "let": [
+  {"id": "rp", "is": "clamp(w * 0.21, 0.035, 0.07)"},
+  {"id": "tw", "is": "clamp(w * 0.13, 0.02, 0.034)"},
+  {"id": "rw", "is": "min(min(w / 2 - 0.022, 0.13), (h - 0.075 - 2 * tw) / 2)"},
+  {"id": "woofs", "is": "clamp(floor((h - 0.05 - 2 * tw) / (2 * rw + 0.02)), 1, 5)"},
+  {"id": "wy", "is": "0.03 + rw + (h - 0.055 - 2 * tw - woofs * (2 * rw + 0.02)) * (woofs > 2 ? 1 : 0.4)"},
+  {"id": "zf", "is": "d / 2 - 0.0049"}
+ ],
+ "parts": [
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["w", "h - 0.01", "d - 0.012"], "at": ["(-w * (many - 1) / 2 - gap2 * (many - 1) / 2 + (w + gap2) * k)", 0.01, -0.006], "count": "many", "round": 0.004, "grain": "y", "material": "body", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["w - 0.014", "h - 0.024", 0.012], "at": ["(-w * (many - 1) / 2 - gap2 * (many - 1) / 2 + (w + gap2) * k)", 0.017, "d / 2 - 0.011"], "count": "many", "round": 0.003, "material": "lacquer_black", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "cyl", "let": [{"id": "k", "is": "floor(i / 4)"}], "size": [0.012, 0.0105, 0.012], "at": ["(-w * (many - 1) / 2 - gap2 * (many - 1) / 2 + (w + gap2) * k) + (i % 2 == 0 ? -1 : 1) * (w / 2 - 0.03)", 0, "(i % 4 < 2 ? -1 : 1) * (d / 2 - 0.035)"], "count": "many * 4", "material": "rubber", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "lathe", "let": [{"id": "k", "is": "floor(i / woofs)"}, {"id": "q", "is": "i % woofs"}], "points": [["(rw) * 0.98", 0], ["rw", 0.007], ["(rw) * 0.93", 0.0125], ["(rw) * 0.8", 0.0095], ["(rw) * 0.4", 0.0018], ["(rw) * 0.34", 0.0045], ["(rw) * 0.2", 0.0085], [0, 0.0095]], "at": ["(-w * (many - 1) / 2 - gap2 * (many - 1) / 2 + (w + gap2) * k)", "wy + (2 * rw + 0.02) * q", "zf"], "turn": [90, 0, 0], "count": "many * woofs", "material": "graphite", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "lathe", "let": [{"id": "k", "is": "floor(i / woofs)"}], "points": [["rw + 0.007", 0], ["rw + 0.006", 0.003], ["rw - 0.001", 0.004], ["rw - 0.003", 0]], "at": ["(-w * (many - 1) / 2 - gap2 * (many - 1) / 2 + (w + gap2) * k)", "wy + (2 * rw + 0.02) * (i % woofs)", "zf"], "count": "many * woofs", "turn": [90, 0, 0], "material": "steel_brushed", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "cyl", "let": [{"id": "k", "is": "floor(i / woofs)"}], "size": ["rw", 0.003, "rw"], "at": ["(-w * (many - 1) / 2 - gap2 * (many - 1) / 2 + (w + gap2) * k)", "(wy + (2 * rw + 0.02) * (i % woofs)) + (-(0.003) / 2)", "(zf) + ((0.003) / 2)"], "turn": [90, 0, 0], "count": "many * woofs", "when": "(!grille) && (form == 0)", "material": "plastic_grey", "levels": [1, 2]},
+  {"shape": "lathe", "let": [{"id": "k", "is": "i"}], "points": [["tw", 0], ["tw", 0.004], ["tw * 0.75", 0.0035], ["tw * 0.42", 0.001], ["tw * 0.38", 0.006], ["tw * 0.24", 0.0105], [0, 0.012]], "at": ["(-w * (many - 1) / 2 - gap2 * (many - 1) / 2 + (w + gap2) * k)", "h - 0.024 - tw", "zf"], "count": "many", "turn": [90, 0, 0], "when": "(!grille) && (form == 0)", "material": "alu_natural", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [0.004, 0.004, 0.001], "at": ["(-w * (many - 1) / 2 - gap2 * (many - 1) / 2 + (w + gap2) * k) + w / 2 - 0.022", 0.026, "zf + 0.0002"], "count": "many", "when": "(lit) && (form == 0)", "hide": ["back"], "material": "led_blue", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["w - 0.012", "h - 0.022", 0.0125], "at": ["(-w * (many - 1) / 2 - gap2 * (many - 1) / 2 + (w + gap2) * k)", 0.016, "zf + 0.0066"], "count": "many", "round": 0.004, "moves": "front", "material": "cloth", "levels": [0, 2], "when": "(grille) && (form == 0)"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [0.026, 0.005, 0.001], "at": ["(-w * (many - 1) / 2 - gap2 * (many - 1) / 2 + (w + gap2) * k) - w / 2 + 0.03", 0.026, "zf + 0.013"], "count": "many", "moves": "front", "material": "brass", "levels": [0, 0], "when": "(grille) && (form == 0)"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["w * 0.4", 0.05, 0.002], "at": ["(-w * (many - 1) / 2 - gap2 * (many - 1) / 2 + (w + gap2) * k)", 0.05, "-d / 2 - 0.0002"], "count": "many", "hide": ["front"], "material": "plastic_black", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "cyl", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": [0.007, 0.012, 0.007], "at": ["(-w * (many - 1) / 2 - gap2 * (many - 1) / 2 + (w + gap2) * k) + (i % 2 == 0 ? -1 : 1) * 0.014", "(0.075) + (-(0.012) / 2)", "(-d / 2 - 0.0125) + ((0.012) / 2)"], "turn": [90, 0, 0], "count": "many * 2", "material": ["plastic_red", "plastic_black"], "levels": [0, 0], "when": "form == 0"},
+  {"shape": "lathe", "let": [{"id": "k", "is": "i"}], "points": [[0.02, 0], [0.028, 0], [0.026, 0.004], [0.02, 0.0045]], "at": ["(-w * (many - 1) / 2 - gap2 * (many - 1) / 2 + (w + gap2) * k)", "h * 0.68", "-d / 2 + 0.0002"], "count": "many", "turn": [-90, 0, 0], "material": "plastic_black", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}], "size": [0.0205, 0.001, 0.0205], "at": ["(-w * (many - 1) / 2 - gap2 * (many - 1) / 2 + (w + gap2) * k)", "(h * 0.68) + (-(0.001) / 2)", "(-d / 2 - 0.001) + ((0.001) / 2)"], "turn": [90, 0, 0], "count": "many", "material": "shadow_gap", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "cyl", "size": ["rp", "w - 0.05", "rp"], "at": [0, "(rp + 0.006) + (-(w - 0.05) / 2)", 0], "turn": [0, 0, 90], "material": "cloth", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "lathe", "points": [["rp - 0.003", "w / 2 - 0.028"], ["rp + 0.0008", "w / 2 - 0.028"], ["rp + 0.0008", "w / 2 - 0.012", 0.004], ["rp * 0.94", "w / 2 - 0.004", 0.006], ["rp * 0.7", "w / 2 - 0.004"]], "at": [0, "rp + 0.006", 0], "count": 2, "turn": [0, 0, "i == 0 ? 90 : -90"], "material": "plastic_black", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "lathe", "points": [["rp * 0.7", "w / 2 - 0.004"], ["rp * 0.6", "w / 2 - 0.012"], ["rp * 0.42", "w / 2 - 0.012"], ["rp * 0.35", "w / 2 - 0.006"], [0, "w / 2 - 0.006"]], "at": [0, "rp + 0.006", 0], "count": 2, "turn": [0, 0, "i == 0 ? 90 : -90"], "material": "graphite", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "lathe", "points": [["rp - 0.001", "w / 2 - 0.0335"], ["rp + 0.0016", "w / 2 - 0.031"], ["rp + 0.001", "w / 2 - 0.0285"]], "at": [0, "rp + 0.006", 0], "count": 2, "turn": [0, 0, "i == 0 ? 90 : -90"], "when": "(lit) && (form == 1)", "material": "led_blue", "levels": [0, 1]},
+  {"shape": "box", "size": ["w * 0.55", 0.009, "rp * 1.0"], "at": [0, 0, 0], "round": 0.002, "material": "rubber", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "box", "size": ["w * 0.42", 0.0065, 0.026], "at": [0, "2 * rp + 0.002", 0], "round": 0.003, "material": "rubber", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "box", "size": ["i == 1 ? 0.0022 : 0.011", 0.0008, "i == 1 ? 0.011 : 0.0022"], "at": ["i < 2 ? w * 0.14 : -w * 0.14", "2 * rp + 0.0082 + (i == 1 ? 0.0002 : 0)", 0], "count": 3, "material": "signal_white", "levels": [0, 0], "when": "form == 1"},
+  {"shape": "prism", "size": [0.0008], "points": [[-0.005, -0.006], [0.006, 0], [-0.005, 0.006]], "at": [0, "2 * rp + 0.0088", 0], "turn": [-90, 0, 0], "material": "signal_white", "levels": [0, 0], "when": "form == 1"},
+  {"shape": "tube", "path": [["w / 2 - 0.02", "rp + 0.006", "-rp + 0.004"], ["w / 2 + 0.01", "rp + 0.03", "-rp - 0.01"], ["w / 2 + 0.012", "rp - 0.02", "-rp + 0.01"], ["w / 2 - 0.02", "rp - 0.006", "-rp + 0.004"]], "at": [0, 0, 0], "radius": 0.004, "bend": 0.02, "material": "rope_sisal", "levels": [0, 0], "when": "form == 1"}
+ ],
+ "moving": [
+  {"id": "front", "name": {"pt": "Telas", "en": "Grilles"}, "kind": "slide", "axis": [0, 0, 1], "each": "many", "open": 0.09, "seconds": 0.5, "when": "form == 0 && grille", "say": {"pt": ["Tirar", "Pôr"], "en": ["Take off", "Put on"]}}
+ ],
+ "anchors": [
+  {"id": "plug", "kind": "power", "at": [0, "0.07", "form == 0 ? -d / 2 : -rp"], "face": 0}
+ ],
+ "facts": [
+  {"id": "drivers", "name": {"pt": "Alto-falantes", "en": "Drivers"}, "is": "form == 0 ? many * (woofs + 1) : 2", "unit": "count"}
+ ]
+}

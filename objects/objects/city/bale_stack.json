@@ -1,0 +1,46 @@
+{
+ "id": "bale_stack",
+ "name": {"pt": "Fardos", "en": "Bales"},
+ "group": "city.waste",
+ "place": "ground",
+ "source": "Medidas de mercado: fardos de 1,10 x 0,75 x 0,80 m (papelão 250 kg, PET 200 kg, latas 220 kg), pilhas de 3 a 4 alturas, sobre caibros que os livram do chão",
+ "box": ["w", "h", "d"],
+ "over": 0.08,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 1.1, "max": 7.2, "step": 0.001, "default": 3.5, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.75, "max": 3.4, "step": 0.001, "default": 1.65, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.8, "max": 4.2, "step": 0.001, "default": 2.4, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "goods", "name": {"pt": "Material", "en": "Material"}, "type": "choice", "default": "mix_", "options": [{"id": "card", "name": {"pt": "Papelão", "en": "Cardboard"}}, {"id": "pet", "name": {"pt": "Garrafas PET", "en": "PET bottles"}}, {"id": "cans", "name": {"pt": "Latas", "en": "Cans"}}, {"id": "mixed", "name": {"pt": "Plástico misturado", "en": "Mixed plastic"}}, {"id": "mix_", "name": {"pt": "Cada fileira de um material", "en": "One for each row"}}]},
+  {"id": "size", "name": {"pt": "Comprimento do fardo", "en": "Bale length"}, "type": "length", "unit": "m", "min": 0.8, "max": 1.6, "step": 0.05, "default": 1.12},
+  {"id": "stepped", "name": {"pt": "Pilha em degraus", "en": "Stepped stack"}, "type": "switch", "default": true, "when": "w > 2 * size && h > 1.4"},
+  {"id": "tag", "name": {"pt": "Etiquetas", "en": "Tags"}, "type": "switch", "default": true}
+ ],
+ "let": [
+  {"id": "nx", "is": "clamp(floor((w + 0.05) / size), 1, 5)"},
+  {"id": "px", "is": "w / nx"},
+  {"id": "nz", "is": "max(1, round(d / 0.82))"},
+  {"id": "pz", "is": "d / nz"},
+  {"id": "lev", "is": "clamp(round((h - 0.1) / 0.76), 1, 5)"},
+  {"id": "bh", "is": "(h - 0.1) / lev - 0.004"},
+  {"id": "n0", "is": "nx * nz"},
+  {"id": "n1", "is": "lev > 1 ? nz * (stepped ? max(1, nx - 1) : nx) : 0"},
+  {"id": "n2", "is": "lev > 2 ? nz * (stepped ? max(1, nx - 2) : nx) : 0"},
+  {"id": "n3", "is": "lev > 3 ? nz * (stepped ? max(1, nx - 3) : nx) : 0"},
+  {"id": "n4", "is": "lev > 4 ? nz * (stepped ? max(1, nx - 4) : nx) : 0"},
+  {"id": "nall", "is": "min(26, n0 + n1 + n2 + n3 + n4)"}
+ ],
+ "parts": [
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 6)"}, {"id": "j", "is": "i % 6"}, {"id": "ly", "is": "k < n0 ? 0 : k < n0 + n1 ? 1 : k < n0 + n1 + n2 ? 2 : k < n0 + n1 + n2 + n3 ? 3 : 4"}, {"id": "kq", "is": "k - (ly > 0 ? n0 : 0) - (ly > 1 ? n1 : 0) - (ly > 2 ? n2 : 0) - (ly > 3 ? n3 : 0)"}, {"id": "ex", "is": "stepped ? max(1, nx - ly) : nx"}, {"id": "ox", "is": "(kq % ex - (ex - 1) / 2) * px + 0.03 * (rand(k + 71) - 0.5)"}, {"id": "oz", "is": "(floor(kq / ex) - (nz - 1) / 2) * pz + 0.03 * (rand(k + 72) - 0.5)"}, {"id": "oy", "is": "0.1 + ly * (bh + 0.004)"}, {"id": "r1", "is": "rand(k * 31 + j * 5 + 1)"}, {"id": "r2", "is": "rand(k * 31 + j * 5 + 2)"}, {"id": "r3", "is": "rand(k * 31 + j * 5 + 3)"}], "size": ["(px - 0.03) * (0.95 + 0.05 * r1)", "(bh) / 6 - 0.003", "(pz - 0.03) * (0.94 + 0.06 * r2)"], "at": ["ox + (px - 0.03) * 0.012 * (r3 - 0.5)", "oy + (bh) * j / 6", "oz + (pz - 0.03) * 0.012 * (r1 - 0.5)"], "count": "(nall) * 6", "pick": "(goods == 4 ? (k % ex + ly) % 4 : goods) * 4 + floor(r3 * 3.99)", "round": 0.011, "grain": "x", "material": ["bale_card", "bale_kraft", "bale_card", "bale_paper", "bale_pet", "bale_pet_pale", "bale_pet", "bale_pet_pale", "bale_can", "bale_can_dark", "bale_can", "bale_can_dark", "bale_mix", "bale_pet", "bale_mix", "bale_pet_pale"], "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}, {"id": "ly", "is": "k < n0 ? 0 : k < n0 + n1 ? 1 : k < n0 + n1 + n2 ? 2 : k < n0 + n1 + n2 + n3 ? 3 : 4"}, {"id": "kq", "is": "k - (ly > 0 ? n0 : 0) - (ly > 1 ? n1 : 0) - (ly > 2 ? n2 : 0) - (ly > 3 ? n3 : 0)"}, {"id": "ex", "is": "stepped ? max(1, nx - ly) : nx"}, {"id": "ox", "is": "(kq % ex - (ex - 1) / 2) * px + 0.03 * (rand(k + 71) - 0.5)"}, {"id": "oz", "is": "(floor(kq / ex) - (nz - 1) / 2) * pz + 0.03 * (rand(k + 72) - 0.5)"}, {"id": "oy", "is": "0.1 + ly * (bh + 0.004)"}], "size": ["px - 0.03", "bh", "pz - 0.03"], "at": ["ox", "oy", "oz"], "count": "nall", "pick": "(goods == 4 ? (k % ex + ly) % 4 : goods) * 4 + (k % 2)", "material": ["bale_card", "bale_kraft", "bale_card", "bale_paper", "bale_pet", "bale_pet_pale", "bale_pet", "bale_pet_pale", "bale_can", "bale_can_dark", "bale_can", "bale_can_dark", "bale_mix", "bale_pet", "bale_mix", "bale_pet_pale"], "levels": [2, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 4)"}, {"id": "ly", "is": "k < n0 ? 0 : k < n0 + n1 ? 1 : k < n0 + n1 + n2 ? 2 : k < n0 + n1 + n2 + n3 ? 3 : 4"}, {"id": "kq", "is": "k - (ly > 0 ? n0 : 0) - (ly > 1 ? n1 : 0) - (ly > 2 ? n2 : 0) - (ly > 3 ? n3 : 0)"}, {"id": "ex", "is": "stepped ? max(1, nx - ly) : nx"}, {"id": "ox", "is": "(kq % ex - (ex - 1) / 2) * px + 0.03 * (rand(k + 71) - 0.5)"}, {"id": "oz", "is": "(floor(kq / ex) - (nz - 1) / 2) * pz + 0.03 * (rand(k + 72) - 0.5)"}, {"id": "oy", "is": "0.1 + ly * (bh + 0.004)"}], "size": [0.007, "(bh) + 0.006", "(pz - 0.03) + 0.006"], "at": ["ox + (px - 0.03) * ((i % 4 + 0.5) / 4 - 0.5)", "oy - 0.001", "oz"], "count": "(nall) * 4", "material": "iron_black", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 7)"}, {"id": "j", "is": "i % 7"}, {"id": "ly", "is": "k < n0 ? 0 : k < n0 + n1 ? 1 : k < n0 + n1 + n2 ? 2 : k < n0 + n1 + n2 + n3 ? 3 : 4"}, {"id": "kq", "is": "k - (ly > 0 ? n0 : 0) - (ly > 1 ? n1 : 0) - (ly > 2 ? n2 : 0) - (ly > 3 ? n3 : 0)"}, {"id": "ex", "is": "stepped ? max(1, nx - ly) : nx"}, {"id": "ox", "is": "(kq % ex - (ex - 1) / 2) * px + 0.03 * (rand(k + 71) - 0.5)"}, {"id": "oz", "is": "(floor(kq / ex) - (nz - 1) / 2) * pz + 0.03 * (rand(k + 72) - 0.5)"}, {"id": "oy", "is": "0.1 + ly * (bh + 0.004)"}, {"id": "r1", "is": "rand(k * 41 + j * 5 + 301)"}, {"id": "r2", "is": "rand(k * 41 + j * 5 + 302)"}, {"id": "r3", "is": "rand(k * 41 + j * 5 + 303)"}], "size": ["0.05 + 0.09 * r1", "0.008 + 0.03 * (j % 2)", "0.05 + 0.05 * r2"], "at": ["ox + (px - 0.03) * 0.9 * (r3 - 0.5)", "oy + (bh) * (0.08 + 0.84 * r2)", "oz + (pz - 0.03) * 0.478"], "count": "(nall) * 7", "pick": "(goods == 4 ? (k % ex + ly) % 4 : goods) * 4 + (j % 4)", "turn": ["60 * (r1 - 0.5)", "50 * (r2 - 0.5)", "70 * (r3 - 0.5)"], "round": 0.004, "material": ["bale_card", "bale_kraft", "bale_card", "bale_paper", "bale_pet", "bale_pet_pale", "bale_pet", "bale_pet_pale", "bale_can", "bale_can_dark", "bale_can", "bale_can_dark", "bale_mix", "bale_pet", "bale_mix", "bale_pet_pale"], "levels": [0, 0]},
+  {"shape": "box", "size": [0.09, 0.09, "d - 0.05"], "at": ["-(nx * px) / 2 + 0.15 + (nx * px - 0.3) * i / (nx * 2 - 1)", 0.005, 0], "count": "nx * 2", "grain": "z", "round": 0.004, "material": "weathered", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}, {"id": "ly", "is": "k < n0 ? 0 : k < n0 + n1 ? 1 : k < n0 + n1 + n2 ? 2 : k < n0 + n1 + n2 + n3 ? 3 : 4"}, {"id": "kq", "is": "k - (ly > 0 ? n0 : 0) - (ly > 1 ? n1 : 0) - (ly > 2 ? n2 : 0) - (ly > 3 ? n3 : 0)"}, {"id": "ex", "is": "stepped ? max(1, nx - ly) : nx"}, {"id": "ox", "is": "(kq % ex - (ex - 1) / 2) * px + 0.03 * (rand(k + 71) - 0.5)"}, {"id": "oz", "is": "(floor(kq / ex) - (nz - 1) / 2) * pz + 0.03 * (rand(k + 72) - 0.5)"}, {"id": "oy", "is": "0.1 + ly * (bh + 0.004)"}], "size": [0.14, 0.1, 0.002], "at": ["ox - px * 0.2", "oy + bh * 0.6", "oz + pz / 2 + 0.004"], "count": "tag ? nall : 0", "hide": ["back"], "when": "oz > (nz - 1.5) * pz / 2", "material": "signal_white", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 2)"}, {"id": "ly", "is": "k < n0 ? 0 : k < n0 + n1 ? 1 : k < n0 + n1 + n2 ? 2 : k < n0 + n1 + n2 + n3 ? 3 : 4"}, {"id": "kq", "is": "k - (ly > 0 ? n0 : 0) - (ly > 1 ? n1 : 0) - (ly > 2 ? n2 : 0) - (ly > 3 ? n3 : 0)"}, {"id": "ex", "is": "stepped ? max(1, nx - ly) : nx"}, {"id": "ox", "is": "(kq % ex - (ex - 1) / 2) * px + 0.03 * (rand(k + 71) - 0.5)"}, {"id": "oz", "is": "(floor(kq / ex) - (nz - 1) / 2) * pz + 0.03 * (rand(k + 72) - 0.5)"}, {"id": "oy", "is": "0.1 + ly * (bh + 0.004)"}], "size": ["0.1 - 0.03 * (i % 2)", 0.01, 0.0015], "at": ["ox - px * 0.2", "oy + bh * 0.6 + 0.025 + 0.03 * (i % 2)", "oz + pz / 2 + 0.0055"], "count": "tag ? nall * 2 : 0", "when": "oz > (nz - 1.5) * pz / 2", "material": "lacquer_black", "levels": [0, 0]}
+ ],
+ "facts": [
+  {"id": "bales", "name": {"pt": "Fardos", "en": "Bales"}, "is": "nall", "unit": "count"},
+  {"id": "mass", "name": {"pt": "Peso, cerca de", "en": "Weight, about"}, "is": "round(nall * px * pz * bh * 270 / 50) * 50", "unit": "kg"}
+ ]
+}

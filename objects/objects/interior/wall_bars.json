@@ -1,0 +1,51 @@
+{
+ "id": "wall_bars",
+ "name": {"pt": "Espaldar", "en": "Wall bars"},
+ "group": "interior.sport",
+ "place": "floor",
+ "source": "Medidas de mercado: espaldar de 80 cm a 1,00 m por módulo e 2,30 a 2,60 m de altura, 14 a 16 barras ovais de 40 x 30 mm a cada 14 a 16 cm, a mais alta avançada 10 cm, montante de 12 x 4 cm, fixado por parafusos",
+ "box": ["w", "h", "deep"],
+ "clear": {"front": 1},
+ "against": "inside",
+ "over": 0.03,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.8, "max": 6, "step": 0.001, "default": 1.8, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.14, "max": 0.24, "step": 0.001, "default": 0.17, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.8, "max": 2.9, "step": 0.001, "default": 2.45, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "gap", "name": {"pt": "Distância entre barras", "en": "Bar spacing"}, "type": "length", "unit": "m", "min": 0.12, "max": 0.22, "step": 0.005, "default": 0.15},
+  {"id": "chin", "name": {"pt": "Barra fixa", "en": "Pull-up bar"}, "type": "switch", "default": true},
+  {"id": "mat_", "name": {"pt": "Colchão na base", "en": "Mat at the foot"}, "type": "switch", "default": true},
+  {"id": "wood", "name": {"pt": "Madeira", "en": "Wood"}, "type": "material", "kinds": ["wood", "paint"], "default": "beech"},
+  {"id": "metal", "name": {"pt": "Ferragem", "en": "Ironwork"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black"}
+ ],
+ "let": [
+  {"id": "deep", "is": "mat_ ? 1.12 : chin ? 0.52 : d"},
+  {"id": "zw", "is": "-deep / 2 + 0.002"},
+  {"id": "bays", "is": "max(1, round((w - 0.04) / 0.9))"},
+  {"id": "bw_", "is": "(w - 0.038) / bays"},
+  {"id": "rungs", "is": "round((h - 0.42) / gap) + 1"},
+  {"id": "mats_", "is": "max(1, round(w / 1.2))"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": [0.038], "points": [["zw", 0], ["zw + 0.11", 0], ["zw + 0.11", "h - 0.3"], ["zw + d - 0.02", "h - 0.16", 0.03], ["zw + d - 0.02", "h - 0.02", 0.02], ["zw", "h"]], "at": ["-w / 2 + 0.019 + (w - 0.038) / bays * i", 0, 0], "turn": [0, -90, 0], "count": "bays + 1", "round": 0.004, "grain": "y", "material": "wood", "levels": [0, 2]},
+  {"shape": "prism", "size": ["(w - 0.038) / bays - 0.036"], "points": [["0.015 * 1.0", "0.021 * 0.0"], ["0.015 * 0.809", "0.021 * 0.588"], ["0.015 * 0.309", "0.021 * 0.951"], ["0.015 * -0.309", "0.021 * 0.951"], ["0.015 * -0.809", "0.021 * 0.588"], ["0.015 * -1.0", "0.021 * 0.0"], ["0.015 * -0.809", "0.021 * -0.588"], ["0.015 * -0.309", "0.021 * -0.951"], ["0.015 * 0.309", "0.021 * -0.951"], ["0.015 * 0.809", "0.021 * -0.588"]], "at": ["-w / 2 + 0.019 + (w - 0.038) / bays * (floor(i / rungs) + 0.5)", "0.12 + (h - 0.42) / (rungs - 1) * (i % rungs)", "zw + 0.075"], "count": "bays * rungs", "turn": [0, 90, 0], "grain": "z", "material": "wood", "levels": [0, 1]},
+  {"shape": "prism", "size": ["(w - 0.038) / bays - 0.036"], "points": [["0.017 * 1.0", "0.022 * 0.0"], ["0.017 * 0.809", "0.022 * 0.588"], ["0.017 * 0.309", "0.022 * 0.951"], ["0.017 * -0.309", "0.022 * 0.951"], ["0.017 * -0.809", "0.022 * 0.588"], ["0.017 * -1.0", "0.022 * 0.0"], ["0.017 * -0.809", "0.022 * -0.588"], ["0.017 * -0.309", "0.022 * -0.951"], ["0.017 * 0.309", "0.022 * -0.951"], ["0.017 * 0.809", "0.022 * -0.588"]], "at": ["-w / 2 + 0.019 + (w - 0.038) / bays * (i + 0.5)", "h - 0.09", "zw + d - 0.055"], "count": "bays", "turn": [0, 90, 0], "grain": "z", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.04", 0.04, 0.03], "at": [0, "0.1 + (h - 0.42) / (rungs - 1) * i", "zw + 0.075"], "count": "rungs", "hide": ["left", "right", "back"], "material": "wood", "levels": [2, 2]},
+  {"shape": "box", "size": ["w - 0.04", 0.09, 0.02], "at": [0, "i == 0 ? 0.02 : h - 0.12", "zw + 0.012"], "count": 2, "hide": ["left", "right"], "grain": "x", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": [0.05, 0.05, 0.006], "at": ["-w / 2 + 0.019 + (w - 0.038) / bays * floor(i / 2) + (floor(i / 2) == bays ? -0.044 : 0.044)", "i % 2 == 0 ? 0.2 : h - 0.5", "zw + 0.003"], "count": "2 * (bays + 1)", "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.008, 0.008, 0.008], "at": ["-w / 2 + 0.019 + (w - 0.038) / bays * floor(i / 2) + (floor(i / 2) == bays ? -0.044 : 0.044)", "(i % 2 == 0 ? 0.2 : h - 0.5) + 0.021", "zw + 0.01"], "count": "2 * (bays + 1)", "turn": [90, 0, 0], "material": "steel", "levels": [0, 0]},
+  {"shape": "tube", "path": [["-0.5 * bw_ + 0.05", "h - 0.24", "zw + 0.075"], ["-0.5 * bw_ + 0.05", "h - 0.06", "zw + 0.5"], ["0.5 * bw_ - 0.05", "h - 0.06", "zw + 0.5"], ["0.5 * bw_ - 0.05", "h - 0.24", "zw + 0.075"]], "at": ["-w / 2 + 0.019 + bw_ / 2", 0, 0], "radius": 0.016, "bend": 0.05, "material": "metal", "levels": [0, 2], "when": "chin"},
+  {"shape": "cyl", "size": [0.0195, 0.13, 0.0195], "at": ["-w / 2 + 0.019 + bw_ / 2 + (i == 0 ? -1 : 1) * bw_ * 0.27", "(h - 0.06) + (-(0.13) / 2)", "zw + 0.5"], "turn": [0, 0, 90], "count": 2, "material": "rubber", "levels": [0, 0], "when": "chin"},
+  {"shape": "tube", "path": [["0", "h - 0.52", "zw + 0.095"], ["0", "h - 0.12", "zw + 0.36"]], "at": ["-w / 2 + 0.019 + bw_ / 2 + (i == 0 ? -1 : 1) * (0.5 * bw_ - 0.05)", 0, 0], "radius": 0.012, "count": 2, "material": "metal", "levels": [0, 1], "when": "chin"},
+  {"shape": "box", "size": ["w / mats_ - 0.006", 0.06, 0.98], "at": ["-w / 2 + w / mats_ * (i + 0.5)", 0, "zw + 0.13 + 0.49"], "count": "mats_", "round": 0.014, "material": "vinyl_blue", "levels": [0, 2], "when": "mat_"},
+  {"shape": "box", "size": ["w / mats_ - 0.03", 0.004, 0.003], "at": ["-w / 2 + w / mats_ * (i + 0.5)", 0.028, "zw + 0.13 + 0.9802"], "count": "mats_", "material": "plastic_black", "levels": [0, 0], "when": "mat_"},
+  {"shape": "box", "size": [0.12, 0.02, 0.012], "at": ["-w / 2 + w / mats_ * (i + 0.5)", 0.02, "zw + 0.13 + 0.985"], "count": "mats_", "round": 0.004, "material": "plastic_black", "levels": [0, 0], "when": "mat_"}
+ ],
+ "anchors": [
+  {"id": "climb", "kind": "stand", "at": ["-w / 2 + (w - 0.038) / bays * (i + 0.5)", 0, "zw + 0.7"], "face": 180, "count": "bays"}
+ ],
+ "facts": [
+  {"id": "bars", "name": {"pt": "Barras por módulo", "en": "Bars in a module"}, "is": "rungs + 1", "unit": "count"}
+ ]
+}

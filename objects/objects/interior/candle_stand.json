@@ -1,0 +1,70 @@
+{
+ "id": "candle_stand",
+ "name": {"pt": "Castiçal", "en": "Candle stand"},
+ "group": "interior.worship",
+ "place": "floor",
+ "source": "Medidas de mercado: castiçal de piso de 90 cm a 1,60 m, vela de altar de 6 a 8 cm por 30 a 60 cm, candelabro de 3, 5 ou 7 velas a cada 9 a 14 cm, velário com copos de 6 cm a cada 9 cm em degraus de 10 cm",
+ "box": ["form == 0 ? base_ : w", "h", "form == 2 ? 0.2 + 0.1 * tiers : base_"],
+ "fixed": "z",
+ "over": 0.02,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.36, "max": 1.8, "step": 0.001, "default": 0.72, "handle": {"axis": "x", "still": "middle"}, "when": "form > 0"},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.85, "max": 2.0, "step": 0.001, "default": 1.45, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "form", "name": {"pt": "Forma", "en": "Form"}, "type": "choice", "default": "branches", "options": [{"id": "single", "name": {"pt": "Uma vela", "en": "Single candle"}}, {"id": "branches", "name": {"pt": "Candelabro", "en": "Candelabrum"}}, {"id": "votive", "name": {"pt": "Velário de copos", "en": "Votive rack"}}]},
+  {"id": "arms", "name": {"pt": "Velas", "en": "Candles"}, "type": "count", "unit": "count", "min": 3, "max": 9, "step": 1, "default": 7, "when": "form == 1"},
+  {"id": "tiers", "name": {"pt": "Degraus", "en": "Tiers"}, "type": "count", "unit": "count", "min": 2, "max": 6, "step": 1, "default": 4, "when": "form == 2"},
+  {"id": "tall", "name": {"pt": "Altura da vela", "en": "Candle height"}, "type": "length", "unit": "m", "min": 0.08, "max": 0.5, "step": 0.005, "default": 0.2, "when": "form < 2"},
+  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass"}
+ ],
+ "let": [
+  {"id": "base_", "is": "form == 0 ? 0.32 : clamp(w * 0.42, 0.24, 0.42)"},
+  {"id": "stem", "is": "h - tall - (form == 0 ? 0.05 : 0.048)"},
+  {"id": "spread", "is": "(w - 0.07) / (arms - 1)"},
+  {"id": "dv", "is": "0.2 + 0.1 * tiers"},
+  {"id": "per", "is": "max(3, floor((w - 0.1) / 0.09))"},
+  {"id": "ty0", "is": "h - 0.16 - 0.1 * (tiers - 1)"},
+  {"id": "tz0", "is": "dv / 2 - 0.05"}
+ ],
+ "parts": [
+  {"shape": "lathe", "points": [["base_ / 2 - 0.02", 0.035], ["base_ / 2 - 0.02", 0.05], ["base_ * 0.36", 0.07], ["base_ * 0.2", 0.09], ["base_ * 0.11", 0.12], [0.02, 0.17], [0.017, "stem * 0.3"], [0.034, "stem * 0.3 + 0.03"], [0.034, "stem * 0.3 + 0.05"], [0.017, "stem * 0.3 + 0.08"], [0.014, "stem * 0.62"], [0.028, "stem * 0.62 + 0.025"], [0.014, "stem * 0.62 + 0.05"], [0.013, "stem"], [0, "stem"]], "at": [0, 0, 0], "material": "metal", "levels": [0, 1], "when": "form < 2"},
+  {"shape": "cyl", "size": [0.018, "stem - 0.04", 0.018], "at": [0, 0.04, 0], "material": "metal", "levels": [2, 2], "when": "form < 2"},
+  {"shape": "cyl", "size": ["base_ / 2 - 0.02", 0.1, 0.03], "at": [0, 0.035, 0], "material": "metal", "levels": [2, 2], "when": "form < 2"},
+  {"shape": "ball", "size": [0.022], "at": ["cos(90 + i * 120) * (base_ / 2 - 0.035)", 0.022, "sin(90 + i * 120) * (base_ / 2 - 0.035)"], "count": 3, "material": "metal", "levels": [0, 0], "when": "form < 2"},
+  {"shape": "lathe", "points": [[0.012, -0.03], [0.05, -0.005], [0.085, 0.006], [0.087, 0.012], [0.04, 0.006], [0, 0.006]], "at": [0, "stem", 0], "material": "metal", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "cyl", "size": [0.034, "tall", 0.034], "at": [0, "stem + 0.006", 0], "round": 0.002, "material": "ivory", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "cyl", "size": [0.0012, 0.012, 0.0012], "at": [0, "(stem + 0.006) + (tall)", 0], "material": "charcoal", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "lathe", "points": [[0, 0], [0.0055, 0.008], [0.0035, 0.022], [0, 0.036]], "at": [0, "(stem + 0.006) + (tall) + (0.008)", 0], "material": "bulb_warm", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "tube", "let": [{"id": "ra", "is": "spread * (i + 1 - (arms % 2 == 0 ? 0.5 : 0))"}], "path": [["ra * -1.0", "-ra * 0.0 * 0.92", 0], ["ra * -0.9659", "-ra * 0.2588 * 0.92", 0], ["ra * -0.866", "-ra * 0.5 * 0.92", 0], ["ra * -0.7071", "-ra * 0.7071 * 0.92", 0], ["ra * -0.5", "-ra * 0.866 * 0.92", 0], ["ra * -0.2588", "-ra * 0.9659 * 0.92", 0], ["ra * -0.0", "-ra * 1.0 * 0.92", 0], ["ra * 0.2588", "-ra * 0.9659 * 0.92", 0], ["ra * 0.5", "-ra * 0.866 * 0.92", 0], ["ra * 0.7071", "-ra * 0.7071 * 0.92", 0], ["ra * 0.866", "-ra * 0.5 * 0.92", 0], ["ra * 0.9659", "-ra * 0.2588 * 0.92", 0], ["ra * 1.0", "-ra * 0.0 * 0.92", 0]], "at": [0, "stem - 0.03", 0], "radius": 0.0085, "count": "floor(arms / 2)", "material": "metal", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "lathe", "points": [[0.0085, -0.035], [0.016, -0.02], [0.012, -0.012], [0.03, 0], [0.034, 0.008], [0.014, 0.004], [0, 0.004]], "at": ["spread * (i - (arms - 1) / 2)", "stem", 0], "count": "arms", "material": "metal", "levels": [0, 0], "when": "form == 1"},
+  {"shape": "cyl", "size": [0.012, 0.012, 0.034], "at": ["spread * (i - (arms - 1) / 2)", "stem - 0.006", 0], "count": "arms", "material": "metal", "levels": [1, 1], "when": "form == 1"},
+  {"shape": "cyl", "size": [0.0125, "tall", 0.0125], "at": ["spread * (i - (arms - 1) / 2)", "stem + 0.004", 0], "round": 0.002, "count": "arms", "material": "ivory", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "cyl", "size": [0.0012, 0.012, 0.0012], "at": ["spread * (i - (arms - 1) / 2)", "(stem + 0.004) + (tall)", 0], "count": "arms", "material": "charcoal", "levels": [0, 0], "when": "form == 1"},
+  {"shape": "lathe", "points": [[0, 0], [0.0055, 0.008], [0.0035, 0.022], [0, 0.036]], "at": ["spread * (i - (arms - 1) / 2)", "(stem + 0.004) + (tall) + (0.008)", 0], "count": "arms", "material": "bulb_warm", "levels": [0, 0], "when": "form == 1"},
+  {"shape": "box", "size": [0.024, "tall + 0.02", 0.024], "at": ["spread * (i - (arms - 1) / 2)", "stem + 0.004", 0], "count": "arms", "hide": ["top", "bottom"], "material": "ivory", "levels": [2, 2], "when": "form == 1"},
+  {"shape": "tube", "path": [[0, 0.004, "-dv / 2 + 0.03"], [0, "h - 0.14", "-dv / 2 + 0.03"]], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.03)", 0, 0], "radius": 0.011, "section": "square", "count": 2, "material": "metal", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "tube", "path": [[0, 0.004, "dv / 2 - 0.02"], [0, "h - 0.1 - 0.1 * tiers", "dv / 2 - 0.03"], [0, "h - 0.15", "-dv / 2 + 0.03"]], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.03)", 0, 0], "radius": 0.011, "section": "square", "count": 2, "material": "metal", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "tube", "path": [["-w / 2 + 0.03", 0, 0], ["w / 2 - 0.03", 0, 0]], "at": [0, "i < 2 ? 0.16 : 0.62", "i % 2 == 0 ? -dv / 2 + 0.03 : dv / 2 - 0.022"], "radius": 0.009, "section": "square", "count": 2, "material": "metal", "levels": [0, 1], "when": "form == 2"},
+  {"shape": "box", "size": ["w - 0.02", 0.006, 0.1], "at": [0, "ty0 + 0.1 * i", "tz0 - 0.1 * i"], "count": "tiers", "round": 0.002, "material": "metal", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "box", "size": ["w - 0.02", 0.02, 0.004], "at": [0, "ty0 + 0.1 * i", "tz0 - 0.1 * i + 0.049"], "count": "tiers", "round": 0.001, "material": "metal", "levels": [0, 1], "when": "form == 2"},
+  {"shape": "lathe", "points": [[0.02, 0], [0.028, 0.05], [0.025, 0.05], [0.017, 0.006], [0, 0.006]], "at": ["-w / 2 + 0.05 + (w - 0.1) * (i % per + 0.5) / per", "ty0 + 0.0062 + 0.1 * floor(i / per)", "tz0 - 0.1 * floor(i / per)"], "count": "per * tiers", "pick": "floor(rand(i + 3) * 3.99)", "material": ["glass_ruby", "glass_ruby", "glass_amber", "glass_cobalt"], "levels": [0, 0], "when": "form == 2"},
+  {"shape": "box", "size": [0.012, 0.02, 0.012], "at": ["-w / 2 + 0.05 + (w - 0.1) * (i % per + 0.5) / per", "ty0 + 0.03 + 0.1 * floor(i / per)", "tz0 - 0.1 * floor(i / per)"], "count": "per * tiers", "when": "(rand(i + 40) < 0.72) && (form == 2)", "taper": 0.5, "turn": [180, 0, 0], "material": "bulb_warm", "levels": [0, 0]},
+  {"shape": "box", "size": ["(w - 0.1) / 4 * 0.86", 0.05, 0.05], "at": ["-w / 2 + 0.05 + (w - 0.1) * (i % 4 + 0.5) / 4", "ty0 + 0.0062 + 0.1 * floor(i / 4)", "tz0 - 0.1 * floor(i / 4)"], "count": "4 * tiers", "pick": "i % 3 == 1 ? 1 : 0", "hide": ["bottom", "back"], "material": ["glass_ruby", "glass_amber"], "levels": [1, 2], "when": "form == 2"},
+  {"shape": "box", "size": ["w * 0.42", 0.14, 0.12], "at": [0, "ty0 - 0.2", "dv / 2 - 0.08"], "round": 0.004, "material": "metal", "levels": [0, 1], "when": "form == 2"},
+  {"shape": "box", "size": ["w * 0.16", 0.006, 0.05], "at": [0, "ty0 - 0.0605", "dv / 2 - 0.08"], "hide": ["bottom"], "material": "shadow_gap", "levels": [0, 0], "when": "form == 2"},
+  {"shape": "box", "size": ["(0.11) * 0.12", 0.11, 0.003], "at": [0, "ty0 - 0.185", "dv / 2 - 0.0185"], "round": 0.001, "material": "iron_black", "levels": [0, 0], "when": "form == 2"},
+  {"shape": "box", "size": ["(0.11) * 0.6", "(0.11) * 0.12", 0.003], "at": [0, "(ty0 - 0.185) + ((0.11) * 0.62)", "dv / 2 - 0.0185"], "round": 0.001, "material": "iron_black", "levels": [0, 0], "when": "form == 2"},
+  {"shape": "tube", "path": [["-w / 2 + 0.03", "h - 0.14", 0], ["-w * 0.22", "h - 0.05", 0], [0, "h - 0.03", 0], ["w * 0.22", "h - 0.05", 0], ["w / 2 - 0.03", "h - 0.14", 0]], "at": [0, 0, "-dv / 2 + 0.03"], "radius": 0.006, "section": "square", "material": "metal", "levels": [0, 1], "when": "form == 2"},
+  {"shape": "box", "size": ["(0.034) * 0.22", "0.034", 0.01], "at": [0, "h - 0.035", "-dv / 2 + 0.03"], "round": 0.001, "material": "metal", "levels": [0, 0], "when": "form == 2"},
+  {"shape": "box", "size": ["(0.034) * 0.6", "(0.034) * 0.22", 0.01], "at": [0, "(h - 0.035) + ((0.034) * 0.62)", "-dv / 2 + 0.03"], "round": 0.001, "material": "metal", "levels": [0, 0], "when": "form == 2"}
+ ],
+ "lights": [
+  {"at": [0, "form == 2 ? h : h + 0.02", 0.04], "lumens": "form == 0 ? 40 : form == 1 ? 25 * arms : 12 * per * tiers", "kelvin": 1900}
+ ],
+ "anchors": [
+  {"id": "light", "kind": "stand", "at": [0, 0, "form == 2 ? dv / 2 + 0.4 : base_ / 2 + 0.4"], "face": 180}
+ ],
+ "facts": [
+  {"id": "candles", "name": {"pt": "Velas", "en": "Candles"}, "is": "form == 0 ? 1 : form == 1 ? arms : per * tiers", "unit": "count"}
+ ]
+}

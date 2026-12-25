@@ -1,0 +1,51 @@
+{
+ "id": "crossing_diamond",
+ "name": {"pt": "Cruzamento de trilhos", "en": "Diamond crossing"},
+ "group": "city.rail",
+ "place": "ground",
+ "source": "Medidas de mercado: bitola métrica de 1,00 m, padrão de 1,435 m e larga de 1,60 m (as três são usadas no Brasil), medida entre as faces internas dos boletos; ângulo de 40 a 90 graus, corações fundidos com calhas de 45 mm, contratrilhos de 90 cm, dormentes compridos no meio, na direção da bissetriz",
+ "box": ["max(w, w * cos(ang) + 2 * bf * sin(ang))", "h", "w * sin(ang) + 2 * bf * cos(ang)"],
+ "fixed": "z",
+ "over": 0.05,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento de cada via", "en": "Length of each track"}, "type": "length", "unit": "m", "min": 9, "max": 24, "step": 0.001, "default": 10, "handle": {"axis": "x", "still": "middle", "at": ["w / 2", "h", 0]}},
+  {"id": "h", "name": {"pt": "Altura até o topo do trilho", "en": "Height to the top of the rail"}, "type": "length", "unit": "m", "min": 0.45, "max": 1, "step": 0.001, "default": 0.55, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "ang", "name": {"pt": "Ângulo entre as vias", "en": "Angle between the tracks"}, "type": "angle", "unit": "deg", "min": 40, "max": 90, "step": 1, "default": 60},
+  {"id": "gauge", "name": {"pt": "Bitola", "en": "Gauge"}, "type": "choice", "default": "metric", "options": [{"id": "metric", "name": {"pt": "Métrica, 1,00 m", "en": "Metre, 1.00 m"}}, {"id": "standard", "name": {"pt": "Padrão, 1,435 m", "en": "Standard, 1.435 m"}}, {"id": "broad", "name": {"pt": "Larga, 1,60 m", "en": "Broad, 1.60 m"}}]},
+  {"id": "rail", "name": {"pt": "Trilho", "en": "Rail"}, "type": "choice", "default": "tr57", "options": [{"id": "tr45", "name": {"pt": "TR-45", "en": "TR-45 (45 kg/m)"}}, {"id": "tr57", "name": {"pt": "TR-57", "en": "TR-57 (57 kg/m)"}}, {"id": "uic60", "name": {"pt": "UIC 60", "en": "UIC 60 (60 kg/m)"}}]},
+  {"id": "pitch", "name": {"pt": "Distância entre dormentes", "en": "Sleeper spacing"}, "type": "length", "unit": "m", "min": 0.5, "max": 0.8, "step": 0.01, "default": 0.6},
+  {"id": "wood", "name": {"pt": "Dormentes", "en": "Sleepers"}, "type": "material", "kinds": ["wood"], "default": "oak_smoked", "when": "1"},
+  {"id": "checks", "name": {"pt": "Contratrilhos", "en": "Check rails"}, "type": "switch", "default": true}
+ ],
+ "let": [
+  {"id": "g", "is": "gauge == 0 ? 1 : gauge == 1 ? 1.435 : 1.6"},
+  {"id": "rz", "is": "g / 2 + 0.035"},
+  {"id": "sl", "is": "gauge == 0 ? 2 : g + 1.15"},
+  {"id": "rh", "is": "rail == 0 ? 0.143 : rail == 1 ? 0.168 : 0.172"},
+  {"id": "ys", "is": "h - rh - 0.02"},
+  {"id": "yb", "is": "ys - 0.03"},
+  {"id": "bt", "is": "sl / 2 + 0.28"},
+  {"id": "bf", "is": "bt + yb * 1.3"},
+  {"id": "mg", "is": "0.23 / sin(ang)"},
+  {"id": "uc", "is": "sl / 2 / tan(ang / 2) + 0.15"},
+  {"id": "uz", "is": "uc * cos(ang / 2)"},
+  {"id": "na", "is": "max(1, round((w / 2 - uc) / pitch))"},
+  {"id": "nm", "is": "max(3, round(2 * uz / pitch))"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": ["w"], "points": [["-(bf)", 0], ["bf", 0], ["bt", "yb - 0.004 * i", 0.06], ["-(bt)", "yb - 0.004 * i", 0.06]], "at": [0, 0, 0], "turn": [0, "-90 + i * ang", 0], "count": 2, "joined": true, "material": "ballast", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "yaw", "is": "floor(i / (2 * na)) * ang"}, {"id": "q", "is": "i % (2 * na)"}, {"id": "u", "is": "(q % 2 * 2 - 1) * (uc + (w / 2 - uc) * (floor(q / 2) + 0.5) / na)"}], "size": [0.24, 0.17, "sl"], "at": ["(u) * cos(yaw) + (0) * sin(yaw)", "ys - 0.17", "(0) * cos(yaw) - (u) * sin(yaw)"], "count": "4 * na", "turn": [0, "yaw + 1.5 * (rand(i) - 0.5)", 0], "round": 0.01, "hide": ["bottom"], "grain": "z", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "u", "is": "uz * ((i + 0.5) / nm * 2 - 1)"}], "size": [0.24, 0.17, "2 * abs(u) * tan(ang / 2) + (sl + 0.2) / cos(ang / 2)"], "at": ["(u) * cos(ang / 2) + (0) * sin(ang / 2)", "ys - 0.17", "(0) * cos(ang / 2) - (u) * sin(ang / 2)"], "count": "nm", "turn": [0, "ang / 2", 0], "round": 0.01, "hide": ["bottom"], "grain": "z", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "yaw", "is": "floor(i / (4 * na)) * ang"}, {"id": "sd", "is": "i % 2 * 2 - 1"}, {"id": "q", "is": "floor(i / 2) % (2 * na)"}, {"id": "u", "is": "(q % 2 * 2 - 1) * (uc + (w / 2 - uc) * (floor(q / 2) + 0.5) / na)"}], "size": [0.17, 0.02, 0.36], "at": ["(u) * cos(yaw) + (sd * rz) * sin(yaw)", "ys", "(sd * rz) * cos(yaw) - (u) * sin(yaw)"], "count": "8 * na", "turn": [0, "yaw", 0], "hide": ["bottom"], "material": "rail_rust", "levels": [0, 1]},
+  {"shape": "prism", "let": [{"id": "yaw", "is": "floor(i / 6) * ang"}, {"id": "a", "is": "(floor(i / 3) % 2 * 2 - 1) * rz"}, {"id": "c", "is": "i % 3"}, {"id": "xs", "is": "(i < 6 ? -1 : 1) * a * cos(ang) / sin(ang)"}, {"id": "ua", "is": "c == 0 ? -w / 2 : xs + (c == 1 ? -1 : 1) * rz / sin(ang) + mg"}, {"id": "ub", "is": "c == 2 ? w / 2 : xs + (c == 0 ? -1 : 1) * rz / sin(ang) - mg"}, {"id": "us", "is": "ua"}, {"id": "ue", "is": "ub"}], "size": ["max(0.05, ue - us)"], "points": [[0.068, 0], [0.068, 0.011], [0.012, 0.028], [0.008, "rh - 0.05"], [0.033, "rh - 0.038"], [0.035, "rh - 0.01"], [0.026, "rh"], [-0.026, "rh"], [-0.035, "rh - 0.01"], [-0.033, "rh - 0.038"], [-0.008, "rh - 0.05"], [-0.012, 0.028], [-0.068, 0.011], [-0.068, 0]], "at": ["((us + ue) / 2) * cos(yaw) + (a) * sin(yaw)", "h - rh", "(a) * cos(yaw) - ((us + ue) / 2) * sin(yaw)"], "turn": [0, "-90 + yaw", 0], "count": 12, "joined": true, "material": "rail_rust", "levels": [0, 1]},
+  {"shape": "prism", "let": [{"id": "yaw", "is": "floor(i / 6) * ang"}, {"id": "a", "is": "(floor(i / 3) % 2 * 2 - 1) * rz"}, {"id": "c", "is": "i % 3"}, {"id": "xs", "is": "(i < 6 ? -1 : 1) * a * cos(ang) / sin(ang)"}, {"id": "ua", "is": "c == 0 ? -w / 2 : xs + (c == 1 ? -1 : 1) * rz / sin(ang) + mg"}, {"id": "ub", "is": "c == 2 ? w / 2 : xs + (c == 0 ? -1 : 1) * rz / sin(ang) - mg"}, {"id": "us", "is": "ua"}, {"id": "ue", "is": "ub"}], "size": ["max(0.05, ue - us)"], "points": [[-0.05, 0], [0.05, 0], [0.035, "rh"], [-0.035, "rh"]], "at": ["((us + ue) / 2) * cos(yaw) + (a) * sin(yaw)", "h - rh", "(a) * cos(yaw) - ((us + ue) / 2) * sin(yaw)"], "turn": [0, "-90 + yaw", 0], "count": 12, "joined": true, "material": "rail_rust", "levels": [2, 2]},
+  {"shape": "prism", "let": [{"id": "yaw", "is": "floor(i / 6) * ang"}, {"id": "a", "is": "(floor(i / 3) % 2 * 2 - 1) * rz"}, {"id": "c", "is": "i % 3"}, {"id": "xs", "is": "(i < 6 ? -1 : 1) * a * cos(ang) / sin(ang)"}, {"id": "ua", "is": "c == 0 ? -w / 2 : xs + (c == 1 ? -1 : 1) * rz / sin(ang) + mg"}, {"id": "ub", "is": "c == 2 ? w / 2 : xs + (c == 0 ? -1 : 1) * rz / sin(ang) - mg"}, {"id": "us", "is": "ua"}, {"id": "ue", "is": "ub"}], "size": ["max(0.05, ue - us)"], "points": [[-0.025, 0], [0.025, 0], [0.025, 0.0012], [-0.025, 0.0012]], "at": ["((us + ue) / 2) * cos(yaw) + (a) * sin(yaw)", "h", "(a) * cos(yaw) - ((us + ue) / 2) * sin(yaw)"], "turn": [0, "-90 + yaw", 0], "count": 12, "joined": true, "material": "rail_head", "levels": [0, 2]},
+  {"shape": "prism", "let": [{"id": "yaw", "is": "floor(i / 6) * ang"}, {"id": "a", "is": "(floor(i / 3) % 2 * 2 - 1) * rz"}, {"id": "c", "is": "i % 3"}, {"id": "xs", "is": "(i < 6 ? -1 : 1) * a * cos(ang) / sin(ang)"}, {"id": "ua", "is": "c == 0 ? -w / 2 : xs + (c == 1 ? -1 : 1) * rz / sin(ang) + mg"}, {"id": "ub", "is": "c == 2 ? w / 2 : xs + (c == 0 ? -1 : 1) * rz / sin(ang) - mg"}, {"id": "us", "is": "c == 0 ? ub - 0.9 : ua"}, {"id": "ue", "is": "c == 2 ? ua + 0.9 : ub"}], "size": ["max(0.05, ue - us)"], "points": [[0.068, 0], [0.068, 0.011], [0.012, 0.028], [0.008, "rh - 0.05"], [0.033, "rh - 0.038"], [0.035, "rh - 0.01"], [0.026, "rh"], [-0.026, "rh"], [-0.035, "rh - 0.01"], [-0.033, "rh - 0.038"], [-0.008, "rh - 0.05"], [-0.012, 0.028], [-0.068, 0.011], [-0.068, 0]], "at": ["((us + ue) / 2) * cos(yaw) + (a - (a > 0 ? 1 : -1) * 0.115) * sin(yaw)", "h - rh", "(a - (a > 0 ? 1 : -1) * 0.115) * cos(yaw) - ((us + ue) / 2) * sin(yaw)"], "turn": [0, "-90 + yaw", 0], "count": 12, "joined": true, "material": "rail_rust", "levels": [0, 1], "when": "checks"},
+  {"shape": "prism", "size": ["rh - 0.045"], "points": [["((-0.225) - (0.225) * cos(ang)) / sin(ang)", "-(0.225)"], ["((0.225) - (0.225) * cos(ang)) / sin(ang)", "-(0.225)"], ["((0.225) - (-0.225) * cos(ang)) / sin(ang)", "-(-0.225)"], ["((-0.225) - (-0.225) * cos(ang)) / sin(ang)", "-(-0.225)"]], "at": ["((floor(i / 2) * 2 - 1) * -cos(ang) + (i % 2 * 2 - 1)) * g / 2 / sin(ang)", "h - rh - 0.002 + (rh - 0.045) / 2", "(floor(i / 2) * 2 - 1) * g / 2"], "turn": [-90, 0, 0], "count": 4, "material": "rail_rust", "levels": [0, 2]},
+  {"shape": "prism", "let": [{"id": "sa", "is": "floor(i / 8) * 2 - 1"}, {"id": "sb", "is": "floor(i / 4) % 2 * 2 - 1"}, {"id": "p0", "is": "sa * (i % 2 == 0 ? 0.09 : -0.135) - 0.09"}, {"id": "q0", "is": "sb * (floor(i / 2) % 2 == 0 ? 0.09 : -0.135) - 0.09"}], "size": [0.05], "points": [["((q0) - (p0 + 0.18) * cos(ang)) / sin(ang)", "-(p0 + 0.18)"], ["((q0 + 0.18) - (p0 + 0.18) * cos(ang)) / sin(ang)", "-(p0 + 0.18)"], ["((q0 + 0.18) - (p0) * cos(ang)) / sin(ang)", "-(p0)"], ["((q0) - (p0) * cos(ang)) / sin(ang)", "-(p0)"]], "at": ["(sb - sa * cos(ang)) * g / 2 / sin(ang)", "h - 0.0495 + (0.05) / 2", "sa * g / 2"], "turn": [-90, 0, 0], "count": 16, "round": 0.003, "material": "galvanised", "levels": [0, 1]}
+ ],
+ "facts": [
+  {"id": "sleepers", "name": {"pt": "Dormentes", "en": "Sleepers"}, "is": "4 * na + nm", "unit": "count"}
+ ]
+}

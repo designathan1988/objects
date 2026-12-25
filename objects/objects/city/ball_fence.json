@@ -1,0 +1,68 @@
+{
+ "id": "ball_fence",
+ "name": {"pt": "Alambrado de quadra", "en": "Court fence"},
+ "group": "city.sport",
+ "place": "ground",
+ "source": "Medidas de mercado: alambrado de 3 a 6 m de altura, tubo galvanizado de 2 a 2 1/2 pol. a cada 2,50 a 3,00 m, tela de 5 a 7,5 cm com fios de tensão a cada 50 a 60 cm, portão de 1,20 x 2,10 m, mureta de 30 a 60 cm, lona ou sombrite até 2,00 m contra vento, rede de cobertura de malha de 12 cm",
+ "box": ["w + 0.06", "h", "d + 0.06"],
+ "over": 0.1,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 8, "max": 46, "step": 0.001, "default": 24, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 6, "max": 26, "step": 0.001, "default": 14, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 2.6, "max": 6.5, "step": 0.001, "default": 4, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "kerb", "name": {"pt": "Altura da mureta (0 = sem)", "en": "Low wall (0 = none)"}, "type": "length", "unit": "m", "min": 0, "max": 0.8, "step": 0.05, "default": 0.3},
+  {"id": "screen", "name": {"pt": "Lona contra vento", "en": "Windscreen"}, "type": "switch", "default": true},
+  {"id": "canvas_m", "name": {"pt": "Lona", "en": "Canvas"}, "type": "material", "kinds": ["fabric"], "default": "canvas_green", "when": "screen"},
+  {"id": "top_net", "name": {"pt": "Rede por cima", "en": "Net over the top"}, "type": "switch", "default": false},
+  {"id": "metal", "name": {"pt": "Tubos", "en": "Tubes"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised"},
+  {"id": "stone", "name": {"pt": "Mureta", "en": "Low wall"}, "type": "material", "kinds": ["stone"], "default": "concrete_fair", "when": "kerb > 0.02"}
+ ],
+ "let": [
+  {"id": "nx", "is": "max(3, round(w / 3))"},
+  {"id": "nz", "is": "max(2, round(d / 3))"},
+  {"id": "pit", "is": "w / nx"},
+  {"id": "piz", "is": "d / nz"},
+  {"id": "gw", "is": "1.2"},
+  {"id": "gx_", "is": "-w / 2 + pit * floor(nx / 2) + gw / 2"},
+  {"id": "nw", "is": "max(4, round((h - kerb) / 0.55))"}
+ ],
+ "parts": [
+  {"shape": "cyl", "size": [0.03, "h", 0.03], "at": ["-w / 2 + pit * (i % (nx + 1))", 0, "(i <= nx ? -1 : 1) * d / 2"], "count": "2 * (nx + 1)", "hide": ["bottom"], "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.03, "h", 0.03], "at": ["(i < nz - 1 ? -1 : 1) * w / 2", 0, "-d / 2 + piz * (i % (nz - 1) + 1)"], "count": "2 * (nz - 1)", "hide": ["bottom"], "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.034, 0.02, 0.034], "at": ["-w / 2 + pit * (i % (nx + 1))", "h", "(i <= nx ? -1 : 1) * d / 2"], "count": "2 * (nx + 1)", "round": 0.008, "material": "metal", "levels": [0, 0]},
+  {"shape": "tube", "path": [["-w / 2", 0, 0], ["w / 2", 0, 0]], "at": [0, "i < 2 ? h - 0.03 : h * 0.5", "(i % 2 == 0 ? -1 : 1) * d / 2"], "radius": 0.022, "section": "square", "count": 4, "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, 0, "-d / 2"], [0, 0, "d / 2"]], "at": ["(i % 2 == 0 ? -1 : 1) * w / 2", "i < 2 ? h - 0.03 : h * 0.5", 0], "radius": 0.022, "section": "square", "count": 4, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", "h - 0.08 - kerb", 0.004], "at": [0, "kerb + 0.03", "-d / 2"], "hide": ["top", "bottom", "left", "right"], "material": "screen_mesh", "levels": [0, 2]},
+  {"shape": "box", "size": [0.004, "h - 0.08 - kerb", "d"], "at": ["(i == 0 ? -1 : 1) * w / 2", "kerb + 0.03", 0], "count": 2, "hide": ["top", "bottom", "front", "back"], "material": "screen_mesh", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", "h - 2.24", 0.004], "at": [0, 2.2, "d / 2"], "hide": ["top", "bottom", "left", "right"], "material": "screen_mesh", "levels": [0, 2]},
+  {"shape": "box", "size": ["max(0.02, w / 2 + gx_ - gw / 2)", "2.17 - kerb", 0.004], "at": ["(-w / 2 + gx_ - gw / 2) / 2", "kerb + 0.03", "d / 2"], "hide": ["top", "bottom", "left", "right"], "material": "screen_mesh", "levels": [0, 2]},
+  {"shape": "box", "size": ["max(0.02, w / 2 - gx_ - gw / 2)", "2.17 - kerb", 0.004], "at": ["(w / 2 + gx_ + gw / 2) / 2", "kerb + 0.03", "d / 2"], "hide": ["top", "bottom", "left", "right"], "material": "screen_mesh", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.03, 2.2, 0.03], "at": ["gx_ + gw / 2", 0, "d / 2"], "hide": ["bottom"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["gw", 0.05, 0.05], "at": ["gx_", 2.17, "d / 2"], "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [["-gw / 2 + 0.05", 0.06, 0], ["gw / 2 - 0.05", 0.06, 0], ["gw / 2 - 0.05", 2.12, 0], ["-gw / 2 + 0.05", 2.12, 0], ["-gw / 2 + 0.05", 0.06, 0]], "at": ["gx_", 0, "d / 2"], "radius": 0.02, "moves": "gate", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["gw - 0.14", 0.035, 0.035], "at": ["gx_", 1.05, "d / 2"], "count": 1, "moves": "gate", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["gw - 0.12", 2.0, 0.004], "at": ["gx_", 0.09, "d / 2"], "hide": ["top", "bottom", "left", "right"], "count": 1, "moves": "gate", "material": "screen_mesh", "levels": [0, 2]},
+  {"shape": "box", "size": [0.12, 0.1, 0.05], "at": ["gx_ + gw / 2 - 0.1", 1.02, "d / 2"], "moves": "gate", "round": 0.004, "material": "bar_steel", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.026, 0.09, 0.026], "at": ["gx_ - gw / 2 + 0.03", "0.3 + 1.5 * i", "d / 2"], "count": 2, "material": "bar_steel", "levels": [0, 0]},
+  {"shape": "tube", "let": [{"id": "yw", "is": "kerb + 0.1 + (h - kerb - 0.2) * floor(i / 2) / nw"}], "path": [["-w / 2", 0, 0], ["w / 2", 0, 0]], "at": [0, "yw", "(i % 2 * 2 - 1) * d / 2 + 0.004"], "radius": 0.0025, "section": "square", "count": "2 * nw", "when": "i % 2 == 0 || yw > 2.25", "material": "metal", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, 0, "-d / 2"], [0, 0, "d / 2"]], "at": ["(i % 2 * 2 - 1) * w / 2 + 0.004", "kerb + 0.1 + (h - kerb - 0.2) * floor(i / 2) / nw", 0], "radius": 0.0025, "section": "square", "count": "2 * nw", "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": ["w + 0.15", "kerb", 0.15], "at": [0, 0, "-d / 2"], "round": 0.012, "joined": true, "material": "stone", "levels": [0, 2], "when": "kerb > 0.02"},
+  {"shape": "box", "size": [0.15, "kerb", "d - 0.15"], "at": ["(i == 0 ? -1 : 1) * w / 2", 0, 0], "count": 2, "round": 0.012, "joined": true, "material": "stone", "levels": [0, 2], "when": "kerb > 0.02"},
+  {"shape": "box", "size": ["max(0.02, w / 2 + gx_ - gw / 2 + 0.05)", "kerb", 0.15], "at": ["(-w / 2 + gx_ - gw / 2) / 2 - 0.025", 0, "d / 2"], "round": 0.012, "joined": true, "material": "stone", "levels": [0, 2], "when": "kerb > 0.02"},
+  {"shape": "box", "size": ["max(0.02, w / 2 - gx_ - gw / 2 + 0.05)", "kerb", 0.15], "at": ["(w / 2 + gx_ + gw / 2) / 2 + 0.025", 0, "d / 2"], "round": 0.012, "joined": true, "material": "stone", "levels": [0, 2], "when": "kerb > 0.02"},
+  {"shape": "box", "size": ["w - 0.1", "2.0 - kerb", 0.006], "at": [0, "kerb + 0.05", "-d / 2 + 0.034"], "hide": ["top", "bottom", "left", "right"], "material": "canvas_m", "levels": [0, 2], "when": "screen"},
+  {"shape": "box", "size": [0.006, "2.0 - kerb", "d - 0.1"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.034)", "kerb + 0.05", 0], "count": 2, "hide": ["top", "bottom", "front", "back"], "material": "canvas_m", "levels": [0, 2], "when": "screen"},
+  {"shape": "box", "size": ["w - 0.1", 0.03, 0.012], "at": [0, "i == 0 ? kerb + 0.04 : 2.03", "-d / 2 + 0.034"], "count": 2, "material": "signal_white", "levels": [0, 1], "when": "screen"},
+  {"shape": "box", "size": [0.012, 0.03, "d - 0.1"], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.034)", "i < 2 ? kerb + 0.04 : 2.03", 0], "count": 4, "material": "signal_white", "levels": [0, 1], "when": "screen"},
+  {"shape": "box", "size": ["w", 0.004, "d"], "at": [0, "h - 0.05", 0], "hide": ["left", "right", "front", "back"], "material": "net_white", "levels": [0, 2], "when": "top_net"},
+  {"shape": "tube", "path": [["-w / 2 + w * i / (nx * 3)", 0, "-d / 2"], ["-w / 2 + w * i / (nx * 3)", 0, "d / 2"]], "at": [0, "h - 0.046", 0], "radius": 0.004, "section": "square", "count": "nx * 3 + 1", "material": "signal_white", "levels": [0, 0], "when": "top_net"},
+  {"shape": "tube", "path": [["-w / 2", 0, "-d / 2 + d * i / (nz * 3)"], ["w / 2", 0, "-d / 2 + d * i / (nz * 3)"]], "at": [0, "h - 0.046", 0], "radius": 0.004, "section": "square", "count": "nz * 3 + 1", "material": "signal_white", "levels": [0, 0], "when": "top_net"}
+ ],
+ "moving": [
+  {"id": "gate", "name": {"pt": "Portão", "en": "Gate"}, "kind": "hinge", "axis": [0, 1, 0], "at": ["gx_ - gw / 2 + 0.03", 0, "d / 2"], "open": -100, "seconds": 1.4}
+ ],
+ "anchors": [
+  {"id": "through", "kind": "walk", "at": ["gx_", 0, "d / 2 + (i == 0 ? 0.8 : -0.8)"], "face": "i == 0 ? 180 : 0", "count": 2}
+ ]
+}

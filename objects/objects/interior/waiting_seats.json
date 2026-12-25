@@ -1,0 +1,65 @@
+{
+ "id": "waiting_seats",
+ "name": {"pt": "Cadeiras de espera", "en": "Waiting-room seats"},
+ "group": "interior.health",
+ "place": "floor",
+ "source": "Medidas de mercado: longarina de 2 a 6 lugares com 55 a 62 cm por lugar, assento a 42-45 cm, encosto até 78 a 88 cm, chapa de aço perfurada ou estofada, viga de 80 x 40 mm, pés a cada 2 lugares; ABNT NBR 9050 pede assento para pessoa obesa e vaga para cadeira de rodas nas salas de espera",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 0.6},
+ "over": 0.03,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1.1, "max": 6, "step": 0.001, "default": 2.4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.58, "max": 0.75, "step": 0.001, "default": 0.66, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.74, "max": 0.92, "step": 0.001, "default": 0.82, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "each", "name": {"pt": "Largura de cada lugar", "en": "Width of each seat"}, "type": "length", "unit": "m", "min": 0.5, "max": 0.8, "step": 0.01, "default": 0.58},
+  {"id": "form", "name": {"pt": "Assento", "en": "Seat"}, "type": "choice", "default": "steel", "options": [{"id": "steel", "name": {"pt": "Aço perfurado", "en": "Perforated steel"}}, {"id": "soft", "name": {"pt": "Estofado", "en": "Upholstered"}}, {"id": "shell", "name": {"pt": "Concha plástica", "en": "Plastic shell"}}]},
+  {"id": "arms", "name": {"pt": "Braços", "en": "Arms"}, "type": "choice", "default": "all", "options": [{"id": "all", "name": {"pt": "Entre todos", "en": "Between all"}}, {"id": "ends", "name": {"pt": "Só nas pontas", "en": "Ends only"}}, {"id": "none", "name": {"pt": "Sem", "en": "None"}}]},
+  {"id": "table", "name": {"pt": "Mesinha no meio", "en": "Table in the middle"}, "type": "switch", "default": false, "when": "w >= 1.7"},
+  {"id": "seat_m", "name": {"pt": "Assentos", "en": "Seats"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed", "when": "form == 0"},
+  {"id": "cloth", "name": {"pt": "Estofado", "en": "Upholstery"}, "type": "material", "kinds": ["fabric", "leather"], "default": "vinyl_blue", "when": "form == 1"},
+  {"id": "shell", "name": {"pt": "Conchas", "en": "Shells"}, "type": "material", "kinds": ["plastic"], "default": "plastic_blue", "when": "form == 2"},
+  {"id": "metal", "name": {"pt": "Viga, pés e braços", "en": "Beam, legs and arms"}, "type": "material", "kinds": ["metal", "paint"], "default": "chrome"}
+ ],
+ "let": [
+  {"id": "n_", "is": "max(1, round((w - 0.06) / each))"},
+  {"id": "pw", "is": "(w - 0.06) / n_"},
+  {"id": "sit", "is": "0.445"},
+  {"id": "lean", "is": "14"},
+  {"id": "bh", "is": "(h - sit - 0.075) / cos(14)"},
+  {"id": "zb_", "is": "-d / 2 + 0.04 + bh * 0.5 * sin(14) + 0.02"},
+  {"id": "legs", "is": "max(2, ceil(w / 1.35))"},
+  {"id": "tabled", "is": "table && w >= 1.7 ? 1 : 0"},
+  {"id": "mid", "is": "tabled ? floor(n_ / 2) : -1"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w - 0.06", 0.045, 0.08], "at": [0, "sit - 0.13", -0.03], "round": 0.006, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.006, 0.047, 0.082], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.03)", "sit - 0.131", -0.03], "count": 2, "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "box", "size": [0.05, "sit - 0.16", 0.06], "at": ["(-w / 2 + 0.24 + (w - 0.48) * i / (legs - 1))", 0.035, -0.03], "count": "legs", "round": 0.008, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.055, 0.032, "d - 0.08"], "at": ["(-w / 2 + 0.24 + (w - 0.48) * i / (legs - 1))", 0.008, 0.0], "count": "legs", "round": 0.01, "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.02, 0.009, 0.02], "at": ["(-w / 2 + 0.24 + (w - 0.48) * floor(i / 2) / (legs - 1))", 0, "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.07)"], "count": "legs * 2", "material": "rubber", "levels": [0, 0]},
+  {"shape": "box", "size": [0.07, 0.03, 0.22], "at": ["(-w / 2 + 0.03 + pw * (i + 0.5))", "sit - 0.086", 0.0], "count": "n_", "when": "!(i == mid)", "round": 0.004, "material": "metal", "levels": [0, 1]},
+  {"shape": "prism", "size": ["pw - 0.055"], "points": [["-0.2", 0.012], ["-0.2", 0.0], ["0.2", 0.004], ["0.232", -0.022, 0.02], ["0.24", -0.014, 0.02], ["0.206", 0.016]], "at": ["(-w / 2 + 0.03 + pw * (i + 0.5))", "sit - 0.045", 0.03], "count": "n_", "turn": [0, -90, 0], "round": 0.002, "material": "seat_m", "levels": [0, 2], "when": "form == 0 && !(i == mid)"},
+  {"shape": "box", "size": ["pw - 0.055", "bh", 0.006], "at": ["(-w / 2 + 0.03 + pw * (i + 0.5))", "sit + 0.07", "zb_ - 0.004"], "count": "n_", "turn": ["-lean", 0, 0], "round": 0.002, "material": "seat_m", "levels": [0, 2], "when": "form == 0 && !(i == mid)"},
+  {"shape": "tube", "path": [["-pw / 2 + 0.024", 0, 0], ["pw / 2 - 0.024", 0, 0], ["pw / 2 - 0.024", "bh", 0], ["-pw / 2 + 0.024", "bh", 0], ["-pw / 2 + 0.024", 0, 0]], "at": ["(-w / 2 + 0.03 + pw * (i + 0.5))", "sit + 0.07 + bh / 2 * (1 - cos(lean))", "zb_ - 0.004 + bh / 2 * sin(lean)"], "radius": 0.0075, "count": "n_", "turn": ["-lean", 0, 0], "bend": 0.012, "material": "seat_m", "levels": [0, 1], "when": "form == 0 && !(i == mid)"},
+  {"shape": "box", "size": ["(pw - 0.13)", 0.0045, 0.0076], "at": ["(-w / 2 + 0.03 + pw * (floor(i / 9) + 0.5))", "sit + 0.07 + bh * (0.5 + (i % 9 - 4) * 0.095 * cos(lean))", "zb_ - 0.004 - (i % 9 - 4) * 0.095 * bh * sin(lean)"], "count": "n_ * 9", "when": "(!(floor(i / 9) == mid)) && (form == 0 && !(i == mid))", "turn": ["-lean", 0, 0], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": ["(pw - 0.13)", 0.001, 0.0045], "at": ["(-w / 2 + 0.03 + pw * (floor(i / 9) + 0.5))", "sit - 0.0296 + 0.0005 * (i % 9) / 9", "0.03 + (i % 9 - 4) * 0.038"], "count": "n_ * 9", "when": "(!(floor(i / 9) == mid)) && (form == 0 && !(i == mid))", "hide": ["bottom", "left", "right", "front", "back"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "puff", "size": ["pw - 0.05", 0.065, 0.45], "at": ["(-w / 2 + 0.03 + pw * (i + 0.5))", "sit - 0.057", 0.03], "count": "n_", "round": 0.026, "crown": 0.01, "material": "cloth", "levels": [0, 2], "when": "form == 1 && !(i == mid)"},
+  {"shape": "puff", "size": ["pw - 0.05", "bh", 0.055], "at": ["(-w / 2 + 0.03 + pw * (i + 0.5))", "sit + 0.05", "zb_"], "count": "n_", "turn": ["-lean", 0, 0], "round": 0.024, "crown": 0.01, "material": "cloth", "levels": [0, 2], "when": "form == 1 && !(i == mid)"},
+  {"shape": "prism", "size": ["pw - 0.06"], "points": [["-0.23", 0.01], ["-0.2", -0.022, 0.03], ["0.02", -0.03, 0.1], ["0.2", -0.012, 0.03], ["0.235", -0.035], ["0.24", -0.028], ["0.204", 0.0, 0.03], ["0.02", -0.018, 0.1], ["-0.19", -0.01, 0.03], ["-0.262", "bh + 0.09"], ["-0.274", "bh + 0.088"]], "at": ["(-w / 2 + 0.03 + pw * (i + 0.5))", "sit - 0.02", 0.035], "count": "n_", "turn": [0, -90, 0], "round": 0.003, "material": "shell", "levels": [0, 2], "when": "form == 2 && !(i == mid)"},
+  {"shape": "box", "size": [0.12, 0.022, 0.012], "at": ["(-w / 2 + 0.03 + pw * (i + 0.5))", "sit + bh * 0.72", "zb_ - 0.012"], "count": "n_", "turn": ["-lean", 0, 0], "material": "shadow_gap", "levels": [0, 0], "when": "form == 2 && !(i == mid)"},
+  {"shape": "box", "size": [0.045, "bh * 0.55 + 0.13", 0.012], "at": ["(-w / 2 + 0.03 + pw * (i + 0.5))", "sit - 0.08", "zb_ - 0.024"], "count": "n_", "when": "!(i == mid)", "turn": ["-lean * 0.7", 0, 0], "round": 0.003, "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [[0, "sit - 0.09", -0.03], [0, "sit - 0.05", "-d / 2 + 0.16"], [0, "sit + 0.2", "-d / 2 + 0.15"], [0, "sit + 0.2", 0.13], [0, "sit - 0.05", 0.16], [0, "sit - 0.09", 0.0]], "at": ["(-w / 2 + 0.03 + pw * i)", 0, 0], "radius": 0.011, "count": "arms == 2 ? 0 : n_ + 1", "when": "arms == 0 || i == 0 || i == n_", "bend": 0.03, "section": "flat", "thick": 0.016, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.016, 0.3, 0.022], "at": ["(-w / 2 + 0.03 + pw * i)", "sit - 0.09", 0.13], "count": "arms == 2 ? 0 : n_ + 1", "when": "arms == 0 || i == 0 || i == n_", "material": "metal", "levels": [2, 2]},
+  {"shape": "box", "size": [0.045, 0.02, 0.24], "at": ["(-w / 2 + 0.03 + pw * i)", "sit + 0.205", 0.005], "count": "arms == 2 ? 0 : n_ + 1", "when": "arms == 0 || i == 0 || i == n_", "round": 0.007, "material": "plastic_black", "levels": [0, 2]},
+  {"shape": "box", "size": ["pw - 0.05", 0.022, 0.46], "at": ["-w / 2 + 0.03 + pw * (mid + 0.5)", "sit - 0.05", 0.02], "round": 0.004, "grain": "x", "material": "beech", "levels": [0, 2], "when": "tabled"},
+  {"shape": "box", "size": [0.2, 0.034, 0.2], "at": ["-w / 2 + 0.03 + pw * (mid + 0.5)", "sit - 0.0845", 0.0], "round": 0.003, "material": "metal", "levels": [0, 1], "when": "tabled"},
+  {"shape": "box", "size": [0.21, 0.004, 0.28], "at": ["-w / 2 + 0.03 + pw * (mid + 0.5) - 0.05 + 0.02 * i", "sit - 0.0279 + 0.0042 * i", 0.03], "count": 3, "turn": [0, "-14 + 13 * i", 0], "material": ["pack_teal", "pack_coral", "pack_mustard"], "levels": [0, 0], "when": "tabled"}
+ ],
+ "anchors": [
+  {"id": "seat", "kind": "sit", "at": ["(-w / 2 + 0.03 + pw * (i + 0.5))", "sit", 0.0], "face": 0, "count": "n_", "when": "i != mid"},
+  {"id": "table", "kind": "surface", "at": ["-w / 2 + 0.03 + pw * (mid + 0.5)", "sit - 0.028", 0.02], "face": 0, "when": "tabled"}
+ ],
+ "facts": [
+  {"id": "seats", "name": {"pt": "Lugares", "en": "Seats"}, "is": "n_ - tabled", "unit": "count"}
+ ]
+}

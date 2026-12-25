@@ -1,0 +1,57 @@
+{
+ "id": "boxing_ring",
+ "name": {"pt": "Ringue", "en": "Boxing ring"},
+ "group": "interior.sport",
+ "place": "floor",
+ "source": "Regras do boxe: ringue de 4,90 a 6,10 m por dentro das cordas, piso 85 cm além delas e a 1,00 m do chão (no máximo 1,22 m), quatro cordas a 40, 70, 100 e 130 cm do piso, com 3 a 5 cm de diâmetro, cantos acolchoados: um vermelho, um azul e dois brancos. Medidas de mercado: base de 7,80 m",
+ "box": ["w", "ph + 1.45", "steps ? w + 1.3 : w"],
+ "clear": {"front": 1, "back": 1},
+ "fixed": "z",
+ "over": 0.03,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Lado da base", "en": "Side of the platform"}, "type": "length", "unit": "m", "min": 6.4, "max": 8.2, "step": 0.001, "default": 7.8, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "ph", "name": {"pt": "Altura do piso", "en": "Platform height"}, "type": "length", "unit": "m", "min": 0.3, "max": 1.2, "step": 0.001, "default": 1.0, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "steps", "name": {"pt": "Escadas", "en": "Steps"}, "type": "switch", "default": true},
+  {"id": "stools", "name": {"pt": "Bancos e baldes", "en": "Stools and buckets"}, "type": "switch", "default": true},
+  {"id": "cloth", "name": {"pt": "Saia", "en": "Skirt"}, "type": "material", "kinds": ["fabric", "leather"], "default": "cloth_navy"},
+  {"id": "canvas", "name": {"pt": "Lona do piso", "en": "Canvas"}, "type": "material", "kinds": ["mat", "vinyl", "fabric"], "default": "mat_grey"}
+ ],
+ "let": [
+  {"id": "rs", "is": "w - 1.7"},
+  {"id": "sn", "is": "max(1, ceil(ph / 0.25) - 1)"},
+  {"id": "tread_", "is": "0.6 / sn"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w - 0.04", "ph - 0.03", "w - 0.04"], "at": [0, 0, 0], "hide": ["top", "bottom"], "material": "cloth", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.06, "w"], "at": [0, "ph - 0.06", 0], "round": 0.02, "material": "canvas", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "j", "is": "i % 1"}, {"id": "yaw", "is": "floor(i / 1) * 90"}, {"id": "u", "is": "0"}, {"id": "o", "is": "w / 2 - 0.0185"}], "size": ["w - 0.1", 0.05, 0.004], "at": ["u * cos(yaw) + o * sin(yaw)", "ph - 0.14", "o * cos(yaw) - u * sin(yaw)"], "hide": ["back"], "count": "4 * 1", "turn": [0, "yaw", 0], "material": "plastic_white", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "j", "is": "i % 5"}, {"id": "yaw", "is": "floor(i / 5) * 90"}, {"id": "u", "is": "-w / 2 + w / 6 * (j + 1)"}, {"id": "o", "is": "w / 2 - 0.0195"}], "size": [0.012, "ph - 0.16", 0.004], "at": ["u * cos(yaw) + o * sin(yaw)", 0.005, "o * cos(yaw) - u * sin(yaw)"], "hide": ["back", "top", "bottom"], "count": "4 * 5", "turn": [0, "yaw", 0], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "j", "is": "i % 1"}, {"id": "yaw", "is": "floor(i / 1) * 90"}, {"id": "u", "is": "0"}, {"id": "o", "is": "rs / 2 - 0.055"}], "size": ["rs - 0.06", 0.001, 0.05], "at": ["u * cos(yaw) + o * sin(yaw)", "ph", "o * cos(yaw) - u * sin(yaw)"], "hide": ["bottom", "left", "right", "front", "back"], "count": "4 * 1", "turn": [0, "yaw", 0], "material": "plastic_white", "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "floor(i / 1)"}, {"id": "j", "is": "i % 1"}, {"id": "cx", "is": "(k == 0 || k == 3 ? 1 : -1) * (rs / 2 + 0.28)"}, {"id": "cz", "is": "(k < 2 ? 1 : -1) * (rs / 2 + 0.28)"}], "size": [0.05, "ph + 1.4", 0.05], "at": ["cx", 0, "cz"], "count": "4 * 1", "material": "steel_brushed", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 1)"}, {"id": "j", "is": "i % 1"}, {"id": "cx", "is": "(k == 0 || k == 3 ? 1 : -1) * (rs / 2 + 0.28)"}, {"id": "cz", "is": "(k < 2 ? 1 : -1) * (rs / 2 + 0.28)"}], "size": [0.09, "ph + 1.4", 0.09], "at": ["cx", 0, "cz"], "hide": ["top", "bottom"], "count": "4 * 1", "material": "steel_brushed", "levels": [2, 2]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "floor(i / 1)"}, {"id": "j", "is": "i % 1"}, {"id": "cx", "is": "(k == 0 || k == 3 ? 1 : -1) * (rs / 2 + 0.28)"}, {"id": "cz", "is": "(k < 2 ? 1 : -1) * (rs / 2 + 0.28)"}], "size": [0.056, 0.03, 0.056], "at": ["cx", "ph + 1.4", "cz"], "pick": "k", "round": 0.01, "count": "4 * 1", "material": ["plastic_red", "plastic_white", "plastic_blue", "plastic_white"], "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 1)"}, {"id": "j", "is": "i % 1"}, {"id": "cx", "is": "(k == 0 || k == 3 ? 1 : -1) * (rs / 2 + 0.03)"}, {"id": "cz", "is": "(k < 2 ? 1 : -1) * (rs / 2 + 0.03)"}], "size": [0.28, 1.16, 0.1], "at": ["cx", "ph + 0.24", "cz"], "pick": "k", "turn": [0, "k % 2 == 0 ? 45 : -45", 0], "round": 0.03, "count": "4 * 1", "material": ["plastic_red", "plastic_white", "plastic_blue", "plastic_white"], "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 3)"}, {"id": "j", "is": "i % 3"}, {"id": "cx", "is": "(k == 0 || k == 3 ? 1 : -1) * (rs / 2 + 0.03)"}, {"id": "cz", "is": "(k < 2 ? 1 : -1) * (rs / 2 + 0.03)"}], "size": [0.22, 0.012, 0.104], "at": ["cx", "ph + 0.52 + 0.3 * j", "cz"], "turn": [0, "k % 2 == 0 ? 45 : -45", 0], "hide": ["top", "bottom"], "count": "4 * 3", "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 4)"}, {"id": "j", "is": "i % 4"}, {"id": "cx", "is": "(k == 0 || k == 3 ? 1 : -1) * (rs / 2 + 0.16)"}, {"id": "cz", "is": "(k < 2 ? 1 : -1) * (rs / 2 + 0.16)"}], "size": [0.022, 0.022, 0.3], "at": ["cx", "ph + 0.389 + 0.3 * j", "cz"], "turn": [0, "k % 2 == 0 ? 45 : -45", 0], "hide": ["front", "back"], "count": "4 * 4", "material": "steel", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "j", "is": "i % 4"}, {"id": "yaw", "is": "floor(i / 4) * 90"}, {"id": "u", "is": "0"}, {"id": "o", "is": "rs / 2"}], "path": [["-rs / 2 - 0.04", 0, 0], ["rs / 2 + 0.04", 0, 0]], "at": ["u * cos(yaw) + o * sin(yaw)", "ph + 0.4 + 0.3 * j", "o * cos(yaw) - u * sin(yaw)"], "radius": 0.0165, "section": "square", "pick": "i % 4", "count": "4 * 4", "turn": [0, "yaw", 0], "material": ["plastic_red", "plastic_white", "plastic_blue", "plastic_red"], "levels": [1, 2]},
+  {"shape": "tube", "let": [{"id": "j", "is": "i % 4"}, {"id": "yaw", "is": "floor(i / 4) * 90"}, {"id": "u", "is": "0"}, {"id": "o", "is": "rs / 2"}], "path": [["-rs / 2 - 0.04", 0, 0], ["rs / 2 + 0.04", 0, 0]], "at": ["u * cos(yaw) + o * sin(yaw)", "ph + 0.4 + 0.3 * j", "o * cos(yaw) - u * sin(yaw)"], "radius": 0.0175, "pick": "i % 4", "count": "4 * 4", "turn": [0, "yaw", 0], "material": ["plastic_red", "plastic_white", "plastic_blue", "plastic_red"], "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "j", "is": "i % 2"}, {"id": "yaw", "is": "floor(i / 2) * 90"}, {"id": "u", "is": "(j == 0 ? -1 : 1) * rs / 6"}, {"id": "o", "is": "rs / 2 + 0.021"}], "size": [0.045, 0.94, 0.006], "at": ["u * cos(yaw) + o * sin(yaw)", "ph + 0.38", "o * cos(yaw) - u * sin(yaw)"], "count": "4 * 2", "turn": [0, "yaw", 0], "material": "plastic_white", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "j", "is": "i % 8"}, {"id": "yaw", "is": "floor(i / 8) * 90"}, {"id": "u", "is": "(j < 4 ? -1 : 1) * rs / 6"}, {"id": "o", "is": "rs / 2"}], "size": [0.05, 0.046, 0.05], "at": ["u * cos(yaw) + o * sin(yaw)", "ph + 0.377 + 0.3 * (j % 4)", "o * cos(yaw) - u * sin(yaw)"], "count": "4 * 8", "turn": [0, "yaw", 0], "material": "plastic_white", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / sn)"}, {"id": "j", "is": "i % sn"}, {"id": "s", "is": "k == 0 ? 1 : -1"}], "size": [1.0, 0.04, "tread_ + 0.02"], "at": ["s * (w / 2 - 0.9)", "ph * (j + 1) / (sn + 1) - 0.04", "s * (w / 2 + tread_ * (sn - j - 0.5))"], "count": "2 * sn", "round": 0.004, "material": "graphite", "levels": [0, 1], "when": "steps"},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / sn)"}, {"id": "j", "is": "i % sn"}, {"id": "s", "is": "k == 0 ? 1 : -1"}], "size": [0.96, 0.002, 0.04], "at": ["s * (w / 2 - 0.9)", "ph * (j + 1) / (sn + 1) + 0.0002", "s * (w / 2 + tread_ * (sn - j) - 0.03)"], "count": "2 * sn", "hide": ["bottom"], "material": "safety_yellow", "levels": [0, 0], "when": "steps"},
+  {"shape": "prism", "size": [0.03], "points": [[0, 0], ["tread_ * sn", 0], ["tread_ * sn", "ph / (sn + 1) - 0.045"], ["tread_ * (sn - 1) - 0.02", "ph / (sn + 1) - 0.045"], [0, "ph * sn / (sn + 1) - 0.045"]], "at": ["(i < 2 ? 1 : -1) * (w / 2 - 0.9) + (i % 2 == 0 ? -1 : 1) * 0.46", 0, "(i < 2 ? 1 : -1) * w / 2"], "count": "sn > 1 ? 4 : 0", "turn": [0, "i < 2 ? -90 : 90", 0], "material": "graphite", "levels": [0, 1], "when": "steps"},
+  {"shape": "box", "size": [0.03, "ph / 2 - 0.04", "tread_ - 0.01"], "at": ["(i < 2 ? 1 : -1) * (w / 2 - 0.9) + (i % 2 == 0 ? -1 : 1) * 0.46", 0, "(i < 2 ? 1 : -1) * (w / 2 + tread_ / 2)"], "count": "sn == 1 ? 4 : 0", "hide": ["top"], "material": "graphite", "levels": [0, 1], "when": "steps"},
+  {"shape": "box", "size": [1.0, "ph * 0.5", 0.55], "at": ["-(i == 0 ? -1 : 1) * (w / 2 - 0.9)", 0, "-(i == 0 ? -1 : 1) * (w / 2 + 0.27)"], "count": "steps ? 2 : 0", "hide": ["bottom"], "material": "graphite", "levels": [2, 2]},
+  {"shape": "cyl", "size": [0.17, 0.045, 0.17], "at": ["-(i == 0 ? -1 : 1) * (rs / 2 - 0.42)", "ph + 0.45", "-(i == 0 ? -1 : 1) * (rs / 2 - 0.42)"], "count": 2, "pick": "i", "round": 0.014, "material": ["leather_red", "mat_blue"], "levels": [0, 1], "when": "stools"},
+  {"shape": "tube", "let": [{"id": "j", "is": "i % 4"}], "path": [["0.15 * cos(j * 90 + 45)", 0.01, "0.15 * sin(j * 90 + 45)"], ["0.11 * cos(j * 90 + 45)", 0.452, "0.11 * sin(j * 90 + 45)"]], "at": ["(i < 4 ? 1 : -1) * (rs / 2 - 0.42)", "ph", "(i < 4 ? 1 : -1) * (rs / 2 - 0.42)"], "radius": 0.01, "section": "square", "count": 8, "material": "chrome", "levels": [0, 1], "when": "stools"},
+  {"shape": "lathe", "points": [[0.1, 0], [0.135, 0.26], [0.128, 0.26], [0.095, 0.01], [0, 0.01]], "at": ["-(i == 0 ? -1 : 1) * (rs / 2 - 0.5)", "ph + 0.001", "-(i == 0 ? -1 : 1) * (rs / 2 + 0.55)"], "count": 2, "pick": "i", "material": ["plastic_red", "plastic_blue"], "levels": [0, 0], "when": "stools"}
+ ],
+ "anchors": [
+  {"id": "boxer", "kind": "stand", "at": ["-(i == 0 ? -1 : 1) * 0.7", "ph", "-(i == 0 ? -1 : 1) * 0.7"], "face": "i == 0 ? 225 : 45", "count": 2},
+  {"id": "corner", "kind": "sit", "at": ["-(i == 0 ? -1 : 1) * (rs / 2 - 0.42)", "ph + 0.49", "-(i == 0 ? -1 : 1) * (rs / 2 - 0.42)"], "face": "i == 0 ? 225 : 45", "count": "stools ? 2 : 0"}
+ ],
+ "facts": [
+  {"id": "inside", "name": {"pt": "Lado por dentro das cordas", "en": "Side inside the ropes"}, "is": "rs", "unit": "m"}
+ ]
+}

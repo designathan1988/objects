@@ -1,0 +1,69 @@
+{
+ "id": "power_rack",
+ "name": {"pt": "Gaiola de agachamento", "en": "Power rack"},
+ "group": "interior.sport",
+ "place": "floor",
+ "source": "Medidas de mercado: gaiola de agachamento de 1,20 a 1,30 m de largura por 1,20 a 1,80 m de fundo e 2,20 a 2,50 m de altura, tubo de 75 mm com furos a cada 5 a 10 cm, barra fixa no alto, travas de segurança a 60-80 cm, barra a 1,30-1,45 m",
+ "box": ["2.2", "h", "d + 0.36"],
+ "clear": {"front": 1},
+ "over": 0.12,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura da gaiola", "en": "Cage width"}, "type": "length", "unit": "m", "min": 1.14, "max": 1.4, "step": 0.001, "default": 1.24, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Fundo da gaiola", "en": "Cage depth"}, "type": "length", "unit": "m", "min": 1.0, "max": 1.9, "step": 0.001, "default": 1.25, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 2.1, "max": 2.6, "step": 0.001, "default": 2.3, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "bar_y", "name": {"pt": "Altura da barra", "en": "Bar height"}, "type": "length", "unit": "m", "min": 0.9, "max": 1.6, "step": 0.01, "default": 1.38},
+  {"id": "safe_y", "name": {"pt": "Altura das travas", "en": "Safety height"}, "type": "length", "unit": "m", "min": 0.4, "max": 0.95, "step": 0.01, "default": 0.72},
+  {"id": "load", "name": {"pt": "Anilhas de cada lado", "en": "Discs on each side"}, "type": "count", "unit": "count", "min": 0, "max": 4, "step": 1, "default": 2},
+  {"id": "store", "name": {"pt": "Anilhas guardadas atrás", "en": "Spare discs behind"}, "type": "switch", "default": true},
+  {"id": "frame", "name": {"pt": "Estrutura", "en": "Frame"}, "type": "material", "kinds": ["paint", "metal"], "default": "lacquer_graphite"},
+  {"id": "accent", "name": {"pt": "Suportes e travas", "en": "Hooks and safeties"}, "type": "material", "kinds": ["paint", "plastic", "metal"], "default": "safety_red"}
+ ],
+ "let": [
+  {"id": "xs", "is": "w / 2 - 0.0375"},
+  {"id": "zs", "is": "d / 2 - 0.0375"},
+  {"id": "nh", "is": "floor((h - 0.5) / 0.1)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": [0.075, "h - 0.05", 0.075], "at": ["(i % 2 == 0 ? -1 : 1) * xs", 0.05, "(i < 2 ? -1 : 1) * zs"], "count": 4, "round": 0.005, "material": "frame", "levels": [0, 2]},
+  {"shape": "box", "size": [0.06, 0.055, "d + 0.3"], "at": ["(i == 0 ? -1 : 1) * xs", 0, "0.03"], "count": 2, "round": 0.005, "material": "frame", "levels": [0, 2]},
+  {"shape": "box", "size": [0.06, 0.012, 0.06], "at": ["(i % 2 == 0 ? -1 : 1) * xs", 0, "(i < 2 ? -1 : 1) * (zs - 0.02)"], "count": 4, "round": 0.003, "material": "rubber", "levels": [0, 0]},
+  {"shape": "box", "size": ["2 * xs - 0.075", 0.06, 0.06], "at": [0, "i == 0 ? 0.06 : h - 0.1", "-zs"], "count": 2, "hide": ["left", "right"], "round": 0.004, "material": "frame", "levels": [0, 2]},
+  {"shape": "box", "size": [0.06, 0.06, "2 * zs - 0.075"], "at": ["(i == 0 ? -1 : 1) * xs", "h - 0.1", 0], "count": 2, "hide": ["front", "back"], "round": 0.004, "material": "frame", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "h_", "is": "i % nh"}], "size": [0.017, 0.017, 0.0008], "at": ["(floor(i / nh) == 0 ? -1 : 1) * xs", "0.3 + 0.1 * h_", "zs + 0.0379"], "count": "2 * nh", "hide": ["back", "left", "right", "top", "bottom"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": [0.0008, 0.017, 0.017], "at": ["(floor(i / nh) % 2 == 0 ? -1 : 1) * (xs + 0.0379)", "0.3 + 0.1 * (i % nh)", "zs"], "count": "2 * nh", "hide": ["front", "back", "top", "bottom"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "tube", "path": [["-xs", "h - 0.07", "zs"], ["-xs + 0.12", "h - 0.03", "zs"], ["xs - 0.12", "h - 0.03", "zs"], ["xs", "h - 0.07", "zs"]], "at": [0, 0, 0], "radius": 0.017, "bend": 0.06, "material": "steel_brushed", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.02, 0.16, 0.02], "at": ["(i == 0 ? -1 : 1) * 0.3", "(h - 0.03) + (-(0.16) / 2)", "zs"], "turn": [0, 0, 90], "count": 2, "material": "rubber", "levels": [0, 0]},
+  {"shape": "box", "size": [0.006, 0.18, 0.16], "at": ["(i % 2 == 0 ? -1 : 1) * (xs + 0.041)", "i < 2 ? 0.02 : h - 0.2", "(i < 2 ? -1 : 1) * (zs - 0.02)"], "count": 4, "round": 0.002, "material": "frame", "levels": [0, 1]},
+  {"shape": "box", "size": [0.008, 0.02, 0.02], "at": ["(i % 2 == 0 ? -1 : 1) * (xs + 0.048)", "(i % 4 < 2 ? 0.08 : h - 0.12) - 0.01 + (i % 8 < 4 ? 0.05 : -0.03)", "(i < 8 ? -1 : 1) * (zs - 0.02)"], "count": 16, "turn": ["i * 20", 0, 0], "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": [0.09, 0.14, 0.012], "at": ["(i == 0 ? -1 : 1) * xs", "bar_y - 0.09", "zs + 0.045"], "count": 2, "round": 0.003, "material": "accent", "levels": [0, 1]},
+  {"shape": "box", "size": [0.06, 0.025, 0.1], "at": ["(i == 0 ? -1 : 1) * xs", "bar_y - 0.04", "zs + 0.095"], "count": 2, "round": 0.004, "material": "accent", "levels": [0, 2]},
+  {"shape": "box", "size": [0.06, 0.055, 0.016], "at": ["(i == 0 ? -1 : 1) * xs", "bar_y - 0.03", "zs + 0.137"], "count": 2, "round": 0.004, "material": "accent", "levels": [0, 1]},
+  {"shape": "box", "size": [0.052, 0.008, 0.075], "at": ["(i == 0 ? -1 : 1) * xs", "bar_y - 0.0152", "zs + 0.09"], "count": 2, "material": "plastic_white", "levels": [0, 0]},
+  {"shape": "box", "size": [0.05, 0.07, "2 * zs + 0.09"], "at": ["(i == 0 ? -1 : 1) * (xs - 0.066)", "safe_y - 0.07", 0], "count": 2, "round": 0.005, "material": "accent", "levels": [0, 2]},
+  {"shape": "box", "size": [0.052, 0.012, "2 * zs - 0.08"], "at": ["(i == 0 ? -1 : 1) * (xs - 0.066)", "safe_y - 0.0004", 0], "count": 2, "round": 0.003, "material": "rubber", "levels": [0, 1]},
+  {"shape": "box", "size": [0.05, 0.022, 0.022], "at": ["(i % 2 == 0 ? -1 : 1) * (xs - 0.02)", "safe_y - 0.046", "(i < 2 ? -1 : 1) * (zs + 0.03)"], "count": 4, "material": "chrome", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.0145, "2 * ((2.2) / 2 - 0.41)", 0.0145], "at": [0, "(bar_y + 0.0075) + (-(2 * ((2.2) / 2 - 0.41)) / 2)", "zs + 0.088"], "turn": [0, 0, 90], "moves": "bar", "material": "steel", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.025, 0.41, 0.025], "at": ["(i == 0 ? -1 : 1) * (2.2) / 2 - (i == 0 ? -1 : 1) * 0.205", "(bar_y + 0.0075) + (-(0.41) / 2)", "zs + 0.088"], "turn": [0, 0, 90], "count": 2, "moves": "bar", "material": "chrome", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.036, 0.03, 0.036], "at": ["(i == 0 ? -1 : 1) * (((2.2) / 2 - 0.41) - 0.012)", "(bar_y + 0.0075) + (-(0.03) / 2)", "zs + 0.088"], "turn": [0, 0, 90], "count": 2, "round": 0.004, "moves": "bar", "material": "chrome", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.0155, 0.12, 0.0155], "at": ["(i == 0 ? -1 : 1) * 0.36", "(bar_y + 0.0075) + (-(0.12) / 2)", "zs + 0.088"], "turn": [0, 0, 90], "count": 2, "moves": "bar", "material": "graphite", "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "j", "is": "floor(i / 2)"}, {"id": "q", "is": "(i % 2 == 0 ? -1 : 1)"}], "size": ["(j < 2 ? 0.225 : j == 2 ? 0.1625 : 0.115)", 0.031, "(j < 2 ? 0.225 : j == 2 ? 0.1625 : 0.115)"], "at": ["q * (((2.2) / 2 - 0.41) + 0.022 + 0.0335 * j)", "(bar_y + 0.0075) + (-(0.031) / 2)", "zs + 0.088"], "turn": [0, 0, 90], "count": "2 * (load)", "pick": "floor(i / 2)", "moves": "bar", "material": ["pack_navy", "pack_mustard", "pack_leaf", "plastic_white"], "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "j", "is": "floor(i / 2)"}, {"id": "q", "is": "(i % 2 == 0 ? -1 : 1)"}], "size": ["(j < 2 ? 0.225 : j == 2 ? 0.1625 : 0.115) * 0.74", "0.0325", "(j < 2 ? 0.225 : j == 2 ? 0.1625 : 0.115) * 0.74"], "at": ["q * (((2.2) / 2 - 0.41) + 0.022 + 0.0335 * j)", "(bar_y + 0.0075) + (-(0.0325) / 2)", "zs + 0.088"], "turn": [0, 0, 90], "count": "2 * (load)", "when": "j == (load) - 1", "moves": "bar", "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "j", "is": "floor(i / 2)"}, {"id": "q", "is": "(i % 2 == 0 ? -1 : 1)"}], "size": ["(j < 2 ? 0.225 : j == 2 ? 0.1625 : 0.115) * 0.62", "0.0335", "(j < 2 ? 0.225 : j == 2 ? 0.1625 : 0.115) * 0.62"], "at": ["q * (((2.2) / 2 - 0.41) + 0.022 + 0.0335 * j)", "(bar_y + 0.0075) + (-(0.0335) / 2)", "zs + 0.088"], "turn": [0, 0, 90], "count": "2 * (load)", "when": "j == (load) - 1", "pick": "floor(i / 2)", "moves": "bar", "material": ["pack_navy", "pack_mustard", "pack_leaf", "plastic_white"], "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "j", "is": "floor(i / 2)"}, {"id": "q", "is": "(i % 2 == 0 ? -1 : 1)"}], "size": ["(j < 2 ? 0.225 : j == 2 ? 0.1625 : 0.115) * 0.2", "0.035", "(j < 2 ? 0.225 : j == 2 ? 0.1625 : 0.115) * 0.2"], "at": ["q * (((2.2) / 2 - 0.41) + 0.022 + 0.0335 * j)", "(bar_y + 0.0075) + (-(0.035) / 2)", "zs + 0.088"], "turn": [0, 0, 90], "count": "2 * (load)", "when": "j == (load) - 1", "moves": "bar", "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "j", "is": "floor(i / 2)"}, {"id": "q", "is": "(i % 2 == 0 ? -1 : 1)"}], "size": [0.03, "(j < 2 ? 0.225 : j == 2 ? 0.1625 : 0.115) * 1.8", "(j < 2 ? 0.225 : j == 2 ? 0.1625 : 0.115) * 1.8"], "at": ["q * (((2.2) / 2 - 0.41) + 0.022 + 0.0335 * j)", "(bar_y + 0.0075) + (-(j < 2 ? 0.225 : j == 2 ? 0.1625 : 0.115) * 0.9)", "zs + 0.088"], "count": "2 * (load)", "pick": "floor(i / 2)", "moves": "bar", "material": ["pack_navy", "pack_mustard", "pack_leaf", "plastic_white"], "levels": [2, 2]},
+  {"shape": "cyl", "size": [0.034, 0.03, 0.034], "at": ["(i == 0 ? -1 : 1) * (((2.2) / 2 - 0.41) + 0.028 + 0.0335 * (load))", "(bar_y + 0.0075) + (-(0.03) / 2)", "zs + 0.088"], "turn": [0, 0, 90], "count": 2, "moves": "bar", "material": "plastic_red", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.024, 0.2, 0.024], "at": ["(i < 3 ? -1 : 1) * xs", "0.42 + 0.5 * (i % 3) - 0.1", "-zs - 0.13"], "count": 6, "turn": [90, 0, 0], "material": "chrome", "levels": [0, 1], "when": "store"},
+  {"shape": "cyl", "size": ["i % 3 == 0 ? 0.225 : i % 3 == 1 ? 0.19 : 0.14", 0.036, "i % 3 == 0 ? 0.225 : i % 3 == 1 ? 0.19 : 0.14"], "at": ["(i % 6 < 3 ? -1 : 1) * xs", "0.42 + 0.5 * (i % 3) - 0.018", "-zs - 0.062 - 0.038 * floor(i / 6)"], "count": 6, "pick": "i % 3", "turn": [90, 0, 0], "material": ["pack_navy", "pack_mustard", "pack_leaf", "plastic_white"], "levels": [0, 1], "when": "store"},
+  {"shape": "box", "size": ["i % 3 == 0 ? 0.4 : i % 3 == 1 ? 0.33 : 0.24", "i % 3 == 0 ? 0.4 : i % 3 == 1 ? 0.33 : 0.24", 0.07], "at": ["(i < 3 ? -1 : 1) * xs", "0.42 + 0.5 * (i % 3) - (i % 3 == 0 ? 0.2 : i % 3 == 1 ? 0.165 : 0.12)", "-zs - 0.08"], "count": 6, "pick": "i % 3", "material": ["pack_navy", "pack_mustard", "pack_leaf", "plastic_white"], "levels": [2, 2], "when": "store"}
+ ],
+ "moving": [
+  {"id": "bar", "name": {"pt": "Barra", "en": "Bar"}, "say": {"pt": ["Agachar", "Guardar"], "en": ["Squat", "Rack"]}, "kind": "track", "axis": [1, 0, 0], "path": [[0, "bar_y", 0], [0, "bar_y + 0.05", 0.06], [0, "bar_y + 0.04", 0.3], [0, "bar_y - 0.42", 0.34]], "start": 0, "span": 0.02, "open": "0.0781 + 0.2402 + 0.4617", "level": true, "seconds": 1.8}
+ ],
+ "anchors": [
+  {"id": "lifter", "kind": "stand", "at": [0, 0, "zs + 0.45"], "face": 180}
+ ],
+ "facts": [
+  {"id": "mass", "name": {"pt": "Carga em quilos", "en": "Load in kilograms"}, "is": "20 + 2 * (load > 0 ? 20 : 0) + 2 * (load > 1 ? 15 : 0) + 2 * (load > 2 ? 10 : 0) + 2 * (load > 3 ? 5 : 0)", "unit": "count"}
+ ]
+}

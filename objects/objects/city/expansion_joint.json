@@ -1,0 +1,53 @@
+{
+ "id": "expansion_joint",
+ "name": {"pt": "Junta de dilatação", "en": "Expansion joint"},
+ "group": "city.bridges",
+ "place": "run",
+ "source": "Medidas de mercado: abertura de 3 a 20 cm conforme o comprimento da ponte, pente de aço com dentes a cada 12 a 16 cm, perfil de borracha entre cantoneiras ou módulos de borracha armada de 1,00 m, berço de concreto de 20 a 30 cm de cada lado, parafusos M20 a cada 20 cm",
+ "box": ["len", "0.02", "2 * (gap / 2 + side)"],
+ "below": "deep",
+ "fixed": "y",
+ "over": 0.03,
+ "loose": true,
+ "params": [
+  {"id": "gap", "name": {"pt": "Abertura", "en": "Opening"}, "type": "length", "unit": "m", "min": 0.03, "max": 0.2, "step": 0.005, "default": 0.09},
+  {"id": "form", "name": {"pt": "Tipo", "en": "Kind"}, "type": "choice", "default": "comb", "options": [{"id": "comb", "name": {"pt": "Pente de aço", "en": "Steel comb"}}, {"id": "seal", "name": {"pt": "Perfil de borracha", "en": "Rubber seal"}}, {"id": "module", "name": {"pt": "Módulos de borracha", "en": "Rubber modules"}}]},
+  {"id": "side", "name": {"pt": "Berço de cada lado", "en": "Bed on each side"}, "type": "length", "unit": "m", "min": 0.2, "max": 0.6, "step": 0.005, "default": 0.32},
+  {"id": "deep", "name": {"pt": "Altura do berço", "en": "Bed depth"}, "type": "length", "unit": "m", "min": 0.1, "max": 0.35, "step": 0.005, "default": 0.18},
+  {"id": "steel", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed"},
+  {"id": "stone", "name": {"pt": "Berço", "en": "Bed"}, "type": "material", "kinds": ["stone"], "default": "concrete_dark"}
+ ],
+ "let": [
+  {"id": "nt", "is": "max(2, round(len / 0.16))"},
+  {"id": "tw", "is": "len / nt"},
+  {"id": "np_", "is": "max(1, round(len))"},
+  {"id": "nm", "is": "max(1, round(len))"},
+  {"id": "nb", "is": "max(2, round(len / 0.2))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["len", "deep + 0.004", "side"], "at": [0, "-deep", "(i == 0 ? -1 : 1) * (gap / 2 + side / 2)"], "count": 2, "joined": true, "hide": ["left", "right"], "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", 0.04, "gap + 0.06"], "at": [0, -0.0392, 0], "hide": ["left", "right", "bottom"], "material": "rubber", "levels": [0, 2]},
+  {"shape": "box", "size": ["len / np_ - 0.006", 0.03, "side * 0.52"], "at": ["-len / 2 + len / np_ * (floor(i / 2) + 0.5)", -0.018, "(i % 2 == 0 ? -1 : 1) * (gap / 2 + side * 0.26 + 0.02)"], "count": "2 * np_", "round": 0.003, "material": "steel", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "prism", "size": [0.03], "points": [["-tw * 0.21", 0], ["tw * 0.21", 0], ["tw * 0.15", "gap + 0.03", 0.006], ["-tw * 0.15", "gap + 0.03", 0.006]], "at": ["-len / 2 + tw * (floor(i / 2) + (i % 2 == 0 ? 0.25 : 0.75))", -0.003, "(i % 2 == 0 ? 1 : -1) * (gap / 2 + 0.022)"], "count": "min(400, 2 * nt)", "turn": [-90, "i % 2 == 0 ? 0 : 180", 0], "material": "steel", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "box", "size": ["len", 0.012, "gap * 0.5"], "at": [0, -0.004, 0], "material": "steel", "levels": [2, 2], "when": "form == 0"},
+  {"shape": "cyl", "size": [0.016, 0.004, 0.016], "at": ["-len / 2 + len / nb * (floor(i / 2) + 0.5)", 0.012, "(i % 2 == 0 ? -1 : 1) * (gap / 2 + side * 0.36)"], "count": "min(300, 2 * nb)", "hide": ["bottom"], "material": "bar_steel", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "prism", "size": ["len"], "points": [["gap / 2", -0.09], ["gap / 2 + 0.012", -0.09], ["gap / 2 + 0.012", -0.008], ["gap / 2 + 0.11", -0.008], ["gap / 2 + 0.11", 0.008], ["gap / 2", 0.008]], "at": [0, 0, 0], "turn": [0, -90, 0], "joined": true, "material": "steel", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "prism", "size": ["len"], "points": [["-gap / 2 - 0.11", -0.008], ["-gap / 2 - 0.012", -0.008], ["-gap / 2 - 0.012", -0.09], ["-gap / 2", -0.09], ["-gap / 2", 0.008], ["-gap / 2 - 0.11", 0.008]], "at": [0, 0, 0], "turn": [0, -90, 0], "joined": true, "material": "steel", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "prism", "size": ["len"], "points": [["-gap / 2", -0.03], ["gap / 2", -0.03], ["gap / 2", 0.005], [0, 0.0015], ["-gap / 2", 0.005]], "at": [0, 0, 0], "turn": [0, -90, 0], "joined": true, "material": "rubber", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["len / nm - 0.008", 0.05, "gap + side * 1.1"], "at": ["-len / 2 + len / nm * (i + 0.5)", -0.04, 0], "count": "nm", "round": 0.006, "material": "rubber", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "box", "size": ["len / nm - 0.008", 0.004, "min(0.03, gap * 0.4)"], "at": ["-len / 2 + len / nm * (floor(i / 3) + 0.5)", 0.0085, "(i % 3 - 1) * (gap + 0.04) / 2"], "count": "3 * nm", "hide": ["bottom"], "material": "steel", "levels": [0, 1], "when": "form == 2"},
+  {"shape": "cyl", "size": [0.024, 0.004, 0.024], "at": ["-len / 2 + len / nb * (floor(i / 2) + 0.5)", 0.009, "(i % 2 == 0 ? -1 : 1) * (gap / 2 + side * 0.4)"], "count": "min(300, 2 * nb)", "hide": ["bottom"], "material": "bar_steel", "levels": [0, 0], "when": "form == 2"}
+ ],
+ "corner": [
+  {"shape": "prism", "size": [0.012], "points": [[-0.02, "-gap / 2 - side"], [0.02, "-gap / 2 - side"], [0.02, "gap / 2 + side"], [-0.02, "gap / 2 + side"]], "at": [0, "0.003 + (0.012) / 2", 0], "turn": [-90, 0, 0], "when": "abs(turn) > 0.5", "material": "steel", "levels": [0, 1]},
+  {"shape": "prism", "size": ["deep + 0.004"], "points": [[0, 0], [0, "-(gap / 2 + side)"], ["(gap / 2 + side) * tan(min(abs(turn), 150) / 2)", "-(gap / 2 + side)"], ["(gap / 2 + side) * sin(min(abs(turn), 150))", "-(gap / 2 + side) * cos(min(abs(turn), 150))"]], "at": [0, "-deep + (deep + 0.004) / 2", 0], "turn": [-90, 0, 0], "when": "turn > 0.5", "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "prism", "size": ["deep + 0.004"], "points": [[0, 0], ["(gap / 2 + side) * sin(min(abs(turn), 150))", "(gap / 2 + side) * cos(min(abs(turn), 150))"], ["(gap / 2 + side) * tan(min(abs(turn), 150) / 2)", "gap / 2 + side"], [0, "gap / 2 + side"]], "at": [0, "-deep + (deep + 0.004) / 2", 0], "turn": [-90, 0, 0], "when": "turn < -0.5", "joined": true, "material": "stone", "levels": [0, 2]}
+ ],
+ "end": [
+  {"shape": "box", "size": [0.02, "deep + 0.16", "gap + 2 * side"], "at": [-0.008, "-deep", 0], "round": 0.003, "material": "steel", "levels": [0, 2]},
+  {"shape": "box", "size": [0.1, 0.014, "gap + side"], "at": [-0.05, 0.146, 0], "round": 0.003, "material": "steel", "levels": [0, 1]}
+ ],
+ "facts": [
+  {"id": "teeth", "name": {"pt": "Dentes", "en": "Teeth"}, "is": "nt", "unit": "count", "when": "form == 0"}
+ ]
+}

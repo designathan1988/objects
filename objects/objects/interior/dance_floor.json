@@ -1,0 +1,41 @@
+{
+ "id": "dance_floor",
+ "name": {"pt": "Pista de dança", "en": "Dance floor"},
+ "group": "interior.culture",
+ "place": "floor",
+ "source": "Medidas de mercado: pista modular com placas de 50 cm a 1,00 m, vidro temperado fosco de 10 mm sobre caixa de LED de 8 a 12 cm de altura, rampa de alumínio de 15 cm em toda a volta",
+ "box": ["w", "h", "d"],
+ "over": "max(0.15, h) + 0.01",
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 2, "max": 10, "step": 0.001, "default": 4.2, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 2, "max": 10, "step": 0.001, "default": 4.2, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do piso", "en": "Floor height"}, "type": "length", "unit": "m", "min": 0.06, "max": 0.2, "step": 0.001, "default": 0.1, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "tile", "name": {"pt": "Tamanho da placa", "en": "Panel size"}, "type": "length", "unit": "m", "min": 0.5, "max": 1.0, "step": 0.05, "default": 0.6},
+  {"id": "pattern", "name": {"pt": "Desenho", "en": "Pattern"}, "type": "choice", "default": "rings", "options": [{"id": "chess", "name": {"pt": "Xadrez", "en": "Chequered"}}, {"id": "rings", "name": {"pt": "Quadrados", "en": "Squares"}}, {"id": "stripes", "name": {"pt": "Diagonais", "en": "Diagonals"}}, {"id": "random", "name": {"pt": "Sorteado", "en": "Random"}}]},
+  {"id": "hues", "name": {"pt": "Cores", "en": "Colours"}, "type": "choice", "default": "party", "options": [{"id": "party", "name": {"pt": "Festa", "en": "Party"}}, {"id": "cold", "name": {"pt": "Azul e branco", "en": "Blue and white"}}, {"id": "hot", "name": {"pt": "Vermelho e âmbar", "en": "Red and amber"}}]},
+  {"id": "rim", "name": {"pt": "Rampa", "en": "Ramp"}, "type": "material", "kinds": ["metal", "paint"], "default": "alu_natural"}
+ ],
+ "let": [
+  {"id": "nx", "is": "clamp(round((w - 0.3) / tile), 2, 16)"},
+  {"id": "nz", "is": "clamp(round((d - 0.3) / tile), 2, 16)"},
+  {"id": "sx_", "is": "(w - 0.3) / nx"},
+  {"id": "sz_", "is": "(d - 0.3) / nz"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w - 0.3", "h - 0.012", "d - 0.3"], "at": [0, 0, 0], "hide": ["bottom"], "material": "lacquer_black", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "a", "is": "i % nx"}, {"id": "b", "is": "floor(i / nx)"}, {"id": "far_", "is": "max(abs(a - (nx - 1) / 2), abs(b - (nz - 1) / 2))"}, {"id": "tone_", "is": "pattern == 0 ? (a + b) % 2 : pattern == 1 ? floor(far_ + 0.01) % 3 : pattern == 2 ? (a + b) % 5 : floor(rand(i + 5) * 5.99)"}, {"id": "shade", "is": "hues == 0 ? tone_ : hues == 1 ? (tone_ % 2 == 0 ? 0 : 5) : (tone_ % 2 == 0 ? 1 : 2)"}], "size": ["sx_ - 0.016", 0.012, "sz_ - 0.016"], "at": ["-(w - 0.3) / 2 + sx_ * (a + 0.5)", "h - 0.0125", "-(d - 0.3) / 2 + sz_ * (b + 0.5)"], "count": "nx * nz", "pick": "shade", "hide": ["bottom"], "round": "nx * nz > 100 ? 0 : 0.003", "material": ["screen_blue", "screen_red", "screen_sun", "screen_green", "screen_orange", "screen_white"], "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "a", "is": "i % nx"}, {"id": "b", "is": "floor(i / nx)"}, {"id": "far_", "is": "max(abs(a - (nx - 1) / 2), abs(b - (nz - 1) / 2))"}, {"id": "tone_", "is": "pattern == 0 ? (a + b) % 2 : pattern == 1 ? floor(far_ + 0.01) % 3 : pattern == 2 ? (a + b) % 5 : floor(rand(i + 5) * 5.99)"}, {"id": "shade", "is": "hues == 0 ? tone_ : hues == 1 ? (tone_ % 2 == 0 ? 0 : 5) : (tone_ % 2 == 0 ? 1 : 2)"}], "size": ["sx_ - 0.016", 0.012, "sz_ - 0.016"], "at": ["-(w - 0.3) / 2 + sx_ * (a + 0.5)", "h - 0.0125", "-(d - 0.3) / 2 + sz_ * (b + 0.5)"], "count": "nx * nz", "pick": "shade", "hide": ["bottom", "left", "right", "front", "back"], "material": ["screen_blue", "screen_red", "screen_sun", "screen_green", "screen_orange", "screen_white"], "levels": [1, 2]},
+  {"shape": "tube", "points": [[0.001, 0], [0.15, 0], [0.15, 0.006], [0.02, "h"], [0.001, "h"]], "path": [["-(w - 0.3) / 2", 0, "(d - 0.3) / 2"], ["(w - 0.3) / 2", 0, "(d - 0.3) / 2"], ["(w - 0.3) / 2", 0, "-(d - 0.3) / 2"], ["-(w - 0.3) / 2", 0, "-(d - 0.3) / 2"], ["-(w - 0.3) / 2", 0, "(d - 0.3) / 2"]], "at": [0, 0, 0], "material": "rim", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.36", 0.002, 0.012], "at": [0, "h * 0.55", "(i == 0 ? -1 : 1) * (d / 2 - 0.066)"], "count": 2, "turn": ["(i == 0 ? -1 : 1) * atan2(h - 0.006, 0.13)", 0, 0], "hide": ["bottom"], "material": "safety_yellow", "levels": [0, 0]}
+ ],
+ "lights": [
+  {"at": ["(i % 2 == 0 ? -1 : 1) * w * 0.22", "h + 0.25", "(i < 2 ? -1 : 1) * d * 0.22"], "lumens": "9 * w * d", "kelvin": "hues == 1 ? 9000 : hues == 2 ? 2200 : i % 2 == 0 ? 8000 : 2600", "count": 4}
+ ],
+ "anchors": [
+  {"id": "dance", "kind": "stand", "at": ["(i % 2 == 0 ? -1 : 1) * w * 0.2", "h", "(i < 2 ? -1 : 1) * d * 0.2"], "face": "i * 90", "count": 4}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área de dança", "en": "Dancing area"}, "is": "(w - 0.3) * (d - 0.3)", "unit": "m2"},
+  {"id": "panels", "name": {"pt": "Placas", "en": "Panels"}, "is": "nx * nz", "unit": "count"}
+ ]
+}

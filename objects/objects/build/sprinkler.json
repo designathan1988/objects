@@ -1,0 +1,50 @@
+{
+ "id": "sprinkler",
+ "name": {"pt": "Sprinkler", "en": "Sprinkler"},
+ "group": "build.systems",
+ "place": "ceiling",
+ "source": "ABNT NBR 10897: chuveiro automático a cada 4,60 m ou menos e um para até 20,9 m2 em risco leve, defletor de 2,5 a 30 cm abaixo do teto, ampola vermelha a 68 °C; medidas de mercado: tubo de 25 a 65 mm, chuveiro de 1/2 polegada com 5 a 6 cm",
+ "box": ["w", "h", 0.12],
+ "rest": "ceiling",
+ "fixed": "z",
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento do tubo", "en": "Pipe length"}, "type": "length", "unit": "m", "min": 0.4, "max": 12, "step": 0.001, "default": 1.6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Distância do teto ao defletor", "en": "Ceiling to deflector"}, "type": "length", "unit": "m", "min": 0.2, "max": 1.0, "step": 0.001, "default": 0.24, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "dia", "name": {"pt": "Diâmetro do tubo", "en": "Pipe diameter"}, "type": "length", "unit": "m", "min": 0.026, "max": 0.09, "step": 0.005, "default": 0.034},
+  {"id": "form", "name": {"pt": "Chuveiro", "en": "Head"}, "type": "choice", "default": "pendent", "options": [{"id": "pendent", "name": {"pt": "Para baixo", "en": "Pendent"}}, {"id": "upright", "name": {"pt": "Para cima", "en": "Upright"}}]},
+  {"id": "pitch", "name": {"pt": "Distância entre chuveiros", "en": "Distance between heads"}, "type": "length", "unit": "m", "min": 1.8, "max": 4.6, "step": 0.1, "default": 3.2, "when": "w > 2.7"},
+  {"id": "pipe", "name": {"pt": "Tubo", "en": "Pipe"}, "type": "material", "kinds": ["paint", "metal"], "default": "safety_red"},
+  {"id": "head", "name": {"pt": "Chuveiro", "en": "Head"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass"}
+ ],
+ "let": [
+  {"id": "r", "is": "dia / 2"},
+  {"id": "up", "is": "form == 0 ? 1 : -1"},
+  {"id": "ns", "is": "w > 2.7 ? max(1, round(w / pitch)) : 1"},
+  {"id": "ps", "is": "w / ns"},
+  {"id": "yb", "is": "form == 0 ? 0 : h - 0.03"},
+  {"id": "yp", "is": "form == 0 ? r + 0.075 : r + 0.006"},
+  {"id": "nh", "is": "max(2, ceil(w / 3) + 1)"}
+ ],
+ "parts": [
+  {"shape": "cyl", "size": ["r", "w", "r"], "at": [0, "(yp) + (-(w) / 2)", 0], "turn": [0, 0, 90], "material": "pipe", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["r + 0.006", 0.04, "r + 0.006"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.02)", "(yp) + (-(0.04) / 2)", 0], "turn": [0, 0, 90], "count": 2, "round": 0.002, "material": "pipe", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["r + 0.006", 0.07, "r + 0.006"], "at": ["-w / 2 + ps * (i + 0.5)", "(yp) + (-(0.07) / 2)", 0], "turn": [0, 0, 90], "count": "ns", "round": 0.003, "material": "pipe", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.017, "form == 0 ? 0.05 : h - yp - r - 0.057", 0.017], "at": ["-w / 2 + ps * (i + 0.5)", "form == 0 ? yp - r - 0.03 : yp + r - 0.02", 0], "count": "ns", "round": 0.002, "material": "pipe", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.012], "points": [["0.01300", "0.00000"], ["0.00650", "0.01126"], ["-0.00650", "0.01126"], ["-0.01300", "0.00000"], ["-0.00650", "-0.01126"], ["0.00650", "-0.01126"]], "at": ["-w / 2 + ps * (i + 0.5)", "yb + up * 0.043", 0], "count": "ns", "turn": [90, 0, 0], "material": "head", "levels": [0, 1]},
+  {"shape": "tube", "path": [[0.009, "up * 0.038", 0], [0.0125, "up * 0.028", 0], [0.0115, "up * 0.014", 0], [0.002, "up * 0.006", 0]], "at": ["-w / 2 + ps * (floor(i / 2) + 0.5)", "yb", 0], "radius": 0.0022, "section": "square", "count": "ns * 2", "turn": [0, "180 * i", 0], "material": "head", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.0025, 0.022, 0.0025], "at": ["-w / 2 + ps * (i + 0.5)", "yb + up * 0.022 - 0.011", 0], "count": "ns", "material": "plastic_red", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.0035, 0.004, 0.0035], "at": ["-w / 2 + ps * (i + 0.5)", "yb + up * 0.0345 - 0.002", 0], "count": "ns", "material": "head", "levels": [0, 0]},
+  {"shape": "prism", "size": [0.0012], "points": [["0.01700", "0.00000"], ["0.01207", "0.00324"], ["0.01472", "0.00850"], ["0.00884", "0.00884"], ["0.00850", "0.01472"], ["0.00324", "0.01207"], ["0.00000", "0.01700"], ["-0.00324", "0.01207"], ["-0.00850", "0.01472"], ["-0.00884", "0.00884"], ["-0.01472", "0.00850"], ["-0.01207", "0.00324"], ["-0.01700", "0.00000"], ["-0.01207", "-0.00324"], ["-0.01472", "-0.00850"], ["-0.00884", "-0.00884"], ["-0.00850", "-0.01472"], ["-0.00324", "-0.01207"], ["-0.00000", "-0.01700"], ["0.00324", "-0.01207"], ["0.00850", "-0.01472"], ["0.00884", "-0.00884"], ["0.01472", "-0.00850"], ["0.01207", "-0.00324"]], "at": ["-w / 2 + ps * (i + 0.5)", "yb + up * 0.0008", 0], "count": "ns", "turn": [90, 0, 0], "material": "head", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.016, 0.0012, 0.016], "at": ["-w / 2 + ps * (i + 0.5)", "yb + up * 0.0008 - 0.0006", 0], "count": "ns", "material": "head", "levels": [1, 2]},
+  {"shape": "cyl", "size": [0.0095, "0.04", 0.0095], "at": ["-w / 2 + ps * (i + 0.5)", "yb + up * 0.02 - 0.02", 0], "count": "ns", "material": "head", "levels": [2, 2]},
+  {"shape": "cyl", "size": [0.004, "h - yp - r - 0.012", 0.004], "at": ["-w / 2 + min(0.3, w * 0.2) + (w - 2 * min(0.3, w * 0.2)) * i / (nh - 1)", "yp + r + 0.008", 0], "count": "nh", "material": "galvanised", "levels": [0, 1]},
+  {"shape": "box", "size": [0.02, "r * 2 + 0.02", "r * 2 + 0.006"], "at": ["-w / 2 + min(0.3, w * 0.2) + (w - 2 * min(0.3, w * 0.2)) * i / (nh - 1)", "yp - r - 0.003", 0], "count": "nh", "material": "galvanised", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.0085, 0.008, 0.0085], "at": ["-w / 2 + min(0.3, w * 0.2) + (w - 2 * min(0.3, w * 0.2)) * i / (nh - 1)", "yp + r + 0.012", 0], "count": "nh", "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.024, 0.008, 0.03], "at": ["-w / 2 + min(0.3, w * 0.2) + (w - 2 * min(0.3, w * 0.2)) * i / (nh - 1)", "h - 0.0085", 0], "count": "nh", "material": "galvanised", "levels": [0, 1]}
+ ],
+ "facts": [
+  {"id": "heads", "name": {"pt": "Chuveiros", "en": "Heads"}, "is": "ns", "unit": "count"},
+  {"id": "area", "name": {"pt": "Área que protege", "en": "Area it covers"}, "is": "ns * min(ps * 4, 20.9)", "unit": "m2"}
+ ]
+}

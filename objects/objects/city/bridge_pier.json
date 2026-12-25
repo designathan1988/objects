@@ -1,0 +1,50 @@
+{
+ "id": "bridge_pier",
+ "name": {"pt": "Pilar de ponte", "en": "Bridge pier"},
+ "group": "city.bridges",
+ "place": "ground",
+ "source": "Medidas de mercado: pilar em T, pórtico de colunas de 90 cm a 1,20 m ou parede de pontas redondas, travessa de 1,20 a 1,60 m de altura, aparelhos de apoio de neoprene de 50 x 40 x 10 cm sobre calços de 12 cm, batentes laterais, sapata de 80 cm, régua de nível de água",
+ "box": ["w", "h", "d + 1.4"],
+ "over": 0.3,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura da travessa", "en": "Width of the cap"}, "type": "length", "unit": "m", "min": 4, "max": 22, "step": 0.1, "default": 9, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura até o apoio", "en": "Height to the bearings"}, "type": "length", "unit": "m", "min": 3, "max": 22, "step": 0.05, "default": 7, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Espessura", "en": "Thickness"}, "type": "length", "unit": "m", "min": 0.9, "max": 2.8, "step": 0.001, "default": 1.4, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "form", "name": {"pt": "Tipo", "en": "Kind"}, "type": "choice", "default": "hammer", "options": [{"id": "hammer", "name": {"pt": "Em T", "en": "Hammerhead"}}, {"id": "bent", "name": {"pt": "Pórtico de colunas", "en": "Column bent"}}, {"id": "wall", "name": {"pt": "Parede", "en": "Wall"}}]},
+  {"id": "beam", "name": {"pt": "Distância entre vigas", "en": "Beam spacing"}, "type": "length", "unit": "m", "min": 1.6, "max": 4, "step": 0.05, "default": 2.2},
+  {"id": "gauge", "name": {"pt": "Régua de nível de água", "en": "Water level gauge"}, "type": "switch", "default": true},
+  {"id": "stone", "name": {"pt": "Concreto", "en": "Concrete"}, "type": "material", "kinds": ["stone"], "default": "concrete_fair"}
+ ],
+ "let": [
+  {"id": "hc", "is": "clamp(0.13 * w, 0.9, h * 0.38)"},
+  {"id": "yc", "is": "h - 0.25 - hc"},
+  {"id": "cw", "is": "w * 0.42"},
+  {"id": "cr", "is": "clamp(d * 0.36, 0.3, 0.7)"},
+  {"id": "nc", "is": "max(2, round(w / 5) + 1)"},
+  {"id": "nb", "is": "max(2, round((w - 1.3) / beam) + 1)"},
+  {"id": "xg", "is": "form == 1 ? (0.5 - (nc > 2 ? 1 / (nc - 1) : 0)) * (w - 2 * cr - 0.5) : 0"},
+  {"id": "zg", "is": "(form == 1 ? cr : d / 2) + 0.012"},
+  {"id": "yg", "is": "max(0.4, min(4, yc - 1.2))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["form == 0 ? w * 0.42 + 1.4 : w + (form == 1 ? 0 : -0.1)", 0.8, "d + 1.4"], "at": [0, 0, 0], "round": 0.03, "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "prism", "size": ["yc - 0.8"], "points": [["-cw / 2", "-d / 2 + 0.2"], ["-cw / 2 + 0.2", "-d / 2"], ["cw / 2 - 0.2", "-d / 2"], ["cw / 2", "-d / 2 + 0.2"], ["cw / 2", "d / 2 - 0.2"], ["cw / 2 - 0.2", "d / 2"], ["-cw / 2 + 0.2", "d / 2"], ["-cw / 2", "d / 2 - 0.2"]], "at": [0, "0.8 + (yc - 0.8) / 2", 0], "turn": [-90, 0, 0], "joined": true, "material": "stone", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": [0.12, "yc - 1.1", 0.012], "at": ["(i % 2 - 0.5) * cw * 0.5", 0.95, "(i < 2 ? 1 : -1) * (d / 2 + 0.001)"], "count": 4, "hide": ["left", "right", "top", "bottom", "back"], "material": "concrete_dark", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "prism", "size": ["d"], "points": [["-cw / 2", 0], ["cw / 2", 0], ["w / 2", "hc - 0.7"], ["w / 2", "hc"], ["-w / 2", "hc"], ["-w / 2", "hc - 0.7"]], "at": [0, "yc", 0], "round": 0.025, "joined": true, "material": "stone", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "cyl", "size": ["cr", "yc - 0.8", "cr"], "at": ["(i / (nc - 1) - 0.5) * (w - 2 * cr - 0.5)", 0.8, 0], "count": "nc", "hide": ["top", "bottom"], "joined": true, "material": "stone", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["w", "hc", "d"], "at": [0, "yc", 0], "round": 0.025, "joined": true, "material": "stone", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["w - 2.6 * cr - 0.5", 0.7, "d * 0.55"], "at": [0, "yc * 0.5", 0], "when": "(yc > 7) && (form == 1)", "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "prism", "size": ["h - 1.05"], "points": [["-w / 2 + 0.3 + d / 2", "-d / 2"], ["w / 2 - 0.3 - d / 2", "-d / 2", 0, "d / 2 - 0.004"], ["w / 2 - 0.3 - d / 2", "d / 2"], ["-w / 2 + 0.3 + d / 2", "d / 2", 0, "d / 2 - 0.004"]], "at": [0, "0.8 + (h - 1.05) / 2", 0], "turn": [-90, 0, 0], "joined": true, "material": "stone", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "box", "size": ["w - 0.7 - d", 0.05, "d + 0.06"], "at": [0, "1.6 + 1.5 * i", 0], "count": "min(12, floor((h - 1.9) / 1.5))", "hide": ["left", "right", "top", "bottom"], "material": "concrete_dark", "levels": [0, 0], "when": "form == 2"},
+  {"shape": "box", "size": [0.62, 0.13, "min(0.6, d * 0.6)"], "at": ["(nb == 1 ? 0 : (i / (nb - 1) - 0.5) * (w - 1.3))", "h - 0.25", 0], "count": "nb", "round": 0.01, "material": "stone", "levels": [0, 1]},
+  {"shape": "box", "size": [0.5, 0.08, "min(0.4, d * 0.45)"], "at": ["(nb == 1 ? 0 : (i / (nb - 1) - 0.5) * (w - 1.3))", "h - 0.12", 0], "count": "nb", "round": 0.006, "material": "rubber", "levels": [0, 1]},
+  {"shape": "box", "size": [0.54, 0.02, "min(0.44, d * 0.5)"], "at": ["(nb == 1 ? 0 : (i / (nb - 1) - 0.5) * (w - 1.3))", "h - 0.04", 0], "count": "nb", "material": "bar_steel", "levels": [0, 1]},
+  {"shape": "box", "size": [0.3, 0.5, "d * 0.7"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.16)", "h - 0.25", 0], "count": 2, "round": 0.02, "when": "form < 2", "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": [0.2, "yg", 0.02], "at": ["xg", 0.85, "zg"], "round": 0.002, "material": "sign_white", "levels": [0, 1], "when": "gauge"},
+  {"shape": "box", "size": ["i % 5 == 0 ? 0.2 : 0.1", 0.02, 0.022], "at": ["xg - (i % 5 == 0 ? 0 : 0.05)", "0.9 + 0.1 * i", "zg"], "count": "min(40, floor((yg - 0.1) / 0.1))", "pick": "i % 5", "material": ["sign_red", "sign_black", "sign_black", "sign_black", "sign_black"], "levels": [0, 0], "when": "gauge"}
+ ],
+ "facts": [
+  {"id": "bearings", "name": {"pt": "Aparelhos de apoio", "en": "Bearings"}, "is": "nb", "unit": "count"},
+  {"id": "columns", "name": {"pt": "Colunas", "en": "Columns"}, "is": "nc", "unit": "count", "when": "form == 1"}
+ ]
+}

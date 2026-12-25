@@ -1,0 +1,44 @@
+{
+ "id": "runway_light",
+ "name": {"pt": "Luz de pista", "en": "Runway edge light"},
+ "group": "city.airport",
+ "place": "ground",
+ "source": "RBAC 154 (ANAC): luz de borda elevada com até 36 cm de altura, a cada 60 m no máximo, branca na pista, azul na pista de táxi, verde na cabeceira e vermelha no fim; base com junta que se quebra no choque; luz embutida com até 13 mm acima do piso",
+ "box": ["w", "kind == 0 ? h : 0.028", "w"],
+ "over": 0.02,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Diâmetro da base", "en": "Base diameter"}, "type": "length", "unit": "m", "min": 0.25, "max": 0.45, "step": 0.001, "default": 0.3, "handle": {"axis": "r", "still": "middle", "at": ["w / 2", "0.01", "0"]}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.25, "max": 0.6, "step": 0.001, "default": 0.34, "handle": {"axis": "y", "still": "floor"}, "when": "kind == 0"},
+  {"id": "kind", "name": {"pt": "Tipo", "en": "Kind"}, "type": "choice", "default": "raised", "options": [{"id": "raised", "name": {"pt": "Elevada", "en": "Elevated"}}, {"id": "inset", "name": {"pt": "Embutida", "en": "Inset"}}]},
+  {"id": "colour", "name": {"pt": "Cor da luz", "en": "Light colour"}, "type": "choice", "default": "white", "options": [{"id": "white", "name": {"pt": "Branca (borda de pista)", "en": "White (runway edge)"}}, {"id": "yellow", "name": {"pt": "Amarela (últimos 600 m)", "en": "Yellow (last 600 m)"}}, {"id": "blue", "name": {"pt": "Azul (pista de táxi)", "en": "Blue (taxiway)"}}, {"id": "green", "name": {"pt": "Verde (cabeceira)", "en": "Green (threshold)"}}, {"id": "red", "name": {"pt": "Vermelha (fim de pista)", "en": "Red (runway end)"}}]},
+  {"id": "lit", "name": {"pt": "Luzes acesas", "en": "Lights on"}, "type": "switch", "default": true},
+  {"id": "metal", "name": {"pt": "Corpo", "en": "Body"}, "type": "material", "kinds": ["metal", "paint"], "default": "safety_yellow"}
+ ],
+ "let": [
+  {"id": "ld", "is": "clamp(h * 0.3, 0.085, 0.13)"},
+  {"id": "yh", "is": "h - 0.0535 - ld"}
+ ],
+ "parts": [
+  {"shape": "cyl", "size": ["w / 2", 0.012, "w / 2"], "at": [0, 0, 0], "round": 0.003, "material": "galvanised", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["w / 2 - 0.03", "kind == 0 ? 0.02 : 0.0165", "w / 2 - 0.03"], "at": [0, 0.0, 0], "round": 0.004, "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.0075, 0.007, 0.0075], "at": ["(w / 2 - 0.045) * cos(i * 60)", "kind == 0 ? 0.0195 : 0.016", "(w / 2 - 0.045) * sin(i * 60)"], "count": 6, "round": 0.0015, "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.048, 0.022, 0.048], "at": [0, 0.019, 0], "round": 0.004, "material": "metal", "levels": [0, 1], "when": "kind == 0"},
+  {"shape": "cyl", "size": [0.032, "h * 0.12", 0.032], "at": [0, 0.04, 0], "material": "metal", "levels": [0, 1], "when": "kind == 0"},
+  {"shape": "lathe", "points": [[0.032, 0], [0.032, 0.006], [0.023, 0.014], [0.032, 0.022], [0.032, 0.028], [0.026, 0.028]], "at": [0, "0.04 + h * 0.12 - 0.001", 0], "material": "steel", "levels": [0, 0], "when": "kind == 0"},
+  {"shape": "cyl", "size": [0.027, "yh - 0.06 - h * 0.12", 0.027], "at": [0, "0.06 + h * 0.12", 0], "material": "metal", "levels": [0, 2], "when": "kind == 0"},
+  {"shape": "lathe", "points": [[0.027, 0], [0.05, 0.012], [0.078, 0.03], [0.078, 0.052], [0.071, 0.058], [0, 0.058]], "at": [0, "yh - 0.004", 0], "material": "metal", "levels": [0, 2], "when": "kind == 0"},
+  {"shape": "lathe", "points": [[0.066, 0], [0.066, "ld * 0.42", 0, "ld * 0.13"], [0, "ld"]], "at": [0, "yh + 0.0535", 0], "pick": "colour + (lit ? 0 : 5)", "material": ["lamp_cool", "signal_amber", "led_blue", "signal_green", "led_red", "glass_frosted", "glass_amber", "glass_cobalt", "glass_green", "glass_ruby"], "levels": [0, 2], "when": "kind == 0"},
+  {"shape": "lathe", "points": [["(0.0655) - 0.0035", "-(0.0035)"], ["(0.0655) + 0.0035", "-(0.0035)"], ["(0.0655) + 0.0035", 0.0035], ["(0.0655) - 0.0035", 0.0035], ["(0.0655) - 0.0035", "-(0.0035)"]], "at": [0, "yh + 0.0535 + ld * (0.18 + 0.2 * i)", 0], "count": 2, "pick": "colour + (lit ? 0 : 5)", "material": ["lamp_cool", "signal_amber", "led_blue", "signal_green", "led_red", "glass_frosted", "glass_amber", "glass_cobalt", "glass_green", "glass_ruby"], "levels": [0, 0], "when": "kind == 0"},
+  {"shape": "box", "size": [0.014, 0.035, 0.022], "at": ["(i == 0 ? -1 : 1) * 0.081", "yh + 0.026", 0], "count": 2, "round": 0.003, "material": "steel", "levels": [0, 0], "when": "kind == 0"},
+  {"shape": "tube", "path": [[0.02, "yh - 0.05", 0.015], [0.05, "yh - 0.065", 0.03], [0.065, 0.03, 0.05], [0.065, 0.012, 0.05]], "at": [0, 0, 0], "radius": 0.006, "bend": 0.02, "material": "rubber", "levels": [0, 0], "when": "kind == 0"},
+  {"shape": "cyl", "size": [0.013, 0.022, 0.013], "at": [0.065, 0.018, 0.05], "round": 0.002, "material": "rubber", "levels": [0, 0], "when": "kind == 0"},
+  {"shape": "cyl", "size": ["w / 2 - 0.075", 0.0115, "w / 2 - 0.095"], "at": [0, 0.0165, 0], "round": 0.002, "material": "steel", "levels": [0, 2], "when": "kind == 1"},
+  {"shape": "box", "size": [0.055, 0.008, 0.075], "at": [0, 0.0204, "(i == 0 ? -1 : 1) * (w / 2 - 0.115)"], "count": 2, "pick": "colour + (lit ? 0 : 5)", "round": 0.002, "material": ["lamp_cool", "signal_amber", "led_blue", "signal_green", "led_red", "glass_frosted", "glass_amber", "glass_cobalt", "glass_green", "glass_ruby"], "levels": [0, 2], "when": "kind == 1"},
+  {"shape": "box", "size": [0.012, 0.0095, 0.05], "at": ["(i % 2 == 0 ? -1 : 1) * 0.036", 0.0192, "(i < 2 ? -1 : 1) * (w / 2 - 0.115)"], "count": 4, "round": 0.002, "material": "galvanised", "levels": [0, 0], "when": "kind == 1"},
+  {"shape": "cyl", "size": [0.006, 0.0125, 0.006], "at": ["(i % 2 == 0 ? -1 : 1) * 0.05", 0.0162, "(i < 2 ? -1 : 1) * 0.035"], "count": 4, "material": "graphite", "levels": [0, 0], "when": "kind == 1"}
+ ],
+ "lights": [
+  {"at": [0, "kind == 0 ? h - ld / 2 : 0.05", 0], "lumens": 700, "kelvin": "colour == 0 ? 5000 : colour == 1 ? 2700 : 6500", "when": "lit"}
+ ]
+}

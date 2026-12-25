@@ -1,0 +1,76 @@
+{
+ "id": "printer",
+ "name": {"pt": "Impressora", "en": "Printer"},
+ "group": "interior.electronics",
+ "place": "surface",
+ "source": "Medidas de mercado: multifuncional a jato: 42 a 48 cm de largura, 33 a 40 cm de fundo e 16 a 25 cm de altura; laser: 36 a 42 cm por 35 a 40 cm por 20 a 30 cm; papel A4 de 21 x 29,7 cm, gaveta de 150 a 250 folhas",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 0.3},
+ "mount": 0.75,
+ "over": 0.075,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.36, "max": 0.56, "step": 0.001, "default": 0.44, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.34, "max": 0.46, "step": 0.001, "default": 0.37, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.18, "max": 0.34, "step": 0.001, "default": 0.23, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "form", "name": {"pt": "Modelo", "en": "Model"}, "type": "choice", "default": "multi", "options": [{"id": "multi", "name": {"pt": "Multifuncional", "en": "All-in-one"}}, {"id": "laser", "name": {"pt": "Laser", "en": "Laser"}}]},
+  {"id": "paper", "name": {"pt": "Folhas impressas", "en": "Printed sheets"}, "type": "switch", "default": true},
+  {"id": "lit", "name": {"pt": "Ligado", "en": "Switched on"}, "type": "switch", "default": true},
+  {"id": "shell", "name": {"pt": "Corpo", "en": "Body"}, "type": "material", "kinds": ["plastic", "paint", "metal"], "default": "plastic_white"},
+  {"id": "trim", "name": {"pt": "Painel e bandeja", "en": "Panel and tray"}, "type": "material", "kinds": ["plastic", "paint", "metal"], "default": "lacquer_graphite"}
+ ],
+ "let": [
+  {"id": "side", "is": "form == 0 ? 0.05 : 0.085"}
+ ],
+ "parts": [
+  {"shape": "cyl", "size": [0.012, 0.0065, 0.012], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.05)", 0, "(i < 2 ? -1 : 1) * (d / 2 - 0.05)"], "count": 4, "material": "rubber", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.106", 0.054, 0.014], "at": [0, 0.009, "d / 2 - 0.01"], "round": 0.003, "moves": "tray", "material": "trim", "levels": [0, 2]},
+  {"shape": "box", "size": [0.1, 0.01, 0.002], "at": [0, 0.048, "d / 2 - 0.0036"], "hide": ["back"], "moves": "tray", "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.12", 0.004, "d - 0.08"], "at": [0, 0.012, -0.02], "moves": "tray", "material": "trim", "levels": [0, 0]},
+  {"shape": "box", "size": [0.21, 0.02, 0.25], "at": [0, 0.016, "d / 2 - 0.15"], "moves": "tray", "material": "paper_white", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.11", 0.003, "d - 0.05"], "at": [0, 0.006, -0.005], "material": "trim", "levels": [0, 1]},
+  {"shape": "box", "size": ["i == 0 ? 0.05 : side", "form == 0 ? h - 0.082 : h - 0.006", "d - 0.006"], "at": ["i == 0 ? -w / 2 + 0.025 : w / 2 - side / 2", 0.006, -0.002], "count": 2, "round": 0.004, "material": "shell", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.0495 - side", 0.057, 0.008], "at": ["(0.05 - side) / 2", 0.0085, "-d / 2 + 0.008"], "hide": ["left", "right"], "material": "shell", "levels": [0, 2]},
+  {"shape": "box", "size": [0.026, 0.02, 0.001], "at": ["-w * 0.3", 0.025, "-d / 2 + 0.0038"], "hide": ["front"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": [0.014, 0.013, 0.001], "at": ["-w * 0.3 + 0.045 + 0.026 * i", 0.028, "-d / 2 + 0.0038"], "count": 2, "hide": ["front"], "material": ["shadow_gap", "plastic_blue"], "levels": [0, 0]},
+  {"shape": "box", "size": [0.06, 0.003, 0.001], "at": ["w * 0.18", "0.022 + 0.008 * i", "-d / 2 + 0.0038"], "count": 5, "hide": ["front"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.052 - side", 0.008, "d - 0.02"], "at": ["(0.05 - side) / 2", 0.065, -0.004], "hide": ["left", "right"], "material": "trim", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.1005", "h - 0.151", "d - 0.17"], "at": [0, 0.0725, "-0.082"], "hide": ["left", "right"], "material": "trim", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": ["w", 0.046, "d"], "at": [0, "h - 0.0765", 0], "round": 0.005, "material": "shell", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": ["w - 0.05", 0.0012, "d - 0.05"], "at": [0, "h - 0.0308", 0], "hide": ["bottom"], "material": "black_glass", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "box", "size": ["w - 0.002", 0.0265, "d - 0.002"], "at": [0, "h - 0.0275", 0], "round": 0.006, "moves": "lid", "material": "shell", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": ["w - 0.06", 0.0008, "d - 0.06"], "at": [0, "h - 0.0284", 0], "hide": ["top"], "moves": "lid", "material": "paper_white", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "cyl", "size": [0.006, 0.045, 0.006], "at": ["(i == 0 ? -1 : 1) * w * 0.32", "(h - 0.029) + (-(0.045) / 2)", "-d / 2 + 0.007"], "turn": [0, 0, 90], "count": 2, "material": "trim", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "box", "size": ["w - 0.16", 0.0008, "d - 0.14"], "at": [0, "h - 0.0013", 0], "hide": ["bottom"], "moves": "lid", "material": "trim", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": [0.17, 0.034, 0.004], "at": ["-w / 2 + 0.115", "h - 0.071", "d / 2 + 0.0008"], "round": 0.001, "material": "trim", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": [0.07, 0.026, 0.001], "at": ["-w / 2 + 0.075", "h - 0.067", "d / 2 + 0.003"], "hide": ["back"], "material": "screen_deep", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "box", "size": ["0.022", 0.0085, 0.0008], "at": ["-w / 2 + 0.057 + 0.028 * i", "h - 0.058", "d / 2 + 0.0038"], "count": 2, "when": "(lit) && (form == 0)", "hide": ["back", "left", "right", "top", "bottom"], "material": ["screen_green", "screen_orange"], "levels": [0, 0]},
+  {"shape": "box", "size": [0.05, 0.004, 0.0008], "at": ["-w / 2 + 0.071", "h - 0.0645", "d / 2 + 0.0038"], "when": "(lit) && (form == 0)", "hide": ["back", "left", "right", "top", "bottom"], "material": "screen_white", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.0055, 0.003, 0.0055], "at": ["-w / 2 + 0.13 + 0.018 * i", "(h - 0.054) + (-(0.003) / 2)", "(d / 2 + 0.002) + ((0.003) / 2)"], "turn": [90, 0, 0], "count": 3, "material": ["plastic_grey", "plastic_grey", "led_green"], "levels": [0, 0], "when": "form == 0"},
+  {"shape": "box", "size": [0.23, 0.003, 0.16], "at": [0, 0.0735, "d / 2 - 0.09"], "round": 0.001, "material": "shell", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "box", "size": [0.21, 0.0009, 0.297], "at": [0, 0.0766, "d / 2 - 0.115"], "when": "(paper) && (form == 0)", "material": "paper_white", "levels": [0, 1]},
+  {"shape": "box", "size": ["0.09 + 0.06 * rand(i)", 0.0005, 0.005], "at": ["(-0.08 + (0.09 + 0.06 * rand(i)) / 2)", 0.0774, "(d / 2 - 0.115) + (-0.11 + 0.017 * i)"], "count": 6, "hide": ["bottom", "left", "right", "front", "back"], "when": "(paper) && (form == 0)", "material": "pack_navy", "levels": [0, 0]},
+  {"shape": "box", "size": [0.075, 0.0005, 0.07], "at": ["(0.035)", 0.0774, "(d / 2 - 0.115) + (0.055)"], "hide": ["bottom", "left", "right", "front", "back"], "when": "(paper) && (form == 0)", "material": ["print_sun"], "levels": [0, 0]},
+  {"shape": "box", "size": [0.06, 0.0005, 0.07], "at": ["(-0.045)", 0.0774, "(d / 2 - 0.115) + (0.055)"], "hide": ["bottom", "left", "right", "front", "back"], "when": "(paper) && (form == 0)", "material": "print_sky", "levels": [0, 0]},
+  {"shape": "prism", "size": ["w - 0.0505 - side"], "points": [["d / 2 - 0.008", 0.0725], ["d / 2 - 0.008", "h - 0.02", 0.008], ["d / 2 - 0.05", "h - 0.02"], ["-d / 2 + 0.13", "h - 0.075"], ["-d / 2 + 0.13", "h - 0.014", 0.006], ["-d / 2 + 0.006", "h - 0.014", 0.004], ["-d / 2 + 0.006", 0.0725]], "at": ["(0.05 - side) / 2", 0, 0], "turn": [0, -90, 0], "material": "shell", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["w - 0.08 - side", 0.022, 0.002], "at": ["(0.05 - side) / 2", "h - 0.058", "-d / 2 + 0.1305"], "hide": ["back"], "material": "shadow_gap", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "box", "size": ["w - 0.0515 - side", 0.0022, 0.0012], "at": ["(0.05 - side) / 2", 0.085, "d / 2 - 0.0078"], "hide": ["back"], "material": "shadow_gap", "levels": [0, 0], "when": "form == 1"},
+  {"shape": "box", "size": [0.07, 0.012, 0.0012], "at": ["(0.05 - side) / 2", "h - 0.055", "d / 2 - 0.0078"], "hide": ["back"], "material": "shadow_gap", "levels": [0, 0], "when": "form == 1"},
+  {"shape": "box", "size": [0.21, 0.29, 0.002], "at": ["(0.05 - side) / 2", "(h - 0.075) + (((0.004) + ((0.29) / 2)) * cos((atan2(0.055, d - 0.18) - 90))) + ((-0.0024) * sin((atan2(0.055, d - 0.18) - 90))) + (-((0.29) / 2))", "(-d / 2 + 0.131) + (-((0.004) + ((0.29) / 2)) * sin((atan2(0.055, d - 0.18) - 90))) + ((-0.0024) * cos((atan2(0.055, d - 0.18) - 90)))"], "material": "paper_white", "levels": [0, 1], "turn": ["(-((atan2(0.055, d - 0.18) - 90)))", 0, 0], "when": "(paper) && (form == 1)"},
+  {"shape": "box", "size": ["0.09 + 0.06 * rand(i)", 0.005, 0.0005], "at": ["(0.05 - side) / 2 - 0.08 + (0.09 + 0.06 * rand(i)) / 2", "(h - 0.075) + (((0.26 - 0.017 * i) + ((0.005) / 2)) * cos((atan2(0.055, d - 0.18) - 90))) + ((-0.0037) * sin((atan2(0.055, d - 0.18) - 90))) + (-((0.005) / 2))", "(-d / 2 + 0.131) + (-((0.26 - 0.017 * i) + ((0.005) / 2)) * sin((atan2(0.055, d - 0.18) - 90))) + ((-0.0037) * cos((atan2(0.055, d - 0.18) - 90)))"], "count": 8, "hide": ["left", "right", "top", "bottom", "front"], "material": "pack_navy", "levels": [0, 0], "turn": ["(-((atan2(0.055, d - 0.18) - 90)))", 0, 0], "when": "(paper) && (form == 1)"},
+  {"shape": "box", "size": [0.15, 0.08, 0.0005], "at": ["(0.05 - side) / 2", "(h - 0.075) + (((0.03) + ((0.08) / 2)) * cos((atan2(0.055, d - 0.18) - 90))) + ((-0.0037) * sin((atan2(0.055, d - 0.18) - 90))) + (-((0.08) / 2))", "(-d / 2 + 0.131) + (-((0.03) + ((0.08) / 2)) * sin((atan2(0.055, d - 0.18) - 90))) + ((-0.0037) * cos((atan2(0.055, d - 0.18) - 90)))"], "hide": ["left", "right", "top", "bottom", "front"], "material": "print_leaf", "levels": [0, 0], "turn": ["(-((atan2(0.055, d - 0.18) - 90)))", 0, 0], "when": "(paper) && (form == 1)"},
+  {"shape": "box", "size": ["side - 0.016", 0.0015, 0.13], "at": ["w / 2 - side / 2", "h - 0.0008", "d / 2 - 0.085"], "round": 0.0005, "material": "trim", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["side - 0.034", 0.0008, 0.034], "at": ["w / 2 - side / 2", "h + 0.0006", "d / 2 - 0.125"], "hide": ["bottom"], "when": "(lit) && (form == 1)", "material": "screen_green", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.008, 0.003, 0.008], "at": ["w / 2 - side / 2 + (i % 2 - 0.5) * 0.026", "h + 0.0004", "d / 2 - 0.09 + 0.026 * floor(i / 2)"], "count": 4, "round": 0.001, "material": ["plastic_grey", "plastic_grey", "plastic_grey", "led_green"], "levels": [0, 0], "when": "form == 1"}
+ ],
+ "moving": [
+  {"id": "lid", "name": {"pt": "Tampa do vidro", "en": "Scanner lid"}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, "h - 0.028", "-d / 2 + 0.004"], "open": -68, "seconds": 0.8, "when": "form == 0"},
+  {"id": "tray", "name": {"pt": "Gaveta de papel", "en": "Paper tray"}, "kind": "slide", "axis": [0, 0, 1], "open": "d * 0.55", "seconds": 0.6}
+ ],
+ "anchors": [
+  {"id": "use", "kind": "hand", "at": [0, "h", "d / 2"], "face": 180},
+  {"id": "plug", "kind": "power", "at": [0, "0.03", "-d / 2"], "face": 0}
+ ],
+ "facts": [
+  {"id": "sheets", "name": {"pt": "Folhas na gaveta", "en": "Sheets in the tray"}, "is": "200", "unit": "count"}
+ ]
+}

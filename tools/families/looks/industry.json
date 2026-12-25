@@ -154,7 +154,9 @@
  "stairwell": {
   "shot": {
    "azimuth": 24,
-   "raise": 40
+   "raise": 40,
+   "look": [0, 0.45, 0],
+   "distance": 10.8
   }
  }
 }

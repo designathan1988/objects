@@ -1,0 +1,62 @@
+{
+ "id": "basketball_hoop",
+ "name": {"pt": "Tabela de basquete", "en": "Basketball hoop"},
+ "group": "city.sport",
+ "place": "ground",
+ "source": "FIBA: aro de 45 cm a 3,05 m do piso, tabela de 1,80 x 1,05 m com a borda de baixo a 2,90 m, retângulo de 59 x 45 cm, face a 1,20 m para dentro da linha de fundo, proteção no poste até 2,15 m. Medidas de mercado: mini-basquete com aro a 2,60 m, base móvel de 1,00 x 1,00 m com contrapeso",
+ "box": ["1.8", "h + 0.95", "reach + 1.35"],
+ "clear": {"front": 2},
+ "fixed": "x",
+ "over": 0.05,
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura do aro", "en": "Rim height"}, "type": "length", "unit": "m", "min": 2.4, "max": 3.05, "step": 0.001, "default": 3.05, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "reach", "name": {"pt": "Avanço da tabela", "en": "Reach of the board"}, "type": "length", "unit": "m", "min": 0.8, "max": 2.6, "step": 0.05, "default": 1.5, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "form", "name": {"pt": "Base", "en": "Base"}, "type": "choice", "default": "fixed", "options": [{"id": "fixed", "name": {"pt": "Poste chumbado", "en": "Fixed post"}}, {"id": "double", "name": {"pt": "Dois postes", "en": "Two posts"}}, {"id": "mobile", "name": {"pt": "Móvel com contrapeso", "en": "Portable"}}]},
+  {"id": "pad", "name": {"pt": "Proteção no poste", "en": "Post padding"}, "type": "switch", "default": true},
+  {"id": "board", "name": {"pt": "Tabela", "en": "Backboard"}, "type": "material", "kinds": ["glass", "wood", "paint"], "default": "glass_frosted"},
+  {"id": "metal", "name": {"pt": "Estrutura", "en": "Frame"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite"},
+  {"id": "pad_m", "name": {"pt": "Proteção", "en": "Padding"}, "type": "material", "kinds": ["plastic"], "default": "plastic_blue", "when": "pad"}
+ ],
+ "let": [
+  {"id": "zb", "is": "(reach + 1.35) / 2 - 0.62"},
+  {"id": "zp", "is": "-(reach + 1.35) / 2 + (form == 2 ? 0.5 : 0.25)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": [1.8, 1.05, 0.03], "at": ["0 + (0)", "h - 0.15", "0 + ((zb) - 0.016)"], "round": 0.004, "material": "board", "levels": [0, 2]},
+  {"shape": "box", "size": ["i < 2 ? 1.8 : 0.05", "i < 2 ? 0.05 : 0.95", 0.034], "at": ["0 + (i < 2 ? 0 : (i * 2 - 5) * 0.875)", "h - 0.15 + (i == 0 ? 0 : i == 1 ? 1 : 0.05)", "0 + ((zb) - 0.0165)"], "count": 4, "material": "signal_white", "levels": [0, 1]},
+  {"shape": "box", "size": ["i < 2 ? 0.59 : 0.05", "i < 2 ? 0.05 : 0.35", 0.034], "at": ["0 + (i < 2 ? 0 : (i * 2 - 5) * 0.27)", "h + (i == 0 ? 0 : i == 1 ? 0.4 : 0.05)", "0 + ((zb) - 0.0165)"], "count": 4, "material": "sign_red", "levels": [0, 1]},
+  {"shape": "box", "size": [1.7, 0.06, 0.05], "at": ["0 + (0)", "h + (i == 0 ? -0.02 : 0.6)", "0 + ((zb) - 0.056)"], "count": 2, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.05, 0.9, 0.05], "at": ["0 + ((i == 0 ? -1 : 1) * 0.45)", "h - 0.08", "0 + ((zb) - 0.05)"], "count": 2, "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [["0 + (0.2345 * 1.00000)", "h", "0 + (((zb) + 0.385) + 0.2345 * 0.00000)"], ["0 + (0.2345 * 0.86603)", "h", "0 + (((zb) + 0.385) + 0.2345 * 0.50000)"], ["0 + (0.2345 * 0.50000)", "h", "0 + (((zb) + 0.385) + 0.2345 * 0.86603)"], ["0 + (0.2345 * 0.00000)", "h", "0 + (((zb) + 0.385) + 0.2345 * 1.00000)"], ["0 + (0.2345 * -0.50000)", "h", "0 + (((zb) + 0.385) + 0.2345 * 0.86603)"], ["0 + (0.2345 * -0.86603)", "h", "0 + (((zb) + 0.385) + 0.2345 * 0.50000)"], ["0 + (0.2345 * -1.00000)", "h", "0 + (((zb) + 0.385) + 0.2345 * 0.00000)"], ["0 + (0.2345 * -0.86603)", "h", "0 + (((zb) + 0.385) + 0.2345 * -0.50000)"], ["0 + (0.2345 * -0.50000)", "h", "0 + (((zb) + 0.385) + 0.2345 * -0.86603)"], ["0 + (0.2345 * -0.00000)", "h", "0 + (((zb) + 0.385) + 0.2345 * -1.00000)"], ["0 + (0.2345 * 0.50000)", "h", "0 + (((zb) + 0.385) + 0.2345 * -0.86603)"], ["0 + (0.2345 * 0.86603)", "h", "0 + (((zb) + 0.385) + 0.2345 * -0.50000)"], ["0 + (0.2345 * 1.00000)", "h", "0 + (((zb) + 0.385) + 0.2345 * -0.00000)"]], "at": [0, 0, 0], "radius": 0.0095, "material": "signal_orange", "levels": [0, 1]},
+  {"shape": "tube", "path": [["0 + (0.2345 * 1.00000)", "h", "0 + (((zb) + 0.385) + 0.2345 * 0.00000)"], ["0 + (0.2345 * 0.50000)", "h", "0 + (((zb) + 0.385) + 0.2345 * 0.86603)"], ["0 + (0.2345 * -0.50000)", "h", "0 + (((zb) + 0.385) + 0.2345 * 0.86603)"], ["0 + (0.2345 * -1.00000)", "h", "0 + (((zb) + 0.385) + 0.2345 * 0.00000)"], ["0 + (0.2345 * -0.50000)", "h", "0 + (((zb) + 0.385) + 0.2345 * -0.86603)"], ["0 + (0.2345 * 0.50000)", "h", "0 + (((zb) + 0.385) + 0.2345 * -0.86603)"], ["0 + (0.2345 * 1.00000)", "h", "0 + (((zb) + 0.385) + 0.2345 * -0.00000)"]], "at": [0, 0, 0], "radius": 0.0095, "material": "signal_orange", "levels": [2, 2]},
+  {"shape": "box", "size": [0.16, 0.1, 0.012], "at": ["0 + (0)", "h - 0.08", "0 + ((zb) + 0.005)"], "material": "signal_orange", "levels": [0, 1]},
+  {"shape": "box", "size": [0.14, 0.012, 0.16], "at": ["0 + (0)", "h - 0.012", "0 + ((zb) + 0.08)"], "material": "signal_orange", "levels": [0, 1]},
+  {"shape": "tube", "path": [["0.228 * cos(floor(i / 2) * 30.0 + 0.0)", 0, "0.228 * sin(floor(i / 2) * 30.0 + 0.0)"], ["0.19 * cos(floor(i / 2) * 30.0 + 0.0 + (i % 2 == 0 ? -1 : 1) * 15.0)", -0.14, "0.19 * sin(floor(i / 2) * 30.0 + 0.0 + (i % 2 == 0 ? -1 : 1) * 15.0)"]], "at": ["0 + (0)", "h", "0 + ((zb) + 0.385)"], "radius": 0.0028, "section": "square", "count": 24, "material": "signal_white", "levels": [0, 0]},
+  {"shape": "tube", "path": [["0.19 * cos(floor(i / 2) * 30.0 + 15.0)", -0.14, "0.19 * sin(floor(i / 2) * 30.0 + 15.0)"], ["0.16 * cos(floor(i / 2) * 30.0 + 15.0 + (i % 2 == 0 ? -1 : 1) * 15.0)", -0.27, "0.16 * sin(floor(i / 2) * 30.0 + 15.0 + (i % 2 == 0 ? -1 : 1) * 15.0)"]], "at": ["0 + (0)", "h", "0 + ((zb) + 0.385)"], "radius": 0.0028, "section": "square", "count": 24, "material": "signal_white", "levels": [0, 0]},
+  {"shape": "tube", "path": [["0.16 * cos(floor(i / 2) * 30.0 + 30.0)", -0.27, "0.16 * sin(floor(i / 2) * 30.0 + 30.0)"], ["0.15 * cos(floor(i / 2) * 30.0 + 30.0 + (i % 2 == 0 ? -1 : 1) * 15.0)", -0.42, "0.15 * sin(floor(i / 2) * 30.0 + 30.0 + (i % 2 == 0 ? -1 : 1) * 15.0)"]], "at": ["0 + (0)", "h", "0 + ((zb) + 0.385)"], "radius": 0.0028, "section": "square", "count": 24, "material": "signal_white", "levels": [0, 0]},
+  {"shape": "lathe", "points": [[0.149, -0.42], [0.152, -0.42], [0.229, 0], [0.226, 0], [0.149, -0.42]], "at": ["0 + (0)", "h", "0 + ((zb) + 0.385)"], "material": "net_white", "levels": [1, 1]},
+  {"shape": "cyl", "size": [0.09, "h + 0.35", 0.09], "at": [0, 0, "zp"], "hide": ["bottom"], "material": "metal", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "cyl", "size": [0.17, 0.02, 0.17], "at": [0, 0.05, "zp"], "material": "metal", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "box", "size": [0.5, 0.05, 0.5], "at": [0, 0, "zp"], "round": 0.01, "material": "concrete_fair", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "cyl", "size": [0.095, 0.03, 0.095], "at": [0, "h + 0.34", "zp"], "round": 0.01, "material": "metal", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "tube", "path": [[0, "h + 0.27 - 0.75 * i", "zp"], [0, "h + 0.63 - 0.62 * i", "zb - 0.075"]], "at": [0, 0, 0], "radius": 0.045, "section": "square", "count": 2, "material": "metal", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "cyl", "size": [0.075, "h + 0.4", 0.075], "at": ["(i == 0 ? -1 : 1) * 0.6", 0, "zp"], "count": 2, "hide": ["bottom"], "material": "metal", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "cyl", "size": [0.15, 0.02, 0.15], "at": ["(i == 0 ? -1 : 1) * 0.6", 0, "zp"], "count": 2, "material": "metal", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "tube", "path": [["(i % 2 == 0 ? -1 : 1) * 0.6", "h + 0.3 - 0.7 * floor(i / 2)", "zp"], ["(i % 2 == 0 ? -1 : 1) * 0.45", "h + 0.58 - 0.5 * floor(i / 2)", "zb - 0.08"]], "at": [0, 0, 0], "radius": 0.035, "section": "square", "count": 4, "material": "metal", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": [1.2, 0.06, 0.06], "at": [0, "h + 0.2 - 0.9 * i", "zp"], "count": 2, "material": "metal", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": [1.0, 0.3, 1.0], "at": [0, 0.09, "zp"], "round": 0.03, "material": "metal", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "box", "size": [0.9, 0.06, 0.8], "at": [0, 0.39, "zp"], "round": 0.02, "material": "metal", "levels": [0, 1], "when": "form == 2"},
+  {"shape": "cyl", "size": [0.07, 0.05, 0.07], "at": ["(i % 2 == 0 ? -1 : 1) * 0.42", 0.045, "zp + (i < 2 ? -1 : 1) * 0.38"], "count": 4, "turn": [0, 0, 90], "material": "rubber", "levels": [0, 1], "when": "form == 2"},
+  {"shape": "tube", "path": [[0, 0.4, "zp + 0.15"], [0, "h * 0.62", "zp + 0.02"], [0, "h + 0.63", "zb - 0.075"]], "at": [0, 0, 0], "radius": 0.06, "section": "square", "material": "metal", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "tube", "path": [["(i == 0 ? -1 : 1) * 0.3", 0.4, "zp - 0.35"], ["(i == 0 ? -1 : 1) * 0.05", "h * 0.8", "lerp(zp, zb, 0.38)"]], "at": [0, 0, 0], "radius": 0.035, "section": "square", "count": 2, "material": "metal", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "tube", "path": [[0, "h * 0.62", "zp + 0.02"], [0, "h + 0.02", "zb - 0.08"]], "at": [0, 0, 0], "radius": 0.03, "section": "square", "material": "metal", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "box", "size": ["form == 0 ? 0.26 : 0.2", "form == 2 ? h * 0.42 : 2.1", "form == 0 ? 0.26 : 0.2"], "at": ["form == 1 ? (i * 2 - 1) * 0.6 : 0", "form == 2 ? 0.46 : 0.08", "form == 2 ? zp + 0.1 : zp"], "count": "form == 1 ? 2 : 1", "round": 0.03, "material": "pad_m", "levels": [0, 2], "when": "pad"}
+ ],
+ "anchors": [
+  {"id": "throw", "kind": "stand", "at": [0, 0, "zb + 4.6"], "face": 180}
+ ],
+ "facts": [
+  {"id": "rim", "name": {"pt": "Altura do aro", "en": "Rim height"}, "is": "h", "unit": "m"}
+ ]
+}

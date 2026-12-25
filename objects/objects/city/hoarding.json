@@ -1,0 +1,84 @@
+{
+ "id": "hoarding",
+ "name": {"pt": "Tapume", "en": "Hoarding"},
+ "group": "city.works",
+ "place": "ground",
+ "source": "NR 18: tapume de 2,20 m ou mais em todo o perímetro; Medidas de mercado: chapas de compensado de 2,20 x 1,10 m por 10 a 14 mm ou telha de aço, postes a cada 2,20 m, mãos-francesas, portão de 4,00 a 5,00 m",
+ "box": ["w", "h", "d"],
+ "below": 0.06,
+ "over": 0.3,
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 2.2, "max": 24, "step": 0.001, "default": 8.8, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.8, "max": 3.6, "step": 0.001, "default": 2.3, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Profundidade das escoras", "en": "Depth of the props"}, "type": "length", "unit": "m", "min": 0.5, "max": 1.6, "step": 0.001, "default": 0.9, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "kind", "name": {"pt": "Fechamento", "en": "Cladding"}, "type": "choice", "default": "ply", "options": [{"id": "ply", "name": {"pt": "Compensado", "en": "Plywood"}}, {"id": "sheet", "name": {"pt": "Telha de aço", "en": "Steel sheet"}}]},
+  {"id": "gate", "name": {"pt": "Portão", "en": "Gate"}, "type": "choice", "default": "wide", "options": [{"id": "none", "name": {"pt": "Sem", "en": "None"}}, {"id": "small", "name": {"pt": "De pedestres", "en": "For people"}}, {"id": "wide", "name": {"pt": "De caminhões", "en": "For lorries"}}]},
+  {"id": "lamps", "name": {"pt": "Luzes no alto", "en": "Lights on top"}, "type": "switch", "default": true},
+  {"id": "signs", "name": {"pt": "Placas de aviso", "en": "Warning signs"}, "type": "switch", "default": true},
+  {"id": "body", "name": {"pt": "Cor", "en": "Colour"}, "type": "material", "kinds": ["paint", "metal", "plastic"], "default": "lacquer_blue"},
+  {"id": "band", "name": {"pt": "Faixa", "en": "Band"}, "type": "material", "kinds": ["paint", "metal", "plastic"], "default": "signal_white"}
+ ],
+ "let": [
+  {"id": "zf", "is": "d / 2 - 0.06"},
+  {"id": "nb", "is": "max(gate == 2 ? 2 : 1, round(w / 2.2))"},
+  {"id": "pb", "is": "w / nb"},
+  {"id": "ng", "is": "gate == 2 ? min(nb - 2, max(0, floor(nb / 2))) : min(nb - 1, floor(nb / 2))"},
+  {"id": "gw", "is": "gate == 2 ? 2 * pb : pb"},
+  {"id": "nleaf", "is": "gate == 2 ? 2 : 1"},
+  {"id": "lw", "is": "gw / nleaf - 0.03"},
+  {"id": "xg0", "is": "-w / 2 + pb * ng"},
+  {"id": "ns_", "is": "gate == 0 ? floor(nb / 2) : ng > 0 ? ng - 1 : ng + (gate == 2 ? 2 : 1) < nb ? ng + (gate == 2 ? 2 : 1) : -1"}
+ ],
+ "parts": [
+  {"shape": "box", "size": [0.08, "h + 0.02", 0.08], "at": ["-w / 2 + 0.04 + (w - 0.08) * i / nb", 0, "zf - 0.055"], "count": "nb + 1", "when": "gate < 2 || i != ng + 1", "round": 0.003, "grain": "y", "material": "pine", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 3)"}], "size": ["pb - 0.04", 0.07, 0.045], "at": ["(-w / 2 + pb * (k + 0.5))", "0.3 + (h - 0.6) * (i % 3) / 2 - 0.035", "zf - 0.037"], "count": "3 * nb", "when": "!(gate == 1 ? k == ng : gate == 2 ? k == ng || k == ng + 1 : 0)", "grain": "x", "material": "pine", "levels": [0, 1]},
+  {"shape": "tube", "path": [["-w / 2 + 0.04 + (w - 0.08) * i / nb", "h * 0.68", "zf - 0.09"], ["-w / 2 + 0.04 + (w - 0.08) * i / nb", 0.05, "-d / 2 + 0.08"]], "at": [0, 0, 0], "radius": 0.035, "section": "square", "count": "nb + 1", "when": "gate < 2 || i != ng + 1", "material": "pine", "levels": [0, 2]},
+  {"shape": "box", "size": [0.07, 0.34, 0.05], "at": ["-w / 2 + 0.04 + (w - 0.08) * i / nb", -0.05, "-d / 2 + 0.05"], "count": "nb + 1", "when": "gate < 2 || i != ng + 1", "material": "pine", "levels": [0, 1]},
+  {"shape": "box", "size": [0.05, 0.05, "zf + d / 2 - 0.16"], "at": ["-w / 2 + 0.04 + (w - 0.08) * i / nb", 0.06, "(zf - d / 2) / 2"], "count": "nb + 1", "when": "gate < 2 || i != ng + 1", "material": "pine", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": ["pb / 2 - 0.004", "h - 0.06", 0.014], "at": ["(-w / 2 + pb * (k + 0.5)) + (i % 2 == 0 ? -1 : 1) * pb / 4", 0.06, "zf - 0.007"], "count": "2 * nb", "when": "(!(gate == 1 ? k == ng : gate == 2 ? k == ng || k == ng + 1 : 0)) && (kind == 0)", "round": 0.0015, "grain": "y", "material": "body", "levels": [0, 2]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "floor(i / 12)"}], "size": [0.008, 0.004, 0.008], "at": ["(-w / 2 + pb * (k + 0.5)) + ((i % 4) - 1.5) * pb * 0.245", "0.3 + (h - 0.6) * (floor(i / 4) % 3) / 2", "zf + 0.0005"], "count": "12 * nb", "when": "(!(gate == 1 ? k == ng : gate == 2 ? k == ng || k == ng + 1 : 0)) && (kind == 0)", "turn": [90, 0, 0], "material": "galvanised", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["pb - 0.004", "h - 0.06", 0.006], "at": ["(-w / 2 + pb * (k + 0.5))", 0.06, "zf - 0.011"], "count": "nb", "when": "(!(gate == 1 ? k == ng : gate == 2 ? k == ng || k == ng + 1 : 0)) && (kind == 1)", "material": "body", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 9)"}], "size": [0.05, "h - 0.06", 0.022], "at": ["(-w / 2 + pb * (k + 0.5)) + pb * (((i % 9) + 0.5) / 9 - 0.5)", 0.06, "zf + 0.002"], "count": "9 * nb", "when": "(!(gate == 1 ? k == ng : gate == 2 ? k == ng || k == ng + 1 : 0)) && (kind == 1)", "taper": 1, "round": 0.004, "material": "body", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["pb", 0.2, 0.003], "at": ["(-w / 2 + pb * (k + 0.5))", "h * 0.72", "zf + (kind ? 0.0145 : 0.0016)"], "count": "nb", "when": "!(gate == 1 ? k == ng : gate == 2 ? k == ng || k == ng + 1 : 0)", "hide": ["back"], "material": "band", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["pb", 0.03, 0.14], "at": ["(-w / 2 + pb * (k + 0.5))", "h - 0.01", "zf - 0.05"], "count": "nb", "when": "!(gate == 1 ? k == ng : gate == 2 ? k == ng || k == ng + 1 : 0)", "round": 0.003, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["pb - 0.01", 0.09, 0.05], "at": ["(-w / 2 + pb * (k + 0.5))", 0, "zf + 0.01"], "count": "nb", "when": "!(gate == 1 ? k == ng : gate == 2 ? k == ng || k == ng + 1 : 0)", "round": 0.004, "material": "concrete_fair", "levels": [0, 1]},
+  {"shape": "box", "size": [0.12, "h + 0.12", 0.12], "at": ["xg0 + (i ? gw : 0)", 0, "zf - 0.055"], "count": 2, "round": 0.004, "material": "graphite", "levels": [0, 2], "when": "gate > 0"},
+  {"shape": "tube", "path": [["i == 0 ? xg0 + 0.075 : xg0 + gw - 0.075", 0.12, "zf - 0.03"], ["i == 0 ? xg0 + lw - 0.01 : xg0 + gw - lw + 0.01", 0.12, "zf - 0.03"], ["i == 0 ? xg0 + lw - 0.01 : xg0 + gw - lw + 0.01", "h - 0.02", "zf - 0.03"], ["i == 0 ? xg0 + 0.075 : xg0 + gw - 0.075", "h - 0.02", "zf - 0.03"], ["i == 0 ? xg0 + 0.075 : xg0 + gw - 0.075", 0.12, "zf - 0.03"]], "at": [0, 0, 0], "radius": 0.022, "section": "square", "count": "nleaf", "moves": "gate", "material": "graphite", "levels": [0, 2], "when": "gate > 0"},
+  {"shape": "box", "size": ["lw - 0.09", "h - 0.16", 0.008], "at": ["i == 0 ? xg0 + 0.03 + lw / 2 : xg0 + gw - 0.03 - lw / 2", 0.13, "zf - 0.002"], "count": "nleaf", "moves": "gate", "material": "body", "levels": [0, 2], "when": "gate > 0"},
+  {"shape": "box", "size": [0.04, "h - 0.16", 0.018], "at": ["(floor(i / 6) == 0 ? xg0 + 0.07 : xg0 + gw - lw) + (lw - 0.1) * ((i % 6) + 0.5) / 6", 0.13, "zf + 0.01"], "count": "6 * nleaf", "round": 0.004, "moves": "gate", "material": "body", "levels": [0, 1], "when": "gate > 0"},
+  {"shape": "tube", "path": [["i == 0 ? xg0 + 0.08 : xg0 + gw - 0.08", 0.14, "zf - 0.045"], ["i == 0 ? xg0 + lw - 0.02 : xg0 + gw - lw + 0.02", "h - 0.05", "zf - 0.045"]], "at": [0, 0, 0], "radius": 0.016, "section": "square", "count": "nleaf", "moves": "gate", "material": "graphite", "levels": [0, 1], "when": "gate > 0"},
+  {"shape": "cyl", "size": [0.06, 0.03, 0.06], "at": ["i == 0 ? xg0 + lw - 0.05 : xg0 + gw - lw + 0.05", "(0.06) + (0 - (0.03) / 2)", "zf - 0.03"], "count": "nleaf", "turn": [0, 0, 90], "moves": "gate", "material": "rubber", "levels": [0, 1], "when": "gate > 0"},
+  {"shape": "box", "size": ["lw * 0.7", 0.16, 0.003], "at": ["i == 0 ? xg0 + 0.03 + lw / 2 : xg0 + gw - 0.03 - lw / 2", "h * 0.36", "zf + 0.0208"], "count": "nleaf", "moves": "gate", "material": "safety_yellow", "levels": [0, 1], "when": "gate > 0"},
+  {"shape": "box", "size": [0.2, 0.05, 0.03], "at": ["xg0 + lw - 0.12", 1.1, "zf + 0.034"], "round": 0.004, "moves": "gate", "when": "(nleaf == 1) && (gate > 0)", "material": "steel_brushed", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.014, 0.12, 0.014], "at": ["xg0 + (i % 2 ? gw - 0.062 : 0.062)", "floor(i / 2) ? h - 0.4 : 0.3", "zf - 0.03"], "count": "2 * nleaf", "material": "steel_brushed", "levels": [0, 0], "when": "gate > 0"},
+  {"shape": "box", "size": ["gw", 0.1, 0.06], "at": ["xg0 + gw / 2", "h + 0.1", "zf - 0.055"], "when": "(gate == 1) && (gate > 0)", "round": 0.003, "material": "graphite", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.03, 0.05, 0.03], "at": ["-w / 2 + 0.04 + (w - 0.08) * i / nb", "h + (gate && (i == ng || i == ng + gate) ? 0.12 : 0.02)", "zf - 0.055"], "count": "nb + 1", "when": "(gate < 2 || i != ng + 1) && (lamps)", "material": "plastic_black", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0.034, 0], [0.05, 0.05], [0.036, 0.1], [0, 0.115]], "at": ["-w / 2 + 0.04 + (w - 0.08) * i / nb", "h + (gate && (i == ng || i == ng + gate) ? 0.17 : 0.07)", "zf - 0.055"], "count": "nb + 1", "when": "(gate < 2 || i != ng + 1) && (lamps)", "material": "signal_red", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, 0, 0], ["pb * 0.25", -0.07, 0], ["pb * 0.5", -0.1, 0], ["pb * 0.75", -0.07, 0], ["pb", 0, 0]], "at": ["-w / 2 + 0.04 + (w - 0.08) / nb * i", "h + 0.05", "zf - 0.1"], "radius": 0.0035, "count": "nb", "when": "(!(i == ng || i == ng + 1) || gate == 0) && (lamps)", "material": "rubber", "levels": [0, 0]},
+  {"shape": "box", "size": [1.0, 0.62, 0.012], "at": ["(-w / 2 + pb * (ns_ + 0.5)) - pb * 0.02", "h * 0.36", "zf + 0.024"], "round": 0.003, "material": "signal_white", "levels": [0, 2], "when": "signs && ns_ >= 0"},
+  {"shape": "box", "size": [1.0, 0.16, 0.002], "at": ["(-w / 2 + pb * (ns_ + 0.5)) - pb * 0.02", "h * 0.36 + 0.46", "zf + 0.0312"], "material": "safety_yellow", "levels": [0, 1], "when": "signs && ns_ >= 0"},
+  {"shape": "tube", "path": [["(0.09) * -1.5600", "(0.09) * 0", 0], ["(0.09) * -1.8000", "(0.09) * 0.24", 0], ["(0.09) * -1.8000", "(0.09) * 0.76", 0], ["(0.09) * -1.5600", "(0.09) * 1", 0], ["(0.09) * -1.3000", "(0.09) * 1", 0], ["(0.09) * -1.0600", "(0.09) * 0.76", 0], ["(0.09) * -1.0600", "(0.09) * 0.24", 0], ["(0.09) * -1.3000", "(0.09) * 0", 0], ["(0.09) * -1.5600", "(0.09) * 0", 0]], "at": ["(-w / 2 + pb * (ns_ + 0.5)) - pb * 0.02", "h * 0.36 + 0.495", "zf + 0.034"], "radius": "(0.09) * 0.1", "section": "square", "material": "lacquer_black", "levels": [0, 1], "when": "signs && ns_ >= 0"},
+  {"shape": "tube", "path": [["(0.09) * -0.7600", "(0.09) * 0", 0], ["(0.09) * -0.7600", "(0.09) * 1", 0], ["(0.09) * -0.3400", "(0.09) * 1", 0], ["(0.09) * -0.2000", "(0.09) * 0.88", 0], ["(0.09) * -0.2000", "(0.09) * 0.66", 0], ["(0.09) * -0.3400", "(0.09) * 0.53", 0], ["(0.09) * -0.7600", "(0.09) * 0.53", 0]], "at": ["(-w / 2 + pb * (ns_ + 0.5)) - pb * 0.02", "h * 0.36 + 0.495", "zf + 0.034"], "radius": "(0.09) * 0.1", "section": "square", "material": "lacquer_black", "levels": [0, 1], "when": "signs && ns_ >= 0"},
+  {"shape": "tube", "path": [["(0.09) * -0.3400", "(0.09) * 0.53", 0], ["(0.09) * -0.1400", "(0.09) * 0.4", 0], ["(0.09) * -0.1400", "(0.09) * 0.14", 0], ["(0.09) * -0.3000", "(0.09) * 0", 0], ["(0.09) * -0.7600", "(0.09) * 0", 0]], "at": ["(-w / 2 + pb * (ns_ + 0.5)) - pb * 0.02", "h * 0.36 + 0.495", "zf + 0.034"], "radius": "(0.09) * 0.1", "section": "square", "material": "lacquer_black", "levels": [0, 1], "when": "signs && ns_ >= 0"},
+  {"shape": "tube", "path": [["(0.09) * 0.1600", "(0.09) * 0", 0], ["(0.09) * 0.1600", "(0.09) * 1", 0], ["(0.09) * 0.5800", "(0.09) * 1", 0], ["(0.09) * 0.7600", "(0.09) * 0.86", 0], ["(0.09) * 0.7600", "(0.09) * 0.6", 0], ["(0.09) * 0.5800", "(0.09) * 0.46", 0], ["(0.09) * 0.1600", "(0.09) * 0.46", 0]], "at": ["(-w / 2 + pb * (ns_ + 0.5)) - pb * 0.02", "h * 0.36 + 0.495", "zf + 0.034"], "radius": "(0.09) * 0.1", "section": "square", "material": "lacquer_black", "levels": [0, 1], "when": "signs && ns_ >= 0"},
+  {"shape": "tube", "path": [["(0.09) * 0.4600", "(0.09) * 0.46", 0], ["(0.09) * 0.7800", "(0.09) * 0", 0]], "at": ["(-w / 2 + pb * (ns_ + 0.5)) - pb * 0.02", "h * 0.36 + 0.495", "zf + 0.034"], "radius": "(0.09) * 0.1", "section": "square", "material": "lacquer_black", "levels": [0, 1], "when": "signs && ns_ >= 0"},
+  {"shape": "tube", "path": [["(0.09) * 1.0800", "(0.09) * 0", 0], ["(0.09) * 1.4400", "(0.09) * 1", 0], ["(0.09) * 1.8000", "(0.09) * 0", 0]], "at": ["(-w / 2 + pb * (ns_ + 0.5)) - pb * 0.02", "h * 0.36 + 0.495", "zf + 0.034"], "radius": "(0.09) * 0.1", "section": "square", "material": "lacquer_black", "levels": [0, 1], "when": "signs && ns_ >= 0"},
+  {"shape": "tube", "path": [["(0.09) * 1.2200", "(0.09) * 0.36", 0], ["(0.09) * 1.6600", "(0.09) * 0.36", 0]], "at": ["(-w / 2 + pb * (ns_ + 0.5)) - pb * 0.02", "h * 0.36 + 0.495", "zf + 0.034"], "radius": "(0.09) * 0.1", "section": "square", "material": "lacquer_black", "levels": [0, 1], "when": "signs && ns_ >= 0"},
+  {"shape": "cyl", "size": [0.15, 0.003, 0.15], "at": ["(-w / 2 + pb * (ns_ + 0.5)) - pb * 0.02 - 0.25", "h * 0.36 + 0.226", "zf + 0.0315"], "turn": [90, 0, 0], "material": "sign_blue", "levels": [0, 1], "when": "signs && ns_ >= 0"},
+  {"shape": "prism", "size": [0.002], "points": [[-0.095, -0.03], [0.095, -0.03], [0.095, -0.012], [0.075, -0.012], [0.07, 0.03], [0.045, 0.06], [0, 0.072], [-0.045, 0.06], [-0.07, 0.03], [-0.075, -0.012], [-0.095, -0.012]], "at": ["(-w / 2 + pb * (ns_ + 0.5)) - pb * 0.02 - 0.25", "h * 0.36 + 0.22", "zf + 0.0345"], "material": "signal_white", "levels": [0, 1], "when": "signs && ns_ >= 0"},
+  {"shape": "cyl", "size": [0.15, 0.003, 0.15], "at": ["(-w / 2 + pb * (ns_ + 0.5)) - pb * 0.02 + 0.22", "h * 0.36 + 0.226", "zf + 0.0315"], "turn": [90, 0, 0], "material": "safety_red", "levels": [0, 1], "when": "signs && ns_ >= 0"},
+  {"shape": "box", "size": [0.2, 0.05, 0.002], "at": ["(-w / 2 + pb * (ns_ + 0.5)) - pb * 0.02 + 0.22", "h * 0.36 + 0.203", "zf + 0.0345"], "material": "signal_white", "levels": [0, 1], "when": "signs && ns_ >= 0"}
+ ],
+ "moving": [
+  {"id": "gate", "name": {"pt": "Portão", "en": "Gate"}, "kind": "hinge", "axis": [0, 1, 0], "each": "gate == 0 ? 0 : nleaf", "at": ["i == 0 ? xg0 + 0.06 : xg0 + gw - 0.06", 0, "zf - 0.03"], "open": "i == 0 ? 95 : -95", "seconds": 2.2}
+ ],
+ "lights": [
+  {"at": ["-w / 2 + 0.04 + (w - 0.08) * i / nb", "h + 0.12", "zf - 0.055"], "lumens": 60, "kelvin": 1800, "count": "lamps ? min(8, nb + 1) : 0"}
+ ],
+ "facts": [
+  {"id": "panels", "name": {"pt": "Vãos", "en": "Bays"}, "is": "nb", "unit": "count"}
+ ],
+ "anchors": [
+  {"id": "in", "kind": "walk", "at": ["gate ? xg0 + gw / 2 : 0", 0, "d / 2 + 0.7"], "face": 180}
+ ]
+}

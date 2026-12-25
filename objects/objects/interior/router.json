@@ -1,0 +1,52 @@
+{
+ "id": "router",
+ "name": {"pt": "Roteador", "en": "Router"},
+ "group": "interior.electronics",
+ "place": "surface",
+ "source": "Medidas de mercado: roteador de 20 a 27 cm por 12 a 17 cm e 3 a 4 cm de altura, antenas de 15 a 19 cm; ponto de malha de 9 a 11 cm de diâmetro por 15 a 19 cm de altura",
+ "box": ["form == 0 ? w : rm * 2", "h", "form == 0 ? d : rm * 2"],
+ "mount": 0.75,
+ "over": 0.02,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.17, "max": 0.34, "step": 0.001, "default": 0.24, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.13, "max": 0.26, "step": 0.001, "default": 0.2, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.11, "max": 0.22, "step": 0.001, "default": 0.15, "handle": {"axis": "z", "still": "middle"}, "when": "form == 0"},
+  {"id": "form", "name": {"pt": "Modelo", "en": "Model"}, "type": "choice", "default": "ants", "options": [{"id": "ants", "name": {"pt": "Com antenas", "en": "With aerials"}}, {"id": "mesh", "name": {"pt": "Torre de malha", "en": "Mesh tower"}}]},
+  {"id": "ants", "name": {"pt": "Antenas", "en": "Aerials"}, "type": "count", "unit": "count", "min": 2, "max": 8, "step": 1, "default": 4, "when": "form == 0"},
+  {"id": "lit", "name": {"pt": "Ligado", "en": "Switched on"}, "type": "switch", "default": true},
+  {"id": "shell", "name": {"pt": "Corpo", "en": "Body"}, "type": "material", "kinds": ["plastic", "paint", "metal"], "default": "plastic_black"},
+  {"id": "trim", "name": {"pt": "Tampo", "en": "Top plate"}, "type": "material", "kinds": ["metal", "paint", "plastic"], "default": "graphite", "when": "form == 0"}
+ ],
+ "let": [
+  {"id": "rm", "is": "clamp(w * 0.21, 0.042, 0.06)"},
+  {"id": "lans", "is": "clamp(floor(w / 0.042), 3, 5)"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": [0.026], "points": [["0 - (w) / 2", "-(0) - (d - 0.012) / 2", 0.014], ["0 + (w) / 2", "-(0) - (d - 0.012) / 2", 0.014], ["0 + (w) / 2", "-(0) + (d - 0.012) / 2", 0.014], ["0 - (w) / 2", "-(0) + (d - 0.012) / 2", 0.014]], "at": [0, "0.004 + (0.026) / 2", 0.006], "turn": [-90, 0, 0], "grain": "x", "round": 0.004, "material": "shell", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "cyl", "size": [0.008, 0.005, 0.008], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.03)", 0, "(i < 2 ? -1 : 1) * (d / 2 - 0.03)"], "count": 4, "material": "rubber", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "prism", "size": [0.005], "points": [["-w / 2 + 0.012", "-d / 2 + 0.03", 0.006], ["w / 2 - 0.012", "-d / 2 + 0.03", 0.006], ["w / 2 - 0.04", "d / 2 - 0.03", 0.006], ["-w / 2 + 0.04", "d / 2 - 0.03", 0.006]], "at": [0, "0.0285 + (0.005) / 2", 0.0], "turn": [-90, 0, 0], "round": 0.002, "material": "trim", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": ["w * 0.26", 0.0006, 0.003], "at": ["(i % 2 == 0 ? -1 : 1) * w * 0.17", 0.0332, "-d * 0.18 + 0.011 * floor(i / 2)"], "count": "2 * floor(d * 0.36 / 0.011)", "hide": ["bottom"], "material": "shadow_gap", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "box", "size": [0.008, 0.0025, 0.001], "at": ["(i - 3) * 0.018", 0.016, "d / 2 + 0.0002"], "count": 7, "when": "(lit) && (form == 0)", "hide": ["back"], "material": ["led_green", "led_green", "led_blue", "led_green", "led_green", "led_red", "led_green"], "levels": [0, 0]},
+  {"shape": "box", "size": ["lans * 0.0165 + 0.008", 0.019, 0.002], "at": [0, 0.008, "-d / 2 + 0.0118"], "hide": ["front"], "material": "plastic_grey", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "box", "size": [0.0135, 0.0115, 0.001], "at": ["(i - (lans - 1) / 2) * 0.0165", 0.0115, "-d / 2 + 0.0106"], "count": "lans", "hide": ["front"], "material": ["pack_mustard", "shadow_gap", "shadow_gap", "shadow_gap", "shadow_gap"], "levels": [0, 0], "when": "form == 0"},
+  {"shape": "cyl", "size": [0.0075, 0.016, 0.0075], "at": ["(ants > 1 ? (i / (ants - 1) - 0.5) * (w - 0.05) : 0)", 0.012, "-d / 2 + 0.0075"], "count": "ants", "round": 0.002, "material": "shell", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "box", "size": [0.013, "h - 0.028", 0.0065], "at": ["(ants > 1 ? (i / (ants - 1) - 0.5) * (w - 0.05) : 0)", 0.028, "-d / 2 + 0.0075"], "count": "ants", "round": 0.0028, "moves": "aerial", "material": "shell", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "cyl", "size": [0.0055, 0.015, 0.0055], "at": ["(ants > 1 ? (i / (ants - 1) - 0.5) * (w - 0.05) : 0)", "(0.026) + (-(0.015) / 2)", "-d / 2 + 0.0075"], "turn": [0, 0, 90], "count": "ants", "moves": "aerial", "material": "plastic_grey", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "lathe", "points": [[0, 0.004], ["rm - 0.006", 0.004], ["rm", 0.016, 0.01], ["rm * 0.92", "h - 0.012", 0.012], ["rm * 0.7", "h - 0.004", 0.004], ["rm * 0.66", "h - 0.01"], [0, "h - 0.01"]], "at": [0, 0, 0], "material": "shell", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "cyl", "size": ["rm - 0.01", 0.005, "rm - 0.01"], "at": [0, 0, 0], "material": "rubber", "levels": [0, 0], "when": "form == 1"},
+  {"shape": "lathe", "points": [["rm * 0.66 - 0.0005", "h - 0.0105"], ["rm * 0.66 - 0.0005", "h - 0.007"], ["rm * 0.6", "h - 0.007"], ["rm * 0.6", "h - 0.0105"]], "at": [0, 0, 0], "pick": "lit ? 0 : 1", "material": ["led_blue", "plastic_grey"], "levels": [0, 1], "when": "form == 1"},
+  {"shape": "box", "size": [0.0025, "h * 0.3", 0.001], "at": ["(rm * 0.985 + 0.0004) * sin(i * 9)", "h * 0.13", "(rm * 0.985 + 0.0004) * cos(i * 9)"], "count": 40, "turn": [0, "i * 9", 0], "hide": ["back"], "when": "(i < 16 || i > 24) && (form == 1)", "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": [0.038, 0.02, 0.004], "at": [0, 0.02, "-rm + 0.0012"], "material": "plastic_grey", "levels": [0, 0], "when": "form == 1"},
+  {"shape": "box", "size": [0.0135, 0.0115, 0.001], "at": ["(i == 0 ? -1 : 1) * 0.0085", 0.024, "-rm - 0.0012"], "count": 2, "hide": ["front"], "material": ["pack_mustard", "shadow_gap"], "levels": [0, 0], "when": "form == 1"},
+  {"shape": "cyl", "size": [0.003, 0.001, 0.003], "at": [0, "h - 0.0101", 0], "when": "(lit) && (form == 1)", "material": "led_green", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "aerial", "name": {"pt": "Antenas", "en": "Aerials"}, "kind": "hinge", "axis": [1, 0, 0], "each": "ants", "at": [0, 0.026, "-d / 2 + 0.0075"], "open": -80, "seconds": 0.5, "when": "form == 0", "say": {"pt": ["Deitar", "Levantar"], "en": ["Fold", "Raise"]}}
+ ],
+ "anchors": [
+  {"id": "plug", "kind": "power", "at": [0, "0.018", "-d / 2"], "face": 0}
+ ],
+ "facts": [
+  {"id": "ports", "name": {"pt": "Portas de rede", "en": "Network ports"}, "is": "form == 0 ? lans : 2", "unit": "count"}
+ ]
+}

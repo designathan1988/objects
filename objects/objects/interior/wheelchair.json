@@ -1,0 +1,73 @@
+{
+ "id": "wheelchair",
+ "name": {"pt": "Cadeira de rodas", "en": "Wheelchair"},
+ "group": "interior.health",
+ "place": "floor",
+ "source": "Medidas de mercado: assento de 38 a 50 cm de largura a 48-51 cm do piso, 60 a 70 cm de largura total, 1,00 a 1,10 m de comprimento e 90 a 95 cm de altura, roda traseira de 24 polegadas (61 cm) com aro de propulsão, rodízio dianteiro de 15 a 20 cm; ABNT NBR 9050: módulo de 80 cm por 1,20 m",
+ "box": ["sw + 0.19", "h", "d"],
+ "clear": {"front": 0.4},
+ "over": 0.03,
+ "loose": true,
+ "params": [
+  {"id": "sw", "name": {"pt": "Largura do assento", "en": "Seat width"}, "type": "length", "unit": "m", "min": 0.36, "max": 0.56, "step": 0.001, "default": 0.45, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.96, "max": 1.15, "step": 0.001, "default": 1.04, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.86, "max": 1.02, "step": 0.001, "default": 0.93, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "sit", "name": {"pt": "Altura do assento", "en": "Seat height"}, "type": "length", "unit": "m", "min": 0.46, "max": 0.54, "step": 0.005, "default": 0.5},
+  {"id": "form", "name": {"pt": "Rodas", "en": "Wheels"}, "type": "choice", "default": "self", "options": [{"id": "self", "name": {"pt": "Aro grande, a pessoa move", "en": "Large, self-propelled"}}, {"id": "push", "name": {"pt": "Pequenas, outra pessoa empurra", "en": "Small, pushed"}}]},
+  {"id": "feet", "name": {"pt": "Apoios de pés", "en": "Footrests"}, "type": "switch", "default": true},
+  {"id": "cloth", "name": {"pt": "Assento e encosto", "en": "Seat and back"}, "type": "material", "kinds": ["fabric", "leather"], "default": "vinyl_blue"},
+  {"id": "metal", "name": {"pt": "Quadro", "en": "Frame"}, "type": "material", "kinds": ["metal", "paint"], "default": "lacquer_graphite"}
+ ],
+ "let": [
+  {"id": "rb", "is": "0.305"},
+  {"id": "zr", "is": "-d / 2 + 0.2"},
+  {"id": "zf", "is": "zr + 0.42"},
+  {"id": "zw", "is": "form == 0 ? zr + 0.085 : zr + 0.03"}
+ ],
+ "parts": [
+  {"shape": "tube", "path": [[0, 0.17, "zr"], [0, "h - 0.03", "zr - 0.03"], [0, "h - 0.03", "zr - 0.13"]], "at": ["(i == 0 ? -1 : 1) * sw / 2", 0, 0], "radius": 0.0115, "count": 2, "bend": 0.05, "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, "sit + 0.2", "zr - 0.01"], [0, "sit + 0.2", "zf - 0.12"], [0, 0.24, "zf - 0.09"]], "at": ["(i == 0 ? -1 : 1) * sw / 2", 0, 0], "radius": 0.0115, "count": 2, "bend": 0.05, "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, "sit - 0.03", "zr"], [0, "sit - 0.03", "zf"], [0, 0.24, "zf"]], "at": ["(i == 0 ? -1 : 1) * sw / 2", 0, 0], "radius": 0.0115, "count": 2, "bend": 0.07, "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, 0.24, "zr"], [0, 0.24, "zf"]], "at": ["(i == 0 ? -1 : 1) * sw / 2", 0, 0], "radius": 0.0115, "count": 2, "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [[0, "h - 0.03", "zr - 0.065"], [0, "h - 0.03", "zr - 0.15"]], "at": ["(i == 0 ? -1 : 1) * sw / 2", 0, 0], "radius": 0.0165, "count": 2, "material": "rubber", "levels": [0, 1]},
+  {"shape": "box", "size": [0.045, 0.026, 0.27], "at": ["(i == 0 ? -1 : 1) * sw / 2", "sit + 0.208", "zr + 0.17"], "count": 2, "round": 0.009, "material": "plastic_black", "levels": [0, 2]},
+  {"shape": "box", "size": [0.004, 0.16, 0.24], "at": ["(i == 0 ? -1 : 1) * sw / 2", "sit + 0.015", "zr + 0.17"], "count": 2, "round": 0.0015, "material": "plastic_black", "levels": [0, 1]},
+  {"shape": "tube", "path": [["-sw / 2 + 0.012", 0.25, 0], ["sw / 2 - 0.012", "sit - 0.045", 0]], "at": [0, 0, "(zr + zf) / 2 + 0.012 * (i * 2 - 1)"], "radius": 0.01, "count": 2, "turn": [0, "i * 180", 0], "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.014, 0.05, 0.014], "at": [0, "(0.205 + sit) / 2 - 0.025", "(zr + zf) / 2"], "turn": [90, 0, 0], "material": "steel", "levels": [0, 0]},
+  {"shape": "puff", "size": ["sw - 0.02", 0.045, "zf - zr - 0.01"], "at": [0, "sit - 0.026", "(zf + zr) / 2 + 0.01"], "round": 0.018, "crown": 0.006, "sag": 0.012, "material": "cloth", "levels": [0, 2]},
+  {"shape": "sheet", "size": [0.006], "points": [["-sw / 2 + 0.004", "sit + 0.065", "zr - 0.03 * ((sit + 0.065) - 0.17) / (h - 0.2) + 0.011"], ["sw / 2 - 0.004", "sit + 0.065", "zr - 0.03 * ((sit + 0.065) - 0.17) / (h - 0.2) + 0.011"], ["sw / 2 - 0.004", "h - 0.085", "zr - 0.03 * ((h - 0.085) - 0.17) / (h - 0.2) + 0.011"], ["-sw / 2 + 0.004", "h - 0.085", "zr - 0.03 * ((h - 0.085) - 0.17) / (h - 0.2) + 0.011"]], "at": [0, 0, 0], "flat": true, "material": "cloth", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, "sit + 0.065", "zr - 0.03 * ((sit + 0.065) - 0.17) / (h - 0.2)"], [0, "h - 0.085", "zr - 0.03 * ((h - 0.085) - 0.17) / (h - 0.2)"]], "at": ["(i == 0 ? -1 : 1) * sw / 2", 0, 0], "radius": 0.0155, "count": 2, "material": "cloth", "levels": [0, 1]},
+  {"shape": "box", "size": ["sw - 0.06", 0.004, 0.0012], "at": [0, "sit + 0.1 + (h - sit - 0.24) * i", "zr - 0.03 * ((sit + 0.1 + (h - sit - 0.24) * i) - 0.17) / (h - 0.2) + 0.0146"], "count": 2, "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "lathe", "points": [["rb - 0.022", -0.009], ["rb - 0.003", -0.009], ["rb - 0.003", 0.009], ["rb - 0.022", 0.009]], "at": ["(i == 0 ? -1 : 1) * (sw / 2 + 0.05)", "rb", "zw"], "count": 2, "turn": [0, 0, 90], "material": "rubber", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "lathe", "points": [["rb - 0.021", 0.0085], ["rb - 0.034", 0.0], ["rb - 0.021", -0.0085]], "at": ["(i == 0 ? -1 : 1) * (sw / 2 + 0.05)", "rb", "zw"], "count": 2, "turn": [0, 0, 90], "material": "alu_natural", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "lathe", "points": [["rb - 0.045", -0.005], ["rb - 0.034", 0], ["rb - 0.045", 0.005], ["rb - 0.045", -0.005]], "at": ["(i == 0 ? -1 : 1) * (sw / 2 + 0.082)", "rb", "zw"], "count": 2, "turn": [0, 0, 90], "material": "chrome", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "tube", "path": [[0, 0.018, "0.012 * (i % 2 == 0 ? 1 : -1)"], [0, "rb - 0.03", 0]], "at": ["(i < 16 ? -1 : 1) * (sw / 2 + 0.05)", "rb", "zw"], "radius": 0.0014, "count": 32, "turn": ["i * 22.5", 0, 0], "material": "chrome", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "cyl", "size": [0.022, 0.05, 0.022], "at": ["(i == 0 ? -1 : 1) * (sw / 2 + 0.05)", "(rb) + (-(0.05) / 2)", "zw"], "turn": [0, 0, 90], "count": 2, "material": "plastic_black", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "cyl", "size": [0.004, 0.036, 0.004], "at": ["(i == 0 ? -1 : 1) * (sw / 2 + 0.065)", "(rb + (rb - 0.038) * cos(20 + 180 * floor(i / 2))) + (-(0.036) / 2)", "zw + (rb - 0.038) * sin(20 + 180 * floor(i / 2))"], "turn": [0, 0, 90], "count": 4, "material": "steel", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "cyl", "size": [0.15, 0.03, 0.15], "at": ["(i == 0 ? -1 : 1) * (sw / 2 + 0.05)", "(0.15) + (-(0.03) / 2)", "zw"], "turn": [0, 0, 90], "count": 2, "round": 0.008, "material": "rubber", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "cyl", "size": [0.1, 0.034, 0.1], "at": ["(i == 0 ? -1 : 1) * (sw / 2 + 0.05)", "(0.15) + (-(0.034) / 2)", "zw"], "turn": [0, 0, 90], "count": 2, "material": "plastic_grey", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "cyl", "size": [0.018, 0.06, 0.018], "at": ["(i == 0 ? -1 : 1) * (sw / 2 + 0.035)", "(0.15) + (-(0.06) / 2)", "zw"], "turn": [0, 0, 90], "count": 2, "material": "steel", "levels": [0, 0], "when": "form == 1"},
+  {"shape": "box", "size": [0.012, "form == 0 ? abs(rb - 0.24) + 0.05 : 0.12", 0.05], "at": ["(i == 0 ? -1 : 1) * (sw / 2 + 0.013)", "form == 0 ? 0.235 : 0.14", "zw"], "count": 2, "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.085, 0.028, 0.085], "at": ["(i == 0 ? -1 : 1) * (sw / 2 - 0.005)", "(0.085) + (-(0.028) / 2)", "zf + 0.03"], "turn": [0, 0, 90], "count": 2, "material": "rubber", "levels": [0, 1]},
+  {"shape": "box", "size": [0.028, 0.17, 0.17], "at": ["(i == 0 ? -1 : 1) * (sw / 2 - 0.005)", 0, "zf + 0.03"], "count": 2, "material": "rubber", "levels": [2, 2]},
+  {"shape": "cyl", "size": [0.045, 0.032, 0.045], "at": ["(i == 0 ? -1 : 1) * (sw / 2 - 0.005)", "(0.085) + (-(0.032) / 2)", "zf + 0.03"], "turn": [0, 0, 90], "count": 2, "material": "plastic_grey", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, 0.085, "zf + 0.03"], [0, 0.185, "zf + 0.0"], [0, 0.245, "zf + 0.0"]], "at": ["(i % 2 == 0 ? -1 : 1) * (sw / 2 - 0.005) + (i < 2 ? -1 : 1) * 0.022", 0, 0], "radius": 0.007, "section": "square", "count": 4, "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.017, 0.05, 0.017], "at": ["(i == 0 ? -1 : 1) * sw / 2", 0.215, "zf"], "count": 2, "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [["(i == 0 ? -1 : 1) * sw / 2", "sit - 0.03", "zf - 0.09"], ["(i == 0 ? -1 : 1) * (sw / 2 + 0.032)", "sit - 0.02", "zf - 0.085"], ["(i == 0 ? -1 : 1) * (sw / 2 + 0.032)", "sit + 0.07", "zf - 0.03"]], "at": [0, 0, 0], "radius": 0.005, "count": 2, "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.009, 0.05, 0.009], "at": ["(i == 0 ? -1 : 1) * (sw / 2 + 0.032)", "sit + 0.055", "zf - 0.03"], "count": 2, "material": "safety_red", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, "sit - 0.075", "zf + 0.014"], [0, "sit - 0.09", "zf + 0.075"], [0, 0.13, "d / 2 - 0.12"]], "at": ["(i == 0 ? -1 : 1) * sw / 2", 0, 0], "radius": 0.0105, "count": 2, "bend": 0.03, "material": "metal", "levels": [0, 1], "moves": "foot", "when": "feet"},
+  {"shape": "box", "size": ["sw / 2 - 0.035", 0.012, 0.15], "at": ["(i == 0 ? -1 : 1) * (sw / 4 + 0.002)", 0.098, "d / 2 - 0.08"], "count": 2, "round": 0.004, "material": "plastic_black", "levels": [0, 2], "moves": "foot", "when": "feet"},
+  {"shape": "box", "size": [0.014, 0.06, 0.03], "at": ["(i == 0 ? -1 : 1) * sw / 2", 0.1, "d / 2 - 0.105"], "count": 2, "material": "metal", "levels": [0, 0], "moves": "foot", "when": "feet"},
+  {"shape": "box", "size": ["sw / 2 - 0.05", 0.002, 0.006], "at": ["(i < 5 ? -1 : 1) * (sw / 4 + 0.002)", 0.1095, "d / 2 - 0.13 + 0.025 * (i % 5)"], "count": 10, "hide": ["bottom"], "material": "plastic_grey", "levels": [0, 0], "moves": "foot", "when": "feet"}
+ ],
+ "moving": [
+  {"id": "foot", "name": {"pt": "Apoios de pés", "en": "Footrests"}, "kind": "hinge", "axis": [0, 1, 0], "each": 2, "at": ["(i == 0 ? -1 : 1) * sw / 2", 0, "zf + 0.014"], "open": "i == 0 ? -95 : 95", "seconds": 0.8, "when": "feet", "say": {"pt": ["Abrir para o lado", "Fechar"], "en": ["Swing away", "Swing back"]}}
+ ],
+ "anchors": [
+  {"id": "seat", "kind": "sit", "at": [0, "sit", "(zr + zf) / 2"], "face": 0},
+  {"id": "push", "kind": "stand", "at": [0, 0, "-d / 2 - 0.3"], "face": 0}
+ ],
+ "facts": [
+  {"id": "width", "name": {"pt": "Largura total", "en": "Overall width"}, "is": "sw + 0.19", "unit": "m"}
+ ]
+}

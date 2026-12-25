@@ -1,0 +1,66 @@
+{
+ "id": "gauge",
+ "name": {"pt": "Manômetro", "en": "Pressure gauge"},
+ "group": "city.water",
+ "place": "ground",
+ "source": "Medidas usuais: manômetro de 63 a 250 mm de mostrador com caixa de inox, ponteiro que varre 270 graus, sifão em rabo de porco e torneira de bloqueio de 1/2 polegada, montado entre 1,20 e 1,60 m do chão para leitura em pé",
+ "box": ["max((many - 1) * gp + sz_, (many - 1) * gp + 0.5)", "h", "0.42"],
+ "fixed": "xz",
+ "over": 0.02,
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura do alto do mostrador", "en": "Height of the top of the dial"}, "type": "length", "unit": "m", "min": 0.7, "max": 2.2, "step": 0.001, "default": 1.45, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "size", "name": {"pt": "Diâmetro do mostrador", "en": "Dial diameter"}, "type": "length", "unit": "m", "min": 0.1, "max": 0.4, "step": 0.01, "default": 0.2},
+  {"id": "many", "name": {"pt": "Manômetros", "en": "Gauges"}, "type": "count", "unit": "count", "min": 1, "max": 4, "step": 1, "default": 1},
+  {"id": "gap", "name": {"pt": "Distância entre eles", "en": "Spacing"}, "type": "length", "unit": "m", "min": 0.25, "max": 1, "step": 0.05, "default": 0.4, "when": "many > 1"},
+  {"id": "read", "name": {"pt": "Leitura", "en": "Reading"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.55},
+  {"id": "coil", "name": {"pt": "Sifão em rabo de porco", "en": "Pigtail siphon"}, "type": "switch", "default": true},
+  {"id": "metal", "name": {"pt": "Caixa", "en": "Case"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed"},
+  {"id": "paint", "name": {"pt": "Tubo e base", "en": "Pipe and base"}, "type": "material", "kinds": ["paint", "metal"], "default": "lacquer_blue"}
+ ],
+ "let": [
+  {"id": "sz_", "is": "min(size, h * 0.3)"},
+  {"id": "gp", "is": "max(gap, sz_ + 0.06)"},
+  {"id": "yd_", "is": "h - sz_ / 2"},
+  {"id": "yc_", "is": "yd_ - sz_ / 2 - 0.03"},
+  {"id": "yl_", "is": "coil ? yc_ - 0.13 : yc_"},
+  {"id": "ym", "is": "min(h - sz_ - 0.36, 0.95)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["(many - 1) * gp + 0.5", 0.1, 0.4], "at": [0, 0, 0], "round": 0.012, "hide": ["bottom"], "material": "concrete_fair", "levels": [0, 2]},
+  {"shape": "box", "size": [0.16, 0.012, 0.16], "at": ["(i == 0 ? -1 : 1) * ((many - 1) * gp / 2 + (many > 1 ? 0.12 : 0))", 0.1, 0], "count": "many > 1 ? 2 : 1", "material": "paint", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (4))"}, {"id": "q", "is": "i % (4)"}], "size": [0.016, 0.02, 0.016], "at": ["((k * 2 - 1) * ((many - 1) * gp / 2 + (many > 1 ? 0.12 : 0))) + ((0.09) * cos(((q + 0.5) * 360 / (4))))", "(0.118) + (-(0.02) / 2)", "((0.09) * sin(((q + 0.5) * 360 / (4))))"], "count": "(4) * (many > 1 ? 2 : 1)", "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.03, "ym - 0.1", 0.03], "at": ["(i == 0 ? -1 : 1) * ((many - 1) * gp / 2 + (many > 1 ? 0.12 : 0))", "((ym + 0.1) / 2) + (-(ym - 0.1) / 2)", 0], "count": "many > 1 ? 2 : 1", "material": "paint", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.034, "(many - 1) * gp + 0.3", 0.034], "at": [0, "(ym) + (-((many - 1) * gp + 0.3) / 2)", 0], "turn": [0, 0, 90], "count": "many > 1 ? 1 : 0", "round": 0.01, "material": "paint", "levels": [0, 2]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}], "size": [0.038, 0.05, 0.038], "at": ["(k - (many - 1) / 2) * gp", "(ym + 0.01) + (-(0.05) / 2)", 0], "count": "many", "material": "paint", "levels": [0, 1]},
+  {"shape": "prism", "let": [{"id": "k", "is": "i"}], "size": ["yl_ - ym"], "points": [["(0.012) * 0.9239", "(0.012) * 0.3827"], ["(0.012) * 0.3827", "(0.012) * 0.9239"], ["(0.012) * -0.3827", "(0.012) * 0.9239"], ["(0.012) * -0.9239", "(0.012) * 0.3827"], ["(0.012) * -0.9239", "(0.012) * -0.3827"], ["(0.012) * -0.3827", "(0.012) * -0.9239"], ["(0.012) * 0.3827", "(0.012) * -0.9239"], ["(0.012) * 0.9239", "(0.012) * -0.3827"]], "at": ["(k - (many - 1) / 2) * gp", "(yl_ + ym) / 2", 0], "turn": [90, 0, 0], "count": "many", "material": "brass", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [0.05, 0.036, 0.036], "at": ["(k - (many - 1) / 2) * gp", "ym + 0.07", 0], "count": "many", "round": 0.006, "material": "brass", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}], "size": [0.012, 0.03, 0.012], "at": ["(k - (many - 1) / 2) * gp", "(ym + 0.088) + (-(0.03) / 2)", 0.03], "turn": [90, 0, 0], "count": "many", "material": "brass", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [0.016, 0.1, 0.007], "at": ["(k - (many - 1) / 2) * gp", "ym + 0.08", 0.046], "count": "many", "round": 0.003, "moves": "cock", "material": "safety_red", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "k", "is": "i"}], "path": [[0, -0.05, 0], ["0.036 * sin(0)", "0.036 - 0.036 * cos(0)", "-0.0080"], ["0.036 * sin(36)", "0.036 - 0.036 * cos(36)", "-0.0064"], ["0.036 * sin(72)", "0.036 - 0.036 * cos(72)", "-0.0048"], ["0.036 * sin(108)", "0.036 - 0.036 * cos(108)", "-0.0032"], ["0.036 * sin(144)", "0.036 - 0.036 * cos(144)", "-0.0016"], ["0.036 * sin(180)", "0.036 - 0.036 * cos(180)", "0.0000"], ["0.036 * sin(216)", "0.036 - 0.036 * cos(216)", "0.0016"], ["0.036 * sin(252)", "0.036 - 0.036 * cos(252)", "0.0032"], ["0.036 * sin(288)", "0.036 - 0.036 * cos(288)", "0.0048"], ["0.036 * sin(324)", "0.036 - 0.036 * cos(324)", "0.0064"], ["0.036 * sin(360)", "0.036 - 0.036 * cos(360)", "0.0080"], [0, 0.0, 0.01], [0, 0.09, 0.0]], "at": ["(k - (many - 1) / 2) * gp", "yc_ - 0.095", 0], "radius": 0.008, "count": "many", "material": "copper", "levels": [0, 1], "when": "coil"},
+  {"shape": "prism", "let": [{"id": "k", "is": "i"}], "size": [0.05], "points": [["(0.014) * 0.9239", "(0.014) * 0.3827"], ["(0.014) * 0.3827", "(0.014) * 0.9239"], ["(0.014) * -0.3827", "(0.014) * 0.9239"], ["(0.014) * -0.9239", "(0.014) * 0.3827"], ["(0.014) * -0.9239", "(0.014) * -0.3827"], ["(0.014) * -0.3827", "(0.014) * -0.9239"], ["(0.014) * 0.3827", "(0.014) * -0.9239"], ["(0.014) * 0.9239", "(0.014) * -0.3827"]], "at": ["(k - (many - 1) / 2) * gp", "yd_ - sz_ / 2 - 0.015", 0], "turn": [90, 0, 0], "count": "many", "material": "brass", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [0.026, 0.02, 0.026], "at": ["(k - (many - 1) / 2) * gp", "yd_ - sz_ / 2 - 0.03", 0], "count": "many", "material": "brass", "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}], "size": ["sz_ / 2 - 0.004", 0.045, "sz_ / 2 - 0.004"], "at": ["(k - (many - 1) / 2) * gp", "(yd_) + (-(0.045) / 2)", 0.01], "turn": [90, 0, 0], "count": "many", "material": "metal", "levels": [0, 2]},
+  {"shape": "lathe", "let": [{"id": "k", "is": "i"}], "points": [["sz_ * 0.43", 0], ["sz_ / 2", 0], ["sz_ / 2", 0.02], ["sz_ * 0.47", 0.026], ["sz_ * 0.43", 0.022]], "at": ["(k - (many - 1) / 2) * gp", "yd_", 0.02], "count": "many", "turn": [90, 0, 0], "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}], "size": ["sz_ * 0.44", 0.002, "sz_ * 0.44"], "at": ["(k - (many - 1) / 2) * gp", "(yd_) + (-(0.002) / 2)", 0.0335], "turn": [90, 0, 0], "count": "many", "material": "sign_white", "levels": [0, 2]},
+  {"shape": "lathe", "let": [{"id": "k", "is": "i"}], "points": [["sz_ * 0.385", 0], ["sz_ * 0.42", 0], ["sz_ * 0.42", 0.001], ["sz_ * 0.385", 0.001]], "at": ["(k - (many - 1) / 2) * gp", "yd_", 0.0347], "sweep": 165, "turn": [90, 0, 60], "count": "many", "material": "safety_green", "levels": [0, 0]},
+  {"shape": "lathe", "let": [{"id": "k", "is": "i"}], "points": [["sz_ * 0.385", 0], ["sz_ * 0.42", 0], ["sz_ * 0.42", 0.001], ["sz_ * 0.385", 0.001]], "at": ["(k - (many - 1) / 2) * gp", "yd_", 0.0347], "sweep": 60, "turn": [90, 0, 0], "count": "many", "material": "safety_yellow", "levels": [0, 0]},
+  {"shape": "lathe", "let": [{"id": "k", "is": "i"}], "points": [["sz_ * 0.385", 0], ["sz_ * 0.42", 0], ["sz_ * 0.42", 0.001], ["sz_ * 0.385", 0.001]], "at": ["(k - (many - 1) / 2) * gp", "yd_", 0.0347], "sweep": 45, "turn": [90, 0, -45], "count": "many", "material": "safety_red", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 21)"}, {"id": "q", "is": "i % 21"}], "size": ["sz_ * (q % 5 == 0 ? 0.012 : 0.006)", "sz_ * (q % 5 == 0 ? 0.06 : 0.035)", 0.0008], "at": ["(k - (many - 1) / 2) * gp + sz_ * 0.355 * sin(q * 13.5 - 135)", "yd_ + sz_ * 0.355 * cos(q * 13.5 - 135) - sz_ * (q % 5 == 0 ? 0.03 : 0.0175)", 0.0352], "count": "21 * many", "turn": [0, 0, "135 - q * 13.5"], "hide": ["back"], "material": "sign_black", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["sz_ * 0.16", "sz_ * 0.03", 0.0008], "at": ["(k - (many - 1) / 2) * gp", "yd_ - sz_ * 0.22", 0.0352], "count": "many", "hide": ["back"], "material": "sign_black", "levels": [0, 0]},
+  {"shape": "prism", "let": [{"id": "k", "is": "i"}], "size": [0.0016], "points": [["-sz_ * 0.014", "-sz_ * 0.09"], ["sz_ * 0.014", "-sz_ * 0.09"], ["sz_ * 0.004", "sz_ * 0.33"], ["-sz_ * 0.004", "sz_ * 0.33"]], "at": ["(k - (many - 1) / 2) * gp", "yd_", 0.0385], "count": "many", "turn": [0, 0, "135 - 270 * read"], "moves": "needle", "material": "safety_red", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}], "size": ["sz_ * 0.035", 0.004, "sz_ * 0.035"], "at": ["(k - (many - 1) / 2) * gp", "(yd_) + (-(0.004) / 2)", 0.0405], "turn": [90, 0, 0], "count": "many", "material": "sign_black", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}], "size": ["sz_ * 0.435", 0.0015, "sz_ * 0.435"], "at": ["(k - (many - 1) / 2) * gp", "(yd_) + (-(0.0015) / 2)", 0.0425], "turn": [90, 0, 0], "count": "many", "material": "glass", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "needle", "name": {"pt": "Pressão", "en": "Pressure"}, "say": {"pt": ["Tirar a pressão", "Dar pressão"], "en": ["Release", "Pressurise"]}, "kind": "hinge", "axis": [0, 0, 1], "each": "many", "at": ["(i - (many - 1) / 2) * gp", "yd_", 0], "open": "270 * read", "seconds": 1.6},
+  {"id": "cock", "name": {"pt": "Torneira", "en": "Cock"}, "say": {"pt": ["Fechar", "Abrir"], "en": ["Close", "Open"]}, "kind": "hinge", "axis": [0, 0, 1], "each": "many", "at": ["(i - (many - 1) / 2) * gp", "ym + 0.088", 0], "open": 90, "seconds": 0.6}
+ ],
+ "anchors": [
+  {"id": "read", "kind": "hand", "at": [0, "ym + 0.1", 0.2], "face": 180}
+ ],
+ "facts": [
+  {"id": "bar", "name": {"pt": "Pressão lida (bar), de 0 a 10", "en": "Pressure read (bar), 0 to 10"}, "is": "round(read * 100) / 10", "unit": "count"},
+  {"id": "head", "name": {"pt": "Coluna de água", "en": "Water column"}, "is": "round(read * 102)", "unit": "m"}
+ ]
+}

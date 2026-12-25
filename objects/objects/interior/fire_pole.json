@@ -1,0 +1,67 @@
+{
+ "id": "fire_pole",
+ "name": {"pt": "Mastro de bombeiros", "en": "Fire pole"},
+ "group": "interior.security_transit",
+ "place": "floor",
+ "source": "Medidas de mercado: mastro de latão ou inox de 8 a 10 cm de diâmetro, descida de 2,60 a 4,50 m, abertura de 90 cm a 1,00 m com guarda-corpo de 1,10 m e portinhola, almofada de 1,00 a 1,20 m de diâmetro por 15 a 20 cm no piso",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 1.0},
+ "over": 0.1,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1.5, "max": 3, "step": 0.001, "default": 1.9, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 1.4, "max": 2.6, "step": 0.001, "default": 1.7, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura total", "en": "Total height"}, "type": "length", "unit": "m", "min": 4.6, "max": 6.5, "step": 0.001, "default": 5.1, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "deck_", "name": {"pt": "Plataforma própria", "en": "Its own platform"}, "type": "switch", "default": true},
+  {"id": "pole", "name": {"pt": "Mastro", "en": "Pole"}, "type": "material", "kinds": ["metal"], "default": "brass"},
+  {"id": "body", "name": {"pt": "Estrutura", "en": "Frame"}, "type": "material", "kinds": ["paint", "metal"], "default": "safety_red", "when": "deck_"},
+  {"id": "second", "name": {"pt": "Guarda-corpo", "en": "Guard rails"}, "type": "material", "kinds": ["paint", "metal", "plastic"], "default": "safety_yellow", "when": "deck_"}
+ ],
+ "let": [
+  {"id": "up", "is": "h - 2.25"},
+  {"id": "rungs", "is": "round((up - 0.28) / 0.28) + 1"}
+ ],
+ "parts": [
+  {"shape": "cyl", "size": [0.045, "h - 0.05", 0.045], "at": [0, 0.02, 0], "material": "pole", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.1, 0.02, 0.1], "at": [0, 0, 0], "material": "steel", "levels": [0, 0]},
+  {"shape": "lathe", "points": [[0.09, 0], [0.56, 0], [0.6, 0.05], [0.6, 0.13], [0.55, 0.18], [0.12, 0.18], [0.09, 0.15], [0.09, 0]], "at": [0, 0, 0], "material": "leather_red", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.6, 0.17, 0.56], "at": [0, 0, 0], "material": "leather_red", "levels": [1, 2]},
+  {"shape": "lathe", "points": [[0.46, 0.1795], [0.46, 0.1825], [0.5, 0.1825], [0.5, 0.1795]], "at": [0, 0, 0], "material": "paper_white", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0.049, 0.182], [0.1, 0.182], [0.085, 0.24], [0.049, 0.25]], "at": [0, 0, 0], "material": "leather_black", "levels": [0, 0]},
+  {"shape": "box", "size": [0.012, 0.13, 0.03], "at": ["0.597 * cos(i * 60 + 30)", 0.02, "0.597 * sin(i * 60 + 30)"], "count": 6, "turn": [0, "-i * 60 - 30", 0], "material": "leather_black", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.14, 0.025, 0.14], "at": [0, "h - 0.025", 0], "material": "steel", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.07, 0.08, 0.09], "at": [0, "h - 0.1", 0], "material": "steel", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.014], "points": [[0.012, 0.0], [0.006, 0.01039], [-0.006, 0.01039], [-0.012, 0.0], [-0.006, -0.01039], [0.006, -0.01039]], "at": ["0.11 * cos(i * 60)", "h - 0.032", "0.11 * sin(i * 60)"], "turn": [-90, 0, 0], "count": 6, "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": [0.09, "h", 0.09], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.045)", 0, "(i < 2 ? -1 : 1) * (d / 2 - 0.045)"], "count": 4, "round": 0.004, "hide": ["top", "bottom"], "material": "body", "levels": [0, 2], "when": "deck_"},
+  {"shape": "box", "size": [0.18, 0.014, 0.18], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.09)", 0, "(i < 2 ? -1 : 1) * (d / 2 - 0.09)"], "count": 4, "material": "body", "levels": [0, 1], "when": "deck_"},
+  {"shape": "box", "size": ["w - 0.18", 0.12, 0.06], "at": [0, "i < 2 ? up - 0.15 : h - 0.12", "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.045)"], "count": 4, "hide": ["left", "right"], "material": "body", "levels": [0, 2], "when": "deck_"},
+  {"shape": "box", "size": [0.06, 0.12, "d - 0.18"], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.045)", "i < 2 ? up - 0.15 : h - 0.12", 0], "count": 4, "hide": ["front", "back"], "material": "body", "levels": [0, 1], "when": "deck_"},
+  {"shape": "box", "size": ["w - 0.12", 0.08, 0.06], "at": [0, "h - 0.1", 0], "hide": ["left", "right"], "material": "body", "levels": [0, 1], "when": "deck_"},
+  {"shape": "prism", "size": [0.03], "points": [["-w / 2", "-d / 2"], ["w / 2", "-d / 2"], ["w / 2", "d / 2"], ["-w / 2", "d / 2"]], "at": [0, "up - 0.03 + (0.03) / 2", 0], "turn": [-90, 0, 0], "holes": [[["0.4800", "0.0000"], ["0.4636", "0.1242"], ["0.4157", "0.2400"], ["0.3394", "0.3394"], ["0.2400", "0.4157"], ["0.1242", "0.4636"], ["0.0000", "0.4800"], ["-0.1242", "0.4636"], ["-0.2400", "0.4157"], ["-0.3394", "0.3394"], ["-0.4157", "0.2400"], ["-0.4636", "0.1242"], ["-0.4800", "0.0000"], ["-0.4636", "-0.1242"], ["-0.4157", "-0.2400"], ["-0.3394", "-0.3394"], ["-0.2400", "-0.4157"], ["-0.1242", "-0.4636"], ["-0.0000", "-0.4800"], ["0.1242", "-0.4636"], ["0.2400", "-0.4157"], ["0.3394", "-0.3394"], ["0.4157", "-0.2400"], ["0.4636", "-0.1242"]]], "material": "steel_tread", "levels": [0, 1], "when": "deck_"},
+  {"shape": "box", "size": ["w", 0.03, "d"], "at": [0, "up - 0.03", 0], "material": "steel_tread", "levels": [2, 2], "when": "deck_"},
+  {"shape": "cyl", "size": [0.48, 0.002, 0.48], "at": [0, "up + 0.0005", 0], "material": "shadow_gap", "levels": [2, 2], "when": "deck_"},
+  {"shape": "lathe", "points": [[0.48, -0.05], [0.5, -0.05], [0.5, 0.05], [0.48, 0.05], [0.48, -0.05]], "at": [0, "up", 0], "material": "second", "levels": [0, 1], "when": "deck_"},
+  {"shape": "tube", "path": [["w / 2 - 0.045", "up + (i == 0 ? 0.55 : 1.08)", "-d / 2 + 0.09"], ["w / 2 - 0.045", "up + (i == 0 ? 0.55 : 1.08)", "d / 2 - 0.09"]], "at": [0, 0, 0], "radius": 0.02, "section": "square", "count": 2, "material": "second", "levels": [0, 2], "when": "deck_"},
+  {"shape": "tube", "path": [["-w / 2 + 0.045", "up + 1.08", "(i == 0 ? -1 : 1) * (d / 2 - 0.09)"], ["-w / 2 + 0.045", "up + 1.08", "(i == 0 ? -1 : 1) * 0.3"], ["-w / 2 + 0.045", "up", "(i == 0 ? -1 : 1) * 0.3"]], "at": [0, 0, 0], "radius": 0.02, "count": 2, "section": "square", "material": "second", "levels": [0, 2], "when": "deck_"},
+  {"shape": "tube", "path": [["-w / 2 + 0.045", "up + 0.55", "(i == 0 ? -1 : 1) * (d / 2 - 0.09)"], ["-w / 2 + 0.045", "up + 0.55", "(i == 0 ? -1 : 1) * 0.32"]], "at": [0, 0, 0], "radius": 0.02, "section": "square", "count": 2, "material": "second", "levels": [0, 1], "when": "deck_"},
+  {"shape": "tube", "path": [["-w / 2 + 0.09", "up + (i == 0 ? 0.55 : 1.08)", "-d / 2 + 0.045"], ["w / 2 - 0.09", "up + (i == 0 ? 0.55 : 1.08)", "-d / 2 + 0.045"]], "at": [0, 0, 0], "radius": 0.02, "section": "square", "count": 2, "material": "second", "levels": [0, 2], "when": "deck_"},
+  {"shape": "box", "size": [0.006, 0.1, "d - 0.18"], "at": ["w / 2 - 0.045", "up", 0], "material": "second", "levels": [0, 1], "when": "deck_"},
+  {"shape": "box", "size": ["w - 0.18", 0.1, 0.006], "at": [0, "up", "-d / 2 + 0.045"], "material": "second", "levels": [0, 1], "when": "deck_"},
+  {"shape": "tube", "path": [["-w / 2 + 0.12", "up + 0.4", 0], ["w / 2 - 0.12", "up + 0.4", 0], ["w / 2 - 0.12", "up + 1.05", 0], ["-w / 2 + 0.12", "up + 1.05", 0], ["-w / 2 + 0.12", "up + 0.4", 0]], "at": [0, 0, "d / 2 - 0.045"], "radius": 0.018, "bend": 0.06, "material": "second", "levels": [0, 2], "moves": "gate", "when": "deck_"},
+  {"shape": "cyl", "size": [0.014, "w - 0.25", 0.014], "at": [0, "(up + 0.72) + (-(w - 0.25) / 2)", "d / 2 - 0.045"], "turn": [0, 0, 90], "material": "second", "levels": [0, 1], "moves": "gate", "when": "deck_"},
+  {"shape": "box", "size": [0.3, 0.16, 0.004], "at": [0, "up + 0.78", "d / 2 - 0.022"], "label": {"material": "safety_red", "at": [0.05, 0.5, 0.95, 0.93]}, "material": "paper_white", "levels": [0, 0], "moves": "gate", "when": "deck_"},
+  {"shape": "tube", "path": [["-w / 2 - 0.07", 0, "(i == 0 ? -1 : 1) * 0.2"], ["-w / 2 - 0.07", "up + 1.0", "(i == 0 ? -1 : 1) * 0.2"]], "at": [0, 0, 0], "radius": 0.018, "section": "square", "count": 2, "material": "second", "levels": [0, 2], "when": "deck_"},
+  {"shape": "tube", "path": [["-w / 2 - 0.07", "0.28 + (up - 0.28) / (rungs - 1) * i", -0.2], ["-w / 2 - 0.07", "0.28 + (up - 0.28) / (rungs - 1) * i", 0.2]], "at": [0, 0, 0], "radius": 0.012, "section": "square", "count": "rungs", "material": "second", "levels": [0, 1], "when": "deck_"},
+  {"shape": "box", "size": [0.09, 0.03, 0.03], "at": ["-w / 2 - 0.025", "i < 2 ? up - 0.1 : up + 1.0 - 0.45", "(i % 2 == 0 ? -1 : 1) * 0.2"], "count": 2, "material": "second", "levels": [0, 0], "when": "deck_"}
+ ],
+ "anchors": [
+  {"id": "land", "kind": "stand", "at": [0, 0.18, 0.3], "face": 180},
+  {"id": "slide", "kind": "stand", "at": [0, "up", 0.62], "face": 180, "when": "deck_"}
+ ],
+ "moving": [
+  {"id": "gate", "name": {"pt": "Portinhola", "en": "Gate"}, "kind": "hinge", "axis": [0, 1, 0], "each": "deck_ ? 1 : 0", "at": ["-w / 2 + 0.1", 0, "d / 2 - 0.045"], "open": -85, "seconds": 0.9}
+ ],
+ "facts": [
+  {"id": "fall", "name": {"pt": "Descida", "en": "Drop"}, "is": "h - 2.25", "unit": "m", "when": "deck_"}
+ ]
+}

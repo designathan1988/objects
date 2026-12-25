@@ -101,7 +101,13 @@ def bolts(r, n, mid, axis, long, m="steel", size=0.034, many=None, let=None, lv=
 def flange(r, mid, axis="x", m="metal", thick=0.07, n=10, many=None, let=None, lv=MID, bolt=0.034, make=disc, **k):
     """Two bolted flanges round a pipe of radius r, drawn as one disc with its bolts through."""
     own = dict(let=dict(k="i", **(let or {})), count=many) if many else (dict(let=let) if let else {})
-    return [make(f"({r}) * 1.26 + 0.035", thick, mid, axis, m, lv, **own, **k), bolts(f"({r}) * 1.13 + 0.018", n, mid, axis, f"({thick}) + 0.05", many=many, let=let, size=bolt, **k)]
+    return [make(f"({r}) * 1.26 + 0.035", thick, mid, axis, m, lv, **own, **k), bolts(f"({r}) * 1.13 + 0.018", n, mid, axis, f"({thick}) + ({bolt}) * 1.5", many=many, let=let, size=bolt, **k)]
+
+
+def mouth(r, mid, axis="x", way="1", thick=0.05, make=disc, lv=MID, **k):
+    """The dark bore of a pipe that ends in a flange `thick` deep, on its outer face: `way` along the axis."""
+    at = [v(q, f"({way}) * ({thick} / 2 + 0.001)") if a == axis else q for a, q in zip("xyz", mid)]
+    return make(f"({r}) * 0.94", 0.004, at, axis, "shadow_gap", lv, **k)
 
 
 RING = [(math.cos(math.radians(a * 22.5)), math.sin(math.radians(a * 22.5))) for a in range(16)]
@@ -112,7 +118,7 @@ def handwheel(r, at, m="safety_red", axis="y", thick=0.013, lv=MID, **k):
     """A wheel with four spokes and its hub, turning about `axis`."""
     ring = lambda step: [[f"({r}) * {c:.4f}", 0, f"({r}) * {s:.4f}"] for c, s in (RING + RING[:1])[::step]]
     spoke = lambda a: [[f"({r}) * {-RING[a][0]:.4f}", 0, f"({r}) * {-RING[a][1]:.4f}"], [f"({r}) * {RING[a][0]:.4f}", 0, f"({r}) * {RING[a][1]:.4f}"]]
-    return [bar(thick, ring(1), at, m, NEAR, turn=FACE[axis], **k), *([bar(thick, ring(2), at, m, [1, 1], turn=FACE[axis], **k)] if lv != NEAR else []), *[bar(thick * 0.8, spoke(a), at, m, lv, turn=FACE[axis], **k) for a in (0, 4)], rod(thick * 2.2, thick * 4, at, axis, "steel", NEAR, **k)]
+    return [bar(thick, ring(1), at, m, NEAR, turn=FACE[axis], **k), *([bar(thick, ring(2), at, m, [1, lv[1]], turn=FACE[axis], **k)] if lv != NEAR else []), *[bar(thick * 0.8, spoke(a), at, m, lv, turn=FACE[axis], **k) for a in (0, 4)], rod(thick * 2.2, thick * 4, at, axis, "steel", NEAR, **k)]
 
 
 def turning(id, pt, en, at, axis="y", open_=1080, seconds=4, each=1, **k):
@@ -122,13 +128,13 @@ def turning(id, pt, en, at, axis="y", open_=1080, seconds=4, each=1, **k):
 SHUT = dict(pt=["Fechar", "Abrir"], en=["Close", "Open"])
 
 
-def gate_valve(r, at, m="paint", axis="x", moves="wheel", wheel="safety_red", make=disc, **k):
-    """A gate valve on a pipe of radius r: body, flanges, bonnet, yoke, stem and handwheel. Its height above the pipe's axis is 4.7 r + 0.16; the wheel turns about y through `at`."""
+def gate_valve(r, at, m="paint", axis="x", moves="wheel", wheel="safety_red", make=disc, lv=ALL, far=False, **k):
+    """A gate valve on a pipe of radius r: body, flanges, bonnet, yoke, stem and handwheel. Its height above the pipe's axis is 4.7 r + 0.16; the wheel turns about y through `at`; `far`: it keeps its flanges and wheel from afar."""
     x, y, z = at
-    up = lambda e: v(y, e)
+    up, nut = lambda e: v(y, e), f"clamp(({r}) * 0.2, 0.012, 0.034)"
     end = lambda s: [v(x, f"{s} * ({r}) * 1.25") if axis == "x" else x, y, v(z, f"{s} * ({r}) * 1.25") if axis == "z" else z]
-    return [rod(f"({r}) * 1.12", f"({r}) * 2.5", at, axis, m, ALL, **k), flange(r, end("(-1)"), axis, m, thick=0.05, n=8, make=make, **k), flange(r, end("1"), axis, m, thick=0.05, n=8, make=make, **k), cyl(f"({r}) * 0.95", f"({r}) * 1.7", at, m, ALL, top=f"({r}) * 0.72", **k), make(f"({r}) * 1.12", 0.05, [x, up(f"({r}) * 1.7 + 0.025"), z], "y", m, MID, **k), bolts(f"({r}) * 0.98", 8, [x, up(f"({r}) * 1.7 + 0.025"), z], "y", 0.09, size=0.026, **k),
-            cyl(f"({r}) * 0.8", f"({r}) * 0.7", [x, up(f"({r}) * 1.7 + 0.05"), z], m, MID, top=f"({r}) * 0.34", **k), *[box(f"({r}) * 0.14 + 0.012", f"({r}) * 1.7", f"({r}) * 0.2 + 0.012", [v(x, f"{s} * ({r}) * 0.36"), up(f"({r}) * 2.3 + 0.05"), z], m, NEAR, **k) for s in (-1, 1)], make(f"({r}) * 0.5 + 0.01", 0.04, [x, up(f"({r}) * 4 + 0.06"), z], "y", m, NEAR, **k), rod8(f"({r}) * 0.1 + 0.008", f"({r}) * 2.4 + 0.1", [x, up(f"({r}) * 3.5 + 0.1"), z], "y", "steel", MID, **k), handwheel(f"({r}) * 1.05 + 0.05", [x, up(f"({r}) * 4.2 + 0.1"), z], wheel, thick=0.014, moves=moves, **k)]
+    return [rod(f"({r}) * 1.12", f"({r}) * 2.5", at, axis, m, lv, **k), flange(r, end("(-1)"), axis, m, thick=0.05, n=8, make=make, bolt=nut, lv=ALL if far else MID, **k), flange(r, end("1"), axis, m, thick=0.05, n=8, make=make, bolt=nut, lv=ALL if far else MID, **k), cyl(f"({r}) * 0.95", f"({r}) * 1.7", at, m, lv, top=f"({r}) * 0.72", **k), make(f"({r}) * 1.12", 0.05, [x, up(f"({r}) * 1.7 + 0.025"), z], "y", m, MID, **k), bolts(f"({r}) * 0.98", 8, [x, up(f"({r}) * 1.7 + 0.025"), z], "y", f"0.05 + {nut}", size=nut, **k),
+            cyl(f"({r}) * 0.8", f"({r}) * 0.7", [x, up(f"({r}) * 1.7 + 0.05"), z], m, lv if far else MID, top=f"({r}) * 0.34", **k), *[box(f"({r}) * 0.14 + 0.012", f"({r}) * 1.7", f"({r}) * 0.2 + 0.012", [v(x, f"{s} * ({r}) * 0.36"), up(f"({r}) * 2.3 + 0.05"), z], m, NEAR, **k) for s in (-1, 1)], make(f"({r}) * 0.5 + 0.01", 0.04, [x, up(f"({r}) * 4 + 0.06"), z], "y", m, NEAR, **k), rod8(f"({r}) * 0.1 + 0.008", f"({r}) * 2.4 + 0.1", [x, up(f"({r}) * 3.5 + 0.1"), z], "y", "steel", lv if far else MID, **k), handwheel(f"({r}) * 1.05 + 0.05", [x, up(f"({r}) * 4.2 + 0.1"), z], wheel, thick=0.014, moves=moves, lv=lv if far else MID, **k)]
 
 
 def dial(r, at, m="steel", moves=None, needle=40, lv=MID, many=None, let=None, **k):

@@ -1,0 +1,79 @@
+{
+ "id": "privacy_curtain",
+ "name": {"pt": "Cortina de leito", "en": "Cubicle curtain"},
+ "group": "interior.health",
+ "place": "floor",
+ "source": "Medidas de mercado: cortina de leito em trilho de teto: 2,10 a 2,60 m de frente por 2,00 a 2,40 m de lado, barra a 30-40 cm do piso, 45 a 50 cm de tela no alto para o chuveiro automático, trilho de 28 mm suspenso a 2,20-2,40 m",
+ "box": ["w", "h", "form == 0 ? 0.12 : d"],
+ "rest": "ceiling",
+ "over": 0.03,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1.2, "max": 4, "step": 0.001, "default": 2.4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Lateral", "en": "Side"}, "type": "length", "unit": "m", "min": 0.8, "max": 3.2, "step": 0.001, "default": 2.2, "handle": {"axis": "z", "still": "middle"}, "when": "form > 0"},
+  {"id": "h", "name": {"pt": "Altura da cortina com o trilho", "en": "Height with the rail"}, "type": "length", "unit": "m", "min": 2.0, "max": 2.9, "step": 0.001, "default": 2.3, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "low", "name": {"pt": "Vão embaixo", "en": "Gap below"}, "type": "length", "unit": "m", "min": 0.05, "max": 0.6, "step": 0.005, "default": 0.3},
+  {"id": "form", "name": {"pt": "Trilho", "en": "Rail"}, "type": "choice", "default": "bay", "options": [{"id": "line", "name": {"pt": "Reto", "en": "Straight"}}, {"id": "ell", "name": {"pt": "Em L", "en": "L-shaped"}}, {"id": "bay", "name": {"pt": "Em U", "en": "U-shaped"}}]},
+  {"id": "cloth", "name": {"pt": "Tecido", "en": "Cloth"}, "type": "material", "kinds": ["fabric", "leather"], "default": "cloth_sage_light"},
+  {"id": "metal", "name": {"pt": "Trilho", "en": "Rail"}, "type": "material", "kinds": ["metal", "paint"], "default": "alu_white"}
+ ],
+ "let": [
+  {"id": "ch", "is": "h - low - 0.075"},
+  {"id": "zf", "is": "form == 0 ? 0 : d / 2 - 0.05"},
+  {"id": "nf", "is": "2 * max(1, round((w / 2 - 0.02) / 0.4))"},
+  {"id": "sf", "is": "(w / 2 - 0.02) / nf"},
+  {"id": "ns", "is": "max(3, round((d - 0.11) / 0.21))"},
+  {"id": "ss", "is": "(d - 0.11) / ns"},
+  {"id": "nh", "is": "max(2, ceil((w - 0.2) / 1.2) + 1)"}
+ ],
+ "parts": [
+  {"shape": "prism", "let": [{"id": "sw_", "is": "sf"}], "size": ["ch - 0.5"], "points": [["sw_ * -0.5", -0.0012], ["sw_ * -0.36", 0.0158], ["sw_ * -0.14", 0.0158], ["sw_ * 0.14", -0.0182], ["sw_ * 0.36", -0.0182], ["sw_ * 0.5", -0.0012], ["sw_ * 0.5", 0.0012], ["sw_ * 0.36", -0.0158], ["sw_ * 0.14", -0.0158], ["sw_ * -0.14", 0.0182], ["sw_ * -0.36", 0.0182], ["sw_ * -0.5", 0.0012]], "at": ["-w / 2 + 0.02 + sf * (i + 0.5)", "low + (ch - 0.5) / 2", "zf"], "turn": [-90, 0, 0], "count": "nf", "moves": "left", "material": "cloth", "levels": [0, 1]},
+  {"shape": "prism", "let": [{"id": "sw_", "is": "sf"}], "size": [0.05], "points": [["sw_ * -0.5", -0.0012], ["sw_ * -0.36", 0.0158], ["sw_ * -0.14", 0.0158], ["sw_ * 0.14", -0.0182], ["sw_ * 0.36", -0.0182], ["sw_ * 0.5", -0.0012], ["sw_ * 0.5", 0.0012], ["sw_ * 0.36", -0.0158], ["sw_ * 0.14", -0.0158], ["sw_ * -0.14", 0.0182], ["sw_ * -0.36", 0.0182], ["sw_ * -0.5", 0.0012]], "at": ["-w / 2 + 0.02 + sf * (i + 0.5)", "low + ch - 0.06 + (0.05) / 2", "zf"], "turn": [-90, 0, 0], "count": "nf", "moves": "left", "material": "cloth", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "sw_", "is": "sf"}], "size": ["sf", 0.05, 0.01], "at": ["-w / 2 + 0.02 + sf * (i + 0.5)", "low + ch - 0.06", "zf"], "hide": ["top", "bottom", "left", "right"], "count": "nf", "moves": "left", "material": "cloth", "levels": [1, 1]},
+  {"shape": "box", "let": [{"id": "sw_", "is": "sf"}], "size": ["sf", 0.44, 0.002], "at": ["-w / 2 + 0.02 + sf * (i + 0.5)", "low + ch - 0.5", "zf"], "hide": ["top", "bottom", "left", "right"], "count": "nf", "moves": "left", "material": "screen_mesh", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "sw_", "is": "sf"}], "size": [0.004, 0.03, 0.004], "at": ["-w / 2 + 0.02 + sf * (i + 0.5)", "low + ch - 0.012", "zf"], "count": "nf", "moves": "left", "material": "plastic_white", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "sw_", "is": "sf"}], "size": ["sf", "ch - 0.5", 0.01], "at": ["-w / 2 + 0.02 + sf * (i + 0.5)", "low", "zf"], "hide": ["top", "bottom", "left", "right"], "count": "nf", "moves": "left", "material": "cloth", "levels": [2, 2]},
+  {"shape": "box", "let": [{"id": "sw_", "is": "sf"}], "size": ["sf", 0.44, 0.004], "at": ["-w / 2 + 0.02 + sf * (i + 0.5)", "low + ch - 0.5", "zf"], "hide": ["top", "bottom", "left", "right"], "count": "nf", "moves": "left", "material": "screen_mesh", "levels": [2, 2]},
+  {"shape": "prism", "let": [{"id": "sw_", "is": "sf"}], "size": ["ch - 0.5"], "points": [["sw_ * -0.5", -0.0012], ["sw_ * -0.36", 0.0158], ["sw_ * -0.14", 0.0158], ["sw_ * 0.14", -0.0182], ["sw_ * 0.36", -0.0182], ["sw_ * 0.5", -0.0012], ["sw_ * 0.5", 0.0012], ["sw_ * 0.36", -0.0158], ["sw_ * 0.14", -0.0158], ["sw_ * -0.14", 0.0182], ["sw_ * -0.36", 0.0182], ["sw_ * -0.5", 0.0012]], "at": ["w / 2 - 0.02 - sf * (i + 0.5)", "low + (ch - 0.5) / 2", "zf"], "turn": [-90, 0, 0], "count": "nf", "moves": "right", "material": "cloth", "levels": [0, 1]},
+  {"shape": "prism", "let": [{"id": "sw_", "is": "sf"}], "size": [0.05], "points": [["sw_ * -0.5", -0.0012], ["sw_ * -0.36", 0.0158], ["sw_ * -0.14", 0.0158], ["sw_ * 0.14", -0.0182], ["sw_ * 0.36", -0.0182], ["sw_ * 0.5", -0.0012], ["sw_ * 0.5", 0.0012], ["sw_ * 0.36", -0.0158], ["sw_ * 0.14", -0.0158], ["sw_ * -0.14", 0.0182], ["sw_ * -0.36", 0.0182], ["sw_ * -0.5", 0.0012]], "at": ["w / 2 - 0.02 - sf * (i + 0.5)", "low + ch - 0.06 + (0.05) / 2", "zf"], "turn": [-90, 0, 0], "count": "nf", "moves": "right", "material": "cloth", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "sw_", "is": "sf"}], "size": ["sf", 0.05, 0.01], "at": ["w / 2 - 0.02 - sf * (i + 0.5)", "low + ch - 0.06", "zf"], "hide": ["top", "bottom", "left", "right"], "count": "nf", "moves": "right", "material": "cloth", "levels": [1, 1]},
+  {"shape": "box", "let": [{"id": "sw_", "is": "sf"}], "size": ["sf", 0.44, 0.002], "at": ["w / 2 - 0.02 - sf * (i + 0.5)", "low + ch - 0.5", "zf"], "hide": ["top", "bottom", "left", "right"], "count": "nf", "moves": "right", "material": "screen_mesh", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "sw_", "is": "sf"}], "size": [0.004, 0.03, 0.004], "at": ["w / 2 - 0.02 - sf * (i + 0.5)", "low + ch - 0.012", "zf"], "count": "nf", "moves": "right", "material": "plastic_white", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "sw_", "is": "sf"}], "size": ["sf", "ch - 0.5", 0.01], "at": ["w / 2 - 0.02 - sf * (i + 0.5)", "low", "zf"], "hide": ["top", "bottom", "left", "right"], "count": "nf", "moves": "right", "material": "cloth", "levels": [2, 2]},
+  {"shape": "box", "let": [{"id": "sw_", "is": "sf"}], "size": ["sf", 0.44, 0.004], "at": ["w / 2 - 0.02 - sf * (i + 0.5)", "low + ch - 0.5", "zf"], "hide": ["top", "bottom", "left", "right"], "count": "nf", "moves": "right", "material": "screen_mesh", "levels": [2, 2]},
+  {"shape": "prism", "let": [{"id": "sw_", "is": "ss"}], "size": ["ch - 0.5"], "points": [["sw_ * -0.5", -0.0012], ["sw_ * -0.36", 0.0158], ["sw_ * -0.14", 0.0158], ["sw_ * 0.14", -0.0182], ["sw_ * 0.36", -0.0182], ["sw_ * 0.5", -0.0012], ["sw_ * 0.5", 0.0012], ["sw_ * 0.36", -0.0158], ["sw_ * 0.14", -0.0158], ["sw_ * -0.14", 0.0182], ["sw_ * -0.36", 0.0182], ["sw_ * -0.5", 0.0012]], "at": ["(-w / 2 + 0.02) + (((i - (ns - 1) / 2) * ss) * cos(90)) + ((0) * sin(90))", "low + (ch - 0.5) / 2", "(0.0) + (-((i - (ns - 1) / 2) * ss) * sin(90)) + ((0) * cos(90))"], "turn": [-90, "(90)", 0], "count": "ns", "material": "cloth", "levels": [0, 1], "when": "form > 0"},
+  {"shape": "prism", "let": [{"id": "sw_", "is": "ss"}], "size": [0.05], "points": [["sw_ * -0.5", -0.0012], ["sw_ * -0.36", 0.0158], ["sw_ * -0.14", 0.0158], ["sw_ * 0.14", -0.0182], ["sw_ * 0.36", -0.0182], ["sw_ * 0.5", -0.0012], ["sw_ * 0.5", 0.0012], ["sw_ * 0.36", -0.0158], ["sw_ * 0.14", -0.0158], ["sw_ * -0.14", 0.0182], ["sw_ * -0.36", 0.0182], ["sw_ * -0.5", 0.0012]], "at": ["(-w / 2 + 0.02) + (((i - (ns - 1) / 2) * ss) * cos(90)) + ((0) * sin(90))", "low + ch - 0.06 + (0.05) / 2", "(0.0) + (-((i - (ns - 1) / 2) * ss) * sin(90)) + ((0) * cos(90))"], "turn": [-90, "(90)", 0], "count": "ns", "material": "cloth", "levels": [0, 0], "when": "form > 0"},
+  {"shape": "box", "let": [{"id": "sw_", "is": "ss"}], "size": ["ss", 0.05, 0.01], "at": ["(-w / 2 + 0.02) + (((i - (ns - 1) / 2) * ss) * cos(90)) + ((0) * sin(90))", "low + ch - 0.06", "(0.0) + (-((i - (ns - 1) / 2) * ss) * sin(90)) + ((0) * cos(90))"], "hide": ["top", "bottom", "left", "right"], "count": "ns", "material": "cloth", "levels": [1, 1], "turn": [0, "(90)", 0], "when": "form > 0"},
+  {"shape": "box", "let": [{"id": "sw_", "is": "ss"}], "size": ["ss", 0.44, 0.002], "at": ["(-w / 2 + 0.02) + (((i - (ns - 1) / 2) * ss) * cos(90)) + ((0) * sin(90))", "low + ch - 0.5", "(0.0) + (-((i - (ns - 1) / 2) * ss) * sin(90)) + ((0) * cos(90))"], "hide": ["top", "bottom", "left", "right"], "count": "ns", "material": "screen_mesh", "levels": [0, 1], "turn": [0, "(90)", 0], "when": "form > 0"},
+  {"shape": "cyl", "let": [{"id": "sw_", "is": "ss"}], "size": [0.004, 0.03, 0.004], "at": ["(-w / 2 + 0.02) + (((i - (ns - 1) / 2) * ss) * cos(90)) + ((0) * sin(90))", "low + ch - 0.012", "(0.0) + (-((i - (ns - 1) / 2) * ss) * sin(90)) + ((0) * cos(90))"], "count": "ns", "material": "plastic_white", "levels": [0, 0], "turn": [0, "(90)", 0], "when": "form > 0"},
+  {"shape": "box", "size": ["d - 0.11", "ch - 0.5", 0.01], "at": ["(-w / 2 + 0.02) + ((0) * cos(90)) + ((0) * sin(90))", "low", "(0.0) + (-(0) * sin(90)) + ((0) * cos(90))"], "material": "cloth", "levels": [2, 2], "turn": [0, "(90)", 0], "when": "form > 0"},
+  {"shape": "box", "size": ["d - 0.11", 0.44, 0.004], "at": ["(-w / 2 + 0.02) + ((0) * cos(90)) + ((0) * sin(90))", "low + ch - 0.5", "(0.0) + (-(0) * sin(90)) + ((0) * cos(90))"], "material": "screen_mesh", "levels": [2, 2], "turn": [0, "(90)", 0], "when": "form > 0"},
+  {"shape": "box", "size": ["d - 0.11", 0.05, 0.01], "at": ["(-w / 2 + 0.02) + ((0) * cos(90)) + ((0) * sin(90))", "low + ch - 0.06", "(0.0) + (-(0) * sin(90)) + ((0) * cos(90))"], "material": "cloth", "levels": [2, 2], "turn": [0, "(90)", 0], "when": "form > 0"},
+  {"shape": "prism", "let": [{"id": "sw_", "is": "ss"}], "size": ["ch - 0.5"], "points": [["sw_ * -0.5", -0.0012], ["sw_ * -0.36", 0.0158], ["sw_ * -0.14", 0.0158], ["sw_ * 0.14", -0.0182], ["sw_ * 0.36", -0.0182], ["sw_ * 0.5", -0.0012], ["sw_ * 0.5", 0.0012], ["sw_ * 0.36", -0.0158], ["sw_ * 0.14", -0.0158], ["sw_ * -0.14", 0.0182], ["sw_ * -0.36", 0.0182], ["sw_ * -0.5", 0.0012]], "at": ["(w / 2 - 0.02) + (((i - (ns - 1) / 2) * ss) * cos(90)) + ((0) * sin(90))", "low + (ch - 0.5) / 2", "(0.0) + (-((i - (ns - 1) / 2) * ss) * sin(90)) + ((0) * cos(90))"], "turn": [-90, "(90)", 0], "count": "ns", "material": "cloth", "levels": [0, 1], "when": "form == 2"},
+  {"shape": "prism", "let": [{"id": "sw_", "is": "ss"}], "size": [0.05], "points": [["sw_ * -0.5", -0.0012], ["sw_ * -0.36", 0.0158], ["sw_ * -0.14", 0.0158], ["sw_ * 0.14", -0.0182], ["sw_ * 0.36", -0.0182], ["sw_ * 0.5", -0.0012], ["sw_ * 0.5", 0.0012], ["sw_ * 0.36", -0.0158], ["sw_ * 0.14", -0.0158], ["sw_ * -0.14", 0.0182], ["sw_ * -0.36", 0.0182], ["sw_ * -0.5", 0.0012]], "at": ["(w / 2 - 0.02) + (((i - (ns - 1) / 2) * ss) * cos(90)) + ((0) * sin(90))", "low + ch - 0.06 + (0.05) / 2", "(0.0) + (-((i - (ns - 1) / 2) * ss) * sin(90)) + ((0) * cos(90))"], "turn": [-90, "(90)", 0], "count": "ns", "material": "cloth", "levels": [0, 0], "when": "form == 2"},
+  {"shape": "box", "let": [{"id": "sw_", "is": "ss"}], "size": ["ss", 0.05, 0.01], "at": ["(w / 2 - 0.02) + (((i - (ns - 1) / 2) * ss) * cos(90)) + ((0) * sin(90))", "low + ch - 0.06", "(0.0) + (-((i - (ns - 1) / 2) * ss) * sin(90)) + ((0) * cos(90))"], "hide": ["top", "bottom", "left", "right"], "count": "ns", "material": "cloth", "levels": [1, 1], "turn": [0, "(90)", 0], "when": "form == 2"},
+  {"shape": "box", "let": [{"id": "sw_", "is": "ss"}], "size": ["ss", 0.44, 0.002], "at": ["(w / 2 - 0.02) + (((i - (ns - 1) / 2) * ss) * cos(90)) + ((0) * sin(90))", "low + ch - 0.5", "(0.0) + (-((i - (ns - 1) / 2) * ss) * sin(90)) + ((0) * cos(90))"], "hide": ["top", "bottom", "left", "right"], "count": "ns", "material": "screen_mesh", "levels": [0, 1], "turn": [0, "(90)", 0], "when": "form == 2"},
+  {"shape": "cyl", "let": [{"id": "sw_", "is": "ss"}], "size": [0.004, 0.03, 0.004], "at": ["(w / 2 - 0.02) + (((i - (ns - 1) / 2) * ss) * cos(90)) + ((0) * sin(90))", "low + ch - 0.012", "(0.0) + (-((i - (ns - 1) / 2) * ss) * sin(90)) + ((0) * cos(90))"], "count": "ns", "material": "plastic_white", "levels": [0, 0], "turn": [0, "(90)", 0], "when": "form == 2"},
+  {"shape": "box", "size": ["d - 0.11", "ch - 0.5", 0.01], "at": ["(w / 2 - 0.02) + ((0) * cos(90)) + ((0) * sin(90))", "low", "(0.0) + (-(0) * sin(90)) + ((0) * cos(90))"], "material": "cloth", "levels": [2, 2], "turn": [0, "(90)", 0], "when": "form == 2"},
+  {"shape": "box", "size": ["d - 0.11", 0.44, 0.004], "at": ["(w / 2 - 0.02) + ((0) * cos(90)) + ((0) * sin(90))", "low + ch - 0.5", "(0.0) + (-(0) * sin(90)) + ((0) * cos(90))"], "material": "screen_mesh", "levels": [2, 2], "turn": [0, "(90)", 0], "when": "form == 2"},
+  {"shape": "box", "size": ["d - 0.11", 0.05, 0.01], "at": ["(w / 2 - 0.02) + ((0) * cos(90)) + ((0) * sin(90))", "low + ch - 0.06", "(0.0) + (-(0) * sin(90)) + ((0) * cos(90))"], "material": "cloth", "levels": [2, 2], "turn": [0, "(90)", 0], "when": "form == 2"},
+  {"shape": "box", "size": ["w - 0.04", 0.028, 0.02], "at": [0, "h - 0.058", "zf"], "round": 0.003, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.05", 0.004, 0.006], "at": [0, "h - 0.0612", "zf"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": [0.02, 0.028, "d - 0.05"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.02)", "h - 0.058", 0], "count": "form", "round": 0.003, "material": "metal", "levels": [0, 2], "when": "form > 0"},
+  {"shape": "cyl", "size": [0.014, 0.03, 0.014], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.02)", "h - 0.059", "zf"], "count": "form", "material": "metal", "levels": [0, 0], "when": "form > 0"},
+  {"shape": "cyl", "size": [0.006, 0.026, 0.006], "at": ["-w / 2 + 0.12 + (w - 0.24) * i / (nh - 1)", "h - 0.0305", "zf"], "count": "nh", "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": [0.05, 0.006, 0.05], "at": ["-w / 2 + 0.12 + (w - 0.24) * i / (nh - 1)", "h - 0.006", "zf"], "count": "nh", "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.006, 0.026, 0.006], "at": ["(i < 3 ? -1 : 1) * (w / 2 - 0.02)", "h - 0.0305", "(i % 3 - 1) * (d / 2 - 0.15)"], "count": "form * 3", "material": "metal", "levels": [0, 0], "when": "form > 0"},
+  {"shape": "box", "size": [0.05, 0.006, 0.05], "at": ["(i < 3 ? -1 : 1) * (w / 2 - 0.02)", "h - 0.006", "(i % 3 - 1) * (d / 2 - 0.15)"], "count": "form * 3", "material": "metal", "levels": [0, 1], "when": "form > 0"}
+ ],
+ "moving": [
+  {"id": "left", "name": {"pt": "Cortina esquerda", "en": "Left curtain"}, "kind": "fold", "axis": [0, 1, 0], "each": "nf", "at": ["-1 * (w / 2 - 0.02 - sf * i)", 0, "zf"], "width": "1 * sf", "open": 80, "seconds": 1.8},
+  {"id": "right", "name": {"pt": "Cortina direita", "en": "Right curtain"}, "kind": "fold", "axis": [0, 1, 0], "each": "nf", "at": ["1 * (w / 2 - 0.02 - sf * i)", 0, "zf"], "width": "-1 * sf", "open": -80, "seconds": 1.8}
+ ],
+ "anchors": [
+  {"id": "pull", "kind": "hand", "at": [0, 1.1, "zf + 0.05"], "face": 180}
+ ],
+ "facts": [
+  {"id": "cloth", "name": {"pt": "Tecido", "en": "Cloth"}, "is": "round(2 * (w + (form == 0 ? 0 : form * d)) * ch)", "unit": "m²"}
+ ]
+}

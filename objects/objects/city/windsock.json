@@ -1,0 +1,76 @@
+{
+ "id": "windsock",
+ "name": {"pt": "Biruta", "en": "Wind cone"},
+ "group": "city.airport",
+ "place": "ground",
+ "source": "RBAC 154 (ANAC): biruta em tronco de cone com 3,60 m de comprimento no mínimo e 90 cm de diâmetro na boca, cinco faixas alternadas com a primeira e a última na cor escura, círculo branco de 15 m de diâmetro e 1,20 m de largura no solo; mastro de 5 a 8 m que tomba para a troca",
+ "box": ["ring ? 15 : 2 * (0.65 + w)", "h", "ring ? 15 : 1.1"],
+ "fixed": "z",
+ "over": 0.12,
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura do mastro", "en": "Mast height"}, "type": "length", "unit": "m", "min": 4, "max": 10, "step": 0.001, "default": 6.4, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "w", "name": {"pt": "Comprimento da biruta", "en": "Cone length"}, "type": "length", "unit": "m", "min": 1.8, "max": 4.5, "step": 0.001, "default": 3.6, "handle": {"axis": "x", "still": "middle", "at": ["0.5 + w", "h - 0.6", "0"]}},
+  {"id": "wind", "name": {"pt": "Força do vento", "en": "Wind strength"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.75},
+  {"id": "ring", "name": {"pt": "Círculo no solo", "en": "Ring on the ground"}, "type": "switch", "default": false},
+  {"id": "lit", "name": {"pt": "Luzes acesas", "en": "Lights on"}, "type": "switch", "default": true},
+  {"id": "dark", "name": {"pt": "Cor das faixas", "en": "Band colour"}, "type": "material", "kinds": ["net", "tarp", "fabric"], "default": "veil_orange"},
+  {"id": "pale", "name": {"pt": "Cor clara", "en": "Pale colour"}, "type": "material", "kinds": ["net", "tarp", "fabric"], "default": "veil_white"},
+  {"id": "metal", "name": {"pt": "Mastro", "en": "Mast"}, "type": "material", "kinds": ["metal", "paint"], "default": "alu_white"},
+  {"id": "stone", "name": {"pt": "Concreto", "en": "Concrete"}, "type": "material", "kinds": ["stone", "wall"], "default": "concrete_fair"}
+ ],
+ "let": [
+  {"id": "yb_", "is": "h - 0.75"},
+  {"id": "da", "is": "(1 - wind) * 21"},
+  {"id": "sx0", "is": "0.5"},
+  {"id": "sy0", "is": "yb_"},
+  {"id": "sx1", "is": "sx0 + w / 5 * cos(da * 0)"},
+  {"id": "sy1", "is": "sy0 - w / 5 * sin(da * 0)"},
+  {"id": "sx2", "is": "sx1 + w / 5 * cos(da * 1)"},
+  {"id": "sy2", "is": "sy1 - w / 5 * sin(da * 1)"},
+  {"id": "sx3", "is": "sx2 + w / 5 * cos(da * 2)"},
+  {"id": "sy3", "is": "sy2 - w / 5 * sin(da * 2)"},
+  {"id": "sx4", "is": "sx3 + w / 5 * cos(da * 3)"},
+  {"id": "sy4", "is": "sy3 - w / 5 * sin(da * 3)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": [1.0, 0.14, 1.0], "at": [0, 0, 0], "round": 0.02, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": [0.36, 0.02, 0.36], "at": [0, 0.14, 0], "round": 0.003, "material": "galvanised", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (4))"}, {"id": "q", "is": "i % (4)"}], "size": [0.035, 0.04, 0.035], "at": ["((0.2) * cos(((q + 0.5) * 360 / (4))))", "(0.17) + (-(0.04) / 2)", "((0.2) * sin(((q + 0.5) * 360 / (4))))"], "count": 4, "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": [0.03, 1.1, 0.2], "at": ["(i == 0 ? -1 : 1) * 0.095", 0.16, 0], "count": 2, "round": 0.005, "material": "galvanised", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.022, 0.27, 0.022], "at": [0, "(i == 0 ? 1.08 : 0.32) + (-(0.27) / 2)", 0], "turn": [0, 0, 90], "count": 2, "material": "steel", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, 0.22, 0], [0, "h * 0.55", 0]], "at": [0, 0, 0], "radius": 0.057, "material": "metal", "levels": [0, 2], "moves": "mast"},
+  {"shape": "tube", "path": [[0, "h * 0.55 - 0.03", 0], [0, "h - 0.17", 0]], "at": [0, 0, 0], "radius": 0.044, "material": "metal", "levels": [0, 2], "moves": "mast"},
+  {"shape": "cyl", "size": [0.068, 0.07, 0.068], "at": [0, "h * 0.55 - 0.05", 0], "round": 0.005, "material": "galvanised", "levels": [0, 0], "moves": "mast"},
+  {"shape": "cyl", "size": [0.062, 0.05, 0.062], "at": [0, "h - 0.19", 0], "round": 0.01, "material": "galvanised", "levels": [0, 1], "moves": "mast"},
+  {"shape": "cyl", "size": [0.045, 0.1, 0.045], "at": [0, "h - 0.14", 0], "when": "lit", "material": "lacquer_graphite", "levels": [0, 1], "moves": "mast"},
+  {"shape": "cyl", "size": [0.06, 0.1, 0.06], "at": [0, "h - 0.05", 0], "when": "lit", "round": 0.02, "material": "led_red", "levels": [0, 1], "moves": "mast"},
+  {"shape": "cyl", "size": [0.055, 0.2, 0.055], "at": [0, "(yb_) + (-(0.2) / 2)", 0], "material": "galvanised", "levels": [0, 1], "moves": "wind_"},
+  {"shape": "tube", "path": [[0.02, "yb_ + 0.07", 0], [0.5, "yb_ + 0.44", 0]], "at": [0, 0, 0], "radius": 0.016, "material": "metal", "levels": [0, 1], "moves": "wind_"},
+  {"shape": "tube", "path": [[0.02, "yb_ - 0.07", 0], [0.5, "yb_ - 0.44", 0]], "at": [0, 0, 0], "radius": 0.016, "material": "metal", "levels": [0, 1], "moves": "wind_"},
+  {"shape": "tube", "path": [["0.5 + 0.0", "yb_ + 0.45 * cos(0)", "0.45 * sin(0)"], ["0.5 + 0.0", "yb_ + 0.45 * cos(30)", "0.45 * sin(30)"], ["0.5 + 0.0", "yb_ + 0.45 * cos(60)", "0.45 * sin(60)"], ["0.5 + 0.0", "yb_ + 0.45 * cos(90)", "0.45 * sin(90)"], ["0.5 + 0.0", "yb_ + 0.45 * cos(120)", "0.45 * sin(120)"], ["0.5 + 0.0", "yb_ + 0.45 * cos(150)", "0.45 * sin(150)"], ["0.5 + 0.0", "yb_ + 0.45 * cos(180)", "0.45 * sin(180)"], ["0.5 + 0.0", "yb_ + 0.45 * cos(210)", "0.45 * sin(210)"], ["0.5 + 0.0", "yb_ + 0.45 * cos(240)", "0.45 * sin(240)"], ["0.5 + 0.0", "yb_ + 0.45 * cos(270)", "0.45 * sin(270)"], ["0.5 + 0.0", "yb_ + 0.45 * cos(300)", "0.45 * sin(300)"], ["0.5 + 0.0", "yb_ + 0.45 * cos(330)", "0.45 * sin(330)"], ["0.5 + 0.0", "yb_ + 0.45 * cos(360)", "0.45 * sin(360)"]], "at": [0, 0, 0], "radius": 0.014, "material": "metal", "levels": [0, 1], "moves": "wind_"},
+  {"shape": "tube", "path": [[0.5, "yb_", -0.44], [0.5, "yb_", 0.44]], "at": [0, 0, 0], "radius": 0.012, "section": "square", "material": "metal", "levels": [0, 0], "moves": "wind_"},
+  {"shape": "lathe", "points": [["0.45 - 0.0", 0], ["0.45 - 0.05", "w / 5"], ["0.435 - 0.05", "w / 5"], ["0.435 - 0.0", 0]], "at": ["sx0", "sy0", 0], "turn": [0, 0, "-90 - da * 0"], "material": "dark", "levels": [0, 2], "moves": "wind_"},
+  {"shape": "lathe", "points": [["0.45 - 0.05", 0], ["0.45 - 0.1", "w / 5"], ["0.435 - 0.1", "w / 5"], ["0.435 - 0.05", 0]], "at": ["sx1", "sy1", 0], "turn": [0, 0, "-90 - da * 1"], "material": "pale", "levels": [0, 2], "moves": "wind_"},
+  {"shape": "lathe", "points": [["0.45 - 0.1", 0], ["0.45 - 0.15000000000000002", "w / 5"], ["0.435 - 0.15000000000000002", "w / 5"], ["0.435 - 0.1", 0]], "at": ["sx2", "sy2", 0], "turn": [0, 0, "-90 - da * 2"], "material": "dark", "levels": [0, 2], "moves": "wind_"},
+  {"shape": "lathe", "points": [["0.45 - 0.15000000000000002", 0], ["0.45 - 0.2", "w / 5"], ["0.435 - 0.2", "w / 5"], ["0.435 - 0.15000000000000002", 0]], "at": ["sx3", "sy3", 0], "turn": [0, 0, "-90 - da * 3"], "material": "pale", "levels": [0, 2], "moves": "wind_"},
+  {"shape": "lathe", "points": [["0.45 - 0.2", 0], ["0.45 - 0.25", "w / 5"], ["0.435 - 0.25", "w / 5"], ["0.435 - 0.2", 0]], "at": ["sx4", "sy4", 0], "turn": [0, 0, "-90 - da * 4"], "material": "dark", "levels": [0, 2], "moves": "wind_"},
+  {"shape": "box", "size": [0.04, 0.012, 0.02], "at": [0.52, "yb_ + 0.45 * cos(0)", "0.45 * sin(0)"], "material": "steel", "levels": [0, 0], "moves": "wind_"},
+  {"shape": "box", "size": [0.04, 0.012, 0.02], "at": [0.52, "yb_ + 0.45 * cos(60)", "0.45 * sin(60)"], "material": "steel", "levels": [0, 0], "moves": "wind_"},
+  {"shape": "box", "size": [0.04, 0.012, 0.02], "at": [0.52, "yb_ + 0.45 * cos(120)", "0.45 * sin(120)"], "material": "steel", "levels": [0, 0], "moves": "wind_"},
+  {"shape": "box", "size": [0.04, 0.012, 0.02], "at": [0.52, "yb_ + 0.45 * cos(180)", "0.45 * sin(180)"], "material": "steel", "levels": [0, 0], "moves": "wind_"},
+  {"shape": "box", "size": [0.04, 0.012, 0.02], "at": [0.52, "yb_ + 0.45 * cos(240)", "0.45 * sin(240)"], "material": "steel", "levels": [0, 0], "moves": "wind_"},
+  {"shape": "box", "size": [0.04, 0.012, 0.02], "at": [0.52, "yb_ + 0.45 * cos(300)", "0.45 * sin(300)"], "material": "steel", "levels": [0, 0], "moves": "wind_"},
+  {"shape": "lathe", "points": [[6.3, 0], [7.5, 0], [7.5, 0.03], [6.3, 0.03], [6.3, 0]], "at": [0, 0, 0], "when": "ring", "round": 0, "material": "road_paint", "levels": [0, 2]}
+ ],
+ "moving": [
+  {"id": "mast", "name": {"pt": "Tombar o mastro", "en": "Tilt the mast"}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, 1.08, 0], "open": -82, "seconds": 5, "say": {"pt": ["Tombar", "Erguer"], "en": ["Tilt", "Raise"]}},
+  {"id": "wind_", "name": {"pt": "Vento", "en": "Wind"}, "kind": "hinge", "axis": [0, 1, 0], "each": 1, "at": [0, 0, 0], "open": 360, "seconds": 26, "loop": true, "on": "mast"}
+ ],
+ "lights": [
+  {"at": [0, "h + 0.05", 0], "lumens": 120, "kelvin": 1800, "when": "lit"}
+ ],
+ "facts": [
+  {"id": "mouth", "name": {"pt": "Diâmetro da boca", "en": "Mouth diameter"}, "is": "0.9", "unit": "m"}
+ ]
+}

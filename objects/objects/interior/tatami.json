@@ -1,0 +1,43 @@
+{
+ "id": "tatami",
+ "name": {"pt": "Tatame", "en": "Judo mat"},
+ "group": "interior.sport",
+ "place": "floor",
+ "source": "Regras do judô: área de combate de 8 x 8 a 10 x 10 m com faixa de segurança de 3 a 4 m em outra cor. Medidas de mercado: placa de 2,00 x 1,00 m e 4 cm de espessura, com textura de palha; placa de EVA de 1,00 x 1,00 m e 2 a 4 cm, de encaixe",
+ "box": ["w", "h", "d"],
+ "over": 0.02,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 2, "max": 16, "step": 0.001, "default": 8, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 2, "max": 16, "step": 0.001, "default": 8, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Espessura", "en": "Thickness"}, "type": "length", "unit": "m", "min": 0.02, "max": 0.06, "step": 0.001, "default": 0.04, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "kind", "name": {"pt": "Placa", "en": "Mat"}, "type": "choice", "default": "judo", "options": [{"id": "judo", "name": {"pt": "Judô, 2 x 1 m", "en": "Judo, 2 x 1 m"}}, {"id": "eva", "name": {"pt": "EVA de encaixe, 1 x 1 m", "en": "Interlocking EVA, 1 x 1 m"}}]},
+  {"id": "area_", "name": {"pt": "Faixa de segurança", "en": "Safety border"}, "type": "switch", "default": true},
+  {"id": "edge", "name": {"pt": "Largura da faixa", "en": "Border width"}, "type": "length", "unit": "m", "min": 1, "max": 4, "step": 1, "default": 2, "when": "area_"},
+  {"id": "inner", "name": {"pt": "Cor de dentro", "en": "Inner colour"}, "type": "material", "kinds": ["mat", "vinyl", "fabric"], "default": "mat_yellow"},
+  {"id": "outer", "name": {"pt": "Cor de fora", "en": "Outer colour"}, "type": "material", "kinds": ["mat", "vinyl", "fabric"], "default": "mat_red", "when": "area_ || kind == 1"}
+ ],
+ "let": [
+  {"id": "nx", "is": "max(1, round(w / (kind == 0 ? 2 : 1)))"},
+  {"id": "nz", "is": "max(2, round(d))"},
+  {"id": "tx_", "is": "w / nx"},
+  {"id": "tz", "is": "d / nz"},
+  {"id": "bx_", "is": "area_ ? floor(edge / tx_ + 0.49) : 0"},
+  {"id": "bz_", "is": "area_ ? floor(edge / tz + 0.49) : 0"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w - 0.012", "h - 0.006", "d - 0.012"], "at": [0, 0, 0], "hide": ["bottom"], "material": "mat_black", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "a", "is": "i % nx"}, {"id": "b", "is": "floor(i / nx)"}, {"id": "ux", "is": "tx_ * (a + 0.5)"}, {"id": "uz", "is": "tz * (b + 0.5)"}, {"id": "near_", "is": "min(min(ux, w - ux), min(uz, d - uz))"}, {"id": "tone", "is": "area_ && near_ < edge ? 1 : kind == 1 && !area_ ? (a + b) % 2 : 0"}], "size": ["tx_ - 0.004", "h", "tz - 0.004"], "at": ["-w / 2 + ux", 0, "-d / 2 + uz"], "count": "nx * nz", "pick": "tone", "round": "nx * nz > 100 ? 0 : 0.006", "hide": ["bottom"], "grain": "x", "material": ["inner", "outer"], "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "a", "is": "i % nx"}, {"id": "b", "is": "floor(i / nx)"}, {"id": "ux", "is": "tx_ * (a + 0.5)"}, {"id": "uz", "is": "tz * (b + 0.5)"}, {"id": "near_", "is": "min(min(ux, w - ux), min(uz, d - uz))"}, {"id": "tone", "is": "area_ && near_ < edge ? 1 : kind == 1 && !area_ ? (a + b) % 2 : 0"}], "size": ["tx_ - 0.004", "h", "tz - 0.004"], "at": ["-w / 2 + ux", 0, "-d / 2 + uz"], "count": "nx * nz", "pick": "tone", "hide": ["bottom", "left", "right", "front", "back"], "grain": "x", "material": ["inner", "outer"], "levels": [1, 1]},
+  {"shape": "box", "let": [{"id": "c", "is": "i"}], "size": [0.05, 0.0008, 0.028], "at": ["-w / 2 + tx_ * (floor(c / 6) % nx) + tx_ / 6 * (c % 6 + 0.5)", "h - 0.0002", "-d / 2 + tz * (floor(c / 6 / nx) + 1) + 0.013"], "count": "kind == 1 && nx * nz <= 36 ? 6 * nx * (nz - 1) : 0", "hide": ["bottom", "left", "right", "front", "back"], "material": "mat_black", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "c", "is": "i"}], "size": [0.028, 0.0008, 0.05], "at": ["-w / 2 + tx_ * (floor(c / 6 / nz) + 1) + 0.013", "h - 0.0002", "-d / 2 + tz * (floor(c / 6) % nz) + tz / 6 * (c % 6 + 0.5)"], "count": "kind == 1 && nx * nz <= 36 ? 6 * nz * (nx - 1) : 0", "hide": ["bottom", "left", "right", "front", "back"], "material": "mat_black", "levels": [0, 0]},
+  {"shape": "box", "size": ["w", "h", "d"], "at": [0, 0, 0], "when": "area_", "hide": ["bottom"], "material": "outer", "levels": [2, 2]},
+  {"shape": "box", "size": ["(nx - 2 * bx_) * tx_", "h", "(nz - 2 * bz_) * tz"], "at": [0, "area_ ? 0.004 : 0", 0], "when": "nx > 2 * bx_ && nz > 2 * bz_", "hide": ["bottom"], "material": "inner", "levels": [2, 2]}
+ ],
+ "anchors": [
+  {"id": "fighter", "kind": "stand", "at": ["(i == 0 ? -1 : 1) * min(1.5, w * 0.3)", "h", 0], "face": "i == 0 ? 90 : -90", "count": 2}
+ ],
+ "facts": [
+  {"id": "mats", "name": {"pt": "Placas", "en": "Mats"}, "is": "nx * nz", "unit": "count"},
+  {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * d", "unit": "m2"}
+ ]
+}

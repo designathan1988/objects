@@ -1,0 +1,78 @@
+{
+ "id": "cooling_tower_large",
+ "name": {"pt": "Torre de resfriamento", "en": "Cooling tower"},
+ "group": "city.power",
+ "place": "ground",
+ "source": "Medidas usuais: torre de tiragem natural em casca hiperbólica de concreto: 60 a 165 m de altura, base de 50 a 120 m, garganta a 3/4 da altura com 60% da base, casca de 16 a 30 cm com o pé e a borda mais grossos, entrada de ar de 6 a 10 m sobre colunas inclinadas, bacia de água fria de 2 m",
+ "box": ["w", "h", "w"],
+ "over": 8.2,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Diâmetro da base", "en": "Base diameter"}, "type": "length", "unit": "m", "min": 26, "max": 120, "step": 0.001, "default": 48, "handle": {"axis": "r", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 34, "max": 165, "step": 0.001, "default": 62, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "inlet", "name": {"pt": "Altura da entrada de ar", "en": "Air inlet height"}, "type": "length", "unit": "m", "min": 3, "max": 12, "step": 0.5, "default": 6},
+  {"id": "columns", "name": {"pt": "Colunas", "en": "Columns"}, "type": "choice", "default": "x", "options": [{"id": "x", "name": {"pt": "Em X", "en": "X-shaped"}}, {"id": "vee", "name": {"pt": "Em V", "en": "V-shaped"}}]},
+  {"id": "bands", "name": {"pt": "Faixas de sinalização no alto", "en": "Aviation bands at the top"}, "type": "switch", "default": false},
+  {"id": "pipes", "name": {"pt": "Adutoras e casa de válvulas", "en": "Water mains and valve house"}, "type": "switch", "default": true},
+  {"id": "lit", "name": {"pt": "Luz de obstáculo", "en": "Obstruction light"}, "type": "switch", "default": true},
+  {"id": "conc", "name": {"pt": "Casca", "en": "Shell"}, "type": "material", "kinds": ["stone", "wall", "masonry"], "default": "concrete_fair"},
+  {"id": "metal", "name": {"pt": "Escada e guarda-corpo", "en": "Ladder and guard rail"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised"}
+ ],
+ "let": [
+  {"id": "rb", "is": "w / 2 - 1.5"},
+  {"id": "hl", "is": "min(inlet, h * 0.2)"},
+  {"id": "nc", "is": "clamp(round(w * 3.14 / 6.5), 12, 40)"},
+  {"id": "rc_", "is": "clamp(w * 0.006, 0.2, 0.5)"},
+  {"id": "tk", "is": "clamp(w * 0.005, 0.2, 0.45)"},
+  {"id": "rp_", "is": "clamp(w * 0.014, 0.45, 1.3)"}
+ ],
+ "parts": [
+  {"shape": "lathe", "points": [["w / 2 - 0.35", 0], ["w / 2", 0], ["w / 2", 1.3], ["w / 2 - 0.35", 1.3], ["w / 2 - 0.35", 0]], "at": [0, 0, 0], "material": "conc", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["w / 2", 0], ["w / 2", 1.3], ["w / 2 - 0.4", 1.3]], "at": [0, 0, 0], "material": "conc", "levels": [2, 2]},
+  {"shape": "cyl", "size": ["w / 2 - 0.34", 0.02, "w / 2 - 0.34"], "at": [0, 0.95, 0], "material": "water", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["w / 2 - 0.34", 0.06, "w / 2 - 0.34"], "at": [0, 0.01, 0], "material": "concrete_dark", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["rb * 0.9", "hl - 1.4", "rb * 0.9"], "at": [0, 1.4, 0], "material": "graphite", "levels": [0, 2]},
+  {"shape": "box", "size": [0.12, "hl - 1.5", 0.5], "at": ["((rb * 0.9 + 0.2) * sin(i * 360 / 40))", "1.4", "((rb * 0.9 + 0.2) * cos(i * 360 / 40))"], "count": 40, "turn": [0, "i * 360 / 40", 0], "material": "concrete_dark", "levels": [0, 0]},
+  {"shape": "tube", "let": [{"id": "s", "is": "(i % 2 == 0 ? 1 : -1)"}, {"id": "hv", "is": "columns == 1 ? 0.5 : 0"}, {"id": "an", "is": "(floor(i / 2) + hv * s * 0.5) * 360 / nc"}, {"id": "ha", "is": "columns == 1 ? 90 / nc : 130 / nc"}], "path": [["(rb + 0.3) * sin(an - ha * s)", 0.9, "(rb + 0.3) * cos(an - ha * s)"], ["(rb - 0.1) * sin(an + ha * s)", "hl + 0.4", "(rb - 0.1) * cos(an + ha * s)"]], "at": [0, 0, 0], "radius": "rc_", "section": "square", "count": "2 * nc", "material": "conc", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "s", "is": "(i % 2 == 0 ? 1 : -1)"}, {"id": "hv", "is": "columns == 1 ? 0.5 : 0"}, {"id": "an", "is": "(floor(i / 2) + hv * s * 0.5) * 360 / nc"}, {"id": "ha", "is": "columns == 1 ? 90 / nc : 130 / nc"}, {"id": "x1", "is": "(rb + 0.3) * sin(an - ha * s)"}, {"id": "y1", "is": "0.9"}, {"id": "z1", "is": "(rb + 0.3) * cos(an - ha * s)"}, {"id": "x2", "is": "(rb - 0.1) * sin(an + ha * s)"}, {"id": "y2", "is": "hl + 0.4"}, {"id": "z2", "is": "(rb - 0.1) * cos(an + ha * s)"}, {"id": "dx", "is": "x2 - x1"}, {"id": "dy", "is": "y2 - y1"}, {"id": "dz", "is": "z2 - z1"}, {"id": "dl", "is": "sqrt(dx * dx + dy * dy + dz * dz)"}], "size": [0.012, "dl", "2 * rc_"], "at": ["(x1 + x2) / 2", "(y1 + y2) / 2 - dl / 2", "(z1 + z2) / 2"], "count": "2 * nc", "turn": ["atan2(sqrt(dx * dx + dz * dz), dy)", "atan2(dx, dz)", 0], "hide": ["top", "bottom", "front", "back"], "material": "conc", "levels": [1, 2]},
+  {"shape": "lathe", "points": [["rb * 1.0000 + 0", "(h - hl) * 0"], ["rb * 0.9369 + 0", "(h - hl) * 0.08"], ["rb * 0.8623 + 0", "(h - hl) * 0.18"], ["rb * 0.7808 + 0", "(h - hl) * 0.3"], ["rb * 0.7110 + 0", "(h - hl) * 0.42"], ["rb * 0.6567 + 0", "(h - hl) * 0.54"], ["rb * 0.6218 + 0", "(h - hl) * 0.66"], ["rb * 0.6100 + 0", "(h - hl) * 0.76"], ["rb * 0.6151 + 0", "(h - hl) * 0.86"], ["rb * 0.6310 + 0", "(h - hl) * 0.94"], ["rb * 0.6494 + 0", "(h - hl) * 1"], ["rb * 0.6494 - tk", "(h - hl) * 1"], ["rb * 0.6310 - tk", "(h - hl) * 0.94"], ["rb * 0.6100 - tk", "(h - hl) * 0.76"], ["rb * 0.6567 - tk", "(h - hl) * 0.54"], ["rb * 0.7808 - tk", "(h - hl) * 0.3"], ["rb * 0.9369 - tk", "(h - hl) * 0.08"], ["rb - tk", 0], ["rb", 0]], "at": [0, "hl", 0], "material": "conc", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["rb * 1.0000 + 0", "(h - hl) * 0"], ["rb * 0.7808 + 0", "(h - hl) * 0.3"], ["rb * 0.6567 + 0", "(h - hl) * 0.54"], ["rb * 0.6100 + 0", "(h - hl) * 0.76"], ["rb * 0.6494 + 0", "(h - hl) * 1"], ["rb * 0.6494 - tk", "(h - hl) * 1"], ["rb * 0.6100 - tk", "(h - hl) * 0.76"]], "at": [0, "hl", 0], "material": "conc", "levels": [2, 2]},
+  {"shape": "lathe", "points": [["rb - tk", -0.3], ["rb + 0.35", -0.3], ["rb + 0.35", 0.35], ["(rb * 0.6097 * sqrt(1 + pow(abs((0.9) / (h - hl) - 0.78) / 0.6, 2))) - 0.02", 0.9]], "at": [0, "hl", 0], "material": "conc", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["rb * 0.6494 + 0 - tk", -1.1], ["rb * 0.6494 + 0 + 0.02", -1.1], ["rb * 0.6494 + 0 + 1", -0.5], ["rb * 0.6494 + 0 + 1", -0.25], ["rb * 0.6494 + 0 - tk", -0.25]], "at": [0, "h", 0], "material": "conc", "levels": [0, 2]},
+  {"shape": "lathe", "let": [{"id": "yh_", "is": "(h - hl) * (i + 1) / 9"}], "points": [["(rb * 0.6097 * sqrt(1 + pow(abs((yh_) / (h - hl) - 0.78) / 0.6, 2))) + 0.03", -0.06], ["(rb * 0.6097 * sqrt(1 + pow(abs((yh_) / (h - hl) - 0.78) / 0.6, 2))) + 0.03", 0.06]], "at": [0, "hl + yh_", 0], "count": 8, "material": "concrete_dark", "levels": [0, 0]},
+  {"shape": "lathe", "points": [["rb * 0.6218 + 0.06", "(h - hl) * 0.66"], ["rb * 0.6100 + 0.06", "(h - hl) * 0.76"]], "at": [0, "hl", 0], "material": "signal_orange", "levels": [0, 2], "when": "bands"},
+  {"shape": "lathe", "points": [["rb * 0.6100 + 0.06", "(h - hl) * 0.76"], ["rb * 0.6151 + 0.06", "(h - hl) * 0.86"]], "at": [0, "hl", 0], "material": "alu_white", "levels": [0, 2], "when": "bands"},
+  {"shape": "lathe", "points": [["rb * 0.6151 + 0.06", "(h - hl) * 0.86"], ["rb * 0.6310 + 0.06", "(h - hl) * 0.94"]], "at": [0, "hl", 0], "material": "signal_orange", "levels": [0, 2], "when": "bands"},
+  {"shape": "lathe", "points": [["rb * 0.6310 + 0.06", "(h - hl) * 0.94"], ["rb * 0.6494 + 0.06", "(h - hl) * 1"]], "at": [0, "hl", 0], "material": "alu_white", "levels": [0, 2], "when": "bands"},
+  {"shape": "box", "size": [0.04, 1.09, 0.04], "at": ["((rb * 0.6494 + 0 + 0.92) * sin((0 + (0) / 2 + (360 - (0)) * i / (min(60, round(rb * 1.4))))))", "h - 0.24", "((rb * 0.6494 + 0 + 0.92) * cos((0 + (0) / 2 + (360 - (0)) * i / (min(60, round(rb * 1.4))))))"], "count": "min(60, round(rb * 1.4))", "turn": [0, "(0 + (0) / 2 + (360 - (0)) * i / (min(60, round(rb * 1.4))))", 0], "hide": ["top", "bottom"], "material": "metal", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["(rb * 0.6494 + 0 + 0.92) - 0.02", "-(0.02)"], ["(rb * 0.6494 + 0 + 0.92) + 0.02", "-(0.02)"], ["(rb * 0.6494 + 0 + 0.92) + 0.02", 0.02], ["(rb * 0.6494 + 0 + 0.92) - 0.02", 0.02], ["(rb * 0.6494 + 0 + 0.92) - 0.02", "-(0.02)"]], "at": ["0", "(h - 0.24) + (1.1)", "0"], "material": "metal", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["(rb * 0.6494 + 0 + 0.92) - 0.013", "-(0.013)"], ["(rb * 0.6494 + 0 + 0.92) + 0.013", "-(0.013)"], ["(rb * 0.6494 + 0 + 0.92) + 0.013", 0.013], ["(rb * 0.6494 + 0 + 0.92) - 0.013", 0.013], ["(rb * 0.6494 + 0 + 0.92) - 0.013", "-(0.013)"]], "at": ["0", "(h - 0.24) + (0.65)", "0"], "material": "metal", "levels": [0, 0]},
+  {"shape": "tube", "path": [[-0.3, "(h - hl) * 0", "rb * 1.0000 + 0.35"], [-0.3, "(h - hl) * 0.08", "rb * 0.9369 + 0.35"], [-0.3, "(h - hl) * 0.18", "rb * 0.8623 + 0.35"], [-0.3, "(h - hl) * 0.3", "rb * 0.7808 + 0.35"], [-0.3, "(h - hl) * 0.42", "rb * 0.7110 + 0.35"], [-0.3, "(h - hl) * 0.54", "rb * 0.6567 + 0.35"], [-0.3, "(h - hl) * 0.66", "rb * 0.6218 + 0.35"], [-0.3, "(h - hl) * 0.76", "rb * 0.6100 + 0.35"], [-0.3, "(h - hl) * 0.86", "rb * 0.6151 + 0.35"], [-0.3, "(h - hl) * 0.94", "rb * 0.6310 + 0.35"], [-0.3, "(h - hl) * 1", "rb * 0.6494 + 0.35"]], "at": [0, "hl", 0], "radius": 0.05, "section": "square", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [[0.3, "(h - hl) * 0", "rb * 1.0000 + 0.35"], [0.3, "(h - hl) * 0.08", "rb * 0.9369 + 0.35"], [0.3, "(h - hl) * 0.18", "rb * 0.8623 + 0.35"], [0.3, "(h - hl) * 0.3", "rb * 0.7808 + 0.35"], [0.3, "(h - hl) * 0.42", "rb * 0.7110 + 0.35"], [0.3, "(h - hl) * 0.54", "rb * 0.6567 + 0.35"], [0.3, "(h - hl) * 0.66", "rb * 0.6218 + 0.35"], [0.3, "(h - hl) * 0.76", "rb * 0.6100 + 0.35"], [0.3, "(h - hl) * 0.86", "rb * 0.6151 + 0.35"], [0.3, "(h - hl) * 0.94", "rb * 0.6310 + 0.35"], [0.3, "(h - hl) * 1", "rb * 0.6494 + 0.35"]], "at": [0, "hl", 0], "radius": 0.05, "section": "square", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [[0, "(h - hl) * 0", "rb * 1.0000 + 1.05"], [0, "(h - hl) * 0.08", "rb * 0.9369 + 1.05"], [0, "(h - hl) * 0.18", "rb * 0.8623 + 1.05"], [0, "(h - hl) * 0.3", "rb * 0.7808 + 1.05"], [0, "(h - hl) * 0.42", "rb * 0.7110 + 1.05"], [0, "(h - hl) * 0.54", "rb * 0.6567 + 1.05"], [0, "(h - hl) * 0.66", "rb * 0.6218 + 1.05"], [0, "(h - hl) * 0.76", "rb * 0.6100 + 1.05"], [0, "(h - hl) * 0.86", "rb * 0.6151 + 1.05"], [0, "(h - hl) * 0.94", "rb * 0.6310 + 1.05"], [0, "(h - hl) * 1", "rb * 0.6494 + 1.05"]], "at": [0, "hl", 0], "radius": 0.05, "section": "square", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "yh_", "is": "(h - hl) * (i + 0.5) / 90"}], "size": [0.6, 0.04, 0.04], "at": [0, "hl + yh_", "(rb * 0.6097 * sqrt(1 + pow(abs((yh_) / (h - hl) - 0.78) / 0.6, 2))) + 0.35"], "count": 90, "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "yh_", "is": "(h - hl) * (i + 1) / 5"}], "size": [1.5, 0.08, 1.2], "at": [0, "hl + yh_", "(rb * 0.6097 * sqrt(1 + pow(abs((yh_) / (h - hl) - 0.78) / 0.6, 2))) + 0.7"], "count": 4, "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "yh_", "is": "(h - hl) * (i + 1) / 5"}], "path": [["-0.72", 1.1, 0], ["-0.72", 1.1, 0.6], ["0.72", 1.1, 0.6], ["0.72", 1.1, 0]], "at": [0, "hl + yh_", "(rb * 0.6097 * sqrt(1 + pow(abs((yh_) / (h - hl) - 0.78) / 0.6, 2))) + 0.7"], "radius": 0.03, "count": 4, "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [["(i == 0 ? -1 : 1) * 0.3", 0, "w / 2 + 0.02"], ["(i == 0 ? -1 : 1) * 0.3", "hl + 0.1", "rb + 0.5"]], "at": [0, 0, 0], "radius": 0.05, "section": "square", "count": 2, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.6, 0.04, 0.04], "at": [0, "(hl + 0.1) * (i + 0.5) / 20", "lerp(w / 2 + 0.02, rb + 0.5, (i + 0.5) / 20)"], "count": 20, "material": "metal", "levels": [0, 0]},
+  {"shape": "prism", "size": [0.6], "points": [["(0.32) * 1.0000", "(0.32) * 0.0000"], ["(0.32) * 0.9010", "(0.32) * 0.4339"], ["(0.32) * 0.6235", "(0.32) * 0.7818"], ["(0.32) * 0.2225", "(0.32) * 0.9749"], ["(0.32) * -0.2225", "(0.32) * 0.9749"], ["(0.32) * -0.6235", "(0.32) * 0.7818"], ["(0.32) * -0.9010", "(0.32) * 0.4339"], ["(0.32) * -1.0000", "(0.32) * 0.0000"], ["(0.32) * -0.9010", "(0.32) * -0.4339"], ["(0.32) * -0.6235", "(0.32) * -0.7818"], ["(0.32) * -0.2225", "(0.32) * -0.9749"], ["(0.32) * 0.2225", "(0.32) * -0.9749"], ["(0.32) * 0.6235", "(0.32) * -0.7818"], ["(0.32) * 0.9010", "(0.32) * -0.4339"]], "at": ["((rb * 0.6494 + 0 + 0.6) * sin(i * 90 + 45))", "h - 0.24 + (0.6) / 2", "((rb * 0.6494 + 0 + 0.6) * cos(i * 90 + 45))"], "turn": [-90, 0, 0], "count": 4, "when": "lit", "material": "led_red", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.3, 0.5, 0.3], "at": ["(((rb * 0.6097 * sqrt(1 + pow(abs(((h - hl) * 0.5) / (h - hl) - 0.78) / 0.6, 2))) + 0.3) * sin(i * 90 + 45))", "hl + (h - hl) * 0.5", "(((rb * 0.6097 * sqrt(1 + pow(abs(((h - hl) * 0.5) / (h - hl) - 0.78) / 0.6, 2))) + 0.3) * cos(i * 90 + 45))"], "count": 4, "when": "lit", "material": "led_red", "levels": [0, 0]},
+  {"shape": "tube", "path": [["(i == 0 ? -1 : 1) * rp_ * 1.6", "rp_ + 0.4", "w / 2 + 6"], ["(i == 0 ? -1 : 1) * rp_ * 1.6", "rp_ + 0.4", "rb * 0.86"]], "at": ["w * 0.18", 0, 0], "radius": "rp_", "count": 2, "material": "lacquer_sage", "levels": [0, 2], "when": "pipes"},
+  {"shape": "box", "size": ["rp_ * 6.6", 0.4, 0.7], "at": ["w * 0.18", 0, "w / 2 + 1.4 + 2.6 * i"], "count": 2, "round": 0.03, "material": "conc", "levels": [0, 1], "when": "pipes"},
+  {"shape": "box", "size": ["rp_ * 6.6 + 1", 3.4, 3], "at": ["w * 0.18", 0, "w / 2 + 6.4"], "round": 0.03, "material": "wall_white", "levels": [0, 2], "when": "pipes"},
+  {"shape": "box", "size": ["rp_ * 6.6 + 1.5", 0.25, 3.5], "at": ["w * 0.18", 3.4, "w / 2 + 6.4"], "round": 0.03, "material": "conc", "levels": [0, 2], "when": "pipes"},
+  {"shape": "box", "size": [1, 2.1, 0.06], "at": ["w * 0.18 - rp_ * 1.6", 0.05, "w / 2 + 7.92"], "round": 0.01, "material": "lacquer_graphite", "levels": [0, 1], "when": "pipes"},
+  {"shape": "box", "size": [1.4, 0.7, 0.05], "at": ["w * 0.18 + rp_ * 1.6", 1.9, "w / 2 + 7.91"], "material": "glass_smoke", "levels": [0, 1], "when": "pipes"}
+ ],
+ "lights": [
+  {"at": ["(rb * 0.62) * sin(i * 90 + 45)", "h + 0.6", "(rb * 0.62) * cos(i * 90 + 45)"], "lumens": 120, "kelvin": 1800, "when": "lit", "count": 4}
+ ],
+ "anchors": [
+  {"id": "foot", "kind": "walk", "at": [0, 0, "w / 2 + 2"], "face": 180}
+ ],
+ "facts": [
+  {"id": "columns", "name": {"pt": "Colunas", "en": "Columns"}, "is": "2 * nc", "unit": "count"},
+  {"id": "throat", "name": {"pt": "Diâmetro da garganta", "en": "Throat diameter"}, "is": "rb * 1.22", "unit": "m"},
+  {"id": "flow", "name": {"pt": "Água resfriada (m³/s)", "en": "Water cooled (m³/s)"}, "is": "round(rb * rb * 3.14 * 0.0028 * 10) / 10", "unit": "count"}
+ ]
+}

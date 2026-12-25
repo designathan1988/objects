@@ -1,0 +1,60 @@
+{
+ "id": "indoor_airer",
+ "name": {"pt": "Varal de chão", "en": "Clothes airer"},
+ "group": "interior.laundry",
+ "place": "floor",
+ "source": "Medidas de mercado: varal de chão com abas de 1,60 a 1,85 m aberto por 50 a 56 cm e 95 cm a 1,10 m de altura, 14 a 20 m de varetas de 4 a 5 mm a cada 6 a 7 cm; de torre com 3 andares, 60 a 75 cm por 1,30 a 1,60 m",
+ "box": ["form == 0 ? w : tw_", "form == 0 ? h + 0.02 : th_", "d"],
+ "clear": {"front": 0.5},
+ "over": 0.28,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento aberto", "en": "Open length"}, "type": "length", "unit": "m", "min": 1.3, "max": 2.0, "step": 0.001, "default": 1.7, "handle": {"axis": "x", "still": "middle"}, "when": "form == 0"},
+  {"id": "d", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.44, "max": 0.7, "step": 0.001, "default": 0.54, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.85, "max": 1.3, "step": 0.001, "default": 1.0, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "form", "name": {"pt": "Tipo", "en": "Kind"}, "type": "choice", "default": "wings", "options": [{"id": "wings", "name": {"pt": "Com abas", "en": "With wings"}}, {"id": "tower_", "name": {"pt": "Torre de três andares", "en": "Three-tier tower"}}]},
+  {"id": "full", "name": {"pt": "Roupa estendida", "en": "Clothes hung"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.7},
+  {"id": "frame", "name": {"pt": "Estrutura", "en": "Frame"}, "type": "material", "kinds": ["metal", "paint"], "default": "alu_white"},
+  {"id": "caps", "name": {"pt": "Pontas e pés", "en": "Caps and feet"}, "type": "material", "kinds": ["plastic", "paint"], "default": "plastic_blue"}
+ ],
+ "let": [
+  {"id": "mid_", "is": "w * 0.29"},
+  {"id": "wing_", "is": "w / 2 - mid_ - 0.024"},
+  {"id": "rods", "is": "clamp(round((d - 0.06) / 0.068) + 1, 6, 11)"},
+  {"id": "tw_", "is": "0.68"},
+  {"id": "th_", "is": "h + 0.5"},
+  {"id": "ty0", "is": "0.5"},
+  {"id": "tgap", "is": "(th_ - 0.56) / 2"}
+ ],
+ "parts": [
+  {"shape": "tube", "path": [["(i == 0 ? -1 : 1) * mid_ * 0.92", 0.012, "-d / 2 + 0.012"], ["(i == 0 ? 1 : -1) * mid_ * 0.86", "h - 0.012", "-d / 2 + 0.012"]], "at": [0, 0, "0.0205 * i"], "radius": 0.009, "count": 2, "material": "frame", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "tube", "path": [["(i == 0 ? -1 : 1) * mid_ * 0.92", 0.012, "d / 2 - 0.012"], ["(i == 0 ? 1 : -1) * mid_ * 0.86", "h - 0.012", "d / 2 - 0.012"]], "at": [0, 0, "-0.0205 * i"], "radius": 0.009, "count": 2, "material": "frame", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "tube", "path": [["(i == 0 ? -1 : 1) * mid_ * 0.92", 0.012, "-d / 2 + 0.012"], ["(i == 0 ? -1 : 1) * mid_ * 0.92", 0.012, "d / 2 - 0.012"]], "at": [0, 0, 0], "radius": 0.009, "count": 2, "material": "frame", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "cyl", "size": [0.0125, 0.035, 0.0125], "at": ["(i % 2 == 0 ? -1 : 1) * mid_ * 0.92", "-0.005", "(i < 2 ? -1 : 1) * (d / 2 - 0.05)"], "count": 4, "turn": [90, 0, 0], "material": "caps", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "tube", "path": [["-mid_", 0, "-d / 2 + 0.01"], ["mid_", 0, "-d / 2 + 0.01"], ["mid_", 0, "d / 2 - 0.01"], ["-mid_", 0, "d / 2 - 0.01"], ["-mid_", 0, "-d / 2 + 0.01"]], "at": [0, "h", 0], "radius": 0.008, "bend": 0.02, "material": "frame", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "let": [{"id": "rz", "is": "-d / 2 + 0.03 + (d - 0.06) * i / (rods - 1)"}], "size": ["2 * mid_ - 0.012", 0.0045, 0.0045], "at": [0, "h - 0.00225", "rz"], "count": "rods", "hide": ["left", "right", "bottom"], "material": "frame", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "tube", "path": [["(i == 0 ? -1 : 1) * (mid_ + 0.014)", 0, "-d / 2 + 0.03"], ["(i == 0 ? -1 : 1) * (w / 2 - 0.01)", 0.0, "-d / 2 + 0.05"], ["(i == 0 ? -1 : 1) * (w / 2 - 0.01)", 0.0, "d / 2 - 0.05"], ["(i == 0 ? -1 : 1) * (mid_ + 0.014)", 0, "d / 2 - 0.03"]], "at": [0, "h", 0], "radius": 0.008, "count": 2, "bend": 0.03, "moves": "wing", "material": "frame", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "let": [{"id": "k_", "is": "floor(i / (rods - 1))"}, {"id": "j", "is": "i % (rods - 1)"}], "size": ["wing_ - 0.012", 0.0045, 0.0045], "at": ["(k_ == 0 ? -1 : 1) * (mid_ + 0.012 + wing_ / 2)", "h - 0.00225", "-d / 2 + 0.05 + (d - 0.1) * j / (rods - 2)"], "count": "2 * (rods - 1)", "hide": ["left", "right", "bottom"], "moves": "wing", "material": "frame", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "tube", "path": [["(i < 2 ? -1 : 1) * (mid_ + wing_ * 0.55)", "h - 0.006", "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.036)"], ["(i < 2 ? -1 : 1) * mid_ * 0.45", "h * 0.77", "(i % 2 == 0 ? -1 : 1) * (d / 2 - (i < 2 ? 0.0455 : 0.025))"]], "at": [0, 0, 0], "radius": 0.004, "section": "square", "count": 4, "moves": "wing", "material": "frame", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "tube", "let": [], "path": [[0, "-(0.42 + 0.22 * rand(i * 3 + 1))", "-0.012"], [0, 0.0, "-0.0085"], [0, 0.0095, 0], [0, 0.0, "0.0085"], [0, "-(0.3 + 0.2 * rand(i * 3 + 2))", "0.012"]], "at": ["((i * 2 + 1) % 7 - 3) / 3 * (mid_ - 0.16)", "h + 0.0005", "-d / 2 + 0.03 + (d - 0.06) * ((i * 3 + 1) % rods) / (rods - 1)"], "radius": "(0.24 + 0.08 * rand(i + 3)) / 2", "section": "flat", "thick": 0.004, "bend": 0.004, "pick": "i * 3 + 1", "count": "round(full * 7)", "material": ["cloth_petrol", "cloth_cream", "cloth_terracotta", "denim_blue", "cloth_mustard", "linen", "cloth_wine", "cloth_blush"], "levels": [0, 1], "when": "form == 0"},
+  {"shape": "box", "let": [], "size": ["0.24 + 0.08 * rand(i + 3)", "0.42 + 0.22 * rand(i * 3 + 1)", 0.022], "at": ["((i * 2 + 1) % 7 - 3) / 3 * (mid_ - 0.16)", "(h + 0.0005) + (-(0.42 + 0.22 * rand(i * 3 + 1))) + (0.008)", "-d / 2 + 0.03 + (d - 0.06) * ((i * 3 + 1) % rods) / (rods - 1)"], "pick": "i * 3 + 1", "hide": ["top", "bottom", "left", "right"], "count": "round(full * 7)", "material": ["cloth_petrol", "cloth_cream", "cloth_terracotta", "denim_blue", "cloth_mustard", "linen", "cloth_wine", "cloth_blush"], "levels": [2, 2], "when": "form == 0"},
+  {"shape": "prism", "size": [0.006], "points": [["-0.24", "-0.52", 0.01], ["0.24", "-0.52", 0.01], ["0.235", "-0.2", 0.01], ["0.36", "-0.24", 0.015], ["0.4", "-0.1", 0.015], ["0.22", "0.0", 0.02], ["0.09", "0.0"], ["0.0", "-0.05", 0, 0], ["-0.09", "0.0"], ["-0.22", "0.0", 0.02], ["-0.4", "-0.1", 0.015], ["-0.36", "-0.24", 0.015], ["-0.235", "-0.2", 0.01]], "at": ["(i % 2 == 0 ? -1 : 1) * (mid_ + 0.012 + wing_ * 0.52)", "h - 0.004", "(i < 2 ? 1 : -1) * (d / 2 - 0.05 - (d - 0.1) / (rods - 2)) + (i < 2 ? 0.006 : -0.006)"], "count": "round(full * 4)", "pick": "i", "material": ["cloth_cream", "cloth_terracotta", "denim_blue", "cloth_mustard"], "levels": [0, 1], "when": "form == 0"},
+  {"shape": "box", "size": [0.5, 0.5, 0.006], "at": ["(i % 2 == 0 ? -1 : 1) * (mid_ + 0.012 + wing_ * 0.52)", "h - 0.51", "(i < 2 ? 1 : -1) * (d / 2 - 0.05 - (d - 0.1) / (rods - 2))"], "count": "round(full * 4)", "pick": "i", "hide": ["top", "bottom", "left", "right"], "material": ["cloth_cream", "cloth_terracotta", "denim_blue", "cloth_mustard"], "levels": [2, 2], "when": "form == 0"},
+  {"shape": "box", "size": [0.009, 0.05, 0.016], "at": ["(floor(i / 2) % 2 == 0 ? -1 : 1) * (mid_ + 0.012 + wing_ * 0.52) + (i % 2 == 0 ? -0.14 : 0.14)", "h - 0.03", "(floor(i / 2) < 2 ? 1 : -1) * (d / 2 - 0.05 - (d - 0.1) / (rods - 2))"], "count": "2 * round(full * 4)", "round": 0.002, "pick": "i % 2", "material": ["pack_mustard", "pack_teal"], "levels": [0, 0], "when": "form == 0"},
+  {"shape": "tube", "path": [["i == 0 ? -tw_ / 2 + 0.012 : tw_ / 2 - 0.012", 0.075, "-d / 2 + 0.012"], ["i == 0 ? -tw_ / 2 + 0.012 : tw_ / 2 - 0.012", "th_ - 0.012", "-d / 2 + 0.012"], ["i == 0 ? -tw_ / 2 + 0.012 : tw_ / 2 - 0.012", "th_ - 0.012", "d / 2 - 0.012"], ["i == 0 ? -tw_ / 2 + 0.012 : tw_ / 2 - 0.012", 0.075, "d / 2 - 0.012"]], "at": [0, 0, 0], "radius": 0.0095, "count": 2, "bend": 0.05, "material": "frame", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "cyl", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": ["0.03", 0.016, "0.03"], "at": ["((k % 2 == 0 ? -1 : 1) * (tw_ / 2 - 0.012)) + ((i % 2 == 0 ? -1 : 1) * 0.013)", "((0.03) - 0.008)", "(k < 2 ? -1 : 1) * (d / 2 - 0.014)"], "count": "(4) * 2", "turn": [0, 0, 90], "round": 0.003, "material": "caps", "levels": [0, 0], "when": "form == 1"},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}], "size": [0.008, "0.03", 0.008], "at": ["(k % 2 == 0 ? -1 : 1) * (tw_ / 2 - 0.012)", "((0.03) * 1.6)", "(k < 2 ? -1 : 1) * (d / 2 - 0.014)"], "count": 4, "material": "steel", "levels": [0, 0], "when": "form == 1"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["0.05", "(0.03) * 2", "0.05"], "at": ["(k % 2 == 0 ? -1 : 1) * (tw_ / 2 - 0.012)", "0", "(k < 2 ? -1 : 1) * (d / 2 - 0.014)"], "count": 4, "material": "caps", "levels": [1, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["tw_ - 0.03", 0.016, 0.016], "at": [0, "0.1 + (th_ - 0.35) * floor(i / 2)", "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.012)"], "count": 4, "round": 0.003, "material": "frame", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": [0.014, 0.016, "d - 0.03"], "at": ["(i % 2 == 0 ? -1 : 1) * (tw_ / 2 - 0.03)", "ty0 + tgap * floor(i / 2) - 0.008", 0], "count": 6, "round": 0.003, "material": "caps", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["tw_ - 0.074", 0.0045, 0.0045], "at": [0, "ty0 + tgap * floor(i / rods) - 0.00225", "-d / 2 + 0.03 + (d - 0.06) * (i % rods) / (rods - 1)"], "count": "3 * rods", "hide": ["left", "right"], "material": "frame", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "tube", "let": [], "path": [[0, "-(tgap * (0.5 + 0.35 * rand(i * 3 + 1)))", "-0.012"], [0, 0.0, "-0.0085"], [0, 0.0095, 0], [0, 0.0, "0.0085"], [0, "-(tgap * (0.3 + 0.3 * rand(i * 3 + 2)))", "0.012"]], "at": ["(i % 2 == 0 ? -1 : 1) * tw_ * 0.21", "ty0 + tgap * (i % 3) + 0.0005", "-d / 2 + 0.03 + (d - 0.06) * ((i * 3 + 1) % rods) / (rods - 1)"], "radius": "(tw_ * (0.3 + 0.08 * rand(i + 3))) / 2", "section": "flat", "thick": 0.004, "bend": 0.004, "pick": "i * 3 + 1", "count": "round(full * 12)", "material": ["cloth_petrol", "cloth_cream", "cloth_terracotta", "denim_blue", "cloth_mustard", "linen", "cloth_wine", "cloth_blush"], "levels": [0, 1], "when": "form == 1"},
+  {"shape": "box", "let": [], "size": ["tw_ * (0.3 + 0.08 * rand(i + 3))", "tgap * (0.5 + 0.35 * rand(i * 3 + 1))", 0.022], "at": ["(i % 2 == 0 ? -1 : 1) * tw_ * 0.21", "(ty0 + tgap * (i % 3) + 0.0005) + (-(tgap * (0.5 + 0.35 * rand(i * 3 + 1)))) + (0.008)", "-d / 2 + 0.03 + (d - 0.06) * ((i * 3 + 1) % rods) / (rods - 1)"], "pick": "i * 3 + 1", "hide": ["top", "bottom", "left", "right"], "count": "round(full * 12)", "material": ["cloth_petrol", "cloth_cream", "cloth_terracotta", "denim_blue", "cloth_mustard", "linen", "cloth_wine", "cloth_blush"], "levels": [2, 2], "when": "form == 1"}
+ ],
+ "moving": [
+  {"id": "wing", "name": {"pt": "Abas", "en": "Wings"}, "say": {"pt": ["Dobrar", "Abrir"], "en": ["Fold", "Unfold"]}, "kind": "hinge", "axis": [0, 0, 1], "each": 2, "at": ["(i == 0 ? -1 : 1) * (mid_ + 0.012)", "h", 0], "open": "i == 0 ? 84 : -84", "seconds": 0.9, "when": "form == 0 && full < 0.13"}
+ ],
+ "facts": [
+  {"id": "line", "name": {"pt": "Metros de vareta", "en": "Metres of rod"}, "is": "round(form == 0 ? rods * 2 * mid_ + 2 * (rods - 1) * wing_ : 3 * rods * tw_)", "unit": "m"}
+ ]
+}

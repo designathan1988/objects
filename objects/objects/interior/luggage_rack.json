@@ -1,0 +1,62 @@
+{
+ "id": "luggage_rack",
+ "name": {"pt": "Bagageiro", "en": "Luggage rack"},
+ "group": "interior.hotel_bank",
+ "place": "floor",
+ "source": "Medidas de mercado: suporte dobrável de 55 a 75 cm por 38 a 48 cm e 45 a 55 cm de altura, 3 a 5 cintas de 5 cm, carga de 40 a 60 kg; banco de ripas de 80 cm a 1,60 m por 50 cm com encosto que protege a parede",
+ "box": ["w", "h + (back ? 0.24 : 0)", "d"],
+ "clear": {"front": 0.6},
+ "over": "case ? 0.25 : 0.03",
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.55, "max": 1.9, "step": 0.001, "default": 0.72, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.38, "max": 0.6, "step": 0.001, "default": 0.46, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.4, "max": 0.58, "step": 0.001, "default": 0.5, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "form", "name": {"pt": "Modelo", "en": "Model"}, "type": "choice", "default": "fold", "options": [{"id": "fold", "name": {"pt": "Dobrável, com cintas", "en": "Folding, with straps"}}, {"id": "slats", "name": {"pt": "Banco de ripas", "en": "Slatted bench"}}]},
+  {"id": "back", "name": {"pt": "Encosto", "en": "Back stop"}, "type": "switch", "default": true},
+  {"id": "case", "name": {"pt": "Mala em cima", "en": "Suitcase on it"}, "type": "switch", "default": true},
+  {"id": "body", "name": {"pt": "Estrutura", "en": "Frame"}, "type": "material", "kinds": ["wood", "metal", "paint"], "default": "walnut_warm"},
+  {"id": "cloth", "name": {"pt": "Cintas", "en": "Straps"}, "type": "material", "kinds": ["fabric", "leather"], "default": "leather_tan", "when": "form == 0"},
+  {"id": "metal", "name": {"pt": "Ferragens", "en": "Fittings"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass"}
+ ],
+ "let": [
+  {"id": "pairs", "is": "w > 1.15 ? 3 : 2"},
+  {"id": "straps", "is": "max(3, round((w - 0.1) / 0.2))"},
+  {"id": "tz_", "is": "(d - 0.055) * 0.058 / (h - 0.042)"},
+  {"id": "bars", "is": "max(4, round(d / 0.09))"},
+  {"id": "cases", "is": "w > 1.25 ? 2 : 1"},
+  {"id": "cw_", "is": "min(0.62, w / cases - 0.08)"}
+ ],
+ "parts": [
+  {"shape": "tube", "path": [[0, 0.012, "-d / 2 + 0.025"], [0, "h - 0.03", "d / 2 - 0.03"]], "at": ["-w / 2 + 0.03 + (w - 0.06) * i / (pairs - 1)", 0, 0], "radius": 0.0155, "section": "square", "count": "pairs", "material": "body", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "tube", "path": [[0, 0.012, "d / 2 - 0.025"], [0, "h - 0.03", "-d / 2 + 0.03"]], "at": ["-w / 2 + 0.063 + (w - 0.126) * i / (pairs - 1)", 0, 0], "radius": 0.0155, "section": "square", "count": "pairs", "material": "body", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "cyl", "size": [0.006, 0.05, 0.006], "at": ["-w / 2 + 0.0465 + (w - 0.093) * i / (pairs - 1)", "(h / 2 - 0.009) + (-(0.05) / 2)", 0], "turn": [0, 0, 90], "count": "pairs", "material": "metal", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "box", "size": ["w", 0.03, 0.034], "at": [0, "h - 0.034", "(i == 0 ? -1 : 1) * (d / 2 - 0.03)"], "count": 2, "round": 0.006, "grain": "x", "material": "body", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": ["w - 0.09", 0.022, 0.022], "at": [0, 0.07, "i == 0 ? d / 2 - 0.025 - tz_ : -d / 2 + 0.025 + tz_"], "count": 2, "round": 0.004, "grain": "x", "material": "body", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "box", "size": [0.052, 0.0035, "d - 0.05"], "at": ["(i - (straps - 1) / 2) * (w - 0.18) / (straps - 1)", "h - 0.0048", 0], "count": "straps", "hide": ["bottom"], "material": "cloth", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": [0.052, 0.04, 0.004], "at": ["(floor(i / 2) - (straps - 1) / 2) * (w - 0.18) / (straps - 1)", "h - 0.037", "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.0112)"], "count": "straps * 2", "material": "cloth", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "cyl", "size": [0.0055, 0.002, 0.0055], "at": ["(floor(i / 2) - (straps - 1) / 2) * (w - 0.18) / (straps - 1)", "h - 0.019", "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.0085)"], "count": "straps * 2", "turn": [90, 0, 0], "material": "metal", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "box", "size": [0.04, "h - 0.05", 0.04], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.05)", 0.006, "(i < 2 ? -1 : 1) * (d / 2 - 0.04)"], "count": 4, "round": 0.004, "grain": "y", "taper": 0.75, "material": "body", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "cyl", "size": [0.013, 0.007, 0.013], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.05)", 0, "(i < 2 ? -1 : 1) * (d / 2 - 0.04)"], "count": 4, "material": "rubber", "levels": [0, 0], "when": "form == 1"},
+  {"shape": "box", "size": ["w - 0.03", 0.045, 0.022], "at": [0, "h - 0.066", "(i == 0 ? -1 : 1) * (d / 2 - 0.03)"], "count": 2, "round": 0.003, "grain": "x", "material": "body", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": [0.022, 0.045, "d - 0.09"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.03)", "h - 0.066", 0], "count": 2, "round": 0.003, "material": "body", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "box", "size": ["w", 0.02, "(d - 0.01) / bars - 0.012"], "at": [0, "h - 0.0205", "-d / 2 + 0.005 + (d - 0.01) / bars * (i + 0.5)"], "count": "bars", "round": 0.004, "grain": "x", "material": "body", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["w - 0.1", 0.006, 0.006], "at": [0, "h - 0.0005", "-d / 2 + 0.005 + (d - 0.01) / bars * (i + 0.5)"], "count": "bars", "hide": ["bottom"], "material": "metal", "levels": [0, 0], "when": "form == 1"},
+  {"shape": "tube", "path": [["-w / 2 + 0.06", "h - 0.03", 0], ["-w / 2 + 0.06", "h + 0.23", 0], ["w / 2 - 0.06", "h + 0.23", 0], ["w / 2 - 0.06", "h - 0.03", 0]], "at": [0, 0, "-d / 2 + 0.005"], "radius": 0.009, "bend": 0.05, "material": "metal", "levels": [0, 2], "when": "back"},
+  {"shape": "tube", "path": [["-w / 2 + 0.06", 0, 0], ["w / 2 - 0.06", 0, 0]], "at": [0, "h + 0.11", "-d / 2 + 0.005"], "radius": 0.006, "material": "metal", "levels": [0, 1], "when": "back"},
+  {"shape": "box", "size": ["cw_", 0.2, "min(0.42, d - 0.08)"], "at": ["(i - (cases - 1) / 2) * (w / cases)", "h + 0.0065", 0.02], "round": 0.03, "count": "cases", "material": ["lacquer_terracotta", "pack_navy", "pack_teal", "lacquer_graphite", "pack_mustard", "leather_brown"], "levels": [0, 2], "when": "case"},
+  {"shape": "prism", "size": [0.008], "points": [["0 - ((cw_) + 0.003) / 2", "-(0) - ((min(0.42, d - 0.08)) + 0.003) / 2", 0.03], ["0 + ((cw_) + 0.003) / 2", "-(0) - ((min(0.42, d - 0.08)) + 0.003) / 2", 0.03], ["0 + ((cw_) + 0.003) / 2", "-(0) + ((min(0.42, d - 0.08)) + 0.003) / 2", 0.03], ["0 - ((cw_) + 0.003) / 2", "-(0) + ((min(0.42, d - 0.08)) + 0.003) / 2", 0.03]], "at": ["(i - (cases - 1) / 2) * (w / cases)", "(h + 0.0065) + ((0.2) * 0.5) + (0.008) / 2", 0.02], "turn": [-90, 0, 0], "grain": "x", "count": "cases", "material": "plastic_black", "levels": [0, 1], "when": "case"},
+  {"shape": "tube", "path": [[-0.075, 0, 0], [-0.075, 0, 0.028], [0.075, 0, 0.028], [0.075, 0, 0]], "at": ["(i - (cases - 1) / 2) * (w / cases)", "(h + 0.0065) + ((0.2) * 0.5) + (0.004)", "((0.02) + ((min(0.42, d - 0.08)) / 2)) + (-0.002)"], "radius": 0.0075, "bend": 0.012, "count": "cases", "material": "plastic_black", "levels": [0, 1], "when": "case"},
+  {"shape": "box", "size": [0.035, 0.05, 0.006], "at": ["(i - (cases - 1) / 2) * (w / cases) + -1 * (cw_) * 0.32", "(h + 0.0065) + ((0.2) * 0.5 - 0.021)", "((0.02) + ((min(0.42, d - 0.08)) / 2)) + (0.0015)"], "round": 0.002, "count": "cases", "material": "steel_brushed", "levels": [0, 0], "when": "case"},
+  {"shape": "box", "size": [0.035, 0.05, 0.006], "at": ["(i - (cases - 1) / 2) * (w / cases) + 1 * (cw_) * 0.32", "(h + 0.0065) + ((0.2) * 0.5 - 0.021)", "((0.02) + ((min(0.42, d - 0.08)) / 2)) + (0.0015)"], "round": 0.002, "count": "cases", "material": "steel_brushed", "levels": [0, 0], "when": "case"},
+  {"shape": "box", "size": ["(cw_) - 0.07", 0.006, 0.014], "at": ["(i - (cases - 1) / 2) * (w / cases)", "(h + 0.0065) + (0.2) + (-0.003)", "0.02 + (min(0.42, d - 0.08)) * -0.3"], "round": 0.0025, "count": "cases", "material": ["lacquer_terracotta", "pack_navy", "pack_teal", "lacquer_graphite", "pack_mustard", "leather_brown"], "levels": [0, 0], "when": "case"},
+  {"shape": "box", "size": ["(cw_) - 0.07", 0.006, 0.014], "at": ["(i - (cases - 1) / 2) * (w / cases)", "(h + 0.0065) + (0.2) + (-0.003)", "0.02 + (min(0.42, d - 0.08)) * -0.1"], "round": 0.0025, "count": "cases", "material": ["lacquer_terracotta", "pack_navy", "pack_teal", "lacquer_graphite", "pack_mustard", "leather_brown"], "levels": [0, 0], "when": "case"},
+  {"shape": "box", "size": ["(cw_) - 0.07", 0.006, 0.014], "at": ["(i - (cases - 1) / 2) * (w / cases)", "(h + 0.0065) + (0.2) + (-0.003)", "0.02 + (min(0.42, d - 0.08)) * 0.1"], "round": 0.0025, "count": "cases", "material": ["lacquer_terracotta", "pack_navy", "pack_teal", "lacquer_graphite", "pack_mustard", "leather_brown"], "levels": [0, 0], "when": "case"},
+  {"shape": "box", "size": ["(cw_) - 0.07", 0.006, 0.014], "at": ["(i - (cases - 1) / 2) * (w / cases)", "(h + 0.0065) + (0.2) + (-0.003)", "0.02 + (min(0.42, d - 0.08)) * 0.3"], "round": 0.0025, "count": "cases", "material": ["lacquer_terracotta", "pack_navy", "pack_teal", "lacquer_graphite", "pack_mustard", "leather_brown"], "levels": [0, 0], "when": "case"}
+ ],
+ "anchors": [
+  {"id": "top", "kind": "surface", "at": [0, "h", 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "cases_", "name": {"pt": "Malas", "en": "Suitcases"}, "is": "cases", "unit": "count"}
+ ]
+}

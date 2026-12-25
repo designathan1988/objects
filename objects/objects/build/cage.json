@@ -1,0 +1,53 @@
+{
+ "id": "cage",
+ "name": {"pt": "Gaiola", "en": "Mesh container"},
+ "group": "build.lot_special",
+ "place": "ground",
+ "source": "Medidas de mercado: contentor aramado dobrável de 0,80 x 0,60 a 1,20 x 1,00 m por 0,60 a 1,00 m, arame de 5 a 6 mm em malha de 5 x 10 cm, meia porta na frente, pés de chapa que empilham até 4, 500 a 1.500 kg",
+ "box": ["w", "h * stack", "d"],
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.8, "max": 1.6, "step": 0.001, "default": 1.2, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.6, "max": 1.2, "step": 0.001, "default": 1.0, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura de cada uma", "en": "Height of each"}, "type": "length", "unit": "m", "min": 0.6, "max": 1.3, "step": 0.001, "default": 1.0, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "stack", "name": {"pt": "Empilhadas", "en": "Stacked"}, "type": "count", "unit": "count", "min": 1, "max": 3, "step": 1, "default": 1},
+  {"id": "load", "name": {"pt": "Dentro", "en": "Inside"}, "type": "choice", "default": "none", "options": [{"id": "none", "name": {"pt": "Vazia", "en": "Empty"}}, {"id": "parts", "name": {"pt": "Caixas de peças", "en": "Boxes of parts"}}, {"id": "logs", "name": {"pt": "Lenha", "en": "Firewood"}}]},
+  {"id": "metal", "name": {"pt": "Arame e quadro", "en": "Wire and frame"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised"}
+ ],
+ "let": [
+  {"id": "nh", "is": "max(4, min(9, round((h - 0.19) / 0.1)))"},
+  {"id": "gate", "is": "0.14 + (h - 0.19) * 0.5"},
+  {"id": "nd_", "is": "floor(nh / 2)"},
+  {"id": "nw", "is": "max(6, min(18, round((w - 0.1) / 0.07)))"},
+  {"id": "nz", "is": "max(5, min(15, round((d - 0.1) / 0.07)))"},
+  {"id": "nl", "is": "max(4, round((w - 0.1) / 0.115))"},
+  {"id": "nr", "is": "max(1, min(floor(60 / nl), floor((h - 0.3) / 0.105)))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": [0.045, "h", 0.045], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.0225)", "h * floor(i / 4)", "(i % 4 < 2 ? -1 : 1) * (d / 2 - 0.0225)"], "count": "stack * 4", "round": 0.002, "grain": "y", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.09", 0.03, 0.03], "at": [0, "h * floor(i / 4) + (i % 4 < 2 ? 0.11 : h - 0.05)", "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.02)"], "count": "stack * 4", "hide": ["left", "right"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.03, 0.03, "d - 0.09"], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.02)", "h * floor(i / 4) + (i % 4 < 2 ? 0.11 : h - 0.05)", 0], "count": "stack * 4", "hide": ["front", "back"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.12, 0.11, 0.05], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.12)", "h * floor(i / 4) + 0.004", "(i % 4 < 2 ? -1 : 1) * (d / 2 - 0.025)"], "count": "stack * 4", "round": 0.002, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.06", 0.012, "d - 0.06"], "at": [0, "h * i + 0.125", 0], "count": "stack", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [["-w / 2 + 0.03", 0, 0], ["w / 2 - 0.03", 0, 0]], "at": [0, "h * floor(i / (2 * nh)) + 0.14 + (h - 0.19) * (floor(i / 2) % nh + 0.5) / nh", "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.02)"], "radius": 0.0028, "section": "square", "count": "stack * nh * 2", "when": "i % 2 == 0 || floor(i / 2) % nh < nd_", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [[0, 0, "-d / 2 + 0.03"], [0, 0, "d / 2 - 0.03"]], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.02)", "h * floor(i / (2 * nh)) + 0.14 + (h - 0.19) * (floor(i / 2) % nh + 0.5) / nh", 0], "radius": 0.0028, "section": "square", "count": "stack * nh * 2", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [[0, 0.13, 0], [0, "i % 2 == 0 ? h - 0.04 : gate", 0]], "at": ["-w / 2 + 0.045 + (w - 0.09) * (floor(i / 2) % nw + 0.5) / nw", "h * floor(i / (2 * nw))", "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.0255)"], "radius": 0.0028, "section": "square", "count": "stack * nw * 2", "material": "metal", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, 0.13, 0], [0, "h - 0.04", 0]], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.0255)", "h * floor(i / (2 * nz))", "-d / 2 + 0.045 + (d - 0.09) * (floor(i / 2) % nz + 0.5) / nz"], "radius": 0.0028, "section": "square", "count": "stack * nz * 2", "material": "metal", "levels": [0, 0]},
+  {"shape": "tube", "path": [["-w / 2 + 0.05", "gate", 0], ["-w / 2 + 0.05", "h - 0.06", 0], ["w / 2 - 0.05", "h - 0.06", 0], ["w / 2 - 0.05", "gate", 0], ["-w / 2 + 0.05", "gate", 0]], "at": [0, "h * i", "d / 2 - 0.014"], "radius": 0.007, "section": "square", "count": "stack", "moves": "gate", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [[0, "gate", 0], [0, "h - 0.06", 0]], "at": ["-w / 2 + 0.05 + (w - 0.1) * (i % nw + 0.5) / nw", "h * floor(i / nw)", "d / 2 - 0.014"], "radius": 0.0028, "section": "square", "count": "stack * nw", "moves": "gate", "material": "metal", "levels": [0, 0]},
+  {"shape": "tube", "path": [["-w / 2 + 0.05", 0, 0], ["w / 2 - 0.05", 0, 0]], "at": [0, "h * floor(i / 3) + gate + (h - 0.06 - gate) * (i % 3 + 1) / 4", "d / 2 - 0.0085"], "radius": 0.0028, "section": "square", "count": "stack * 3", "moves": "gate", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.03, 0.06, 0.012], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.09)", "h * floor(i / 2) + h - 0.1", "d / 2 - 0.003"], "count": "stack * 2", "round": 0.002, "moves": "gate", "material": "safety_yellow", "levels": [0, 1]},
+  {"shape": "tube", "path": [["-w / 2 + 0.02", 0, "-d / 2 + 0.02"], ["w / 2 - 0.02", 0, "-d / 2 + 0.02"], ["w / 2 - 0.02", 0, "d / 2 - 0.02"], ["-w / 2 + 0.02", 0, "d / 2 - 0.02"], ["-w / 2 + 0.02", 0, "-d / 2 + 0.02"]], "at": [0, "h * floor(i / 4) + 0.14 + (h - 0.19) * (i % 4 + 0.5) / 4", 0], "radius": 0.004, "section": "square", "count": "stack * 4", "material": "metal", "levels": [2, 2]},
+  {"shape": "box", "size": ["w / 3 - 0.05", "0.2 + 0.18 * rand(i)", "d / 2 - 0.07"], "at": ["(i % 3 - 1) * (w / 3 - 0.03)", "h * floor(i / 6) + 0.139", "(floor(i / 3) % 2 - 0.5) * (d / 2 - 0.045)"], "count": "load == 1 ? stack * 6 : 0", "round": 0.006, "pick": "floor(rand(i + 9) * 3.99)", "material": ["plastic_blue", "cardboard", "plastic_red", "plastic_grey"], "levels": [0, 2]},
+  {"shape": "cyl", "let": [{"id": "rl_", "is": "0.044 + 0.012 * rand(i + 4)"}], "size": ["rl_", "d - 0.14", "rl_"], "at": ["-w / 2 + 0.05 + (w - 0.1) * (i % nl + 0.5 + 0.25 * ((floor(i / nl) % 2) - 0.5)) / nl", "h * floor(i / (nl * nr)) + 0.142 + rl_ + 0.105 * (floor(i / nl) % nr) - (d - 0.14) / 2", "0.02 * (rand(i) - 0.5)"], "count": "load == 2 ? stack * nl * nr : 0", "turn": [90, 0, 0], "material": "bark", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.12", "0.105 * nr", "d - 0.12"], "at": [0, "h * i + 0.139", 0], "count": "load == 2 ? stack : 0", "material": "bark", "levels": [1, 2]}
+ ],
+ "moving": [
+  {"id": "gate", "name": {"pt": "Meia porta", "en": "Half gate"}, "kind": "hinge", "axis": [1, 0, 0], "each": "stack", "at": [0, "h * i + gate", "d / 2 - 0.006"], "open": 172, "seconds": 1}
+ ],
+ "anchors": [
+  {"id": "reach", "kind": "hand", "at": [0, "h * 0.7", "d / 2"], "face": 180}
+ ],
+ "facts": [
+  {"id": "volume", "name": {"pt": "Volume (litros)", "en": "Volume (litres)"}, "is": "stack * round((w - 0.1) * (d - 0.1) * (h - 0.19) * 1000)", "unit": "count"}
+ ]
+}

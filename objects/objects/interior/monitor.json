@@ -1,0 +1,79 @@
+{
+ "id": "monitor",
+ "name": {"pt": "Monitor", "en": "Monitor"},
+ "group": "interior.electronics",
+ "place": "surface",
+ "source": "Medidas de mercado: 24 polegadas: 54 x 31 cm; 27: 61 x 35 cm; 34 em 21:9: 81 x 35 cm; base de 20 a 25 cm, ajuste de altura de 10 a 13 cm, furação de 10 x 10 cm atrás",
+ "box": ["sw", "y0 + sh", "d"],
+ "clear": {"front": 0.5},
+ "mount": 0.75,
+ "loose": true,
+ "params": [
+  {"id": "sw", "name": {"pt": "Largura da tela", "en": "Screen width"}, "type": "length", "unit": "m", "min": 0.44, "max": 1.2, "step": 0.001, "default": 0.61, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.36, "max": 0.7, "step": 0.001, "default": 0.5, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.2, "max": 0.32, "step": 0.001, "default": 0.23, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "ratio_", "name": {"pt": "Formato da tela", "en": "Screen shape"}, "type": "choice", "default": "wide", "options": [{"id": "wide", "name": {"pt": "16:9", "en": "16:9"}}, {"id": "ultra", "name": {"pt": "21:9", "en": "21:9"}}, {"id": "old", "name": {"pt": "4:3", "en": "4:3"}}]},
+  {"id": "foot_", "name": {"pt": "Base", "en": "Stand"}, "type": "choice", "default": "disc", "options": [{"id": "disc", "name": {"pt": "Disco", "en": "Disc"}}, {"id": "vee", "name": {"pt": "Em V", "en": "V foot"}}, {"id": "arm", "name": {"pt": "Braço na mesa", "en": "Desk arm"}}]},
+  {"id": "lit", "name": {"pt": "Ligado", "en": "Switched on"}, "type": "switch", "default": true},
+  {"id": "look", "name": {"pt": "Na tela", "en": "On the screen"}, "type": "choice", "default": "work", "options": [{"id": "work", "name": {"pt": "Painel", "en": "Dashboard"}}, {"id": "photo", "name": {"pt": "Paisagem", "en": "Landscape"}}, {"id": "code", "name": {"pt": "Texto", "en": "Text"}}], "when": "lit"},
+  {"id": "shell", "name": {"pt": "Corpo", "en": "Body"}, "type": "material", "kinds": ["plastic", "paint", "metal"], "default": "plastic_black"},
+  {"id": "trim", "name": {"pt": "Detalhes", "en": "Trim"}, "type": "material", "kinds": ["metal", "paint", "plastic"], "default": "steel_brushed"}
+ ],
+ "let": [
+  {"id": "sh", "is": "sw * (ratio_ == 0 ? 0.565 : ratio_ == 1 ? 0.425 : 0.76)"},
+  {"id": "y0", "is": "max(h - sh, 0.06)"},
+  {"id": "yp", "is": "y0 + sh / 2"},
+  {"id": "inner", "is": "min(0.15, yp - 0.03)"},
+  {"id": "zs", "is": "foot_ == 2 ? d / 2 - 0.004 : 0.04"}
+ ],
+ "parts": [
+  {"shape": "cyl", "size": ["d / 2", 0.009, "d / 2"], "at": [0, 0, 0], "round": 0.002, "material": "trim", "levels": [0, 2], "when": "foot_ == 0"},
+  {"shape": "cyl", "size": [0.0145, "yp - 0.03", 0.0145], "at": [0, 0.0085, "zs - 0.066"], "material": "trim", "levels": [0, 2], "when": "foot_ == 0"},
+  {"shape": "cyl", "size": [0.0115, "inner", 0.0115], "at": [0, "yp - inner", "zs - 0.066"], "moves": "lift", "material": "steel", "levels": [0, 1], "when": "foot_ == 0"},
+  {"shape": "tube", "path": [["(i == 0 ? -1 : 1) * min(0.26, sw * 0.36)", 0.0065, "d / 2 - 0.006"], ["(i == 0 ? -1 : 1) * 0.012", 0.0065, "zs - 0.062"]], "at": [0, 0, 0], "radius": 0.011, "count": 2, "section": "flat", "thick": 0.012, "material": "trim", "levels": [0, 2], "when": "foot_ == 1"},
+  {"shape": "box", "size": [0.05, 0.012, "zs - 0.058 + d / 2"], "at": [0, 0.0005, "(zs - 0.058 - d / 2) / 2"], "round": 0.003, "material": "trim", "levels": [0, 2], "when": "foot_ == 1"},
+  {"shape": "box", "size": [0.06, "yp - 0.03", 0.014], "at": [0, 0.004, "zs - 0.066"], "round": 0.003, "material": "trim", "levels": [0, 2], "when": "foot_ == 1"},
+  {"shape": "box", "size": [0.046, "inner", 0.007], "at": [0, "yp - inner", "zs - 0.066"], "moves": "lift", "material": "steel", "levels": [0, 1], "when": "foot_ == 1"},
+  {"shape": "box", "size": [0.075, 0.012, 0.06], "at": [0, 0, "-d / 2 + 0.03"], "round": 0.003, "material": "trim", "levels": [0, 2], "when": "foot_ == 2"},
+  {"shape": "cyl", "size": [0.016, "yp + 0.13", 0.016], "at": [0, 0.011, "-d / 2 + 0.03"], "round": 0.003, "material": "trim", "levels": [0, 2], "when": "foot_ == 2"},
+  {"shape": "box", "size": [0.036, 0.034, "zs + d / 2 - 0.092"], "at": [0, "yp - 0.017", "(zs - 0.048 - d / 2 + 0.044) / 2"], "round": 0.008, "material": "trim", "levels": [0, 1], "moves": "lift", "when": "foot_ == 2"},
+  {"shape": "cyl", "size": [0.024, 0.045, 0.024], "at": [0, "yp - 0.0225", "-d / 2 + 0.03"], "round": 0.003, "material": "shell", "levels": [0, 1], "moves": "lift", "when": "foot_ == 2"},
+  {"shape": "box", "size": [0.05, 0.05, 0.024], "at": [0, "yp - 0.03", "zs - 0.058"], "when": "foot_ < 2", "round": 0.003, "moves": "lift", "material": "trim", "levels": [0, 0]},
+  {"shape": "box", "size": ["sw", "sh", 0.018], "at": [0, "(y0)", "((-0.0025) + (-(0.018) / 2)) + (zs)"], "round": 0.004, "material": "shell", "levels": [0, 2], "moves": "lift"},
+  {"shape": "box", "size": ["(sw) * 0.5", "(sh) * 0.5", 0.018], "at": [0, "((sh) * 0.22) + (y0)", "((-(0.018) - 0.011)) + (zs)"], "round": 0.006, "material": "shell", "levels": [0, 0], "moves": "lift"},
+  {"shape": "box", "size": ["(sw) - 0.012", "(sh) - 0.012 - 0", 0.003], "at": [0, "((0.006)) + (y0)", "((-0.0015)) + (zs)"], "hide": ["left", "right", "top", "bottom", "back"], "material": "screen_dark", "levels": [0, 2], "moves": "lift"},
+  {"shape": "box", "size": ["(sw - 0.02) * 0.98", "(sh - 0.02) * 0.07", 0.0006], "at": ["((sw - 0.02) * (0))", "((sh / 2) + ((sh - 0.02) * (0.445)) + (-(sh - 0.02) * (0.07) / 2)) + (y0)", "((0.0003)) + (zs)"], "hide": ["back", "left", "right", "top", "bottom"], "when": "(lit) && (look == 0)", "material": "screen_blue", "levels": [0, 2], "moves": "lift"},
+  {"shape": "box", "size": ["(sw - 0.02) * 0.16", "(sh - 0.02) * 0.86", 0.0006], "at": ["((sw - 0.02) * (-0.41))", "((sh / 2) + ((sh - 0.02) * (-0.035)) + (-(sh - 0.02) * (0.86) / 2)) + (y0)", "((0.0003)) + (zs)"], "hide": ["back", "left", "right", "top", "bottom"], "when": "(lit) && (look == 0)", "material": "screen_deep", "levels": [0, 2], "moves": "lift"},
+  {"shape": "box", "size": ["(sw - 0.02) * 0.11", "(sh - 0.02) * 0.035", 0.0006], "at": ["((sw - 0.02) * (-0.41))", "((sh / 2) + ((sh - 0.02) * (0.33 - 0.11 * i)) + (-(sh - 0.02) * (0.035) / 2)) + (y0)", "((0.0007)) + (zs)"], "hide": ["back", "left", "right", "top", "bottom"], "when": "(lit) && (look == 0)", "count": 5, "material": ["screen_white", "screen_blue", "screen_white", "screen_white", "screen_white"], "levels": [0, 0], "moves": "lift"},
+  {"shape": "box", "size": ["(sw - 0.02) * 0.24", "(sh - 0.02) * 0.17", 0.0006], "at": ["((sw - 0.02) * (-0.19 + 0.27 * i))", "((sh / 2) + ((sh - 0.02) * (0.29)) + (-(sh - 0.02) * (0.17) / 2)) + (y0)", "((0.0003)) + (zs)"], "hide": ["back", "left", "right", "top", "bottom"], "when": "(lit) && (look == 0)", "count": 3, "material": ["screen_green", "screen_orange", "screen_blue"], "levels": [0, 2], "moves": "lift"},
+  {"shape": "box", "size": ["(sw - 0.02) * 0.12", "(sh - 0.02) * 0.05", 0.0006], "at": ["((sw - 0.02) * (-0.225 + 0.27 * i))", "((sh / 2) + ((sh - 0.02) * (0.31)) + (-(sh - 0.02) * (0.05) / 2)) + (y0)", "((0.0007)) + (zs)"], "hide": ["back", "left", "right", "top", "bottom"], "when": "(lit) && (look == 0)", "count": 3, "material": "screen_white", "levels": [0, 0], "moves": "lift"},
+  {"shape": "box", "size": ["(sw - 0.02) * 0.034", "(sh - 0.02) * (0.08 + 0.34 * rand(i + 11))", 0.0006], "at": ["((sw - 0.02) * (-0.285 + 0.045 * i))", "((sh / 2) + (-(sh - 0.02) * 0.42)) + (y0)", "((0.0004)) + (zs)"], "count": 9, "when": "(lit) && (look == 0)", "hide": ["back", "left", "right", "top", "bottom"], "material": ["screen_blue", "screen_blue", "screen_orange"], "levels": [0, 1], "moves": "lift"},
+  {"shape": "box", "size": ["(sw - 0.02) * (0.14 + 0.18 * rand(i + 40))", "(sh - 0.02) * 0.026", 0.0006], "at": ["((sw - 0.02) * (0.15 + 0.07 + 0.09 * rand(i + 40)))", "((sh / 2) + ((sh - 0.02) * (0.13 - 0.075 * i))) + (y0)", "((0.0004)) + (zs)"], "count": 7, "when": "(lit) && (look == 0)", "hide": ["back", "left", "right", "top", "bottom"], "material": "screen_white", "levels": [0, 1], "moves": "lift"},
+  {"shape": "box", "size": ["(sw - 0.02) * 0.4", "(sh - 0.02) * 0.2", 0.0006], "at": ["((sw - 0.02) * (-0.13))", "((sh / 2) + ((sh - 0.02) * (-0.27)) + (-(sh - 0.02) * (0.2) / 2)) + (y0)", "((0.0003)) + (zs)"], "hide": ["back", "left", "right", "top", "bottom"], "when": "(lit) && (look == 0)", "material": "screen_blue", "levels": [2, 2], "moves": "lift"},
+  {"shape": "box", "size": ["(sw - 0.02) * 0.985", "(sh - 0.02) * 0.975", 0.0006], "at": ["((sw - 0.02) * (0))", "((sh / 2) + ((sh - 0.02) * (0)) + (-(sh - 0.02) * (0.975) / 2)) + (y0)", "((0.0003)) + (zs)"], "hide": ["back", "left", "right", "top", "bottom"], "when": "(lit) && (look == 1)", "material": "screen_sky", "levels": [0, 2], "moves": "lift"},
+  {"shape": "cyl", "size": ["(sh - 0.02) * 0.1", 0.0006, "(sh - 0.02) * 0.1"], "at": ["((sw - 0.02) * 0.2)", "(((sh / 2) + ((sh - 0.02) * 0.2)) + (-(0.0006) / 2)) + (y0)", "(((0.0004)) + ((0.0006) / 2)) + (zs)"], "turn": [90, 0, 0], "when": "(lit) && (look == 1)", "material": "screen_sun", "levels": [0, 0], "moves": "lift"},
+  {"shape": "prism", "size": [0.0006], "points": [["(sw - 0.02) * -0.4925", "(sh - 0.02) * -0.4875"], ["(sw - 0.02) * 0.4925", "(sh - 0.02) * -0.4875"], ["(sw - 0.02) * 0.4925", "(sh - 0.02) * 0.02"], ["(sw - 0.02) * 0.3", "(sh - 0.02) * -0.12"], ["(sw - 0.02) * 0.06", "(sh - 0.02) * 0.16"], ["(sw - 0.02) * -0.12", "(sh - 0.02) * -0.02"], ["(sw - 0.02) * -0.3", "(sh - 0.02) * 0.1"], ["(sw - 0.02) * -0.4925", "(sh - 0.02) * -0.06"]], "at": [0, "(sh / 2) + (y0)", "((0.0012)) + (zs)"], "when": "(lit) && (look == 1)", "material": "screen_hill", "levels": [0, 2], "moves": "lift"},
+  {"shape": "prism", "size": [0.0006], "points": [["(sw - 0.02) * -0.4925", "(sh - 0.02) * -0.4875"], ["(sw - 0.02) * 0.4925", "(sh - 0.02) * -0.4875"], ["(sw - 0.02) * 0.4925", "(sh - 0.02) * -0.3"], ["(sw - 0.02) * 0.2", "(sh - 0.02) * -0.16"], ["(sw - 0.02) * -0.15", "(sh - 0.02) * -0.32"], ["(sw - 0.02) * -0.4925", "(sh - 0.02) * -0.2"]], "at": [0, "(sh / 2) + (y0)", "((0.0018)) + (zs)"], "when": "(lit) && (look == 1)", "material": "screen_grass", "levels": [0, 2], "moves": "lift"},
+  {"shape": "box", "size": ["(sw - 0.02) * 0.4", "(sh - 0.02) * 0.075", 0.0006], "at": ["((sw - 0.02) * (0))", "((sh / 2) + ((sh - 0.02) * (-0.43)) + (-(sh - 0.02) * (0.075) / 2)) + (y0)", "((0.0022)) + (zs)"], "hide": ["back", "left", "right", "top", "bottom"], "when": "(lit) && (look == 1)", "material": "screen_deep", "levels": [0, 0], "moves": "lift"},
+  {"shape": "box", "size": ["(sw - 0.02) * 0.036", "(sh - 0.02) * 0.05", 0.0006], "at": ["((sw - 0.02) * ((i - 3) * 0.052))", "((sh / 2) + ((sh - 0.02) * (-0.43)) + (-(sh - 0.02) * (0.05) / 2)) + (y0)", "((0.0026)) + (zs)"], "hide": ["back", "left", "right", "top", "bottom"], "when": "(lit) && (look == 1)", "count": 7, "material": ["screen_white", "screen_orange", "screen_green", "screen_blue", "screen_red"], "levels": [0, 0], "moves": "lift"},
+  {"shape": "box", "size": ["(sw - 0.02) * 0.11", "(sh - 0.02) * 0.98", 0.0006], "at": ["((sw - 0.02) * (-0.43))", "((sh / 2) + ((sh - 0.02) * (0)) + (-(sh - 0.02) * (0.98) / 2)) + (y0)", "((0.0003)) + (zs)"], "hide": ["back", "left", "right", "top", "bottom"], "when": "(lit) && (look == 2)", "material": "screen_deep", "levels": [0, 2], "moves": "lift"},
+  {"shape": "box", "size": ["(sw - 0.02) * 0.07", "(sh - 0.02) * 0.022", 0.0006], "at": ["((sw - 0.02) * (-0.43))", "((sh / 2) + ((sh - 0.02) * (0.42 - 0.075 * i)) + (-(sh - 0.02) * (0.022) / 2)) + (y0)", "((0.0007)) + (zs)"], "hide": ["back", "left", "right", "top", "bottom"], "when": "(lit) && (look == 2)", "count": 9, "material": "screen_white", "levels": [0, 0], "moves": "lift"},
+  {"shape": "box", "size": ["(sw - 0.02) * (0.1 + 0.4 * rand(i * 3 + 1))", "(sh - 0.02) * 0.024", 0.0006], "at": ["(-(sw - 0.02) * 0.34) + ((sw - 0.02) * 0.05 * floor(3.9 * rand(i * 3 + 2))) + ((sw - 0.02) * (0.1 + 0.4 * rand(i * 3 + 1)) / 2)", "((sh / 2) + ((sh - 0.02) * (0.43 - 0.052 * i))) + (y0)", "((0.0004)) + (zs)"], "count": 17, "pick": "floor(rand(i * 3) * 5)", "when": "((lit) && rand(i * 3 + 7) < 0.86) && (look == 2)", "hide": ["back", "left", "right", "top", "bottom"], "material": ["screen_green", "screen_white", "screen_orange", "screen_blue", "screen_white"], "levels": [0, 1], "moves": "lift"},
+  {"shape": "box", "size": ["(sw - 0.02) * 0.36", "(sh - 0.02) * 0.5", 0.0006], "at": ["((sw - 0.02) * (-0.12))", "((sh / 2) + ((sh - 0.02) * (0.05)) + (-(sh - 0.02) * (0.5) / 2)) + (y0)", "((0.0003)) + (zs)"], "hide": ["back", "left", "right", "top", "bottom"], "when": "(lit) && (look == 2)", "material": "screen_deep", "levels": [2, 2], "moves": "lift"},
+  {"shape": "box", "size": [0.1, 0.1, 0.012], "at": [0, "(sh / 2 - 0.05) + (y0)", "(-0.042) + (zs)"], "round": 0.002, "material": "trim", "levels": [0, 0], "moves": "lift"},
+  {"shape": "box", "size": [0.05, 0.0016, 0.0008], "at": [0, "(0.003) + (y0)", "(0.0001) + (zs)"], "hide": ["back"], "material": "trim", "levels": [0, 0], "moves": "lift"},
+  {"shape": "cyl", "size": [0.0018, 0.001, 0.0018], "at": ["sw / 2 - 0.02", "(0.0025) + (y0)", "(zs)"], "turn": [90, 0, 0], "when": "lit", "material": "led_blue", "levels": [0, 0], "moves": "lift"},
+  {"shape": "box", "size": [0.0035, 0.004, 0.003], "at": ["sw * 0.36 + 0.014 * i", "(-0.0022) + (y0)", "(-0.011) + (zs)"], "count": 4, "material": "shell", "levels": [0, 0], "moves": "lift"},
+  {"shape": "box", "size": [0.05, 0.004, 0.001], "at": ["(i % 4 - 1.5) * 0.06", "(sh * 0.86 - 0.01 * floor(i / 4)) + (y0)", "(-0.0208) + (zs)"], "count": 12, "hide": ["front"], "material": "shadow_gap", "levels": [0, 0], "moves": "lift"},
+  {"shape": "box", "size": [0.018, 0.008, 0.001], "at": ["-0.09 + 0.026 * i", "(sh * 0.24) + (y0)", "(-0.0388) + (zs)"], "count": 4, "hide": ["front"], "material": "shadow_gap", "levels": [0, 0], "moves": "lift"}
+ ],
+ "moving": [
+  {"id": "lift", "name": {"pt": "Altura da tela", "en": "Screen height"}, "kind": "slide", "axis": [0, 1, 0], "open": 0.1, "seconds": 0.8, "say": {"pt": ["Subir", "Descer"], "en": ["Up", "Down"]}}
+ ],
+ "anchors": [
+  {"id": "plug", "kind": "power", "at": [0, 0.05, "-d / 2"], "face": 0}
+ ],
+ "facts": [
+  {"id": "diagonal", "name": {"pt": "Diagonal da tela", "en": "Screen diagonal"}, "is": "sqrt((sw - 0.02) * (sw - 0.02) + (sh - 0.02) * (sh - 0.02)) / 0.0254", "unit": "pol"}
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "id": "choir_chair",
+ "name": {"pt": "Cadeira de coro", "en": "Choir chair"},
+ "group": "interior.worship",
+ "place": "floor",
+ "source": "Medidas de mercado: cadeira de coro empilhável com assento a 45-46 cm do piso, 48 a 52 cm de largura e fundo, 85 a 95 cm de altura, porta-hinário sob o assento, gancho lateral para unir a fila",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 0.4},
+ "over": "hook ? 0.035 : 0.02",
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.44, "max": 0.62, "step": 0.001, "default": 0.5, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.46, "max": 0.6, "step": 0.001, "default": 0.52, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.8, "max": 1.1, "step": 0.001, "default": 0.88, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "back", "name": {"pt": "Encosto", "en": "Back"}, "type": "choice", "default": "pad", "options": [{"id": "pad", "name": {"pt": "Estofado", "en": "Upholstered"}}, {"id": "slats", "name": {"pt": "Travessas curvas", "en": "Ladder"}}, {"id": "cross", "name": {"pt": "Arco com cruz", "en": "Arch with a cross"}}]},
+  {"id": "arms", "name": {"pt": "Braços", "en": "Arms"}, "type": "switch", "default": false},
+  {"id": "rack", "name": {"pt": "Porta-hinário", "en": "Hymn book shelf"}, "type": "switch", "default": true},
+  {"id": "hook", "name": {"pt": "Ganchos de união", "en": "Linking hooks"}, "type": "switch", "default": true},
+  {"id": "wood", "name": {"pt": "Madeira", "en": "Wood"}, "type": "material", "kinds": ["wood", "paint"], "default": "beech"},
+  {"id": "cloth", "name": {"pt": "Tecido", "en": "Fabric"}, "type": "material", "kinds": ["fabric", "leather"], "default": "cloth_wine"}
+ ],
+ "let": [
+  {"id": "xl", "is": "w / 2 - 0.028"},
+  {"id": "lc", "is": "atan2(0.05, h - 0.43)"},
+  {"id": "rise_", "is": "(h - 0.44) / cos(lc)"},
+  {"id": "rungs", "is": "max(3, round((rise_ - 0.06) / 0.12))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": [0.034, 0.415, 0.034], "at": ["(i == 0 ? -1 : 1) * xl", 0.003, "d / 2 - 0.03"], "count": 2, "taper": 0.75, "grain": "y", "material": "wood", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, 0.003, "-d / 2 + 0.045"], [0, 0.42, "-d / 2 + 0.07"], [0, "h - 0.01", "-d / 2 + 0.02"]], "at": ["(i == 0 ? -1 : 1) * xl", 0, 0], "radius": 0.0165, "section": "square", "count": 2, "bend": 0.3, "material": "wood", "levels": [0, 2], "today": "skip"},
+  {"shape": "cyl", "size": [0.013, 0.004, 0.013], "at": ["(i % 2 == 0 ? -1 : 1) * xl", 0, "i < 2 ? d / 2 - 0.03 : -d / 2 + 0.045"], "count": 4, "material": "plastic_black", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "size": ["2 * xl - 0.03", 0.05, 0.02], "at": [0, 0.365, "i == 0 ? d / 2 - 0.03 : -d / 2 + 0.07"], "count": 2, "hide": ["left", "right"], "round": 0.002, "grain": "x", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": [0.02, 0.05, "d - 0.13"], "at": ["(i == 0 ? -1 : 1) * xl", 0.365, 0.02], "count": 2, "hide": ["front", "back"], "round": 0.002, "grain": "z", "material": "wood", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, 0, 0], [0, 0, "d - 0.09"]], "at": ["(i == 0 ? -1 : 1) * xl", 0.13, "-d / 2 + 0.05"], "radius": 0.009, "section": "square", "count": 2, "material": "wood", "levels": [0, 1], "today": "skip"},
+  {"shape": "box", "size": ["w - 0.03", 0.012, "d - 0.09"], "at": [0, 0.413, 0.025], "round": 0.003, "grain": "x", "material": "wood", "levels": [0, 1]},
+  {"shape": "puff", "size": ["w - 0.015", 0.06, "d - 0.075"], "at": [0, 0.418, 0.025], "round": 0.025, "crown": 0.012, "seam": 0.004, "material": "cloth", "levels": [0, 2]},
+  {"shape": "puff", "size": ["2 * xl + 0.034", "min(0.34, rise_ - 0.11)", 0.048], "at": [0, "(0.44) + ((rise_ - min(0.34, rise_ - 0.11) / 2 - 0.02) * cos(lc)) + ((0.026) * sin(lc)) + (-(min(0.34, rise_ - 0.11)) / 2)", "(-d / 2 + 0.072) + (-(rise_ - min(0.34, rise_ - 0.11) / 2 - 0.02) * sin(lc)) + ((0.026) * cos(lc))"], "turn": ["-(lc)", 0, 0], "round": 0.02, "crown": 0.008, "seam": 0.004, "material": "cloth", "levels": [0, 2], "when": "back == 0", "today": "skip"},
+  {"shape": "box", "size": ["2 * xl - 0.02", "min(0.3, rise_ - 0.15)", 0.01], "at": [0, "(0.44) + ((rise_ - min(0.34, rise_ - 0.11) / 2 - 0.02) * cos(lc)) + ((-0.004) * sin(lc)) + (-(min(0.3, rise_ - 0.15)) / 2)", "(-d / 2 + 0.072) + (-(rise_ - min(0.34, rise_ - 0.11) / 2 - 0.02) * sin(lc)) + ((-0.004) * cos(lc))"], "turn": ["-(lc)", 0, 0], "round": 0.002, "grain": "x", "material": "wood", "levels": [0, 1], "when": "back == 0", "today": "skip"},
+  {"shape": "box", "size": ["2 * xl - 0.032", 0.045, 0.02], "at": [0, "(0.44) + ((0.06) * cos(lc)) + ((0) * sin(lc)) + (-(0.045) / 2)", "(-d / 2 + 0.072) + (-(0.06) * sin(lc)) + ((0) * cos(lc))"], "turn": ["-(lc)", 0, 0], "hide": ["left", "right"], "grain": "x", "material": "wood", "levels": [0, 1], "when": "back == 0", "today": "skip"},
+  {"shape": "box", "size": ["2 * xl - 0.03", 0.058, 0.014], "at": [0, "(0.44) + ((0.09 + (rise_ - 0.13) * i / (rungs - 1)) * cos(lc)) + ((0.002) * sin(lc)) + (-(0.058) / 2)", "(-d / 2 + 0.072) + (-(0.09 + (rise_ - 0.13) * i / (rungs - 1)) * sin(lc)) + ((0.002) * cos(lc))"], "turn": ["-(lc)", 0, 0], "count": "rungs", "round": 0.004, "hide": ["left", "right"], "grain": "x", "material": "wood", "levels": [0, 2], "when": "back == 1", "today": "skip"},
+  {"shape": "box", "size": ["2 * xl + 0.034", 0.02, 0.026], "at": [0, "(0.44) + ((0.07) * cos(lc)) + ((0) * sin(lc)) + (-(0.02) / 2)", "(-d / 2 + 0.072) + (-(0.07) * sin(lc)) + ((0) * cos(lc))"], "turn": ["-(lc)", 0, 0], "hide": ["left", "right"], "material": "wood", "levels": [0, 1], "when": "back == 2", "today": "skip"},
+  {"shape": "prism", "size": [0.022], "points": [["-xl - 0.017", 0], ["-xl + 0.02", 0], ["-xl + 0.02", "rise_ - 0.18", 0, "-0.028"], [0, "rise_ - 0.045", 0, "-0.028"], ["xl - 0.02", "rise_ - 0.18"], ["xl - 0.02", 0], ["xl + 0.017", 0], ["xl + 0.017", "rise_ - 0.13", 0, 0.03], [0, "rise_", 0, 0.03], ["-xl - 0.017", "rise_ - 0.13"]], "at": [0, 0.44, "-d / 2 + 0.072"], "turn": ["-(lc)", 0, 0], "round": 0.003, "grain": "y", "material": "wood", "levels": [0, 2], "when": "back == 2", "today": "skip"},
+  {"shape": "box", "size": [0.03, "rise_ - 0.12", 0.014], "at": [0, "(0.44) + ((0.075 + (rise_ - 0.12) / 2) * cos(lc)) + ((0) * sin(lc)) + (-(rise_ - 0.12) / 2)", "(-d / 2 + 0.072) + (-(0.075 + (rise_ - 0.12) / 2) * sin(lc)) + ((0) * cos(lc))"], "turn": ["-(lc)", 0, 0], "hide": ["top", "bottom"], "grain": "y", "material": "wood", "levels": [0, 1], "when": "back == 2", "today": "skip"},
+  {"shape": "box", "size": ["2 * xl - 0.05", 0.03, 0.014], "at": [0, "(0.44) + ((rise_ * 0.66) * cos(lc)) + ((0) * sin(lc)) + (-(0.03) / 2)", "(-d / 2 + 0.072) + (-(rise_ * 0.66) * sin(lc)) + ((0) * cos(lc))"], "turn": ["-(lc)", 0, 0], "hide": ["left", "right"], "grain": "x", "material": "wood", "levels": [0, 1], "when": "back == 2", "today": "skip"},
+  {"shape": "tube", "path": [[0, 0.4, 0], [0, 0.64, 0.01], [0, 0.66, -0.05], [0, 0.655, "-d + 0.11"]], "at": ["(i == 0 ? -1 : 1) * (xl + 0.012)", 0, "d / 2 - 0.05"], "radius": 0.013, "count": 2, "bend": 0.05, "material": "wood", "levels": [0, 2], "when": "arms", "today": "skip"},
+  {"shape": "box", "size": [0.042, 0.014, "d * 0.5"], "at": ["(i == 0 ? -1 : 1) * (xl + 0.012)", 0.668, 0.0], "count": 2, "round": 0.006, "grain": "z", "material": "wood", "levels": [0, 1], "when": "arms"},
+  {"shape": "box", "size": ["2 * xl - 0.02", 0.01, "d - 0.17"], "at": [0, 0.2, -0.01], "round": 0.002, "grain": "x", "material": "wood", "levels": [0, 1], "when": "rack"},
+  {"shape": "tube", "path": [["-xl", 0, 0], ["xl", 0, 0]], "at": [0, 0.205, "i == 0 ? d / 2 - 0.095 : -d / 2 + 0.085"], "radius": 0.006, "section": "square", "count": 2, "material": "wood", "levels": [0, 0], "when": "rack", "today": "skip"},
+  {"shape": "box", "size": [0.13, 0.026, 0.19], "at": ["-0.09 + 0.01 * i", "0.2105 + 0.0265 * i", 0.01], "count": 2, "turn": [0, "5 * i", 0], "faces": {"right": "book_page"}, "round": 0.002, "material": ["book_wine", "book_navy"], "levels": [0, 0], "when": "rack", "today": "skip"},
+  {"shape": "box", "size": [0.2, 0.006, 0.28], "at": [0.1, 0.2105, -0.01], "turn": [0, -4, 0], "material": "paper_manila", "levels": [0, 0], "when": "rack", "today": "skip"},
+  {"shape": "tube", "let": [{"id": "s", "is": "(i == 0 ? -1 : 1)"}], "path": [["s * xl", 0.385, 0.05], ["s * (xl + 0.034)", 0.385, 0.05], ["s * (xl + 0.034)", 0.385, "0.05 - s * 0.03"]], "at": [0, 0, 0], "radius": 0.004, "count": "hook ? 2 : 0", "bend": 0.008, "material": "steel", "levels": [0, 0], "today": "skip"},
+  {"shape": "cyl", "size": [0.014, 0.42, 0.014], "at": ["(i % 2 == 0 ? -1 : 1) * xl", 0, "i < 2 ? d / 2 - 0.03 : -d / 2 + 0.045"], "count": 4, "material": "wood", "today": "only"},
+  {"shape": "box", "size": [0.03, "h - 0.42", 0.03], "at": ["(i == 0 ? -1 : 1) * xl", 0.42, "-d / 2 + 0.05"], "count": 2, "material": "wood", "today": "only"},
+  {"shape": "box", "size": ["w - 0.04", 0.3, 0.05], "at": [0, "h - 0.32", "-d / 2 + 0.05"], "round": 0.02, "material": "cloth", "today": "only"}
+ ],
+ "anchors": [
+  {"id": "seat", "kind": "sit", "at": [0, 0.47, 0.03], "face": 0}
+ ],
+ "today": {"kind": "choir_chair", "set": {"w": 0.5, "d": 0.52, "h": 0.88}}
+}

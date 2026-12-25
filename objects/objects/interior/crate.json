@@ -1,0 +1,61 @@
+{
+ "id": "crate",
+ "name": {"pt": "Caixote", "en": "Crate"},
+ "group": "interior.industry",
+ "place": "floor",
+ "source": "Medidas de mercado: caixote de pinus de 60 cm a 2,00 m por 50 cm a 1,20 m, tábuas de 10 a 14 cm por 18 a 25 mm, sarrafos de 7 cm, dois patins de 8 cm, tampa pregada ou de dobradiça",
+ "box": ["w", "h", "d"],
+ "over": 0.05,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.5, "max": 2.6, "step": 0.001, "default": 1.1, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.4, "max": 1.4, "step": 0.001, "default": 0.75, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.35, "max": 1.6, "step": 0.001, "default": 0.8, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "form", "name": {"pt": "Tipo", "en": "Kind"}, "type": "choice", "default": "closed", "options": [{"id": "closed", "name": {"pt": "Fechado, com travessas", "en": "Closed, braced"}}, {"id": "slats", "name": {"pt": "Engradado aberto", "en": "Open slats"}}]},
+  {"id": "full", "name": {"pt": "Com conteúdo", "en": "With contents"}, "type": "switch", "default": true},
+  {"id": "marks", "name": {"pt": "Marcas de transporte", "en": "Shipping marks"}, "type": "switch", "default": true, "when": "form == 0"},
+  {"id": "wood", "name": {"pt": "Madeira", "en": "Wood"}, "type": "material", "kinds": ["wood"], "default": "pine"}
+ ],
+ "let": [
+  {"id": "gapb", "is": "form == 0 ? 0.004 : 0.055"},
+  {"id": "nb", "is": "max(2, round((h - 0.13) / (0.115 + gapb)))"},
+  {"id": "bp", "is": "(h - 0.125 + gapb) / nb"},
+  {"id": "bh", "is": "bp - gapb"},
+  {"id": "nf", "is": "max(1, round(w / 1.15))"},
+  {"id": "nl", "is": "max(3, round(d / 0.125))"},
+  {"id": "dx", "is": "(w - 0.072) / nf - 0.072"},
+  {"id": "dy", "is": "h - 0.26"},
+  {"id": "an", "is": "atan2(dy - 0.055, dx - 0.055)"},
+  {"id": "dl", "is": "max(0.05, min((dx - 0.072 * sin(an)) / cos(an), (dy - 0.072 * cos(an)) / sin(an)))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": [0.09, 0.08, "d - 0.06"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.13)", 0, 0], "count": 2, "round": 0.004, "grain": "z", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.09", 0.02, "d - 0.09"], "at": [0, 0.08, 0], "grain": "x", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "fr", "is": "floor(i / nb)"}, {"id": "row", "is": "i % nb"}], "size": ["w - 0.05", "bh", 0.02], "at": [0, "0.1 + bp * row", "(fr == 0 ? 1 : -1) * (d / 2 - 0.035)"], "count": "2 * nb", "round": "nb > 8 ? 0 : 0.002", "grain": "x", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "fr", "is": "floor(i / nb)"}, {"id": "row", "is": "i % nb"}], "size": [0.02, "bh", "d - 0.09"], "at": ["(fr == 0 ? 1 : -1) * (w / 2 - 0.035)", "0.1 + bp * row", 0], "count": "2 * nb", "round": "nb > 8 ? 0 : 0.002", "grain": "z", "hide": ["front", "back"], "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.05", "h - 0.13", "d - 0.05"], "at": [0, 0.1, 0], "when": "form == 0", "hide": ["top", "bottom"], "material": "wood", "levels": [2, 2]},
+  {"shape": "box", "let": [{"id": "fr", "is": "floor(i / nb)"}, {"id": "row", "is": "i % nb"}], "size": ["fr < 2 ? w - 0.05 : 0.02", "bh", "fr < 2 ? 0.02 : d - 0.09"], "at": ["fr < 2 ? 0 : (fr == 2 ? 1 : -1) * (w / 2 - 0.035)", "0.1 + bp * row", "fr > 1 ? 0 : (fr == 0 ? 1 : -1) * (d / 2 - 0.035)"], "count": "4 * nb", "when": "form == 1", "hide": ["top", "bottom"], "material": "wood", "levels": [2, 2]},
+  {"shape": "box", "size": [0.07, "h - 0.12", 0.022], "at": ["-w / 2 + 0.036 + (w - 0.072) * (i % (nf + 1)) / nf", 0.085, "(i <= nf ? 1 : -1) * (d / 2 - 0.0135)"], "count": "2 * (nf + 1)", "round": 0.002, "grain": "y", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["(w - 0.072) / nf - 0.072", 0.07, 0.022], "at": ["-w / 2 + 0.036 + (w - 0.072) * (i % nf + 0.5) / nf", "floor(i / (2 * nf)) == 0 ? 0.085 : h - 0.105", "(floor(i / nf) % 2 == 0 ? 1 : -1) * (d / 2 - 0.0135)"], "count": "form == 0 ? 4 * nf : 0", "round": 0.002, "grain": "x", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": [0.022, "h - 0.12", 0.07], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.0135)", 0.085, "(i < 2 ? -1 : 1) * (d / 2 - 0.0605)"], "count": 4, "grain": "y", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": ["dl", 0.07, 0.02], "at": ["-w / 2 + 0.036 + (w - 0.072) * (i % nf + 0.5) / nf", "0.12 + dy / 2", "(i < nf ? 1 : -1) * (d / 2 - 0.0145)"], "count": "form == 0 ? 2 * nf : 0", "turn": [0, 0, "(i % 2 == 0 ? 1 : -1) * an"], "grain": "x", "material": "wood", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.0045, 0.002, 0.0045], "at": ["-w / 2 + 0.036 + (w - 0.072) * (floor(i / 2) % (nf + 1)) / nf + (i % 2 == 0 ? -0.018 : 0.018)", "0.118 + (h - 0.19) * floor(i / (2 * nf + 2)) / 3", "d / 2 - 0.0032"], "count": "8 * (nf + 1)", "turn": [90, 0, 0], "material": "hot_plate", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, 0, -0.1], [0.028, -0.02, -0.1], [0.035, -0.09, -0.03], [0.035, -0.09, 0.03], [0.028, -0.02, 0.1], [0, 0, 0.1]], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.022)", "h * 0.68", 0], "radius": 0.011, "count": 2, "turn": [0, "i == 0 ? 180 : 0", 0], "bend": 0.04, "material": "rope_sisal", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.004", 0.02, "(d - 0.02) / nl - 0.004"], "at": [0, "h - 0.0225", "-d / 2 + 0.01 + (d - 0.02) * (i + 0.5) / nl"], "count": "nl", "round": 0.002, "grain": "x", "material": "wood", "levels": [0, 2], "moves": "lid"},
+  {"shape": "box", "size": [0.07, 0.02, "d - 0.1"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.12)", "h - 0.043", 0], "count": 2, "grain": "z", "material": "wood", "levels": [0, 0], "moves": "lid"},
+  {"shape": "box", "size": [0.05, 0.003, 0.09], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.2)", "h - 0.0024", "-d / 2 + 0.055"], "count": 2, "moves": "lid", "material": "iron_black", "levels": [0, 0]},
+  {"shape": "box", "size": [0.05, 0.06, 0.003], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.2)", "h - 0.07", "-d / 2 - 0.0009"], "count": 2, "material": "iron_black", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.1", "(h - 0.16) * 0.62", "d - 0.1"], "at": [0, 0.101, 0], "hide": ["bottom"], "material": "food_potato", "levels": [0, 1], "when": "full"},
+  {"shape": "card", "let": [{"id": "a_", "is": "rand(i)"}, {"id": "b_", "is": "rand(i + 30)"}], "size": [0.24, 0.13], "at": ["(a_ - 0.5) * (w - 0.3)", "0.09 + (h - 0.16) * 0.62", "(b_ - 0.5) * (d - 0.3)"], "count": 22, "turn": [-20, "360 * rand(i + 60)", 0], "picture": "tuft", "material": "leaf_straw", "levels": [0, 0], "when": "full"},
+  {"shape": "cyl", "size": ["min(0.09, d * 0.16)", "w * 0.42", "min(0.09, d * 0.16)"], "at": [0, "(0.101 + (h - 0.16) * 0.62 + 0.02) + (-(w * 0.42) / 2)", 0], "turn": [0, 0, 90], "when": "(h > 0.5) && (full)", "material": "steel_brushed", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["min(0.13, d * 0.22)", 0.05, "min(0.13, d * 0.22)"], "at": ["(i == 0 ? -1 : 1) * w * 0.17", "(0.101 + (h - 0.16) * 0.62 + 0.02) + (-(0.05) / 2)", 0], "turn": [0, 0, 90], "count": 2, "when": "(h > 0.62) && (full)", "material": "machine_green", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.001], "points": [[-0.012, 0], [0.012, 0], [0.012, 0.07], [0.035, 0.07], [0, 0.12], [-0.035, 0.07], [-0.012, 0.07]], "at": ["-w / 2 + 0.13 + 0.08 * i", "h - 0.26", "d / 2 - 0.0242"], "count": "h > 0.6 && (w - 0.072) / nf > 0.5 ? 2 : 0", "material": "lacquer_black", "levels": [0, 0], "when": "marks && form == 0"},
+  {"shape": "box", "size": [0.11, 0.008, 0.001], "at": ["-w / 2 + 0.17", "h - 0.275", "d / 2 - 0.0242"], "when": "(h > 0.6 && (w - 0.072) / nf > 0.5) && (marks && form == 0)", "material": "lacquer_black", "levels": [0, 0]},
+  {"shape": "box", "size": [0.16, 0.09, 0.001], "at": ["-w / 2 + 0.036 + (w - 0.072) / nf - 0.18", 0.19, "d / 2 - 0.0242"], "when": "(h > 0.6 && w > 0.7) && (marks && form == 0)", "label": {"material": "lacquer_black", "at": [0.1, 0.6, 0.7, 0.72]}, "material": "paper_white", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "lid", "name": {"pt": "Tampa", "en": "Lid"}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, "h - 0.002", "-d / 2 + 0.002"], "open": -105, "seconds": 1.0}
+ ],
+ "anchors": [
+  {"id": "top", "kind": "surface", "at": [0, "h", 0], "face": 0}
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "id": "iv_stand",
+ "name": {"pt": "Suporte de soro", "en": "Drip stand"},
+ "group": "interior.health",
+ "place": "floor",
+ "source": "Medidas de mercado: suporte de soro de 1,40 a 2,20 m regulável, base de cinco pés com 50 a 60 cm e rodízios de 50 mm, haste de 19 a 25 mm, 2 a 4 ganchos, bolsa de 250 a 1.000 mL, bomba de infusão de 12 x 20 cm",
+ "box": ["base", "h", "base"],
+ "over": 0.03,
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.5, "max": 2.25, "step": 0.001, "default": 1.95, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "base", "name": {"pt": "Tamanho da base", "en": "Base size"}, "type": "length", "unit": "m", "min": 0.46, "max": 0.68, "step": 0.001, "default": 0.56, "handle": {"axis": "r", "still": "middle"}},
+  {"id": "hooks", "name": {"pt": "Ganchos", "en": "Hooks"}, "type": "count", "unit": "count", "min": 2, "max": 4, "step": 1, "default": 4},
+  {"id": "bags", "name": {"pt": "Bolsas", "en": "Bags"}, "type": "count", "unit": "count", "min": 0, "max": 4, "step": 1, "default": 2},
+  {"id": "pump", "name": {"pt": "Bomba de infusão", "en": "Infusion pump"}, "type": "switch", "default": true},
+  {"id": "lit", "name": {"pt": "Bomba ligada", "en": "Pump running"}, "type": "switch", "default": true, "when": "pump"},
+  {"id": "metal", "name": {"pt": "Haste", "en": "Pole"}, "type": "material", "kinds": ["metal", "paint"], "default": "chrome"},
+  {"id": "foot", "name": {"pt": "Base", "en": "Base"}, "type": "material", "kinds": ["plastic", "paint", "metal"], "default": "plastic_grey"}
+ ],
+ "let": [
+  {"id": "br", "is": "base / 2 - 0.025"},
+  {"id": "py", "is": "h * 0.52"}
+ ],
+ "parts": [
+  {"shape": "tube", "path": [[0.02, 0.115, 0], ["br * 0.5", 0.098, 0], ["br", 0.072, 0]], "at": [0, 0, 0], "radius": 0.014, "count": 5, "turn": [0, "i * 72 + 18", 0], "section": "flat", "thick": 0.022, "material": "foot", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.036, 0.06, 0.036], "at": [0, 0.088, 0], "round": 0.006, "material": "foot", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.025, 0.014, 0.025], "at": ["br * cos(floor(i / 2) * 72 + 18) + (i % 2 == 0 ? -1 : 1) * 0.013 * cos(floor(i / 2) * 72 + 78)", 0.018, "-br * sin(floor(i / 2) * 72 + 18) - (i % 2 == 0 ? -1 : 1) * 0.013 * sin(floor(i / 2) * 72 + 78)"], "count": 10, "turn": [0, "floor(i / 2) * 72 + 78", 90], "material": "rubber", "levels": [0, 0]},
+  {"shape": "box", "size": [0.036, 0.022, 0.03], "at": ["br * cos(i * 72 + 18)", 0.044, "-br * sin(i * 72 + 18)"], "count": 5, "turn": [0, "i * 72 + 78", 0], "material": "foot", "levels": [0, 0]},
+  {"shape": "box", "size": [0.034, 0.05, 0.05], "at": ["br * cos(i * 72 + 18)", 0, "-br * sin(i * 72 + 18)"], "count": 5, "material": "rubber", "levels": [1, 2]},
+  {"shape": "cyl", "size": [0.0125, "h * 0.56", 0.0125], "at": [0, 0.14, 0], "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.019, 0.05, 0.019], "at": [0, "0.14 + h * 0.56 - 0.03", 0], "round": 0.004, "material": "foot", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.01, 0.03, 0.01], "at": [0.03, "(0.14 + h * 0.56 - 0.006) + (-(0.03) / 2)", 0], "turn": [0, 0, 90], "round": 0.003, "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.0088, "h * 0.44 - 0.155", 0.0088], "at": [0, "h * 0.56 + 0.1", 0], "material": "metal", "levels": [0, 2], "moves": "lift"},
+  {"shape": "cyl", "size": [0.016, 0.03, 0.016], "at": [0, "h - 0.075", 0], "round": 0.003, "material": "foot", "levels": [0, 1], "moves": "lift"},
+  {"shape": "tube", "path": [[0.012, 0, 0], [0.1, 0.012, 0], [0.128, -0.006, 0], [0.142, 0.022, 0]], "at": [0, "h - 0.056", 0], "radius": 0.004, "count": "hooks", "turn": [0, "i * 360 / hooks + 25", 0], "bend": 0.014, "material": "metal", "levels": [0, 1], "moves": "lift"},
+  {"shape": "box", "let": [{"id": "ba", "is": "(hooks == 4 && i == 1 ? 180 : hooks == 4 && i == 2 ? 90 : i * 360 / hooks) + 25"}], "size": [0.108, 0.2, 0.034], "at": ["0.127 * cos(ba)", "(h - 0.06) + (-0.222)", "-0.127 * sin(ba)"], "round": 0.013, "count": "min(bags, hooks)", "material": "film_milky", "levels": [0, 2], "when": "bags > 0", "moves": "lift"},
+  {"shape": "box", "let": [{"id": "ba", "is": "(hooks == 4 && i == 1 ? 180 : hooks == 4 && i == 2 ? 90 : i * 360 / hooks) + 25"}], "size": [0.03, 0.022, 0.003], "at": ["0.127 * cos(ba)", "(h - 0.06) + (-0.024)", "-0.127 * sin(ba)"], "count": "min(bags, hooks)", "material": "film_milky", "levels": [0, 0], "when": "bags > 0", "moves": "lift"},
+  {"shape": "box", "let": [{"id": "ba", "is": "(hooks == 4 && i == 1 ? 180 : hooks == 4 && i == 2 ? 90 : i * 360 / hooks) + 25"}], "size": [0.078, 0.09, 0.001], "at": ["0.127 * cos(ba)", "(h - 0.06) + (-0.16)", "(-0.127 * sin(ba)) + (0.0175)"], "hide": ["back"], "count": "min(bags, hooks)", "material": "paper_white", "levels": [0, 0], "when": "bags > 0", "moves": "lift"},
+  {"shape": "box", "let": [{"id": "ba", "is": "(hooks == 4 && i == 1 ? 180 : hooks == 4 && i == 2 ? 90 : i * 360 / hooks) + 25"}], "size": [0.06, 0.012, 0.0008], "at": ["0.127 * cos(ba)", "(h - 0.06) + (-0.09)", "(-0.127 * sin(ba)) + (0.0183)"], "hide": ["back"], "count": "min(bags, hooks)", "material": "pack_teal", "levels": [0, 0], "when": "bags > 0", "moves": "lift"},
+  {"shape": "box", "let": [{"id": "ba", "is": "(hooks == 4 && i == 1 ? 180 : hooks == 4 && i == 2 ? 90 : i * 360 / hooks) + 25"}], "size": [0.052, 0.004, 0.0008], "at": ["0.127 * cos(ba)", "(h - 0.06) + (-0.145)", "(-0.127 * sin(ba)) + (0.0183)"], "hide": ["back"], "count": "min(bags, hooks)", "material": "pack_navy", "levels": [0, 0], "when": "bags > 0", "moves": "lift"},
+  {"shape": "box", "let": [{"id": "ba", "is": "(hooks == 4 && i == 1 ? 180 : hooks == 4 && i == 2 ? 90 : i * 360 / hooks) + 25"}], "size": [0.052, 0.004, 0.0008], "at": ["0.127 * cos(ba)", "(h - 0.06) + (-0.125)", "(-0.127 * sin(ba)) + (0.0183)"], "hide": ["back"], "count": "min(bags, hooks)", "material": "pack_navy", "levels": [0, 0], "when": "bags > 0", "moves": "lift"},
+  {"shape": "cyl", "let": [{"id": "ba", "is": "(hooks == 4 && i == 1 ? 180 : hooks == 4 && i == 2 ? 90 : i * 360 / hooks) + 25"}], "size": [0.0045, 0.024, 0.0045], "at": ["0.127 * cos(ba)", "(h - 0.06) + (-0.244)", "-0.127 * sin(ba)"], "count": "min(bags, hooks)", "material": "machine_blue", "levels": [0, 0], "when": "bags > 0", "moves": "lift"},
+  {"shape": "cyl", "let": [{"id": "ba", "is": "(hooks == 4 && i == 1 ? 180 : hooks == 4 && i == 2 ? 90 : i * 360 / hooks) + 25"}], "size": [0.0085, 0.055, 0.0085], "at": ["0.127 * cos(ba)", "(h - 0.06) + (-0.297)", "-0.127 * sin(ba)"], "round": 0.002, "count": "min(bags, hooks)", "material": "glass_frosted", "levels": [0, 0], "when": "bags > 0", "moves": "lift"},
+  {"shape": "tube", "let": [{"id": "ba", "is": "(hooks == 4 && i == 1 ? 180 : hooks == 4 && i == 2 ? 90 : i * 360 / hooks) + 25"}], "path": [["0.127 * cos(ba)", "h - 0.357", "-0.127 * sin(ba)"], ["0.11 * cos(ba)", "py + 0.36", "-0.11 * sin(ba)"], [0.03, "py + 0.24", 0.075], [0.03, "py + 0.17", 0.075]], "at": [0, 0, 0], "radius": 0.002, "count": "pump ? min(bags, hooks) : 0", "bend": 0.1, "moves": "lift", "material": "film_milky", "levels": [0, 0]},
+  {"shape": "box", "size": [0.13, 0.2, 0.09], "at": [0, "py", 0.075], "round": 0.01, "material": "plastic_white", "levels": [0, 2], "when": "pump"},
+  {"shape": "box", "size": [0.05, 0.05, 0.05], "at": [0, "py + 0.08", 0.012], "round": 0.004, "material": "plastic_black", "levels": [0, 0], "when": "pump"},
+  {"shape": "box", "size": [0.1, 0.06, 0.001], "at": [0, "py + 0.115", 0.1202], "hide": ["back"], "material": "screen_dark", "levels": [0, 1], "when": "pump"},
+  {"shape": "tube", "path": [[-0.02, 0.0165, 0], [-0.0156, 0.022, 0], [-0.0156, 0.0, 0]], "at": [0, "py + 0.137", 0.1216], "radius": 0.0014, "when": "(lit) && (pump)", "material": "led_green", "levels": [0, 0]},
+  {"shape": "tube", "path": [[-0.0112, 0.0188, 0], [-0.0066, 0.0234, 0], [-0.0007, 0.0199, 0], [-0.0007, 0.0147, 0], [-0.0112, 0.0005, 0], [0.0007, 0.0005, 0]], "at": [0, "py + 0.137", 0.1216], "radius": 0.0014, "when": "(lit) && (pump)", "material": "led_green", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0.0151, 0.0211, 0], [0.0057, 0.0211, 0], [0.0051, 0.0115, 0], [0.0112, 0.0124, 0], [0.0155, 0.0067, 0], [0.0112, -0.0007, 0], [0.0046, 0.0015, 0]], "at": [0, "py + 0.137", 0.1216], "radius": 0.0014, "when": "(lit) && (pump)", "material": "led_green", "levels": [0, 0]},
+  {"shape": "box", "size": [0.05, 0.004, 0.0008], "at": [0, "py + 0.124", 0.1213], "when": "(lit) && (pump)", "hide": ["back"], "material": "screen_white", "levels": [0, 0]},
+  {"shape": "box", "size": [0.015, 0.012, 0.004], "at": ["(i % 4 - 1.5) * 0.024", "py + 0.082 - 0.02 * floor(i / 4)", 0.1185], "count": 8, "round": 0.0015, "material": ["plastic_grey", "plastic_grey", "plastic_grey", "led_green", "plastic_grey", "plastic_grey", "plastic_grey", "safety_red"], "levels": [0, 0], "when": "pump"},
+  {"shape": "box", "size": [0.11, 0.03, 0.004], "at": [0, "py + 0.015", 0.1185], "round": 0.0015, "material": "machine_blue", "levels": [0, 1], "when": "pump"},
+  {"shape": "tube", "path": [[0.03, "pump ? py + 0.02 : h - 0.357", "pump ? 0.09 : 0"], [0.09, "h * 0.34", 0.12], [0.13, "h * 0.3", 0.03], [0.1, "h * 0.46", 0.02], [0.008, "h * 0.5", 0.0]], "at": [0, 0, 0], "radius": 0.002, "bend": 0.05, "when": "pump || bags > 0", "material": "film_milky", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "lift", "name": {"pt": "Altura", "en": "Height"}, "kind": "slide", "axis": [0, -1, 0], "open": 0.14, "seconds": 0.8, "say": {"pt": ["Baixar", "Subir"], "en": ["Lower", "Raise"]}}
+ ],
+ "anchors": [
+  {"id": "grip", "kind": "hand", "at": [0, 1.05, 0.03], "face": 180}
+ ],
+ "facts": [
+  {"id": "bags_", "name": {"pt": "Bolsas", "en": "Bags"}, "is": "min(bags, hooks)", "unit": "count"}
+ ]
+}

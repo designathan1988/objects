@@ -1,0 +1,63 @@
+{
+ "id": "gear_rack",
+ "name": {"pt": "Cabideiro de equipamentos", "en": "Turnout gear rack"},
+ "group": "interior.security_transit",
+ "place": "floor",
+ "source": "Medidas de mercado: armário aberto para equipamento de proteção de bombeiro: vãos de 50 a 61 cm, 50 cm de fundo, 1,90 a 2,10 m de altura, laterais de grade para arejar, gancho a 1,60 m, prateleira do capacete no alto e botas embaixo",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 0.8},
+ "over": 0.05,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.6, "max": 6, "step": 0.001, "default": 1.86, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.42, "max": 0.65, "step": 0.001, "default": 0.52, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.9, "max": 2.3, "step": 0.001, "default": 2.0, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "full", "name": {"pt": "Quantidade de equipamentos", "en": "How much gear"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.9},
+  {"id": "air", "name": {"pt": "Cilindros de ar", "en": "Air cylinders"}, "type": "switch", "default": true, "when": "full > 0.3"},
+  {"id": "body", "name": {"pt": "Estrutura", "en": "Frame"}, "type": "material", "kinds": ["paint", "metal"], "default": "safety_red"},
+  {"id": "coat", "name": {"pt": "Roupa", "en": "Turnout gear"}, "type": "material", "kinds": ["fabric"], "default": "cloth_sand"}
+ ],
+ "let": [
+  {"id": "nc", "is": "max(1, round((w - 0.06) / 0.6))"},
+  {"id": "cw", "is": "(w - 0.06) / nc"}
+ ],
+ "parts": [
+  {"shape": "tube", "path": [["-w / 2 + 0.016 + (w - 0.032) * (i % (nc + 1)) / nc", 0.03, "(i <= nc ? -1 : 1) * (d / 2 - 0.016)"], ["-w / 2 + 0.016 + (w - 0.032) * (i % (nc + 1)) / nc", "h", "(i <= nc ? -1 : 1) * (d / 2 - 0.016)"]], "at": [0, 0, 0], "radius": 0.016, "section": "square", "count": "2 * (nc + 1)", "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": [0.04, 0.03, 0.04], "at": ["-w / 2 + 0.016 + (w - 0.032) * (i % (nc + 1)) / nc", 0, "(i <= nc ? -1 : 1) * (d / 2 - 0.016)"], "count": "2 * (nc + 1)", "material": "rubber", "levels": [0, 0]},
+  {"shape": "box", "size": [0.026, 0.026, "d - 0.05"], "at": ["-w / 2 + 0.016 + (w - 0.032) * (i % (nc + 1)) / nc", "i <= nc ? 0.16 : h - 0.33", 0], "count": "2 * (nc + 1)", "hide": ["front", "back"], "material": "body", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.03", 0.026, 0.026], "at": [0, "i < 2 ? 0.16 : h - 0.33", "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.016)"], "count": 4, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.03", 0.026, 0.026], "at": [0, "h - 0.026", "-d / 2 + 0.016"], "material": "body", "levels": [0, 1]},
+  {"shape": "box", "size": [0.004, "h - 0.55", 0.005], "at": ["-w / 2 + 0.016 + (w - 0.032) * floor(i / 5) / nc", 0.19, "(d - 0.06) * ((i % 5 + 0.5) / 5 - 0.5)"], "count": "5 * (nc + 1)", "hide": ["top", "bottom"], "material": "body", "levels": [0, 0]},
+  {"shape": "box", "size": [0.004, 0.005, "d - 0.05"], "at": ["-w / 2 + 0.016 + (w - 0.032) * floor(i / 6) / nc", "0.36 + (h - 0.8) / 5 * (i % 6)", 0], "count": "6 * (nc + 1)", "hide": ["front", "back"], "material": "body", "levels": [0, 0]},
+  {"shape": "box", "size": [0.003, "h - 0.5", "d - 0.05"], "at": ["-w / 2 + 0.016 + (w - 0.032) * i / nc", 0.18, 0], "count": "nc + 1", "material": "screen_mesh", "levels": [1, 2]},
+  {"shape": "box", "size": ["cw - 0.01", 0.01, "d - 0.05"], "at": ["-w / 2 + 0.03 + cw * (i + 0.5) + (0)", "h - 0.31", 0], "count": "nc", "material": "body", "levels": [0, 1]},
+  {"shape": "box", "size": ["cw - 0.01", 0.006, 0.02], "at": ["-w / 2 + 0.03 + cw * (floor(i / 8) + 0.5) + (0)", 0.183, "(d - 0.06) * ((i % 8 + 0.5) / 8 - 0.5)"], "count": "8 * nc", "material": "body", "levels": [0, 0]},
+  {"shape": "box", "size": ["cw - 0.05", 0.05, 0.004], "at": ["-w / 2 + 0.03 + cw * (i + 0.5) + (0)", "h - 0.325", "d / 2 + 0.001"], "count": "nc", "label": {"material": "sign_black", "at": [0.12, 0.3, 0.62, 0.7]}, "material": "paper_white", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, "h - 0.33", 0], [0, "h - 0.4", 0], [0, "h - 0.455", 0.015], [0, "h - 0.46", 0.035]], "at": ["-w / 2 + 0.03 + cw * (i + 0.5) + (0)", 0, 0], "radius": 0.007, "count": "nc", "material": "steel", "levels": [0, 0]},
+  {"shape": "prism", "size": ["0.15"], "points": [[-0.23, 0], [0.23, 0], [0.22, 0.34], [0.235, 0.5], [0.2, 0.59], [0.08, 0.65], [0.05, 0.62], [-0.05, 0.62], [-0.08, 0.65], [-0.2, 0.59], [-0.235, 0.5], [-0.22, 0.34]], "at": ["-w / 2 + 0.03 + cw * (i + 0.5) + (0)", "h - 1.09", 0.0], "count": "nc", "when": "rand(i * 3 + 1) < full", "round": 0.02, "material": "coat", "levels": [0, 2]},
+  {"shape": "tube", "path": [["(i % 2 == 0 ? -1 : 1) * 0.165", 0.595, 0], ["(i % 2 == 0 ? -1 : 1) * 0.215", 0.52, 0], ["(i % 2 == 0 ? -1 : 1) * 0.262", 0.3, 0.02], ["(i % 2 == 0 ? -1 : 1) * 0.25", 0.02, 0.05]], "at": ["-w / 2 + 0.03 + cw * (floor(i / 2) + 0.5) + (0)", "h - 1.09", 0], "radius": 0.062, "count": "2 * nc", "when": "rand(floor(i / 2) * 3 + 1) < full", "section": "square", "material": "coat", "levels": [0, 1]},
+  {"shape": "box", "size": ["i % 3 == 2 ? 0.35 : 0.452", 0.05, 0.155], "at": ["-w / 2 + 0.03 + cw * (floor(i / 3) + 0.5) + (0)", "(h - 1.09) + (i % 3 == 0 ? 0.06 : i % 3 == 1 ? 0.28 : 0.46)", 0], "count": "3 * nc", "when": "i % 3 < 2 && rand(floor(i / 3) * 3 + 1) < full", "material": "tactile_yellow", "levels": [0, 1]},
+  {"shape": "box", "size": ["i % 3 == 2 ? 0.35 : 0.454", 0.018, 0.158], "at": ["-w / 2 + 0.03 + cw * (floor(i / 3) + 0.5) + (0)", "(h - 1.09) + (i % 3 == 0 ? 0.076 : 0.296)", 0], "count": "3 * nc", "when": "i % 3 < 2 && rand(floor(i / 3) * 3 + 1) < full", "material": "paper_white", "levels": [0, 0]},
+  {"shape": "box", "size": [0.012, 0.6, 0.006], "at": ["-w / 2 + 0.03 + cw * (i + 0.5) + (0)", "(h - 1.09) + (0.02)", 0.0765], "count": "nc", "when": "rand(i * 3 + 1) < full", "material": "lacquer_black", "levels": [0, 0]},
+  {"shape": "box", "size": [0.15, 0.13, 0.02], "at": ["-w / 2 + 0.03 + cw * (floor(i / 2) + 0.5) + ((i % 2 == 0 ? -1 : 1) * 0.12)", "(h - 1.09) + (0.115)", 0.079], "count": "2 * nc", "when": "rand(floor(i / 2) * 3 + 1) < full", "material": "coat", "levels": [0, 0]},
+  {"shape": "lathe", "points": [[0.115, 0.03], [0.116, 0.07], [0.1, 0.115], [0.064, 0.15], [0, 0.165]], "at": ["-w / 2 + 0.03 + cw * (i + 0.5) + (-0.03)", "h - 0.3", 0], "count": "nc", "when": "rand(i * 3 + 1) < full", "pick": "floor(rand(i + 30) * 2.99)", "material": ["safety_yellow", "safety_red", "lacquer_black"], "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0.17, 0.02], [0.176, 0.03], [0.11, 0.05]], "at": ["-w / 2 + 0.03 + cw * (i + 0.5) + (-0.03)", "h - 0.3", -0.015], "count": "nc", "when": "rand(i * 3 + 1) < full", "pick": "floor(rand(i + 30) * 2.99)", "material": ["safety_yellow", "safety_red", "lacquer_black"], "levels": [0, 0]},
+  {"shape": "box", "size": [0.016, 0.05, 0.22], "at": ["-w / 2 + 0.03 + cw * (i + 0.5) + (-0.03)", "h - 0.17", 0], "count": "nc", "when": "rand(i * 3 + 1) < full", "pick": "floor(rand(i + 30) * 2.99)", "round": 0.005, "material": ["safety_yellow", "safety_red", "lacquer_black"], "levels": [0, 0]},
+  {"shape": "box", "size": [0.07, 0.08, 0.012], "at": ["-w / 2 + 0.03 + cw * (i + 0.5) + (-0.03)", "h - 0.25", 0.115], "count": "nc", "when": "rand(i * 3 + 1) < full", "turn": [-14, 0, 0], "round": 0.003, "material": "gold", "levels": [0, 0]},
+  {"shape": "box", "size": [0.12, 0.05, 0.09], "at": ["-w / 2 + 0.03 + cw * (i + 0.5) + (0.19)", "h - 0.3", 0.02], "count": "nc", "when": "rand(i * 3 + 1) < full && cw > 0.54", "round": 0.006, "material": "leather_brown", "levels": [0, 0]},
+  {"shape": "box", "size": [0.095, 0.075, 0.27], "at": ["-w / 2 + 0.03 + cw * (floor(i / 2) + 0.5) + ((i % 2 == 0 ? -1 : 1) * 0.075 - 0.06)", 0.189, 0.03], "count": "2 * nc", "when": "rand(floor(i / 2) * 3 + 1) < full", "round": 0.006, "material": "rubber", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.2], "points": [[0.056, 0.0], [0.0453, 0.03292], [0.0173, 0.05326], [-0.0173, 0.05326], [-0.0453, 0.03292], [-0.056, 0.0], [-0.0453, -0.03292], [-0.0173, -0.05326], [0.0173, -0.05326], [0.0453, -0.03292]], "at": ["-w / 2 + 0.03 + cw * (floor(i / 2) + 0.5) + ((i % 2 == 0 ? -1 : 1) * 0.075 - 0.06)", 0.33, -0.05], "turn": [-90, 0, 0], "count": "2 * nc", "when": "rand(floor(i / 2) * 3 + 1) < full", "material": "rubber", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.12], "points": [[0.083, 0.0], [0.07188, 0.0415], [0.0415, 0.07188], [0.0, 0.083], [-0.0415, 0.07188], [-0.07188, 0.0415], [-0.083, 0.0], [-0.07188, -0.0415], [-0.0415, -0.07188], [-0.0, -0.083], [0.0415, -0.07188], [0.07188, -0.0415]], "at": ["-w / 2 + 0.03 + cw * (floor(i / 2) + 0.5) + ((i % 2 == 0 ? -1 : 1) * 0.075 - 0.06)", 0.42, -0.05], "turn": [-90, 0, 0], "count": "2 * nc", "when": "rand(floor(i / 2) * 3 + 1) < full", "material": "coat", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.002], "points": [[0.064, 0.0], [0.05543, 0.032], [0.032, 0.05543], [0.0, 0.064], [-0.032, 0.05543], [-0.05543, 0.032], [-0.064, 0.0], [-0.05543, -0.032], [-0.032, -0.05543], [-0.0, -0.064], [0.032, -0.05543], [0.05543, -0.032]], "at": ["-w / 2 + 0.03 + cw * (floor(i / 2) + 0.5) + ((i % 2 == 0 ? -1 : 1) * 0.075 - 0.06)", 0.4812, -0.05], "turn": [-90, 0, 0], "count": "2 * nc", "when": "rand(floor(i / 2) * 3 + 1) < full", "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.075, 0.42, 0.075], "at": ["-w / 2 + 0.03 + cw * (i + 0.5) + (cw / 2 - 0.13)", 0.19, "-0.02"], "count": "nc", "when": "(i % 2 == 0 && rand(i * 3 + 1) < full) && (air)", "material": "safety_yellow", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.045, 0.04, 0.02], "at": ["-w / 2 + 0.03 + cw * (i + 0.5) + (cw / 2 - 0.13)", 0.61, "-0.02"], "count": "nc", "when": "(i % 2 == 0 && rand(i * 3 + 1) < full) && (air)", "material": "safety_yellow", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.014, 0.05, 0.014], "at": ["-w / 2 + 0.03 + cw * (i + 0.5) + (cw / 2 - 0.13)", 0.645, "-0.02"], "count": "nc", "when": "(i % 2 == 0 && rand(i * 3 + 1) < full) && (air)", "material": "brass", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.022, 0.03, 0.022], "at": ["-w / 2 + 0.03 + cw * (i + 0.5) + (cw / 2 - 0.13)", "(0.68) + (-(0.03) / 2)", 0.01], "turn": [90, 0, 0], "count": "nc", "when": "(i % 2 == 0 && rand(i * 3 + 1) < full) && (air)", "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "prism", "size": [0.03], "points": [[0.08, 0.0], [0.07208, 0.03471], [0.04988, 0.06255], [0.0178, 0.07799], [-0.0178, 0.07799], [-0.04988, 0.06255], [-0.07208, 0.03471], [-0.08, 0.0], [-0.07208, -0.03471], [-0.04988, -0.06255], [-0.0178, -0.07799], [0.0178, -0.07799], [0.04988, -0.06255], [0.07208, -0.03471]], "at": ["-w / 2 + 0.03 + cw * (i + 0.5) + (cw / 2 - 0.13)", 0.4, "-0.02"], "turn": [-90, 0, 0], "count": "nc", "when": "(i % 2 == 0 && rand(i * 3 + 1) < full) && (air)", "material": "lacquer_black", "levels": [0, 0]}
+ ],
+ "anchors": [
+  {"id": "dress", "kind": "stand", "at": ["-w / 2 + 0.03 + cw * (i + 0.5)", 0, "d / 2 + 0.4"], "face": 180, "count": "nc"}
+ ],
+ "facts": [
+  {"id": "bays", "name": {"pt": "Vãos", "en": "Bays"}, "is": "nc", "unit": "count"}
+ ]
+}

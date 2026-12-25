@@ -48,5 +48,35 @@
    "raise": 10,
    "on": false
   }
+ },
+ "reservoir": {
+  "shot": {
+   "azimuth": 18,
+   "raise": 18
+  }
+ },
+ "elevated_tank": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 8
+  }
+ },
+ "cistern": {
+  "shot": {
+   "azimuth": 22,
+   "raise": 18
+  }
+ },
+ "pipe_segment": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 20
+  }
+ },
+ "valve": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 16
+  }
  }
 }

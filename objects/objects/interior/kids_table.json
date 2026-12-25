@@ -1,0 +1,53 @@
+{
+ "id": "kids_table",
+ "name": {"pt": "Mesa infantil", "en": "Children's table"},
+ "group": "interior.kids",
+ "place": "floor",
+ "source": "Medidas de mercado: mesa infantil com tampo a 45-52 cm (2 a 6 anos), 60 a 80 cm por 50 a 60 cm, cantos com raio de 4 cm ou mais, tampo de 18 mm, pés de 4 a 5 cm",
+ "box": ["w", "h", "form == 1 ? w : d"],
+ "clear": {"front": 0.5},
+ "over": 0.17,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.5, "max": 1.4, "step": 0.001, "default": 0.75, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.45, "max": 0.9, "step": 0.001, "default": 0.55, "handle": {"axis": "z", "still": "middle"}, "when": "form != 1"},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.4, "max": 0.62, "step": 0.001, "default": 0.5, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "form", "name": {"pt": "Tampo", "en": "Top"}, "type": "choice", "default": "rounded", "options": [{"id": "rounded", "name": {"pt": "Cantos redondos", "en": "Rounded corners"}}, {"id": "disc", "name": {"pt": "Redondo", "en": "Round"}}, {"id": "cloud", "name": {"pt": "Nuvem", "en": "Cloud"}}]},
+  {"id": "age", "name": {"pt": "Uso", "en": "Use"}, "type": "choice", "default": "draw", "options": [{"id": "draw", "name": {"pt": "Desenho", "en": "Drawing"}}, {"id": "play", "name": {"pt": "Blocos de montar", "en": "Building blocks"}}, {"id": "clear_", "name": {"pt": "Livre", "en": "Clear"}}]},
+  {"id": "top", "name": {"pt": "Tampo", "en": "Top"}, "type": "material", "kinds": ["wood", "paint"], "default": "lacquer_white"},
+  {"id": "wood", "name": {"pt": "Pés", "en": "Legs"}, "type": "material", "kinds": ["wood", "paint"], "default": "beech"},
+  {"id": "tint", "name": {"pt": "Ponteiras", "en": "Feet"}, "type": "material", "kinds": ["paint", "wood", "plastic"], "default": "lacquer_sage"}
+ ],
+ "let": [
+  {"id": "cupx", "is": "w * (form == 0 ? 0.36 : 0.22)"},
+  {"id": "cupz", "is": "-(form == 1 ? w : d) * 0.24"},
+  {"id": "sheets", "is": "form == 0 ? max(1, floor((w - 0.2) / 0.27)) : max(1, floor((w * 0.62) / 0.27))"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": [0.018], "points": [["-w / 2", "-d / 2", 0.06], ["w / 2", "-d / 2", 0.06], ["w / 2", "d / 2", 0.06], ["-w / 2", "d / 2", 0.06]], "at": [0, "h - 0.018 + (0.018) / 2", 0], "turn": [-90, 0, 0], "when": "form == 0", "round": 0.006, "material": "top", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.018], "points": [["-w / 2", 0, 0, "w / 2"], ["w / 2", 0, 0, "w / 2"]], "at": [0, "h - 0.018 + (0.018) / 2", 0], "turn": [-90, 0, 0], "when": "form == 1", "round": 0.006, "material": "top", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.018], "points": [["-w * 0.3", "-d / 2", 0, 0], ["w * 0.3", "-d / 2", 0, "w * 0.16"], ["w * 0.3", "d * 0.3", 0, "w * 0.16"], ["0", "d * 0.3", 0, "w * 0.14"], ["-w * 0.3", "d * 0.3", 0, "w * 0.16"]], "at": [0, "h - 0.018 + (0.018) / 2", 0], "turn": [-90, 0, 0], "when": "form == 2", "round": 0.006, "material": "top", "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "lx", "is": "(i % 2 == 0 ? -1 : 1) * (form == 0 ? w / 2 - 0.05 : form == 1 ? w * 0.29 : w * 0.3)"}, {"id": "lz", "is": "(i < 2 ? -1 : 1) * (form == 0 ? d / 2 - 0.05 : form == 1 ? w * 0.29 : d * 0.3) + (form == 2 ? -d * 0.05 : 0)"}], "path": [["lx", "h * 0.2", "lz"], ["lx * 0.93", "h - 0.0185", "lz * 0.93"]], "at": [0, 0, 0], "radius": 0.021, "count": 4, "material": "wood", "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "lx", "is": "(i % 2 == 0 ? -1 : 1) * (form == 0 ? w / 2 - 0.05 : form == 1 ? w * 0.29 : w * 0.3)"}, {"id": "lz", "is": "(i < 2 ? -1 : 1) * (form == 0 ? d / 2 - 0.05 : form == 1 ? w * 0.29 : d * 0.3) + (form == 2 ? -d * 0.05 : 0)"}], "path": [["lx * 1.0194", 0, "lz * 1.0194"], ["lx", "h * 0.2 + 0.001", "lz"]], "at": [0, 0, 0], "radius": 0.0214, "count": 4, "material": "tint", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "lx", "is": "(i % 2 == 0 ? -1 : 1) * (form == 0 ? w / 2 - 0.05 : form == 1 ? w * 0.29 : w * 0.3)"}, {"id": "lz", "is": "form == 0 ? d / 2 - 0.05 : form == 1 ? w * 0.29 : d * 0.3"}], "size": [0.018, 0.05, "abs(2 * lz) * 0.93 - 0.03"], "at": ["lx * 0.94", "h - 0.069", "form == 2 ? -d * 0.05 : 0"], "count": 2, "round": 0.003, "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": ["w * (form == 0 ? 1 : 0.58) - (form == 0 ? 0.16 : 0.06)", 0.05, 0.018], "at": [0, "h - 0.069", "(i == 0 ? -1 : 1) * (form == 0 ? d / 2 - 0.05 : form == 1 ? w * 0.29 : d * 0.3) * 0.94 + (form == 2 ? -d * 0.05 : 0)"], "count": 2, "round": 0.003, "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": [0.21, 0.0008, 0.297], "at": ["(i - (sheets - 1) / 2) * 0.27 - 0.03", "h + 0.0002", "0.03"], "count": "sheets", "turn": [0, "20 * rand(i) - 10", 0], "material": ["paper_blue", "paper_yellow", "paper_pink"], "levels": [0, 2], "when": "age == 0"},
+  {"shape": "prism", "size": [0.0006], "points": [["-0.045", 0], [0.045, 0], [0.045, 0.05], [0, 0.085], [-0.045, 0.05]], "at": ["(i - (sheets - 1) / 2) * 0.27 - 0.03", "h + 0.0015", "0.08"], "count": "sheets", "turn": [-90, 0, 0], "pick": "i", "material": ["pack_coral", "pack_teal", "pack_mustard", "pack_sky", "pack_leaf"], "levels": [0, 0], "when": "age == 0"},
+  {"shape": "prism", "size": [0.0006], "points": [[-0.02, 0, 0, 0.02], [0.02, 0, 0, 0.02]], "at": ["(i - (sheets - 1) / 2) * 0.27 + 0.025", "h + 0.0015", "-0.055"], "count": "sheets", "turn": [-90, 0, 0], "material": "pack_mustard", "levels": [0, 0], "when": "age == 0"},
+  {"shape": "lathe", "points": [[0, 0], [0.034, 0], [0.036, 0.075, 0.002], [0.033, 0.075], [0.031, 0.004], [0, 0.004]], "at": ["cupx", "h + 0.0003", "cupz"], "material": "tint", "levels": [0, 1], "when": "age == 0"},
+  {"shape": "tube", "let": [{"id": "a_", "is": "i * 60"}, {"id": "px", "is": "cupx + 0.018 * cos(a_)"}, {"id": "pz", "is": "cupz + 0.018 * sin(a_)"}], "path": [["px", "h + 0.008", "pz"], ["cupx + 0.03 * cos(a_)", "h + 0.115 + 0.02 * rand(i)", "cupz + 0.03 * sin(a_)"]], "at": [0, 0, 0], "radius": 0.0036, "count": 6, "material": ["pack_coral", "pack_teal", "pack_mustard", "pack_sky", "pack_leaf"], "levels": [0, 0], "when": "age == 0"},
+  {"shape": "tube", "path": [[0, 0, 0], [0.07, 0, 0.03]], "at": ["-0.02 - 0.05 * i", "h + 0.005", "0.2 - 0.02 * i"], "radius": 0.004, "count": "form == 0 ? 2 : 0", "pick": "i + 1", "material": ["pack_coral", "pack_teal", "pack_mustard", "pack_sky", "pack_leaf"], "levels": [0, 0], "when": "age == 0"},
+  {"shape": "box", "size": ["0.05 * (1 + (i % 3 == 0))", 0.05, 0.05], "at": ["-0.12 + 0.055 * (i % 4)", "h + 0.0004 + 0.0505 * floor(i / 4)", "-0.05 + 0.012 * floor(i / 4)"], "count": 9, "pick": "i * 2 + floor(i / 4)", "round": 0.003, "material": ["pack_coral", "pack_teal", "pack_mustard", "pack_sky", "pack_leaf"], "levels": [0, 1], "when": "age == 1"},
+  {"shape": "prism", "size": ["(0.15) * 0.42"], "points": [["-(0.15) * 0.5", "(0.15) * 0.1"], ["(0.15) * 0.5", "(0.15) * 0.1"], ["(0.15) * 0.5", "(0.15) * 0.26", "(0.15) * 0.07"], ["(0.15) * 0.26", "(0.15) * 0.3", "(0.15) * 0.05"], ["(0.15) * 0.14", "(0.15) * 0.5", "(0.15) * 0.08"], ["-(0.15) * 0.22", "(0.15) * 0.5", "(0.15) * 0.08"], ["-(0.15) * 0.36", "(0.15) * 0.3", "(0.15) * 0.05"], ["-(0.15) * 0.5", "(0.15) * 0.28", "(0.15) * 0.07"]], "at": ["w * 0.24", "h + 0.0004", "0.08"], "round": 0.003, "material": "pack_teal", "levels": [0, 1], "when": "age == 1"},
+  {"shape": "cyl", "size": ["(0.15) * 0.12", "(0.15) * 0.08", "(0.15) * 0.12"], "at": ["(w * 0.24) + ((i % 2 == 0 ? -1 : 1) * (0.15) * 0.28)", "(h + 0.0004) + ((0.15) * 0.08)", "(0.08) + ((i < 2 ? -1 : 1) * (0.15) * 0.22)"], "count": 4, "turn": [90, 0, 0], "round": 0.002, "material": "beech", "levels": [0, 0], "when": "age == 1"},
+  {"shape": "box", "size": ["(0.15) * 0.13", "(0.15) * 0.12", "(0.15) * 0.43"], "at": ["(w * 0.24) + ((0.15) * (i == 0 ? -0.11 : 0.05))", "(h + 0.0004) + ((0.15) * 0.32)", "0.08"], "count": 2, "material": "pack_cream", "levels": [0, 0], "when": "age == 1"},
+  {"shape": "cyl", "size": [0.024, 0.06, 0.024], "at": ["-w * 0.3", "h + 0.0004", 0.09], "round": 0.003, "material": "pack_mustard", "levels": [0, 1], "when": "age == 1"}
+ ],
+ "anchors": [
+  {"id": "place", "kind": "sit_at", "at": ["((i % 2) - 0.5) * min(w * 0.4, 0.5)", 0, "(i < 2 ? 1 : -1) * ((form == 1 ? w : d) / 2 + 0.12)"], "face": "i < 2 ? 180 : 0", "count": 4},
+  {"id": "top", "kind": "surface", "at": [0, "h", 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "places", "name": {"pt": "Lugares", "en": "Places"}, "is": "4", "unit": "count"}
+ ]
+}

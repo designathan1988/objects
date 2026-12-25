@@ -1,0 +1,38 @@
+{
+ "id": "smoke_detector",
+ "name": {"pt": "Detector de fumaça", "en": "Smoke detector"},
+ "group": "build.systems",
+ "place": "ceiling",
+ "source": "ABNT NBR 17240: um detector pontual para até 81 m2 com teto de até 8 m, a 15 cm ou mais da parede; medidas de mercado: 10 a 13 cm de diâmetro por 4 a 6 cm de altura",
+ "box": ["w", "h", "w"],
+ "rest": "ceiling",
+ "params": [
+  {"id": "w", "name": {"pt": "Diâmetro", "en": "Diameter"}, "type": "length", "unit": "m", "min": 0.09, "max": 0.16, "step": 0.001, "default": 0.11, "handle": {"axis": "r", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.04, "max": 0.09, "step": 0.001, "default": 0.055, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "form", "name": {"pt": "Tipo", "en": "Type"}, "type": "choice", "default": "optic", "options": [{"id": "optic", "name": {"pt": "Óptico de fumaça", "en": "Optical, smoke"}}, {"id": "heat", "name": {"pt": "Térmico", "en": "Heat"}}, {"id": "home", "name": {"pt": "Residencial, com teste", "en": "Domestic, with a test button"}}]},
+  {"id": "body", "name": {"pt": "Corpo", "en": "Body"}, "type": "material", "kinds": ["plastic", "paint", "metal"], "default": "plastic_white"}
+ ],
+ "let": [
+  {"id": "r", "is": "w / 2"}
+ ],
+ "parts": [
+  {"shape": "lathe", "points": [["r * 0.9", "h - 0.014"], ["r", "h - 0.012", 0.003], ["r", "h - 0.0005"], [0, "h - 0.0005"]], "at": [0, 0, 0], "material": "body", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["r * 0.9", 0.0045, "r * 0.9"], "at": [0, "h - 0.0168", 0], "material": "shadow_gap", "levels": [0, 2]},
+  {"shape": "lathe", "points": [[0, 0.001], ["r * 0.5", 0], ["r * 0.62", 0.003, 0.003], ["r * 0.66", 0.008]], "at": [0, 0, 0], "material": "body", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "cyl", "size": ["r * 0.54", "h * 0.36", "r * 0.54"], "at": [0, 0.006, 0], "material": "shadow_gap", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "let": [{"id": "a", "is": "i * 22.5"}], "size": ["r * 0.1", "h * 0.36 - 0.002", 0.0035], "at": ["cos(a) * r * 0.58", 0.006, "-sin(a) * r * 0.58"], "count": 16, "turn": [0, "a", 0], "material": "body", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "lathe", "points": [["r * 0.62", "h * 0.36"], ["r * 0.72", "h * 0.42", 0.003], ["r * 0.93", "h - 0.017", 0.004]], "at": [0, 0, 0], "material": "body", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "lathe", "points": [["r * 0.5", "h * 0.42"], ["r * 0.7", "h * 0.46", 0.004], ["r * 0.93", "h - 0.017", 0.004]], "at": [0, 0, 0], "material": "body", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "cyl", "size": ["r * 0.5", 0.002, "r * 0.5"], "at": [0, "h * 0.42 - 0.0015", 0], "material": "body", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "tube", "path": [["cos(i * 60) * r * 0.44", "h * 0.44", "sin(i * 60) * r * 0.44"], ["cos(i * 60) * r * 0.38", 0.006, "sin(i * 60) * r * 0.38"]], "at": [0, 0, 0], "radius": 0.0025, "section": "square", "count": 6, "material": "body", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "cyl", "size": ["r * 0.42", 0.004, "r * 0.42"], "at": [0, 0.0005, 0], "round": 0.001, "material": "body", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "cyl", "size": ["r * 0.1", "h * 0.36", "r * 0.1"], "at": [0, 0.004, 0], "material": "copper", "levels": [0, 0], "when": "form == 1"},
+  {"shape": "lathe", "points": [[0, 0], ["r * 0.7", 0.0005], ["r * 0.88", "h * 0.18", 0.006], ["r * 0.95", "h - 0.017", 0.004]], "at": [0, 0, 0], "material": "body", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "cyl", "size": ["r * 0.24", 0.003, "r * 0.24"], "at": [0, -0.0015, 0], "round": 0.0008, "material": "plastic_grey", "levels": [0, 1], "when": "form == 2"},
+  {"shape": "box", "let": [{"id": "a", "is": "i * 30"}], "size": ["r * 0.34", 0.0008, 0.0025], "at": ["cos(a) * r * 0.5", 0.0001, "-sin(a) * r * 0.5"], "count": 12, "turn": [0, "a", 0], "material": "shadow_gap", "levels": [0, 0], "when": "form == 2"},
+  {"shape": "cyl", "size": [0.0022, 0.002, 0.0022], "at": ["r * (form == 0 ? 0.38 : 0.74)", "form == 0 ? -0.0006 : form == 1 ? h * 0.46 - 0.0005 : 0.0022", "0"], "material": "led_red", "levels": [0, 0]}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área que protege", "en": "Area it covers"}, "is": "form == 1 ? 36 : 81", "unit": "m2"}
+ ]
+}

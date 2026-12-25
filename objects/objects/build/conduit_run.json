@@ -1,0 +1,63 @@
+{
+ "id": "conduit_run",
+ "name": {"pt": "Eletroduto aparente", "en": "Surface conduit"},
+ "group": "build.systems",
+ "place": "wall",
+ "source": "Medidas de mercado: eletroduto rígido de 20 a 50 mm (3/4 a 1 1/2 polegada), caixa de derivação de alumínio (condulete) de 5 x 10 cm, abraçadeira a cada 1,00 m; tomadas a 30 cm ou 1,10 m e interruptor a 1,10 m do piso; ABNT NBR 5410",
+ "box": ["w", "h", "d"],
+ "mount": "fit == 1 ? 1.05 : 0.35",
+ "fixed": "z",
+ "over": 0.01,
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.5, "max": 10, "step": 0.001, "default": 2.4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do ramal", "en": "Height of the branch"}, "type": "length", "unit": "m", "min": 0.4, "max": 2.8, "step": 0.001, "default": 1.5, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "dia", "name": {"pt": "Diâmetro do eletroduto", "en": "Conduit diameter"}, "type": "length", "unit": "m", "min": 0.02, "max": 0.05, "step": 0.005, "default": 0.027},
+  {"id": "drops", "name": {"pt": "Descidas", "en": "Drops"}, "type": "count", "unit": "count", "min": 1, "max": 8, "step": 1, "default": 2},
+  {"id": "fit", "name": {"pt": "Nas caixas de baixo", "en": "In the lower boxes"}, "type": "choice", "default": "socket", "options": [{"id": "socket", "name": {"pt": "Tomada", "en": "Socket"}}, {"id": "switch", "name": {"pt": "Interruptor", "en": "Switch"}}, {"id": "blank", "name": {"pt": "Tampa cega", "en": "Blank cover"}}]},
+  {"id": "metal", "name": {"pt": "Eletroduto", "en": "Conduit"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised"},
+  {"id": "case", "name": {"pt": "Caixas", "en": "Boxes"}, "type": "material", "kinds": ["metal", "paint", "plastic"], "default": "alu_natural"}
+ ],
+ "let": [
+  {"id": "r", "is": "dia / 2"},
+  {"id": "dp", "is": "max(0.045, dia + 0.016)"},
+  {"id": "d", "is": "dp + 0.006"},
+  {"id": "zb", "is": "-0.003"},
+  {"id": "zc", "is": "zb"},
+  {"id": "yc", "is": "h - 0.0525"},
+  {"id": "nb", "is": "max(1, min(drops, floor(w / 0.35)))"},
+  {"id": "nd", "is": "nb"},
+  {"id": "ds", "is": "w / nb"},
+  {"id": "ns", "is": "max(1, round(w / 1.1))"},
+  {"id": "nv", "is": "max(1, round((h - 0.3) / 1))"}
+ ],
+ "parts": [
+  {"shape": "cyl", "size": ["r", "w", "r"], "at": [0, "(yc) + (-(w) / 2)", "zc"], "turn": [0, 0, 90], "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["r + 0.003", 0.035, "r + 0.003"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.0175)", "(yc) + (-(0.035) / 2)", "zc"], "turn": [0, 0, 90], "count": 2, "round": 0.002, "material": "case", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["r", "yc - 0.07", "r"], "at": ["(-w / 2 + ds * (i + 0.5))", 0.06, "zc"], "count": "nd", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["0.05", 0.105, "dp - 0.003"], "at": ["(-w / 2 + ds * (i + 0.5))", "yc - 0.0525", "zb"], "count": "nb", "round": 0.005, "material": "case", "levels": [0, 2]},
+  {"shape": "box", "size": [0.052, 0.09, 0.003], "at": ["(-w / 2 + ds * (i + 0.5))", "yc - 0.045", "zb + dp / 2 + 0.0001"], "count": "nb", "round": 0.001, "material": "case", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.004, 0.002, 0.004], "at": ["(-w / 2 + ds * (floor(i / 2) + 0.5))", "(yc + (i % 2 == 0 ? -1 : 1) * 0.036) + (-(0.002) / 2)", "(zb + dp / 2 + 0.0015) + ((0.002) / 2)"], "turn": [90, 0, 0], "count": "nb * 2", "material": "steel_brushed", "levels": [0, 0]},
+  {"shape": "cyl", "size": ["r + 0.006", 0.03, "r + 0.006"], "at": ["(-w / 2 + ds * (floor(i / 2) + 0.5)) + (i % 2 == 0 ? -1 : 1) * 0.036", "(yc) + (-(0.03) / 2)", "zc"], "turn": [0, 0, 90], "count": "nb * 2", "round": 0.002, "material": "case", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["r + 0.006", 0.03, "r + 0.006"], "at": ["(-w / 2 + ds * (floor(i / 2) + 0.5))", "i % 2 == 0 ? yc - 0.08 : 0.1", "zc"], "count": "nd * 2", "round": 0.002, "material": "case", "levels": [0, 1]},
+  {"shape": "box", "size": [0.07, 0.115, "dp - 0.004"], "at": ["(-w / 2 + ds * (i + 0.5))", 0, "zb - 0.002"], "count": "nd", "round": 0.005, "material": "case", "levels": [0, 2]},
+  {"shape": "box", "size": [0.074, 0.119, 0.004], "at": ["(-w / 2 + ds * (i + 0.5))", -0.002, "zb + dp / 2 - 0.002"], "count": "nd", "round": 0.0015, "material": "case", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.004, 0.002, 0.004], "at": ["(-w / 2 + ds * (floor(i / 2) + 0.5))", "(i % 2 == 0 ? 0.011 : 0.104) + (-(0.002) / 2)", "(zb + dp / 2 + 0.0015) + ((0.002) / 2)"], "turn": [90, 0, 0], "count": "nd * 2", "material": "steel_brushed", "levels": [0, 0]},
+  {"shape": "prism", "size": [0.004], "points": [[-0.0145, 0], [-0.0085, -0.008], [0.0085, -0.008], [0.0145, 0], [0.0085, 0.008], [-0.0085, 0.008]], "at": ["(-w / 2 + ds * (i + 0.5))", 0.0575, "zb + dp / 2 + 0.003"], "count": "nd", "round": 0.001, "material": "plastic_white", "levels": [0, 1], "when": "fit == 0"},
+  {"shape": "cyl", "size": [0.0024, 0.001, 0.0024], "at": ["(-w / 2 + ds * (floor(i / 3) + 0.5)) + 0.0095 * (i % 3 - 1)", "(0.0575 - (i % 3 == 1 ? 0.003 : 0)) + (-(0.001) / 2)", "(zb + dp / 2 + 0.0045) + ((0.001) / 2)"], "turn": [90, 0, 0], "count": "nd * 3", "material": "shadow_gap", "levels": [0, 0], "when": "fit == 0"},
+  {"shape": "box", "size": [0.024, 0.05, 0.003], "at": ["(-w / 2 + ds * (i + 0.5))", "(0.0575) + (-(0.05) / 2)", "(zb + dp / 2 + 0.0015) + ((0.003) / 2)"], "count": "nd", "round": 0.001, "material": "plastic_white", "levels": [0, 1], "when": "fit == 1"},
+  {"shape": "box", "size": [0.02, 0.044, 0.007], "at": ["(-w / 2 + ds * (i + 0.5))", 0.0355, "zb + dp / 2 + 0.0055"], "count": "nd", "round": 0.0015, "turn": [4, 0, 0], "moves": "key", "material": "plastic_white", "levels": [0, 1], "when": "fit == 1"},
+  {"shape": "cyl", "size": ["r + 0.0025", 0.018, "r + 0.0025"], "at": ["-w / 2 + w * (i + 0.5) / ns + 0.12 * (nb > 0)", "(yc) + (-(0.018) / 2)", "zc"], "turn": [0, 0, 90], "count": "ns", "material": "case", "levels": [0, 1]},
+  {"shape": "box", "size": [0.018, "r * 2 + 0.05", 0.003], "at": ["-w / 2 + w * (i + 0.5) / ns + 0.12 * (nb > 0)", "(yc) + (-(r * 2 + 0.05) / 2)", "(-d / 2) + ((0.003) / 2)"], "count": "ns", "round": 0.001, "material": "case", "levels": [0, 0]},
+  {"shape": "cyl", "size": ["r + 0.0025", 0.018, "r + 0.0025"], "at": ["(-w / 2 + ds * (floor(i / nv) + 0.5))", "0.14 + (yc - 0.28) * (i % nv + 0.5) / nv", "zc"], "count": "nd * nv", "material": "case", "levels": [0, 1]},
+  {"shape": "box", "size": ["r * 2 + 0.05", 0.018, 0.003], "at": ["(-w / 2 + ds * (floor(i / nv) + 0.5))", "0.14 + (yc - 0.28) * (i % nv + 0.5) / nv", "-d / 2 + 0.0015"], "count": "nd * nv", "round": 0.001, "material": "case", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "key", "name": {"pt": "Interruptores", "en": "Switches"}, "kind": "hinge", "axis": [1, 0, 0], "each": "fit == 1 ? nd : 0", "at": [0, 0.0575, "zb + dp / 2 + 0.004"], "open": -8, "seconds": 0.15, "say": {"pt": ["Ligar", "Desligar"], "en": ["On", "Off"]}}
+ ],
+ "anchors": [
+  {"id": "plug", "kind": "power", "at": ["(-w / 2 + ds * (i + 0.5))", 0.0575, "d / 2"], "face": 0, "count": "fit == 0 ? nd : 0"}
+ ],
+ "facts": [
+  {"id": "points", "name": {"pt": "Pontos", "en": "Points"}, "is": "nd", "unit": "count"}
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "id": "confessional",
+ "name": {"pt": "Confessionário", "en": "Confessional"},
+ "group": "interior.worship",
+ "place": "floor",
+ "source": "Medidas de mercado: confessionário de três corpos com 2,20 a 2,80 m de largura, 90 cm a 1,10 m de profundidade e 2,20 a 2,60 m de altura; banco do padre a 45 cm, grade de 30 x 40 cm a 1,05 m do piso, genuflexório a 15 cm",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 0.9},
+ "over": 0.03,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1.7, "max": 3.4, "step": 0.001, "default": 2.5, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.85, "max": 1.3, "step": 0.001, "default": 1.0, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 2.25, "max": 3.0, "step": 0.001, "default": 2.5, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "sides", "name": {"pt": "Lugares de confissão", "en": "Penitents' places"}, "type": "choice", "default": "both", "options": [{"id": "both", "name": {"pt": "Dos dois lados", "en": "Both sides"}}, {"id": "one", "name": {"pt": "De um lado só", "en": "One side"}}]},
+  {"id": "crown", "name": {"pt": "Coroamento", "en": "Top"}, "type": "choice", "default": "arch", "options": [{"id": "arch", "name": {"pt": "Arco com cruz", "en": "Arch with a cross"}}, {"id": "gable", "name": {"pt": "Frontão", "en": "Gable"}}, {"id": "flat", "name": {"pt": "Cornija reta", "en": "Flat cornice"}}]},
+  {"id": "closed", "name": {"pt": "Lado do penitente", "en": "Penitent's side"}, "type": "choice", "default": "curtain", "options": [{"id": "curtain", "name": {"pt": "Cortina", "en": "Curtain"}}, {"id": "open", "name": {"pt": "Aberto", "en": "Open"}}]},
+  {"id": "wood", "name": {"pt": "Madeira", "en": "Wood"}, "type": "material", "kinds": ["wood", "paint"], "default": "walnut_warm"},
+  {"id": "cloth", "name": {"pt": "Cortina e estofado", "en": "Curtain and upholstery"}, "type": "material", "kinds": ["fabric", "leather"], "default": "cloth_wine"},
+  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass"}
+ ],
+ "let": [
+  {"id": "nb", "is": "sides == 0 ? 3 : 2"},
+  {"id": "bw", "is": "(w - 0.14) / nb"},
+  {"id": "half_", "is": "min(bw * 0.62, bw / 2 + 0.05)"},
+  {"id": "ph", "is": "crown == 0 ? min(0.4, bw * 0.42) : crown == 1 ? min(0.42, w * 0.16) : 0"},
+  {"id": "hb", "is": "h - ph"},
+  {"id": "dw", "is": "bw - 0.1"},
+  {"id": "dh", "is": "hb - 0.52"},
+  {"id": "bars_", "is": "max(4, round(dw / 0.075))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w - 0.02", 0.1, "d - 0.02"], "at": [0, 0, 0], "round": 0.006, "hide": ["bottom"], "grain": "x", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.14", "hb - 0.24", 0.02], "at": [0, 0.1, "-d / 2 + 0.035"], "hide": ["top", "bottom"], "grain": "y", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": [0.036, "hb - 0.24", "d - 0.09"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.07)", 0.1, -0.005], "count": 2, "hide": ["top", "bottom"], "grain": "y", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": [0.012, "hb - 0.62", "d - 0.36"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.049)", 0.26, -0.005], "count": 2, "round": 0.004, "grain": "y", "material": "wood", "levels": [0, 0]},
+  {"shape": "prism", "size": [0.03], "points": [["-d / 2 + 0.046", 0.1], ["d / 2 - 0.05", 0.1], ["d / 2 - 0.05", "hb - 0.14"], ["-d / 2 + 0.046", "hb - 0.14"]], "at": ["-w / 2 + 0.07 + (w - 0.14) / nb * (i + 1)", 0, 0], "turn": [0, -90, 0], "count": "nb - 1", "holes": [[["-0.16", 1.02], ["0.14", 1.02], ["0.14", 1.42], ["-0.16", 1.42]]], "grain": "y", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": [0.03, "hb - 0.24", "d - 0.1"], "at": ["-w / 2 + 0.07 + (w - 0.14) / nb * (i + 1)", 0.1, 0], "count": "nb - 1", "hide": ["top", "bottom"], "material": "wood", "levels": [2, 2]},
+  {"shape": "box", "size": [0.008, 0.404, 0.007], "at": ["-w / 2 + 0.07 + (w - 0.14) / nb * (floor(i / 7) + 1)", 1.018, "-0.16 + 0.3 * (i % 7 + 1) / 8"], "count": "(nb - 1) * 7", "hide": ["top", "bottom"], "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": [0.007, 0.007, 0.304], "at": ["-w / 2 + 0.07 + (w - 0.14) / nb * (floor(i / 9) + 1)", "1.02 + 0.4 * (i % 9 + 1) / 10", -0.01], "count": "(nb - 1) * 9", "hide": ["front", "back"], "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": [0.09, "hb - 0.24", 0.07], "at": ["-w / 2 + 0.07 + (w - 0.14) / nb * i", 0.1, "d / 2 - 0.05"], "count": "nb + 1", "round": 0.004, "hide": ["top", "bottom"], "grain": "y", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "j", "is": "i"}], "size": [0.112, 0.1, 0.086], "at": ["-w / 2 + 0.07 + (w - 0.14) / nb * i", "i <= nb ? 0.1 : hb - 0.24", "d / 2 - 0.05"], "count": "nb + 1", "round": 0.005, "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": [0.112, 0.06, 0.086], "at": ["-w / 2 + 0.07 + (w - 0.14) / nb * i", "hb - 0.202", "d / 2 - 0.05"], "count": "nb + 1", "round": 0.005, "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": [0.012, "hb - 0.6", 0.006], "at": ["-w / 2 + 0.07 + (w - 0.14) / nb * floor(i / 2) + (i % 2 == 0 ? -1 : 1) * 0.02", 0.26, "d / 2 - 0.0135"], "count": "2 * (nb + 1)", "hide": ["back"], "material": "wood", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.04", 0.1, "d - 0.02"], "at": [0, "hb - 0.14", 0], "round": 0.004, "grain": "x", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.02", 0.025, "d - 0.002"], "at": [0, "hb - 0.065", 0], "round": 0.006, "grain": "x", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.04, "d"], "at": [0, "hb - 0.04", 0], "round": 0.01, "grain": "x", "material": "wood", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.03], "points": [["-bw / 2 + 0.045", 0, 0, "-bw * 0.13"], ["bw / 2 - 0.045", 0], ["bw / 2 - 0.045", "0.29"], ["-bw / 2 + 0.045", "0.29"]], "at": ["(-w / 2 + 0.07 + (w - 0.14) / nb * ((i) + 0.5))", "hb - 0.43", "d / 2 - 0.05"], "count": "nb", "material": "wood", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.06], "points": [["-half_", 0], ["half_", 0, 0, "ph"]], "at": ["(-w / 2 + 0.07 + (w - 0.14) / nb * ((1) + 0.5))", "hb", "d / 2 - 0.06"], "round": 0.006, "material": "wood", "levels": [0, 2], "when": "crown == 0"},
+  {"shape": "prism", "size": [0.02], "points": [["0.06 - half_", 0.035], ["half_ - 0.06", 0.035, 0, "ph - 0.075"]], "at": ["(-w / 2 + 0.07 + (w - 0.14) / nb * ((1) + 0.5))", "hb", "d / 2 - 0.0245"], "material": "cloth", "levels": [0, 0], "when": "crown == 0"},
+  {"shape": "box", "size": ["(ph - 0.12) * 0.12", "ph - 0.12", 0.01], "at": ["(-w / 2 + 0.07 + (w - 0.14) / nb * ((1) + 0.5))", "hb + 0.06", "d / 2 - 0.012"], "round": 0.001, "material": "metal", "levels": [0, 1], "when": "crown == 0"},
+  {"shape": "box", "size": ["(ph - 0.12) * 0.6", "(ph - 0.12) * 0.12", 0.01], "at": ["(-w / 2 + 0.07 + (w - 0.14) / nb * ((1) + 0.5))", "(hb + 0.06) + ((ph - 0.12) * 0.62)", "d / 2 - 0.012"], "round": 0.001, "material": "metal", "levels": [0, 1], "when": "crown == 0"},
+  {"shape": "cyl", "size": [0.035, 0.05, 0.02], "at": ["(-w / 2 + 0.07 + (w - 0.14) / nb * ((i * 2) + 0.5))", "hb", "d / 2 - 0.09"], "count": "nb - 1", "material": "wood", "levels": [0, 0], "when": "crown == 0"},
+  {"shape": "ball", "size": [0.038], "at": ["(-w / 2 + 0.07 + (w - 0.14) / nb * ((i * 2) + 0.5))", "hb + 0.078", "d / 2 - 0.09"], "count": "nb - 1", "material": "wood", "levels": [0, 0], "when": "crown == 0"},
+  {"shape": "prism", "size": ["d - 0.02"], "points": [["-w / 2 + 0.02", 0], ["w / 2 - 0.02", 0], [0, "ph"]], "at": [0, "hb", 0], "round": 0.006, "material": "wood", "levels": [0, 2], "when": "crown == 1"},
+  {"shape": "prism", "size": [0.014], "points": [["-w / 2 + 0.24", 0.04], ["w / 2 - 0.24", 0.04], [0, "ph - 0.05"]], "at": [0, "hb", "d / 2 - 0.006"], "round": 0.004, "material": "wood", "levels": [0, 0], "when": "crown == 1"},
+  {"shape": "box", "size": ["(ph * 0.55) * 0.13", "ph * 0.55", 0.01], "at": [0, "hb + 0.08", "d / 2 + 0.004"], "round": 0.001, "material": "metal", "levels": [0, 1], "when": "crown == 1"},
+  {"shape": "box", "size": ["(ph * 0.55) * 0.6", "(ph * 0.55) * 0.13", 0.01], "at": [0, "(hb + 0.08) + ((ph * 0.55) * 0.62)", "d / 2 + 0.004"], "round": 0.001, "material": "metal", "levels": [0, 1], "when": "crown == 1"},
+  {"shape": "box", "size": [0.06, "dh", 0.034], "at": ["(-w / 2 + 0.07 + (w - 0.14) / nb * ((1) + 0.5)) + (i == 0 ? -1 : 1) * (dw / 2 - 0.03)", 0.104, "d / 2 - 0.05"], "count": 2, "round": 0.003, "grain": "y", "material": "wood", "levels": [0, 2], "moves": "door"},
+  {"shape": "box", "size": ["dw - 0.12", "i == 0 ? 0.09 : 0.07", 0.034], "at": ["(-w / 2 + 0.07 + (w - 0.14) / nb * ((1) + 0.5))", "i == 0 ? 0.104 : i == 1 ? 1.02 : 0.034 + dh", "d / 2 - 0.05"], "count": 3, "hide": ["left", "right"], "grain": "x", "material": "wood", "levels": [0, 2], "moves": "door"},
+  {"shape": "box", "size": ["dw - 0.12", 0.83, 0.014], "at": ["(-w / 2 + 0.07 + (w - 0.14) / nb * ((1) + 0.5))", 0.192, "d / 2 - 0.05"], "hide": ["left", "right", "top", "bottom"], "grain": "y", "material": "wood", "levels": [0, 2], "moves": "door"},
+  {"shape": "box", "size": ["dw - 0.2", 0.72, 0.012], "at": ["(-w / 2 + 0.07 + (w - 0.14) / nb * ((1) + 0.5))", 0.246, "d / 2 - 0.038"], "round": 0.005, "grain": "y", "material": "wood", "levels": [0, 0], "moves": "door"},
+  {"shape": "box", "size": [0.016, "dh - 1.05", 0.016], "at": ["(-w / 2 + 0.07 + (w - 0.14) / nb * ((1) + 0.5)) - (dw - 0.12) / 2 + (dw - 0.12) * (i + 0.5) / bars_", 1.088, "d / 2 - 0.05"], "count": "bars_", "turn": [0, 45, 0], "hide": ["top", "bottom"], "material": "wood", "levels": [0, 1], "moves": "door"},
+  {"shape": "box", "size": [0.026, 0.05, 0.026], "at": ["(-w / 2 + 0.07 + (w - 0.14) / nb * ((1) + 0.5)) - (dw - 0.12) / 2 + (dw - 0.12) * (i + 0.5) / bars_", "1.063 + (dh - 1.05) / 2", "d / 2 - 0.05"], "count": "bars_", "turn": [0, 45, 0], "round": 0.005, "material": "wood", "levels": [0, 0], "moves": "door"},
+  {"shape": "box", "size": ["dw - 0.12", "dh - 1.0", 0.004], "at": ["(-w / 2 + 0.07 + (w - 0.14) / nb * ((1) + 0.5))", 1.07, "d / 2 - 0.066"], "hide": ["left", "right", "top", "bottom"], "material": "cloth", "levels": [0, 2], "moves": "door"},
+  {"shape": "lathe", "points": [[0, 0], [0.012, 0], [0.01, 0.02], [0.02, 0.032], [0.02, 0.042], [0, 0.048]], "at": ["(-w / 2 + 0.07 + (w - 0.14) / nb * ((1) + 0.5)) + dw / 2 - 0.03", 1.055, "d / 2 - 0.033"], "turn": [90, 0, 0], "material": "metal", "levels": [0, 0], "moves": "door"},
+  {"shape": "box", "size": ["bw - 0.06", 0.35, 0.42], "at": ["(-w / 2 + 0.07 + (w - 0.14) / nb * ((1) + 0.5))", 0.1, "-d / 2 + 0.26"], "hide": ["left", "right", "bottom"], "grain": "x", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": ["bw - 0.08", 0.07, 0.42], "at": ["(-w / 2 + 0.07 + (w - 0.14) / nb * ((1) + 0.5))", 0.445, "-d / 2 + 0.265"], "round": 0.025, "material": "cloth", "levels": [0, 0]},
+  {"shape": "box", "size": ["bw - 0.1", 0.5, 0.05], "at": ["(-w / 2 + 0.07 + (w - 0.14) / nb * ((1) + 0.5))", 0.6, "-d / 2 + 0.072"], "round": 0.02, "material": "cloth", "levels": [0, 0]},
+  {"shape": "box", "size": [0.3, 0.06, "d - 0.3"], "at": ["(-w / 2 + 0.07 + (w - 0.14) / nb * ((i * 2) + 0.5)) + (i == 0 ? 1 : -1) * (bw / 2 - 0.2)", 0.1, -0.04], "count": "nb - 1", "round": 0.004, "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": [0.28, 0.06, "d - 0.34"], "at": ["(-w / 2 + 0.07 + (w - 0.14) / nb * ((i * 2) + 0.5)) + (i == 0 ? 1 : -1) * (bw / 2 - 0.2)", 0.158, -0.04], "count": "nb - 1", "round": 0.02, "material": "cloth", "levels": [0, 0]},
+  {"shape": "box", "size": [0.16, 0.03, 0.5], "at": ["(-w / 2 + 0.07 + (w - 0.14) / nb * ((i * 2) + 0.5)) + (i == 0 ? 1 : -1) * (bw / 2 - 0.095)", 0.93, -0.02], "count": "nb - 1", "round": 0.006, "material": "wood", "levels": [0, 1]},
+  {"shape": "prism", "let": [{"id": "c", "is": "floor(i / ((max(4, round(bw / 0.085))) * 1))"}, {"id": "j", "is": "i % ((max(4, round(bw / 0.085))) * 1)"}, {"id": "pp", "is": "(bw - 0.1) / ((max(4, round(bw / 0.085))) * 1)"}, {"id": "way", "is": "1"}, {"id": "q", "is": "j"}, {"id": "px", "is": "((-w / 2 + 0.07 + (w - 0.14) / nb * ((c * 2) + 0.5)) - (bw - 0.1) / 2) + (pp * (j + 0.5))"}], "size": ["hb - 0.5"], "points": [["(pp) * -0.5000", "-(pp * (0.42 + 0.12 * rand(i + 5))) * 0.0000"], ["(pp) * -0.4330", "-(pp * (0.42 + 0.12 * rand(i + 5))) * 0.5743"], ["(pp) * -0.2500", "-(pp * (0.42 + 0.12 * rand(i + 5))) * 0.8913"], ["(pp) * -0.0000", "-(pp * (0.42 + 0.12 * rand(i + 5))) * 1.0000"], ["(pp) * 0.2500", "-(pp * (0.42 + 0.12 * rand(i + 5))) * 0.8913"], ["(pp) * 0.4330", "-(pp * (0.42 + 0.12 * rand(i + 5))) * 0.5743"], ["(pp) * 0.5000", "-(pp * (0.42 + 0.12 * rand(i + 5))) * 0.0000"]], "at": ["px", "0.13 + (hb - 0.5) / 2", "d / 2 - 0.12"], "turn": [-90, 0, 0], "count": "(closed == 0) ? (nb - 1) * ((max(4, round(bw / 0.085))) * 1) : 0", "moves": "curtain", "grain": "y", "material": "cloth", "levels": [0, 1], "when": "closed == 0"},
+  {"shape": "box", "let": [{"id": "c", "is": "floor(i / ((max(4, round(bw / 0.085))) * 1))"}, {"id": "j", "is": "i % ((max(4, round(bw / 0.085))) * 1)"}, {"id": "pp", "is": "(bw - 0.1) / ((max(4, round(bw / 0.085))) * 1)"}, {"id": "way", "is": "1"}, {"id": "q", "is": "j"}, {"id": "px", "is": "((-w / 2 + 0.07 + (w - 0.14) / nb * ((c * 2) + 0.5)) - (bw - 0.1) / 2) + (pp * (j + 0.5))"}], "size": ["pp", "hb - 0.5", "pp * 0.5"], "at": ["px", 0.13, "(d / 2 - 0.12) + (pp * 0.12)"], "count": "(closed == 0) ? (nb - 1) * ((max(4, round(bw / 0.085))) * 1) : 0", "moves": "curtain", "hide": ["top", "bottom", "left", "right", "back"], "material": "cloth", "levels": [2, 2], "when": "closed == 0"},
+  {"shape": "cyl", "size": [0.009, "bw - 0.09", 0.009], "at": ["(-w / 2 + 0.07 + (w - 0.14) / nb * ((i * 2) + 0.5))", "(hb - 0.36) + (-(bw - 0.09) / 2)", "d / 2 - 0.12"], "turn": [0, 0, 90], "count": "closed == 0 ? nb - 1 : 0", "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": [0.07, 0.05, 0.03], "at": ["(-w / 2 + 0.07 + (w - 0.14) / nb * ((i) + 0.5))", "hb - 0.127", "d / 2 + 0.003"], "count": "nb", "round": 0.004, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.045, 0.026, 0.004], "at": ["(-w / 2 + 0.07 + (w - 0.14) / nb * ((i) + 0.5))", "hb - 0.115", "d / 2 + 0.0185"], "count": "nb", "pick": "i == 1 ? 1 : 0", "hide": ["back"], "material": ["led_red", "led_green"], "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "door", "name": {"pt": "Porta do padre", "en": "Priest's door"}, "kind": "hinge", "axis": [0, 1, 0], "at": ["(-w / 2 + 0.07 + (w - 0.14) / nb * ((1) + 0.5)) - dw / 2", 0, "d / 2 - 0.04"], "open": -100, "seconds": 0.9},
+  {"id": "curtain", "name": {"pt": "Cortinas", "en": "Curtains"}, "kind": "slide", "axis": [1, 0, 0], "each": "closed == 0 ? (nb - 1) * max(4, round(bw / 0.085)) : 0", "open": "-1 * ((i % ((max(4, round(bw / 0.085))) * 1)) * ((bw - 0.1) / ((max(4, round(bw / 0.085))) * 1) - 0.03))", "seconds": 1.6}
+ ],
+ "lights": [
+  {"at": ["(-w / 2 + 0.07 + (w - 0.14) / nb * ((i) + 0.5))", "hb - 0.3", 0.05], "lumens": 110, "kelvin": 2700, "count": "nb"}
+ ],
+ "anchors": [
+  {"id": "priest", "kind": "sit", "at": ["(-w / 2 + 0.07 + (w - 0.14) / nb * ((1) + 0.5))", 0.5, "-d / 2 + 0.3"], "face": 0},
+  {"id": "penitent", "kind": "stand", "at": ["(-w / 2 + 0.07 + (w - 0.14) / nb * ((i * 2) + 0.5)) + (i == 0 ? 1 : -1) * (bw / 2 - 0.3)", 0.2, -0.04], "face": "i == 0 ? 90 : -90", "count": "nb - 1"}
+ ],
+ "facts": [
+  {"id": "places", "name": {"pt": "Penitentes", "en": "Penitents"}, "is": "nb - 1", "unit": "count"}
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "id": "rebar_pile",
+ "name": {"pt": "Pilha de vergalhões", "en": "Rebar pile"},
+ "group": "city.works",
+ "place": "ground",
+ "source": "ABNT NBR 7480: vergalhões CA-50 de 6,3 a 40 mm; Medidas de mercado: barras de 12 m cortadas ou dobradas ao meio, feixes amarrados com arame, sobre caibros que os livram do chão; estribos prontos ao lado",
+ "box": ["w", "h_", "d"],
+ "over": 0.1,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 1.5, "max": 12, "step": 0.001, "default": 6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.6, "max": 3.5, "step": 0.001, "default": 1.5, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "bar_", "name": {"pt": "Diâmetro das barras", "en": "Bar diameter"}, "type": "length", "unit": "m", "min": 0.01, "max": 0.04, "step": 0.001, "default": 0.02, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "bundles", "name": {"pt": "Feixes por camada", "en": "Bundles in a layer"}, "type": "count", "unit": "count", "min": 1, "max": 7, "step": 1, "default": 4},
+  {"id": "second", "name": {"pt": "Segunda camada", "en": "Second layer"}, "type": "switch", "default": true},
+  {"id": "hoops", "name": {"pt": "Estribos prontos", "en": "Ready-made stirrups"}, "type": "switch", "default": true},
+  {"id": "rebar_m", "name": {"pt": "Aço", "en": "Steel"}, "type": "material", "kinds": ["rebar", "metal"], "default": "rebar"},
+  {"id": "wood", "name": {"pt": "Caibros", "en": "Timbers"}, "type": "material", "kinds": ["wood"], "default": "weathered"}
+ ],
+ "let": [
+  {"id": "rb", "is": "bar_ / 2"},
+  {"id": "per", "is": "19"},
+  {"id": "zoff", "is": "hoops ? 0 - 0.16 : 0"},
+  {"id": "dz_", "is": "d - 0.1 - (hoops ? 0.32 : 0)"},
+  {"id": "nb0", "is": "max(1, min(bundles, floor(dz_ / (rb * 10 + 0.03))))"},
+  {"id": "pb_", "is": "nb0 > 1 ? (dz_ - rb * 10) / max(1, nb0 - 1) : 0"},
+  {"id": "nbt", "is": "nb0 + (second ? max(0, nb0 - 1) : 0)"},
+  {"id": "h_", "is": "0.1 + rb * 10 + (second && nb0 > 1 ? rb * 10 + 0.09 : second ? 0.09 : 0)"},
+  {"id": "nca", "is": "max(2, round(w / 1.8) + 1)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": [0.1, 0.1, "dz_ + 0.1"], "at": ["-w / 2 + 0.3 + (w - 0.6) * i / (nca - 1)", 0, "zoff"], "count": "nca", "round": 0.004, "grain": "z", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": [0.08, 0.07, "max(0.2, dz_ - pb_ + 0.1)"], "at": ["-w / 2 + 0.3 + (w - 0.6) * i / (nca - 1)", "0.12 + rb * 10", "zoff"], "count": "second ? nca : 0", "round": 0.004, "grain": "z", "material": "wood", "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "k", "is": "floor(i / per)"}, {"id": "q", "is": "i % per"}, {"id": "ring_", "is": "q == 0 ? 0 : q < 7 ? 1 : 2"}, {"id": "ph", "is": "q == 0 ? 0 : ring_ == 1 ? (q - 1) * 60 : (q - 7) * 30 + 15"}, {"id": "rr", "is": "ring_ == 0 ? 0 : ring_ == 1 ? 2.05 * rb : 3.98 * rb"}, {"id": "bly", "is": "k < nb0 ? 0 : 1"}, {"id": "bq", "is": "bly ? k - nb0 : k"}, {"id": "zb", "is": "(bq - ((bly ? nb0 - 1 : nb0) - 1) / 2) * pb_"}, {"id": "yb_", "is": "0.1 + rb * 5 + bly * (rb * 10 + 0.09)"}], "path": [["0 - w / 2 + 0.16 * rand(i * 3 + 1)", 0, 0], ["w / 2 - 0.05 - 0.2 * rand(i * 3 + 2)", 0, 0]], "at": [0, "yb_ + rr * cos(ph)", "zoff + zb + rr * sin(ph)"], "radius": "rb", "count": "nbt * per", "pick": "i", "material": ["rebar_m", "rebar_m", "rebar_rust"], "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}, {"id": "q", "is": "i % per"}, {"id": "ring_", "is": "q == 0 ? 0 : q < 7 ? 1 : 2"}, {"id": "ph", "is": "q == 0 ? 0 : ring_ == 1 ? (q - 1) * 60 : (q - 7) * 30 + 15"}, {"id": "rr", "is": "ring_ == 0 ? 0 : ring_ == 1 ? 2.05 * rb : 3.98 * rb"}, {"id": "bly", "is": "k < nb0 ? 0 : 1"}, {"id": "bq", "is": "bly ? k - nb0 : k"}, {"id": "zb", "is": "(bq - ((bly ? nb0 - 1 : nb0) - 1) / 2) * pb_"}, {"id": "yb_", "is": "0.1 + rb * 5 + bly * (rb * 10 + 0.09)"}], "size": ["rb * 5", "w - 0.24", "rb * 5"], "at": [0, "yb_ - (w - 0.24) / 2", "zoff + zb"], "count": "nbt", "turn": [0, 0, 90], "material": "rebar_m", "levels": [2, 2]},
+  {"shape": "lathe", "let": [{"id": "k", "is": "floor(i / 3)"}, {"id": "q", "is": "i % per"}, {"id": "ring_", "is": "q == 0 ? 0 : q < 7 ? 1 : 2"}, {"id": "ph", "is": "q == 0 ? 0 : ring_ == 1 ? (q - 1) * 60 : (q - 7) * 30 + 15"}, {"id": "rr", "is": "ring_ == 0 ? 0 : ring_ == 1 ? 2.05 * rb : 3.98 * rb"}, {"id": "bly", "is": "k < nb0 ? 0 : 1"}, {"id": "bq", "is": "bly ? k - nb0 : k"}, {"id": "zb", "is": "(bq - ((bly ? nb0 - 1 : nb0) - 1) / 2) * pb_"}, {"id": "yb_", "is": "0.1 + rb * 5 + bly * (rb * 10 + 0.09)"}], "points": [["rb * 5.02", 0], ["rb * 5.02 + 0.004", 0.002], ["rb * 5.02 + 0.004", 0.01], ["rb * 5.02", 0.012]], "at": ["-w / 2 + w * (i % 3 + 0.6) / 3.2 + 0.006", "yb_", "zoff + zb"], "count": "3 * nbt", "turn": [0, 0, 90], "material": "galvanised", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}, {"id": "q", "is": "i % per"}, {"id": "ring_", "is": "q == 0 ? 0 : q < 7 ? 1 : 2"}, {"id": "ph", "is": "q == 0 ? 0 : ring_ == 1 ? (q - 1) * 60 : (q - 7) * 30 + 15"}, {"id": "rr", "is": "ring_ == 0 ? 0 : ring_ == 1 ? 2.05 * rb : 3.98 * rb"}, {"id": "bly", "is": "k < nb0 ? 0 : 1"}, {"id": "bq", "is": "bly ? k - nb0 : k"}, {"id": "zb", "is": "(bq - ((bly ? nb0 - 1 : nb0) - 1) / 2) * pb_"}, {"id": "yb_", "is": "0.1 + rb * 5 + bly * (rb * 10 + 0.09)"}], "size": [0.002, 0.08, 0.05], "at": ["w / 2 - 0.12", "yb_ - rb * 5 - 0.06", "zoff + zb"], "count": "nbt", "turn": ["10 * rand(i + 5)", 0, 0], "material": "safety_yellow", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "hx", "is": "0.14"}, {"id": "hy", "is": "0.09"}], "path": [["-hx", 0, "-hy"], ["hx", 0, "-hy"], ["hx", 0, "hy"], ["-hx", 0, "hy"], ["-hx", 0, "-hy * 0.94"], ["-hx * 0.6", 0, "-hy * 0.6"]], "at": ["-w * 0.22 + 0.5 * floor(i / 10) + 0.012 * (rand(i + 7) - 0.5)", "0.006 + 0.0085 * (i % 10)", "d / 2 - 0.16 + 0.012 * (rand(i + 8) - 0.5)"], "radius": 0.004, "section": "square", "count": 30, "turn": [0, "6 * (rand(i + 9) - 0.5)", 0], "material": "rebar_m", "levels": [0, 1], "when": "hoops"},
+  {"shape": "box", "size": [0.28, 0.09, 0.18], "at": ["-w * 0.22 + 0.5 * i", 0.003, "d / 2 - 0.16"], "count": "hoops ? 3 : 0", "material": "rebar_m", "levels": [2, 2]}
+ ],
+ "facts": [
+  {"id": "bars", "name": {"pt": "Barras", "en": "Bars"}, "is": "nbt * per", "unit": "count"},
+  {"id": "mass", "name": {"pt": "Peso, cerca de", "en": "Weight, about"}, "is": "round(nbt * per * w * bar_ * bar_ * 6165)", "unit": "kg"}
+ ]
+}

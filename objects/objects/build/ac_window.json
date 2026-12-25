@@ -1,0 +1,66 @@
+{
+ "id": "ac_window",
+ "name": {"pt": "Ar-condicionado de janela", "en": "Window air conditioner"},
+ "group": "build.systems",
+ "place": "wall",
+ "source": "Medidas de mercado: aparelho de janela de 7.500 a 21.000 BTU/h: 47 a 66 cm por 34 a 45 cm e 50 a 75 cm de fundo, com 5 a 8 cm para dentro do cômodo e 20 cm ou mais para fora",
+ "box": ["w", "h", "d"],
+ "cut": {"w": "w - 0.06", "h": "h - 0.06", "y": 0.03},
+ "mount": 1.25,
+ "recess": true,
+ "over": 0.1,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.46, "max": 0.8, "step": 0.001, "default": 0.66, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.36, "max": 0.55, "step": 0.001, "default": 0.45, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Fundo atrás da parede", "en": "Depth behind the face of the wall"}, "type": "length", "unit": "m", "min": 0.45, "max": 0.85, "step": 0.001, "default": 0.62, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "side", "name": {"pt": "Comandos", "en": "Controls"}, "type": "choice", "default": "right", "options": [{"id": "left", "name": {"pt": "À esquerda", "en": "On the left"}}, {"id": "right", "name": {"pt": "À direita", "en": "On the right"}}]},
+  {"id": "face", "name": {"pt": "Frente", "en": "Front"}, "type": "material", "kinds": ["plastic", "paint", "wood"], "default": "plastic_white"},
+  {"id": "body", "name": {"pt": "Gabinete", "en": "Case"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised"},
+  {"id": "trim", "name": {"pt": "Moldura", "en": "Frame"}, "type": "material", "kinds": ["wood", "paint", "metal"], "default": "painted_white"}
+ ],
+ "let": [
+  {"id": "cw", "is": "w - 0.07"},
+  {"id": "ch", "is": "h - 0.07"},
+  {"id": "sd", "is": "side == 0 ? -1 : 1"},
+  {"id": "gw", "is": "cw * 0.7"},
+  {"id": "gx", "is": "-sd * cw * 0.1"},
+  {"id": "gh", "is": "ch * 0.56"},
+  {"id": "gy", "is": "-ch * 0.17"},
+  {"id": "oy", "is": "ch * 0.32"},
+  {"id": "ns", "is": "round(gh / 0.018)"},
+  {"id": "sh_", "is": "(gh - 0.006) / ns"},
+  {"id": "nf", "is": "round(gw / 0.035)"},
+  {"id": "nr", "is": "round(ch / 0.028)"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": [0.018], "points": [["0 + -1 * (w) / 2", "0 + -1 * (h) / 2", 0.004], ["0 + 1 * (w) / 2", "0 + -1 * (h) / 2", 0.004], ["0 + 1 * (w) / 2", "0 + 1 * (h) / 2", 0.004], ["0 + -1 * (w) / 2", "0 + 1 * (h) / 2", 0.004]], "at": [0, "h / 2", "(d / 2) + ((0.018) / 2)"], "holes": [[["0 + -1 * ((w) - 2 * (0.045)) / 2", "0 + -1 * ((h) - 2 * (0.045)) / 2"], ["0 + 1 * ((w) - 2 * (0.045)) / 2", "0 + -1 * ((h) - 2 * (0.045)) / 2"], ["0 + 1 * ((w) - 2 * (0.045)) / 2", "0 + 1 * ((h) - 2 * (0.045)) / 2"], ["0 + -1 * ((w) - 2 * (0.045)) / 2", "0 + 1 * ((h) - 2 * (0.045)) / 2"]]], "round": 0.003, "material": "trim", "levels": [0, 2]},
+  {"shape": "box", "size": ["cw", "ch", "d - 0.03"], "at": [0, "h / 2 - ch / 2", 0.015], "round": 0.003, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["cw - 0.05", "ch - 0.05", 0.012], "at": [0, "h / 2 - ch / 2 + 0.025", "-d / 2 + 0.024"], "material": "shadow_gap", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.03], "points": [["0 + -1 * (cw) / 2", "0 + -1 * (ch) / 2", 0.004], ["0 + 1 * (cw) / 2", "0 + -1 * (ch) / 2", 0.004], ["0 + 1 * (cw) / 2", "0 + 1 * (ch) / 2", 0.004], ["0 + -1 * (cw) / 2", "0 + 1 * (ch) / 2", 0.004]], "at": [0, "h / 2", "(-d / 2) + ((0.03) / 2)"], "holes": [[["0 + -1 * ((cw) - 2 * (0.03)) / 2", "0 + -1 * ((ch) - 2 * (0.03)) / 2"], ["0 + 1 * ((cw) - 2 * (0.03)) / 2", "0 + -1 * ((ch) - 2 * (0.03)) / 2"], ["0 + 1 * ((cw) - 2 * (0.03)) / 2", "0 + 1 * ((ch) - 2 * (0.03)) / 2"], ["0 + -1 * ((cw) - 2 * (0.03)) / 2", "0 + 1 * ((ch) - 2 * (0.03)) / 2"]]], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["cw - 0.056", 0.003, 0.012], "at": [0, "h / 2 - ch / 2 + 0.03 + (ch - 0.06) * (i + 0.5) / nr", "-d / 2 + 0.01"], "count": "nr", "material": "alu_natural", "levels": [0, 1]},
+  {"shape": "box", "size": [0.004, 0.006, "d * 0.34"], "at": ["(i % 2 == 0 ? -1 : 1) * (cw / 2 + 0.0005)", "h / 2 - ch / 2 + 0.05 + (ch - 0.1) * (floor(i / 2) + 0.5) / 7", "-d * 0.26"], "count": 14, "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "prism", "size": [0.06], "points": [["0 + -1 * (cw - 0.004) / 2", "0 + -1 * (ch - 0.004) / 2", 0.02], ["0 + 1 * (cw - 0.004) / 2", "0 + -1 * (ch - 0.004) / 2", 0.02], ["0 + 1 * (cw - 0.004) / 2", "0 + 1 * (ch - 0.004) / 2", 0.02], ["0 + -1 * (cw - 0.004) / 2", "0 + 1 * (ch - 0.004) / 2", 0.02]], "at": [0, "h / 2", "d / 2 + 0.03"], "holes": [[["gx + -1 * (gw) / 2", "gy + -1 * (gh) / 2"], ["gx + 1 * (gw) / 2", "gy + -1 * (gh) / 2"], ["gx + 1 * (gw) / 2", "gy + 1 * (gh) / 2"], ["gx + -1 * (gw) / 2", "gy + 1 * (gh) / 2"]], [["gx + -1 * (gw) / 2", "oy + -1 * (ch * 0.2) / 2"], ["gx + 1 * (gw) / 2", "oy + -1 * (ch * 0.2) / 2"], ["gx + 1 * (gw) / 2", "oy + 1 * (ch * 0.2) / 2"], ["gx + -1 * (gw) / 2", "oy + 1 * (ch * 0.2) / 2"]]], "round": 0.006, "material": "face", "levels": [0, 2]},
+  {"shape": "box", "size": ["cw - 0.06", "ch - 0.06", 0.012], "at": [0, "(h / 2) + (-(ch - 0.06) / 2)", "(d / 2) + ((0.012) / 2)"], "material": "shadow_gap", "levels": [0, 2]},
+  {"shape": "box", "size": ["gw - 0.02", "gh - 0.02", 0.006], "at": ["gx", "(h / 2 + gy) + (-(gh - 0.02) / 2)", "(d / 2 + 0.014) + ((0.006) / 2)"], "material": "screen_mesh", "levels": [0, 0]},
+  {"shape": "box", "size": ["gw - 0.004", "sh_ * 0.62", 0.012], "at": ["gx", "h / 2 + gy - gh / 2 + 0.004 + sh_ * i", "d / 2 + 0.044"], "count": "ns", "round": "ns > 24 ? 0 : 0.0015", "turn": [-18, 0, 0], "moves": "grille", "material": "face", "levels": [0, 1]},
+  {"shape": "box", "size": [0.012, "gh - 0.006", 0.01], "at": ["gx + (i - 1) * gw * 0.48", "h / 2 + gy - gh / 2 + 0.003", "d / 2 + 0.034"], "count": 3, "moves": "grille", "material": "face", "levels": [0, 1]},
+  {"shape": "box", "size": ["gw", "gh", 0.012], "at": ["gx", "h / 2 + gy - gh / 2", "d / 2 + 0.036"], "material": "plastic_grey", "levels": [2, 2]},
+  {"shape": "box", "size": [0.004, "ch * 0.2 - 0.006", 0.04], "at": ["gx - gw / 2 + gw * (i + 0.5) / nf", "h / 2 + oy - ch * 0.1 + 0.003", "d / 2 + 0.034"], "count": "nf", "turn": [0, 0, 0], "moves": "vanes", "material": "plastic_grey", "levels": [0, 1]},
+  {"shape": "box", "size": ["gw - 0.01", 0.005, 0.03], "at": ["gx", "h / 2 + oy - ch * 0.1 + ch * 0.2 * (i + 1) / 4", "d / 2 + 0.02"], "count": 3, "material": "plastic_grey", "levels": [0, 0]},
+  {"shape": "box", "size": ["cw * 0.17", "ch * 0.66", 0.003], "at": ["sd * cw * 0.37", "(h / 2 - ch * 0.1) + (-(ch * 0.66) / 2)", "(d / 2 + 0.06) + ((0.003) / 2)"], "round": 0.001, "material": "alu_natural", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.024, 0.004, 0.024], "at": ["sd * cw * 0.37", "(h / 2 - ch * (0.24 - 0.24 * i)) + (-(0.004) / 2)", "(d / 2 + 0.063) + ((0.004) / 2)"], "turn": [90, 0, 0], "count": 2, "material": "plastic_black", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.018, 0.018, 0.015], "at": ["sd * cw * 0.37", "(h / 2 - ch * (0.24 - 0.24 * i)) + (-(0.018) / 2)", "(d / 2 + 0.067) + ((0.018) / 2)"], "turn": [90, 0, 0], "count": 2, "round": 0.002, "moves": "knob", "material": "face", "levels": [0, 1]},
+  {"shape": "box", "size": [0.003, 0.014, 0.003], "at": ["sd * cw * 0.37", "h / 2 - ch * (0.24 - 0.24 * i) + 0.001", "d / 2 + 0.086"], "count": 2, "moves": "knob", "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "tube", "let": [{"id": "a", "is": "-30 + 40 * (i % 7)"}], "path": [["0.028 * cos(a)", "0.028 * sin(a)", 0], ["0.033 * cos(a)", "0.033 * sin(a)", 0]], "at": ["sd * cw * 0.37", "h / 2 - ch * (0.24 - 0.24 * floor(i / 7))", "d / 2 + 0.0635"], "radius": 0.0015, "section": "square", "count": 14, "material": "plastic_black", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "grille", "name": {"pt": "Grade do filtro", "en": "Filter grille"}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, "h / 2 + gy - gh / 2", "d / 2 + 0.05"], "open": 72, "seconds": 0.8},
+  {"id": "vanes", "name": {"pt": "Direção do ar", "en": "Air direction"}, "kind": "hinge", "axis": [0, 1, 0], "each": "nf", "at": ["gx - gw / 2 + gw * (i + 0.5) / nf", 0, "d / 2 + 0.034"], "open": 32, "seconds": 0.8, "say": {"pt": ["Virar", "Endireitar"], "en": ["Turn", "Straighten"]}},
+  {"id": "knob", "name": {"pt": "Botões", "en": "Knobs"}, "kind": "hinge", "axis": [0, 0, 1], "each": 2, "at": ["sd * cw * 0.37", "h / 2 - ch * (0.24 - 0.24 * i)", 0], "open": -120, "seconds": 0.5, "say": {"pt": ["Ligar", "Desligar"], "en": ["On", "Off"]}}
+ ],
+ "anchors": [
+  {"id": "controls", "kind": "hand", "at": ["sd * cw * 0.37", "h / 2", "d / 2 + 0.09"], "face": 180},
+  {"id": "power", "kind": "power", "at": ["sd * cw / 2", 0.05, "d / 2"], "face": 0}
+ ]
+}

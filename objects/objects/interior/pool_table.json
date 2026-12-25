@@ -1,0 +1,75 @@
+{
+ "id": "pool_table",
+ "name": {"pt": "Mesa de sinuca", "en": "Billiard table"},
+ "group": "interior.culture",
+ "place": "floor",
+ "source": "Medidas de mercado: mesa de sinuca com campo de jogo de 2,84 x 1,42 m (2 por 1), topo da tabela a 85 cm do piso, seis caçapas de 9 a 11 cm, tabela de 12 a 15 cm; bola de 54 mm, taco de 1,45 m",
+ "box": ["fl + 0.36", "h", "fw + 0.36"],
+ "clear": {"front": 1.5, "back": 1.5},
+ "fixed": "z",
+ "over": 0.03,
+ "params": [
+  {"id": "fl", "name": {"pt": "Comprimento do campo de jogo", "en": "Length of the playing field"}, "type": "length", "unit": "m", "min": 1.98, "max": 3.57, "step": 0.001, "default": 2.84, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.78, "max": 0.92, "step": 0.001, "default": 0.85, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "legs", "name": {"pt": "Pés", "en": "Legs"}, "type": "choice", "default": "turned", "options": [{"id": "turned", "name": {"pt": "Torneados", "en": "Turned"}}, {"id": "block", "name": {"pt": "Blocos retos", "en": "Square blocks"}}, {"id": "steel", "name": {"pt": "Aço em V", "en": "Steel V"}}]},
+  {"id": "balls", "name": {"pt": "Bolas", "en": "Balls"}, "type": "choice", "default": "sinuca", "options": [{"id": "sinuca", "name": {"pt": "Sinuca, 8 bolas", "en": "Sinuca, 8 balls"}}, {"id": "eight", "name": {"pt": "Bola 8, 16 bolas", "en": "Eight-ball, 16 balls"}}, {"id": "none", "name": {"pt": "Sem", "en": "None"}}]},
+  {"id": "cues", "name": {"pt": "Tacos e giz", "en": "Cues and chalk"}, "type": "switch", "default": true},
+  {"id": "wood", "name": {"pt": "Madeira", "en": "Wood"}, "type": "material", "kinds": ["wood", "paint"], "default": "walnut"},
+  {"id": "cloth", "name": {"pt": "Pano", "en": "Cloth"}, "type": "material", "kinds": ["fabric", "leather"], "default": "pool_green"},
+  {"id": "metal", "name": {"pt": "Boca das caçapas", "en": "Pocket rims"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass"}
+ ],
+ "let": [
+  {"id": "fw", "is": "fl / 2"},
+  {"id": "bed", "is": "h - 0.045"},
+  {"id": "lh", "is": "bed - 0.186"},
+  {"id": "per", "is": "fl > 2.5 ? 3 : 2"},
+  {"id": "cue_", "is": "min(1.45, fl * 0.55)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["fl + 0.13", 0.03, "fw + 0.13"], "at": [0, "bed - 0.03", 0], "hide": ["bottom"], "material": "cloth", "levels": [0, 2]},
+  {"shape": "box", "size": ["fl + 0.3", 0.14, "fw + 0.3"], "at": [0, "bed - 0.171", 0], "round": 0.008, "grain": "x", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["fl + 0.33", 0.022, "fw + 0.33"], "at": [0, "bed - 0.186", 0], "round": 0.007, "grain": "x", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": ["fl / 2 - 0.125", 0.078, 0.124], "at": ["(i % 2 == 0 ? -1 : 1) * (fl / 4 + 0.0125)", "h - 0.078", "(i < 2 ? -1 : 1) * (fw / 2 + 0.118)"], "count": 4, "round": 0.01, "grain": "x", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": [0.15, 0.077, 0.056], "at": [0, "h - 0.078", "(i == 0 ? -1 : 1) * (fw / 2 + 0.15)"], "count": 2, "round": 0.006, "hide": ["left", "right"], "grain": "x", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": [0.124, 0.078, "fw - 0.1"], "at": ["(i == 0 ? -1 : 1) * (fl / 2 + 0.118)", "h - 0.078", 0], "count": 2, "round": 0.01, "grain": "z", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": ["fl + 0.36", 0.078, 0.13], "at": [0, "h - 0.078", "(i == 0 ? -1 : 1) * (fw / 2 + 0.115)"], "count": 2, "material": "wood", "levels": [2, 2]},
+  {"shape": "box", "size": [0.13, 0.078, "fw + 0.1"], "at": ["(i == 0 ? -1 : 1) * (fl / 2 + 0.115)", "h - 0.078", 0], "count": 2, "hide": ["front", "back"], "material": "wood", "levels": [2, 2]},
+  {"shape": "prism", "size": [0.0775], "points": [[-0.05, -0.18], [0.18, -0.18, 0.055], [0.18, 0.05], [0.095, 0.05], [0.093, -0.018], [0.071, -0.071], [0.018, -0.093], [-0.05, -0.095]], "at": ["(i == 0 || i == 1 ? 1 : -1) * fl / 2", "(h - 0.078) + ((0.0775) / 2)", "(i == 0 || i == 3 ? 1 : -1) * fw / 2"], "turn": [-90, "i * 90", 0], "count": 4, "material": "wood", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.026], "points": [["-fl / 2 + 0.045", "-(fw / 2 + 0.056)"], ["-0.055", "-(fw / 2 + 0.056)"], ["-0.072", "-(fw / 2)"], ["-fl / 2 + 0.085", "-(fw / 2)"]], "at": [0, "(h - 0.034) + ((0.026) / 2)", 0], "turn": [-90, "i * 180", 0], "count": 2, "round": 0.004, "material": "cloth", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.026], "points": [["0.055", "-(fw / 2 + 0.056)"], ["fl / 2 - 0.045", "-(fw / 2 + 0.056)"], ["fl / 2 - 0.085", "-(fw / 2)"], ["0.072", "-(fw / 2)"]], "at": [0, "(h - 0.034) + ((0.026) / 2)", 0], "turn": [-90, "i * 180", 0], "count": 2, "round": 0.004, "material": "cloth", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.026], "points": [["-fw / 2 + 0.045", "-(fl / 2 + 0.056)"], ["fw / 2 - 0.045", "-(fl / 2 + 0.056)"], ["fw / 2 - 0.085", "-(fl / 2)"], ["-fw / 2 + 0.085", "-(fl / 2)"]], "at": [0, "(h - 0.034) + ((0.026) / 2)", 0], "turn": [-90, "90 + i * 180", 0], "count": 2, "round": 0.004, "material": "cloth", "levels": [0, 1]},
+  {"shape": "box", "size": [0.006, 0.0008, 0.006], "at": ["-fl / 2 + fl / 8 * (i % 9)", "h - 0.0004", "(i < 9 ? -1 : 1) * (fw / 2 + 0.115)"], "count": 18, "when": "i % 9 != 0 && i % 9 != 4 && i % 9 != 8", "hide": ["bottom"], "material": "ivory", "levels": [0, 0]},
+  {"shape": "lathe", "let": [{"id": "c", "is": "i % 3 - 1"}, {"id": "s", "is": "i < 3 ? -1 : 1"}, {"id": "px", "is": "c * (fl / 2 + 0.018)"}, {"id": "pz", "is": "s * (fw / 2 + (c == 0 ? 0.048 : 0.018))"}, {"id": "arc", "is": "c == 0 ? 190 : 262"}, {"id": "yaw", "is": "atan2(s, -c) - (arc + 360) / 2"}], "points": [[0.055, 0], [0, 0]], "at": ["px", "bed + 0.0012", "pz"], "count": 6, "material": "shadow_gap", "levels": [0, 1]},
+  {"shape": "lathe", "let": [{"id": "c", "is": "i % 3 - 1"}, {"id": "s", "is": "i < 3 ? -1 : 1"}, {"id": "px", "is": "c * (fl / 2 + 0.018)"}, {"id": "pz", "is": "s * (fw / 2 + (c == 0 ? 0.048 : 0.018))"}, {"id": "arc", "is": "c == 0 ? 190 : 262"}, {"id": "yaw", "is": "atan2(s, -c) - (arc + 360) / 2"}], "points": [[0.055, 0.001], [0.055, -0.02], [0.055, -0.05]], "at": ["px", "h - 0.0005", "pz"], "count": 6, "sweep": "arc", "turn": [0, "yaw", 0], "material": "leather_black", "levels": [0, 1]},
+  {"shape": "lathe", "let": [{"id": "c", "is": "i % 3 - 1"}, {"id": "s", "is": "i < 3 ? -1 : 1"}, {"id": "px", "is": "c * (fl / 2 + 0.018)"}, {"id": "pz", "is": "s * (fw / 2 + (c == 0 ? 0.048 : 0.018))"}, {"id": "arc", "is": "c == 0 ? 190 : 262"}, {"id": "yaw", "is": "atan2(s, -c) - (arc + 360) / 2"}], "points": [[0.0775, 0], [0.077, 0.0035], [0.053, 0.0005]], "at": ["px", "h", "pz"], "count": 6, "sweep": "arc", "turn": [0, "yaw", 0], "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": [0.003, 0.0006, "fw"], "at": ["-fl * 0.3", "bed + 0.0003", 0], "hide": ["bottom", "left", "right", "front", "back"], "material": "chalk", "levels": [0, 0]},
+  {"shape": "tube", "path": [["-fw * 0.16 * 0.0", 0, "fw * 0.16 * 1.0"], ["-fw * 0.16 * 0.342", 0, "fw * 0.16 * 0.9397"], ["-fw * 0.16 * 0.6428", 0, "fw * 0.16 * 0.766"], ["-fw * 0.16 * 0.866", 0, "fw * 0.16 * 0.5"], ["-fw * 0.16 * 0.9848", 0, "fw * 0.16 * 0.1736"], ["-fw * 0.16 * 0.9848", 0, "fw * 0.16 * -0.1736"], ["-fw * 0.16 * 0.866", 0, "fw * 0.16 * -0.5"], ["-fw * 0.16 * 0.6428", 0, "fw * 0.16 * -0.766"], ["-fw * 0.16 * 0.342", 0, "fw * 0.16 * -0.9397"], ["-fw * 0.16 * 0.0", 0, "fw * 0.16 * -1.0"]], "at": ["-fl * 0.3", "bed + 0.0004", 0], "radius": 0.0015, "section": "flat", "thick": 0.0012, "material": "chalk", "levels": [0, 0]},
+  {"shape": "box", "size": [0.007, 0.0008, 0.007], "at": ["(i == 0 ? 0 : i == 1 ? 0.25 : 0.41) * fl", "bed + 0.0003", 0], "count": 3, "hide": ["bottom"], "turn": [0, 45, 0], "material": "chalk", "levels": [0, 0]},
+  {"shape": "ball", "let": [{"id": "row", "is": "i < 1 ? 0 : i < 3 ? 1 : i < 6 ? 2 : i < 10 ? 3 : 4"}, {"id": "first", "is": "row * (row + 1) / 2"}, {"id": "bx", "is": "balls == 1 ? (i == 15 ? -fl * 0.3 : fl * 0.24 + row * 0.0475) : (i == 0 ? -0.36 : i == 1 ? 0.33 : i == 2 || i == 3 || i == 4 ? -0.3 : i == 5 ? 0 : i == 6 ? 0.25 : 0.41) * fl"}, {"id": "bz", "is": "balls == 1 ? (i == 15 ? 0.06 : (i - first - row / 2) * 0.0548) : (i == 0 ? 0.05 : i == 2 ? fw * 0.16 : i == 3 ? -fw * 0.16 : i == 1 ? 0.03 : 0)"}], "size": [0.027], "at": ["bx", "bed + 0.0275", "bz"], "count": "balls == 0 ? 8 : balls == 1 ? 16 : 0", "pick": "balls == 1 && i == 0 ? 1 : balls == 1 && i == 4 ? 7 : i", "material": ["ivory", "plastic_red", "plastic_yellow", "plastic_green", "food_choco", "plastic_blue", "food_pink", "lacquer_black", "plastic_yellow", "plastic_blue", "food_pink", "plastic_orange", "plastic_green", "food_choco", "plastic_red", "ivory"], "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "row", "is": "i < 1 ? 0 : i < 3 ? 1 : i < 6 ? 2 : i < 10 ? 3 : 4"}, {"id": "first", "is": "row * (row + 1) / 2"}, {"id": "bx", "is": "balls == 1 ? (i == 15 ? -fl * 0.3 : fl * 0.24 + row * 0.0475) : (i == 0 ? -0.36 : i == 1 ? 0.33 : i == 2 || i == 3 || i == 4 ? -0.3 : i == 5 ? 0 : i == 6 ? 0.25 : 0.41) * fl"}, {"id": "bz", "is": "balls == 1 ? (i == 15 ? 0.06 : (i - first - row / 2) * 0.0548) : (i == 0 ? 0.05 : i == 2 ? fw * 0.16 : i == 3 ? -fw * 0.16 : i == 1 ? 0.03 : 0)"}], "size": [0.05, 0.044, 0.05], "at": ["bx", "bed", "bz"], "count": "balls == 0 ? 8 : balls == 1 ? 16 : 0", "pick": "i", "hide": ["bottom"], "material": ["ivory", "plastic_red", "plastic_yellow", "plastic_green", "food_choco", "plastic_blue", "food_pink", "lacquer_black"], "levels": [1, 2]},
+  {"shape": "tube", "path": [["cue_ * 0.3 * cos(8)", 0.0, "cue_ * 0.3 * sin(8)"], ["cue_ * 0.5 * cos(8)", 0.0, "cue_ * 0.5 * sin(8)"]], "at": ["-fl * 0.05", "bed + 0.0145", "-fw * 0.24"], "radius": 0.0142, "material": "ebonised", "levels": [0, 1], "moves": "cue", "when": "cues"},
+  {"shape": "tube", "path": [["cue_ * 0.08 * cos(8)", 0.0, "cue_ * 0.08 * sin(8)"], ["cue_ * 0.3 * cos(8)", 0.0, "cue_ * 0.3 * sin(8)"]], "at": ["-fl * 0.05", "bed + 0.0145", "-fw * 0.24"], "radius": 0.0125, "material": "cherry", "levels": [0, 1], "moves": "cue", "when": "cues"},
+  {"shape": "tube", "path": [["cue_ * -0.22 * cos(8)", 0.0, "cue_ * -0.22 * sin(8)"], ["cue_ * 0.08 * cos(8)", 0.0, "cue_ * 0.08 * sin(8)"]], "at": ["-fl * 0.05", "bed + 0.0145", "-fw * 0.24"], "radius": 0.01, "material": "maple", "levels": [0, 1], "moves": "cue", "when": "cues"},
+  {"shape": "tube", "path": [["cue_ * -0.488 * cos(8)", 0.0, "cue_ * -0.488 * sin(8)"], ["cue_ * -0.22 * cos(8)", 0.0, "cue_ * -0.22 * sin(8)"]], "at": ["-fl * 0.05", "bed + 0.0145", "-fw * 0.24"], "radius": 0.0072, "material": "maple", "levels": [0, 1], "moves": "cue", "when": "cues"},
+  {"shape": "tube", "path": [["cue_ * -0.5 * cos(8)", 0.0, "cue_ * -0.5 * sin(8)"], ["cue_ * -0.488 * cos(8)", 0.0, "cue_ * -0.488 * sin(8)"]], "at": ["-fl * 0.05", "bed + 0.0145", "-fw * 0.24"], "radius": 0.0074, "material": "plastic_blue", "levels": [0, 1], "moves": "cue", "when": "cues"},
+  {"shape": "box", "size": [0.022, 0.022, 0.022], "at": ["fl * 0.17", "h", "fw / 2 + 0.12"], "turn": [0, 20, 0], "round": 0.002, "material": "plastic_blue", "levels": [0, 0], "when": "cues"},
+  {"shape": "lathe", "let": [{"id": "lx", "is": "-(fl - 0.24) / 2 + (fl - 0.24) * (i % per) / (per - 1)"}, {"id": "lz", "is": "(i < per ? -1 : 1) * (fw / 2 - 0.09)"}], "points": [[0.05, 0], [0.055, 0.045], [0.032, 0.075], [0.066, 0.27], [0.042, "lh - 0.16"], [0.066, "lh - 0.12"]], "at": ["lx", 0, "lz"], "count": "2 * per", "material": "wood", "levels": [0, 0], "when": "legs == 0"},
+  {"shape": "box", "let": [{"id": "lx", "is": "-(fl - 0.24) / 2 + (fl - 0.24) * (i % per) / (per - 1)"}, {"id": "lz", "is": "(i < per ? -1 : 1) * (fw / 2 - 0.09)"}], "size": [0.15, 0.125, 0.15], "at": ["lx", "lh - 0.122", "lz"], "count": "2 * per", "material": "wood", "levels": [0, 1], "when": "legs == 0"},
+  {"shape": "box", "let": [{"id": "lx", "is": "-(fl - 0.24) / 2 + (fl - 0.24) * (i % per) / (per - 1)"}, {"id": "lz", "is": "(i < per ? -1 : 1) * (fw / 2 - 0.09)"}], "size": [0.1, "lh", 0.1], "at": ["lx", 0, "lz"], "count": "2 * per", "hide": ["top", "bottom"], "material": "wood", "levels": [1, 2], "when": "legs == 0"},
+  {"shape": "box", "let": [{"id": "lx", "is": "-(fl - 0.24) / 2 + (fl - 0.24) * (i % per) / (per - 1)"}, {"id": "lz", "is": "(i < per ? -1 : 1) * (fw / 2 - 0.09)"}], "size": [0.16, "lh - 0.05", 0.16], "at": ["lx", 0.05, "lz"], "count": "2 * per", "round": 0.006, "grain": "y", "material": "wood", "levels": [0, 2], "when": "legs == 1"},
+  {"shape": "box", "let": [{"id": "lx", "is": "-(fl - 0.24) / 2 + (fl - 0.24) * (i % per) / (per - 1)"}, {"id": "lz", "is": "(i < per ? -1 : 1) * (fw / 2 - 0.09)"}], "size": [0.13, 0.05, 0.13], "at": ["lx", 0, "lz"], "count": "2 * per", "material": "metal", "levels": [0, 1], "when": "legs == 1"},
+  {"shape": "box", "size": ["fl - 0.4", 0.09, 0.05], "at": [0, 0.16, "(i == 0 ? -1 : 1) * (fw / 2 - 0.09)"], "count": 2, "round": 0.004, "grain": "x", "material": "wood", "levels": [0, 1], "when": "legs == 1"},
+  {"shape": "tube", "path": [[0, "lh", "-fw / 2 + 0.12"], [0, 0.03, "-0.05"], [0, 0.03, "0.05"], [0, "lh", "fw / 2 - 0.12"]], "at": ["-(fl - 0.5) / 2 + (fl - 0.5) * i / (per - 1)", 0, 0], "radius": 0.022, "section": "square", "count": "per", "material": "iron_black", "levels": [0, 2], "when": "legs == 2"},
+  {"shape": "box", "size": [0.09, 0.012, 0.5], "at": ["-(fl - 0.5) / 2 + (fl - 0.5) * i / (per - 1)", 0, 0], "count": "per", "round": 0.002, "material": "iron_black", "levels": [0, 1], "when": "legs == 2"},
+  {"shape": "box", "size": ["fl - 0.5", 0.04, 0.04], "at": [0, 0.1, 0], "round": 0.003, "material": "iron_black", "levels": [0, 2], "when": "legs == 2"}
+ ],
+ "moving": [
+  {"id": "cue", "name": {"pt": "Taco", "en": "Cue"}, "say": {"pt": ["Tacada", "Voltar"], "en": ["Stroke", "Back"]}, "kind": "slide", "axis": ["-cos(8)", 0, "-sin(8)"], "open": 0.12, "seconds": 0.25, "each": "cues ? 1 : 0"}
+ ],
+ "anchors": [
+  {"id": "player", "kind": "stand", "at": ["(i == 0 ? -1 : 1) * (fl / 2 + 0.6)", 0, 0], "face": "i == 0 ? 90 : -90", "count": 2}
+ ],
+ "facts": [
+  {"id": "field", "name": {"pt": "Largura do campo", "en": "Field width"}, "is": "fw", "unit": "m"}
+ ]
+}

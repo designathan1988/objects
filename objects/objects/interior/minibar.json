@@ -1,0 +1,74 @@
+{
+ "id": "minibar",
+ "name": {"pt": "Frigobar", "en": "Minibar"},
+ "group": "interior.hotel_bank",
+ "place": "floor",
+ "source": "Medidas de mercado: frigobar de 40 a 50 cm de largura, 42 a 50 cm de fundo e 50 a 85 cm de altura, 30 a 80 L, porta reversível de 4 cm, silencioso por absorção; bandeja com copos e petiscos em cima",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 0.5},
+ "over": "tray ? 0.11 : 0.03",
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.38, "max": 0.6, "step": 0.001, "default": 0.45, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.42, "max": 0.56, "step": 0.001, "default": 0.47, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.46, "max": 0.9, "step": 0.001, "default": 0.56, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "form", "name": {"pt": "Porta", "en": "Door"}, "type": "choice", "default": "glass", "options": [{"id": "glass", "name": {"pt": "De vidro", "en": "Glass"}}, {"id": "solid", "name": {"pt": "Cega", "en": "Solid"}}]},
+  {"id": "full", "name": {"pt": "Quanto tem dentro", "en": "How full"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.85},
+  {"id": "tray", "name": {"pt": "Bandeja com copos", "en": "Tray with glasses"}, "type": "switch", "default": true},
+  {"id": "lit", "name": {"pt": "Luz interna", "en": "Inner light"}, "type": "switch", "default": true},
+  {"id": "body", "name": {"pt": "Gabinete", "en": "Case"}, "type": "material", "kinds": ["paint", "metal", "wood"], "default": "lacquer_graphite"},
+  {"id": "front", "name": {"pt": "Porta", "en": "Door"}, "type": "material", "kinds": ["wood", "paint", "metal"], "default": "walnut_warm", "when": "form == 1"},
+  {"id": "metal", "name": {"pt": "Puxador", "en": "Handle"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed"}
+ ],
+ "let": [
+  {"id": "rows", "is": "max(2, round((h - 0.09) / 0.19))"},
+  {"id": "sh_", "is": "(h - 0.09) / rows"},
+  {"id": "per", "is": "max(4, floor((w - 0.08) / 0.066))"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": ["d - 0.05"], "points": [["-w / 2", 0.016, 0.004], ["w / 2", 0.016, 0.004], ["w / 2", "h", 0.004], ["-w / 2", "h", 0.004]], "at": [0, 0, -0.025], "holes": [[["-w / 2 + 0.032", 0.05, 0], ["w / 2 - 0.032", 0.05, 0], ["w / 2 - 0.032", "h - 0.034", 0], ["-w / 2 + 0.032", "h - 0.034", 0]]], "material": "body", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", "h - 0.016", "d - 0.05"], "at": [0, 0.016, -0.025], "faces": {"front": "graphite"}, "material": "body", "levels": [2, 2]},
+  {"shape": "box", "size": ["w - 0.06", "h - 0.08", 0.03], "at": [0, 0.048, "-d / 2 + 0.02"], "hide": ["left", "right", "top", "bottom"], "material": "plastic_white", "levels": [0, 1]},
+  {"shape": "box", "size": [0.003, "h - 0.086", "d - 0.09"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.0335)", 0.051, -0.02], "hide": ["front", "back"], "count": 2, "material": "plastic_white", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.068", 0.003, "d - 0.09"], "at": [0, "i == 0 ? 0.0505 : h - 0.0375", -0.02], "hide": ["front", "back"], "count": 2, "material": "plastic_white", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.016, 0.0165, 0.016], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.05)", 0, "(i < 2 ? -1 : 1) * (d / 2 - 0.08)"], "count": 4, "material": "rubber", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.05", "h - 0.07", 0.004], "at": [0, 0.04, "-d / 2 + 0.0015"], "hide": ["front"], "material": "graphite", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.12", 0.004, 0.002], "at": [0, "0.1 + (h - 0.2) * i / 11", "-d / 2 - 0.0012"], "count": 12, "hide": ["front"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.007, 0.014, 0.007], "at": ["w * 0.36", 0.07, "-d / 2 - 0.007"], "turn": [90, 0, 0], "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.072", 0.005, "d - 0.15"], "at": [0, "0.054 + sh_ * (i + 1)", -0.03], "count": "rows - 1", "hide": ["left", "right"], "material": "glass_frosted", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "e", "is": "i % per"}, {"id": "q", "is": "floor(i / per) % rows"}], "size": [0.0305, "min(0.115, sh_ - 0.02)", 0.0305], "at": ["(e - (per - 1) / 2) * (w - 0.08) / per", "0.055 + (q > 0 ? 0.0052 : 0) + sh_ * q", "0.045 - 0.07 * (floor(i / (per * rows)))"], "count": "per * rows * 2", "pick": "floor(rand(floor(i / per) * 3 + floor(e / 2)) * 5.99)", "when": "rand(i) < full && q % 2 == 0", "material": ["pack_coral", "pack_sky", "pack_leaf", "pack_mustard", "signal_white", "pack_navy"], "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "e", "is": "i % per"}, {"id": "q", "is": "floor(i / per) % rows"}], "size": [0.0309, 0.022, 0.0309], "at": ["(e - (per - 1) / 2) * (w - 0.08) / per", "0.055 + (q > 0 ? 0.0052 : 0) + sh_ * q + min(0.115, sh_ - 0.02) * 0.42", "0.045 - 0.07 * (floor(i / (per * rows)))"], "count": "per * rows", "when": "rand(i) < full && q % 2 == 0", "material": "signal_white", "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "e", "is": "i % per"}, {"id": "q", "is": "floor(i / per) % rows"}], "size": [0.0305, 0.007, 0.0255], "at": ["(e - (per - 1) / 2) * (w - 0.08) / per", "0.055 + (q > 0 ? 0.0052 : 0) + sh_ * q + min(0.115, sh_ - 0.02) * 1", "0.045 - 0.07 * (floor(i / (per * rows)))"], "count": "per * rows", "when": "rand(i) < full && q % 2 == 0", "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "e", "is": "i % per"}, {"id": "q", "is": "floor(i / per) % rows"}], "size": [0.0245, "0.3 * min(0.17, sh_ - 0.03)", 0.0245], "at": ["(e - (per - 1) / 2) * (w - 0.08) / per", "0.0602 + sh_ * q + min(0.17, sh_ - 0.03) * 0.18", "0.045 - 0.08 * (floor(i / (per * rows)))"], "count": "per * rows", "pick": "floor(rand(floor(i / per) * 5 + floor(e / 2)) * 3.99)", "when": "rand(i) < full && q % 2 == 1", "material": ["pack_cream", "pack_mustard", "pack_coral", "signal_white"], "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "e", "is": "i % per"}, {"id": "q", "is": "floor(i / per) % rows"}], "size": [0.0115, "0.07 * min(0.17, sh_ - 0.03)", 0.0115], "at": ["(e - (per - 1) / 2) * (w - 0.08) / per", "0.0602 + sh_ * q + min(0.17, sh_ - 0.03) * 0.95", "0.045 - 0.08 * (floor(i / (per * rows)))"], "count": "per * rows", "pick": "floor(rand(floor(i / per) * 5 + floor(e / 2)) * 3.99)", "when": "rand(i) < full && q % 2 == 1", "material": ["brass", "pack_navy", "pack_leaf", "steel"], "levels": [0, 0]},
+  {"shape": "lathe", "let": [{"id": "e", "is": "i % per"}, {"id": "q", "is": "floor(i / per) % rows"}, {"id": "bo", "is": "min(0.17, sh_ - 0.03)"}], "points": [[0, 0], [0.024, 0], [0.024, "0.62 * bo"], [0.01, "0.8 * bo"], [0.01, "bo"], [0, "bo"]], "at": ["(e - (per - 1) / 2) * (w - 0.08) / per", "0.0602 + sh_ * q", "0.045 - 0.08 * (floor(i / (per * rows)))"], "count": "per * rows * 2", "pick": "floor(rand(floor(i / per) * 5 + floor(e / 2)) * 3.99)", "when": "rand(i) < full && q % 2 == 1", "material": ["glass_green", "glass_amber", "pack_cream", "glass_blue"], "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.12", 0.008, 0.03], "at": [0, "h - 0.047", 0.05], "pick": "lit ? 0 : 1", "material": ["lamp_cool", "plastic_white"], "levels": [0, 0]},
+  {"shape": "prism", "size": [0.042], "points": [["-(w - 0.004) / 2", 0, 0.004], ["(w - 0.004) / 2", 0, 0.004], ["(w - 0.004) / 2", "h - 0.022", 0.004], ["-(w - 0.004) / 2", "h - 0.022", 0.004]], "at": [0, 0.018, "(d / 2 - 0.05) + 0.024"], "holes": [[["-(w - 0.004) / 2 + 0.036", 0.036, 0], ["(w - 0.004) / 2 - 0.036", 0.036, 0], ["(w - 0.004) / 2 - 0.036", "(h - 0.022) - 0.036", 0], ["-(w - 0.004) / 2 + 0.036", "(h - 0.022) - 0.036", 0]]], "round": 0.004, "material": "body", "levels": [0, 2], "when": "form == 0", "moves": "door"},
+  {"shape": "box", "size": ["w - 0.074", "h - 0.092", 0.012], "at": [0, 0.053, "(d / 2 - 0.05) + 0.03"], "hide": ["left", "right", "top", "bottom"], "material": "glass_smoke", "levels": [0, 2], "when": "form == 0", "moves": "door"},
+  {"shape": "box", "size": ["w - 0.004", "h - 0.022", 0.042], "at": [0, 0.018, "(d / 2 - 0.05) + 0.024"], "when": "form == 1", "round": 0.004, "grain": "y", "material": "front", "levels": [0, 2], "moves": "door"},
+  {"shape": "box", "size": ["w - 0.05", "h - 0.07", 0.006], "at": [0, 0.042, "(d / 2 - 0.05) - 0.0005"], "when": "form == 1", "material": "gasket", "levels": [0, 0], "moves": "door"},
+  {"shape": "box", "size": [0.012, "h * 0.3", 0.016], "at": ["w / 2 - 0.02", "h * 0.5", "(d / 2 - 0.05) + 0.0525"], "round": 0.004, "material": "metal", "levels": [0, 1], "moves": "door"},
+  {"shape": "box", "size": [0.02, 0.012, 0.03], "at": ["-w / 2 + 0.03", "h + 0.0", "(d / 2 - 0.05) + 0.01"], "round": 0.002, "material": "metal", "levels": [0, 0]},
+  {"shape": "prism", "size": [0.006], "points": [["0 - (w - 0.1) / 2", "-(0) - (d - 0.18) / 2", 0.02], ["0 + (w - 0.1) / 2", "-(0) - (d - 0.18) / 2", 0.02], ["0 + (w - 0.1) / 2", "-(0) + (d - 0.18) / 2", 0.02], ["0 - (w - 0.1) / 2", "-(0) + (d - 0.18) / 2", 0.02]], "at": [0, "h + 0.0005 + (0.006) / 2", -0.03], "turn": [-90, 0, 0], "grain": "x", "round": 0.001, "material": "ebonised", "levels": [0, 1], "when": "tray"},
+  {"shape": "tube", "path": [["-w / 2 + 0.058", 0, "-d / 2 + 0.068"], ["w / 2 - 0.058", 0, "-d / 2 + 0.068"], ["w / 2 - 0.058", 0, "d / 2 - 0.128"], ["-w / 2 + 0.058", 0, "d / 2 - 0.128"], ["-w / 2 + 0.058", 0, "-d / 2 + 0.068"]], "at": [0, "h + 0.0095", 0], "radius": 0.005, "bend": 0.015, "material": "ebonised", "levels": [0, 0], "when": "tray"},
+  {"shape": "lathe", "points": [[0, 0], [0.03, 0], [0.035, 0.09], [0.033, 0.09], [0.028, 0.006], [0, 0.006]], "at": ["-w * 0.24 + 0.08 * i", "h + 0.0068", "-d * 0.12"], "count": 2, "material": "glass", "levels": [0, 1], "when": "tray"},
+  {"shape": "box", "size": [0.075, 0.03, 0.05], "at": ["w * 0.2", "h + 0.0068", "-d * 0.16"], "turn": [0, 12, 0], "round": 0.003, "label": {"material": "pack_cream", "at": [0.15, 0.3, 0.85, 0.75]}, "material": "pack_coral", "levels": [0, 0], "when": "tray"},
+  {"shape": "box", "size": [0.05, 0.045, 0.05], "at": ["w * 0.2", "h + 0.0068", "d * 0.03"], "turn": [0, -10, 0], "round": 0.004, "label": {"material": "pack_navy", "at": [0.15, 0.3, 0.85, 0.7]}, "material": "pack_mustard", "levels": [0, 0], "when": "tray"},
+  {"shape": "box", "size": [0.075, 0.1, 0.0015], "at": ["(-w * 0.2)", "(h + 0.0068) + ((((0.1) / 2)) * cos(14)) + ((0) * sin(14)) + (-((0.1) / 2))", "(d * 0.09) + (-(((0.1) / 2)) * sin(14)) + ((0) * cos(14))"], "material": "paper_white", "levels": [0, 0], "turn": ["(-(14))", 0, 0], "when": "tray"},
+  {"shape": "box", "size": [0.055, 0.012, 0.0006], "at": ["(-w * 0.2)", "(h + 0.0068) + (((0.08) + ((0.012) / 2)) * cos(14)) + ((0.001) * sin(14)) + (-((0.012) / 2))", "(d * 0.09) + (-((0.08) + ((0.012) / 2)) * sin(14)) + ((0.001) * cos(14))"], "hide": ["back"], "material": "pack_navy", "levels": [0, 0], "turn": ["(-(14))", 0, 0], "when": "tray"},
+  {"shape": "box", "size": [0.05, 0.0025, 0.0006], "at": ["(-w * 0.2)", "(h + 0.0068) + (((0.012 + 0.01 * i) + ((0.0025) / 2)) * cos(14)) + ((0.001) * sin(14)) + (-((0.0025) / 2))", "(d * 0.09) + (-((0.012 + 0.01 * i) + ((0.0025) / 2)) * sin(14)) + ((0.001) * cos(14))"], "count": 6, "hide": ["back"], "material": "pack_navy", "levels": [0, 0], "turn": ["(-(14))", 0, 0], "when": "tray"}
+ ],
+ "moving": [
+  {"id": "door", "name": {"pt": "Porta", "en": "Door"}, "kind": "hinge", "axis": [0, 1, 0], "at": ["-w / 2 + 0.004", 0, "(d / 2 - 0.05) + 0.02"], "open": -105, "seconds": 0.7}
+ ],
+ "lights": [
+  {"at": [0, "h - 0.07", 0.08], "lumens": 90, "kelvin": 4000, "when": "lit"}
+ ],
+ "anchors": [
+  {"id": "open", "kind": "hand", "at": ["w / 2 - 0.02", "h * 0.6", "d / 2 + 0.03"], "face": 180},
+  {"id": "top", "kind": "surface", "at": [0, "h", 0], "face": 0, "when": "!tray"},
+  {"id": "plug", "kind": "power", "at": [0, "0.1", "-d / 2"], "face": 0}
+ ],
+ "facts": [
+  {"id": "litres", "name": {"pt": "Volume", "en": "Volume"}, "is": "round((w - 0.07) * (d - 0.11) * (h - 0.09) * 1000)", "unit": "L"}
+ ]
+}

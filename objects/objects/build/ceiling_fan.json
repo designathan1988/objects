@@ -1,0 +1,59 @@
+{
+ "id": "ceiling_fan",
+ "name": {"pt": "Ventilador de teto", "en": "Ceiling fan"},
+ "group": "build.systems",
+ "place": "ceiling",
+ "source": "Medidas de mercado: 90 cm a 1,60 m de diâmetro para cômodo e até 2,40 m para galpão, 3 a 6 pás de 11 a 15 cm com 12 graus de inclinação; pás a 2,30 m ou mais do piso, 20 cm ou mais abaixo do teto e 50 cm ou mais das paredes",
+ "box": ["w", "h", "w"],
+ "rest": "ceiling",
+ "over": 0.005,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Diâmetro", "en": "Diameter"}, "type": "length", "unit": "m", "min": 0.8, "max": 2.4, "step": 0.001, "default": 1.2, "handle": {"axis": "r", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura total", "en": "Total height"}, "type": "length", "unit": "m", "min": 0.3, "max": 1.2, "step": 0.001, "default": 0.42, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "blades", "name": {"pt": "Pás", "en": "Blades"}, "type": "count", "unit": "count", "min": 3, "max": 6, "step": 1, "default": 4},
+  {"id": "form", "name": {"pt": "Pá", "en": "Blade"}, "type": "choice", "default": "round", "options": [{"id": "round", "name": {"pt": "Ponta redonda", "en": "Round tip"}}, {"id": "straight", "name": {"pt": "Reta", "en": "Straight"}}, {"id": "wing", "name": {"pt": "Asa", "en": "Wing"}}]},
+  {"id": "lamp", "name": {"pt": "Luminária", "en": "Light"}, "type": "choice", "default": "bowl", "options": [{"id": "none", "name": {"pt": "Sem", "en": "None"}}, {"id": "bowl", "name": {"pt": "Uma cúpula", "en": "One bowl"}}, {"id": "three", "name": {"pt": "Três tulipas", "en": "Three shades"}}]},
+  {"id": "wood", "name": {"pt": "Pás", "en": "Blades"}, "type": "material", "kinds": ["wood", "paint", "plastic", "metal"], "default": "walnut_warm"},
+  {"id": "metal", "name": {"pt": "Motor e haste", "en": "Motor and rod"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass"}
+ ],
+ "let": [
+  {"id": "lh", "is": "lamp == 0 ? 0.02 : 0.09 + 0.01 * (w > 1.4)"},
+  {"id": "lr", "is": "0.12 + 0.02 * (w > 1.4)"},
+  {"id": "ln", "is": "lamp == 2 ? 0.1 : 0.06"},
+  {"id": "yb", "is": "lamp == 0 ? 0.13 : lamp == 1 ? lh + 0.083 : lh * 0.62 + 0.106"},
+  {"id": "bw", "is": "0.11 + 0.02 * w"},
+  {"id": "a0", "is": "20"}
+ ],
+ "parts": [
+  {"shape": "lathe", "points": [[0, "h - 0.075"], [0.045, "h - 0.07", 0.01], [0.068, "h - 0.02", 0.02], [0.068, "h - 0.0005"], [0, "h - 0.0005"]], "at": [0, 0, 0], "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.011, "h - yb - 0.1", 0.011], "at": [0, "yb + 0.05", 0], "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.02, 0.03, 0.02], "at": [0, "yb + 0.055", 0], "round": 0.003, "material": "metal", "levels": [0, 0]},
+  {"shape": "lathe", "points": [[0, "-0.062"], [0.05, "-0.062"], [0.1, "-0.045", 0.01], [0.115, "-0.02", 0.01], [0.115, "0.018", 0.01], [0.085, "0.045", 0.02], [0.03, "0.058"], [0, "0.058"]], "at": [0, "yb", 0], "material": "metal", "levels": [0, 2]},
+  {"shape": "lathe", "points": [[0.1155, -0.006], [0.119, -0.002], [0.119, 0.002], [0.1155, 0.006]], "at": [0, "yb", 0], "material": "metal", "levels": [0, 0]},
+  {"shape": "prism", "size": [0.008], "points": [[0.2, "-bw * 0.4", 0.02], ["w / 2 - bw * 0.5", "-bw / 2"], ["w / 2 - bw * 0.31", "-bw * 0.462"], ["w / 2 - bw * 0.146", "-bw * 0.354"], ["w / 2 - bw * 0.038", "-bw * 0.191"], ["w / 2", 0], ["w / 2 - bw * 0.038", "bw * 0.191"], ["w / 2 - bw * 0.146", "bw * 0.354"], ["w / 2 - bw * 0.31", "bw * 0.462"], ["w / 2 - bw * 0.5", "bw / 2"], [0.2, "bw * 0.4", 0.02]], "at": [0, "yb - 0.004", 0], "count": "blades", "turn": [-78, "a0 + 360 * i / blades", 0], "grain": "x", "round": 0.002, "moves": "fan", "when": "form == 0", "material": "wood", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.008], "points": [[0.2, "-bw / 2", 0.01], ["w / 2", "-bw / 2", 0.01], ["w / 2", "bw / 2", 0.01], [0.2, "bw / 2", 0.01]], "at": [0, "yb - 0.004", 0], "count": "blades", "turn": [-78, "a0 + 360 * i / blades", 0], "grain": "x", "round": 0.002, "moves": "fan", "when": "form == 1", "material": "wood", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.008], "points": [[0.17, "-bw * 0.28", 0.01], ["w * 0.26", "-bw * 0.62", 0.12], ["w / 2 - 0.01", "-bw * 0.3", 0.03], ["w / 2", "bw * 0.05", 0.03], ["w * 0.28", "bw * 0.34", 0.12], [0.17, "bw * 0.3", 0.01]], "at": [0, "yb - 0.004", 0], "count": "blades", "turn": [-78, "a0 + 360 * i / blades", 0], "grain": "x", "round": 0.002, "moves": "fan", "when": "form == 2", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "a", "is": "a0 + 360 * i / blades"}], "size": ["w / 2 - 0.1", 0.01, "bw * 0.92"], "at": ["cos(a) * (w / 4 + 0.05)", "yb - 0.005", "-sin(a) * (w / 4 + 0.05)"], "count": "blades", "turn": [12, "a", 0], "hide": ["left", "right"], "moves": "fan", "material": "wood", "levels": [2, 2]},
+  {"shape": "prism", "size": [0.005], "points": [[0.09, -0.018], [0.16, -0.013, 0.02], [0.2, -0.032, 0.01], [0.265, -0.032, 0.012], [0.265, 0.032, 0.012], [0.2, 0.032, 0.01], [0.16, 0.013, 0.02], [0.09, 0.018]], "at": [0, "yb - 0.0108", 0], "count": "blades", "turn": [-78, "a0 + 360 * i / blades", 0], "moves": "fan", "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "a", "is": "a0 + 360 * floor(i / 2) / blades"}, {"id": "s", "is": "i % 2 == 0 ? -1 : 1"}], "size": [0.006, 0.004, 0.006], "at": ["cos(a) * 0.235 - sin(a) * s * 0.018", "yb - 0.0165 + s * 0.0038", "-sin(a) * 0.235 - cos(a) * s * 0.018"], "count": "blades * 2", "moves": "fan", "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.075, 0.02, 0.075], "at": [0, "yb - 0.082", 0], "round": 0.003, "material": "metal", "levels": [0, 2], "when": "lamp == 1"},
+  {"shape": "lathe", "points": [[0, "-lh"], ["lr * 0.5", "-lh * 0.9", 0.03], ["lr * 0.93", "-lh * 0.45", 0.03], ["lr", -0.004], ["lr * 0.96", 0], [0, 0]], "at": [0, "yb - 0.083", 0], "material": "globe_opal", "levels": [0, 2], "when": "lamp == 1"},
+  {"shape": "lathe", "points": [["lr - 0.004", -0.01], ["lr + 0.004", -0.01], ["lr + 0.004", 0.003], ["lr - 0.004", 0.003], ["lr - 0.004", -0.01]], "at": [0, "yb - 0.083", 0], "material": "metal", "levels": [0, 1], "when": "lamp == 1"},
+  {"shape": "cyl", "size": [0.05, 0.03, 0.05], "at": [0, "yb - 0.092", 0], "round": 0.004, "material": "metal", "levels": [0, 2], "when": "lamp == 2"},
+  {"shape": "tube", "let": [{"id": "a", "is": "120 * i + 30"}], "path": [[0, 0, 0], ["0.075 * cos(a)", -0.004, "0.075 * sin(a)"], ["0.1 * cos(a)", -0.03, "0.1 * sin(a)"]], "at": [0, "yb - 0.08", 0], "radius": 0.007, "count": 3, "bend": 0.02, "material": "metal", "levels": [0, 1], "when": "lamp == 2"},
+  {"shape": "lathe", "points": [[0.012, 0.002], [0.026, -0.002], [0.036, "-lh * 0.3"], [0.047, "-lh * 0.62"], [0.043, "-lh * 0.62"], [0.032, "-lh * 0.3"], [0.022, -0.006]], "at": ["0.1 * cos(120 * i + 30)", "yb - 0.106", "0.1 * sin(120 * i + 30)"], "count": 3, "material": "globe_opal", "levels": [0, 2], "when": "lamp == 2"},
+  {"shape": "ball", "size": [0.02], "at": ["0.1 * cos(120 * i + 30)", "yb - 0.106 - lh * 0.36", "0.1 * sin(120 * i + 30)"], "count": 3, "material": "bulb_warm", "levels": [0, 0], "when": "lamp == 2"},
+  {"shape": "tube", "path": [[0.03, 0, 0], [0.03, "-ln", 0]], "at": [0, "yb - 0.06", 0.045], "radius": 0.0012, "section": "square", "when": "lamp != 1", "material": "metal", "levels": [0, 0]},
+  {"shape": "ball", "size": [0.006], "at": [0.03, "yb - 0.06 - ln", 0.045], "when": "lamp != 1", "material": "wood", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "fan", "name": {"pt": "Pás", "en": "Blades"}, "kind": "hinge", "axis": [0, 1, 0], "at": [0, "yb", 0], "open": 360, "seconds": 1.1, "loop": true}
+ ],
+ "lights": [
+  {"at": [0, "yb - 0.34", 0], "lumens": 800, "kelvin": 3000, "when": "lamp > 0"}
+ ],
+ "facts": [
+  {"id": "air", "name": {"pt": "Área que atende", "en": "Area it serves"}, "is": "w * w * 9", "unit": "m2"}
+ ]
+}

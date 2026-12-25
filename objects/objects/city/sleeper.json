@@ -1,0 +1,40 @@
+{
+ "id": "sleeper",
+ "name": {"pt": "Dormente", "en": "Sleepers"},
+ "group": "city.rail",
+ "place": "run",
+ "source": "Medidas de mercado: bitola métrica de 1,00 m, padrão de 1,435 m e larga de 1,60 m (as três são usadas no Brasil), medida entre as faces internas dos boletos; dormente de madeira de 24 x 17 cm, de concreto monobloco de 26 x 20 cm e de aço em calha de 26 cm, com 2,00 m na bitola métrica e 2,60 a 2,75 m nas outras, a cada 54 a 60 cm; em pilha, camadas a cada 30 cm com sarrafos de 5 cm entre elas",
+ "box": ["len", "h", "sl"],
+ "over": 0.06,
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura (acima de 40 cm, em pilha)", "en": "Height (above 40 cm, stacked)"}, "type": "length", "unit": "m", "min": 0.2, "max": 1.8, "step": 0.001, "default": 0.2, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "gauge", "name": {"pt": "Bitola", "en": "Gauge"}, "type": "choice", "default": "metric", "options": [{"id": "metric", "name": {"pt": "Métrica, 1,00 m", "en": "Metre, 1.00 m"}}, {"id": "standard", "name": {"pt": "Padrão, 1,435 m", "en": "Standard, 1.435 m"}}, {"id": "broad", "name": {"pt": "Larga, 1,60 m", "en": "Broad, 1.60 m"}}]},
+  {"id": "kind", "name": {"pt": "Dormente", "en": "Sleeper"}, "type": "choice", "default": "wood", "options": [{"id": "wood", "name": {"pt": "Madeira", "en": "Timber"}}, {"id": "concrete", "name": {"pt": "Concreto", "en": "Concrete"}}, {"id": "steel", "name": {"pt": "Aço", "en": "Steel"}}]},
+  {"id": "pitch", "name": {"pt": "Distância entre dormentes", "en": "Sleeper spacing"}, "type": "length", "unit": "m", "min": 0.5, "max": 0.8, "step": 0.01, "default": 0.6, "when": "h < 0.4"},
+  {"id": "plates", "name": {"pt": "Placas de apoio", "en": "Base plates"}, "type": "switch", "default": true, "when": "h < 0.4"},
+  {"id": "stone", "name": {"pt": "Concreto", "en": "Concrete"}, "type": "material", "kinds": ["stone"], "default": "concrete_fair", "when": "kind == 1"},
+  {"id": "wood", "name": {"pt": "Madeira", "en": "Timber"}, "type": "material", "kinds": ["wood"], "default": "oak_smoked", "when": "kind == 0"}
+ ],
+ "let": [
+  {"id": "g", "is": "gauge == 0 ? 1 : gauge == 1 ? 1.435 : 1.6"},
+  {"id": "rz", "is": "g / 2 + 0.035"},
+  {"id": "sl", "is": "gauge == 0 ? 2 : g + 1.15"},
+  {"id": "th", "is": "kind == 0 ? 0.17 : kind == 1 ? 0.2 : 0.1"},
+  {"id": "lay", "is": "h < 0.4 ? 1 : max(2, floor((h + 0.05) / (th + 0.05)))"},
+  {"id": "nx", "is": "max(1, round(len / (lay > 1 ? 0.3 : pitch)))"}
+ ],
+ "parts": [
+  {"shape": "box", "let": [{"id": "k", "is": "i"}, {"id": "q", "is": "floor(k / nx)"}], "size": [0.24, 0.17, "sl"], "at": ["-len / 2 + len / nx * (k % nx + 0.5)", "(th) + (-0.17) + (th + 0.05) * q", "0"], "count": "lay * nx", "when": "kind == 0", "turn": [0, "0 + 1.6 * (rand(k * 3 + 1) - 0.5)", 0], "round": 0.01, "hide": ["bottom"], "grain": "z", "material": "wood", "levels": [0, 2]},
+  {"shape": "prism", "let": [{"id": "k", "is": "i"}, {"id": "q", "is": "floor(k / nx)"}], "size": [0.26], "points": [["-sl / 2", 0], ["sl / 2", 0], ["sl / 2", 0.17, 0.012], ["rz + 0.2", 0.2], ["rz - 0.2", 0.2], ["rz - 0.32", 0.168], ["-rz + 0.32", 0.168], ["-rz + 0.2", 0.2], ["-rz - 0.2", 0.2], ["-sl / 2", 0.17, 0.012]], "at": ["-len / 2 + len / nx * (k % nx + 0.5)", "(th) + (-0.2) + (th + 0.05) * q", "0"], "count": "lay * nx", "when": "kind == 1", "turn": [0, "-90 + 0", 0], "round": 0.006, "material": "stone", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}, {"id": "q", "is": "floor(k / nx)"}], "size": [0.26, 0.19, "sl"], "at": ["-len / 2 + len / nx * (k % nx + 0.5)", "(th) + (-0.2) + (th + 0.05) * q", "0"], "count": "lay * nx", "when": "kind == 1", "turn": [0, "0", 0], "hide": ["bottom"], "material": "stone", "levels": [2, 2]},
+  {"shape": "prism", "let": [{"id": "k", "is": "i"}, {"id": "q", "is": "floor(k / nx)"}], "size": ["sl"], "points": [[-0.13, 0], [0.13, 0], [0.095, 0.1], [-0.095, 0.1]], "at": ["-len / 2 + len / nx * (k % nx + 0.5)", "(th) + (-0.1) + (th + 0.05) * q", "0"], "count": "lay * nx", "when": "kind == 2", "turn": [0, "0", 0], "round": 0.004, "material": "rail_rust", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 2)"}, {"id": "q", "is": "floor(k / nx)"}], "size": [0.17, 0.02, 0.36], "at": ["-len / 2 + len / nx * (k % nx + 0.5)", "th", "(0 + (i % 2 == 0 ? -1 : 1) * rz)"], "count": "min(480, 2 * lay * nx)", "turn": [0, "0", 0], "hide": ["bottom"], "material": "rail_rust", "levels": [0, 1], "when": "(plates) && (lay == 1)"},
+  {"shape": "cyl", "let": [{"id": "k", "is": "floor(i / 4)"}, {"id": "q", "is": "floor(k / nx)"}], "size": [0.016, 0.03, 0.016], "at": ["-len / 2 + len / nx * (k % nx + 0.5) + (i % 4 < 2 ? -1 : 1) * 0.045", "(th) + (0.02)", "(0 + (i % 2 == 0 ? -1 : 1) * rz + (i % 4 < 2 ? -1 : 1) * 0.105)"], "count": "min(480, 4 * lay * nx)", "when": "((kind != 1) && (plates)) && (lay == 1)", "hide": ["bottom"], "material": "rail_rust", "levels": [0, 0]},
+  {"shape": "tube", "let": [{"id": "k", "is": "floor(i / 4)"}, {"id": "q", "is": "floor(k / nx)"}], "path": [[-0.05, 0.02, "(i % 4 < 2 ? -1 : 1) * 0.112"], [0.03, 0.02, "(i % 4 < 2 ? -1 : 1) * 0.112"], [0.055, 0.045, "(i % 4 < 2 ? -1 : 1) * 0.09"], [0.03, 0.05, "(i % 4 < 2 ? -1 : 1) * 0.05"], [-0.02, 0.042, "(i % 4 < 2 ? -1 : 1) * 0.046"]], "at": ["-len / 2 + len / nx * (k % nx + 0.5)", "th", "(0 + (i % 2 == 0 ? -1 : 1) * rz)"], "radius": 0.008, "count": "min(480, 4 * lay * nx)", "when": "((kind == 1) && (plates)) && (lay == 1)", "turn": [0, "0", 0], "material": "rail_rust", "levels": [0, 0]},
+  {"shape": "box", "size": ["len - 0.06", 0.05, 0.07], "at": [0, "0.0002 + (th + 0.05) * (floor(i / 2) + 1) - 0.05", "(i % 2 == 0 ? -1 : 1) * sl * 0.3"], "count": "2 * (lay - 1)", "round": 0.003, "grain": "x", "material": "pine", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "pieces", "name": {"pt": "Dormentes no trecho", "en": "Sleepers in the run"}, "is": "lay * nx", "unit": "count"}
+ ]
+}

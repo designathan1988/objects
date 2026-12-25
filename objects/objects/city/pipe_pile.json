@@ -1,0 +1,49 @@
+{
+ "id": "pipe_pile",
+ "name": {"pt": "Pilha de tubos", "en": "Pipe pile"},
+ "group": "city.works",
+ "place": "ground",
+ "source": "ABNT NBR 8890 (tubos de concreto, 30 cm a 2,00 m) e NBR 7362 (PVC para esgoto, 100 a 400 mm); Medidas de mercado: tubo de concreto com 1,00 a 2,50 m de comprimento, de PVC e aço com 6,00 m; pilha em pirâmide calçada com cunhas",
+ "box": ["w", "h_", "d"],
+ "over": 0.16,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 1, "max": 8, "step": 0.001, "default": 2.6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Largura da base", "en": "Width of the base"}, "type": "length", "unit": "m", "min": 0.8, "max": 6, "step": 0.001, "default": 2.6, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "dia", "name": {"pt": "Diâmetro dos tubos", "en": "Pipe diameter"}, "type": "length", "unit": "m", "min": 0.1, "max": 1.5, "step": 0.01, "default": 0.6, "handle": {"axis": "y", "still": "floor", "at": [0, 0, 0]}},
+  {"id": "rows", "name": {"pt": "Fileiras", "en": "Rows"}, "type": "count", "unit": "count", "min": 1, "max": 5, "step": 1, "default": 3},
+  {"id": "kind", "name": {"pt": "Tipo", "en": "Kind"}, "type": "choice", "default": "concrete", "options": [{"id": "concrete", "name": {"pt": "Concreto com bolsa", "en": "Concrete, belled"}}, {"id": "pvc", "name": {"pt": "PVC com bolsa", "en": "PVC, belled"}}, {"id": "steel", "name": {"pt": "Aço", "en": "Steel"}}]},
+  {"id": "pvc", "name": {"pt": "Cor do PVC", "en": "PVC colour"}, "type": "material", "kinds": ["pipe"], "default": "pvc_ochre", "when": "kind == 1"},
+  {"id": "rust", "name": {"pt": "Ferrugem e uso", "en": "Rust and wear"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.4},
+  {"id": "wood", "name": {"pt": "Caibros e cunhas", "en": "Timbers and wedges"}, "type": "material", "kinds": ["wood"], "default": "pine"}
+ ],
+ "let": [
+  {"id": "dr_", "is": "min(dia, (d - 0.1) / 2.6)"},
+  {"id": "ro", "is": "dr_ / 2 * (kind == 0 ? 1.28 : kind == 1 ? 1.1 : 1)"},
+  {"id": "ro_", "is": "kind == 0 ? dr_ / 2 * 1.14 : kind == 1 ? dr_ / 2 * 1.02 : dr_ / 2"},
+  {"id": "ri", "is": "kind == 0 ? dr_ / 2 * 0.94 : kind == 1 ? dr_ / 2 * 0.95 : dr_ / 2 * 0.955"},
+  {"id": "bell", "is": "clamp(dr_ * 0.22, 0.08, 0.2)"},
+  {"id": "n0", "is": "max(1, min(9, floor((d - 0.1) / (2.004 * ro))))"},
+  {"id": "nr_", "is": "min(rows, n0)"},
+  {"id": "nall", "is": "nr_ * n0 - nr_ * (nr_ - 1) / 2"},
+  {"id": "yb0", "is": "0.1"},
+  {"id": "nc_", "is": "max(2, round(w / 2.2) + 1)"},
+  {"id": "h_", "is": "yb0 + 2 * ro + (nr_ - 1) * ro * 1.735"}
+ ],
+ "parts": [
+  {"shape": "box", "size": [0.12, "yb0", "n0 * 2.004 * ro + 0.3"], "at": ["(w - 0.7) * (i / (nc_ - 1) - 0.5)", 0, 0], "count": "nc_", "round": 0.004, "grain": "z", "material": "wood", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.12], "points": [[0, 0], [0.24, 0], [0, 0.11]], "at": ["(w - 0.7) * (i / (nc_ - 1) - 0.5)", "yb0", "1 * ((n0 - 1) * 1.002 * ro + 0.62 * ro)"], "count": "nc_", "turn": [0, -90, 0], "material": "wood", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.12], "points": [[0, 0], [0, 0.11], [-0.24, 0]], "at": ["(w - 0.7) * (i / (nc_ - 1) - 0.5)", "yb0", "-1 * ((n0 - 1) * 1.002 * ro + 0.62 * ro)"], "count": "nc_", "turn": [0, -90, 0], "material": "wood", "levels": [0, 1]},
+  {"shape": "lathe", "let": [{"id": "k", "is": "i"}, {"id": "row", "is": "floor((2 * n0 + 1 - sqrt(max(0, (2 * n0 + 1) * (2 * n0 + 1) - 8 * k))) / 2 + 0.0001)"}, {"id": "bi", "is": "k - (row * n0 - row * (row - 1) / 2)"}, {"id": "py", "is": "yb0 + ro + row * ro * 1.735"}, {"id": "pz", "is": "(bi - (n0 - row - 1) / 2) * 2.004 * ro"}, {"id": "ex", "is": "0.05 * ro * (rand(k + 3) - 0.5) * 4"}], "points": [["ri", "0 - w / 2 + 0.02 + ex"], ["ro_", "0 - w / 2 + 0.02 + ex"], ["ro_", "w / 2 - bell - 0.03 + ex"], ["ro - 0.001", "w / 2 - bell + ex"], ["ro - 0.001", "w / 2 - 0.02 + ex"], ["ro_ + 0.2 * (ro - ro_)", "w / 2 - 0.02 + ex"], ["ro_ + 0.2 * (ro - ro_)", "w / 2 - bell + 0.02 + ex"], ["ri", "w / 2 - bell + 0.02 + ex"], ["ri", "0 - w / 2 + 0.02 + ex"]], "at": [0, "py", "pz"], "count": "kind < 2 ? nall : 0", "turn": [0, 0, "(bi + row) % 2 ? 90 : -90"], "pick": "kind", "material": ["concrete_fair", "pvc", "rust_dark"], "levels": [0, 1]},
+  {"shape": "lathe", "let": [{"id": "k", "is": "i"}, {"id": "row", "is": "floor((2 * n0 + 1 - sqrt(max(0, (2 * n0 + 1) * (2 * n0 + 1) - 8 * k))) / 2 + 0.0001)"}, {"id": "bi", "is": "k - (row * n0 - row * (row - 1) / 2)"}, {"id": "py", "is": "yb0 + ro + row * ro * 1.735"}, {"id": "pz", "is": "(bi - (n0 - row - 1) / 2) * 2.004 * ro"}, {"id": "ex", "is": "0.05 * ro * (rand(k + 3) - 0.5) * 4"}], "points": [["ri", "0 - w / 2 + 0.02 + ex"], ["ro - 0.001", "0 - w / 2 + 0.02 + ex"], ["ro - 0.001", "w / 2 - 0.02 + ex"], ["ri", "w / 2 - 0.02 + ex"], ["ri", "0 - w / 2 + 0.02 + ex"]], "at": [0, "py", "pz"], "count": "kind == 2 ? nall : 0", "turn": [0, 0, 90], "pick": "kind", "material": ["concrete_fair", "pvc", "rust_dark"], "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}, {"id": "row", "is": "floor((2 * n0 + 1 - sqrt(max(0, (2 * n0 + 1) * (2 * n0 + 1) - 8 * k))) / 2 + 0.0001)"}, {"id": "bi", "is": "k - (row * n0 - row * (row - 1) / 2)"}, {"id": "py", "is": "yb0 + ro + row * ro * 1.735"}, {"id": "pz", "is": "(bi - (n0 - row - 1) / 2) * 2.004 * ro"}, {"id": "ex", "is": "0.05 * ro * (rand(k + 3) - 0.5) * 4"}], "size": ["ro", "w - 0.04", "ro"], "at": [0, "py - w / 2 + 0.02", "pz"], "count": "nall", "turn": [0, 0, 90], "pick": "kind", "material": ["concrete_fair", "pvc", "rust_dark"], "levels": [2, 2]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}, {"id": "row", "is": "floor((2 * n0 + 1 - sqrt(max(0, (2 * n0 + 1) * (2 * n0 + 1) - 8 * k))) / 2 + 0.0001)"}, {"id": "bi", "is": "k - (row * n0 - row * (row - 1) / 2)"}, {"id": "py", "is": "yb0 + ro + row * ro * 1.735"}, {"id": "pz", "is": "(bi - (n0 - row - 1) / 2) * 2.004 * ro"}, {"id": "ex", "is": "0.05 * ro * (rand(k + 3) - 0.5) * 4"}], "size": ["ri", "w - 0.036", "ri"], "at": [0, "(py) + (0 - (w - 0.036) / 2)", "pz"], "count": "nall", "turn": [0, 0, 90], "material": "shadow_gap", "levels": [2, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}, {"id": "row", "is": "floor((2 * n0 + 1 - sqrt(max(0, (2 * n0 + 1) * (2 * n0 + 1) - 8 * k))) / 2 + 0.0001)"}, {"id": "bi", "is": "k - (row * n0 - row * (row - 1) / 2)"}, {"id": "py", "is": "yb0 + ro + row * ro * 1.735"}, {"id": "pz", "is": "(bi - (n0 - row - 1) / 2) * 2.004 * ro"}, {"id": "ex", "is": "0.05 * ro * (rand(k + 3) - 0.5) * 4"}], "size": [0.001, "ro * 0.10", "ro * 0.26"], "at": ["w / 2 - 0.0185 + ex * ((bi + row) % 2 ? -1 : 1)", "py + (ro_ + ri) / 2 - ro * 0.05", "pz"], "count": "kind == 2 ? nall : 0", "material": "lacquer_black", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "nall - 1 - i"}, {"id": "row", "is": "floor((2 * n0 + 1 - sqrt(max(0, (2 * n0 + 1) * (2 * n0 + 1) - 8 * k))) / 2 + 0.0001)"}, {"id": "bi", "is": "k - (row * n0 - row * (row - 1) / 2)"}, {"id": "py", "is": "yb0 + ro + row * ro * 1.735"}, {"id": "pz", "is": "(bi - (n0 - row - 1) / 2) * 2.004 * ro"}, {"id": "ex", "is": "0.05 * ro * (rand(k + 3) - 0.5) * 4"}], "size": ["0.05 + 0.3 * rand(i + 8)", 0.0015, "ro * (0.1 + 0.2 * rand(i + 9))"], "at": ["(w - 0.8) * (rand(i + 10) - 0.5)", "py + ro_ - 0.0012", "pz"], "count": "rust > 0.05 ? min(nall, round(rust * 12)) : 0", "pick": "kind", "hide": ["bottom"], "material": ["cement_dust", "cement_dust", "rust_light"], "levels": [0, 0]},
+  {"shape": "box", "size": [0.05, 0.24, 0.05], "at": ["(w - 0.7) * (floor(i / 2) - 0.5) ", 0, "(i % 2 == 0 ? -1 : 1) * ((n0 - 1) * 1.002 * ro + 1.12 * ro)"], "count": "4", "when": "ro > 0.12", "grain": "y", "round": 0.002, "material": "wood", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "pipes", "name": {"pt": "Tubos", "en": "Pipes"}, "is": "nall", "unit": "count"},
+  {"id": "run", "name": {"pt": "Comprimento somado", "en": "Length in all"}, "is": "round(nall * w)", "unit": "m"}
+ ]
+}

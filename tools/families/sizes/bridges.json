@@ -1,0 +1,23 @@
+{"city.bridges": {
+ "bridge_arch": [
+  [{"w": 20, "d": 5, "h": 4, "arrow": 4, "gap": 3}, "20 m, arco por cima"],
+  [{"w": 28, "form": "stone", "arc": 6, "h": 5}, "28 m, arcos de pedra de 6 m"],
+  [{}, "54 m, como vem"],
+  [{"w": 60, "form": "under", "h": 14, "arrow": 11}, "60 m, arco por baixo"],
+  [{"w": 80, "form": "stone", "arc": 14, "h": 12}, "80 m, arcos de pedra de 14 m"],
+  [{"w": 120, "d": 16, "h": 14, "arrow": 22, "gap": 6, "steel": "alu_white"}, "120 m, flecha de 22 m"]],
+ "bridge_truss": [
+  [{"w": 18, "vao": 22, "d": 5}, "18 m"],
+  [{"w": 30, "form": "warren", "use": "rail", "steel": "corten"}, "30 m, Warren, ferrovia"],
+  [{}, "42 m, como vem"],
+  [{"w": 70, "vao": 35, "form": "howe"}, "70 m em dois vãos, Howe"],
+  [{"w": 100, "vao": 50, "tall": 8, "bay": 6, "h": 12}, "100 m em dois vãos"],
+  [{"w": 130, "vao": 26, "use": "rail", "h": 16, "steel": "graphite"}, "130 m em cinco vãos"]],
+ "bridge_suspension": [
+  [{"w": 60, "d": 7, "h": 5, "tall": 9, "gap": 5}, "60 m"],
+  [{"w": 90, "tall": 14, "form": "beams", "steel": "lacquer_blue"}, "90 m, travessas"],
+  [{}, "130 m, como vem"],
+  [{"w": 180, "tall": 28, "steel": "bridge_green"}, "180 m"],
+  [{"w": 260, "tall": 40, "h": 16, "gap": 9, "d": 14}, "260 m"],
+  [{"w": 360, "tall": 60, "h": 24, "gap": 12, "d": 20, "steel": "graphite"}, "360 m"]]
+}}

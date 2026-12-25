@@ -1,0 +1,49 @@
+{
+ "id": "blind_roller",
+ "name": {"pt": "Persiana rolô", "en": "Roller blind"},
+ "group": "interior.decor",
+ "place": "surface",
+ "source": "Medidas de mercado: persiana rolô de 60 cm a 3,00 m de largura e até 3,00 m de altura, tubo de 38 a 45 mm, tecido de 0,5 mm, faixas de 7,5 cm na dia e noite, peso de 25 mm na barra, corrente de bolinhas",
+ "box": ["w", "h", 0.09],
+ "against": "inside",
+ "mount": "up",
+ "fixed": "z",
+ "over": 0.02,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.4, "max": 3, "step": 0.001, "default": 1.4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.5, "max": 3, "step": 0.001, "default": 1.5, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "up", "name": {"pt": "Altura da base ao piso", "en": "Height above the floor"}, "type": "length", "unit": "m", "min": 0, "max": 1.6, "step": 0.05, "default": 0.9},
+  {"id": "weave", "name": {"pt": "Tecido", "en": "Fabric type"}, "type": "choice", "default": "plain", "options": [{"id": "plain", "name": {"pt": "Liso", "en": "Plain"}}, {"id": "zebra", "name": {"pt": "Dia e noite, em faixas", "en": "Day and night, banded"}}, {"id": "striped", "name": {"pt": "Listrado", "en": "Striped"}}]},
+  {"id": "side", "name": {"pt": "Corrente", "en": "Chain"}, "type": "choice", "default": "right", "options": [{"id": "left", "name": {"pt": "À esquerda", "en": "Left"}}, {"id": "right", "name": {"pt": "À direita", "en": "Right"}}]},
+  {"id": "cover", "name": {"pt": "Caixa em volta do rolo", "en": "Cassette round the roll"}, "type": "switch", "default": false},
+  {"id": "cloth", "name": {"pt": "Tecido", "en": "Fabric"}, "type": "material", "kinds": ["fabric", "leather"], "default": "cloth_sand"},
+  {"id": "trim", "name": {"pt": "Tecido das listras", "en": "Stripe fabric"}, "type": "material", "kinds": ["fabric", "leather"], "default": "cloth_terracotta", "when": "weave == 2"},
+  {"id": "metal", "name": {"pt": "Suportes e barra", "en": "Brackets and bar"}, "type": "material", "kinds": ["metal", "paint"], "default": "alu_white"}
+ ],
+ "let": [
+  {"id": "sd", "is": "side == 0 ? -1 : 1"},
+  {"id": "ch", "is": "h - 0.06"},
+  {"id": "ns", "is": "max(4, round(ch / 0.075))"},
+  {"id": "sh", "is": "ch / ns"},
+  {"id": "rr", "is": "0.018 + 0.0022 * h"},
+  {"id": "zc", "is": "0.022"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w - 0.05", "sh + (i == ns - 1 ? 0.004 : 0)", 0.0016], "at": [0, "0.02 + sh * i", "zc"], "pick": "i % 2 == 0 ? 0 : weave == 0 ? 0 : weave", "hide": ["top", "bottom"], "joined": true, "count": "ns", "moves": "blind", "material": ["cloth", "voile", "trim"], "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.046", 0.024, 0.014], "at": [0, 0, "zc"], "when": "i == 0", "round": 0.004, "count": "ns", "moves": "blind", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.005, 0.02, 0.0155], "at": ["(i == 0 ? -1 : 1) * (w - 0.044) / 2", 0.002, "zc"], "count": "2 * ns", "when": "i < 2", "moves": "blind", "round": 0.001, "material": "plastic_grey", "levels": [0, 0]},
+  {"shape": "cyl", "size": ["rr - 0.001", "w - 0.05", "rr - 0.001"], "at": [0, "h - 0.04 - (w - 0.05) / 2", "zc - rr"], "turn": [0, 0, 90], "material": "cloth", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.013, "w - 0.016", 0.013], "at": [0, "h - 0.04 - (w - 0.016) / 2", "zc - rr"], "turn": [0, 0, 90], "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": [0.004, 0.074, 0.075], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.003)", "h - 0.079", -0.007], "count": 2, "round": 0.0015, "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [["sd * (w / 2 - 0.014)", "h - 0.04", "(zc - rr) + (-0.012)"], ["sd * (w / 2 - 0.014)", "(h - 0.04) + (-(min(1.1, h * 0.7)))", "(zc - rr) + (-0.012)"], ["sd * (w / 2 - 0.014)", "(h - 0.04) + (-(min(1.1, h * 0.7))) + (-0.012)", "zc - rr"], ["sd * (w / 2 - 0.014)", "(h - 0.04) + (-(min(1.1, h * 0.7)))", "(zc - rr) + (0.012)"], ["sd * (w / 2 - 0.014)", "h - 0.04", "(zc - rr) + (0.012)"]], "at": [0, 0, 0], "radius": 0.0016, "section": "square", "material": "plastic_white", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.0145, 0.008, 0.0145], "at": ["sd * (w / 2 - 0.013)", "h - 0.044", "zc - rr"], "turn": [0, 0, 90], "material": "plastic_white", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.008", 0.0035, 0.082], "at": [0, "h - 0.004", 0.0], "round": 0.001, "material": "metal", "levels": [0, 1], "when": "cover"},
+  {"shape": "box", "size": ["w - 0.008", 0.082, 0.0035], "at": [0, "h - 0.0825", 0.0425], "round": 0.001, "material": "metal", "levels": [0, 2], "when": "cover"}
+ ],
+ "moving": [
+  {"id": "blind", "name": {"pt": "Persiana", "en": "Blind"}, "say": {"pt": ["Subir", "Descer"], "en": ["Raise", "Lower"]}, "kind": "track", "axis": [1, 0, 0], "each": "ns", "at": [0, "0.02 + sh * (i + 0.5)", "zc"], "start": "0.02 + sh * (i + 0.5)", "span": "sh", "path": [[0, 0, "zc"], [0, "h - 0.04", "zc"], [0, "h - 0.04 + rr * 0.7", "zc - rr * 0.3"], [0, "h - 0.04 + rr * 0.7", "zc - rr * 0.6"]], "open": "ch - sh - 0.02", "seconds": 2.5}
+ ],
+ "anchors": [
+  {"id": "chain", "kind": "hand", "at": ["sd * (w / 2 - 0.013)", "h * 0.4", 0], "face": 180}
+ ]
+}

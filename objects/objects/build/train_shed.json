@@ -1,0 +1,82 @@
+{
+ "id": "train_shed",
+ "name": {"pt": "Gare", "en": "Train shed"},
+ "group": "build.lot_special",
+ "place": "ground",
+ "source": "Medidas de mercado: gare de ferro de 12 a 40 m de vão, arcos a cada 4,50 a 7,50 m, 4,50 m ou mais livres sobre a via, colunas de ferro fundido de 20 a 30 cm, faixa de vidro de um terço da cobertura, lanternim para a fumaça",
+ "box": ["w", "h", "d"],
+ "over": 0.12,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Vão", "en": "Span"}, "type": "length", "unit": "m", "min": 8, "max": 34, "step": 0.001, "default": 14, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 8, "max": 60, "step": 0.001, "default": 28, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 5, "max": 18, "step": 0.001, "default": 6.5, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "bay", "name": {"pt": "Distância entre arcos", "en": "Distance between arches"}, "type": "length", "unit": "m", "min": 4, "max": 8, "step": 0.1, "default": 7},
+  {"id": "gable", "name": {"pt": "Vidros nas pontas", "en": "Glazed ends"}, "type": "switch", "default": true},
+  {"id": "clock_", "name": {"pt": "Relógio", "en": "Clock"}, "type": "switch", "default": true},
+  {"id": "metal", "name": {"pt": "Ferro", "en": "Iron"}, "type": "material", "kinds": ["metal", "paint"], "default": "lacquer_sage"},
+  {"id": "roof", "name": {"pt": "Cobertura", "en": "Roofing"}, "type": "material", "kinds": ["sheet", "metal", "roofing"], "default": "sheet_graphite"},
+  {"id": "glass", "name": {"pt": "Vidro", "en": "Glass"}, "type": "material", "kinds": ["glass"], "default": "glass_smoke"}
+ ],
+ "let": [
+  {"id": "he", "is": "clamp(h * 0.6, max(3.4, h - 0.42 - w * 0.4), max(3.4, h - 1.6))"},
+  {"id": "rise", "is": "h - 0.42 - he"},
+  {"id": "rr", "is": "(w * w / 4 + rise * rise) / (2 * rise)"},
+  {"id": "yc", "is": "he + rise - rr"},
+  {"id": "xg", "is": "sqrt(max(0.1, (rr - 0.1) * (rr - 0.1) - (he + 0.6 - yc) * (he + 0.6 - yc)))"},
+  {"id": "tm", "is": "atan2(w / 2, rr - rise)"},
+  {"id": "ag", "is": "atan2(xg, he + 0.6 - yc)"},
+  {"id": "nb", "is": "max(1, round((d - 0.5) / bay))"},
+  {"id": "ns", "is": "2 * clamp(round(w / 1.5 / 2), 4, 10)"},
+  {"id": "nz", "is": "clamp(round(d / 1.9), 5, 18)"},
+  {"id": "rk", "is": "clamp(rise * 0.26, 0.4, 1)"},
+  {"id": "yk", "is": "gable ? he + 0.62 + rise * 0.42 : he + 0.35 + rk"}
+ ],
+ "parts": [
+  {"shape": "box", "size": [0.7, 0.35, 0.7], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.4)", 0, "-d / 2 + 0.25 + (d - 0.5) * floor(i / 2) / nb"], "count": "nb * 2 + 2", "material": "concrete_fair", "levels": [0, 1]},
+  {"shape": "prism", "size": ["he - 0.4"], "points": [["0 + (0.13) * 1.0000", "0 + (0.13) * 0.0000"], ["0 + (0.13) * 0.7071", "0 + (0.13) * 0.7071"], ["0 + (0.13) * 0.0000", "0 + (0.13) * 1.0000"], ["0 + (0.13) * -0.7071", "0 + (0.13) * 0.7071"], ["0 + (0.13) * -1.0000", "0 + (0.13) * 0.0000"], ["0 + (0.13) * -0.7071", "0 + (0.13) * -0.7071"], ["0 + (0.13) * -0.0000", "0 + (0.13) * -1.0000"], ["0 + (0.13) * 0.7071", "0 + (0.13) * -0.7071"]], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.4)", "0.35 + (he - 0.4) / 2", "-d / 2 + 0.25 + (d - 0.5) * floor(i / 2) / nb"], "turn": [-90, 0, 0], "count": "nb * 2 + 2", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.38, 0.16, 0.38], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.4)", 0.35, "-d / 2 + 0.25 + (d - 0.5) * floor(i / 2) / nb"], "count": "nb * 2 + 2", "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": [0.42, 0.2, 0.42], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.4)", "he - 0.26", "-d / 2 + 0.25 + (d - 0.5) * floor(i / 2) / nb"], "count": "nb * 2 + 2", "taper": 0.6, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.24, "he - 0.4", 0.24], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.4)", 0.35, "-d / 2 + 0.25 + (d - 0.5) * floor(i / 2) / nb"], "count": "nb * 2 + 2", "hide": ["top", "bottom"], "material": "metal", "levels": [2, 2]},
+  {"shape": "box", "size": [0.29, 0.05, 0.29], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.4)", "he * 0.62", "-d / 2 + 0.25 + (d - 0.5) * floor(i / 2) / nb"], "count": "nb * 2 + 2", "material": "metal", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, "he - 1.15", 0], ["(i % 2 == 0 ? -1 : 1) * -0.5", "he - 0.9", 0], ["(i % 2 == 0 ? -1 : 1) * -0.95", "he - 0.35", 0], ["(i % 2 == 0 ? -1 : 1) * -1.05", "he + 0.12", 0]], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.4)", 0, "-d / 2 + 0.25 + (d - 0.5) * floor(i / 2) / nb"], "radius": 0.03, "section": "square", "count": "nb * 2 + 2", "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": [0.18, 0.24, "d - 0.1"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.4)", "he - 0.06", 0], "count": 2, "round": 0.01, "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "q", "is": "i % 2 == 0 ? -1 : 1"}], "path": [[0, "he - 0.95", "q < 0 ? -0.12 : 0.12"], [0, "he - 0.45", "q * 0.5"], [0, "he - 0.06", "q * 0.9"]], "at": ["(floor(i / 2) % 2 == 0 ? -1 : 1) * (w / 2 - 0.4)", 0, "-d / 2 + 0.25 + (d - 0.5) * floor(i / 4) / nb"], "radius": 0.024, "section": "square", "count": "nb * 4 + 4", "when": "!(q < 0 && i < 4) && !(q > 0 && i >= nb * 4)", "material": "metal", "levels": [0, 0]},
+  {"shape": "tube", "path": [["(rr + -0.1) * sin(tm * -1.0)", "yc + (rr + -0.1) * cos(tm * -1.0)", 0], ["(rr + -0.1) * sin(tm * -0.8)", "yc + (rr + -0.1) * cos(tm * -0.8)", 0], ["(rr + -0.1) * sin(tm * -0.6)", "yc + (rr + -0.1) * cos(tm * -0.6)", 0], ["(rr + -0.1) * sin(tm * -0.4)", "yc + (rr + -0.1) * cos(tm * -0.4)", 0], ["(rr + -0.1) * sin(tm * -0.2)", "yc + (rr + -0.1) * cos(tm * -0.2)", 0], ["(rr + -0.1) * sin(tm * 0.0)", "yc + (rr + -0.1) * cos(tm * 0.0)", 0], ["(rr + -0.1) * sin(tm * 0.2)", "yc + (rr + -0.1) * cos(tm * 0.2)", 0], ["(rr + -0.1) * sin(tm * 0.4)", "yc + (rr + -0.1) * cos(tm * 0.4)", 0], ["(rr + -0.1) * sin(tm * 0.6)", "yc + (rr + -0.1) * cos(tm * 0.6)", 0], ["(rr + -0.1) * sin(tm * 0.8)", "yc + (rr + -0.1) * cos(tm * 0.8)", 0], ["(rr + -0.1) * sin(tm * 1.0)", "yc + (rr + -0.1) * cos(tm * 1.0)", 0]], "at": [0, 0, "-d / 2 + 0.25 + (d - 0.5) * i / nb"], "radius": 0.075, "section": "square", "count": "nb + 1", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "path": [["(rr + -0.15) * sin(tm * -1)", "yc + (rr + -0.15) * cos(tm * -1)", 0], ["(rr + -0.15) * sin(tm * -0.5)", "yc + (rr + -0.15) * cos(tm * -0.5)", 0], ["(rr + -0.15) * sin(tm * 0)", "yc + (rr + -0.15) * cos(tm * 0)", 0], ["(rr + -0.15) * sin(tm * 0.5)", "yc + (rr + -0.15) * cos(tm * 0.5)", 0], ["(rr + -0.15) * sin(tm * 1)", "yc + (rr + -0.15) * cos(tm * 1)", 0]], "at": [0, 0, "(i - 0.5) * (d - 0.5)"], "radius": 0.12, "section": "square", "count": 2, "material": "metal", "levels": [2, 2]},
+  {"shape": "tube", "path": [["(rr + -0.140) * sin(tm * -1.0)", "yc + (rr + -0.140) * cos(tm * -1.0)", 0], ["(rr + -0.490) * sin(tm * -0.8)", "yc + (rr + -0.490) * cos(tm * -0.8)", 0], ["(rr + -0.620) * sin(tm * -0.6)", "yc + (rr + -0.620) * cos(tm * -0.6)", 0], ["(rr + -0.655) * sin(tm * -0.4)", "yc + (rr + -0.655) * cos(tm * -0.4)", 0], ["(rr + -0.660) * sin(tm * -0.2)", "yc + (rr + -0.660) * cos(tm * -0.2)", 0], ["(rr + -0.660) * sin(tm * 0.0)", "yc + (rr + -0.660) * cos(tm * 0.0)", 0], ["(rr + -0.660) * sin(tm * 0.2)", "yc + (rr + -0.660) * cos(tm * 0.2)", 0], ["(rr + -0.655) * sin(tm * 0.4)", "yc + (rr + -0.655) * cos(tm * 0.4)", 0], ["(rr + -0.620) * sin(tm * 0.6)", "yc + (rr + -0.620) * cos(tm * 0.6)", 0], ["(rr + -0.490) * sin(tm * 0.8)", "yc + (rr + -0.490) * cos(tm * 0.8)", 0], ["(rr + -0.140) * sin(tm * 1.0)", "yc + (rr + -0.140) * cos(tm * 1.0)", 0]], "at": [0, 0, "-d / 2 + 0.25 + (d - 0.5) * i / nb"], "radius": 0.045, "section": "square", "count": "nb + 1", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "ta", "is": "tm * (-0.72 + 1.44 * (floor(i % 12 / 2) + (i % 2)) / 6)"}, {"id": "tb", "is": "tm * (-0.72 + 1.44 * (floor(i % 12 / 2) + 0.5) / 6)"}], "size": ["sqrt((((rr - 0.62) * sin(tb)) - ((rr - 0.12) * sin(ta))) * (((rr - 0.62) * sin(tb)) - ((rr - 0.12) * sin(ta))) + ((yc + (rr - 0.62) * cos(tb)) - (yc + (rr - 0.12) * cos(ta))) * ((yc + (rr - 0.62) * cos(tb)) - (yc + (rr - 0.12) * cos(ta))))", 0.044, 0.044], "at": ["(((rr - 0.12) * sin(ta)) + ((rr - 0.62) * sin(tb))) / 2", "((yc + (rr - 0.12) * cos(ta)) + (yc + (rr - 0.62) * cos(tb))) / 2 - (0.044) / 2", "-d / 2 + 0.25 + (d - 0.5) * floor(i / 12) / nb"], "turn": [0, 0, "atan2((yc + (rr - 0.62) * cos(tb)) - (yc + (rr - 0.12) * cos(ta)), ((rr - 0.62) * sin(tb)) - ((rr - 0.12) * sin(ta)))"], "count": "nb < 9 ? (nb + 1) * 12 : 0", "material": "metal", "levels": [0, 0]},
+  {"shape": "tube", "path": [["-w / 2 + 0.45", "he + 0.05", 0], ["-w * 0.17", "he + 0.35", 0], ["w * 0.17", "he + 0.35", 0], ["w / 2 - 0.45", "he + 0.05", 0]], "at": [0, 0, "-d / 2 + 0.25 + (d - 0.5) * i / nb"], "radius": 0.02, "section": "square", "count": "nb + 1", "material": "metal", "levels": [0, 0]},
+  {"shape": "tube", "path": [["(i % 2 == 0 ? -1 : 1) * w * 0.17", "he + 0.35", 0], ["(i % 2 == 0 ? -1 : 1) * w * 0.17", "yc + sqrt(max(0.1, (rr - 0.6) * (rr - 0.6) - w * w * 0.0289))", 0]], "at": [0, 0, "-d / 2 + 0.25 + (d - 0.5) * floor(i / 2) / nb"], "radius": 0.014, "section": "square", "count": "nb * 2 + 2", "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "a", "is": "-tm + 2 * tm * i / ns"}], "size": [0.07, 0.09, "d - 0.02"], "at": ["(rr - 0.05) * sin(a)", "yc + (rr - 0.05) * cos(a) - 0.045", 0], "count": "ns + 1", "turn": [0, 0, "-a"], "grain": "z", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "a", "is": "-tm + 2 * tm * (i + 0.5) / ns"}, {"id": "lit_", "is": "abs(i + 0.5 - ns / 2) > ns * 0.12 && abs(i + 0.5 - ns / 2) < ns * 0.34 ? 1 : 0"}], "size": ["2 * rr * tan(tm / ns) + 0.01", 0.035, "d"], "at": ["(rr + 0.018) * sin(a)", "yc + (rr + 0.018) * cos(a) - 0.0175", 0], "count": "ns", "turn": [0, 0, "-a"], "pick": "lit_", "grain": "x", "material": ["roof", "glass"], "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "m_", "is": "i % 6"}, {"id": "jj", "is": "m_ < 3 ? floor(ns * 0.16 + 0.5) + m_ : ns - 1 - floor(ns * 0.16 + 0.5) - (m_ - 3)"}, {"id": "a", "is": "-tm + 2 * tm * (jj + 0.5) / ns"}], "size": ["2 * rr * tan(tm / ns)", 0.03, 0.04], "at": ["(rr + 0.045) * sin(a)", "yc + (rr + 0.045) * cos(a) - 0.015", "-d / 2 + d * (floor(i / 6) + 0.5) / nz"], "count": "nz * 6", "turn": [0, 0, "-a"], "hide": ["left", "right", "bottom"], "material": "metal", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, 0, "-d / 2"], [0, 0, "d / 2"]], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.12)", "he", 0], "radius": 0.09, "section": "square", "count": 2, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.09, "he - 0.1", 0.09], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.12)", 0, "(i < 2 ? -1 : 1) * (d / 2 - 0.6)"], "count": 4, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [1.6, 0.05, "d - 1.2"], "at": [0, "h - 0.1", 0], "round": 0.01, "material": "roof", "levels": [0, 2]},
+  {"shape": "box", "size": [0.05, 0.3, "d - 1.3"], "at": ["(i == 0 ? -1 : 1) * 0.66", "h - 0.4", 0], "count": 2, "material": "shadow_gap", "levels": [0, 1]},
+  {"shape": "box", "size": [0.06, 0.34, 0.06], "at": ["(i % 2 == 0 ? -1 : 1) * 0.7", "h - 0.42", "-d / 2 + 0.7 + (d - 1.4) * floor(i / 2) / nb"], "count": "nb * 2 + 2", "material": "metal", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.02], "points": [["-xg", "he + 0.6"], ["xg", "he + 0.6"], ["(rr - 0.05) * sin(ag * 0.9)", "yc + (rr - 0.05) * cos(ag * 0.9)"], ["(rr - 0.05) * sin(ag * 0.7)", "yc + (rr - 0.05) * cos(ag * 0.7)"], ["(rr - 0.05) * sin(ag * 0.5)", "yc + (rr - 0.05) * cos(ag * 0.5)"], ["(rr - 0.05) * sin(ag * 0.3)", "yc + (rr - 0.05) * cos(ag * 0.3)"], ["(rr - 0.05) * sin(ag * 0.1)", "yc + (rr - 0.05) * cos(ag * 0.1)"], ["(rr - 0.05) * sin(ag * -0.1)", "yc + (rr - 0.05) * cos(ag * -0.1)"], ["(rr - 0.05) * sin(ag * -0.3)", "yc + (rr - 0.05) * cos(ag * -0.3)"], ["(rr - 0.05) * sin(ag * -0.5)", "yc + (rr - 0.05) * cos(ag * -0.5)"], ["(rr - 0.05) * sin(ag * -0.7)", "yc + (rr - 0.05) * cos(ag * -0.7)"], ["(rr - 0.05) * sin(ag * -0.9)", "yc + (rr - 0.05) * cos(ag * -0.9)"]], "at": [0, 0, "(i == 0 ? -1 : 1) * (d / 2 - 0.25)"], "count": 2, "material": "glass", "levels": [0, 2], "when": "gable"},
+  {"shape": "box", "size": ["2 * xg", 0.16, 0.12], "at": [0, "he + 0.5", "(i == 0 ? -1 : 1) * (d / 2 - 0.25)"], "count": 2, "round": 0.008, "material": "metal", "levels": [0, 2], "when": "gable"},
+  {"shape": "tube", "let": [{"id": "q", "is": "i % 9 + 1"}], "path": [["(q - 5) * w * 0.034", "he + 0.6", 0], ["(rr - 0.2) * sin((q - 5) / 5.6 * tm)", "yc + (rr - 0.2) * cos((q - 5) / 5.6 * tm)", 0]], "at": [0, 0, "(i < 9 ? -1 : 1) * (d / 2 - 0.25)"], "radius": 0.03, "section": "square", "count": 18, "material": "metal", "levels": [0, 1], "when": "gable"},
+  {"shape": "cyl", "size": ["rk", 0.22, "rk"], "at": [0, "(yk) + (-(0.22) / 2)", "(d / 2 - 0.25) + ((0.22) / 2)"], "turn": [90, 0, 0], "material": "metal", "levels": [0, 1], "when": "clock_"},
+  {"shape": "cyl", "size": ["rk - 0.07", 0.01, "rk - 0.07"], "at": [0, "(yk) + (-(0.01) / 2)", "(d / 2 - 0.029) + ((0.01) / 2)"], "turn": [90, 0, 0], "material": "globe_opal", "levels": [0, 2], "when": "clock_"},
+  {"shape": "box", "size": ["i % 3 == 0 ? 0.035 : 0.016", "rk * 0.13", 0.006], "at": ["sin(i * 30) * (rk - 0.15)", "yk + cos(i * 30) * (rk - 0.15) - rk * 0.065", "d / 2 - 0.0155"], "count": 12, "turn": [0, 0, "-i * 30"], "material": "sign_black", "levels": [0, 0], "when": "clock_"},
+  {"shape": "prism", "size": [0.006], "points": [[-0.02, "-rk * 0.1"], [0.02, "-rk * 0.1"], [0.012, "rk * 0.42"], [-0.012, "rk * 0.42"]], "at": [0, "yk", "d / 2 - 0.012"], "turn": [0, 0, -305], "moves": "hour", "material": "sign_black", "levels": [0, 1], "when": "clock_"},
+  {"shape": "prism", "size": [0.006], "points": [[-0.014, "-rk * 0.12"], [0.014, "-rk * 0.12"], [0.008, "rk * 0.66"], [-0.008, "rk * 0.66"]], "at": [0, "yk", "d / 2 - 0.005"], "turn": [0, 0, -60], "moves": "minute", "material": "sign_black", "levels": [0, 1], "when": "clock_"}
+ ],
+ "moving": [
+  {"id": "hour", "name": {"pt": "Ponteiro das horas", "en": "Hour hand"}, "kind": "hinge", "axis": [0, 0, 1], "each": "clock_", "at": [0, "yk", 0], "open": -360, "seconds": 43200, "loop": true},
+  {"id": "minute", "name": {"pt": "Ponteiro dos minutos", "en": "Minute hand"}, "kind": "hinge", "axis": [0, 0, 1], "each": "clock_", "at": [0, "yk", 0], "open": -360, "seconds": 3600, "loop": true}
+ ],
+ "lights": [
+  {"at": [0, "yk", "d / 2 + 0.3"], "lumens": 300, "kelvin": 3500, "when": "clock_"}
+ ],
+ "anchors": [
+  {"id": "through", "kind": "walk", "at": [0, 0, "d / 2"], "face": 180}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área coberta", "en": "Covered area"}, "is": "w * d", "unit": "m2"},
+  {"id": "clear", "name": {"pt": "Altura livre", "en": "Clear height"}, "is": "he - 0.1", "unit": "m"}
+ ]
+}

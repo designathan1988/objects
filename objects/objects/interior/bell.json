@@ -1,0 +1,74 @@
+{
+ "id": "bell",
+ "name": {"pt": "Sino", "en": "Bell"},
+ "group": "interior.worship",
+ "place": "floor",
+ "source": "Medidas de mercado: sino de bronze de 50 cm (cerca de 80 kg), 80 cm (cerca de 330 kg) e 1,20 m (cerca de 1.100 kg) de diâmetro na boca, altura de 75% do diâmetro mais a coroa, cabeçote de madeira, roda de corda maior que o sino",
+ "box": ["full_", "tall", "dp"],
+ "clear": {"front": 0.6, "back": 0.4},
+ "fixed": "z",
+ "over": "wheel ? 0.2 : 0.06",
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Diâmetro do sino", "en": "Bell diameter"}, "type": "length", "unit": "m", "min": 0.35, "max": 1.6, "step": 0.001, "default": 0.8, "handle": {"axis": "x", "still": "middle", "at": ["w / 2", "yp - w * 0.72", 0]}},
+  {"id": "h", "name": {"pt": "Altura do cavalete", "en": "Frame height"}, "type": "length", "unit": "m", "min": 0.9, "max": 3.2, "step": 0.001, "default": 1.75, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "frame", "name": {"pt": "Cavalete", "en": "Frame"}, "type": "choice", "default": "timber", "options": [{"id": "timber", "name": {"pt": "Madeira", "en": "Timber"}}, {"id": "steel", "name": {"pt": "Aço", "en": "Steel"}}]},
+  {"id": "wheel", "name": {"pt": "Roda e corda", "en": "Wheel and rope"}, "type": "switch", "default": true},
+  {"id": "wood", "name": {"pt": "Madeira", "en": "Timber"}, "type": "material", "kinds": ["wood", "paint"], "default": "oak_smoked"},
+  {"id": "bronze", "name": {"pt": "Sino", "en": "Bell"}, "type": "material", "kinds": ["metal"], "default": "brass"}
+ ],
+ "let": [
+  {"id": "bk", "is": "clamp(w * 0.17, 0.08, 0.2)"},
+  {"id": "yp", "is": "max(h - bk * 0.98, w * (wheel ? 1.05 : 0.95) + 0.22)"},
+  {"id": "wr", "is": "(w / 2) * 1.12"},
+  {"id": "tall", "is": "yp + max(bk * 0.95 + w * 0.045, wheel ? wr + 0.02 : 0)"},
+  {"id": "px_", "is": "(w / 2) * (wheel ? 1.1 : 1.02) + 0.13"},
+  {"id": "full_", "is": "2 * px_ + bk * 1.05"},
+  {"id": "dp", "is": "max(w * 0.95, tall * 0.5) + 0.12"},
+  {"id": "zat", "is": "frame == 0 ? lerp(dp / 2 - bk * 0.45, bk * 0.55, 0.38) : lerp(dp / 2 - 0.05, bk * 0.35, 0.42)"}
+ ],
+ "parts": [
+  {"shape": "lathe", "points": [["(w / 2) * 1.0", "(w / 2) * 0"], ["(w / 2) * 0.985", "(w / 2) * 0.06"], ["(w / 2) * 0.93", "(w / 2) * 0.1"], ["(w / 2) * 0.94", "(w / 2) * 0.13"], ["(w / 2) * 0.82", "(w / 2) * 0.3"], ["(w / 2) * 0.73", "(w / 2) * 0.5"], ["(w / 2) * 0.67", "(w / 2) * 0.72"], ["(w / 2) * 0.62", "(w / 2) * 1.0"], ["(w / 2) * 0.64", "(w / 2) * 1.02"], ["(w / 2) * 0.64", "(w / 2) * 1.06"], ["(w / 2) * 0.6", "(w / 2) * 1.08"], ["(w / 2) * 0.57", "(w / 2) * 1.24"], ["(w / 2) * 0.48", "(w / 2) * 1.38"], ["(w / 2) * 0.36", "(w / 2) * 1.45"], ["(w / 2) * 0.2", "(w / 2) * 1.47"], ["(w / 2) * 0", "(w / 2) * 1.48"], ["(w / 2) * 0", "(w / 2) * 1.38"], ["(w / 2) * 0.42", "(w / 2) * 1.3"], ["(w / 2) * 0.55", "(w / 2) * 0.9"], ["(w / 2) * 0.64", "(w / 2) * 0.5"], ["(w / 2) * 0.78", "(w / 2) * 0.22"], ["(w / 2) * 0.93", "(w / 2) * 0.03"], ["(w / 2) * 1.0", "(w / 2) * 0"]], "at": [0, "yp - (w / 2) * 1.62", 0], "material": "bronze", "levels": [0, 1], "moves": "bell"},
+  {"shape": "lathe", "points": [["(w / 2) * 1.0", "(w / 2) * 0"], ["(w / 2) * 0.82", "(w / 2) * 0.3"], ["(w / 2) * 0.62", "(w / 2) * 1.0"], ["(w / 2) * 0.5", "(w / 2) * 1.4"], ["(w / 2) * 0", "(w / 2) * 1.48"]], "at": [0, "yp - (w / 2) * 1.62", 0], "material": "bronze", "levels": [2, 2], "moves": "bell"},
+  {"shape": "lathe", "points": [["(w / 2) * 0.76", 0], ["(w / 2) * 0.775", 0.006], ["(w / 2) * 0.745", 0.016]], "at": [0, "yp - (w / 2) * 1.16", 0], "material": "bronze", "levels": [0, 0], "moves": "bell"},
+  {"shape": "box", "size": ["((w / 2) * 0.36) * 0.14", "(w / 2) * 0.36", "(w / 2) * 0.09"], "at": [0, "yp - (w / 2) * 1.02", "(w / 2) * 0.655"], "round": 0.001, "material": "bronze", "levels": [0, 0], "moves": "bell"},
+  {"shape": "box", "size": ["((w / 2) * 0.36) * 0.6", "((w / 2) * 0.36) * 0.14", "(w / 2) * 0.09"], "at": [0, "(yp - (w / 2) * 1.02) + (((w / 2) * 0.36) * 0.62)", "(w / 2) * 0.655"], "round": 0.001, "material": "bronze", "levels": [0, 0], "moves": "bell"},
+  {"shape": "box", "size": ["(w / 2) * 1.7", "bk", "bk"], "at": [0, "yp - bk * 0.62 + (w / 2) * 0.08", 0], "round": 0.012, "grain": "x", "material": "wood", "levels": [0, 2], "moves": "bell"},
+  {"shape": "box", "size": ["(w / 2) * 1.1", "bk * 0.55", "bk * 0.86"], "at": [0, "yp + bk * 0.38 + (w / 2) * 0.08", 0], "round": 0.012, "hide": ["bottom"], "grain": "x", "material": "wood", "levels": [0, 1], "moves": "bell"},
+  {"shape": "tube", "path": [[0, 0, "-bk * 0.56"], [0, "(w / 2) * 0.12 + bk * 1.02", "-bk * 0.56"], [0, "(w / 2) * 0.12 + bk * 1.02", "bk * 0.56"], [0, 0, "bk * 0.56"]], "at": ["(i == 0 ? -1 : 1) * (w / 2) * 0.36", "yp - (w / 2) * 0.17", 0], "radius": "(w / 2) * 0.05", "count": 2, "section": "flat", "thick": 0.008, "bend": 0.01, "material": "iron_black", "levels": [0, 1], "moves": "bell"},
+  {"shape": "cyl", "size": ["bk * 0.16", "2 * px_ + 0.05", "bk * 0.16"], "at": [0, "(yp) + (-(2 * px_ + 0.05) / 2)", 0], "turn": [0, 0, 90], "material": "steel", "levels": [0, 1], "moves": "bell"},
+  {"shape": "tube", "path": [[0, "wr * 1.0000", "wr * 0.0000"], [0, "wr * 0.9808", "wr * 0.1951"], [0, "wr * 0.9239", "wr * 0.3827"], [0, "wr * 0.8315", "wr * 0.5556"], [0, "wr * 0.7071", "wr * 0.7071"], [0, "wr * 0.5556", "wr * 0.8315"], [0, "wr * 0.3827", "wr * 0.9239"], [0, "wr * 0.1951", "wr * 0.9808"], [0, "wr * 0.0000", "wr * 1.0000"], [0, "wr * -0.1951", "wr * 0.9808"], [0, "wr * -0.3827", "wr * 0.9239"], [0, "wr * -0.5556", "wr * 0.8315"], [0, "wr * -0.7071", "wr * 0.7071"], [0, "wr * -0.8315", "wr * 0.5556"], [0, "wr * -0.9239", "wr * 0.3827"], [0, "wr * -0.9808", "wr * 0.1951"], [0, "wr * -1.0000", "wr * 0.0000"], [0, "wr * -0.9808", "wr * -0.1951"], [0, "wr * -0.9239", "wr * -0.3827"], [0, "wr * -0.8315", "wr * -0.5556"], [0, "wr * -0.7071", "wr * -0.7071"], [0, "wr * -0.5556", "wr * -0.8315"], [0, "wr * -0.3827", "wr * -0.9239"], [0, "wr * -0.1951", "wr * -0.9808"], [0, "wr * -0.0000", "wr * -1.0000"], [0, "wr * 0.1951", "wr * -0.9808"], [0, "wr * 0.3827", "wr * -0.9239"], [0, "wr * 0.5556", "wr * -0.8315"], [0, "wr * 0.7071", "wr * -0.7071"], [0, "wr * 0.8315", "wr * -0.5556"], [0, "wr * 0.9239", "wr * -0.3827"], [0, "wr * 0.9808", "wr * -0.1951"], [0, "wr * 1.0000", "wr * 0.0000"]], "at": ["(w / 2) * 1.0 + 0.04", "yp", 0], "radius": 0.016, "section": "flat", "thick": 0.044, "material": "wood", "levels": [0, 1], "when": "wheel", "moves": "bell"},
+  {"shape": "tube", "path": [[0, "wr * 1.0000", "wr * 0.0000"], [0, "wr * 0.8090", "wr * 0.5878"], [0, "wr * 0.3090", "wr * 0.9511"], [0, "wr * -0.3090", "wr * 0.9511"], [0, "wr * -0.8090", "wr * 0.5878"], [0, "wr * -1.0000", "wr * 0.0000"], [0, "wr * -0.8090", "wr * -0.5878"], [0, "wr * -0.3090", "wr * -0.9511"], [0, "wr * 0.3090", "wr * -0.9511"], [0, "wr * 0.8090", "wr * -0.5878"], [0, "wr * 1.0000", "wr * 0.0000"]], "at": ["(w / 2) * 1.0 + 0.04", "yp", 0], "radius": 0.016, "section": "flat", "thick": 0.044, "material": "wood", "levels": [2, 2], "when": "wheel", "moves": "bell"},
+  {"shape": "box", "size": [0.026, "wr * 2 - 0.02", 0.04], "at": ["(w / 2) * 1.0 + 0.04", "yp - wr + 0.01", 0], "count": 3, "turn": ["i * 60 + 30", 0, 0], "grain": "y", "material": "wood", "levels": [0, 1], "when": "wheel", "moves": "bell"},
+  {"shape": "cyl", "size": ["bk * 0.42", 0.05, "bk * 0.42"], "at": ["(w / 2) * 1.0 + 0.04", "(yp) + (-(0.05) / 2)", 0], "turn": [0, 0, 90], "material": "iron_black", "levels": [0, 1], "when": "wheel", "moves": "bell"},
+  {"shape": "cyl", "size": ["(w / 2) * 0.035", "(w / 2) * 1.2", "(w / 2) * 0.035"], "at": [0, "yp - (w / 2) * 1.44", 0], "material": "iron_black", "levels": [0, 0], "moves": "clapper"},
+  {"shape": "ball", "size": ["(w / 2) * 0.13"], "at": [0, "yp - (w / 2) * 1.48", 0], "material": "iron_black", "levels": [0, 0], "moves": "clapper"},
+  {"shape": "cyl", "size": ["(w / 2) * 0.05", "(w / 2) * 0.2", "(w / 2) * 0.05"], "at": [0, "yp - (w / 2) * 1.72", 0], "material": "iron_black", "levels": [0, 1], "moves": "clapper"},
+  {"shape": "tube", "path": [[0, 0, 0], [0, "yp - 0.36", 0]], "at": ["(w / 2) * 1.0 + 0.04", 0.36, "wr + 0.012"], "radius": 0.008, "material": "rope_sisal", "levels": [0, 1], "when": "wheel"},
+  {"shape": "tube", "path": [[0, 0, 0], [0, 0.26, 0]], "at": ["(w / 2) * 1.0 + 0.04", 0.42, "wr + 0.012"], "radius": 0.019, "material": "cloth_wine", "levels": [0, 0], "when": "wheel"},
+  {"shape": "ball", "size": [0.016], "at": ["(w / 2) * 1.0 + 0.04", 0.36, "wr + 0.012"], "material": "rope_sisal", "levels": [0, 0], "when": "wheel"},
+  {"shape": "tube", "let": [{"id": "k_", "is": "floor(i / 2)"}], "path": [[0, 0.1, "(i % 2 == 0 ? -1 : 1) * (dp / 2 - bk * 0.48)"], [0, "yp - bk * 0.5", "(i % 2 == 0 ? -1 : 1) * bk * 0.55"]], "at": ["(k_ == 0 ? -1 : 1) * px_", 0, 0], "radius": "bk * 0.42", "count": 4, "section": "square", "material": "wood", "levels": [0, 2], "when": "frame == 0"},
+  {"shape": "box", "size": ["bk", 0.12, "dp"], "at": ["(i == 0 ? -1 : 1) * px_", 0, 0], "count": 2, "round": 0.01, "grain": "z", "material": "wood", "levels": [0, 2], "when": "frame == 0"},
+  {"shape": "box", "size": ["bk * 1.05", "bk * 0.9", "bk * 2.1"], "at": ["(i == 0 ? -1 : 1) * px_", "yp - bk * 1.05", 0], "count": 2, "round": 0.01, "grain": "z", "material": "wood", "levels": [0, 2], "when": "frame == 0"},
+  {"shape": "box", "size": ["bk * 0.7", "bk * 0.7", "2 * zat + bk * 0.7"], "at": ["(i == 0 ? -1 : 1) * px_", "yp * 0.42", 0], "count": 2, "round": 0.006, "grain": "z", "material": "wood", "levels": [0, 1], "when": "frame == 0"},
+  {"shape": "box", "size": ["2 * px_ - bk", 0.1, "bk * 0.8"], "at": [0, 0.005, "(i == 0 ? -1 : 1) * (dp / 2 - bk)"], "count": 2, "hide": ["left", "right"], "round": 0.008, "grain": "x", "material": "wood", "levels": [0, 2], "when": "frame == 0"},
+  {"shape": "tube", "let": [{"id": "k_", "is": "floor(i / 2)"}], "path": [[0, 0.012, "(i % 2 == 0 ? -1 : 1) * (dp / 2 - 0.05)"], [0, "yp - bk * 0.5", "(i % 2 == 0 ? -1 : 1) * bk * 0.35"]], "at": ["(k_ == 0 ? -1 : 1) * px_", 0, 0], "radius": "bk * 0.26", "section": "square", "count": 4, "material": "graphite", "levels": [0, 2], "when": "frame == 1"},
+  {"shape": "box", "size": [0.14, 0.012, 0.12], "at": ["(i % 2 == 0 ? -1 : 1) * px_", 0, "(i < 2 ? -1 : 1) * (dp / 2 - 0.06)"], "count": 4, "round": 0.002, "material": "graphite", "levels": [0, 1], "when": "frame == 1"},
+  {"shape": "cyl", "size": [0.009, 0.02, 0.009], "at": ["(i % 2 == 0 ? -1 : 1) * px_ + (i < 4 ? -0.045 : 0.045)", 0.012, "(i % 4 < 2 ? -1 : 1) * (dp / 2 - 0.03)"], "count": 8, "material": "steel", "levels": [0, 0], "when": "frame == 1"},
+  {"shape": "box", "size": ["bk * 0.7", "bk * 0.7", "bk * 1.2"], "at": ["(i == 0 ? -1 : 1) * px_", "yp - bk * 0.72", 0], "count": 2, "round": 0.004, "material": "graphite", "levels": [0, 2], "when": "frame == 1"},
+  {"shape": "box", "size": ["bk * 0.4", "bk * 0.4", "2 * zat"], "at": ["(i == 0 ? -1 : 1) * px_", "yp * 0.42", 0], "count": 2, "round": 0.003, "material": "graphite", "levels": [0, 1], "when": "frame == 1"},
+  {"shape": "tube", "path": [["-px_", 0, 0], ["px_", 0, 0]], "at": [0, "yp * 0.13", "(i == 0 ? -1 : 1) * (dp / 2 - 0.08)"], "radius": "bk * 0.2", "section": "square", "count": 2, "material": "graphite", "levels": [0, 2], "when": "frame == 1"},
+  {"shape": "box", "size": ["bk * 0.5", "bk * 0.34", "bk * 0.9"], "at": ["(i == 0 ? -1 : 1) * px_", "yp - bk * 0.14", 0], "count": 2, "round": 0.006, "material": "iron_black", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.011, 0.02, 0.011], "at": ["(i % 2 == 0 ? -1 : 1) * px_", "yp + bk * 0.2", "(i < 2 ? -1 : 1) * bk * 0.32"], "count": 4, "material": "steel", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "bell", "name": {"pt": "Sino", "en": "Bell"}, "say": {"pt": ["Balançar", "Parar"], "en": ["Swing", "Rest"]}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, "yp", 0], "open": 52, "seconds": 1.1},
+  {"id": "clapper", "name": {"pt": "Badalo", "en": "Clapper"}, "say": {"pt": ["Bater", "Soltar"], "en": ["Strike", "Release"]}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, "yp - (w / 2) * 0.26", 0], "open": -24, "seconds": 0.35, "on": "bell"}
+ ],
+ "anchors": [
+  {"id": "rope", "kind": "hand", "at": ["(w / 2) * 1.0 + 0.04", 1.2, "wr + 0.02"], "face": 180, "when": "wheel"}
+ ],
+ "facts": [
+  {"id": "mass", "name": {"pt": "Massa do sino em quilos", "en": "Bell mass in kilograms"}, "is": "round(645 * w * w * w)", "unit": "count"}
+ ]
+}

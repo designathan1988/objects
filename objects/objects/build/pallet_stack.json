@@ -1,0 +1,57 @@
+{
+ "id": "pallet_stack",
+ "name": {"pt": "Paletes de carga", "en": "Loaded pallet"},
+ "group": "build.lot_special",
+ "place": "ground",
+ "source": "Medidas de mercado: palete de distribuição nacional (PBR) de 1,00 x 1,20 m, europeu de 0,80 x 1,20 m, 14,4 cm de altura, carga de até 1,80 m, sacos de 50 kg, tambores de 200 L com 58 cm por 88 cm",
+ "box": ["w", "tall", "d"],
+ "over": 0.03,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.8, "max": 1.4, "step": 0.001, "default": 1.2, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.6, "max": 1.4, "step": 0.001, "default": 0.8, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.29, "max": 2.4, "step": 0.001, "default": 1.1, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "load", "name": {"pt": "Carga", "en": "Load"}, "type": "choice", "default": "boxes", "options": [{"id": "empty", "name": {"pt": "Paletes vazios", "en": "Empty pallets"}}, {"id": "boxes", "name": {"pt": "Caixas", "en": "Boxes"}}, {"id": "sacks", "name": {"pt": "Sacos", "en": "Sacks"}}, {"id": "drums", "name": {"pt": "Tambores", "en": "Drums"}}]},
+  {"id": "wrap", "name": {"pt": "Filme plástico", "en": "Stretch film"}, "type": "switch", "default": false, "when": "load == 1 || load == 2"},
+  {"id": "wood", "name": {"pt": "Paletes", "en": "Pallets"}, "type": "material", "kinds": ["wood", "paint"], "default": "pine"},
+  {"id": "goods", "name": {"pt": "Carga", "en": "Load"}, "type": "material", "kinds": ["card", "paper", "plastic", "fabric", "paint", "metal"], "default": "cardboard", "when": "load > 0"}
+ ],
+ "let": [
+  {"id": "np", "is": "max(2, round(h / 0.144))"},
+  {"id": "ph", "is": "load == 0 ? h / np : 0.144"},
+  {"id": "nb", "is": "max(4, round(d / 0.145))"},
+  {"id": "nx", "is": "load == 1 ? max(2, round(w / 0.4)) : load == 2 ? 2 : max(1, round(w / 0.6))"},
+  {"id": "nz", "is": "load == 1 ? max(1, round(d / 0.4)) : load == 2 ? max(1, round(d / 0.4)) : max(1, round(d / 0.6))"},
+  {"id": "lhh", "is": "load == 1 ? 0.32 : load == 2 ? 0.16 : 0.88"},
+  {"id": "ny", "is": "load == 0 ? 1 : max(1, round((h - 0.144) / lhh))"},
+  {"id": "lh", "is": "load == 3 ? 0.88 : (h - 0.144) / ny"},
+  {"id": "hd", "is": "0.88"},
+  {"id": "rd", "is": "min(0.292, min(w / nx, d / nz) / 2 - 0.002)"},
+  {"id": "tall", "is": "load == 0 ? h : load == 3 ? 0.144 + hd * ny : h"}
+ ],
+ "parts": [
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (nb))"}, {"id": "q", "is": "i % (nb)"}], "size": ["w", 0.021, "d / nb * 0.72"], "at": [0, "((ph * k)) + (ph - 0.021)", "-d / 2 + d / nb * 0.36 + (d - d / nb * 0.72) * q / (nb - 1)"], "count": "(load == 0 ? np : 1) * nb", "round": 0.002, "grain": "x", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (3))"}, {"id": "q", "is": "i % (3)"}], "size": [0.1, 0.021, "d"], "at": ["(q - 1) * (w / 2 - 0.05)", "((ph * k)) + (ph - 0.042)", 0], "count": "(load == 0 ? np : 1) * 3", "grain": "z", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (9))"}, {"id": "q", "is": "i % (9)"}], "size": [0.1, "ph - 0.063", 0.12], "at": ["(q % 3 - 1) * (w / 2 - 0.05)", "((ph * k)) + (0.021)", "(floor(q / 3) - 1) * (d / 2 - 0.06)"], "count": "(load == 0 ? np : 1) * 9", "hide": ["top", "bottom"], "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (3))"}, {"id": "q", "is": "i % (3)"}], "size": ["w", 0.021, 0.12], "at": [0, "(ph * k)", "(q - 1) * (d / 2 - 0.06)"], "count": "(load == 0 ? np : 1) * 3", "grain": "x", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["w", "ph - 0.03", "d"], "at": [0, "((ph * k)) + (0.012)", 0], "count": "load == 0 ? np : 1", "faces": {"front": "tread_dark", "left": "tread_dark", "right": "tread_dark", "back": "tread_dark"}, "material": "wood", "levels": [2, 2]},
+  {"shape": "box", "let": [{"id": "ix", "is": "i % nx"}, {"id": "iz", "is": "floor(i / nx) % nz"}, {"id": "iy", "is": "floor(i / (nx * nz))"}, {"id": "skin", "is": "ix == 0 || ix == nx - 1 || iz == 0 || iz == nz - 1 || iy == ny - 1 ? 1 : 0"}, {"id": "bx", "is": "-w / 2 + w * (ix + 0.5) / nx"}, {"id": "bz", "is": "-d / 2 + d * (iz + 0.5) / nz"}], "size": ["w / nx - 0.006", "lh - 0.002", "d / nz - 0.006"], "at": ["bx + 0.004 * (rand(i) - 0.5)", "0.144 + lh * iy", "bz + 0.004 * (rand(i + 50) - 0.5)"], "count": "load == 1 ? nx * nz * ny : 0", "when": "skin", "round": "nx * nz * ny > 40 ? 0 : 0.004", "material": "goods", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "ix", "is": "i % nx"}, {"id": "iz", "is": "floor(i / nx)"}, {"id": "bx", "is": "-w / 2 + w * (ix + 0.5) / nx"}, {"id": "bz", "is": "-d / 2 + d * (iz + 0.5) / nz"}], "size": ["w / nx - 0.0055", 0.0012, 0.05], "at": ["bx", "0.144 + lh * ny - 0.0018", "bz"], "count": "load == 1 ? nx * nz : 0", "material": "label_cream", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "ix", "is": "i % nx"}, {"id": "iy", "is": "floor(i / nx) % ny"}, {"id": "bx", "is": "-w / 2 + w * (ix + 0.5) / nx"}], "size": [0.05, "lh * 0.24", 0.0012], "at": ["bx", "0.144 + lh * (iy + 0.76) - 0.002", "i < nx * ny ? d / 2 - 0.0005 : -d / 2 + 0.0005"], "count": "load == 1 ? nx * ny * 2 : 0", "material": "label_cream", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "ix", "is": "i % nx"}, {"id": "iy", "is": "floor(i / nx)"}, {"id": "bx", "is": "-w / 2 + w * (ix + 0.5) / nx"}], "size": ["w / nx * 0.3", "lh * 0.24", 0.001], "at": ["bx - w / nx * 0.24", "(0.144 + lh * (iy + 0.3)) + (-(lh * 0.24) / 2)", "(d / 2 - 0.001) + ((0.001) / 2)"], "count": "load == 1 ? nx * ny : 0", "pick": "rand(i + 3) < 0.7 ? 0 : 1", "material": ["paper_white", "sign_orange"], "levels": [0, 0]},
+  {"shape": "box", "size": ["w / nx * 0.22", "lh * 0.03", 0.0008], "at": ["-w / 2 + w * (floor(i / 3) % nx + 0.5) / nx - w / nx * 0.24", "0.144 + lh * (floor(floor(i / 3) / nx) + 0.225 + 0.065 * (i % 3))", "d / 2 + 0.0002"], "count": "load == 1 ? nx * ny * 3 : 0", "material": "screen_dark", "levels": [0, 0]},
+  {"shape": "puff", "let": [{"id": "ix", "is": "i % nx"}, {"id": "iz", "is": "floor(i / nx) % nz"}, {"id": "iy", "is": "floor(i / (nx * nz))"}, {"id": "skin", "is": "ix == 0 || ix == nx - 1 || iz == 0 || iz == nz - 1 || iy == ny - 1 ? 1 : 0"}, {"id": "bx", "is": "-w / 2 + w * (ix + 0.5) / nx"}, {"id": "bz", "is": "-d / 2 + d * (iz + 0.5) / nz"}], "size": ["w / 2 - 0.022", "lh * 1.12", "d / nz - 0.02"], "at": ["(ix - 0.5) * (w / 2 - 0.008) + 0.01 * (rand(i) - 0.5)", "0.14 + lh * iy", "bz + 0.012 * (rand(i + 60) - 0.5)"], "count": "load == 2 ? nx * nz * ny : 0", "when": "skin", "round": "min(0.06, lh * 0.42)", "crown": 0.008, "turn": [0, "2 * (rand(i + 90) - 0.5)", 0], "pick": "iy % 3", "material": ["goods", "goods", "pack_cream"], "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "ix", "is": "i % nx"}, {"id": "iz", "is": "floor(i / nx) % nz"}, {"id": "iy", "is": "floor(i / (nx * nz))"}, {"id": "skin", "is": "ix == 0 || ix == nx - 1 || iz == 0 || iz == nz - 1 || iy == ny - 1 ? 1 : 0"}, {"id": "bx", "is": "-w / 2 + w * (ix + 0.5) / nx"}, {"id": "bz", "is": "-d / 2 + d * (iz + 0.5) / nz"}], "size": ["w / 2 - 0.004", "lh - 0.012", "d / nz - 0.014"], "at": ["(ix - 0.5) * w / 2", "0.144 + lh * iy", "bz"], "count": "load == 2 ? nx * nz * ny : 0", "when": "skin", "pick": "iy % 3", "material": ["goods", "goods", "pack_cream"], "levels": [1, 1]},
+  {"shape": "box", "size": ["w - 0.02", "lh * ny", "d - 0.02"], "at": [0, 0.144, 0], "when": "load == 1 || load == 2", "material": "goods", "levels": [2, 2]},
+  {"shape": "lathe", "let": [{"id": "ix", "is": "i % nx"}, {"id": "iz", "is": "floor(i / nx) % nz"}, {"id": "iy", "is": "floor(i / (nx * nz))"}, {"id": "skin", "is": "ix == 0 || ix == nx - 1 || iz == 0 || iz == nz - 1 || iy == ny - 1 ? 1 : 0"}, {"id": "bx", "is": "-w / 2 + w * (ix + 0.5) / nx"}, {"id": "bz", "is": "-d / 2 + d * (iz + 0.5) / nz"}], "points": [[0, 0.006], ["rd - 0.008", 0.006], ["rd", 0], ["rd", 0.01], ["rd - 0.006", 0.016], ["rd - 0.006", "hd * 0.33"], ["rd", "hd * 0.345"], ["rd - 0.006", "hd * 0.36"], ["rd - 0.006", "hd * 0.64"], ["rd", "hd * 0.655"], ["rd - 0.006", "hd * 0.67"], ["rd - 0.006", "hd - 0.016"], ["rd", "hd - 0.01"], ["rd", "hd"], ["rd - 0.008", "hd"], ["rd - 0.01", "hd - 0.012"], [0, "hd - 0.012"]], "at": ["bx", "0.144 + hd * iy", "bz"], "count": "load == 3 ? nx * nz * ny : 0", "material": "goods", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "ix", "is": "i % nx"}, {"id": "iz", "is": "floor(i / nx) % nz"}, {"id": "iy", "is": "floor(i / (nx * nz))"}, {"id": "skin", "is": "ix == 0 || ix == nx - 1 || iz == 0 || iz == nz - 1 || iy == ny - 1 ? 1 : 0"}, {"id": "bx", "is": "-w / 2 + w * (ix + 0.5) / nx"}, {"id": "bz", "is": "-d / 2 + d * (iz + 0.5) / nz"}], "size": ["rd - 0.003", "hd", "rd - 0.003"], "at": ["bx", "0.144 + hd * iy", "bz"], "count": "load == 3 ? nx * nz * ny : 0", "material": "goods", "levels": [2, 2]},
+  {"shape": "cyl", "let": [{"id": "ix", "is": "i % nx"}, {"id": "iz", "is": "floor(i / nx)"}, {"id": "bx", "is": "-w / 2 + w * (ix + 0.5) / nx"}, {"id": "bz", "is": "-d / 2 + d * (iz + 0.5) / nz"}], "size": [0.032, 0.008, 0.032], "at": ["bx + rd * 0.6", "0.144 + hd * ny - 0.0125", "bz"], "count": "load == 3 ? nx * nz : 0", "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": ["w + 0.006", "tall - 0.1", "d + 0.006"], "at": [0, 0.09, 0], "when": "wrap && (load == 1 || load == 2)", "hide": ["bottom"], "round": 0.012, "material": "film_milky", "levels": [0, 2]},
+  {"shape": "tube", "path": [["-w / 2 - 0.0035", 0, "d / 2 + 0.0045"], ["w / 2 + 0.0035", "(i % 2 == 0 ? 1 : -1) * 0.1", "d / 2 + 0.0045"]], "at": [0, "0.25 + (tall - 0.4) * (i + 0.5) / 4", 0], "radius": 0.0025, "section": "square", "count": "wrap && (load == 1 || load == 2) && tall > 0.8 ? 4 : 0", "material": "signal_white", "levels": [0, 0]}
+ ],
+ "anchors": [
+  {"id": "fork", "kind": "stand", "at": [0, 0, "d / 2 + 1"], "face": 180}
+ ],
+ "facts": [
+  {"id": "pieces", "name": {"pt": "Volumes", "en": "Pieces"}, "is": "load == 0 ? np : nx * nz * ny", "unit": "count"}
+ ]
+}

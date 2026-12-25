@@ -1,0 +1,192 @@
+{
+ "interior.hotel_bank": {
+  "luggage_cart": [
+   [
+    {
+     "w": 0.95,
+     "h": 1.6,
+     "bags": 1,
+     "coat": false
+    },
+    "95 cm, uma mala",
+    {
+     "person": false
+    }
+   ],
+   [
+    {},
+    "1,12 m, como vem",
+    {
+     "person": false
+    }
+   ],
+   [
+    {
+     "w": 1.4,
+     "d": 0.75,
+     "h": 2.0,
+     "bags": 5
+    },
+    "1,40 m, 5 malas",
+    {
+     "person": false
+    }
+   ],
+   [
+    {
+     "form": "flat"
+    },
+    "plataforma",
+    {
+     "person": false
+    }
+   ],
+   [
+    {
+     "form": "flat",
+     "w": 1.4,
+     "bags": 5,
+     "metal": "steel_brushed",
+     "cloth": "cloth_navy"
+    },
+    "plataforma cheia",
+    {
+     "person": false
+    }
+   ],
+   [
+    {
+     "bags": 0,
+     "coat": false,
+     "metal": "chrome"
+    },
+    "vazio",
+    {
+     "person": false
+    }
+   ]
+  ],
+  "teller_window": [
+   [
+    {
+     "w": 1.3
+    },
+    "um caixa",
+    {
+     "person": false
+    }
+   ],
+   [
+    {},
+    "2, como vem",
+    {
+     "person": false
+    }
+   ],
+   [
+    {
+     "w": 4.4,
+     "low": false
+    },
+    "3 altos",
+    {
+     "person": false
+    }
+   ],
+   [
+    {
+     "w": 3.8,
+     "each": 1.9,
+     "d": 1.2,
+     "h": 2.6
+    },
+    "largos e altos",
+    {
+     "person": false
+    }
+   ],
+   [
+    {
+     "fins": false,
+     "lit": false,
+     "front": "walnut_warm"
+    },
+    "sem divisórias, apagado",
+    {
+     "person": false
+    }
+   ],
+   [
+    {
+     "w": 7.5
+    },
+    "7,50 m",
+    {
+     "person": false
+    }
+   ]
+  ],
+  "queue_barrier": [
+   [
+    {
+     "w": 1.4,
+     "rows": 1
+    },
+    "uma fita",
+    {
+     "person": false
+    }
+   ],
+   [
+    {},
+    "2 fileiras, como vem",
+    {
+     "person": false
+    }
+   ],
+   [
+    {
+     "rows": 3,
+     "w": 6
+    },
+    "3 fileiras de 6 m",
+    {
+     "person": false
+    }
+   ],
+   [
+    {
+     "form": "rope",
+     "rows": 1,
+     "metal": "brass",
+     "cloth": "cloth_wine"
+    },
+    "corda",
+    {
+     "person": false
+    }
+   ],
+   [
+    {
+     "form": "rope",
+     "rows": 3,
+     "lane": 1.5
+    },
+    "corda, 3 fileiras",
+    {
+     "person": false
+    }
+   ],
+   [
+    {
+     "w": 10,
+     "rows": 5
+    },
+    "10 m, 5 fileiras",
+    {
+     "person": false
+    }
+   ]
+  ]
+ }
+}

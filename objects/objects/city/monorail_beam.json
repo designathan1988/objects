@@ -1,0 +1,64 @@
+{
+ "id": "monorail_beam",
+ "name": {"pt": "Viga de monotrilho", "en": "Monorail beam"},
+ "group": "city.rail",
+ "place": "run",
+ "source": "Medidas de mercado: viga de concreto protendido de 69 a 85 cm de largura por 1,50 a 2,20 m de altura, vãos de 20 a 30 m na linha (aqui até 10 m, onde o traçado é dividido), eixos das duas vias a cada 3,70 a 4,60 m, trilhos de energia nos lados da viga, pista de 5 a 15 m do chão",
+ "box": ["len", "h", "max(2 * zh, 2)"],
+ "over": 0.02,
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura da pista", "en": "Height of the running surface"}, "type": "length", "unit": "m", "min": 4.5, "max": 15, "step": 0.001, "default": 6.5, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "bay", "name": {"pt": "Vão entre pilares", "en": "Span between columns"}, "type": "length", "unit": "m", "min": 4, "max": 10, "step": 0.5, "default": 10},
+  {"id": "ways", "name": {"pt": "Vigas", "en": "Beams"}, "type": "count", "unit": "count", "min": 1, "max": 2, "step": 1, "default": 2},
+  {"id": "dist", "name": {"pt": "Distância entre as vigas", "en": "Beam centres"}, "type": "length", "unit": "m", "min": 3.2, "max": 5, "step": 0.05, "default": 3.7, "when": "ways == 2"},
+  {"id": "bw", "name": {"pt": "Largura da viga", "en": "Beam width"}, "type": "length", "unit": "m", "min": 0.69, "max": 0.9, "step": 0.01, "default": 0.8},
+  {"id": "bd", "name": {"pt": "Altura da viga", "en": "Beam depth"}, "type": "length", "unit": "m", "min": 1.4, "max": 2.2, "step": 0.01, "default": 1.7},
+  {"id": "shaft", "name": {"pt": "Pilar", "en": "Column"}, "type": "choice", "default": "square", "options": [{"id": "square", "name": {"pt": "Quadrado", "en": "Square"}}, {"id": "round", "name": {"pt": "Redondo", "en": "Round"}}]},
+  {"id": "stone", "name": {"pt": "Concreto", "en": "Concrete"}, "type": "material", "kinds": ["stone"], "default": "concrete_fair"}
+ ],
+ "let": [
+  {"id": "cc", "is": "1.2"},
+  {"id": "nb", "is": "max(1, round(len / bay))"},
+  {"id": "cs", "is": "0.7 + 0.03 * bay"},
+  {"id": "hc", "is": "h - bd - 0.06 - 1.05 - 0.3"},
+  {"id": "zh", "is": "ways == 2 ? dist / 2 + 0.5 : 0.75"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": ["max(0.05, len - 2 * cc)"], "points": [[0.3, 0], ["bw / 2", 0.12], ["bw / 2", 0.4], ["bw / 2 - 0.09", 0.52], ["bw / 2 - 0.09", "bd - 0.5"], ["bw / 2", "bd - 0.38"], ["bw / 2", "bd", 0.02], ["-(bw / 2)", "bd", 0.02], ["-(bw / 2)", "bd - 0.38"], ["-(bw / 2 - 0.09)", "bd - 0.5"], ["-(bw / 2 - 0.09)", 0.52], ["-(bw / 2)", 0.4], ["-(bw / 2)", 0.12], ["-(0.3)", 0]], "at": [0, "h - bd", "(ways == 1 ? 0 : (i * 2 - 1) * dist / 2)"], "turn": [0, -90, 0], "joined": true, "count": "ways", "material": "stone", "levels": [0, 2]},
+  {"shape": "prism", "size": ["max(0.05, len - 2 * cc)"], "points": [[-0.03, 0], [0.03, 0], [0.03, 0.12], [-0.03, 0.12]], "at": [0, "h - bd * 0.52", "(ways == 1 ? 0 : (floor(i / 2) * 2 - 1) * dist / 2) + (i % 2 == 0 ? -1 : 1) * (bw / 2 - 0.05)"], "turn": [0, -90, 0], "joined": true, "count": "ways * 2", "material": "bar_steel", "levels": [0, 1]},
+  {"shape": "prism", "size": ["max(0.05, len - 2 * cc)"], "points": [[-0.03, 0], [0.03, 0], [0.03, 0.07], [-0.03, 0.07]], "at": [0, "h - bd * 0.62", "(ways == 1 ? 0 : (floor(i / 2) * 2 - 1) * dist / 2) + (i % 2 == 0 ? -1 : 1) * (bw / 2 - 0.05)"], "turn": [0, -90, 0], "joined": true, "count": "ways * 2", "material": "safety_red", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [2, 0.3, 2], "at": ["-len / 2 + len / nb * (k + 1)", 0, 0], "turn": [0, "0", 0], "round": 0.02, "count": "nb - 1", "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["cs", "hc", "cs + 0.1"], "at": ["-len / 2 + len / nb * (k + 1)", 0.3, 0], "turn": [0, "0", 0], "when": "shaft == 0", "round": 0.02, "hide": ["top", "bottom"], "count": "nb - 1", "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}], "size": ["cs * 0.56", "hc", "cs * 0.56"], "at": ["-len / 2 + len / nb * (k + 1)", 0.3, 0], "when": "shaft == 1", "hide": ["top", "bottom"], "count": "nb - 1", "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "prism", "let": [{"id": "k", "is": "i"}], "size": [1.12], "points": [[-0.56, 0], [0.56, 0], ["zh", 0.7], ["zh", 1.05, 0.02], ["-zh", 1.05, 0.02], ["-zh", 0.7]], "at": ["-len / 2 + len / nb * (k + 1)", "0.3 + hc", 0], "turn": [0, "-90 + 0", 0], "count": "nb - 1", "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / ways)"}], "size": [0.5, 0.06, 0.5], "at": ["-len / 2 + len / nb * (k + 1)", "h - bd - 0.06", "(ways == 1 ? 0 : (i % ways * 2 - 1) * dist / 2)"], "count": "(nb - 1) * ways", "turn": [0, "0", 0], "material": "bar_steel", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / ways)"}], "size": [0.12, 0.012, "bw - 0.06"], "at": ["(k % 2 == 0 ? -1 : 1) * (len / 2 - cc)", "h - 0.004", "(ways == 1 ? 0 : (i % ways * 2 - 1) * dist / 2)"], "count": "(2) * ways", "round": 0.002, "hide": ["bottom"], "material": "galvanised", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / ways)"}], "size": [0.12, 0.012, "bw - 0.06"], "at": ["-len / 2 + len / nb * (k + 1)", "h - 0.004", "(ways == 1 ? 0 : (i % ways * 2 - 1) * dist / 2)"], "count": "(nb - 1) * ways", "round": 0.002, "hide": ["bottom"], "material": "galvanised", "levels": [0, 1]}
+ ],
+ "corner": [
+  {"shape": "tube", "points": [[0.3, 0], ["bw / 2", 0.12], ["bw / 2", 0.4], ["bw / 2 - 0.09", 0.52], ["bw / 2 - 0.09", "bd - 0.5"], ["bw / 2", "bd - 0.38"], ["bw / 2", "bd", 0.02], ["-(bw / 2)", "bd", 0.02], ["-(bw / 2)", "bd - 0.38"], ["-(bw / 2 - 0.09)", "bd - 0.5"], ["-(bw / 2 - 0.09)", 0.52], ["-(bw / 2)", 0.4], ["-(bw / 2)", 0.12], ["-(0.3)", 0]], "path": [["-cc - 0.01", 0, "(ways == 1 ? 0 : (i * 2 - 1) * dist / 2)"], ["max(-cc + 0.01, ((ways == 1 ? 0 : (i * 2 - 1) * dist / 2)) * tan(clamp(turn, -110, 110) / 2))", 0, "(ways == 1 ? 0 : (i * 2 - 1) * dist / 2)"], ["(cc + 0.01) * cos(turn) + ((ways == 1 ? 0 : (i * 2 - 1) * dist / 2)) * sin(turn)", 0, "((ways == 1 ? 0 : (i * 2 - 1) * dist / 2)) * cos(turn) - (cc + 0.01) * sin(turn)"]], "at": [0, "h - bd", 0], "bend": "max(0.001, cc / max(0.0001, tan(abs(turn) / 2)) + (turn > 0 ? 1 : -1) * ((ways == 1 ? 0 : (i * 2 - 1) * dist / 2)))", "joined": true, "count": "ways", "material": "stone", "levels": [0, 2]},
+  {"shape": "tube", "points": [[-0.03, 0], [0.03, 0], [0.03, 0.12], [-0.03, 0.12]], "path": [["-cc - 0.01", 0, "(ways == 1 ? 0 : (floor(i / 2) * 2 - 1) * dist / 2) + (i % 2 == 0 ? -1 : 1) * (bw / 2 - 0.05)"], ["max(-cc + 0.01, ((ways == 1 ? 0 : (floor(i / 2) * 2 - 1) * dist / 2) + (i % 2 == 0 ? -1 : 1) * (bw / 2 - 0.05)) * tan(clamp(turn, -110, 110) / 2))", 0, "(ways == 1 ? 0 : (floor(i / 2) * 2 - 1) * dist / 2) + (i % 2 == 0 ? -1 : 1) * (bw / 2 - 0.05)"], ["(cc + 0.01) * cos(turn) + ((ways == 1 ? 0 : (floor(i / 2) * 2 - 1) * dist / 2) + (i % 2 == 0 ? -1 : 1) * (bw / 2 - 0.05)) * sin(turn)", 0, "((ways == 1 ? 0 : (floor(i / 2) * 2 - 1) * dist / 2) + (i % 2 == 0 ? -1 : 1) * (bw / 2 - 0.05)) * cos(turn) - (cc + 0.01) * sin(turn)"]], "at": [0, "h - bd * 0.52", 0], "bend": "max(0.001, cc / max(0.0001, tan(abs(turn) / 2)) + (turn > 0 ? 1 : -1) * ((ways == 1 ? 0 : (floor(i / 2) * 2 - 1) * dist / 2) + (i % 2 == 0 ? -1 : 1) * (bw / 2 - 0.05)))", "joined": true, "count": "ways * 2", "material": "bar_steel", "levels": [0, 1]},
+  {"shape": "tube", "points": [[-0.03, 0], [0.03, 0], [0.03, 0.07], [-0.03, 0.07]], "path": [["-cc - 0.01", 0, "(ways == 1 ? 0 : (floor(i / 2) * 2 - 1) * dist / 2) + (i % 2 == 0 ? -1 : 1) * (bw / 2 - 0.05)"], ["max(-cc + 0.01, ((ways == 1 ? 0 : (floor(i / 2) * 2 - 1) * dist / 2) + (i % 2 == 0 ? -1 : 1) * (bw / 2 - 0.05)) * tan(clamp(turn, -110, 110) / 2))", 0, "(ways == 1 ? 0 : (floor(i / 2) * 2 - 1) * dist / 2) + (i % 2 == 0 ? -1 : 1) * (bw / 2 - 0.05)"], ["(cc + 0.01) * cos(turn) + ((ways == 1 ? 0 : (floor(i / 2) * 2 - 1) * dist / 2) + (i % 2 == 0 ? -1 : 1) * (bw / 2 - 0.05)) * sin(turn)", 0, "((ways == 1 ? 0 : (floor(i / 2) * 2 - 1) * dist / 2) + (i % 2 == 0 ? -1 : 1) * (bw / 2 - 0.05)) * cos(turn) - (cc + 0.01) * sin(turn)"]], "at": [0, "h - bd * 0.62", 0], "bend": "max(0.001, cc / max(0.0001, tan(abs(turn) / 2)) + (turn > 0 ? 1 : -1) * ((ways == 1 ? 0 : (floor(i / 2) * 2 - 1) * dist / 2) + (i % 2 == 0 ? -1 : 1) * (bw / 2 - 0.05)))", "joined": true, "count": "ways * 2", "material": "safety_red", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [2, 0.3, 2], "at": ["0", 0, 0], "turn": [0, "turn / 2", 0], "round": 0.02, "count": "1", "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["cs", "hc", "cs + 0.1"], "at": ["0", 0.3, 0], "turn": [0, "turn / 2", 0], "when": "shaft == 0", "round": 0.02, "hide": ["top", "bottom"], "count": "1", "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}], "size": ["cs * 0.56", "hc", "cs * 0.56"], "at": ["0", 0.3, 0], "when": "shaft == 1", "hide": ["top", "bottom"], "count": "1", "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "prism", "let": [{"id": "k", "is": "i"}], "size": [1.12], "points": [[-0.56, 0], [0.56, 0], ["zh", 0.7], ["zh", 1.05, 0.02], ["-zh", 1.05, 0.02], ["-zh", 0.7]], "at": ["0", "0.3 + hc", 0], "turn": [0, "-90 + turn / 2", 0], "count": "1", "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / ways)"}], "size": [0.5, 0.06, 0.5], "at": ["0 + ((ways == 1 ? 0 : (i % ways * 2 - 1) * dist / 2)) * sin(turn / 2)", "h - bd - 0.06", "((ways == 1 ? 0 : (i % ways * 2 - 1) * dist / 2)) * cos(turn / 2)"], "count": "(1) * ways", "turn": [0, "turn / 2", 0], "material": "bar_steel", "levels": [0, 1]}
+ ],
+ "end": [
+  {"shape": "prism", "size": ["cc"], "points": [[0.3, 0], ["bw / 2", 0.12], ["bw / 2", 0.4], ["bw / 2 - 0.09", 0.52], ["bw / 2 - 0.09", "bd - 0.5"], ["bw / 2", "bd - 0.38"], ["bw / 2", "bd", 0.02], ["-(bw / 2)", "bd", 0.02], ["-(bw / 2)", "bd - 0.38"], ["-(bw / 2 - 0.09)", "bd - 0.5"], ["-(bw / 2 - 0.09)", 0.52], ["-(bw / 2)", 0.4], ["-(bw / 2)", 0.12], ["-(0.3)", 0]], "at": ["-cc / 2", "h - bd", "(ways == 1 ? 0 : (i * 2 - 1) * dist / 2)"], "turn": [0, -90, 0], "joined": true, "count": "ways", "material": "stone", "levels": [0, 2]},
+  {"shape": "prism", "size": ["cc"], "points": [[-0.03, 0], [0.03, 0], [0.03, 0.12], [-0.03, 0.12]], "at": ["-cc / 2", "h - bd * 0.52", "(ways == 1 ? 0 : (floor(i / 2) * 2 - 1) * dist / 2) + (i % 2 == 0 ? -1 : 1) * (bw / 2 - 0.05)"], "turn": [0, -90, 0], "joined": true, "count": "ways * 2", "material": "bar_steel", "levels": [0, 1]},
+  {"shape": "prism", "size": ["cc"], "points": [[-0.03, 0], [0.03, 0], [0.03, 0.07], [-0.03, 0.07]], "at": ["-cc / 2", "h - bd * 0.62", "(ways == 1 ? 0 : (floor(i / 2) * 2 - 1) * dist / 2) + (i % 2 == 0 ? -1 : 1) * (bw / 2 - 0.05)"], "turn": [0, -90, 0], "joined": true, "count": "ways * 2", "material": "safety_red", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [2, 0.3, 2], "at": ["-1.02", 0, 0], "turn": [0, "0", 0], "round": 0.02, "count": "1", "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["cs", "hc", "cs + 0.1"], "at": ["-1.02", 0.3, 0], "turn": [0, "0", 0], "when": "shaft == 0", "round": 0.02, "hide": ["top", "bottom"], "count": "1", "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}], "size": ["cs * 0.56", "hc", "cs * 0.56"], "at": ["-1.02", 0.3, 0], "when": "shaft == 1", "hide": ["top", "bottom"], "count": "1", "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "prism", "let": [{"id": "k", "is": "i"}], "size": [1.12], "points": [[-0.56, 0], [0.56, 0], ["zh", 0.7], ["zh", 1.05, 0.02], ["-zh", 1.05, 0.02], ["-zh", 0.7]], "at": ["-1.02", "0.3 + hc", 0], "turn": [0, "-90 + 0", 0], "count": "1", "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / ways)"}], "size": [0.5, 0.06, 0.5], "at": ["-1.02", "h - bd - 0.06", "(ways == 1 ? 0 : (i % ways * 2 - 1) * dist / 2)"], "count": "(1) * ways", "turn": [0, "0", 0], "material": "bar_steel", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / ways)"}], "size": [0.12, 0.012, "bw - 0.06"], "at": ["-1.02", "h - 0.004", "(ways == 1 ? 0 : (i % ways * 2 - 1) * dist / 2)"], "count": "(1) * ways", "round": 0.002, "hide": ["bottom"], "material": "galvanised", "levels": [0, 1]}
+ ],
+ "facts": [
+  {"id": "columns", "name": {"pt": "Pilares no meio", "en": "Columns between"}, "is": "nb - 1", "unit": "count"},
+  {"id": "span_m", "name": {"pt": "Vão real", "en": "Actual span"}, "is": "len / nb", "unit": "m"}
+ ]
+}

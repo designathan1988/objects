@@ -1,0 +1,59 @@
+{
+ "id": "blind_venetian",
+ "name": {"pt": "Persiana horizontal", "en": "Venetian blind"},
+ "group": "interior.decor",
+ "place": "surface",
+ "source": "Medidas de mercado: persiana horizontal com lâmina de alumínio de 25 mm ou de madeira de 50 mm, uma a cada 21 ou 42 mm, trilho de 40 x 40 mm, cordão a até 70 cm, 40 cm a 2,40 m de largura",
+ "box": ["w", "h", 0.07],
+ "against": "inside",
+ "mount": "up",
+ "fixed": "z",
+ "over": 0.02,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.35, "max": 2.4, "step": 0.001, "default": 1.4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.4, "max": 2.4, "step": 0.001, "default": 1.4, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "up", "name": {"pt": "Altura da base ao piso", "en": "Height above the floor"}, "type": "length", "unit": "m", "min": 0, "max": 1.6, "step": 0.05, "default": 0.95},
+  {"id": "slat", "name": {"pt": "Lâmina", "en": "Slat"}, "type": "choice", "default": "wide", "options": [{"id": "narrow", "name": {"pt": "25 mm", "en": "25 mm"}}, {"id": "wide", "name": {"pt": "50 mm", "en": "50 mm"}}]},
+  {"id": "tilt", "name": {"pt": "Inclinação das lâminas", "en": "Slat angle"}, "type": "angle", "unit": "deg", "min": 0, "max": 60, "step": 1, "default": 22},
+  {"id": "tape", "name": {"pt": "Fita larga nos cordões", "en": "Wide tapes"}, "type": "switch", "default": false, "when": "slat == 1"},
+  {"id": "side", "name": {"pt": "Comandos", "en": "Controls"}, "type": "choice", "default": "left", "options": [{"id": "left", "name": {"pt": "À esquerda", "en": "Left"}}, {"id": "right", "name": {"pt": "À direita", "en": "Right"}}]},
+  {"id": "slats", "name": {"pt": "Lâminas", "en": "Slats"}, "type": "material", "kinds": ["wood", "paint", "metal"], "default": "oak_natural"},
+  {"id": "rail", "name": {"pt": "Trilho", "en": "Rail"}, "type": "material", "kinds": ["wood", "paint", "metal"], "default": "oak_natural"}
+ ],
+ "let": [
+  {"id": "b", "is": "slat == 0 ? 0.025 : 0.05"},
+  {"id": "hb", "is": "b / 2"},
+  {"id": "ns", "is": "clamp(round((h - 0.085) / (b * 0.85)), 8, 100)"},
+  {"id": "pitch", "is": "(h - 0.085) / ns"},
+  {"id": "nc", "is": "w > 1.5 ? 3 : 2"},
+  {"id": "tl", "is": "min(0.16, w * 0.2)"},
+  {"id": "wide_", "is": "slat == 1 && tape"},
+  {"id": "co", "is": "cos(tilt)"},
+  {"id": "si", "is": "sin(tilt)"},
+  {"id": "th", "is": "slat == 0 ? 0.0004 : 0.0011"},
+  {"id": "cr", "is": "slat == 0 ? 0.0022 : 0.0012"},
+  {"id": "zs", "is": "0.006"},
+  {"id": "sd", "is": "side == 0 ? -1 : 1"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": ["w - 0.012"], "points": [["-hb * co - th * si", "hb * si - th * co", 0, "-cr"], ["hb * co - th * si", "-hb * si - th * co"], ["hb * co + th * si", "-hb * si + th * co", 0, "cr"], ["-hb * co + th * si", "hb * si + th * co"]], "at": [0, "(0.04 + pitch * (i + 0.5))", "zs"], "count": "ns", "turn": [0, -90, 0], "moves": "tilt", "grain": "z", "material": "slats", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.012", "(h - 0.085) * 0.105", 0.012], "at": [0, "0.04 + (h - 0.085) / 8 * (i + 0.08)", "zs"], "count": 8, "hide": ["top", "bottom", "left", "right"], "moves": "lift", "grain": "x", "material": "slats", "levels": [2, 2]},
+  {"shape": "box", "size": ["w - 0.01", 0.02, "2 * hb"], "at": [0, 0.004, "zs"], "count": "ns", "when": "i == 0", "round": 0.003, "moves": "lift", "grain": "x", "material": "rail", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.042, 0.052], "at": [0, "h - 0.042", -0.008], "round": 0.002, "grain": "x", "material": "rail", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.02", 0.004, 0.02], "at": [0, "h - 0.0435", "zs"], "hide": ["top"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "box", "size": ["wide_ ? 0.022 : 0.0016", "pitch", 0.0009], "at": ["-w / 2 + tl + (w - 2 * tl) * (i % nc) / (nc - 1)", "0.04 + pitch * floor(i / nc)", "zs + hb + 0.002"], "count": "ns * nc", "hide": ["top", "bottom"], "moves": "lift", "material": "linen", "levels": [0, 1]},
+  {"shape": "tube", "path": [["sd * (w / 2 - 0.07)", "h - 0.045", "zs + 0.018"], ["sd * (w / 2 - 0.072)", "h * 0.42", "zs + 0.031"]], "at": [0, 0, 0], "radius": 0.004, "material": "rail", "levels": [0, 1]},
+  {"shape": "tube", "path": [["sd * (w / 2 - 0.12) + 0.004 * i", "h - 0.045", "zs + 0.018"], ["sd * (w / 2 - 0.12)", "h * 0.5", "zs + 0.032"]], "at": [0, 0, 0], "radius": 0.0014, "count": 2, "section": "square", "material": "linen", "levels": [0, 0]},
+  {"shape": "lathe", "points": [[0, -0.045], [0.009, -0.043, 0.004], [0.004, 0.0], [0, 0.002]], "at": ["sd * (w / 2 - 0.12)", "h * 0.5", "zs + 0.032"], "material": "rail", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "tilt", "name": {"pt": "Lâminas", "en": "Slats"}, "say": {"pt": ["Fechar", "Abrir"], "en": ["Close", "Open"]}, "kind": "hinge", "axis": [1, 0, 0], "each": "ns", "at": [0, "(0.04 + pitch * (i + 0.5))", "zs"], "open": "74 - tilt", "seconds": 0.8, "on": "lift"},
+  {"id": "lift", "name": {"pt": "Persiana", "en": "Blind"}, "say": {"pt": ["Subir", "Descer"], "en": ["Raise", "Lower"]}, "kind": "slide", "axis": [0, 1, 0], "each": "ns", "open": "h - 0.05 - (ns - i) * (th * 2 + 0.0012) - hb * si - (0.04 + pitch * (i + 0.5))", "seconds": 2.2}
+ ],
+ "anchors": [
+  {"id": "cord", "kind": "hand", "at": ["sd * (w / 2 - 0.12)", "h * 0.5", 0.03], "face": 180}
+ ],
+ "facts": [
+  {"id": "slats", "name": {"pt": "Lâminas", "en": "Slats"}, "is": "ns", "unit": "count"}
+ ]
+}

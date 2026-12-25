@@ -1,0 +1,151 @@
+{
+ "city.power": {
+  "pylon": [
+   [
+    {
+     "h": 24,
+     "w": 4.5,
+     "reach": 7,
+     "kv": "kv69"
+    },
+    "24 m, 69 kV"
+   ],
+   [
+    {
+     "h": 28,
+     "w": 5.5,
+     "form": "single"
+    },
+    "28 m, um circuito"
+   ],
+   [
+    {},
+    "32 m, 138 kV, como vem"
+   ],
+   [
+    {
+     "h": 40,
+     "w": 8,
+     "reach": 12,
+     "kv": "kv230",
+     "skin": "glass_green"
+    },
+    "40 m, 230 kV"
+   ],
+   [
+    {
+     "h": 48,
+     "w": 9,
+     "paint_on": true,
+     "reach": 12
+    },
+    "48 m, pintada"
+   ],
+   [
+    {
+     "h": 60,
+     "w": 13,
+     "reach": 18,
+     "kv": "kv230",
+     "paint_on": true
+    },
+    "60 m, base de 13 m"
+   ]
+  ],
+  "substation_transformer": [
+   [
+    {
+     "w": 5,
+     "d": 4.2,
+     "h": 4.4
+    },
+    "5,00 m, 2 radiadores por lado"
+   ],
+   [
+    {},
+    "6,80 m, como vem"
+   ],
+   [
+    {
+     "w": 7.6,
+     "fire": true,
+     "paint": "alu_white"
+    },
+    "7,60 m, parede corta-fogo"
+   ],
+   [
+    {
+     "w": 8.6,
+     "d": 5.6,
+     "h": 5.8,
+     "cool": false
+    },
+    "8,60 m, sem ventilador"
+   ],
+   [
+    {
+     "w": 9.6,
+     "d": 6.2,
+     "h": 6.4,
+     "skin": "ceramic_grey"
+    },
+    "9,60 m"
+   ],
+   [
+    {
+     "w": 11,
+     "d": 7,
+     "h": 7,
+     "fire": true
+    },
+    "11,00 x 7,00 x 7,00 m"
+   ]
+  ],
+  "busbar": [
+   [
+    {
+     "l": 7,
+     "d": 3.2,
+     "h": 4.2
+    },
+    "7,00 m"
+   ],
+   [
+    {
+     "l": 9,
+     "blade": false
+    },
+    "9,00 m, sem chave"
+   ],
+   [
+    {},
+    "12,00 m, como vem"
+   ],
+   [
+    {
+     "l": 20,
+     "d": 6
+    },
+    "20,00 m"
+   ],
+   [
+    {
+     "l": 30,
+     "d": 7,
+     "h": 6,
+     "across": 0.16
+    },
+    "30,00 m, tubo de 16 cm"
+   ],
+   [
+    {
+     "l": 48,
+     "d": 9,
+     "h": 8,
+     "across": 0.2
+    },
+    "48,00 x 9,00 x 8,00 m"
+   ]
+  ]
+ }
+}

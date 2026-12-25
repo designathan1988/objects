@@ -1,0 +1,70 @@
+{
+ "id": "stairwell",
+ "name": {"pt": "Caixa de escada", "en": "Stairwell"},
+ "group": "interior.industry",
+ "place": "floor",
+ "source": "Medidas de mercado: abertura de escada de 1,00 a 1,40 m por 2,50 a 4,50 m, guarda-corpo de 1,00 a 1,10 m em três lados com vãos de até 11 cm, rodapé de 10 a 15 cm, escada com espelho de 17 a 20 cm",
+ "box": ["w", "h", "d"],
+ "cut": {"w": "w - 0.1", "d": "d - 0.1"},
+ "clear": {"back": 0.9},
+ "below": "deep_on ? deep + 0.04 : 0.31",
+ "over": 0.03,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.9, "max": 2.6, "step": 0.001, "default": 1.15, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 2.2, "max": 6, "step": 0.001, "default": 3.5, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do guarda-corpo", "en": "Guard height"}, "type": "length", "unit": "m", "min": 0.9, "max": 1.2, "step": 0.001, "default": 1.0, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "guard", "name": {"pt": "Fechamento", "en": "Infill"}, "type": "choice", "default": "bars", "options": [{"id": "bars", "name": {"pt": "Barras verticais", "en": "Upright bars"}}, {"id": "glass", "name": {"pt": "Vidro", "en": "Glass"}}, {"id": "solid", "name": {"pt": "Mureta", "en": "Solid parapet"}}]},
+  {"id": "deep_on", "name": {"pt": "Escada para baixo", "en": "Stair going down"}, "type": "switch", "default": true},
+  {"id": "deep", "name": {"pt": "Desnível", "en": "Drop"}, "type": "length", "unit": "m", "min": 1.2, "max": 4, "step": 0.05, "default": 2.9, "when": "deep_on"},
+  {"id": "metal", "name": {"pt": "Corrimão e barras", "en": "Rail and bars"}, "type": "material", "kinds": ["metal", "paint", "wood"], "default": "lacquer_graphite"},
+  {"id": "tread", "name": {"pt": "Degraus", "en": "Steps"}, "type": "material", "kinds": ["stone", "wood", "metal"], "default": "concrete_fair", "when": "deep_on"},
+  {"id": "body", "name": {"pt": "Paredes do poço", "en": "Walls of the shaft"}, "type": "material", "kinds": ["wall", "stone", "tile"], "default": "wall_white", "when": "deep_on"}
+ ],
+ "let": [
+  {"id": "steps_", "is": "max(5, round(deep / 0.185))"},
+  {"id": "e_", "is": "deep / steps_"},
+  {"id": "g_", "is": "(d - 0.12 - clamp(d * 0.2, 0.3, 0.9)) / (steps_ - 1)"},
+  {"id": "np", "is": "max(1, round(d / 1.2))"},
+  {"id": "nb", "is": "max(4, ceil(d / 0.11))"},
+  {"id": "nw", "is": "max(4, ceil((w - 0.1) / 0.11))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": [0.05, 0.13, "d"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.025)", -0.01, 0], "count": 2, "round": 0.002, "when": "guard != 2", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.1", 0.13, 0.05], "at": [0, -0.01, "d / 2 - 0.025"], "round": 0.002, "when": "guard != 2", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.1", 0.012, 0.08], "at": [0, -0.011, "-d / 2 + 0.04"], "hide": ["left", "right"], "material": "safety_yellow", "levels": [0, 1]},
+  {"shape": "box", "size": [0.09, "h - 0.04", "d"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.045)", 0, 0], "count": 2, "when": "guard == 2", "material": "wall_white", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.18", "h - 0.04", 0.09], "at": [0, 0, "d / 2 - 0.045"], "when": "guard == 2", "hide": ["left", "right"], "material": "wall_white", "levels": [0, 2]},
+  {"shape": "box", "size": [0.13, 0.04, "d"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.045)", "h - 0.04", 0], "count": 2, "round": 0.006, "when": "guard == 2", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.22", 0.04, 0.13], "at": [0, "h - 0.04", "d / 2 - 0.045"], "round": 0.006, "when": "guard == 2", "hide": ["left", "right"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.045, 0.04, "d"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.025)", "h - 0.04", 0], "count": 2, "round": 0.005, "material": "metal", "levels": [0, 2], "when": "guard != 2"},
+  {"shape": "box", "size": ["w - 0.095", 0.04, 0.045], "at": [0, "h - 0.04", "d / 2 - 0.025"], "round": 0.005, "hide": ["left", "right"], "material": "metal", "levels": [0, 2], "when": "guard != 2"},
+  {"shape": "box", "size": [0.036, "h - 0.16", 0.036], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.025)", 0.1195, "-d / 2 + 0.02 + (d - 0.045) * floor(i / 2) / np"], "count": "2 * (np + 1)", "hide": ["top", "bottom"], "material": "metal", "levels": [0, 2], "when": "guard != 2"},
+  {"shape": "box", "size": [0.014, "h - 0.158", 0.014], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.025)", 0.119, "-d / 2 + 0.02 + (d - 0.045) * (floor(i / 2) + 0.5) / nb"], "count": "2 * nb", "hide": ["top", "bottom"], "material": "metal", "levels": [0, 1], "when": "guard == 0"},
+  {"shape": "box", "size": [0.014, "h - 0.158", 0.014], "at": ["-w / 2 + 0.05 + (w - 0.1) * (i + 0.5) / nw", 0.119, "d / 2 - 0.025"], "count": "nw", "hide": ["top", "bottom"], "material": "metal", "levels": [0, 1], "when": "guard == 0"},
+  {"shape": "box", "size": [0.004, "h - 0.16", "d - 0.06"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.025)", 0.12, 0], "count": 2, "material": "screen_mesh", "levels": [2, 2], "when": "guard == 0"},
+  {"shape": "box", "size": ["w - 0.1", "h - 0.16", 0.004], "at": [0, 0.12, "d / 2 - 0.025"], "material": "screen_mesh", "levels": [2, 2], "when": "guard == 0"},
+  {"shape": "box", "size": [0.01, "h - 0.2", "(d - 0.045) / np - 0.05"], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.025)", 0.14, "-d / 2 + 0.02 + (d - 0.045) * (floor(i / 2) + 0.5) / np"], "count": "2 * np", "material": "glass", "levels": [0, 2], "when": "guard == 1"},
+  {"shape": "box", "size": ["w - 0.12", "h - 0.2", 0.01], "at": [0, 0.14, "d / 2 - 0.025"], "material": "glass", "levels": [0, 2], "when": "guard == 1"},
+  {"shape": "box", "size": [0.045, "deep", "d - 0.1"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.0275)", "-deep - 0.011", 0], "count": 2, "material": "body", "levels": [0, 2], "when": "deep_on"},
+  {"shape": "box", "size": ["w - 0.1", "deep", 0.045], "at": [0, "-deep - 0.011", "(i == 0 ? -1 : 1) * (d / 2 - 0.0275)"], "count": 2, "hide": ["left", "right"], "material": "body", "levels": [0, 2], "when": "deep_on"},
+  {"shape": "box", "size": ["w - 0.1", 0.02, "d - 0.1"], "at": [0, "-deep - 0.03", 0], "material": "floor_concrete", "levels": [0, 2], "when": "deep_on"},
+  {"shape": "box", "size": ["w - 0.1", "min(deep, 2.4)", 0.01], "at": [0, "-deep", "d / 2 - 0.056"], "hide": ["left", "right"], "when": "(deep > 2.1) && (deep_on)", "material": "well", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.102", 0.06, "g_ + 0.02"], "at": [0, "-e_ * (i + 1) - 0.06", "-d / 2 + 0.06 + g_ * (i + 0.5)"], "count": "steps_ - 1", "hide": ["left", "right"], "material": "tread", "levels": [0, 2], "when": "deep_on"},
+  {"shape": "box", "size": ["w - 0.104", "e_ - 0.058", 0.02], "at": [0, "-e_ * (i + 1) - 0.002", "-d / 2 + 0.062 + g_ * i"], "count": "steps_ - 1", "hide": ["left", "right"], "material": "tread", "levels": [0, 1], "when": "deep_on"},
+  {"shape": "box", "size": ["w - 0.12", 0.002, 0.035], "at": [0, "-e_ * (i + 1) - 0.0005", "-d / 2 + 0.05 + g_ * (i + 1)"], "count": "steps_ - 1", "hide": ["bottom", "left", "right"], "material": "safety_yellow", "levels": [0, 0], "when": "deep_on", "today": "skip"},
+  {"shape": "tube", "path": [["w / 2 - 0.12", "0.9 - e_", "-d / 2 + 0.1"], ["w / 2 - 0.12", "0.9 - deep + e_", "-d / 2 + 0.06 + g_ * (steps_ - 1)"]], "at": [0, 0, 0], "radius": 0.02, "material": "metal", "levels": [0, 1], "when": "deep_on", "today": "skip"},
+  {"shape": "tube", "path": [["w / 2 - 0.05", "0.84 - e_ - (deep - 2 * e_) * (i + 0.5) / 4", "-d / 2 + 0.1 + (g_ * (steps_ - 1) - 0.04) * (i + 0.5) / 4"], ["w / 2 - 0.12", "0.89 - e_ - (deep - 2 * e_) * (i + 0.5) / 4", "-d / 2 + 0.1 + (g_ * (steps_ - 1) - 0.04) * (i + 0.5) / 4"]], "at": [0, 0, 0], "radius": 0.007, "section": "square", "count": 4, "material": "metal", "levels": [0, 0], "when": "deep_on", "today": "skip"},
+  {"shape": "box", "size": ["w - 0.1", 0.01, "d - 0.1"], "at": [0, -0.3, 0], "when": "!deep_on", "material": "well", "levels": [0, 2]},
+  {"shape": "box", "size": [0.045, 0.28, "d - 0.1"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.0275)", -0.3, 0], "count": 2, "when": "!deep_on", "material": "well", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.1", 0.28, 0.045], "at": [0, -0.3, "(i == 0 ? -1 : 1) * (d / 2 - 0.0275)"], "count": 2, "when": "!deep_on", "material": "well", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.05", 0.012, "d - 0.05"], "at": [0, 0, 0], "material": "well", "today": "only"}
+ ],
+ "anchors": [
+  {"id": "top", "kind": "walk", "at": [0, 0, "-d / 2 - 0.4"], "face": 0}
+ ],
+ "facts": [
+  {"id": "steps", "name": {"pt": "Degraus", "en": "Steps"}, "is": "steps_", "unit": "count", "when": "deep_on"},
+  {"id": "rise", "name": {"pt": "Espelho", "en": "Riser"}, "is": "e_", "unit": "m", "when": "deep_on"}
+ ],
+ "today": {"kind": "stairwell", "set": {"w": 1.15, "d": 3.5, "h": 1.0, "deep_on": false}}
+}

@@ -1,0 +1,49 @@
+{
+ "id": "mirror",
+ "name": {"pt": "Espelho", "en": "Mirror"},
+ "group": "interior.decor",
+ "place": "surface",
+ "source": "Medidas de mercado: espelho de parede de 40 cm a 1,20 m, vidro de 4 mm com bisotê de 1 a 2 cm, moldura de 1 a 6 cm por 2 a 4 cm de fundo, centro a 1,55-1,60 m do piso",
+ "box": ["w", "h", 0.032],
+ "clear": {"front": 0.5},
+ "against": "inside",
+ "mount": "max(0.1, 1.55 - h / 2)",
+ "fixed": "z",
+ "over": 0.03,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.3, "max": 1.8, "step": 0.001, "default": 0.75, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.3, "max": 1.8, "step": 0.001, "default": 0.75, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "form", "name": {"pt": "Formato", "en": "Shape"}, "type": "choice", "default": "sun", "options": [{"id": "round", "name": {"pt": "Redondo", "en": "Round"}}, {"id": "arch", "name": {"pt": "Arco", "en": "Arch"}}, {"id": "rect", "name": {"pt": "Retangular", "en": "Rectangular"}}, {"id": "sun", "name": {"pt": "Sol", "en": "Sunburst"}}, {"id": "window", "name": {"pt": "Janela", "en": "Window"}}]},
+  {"id": "rim", "name": {"pt": "Largura da moldura", "en": "Frame width"}, "type": "length", "unit": "m", "min": 0.01, "max": 0.08, "step": 0.005, "default": 0.025, "when": "form != 3"},
+  {"id": "disc", "name": {"pt": "Vidro do sol", "en": "Glass of the sun"}, "type": "length", "unit": "m", "min": 0.15, "max": 0.7, "step": 0.01, "default": 0.34, "when": "form == 3"},
+  {"id": "bevel", "name": {"pt": "Borda bisotada", "en": "Bevelled edge"}, "type": "switch", "default": true, "when": "form != 4"},
+  {"id": "frame", "name": {"pt": "Moldura", "en": "Frame"}, "type": "material", "kinds": ["wood", "metal", "paint"], "default": "brass"}
+ ],
+ "let": [
+  {"id": "fr", "is": "min(rim, min(w, h) * 0.2)"},
+  {"id": "rt", "is": "form == 2 || form == 4 ? 0.006 : form == 1 ? w / 2 - 0.001 : min(w, h) / 2 - 0.001"},
+  {"id": "rb", "is": "form == 0 ? min(w, h) / 2 - 0.001 : 0.006"},
+  {"id": "bv", "is": "min(0.018, min(w, h) * 0.05)"},
+  {"id": "panes", "is": "max(2, round(w / 0.28))"},
+  {"id": "core", "is": "min(disc, min(w, h) * 0.6) / 2"},
+  {"id": "rays", "is": "2 * round(clamp(core * 110, 10, 24))"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": [0.032], "points": [["-w / 2 + (0)", "0", "max(0.003, rb - (0))"], ["w / 2 - (0)", "0", "max(0.003, rb - (0))"], ["w / 2 - (0)", "h - (0)", "max(0.003, rt - (0))"], ["-w / 2 + (0)", "h - (0)", "max(0.003, rt - (0))"]], "at": [0, 0, 0], "holes": [[["-w / 2 + (fr)", "fr", "max(0.003, rb - (fr))"], ["w / 2 - (fr)", "fr", "max(0.003, rb - (fr))"], ["w / 2 - (fr)", "h - (fr)", "max(0.003, rt - (fr))"], ["-w / 2 + (fr)", "h - (fr)", "max(0.003, rt - (fr))"]]], "round": 0.005, "when": "form != 3", "material": "frame", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.004], "points": [["-w / 2 + (fr - 0.003)", "fr - 0.003", "max(0.003, rb - (fr - 0.003))"], ["w / 2 - (fr - 0.003)", "fr - 0.003", "max(0.003, rb - (fr - 0.003))"], ["w / 2 - (fr - 0.003)", "h - (fr - 0.003)", "max(0.003, rt - (fr - 0.003))"], ["-w / 2 + (fr - 0.003)", "h - (fr - 0.003)", "max(0.003, rt - (fr - 0.003))"]], "at": [0, 0, "0.002 - 0.004"], "when": "form != 3", "material": "mirror_clean", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.012], "points": [["-w / 2 + (0.006)", "0.006", "max(0.003, rb - (0.006))"], ["w / 2 - (0.006)", "0.006", "max(0.003, rb - (0.006))"], ["w / 2 - (0.006)", "h - (0.006)", "max(0.003, rt - (0.006))"], ["-w / 2 + (0.006)", "h - (0.006)", "max(0.003, rt - (0.006))"]], "at": [0, 0, -0.0095], "when": "form != 3", "material": "laminate", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.001], "points": [["-w / 2 + (fr + 0.001)", "fr + 0.001", "max(0.003, rb - (fr + 0.001))"], ["w / 2 - (fr + 0.001)", "fr + 0.001", "max(0.003, rb - (fr + 0.001))"], ["w / 2 - (fr + 0.001)", "h - (fr + 0.001)", "max(0.003, rt - (fr + 0.001))"], ["-w / 2 + (fr + 0.001)", "h - (fr + 0.001)", "max(0.003, rt - (fr + 0.001))"]], "at": [0, 0, 0.0004], "holes": [[["-w / 2 + (fr + bv)", "fr + bv", "max(0.003, rb - (fr + bv))"], ["w / 2 - (fr + bv)", "fr + bv", "max(0.003, rb - (fr + bv))"], ["w / 2 - (fr + bv)", "h - (fr + bv)", "max(0.003, rt - (fr + bv))"], ["-w / 2 + (fr + bv)", "h - (fr + bv)", "max(0.003, rt - (fr + bv))"]]], "when": "form != 3 && form != 4 && bevel", "material": "glass_frosted", "levels": [0, 0]},
+  {"shape": "box", "size": [0.014, "h - 2 * fr", 0.012], "at": ["-w / 2 + fr + (w - 2 * fr) * (i + 1) / panes", "fr", 0.0065], "count": "panes - 1", "round": 0.003, "hide": ["top", "bottom"], "grain": "y", "material": "frame", "levels": [0, 2], "when": "form == 4"},
+  {"shape": "box", "size": ["w - 2 * fr", 0.014, 0.011], "at": [0, "h * 0.34 * (i + 1) - 0.007 + 0.05", 0.0062], "count": "h > 0.8 ? 2 : 1", "round": 0.003, "hide": ["left", "right"], "grain": "x", "material": "frame", "levels": [0, 2], "when": "form == 4"},
+  {"shape": "cyl", "size": ["core + 0.022", 0.014, "core + 0.022"], "at": [0, "h / 2 - 0.007", -0.006], "turn": [90, 0, 0], "round": 0.003, "material": "frame", "levels": [0, 2], "when": "form == 3"},
+  {"shape": "lathe", "points": [["core - 0.004", 0.0], ["core + 0.026", 0.0], ["core + 0.026", 0.008, 0.004], ["core + 0.011", 0.014, 0.006], ["core - 0.004", 0.008]], "at": [0, "h / 2", 0.0012], "turn": [90, 0, 0], "material": "frame", "levels": [0, 1], "when": "form == 3"},
+  {"shape": "cyl", "size": ["core", 0.004, "core"], "at": [0, "h / 2 - 0.002", 0.0035], "turn": [90, 0, 0], "material": "mirror_clean", "levels": [0, 2], "when": "form == 3"},
+  {"shape": "lathe", "points": [["core - 0.016", 0.0], ["core - 0.003", 0.0], ["core - 0.003", 0.001], ["core - 0.016", 0.0012]], "at": [0, "h / 2", 0.0055], "turn": [90, 0, 0], "when": "(bevel) && (form == 3)", "material": "glass_frosted", "levels": [0, 0]},
+  {"shape": "prism", "let": [{"id": "a_", "is": "i * 360 / rays"}, {"id": "cx", "is": "cos(a_)"}, {"id": "cy", "is": "sin(a_)"}, {"id": "far_", "is": "1 / sqrt(cx * cx / (w * w / 4) + cy * cy / (h * h / 4)) * (i % 2 == 0 ? 1 : 0.8) - 0.006"}, {"id": "r0", "is": "core + 0.012"}], "size": [0.006], "points": [["-0.004", "r0"], [0.004, "r0"], ["0.0045 + 0.007 * (i % 2 == 0 ? 1 : 0)", "far_ - 0.02"], [0, "far_"], ["-0.0045 - 0.007 * (i % 2 == 0 ? 1 : 0)", "far_ - 0.02"]], "at": [0, "h / 2", "-0.006 - 0.003 * (i % 2)"], "count": "rays", "turn": [0, 0, "a_ - 90"], "round": "0.001", "material": "frame", "levels": [0, 1], "when": "form == 3"},
+  {"shape": "sheet", "let": [{"id": "a_", "is": "i * 360 / rays"}, {"id": "cx", "is": "cos(a_)"}, {"id": "cy", "is": "sin(a_)"}, {"id": "far_", "is": "1 / sqrt(cx * cx / (w * w / 4) + cy * cy / (h * h / 4)) * (i % 2 == 0 ? 1 : 0.8) - 0.006"}, {"id": "r0", "is": "core + 0.012"}], "size": [0.004], "points": [["-0.004 * cy + r0 * cx", "h / 2 + 0.004 * cx + r0 * cy", -0.004], ["0.004 * cy + r0 * cx", "h / 2 - 0.004 * cx + r0 * cy", -0.004], ["0.008 * cy + far_ * cx", "h / 2 - 0.008 * cx + far_ * cy", -0.004], ["-0.008 * cy + far_ * cx", "h / 2 + 0.008 * cx + far_ * cy", -0.004]], "at": [0, 0, 0], "flat": true, "count": "rays", "material": "frame", "levels": [2, 2], "when": "form == 3"}
+ ],
+ "anchors": [
+  {"id": "look", "kind": "stand", "at": [0, 0, 0.6], "face": 180}
+ ]
+}

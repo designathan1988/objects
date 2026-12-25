@@ -1,0 +1,144 @@
+{
+ "city.power": {
+  "coal_conveyor": [
+   [
+    {
+     "l": 14,
+     "h": 4,
+     "belt": 0.6
+    },
+    "14 m, correia de 60 cm"
+   ],
+   [
+    {
+     "l": 20,
+     "h": 6,
+     "walk": false
+    },
+    "20 m, sem passarela"
+   ],
+   [
+    {},
+    "28 m, como vem"
+   ],
+   [
+    {
+     "l": 36,
+     "h": 12,
+     "end": "tower",
+     "hood": true
+    },
+    "36 m, torre, coberta"
+   ],
+   [
+    {
+     "l": 50,
+     "h": 14,
+     "belt": 1.4,
+     "paint": "safety_yellow"
+    },
+    "50 m, 1,40 m"
+   ],
+   [
+    {
+     "l": 70,
+     "h": 24,
+     "belt": 2,
+     "end": "tower"
+    },
+    "70 m, 2,00 m"
+   ]
+  ],
+  "fuel_tank": [
+   [
+    {
+     "w": 5,
+     "h": 4
+    },
+    "5,00 x 4,00 m"
+   ],
+   [
+    {
+     "w": 8,
+     "h": 10,
+     "roof": "dome"
+    },
+    "8,00 x 10,00 m, domo"
+   ],
+   [
+    {},
+    "12,00 m, como vem"
+   ],
+   [
+    {
+     "w": 18,
+     "h": 8,
+     "roof": "float"
+    },
+    "18,00 m, teto flutuante"
+   ],
+   [
+    {
+     "w": 25,
+     "h": 12,
+     "bund": false,
+     "mark": "lacquer_blue"
+    },
+    "25,00 m, sem bacia"
+   ],
+   [
+    {
+     "w": 36,
+     "h": 18,
+     "roof": "dome"
+    },
+    "36,00 x 18,00 m"
+   ]
+  ],
+  "solar_farm": [
+   [
+    {
+     "w": 16,
+     "d": 12
+    },
+    "16 x 12 m"
+   ],
+   [
+    {
+     "w": 22,
+     "d": 18,
+     "cabin": false
+    },
+    "22 x 18 m, sem cabine"
+   ],
+   [
+    {},
+    "28 x 30 m, como vem"
+   ],
+   [
+    {
+     "w": 40,
+     "d": 40,
+     "cell": "solar_black"
+    },
+    "40 x 40 m"
+   ],
+   [
+    {
+     "w": 60,
+     "d": 45,
+     "tilt": 28,
+     "h": 3.2
+    },
+    "60 x 45 m, 28 graus"
+   ],
+   [
+    {
+     "w": 80,
+     "d": 60
+    },
+    "80 x 60 m"
+   ]
+  ]
+ }
+}

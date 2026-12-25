@@ -1,0 +1,68 @@
+{
+ "id": "underground_bin",
+ "name": {"pt": "Lixeira enterrada", "en": "Underground bin"},
+ "group": "city.waste",
+ "place": "ground",
+ "source": "Medidas de mercado: contêiner enterrado de 3 a 5 m3: torre de 90 cm a 1,20 m, plataforma de 1,60 a 2,00 m, caixa de concreto com 2,60 m de fundura, içado por gancho ou elevador hidráulico",
+ "box": ["w", "h", "d"],
+ "cut": {"w": "w - 0.02", "d": "d - 0.02"},
+ "clear": {"front": 1},
+ "below": "deep + 0.12",
+ "over": 0.15,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1.6, "max": 9.6, "step": 0.001, "default": 5.6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 1.5, "max": 2.4, "step": 0.001, "default": 1.85, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura da torre", "en": "Height of the inlet"}, "type": "length", "unit": "m", "min": 0.9, "max": 1.5, "step": 0.001, "default": 1.15, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "deep", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 1.2, "max": 3, "step": 0.05, "default": 2.4},
+  {"id": "form", "name": {"pt": "Torre", "en": "Inlet"}, "type": "choice", "default": "round", "options": [{"id": "round", "name": {"pt": "Redonda", "en": "Round"}}, {"id": "square", "name": {"pt": "Quadrada inclinada", "en": "Square, leaning"}}]},
+  {"id": "sorts", "name": {"pt": "Cores", "en": "Colours"}, "type": "choice", "default": "sorted", "options": [{"id": "sorted", "name": {"pt": "Uma para cada material", "en": "One for each material"}}, {"id": "one", "name": {"pt": "Todas iguais", "en": "All alike"}}]},
+  {"id": "body", "name": {"pt": "Cor", "en": "Colour"}, "type": "material", "kinds": ["paint", "metal", "plastic"], "default": "lacquer_graphite", "when": "sorts == 1"},
+  {"id": "steel", "name": {"pt": "Tampa e detalhes", "en": "Flap and trim"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed"},
+  {"id": "conc", "name": {"pt": "Concreto", "en": "Concrete"}, "type": "material", "kinds": ["stone"], "default": "concrete_fair"},
+  {"id": "floor_m", "name": {"pt": "Piso da plataforma", "en": "Platform floor"}, "type": "material", "kinds": ["paving", "stone", "metal"], "default": "paver_grey"}
+ ],
+ "let": [
+  {"id": "np", "is": "clamp(round(w / 1.88), 1, 5)"},
+  {"id": "pit", "is": "w / np"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", 0.16, 0.11], "at": [0, -0.14, "(i == 0 ? -1 : 1) * (d / 2 - 0.055)"], "count": 2, "joined": true, "round": 0.006, "material": "conc", "levels": [0, 2]},
+  {"shape": "box", "size": [0.11, 0.16, "d - 0.22"], "at": ["-w / 2 + 0.055 + (w - 0.11) * i / np", -0.14, 0], "count": "np + 1", "joined": true, "hide": ["front", "back"], "material": "conc", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.02", "deep", 0.1], "at": [0, "-deep - 0.02", "(i == 0 ? -1 : 1) * (d / 2 - 0.06)"], "count": 2, "joined": true, "material": "conc", "levels": [0, 2]},
+  {"shape": "box", "size": [0.1, "deep", "d - 0.22"], "at": ["-w / 2 + 0.06 + (w - 0.12) * i / np", "-deep - 0.02", 0], "count": "np + 1", "joined": true, "material": "conc", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.02", 0.1, "d - 0.02"], "at": [0, "-deep - 0.12", 0], "joined": true, "material": "conc", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["pit - 0.13", 0.05, "d - 0.24"], "at": ["-w / 2 + pit * (k + 0.5)", -0.042, 0], "count": "np", "round": 0.002, "moves": "lift", "material": "steel", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["pit - 0.17", 0.012, "d - 0.28"], "at": ["-w / 2 + pit * (k + 0.5)", 0.005, 0], "count": "np", "moves": "lift", "joined": true, "material": "floor_m", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": ["pit - 0.13", 0.012, 0.02], "at": ["-w / 2 + pit * (k + 0.5)", 0.0075, "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.13)"], "count": "np * 2", "moves": "lift", "material": "steel", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": [0.02, 0.012, "d - 0.24"], "at": ["(-w / 2 + pit * (k + 0.5)) + ((i % 2 == 0 ? -1 : 1) * (pit / 2 - 0.075))", 0.0075, 0], "count": "np * 2", "moves": "lift", "material": "steel", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["pit - 0.34", "deep - 0.55", "d - 0.46"], "at": ["-w / 2 + pit * (k + 0.5)", "-deep + 0.42", 0], "count": "np", "moves": "lift", "material": "galvanised", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 4)"}], "size": [0.05, "deep - 0.56", 0.03], "at": ["(-w / 2 + pit * (k + 0.5)) + ((pit - 0.44) * ((i % 4) / 3 - 0.5))", "-deep + 0.424", "d / 2 - 0.216"], "count": "np * 4", "moves": "lift", "material": "galvanised", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": ["(pit - 0.36) / 2 - 0.01", 0.03, "d - 0.48"], "at": ["(-w / 2 + pit * (k + 0.5)) + ((i % 2 == 0 ? -1 : 1) * (pit - 0.36) / 4)", "-deep + 0.385", 0], "count": "np * 2", "moves": "lift", "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "floor(i / 4)"}, {"id": "q", "is": "i % 4"}], "size": [0.03, 0.42, 0.03], "at": ["(-w / 2 + pit * (k + 0.5)) + ((q % 2 == 0 ? -1 : 1) * (pit / 2 - 0.2))", -0.44, "(q < 2 ? -1 : 1) * (d / 2 - 0.26)"], "count": "np * 4", "moves": "lift", "material": "steel", "levels": [0, 0]},
+  {"shape": "lathe", "let": [{"id": "k", "is": "i"}], "points": [[0.27, 0.017], [0.27, 0.05], [0.25, 0.06], [0.25, "h - 0.28"], [0.31, "h - 0.24"], [0.31, "h - 0.05"], [0.27, "h - 0.012"], [0, "h"]], "at": ["-w / 2 + pit * (k + 0.5)", 0, "(-d / 2 + 0.62)"], "count": "np", "pick": "sorts ? 0 : 1 + k % 5", "moves": "lift", "material": ["body", "plastic_blue", "plastic_red", "plastic_green", "plastic_yellow", "plastic_grey"], "levels": [0, 1], "when": "form == 0"},
+  {"shape": "cyl", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": ["i % 2 ? 0.31 : 0.25", "i % 2 ? 0.24 : h - 0.24", "i % 2 ? 0.31 : 0.25"], "at": ["-w / 2 + pit * (k + 0.5)", "i % 2 ? h - 0.24 : 0", "(-d / 2 + 0.62)"], "count": "np * 2", "pick": "sorts ? 0 : 1 + k % 5", "moves": "lift", "material": ["body", "plastic_blue", "plastic_red", "plastic_green", "plastic_yellow", "plastic_grey"], "levels": [2, 2], "when": "form == 0"},
+  {"shape": "lathe", "let": [{"id": "k", "is": "i"}], "points": [[0.314, "h - 0.235"], [0.314, "h - 0.055"], [0.309, "h - 0.055"], [0.309, "h - 0.235"]], "at": ["-w / 2 + pit * (k + 0.5)", 0, "(-d / 2 + 0.62)"], "count": "np", "moves": "lift", "sweep": 124, "turn": [0, -152, 0], "material": "steel", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}], "size": [0.013, 0.24, 0.013], "at": ["-w / 2 + pit * (k + 0.5)", "(h - 0.09) + (0 - (0.24) / 2)", "(-d / 2 + 0.62) + 0.345"], "count": "np", "turn": [0, 0, 90], "moves": "flap", "material": "steel", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "lathe", "let": [{"id": "k", "is": "i"}], "points": [[0.32, "h - 0.23"], [0.32, "h - 0.06"], [0.315, "h - 0.06"], [0.315, "h - 0.23"]], "at": ["-w / 2 + pit * (k + 0.5)", 0, "(-d / 2 + 0.62)"], "count": "np", "moves": "flap", "sweep": 76, "turn": [0, -128, 0], "material": "steel", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": [0.02, 0.03, 0.05], "at": ["(-w / 2 + pit * (k + 0.5)) + ((i % 2 == 0 ? -1 : 1) * 0.11)", "h - 0.105", "(-d / 2 + 0.62) + 0.325"], "count": "np * 2", "moves": "flap", "material": "steel", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "prism", "let": [{"id": "k", "is": "i"}], "size": [0.56], "points": [["-0.24", 0.017], ["0.26", 0.017], ["0.26", "h - 0.42"], ["0.05", "h - 0.03", 0.03], ["0", "h"], ["-0.24", "h", 0.03]], "at": ["-w / 2 + pit * (k + 0.5)", 0, "(-d / 2 + 0.62)"], "turn": [0, -90, 0], "count": "np", "pick": "sorts ? 0 : 1 + k % 5", "moves": "lift", "round": 0.006, "material": ["body", "plastic_blue", "plastic_red", "plastic_green", "plastic_yellow", "plastic_grey"], "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [0.6, 0.04, 0.54], "at": ["-w / 2 + pit * (k + 0.5)", 0.017, "(-d / 2 + 0.62) + 0.01"], "count": "np", "round": 0.004, "moves": "lift", "material": "steel", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "sheet", "let": [{"id": "k", "is": "i"}], "size": [0.014], "points": [["(-w / 2 + pit * (k + 0.5)) + (-0.2)", "h - 0.36", "(-d / 2 + 0.62) + 0.24"], ["(-w / 2 + pit * (k + 0.5)) + (0.2)", "h - 0.36", "(-d / 2 + 0.62) + 0.24"], ["(-w / 2 + pit * (k + 0.5)) + (0.2)", "h - 0.07", "(-d / 2 + 0.62) + 0.083"], ["(-w / 2 + pit * (k + 0.5)) + (-0.2)", "h - 0.07", "(-d / 2 + 0.62) + 0.083"]], "at": [0, 0, 0], "flat": true, "count": "np", "moves": "flap", "material": "steel", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}], "size": [0.012, 0.26, 0.012], "at": ["-w / 2 + pit * (k + 0.5)", "(h - 0.3) + (0 - (0.26) / 2)", "(-d / 2 + 0.62) + 0.262"], "count": "np", "turn": [0, 0, 90], "moves": "flap", "material": "steel", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": [0.2, 0.2, 0.003], "at": ["-w / 2 + pit * (k + 0.5)", "h * 0.42", "(-d / 2 + 0.62) + (form ? 0.2615 : 0.2505)"], "count": "np", "moves": "lift", "material": "signal_white", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 3)"}], "size": ["0.15 - 0.05 * (i % 3)", 0.016, 0.0015], "at": ["(-w / 2 + pit * (k + 0.5)) + (-0.025 * (i % 3))", "h * 0.42 + 0.14 - 0.045 * (i % 3)", "(-d / 2 + 0.62) + (form ? 0.2638 : 0.2528)"], "count": "np * 3", "pick": "sorts ? 0 : 1 + k % 5", "moves": "lift", "material": ["body", "plastic_blue", "plastic_red", "plastic_green", "plastic_yellow", "plastic_grey"], "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}], "size": [0.02, 0.05, 0.02], "at": ["-w / 2 + pit * (k + 0.5)", "h - 0.004", "(-d / 2 + 0.62)"], "count": "np", "moves": "lift", "material": "steel", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "k", "is": "i"}], "path": [[0, "(0.045) * 1.0000", "(0.045) * 0.0000"], [0, "(0.045) * 0.8090", "(0.045) * 0.5878"], [0, "(0.045) * 0.3090", "(0.045) * 0.9511"], [0, "(0.045) * -0.3090", "(0.045) * 0.9511"], [0, "(0.045) * -0.8090", "(0.045) * 0.5878"], [0, "(0.045) * -1.0000", "(0.045) * 0.0000"], [0, "(0.045) * -0.8090", "(0.045) * -0.5878"], [0, "(0.045) * -0.3090", "(0.045) * -0.9511"], [0, "(0.045) * 0.3090", "(0.045) * -0.9511"], [0, "(0.045) * 0.8090", "(0.045) * -0.5878"], [0, "(0.045) * 1.0000", "(0.045) * 0.0000"]], "at": ["-w / 2 + pit * (k + 0.5)", "h + 0.075", "(-d / 2 + 0.62)"], "radius": 0.013, "count": "np", "moves": "lift", "material": "steel", "levels": [0, 1]}
+ ],
+ "moving": [
+  {"id": "flap", "name": {"pt": "Bocas", "en": "Inlets"}, "kind": "hinge", "axis": ["form", "1 - form", 0], "each": "np", "at": ["-w / 2 + pit * (i + 0.5)", "form ? h - 0.07 : 0", "(-d / 2 + 0.62) + (form ? 0.083 : 0)"], "open": "form ? -48 : -80", "seconds": 0.7, "on": "lift"},
+  {"id": "lift", "name": {"pt": "Contêineres", "en": "Containers"}, "kind": "slide", "axis": [0, 1, 0], "each": "np", "open": "deep - 0.3", "seconds": 5, "say": {"pt": ["Erguer", "Baixar"], "en": ["Raise", "Lower"]}}
+ ],
+ "anchors": [
+  {"id": "throw", "kind": "hand", "at": ["-w / 2 + pit * (i + 0.5)", "h - 0.14", "(-d / 2 + 0.62) + 0.3"], "face": 180, "count": "np"}
+ ],
+ "facts": [
+  {"id": "bins", "name": {"pt": "Contêineres", "en": "Containers"}, "is": "np", "unit": "count"},
+  {"id": "volume", "name": {"pt": "Volume enterrado", "en": "Volume below ground"}, "is": "round(np * (pit - 0.36) * (d - 0.48) * (deep - 0.5) * 10) / 10", "unit": "m3"}
+ ]
+}

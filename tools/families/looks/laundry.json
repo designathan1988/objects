@@ -1,7 +1,7 @@
 {
  "washing_machine": {"shot": {"azimuth": 26, "raise": 14}},
  "dryer": {"shot": {"azimuth": 26, "raise": 14}},
- "laundry_sink": {"shot": {"azimuth": 28, "raise": 28}},
+ "laundry_sink": {"shot": {"azimuth": 28, "raise": 44}},
  "ironing_board": {"shot": {"azimuth": 26, "raise": 18}},
  "laundry_basket": {"shot": {"azimuth": 28, "raise": 22}},
  "indoor_airer": {"shot": {"azimuth": 32, "raise": 16}},

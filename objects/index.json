@@ -2746,6 +2746,358 @@
    "picture": "objects/pictures/wall_tiles.png"
   },
   {
+   "id": "ac_cassette",
+   "name": {
+    "pt": "Ar-condicionado cassete",
+    "en": "Cassette air conditioner"
+   },
+   "group": "build.systems",
+   "place": "ceiling",
+   "path": "objects/objects/build/ac_cassette.json",
+   "picture": "objects/pictures/ac_cassette.png"
+  },
+  {
+   "id": "ac_condenser",
+   "name": {
+    "pt": "Condensadora",
+    "en": "Condensing unit"
+   },
+   "group": "build.systems",
+   "place": "wall",
+   "path": "objects/objects/build/ac_condenser.json",
+   "picture": "objects/pictures/ac_condenser.png"
+  },
+  {
+   "id": "ac_double",
+   "name": {
+    "pt": "Condensadora comercial",
+    "en": "Commercial condensing unit"
+   },
+   "group": "build.systems",
+   "place": "wall",
+   "path": "objects/objects/build/ac_double.json",
+   "picture": "objects/pictures/ac_double.png"
+  },
+  {
+   "id": "ac_split",
+   "name": {
+    "pt": "Ar-condicionado split",
+    "en": "Split air conditioner"
+   },
+   "group": "build.systems",
+   "place": "wall",
+   "path": "objects/objects/build/ac_split.json",
+   "picture": "objects/pictures/ac_split.png"
+  },
+  {
+   "id": "ac_window",
+   "name": {
+    "pt": "Ar-condicionado de janela",
+    "en": "Window air conditioner"
+   },
+   "group": "build.systems",
+   "place": "wall",
+   "path": "objects/objects/build/ac_window.json",
+   "picture": "objects/pictures/ac_window.png"
+  },
+  {
+   "id": "air_grille",
+   "name": {
+    "pt": "Grelha de ar",
+    "en": "Air grille"
+   },
+   "group": "build.systems",
+   "place": "wall",
+   "path": "objects/objects/build/air_grille.json",
+   "picture": "objects/pictures/air_grille.png"
+  },
+  {
+   "id": "alarm",
+   "name": {
+    "pt": "Alarme",
+    "en": "Alarm"
+   },
+   "group": "build.systems",
+   "place": "wall",
+   "path": "objects/objects/build/alarm.json",
+   "picture": "objects/pictures/alarm.png"
+  },
+  {
+   "id": "cable_tray",
+   "name": {
+    "pt": "Eletrocalha",
+    "en": "Cable tray"
+   },
+   "group": "build.systems",
+   "place": "wall",
+   "path": "objects/objects/build/cable_tray.json",
+   "picture": "objects/pictures/cable_tray.png"
+  },
+  {
+   "id": "camera",
+   "name": {
+    "pt": "Câmera de segurança",
+    "en": "Security camera"
+   },
+   "group": "build.systems",
+   "place": "wall",
+   "path": "objects/objects/build/camera.json",
+   "picture": "objects/pictures/camera.png"
+  },
+  {
+   "id": "ceiling_fan",
+   "name": {
+    "pt": "Ventilador de teto",
+    "en": "Ceiling fan"
+   },
+   "group": "build.systems",
+   "place": "ceiling",
+   "path": "objects/objects/build/ceiling_fan.json",
+   "picture": "objects/pictures/ceiling_fan.png"
+  },
+  {
+   "id": "conduit_run",
+   "name": {
+    "pt": "Eletroduto aparente",
+    "en": "Surface conduit"
+   },
+   "group": "build.systems",
+   "place": "wall",
+   "path": "objects/objects/build/conduit_run.json",
+   "picture": "objects/pictures/conduit_run.png"
+  },
+  {
+   "id": "duct_round",
+   "name": {
+    "pt": "Duto redondo",
+    "en": "Round duct"
+   },
+   "group": "build.systems",
+   "place": "wall",
+   "path": "objects/objects/build/duct_round.json",
+   "picture": "objects/pictures/duct_round.png"
+  },
+  {
+   "id": "duct_square",
+   "name": {
+    "pt": "Duto retangular",
+    "en": "Rectangular duct"
+   },
+   "group": "build.systems",
+   "place": "wall",
+   "path": "objects/objects/build/duct_square.json",
+   "picture": "objects/pictures/duct_square.png"
+  },
+  {
+   "id": "electric_panel",
+   "name": {
+    "pt": "Quadro elétrico",
+    "en": "Distribution board"
+   },
+   "group": "build.systems",
+   "place": "wall",
+   "path": "objects/objects/build/electric_panel.json",
+   "picture": "objects/pictures/electric_panel.png"
+  },
+  {
+   "id": "emergency_light",
+   "name": {
+    "pt": "Luz de emergência",
+    "en": "Emergency light"
+   },
+   "group": "build.systems",
+   "place": "wall",
+   "path": "objects/objects/build/emergency_light.json",
+   "picture": "objects/pictures/emergency_light.png"
+  },
+  {
+   "id": "exit_sign",
+   "name": {
+    "pt": "Placa de saída",
+    "en": "Exit sign"
+   },
+   "group": "build.systems",
+   "place": "wall",
+   "path": "objects/objects/build/exit_sign.json",
+   "picture": "objects/pictures/exit_sign.png"
+  },
+  {
+   "id": "extinguisher",
+   "name": {
+    "pt": "Extintor",
+    "en": "Fire extinguisher"
+   },
+   "group": "build.systems",
+   "place": "wall",
+   "path": "objects/objects/build/extinguisher.json",
+   "picture": "objects/pictures/extinguisher.png"
+  },
+  {
+   "id": "extractor_fan",
+   "name": {
+    "pt": "Exaustor",
+    "en": "Extractor fan"
+   },
+   "group": "build.systems",
+   "place": "wall",
+   "path": "objects/objects/build/extractor_fan.json",
+   "picture": "objects/pictures/extractor_fan.png"
+  },
+  {
+   "id": "fireplace",
+   "name": {
+    "pt": "Lareira",
+    "en": "Fireplace"
+   },
+   "group": "build.systems",
+   "place": "wall",
+   "path": "objects/objects/build/fireplace.json",
+   "picture": "objects/pictures/fireplace.png"
+  },
+  {
+   "id": "gas_cage",
+   "name": {
+    "pt": "Abrigo de gás",
+    "en": "Gas cylinder shelter"
+   },
+   "group": "build.systems",
+   "place": "wall",
+   "path": "objects/objects/build/gas_cage.json",
+   "picture": "objects/pictures/gas_cage.png"
+  },
+  {
+   "id": "generator",
+   "name": {
+    "pt": "Gerador",
+    "en": "Generator set"
+   },
+   "group": "build.systems",
+   "place": "wall",
+   "path": "objects/objects/build/generator.json",
+   "picture": "objects/pictures/generator.png"
+  },
+  {
+   "id": "hose_reel",
+   "name": {
+    "pt": "Hidrante de parede",
+    "en": "Fire hose cabinet"
+   },
+   "group": "build.systems",
+   "place": "wall",
+   "path": "objects/objects/build/hose_reel.json",
+   "picture": "objects/pictures/hose_reel.png"
+  },
+  {
+   "id": "intercom",
+   "name": {
+    "pt": "Interfone",
+    "en": "Intercom"
+   },
+   "group": "build.systems",
+   "place": "wall",
+   "path": "objects/objects/build/intercom.json",
+   "picture": "objects/pictures/intercom.png"
+  },
+  {
+   "id": "meter_panel",
+   "name": {
+    "pt": "Quadro de medidores",
+    "en": "Meter cabinet"
+   },
+   "group": "build.systems",
+   "place": "wall",
+   "path": "objects/objects/build/meter_panel.json",
+   "picture": "objects/pictures/meter_panel.png"
+  },
+  {
+   "id": "pipe_run",
+   "name": {
+    "pt": "Tubulação aparente",
+    "en": "Exposed pipes"
+   },
+   "group": "build.systems",
+   "place": "wall",
+   "path": "objects/objects/build/pipe_run.json",
+   "picture": "objects/pictures/pipe_run.png"
+  },
+  {
+   "id": "radiator",
+   "name": {
+    "pt": "Aquecedor de ambiente",
+    "en": "Room heater"
+   },
+   "group": "build.systems",
+   "place": "wall",
+   "path": "objects/objects/build/radiator.json",
+   "picture": "objects/pictures/radiator.png"
+  },
+  {
+   "id": "server_rack",
+   "name": {
+    "pt": "Rack de rede",
+    "en": "Server rack"
+   },
+   "group": "build.systems",
+   "place": "wall",
+   "path": "objects/objects/build/server_rack.json",
+   "picture": "objects/pictures/server_rack.png"
+  },
+  {
+   "id": "smoke_detector",
+   "name": {
+    "pt": "Detector de fumaça",
+    "en": "Smoke detector"
+   },
+   "group": "build.systems",
+   "place": "ceiling",
+   "path": "objects/objects/build/smoke_detector.json",
+   "picture": "objects/pictures/smoke_detector.png"
+  },
+  {
+   "id": "socket",
+   "name": {
+    "pt": "Tomada",
+    "en": "Power socket"
+   },
+   "group": "build.systems",
+   "place": "wall",
+   "path": "objects/objects/build/socket.json",
+   "picture": "objects/pictures/socket.png"
+  },
+  {
+   "id": "sprinkler",
+   "name": {
+    "pt": "Sprinkler",
+    "en": "Sprinkler"
+   },
+   "group": "build.systems",
+   "place": "ceiling",
+   "path": "objects/objects/build/sprinkler.json",
+   "picture": "objects/pictures/sprinkler.png"
+  },
+  {
+   "id": "switch",
+   "name": {
+    "pt": "Interruptor",
+    "en": "Light switch"
+   },
+   "group": "build.systems",
+   "place": "wall",
+   "path": "objects/objects/build/switch.json",
+   "picture": "objects/pictures/switch.png"
+  },
+  {
+   "id": "water_heater",
+   "name": {
+    "pt": "Aquecedor de água",
+    "en": "Water heater"
+   },
+   "group": "build.systems",
+   "place": "wall",
+   "path": "objects/objects/build/water_heater.json",
+   "picture": "objects/pictures/water_heater.png"
+  },
+  {
    "id": "bike_hoop",
    "name": {
     "pt": "Paraciclo",
@@ -3316,6 +3668,204 @@
    "place": "ground",
    "path": "objects/objects/build/vegetable_bed.json",
    "picture": "objects/pictures/vegetable_bed.png"
+  },
+  {
+   "id": "cage",
+   "name": {
+    "pt": "Gaiola",
+    "en": "Mesh container"
+   },
+   "group": "build.lot_special",
+   "place": "ground",
+   "path": "objects/objects/build/cage.json",
+   "picture": "objects/pictures/cage.png"
+  },
+  {
+   "id": "container",
+   "name": {
+    "pt": "Contêiner",
+    "en": "Shipping container"
+   },
+   "group": "build.lot_special",
+   "place": "ground",
+   "path": "objects/objects/build/container.json",
+   "picture": "objects/pictures/container.png"
+  },
+  {
+   "id": "conveyor",
+   "name": {
+    "pt": "Esteira transportadora",
+    "en": "Conveyor"
+   },
+   "group": "build.lot_special",
+   "place": "ground",
+   "path": "objects/objects/build/conveyor.json",
+   "picture": "objects/pictures/conveyor.png"
+  },
+  {
+   "id": "crane",
+   "name": {
+    "pt": "Grua",
+    "en": "Tower crane"
+   },
+   "group": "build.lot_special",
+   "place": "ground",
+   "path": "objects/objects/build/crane.json",
+   "picture": "objects/pictures/crane.png"
+  },
+  {
+   "id": "crenelled_wall",
+   "name": {
+    "pt": "Muralha com ameias",
+    "en": "Crenelled wall"
+   },
+   "group": "build.lot_special",
+   "place": "ground",
+   "path": "objects/objects/build/crenelled_wall.json",
+   "picture": "objects/pictures/crenelled_wall.png"
+  },
+  {
+   "id": "factory_chimney",
+   "name": {
+    "pt": "Chaminé de fábrica",
+    "en": "Factory chimney"
+   },
+   "group": "build.lot_special",
+   "place": "ground",
+   "path": "objects/objects/build/factory_chimney.json",
+   "picture": "objects/pictures/factory_chimney.png"
+  },
+  {
+   "id": "fuel_canopy",
+   "name": {
+    "pt": "Cobertura de posto",
+    "en": "Fuel station canopy"
+   },
+   "group": "build.lot_special",
+   "place": "ground",
+   "path": "objects/objects/build/fuel_canopy.json",
+   "picture": "objects/pictures/fuel_canopy.png"
+  },
+  {
+   "id": "fuel_pump",
+   "name": {
+    "pt": "Bomba de combustível",
+    "en": "Fuel pump"
+   },
+   "group": "build.lot_special",
+   "place": "ground",
+   "path": "objects/objects/build/fuel_pump.json",
+   "picture": "objects/pictures/fuel_pump.png"
+  },
+  {
+   "id": "gantry",
+   "name": {
+    "pt": "Pórtico rolante",
+    "en": "Gantry crane"
+   },
+   "group": "build.lot_special",
+   "place": "ground",
+   "path": "objects/objects/build/gantry.json",
+   "picture": "objects/pictures/gantry.png"
+  },
+  {
+   "id": "headstone",
+   "name": {
+    "pt": "Lápide",
+    "en": "Headstone"
+   },
+   "group": "build.lot_special",
+   "place": "ground",
+   "path": "objects/objects/build/headstone.json",
+   "picture": "objects/pictures/headstone.png"
+  },
+  {
+   "id": "loading_ramp",
+   "name": {
+    "pt": "Rampa de doca",
+    "en": "Loading ramp"
+   },
+   "group": "build.lot_special",
+   "place": "ground",
+   "path": "objects/objects/build/loading_ramp.json",
+   "picture": "objects/pictures/loading_ramp.png"
+  },
+  {
+   "id": "pallet_stack",
+   "name": {
+    "pt": "Paletes de carga",
+    "en": "Loaded pallet"
+   },
+   "group": "build.lot_special",
+   "place": "ground",
+   "path": "objects/objects/build/pallet_stack.json",
+   "picture": "objects/pictures/pallet_stack.png"
+  },
+  {
+   "id": "silo",
+   "name": {
+    "pt": "Silo",
+    "en": "Silo"
+   },
+   "group": "build.lot_special",
+   "place": "ground",
+   "path": "objects/objects/build/silo.json",
+   "picture": "objects/pictures/silo.png"
+  },
+  {
+   "id": "storage_tank",
+   "name": {
+    "pt": "Tanque",
+    "en": "Storage tank"
+   },
+   "group": "build.lot_special",
+   "place": "ground",
+   "path": "objects/objects/build/storage_tank.json",
+   "picture": "objects/pictures/storage_tank.png"
+  },
+  {
+   "id": "tomb",
+   "name": {
+    "pt": "Jazigo",
+    "en": "Family tomb"
+   },
+   "group": "build.lot_special",
+   "place": "ground",
+   "path": "objects/objects/build/tomb.json",
+   "picture": "objects/pictures/tomb.png"
+  },
+  {
+   "id": "train_shed",
+   "name": {
+    "pt": "Gare",
+    "en": "Train shed"
+   },
+   "group": "build.lot_special",
+   "place": "ground",
+   "path": "objects/objects/build/train_shed.json",
+   "picture": "objects/pictures/train_shed.png"
+  },
+  {
+   "id": "water_tower",
+   "name": {
+    "pt": "Caixa d'água elevada",
+    "en": "Elevated water tank"
+   },
+   "group": "build.lot_special",
+   "place": "ground",
+   "path": "objects/objects/build/water_tower.json",
+   "picture": "objects/pictures/water_tower.png"
+  },
+  {
+   "id": "weighbridge",
+   "name": {
+    "pt": "Balança de caminhão",
+    "en": "Weighbridge"
+   },
+   "group": "build.lot_special",
+   "place": "ground",
+   "path": "objects/objects/build/weighbridge.json",
+   "picture": "objects/pictures/weighbridge.png"
   },
   {
    "id": "edging",
@@ -4121,6 +4671,116 @@
    "picture": "objects/pictures/wardrobe.png"
   },
   {
+   "id": "changing_table",
+   "name": {
+    "pt": "Trocador",
+    "en": "Changing table"
+   },
+   "group": "interior.kids",
+   "place": "floor",
+   "path": "objects/objects/interior/changing_table.json",
+   "picture": "objects/pictures/changing_table.png"
+  },
+  {
+   "id": "child_toilet",
+   "name": {
+    "pt": "Vaso infantil",
+    "en": "Children's toilet"
+   },
+   "group": "interior.kids",
+   "place": "floor",
+   "path": "objects/objects/interior/child_toilet.json",
+   "picture": "objects/pictures/child_toilet.png"
+  },
+  {
+   "id": "child_washbasin",
+   "name": {
+    "pt": "Lavatório infantil",
+    "en": "Children's washbasin"
+   },
+   "group": "interior.kids",
+   "place": "floor",
+   "path": "objects/objects/interior/child_washbasin.json",
+   "picture": "objects/pictures/child_washbasin.png"
+  },
+  {
+   "id": "cot",
+   "name": {
+    "pt": "Berço",
+    "en": "Cot"
+   },
+   "group": "interior.kids",
+   "place": "floor",
+   "path": "objects/objects/interior/cot.json",
+   "picture": "objects/pictures/cot.png"
+  },
+  {
+   "id": "kids_chair",
+   "name": {
+    "pt": "Cadeira infantil",
+    "en": "Children's chair"
+   },
+   "group": "interior.kids",
+   "place": "floor",
+   "path": "objects/objects/interior/kids_chair.json",
+   "picture": "objects/pictures/kids_chair.png"
+  },
+  {
+   "id": "kids_table",
+   "name": {
+    "pt": "Mesa infantil",
+    "en": "Children's table"
+   },
+   "group": "interior.kids",
+   "place": "floor",
+   "path": "objects/objects/interior/kids_table.json",
+   "picture": "objects/pictures/kids_table.png"
+  },
+  {
+   "id": "play_mat",
+   "name": {
+    "pt": "Tapete de brincar",
+    "en": "Play mat"
+   },
+   "group": "interior.kids",
+   "place": "floor",
+   "path": "objects/objects/interior/play_mat.json",
+   "picture": "objects/pictures/play_mat.png"
+  },
+  {
+   "id": "playpen",
+   "name": {
+    "pt": "Cercadinho",
+    "en": "Playpen"
+   },
+   "group": "interior.kids",
+   "place": "floor",
+   "path": "objects/objects/interior/playpen.json",
+   "picture": "objects/pictures/playpen.png"
+  },
+  {
+   "id": "toy_box",
+   "name": {
+    "pt": "Caixa de brinquedos",
+    "en": "Toy box"
+   },
+   "group": "interior.kids",
+   "place": "floor",
+   "path": "objects/objects/interior/toy_box.json",
+   "picture": "objects/pictures/toy_box.png"
+  },
+  {
+   "id": "toy_shelf",
+   "name": {
+    "pt": "Estante de brinquedos",
+    "en": "Toy shelf"
+   },
+   "group": "interior.kids",
+   "place": "floor",
+   "path": "objects/objects/interior/toy_shelf.json",
+   "picture": "objects/pictures/toy_shelf.png"
+  },
+  {
    "id": "bath",
    "name": {
     "pt": "Banheira",
@@ -4319,6 +4979,94 @@
    "picture": "objects/pictures/washbasin_counter.png"
   },
   {
+   "id": "cleaning_cart",
+   "name": {
+    "pt": "Carrinho de limpeza",
+    "en": "Cleaning cart"
+   },
+   "group": "interior.laundry",
+   "place": "floor",
+   "path": "objects/objects/interior/cleaning_cart.json",
+   "picture": "objects/pictures/cleaning_cart.png"
+  },
+  {
+   "id": "dryer",
+   "name": {
+    "pt": "Secadora",
+    "en": "Dryer"
+   },
+   "group": "interior.laundry",
+   "place": "floor",
+   "path": "objects/objects/interior/dryer.json",
+   "picture": "objects/pictures/dryer.png"
+  },
+  {
+   "id": "indoor_airer",
+   "name": {
+    "pt": "Varal de chão",
+    "en": "Clothes airer"
+   },
+   "group": "interior.laundry",
+   "place": "floor",
+   "path": "objects/objects/interior/indoor_airer.json",
+   "picture": "objects/pictures/indoor_airer.png"
+  },
+  {
+   "id": "ironing_board",
+   "name": {
+    "pt": "Tábua de passar",
+    "en": "Ironing board"
+   },
+   "group": "interior.laundry",
+   "place": "floor",
+   "path": "objects/objects/interior/ironing_board.json",
+   "picture": "objects/pictures/ironing_board.png"
+  },
+  {
+   "id": "laundry_basket",
+   "name": {
+    "pt": "Cesto de roupa",
+    "en": "Laundry basket"
+   },
+   "group": "interior.laundry",
+   "place": "floor",
+   "path": "objects/objects/interior/laundry_basket.json",
+   "picture": "objects/pictures/laundry_basket.png"
+  },
+  {
+   "id": "laundry_sink",
+   "name": {
+    "pt": "Tanque",
+    "en": "Laundry tub"
+   },
+   "group": "interior.laundry",
+   "place": "floor",
+   "path": "objects/objects/interior/laundry_sink.json",
+   "picture": "objects/pictures/laundry_sink.png"
+  },
+  {
+   "id": "utility_shelf",
+   "name": {
+    "pt": "Estante de serviço",
+    "en": "Service shelf"
+   },
+   "group": "interior.laundry",
+   "place": "floor",
+   "path": "objects/objects/interior/utility_shelf.json",
+   "picture": "objects/pictures/utility_shelf.png"
+  },
+  {
+   "id": "washing_machine",
+   "name": {
+    "pt": "Máquina de lavar",
+    "en": "Washing machine"
+   },
+   "group": "interior.laundry",
+   "place": "floor",
+   "path": "objects/objects/interior/washing_machine.json",
+   "picture": "objects/pictures/washing_machine.png"
+  },
+  {
    "id": "ceiling_lamp",
    "name": {
     "pt": "Luminária de teto",
@@ -4471,6 +5219,479 @@
    "place": "wall",
    "path": "objects/objects/interior/wall_lamp.json",
    "picture": "objects/pictures/wall_lamp.png"
+  },
+  {
+   "id": "aquarium",
+   "name": {
+    "pt": "Aquário",
+    "en": "Aquarium"
+   },
+   "group": "interior.decor",
+   "place": "surface",
+   "path": "objects/objects/interior/aquarium.json",
+   "picture": "objects/pictures/aquarium.png"
+  },
+  {
+   "id": "blind_roller",
+   "name": {
+    "pt": "Persiana rolô",
+    "en": "Roller blind"
+   },
+   "group": "interior.decor",
+   "place": "surface",
+   "path": "objects/objects/interior/blind_roller.json",
+   "picture": "objects/pictures/blind_roller.png"
+  },
+  {
+   "id": "blind_venetian",
+   "name": {
+    "pt": "Persiana horizontal",
+    "en": "Venetian blind"
+   },
+   "group": "interior.decor",
+   "place": "surface",
+   "path": "objects/objects/interior/blind_venetian.json",
+   "picture": "objects/pictures/blind_venetian.png"
+  },
+  {
+   "id": "blind_vertical",
+   "name": {
+    "pt": "Persiana vertical",
+    "en": "Vertical blind"
+   },
+   "group": "interior.decor",
+   "place": "surface",
+   "path": "objects/objects/interior/blind_vertical.json",
+   "picture": "objects/pictures/blind_vertical.png"
+  },
+  {
+   "id": "books",
+   "name": {
+    "pt": "Livros",
+    "en": "Books"
+   },
+   "group": "interior.decor",
+   "place": "surface",
+   "path": "objects/objects/interior/books.json",
+   "picture": "objects/pictures/books.png"
+  },
+  {
+   "id": "bottles",
+   "name": {
+    "pt": "Garrafas",
+    "en": "Bottles"
+   },
+   "group": "interior.decor",
+   "place": "surface",
+   "path": "objects/objects/interior/bottles.json",
+   "picture": "objects/pictures/bottles.png"
+  },
+  {
+   "id": "candle",
+   "name": {
+    "pt": "Velas",
+    "en": "Candles"
+   },
+   "group": "interior.decor",
+   "place": "surface",
+   "path": "objects/objects/interior/candle.json",
+   "picture": "objects/pictures/candle.png"
+  },
+  {
+   "id": "curtain",
+   "name": {
+    "pt": "Cortina",
+    "en": "Curtain"
+   },
+   "group": "interior.decor",
+   "place": "surface",
+   "path": "objects/objects/interior/curtain.json",
+   "picture": "objects/pictures/curtain.png"
+  },
+  {
+   "id": "cushion",
+   "name": {
+    "pt": "Almofada",
+    "en": "Cushion"
+   },
+   "group": "interior.decor",
+   "place": "surface",
+   "path": "objects/objects/interior/cushion.json",
+   "picture": "objects/pictures/cushion.png"
+  },
+  {
+   "id": "doormat",
+   "name": {
+    "pt": "Capacho",
+    "en": "Doormat"
+   },
+   "group": "interior.decor",
+   "place": "surface",
+   "path": "objects/objects/interior/doormat.json",
+   "picture": "objects/pictures/doormat.png"
+  },
+  {
+   "id": "flower_arrangement",
+   "name": {
+    "pt": "Arranjo de flores",
+    "en": "Flower arrangement"
+   },
+   "group": "interior.decor",
+   "place": "surface",
+   "path": "objects/objects/interior/flower_arrangement.json",
+   "picture": "objects/pictures/flower_arrangement.png"
+  },
+  {
+   "id": "fruit_bowl",
+   "name": {
+    "pt": "Fruteira",
+    "en": "Fruit bowl"
+   },
+   "group": "interior.decor",
+   "place": "surface",
+   "path": "objects/objects/interior/fruit_bowl.json",
+   "picture": "objects/pictures/fruit_bowl.png"
+  },
+  {
+   "id": "mirror",
+   "name": {
+    "pt": "Espelho",
+    "en": "Mirror"
+   },
+   "group": "interior.decor",
+   "place": "surface",
+   "path": "objects/objects/interior/mirror.json",
+   "picture": "objects/pictures/mirror.png"
+  },
+  {
+   "id": "picture",
+   "name": {
+    "pt": "Quadro",
+    "en": "Picture"
+   },
+   "group": "interior.decor",
+   "place": "surface",
+   "path": "objects/objects/interior/picture.json",
+   "picture": "objects/pictures/picture.png"
+  },
+  {
+   "id": "picture_set",
+   "name": {
+    "pt": "Conjunto de quadros",
+    "en": "Set of pictures"
+   },
+   "group": "interior.decor",
+   "place": "surface",
+   "path": "objects/objects/interior/picture_set.json",
+   "picture": "objects/pictures/picture_set.png"
+  },
+  {
+   "id": "plant",
+   "name": {
+    "pt": "Planta em vaso",
+    "en": "Potted plant"
+   },
+   "group": "interior.decor",
+   "place": "surface",
+   "path": "objects/objects/interior/plant.json",
+   "picture": "objects/pictures/plant.png"
+  },
+  {
+   "id": "plant_hanging",
+   "name": {
+    "pt": "Planta pendente",
+    "en": "Hanging plant"
+   },
+   "group": "interior.decor",
+   "place": "surface",
+   "path": "objects/objects/interior/plant_hanging.json",
+   "picture": "objects/pictures/plant_hanging.png"
+  },
+  {
+   "id": "rug",
+   "name": {
+    "pt": "Tapete",
+    "en": "Rug"
+   },
+   "group": "interior.decor",
+   "place": "surface",
+   "path": "objects/objects/interior/rug.json",
+   "picture": "objects/pictures/rug.png"
+  },
+  {
+   "id": "rug_round",
+   "name": {
+    "pt": "Tapete redondo",
+    "en": "Round rug"
+   },
+   "group": "interior.decor",
+   "place": "surface",
+   "path": "objects/objects/interior/rug_round.json",
+   "picture": "objects/pictures/rug_round.png"
+  },
+  {
+   "id": "sculpture",
+   "name": {
+    "pt": "Escultura",
+    "en": "Sculpture"
+   },
+   "group": "interior.decor",
+   "place": "surface",
+   "path": "objects/objects/interior/sculpture.json",
+   "picture": "objects/pictures/sculpture.png"
+  },
+  {
+   "id": "tableware",
+   "name": {
+    "pt": "Mesa posta",
+    "en": "Laid table"
+   },
+   "group": "interior.decor",
+   "place": "surface",
+   "path": "objects/objects/interior/tableware.json",
+   "picture": "objects/pictures/tableware.png"
+  },
+  {
+   "id": "throw",
+   "name": {
+    "pt": "Manta",
+    "en": "Throw"
+   },
+   "group": "interior.decor",
+   "place": "surface",
+   "path": "objects/objects/interior/throw.json",
+   "picture": "objects/pictures/throw.png"
+  },
+  {
+   "id": "umbrella_stand",
+   "name": {
+    "pt": "Porta-guarda-chuva",
+    "en": "Umbrella stand"
+   },
+   "group": "interior.decor",
+   "place": "surface",
+   "path": "objects/objects/interior/umbrella_stand.json",
+   "picture": "objects/pictures/umbrella_stand.png"
+  },
+  {
+   "id": "vase",
+   "name": {
+    "pt": "Vaso",
+    "en": "Vase"
+   },
+   "group": "interior.decor",
+   "place": "surface",
+   "path": "objects/objects/interior/vase.json",
+   "picture": "objects/pictures/vase.png"
+  },
+  {
+   "id": "wall_art_panel",
+   "name": {
+    "pt": "Painel decorativo",
+    "en": "Decorative wall panel"
+   },
+   "group": "interior.decor",
+   "place": "surface",
+   "path": "objects/objects/interior/wall_art_panel.json",
+   "picture": "objects/pictures/wall_art_panel.png"
+  },
+  {
+   "id": "wall_clock",
+   "name": {
+    "pt": "Relógio de parede",
+    "en": "Wall clock"
+   },
+   "group": "interior.decor",
+   "place": "surface",
+   "path": "objects/objects/interior/wall_clock.json",
+   "picture": "objects/pictures/wall_clock.png"
+  },
+  {
+   "id": "air_purifier",
+   "name": {
+    "pt": "Purificador",
+    "en": "Air purifier"
+   },
+   "group": "interior.electronics",
+   "place": "floor",
+   "path": "objects/objects/interior/air_purifier.json",
+   "picture": "objects/pictures/air_purifier.png"
+  },
+  {
+   "id": "blender",
+   "name": {
+    "pt": "Liquidificador",
+    "en": "Blender"
+   },
+   "group": "interior.electronics",
+   "place": "surface",
+   "path": "objects/objects/interior/blender.json",
+   "picture": "objects/pictures/blender.png"
+  },
+  {
+   "id": "coffee_machine",
+   "name": {
+    "pt": "Cafeteira",
+    "en": "Coffee machine"
+   },
+   "group": "interior.electronics",
+   "place": "surface",
+   "path": "objects/objects/interior/coffee_machine.json",
+   "picture": "objects/pictures/coffee_machine.png"
+  },
+  {
+   "id": "computer",
+   "name": {
+    "pt": "Computador",
+    "en": "Computer"
+   },
+   "group": "interior.electronics",
+   "place": "surface",
+   "path": "objects/objects/interior/computer.json",
+   "picture": "objects/pictures/computer.png"
+  },
+  {
+   "id": "copier",
+   "name": {
+    "pt": "Copiadora",
+    "en": "Copier"
+   },
+   "group": "interior.electronics",
+   "place": "floor",
+   "path": "objects/objects/interior/copier.json",
+   "picture": "objects/pictures/copier.png"
+  },
+  {
+   "id": "fan_floor",
+   "name": {
+    "pt": "Ventilador de chão",
+    "en": "Floor fan"
+   },
+   "group": "interior.electronics",
+   "place": "floor",
+   "path": "objects/objects/interior/fan_floor.json",
+   "picture": "objects/pictures/fan_floor.png"
+  },
+  {
+   "id": "game_console",
+   "name": {
+    "pt": "Videogame",
+    "en": "Games console"
+   },
+   "group": "interior.electronics",
+   "place": "surface",
+   "path": "objects/objects/interior/game_console.json",
+   "picture": "objects/pictures/game_console.png"
+  },
+  {
+   "id": "kettle",
+   "name": {
+    "pt": "Chaleira",
+    "en": "Kettle"
+   },
+   "group": "interior.electronics",
+   "place": "surface",
+   "path": "objects/objects/interior/kettle.json",
+   "picture": "objects/pictures/kettle.png"
+  },
+  {
+   "id": "laptop",
+   "name": {
+    "pt": "Notebook",
+    "en": "Laptop"
+   },
+   "group": "interior.electronics",
+   "place": "surface",
+   "path": "objects/objects/interior/laptop.json",
+   "picture": "objects/pictures/laptop.png"
+  },
+  {
+   "id": "monitor",
+   "name": {
+    "pt": "Monitor",
+    "en": "Monitor"
+   },
+   "group": "interior.electronics",
+   "place": "surface",
+   "path": "objects/objects/interior/monitor.json",
+   "picture": "objects/pictures/monitor.png"
+  },
+  {
+   "id": "phone_desk",
+   "name": {
+    "pt": "Telefone de mesa",
+    "en": "Desk telephone"
+   },
+   "group": "interior.electronics",
+   "place": "surface",
+   "path": "objects/objects/interior/phone_desk.json",
+   "picture": "objects/pictures/phone_desk.png"
+  },
+  {
+   "id": "printer",
+   "name": {
+    "pt": "Impressora",
+    "en": "Printer"
+   },
+   "group": "interior.electronics",
+   "place": "surface",
+   "path": "objects/objects/interior/printer.json",
+   "picture": "objects/pictures/printer.png"
+  },
+  {
+   "id": "projector",
+   "name": {
+    "pt": "Projetor",
+    "en": "Projector"
+   },
+   "group": "interior.electronics",
+   "place": "surface",
+   "path": "objects/objects/interior/projector.json",
+   "picture": "objects/pictures/projector.png"
+  },
+  {
+   "id": "router",
+   "name": {
+    "pt": "Roteador",
+    "en": "Router"
+   },
+   "group": "interior.electronics",
+   "place": "surface",
+   "path": "objects/objects/interior/router.json",
+   "picture": "objects/pictures/router.png"
+  },
+  {
+   "id": "speaker",
+   "name": {
+    "pt": "Caixa de som",
+    "en": "Speaker"
+   },
+   "group": "interior.electronics",
+   "place": "surface",
+   "path": "objects/objects/interior/speaker.json",
+   "picture": "objects/pictures/speaker.png"
+  },
+  {
+   "id": "toaster",
+   "name": {
+    "pt": "Torradeira",
+    "en": "Toaster"
+   },
+   "group": "interior.electronics",
+   "place": "surface",
+   "path": "objects/objects/interior/toaster.json",
+   "picture": "objects/pictures/toaster.png"
+  },
+  {
+   "id": "vacuum",
+   "name": {
+    "pt": "Aspirador",
+    "en": "Vacuum cleaner"
+   },
+   "group": "interior.electronics",
+   "place": "floor",
+   "path": "objects/objects/interior/vacuum.json",
+   "picture": "objects/pictures/vacuum.png"
   },
   {
    "id": "coat_stand",
@@ -4856,6 +6077,226 @@
    "place": "floor",
    "path": "objects/objects/interior/teacher_table.json",
    "picture": "objects/pictures/teacher_table.png"
+  },
+  {
+   "id": "autoclave",
+   "name": {
+    "pt": "Autoclave",
+    "en": "Autoclave"
+   },
+   "group": "interior.health",
+   "place": "floor",
+   "path": "objects/objects/interior/autoclave.json",
+   "picture": "objects/pictures/autoclave.png"
+  },
+  {
+   "id": "bedside_cabinet",
+   "name": {
+    "pt": "Mesa de cabeceira hospitalar",
+    "en": "Hospital bedside cabinet"
+   },
+   "group": "interior.health",
+   "place": "floor",
+   "path": "objects/objects/interior/bedside_cabinet.json",
+   "picture": "objects/pictures/bedside_cabinet.png"
+  },
+  {
+   "id": "dental_chair",
+   "name": {
+    "pt": "Cadeira odontológica",
+    "en": "Dental chair"
+   },
+   "group": "interior.health",
+   "place": "floor",
+   "path": "objects/objects/interior/dental_chair.json",
+   "picture": "objects/pictures/dental_chair.png"
+  },
+  {
+   "id": "exam_couch",
+   "name": {
+    "pt": "Maca de exame",
+    "en": "Examination couch"
+   },
+   "group": "interior.health",
+   "place": "floor",
+   "path": "objects/objects/interior/exam_couch.json",
+   "picture": "objects/pictures/exam_couch.png"
+  },
+  {
+   "id": "icu_bed",
+   "name": {
+    "pt": "Leito de UTI",
+    "en": "Intensive care bed"
+   },
+   "group": "interior.health",
+   "place": "floor",
+   "path": "objects/objects/interior/icu_bed.json",
+   "picture": "objects/pictures/icu_bed.png"
+  },
+  {
+   "id": "iv_stand",
+   "name": {
+    "pt": "Suporte de soro",
+    "en": "Drip stand"
+   },
+   "group": "interior.health",
+   "place": "floor",
+   "path": "objects/objects/interior/iv_stand.json",
+   "picture": "objects/pictures/iv_stand.png"
+  },
+  {
+   "id": "medicine_cabinet",
+   "name": {
+    "pt": "Armário de remédios",
+    "en": "Medicine cabinet"
+   },
+   "group": "interior.health",
+   "place": "floor",
+   "path": "objects/objects/interior/medicine_cabinet.json",
+   "picture": "objects/pictures/medicine_cabinet.png"
+  },
+  {
+   "id": "mri_scanner",
+   "name": {
+    "pt": "Ressonância",
+    "en": "MRI scanner"
+   },
+   "group": "interior.health",
+   "place": "floor",
+   "path": "objects/objects/interior/mri_scanner.json",
+   "picture": "objects/pictures/mri_scanner.png"
+  },
+  {
+   "id": "operating_table",
+   "name": {
+    "pt": "Mesa cirúrgica",
+    "en": "Operating table"
+   },
+   "group": "interior.health",
+   "place": "floor",
+   "path": "objects/objects/interior/operating_table.json",
+   "picture": "objects/pictures/operating_table.png"
+  },
+  {
+   "id": "patient_monitor",
+   "name": {
+    "pt": "Monitor de paciente",
+    "en": "Patient monitor"
+   },
+   "group": "interior.health",
+   "place": "floor",
+   "path": "objects/objects/interior/patient_monitor.json",
+   "picture": "objects/pictures/patient_monitor.png"
+  },
+  {
+   "id": "pharmacy_shelf",
+   "name": {
+    "pt": "Prateleira de farmácia",
+    "en": "Pharmacy shelving"
+   },
+   "group": "interior.health",
+   "place": "floor",
+   "path": "objects/objects/interior/pharmacy_shelf.json",
+   "picture": "objects/pictures/pharmacy_shelf.png"
+  },
+  {
+   "id": "privacy_curtain",
+   "name": {
+    "pt": "Cortina de leito",
+    "en": "Cubicle curtain"
+   },
+   "group": "interior.health",
+   "place": "floor",
+   "path": "objects/objects/interior/privacy_curtain.json",
+   "picture": "objects/pictures/privacy_curtain.png"
+  },
+  {
+   "id": "stretcher",
+   "name": {
+    "pt": "Maca",
+    "en": "Hospital stretcher"
+   },
+   "group": "interior.health",
+   "place": "floor",
+   "path": "objects/objects/interior/stretcher.json",
+   "picture": "objects/pictures/stretcher.png"
+  },
+  {
+   "id": "surgical_light",
+   "name": {
+    "pt": "Foco cirúrgico",
+    "en": "Surgical light"
+   },
+   "group": "interior.health",
+   "place": "floor",
+   "path": "objects/objects/interior/surgical_light.json",
+   "picture": "objects/pictures/surgical_light.png"
+  },
+  {
+   "id": "ultrasound",
+   "name": {
+    "pt": "Ultrassom",
+    "en": "Ultrasound machine"
+   },
+   "group": "interior.health",
+   "place": "floor",
+   "path": "objects/objects/interior/ultrasound.json",
+   "picture": "objects/pictures/ultrasound.png"
+  },
+  {
+   "id": "vaccine_fridge",
+   "name": {
+    "pt": "Geladeira de vacinas",
+    "en": "Vaccine fridge"
+   },
+   "group": "interior.health",
+   "place": "floor",
+   "path": "objects/objects/interior/vaccine_fridge.json",
+   "picture": "objects/pictures/vaccine_fridge.png"
+  },
+  {
+   "id": "waiting_seats",
+   "name": {
+    "pt": "Cadeiras de espera",
+    "en": "Waiting-room seats"
+   },
+   "group": "interior.health",
+   "place": "floor",
+   "path": "objects/objects/interior/waiting_seats.json",
+   "picture": "objects/pictures/waiting_seats.png"
+  },
+  {
+   "id": "ward_bed",
+   "name": {
+    "pt": "Leito hospitalar",
+    "en": "Hospital bed"
+   },
+   "group": "interior.health",
+   "place": "floor",
+   "path": "objects/objects/interior/ward_bed.json",
+   "picture": "objects/pictures/ward_bed.png"
+  },
+  {
+   "id": "wheelchair",
+   "name": {
+    "pt": "Cadeira de rodas",
+    "en": "Wheelchair"
+   },
+   "group": "interior.health",
+   "place": "floor",
+   "path": "objects/objects/interior/wheelchair.json",
+   "picture": "objects/pictures/wheelchair.png"
+  },
+  {
+   "id": "xray_machine",
+   "name": {
+    "pt": "Raio X",
+    "en": "X-ray machine"
+   },
+   "group": "interior.health",
+   "place": "floor",
+   "path": "objects/objects/interior/xray_machine.json",
+   "picture": "objects/pictures/xray_machine.png"
   },
   {
    "id": "atm",
@@ -5296,6 +6737,1073 @@
    "place": "floor",
    "path": "objects/objects/interior/tray_return.json",
    "picture": "objects/pictures/tray_return.png"
+  },
+  {
+   "id": "hotel_desk",
+   "name": {
+    "pt": "Mesa de hotel",
+    "en": "Hotel desk"
+   },
+   "group": "interior.hotel_bank",
+   "place": "floor",
+   "path": "objects/objects/interior/hotel_desk.json",
+   "picture": "objects/pictures/hotel_desk.png"
+  },
+  {
+   "id": "key_rack",
+   "name": {
+    "pt": "Quadro de chaves",
+    "en": "Key rack"
+   },
+   "group": "interior.hotel_bank",
+   "place": "floor",
+   "path": "objects/objects/interior/key_rack.json",
+   "picture": "objects/pictures/key_rack.png"
+  },
+  {
+   "id": "lobby_sofa",
+   "name": {
+    "pt": "Sofá de saguão",
+    "en": "Lobby sofa"
+   },
+   "group": "interior.hotel_bank",
+   "place": "floor",
+   "path": "objects/objects/interior/lobby_sofa.json",
+   "picture": "objects/pictures/lobby_sofa.png"
+  },
+  {
+   "id": "luggage_cart",
+   "name": {
+    "pt": "Carrinho de bagagem",
+    "en": "Luggage cart"
+   },
+   "group": "interior.hotel_bank",
+   "place": "floor",
+   "path": "objects/objects/interior/luggage_cart.json",
+   "picture": "objects/pictures/luggage_cart.png"
+  },
+  {
+   "id": "luggage_rack",
+   "name": {
+    "pt": "Bagageiro",
+    "en": "Luggage rack"
+   },
+   "group": "interior.hotel_bank",
+   "place": "floor",
+   "path": "objects/objects/interior/luggage_rack.json",
+   "picture": "objects/pictures/luggage_rack.png"
+  },
+  {
+   "id": "minibar",
+   "name": {
+    "pt": "Frigobar",
+    "en": "Minibar"
+   },
+   "group": "interior.hotel_bank",
+   "place": "floor",
+   "path": "objects/objects/interior/minibar.json",
+   "picture": "objects/pictures/minibar.png"
+  },
+  {
+   "id": "queue_barrier",
+   "name": {
+    "pt": "Organizador de fila",
+    "en": "Queue barrier"
+   },
+   "group": "interior.hotel_bank",
+   "place": "floor",
+   "path": "objects/objects/interior/queue_barrier.json",
+   "picture": "objects/pictures/queue_barrier.png"
+  },
+  {
+   "id": "queue_totem",
+   "name": {
+    "pt": "Totem de senha",
+    "en": "Ticket machine"
+   },
+   "group": "interior.hotel_bank",
+   "place": "floor",
+   "path": "objects/objects/interior/queue_totem.json",
+   "picture": "objects/pictures/queue_totem.png"
+  },
+  {
+   "id": "teller_window",
+   "name": {
+    "pt": "Guichê de banco",
+    "en": "Teller window"
+   },
+   "group": "interior.hotel_bank",
+   "place": "floor",
+   "path": "objects/objects/interior/teller_window.json",
+   "picture": "objects/pictures/teller_window.png"
+  },
+  {
+   "id": "altar",
+   "name": {
+    "pt": "Altar",
+    "en": "Altar"
+   },
+   "group": "interior.worship",
+   "place": "floor",
+   "path": "objects/objects/interior/altar.json",
+   "picture": "objects/pictures/altar.png"
+  },
+  {
+   "id": "baptismal_font",
+   "name": {
+    "pt": "Pia batismal",
+    "en": "Baptismal font"
+   },
+   "group": "interior.worship",
+   "place": "floor",
+   "path": "objects/objects/interior/baptismal_font.json",
+   "picture": "objects/pictures/baptismal_font.png"
+  },
+  {
+   "id": "bell",
+   "name": {
+    "pt": "Sino",
+    "en": "Bell"
+   },
+   "group": "interior.worship",
+   "place": "floor",
+   "path": "objects/objects/interior/bell.json",
+   "picture": "objects/pictures/bell.png"
+  },
+  {
+   "id": "candle_stand",
+   "name": {
+    "pt": "Castiçal",
+    "en": "Candle stand"
+   },
+   "group": "interior.worship",
+   "place": "floor",
+   "path": "objects/objects/interior/candle_stand.json",
+   "picture": "objects/pictures/candle_stand.png"
+  },
+  {
+   "id": "choir_chair",
+   "name": {
+    "pt": "Cadeira de coro",
+    "en": "Choir chair"
+   },
+   "group": "interior.worship",
+   "place": "floor",
+   "path": "objects/objects/interior/choir_chair.json",
+   "picture": "objects/pictures/choir_chair.png"
+  },
+  {
+   "id": "confessional",
+   "name": {
+    "pt": "Confessionário",
+    "en": "Confessional"
+   },
+   "group": "interior.worship",
+   "place": "floor",
+   "path": "objects/objects/interior/confessional.json",
+   "picture": "objects/pictures/confessional.png"
+  },
+  {
+   "id": "cross",
+   "name": {
+    "pt": "Cruz",
+    "en": "Standing cross"
+   },
+   "group": "interior.worship",
+   "place": "floor",
+   "path": "objects/objects/interior/cross.json",
+   "picture": "objects/pictures/cross.png"
+  },
+  {
+   "id": "kneeler",
+   "name": {
+    "pt": "Genuflexório",
+    "en": "Prie-dieu"
+   },
+   "group": "interior.worship",
+   "place": "floor",
+   "path": "objects/objects/interior/kneeler.json",
+   "picture": "objects/pictures/kneeler.png"
+  },
+  {
+   "id": "organ",
+   "name": {
+    "pt": "Órgão",
+    "en": "Pipe organ"
+   },
+   "group": "interior.worship",
+   "place": "floor",
+   "path": "objects/objects/interior/organ.json",
+   "picture": "objects/pictures/organ.png"
+  },
+  {
+   "id": "pew",
+   "name": {
+    "pt": "Banco de igreja",
+    "en": "Church pew"
+   },
+   "group": "interior.worship",
+   "place": "floor",
+   "path": "objects/objects/interior/pew.json",
+   "picture": "objects/pictures/pew.png"
+  },
+  {
+   "id": "pulpit",
+   "name": {
+    "pt": "Ambão",
+    "en": "Ambo"
+   },
+   "group": "interior.worship",
+   "place": "floor",
+   "path": "objects/objects/interior/pulpit.json",
+   "picture": "objects/pictures/pulpit.png"
+  },
+  {
+   "id": "arcade_machine",
+   "name": {
+    "pt": "Fliperama",
+    "en": "Arcade machine"
+   },
+   "group": "interior.culture",
+   "place": "floor",
+   "path": "objects/objects/interior/arcade_machine.json",
+   "picture": "objects/pictures/arcade_machine.png"
+  },
+  {
+   "id": "bowling_lane",
+   "name": {
+    "pt": "Pista de boliche",
+    "en": "Bowling lane"
+   },
+   "group": "interior.culture",
+   "place": "floor",
+   "path": "objects/objects/interior/bowling_lane.json",
+   "picture": "objects/pictures/bowling_lane.png"
+  },
+  {
+   "id": "dance_floor",
+   "name": {
+    "pt": "Pista de dança",
+    "en": "Dance floor"
+   },
+   "group": "interior.culture",
+   "place": "floor",
+   "path": "objects/objects/interior/dance_floor.json",
+   "picture": "objects/pictures/dance_floor.png"
+  },
+  {
+   "id": "dinosaur_skeleton",
+   "name": {
+    "pt": "Esqueleto de dinossauro",
+    "en": "Dinosaur skeleton"
+   },
+   "group": "interior.culture",
+   "place": "floor",
+   "path": "objects/objects/interior/dinosaur_skeleton.json",
+   "picture": "objects/pictures/dinosaur_skeleton.png"
+  },
+  {
+   "id": "dj_booth",
+   "name": {
+    "pt": "Cabine de DJ",
+    "en": "DJ booth"
+   },
+   "group": "interior.culture",
+   "place": "floor",
+   "path": "objects/objects/interior/dj_booth.json",
+   "picture": "objects/pictures/dj_booth.png"
+  },
+  {
+   "id": "museum_case",
+   "name": {
+    "pt": "Vitrine de museu",
+    "en": "Museum display case"
+   },
+   "group": "interior.culture",
+   "place": "floor",
+   "path": "objects/objects/interior/museum_case.json",
+   "picture": "objects/pictures/museum_case.png"
+  },
+  {
+   "id": "pedestal",
+   "name": {
+    "pt": "Pedestal",
+    "en": "Display pedestal"
+   },
+   "group": "interior.culture",
+   "place": "floor",
+   "path": "objects/objects/interior/pedestal.json",
+   "picture": "objects/pictures/pedestal.png"
+  },
+  {
+   "id": "pool_table",
+   "name": {
+    "pt": "Mesa de sinuca",
+    "en": "Billiard table"
+   },
+   "group": "interior.culture",
+   "place": "floor",
+   "path": "objects/objects/interior/pool_table.json",
+   "picture": "objects/pictures/pool_table.png"
+  },
+  {
+   "id": "popcorn_stand",
+   "name": {
+    "pt": "Balcão de pipoca",
+    "en": "Popcorn stand"
+   },
+   "group": "interior.culture",
+   "place": "floor",
+   "path": "objects/objects/interior/popcorn_stand.json",
+   "picture": "objects/pictures/popcorn_stand.png"
+  },
+  {
+   "id": "rope_barrier",
+   "name": {
+    "pt": "Cordão de isolamento",
+    "en": "Rope barrier"
+   },
+   "group": "interior.culture",
+   "place": "floor",
+   "path": "objects/objects/interior/rope_barrier.json",
+   "picture": "objects/pictures/rope_barrier.png"
+  },
+  {
+   "id": "screen",
+   "name": {
+    "pt": "Tela",
+    "en": "Projection screen"
+   },
+   "group": "interior.culture",
+   "place": "floor",
+   "path": "objects/objects/interior/screen.json",
+   "picture": "objects/pictures/screen.png"
+  },
+  {
+   "id": "seat",
+   "name": {
+    "pt": "Assento de auditório",
+    "en": "Auditorium seat"
+   },
+   "group": "interior.culture",
+   "place": "floor",
+   "path": "objects/objects/interior/seat.json",
+   "picture": "objects/pictures/seat.png"
+  },
+  {
+   "id": "seat_row",
+   "name": {
+    "pt": "Fileira de poltronas",
+    "en": "Row of cinema seats"
+   },
+   "group": "interior.culture",
+   "place": "floor",
+   "path": "objects/objects/interior/seat_row.json",
+   "picture": "objects/pictures/seat_row.png"
+  },
+  {
+   "id": "sound_desk",
+   "name": {
+    "pt": "Mesa de som",
+    "en": "Mixing desk"
+   },
+   "group": "interior.culture",
+   "place": "floor",
+   "path": "objects/objects/interior/sound_desk.json",
+   "picture": "objects/pictures/sound_desk.png"
+  },
+  {
+   "id": "stage",
+   "name": {
+    "pt": "Palco",
+    "en": "Stage"
+   },
+   "group": "interior.culture",
+   "place": "floor",
+   "path": "objects/objects/interior/stage.json",
+   "picture": "objects/pictures/stage.png"
+  },
+  {
+   "id": "stage_curtain",
+   "name": {
+    "pt": "Cortina de palco",
+    "en": "Stage curtain"
+   },
+   "group": "interior.culture",
+   "place": "floor",
+   "path": "objects/objects/interior/stage_curtain.json",
+   "picture": "objects/pictures/stage_curtain.png"
+  },
+  {
+   "id": "stage_light",
+   "name": {
+    "pt": "Refletor de palco",
+    "en": "Stage lights"
+   },
+   "group": "interior.culture",
+   "place": "floor",
+   "path": "objects/objects/interior/stage_light.json",
+   "picture": "objects/pictures/stage_light.png"
+  },
+  {
+   "id": "ticket_booth",
+   "name": {
+    "pt": "Bilheteria",
+    "en": "Ticket booth"
+   },
+   "group": "interior.culture",
+   "place": "floor",
+   "path": "objects/objects/interior/ticket_booth.json",
+   "picture": "objects/pictures/ticket_booth.png"
+  },
+  {
+   "id": "boxing_ring",
+   "name": {
+    "pt": "Ringue",
+    "en": "Boxing ring"
+   },
+   "group": "interior.sport",
+   "place": "floor",
+   "path": "objects/objects/interior/boxing_ring.json",
+   "picture": "objects/pictures/boxing_ring.png"
+  },
+  {
+   "id": "cable_machine",
+   "name": {
+    "pt": "Estação de musculação",
+    "en": "Cable machine"
+   },
+   "group": "interior.sport",
+   "place": "floor",
+   "path": "objects/objects/interior/cable_machine.json",
+   "picture": "objects/pictures/cable_machine.png"
+  },
+  {
+   "id": "climbing_wall",
+   "name": {
+    "pt": "Parede de escalada",
+    "en": "Climbing wall"
+   },
+   "group": "interior.sport",
+   "place": "floor",
+   "path": "objects/objects/interior/climbing_wall.json",
+   "picture": "objects/pictures/climbing_wall.png"
+  },
+  {
+   "id": "elliptical",
+   "name": {
+    "pt": "Elíptico",
+    "en": "Elliptical trainer"
+   },
+   "group": "interior.sport",
+   "place": "floor",
+   "path": "objects/objects/interior/elliptical.json",
+   "picture": "objects/pictures/elliptical.png"
+  },
+  {
+   "id": "exercise_bike",
+   "name": {
+    "pt": "Bicicleta ergométrica",
+    "en": "Exercise bike"
+   },
+   "group": "interior.sport",
+   "place": "floor",
+   "path": "objects/objects/interior/exercise_bike.json",
+   "picture": "objects/pictures/exercise_bike.png"
+  },
+  {
+   "id": "locker_bench",
+   "name": {
+    "pt": "Banco de vestiário",
+    "en": "Changing room bench"
+   },
+   "group": "interior.sport",
+   "place": "floor",
+   "path": "objects/objects/interior/locker_bench.json",
+   "picture": "objects/pictures/locker_bench.png"
+  },
+  {
+   "id": "power_rack",
+   "name": {
+    "pt": "Gaiola de agachamento",
+    "en": "Power rack"
+   },
+   "group": "interior.sport",
+   "place": "floor",
+   "path": "objects/objects/interior/power_rack.json",
+   "picture": "objects/pictures/power_rack.png"
+  },
+  {
+   "id": "punching_bag",
+   "name": {
+    "pt": "Saco de pancadas",
+    "en": "Punching bag"
+   },
+   "group": "interior.sport",
+   "place": "floor",
+   "path": "objects/objects/interior/punching_bag.json",
+   "picture": "objects/pictures/punching_bag.png"
+  },
+  {
+   "id": "referee_chair",
+   "name": {
+    "pt": "Cadeira de árbitro",
+    "en": "Umpire's chair"
+   },
+   "group": "interior.sport",
+   "place": "floor",
+   "path": "objects/objects/interior/referee_chair.json",
+   "picture": "objects/pictures/referee_chair.png"
+  },
+  {
+   "id": "scoreboard",
+   "name": {
+    "pt": "Placar",
+    "en": "Scoreboard"
+   },
+   "group": "interior.sport",
+   "place": "floor",
+   "path": "objects/objects/interior/scoreboard.json",
+   "picture": "objects/pictures/scoreboard.png"
+  },
+  {
+   "id": "table_tennis",
+   "name": {
+    "pt": "Mesa de pingue-pongue",
+    "en": "Table tennis table"
+   },
+   "group": "interior.sport",
+   "place": "floor",
+   "path": "objects/objects/interior/table_tennis.json",
+   "picture": "objects/pictures/table_tennis.png"
+  },
+  {
+   "id": "tatami",
+   "name": {
+    "pt": "Tatame",
+    "en": "Judo mat"
+   },
+   "group": "interior.sport",
+   "place": "floor",
+   "path": "objects/objects/interior/tatami.json",
+   "picture": "objects/pictures/tatami.png"
+  },
+  {
+   "id": "treadmill",
+   "name": {
+    "pt": "Esteira",
+    "en": "Treadmill"
+   },
+   "group": "interior.sport",
+   "place": "floor",
+   "path": "objects/objects/interior/treadmill.json",
+   "picture": "objects/pictures/treadmill.png"
+  },
+  {
+   "id": "wall_bars",
+   "name": {
+    "pt": "Espaldar",
+    "en": "Wall bars"
+   },
+   "group": "interior.sport",
+   "place": "floor",
+   "path": "objects/objects/interior/wall_bars.json",
+   "picture": "objects/pictures/wall_bars.png"
+  },
+  {
+   "id": "weight_bench",
+   "name": {
+    "pt": "Banco de musculação",
+    "en": "Weight bench"
+   },
+   "group": "interior.sport",
+   "place": "floor",
+   "path": "objects/objects/interior/weight_bench.json",
+   "picture": "objects/pictures/weight_bench.png"
+  },
+  {
+   "id": "weight_rack",
+   "name": {
+    "pt": "Suporte de pesos",
+    "en": "Weight rack"
+   },
+   "group": "interior.sport",
+   "place": "floor",
+   "path": "objects/objects/interior/weight_rack.json",
+   "picture": "objects/pictures/weight_rack.png"
+  },
+  {
+   "id": "yoga_mat",
+   "name": {
+    "pt": "Colchonete",
+    "en": "Exercise mat"
+   },
+   "group": "interior.sport",
+   "place": "floor",
+   "path": "objects/objects/interior/yoga_mat.json",
+   "picture": "objects/pictures/yoga_mat.png"
+  },
+  {
+   "id": "air_compressor",
+   "name": {
+    "pt": "Compressor",
+    "en": "Air compressor"
+   },
+   "group": "interior.industry",
+   "place": "floor",
+   "path": "objects/objects/interior/air_compressor.json",
+   "picture": "objects/pictures/air_compressor.png"
+  },
+  {
+   "id": "assembly_line",
+   "name": {
+    "pt": "Linha de montagem",
+    "en": "Assembly line"
+   },
+   "group": "interior.industry",
+   "place": "floor",
+   "path": "objects/objects/interior/assembly_line.json",
+   "picture": "objects/pictures/assembly_line.png"
+  },
+  {
+   "id": "barrel",
+   "name": {
+    "pt": "Tambor",
+    "en": "Drum"
+   },
+   "group": "interior.industry",
+   "place": "floor",
+   "path": "objects/objects/interior/barrel.json",
+   "picture": "objects/pictures/barrel.png"
+  },
+  {
+   "id": "bin_shelf",
+   "name": {
+    "pt": "Estante de caixas",
+    "en": "Bin shelving"
+   },
+   "group": "interior.industry",
+   "place": "floor",
+   "path": "objects/objects/interior/bin_shelf.json",
+   "picture": "objects/pictures/bin_shelf.png"
+  },
+  {
+   "id": "boiler",
+   "name": {
+    "pt": "Caldeira",
+    "en": "Boiler"
+   },
+   "group": "interior.industry",
+   "place": "floor",
+   "path": "objects/objects/interior/boiler.json",
+   "picture": "objects/pictures/boiler.png"
+  },
+  {
+   "id": "car_lift",
+   "name": {
+    "pt": "Elevador de oficina",
+    "en": "Car lift"
+   },
+   "group": "interior.industry",
+   "place": "floor",
+   "path": "objects/objects/interior/car_lift.json",
+   "picture": "objects/pictures/car_lift.png"
+  },
+  {
+   "id": "cnc_machine",
+   "name": {
+    "pt": "Centro de usinagem",
+    "en": "Machining centre"
+   },
+   "group": "interior.industry",
+   "place": "floor",
+   "path": "objects/objects/interior/cnc_machine.json",
+   "picture": "objects/pictures/cnc_machine.png"
+  },
+  {
+   "id": "crate",
+   "name": {
+    "pt": "Caixote",
+    "en": "Crate"
+   },
+   "group": "interior.industry",
+   "place": "floor",
+   "path": "objects/objects/interior/crate.json",
+   "picture": "objects/pictures/crate.png"
+  },
+  {
+   "id": "hoist",
+   "name": {
+    "pt": "Talha",
+    "en": "Hoist"
+   },
+   "group": "interior.industry",
+   "place": "floor",
+   "path": "objects/objects/interior/hoist.json",
+   "picture": "objects/pictures/hoist.png"
+  },
+  {
+   "id": "industrial_fan",
+   "name": {
+    "pt": "Ventilador industrial",
+    "en": "Industrial fan"
+   },
+   "group": "interior.industry",
+   "place": "floor",
+   "path": "objects/objects/interior/industrial_fan.json",
+   "picture": "objects/pictures/industrial_fan.png"
+  },
+  {
+   "id": "lathe_machine",
+   "name": {
+    "pt": "Torno",
+    "en": "Lathe"
+   },
+   "group": "interior.industry",
+   "place": "floor",
+   "path": "objects/objects/interior/lathe_machine.json",
+   "picture": "objects/pictures/lathe_machine.png"
+  },
+  {
+   "id": "loading_table",
+   "name": {
+    "pt": "Mesa elevatória",
+    "en": "Lift table"
+   },
+   "group": "interior.industry",
+   "place": "floor",
+   "path": "objects/objects/interior/loading_table.json",
+   "picture": "objects/pictures/loading_table.png"
+  },
+  {
+   "id": "machine",
+   "name": {
+    "pt": "Prensa industrial",
+    "en": "Industrial press"
+   },
+   "group": "interior.industry",
+   "place": "floor",
+   "path": "objects/objects/interior/machine.json",
+   "picture": "objects/pictures/machine.png"
+  },
+  {
+   "id": "mixing_tank",
+   "name": {
+    "pt": "Tanque de mistura",
+    "en": "Mixing tank"
+   },
+   "group": "interior.industry",
+   "place": "floor",
+   "path": "objects/objects/interior/mixing_tank.json",
+   "picture": "objects/pictures/mixing_tank.png"
+  },
+  {
+   "id": "overhead_crane",
+   "name": {
+    "pt": "Ponte rolante",
+    "en": "Overhead crane"
+   },
+   "group": "interior.industry",
+   "place": "floor",
+   "path": "objects/objects/interior/overhead_crane.json",
+   "picture": "objects/pictures/overhead_crane.png"
+  },
+  {
+   "id": "pallet",
+   "name": {
+    "pt": "Palete com carga",
+    "en": "Loaded pallet"
+   },
+   "group": "interior.industry",
+   "place": "floor",
+   "path": "objects/objects/interior/pallet.json",
+   "picture": "objects/pictures/pallet.png"
+  },
+  {
+   "id": "rack",
+   "name": {
+    "pt": "Porta-paletes",
+    "en": "Pallet rack"
+   },
+   "group": "interior.industry",
+   "place": "floor",
+   "path": "objects/objects/interior/rack.json",
+   "picture": "objects/pictures/rack.png"
+  },
+  {
+   "id": "robot_arm",
+   "name": {
+    "pt": "Braço robótico",
+    "en": "Robot arm"
+   },
+   "group": "interior.industry",
+   "place": "floor",
+   "path": "objects/objects/interior/robot_arm.json",
+   "picture": "objects/pictures/robot_arm.png"
+  },
+  {
+   "id": "stairs",
+   "name": {
+    "pt": "Escada de manutenção",
+    "en": "Maintenance stair"
+   },
+   "group": "interior.industry",
+   "place": "floor",
+   "path": "objects/objects/interior/stairs.json",
+   "picture": "objects/pictures/stairs.png"
+  },
+  {
+   "id": "stairwell",
+   "name": {
+    "pt": "Caixa de escada",
+    "en": "Stairwell"
+   },
+   "group": "interior.industry",
+   "place": "floor",
+   "path": "objects/objects/interior/stairwell.json",
+   "picture": "objects/pictures/stairwell.png"
+  },
+  {
+   "id": "tool_cabinet",
+   "name": {
+    "pt": "Armário de ferramentas",
+    "en": "Tool cabinet"
+   },
+   "group": "interior.industry",
+   "place": "floor",
+   "path": "objects/objects/interior/tool_cabinet.json",
+   "picture": "objects/pictures/tool_cabinet.png"
+  },
+  {
+   "id": "tool_wall",
+   "name": {
+    "pt": "Painel de ferramentas",
+    "en": "Tool panel"
+   },
+   "group": "interior.industry",
+   "place": "floor",
+   "path": "objects/objects/interior/tool_wall.json",
+   "picture": "objects/pictures/tool_wall.png"
+  },
+  {
+   "id": "tyre_stack",
+   "name": {
+    "pt": "Pilha de pneus",
+    "en": "Tyre stack"
+   },
+   "group": "interior.industry",
+   "place": "floor",
+   "path": "objects/objects/interior/tyre_stack.json",
+   "picture": "objects/pictures/tyre_stack.png"
+  },
+  {
+   "id": "welding_station",
+   "name": {
+    "pt": "Estação de solda",
+    "en": "Welding station"
+   },
+   "group": "interior.industry",
+   "place": "floor",
+   "path": "objects/objects/interior/welding_station.json",
+   "picture": "objects/pictures/welding_station.png"
+  },
+  {
+   "id": "workbench",
+   "name": {
+    "pt": "Bancada de oficina",
+    "en": "Workbench"
+   },
+   "group": "interior.industry",
+   "place": "floor",
+   "path": "objects/objects/interior/workbench.json",
+   "picture": "objects/pictures/workbench.png"
+  },
+  {
+   "id": "baggage_carousel",
+   "name": {
+    "pt": "Esteira de bagagem",
+    "en": "Baggage carousel"
+   },
+   "group": "interior.security_transit",
+   "place": "floor",
+   "path": "objects/objects/interior/baggage_carousel.json",
+   "picture": "objects/pictures/baggage_carousel.png"
+  },
+  {
+   "id": "bars",
+   "name": {
+    "pt": "Grade de cela",
+    "en": "Cell bars"
+   },
+   "group": "interior.security_transit",
+   "place": "floor",
+   "path": "objects/objects/interior/bars.json",
+   "picture": "objects/pictures/bars.png"
+  },
+  {
+   "id": "cell_bed",
+   "name": {
+    "pt": "Cama de cela",
+    "en": "Cell bed"
+   },
+   "group": "interior.security_transit",
+   "place": "floor",
+   "path": "objects/objects/interior/cell_bed.json",
+   "picture": "objects/pictures/cell_bed.png"
+  },
+  {
+   "id": "cell_toilet",
+   "name": {
+    "pt": "Vaso de cela",
+    "en": "Cell toilet"
+   },
+   "group": "interior.security_transit",
+   "place": "floor",
+   "path": "objects/objects/interior/cell_toilet.json",
+   "picture": "objects/pictures/cell_toilet.png"
+  },
+  {
+   "id": "checkin_desk",
+   "name": {
+    "pt": "Balcão de check-in",
+    "en": "Check-in desk"
+   },
+   "group": "interior.security_transit",
+   "place": "floor",
+   "path": "objects/objects/interior/checkin_desk.json",
+   "picture": "objects/pictures/checkin_desk.png"
+  },
+  {
+   "id": "departures_board",
+   "name": {
+    "pt": "Painel de partidas",
+    "en": "Departures board"
+   },
+   "group": "interior.security_transit",
+   "place": "floor",
+   "path": "objects/objects/interior/departures_board.json",
+   "picture": "objects/pictures/departures_board.png"
+  },
+  {
+   "id": "evidence_shelf",
+   "name": {
+    "pt": "Estante de provas",
+    "en": "Evidence shelving"
+   },
+   "group": "interior.security_transit",
+   "place": "floor",
+   "path": "objects/objects/interior/evidence_shelf.json",
+   "picture": "objects/pictures/evidence_shelf.png"
+  },
+  {
+   "id": "fire_pole",
+   "name": {
+    "pt": "Mastro de bombeiros",
+    "en": "Fire pole"
+   },
+   "group": "interior.security_transit",
+   "place": "floor",
+   "path": "objects/objects/interior/fire_pole.json",
+   "picture": "objects/pictures/fire_pole.png"
+  },
+  {
+   "id": "gear_rack",
+   "name": {
+    "pt": "Cabideiro de equipamentos",
+    "en": "Turnout gear rack"
+   },
+   "group": "interior.security_transit",
+   "place": "floor",
+   "path": "objects/objects/interior/gear_rack.json",
+   "picture": "objects/pictures/gear_rack.png"
+  },
+  {
+   "id": "judge_bench",
+   "name": {
+    "pt": "Mesa do juiz",
+    "en": "Judge's bench"
+   },
+   "group": "interior.security_transit",
+   "place": "floor",
+   "path": "objects/objects/interior/judge_bench.json",
+   "picture": "objects/pictures/judge_bench.png"
+  },
+  {
+   "id": "jury_box",
+   "name": {
+    "pt": "Tribuna de jurados",
+    "en": "Jury box"
+   },
+   "group": "interior.security_transit",
+   "place": "floor",
+   "path": "objects/objects/interior/jury_box.json",
+   "picture": "objects/pictures/jury_box.png"
+  },
+  {
+   "id": "metal_detector",
+   "name": {
+    "pt": "Detector de metais",
+    "en": "Metal detector"
+   },
+   "group": "interior.security_transit",
+   "place": "floor",
+   "path": "objects/objects/interior/metal_detector.json",
+   "picture": "objects/pictures/metal_detector.png"
+  },
+  {
+   "id": "platform_bench",
+   "name": {
+    "pt": "Banco de plataforma",
+    "en": "Platform bench"
+   },
+   "group": "interior.security_transit",
+   "place": "floor",
+   "path": "objects/objects/interior/platform_bench.json",
+   "picture": "objects/pictures/platform_bench.png"
+  },
+  {
+   "id": "ticket_machine",
+   "name": {
+    "pt": "Máquina de bilhetes",
+    "en": "Ticket machine"
+   },
+   "group": "interior.security_transit",
+   "place": "floor",
+   "path": "objects/objects/interior/ticket_machine.json",
+   "picture": "objects/pictures/ticket_machine.png"
+  },
+  {
+   "id": "visit_booth",
+   "name": {
+    "pt": "Cabine de visita",
+    "en": "Visiting booth"
+   },
+   "group": "interior.security_transit",
+   "place": "floor",
+   "path": "objects/objects/interior/visit_booth.json",
+   "picture": "objects/pictures/visit_booth.png"
+  },
+  {
+   "id": "witness_stand",
+   "name": {
+    "pt": "Púlpito de testemunha",
+    "en": "Witness stand"
+   },
+   "group": "interior.security_transit",
+   "place": "floor",
+   "path": "objects/objects/interior/witness_stand.json",
+   "picture": "objects/pictures/witness_stand.png"
+  },
+  {
+   "id": "xray_belt",
+   "name": {
+    "pt": "Esteira de raio X",
+    "en": "X-ray belt"
+   },
+   "group": "interior.security_transit",
+   "place": "floor",
+   "path": "objects/objects/interior/xray_belt.json",
+   "picture": "objects/pictures/xray_belt.png"
   },
   {
    "id": "ad_column",
@@ -6222,6 +8730,325 @@
    "picture": "objects/pictures/turnstile_line.png"
   },
   {
+   "id": "buffer_stop",
+   "name": {
+    "pt": "Fim de linha",
+    "en": "Buffer stop"
+   },
+   "group": "city.rail",
+   "place": "ground",
+   "path": "objects/objects/city/buffer_stop.json",
+   "picture": "objects/pictures/buffer_stop.png"
+  },
+  {
+   "id": "cable_car_tower",
+   "name": {
+    "pt": "Torre de teleférico",
+    "en": "Cable car tower"
+   },
+   "group": "city.rail",
+   "place": "ground",
+   "path": "objects/objects/city/cable_car_tower.json",
+   "picture": "objects/pictures/cable_car_tower.png"
+  },
+  {
+   "id": "catenary_pole",
+   "name": {
+    "pt": "Poste de catenária",
+    "en": "Catenary pole"
+   },
+   "group": "city.rail",
+   "place": "ground",
+   "path": "objects/objects/city/catenary_pole.json",
+   "picture": "objects/pictures/catenary_pole.png"
+  },
+  {
+   "id": "catenary_wire",
+   "name": {
+    "pt": "Rede aérea",
+    "en": "Overhead line"
+   },
+   "group": "city.rail",
+   "place": "run",
+   "path": "objects/objects/city/catenary_wire.json",
+   "picture": "objects/pictures/catenary_wire.png"
+  },
+  {
+   "id": "crossing_diamond",
+   "name": {
+    "pt": "Cruzamento de trilhos",
+    "en": "Diamond crossing"
+   },
+   "group": "city.rail",
+   "place": "ground",
+   "path": "objects/objects/city/crossing_diamond.json",
+   "picture": "objects/pictures/crossing_diamond.png"
+  },
+  {
+   "id": "level_crossing",
+   "name": {
+    "pt": "Passagem de nível",
+    "en": "Level crossing"
+   },
+   "group": "city.rail",
+   "place": "ground",
+   "path": "objects/objects/city/level_crossing.json",
+   "picture": "objects/pictures/level_crossing.png"
+  },
+  {
+   "id": "monorail_beam",
+   "name": {
+    "pt": "Viga de monotrilho",
+    "en": "Monorail beam"
+   },
+   "group": "city.rail",
+   "place": "run",
+   "path": "objects/objects/city/monorail_beam.json",
+   "picture": "objects/pictures/monorail_beam.png"
+  },
+  {
+   "id": "rail_signal",
+   "name": {
+    "pt": "Sinal de trem",
+    "en": "Railway signal"
+   },
+   "group": "city.rail",
+   "place": "ground",
+   "path": "objects/objects/city/rail_signal.json",
+   "picture": "objects/pictures/rail_signal.png"
+  },
+  {
+   "id": "signal_cabinet",
+   "name": {
+    "pt": "Armário de sinalização",
+    "en": "Signalling cabinet"
+   },
+   "group": "city.rail",
+   "place": "ground",
+   "path": "objects/objects/city/signal_cabinet.json",
+   "picture": "objects/pictures/signal_cabinet.png"
+  },
+  {
+   "id": "sleeper",
+   "name": {
+    "pt": "Dormente",
+    "en": "Sleepers"
+   },
+   "group": "city.rail",
+   "place": "run",
+   "path": "objects/objects/city/sleeper.json",
+   "picture": "objects/pictures/sleeper.png"
+  },
+  {
+   "id": "switch_track",
+   "name": {
+    "pt": "Desvio",
+    "en": "Turnout"
+   },
+   "group": "city.rail",
+   "place": "ground",
+   "path": "objects/objects/city/switch_track.json",
+   "picture": "objects/pictures/switch_track.png"
+  },
+  {
+   "id": "third_rail",
+   "name": {
+    "pt": "Terceiro trilho",
+    "en": "Third rail"
+   },
+   "group": "city.rail",
+   "place": "run",
+   "path": "objects/objects/city/third_rail.json",
+   "picture": "objects/pictures/third_rail.png"
+  },
+  {
+   "id": "track",
+   "name": {
+    "pt": "Trilho",
+    "en": "Track"
+   },
+   "group": "city.rail",
+   "place": "run",
+   "path": "objects/objects/city/track.json",
+   "picture": "objects/pictures/track.png"
+  },
+  {
+   "id": "track_double",
+   "name": {
+    "pt": "Trilho duplo",
+    "en": "Double track"
+   },
+   "group": "city.rail",
+   "place": "run",
+   "path": "objects/objects/city/track_double.json",
+   "picture": "objects/pictures/track_double.png"
+  },
+  {
+   "id": "track_paved",
+   "name": {
+    "pt": "Trilho em rua",
+    "en": "Street track"
+   },
+   "group": "city.rail",
+   "place": "run",
+   "path": "objects/objects/city/track_paved.json",
+   "picture": "objects/pictures/track_paved.png"
+  },
+  {
+   "id": "bridge_abutment",
+   "name": {
+    "pt": "Encontro de ponte",
+    "en": "Bridge abutment"
+   },
+   "group": "city.bridges",
+   "place": "ground",
+   "path": "objects/objects/city/bridge_abutment.json",
+   "picture": "objects/pictures/bridge_abutment.png"
+  },
+  {
+   "id": "bridge_arch",
+   "name": {
+    "pt": "Ponte em arco",
+    "en": "Arch bridge"
+   },
+   "group": "city.bridges",
+   "place": "ground",
+   "path": "objects/objects/city/bridge_arch.json",
+   "picture": "objects/pictures/bridge_arch.png"
+  },
+  {
+   "id": "bridge_beam",
+   "name": {
+    "pt": "Ponte em viga",
+    "en": "Beam bridge"
+   },
+   "group": "city.bridges",
+   "place": "run",
+   "path": "objects/objects/city/bridge_beam.json",
+   "picture": "objects/pictures/bridge_beam.png"
+  },
+  {
+   "id": "bridge_cable",
+   "name": {
+    "pt": "Ponte estaiada",
+    "en": "Cable-stayed bridge"
+   },
+   "group": "city.bridges",
+   "place": "ground",
+   "path": "objects/objects/city/bridge_cable.json",
+   "picture": "objects/pictures/bridge_cable.png"
+  },
+  {
+   "id": "bridge_deck",
+   "name": {
+    "pt": "Tabuleiro",
+    "en": "Bridge deck"
+   },
+   "group": "city.bridges",
+   "place": "run",
+   "path": "objects/objects/city/bridge_deck.json",
+   "picture": "objects/pictures/bridge_deck.png"
+  },
+  {
+   "id": "bridge_parapet",
+   "name": {
+    "pt": "Guarda-roda",
+    "en": "Bridge parapet"
+   },
+   "group": "city.bridges",
+   "place": "run",
+   "path": "objects/objects/city/bridge_parapet.json",
+   "picture": "objects/pictures/bridge_parapet.png"
+  },
+  {
+   "id": "bridge_pier",
+   "name": {
+    "pt": "Pilar de ponte",
+    "en": "Bridge pier"
+   },
+   "group": "city.bridges",
+   "place": "ground",
+   "path": "objects/objects/city/bridge_pier.json",
+   "picture": "objects/pictures/bridge_pier.png"
+  },
+  {
+   "id": "bridge_suspension",
+   "name": {
+    "pt": "Ponte pênsil",
+    "en": "Suspension bridge"
+   },
+   "group": "city.bridges",
+   "place": "ground",
+   "path": "objects/objects/city/bridge_suspension.json",
+   "picture": "objects/pictures/bridge_suspension.png"
+  },
+  {
+   "id": "bridge_truss",
+   "name": {
+    "pt": "Ponte treliçada",
+    "en": "Truss bridge"
+   },
+   "group": "city.bridges",
+   "place": "ground",
+   "path": "objects/objects/city/bridge_truss.json",
+   "picture": "objects/pictures/bridge_truss.png"
+  },
+  {
+   "id": "culvert",
+   "name": {
+    "pt": "Bueiro",
+    "en": "Culvert"
+   },
+   "group": "city.bridges",
+   "place": "run",
+   "path": "objects/objects/city/culvert.json",
+   "picture": "objects/pictures/culvert.png"
+  },
+  {
+   "id": "expansion_joint",
+   "name": {
+    "pt": "Junta de dilatação",
+    "en": "Expansion joint"
+   },
+   "group": "city.bridges",
+   "place": "run",
+   "path": "objects/objects/city/expansion_joint.json",
+   "picture": "objects/pictures/expansion_joint.png"
+  },
+  {
+   "id": "pedestrian_bridge",
+   "name": {
+    "pt": "Passarela de pedestres",
+    "en": "Footbridge"
+   },
+   "group": "city.bridges",
+   "place": "ground",
+   "path": "objects/objects/city/pedestrian_bridge.json",
+   "picture": "objects/pictures/pedestrian_bridge.png"
+  },
+  {
+   "id": "tunnel_lining",
+   "name": {
+    "pt": "Revestimento de túnel",
+    "en": "Tunnel lining"
+   },
+   "group": "city.bridges",
+   "place": "run",
+   "path": "objects/objects/city/tunnel_lining.json",
+   "picture": "objects/pictures/tunnel_lining.png"
+  },
+  {
+   "id": "tunnel_portal",
+   "name": {
+    "pt": "Boca de túnel",
+    "en": "Tunnel portal"
+   },
+   "group": "city.bridges",
+   "place": "ground",
+   "path": "objects/objects/city/tunnel_portal.json",
+   "picture": "objects/pictures/tunnel_portal.png"
+  },
+  {
    "id": "amphitheatre",
    "name": {
     "pt": "Anfiteatro",
@@ -6473,6 +9300,1216 @@
    "place": "ground",
    "path": "objects/objects/city/zip_line.json",
    "picture": "objects/pictures/zip_line.png"
+  },
+  {
+   "id": "ball_fence",
+   "name": {
+    "pt": "Alambrado de quadra",
+    "en": "Court fence"
+   },
+   "group": "city.sport",
+   "place": "ground",
+   "path": "objects/objects/city/ball_fence.json",
+   "picture": "objects/pictures/ball_fence.png"
+  },
+  {
+   "id": "basketball_hoop",
+   "name": {
+    "pt": "Tabela de basquete",
+    "en": "Basketball hoop"
+   },
+   "group": "city.sport",
+   "place": "ground",
+   "path": "objects/objects/city/basketball_hoop.json",
+   "picture": "objects/pictures/basketball_hoop.png"
+  },
+  {
+   "id": "beach_court",
+   "name": {
+    "pt": "Quadra de areia",
+    "en": "Sand court"
+   },
+   "group": "city.sport",
+   "place": "ground",
+   "path": "objects/objects/city/beach_court.json",
+   "picture": "objects/pictures/beach_court.png"
+  },
+  {
+   "id": "bleachers",
+   "name": {
+    "pt": "Arquibancada externa",
+    "en": "Bleachers"
+   },
+   "group": "city.sport",
+   "place": "ground",
+   "path": "objects/objects/city/bleachers.json",
+   "picture": "objects/pictures/bleachers.png"
+  },
+  {
+   "id": "diving_board",
+   "name": {
+    "pt": "Trampolim",
+    "en": "Diving board"
+   },
+   "group": "city.sport",
+   "place": "ground",
+   "path": "objects/objects/city/diving_board.json",
+   "picture": "objects/pictures/diving_board.png"
+  },
+  {
+   "id": "dugout",
+   "name": {
+    "pt": "Banco de reservas",
+    "en": "Dugout"
+   },
+   "group": "city.sport",
+   "place": "ground",
+   "path": "objects/objects/city/dugout.json",
+   "picture": "objects/pictures/dugout.png"
+  },
+  {
+   "id": "floodlight_mast",
+   "name": {
+    "pt": "Torre de refletores",
+    "en": "Floodlight mast"
+   },
+   "group": "city.sport",
+   "place": "ground",
+   "path": "objects/objects/city/floodlight_mast.json",
+   "picture": "objects/pictures/floodlight_mast.png"
+  },
+  {
+   "id": "football_goal",
+   "name": {
+    "pt": "Gol",
+    "en": "Football goal"
+   },
+   "group": "city.sport",
+   "place": "ground",
+   "path": "objects/objects/city/football_goal.json",
+   "picture": "objects/pictures/football_goal.png"
+  },
+  {
+   "id": "football_pitch",
+   "name": {
+    "pt": "Campo de futebol",
+    "en": "Football pitch"
+   },
+   "group": "city.sport",
+   "place": "ground",
+   "path": "objects/objects/city/football_pitch.json",
+   "picture": "objects/pictures/football_pitch.png"
+  },
+  {
+   "id": "futsal_court",
+   "name": {
+    "pt": "Quadra poliesportiva",
+    "en": "Multi-sport court"
+   },
+   "group": "city.sport",
+   "place": "ground",
+   "path": "objects/objects/city/futsal_court.json",
+   "picture": "objects/pictures/futsal_court.png"
+  },
+  {
+   "id": "running_track",
+   "name": {
+    "pt": "Pista de atletismo",
+    "en": "Running track"
+   },
+   "group": "city.sport",
+   "place": "ground",
+   "path": "objects/objects/city/running_track.json",
+   "picture": "objects/pictures/running_track.png"
+  },
+  {
+   "id": "starting_block",
+   "name": {
+    "pt": "Bloco de saída",
+    "en": "Starting block"
+   },
+   "group": "city.sport",
+   "place": "ground",
+   "path": "objects/objects/city/starting_block.json",
+   "picture": "objects/pictures/starting_block.png"
+  },
+  {
+   "id": "tennis_court",
+   "name": {
+    "pt": "Quadra de tênis",
+    "en": "Tennis court"
+   },
+   "group": "city.sport",
+   "place": "ground",
+   "path": "objects/objects/city/tennis_court.json",
+   "picture": "objects/pictures/tennis_court.png"
+  },
+  {
+   "id": "volleyball_net",
+   "name": {
+    "pt": "Rede de vôlei",
+    "en": "Volleyball net"
+   },
+   "group": "city.sport",
+   "place": "ground",
+   "path": "objects/objects/city/volleyball_net.json",
+   "picture": "objects/pictures/volleyball_net.png"
+  },
+  {
+   "id": "aeration_tank",
+   "name": {
+    "pt": "Tanque de aeração",
+    "en": "Aeration tank"
+   },
+   "group": "city.water",
+   "place": "ground",
+   "path": "objects/objects/city/aeration_tank.json",
+   "picture": "objects/pictures/aeration_tank.png"
+  },
+  {
+   "id": "chlorinator",
+   "name": {
+    "pt": "Clorador",
+    "en": "Chlorination shelter"
+   },
+   "group": "city.water",
+   "place": "ground",
+   "path": "objects/objects/city/chlorinator.json",
+   "picture": "objects/pictures/chlorinator.png"
+  },
+  {
+   "id": "cistern",
+   "name": {
+    "pt": "Cisterna",
+    "en": "Rainwater cistern"
+   },
+   "group": "city.water",
+   "place": "ground",
+   "path": "objects/objects/city/cistern.json",
+   "picture": "objects/pictures/cistern.png"
+  },
+  {
+   "id": "clarifier",
+   "name": {
+    "pt": "Clarificador",
+    "en": "Clarifier"
+   },
+   "group": "city.water",
+   "place": "ground",
+   "path": "objects/objects/city/clarifier.json",
+   "picture": "objects/pictures/clarifier.png"
+  },
+  {
+   "id": "dam_gate",
+   "name": {
+    "pt": "Comporta",
+    "en": "Sluice gates"
+   },
+   "group": "city.water",
+   "place": "ground",
+   "path": "objects/objects/city/dam_gate.json",
+   "picture": "objects/pictures/dam_gate.png"
+  },
+  {
+   "id": "digester",
+   "name": {
+    "pt": "Biodigestor",
+    "en": "Biogas digester"
+   },
+   "group": "city.water",
+   "place": "ground",
+   "path": "objects/objects/city/digester.json",
+   "picture": "objects/pictures/digester.png"
+  },
+  {
+   "id": "drainage_channel",
+   "name": {
+    "pt": "Canal de drenagem",
+    "en": "Drainage channel"
+   },
+   "group": "city.water",
+   "place": "ground",
+   "path": "objects/objects/city/drainage_channel.json",
+   "picture": "objects/pictures/drainage_channel.png"
+  },
+  {
+   "id": "elevated_tank",
+   "name": {
+    "pt": "Reservatório elevado",
+    "en": "Elevated tank"
+   },
+   "group": "city.water",
+   "place": "ground",
+   "path": "objects/objects/city/elevated_tank.json",
+   "picture": "objects/pictures/elevated_tank.png"
+  },
+  {
+   "id": "filter_bed",
+   "name": {
+    "pt": "Filtro de areia",
+    "en": "Sand filter"
+   },
+   "group": "city.water",
+   "place": "ground",
+   "path": "objects/objects/city/filter_bed.json",
+   "picture": "objects/pictures/filter_bed.png"
+  },
+  {
+   "id": "flow_meter",
+   "name": {
+    "pt": "Medidor de vazão",
+    "en": "Flow meter"
+   },
+   "group": "city.water",
+   "place": "ground",
+   "path": "objects/objects/city/flow_meter.json",
+   "picture": "objects/pictures/flow_meter.png"
+  },
+  {
+   "id": "gauge",
+   "name": {
+    "pt": "Manômetro",
+    "en": "Pressure gauge"
+   },
+   "group": "city.water",
+   "place": "ground",
+   "path": "objects/objects/city/gauge.json",
+   "picture": "objects/pictures/gauge.png"
+  },
+  {
+   "id": "grit_screen",
+   "name": {
+    "pt": "Gradeamento",
+    "en": "Mechanical bar screen"
+   },
+   "group": "city.water",
+   "place": "ground",
+   "path": "objects/objects/city/grit_screen.json",
+   "picture": "objects/pictures/grit_screen.png"
+  },
+  {
+   "id": "outfall",
+   "name": {
+    "pt": "Emissário",
+    "en": "Outfall"
+   },
+   "group": "city.water",
+   "place": "ground",
+   "path": "objects/objects/city/outfall.json",
+   "picture": "objects/pictures/outfall.png"
+  },
+  {
+   "id": "pipe_segment",
+   "name": {
+    "pt": "Adutora",
+    "en": "Water main"
+   },
+   "group": "city.water",
+   "place": "ground",
+   "path": "objects/objects/city/pipe_segment.json",
+   "picture": "objects/pictures/pipe_segment.png"
+  },
+  {
+   "id": "pump",
+   "name": {
+    "pt": "Bomba",
+    "en": "Pump set"
+   },
+   "group": "city.water",
+   "place": "ground",
+   "path": "objects/objects/city/pump.json",
+   "picture": "objects/pictures/pump.png"
+  },
+  {
+   "id": "pump_house",
+   "name": {
+    "pt": "Casa de bombas",
+    "en": "Pump house"
+   },
+   "group": "city.water",
+   "place": "ground",
+   "path": "objects/objects/city/pump_house.json",
+   "picture": "objects/pictures/pump_house.png"
+  },
+  {
+   "id": "rain_garden",
+   "name": {
+    "pt": "Jardim de chuva",
+    "en": "Rain garden"
+   },
+   "group": "city.water",
+   "place": "ground",
+   "path": "objects/objects/city/rain_garden.json",
+   "picture": "objects/pictures/rain_garden.png"
+  },
+  {
+   "id": "reservoir",
+   "name": {
+    "pt": "Reservatório",
+    "en": "Water reservoir"
+   },
+   "group": "city.water",
+   "place": "ground",
+   "path": "objects/objects/city/reservoir.json",
+   "picture": "objects/pictures/reservoir.png"
+  },
+  {
+   "id": "settling_tank",
+   "name": {
+    "pt": "Decantador",
+    "en": "Settling tank"
+   },
+   "group": "city.water",
+   "place": "ground",
+   "path": "objects/objects/city/settling_tank.json",
+   "picture": "objects/pictures/settling_tank.png"
+  },
+  {
+   "id": "sewage_lift",
+   "name": {
+    "pt": "Elevatória de esgoto",
+    "en": "Sewage pumping station"
+   },
+   "group": "city.water",
+   "place": "ground",
+   "path": "objects/objects/city/sewage_lift.json",
+   "picture": "objects/pictures/sewage_lift.png"
+  },
+  {
+   "id": "treatment_lagoon",
+   "name": {
+    "pt": "Lagoa de tratamento",
+    "en": "Treatment lagoon"
+   },
+   "group": "city.water",
+   "place": "ground",
+   "path": "objects/objects/city/treatment_lagoon.json",
+   "picture": "objects/pictures/treatment_lagoon.png"
+  },
+  {
+   "id": "valve",
+   "name": {
+    "pt": "Válvula",
+    "en": "Valve"
+   },
+   "group": "city.water",
+   "place": "ground",
+   "path": "objects/objects/city/valve.json",
+   "picture": "objects/pictures/valve.png"
+  },
+  {
+   "id": "water_intake",
+   "name": {
+    "pt": "Tomada d'água",
+    "en": "River intake"
+   },
+   "group": "city.water",
+   "place": "ground",
+   "path": "objects/objects/city/water_intake.json",
+   "picture": "objects/pictures/water_intake.png"
+  },
+  {
+   "id": "well",
+   "name": {
+    "pt": "Poço",
+    "en": "Well"
+   },
+   "group": "city.water",
+   "place": "ground",
+   "path": "objects/objects/city/well.json",
+   "picture": "objects/pictures/well.png"
+  },
+  {
+   "id": "battery_bank",
+   "name": {
+    "pt": "Banco de baterias",
+    "en": "Battery bank"
+   },
+   "group": "city.power",
+   "place": "ground",
+   "path": "objects/objects/city/battery_bank.json",
+   "picture": "objects/pictures/battery_bank.png"
+  },
+  {
+   "id": "busbar",
+   "name": {
+    "pt": "Barramento",
+    "en": "Substation busbar"
+   },
+   "group": "city.power",
+   "place": "ground",
+   "path": "objects/objects/city/busbar.json",
+   "picture": "objects/pictures/busbar.png"
+  },
+  {
+   "id": "coal_conveyor",
+   "name": {
+    "pt": "Esteira de carvão",
+    "en": "Coal conveyor"
+   },
+   "group": "city.power",
+   "place": "ground",
+   "path": "objects/objects/city/coal_conveyor.json",
+   "picture": "objects/pictures/coal_conveyor.png"
+  },
+  {
+   "id": "control_cabinet",
+   "name": {
+    "pt": "Armário de comando",
+    "en": "Control cabinet"
+   },
+   "group": "city.power",
+   "place": "ground",
+   "path": "objects/objects/city/control_cabinet.json",
+   "picture": "objects/pictures/control_cabinet.png"
+  },
+  {
+   "id": "cooling_tower_large",
+   "name": {
+    "pt": "Torre de resfriamento",
+    "en": "Cooling tower"
+   },
+   "group": "city.power",
+   "place": "ground",
+   "path": "objects/objects/city/cooling_tower_large.json",
+   "picture": "objects/pictures/cooling_tower_large.png"
+  },
+  {
+   "id": "fuel_tank",
+   "name": {
+    "pt": "Tanque de combustível",
+    "en": "Fuel storage tank"
+   },
+   "group": "city.power",
+   "place": "ground",
+   "path": "objects/objects/city/fuel_tank.json",
+   "picture": "objects/pictures/fuel_tank.png"
+  },
+  {
+   "id": "gas_holder",
+   "name": {
+    "pt": "Gasômetro",
+    "en": "Gas holder"
+   },
+   "group": "city.power",
+   "place": "ground",
+   "path": "objects/objects/city/gas_holder.json",
+   "picture": "objects/pictures/gas_holder.png"
+  },
+  {
+   "id": "hydro_gate",
+   "name": {
+    "pt": "Comporta de usina",
+    "en": "Spillway gates"
+   },
+   "group": "city.power",
+   "place": "ground",
+   "path": "objects/objects/city/hydro_gate.json",
+   "picture": "objects/pictures/hydro_gate.png"
+  },
+  {
+   "id": "insulator_stack",
+   "name": {
+    "pt": "Isolador",
+    "en": "Post insulator"
+   },
+   "group": "city.power",
+   "place": "ground",
+   "path": "objects/objects/city/insulator_stack.json",
+   "picture": "objects/pictures/insulator_stack.png"
+  },
+  {
+   "id": "pipeline",
+   "name": {
+    "pt": "Gasoduto",
+    "en": "Gas pipeline"
+   },
+   "group": "city.power",
+   "place": "ground",
+   "path": "objects/objects/city/pipeline.json",
+   "picture": "objects/pictures/pipeline.png"
+  },
+  {
+   "id": "power_line",
+   "name": {
+    "pt": "Linha de alta tensão",
+    "en": "Transmission line"
+   },
+   "group": "city.power",
+   "place": "ground",
+   "path": "objects/objects/city/power_line.json",
+   "picture": "objects/pictures/power_line.png"
+  },
+  {
+   "id": "pylon",
+   "name": {
+    "pt": "Torre de alta tensão",
+    "en": "Transmission tower"
+   },
+   "group": "city.power",
+   "place": "ground",
+   "path": "objects/objects/city/pylon.json",
+   "picture": "objects/pictures/pylon.png"
+  },
+  {
+   "id": "pylon_corner",
+   "name": {
+    "pt": "Torre de ângulo",
+    "en": "Angle tower"
+   },
+   "group": "city.power",
+   "place": "ground",
+   "path": "objects/objects/city/pylon_corner.json",
+   "picture": "objects/pictures/pylon_corner.png"
+  },
+  {
+   "id": "smokestack",
+   "name": {
+    "pt": "Chaminé de usina",
+    "en": "Power station chimney"
+   },
+   "group": "city.power",
+   "place": "ground",
+   "path": "objects/objects/city/smokestack.json",
+   "picture": "objects/pictures/smokestack.png"
+  },
+  {
+   "id": "solar_farm",
+   "name": {
+    "pt": "Usina solar",
+    "en": "Solar farm"
+   },
+   "group": "city.power",
+   "place": "ground",
+   "path": "objects/objects/city/solar_farm.json",
+   "picture": "objects/pictures/solar_farm.png"
+  },
+  {
+   "id": "solar_table",
+   "name": {
+    "pt": "Mesa solar",
+    "en": "Solar table"
+   },
+   "group": "city.power",
+   "place": "ground",
+   "path": "objects/objects/city/solar_table.json",
+   "picture": "objects/pictures/solar_table.png"
+  },
+  {
+   "id": "substation_transformer",
+   "name": {
+    "pt": "Transformador de subestação",
+    "en": "Power transformer"
+   },
+   "group": "city.power",
+   "place": "ground",
+   "path": "objects/objects/city/substation_transformer.json",
+   "picture": "objects/pictures/substation_transformer.png"
+  },
+  {
+   "id": "switchgear",
+   "name": {
+    "pt": "Disjuntor",
+    "en": "Circuit breaker"
+   },
+   "group": "city.power",
+   "place": "ground",
+   "path": "objects/objects/city/switchgear.json",
+   "picture": "objects/pictures/switchgear.png"
+  },
+  {
+   "id": "turbine_hall_unit",
+   "name": {
+    "pt": "Turbina a gás",
+    "en": "Gas turbine"
+   },
+   "group": "city.power",
+   "place": "ground",
+   "path": "objects/objects/city/turbine_hall_unit.json",
+   "picture": "objects/pictures/turbine_hall_unit.png"
+  },
+  {
+   "id": "wind_turbine",
+   "name": {
+    "pt": "Turbina eólica",
+    "en": "Wind turbine"
+   },
+   "group": "city.power",
+   "place": "ground",
+   "path": "objects/objects/city/wind_turbine.json",
+   "picture": "objects/pictures/wind_turbine.png"
+  },
+  {
+   "id": "bale_stack",
+   "name": {
+    "pt": "Fardos",
+    "en": "Bales"
+   },
+   "group": "city.waste",
+   "place": "ground",
+   "path": "objects/objects/city/bale_stack.json",
+   "picture": "objects/pictures/bale_stack.png"
+  },
+  {
+   "id": "baler",
+   "name": {
+    "pt": "Prensa de fardos",
+    "en": "Baling press"
+   },
+   "group": "city.waste",
+   "place": "ground",
+   "path": "objects/objects/city/baler.json",
+   "picture": "objects/pictures/baler.png"
+  },
+  {
+   "id": "compactor",
+   "name": {
+    "pt": "Compactador",
+    "en": "Waste compactor"
+   },
+   "group": "city.waste",
+   "place": "ground",
+   "path": "objects/objects/city/compactor.json",
+   "picture": "objects/pictures/compactor.png"
+  },
+  {
+   "id": "compost_row",
+   "name": {
+    "pt": "Leira de compostagem",
+    "en": "Compost windrow"
+   },
+   "group": "city.waste",
+   "place": "ground",
+   "path": "objects/objects/city/compost_row.json",
+   "picture": "objects/pictures/compost_row.png"
+  },
+  {
+   "id": "dumpster",
+   "name": {
+    "pt": "Caçamba",
+    "en": "Skip"
+   },
+   "group": "city.waste",
+   "place": "ground",
+   "path": "objects/objects/city/dumpster.json",
+   "picture": "objects/pictures/dumpster.png"
+  },
+  {
+   "id": "incinerator_unit",
+   "name": {
+    "pt": "Forno de incineração",
+    "en": "Waste incinerator"
+   },
+   "group": "city.waste",
+   "place": "ground",
+   "path": "objects/objects/city/incinerator_unit.json",
+   "picture": "objects/pictures/incinerator_unit.png"
+  },
+  {
+   "id": "landfill_vent",
+   "name": {
+    "pt": "Dreno de gás",
+    "en": "Landfill gas vent"
+   },
+   "group": "city.waste",
+   "place": "ground",
+   "path": "objects/objects/city/landfill_vent.json",
+   "picture": "objects/pictures/landfill_vent.png"
+  },
+  {
+   "id": "leachate_pond",
+   "name": {
+    "pt": "Lagoa de chorume",
+    "en": "Leachate lagoon"
+   },
+   "group": "city.waste",
+   "place": "ground",
+   "path": "objects/objects/city/leachate_pond.json",
+   "picture": "objects/pictures/leachate_pond.png"
+  },
+  {
+   "id": "recycling_station",
+   "name": {
+    "pt": "Ecoponto",
+    "en": "Recycling drop-off point"
+   },
+   "group": "city.waste",
+   "place": "ground",
+   "path": "objects/objects/city/recycling_station.json",
+   "picture": "objects/pictures/recycling_station.png"
+  },
+  {
+   "id": "sorting_line",
+   "name": {
+    "pt": "Linha de triagem",
+    "en": "Sorting line"
+   },
+   "group": "city.waste",
+   "place": "ground",
+   "path": "objects/objects/city/sorting_line.json",
+   "picture": "objects/pictures/sorting_line.png"
+  },
+  {
+   "id": "underground_bin",
+   "name": {
+    "pt": "Lixeira enterrada",
+    "en": "Underground bin"
+   },
+   "group": "city.waste",
+   "place": "ground",
+   "path": "objects/objects/city/underground_bin.json",
+   "picture": "objects/pictures/underground_bin.png"
+  },
+  {
+   "id": "waste_container",
+   "name": {
+    "pt": "Contêiner de lixo",
+    "en": "Wheeled container"
+   },
+   "group": "city.waste",
+   "place": "ground",
+   "path": "objects/objects/city/waste_container.json",
+   "picture": "objects/pictures/waste_container.png"
+  },
+  {
+   "id": "brick_pile",
+   "name": {
+    "pt": "Pilha de tijolos",
+    "en": "Brick pile"
+   },
+   "group": "city.works",
+   "place": "ground",
+   "path": "objects/objects/city/brick_pile.json",
+   "picture": "objects/pictures/brick_pile.png"
+  },
+  {
+   "id": "cement_bags",
+   "name": {
+    "pt": "Sacos de cimento",
+    "en": "Cement bags"
+   },
+   "group": "city.works",
+   "place": "ground",
+   "path": "objects/objects/city/cement_bags.json",
+   "picture": "objects/pictures/cement_bags.png"
+  },
+  {
+   "id": "concrete_mixer",
+   "name": {
+    "pt": "Betoneira",
+    "en": "Concrete mixer"
+   },
+   "group": "city.works",
+   "place": "ground",
+   "path": "objects/objects/city/concrete_mixer.json",
+   "picture": "objects/pictures/concrete_mixer.png"
+  },
+  {
+   "id": "debris_pile",
+   "name": {
+    "pt": "Entulho",
+    "en": "Rubble"
+   },
+   "group": "city.works",
+   "place": "ground",
+   "path": "objects/objects/city/debris_pile.json",
+   "picture": "objects/pictures/debris_pile.png"
+  },
+  {
+   "id": "formwork",
+   "name": {
+    "pt": "Fôrma",
+    "en": "Formwork"
+   },
+   "group": "city.works",
+   "place": "ground",
+   "path": "objects/objects/city/formwork.json",
+   "picture": "objects/pictures/formwork.png"
+  },
+  {
+   "id": "hoarding",
+   "name": {
+    "pt": "Tapume",
+    "en": "Hoarding"
+   },
+   "group": "city.works",
+   "place": "ground",
+   "path": "objects/objects/city/hoarding.json",
+   "picture": "objects/pictures/hoarding.png"
+  },
+  {
+   "id": "pipe_pile",
+   "name": {
+    "pt": "Pilha de tubos",
+    "en": "Pipe pile"
+   },
+   "group": "city.works",
+   "place": "ground",
+   "path": "objects/objects/city/pipe_pile.json",
+   "picture": "objects/pictures/pipe_pile.png"
+  },
+  {
+   "id": "portable_toilet",
+   "name": {
+    "pt": "Banheiro químico",
+    "en": "Portable toilet"
+   },
+   "group": "city.works",
+   "place": "ground",
+   "path": "objects/objects/city/portable_toilet.json",
+   "picture": "objects/pictures/portable_toilet.png"
+  },
+  {
+   "id": "rebar_pile",
+   "name": {
+    "pt": "Pilha de vergalhões",
+    "en": "Rebar pile"
+   },
+   "group": "city.works",
+   "place": "ground",
+   "path": "objects/objects/city/rebar_pile.json",
+   "picture": "objects/pictures/rebar_pile.png"
+  },
+  {
+   "id": "ruin_wall",
+   "name": {
+    "pt": "Ruína",
+    "en": "Ruined wall"
+   },
+   "group": "city.works",
+   "place": "ground",
+   "path": "objects/objects/city/ruin_wall.json",
+   "picture": "objects/pictures/ruin_wall.png"
+  },
+  {
+   "id": "sand_pile",
+   "name": {
+    "pt": "Monte de areia",
+    "en": "Sand pile"
+   },
+   "group": "city.works",
+   "place": "ground",
+   "path": "objects/objects/city/sand_pile.json",
+   "picture": "objects/pictures/sand_pile.png"
+  },
+  {
+   "id": "scaffold",
+   "name": {
+    "pt": "Andaime",
+    "en": "Scaffold"
+   },
+   "group": "city.works",
+   "place": "ground",
+   "path": "objects/objects/city/scaffold.json",
+   "picture": "objects/pictures/scaffold.png"
+  },
+  {
+   "id": "scaffold_net",
+   "name": {
+    "pt": "Tela de fachada",
+    "en": "Facade net"
+   },
+   "group": "city.works",
+   "place": "ground",
+   "path": "objects/objects/city/scaffold_net.json",
+   "picture": "objects/pictures/scaffold_net.png"
+  },
+  {
+   "id": "site_fence",
+   "name": {
+    "pt": "Cerca de obra",
+    "en": "Site fence"
+   },
+   "group": "city.works",
+   "place": "ground",
+   "path": "objects/objects/city/site_fence.json",
+   "picture": "objects/pictures/site_fence.png"
+  },
+  {
+   "id": "site_hut",
+   "name": {
+    "pt": "Barracão de obra",
+    "en": "Site hut"
+   },
+   "group": "city.works",
+   "place": "ground",
+   "path": "objects/objects/city/site_hut.json",
+   "picture": "objects/pictures/site_hut.png"
+  },
+  {
+   "id": "site_lift",
+   "name": {
+    "pt": "Elevador de obra",
+    "en": "Site lift"
+   },
+   "group": "city.works",
+   "place": "ground",
+   "path": "objects/objects/city/site_lift.json",
+   "picture": "objects/pictures/site_lift.png"
+  },
+  {
+   "id": "steel_plate",
+   "name": {
+    "pt": "Chapa de obra",
+    "en": "Road plate"
+   },
+   "group": "city.works",
+   "place": "ground",
+   "path": "objects/objects/city/steel_plate.json",
+   "picture": "objects/pictures/steel_plate.png"
+  },
+  {
+   "id": "tower_crane",
+   "name": {
+    "pt": "Grua de obra",
+    "en": "Tower crane"
+   },
+   "group": "city.works",
+   "place": "ground",
+   "path": "objects/objects/city/tower_crane.json",
+   "picture": "objects/pictures/tower_crane.png"
+  },
+  {
+   "id": "trench_shield",
+   "name": {
+    "pt": "Escoramento de vala",
+    "en": "Trench shield"
+   },
+   "group": "city.works",
+   "place": "ground",
+   "path": "objects/objects/city/trench_shield.json",
+   "picture": "objects/pictures/trench_shield.png"
+  },
+  {
+   "id": "work_light",
+   "name": {
+    "pt": "Refletor de obra",
+    "en": "Site light"
+   },
+   "group": "city.works",
+   "place": "ground",
+   "path": "objects/objects/city/work_light.json",
+   "picture": "objects/pictures/work_light.png"
+  },
+  {
+   "id": "breakwater",
+   "name": {
+    "pt": "Quebra-mar",
+    "en": "Breakwater"
+   },
+   "group": "city.waterfront",
+   "place": "run",
+   "path": "objects/objects/city/breakwater.json",
+   "picture": "objects/pictures/breakwater.png"
+  },
+  {
+   "id": "dock_wall",
+   "name": {
+    "pt": "Cais",
+    "en": "Quay wall"
+   },
+   "group": "city.waterfront",
+   "place": "run",
+   "path": "objects/objects/city/dock_wall.json",
+   "picture": "objects/pictures/dock_wall.png"
+  },
+  {
+   "id": "pier_wood",
+   "name": {
+    "pt": "Píer",
+    "en": "Timber pier"
+   },
+   "group": "city.waterfront",
+   "place": "run",
+   "path": "objects/objects/city/pier_wood.json",
+   "picture": "objects/pictures/pier_wood.png"
+  },
+  {
+   "id": "airport_sign",
+   "name": {
+    "pt": "Placa de pista",
+    "en": "Taxiway sign"
+   },
+   "group": "city.airport",
+   "place": "ground",
+   "path": "objects/objects/city/airport_sign.json",
+   "picture": "objects/pictures/airport_sign.png"
+  },
+  {
+   "id": "approach_lights",
+   "name": {
+    "pt": "Luzes de aproximação",
+    "en": "Approach light bar"
+   },
+   "group": "city.airport",
+   "place": "ground",
+   "path": "objects/objects/city/approach_lights.json",
+   "picture": "objects/pictures/approach_lights.png"
+  },
+  {
+   "id": "baggage_dolly_shelter",
+   "name": {
+    "pt": "Abrigo de bagagem",
+    "en": "Baggage shelter"
+   },
+   "group": "city.airport",
+   "place": "ground",
+   "path": "objects/objects/city/baggage_dolly_shelter.json",
+   "picture": "objects/pictures/baggage_dolly_shelter.png"
+  },
+  {
+   "id": "boarding_bridge",
+   "name": {
+    "pt": "Ponte de embarque",
+    "en": "Boarding bridge"
+   },
+   "group": "city.airport",
+   "place": "ground",
+   "path": "objects/objects/city/boarding_bridge.json",
+   "picture": "objects/pictures/boarding_bridge.png"
+  },
+  {
+   "id": "control_tower",
+   "name": {
+    "pt": "Torre de controle",
+    "en": "Control tower"
+   },
+   "group": "city.airport",
+   "place": "ground",
+   "path": "objects/objects/city/control_tower.json",
+   "picture": "objects/pictures/control_tower.png"
+  },
+  {
+   "id": "hangar",
+   "name": {
+    "pt": "Hangar",
+    "en": "Hangar"
+   },
+   "group": "city.airport",
+   "place": "ground",
+   "path": "objects/objects/city/hangar.json",
+   "picture": "objects/pictures/hangar.png"
+  },
+  {
+   "id": "ils_antenna",
+   "name": {
+    "pt": "Antena de pouso",
+    "en": "Landing system antenna"
+   },
+   "group": "city.airport",
+   "place": "ground",
+   "path": "objects/objects/city/ils_antenna.json",
+   "picture": "objects/pictures/ils_antenna.png"
+  },
+  {
+   "id": "jet_blast_fence",
+   "name": {
+    "pt": "Defletor de jato",
+    "en": "Jet blast deflector"
+   },
+   "group": "city.airport",
+   "place": "ground",
+   "path": "objects/objects/city/jet_blast_fence.json",
+   "picture": "objects/pictures/jet_blast_fence.png"
+  },
+  {
+   "id": "runway_light",
+   "name": {
+    "pt": "Luz de pista",
+    "en": "Runway edge light"
+   },
+   "group": "city.airport",
+   "place": "ground",
+   "path": "objects/objects/city/runway_light.json",
+   "picture": "objects/pictures/runway_light.png"
+  },
+  {
+   "id": "windsock",
+   "name": {
+    "pt": "Biruta",
+    "en": "Wind cone"
+   },
+   "group": "city.airport",
+   "place": "ground",
+   "path": "objects/objects/city/windsock.json",
+   "picture": "objects/pictures/windsock.png"
+  },
+  {
+   "id": "barn",
+   "name": {
+    "pt": "Celeiro",
+    "en": "Barn"
+   },
+   "group": "city.farm",
+   "place": "ground",
+   "path": "objects/objects/city/barn.json",
+   "picture": "objects/pictures/barn.png"
+  },
+  {
+   "id": "chicken_coop",
+   "name": {
+    "pt": "Galinheiro",
+    "en": "Henhouse"
+   },
+   "group": "city.farm",
+   "place": "ground",
+   "path": "objects/objects/city/chicken_coop.json",
+   "picture": "objects/pictures/chicken_coop.png"
+  },
+  {
+   "id": "farm_silo",
+   "name": {
+    "pt": "Silo de grãos",
+    "en": "Grain silo"
+   },
+   "group": "city.farm",
+   "place": "ground",
+   "path": "objects/objects/city/farm_silo.json",
+   "picture": "objects/pictures/farm_silo.png"
+  },
+  {
+   "id": "feeder",
+   "name": {
+    "pt": "Cocho",
+    "en": "Feeding trough"
+   },
+   "group": "city.farm",
+   "place": "ground",
+   "path": "objects/objects/city/feeder.json",
+   "picture": "objects/pictures/feeder.png"
+  },
+  {
+   "id": "hay_bale",
+   "name": {
+    "pt": "Fardo de feno",
+    "en": "Hay bales"
+   },
+   "group": "city.farm",
+   "place": "ground",
+   "path": "objects/objects/city/hay_bale.json",
+   "picture": "objects/pictures/hay_bale.png"
+  },
+  {
+   "id": "pigsty",
+   "name": {
+    "pt": "Chiqueiro",
+    "en": "Pigsty"
+   },
+   "group": "city.farm",
+   "place": "ground",
+   "path": "objects/objects/city/pigsty.json",
+   "picture": "objects/pictures/pigsty.png"
+  },
+  {
+   "id": "stable",
+   "name": {
+    "pt": "Estábulo",
+    "en": "Stable"
+   },
+   "group": "city.farm",
+   "place": "ground",
+   "path": "objects/objects/city/stable.json",
+   "picture": "objects/pictures/stable.png"
   },
   {
    "id": "bonsai",
@@ -7045,6 +11082,160 @@
    "place": "ground",
    "path": "objects/objects/nature/wildflowers.json",
    "picture": "objects/pictures/wildflowers.png"
+  },
+  {
+   "id": "boulder",
+   "name": {
+    "pt": "Matacão",
+    "en": "Boulder"
+   },
+   "group": "nature.ground",
+   "place": "ground",
+   "path": "objects/objects/nature/boulder.json",
+   "picture": "objects/pictures/boulder.png"
+  },
+  {
+   "id": "cliff_piece",
+   "name": {
+    "pt": "Penhasco",
+    "en": "Cliff"
+   },
+   "group": "nature.ground",
+   "place": "ground",
+   "path": "objects/objects/nature/cliff_piece.json",
+   "picture": "objects/pictures/cliff_piece.png"
+  },
+  {
+   "id": "driftwood",
+   "name": {
+    "pt": "Galho seco",
+    "en": "Driftwood"
+   },
+   "group": "nature.ground",
+   "place": "ground",
+   "path": "objects/objects/nature/driftwood.json",
+   "picture": "objects/pictures/driftwood.png"
+  },
+  {
+   "id": "dry_leaves",
+   "name": {
+    "pt": "Folhas secas",
+    "en": "Dry leaves"
+   },
+   "group": "nature.ground",
+   "place": "ground",
+   "path": "objects/objects/nature/dry_leaves.json",
+   "picture": "objects/pictures/dry_leaves.png"
+  },
+  {
+   "id": "gravel",
+   "name": {
+    "pt": "Cascalho",
+    "en": "Gravel"
+   },
+   "group": "nature.ground",
+   "place": "ground",
+   "path": "objects/objects/nature/gravel.json",
+   "picture": "objects/pictures/gravel.png"
+  },
+  {
+   "id": "pebbles",
+   "name": {
+    "pt": "Seixos",
+    "en": "Pebbles"
+   },
+   "group": "nature.ground",
+   "place": "ground",
+   "path": "objects/objects/nature/pebbles.json",
+   "picture": "objects/pictures/pebbles.png"
+  },
+  {
+   "id": "pond",
+   "name": {
+    "pt": "Laguinho",
+    "en": "Garden pond"
+   },
+   "group": "nature.ground",
+   "place": "ground",
+   "path": "objects/objects/nature/pond.json",
+   "picture": "objects/pictures/pond.png"
+  },
+  {
+   "id": "rock_wall",
+   "name": {
+    "pt": "Paredão de pedra",
+    "en": "Rock face"
+   },
+   "group": "nature.ground",
+   "place": "ground",
+   "path": "objects/objects/nature/rock_wall.json",
+   "picture": "objects/pictures/rock_wall.png"
+  },
+  {
+   "id": "rocks",
+   "name": {
+    "pt": "Pedras",
+    "en": "Rocks"
+   },
+   "group": "nature.ground",
+   "place": "ground",
+   "path": "objects/objects/nature/rocks.json",
+   "picture": "objects/pictures/rocks.png"
+  },
+  {
+   "id": "sand_dune",
+   "name": {
+    "pt": "Duna",
+    "en": "Sand dune"
+   },
+   "group": "nature.ground",
+   "place": "ground",
+   "path": "objects/objects/nature/sand_dune.json",
+   "picture": "objects/pictures/sand_dune.png"
+  },
+  {
+   "id": "stepping_stones",
+   "name": {
+    "pt": "Pedras de passagem",
+    "en": "Stepping stones"
+   },
+   "group": "nature.ground",
+   "place": "ground",
+   "path": "objects/objects/nature/stepping_stones.json",
+   "picture": "objects/pictures/stepping_stones.png"
+  },
+  {
+   "id": "stream_bed",
+   "name": {
+    "pt": "Leito de riacho",
+    "en": "Stream bed"
+   },
+   "group": "nature.ground",
+   "place": "ground",
+   "path": "objects/objects/nature/stream_bed.json",
+   "picture": "objects/pictures/stream_bed.png"
+  },
+  {
+   "id": "termite_mound",
+   "name": {
+    "pt": "Cupinzeiro",
+    "en": "Termite mound"
+   },
+   "group": "nature.ground",
+   "place": "ground",
+   "path": "objects/objects/nature/termite_mound.json",
+   "picture": "objects/pictures/termite_mound.png"
+  },
+  {
+   "id": "waterfall",
+   "name": {
+    "pt": "Cachoeira",
+    "en": "Waterfall"
+   },
+   "group": "nature.ground",
+   "place": "ground",
+   "path": "objects/objects/nature/waterfall.json",
+   "picture": "objects/pictures/waterfall.png"
   }
  ]
 }

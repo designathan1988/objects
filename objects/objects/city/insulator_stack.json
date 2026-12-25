@@ -1,0 +1,60 @@
+{
+ "id": "insulator_stack",
+ "name": {"pt": "Isolador", "en": "Post insulator"},
+ "group": "city.power",
+ "place": "ground",
+ "source": "Medidas usuais: isolador de pedestal de porcelana: gomos de 1 a 1,50 m com 25 a 36 cm de diâmetro, saias a cada 5 a 7 cm em dois tamanhos, 1,20 m em 138 kV e 2,30 m em 230 kV, anel anticorona de 40 a 80 cm, base de aço de 1 a 2,50 m sobre bloco de concreto",
+ "box": ["(many - 1) * gap + side", "h", "side"],
+ "fixed": "xz",
+ "over": 0.02,
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.6, "max": 8, "step": 0.001, "default": 3.4, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "size", "name": {"pt": "Diâmetro das saias", "en": "Shed diameter"}, "type": "length", "unit": "m", "min": 0.2, "max": 0.5, "step": 0.01, "default": 0.34},
+  {"id": "stand", "name": {"pt": "Altura da base", "en": "Stand height"}, "type": "length", "unit": "m", "min": 0, "max": 3, "step": 0.05, "default": 1.3},
+  {"id": "many", "name": {"pt": "Quantidade", "en": "How many"}, "type": "count", "unit": "count", "min": 1, "max": 6, "step": 1, "default": 1},
+  {"id": "gap", "name": {"pt": "Distância entre eles", "en": "Spacing"}, "type": "length", "unit": "m", "min": 0.9, "max": 4, "step": 0.05, "default": 1.6, "when": "many > 1"},
+  {"id": "corona", "name": {"pt": "Anel anticorona", "en": "Grading ring"}, "type": "switch", "default": true},
+  {"id": "wire", "name": {"pt": "Conector com cabo", "en": "Clamp with its cable"}, "type": "switch", "default": true},
+  {"id": "skin", "name": {"pt": "Isoladores", "en": "Insulators"}, "type": "material", "kinds": ["ceramic", "glass"], "default": "ceramic_brown"},
+  {"id": "metal", "name": {"pt": "Base", "en": "Stand"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised"}
+ ],
+ "let": [
+  {"id": "side", "is": "max(0.62, size * 1.95)"},
+  {"id": "ws", "is": "size * 0.4"},
+  {"id": "st", "is": "min(stand, h - 1.5)"},
+  {"id": "yi", "is": "0.3 + (st > 0.25 ? st : 0)"},
+  {"id": "ns", "is": "max(1, round((h - 0.12 - yi) / 1.25))"},
+  {"id": "hs", "is": "(h - 0.12 - yi) / ns"},
+  {"id": "nh", "is": "clamp(round((hs - 0.18) / 0.065), 5, floor(min(18, 180 / (many * ns))))"},
+  {"id": "nl", "is": "max(1, min(4, round(st / 0.5)))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["side", 0.3, "side"], "at": ["(i - (many - 1) / 2) * gap", 0, 0], "count": "many", "round": 0.02, "hide": ["bottom"], "material": "concrete_fair", "levels": [0, 2]},
+  {"shape": "box", "size": ["side - 0.2", 0.02, "side - 0.2"], "at": ["(floor(i / 2) - (many - 1) / 2) * gap", "i % 2 == 0 ? 0.3 : 0.28 + st", 0], "count": "2 * many", "round": 0.003, "material": "metal", "levels": [0, 1], "when": "st > 0.25"},
+  {"shape": "box", "size": [0.05, "st - 0.04", 0.05], "at": ["(floor(i / 4) - (many - 1) / 2) * gap + (i % 2 == 0 ? -1 : 1) * ws", 0.32, "(i % 4 < 2 ? -1 : 1) * ws"], "count": "4 * many", "hide": ["top", "bottom"], "material": "metal", "levels": [0, 2], "when": "st > 0.25"},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (4 * nl))"}, {"id": "f_", "is": "floor(i / 4) % nl"}, {"id": "s", "is": "(i + f_) % 2 == 0 ? 1 : -1"}, {"id": "c", "is": "cos(i * 90)"}, {"id": "e", "is": "sin(i * 90)"}, {"id": "x1", "is": "(k - (many - 1) / 2) * gap + s * ws * c + ws * e"}, {"id": "y1", "is": "0.33 + (st - 0.06) * f_ / nl"}, {"id": "z1", "is": "ws * c - s * ws * e"}, {"id": "x2", "is": "(k - (many - 1) / 2) * gap - s * ws * c + ws * e"}, {"id": "y2", "is": "0.33 + (st - 0.06) * (f_ + 1) / nl"}, {"id": "z2", "is": "ws * c + s * ws * e"}, {"id": "dx", "is": "x2 - x1"}, {"id": "dy", "is": "y2 - y1"}, {"id": "dz", "is": "z2 - z1"}, {"id": "dl", "is": "sqrt(dx * dx + dy * dy + dz * dz)"}], "size": [0.012, "dl", 0.04], "at": ["(x1 + x2) / 2", "(y1 + y2) / 2 - dl / 2", "(z1 + z2) / 2"], "count": "4 * nl * many", "turn": ["atan2(sqrt(dx * dx + dz * dz), dy)", "atan2(dx, dz)", 0], "hide": ["top", "bottom", "front", "back"], "material": "metal", "levels": [0, 1], "when": "st > 0.25"},
+  {"shape": "box", "size": [0.03, 0.07, 0.03], "at": ["(floor(i / 4) - (many - 1) / 2) * gap + (i % 2 == 0 ? -1 : 1) * (ws + 0.055)", 0.32, "(i % 4 < 2 ? -1 : 1) * (ws + 0.055)"], "count": "4 * many", "material": "steel", "levels": [0, 0], "when": "st > 0.25"},
+  {"shape": "cyl", "size": ["size * 0.29", "ns * hs", "size * 0.29"], "at": ["(i - (many - 1) / 2) * gap", "yi", 0], "count": "many", "material": "skin", "levels": [0, 0]},
+  {"shape": "cyl", "size": ["size * 0.45", "ns * hs", "size * 0.45"], "at": ["(i - (many - 1) / 2) * gap", "yi", 0], "count": "many", "material": "skin", "levels": [1, 1]},
+  {"shape": "cyl", "size": ["size * 0.42", "ns * hs", "size * 0.42"], "at": ["(i - (many - 1) / 2) * gap", "yi", 0], "count": "many", "material": "skin", "levels": [2, 2]},
+  {"shape": "cyl", "let": [{"id": "p", "is": "floor(i / nh)"}, {"id": "k", "is": "floor(p / ns)"}, {"id": "q", "is": "i % nh"}, {"id": "y_", "is": "yi + (p % ns) * hs"}], "size": ["size * (q % 2 == 0 ? 0.5 : 0.43)", 0.034, "size * 0.32"], "at": ["(k - (many - 1) / 2) * gap", "y_ + 0.09 + (hs - 0.18) * (q + 0.5) / nh", 0], "count": "many * ns * nh", "material": "skin", "levels": [0, 0]},
+  {"shape": "prism", "let": [{"id": "k", "is": "floor(i / (ns + 1))"}, {"id": "p_", "is": "i % (ns + 1)"}], "size": [0.07], "points": [["(size * 0.4) * 1.0000", "(size * 0.4) * 0.0000"], ["(size * 0.4) * 0.9010", "(size * 0.4) * 0.4339"], ["(size * 0.4) * 0.6235", "(size * 0.4) * 0.7818"], ["(size * 0.4) * 0.2225", "(size * 0.4) * 0.9749"], ["(size * 0.4) * -0.2225", "(size * 0.4) * 0.9749"], ["(size * 0.4) * -0.6235", "(size * 0.4) * 0.7818"], ["(size * 0.4) * -0.9010", "(size * 0.4) * 0.4339"], ["(size * 0.4) * -1.0000", "(size * 0.4) * 0.0000"], ["(size * 0.4) * -0.9010", "(size * 0.4) * -0.4339"], ["(size * 0.4) * -0.6235", "(size * 0.4) * -0.7818"], ["(size * 0.4) * -0.2225", "(size * 0.4) * -0.9749"], ["(size * 0.4) * 0.2225", "(size * 0.4) * -0.9749"], ["(size * 0.4) * 0.6235", "(size * 0.4) * -0.7818"], ["(size * 0.4) * 0.9010", "(size * 0.4) * -0.4339"]], "at": ["(k - (many - 1) / 2) * gap", "yi + p_ * hs + (p_ == ns ? -0.07 : 0) + (0.07) / 2", 0], "turn": [-90, 0, 0], "count": "many * (ns + 1)", "material": "metal", "levels": [0, 1]},
+  {"shape": "prism", "let": [{"id": "k", "is": "floor(i / max(1, ns - 1))"}], "size": [0.07], "points": [["(size * 0.4) * 1.0000", "(size * 0.4) * 0.0000"], ["(size * 0.4) * 0.9010", "(size * 0.4) * 0.4339"], ["(size * 0.4) * 0.6235", "(size * 0.4) * 0.7818"], ["(size * 0.4) * 0.2225", "(size * 0.4) * 0.9749"], ["(size * 0.4) * -0.2225", "(size * 0.4) * 0.9749"], ["(size * 0.4) * -0.6235", "(size * 0.4) * 0.7818"], ["(size * 0.4) * -0.9010", "(size * 0.4) * 0.4339"], ["(size * 0.4) * -1.0000", "(size * 0.4) * 0.0000"], ["(size * 0.4) * -0.9010", "(size * 0.4) * -0.4339"], ["(size * 0.4) * -0.6235", "(size * 0.4) * -0.7818"], ["(size * 0.4) * -0.2225", "(size * 0.4) * -0.9749"], ["(size * 0.4) * 0.2225", "(size * 0.4) * -0.9749"], ["(size * 0.4) * 0.6235", "(size * 0.4) * -0.7818"], ["(size * 0.4) * 0.9010", "(size * 0.4) * -0.4339"]], "at": ["(k - (many - 1) / 2) * gap", "yi + (i % max(1, ns - 1) + 1) * hs - 0.075 + (0.07) / 2", 0], "turn": [-90, 0, 0], "count": "many * (ns - 1)", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (6))"}, {"id": "q", "is": "i % (6)"}], "size": [0.026, 0.05, 0.026], "at": ["((k - (many - 1) / 2) * gap) + ((size * 0.34) * cos(((q + 0.5) * 360 / (6))))", "(yi + 0.075) + (-(0.05) / 2)", "((size * 0.34) * sin(((q + 0.5) * 360 / (6))))"], "count": "(6) * (many)", "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": ["size * 0.5", 0.025, "size * 0.5"], "at": ["(i - (many - 1) / 2) * gap", "h - 0.12", 0], "count": "many", "round": 0.004, "material": "alu_natural", "levels": [0, 1]},
+  {"shape": "box", "size": [0.16, 0.05, 0.1], "at": ["(i - (many - 1) / 2) * gap", "h - 0.095", 0], "count": "many", "round": 0.008, "material": "alu_natural", "levels": [0, 1], "when": "wire"},
+  {"shape": "cyl", "size": [0.024, "max(0.5, side - 0.1)", 0.024], "at": ["(i - (many - 1) / 2) * gap", "(h - 0.03) + (-(max(0.5, side - 0.1)) / 2)", 0], "turn": [90, 0, 0], "count": "many", "material": "alu_natural", "levels": [0, 2], "when": "wire"},
+  {"shape": "box", "size": [0.16, 0.022, 0.08], "at": ["(i - (many - 1) / 2) * gap", "h - 0.022", 0], "count": "many", "round": 0.004, "material": "alu_natural", "levels": [0, 0], "when": "wire"},
+  {"shape": "tube", "path": [["size * 1.0000 * 0.95", 0, "size * 0.0000 * 0.95"], ["size * 0.9239 * 0.95", 0, "size * 0.3827 * 0.95"], ["size * 0.7071 * 0.95", 0, "size * 0.7071 * 0.95"], ["size * 0.3827 * 0.95", 0, "size * 0.9239 * 0.95"], ["size * 0.0000 * 0.95", 0, "size * 1.0000 * 0.95"], ["size * -0.3827 * 0.95", 0, "size * 0.9239 * 0.95"], ["size * -0.7071 * 0.95", 0, "size * 0.7071 * 0.95"], ["size * -0.9239 * 0.95", 0, "size * 0.3827 * 0.95"], ["size * -1.0000 * 0.95", 0, "size * 0.0000 * 0.95"], ["size * -0.9239 * 0.95", 0, "size * -0.3827 * 0.95"], ["size * -0.7071 * 0.95", 0, "size * -0.7071 * 0.95"], ["size * -0.3827 * 0.95", 0, "size * -0.9239 * 0.95"], ["size * -0.0000 * 0.95", 0, "size * -1.0000 * 0.95"], ["size * 0.3827 * 0.95", 0, "size * -0.9239 * 0.95"], ["size * 0.7071 * 0.95", 0, "size * -0.7071 * 0.95"], ["size * 0.9239 * 0.95", 0, "size * -0.3827 * 0.95"], ["size * 1.0000 * 0.95", 0, "size * 0.0000 * 0.95"]], "at": ["(i - (many - 1) / 2) * gap", "h - 0.3", 0], "radius": 0.028, "count": "many", "material": "alu_natural", "levels": [0, 2], "when": "corona"},
+  {"shape": "tube", "path": [["size * 0.93", "h - 0.3", 0], ["size * 0.24", "h - 0.11", 0]], "at": ["(floor(i / 4) - (many - 1) / 2) * gap", 0, 0], "radius": 0.01, "section": "square", "count": "4 * many", "turn": [0, "i * 90 + 45", 0], "material": "alu_natural", "levels": [0, 1], "when": "corona"}
+ ],
+ "anchors": [
+  {"id": "wire", "kind": "power", "at": ["(i - (many - 1) / 2) * gap", "h", 0], "face": 0, "count": "many"}
+ ],
+ "facts": [
+  {"id": "sections", "name": {"pt": "Gomos em cada um", "en": "Sections in each"}, "is": "ns", "unit": "count"},
+  {"id": "kv", "name": {"pt": "Tensão suportada (kV)", "en": "Voltage held (kV)"}, "is": "round((h - yi) * 105 / 5) * 5", "unit": "count"},
+  {"id": "sheds", "name": {"pt": "Saias em cada um", "en": "Sheds on each"}, "is": "ns * nh", "unit": "count"}
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "id": "ac_cassette",
+ "name": {"pt": "Ar-condicionado cassete", "en": "Cassette air conditioner"},
+ "group": "build.systems",
+ "place": "ceiling",
+ "source": "Medidas de mercado: cassete de quatro vias: painel de 62 a 95 cm e corpo de 25 a 32 cm dentro do forro; de duas vias, 1,10 m por 60 cm; painel 3 a 5 cm abaixo do forro",
+ "box": ["w", 0.045, "form == 0 ? w : dz"],
+ "rest": "ceiling",
+ "fixed": "yz",
+ "over": "deep + 0.12",
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura do painel", "en": "Panel width"}, "type": "length", "unit": "m", "min": 0.6, "max": 1.25, "step": 0.001, "default": 0.84, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "form", "name": {"pt": "Saídas de ar", "en": "Air outlets"}, "type": "choice", "default": "four", "options": [{"id": "four", "name": {"pt": "Quatro vias", "en": "Four-way"}}, {"id": "two", "name": {"pt": "Duas vias", "en": "Two-way"}}]},
+  {"id": "dz", "name": {"pt": "Profundidade do painel", "en": "Panel depth"}, "type": "length", "unit": "m", "min": 0.5, "max": 0.9, "step": 0.01, "default": 0.62, "when": "form == 1"},
+  {"id": "deep", "name": {"pt": "Corpo dentro do forro", "en": "Body inside the ceiling"}, "type": "length", "unit": "m", "min": 0.2, "max": 0.35, "step": 0.005, "default": 0.26},
+  {"id": "body", "name": {"pt": "Painel", "en": "Panel"}, "type": "material", "kinds": ["plastic", "paint", "metal"], "default": "plastic_white"},
+  {"id": "inner", "name": {"pt": "Grade e aletas", "en": "Grille and flaps"}, "type": "material", "kinds": ["plastic", "paint", "metal"], "default": "plastic_white"}
+ ],
+ "let": [
+  {"id": "pd", "is": "form == 0 ? w : dz"},
+  {"id": "po", "is": "pd / 2 - 0.062"},
+  {"id": "sl", "is": "w * 0.62"},
+  {"id": "gw", "is": "form == 0 ? w - 0.25 : w - 0.16"},
+  {"id": "gd", "is": "pd - 0.25"},
+  {"id": "ng", "is": "max(6, round((gd - 0.05) / 0.03))"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": [0.022], "points": [["0 + -1 * (w) / 2", "0 + -1 * (pd) / 2", 0.03], ["0 + 1 * (w) / 2", "0 + -1 * (pd) / 2", 0.03], ["0 + 1 * (w) / 2", "0 + 1 * (pd) / 2", 0.03], ["0 + -1 * (w) / 2", "0 + 1 * (pd) / 2", 0.03]], "at": [0, "0.012 + (0.022) / 2", 0], "turn": [-90, 0, 0], "holes": [[["0 + -1 * (gw) / 2", "0 + -1 * (gd) / 2"], ["0 + 1 * (gw) / 2", "0 + -1 * (gd) / 2"], ["0 + 1 * (gw) / 2", "0 + 1 * (gd) / 2"], ["0 + -1 * (gw) / 2", "0 + 1 * (gd) / 2"]]], "round": 0.004, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.02", 0.012, "pd - 0.02"], "at": [0, 0.0335, 0], "material": "gasket", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "a", "is": "90 * i * (form + 1)"}], "size": ["sl", 0.002, 0.062], "at": ["sin(a) * po", 0.0112, "cos(a) * po"], "count": "4 / (form + 1)", "turn": [0, "a", 0], "material": "shadow_gap", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "a", "is": "90 * i * (form + 1)"}], "size": ["sl - 0.006", 0.006, 0.052], "at": ["sin(a) * po", 0.004, "cos(a) * po"], "count": "4 / (form + 1)", "turn": [0, "a", 0], "round": 0.002, "moves": "flaps", "material": "inner", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.012], "points": [["0 + -1 * (gw - 0.006) / 2", "0 + -1 * (gd - 0.006) / 2", 0.012], ["0 + 1 * (gw - 0.006) / 2", "0 + -1 * (gd - 0.006) / 2", 0.012], ["0 + 1 * (gw - 0.006) / 2", "0 + 1 * (gd - 0.006) / 2", 0.012], ["0 + -1 * (gw - 0.006) / 2", "0 + 1 * (gd - 0.006) / 2", 0.012]], "at": [0, "0.014 + (0.012) / 2", 0], "turn": [-90, 0, 0], "holes": [[["0 + -1 * (gw - 0.05) / 2", "0 + -1 * (gd - 0.05) / 2"], ["0 + 1 * (gw - 0.05) / 2", "0 + -1 * (gd - 0.05) / 2"], ["0 + 1 * (gw - 0.05) / 2", "0 + 1 * (gd - 0.05) / 2"], ["0 + -1 * (gw - 0.05) / 2", "0 + 1 * (gd - 0.05) / 2"]]], "round": 0.002, "moves": "grille", "material": "inner", "levels": [0, 1]},
+  {"shape": "box", "size": ["gw - 0.048", 0.008, 0.006], "at": [0, 0.016, "-gd / 2 + 0.025 + (gd - 0.05) * (i + 0.5) / ng"], "count": "ng", "hide": ["left", "right"], "moves": "grille", "material": "inner", "levels": [0, 1]},
+  {"shape": "box", "size": [0.008, 0.007, "gd - 0.05"], "at": ["(i - 1) * gw * 0.24", 0.0175, 0], "count": 3, "moves": "grille", "material": "inner", "levels": [0, 0]},
+  {"shape": "box", "size": ["gw - 0.01", 0.002, "gd - 0.01"], "at": [0, 0.029, 0], "material": "shadow_gap", "levels": [0, 2]},
+  {"shape": "box", "size": ["gw - 0.05", 0.002, "gd - 0.05"], "at": [0, 0.0265, 0], "moves": "grille", "material": "screen_mesh", "levels": [0, 0]},
+  {"shape": "box", "size": ["gw", 0.012, "gd"], "at": [0, 0.013, 0], "material": "plastic_grey", "levels": [2, 2]},
+  {"shape": "box", "size": [0.018, 0.003, 0.008], "at": ["(i == 0 ? -1 : 1) * gw * 0.3", 0.0125, "gd / 2 - 0.016"], "count": 2, "moves": "grille", "material": "plastic_grey", "levels": [0, 0]},
+  {"shape": "box", "size": [0.06, 0.003, 0.018], "at": ["w / 2 - 0.06", 0.0095, "pd / 2 - 0.035"], "material": "screen_dark", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.0025, 0.002, 0.0025], "at": ["w / 2 - 0.076 + 0.014 * i", 0.008, "pd / 2 - 0.035"], "count": 3, "material": ["led_green", "screen_orange", "plastic_grey"], "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 0.13", "deep", "pd - 0.13"], "at": [0, 0.045, 0], "round": 0.004, "material": "galvanised", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.005, "0.16", 0.005], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.045)", "0.045 + deep * 0.55", "(i < 2 ? -1 : 1) * (pd / 2 - 0.12)"], "count": 4, "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": [0.05, 0.004, 0.05], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.05)", "0.045 + deep * 0.62", "(i < 2 ? -1 : 1) * (pd / 2 - 0.12)"], "count": 4, "material": "galvanised", "levels": [0, 1]},
+  {"shape": "box", "size": [0.03, "deep * 0.5", "pd * 0.3"], "at": ["w / 2 - 0.051", "0.045 + deep * 0.2", "-pd * 0.1"], "round": 0.003, "material": "plastic_grey", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.012, 0.06, 0.012], "at": ["w / 2 - 0.02", "(0.045 + deep * (0.3 + 0.18 * i)) + (-(0.06) / 2)", "-pd * 0.1"], "turn": [0, 0, 90], "count": 2, "material": "copper", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "flaps", "name": {"pt": "Aletas", "en": "Flaps"}, "kind": "hinge", "axis": ["cos(90 * i * (form + 1))", 0, "-sin(90 * i * (form + 1))"], "each": "4 / (form + 1)", "at": ["sin(90 * i * (form + 1)) * (po - 0.026)", 0.007, "cos(90 * i * (form + 1)) * (po - 0.026)"], "open": 35, "seconds": 1.2},
+  {"id": "grille", "name": {"pt": "Grade do filtro", "en": "Filter grille"}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, 0.02, "-gd / 2 + 0.004"], "open": 80, "seconds": 1}
+ ],
+ "anchors": [
+  {"id": "power", "kind": "power", "at": ["w / 2 - 0.05", "0.045 + deep / 2", 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "btu", "name": {"pt": "Capacidade aproximada (BTU/h)", "en": "Rough capacity (BTU/h)"}, "is": "round(w * pd * 51) * 1000", "unit": "count"}
+ ]
+}

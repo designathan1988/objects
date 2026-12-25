@@ -1,0 +1,66 @@
+{
+ "id": "punching_bag",
+ "name": {"pt": "Saco de pancadas", "en": "Punching bag"},
+ "group": "interior.sport",
+ "place": "floor",
+ "source": "Medidas de mercado: saco de 90 cm a 1,20 m por 32 a 36 cm de diâmetro e 25 a 40 kg, centro a 1,20 m do piso, quatro correntes de 40 cm, suporte de tubo de 60 mm com 2,10 a 2,30 m de altura e pés de 1,20 m; saco de base com 1,75 m e base de 60 cm para 130 litros de água",
+ "box": ["form == 0 ? 1.1 : w * 1.75", "h", "form == 0 ? 1.3 : w * 1.75"],
+ "clear": {"front": 1, "back": 0.4},
+ "fixed": "z",
+ "over": 0.05,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Diâmetro do saco", "en": "Bag diameter"}, "type": "length", "unit": "m", "min": 0.28, "max": 0.5, "step": 0.001, "default": 0.35, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.6, "max": 2.6, "step": 0.001, "default": 2.2, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "form", "name": {"pt": "Tipo", "en": "Kind"}, "type": "choice", "default": "stand", "options": [{"id": "stand", "name": {"pt": "Pendurado no suporte", "en": "Hung on a stand"}}, {"id": "base", "name": {"pt": "Com base no chão", "en": "Standing on a base"}}]},
+  {"id": "long_", "name": {"pt": "Comprimento do saco", "en": "Bag length"}, "type": "length", "unit": "m", "min": 0.7, "max": 1.4, "step": 0.01, "default": 1.0, "when": "form == 0"},
+  {"id": "skin", "name": {"pt": "Lona", "en": "Skin"}, "type": "material", "kinds": ["leather", "fabric"], "default": "leather_black"},
+  {"id": "accent", "name": {"pt": "Faixas", "en": "Bands"}, "type": "material", "kinds": ["paint", "plastic", "metal"], "default": "safety_red"},
+  {"id": "frame", "name": {"pt": "Estrutura", "en": "Frame"}, "type": "material", "kinds": ["paint", "metal"], "default": "lacquer_graphite", "when": "form == 0"}
+ ],
+ "let": [
+  {"id": "r_", "is": "w / 2"},
+  {"id": "ch", "is": "0.42"},
+  {"id": "bl", "is": "min(long_, h - 0.1 - ch - 0.35)"},
+  {"id": "yb", "is": "h - 0.14 - ch - bl"},
+  {"id": "zp", "is": "-0.5"},
+  {"id": "zh", "is": "0.12"}
+ ],
+ "parts": [
+  {"shape": "lathe", "points": [[0, 0], ["r_ - 0.03", 0], ["r_ - 0.008", 0.012], ["r_", 0.04], ["r_ + 0.004", "bl * 0.5"], ["r_", "bl - 0.03"], ["r_ - 0.012", "bl - 0.004"], [0, "bl"]], "at": [0, "yb", "zh"], "material": "skin", "levels": [0, 1], "moves": "swing", "when": "form == 0"},
+  {"shape": "box", "size": ["r_ * 1.78", "bl", "r_ * 1.78"], "at": [0, "yb", "zh"], "hide": ["bottom"], "material": "skin", "levels": [2, 2], "moves": "swing", "when": "form == 0"},
+  {"shape": "lathe", "points": [["r_ + 0.0025", 0], ["r_ + 0.0065", 0.004], ["r_ + 0.0065", 0.096], ["r_ + 0.0025", 0.1]], "at": [0, "i == 0 ? yb + 0.12 : yb + bl - 0.24", "zh"], "count": 2, "material": "accent", "levels": [0, 1], "moves": "swing", "when": "form == 0"},
+  {"shape": "box", "size": [0.03, 0.13, 0.008], "at": ["(r_ + 0.002) * sin(i * 90 + 45)", "yb + bl - 0.11", "zh + (r_ + 0.002) * cos(i * 90 + 45)"], "count": 4, "turn": [0, "i * 90 + 45", 0], "round": 0.002, "material": "skin", "levels": [0, 1], "moves": "swing", "when": "form == 0"},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": [0.012, 0.012, 0.004], "at": ["(r_ + 0.007) * sin(k * 90 + 45)", "yb + bl - (i % 2 == 0 ? 0.095 : 0.06)", "zh + (r_ + 0.007) * cos(k * 90 + 45)"], "count": 8, "turn": [0, "k * 90 + 45", 45], "material": "steel", "levels": [0, 0], "moves": "swing", "when": "form == 0"},
+  {"shape": "box", "size": [0.0035, "bl - 0.5", 0.002], "at": ["(r_ + 0.0035) * sin(200)", "yb + 0.24", "zh + (r_ + 0.0035) * cos(200)"], "turn": [0, 200, 0], "material": "plastic_grey", "levels": [0, 0], "moves": "swing", "when": "form == 0"},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 12)"}, {"id": "j", "is": "i % 12"}, {"id": "f", "is": "(j + 0.5) / 12"}, {"id": "ll", "is": "(ch - 0.05) / 12 / cos(atan2(r_ * 0.96, ch - 0.05))"}], "size": ["j % 2 == 0 ? 0.02 : 0.005", "ll * 1.25", "j % 2 == 0 ? 0.005 : 0.02"], "at": ["r_ * 0.96 * (1 - f) * sin(k * 90 + 45)", "yb + bl + 0.01 + (ch - 0.05) * f - ll / 2", "zh + r_ * 0.96 * (1 - f) * cos(k * 90 + 45)"], "count": 48, "turn": ["-atan2(r_ * 0.96, ch - 0.05)", "k * 90 + 45", 0], "hide": ["top", "bottom"], "material": "chrome", "levels": [0, 0], "moves": "swing", "when": "form == 0"},
+  {"shape": "tube", "path": [["r_ * 0.96 * sin(i * 90 + 45)", "yb + bl + 0.01", "r_ * 0.96 * cos(i * 90 + 45)"], [0, "yb + bl + ch - 0.04", 0]], "at": [0, 0, "zh"], "radius": 0.004, "section": "square", "count": 4, "material": "chrome", "levels": [1, 2], "moves": "swing", "when": "form == 0"},
+  {"shape": "tube", "path": [["0.028 * 1.0", "0.028 * 0.0", 0], ["0.028 * 0.809", "0.028 * 0.588", 0], ["0.028 * 0.309", "0.028 * 0.951", 0], ["0.028 * -0.309", "0.028 * 0.951", 0], ["0.028 * -0.809", "0.028 * 0.588", 0], ["0.028 * -1.0", "0.028 * 0.0", 0], ["0.028 * -0.809", "0.028 * -0.588", 0], ["0.028 * -0.309", "0.028 * -0.951", 0], ["0.028 * 0.309", "0.028 * -0.951", 0], ["0.028 * 0.809", "0.028 * -0.588", 0], ["0.028 * 1.0", "0.028 * 0.0", 0]], "at": [0, "yb + bl + ch - 0.025", "zh"], "radius": 0.006, "material": "chrome", "levels": [0, 0], "moves": "swing", "when": "form == 0"},
+  {"shape": "cyl", "size": [0.016, 0.05, 0.016], "at": [0, "yb + bl + ch - 0.002", "zh"], "round": 0.004, "material": "chrome", "levels": [0, 1], "moves": "swing", "when": "form == 0"},
+  {"shape": "box", "size": [0.075, "h", 0.075], "at": [0, 0, "zp"], "round": 0.006, "material": "frame", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "tube", "path": [[0, "h - 0.04", "zp"], [0, "h - 0.04", "zh + 0.08"]], "at": [0, 0, 0], "radius": 0.032, "section": "square", "material": "frame", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "tube", "path": [[0, "h - 0.42", "zp + 0.02"], [0, "h - 0.05", "zp + 0.36"]], "at": [0, 0, 0], "radius": 0.024, "section": "square", "material": "frame", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": [0.05, 0.02, 0.06], "at": [0, "h - 0.092", "zh"], "round": 0.003, "material": "steel", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "tube", "path": [[0, 0.034, "zp"], ["(i == 0 ? -1 : 1) * 0.5", 0.034, "0.58"]], "at": [0, 0, 0], "radius": 0.032, "section": "square", "count": 2, "material": "frame", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "tube", "path": [["-0.38", 0.034, "zp"], ["0.38", 0.034, "zp"]], "at": [0, 0, 0], "radius": 0.032, "section": "square", "material": "frame", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "box", "size": [0.07, 0.034, 0.07], "at": ["(i % 2 == 0 ? -1 : 1) * (i < 2 ? 0.49 : 0.36)", 0, "i < 2 ? 0.57 : zp"], "count": 4, "round": 0.004, "material": "rubber", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "cyl", "size": [0.024, 0.16, 0.024], "at": ["(i == 0 ? -1 : 1) * 0.24", 0.066, "zp"], "count": 2, "material": "chrome", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "cyl", "size": [0.16, 0.04, 0.16], "at": ["(i < 2 ? -1 : 1) * 0.24", "0.068 + 0.042 * (i % 2)", "zp"], "count": 4, "pick": "1 + i % 2", "round": 0.004, "material": ["pack_navy", "pack_mustard", "pack_leaf", "plastic_white"], "levels": [0, 1], "when": "form == 0"},
+  {"shape": "lathe", "points": [[0, 0], ["w * 0.8", 0], ["w * 0.86", 0.03], ["w * 0.84", 0.16], ["w * 0.62", 0.33], ["w * 0.4", 0.4], [0, 0.4]], "at": [0, 0, 0], "material": "plastic_black", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "cyl", "size": [0.028, 0.02, 0.028], "at": ["w * 0.62", 0.31, 0], "turn": [0, 0, -38], "round": 0.004, "material": "accent", "levels": [0, 0], "when": "form == 1"},
+  {"shape": "cyl", "size": [0.05, 0.12, 0.05], "at": [0, 0.38, 0], "material": "chrome", "levels": [0, 1], "moves": "swing", "when": "form == 1"},
+  {"shape": "lathe", "points": [[0, 0], ["r_ - 0.03", 0], ["r_", 0.03], ["r_", "h - 0.56"], ["r_ - 0.03", "h - 0.5"], ["r_ * 0.5", "h - 0.48"], [0, "h - 0.475"]], "at": [0, 0.475, 0], "material": "skin", "levels": [0, 1], "moves": "swing", "when": "form == 1"},
+  {"shape": "box", "size": ["r_ * 1.78", "h - 0.48", "r_ * 1.78"], "at": [0, 0.475, 0], "hide": ["bottom"], "material": "skin", "levels": [2, 2], "moves": "swing", "when": "form == 1"},
+  {"shape": "lathe", "points": [["r_ + 0.001", 0], ["r_ + 0.004", 0.004], ["r_ + 0.004", 0.076], ["r_ + 0.001", 0.08]], "at": [0, "0.7 + (h - 1.2) * i", 0], "count": 2, "material": "accent", "levels": [0, 1], "moves": "swing", "when": "form == 1"},
+  {"shape": "cyl", "size": ["r_ * 0.45", 0.012, "r_ * 0.45"], "at": [0, "h - 0.012", 0], "round": 0.003, "material": "accent", "levels": [0, 0], "moves": "swing", "when": "form == 1"}
+ ],
+ "moving": [
+  {"id": "swing", "name": {"pt": "Saco", "en": "Bag"}, "say": {"pt": ["Golpear", "Parar"], "en": ["Punch", "Rest"]}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, "form == 0 ? h - 0.1 : 0.42", "form == 0 ? zh : 0"], "open": "form == 0 ? 14 : -16", "seconds": 0.5}
+ ],
+ "anchors": [
+  {"id": "boxer", "kind": "stand", "at": [0, 0, "form == 0 ? 0.95 : 0.8"], "face": 180}
+ ],
+ "facts": [
+  {"id": "mass", "name": {"pt": "Peso do saco em quilos", "en": "Bag weight in kilograms"}, "is": "form == 0 ? round(330 * r_ * r_ * 3.1416 * bl) : 130 + 30", "unit": "count"}
+ ]
+}

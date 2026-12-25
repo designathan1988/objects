@@ -1,0 +1,65 @@
+{
+ "id": "lobby_sofa",
+ "name": {"pt": "Sofá de saguão", "en": "Lobby sofa"},
+ "group": "interior.hotel_bank",
+ "place": "floor",
+ "source": "Medidas de mercado: sofá redondo de 1,60 a 2,40 m de diâmetro com assento de 50 a 58 cm de fundo a 42-45 cm do piso e 55 a 65 cm de borda por pessoa, encosto a 80-95 cm; ilha de duas frentes de 1,20 a 1,35 m de fundo com 60 a 70 cm por lugar",
+ "box": ["w", "h", "form == 0 ? w : dd_"],
+ "clear": {"front": 0.7, "back": 0.7},
+ "fixed": "z",
+ "over": "plant ? 0.62 : 0.03",
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1.6, "max": 4.2, "step": 0.001, "default": 1.9, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do encosto", "en": "Back height"}, "type": "length", "unit": "m", "min": 0.78, "max": 1.05, "step": 0.001, "default": 0.9, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "form", "name": {"pt": "Forma", "en": "Shape"}, "type": "choice", "default": "round", "options": [{"id": "round", "name": {"pt": "Redondo", "en": "Round"}}, {"id": "island", "name": {"pt": "Ilha de duas frentes", "en": "Two-fronted island"}}]},
+  {"id": "each", "name": {"pt": "Borda por pessoa", "en": "Edge for each person"}, "type": "length", "unit": "m", "min": 0.54, "max": 0.85, "step": 0.01, "default": 0.62},
+  {"id": "plant", "name": {"pt": "Plantas no meio", "en": "Plants in the middle"}, "type": "switch", "default": true},
+  {"id": "tufts", "name": {"pt": "Botões no encosto", "en": "Buttoned back"}, "type": "switch", "default": true},
+  {"id": "cloth", "name": {"pt": "Tecido", "en": "Fabric"}, "type": "material", "kinds": ["fabric", "leather"], "default": "cloth_terracotta"},
+  {"id": "base", "name": {"pt": "Base", "en": "Base"}, "type": "material", "kinds": ["wood", "metal", "paint"], "default": "walnut_warm"},
+  {"id": "pot_", "name": {"pt": "Vaso", "en": "Planter"}, "type": "material", "kinds": ["metal", "ceramic", "paint"], "default": "brass", "when": "plant"}
+ ],
+ "let": [
+  {"id": "sit", "is": "0.44"},
+  {"id": "ro", "is": "w / 2"},
+  {"id": "dd_", "is": "1.28"},
+  {"id": "rb_", "is": "max(ro - 0.56, 0.24)"},
+  {"id": "top_", "is": "h"},
+  {"id": "rp_", "is": "clamp(rb_ - 0.17, 0.08, 0.3)"},
+  {"id": "rows_", "is": "max(1, floor((h - 0.62) / 0.16) + 1)"},
+  {"id": "n_", "is": "form == 0 ? max(5, round(3.1416 * w / each)) : max(2, round(w / each))"}
+ ],
+ "parts": [
+  {"shape": "cyl", "size": ["ro - 0.09", 0.06, "ro - 0.09"], "at": [0, 0, 0], "material": "base", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "lathe", "points": [["ro - 0.1", 0.055], ["ro - 0.035", 0.055, 0.004], ["ro - 0.035", 0.172], ["ro - 0.1", 0.172]], "at": [0, 0, 0], "material": "base", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "lathe", "points": [["ro - 0.02", 0.17], ["ro", 0.2], ["ro - 0.004", "sit", 0.05], ["(ro + rb_) / 2", "sit + 0.012"], ["rb_ + 0.03", "sit - 0.004"], ["rb_ + 0.03", 0.17]], "at": [0, 0, 0], "count": "n_", "sweep": "360 / n_ - 0.5", "turn": [0, "i * 360 / n_", 0], "material": "cloth", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "lathe", "points": [["rb_ + 0.05", "sit - 0.03"], ["rb_ - 0.03", "top_ - 0.07"], ["rb_ - 0.045", "top_", 0.03], ["rb_ - 0.15", "top_"], ["rb_ - 0.16", "top_ - 0.02"], ["rb_ - 0.16", "top_ - 0.15"]], "at": [0, 0, 0], "count": "n_", "sweep": "360 / n_ - 0.6", "turn": [0, "i * 360 / n_", 0], "material": "cloth", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "lathe", "points": [["rb_", 0.17], ["ro", 0.17], ["ro", "sit"], ["rb_ + 0.05", "sit"], ["rb_ - 0.04", "top_"], ["rb_ - 0.16", "top_"], ["rb_ - 0.16", "top_ - 0.06"]], "at": [0, 0, 0], "material": "cloth", "levels": [1, 2], "when": "form == 0"},
+  {"shape": "cyl", "size": ["ro - 0.05", 0.17, "ro - 0.05"], "at": [0, 0.02, 0], "material": "base", "levels": [2, 2], "when": "form == 0"},
+  {"shape": "cyl", "size": ["rb_ - 0.05", "top_ - 0.2", "rb_ - 0.05"], "at": [0, 0.06, 0], "material": "graphite", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "cyl", "size": [0.013, 0.012, 0.009], "at": ["(rb_ + 0.055 - 0.08 * ((sit + 0.13 + 0.16 * floor(i / n_)) - sit + 0.03) / (top_ - 0.04 - sit)) * sin((i * 360 / n_ + 180 / n_ + 90))", "((sit + 0.13 + 0.16 * floor(i / n_))) + (-0.006)", "(rb_ + 0.055 - 0.08 * ((sit + 0.13 + 0.16 * floor(i / n_)) - sit + 0.03) / (top_ - 0.04 - sit)) * cos((i * 360 / n_ + 180 / n_ + 90))"], "count": "n_ * rows_", "turn": [90, "(i * 360 / n_ + 180 / n_ + 90)", 0], "material": "cloth", "levels": [0, 0], "when": "(tufts) && (form == 0)"},
+  {"shape": "lathe", "points": [[0.05, 0], ["rp_ * 0.82", 0], ["rp_", 0.2, 0.01], ["rp_ - 0.012", 0.2], ["rp_ - 0.02", 0.16], [0, 0.16]], "at": [0, "top_ - 0.14", 0], "material": "pot_", "levels": [0, 2], "when": "(plant) && (form == 0)"},
+  {"shape": "cyl", "size": ["rp_ - 0.02", 0.004, "rp_ - 0.02"], "at": [0, "top_ + 0.02", 0], "material": "soil", "levels": [0, 1], "when": "(plant) && (form == 0)"},
+  {"shape": "cyl", "size": ["rb_ - 0.15", 0.01, "rb_ - 0.15"], "at": [0, "top_ - 0.12", 0], "material": "graphite", "levels": [0, 1], "when": "(plant) && (form == 0)"},
+  {"shape": "card", "let": [{"id": "a", "is": "i * 137 + 20 * rand(i)"}, {"id": "q", "is": "rand(i + 7)"}], "size": [0.4, 0.66], "at": ["rp_ * 0.45 * sin(a) * q", "top_ + 0.0", "rp_ * 0.45 * cos(a) * q"], "count": 16, "turn": ["-6 - 52 * rand(i + 3)", "a", 0], "picture": "arching", "material": "leaf_deep", "levels": [0, 0], "when": "(plant) && (form == 0)"},
+  {"shape": "card", "let": [{"id": "a", "is": "i * 97 + 30"}], "size": [0.32, 0.46], "at": ["rp_ * 0.5 * sin(a)", "top_ + 0.0", "rp_ * 0.5 * cos(a)"], "count": 9, "turn": ["-30 - 24 * rand(i + 13)", "a", 0], "picture": "arching", "material": "leaf_fresh", "levels": [0, 0], "when": "(plant) && (form == 0)"},
+  {"shape": "card", "let": [{"id": "a", "is": "i * 60"}], "size": [0.56, 0.64], "at": [0, "top_ + 0.0", 0], "count": 6, "turn": [-14, "a", 0], "picture": "arching", "material": "leaf_deep", "levels": [1, 2], "when": "(plant) && (form == 0)"},
+  {"shape": "lathe", "points": [["rb_ - 0.05", "top_ - 0.05"], ["rb_ - 0.08", "top_ + 0.0", 0.02], [0, "top_ + 0.012"]], "at": [0, 0, 0], "material": "base", "levels": [0, 2], "when": "(!plant) && (form == 0)"},
+  {"shape": "box", "size": ["w - 0.16", 0.07, "dd_ - 0.2"], "at": [0, 0, 0], "hide": ["top", "bottom"], "material": "graphite", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "box", "size": ["w - 0.03", 0.11, "dd_ - 0.05"], "at": [0, 0.065, 0], "round": 0.006, "grain": "x", "material": "base", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "puff", "size": ["(w - 0.02) / n_ - 0.005", "sit - 0.17", "dd_ / 2 - 0.13"], "at": ["-w / 2 + 0.01 + (w - 0.02) / n_ * (i % n_ + 0.5)", 0.173, "(i < n_ ? 1 : -1) * (dd_ / 4 + 0.065)"], "count": "n_ * 2", "round": 0.05, "crown": 0.014, "sag": 0.004, "material": "cloth", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "puff", "size": ["(w - 0.02) / n_ - 0.008", "h - sit + 0.04", 0.13], "at": ["-w / 2 + 0.01 + (w - 0.02) / n_ * (i % n_ + 0.5)", "sit - 0.04", "(i < n_ ? 1 : -1) * 0.12"], "count": "n_ * 2", "round": 0.05, "crown": 0.016, "turn": ["i < n_ ? -7 : 7", 0, 0], "material": "cloth", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["w - 0.04", "h - 0.26", 0.09], "at": [0, 0.17, 0], "round": 0.004, "grain": "x", "material": "base", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "cyl", "size": [0.013, 0.01, 0.013], "at": ["-w / 2 + 0.01 + (w - 0.02) / n_ * (floor(i / 2) + 0.5) + (i % 2 - 0.5) * 0.24", "(sit + (h - sit) * 0.52) + (-(0.01) / 2)", "(0.172 + 0.014) + ((0.01) / 2)"], "turn": [90, 0, 0], "count": "n_ * 2", "round": 0.004, "material": "cloth", "levels": [0, 0], "when": "(tufts) && (form == 1)"},
+  {"shape": "box", "size": ["w * 0.5", 0.1, 0.17], "at": [0, "h - 0.07", 0], "round": 0.004, "material": "pot_", "levels": [0, 2], "when": "(plant) && (form == 1)"},
+  {"shape": "box", "size": ["w * 0.5 - 0.02", 0.003, 0.15], "at": [0, "h + 0.0285", 0], "material": "soil", "levels": [0, 0], "when": "(plant) && (form == 1)"},
+  {"shape": "card", "let": [{"id": "a", "is": "i * 137"}], "size": [0.3, 0.36], "at": ["(rand(i) - 0.5) * (w * 0.5 - 0.1)", "h + 0.02", "(rand(i + 60) - 0.5) * 0.08"], "count": "ceil(w * 7)", "turn": ["-10 - 26 * rand(i + 3)", "a", 0], "picture": "arching", "material": "leaf_fresh", "levels": [0, 0], "when": "(plant) && (form == 1)"},
+  {"shape": "card", "let": [{"id": "a", "is": "i * 137"}], "size": [0.4, 0.36], "at": ["(rand(i) - 0.5) * (w * 0.5 - 0.1)", "h + 0.02", 0], "count": "ceil(w * 3)", "turn": [-10, "a", 0], "picture": "arching", "material": "leaf_fresh", "levels": [1, 2], "when": "(plant) && (form == 1)"}
+ ],
+ "anchors": [
+  {"id": "seat", "kind": "sit", "at": ["form == 0 ? (ro - 0.28) * sin(i * 360 / n_ + 180 / n_ + 90) : -w / 2 + w / n_ * (i % n_ + 0.5)", "sit", "form == 0 ? (ro - 0.28) * cos(i * 360 / n_ + 180 / n_ + 90) : (i < n_ ? 1 : -1) * 0.38"], "face": "form == 0 ? i * 360 / n_ + 180 / n_ + 90 : i < n_ ? 0 : 180", "count": "form == 0 ? n_ : 2 * n_"}
+ ],
+ "facts": [
+  {"id": "seats", "name": {"pt": "Lugares", "en": "Seats"}, "is": "form == 0 ? n_ : 2 * n_", "unit": "count"}
+ ]
+}

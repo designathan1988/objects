@@ -1,0 +1,72 @@
+{
+ "interior.health": {
+  "ward_bed": [
+   [
+    {
+     "w": 0.85,
+     "l": 1.9,
+     "made": false
+    },
+    "85 cm, sem roupa",
+    {
+     "person": false
+    }
+   ],
+   [
+    {},
+    "1 m, como vem",
+    {
+     "person": false
+    }
+   ],
+   [
+    {
+     "w": 1.1,
+     "h": 0.8,
+     "back": 45
+    },
+    "1,10 m, encosto a 45 graus",
+    {
+     "person": false
+    }
+   ],
+   [
+    {
+     "w": 1.2,
+     "l": 2.3,
+     "h": 0.95,
+     "knee": 28,
+     "back": 70
+    },
+    "1,20 m, sentado",
+    {
+     "person": false
+    }
+   ],
+   [
+    {
+     "rails": false,
+     "move": "feet",
+     "board": "plastic_white",
+     "body": "steel_brushed",
+     "cloth": "cloth_olive"
+    },
+    "pés fixos, sem grades",
+    {
+     "person": false
+    }
+   ],
+   [
+    {
+     "w": 1.2,
+     "l": 2.0,
+     "h": 0.66
+    },
+    "larga e baixa",
+    {
+     "person": false
+    }
+   ]
+  ]
+ }
+}

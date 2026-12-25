@@ -1,0 +1,60 @@
+{
+ "id": "kettle",
+ "name": {"pt": "Chaleira", "en": "Kettle"},
+ "group": "interior.electronics",
+ "place": "surface",
+ "source": "Medidas de mercado: chaleira elétrica de 1,5 a 1,8 L: 15 a 17 cm de corpo, 22 a 25 cm de altura e 1.200 a 1.850 W; de fogão: 20 a 23 cm de diâmetro por 20 a 24 cm com a alça, 2 a 3 L",
+ "box": ["w", "h", "w"],
+ "mount": 0.9,
+ "over": 0.05,
+ "params": [
+  {"id": "w", "name": {"pt": "Diâmetro", "en": "Diameter"}, "type": "length", "unit": "m", "min": 0.14, "max": 0.24, "step": 0.001, "default": 0.17, "handle": {"axis": "r", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.19, "max": 0.3, "step": 0.001, "default": 0.24, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "form", "name": {"pt": "Modelo", "en": "Model"}, "type": "choice", "default": "steel", "options": [{"id": "steel", "name": {"pt": "Elétrica de aço", "en": "Electric, steel"}}, {"id": "glass", "name": {"pt": "Elétrica de vidro", "en": "Electric, glass"}}, {"id": "stove", "name": {"pt": "De fogão", "en": "Stovetop"}}]},
+  {"id": "full", "name": {"pt": "Água", "en": "Water"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.6, "when": "form == 1"},
+  {"id": "lit", "name": {"pt": "Ligada", "en": "Switched on"}, "type": "switch", "default": true, "when": "form < 2"},
+  {"id": "shell", "name": {"pt": "Corpo", "en": "Body"}, "type": "material", "kinds": ["metal", "paint", "ceramic"], "default": "steel_brushed", "when": "form != 1"},
+  {"id": "trim", "name": {"pt": "Alça e base", "en": "Handle and base"}, "type": "material", "kinds": ["plastic", "wood", "paint"], "default": "plastic_black"}
+ ],
+ "let": [
+  {"id": "lean", "is": "atan2(w * 0.1, h * 0.55)"},
+  {"id": "wz", "is": "(form == 2 ? w / 2 : w * 0.46) * 0.97 - ((form == 2 ? w / 2 : w * 0.46) * 0.97 - (form == 2 ? w * 0.24 : w * 0.35)) * 0.13 + 0.0005"}
+ ],
+ "parts": [
+  {"shape": "lathe", "points": [[0, 0.003], ["w * 0.47", 0.003], ["w * 0.47", 0.018, 0.006], [0, 0.021]], "at": [0, 0, 0], "material": "trim", "levels": [0, 2], "when": "form < 2"},
+  {"shape": "cyl", "size": ["w * 0.4", 0.004, "w * 0.4"], "at": [0, 0, 0], "material": "rubber", "levels": [0, 0], "when": "form < 2"},
+  {"shape": "cyl", "size": [0.02, 0.0008, 0.02], "at": [0, 0.0208, 0], "material": "steel", "levels": [0, 0], "when": "form < 2"},
+  {"shape": "cyl", "size": [0.008, 0.0012, 0.008], "at": [0, 0.0208, 0], "material": "shadow_gap", "levels": [0, 0], "when": "form < 2"},
+  {"shape": "lathe", "points": [[0, 0.0225], ["(form == 2 ? w / 2 : w * 0.46)", 0.0225], ["(form == 2 ? w / 2 : w * 0.46) * 1.005", 0.03, 0.004], ["(form == 2 ? w / 2 : w * 0.46) * 0.97", "h * 0.4"], ["(form == 2 ? w * 0.24 : w * 0.35)", "h - 0.03"], ["(form == 2 ? w * 0.24 : w * 0.35) - 0.003", "h - 0.03"], [0, "h - 0.034"]], "at": [0, 0, 0], "material": "shell", "levels": [0, 2], "when": "form == 0", "moves": "pour"},
+  {"shape": "box", "size": [0.012, "h * 0.42", 0.003], "at": ["0", "h * 0.27", "wz"], "turn": ["-lean", 0, 0], "round": 0.001, "material": "glass_smoke", "levels": [0, 1], "when": "form == 0", "moves": "pour"},
+  {"shape": "box", "size": [0.006, 0.0012, 0.0008], "at": [0, "h * (0.3 + 0.072 * i)", "wz + 0.0021 - (h * (0.3 + 0.072 * i) - h * 0.48) * tan(lean)"], "count": 6, "material": "signal_white", "levels": [0, 0], "when": "form == 0", "moves": "pour"},
+  {"shape": "lathe", "points": [[0, 0.0225], ["(form == 2 ? w / 2 : w * 0.46)", 0.0225], ["(form == 2 ? w / 2 : w * 0.46)", 0.05], ["(form == 2 ? w / 2 : w * 0.46) * 0.99", 0.05], [0, 0.048]], "at": [0, 0, 0], "material": "steel_brushed", "levels": [0, 2], "when": "form == 1", "moves": "pour"},
+  {"shape": "lathe", "points": [["(form == 2 ? w / 2 : w * 0.46) * 0.985", 0.05], ["(form == 2 ? w / 2 : w * 0.46) * 0.96", "h * 0.42"], ["(form == 2 ? w * 0.24 : w * 0.35)", "h - 0.045"], ["(form == 2 ? w * 0.24 : w * 0.35) - 0.003", "h - 0.045"], ["(form == 2 ? w / 2 : w * 0.46) * 0.96 - 0.003", "h * 0.42"], ["(form == 2 ? w / 2 : w * 0.46) * 0.985 - 0.003", 0.05]], "at": [0, 0, 0], "material": "glass", "levels": [0, 1], "when": "form == 1", "moves": "pour"},
+  {"shape": "lathe", "points": [["(form == 2 ? w * 0.24 : w * 0.35) + 0.0015", "h - 0.052"], ["(form == 2 ? w * 0.24 : w * 0.35) + 0.001", "h - 0.03"], ["(form == 2 ? w * 0.24 : w * 0.35) - 0.004", "h - 0.03"], ["(form == 2 ? w * 0.24 : w * 0.35) - 0.004", "h - 0.052"], ["(form == 2 ? w * 0.24 : w * 0.35) + 0.0015", "h - 0.052"]], "at": [0, 0, 0], "material": "steel_brushed", "levels": [0, 2], "when": "form == 1", "moves": "pour"},
+  {"shape": "lathe", "points": [[0, 0.049], ["(form == 2 ? w / 2 : w * 0.46) * 0.985 - 0.004", 0.0505], ["(form == 2 ? w / 2 : w * 0.46) * 0.985 - 0.004 - (form == 2 ? w / 2 : w * 0.46) * 0.05 * full", "0.052 + (h * 0.62) * full"], [0, "0.052 + (h * 0.62) * full"]], "at": [0, 0, 0], "when": "(full > 0) && (form == 1)", "material": "water", "levels": [0, 2], "moves": "pour"},
+  {"shape": "lathe", "points": [["(form == 2 ? w / 2 : w * 0.46) * 0.985 - 0.006", 0.0495], ["(form == 2 ? w / 2 : w * 0.46) * 0.985 - 0.004", 0.053], ["(form == 2 ? w / 2 : w * 0.46) * 0.985 - 0.01", 0.053]], "at": [0, 0, 0], "when": "(lit) && (form == 1)", "material": "led_blue", "levels": [0, 1], "moves": "pour"},
+  {"shape": "box", "size": [0.012, 0.0014, 0.0008], "at": [0, "h * (0.3 + 0.08 * i)", "(form == 2 ? w / 2 : w * 0.46) * 0.985 - ((form == 2 ? w / 2 : w * 0.46) * 0.985 - (form == 2 ? w * 0.24 : w * 0.35)) * (h * (0.3 + 0.08 * i) - 0.05) / (h - 0.095) + 0.002"], "count": 5, "material": "signal_white", "levels": [0, 0], "when": "form == 1", "moves": "pour"},
+  {"shape": "prism", "size": [0.03], "points": [["(form == 2 ? w * 0.24 : w * 0.35) - 0.012", "h - 0.031"], ["(form == 2 ? w * 0.24 : w * 0.35) - 0.006", "h - 0.088"], ["(form == 2 ? w * 0.24 : w * 0.35) + 0.007", "h - 0.087"], ["(form == 2 ? w * 0.24 : w * 0.35) + 0.03", "h - 0.034", 0.006], ["(form == 2 ? w * 0.24 : w * 0.35) + 0.032", "h - 0.029"]], "at": [0, 0, 0], "pick": "form", "round": 0.005, "material": ["shell", "steel_brushed"], "levels": [0, 2], "when": "form < 2", "moves": "pour"},
+  {"shape": "prism", "size": [0.001], "points": [["(form == 2 ? w * 0.24 : w * 0.35) - 0.004", -0.0105], ["(form == 2 ? w * 0.24 : w * 0.35) + 0.024", -0.0045], ["(form == 2 ? w * 0.24 : w * 0.35) + 0.024", 0.0045], ["(form == 2 ? w * 0.24 : w * 0.35) - 0.004", 0.0105]], "at": [0, "h - 0.0302 + (0.001) / 2", 0], "turn": [-90, 0, 0], "material": "shadow_gap", "levels": [0, 0], "when": "form < 2", "moves": "pour"},
+  {"shape": "tube", "path": [["-(form == 2 ? w * 0.24 : w * 0.35) + 0.004", "h - 0.036", 0], ["-(form == 2 ? w / 2 : w * 0.46) - 0.026", "h - 0.03", 0], ["-(form == 2 ? w / 2 : w * 0.46) - 0.03", "h * 0.34", 0], ["-(form == 2 ? w / 2 : w * 0.46) * 0.96 + 0.001", "h * 0.27", 0]], "at": [0, 0, 0], "radius": 0.012, "bend": 0.03, "section": "flat", "thick": 0.017, "material": "trim", "levels": [0, 2], "when": "form < 2", "moves": "pour"},
+  {"shape": "box", "size": [0.02, 0.006, 0.02], "at": ["-(form == 2 ? w / 2 : w * 0.46) - 0.012", "h * 0.29", 0], "pick": "lit ? 0 : 1", "round": 0.002, "material": ["led_blue", "plastic_grey"], "levels": [0, 0], "when": "form < 2", "moves": "pour"},
+  {"shape": "lathe", "points": [[0, 0.0], ["(form == 2 ? w / 2 : w * 0.46) - 0.012", 0.0], ["(form == 2 ? w / 2 : w * 0.46)", 0.012, 0.008], ["(form == 2 ? w / 2 : w * 0.46) * 0.96", "h * 0.3", 0.03], ["(form == 2 ? w * 0.24 : w * 0.35) * 1.05", "h * 0.52", 0.01], ["(form == 2 ? w * 0.24 : w * 0.35)", "h * 0.54"], [0, "h * 0.54"]], "at": [0, 0, 0], "material": "shell", "levels": [0, 2], "when": "form == 2", "moves": "pour"},
+  {"shape": "tube", "path": [["(form == 2 ? w / 2 : w * 0.46) * 0.8", "h * 0.27", 0], ["(form == 2 ? w / 2 : w * 0.46) * 1.12", "h * 0.36", 0], ["(form == 2 ? w / 2 : w * 0.46) * 1.22", "h * 0.55", 0]], "at": [0, 0, 0], "radius": 0.0125, "bend": 0.03, "material": "shell", "levels": [0, 2], "when": "form == 2", "moves": "pour"},
+  {"shape": "cyl", "size": [0.016, 0.02, 0.016], "at": ["(form == 2 ? w / 2 : w * 0.46) * 1.225", "h * 0.55 - 0.004", 0], "turn": [0, 0, -12], "round": 0.004, "material": "trim", "levels": [0, 1], "when": "form == 2", "moves": "pour"},
+  {"shape": "tube", "path": [["(i == 0 ? -1 : 1) * (form == 2 ? w / 2 : w * 0.46) * 0.62", "h * 0.43", 0], ["(i == 0 ? -1 : 1) * (form == 2 ? w / 2 : w * 0.46) * 0.66", "h * 0.8", 0], ["(i == 0 ? -1 : 1) * (form == 2 ? w / 2 : w * 0.46) * 0.4", "h - 0.012", 0]], "at": [0, 0, 0], "radius": 0.0055, "count": 2, "bend": 0.03, "material": "steel", "levels": [0, 1], "when": "form == 2", "moves": "pour"},
+  {"shape": "tube", "path": [["-(form == 2 ? w / 2 : w * 0.46) * 0.46", "h - 0.0135", 0], ["(form == 2 ? w / 2 : w * 0.46) * 0.46", "h - 0.0135", 0]], "at": [0, 0, 0], "radius": 0.0125, "material": "trim", "levels": [0, 2], "when": "form == 2", "moves": "pour"},
+  {"shape": "lathe", "points": [[0, 0], ["(form == 2 ? w * 0.24 : w * 0.35) - 0.006", 0], ["(form == 2 ? w * 0.24 : w * 0.35) - 0.002", 0.006, 0.003], ["(form == 2 ? w * 0.24 : w * 0.35) * 0.5", 0.014, 0.02], [0, 0.0155]], "at": [0, "form == 2 ? h * 0.535 : h - 0.031", 0], "pick": "form", "material": ["shell", "trim", "shell"], "levels": [0, 2], "moves": "lid"},
+  {"shape": "lathe", "points": [[0, 0], [0.007, 0], [0.007, 0.006], [0.015, 0.012, 0.004], [0.012, 0.019, 0.004], [0, 0.02]], "at": [0, "(form == 2 ? h * 0.535 : h - 0.031) + 0.0125", 0], "material": "trim", "levels": [0, 1], "moves": "lid"}
+ ],
+ "moving": [
+  {"id": "pour", "name": {"pt": "Chaleira", "en": "Kettle"}, "kind": "slide", "axis": [0, 1, 0], "open": 0.12, "seconds": 0.6, "say": {"pt": ["Tirar da base", "Pôr na base"], "en": ["Lift", "Put down"]}},
+  {"id": "lid", "name": {"pt": "Tampa", "en": "Lid"}, "kind": "hinge", "axis": [0, 0, 1], "at": ["-(form == 2 ? w * 0.24 : w * 0.35) + 0.004", "form == 2 ? h * 0.54 : h - 0.029", 0], "open": 78, "seconds": 0.5, "on": "pour"}
+ ],
+ "anchors": [
+  {"id": "use", "kind": "hand", "at": ["-(form == 2 ? w / 2 : w * 0.46)", "h * 0.7", 0], "face": 180},
+  {"id": "plug", "kind": "power", "at": [0, "0.01", "-w / 2"], "face": 0, "when": "form < 2"}
+ ],
+ "facts": [
+  {"id": "litres", "name": {"pt": "Capacidade", "en": "Holds"}, "is": "round(3.14 * (form == 2 ? w / 2 : w * 0.46) * (form == 2 ? w * 0.24 : w * 0.35) * h * (form == 2 ? 0.55 : 0.8) * 10000) / 10", "unit": "L"}
+ ]
+}

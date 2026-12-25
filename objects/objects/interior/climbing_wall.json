@@ -1,0 +1,68 @@
+{
+ "id": "climbing_wall",
+ "name": {"pt": "Parede de escalada", "en": "Climbing wall"},
+ "group": "interior.sport",
+ "place": "floor",
+ "source": "Medidas de mercado: painéis de compensado de 1,22 x 1,22 m e 18 mm com porcas de garra a cada 20 cm, inclinação de 0 a 40 graus, bloco de até 4,50 m sem corda, agarras de 5 a 16 cm presas por parafuso M10, colchão de 30 a 40 cm de espessura e 2 a 2,50 m de fundo",
+ "box": ["w", "top_y", "deep"],
+ "against": "inside",
+ "over": 0.12,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1.2, "max": 9, "step": 0.001, "default": 4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Fundo do colchão", "en": "Mat depth"}, "type": "length", "unit": "m", "min": 1.6, "max": 3.2, "step": 0.001, "default": 2.2, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 2.4, "max": 6, "step": 0.001, "default": 4, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "lean", "name": {"pt": "Inclinação para a frente", "en": "Lean"}, "type": "angle", "unit": "deg", "min": 0, "max": 40, "step": 1, "default": 14},
+  {"id": "density", "name": {"pt": "Quantidade de agarras", "en": "How many holds"}, "type": "ratio", "unit": "ratio", "min": 0.2, "max": 1, "step": 0.05, "default": 0.45},
+  {"id": "rope", "name": {"pt": "Cordas no alto", "en": "Top ropes"}, "type": "switch", "default": true},
+  {"id": "mat_", "name": {"pt": "Colchão", "en": "Crash mat"}, "type": "switch", "default": true},
+  {"id": "wood", "name": {"pt": "Painéis", "en": "Panels"}, "type": "material", "kinds": ["paint", "wood"], "default": "lacquer_white"},
+  {"id": "accent", "name": {"pt": "Painéis de destaque", "en": "Accent panels"}, "type": "material", "kinds": ["paint", "plastic", "metal"], "default": "pack_teal"},
+  {"id": "pad", "name": {"pt": "Capa do colchão", "en": "Mat cover"}, "type": "material", "kinds": ["mat", "vinyl", "fabric", "leather"], "default": "mat_blue", "when": "mat_"}
+ ],
+ "let": [
+  {"id": "up", "is": "(h - 0.32) / cos(lean)"},
+  {"id": "top_y", "is": "h"},
+  {"id": "deep", "is": "max(mat_ ? d + 0.2 : 0.4, up * sin(lean) + 0.35)"},
+  {"id": "zw", "is": "-deep / 2"},
+  {"id": "z0", "is": "zw + 0.15"},
+  {"id": "nx", "is": "max(1, round(w / 1.22))"},
+  {"id": "ny", "is": "max(1, round(up / 1.22))"},
+  {"id": "gx", "is": "max(4, min(14, round(w / 0.28)))"},
+  {"id": "gy", "is": "max(6, min(16, round(up / 0.24)))"},
+  {"id": "across", "is": "max(3, min(11, round(w / 0.5)))"},
+  {"id": "down", "is": "max(5, min(12, round(up / 0.48)))"},
+  {"id": "ribs", "is": "max(2, round(w / 1.22) + 1)"},
+  {"id": "ropes", "is": "max(1, floor(w / 1.6))"},
+  {"id": "mats", "is": "max(1, round(w / 1.6))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", 0.3, 0.02], "at": [0, 0, "z0 - 0.01"], "grain": "x", "material": "accent", "levels": [0, 2]},
+  {"shape": "box", "size": ["w / nx - 0.004", "up / ny - 0.004", 0.018], "at": ["-w / 2 + w / nx * (i % nx + 0.5)", "(0.3 + (up / ny * (floor(i / nx) + 0.5)) * cos(lean) - (-0.009) * sin(lean)) + (-(up / ny - 0.004) / 2)", "z0 + (up / ny * (floor(i / nx) + 0.5)) * sin(lean) + (-0.009) * cos(lean)"], "count": "nx * ny", "pick": "(i % nx + 2 * floor(i / nx)) % 4 == 1 ? 1 : 0", "turn": ["lean", 0, 0], "round": 0.002, "material": ["wood", "accent"], "levels": [0, 2]},
+  {"shape": "box", "size": [0.014, 0.014, 0.0008], "at": ["-w / 2 + w / gx * (i % gx + 0.5)", "(0.3 + (up / gy * (floor(i / gx) + 0.5)) * cos(lean) - (0.0004) * sin(lean)) + (-0.007)", "z0 + (up / gy * (floor(i / gx) + 0.5)) * sin(lean) + (0.0004) * cos(lean)"], "count": "gx * gy", "turn": ["lean", 0, 45], "hide": ["back", "left", "right", "top", "bottom"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "lathe", "let": [{"id": "a", "is": "i % across"}, {"id": "b", "is": "floor(i / across)"}, {"id": "u", "is": "-w / 2 + w / across * (a + 0.5 + 0.7 * (rand(i * 5 + 1) - 0.5))"}, {"id": "s_", "is": "0.2 + (up - 0.35) / down * (b + 0.5 + 0.6 * (rand(i * 5 + 2) - 0.5))"}, {"id": "kind_", "is": "floor(rand(i * 5 + 3) * 3.99)"}, {"id": "size_", "is": "0.045 + 0.035 * rand(i * 5 + 4)"}, {"id": "route", "is": "floor(rand(a * 3 + 7) * 4.99)"}], "points": [["size_", 0], ["size_ * 0.8", "size_ * 0.6"], [0, "size_ * 0.88"]], "at": ["u", "0.3 + (s_) * cos(lean) - (0) * sin(lean)", "z0 + (s_) * sin(lean) + (0) * cos(lean)"], "turn": ["90 + lean", 0, 0], "count": "across * down", "when": "kind_ == 0 && rand(i + 90) < density + 0.25", "pick": "route", "material": ["plastic_red", "plastic_blue", "plastic_yellow", "plastic_green", "pack_rose"], "levels": [0, 0]},
+  {"shape": "prism", "let": [{"id": "a", "is": "i % across"}, {"id": "b", "is": "floor(i / across)"}, {"id": "u", "is": "-w / 2 + w / across * (a + 0.5 + 0.7 * (rand(i * 5 + 1) - 0.5))"}, {"id": "s_", "is": "0.2 + (up - 0.35) / down * (b + 0.5 + 0.6 * (rand(i * 5 + 2) - 0.5))"}, {"id": "kind_", "is": "floor(rand(i * 5 + 3) * 3.99)"}, {"id": "size_", "is": "0.045 + 0.035 * rand(i * 5 + 4)"}, {"id": "route", "is": "floor(rand(a * 3 + 7) * 4.99)"}], "size": ["size_ * 0.9"], "points": [["-size_ * 1.3", "-size_ * 0.4"], ["size_ * 1.3", "-size_ * 0.5"], ["size_ * 1.1", "size_ * 0.3"], ["size_ * 0.2", "size_ * 0.62"], ["-size_ * 1.1", "size_ * 0.35"]], "at": ["u", "0.3 + (s_) * cos(lean) - (size_ * 0.45) * sin(lean)", "z0 + (s_) * sin(lean) + (size_ * 0.45) * cos(lean)"], "turn": ["lean", 0, 0], "round": 0.012, "count": "across * down", "when": "kind_ == 1 && rand(i + 90) < density + 0.25", "pick": "route", "material": ["plastic_red", "plastic_blue", "plastic_yellow", "plastic_green", "pack_rose"], "levels": [0, 0]},
+  {"shape": "lathe", "let": [{"id": "a", "is": "i % across"}, {"id": "b", "is": "floor(i / across)"}, {"id": "u", "is": "-w / 2 + w / across * (a + 0.5 + 0.7 * (rand(i * 5 + 1) - 0.5))"}, {"id": "s_", "is": "0.2 + (up - 0.35) / down * (b + 0.5 + 0.6 * (rand(i * 5 + 2) - 0.5))"}, {"id": "kind_", "is": "floor(rand(i * 5 + 3) * 3.99)"}, {"id": "size_", "is": "0.045 + 0.035 * rand(i * 5 + 4)"}, {"id": "route", "is": "floor(rand(a * 3 + 7) * 4.99)"}], "points": [["size_ * 0.8", 0], ["size_ * 0.48", "size_ * 0.55"], ["size_ * 0.82", "size_ * 1.05"], [0, "size_ * 1.25"]], "at": ["u", "0.3 + (s_) * cos(lean) - (0) * sin(lean)", "z0 + (s_) * sin(lean) + (0) * cos(lean)"], "turn": ["90 + lean", 0, 0], "count": "across * down", "when": "kind_ == 2 && rand(i + 90) < density + 0.25", "pick": "route", "material": ["plastic_red", "plastic_blue", "plastic_yellow", "plastic_green", "pack_rose"], "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "a", "is": "i % across"}, {"id": "b", "is": "floor(i / across)"}, {"id": "u", "is": "-w / 2 + w / across * (a + 0.5 + 0.7 * (rand(i * 5 + 1) - 0.5))"}, {"id": "s_", "is": "0.2 + (up - 0.35) / down * (b + 0.5 + 0.6 * (rand(i * 5 + 2) - 0.5))"}, {"id": "kind_", "is": "floor(rand(i * 5 + 3) * 3.99)"}, {"id": "size_", "is": "0.045 + 0.035 * rand(i * 5 + 4)"}, {"id": "route", "is": "floor(rand(a * 3 + 7) * 4.99)"}], "size": ["size_ * 0.95", "size_ * 0.6", "size_ * 0.42"], "at": ["u", "(0.3 + (s_) * cos(lean) - (size_ * 0.21) * sin(lean)) + (-size_ * 0.3)", "z0 + (s_) * sin(lean) + (size_ * 0.21) * cos(lean)"], "turn": ["lean", 0, "40 * rand(i) - 20"], "round": 0.006, "count": "across * down", "when": "kind_ == 3 && rand(i + 90) < density + 0.25", "pick": "route", "material": ["plastic_red", "plastic_blue", "plastic_yellow", "plastic_green", "pack_rose"], "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "a", "is": "i % across"}, {"id": "b", "is": "floor(i / across)"}, {"id": "u", "is": "-w / 2 + w / across * (a + 0.5 + 0.7 * (rand(i * 5 + 1) - 0.5))"}, {"id": "s_", "is": "0.2 + (up - 0.35) / down * (b + 0.5 + 0.6 * (rand(i * 5 + 2) - 0.5))"}, {"id": "kind_", "is": "floor(rand(i * 5 + 3) * 3.99)"}, {"id": "size_", "is": "0.045 + 0.035 * rand(i * 5 + 4)"}, {"id": "route", "is": "floor(rand(a * 3 + 7) * 4.99)"}], "size": ["size_ * 1.7", "size_ * 1.4", "size_ * 0.8"], "at": ["u", "(0.3 + (s_) * cos(lean) - (size_ * 0.4) * sin(lean)) + (-size_ * 0.7)", "z0 + (s_) * sin(lean) + (size_ * 0.4) * cos(lean)"], "count": "across * down", "when": "rand(i + 90) < density + 0.25", "pick": "route", "turn": ["lean", 0, 0], "hide": ["back", "bottom", "left", "right"], "material": ["plastic_red", "plastic_blue", "plastic_yellow", "plastic_green", "pack_rose"], "levels": [1, 2]},
+  {"shape": "tube", "path": [[0, "0.0301", "z0 - 0.06"], [0, 0.3, "z0 - 0.06"], ["0", "0.3 + (up) * cos(lean) - (-0.055) * sin(lean)", "z0 + (up) * sin(lean) + (-0.055) * cos(lean)"]], "at": ["-w / 2 + 0.05 + (w - 0.1) * i / (ribs - 1)", 0, 0], "radius": 0.03, "section": "square", "count": "ribs", "material": "iron_black", "levels": [0, 1]},
+  {"shape": "tube", "path": [[0, "top_y - 0.05", "z0 + up * sin(lean) - 0.06"], [0, "top_y - 0.05", "zw + 0.026"]], "at": ["-w / 2 + 0.05 + (w - 0.1) * i / (ribs - 1)", 0, 0], "radius": 0.025, "section": "square", "count": "ribs", "when": "up * sin(lean) > 0.1", "material": "iron_black", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.04", "0.3 + up * cos(lean) * 0.5", 0.05], "at": [0, 0, "z0 - 0.06"], "material": "iron_black", "levels": [2, 2]},
+  {"shape": "box", "size": ["w", 0.018, "up * sin(lean) + 0.13"], "at": [0, "top_y - 0.018", "z0 - 0.13 + (up * sin(lean) + 0.13) / 2"], "round": 0.002, "material": "accent", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.03, 0.03], "at": [0, "0.3 + up * cos(lean) * 0.5", "z0 + up * sin(lean) * 0.5 - 0.1"], "material": "iron_black", "levels": [0, 0]},
+  {"shape": "box", "size": [0.09, 0.05, 0.12], "at": ["-w / 2 + w / ropes * (i + 0.5)", "top_y - 0.075", "z0 + up * sin(lean) + 0.05"], "count": "ropes", "round": 0.006, "material": "steel", "levels": [0, 1], "when": "rope"},
+  {"shape": "tube", "path": [["-w / 2 + w / ropes * (i + 0.5) - 0.02", "top_y - 0.09", "z0 + up * sin(lean) + 0.07"], ["-w / 2 + w / ropes * (i + 0.5) - 0.02", "mat_ ? 0.4 : 0.05", "z0 + up * sin(lean) + 0.07"]], "at": [0, 0, 0], "radius": 0.008, "count": "ropes", "pick": "i", "material": ["pack_coral", "pack_navy", "pack_leaf"], "levels": [0, 1], "when": "rope"},
+  {"shape": "tube", "path": [["-w / 2 + w / ropes * (i + 0.5) + 0.02", "top_y - 0.09", "z0 + up * sin(lean) + 0.075"], ["-w / 2 + w / ropes * (i + 0.5) + 0.02", "0.95", "z0 + up * sin(lean) + 0.075"]], "at": [0, 0, 0], "radius": 0.008, "count": "ropes", "pick": "i", "material": ["pack_coral", "pack_navy", "pack_leaf"], "levels": [0, 1], "when": "rope"},
+  {"shape": "tube", "path": [["0.02 * 1.0", "0.045 * 0.0", 0], ["0.02 * 0.809", "0.045 * 0.588", 0], ["0.02 * 0.309", "0.045 * 0.951", 0], ["0.02 * -0.309", "0.045 * 0.951", 0], ["0.02 * -0.809", "0.045 * 0.588", 0], ["0.02 * -1.0", "0.045 * 0.0", 0], ["0.02 * -0.809", "0.045 * -0.588", 0], ["0.02 * -0.309", "0.045 * -0.951", 0], ["0.02 * 0.309", "0.045 * -0.951", 0], ["0.02 * 0.809", "0.045 * -0.588", 0], ["0.02 * 1.0", "0.045 * 0.0", 0]], "at": ["-w / 2 + w / ropes * (i + 0.5) + 0.02", 0.91, "z0 + up * sin(lean) + 0.075"], "radius": 0.006, "count": "ropes", "material": "chrome", "levels": [0, 0], "when": "rope"},
+  {"shape": "box", "size": ["w / mats - 0.01", 0.32, "d - 0.02"], "at": ["-w / 2 + w / mats * (i + 0.5)", 0, "z0 + 0.02 + d / 2"], "count": "mats", "round": 0.02, "material": "pad", "levels": [0, 2], "when": "mat_"},
+  {"shape": "box", "size": ["w / mats - 0.08", 0.006, 0.004], "at": ["-w / 2 + w / mats * (i + 0.5)", 0.155, "z0 + 0.02 + d - 0.0095"], "count": "mats", "material": "plastic_black", "levels": [0, 0], "when": "mat_"},
+  {"shape": "box", "size": [0.16, 0.03, 0.016], "at": ["-w / 2 + w / mats * (i + 0.5)", 0.2, "z0 + 0.02 + d - 0.006"], "count": "mats", "round": 0.005, "material": "plastic_black", "levels": [0, 0], "when": "mat_"},
+  {"shape": "box", "size": ["w / mats * 0.5", 0.002, 0.1], "at": ["-w / 2 + w / mats * (i + 0.5)", 0.3195, "z0 + 0.02 + d - 0.3"], "count": "mats", "hide": ["bottom"], "material": "accent", "levels": [0, 1], "when": "mat_"}
+ ],
+ "anchors": [
+  {"id": "climber", "kind": "stand", "at": ["-w / 2 + w / ropes * (i + 0.5)", "mat_ ? 0.32 : 0", "z0 + min(1, d * 0.5)"], "face": 180, "count": "ropes"}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área escalável", "en": "Climbing area"}, "is": "w * up", "unit": "m2"}
+ ]
+}

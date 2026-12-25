@@ -1,0 +1,71 @@
+{
+ "id": "fuel_canopy",
+ "name": {"pt": "Cobertura de posto", "en": "Fuel station canopy"},
+ "group": "build.lot_special",
+ "place": "ground",
+ "source": "Medidas de mercado: cobertura de posto com 5,00 m ou mais livres, testeira de 80 cm a 1,00 m, colunas a cada 6 a 9 m com 40 a 60 cm, balanço de 2,50 a 4,00 m, ilhas de 1,00 a 1,20 m de largura por 15 cm, luminárias de 60 x 60 cm a cada 3 m",
+ "box": ["w", "h", "d"],
+ "over": 0.03,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 5, "max": 32, "step": 0.001, "default": 12, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 5, "max": 24, "step": 0.001, "default": 8, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura total", "en": "Total height"}, "type": "length", "unit": "m", "min": 4.6, "max": 8, "step": 0.001, "default": 5.9, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "fascia", "name": {"pt": "Altura da testeira", "en": "Fascia height"}, "type": "length", "unit": "m", "min": 0.5, "max": 1.4, "step": 0.01, "default": 0.9},
+  {"id": "island", "name": {"pt": "Ilhas com protetores", "en": "Islands with guards"}, "type": "switch", "default": true},
+  {"id": "lit", "name": {"pt": "Testeira com luz", "en": "Lit fascia"}, "type": "switch", "default": true},
+  {"id": "body", "name": {"pt": "Testeira", "en": "Fascia"}, "type": "material", "kinds": ["paint", "metal", "plastic"], "default": "signal_white"},
+  {"id": "band", "name": {"pt": "Faixa", "en": "Band"}, "type": "material", "kinds": ["paint", "metal", "plastic"], "default": "lacquer_blue"},
+  {"id": "post_", "name": {"pt": "Colunas", "en": "Columns"}, "type": "material", "kinds": ["paint", "metal", "plastic"], "default": "lacquer_white"}
+ ],
+ "let": [
+  {"id": "yu", "is": "h - fascia + 0.12"},
+  {"id": "hi", "is": "island ? 0.15 : 0"},
+  {"id": "nc", "is": "max(1, round((w - 1) / 6.5))"},
+  {"id": "nr", "is": "d > 11 ? 2 : 1"},
+  {"id": "cp", "is": "w / nc"},
+  {"id": "rp", "is": "d / nr"},
+  {"id": "il", "is": "min(cp - 1.4, 4.6)"},
+  {"id": "nt", "is": "max(3, round(d / 0.6))"},
+  {"id": "ns", "is": "round(w / 3)"},
+  {"id": "lx", "is": "max(2, round(w / 3))"},
+  {"id": "lz", "is": "max(2, round(d / 3.2))"},
+  {"id": "nj", "is": "max(3, round(w / 2))"},
+  {"id": "nl_", "is": "clamp(round(w / 6), 1, 4)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": [0.44, "yu", 0.44], "at": ["(i % nc - (nc - 1) / 2) * cp", 0, "(floor(i / nc) - (nr - 1) / 2) * rp"], "count": "nc * nr", "round": 0.02, "grain": "y", "material": "post_", "levels": [0, 2]},
+  {"shape": "box", "size": [0.47, 0.5, 0.47], "at": ["(i % nc - (nc - 1) / 2) * cp", "hi", "(floor(i / nc) - (nr - 1) / 2) * rp"], "count": "nc * nr", "round": 0.012, "material": "band", "levels": [0, 1]},
+  {"shape": "box", "size": [0.56, 0.05, 0.56], "at": ["(i % nc - (nc - 1) / 2) * cp", "yu - 0.05", "(floor(i / nc) - (nr - 1) / 2) * rp"], "count": "nc * nr", "round": 0.01, "material": "post_", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.15], "points": [["-il / 2", -0.6, 0.3], ["il / 2", -0.6, 0.3], ["il / 2", 0.6, 0.3], ["-il / 2", 0.6, 0.3]], "at": ["(i % nc - (nc - 1) / 2) * cp", "(0.15) / 2", "(floor(i / nc) - (nr - 1) / 2) * rp"], "turn": [-90, 0, 0], "count": "nc * nr", "round": 0.02, "material": "kerb", "levels": [0, 2], "when": "island"},
+  {"shape": "prism", "size": [0.008], "points": [["-il / 2 + 0.1", -0.5, 0.25], ["il / 2 - 0.1", -0.5, 0.25], ["il / 2 - 0.1", 0.5, 0.25], ["-il / 2 + 0.1", 0.5, 0.25]], "at": ["(i % nc - (nc - 1) / 2) * cp", "0.149 + (0.008) / 2", "(floor(i / nc) - (nr - 1) / 2) * rp"], "turn": [-90, 0, 0], "count": "nc * nr", "material": "concrete_fair", "levels": [0, 1], "when": "island"},
+  {"shape": "tube", "path": [["(i % 2 == 0 ? -1 : 1) * (il / 2 - 0.22)", 0.14, -0.38], ["(i % 2 == 0 ? -1 : 1) * (il / 2 - 0.22)", 0.72, -0.38], ["(i % 2 == 0 ? -1 : 1) * (il / 2 - 0.22)", 0.72, 0.38], ["(i % 2 == 0 ? -1 : 1) * (il / 2 - 0.22)", 0.14, 0.38]], "at": ["(floor(i / 2) % nc - (nc - 1) / 2) * cp", 0, "(floor(i / 2 / nc) - (nr - 1) / 2) * rp"], "radius": 0.045, "count": "nc * nr * 2", "bend": 0.12, "material": "safety_yellow", "levels": [0, 1], "when": "island"},
+  {"shape": "box", "size": ["w - 0.1", 0.04, "d - 0.1"], "at": [0, "yu - 0.001", 0], "material": "signal_white", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.12", 0.004, 0.006], "at": [0, "yu - 0.0035", "-d / 2 + d * (i + 1) / (nt + 1)"], "count": "nt", "material": "plastic_grey", "levels": [0, 0]},
+  {"shape": "box", "size": [0.006, 0.004, "d - 0.12"], "at": ["-w / 2 + w * (i + 1) / (ns + 1)", "yu - 0.0032", 0], "count": "min(ns, 40)", "material": "plastic_grey", "levels": [0, 0]},
+  {"shape": "box", "size": [0.66, 0.03, 0.66], "at": ["-w / 2 + w * (i % lx + 0.5) / lx", "yu - 0.028", "-d / 2 + d * (floor(i / lx) + 0.5) / lz"], "count": "lx * lz", "round": 0.004, "material": "alu_natural", "levels": [0, 1]},
+  {"shape": "box", "size": [0.56, 0.006, 0.56], "at": ["-w / 2 + w * (i % lx + 0.5) / lx", "yu - 0.0325", "-d / 2 + d * (floor(i / lx) + 0.5) / lz"], "count": "lx * lz", "material": "lamp_cool", "levels": [0, 1]},
+  {"shape": "box", "size": ["w * 0.9", 0.006, 0.4], "at": [0, "yu - 0.008", "-d / 2 + d * (i + 0.5) / lz"], "count": "lz", "material": "lamp_cool", "levels": [2, 2]},
+  {"shape": "box", "size": ["w", "fascia", 0.06], "at": [0, "h - fascia", "(i == 0 ? -1 : 1) * (d / 2 - 0.03)"], "count": 2, "round": 0.012, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": [0.06, "fascia", "d - 0.12"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.03)", "h - fascia", 0], "count": 2, "round": 0.01, "hide": ["front", "back"], "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w + 0.02", "fascia * 0.34", 0.075], "at": [0, "h - fascia * 0.86", "(i == 0 ? -1 : 1) * (d / 2 - 0.0275)"], "count": 2, "round": 0.004, "material": "band", "levels": [0, 2]},
+  {"shape": "box", "size": [0.075, "fascia * 0.34", "d - 0.13"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.0275)", "h - fascia * 0.86", 0], "count": 2, "hide": ["front", "back"], "material": "band", "levels": [0, 2]},
+  {"shape": "box", "size": ["w + 0.03", 0.05, 0.085], "at": [0, "h - fascia * 0.92", "(i == 0 ? -1 : 1) * (d / 2 - 0.0275)"], "count": 2, "pick": "lit", "round": 0.004, "material": ["plastic_grey", "lamp_strip"], "levels": [0, 2]},
+  {"shape": "box", "size": [0.085, 0.05, "d - 0.14"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.0275)", "h - fascia * 0.92", 0], "count": 2, "pick": "lit", "hide": ["front", "back"], "material": ["plastic_grey", "lamp_strip"], "levels": [0, 2]},
+  {"shape": "box", "size": ["w + 0.03", 0.03, 0.1], "at": [0, "h - 0.012", "(i == 0 ? -1 : 1) * (d / 2 - 0.035)"], "count": 2, "round": 0.004, "material": "alu_natural", "levels": [0, 2]},
+  {"shape": "box", "size": [0.1, 0.03, "d - 0.17"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.035)", "h - 0.012", 0], "count": 2, "round": 0.004, "hide": ["front", "back"], "material": "alu_natural", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.14", 0.05, "d - 0.14"], "at": [0, "h - 0.3", 0], "material": "sheet_galvanised", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.14", 0.1, 0.22], "at": [0, "h - 0.27", 0], "round": 0.004, "material": "galvanised", "levels": [0, 1]},
+  {"shape": "box", "size": [0.5, 0.2, 0.5], "at": ["w * 0.3", "h - 0.26", "d * 0.25"], "round": 0.01, "material": "galvanised", "levels": [0, 1]},
+  {"shape": "box", "size": [0.006, "fascia * 0.5", 0.004], "at": ["-w / 2 + w * (floor(i / 2) + 1) / nj", "h - fascia * 0.52", "(i % 2 == 0 ? -1 : 1) * (d / 2 + 0.0005)"], "count": "2 * nj - 2", "material": "plastic_grey", "levels": [0, 0]}
+ ],
+ "lights": [
+  {"at": ["(i - (nl_ - 1) / 2) * w / nl_", "yu - 0.15", 0], "lumens": 6000, "kelvin": 5000, "cone": 150, "count": "nl_"}
+ ],
+ "anchors": [
+  {"id": "fill", "kind": "stand", "at": ["(i - (nc - 1) / 2) * cp", 0, "min(d / 2 - 1, 2.4)"], "face": 180, "count": "nc"}
+ ],
+ "facts": [
+  {"id": "clear", "name": {"pt": "Altura livre", "en": "Clear height"}, "is": "yu - 0.03", "unit": "m"},
+  {"id": "area", "name": {"pt": "Área coberta", "en": "Covered area"}, "is": "w * d", "unit": "m2"}
+ ]
+}
