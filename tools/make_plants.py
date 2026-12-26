@@ -678,8 +678,8 @@ PICTURES = {
     "clovers": clovers, "ivy": ivy_mat, "ivy_trail": ivy_trail, "plume": plume, "panicle": panicle, "spines": spines, "lily_pad": lily_pad,
     "lettuce": lambda: salad(22, 0.022, 5, 0.6), "cabbage": lambda: salad(23, 0.006, 4, 0.75), "feathers": feathers,
     "tomato": lambda: twigs(25, 3, 38, 8, 0.25, 0.11, 62, OVATE, 14, 0.82, 0.18, 4, teeth=0.22, pairs=True),
-    "soy": lambda: cushion(27, 170, 0.17, 0, draw=soy_leaf, reach=0.42),
-    "coffee": lambda: twigs(28, 1, 0, 8, 0.36, 0.125, 66, OVATE, 10, 0.84, 0.08, 7, pairs=True),
+    "soy": lambda: cushion(27, 105, 0.115, 0, draw=soy_leaf, reach=0.44, low=0.35, high=1.5),
+    "coffee": lambda: twigs(28, 5, 36, 7, 0.17, 0.062, 60, OVATE, 14, 0.84, 0.16, 5, 0.42, 1.45, pairs=True),
     "berries": berries, "tomatoes": tomatoes, "daisies": daisies, "daisies_heart": lambda: daisies(True), "hibiscus": hibiscus, "reed": reed, "cactus_pad": cactus_pad, "pad_spines": pad_spines, "pods": pods,
     "petal": petal, "corn": lambda: stand(35, 3, 10, 0.42, 0.058, 36, 96, True, True), "corn_one": lambda: stand(39, 1, 12, 0.56, 0.062, 34, 100, True, True), "rosette": rosette, "cane": lambda: stand(36, 6, 8, 0.50, 0.030, 14, 118),
 }

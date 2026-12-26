@@ -215,12 +215,12 @@ dry_leaves = recipe("dry_leaves", "Dry leaves", M + "fallen leaves of 5 to 15 cm
 CREST = lambda u: f"(form == 0 ? d * (-0.06 + 0.44 * {u} * {u}) : d * 0.10 * sin({u} * 210 + 360 * rand(4)))"
 TOP = lambda u: f"(hs * pow(max(0, 1 - {u} * {u}), 0.8) * (1 + 0.10 * sin({u} * 250 + 360 * rand(5)) - 0.05))"
 BACK = lambda u: f"(form == 0 ? d * (-0.5 + 0.88 * pow(abs({u}), 3)) : {CREST(u)} - d * 0.42 * sqrt(max(0, 1 - {u} * {u})))"
-WIND, LEE = 24, 3
+WIND, LEE = 15, 3  # rows of its two sides near by
 
 
 def dune_at(u, v):
     """A point of the dune: u from side to side, v from the back (0) over the crest (1) to the foot of the slip face (2)."""
-    return [f"{u} * w / 2", f"{TOP(u)} * ({v} < 1 ? pow(sin(90 * min(1, {v})), 1.25) : 2 - {v}) + ({v} > 0.12 && {v} < 0.97 ? 0.005 * ripples * min(1, hs) * (round({v} * 24) % 2 ? 1 : -1) * min(1, 4 * (1 - {u} * {u})) : 0) - 0.03 * step(0.999, abs({v} - 1)) - 0.06 * step(0.999, abs({u}))", f"({v} < 1 ? {BACK(u)} + ({CREST(u)} - {BACK(u)}) * {v} : {CREST(u)} + ({v} - 1) * {TOP(u)} * 1.5)"]
+    return [f"{u} * w / 2", f"{TOP(u)} * ({v} < 1 ? pow(sin(90 * min(1, {v})), 1.25) : 2 - {v}) - 0.03 * step(0.999, abs({v} - 1)) - 0.06 * step(0.999, abs({u}))", f"({v} < 1 ? {BACK(u)} + ({CREST(u)} - {BACK(u)}) * {v} : {CREST(u)} + ({v} - 1) * {TOP(u)} * 1.5)"]
 
 
 def dune_faces(C, wind, lee, lv):
@@ -234,9 +234,9 @@ def dune_faces(C, wind, lee, lv):
 
 
 sand_dune = recipe("sand_dune", "Sand dune", M + "windward side of 10 to 15 degrees, slip face of 32 to 34 degrees, crescent-shaped barchan with the horns pointing downwind; ripples of 8 to 15 cm", ["w", "hs", "d"],
-    [W(7, 2, 24), D(6, 3, 20, "Profundidade", "Depth"), H(1.3, 0.25, 4), choice("form", "Forma", "Form", "crescent", ("crescent", "Meia-lua", "Crescent"), ("ridge", "Cordão", "Ridge")), ratio("ripples", "Ondulações do vento", "Wind ripples", 0.7), ratio("grass", "Capim de praia", "Beach grass", 0.4), SAND(), stuff("leaf", "Cor do capim", "Grass colour", "leaf_straw", "leaf", "grass > 0")],
-    [dune_faces(16, WIND, LEE, MID), profile([[f"{BACK('u_')}", -0.02], [f"{CREST('u_')} + 1.5 * tp_", -0.02], [f"{CREST('u_')}", "tp_"]], "w / 30 * 1.01", ["u_ * w / 2", 0, 0], "sand", FAR, let=dict(u_="(i + 0.5) / 15 - 1", tp_=f"max(0.02, {TOP('u_')})"), count=30, joined=True),
-     *[rising(p, "leaf", many, dict(gc="i % 9", ru="0.9 * (rand(gc + 71) * 2 - 1)", rv="gc % 3 == 0 ? 0.15 + 0.5 * rand(gc + 72) : 1.75 + 0.3 * rand(gc + 73)", gl="(0.35 + 0.35 * rand(i + 74)) * clamp(0.5 + 0.35 * h, 0.4, 1.2)"), [dune_at("ru", "rv")[0] + " + 0.3 * gl * sin(i * 80)", f"max(-0.01, {dune_at('ru', 'rv')[1]}) - 0.02", dune_at("ru", "rv")[2] + " + 0.3 * gl * cos(i * 80)"], "10 + 26 * rand(i + 75)", "i * 137.5", "gl", "gl", lv) for p, many, lv in (("arching", "round(grass * 36)", ALL), ("arching", "round(grass * 27)", MID), ("tuft", "round(grass * 63)", NEAR))]],
+    [W(7, 2, 24), D(6, 3, 20, "Profundidade", "Depth"), H(1.3, 0.25, 4), choice("form", "Forma", "Form", "crescent", ("crescent", "Meia-lua", "Crescent"), ("ridge", "Cordão", "Ridge")), ratio("grass", "Capim de praia", "Beach grass", 0.4), SAND("dune_gold_wind"), stuff("leaf", "Cor do capim", "Grass colour", "leaf_straw", "leaf", "grass > 0")],
+    [dune_faces(20, WIND, LEE, NEAR), dune_faces(12, 7, 2, [1, 1]), profile([[f"{BACK('u_')}", -0.02], [f"{CREST('u_')} + 1.5 * tp_", -0.02], [f"{CREST('u_')}", "tp_"]], "w / 30 * 1.01", ["u_ * w / 2", 0, 0], "sand", FAR, let=dict(u_="(i + 0.5) / 15 - 1", tp_=f"max(0.02, {TOP('u_')})"), count=30, joined=True),
+     *[rising(p, "leaf", many, dict(gc="i % 9", ru="0.9 * (rand(gc + 71) * 2 - 1)", rv="gc % 3 == 0 ? 0.15 + 0.5 * rand(gc + 72) : 1.75 + 0.3 * rand(gc + 73)", gl="(0.35 + 0.35 * rand(i + 74)) * clamp(0.5 + 0.35 * h, 0.4, 1.2)"), [dune_at("ru", "rv")[0] + " + 0.3 * gl * sin(i * 80)", f"max(-0.01, {dune_at('ru', 'rv')[1]}) - 0.02", dune_at("ru", "rv")[2] + " + 0.3 * gl * cos(i * 80)"], "10 + 26 * rand(i + 75)", "i * 137.5", "gl", "gl", lv) for p, many, lv in (("arching", "round(grass * 36)", ALL), ("arching", "round(grass * 27)", MID), ("tuft", "round(grass * 27)", NEAR))]],
     dict(hs="min(h, 0.27 * d)"), over="0.3 * hs + 0.6", loose=True, below=0.05, facts=[fact("volume", "Areia, cerca de", "Sand, about", "round(w * d * hs * 0.3 * 10) / 10", "m3")])
 
 # ------------------------------------------------------------------ cliff
@@ -343,8 +343,9 @@ stream_bed = recipe("stream_bed", "Stream bed", M + "stream 60 cm to 3 m wide wi
      stone("rock", MID, "num", BANKS, 5, 3), stone("rock", FAR, "num", BANKS, 4, 1, rough="0"),
      *[flagstone(6, "ps", "ps * 0.72", "ps * 0.5", ["px", "0 - deep * (abs(pq) > 0.8 ? 0.55 - 0.1 * (abs(pq) - 0.8) : 0.94 - 0.42 * pow(abs(pq), 1.5)) + tk * 0.3", "pz"], TONES, lv, many, dict(sd=f"40 * i + {s}", pz="d * 0.97 * ((i + rand(sd + 31)) / n - 0.5)", pq="2.5 * (rand(sd + 32) - 0.5)", px=f"{MEANDER('pz')} + pq * {WET('pz', 1)}", ps="(0.03 + 0.06 * rand(sd + 33)) * (0.7 + 0.8 * size)"), soft=soft, tilt="24", pick="floor(rand(sd + 34) * 3.99)") for lv, many, s, soft in ((MID, 17, 50000, None), (NEAR, 56, 80000, 0.4))],
      # white water behind the stones and in the narrows, carried along
-     card_("foam_patch", "foam_white", "ps", "ps * 1.5", "round(num * 1.25)", {}, ["fx + ps * 0.75 * sin(ya)", "wl + 0.012 + 0.0008 * (i % 5)", "fz + ps * 0.75 * cos(ya)"], [-90, "ya", 0], ALL, moves="flow",
-           more={"k": "i % num", **{q: BANKS[q] for q in ("side", "oz", "mid_", "ox", "sx_", "sz_")}, "ps": "min(wet, 0.45 * d) * (i < num ? 0.16 + 0.10 * rand(i + 34) : 0.24)", "fz": "clamp(i < num ? oz + sz_ * 0.8 : oz + 0.5 * d / num, ps * 1.6 - d / 2, d / 2 - ps * 1.6 - 0.22)", "fx": f"i < num ? clamp(ox - side * sx_ * 0.5, {MEANDER('fz')} - 0.34 * wet, {MEANDER('fz')} + 0.34 * wet) : {MEANDER('fz')} + 0.5 * wet * (rand(i + 36) - 0.5)", "ya": "180 + 50 * (rand(i + 35) - 0.5)"}),
+     card_("foam_run", "water_foam", "ps", "fl_", "num + 3", {}, ["fx", "wl + 0.012 + 0.0008 * (i % 5)", "fz + fl_"], [-90, "way_", 0], ALL, moves="flow",
+           more={"k": "i % num", **{q: BANKS[q] for q in ("side", "oz", "mid_", "ox", "sx_", "sz_")}, "ps": "min(wet, 0.45 * d) * (0.15 + 0.10 * rand(i + 34))", "fl_": "ps * (2.6 + 1.2 * rand(i + 35))", "z0_": "i < num ? oz + sz_ * 0.5 : d * ((i - num + 0.5) / 3 - 0.5)", "fz": "clamp(z0_, 0.05 - d / 2, d / 2 - fl_ - 0.24)", "zm": "fz + fl_ / 2",
+                 "fx": f"i < num ? clamp(ox - side * sx_ * 0.35, {MEANDER('zm')} - 0.36 * wet, {MEANDER('zm')} + 0.36 * wet) : {MEANDER('zm')} + 0.38 * wet * (i % 2 ? 1 : -1)", "way_": f"atan2({MEANDER('(zm + 0.2)')} - {MEANDER('(zm - 0.2)')}, 0.4)"}),
      *[rising(p, "leaf_hedge", many, dict(side="i % 2 ? 1 : -1", gz="(d - 0.2) * (rand(i * 5 + 71) - 0.5)", gx=f"{MEANDER('gz')} + side * {WET('gz', 1)} * (1.45 + 0.5 * rand(i * 5 + 72))", gl=f"(0.16 + 0.2 * rand(i * 5 + 73)) * {t}"), ["clamp(gx, 0 - w / 2, w / 2)", "0 - deep * 0.3 * clamp((w / 2 - abs(gx)) / max(0.05, w / 2 - 1.35 * wet / 2), 0, 1) - 0.02", "gz"], "6 + 24 * rand(i * 5 + 74)", "360 * rand(i * 5 + 75)", "gl * 1.3", "gl", lv) for p, many, lv, t in (("tuft", "round(grass * 80)", MID, 1), ("arching", "round(grass * 24)", ALL, 1.5))]],
     dict(long_="max(3.2, d / round(d / 4.5 + 0.2))", wet="min(wet_w, w * 0.52)", wl="0 - deep * 0.36", num="clamp(2 * round(d / 0.7), 6, 14)"),
     moving=[dict(id="flow", name=two("Água", "Water"), kind="slide", axis=[0, 0, 1], at=[0, 0, 0], each=1, open=0.22, seconds=0.9, loop=True, say=dict(pt=["Correr", "Parar"], en=["Run", "Stop"]))],

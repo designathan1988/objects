@@ -325,7 +325,7 @@ def needles(name, twigs, size, long, thin, seed=8, fanned=1.35, stout=0.0):
     p.save()
 
 
-def plume(name, sprays=46, seed=12):
+def plume(name, sprays=84, seed=12):
     """Fine upright sprays of scale leaves, every one of its own height and place, so that no card ends in a line: cypress."""
     p = Picture(name, seed=seed)
     made = []
@@ -380,8 +380,8 @@ DRAWN = {
     "crown_shoots": lambda n: mass(n, 0.095, 0.022, lance, clumps=9, each=13, size=0.055, fan=2.8, seed=77),
     "crown_oakleaf": lambda n: mass(n, 0.080, 0.046, lobed, clumps=20, each=22, size=0.075, seed=21),
     "crown_oakleaf_in": lambda n: mass(n, 0.080, 0.046, lobed, clumps=20, each=22, size=0.075, seed=71, mean=0.23),
-    "crown_mango": lambda n: mass(n, 0.140, 0.032, lance, clumps=26, each=17, size=0.080, hang=0.35, seed=17),
-    "crown_mango_in": lambda n: mass(n, 0.140, 0.032, lance, clumps=26, each=17, size=0.080, hang=0.35, seed=67, mean=0.23),
+    "crown_mango": lambda n: mass(n, 0.118, 0.027, lance, clumps=40, each=20, size=0.068, hang=0.35, seed=17),
+    "crown_mango_in": lambda n: mass(n, 0.118, 0.027, lance, clumps=40, each=20, size=0.068, hang=0.35, seed=67, mean=0.23),
     "crown_smallleaf": lambda n: spray(n, 0.058, 0.032, arms=12, twigs=5, every=0.026, seed=31),
     "crown_tiny": lambda n: mass(n, 0.066, 0.036, clumps=20, each=24, size=0.074, seed=31),
     "crown_tiny_in": lambda n: mass(n, 0.066, 0.036, clumps=20, each=24, size=0.074, seed=81, mean=0.23),

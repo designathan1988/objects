@@ -127,7 +127,7 @@ FLOOR = dict(SPOT, x_="ux * (w - max(0.2, mat * 0.8))", z_="uz * (d - max(0.2, m
 def mats(many, size, seed, levels):
     rnd = lambda k: f"rand(i * 11 + {seed + k})"
     return [lying("ivy", "leaf", f"on == 0 ? {many} : 0", FLOOR, ["x_", f"0.04 + (thick_ - 0.09) * {rnd(1)}", "z_"], f"60 + 28 * {rnd(2)}", f"360 * {rnd(3)}", f"mat * {size} * (0.85 + 0.35 * {rnd(4)})", levels),
-            lying("ivy", "leaf", f"on == 1 ? {many} : 0", WALL, ["x_", "y_", f"0.015 + 0.08 * {rnd(1)}"], f"6 + 34 * {rnd(2)}", f"80 * ({rnd(3)} - 0.5)", f"mat * {size} * (0.85 + 0.35 * {rnd(4)})", levels, spin=f"140 * ({rnd(5)} - 0.5)")]
+            lying("ivy", "leaf", f"on == 1 ? {many} : 0", WALL, ["x_", "y_", f"0.012 + 0.035 * {rnd(1)}"], f"1 + 7 * {rnd(2)}", f"16 * ({rnd(3)} - 0.5)", f"mat * {size} * (0.85 + 0.35 * {rnd(4)})", levels, spin=f"140 * ({rnd(5)} - 0.5)")]
 
 
 ivy = recipe("ivy", "Ivy", M + "ivy with leaves of 4 to 10 cm, layer of 10 to 25 cm on the ground or of 5 to 20 cm on a wall, grows up to 3.00 m or more", ["w", "on == 1 ? h : thick_", "on == 1 ? 0.34 : d"],
