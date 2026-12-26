@@ -143,7 +143,7 @@ def flying_chair(up, shell="seat"):
 # ------------------------------------------------------------------ chapéu mexicano
 hoop8 = lambda r, tall, y, m="sign_gold": prism(tall, polygon(r, 8, 22.5), [0, f"{y} + {tall / 2}", 0], m, MID, turn=[-90, 0, 0])
 MA, MR = (lambda k: f"({k} < no ? {k} * 360 / no : ({k} - no + 0.5) * 360 / ni)"), (lambda k: f"({k} < no ? rp : rp - 1.2)")
-hat = recipe("mexican_hat", "Flying chairs", M + "chapéu mexicano de 12 a 24 m com a grade, 6 a 10 m de altura, 24 a 44 cadeiras em duas fileiras, cada uma em quatro correntes com barra e corrente de segurança, uma volta em 5 a 7 s, cadeiras a 55 cm do piso", ["w", "h", "w"],
+hat = recipe("chair_swing", "Flying chairs", M + "chapéu mexicano de 12 a 24 m com a grade, 6 a 10 m de altura, 24 a 44 cadeiras em duas fileiras, cada uma em quatro correntes com barra e corrente de segurança, uma volta em 5 a 7 s, cadeiras a 55 cm do piso", ["w", "h", "w"],
     [ACROSS(17, 12, 24), HIGH(7.6, 6, 10), count("seats", "Cadeiras na fileira de fora (0 = automático)", "Chairs in the outer ring (0 = automatic)", 0, 0, 20), SEATS("enamel_blue"), FIRST(), SECOND(), PAINT("pc", "Faixa do chapéu", "Hat band", "enamel_turquoise"), STEEL("enamel_cream"), LIT, FENCE],
     [deck("rd", "dk"), fence("rf"), booth("0 - rf * 0.76", "rf * 0.76", "135"), arch(["CHAPÉU", "MEXICANO"], "rf * cos(gin)", board="enamel_blue"),
      # the mast on its cross of beams, clad below with painted panels and mirrors

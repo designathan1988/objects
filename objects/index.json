@@ -273,7 +273,12 @@
   {
    "id": "city.events",
    "name": "Eventos",
-   "total": 16
+   "total": 15
+  },
+  {
+   "id": "city.rides",
+   "name": "Parque de diversões",
+   "total": 24
   },
   {
    "id": "nature.trees",
@@ -289,11 +294,6 @@
    "id": "nature.ground",
    "name": "Terreno",
    "total": 14
-  },
-  {
-   "id": "city.rides",
-   "name": "Parque de diversões",
-   "total": 22
   }
  ],
  "objects": [
@@ -11100,6 +11100,17 @@
    "picture": "objects/pictures/ticket_stand.png"
   },
   {
+   "id": "mexican_hat",
+   "name": {
+    "pt": "Chapéu mexicano",
+    "en": "Flying chairs"
+   },
+   "group": "city.rides",
+   "place": "ground",
+   "path": "objects/objects/city/mexican_hat.json",
+   "picture": "objects/pictures/mexican_hat.png"
+  },
+  {
    "id": "bonsai",
    "name": {
     "pt": "Bonsai",
@@ -11824,17 +11835,6 @@
    "place": "ground",
    "path": "objects/objects/nature/waterfall.json",
    "picture": "objects/pictures/waterfall.png"
-  },
-  {
-   "id": "mexican_hat",
-   "name": {
-    "pt": "Chapéu mexicano",
-    "en": "Flying chairs"
-   },
-   "group": "city.rides",
-   "place": "ground",
-   "path": "objects/objects/city/mexican_hat.json",
-   "picture": "objects/pictures/mexican_hat.png"
   }
  ]
 }

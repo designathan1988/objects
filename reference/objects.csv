@@ -1055,7 +1055,7 @@ enterprise;Enterprise;city.rides;4;ground;largura, comprimento, altura, módulos
 round_up;Round up;city.rides;4;ground;largura, comprimento, altura, módulos, cores;;;;;
 drop_tower;Torre de queda livre;city.rides;4;ground;largura, comprimento, altura, módulos, cores;;;;;
 mexican_hat;Chapéu mexicano;city.rides;4;ground;largura, comprimento, altura, módulos, cores;;;;;
-chair_swing;Balança que gira;city.rides;4;ground;largura, comprimento, altura, módulos, cores;;;;;
+chair_swing;Balança que gira (cadeiras voadoras);city.rides;4;ground;largura, comprimento, altura, módulos, cores;;;;;
 wave_swinger;Balança gigante que se inclina;city.rides;4;ground;largura, comprimento, altura, módulos, cores;;;;;
 tea_cups;Xícara maluca;city.rides;4;ground;largura, comprimento, altura, módulos, cores;;;;;
 tagada;Samba (disco que pula);city.rides;4;ground;largura, comprimento, altura, módulos, cores;;;;;
