@@ -10,5 +10,8 @@
 ["paint_meadow", "paint", "#6f9a45", null, 0.45, 0, null, null],
 ["paint_wood", "paint", "#2c5a38", null, 0.45, 0, null, null],
 ["paint_petal", "paint", "#e2557f", null, 0.45, 0, null, null],
-["paint_ivory", "paint", "#f3e6c4", null, 0.42, 0, null, null]
+["paint_ivory", "paint", "#f3e6c4", null, 0.42, 0, null, null],
+["ceiling_lake", "paint", "#e4ded4", "fair_painting_1", 0.55, 0, null, null, {"tile_m": 1.0}],
+["ceiling_sunset", "paint", "#e4ded4", "fair_painting_2", 0.55, 0, null, null, {"tile_m": 1.0}],
+["ceiling_meadow", "paint", "#e4ded4", "fair_painting_3", 0.55, 0, null, null, {"tile_m": 1.0}]
 ]}

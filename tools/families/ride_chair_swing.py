@@ -90,12 +90,12 @@ def scaled(points, sx, sy, ox=0.0, oy=0.0):
 oval = lambda n=20, r=1.0: [(r * math.cos(2 * math.pi * q / n), r * math.sin(2 * math.pi * q / n)) for q in range(n)]
 
 
-PAINTINGS = ["board_lake", "board_sunset", "board_meadow"]
+PAINTINGS = ["lake", "sunset", "meadow"]  # those of the ceiling are painted lighter: they hang in the shade
 
 
-def picture(sx, sy, oy, lift, pick, lv=MID):
+def picture(sx, sy, oy, lift, pick, lv=MID, of="board"):
     """A landscape behind an oval opening sx by sy (half across, half up): the whole of it on one leaf."""
-    return part("card", PAINTINGS, lv, (0, f"{oy} - {R4(sy + 0.01)}", lift), size=[f"2 * {sx} + 0.02", R4(2 * sy + 0.02)], fit=True, pick=pick)
+    return part("card", [f"{of}_{q}" for q in PAINTINGS], lv, (0, f"{oy} - {R4(sy + 0.01)}", lift), size=[f"2 * {sx} + 0.02", R4(2 * sy + 0.02)], fit=True, pick=pick)
 
 
 hole = lambda n, sx, sy, ox=0, oy=0: scaled(oval(n), sx, sy, ox, oy)
@@ -204,8 +204,8 @@ def field(r0, r1, long, mid, sx, sy, n, lv):
 
 
 line = lambda pts, z, r=0.013: rod(r, [[*q, 0] for q in pts + pts[:1]], "fair_gold", [0, 0, z], NEAR, 3)
-short = leaning("ta", [field("rh", "rm", "la", SY, 0.33, 0.25, 16, NEAR), field("rh", "rm", "la", SY, 0.33, 0.25, 8, [1, 1]), picture(0.33, 0.25, SY, 0.004, "k + 1"), framed(0.34, 0.26, SY, 0.02, r=0.024, n=16, lv=NEAR)])
-long_ = leaning("tb", [field("rm", "rb", "lb", OY, 0.94, 0.56, 24, NEAR), field("rm", "rb", "lb", OY, 0.94, 0.56, 10, [1, 1]), picture(0.94, 0.56, OY, 0.004, "k + 2"), framed(0.96, 0.58, OY, 0.02, r=0.045, n=22, lv=NEAR)])
+short = leaning("ta", [field("rh", "rm", "la", SY, 0.33, 0.25, 16, NEAR), field("rh", "rm", "la", SY, 0.33, 0.25, 8, [1, 1]), picture(0.33, 0.25, SY, 0.004, "k + 1", of="ceiling"), framed(0.34, 0.26, SY, 0.02, r=0.024, n=16, lv=NEAR)])
+long_ = leaning("tb", [field("rm", "rb", "lb", OY, 0.94, 0.56, 20, NEAR), field("rm", "rb", "lb", OY, 0.94, 0.56, 8, [1, 1]), picture(0.94, 0.56, OY, 0.004, "k + 2", of="ceiling"), framed(0.96, 0.58, OY, 0.02, r=0.045, n=20, lv=NEAR)])
 WAVE = [("rh", "rm", "yh", "ym", u, o) for u, o in ((0, 0.05), (0.35, 0.13), (0.7, 0.13))] + [("rm", "rb", "ym", "yb", u, o) for u, o in ((0.04, 0.08), (0.24, 0.13), (0.45, 0.2), (0.72, 0.13), (0.985, 0.07))]
 RIB = [[0, f"{y0} + ({y1} - {y0}) * {u} - {o}", f"({r0} + ({r1} - {r0}) * {u}) * cf"] for r0, r1, y0, y1, u, o in WAVE]
 ribs = [part("tube", "pb", MID, (0, 0, 0), points=[[-0.11, -0.03], [0.11, -0.03], [0.11, 0.2], [-0.11, 0.2]], path=RIB), bulbs(RIB, "down")]

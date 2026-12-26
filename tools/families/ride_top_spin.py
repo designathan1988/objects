@@ -135,7 +135,6 @@ tower = pair(
 # ------------------------------------------------------------------ the ground: deck, fence, steps
 DX = "(gx + 1.98)"  # half the deck
 SX, SW = "(gx - 0.95)", 1.5  # the two stairs: where, how wide
-SIDES_ = ("front", "back", "left", "right", "top", "bottom")
 HANG = [[u, v] for arc_ in ([(q / 8, 1.0 - 0.86 * math.sin(math.pi * q / 8) ** 0.6) for q in range(9)], [(0.86 - 0.72 * q / 8, 1.0 - 0.6 * math.sin(math.pi * q / 8) ** 0.6) for q in range(9)]) for u, v in arc_]
 
 
