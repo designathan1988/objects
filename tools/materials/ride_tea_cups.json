@@ -6,6 +6,11 @@
 ["glaze_mint", "paint", "#a9dfb9", null, 0.2, 0, null, null],
 ["glaze_lilac", "paint", "#c9b0e6", null, 0.2, 0, null, null],
 ["glaze_peach", "paint", "#f7bf92", null, 0.2, 0, null, null],
+["tread_red", "metal", "#c8202a", "tread_plate", 0.45, 0.05, null, null],
+["tread_yellow", "metal", "#e8b010", "tread_plate", 0.45, 0.05, null, null],
+["tread_purple", "metal", "#5b2a9a", "tread_plate", 0.45, 0.05, null, null],
+["tread_green", "metal", "#16803c", "tread_plate", 0.45, 0.05, null, null],
+["tread_orange", "metal", "#e8701a", "tread_plate", 0.45, 0.05, null, null],
 ["deck_plum", "metal", "#6b47a6", "tread_plate", 0.45, 0.05, null, null],
 ["deck_rose", "metal", "#d9699f", "tread_plate", 0.45, 0.05, null, null],
 ["deck_night", "metal", "#2f3d8c", "tread_plate", 0.45, 0.05, null, null]

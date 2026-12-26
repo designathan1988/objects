@@ -96,9 +96,46 @@ def forked(p, ends, thick=0.013, f=0.5):
         p.line([root, (root + c) / 2 + np.array([0, 0.03]), c], thick * 0.6, f)
 
 
+def spray(name, long, wide, shape=oval, *, arms=11, twigs=5, every=0.03, angle=0.85, ahead=0.8, hook=0.16, droop=0.0, seed=5, bend=0.5):
+    """A branch end as it grows: a stem, arms that leave it on both sides, twigs on the arms, and leaves one after another along every twig. No
+    leaf hides more than its neighbour's half and the sky is seen between the twigs; what lies behind is dark, what lies in front is light."""
+    p = Picture(name, seed=seed)
+    stem = curve((0.5, 0), p.some(-0.06, 0.06), 0.80, p.some(-0.2, 0.2), 12)
+    p.line(stem, 0.012, 0.45)
+    lines = [(stem[7:], 1.1)]
+    for k in range(arms):
+        q, sg = (k + 0.6) / arms, 1 if k % 2 else -1
+        root = stem[min(11, int(1 + q * 11))]
+        size = 0.44 * np.sin(np.pi * (0.20 + 0.72 * q)) ** 0.8 * p.some(0.8, 1.12) + 0.06
+        a = sg * angle * (1.25 - 0.55 * q) * p.some(0.8, 1.15)
+        arm = curve(root, a, size, -a * bend + droop * sg, 8)
+        p.line(arm, 0.007, 0.5)
+        lines.append((arm[2:], p.some(0.6, 1.35)))
+        for j in range(twigs):
+            r, s = (j + p.some(0.3, 0.9)) / twigs, 1 if j % 2 else -1
+            foot, way_ = arm[min(7, int(1 + r * 7))], np.arctan2(*(arm[-1] - arm[0]))
+            twig = curve(foot, way_ + s * p.some(0.55, 1.0), size * p.some(0.26, 0.48), -s * 0.35, 5)
+            p.line(twig, 0.004, 0.5)
+            lines.append((twig, p.some(0.5, 1.5)))
+    leaves = []
+    for line, own in lines:
+        run = np.cumsum([0] + [np.hypot(*(b - a)) for a, b in zip(line, line[1:])])
+        many = max(2, int(run[-1] / every))
+        for k in range(many + 1):
+            at = min(len(line) - 2, int(np.searchsorted(run, k / many * run[-1], "right")) - 1)
+            part = (k / many * run[-1] - run[at]) / max(1e-6, run[at + 1] - run[at])
+            c, a = line[at] + (line[at + 1] - line[at]) * part, np.arctan2(*(line[at + 1] - line[at]))
+            sg = 0 if k == many else 1 if k % 2 else -1
+            leaves.append((0.12 + 0.95 * own * p.some(0.45, 1.5), c, a + sg * ahead * p.some(0.7, 1.3), long * p.some(0.72, 1.12) * (0.75 + 0.25 * (k < many * 0.8))))
+    for f, c, a, size in sorted(leaves, key=lambda v: v[0]):
+        end = c + way(a) * size  # none is cut off at the edge of the card
+        if 0.01 < end[0] < 0.99 and 0.0 < end[1] < 0.99:
+            p.leaf(c, a, size, wide * p.some(0.75, 1.1), f, shape, p.some(-hook, hook), shade=0.45)
+    p.save()
+
+
 def bough(name, long, wide, shape=oval, knots=9, apart=0.215, size=0.155, leaves=40, hook=0.16, seed=5):
-    """A forked branch end: knots of leaves with the sky between them, each dark inside and below and light above. The knots are what is still seen
-    from afar, so that one card never looks like one leaf."""
+    """A forked branch end of dense knots of leaves: what is clipped, or far away."""
     p = Picture(name, seed=seed)
     ends = scattered(p, knots, apart)
     forked(p, ends)
@@ -117,22 +154,24 @@ def bough(name, long, wide, shape=oval, knots=9, apart=0.215, size=0.155, leaves
     p.save()
 
 
-def feathers(name, seed=9, many=16):
-    """Fine leaves twice divided, each a small feather that arches off the twig: jacarandá, sibipiruna, flamboyant."""
+def feathers(name, seed=9, many=21, long=0.34, leaflet=0.046):
+    """Leaves twice divided, long and fine as a fern's, that arch off the twig: jacarandá, sibipiruna, flamboyant."""
     p = Picture(name, seed=seed)
-    ends = scattered(p, many, 0.145, 0.36, (0.14, 0.74))
-    forked(p, ends)
-    for c in ends:
-        for layer in range(3):
-            f = p.some(0.8, 1.25) * (0.45, 0.85, 1.5)[layer]
-            a = np.arctan2(c[0] - 0.5, 0.30) * 1.1 + (layer - 1) * p.some(0.45, 0.95) + p.some(-0.3, 0.3)
-            line = curve(c, a, p.some(0.17, 0.24), 0.5 * np.sign(a), 12)
-            p.line(line, 0.004, f)
-            for k in range(1, 13):
-                ahead, q = np.arctan2(*(line[k] - line[k - 1])), k / 12
-                small = 0.058 * np.sin(np.pi * min(1, 0.16 + 0.80 * q)) ** 0.7
-                for sg in (-1, 1):
-                    p.leaf(line[k], ahead + sg * p.some(0.9, 1.2), small, 0.0135, f * p.some(0.85, 1.15), lance, -sg * 0.18, shade=0.45, rib=False)
+    stem = curve((0.5, 0), p.some(-0.08, 0.08), 0.62, 0.1, 12)
+    p.line(stem, 0.012, 0.45)
+    drawn = []
+    for k in range(many):
+        q, sg = (k + 0.5) / many, 1 if k % 2 else -1
+        a = sg * (1.55 - 1.35 * q) * p.some(0.8, 1.15) if k < many - 1 else 0
+        drawn.append((p.some(0.35, 1.6), stem[min(11, int(2 + q * 10))], a, long * p.some(0.8, 1.12) * (1 - 0.2 * abs(q - 0.5)), sg))
+    for f, root, a, size, sg in sorted(drawn, key=lambda v: v[0]):
+        line = curve(root, a, size, sg * p.some(0.25, 0.8), 26)
+        p.line(line, 0.0045, f * 0.9)
+        for k in range(3, 27):
+            ahead, q = np.arctan2(*(line[k] - line[k - 1])), k / 26
+            small = leaflet * np.sin(np.pi * min(1, 0.10 + 0.84 * q)) ** 0.6
+            for s in (-1, 1):
+                p.leaf(line[k], ahead + s * p.some(1.0, 1.25), small, 0.0105, f * p.some(0.75, 1.25), lance, -s * 0.12, shade=0.35 if k % 2 else 0, rib=False)
     p.save()
 
 
@@ -152,40 +191,47 @@ def petals(p, c, r, f, many=5, heart=True):
         p.d.ellipse([x - e, y - e, x + e, y + e], fill=p.tone(f * 0.55))
 
 
-def blossom(name, heads, r, many, spread, seed=3):
-    """Flowers in round heads at the ends of the twigs, thick enough to hide the leaves."""
+def blossom(name, heads=15, ball=0.078, r=0.027, many=26, seed=3):
+    """Round heads of trumpet flowers at the ends of bare twigs, the sky between them: ipê."""
     p = Picture(name, seed=seed)
-    where = []
-    for k in range(400):
-        a, s = p.some(0, 6.283), 0.40 * np.sqrt(p.chance.random())
-        c = np.array([0.5, 0.52]) + way(a) * s * np.array([1.02, 1.02])
-        if all(np.hypot(*(c - o)) > spread * 1.18 for o in where):
-            where.append(c)
-        if len(where) == heads:
-            break
-    for c in where:
-        p.line([(0.5, 0.0), (0.5 + (c[0] - 0.5) * 0.35, c[1] * 0.5), c], 0.008, 0.55)
-    for c in sorted(where, key=lambda c: -c[1]):
+    ends = scattered(p, heads, ball * 2.05, 0.38, (0.14, 0.86))
+    forked(p, ends, 0.012, 0.28)
+    for c in ends:
+        own, size = p.some(0.75, 1.25), ball * p.some(0.72, 1.12)
         for k in range(many):
-            t = k / many
-            a, s = p.some(0, 6.283), spread * np.sqrt(p.chance.random()) * (1.05 - 0.35 * t)
-            petals(p, c + way(a) * s, r * p.some(0.8, 1.15), (0.5 + 0.95 * t) * p.some(0.88, 1.12) * (0.88 + 0.25 * np.cos(a)))
+            q, a = k / many, p.some(0, 6.283)
+            s = size * np.sqrt(1 - q) * p.some(0.75, 1.05)  # the rim first, what looks at us last
+            petals(p, c + way(a) * s, r * p.some(0.85, 1.2), own * (0.42 + 1.15 * q + 0.30 * np.cos(a)) * p.some(0.8, 1.2))
     p.save()
 
 
-def panicles(name, seed=4):
-    """Loose cones of small flowers, each at the end of its own twig: sibipiruna, jacarandá."""
+def bloom(name, heads=15, r=0.032, each=9, wide=0.066, seed=19):
+    """Single open flowers, loose along the twigs: flamboyant, paineira, quaresmeira."""
     p = Picture(name, seed=seed)
-    ends = scattered(p, 13, 0.165, 0.38, (0.10, 0.76))
-    forked(p, ends)
+    ends = scattered(p, heads, 0.165, 0.40, (0.12, 0.88))
+    forked(p, ends, 0.010, 0.35)
     for c in ends:
-        a, size, own = np.arctan2(c[0] - 0.5, c[1] + 0.25) * 1.1 + p.some(-0.45, 0.45), p.some(0.17, 0.25), p.some(0.75, 1.25)
-        line = curve(c, a, size, p.some(-0.4, 0.4), 10)
-        p.line(line, 0.005, 0.6)
-        for k in range(75):
-            q = p.chance.random() ** 0.8
-            spot = line[min(9, int(q * 10))] + way(a + np.pi / 2) * p.some(-1, 1) * 0.062 * (1.06 - q) ** 0.8
-            petals(p, spot, 0.019 * (1.2 - 0.4 * q), own * (0.45 + 1.05 * k / 75) * p.some(0.75, 1.25), heart=False)
+        own = p.some(0.7, 1.3)
+        for k in range(each):
+            a, s = p.some(0, 6.283), wide * p.some(0.35, 1.25)
+            petals(p, c + way(a) * s * np.array([1.2, 0.8]), r * p.some(0.8, 1.15), own * (0.5 + 1.0 * k / each) * p.some(0.8, 1.2))
+    p.save()
+
+
+def panicles(name, many=14, size=0.24, wide=0.050, r=0.0165, flowers=62, seed=4, upright=False):
+    """Loose cones of small bells or stars, each at the end of its own twig: jacarandá (they nod), sibipiruna (`upright` spikes)."""
+    p = Picture(name, seed=seed)
+    ends = scattered(p, many, 0.155, 0.38, (0.08, 0.72))
+    forked(p, ends, 0.010, 0.3)
+    for c in ends:
+        a = p.some(-0.25, 0.25) + (c[0] - 0.5) * (0.9 if upright else 2.4)
+        long, own = size * p.some(0.75, 1.15), p.some(0.7, 1.3)
+        line = curve(c, a, long, p.some(-0.3, 0.3), 10)
+        p.line(line, 0.005, 0.4)
+        for k in range(flowers):
+            q = p.chance.random() ** 0.85
+            spot = line[min(9, int(q * 10))] + way(a + np.pi / 2) * p.some(-1, 1) * wide * (1.08 - q) ** 0.7
+            petals(p, spot, r * (1.2 - 0.45 * q), own * (0.40 + 1.1 * k / flowers) * p.some(0.7, 1.3), heart=False)
     p.save()
 
 
@@ -274,6 +320,19 @@ def strands(name, long, wide, many, every, seed=13, spread=0.40):
     p.save()
 
 
+def rosettes(name, long, wide, heads=8, each=15, hook=0.22, seed=17, spread=2.5, thick=0.010):
+    """Long leaves that stand round the ends of the twigs like the rays of a star, the lower ones hanging: mango."""
+    p = Picture(name, seed=seed)
+    ends = scattered(p, heads, 1.45 * long, 0.38, (0.16, 0.84))
+    forked(p, ends, thick, 0.4)
+    for c in ends:
+        own, out = p.some(0.7, 1.3), np.arctan2(c[0] - 0.5, c[1] + 0.1)
+        for k in range(each):
+            a = out + spread * (1 - 0.75 * k / each) * (1 if k % 2 else -1) * p.some(0.6, 1.1)
+            p.leaf(c + way(a) * 0.012, a, long * p.some(0.75, 1.1), wide * p.some(0.85, 1.1), own * (0.40 + 1.0 * k / each) * p.some(0.75, 1.25), lance, hook * p.some(0.3, 1.2) * (1 if a > 0 else -1), shade=0.4)
+    p.save()
+
+
 def twigs(name, seed=15):
     """The bare end of a branch, forked again and again."""
     p = Picture(name, seed=seed)
@@ -291,22 +350,23 @@ def twigs(name, seed=15):
 
 
 DRAWN = {
-    "crown_bough": lambda n: bough(n, 0.082, 0.047, knots=10, apart=0.19, leaves=48),
-    "crown_oakleaf": lambda n: bough(n, 0.110, 0.072, lobed, knots=10, apart=0.19, leaves=36, seed=21),
-    "crown_mango": lambda n: bough(n, 0.19, 0.040, lance, knots=8, apart=0.23, leaves=40, size=0.13, seed=17),
-    "crown_smallleaf": lambda n: bough(n, 0.066, 0.041, knots=11, apart=0.19, size=0.135, leaves=54, seed=31),
-    "crown_canopy": lambda n: bough(n, 0.048, 0.031, knots=15, apart=0.165, size=0.118, leaves=74, seed=41),
+    "crown_bough": lambda n: spray(n, 0.072, 0.040),
+    "crown_oakleaf": lambda n: spray(n, 0.074, 0.044, lobed, arms=11, twigs=5, every=0.034, hook=0.1, seed=21),
+    "crown_mango": lambda n: rosettes(n, 0.135, 0.030, heads=13, each=14),
+    "crown_smallleaf": lambda n: spray(n, 0.058, 0.032, arms=12, twigs=5, every=0.026, seed=31),
+    "crown_canopy": lambda n: spray(n, 0.046, 0.027, arms=13, twigs=6, every=0.022, seed=41),
     "crown_feather": feathers,
-    "crown_blossom": lambda n: blossom(n, 10, 0.036, 62, 0.120),
-    "crown_bloom": lambda n: blossom(n, 15, 0.040, 20, 0.082, seed=19),
+    "crown_blossom": blossom,
+    "crown_bloom": bloom,
     "crown_panicle": panicles,
+    "crown_spike": lambda n: panicles(n, 17, 0.20, 0.030, 0.015, 46, 6, True),
     "crown_frond_a": lambda n: fronds(("crown_frond_a", "crown_frond_b", "crown_frond_c")),
     "crown_fan": fan,
     "crown_needle": lambda n: needles(n, 7, 0.62, 0.085, 0.0075),
     "crown_monkey": lambda n: needles(n, 11, 0.70, 0.058, 0.017, seed=10, fanned=1.5, stout=0.012),
     "crown_plume": plume,
     "crown_willow": lambda n: strands(n, 0.36, 0.055, 5, 0.12),
-    "crown_gum": lambda n: bough(n, 0.17, 0.027, lance, knots=9, apart=0.21, leaves=38, size=0.12, hook=0.30, seed=14),
+    "crown_gum": lambda n: spray(n, 0.150, 0.024, lance, arms=10, twigs=4, every=0.060, angle=0.7, ahead=0.35, hook=0.30, seed=14),
     "crown_twig": twigs,
 }
 if __name__ == "__main__":

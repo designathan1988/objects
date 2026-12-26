@@ -56,7 +56,7 @@ broadleaf = species("tree_broadleaf", "Broadleaf tree", "Usual sizes: broad-crow
                     [(5, 2, 18), (3, 1, 16), (1.7, 0.4, 5)], "bough", ["crown_mid", "bark_brown"], season="leaf")
 oak = species("tree_oak", "Oak", "Usual sizes: mature park oak 8 to 20 m high with a crown of 8 to 18 m, thick trunk of 40 to 90 cm and almost horizontal branches",
               [(9, 3, 20), (9.5, 2, 18), (2, 0.6, 5)], "oakleaf", ["crown_mid", "bark_dark"], season="leaf", card=(0.32, 0.23, 0.04, 2.1), thick=0.0165, flare=1.5, roots=5, into=0.38, limbs=(4, 0.5, 8), rise=(0.0, 0.55), arch=0.72, crook=0.17, share=0.66, crown=0.36, low=-0.55, full=1.15)
-IPE = dict(thick=0.0095, flare=1.25, roots=2, into=0.5, rise=(0.3, 0.75), arch=0.42, inner=0.68, crook=0.12, crown=0.34, low=-0.25, full=0.95)
+IPE = dict(near=(310, 70, 110), thick=0.0095, flare=1.25, roots=2, into=0.5, rise=(0.3, 0.75), arch=0.42, inner=0.68, crook=0.12, crown=0.34, low=-0.25, full=0.95)
 ipe_yellow = species("tree_ipe_yellow", "Yellow ipê", "Usual sizes: pavement yellow ipê 5 to 12 m high, crown of 4 to 8 m, trunk of 20 to 40 cm; flowers without leaves, from July to September",
                      [(8, 2.5, 16), (6, 1.5, 12), (2.6, 0.8, 6)], "bough", ["crown_mid", "bark_grey", "bloom_yellow"], season="bloom", blossom=("blossom", "2"), **IPE)
 ipe_pink = species("tree_ipe_pink", "Pink ipê", "Usual sizes: pink ipê 8 to 20 m high, rounded crown of 5 to 12 m, straight trunk of 30 to 60 cm; flowers without leaves, from June to August",
@@ -68,7 +68,7 @@ flamboyant = species("tree_flamboyant", "Flamboyant", "Usual sizes: flamboyant 6
 quaresmeira = species("tree_quaresmeira", "Quaresmeira", "Usual sizes: pavement quaresmeira 4 to 10 m high, crown of 3 to 7 m, slender trunk of 15 to 35 cm; purple flowers with five petals, twice a year",
                       [(6, 2, 12), (5, 1.2, 9), (1.8, 0.5, 4)], "mango", ["crown_deep", "bark_brown", "bloom_purple"], season="bloom", blossom=("bloom", "0.42 + 0.35 * v"), roots=2, limbs=(4, 0.6, 8), crown=0.42, low=-0.75, crook=0.12)
 sibipiruna = species("tree_sibipiruna", "Sibipiruna", "Usual sizes: street sibipiruna 8 to 16 m high, rounded crown of 8 to 14 m, trunk of 30 to 60 cm; yellow spikes from August to November",
-                     [(10, 3, 20), (9.5, 2, 16), (2.8, 0.8, 7)], "feather", ["crown_mid", "bark_grey", "bloom_yellow"], season="bloom", blossom=("panicle", "0.15 + 0.8 * v"), thick=0.0115, rise=(0.05, 0.65), crown=0.40, low=-0.7, full=1.1)
+                     [(10, 3, 20), (9.5, 2, 16), (2.8, 0.8, 7)], "feather", ["crown_mid", "bark_grey", "bloom_yellow"], season="bloom", blossom=("spike", "0.15 + 0.8 * v"), thick=0.0115, rise=(0.05, 0.65), crown=0.40, low=-0.7, full=1.1)
 mango = species("tree_mango", "Mango tree", "Usual sizes: mature mango tree 8 to 20 m high, dense round crown of 8 to 15 m, trunk of 50 to 90 cm; mango of 8 to 14 cm",
                 [(9.5, 2.5, 20), (10, 1.8, 18), (2, 0.5, 5)], "mango", ["crown_dark", "bark_dark"], dense=1, options=[ratio("load", "Mangas", "Mangoes", 0.6)], card=(0.32, 0.24, 0.04, 2.1), thick=0.015, roots=5, into=0.4, limbs=(4, 0.5, 8), crown=0.36, low=-0.95, full=1.3, crook=0.08,
                 fruit=("grove_mango", "0.055", "load * 70"), near=(250, 55, 100))

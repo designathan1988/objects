@@ -93,7 +93,7 @@ def tub(front_high=0.62):
     return [across(flank, 0.07, [0, 0, f"{side} * 0.43"], "scales", MID, count=2, round=0.02), across(low, 0.94, [0, 0, 0], "belly", MID, round=0.03), *[box(0.035, 0.2, 0.965, [x, 0.05, 0], "rib", NEAR, round=0.006) for x in (-0.36, -0.18, 0.0, 0.18, 0.36)], across([[0.4, 0.24], [0.53, 0.24], [0.54, front_high - 0.04], [0.48, front_high], [0.4, front_high - 0.05]], 0.84, [0, 0, 0], "scales", MID, round=0.02),
             across([[-0.54, 0.24], [-0.44, 0.24], [-0.4, 0.6], [-0.44, 0.84], [-0.5, 0.88], [-0.55, 0.82]], 0.84, [0, 0, 0], "cowl", MID, round=0.03), across([[-0.44, 0.24], [0.06, 0.24], [0.08, 0.38], [-0.24, 0.4], [-0.32, 0.72], [-0.4, 0.74]], 0.78, [0, 0, 0], "pad", MID, round=0.03),
             *[rod(0.018, [[a, b + 0.01, 0] for a, b in rim], [0, 0, s * 0.43], "iron", NEAR, sides_=3) for s in (1, -1)], rod(0.018, [[0.42, front_high - 0.05, -0.28], [0.3, front_high + 0.13, -0.26], [0.3, front_high + 0.13, 0.26], [0.42, front_high - 0.05, 0.28]], [0, 0, 0], "iron", NEAR), box(1.0, 1.0, 0.9, [0, 0.05, 0], "scales", FAR, hide="bottom", taper=0.86),
-            box(0.9, 0.06, 0.5, [0, 0.0, 0], "iron", MID), across(ngon(0.07, 8), 0.07, ["(i % 2 == 0 ? -1 : 1) * 0.32", 0.12 - RIDE, "(i < 2 ? -1 : 1) * 0.36"], "iron", NEAR, count=4), box(0.1, 0.26, 0.03, ["(i % 2 == 0 ? -1 : 1) * 0.32", 0.0 - RIDE, "(i < 2 ? -1 : 1) * 0.44"], "iron", NEAR, count=4)]
+            box(0.9, 0.06, 0.5, [0, 0.0, 0], "iron", MID), across(ngon(0.07, 8), 0.07, ["(i % 2 == 0 ? -1 : 1) * 0.32", 0.12 - RIDE, "(i < 2 ? -1 : 1) * 0.36"], "iron", NEAR, count=4), box(0.1, 0.21, 0.03, ["(i % 2 == 0 ? -1 : 1) * 0.32", 0.05 - RIDE, "(i < 2 ? -1 : 1) * 0.44"], "iron", NEAR, count=4)]
 
 
 def head():

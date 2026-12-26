@@ -6,6 +6,7 @@ from farm import hoop, lean, slopes
 from leisure_b import D, H, M, METAL, W, fore, side
 from facade import S
 from parts import on
+from ride_roller_coaster import facing
 
 TARP = lambda id, pt, en, d, when=None: stuff(id, pt, en, d, "tarp fabric", when)
 PAINT = lambda id, pt, en, d, when=None: stuff(id, pt, en, d, "paint metal", when)
@@ -169,7 +170,7 @@ def word(text, cap, y, z, m="safety_yellow"):
     whole = sum(S[c][0] for c in text) + gap * (len(text) - 1)
     at = -whole / 2
     for c in text:
-        out += [tube(None, [[f"({cap}) * {at + a:.4f}", f"({cap}) * {b:.4f}", 0] for a, b in stroke], [0, y, z], m, MID, points=[[-0.035, -0.012], [0.035, -0.012], [0.035, 0.012], [-0.035, 0.012]]) for stroke in S[c][1]]
+        out += [tube(None, [[f"({cap}) * {at + a:.4f}", f"({cap}) * {b:.4f}", 0] for a, b in stroke], [0, y, z], m, MID, points=facing(stroke, 0.07, 0.03, 0.02)) for stroke in S[c][1]]
         at += S[c][0] + gap
     return out
 

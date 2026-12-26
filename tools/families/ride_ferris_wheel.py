@@ -89,11 +89,12 @@ E8 = [[R4(0.93 * co(22.5 + 45 * q)), 0, R4(0.93 * si(22.5 + 45 * q))] for q in r
 rim16 = lambda r: [[R4(r * co(22.5 * q)), R4(r * si(22.5 * q))] for q in range(16)]
 valance = lambda m, pick=None: prism(0.06, rim16(1.0), [0, -0.51, 0], m, NEAR, turn=[-90, 0, 0], holes=[rim16(0.945)], pick=pick)
 skin = lambda m, pick: [
-    lying(0.93, BOWL, 0.55, m, ALL, round=0.24, pick=pick), lying(0.95, -2.43, 0.95, m, MID, 0.905, pick=pick)]
+    lying(0.93, BOWL, 0.55, m, MID, round=0.24, pick=pick), lying(0.93, BOWL, 1.2, m, FAR, pick=pick), lying(0.95, -2.43, 0.95, m, MID, 0.905, pick=pick)]
 tubs = [
     on("paint == 0", tub(skin(SKINS, "kc"), *[lying(0.962, y, 0.09, SECOND, NEAR, 0.94, pick="kc") for y in (-1.74, -1.94)], cyl(0.96, 0.26, [0, -0.52, 0], "paint_ivory", MID, top=0.12), valance(SKINS, "kc"))),
     on("paint == 1", tub(skin("one_", None), *[lying(0.962, y, 0.09, "enamel_yellow", NEAR, 0.94) for y in (-1.74, -1.94)], cyl(0.96, 0.26, [0, -0.52, 0], "paint_ivory", MID, top=0.12), valance("one_"))),
-    tub(lying(0.9, -1.93, 0.07, "graphite", NEAR, 0.5), rod(0.022, [*[[x, -1.3, z] for x, _, z in E8], [E8[0][0], -1.3, E8[0][2]]], "steel", lv=NEAR, sides=4), rod(0.018, [[0.86, -1.5, 0.356], [0.86, -1.3, 0.356]], "steel", lv=NEAR),
+    tub(box(1.8, 0.14, 1.8, [0, -0.5, 0], "paint_ivory", FAR)), spoked(rod(0.11, [[1.2, 0, ZH], ["rl", 0, "zl_"]], "enamel_red", lv=FAR, sides=3)),
+    tub(lying(0.9, -1.93, 0.07, "graphite", NEAR, 0.5), rod(0.022, [[E8[0][0], -1.5, E8[0][2]], *[[x, -1.3, z] for x, _, z in E8], [E8[0][0], -1.31, E8[0][2]]], "steel", lv=NEAR, sides=4),
         # door, table wheel on its post, shaft with two bearings
         prism(0.05, [[-0.3, -2.42], [0.3, -2.42], [0.3, -1.44], [0.22, -1.38], [-0.22, -1.38], [-0.3, -1.44]], [0, 0, 0.885], "paint_ivory", MID), rod(0.045, [[0, FLOOR, 0], [0, -0.02, 0]], "steel_brushed", sides=4), lying(0.29, -1.68, 0.045, "enamel_yellow", NEAR),
         rod(0.04, [[0, 0, -ZR - 0.12], [0, 0, ZR + 0.12]], "steel_brushed", lv=NEAR, sides=4))]
@@ -122,7 +123,7 @@ stand = [leg(s, w) for s in (1, -1) for w in (1, -1)] + [
     [{**cyl(0.44, 0.5, [0, "yh - 0.25", w * ZL], "legs", MID, round=0.03), "turn": [90, 0, 0]} for w in (1, -1)], [prism(0.5, [[-0.95, -0.7], [0.95, -0.7], [0.5, 0.42], [-0.5, 0.42]], [0, "yh", w * ZL], "legs", MID) for w in (1, -1)],
     # the frame on the ground that ties the four feet, a ladder up one leg
     [box("2 * fx + 0.6", 0.28, 0.24, [0, 0.12, w * ZL], "graphite", MID, round=0.01) for w in (1, -1)], [box(0.24, 0.24, 2 * ZL, [x, 0.12, 0], "graphite", MID) for x in ("0 - fx", "0 - fx / 2", 0, "fx / 2", "fx")],
-    [rod(0.02, [["fx + 0.05", KNEE + 0.4, z], ["1.35", "yh - 0.5", z]], "metal", lv=NEAR, sides=3) for z in (-ZL - 0.42, -ZL - 0.78)], [{**rod(0.014, [["fx + 0.05 + (1.3 - fx) * lu", f"{KNEE + 0.4} + (yh - {KNEE + 0.9}) * lu", -ZL - 0.42], ["fx + 0.05 + (1.3 - fx) * lu", f"{KNEE + 0.4} + (yh - {KNEE + 0.9}) * lu", -ZL - 0.78]], "metal", lv=NEAR, sides=3), "count": "min(34, round(yh / 0.45))", "let": lets(lu="(i + 0.5) / n")}]]
+    [rod(0.02, [["fx + 0.05", KNEE + 0.4, z], ["1.35", "yh - 0.5", z]], "metal", lv=NEAR, sides=3) for z in (-ZL - 0.42, -ZL - 0.78)], [{**rod(0.014, [["fx + 0.05 + (1.3 - fx) * lu", f"{KNEE + 0.4} + (yh - {KNEE + 0.9}) * lu", -ZL - 0.42], ["fx + 0.05 + (1.3 - fx) * lu", f"{KNEE + 0.4} + (yh - {KNEE + 0.9}) * lu", -ZL - 0.78]], "metal", lv=NEAR, sides=3), "count": "min(30, round(yh / 0.45))", "let": lets(lu="(i + 0.5) / n")}]]
 
 # ------------------------------------------------------------------ the drive: pairs of tyres under the rim behind
 TYRE, TA = 0.3, 14

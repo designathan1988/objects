@@ -19,7 +19,7 @@
   {"id": "stone", "name": {"pt": "Base e galeria", "en": "Base and gallery"}, "type": "material", "kinds": ["stone"], "default": "concrete_fair"}
  ],
  "let": [
-  {"id": "w_held", "is": "max(w, h / 9)"},
+  {"id": "w_held", "is": "max(w, h / 7)"},
   {"id": "rb", "is": "min(w_held / 2 - 0.28, h * 0.2)"},
   {"id": "rk", "is": "rb * 0.64"},
   {"id": "hl", "is": "clamp(h * 0.24, 3.6, 7)"},

@@ -19,7 +19,7 @@
   {"id": "metal", "name": {"pt": "Remate", "en": "Finial"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass", "when": "top"}
  ],
  "let": [
-  {"id": "dm", "is": "max(min(drum, h * 0.45), h - 1.4 * w)"},
+  {"id": "dm", "is": "max(min(drum, h * 0.45), h - 1.25 * w)"},
   {"id": "hd", "is": "h - dm"},
   {"id": "tw", "is": "twist"},
   {"id": "wh", "is": "min(dm * 0.55, w * 0.24)"}

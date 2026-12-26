@@ -26,7 +26,7 @@ def leaves(picture, m, long, wide, count, let, foot, az, el, roll, levels=NEAR, 
 
 
 def spreading(leaf, *, thick=0.012, flare=1.4, belly=0, roots=4, sprawl=1, wander=0.02, into=0.45, limbs=(3, 0.55, 8), rise=(0.05, 0.6), arch=0.7, inner=0.62, crook=0.10, share=0.62,
-              crown=0.42, low=-0.5, full=1.0, tips=(22, 5, 56), card=(0.30, 0.20, 0.04, 1.9), wide=1.0, high="h", first=None, lean="lean", more=None, near=(290, 80, 110), hanging=None, swing=8, cap=None, bare=None, bloom=None, blossom=None, fruit=None):
+              crown=0.42, low=-0.5, full=1.0, tips=(22, 5, 56), card=(0.27, 0.17, 0.035, 1.6), wide=1.0, high="h", first=None, lean="lean", more=None, near=(370, 90, 110), hanging=None, swing=8, cap=None, bare=None, bloom=None, blossom=None, fruit=None):
     """A tree that spreads. Gives (let, parts). The recipe has h, w, bole, age, dense, lean and the materials leaf, bark (and flower).
     trunk: `thick` radius for each metre of height and crown, `flare` of its foot, `belly` of a swollen one, `roots` and how far they `sprawl`, `wander`
     how much it bends, `into` how far up the crown it still runs;
@@ -61,7 +61,7 @@ def spreading(leaf, *, thick=0.012, flare=1.4, belly=0, roots=4, sprawl=1, wande
               wood("lx", "y0", "lz", "ex", "ey", "ez", "max(fine, rl)", "max(fine, rl * 0.3)", "bark", FAR, "mm + 1", {"m": "i", **limb}, lap=0)]
 
     # a branch: from a limb to a tip on the crown's outline
-    where = dict(v=f"0.96 - {0.96 - low} * (j + 0.5) / nt", aj="a0 + j * 137.508 + 16 * (rand(j * 3 + 201) - 0.5)", rho="0.84 + 0.20 * rand(j * 3 + 202)", ring=f"pow(1 - pow(abs(v), {2 * full}), {0.5 / full})", py="yb + rho * v * (v > 0 ? up_ : under)", px="cx + slant * (py / ht - 0.75) + rho * rin * ring * sin(aj)", pz="rho * rin * ring * cos(aj)",
+    where = dict(v=f"0.96 - {0.96 - low} * (j + 0.5) / nt", aj="a0 + j * 137.508 + 16 * (rand(j * 3 + 201) - 0.5)", rho="0.78 + 0.28 * rand(j * 3 + 202)", ring=f"pow(1 - pow(abs(v), {2 * full}), {0.5 / full})", py="yb + rho * v * (v > 0 ? up_ : under)", px="cx + slant * (py / ht - 0.75) + rho * rin * ring * sin(aj)", pz="rho * rin * ring * cos(aj)",
                  m="v > 0.80 ? mm : floor(((aj - a0 + 180 / mm) % 360) / (360 / mm))", **limb, ts=chance("j * 3 + 203", 0.34, 0.95), sx=on("ts")[0], sy=on("ts")[1], sz=on("ts")[2],
                  kx="(sx + px) / 2 + 0.16 * cs * (rand(j * 3 + 204) - 0.5)", ky="(sy + py) / 2 + 0.10 * abs(px - sx) + 0.10 * abs(pz - sz)", kz="(sz + pz) / 2 + 0.16 * cs * (rand(j * 3 + 205) - 0.5)", rs="rl * (1 - 0.68 * ts) * 0.5")
     out = lambda t: [bow("sx", "kx", "px", t), bow("sy", "ky", "py", t), bow("sz", "kz", "pz", t)]
@@ -73,6 +73,8 @@ def spreading(leaf, *, thick=0.012, flare=1.4, belly=0, roots=4, sprawl=1, wande
                   wood("ux", "uy", "uz", "ux + s * cos(el) * sin(az)", "uy + s * sin(el)", "uz + s * cos(el) * cos(az)", "max(fine * 0.75, rs * 0.22)", "max(0.0006, fine * 0.4)", "bark", NEAR, fine_twigs(260),
                        {"j": "i % nt", **where, "u": chance("i * 7 + 7001", 0.25, 1), "ux": out("u")[0], "uy": out("u")[1], "uz": out("u")[2], "az": "aj + 150 * (rand(i * 7 + 7002) - 0.5)", "el": "v * 40 + 25 + 70 * (rand(i * 7 + 7003) - 0.5)", "s": f"cs * {chance('i * 7 + 7004', 0.45, 0.95)}"}, bare, lap=0),
                   leaves("twig", "bark", "s", "s", fine_twigs(100), {"j": "i % nt", **where, "u": chance("i * 7 + 8001", 0.55, 1), "s": f"cs * {chance('i * 7 + 8002', 0.8, 1.3)}"}, out("u"), "aj + 90 * (rand(i * 7 + 8003) - 0.5)", "v * 40 + 20 + 40 * (rand(i * 7 + 8004) - 0.5)", "180 * rand(i * 7 + 8005)", ALL, bare)]
+    if blossom and blossom[1] == "2":  # it blooms without a leaf: its bare twigs are seen between the flowers
+        parts.append(leaves("twig", "bark", "s", "s", 60, {"j": "i % nt", **where, "u": chance("i * 7 + 8101", 0.3, 0.9), "s": f"cs * {chance('i * 7 + 8102', 0.8, 1.2)}"}, out("u"), "aj + 110 * (rand(i * 7 + 8103) - 0.5)", "v * 50 + 10 + 50 * (rand(i * 7 + 8104) - 0.5)", "180 * rand(i * 7 + 8105)", MID, bloom))
     if more:
         parts += more(SimpleNamespace(tx=tx, tz=tz, tr=tr, limb=limb, on=on))
     if bare == "1":
@@ -86,8 +88,9 @@ def spreading(leaf, *, thick=0.012, flare=1.4, belly=0, roots=4, sprawl=1, wande
             own["s"] = f"min({hanging} * {0.8 + 0.2 * big} * {chance(f'i * 7 + {salt + 1}', 0.7, 1.15)}, max(0.2, fy - 0.15))"
             turned = [f"aj + 200 * (rand(i * 7 + {salt + 2}) - 0.5)", f"-90 + {swing} * rand(i * 7 + {salt + 3}) + 70 * max(0, v - 0.3) * rand(i * 7 + {salt + 5})", f"120 * (rand(i * 7 + {salt + 4}) - 0.5)"]
         else:
+            own["sort_"] = f"rand(i * 7 + {salt + 5})"  # a spray that reaches out, one that hangs before the crown, one that leans back over it
             own["s"] = f"min(cs * {big} * {chance(f'i * 7 + {salt + 1}', 0.72, 1.12)}, max(0.4 * cs, fy))"
-            turned = [f"aj + 125 * (rand(i * 7 + {salt + 2}) - 0.5)", f"max(6, 44 * v + 14) + (rand(i * 7 + {salt + 5}) < 0.52 ? -90 : 90) + 64 * (rand(i * 7 + {salt + 3}) - 0.5)", f"60 * (rand(i * 7 + {salt + 4}) - 0.5)"]
+            turned = [f"aj + 150 * (rand(i * 7 + {salt + 2}) - 0.5)", f"(sort_ < 0.55 ? lerp(-44, 0, clamp(0.35 + 0.65 * v, 0, 1)) : sort_ < 0.80 ? min(-20, 40 * v - 72) : 90 + max(6, 44 * v + 14)) + 44 * (rand(i * 7 + {salt + 3}) - 0.5)", f"70 * (rand(i * 7 + {salt + 4}) - 0.5)"]
         tests = [t for t in ((bare and f"!({bare})"), when and when.replace("LOT", f"rand(i * 7 + {salt + 6})")) if t]
         return leaves(picture, m, "s", f"s * {wide * big if hanging else wide}", f"round(dense * {many})", own, [out("u")[0], "fy", out("u")[2]], *turned, levels, " && ".join(tests) or None)
     for picture, m, taken in [(leaf, "leaf", blossom and f"!({bloom} && LOT < {blossom[1]})")] + ([(blossom[0], "flower", f"{bloom} && LOT < {blossom[1]}")] if blossom else []):

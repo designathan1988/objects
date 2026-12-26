@@ -311,6 +311,6 @@ pergola = recipe("pergola_roof", "Roof pergola", M + "bioclimatic aluminium perg
     lights=[dict(at=["-w / 2 + w * (i + 0.5) / 3", "h - 0.28", 0], lumens=500, kelvin=3000, count=3, when="lit")],
     anchors=[anchor("shade", "stand", [0, 0, 0], 0), anchor("switch", "hand", ["w / 2 - 0.065", 1.15, "d / 2 - 0.2"], 180)], facts=[fact("area", "Área coberta", "Covered area", "w * d", "m2"), fact("blades", "Lâminas", "Blades", "nl * nm")])
 
-held(farol, "w", "max(w, h / 9)")  # a lighthouse is 4 to 9 times as high as wide
+held(farol, "w", "max(w, h / 7)")  # a lighthouse is 4 to 7 times as high as wide
 
 MORE = [spire, farol, hatch, dish, antenna, cell, rotor, duct, chiller, tower, lift_h, helipad, flagpole, rod, walkway, pergola]

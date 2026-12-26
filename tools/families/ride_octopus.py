@@ -81,51 +81,86 @@ hubs = one([
     lathe([[0.73, -0.1], [0.73, 0.15], [0.6, 0.22]], [0, 0, 0], "metal", NEAR), lathe([[0.73, -0.1], [0.73, 0.15]], [0, 0, 0], "metal", FROM_MID), bulbs([[R4(0.75 * si(q * 30)), 0.045, R4(0.75 * co(q * 30))] for q in range(13)], "right", lv=NEAR),
     flat_on(0.012, [[0.62 * x, 0.62 * y] for x, y in oval(16)], -0.112, "sea_deep", NEAR), flat_on(0.014, star(0.52, 0.42, 8), -0.126, "enamel_yellow", NEAR)])
 
-# ------------------------------------------------------------------ a car: a tub with the face of a fish
-CX_, CZ_ = 0.74, 0.76  # half its length and half its width
-bowed = lambda z: 0.1 * (1 - (z / CZ_) ** 2)
+# ------------------------------------------------------------------ a car: a shell curved on every side, open where one gets in, a bumper all round, rails on top
+CZ_ = 0.76  # half its width
+ENDS = {1: (0.79, 0.22, 20), -1: (0.75, 0.2, 9)}  # nose and tail: how far out, the radius of the corners, half the angle of the bow between them
 
 
-def plan(grow=0.0, front=3, back=2):
-    """The outline of a car from above, (x, -z): a bowed nose with soft corners, a square tail."""
-    out, r, b = [], 0.3, 0.16
-    for cx, cz, q0, q1, rr, n in ((CX_ - r, CZ_ - r, 90, 0, r, front), (CX_ - r, r - CZ_, 0, -90, r, front), (b - CX_, b - CZ_, 270, 180, b, back), (b - CX_, CZ_ - b, 180, 90, b, back)):
-        for q in range(n + 1):
-            a = rad(q0 + (q1 - q0) * q / n)
-            x, z = cx + (rr + grow) * math.cos(a), cz + (rr + grow) * math.sin(a)
-            out.append((x + (bowed(z) if x > 0.3 else 0), -z))
-        if cx > 0 and cz > 0:
-            out.append((CX_ + grow + 0.1, 0.0))
-    return acw([(R4(x), R4(y)) for x, y in out])
+def bow(way):
+    """The bow of an end as a circle that runs into its corners: (radius, its middle, a corner's middle x, z, its radius, half the bow's angle)."""
+    out, r, half = ENDS[way]
+    big = (CZ_ - r) / math.sin(rad(half)) + r
+    return big, out - big, out - big + (big - r) * math.cos(rad(half)), CZ_ - r, r, half
 
 
-LIP = lambda y, dip, z1: [[R4(CX_ + 0.02 + bowed(z) - (0.05 if abs(z) > z1 - 0.1 else 0)), R4(y + dip * (1 - (z / z1) ** 2)), R4(z)] for z in [z1 * (1 - q / 3) for q in range(7)]]
-tilted = lambda x, y, z: dict(at=[x, y, z], turn=[58, 90, 0])  # a round thing that looks forward and up
-nose_disc = lambda r, thick, x, y, z, m, lv=NEAR, n=14: prism(thick, [[R4(r * a), R4(r * b)] for a, b in oval(n)], [x, y, z], m, lv, turn=[-34, 90, 0])
+def around(way, d=0.0, corner=3, front=2, end=None):
+    """The outline of an end from above, (x, z), from one side to the other, `d` outside the shell; it begins at x = `end`."""
+    big, mid, cx, cz, r, half = bow(way)
+    pts = [(cx + (r + d) * math.cos(rad(a)), cz + (r + d) * math.sin(rad(a))) for a in [90 - (90 - half) * q / corner for q in range(corner + 1)]]
+    pts += [(mid + (big + d) * math.cos(rad(half - 2 * half * q / front)), (big + d) * math.sin(rad(half - 2 * half * q / front))) for q in range(1, front)]
+    pts += [(x, -z) for x, z in pts[corner::-1]]
+    pts = ([(end, CZ_ + d)] if end is not None else []) + pts + ([(end, -CZ_ - d)] if end is not None else [])
+    return [(R4(way * x), R4(z)) for x, z in pts]
+
+
+plan = lambda d, corner, front: acw([(x, -z) for x, z in around(1, d, corner, front) + around(-1, d, corner, 1)[::-1]])
+round_the = lambda way, line, m, lv, half: lathe([[R4(bow(way)[0] + d), y] for d, y in line], [R4(way * bow(way)[1]), 0, 0], m, lv, sweep=2 * half, turn=[0, R4((0 if way > 0 else 180) - half), 0])
+THICK_ = 0.13  # of the padded shell; its top is rolled over
+
+
+def shell(way, end):
+    """Nose or tail with the piece of side wall up to the doorway: one shell, soft at every edge."""
+    return flat_on(0.67, acw([(x, -z) for x, z in around(way, 0, 4, 2, end) + around(way, -THICK_, 1, 1, end)[::-1]]), 0.27, "car_c", NEAR, round=0.055)
+
+
+def rail(way, end, low, high):
+    """A bar round the top of an end; it goes down into the shell at the doorway."""
+    ring_ = around(way, -0.075, 2, 2, end)
+    return rod(0.02, [[ring_[0][0], low, ring_[0][1]], *[[R4(x + (0.05 * way if q in (0, len(ring_) - 1) else 0)), high, z] for q, (x, z) in enumerate(ring_)], [ring_[-1][0], low, ring_[-1][1]]], "lip_red", lv=NEAR, sides=4)
+
+
+FISH_FINS = acw([(-0.1, 0.1), (0.03, 0.31), (0.1, 0.31), (0.08, 0.08), (0.15, 0.03), (0.28, 0.18), (0.25, 0.0), (0.29, -0.15), (0.15, -0.03), (0.06, -0.1), (0.05, -0.27), (-0.1, -0.1)])
+FISH_BODY = [(-0.21, 0.0), (-0.16, 0.075), (-0.06, 0.13), (0.05, 0.1), (0.15, 0.02), (0.15, -0.02), (0.05, -0.1), (-0.06, -0.125), (-0.16, -0.075)]
+
+def fish(z, y, s):
+    """A fish in relief on the nose: a body with a belly, its fins and tail behind it, an eye."""
+    big, mid = bow(1)[:2]
+    a = deg(math.asin(z / big))
+    at = lambda d, dz=0.0: [R4(mid + (big + d) * math.cos(rad(a)) - dz * math.sin(rad(a))), y, R4(z + dz * math.cos(rad(a)))]
+    return [prism(0.02, [[R4(s * u), R4(s * v)] for u, v in FISH_FINS], at(0.02), "fin_c", NEAR, turn=[0, R4(90 - a), 0]),
+            prism(R4(0.12 * s), acw([(R4(s * u), R4(s * v)) for u, v in FISH_BODY]), at(0.03), "fish_c", NEAR, turn=[0, R4(90 - a), 0], round=R4(0.055 * s)),
+            prism(0.012, [[R4(0.024 * s * u), R4(0.024 * s * v)] for u, v in oval(8)], [*at(0.03 + 0.06 * s, 0.13 * s)[:1], R4(y + 0.035 * s), at(0.03 + 0.06 * s, 0.13 * s)[2]], "plastic_black", NEAR, turn=[0, R4(90 - a), 0])]
+
+
+def frame(half, low, high):
+    """A bright bead round the dark field, its corners cut; it follows the bow of the nose."""
+    big, mid = bow(1)[:2]
+    line = [(-half, low + 0.06), (-half, high - 0.06), (2 - half, high), (0, high), (half - 2, high), (half, high - 0.06), (half, low + 0.06), (half - 2, low), (0, low), (2 - half, low), (-half, low + 0.06)]
+    return rod(0.02, [[R4(mid + (big + 0.012) * math.cos(rad(u))), y, R4((big + 0.012) * math.sin(rad(u)))] for u, y in line], "fin_c", lv=NEAR, sides=3)
+
+
 CREAM = "enamel_cream"
 car = [
-    box(1.36, 0.05, 1.3, [0, 0.02, 0], "graphite", NEAR), flat_on(0.275, plan(0.025, 2, 1), 0.05, "silver_lacquer", NEAR, round=0.03), flat_on(0.28, plan(0.025, 1, 1), 0.05, "silver_lacquer", [1, 1]),
-    flat_on(0.44, plan(0, 3, 1), 0.32, "car_c", NEAR, round=0.045, holes=[[[-0.56, -0.62], [0.2, -0.62], [0.2, 0.62], [-0.56, 0.62]]]),
-    # the brow with its eyes, the lips
-    side_view(1.24, [(0.2, 0.74), (0.74, 0.74), (0.72, 0.84), (0.56, 0.96), (0.34, 1.0), (0.2, 0.98)], "car_c", NEAR, round=0.05),
-    *[q for g in (1, -1) for q in (nose_disc(0.17, 0.09, 0.66, 0.93, g * 0.37, "chrome", NEAR, 12), nose_disc(0.135, 0.04, 0.7, 0.955, g * 0.37, "lamp_cool", MID, 10), nose_disc(0.06, 0.02, 0.725, 0.968, g * 0.35, "plastic_black", NEAR, 8))],
-    rod(0.05, LIP(0.62, 0.035, 0.6), "lip_red", lv=NEAR, sides=4), rod(0.05, LIP(0.52, -0.06, 0.6), "lip_red", lv=NEAR, sides=4), rod(0.06, [LIP(0.57, 0, 0.55)[q] for q in (0, 3, 6)], "lip_red", lv=[1, 1], sides=3),
-    # fins, a tail, a shell on each side
-    *[prism(0.03, acw([(0.12, 0.4), (-0.06, 0.62), (-0.34, 0.66), (-0.24, 0.52), (-0.4, 0.42), (-0.22, 0.38), (-0.28, 0.27)]), [0, 0, g * (CZ_ + 0.008)], "fin_c", NEAR) for g in (1, -1)], side_view(0.05, [(-0.72, 0.5), (-0.98, 0.98), (-0.88, 0.7), (-1.0, 0.36)], "fin_c", NEAR, round=0.012),
-    # bench and back, the shell behind it, rails and bar
-    side_view(1.16, [(-0.5, 0.33), (0.02, 0.33), (0.02, 0.5), (-0.04, 0.54), (-0.4, 0.49), (-0.5, 0.49)], "leather_black", NEAR), side_view(1.14, [(-0.52, 0.5), (-0.4, 0.49), (-0.54, 1.12), (-0.62, 1.12)], "leather_black", NEAR, round=0.025), prism(0.08, acw([(-0.68, 0.7), (0.68, 0.7), (0.68, 1.0), (0.6, 1.12), (0.4, 1.17), (-0.4, 1.17), (-0.6, 1.12), (-0.68, 1.0)]), [-0.665, 0, 0], "car_c", NEAR, turn=[0, 90, 0]),
-    *[rod(0.018, eased([[-0.6, 0.98, g * 0.66], [-0.5, 1.06, g * 0.69], [0.12, 0.98, g * 0.69], [0.2, 0.75, g * 0.69]], 0.08, 1), "enamel_red", lv=NEAR, sides=4) for g in (1, -1)], rod(0.022, eased([[0.18, 0.78, 0.5], [-0.06, 0.8, 0.5], [-0.06, 0.8, -0.5], [0.18, 0.78, -0.5]], 0.1, 1), "enamel_yellow", lv=NEAR, sides=4),
-    side_view(1.42, [(-0.74, 0.3), (0.8, 0.3), (0.76, 0.86), (0.56, 0.97), (0.2, 0.97), (0.14, 0.76), (-0.44, 0.76), (-0.6, 1.16), (-0.72, 1.16)], "car_c", [1, 1]), side_view(1.4, [(-0.74, 0.04), (0.8, 0.04), (0.78, 0.86), (-0.4, 0.76), (-0.72, 1.14)], "car_c", FAR)]
+    flat_on(0.27, plan(0.02, 3, 2), 0.05, "silver_lacquer", MID), flat_on(0.012, plan(-0.05, 1, 1), 0.045, "graphite", MID),
+    shell(1, 0.16), shell(-1, 0.18),
+    # the nose: a dark field with fishes, two lamps in the bumper
+    round_the(1, [(0.006, 0.4), (0.006, 0.86)], "sea_deep", NEAR, 17.5), frame(17.5, 0.4, 0.86), *fish(0.02, 0.625, 1.0),
+    *[q for g in (1, -1) for q in (prism(0.03, acw([(-0.17, -0.055), (-0.14, -0.08), (0.14, -0.08), (0.17, -0.055), (0.17, 0.055), (0.14, 0.08), (-0.14, 0.08), (-0.17, 0.055)]), [0.777, 0.19, g * 0.36], "plastic_black", NEAR, turn=[0, 90 - g * 11, 0]), box(0.25, 0.09, 0.02, [0.797, 0.145, g * 0.363], "lamp_cool", NEAR, turn=[0, 90 - g * 11, 0], hide="back"))],
+    # bench and back, the bar across the knees, a rail round nose and tail
+    side_view(1.16, [(-0.6, 0.33), (-0.04, 0.33), (-0.03, 0.5), (-0.44, 0.47), (-0.55, 1.0), (-0.61, 1.0)], "leather_black", NEAR, round=0.02), rod(0.022, [[0.26, 0.86, 0.6], [-0.02, 0.8, 0.5], [-0.02, 0.8, -0.5], [0.26, 0.86, -0.6]], "enamel_yellow", lv=NEAR, sides=4), rail(1, 0.2, 0.9, 1.05), rail(-1, 0.22, 0.9, 1.05),
+    # farther off
+    flat_on(0.61, plan(0, 1, 1), 0.32, "car_c", [1, 1], holes=[[[-0.55, -0.6], [0.56, -0.6], [0.56, 0.6], [-0.55, 0.6]]]), box(0.5, 0.3, 1.1, [-0.3, 0.32, 0], "leather_black", [1, 1], hide="bottom left"), side_view(1.4, [(-0.74, 0.04), (0.8, 0.04), (0.78, 0.92), (-0.72, 0.92)], "car_c", FAR)]
 COLOURS = ["enamel_orange", "octo_blue", "enamel_yellow", "enamel_purple", "enamel_green"]
-FINS = ["enamel_yellow", "enamel_orange", "enamel_red", "enamel_yellow"]
+FINS = ["enamel_yellow", "enamel_orange", "enamel_red", "enamel_yellow", "enamel_orange"]
+FISHES = ["enamel_green", "enamel_yellow", "enamel_orange", "enamel_green", "enamel_yellow"]
 
 
 def painted(parts):
     """Every arm's cars in a colour of their own, or all in one."""
     out = []
     for p in flat_list(parts):
-        if p["material"] in ("car_c", "fin_c"):
-            many, one_ = (COLOURS, "one_") if p["material"] == "car_c" else (FINS, "enamel_yellow")
+        if p["material"] in ("car_c", "fin_c", "fish_c"):
+            many, one_ = {"car_c": (COLOURS, "one_"), "fin_c": (FINS, "enamel_yellow"), "fish_c": (FISHES, "enamel_green")}[p["material"]]
             out += [{**p, "material": many, "pick": "floor(k / 4)", "when": "paint == 0"}, {**p, "material": one_, "when": "paint == 1"}]
         else:
             out.append(p)
@@ -176,7 +211,7 @@ def tentacle():
     for k in range(0, len(TENT), 2):
         path = ([mid(TENT[k - 1], TENT[k])] if k else []) + TENT[k:k + 2] + ([mid(TENT[k + 1], TENT[k + 2])] if k + 2 < len(TENT) else [])
         path, t = [[0, OZ(y), OZ(z)] for z, y in eased(path, 0.25, 1)], THICK[k]
-        out.append(tube(t, path, [0, 0, 0], "octo", NEAR))
+        out.append(tube(t, path, [0, 0, 0], "octo", NEAR) if k < 9 else rod(t, path, "octo", lv=NEAR, sides=9))
         if k < 11:
             out.append(part("tube", "bulbs_white", NEAR, (0, 0, 0), points=[[-0.06, 0.05 - t], [-0.06, -0.01 - t], [0.06, -0.01 - t], [0.06, 0.05 - t]], path=path, fit=True, when="lit"))
     return out + [rod(0.17, [[0, OZ(y), OZ(z)] for z, y in [TENT[q] for q in (0, 2, 4, 6, 8, 10)]], "octo", lv=FROM_MID, sides=4)]

@@ -82,7 +82,7 @@ def car(*parts):
     return out
 
 
-def rounded(a, b, n=20, power=2.6):
+def rounded(a, b, n=20, power=3.2):
     """A long rounded shape seen from above, half a by half b."""
     out = []
     for q in range(n):
@@ -93,21 +93,23 @@ def rounded(a, b, n=20, power=2.6):
 
 flat_ = lambda outline, y, tall, m, lv=MID, **k: prism(tall, outline, [0, R4(y + tall / 2), 0], m, lv, turn=[-90, 0, 0], **k)
 side = lambda thick, points, m, lv=NEAR, z=0, **k: prism(thick, points, [0, 0, z], m, lv, **k)
-HOOD = [[0.0, 0.3], [0.86, 0.29], [0.91, 0.36], [0.89, 0.46], [0.8, 0.565], [0.52, 0.69], [0.26, 0.765], [0.1, 0.73], [0.03, 0.56]]
-TAIL = [[-0.9, 0.32], [-0.82, 0.29], [-0.5, 0.29], [-0.5, 0.5], [-0.58, 0.8], [-0.66, 0.92], [-0.82, 0.9], [-0.89, 0.76], [-0.92, 0.52]]
-SILL = [[-0.6, 0.31], [0.25, 0.31], [0.25, 0.68], [0.12, 0.62], [0.0, 0.55], [-0.36, 0.54], [-0.5, 0.64], [-0.6, 0.82]]
-FLASH = [[-0.85, 0.5], [-0.62, 0.4], [-0.5, 0.36], [0.02, 0.33], [0.4, 0.38], [0.78, 0.49], [0.4, 0.46], [0.02, 0.41], [-0.5, 0.425], [-0.62, 0.5]]
+HOOD = [[0.0, 0.3], [0.774, 0.29], [0.819, 0.36], [0.801, 0.46], [0.72, 0.565], [0.468, 0.69], [0.234, 0.765], [0.09, 0.73], [0.027, 0.56]]
+TAIL = [[-0.81, 0.32], [-0.738, 0.29], [-0.45, 0.29], [-0.45, 0.5], [-0.522, 0.8], [-0.594, 0.92], [-0.738, 0.9], [-0.801, 0.76], [-0.828, 0.52]]
+SILL = [[-0.54, 0.31], [0.225, 0.31], [0.225, 0.68], [0.108, 0.62], [0.0, 0.55], [-0.324, 0.54], [-0.45, 0.64], [-0.54, 0.82]]
+FLASH = [[-0.765, 0.5], [-0.558, 0.4], [-0.45, 0.36], [0.018, 0.33], [0.36, 0.38], [0.702, 0.49], [0.36, 0.46], [0.018, 0.41], [-0.45, 0.425], [-0.558, 0.5]]
 ROD = MESH - FL - 0.05
 cars = car(
     flat_(rounded(0.98, 0.6), 0.07, 0.19, "rubber", MID, round=0.06), flat_(rounded(0.9, 0.52, 14), 0.2, 0.12, "graphite", NEAR),
     side(0.95, HOOD, BODY, MID, round=0.13, pick="i"), side(0.95, TAIL, BODY, MID, round=0.12, pick="i"), *[side(0.11, SILL, BODY, MID, z, round=0.03, pick="i") for z in (0.4, -0.4)], side(0.965, FLASH, SECOND, NEAR, pick="i"),
-    side(0.5, [[0.885, 0.49], [0.8, 0.585], [0.52, 0.71], [0.27, 0.785], [0.26, 0.74], [0.52, 0.66], [0.78, 0.54]], SECOND, NEAR, pick="i"),
+    side(0.5, [[0.797, 0.49], [0.72, 0.585], [0.468, 0.71], [0.243, 0.785], [0.234, 0.74], [0.468, 0.66], [0.7, 0.54]], SECOND, NEAR, pick="i"),
     side(0.78, [[-0.5, 0.27], [0.1, 0.27], [0.1, 0.43], [-0.5, 0.43]], "graphite"), side(0.74, [[-0.5, 0.4], [-0.1, 0.4], [-0.05, 0.47], [-0.12, 0.53], [-0.42, 0.5], [-0.5, 0.55]], "leather_black", MID, round=0.02),
     *[side(0.35, [[-0.46, 0.46], [-0.34, 0.5], [-0.44, 0.74], [-0.5, 1.02], [-0.56, 1.06], [-0.61, 1.01], [-0.58, 0.72]], "leather_black", NEAR, z, round=0.045) for z in (0.2, -0.2)],
     side(0.78, [[0.0, 0.56], [0.3, 0.56], [0.3, 0.775], [0.14, 0.8], [0.02, 0.7]], "leather_black", NEAR, round=0.03), rod(0.02, [[R4(-0.06 + 0.055 * co(q * 45)), R4(0.8 + 0.13 * co(q * 45)), R4(0.15 * si(q * 45))] for q in range(8)] + [[-0.005, 0.93, 0]], "graphite", lv=NEAR), rod(0.02, [[-0.06, 0.8, 0], [0.12, 0.7, 0]], "steel", lv=NEAR), box(0.03, 0.035, 0.28, [-0.06, 0.785, 0], "steel", NEAR),
-    *[prism(0.05, scaled(oval(10), 0.13, 0.062), [0.875, 0.46, z], "lamp_cool", NEAR, turn=[0, 90, 0]) for z in (0.27, -0.27)], prism(0.04, [[-0.4, -0.05], [0.4, -0.05], [0.36, 0.05], [-0.36, 0.05]], [-0.895, 0.62, 0], "led_red", NEAR, turn=[0, 90, 0]), prism(0.04, [[-0.16, -0.05], [0.16, -0.05], [0.13, 0.05], [-0.13, 0.05]], [0.885, 0.385, 0], "graphite", NEAR, turn=[0, 90, 0]),
+    *[prism(0.05, scaled(oval(10), 0.13, 0.062), [0.79, 0.46, z], "lamp_cool", NEAR, turn=[0, 90, 0]) for z in (0.27, -0.27)], prism(0.04, [[-0.4, -0.05], [0.4, -0.05], [0.36, 0.05], [-0.36, 0.05]], [-0.81, 0.62, 0], "led_red", NEAR, turn=[0, 90, 0]), prism(0.04, [[-0.16, -0.05], [0.16, -0.05], [0.13, 0.05], [-0.13, 0.05]], [0.8, 0.385, 0], "graphite", NEAR, turn=[0, 90, 0]),
     # the rod to the mesh, its trailing shoe, a pennant
-    rod(0.022, [[-0.72, 0.85, 0], [-0.72, R4(ROD - 0.16), 0], [-0.86, R4(ROD - 0.02), 0]], "graphite", sides=4), box(0.24, 0.025, 0.06, [-0.86, R4(ROD - 0.025), 0], "brass", NEAR), side(0.01, [[-0.74, 2.15], [-1.06, 2.02], [-0.74, 1.9]], SECOND, MID, pick="i"))
+    rod(0.022, [[-0.66, 0.85, 0], [-0.66, R4(ROD - 0.16), 0], [-0.8, R4(ROD - 0.02), 0]], "graphite", sides=4), box(0.24, 0.025, 0.06, [-0.8, R4(ROD - 0.025), 0], "brass", NEAR), side(0.01, [[-0.68, 2.15], [-0.98, 2.02], [-0.68, 1.9]], SECOND, MID, pick="i"),
+    # from far away: its outline over a dark foot
+    side(0.95, [[-0.82, 0.28], [0.8, 0.28], [0.8, 0.5], [0.1, 0.72], [-0.3, 0.55], [-0.5, 1.0], [-0.8, 0.9]], BODY, FAR, pick="i"), box(1.9, 0.2, 1.1, [0, 0.07, 0], "rubber", FAR, hide="bottom"))
 
 
 # ------------------------------------------------------------------ four sides
@@ -225,7 +227,10 @@ def board(k, name, cap, foot, L):
     for s in (1, -1):
         for dx, y, r, m in stars:
             out += [prism(0.02, star(0, 0, r), [f"{s} * ({L} + {OUT} - {dx})", BASE + y, OUT + 0.06], "paint_ivory", NEAR), prism(0.03, star(0, 0, R4(r * 0.8)), [f"{s} * ({L} + {OUT} - {dx})", BASE + y, OUT + 0.065], m, MID)]
-    return out + [plate(name, cap, [0.05, R4(BASE + foot - 0.05), OUT + 0.065], "board_red", NEAR), plate(name, cap, [0, BASE + foot, OUT + 0.085], "board_yellow", MID)]
+    out += [prism(0.03, [[f"{s} * ({L} + {OUT - 0.02})", 0.04], [f"{s} * ({L} + {OUT - 2.4})", 0.04], [f"{s} * ({L} + {OUT - 0.02})", "pk - 0.3"]][:: -s], [0, BASE, OUT + 0.04], "board_orange", FAR) for s in (1, -1)]
+    if k == 0:  # the name as whole shapes, without the holes in its letters
+        out += [{**p, "holes": None} for p in plate(name, cap, [0, BASE + foot, OUT + 0.06], "board_yellow", FAR)]
+    return [{a: b for a, b in p.items() if b is not None} for p in flat_list(out)] + [plate(name, cap, [0.05, R4(BASE + foot - 0.05), OUT + 0.065], "board_red", NEAR), plate(name, cap, [0, BASE + foot, OUT + 0.085], "board_yellow", MID)]
 
 
 front = [
@@ -238,7 +243,7 @@ front = [
 # ------------------------------------------------------------------ the pay booth on the walk
 KX, KZ = "(0 - ax * 0.36 - 1.35)", "(bz - 0.78)"
 booth = [{**p, "at": [f"{KX} + {p['at'][0]}" if p["at"][0] != 0 else KX, R4(p["at"][1] + WK), f"{KZ} + {p['at'][2]}" if p["at"][2] != 0 else KZ]} for p in flat_list([
-    box(1.7, 1.0, 1.1, [0, 0, 0], "pc", ALL, round=0.01), box(1.72, 0.9, 0.02, [0, 0.05, 0.55], "panel_scroll_cream", NEAR, fit=True), box(1.72, 0.12, 1.14, [0, 0, 0], "graphite", MID), box(1.84, 0.05, 1.26, [0, 1.0, 0], "steel_brushed", MID, round=0.006), box(1.58, 1.0, 0.98, [0, 1.05, 0], "glass_smoke", MID), *[box(0.09, 1.02, 0.09, [x, 1.04, z], "pb", MID, hide="top bottom") for x in (-0.8, 0.8) for z in (-0.5, 0.5)],
+    box(1.7, 1.0, 1.1, [0, 0, 0], "pc", ALL, round=0.01), box(1.72, 0.9, 0.02, [0, 0.05, 0.55], "panel_scroll_cream", NEAR, fit=True), box(1.72, 0.12, 1.14, [0, 0, 0], "graphite", MID), box(1.84, 0.05, 1.26, [0, 1.0, 0], "steel_brushed", MID, round=0.006), box(1.58, 1.0, 0.98, [0, 1.05, 0], "glass_smoke", ALL), *[box(0.09, 1.02, 0.09, [x, 1.04, z], "pb", MID, hide="top bottom") for x in (-0.8, 0.8) for z in (-0.5, 0.5)],
     box(1.9, 0.42, 1.3, [0, 2.05, 0], "pb", ALL, round=0.02), plate("TOKENS", 0.24, [0, 2.16, 0.66], "opal_lit", NEAR), bulbs([[-0.9, 2.08, 0.65], [0.9, 2.08, 0.65]], "right", "bulbs_warm", lv=NEAR), box(0.5, 0.2, 0.3, [0.3, 1.05, 0.1], "graphite", NEAR, taper=0.7)])]
 
 NUM = f"i % {len(WAYS)}"

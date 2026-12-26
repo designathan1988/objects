@@ -247,7 +247,7 @@ def spray():
     dome = [["r_", -0.01], ["0.68 * r_", "0.72 * hy"], [0, "hy"]]
     out = []
     for x, z in ((A, "(zl + c1)"), (B, "(zb + c2)")):
-        for far, power, wide, high, many, m, lv, seed in ((3.0, 1.5, 0.2, 0.13, 38, "water_white", NEAR, 0), (4.4, 1.0, 0.24, 0.06, 22, "water_foam", NEAR, 300), (6.0, 0.8, 0.36, 0.018, 14, "film_milky", NEAR, 600), (2.6, 1.3, 0.42, 0.12, 5, "water_white", [1, 1], 0)):
+        for far, power, wide, high, many, m, lv, seed in ((1.75, 1.25, 0.21, 0.13, 42, "water_white", NEAR, 0), (2.3, 0.9, 0.27, 0.07, 26, "water_foam", NEAR, 300), (2.75, 0.75, 0.34, 0.02, 16, "film_milky", NEAR, 600), (1.7, 1.2, 0.42, 0.12, 5, "water_white", [1, 1], 0)):
             # t: how far downstream, 0 to 1; a dome is lower and smaller the further it has drifted
             own = dict(t=f"pow((i + rand(i + {seed})) / n, {power})", r_=f"{wide} * (0.55 + 0.7 * rand(i + {seed + 60})) * (1.1 - 0.45 * t)", hy=f"{high} * (0.45 + 0.7 * rand(i + {seed + 120})) * (1.08 - 0.75 * t)")
             out.append(lathe(dome, [f"{r4(X0 + x)} + (0.9 - r_) * (2 * rand(i + {seed + 180}) - 1)", 1.5, f"{z} - 0.6 + {far} * t"], m, lv, count=many, let=own))
