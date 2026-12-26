@@ -18,13 +18,17 @@ LIGHT = np.array([-0.35, 0.62, 0.7]) / np.linalg.norm([-0.35, 0.62, 0.7])
 plain = lambda q: R.value(q, NAMES) if isinstance(q, str) else [plain(w) for w in q] if isinstance(q, (list, tuple)) else q
 
 
-def faces(p):
-    """The small faces of a part that look to the front: (four or more corners, how light)."""
+def faces(p, turned=False):
+    """The small faces of a part that look to the front: (four or more corners, how light). `turned`: with the turn the part has."""
+    m = np.eye(3)
+    if turned and p.get("turn"):
+        for axis, deg in enumerate(p["turn"]):
+            m = np.array(S.about(axis, deg)) @ m
     p = {**p, **{a: plain(p[a]) for a in ("at", "path", "points", "size") if a in p}, "part": 0}
     at, out = np.array(p["at"], float), []
 
     def add(corners):
-        c = np.array(corners, float)
+        c = np.array(corners, float) @ m.T
         n = np.cross(c[2] - c[0], c[-1] - c[1])
         n = n / (np.linalg.norm(n) or 1)
         if abs(n[2]) > 1e-3:
@@ -55,6 +59,8 @@ def faces(p):
         for (a, y), (b, h) in zip(p["points"][1:], p["points"][2:]):
             x0, x1 = (-half - a, -half - b) if left < -0.01 else (0, 0)
             add([[x0, y, z + a], [half + a, y, z + a], [half + b, h + 1e-4, z + b], [x1, h + 1e-4, z + b]])
+    elif p["shape"] == "prism" and turned:
+        add([[x, y, p["size"][0] / 2] for x, y in p["points"]])
     elif p["shape"] == "prism" and p.get("turn"):  # the foot of a post, told from its side
         ys, wide = [q[1] for q in p["points"]], p["size"][0] / 2
         add([[-wide, min(ys), 0.05], [wide, min(ys), 0.05], [wide, max(ys), 0.05], [-wide, max(ys), 0.05]])

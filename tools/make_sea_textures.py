@@ -173,21 +173,22 @@ def twigs(name, seed):
     d = ImageDraw.Draw(im)
     dot = lambda x, y, q, tone: d.ellipse([(x - q) * size * fine, (1 - y - q) * size * fine, (x + q) * size * fine, (1 - y + q) * size * fine], fill=(int(tone), int(tone), int(tone), 255))
     arms = []
-    for _ in range(26):
-        way, deep = chance.choice((-1, 1)), chance.uniform(0.45, 1)
-        x0, y0 = 0.5 + way * chance.uniform(0.0, 0.16), chance.uniform(0.5, 0.82)
-        arms.append((deep, x0, y0, way * chance.uniform(0.12, 0.36), chance.uniform(0.0, 0.3), chance.uniform(0.28, 0.62)))
-    for deep, x0, y0, out, rise, fall in sorted(arms):
-        for s in np.linspace(0, 1, 90):
-            x, y = x0 + out * s, y0 + rise * s - fall * s * s * 1.25
+    for _ in range(46):
+        way, deep, low = chance.choice((-1, 1)), chance.uniform(0.45, 1), chance.uniform(0, 1)
+        x0, y0 = 0.5 + way * (0.03 + 0.2 * low) * chance.uniform(0.4, 1.1), 0.34 + 0.4 * low + chance.uniform(-0.05, 0.05)
+        up = chance.uniform() < 0.3
+        arms.append((deep, x0, y0, way * chance.uniform(0.08, 0.27), chance.uniform(0.18, 0.4) if up else chance.uniform(0.02, 0.2), chance.uniform(0.15, 0.3) if up else chance.uniform(0.2, 0.42), chance.uniform(0, 6.3)))
+    for deep, x0, y0, out, rise, fall, wave in sorted(arms):
+        for s in np.linspace(0, 1, 70):
+            x, y = x0 + out * s + 0.012 * np.sin(5 * s + wave), y0 + rise * s - fall * s * s
             if y < 0.02:
                 break
-            dot(x, y, 0.0062 * (1.15 - 0.6 * s), 120 * deep + 25)
-            for _ in range(2):
-                a, long = chance.uniform(0, 6.283), chance.uniform(0.009, 0.021) * (1.1 - 0.35 * s)
+            dot(x, y, 0.0085 * (1.15 - 0.55 * s), 125 * deep + 30)
+            for _ in range(3):
+                a, long = chance.uniform(0, 6.283), chance.uniform(0.011, 0.024) * (1.1 - 0.35 * s)
                 tone = (128 + 70 * chance.uniform() + 30 * np.sin(a)) * (0.55 + 0.45 * deep)
                 for k in (0.45, 0.75, 1.0):
-                    dot(x + long * k * np.cos(a), y + long * k * np.sin(a), 0.0026 + 0.0014 * k, min(250, tone * (0.8 + 0.25 * k)))
+                    dot(x + long * k * np.cos(a), y + long * k * np.sin(a), 0.003 + 0.0018 * k, min(250, tone * (0.8 + 0.25 * k)))
     im.resize((size, size), Image.LANCZOS).save(os.path.join(OUT, f"card_{name}.png"), optimize=True)
 
 

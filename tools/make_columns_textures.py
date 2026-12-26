@@ -50,9 +50,9 @@ a = np.clip(np.abs(x * 4 - 1), 0, 1)
 strand = 40 * y + 1.2 * np.sin(7 * y + 3 * a) * a - 6.4 * (a ** 0.5 - 1.02 * a ** 2.1)
 tail = 0.72 * np.abs(np.sin(np.pi * strand)) ** 0.8 + 0.3 * np.abs(np.sin(np.pi * 2.6 * strand + 1)) - 0.9 * np.exp(-(a / 0.03) ** 2)
 b = x * 2 - 1
-lock = 9 * b + 0.42 * np.sin(2 * np.pi * (7.5 * y + 0.17 * np.floor(9 * b)))
-wave = np.cos(2 * np.pi * (7.5 * y + 0.17 * np.floor(9 * b)) + 1.2)
-sheaf = 0.8 * np.abs(np.sin(np.pi * lock)) ** 0.7 + 0.26 * np.abs(np.sin(np.pi * 3 * lock)) + 0.22 * wave
+turn = 4.4 * y + 0.3 * np.sin(4.7 * b) + 0.12 * np.sin(12.1 * b + 1)  # how far each lock is in its waves: neighbours nearly together
+lock = 8.5 * b + 0.62 * np.sin(2 * np.pi * turn)
+sheaf = 0.85 * np.abs(np.sin(np.pi * lock)) ** 0.7 + 0.24 * np.abs(np.sin(np.pi * 3 * lock)) + 0.3 * np.cos(2 * np.pi * turn + 1.2)
 hair = blur(np.where(x < 0.5, tail, sheaf).astype(np.float32), 1.6)
 hidden = np.clip((blur(hair, 7) - hair) * 1.1, 0, 1)
 save("combed_marble", marble * (1 - 0.42 * hidden[:, :, None]), hair + height, 1.6, 0.5)

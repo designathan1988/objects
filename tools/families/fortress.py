@@ -129,7 +129,7 @@ def insides():
     plans = ((arc("0", "0", "ri + 0.06", 0, 345, 23), RO), ([[f"{a} * (ri + 0.06)", f"{b} * (ri + 0.06)"] for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], SQ))
     out = []
     for pts, w in plans:
-        out += [prism(0.09, pts, [0, "(i + 1) * fs - 0.045", 0], "wood", NEAR, count="nfl - (top == 1 ? 0 : 1)", turn=[-90, 0, 0], holes=hole, when=w), prism(0.3, pts, [0, "yw - 0.15", 0], "trim", MID, turn=[-90, 0, 0], holes=hole, when=f"({w}) && top != 1"), upright(pts, "fl", [0, 0, 0], "trim", MID, when=w)]
+        out += [prism(0.09, pts, [0, "(i + 1) * fs - 0.045", 0], "wood", NEAR, count="nfl - (top == 1 ? 0 : 1)", turn=[-90, 0, 0], holes=hole, when=w), prism(0.3, pts, [0, "yw - 0.15", 0], "stone", MID, turn=[-90, 0, 0], holes=hole, when=f"({w}) && top != 1"), upright(pts, "fl", [0, 0, 0], "trim", MID, when=w)]
     return out + [
         box(0.2, 0.26, "2 * sqrt(max(0.05, pow(ri + 0.1, 2) - (form == 0 ? pow(x, 2) : 0)))", ["x", "(floor(i / 4) + 1) * fs - 0.35", 0], "wood", NEAR, let=dict(x="ri * (-0.72 + 0.36 * (i % 4))"), count="4 * (nfl - (top == 1 ? 0 : 1))", hide="front back", when="abs(x - xs) > rs + 0.12"),
         spiral("xs", "zs", "nfl * fs + (top == 1 ? 1 : 0.9)", "nfl"),

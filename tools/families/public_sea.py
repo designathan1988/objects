@@ -25,7 +25,7 @@ set_ = lambda parts, at, turn, **k: [{**p, "at": list(at), "turn": list(turn), *
 
 # ------------------------------------------------------------------ a whale shark, one metre from the nose (+z) to the tips of its tail: the broad flat head, a mouth straight across it, the body in a slow S
 BEND = spline([(0.52, 0.016), (0.4, 0.006), (0.25, -0.006), (0.1, -0.014), (-0.05, -0.008), (-0.18, 0.016), (-0.29, 0.046), (-0.37, 0.078), (-0.5, 0.125)], 6)  # (z, how far to its left)
-SPINE = [(0.504, 0.055, 0.005, 0.004, 0.003), (0.502, 0.09, 0.014, 0.012, 0.003), (0.492, 0.113, 0.026, 0.022, 0.003), (0.466, 0.125, 0.036, 0.031, 0.003), (0.42, 0.129, 0.043, 0.039, 0.003), (0.35, 0.124, 0.052, 0.047, 0.002), (0.24, 0.112, 0.07, 0.058, 0.0), (0.1, 0.096, 0.08, 0.06, 0.0),
+SPINE = [(0.5045, 0.012, 0.0015, 0.0015, 0.003), (0.504, 0.055, 0.005, 0.004, 0.003), (0.502, 0.09, 0.014, 0.012, 0.003), (0.492, 0.113, 0.026, 0.022, 0.003), (0.466, 0.125, 0.036, 0.031, 0.003), (0.42, 0.129, 0.043, 0.039, 0.003), (0.35, 0.124, 0.052, 0.047, 0.002), (0.24, 0.112, 0.07, 0.058, 0.0), (0.1, 0.096, 0.08, 0.06, 0.0),
          (-0.05, 0.078, 0.073, 0.052, 0.0), (-0.18, 0.054, 0.054, 0.038, 0.004), (-0.29, 0.031, 0.033, 0.023, 0.01), (-0.37, 0.015, 0.02, 0.016, 0.016)]  # z, half width, up, down, middle
 
 
@@ -42,7 +42,7 @@ shark_ = lambda rows, m, lv=NEAR, n=8: fin([(x + sx(z), y, z, a, b, c) for x, y,
 
 
 # its skin is one picture (shark_whole_*, tools/make_sea_textures.py) laid once along it and once round it: grey that fades into the white belly, spots, soft ridges, gills, eyes
-shark = [body([(sx(z), y, z, a, b, c) for z, a, b, c, y in SPINE], "shark_whole", ALL, 24, 3, square=0.12, fit=True),
+shark = [body([(sx(z), y, z, a, b, c) for z, a, b, c, y in SPINE], "shark_whole", ALL, 20, 3, square=0.12, fit=True),
          *[shark_([(s * 0.045, -0.018, 0.215, 0.014, 0.05, 0.06), (s * 0.098, -0.03, 0.2, 0.013, 0.054, 0.063), (s * 0.155, -0.044, 0.17, 0.01, 0.048, 0.052), (s * 0.215, -0.066, 0.112, 0.006, 0.034, 0.032), (s * 0.255, -0.086, 0.052, 0.003, 0.013, 0.011)], "shark_skin", ALL) for s in (1, -1)],
          shark_([(0, 0.044, -0.145, 0.011, 0.056, 0.06), (0, 0.09, -0.172, 0.007, 0.037, 0.035), (0, 0.132, -0.205, 0.003, 0.013, 0.012)], "shark_skin", ALL), shark_([(0, 0.028, -0.272, 0.006, 0.024, 0.026), (0, 0.056, -0.296, 0.002, 0.008, 0.01)], "shark_skin"),
          shark_([(0, 0.018, -0.362, 0.009, 0.026, 0.026), (0, 0.075, -0.402, 0.007, 0.028, 0.027), (0, 0.135, -0.448, 0.004, 0.02, 0.018), (0, 0.19, -0.492, 0.002, 0.006, 0.006)], "shark_skin", ALL), shark_([(0, 0.014, -0.364, 0.008, 0.024, 0.024), (0, -0.034, -0.394, 0.005, 0.021, 0.02), (0, -0.08, -0.428, 0.002, 0.006, 0.006)], "shark_skin", ALL),
@@ -192,13 +192,14 @@ def lobes(r, seed, m, deep_, folds=9):
     for q in range(folds):
         a, far = step * q + c.uniform(-4, 4), (0.34 if q % 2 else 0.6) + c.uniform(-0.05, 0.05)
         half, f, wide = step * 0.25, c.uniform(0, 360), c.uniform(0.9, 1.1)
-        line = [(1.0, -1.05), (0.86, -1.1), ((1 + far) / 2, -1.0), (far + 0.1, -0.8), (far, 0.0), (far + 0.1, 0.8), ((1 + far) / 2, 1.0), (0.86, 1.1), (1.0, 1.05)]
+        line = [(1.0, -1.0), (0.9, -1.1), ((1 + far) / 2, -1.0), (far + 0.1, -0.85), (far, 0.0), (far + 0.1, 0.85), ((1 + far) / 2, 1.0), (0.9, 1.1), (1.0, 1.0)]
         ring = []
         for k, (rho, s) in enumerate(line):
-            wind = 7 * si(400 * rho + f) * (1 - abs(s) * 0.3)
-            ring.append((*dome(rho, a + s * half * (1.0 if rho > 0.6 else 1.35) + wind), *[thick * wide * (0.75 if k in (0, 8) else c.uniform(0.92, 1.12))] * 3))
-        out.append(body(ring, m, NEAR, 8, 1))
-    out.append(body([(*dome(rho, a), *[thick * w] * 3) for rho, a, w in ((0.3, 200, 0.5), (0.2, 150, 1.05), (0.1, 60, 1.1), (0.18, 340, 1.05), (0.3, 20, 0.5))], m, NEAR, 8, 1))
+            wind = 11 * si(520 * rho + f)
+            x, y, z = dome(rho, a + s * half * (1.0 if rho > 0.6 else 1.4) + wind)
+            ring.append((x, y - (0.3 * r if k in (0, 8) else 0), z, *[thick * wide * c.uniform(0.9, 1.14)] * 3))
+        out.append(body(ring, m, NEAR, 7, 1, hide=["bottom", "top"]))
+    out.append(body([(*dome(rho, a), *[thick * w] * 3) for rho, a, w in ((0.34, 215, 0.6), (0.27, 175, 1.1), (0.12, 120, 1.2), (0.1, 330, 1.2), (0.26, 5, 1.1), (0.34, 40, 0.6))], m, NEAR, 7, 1))
     return out
 
 
@@ -232,9 +233,9 @@ def crust(surface, phi, t, r, seed, m, many=7):
     wide, up = math.dist(surface(phi + 4, t)[0], surface(phi - 4, t)[0]) / 8, math.dist(surface(phi, t + 0.15)[0], surface(phi, t - 0.15)[0]) / 0.3  # metres to a degree, metres to a step of t
 
     def point(x, z):
-        edge = 1 + 0.24 * math.sin(3 * math.atan2(x, z) + p) + 0.14 * math.sin(5 * math.atan2(x, z) + q_)
+        edge = 1 + 0.15 * math.sin(2 * math.atan2(x, z) + p) + 0.09 * math.sin(5 * math.atan2(x, z) + q_)
         at, n = surface(phi + r * x * edge / max(wide, 1e-3), t - r * z * edge / max(up, 1e-3))
-        lift = 0.045 * (1 - (x * x + z * z) ** 2) + 0.014 * math.sin(6 * x + p) * math.sin(6 * z + q_) - 0.012
+        lift = 0.05 * math.sqrt(max(0.0, 1 - x * x - z * z)) + 0.024 * math.sin(7.5 * x + p) * math.sin(7.5 * z + q_) * (1 - x * x - z * z) - 0.014
         return [a + b * lift for a, b in zip(at, n)]
     return [shell(many, disc_net(many, point), 0.02, [0, 0, 0], m, NEAR, steps=1, hide=["back"])]
 
@@ -246,7 +247,7 @@ def sponge(r, seed, m):
         a, d, t, high, lean = 137.5 * q, 0.42 * r * math.sqrt(q), r * c.uniform(0.2, 0.3), r * c.uniform(0.7, 1.3), c.uniform(0.05, 0.25) * r
         x, z = d * si(a), d * co(a)
         rows = [(x + lean * k * si(a), high * k, z + lean * k * co(a), t * w, t * w, t * w) for k, w in ((-0.1, 0.6), (0.3, 0.86), (0.7, 1.0), (0.95, 0.98), (1.0, 0.86))]
-        out += [body(rows, m, NEAR, 9, 1, hide=["bottom"]), prism(0.004, round_(8, R4(t * 0.64)), [R4(x + lean * si(a)), R4(high + 0.002), R4(z + lean * co(a))], "sponge_dark", NEAR, turn=[-90, 0, 0])]
+        out += [body(rows, m, NEAR, 8, 1, hide=["bottom"]), prism(0.004, round_(8, R4(t * 0.64)), [R4(x + lean * si(a)), R4(high + 0.002), R4(z + lean * co(a))], "sponge_dark", NEAR, turn=[-90, 0, 0])]
     return out
 
 
@@ -273,7 +274,7 @@ def planted(rock, seed, plan, fill, greens):
         if all(math.dist(at, q) > 0.6 * r + 0.55 * s for q, s in taken):
             fill = (fill[0] - 1, fill[1])
             taken.append((at, 0.5 * r))
-            out += crust(surface, phi, t, r, k, c.choice(("coral_mauve", "coral_lichen", "coral_mauve", "coral_lichen", "coral_teal")), 7 if r > 0.24 else 6)
+            out += crust(surface, phi, t, r, k, c.choice(("crust_mauve", "crust_lichen", "crust_mauve", "crust_lichen", "crust_slate")), 7 if r > 0.27 else 6)
     for k in range(900):
         if fill[1] <= 0:
             break
@@ -282,7 +283,7 @@ def planted(rock, seed, plan, fill, greens):
         if all(math.dist(at, q) > 0.5 * (r + s) for q, s in taken):
             fill = (0, fill[1] - 1)
             pick = c.random()
-            put(*((tuft(r * 1.2, c.choice(("tuft_green", "tuft_olive"))), r, phi, t, 0.6) if pick < 0.72 else (fingers(r, k, c.choice(greens), 6), r, phi, t, 0.6) if pick < 0.88 else (sponge(r, k, c.choice(("coral_sponge", "coral_mauve"))), r, phi, t, 0.5)))
+            put(*((tuft(r * 1.2, c.choice(("tuft_green", "tuft_olive"))), r, phi, t, 0.6) if pick < 0.8 else (fingers(r, k, c.choice(greens), 5), r, phi, t, 0.6) if pick < 0.92 else (sponge(r, k, c.choice(("coral_sponge", "coral_mauve"))), r, phi, t, 0.5)))
     return out
 
 
@@ -382,8 +383,8 @@ tank = recipe("aquarium_tank", "Aquarium wall and tunnel", M + "acrylic windows 
          lathe([["tw + 0.0", -0.035], ["tw - 0.045", -0.035], ["tw - 0.045", 0.035], ["tw", 0.035]][::-1], [0, "th", "0 - d / 2 + d * (i + 1) / (nb + 1)"], "graphite", MID, sweep=180, turn=[90, 0, 0], count="nb"), box(0.045, "th - 0.6", 0.07, ["(i % 2 == 0 ? -1 : 1) * (tw - 0.0225)", 0.6, "0 - d / 2 + d * (floor(i / 2) + 1) / (nb + 1)"], "graphite", MID, count="nb * 2"),
          box("tw * 2", 0.36, "d", [0, 0, 0], "carpet_graphite", ALL), box("tw * 0.8", 0.03, "d", ["tw * 0.4", 0.36, 0], "rubber", MID), box(0.05, 0.04, "d", [f"tw * 0.4 + {sg} * tw * 0.42", 0.36, 0], "steel_brushed", NEAR, count=2),
          box(0.1, "h - 0.75", "d - 0.8", ["w / 2 + 0.05", 0.45, 0], "acrylic_sea", ALL), prism(0.2, [["0 - d / 2 - 0.1", 0], ["d / 2 + 0.1", 0], ["d / 2 + 0.1", "h + 0.2"], ["0 - d / 2 - 0.1", "h + 0.2"]], ["w / 2 + 0.1", 0, 0], "frame", ALL, turn=[0, 90, 0], holes=[[["0 - d / 2 + 0.4", 0.45], ["d / 2 - 0.4", 0.45], ["d / 2 - 0.4", "h - 0.3"], ["0 - d / 2 + 0.4", "h - 0.3"]]]),
-         *[moves_(f"door_{n}", [prism(0.05, acw_f([[0, 0.36], [f"{s} * (tw - 0.01)", 0.36], *[[f"{s} * (tw - 0.01) * {co(a)}", f"th + (tw - 0.01) * {si(a)}"] for a in turns]], s), [0, 0, "0 - d / 2"], "frame", lv, **({"holes": [acw_f([[f"{s} * 0.12", 0.62], [f"{s} * (tw - 0.14)", 0.62], [f"{s} * (tw - 0.14)", "th"], [f"{s} * (tw - 0.14) * 0.7", "th + (tw - 0.14) * 0.7"], [f"{s} * 0.12", "th + tw - 0.16"]], s)]} if lv == MID else {})) for lv, turns in ((MID, (0, 15, 30, 45, 60, 75, 90)), (FAR, (0, 45, 90)))]
-                                 + [rod(0.014, [[f"{s} * 0.06", 1.1, "0 - d / 2 + 0.025"], [f"{s} * 0.06", 1.1, "0 - d / 2 + 0.08"], [f"{s} * 0.06", 1.7, "0 - d / 2 + 0.08"], [f"{s} * 0.06", 1.7, "0 - d / 2 + 0.025"]], "steel_brushed", lv=NEAR), box("tw - 0.2", "th + tw - 0.7", 0.012, [f"{s} * tw / 2", 0.6, "0 - d / 2"], "glass_smoke_", MID, hide="top")]) for n, s in ((1, -1), (2, 1))],
+         *[moves_(f"door_{n}", [prism(0.05, acw_f([[0, 0.36], [f"{s} * (tw - 0.01)", 0.36], *[[f"{s} * (tw - 0.01) * {co(a)}", f"th + (tw - 0.01) * {si(a)}"] for a in turns]], s), [0, 0, "0 - d / 2"], "frame", lv, **({"holes": [[[f"{s} * tw / 2 + {R4(0.17 * co(a))}", R4(1.55 + 0.17 * si(a))] for a in range(0, 360, 30)]]} if lv == MID else {})) for lv, turns in ((MID, (0, 15, 30, 45, 60, 75, 90)), (FAR, (0, 45, 90)))]
+                                 + [rod(0.014, [[f"{s} * 0.06", 1.1, "0 - d / 2 + 0.025"], [f"{s} * 0.06", 1.1, "0 - d / 2 + 0.08"], [f"{s} * 0.06", 1.7, "0 - d / 2 + 0.08"], [f"{s} * 0.06", 1.7, "0 - d / 2 + 0.025"]], "steel_brushed", lv=NEAR), disc_z(0.18, 0.012, [f"{s} * tw / 2", 1.55, "0 - d / 2"], "glass_smoke_", MID, 12)]) for n, s in ((1, -1), (2, 1))],
          s4, s5, reef(0, f"0 - {SIDE_X}", "0 - d * 0.16", 90, "w > 2 * tw + 3.8", True), reef(1, SIDE_X, "d * 0.12", -90, "w > 2 * tw + 3.8", True), on("big", [sharks(["0 - tw * 0.3", "(ht + h) / 2 + 0.1", 0], [0, 16, 0]), set_(moves_("rays", grown(manta, "mk * 0.8")), [SIDE_X, "h * 0.62", "0 - d * 0.1"], [-20, 190, 0], when="w > 7")]), on("shoal", ball_of_fish([f"0 - {SIDE_X}", "h * 0.5", "d * 0.12"], "min(rb, (w / 2 - tw) * 0.36)", None))])],
     dict(th="1.35", ht="th + tw + 0.08", na="ceil(many * 0.4)", nt="floor(many * 0.2)", ny="many - na - nt", nb="max(1, round(d / 1.5) - 1)", nr="max(2, round(w / 2))", np="max(1, round(w / 3.6) - 1)", nl="max(2, round(w / 1.8))",
          room_="(form == 0 ? min(9, w * 0.48, h * 1.05, d * 1.15) : min(5.2, (h - ht) * 2.6, d * 0.8))", mk="min(3.2, w * 0.21, h * 0.45, d * 0.42)", rb="min(0.95, h * 0.17, d * 0.19, w * 0.13)"),

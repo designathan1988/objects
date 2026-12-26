@@ -15,7 +15,7 @@ if __name__ == "__main__":
     for k, parts in enumerate(S.REEFS):
         im = Image.new("RGBA", (wide * FINE, high * FINE), (0, 0, 0, 0))
         d = ImageDraw.Draw(im)
-        todo = [(f, RGB[p["material"]]) for p in S.flat_list(parts) if p["material"].startswith(("coral_", "sponge_")) and p["material"] != "coral_rust_deep" for f in faces(p)]
+        todo = [(f, RGB[p["material"]]) for p in S.flat_list(parts) if p["material"].startswith(("coral_", "sponge_", "crust_")) and p["material"] != "coral_rust_deep" for f in faces(p, True)]
         for (corners, light), rgb in sorted(todo, key=lambda f: f[0][0][:, 2].mean()):
             d.polygon([((x - x0) * DENSE * FINE, (y1 - y) * DENSE * FINE) for x, y, _ in corners], fill=tuple(int(min(255, c * light)) for c in rgb) + (255,))
         a = np.asarray(im, float)

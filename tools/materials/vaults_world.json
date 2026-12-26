@@ -25,6 +25,8 @@
  ["fan_stone_fine", "stone", "#c2b09b", "worn_stone", 0.93, 0, "stone", ["Calcário fino", "Fine-grained limestone"], {"tile_m": 1.6, "vary": 0.05, "detail": 0.35, "normal": 0.3}],
  ["fan_stone_light", "stone", "#c2b09b", "vault_stones", 0.92, 0, "stone", ["Calcário das nervuras", "Limestone of the ribs"], {"tile_m": 2.0, "vary": 0.12}],
  ["carved_fan", "stone", "#c1af9a", "carved_foliage", 0.92, 0, "carved", ["Calcário entalhado", "Carved pale limestone"], {"tile_m": 0.8, "normal": 1.2, "vary": 0.12}],
+ ["brick_buff", "stone", "#a08a70", "brick", 0.85, 0, "masonry", ["Tijolo pardo claro", "Buff brick"], {"tile_m": 1.05, "vary": 0.1, "detail": 0.7}],
+ ["brick_umber", "stone", "#6f5644", "brick", 0.7, 0, "masonry", ["Tijolo pardo escuro", "Umber brick"], {"tile_m": 1.05, "vary": 0.1, "detail": 0.7}],
  ["herring_brown", "tile", "#80634a", "vault_herring", 0.42, 0, "tile", ["Tijoleta parda em espinha", "Brown herringbone tile"], {"tile_m": 1.697, "vary": 0.12, "coat": 0.5, "normal": 1.2}],
  ["herring_pale", "tile", "#cdbd98", "vault_herring", 0.45, 0, "tile", ["Tijoleta clara em espinha", "Pale herringbone tile"], {"tile_m": 1.697, "vary": 0.1, "coat": 0.4, "normal": 1.2}],
  ["herring_red", "tile", "#a3583a", "vault_herring", 0.6, 0, "tile", ["Tijoleta vermelha em espinha", "Red herringbone tile"], {"tile_m": 1.697, "vary": 0.14, "normal": 1.1}],

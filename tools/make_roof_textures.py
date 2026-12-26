@@ -415,7 +415,7 @@ def gilt_boards():
         under = lambda u: max([np.interp(u, f[:, 0], f[:, 1]) for f in smooth if f[0, 0] <= u <= f[:, 0].max()], default=-0.12)  # noqa: E731
         step = lines["FIN"]
         for n in range(int((long + 0.1) / step)):  # the fins
-            for share, light in ((1.0, 0.02), (0.72, 0.4), (0.4, 0.72)):
+            for share, light in ((1.0, 0.0), (0.68, 0.3), (0.38, 0.6)):
                 top, foot = [], []
                 for a in np.linspace(-0.5, 0.5, 7):
                     u, v = 0.06 + (n + 0.5 + a * share) * step - 0.3, lines["FINS_TO"] - 0.1 * (2 * abs(a)) ** 2.5

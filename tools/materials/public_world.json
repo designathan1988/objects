@@ -108,10 +108,12 @@
  ["shark_3", "none", "#bcbcbc", "shark_whole", 0.75, 0, null, null, {"tile_m": 4.2, "glow": 0.16}],
  ["shark_4", "none", "#bcbcbc", "shark_whole", 0.75, 0, null, null, {"tile_m": 5.6, "glow": 0.16}],
  ["shark_5", "none", "#bcbcbc", "shark_whole", 0.75, 0, null, null, {"tile_m": 8.0, "glow": 0.16}],
- ["coral_rust", "none", "#a35c3a", "coral_polyp", 0.97, 0, null, null, {"tile_m": 1.0, "glow": 0.12, "sheen": 0.5}],
- ["coral_lichen", "none", "#5f8f62", "coral_polyp", 0.8, 0, null, null, {"tile_m": 1.0, "glow": 0.12}],
- ["twigs_cream", "none", "#dccba4", "coral_polyp", 0.8, 0, null, null, {"tile_m": 1.0, "glow": 0.12}],
  ["fish_card", "none", "#bcbcbc", "coral_polyp", 0.45, 0, null, null, {"tile_m": 1.0, "glow": 0.12}],
  ["fish_card_far", "none", "#7f9fc4", "coral_polyp", 0.45, 0, null, null, {"tile_m": 1.0, "glow": 0.2}],
- ["glass_smoke_", "glass", "#2c4a5c", null, 0.05, 0, null, null, {"alpha": 0.55}]
+ ["glass_smoke_", "glass", "#2c4a5c", null, 0.05, 0, null, null, {"alpha": 0.55}],
+ ["crust_mauve", "none", "#74607c", "coral_polyp", 0.9, 0, null, null, {"tile_m": 1.0, "glow": 0.12}],
+ ["crust_lichen", "none", "#637c5c", "coral_polyp", 0.9, 0, null, null, {"tile_m": 1.0, "glow": 0.12}],
+ ["crust_slate", "none", "#55787e", "coral_polyp", 0.9, 0, null, null, {"tile_m": 1.0, "glow": 0.12}],
+ ["coral_rust", "none", "#84503a", "coral_polyp", 0.9, 0, null, null, {"tile_m": 1.0, "glow": 0.1, "sheen": 0.5}],
+ ["twigs_cream", "none", "#e2d3b0", "coral_polyp", 0.9, 0, null, null, {"tile_m": 1.0, "glow": 0.34}]
 ]}
