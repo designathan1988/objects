@@ -352,7 +352,7 @@ compost_row = recipe("compost_row", "Compost windrow", M + "leira de 2,00 a 4,00
 
 # ------------------------------------------------------------------ incinerator
 incinerator_unit = recipe("incinerator_unit", "Waste incinerator", M + "forno de duas câmaras para 50 a 200 kg por hora: primária a 800 °C, secundária a 1.000 °C ou mais, tijolo refratário de 11 a 23 cm, chaminé de 30 a 50 cm de diâmetro e 6 a 12 m; lavador de gases ao lado", ["w", "h", "d"],
-    [W(5, 3.8, 8, "Comprimento", "Length"), D(2.3, 1.8, 3.4), H(7, 5, 13, "Altura da chaminé", "Height of the stack"), switch("lit", "Aceso", "Burning", True), switch("scrub", "Lavador de gases", "Gas scrubber", True), count("bins", "Cargas esperando", "Loads waiting", 2, 0, 4), RUST(0.3), BODY("machine_grey", "Forno", "Furnace"), BODY("signal_orange", "Queimadores", "Burners", "accent"), STEEL("steel_brushed", "Chaminé e dutos", "Stack and ducts")],
+    [W(5, 4.2, 8, "Comprimento", "Length"), D(2.3, 1.8, 3.4), H(7, 5, 13, "Altura da chaminé", "Height of the stack"), switch("lit", "Aceso", "Burning", True), switch("scrub", "Lavador de gases", "Gas scrubber", True), count("bins", "Cargas esperando", "Loads waiting", 2, 0, 4), RUST(0.3), BODY("machine_grey", "Forno", "Furnace"), BODY("signal_orange", "Queimadores", "Burners", "accent"), STEEL("steel_brushed", "Chaminé e dutos", "Stack and ducts")],
     [# skid
      box("w", 0.16, 0.12, [0, 0, f"{sg} * (d / 2 - 0.1)"], "iron_black", ALL, count=2, round=0.004), box(0.1, 0.14, "d - 0.3", ["-w / 2 + 0.1 + (w - 0.2) * i / 5", 0.01, 0], "iron_black", MID, count=6), box("w - 0.02", 0.02, "d - 0.04", [0, 0.16, 0], "steel_tread", ALL, joined=True),
      # the main chamber: steel shell, ribs, the mouth with its brick lining, embers
@@ -378,7 +378,7 @@ incinerator_unit = recipe("incinerator_unit", "Waste incinerator", M + "forno de
      cyl(0.24, 1.0, [f"-w / 2 + 0.34 + 0.52 * i", 0.18, "-d / 2 + 0.36"], "alu_white", ALL, count=2), cyl(0.09, 0.12, [f"-w / 2 + 0.34 + 0.52 * i", 1.17, "-d / 2 + 0.36"], "steel", NEAR, count=2),
      worn("round(rust * 36)", "xf", 0.36, "fd / 2 + 0.0", "fl * 0.45", 0.13, "0.035", 700),
      sacks("bins", dict(br="0.26 + 0.04 * rand(k + 5)", ox="xf + fl / 2 + 0.3 + 0.0 * k - 0.62 * (k % 2)", oz="d / 2 + 0.42 + 0.5 * floor(k / 2)", oy="0.6 * br"))],
-    dict(fl="min(2.6, w * 0.46)", fd="d - 0.5", xf="-w / 2 + 1.0 + fl / 2", xs="xf + fl / 2 + 0.36", xw="xs + 0.62", sr="clamp(0.022 * h, 0.14, 0.26)", nf="max(2, round((h - 3) / 2))", nr="round((h - 3.7) / 0.3)"),
+    dict(fl="min(2.6, min(w * 0.46, w - 2.48))", fd="d - 0.5", xf="-w / 2 + 1.0 + fl / 2", xs="xf + fl / 2 + 0.36", xw="xs + 0.62", sr="clamp(0.022 * h, 0.14, 0.26)", nf="max(2, round((h - 3) / 2))", nr="round((h - 3.7) / 0.3)"),
     moving=[dict(id="door", name=two("Porta de carga", "Charging door"), kind="hinge", axis=[0, 1, 0], at=["xf - 0.48", 0, "fd / 2 + 0.06"], open=-115, seconds=1.6), dict(id="ash", name=two("Gaveta de cinza", "Ash drawer"), kind="slide", axis=[0, 0, 1], open=0.55, seconds=1.2)],
     lights=[dict(at=["xf", 1.1, "fd / 2 - 0.3"], lumens=900, kelvin=1900, count="lit ? 1 : 0")], clear=dict(front=1.6), over="0.1 + (bins > 0 ? 1.35 : 0)", below=0.02, loose=True, anchors=[anchor("feed", "stand", ["xf", 0, "d / 2 + 0.6"], 180), anchor("panel", "hand", ["-w / 2 + 0.36", 1.3, "d / 2"], 180)], facts=[fact("stack", "Chaminé", "Stack", "h", "m")])
 

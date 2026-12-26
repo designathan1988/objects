@@ -10,7 +10,7 @@
  "over": "0.1 + (bins > 0 ? 1.35 : 0)",
  "loose": true,
  "params": [
-  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 3.8, "max": 8, "step": 0.001, "default": 5, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 4.2, "max": 8, "step": 0.001, "default": 5, "handle": {"axis": "x", "still": "middle"}},
   {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 1.8, "max": 3.4, "step": 0.001, "default": 2.3, "handle": {"axis": "z", "still": "middle"}},
   {"id": "h", "name": {"pt": "Altura da chaminé", "en": "Height of the stack"}, "type": "length", "unit": "m", "min": 5, "max": 13, "step": 0.001, "default": 7, "handle": {"axis": "y", "still": "floor"}},
   {"id": "lit", "name": {"pt": "Aceso", "en": "Burning"}, "type": "switch", "default": true},
@@ -22,7 +22,7 @@
   {"id": "steel", "name": {"pt": "Chaminé e dutos", "en": "Stack and ducts"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed"}
  ],
  "let": [
-  {"id": "fl", "is": "min(2.6, w * 0.46)"},
+  {"id": "fl", "is": "min(2.6, min(w * 0.46, w - 2.48))"},
   {"id": "fd", "is": "d - 0.5"},
   {"id": "xf", "is": "-w / 2 + 1.0 + fl / 2"},
   {"id": "xs", "is": "xf + fl / 2 + 0.36"},

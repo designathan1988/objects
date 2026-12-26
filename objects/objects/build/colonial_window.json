@@ -50,7 +50,8 @@
   {"shape": "box", "size": ["lw - 0.05", 0.08, 0.02], "at": ["-iw / 2 + lw * (floor(i / 2) + 0.5)", "y0 + (i % 2 == 0 ? 0.16 : spring - y0 - 0.28)", "-wall / 2 + 0.041"], "count": 4, "round": 0.003, "moves": "inner", "material": "timber", "levels": [0, 0]},
   {"shape": "box", "size": ["lw * 0.7", 0.022, 0.006], "at": ["(floor(i / 2) == 0 ? -1 : 1) * (iw / 2 - lw * 0.35)", "y0 + (i % 2 == 0 ? 0.19 : spring - y0 - 0.25)", "-wall / 2 + 0.004"], "count": 4, "round": 0.002, "moves": "inner", "material": "iron_black", "levels": [0, 0]},
   {"shape": "box", "size": ["band_w * 0.6", "spring", 0.012], "at": ["(i == 0 ? -1 : 1) * (w / 2 + band_w * 0.3)", 0, "-wall / 2 - 0.006"], "count": 2, "round": 0.002, "hide": ["front"], "grain": "y", "material": "timber", "levels": [0, 1]},
-  {"shape": "prism", "size": [0.012], "points": [["-w / 2 - band_w * 0.6", 0], ["-w / 2", 0], ["-w / 2", 0.002, 0, "-rise"], ["w / 2", 0.002], ["w / 2", 0], ["w / 2 + band_w * 0.6", 0], ["w / 2 + band_w * 0.6", "band_w * 0.6", 0, "rise"], ["-w / 2 - band_w * 0.6", "band_w * 0.6"]], "at": [0, "spring", "-wall / 2 - 0.006"], "material": "timber", "levels": [0, 1]}
+  {"shape": "prism", "size": [0.012], "points": [["-w / 2 - band_w * 0.6", 0], ["-w / 2", 0], ["-w / 2", 0.002, 0, "-rise"], ["w / 2", 0.002], ["w / 2", 0], ["w / 2 + band_w * 0.6", 0], ["w / 2 + band_w * 0.6", "band_w * 0.6", 0, "rise"], ["-w / 2 - band_w * 0.6", "band_w * 0.6"]], "at": [0, "spring", "-wall / 2 - 0.006"], "material": "timber", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.03], "points": [["-w / 2", 0], ["w / 2", 0], ["w / 2", 0.002, 0, "rise"], ["-w / 2", 0.002]], "at": [0, "spring - 0.03", "wall / 2 - 0.047"], "when": "rise > 0", "material": "timber", "levels": [0, 1]}
  ],
  "moving": [
   {"id": "sash", "name": {"pt": "Guilhotina", "en": "Sash"}, "kind": "slide", "axis": [0, "i == 0 ? 1 : -1", 0], "each": 2, "open": "i == 0 ? mid - 0.05 : 0", "seconds": 0.9},

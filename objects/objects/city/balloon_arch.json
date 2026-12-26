@@ -3,15 +3,15 @@
  "name": {"pt": "Arco de balões", "en": "Balloon arch"},
  "group": "city.events",
  "place": "ground",
- "source": "Medidas de mercado: arco de 2,40 a 5,00 m de largura por 2,20 a 3,00 m de altura, balões de látex de 28 a 40 cm em grupos de quatro, um grupo a cada 30 a 38 cm, haste de PVC de 20 mm em bases de 15 kg",
+ "source": "Medidas de mercado: arco de 2,40 a 5,00 m de largura por 2,20 a 3,00 m de altura, balões de látex de 28 a 46 cm em grupos de três ou quatro, um grupo a cada 30 a 42 cm, haste de PVC de 20 mm em bases de 15 kg",
  "box": ["w", "h", "4.1 * rb"],
  "fixed": "z",
  "over": 0.12,
  "loose": true,
  "params": [
-  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 2.2, "max": 7, "step": 0.001, "default": 3.4, "handle": {"axis": "x", "still": "middle"}},
-  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 2.2, "max": 4.5, "step": 0.001, "default": 2.7, "handle": {"axis": "y", "still": "floor"}},
-  {"id": "size", "name": {"pt": "Diâmetro dos balões", "en": "Balloon diameter"}, "type": "length", "unit": "m", "min": 0.28, "max": 0.5, "step": 0.005, "default": 0.42},
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 2.4, "max": 7, "step": 0.001, "default": 3.3, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 2.3, "max": 4.5, "step": 0.001, "default": 2.55, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "size", "name": {"pt": "Diâmetro dos balões", "en": "Balloon diameter"}, "type": "length", "unit": "m", "min": 0.3, "max": 0.5, "step": 0.005, "default": 0.45},
   {"id": "mix", "name": {"pt": "Mistura", "en": "Mix"}, "type": "choice", "default": "spiral", "options": [{"id": "spiral", "name": {"pt": "Em espiral", "en": "Spiral"}}, {"id": "rings", "name": {"pt": "Em anéis", "en": "Rings"}}, {"id": "free", "name": {"pt": "Ao acaso", "en": "At random"}}]},
   {"id": "one", "name": {"pt": "Primeira cor", "en": "First colour"}, "type": "material", "kinds": ["plastic"], "default": "plastic_red"},
   {"id": "two_", "name": {"pt": "Segunda cor", "en": "Second colour"}, "type": "material", "kinds": ["plastic"], "default": "plastic_white"},
@@ -24,14 +24,14 @@
   {"id": "by_", "is": "rb * 0.9"},
   {"id": "ay_", "is": "h - by_ - 2.05 * rb"},
   {"id": "arc_", "is": "3.1416 * (3 * (ax_ + ay_) - sqrt((3 * ax_ + ay_) * (ax_ + 3 * ay_))) / 2"},
-  {"id": "nc", "is": "clamp(round(arc_ / (size)), 6, 46)"}
+  {"id": "nc", "is": "clamp(round(arc_ / (size * 0.98)), 6, 46)"}
  ],
  "parts": [
   {"shape": "tube", "path": [["ax_ * -1.00000", "by_ + ay_ * 0.00000", 0], ["ax_ * -0.93969", "by_ + ay_ * 0.34202", 0], ["ax_ * -0.76604", "by_ + ay_ * 0.64279", 0], ["ax_ * -0.50000", "by_ + ay_ * 0.86603", 0], ["ax_ * -0.17365", "by_ + ay_ * 0.98481", 0], ["ax_ * 0.17365", "by_ + ay_ * 0.98481", 0], ["ax_ * 0.50000", "by_ + ay_ * 0.86603", 0], ["ax_ * 0.76604", "by_ + ay_ * 0.64279", 0], ["ax_ * 0.93969", "by_ + ay_ * 0.34202", 0], ["ax_ * 1.00000", "by_ + ay_ * 0.00000", 0]], "at": [0, 0, 0], "radius": 0.012, "material": "pvc_white", "levels": [0, 1]},
   {"shape": "box", "size": [0.024, "by_", 0.024], "at": ["(i % 2 == 0 ? -1 : 1) * ax_", 0, 0], "count": 2, "hide": ["top", "bottom"], "material": "pvc_white", "levels": [0, 0]},
   {"shape": "cyl", "size": [0.17, 0.06, 0.17], "at": ["(i % 2 == 0 ? -1 : 1) * ax_", 0, 0], "count": 2, "material": "graphite", "levels": [0, 1]},
-  {"shape": "lathe", "let": [{"id": "c_", "is": "floor(i / 4)"}, {"id": "q_", "is": "i % 4"}, {"id": "th_", "is": "180 * (c_ + 0.5) / nc"}, {"id": "ex", "is": "0 - ax_ * cos(th_)"}, {"id": "ey", "is": "by_ + ay_ * sin(th_)"}, {"id": "ta", "is": "atan2(ay_ * cos(th_), ax_ * sin(th_))"}, {"id": "ps_", "is": "q_ * 90 + (c_ % 2) * 45 + 10"}, {"id": "br_", "is": "rb * (0.92 + 0.16 * rand(i * 3))"}, {"id": "off_", "is": "rb * 1.02"}], "points": [[0, "-br_"], ["br_ * 0.71", "-br_ * 0.71"], ["br_", 0], ["br_ * 0.71", "br_ * 0.71"], [0, "br_"]], "at": ["ex - off_ * sin(ps_) * cos(ta - 90)", "max(br_ * 0.98, ey - off_ * sin(ps_) * sin(ta - 90))", "0 - off_ * cos(ps_)"], "count": "4 * nc", "pick": "mix == 0 ? q_ + floor(c_ / 2) : mix == 1 ? c_ : floor(rand(i * 3 + 1) * 4.99)", "sweep": 190, "turn": [0, "ps_ + -5.0", "ta - 90"], "material": ["one", "two_", "three", "one", "two_"], "levels": [0, 0]},
-  {"shape": "lathe", "let": [{"id": "c_", "is": "floor(i / 4)"}, {"id": "q_", "is": "i % 4"}, {"id": "th_", "is": "180 * (c_ + 0.5) / nc"}, {"id": "ex", "is": "0 - ax_ * cos(th_)"}, {"id": "ey", "is": "by_ + ay_ * sin(th_)"}, {"id": "ta", "is": "atan2(ay_ * cos(th_), ax_ * sin(th_))"}, {"id": "ps_", "is": "q_ * 90 + (c_ % 2) * 45 + 10"}, {"id": "br_", "is": "rb * (0.92 + 0.16 * rand(i * 3))"}, {"id": "off_", "is": "rb * 1.02"}], "points": [[0, "-br_"], ["br_ * 0.92", "-br_ * 0.4"], ["br_ * 0.92", "br_ * 0.4"], [0, "br_"]], "at": ["ex - off_ * sin(ps_) * cos(ta - 90)", "max(br_ * 0.98, ey - off_ * sin(ps_) * sin(ta - 90))", "0 - off_ * cos(ps_)"], "count": "4 * nc", "pick": "mix == 0 ? q_ + floor(c_ / 2) : mix == 1 ? c_ : floor(rand(i * 3 + 1) * 4.99)", "sweep": 150, "turn": [0, "ps_ + 15.0", "ta - 90"], "material": ["one", "two_", "three", "one", "two_"], "levels": [1, 1]},
+  {"shape": "puff", "let": [{"id": "c_", "is": "floor(i / 3)"}, {"id": "q_", "is": "i % 3"}, {"id": "th_", "is": "180 * (c_ + 0.5) / nc"}, {"id": "ex", "is": "0 - ax_ * cos(th_)"}, {"id": "ey", "is": "by_ + ay_ * sin(th_)"}, {"id": "ta", "is": "atan2(ay_ * cos(th_), ax_ * sin(th_))"}, {"id": "ps_", "is": "q_ * 120 + (c_ % 2) * 60 + 6"}, {"id": "br_", "is": "rb * (0.92 + 0.16 * rand(i * 3))"}, {"id": "off_", "is": "rb * 1.06"}], "size": ["2 * br_", "2 * br_", "2 * br_"], "at": ["ex - off_ * sin(ps_) * cos(ta - 90)", "max(br_ * 0.98, ey - off_ * sin(ps_) * sin(ta - 90)) - br_", "0 - off_ * cos(ps_)"], "count": "3 * nc", "pick": "mix == 0 ? q_ + floor(c_ / 2) : mix == 1 ? c_ : floor(rand(i * 3 + 1) * 4.99)", "round": "0.98 * br_", "crown": 0, "material": ["one", "two_", "three", "one", "two_"], "levels": [0, 0]},
+  {"shape": "ball", "let": [{"id": "c_", "is": "floor(i / 3)"}, {"id": "q_", "is": "i % 3"}, {"id": "th_", "is": "180 * (c_ + 0.5) / nc"}, {"id": "ex", "is": "0 - ax_ * cos(th_)"}, {"id": "ey", "is": "by_ + ay_ * sin(th_)"}, {"id": "ta", "is": "atan2(ay_ * cos(th_), ax_ * sin(th_))"}, {"id": "ps_", "is": "q_ * 120 + (c_ % 2) * 60 + 6"}, {"id": "br_", "is": "rb * (0.92 + 0.16 * rand(i * 3))"}, {"id": "off_", "is": "rb * 1.06"}], "size": ["br_"], "at": ["ex - off_ * sin(ps_) * cos(ta - 90)", "max(br_ * 0.98, ey - off_ * sin(ps_) * sin(ta - 90))", "0 - off_ * cos(ps_)"], "count": "3 * nc", "pick": "mix == 0 ? q_ + floor(c_ / 2) : mix == 1 ? c_ : floor(rand(i * 3 + 1) * 4.99)", "material": ["one", "two_", "three", "one", "two_"], "levels": [1, 1]},
   {"shape": "tube", "path": [["0 - ax_ * cos(180 * i / nc)", "by_ + ay_ * sin(180 * i / nc)", 0], ["0 - ax_ * cos(180 * (i + 1) / nc)", "by_ + ay_ * sin(180 * (i + 1) / nc)", 0]], "at": [0, "0.75 * rb", 0], "radius": "rb * 1.75", "count": "nc", "pick": "mix == 1 ? i : i + floor(i / 2)", "section": "square", "material": ["one", "two_", "three", "one", "two_"], "levels": [2, 2]},
   {"shape": "prism", "size": [0.1], "points": [["(0.26) * 1 * 0.00000", "(0.26) * 1 * 1.00000"], ["(0.26) * 0.5 * -0.58779", "(0.26) * 0.5 * 0.80902"], ["(0.26) * 1 * -0.95106", "(0.26) * 1 * 0.30902"], ["(0.26) * 0.5 * -0.95106", "(0.26) * 0.5 * -0.30902"], ["(0.26) * 1 * -0.58779", "(0.26) * 1 * -0.80902"], ["(0.26) * 0.5 * -0.00000", "(0.26) * 0.5 * -1.00000"], ["(0.26) * 1 * 0.58779", "(0.26) * 1 * -0.80902"], ["(0.26) * 0.5 * 0.95106", "(0.26) * 0.5 * -0.30902"], ["(0.26) * 1 * 0.95106", "(0.26) * 1 * 0.30902"], ["(0.26) * 0.5 * 0.58779", "(0.26) * 0.5 * 0.80902"]], "at": ["i == 2 ? 0 : (i == 0 ? -1 : 1) * (ax_ - 0.1)", "i == 2 ? by_ + ay_ + rb * 0.2 : by_ + 0.62 * rb + 0.55", "2.0 * rb + 0.04"], "count": 3, "pick": "i", "turn": [0, 0, "i == 2 ? 0 : i == 0 ? 14 : -14"], "round": 0.03, "material": ["sign_gold", "chrome"], "levels": [0, 2], "when": "stars"}
  ],
@@ -39,7 +39,7 @@
   {"id": "through", "kind": "walk", "at": [0, 0, 0.8], "face": 180}
  ],
  "facts": [
-  {"id": "balloons", "name": {"pt": "Balões", "en": "Balloons"}, "is": "4 * nc", "unit": "count"},
+  {"id": "balloons", "name": {"pt": "Balões", "en": "Balloons"}, "is": "3 * nc", "unit": "count"},
   {"id": "passage", "name": {"pt": "Largura livre", "en": "Clear width"}, "is": "2 * ax_ - 4 * rb", "unit": "m"}
  ]
 }

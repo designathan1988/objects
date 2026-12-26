@@ -2,7 +2,7 @@
 Usage: python3 tools/finish.py <family.py> [...]              writes them and asks every question that needs no picture: seconds
        python3 tools/finish.py <family.py> [...] --look       then the pictures: levels, the sheet of all, near-medium-far of what stands out
        ... --only id,id   for some of them"""
-import contextlib, json, os, re, subprocess, sys, tempfile, time
+import contextlib, glob, json, os, re, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 try:
     import fcntl
@@ -40,15 +40,31 @@ def tell(title, lines, most=14):
         print(f"    and {len(lines) - most} more")
 
 
+def writer(path):
+    """The file that writes a family: itself, or the one that gathers it (doors.py saves what doors2.py holds)."""
+    text = open(path, encoding="utf-8").read()
+    if re.search(r"^\s*(?:save|keep)\(", text, re.M):
+        return path
+    name = os.path.basename(path)[:-3]
+    for other in sorted(glob.glob(os.path.join(ROOT, "tools", "families", "*.py"))):
+        if other != path and re.search(rf"\bimport\b.*\b{name}\b|\bfrom {name}\b", open(other, encoding="utf-8").read()):
+            found = writer(other)
+            if found:
+                return found
+    return None
+
+
 def main(args):
     look, only = "--look" in args, args[args.index("--only") + 1].split(",") if "--only" in args else None
     files = [a if a.endswith(".py") else a + ".py" for a in args if not a.startswith("--") and a != ",".join(only or [])]
     ids = []
     for f in files:
         path = os.path.join(ROOT, "tools", "families", os.path.basename(f))
-        code, lines = run(sys.executable, path)
-        if code:
-            return tell(f, lines[-6:])
+        code, lines = run(sys.executable, writer(path) or path)
+        if code or not any("recipes written" in l for l in lines):
+            return tell(f, lines[-6:] or ["nothing was written: no family file saves it"])
+        if any("left alone" in l for l in lines):
+            tell(f, [l for l in lines if "left alone" in l])
         ids += re.findall(r'(?m)(?:^\w+ = \w+|recipe)\(\s*"(\w+)"', open(path, encoding="utf-8").read())
     index = os.path.join(ROOT, "objects", "index.json")
     with held(os.path.join(ROOT, "tools", "families", ".lock")):

@@ -38,7 +38,7 @@
   {"shape": "box", "size": ["wall", "y0", "ret"], "at": ["xs", 0, "wall / 2 - ret / 2"], "joined": true, "material": "stone", "levels": [0, 1]},
   {"shape": "box", "size": ["w + 0.03", "y0 + 0.008", 0.04], "at": ["sg * 0.02", -0.008, "wall / 2 + 0.02"], "round": 0.005, "joined": true, "material": "stone", "levels": [0, 2]},
   {"shape": "box", "size": [0.04, "y0 + 0.008", "ret + 0.02"], "at": ["sg * (w / 2 + 0.02)", -0.008, "wall / 2 - ret / 2 + 0.01"], "round": 0.005, "joined": true, "material": "stone", "levels": [0, 2]},
-  {"shape": "box", "size": ["w - pz", "frame", 0.06], "at": ["-sg * pz / 2", "i == 0 ? y0 : h - frame", 0], "count": 2, "round": 0.002, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - pz + 0.03", "frame", 0.06], "at": ["sg * (0.015 - pz / 2)", "i == 0 ? y0 : h - frame", 0], "count": 2, "round": 0.002, "material": "metal", "levels": [0, 2]},
   {"shape": "box", "size": [0.06, "frame", "ret - wall / 2 - 0.03"], "at": ["xs", "i == 0 ? y0 : h - frame", "-(ret - wall / 2) / 2 - 0.015"], "count": 2, "round": 0.002, "grain": "z", "material": "metal", "levels": [0, 2]},
   {"shape": "box", "size": ["i == 0 ? frame : 0.06", "h - y0 - 2 * frame", "i == 0 ? 0.06 : frame"], "at": ["i == 0 ? -sg * (w - frame) / 2 : xs", "y0 + frame", "i == 0 ? 0 : wall / 2 - ret + frame / 2"], "count": 2, "round": 0.002, "hide": ["top", "bottom"], "grain": "y", "material": "metal", "levels": [0, 2]},
   {"shape": "box", "size": ["(la - frame) / na - (i < na - 1 ? 0.04 : 0)", "gh", 0.008], "at": ["-sg * (w / 2 - frame - (la - frame) / na * (i + 0.5) + (i < na - 1 ? 0.02 : 0))", "y0 + frame", 0], "count": "na", "hide": ["left", "right", "top", "bottom"], "material": "glass", "levels": [0, 2]},
