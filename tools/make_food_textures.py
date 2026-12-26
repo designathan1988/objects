@@ -87,6 +87,22 @@ def leafy(q):
     return lambda u, v, w: np.where(((np.abs(v) < 0.05) | (np.abs(np.abs(v) - 1.5 * np.abs((u * 3) % 1 - 0.5)) < 0.035))[..., None], (q + vein) / 2, shade(q, 0.75 + 0.5 * w))
 
 
+def popcorn():
+    """Burst grains: each a cluster of round puffs, white where it stands out, golden in its creases."""
+    y, x = np.mgrid[:N, :N]
+    h, white, gold = np.zeros((N, N)), linear("fffaec"), linear("e2b95e")
+    for layer in range(3):
+        for cx, cy in spots(420, 0.0105 * PX):
+            size, turn = (0.0085 + 0.003 * rng.random()) * PX, rng.random() * 6.3
+            for k in range(6):
+                a, out = turn + k * 1.26 + 0.5 * rng.random(), 0 if k == 5 else size * (0.62 + 0.2 * rng.random())
+                r = size * (0.42 + 0.16 * rng.random())
+                d2 = ((x - cx - out * np.cos(a) + N / 2) % N - N / 2) ** 2 + ((y - cy - out * np.sin(a) + N / 2) % N - N / 2) ** 2
+                h = np.maximum(h, np.where(d2 < r * r, np.sqrt(np.clip(r * r - d2, 0, None)) + layer * size * 0.3 + (0.2 * size if k == 5 else 0), 0))
+    deep = np.clip((sum(np.roll(h, (a, b), (0, 1)) for a in (-5, 0, 5) for b in (-5, 0, 5)) / 9 - h) / (0.0035 * PX), 0, 1)  # how far a point lies below what is round it
+    save("food_popcorn", shade(white, 1 - 0.6 * deep) + shade(gold, 0.6 * deep * (0.6 + 0.4 * small(24))), h, 0.42, np.full((N, N), 0.85), 1 - 0.35 * deep)
+
+
 def roast(q):
     """Skin browned where it stood out, darkest at the bone's end."""
     burnt = linear("6b3512")
@@ -142,7 +158,7 @@ DRAW = dict(
     cucumbers=lambda: lumps("food_cucumbers", "0f1c0a", 62, (0.08, 0.021), ("2f5a22", "274d1e", "3a6a28"), paint=cucumber, turn=(0.0, 0.3), square=2.7, strength=0.4, rough=0.32),
     carrots=lambda: lumps("food_carrots", "3c1804", 80, (0.085, 0.014), ("dd6a14", "e27a20", "d25c0e"), paint=carrot, turn=(0.0, 0.2), square=1.7, strength=0.4, rough=0.5),
     potatoes=lambda: lumps("food_potatoes", "3a2a16", 80, (0.042, 0.03), ("c09a60", "b18a50", "cba872", "a67e48"), ragged=0.1, square=2.3, strength=0.4, rough=0.85, folds=4),
-    popcorn=lambda: lumps("food_popcorn", "e9dcb4", 1000, (0.0074, 0.0066), ("fffbef", "fbf5e4", "fffdf6", "fdf8ea", "fff9e8", "f7efd8", "eccf86"), ragged=0.28, square=2.0, strength=0.5, rough=0.85, folds=3, layers=3, light=0.74),
+    popcorn=popcorn,
     mince=lambda: lumps("food_mince", "6e1a1a", 1500, (0.012, 0.0032), ("a83232", "b84a44", "8f2426", "c86a60", "dba090"), square=2.6, strength=0.45, rough=0.35, folds=0.5, light=0.8),
     cubes=lambda: lumps("food_cubes", "4a1012", 170, (0.018, 0.016), ("8f2528", "a03032", "7f1d22", "b5605a"), square=5, strength=0.35, rough=0.33, ragged=0.12),
     rice=lambda: lumps("food_rice_heap", "f0eadb", 1900, (0.0064, 0.0024), ("f4f0e4", "ece6d6", "faf7ee"), strength=0.5, rough=0.6, folds=0.2, light=0.6),
