@@ -6,7 +6,7 @@
      "ns": 1,
      "form": "one"
     },
-    "inside the screen",
+    "all in one, inside the screen",
     {
      "person": false
     }
@@ -42,7 +42,7 @@
      "sw": 0.72,
      "h": 0.55
     },
-    "screen of 32",
+    "32-inch screen",
     {
      "person": false
     }
@@ -135,14 +135,14 @@
      "w": 0.14,
      "h": 0.19
     },
-    "14 cm",
+    "14 cm in diameter",
     {
      "person": false
     }
    ],
    [
     {},
-    "as it comes",
+    "17 cm in diameter, as it comes",
     {
      "person": false
     }

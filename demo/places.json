@@ -87,7 +87,7 @@
    {"id":"tree_pit","at":[9.6,1.9]},
    {"id":"street_bench","at":[2.75,0.45]},
    {"id":"street_planter","at":[-2.8,0.66],"seed":2},
-   {"id":"street_bin","at":[6.9,2.75],"turn":180},
+   {"id":"street_bin","at":[6.9,2.75],"turn":0},
    {"id":"hydrant","at":[-10.2,2.4]}
   ],
   "parts": [

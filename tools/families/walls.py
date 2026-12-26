@@ -61,7 +61,7 @@ def arc(r_out, r_in, y, h, material, side, levels=ALL):
     else:
         flip = lambda q: [q[0], f"-({q[1]})"]
         pts = [[*flip(b), 0, sag(r_out)], flip(a), [*flip(d), 0, f"-{sag(r_in)}"], flip(c)]
-    return upright(pts, h, [0, y, 0], material, levels, when="s > 0" if side > 0 else "s < 0")
+    return upright(pts, h, [0, y, 0], material, levels, when="s > 0" if side > 0 else "s < 0", grain="x")  # courses lie level, however high the wall
 
 
 curved = recipe("wall_curved", "Curved wall", "Market sizes: minimum radius of 60 cm for cut block and of 1.20 m for plasterboard bent dry; thickness of 10 to 25 cm",

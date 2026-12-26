@@ -10,8 +10,8 @@
  "kiosk": [
   [{"w": 2.2, "d": 2.2, "h": 2.9, "text": "flowers"}, "2.20 x 2.20 m"],
   [{}, "2.80 x 2.40 m, as it comes"],
-  [{"text": "cafe", "roof": "roof_clay", "stools": false, "frame": "iron_black"}, "without stools, clay tile"],
-  [{}, "closed", {"open": {}}],
+  [{"text": "cafe", "roof": "roof_clay", "stools": false, "frame": "iron_black"}, "2.80 x 2.40 m, without stools, clay tile"],
+  [{}, "2.80 x 2.40 m, closed", {"open": {}, "zoom": 1}],
   [{"w": 4.2, "d": 2.8, "text": "snacks", "roof": "sheet_graphite"}, "4.20 x 2.80 m"],
   [{"w": 6, "d": 4, "h": 3.8, "text": "juice"}, "6.00 x 4.00 m"]
  ],

@@ -21,6 +21,7 @@ def mitred(L, T, f, deep, at, m, lv=ALL, count=1, let=None, when=None, ease=0.00
 
 
 INKS = ["print_coral", "print_sun", "print_night", "print_leaf", "print_sky", "print_sand"]
+ON = lambda *grounds: [ink for g in grounds for ink in INKS if ink != g]  # five inks for each ground, never the ground's own
 ART = choice("art", "Estampa", "Picture", "shapes", ("shapes", "Formas", "Shapes"), ("horizon", "Horizonte", "Horizon"), ("tiles", "Mosaico", "Tiles"), ("leaves", "Folhagem", "Foliage"), ("strokes", "Pinceladas", "Brush strokes"), ("arcs", "Arcos", "Arcs"))
 
 
@@ -55,9 +56,9 @@ def art(z, spot, count="1", lv=ALL):
         disc(f"{m_} * 0.3", "ax + aw * 0.08", "ay + ah * 0.12", 1, ["print_sun", "print_coral", "print_sky"], 3, pick=ink(2)), box("max(0.0012, aw * 0.008)", "ah * 0.72", PAGE, ["ax", "ay - ah * 0.42", face(2)], "print_night", lv, hide="back", **many(1, 3)),
         prism(PAGE, [[0, 0, 0, "ll * 0.16"], [0, "ll", 0, "ll * 0.16"]], ["ax", "ay - ah * 0.3 + ah * 0.6 * j / 9", face(3)], ["print_leaf", "print_night", "print_leaf"], lv, turn=[0, 0, "j == 9 ? 0 : (j % 2 == 0 ? -1 : 1) * (62 - 3 * j)"], **many(10, 3, dict(ll="min(aw * 0.42, ah * 0.3) * (1 - 0.05 * j)"), pick="rand(sd + 9) < 0.5 ? 0 : 1")),
         # loaded strokes, side by side
-        prism(PAGE, [["-rr_", "-l_ / 2", "rr_ * 0.95"], ["rr_", "-l_ / 2", "rr_ * 0.95"], ["rr_", "l_ / 2", "rr_ * 0.95"], ["-rr_", "l_ / 2", "rr_ * 0.95"]], ["ax + aw * 0.84 * ((j + 0.5) / 7 - 0.5)", "ay + ah * 0.24 * (rand(sd + j + 20) - 0.5)", face(1)], INKS, lv, **many(7, 4, dict(rr_="aw * 0.046", l_="ah * (0.35 + 0.35 * rand(sd + j + 30))"), pick="j + floor(rand(sd) * 5.99)")),
+        prism(PAGE, [["-rr_", "-l_ / 2", "rr_ * 0.95"], ["rr_", "-l_ / 2", "rr_ * 0.95"], ["rr_", "l_ / 2", "rr_ * 0.95"], ["-rr_", "l_ / 2", "rr_ * 0.95"]], ["ax + aw * 0.84 * ((j + 0.5) / 7 - 0.5)", "ay + ah * 0.24 * (rand(sd + j + 20) - 0.5)", face(1)], ON("print_sand", "print_night", "print_sand"), lv, **many(7, 4, dict(rr_="aw * 0.046", l_="ah * (0.35 + 0.35 * rand(sd + j + 30))"), pick="5 * floor(rand(sd) * 2.99) + (j + floor(rand(sd) * 5.99)) % 5")),
         # a rainbow of earth colours
-        prism(PAGE, [["-rr_", 0], ["rr_", 0, 0, "rr_"]], ["ax", "ay - ah * 0.34", face("1 + j")], INKS, lv, **many(5, 5, dict(rr_="min(aw * 0.42, ah * 0.7) * (1 - 0.19 * j)"), pick="j + floor(rand(sd) * 5.99)")), disc(f"{m_} * 0.07", "ax + aw * 0.3", "ay + ah * 0.37", 1, "print_coral", 5)]
+        prism(PAGE, [["-rr_", 0], ["rr_", 0, 0, "rr_"]], ["ax", "ay - ah * 0.34", face("1 + j")], ON("print_sand", "print_sky"), lv, **many(5, 5, dict(rr_="min(aw * 0.42, ah * 0.7) * (1 - 0.19 * j)"), pick="5 * floor(rand(sd) * 1.99) + (j + floor(rand(sd) * 5.99)) % 5")), disc(f"{m_} * 0.07", "ax + aw * 0.3", "ay + ah * 0.37", 1, "print_coral", 5)]
 
 
 TILES = dict(nx="clamp(round(aw / sqrt(aw * ah / 12)), 2, 5)", ny="clamp(floor(16 / nx), 1, max(1, round(ah / aw * nx)))", cw="aw / nx", ch_="ah / ny")
@@ -76,7 +77,7 @@ WEIGH = lambda q: f"(rows < 2 ? 1 : ({q}) % rows == 0 ? 1.3 : ({q}) % rows == 1 
 CELL = dict(c_="k % cols", r_="floor(k / cols)", tall="h - gp * (rows - 1)", cwide="(w - gp * (cols - 1)) / cols",
             wt=WEIGH("r_ + c_"), before=f"r_ == 0 ? 0 : r_ == 1 ? {WEIGH('c_')} : {WEIGH('c_')} + {WEIGH('c_ + 1')}",
             oh="lay == 0 ? tall / rows : rows < 2 ? h * (c_ % 2 == 0 ? 1 : 0.68) : tall * wt / rows", oy="lay == 0 ? (tall / rows + gp) * r_ + oh / 2 : rows < 2 ? h / 2 : tall * before / rows + gp * r_ + oh / 2", ow="cwide", ox="-w / 2 + (cwide + gp) * c_ + cwide / 2")
-SPOT = dict(CELL, mt_="min(mat, min(ow, oh) * 0.22)", ax="ox", ay="oy", aw="ow - 2 * (fr + mt_)", ah="oh - 2 * (fr + mt_)", kd="(k * 5 + first) % 6", sd="17 + k * 101")
+SPOT = dict(CELL, mt_="min(mat, min(ow, oh) * 0.22)", ax="ox", ay="oy", aw="ow - 2 * (fr + mt_)", ah="oh - 2 * (fr + mt_)", kd="(k * 5 + first + (cols == 6 ? 2 * r_ : 0)) % 6", sd="17 + k * 101")
 picture_set = recipe("picture_set", "Set of pictures", M + "sets of 3 to 12 pictures of 20 x 30 cm to 50 x 70 cm, with 4 to 8 cm between them; centre of the set at 1.55 m above the floor", ["w", "h", 0.024],
     [W(1.5, 0.5, 3.6), H(1.0, 0.25, 2), count("cols", "Colunas", "Columns", 3, 2, 6), count("rows", "Fileiras", "Rows", 2, 1, 3), choice("lay", "Arranjo", "Layout", "mixed", ("grid", "Alinhado", "Grid"), ("mixed", "Desencontrado", "Staggered")), length("gap", "Espaço entre os quadros", "Gap", 0.05, 0.02, 0.12), length("rim", "Largura da moldura", "Frame width", 0.014, 0.008, 0.04), length("mat", "Largura do passe-partout", "Mount width", 0.045, 0, 0.1), count("first", "Ordem das estampas", "Order of the pictures", 1, 0, 5), FRAME("walnut_warm")],
     [mitred("ow", "oh", "fr", 0.024, ["ox", "oy", 0], "frame", count="cols * rows", let=CELL, ease=0.002), box("ow - 2 * fr + 0.004", "oh - 2 * fr + 0.004", 0.0155, ["ox", "oy - oh / 2 + fr - 0.002", "-0.012 + 0.0083"], "paper_white", ALL, let=dict(k="i", **CELL), count="cols * rows", hide="left right top bottom back"), art("0.0045", SPOT, "cols * rows", MID)],

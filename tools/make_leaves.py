@@ -190,25 +190,33 @@ def bough(name, long, wide, shape=oval, knots=9, apart=0.215, size=0.155, leaves
     p.save()
 
 
-def feathers(name, seed=9, many=21, long=0.34, leaflet=0.046):
-    """Leaves twice divided, long and fine as a fern's, that arch off the twig: jacarandá, sibipiruna, flamboyant."""
+def feathers(name, long=0.165, twigs=15, seed=9, mean=0.5):
+    """A whole bough of leaves twice divided, at true size: one after another along fine twigs, each a rib with pairs of small feathers and the sky
+    between them. `long`: a leaf's length over the card's. Jacarandá, sibipiruna, flamboyant."""
     p = Picture(name, seed=seed)
-    stem = curve((0.5, 0), p.some(-0.08, 0.08), 0.62, 0.1, 12)
-    p.line(stem, 0.012, 0.45)
-    drawn = []
-    for k in range(many):
-        q, sg = (k + 0.5) / many, 1 if k % 2 else -1
-        a = sg * (1.55 - 1.35 * q) * p.some(0.8, 1.15) if k < many - 1 else 0
-        drawn.append((p.some(0.35, 1.6), stem[min(11, int(2 + q * 10))], a, long * p.some(0.8, 1.12) * (1 - 0.2 * abs(q - 0.5)), sg))
-    for f, root, a, size, sg in sorted(drawn, key=lambda v: v[0]):
-        line = curve(root, a, size, sg * p.some(0.25, 0.8), 26)
-        p.line(line, 0.0045, f * 0.9)
-        for k in range(3, 27):
-            ahead, q = np.arctan2(*(line[k] - line[k - 1])), k / 26
-            small = leaflet * np.sin(np.pi * min(1, 0.10 + 0.84 * q)) ** 0.6
-            for s in (-1, 1):
-                p.leaf(line[k], ahead + s * p.some(1.0, 1.25), small, 0.0105, f * p.some(0.75, 1.25), lance, -s * 0.12, shade=0.35 if k % 2 else 0, rib=False)
-    p.save()
+    ends = scattered(p, twigs, 0.95 * long, 0.40, (0.20, 0.90))
+    hubs = np.array([[0.40, 0.36], [0.60, 0.46], [0.50, 0.16]])
+    for h in hubs:
+        p.line([(0.5, 0.0), (0.5, 0.10), h], 0.009, 0.40)
+    leaves = []
+    for c in ends:
+        h, own = hubs[np.argmin(np.hypot(*(hubs - c).T))], p.some(0.6, 1.35)
+        twig = [h * (1 - q) ** 2 + 2 * q * (1 - q) * ((h + c) / 2 + np.array([p.some(-0.05, 0.05), 0.03])) + c * q * q for q in np.linspace(0, 1, 13)]
+        p.line(twig, 0.005, 0.42)
+        for k in range(5, 13):
+            ahead, sg = np.arctan2(*(twig[min(12, k + 1)] - twig[k - 1])), 1 if k % 2 else -1
+            leaves.append((own * (0.45 + 0.08 * k) * p.some(0.6, 1.4), twig[k], ahead + (sg * p.some(0.65, 1.15) if k < 12 else 0), long * p.some(0.75, 1.12), sg))
+    for f, foot, a, size, sg in sorted(leaves, key=lambda v: v[0]):
+        rib = curve(foot, a, size, sg * p.some(0.0, 0.6), 10)
+        if not (0.01 < rib[-1].min() and rib[-1].max() < 0.99):
+            continue
+        p.line(rib, 0.0032, f * 0.8)
+        for k in range(2, 11):
+            q, ahead = k / 10, np.arctan2(*(rib[k] - rib[k - 1]))
+            small = 0.33 * size * np.sin(np.pi * (0.20 + 0.66 * q)) ** 0.8
+            for s in (-1, 1) if k < 10 else (-0.45, 0.45):
+                p.leaf(rib[k], ahead + s * p.some(0.95, 1.2), small * p.some(0.8, 1.1), 0.050 * size, f * p.some(0.7, 1.3), lambda w: np.clip(5 * w, 0, 1) * np.clip(4 * (1 - w), 0, 1) ** 0.6, -s * 0.15, shade=0, rib=False, steps=np.linspace(0, 1, 7))
+    p.save(mean)
 
 
 def petals(p, c, r, f, many=5, heart=True):
@@ -389,6 +397,7 @@ DRAWN = {
     "crown_canopy": lambda n: mass(n, 0.044, 0.023, clumps=38, each=17, size=0.088, fan=4.2, seed=41),
     "crown_canopy_in": lambda n: mass(n, 0.044, 0.023, clumps=38, each=17, size=0.088, fan=4.2, seed=91, mean=0.23),
     "crown_feather": feathers,
+    "crown_feather_in": lambda n: feathers(n, seed=59, mean=0.23),
     "crown_blossom": blossom,
     "crown_bloom": bloom,
     "crown_panicle": panicles,

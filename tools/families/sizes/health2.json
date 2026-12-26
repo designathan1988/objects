@@ -15,14 +15,14 @@
      "w": 1.7,
      "form": "soft"
     },
-    "3 upholstered",
+    "3 seats, upholstered",
     {
      "person": false
     }
    ],
    [
     {},
-    "4, as it comes",
+    "4 seats, as it comes",
     {
      "person": false
     }
@@ -35,7 +35,7 @@
      "cloth": "leather_black",
      "arms": "ends"
     },
-    "with table",
+    "4 seats and a table",
     {
      "person": false
     }
@@ -58,7 +58,7 @@
      "shell": "plastic_orange",
      "table": true
     },
-    "6 m",
+    "6.00 m, 9 seats and a table",
     {
      "person": false
     }

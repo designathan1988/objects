@@ -1,7 +1,7 @@
 {"city.sport": {
  "bleachers": [
   [{"w": 3.6, "d": 2.25, "h": 0.6, "aisle": false}, "3.60 m, 3 rows"],
-  [{"w": 6, "d": 3, "h": 1.2, "backs": true}, "6.00 m, back"],
+  [{"w": 6, "d": 3, "h": 1.2, "backs": true}, "6.00 m, with backs"],
   [{}, "9.00 m, as it comes"],
   [{"w": 12, "d": 4.5, "h": 2.2, "roof": true, "seat_m": "safety_red"}, "12 m, covered"],
   [{"w": 18, "d": 6, "h": 3, "seat_m": "teak"}, "18 m, wood"],

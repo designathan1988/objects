@@ -24,6 +24,7 @@
   {"id": "he", "is": "h - rr - 0.26"},
   {"id": "hd", "is": "he - 1.2"},
   {"id": "nf", "is": "max(2, min(10, round(d / 6)))"},
+  {"id": "nd", "is": "max(3, round(d / 9))"},
   {"id": "nl", "is": "clamp(round((w / 2 - 0.7) / 6.5), 2, 4)"},
   {"id": "lw_", "is": "(w / 2 - 0.65) / nl"}
  ],
@@ -53,7 +54,7 @@
   {"shape": "box", "size": [0.24, "he - 0.4", 0.42], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.29)", 0.12, "-d / 2 + 0.35 + (d - 0.7) * floor(i / 2) / nf"], "count": "2 * nf + 2", "hide": ["top", "bottom"], "material": "metal", "levels": [0, 1]},
   {"shape": "box", "size": [0.42, 0.03, 0.56], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.37)", 0.12, "-d / 2 + 0.35 + (d - 0.7) * floor(i / 2) / nf"], "count": "2 * nf + 2", "material": "steel", "levels": [0, 0]},
   {"shape": "box", "let": [{"id": "j", "is": "i % 12"}, {"id": "x1", "is": "(w / 2 - 0.4) * ((j - 6)) / 6"}, {"id": "y1", "is": "he - 0.93 + (j % 2 == 0 ? 0 : 0.82) + (roof == 0 ? rr * (1 - ((j - 6)) * ((j - 6)) / 36) : rr * (1 - abs((j - 6)) / 6))"}, {"id": "z1", "is": "-d / 2 + 0.35 + (d - 0.7) * floor(i / 12) / nf"}, {"id": "x2", "is": "(w / 2 - 0.4) * ((j - 5)) / 6"}, {"id": "y2", "is": "he - 0.93 + (j % 2 == 0 ? 0.82 : 0) + (roof == 0 ? rr * (1 - ((j - 5)) * ((j - 5)) / 36) : rr * (1 - abs((j - 5)) / 6))"}, {"id": "z2", "is": "z1"}, {"id": "dx", "is": "x2 - x1"}, {"id": "dy", "is": "y2 - y1"}, {"id": "dz", "is": "z2 - z1"}, {"id": "dl", "is": "sqrt(dx * dx + dy * dy + dz * dz)"}], "size": [0.08, "dl", 0.08], "at": ["(x1 + x2) / 2", "(y1 + y2) / 2 - dl / 2", "(z1 + z2) / 2"], "count": "12 * (nf + 1)", "turn": ["atan2(sqrt(dx * dx + dz * dz), dy)", "atan2(dx, dz)", 0], "hide": ["top", "bottom"], "material": "metal", "levels": [0, 0]},
-  {"shape": "box", "size": [0.13, "he - 0.3", 0.13], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 + 0.075)", 0.2, "-d / 2 + d * (floor(i / 2) + 0.5) / 3"], "count": 6, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.13, "he - 0.3", 0.13], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 + 0.075)", 0.2, "-d / 2 + d * (floor(i / 2) + 0.5) / nd"], "count": "2 * nd", "material": "metal", "levels": [0, 1]},
   {"shape": "box", "size": [0.2, 0.18, "d + 0.4"], "at": ["(i == 0 ? -1 : 1) * (w / 2 + 0.17)", "he - 0.13", 0], "count": 2, "round": 0.02, "material": "metal", "levels": [0, 1]},
   {"shape": "box", "size": ["min(2.6, w * 0.09)", 0.09, "d / nf * 0.6"], "at": ["(i % 2 == 0 ? -1 : 1) * 0.07 * w", "he + 0.14 + rr * 0.86 ", "-d / 2 + d * (floor(i / 2) + 0.5) / nf"], "count": "2 * nf", "turn": [0, 0, "-(i % 2 == 0 ? -1 : 1) * atan2(rr, w / 2 + 0.2)"], "round": 0.02, "material": "film_milky", "levels": [0, 2], "when": "sky && roof == 1"},
   {"shape": "box", "size": ["min(2.6, w * 0.09) + 0.16", 0.09, "d / nf * 0.6 + 0.16"], "at": ["(i % 2 == 0 ? -1 : 1) * 0.07 * w", "he + 0.14 + rr * 0.86 - 0.05", "-d / 2 + d * (floor(i / 2) + 0.5) / nf"], "count": "2 * nf", "turn": [0, 0, "-(i % 2 == 0 ? -1 : 1) * atan2(rr, w / 2 + 0.2)"], "round": 0.02, "material": "metal", "levels": [0, 1], "when": "sky && roof == 1"},

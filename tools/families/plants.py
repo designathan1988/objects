@@ -87,13 +87,15 @@ shrub = recipe("shrub", "Shrub", M + "garden shrub 0.50 to 3.00 m high and about
     [HEART, STEMS, LEAVES], EGG("20 + 16 * dense", 240, lumps="form == 0 ? 0.17 : 0.02"), over="0.03 + 0.7 * big", loose=True)
 
 PROUD = lambda k, out: dict(radii=[f"min({q} * {k}, {q} + {out})" for q in ("rx", "ry", "rz")])  # flowers stand a little out of the crown
+TOP_DROP = " - 0.05 * max(0, rise_)"  # the leaves close flat at the top: a head there sits lower, or it hovers
+LOW_TOP = lambda proud: dict(radii=[proud["radii"][0], f"({proud['radii'][1]}{TOP_DROP})", proud["radii"][2]])
 BLOSSOM = dict(seed=600, low=-0.42, up=(24, 0.7), lump="lumps")
 flowering = recipe("shrub_flowering", "Flowering shrub", M + "azalea of 0.60 to 1.50 m with flowers of 4 to 6 cm in clusters, hydrangea of 0.80 to 1.50 m with heads of 15 to 25 cm, hibiscus of 1.00 to 3.00 m with flowers of 8 to 15 cm", ["w", "h", "d"],
     [W(1.3, 0.4, 3.6), D(1.3, 0.4, 3.6), H(1.15, 0.35, 3), choice("kind", "Espécie", "Species", "azalea", ("azalea", "Azaleia", "Azalea"), ("hydrangea", "Hortênsia", "Hydrangea"), ("hibiscus", "Hibisco", "Hibiscus")), DENSE(), BLOOM(0.7), LEAF(), FLOWER("flower_magenta", "bloom > 0")],
     [HEART, STEMS, dome("bush_fine", "leaf", "kind == 0 ? many : 0", "big", ALL, low=-0.66), dome("bush_fine", "leaf", "kind == 0 ? many : 0", "big * 0.8", NEAR, 300, low=-0.62, grow="1 + 0.08 * rand(i * 11 + 310)", tilt=30),
      dome("bush", "leaf", "kind > 0 ? many : 0", "big", ALL, low=-0.66), dome("bush", "leaf", "kind > 0 ? many : 0", "big * 0.8", NEAR, 300, low=-0.62, grow="1 + 0.08 * rand(i * 11 + 310)", tilt=30),
      dome("posy", "flower", "kind == 0 ? heads : 0", "min(0.24, slim * 0.5)", ALL, **PROUD(1.05, 0.04), **BLOSSOM), dome("posy", "flower", "kind == 0 ? 2 * heads : 0", "min(0.15, slim * 0.35)", NEAR, **PROUD(1.06, 0.05), **{**BLOSSOM, "seed": 700}),
-     dome("posy", "flower", "kind == 1 ? heads : 0", "min(0.25, slim * 0.5)", ALL, **PROUD(1.13, 0.08), **BLOSSOM), dome("posy", "flower", "kind == 1 ? heads * 3 : 0", "min(0.17, slim * 0.35)", NEAR, 600, low=-0.42, up=(24, 0.7), tilt=0, radii=[f"(min({q} * 1.13, {q} + 0.08) + min(0.03, 0.03 * {q} / rx))" for q in ("rx", "ry", "rz")], k="floor(i / 3)", each="heads", lean="34"),
+     dome("posy", "flower", "kind == 1 ? heads : 0", "min(0.25, slim * 0.5)", ALL, **LOW_TOP(PROUD(1.13, 0.08)), **BLOSSOM), dome("posy", "flower", "kind == 1 ? heads * 3 : 0", "min(0.17, slim * 0.35)", NEAR, 600, low=-0.42, up=(24, 0.7), tilt=0, radii=[f"(min({q} * 1.13, {q} + 0.08) + min(0.03, 0.03 * {q} / rx){TOP_DROP if q == 'ry' else ''})" for q in ("rx", "ry", "rz")], k="floor(i / 3)", each="heads", lean="34"),
      dome("hibiscus", "flower", "kind == 2 ? heads : 0", "min(0.15, slim * 0.35)", ALL, **PROUD(1.15, 0.09), **BLOSSOM)],
     EGG("17 + 14 * dense", 160, lumps="0.1", heads="min(kind == 0 ? 66 : 64, round(bloom * skin * (kind == 0 ? 24 : kind == 1 ? 13 : 12)))"), over="0.03 + 0.7 * big", loose=True)
 
@@ -220,7 +222,7 @@ tree_fern = recipe("tree_fern", "Tree fern", M + "tree fern of 1.50 to 6.00 m, t
 # a cane: joint after joint along a curve that leans out more and more towards its tip
 CANE = dict(ang="c_ * 137.508 + 30 * rand(c_ * 7 + 1)", far="sqrt((c_ + 0.5) / canes)", hc="h * (1 - 0.3 * far * rand(c_ * 7 + 2)) * 0.99", out="(0.3 + 0.7 * far) * (0.6 + 0.4 * rand(c_ * 7 + 3))", rc="thick / 2 * (0.75 + 0.4 * rand(c_ * 7 + 4))")
 AT = lambda q: [f"((far * foot_x + out * reach_x * pow({q}, 2)) * sin(ang))", f"(hc * ({q}) * (1 - 0.24 * pow({q}, 4)))", f"((far * foot_z + out * reach_z * pow({q}, 2)) * cos(ang))"]
-JOINT = dict(c_="floor(i / joints)", k_="i % joints", **CANE, **{f"{a}{j}": f for j, q in enumerate(("(k_ * 0.62 / joints)", "((k_ + 1) * 0.62 / joints)")) for a, f in zip("xyz", AT(q))}, flat_="sqrt(pow(x1 - x0, 2) + pow(z1 - z0, 2))", sl="sqrt(pow(flat_, 2) + pow(y1 - y0, 2))")
+JOINT = dict(c_="floor(i / joints)", k_="i % joints", **CANE, **{f"{a}{j}": f for j, q in enumerate(("(k_ * 0.62 / joints)", "((k_ + 1) * 0.62 / joints)")) for a, f in zip("xyz", AT(q))}, flat_="sqrt((x1 - x0) * (x1 - x0) + (z1 - z0) * (z1 - z0))", sl="sqrt(pow(flat_, 2) + pow(y1 - y0, 2))")
 curve = lambda qs: [AT(q) for q in qs]
 
 

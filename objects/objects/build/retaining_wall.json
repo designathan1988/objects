@@ -27,12 +27,13 @@
   {"id": "nd", "is": "max(1, round(w / 1.8))"},
   {"id": "ndr", "is": "max(1, floor((h - 0.6) / 1.2) + 1)"},
   {"id": "np", "is": "max(2, ceil(w / 1.5) + 1)"},
-  {"id": "zr", "is": "kind == 0 ? d / 2 - 0.4 : -d / 2 + 0.2"}
+  {"id": "zr", "is": "kind == 0 ? d / 2 - 0.4 : -d / 2 + 0.2"},
+  {"id": "fb", "is": "clamp(h * 0.25, 0.15, 0.3)"}
  ],
  "parts": [
-  {"shape": "box", "size": ["w", 0.3, "d"], "at": [0, 0, 0], "round": 0.012, "joined": true, "material": "body", "levels": [0, 2], "when": "kind == 0"},
-  {"shape": "prism", "size": ["w"], "points": [["d / 2 - 0.55", 0.3], ["d / 2 - 0.25", 0.3], ["d / 2 - 0.3", "h", 0.01], ["d / 2 - 0.5", "h", 0.01]], "at": [0, 0, 0], "turn": [0, -90, 0], "joined": true, "material": "body", "levels": [0, 2], "when": "kind == 0"},
-  {"shape": "box", "size": [0.012, "h - 0.3", 0.003], "at": ["-w / 2 + w * (i + 1) / nj", 0.3, "d / 2 - 0.273"], "count": "nj - 1", "turn": ["-atan2(0.05, h - 0.3)", 0, 0], "material": "shadow_gap", "levels": [0, 0], "when": "kind == 0"},
+  {"shape": "box", "size": ["w", "fb", "d"], "at": [0, 0, 0], "round": 0.012, "joined": true, "material": "body", "levels": [0, 2], "when": "kind == 0"},
+  {"shape": "prism", "size": ["w"], "points": [["d / 2 - 0.55", "fb"], ["d / 2 - 0.25", "fb"], ["d / 2 - 0.3", "h", 0.01], ["d / 2 - 0.5", "h", 0.01]], "at": [0, 0, 0], "turn": [0, -90, 0], "joined": true, "material": "body", "levels": [0, 2], "when": "kind == 0"},
+  {"shape": "box", "size": [0.012, "h - fb", 0.003], "at": ["-w / 2 + w * (i + 1) / nj", "fb", "d / 2 - 0.273"], "count": "nj - 1", "turn": ["-atan2(0.05, h - fb)", 0, 0], "material": "shadow_gap", "levels": [0, 0], "when": "kind == 0"},
   {"shape": "prism", "size": ["w"], "points": [["-d / 2", 0], ["d / 2", 0], ["-d / 2 + 0.45", "h", 0.02], ["-d / 2", "h"]], "at": [0, 0, 0], "turn": [0, -90, 0], "when": "kind == 1", "joined": true, "material": "body", "levels": [0, 2]},
   {"shape": "box", "let": [{"id": "dr", "is": "d - (d - 0.6) * floor(i / ng) / max(1, nr - 1)"}], "size": ["w / ng - 0.02", "h / nr - 0.01", "dr - 0.02"], "at": ["-w / 2 + w / ng * (i % ng + 0.5)", "h / nr * floor(i / ng)", "-d / 2 + dr / 2"], "count": "kind == 2 ? ng * nr : 0", "round": 0.011, "joined": true, "material": "stone_rubble", "levels": [0, 1]},
   {"shape": "prism", "size": ["w"], "points": [["-d / 2", 0], ["d / 2", 0], ["-d / 2 + 0.6", "h"], ["-d / 2", "h"]], "at": [0, 0, 0], "turn": [0, -90, 0], "when": "kind == 2", "material": "stone_rubble", "levels": [2, 2]},

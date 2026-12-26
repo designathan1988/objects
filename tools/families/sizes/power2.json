@@ -37,7 +37,7 @@
      "belt": 1.4,
      "paint": "safety_yellow"
     },
-    "50 m, 1.40 m"
+    "50 m, belt of 1.40 m"
    ],
    [
     {
@@ -46,7 +46,7 @@
      "belt": 2,
      "end": "tower"
     },
-    "70 m, 2.00 m"
+    "70 m, belt of 2.00 m, tower"
    ]
   ],
   "fuel_tank": [
