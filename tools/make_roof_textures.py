@@ -108,7 +108,7 @@ def palm():
     rng = np.random.default_rng(33)
     pixel, many = 2.4 / SIZE, 14500
     lush = 0.55 * noise(rng, 3, 8) + 0.3 * noise(rng, 7, 19) + 0.25 * noise(rng, 2, 3)  # where moss grows: tongues that run down the slope
-    sunny, sunk = noise(rng, 3, 5) + 0.4 * noise(rng, 9, 12), 0.7 * noise(rng, 5, 8) + 0.5 * noise(rng, 11, 21)
+    sunny, sunk = noise(rng, 3, 5) + 0.4 * noise(rng, 9, 12), 0.75 * noise(rng, 3, 37) + 0.45 * noise(rng, 5, 71)
     top, tone, rank, sun = np.full((SIZE, SIZE), -9.0), np.zeros((SIZE, SIZE)), np.ones((SIZE, SIZE)), np.zeros((SIZE, SIZE))
     ends_u, ends_v = rng.uniform(0, SIZE, many), rng.uniform(0, SIZE, many)
     grows = lush[ends_v.astype(int), ends_u.astype(int)] + rng.normal(0, 0.1, many)
@@ -128,10 +128,10 @@ def palm():
     top = np.where(top < -8, top.min(where=top > -8, initial=0), top)
     above, beside = (np.maximum.reduce([np.roll(top, k, axis) for k in steps]) for axis, steps in ((0, (1, 3, 5, 8)), (1, (-2, -1, 1, 2))))
     gap = np.maximum(np.clip((above - top - 0.3) / 0.8, 0, 1), np.clip((beside - top - 0.25) / 0.9, 0, 1))
-    deep = np.clip((sunk - 0.32) / 0.3, 0, 1)  # patches where strands are gone
-    tone = tone * (1 - 0.75 * gap) * (1 - 0.5 * deep)
-    scale, height = 0.5 / tone.mean(), top - 0.8 * deep
-    green = np.array([0.7, 0.88, 0.5]) * (1 - sun[:, :, None]) + np.array([1.3, 1.2, 0.62]) * sun[:, :, None]
+    deep = np.clip((sunk - 0.12) / 0.5, 0, 1)  # long narrow streaks where strands are gone: faint, so that no eye finds where the picture repeats
+    tone = tone * (1 - 0.75 * gap) * (1 - 0.24 * deep)
+    scale, height = 0.5 / tone.mean(), top - 0.4 * deep
+    green = np.array([0.82, 0.96, 0.5]) * (1 - sun[:, :, None]) + np.array([1.36, 1.22, 0.55]) * sun[:, :, None]
     for name, share in (("palm_fibre", 0.0), ("palm_moss_1", 0.85), ("palm_moss_2", 0.6), ("palm_moss_3", 0.35), ("palm_moss_4", 0.14)):
         moss = np.clip((share - rank) / 0.05, 0, 1)[:, :, None]
         save(name, tone[:, :, None] * (1 - moss + moss * green), height, 3.4, 1 - 0.75 * gap, 0.5 + 0.05 * noise(rng, 30, 30), scale)
