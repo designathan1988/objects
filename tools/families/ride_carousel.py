@@ -56,7 +56,7 @@ def galloper(n, curls, locks, streams, soft=2):
     """What all the horses have, their curves told by `n` points a side, those of the hair by `curls`. The outer ring has soft edges all over (2), the one behind it
     where they show (1), the inner one, half hidden, none."""
     edge = lambda r, least=1: r if soft >= least else None
-    return [painted(0.17, H.evened(H.NECK, n + 3), round=edge(0.065, 2)), painted(0.105, H.HEAD, round=edge(0.017, 2)), *[painted(0.126, H.SKULL, round=edge(0.013, 2))] * (soft > 0), *[painted(0.12, leg, z=z, round=edge(0.04, 2 if z > 0 else 3)) for leg, z in zip(near_far(H.legs(n), H.legs(min(n, 5))), GAIT)], *[through(0.09, hoof, "hoof_dark", z=z, round=edge(0.02, 2 if z > 0 else 3)) for hoof, z in zip(H.HOOVES, GAIT)],
+    return [painted(0.17, H.evened(H.NECK, n + 3), round=edge(0.065, 2)), painted(0.105, H.HEAD, round=edge(0.017, 2)), *[painted(0.126, H.SKULL, round=edge(0.013, 2))] * (soft > 0), *[painted(0.12, leg, z=z, round=edge(0.04, 2 if z > 0 else 3)) for leg, z in zip(near_far(H.legs(n), H.legs(min(n, 5))), GAIT)], *[through(0.09, hoof, "hoof_dark", z=z) for hoof, z in zip(H.HOOVES, GAIT)],
             *[hair(0.2 + 0.03 * (q % 2), lock, soft) for q, lock in enumerate(H.locks(curls)) if q in locks], *[hair(0.1 - 0.01 * q, stream, soft, 0.02 * (q % 2)) for q, stream in enumerate(H.tail(5)) if q in streams],
             part("tube", "saddle_leather", NEAR, (0, 0, 0), points=H.FLAPS, path=[[0.03, 0, 0], [0.29, 0, 0]]), through(0.24, H.SEAT, "saddle_leather", round=edge(0.055, 2))]
 
@@ -79,7 +79,7 @@ def chariot():
     side = [[-0.92, 0.12], [0.92, 0.12], [1.0, 0.5], [1.02, 0.95], [0.9, 1.2], [0.72, 1.24], [0.6, 1.1], [0.66, 0.96], [0.77, 0.92], [0.8, 0.84], [0.62, 0.72], [0.36, 0.72], [0.14, 0.6], [-0.04, 0.44], [-0.26, 0.42], [-0.42, 0.56], [-0.6, 0.78], [-0.74, 0.88], [-0.82, 1.02], [-0.72, 1.06], [-0.64, 1.0], [-0.58, 1.12], [-0.7, 1.26], [-0.9, 1.24], [-1.02, 1.02], [-1.0, 0.6]]
     side, out = [[R4(x * 0.8), y] for x, y in side], []
     for z in (0.86, -0.86):
-        out += [prism(0.06, side, [0, 0, z], "fair_gold", NEAR), prism(0.075, [[R4(x * 0.94), R4(0.6 + (y - 0.6) * 0.93 - 0.02)] for x, y in side], [0, 0, z], "pa", MID), prism(0.09, leafwork(1, (-0.42, 0.5), [(-0.25, 0.3), (0.0, 0.24), (0.25, 0.34)], (0.5, 0.56), 0.09, 0.06), [0, 0, z], "fair_gold", NEAR)]
+        out += [prism(0.06, side, [0, 0, z], "fair_gold", NEAR), prism(0.075, [[R4(x * 0.94), R4(0.6 + (y - 0.6) * 0.93 - 0.02)] for x, y in side], [0, 0, z], "pa", MID)] + ([prism(0.09, leafwork(1, (-0.42, 0.5), [(-0.25, 0.3), (0.0, 0.24), (0.25, 0.34)], (0.5, 0.56), 0.09, 0.06), [0, 0, z], "fair_gold", NEAR)] if z > 0 else [])
     out += [box(1.5, 0.05, 1.66, [0, 0.12, 0], "enamel_red", MID)]
     for x, way in ((0.38, 1), (-0.42, -1)):
         out += [box(0.4, 0.27, 1.64, [x, 0.17, 0], "pa", NEAR, hide="bottom"), box(0.4, 0.1, 1.62, [x, 0.44, 0], "leather_red", MID), box(0.09, 0.56, 1.62, [x + way * 0.22, 0.5, 0], "leather_red", MID, turn=[0, 0, -10 * way], faces={"right" if way > 0 else "left": "panel_scroll_red"})]
@@ -114,8 +114,8 @@ def crest(rise, grow, m, lift, lv):
 
 
 star = lambda y, r: [[R4((r if q % 2 == 0 else 0.41 * r) * co(90 + 36 * q)), R4(y + (r if q % 2 == 0 else 0.41 * r) * si(90 + 36 * q))] for q in range(10)]
-PALM = [[0.0, 0.1], [0.1, 0.17]] + [[R4(q_ * co(a)), R4(0.36 + q_ * si(a))] for a, q_ in [(-28 + 236 * q / 8, 0.3 if q % 2 == 0 else 0.2) for q in range(9)]] + [[-0.1, 0.17]]
-DROP = [[-0.5, 0.1]] + [[R4(-0.5 + (q + u) / 3), y] for q in range(3) for u, y in ((0.0, -0.05), (0.27, -0.24), (0.73, -0.24))] + [[0.5, -0.04], [0.5, 0.1]]
+PALM = [[0.0, 0.1], [0.1, 0.17]] + [[R4(q_ * co(a)), R4(0.36 + q_ * si(a))] for a, q_ in [(-28 + 236 * q / 10, 0.3 if q % 2 == 0 else 0.2) for q in range(11)]] + [[-0.1, 0.17]]
+DROP = [[-0.5, 0.1]] + [[R4(-0.5 + (q + u) / 3), y] for q in range(3) for u, y in ((0.0, -0.05), (0.18, -0.2), (0.5, -0.27), (0.82, -0.2))] + [[0.5, -0.04], [0.5, 0.1]]
 boards = [
     spins(lathe([["rb - 0.05", 0.75], ["rb - 0.05", 0], ["rb", 0], ["rb", 0.75]], [0, "yb", 0], "pa", ALL), lathe([["rb", -0.03], ["rb + 0.075", 0.03], ["rb + 0.01", 0.09]], [0, "yb", 0], "fair_gold", MID), lathe([["rb + 0.01", 0.67], ["rb + 0.075", 0.74], ["rb", 0.79]], [0, "yb", 0], "fair_gold", NEAR)),
     spins(lathe([["rb + 0.022", 0.125], ["rb + 0.022", 0.635]], [0, "yb", 0], "pb", ALL, count="ns", sweep="246 / ns", turn=[0, "(i + 1) * 360 / ns - 123 / ns - 90", 0])),
