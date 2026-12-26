@@ -658,6 +658,28 @@
    "picture": "objects/pictures/door.png"
   },
   {
+   "id": "door_cave",
+   "name": {
+    "pt": "Fechamento de caverna ou casa enterrada",
+    "en": "Cave front"
+   },
+   "group": "build.doors",
+   "place": "opening",
+   "path": "objects/objects/build/door_cave.json",
+   "picture": "objects/pictures/door_cave.png"
+  },
+  {
+   "id": "door_industrial",
+   "name": {
+    "pt": "Porta de hangar dobrável e gigante",
+    "en": "Hangar door"
+   },
+   "group": "build.doors",
+   "place": "opening",
+   "path": "objects/objects/build/door_industrial.json",
+   "picture": "objects/pictures/door_industrial.png"
+  },
+  {
    "id": "door_monumental",
    "name": {
     "pt": "Porta monumental com cravos e postigo",
@@ -678,6 +700,28 @@
    "place": "opening",
    "path": "objects/objects/build/door_moon.json",
    "picture": "objects/pictures/door_moon.png"
+  },
+  {
+   "id": "door_paper",
+   "name": {
+    "pt": "Porta de correr de papel",
+    "en": "Sliding paper door"
+   },
+   "group": "build.doors",
+   "place": "opening",
+   "path": "objects/objects/build/door_paper.json",
+   "picture": "objects/pictures/door_paper.png"
+  },
+  {
+   "id": "door_round",
+   "name": {
+    "pt": "Porta redonda",
+    "en": "Round door"
+   },
+   "group": "build.doors",
+   "place": "opening",
+   "path": "objects/objects/build/door_round.json",
+   "picture": "objects/pictures/door_round.png"
   },
   {
    "id": "doorway",
@@ -1153,6 +1197,17 @@
    "picture": "objects/pictures/window.png"
   },
   {
+   "id": "window_tracery",
+   "name": {
+    "pt": "Janela com rendilhado",
+    "en": "Traceried window"
+   },
+   "group": "build.windows",
+   "place": "opening",
+   "path": "objects/objects/build/window_tracery.json",
+   "picture": "objects/pictures/window_tracery.png"
+  },
+  {
    "id": "ac_ledge",
    "name": {
     "pt": "Suporte de ar-condicionado",
@@ -1549,6 +1604,17 @@
    "picture": "objects/pictures/bearing_wall.png"
   },
   {
+   "id": "bracket_dougong",
+   "name": {
+    "pt": "Consolo em camadas",
+    "en": "Bracket cluster (dougong)"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/bracket_dougong.json",
+   "picture": "objects/pictures/bracket_dougong.png"
+  },
+  {
    "id": "buttress",
    "name": {
     "pt": "Contraforte",
@@ -1604,6 +1670,28 @@
    "picture": "objects/pictures/column_asian.png"
   },
   {
+   "id": "column_branching",
+   "name": {
+    "pt": "Pilar em árvore",
+    "en": "Branching column"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/column_branching.json",
+   "picture": "objects/pictures/column_branching.png"
+  },
+  {
+   "id": "column_clustered",
+   "name": {
+    "pt": "Pilar fasciculado",
+    "en": "Clustered pier"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/column_clustered.json",
+   "picture": "objects/pictures/column_clustered.png"
+  },
+  {
    "id": "column_egyptian",
    "name": {
     "pt": "Coluna egípcia",
@@ -1613,6 +1701,17 @@
    "place": "structure",
    "path": "objects/objects/build/column_egyptian.json",
    "picture": "objects/pictures/column_egyptian.png"
+  },
+  {
+   "id": "column_figure",
+   "name": {
+    "pt": "Cariátide e atlante",
+    "en": "Figure as a column"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/column_figure.json",
+   "picture": "objects/pictures/column_figure.png"
   },
   {
    "id": "column_indian",
@@ -1626,6 +1725,39 @@
    "picture": "objects/pictures/column_indian.png"
   },
   {
+   "id": "column_log",
+   "name": {
+    "pt": "Esteio de madeira roliça",
+    "en": "Round timber post"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/column_log.json",
+   "picture": "objects/pictures/column_log.png"
+  },
+  {
+   "id": "column_megalith",
+   "name": {
+    "pt": "Pilar e verga megalíticos",
+    "en": "Megalithic post and lintel"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/column_megalith.json",
+   "picture": "objects/pictures/column_megalith.png"
+  },
+  {
+   "id": "column_moorish",
+   "name": {
+    "pt": "Coluna esguia, simples ou em par",
+    "en": "Slender Moorish column"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/column_moorish.json",
+   "picture": "objects/pictures/column_moorish.png"
+  },
+  {
    "id": "column_persian",
    "name": {
     "pt": "Coluna persa com touros",
@@ -1635,6 +1767,28 @@
    "place": "structure",
    "path": "objects/objects/build/column_persian.json",
    "picture": "objects/pictures/column_persian.png"
+  },
+  {
+   "id": "column_romanesque",
+   "name": {
+    "pt": "Coluna com capitel cúbico ou figurado",
+    "en": "Romanesque column"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/column_romanesque.json",
+   "picture": "objects/pictures/column_romanesque.png"
+  },
+  {
+   "id": "column_twisted",
+   "name": {
+    "pt": "Coluna salomônica",
+    "en": "Twisted column"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/column_twisted.json",
+   "picture": "objects/pictures/column_twisted.png"
   },
   {
    "id": "compound_pier",
@@ -1679,6 +1833,17 @@
    "place": "structure",
    "path": "objects/objects/build/edge_beam.json",
    "picture": "objects/pictures/edge_beam.png"
+  },
+  {
+   "id": "entablature",
+   "name": {
+    "pt": "Entablamento completo: arquitrave, friso e cornija",
+    "en": "Entablature"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/entablature.json",
+   "picture": "objects/pictures/entablature.png"
   },
   {
    "id": "footbridge",
@@ -2484,6 +2649,17 @@
    "picture": "objects/pictures/roof_hip.png"
   },
   {
+   "id": "roof_horn",
+   "name": {
+    "pt": "Telhado de pontas altas",
+    "en": "Horned roof"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/roof_horn.json",
+   "picture": "objects/pictures/roof_horn.png"
+  },
+  {
    "id": "roof_mansard",
    "name": {
     "pt": "Mansarda",
@@ -2493,6 +2669,17 @@
    "place": "roof",
    "path": "objects/objects/build/roof_mansard.json",
    "picture": "objects/pictures/roof_mansard.png"
+  },
+  {
+   "id": "roof_monitor",
+   "name": {
+    "pt": "Telhado com lanternim corrido",
+    "en": "Monitor roof"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/roof_monitor.json",
+   "picture": "objects/pictures/roof_monitor.png"
   },
   {
    "id": "roof_onion",
@@ -2559,6 +2746,28 @@
    "place": "roof",
    "path": "objects/objects/build/roof_terrace.json",
    "picture": "objects/pictures/roof_terrace.png"
+  },
+  {
+   "id": "roof_thai",
+   "name": {
+    "pt": "Telhado em lâminas sobrepostas",
+    "en": "Overlapping Thai roof"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/roof_thai.json",
+   "picture": "objects/pictures/roof_thai.png"
+  },
+  {
+   "id": "roof_thatch",
+   "name": {
+    "pt": "Telhado de palha espessa",
+    "en": "Thick thatched roof"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/roof_thatch.json",
+   "picture": "objects/pictures/roof_thatch.png"
   },
   {
    "id": "roof_tier",
@@ -7225,6 +7434,17 @@
    "picture": "objects/pictures/pulpit.png"
   },
   {
+   "id": "aquarium_tank",
+   "name": {
+    "pt": "Tanque gigante e túnel de aquário",
+    "en": "Aquarium wall and tunnel"
+   },
+   "group": "interior.culture",
+   "place": "floor",
+   "path": "objects/objects/interior/aquarium_tank.json",
+   "picture": "objects/pictures/aquarium_tank.png"
+  },
+  {
    "id": "arcade_machine",
    "name": {
     "pt": "Fliperama",
@@ -7245,6 +7465,28 @@
    "place": "floor",
    "path": "objects/objects/interior/bowling_lane.json",
    "picture": "objects/pictures/bowling_lane.png"
+  },
+  {
+   "id": "casino_table",
+   "name": {
+    "pt": "Mesa de cassino",
+    "en": "Casino table"
+   },
+   "group": "interior.culture",
+   "place": "floor",
+   "path": "objects/objects/interior/casino_table.json",
+   "picture": "objects/pictures/casino_table.png"
+  },
+  {
+   "id": "cinema_projector",
+   "name": {
+    "pt": "Cabine de projeção",
+    "en": "Projection booth"
+   },
+   "group": "interior.culture",
+   "place": "floor",
+   "path": "objects/objects/interior/cinema_projector.json",
+   "picture": "objects/pictures/cinema_projector.png"
   },
   {
    "id": "dance_floor",
@@ -7291,6 +7533,17 @@
    "picture": "objects/pictures/museum_case.png"
   },
   {
+   "id": "orchestra_pit",
+   "name": {
+    "pt": "Fosso de orquestra",
+    "en": "Orchestra pit"
+   },
+   "group": "interior.culture",
+   "place": "floor",
+   "path": "objects/objects/interior/orchestra_pit.json",
+   "picture": "objects/pictures/orchestra_pit.png"
+  },
+  {
    "id": "pedestal",
    "name": {
     "pt": "Pedestal",
@@ -7300,6 +7553,17 @@
    "place": "floor",
    "path": "objects/objects/interior/pedestal.json",
    "picture": "objects/pictures/pedestal.png"
+  },
+  {
+   "id": "planetarium",
+   "name": {
+    "pt": "Projetor de planetário",
+    "en": "Planetarium projector and dome"
+   },
+   "group": "interior.culture",
+   "place": "floor",
+   "path": "objects/objects/interior/planetarium.json",
+   "picture": "objects/pictures/planetarium.png"
   },
   {
    "id": "pool_table",
@@ -7410,6 +7674,28 @@
    "place": "floor",
    "path": "objects/objects/interior/stage_light.json",
    "picture": "objects/pictures/stage_light.png"
+  },
+  {
+   "id": "telescope",
+   "name": {
+    "pt": "Telescópio e cúpula de observatório",
+    "en": "Telescope and observatory dome"
+   },
+   "group": "interior.culture",
+   "place": "floor",
+   "path": "objects/objects/interior/telescope.json",
+   "picture": "objects/pictures/telescope.png"
+  },
+  {
+   "id": "theatre_box",
+   "name": {
+    "pt": "Camarote e balcão de teatro",
+    "en": "Theatre boxes and balcony"
+   },
+   "group": "interior.culture",
+   "place": "floor",
+   "path": "objects/objects/interior/theatre_box.json",
+   "picture": "objects/pictures/theatre_box.png"
   },
   {
    "id": "ticket_booth",
@@ -8015,6 +8301,17 @@
    "place": "floor",
    "path": "objects/objects/interior/metal_detector.json",
    "picture": "objects/pictures/metal_detector.png"
+  },
+  {
+   "id": "parliament_bench",
+   "name": {
+    "pt": "Bancada de plenário",
+    "en": "Parliament benches"
+   },
+   "group": "interior.security_transit",
+   "place": "floor",
+   "path": "objects/objects/interior/parliament_bench.json",
+   "picture": "objects/pictures/parliament_bench.png"
   },
   {
    "id": "platform_bench",

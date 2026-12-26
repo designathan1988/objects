@@ -4,11 +4,11 @@
  ["limestone_grey", "stone", "#a7a294", "concrete", 0.95, 0, "stone", ["Calcário envelhecido", "Weathered limestone"], {"tile_m": 0.9, "vary": 0.25}],
  ["schist_dark", "stone", "#5d5d58", "concrete", 0.6, 0, "stone", ["Pedra-sabão escura", "Dark soapstone"], {"tile_m": 0.7, "vary": 0.2}],
  ["sandstone_red", "stone", "#a5694c", "concrete", 0.95, 0, "stone", ["Arenito vermelho", "Red sandstone"], {"tile_m": 0.9, "vary": 0.2}],
- ["pigment_ochre", "paint", "#b9823c", "render", 0.95, 0, "paint", ["Pigmento ocre", "Ochre pigment"], {"tile_m": 0.8}],
- ["pigment_red", "paint", "#96452f", "render", 0.95, 0, "paint", ["Pigmento vermelho", "Red pigment"], {"tile_m": 0.8}],
- ["pigment_blue", "paint", "#3f6c86", "render", 0.95, 0, "paint", ["Pigmento azul", "Blue pigment"], {"tile_m": 0.8}],
- ["pigment_green", "paint", "#4f7d62", "render", 0.95, 0, "paint", ["Pigmento verde", "Green pigment"], {"tile_m": 0.8}],
+ ["pigment_ochre", "paint", "#b0936a", "render", 0.95, 0, "paint", ["Pigmento ocre", "Ochre pigment"], {"tile_m": 0.8}],
+ ["pigment_red", "paint", "#94604c", "render", 0.95, 0, "paint", ["Pigmento vermelho", "Red pigment"], {"tile_m": 0.8}],
+ ["pigment_blue", "paint", "#6a8790", "render", 0.95, 0, "paint", ["Pigmento azul", "Blue pigment"], {"tile_m": 0.8}],
+ ["pigment_green", "paint", "#71897a", "render", 0.95, 0, "paint", ["Pigmento verde", "Green pigment"], {"tile_m": 0.8}],
  ["lacquer_vermilion", "wood", "#9a2f20", "wood_fine", 0.42, 0, "wood", ["Laca vermelhão", "Vermilion lacquer"]],
- ["painted_jade", "wood", "#2f7566", "wood_fine", 0.5, 0, "wood", ["Pintado jade", "Painted jade"]],
- ["painted_azure", "wood", "#2b568c", "wood_fine", 0.5, 0, "wood", ["Pintado azul", "Painted azure"]]
+ ["painted_jade", "wood", "#3d7467", "wood_fine", 0.5, 0, "wood", ["Pintado jade", "Painted jade"]],
+ ["painted_azure", "wood", "#3a5f85", "wood_fine", 0.5, 0, "wood", ["Pintado azul", "Painted azure"]]
 ]}

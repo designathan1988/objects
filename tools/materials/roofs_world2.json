@@ -1,0 +1,21 @@
+{"materials": [
+ ["snow_block", "none", "#dfe6ea", "concrete", 0.9, 0, null, null, {"tile_m": 0.7, "detail": 0.5}],
+ ["snow_packed", "none", "#c9d6e0", "render", 0.95, 0, null, null, {"tile_m": 0.9}],
+ ["ice_clear", "glass", "#a9cfdf", null, 0.12, 0, null, null, {"alpha": 0.55}],
+ ["trullo_grey", "stone", "#8d897e", "concrete", 0.97, 0, "rock", ["Lasca de calcário cinza", "Grey limestone slab"], {"tile_m": 0.6, "vary": 0.25}],
+ ["trullo_pale", "stone", "#b3ab98", "concrete", 0.97, 0, "rock", ["Lasca de calcário clara", "Pale limestone slab"], {"tile_m": 0.6, "vary": 0.25}],
+ ["sandstone_gold", "stone", "#b0885a", "concrete", 0.95, 0, "rock", ["Arenito dourado", "Golden sandstone"], {"tile_m": 0.8, "vary": 0.18}],
+ ["sandstone_rose", "stone", "#a46f55", "concrete", 0.95, 0, "rock", ["Arenito rosado", "Rose sandstone"], {"tile_m": 0.8, "vary": 0.18}],
+ ["felt_white", "none", "#d9d3c4", "carpet", 0.98, 0, "tent", ["Feltro claro", "Pale felt"], {"tile_m": 1.1}],
+ ["felt_grey", "none", "#a9a294", "carpet", 0.98, 0, "tent", ["Feltro cinza", "Grey felt"], {"tile_m": 1.1}],
+ ["hide_canvas", "none", "#d3c4a2", "cloth_weave", 0.95, 0, "tent", ["Lona crua", "Raw canvas"], {"tile_m": 0.5, "detail": 0.5}],
+ ["goat_black", "none", "#2e2925", "wicker_weave", 0.98, 0, "tent", ["Pelo de cabra preto", "Black goat hair"], {"tile_m": 0.12}],
+ ["goat_brown", "none", "#5d4a38", "wicker_weave", 0.98, 0, "tent", ["Pelo de cabra marrom", "Brown goat hair"], {"tile_m": 0.12}],
+ ["sod", "none", "#5b6b33", "moss", 0.98, 0, "sod", ["Turfa verde", "Green turf"], {"tile_m": 1.0}],
+ ["sod_dry", "none", "#83783f", "moss", 0.98, 0, "sod", ["Turfa seca", "Dry turf"], {"tile_m": 1.0}],
+ ["sod_side", "none", "#54432f", "soil", 0.98, 0, null, null, {"tile_m": 0.8}],
+ ["ptfe_white", "none", "#eceae2", "cloth_weave", 0.7, 0, "membrane", ["Membrana branca", "White membrane"], {"tile_m": 0.4, "detail": 0.25}],
+ ["ptfe_sand", "none", "#d8cbb0", "cloth_weave", 0.7, 0, "membrane", ["Membrana areia", "Sand membrane"], {"tile_m": 0.4, "detail": 0.25}],
+ ["lemekh_silver", "roofing", "#9a968c", "scales", 0.6, 0.1, "roofing", ["Escamas de madeira prateadas", "Silvery wood scales"], {"tile_m": 0.9}],
+ ["shell_tile", "tile", "#e4dfd2", "tile_small", 0.35, 0, "wall", ["Pastilha de casca clara", "Pale shell tiles"], {"tile_m": 1.2}]
+]}

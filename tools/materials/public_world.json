@@ -1,0 +1,19 @@
+{"materials": [
+ ["aqua_1", "none", "#6fcfe6", null, 0.6, 0, null, null, {"glow": 0.4}],
+ ["aqua_2", "none", "#3fb0d8", null, 0.6, 0, null, null, {"glow": 0.32}],
+ ["aqua_3", "none", "#2590c6", null, 0.6, 0, null, null, {"glow": 0.27}],
+ ["aqua_4", "none", "#1770ab", null, 0.6, 0, null, null, {"glow": 0.22}],
+ ["aqua_5", "none", "#10548a", null, 0.6, 0, null, null, {"glow": 0.18}],
+ ["aqua_6", "none", "#0b3d68", null, 0.6, 0, null, null, {"glow": 0.14}],
+ ["star_lit", "none", "#f4f6ff", null, 0.5, 0, null, null, {"glow": 0.9}],
+ ["ice", "none", "#e6eff3", null, 0.12, 0],
+ ["ice_red", "none", "#b8323a", null, 0.14, 0],
+ ["ice_blue", "none", "#2b5fa8", null, 0.14, 0],
+ ["fish_silver", "none", "#b9c6cc", null, 0.3, 0.2],
+ ["fish_gold", "none", "#e8b13a", null, 0.4, 0],
+ ["fish_blue", "none", "#2c62b8", null, 0.4, 0],
+ ["fish_coral", "none", "#e0663c", null, 0.4, 0],
+ ["fish_grey", "none", "#5d6d79", null, 0.5, 0],
+ ["fish_pale", "none", "#d9dedd", null, 0.5, 0],
+ ["pool_tile", "wall_tile", "#9bd6e0", "tile_small", 0.2, 0]
+]}

@@ -7,10 +7,11 @@
 
 It gives these names (p is the prefix): `pa` half the width; `pr` the rise, from the springing to the crown; `px0`..`px12` and `py0`..`py12`, the right
 half from its foot (12: the crown, x = 0), y counted from the springing; `pu0`.. and `pv0`..: the way out at each point (mitred), so that the outline
-`d` farther out is (px + d * pu, py + d * pv): concentric, as in archivolts (round lobes it goes out from the middle, or it would fold at the cusps). Where a form closes in at its foot (horseshoe, multifoil) `px0` is less
+`d` farther out is (px + d * pu, py + d * pv): concentric, as in archivolts (round lobes and ogees it goes out from the middle, or it would fold where they turn). Where a form closes in at its foot (horseshoe, multifoil) `px0` is less
 than `pa`: the clear width between the jambs is 2 * px0. The fixed number of points serves every form, for a prism cannot change it.
 
-`rise` gives the rise in metres instead of `tall`; `limits` other bounds of a form (see TALL): a moon gate is a horseshoe up to 1.98.
+`rise` gives the rise in metres instead of `tall`; `limits` other bounds of a form (see TALL): a moon gate is a horseshoe up to 1.98;
+`legs=False` when no upright follows at its foot (rings round a circle), so that the first point is not mitred with one.
 Its forms: round segmental pointed horseshoe pointed_horseshoe ogee trefoil cinquefoil multifoil tudor elliptical parabolic flat triangular.
 
 What it draws. `y` is where the springing lies, `z` the middle of what is drawn, d a distance out of the outline (below 0: into the opening, by little: less than a hundredth of its width under a sharp crown), `down` how far
@@ -21,7 +22,8 @@ its legs go down from the springing (0: the head alone), `every` 1, 2, 3, 4 or 6
                                                       the section near nought and say where it runs with d (the checker's bounds count its reach on every side)
     A.fill(d, deep, y, z, m, levels, ...)             all that lies inside: glass, tympana, blind panels, a leaf's upper part
     A.half(d, deep, gap, y, z, m, levels, ...)        its left and right half (count = 2, copy 0 at the left): the two leaves of a door
-    A.wall(across, top, deep, y, m, levels, ...)      the piece of wall over it, up to `top` above the springing, in a rectangular `cut` `across` wide
+    A.wall(across, top, deep, y, m, levels, ...)      the piece of wall over it, up to `top` above the springing, in a rectangular `cut` `across` wide;
+                                                      inside="inner": another material for the last 2 cm at the back, where the room is
     A.between(B, d, e, deep, y, z, m, ...)            what lies between this head at d and the head B at e, which is inside it: cusped plates
     A.top(x), A.reach(y)                              formulas: how high it is at x; half its width at the height y (near enough for lobes)
     A.along(d, piece)                                 something small at each point: dog-tooth, beads, studs
@@ -91,7 +93,7 @@ def shape(form, n):
 
 
 class Head:
-    def __init__(self, p, w, forms=EVERY, form="form", tall="tall", rise=None, n=12, limits=None):
+    def __init__(self, p, w, forms=EVERY, form="form", tall="tall", rise=None, n=12, limits=None, legs=True):
         self.p, self.n, self.forms, self.form, self.tall = p, n, tuple(forms), form, tall
         one = len(self.forms) == 1
         pick = lambda say: say(self.forms[0]) if one else " : ".join([f"{form} == {k} ? {say(f)}" for k, f in enumerate(self.forms[:-1])] + [say(self.forms[-1])])
@@ -130,11 +132,11 @@ class Head:
             if k == n:
                 let[f"{p}u{k}"], let[f"{p}v{k}"] = "0", f"1 / max({p}g{n - 1}, 0.48)"
             else:
-                (f0, g0), f1, g1 = ("1", "0") if k == 0 else (f"{p}f{k - 1}", f"{p}g{k - 1}"), f"{p}f{k}", f"{p}g{k}"
+                (f0, g0), f1, g1 = (("1", "0") if legs else (f"{p}f0", f"{p}g0")) if k == 0 else (f"{p}f{k - 1}", f"{p}g{k - 1}"), f"{p}f{k}", f"{p}g{k}"
                 dot = f"max(1 + {f0} * {f1} + {g0} * {g1}, 0.3)"
                 let[f"{p}u{k}"], let[f"{p}v{k}"] = f"({f0} + {f1}) / {dot}", f"({g0} + {g1}) / {dot}"
-                foiled = [j for j, f in enumerate(self.forms) if f in FOILED]
-                if foiled:  # out from the middle instead: a ring round lobes would fold over at every cusp
+                foiled = [j for j, f in enumerate(self.forms) if f in FOILED + ("ogee",)]
+                if foiled:  # out from the middle instead: a ring round lobes would fold over at every cusp, and round an ogee where it turns hollow
                     far, test = f"sqrt({p}x{k} * {p}x{k} + {p}y{k} * {p}y{k})", None if one else " || ".join(f"{form} == {j}" for j in foiled)
                     for name, axis in (("u", "x"), ("v", "y")):
                         let[f"{p}{name}{k}"] = f"{p}{axis}{k} / {far}" if one else f"{test} ? {p}{axis}{k} / {far} : {let[f'{p}{name}{k}']}"
@@ -217,6 +219,9 @@ class Head:
         if "when" in k:
             when = f"({when}) && ({k.pop('when')})" if when != "1" else k.pop("when")
         side = f"max(({across}) / 2, {q[0][0]}) + 0.002"  # a hair into the wall, or a horseshoe would touch the edge
+        if "inside" in k:  # the last 2 cm in the finish of the room's side
+            inner = k.pop("inside")
+            return [self.wall(across, top, f"{deep} - 0.02", y, m, levels, every, f"{z} + 0.01", x, d, **k, **({} if when == "1" else dict(when=when))), self.wall(across, top, 0.02, y, inner, levels, every, f"{z} + 0.01 - ({deep}) / 2", x, d, **k, **({} if when == "1" else dict(when=when)))]
         return prism(deep, [[side, 0], [side, f"max({top}, {q[-1][1]})"], [0, f"max({top}, {q[-1][1]})"]] + q[::-1], [x, y, z], m, levels, count=2, turn=[0, "i * 180", 0], joined=True, **({} if when == "1" else dict(when=when)), **k)
 
     def between(self, other, d, e, deep, y, z, m, levels=NEAR, every=1, x="0", **k):
