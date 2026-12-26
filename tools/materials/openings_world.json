@@ -441,6 +441,78 @@ null,
 "tile_m": 1.15,
 "normal": 1.0
 }
+],
+[
+"worn_limestone",
+"stone",
+"#cfc3a8",
+"stone_worn",
+0.95,
+0,
+"stone",
+[
+"Calcário antigo",
+"Old limestone"
+],
+{
+"tile_m": 1.7,
+"normal": 1.0,
+"vary": 0.12
+}
+],
+[
+"worn_sandstone",
+"stone",
+"#c4a279",
+"stone_worn",
+0.95,
+0,
+"stone",
+[
+"Arenito antigo",
+"Old sandstone"
+],
+{
+"tile_m": 1.7,
+"normal": 1.0,
+"vary": 0.12
+}
+],
+[
+"worn_grey",
+"stone",
+"#a7a294",
+"stone_worn",
+0.95,
+0,
+"stone",
+[
+"Calcário cinza antigo",
+"Old grey limestone"
+],
+{
+"tile_m": 1.7,
+"normal": 1.0,
+"vary": 0.12
+}
+],
+[
+"worn_red",
+"stone",
+"#a5694c",
+"stone_worn",
+0.95,
+0,
+"stone",
+[
+"Arenito vermelho antigo",
+"Old red sandstone"
+],
+{
+"tile_m": 1.7,
+"normal": 1.0,
+"vary": 0.12
+}
 ]
 ]
 }

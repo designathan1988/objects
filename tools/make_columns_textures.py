@@ -27,14 +27,14 @@ def save(name, light, height, strength, rough):
 
 rng = np.random.default_rng(11)
 grain, patch, cloud = field(rng, 2), field(rng, 9), field(rng, 60)
-pits = np.clip(field(rng, 4) - 0.75, 0, 1) * 1.6 + np.clip(field(rng, 11) - 0.95, 0, 1) * 1.4  # where the surface has gone
-height = 0.1 * grain + 0.16 * patch - pits
-tone = 1 + 0.03 * grain + 0.05 * patch + 0.07 * cloud - 0.22 * np.clip(pits, 0, 1)
+pits = np.clip(field(rng, 3) - 0.8, 0, 1) * 1.0 + np.clip(field(rng, 9) - 1.0, 0, 1) * 0.7  # where the surface has gone
+height = 0.14 * grain + 0.2 * patch - pits
+tone = 1 + 0.03 * grain + 0.05 * patch + 0.07 * cloud - 0.1 * np.clip(pits, 0, 1)
 warm = 0.05 * field(rng, 90)
 marble = np.dstack([tone * (1 + warm), tone, tone * (1 - 1.3 * warm)])
 save("weathered_marble", marble, height, 0.55, 0.5)
 
-runs = np.clip(0.55 + 0.75 * field(rng, 150, 9) + 0.4 * field(rng, 60, 26) + 0.3 * patch, 0, 1) ** 1.2  # what the rain has carried down
-stain = np.array([0.72, 0.5, 0.32])
-washed = marble * (1 - runs[:, :, None] * 0.72 * (1 - stain))
+runs = np.clip(0.42 + 0.75 * field(rng, 150, 9) + 0.4 * field(rng, 60, 26) + 0.3 * patch, 0, 1) ** 1.5  # what the rain has carried down
+stain = np.array([0.7, 0.55, 0.4])
+washed = marble * (1 - runs[:, :, None] * 0.8 * (1 - stain))
 save("washed_marble", washed / washed.mean((0, 1)).max(), height - 0.15 * runs, 0.6, 0.5)

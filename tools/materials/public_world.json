@@ -58,7 +58,7 @@
  ["lens_dark", "none", "#120f1c", null, 0.04, 0],
  ["glow_blue", "none", "#5fa8ff", null, 0.5, 0, null, null, {"glow": 0.75}],
  ["sky_", "none", "#101a3f", null, 0.9, 0],
- ["milky_", "none", "#454b61", null, 0.9, 0],
+ ["milky_", "none", "#6a7088", null, 0.9, 0],
  ["cable_black", "none", "#16171a", null, 0.5, 0],
  ["lens_glint", "none", "#e0281c", null, 0.08, 0, null, null, {"glow": 0.12}]
 ]}

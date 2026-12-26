@@ -2,7 +2,7 @@
  ["sandstone", "stone", "#c4a279", "concrete", 0.95, 0, "stone", ["Arenito dourado", "Golden sandstone"], {"tile_m": 0.9, "vary": 0.2}],
  ["sandstone_light", "stone", "#cdb088", "concrete", 0.95, 0, "stone", ["Arenito claro", "Pale sandstone"], {"tile_m": 0.9, "vary": 0.15}],
  ["marble_aged", "stone", "#c6baa4", "weathered_marble", 0.8, 0, "stone", ["Mármore envelhecido", "Weathered marble"], {"tile_m": 0.8, "vary": 0.12}],
- ["marble_washed", "stone", "#bda588", "washed_marble", 0.85, 0, "stone", ["Mármore com pátina castanha", "Marble with a brown wash"], {"tile_m": 0.9, "vary": 0.1}],
+ ["marble_washed", "stone", "#bfb099", "washed_marble", 0.85, 0, "stone", ["Mármore com pátina castanha", "Marble with a brown wash"], {"tile_m": 0.9, "vary": 0.1}],
  ["stucco_warm", "stone", "#cbb99c", "concrete", 0.9, 0, "stone", ["Mármore dourado pelo tempo", "Marble gilded by time"], {"tile_m": 1.0, "vary": 0.15}],
  ["stucco_shade", "stone", "#a78f70", "concrete", 0.95, 0, "stone", ["Estuque na sombra", "Stucco in shade"], {"tile_m": 1.0, "vary": 0.15}],
  ["gilt_paint", "paint", "#d9b765", null, 0.42, 0.55, "paint", ["Filete dourado", "Gilt line"]],

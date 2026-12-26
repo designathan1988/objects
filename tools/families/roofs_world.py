@@ -606,12 +606,12 @@ held(monitor, "h", "max(h, 1.1 + 0.13 * (d / 2 + eave))")
 # The roof is a set of saddles. Number 0 is the one in the middle, with a horn at each end; the next ones, right and left, come out from under it and rise to a horn of
 # their own, further out and higher. On a saddle `t` goes from its low inner end (0) to the horn (1), `v` from the eaves (0) to the ridge (1).
 def saddle_(k):
-    return dict(kk=k, X="xr0 + kk * dxs", x0="kk == 0 ? 0 : X - dxs - lean_ - 0.4", yv="kk == 0 ? yv0 : kk == 1 ? yv0 + hh_ * ka - 0.2 : yv0 + hh_ * (ka + kb) - 0.4", dk="bb - 0.16 * kk")
+    return dict(kk=k, X="xr0 + kk * dxs", x0="kk == 0 ? 0 : X - dxs - lean_ - 0.4", yv="kk == 0 ? yv0 : kk == 1 ? yv0 + hh_ * ka - sink_ : yv0 + hh_ * (ka + kb) - 2 * sink_", dk="bb - 0.16 * kk", tj_="kk == 0 ? 0 : kk == 1 ? ta_ : ta_ + (1 - ta_) * tb_")
 
 
 ridge_y = lambda t: f"(yv + hh_ * pow({t}, pw_))"
 eaves_y = lambda t: f"(y0 - 0.12 * kk + (kk > 0 ? 2.6 : 1) * re_ * pow({t}, 2.4))"
-hollow_ = lambda t: f"(0.3 + 0.5 * ({t}) * ({t}))"
+hollow_ = lambda t: f"(0.3 + 0.5 * pow(tj_ + (1 - tj_) * ({t}), 2) + (kk > 0 ? 0.05 : 0))"
 half_z = lambda t, v: f"(dk * (1 - 0.1 * ({t}) * ({t})) * ((1 - {v}) * (1 - {hollow_(t)}) + {hollow_(t)} * pow(1 - {v}, 2.2)) + 0.8 * er)"  # the ridge is a round roll of straw, a hand wide even in the horns
 long_x = lambda t, v: f"(x0 + (X - lean_ * pow(1 - {v}, 1.6) - x0) * ({t}))"
 high_y = lambda t, v: f"({eaves_y(t)} + ({ridge_y(t)} - {eaves_y(t)}) * {v})"
@@ -623,7 +623,7 @@ def cloth(ts, vs, k, thick, lv, count_, whole=False, **more):
     columns = [(-1, t) for t in reversed(ts[1:])] + [(1, t) for t in ts] if whole else [(1, t) for t in ts]
     let = {**saddle_(k)}
     for c, t in enumerate(ts):
-        let |= {f"R{c}": f"yv + hh_ * pow({t}, pw_)", f"E{c}": f"y0 - 0.12 * kk + (kk > 0 ? 2.6 : 1) * re_ * {t ** 2.4:.4f}", f"C{c}": f"{0.3 + 0.5 * t * t:.4f}", f"D{c}": f"dk * {1 - 0.1 * t * t:.4f}"}
+        let |= {f"R{c}": f"yv + hh_ * pow({t}, pw_)", f"E{c}": f"y0 - 0.12 * kk + (kk > 0 ? 2.6 : 1) * re_ * {t ** 2.4:.4f}", f"C{c}": hollow_(t), f"D{c}": f"dk * {1 - 0.1 * t * t:.4f}"}
     path = []
     for side, v in [(1, v) for v in vs] + [(-1, v) for v in vs[-2::-1]]:
         for sx, t in columns:
@@ -659,14 +659,14 @@ horn = recipe("roof_horn", "Horned roof", M + "Minangkabau houses of 12 to 30 m 
      tube(None, [[x, y, 0] for x, y in SCROLL], ["(i % 2 == 0 ? -1 : 1) * (xw + 0.055)", "ym", "zm"], "second", NEAR, points=[[0, -0.016], [0.02, 0], [0, 0.016], [-0.012, 0]], let=CARVE, count="2 * nc_", turn=[0, "i % 2 == 0 ? -90 : 90", 0], when=OUT_),
      skin([[0, 0, 0], [0.012, 0.05, 0.012], [0.02, 0.1, 0.02], [0.05, 0.145, 0.012]], [[0.012, 0.006], [0.034, 0.011], [0.028, 0.009], [0.004, 0.003]], ["(i % 2 == 0 ? -1 : 1) * (xw + 0.05)", "ym - 0.07", "zm + (i % 2 == 0 ? -1 : 1) * 0.0"], "second", NEAR, let=CARVE, count="2 * nc_", turn=[0, "i % 2 == 0 ? -90 : 90", 0], steps=2, around=6, when=OUT_),
      # the fascia under the eaves, painted: it follows them
-     *[sweep(rect(a, b), [[f"{sx} * {long_x(t, 0)}", f"{eaves_y(t)} - {dy}", f"{half_z(t, 0)} - {dz}"] for sx, t in ([(-1, u) for u in (1, 0.7, 0.4)] + [(1, u) for u in (0, 0.4, 0.7, 1)])], m, MID, let=saddle_("0"), turn=[0, "i * 180", 0], count=2) for a, b, dy, dz, m in ((0.05, 0.2, 0.26, 0.2, "wood"), (0.03, 0.05, 0.235, 0.165, "second"), (0.03, 0.03, 0.33, 0.165, "second"))],
-     *[sweep(rect(a, b), [[long_x(t, 0), f"{eaves_y(t)} - {dy}", f"sd * ({half_z(t, 0)} - {dz})"] for t in (0, 0.45, 0.75, 1)], m, MID, let={**saddle_("1 + floor(i / 4)"), "sd": "i % 4 < 2 ? 1 : -1"}, turn=[0, "i % 2 * 180", 0], count="4 * (pairs_ - 1)") for a, b, dy, dz, m in ((0.05, 0.2, 0.26, 0.2, "wood"), (0.03, 0.05, 0.235, 0.165, "second"))],
+     *[sweep(rect(a, f"{b} * gs"), [[f"{sx} * {long_x(t, 0)}", f"{eaves_y(t)} - {dy} * gs", f"{half_z(t, 0)} - {dz} * gs"] for sx, t in ([(-1, u) for u in (1, 0.7, 0.4)] + [(1, u) for u in (0, 0.4, 0.7, 1)])], m, MID, let=saddle_("0"), turn=[0, "i * 180", 0], count=2) for a, b, dy, dz, m in ((0.05, 0.2, 0.26, 0.2, "wood"), (0.03, 0.05, 0.225, 0.165, "second"), (0.03, 0.03, 0.33, 0.165, "second"))],
+     *[sweep(rect(a, f"{b} * gs"), [[long_x(t, 0), f"{eaves_y(t)} - {dy} * gs", f"sd * ({half_z(t, 0)} - {dz} * gs)"] for t in (0, 0.45, 0.75, 1)], m, MID, let={**saddle_("1 + floor(i / 4)"), "sd": "i % 4 < 2 ? 1 : -1"}, turn=[0, "i % 2 * 180", 0], count="4 * (pairs_ - 1)") for a, b, dy, dz, m in ((0.05, 0.2, 0.26, 0.2, "wood"), (0.03, 0.05, 0.225, 0.165, "second"), (0.03, 0.03, 0.33, 0.165, "second"))],
      # from below: rafters, the ridge beam, plates and ties
-     sweep(rect(0.07, 0.08), [[long_x("ss", v), f"{high_y('ss', v)} - 0.2 - 0.02 * h", f"sd * {half_z('ss', v)}"] for v in (0.06, 0.28, 0.5, 0.72, 0.92)], "weathered", NEAR, let={**saddle_("floor(i / 24)"), "sd": "i % 2 == 0 ? 1 : -1", "ss": "kk == 0 ? (floor(i / 4) % 6) / 6.2 : 0.3 + (floor(i / 4) % 6) / 8.6"}, turn=[0, "i % 4 < 2 ? 0 : 180", 0], count="24 * pairs_"),
+     sweep(rect("0.07 * gs", "0.08 * gs"), [[long_x("ss", v), f"{high_y('ss', v)} - 0.14 * gs - 0.022 * h", f"sd * {half_z('ss', v)}"] for v in (0.06, 0.28, 0.5, 0.72, 0.92)], "weathered", NEAR, let={**saddle_("floor(i / 24)"), "sd": "i % 2 == 0 ? 1 : -1", "ss": "kk == 0 ? (floor(i / 4) % 6) / 6.2 : 0.3 + (floor(i / 4) % 6) / 8.6"}, turn=[0, "i % 4 < 2 ? 0 : 180", 0], count="24 * pairs_"),
      sweep(rect(0.12, 0.16), [[f"{sx} * {long_x(t, 1)}", f"{ridge_y(t)} - 0.36", 0] for sx, t in ([(-1, u) for u in (0.88, 0.6, 0.3)] + [(1, u) for u in (0, 0.3, 0.6, 0.88)])], "weathered", MID, let=saddle_("0")),
      box("2 * wl", 0.18, 0.18, [0, 0, f"{sg} * (d / 2 - 0.09)"], "weathered", MID, count=2, grain="x"), box(0.14, 0.18, "d - 0.3", ["wl * (2 * i / nt - 1) * 0.985", 0, 0], "weathered", MID, count="nt + 1", grain="z"), box(0.12, "yv0 - 0.5", 0.12, ["wl * (2 * i / nt - 1) * 0.985", 0.17, 0], "weathered", MID, count="nt + 1", when="abs(2 * i / nt - 1) < 0.99", grain="y")],
-    dict(er="clamp(h * 0.0105, 0.05, 0.12)", pairs_="form == 0 ? pairs : 1", nh_="pairs_ - 1", bb="d / 2 + 0.55", y0="0.34", tip_="form == 0 ? clamp(h * 0.17, 0.5, 1.8) : 0.01", ts="clamp(h / 5, 0.7, 1.9)", dxs="w / 2 * (nh_ > 0 ? 0.92 / (nh_ + 1) : 0.4)", xr0="w / 2 - nh_ * dxs", lean_="form == 0 ? min(0.42 * dxs + 0.1, clamp(h * 0.14, 0.35, 1.5)) : w * 0.13", pw_="form == 0 ? 3.4 : 2.2", re_="form == 0 ? 0.035 * h : 0.2 * h",
-         ka="nh_ > 0 ? pow(max(0.05, (xr0 - lean_ - 0.4) / xr0), pw_) : 0", kb="nh_ > 1 ? pow(dxs / (dxs + lean_ + 0.4), pw_) : 0", top_="h - tip_ - 0.02", yv0="y0 + (top_ - y0) * (1 - sweep_)", hh_="(top_ - yv0 + 0.2 * nh_) / (1 + ka + kb)", wl="w / 2 - lean_ - 0.45", nt="max(2, round(w / 3))", nc_="22"), over=0.75, loose=True, facts=[fact("horns_n", "Pontas", "Horns", "2 * pairs_")])
+    dict(gs="clamp(h / 7, 0.55, 1.4)", sink_="0.2 * gs", er="clamp(h * 0.0105, 0.05, 0.12)", pairs_="form == 0 ? min(pairs, max(1, floor(w / 3.6))) : 1", nh_="pairs_ - 1", bb="d / 2 + 0.55", y0="0.18 + 0.2 * gs", tip_="form == 0 ? clamp(h * 0.17, 0.5, 1.8) : 0.01", ts="clamp(h / 5, 0.7, 1.9)", dxs="w / 2 * (nh_ > 0 ? 0.92 / (nh_ + 1) : 0.4)", xr0="w / 2 - nh_ * dxs", lean_="form == 0 ? min(0.42 * dxs + 0.1, clamp(h * 0.14, 0.35, 1.5)) : w * 0.13", pw_="form == 0 ? 3.4 : 2.2", re_="form == 0 ? 0.035 * h : 0.2 * h",
+         ta_="nh_ > 0 ? max(0.05, (xr0 - lean_ - 0.4) / xr0) : 0", tb_="nh_ > 1 ? dxs / (dxs + lean_ + 0.4) : 0", ka="nh_ > 0 ? pow(ta_, pw_) : 0", kb="nh_ > 1 ? pow(tb_, pw_) : 0", top_="h - tip_ - 0.02", yv0="y0 + (top_ - y0) * (1 - sweep_)", hh_="(top_ - yv0 + sink_ * nh_) / (1 + ka + kb)", wl="w / 2 - lean_ - 0.45", nt="max(2, round(w / 3))", nc_="22"), over=0.75, loose=True, facts=[fact("horns_n", "Pontas", "Horns", "2 * pairs_")])
 
 # ------------------------------------------------------------------ roofs laid over one another, like the leaves of a fan
 def leaf_(kl, j):

@@ -87,11 +87,11 @@ def vault_stones():
     which = np.clip(np.searchsorted(cut, u, side="right") - 1, 0, many - 1)
     far = np.minimum(u - cut[which], cut[which + 1] - u) * metres
     fine, grit, soft = noise(rng, 130, 130), noise(rng, 320, 320), noise(rng, 6, 5)
-    face = smooth(0.0016, 0.0052, far)
+    face = smooth(0.0024, 0.0068, far)
     own = rng.normal(0, 1, many)
-    tone = (1 + 0.075 * own[which] + 0.05 * noise(rng, 30, 20) + 0.04 * fine + 0.03 * grit + 0.06 * soft) * face + 0.8 * (1 - face)
+    tone = (1 + 0.1 * own[which] + 0.07 * noise(rng, 24, 14) + 0.05 * fine + 0.04 * grit + 0.08 * soft) * face + 0.62 * (1 - face)
     pits = np.clip(noise(rng, 230, 230) * noise(rng, 50, 50) - 0.36, 0, 1)
-    write("vault_stones", tone * (1 - 0.9 * pits), face + 0.05 * fine + 0.03 * grit - 0.4 * pits, metres, 0.005, 1 - 0.55 * (1 - face) - 0.4 * pits, 0.5 + 0.03 * fine)
+    write("vault_stones", tone * (1 - 0.9 * pits), face + 0.05 * fine + 0.03 * grit - 0.4 * pits, metres, 0.008, 1 - 0.55 * (1 - face) - 0.4 * pits, 0.5 + 0.03 * fine)
 
 
 def layered(rng, base, share=0.55, steps=6):

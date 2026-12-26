@@ -1,9 +1,10 @@
-"""Pictures for roofs, drawn here from nothing. Usage: python3 tools/make_roof_textures.py      writes tile_joints, reed_face and reed_ends, each _{colour,normal,orm}.jpg, into objects/textures
+"""Pictures for roofs, drawn here from nothing. Usage: python3 tools/make_roof_textures.py      writes tile_joints, reed_face, reed_ends and palm_fibre, each _{colour,normal,orm}.jpg, into objects/textures
 tile_joints: a row of half-round tiles laid one on the other. u runs up the slope, five tiles to a picture (tile_m 1.35 gives courses of 27 cm); each tile begins at its lower end
 with a small lip, sinks a little towards its upper end, and is there in the shade of the lip of the next one. The joints wander by a hair, as laid by hand, and no two tiles
 have quite the same tone. Neutral: mean 0.5 in linear light; seamless both ways.
 reed_face: a dressed coat of water reed seen from outside (tile_m 1.2): the last 3 to 6 cm of many thousand stalks, v up the slope, each one's cut end pale and standing a little out,
-the gap under it dark; faint level bands where it was beaten into place. reed_ends: the same stalks cut across, as at the eaves (tile_m 0.4): rings of pale straw, hollow, packed."""
+the gap under it dark; faint level bands where it was beaten into place. reed_ends: the same stalks cut across, as at the eaves (tile_m 0.4): rings of pale straw, hollow, packed.
+palm_fibre: the coarse black-brown fibre of the sugar palm (tile_m 1.6): strands of 10 to 28 cm hanging down the slope in tufts, their ends torn, no two rows level."""
 import os
 
 import numpy as np
@@ -40,13 +41,16 @@ def save(name, tone, height, deep, ao, rough):
 STRAW = np.array([1.12, 1.0, 0.82]), np.array([0.98, 1.0, 1.04])  # golden, and grey: over the material's own colour
 
 
-def reed_face():
-    rng = np.random.default_rng(31)
-    pixel = 1.2 / SIZE  # metres
+def strands(name, seed, metres, many, longs, wides, leaning, pale, relief):
+    """A slope of stalks or strands, each lying over those further up. `pale`: how much lighter its lower end is."""
+    rng = np.random.default_rng(seed)
+    pixel = metres / SIZE
+    drift = 0.16 * noise(rng, 5, 7) if pale < 1.1 else np.zeros((SIZE, SIZE))  # tufts lean together
     top, tone = np.full((SIZE, SIZE), -9.0), np.zeros((SIZE, SIZE, 3))
-    for _ in range(26000):
-        long, wide, lean = rng.uniform(0.03, 0.062) / pixel, rng.uniform(0.0045, 0.0072) / pixel, rng.normal(0, 0.09)
+    for _ in range(many):
+        long, wide, lean = rng.uniform(*longs) / pixel, rng.uniform(*wides) / pixel, rng.normal(0, leaning)
         u, v = rng.uniform(0, SIZE), rng.uniform(0, SIZE)  # its cut end, the lower one: further down the picture
+        lean += drift[int(v), int(u)]
         rows, cols = np.arange(int(v - long) - 1, int(v) + 2), np.arange(int(u - wide - abs(lean) * long) - 1, int(u + wide + abs(lean) * long) + 2)
         along = (v - rows)[:, None] / long  # 0 at the cut end, 1 where it goes under the others
         across = (cols[None, :] - u - lean * (v - rows)[:, None]) / (wide / 2)
@@ -56,7 +60,7 @@ def reed_face():
         seen = inside & (lift > top[at])
         mix, base = rng.beta(2, 1.6), rng.uniform(0.42, 1.3)
         cut = along * long < 3.2  # the cut face catches the light
-        shade = base * (0.72 + 0.28 * np.sqrt(np.clip(1 - across ** 2, 0, 1))) * np.where(cut, 1.3, 1 - 0.55 * along)
+        shade = base * (0.72 + 0.28 * np.sqrt(np.clip(1 - across ** 2, 0, 1))) * np.where(cut, pale, 1 - 0.55 * along)
         colour = shade[:, :, None] * (STRAW[0] * mix + STRAW[1] * (1 - mix))
         top[at] = np.where(seen, lift, top[at])
         tone[at] = np.where(seen[:, :, None], colour, tone[at])
@@ -68,7 +72,7 @@ def reed_face():
     v = np.arange(SIZE)[:, None] / SIZE
     bands = 1 + 0.045 * np.sin(2 * np.pi * (4 * v + 0.05 * noise(rng, 4, 5))) + 0.05 * noise(rng, 7, 3) + 0.05 * noise(rng, 20, 9)
     tone = tone * (1 - 0.8 * gap)[:, :, None] * bands[:, :, None]
-    save("reed_face", tone, top, 3.4, 1 - 0.75 * gap, 0.5 + 0.05 * noise(rng, 30, 30))
+    save(name, tone, top, relief, 1 - 0.75 * gap, 0.5 + 0.05 * noise(rng, 30, 30))
 
 
 def reed_ends():
@@ -128,5 +132,6 @@ def main():
 
 if __name__ == "__main__":
     main()
-    reed_face()
+    strands("reed_face", 31, 1.2, 26000, (0.03, 0.062), (0.0045, 0.0072), 0.09, 1.3, 3.4)
+    strands("palm_fibre", 33, 1.6, 15000, (0.1, 0.28), (0.004, 0.0085), 0.07, 1.05, 3.0)
     reed_ends()

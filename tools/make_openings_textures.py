@@ -1,5 +1,5 @@
 """Pictures for the doors and windows of other lands, drawn here from nothing: tile painted with stems, flowers and leaves, its borders, and the small panes of old glass.
-Usage: python3 tools/make_openings_textures.py      writes carved_foliage, rock_limed, cable, arabesque, arabesque_band, glass_flowers, glass_scroll, glass_beads and the pictures card_glass_*.png into objects/textures
+Usage: python3 tools/make_openings_textures.py      writes stone_worn, carved_foliage, rock_limed, cable, arabesque, arabesque_band, glass_flowers, glass_scroll, glass_beads and the pictures card_glass_*.png into objects/textures
 Every one closes on itself on all four sides. They carry their own colours: a material that uses one is #ffffff."""
 import math, os, sys
 import numpy as np
@@ -124,15 +124,333 @@ def sown(sh, tries, need, make, rng):
             make(x, y)
 
 
+INK, MILK, OCHRE, SKY, LEAFY, ROSE = "#10214f", ["#f2eddc", "#e9e3cf", "#f7f3e6"], ["#e3b04a", "#d99f38", "#eec468"], ["#4fb3b8", "#3f9fa8", "#74c6c4"], ["#5fa07a", "#4c8f86", "#86b58a"], ["#b5563a", "#a4472f"]
+
+
+class Web:
+    """Painted tile as at Isfahan: two webs of thin stems that wind over one another, small flowers of many kinds, small leaves. Lengths are metres; `scale`:
+    points to a metre as drawn, four times finer than what is kept. Everything that crosses an edge comes in again at the other one, unless `open_`."""
+    def __init__(self, wide, high, scale, ground, seed, open_=False):
+        self.k, self.w, self.h_, self.open_ = scale, round(wide * scale), round(high * scale), open_
+        self.im, self.rng, self.full = Image.new("RGB", (self.w, self.h_), ground), np.random.default_rng(seed), np.zeros((round(high * 200) + 1, round(wide * 200) + 1), bool)
+        self.d, self.size = ImageDraw.Draw(self.im), (wide, high)
+
+    def one(self, c):
+        return c[self.rng.integers(len(c))] if isinstance(c, list) else c
+
+    def spots(self, xs, ys):
+        if self.open_:
+            return [(0, 0)]
+        return [(i * self.w, j * self.h_) for i in (-1, 0, 1) for j in (-1, 0, 1) if max(xs) + i * self.w > -9 and min(xs) + i * self.w < self.w + 9 and max(ys) + j * self.h_ > -9 and min(ys) + j * self.h_ < self.h_ + 9]
+
+    def poly(self, p, fill, edge=INK, w=0.0011):
+        q = [(x * self.k, y * self.k) for x, y in p]
+        for ox, oy in self.spots([a for a, _ in q], [b for _, b in q]):
+            r = [(a + ox, b + oy) for a, b in q]
+            if edge:
+                self.d.line(r + r[:2], fill=edge, width=max(1, round(w * 2 * self.k)), joint="curve")
+            self.d.polygon(r, fill=self.one(fill))
+
+    def line(self, p, fill, w, edge=INK):
+        q = [(x * self.k, y * self.k) for x, y in p]
+        for ox, oy in self.spots([a for a, _ in q], [b for _, b in q]):
+            r = [(a + ox, b + oy) for a, b in q]
+            for f, width in ((edge, w + 0.0016), (fill, w)):
+                if f:
+                    self.d.line(r, fill=f, width=max(1, round(width * self.k)), joint="curve")
+
+    def disc(self, x, y, r, fill, edge=INK):
+        self.poly([(x + r * math.cos(v), y + r * math.sin(v)) for v in np.linspace(0, 2 * math.pi, 19)[:-1]], fill, edge)
+
+    def mark(self, x, y, r):
+        for a in range(int((x - r) * 200), int((x + r) * 200) + 1):
+            for b in range(int((y - r) * 200), int((y + r) * 200) + 1):
+                if self.open_ and not (0 <= b < self.full.shape[0] and 0 <= a < self.full.shape[1]):
+                    continue
+                self.full[b % (self.full.shape[0] - 1), a % (self.full.shape[1] - 1)] = True
+
+    def bare(self, x, y, r):
+        b, a = [int(v * 200) for v in (y, x)]
+        n = int(r * 200)
+        rows, cols = np.arange(b - n, b + n + 1) % (self.full.shape[0] - 1), np.arange(a - n, a + n + 1) % (self.full.shape[1] - 1)
+        return not self.full[np.ix_(rows, cols)].any()
+
+    # ---- what grows on it
+    def leaf(self, x, y, l, w, turn, fill, curl=0.3):
+        c, s, a, b = math.cos(turn), math.sin(turn), [], []
+        for k in range(9):
+            u = k / 8
+            m, h = curl * l * u * u, w / 2 * math.sin(math.pi * u ** 0.7) ** 0.8 if 0 < k < 8 else 0
+            for out, v in ((a, m + h), (b, m - h)):
+                out.append((x + u * l * c - v * s, y + u * l * s + v * c))
+        self.poly(a + b[::-1], fill)
+        self.mark(x + l / 2 * c, y + l / 2 * s, w * 0.4)
+
+    def round_(self, x, y, r, n, petal, heart, turn=0.0):
+        for k in range(n):
+            v = turn + 2 * math.pi * k / n
+            px, py, q = x + r * 0.58 * math.cos(v), y + r * 0.58 * math.sin(v), r * min(0.46, 1.9 * math.sin(math.pi / n) * 0.62)
+            self.poly([(px + (q * 1.05 * math.cos(e) * math.cos(v) - q * math.sin(e) * math.sin(v)), py + (q * 1.05 * math.cos(e) * math.sin(v) + q * math.sin(e) * math.cos(v))) for e in np.linspace(0, 2 * math.pi, 11)[:-1]], petal)
+        self.disc(x, y, r * 0.30, heart)
+        self.mark(x, y, r)
+
+    def lotus(self, x, y, r, turn, coats):
+        """A lotus seen from the side: coats of petals one within the other, a point at the top."""
+        c, s = math.cos(turn), math.sin(turn)
+        for k, (f, colour) in enumerate(coats):
+            q, pts, n = r * f, [], 7 - 2 * k
+            for e in range(n * 6 + 1):
+                v = math.pi * (0.10 + 1.80 * e / (n * 6)) + math.pi / 2 + math.pi * 0.5
+                bump = 0.84 + 0.16 * abs(math.sin(math.pi * e / 6)) ** 0.6
+                g = 1 + 0.45 * math.exp(-((e / (n * 6) - 0.5) / 0.09) ** 2)
+                a, b = q * bump * g * -math.cos(v - math.pi / 2 - math.pi * 0.5), q * bump * math.sin(v - math.pi / 2 - math.pi * 0.5) * 0.86
+                pts.append((x + (a + r * 0.15) * c - b * s, y + (a + r * 0.15) * s + b * c))
+            self.poly(pts, colour)
+        self.leaf(x - r * 0.75 * c, y - r * 0.75 * s, r * 0.9, r * 0.5, turn + 2.3, LEAFY, -0.3)
+        self.leaf(x - r * 0.75 * c, y - r * 0.75 * s, r * 0.9, r * 0.5, turn - 2.3, LEAFY, 0.3)
+        self.mark(x, y, r)
+
+    def web(self, cols, rows, r, stem, w, flowers, big, leaves, off=(0.0, 0.0), turns=1.55):
+        """Stems that wind in on themselves, right and left by turns, each fed by its neighbour; small things all along them, a large flower in the eye."""
+        wide, high = self.size
+        jobs = []
+        for j in range(rows):
+            for i in range(cols):
+                x, y, way = (i + 0.25 + (0.5 if j % 2 else 0) + off[0]) * wide / cols, (j + 0.5 + off[1]) * high / rows, 1 if (i + j) % 2 else -1
+                a0 = self.rng.random() * 6.28
+                arm = [(x + r * (1 - 0.80 * (k / 60) ** 0.9) * math.cos(a0 + way * 6.283 * turns * k / 60), y + r * (1 - 0.80 * (k / 60) ** 0.9) * math.sin(a0 + way * 6.283 * turns * k / 60)) for k in range(61)]
+                reach = [(arm[0][0] + q * math.cos(a0 - way * 1.2) , arm[0][1] + q * math.sin(a0 - way * 1.2)) for q in np.linspace(r * 0.9, 0, 9)[:-1]]
+                self.line(reach + arm, stem, w)
+                jobs.append((x, y, way, arm, reach))
+        for x, y, way, arm, reach in jobs:
+            for k in range(2, 54, 4):
+                t_ = math.atan2(arm[k + 1][1] - arm[k][1], arm[k + 1][0] - arm[k][0])
+                s = way if (k // 4) % 2 else -way
+                l = r * (0.25 - 0.0018 * k)
+                self.leaf(*arm[k], l, l * 0.45, t_ - s * (0.7 + 0.5 * self.rng.random()), self.one(leaves), -0.35 * s)
+            for k in range(4, 50, 9):
+                t_ = math.atan2(arm[k + 1][1] - arm[k][1], arm[k + 1][0] - arm[k][0]) - way * math.pi / 2 * (1 if k % 2 else -1)
+                q = r * (0.12 + 0.05 * self.rng.random())
+                self.flower(arm[k][0] + q * 0.7 * math.cos(t_), arm[k][1] + q * 0.7 * math.sin(t_), q, flowers, t_)
+            self.flower(*reach[0], r * 0.2, big, self.rng.random() * 6.28)
+            self.flower(x, y, r * 0.27, big, self.rng.random() * 6.28)
+
+    def flower(self, x, y, r, kinds, turn):
+        kind, petal, heart = kinds[self.rng.integers(len(kinds))]
+        if kind == "lotus":
+            self.lotus(x, y, r, turn, [(1.0, petal), (0.72, heart), (0.42, MILK)])
+        elif kind == "bud":
+            self.leaf(x - r * 0.8 * math.cos(turn), y - r * 0.8 * math.sin(turn), r * 1.9, r * 1.1, turn, petal, 0.0)
+            self.leaf(x - r * 0.8 * math.cos(turn), y - r * 0.8 * math.sin(turn), r * 1.1, r * 0.6, turn, heart, 0.0)
+        else:
+            self.round_(x, y, r, int(kind), petal, heart, turn)
+
+    def sow(self, tries, need, r, kinds):
+        wide, high = self.size
+        for _ in range(tries):
+            x, y = self.rng.random() * wide, self.rng.random() * high
+            if self.bare(x, y, need):
+                self.flower(x, y, r * (0.8 + 0.4 * self.rng.random()), kinds, self.rng.random() * 6.28)
+
+    def tiles(self, side, by=0.05, joint=0.0011):
+        """It is painted on squares of tile: every one has its own fire, and the joints are seen from near."""
+        a = np.asarray(self.im, np.float32)
+        nx, ny = max(1, round(self.size[0] / side)), max(1, round(self.size[1] / side))
+        f = 1 + by * (self.rng.random((ny, nx, 1)) * 2 - 1) + by * 0.5 * (self.rng.random((ny, nx, 3)) * 2 - 1)
+        rows, cols = np.minimum(np.arange(self.h_) * ny // self.h_, ny - 1), np.minimum(np.arange(self.w) * nx // self.w, nx - 1)
+        a = a * f[rows][:, cols]
+        for n, many, axis in ((nx, self.w, 1), (ny, self.h_, 0)):
+            q = np.abs((np.arange(many) + 0.5) / many * n % 1 - 0.5)
+            dark = 1 - 0.38 * (q > 0.5 - joint / 2 / (self.size[1 - axis] / n))
+            a *= dark[None, :, None] if axis else dark[:, None, None]
+        self.im = Image.fromarray(np.uint8(np.clip(a, 0, 255)))
+        self.d = ImageDraw.Draw(self.im)
+        return self
+
+
+SMALL = [("5", MILK, ROSE), ("5", MILK, OCHRE), ("6", MILK, SKY), ("5", OCHRE, ROSE), ("bud", MILK, ROSE), ("bud", OCHRE, MILK), ("5", SKY, MILK)]
+LARGE = [("lotus", OCHRE, SKY), ("lotus", MILK, OCHRE), ("lotus", SKY, OCHRE), ("8", MILK, OCHRE), ("8", OCHRE, ROSE), ("lotus", MILK, ROSE)]
+
+
+def tilework(name, im, rough=0.2, size=(2048, 1024)):
+    """A picture of tile as three maps; its relief is only the ridge of glaze along each colour."""
+    grey = np.asarray(im.convert("L").resize((size[1], size[1]), Image.LANCZOS), np.float32) / 255
+    c = lin(np.asarray(im.resize((size[0], size[0]), Image.LANCZOS), float) / 255) * 0.5
+    wav = blur(np.random.default_rng(2).random(grey.shape) - 0.5, 22)
+    h = blur(grey, 1.0) * 1.2 + wav / wav.std() * 1.1
+    v = np.dstack([-(np.roll(h, -1, 1) - np.roll(h, 1, 1)), np.roll(h, -1, 0) - np.roll(h, 1, 0), np.ones_like(h)])
+    for tag, a in (("colour", srgb(c)), ("normal", v / np.linalg.norm(v, axis=2, keepdims=True) * 0.5 + 0.5), ("orm", np.dstack([np.ones_like(h), np.full_like(h, 0.5), np.ones_like(h)]))):
+        Image.fromarray(np.uint8(np.clip(a, 0, 1) * 255 + 0.5)).save(os.path.join(OUT, f"{name}_{tag}.jpg"), quality=87, optimize=True)
+
+
+def field(wide, high, seed, ground="#2759bb", cols=5, rows=5, r=0.098, scale=3600, open_=False, dense=1.0):
+    g = Web(wide, high, scale, ground, seed, open_)
+    g.web(cols, rows, r * 1.02, "#d8a844", 0.0016, SMALL, LARGE, [LEAFY, SKY, LEAFY], (0.31, 0.2), 1.3)
+    g.web(cols, rows, r, "#e6e2d0", 0.0024, SMALL, LARGE, [SKY, LEAFY, MILK, OCHRE])
+    g.sow(round(5200 * wide * high * dense), 0.011, 0.0085, SMALL)
+    return g
+
+
 def arabesque():
-    """Tile painted with one plant: stems that wind up round large flowers, leaves on them, and a ground that is seen. Blue, and the same on white."""
-    for name, ground, stem, edge, petals, hearts, leaves in (("arabesque", "#1f4da8", "#dfe3d2", "#132a63", ["#f1ecdc", "#e2ae4e", "#f1ecdc"], ["#c8862a", "#2f8f93"], ["#58b3b0", "#58b3b0", "#dfe3d2"]),
-                                                             ("arabesque_pale", "#ece6d3", "#2f6f9a", "#23406f", ["#2454ac", "#c98a34", "#2a8f94"], ["#e2ae4e", "#f1ecdc"], ["#3f9a92", "#2454ac", "#3f9a92"])):
-        rng = np.random.default_rng(3)
-        sh = Sheet(ground)
-        stems(sh, 4, 4, 292, stem, edge, 15, petals, hearts, leaves, 0.36, rng)
-        sown(sh, 5000, 74, lambda x, y: (sh.leaf(x - 50, y + 14, 112, 48, -0.4, leaves[rng.integers(3)], edge), sh.flower(x, y, 40, 5, petals[rng.integers(3)], hearts[0], edge, rng.random() * 6)), rng)
-        save(name, sh.im, sh.h, 5.0, 0.12, 0.35)
+    """The tile of the frame: blue, a dense web. And that of the cells: darker, more white and ochre in it."""
+    tilework("arabesque", field(1.0, 1.0, 3).tiles(0.2).im)
+    tilework("arabesque_pale", field(0.8, 0.8, 8, "#1c3f8c", 5, 5, 0.078, 4400).tiles(0.16, 0.09).im, size=(1024, 1024))
+
+
+def scallop(cx, cy, rx, ry, n, deep=0.10, turn=0.0):
+    return [(cx + rx * (1 - deep + deep * abs(math.cos(n * v / 2)) ** 0.55) * math.cos(v + turn), cy + ry * (1 - deep + deep * abs(math.cos(n * v / 2)) ** 0.55) * math.sin(v + turn)) for v in np.linspace(0, 2 * math.pi, 40 * n + 1)[:-1]]
+
+
+def paste(g, other, outline, edge=MILK, w=0.004, second=OCHRE):
+    """Another painting within an outline, edged by two fine lines."""
+    m = Image.new("L", g.im.size, 0)
+    ImageDraw.Draw(m).polygon([(x * g.k, y * g.k) for x, y in outline], fill=255)
+    g.im.paste(other.im, (0, 0), m)
+    g.d = ImageDraw.Draw(g.im)
+    for c, f in ((INK, 2.6), (edge[0] if isinstance(edge, list) else edge, 1.0), (INK, 0.22)):
+        q = [(x * g.k, y * g.k) for x, y in outline]
+        g.d.line(q + q[:2], fill=c, width=max(1, round(w * f * g.k)), joint="curve")
+
+
+def mirrored(im):
+    """The right half is the left one turned round, as every painted panel is."""
+    w = im.width // 2
+    half = im.crop((0, 0, w, im.height))
+    out = im.copy()
+    out.paste(half.transpose(Image.FLIP_LEFT_RIGHT), (im.width - w, 0))
+    return out
+
+
+def keep_card(im, name, size, colours=200, mask=None):
+    im = im.resize(size, Image.LANCZOS)
+    if mask is None:
+        im.quantize(colours, Image.MEDIANCUT, dither=Image.NONE).convert("RGB").quantize(colours).save(os.path.join(OUT, f"card_{name}.png"), optimize=True)
+    else:
+        im = im.convert("RGBA")
+        im.putalpha(mask.resize(size, Image.LANCZOS))
+        im.save(os.path.join(OUT, f"card_{name}.png"), optimize=True)
+
+
+def border(g, x0, y0, x1, y1, wide, ground, flowers, leaves, stem):
+    """A running border within a rectangle: a wave of stem with a flower in every bend, between two fine lines."""
+    k = g.k
+    for a, b, c, d in ((x0, y0, x1, y0 + wide), (x0, y1 - wide, x1, y1), (x0, y0, x0 + wide, y1), (x1 - wide, y0, x1, y1)):
+        g.d.rectangle((a * k, b * k, c * k, d * k), fill=ground)
+    for a, b, c, d in ((x0, y0, x1, y0), (x1, y0, x1, y1), (x1, y1, x0, y1), (x0, y1, x0, y0)):
+        l = math.hypot(c - a, d - b)
+        ux, uy = (c - a) / l, (d - b) / l
+        nx, ny = -uy, ux  # inwards
+        n = 2 * round((l - 2 * wide) / wide / 1.5)
+        at = lambda s, o: (a + ux * (wide + (l - 2 * wide) * s) + nx * wide * (0.5 + o), b + uy * (wide + (l - 2 * wide) * s) + ny * wide * (0.5 + o))
+        g.line([at(s, 0.27 * math.sin(math.pi * n * s)) for s in np.linspace(0, 1, n * 8 + 1)], stem, wide * 0.035)
+        t_ = math.atan2(uy, ux)
+        for j in range(n):
+            s, o = (j + 0.5) / n, (1 if j % 2 == 0 else -1)
+            g.flower(*at(s, -0.10 * o), wide * 0.21, flowers, t_ + math.pi / 2 * o)
+            for e in (-0.32, 0.32):
+                g.leaf(*at(s + e / n, 0.27 * o * math.cos(math.pi * e)), wide * 0.26, wide * 0.11, t_ + (0.8 if e > 0 else 2.3) * o, leaves, 0.3 * o)
+        g.round_(a + (nx + ux) * wide / 2, b + (ny + uy) * wide / 2, wide * 0.33, 8, MILK, OCHRE)
+    for f, c, w in ((0, MILK, 0.05), (1, MILK, 0.05), (0.055, INK, 0.02), (0.945, INK, 0.02), (1.06, OCHRE, 0.045)):
+        e = wide * f
+        g.d.rectangle(((x0 + e) * k, (y0 + e) * k, (x1 - e) * k, (y1 - e) * k), outline=c if isinstance(c, str) else c[0], width=max(1, round(wide * w * k)))
+
+
+def panels():
+    """A whole panel, 0.7 x 1.4 m: two borders, a field that ends in a cusped arch, a pointed medallion in its middle with a finial above and below, corners."""
+    w, h, k = 0.7, 1.4, 2200
+    g = field(w, h, 21, "#2a5fc4", 5, 9, 0.066, k, True)
+    g.im = mirrored(g.im)
+    g.d = ImageDraw.Draw(g.im)
+    top = field(w, h, 22, "#4a9f95", 6, 11, 0.056, k, True)
+    top.im = mirrored(top.im)
+    a, b = 0.105, w - 0.105  # the field between the borders
+    m, half = w / 2, (b - a) / 2
+    arch = [(a, 0.60), (a, 0.40)] + [(m - half * (1 - s) + (0.016 * abs(math.sin(5 * math.pi * s)) * (1 - s)), 0.40 - 0.25 * math.sin(math.pi / 2 * s ** 0.8) - 0.012 * abs(math.sin(5 * math.pi * s))) for s in np.linspace(0, 1, 60)]
+    arch += [(2 * m - x, y) for x, y in arch[::-1]]
+    paste(g, top, [(a, 0.105), (b, 0.105)] + arch[::-1], w=0.0036)
+    inner = field(w, h, 23, "#c99a3c", 7, 13, 0.046, k, True)
+    inner.im = mirrored(inner.im)
+    navy = field(w, h, 24, "#173a86", 6, 11, 0.055, k, True)
+    navy.im = mirrored(navy.im)
+    drop = lambda f, cy: [(m + 0.125 * f * math.sin(v) * (1 - 0.10 * abs(math.cos(4 * v))), cy - 0.215 * f * math.cos(v) * (1 + 0.16 * math.cos(v) ** 8) * (1 - 0.06 * abs(math.sin(4 * v)))) for v in np.linspace(0, 2 * math.pi, 181)[:-1]]
+    for cy, f in ((0.80 - 0.275, 0.24), (0.80 + 0.275, 0.24)):
+        paste(g, inner, drop(f, cy), w=0.0026)
+    sky = field(w, h, 25, "#3fa3a6", 7, 13, 0.046, k, True)
+    sky.im = mirrored(sky.im)
+    paste(g, sky, drop(1.0, 0.80), w=0.0036)
+    paste(g, navy, drop(0.66, 0.80), w=0.003)
+    paste(g, inner, drop(0.32, 0.80), w=0.0026)
+    for x in (a, b):
+        paste(g, inner, [(min(max(px, a), b), py) for px, py in scallop(x, h - 0.105, 0.12, 0.12, 8)], w=0.003)
+    border(g, 0.012, 0.012, w - 0.012, h - 0.012, 0.062, "#ddd2a8", [("6", ["#2a5fc4"], OCHRE), ("5", ROSE, MILK), ("lotus", ["#2a5fc4"], OCHRE)], LEAFY, "#3a6a8a")
+    border(g, 0.077, 0.077, w - 0.077, h - 0.077, 0.026, "#1c3f8c", [("5", MILK, OCHRE)], SKY, "#e3b04a")
+    g.im = mirrored(g.im)
+    g.d = ImageDraw.Draw(g.im)
+    g.d.rectangle((0, 0, g.w - 1, g.h_ - 1), outline="#e9e3cf", width=round(0.009 * k))
+    keep_card(g.tiles(0.175, 0.045).im, "tile_panel", (1024, 2048), 220)
+
+
+def frieze():
+    """One length of the great band, 0.42 m square: a lobed medallion, half of one at each end, borders above and below. It goes on at both sides."""
+    n, k = 0.42, 5200
+    g = field(n, n, 31, "#2f55b4", 5, 5, 0.043, k)
+    mild = field(n, n, 32, "#e4dcc0", 5, 5, 0.043, k)
+    navy = field(n, n, 33, "#1a3a84", 5, 5, 0.043, k)
+    for x in (0.0, n):
+        paste(g, mild, [(min(max(px, -0.01), n + 0.01), py) for px, py in scallop(x, n / 2, 0.075, 0.10, 8)], w=0.0028)
+        paste(g, navy, [(min(max(px, -0.01), n + 0.01), py) for px, py in scallop(x, n / 2, 0.04, 0.055, 8)], w=0.0022)
+    paste(g, navy, scallop(n / 2, n / 2, 0.128, 0.128, 8, 0.16), w=0.003)
+    paste(g, mild, scallop(n / 2, n / 2, 0.092, 0.092, 8, 0.12, math.pi / 8), w=0.0026)
+    paste(g, navy, scallop(n / 2, n / 2, 0.05, 0.05, 8, 0.12), w=0.0022)
+    g.round_(n / 2, n / 2, 0.034, 10, MILK, OCHRE)
+    for y0, y1 in ((0.0, 0.055), (n - 0.055, n)):
+        g.d.rectangle((0, y0 * k, g.w, y1 * k), fill="#3a9c9f")
+        ym = (y0 + y1) / 2
+        g.line([(x, ym + 0.011 * math.sin(2 * math.pi * x / n * 5)) for x in np.linspace(-0.02, n + 0.02, 160)], "#f2eddc", 0.002)
+        for j in range(-1, 11):
+            x, o = (j + 0.5) * n / 10, 1 if j % 2 == 0 else -1
+            g.flower(x, ym - 0.006 * o, 0.0105, [("5", MILK, OCHRE), ("5", OCHRE, ROSE)], 0.0)
+            g.leaf(x + 0.012, ym + 0.007 * o, 0.014, 0.006, -0.7 * o, ["#1c3f8c"], 0.2)
+        for y in (y0 + 0.003, y1 - 0.003):
+            g.d.rectangle((0, (y - 0.0022) * k, g.w, (y + 0.0022) * k), fill="#f2eddc")
+    keep_card(g.tiles(0.14, 0.05).im, "tile_frieze", (1024, 1024), 200)
+
+
+def rays():
+    """What the half shell is lined with: one gore, 0.2 m wide at its foot; a net of pointed ovals, a flower in each, ochre and brown on night blue."""
+    n, k = 0.2, 10000
+    g = Web(n, n, k, "#14204a", 41)
+    rows = 6
+    for j in range(rows):
+        for i in range(2):
+            x, y = (i + (0.5 if j % 2 else 0.0)) * n / 2, (j + 0.5) * n / rows
+            rx, ry = n / 4 * 0.94, n / rows * 0.94
+            oval = lambda f: [(x + rx * f * math.sin(v) * abs(math.sin(v)) ** 0.25, y - ry * f * math.cos(v)) for v in np.linspace(0, 2 * math.pi, 49)[:-1]]
+            g.poly(oval(1.0), OCHRE, INK, 0.0008)
+            g.poly(oval(0.86), ["#7a4a24", "#1f3f8a"][(i + j) % 2], INK, 0.0006)
+            for s in (-1, 1):
+                g.leaf(x, y + ry * 0.55, ry * 0.8, ry * 0.3, -math.pi / 2 + s * 0.75, SKY, -0.3 * s)
+            g.round_(x, y - ry * 0.05, ry * 0.42, 6, MILK, ROSE)
+            g.disc(x, y - ry * 0.68, ry * 0.12, OCHRE)
+    tilework("arabesque_rays", g.im, size=(1024, 1024))
+
+
+def medallion():
+    """The one medallion in a corner of the frame: a cusped square of turquoise with ochre leaves, night blue and a flower within."""
+    n, k = 0.44, 4400
+    c = n / 2
+    g = field(n, n, 51, "#38a2a4", 6, 6, 0.04, k, True)
+    navy, gold = field(n, n, 52, "#1a3a84", 6, 6, 0.036, k, True), field(n, n, 53, "#cfa040", 7, 7, 0.032, k, True)
+    out = scallop(c, c, 0.214, 0.214, 12, 0.10)
+    base = Web(n, n, k, "#38a2a4", 54, True)
+    paste(base, g, out, w=0.004)
+    paste(base, navy, scallop(c, c, 0.150, 0.150, 8, 0.2), w=0.0034)
+    paste(base, gold, scallop(c, c, 0.104, 0.104, 8, 0.16, math.pi / 8), w=0.003)
+    paste(base, navy, scallop(c, c, 0.062, 0.062, 8, 0.12), w=0.0026)
+    base.round_(c, c, 0.046, 12, MILK, OCHRE)
+    m = Image.new("L", base.im.size, 0)
+    ImageDraw.Draw(m).polygon([(x * k, y * k) for x, y in scallop(c, c, 0.2185, 0.2185, 12, 0.10)], fill=255)
+    keep_card(base.im, "tile_medallion", (768, 768), mask=m)
 
 
 def distance(mask):
@@ -214,6 +532,8 @@ class Relief:
         grain = blur(rng.random(h.shape) - 0.5, 1.2) * 2.2 + blur(rng.random(h.shape) - 0.5, 14) * 12
         ao = np.clip(1.06 - 2.3 * hidden, 0.10, 1)
         light = (0.62 + 0.22 * grain) * (0.26 + 0.74 * ao) * (0.92 + 0.14 * np.clip(h, 0, 1))
+        stain = blur(rng.random(h.shape) - 0.5, 34)
+        light *= 1 - 0.20 * np.clip(stain / stain.std() - 0.2, 0, 1.6)
         light *= 0.46 / light.mean()
         dx, dy = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * deep / 2 + (np.roll(grain, -1, 1) - grain) * 0.3, (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * deep / 2 + (np.roll(grain, -1, 0) - grain) * 0.3
         v = np.dstack([-dx, dy, np.full_like(h, 1.0)])
@@ -244,47 +564,32 @@ def carved():
     r.save("carved_foliage", 5, 90.0)
 
 
-def rays():
-    """What a half shell is lined with: one gore, narrow at nothing, that is set side by side; along it leaves in a chain, smaller and smaller towards its head."""
-    sh = Sheet("#1f4da8")
-    for k in range(4):
-        y = S * k / 4
-        for s in (-1, 1):
-            sh.leaf(S / 2, y + 20, 430, 210, math.pi / 2 + s * 0.52, "#58b3b0", "#132a63", 0.12 * s)
-        sh.leaf(S / 2, y + 30, 470, 230, math.pi / 2, ["#f1ecdc", "#e2ae4e"][k % 2], "#132a63", 0.0)
-        sh.leaf(S / 2, y + 90, 300, 100, math.pi / 2, "#1f4da8", "#132a63", 0.0)
-        sh.flower(S / 2, y + 10, 74, 6, "#f1ecdc", "#c8862a", "#132a63")
-        for x in (S * 0.12, S * 0.88):
-            sh.flower(x, y + 300, 60, 5, ["#e2ae4e", "#f1ecdc"][k % 2], "#2f8f93", "#132a63")
-    sh.line([(0, -10), (0, S + 10)], "#f1ecdc", 74, 250, "#132a63", 8)
-    sh.line([(0, -10), (0, S + 10)], "#2f8f93", 26, 250)
-    save("arabesque_rays", sh.im, sh.h, 5.0, 0.12, 0.35)
-
-
-def medallion():
-    """A round of leaves on tile, for the middle of a panel."""
-    sh = Sheet("#1f4da8")
-    c, edge = S / 2, "#132a63"
-    lobed = lambda r, n=12, d=0.055: [(c + r * (1 - d + d * abs(math.cos(n * v / 2)) ** 0.6) * math.cos(v), c + r * (1 - d + d * abs(math.cos(n * v / 2)) ** 0.6) * math.sin(v)) for v in np.linspace(0, 2 * math.pi, 361)[:-1]]
-    for r, f in ((1000, "#f1ecdc"), (960, "#2f8f93"), (850, "#f1ecdc"), (826, "#182c6a")):
-        sh.poly(lobed(r), f, 230, edge, 6)
-    for k in range(12):
-        v = math.pi * k / 6
-        x, y = c + 560 * math.cos(v), c + 560 * math.sin(v)
-        sh.line([(c + q * math.cos(v + 0.3 * math.sin((q - 200) / 560 * 3.1)), c + q * math.sin(v + 0.3 * math.sin((q - 200) / 560 * 3.1))) for q in range(200, 720, 26)], "#dfe3d2", 16, 220, edge, 4)
-        sh.leaf(x, y, 250, 118, v + 0.5, "#58b3b0", edge, 0.25)
-        sh.leaf(x, y, 210, 96, v - 0.7, "#e2ae4e" if k % 2 else "#58b3b0", edge, -0.25)
-        sh.flower(c + 745 * math.cos(v), c + 745 * math.sin(v), 62, 5, "#f1ecdc", "#c8862a", edge)
-    for k in range(10):
-        sh.leaf(c, c, 440, 150, math.pi * (k + 0.5) / 5, "#e2ae4e", edge, 0.12)
-    for k in range(10):
-        sh.leaf(c, c, 390, 158, math.pi * k / 5, "#f1ecdc", edge, 0.12)
-    sh.flower(c, c, 96, 6, "#f1ecdc", "#c8862a", edge)
-    m = Image.new("L", (S, S), 0)
-    ImageDraw.Draw(m).polygon(lobed(1004), fill=255)
-    im = sh.im.convert("RGBA")
-    im.putalpha(m)
-    im.resize((512, 512), Image.LANCZOS).save(os.path.join(OUT, "card_tile_medallion.png"), optimize=True)
+def worn():
+    """Old dressed limestone: blocks that meet in thin joints across the grain (along u only, so that an arch shows its voussoirs and a shaft its drums), every
+    block a little its own, pits, rain stains and grey lichen. For a colour of the palette to tint."""
+    n, rng = 1024, np.random.default_rng(31)
+    u = (np.arange(n) + 0.5) / n
+    at = np.array([0.0, 0.23, 0.52, 0.76])  # where the joints lie, in shares of the picture
+    d = np.min(np.abs((u[None, :] - at[:, None] + 0.5) % 1 - 0.5), 0) * n
+    wav = blur(rng.random((n, n)) - 0.5, 20) * 60
+    joint = np.exp(-((d[None, :] + wav * 0.5) / 2.6) ** 2)
+    block = np.array([0.02, -0.05, 0.05, -0.02])[np.searchsorted(at, u, "right") - 1][None, :] * np.exp(-0.0)
+    fine, mid, wide = (blur(rng.random((n, n)) - 0.5, r) for r in (1.1, 7, 60))
+    fine, mid, wide = (x / x.std() for x in (fine, mid, wide))
+    pits = np.clip(blur(rng.random((n, n)) - 0.5, 2.2) / 0.0365 - 1.9, 0, 1.5)
+    lichen = np.clip(wide * 0.7 + mid * 0.55 - 0.9, 0, 1)
+    rain = blur(rng.random((n, n)) - 0.5, 3)
+    f = np.fft.fft2(rain) * np.exp(-2 * (np.pi * 70 * np.fft.fftfreq(n)) ** 2)[None, :]
+    rain = np.fft.ifft2(f).real
+    rain = np.clip(rain / rain.std() - 0.6, 0, 2)
+    light = 0.5 * (1 + block + 0.045 * fine + 0.06 * mid + 0.07 * wide) * (1 - 0.42 * joint) * (1 - 0.30 * np.clip(pits, 0, 1)) * (1 - 0.26 * lichen) * (1 - 0.07 * rain)
+    light *= 0.48 / light.mean()
+    c = np.dstack([light, light * (0.99 + 0.012 * lichen), light * (0.965 + 0.05 * lichen)])
+    h = -1.6 * joint - 1.1 * pits + 0.10 * fine + 0.30 * mid
+    dx, dy = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * 0.55, (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * 0.55
+    v = np.dstack([-dx, dy, np.ones_like(h)])
+    for tag, a in (("colour", srgb(c)), ("normal", v / np.linalg.norm(v, axis=2, keepdims=True) * 0.5 + 0.5), ("orm", np.dstack([1 - 0.5 * joint - 0.3 * np.clip(pits, 0, 1), np.full_like(h, 0.5), np.ones_like(h)]))):
+        Image.fromarray(np.uint8(np.clip(a, 0, 1) * 255 + 0.5)).save(os.path.join(OUT, f"stone_worn_{tag}.jpg"), quality=90, optimize=True)
 
 
 def band():
@@ -698,6 +1003,6 @@ def cable():
 
 
 if __name__ == "__main__":
-    for f in (carved, limed, lancet, lights, rays, medallion, wheel, medals, petal, moon, quatre, cable, arabesque, band, flowers, scroll, beads):
+    for f in (panels, frieze, worn, carved, limed, lancet, lights, rays, medallion, wheel, medals, petal, moon, quatre, cable, arabesque, band, flowers, scroll, beads):
         f()
         print(f.__name__)
