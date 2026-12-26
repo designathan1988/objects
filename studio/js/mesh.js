@@ -1,6 +1,6 @@
 // Turns the plain parts of a recipe (recipe.js `build`) into triangles. No library: the add-on and the game's core carry the same code.
 // Texture coordinates are metres: u runs along the grain. Every count is the one recipe.js `triangles` tells.
-import { flat, bent, ring, eased, labelled, triangles, sides, tubeSides, latheSides, ballSides, hashed } from '../../recipe.js';
+import { flat, bent, ring, eased, labelled, triangles, sides, tubeSides, latheSides, ballSides, hashed, skinned, onSkin } from '../../recipe.js';
 
 const RAD = Math.PI / 180, ENDS = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
 
@@ -182,6 +182,19 @@ function lathe(p, level) {
     for (const [t, way] of [[0, 1], [sweep * RAD, -1]]) { const c = Math.cos(t), s = -Math.sin(t), first = to.vertices, N = [-s * way, 0, c * way]; for (const q of outline) put(q[0] * c, q[1], q[0] * s, N[0], 0, N[2], q[0], q[1]); for (const [i, j, k] of faces) way > 0 ? tri(first + i, first + j, first + k) : tri(first + i, first + k, first + j) } }
 }
 
+// ---------------------------------------------------------------- skin
+/** A body through rings: every point looks out along the cross of the two ways over the surface. */
+function skin(p, level) {
+  const { n, rows } = skinned(p, level), many = rows.length, at = rows.map(w => Array.from({ length: n }, (_, i) => onSkin(p, w, i / n * 2 * Math.PI))), round = Math.max(...rows.map(w => (w.x + (w.z + w.y) / 2) / 2)), level_ = p.grain === 'x', first = to.vertices;
+  for (let r = 0; r < many; r++) for (let i = 0; i <= n; i++) {
+    const k = i % n, a = at[Math.min(many - 1, r + 1)][k], b = at[Math.max(0, r - 1)][k], c = at[r][(k + 1) % n], d = at[r][(k + n - 1) % n], s0 = a[0] - b[0], s1 = a[1] - b[1], s2 = a[2] - b[2], t0 = c[0] - d[0], t1 = c[1] - d[1], t2 = c[2] - d[2];
+    let x = s1 * t2 - s2 * t1, y = s2 * t0 - s0 * t2, z = s0 * t1 - s1 * t0; const l = Math.hypot(x, y, z); if (l > 1e-14) { x /= l; y /= l; z /= l } else { const w = rows[r], e = Math.cos(k / n * 2 * Math.PI), f = Math.sin(k / n * 2 * Math.PI); x = w.a[0] * e + w.f[0] * f; y = w.a[1] * e + w.f[1] * f; z = w.a[2] * e + w.f[2] * f }
+    const u = rows[r].run, v = i / n * 2 * Math.PI * round, q = at[r][k]; vertex(q[0], q[1], q[2], x, y, z, level_ ? v : u, level_ ? u : v);
+  }
+  for (let r = 0; r + 1 < many; r++) for (let i = 0; i < n; i++) { const k = first + r * (n + 1) + i; quad(k, k + n + 1, k + n + 2, k + 1) }
+  for (const [r, side, out] of [[0, 'bottom', -1], [many - 1, 'top', 1]]) { if (p.hide?.includes(side)) continue; const w = rows[r], c = to.vertices; for (let i = 0; i < n; i++) { const q = at[r][i], t = i / n * 2 * Math.PI; vertex(q[0], q[1], q[2], w.way[0] * out, w.way[1] * out, w.way[2] * out, w.x * Math.cos(t), w.z * Math.sin(t)) } vertex(w.o[0], w.o[1], w.o[2], w.way[0] * out, w.way[1] * out, w.way[2] * out, 0, 0); for (let i = 0; i < n; i++) if (out > 0) tri(c + n, c + (i + 1) % n, c + i); else tri(c + n, c + i, c + (i + 1) % n) } // round their middle: a line with folds is no plain polygon
+}
+
 // ---------------------------------------------------------------- tube
 /** Which way each stretch of a path goes, and how far. Two bends may meet in one point: a stretch of no length goes the way of its neighbour. */
 function straights(path, dir) {
@@ -244,7 +257,7 @@ export function mesh(parts, level = 0, each = {}, kept = new Map()) {
     open(p.material); const lift = p.shape === 'box' || p.shape === 'puff' ? p.size[1] / 2 : p.shape === 'cyl' ? p.size[1] / 2 : 0; m = turning(p.turn);
     [ax, ay, az] = p.at; if (m && lift) { ax -= m[1] * lift; ay += lift - m[4] * lift; az -= m[7] * lift } // boxes and rounds turn about their middle
     joined = !!p.joined; along = p.grain ? 'xyz'.indexOf(p.grain) : 0; ou = joined || p.fit ? 0 : hashed(p.part * 131 + p.copy, 1) * 3; ov = joined || p.fit ? 0 : hashed(p.part * 131 + p.copy, 2) * 3;
-    if (p.shape === 'box') box(p, near, open); else if (p.shape === 'cyl') cyl(p, level); else if (p.shape === 'ball') ball(p, level); else if (p.shape === 'puff') puff(p, level); else if (p.shape === 'prism') prism(p, level); else if (p.shape === 'lathe') lathe(p, level); else if (p.shape === 'tube') tube(p, level); else if (p.shape === 'sheet') sheet(p, level); else card(p);
+    if (p.shape === 'box') box(p, near, open); else if (p.shape === 'cyl') cyl(p, level); else if (p.shape === 'ball') ball(p, level); else if (p.shape === 'puff') puff(p, level); else if (p.shape === 'prism') prism(p, level); else if (p.shape === 'lathe') lathe(p, level); else if (p.shape === 'tube') tube(p, level); else if (p.shape === 'skin') skin(p, level); else if (p.shape === 'sheet') sheet(p, level); else card(p);
   }
   for (const [key, b] of kept) if (!b.indices) kept.delete(key); return kept;
 }

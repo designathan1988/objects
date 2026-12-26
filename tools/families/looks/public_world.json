@@ -24,12 +24,5 @@
    "azimuth": 200,
    "raise": 26
   }
- },
- "theatre_box": {
-  "shot": {
-   "azimuth": 16,
-   "raise": 8,
-   "on": true
-  }
  }
 }

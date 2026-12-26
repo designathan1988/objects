@@ -91,6 +91,7 @@ prism = lambda deep, points, at, material, levels=MID, **k: part("prism", materi
 lathe = lambda points, at, material, levels=MID, **k: part("lathe", material, levels, at, points=points, **k)
 tube = lambda r, path, at, material, levels=MID, **k: part("tube", material, levels, at, radius=r, path=path, **k)
 sheet = lambda thick, points, at, material, levels=MID, **k: part("sheet", material, levels, at, size=[thick], points=points, flat=True if "sag" not in k else None, **k)
+skin = lambda path, rings, at, material, levels=MID, **k: part("skin", material, levels, at, path=path, points=rings, **k)  # a body through rings: limbs, leaves, cloth (docs/HOW_TO_ADD.md, section 4)
 bar = lambda r, path, at, material, levels=MID, **k: tube(r, path, at, material, levels, section="square", **k)
 
 

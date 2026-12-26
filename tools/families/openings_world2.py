@@ -65,10 +65,10 @@ xl_ = lambda k: f"(-ai + 2 * ai * (({k}) + 0.5) / nl)"
 crossing = lambda sec, lv, n: part("tube", "stone", lv, [0, "spring", "zt"], points=sec, path=[[f"side_ * (xm - ri_ + ri_ * cos({num(k / n)} * fi))", f"-0.002 + ri_ * sin({num(k / n)} * fi)", 0] for k in range(n + 1)], let=dict(side_=side, m_="floor(i / 2) + 1", xm="-ai + 2 * ai * m_ / nl", s_="ai - xm", fi="atan2(sqrt(max(0.0001, 1 - pow((cx + s_ / 2) / ri_, 2))), (cx + s_ / 2) / ri_)"), count="figure == 1 ? 2 * (nl - 1) : 0")
 # flowing: every bar goes on as a wave to its neighbours, so that the head fills with cells pointed above and below
 net = dict(rw="floor(i / (2 * nl + 2))", q_="i % (2 * nl + 2)", s_="q_ % 2 == 0 ? 1 : -1", x0_="-ai + 2 * ai * (floor(q_ / 2) + (rw % 2) * 0.5) / nl", yb_="hr_ * rw")
-wave = lambda sec, lv, n: part("tube", "stone", lv, ["x0_", "spring + yb_", "zt"], points=sec, path=[[f"s_ * ai / nl * {num((1 - math.cos(math.pi * k / n)) / 2)}", f"hr_ * {num(k / n)} - 0.001", 0] for k in range(n + 1)], let=net, count="figure == 3 ? (2 * nl + 2) * rw_ : 0", when="abs(x0_ + s_ * ai / nl / 2) < " + A.reach("yb_ + hr_ * 0.35", 2) + " + 0.02")
+wave = lambda sec, lv, n: part("tube", "stone", lv, [0, "spring", "zt"], points=sec, path=[[(lambda y: f"clamp(x0_ + s_ * ai / nl * {num((1 - math.cos(math.pi * k / n)) / 2)}, -max(0, sqrt(ri_ * ri_ - {y} * {y}) - cx), max(0, sqrt(ri_ * ri_ - {y} * {y}) - cx))")(f"min(yb_ + hr_ * {num(k / n)}, ri)"), f"min(yb_ + hr_ * {num(k / n)}, ri - {num(0.001 * (n - k))})", 0] for k in range(n + 1)], let=net, count="figure == 3 ? (2 * nl + 2) * rw_ : 0", when="abs(x0_ + s_ * ai / nl / 2) < sqrt(max(0, ri_ * ri_ - pow(yb_ + hr_ * 0.4, 2))) - cx")
 cell_ = dict(rw="floor(i / nl)", q_="i % nl", xo="-ai + 2 * ai * (q_ + (rw % 2) * 0.5 + 0.0) / nl + (rw % 2) * 0", yc_="hr_ * (rw + 1)")
 within = "abs(xo) + ai / nl * 0.62 < " + A.reach("yc_ + 0.2 * hr_", 2)
-def smooth(p, k=5):
+def smooth(p, k=3):
     """A curve through these points (corners where a point is given twice)."""
     out = []
     for a in range(len(p) - 1):
@@ -82,7 +82,7 @@ def smooth(p, k=5):
 
 
 # a cell between two waves, in shares of half its width and half its height: its outline, and the opening with a cusp at each side above and below
-up_side = smooth([(0.8, 0.0), (0.74, 0.17), (0.56, 0.31), (0.3, 0.33), (0.3, 0.33), (0.4, 0.43), (0.33, 0.58), (0.14, 0.74), (0.0, 0.86)])
+up_side = smooth([(0.86, 0.0), (0.78, 0.17), (0.56, 0.31), (0.3, 0.33), (0.3, 0.33), (0.4, 0.43), (0.33, 0.58), (0.14, 0.74), (0.0, 0.86)])
 around = lambda half: half + [(-x, y) for x, y in half[-2::-1]] if half[-1][0] == 0 else half
 scaled = lambda p: [[f"ai / nl * {num(x)}", f"hr_ * {num(y)}"] for x, y in p]
 
@@ -131,7 +131,7 @@ tracery = recipe("window_tracery", "Traceried window", M + "lights of 40 to 80 c
          medal("red", "ex", "spring + ey", "zg + 0.003", "er - 0.35 * b2", ec["n"], place), medal("red", "ex", "spring + ey", "zg - 0.024", "er - 0.35 * b2", ec["n"], place), A.fill("-0.6 * fr", 0.006, "spring", "zg - 0.012", "pane_blue", ALL, "0", 2), prism(0.006, circle("er + 0.5 * b2 + 0.035", 28), ["ex", "spring + ey", "zg - 0.008"], "pane_beads_s", NEAR, holes=[circle("er - 0.2 * b2", 24)], let=place, count=ec["n"]),
          when_("figure == 3", [medal("blue", "xo", "spring + yc_", "zg", "ai / nl * 0.86", "nl * rw_", cell_, within), medal("blue", "xo", "spring + yc_", "zg - 0.024", "ai / nl * 0.86", "nl * rw_", cell_, within)])])],
     {**A.let, "nl": "lights == 3 ? 6 : lights + 2", "spring": "max(h - ar, 0.5)", "fr": "clamp(w * 0.055, 0.08, 0.24)", "zt": "min(0, max(wall / 2 - 0.2, 0.02 - wall / 2))", "zg": "zt - 0.012", "ai": "aa - fr", "cx": "aq - aa", "ri_": "aq - fr", "ri": "sqrt(ri_ * ri_ - cx * cx)", "b1": "clamp(w * 0.05, 0.07, 0.2)", "b2": "clamp(ai / nl * 0.2, 0.045, 0.14)", "d1": "0.2", "d2": "0.15",
-     "hr_": "ai / nl * 1.5", "rw_": "clamp(ceil(ri / hr_), 1, 12)", **S.let, **T.let, **G.let, "q0": "(ri_ * ri_ - cx * cx) / (3 * ri_)", "y0": "sqrt(ri_ * q0 + q0 * q0)", "e3": "ai / 3", "q1": "min(e3 * 0.98, (ri_ * ri_ - pow(e3 + cx, 2)) * 3 / (8 * ri_))", "y1": "sqrt(pow(ri_ / 3 + q1, 2) - ri_ * ri_ / 9)", "al": "(ri_ * ri_ - cx * cx - q1 * q1 + y1 * y1 + e3 * e3) / (2 * (ri_ + q1))", "be": "y1 / (ri_ + q1)", "b_": "2 * be * (al - ri_)", "a_": "1 - be * be", "c_": "2 * ri_ * al - (ri_ * ri_ - cx * cx) - al * al", "y2": "(-b_ + sqrt(b_ * b_ - 4 * a_ * c_)) / (2 * a_)", "q2": "max(0.06, al - be * y2)",
+     "hr_": "min(ai / nl * 1.5, ri * 0.6)", "rw_": "clamp(ceil(ri / hr_), 1, 12)", **S.let, **T.let, **G.let, "q0": "(ri_ * ri_ - cx * cx) / (3 * ri_)", "y0": "sqrt(ri_ * q0 + q0 * q0)", "e3": "ai / 3", "q1": "min(e3 * 0.98, (ri_ * ri_ - pow(e3 + cx, 2)) * 3 / (8 * ri_))", "y1": "sqrt(pow(ri_ / 3 + q1, 2) - ri_ * ri_ / 9)", "al": "(ri_ * ri_ - cx * cx - q1 * q1 + y1 * y1 + e3 * e3) / (2 * (ri_ + q1))", "be": "y1 / (ri_ + q1)", "b_": "2 * be * (al - ri_)", "a_": "1 - be * be", "c_": "2 * ri_ * al - (ri_ * ri_ - cx * cx) - al * al", "y2": "(-b_ + sqrt(b_ * b_ - 4 * a_ * c_)) / (2 * a_)", "q2": "max(0.06, al - be * y2)",
      "lw_": "2 * ai / nl - (figure == 0 ? (b1 + b2) / 2 : b1)", "np": "clamp(round((spring - 0.06) / (lw_ * 1.25)), 1, 24)", "ph": "(spring - 0.06) / np", "nlz": "min(250, round((spring + ri + 3 * ai) / 0.24))", "nsb": "max(1, round((spring - 0.1) / 0.45) - 1)"},
     cut=dict(w="w", h="spring + ar"), over="0.4 + wall / 2", loose=True, facts=[fact("lights", "Vãos", "Lights", "nl"), area("2 * ai * spring + ai * ri * 1.3")])
 

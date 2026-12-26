@@ -23,7 +23,11 @@ shapes = dict(id="golden_shapes", box=["w", "h", "w"], params=[num("w", 1.2, 0.2
     dict(shape="tube", points=[[-0.05, 0], [0.05, 0], [0.05, 0.04, 0.01], [-0.05, 0.08]], path=[[-0.5, 0, 0], [0, 0, 0], [0.3, 0, -0.4]], material="skin", levels=[0, 2]),
     dict(shape="sheet", flat=True, size=[0.03], points=[[-0.5, 0, 0.2], [0.4, 0.1, 0.3], [0.5, 0.6, -0.1], [-0.4, 0.5, -0.2]], material="skin", levels=[0, 2]),
     dict(shape="sheet", size=[0.002], points=[[0, 0, 0], [1, 0, 0], [1, 0.2, 1], [0, 0.2, 1]], sag=0.1, thick=0.002, material="skin", levels=[0, 2]),
-    dict(shape="card", size=[0.2, 0.3], picture="leaf", material="skin", levels=[0, 2])])
+    dict(shape="card", size=[0.2, 0.3], picture="leaf", material="skin", levels=[0, 2]),
+    dict(shape="skin", path=[[0, 0, 0], [0.02, "h * 0.4", 0.03], [0, "h", 0]], points=[[0.12, 0.1], [0.2, 0.16, 0.1], [0.05, 0.05]], material="skin", levels=[0, 2]),
+    dict(shape="skin", path=[[0, 0, 0], [0, 0.5, 0.05], [0, 1, 0]], points=[[0.25, 0.2, 0.2, 0.2], [0.2, 0.18, 0.15, 0.3], [0.15, 0.14, 0, 0.1]], folds=9, twist="w * 10", steps=5, around=20, material="skin", levels=[0, 2]),
+    dict(shape="skin", path=[[0, 0, 0], [0, 0.1, 0.05], [0, 0.16, 0.14], [0, 0.13, 0.25], [0, 0.04, 0.3]], points=[[0.03, 0.006], [0.07, 0.006], [0.08, 0.005], [0.05, 0.004], [0.002, 0.002]], cup=0.2, turn=[0, 30, 10], material="skin", levels=[0, 1]),
+    dict(shape="skin", path=[[0, 0, 0], [0, 0, 0.3], [0.2, 0, 0.5]], points=[[0.1, 0.08], [0.09, 0.09], [0.04, 0.03]], square=0.6, hide=["bottom"], material="skin", levels=[0, 2])])
 shapes["let"] = [dict(id="leaves", **{"is": "ceil(w / 0.7)"})]
 shapes["cut"] = dict(w="w", h="h")
 shapes["clear"] = dict(front="w / 2")

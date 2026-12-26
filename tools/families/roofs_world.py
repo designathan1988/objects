@@ -86,7 +86,7 @@ def tiles(tier_=None, tiers="1", names=("pa", "pb", "ng"), segs=4, pair=1, arc=N
         half = f"ps * {m / 2}"
         c = [f"ps * {q - (m - 1) / 2}" for q in range(m)]
         edge = lambda q: f"w{min(max(q, 0), m - 1)}" if q in (0, m) else f"(w{q - 1} + w{q}) / 2"  # noqa: E731
-        line = [[f"-({half}) - 0.014", "wa - 0.075"], [f"{half} + 0.014", "wb - 0.075"], [f"{half} + 0.014", "wb - 0.05"]]
+        line = [[f"-({half}) - 0.014", "wa - 0.075"], [f"{half} + 0.014", "wb - 0.075"], [f"{half} + 0.014", "wb - 0.02"]]
         ends_ = []
         for q in range(m - 1, -1, -1):
             line += [[f"{c[q]} + {r * x:.4f}", f"w{q} + {r * y - 0.02:.4f}"] for x, y in arc]
@@ -95,13 +95,13 @@ def tiles(tier_=None, tiers="1", names=("pa", "pb", "ng"), segs=4, pair=1, arc=N
         ends_ += [[f"{half} - 0.0004", "wb - 0.09"], [f"{half} - 0.0004", "wb - 0.02"]]
         for q in range(m - 1, -1, -1):
             ends_ += [[f"{c[q]} + {x:.4f}", f"w{q} + {y:.4f}"] for x, y in high] + ([[f"{c[q]} - ps * 0.5", edge(q) + " - 0.02"]] if q else [])
-        return line + [[f"-({half}) - 0.014", "wa - 0.05"]], ends_ + [[f"-({half}) + 0.0004", "wa - 0.02"]]
+        return line + [[f"-({half}) - 0.014", "wa - 0.02"]], ends_ + [[f"-({half}) + 0.0004", "wa - 0.02"]]
 
     def heights(m):
         rise_at = lambda off: f"{lift_at(f'P - abs(xc + ps * {off})')} - {lift_at('ac')}"  # noqa: E731
         return {**{f"w{q}": rise_at(q - (m - 1) / 2) for q in range(m)}, "wa": rise_at(-m / 2), "wb": rise_at(m / 2), "at_": surf("0", "ac")}
     middle = {**sides_of(na_, nb_, tier_), "xc": "(P - g) * (2 * (k + 0.5) / nk - 1)", "ps": f"2 * (P - g) / nk / {BUNDLE}", "ac": "P - abs(xc)", **heights(BUNDLE), "run_": "sd < 2 ? tt : g"}
-    near_hip = {**corner_of(nq_, tier_), "ac": f"g * (k + 0.5) / {nq_}", "ps": f"g / {nq_} / {pair}", "xc": "sx * (P - ac)", **heights(pair), "run_": "max(ac * 0.5, ac - 0.05)"}
+    near_hip = {**corner_of(nq_, tier_), "ac": f"g * (k + 0.5) / {nq_}", "ps": f"g / {nq_} / {pair}", "xc": "sx * (P - ac)", **heights(pair), "run_": "max(ac * 0.5, ac - 0.02)"}
     out = []
     for m, let, n in ([(BUNDLE, middle, f"({tiers}) * (2 * {na_} + ({hip_} ? 2 * {nb_} : 0))")] if plain else []) + ([(pair, near_hip, f"{hip_} ? ({tiers}) * 8 * {nq_} : 0")] if hips else []):
         line, ends_ = outlines(m)
@@ -237,7 +237,7 @@ TALL = [[-0.16, -0.14], [0.16, -0.14], [0.15, 0.02], [0.11, 0.035], [0.11, 0.09]
 RIDGE = [[f"{x} * rs", f"{y} * rs"] for x, y in TALL] + [[f"{-x} * rs", f"{y} * rs"] for x, y in reversed(TALL[2:-1])]
 LOW = [[-0.115, -0.2], [0.115, -0.2], [0.095, 0.03], [0.095, 0.055], [0.115, 0.065], [0.075, 0.095], [0.05, 0.15], [0, 0.168]]
 HIPCAP = LOW + [[-x, y] for x, y in reversed(LOW[2:-1])]
-HIPQ = [[f"{x} * hq", f"{y} * hq"] for x, y in HIPCAP]
+HIPQ = [["-0.14", "-0.2 * hq"], ["0.14", "-0.2 * hq"]] + [[f"{x} * hq", f"{y} * hq"] for x, y in HIPCAP[2:]]  # its foot, of mortar, is wide enough to cover the cut ends of the tiles
 
 
 def smooth(points, k=3):
@@ -267,8 +267,8 @@ def tails(at, yaw, scale, count, let=None, when=None, small=False):
 asian = recipe("roof_asian", "Curved-eaves roof", M + "eaves of 80 cm to 2 m, bays of 3 to 5 m, round tiles every 22 to 34 cm, slopes hollow from 25 degrees at the eaves to 45 degrees at the ridge, corners raised 20 to 90 cm, two rows of rafters of 8 to 12 cm (China, Korea, Japan, Vietnam)", ["2 * aa", "h", "2 * bb"],
     [W(3.2), D(2.4, 2.2), H(2.7, 2.6, 12), choice("form", "Forma", "Form", "hip_gable", ("hip_gable", "Quatro águas com oitão", "Hip and gable"), ("hip", "Quatro águas", "Hipped"), ("gable", "Duas águas", "Gabled")), EAVE(0.85, 0.7, 2.2), length("lift", "Quanto os cantos sobem", "How far the corners rise", 0.45, 0, 1.2, step=0.05), ratio("curve", "Curva da água", "Hollow of the slope", 0.6),
      choice("carry", "Mísulas", "Brackets", "simple", ("none", "Nenhuma", "None"), ("simple", "De um passo", "One step"), ("double", "De dois passos", "Two steps")), switch("figures", "Enfeites das cumeeiras", "Ridge ornaments", True), stuff("tile", "Telhas", "Tiles", "asia_grey", "asia roofing"), stuff("disc", "Pontas das telhas e enfeites", "Tile ends and ornaments", "asia_grey_plain", "asia_plain roofing metal"), WOOD("beam_red", "Vigas e tábuas", "Beams and boards"), WOOD("beam_green", "Caibros e braços", "Rafters and arms", "second"), stuff("tips", "Filetes, pontas e entalhe", "Edge lines, ends and carving", "edge_ochre", "paint wood metal"), WALL("beam_red", "Oitão e entre as mísulas", "Gable and between the brackets", "frieze")],
-    [tiles(segs=4, hips=False), tiles(segs=2, plain=False, when="form == 0"), tiles(segs=4, plain=False, when="form == 1"), tiles(segs=3, lv=[1, 1]), shell_("tile", 0.1, NEAR, 4, 4, f"16 * {four}", when="c < 1.5 || c > 3.5 || form == 1", fit=True), shell_("tile", 0.084, FROM_MID, 6, 4, f"24 * {four}", fit=True), eaves_below(), shell_("wood", "dk", NEAR, 3, 2, f"6 * {four}", thick=0.02, from_="(e + 0.25)"),
-     *[sweep(rect(*size), [[f"sx * (aa - ({t}))", surf(t, f"max(0, {t})") + f" - {drop}", f"sz * (bb - ({t}))"] for t in ts], "wood", MID, let=CORNERS, count="g > 0.05 ? 4 : 0") for size, drop, ts in (((0.15, 0.17), 0.19, ("0.02", "(e * 0.4)", "(e * 0.85)")), ((0.17, 0.2), 0.35, ("(e * 0.42)", "(e * 0.75)", "(e + 0.15)")))],
+    [tiles(segs=4, hips=False), tiles(segs=2, plain=False, when="form == 0"), tiles(segs=4, plain=False, when="form == 1"), tiles(segs=3, lv=[1, 1]), shell_("tile", 0.1, NEAR, 6, 4, f"24 * {four}", when="c < 1.5 || c > 3.5 || form == 1", fit=True), shell_("tile", 0.084, FROM_MID, 6, 4, f"24 * {four}", fit=True), eaves_below(), shell_("wood", "dk", NEAR, 3, 2, f"6 * {four}", thick=0.02, from_="(e + 0.25)"),
+     *[sweep(rect(*size), [[f"sx * (aa - ({t}))", surf(t, f"max(0, {t})") + f" - {drop}", f"sz * (bb - ({t}))"] for t in ts], "wood", MID, let=CORNERS, count="g > 0.05 ? 4 : 0") for size, drop, ts in (((0.15, 0.17), 0.235, ("0.02", "(e * 0.4)", "(e * 0.85)")), ((0.17, 0.2), 0.35, ("(e * 0.42)", "(e * 0.75)", "(e + 0.15)")))],
      # the wall's beam, its plate, the brackets on it, the purlin they carry, what fills the wall between them
      *[box(a, b, c, at, m, MID, count=2, round=0.008, grain=gr) for a, b, c, at, m, gr in (("2 * (aa - e) + 0.26", 0.24, 0.2, [0, 0, f"{sg} * (bb - e)"], "wood", "x"), (0.2, 0.236, "2 * (bb - e) + 0.262", [f"{sg} * (aa - e)", 0, 0], "wood", "z"), ("2 * (aa - e) + 0.32", 0.07, 0.3, [0, 0.241, f"{sg} * (bb - e)"], "second", "x"), (0.3, 0.068, "2 * (bb - e) + 0.322", [f"{sg} * (aa - e)", 0.241, 0], "second", "z"))],
      bracket_sets("jumps > 0 && many < 32.5 ? many : 0"), bracket_sets("jumps > 0 && many > 32.5 ? many : 0", light="second"),
@@ -295,7 +295,7 @@ asian = recipe("roof_asian", "Curved-eaves roof", M + "eaves of 80 cm to 2 m, ba
      box(0.07, 0.13, "max(0.1, 2 * min(bb - gz, bb - gt(max(gy, 0.3) + 0.3)) - 0.5)", [f"{ends} * (gx + 0.06)", "max(gy, 0.3) + 0.12", 0], "wood", MID, count="form == 1 ? 0 : 2", grain="z"),
      sweep([[-0.03, -0.36], [0.03, -0.36], [0.045, -0.33], [0.03, -0.3], [0.03, -0.13], [0.045, -0.1], [-0.03, -0.1]], [["sx * (rl - 0.11)", surf(t, "aa - rl"), f"sz * (bb - {t})"] for t in ("(g0 + 0.06)", "(g0 + (tt - g0) * 0.2)", "(g0 + (tt - g0) * 0.4)", "(g0 + (tt - g0) * 0.6)", "(g0 + (tt - g0) * 0.8)", "tt")], "wood", MID, let={**CORNERS, "g0": "g > 0.05 ? g : 0"}, count="form == 1 ? 0 : 4"),
      *[prism(t_, [[f"{x} * gc", f"{y} * gc"] for x, y in smooth(PENDANT, k_)], [f"{sg} * (rl - 0.015 + {t_} / 2)", surf("tt", "aa - rl") + " - 0.34 * gc", 0], "tips", lv_, turn=[0, 90, 0], count="form == 1 ? 0 : 2") for t_, k_, lv_ in ((0.06, 2, NEAR), (0.06, 1, [1, 1]))],
-     *[prism(t_, circle(f"{r_} * gc", 18), [f"{sg} * (rl + 0.04 + {t_} / 2)", surf("tt", "aa - rl") + " - 0.4 * gc", 0], "tips", NEAR, turn=[0, 90, 0], round=0.01, count="form == 1 ? 0 : 2") for r_, t_ in ((0.13, 0.04), (0.06, 0.07))],
+     *[prism(t_, circle(f"{r_} * gc", 18), [f"{sg} * (rl + 0.04 + {t_} / 2)", surf("tt", "aa - rl") + " - 0.4 * gc", 0], "tips", NEAR, turn=[0, 90, 0], count="form == 1 ? 0 : 2") for r_, t_ in ((0.13, 0.04), (0.06, 0.07))],
      # what one sees from inside: the beam under the ridge, the purlins half way up, the ties and the king posts
      *[tube(0.085, [["-lb_", y, z], ["lb_", y, z]], [0, 0, 0], "wood", NEAR, let=dict(lb_="form == 0 ? gx - 0.05 : rl - 0.1"), when="rl > 0.4") for z, y in (("0", surf("tt", "aa") + " - 0.24"), ("(tt - tq)", surf("tq", "aa") + " - 0.2"), ("-(tt - tq)", surf("tq", "aa") + " - 0.2"))],
      box(0.16, 0.2, "2 * (bb - e) - 0.36", ["xk", 0.31, 0], "wood", NEAR, let=dict(xk="(aa - e) * ((i + 1) / (nt + 1) * 2 - 1)"), count="nt", grain="z"), box(0.13, surf("tt", "aa") + " - 0.8", 0.13, ["(aa - e) * ((i + 1) / (nt + 1) * 2 - 1)", 0.5, 0], "wood", NEAR, count="nt", when="abs((aa - e) * ((i + 1) / (nt + 1) * 2 - 1)) < rl", grain="y")],

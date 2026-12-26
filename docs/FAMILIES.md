@@ -45,6 +45,7 @@ The pieces with a `today` name in `reference/objects.csv` also need `today=dict(
 - `count=0` or a `when` that is false is how a part is left out; its sizes are then not looked at.
 - Minimum size of any part: 0.0005 m. A path never holds the same point twice. A prism's outline runs anticlockwise (its holes too).
 - A tube's bounds count its radius on every side: use `over` for the few centimetres. `over` (how far parts may leave the box), `below` (how far under y = 0) and `loose` (does not fill its box) only when true.
+- **A body is a `skin`, never a heap of boxes, balls and capsules**: `skin(path, rings, at, material, levels, folds=, twist=, cup=)`. Figures, animals, leaves, cloth, corals, flames, horns.
 - Costly shapes: `puff` (about 330 triangles near), `ball`, `lathe` with many points, a `box` with `round` above 0.011 (92 instead of 44), many round `cyl`. Use `bar` for thin rods, `hide="top bottom"`, `NEAR` for details, no `round` when there are over 100 copies (`round="cond ? 0 : 0.003"`).
 - Leaves: a card must look up and out to be lit (`turn=[-3 - 14 * rand, yaw, roll]`), outside a body that has the same leaf material.
 - Glass is hard to see on a plain ground: give it a frame, or use `glass_smoke`.

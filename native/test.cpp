@@ -53,7 +53,7 @@ double number(const Json& j, std::string_view key) {
 
 // ---------------------------------------------------------------- a part drawn
 
-constexpr const char* kShapes[] = {"box", "cyl", "ball", "puff", "prism", "lathe", "tube", "sheet", "card"};
+constexpr const char* kShapes[] = {"box", "cyl", "ball", "puff", "prism", "lathe", "tube", "sheet", "card", "skin"};
 
 long meshes = 0, drawn = 0;
 std::map<std::string, std::set<std::string>> notes;  // what the kit itself does so: told, but no fault of this code
@@ -212,6 +212,12 @@ void same_part(const Built& built, const Part& p, const Json& gold, const std::s
     else if (key == "crown") same(p.crown, g.number, at);
     else if (key == "seam") same(p.seam, g.number, at);
     else if (key == "oval") same(p.oval, g.number, at);
+    else if (key == "folds") same(p.folds, g.number, at);
+    else if (key == "square") same(p.square, g.number, at);
+    else if (key == "cup") same(p.cup, g.number, at);
+    else if (key == "steps") same(p.steps, g.number, at);
+    else if (key == "around") same(p.around, g.number, at);
+    else if (key == "twist") same(p.twist, g.number, at);
     else if (key == "material") same(material(p.material), g.text, at);
     else if (key == "moves") same(p.moves, g.text, at);
     else if (key == "picture") same(p.picture, g.text, at);

@@ -9,7 +9,7 @@ RULES = json.load(open(os.path.join(HERE, "reference", "rules.json"), encoding="
 TODAY = json.load(open(os.path.join(HERE, "reference", "today_furniture.json"), encoding="utf8"))
 LIST = {row["id"]: row for row in csv.DictReader(open(os.path.join(HERE, "reference", "objects.csv"), encoding="utf-8-sig"), delimiter=";")}
 TRIES = 40
-PART_FIELDS = {"shape", "let", "size", "at", "turn", "round", "material", "levels", "count", "when", "points", "path", "holes", "radius", "bend", "sag", "thick", "sweep", "taper", "bow", "crown", "seam", "oval", "moves", "today", "picture", "section", "grain", "hide", "faces", "pick", "label", "joined", "fit", "flat"}
+PART_FIELDS = {"shape", "let", "size", "at", "turn", "round", "material", "levels", "count", "when", "points", "path", "holes", "radius", "bend", "sag", "thick", "sweep", "taper", "bow", "crown", "seam", "oval", "folds", "square", "cup", "steps", "around", "twist", "moves", "today", "picture", "section", "grain", "hide", "faces", "pick", "label", "joined", "fit", "flat"}
 SIDES = {"left", "right", "bottom", "top", "back", "front"}
 KINDS = {"length", "angle", "count", "ratio", "number", "choice", "switch", "material"}
 

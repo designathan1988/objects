@@ -661,7 +661,7 @@
    "id": "door_cave",
    "name": {
     "pt": "Fechamento de caverna ou casa enterrada",
-    "en": "Cave front"
+    "en": "Cave door"
    },
    "group": "build.doors",
    "place": "opening",
@@ -7800,7 +7800,7 @@
    "id": "theatre_box",
    "name": {
     "pt": "Camarote e balcão de teatro",
-    "en": "Theatre boxes and balcony"
+    "en": "Theatre boxes"
    },
    "group": "interior.culture",
    "place": "floor",

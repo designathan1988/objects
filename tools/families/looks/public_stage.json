@@ -1,0 +1,9 @@
+{
+ "theatre_box": {
+  "shot": {
+   "azimuth": 14,
+   "raise": -4,
+   "on": true
+  }
+ }
+}

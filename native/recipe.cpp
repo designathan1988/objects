@@ -895,11 +895,12 @@ class Compiler {
 
 struct Form { std::string_view name; Shape shape; std::size_t sizes; };
 constexpr Form kForms[] = {{"box", Shape::box, 3}, {"cyl", Shape::cyl, 3}, {"ball", Shape::ball, 1}, {"puff", Shape::puff, 3}, {"prism", Shape::prism, 1},
-                           {"lathe", Shape::lathe, 0}, {"tube", Shape::tube, 0}, {"sheet", Shape::sheet, 1}, {"card", Shape::card, 2}};
+                           {"lathe", Shape::lathe, 0}, {"tube", Shape::tube, 0}, {"sheet", Shape::sheet, 1}, {"card", Shape::card, 2}, {"skin", Shape::skin, 0}};
 constexpr std::string_view kSides[] = {"left", "right", "bottom", "top", "back", "front"};
 struct Number { std::string_view name; double Part::*to; std::uint16_t bit; };
 constexpr Number kNumbers[] = {{"radius", &Part::radius, kRadius}, {"bend", &Part::bend, kBend}, {"sag", &Part::sag, kSag}, {"thick", &Part::thick, kThick}, {"sweep", &Part::sweep, kSweep},
-                               {"taper", &Part::taper, kTaper}, {"bow", &Part::bow, kBow}, {"crown", &Part::crown, kCrown}, {"seam", &Part::seam, kSeam}, {"oval", &Part::oval, kOval}};
+                               {"taper", &Part::taper, kTaper}, {"bow", &Part::bow, kBow}, {"crown", &Part::crown, kCrown}, {"seam", &Part::seam, kSeam}, {"oval", &Part::oval, kOval},
+                               {"folds", &Part::folds, kFolds}, {"square", &Part::square, kSquare}, {"cup", &Part::cup, kCup}, {"steps", &Part::steps, kSteps}, {"around", &Part::around, kAround}, {"twist", &Part::twist, kTwist}};
 
 class Planner {
  public:
@@ -1133,6 +1134,7 @@ class Planner {
     if (shape == Shape::lathe && points < 2) c_.fault("a lathe's outline needs two points");
     if (shape == Shape::tube && path < 2) c_.fault("a tube's path needs two points");
     if (shape == Shape::tube && points == 1) c_.fault("a moulding's outline needs two points and more");
+    if (shape == Shape::skin && (path < 2 || points != path)) c_.fault("a skin has a ring in `points` for each point of its path, two at least");
     if (shape == Shape::sheet && points != 4) c_.fault("a sheet has four corners");
     for (const Cells& hole : p.holes)
       if (hole.regs.size() < 8) c_.fault("a hole needs two points and more");
@@ -1924,6 +1926,16 @@ Fault reach(const Part& p, std::vector<Lined>& line, Put put) {
       for (const Vec& q : p.path) for (const double x : both) for (const double y : both) for (const double z : both) local(q[0] + x * r, q[1] + y * r, q[2] + z * r);
       break;
     }
+    case Shape::skin: {  // its outer line, without the folds
+      std::vector<SkinRow> rows;
+      if (skinned(p, 0, rows) == 0) return {"part " + std::to_string(p.part) + ": a skin has a ring for each point of its path"};
+      for (const SkinRow& row : rows)
+        for (int a = 0; a < 16; ++a) {
+          const Vec q = on_skin(p, row, a * std::numbers::pi / 8, 0);
+          local(q[0], q[1], q[2]);
+        }
+      break;
+    }
     case Shape::sheet: {
       const Row &a = p.points[0], &b = p.points[1], &c = p.points[2], &d = p.points[3];
       if (p.flat) {  // a plain panel between four corners: its own thickness counts
@@ -2018,10 +2030,121 @@ int triangles(const Part& p, int level) {
       const int n = tube_sides(p, level);
       return 2 * n * (static_cast<int>(path.size()) - 1) + (ring(path) ? 0 : 2 * (n - 2));
     }
+    case Shape::skin: {
+      std::vector<SkinRow> rows;
+      const int n = skinned(p, level, rows);
+      if (n == 0) return -1;
+      int caps = 2;
+      for (const Side end : {Side::bottom, Side::top})
+        if (std::find(p.hide.begin(), p.hide.end(), end) != p.hide.end()) --caps;
+      return 2 * n * (static_cast<int>(rows.size()) - 1) + n * caps;
+    }
     case Shape::sheet: return p.flat ? (near ? 12 : level == 1 ? 4 : 2) : near ? 192 : level == 1 ? 16 : 2;
     case Shape::card: return 2;
   }
   return 0;
+}
+
+int skin_folds(const Part& p) { return static_cast<int>(most(0, least(512, rounded(p.folds)))); }
+
+int skinned(const Part& p, int level, std::vector<SkinRow>& rows) {
+  rows.clear();
+  const std::size_t m = p.path.size();
+  if (m < 2 || p.points.size() != m) return 0;
+  const int steps = static_cast<int>(most(1, least(8, rounded(p.steps))));
+  using Ring = std::array<double, 7>;
+  std::vector<Ring> v(m), slope(m);
+  std::vector<double> h(m - 1);
+  double wide = -std::numeric_limits<double>::infinity();
+  for (std::size_t i = 0; i < m; ++i) {
+    const Vec& q = p.path[i];
+    const Row& o = p.points[i];
+    v[i] = {q[0], q[1], q[2], o[0], o[1], o[2] > 0 ? o[2] : o[1], o[3]};
+    wide = most(wide, most(v[i][3], most(v[i][4], v[i][5])));
+  }
+  for (std::size_t i = 0; i + 1 < m; ++i) {
+    double sum = 0;
+    for (std::size_t k = 0; k < 6; ++k) sum += (v[i + 1][k] - v[i][k]) * (v[i + 1][k] - v[i][k]);
+    h[i] = most(1e-6, std::sqrt(std::sqrt(sum)));
+  }
+  for (std::size_t i = 0; i < m; ++i)
+    for (std::size_t k = 0; k < 7; ++k) {
+      const std::size_t j = i == 0 ? 0 : m - 2;
+      slope[i][k] = i == 0 || i == m - 1 ? (v[j + 1][k] - v[j][k]) / h[j]
+                                         : ((v[i][k] - v[i - 1][k]) / h[i - 1] * h[i] + (v[i + 1][k] - v[i][k]) / h[i] * h[i - 1]) / (h[i - 1] + h[i]);
+    }
+  const auto long_ = [](const Vec& d) { return std::sqrt(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]); };
+  Vec way = {0, 1, 0}, front{}, last{};
+  for (std::size_t i = 0; i + 1 < m; ++i) {
+    const Vec d = {v[i + 1][0] - v[i][0], v[i + 1][1] - v[i][1], v[i + 1][2] - v[i][2]};
+    if (const double l = long_(d); l > 1e-9) {
+      way = {d[0] / l, d[1] / l, d[2] / l};
+      break;
+    }
+  }
+  double run = 0;
+  bool begun = false;
+  for (std::size_t i = 0; i + 1 < m; ++i)
+    for (int j = 0; j < steps + (i == m - 2 ? 1 : 0); ++j) {
+      const double u = static_cast<double>(j) / steps, u2 = u * u, u3 = u2 * u;
+      double a = 2 * u3 - 3 * u2 + 1, b = (u3 - 2 * u2 + u) * h[i], e = (u3 - u2) * h[i];
+      const double c = 3 * u2 - 2 * u3;
+      Ring q{};
+      for (std::size_t k = 0; k < 7; ++k) q[k] = a * v[i][k] + b * slope[i][k] + c * v[i + 1][k] + e * slope[i + 1][k];
+      a = 6 * u2 - 6 * u;
+      b = (3 * u2 - 4 * u + 1) * h[i];
+      e = (3 * u2 - 2 * u) * h[i];
+      Vec d{};
+      for (std::size_t k = 0; k < 3; ++k) d[k] = a * v[i][k] + b * slope[i][k] - a * v[i + 1][k] + e * slope[i + 1][k];
+      if (const double l = long_(d); l > 1e-9) way = {d[0] / l, d[1] / l, d[2] / l};
+      if (!begun) front = std::fabs(way[2]) > 0.9 ? Vec{0, 1, 0} : Vec{0, 0, 1};
+      const double on = front[0] * way[0] + front[1] * way[1] + front[2] * way[2];
+      const Vec f = {front[0] - way[0] * on, front[1] - way[1] * on, front[2] - way[2] * on};
+      if (const double l = long_(f); l > 1e-6) front = {f[0] / l, f[1] / l, f[2] / l};
+      const Vec o = {q[0], q[1], q[2]};
+      if (begun) run += long_({o[0] - last[0], o[1] - last[1], o[2] - last[2]});
+      last = o;
+      begun = true;
+      rows.push_back({o, {way[1] * front[2] - way[2] * front[1], way[2] * front[0] - way[0] * front[2], way[0] * front[1] - way[1] * front[0]}, front, way,
+                      most(0.0004, q[3]), most(0.0004, q[4]), most(0.0004, q[5]), most(0, least(0.95, q[6])), run});
+    }
+  if (const double twist = p.twist * kRad; twist != 0 && run > 0)
+    for (SkinRow& w : rows) {
+      const double c = std::cos(twist * w.run / run), e = std::sin(twist * w.run / run);
+      const Vec a = w.a, f = w.f;
+      for (std::size_t k = 0; k < 3; ++k) {
+        w.a[k] = a[k] * c + f[k] * e;
+        w.f[k] = f[k] * c - a[k] * e;
+      }
+    }
+  int n = static_cast<int>(p.given & kAround ? most(4, least(64, rounded(p.around))) : most(8, least(32, std::ceil(70 * std::sqrt(most(wide, 0)) - 1e-9))));
+  const int folds = skin_folds(p);
+  if (level == 2) n = std::max(4, n >> 2);
+  else if (folds) {
+    const int each = folds * (level == 0 ? 4 : 2);
+    n = each * static_cast<int>(most(1, std::ceil((level == 0 ? n : n / 2.0) / each - 1e-9)));
+  } else if (level == 1) n = std::max(6, n >> 1);
+  if (const int stride = level == 0 ? 1 : level == 1 ? (steps + 1) >> 1 : steps; stride > 1) {
+    std::size_t kept = 0;
+    for (std::size_t k = 0; k < rows.size(); ++k)
+      if (static_cast<int>(k) % steps % stride == 0) rows[kept++] = rows[k];
+    rows.resize(kept);
+  }
+  return n;
+}
+
+Vec on_skin(const Part& p, const SkinRow& row, double turn, int folds) {
+  double c = std::cos(turn), s = std::sin(turn);
+  if (std::fabs(c) < 1e-9) c = 0;
+  if (std::fabs(s) < 1e-9) s = 0;
+  const double square = most(0, least(1, p.square)), deep = folds ? 1 - row.fold * (0.5 - 0.5 * std::cos(folds * turn)) : 1;
+  if (square > 0) {
+    const double e = 1 - 0.75 * square;
+    c = std::copysign(std::pow(std::fabs(c), e), c);
+    s = std::copysign(std::pow(std::fabs(s), e), s);
+  }
+  const double x = row.x * c * deep, z = (s >= 0 ? row.z : row.y) * s * deep + p.cup * row.x * c * c;
+  return {row.o[0] + row.a[0] * x + row.f[0] * z, row.o[1] + row.a[1] * x + row.f[1] * z, row.o[2] + row.a[2] * x + row.f[2] * z};
 }
 
 int tube_sides(const Part& p, int level) {

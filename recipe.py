@@ -8,7 +8,7 @@ import functools
 import math
 import re
 
-SHAPES = {"box": 3, "cyl": 3, "ball": 1, "puff": 3, "prism": 1, "lathe": 0, "tube": 0, "sheet": 1, "card": 2}
+SHAPES = {"box": 3, "cyl": 3, "ball": 1, "puff": 3, "prism": 1, "lathe": 0, "tube": 0, "sheet": 1, "card": 2, "skin": 0}
 TODAY = ("box", "cyl", "ball", "puff")  # what the game draws already
 TOKEN = re.compile(r"\s*(?:(\d+\.?\d*(?:[eE][-+]?\d+)?|\.\d+)|([A-Za-z_]\w*)|(<=|>=|==|!=|&&|\|\||[-+*/%()<>!?:,]))")
 MOST_COPIES = 512
@@ -216,7 +216,7 @@ def build(recipe, chosen=None, seed=0, extra=None, which="parts", today=False):
             for k in ("points", "path"):
                 if k in p:
                     made[k] = [[f(v) for v in point] for point in p[k]]
-            for k in ("radius", "bend", "sag", "thick", "sweep", "taper", "bow", "crown", "seam", "oval"):
+            for k in ("radius", "bend", "sag", "thick", "sweep", "taper", "bow", "crown", "seam", "oval", "folds", "square", "cup", "steps", "around", "twist"):
                 if k in p:
                     made[k] = f(p[k])
             for k in ("moves", "today", "picture", "section", "grain", "hide", "joined", "fit", "flat"):
@@ -371,6 +371,92 @@ def bent(path, bend, level=0):
     return out + [out[0]] if ring else out
 
 
+def skinned(p, level=0):
+    """A skin: a smooth closed body through rings. `path` holds the middle of each ring, `points` what the ring is like there: [half its
+    width, how far it stands out in front, how far behind (nought: as in front), how deep its folds go, 0 to 0.95]. In front is +z, or up
+    where the body starts along z. Gives (how many sides, rows of [middle, across, front, half width, front, behind, fold, run]).
+    `steps`: rows from ring to ring, near (4). `twist`: degrees it turns about its own path from end to end. Lower levels take fewer of the
+    same rows, so the body never moves."""
+    path, rings = p["path"], p["points"]
+    m = len(path)
+    if m < 2 or len(rings) != m:
+        raise RecipeError(f"part {p['part']}: a skin has a ring in `points` for each point of its path, two at least")
+    steps = max(1, min(8, rounded(p.get("steps", 4))))
+    v = []
+    for q, o in zip(path, rings):
+        o = list(o) + [0.0] * (4 - len(o))
+        v.append([q[0], q[1], q[2], o[0], o[1], o[2] if o[2] > 0 else o[1], o[3]])
+    h = [max(1e-6, math.sqrt(math.sqrt(sum((v[i + 1][k] - v[i][k]) ** 2 for k in range(6))))) for i in range(m - 1)]
+    slope = []
+    for i in range(m):
+        if i in (0, m - 1):
+            j = 0 if i == 0 else m - 2
+            slope.append([(v[j + 1][k] - v[j][k]) / h[j] for k in range(7)])
+        else:
+            slope.append([((v[i][k] - v[i - 1][k]) / h[i - 1] * h[i] + (v[i + 1][k] - v[i][k]) / h[i] * h[i - 1]) / (h[i - 1] + h[i]) for k in range(7)])
+    way = (0.0, 1.0, 0.0)
+    for i in range(m - 1):
+        d = [v[i + 1][k] - v[i][k] for k in range(3)]
+        l = math.sqrt(sum(x * x for x in d))
+        if l > 1e-9:
+            way = tuple(x / l for x in d)
+            break
+    rows, front, run, last = [], None, 0.0, None
+    for i in range(m - 1):
+        for j in range(steps + (i == m - 2)):
+            u = j / steps
+            a, b, c, e = 2 * u ** 3 - 3 * u * u + 1, (u ** 3 - 2 * u * u + u) * h[i], 3 * u * u - 2 * u ** 3, (u ** 3 - u * u) * h[i]
+            q = [a * v[i][k] + b * slope[i][k] + c * v[i + 1][k] + e * slope[i + 1][k] for k in range(7)]
+            a, b, e = 6 * u * u - 6 * u, (3 * u * u - 4 * u + 1) * h[i], (3 * u * u - 2 * u) * h[i]
+            d = [a * v[i][k] + b * slope[i][k] - a * v[i + 1][k] + e * slope[i + 1][k] for k in range(3)]
+            l = math.sqrt(sum(x * x for x in d))
+            if l > 1e-9:
+                way = tuple(x / l for x in d)
+            if front is None:
+                front = (0.0, 1.0, 0.0) if abs(way[2]) > 0.9 else (0.0, 0.0, 1.0)
+            on = sum(x * y for x, y in zip(front, way))
+            f = [x - y * on for x, y in zip(front, way)]
+            l = math.sqrt(sum(x * x for x in f))
+            if l > 1e-6:
+                front = tuple(x / l for x in f)
+            if last:
+                run += math.sqrt(sum((x - y) ** 2 for x, y in zip(q[:3], last)))
+            last = q[:3]
+            across = (way[1] * front[2] - way[2] * front[1], way[2] * front[0] - way[0] * front[2], way[0] * front[1] - way[1] * front[0])
+            rows.append([tuple(q[:3]), across, front, max(0.0004, q[3]), max(0.0004, q[4]), max(0.0004, q[5]), max(0.0, min(0.95, q[6])), run, way, i * steps + j])
+    twist = math.radians(p.get("twist", 0))
+    if twist and run > 0:
+        for w in rows:
+            c, e = math.cos(twist * w[7] / run), math.sin(twist * w[7] / run)
+            w[1], w[2] = tuple(x * c + y * e for x, y in zip(w[1], w[2])), tuple(y * c - x * e for x, y in zip(w[1], w[2]))
+    wide, folds = max(max(o[3], o[4], o[5]) for o in v), max(0, rounded(p.get("folds", 0)))
+    n = max(4, min(64, rounded(p["around"]))) if "around" in p else max(8, min(32, math.ceil(70 * math.sqrt(max(wide, 0)) - 1e-9)))
+    if level == 2:
+        n = max(4, n >> 2)
+    elif folds:
+        each = folds * (4 if level == 0 else 2)
+        n = each * max(1, math.ceil((n if level == 0 else n / 2) / each - 1e-9))
+    elif level == 1:
+        n = max(6, n >> 1)
+    stride = (1, (steps + 1) // 2, steps)[level]
+    return n, [w for w in rows if w[9] % steps % stride == 0]
+
+
+def on_skin(p, row, turn):
+    """The point of a skin's row at `turn` (radians): 0 across, a quarter in front."""
+    c, s = math.cos(turn), math.sin(turn)
+    c, s = 0.0 if abs(c) < 1e-9 else c, 0.0 if abs(s) < 1e-9 else s
+    square, folds, deep = max(0.0, min(1.0, p.get("square", 0))), max(0, rounded(p.get("folds", 0))), 1.0
+    if folds:
+        deep = 1 - row[6] * (0.5 - 0.5 * math.cos(folds * turn))
+    if square > 0:
+        e = 1 - 0.75 * square
+        c, s = math.copysign(math.pow(abs(c), e), c), math.copysign(math.pow(abs(s), e), s)
+    x = row[3] * c * deep
+    z = (row[4] if s >= 0 else row[5]) * s * deep + p.get("cup", 0) * row[3] * c * c
+    return tuple(o + a * x + f * z for o, a, f in zip(row[0], row[1], row[2]))
+
+
 def corners(p):
     """The points a part reaches, in the object's axes: enough for its box."""
     s, at, kind = p["size"], p["at"], p["shape"]
@@ -391,6 +477,9 @@ def corners(p):
     elif kind == "tube":  # a round, square or flat bar along a path
         r = max([p.get("radius", 0)] + [abs(v) for line in (p.get("points", []), flat(p.get("points", []))) for q in line for v in q[:2]])  # an arc may rise beyond its points
         middle, local = at, [(x + dx * r, y + dy * r, z + dz * r) for x, y, z in p["path"] for dx in (-1, 1) for dy in (-1, 1) for dz in (-1, 1)]
+    elif kind == "skin":  # its outer line, without the folds
+        whole = {**p, "folds": 0}
+        middle, local = at, [on_skin(whole, row, a * math.pi / 8) for row in skinned(whole)[1] for a in range(16)]
     elif kind == "sheet" and p.get("flat"):  # a plain panel between four corners: its own thickness counts
         a, b, c, d = p["points"]
         middle, local = at, []
@@ -454,6 +543,9 @@ def triangles(p, level=0):
         ring = len(path) > 3 and all(abs(a - b) < 1e-9 for a, b in zip(path[0], path[-1]))
         n = tube_sides(p, level)
         return 2 * n * (len(path) - 1) + (0 if ring else 2 * (n - 2))
+    if kind == "skin":
+        n, rows = skinned(p, level)
+        return 2 * n * (len(rows) - 1) + n * (2 - len({"bottom", "top"} & set(p.get("hide", []))))
     return ((12, 4, 2) if p.get("flat") else (192, 16, 2))[level] if kind == "sheet" else 2
 
 

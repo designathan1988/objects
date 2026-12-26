@@ -276,7 +276,7 @@ class Mesh::Maker {
   /// they were before they were turned and moved, so that not a decimal changes.
   static bool alike(const Part& a, const Part& b) {
     return a.part == b.part && a.size == b.size && a.round == b.round && a.radius == b.radius && a.bend == b.bend && a.sag == b.sag && a.thick == b.thick && a.sweep == b.sweep && a.oval == b.oval &&
-           a.taper == b.taper && a.bow == b.bow && a.crown == b.crown && a.seam == b.seam && a.points.data() == b.points.data() && a.path.data() == b.path.data() && a.holes.data() == b.holes.data();
+           a.taper == b.taper && a.bow == b.bow && a.crown == b.crown && a.seam == b.seam && a.folds == b.folds && a.square == b.square && a.cup == b.cup && a.steps == b.steps && a.around == b.around && a.twist == b.twist && a.points.data() == b.points.data() && a.path.data() == b.path.data() && a.holes.data() == b.holes.data();
   }
   /// Whether a part is drawn in one piece, all of one material, and has more to it than a plain box or a card.
   static bool one_piece(const Part& p, int level) {
@@ -431,6 +431,7 @@ class Mesh::Maker {
       case Shape::prism: prism(p, level); return true;
       case Shape::lathe: lathe(p, level); return true;
       case Shape::tube: return p.points.empty() ? tube(p, level) : sweep(p, level);
+      case Shape::skin: skin(p, level); return true;
       case Shape::sheet: sheet(p, level); return true;
       case Shape::card: card(p); return true;
     }
@@ -953,6 +954,66 @@ class Mesh::Maker {
       }
     }
   }
+
+  // ---------------------------------------------------------------- skin
+  /// A body through rings: every point looks out along the cross of the two ways over the surface.
+  void skin(const Part& p, int level) {
+    const int n = skinned(p, level, skin_rows_);
+    if (!n) return;
+    const std::size_t N = static_cast<std::size_t>(n), many = skin_rows_.size();
+    const int folds = skin_folds(p);
+    const bool level_grain = p.grain == Grain::x;
+    skin_at_.resize(many * N);
+    double round = 0;
+    for (std::size_t r = 0; r < many; ++r) {
+      const SkinRow& w = skin_rows_[r];
+      round = std::max(round, (w.x + (w.z + w.y) / 2) / 2);
+      for (std::size_t i = 0; i < N; ++i) skin_at_[r * N + i] = on_skin(p, w, static_cast<double>(i) / n * 2 * std::numbers::pi, folds);
+    }
+    open(p.material, many * (N + 1) + 2 * (N + 1), 6 * (many - 1) * N + 6 * N);
+    const Id first = next_;
+    for (std::size_t r = 0; r < many; ++r)
+      for (std::size_t i = 0; i <= N; ++i) {
+        const std::size_t k = i % N;
+        const Vec &a = skin_at_[std::min(many - 1, r + 1) * N + k], &b = skin_at_[(r ? r - 1 : 0) * N + k], &c = skin_at_[r * N + (k + 1) % N], &d = skin_at_[r * N + (k + N - 1) % N];
+        const double s0 = a[0] - b[0], s1 = a[1] - b[1], s2 = a[2] - b[2], t0 = c[0] - d[0], t1 = c[1] - d[1], t2 = c[2] - d[2];
+        Vec out = {s1 * t2 - s2 * t1, s2 * t0 - s0 * t2, s0 * t1 - s1 * t0};
+        const SkinRow& w = skin_rows_[r];
+        if (const double l = length(out[0], out[1], out[2]); l > 1e-14) out = {out[0] / l, out[1] / l, out[2] / l};
+        else {
+          const double t = static_cast<double>(k) / n * 2 * std::numbers::pi, e = std::cos(t), f = std::sin(t);
+          out = {w.a[0] * e + w.f[0] * f, w.a[1] * e + w.f[1] * f, w.a[2] * e + w.f[2] * f};
+        }
+        const double u = w.run, v = static_cast<double>(i) / n * 2 * std::numbers::pi * round;
+        vertex(skin_at_[r * N + k], out, level_grain ? v : u, level_grain ? u : v);
+      }
+    const Id wide = static_cast<Id>(N + 1);
+    for (Id r = 0; r + 1 < many; ++r)
+      for (Id i = 0; i < N; ++i) {
+        const Id k = first + r * wide + i;
+        quad(k, k + wide, k + wide + 1, k + 1);
+      }
+    for (const bool top : {false, true}) {  // round their middle: a line with folds is no plain polygon
+      if (hides(p, static_cast<std::size_t>(top ? Side::top : Side::bottom))) continue;
+      const std::size_t r = top ? many - 1 : 0;
+      const SkinRow& w = skin_rows_[r];
+      const double way = top ? 1 : -1;
+      const Vec look = {w.way[0] * way, w.way[1] * way, w.way[2] * way};
+      const Id c = next_;
+      for (std::size_t i = 0; i < N; ++i) {
+        const double t = static_cast<double>(i) / n * 2 * std::numbers::pi;
+        vertex(skin_at_[r * N + i], look, w.x * std::cos(t), w.z * std::sin(t));
+      }
+      vertex(w.o, look, 0, 0);
+      const Id all = static_cast<Id>(N);
+      for (Id i = 0; i < all; ++i) {
+        if (top) tri(c + all, c + (i + 1) % all, c + i);
+        else tri(c + all, c + i, c + (i + 1) % all);
+      }
+    }
+  }
+  std::vector<SkinRow> skin_rows_;
+  std::vector<Vec> skin_at_;
 
   // ---------------------------------------------------------------- tube
   struct Way { Vec d; double l; };  // a straight of a path: its way and its length
