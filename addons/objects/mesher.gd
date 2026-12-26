@@ -210,8 +210,8 @@ func _join(b: Bucket, positions: PackedVector3Array, normals: PackedVector3Array
 		var u: Vector3 = Vector3.RIGHT
 		var v: Vector3 = Vector3.UP
 		if a.x >= a.y and a.x >= a.z:
-			u = Vector3.BACK if grain == &"z" else Vector3.UP
-			v = Vector3.UP if grain == &"z" else Vector3.BACK
+			u = Vector3.UP if grain == &"y" else Vector3.BACK
+			v = Vector3.BACK if grain == &"y" else Vector3.UP
 		elif a.y >= a.z:
 			u = Vector3.BACK if grain == &"z" else Vector3.RIGHT
 			v = Vector3.RIGHT if grain == &"z" else Vector3.BACK
@@ -327,6 +327,16 @@ func _box(p: ObjectRecipe.Part, near: bool) -> void:
 	_ease_box(h, grain, e, minf(f.rounding, minf(h.x, minf(h.y, h.z)) * 0.98) if e > 0 else 0.0, c.hide, c.faces, f)
 
 
+## The axis u runs along on the face across axis k: the grain; where that comes out of the face, u is level on an upright one (courses of brick go
+## round a pier) and follows the longer side of a flat one.
+static func _on_face(grain: int, k: int, way: float, h: Vector3) -> int:
+	if grain != k:
+		return grain
+	if k != 1:
+		return 2 - k
+	return 0 if h.x > h.z or (h.x == h.z and way < 0.0) else 2
+
+
 func _ease_box(h: Vector3, grain: int, e: int, r: float, hide: PackedStringArray, faces: Dictionary[StringName, StringName], f: ObjectRecipe.Form) -> void:
 	_room(32 + 24 * (e + 1) + 4 * (e + 1) * (e + 2), 14 + 24 * e + 8 * e * e)
 	var i: Vector3 = h - Vector3(r, r, r) # where the flats end
@@ -341,7 +351,7 @@ func _ease_box(h: Vector3, grain: int, e: int, r: float, hide: PackedStringArray
 		var way: float = 1.0 if side & 1 else -1.0
 		var a: int = (k + 1) % 3 if side & 1 else (k + 2) % 3
 		var b: int = (k + 2) % 3 if side & 1 else (k + 1) % 3
-		var u_is_b: bool = grain == b or (grain != a and h[a] < h[b])
+		var u_is_b: bool = _on_face(grain, k, way, h) == b
 		var n: Vector3 = Vector3.ZERO
 		n[k] = way
 		var ea: Vector3 = _axis(a) * i[a]
@@ -363,7 +373,7 @@ func _ease_box(h: Vector3, grain: int, e: int, r: float, hide: PackedStringArray
 	if e > 0:
 		_open(&"")
 		_box_edges(h, i, grain, e, r, up)
-		_box_corners(h, i, grain, e, r, up)
+		_box_corners(i, grain, e, r, up)
 	if f != null and f.labelled():
 		_stick(f, h, h.z)
 
@@ -377,8 +387,8 @@ func _box_edges(h: Vector3, i: Vector3, grain: int, e: int, r: float, up: Vector
 		var ea: Vector3 = _axis(a)
 		var eb: Vector3 = _axis(b)
 		for x: float in [-1.0, 1.0]:
-			# u runs along the edge or round it, as on the face beside it; of two equal sides the face's first one has the grain.
-			var along: bool = grain == k or (grain != b and (h[k] > h[b] or (h[k] == h[b] and x < 0.0)))
+			# u runs along the edge or round it, as on the face beside it.
+			var along: bool = _on_face(grain, a, x, h) == k
 			for y: float in [-1.0, 1.0]:
 				var first: int = _n
 				var turn: float = x * y
@@ -404,9 +414,9 @@ func _box_edges(h: Vector3, i: Vector3, grain: int, e: int, r: float, up: Vector
 						_quad(o, o + 1, o + 3, o + 2)
 
 
-func _box_corners(h: Vector3, i: Vector3, grain: int, e: int, r: float, up: Vector3) -> void:
+func _box_corners(i: Vector3, grain: int, e: int, r: float, up: Vector3) -> void:
 	for x: float in [-1.0, 1.0]:
-		var u_is_y: bool = grain == 1 or (grain != 2 and (h.y > h.z or (h.y == h.z and x > 0.0)))
+		var u_is_y: bool = grain == 1
 		var along: Vector3 = Vector3.UP if u_is_y else Vector3.BACK
 		for y: float in [-1.0, 1.0]:
 			for z: float in [-1.0, 1.0]:

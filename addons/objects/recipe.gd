@@ -1119,6 +1119,10 @@ static func corners(p: Part) -> PackedFloat64Array:
 			var r: float = 0.0 if is_nan(f.radius) else f.radius
 			for q: PackedFloat64Array in f.points:
 				r = maxf(r, maxf(absf(q[0]), absf(q[1])))
+			if not f.points.is_empty(): # an arc may rise beyond its points
+				var line: PackedFloat64Array = flat(f.points)
+				for k: int in range(0, line.size(), 6):
+					r = maxf(r, maxf(absf(line[k]), absf(line[k + 1])))
 			for q: PackedFloat64Array in f.path:
 				for x: float in [-r, r]:
 					for y: float in [-r, r]:

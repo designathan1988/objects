@@ -42,7 +42,6 @@
   {"shape": "box", "size": ["w - 0.2", 0.008, 0.008], "at": [0, "h * 0.32", "-(d - 0.2) / 2 + (d - 0.2) * i / 9"], "count": 10, "hide": ["left", "right"], "material": "metal", "levels": [0, 0], "when": "base == 0"},
   {"shape": "tube", "path": [["-w / 2 + 0.07", "h * 0.32", "-(d - 0.16) / 2"], ["w / 2 - 0.07", "h * 0.32", "-(d - 0.16) / 2"], ["w / 2 - 0.07", "h * 0.32", "(d - 0.16) / 2"], ["-w / 2 + 0.07", "h * 0.32", "(d - 0.16) / 2"], ["-w / 2 + 0.07", "h * 0.32", "-(d - 0.16) / 2"]], "at": [0, 0, 0], "radius": 0.007, "section": "square", "material": "metal", "levels": [0, 1], "when": "base == 0"},
   {"shape": "box", "size": ["w - 0.14", 0.01, "d - 0.16"], "at": [0, "h * 0.32 - 0.005", 0], "material": "metal", "levels": [2, 2], "when": "base == 0"},
-  {"shape": "box", "size": [0.2, 0.035, 0.07], "at": ["w / 2 - 0.13", "h - 0.1", "d / 2 + 0.03"], "round": 0.006, "material": "metal", "levels": [0, 1], "moves": "lift_", "when": "tools_"},
   {"shape": "box", "size": [0.055, 0.02, 0.11], "at": ["w / 2 - 0.16", "h + 0.001", "d / 2 - 0.12"], "round": 0.007, "material": "oak", "levels": [0, 0], "moves": "lift_", "when": "tools_"},
   {"shape": "box", "size": [0.045, 0.014, 0.07], "at": ["w / 2 - 0.16", "h + 0.019", "d / 2 - 0.14"], "material": "graphite", "levels": [0, 0], "moves": "lift_", "when": "tools_"},
   {"shape": "cyl", "size": [0.05, 0.19, 0.05], "at": ["w / 2 - 0.15", "(h + 0.055) - (0.19) / 2", "-d / 2 + 0.12"], "turn": [0, 0, 90], "round": 0.012, "material": "safety_yellow", "levels": [0, 1], "moves": "lift_", "when": "tools_"},

@@ -363,7 +363,7 @@ class Mesh::Maker {
     z += at_[2];
     if (joined_) {  // its texture comes from where it stands, so that its neighbours carry it on
       const double a = std::fabs(nx), b = std::fabs(ny), c = std::fabs(nz);
-      if (a >= b && a >= c) { u = along_ == 2 ? z : y; v = along_ == 2 ? y : z; }
+      if (a >= b && a >= c) { u = along_ == 1 ? y : z; v = along_ == 1 ? z : y; }
       else if (b >= c) { u = along_ == 2 ? z : x; v = along_ == 2 ? x : z; }
       else { u = along_ == 1 ? y : x; v = along_ == 1 ? x : y; }
     }
@@ -460,8 +460,9 @@ class Mesh::Maker {
       const double ny = n[1] - (1 - taper) * (std::fabs(n[0]) * h[0] + std::fabs(n[2]) * h[2]) / s[1], l = length(n[0], ny, n[2]);
       return vertex(at[0] * k, at[1] + h[1], at[2] * k, n[0] / l, ny / l, n[2] / l, u, v);
     };
-    const auto axes = [&](std::size_t f) {  // which way u and v run on a face
-      const std::size_t a = kFaces[f].a, b = kFaces[f].b;
+    const auto axes = [&](std::size_t f) {  // which way u and v run on a face; where the grain comes out of an upright one, u is level: courses of brick go round a pier
+      const std::size_t a = kFaces[f].a, b = kFaces[f].b, k = f / 2;
+      if (grain == static_cast<int>(k) && k != 1) return b == 2 - k ? std::pair(b, a) : std::pair(a, b);
       if (grain == static_cast<int>(b)) return std::pair(b, a);
       if (grain == static_cast<int>(a)) return std::pair(a, b);
       return h[a] >= h[b] ? std::pair(a, b) : std::pair(b, a);

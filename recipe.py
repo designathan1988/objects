@@ -388,7 +388,7 @@ def corners(p):
         sweep = p.get("sweep", 360)
         middle, local = at, [(r * math.cos(math.radians(a * sweep / 16)), y, -r * math.sin(math.radians(a * sweep / 16))) for r, y in flat(p["points"], 0, False) for a in range(17)]
     elif kind == "tube":  # a round, square or flat bar along a path
-        r = max([p.get("radius", 0)] + [abs(v) for q in p.get("points", []) for v in q[:2]])
+        r = max([p.get("radius", 0)] + [abs(v) for line in (p.get("points", []), flat(p.get("points", []))) for q in line for v in q[:2]])  # an arc may rise beyond its points
         middle, local = at, [(x + dx * r, y + dy * r, z + dz * r) for x, y, z in p["path"] for dx in (-1, 1) for dy in (-1, 1) for dz in (-1, 1)]
     elif kind == "sheet" and p.get("flat"):  # a plain panel between four corners: its own thickness counts
         a, b, c, d = p["points"]

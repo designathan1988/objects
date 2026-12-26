@@ -1897,6 +1897,9 @@ Fault reach(const Part& p, std::vector<Lined>& line, Put put) {
     case Shape::tube: {
       double r = p.radius;
       for (const Row& q : p.points) r = most(r, most(std::fabs(q[0]), std::fabs(q[1])));
+      if (!p.points.empty()) flat(p.points, 0, true, line, false);  // an arc may rise beyond its points
+      else line.clear();
+      for (const Lined& q : line) r = most(r, most(std::fabs(q.x), std::fabs(q.y)));
       for (const Vec& q : p.path) for (const double x : both) for (const double y : both) for (const double z : both) local(q[0] + x * r, q[1] + y * r, q[2] + z * r);
       break;
     }

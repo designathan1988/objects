@@ -1,0 +1,159 @@
+{
+ "city.waste": {
+  "dumpster": [
+   [
+    {
+     "w": 1.8,
+     "d": 1.3,
+     "h": 0.8,
+     "load": 0.3
+    },
+    "1,80 m, a menor"
+   ],
+   [
+    {},
+    "2,70 m, como vem"
+   ],
+   [
+    {
+     "w": 3.4,
+     "d": 1.8,
+     "h": 1.4,
+     "lids": true,
+     "what": "empty",
+     "body": "signal_orange"
+    },
+    "3,40 m, com tampas"
+   ],
+   [
+    {
+     "w": 4,
+     "d": 2,
+     "h": 1.5,
+     "kind": "roll",
+     "what": "earth"
+    },
+    "4,00 m, rolo com terra"
+   ],
+   [
+    {
+     "w": 6,
+     "d": 2.4,
+     "h": 1.8,
+     "kind": "roll",
+     "body": "machine_green",
+     "rust": 0.8
+    },
+    "6,00 m, rolo com entulho"
+   ],
+   [
+    {
+     "w": 7,
+     "d": 2.6,
+     "h": 2.7,
+     "kind": "roll",
+     "lids": true,
+     "rust": 0
+    },
+    "7,00 m, rolo alto com tampas"
+   ]
+  ],
+  "recycling_station": [
+   [
+    {
+     "w": 2,
+     "d": 1.4,
+     "h": 2.4
+    },
+    "2,00 m, a menor"
+   ],
+   [
+    {
+     "w": 3,
+     "d": 1.6,
+     "h": 2.5,
+     "form": "wing"
+    },
+    "3,00 m, cobertura em asa"
+   ],
+   [
+    {},
+    "4,60 m, como vem"
+   ],
+   [
+    {
+     "w": 6,
+     "d": 2,
+     "h": 2.8,
+     "form": "wing",
+     "lamps": false
+    },
+    "6,00 m, em asa sem luz"
+   ],
+   [
+    {
+     "w": 7.5,
+     "d": 2.4,
+     "h": 3
+    },
+    "7,50 m"
+   ],
+   [
+    {
+     "w": 9,
+     "d": 3,
+     "h": 3.4
+    },
+    "9,00 m, a maior"
+   ]
+  ],
+  "sorting_line": [
+   [
+    {
+     "w": 6,
+     "d": 2.6,
+     "h": 4,
+     "yp": 1.2
+    },
+    "6,00 m, plataforma baixa"
+   ],
+   [
+    {
+     "w": 7.5,
+     "roof": false
+    },
+    "7,50 m, sem cobertura"
+   ],
+   [
+    {},
+    "9,60 m, como vem"
+   ],
+   [
+    {
+     "w": 11,
+     "d": 3.4,
+     "yp": 2.4,
+     "h": 5
+    },
+    "11,00 m, plataforma alta"
+   ],
+   [
+    {
+     "w": 12.5,
+     "bins": false,
+     "body": "lacquer_blue"
+    },
+    "12,50 m, baias vazias"
+   ],
+   [
+    {
+     "w": 14,
+     "d": 4,
+     "h": 5.4,
+     "yp": 2.6
+    },
+    "14,00 m, a maior"
+   ]
+  ]
+ }
+}

@@ -44,10 +44,10 @@
   {"shape": "box", "size": [0.56, 0.86, "d - 0.42"], "at": ["sd * (w / 2 - 0.4)", "t + 0.02", 0.1], "round": 0.003, "material": "oak_smoked", "levels": [0, 2]},
   {"shape": "box", "size": [0.004, 0.78, 0.0025], "at": ["sd * (w / 2 - 0.682)", "t + 0.05", "-d / 2 + 0.35 + (d - 0.5) * (i + 1) / 4"], "count": 3, "material": "shadow_gap", "levels": [0, 0]},
   {"shape": "box", "size": [0.012, 0.012, 0.22], "at": ["sd * (w / 2 - 0.69)", "t + 0.76", "-d / 2 + 0.35 + (d - 0.5) * (i + 0.5) / 4"], "count": 4, "round": 0.002, "material": "metal", "levels": [0, 0]},
-  {"shape": "box", "size": [0.6, 0.75, 0.75], "at": ["sd * (w / 2 - 0.42)", "t + 0.92", "d / 2 - 0.65"], "joined": true, "material": "brick", "levels": [0, 2]},
+  {"shape": "box", "size": [0.6, 0.75, 0.75], "at": ["sd * (w / 2 - 0.42)", "t + 0.92", "d / 2 - 0.65"], "joined": true, "grain": "x", "material": "brick", "levels": [0, 2]},
   {"shape": "box", "size": [0.03, 0.42, 0.55], "at": ["sd * (w / 2 - 0.725)", "t + 1.02", "d / 2 - 0.65"], "material": "lacquer_black", "levels": [0, 1]},
   {"shape": "box", "size": [0.02, 0.01, 0.56], "at": ["sd * (w / 2 - 0.74)", "t + 1.18", "d / 2 - 0.65"], "material": "steel_brushed", "levels": [0, 0]},
-  {"shape": "box", "size": [0.32, "h - t - t - 1.67", 0.32], "at": ["sd * (w / 2 - 0.34)", "t + 1.67", "d / 2 - 0.65"], "joined": true, "hide": ["top", "bottom"], "material": "brick", "levels": [0, 2]},
+  {"shape": "box", "size": [0.32, "h - t - t - 1.67", 0.32], "at": ["sd * (w / 2 - 0.34)", "t + 1.67", "d / 2 - 0.65"], "joined": true, "grain": "x", "hide": ["top", "bottom"], "material": "brick", "levels": [0, 2]},
   {"shape": "box", "size": [0.34, 0.006, 0.42], "at": ["sd * (w / 2 - 0.42)", "t + 0.918", "-d / 2 + 0.75"], "round": 0.002, "material": "steel_brushed", "levels": [0, 1]},
   {"shape": "tube", "path": [[0, 0, 0], [0, 0.26, 0], ["-sd * 0.16", 0.26, 0], ["-sd * 0.16", 0.2, 0]], "at": ["sd * (w / 2 - 0.2)", "t + 0.92", "-d / 2 + 0.75"], "radius": 0.011, "bend": 0.05, "material": "steel_brushed", "levels": [0, 0]},
   {"shape": "cyl", "size": [0.05, 0.012, 0.05], "at": ["-w / 2 + w * (i + 0.5) / 3", "h - t - 0.012", 0.1], "count": "lit ? 3 : 0", "material": "lamp_strip", "levels": [0, 1]}

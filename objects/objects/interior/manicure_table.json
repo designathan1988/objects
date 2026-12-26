@@ -56,8 +56,9 @@
   {"shape": "box", "size": [0.15, 0.055, 0.004], "at": ["w / 2 - 0.2", "h + 0.012", 0.0655], "material": "graphite", "levels": [0, 1], "when": "tools_"},
   {"shape": "box", "size": [0.13, 0.004, 0.003], "at": ["w / 2 - 0.2", "h + 0.06", 0.0675], "pick": "lit ? 0 : 1", "material": ["led_blue", "graphite"], "levels": [0, 0], "when": "tools_"},
   {"shape": "box", "size": [0.05, 0.006, 0.02], "at": ["w / 2 - 0.2", "h + 0.088", -0.03], "material": "screen_dark", "levels": [0, 0], "when": "tools_"},
-  {"shape": "box", "size": [0.3, 0.012, 0.05], "at": ["0.1", "h + 0.0", "-d / 2 + 0.09"], "round": 0.002, "material": "glass", "levels": [0, 0], "when": "tools_"},
-  {"shape": "box", "size": [0.3, 0.012, 0.05], "at": ["0.1", "h + 0.04", "-d / 2 + 0.05499999999999999"], "round": 0.002, "material": "glass", "levels": [0, 0], "when": "tools_"},
+  {"shape": "box", "size": [0.005, 0.075, 0.09], "at": ["0.1 + (i == 0 ? -1 : 1) * 0.15", "h", "-d / 2 + 0.075"], "count": 2, "material": "glass", "levels": [0, 0], "when": "tools_"},
+  {"shape": "box", "size": [0.294, 0.012, 0.05], "at": ["0.1", "h + 0.0", "-d / 2 + 0.09"], "round": 0.002, "material": "glass", "levels": [0, 0], "when": "tools_"},
+  {"shape": "box", "size": [0.294, 0.012, 0.05], "at": ["0.1", "h + 0.04", "-d / 2 + 0.05499999999999999"], "round": 0.002, "material": "glass", "levels": [0, 0], "when": "tools_"},
   {"shape": "box", "size": [0.022, 0.026, 0.022], "at": ["-0.03 + 0.032 * (i % 9)", "h + 0.012 + 0.04 * floor(i / 9)", "-d / 2 + 0.09 - 0.035 * floor(i / 9)"], "count": 18, "pick": "floor(rand(i * 3) * 6.99)", "material": ["pack_coral", "pack_rose", "safety_red", "pack_navy", "pack_mustard", "pack_teal", "ivory"], "levels": [0, 0], "when": "tools_"},
   {"shape": "box", "size": [0.01, 0.028, 0.01], "at": ["-0.03 + 0.032 * (i % 9)", "h + 0.038 + 0.04 * floor(i / 9)", "-d / 2 + 0.09 - 0.035 * floor(i / 9)"], "count": 18, "material": "plastic_black", "levels": [0, 0], "when": "tools_"}
  ],

@@ -44,9 +44,9 @@
   {"shape": "box", "size": [0.026, 0.02, 0.466], "at": ["(-w / 2 + pitch_ * ((floor(i / 10)) + 0.5)) + 0.037 * (i % 10 - 4.5)", "ylast + last_ - 0.03", 0], "count": "hives * 10", "hide": ["front", "back"], "grain": "z", "material": "wood", "levels": [0, 0]},
   {"shape": "box", "size": [0.36, "last_ - 0.05", 0.44], "at": ["(-w / 2 + pitch_ * ((i) + 0.5))", "ylast + 0.01", 0], "count": "hives", "hide": ["bottom"], "material": "wax_ivory", "levels": [0, 0]},
   {"shape": "box", "let": [{"id": "lv_", "is": "i % tall_"}], "size": [0.12, 0.022, 0.0025], "at": ["(-w / 2 + pitch_ * ((floor(i / tall_)) + 0.5))", "leg + 0.024 + (lv_ == 0 ? 0.15 : 0.095 + 0.145 * lv_ + 0.055)", 0.2548], "count": "hives * tall_", "hide": ["back"], "material": "shadow_gap", "levels": [0, 0]},
-  {"shape": "box", "size": [0.45, 0.075, 0.548], "at": ["(-w / 2 + pitch_ * ((i) + 0.5))", "top_ - 0.03", 0], "count": "hives", "round": 0.004, "hide": ["bottom"], "moves": "lid", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.45, 0.075, 0.548], "at": ["(-w / 2 + pitch_ * ((i) + 0.5))", "top_ - 0.03", 0], "count": "hives", "round": 0.004, "moves": "lid", "material": "metal", "levels": [0, 2]},
   {"shape": "box", "size": [0.458, 0.008, 0.556], "at": ["(-w / 2 + pitch_ * ((i) + 0.5))", "top_ - 0.03", 0], "count": "hives", "round": 0.002, "moves": "lid", "hide": ["top", "bottom"], "material": "metal", "levels": [0, 0]},
-  {"shape": "lathe", "points": [[0.03, 0], [0.085, 0.008], [0.09, 0.035], [0.06, 0.055], [0, 0.058]], "at": ["(-w / 2 + pitch_ * ((i) + 0.5)) + 0.06 * (rand(i) - 0.5)", "top_ + 0.0445", "0.06 * (rand(i + 30) - 0.5)"], "count": "stone_ ? hives : 0", "turn": [0, "360 * rand(i)", 0], "moves": "lid", "material": "rock_grey", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0, 0], [0.085, 0.004], [0.09, 0.035], [0.06, 0.055], [0, 0.058]], "at": ["(-w / 2 + pitch_ * ((i) + 0.5)) + 0.06 * (rand(i) - 0.5)", "top_ + 0.0445", "0.06 * (rand(i + 30) - 0.5)"], "count": "stone_ ? hives : 0", "turn": [0, "360 * rand(i)", 0], "moves": "lid", "material": "rock_grey", "levels": [0, 1]},
   {"shape": "box", "size": [0.09, 0.05, 0.002], "at": ["(-w / 2 + pitch_ * ((i) + 0.5))", "leg + 0.21", 0.2552], "count": "hives", "material": "sign_yellow", "levels": [0, 0]}
  ],
  "moving": [

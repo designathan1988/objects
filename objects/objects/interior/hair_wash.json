@@ -53,7 +53,7 @@
   {"shape": "puff", "size": ["pw - 0.2", 0.09, 0.3], "at": ["(-w / 2 + pw * (i + 0.5))", 0.235, "zs + 0.3"], "round": "min(0.045, min(0.09, 0.3) * 0.42)", "crown": 0.01, "seam": 0.004, "count": "np_", "turn": [62, 0, 0], "material": "cloth", "levels": [0, 1], "moves": "legs"}
  ],
  "moving": [
-  {"id": "bowl", "name": {"pt": "Bascular a cuba", "en": "Tilt the bowl"}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, 0.71, "zc - 0.02"], "open": 14, "seconds": 1},
+  {"id": "bowl", "name": {"pt": "Bascular a cuba", "en": "Tilt the bowl"}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, 0.71, "zc - 0.02"], "open": -9, "seconds": 1},
   {"id": "legs", "name": {"pt": "Apoio de pernas", "en": "Leg rest"}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, 0.33, "zs + 0.25"], "open": -55, "seconds": 1.4, "say": {"pt": ["Levantar", "Baixar"], "en": ["Raise", "Lower"]}}
  ],
  "anchors": [

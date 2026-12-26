@@ -20,7 +20,7 @@ let to = null, m = null, ax = 0, ay = 0, az = 0, ou = 0, ov = 0;
 function vertex(x, y, z, nx, ny, nz, u, v) {
   const at = to.vertices++, p = at * 3, q = at * 2;
   if (m) { const X = x, Y = y, Z = z, a = nx, b = ny, c = nz; x = m[0] * X + m[1] * Y + m[2] * Z; y = m[3] * X + m[4] * Y + m[5] * Z; z = m[6] * X + m[7] * Y + m[8] * Z; nx = m[0] * a + m[1] * b + m[2] * c; ny = m[3] * a + m[4] * b + m[5] * c; nz = m[6] * a + m[7] * b + m[8] * c }
-  to.position[p] = x + ax; to.position[p + 1] = y + ay; to.position[p + 2] = z + az; to.normal[p] = nx; to.normal[p + 1] = ny; to.normal[p + 2] = nz; if (joined) { const X = x + ax, Y = y + ay, Z = z + az, a = Math.abs(nx), b = Math.abs(ny), c = Math.abs(nz); if (a >= b && a >= c) { u = along === 2 ? Z : Y; v = along === 2 ? Y : Z } else if (b >= c) { u = along === 2 ? Z : X; v = along === 2 ? X : Z } else { u = along === 1 ? Y : X; v = along === 1 ? X : Y } }
+  to.position[p] = x + ax; to.position[p + 1] = y + ay; to.position[p + 2] = z + az; to.normal[p] = nx; to.normal[p + 1] = ny; to.normal[p + 2] = nz; if (joined) { const X = x + ax, Y = y + ay, Z = z + az, a = Math.abs(nx), b = Math.abs(ny), c = Math.abs(nz); if (a >= b && a >= c) { u = along === 1 ? Y : Z; v = along === 1 ? Z : Y } else if (b >= c) { u = along === 2 ? Z : X; v = along === 2 ? X : Z } else { u = along === 1 ? Y : X; v = along === 1 ? X : Y } }
   to.uv[q] = u + ou; to.uv[q + 1] = v + ov; return at;
 }
 function tri(a, b, c) { to.index[to.indices++] = a; to.index[to.indices++] = b; to.index[to.indices++] = c }
@@ -43,7 +43,7 @@ function box(p, near, open) {
     if (taper !== 1) { const k = taper + (1 - taper) * (y / s[1] + 0.5); x *= k; z *= k; ny -= (1 - taper) * (Math.abs(nx) * h[0] + Math.abs(nz) * h[2]) / s[1]; const l = Math.hypot(nx, ny, nz); nx /= l; ny /= l; nz /= l }
     return vertex(x, y + h[1], z, nx, ny, nz, u, v);
   };
-  const axes = f => { const [k, , a, b] = FACES[f]; return grain === b ? [b, a] : grain === a ? [a, b] : h[a] >= h[b] ? [a, b] : [b, a] }; // which way u and v run on a face
+  const axes = f => { const [k, , a, b] = FACES[f]; return (grain === k && k !== 1 ? b === 2 - k : grain === b || grain !== a && h[a] < h[b]) ? [b, a] : [a, b] }; // which way u and v run on a face; where the grain comes out of an upright one, u is level: courses of brick go round a pier
   for (let f = 0; f < 6; f++) {
     const [k, way, a, b] = FACES[f], name = NAMES[f]; if (hidden.includes(name)) continue;
     open(p.faces?.[name] ?? p.material); const [gu, gv] = axes(f), c = to.vertices;

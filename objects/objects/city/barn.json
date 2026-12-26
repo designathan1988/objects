@@ -15,7 +15,7 @@
   {"id": "loft", "name": {"pt": "Porta do palheiro", "en": "Hayloft door"}, "type": "switch", "default": true},
   {"id": "cupola", "name": {"pt": "Lanternim com seta de vento", "en": "Cupola with wind vane"}, "type": "switch", "default": true},
   {"id": "inside", "name": {"pt": "Baias e fardos dentro", "en": "Stalls and bales inside"}, "type": "switch", "default": true},
-  {"id": "body", "name": {"pt": "Paredes", "en": "Walls"}, "type": "material", "kinds": ["wood", "paint", "masonry", "wall", "sheet"], "default": "painted_red"},
+  {"id": "body", "name": {"pt": "Paredes", "en": "Walls"}, "type": "material", "kinds": ["wood", "paint", "sheet"], "default": "painted_red"},
   {"id": "trim", "name": {"pt": "Molduras e portas", "en": "Trim and doors"}, "type": "material", "kinds": ["wood", "paint", "metal"], "default": "painted_white"},
   {"id": "tile", "name": {"pt": "Telhado", "en": "Roof"}, "type": "material", "kinds": ["roofing", "sheet", "metal"], "default": "sheet_graphite"}
  ],

@@ -32,6 +32,7 @@
   {"id": "rd_", "is": "clamp(deep * 0.16, 0.15, 0.4)"},
   {"id": "yd_", "is": "-deep * 0.42"},
   {"id": "bd_", "is": "lerp(bo_, bf_, 0.42)"},
+  {"id": "zt_", "is": "lerp(bo_, bf_, 0.42 + rd_ * 0.8 / deep) - 0.12"},
   {"id": "np", "is": "clamp(round(l / 3.2), 2, 14)"},
   {"id": "hh", "is": "h + (cross ? 0.3 : 0.16)"}
  ],
@@ -52,7 +53,7 @@
   {"shape": "box", "size": [0.22, 0.26, "2 * bo_ + 0.02"], "at": ["-l / 2 + l * (i + 0.5) / nj", -0.2, 0], "count": "form == 1 ? nj : 0", "when": "!cross || abs(-l / 2 + l * (i + 0.5) / nj) > 1.1", "round": 0.012, "material": "conc", "levels": [0, 2]},
   {"shape": "cyl", "size": ["rd_", 0.5, "rd_"], "at": ["-l / 2 + l * (floor(i / 2) + 0.5 + 0.22 * (i % 2)) / ng", "(yd_) + (-(0.5) / 2)", "(i % 2 * 2 - 1) * (bd_ + 0.12)"], "turn": [90, 0, 0], "count": "2 * ng", "material": "conc", "levels": [0, 1]},
   {"shape": "cyl", "size": ["rd_ * 0.8", 0.012, "rd_ * 0.8"], "at": ["-l / 2 + l * (floor(i / 2) + 0.5 + 0.22 * (i % 2)) / ng", "(yd_) + (-(0.012) / 2)", "(i % 2 * 2 - 1) * (bd_ - 0.133)"], "turn": [90, 0, 0], "count": "2 * ng", "material": "well", "levels": [0, 1]},
-  {"shape": "sheet", "size": [0.01], "points": [["-rd_ * 0.35", "yd_ - rd_ * 0.8", "bd_ - 0.14"], ["rd_ * 0.35", "yd_ - rd_ * 0.8", "bd_ - 0.14"], ["rd_ * 0.5", "yw + 0.02", "min(bd_ - 0.15, bw_ - 0.02)"], ["-rd_ * 0.5", "yw + 0.02", "min(bd_ - 0.15, bw_ - 0.02)"]], "at": ["-l / 2 + l * (0.5 + 0.22) / ng", 0, 0], "flat": true, "when": "yd_ - rd_ > yw + 0.06", "material": "water_foam", "levels": [0, 1]},
+  {"shape": "sheet", "size": [0.01], "points": [["-rd_ * 0.35", "yd_ - rd_ * 0.8", "zt_"], ["rd_ * 0.35", "yd_ - rd_ * 0.8", "zt_"], ["rd_ * 0.5", "yw + 0.02", "bw_ - 0.05"], ["-rd_ * 0.5", "yw + 0.02", "bw_ - 0.05"]], "at": ["-l / 2 + l * (0.5 + 0.22) / ng", 0, 0], "flat": true, "when": "yd_ - rd_ > yw + 0.06", "material": "water_foam", "levels": [0, 1]},
   {"shape": "box", "size": [0.04, "1.09 + 0", 0.04], "at": ["lerp(-l / 2 + 0.05, cross ? -0.75 : -0.02, i / (np))", "(0.14) + (-(0))", "lerp(1 * (d / 2 - ck + 0.1), 1 * (d / 2 - ck + 0.1), i / (np))"], "count": "(np) + 1", "hide": ["top", "bottom"], "material": "guard", "levels": [0, 1]},
   {"shape": "tube", "path": [["-l / 2 + 0.05", "(0.14) + (1.1)", "1 * (d / 2 - ck + 0.1)"], ["cross ? -0.75 : -0.02", "(0.14) + (1.1)", "1 * (d / 2 - ck + 0.1)"]], "at": [0, 0, 0], "radius": 0.022, "material": "guard", "levels": [0, 2]},
   {"shape": "tube", "path": [["-l / 2 + 0.05", "(0.14) + (0.65)", "1 * (d / 2 - ck + 0.1)"], ["cross ? -0.75 : -0.02", "(0.14) + (0.65)", "1 * (d / 2 - ck + 0.1)"]], "at": [0, 0, 0], "radius": 0.015, "section": "square", "material": "guard", "levels": [0, 2]},
