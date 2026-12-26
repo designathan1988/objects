@@ -93,7 +93,7 @@ Siga à risca. É o que faz tudo encaixar sem adaptação.
 
 **Formas.** `box`, `cyl`, `ball` e `puff` (almofada) o jogo já desenha. As novas são `prism` (contorno com profundidade), `lathe` (torneado), `tube` (barra ou cano por um caminho, com dobras), `sheet` (superfície curva: tecido, toldo, cuba) e `card` (folha com imagem). O significado de cada medida está em `recipe.py`. Precisa de outra forma? Acrescente no interpretador, no conferidor e na documentação, e me avise.
 
-**Níveis de distância.** Cada peça diz em `levels` de qual nível até qual aparece: 0 perto (até 12 m), 1 médio (até 40 m), 2 longe. Essas distâncias valem para objetos de até 3 m; um objeto maior mantém cada nível tantas vezes mais longe quanto é maior (30 m: 120 m e 400 m), porque ocupa mais da tela (`ObjectLibrary.level_at`). Assim, cem livros viram um bloco de longe. Os limites de triângulos estão em `rules.json`. Quina arredondada só no nível 0.
+**Níveis de distância.** Cada peça diz em `levels` de qual nível até qual aparece: 0 perto (até 12 m), 1 médio (até 40 m), 2 longe. Assim, cem livros viram um bloco de longe. Os limites de triângulos estão em `rules.json`. Quina arredondada só no nível 0.
 
 **Materiais**, em `materials.json`: `name`, `finish` (um dos 28 acabamentos do jogo), `rgb`, `tile_m`, `rough`, `metal` e `maps` (cor, relevo com Y para cima, e oclusão, aspereza e metal juntos). As texturas são uma vez só para todos os objetos, em até 1024 × 1024. A cor muda sem trocar textura.
 

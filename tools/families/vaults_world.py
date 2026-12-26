@@ -71,7 +71,7 @@ def sheets(levels, shares, across, sides, half=("wx", "wz"), **k):
 
 
 BELOW, ABOVE = ("back", None, ""), ("front", "mortar_rough", " + tw - 0.02")
-FEW, MORE = (-1, -0.72, 0, 0.72, 1), tuple(num_ * way for way, many in ((-1, (1, 0.86603, 0.5)), (1, (0, 0.5, 0.86603, 1))) for num_ in many)
+FEW, MORE = (-1, -0.70711, 0, 0.70711, 1), tuple(num_ * way for way, many in ((-1, (1, 0.86603, 0.5)), (1, (0, 0.5, 0.86603, 1))) for num_ in many)
 
 
 def spot(along, g, l):
@@ -100,7 +100,7 @@ def comb(along, m, levels, width, stones, **k):
     """The stones of the second kind of a whole arch in one part, every other one of `stones`, joined by a hair along its back: for halls with very many arches, and from farther off."""
     h, a, b, turn = GRID[along]
     p = lambda j, q: [f"({h} {q}) * {num(cos(180 * j / stones))}", f"(ri {q}) * {num(sin(180 * j / stones))}"]
-    pts = [p(j * stones / 8, "+ 0.1") for j in range(9)] + [p(j, "- ad - 0.003" if s % 2 else "+ 0.02") for s in range(stones - 1, -1, -1) for j in (s + 1, s)]
+    pts = [p(j * stones / 10, "+ 0.065") for j in range(11)] + [p(j, "- ad - 0.003" if s % 2 else "+ 0") for s in range(stones - 1, -1, -1) for j in (s + 1, s)]
     return prism(f"{width} + 0.005", pts, spot(along, "g", "l"), m, levels, let=dict(g=f"i % {a}", l=f"floor(i / {a})"), turn=[0, turn, 0], **k)
 
 
@@ -198,12 +198,12 @@ vault_groin = recipe("vault_groin", "Groin vault", M + "crypts and aisles with b
      # farther off: the same points with straight pieces between them, seen from below; larger sheets from above, and for both beyond
      [[web([1, 1], s, steps=1) for s in ("plaster", "stones")], sheets([1, 1], (1, 0.8, 0.45, 0), MORE, [ABOVE]), sheets(FAR, (1, 0.62, 0), FEW, [ABOVE], ("hx", "hz"), flat=True),
       on("nx * nz < 11", sheets(FAR, (1, 0.62, 0), FEW, [BELOW], ("hx", "hz"), flat=True)), on("nx * nz > 10", sheets(FAR, (1, 0), FEW, [BELOW], ("hx", "hz"), flat=True))],
-     on(ARCHES, [[arch(a, lv, "as_ - 0.02", "0.03", "(ad - 0.012)", "stone", st, o, when=c.replace("LAST", dict(x="nz", z="nx")[a]) if c else None) for a in "xz"
-          for lv, st, o, c in ((MID, 10, 1 / cos(9), "!many"), (MID, 8, 1, "many"), (FAR, 3, 1, "l == 0 || l == LAST"))],
+     on(ARCHES, [[arch(a, lv, "as_ - 0.02", "0.03" if lv != FAR else "(off + 0.1)", "(ad - 0.012)", "stone", st, o, when=c.replace("LAST", dict(x="nz", z="nx")[a]) if c else None) for a in "xz"
+          for lv, st, o, c in ((MID, 10, 1 / cos(9), "!many"), (MID, 8, 1, "many"), (FAR, 4, 1, "l == 0 || l == LAST"))],
          [voussoirs(a, ["stone", "second"], NEAR, "as_", pick="arches == 1 ? s % 2 : 0", count=f"many ? 0 : {c}", round=0.01) for a, c in (("x", "nx * (nz + 1) * sx_"), ("z", "nz * (nx + 1) * sz_"))],
          [comb(a, "second", lv, "as_", n_, count=f"{c} ? {q} : 0") for a, q in (("x", "nx * (nz + 1)"), ("z", "nz * (nx + 1)")) for lv, n_, c in ((NEAR, 17, "arches == 1 && many"), ([1, 1], 11, "arches == 1"))]]),
      # outside, the wall between two arches
-     [[spandrel("wx", "nx", 0, ["-gx + px * k", "spring", "(i % 2 == 0 ? 1 : -1) * (gz - thin)"], 0.03, lv, an), spandrel("wz", "nz", 90, ["(i % 2 == 0 ? 1 : -1) * (gx - thin)", "spring", "gz - pz * k"], 0.038, lv, an)] for lv, an in ((MID, (52, 44, 36, 28, 20)), (FAR, (50,)))],
+     [[spandrel("wx", "nx", 0, ["-gx + px * k", "spring", "(i % 2 == 0 ? 1 : -1) * (gz - thin)"], 0.03, lv, an), spandrel("wz", "nz", 90, ["(i % 2 == 0 ? 1 : -1) * (gx - thin)", "spring", "gz - pz * k"], 0.038, lv, an)] for lv, an in ((MID, (52, 44, 36, 28, 20)), (FAR, (45,)))],
      # where no arch is, the webs grow out of one block over each support
      box("0.96 * aw", "0.55 * ri", "0.96 * aw", ["-gx + px * (i % (nx + 1))", "spring", "-gz + pz * floor(i / (nx + 1))"], "stone", ALL, count="(nx + 1) * (nz + 1)", round=0.01, when="arches == 2"),
      # seen from above: rubble and mortar fill the pockets level with the wall strips, and the outer arches are covered up to the backs of the webs
@@ -434,15 +434,16 @@ vault_rib = recipe("vault_rib", "Rib vault", M + "naves of 6 to 15 m between the
 
 # ------------------------------------------------------------------ hyperbolic paraboloids of thin concrete: a flower of lobes, umbrellas on columns, a saddle on two points
 # The flower, in each lobe (r along its axis, s across it): y = y0 + a r^2 - b s^2. With s = c r tan(half) that is y0 + q(c) r^2, and the free edge lies in a plane that leans
-# out, r = r0 + m y, which gives r(c) in one step. Towards the valleys c^2 is bent to c^2 (2 - c^2), which is level there: one lobe goes over into the next without a fold.
+# out, r = r0 + m y, which gives r(c) in one step. c^2 is bent to 1 - (1 - c^2)^1.35, which is level in
+# the valleys: one lobe goes over into the next without a fold.
 # The glass stands under it and takes its height from the same surface.
 FLOWER, UMBRELLA, SADDLE, GLAZED = "form == 0", "form == 1", "form == 2", "form == 0 && glazed"
 ROUND = (-1.05, -0.74, -0.42, -0.17, 0, 0.17, 0.42, 0.74, 1.05)  # a lobe goes a hand beyond its valleys: there it lies in its neighbour, and no seam shows
-steep = lambda c: f"(fa - {num(c * c * (2 - c * c))} * fb)" if c else "fa"
+steep = lambda c: f"(fa - {num(1 - max(0, 1 - c * c) ** 1.35)} * fb)" if c else "fa"
 reach = lambda c: f"reach{ROUND.index(abs(c)) - 4}"
 # the glass: `t` from -1 to 1 along its line, which begins and ends in the valleys where the shell is a hand high, and bulges a little outwards between them
 glass_r = lambda t: f"(re + bu * (1 - {t} * {t}))"
-under_shell = lambda r, s_: f"y0 + fa * {r} * {r} - fk * {s_} * {s_} * (2 - {s_} * {s_} / ({r} * {r} * ft * ft))"
+under_shell = lambda r, s_: f"y0 + {r} * {r} * (fa - fb * (1 - pow(1 - {s_} * {s_} / ({r} * {r} * ft * ft), 1.35)))"
 over_glass = lambda t: under_shell(glass_r(t), f"(sw * {t})")
 glass_at = lambda t, o="o": (f"sw * {t} * cos({o}) + {glass_r(t)} * sin({o})", f"{glass_r(t)} * cos({o}) - sw * {t} * sin({o})")
 
@@ -513,13 +514,13 @@ def saddle():
 shell_hypar = recipe("shell_hypar", "Hyperbolic paraboloid shell", M + "flowers of eight lobes of 20 to 45 m across and 6 to 13 m high in concrete of 4 to 12 cm; umbrellas of 6 to 14 m a side on one column of 4 to 8 m; saddles of 10 to 30 m on two points",
     ["w", "h", "form == 0 ? w : d"],
     [choice("form", "Forma", "Form", "flower", ("flower", "Flor de lóbulos", "Flower of lobes"), ("umbrella", "Guarda-chuvas", "Umbrellas"), ("saddle", "Sela sobre dois pontos", "Saddle on two points")),
-     length("w", "Largura", "Width", 20, 7, 48, "x"), length("d", "Comprimento", "Length", 16, 6, 48, "z", when="form > 0"), length("h", "Altura", "Height", 8.6, 3.6, 18, "y"), count("lobes", "Lóbulos", "Lobes", 8, 4, 12, FLOWER), angle("lean", "Quanto as bordas se inclinam para fora", "How far the edges lean out", 20, 0, 40, FLOWER),
+     length("w", "Largura", "Width", 20, 7, 48, "x"), length("d", "Comprimento", "Length", 16, 6, 48, "z", when="form > 0"), length("h", "Altura", "Height", 8, 3.6, 18, "y"), count("lobes", "Lóbulos", "Lobes", 8, 4, 12, FLOWER), angle("lean", "Quanto as bordas se inclinam para fora", "How far the edges lean out", 20, 0, 40, FLOWER),
      ratio("waist", "Altura do meio", "Height of the middle", 0.45, 0.3, 0.8, "form < 2"), length("module", "Lado de cada guarda-chuva", "Side of each umbrella", 8, 5, 16, step=0.1, when=UMBRELLA), length("thick", "Espessura da casca", "Thickness of the shell", 0.12, 0.06, 0.25),
      switch("glazed", "Vidro sob os lóbulos", "Glass under the lobes", True, FLOWER), count("doors", "Portas", "Doors", 2, 0, 12, GLAZED), stuff("concrete", "Concreto por cima", "Concrete above", "concrete_white_smooth", "stone wall plaster"), stuff("under", "Concreto por baixo", "Concrete below", "concrete_boarded_white", "stone wall plaster"), stuff("glass", "Vidro", "Glass", "glass_deep", "glass", GLAZED), stuff("frame", "Caixilhos", "Frames", "graphite", "metal paint", GLAZED)],
     [on(FLOWER, flower()), on(GLAZED, glass_front()), on(UMBRELLA, umbrellas()), on(SADDLE, saddle())],
     dict(ht="h - thick", half="180 / lobes", ft="tan(half)", fm="min(tan(lean), 0.36 * w / 2 * cos(half) / ht)",
          rt="min(w / 2 - 0.02, (w / 2 - 0.05) * cos(half) * 0.96 + fm * ht)", r0="rt - fm * ht",  # the tips or the feet, whichever stand farther out, fill the width
-         y0="waist * ht", sk="0.04 * ht + 0.25", rf="r0 - fm * sk", fa="(ht - y0) / (rt * rt)", fb="fa + (y0 + sk) / (rf * rf)", fk="fb / (ft * ft)", fc="r0 + fm * y0",
+         y0="waist * ht", sk="0.04 * ht + 0.25", rf="r0 - fm * sk", fa="(ht - y0) / (rt * rt)", fb="fa + (y0 + sk) / (rf * rf)", fc="r0 + fm * y0",
          **{f"reach{k}": f"2 * fc / (1 + sqrt(1 - 4 * fm * {steep(c)} * fc))" for k, c in enumerate(ROUND[4:])}, ff="rf / cos(half)",
          re="rf * sqrt((y0 - 0.06) / (y0 + sk))", sw="re * ft", bu="min(re * (1 / cos(half) - 1), 0.4 * (rt - re))", np="2 * max(1, floor(sw / 1.25 + 0.2)) + 1", ym="y0 + fa * (re + bu) * (re + bu)",
          dn="glazed ? min(doors, lobes) : 0", dh="min(2.3, 0.72 * ym)", rows_="max(dh + 0.085, ym / 5)", nl="1 + min(min(4, floor(500 / (np * lobes)) - 1), floor((ym - 0.25) / rows_))", rd="re + bu * (1 - 1 / (np * np))", dw="min(1.8, 2 * sw / np - 0.2)",

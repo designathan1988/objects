@@ -9,31 +9,27 @@ turned_ = lambda line, m, lv=NEAR, n=12, x=0.0, z=0.0, **k: skin([[x, R4(y), z] 
 along_ = lambda path, rings, m, lv=NEAR, n=8, steps_=1, **k: skin([[R4(c) for c in q] for q in path], [[R4(c) for c in q] for q in rings], [0, 0, 0], m, lv, around=n, steps=steps_, **k)
 
 # ------------------------------------------------------------------ the family of the violins: ribs, two arched plates, neck, scroll
-# half an outline in lengths of the body, from the foot to the neck: three curves that meet in the two corners of the waist
-ROUND_ = [[(0, 0), (0.11, 0.004), (0.2, 0.035), (0.265, 0.1), (0.291, 0.19), (0.283, 0.27), (0.262, 0.33), (0.268, 0.352)], [(0.268, 0.352), (0.205, 0.385), (0.165, 0.44), (0.158, 0.5), (0.172, 0.555), (0.222, 0.6)], [(0.222, 0.6), (0.216, 0.63), (0.226, 0.71), (0.225, 0.8), (0.195, 0.895), (0.13, 0.96), (0.06, 0.988), (0.03, 1.0)]]
-SLOPED = [[(0, 0), (0.12, 0.004), (0.215, 0.035), (0.28, 0.1), (0.304, 0.19), (0.294, 0.27), (0.27, 0.325), (0.276, 0.345)], [(0.276, 0.345), (0.22, 0.375), (0.182, 0.43), (0.174, 0.49), (0.188, 0.545), (0.236, 0.59)], [(0.236, 0.59), (0.23, 0.62), (0.233, 0.69), (0.215, 0.775), (0.165, 0.855), (0.1, 0.92), (0.055, 0.965), (0.036, 1.0)]]
+def round_ribs(curves, L, deep, fine, m):
+    """The ribs as one band round the outline; the two corners of the waist stay sharp, because the band begins anew there."""
+    line = []
+    for c in curves:
+        line += [(x * L * 0.985, L * (0.004 + 0.992 * y)) for x, y in spline(c, fine)]
+    loop = line + [(-x, y) for x, y in line[::-1]]
+    loop += [loop[0]]
+    return shell(len(loop), [[R4(x), R4(y), R4(s * deep / 2)] for s in (-1, 1) for x, y in loop], 0.004, [0, 0, 0], m, NEAR, steps=1, hide=["back", "top", "bottom"])
 
 
-def half_width(curves, y):
-    pts = [q for c in curves for q in spline(c, 6)]
-    for a, b in zip(pts, pts[1:]):
-        if a[1] <= y <= b[1] and b[1] > a[1]:
-            return a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1])
-    return pts[-1][0] if y > 0.5 else 0.05
-
-
-def fiddle(L, deep, neck, curves, arch, wood="varnish_", face="varnish_top", fine=2):
-    """A bass or a cello: body L long and `deep` thick at its ribs, a neck of `neck` from the body to the nut."""
-    right = [q for n, c in enumerate(curves) for q in spline(c, fine)[(1 if n else 0):]]
-    line = [[R4(x * L), R4(y * L)] for x, y in right]
-    ribs = acw_(line + [[-x, y] for x, y in line[::-1] if x > 1e-6])
-    ys = (0.004, 0.03, 0.075, 0.15, 0.24, 0.32, 0.349, 0.39, 0.46, 0.53, 0.597, 0.64, 0.73, 0.82, 0.89, 0.945, 0.995)
-    us = (-1, -0.7, -0.34, 0, 0.34, 0.7, 1)
+def fiddle(L, deep, neck, curves, arch, kind, fine=2, rows=1):
+    """A bass or a cello: body L long and `deep` thick at its ribs, a neck of `neck` from the body to the nut. `kind`: whose varnish; `fine`: points on each stretch of its outline."""
+    wood, back, face = "varnish_", f"{kind}_back", f"{kind}_belly"
+    ys = sorted({round(y, 4) for c in curves for _, y in spline(c, rows)})
+    ys[0], ys[-1] = 0.0015, 0.9985
+    us = (-1, -0.86, -0.45, 0, 0.45, 0.86, 1)
     swell = lambda y, u: arch * max(0, math.sin(math.pi * min(1, max(0, y)))) ** 0.45 * (1 - abs(u) ** 2.4)
-    plate = lambda s: [[R4(s * u * half_width(curves, y) * L * 1.03), R4(L * (-0.004 + 1.008 * y)), R4(s * (deep / 2 + 0.004 + swell(y, u)))] for y in ys for u in us]
+    plate = lambda s: [[R4(s * u * half_width(curves, y) * L), R4(L * y), R4(s * (deep / 2 + 0.004 + swell(y, u)))] for y in ys for u in us]
     N, zt, k = L + neck, deep / 2 + arch, L / 0.755  # the nut; the top of the arch; how much larger than a cello
     bridge_y = 0.425 * L
-    out = [prism(deep, ribs, [0, 0, 0], wood, NEAR), shell(7, plate(1), 0.006, [0, 0, 0], face, NEAR, steps=1, hide=["back"]), shell(7, plate(-1), 0.006, [0, 0, 0], wood, NEAR, steps=1, hide=["back"]),
+    out = [round_ribs(curves, L, deep, fine, wood), *[shell(7, plate(s), 0.006, [0, 0, 0], m, NEAR, steps=1, grain="z", hide=["back"]) for s, m in ((1, face), (-1, back))],
            along_([(0, L - 0.05 * k, deep * 0.1), (0, L + 0.012 * k, deep * 0.28), (0, L + 0.06 * k, deep / 2 - 0.005 * k), (0, N, deep / 2 + 0.004 * k)], [[0.03 * k, 0.03 * k, 0.045 * k], [0.025 * k, 0.03 * k, 0.04 * k], [0.017 * k, 0.012 * k, 0.018 * k], [0.0155 * k, 0.011 * k, 0.014 * k]], wood),
            along_([(0, 0.6 * L, zt + 0.074 * k), (0, N, deep / 2 + 0.02 * k)], [[0.031 * k, 0.009 * k], [0.017 * k, 0.008 * k]], "ebony_", square=0.6),
            along_([(0, 0.05 * L, zt - arch * 0.5 + 0.012 * k), (0, 0.13 * L, zt + 0.02 * k), (0, 0.33 * L, zt + 0.05 * k)], [[0.014 * k, 0.006 * k], [0.022 * k, 0.009 * k], [0.032 * k, 0.01 * k]], "ebony_"),
@@ -58,14 +54,14 @@ def fiddle(L, deep, neck, curves, arch, wood="varnish_", face="varnish_top", fin
     out.append(rod(R4(0.006 * k ** 0.5), [[0, R4(-0.11 * k ** 0.5), 0], [0, 0.01, 0]], "steel_brushed", lv=NEAR))
     half = [(half_width(curves, y), y) for y in (0.012, 0.075, 0.19, 0.345, 0.5, 0.62, 0.76, 0.9)] + [(0.04, 1.0)]
     seen = acw_([(R4(s * x * L), R4(y * L)) for s, side in ((1, half), (-1, half[::-1])) for x, y in side])
-    out += [prism(R4(deep + 0.02), seen, [0, 0, 0], wood, MIDONLY), prism(0.012, seen, [0, 0, R4(deep / 2 + 0.012)], face, MIDONLY)]
+    out += [prism(R4(deep + 0.02), seen, [0, 0, 0], "varnish_back", MIDONLY), prism(0.012, seen, [0, 0, R4(deep / 2 + 0.012)], "varnish_top", MIDONLY)]
     out.append(rod(R4(0.02 * k), [[0, R4(L * 0.98), 0], [0, R4(N + 0.18 * k), R4(deep / 2)]], "ebony_", lv=MIDONLY))
     return out
 
 
 BASS_L, BASS_D, CELLO_L, CELLO_D = 1.12, 0.2, 0.755, 0.118
-bass_ = fiddle(BASS_L, BASS_D, 0.44, SLOPED, 0.03, fine=3)
-cello_ = fiddle(CELLO_L, CELLO_D, 0.28, ROUND_, 0.024, wood="varnish_red")
+bass_ = fiddle(BASS_L, BASS_D, 0.44, BASS_LINE, 0.03, "bass", 3, 2)
+cello_ = fiddle(CELLO_L, CELLO_D, 0.28, CELLO_LINE, 0.024, "cello")
 
 
 def resting(m, L, deep, curves, pin=0.0):
@@ -76,8 +72,9 @@ def resting(m, L, deep, curves, pin=0.0):
 
 upright = lambda yaw, back, side=0: after_(about(1, yaw), after_(about(2, side), about(0, -back)))  # leaning `back`, and to a side
 lying = lambda yaw, tip, roll=0: after_(about(1, yaw), after_(about(2, tip), about(1, roll)))  # on its ribs, the neck to one side
-bass_at = lambda x, z, m, pin=0.13: posed(bass_, m, (x, f"yf + {resting(m, BASS_L, BASS_D, SLOPED, pin)}", z))
-cello_at = lambda x, z, m, pin=0.0: posed(cello_, m, (x, f"yf + {resting(m, CELLO_L, CELLO_D, ROUND_, pin)}", z))
+FAR_BASS = acw_([(s * x * BASS_L, y * BASS_L) for s, side in ((1, 1), (-1, -1)) for x, y in ((0.2, 0.01), (0.3, 0.18), (0.18, 0.47), (0.24, 0.63), (0.035, 0.97), (0.025, 1.5))[::side]])  # all one sees of it from afar
+bass_at = lambda x, z, m, pin=0.13, seen="varnish_back": posed([*bass_, prism(BASS_D, FAR_BASS, [0, 0, 0], seen, FAR)], m, (x, f"yf + {resting(m, BASS_L, BASS_D, BASS_LINE, pin)}", z))
+cello_at = lambda x, z, m, pin=0.0: posed(cello_, m, (x, f"yf + {resting(m, CELLO_L, CELLO_D, CELLO_LINE, pin)}", z))
 
 # ------------------------------------------------------------------ harp and kettledrums
 harp_ = [turned_([(0.085, 0.0), (0.085, 0.05), (0.06, 0.07), (0.075, 0.14), (0.05, 0.2), (0.036, 0.26), (0.032, 1.42), (0.045, 1.46), (0.04, 1.5), (0.07, 1.58), (0.095, 1.68), (0.08, 1.7), (0.05, 1.71)], "harp_gold", n=10, z=0.42),
@@ -110,7 +107,7 @@ def kettle(r):
 
 
 # ------------------------------------------------------------------ where people sit, and the stand with its lamp. In front (+z) is the conductor
-page_ = lambda wide, high, at, **k: part("card", "page_lit", ALL, at, size=[wide, high], picture="score", **k)  # an open score
+page_ = lambda wide, high, at, lit=True, **k: part("card", "page_lit" if lit else "page_", ALL, at, size=[wide, high], picture="score_lit" if lit else "score", **k)  # an open score, under its lamp or without
 
 
 def chair_(h=0.45):
@@ -125,13 +122,16 @@ def chair_(h=0.45):
 TIP = 24
 
 
+LIT = "k % 3 == 1"  # one lamp in three is on
+
+
 def stand_(z, wide=0.5, high=0.34):
-    """A music stand that faces the player behind it (-z): its desk leans away, the pages lie on it, lit by a small lamp on a bent neck."""
-    m = "lacquer_black"
+    """A music stand that faces the player behind it (-z): its desk with a thin red edge leans away, the pages lie on it, under a small lamp on a bent neck."""
+    m, edge = "lacquer_black", dict(top="stand_red", left="stand_red", right="stand_red")
     foot = lambda a: [R4(0.28 * si(a)), 0.008, R4(0.03 + 0.28 * co(a))]
-    out = [*tipped([box(wide, high, 0.01, [0, 0.98, 0], m, MID), box(wide, 0.018, 0.055, [0, 0.975, -0.026], m, NEAR), page_(R4(wide * 0.92), R4(high * 0.9), [0, 0.99, -0.0075], turn=[-2 * TIP, 180, 0]), box(wide, high, 0.002, [0, 0.98, -0.004], m, FAR, hide="back left right top bottom")], TIP, 0.98, 0),
+    out = [*tipped([box(wide, high, 0.01, [0, 0.98, 0], m, MID, faces=edge), box(wide, 0.018, 0.055, [0, 0.975, -0.026], m, NEAR), *[page_(R4(wide * 0.92), R4(high * 0.9), [0, 0.99, -0.0075], lit, turn=[-2 * TIP, 180, 0], when=c) for lit, c in ((True, LIT), (False, "k % 3 != 1"))], box(wide, high, 0.002, [0, 0.98, -0.004], m, FAR, hide="back left right top bottom")], TIP, 0.98, 0),
            rod(0.011, [[0, 0.09, 0.03], [0, 1.045, 0.045]], m, lv=MID, sides=5), rod(0.009, [foot(30), [0, 0.24, 0.03], foot(150)], m, lv=NEAR, sides=3), rod(0.009, [foot(270), [0, 0.24, 0.03]], m, lv=NEAR, sides=3),
-           rod(0.0055, [[0.02, 1.26, 0.13], [0.02, 1.38, 0.17], [0.02, 1.45, 0.15], [0.02, 1.475, 0.09], [0.02, 1.47, 0.02]], "chrome", lv=NEAR, sides=3), along_([(0.02, 1.476, 0.03), (0.02, 1.46, -0.01), (0.02, 1.43, -0.05)], [[0.02, 0.016], [0.045, 0.026], [0.06, 0.034]], m, hide=["top"]), box(0.08, 0.012, 0.03, [0.02, 1.432, -0.035], "bulb_flame", NEAR)]
+           rod(0.0055, [[0.02, 1.26, 0.13], [0.02, 1.38, 0.17], [0.02, 1.45, 0.15], [0.02, 1.475, 0.09], [0.02, 1.47, 0.02]], "chrome", lv=NEAR, sides=3), along_([(0.02, 1.476, 0.03), (0.02, 1.46, -0.01), (0.02, 1.43, -0.05)], [[0.02, 0.016], [0.045, 0.026], [0.06, 0.034]], m, hide=["top"]), box(0.08, 0.012, 0.03, [0.02, 1.432, -0.035], "bulb_flame", NEAR, when=LIT)]
     return shifted_num(0, 0, z, out)
 
 
@@ -160,19 +160,18 @@ for q, a, m, pin in CELLOS:
     r = R0 + STEP * q - 0.12
     x, z = R4(r * si(a)), f"zd - {R4(r * co(a))}"
     cellos.append(on(free_(str(x), z), cello_at(x, z, m, pin)))
-basses = on("bass", [bass_at("w / 2 - 0.72", "0 - d / 2 + 0.42", upright(-14, 9)),
-                     on("w > 7.5", [bass_at("w / 2 - 1.85", "0 - d / 2 + 0.44", upright(172, -9)), bass_at("w / 2 - 3.05", "0 - d / 2 + 0.7", lying(200, 52, 10), 0.0), shifted_("w / 2 - 0.62", "yf", "0 - d / 2 + 1.32", chair_(0.62)), shifted_("w / 2 - 1.72", "yf", "0 - d / 2 + 1.4", chair_(0.62)), box(0.6, 1.3, 0.26, ["w / 2 - 0.75 - 1.1 * i", "yf", "0 - d / 2 + 0.45"], "varnish_", FAR, count=3, taper=0.8, hide="bottom back")])])
+basses = on("bass", [bass_at("w / 2 - 0.72", "0 - d / 2 + 0.42", upright(-14, 9), seen="varnish_top"),
+                     on("w > 7.5", [bass_at("w / 2 - 1.85", "0 - d / 2 + 0.44", upright(172, -9)), bass_at("w / 2 - 3.05", "0 - d / 2 + 0.7", lying(200, 52, 10), 0.0), shifted_("w / 2 - 0.62", "yf", "0 - d / 2 + 1.32", chair_(0.62)), shifted_("w / 2 - 1.72", "yf", "0 - d / 2 + 1.4", chair_(0.62))])])
 kettles = lambda x, z, r, yaw: posed(kettle(r), about(1, yaw), (f"0 - w / 2 + {x}", "yf", f"0 - d / 2 + {z}"))
 drums = on("drums", [on("w > 7.5", [posed(harp_, about(1, 128), ("0 - w / 2 + 0.85", "yf", "0 - d / 2 + 0.85")), kettles(2.0, 0.62, 0.38, 10), kettles(2.85, 0.6, 0.35, 0), kettles(3.68, 0.66, 0.31, -10), lathe([[0.2, 0.36], [0.37, 0.8]], ["0 - w / 2 + 2.0 + 0.84 * i", "yf", "0 - d / 2 + 0.62"], "copper", FAR, count=3, hide="bottom top"), lathe([[0.37, 0.8], [0, 0.82]], ["0 - w / 2 + 2.0 + 0.84 * i", "yf", "0 - d / 2 + 0.62"], "drum_skin", FAR, count=3)]), on("w <= 7.5", kettles(0.7, 0.62, 0.36, 20))])
 
 def violin():
     """A violin as one sees it lying on a chair: ribs, belly, neck with its fingerboard, scroll."""
     L, deep = 0.356, 0.032
-    line = [[R4(x * L * 0.96), R4(y * L)] for n, c in enumerate(ROUND_) for x, y in spline(c, 2)[(1 if n else 0):]]
     swell = lambda y, u: 0.012 * max(0, math.sin(math.pi * y)) ** 0.45 * (1 - abs(u) ** 2.4)
     ys, us = (0.004, 0.05, 0.15, 0.24, 0.349, 0.46, 0.597, 0.7, 0.82, 0.93, 0.995), (-1, -0.6, 0, 0.6, 1)
-    return [prism(deep, acw_(line + [[-x, y] for x, y in line[::-1] if x > 1e-6]), [0, 0, 0], "varnish_red", NEAR), shell(5, [[R4(u * half_width(ROUND_, y) * L), R4(L * y), R4(deep / 2 + 0.002 + swell(y, u))] for y in ys for u in us], 0.003, [0, 0, 0], "varnish_top", NEAR, steps=1, hide=["back"]),
-            along_([(0, L * 0.6, 0.034), (0, L + 0.13, 0.018)], [[0.02, 0.005, 0.005], [0.012, 0.004, 0.01]], "ebony_"), along_([(0, L + 0.12, 0.012), (0, L + 0.17, 0.006), (0, L + 0.205, 0.004), (0, L + 0.215, -0.008)], [[0.012, 0.009], [0.012, 0.009], [0.013, 0.012], [0.01, 0.006]], "varnish_red"),
+    return [round_ribs([[(x * 0.96, y) for x, y in c] for c in CELLO_LINE], L, deep, 1, "varnish_"), shell(5, [[R4(u * half_width(CELLO_LINE, y) * L), R4(L * y), R4(deep / 2 + 0.002 + swell(y, u))] for y in ys for u in us], 0.003, [0, 0, 0], "varnish_top", NEAR, steps=1, hide=["back"]),
+            along_([(0, L * 0.6, 0.034), (0, L + 0.13, 0.018)], [[0.02, 0.005, 0.005], [0.012, 0.004, 0.01]], "ebony_"), along_([(0, L + 0.12, 0.012), (0, L + 0.17, 0.006), (0, L + 0.205, 0.004), (0, L + 0.215, -0.008)], [[0.012, 0.009], [0.012, 0.009], [0.013, 0.012], [0.01, 0.006]], "varnish_"),
             along_([(0, 0.02, 0.026), (0, 0.11, 0.036)], [[0.012, 0.004], [0.02, 0.004]], "ebony_"), box(0.042, 0.004, 0.028, [0, R4(L * 0.43), 0.036], "maple", NEAR)]
 
 
@@ -190,14 +189,15 @@ rostrum = [box(1.15, 0.2, 1.1, [0, 0, 0], "wood", ALL, round=0.006, hide="bottom
            rod(0.016, [[0, 0.03, -0.72], [0, 1.15, -0.745]], "lacquer_black", lv=MID, sides=6), turned_([(0.2, 0.0), (0.2, 0.016), (0.04, 0.03)], "lacquer_black", n=14, z=-0.72, hide=["bottom"]), rod(0.004, [[0.2, 1.4, -0.72], [0.34, 1.31, -0.6]], "ivory_", lv=NEAR, sides=3)]
 
 # ------------------------------------------------------------------ the pit itself: plan, walls, the wall towards the house, the edge of the stage
-pitplan = lambda g=0.0: [[f"0 - w / 2 - {g}", f"d / 2 + {g}"], [f"0 - w / 2 - {g}", f"0 - (d / 2 - bulge)"], *[[f"(rr + {g}) * {si(a)}", f"0 - (d / 2 - rr + (rr + {g}) * {co(a)})"] for a in (-22.5, -18, -13.5, -9, -4.5, 0, 4.5, 9, 13.5, 18, 22.5)], [f"w / 2 + {g}", f"0 - (d / 2 - bulge)"], [f"w / 2 + {g}", f"d / 2 + {g}"]]
+pitplan = lambda g=0.0, arc=(-22.5, -18, -13.5, -9, -4.5, 0, 4.5, 9, 13.5, 18, 22.5): [[f"0 - w / 2 - {g}", f"d / 2 + {g}"], [f"0 - w / 2 - {g}", f"0 - (d / 2 - bulge)"], *[[f"(rr + {g}) * {si(a)}", f"0 - (d / 2 - rr + (rr + {g}) * {co(a)})"] for a in arc], [f"w / 2 + {g}", f"0 - (d / 2 - bulge)"], [f"w / 2 + {g}", f"d / 2 + {g}"]]
+FEW = (-22.5, -11.25, 0, 11.25, 22.5)
 pit_arc = lambda points, m, lv=MID, y="0", **k: [sweep(points, m, lv, y, T="18", zc="d / 2 - rr", mid=270 + a, **k) for a in (-18, 0, 18)]  # in three pieces: so the curve holds from afar too
 SIDE, SIDE_Z = "d - bulge - (lip ? lap - 0.1 : 0)", "0 - bulge / 2 + (lip ? lap / 2 - 0.05 : 0)"
 pit = recipe("orchestra_pit", "Orchestra pit", M + "1.10 to 1.50 m2 for each player, floor 1.80 to 2.50 m below the stage, pit 4 to 7 m deep and as wide as the proscenium, wall of 80 to 95 cm towards the house, lifts that bring the floor up to the house or to the stage", ["w + 0.24", "tall_", "d + 0.24"],
     [W(11, 5, 16), D(6.6, 3.8, 8.5), length("deep", "Profundidade abaixo da plateia", "Depth below the house floor", 1.3, 0.4, 2.8, step=0.05), length("stage", "Altura do palco sobre a plateia", "Height of the stage over the house", 1.0, 0.5, 1.4, "y"), choice("rail", "Guarda para a plateia", "Rail towards the house", "wood", ("wood", "Madeira almofadada", "Panelled wood"), ("curtain", "Metal e cortina", "Metal and curtain"), ("glass", "Vidro", "Glass")),
-     switch("lip", "Palco avança sobre o fosso", "Stage reaches over the pit", False), switch("bass", "Contrabaixos", "Double basses", True), switch("drums", "Harpa e tímpanos", "Harp and kettledrums", True), stuff("wood", "Guarda e pódio", "Rail and rostrum", "walnut_warm", "wood paint"), stuff("floor_", "Piso", "Floor", "pit_boards", "wood parquet carpet vinyl"), stuff("wall_", "Paredes", "Walls", "lacquer_black", "paint wall wood"), stuff("seat_", "Cadeiras", "Chairs", "cloth_pit", "leather fabric")],
-    [prism(0.1, pitplan(0.2), [0, -0.051, 0], "concrete_dark", ALL, turn=[-90, 0, 0], holes=[pitplan(0.06)]),
-     moves_("floor", [prism(0.16, pitplan(-0.03), [0, "yf - 0.08", 0], "floor_", ALL, turn=[-90, 0, 0]), box("w - 1", 0.3, "max(0.5, d - bulge - 1)", [0, "yf - 0.46", "0 - bulge / 2"], "steel", MID)]),
+     switch("lip", "Palco avança sobre o fosso", "Stage reaches over the pit", False), switch("bass", "Contrabaixos", "Double basses", True), switch("drums", "Harpa e tímpanos", "Harp and kettledrums", True), stuff("wood", "Guarda e pódio", "Rail and rostrum", "walnut_warm", "wood paint"), stuff("floor_", "Piso", "Floor", "pit_floor", "wood parquet carpet vinyl"), stuff("wall_", "Paredes", "Walls", "lacquer_black", "paint wall wood"), stuff("seat_", "Cadeiras", "Chairs", "cloth_pit", "leather fabric")],
+    [*[prism(0.1, pitplan(0.2, *a), [0, -0.051, 0], "concrete_dark", lv, turn=[-90, 0, 0], holes=[pitplan(0.06, *a)]) for lv, a in ((MID, ()), (FAR, (FEW,)))],
+     moves_("floor", [*[prism(0.16, pitplan(-0.03, *a), [0, "yf - 0.08", 0], "floor_", lv, turn=[-90, 0, 0]) for lv, a in ((MID, ()), (FAR, (FEW,)))], box("w - 1", 0.3, "max(0.5, d - bulge - 1)", [0, "yf - 0.46", "0 - bulge / 2"], "steel", MID)]),
      pit_arc([["rr + 0.1", "0 - deep - 0.16"], ["rr", "0 - deep - 0.16"], ["rr", 0], ["rr + 0.1", 0]][::-1], "wall_", MID), pit_arc([["rr", 0], ["rr", "0 - deep - 0.16"]], "wall_", FAR), box("w + 0.2", "deep + stage + 0.12", 0.1, [0, "0 - deep - 0.16", "0 - d / 2 - 0.05"], "wall_", ALL, when="!lip"), box("w + 0.2", "deep + 0.16", 0.1, [0, "0 - deep - 0.16", "0 - d / 2 - 0.05"], "wall_", ALL, when="lip"), box(0.1, "deep + 0.16", "d - bulge", [f"{sg} * (w / 2 + 0.05)", "0 - deep - 0.16", "0 - bulge / 2"], "wall_", ALL, count=2),
      # the wall towards the house
      on("rail == 0", [pit_arc(band_("rr + 0.02", "rr + 0.1", "0", "0.84"), "wood", ALL), pit_arc(closed(["rr + 0.15", 0.84], ["rr + 0.15", 0.9], ["rr - 0.03", 0.9], ["rr - 0.03", 0.84]), "wood", MID), pit_arc([["rr + 0.12", 0], ["rr + 0.12", 0.12], ["rr + 0.1", 0.14]], "wood", NEAR), fan("np", "rr + 0.1", "180 + (k - (np - 1) / 2) * 54 / np", [box("pw_ - 0.2", 0.5, 0.02, [0, 0.24, 0.005], "wood", NEAR, hide="back"), box("pw_ - 0.32", 0.38, 0.012, [0, 0.3, 0.018], "wood", NEAR, hide="back")], zc="d / 2 - rr", inward=False)]),

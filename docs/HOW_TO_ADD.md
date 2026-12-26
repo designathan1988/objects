@@ -66,7 +66,7 @@ Each part may also have:
 - `grain`: `x`, `y` or `z`. Without it the grain follows the longest side.
 - `joined`: neighbours carry the same texture on (walls, slabs, kerbs). Without it each piece gets its own cut of the board.
 - `fit`: the texture starts at the part's own corner, so that tiles and slats are whole there.
-- `levels`: `[0, 0]` near only, `[0, 2]` always. Give the far view its own few blocks.
+- `levels`: `[0, 0]` near only, `[0, 2]` always. Give the far view its own few blocks. The brief's distances (near to 12 m, medium to 40 m) hold for an object of up to 3 m; a larger one keeps each level as many times further as it is larger, for it fills more of the picture (`ObjectLibrary.level_at`): 30 m, near to 120 m and medium to 400 m. No level may show a hole, change its tone or turn anything over.
 - `moves`: the id of something in `moving`. The copies are shared out in order among its `each`.
 - `today`: `"skip"` or `"only"`, for the table the game reads today.
 

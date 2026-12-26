@@ -37,7 +37,7 @@ node recipe.js                                     the numbers of golden.json
 node tools/test_mesh.mjs                           the mesher, on the shapes of golden.json
 node tools/test_mesh.mjs recipes 0 3               the mesher, on a third of the recipes (then 1 3 and 2 3)
 python tools/idle.py 0 3                           controls that change nothing, on a third of the objects
-node tools/levels.mjs 0 4                          near, medium and far against each other, on a quarter of the objects
+python tools/levels.py --part 0 4                  near against medium and far, at the size at which each takes over, on a quarter of the objects
 python tools/negative_powers.py 0 1                 powers and roots of negative numbers, which stand a part wrong without a word
 node tools/bench.mjs                               how long a rebuild takes
 node tools/low.mjs [ids]                           how low every moving thing comes, at rest and in its run

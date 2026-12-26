@@ -91,7 +91,7 @@ Run on the final recipes, on a Linux cloud machine without a graphics card.
 
 ## What this project learned the hard way
 
-- **The checker is not enough.** It passed objects that lost their dial from afar, broke when two measures met at their ends, or showed controls that did nothing: `extremes.py`, `idle.py`, `levels.mjs` and `side_by_side.mjs` exist for that. It also passed rides that hit the ground: `low.mjs` and `graze.mjs` exist for that.
+- **The checker is not enough.** It passed objects that lost their dial from afar, broke when two measures met at their ends, or showed controls that did nothing: `extremes.py`, `idle.py`, `levels.py` and `side_by_side.mjs` exist for that. It also passed rides that hit the ground: `low.mjs` and `graze.mjs` exist for that.
 - **A ride is judged while it runs and when it is stopped at any moment**, the first second included.
 - **Look at the back, from below, open, half open and at the far level.**
 - **Thickness, spacing and count come from real life**, and are held with `min`, `max` and `clamp`. All three levels together stay under 600 parts (1,400 for rides).

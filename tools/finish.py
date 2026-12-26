@@ -83,13 +83,10 @@ def main(args):
             tell(title, answer.result()[1])
     if not look:
         return print(f"{len(ids)} objects. Next: --look")
+    lines = [l for l in run(sys.executable, "tools/levels.py", *some.split(","))[1] if ": outline" in l or "medium:" in l or "far:" in l]
+    stand_out = [(l.split(" ", 1)[0], l) for l in lines]
+    tell("near, medium and far, each where it takes over", lines, 40)
     with held(*(os.path.join(tempfile.gettempdir(), f"city_render_{k}.lock") for k in range(SEATS))):
-        lines, stand_out = run("node", "tools/levels.mjs", os.path.basename(files[0])[:-3], "1", some)[1], []
-        for line in lines:
-            m = re.match(r"(\w+)\s+medium ([\d.]+) ([\d.]+)\s+far ([\d.]+) ([\d.]+)", line)
-            if m and (float(m[3]) > 18 or float(m[5]) > 30 or float(m[2]) > 0.2 or float(m[4]) > 0.42):
-                stand_out.append((m[1], line))
-        tell("near, medium and far (tone at most 18 and 30)", [line for _, line in stand_out], 40)
         for group in dict.fromkeys(known[i]["group"] for i in ids):
             mine, name = [i for i in ids if known[i]["group"] == group], f"work/{group.replace('.', '_')}_{os.path.basename(files[0])[:-3]}"
             subprocess.run(["node", "tools/sheets.mjs", "group", group, "8", ",".join(mine)], cwd=ROOT, env={**os.environ, "SHEET": name}, capture_output=True)

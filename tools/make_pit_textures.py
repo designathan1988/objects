@@ -60,7 +60,8 @@ def boards(size=1024, metres=3.6, planks=24):
     fy, fx = np.meshgrid(np.fft.fftfreq(size) * size, np.fft.fftfreq(size) * size, indexing="ij")
     n = np.real(np.fft.ifft2(np.fft.fft2(chance.normal(size=(size, size))) * np.exp(-((np.abs(fy) - 150) / 90) ** 2 - (fx / 14) ** 2)))
     grain = n / n.std()
-    paths, patch, chips = noise(chance, size, size, 1.6, 0.45), noise(chance, size, size, 9), noise(chance, size, size, 46)
+    paths, patch, chips = noise(chance, size, size, 1.6, 0.45), noise(chance, size, size, 9), np.real(np.fft.ifft2(np.fft.fft2(chance.normal(size=(size, size))) * np.exp(-(np.hypot(fy / 42, fx / 13) - 1) ** 2 / 0.3)))
+    chips /= chips.std()
     bare = soft(0.62 * paths + 0.42 * patch + 0.42 * chips + 0.3 * grain + 0.35 * np.exp(-((np.minimum(across, 1 - across) - 0.06) / 0.07) ** 2), 0.95, 1.25)
     scratch = np.zeros((size, size))
     for _ in range(420):
@@ -72,7 +73,7 @@ def boards(size=1024, metres=3.6, planks=24):
     paint = colour("#1b1a1b") * (1 + 0.1 * patch)[..., None]
     tone = mix(paint, wood, bare)
     tone = mix(tone, colour("#7d746a"), 0.55 * scratch)
-    tone = mix(tone, colour("#6b665f"), np.clip(0.1 + 0.07 * paths + 0.05 * chips, 0, 0.3))  # dust
+    tone = mix(tone, colour("#6b665f"), np.clip(0.12 + 0.07 * paths + 0.04 * patch, 0, 0.3))  # dust
     tone *= (1 - 0.8 * gap)[..., None]
     relief("pit_floor", np.clip(0.9 - 0.7 * gap - 0.05 * bare - 0.04 * scratch, 0, 1), 1.6, tone, 0.5)
     rough("pit_floor", 0.42 + 0.14 * bare + 0.05 * scratch)
