@@ -16,7 +16,7 @@
   {"id": "brick", "name": {"pt": "Fuste", "en": "Shaft"}, "type": "material", "kinds": ["masonry", "stone", "rock"], "default": "brick_venice", "when": "style < 2"},
   {"id": "white", "name": {"pt": "Pedra do campanário", "en": "Stone of the belfry"}, "type": "material", "kinds": ["masonry", "stone", "rock"], "default": "istrian_white"},
   {"id": "roof", "name": {"pt": "Cobertura", "en": "Roof"}, "type": "material", "kinds": ["roofing"], "default": "copper_green", "when": "style < 2"},
-  {"id": "steps", "name": {"pt": "Pisos e escada", "en": "Floors and stair"}, "type": "material", "kinds": ["masonry", "stone", "rock"], "default": "steps_grey"},
+  {"id": "steps", "name": {"pt": "Pisos e escada", "en": "Floors and stair"}, "type": "material", "kinds": ["masonry", "stone", "rock"], "default": "long_grey"},
   {"id": "wood", "name": {"pt": "Porta e vigas", "en": "Door and beams"}, "type": "material", "kinds": ["wood"], "default": "oak_smoked"}
  ],
  "let": [

@@ -4,5 +4,11 @@
  ["vault_stone_gold", "stone", "#bd9d73", "vault_courses", 0.92, 0, "masonry", ["Pedra miúda dourada", "Small golden stones"], {"tile_m": 1.6, "vary": 0.2}],
  ["rib_stone_grey", "stone", "#b0a894", "vault_stones", 0.9, 0, "stone", ["Pedra de nervura cinza", "Grey rib stone"], {"tile_m": 2.0, "vary": 0.18}],
  ["rib_stone_pale", "stone", "#d9cdb2", "vault_stones", 0.9, 0, "stone", ["Pedra de nervura clara", "Pale rib stone"], {"tile_m": 2.0, "vary": 0.15}],
- ["rib_stone_gold", "stone", "#c0a071", "vault_stones", 0.9, 0, "stone", ["Pedra de nervura dourada", "Golden rib stone"], {"tile_m": 2.0, "vary": 0.18}]
+ ["rib_stone_gold", "stone", "#c0a071", "vault_stones", 0.9, 0, "stone", ["Pedra de nervura dourada", "Golden rib stone"], {"tile_m": 2.0, "vary": 0.18}],
+ ["vault_plaster_old", "stucco", "#a99a82", "vault_plaster", 0.95, 0, "plaster", ["Reboco antigo manchado", "Old stained plaster"], {"tile_m": 4.8, "vary": 0.22}],
+ ["vault_plaster_pale", "stucco", "#d6ccb6", "vault_plaster", 0.95, 0, "plaster", ["Reboco antigo claro", "Old pale plaster"], {"tile_m": 4.8, "vary": 0.16}],
+ ["worn_stone_brown", "stone", "#8f8068", "worn_stone", 0.95, 0, "stone", ["Pedra gasta parda", "Worn brown stone"], {"tile_m": 2.4, "vary": 0.15}],
+ ["worn_stone_red", "stone", "#8d5a43", "worn_stone", 0.95, 0, "stone", ["Pedra gasta vermelha", "Worn red stone"], {"tile_m": 2.4, "vary": 0.15}],
+ ["worn_stone_pale", "stone", "#b7ab93", "worn_stone", 0.95, 0, "stone", ["Pedra gasta clara", "Worn pale stone"], {"tile_m": 2.4, "vary": 0.15}],
+ ["carved_brown", "stone", "#94846b", "carved_foliage", 0.92, 0, "carved", ["Pedra parda entalhada", "Carved brown stone"], {"tile_m": 0.8, "normal": 1.3, "vary": 0.15}]
 ]}

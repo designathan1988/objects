@@ -1,6 +1,8 @@
 """Pictures for vaults, drawn here from nothing. Usage: python3 tools/make_vault_textures.py [name ...]      writes into objects/textures
 vault_courses   the web of a vault: small stones laid in courses, no two alike in length and tone. u runs along the courses (tile_m 1.6: twelve courses of 13 cm).
 vault_stones    a rib or an arch: stones one after another. u runs along the arch (tile_m 2.0: five stones of about 40 cm).
+vault_plaster   old lime plaster (tile_m 4.8): clouds, repairs, stains, hair cracks; darkest along v = 0, where a web laid with `fit` has its crease.
+worn_stone      dressed stone worn by hands and damp (tile_m 2.4): so uneven in tone that no two stones cut from it are alike.
 Neutral: mean 0.5 in linear light; seamless both ways."""
 import os
 import sys
@@ -28,14 +30,15 @@ def noise(rng, cells_v, cells_u):
 
 def write(name, tone, height, metres, deep, ao, rough=0.5):
     """`tone`: linear light; `height` in shares of `deep` metres; `ao` 0 to 1."""
-    tone = np.clip(tone * 0.5 / tone.mean(), 0.02, 0.98)
+    tone = tone if tone.ndim == 3 else np.repeat(tone[:, :, None], 3, 2)
+    tone = np.clip(tone * 0.5 / tone.mean((0, 1)), 0.02, 0.98)
     k = deep / (2 * metres / SIZE)
     dx, dy = (np.roll(height, -1, 1) - np.roll(height, 1, 1)) * k, (np.roll(height, -1, 0) - np.roll(height, 1, 0)) * k
     n = np.dstack([-dx, dy, np.ones_like(height)])
     n = n / np.linalg.norm(n, axis=2, keepdims=True) * 0.5 + 0.5
-    rough = np.broadcast_to(rough, tone.shape)
+    rough = np.broadcast_to(rough, height.shape)
     rough = rough * 0.5 / rough.mean()
-    for tag, a in (("colour", np.repeat(srgb(tone)[:, :, None], 3, 2)), ("normal", n), ("orm", np.dstack([ao, rough, np.ones_like(rough)]))):
+    for tag, a in (("colour", srgb(tone)), ("normal", n), ("orm", np.dstack([ao, rough, np.ones_like(rough)]))):
         Image.fromarray(np.uint8(np.clip(a, 0, 1) * 255 + 0.5)).save(os.path.join(OUT, f"{name}_{tag}.jpg"), quality=90, optimize=True)
     print(f"{name}: mean {tone.mean():.3f} in linear light")
 
@@ -91,7 +94,68 @@ def vault_stones():
     write("vault_stones", tone * (1 - 0.9 * pits), face + 0.05 * fine + 0.03 * grit - 0.4 * pits, metres, 0.005, 1 - 0.55 * (1 - face) - 0.4 * pits, 0.5 + 0.03 * fine)
 
 
+def layered(rng, base, share=0.55, steps=6):
+    """Noise of many sizes, about -1 to 1."""
+    out, most = 0, 0
+    for k in range(steps):
+        out, most = out + share ** k * noise(rng, base * 2 ** k, base * 2 ** k), most + share ** k
+    return out / most * 1.6
+
+
+def tinted(tone, warm):
+    """`warm` above nought: a little more red and less blue."""
+    return np.dstack([tone * (1 + 0.055 * warm), tone, tone * (1 - 0.085 * warm)])
+
+
+def cracks(rng, many, steps, metres, wide):
+    """Hair cracks: lines that wander. 1 in the crack."""
+    out = np.zeros((SIZE, SIZE))
+    for _ in range(many):
+        x, y, a = rng.uniform(0, SIZE), rng.uniform(0, SIZE), rng.uniform(0, 2 * np.pi)
+        for _ in range(int(rng.uniform(0.4, 1) * steps)):
+            a += rng.normal(0, 0.07) + (rng.normal(0, 0.9) if rng.uniform() < 0.03 else 0)
+            x, y = x + np.cos(a), y + np.sin(a)
+            i, j = int(y) % SIZE, int(x) % SIZE
+            out[i, j] = max(out[i, j], rng.uniform(0.5, 1))
+    k = np.exp(-(np.arange(-3, 4) / wide) ** 2)
+    for axis in (0, 1):
+        out = sum(w * np.roll(out, d, axis) for w, d in zip(k, range(-3, 4)))
+    return np.clip(out, 0, 1)
+
+
+def vault_plaster():
+    rng, metres = np.random.default_rng(31), 4.8
+    big, mid, fine, grit = layered(rng, 3), layered(rng, 8), layered(rng, 40, 0.6, 4), noise(rng, 330, 330)
+    tone, warm = 1 + 0.24 * big + 0.13 * mid + 0.06 * fine + 0.03 * grit, 0.7 * layered(rng, 4) + 0.3 * mid
+    height = 0.5 + 0.35 * mid + 0.16 * fine + 0.04 * grit
+    edge = 0.016 * layered(rng, 12) + 0.004 * layered(rng, 60)
+    near = lambda x, c: np.abs((x - c + 0.5) % 1 - 0.5)
+    for k in range(9):  # repairs, each with its own tone and a soft rim; and old damp with a darker border
+        cu, cv, ru, rv = rng.uniform(), rng.uniform(0.12, 0.92), rng.uniform(0.04, 0.12), rng.uniform(0.03, 0.09)
+        d = np.sqrt((near(U, cu) / ru) ** 2 + (near(V, cv) / rv) ** 2) - 1 + edge / min(ru, rv) * 1.6
+        inside, rim = 1 - smooth(-0.05, 0.05, d), np.exp(-(d / 0.09) ** 2)
+        if k < 5:
+            tone, warm, height = tone * (1 + rng.choice([-0.12, 0.13]) * inside - 0.09 * rim), warm + rng.uniform(-0.8, 0.8) * inside, height + 0.25 * inside - 0.2 * rim
+        else:
+            tone, warm = tone * (1 - 0.07 * inside - 0.12 * rim), warm + 0.8 * inside
+    hair = cracks(rng, 16, 420, metres, 0.75)
+    tone, height = tone * (1 - 0.34 * hair), height - 0.5 * hair
+    far = np.minimum(V, 1 - V) * metres * np.where(V < 0.5, 1, 4)  # metres from the crease
+    soot = np.exp(-far / np.clip(0.2 + 0.12 * layered(rng, 7), 0.04, 0.4))
+    tone, warm = tone * (1 - 0.5 * soot), warm - 0.4 * soot
+    write("vault_plaster", tinted(tone, warm), height, metres, 0.012, 1 - 0.3 * hair, 0.5 + 0.03 * fine)
+
+
+def worn_stone():
+    rng, metres = np.random.default_rng(47), 2.4
+    big, mid, fine, grit = layered(rng, 5, 0.5, 4), layered(rng, 11), layered(rng, 50, 0.6, 3), noise(rng, 340, 340)
+    marks = noise(rng, 26, 26) * np.sin(2 * np.pi * (46 * U + 60 * V + 0.8 * noise(rng, 14, 14)))  # what is left of the mason's strokes
+    pits = np.clip(noise(rng, 170, 170) * noise(rng, 44, 44) - 0.3, 0, 1) + 0.8 * np.clip(layered(rng, 22, 0.6, 3) - 0.62, 0, 1)
+    tone, warm = 1 + 0.2 * big + 0.1 * mid + 0.06 * fine + 0.03 * grit + 0.03 * marks, 0.9 * layered(rng, 6, 0.5, 3) + 0.3 * mid
+    write("worn_stone", tinted(tone * (1 - 0.85 * np.clip(pits, 0, 1)), warm), 0.5 + 0.22 * mid + 0.16 * fine + 0.06 * grit + 0.14 * marks - 0.9 * pits, metres, 0.011, 1 - 0.5 * np.clip(pits, 0, 1), 0.5 + 0.03 * fine)
+
+
 if __name__ == "__main__":
-    every = dict(vault_courses=vault_courses, vault_stones=vault_stones)
+    every = dict(vault_courses=vault_courses, vault_stones=vault_stones, vault_plaster=vault_plaster, worn_stone=worn_stone)
     for name in sys.argv[1:] or every:
         every[name]()

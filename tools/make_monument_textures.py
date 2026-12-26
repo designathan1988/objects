@@ -33,7 +33,7 @@ def cut(rng, low, high, whole=S):
     return np.array(out) * whole / sum(out)
 
 
-def masonry(name, tile, tall, wide, joint, wear, seed, tone=0.12, hue=0.05, stain=0.45, pits=0.004, wander=0.0045, mortar=0.5, rock="rock", courses=True, streak=2.5, face=0.55, lean=0.010, even=0.0, big=0.035, equal=0, shade=0.0, rust=(1.0, 1.0, 1.0)):
+def masonry(name, tile, tall, wide, joint, wear, seed, tone=0.12, hue=0.05, stain=0.45, pits=0.004, wander=0.0045, mortar=0.5, rock="rock", courses=True, streak=2.5, face=0.55, lean=0.010, even=0.0, big=0.035, equal=0, shade=0.0, rust=(1.0, 1.0, 1.0), broad=(60, 420), small=1.0, top=0.0):
     """`tile`: metres of the picture; `tall`, `wide`: the blocks, least and most; `joint`, `wear`: half the joint and the worn edge beside it, in metres; `mortar`: how light the joint is beside the stone."""
     if ONLY and name not in ONLY:
         return
@@ -74,7 +74,9 @@ def masonry(name, tile, tall, wide, joint, wear, seed, tone=0.12, hue=0.05, stai
     lime = mortar * (1 + 0.10 * fine + 0.12 * rough)
     c = c * stone[..., None] + (lime * (1 - stone))[..., None] * np.array([1.0, 0.97, 0.9])
     # what a few hundred years leave: dark lichen that runs down, pale spots, and pits
-    old = 0.55 * band(rng, 60, 420, streak) + 0.3 * band(rng, 20, 120, streak) + 0.22 * rough + 0.12 * fine + 0.25 * (grey - 1)
+    old = 0.55 * band(rng, *broad, streak) / max(small, 0.6) + 0.3 * small * band(rng, 20, 120, streak) + 0.22 * rough + 0.14 * fine + 0.3 * (grey - 1)
+    if top:  # rain stands on the upper edge of a course and runs down from it
+        old += top * np.exp(-(y - edges[r]) / rows[r] / (0.35 + 0.16 * band(rng, 30, 140, 3)).clip(0.08, 1)) - 0.25 * top
     dark = (stain * soft(old, 0.25, 1.5))[..., None]
     c *= (1 - dark * (2 - np.array(rust))) * (1 + 0.12 * soft(-old, 0.6, 1.6))[..., None]
     spots = soft(band(rng, 6, 26) + 0.4 * band(rng, 60, 300), 1.9, 2.5) * 0.5
@@ -96,7 +98,7 @@ def masonry(name, tile, tall, wide, joint, wear, seed, tone=0.12, hue=0.05, stai
     v = np.dstack([-dx, dy, np.ones_like(h)])
     n = v / np.linalg.norm(v, axis=2, keepdims=True) * 0.5 + 0.5
     ao = np.clip(0.45 + 0.55 * soft(d, 0, joint + wear), 0, 1) * (1 - 0.4 * hole)
-    if equal:  # the middle of a row lies where the texture begins
+    if equal and shade:  # the middle of a row lies where the texture begins
         c, n, rough, grey, ao = (np.roll(a, S // equal // 2, 0) for a in (c, n, rough, grey, ao))
     save(name, c, n, np.clip(0.5 + 0.04 * rough - 0.05 * (grey - 1), 0.35, 0.62), ao)
 
@@ -112,8 +114,8 @@ def save(name, c, n, rough, ao):
 
 if __name__ == "__main__":
     masonry("monument_ashlar", 3.6, (0.27, 0.42), (0.42, 0.95), 0.005, 0.020, 5, even=0.75)        # Bodiam: squared stone, no two courses alike
-    masonry("monument_blocks", 3.0, (0.20, 0.31), (0.26, 0.66), 0.006, 0.026, 11, tone=0.19, hue=0.025, stain=0.8, pits=0.007, even=0.6)  # Chichen Itza: small rough blocks, black with age
-    masonry("monument_row", 3.0, (3, 3), (0.24, 0.62), 0.006, 0.026, 23, tone=0.17, hue=0.03, stain=0.40, pits=0.007, courses=False, streak=1.0, even=0.6)  # stones side by side, no level joint: the steps of a stair
-    masonry("monument_steps", 2.1, (0.26, 0.27), (0.24, 0.66), 0.005, 0.022, 41, tone=0.20, hue=0.018, stain=0.5, pits=0.007, wander=0.004, streak=1.0, even=0.6, equal=8, shade=0.62)  # eight steps, each with the dirt at its foot
+    masonry("monument_blocks", 4.0, (0.30, 0.37), (0.42, 0.78), 0.005, 0.024, 11, tone=0.12, hue=0.022, stain=0.55, pits=0.007, wander=0.003, even=0.35, broad=(170, 1000), small=0.35, streak=2.2)  # Chichen Itza: level courses, broad stains that run down over several of them
+    masonry("monument_cornice", 2.0, (0.5, 0.5), (0.20, 0.42), 0.006, 0.026, 23, tone=0.12, hue=0.022, stain=0.72, pits=0.007, wander=0.003, even=0.3, equal=4, top=2.6, small=0.6, streak=3.0)  # upright stones of half a metre, black where the rain stands on them
+    masonry("monument_long", 4.0, (4, 4), (0.75, 1.6), 0.004, 0.018, 29, tone=0.07, hue=0.015, stain=0.35, pits=0.006, courses=False, streak=1.0, even=0.6)  # long plain stones, no level joint: steps, sills, smooth walls
     masonry("monument_brick", 1.3, (0.064, 0.066), (0.20, 0.29), 0.0045, 0.006, 31, tone=0.20, hue=0.05, stain=0.30, pits=0.002, wander=0.0016, mortar=1.2, face=0.4, lean=0.012, even=0.7, big=0.007)  # thin old bricks in pale lime
     masonry("monument_copper", 2.4, (0.78, 0.82), (0.55, 0.62), 0.004, 0.014, 53, tone=0.10, hue=0.02, stain=0.5, pits=0.0, wander=0.0006, mortar=0.5, face=0.12, lean=0.012, streak=6.0, even=0.7, big=0.0, rust=(1.55, 0.85, 0.75))  # sheets of old copper, rain in long streaks

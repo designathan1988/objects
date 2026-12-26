@@ -21,12 +21,13 @@ def on_dir(d, r, parts, spin=0.0):
 plate_ = lambda r, y0, y1, m="body", n=12: skin([[0, R4(y0), 0], [0, R4(y1), 0]], [[R4(r), R4(r)], [R4(r), R4(r)]], [0, 0, 0], m, NEAR, around=n, steps=1, hide=["bottom"])  # one step of something turned: its edge stays sharp
 
 
-def lens(r, n=12, high=0.044, m="body", ring_m="star_dark"):
+def lens(r, high=0.044, m="body", ring_m="star_dark"):
     """The mount of a lens: a flat flange, a collar on it, the glass in the collar."""
+    n = 22 if r > 0.06 else 14
     return [plate_(r, -0.025, high * 0.36, m, n), plate_(r * 0.66, high * 0.3, high, ring_m, n), plate_(r * 0.5, high * 0.9, high + 0.003, "lens_dark", n)]
 
 
-small_lens = lambda r, high=0.03: [plate_(r, -0.012, high, "star_dark", 8), plate_(r * 0.66, high - 0.002, high + 0.004, "lens_dark", 8)]
+small_lens = lambda r, high=0.03, glass="lens_dark": [plate_(r, -0.012, high, "star_dark", 8), plate_(r * 0.66, high - 0.002, high + 0.004, glass, 8)]
 lid = lambda r, high=0.022, m="body": [plate_(r, -0.025, high * 0.7, m, 20), plate_(r * 0.16, high * 0.6, high + 0.012, "steel_brushed", 8)]
 tube_up = lambda r, high, m="star_dark", n=10: [wheel_([(r * 0.8, 0), (r, 0.01), (r, high - 0.03), (r * 1.08, high - 0.028), (r * 1.08, high)], m, n=n), wheel_([(r * 0.8, high), (r * 0.5, high + 0.006)], "lens_dark", n=n, hide=["bottom"])]
 globe = lambda r, y, m="body", n=12, x=0.0, z=0.0: wheel_([(r * si(a), y - r * co(a)) for a in (12, 40, 65, 90, 115, 140, 168)], m, n=n, x=x, z=z)
@@ -68,7 +69,8 @@ LR = 0.265  # the trellis between a plate and the middle
 hoop = lambda y, r, m="star_grey": part("tube", m, NEAR, [0, 0, 0], points=[[0.012, -0.012], [0.012, 0.012], [-0.012, 0.012], [-0.012, -0.012]], path=[[R4(r * si(q * 18)), y, R4(r * co(q * 18))] for q in range(21)])
 zigzag = lambda shift: [[R4(LR * si(a)), y, R4(LR * co(a))] for q in range(17) for a, y in ((22.5 * q + shift, (0.385, 0.815)[q % 2]),)]
 trellis = [hoop(0.375, LR), hoop(0.53, LR), hoop(0.685, LR), hoop(0.83, LR), rod(0.0095, zigzag(0), "star_grey", lv=NEAR), rod(0.0095, zigzag(22.5), "star_grey", lv=NEAR),
-           wheel_([(0.15, 0.3), (0.15, 0.5), (0.2, 0.505), (0.2, 0.56), (0.13, 0.565), (0.13, 0.86)], "star_dark", n=12, hide=["bottom", "top"]), *[posed(small_lens(0.05, 0.05), towards((si(a), 0, co(a))), [R4(0.18 * si(a)), 0.62, R4(0.18 * co(a))]) for a in (30, 150, 270)],
+           wheel_([(0.15, 0.3), (0.15, 0.5), (0.2, 0.505), (0.2, 0.56), (0.13, 0.565), (0.13, 0.86)], "star_dark", n=12, hide=["bottom", "top"]), *[posed(small_lens(0.045, 0.05, "lens_red" if q % 2 else "lens_dark"), towards((si(a), 0, co(a))), [R4(0.18 * si(a)), y, R4(0.18 * co(a))]) for q, (a, y) in enumerate(((20, 0.62), (75, 0.7), (130, 0.6), (190, 0.72), (245, 0.62), (310, 0.7)))],
+           *[posed([box(0.1, h, 0.07, [0, y, 0.15], m, NEAR)], about(1, a)) for a, y, h, m in ((48, 0.42, 0.13, "star_grey"), (105, 0.4, 0.1, "steel_brushed"), (165, 0.44, 0.12, "star_grey"), (225, 0.41, 0.09, "star_dark"), (285, 0.42, 0.13, "steel_brushed"), (345, 0.62, 0.1, "star_grey"))],
            wheel_([(0.27, 0.36), (0.27, 0.85)], "star_dark", MIDONLY, n=8)]
 flare = wheel_([(0.47, 0.14), (0.485, 0.165), (0.47, 0.19), (0.4, 0.235), (0.335, 0.3), (0.315, 0.36), (0.29, 0.375)], "star_grey", MID, n=28)
 drum = [wheel_([(0.53, -0.16), (0.56, -0.145), (0.56, -0.1), (0.545, -0.095), (0.545, 0.095), (0.56, 0.1), (0.56, 0.145), (0.53, 0.16)], "body", MID, n=32),
@@ -114,7 +116,7 @@ def many_lenses(n=96):
         if abs(y) < 0.16:
             continue
         th, ph, (kind, r) = math.degrees(math.acos(y)), (q * 137.508) % 360, KINDS[(q * 3) % 8]
-        out.append(on_dir(on_ball(th, ph), MR, lens(r, 12 if r > 0.055 else 10, 0.04, "star_grey") if kind == "lens" else small_lens(r, 0.02) if kind == "small" else [plate_(r, -0.02, 0.01, "star_grey", 12), plate_(r * 0.2, 0.005, 0.018, "star_dark", 6)]))
+        out.append(on_dir(on_ball(th, ph), MR, lens(r, 0.04, "star_grey") if kind == "lens" else small_lens(r, 0.02) if kind == "small" else [plate_(r, -0.02, 0.01, "star_grey", 20 if r > 0.05 else 14), plate_(r * 0.2, 0.005, 0.018, "star_dark", 6)]))
     return out
 
 
@@ -123,13 +125,32 @@ yoke = [*[q for s in (1, -1) for q in (posed([wheel_([(0.12, MR - 0.03), (0.12, 
 struts = [rod(0.021, [[R4(s * (MR + 0.13)), PY + " - 0.12", 0], [R4(s * (MR + 0.02) + x), 1.0, z]], "star_grey", lv=MID, sides=8) for s in (1, -1) for x, z in ((0.1, 0.42), (0.1, -0.42), (-0.16 * s, 0.5), (-0.16 * s, -0.5))]
 plinth = [lathe(closed([0, 0], [0.86, 0], [0.86, 0.08], [0.82, 0.09], [0.82, 0.9], [0.87, 0.92], [0.87, 0.99], [0, 1.0])[:-1], [0, 0, 0], "star_dark", MID), *[posed([box(0.4, 0.62, 0.012, [0, 0.18, 0.818], "star_grey", NEAR, hide="back"), box(0.26, 0.03, 0.02, [0, 0.66, 0.828], "steel_brushed", NEAR, hide="back")], about(1, 45 * q)) for q in range(8)]]
 case_ = curved([(-0.26, 0), (0.26, 0), (0.26, 0.6, 0.12), (-0.26, 0.6, 0.12)], 4)
-cases = [box(0.92, 0.99, 0.62, [1.31, 0, 0], "star_dark", MID), box(0.96, 0.05, 0.66, [1.31, 0.98, 0], "star_grey", NEAR), *[q for w in range(4) for q in (prism(0.17, case_, [R4(0.99 + 0.215 * w), 1.09, 0], "star_grey", NEAR, turn=[0, 90, 0], round=0.0), box(0.1, 0.1, 0.2, [R4(0.99 + 0.215 * w), 1.03, 0], "star_dark", NEAR), box(0.015, 0.36, 0.3, [R4(0.99 + 0.215 * w + 0.088), 1.18, 0], "body", NEAR, hide="left"),
-         box(0.09, 0.1, 0.12, [R4(0.99 + 0.215 * w), 1.66, 0.08], "star_dark", NEAR), posed(small_lens(0.035, 0.04), towards((0.2, 0.7, 0.7)), [R4(0.99 + 0.215 * w), 1.76, 0.1]))], box(0.86, 0.62, 0.5, [1.31, 1.07, 0], "star_grey", [1, 2], hide="bottom")]
+CX = lambda w: R4(0.955 + 0.235 * w)
+case_side = curved([(-0.24, 0), (0.24, 0), (0.24, 0.66, 0.1), (-0.24, 0.66, 0.1)], 4)
 
+
+def planet_case(w):
+    """One of the cases of photograph 4: tall, thin, round-shouldered, on two feet; a lens looks out of a slot at its top, a small head with a mirror rides on it."""
+    x = CX(w)
+    return [prism(0.2, case_side, [x, 1.1, 0], "body", MID, turn=[0, 90, 0], round=0.012), *[box(0.07, 0.08, 0.1, [x, 1.02, z], "star_dark", NEAR, hide="top bottom") for z in (0.14, -0.14)], box(0.12, 0.38, 0.012, [x, 1.16, 0.242], "star_grey", NEAR, hide="back"), box(0.1, 0.09, 0.02, [x, 1.575, 0.236], "lens_dark", NEAR, hide="back"),
+            box(0.13, 0.02, 0.03, [x, 1.555, 0.246], "star_dark", NEAR, hide="back"), *posed([box(0.085, 0.1, 0.13, [0, 0, 0], "body", NEAR), box(0.06, 0.07, 0.01, [0, 0.015, 0.067], "lens_dark", NEAR, hide="back")], after_(about(1, 18 - 12 * w), about(0, -24)), [x, 1.76, 0.03])]
+
+
+cases = [box(1.04, 0.99, 0.62, [1.31, 0, 0], "star_dark", MID), box(1.08, 0.04, 0.66, [1.31, 0.985, 0], "star_grey", NEAR), *[planet_case(w) for w in range(4)]]
+
+def cable(path, r=0.013, times_=3, **k):
+    """A black cable that hangs softly along its points."""
+    return skin([[q if isinstance(q, str) else R4(q) for q in w] for w in path], [[r, r]] * len(path), [0, 0, 0], "cable_black", NEAR, around=8, steps=times_, **k)
+
+
+# from the trunnions down the legs, thick and tied to them; loops at the drum, that let the machine turn
+down_leg = lambda s, f, off: cable([[R4(BIG * s * (0.8 + 0.06 * off)), f"{PY} - {R4(0.16 + 0.05 * off)}", R4(BIG * f * 0.05)], [R4(BIG * s * (0.94 + 0.04 * off)), f"{PY} - {R4(0.42 + 0.12 * off)}", R4(BIG * f * (0.03 + 0.04 * off))], *[[R4(leg_at(s, f, u)[0] - s * 0.05), leg_at(s, f, u)[1], R4(leg_at(s, f, u)[2] - f * 0.03 * (1 + off))] for u in (0.4, 0.7, 0.93)], [R4(BIG * s * 1.3), 0.018, R4(BIG * f * 0.86)], [R4(BIG * s * (1.38 - 0.1 * off)), 0.018, R4(BIG * f * 1.0)]], 0.02 - 0.006 * off, 2)
+ties = lambda s, f: [rod(0.05, [[R4(leg_at(s, f, u)[0] - s * 0.025), leg_at(s, f, u)[1], leg_at(s, f, u)[2]], [R4(leg_at(s, f, u + 0.015)[0] - s * 0.025), leg_at(s, f, u + 0.015)[1], leg_at(s, f, u + 0.015)[2]]], "cable_black", lv=NEAR, sides=6) for u in (0.42, 0.7)]
+loops = [cable([[R4(r0_ * si(a)), y0, R4(r0_ * co(a))], [R4(0.62 * si(a + 12)), R4(y0 * 0.75), R4(0.62 * co(a + 12))], [R4(0.63 * si(a + 28)), R4(y0 * 0.2), R4(0.63 * co(a + 28))], [R4(0.6 * si(a + 42)), R4(-y0 * 0.4), R4(0.6 * co(a + 42))], [R4(0.5 * si(a + 50)), R4(-y0 * 0.95), R4(0.5 * co(a + 50))]], 0.011) for a, y0, r0_ in ((-52, 0.22, 0.46), (-47, 0.24, 0.42), (150, 0.23, 0.45), (232, -0.23, 0.45))]
 YAW, TILT = -50, 36
 STAND, LEAN = about(1, YAW), after_(about(1, YAW), about(0, TILT))
 SPIN = dict(moves="spin")
-machine = [on("form == 0", [posed(scaled(twin, BIG), LEAN, (0, PY, 0), **SPIN), posed(scaled([trunnion(1), trunnion(-1)], BIG), STAND, (0, PY, 0)), [{**p, "turn": [0, YAW, 0]} if p["shape"] != "box" else posed([p], STAND)[0] for p in flat_list([trestle(1), trestle(-1)])]]),
+machine = [on("form == 0", [posed(scaled([twin, loops], BIG), LEAN, (0, PY, 0), **SPIN), posed(scaled([trunnion(1), trunnion(-1)], BIG), STAND, (0, PY, 0)), [{**p, "turn": [0, YAW, 0]} if p["shape"] != "box" else posed([p], STAND)[0] for p in flat_list([trestle(1), trestle(-1), *[[down_leg(s, 1, 0), down_leg(s, 1, 1), ties(s, 1)] for s in (1, -1)]])]]),
            on("form == 1", [posed(single, after_(about(1, -38), about(0, 40)), (0, PY, 0), **SPIN), posed(yoke, about(1, -38), (0, PY, 0)), [{**p, "turn": [0, -38, 0]} for p in struts], plinth, posed(cases, about(1, -24))])]
 
 # ------------------------------------------------------------------ the desk round the machine, the seats
@@ -157,13 +178,39 @@ R_ = "w / 2"
 EDGE = [[f"({R_} * {co(CUT)} + 0.06) * {co(a)}", f"({R_} * {co(CUT)} + 0.06) * {si(a)}", 0] for a in range(0, 181, 6)]
 WALL_SWEEP = 180 + 2 * CUT
 ring_wall = lambda pts, m, lv, y="0": [on("dome == 0", [lathe(pts, [0, y, 0], m, lv, sweep=WALL_SWEEP, turn=[0, -CUT, 0])]), on("dome == 1", [lathe(pts, [0, y, 0], m, lv, sweep="360 - 2 * da_", turn=[0, "da_ - 90", 0])])]
-STARS = "nr_ > 4 ? 200 : 220"
 near_cut = f"(dome == 0 ? {si(CUT)} : 2)"
-stars = [prism(0.004, [[f"sr_ * {co(72 * q)}", f"sr_ * {si(72 * q)}"] for q in range(5)], [f"({R_} * 0.996 - 0.012) * sin(ph_) * cos(el_)", f"hs + ({R_} * 0.996 - 0.012) * sin(el_)", f"({R_} * 0.996 - 0.012) * cos(ph_) * cos(el_)"], "star_lit", NEAR, count=STARS, turn=["el_", "ph_ + 180", 0],
-               let=dict(u_="rand(i)", el_="5 + 83 * (1 - pow(1 - u_, 0.62))", ph_="360 * rand(i + 500)", sr_=f"{R_} * (0.0021 + 0.0042 * pow(rand(i + 1000), 3))"), when=f"cos(ph_) * cos(el_) < {near_cut} - 0.03")]
+BRIGHT = 64
+stars = [prism(0.004, [[f"sr_ * {co(45 * q)}", f"sr_ * {si(45 * q)}"] for q in range(8)], [f"({R_} * 0.996 - 0.012) * sin(ph_) * cos(el_)", f"hs + ({R_} * 0.996 - 0.012) * sin(el_)", f"({R_} * 0.996 - 0.012) * cos(ph_) * cos(el_)"], "star_lit", NEAR, count=BRIGHT, turn=["el_", "ph_ + 180", 0],
+               let=dict(el_="5 + 83 * (1 - pow(1 - rand(i), 0.62))", ph_="360 * rand(i + 500)", sr_=f"{R_} * (0.0016 + 0.0007 * floor(4 * pow(rand(i + 1000), 2)))"), when=f"cos(ph_) * cos(el_) < {near_cut} - 0.03")]
+
+
+def on_sky(a, e, roll, wide, high, picture, m, far=0.975, reach=0.2, lv=NEAR):
+    """A picture on the sky, `wide` and `high` in radii of the dome: its middle at the azimuth `a` (from the back towards the left) and the height `e`, turned by `roll`."""
+    d = (-si(a) * co(e), si(e), -co(a) * co(e))
+    turn = after_(about(1, a), after_(about(0, e), about(2, roll)))
+    x, y, z = [far * c - high / 2 * u for c, u in zip(d, moved_by(turn, [0, 1, 0]))]
+    p = posed([part("card", m, lv, [0, 0, 0], size=[f"{R_} * {R4(wide)}", f"{R_} * {R4(high)}"], picture=picture)], turn)[0]
+    return {**p, "at": [f"{R_} * {round(x, 4)}", f"hs + {R_} * {round(y, 4)}", f"{R_} * {round(z, 4)}"], "when": f"{R4(d[2] + reach)} < {near_cut}"}
+
+
+field = [on_sky(360 / n * q + 7 * e, e, 90 * (q % 4), 0.42, 0.42, f"stars_{1 + (q + int(e)) % 2}", "star_lit") for e, n in ((13, 15), (36, 13), (59, 9), (80, 4)) for q in range(n)]  # the faint ones, two and a half thousand
+# the Milky Way: pieces of one band along a great circle that leans to the right
+milky = []
+for q in range(8):
+    b = 22.5 * q + 11.25  # along the band, from the horizon on the right over the back to the left
+    d = moved_by(after_(about(1, -24), about(0, 34)), [co(b), si(b), 0.0])
+    ahead = moved_by(after_(about(1, -24), about(0, 34)), [-si(b), co(b), 0.0])
+    e, a = math.degrees(math.asin(d[1])), math.degrees(math.atan2(-d[0], -d[2]))
+    if e < 6:
+        continue
+    flat_up = after_(about(1, a), about(0, e))
+    right, up = moved_by(flat_up, [1, 0, 0]), moved_by(flat_up, [0, 1, 0])
+    roll = math.degrees(math.atan2(sum(x * y for x, y in zip(ahead, up)), sum(x * y for x, y in zip(ahead, right))))
+    milky.append(on_sky(a, e, roll, 0.392, 0.62, f"milky_{1 + q % 3}", "milky_", far=0.979, reach=0.14))
 # a few figures everybody knows: (azimuth from the back, height) of their stars, and how bright
 FIGURES = {"plough": ((-62, 48, 3), (-55, 50, 3), (-49, 47, 2.6), (-43, 44, 2.4), (-42, 37, 2.8), (-33, 36, 2.8), (-31, 44, 3)), "hunter": ((22, 42, 3.6), (31, 41, 3), (24, 34, 2.8), (26.5, 33, 2.8), (29, 32, 2.8), (22, 24, 2.8), (32, 23, 3.8)), "chair": ((-8, 62, 2.8), (0, 65, 3), (8, 61, 3), (17, 64, 2.6), (24, 59, 2.4)), "cross": ((58, 30, 3.2), (58, 20, 3.4), (54, 26, 3), (63, 25, 2.6))}
-figures = [prism(0.004, [[f"{R_} * {R4(0.0021 * b * co(45 * q))}", f"{R_} * {R4(0.0021 * b * si(45 * q))}"] for q in range(8)], [f"({R_} * 0.996 - 0.014) * {R4(-si(a) * co(e))}", f"hs + ({R_} * 0.996 - 0.014) * {si(e)}", f"({R_} * 0.996 - 0.014) * {R4(-co(a) * co(e))}"], "star_lit", NEAR, turn=[e, a, 0]) for f in FIGURES.values() for a, e, b in f]
+figures = [prism(0.004, [[f"{R_} * {R4(0.0013 * b * co(45 * q))}", f"{R_} * {R4(0.0013 * b * si(45 * q))}"] for q in range(8)], [f"({R_} * 0.996 - 0.014) * {R4(-si(a) * co(e))}", f"hs + ({R_} * 0.996 - 0.014) * {si(e)}", f"({R_} * 0.996 - 0.014) * {R4(-co(a) * co(e))}"], "star_lit", NEAR, turn=[e, a, 0]) for f in FIGURES.values() for a, e, b in f]
+AT_PANEL = f"dome == 0 ? (k + 0.5 - npl_ / 2) * {WALL_SWEEP} / npl_ : da_ + 180 + (k + 0.5) * (360 - 2 * da_) / npl_"  # the middle of a panel of the wall
 DOOR_H = "min(2.1, hs - 0.12)"
 hall = on("dome < 2", [
     on("dome == 0", [face_(f"{R_} + {THICK}", "skin", NEAR, 12, 26), face_(R_, "sky_", NEAR, 12, 26, True), face_(f"{R_} + {THICK}", "skin", MIDONLY, 7, 14), face_(R_, "sky_", MIDONLY, 7, 14, True), face_(f"{R_} + {THICK}", "skin", FAR, 4, 8), face_(R_, "sky_", FAR, 4, 8, True),
@@ -174,8 +221,10 @@ hall = on("dome < 2", [
     # the horizon: a ledge, and the light that rises from behind it
     lathe(closed([f"{R_} - 0.2", "hs - 0.05"], [f"{R_} + 0.02", "hs - 0.05"], [f"{R_} + 0.02", "hs + 0.0"], [f"{R_} - 0.18", "hs + 0.0"], [f"{R_} - 0.2", "hs - 0.015"]), [0, 0, 0], "lacquer_white", MID, sweep=f"dome == 0 ? {WALL_SWEEP} : 360", turn=[0, f"dome == 0 ? {-CUT} : 0", 0]),
     lathe([[f"{R_} - 0.02", "hs + 0.055"], [f"{R_} - 0.05", "hs + 0.002"]], [0, 0, 0], "glow_blue", MID, sweep=f"dome == 0 ? {WALL_SWEEP} : 360", turn=[0, f"dome == 0 ? {-CUT} : 0", 0]),
-    fan("npl_", f"{R_} - 0.03", f"dome == 0 ? (k + 0.5 - npl_ / 2) * {WALL_SWEEP} / npl_ : da_ + 180 + (k + 0.5) * (360 - 2 * da_) / npl_", [box(0.05, "hs - 0.25", 0.03, [0, 0.12, 0.012], "walnut_warm", NEAR, hide="back top bottom")], y="0", zc="0"),
-    ring_wall([[f"{R_} - 0.034", 0.1], [f"{R_} - 0.05", 0.1], [f"{R_} - 0.05", 0]][::1], "walnut_warm", NEAR), stars, figures,
+    fan("npl_", f"{R_} - 0.03", f"dome == 0 ? (k + 1 - npl_ / 2) * {WALL_SWEEP} / npl_ : da_ + 180 + (k + 1) * (360 - 2 * da_) / npl_", [box(0.05, "hs - 0.25", 0.03, [0, 0.12, 0.012], "walnut_warm", NEAR, hide="back top bottom")], y="0", zc="0"),
+    ring_wall([[f"{R_} - 0.034", 0.1], [f"{R_} - 0.05", 0.1], [f"{R_} - 0.05", 0]][::1], "walnut_warm", NEAR), field, milky, stars, figures,
+    fan("npl_", f"{R_} - 0.03", AT_PANEL, [box(0.3, 0.17, 0.1, [0, "hs - 0.36", 0.07], "star_dark", NEAR, hide="back", when="k % 2 == 0"), prism(0.012, ring_(0.062, 14), [-0.07, "hs - 0.275", 0.124], "star_grey", NEAR, when="k % 2 == 0"), prism(0.012, ring_(0.035, 10), [0.075, "hs - 0.275", 0.124], "star_grey", NEAR, when="k % 2 == 0"),
+                                           along_z(0.045, 0.12, 0, "hs - 0.2", 0.11, "star_dark", when="k % 2 == 1"), prism(0.006, ring_(0.036, 10), [0, "hs - 0.2", 0.174], "lamp_warm_", NEAR, when="k % 2 == 1"), box(0.03, 0.03, 0.06, [0, "hs - 0.17", 0.03], "star_dark", NEAR, when="k % 2 == 1")], y="0", zc="0"),
     # outside: plinth and the moulding on which the dome rests
     ring_wall([[f"{R_} + {THICK}", 0], [f"{R_} + {THICK + 0.06}", 0], [f"{R_} + {THICK + 0.06}", 0.3], [f"{R_} + {THICK}", 0.34]][1:], "lacquer_white", NEAR), ring_wall(closed([f"{R_} + {THICK - 0.02}", "hs - 0.1"], [f"{R_} + {THICK + 0.05}", "hs - 0.08"], [f"{R_} + {THICK + 0.09}", "hs - 0.02"], [f"{R_} + {THICK + 0.09}", "hs + 0.03"], [f"{R_} + {THICK - 0.03}", "hs + 0.08"]), "lacquer_white", MID),
     # the way in, in front, when the dome is whole

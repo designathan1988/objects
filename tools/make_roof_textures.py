@@ -1,7 +1,9 @@
-"""Pictures for roofs, drawn here from nothing. Usage: python3 tools/make_roof_textures.py      writes tile_joints_{colour,normal,orm}.jpg into objects/textures
+"""Pictures for roofs, drawn here from nothing. Usage: python3 tools/make_roof_textures.py      writes tile_joints, reed_face and reed_ends, each _{colour,normal,orm}.jpg, into objects/textures
 tile_joints: a row of half-round tiles laid one on the other. u runs up the slope, five tiles to a picture (tile_m 1.35 gives courses of 27 cm); each tile begins at its lower end
 with a small lip, sinks a little towards its upper end, and is there in the shade of the lip of the next one. The joints wander by a hair, as laid by hand, and no two tiles
-have quite the same tone. Neutral: mean 0.5 in linear light; seamless both ways."""
+have quite the same tone. Neutral: mean 0.5 in linear light; seamless both ways.
+reed_face: a dressed coat of water reed seen from outside (tile_m 1.2): the last 3 to 6 cm of many thousand stalks, v up the slope, each one's cut end pale and standing a little out,
+the gap under it dark; faint level bands where it was beaten into place. reed_ends: the same stalks cut across, as at the eaves (tile_m 0.4): rings of pale straw, hollow, packed."""
 import os
 
 import numpy as np
@@ -21,6 +23,76 @@ def noise(rng, cells_v, cells_u):
     fv, fu = ease(v - v0)[:, None], ease(u - u0)[None, :]
     at = lambda dv, du: grid[np.ix_((v0 + dv) % cells_v, (u0 + du) % cells_u)]
     return (at(0, 0) * (1 - fu) + at(0, 1) * fu) * (1 - fv) + (at(1, 0) * (1 - fu) + at(1, 1) * fu) * fv
+
+
+def save(name, tone, height, deep, ao, rough):
+    """`tone` in linear light, one number or three a point; `height` in shares, `deep` how many pixels one share is high."""
+    tone = tone if tone.ndim == 3 else np.repeat(tone[:, :, None], 3, 2)
+    tone = np.clip(tone * 0.5 / tone.mean(), 0.01, 0.99)
+    dx, dy = (np.roll(height, -1, 1) - np.roll(height, 1, 1)) * deep / 2, (np.roll(height, -1, 0) - np.roll(height, 1, 0)) * deep / 2
+    n = np.dstack([-dx, dy, np.ones_like(height)])
+    n = n / np.linalg.norm(n, axis=2, keepdims=True) * 0.5 + 0.5
+    for tag, a in (("colour", srgb(tone)), ("normal", n), ("orm", np.dstack([ao, rough * 0.5 / rough.mean(), np.ones_like(rough)]))):
+        Image.fromarray(np.uint8(np.clip(a, 0, 1) * 255 + 0.5)).save(os.path.join(OUT, f"{name}_{tag}.jpg"), quality=90)
+    print(f"{name}: mean {tone.mean():.3f} in linear light")
+
+
+STRAW = np.array([1.12, 1.0, 0.82]), np.array([0.98, 1.0, 1.04])  # golden, and grey: over the material's own colour
+
+
+def reed_face():
+    rng = np.random.default_rng(31)
+    pixel = 1.2 / SIZE  # metres
+    top, tone = np.full((SIZE, SIZE), -9.0), np.zeros((SIZE, SIZE, 3))
+    for _ in range(26000):
+        long, wide, lean = rng.uniform(0.03, 0.062) / pixel, rng.uniform(0.0045, 0.0072) / pixel, rng.normal(0, 0.09)
+        u, v = rng.uniform(0, SIZE), rng.uniform(0, SIZE)  # its cut end, the lower one: further down the picture
+        rows, cols = np.arange(int(v - long) - 1, int(v) + 2), np.arange(int(u - wide - abs(lean) * long) - 1, int(u + wide + abs(lean) * long) + 2)
+        along = (v - rows)[:, None] / long  # 0 at the cut end, 1 where it goes under the others
+        across = (cols[None, :] - u - lean * (v - rows)[:, None]) / (wide / 2)
+        inside = (along >= 0) & (along <= 1) & (np.abs(across) < 1)
+        lift = rng.uniform(0, 1.0) + 0.9 * (1 - along) + 0.35 * np.sqrt(np.clip(1 - across ** 2, 0, 1))
+        at = np.ix_(rows % SIZE, cols % SIZE)
+        seen = inside & (lift > top[at])
+        mix, base = rng.beta(2, 1.6), rng.uniform(0.42, 1.3)
+        cut = along * long < 3.2  # the cut face catches the light
+        shade = base * (0.72 + 0.28 * np.sqrt(np.clip(1 - across ** 2, 0, 1))) * np.where(cut, 1.3, 1 - 0.55 * along)
+        colour = shade[:, :, None] * (STRAW[0] * mix + STRAW[1] * (1 - mix))
+        top[at] = np.where(seen, lift, top[at])
+        tone[at] = np.where(seen[:, :, None], colour, tone[at])
+    low = top.min(where=top > -8, initial=0)
+    top = np.where(top < -8, low, top)
+    # what lies deep, right under a cut end, is dark
+    above = np.maximum.reduce([np.roll(top, k, 0) for k in (1, 3, 5, 8)])  # further up the slope
+    gap = np.clip((above - top - 0.3) / 0.8, 0, 1)
+    v = np.arange(SIZE)[:, None] / SIZE
+    bands = 1 + 0.045 * np.sin(2 * np.pi * (4 * v + 0.05 * noise(rng, 4, 5))) + 0.05 * noise(rng, 7, 3) + 0.05 * noise(rng, 20, 9)
+    tone = tone * (1 - 0.8 * gap)[:, :, None] * bands[:, :, None]
+    save("reed_face", tone, top, 3.4, 1 - 0.75 * gap, 0.5 + 0.05 * noise(rng, 30, 30))
+
+
+def reed_ends():
+    rng = np.random.default_rng(32)
+    pixel, step = 0.4 / SIZE, 15  # a stalk every 6 mm
+    many = SIZE // step
+    pitch = SIZE / many
+    v, u = np.meshgrid(np.arange(SIZE) + 0.5, np.arange(SIZE) + 0.5, indexing="ij")
+    best, tone, height = np.full((SIZE, SIZE), 9.0), np.zeros((SIZE, SIZE, 3)), np.zeros((SIZE, SIZE))
+    for r in range(many):
+        for c in range(many):
+            y, x = (r + 0.5 + rng.uniform(-0.3, 0.3)) * pitch, (c + 0.5 + 0.5 * (r % 2) + rng.uniform(-0.3, 0.3)) * pitch
+            size, deep, base, mix = pitch * rng.uniform(0.5, 0.78), rng.uniform(0, 1), rng.uniform(0.45, 1.1), rng.beta(2.4, 1.4)
+            rows, cols = np.arange(int(y - size) - 1, int(y + size) + 2), np.arange(int(x - size) - 1, int(x + size) + 2)
+            far = np.hypot(rows[:, None] + 0.5 - y, (cols[None, :] + 0.5 - x) * rng.uniform(0.85, 1.2)) / size
+            at = np.ix_(rows % SIZE, cols % SIZE)
+            seen = (far < 1) & (far + (1 - deep) * 0.5 < best[at])
+            ring = np.where(far < 0.3, 0.45, 1.15) * np.clip((1 - far) * 6, 0.35, 1)
+            best[at] = np.where(seen, far + (1 - deep) * 0.5, best[at])
+            tone[at] = np.where(seen[:, :, None], (base * ring)[:, :, None] * (STRAW[0] * mix + STRAW[1] * (1 - mix)), tone[at])
+            height[at] = np.where(seen, 0.5 + 0.9 * deep - 0.4 * (far < 0.3) - 0.5 * np.clip(far - 0.75, 0, 1), height[at])
+    dark = best > 8
+    tone = np.where(dark[:, :, None], 0.1, tone) * (1 + 0.16 * noise(rng, 9, 9) + 0.1 * noise(rng, 24, 24))[:, :, None]
+    save("reed_ends", tone, height, 4.5, np.where(dark, 0.3, 1.0) * (0.7 + 0.3 * np.clip(height, 0, 1)), 0.5 + 0.05 * noise(rng, 30, 30))
 
 
 def main():
@@ -56,3 +128,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    reed_face()
+    reed_ends()

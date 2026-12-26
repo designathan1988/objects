@@ -4942,6 +4942,64 @@ def order_column(K, tall, order, m="body", rich="1"):
     return out
 
 
+# ------------------------------------------------------------------ what several of them share
+
+
+def cluster(circles, seg=0):
+    """The plan of round shafts grown together, circles (x, y, r) round the origin. `seg`: straight pieces for each arc; 0 leaves true arcs."""
+    reach = lambda t, c: (lambda b, q: b + math.sqrt(q) if q >= 0 else -1)(c[0] * math.cos(t) + c[1] * math.sin(t), c[2] ** 2 - (c[0] * math.sin(t) - c[1] * math.cos(t)) ** 2)
+    N, best = 2880, []
+    for k in range(N):
+        t = 2 * math.pi * (k + 0.5) / N
+        best.append(max(range(len(circles)), key=lambda j: reach(t, circles[j])))
+    cuts = [k for k in range(N) if best[k] != best[k - 1]] or [0]
+    out = []
+    for a, b in zip(cuts, cuts[1:] + [cuts[0] + N]):
+        c = circles[best[a]]
+        ends = [(reach(t, c) * math.cos(t) - c[0], reach(t, c) * math.sin(t) - c[1]) for t in (2 * math.pi * a / N, 2 * math.pi * b / N)] if len(cuts) > 1 else [(c[2], 0), (c[2], 0)]
+        t0, t1 = (math.atan2(y, x) for x, y in ends)
+        turn = (t1 - t0) % (2 * math.pi) or 2 * math.pi
+        many = seg or max(1, math.ceil(turn / math.radians(100)))
+        for j in range(many):
+            t = t0 + turn * j / many
+            out.append([c[0] + c[2] * math.cos(t), c[1] + c[2] * math.sin(t)] + ([] if seg else [0, c[2] * (1 - math.cos(turn / many / 2))]))
+    return out
+
+
+def corinthian(K, m="body", rib=0.0, rows=8, lv=MID, high=1.1):
+    """A bell with two rows of leaves, four scrolls and a hollow-sided plate; 1.1 high on a shaft of 0.42."""
+    abacus = [q for j in range(4) for q in (lambda c, s_: [[0.7 * c - 0.54 * s_, 0.7 * s_ + 0.54 * c, 0, 0], [0.54 * c - 0.7 * s_, 0.54 * s_ + 0.7 * c, 0, -0.09]])(math.cos(math.radians(90 * j)), math.sin(math.radians(90 * j)))]
+    return [K.lathe([[0.43, 0], [0.45, 0.6], [0.58, 0.97]], m), K.leaf([(0.45, 0.0, 0.12), (0.51, 0.28, 0.155), (0.62, 0.43, 0.08), (0.68, 0.35, 0.02)], rows, m, lv, rib=max(rib, 0.3), thick=0.035),
+            K.leaf([(0.46, 0.25, 0.1), (0.54, 0.62, 0.13), (0.67, 0.77, 0.07), (0.72, 0.69, 0.02)], rows, m, lv, phase=f"{180 / rows}", rib=rib, thick=0.035),
+            K.round(("tube", 0.05, [[0, -0.42, -0.24], [0, -0.1, -0.12], [0, 0.04, 0.03]]), 4, 0.72, K.high(0.9), m, NEAR, phase=45, section="flat", thick=0.05), K.cyl(0.085, 0.14, m, NEAR, [f"{K.v(0.74)} * sin(i * 90 + 45)", 0.8, f"{K.v(0.74)} * cos(i * 90 + 45)"], count=4, turn=[0, "i * 90 + 45", 90]), K.plan(abacus, 0.13, m, ALL, (0, 0.97, 0)), K.round(("box", 0.14, 0.13, 0.06), 4, 0.6, K.high(0.97), m, NEAR)]
+
+
+def order_column(K, tall, order, m="body", rich="1"):
+    """A classical column whose foot is at K.y: order 0 plain, 1 Doric, 2 Ionic, 3 Corinthian. `tall` is a formula, the unit its diameter."""
+    base = 0 if order == 1 else 0.5
+    head = {0: 0.5, 1: 0.52, 2: 0.52, 3: 1.1}[order]
+    top_y = f"{K.y} + {tall} - {K.v(head)}"
+    T = Kit(K.u, top_y)
+    shaft = f"({tall}) - {K.v(base + head)}"
+    body = lambda cut: [["%s * %s" % (K.u, 0.5 - cut), K.v(base)], [K.v(0.495 - cut), f"{K.v(base)} + ({shaft}) * 0.35"], [K.v(0.42 - cut), f"{K.v(base)} + {shaft}"]]
+    out = [K.lathe(body(0), m, NEAR if order else MID, when=f"!({rich})" if order else None), *([K.lathe(body(0.032), m, NEAR, when=rich), K.lathe(body(0), m, [1, 1])] if order else []), K.cyl(0.49, shaft, m, FAR, (0, base, 0), top=0.42)]
+    if base:
+        out += [K.box(1.32, 0.15, 1.32, m, ALL, round=0.008), K.lathe([[0.61, 0.15], [0.655, 0.23], [0.61, 0.31], [0.55, 0.36], [0.59, 0.43], [0.5, 0.5]] if order else [[0.6, 0.15], [0.66, 0.22], [0.66, 0.31], [0.57, 0.4], [0.5, 0.5]], m, MID)]
+    if order and rich:
+        flutes = f"({rich}) ? {20 if order == 1 else 24} : 0"
+        for lo, hi, a, b in ((0.0, 0.35, 0.5, 0.495), (0.35, 0.985, 0.495, 0.4215)):
+            out.append(K.box(0.05, f"({shaft}) * {hi - lo:.3f}", 0.07, m, NEAR, [f"{K.v((a + b) / 2 - 0.034)} * sin(i * 360 / n)", f"{K.high(base)} + ({shaft}) * {lo}", f"{K.v((a + b) / 2 - 0.034)} * cos(i * 360 / n)"], count=flutes, turn=[f"-atan2({K.v(a - b)}, ({shaft}) * {hi - lo:.3f})", "i * 360 / n", 0], hide="top bottom back"))
+    if order < 2:
+        out += [T.lathe([[0.42, 0.0], [0.46, 0.03], [0.46, 0.09], [0.43, 0.11], [0.44, 0.16], [0.6, 0.27], [0.62, 0.32], [0.4, 0.33]] if order == 0 else [[0.42, 0.0], [0.445, 0.05], [0.53, 0.17], [0.63, 0.3], [0.5, 0.33]], m, NEAR), T.cyl(0.42, 0.33, m, [1, 1], top=0.62), T.box(1.32, head - 0.32, 1.32, m, ALL, (0, 0.32, 0), round=0.006)]
+    if order == 2:
+        curl = [[0.2 * (1 - k / 14) * math.cos(math.radians(90 - 50 * k)), 0.2 * (1 - k / 14) * math.sin(math.radians(90 - 50 * k)), 0] for k in range(13)]
+        out += [T.lathe([[0.42, 0.0], [0.45, 0.05], [0.43, 0.1], [0.53, 0.22], [0.54, 0.3]], m, MID), T.box(1.08, 0.16, 0.94, m, ALL, (0, 0.27, 0), round=0.006), T.cyl(0.2, 0.96, m, ALL, [f"{sx} * {K.v(0.52)}", -0.25, 0], count=2, turn=[90, 0, 0]),
+                *[T.tube(0.022, [[q * a, b, 0] for a, b, _ in curl], m, NEAR, [f"{q} * {K.v(0.52)}", 0.23, f"{sx} * {K.v(0.485)}"], count=2, section="square") for q in (-1, 1)], T.box(1.2, head - 0.42, 1.12, m, ALL, (0, 0.42, 0), round=0.006)]
+    if order == 3:
+        out += corinthian(T, m)
+    return out
+
+
 # ------------------------------------------------------------------ Egypt: the shaft is a bundle of stems, the capital the flower
 yc = "yl"
 cap = Kit("dm", yc)
@@ -5540,284 +5598,96 @@ branching = recipe("column_branching", "Branching column", M + "trunks of 0.35 t
     dict(dm="clamp(size, h / 30, min(h / 5, w / 3.4))", yf="h * fork", y1="yf + (h - yf) * 0.52", r1="w * 0.2", ro="w / 2 - dm * 0.56"), loose=True, over="dm * 0.35 + 0.03", facts=[fact("tips", "Pontos de apoio no topo", "Points held up", "form < 2 ? arms * tw : arms * 2")], anchors=[under("dm * 1.4")])
 
 
-# ------------------------------------------------------------------ a draped figure, of our own design: no likeness of anybody
-OVAL = 1.36
-TRUNK = Bell([[0.083, 0.0], [0.077, 0.12], [0.075, 0.32], [0.076, 0.5], [0.071, 0.6], [0.065, 0.68], [0.068, 0.76], [0.064, 0.815], [0.046, 0.842], [0.033, 0.86]], 0)
+# ------------------------------------------------------------------ a draped woman, drawn by measure after the maidens of the Erechtheion; the face is nobody's
+# every number is a hundredth of the height from her soles to the top of the slab she carries; x to her left, z to the front
+class Smooth:
+    """What stands beside a height in a table of (height, values...), on a curve that never swings beyond its points."""
+
+    def __init__(self, *rows):
+        self.y, self.v = [q[0] for q in rows], [q[1:] for q in rows]
+        self.d = []
+        for c in range(len(self.v[0])):
+            h = [b - a for a, b in zip(self.y, self.y[1:])]
+            g = [(b[c] - a[c]) / k for a, b, k in zip(self.v, self.v[1:], h)]
+            inner = [0.0 if a * b <= 0 else 3 * (p + q) / ((2 * q + p) / a + (q + 2 * p) / b) for a, b, p, q in zip(g, g[1:], h, h[1:])]
+            self.d.append([g[0], *inner, g[-1]])
+
+    def __call__(self, y):
+        y = min(self.y[-1], max(self.y[0], y))
+        i = next(k for k in range(len(self.y) - 1) if y <= self.y[k + 1])
+        h = self.y[i + 1] - self.y[i]
+        t = (y - self.y[i]) / h
+        a, b, c, e = 2 * t ** 3 - 3 * t * t + 1, (t ** 3 - 2 * t * t + t) * h, 3 * t * t - 2 * t ** 3, (t ** 3 - t * t) * h
+        return tuple(a * p + b * self.d[k][i] + c * q + e * self.d[k][i + 1] for k, (p, q) in enumerate(zip(self.v[i], self.v[i + 1])))
 
 
-def on_body(q, y, off=0.0):
-    """A point on the clothed body: q degrees from the front towards the figure's left."""
-    r = TRUNK.r(y) + off
-    return [OVAL * r * B_(q), y, r * A_(q)]
+# her outline without the arms: height, half width to her right and to her left, depth before and behind, how far the middle stands forward
+BODY = Smooth((0, 9.4, 10.1, 7.2, 7.6, 0.2), (6, 9.4, 10.2, 7.1, 7.6, 0.2), (10, 9.5, 10.4, 7.0, 7.6, 0.2), (16, 9.8, 10.4, 6.9, 7.6, 0.2), (22, 9.9, 10.0, 6.9, 7.7, 0.2), (26, 9.9, 9.5, 6.9, 7.8, 0.2), (30, 10.0, 9.9, 6.9, 7.9, 0.2), (34, 10.4, 10.1, 6.9, 8.0, 0.2), (40, 10.5, 10.2, 7.0, 8.2, 0.2), (46, 10.5, 10.0, 7.0, 8.2, 0.2), (50, 10.1, 9.6, 6.9, 7.8, 0.2), (54, 9.4, 9.1, 6.7, 7.2, 0.1), (57, 8.9, 8.8, 6.5, 6.8, 0.0), (60, 8.6, 8.6, 6.3, 6.6, -0.1), (64, 8.5, 8.6, 6.2, 6.9, -0.2), (67, 8.6, 8.8, 6.0, 7.2, -0.3), (69.5, 8.6, 8.9, 5.4, 7.1, -0.4), (71.5, 7.8, 8.5, 4.6, 6.3, -0.4), (73, 6.2, 7.2, 3.9, 5.2, -0.3), (74.3, 4.2, 4.6, 3.4, 4.2, 0.0), (75.3, 3.4, 3.7, 3.2, 3.7, 0.2), (77, 3.2, 3.5, 3.1, 3.6, 0.5), (80, 3.2, 3.5, 3.0, 3.6, 0.8))
+LEG = Smooth((0, 5.4, 1.5, 3.6), (8, 5.3, 1.4, 3.5), (18, 5.1, 2.0, 3.3), (24, 5.0, 3.1, 3.2), (28, 4.9, 3.7, 3.2), (33, 4.8, 3.3, 3.5), (40, 4.7, 2.2, 3.8), (48, 4.6, 0.9, 4.0), (56, 4.6, 0.0, 4.0))  # the free leg: where, how far forward, how broad
+BREAST = ((-5.3, 66.6), (5.6, 67.0))
 
 
-def fold(K, q, path, rings, m, lv=NEAR, **k):
-    """A fold of cloth that lies on the body `q` degrees from the front and stands out from it."""
-    phi = math.degrees(math.atan2(B_(q) / OVAL, A_(q)))
-    c, s = A_(phi), B_(phi)
-    return K.skin([[x * c - z * s, y, x * s + z * c] for x, y, z in path], rings, m, lv, turn=[0, round(phi, 3), 0], **k)
-
-
-ROBE = ((0.45, 0.118, 0.083), (0.55, 0.112, 0.082), (0.58, 0.108, 0.08), (0.6, 0.103, 0.076), (0.615, 0.098, 0.071), (0.635, 0.092, 0.063), (0.66, 0.087, 0.056), (0.7, 0.085, 0.052), (0.73, 0.087, 0.052), (0.755, 0.089, 0.051), (0.775, 0.088, 0.048), (0.795, 0.08, 0.041), (0.81, 0.066, 0.035), (0.826, 0.05, 0.03))  # height, half width, front
-
-
-def on_robe(phi, y, off=0.0):
-    """A point on the robe `phi` degrees from the front, `off` in front of it: a full chest rather than an egg."""
-    w, f = table(ROBE, y)
+def form(phi, y, off=0.0):
+    """A point of the bare body, `phi` degrees from the front towards her left, `off` before its surface."""
+    right, left, front, back, z0 = BODY(y)
     s, c = B_(phi), A_(phi)
-    return [w * s + off * s, y, math.copysign(f * (1 - min(1.0, abs(s)) ** 2.6) ** 0.42, c) + off * c]
+    e = 0.8 + 0.2 * step_((y - 71) / 4)
+    x = (left if s > 0 else right) * math.copysign(abs(s) ** e, s)
+    z = z0 + (front if c > 0 else back) * math.copysign(abs(c) ** e, c)
+    if c > 0:
+        at, out, wide = LEG(y)
+        z += out * bell_(x - at, wide) * step_(c / 0.35)
+        z += sum(1.5 * bell_(x - bx, 2.7) * bell_(y - by, 3.4 if y > by else 2.5) for bx, by in BREAST) * step_(c / 0.35)
+    return [x + off * s, y, z + off * c]
 
 
-def hem_(phi):
-    """The lower edge of the overfold: high in the middle, falling to the hips, crumpled."""
-    return 0.614 - 0.1 * (max(0.0, abs(phi) - 10) / 88) ** 1.2 + 0.0036 * math.sin(phi * 0.36 + 0.6) + 0.0024 * math.sin(phi * 0.83 + 1)
-
-
-def bodice(K, m):
-    """The cloth of the chest and the overfold in one carved surface: a V between the pins, folds that swing from them and die out, the breasts
-    under it, creases that gather towards the belt, and the bunch over it, whose edge rolls under."""
-    half = (0, 2.7, 5.4, 8.1, 10.8, 13.5, 16.3, 19.2, 22.2, 25.4, 28.8, 32.4, 36.2, 40.2, 44.6, 49.4, 54.6, 60.2, 66.4, 73.4, 81, 89, 98)
-    columns = [-q for q in half[:0:-1]] + list(half)
-    crease = (0.0, 1.0, 0.3)
-
-    def carve(k, phi, y, hem):
-        x = table(ROBE, y)[0] * B_(phi)
-        a, over = abs(x), (y - hem)
-        d = 0.0135 * bell_(a - 0.055, 0.025) * bell_(y - 0.769, 0.032 if y > 0.769 else 0.019)
-        u = min(1.0, a / 0.052)
-        d += 0.0042 * step_((0.819 - 0.022 * (1 - u ** 1.3) - y) / 0.004)  # the edge of the cloth over the bare neck
-        for sag, high, wide, shift in ((0.042, 0.0068, 0.0052, 0.004), (0.06, 0.006, 0.006, -0.005), (0.082, 0.0034, 0.007, 0.006), (0.108, 0.002, 0.008, -0.004)):
-            v = min(1.0, abs(x - shift * (1 - u)) / 0.054)
-            t = (y - (0.817 - sag * (1 - v ** 1.25))) / wide
-            d += high * (1 - v ** 5) * (math.exp(-t * t) - 0.65 * math.exp(-(t + 1.5) ** 2))
-        side = step_((abs(phi) - 16) / 26)
-        d += (0.0095 * side + 0.0025 * step_((abs(phi) - 4) / 9)) * step_((0.752 - y) / 0.08) * crease[abs(k - len(half) + 1) % 3]
-        if over < 0.055:  # the bunch
-            twist = math.cos(math.radians(phi * 27 + over * math.tanh(phi / 7) * 6500) + 1.3 * math.sin(phi * 0.13))
-            d += (1 - step_((abs(phi) - 66) / 16)) * (0.0135 + 0.0046 * twist) * math.sin(math.pi * min(1.0, max(0.0, over / 0.055)) ** 0.75) ** 0.8
-        return d
-
-    rows = []
-    fixed = [0.72 + 0.0041 * j for j in range(26)]
-    for r in range(38):
-        row = []
-        for k, phi in enumerate(columns):
-            hem = hem_(phi)
-            if r == 0:
-                row.append(on_robe(phi, hem + 0.007, -0.012))
-                continue
-            y = hem + (-0.001, 0.005, 0.013, 0.022, 0.032, 0.044)[r - 1] if r < 7 else hem + 0.044 + (0.72 - hem - 0.044) * (r - 6) / 6 if r < 12 else fixed[r - 12]
-            row.append(on_robe(phi, y, 0.004 if r == 1 else -0.012 if r == 37 else carve(k, phi, y, hem)))
-        rows.append(row)
-    return halves(K, rows, m)
-
-
-def fall_(K, m, s, foot, top=0.8, pleats=4):
-    """The cloth at one side, from the shoulder past the hip: soft pleats side by side that open downwards, their hem one zigzag, lowest at the outside."""
-    rows, many = [], 7 * pleats
-    for r, y in enumerate((None, 0.04, 0.58, 0.66, 0.74, top)):
-        row = []
-        for k in range(many + 1):
-            u, w = 2 * k / many - 1, (k % 7) / 7  # across the whole, and within its pleat
-            crest = (0.0, 0.55, 0.92, 1.0, 0.9, 0.62, 0.2)[k % 7]
-            hem = foot + 0.05 * abs(u) ** 1.5 + 0.02 * (0.5 - crest * 0.5) + 0.008 * abs(w - 0.45)
-            yy = hem if y is None else hem + y if r == 1 else y
-            open_ = 0.68 + 0.32 * step_((top + 0.02 - yy) / 0.25)
-            deep = -0.004 * (k in (0, many)) + 0.003 + 0.0235 * step_((top + 0.03 - yy) / 0.22) * crest * (0.75 + 0.25 * step_((1 - abs(u)) / 0.4))
-            row.append(on_robe(s * 98 + 37 * u * open_, yy, deep + 0.004))
-        rows.append(row)
-    return net(K, rows, m, thick=0.003, hide="left right top")
-
-
-def back_cloth(K, m, low=0.0, folds=7):
-    """The cloth down the back in one surface: folds from the shoulders to a hem that goes up and down with them, a little lower in the middle."""
-    rows, many = [], 5 * folds
-    for v in (0.0, 0.08, 0.3, 0.6, 0.85, 1.0):
-        row = []
-        for k in range(many + 1):
-            u, crest = 2 * k / many - 1, (0.0, 0.7, 1.0, 0.72, 0.1)[k % 5]
-            y = max(low, 0.502 + 0.022 * u * u - 0.009 * crest + 0.004 * math.sin(k * 0.9)) * (1 - v) + 0.806 * v
-            q = 180 + 56 * u * (1 - 0.22 * v)
-            row.append(on_body(q, y, -0.013 if v == 1 else 0.001 + (0.019 - 0.009 * v) * crest - 0.004 * v))
-        rows.append(row)
-    return net(K, rows, m, thick=0.003, hide="back left right top")
-
-
-NAPE = ((0.866, 0.024, 0.02), (0.88, 0.036, 0.0295), (0.9, 0.0445, 0.038), (0.935, 0.0505, 0.0455), (0.965, 0.0485, 0.0455), (0.984, 0.038, 0.038))  # the back of the head: height, half width, depth
-
-
-def combed(K, m, locks=15, root=0.916):
-    """The hair at the back of the head: locks drawn in shallow waves from all sides to where the plait begins."""
-    rows, many = [], 4 * locks
-    for v in (0.14, 0.27, 0.4, 0.54, 0.69, 0.84, 0.95, 1.0):
-        row = []
-        for k in range(many + 1):
-            t = -2 * math.pi * (k + 1.5 * math.sin(v * 8.5)) / many  # clockwise, as one looks at her back
-            c, e = math.cos(t), math.sin(t)
-            wide = 1 / max(abs(c), abs(e)) ** 0.45
-            phi, y = 98 * v * c * wide, root + v * e * wide * (0.066 if e > 0 else 0.049)
-            w, d = table(NAPE, min(0.984, max(0.866, y)))
-            lift = 0.0012 + 0.0042 * (0.0, 0.75, 1.0, 0.55)[k % 4] * math.sin(math.pi * min(1.0, 0.18 + 0.72 * v)) ** 0.5
-            lift -= 0.014 * (v == 1)  # its edge goes in under the waves of the front
-            row.append([-(w + lift) * B_(phi), min(0.985, y), -0.018 - (d + lift) * A_(phi)])
-        rows.append(row)
-    return net(K, rows, m)
-
-
-def plait(K, m, S):
-    """Three thick strands that lie close and cross eight times, broad at the nape and thinning to the tie, and an end that tapers."""
-    middle = ((0.785, -0.0725), (0.81, -0.064), (0.84, -0.0565), (0.87, -0.055), (0.9, -0.058), (0.935, -0.056))
-    S([(0, y, table(middle, y)[0] + 0.004) for y in (0.935, 0.9, 0.87, 0.84, 0.81, 0.785)], [[0.018, 0.012, 0.006], [0.02, 0.016, 0.006], [0.018, 0.022, 0.006], [0.0155, 0.02, 0.005], [0.012, 0.013, 0.004], [0.007, 0.008, 0.004]], steps=1, around=12)
-    for j in range(3):
-        points, rings = [], []
-        for k in range(15):
-            u = k / 14
-            t, y = 2 * math.pi * (1.36 * u + j / 3), 0.934 - 0.149 * u
-            points.append(((0.0195 - 0.0115 * u) * math.sin(t), y, table(middle, y)[0] - 0.0075 + 0.003 * u - (0.0068 - 0.0028 * u) * math.sin(2 * t) + (0.012 if k == 0 else 0)))
-            rings.append([0.0135 - 0.0068 * u, 0.0112 - 0.0052 * u])
-        S(points, rings, NEAR, steps=2, around=8)
-    S([(0.0148 * B_(q), 0.7845, -0.0765 + 0.0118 * A_(q)) for q in range(0, 361, 30)], [[0.0036, 0.0036]] * 13, NEAR, steps=1, around=6, hide="bottom top")  # the tie
-    S([(0, 0.79, -0.075), (0, 0.7755, -0.077), (0, 0.745, -0.081), (0, 0.705, -0.083), (0, 0.672, -0.082), (0, 0.655, -0.08)], [[0.0095, 0.009, 0.009, 0.05], [0.0105, 0.01, 0.01, 0.1], [0.018, 0.012, 0.014, 0.25], [0.0205, 0.012, 0.014, 0.35], [0.013, 0.009, 0.01, 0.35], [0.002, 0.002, 0.002, 0.2]], folds=5, steps=2, around=20)
+def limbs(S, pose):
+    """The upper arms, whole at the shoulder, a little flat towards the body, going back into the cloth behind the elbow; or both raised to the load."""
+    if pose != "atlas":
+        S([(-5.0, 70.4, -0.7), (-7.3, 70.3, -0.9), (-8.75, 67.8, -1.0), (-9.15, 63.5, -1.1), (-9.65, 59.3, -1.3), (-9.9, 56.6, -1.6), (-9.35, 54.2, -2.6), (-8.2, 51.5, -3.6)], [[1.9, 2.4], [2.1, 2.7], [2.15, 2.8], [2.35, 2.8], [2.5, 2.75], [2.2, 2.5], [2.0, 2.3], [1.7, 1.9]], ALL, steps=2, around=20)
+        S([(5.4, 72.0, -0.7), (7.9, 71.6, -0.9), (9.35, 68.8, -1.0), (9.6, 64.0, -1.1), (10.1, 59.4, -1.3), (10.45, 56.4, -1.7), (9.7, 54.0, -2.8), (8.4, 51.5, -3.7)], [[1.9, 2.4], [2.1, 2.7], [2.2, 2.8], [2.4, 2.8], [2.5, 2.75], [2.4, 2.5], [2.0, 2.3], [1.7, 1.9]], ALL, steps=2, around=20)
 
 
 def figure(K, m="body", pose="robe", lv=MID):
-    """A draped woman, one unit high, looking to +z: her weight on one leg, whose folds fall straight like flutes; the other knee pushes through
-    the cloth. The overfold is gathered at the hips; the hair is parted, rolled back and falls in a heavy plait."""
-    out, low = [], 0.5 if pose == "term" else 0.0
-    add = lambda *q: out.extend(q)
-    S = lambda path, rings, lv_=lv, **k: add(K.skin(path, rings, m, lv_, **k))
-    F = lambda q, path, rings, lv_=NEAR, **k: add(fold(K, q, path, rings, m, lv_, **k))
-    add(K.box(0.33, 0.024, 0.27, m, ALL, (0, 0, 0.005), round="0.008"))
-    if pose != "term":
-        # the skirt: one body with folds all round
-        S([(0, 0.02, -0.002), (0, 0.14, -0.002), (0, 0.4, -0.002), (0, 0.64, 0)], [[0.112, 0.08, 0.088, 0.3], [0.105, 0.074, 0.082, 0.3], [0.102, 0.072, 0.08, 0.26], [0.084, 0.052, 0.06, 0.1]], ALL, folds=18, steps=1)
-        for k, q in enumerate((-5, -17, -30, -44, -58, -73, -89)):  # the straight folds over the standing leg
-            w_, d_ = 0.0108 + 0.0016 * math.sin(k * 2.3), 0.0165 + 0.003 * math.sin(k * 1.7 + 1)
-            F(q, [on_body(q, 0.64, -0.012), on_body(q, 0.52, -0.004), on_body(q + 0.6 * math.sin(k), 0.28, -0.002), on_body(q, 0.022, 0.003)], [[0.004, 0.004], [w_ * 0.9, d_ * 0.8], [w_, d_], [w_ * 1.22, d_ * 1.12]], MID if k % 3 == 0 else NEAR, steps=1, around=10)
-        # the other leg: thigh, knee and shin in one, under thin cloth that breaks into folds towards the hem
-        S([(0.04, 0.66, -0.014), (0.047, 0.54, 0.014), (0.052, 0.42, 0.044), (0.055, 0.35, 0.062), (0.057, 0.28, 0.045), (0.061, 0.15, 0.028), (0.064, 0.022, 0.042)], [[0.048, 0.05, 0.05, 0.12], [0.056, 0.055, 0.05, 0.05], [0.051, 0.048, 0.05, 0], [0.046, 0.041, 0.045, 0], [0.045, 0.038, 0.045, 0.02], [0.05, 0.044, 0.05, 0.14], [0.056, 0.052, 0.05, 0.3]], folds=8, around=32, steps=2)
-        # the long fold between the legs, a thinner one along the thigh, and the cloth that hangs from hip and knee to the outside
-        S([(-0.004, 0.62, 0.05), (0.0, 0.46, 0.069), (0.004, 0.22, 0.075), (0.008, 0.022, 0.082)], [[0.004, 0.006], [0.009, 0.018], [0.0115, 0.023], [0.014, 0.024]], NEAR, steps=2, around=10)
-        S([(0.02, 0.62, 0.05), (0.013, 0.48, 0.068), (0.016, 0.3, 0.078), (0.026, 0.022, 0.086)], [[0.003, 0.004], [0.006, 0.012], [0.0075, 0.014], [0.0105, 0.018]], NEAR, steps=2, around=10)
-        for x0, y0, z0, x1, z1, w_ in ((0.074, 0.4, 0.07, 0.092, 0.068, 0.0065), (0.086, 0.52, 0.045, 0.106, 0.046, 0.008), (0.092, 0.6, 0.02, 0.116, 0.02, 0.009), (0.096, 0.62, -0.01, 0.12, -0.01, 0.0095)):
-            q = math.degrees(math.atan2(x1 / OVAL, z1))
-            F(q, [(x0 * 0.8, y0 + 0.03, z0 * 0.6 - 0.004), (x0 * 0.6 + x1 * 0.4 + 0.004, y0 * 0.6, z0 * 0.55 + z1 * 0.45), ((x0 + 4 * x1) / 5, y0 * 0.25, (z0 + 4 * z1) / 5), (x1, 0.022, z1)], [[0.003, 0.003], [w_, w_ * 1.3], [w_ * 1.1, w_ * 1.5], [w_ * 1.35, w_ * 1.6]], steps=2, around=10)
-        for x, z, a in ((-0.046, 0.082, -6), (0.066, 0.076, 14)):  # feet under the hem, toes apart
-            to = lambda far, side=0.0: (x + far * B_(a) + side * A_(a), z + far * A_(a) - side * B_(a))
-            S([(to(0.0)[0], 0.042, to(0.0)[1]), (to(0.03)[0], 0.036, to(0.03)[1]), (to(0.05)[0], 0.032, to(0.05)[1])], [[0.02, 0.014], [0.025, 0.011], [0.022, 0.007]], NEAR, steps=2, around=12)
-            for j in range(5):
-                side, big = (j - 2) * 0.0096 * (1 if a > 0 else -1), 0.0062 if j == 0 else 0.0046
-                S([(to(0.04, side)[0], 0.031, to(0.04, side)[1]), (to(0.056 - 0.0025 * j, side)[0], 0.0305, to(0.056 - 0.0025 * j, side)[1]), (to(0.064 - 0.003 * j, side)[0], 0.029, to(0.064 - 0.003 * j, side)[1])], [[big, 0.005], [big, 0.006], [0.001, 0.001]], NEAR, steps=1, around=6)
-    else:
-        add(K.box(0.184, 0.44, 0.154, m, ALL, (0, 0.02, 0), taper=0.585), K.box(0.25, 0.035, 0.21, m, ALL, (0, 0.455, 0), round="0.008"), K.box(0.215, 0.03, 0.18, m, MID, (0, 0.425, 0), round="0.008"))
-        for wide_, out_, turn_ in ((0.1, 0.085, 0), (0.085, 0.1, 90)):  # on each face a frame that follows the taper, with a moulding round the sunk panel
-            low_, lean_, far_ = 0.62 * wide_, math.degrees(math.atan2(out_ * 0.38, 0.44)), 0.62 * out_ - 0.004
-            at_ = lambda y: low_ + (wide_ - low_) * y / 0.44
-            hole = [[-at_(0.045) + 0.024, 0.045], [at_(0.045) - 0.024, 0.045], [at_(0.385) - 0.024, 0.385], [-at_(0.385) + 0.024, 0.385]]
-            place = dict(count=2, turn=[round(lean_, 3), f"i * 180 + {turn_}", 0])
-            spot = [f"{K.v(far_)} * sin(i * 180 + {turn_})", K.high(0.02), f"{K.v(far_)} * cos(i * 180 + {turn_})"]
-            add(K.prism(0.0085, [[-low_, 0.0], [low_, 0.0], [wide_, 0.441], [-wide_, 0.441]], m, MID, spot, holes=[K.rows(hole)], **place), cord(K, [[x, y, 0.0035] for x, y in hole + hole[:1]], 0.0065, m, NEAR, spot, flat=True, **place))
-        S([(0, 0.485, 0), (0, 0.56, 0), (0, 0.66, 0)], [[0.112, 0.09, 0.09, 0.3], [0.1, 0.07, 0.076, 0.22], [0.082, 0.05, 0.06, 0.1]], ALL, folds=24, steps=2)
-    # the trunk in one: waist, ribs, chest, the slope of the shoulders into the neck; over it the cloth
-    S([(0, 0.6, 0), (0, 0.66, 0), (0, 0.735, 0), (0, 0.77, -0.002), (0, 0.795, -0.005), (0, 0.812, -0.006), (0, 0.84, -0.002)], [[0.08, 0.05, 0.056, 0.12], [0.078, 0.044, 0.06, 0.12], [0.082, 0.044, 0.061, 0.06], [0.084, 0.04, 0.056, 0.03], [0.076, 0.034, 0.046, 0.0], [0.052, 0.0305, 0.037, 0.0], [0.03, 0.029, 0.03, 0.0]], ALL, folds=12, steps=2)
-    add(*bodice(K, m), *[fall_(K, m, s, foot) for s, foot in ((-1, max(low, 0.462)), (1, max(low, 0.446)))])
-    S([(0, 0.6, 0.0), (0, 0.612, 0.0), (0, 0.635, 0.0), (0, 0.67, 0.0), (0, 0.74, 0.0)], [[0.1, 0.07, 0.072, 0.12], [0.115, 0.089, 0.088, 0.2], [0.108, 0.08, 0.08, 0.22], [0.092, 0.06, 0.066, 0.15], [0.09, 0.052, 0.063, 0.05]], FROM_MID, folds=18, steps=2)
-    for s in (-1, 1):
-        F(s * 90, [on_body(s * 90, 0.79, -0.004), on_body(s * 90, 0.68, 0.006), on_body(s * 89, 0.585, 0.019), on_body(s * 90, max(low, 0.45), 0.016)], [[0.02, 0.008, 0.008, 0.1], [0.036, 0.013, 0.013, 0.4], [0.05, 0.018, 0.016, 0.5], [0.056, 0.018, 0.016, 0.55]], [1, 1], folds=6, steps=2, around=24)
-        S([(s * 0.047, 0.809, 0.03), (s * 0.063, 0.815, 0.012), (s * 0.077, 0.811, -0.01), (s * 0.086, 0.798, -0.032)], [[0.004, 0.004, 0.004, 0.2], [0.012, 0.011, 0.011, 0.35], [0.012, 0.011, 0.011, 0.35], [0.003, 0.003, 0.003, 0.2]], NEAR, folds=3, twist=420, steps=5, around=12)  # the twisted cloth on the shoulder
-    add(back_cloth(K, m, low))
-    for q in (140, 156, 172, 188, 204, 220):  # and as they are seen from further off
-        F(q, [on_body(q, 0.806, -0.012), on_body(q, 0.755, 0.0), on_body(180 + (q - 180) * 1.1, 0.64, 0.004), on_body(180 + (q - 180) * 1.15, max(0.51, low), 0.006)], [[0.005, 0.004], [0.011, 0.009], [0.013, 0.012], [0.0155, 0.014]], [1, 1], steps=2, around=10)
-    # arms: shoulder and upper arm in one, lost in the cloth below the elbow, or raised to the load
-    for s in (-1, 1):
-        if pose == "atlas":
-            # one body from the shoulder to the finger tips; the palm lies under the corner of the slab
-            S([(s * 0.03, 0.788, -0.006), (s * 0.078, 0.793, -0.006), (s * 0.113, 0.82, -0.004), (s * 0.147, 0.866, 0.004), (s * 0.163, 0.9, 0.012), (s * 0.157, 0.95, 0.028), (s * 0.139, 1.01, 0.05), (s * 0.126, 1.05, 0.066), (s * 0.117, 1.0705, 0.074), (s * 0.105, 1.0815, 0.079), (s * 0.09, 1.085, 0.083), (s * 0.0765, 1.0855, 0.086), (s * 0.064, 1.0865, 0.088)],
-              [[0.022, 0.026], [0.027, 0.031], [0.028, 0.031], [0.0245, 0.027], [0.0235, 0.025], [0.024, 0.025], [0.018, 0.019], [0.0128, 0.0148], [0.0122, 0.018], [0.0108, 0.021, 0.021, 0.0], [0.0088, 0.0215, 0.0215, 0.12], [0.0078, 0.0205, 0.0205, 0.4], [0.0062, 0.0175, 0.0175, 0.45]], ALL, folds=8, steps=2, around=32)
-        else:
-            S([(s * 0.035, 0.788, -0.007), (s * 0.074, 0.788, -0.008), (s * 0.1, 0.77, -0.009), (s * 0.1085, 0.728, -0.011), (s * 0.111, 0.68, -0.014), (s * 0.107, 0.63, -0.022), (s * 0.085, 0.58, -0.03)], [[0.019, 0.024], [0.0215, 0.028], [0.0235, 0.03], [0.022, 0.0275], [0.021, 0.025], [0.0205, 0.024], [0.018, 0.02]], ALL, steps=2, around=18)
-    add(*head(K, m, S))
+    """She stands with her weight on her right leg, whose folds fall straight like flutes; the left knee comes forward through the cloth."""
+    out = []
+    S = lambda path, rings, lv_=lv, **k: out.append(K.skin(path, rings, m, lv_, **k))
+    heights = [0, 3, 6, 10, 14, 18, 22, 25, 28, 31, 34, 38, 42, 46, 50, 54, 57, 60, 62, 64, 66, 68, 69.5, 71, 72.2, 73.4, 74.4, 75.5, 77, 79]
+    out.append(net(K, [[form(q, y) for q in range(-90, 91, 9)] for y in heights], m, NEAR, 0.3, steps=2))
+    out.append(net(K, [[form(q, y) for q in range(90, 271, 9)] for y in heights], m, NEAR, 0.3, steps=2))
+    limbs(S, pose)
+    head(K, m, S)
     return out
-
-
-FACE = ((0.853, 0.013, 0.022), (0.8565, 0.0165, 0.0345), (0.861, 0.0205, 0.0405), (0.867, 0.025, 0.0425), (0.875, 0.0295, 0.0425), (0.885, 0.0335, 0.0425), (0.898, 0.0365, 0.043), (0.912, 0.0382, 0.0435), (0.926, 0.039, 0.044), (0.94, 0.039, 0.0448), (0.952, 0.038, 0.0435), (0.968, 0.034, 0.038))  # height, half width, front
-
-
-def on_face(x, y, carved=True):
-    """How far forward the face stands at (x, y): brow, eyes in their hollows, a nose that widens to its wings, lips, cheeks and chin."""
-    w, f = table(FACE, y)
-    a = min(abs(x), w)
-    z = f * (1 - (a / w) ** 2.3) ** 0.47
-    if not carved:
-        return z
-    z += 0.0036 * bell_(y - 0.9375 - 0.0035 * math.sin(math.pi * min(1.0, max(0.0, (a - 0.003) / 0.03))), 0.0034) * step_((0.034 - a) / 0.012)
-    z -= 0.0072 * bell_(a - 0.0148, 0.0085) * bell_(y - 0.9296, 0.0056)
-    z += 0.0068 * bell_(a - 0.0152, 0.006) * bell_(y - 0.9268, 0.0036)
-    long = step_((0.94 - y) / 0.032)  # down the nose
-    z += (0.0045 + 0.0088 * long) * bell_(a, 0.0034 + 0.001 * long) * step_((y - 0.9018) / 0.005) * step_((0.948 - y) / 0.008)
-    z += 0.0042 * bell_(a - 0.0053, 0.0025) * bell_(y - 0.907, 0.0032)
-    z += 0.005 * max(0.0, 1 - (a / 0.0135) ** 2) * bell_(y - 0.8955 + 0.1 * a, 0.0027) + 0.0056 * max(0.0, 1 - (a / 0.0118) ** 2) * bell_(y - 0.8878 - 0.07 * a, 0.0031) - 0.0038 * max(0.0, 1 - (a / 0.0145) ** 2) * bell_(y - 0.8918, 0.0013)
-    return z + 0.0036 * bell_(a, 0.0095) * bell_(y - 0.868, 0.0075) - 0.0012 * bell_(a, 0.011) * bell_(y - 0.8795, 0.0035) + 0.0024 * bell_(a - 0.0215, 0.0085) * bell_(y - 0.9105, 0.01)
 
 
 def head(K, m, S):
-    """Neck, an even face of nobody, hair parted in the middle and drawn back in waves over the ears, a lock on each side, the plait behind."""
-    S([(0, 0.795, -0.008), (0, 0.812, -0.004), (0, 0.832, 0.0), (0, 0.865, 0.001), (0, 0.92, -0.002)], [[0.056, 0.032], [0.04, 0.0325], [0.0335, 0.0325], [0.0325, 0.033], [0.033, 0.034]], steps=2, around=18)
-    S([(0, 0.858, 0.018), (0, 0.872, 0.01), (0, 0.9, 0.004), (0, 0.94, 0.0), (0, 0.975, -0.004)], [[0.012, 0.014], [0.028, 0.03], [0.036, 0.038], [0.038, 0.041], [0.028, 0.03]], FROM_MID, steps=2, around=18)
-    out = []
-    heights = (0.853, 0.8565, 0.861, 0.867, 0.873, 0.878, 0.8818, 0.885, 0.8872, 0.8892, 0.8907, 0.8919, 0.8934, 0.8952, 0.8974, 0.9003, 0.9025, 0.905, 0.9072, 0.91, 0.9135, 0.9175, 0.9212, 0.9242, 0.9268, 0.9294, 0.932, 0.935, 0.9385, 0.943, 0.95, 0.96)
-    shares = (0, 0.065, 0.13, 0.195, 0.265, 0.335, 0.405, 0.48, 0.56, 0.66, 0.78, 0.9, 1)
-    out.append(net(K, [[[x, y, on_face(x, y)] for x in (table(FACE, y)[0] * q for q in [-a for a in shares[:0:-1]] + list(shares))] for y in heights], m))
-    lid = lambda points, w_, d_: K.skin([(x, y, on_face(x, y) + 0.0002) for x, y in points], [[w_ * 0.3, d_ * 0.3], *[[w_, d_]] * (len(points) - 2), [w_ * 0.3, d_ * 0.3]], m, NEAR, steps=1, around=6)
-    for s in (-1, 1):
-        out += [lid([(s * x, y) for x, y in ((0.0076, 0.9262), (0.011, 0.9296), (0.0155, 0.9306), (0.0198, 0.9293), (0.0238, 0.9258))], 0.0012, 0.0024), lid([(s * x, y) for x, y in ((0.0078, 0.9258), (0.0115, 0.9238), (0.0155, 0.9232), (0.0196, 0.9238), (0.0234, 0.9256))], 0.0009, 0.0016)]
-    # the hair: one mass from the face to behind the ears, its locks drawn as waves along it
-    rows = []
-    for r in range(24):
-        v, row = r / 23, []
-        for c in range(53):
-            t = c / 26 - 1
-            q = 119 * t
-            x0, y0 = 0.0352 * B_(q), 0.9185 + 0.0395 * A_(q)
-            a, b = (x0, y0, on_face(x0, y0, False) - 0.003), (0.046 * B_(q), 0.925 + 0.057 * A_(q), -0.02)
-            lock = math.cos(2 * math.pi * (4.7 * v + 0.42 * math.sin(2 * math.pi * 3.3 * abs(t) + 0.8)))
-            swell = (0.013 * math.sin(math.pi * v ** 0.7) ** 0.6 + 0.0027 * lock * math.sin(math.pi * min(1.0, 0.1 + v)) ** 0.5 - 0.005 * bell_(t, 0.03) * (1 - v)) * (1 - abs(t) ** 10)
-            p = [i + (j - i) * v for i, j in zip(a, b)]
-            row.append([p[0] + swell * B_(q), min(0.988, p[1] + swell * A_(q) * 0.9), p[2] + swell * 0.55])
-        rows.append(row)
-    out += halves(K, rows, m)
-    S([(0, 0.872, -0.03), (0, 0.9, -0.025), (0, 0.935, -0.02), (0, 0.965, -0.017), (0, 0.987, -0.016)], [[0.03, 0.02, 0.02], [0.044, 0.028, 0.034], [0.05, 0.034, 0.042], [0.048, 0.036, 0.042], [0.034, 0.03, 0.032]], FROM_MID, around=22, steps=2)
-    S([(0, 0.875, -0.024), (0, 0.9, -0.02), (0, 0.935, -0.016), (0, 0.965, -0.015), (0, 0.985, -0.015)], [[0.026, 0.02], [0.038, 0.03], [0.045, 0.038], [0.043, 0.038], [0.03, 0.028]], NEAR, around=16, steps=1)
-    for s in (-1, 1):
-        S([(s * 0.04, 0.905, -0.006), (s * 0.0415, 0.875, -0.004), (s * 0.043, 0.843, 0.0), (s * 0.047, 0.812, 0.008), (s * 0.05, 0.79, 0.022)], [[0.007, 0.007, 0.007, 0.3], [0.0095, 0.009, 0.009, 0.4], [0.0095, 0.009, 0.009, 0.4], [0.008, 0.0075, 0.0075, 0.4], [0.002, 0.002, 0.002, 0.2]], NEAR, folds=2, twist=-800, steps=5, around=8)
-    out.append(combed(K, m))
-    plait(K, m, S)
-    return out
+    S([(0.1, 76.9, 3.2), (0.1, 78.0, 2.4), (0.1, 80.0, 1.8), (0.1, 82.5, 1.5), (0.1, 85.0, 1.2), (0.1, 87.0, 1.0)], [[1.2, 1.6], [2.7, 3.0], [3.3, 3.5], [3.5, 3.7], [3.4, 3.5], [2.0, 2.2]], ALL, steps=2)
+    S([(0.1, 78.3, -0.6), (0.1, 80.0, 0.0), (0.1, 82.5, 0.3), (0.1, 85.0, 0.6), (0.1, 87.2, 0.8), (0.1, 88.0, 0.8)], [[3.6, 2.6], [4.3, 3.4], [5.0, 4.3], [5.1, 5.0], [4.0, 4.6], [1.5, 2.0]], ALL, steps=2)
 
 
 def basket(K, m="body"):
-    """What she carries: a cushion, a string of beads, eggs in their shells with slim darts between on a swelling bowl, and a square slab with a hollow edge."""
-    bowl = Bell([[0.0815, 1.024], [0.0875, 1.044], [0.096, 1.064], [0.1035, 1.084], [0.1045, 1.0945]], 0, 4)
-    out = [K.skin([(0, y, 0) for y in (0.98, 0.984, 0.994, 1.01, 1.024, 1.044, 1.064, 1.084, 1.0945)], [[q, q] for q in (0.055, 0.068, 0.0785, 0.082, 0.0805, 0.0865, 0.095, 0.1025, 0.1035)], m, MID, around=32, steps=1, hide="top"), K.cyl(0.07, 0.11, m, FAR, (0, 0.985, 0), top=0.102)]
-    long, low = 0.0535, 1.0405
-    wide = lambda v: 0.0152 * math.sin(math.pi * v ** 1.45) ** 0.62 if 0 < v < 1 else 0.0004
-    rows = [[[wide(v) * B_(q), low + long * v, bowl.r(low + long * v) - 0.0015 + 0.8 * wide(v) * A_(q)] for q in (-90, -58, -28, 0, 28, 58, 90)] for v in (0, 0.07, 0.2, 0.38, 0.56, 0.74, 0.88, 0.96, 1)]
-    out.append(net(K, rows, m, count=12, turn=[0, "i * 30", 0]))
-    edge = [(0.0205, 1.0935), (0.0213, 1.076), (0.0198, 1.062), (0.0168, 1.05), (0.0125, 1.0408), (0.0066, 1.0355)]
-    out.append(cord(K, [bowl.at(math.degrees(math.asin(x / bowl.r(y))), y, 0.001) for x, y in [(-x, y) for x, y in edge] + [(0, 1.0338)] + edge[::-1]], 0.0038, m, NEAR, flat=True, count=12, turn=[0, "i * 30", 0]))
-    out.append(K.skin([bowl.at(0, y, 0.0) for y in (1.0365, 1.06, 1.0935)], [[0.0012, 0.0015], [0.0035, 0.005], [0.0042, 0.006]], m, NEAR, around=4, steps=1, hide="top bottom", count=12, turn=[0, "i * 30 + 15", 0]))
-    out += [K.lathe([[0.0785, 1.0185], [0.0852, 1.0215], [0.0852, 1.0285], [0.08, 1.032]], m, NEAR)]
+    """What she carries: a cushion that rests on her hair, a string of beads, eggs in their shells with slim darts between on a swelling bowl, and a square slab with a hollow edge."""
+    bowl = Bell([[7.95, 90.4], [8.35, 91.8], [8.85, 93.2], [9.25, 94.5], [9.35, 95.4]], 0, 4)
+    out = [K.skin([(0, y, 0) for y in (84.7, 85.0, 85.8, 86.8, 87.9, 89.0, 89.9, 91.8, 93.2, 94.5, 95.4)], [[q, q] for q in (3.0, 5.2, 6.2, 6.9, 7.45, 7.8, 7.9, 8.3, 8.8, 9.2, 9.3)], m, MID, around=36, steps=1, hide="top bottom"), K.cyl(6.2, 10.5, m, FAR, (0, 85, 0), top=9.2)]
+    long, low = 4.65, 90.75
+    wide = lambda v: 1.36 * math.sin(math.pi * v ** 1.45) ** 0.62 if 0 < v < 1 else 0.03
+    rows = [[[wide(v) * B_(q), low + long * v, bowl.r(low + long * v) - 0.13 + 0.8 * wide(v) * A_(q)] for q in (-90, -58, -28, 0, 28, 58, 90)] for v in (0, 0.07, 0.2, 0.38, 0.56, 0.74, 0.88, 0.96, 1)]
+    out.append(net(K, rows, m, thick=0.3, count=12, turn=[0, "i * 30", 0]))
+    edge = [(1.8, 95.3), (1.87, 93.75), (1.74, 92.5), (1.48, 91.45), (1.1, 90.7), (0.58, 90.2)]
+    out.append(cord(K, [bowl.at(math.degrees(math.asin(x / bowl.r(y))), y, 0.08) for x, y in [(-x, y) for x, y in edge] + [(0, 90.05)] + edge[::-1]], 0.33, m, NEAR, flat=True, count=12, turn=[0, "i * 30", 0]))
+    out.append(K.skin([bowl.at(0, y, 0.0) for y in (90.3, 92.4, 95.3)], [[0.1, 0.13], [0.3, 0.43], [0.36, 0.52]], m, NEAR, around=4, steps=1, hide="top bottom", count=12, turn=[0, "i * 30 + 15", 0]))
+    out.append(K.lathe([[7.5, 89.35], [8.2, 89.6], [8.2, 90.2], [7.6, 90.5]], m, NEAR))
     # the slab: fillet, hollow, fillet
-    out += [K.ring([[-0.02, 1.094], [0.004, 1.096], [0.004, 1.106], [0.006, 1.118], [0.011, 1.127], [0.018, 1.132], [-0.02, 1.133]], C_SQUARE(0.104), m, MID), K.box(0.2, 0.04, 0.2, m, ALL, (0, 1.0945, 0)), K.box(0.244, 0.0165, 0.244, m, ALL, (0, 1.1315, 0), round="0.003")]
+    out += [K.ring([[-1.7, 95.3], [0.3, 95.45], [0.3, 96.3], [0.45, 97.3], [0.85, 98.1], [1.4, 98.5], [-1.7, 98.6]], C_SQUARE(9.0), m, MID), K.box(17.4, 3.4, 17.4, m, ALL, (0, 95.35, 0)), K.box(20.4, 1.5, 20.4, m, ALL, (0, 98.5, 0), round="0.003")]
     return out
 
 
 C_SQUARE = lambda a: [[-a, -a], [a, -a], [a, a], [-a, a]]
 fg = Kit("fh", "yp")
-figured = recipe("column_figure", "Figure as a column", M + "draped figures of 1.80 to 3.50 m under a slab of 0.50 to 0.90 m, on a block of 15 to 60 cm; terms that grow out of a tapering post from the Renaissance on", ["fh * 0.4", "h", "fh * 0.4"],
-    [H(2.6, 1.2, 6.5), length("w", "Largura da base", "Width of the base", 0.8, 0.4, 2.4, "r"), choice("pose", "Figura", "Figure", "robe", ("robe", "Cariátide, em repouso", "Caryatid, at rest"), ("atlas", "Braços erguidos à carga", "Arms raised to the load"), ("term", "Sobre pilastra", "On a tapering post")), length("plinth", "Altura do pedestal", "Height of the pedestal", 0.2, 0.08, 1.2, step=0.02), STONE("marble_aged")],
+figured = recipe("column_figure", "Figure as a column", M + "draped figures of 1.80 to 3.50 m under a slab of 0.50 to 0.90 m, on a block of 15 to 60 cm; terms that grow out of a tapering post from the Renaissance on", ["bw", "h", "bw"],
+    [H(2.6, 1.2, 6.5), length("w", "Largura da base", "Width of the base", 0.72, 0.36, 2.4, "r"), choice("pose", "Figura", "Figure", "robe", ("robe", "Cariátide, em repouso", "Caryatid, at rest"), ("atlas", "Braços erguidos à carga", "Arms raised to the load"), ("term", "Sobre pilastra", "On a tapering post")), length("plinth", "Altura do pedestal", "Height of the pedestal", 0.2, 0.08, 1.2, step=0.02), STONE("marble_aged")],
     [box("bw", "yp + 0.001", "bw", [0, 0, 0], "body", ALL, round=0.012), *[on(f"pose == {k}", figure(fg, "body", q)) for k, q in enumerate(("robe", "atlas", "term"))], basket(fg)],
-    dict(yp="min(plinth, h * 0.35)", fh="(h - yp) / 1.1482", bw="clamp(w, fh * 0.36, fh * 0.4)"), loose=True, over="fh * 0.05", facts=[fact("figure", "Altura da figura", "Height of the figure", "fh", "m")], anchors=[under("bw")])
+    dict(yp="min(plinth, h * 0.35)", fh="(h - yp) / 100", bw="clamp(w, fh * 27.6, fh * 34)"), loose=True, over="fh * 1", facts=[fact("figure", "Altura da figura", "Height of the figure", "fh * 88", "m")], anchors=[under("bw")])
 
 # ------------------------------------------------------------------ a tree trunk with the bark off, as it grew
 lr = lambda k: f"(1 - 0.16 * {k} / 7 + 0.09 * (rand({k * 13 + 5}) - 0.5))"
