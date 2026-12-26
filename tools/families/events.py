@@ -4,6 +4,7 @@ import math
 from lib import *
 from farm import hoop, lean, slopes
 from leisure_b import D, H, M, METAL, W, fore, side
+from facade import S
 from parts import on
 
 TARP = lambda id, pt, en, d, when=None: stuff(id, pt, en, d, "tarp fabric", when)
@@ -160,6 +161,19 @@ circus = recipe("circus_tent", "Circus tent", M + "circus of 16 to 44 m with 2 o
 
 # ------------------------------------------------------------------ ticket stand
 wx_ = lambda k: f"(-wb / 2 + wb * (({k}) + 0.5) / wins)"
+
+
+def word(text, cap, y, z, m="safety_yellow"):
+    """A word of raised letters in the middle of a board."""
+    gap, out = 0.3, []
+    whole = sum(S[c][0] for c in text) + gap * (len(text) - 1)
+    at = -whole / 2
+    for c in text:
+        out += [tube(None, [[f"({cap}) * {at + a:.4f}", f"({cap}) * {b:.4f}", 0] for a, b in stroke], [0, y, z], m, MID, points=[[-0.035, -0.012], [0.035, -0.012], [0.035, 0.012], [-0.035, 0.012]]) for stroke in S[c][1]]
+        at += S[c][0] + gap
+    return out
+
+
 ticket = recipe("ticket_stand", "Ticket stand", M + "ticket window of 1.20 to 1.60 m per attendant, counter of 30 cm at 1.00 m, glass with a money slot and speaking hole, door of 80 cm behind, queue with posts every 1.50 m", ["w", "h", "d + (queue ? 2.15 : 0.84)"],
     [W(2.4, 1.7, 6), D(1.7, 1.4, 2.6), H(3.5, 3.1, 4.4), switch("queue", "Fila com cordas", "Queue ropes", True), switch("bulbs", "Lâmpadas em volta da placa", "Lamps round the sign", True), TARP("cloth", "Toldo", "Awning", "tarp_red"), TARP("second", "Listras do toldo", "Awning stripes", "tarp_white"), PAINT("board", "Cabine", "Booth", "lacquer_white"), PAINT("trim", "Molduras", "Trim", "safety_red")],
     [box("wb + 0.1", 0.1, "d + 0.1", [0, 0, "zb"], "concrete_fair", ALL, round=0.012), box("wb - 0.1", 0.01, "d - 0.1", [0, 0.1, "zb"], "floor_planks", NEAR, hide="bottom"),
@@ -177,7 +191,7 @@ ticket = recipe("ticket_stand", "Ticket stand", M + "ticket window of 1.20 to 1.
      box("wb + 0.24", 0.1, "d + 0.24", [0, "yr", "zb"], "trim", ALL, round=0.01), box("wb + 0.1", 0.05, "d + 0.1", [0, "yr + 0.1", "zb"], "board", ALL, round=0.006),
      # the sign: a great ticket with its notches, a star and two rows of holes
      prism(0.07, [["-tk", 0], ["-0.12", 0], ["-0.08", 0.05], [0.08, 0.05], [0.12, 0], ["tk", 0], ["tk", "th * 0.34"], ["tk - 0.07", "th * 0.4"], ["tk - 0.07", "th * 0.6"], ["tk", "th * 0.66"], ["tk", "th"], ["-tk", "th"], ["-tk", "th * 0.66"], ["0.07 - tk", "th * 0.6"], ["0.07 - tk", "th * 0.4"], ["-tk", "th * 0.34"]], [0, "yr + 0.15", "zf - 0.05"], "safety_yellow", ALL), prism(0.012, [["0.16 - tk", 0.09], ["tk - 0.16", 0.09], ["tk - 0.16", "th - 0.09"], ["0.16 - tk", "th - 0.09"]], [0, "yr + 0.15", "zf - 0.012"], "trim", ALL),
-     prism(0.02, [[f"th * {0.27 if k % 2 == 0 else 0.112} * {cs(90 + k * 36)}", f"th * {0.27 if k % 2 == 0 else 0.112} * {sn(90 + k * 36)}"] for k in range(10)], ["(i - 1) * tk * 0.52", "yr + 0.15 + th * 0.48", "zf + 0.002"], "safety_yellow", MID, count=3), box(0.05, "th - 0.05", 0.3, [f"{side} * tk * 0.6", "yr + 0.15", "zf - 0.23"], "trim", NEAR, count=2),
+     *word("TICKETS", "min(th * 0.42, tk * 0.27)", "yr + 0.15 + th * 0.29", "zf + 0.002"), box(0.05, "th - 0.05", 0.3, [f"{side} * tk * 0.6", "yr + 0.15", "zf - 0.23"], "trim", NEAR, count=2),
      on("bulbs", [box(0.045, 0.045, 0.045, ["(0.09 - tk) + (2 * tk - 0.18) * (i % nl_) / (nl_ - 1)", "yr + 0.15 + (i < nl_ ? 0.035 : th - 0.075)", "zf - 0.003"], "bulb_amber", NEAR, count="2 * nl_", when="abs(i % nl_ - (nl_ - 1) / 2) > 0.6 || i >= nl_"), box("wb * 0.5", 0.03, 0.08, [0, "yr - 0.032", "zb"], "lamp_strip", NEAR)]),
      # the queue: posts on round feet with ropes between them
      on("queue", [cyl(0.15, 0.03, ["(floor(i / 2) - np / 2) * 1.05", 0, "zf + 0.85 + 0.95 * (i % 2)"], "brass", MID, count="2 * np + 2", round=0.008), cyl(0.024, 0.92, ["(floor(i / 2) - np / 2) * 1.05", 0.02, "zf + 0.85 + 0.95 * (i % 2)"], "brass", MID, count="2 * np + 2"), box(0.07, 0.98, 0.07, ["(floor(i / 2) - np / 2) * 1.05", 0, "zf + 0.85 + 0.95 * (i % 2)"], "brass", FAR, count="2 * np + 2", hide="bottom"), ball(0.045, ["(floor(i / 2) - np / 2) * 1.05", 0.96, "zf + 0.85 + 0.95 * (i % 2)"], "brass", NEAR, count="2 * np + 2"),

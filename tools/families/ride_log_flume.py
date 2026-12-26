@@ -244,10 +244,10 @@ def boats():
 def spray():
     """Where a chute runs out: broken water that lies in the trough. A swell of low round domes that run into one another, close and
     white at the chute's foot, lower, thinner and further apart downstream."""
-    dome = [["r_", -0.02], ["0.93 * r_", "0.3 * hy"], ["0.74 * r_", "0.66 * hy"], ["0.42 * r_", "0.92 * hy"], [0, "hy"]]
+    dome = [["r_", -0.01], ["0.68 * r_", "0.72 * hy"], [0, "hy"]]
     out = []
     for x, z in ((A, "(zl + c1)"), (B, "(zb + c2)")):
-        for far, power, wide, high, many, m, lv, seed in ((3.0, 1.5, 0.2, 0.13, 46, "water_white", NEAR, 0), (4.4, 1.0, 0.24, 0.06, 26, "water_foam", NEAR, 300), (6.0, 0.8, 0.36, 0.018, 20, "film_milky", MID, 600), (2.6, 1.3, 0.42, 0.12, 12, "water_white", [1, 1], 0)):
+        for far, power, wide, high, many, m, lv, seed in ((3.0, 1.5, 0.2, 0.13, 38, "water_white", NEAR, 0), (4.4, 1.0, 0.24, 0.06, 22, "water_foam", NEAR, 300), (6.0, 0.8, 0.36, 0.018, 14, "film_milky", NEAR, 600), (2.6, 1.3, 0.42, 0.12, 5, "water_white", [1, 1], 0)):
             # t: how far downstream, 0 to 1; a dome is lower and smaller the further it has drifted
             own = dict(t=f"pow((i + rand(i + {seed})) / n, {power})", r_=f"{wide} * (0.55 + 0.7 * rand(i + {seed + 60})) * (1.1 - 0.45 * t)", hy=f"{high} * (0.45 + 0.7 * rand(i + {seed + 120})) * (1.08 - 0.75 * t)")
             out.append(lathe(dome, [f"{r4(X0 + x)} + (0.9 - r_) * (2 * rand(i + {seed + 180}) - 1)", 1.5, f"{z} - 0.6 + {far} * t"], m, lv, count=many, let=own))
