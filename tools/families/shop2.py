@@ -92,7 +92,7 @@ def meat(kind, many, make, u="0", s="0", p="0.02"):
 R3 = lambda a: round(a, 4)
 STEAK = [(-0.3, -0.045), (0.1, -0.06), (0.36, -0.035), (0.4, 0.02), (0.3, 0.055), (0.0, 0.05), (-0.22, 0.062), (-0.4, 0.02)]
 ROUND9, SLICE = ([[R3(r * math.cos(q * 2 * math.pi / n)), R3(r * math.sin(q * 2 * math.pi / n))] for q in range(n)] for r, n in ((0.0185, 9), (0.064, 14)))
-COIL = [[R3((0.044 + 0.0039 * q) * math.cos(q * math.pi / 5)), 0, R3((0.044 + 0.0039 * q) * math.sin(q * math.pi / 5))] for q in range(19)]
+COIL = [[R3((0.044 + 0.0039 * q) * math.cos(q * math.pi / 5)), 0, R3((0.044 + 0.0039 * q) * math.sin(q * math.pi / 5))] for q in range(18)]
 case_parts, case_move = showcase("low", "min(0.26, (h - low) * 0.7)", front="front", slab="d * 0.4")
 butcher = recipe("meat_counter", "Meat counter", M + "refrigerated counter of 1.25 to 3.75 m by 90 cm to 1.20 m and 1.20 to 1.30 m high, curved glass, tray of 30 cm, scale for 15 to 30 kg, goods at 0-4 degrees", ["w", "h", "d"],
     [W(1.6, 1.0, 5), D(1.05, 0.85, 1.3), H(1.22, 1.1, 1.4), switch("scale", "Balança", "Scale", True), stuff("front", "Frente", "Front", "lacquer_white", "paint wood metal tile"), ACCENT("safety_red", "Faixa", "Band"), INOX("steel_brushed", "Inox", "Stainless steel")],

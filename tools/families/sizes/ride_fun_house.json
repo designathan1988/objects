@@ -1,0 +1,45 @@
+{
+ "city.rides": {
+  "fun_house": [
+   [
+    {
+     "w": 12.6
+    },
+    "12.6 m"
+   ],
+   [
+    {
+     "w": 13,
+     "pa": "enamel_turquoise",
+     "pb": "enamel_red"
+    },
+    "13 m, red and turquoise"
+   ],
+   [
+    {},
+    "13.5 m, as it comes"
+   ],
+   [
+    {
+     "w": 14.5,
+     "lit": false
+    },
+    "14.5 m, without its bulbs"
+   ],
+   [
+    {
+     "w": 15.5,
+     "pa": "enamel_orange",
+     "pb": "enamel_blue"
+    },
+    "15.5 m, blue and orange"
+   ],
+   [
+    {
+     "w": 17
+    },
+    "17 m"
+   ]
+  ]
+ }
+}

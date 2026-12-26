@@ -26,7 +26,6 @@
   {"id": "fl_", "is": "min(0.05, 0.021 * layers - 0.014)"},
   {"id": "nk", "is": "max(3, round(w / 0.07))"},
   {"id": "nr", "is": "clamp(round(roll * 170), 14, 40)"},
-  {"id": "ribs", "is": "max(3, round(w / 0.085))"},
   {"id": "zlen", "is": "d + 0.17 + back * tan(9) + (fringe ? 0.066 : 0)"},
   {"id": "zs_", "is": "zlen / 2 - (fringe ? 0.066 : 0)"},
   {"id": "zb_", "is": "zs_ - d"}
@@ -42,10 +41,9 @@
   {"shape": "box", "size": [0.03, 0.006, 0.026], "at": ["(i == 0 ? -1 : 1) * w * 0.2", "roll - 0.0005", 0.01], "count": 2, "round": 0.002, "material": "brass", "levels": [0, 0], "when": "form == 1"},
   {"shape": "box", "let": [{"id": "a_", "is": "floor(i / 2) * 360 / nr"}], "size": [0.05, 0.0022, 0.0045], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.022)", "roll / 2 + roll * 0.485 * cos(a_)", "roll * 0.485 * sin(a_)"], "count": "fringe ? 2 * nr : 0", "turn": ["a_", 0, 0], "material": "trim", "levels": [0, 0], "when": "form == 1"},
   {"shape": "tube", "path": [["0", "0.006 + 0", "zs_"], ["0", "0.006 + 0", "zb_ + 0"], ["0", "back + 0", "zb_ + 0 - back * tan(9)"], ["0", "back + 0", "zb_ - 0.13 - 0 - back * tan(9)"], ["0", "back - fl", "zb_ - 0.15 - 0 - back * tan(9)"]], "at": [0, 0, 0], "radius": "w / 2", "bend": 0.045, "section": "flat", "thick": 0.007, "material": "cloth", "levels": [0, 2], "when": "form == 2"},
-  {"shape": "tube", "path": [["-w / 2 + 0.035 + (w - 0.07) * i / (ribs - 1)", "0.006 + 0.0035", "zs_"], ["-w / 2 + 0.035 + (w - 0.07) * i / (ribs - 1)", "0.006 + 0.0035", "zb_ + 0.0035"], ["-w / 2 + 0.035 + (w - 0.07) * i / (ribs - 1)", "back + 0.0035", "zb_ + 0.0035 - back * tan(9)"], ["-w / 2 + 0.035 + (w - 0.07) * i / (ribs - 1)", "back + 0.0035", "zb_ - 0.13 - 0.0035 - back * tan(9)"], ["-w / 2 + 0.035 + (w - 0.07) * i / (ribs - 1)", "back - fl", "zb_ - 0.15 - 0.0035 - back * tan(9)"]], "at": [0, 0, 0], "radius": 0.0045, "bend": 0.045, "count": "ribs", "section": "square", "material": "cloth", "levels": [0, 0], "when": "form == 2"},
   {"shape": "box", "size": ["w + 0.002", 0.0085, 0.03], "at": [0, 0.0015, "zs_ - 0.05 - 0.055 * i"], "count": 3, "round": 0.002, "material": "trim", "levels": [0, 2], "when": "form == 2"},
-  {"shape": "box", "size": ["w + 0.002", 0.03, 0.0085], "at": [0, "back - fl + 0.035 + 0.055 * i", "zb_ - 0.15 - back * tan(9)"], "count": "min(3, floor((fl - 0.08) / 0.055) + 1)", "round": 0.002, "material": "trim", "levels": [0, 1], "when": "form == 2"},
-  {"shape": "card", "size": ["w / nk * 1.03", 0.072], "at": ["-w / 2 + w / nk * (i + 0.5)", 0.007, "zs_ - 0.004"], "count": "fringe ? nk : 0", "turn": ["-87 - 1.5 * rand(i)", 0, "180 + 3 * (rand(i + 3) - 0.5)"], "picture": "fringe", "material": "trim", "levels": [0, 0], "when": "form == 2"},
+  {"shape": "box", "size": ["w + 0.002", 0.03, 0.0085], "at": [0, "back - fl + 0.035 + 0.055 * i", "zb_ - 0.15 - back * tan(9) + 0.02 * (0.05 + 0.055 * i) / fl"], "count": "min(3, floor((fl - 0.08) / 0.055) + 1)", "round": 0.002, "turn": ["atan2(0.02, fl)", 0, 0], "material": "trim", "levels": [0, 1], "when": "form == 2"},
+  {"shape": "card", "size": ["w / nk * 1.03", 0.072], "at": ["-w / 2 + w / nk * (i + 0.5)", 0.007, "zs_ - 0.004"], "count": "fringe ? nk : 0", "turn": ["-92 - 1.5 * rand(i)", 180, 0], "picture": "fringe", "material": "trim", "levels": [0, 0], "when": "form == 2"},
   {"shape": "box", "size": ["w - 0.01", 0.002, 0.066], "at": [0, 0.0035, "zs_ + 0.033"], "when": "(fringe) && (form == 2)", "material": "trim", "levels": [1, 2]},
   {"shape": "card", "size": ["w / nk * 1.03", 0.072], "at": ["-w / 2 + w / nk * (i + 0.5)", "back - fl + 0.005", "zb_ - 0.15 - back * tan(9)"], "count": "fringe ? nk : 0", "turn": ["4 * rand(i)", 180, "180 + 3 * (rand(i + 5) - 0.5)"], "picture": "fringe", "material": "trim", "levels": [0, 0], "when": "form == 2"}
  ]

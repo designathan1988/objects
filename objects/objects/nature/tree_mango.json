@@ -43,7 +43,7 @@
   {"id": "fine", "is": "min(0.004, 0.012 * cr)"},
   {"id": "dig", "is": "min(0.05, 0.1 * bo)"},
   {"id": "yf", "is": "min(0.25 * bo, 0.3 * r0 + 0.12 * bo)"},
-  {"id": "lots", "is": "min(270, (500 - nt - 5 * mm - 4 * age) / dense - 160)"}
+  {"id": "lots", "is": "min(210, (500 - nt - 5 * mm - 4 * age) / dense - 160)"}
  ],
  "parts": [
   {"shape": "cyl", "let": [{"id": "x0_", "is": "0"}, {"id": "y0_", "is": "0 - dig"}, {"id": "z0_", "is": "0"}, {"id": "dx_", "is": "(off * (yf) / ht + wa * (sin((yf) / ht * 200 + p1) - sin(p1))) - x0_"}, {"id": "dy_", "is": "yf - y0_"}, {"id": "dz_", "is": "(wa * (sin((yf) / ht * 180 + p2) - sin(p2))) - z0_"}, {"id": "ra_", "is": "r0 * 1.4"}, {"id": "rb_", "is": "(r0 * (1 - 0.22 * min(yf, bo) / bo - 0.42 * max(0, yf - bo) / (yt - bo)))"}, {"id": "flat_", "is": "sqrt(dx_ * dx_ + dz_ * dz_)"}, {"id": "dl_", "is": "max(0.002, sqrt(flat_ * flat_ + dy_ * dy_)) + 0.05 * (ra_ + rb_)"}], "size": ["ra_", "dl_", "rb_"], "at": ["x0_ + dx_ / 2", "y0_ + dy_ / 2 - dl_ / 2", "z0_ + dz_ / 2"], "count": 1, "turn": ["atan2(flat_, dy_)", "atan2(dx_, dz_)", 0], "grain": "y", "material": "bark", "levels": [0, 2]},

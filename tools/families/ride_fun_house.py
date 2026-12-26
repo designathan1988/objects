@@ -27,13 +27,13 @@ def lion():
         part_ = turns[q * 5:q * 5 + 6]
         out.append(swept(flat_row(part_), [[r4(a * 0.965), r4(b - 0.07), 0] for a, b in part_], ["xm", 0, 0], m, MID, fit=True, when="lit"))
     # mane: two rings of flames; ears; face with the mouth cut out of it; muzzle, nose, eyes, brows
-    for ring, (n, r0, r1, first, m, z) in enumerate(((18, 1.5, 1.86, 0, "enamel_orange", 0.03), (18, 1.4, 1.68, 10, "enamel_red", 0.075))):
+    for ring, (n, r0, r1, first, m, z) in enumerate(((18, 1.45, 1.93, 0, "enamel_orange", 0.03), (18, 1.4, 1.74, 10, "enamel_red", 0.075))):
         for q in range(n):
             a = first + q * 360 / n
             if 235 < a % 360 < 305:
                 continue
-            tip, wide = (lambda r, b: [r4(r * co(b)), r4(3.3 + 1.27 * r * si(b))]), 14
-            out.append(prism(0.05, [tip(r0, a - wide), tip(r1, a - 3), tip(r1 * 1.0, a + 3), tip(r0, a + wide)], ["xm", 0, z], m, MID))
+            tip, wide = (lambda r, b: [r4(r * co(b)), r4(3.3 + 1.27 * r * si(b))]), 13
+            out.append(prism(0.05, [tip(r0, a - wide), tip(r1, a - 1), tip(r1, a + 1), tip(r0, a + wide)], ["xm", 0, z], m, MID))
     face = oval(1.52, 1.98, 32, 3.3, 5.625)
     right, left = [p for p in face if float(p[0]) > 0.88 and float(p[1]) < 3.3], [p for p in face if float(p[0]) < -0.88 and float(p[1]) < 3.3]
     high = [p for p in face if float(p[1]) >= 3.3]
@@ -43,7 +43,7 @@ def lion():
     out += [swept(flat(0.17, 0.16), [[a, b, 0] for a, b in lip], ["xm", 0, 0.17], "enamel_red", ALL), prism(0.14, oval(0.52, 0.34, 18), [f"xm + {two_} * 0.46", 3.62, 0.2], "enamel_cream", MID, count=2, round=0.05), prism(0.16, [[-0.34, 0.16], [-0.28, 0.0], [-0.06, -0.2], [0.06, -0.2], [0.28, 0.0], [0.34, 0.16], [0.2, 0.24], [-0.2, 0.24]], ["xm", 4.0, 0.26], "enamel_night", MID, round=0.04),
             prism(0.02, polygon(0.035, 8), ["xm + (i < 3 ? -1 : 1) * (0.36 + 0.14 * (i % 3))", "3.56 + 0.1 * (i % 3 == 1 ? 1 : 0)", 0.275], "enamel_night", NEAR, count=6)]
     out += [prism(0.08, oval(0.34, 0.42, 20), [f"xm + {two_} * 0.56", 4.55, 0.17], "enamel_cream", MID, count=2, round=0.02), prism(0.05, oval(0.19, 0.24, 16), [f"xm + {two_} * 0.5", 4.5, 0.22], "enamel_green", MID, count=2), prism(0.04, oval(0.1, 0.13, 12), [f"xm + {two_} * 0.48", 4.48, 0.26], "enamel_night", NEAR, count=2), prism(0.02, oval(0.045, 0.045, 8), [f"xm + {two_} * 0.48 + 0.06", 4.57, 0.285], "enamel_cream", NEAR, count=2),
-            prism(0.08, [[-0.36, 0.0], [0.3, 0.12], [0.34, 0.24], [0.02, 0.26], [-0.34, 0.14]], ["xm + 0.6", 4.98, 0.18], "enamel_orange", MID), prism(0.08, [[-0.3, 0.12], [0.36, 0.0], [0.34, 0.14], [-0.02, 0.26], [-0.34, 0.24]], ["xm - 0.6", 4.98, 0.18], "enamel_orange", MID)]
+            prism(0.08, [[-0.36, 0.0], [0.3, 0.12], [0.34, 0.24], [0.02, 0.26], [-0.34, 0.14]], ["xm - 0.6", 4.98, 0.18], "enamel_orange", MID), prism(0.08, [[-0.3, 0.12], [0.36, 0.0], [0.34, 0.14], [-0.02, 0.26], [-0.34, 0.24]], ["xm + 0.6", 4.98, 0.18], "enamel_orange", MID)]
     # teeth under the upper lip, two of them long; they end 2.2 m over the floor
     for x, y, wide, long in ((-0.55, 3.08, 0.2, 0.2), (0.55, 3.08, 0.2, 0.2), (-0.32, 3.2, 0.22, 0.17), (0.32, 3.2, 0.22, 0.17), (-0.1, 3.25, 0.2, 0.15), (0.1, 3.25, 0.2, 0.15)):
         out.append(prism(0.08, [[-wide / 2, 0.06], [-wide / 2, -long * 0.5], [0, -long], [wide / 2, -long * 0.5], [wide / 2, 0.06]], [f"xm + {x}", y, 0.12], "enamel_cream", MID, round=0.015))
@@ -82,13 +82,13 @@ def house():
         tilt = dict(turn=[0, 0, lean])
         y = r4(UF + 1.32 + 0.09 * (q % 2))
         ring = [[-wide / 2, -0.6], [wide / 2 + 0.08, -0.55], [wide / 2 - 0.03, 0.62], [-wide / 2 - 0.1, 0.52]]
-        out += [prism(0.09, [[r4(a * 1.16), r4(b * 1.13)] for a, b in ring], [x, y, r4(ZW + 0.08)], ("enamel_cream", "enamel_yellow")[q % 2], MID, **tilt), prism(0.03, ring, [x, y, r4(ZW + 0.13)], "enamel_night", MID, when="!lit", **tilt), prism(0.03, ring, [x, y, r4(ZW + 0.13)], "globe_opal", MID, when="lit", **tilt), prism(0.03, [[-0.03, -0.58], [0.03, -0.58], [0.03, 0.57], [-0.03, 0.57]], [x, y, r4(ZW + 0.16)], "enamel_cream", NEAR, **tilt), prism(0.03, [[-wide / 2, -0.03], [wide / 2, -0.03], [wide / 2, 0.03], [-wide / 2, 0.03]], [x, y, r4(ZW + 0.16)], "enamel_cream", NEAR, **tilt)]
+        out += [prism(0.09, [[r4(a * 1.16), r4(b * 1.13)] for a, b in ring], [x, y, r4(ZW + 0.08)], ("enamel_cream", "enamel_yellow")[q % 2], MID, **tilt), prism(0.03, ring, [x, y, r4(ZW + 0.13)], "enamel_night", MID, when="!lit", **tilt), prism(0.03, ring, [x, y, r4(ZW + 0.13)], "bulb_warm", MID, when="lit", **tilt), prism(0.03, [[-0.03, -0.58], [0.03, -0.58], [0.03, 0.57], [-0.03, 0.57]], [x, y, r4(ZW + 0.16)], "enamel_cream", NEAR, **tilt), prism(0.03, [[-wide / 2, -0.03], [wide / 2, -0.03], [wide / 2, 0.03], [-wide / 2, 0.03]], [x, y, r4(ZW + 0.16)], "enamel_cream", NEAR, **tilt)]
     # chromed poles from floor to roof, and the rails with crossing bars; the lower one leaves no gap but the mouth
     out += [post(0.045, r4(TOP - DK), ["xl + 0.05 + (xe - xl - 0.1) * i / (n - 1)", DK, -0.09], "chrome", MID, 10, count="round((xe - xl) / 2.6) + 1"), box(0.09, r4(TOP), 0.09, ["i == 0 ? xl + 0.05 : xe - 0.05", 0, -0.09], "chrome", FAR, count=2)]
     for a, y, gap in (("xl", DK, 0), ("xl", UF, 0)):
         wide = f"((xe - {a} - 0.1) / nr)"
         place = lambda: [f"{a} + 0.05 + {wide} * (i + 0.5)", y, -0.055]
-        out += [swept(flat(0.045, 0.045), [["0.03 - wr / 2", 0.1, 0], ["0.03 - wr / 2", 1.08, 0], ["wr / 2 - 0.03", 1.08, 0], ["wr / 2 - 0.03", 0.1, 0], ["0.03 - wr / 2", 0.1, 0]], place(), "chrome", MID, count="nr"), rod(0.011, [[f"(wr - 0.08) * {r4(q / 10 - 0.5)}", 0.12 if q % 2 == 0 else 1.06, 0] for q in range(11)], place(), "chrome", NEAR, count="nr"), rod(0.011, [[f"(wr - 0.08) * {r4(q / 10 - 0.5)}", 1.06 if q % 2 == 0 else 0.12, 0] for q in range(11)], place(), "chrome", NEAR, count="nr"), box("xe - xl", 0.05, 0.04, ["(xe + xl) / 2", r4(y + 1.05), -0.055], "chrome", FAR)]
+        out += [swept(flat(0.045, 0.045), [["0.03 - wr / 2", 0.1, 0], ["0.03 - wr / 2", 1.08, 0], ["wr / 2 - 0.03", 1.08, 0], ["wr / 2 - 0.03", 0.1, 0], ["0.03 - wr / 2", 0.1, 0]], place(), "chrome", MID, count="nr"), rod(0.014, [[f"(wr - 0.08) * {r4(q / 5 - 0.5)}", 0.14 if q % 2 == 0 else 1.03, 0] for q in range(6)], place(), "chrome", NEAR, count="nr"), rod(0.014, [[f"(wr - 0.08) * {r4(q / 5 - 0.5)}", 1.03 if q % 2 == 0 else 0.14, 0] for q in range(6)], place(), "chrome", NEAR, count="nr"), box("xe - xl", 0.05, 0.04, ["(xe + xl) / 2", r4(y + 1.05), -0.055], "chrome", FAR)]
     # the rail round the stairs' opening above, and at the balcony's right end behind the slide's way in
     out += [rod(0.022, [["xs1 + 0.04", UF, -2.32], ["xs1 + 0.04", UF + 1.08, -2.32], ["xs1 + 0.04", UF + 1.08, -1.24], ["xs0 + 0.05", UF + 1.08, -1.24], ["xs0 + 0.05", UF, -1.24]], [0, 0, 0], "chrome", MID), rod(0.014, [["xs1 + 0.04", UF + 0.55, -2.32], ["xs1 + 0.04", UF + 0.55, -1.24], ["xs0 + 0.05", UF + 0.55, -1.24]], [0, 0, 0], "chrome", NEAR), rod(0.011, [[f"xs0 + (xs1 - xs0) * {r4(q / 24)}", UF + (0.02 if q % 2 == 0 else 1.06), -1.24] for q in range(1, 24)], [0, 0, 0], "chrome", NEAR)]
     out += [box(0.05, 1.08, r4(-1.2 - ZW), ["xe - 0.04", UF, r4((ZW - 1.2) / 2)], "pa", MID), box(0.05, 1.08, r4(-ZW - 0.1), ["xe - 0.04", DK, r4(ZW / 2)], "pa", MID)]
@@ -102,8 +102,9 @@ def crest():
     out = [prism(0.08, [at(0, TOP), at(1, TOP), *[at(t, y) for t, y in top[::-1]]], [0, 0, -0.12], "pb", ALL)]
     line = [[*at(t, r4(y - 0.07)), 0] for t, y in top]
     out += [swept(lit([0.05, -0.06], [0.05, 0.06]), line[a:b], [0, 0, -0.1], m, MID, fit=True, when="lit") for a, b, m in ((0, 5, "bulbs_red"), (4, 9, "bulbs_pink"), (8, 12, "bulbs_red"))] + [box("xe - xl", 0.12, 0.03, ["(xe + xl) / 2", r4(TOP - 0.02), 0.0], "bulbs_warm", MID, fit=True, when="lit"), box("xe - xl", 0.2, 0.06, ["(xe + xl) / 2", r4(TOP - 0.1), -0.03], "pa", MID)]
-    cap = 0.66
-    out += lamps_name("FUN", cap, "xl + (xe - xl) * 0.5 - 1.42", 5.88, 0.0, "enamel_yellow", "bulbs_warm") + lamps_name("HOUSE", cap, "xl + (xe - xl) * 0.5 + 0.88", 5.88, 0.0, "enamel_yellow", "bulbs_warm")
+    cap = 0.78
+    mid = "(xl + (xe - xl) * 0.5"
+    out += lamps_name("FUN", cap, f"{mid} - 1.92)", 5.8, 0.0, "enamel_yellow", "bulbs_warm", wide=0.12) + lamps_name("HOUSE", cap, f"{mid} + 1.18)", 5.8, 0.0, "enamel_yellow", "bulbs_warm", wide=0.12)
     out += [prism(0.03, star_(0.2), at(t, y) + [-0.06], m, NEAR) for t, y, m in ((0.05, 6.0, "enamel_yellow"), (0.13, 6.12, "pa"), (0.9, 6.05, "pa"), (0.97, 5.95, "enamel_yellow"))]
     return out
 
@@ -124,7 +125,7 @@ def ways():
     staves = 20
     out += moved("spin", box(BARREL - 0.12, 0.035, r4(2 * 1.04 * math.tan(math.pi / staves)), [f"(b0 + b1) / 2", f"{r4(yc)} + 1.0375 * cos(i * {360 / staves}) - 0.0175", f"{ZC} + 1.0375 * sin(i * {360 / staves})"], ["enamel_red", "enamel_cream", "enamel_red", "enamel_yellow"], ALL, count=staves, pick="i", turn=[f"i * {360 / staves}", 0, 0]), solid([(1.02, -0.05), (1.085, -0.05), (1.085, 0.05), (1.02, 0.05), (1.02, -0.05)], ["b0 + 0.4 + (b1 - b0 - 0.8) * i", r4(yc), ZC], "steel", NEAR, count=2, turn=[0, 0, 90]))
     # the shaking floor: two ribbed plates that slide against each other
-    out += moved("boards", box(1.6, 0.035, 0.5, ["(m0 + m1) / 2", r4(DK + 0.012), "-0.37 - 0.54 * i"], ["enamel_yellow", "enamel_turquoise"], MID, count=2, pick="i"), box(0.04, 0.015, 0.46, ["(m0 + m1) / 2 - 0.7 + 0.2 * (i % 8)", r4(DK + 0.046), "-0.37 - 0.54 * floor(i / 8)"], "graphite", NEAR, count=16)) + [prism(1.08, [[-0.12, 0], [0.12, 0], [0.12, 0.04]], ["m0 - 0.12", DK, -0.64], "safety_yellow", NEAR), prism(1.08, [[-0.12, 0], [0.12, 0], [-0.12, 0.04]], ["m1 + 0.12", DK, -0.64], "safety_yellow", NEAR)]
+    out += moved("boards", box(1.6, 0.035, 0.5, ["(m0 + m1) / 2", r4(DK + 0.012), "-0.43 - 0.54 * i"], ["enamel_yellow", "enamel_turquoise"], MID, count=2, pick="i"), box(0.04, 0.015, 0.46, ["(m0 + m1) / 2 - 0.7 + 0.2 * (i % 8)", r4(DK + 0.046), "-0.43 - 0.54 * floor(i / 8)"], "graphite", NEAR, count=16)) + [prism(1.08, [[-0.12, 0], [0.12, 0], [0.12, 0.04]], ["m0 - 0.19", DK, -0.7], "safety_yellow", NEAR), prism(1.08, [[-0.12, 0], [0.12, 0], [-0.12, 0.04]], ["m1 + 0.19", DK, -0.7], "safety_yellow", NEAR)]
     # the stairs, up to the left behind the lower gallery
     zs = (-2.3 - 1.36) / 2
     out += [box(GOING + 0.02, 0.04, 0.9, [f"xs1 - {GOING} * (i + 0.5)", f"{DK} + {r4(RISE)} * (i + 1) - 0.04", r4(zs)], "steel_tread", MID, count=RISERS - 1), box(0.03, 0.042, 0.9, [f"xs1 - {GOING} * i - 0.005", f"{DK} + {r4(RISE)} * (i + 1) - 0.041", r4(zs)], "safety_yellow", NEAR, count=RISERS - 1)]
@@ -162,8 +163,10 @@ def yard():
     out += [front(p) for p in bay] + [box(0.07, 1.15, 0.07, ["fx0 + wf * i", 0, zf], "pb", MID, count="nf + 1"), box("fx1 - fx0", 0.05, 0.04, ["(fx0 + fx1) / 2", 1.03, zf], "chrome", FAR)]
     side = [swept(flat(0.045, 0.045), [[0, 0.12, 0.05], [0, 1.05, 0.05], [0, 1.05, 3.3], [0, 0.12, 3.3], [0, 0.12, 0.05]], [f"{two_} * (w / 2 - 0.05)", 0, 0], "chrome", MID, count=2), rod(0.01, [[0, 0.14 if q % 2 == 0 else 1.03, r4(0.1 + 3.15 * q / 30)] for q in range(31)], [f"{two_} * (w / 2 - 0.05)", 0, 0], "chrome", NEAR, count=2)]
     out += side
-    for text, x, hue in (("ENTER", "xm", "enamel_green"), ("EXIT", "(xc - 0.74)", "enamel_red")):
-        out += [box(0.09, 2.6, 0.09, [f"{x} + {two_} * 0.8", 0, zf], "pb", MID, count=2), box(1.75, 0.42, 0.08, [x, 2.2, zf], hue, MID, round=0.02), box(1.68, 0.12, 0.04, [x, 2.64, zf], "bulbs_warm", MID, fit=True, when="lit"), *plain_name(text, 0.24, x, 2.29, zf + 0.045, "enamel_cream")]
+    for a, b in (("x0 + 0.05", "xm - 0.8"), ("xc + 0.06", "w / 2 - 0.05")):  # the short lengths outside the ways
+        out += [box(f"{b} - ({a})", 0.045, 0.045, [f"({a} + {b}) / 2", f"i == 0 ? 0.1 : 1.03", zf], "chrome", MID, count=2), rod(0.01, [[f"lerp({a}, {b}, {r4(q / 10)})", 0.14 if q % 2 == 0 else 1.03, zf] for q in range(11)], [0, 0, 0], "chrome", NEAR), box(0.07, 1.15, 0.07, [b if "xm" in b else a, 0, zf], "pb", MID)]
+    for text, x, hue in (("ENTER", "fx0 + wf / 2", "enamel_green"), ("EXIT", "fx1 - wf / 2", "enamel_red")):
+        out += [box("min(1.3, wf - 0.1)", 0.44, 0.06, [x, 0.82, zf + 0.03], hue, MID, round=0.02), box("min(1.3, wf - 0.1)", 0.12, 0.04, [x, 1.27, zf + 0.03], "bulbs_warm", MID, fit=True, when="lit"), *plain_name(text, 0.24, x, 0.92, zf + 0.065, "enamel_cream")]
     out += booth("(xe - 1.3)", 0, 1.75)
     return out
 
