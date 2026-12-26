@@ -1,4 +1,4 @@
-"""city.events, what gathers a crowd: stage, tents, circus, wheel, carousel, coaster, bumper cars, tickets. Usage: python tools/families/events.py"""
+"""city.events, what gathers a crowd: stage, tents, circus, wheel, carousel, bumper cars, tickets. Usage: python tools/families/events.py"""
 import math
 
 from lib import *
@@ -244,45 +244,6 @@ carousel = recipe("carousel", "Carousel", M + "carrossel de 6 a 14 m de diâmetr
     lights=[dict(moves="deck", at=["ro_ * 0.6 * sin(i * 120)", "yc - 0.35", "ro_ * 0.6 * cos(i * 120)"], count=3, lumens=2600, kelvin=2700, when="bulbs")], anchors=[anchor("ride", "sit", ["(ro_ - 0.62) * cos(i * 360 / nh)", "fl + 0.95", "-(ro_ - 0.62) * sin(i * 360 / nh)"], "i * 360 / nh + 180", count="nh"), anchor("way_in", "stand", [0, "fl", "ro_ - 0.2"], 180)],
     facts=[fact("horses", "Cavalos", "Horses", "horses"), fact("rows", "Fileiras", "Rows", "rows_")])
 
-# ------------------------------------------------------------------ roller coaster
-STEPS = 36
-T = [k / STEPS for k in range(STEPS + 1)]
-HILL_X, HILL_Y = lambda t: f"(x0 + lead + ({t}) * run_)", lambda t: f"(yb + rise_ * (1 - 0.3 * min(floor(({t}) * hills), hills - 1)) * (0.5 - 0.5 * cos(360 * hills * ({t}))))"
-LOOP_X, LOOP_Y = lambda a: f"(xl + 0.85 * ry * sin({a}))", lambda a: f"(yb + ry * (1 - cos({a})))"
-ROAD = [("x0", "yb", "0 - dz_")] + [(f"form == 0 ? {HILL_X(f'{t:.5f}')} : {LOOP_X(f'{t * 360:.3f}')}", f"form == 0 ? {HILL_Y(f'{t:.5f}')} : {LOOP_Y(f'{t * 360:.3f}')}", f"dz_ * {2 * t - 1:.5f}") for t in T] + [("w / 2 - 0.1", "yb", "dz_")]
-road_let = {f"{a}{k}": q for k, point in enumerate(ROAD) for a, q in zip(("ax", "ay", "az"), point)}
-road_let["far_"] = " + ".join(f"sqrt(pow(abs(ax{k} - ax{k - 1}), 2) + pow(abs(ay{k} - ay{k - 1}), 2) + pow(abs(az{k} - az{k - 1}), 2))" for k in range(1, len(ROAD)))
-RAILS = [[f"ax{k}", f"ay{k}", f"az{k}"] for k in range(len(ROAD))]
-UNDER = [RAILS[0]] + [[f"ax{k + 1} + (form == 0 ? 0 : 0.42 * {sn(t * 360)})", f"ay{k + 1} + 0.42 - 0.42 * (form == 0 ? 1 : {cs(t * 360)})", f"az{k + 1}"] for k, t in enumerate(T)] + [RAILS[-1]]
-thin = lambda path: [path[0]] + path[1:-1:2] + [path[-1]]
-CAR = ["x0 + 1.5 + 2.35 * cn", "yb + 0.09", "0 - dz_"]
-car = lambda make, *size, at, m, each=1, lv=MID, **k: make(*size, [f"{CAR[0]} + ({at[0]})", f"{CAR[1]} + ({at[1]})", f"{CAR[2]} + ({at[2]})"], m, lv, let=dict(cn=f"floor(i / {each})", q_=f"i % {each}"), count=f"cars * {each}", moves="train", **k)
-LEGS = dict(kc="floor(i / 2)", way=which("i"), t_="form == 0 ? (kc + 1) / (posts + 1) : kc == 0 ? 0.25 : kc == 1 ? 0.75 : kc == 2 ? 0.39 : 0.61", xc=f"form == 0 ? {HILL_X('t_')} : {LOOP_X('360 * t_')} + 0.5 * sin(360 * t_)", tall_=f"form == 0 ? {HILL_Y('t_')} - 0.5 : {LOOP_Y('360 * t_')} - 0.42 * cos(360 * t_)", zc_="dz_ * (2 * t_ - 1)")  # a pair of legs under the beam
-coaster = recipe("roller_coaster_track", "Roller coaster track", M + "bitola de 1,00 a 1,20 m, trilhos de tubo de 14 cm sobre viga de 32 cm, travessas a cada 1,20 m, colunas a cada 6 a 8 m, morros de 6 a 25 m, trem de 3 a 5 carros de 4 lugares com 2,20 m cada", ["w", "max(yb + 3.6, form == 0 ? yb + rise_ + 0.3 : yb + 2 * ry + 0.7)", "wide"],
-    [W(34, 24, 80, "Comprimento", "Length"), H(10, 6, 24), choice("form", "Traçado", "Layout", "loop", ("hill", "Morros", "Hills"), ("loop", "Volta completa", "Loop")), only("form == 0", count("hills", "Morros", "Hills", 2, 1, 4)), count("cars", "Carros do trem", "Cars in the train", 3, 0, 5), PAINT("rail", "Trilhos", "Rails", "safety_yellow"), PAINT("beam", "Viga", "Beam", "safety_red"), PAINT("metal", "Colunas", "Columns", "lacquer_white"), PAINT("shell", "Carros", "Cars", "lacquer_blue", "cars > 0")],
-    [*[tube(r_, path, [0, y, z], m, lv, count=n) for path, lv in ((RAILS, NEAR), (thin(RAILS), FROM_MID)) for r_, y, z, m, n in ((0.07, 0, f"{side} * 0.55", "rail", 2),)], *[tube(0.16, path, [0, -0.42, 0], "beam", lv) for path, lv in ((UNDER, NEAR), (thin(UNDER), FROM_MID))],
-     # the cross pieces, square to the road
-     bar(0.045, [[0, 0, -0.55], [0, -0.4, 0], [0, 0, 0.55]], [f"form == 0 ? {HILL_X('t_')} : {LOOP_X('360 * t_')}", f"form == 0 ? {HILL_Y('t_')} : {LOOP_Y('360 * t_')}", "dz_ * (2 * t_ - 1)"], "rail", MID, let=dict(t_="(i + 0.5) / ties"), count="ties", turn=[0, 0, "form == 0 ? 0 : 360 * t_"]), bar(0.045, [[0, 0, -0.55], [0, -0.4, 0], [0, 0, 0.55]], ["i < flat_ ? x0 + 0.4 + 1.25 * i : w / 2 - 0.5 - 1.25 * (i - flat_)", "yb", "i < flat_ ? -dz_ : dz_"], "rail", MID, count="flat_ + tail_"),
-     # low columns under the straights
-     box(0.19, "yb - 0.55", 0.19, ["i < lows ? x0 + 1 + 3.2 * i : w / 2 - 1 - 3.2 * (i - lows)", 0, "i < lows ? -dz_ : dz_"], "metal", MID, count="lows + tail2", round=0.012, hide="top bottom"), box(0.7, 0.14, 0.7, ["i < lows ? x0 + 1 + 3.2 * i : w / 2 - 1 - 3.2 * (i - lows)", 0, "i < lows ? -dz_ : dz_"], "concrete_fair", MID, count="lows + tail2", hide="bottom"),
-     # tall ones: two legs that meet under the beam, with a tie between them
-     bar("0.085 + 0.004 * h", [["xc", "0.1", "zc_ + way * tall_ * 0.2"], ["xc", "tall_", "zc_ + way * 0.1"]], [0, 0, 0], "metal", ALL, let=LEGS, count="2 * posts", when="tall_ > 0.8"),
-     bar(0.05, [["xc", "tall_ * lh_", "zc_ - (0.1 + (tall_ * 0.2 - 0.1) * (1 - lh_))"], ["xc", "tall_ * lh_", "zc_ + (0.1 + (tall_ * 0.2 - 0.1) * (1 - lh_))"]], [0, 0, 0], "metal", MID, let=dict(LEGS, lh_="i % 2 == 0 ? 0.35 : 0.68"), count="2 * posts", when="tall_ > 3"), box(0.9, 0.2, 0.9, ["xc", 0, "zc_ + way * tall_ * 0.2"], "concrete_fair", MID, let=LEGS, count="2 * posts", when="tall_ > 0.8", hide="bottom"),
-     bar(0.07, [["xc - 0.1 * sin(360 * t_)", "tall_", "zc_ + way * 0.12"], ["xc - 0.5 * sin(360 * t_)", "tall_ + 0.05", "zc_ + way * 0.1"]], [0, 0, 0], "metal", MID, let=LEGS, count="form == 1 ? 2 * posts : 0"),
-     # the station: a deck beside the straight, its rail and steps
-     box("lead - 1", 0.08, 1.6, ["x0 + lead / 2", "yb + 0.02", "0 - dz_ + 1.6"], "floor_planks", ALL, round=0.005, grain="x"), box(0.1, "yb + 0.02", 0.1, ["x0 + 0.7 + (lead - 1.4) * floor(i / 2) / 3", 0, "0 - dz_ + (i % 2 == 0 ? 1 : 2.2)"], "metal", MID, count=8), tube(0.024, [["x0 + 0.6", "yb + 0.1", 0], ["x0 + 0.6", "yb + 1.15", 0], ["x0 + lead - 0.6", "yb + 1.15", 0], ["x0 + lead - 0.6", "yb + 0.1", 0]], [0, 0, "2.32 - dz_"], "rail", MID, bend=0.08), bar(0.018, [["x0 + 0.6", 0, 0], ["x0 + lead - 0.6", 0, 0]], [0, "yb + 0.62", "2.32 - dz_"], "rail", MID),
-     box(0.28, 0.04, 1.2, ["x0 + 0.36 - 0.28 * i", "(yb + 0.1) * (1 - (i + 1) / 7) - 0.04", "1.6 - dz_"], "floor_planks", MID, count=3), 
-     # its roof: a shallow vault on six posts
-     box(0.12, 2.9, 0.12, ["x0 + 1 + (lead - 2) * i / 2", "yb + 0.1", "2.1 - dz_"], "metal", ALL, count=3, round=0.006), box(0.12, "yb + 3", 0.12, ["x0 + 1 + (lead - 2) * i / 2", 0, "-1.3 - dz_"], "metal", ALL, count=3, round=0.006), profile([[f"0.4 + 2.2 * {cs(a)}", f"0.45 * {sn(a)}"] for a in range(0, 181, 20)] + [[f"0.4 + 2.16 * {cs(a)}", f"0.45 * {sn(a)} - 0.05"] for a in range(180, -1, -20)], "lead - 0.6", ["x0 + lead / 2", "yb + 3", "0 - dz_"], "beam", ALL),
-     # the train: a tub on wheels, two rows of seats, bars over the knees, a nose on the first car
-     car(prism, 1.05, [[-1.0, 0.1], [0.95, 0.1], [1.02, 0.34], [0.94, 0.62], [0.7, 0.68], [0.62, 0.46], [0.0, 0.46], [-0.06, 0.6], [-0.2, 0.6], [-0.26, 0.46], [-0.86, 0.46], [-0.92, 0.72], [-1.02, 0.66]], at=(0, 0, 0), m="shell", round=0.02), car(box, 2.0, 0.6, 1.05, at=(0, 0.1, 0), m="shell", lv=FAR), car(box, 1.7, 0.1, 1.09, at=(0, 0.17, 0), m="steel_brushed", round=0.01),
-     car(prism, 0.42, [[-0.02, 0.0], [0.4, 0.0], [0.4, 0.12], [0.1, 0.12], [-0.03, 0.72], [-0.16, 0.7], [-0.12, 0.1]], at=("(q_ < 2 ? -0.82 : 0.08)", 0.36, "(q_ % 2 == 0 ? -0.24 : 0.24)"), m="plastic_black", each=4, round=0.02), car(bar, 0.022, [[0.5, 0, -0.42], [0.36, 0.34, -0.42], [0.36, 0.34, 0.42], [0.5, 0, 0.42]], at=("(q_ == 0 ? -0.84 : 0.06)", 0.44, 0), m="steel_brushed", each=2, lv=NEAR),
-     car(cyl, 0.09, 0.07, at=("(q_ < 2 ? -0.7 : 0.7)", 0.03, "(q_ % 2 == 0 ? -0.55 : 0.55)"), m="graphite", each=4, lv=NEAR, turn=[90, 0, 0]), car(box, 0.4, 0.1, 0.1, at=(-1.18, 0.12, 0), m="graphite", lv=MID),
-     prism(0.98, [[0.98, 0.1], [1.4, 0.14], [1.5, 0.26], [1.3, 0.46], [0.98, 0.62]], ["x0 + 1.5 + 2.35 * (cars - 1)", "yb + 0.09", "0 - dz_"], "shell", ALL, let=dict(cn="cars - 1"), count="cars", when="i == cars - 1", moves="train", round=0.03), box(0.05, 0.1, 0.16, ["x0 + 1.5 + 2.35 * (cars - 1) + 1.44", "yb + 0.27", f"0 - dz_ + (i % 2 == 0 ? -0.3 : 0.3)"], "lamp_strip", MID, count="2 * cars", when="i >= 2 * cars - 2", moves="train")],
-    dict(dz_="form == 0 ? 0.0001 : 0.95", x0="0.1 - w / 2", yb="1.3", lead="max(8, 1.6 + 2.35 * cars)", run_="w - 0.2 - lead - 2.5", rise_="min(h - yb - 1.2, run_ / hills * 0.42)", ry="min((h - yb - 0.7) / 2, (w - lead - 3) / 1.9)", xl="max(x0 + lead + 1.2 + 0.85 * ry, (x0 + lead + w / 2) / 2)", ties="round((form == 0 ? run_ * 1.12 : 5.9 * ry) / 1.25)", flat_="floor((form == 0 ? lead : xl - x0) / 1.25)", tail_="floor((form == 0 ? 2.4 : w / 2 - xl) / 1.25)", lows="floor((form == 0 ? lead : xl - x0) / 3.2)", tail2="max(1, floor((form == 0 ? 2.4 : w / 2 - xl) / 3.2))", posts="form == 0 ? 4 * hills * max(1, round(run_ / hills / 26)) - 1 : 4", wide="max(5.6, (form == 0 ? rise_ : 1.8 * ry) * 0.42 + 3)", **road_let),
-    fixed="z", over=0.35, loose=True, moving=[dict(id="train", name=two("Trem", "Train"), kind="track", axis=[0, 0, 1], each="cars", at=[0, 0, 0], path=RAILS, start="1.5 + 2.35 * i", span=1.4, open="far_ - 2.35 * cars - 1.2", seconds="4 + far_ / 9", say=dict(pt=["Soltar o trem", "Voltar"], en=["Send it off", "Bring it back"]))],
-    anchors=[anchor("station", "stand", ["x0 + lead / 2", "yb + 0.1", "1.6 - dz_"], 180), anchor("seat", "sit", ["x0 + 1.5 + 2.35 * i - 0.6", "yb + 0.6", "0 - dz_"], 270, count="cars")], facts=[fact("length", "Comprimento do trilho", "Track length", "far_", "m"), fact("height", "Altura do ponto mais alto", "Highest point", "form == 0 ? yb + rise_ : yb + 2 * ry", "m"), fact("seats", "Lugares", "Seats", "4 * cars", when="cars > 0")])
-
 # ------------------------------------------------------------------ bumper cars
 ARC = 8  # pieces of each round end of the lane
 round_end = lambda s, k: [f"{s} * (lx / 2 + rc_ * {sn(k * 180 / ARC)})", 0.5, f"{s} * rc_ * {cs(k * 180 / ARC)}"]
@@ -344,4 +305,4 @@ ticket = recipe("ticket_stand", "Ticket stand", M + "guichê de 1,20 a 1,60 m po
     lights=[dict(at=[0, "yr - 0.1", "zb"], lumens=900, kelvin=3500), dict(at=[0, "yr + 0.5", "zf + 0.4"], lumens=600, kelvin=2700, when="bulbs")], anchors=[anchor("seller", "sit", [wx_("i"), 0.73, "zb - 0.05"], 0, count="wins"), anchor("buyer", "stand", [wx_("i"), 0, "zf + 0.45"], 180, count="wins")], facts=[fact("windows", "Guichês", "Windows", "wins")])
 
 if __name__ == "__main__":
-    save(*map(lean, (stage, tent, circus, ferris, carousel, coaster, bumper, ticket)))
+    save(*map(lean, (stage, tent, circus, ferris, carousel, bumper, ticket)))

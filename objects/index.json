@@ -11069,8 +11069,8 @@
   {
    "id": "roller_coaster_track",
    "name": {
-    "pt": "Trilho de montanha-russa",
-    "en": "Roller coaster track"
+    "pt": "Montanha-russa",
+    "en": "Roller coaster"
    },
    "group": "city.events",
    "place": "ground",

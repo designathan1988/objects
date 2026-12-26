@@ -30,12 +30,5 @@
   "wall_masonry",
   "wall_screen",
   "wall_stone"
- ],
- "show": [
-  "historic_lamp",
-  "tree_ipe_yellow",
-  "sofa",
-  "play_tower",
-  "newsstand"
  ]
 }

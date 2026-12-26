@@ -39,12 +39,6 @@
    }
   }
  },
- "roller_coaster_track": {
-  "shot": {
-   "azimuth": 30,
-   "raise": 12
-  }
- },
  "bumper_car_rink": {
   "shot": {
    "azimuth": 28,

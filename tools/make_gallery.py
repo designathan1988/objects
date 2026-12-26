@@ -1,7 +1,7 @@
 """The catalogue as a page: every object of the list in its category, with its picture and whether it is done.
 Usage: python3 tools/make_gallery.py      writes dist/gallery and prints which of its files are new since dist/gallery/sent.json
        python3 tools/make_gallery.py --sent      remembers that what is there now is online
-gallery/state.json says what no file can tell: `redo` (id: why), `review` (made, but not yet looked at again alone), `show` (the ones at the top)."""
+gallery/state.json says what no file can tell: `redo` (id: why) and `review` (made, but not yet looked at again alone)."""
 import base64, csv, datetime, hashlib, json, os, sys
 from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -57,7 +57,7 @@ def main(sent):
             json.dump(pictures, f)
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=-3)))
     with open(os.path.join(OUT, "catalog.json"), "w", encoding="utf8") as f:
-        f.write(f'{{"when": "{now:%d/%m/%Y às %H:%M}", "show": {json.dumps(state["show"])}, "kinds": {json.dumps(kinds, ensure_ascii=False)},\n"objects": [\n' + ",\n".join(json.dumps(o, ensure_ascii=False) for o in objects) + "\n]}\n")
+        f.write(f'{{"when": "{now:%d/%m/%Y às %H:%M}", "kinds": {json.dumps(kinds, ensure_ascii=False)},\n"objects": [\n' + ",\n".join(json.dumps(o, ensure_ascii=False) for o in objects) + "\n]}\n")
     page = open(os.path.join(ROOT, "gallery", "index.html"), encoding="utf8").read()
     open(os.path.join(OUT, "index.html"), "w", encoding="utf8").write(page)
     files = {os.path.relpath(os.path.join(d, n), OUT): mark(os.path.join(d, n)) for d, _, names in os.walk(OUT) for n in names if n != "sent.json"}
