@@ -154,7 +154,7 @@ def inlay():
     print("monument_inlay")
 
 
-WHITE, GREEN, ROSE, PALE, DARK = "#dcd3c2", "#34493c", "#a06a5c", "#e6dece", "#17140f"
+WHITE, GREEN, ROSE, PALE, DARK = "#dcd3c2", "#34493c", "#97665a", "#e6dece", "#17140f"
 
 
 class Marble:
@@ -245,12 +245,12 @@ def florentine():
         m.save(name, seed)
     # the field behind a gable: white under it, rose over it, stars in the corners
     m = Marble(1.35, ROSE)
-    m.p([(0.0, 0.0), (0.5, 1.30), (1.0, 0.0)], GREEN), m.p([(0.035, 0.0), (0.5, 1.21), (0.965, 0.0)], WHITE), m.p([(0.12, 0.0), (0.5, 0.99), (0.88, 0.0)], GREEN), m.p([(0.145, 0.0), (0.5, 0.925), (0.855, 0.0)], WHITE)
-    m.foil(0.5, 0.60, 0.11, 4, GREEN), m.foil(0.5, 0.60, 0.075, 4, ROSE)
+    m.p([(0.0, 0.0), (0.5, 1.30), (1.0, 0.0)], GREEN), m.p([(0.035, 0.0), (0.5, 1.21), (0.965, 0.0)], WHITE), m.p([(0.12, 0.0), (0.5, 0.99), (0.88, 0.0)], GREEN), m.p([(0.145, 0.0), (0.5, 0.925), (0.855, 0.0)], "#ff00ff")  # the wall is seen there, and the head of the window
+    m.foil(0.5, 0.70, 0.085, 4, GREEN), m.foil(0.5, 0.70, 0.056, 4, ROSE)
     for x in (0.14, 0.86):
         m.star(x, 1.17, 0.10, 4, WHITE, 0.42), m.star(x, 1.17, 0.055, 4, GREEN, 0.42), m.star(x + (0.02 if x < 0.5 else -0.02), 0.86, 0.06, 4, WHITE, 0.42)
     m.r(0, 1.32, 1, 1.35, GREEN), m.r(0, 0, 0.012, 1.35, GREEN), m.r(0.988, 0, 1, 1.35, GREEN)
-    m.save("inlay_gable", 6)
+    m.save("inlay_gable", 6, holes="#ff00ff")
     # bands: lozenges are monument_inlay; eight-pointed stars, a row of small arches, stripes for the foot
     m = Marble(1.0, WHITE)
     for i in range(3):

@@ -210,13 +210,14 @@ class Web:
         self.leaf(x - r * 0.75 * c, y - r * 0.75 * s, r * 0.9, r * 0.5, turn - 2.3, LEAFY, 0.3)
         self.mark(x, y, r)
 
-    def web(self, cols, rows, r, stem, w, flowers, big, leaves, off=(0.0, 0.0), turns=1.55):
+    def web(self, cols, rows, r, stem, w, flowers, big, leaves, off=(0.0, 0.0), turns=1.55, loose=0.0):
         """Stems that wind in on themselves, right and left by turns, each fed by its neighbour; small things all along them, a large flower in the eye."""
         wide, high = self.size
         jobs = []
         for j in range(rows):
             for i in range(cols):
                 x, y, way = (i + 0.25 + (0.5 if j % 2 else 0) + off[0]) * wide / cols, (j + 0.5 + off[1]) * high / rows, 1 if (i + j) % 2 else -1
+                x, y = x + loose * (self.rng.random() - 0.5) * wide / cols, y + loose * (self.rng.random() - 0.5) * high / rows
                 a0 = self.rng.random() * 6.28
                 arm = [(x + r * (1 - 0.80 * (k / 60) ** 0.9) * math.cos(a0 + way * 6.283 * turns * k / 60), y + r * (1 - 0.80 * (k / 60) ** 0.9) * math.sin(a0 + way * 6.283 * turns * k / 60)) for k in range(61)]
                 reach = [(arm[0][0] + q * math.cos(a0 - way * 1.2) , arm[0][1] + q * math.sin(a0 - way * 1.2)) for q in np.linspace(r * 0.9, 0, 9)[:-1]]
@@ -283,18 +284,39 @@ def tilework(name, im, rough=0.2, size=(2048, 1024)):
         Image.fromarray(np.uint8(np.clip(a, 0, 1) * 255 + 0.5)).save(os.path.join(OUT, f"{name}_{tag}.jpg"), quality=87, optimize=True)
 
 
-def field(wide, high, seed, ground="#2759bb", cols=5, rows=5, r=0.098, scale=3600, open_=False, dense=1.0):
-    g = Web(wide, high, scale, ground, seed, open_)
-    g.web(cols, rows, r * 1.02, "#d8a844", 0.0026, SMALL, LARGE, [LEAFY, SKY, LEAFY], (0.31, 0.2), 1.3)
-    g.web(cols, rows, r, "#dfe0d2", 0.0036, SMALL, LARGE, [SKY, LEAFY, SKY, OCHRE])
-    g.sow(round(2600 * wide * high * dense), 0.013, 0.0065, SMALL)
+def field(wide, high, seed, ground="#2759bb", cols=5, rows=5, r=0.098, scale=3600, open_=False, dense=1.0, loose=0.0, small=None):
+    g, few = Web(wide, high, scale, ground, seed, open_), small or SMALL
+    g.web(cols, rows, r * 1.02, "#d8a844", 0.0026, few, LARGE, [LEAFY, SKY, LEAFY], (0.31, 0.2), 1.3, loose)
+    g.web(cols, rows, r, "#dfe0d2", 0.0036, few, LARGE, [SKY, LEAFY, SKY, OCHRE], loose=loose)
+    g.sow(round(2600 * wide * high * dense), 0.013, 0.0065, few)
     return g
 
 
 def arabesque():
     """The tile of the frame: blue, a dense web. And that of the cells: darker, more white and ochre in it."""
-    tilework("arabesque", field(1.0, 1.0, 3).tiles(0.2).im)
-    tilework("arabesque_pale", field(0.8, 0.8, 8, "#1c3f8c", 5, 5, 0.078, 4400).tiles(0.16, 0.09).im, size=(1024, 1024))
+    tilework("arabesque", field(2.0, 2.0, 3, "#2759bb", 11, 11, 0.088, 2800, loose=0.5).tiles(0.2).im)
+    warm = [("5", MILK, ROSE), ("5", MILK, OCHRE), ("6", MILK, OCHRE), ("5", OCHRE, ROSE), ("5", OCHRE, MILK), ("bud", ROSE, OCHRE), ("5", ROSE, MILK), ("5", SKY, MILK)]
+    tilework("arabesque_pale", field(0.8, 0.8, 8, "#17346f", 5, 6, 0.074, 4400, dense=2.2, loose=0.4, small=warm).tiles(0.16, 0.09).im, size=(1024, 1024))
+    honeycomb()
+
+
+def honeycomb():
+    """The half vault as it is seen from afar: tiers of pointed niches, each dark under its arch and lit at its foot, edged in cream. Four cells wide, four tiers high."""
+    n, k = 1.2, 1700
+    g = field(n, n, 9, "#17346f", 8, 9, 0.074, k, dense=1.4, loose=0.4)
+    a = np.asarray(g.im, np.float32)
+    y, x = (np.mgrid[0:g.h_, 0:g.w] + 0.5) / g.w * 4
+    tier = np.floor(y)
+    u, v = (x + 0.5 * (tier % 2)) % 1 - 0.5, 1 - (y - tier)  # in a cell: from side to side, from its foot up
+    edge = 0.5 * np.clip(1 - v ** 1.9, 0, 1) ** 0.62
+    inside = np.abs(u) < edge
+    shade = np.where(inside, 0.42 + 0.62 * (1 - v) ** 1.2, 0.92)
+    a = a * shade[..., None]
+    line = np.minimum(np.abs(np.abs(u) - edge), np.minimum(v, 1 - v) * 1.4 + 0.012 * 0)
+    m = np.clip(1.5 - line / 0.022, 0, 1)[..., None]
+    a = a * (1 - m) + np.array([196, 190, 160], np.float32) * m
+    g.im = Image.fromarray(np.uint8(np.clip(a, 0, 255)))
+    tilework("honeycomb", g.im, size=(512, 512))
 
 
 def scallop(cx, cy, rx, ry, n, deep=0.10, turn=0.0):

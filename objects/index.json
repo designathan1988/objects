@@ -2913,6 +2913,17 @@
    "picture": "objects/pictures/vault_barrel.png"
   },
   {
+   "id": "vault_fan",
+   "name": {
+    "pt": "Abóbada em leque",
+    "en": "Fan vault"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/vault_fan.json",
+   "picture": "objects/pictures/vault_fan.png"
+  },
+  {
    "id": "vault_groin",
    "name": {
     "pt": "Abóbada de aresta",

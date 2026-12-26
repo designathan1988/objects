@@ -571,6 +571,8 @@ def barrel():
         return [shell(2, ends(half_), "tw" if b == "0" else 0.02, [0, 0, 0], m, ALL, when="form == 0" + also, count=2, turn=[0, "180 * i", 0], **k),
                 shell(2, ends(half_ + [[f"-1 * ({x})", y] for x, y in half_[3::-1]]), "tw" if b == "0" else 0.02, [0, 0, 0], m, ALL, when="form == 1" + also, **k)]
     out = [sheet_("0", "web", "back bottom top", when="webs == 0"), sheet_("0", "courses", "back bottom top", when="webs == 1"), sheet_("(tw - 0.02)", "mortar_rough", "front left right bottom top")]
+    # two halves that meet at an angle leave a notch on their backs: mortar fills it from end to end
+    out.append(box("2 * tw * cos(be) + 0.02", "0.97 * tw * bf", "d - 0.026", [0, "spring + hc + 0.004", 0], "mortar_rough", MID, when="form == 0"))
     # the arches: a mortar bed with its stones before it
     across = dict(at=["side * gx", "spring", "zl"], turn=[0, "90 + 90 * side", 0], count="2 * (nb + 1)")
     out += [arc_ring(BA, "0.012 - ad", "0.03", "aw - 0.03", let=on_line, beyond=(0, 1, 2, 3, 4), **across),

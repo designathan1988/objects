@@ -79,7 +79,7 @@ null,
 "Arabesque tile"
 ],
 {
-"tile_m": 1.0,
+"tile_m": 2.0,
 "normal": 0.5
 }
 ],
@@ -697,6 +697,20 @@ null,
 null,
 {
 "coat": 0.3
+}
+],
+[
+"tile_honeycomb",
+"wall_tile",
+"#ffffff",
+"honeycomb",
+0.24,
+0,
+null,
+null,
+{
+"tile_m": 1.2,
+"normal": 0.5
 }
 ]
 ]
