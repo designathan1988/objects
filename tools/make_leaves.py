@@ -325,20 +325,20 @@ def needles(name, twigs, size, long, thin, seed=8, fanned=1.35, stout=0.0):
     p.save()
 
 
-def plume(name, sprays=30, seed=12):
-    """A tongue of fine sprays that rise from one foot, close below and parted above, each running out in a point: cypress."""
+def plume(name, sprays=95, seed=12):
+    """Many fine sprays that all press upwards, each narrow at its foot and running out in a point, strewn so that no card ends in a line: cypress."""
     p = Picture(name, seed=seed)
     made = []
     for k in range(sprays):
-        x, low = p.some(-1, 1), p.some(0.0, 0.42)
-        made.append((p.some(0.3, 1.6), np.array([0.5 + x * (0.10 + 0.34 * low), low]), x * 0.30 + p.some(-0.10, 0.10), min(0.97 - low, p.some(0.40, 0.62) * (1 - 0.35 * abs(x))), -x * 0.22))
+        x, low = p.some(-1, 1), p.some(0.0, 0.68)
+        made.append((p.some(0.25, 1.7) * (0.8 + 0.4 * low), np.array([0.5 + x * (0.24 + 0.20 * np.sin(np.pi * min(1, low + 0.2))), low]), x * 0.16 + p.some(-0.14, 0.14), min(0.97 - low, p.some(0.20, 0.36)), -x * 0.2 + p.some(-0.2, 0.2)))
     for f, foot, a, long, bend in sorted(made, key=lambda v: v[0]):
-        line = curve(foot, a, long, bend, 26)
-        for k in range(26):
-            q, ahead = k / 26, np.arctan2(*(line[k + 1] - line[k]))
-            for sg in (-1, 1):  # side twigs that press upwards, shorter and shorter
-                p.leaf(line[k], ahead + sg * p.some(0.16, 0.42), 0.105 * (1 - q) ** 0.8 * p.some(0.6, 1.15) + 0.018, 0.0125, f * (0.55 + 0.75 * q) * p.some(0.7, 1.3), lance, -sg * 0.12, shade=0.45, rib=False, steps=np.linspace(0, 1, 6))
-        p.leaf(line[-2], np.arctan2(*(line[-1] - line[-2])), 0.05, 0.012, f * 1.3, lance, shade=0, rib=False)
+        line = curve(foot, a, long, bend, 18)
+        for k in range(18):
+            q, ahead = k / 18, np.arctan2(*(line[k + 1] - line[k]))
+            for sg in (-1, 1):  # side twigs, longest a third of the way up
+                p.leaf(line[k], ahead + sg * p.some(0.22, 0.55), 0.056 * np.sin(np.pi * (0.12 + 0.86 * q ** 0.75)) * p.some(0.6, 1.2) + 0.010, 0.0085, f * (0.55 + 0.75 * q) * p.some(0.65, 1.35), lance, -sg * 0.12, shade=0.4, rib=False, steps=np.linspace(0, 1, 5))
+        p.leaf(line[-2], np.arctan2(*(line[-1] - line[-2])), 0.045, 0.010, f * 1.3, lance, shade=0, rib=False)
     p.save()
 
 

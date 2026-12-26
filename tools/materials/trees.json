@@ -9,7 +9,7 @@
  ["crown_gold", "none", "#c08a32", "foliage", 0.65, 0, "crown", ["Dourado de outono", "Autumn gold"], {"vary": 0.3}],
  ["crown_rust", "none", "#a3522c", "foliage", 0.65, 0, "crown", ["Ferrugem de outono", "Autumn rust"], {"vary": 0.3}],
  ["crown_shoot", "none", "#b0604c", "foliage", 0.6, 0, "crown", ["Broto avermelhado", "Reddish shoots"], {"vary": 0.3}],
- ["crown_cypress", "none", "#56704a", "foliage", 0.7, 0, "crown", ["Verde cipreste", "Cypress green"], {"vary": 0.25}],
+ ["crown_cypress", "none", "#4a6240", "foliage", 0.7, 0, "crown", ["Verde cipreste", "Cypress green"], {"vary": 0.25}],
  ["crown_wine", "none", "#6b3540", "foliage", 0.6, 0, "crown", ["Vinho", "Wine red"], {"vary": 0.25}],
  ["bloom_yellow", "none", "#f0c21c", null, 0.6, 0, "blossom", ["Amarela", "Yellow"], {"vary": 0.16}],
  ["bloom_orange", "none", "#e07a22", null, 0.6, 0, "blossom", ["Laranja", "Orange"], {"vary": 0.16}],
