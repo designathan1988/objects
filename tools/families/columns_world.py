@@ -218,7 +218,7 @@ def acanthus(K, spine, wide, m, count_=8, phase=0.0, lv=MID, thick=0.035, lobes_
     line = through(spine, 6)
     n_ = len(line) - 1
     T = lambda k: (lambda a, b: (b[1] - a[1], b[0] - a[0]))(line[max(0, k - 1)], line[min(n_, k + 1)])  # up, out
-    out = [part("tube", m, lv, [0, K.y, 0], points=K.rows([[0.5 * wide, 0.4 * thick], [0.0, 0.62 * thick], [-0.5 * wide, 0.4 * thick], [-0.55 * wide, 0.0], [-0.16 * wide, -0.5 * thick], [0.0, -0.95 * thick], [0.16 * wide, -0.5 * thick], [0.55 * wide, 0.0]]), path=K.rows([[0, y, r] for r, y in line]), count=count_, turn=[0, f"i * 360 / n + {phase:g}", 0])]
+    out = [part("tube", m, lv, [0, K.y, 0], points=K.rows([[0.5 * wide, -0.4 * thick], [0.52 * wide, 0.1 * thick], [0.2 * wide, 0.45 * thick], [0.0, thick], [-0.2 * wide, 0.45 * thick], [-0.52 * wide, 0.1 * thick], [-0.5 * wide, -0.4 * thick]]), path=K.rows([[0, y, r] for r, y in line]), count=count_, turn=[0, f"i * 360 / n + {phase:g}", 0])]
     for j in range(lobes_):
         t = (j + 0.35) / (lobes_ + 0.55)
         k = round(t * n_)
@@ -1038,27 +1038,194 @@ def order_column(K, tall, order, m="body", rich="1"):
     return out
 
 
+# ------------------------------------------------------------------ what several of them share
+
+
+def cluster(circles, seg=0):
+    """The plan of round shafts grown together, circles (x, y, r) round the origin. `seg`: straight pieces for each arc; 0 leaves true arcs."""
+    reach = lambda t, c: (lambda b, q: b + math.sqrt(q) if q >= 0 else -1)(c[0] * math.cos(t) + c[1] * math.sin(t), c[2] ** 2 - (c[0] * math.sin(t) - c[1] * math.cos(t)) ** 2)
+    N, best = 2880, []
+    for k in range(N):
+        t = 2 * math.pi * (k + 0.5) / N
+        best.append(max(range(len(circles)), key=lambda j: reach(t, circles[j])))
+    cuts = [k for k in range(N) if best[k] != best[k - 1]] or [0]
+    out = []
+    for a, b in zip(cuts, cuts[1:] + [cuts[0] + N]):
+        c = circles[best[a]]
+        ends = [(reach(t, c) * math.cos(t) - c[0], reach(t, c) * math.sin(t) - c[1]) for t in (2 * math.pi * a / N, 2 * math.pi * b / N)] if len(cuts) > 1 else [(c[2], 0), (c[2], 0)]
+        t0, t1 = (math.atan2(y, x) for x, y in ends)
+        turn = (t1 - t0) % (2 * math.pi) or 2 * math.pi
+        many = seg or max(1, math.ceil(turn / math.radians(100)))
+        for j in range(many):
+            t = t0 + turn * j / many
+            out.append([c[0] + c[2] * math.cos(t), c[1] + c[2] * math.sin(t)] + ([] if seg else [0, c[2] * (1 - math.cos(turn / many / 2))]))
+    return out
+
+
+def corinthian(K, m="body", rib=0.0, rows=8, lv=MID, high=1.1):
+    """A bell with two rows of leaves, four scrolls and a hollow-sided plate; 1.1 high on a shaft of 0.42."""
+    abacus = [q for j in range(4) for q in (lambda c, s_: [[0.7 * c - 0.54 * s_, 0.7 * s_ + 0.54 * c, 0, 0], [0.54 * c - 0.7 * s_, 0.54 * s_ + 0.7 * c, 0, -0.09]])(math.cos(math.radians(90 * j)), math.sin(math.radians(90 * j)))]
+    return [K.lathe([[0.43, 0], [0.45, 0.6], [0.58, 0.97]], m), K.leaf([(0.45, 0.0, 0.12), (0.51, 0.28, 0.155), (0.62, 0.43, 0.08), (0.68, 0.35, 0.02)], rows, m, lv, rib=max(rib, 0.3), thick=0.035),
+            K.leaf([(0.46, 0.25, 0.1), (0.54, 0.62, 0.13), (0.67, 0.77, 0.07), (0.72, 0.69, 0.02)], rows, m, lv, phase=f"{180 / rows}", rib=rib, thick=0.035),
+            K.round(("tube", 0.05, [[0, -0.42, -0.24], [0, -0.1, -0.12], [0, 0.04, 0.03]]), 4, 0.72, K.high(0.9), m, NEAR, phase=45, section="flat", thick=0.05), K.cyl(0.085, 0.14, m, NEAR, [f"{K.v(0.74)} * sin(i * 90 + 45)", 0.8, f"{K.v(0.74)} * cos(i * 90 + 45)"], count=4, turn=[0, "i * 90 + 45", 90]), K.plan(abacus, 0.13, m, ALL, (0, 0.97, 0)), K.round(("box", 0.14, 0.13, 0.06), 4, 0.6, K.high(0.97), m, NEAR)]
+
+
+def order_column(K, tall, order, m="body", rich="1"):
+    """A classical column whose foot is at K.y: order 0 plain, 1 Doric, 2 Ionic, 3 Corinthian. `tall` is a formula, the unit its diameter."""
+    base = 0 if order == 1 else 0.5
+    head = {0: 0.5, 1: 0.52, 2: 0.52, 3: 1.1}[order]
+    top_y = f"{K.y} + {tall} - {K.v(head)}"
+    T = Kit(K.u, top_y)
+    shaft = f"({tall}) - {K.v(base + head)}"
+    body = lambda cut: [["%s * %s" % (K.u, 0.5 - cut), K.v(base)], [K.v(0.495 - cut), f"{K.v(base)} + ({shaft}) * 0.35"], [K.v(0.42 - cut), f"{K.v(base)} + {shaft}"]]
+    out = [K.lathe(body(0), m, NEAR if order else MID, when=f"!({rich})" if order else None), *([K.lathe(body(0.032), m, NEAR, when=rich), K.lathe(body(0), m, [1, 1])] if order else []), K.cyl(0.49, shaft, m, FAR, (0, base, 0), top=0.42)]
+    if base:
+        out += [K.box(1.32, 0.15, 1.32, m, ALL, round=0.008), K.lathe([[0.61, 0.15], [0.655, 0.23], [0.61, 0.31], [0.55, 0.36], [0.59, 0.43], [0.5, 0.5]] if order else [[0.6, 0.15], [0.66, 0.22], [0.66, 0.31], [0.57, 0.4], [0.5, 0.5]], m, MID)]
+    if order and rich:
+        flutes = f"({rich}) ? {20 if order == 1 else 24} : 0"
+        for lo, hi, a, b in ((0.0, 0.35, 0.5, 0.495), (0.35, 0.985, 0.495, 0.4215)):
+            out.append(K.box(0.05, f"({shaft}) * {hi - lo:.3f}", 0.07, m, NEAR, [f"{K.v((a + b) / 2 - 0.034)} * sin(i * 360 / n)", f"{K.high(base)} + ({shaft}) * {lo}", f"{K.v((a + b) / 2 - 0.034)} * cos(i * 360 / n)"], count=flutes, turn=[f"-atan2({K.v(a - b)}, ({shaft}) * {hi - lo:.3f})", "i * 360 / n", 0], hide="top bottom back"))
+    if order < 2:
+        out += [T.lathe([[0.42, 0.0], [0.46, 0.03], [0.46, 0.09], [0.43, 0.11], [0.44, 0.16], [0.6, 0.27], [0.62, 0.32], [0.4, 0.33]] if order == 0 else [[0.42, 0.0], [0.445, 0.05], [0.53, 0.17], [0.63, 0.3], [0.5, 0.33]], m, NEAR), T.cyl(0.42, 0.33, m, [1, 1], top=0.62), T.box(1.32, head - 0.32, 1.32, m, ALL, (0, 0.32, 0), round=0.006)]
+    if order == 2:
+        curl = [[0.2 * (1 - k / 15) * math.cos(math.radians(90 - 50 * k)), 0.2 * (1 - k / 15) * math.sin(math.radians(90 - 50 * k)), 0] for k in range(13)]
+        out += [T.lathe([[0.42, 0.0], [0.45, 0.05], [0.43, 0.1], [0.53, 0.22], [0.54, 0.3]], m, MID), T.box(1.08, 0.16, 0.94, m, ALL, (0, 0.27, 0), round=0.006), T.cyl(0.2, 0.96, m, ALL, [f"{sx} * {K.v(0.52)}", -0.25, 0], count=2, turn=[90, 0, 0]),
+                *[T.tube(0.022, [[q * a, b, 0] for a, b, _ in curl], m, NEAR, [f"{q} * {K.v(0.52)}", 0.23, f"{sx} * {K.v(0.485)}"], count=2, section="square") for q in (-1, 1)], T.box(1.2, head - 0.42, 1.12, m, ALL, (0, 0.42, 0), round=0.006)]
+    if order == 3:
+        out += corinthian(T, m)
+    return out
+
+
+# ------------------------------------------------------------------ what several of them share
+
+
+def cluster(circles, seg=0):
+    """The plan of round shafts grown together, circles (x, y, r) round the origin. `seg`: straight pieces for each arc; 0 leaves true arcs."""
+    reach = lambda t, c: (lambda b, q: b + math.sqrt(q) if q >= 0 else -1)(c[0] * math.cos(t) + c[1] * math.sin(t), c[2] ** 2 - (c[0] * math.sin(t) - c[1] * math.cos(t)) ** 2)
+    N, best = 2880, []
+    for k in range(N):
+        t = 2 * math.pi * (k + 0.5) / N
+        best.append(max(range(len(circles)), key=lambda j: reach(t, circles[j])))
+    cuts = [k for k in range(N) if best[k] != best[k - 1]] or [0]
+    out = []
+    for a, b in zip(cuts, cuts[1:] + [cuts[0] + N]):
+        c = circles[best[a]]
+        ends = [(reach(t, c) * math.cos(t) - c[0], reach(t, c) * math.sin(t) - c[1]) for t in (2 * math.pi * a / N, 2 * math.pi * b / N)] if len(cuts) > 1 else [(c[2], 0), (c[2], 0)]
+        t0, t1 = (math.atan2(y, x) for x, y in ends)
+        turn = (t1 - t0) % (2 * math.pi) or 2 * math.pi
+        many = seg or max(1, math.ceil(turn / math.radians(100)))
+        for j in range(many):
+            t = t0 + turn * j / many
+            out.append([c[0] + c[2] * math.cos(t), c[1] + c[2] * math.sin(t)] + ([] if seg else [0, c[2] * (1 - math.cos(turn / many / 2))]))
+    return out
+
+
+def corinthian(K, m="body", rib=0.0, rows=8, lv=MID, high=1.1):
+    """A bell with two rows of leaves, four scrolls and a hollow-sided plate; 1.1 high on a shaft of 0.42."""
+    abacus = [q for j in range(4) for q in (lambda c, s_: [[0.7 * c - 0.54 * s_, 0.7 * s_ + 0.54 * c, 0, 0], [0.54 * c - 0.7 * s_, 0.54 * s_ + 0.7 * c, 0, -0.09]])(math.cos(math.radians(90 * j)), math.sin(math.radians(90 * j)))]
+    return [K.lathe([[0.43, 0], [0.45, 0.6], [0.58, 0.97]], m), K.leaf([(0.45, 0.0, 0.12), (0.51, 0.28, 0.155), (0.62, 0.43, 0.08), (0.68, 0.35, 0.02)], rows, m, lv, rib=max(rib, 0.3), thick=0.035),
+            K.leaf([(0.46, 0.25, 0.1), (0.54, 0.62, 0.13), (0.67, 0.77, 0.07), (0.72, 0.69, 0.02)], rows, m, lv, phase=f"{180 / rows}", rib=rib, thick=0.035),
+            K.round(("tube", 0.05, [[0, -0.42, -0.24], [0, -0.1, -0.12], [0, 0.04, 0.03]]), 4, 0.72, K.high(0.9), m, NEAR, phase=45, section="flat", thick=0.05), K.cyl(0.085, 0.14, m, NEAR, [f"{K.v(0.74)} * sin(i * 90 + 45)", 0.8, f"{K.v(0.74)} * cos(i * 90 + 45)"], count=4, turn=[0, "i * 90 + 45", 90]), K.plan(abacus, 0.13, m, ALL, (0, 0.97, 0)), K.round(("box", 0.14, 0.13, 0.06), 4, 0.6, K.high(0.97), m, NEAR)]
+
+
+def order_column(K, tall, order, m="body", rich="1"):
+    """A classical column whose foot is at K.y: order 0 plain, 1 Doric, 2 Ionic, 3 Corinthian. `tall` is a formula, the unit its diameter."""
+    base = 0 if order == 1 else 0.5
+    head = {0: 0.5, 1: 0.52, 2: 0.52, 3: 1.1}[order]
+    top_y = f"{K.y} + {tall} - {K.v(head)}"
+    T = Kit(K.u, top_y)
+    shaft = f"({tall}) - {K.v(base + head)}"
+    body = lambda cut: [["%s * %s" % (K.u, 0.5 - cut), K.v(base)], [K.v(0.495 - cut), f"{K.v(base)} + ({shaft}) * 0.35"], [K.v(0.42 - cut), f"{K.v(base)} + {shaft}"]]
+    out = [K.lathe(body(0), m, NEAR if order else MID, when=f"!({rich})" if order else None), *([K.lathe(body(0.032), m, NEAR, when=rich), K.lathe(body(0), m, [1, 1])] if order else []), K.cyl(0.49, shaft, m, FAR, (0, base, 0), top=0.42)]
+    if base:
+        out += [K.box(1.32, 0.15, 1.32, m, ALL, round=0.008), K.lathe([[0.61, 0.15], [0.655, 0.23], [0.61, 0.31], [0.55, 0.36], [0.59, 0.43], [0.5, 0.5]] if order else [[0.6, 0.15], [0.66, 0.22], [0.66, 0.31], [0.57, 0.4], [0.5, 0.5]], m, MID)]
+    if order and rich:
+        flutes = f"({rich}) ? {20 if order == 1 else 24} : 0"
+        for lo, hi, a, b in ((0.0, 0.35, 0.5, 0.495), (0.35, 0.985, 0.495, 0.4215)):
+            out.append(K.box(0.05, f"({shaft}) * {hi - lo:.3f}", 0.07, m, NEAR, [f"{K.v((a + b) / 2 - 0.034)} * sin(i * 360 / n)", f"{K.high(base)} + ({shaft}) * {lo}", f"{K.v((a + b) / 2 - 0.034)} * cos(i * 360 / n)"], count=flutes, turn=[f"-atan2({K.v(a - b)}, ({shaft}) * {hi - lo:.3f})", "i * 360 / n", 0], hide="top bottom back"))
+    if order < 2:
+        out += [T.lathe([[0.42, 0.0], [0.46, 0.03], [0.46, 0.09], [0.43, 0.11], [0.44, 0.16], [0.6, 0.27], [0.62, 0.32], [0.4, 0.33]] if order == 0 else [[0.42, 0.0], [0.445, 0.05], [0.53, 0.17], [0.63, 0.3], [0.5, 0.33]], m, NEAR), T.cyl(0.42, 0.33, m, [1, 1], top=0.62), T.box(1.32, head - 0.32, 1.32, m, ALL, (0, 0.32, 0), round=0.006)]
+    if order == 2:
+        curl = [[0.2 * (1 - k / 15) * math.cos(math.radians(90 - 50 * k)), 0.2 * (1 - k / 15) * math.sin(math.radians(90 - 50 * k)), 0] for k in range(13)]
+        out += [T.lathe([[0.42, 0.0], [0.45, 0.05], [0.43, 0.1], [0.53, 0.22], [0.54, 0.3]], m, MID), T.box(1.08, 0.16, 0.94, m, ALL, (0, 0.27, 0), round=0.006), T.cyl(0.2, 0.96, m, ALL, [f"{sx} * {K.v(0.52)}", -0.25, 0], count=2, turn=[90, 0, 0]),
+                *[T.tube(0.022, [[q * a, b, 0] for a, b, _ in curl], m, NEAR, [f"{q} * {K.v(0.52)}", 0.23, f"{sx} * {K.v(0.485)}"], count=2, section="square") for q in (-1, 1)], T.box(1.2, head - 0.42, 1.12, m, ALL, (0, 0.42, 0), round=0.006)]
+    if order == 3:
+        out += corinthian(T, m)
+    return out
+
+
 # ------------------------------------------------------------------ Egypt: the shaft is a bundle of stems, the capital the flower
-yc = "h - dm * capital"
+yc = "yl"
 cap = Kit("dm", yc)
-BELL = [[0.435, 0.0], [0.485, 0.34], [0.575, 0.6], [0.69, 0.8], [0.8, 0.94], [0.78, 1.0], [0.28, 1.0]]
-half_bud = [[0.12, 0.0], [0.175, 0.14], [0.185, 0.34], [0.14, 0.7], [0.05, 0.98]]
-egyptian = recipe("column_egyptian", "Egyptian column", M + "halls with shafts of 0.80 to 3.50 m across and 5 to 21 m high, 4.5 to 7 diameters; the shaft swells just above a low round base and thins out upwards; bands tie the stems under the flower", ["dm * 1.6", "h", "dm * 1.6"],
-    [W(0.95, 0.3, 3.5), H(5.4, 1.8, 21), choice("form", "Capitel", "Capital", "papyrus", ("papyrus", "Papiro aberto", "Open papyrus"), ("bud", "Papiro em botão", "Papyrus bud"), ("lotus", "Feixe de lótus", "Lotus bundle"), ("palm", "Palmeira", "Palm")), switch("bands", "Faixas pintadas", "Painted bands", True, "form != 2"), STONE("sandstone"), PAINT("pigment_ochre", "Folhas e faixas", "Leaves and bands"), PAINT("pigment_blue", "Segunda cor", "Second colour", "paint2")],
-    [D.lathe([[0.74, 0], [0.76, 0.03], [0.76, 0.16], [0.71, 0.2], [0.3, 0.2]], "body", MID), D.cyl(0.75, 0.2, "body", FAR),
-     on("form != 2", [D.lathe([[0.41, 0.19], [0.47, 0.4], [0.5, 0.8], ["dm * 0.43", yc]], "body"),
-         D.leaf([(0.425, 0.2, 0.12), (0.482, 0.42, 0.1), (0.502, 0.8, 0.004)], 12, "paint", NEAR), D.leaf([(0.437, 0.2, 0.07), (0.49, 0.42, 0.055), (0.504, 0.64, 0.004)], 12, "paint2", NEAR)]),
-     on("form == 2", [D.plan(lobes(0.42, 8, 0.075), f"{yc} - dm * 0.17", "body", MID, (0, 0.19, 0)), D.cyl(0.46, f"{yc} - dm * 0.17", "body", FAR, (0, 0.19, 0)), cap.lathe(half_bud, "body", MID, [f"dm * 0.3 * sin(i * 45 + 22.5)", -0.02, "dm * 0.3 * cos(i * 45 + 22.5)"], count=8), cap.cyl(0.47, 0.98, "body", FAR, top=0.36),
-         cap.leaf([(0.44, 0.02, 0.05), (0.5, 0.2, 0.06), (0.5, 0.42, 0.004)], 8, "paint", MID, phase=22.5)]),
-     *[cap.lathe([[0.435, y], [0.456, y + 0.015], [0.456, y + 0.075], [0.435, y + 0.09]], "paint", NEAR, when="form != 2") for y in (-0.14, -0.26, -0.38)], cap.lathe([[0.45, -0.38], [0.45, -0.05]], "paint", FROM_MID, when="form != 2"), *[cap.cyl(0.485, 0.09, m, MID, (0, y, 0), when="form == 2") for y, m in ((-0.14, "paint"), (-0.28, "paint2"))],
-     on("form == 0", [cap.lathe(BELL, "body", MID), cap.lathe([[0.43, -0.04], [0.52, 0.45], [0.79, 0.94], [0.3, 1.0]], "body", FAR), cap.box(0.62, 0.32, 0.62, "body", ALL, (0, 0.98, 0), round=0.008),
-         cap.leaf([(0.445, 0.0, 0.17), (0.465, 0.14, 0.17), (0.508, 0.36, 0.13), (0.595, 0.6, 0.05), (0.62, 0.66, 0.004)], 8, "paint", MID), cap.leaf([(0.452, 0.0, 0.05), (0.468, 0.14, 0.06), (0.512, 0.36, 0.055), (0.597, 0.6, 0.035), (0.7, 0.79, 0.004)], 8, "paint2", MID, phase=22.5)]),
-     on("form == 1", [cap.lathe([[0.43, -0.04], [0.53, 0.05], [0.56, 0.22], [0.53, 0.55], [0.42, 0.98], [0.25, 0.98]], "body"), cap.leaf([(0.455, 0.0, 0.14), (0.54, 0.05, 0.16), (0.572, 0.22, 0.13), (0.552, 0.44, 0.004)], 8, "paint", MID), cap.leaf([(0.46, 0.0, 0.06), (0.545, 0.05, 0.07), (0.576, 0.22, 0.06), (0.56, 0.38, 0.004)], 8, "paint2", NEAR, phase=22.5), cap.box(0.86, 0.32, 0.86, "body", ALL, (0, 0.98, 0), round=0.008)]),
-     cap.box(0.72, 0.32, 0.72, "body", ALL, (0, 0.98, 0), round=0.008, when="form == 2"),
-     on("form == 3", [cap.cyl(0.42, 1.0, "body", ALL, (0, -0.02, 0), top=0.52), cap.petals([[0.44, 0.0], [0.48, 0.4], [0.57, 0.7], [0.7, 0.87], [0.79, 0.85], [0.8, 0.92], [0.72, 0.97], [0.58, 0.88], [0.46, 0.5]], 34, 9, "body", MID), cap.leaf([(0.462, 0.02, 0.02), (0.492, 0.4, 0.02), (0.585, 0.7, 0.02), (0.71, 0.865, 0.015)], 9, "paint", NEAR), cap.lathe([[0.5, 0.6], [0.74, 0.95], [0.4, 0.96]], "body", FAR), cap.box(0.7, 0.32, 0.7, "body", ALL, (0, 0.98, 0), round=0.008)]),
-     # painted registers round the shaft: how many is counted from its height
-     *[Kit("dm", f"y_").lathe([["r_ + 0.004", 0], [f"r_ + 0.004 - {b} * thin", b]], m, MID, let=dict(y_=f"dm * (1.15 + {t}) + (yl - dm * 1.4) * i / max(nb, 1)", r_=f"dm * 0.5 - (y_ - dm * 0.8) * thin"), count="bands && form != 2 ? nb : 0") for t, b, m in ((0, "dm * 0.1", "paint"), (0.12, "dm * 0.05", "paint2"))]],
-    dict(dm="clamp(w, h / 7.5, h / 4.6)", capital="1.3", yl="h - dm * capital", thin="dm * 0.07 / (yl - dm * 0.8)", nb="max(1, round((h - dm * 3.3) / (dm * 1.1)))"), loose=True, over="dm * 0.04", facts=[slim], anchors=[under("dm * 1.5")])
+FLARE = Bell([[0.43, -0.02], [0.45, 0.16], [0.475, 0.34], [0.53, 0.52], [0.63, 0.7], [0.78, 0.85], [0.86, 0.905], [0.865, 0.955], [0.82, 1.0], [0.3, 1.005]], 0, 7, 8, 9)
+BUD = Bell([[0.43, -0.02], [0.5, 0.0], [0.565, 0.12], [0.58, 0.3], [0.55, 0.55], [0.47, 0.82], [0.42, 1.0], [0.25, 1.0]], 0, 6, 7)
+
+
+def fan_lines(bell, foot, top, spread, lines_, r=0.0105, off=0.002, steps=5):
+    """Ribs that open like the hair of a papyrus head, from one point to the rim."""
+    out = []
+    for k in range(lines_):
+        a = spread * (2 * k / (lines_ - 1) - 1)
+        out.append([bell.at(a * (0.12 + 0.88 * (s_ / steps) ** 1.15), foot + (top - foot) * s_ / steps, off) for s_ in range(steps + 1)])
+    return out
+
+
+def papyrus():
+    b = FLARE
+    out = [cap.lathe(smooth([[q[0], q[1]] for q in ([0.43, -0.02], [0.45, 0.16], [0.475, 0.34], [0.53, 0.52], [0.63, 0.7], [0.78, 0.85], [0.86, 0.905], [0.865, 0.955], [0.82, 1.0], [0.3, 1.005])], 7, 8), "body", MID), cap.lathe([[0.43, -0.02], [0.48, 0.36], [0.62, 0.7], [0.86, 0.92], [0.82, 1.0], [0.3, 1.0]], "body", FAR)]
+    # eight great heads of papyrus, their hair fanning out under the rim, and between them the slender buds
+    out += [wire(cap, line, 0.0105, "body", NEAR, 8) for k, line in enumerate(fan_lines(b, 0.4, 0.895, 19.5, 11))]
+    for ph, foot, high, w_ in ((0, 0.03, 0.47, 0.105), (22.5, 0.0, 0.64, 0.075)):
+        lean = b.lean(foot + high * 0.45)
+        out.append(lobe(cap, b.at(0, foot, -0.008), (0, A_(lean), B_(lean)), high, w_, 0.034, "paint", MID, 8, ph, form=POINT))
+        for q in (0.2, 0.4, 0.6):  # the veins of the sheath, as chevrons
+            y, a = foot + high * q, math.degrees(w_ * (1 - q * 0.9) / b.r(foot + high * q))
+            out.append(wire(cap, [[b.r(y) * B_(-a), y + 0.0, b.r(y) * A_(a) + 0.012], [0, y + high * 0.16, b.r(y + high * 0.16) + 0.034], [b.r(y) * B_(a), y + 0.0, b.r(y) * A_(a) + 0.012]], 0.0065, "paint", NEAR, 8, ph))
+    out += [wire(cap, through([b.at(a, y, 0.006) for a, y in side], 3), 0.013, "paint2", NEAR, 8, 11.25) for side in ([(-1.6, 0.02), (-2.2, 0.3), (-5.5, 0.52), (-11, 0.66)], [(1.6, 0.02), (2.2, 0.3), (5.5, 0.52), (11, 0.66)])]
+    return out
+
+
+def stems(low, high, many=20, r=0.44, size=0.066, m="body"):
+    """The stems that rise out of the ties: round reeds side by side."""
+    return [cap.cyl(size, high - low, m, MID, [f"dm * {r} * sin(i * {360 / many})", low, f"dm * {r} * cos(i * {360 / many})"], count=many), cap.cyl(r + size * 0.8, high - low, m, FAR, (0, low, 0))]
+
+
+ties = lambda y, m="body", many=5, r=0.445: [cap.lathe(smooth([[r - 0.03, y + 0.062 * k], [r + 0.026, y + 0.062 * k + 0.004], [r + 0.026, y + 0.062 * k + 0.05], [r - 0.03, y + 0.062 * k + 0.054]]), "paint" if k % 2 else m, NEAR) for k in range(many)] + [cap.cyl(r + 0.02, 0.062 * many, m, FROM_MID, (0, y, 0))]
+# signs of the registers, in heights of the band: reeds, a papyrus, birds, a star flower, a vase, a feather; ornament, not writing
+SIGN = dict(bird=[[-0.36, 0.3, 0.05], [-0.5, 0.16, 0.02], [-0.3, 0.2, 0.05], [-0.1, 0.14, 0.05], [-0.09, 0.0], [0.02, 0.0], [-0.0, 0.14, 0.05], [0.12, 0.2, 0.1], [0.2, 0.42, 0.08], [0.19, 0.6, 0.05], [0.33, 0.66, 0.01], [0.17, 0.78, 0.08], [0.06, 0.7, 0.06], [0.05, 0.52, 0.08]],
+            plant=[[-0.025, 0.0], [0.025, 0.0], [0.03, 0.42, 0.05], [0.1, 0.5, 0.05], [0.27, 0.8, 0.03], [0.0, 0.88, 0.2], [-0.27, 0.8, 0.03], [-0.1, 0.5, 0.05], [-0.03, 0.42, 0.05]],
+            vase=[[-0.1, 0.0, 0.02], [0.1, 0.0, 0.02], [0.2, 0.3, 0.15], [0.09, 0.56, 0.08], [0.15, 0.74, 0.01], [-0.15, 0.74, 0.01], [-0.09, 0.56, 0.08], [-0.2, 0.3, 0.15]],
+            feather=[[-0.03, 0.0], [0.03, 0.0], [0.12, 0.16, 0.1], [0.13, 0.62, 0.12], [0.02, 0.9, 0.05], [-0.09, 0.8, 0.04], [-0.05, 0.4, 0.1]],
+            disc=[[0.0, 0.3, 0, 0.0497 * 2], [0.24, 0.54, 0, 0.0497 * 2], [0.0, 0.78, 0, 0.0497 * 2], [-0.24, 0.54, 0, 0.0497 * 2]])
+
+
+def register(y, high, names, per, m="body"):
+    """A band of relief round the shaft at the height `y` (a formula, `t_` tells which band): signs stand on a line, looking outwards."""
+    out = []
+    for k, name in enumerate(names):
+        out.append(prism("dm * 0.03", [[f"dm * {high * q[0]:.4f}", f"dm * {high * q[1]:.4f}", *[f"dm * {high * v:.4f}" for v in q[2:]]] for q in SIGN[name]], [f"(r_ - dm * 0.003) * sin(q)", "y_", "(r_ - dm * 0.003) * cos(q)"], m, NEAR, let=dict(b="floor(i / %d)" % per, y_=y.replace("t_", "b"), r_=f"rs - (y_ + dm * {high / 2} - ys_) * thin", q=f"(i % {per} + {k / len(names)}) * {360 / per}"), count=f"carved ? regs * {per} : 0", turn=["-atan2(thin, 1)", "q", 0]))
+    return out
+
+
+line_ = lambda dy, r_=0.011, m="body": lathe([["rl - dm * 0.01", f"-dm * {r_}"], [f"rl + dm * {r_ * 0.9}", 0, 9], ["rl - dm * 0.01", f"dm * {r_}"]], [0, f"yb_ + dm * {dy}", 0], m, MID, let=dict(yb_="y1 + step_ * i", rl=f"rs - (yb_ + dm * {dy} - ys_) * thin"), count="carved ? regs : 0")
+zig = lambda dy, high: [tube("dm * 0.0095", [[f"(rl + dm * 0.001) * {B_(a):.5f}", f"dm * {dy + (high if k % 2 else 0):.4f}", f"(rl + dm * 0.001) * {A_(a):.5f}"] for k, a in enumerate([-15, -7.5, 0, 7.5, 15])], [0, "yb_", 0], "body", NEAR, let=dict(yb_="y1 + step_ * floor(i / 12)", rl=f"rs - (yb_ + dm * {dy + high / 2} - ys_) * thin"), count="carved ? regs * 12 : 0", turn=[0, "(i % 12) * 30", 0])]
+foot_ = Bell([[0.41, 0.2], [0.44, 0.27], [0.49, 0.48], [0.5, 0.72]], 0)
+egyptian = recipe("column_egyptian", "Egyptian column", M + "halls with shafts of 0.80 to 3.50 m across and 5 to 21 m high, 4.5 to 7 diameters; the shaft is drawn in at its foot, swells and thins out upwards; five ties hold the stems under the flower, bands of relief run round the shaft", ["dm * 1.73", "h", "dm * 1.73"],
+    [W(0.95, 0.3, 3.5), H(5.6, 1.8, 21), choice("form", "Capitel", "Capital", "papyrus", ("papyrus", "Papiro aberto", "Open papyrus"), ("bud", "Papiro em botão", "Papyrus bud"), ("palm", "Palmeira", "Palm")), switch("carved", "Registros em relevo", "Bands of relief", True), STONE("sandstone"), PAINT("sandstone_light", "Bainhas e folhas", "Sheaths and leaves"), PAINT("sandstone_light", "Hastes finas", "Slender stems", "paint2", "form != 1")],
+    [D.lathe(smooth([[0.72, 0], [0.76, 0.02], [0.765, 0.17], [0.72, 0.2], [0.3, 0.2]], 1, 2, 3), "body", MID), D.cyl(0.755, 0.2, "body", FAR),
+     # the shaft: drawn in at the foot, then one slow line up to the ties
+     D.lathe([[0.405, 0.19], [0.44, 0.27, "9"], [0.492, 0.48, "9"], [0.5, 0.8, "9"], ["dm * 0.43", "yl"]], "body", MID, grain="x"), D.lathe([[0.41, 0.19], [0.5, 0.6], ["dm * 0.43", "yl"]], "body", FAR, grain="x"),
+     lobe(D, foot_.at(0, 0.2, -0.012), (0, 1, 0.13), 0.66, 0.118, 0.034, "paint", MID, 12, form=POINT), lobe(D, foot_.at(0, 0.2, 0.004), (0, 1, 0.13), 0.42, 0.062, 0.034, "paint", NEAR, 12, form=POINT), lobe(D, foot_.at(0, 0.2, -0.018), (0, 1, 0.13), 0.42, 0.075, 0.034, "body", NEAR, 12, 15, form=POINT),
+     # registers of relief, as many as the height has room for
+     line_(-0.02), line_(0.02), line_(0.44), line_(0.48), line_(0.6), line_(0.64), zig(0.51, 0.06), register("y1 + step_ * t_ + dm * 0.03", 0.4, ("plant", "bird", "vase", "feather", "bird", "disc"), 4),
+     on("form == 0", [papyrus(), stems(-0.36, 0.02), ties(-0.7), cap.box(0.66, 0.36, 0.66, "body", ALL, (0, 0.985, 0), round=0.012)]),
+     on("form == 1", [cap.lathe(smooth([[0.43, -0.02], [0.5, 0.0], [0.565, 0.12], [0.58, 0.3], [0.55, 0.55], [0.47, 0.82], [0.42, 1.0], [0.25, 1.0]], 6), "body", MID), cap.lathe([[0.45, 0], [0.58, 0.25], [0.42, 1.0]], "body", FAR), stems(-0.36, 0.02), ties(-0.7),
+         [wire(cap, through([BUD.at(a, y, 0.004) for a, y in ((0, 0.02), (0, 0.3), (0, 0.65), (0, 0.98))], 3), 0.02, "body", MID, 16)], *[lobe(cap, BUD.at(0, y0, -0.012), (0, 1, z), q, w_, 0.034, "paint", MID, 8, ph, form=POINT) for y0, z, q, w_, ph in ((0.04, 0.03, 0.5, 0.13, 0), (0.03, 0.04, 0.38, 0.085, 22.5))], cap.box(0.86, 0.36, 0.86, "body", ALL, (0, 0.985, 0), round=0.012)]),
+     on("form == 2", [cap.cyl(0.43, 1.0, "body", MID, (0, -0.02, 0), top=0.5), cap.lathe([[0.44, 0], [0.5, 0.55], [0.8, 0.96], [0.4, 0.98]], "body", FAR), ties(-0.34),
+         # nine fronds: a rib as thick as a finger, the blade ribbed on both sides, the tip bent over
+         [part("tube", "body", MID, [0, cap.y, 0], points=cap.rows([[0.15, -0.012], [0.15, 0.006], [0.03, 0.02], [0.0, 0.05], [-0.03, 0.02], [-0.15, 0.006], [-0.15, -0.012]]), path=cap.rows([[0, y, r] for r, y in through([(0.445, -0.02), (0.462, 0.3), (0.52, 0.6), (0.65, 0.84), (0.78, 0.9), (0.84, 0.82)], 4)]), count=9, turn=[0, "i * 40", 0])],
+         [wire(cap, [[s_ * (0.03 + 0.115 * u), y0 + 0.13 * u + 0.0, Bell([[0.445, -0.02], [0.462, 0.3], [0.52, 0.6], [0.65, 0.84], [0.78, 0.9]]).r(y0 + 0.13 * u) + 0.016 - 0.008 * u] for u in (0.0, 0.5, 1.0)], 0.0085, "paint2", NEAR, 9) for s_ in (-1, 1) for y0 in (0.04, 0.13, 0.22, 0.31, 0.4, 0.49, 0.58, 0.67)], cap.box(0.7, 0.36, 0.7, "body", ALL, (0, 0.985, 0), round=0.012)])],
+    dict(dm="clamp(w, h / 7.5, h / 4.8)", yl="h - dm * 1.345", thin="dm * 0.07 / (yl - dm * 0.8)", rs="dm * 0.5", ys_="dm * 0.8", y0_="dm * 1.05", yh_="yl - dm * (form == 2 ? 0.5 : 0.85)", regs="max(1, round((yh_ - y0_) / (dm * 0.95)))", step_="(yh_ - y0_) / regs", y1="y0_ + (step_ - dm * 0.66) / 2"), loose=True, over="dm * 0.05", facts=[slim, fact("bands", "Registros", "Bands of relief", "carved ? regs : 0")], anchors=[under("dm * 1.5")])
 
 # ------------------------------------------------------------------ Persia: bell base, many shallow flutes, and two bulls that carry the beam between their necks
 PERSIAN = [q for a, b in zip(poly(0.49, 28), poly(0.46, 28, 180 / 28)) for q in (a, b)]

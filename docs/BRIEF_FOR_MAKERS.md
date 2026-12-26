@@ -6,15 +6,15 @@ For whoever makes some of the objects of `reference/proposed_objects.csv` (the c
 
 `docs/FAMILIES.md` and `docs/HOW_TO_ADD.md` whole; `tools/families/lib.py`; `tools/families/walls_world.py`, the model of this list; one finished family close to yours. `docs/BRIEF.md` (Portuguese) is the contract. Not more: start.
 
-## The round
+## The round: three objects at a time, and none passes without the coordinator
 
-1. **Photographs of your whole batch in one call**: `python3 tools/photos.py <file with id: search words>`. Open `sheets/work/photos/<id>.jpg`, search again where it shows something else (once or twice, not ten times), write the number of the best in `sheets/work/photos/<id>/pick.txt`. Draw from what they show: how it stands, what carries what, how many, how thick, which way it turns.
-2. Write 6 to 10 objects at a time in your family file, the common core first.
-3. `python3 tools/make.py <file>.py` : writes, checks, draws each one large beside its photograph. Open `sheets/work/make/<id>.png` **one by one**. Note every fault of every object, mend them all at once, run again: only what changed is redone.
-4. `--ways` when the first picture is right: back, smallest, largest, corners, open, each option. Open every one of those sheets too. Mend, again at once.
-5. `--done` for those finished. Then the next 6 to 10.
+The first 43 of this list were made fast and badly: drawn from memory beside photographs of something else, judged on small pictures, called done by the one who made them. So:
 
-Two or three rounds for each group of objects are enough when all faults are mended together. An object goes on when you would show it to the owner without a word of excuse; what stays below that is told in the report.
+1. **The photographs are given**: `sheets/work/refs/<id>/`, and what to see in each in `docs/REVIEW.md`. Open every one. Write down what carries what, how many, how thick, how the parts meet. If one is missing or does not show what you need, search by the name of a real building (`tools/photos.py`), and say so.
+2. **Take three objects, no more.** Draw them from the photographs, with the room for triangles that carved work has now (`triangles_most_carved` in `reference/rules.json`).
+3. `python3 tools/make.py <file>.py --only id,id,id --ways`. Open `sheets/work/make/<id>.png` alone, beside photograph 1. Write at least five differences between the two; mend them; draw again; until the differences left are not worth a word. Then the sheet of ways: the close view, back, ends, options.
+4. **Send the three to the coordinator by SendMessage ("main")**: ids, and for each what still differs from the photograph. Go on with the next three while you wait. What comes back with faults is mended before anything else.
+5. `--done` only for what the coordinator accepted.
 
 ## What is asked of each
 

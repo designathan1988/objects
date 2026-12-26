@@ -1,5 +1,6 @@
 {"materials": [
  ["sandstone", "stone", "#c4a279", "concrete", 0.95, 0, "stone", ["Arenito dourado", "Golden sandstone"], {"tile_m": 0.9, "vary": 0.2}],
+ ["sandstone_light", "stone", "#cdb088", "concrete", 0.95, 0, "stone", ["Arenito claro", "Pale sandstone"], {"tile_m": 0.9, "vary": 0.15}],
  ["limestone", "stone", "#cfc3a8", "concrete", 0.92, 0, "stone", ["Calcário claro", "Pale limestone"], {"tile_m": 0.9, "vary": 0.15}],
  ["limestone_grey", "stone", "#a7a294", "concrete", 0.95, 0, "stone", ["Calcário envelhecido", "Weathered limestone"], {"tile_m": 0.9, "vary": 0.25}],
  ["schist_dark", "stone", "#5d5d58", "concrete", 0.6, 0, "stone", ["Pedra-sabão escura", "Dark soapstone"], {"tile_m": 0.7, "vary": 0.2}],
