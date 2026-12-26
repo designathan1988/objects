@@ -16,7 +16,9 @@
  "christmas_tree": {
   "shot": {
    "azimuth": 26,
-   "raise": 6
+   "raise": 6,
+   "on": true,
+   "mood": "night"
   }
  },
  "festive_lights": {

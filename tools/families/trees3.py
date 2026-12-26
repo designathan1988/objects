@@ -77,7 +77,7 @@ topiary = recipe("tree_topiary", "Clipped tree", "Medidas usuais de jardim forma
                  [H(1.9, 0.6, 4), length("w", "Largura", "Width", 0.8, 0.3, 2, "r"), choice("shape", "Poda", "Trim", "balls", ("balls", "Bolas", "Balls"), ("cone", "Cone", "Cone"), ("spiral", "Espiral", "Spiral")), count("tiers", "Bolas na haste", "Balls on the stem", 3, 1, 4, when=BALLS), length("stem", "Altura da haste", "Stem height", 0.35, 0.05, 1.5, "y", at=[0, 0, 0]), DENSE(0.9),
                   switch("pot", "Em vaso", "In a pot", False), LEAF("crown_dark"), BARK("bark_brown"), stuff("vase", "Vaso", "Pot", "terracotta", "clay ceramic stone", "pot")],
                  [lathe([[0.001, 0], ["pr * 0.72", 0], ["pr", "ph - 0.05"], ["pr * 1.08", "ph - 0.05"], ["pr * 1.08", "ph"], ["pr * 0.94", "ph"], ["pr * 0.90", "ph - 0.06"], [0.001, "ph - 0.06"]], [0, 0, 0], "vase", ALL, when="pot"),
-                  cyl("pr * 0.90", 0.02, [0, "ph - 0.065", 0], "soil", MID, when="pot"), lathe([["min(0.14 + 0.26 * wide, 0.47 * wide)", 0.001], ["min(0.10 + 0.22 * wide, 0.36 * wide)", 0.02], [0.001, 0.035]], [0, 0, 0], "soil", MID, when="!pot"),
+                  cyl("pr * 0.90", 0.02, [0, "ph - 0.065", 0], "soil", MID, when="pot"), lathe([["min(0.14 + 0.26 * wide, 0.47 * wide)", 0.001], ["min(0.10 + 0.22 * wide, 0.36 * wide)", 0.02], [0.001, 0.035]], [0, 0, 0], "soil", MID, when="!pot"), cyl("min(0.14 + 0.26 * wide, 0.47 * wide)", 0.03, [0, 0.001, 0], "soil", FAR, top="min(0.10 + 0.22 * wide, 0.36 * wide)", hide="bottom", when="!pot"),
                   wood("0", "g0 - 0.02", "0", "0", "h - 0.12 * wide", "0", "0.014 + 0.022 * wide", "0.006 + 0.012 * wide", "bark", ALL),
                   ball("rc * 0.90", [0, "yc", 0], "leaf", ALL, let=dict(c="i", **TIER), count="tiers", when=BALLS),
                   lathe([[0.001, "ys"], ["0.44 * wt", "ys + 0.02"], ["0.46 * wt", "ys + 0.05"], ["0.045 * wt", "h - 0.03"], [0.001, "h - 0.01"]], [0, 0, 0], "leaf", ALL, when=CONE),
@@ -107,7 +107,7 @@ young = tree("tree_young", "Young tree", "Medidas usuais de arborização de cal
              parts=[bar("0.016", [["sr * sin(at_)", -0.05, "sr * cos(at_)"], ["sr * sin(at_)", "sh_", "sr * cos(at_)"]], [0, 0, 0], "wood", ALL, let=dict(at_="a0 + 360 * i / max(1, stakes)"), count="stakes"),
                     tube(0.006, [["ox - 0.021 * ck", 0, "oz + 0.021 * sk"], ["(sr + 0.018) * sk - 0.021 * ck", 0.012, "(sr + 0.018) * ck + 0.021 * sk"], ["(sr + 0.018) * sk + 0.021 * ck", 0.0, "(sr + 0.018) * ck - 0.021 * sk"], ["ox + 0.021 * ck", 0.012, "oz - 0.021 * sk"], ["ox - 0.021 * sk", 0.006, "oz - 0.021 * ck"], ["ox - 0.021 * ck", 0, "oz + 0.021 * sk"]], [0, "sh_ - 0.10 - 0.42 * bo * floor(i / stakes)", 0], "tie", MID,
                          let=dict(at_="a0 + 360 * i / max(1, stakes)", sk="sin(at_)", ck="cos(at_)", yk="sh_ - 0.10 - 0.42 * bo * floor(i / max(1, stakes))", ox="wa * (sin(yk / ht * 200 + p1) - sin(p1))", oz="wa * (sin(yk / ht * 180 + p2) - sin(p2))"), count="stakes * 2"),
-                    lathe([[0.36, 0.001], [0.33, 0.035], [0.27, 0.045], [0.22, 0.018], [0.001, 0.012]], [0, 0, 0], "soil", MID), cyl(0.21, 0.012, [0, 0.012, 0], "mulch_bed", MID)])
+                    lathe([[0.36, 0.001], [0.33, 0.035], [0.27, 0.045], [0.22, 0.018], [0.001, 0.012]], [0, 0, 0], "soil", MID), cyl(0.21, 0.012, [0, 0.012, 0], "mulch_bed", MID), cyl(0.36, 0.03, [0, 0.001, 0], "soil", FAR, top=0.24, hide="bottom")])
 
 if __name__ == "__main__":
     save(pine, araucaria, cypress, topiary, bonsai, young)

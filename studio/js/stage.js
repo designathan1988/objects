@@ -1,6 +1,6 @@
 // Light, shadow and the picture. Two ways to draw the same scene: at once while something moves, and settled when nothing does (many sky rays averaged).
 import * as THREE from 'three';
-import { shared } from './materials.js';
+import { burn, shared } from './materials.js';
 
 const SPOTS = 3, POINTS = 2; // lamps with a shadow of their own: a shader reads sixteen pictures at most
 const SKIES = new URL('../skies/', import.meta.url);
@@ -39,7 +39,7 @@ export class Stage {
   }
   async load() { this.skies.studio = studioSky(); for (const name of ['day', 'night']) this.skies[name] = await pictureSky(name, name === 'day' ? 6 : 0.3, name === 'day' ? [0.34, 0.33, 0.30] : [0.018, 0.018, 0.02]); const pm = new THREE.PMREMGenerator(this.renderer); for (const s of Object.values(this.skies)) { const t = new THREE.DataTexture(s.data, s.wide, s.high, THREE.RGBAFormat, THREE.FloatType); t.mapping = THREE.EquirectangularReflectionMapping; t.minFilter = t.magFilter = THREE.LinearFilter; t.wrapS = THREE.RepeatWrapping; t.needsUpdate = true; s.env = pm.fromEquirectangular(t).texture; t.dispose() } pm.dispose(); this.mood('studio') }
   mood(name, change = {}) {
-    const m = this.now = { ...MOODS[name], ...change, name }, sky = this.skies[name]; if (this.plain && name !== 'studio') m.back = name === 'night' ? [0.010, 0.012, 0.018] : [0.80, 0.80, 0.77]; this.scene.environment = sky.env; this.scene.environmentIntensity = m.sky; this.toSun = new THREE.Vector3(...m.sun).normalize(); this.sun.color.setRGB(...m.sunColour); this.sun.intensity = m.sunPower; this.output.uniforms.toneMappingExposure.value = m.exposure;
+    const m = this.now = { ...MOODS[name], ...change, name }, sky = this.skies[name]; burn(m.exposure); if (this.plain && name !== 'studio') m.back = name === 'night' ? [0.010, 0.012, 0.018] : [0.80, 0.80, 0.77]; this.scene.environment = sky.env; this.scene.environmentIntensity = m.sky; this.toSun = new THREE.Vector3(...m.sun).normalize(); this.sun.color.setRGB(...m.sunColour); this.sun.intensity = m.sunPower; this.output.uniforms.toneMappingExposure.value = m.exposure;
     shared.uGround.value.setRGB(...sky.ground.map(v => v * m.sky)); shared.uFill.value.setRGB(...m.fill.map((v, k) => v + this.extraFill[k])); this.skyMesh.removeFromParent(); this.scene.background = null; if (m.back) this.scene.background = new THREE.Color().setRGB(...m.back); else { this.scene.add(this.skyMesh); this.skyMesh.material.uniforms.uSun.value.copy(this.toSun); this.skyMesh.material.uniforms.uNight.value = name === 'night' ? 1 : 0; this.skyMesh.material.uniforms.uGround.value.setRGB(...sky.ground) } this.touch();
   }
   fill(colour) { this.extraFill = colour; shared.uFill.value.setRGB(...this.now.fill.map((v, k) => v + colour[k])); this.touch() }

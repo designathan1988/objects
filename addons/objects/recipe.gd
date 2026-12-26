@@ -99,6 +99,10 @@ class Moving extends RefCounted:
 	var width: float = 0.0
 	## Runs round and round, as the steps of an escalator.
 	var loop: bool
+	## A loop that goes to and fro: `open` to one side, and as far to the other.
+	var sway: bool
+	## A train on its circuit: slow up to the highest point, then as fast as the drop makes it.
+	var fall: bool
 	## Carried along its path always upright.
 	var level: bool
 	## The moving thing it rides on.
@@ -749,6 +753,8 @@ static func _moving(m: Dictionary, i: int, n: int, ask: _Ask) -> Moving:
 	x.width = ask.one(m.get("width", 0.0))
 	x.loop = _yes(m, "loop")
 	x.level = _yes(m, "level")
+	x.sway = _yes(m, "sway")
+	x.fall = _yes(m, "fall")
 	x.on = _word(m, "on")
 	x.with = _word(m, "with")
 	for q: Array in _list(m, "path"):

@@ -22,7 +22,7 @@
   {"id": "burgers", "is": "max(1, floor((w - 0.42) / 0.135))"}
  ],
  "parts": [
-  {"shape": "box", "size": [0.038, "(h - 0.2) - 0.04", 0.038], "at": ["((w) / 2 - 0.03) * (i % (spans + 1) / spans * 2 - 1)", 0.04, "((i <= spans ? -1 : 1) * ((d) / 2 - 0.035))"], "count": "2 * (spans + 1)", "round": 0.003, "hide": ["top"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.038, "(h - 0.229) - 0.04", 0.038], "at": ["((w) / 2 - 0.03) * (i % (spans + 1) / spans * 2 - 1)", 0.04, "((i <= spans ? -1 : 1) * ((d) / 2 - 0.035))"], "count": "2 * (spans + 1)", "round": 0.003, "hide": ["top"], "material": "metal", "levels": [0, 2]},
   {"shape": "cyl", "size": [0.017, 0.042, 0.013], "at": ["((w) / 2 - 0.03) * (i % (spans + 1) / spans * 2 - 1)", 0, "((i <= spans ? -1 : 1) * ((d) / 2 - 0.035))"], "count": "2 * (spans + 1)", "material": "plastic_black", "levels": [0, 0]},
   {"shape": "box", "size": ["(w) - 0.024", 0.024, "(d) - 0.034"], "at": [0, "0.22", "0"], "round": 0.003, "material": "metal", "levels": [0, 2]},
   {"shape": "box", "size": ["w", 0.2, "d - 0.02"], "at": [0, "h - 0.23", -0.01], "round": 0.004, "material": "metal", "levels": [0, 2]},
@@ -37,7 +37,9 @@
   {"shape": "box", "size": [0.004, 0.0184, 0.001], "at": ["-w / 2 + w / zones * (i + 0.5)", "(h - 0.125) + (0.00345)", "(d / 2 - 0.0195) + (0.0258)"], "count": "zones", "hide": ["back", "left", "right", "top", "bottom"], "material": "paper_white", "levels": [0, 0]},
   {"shape": "cyl", "size": [0.007, 0.006, 0.007], "at": ["-w / 2 + w / zones * (i + 0.5) + 0.06", "h - 0.128", "d / 2 - 0.018"], "count": "zones", "turn": [90, 0, 0], "material": "led_red", "levels": [0, 0]},
   {"shape": "box", "size": ["min(0.3, w * 0.4)", 0.05, 0.012], "at": [0, "h - 0.215", "d / 2 - 0.016"], "round": 0.003, "moves": "fat", "material": "steel", "levels": [0, 0]},
-  {"shape": "box", "size": ["min(0.3, w * 0.4) - 0.02", 0.03, "d * 0.5"], "at": [0, "h - 0.21", "d / 2 - 0.023 - d * 0.25"], "moves": "fat", "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": ["min(0.3, w * 0.4) - 0.02", 0.03, 0.004], "at": [0, "h - 0.21", "(d / 2 - 0.022 - d * 0.25) + ((i == 0 ? -1 : 1) * ((d * 0.5) - (0.004)) / 2)"], "count": 2, "round": 0.0015, "material": "steel", "levels": [0, 0], "moves": "fat"},
+  {"shape": "box", "size": [0.004, 0.03, "(d * 0.5) - 2 * (0.004)"], "at": ["((i == 0 ? -1 : 1) * ((min(0.3, w * 0.4) - 0.02) - (0.004)) / 2)", "h - 0.21", "d / 2 - 0.022 - d * 0.25"], "count": 2, "round": 0.0015, "hide": ["front", "back"], "material": "steel", "levels": [0, 0], "moves": "fat"},
+  {"shape": "box", "size": ["(min(0.3, w * 0.4) - 0.02) - 2 * (0.004)", "0.003", "(d * 0.5) - 2 * (0.004)"], "at": [0, "h - 0.21", "d / 2 - 0.022 - d * 0.25"], "hide": ["left", "right", "front", "back"], "material": "steel", "levels": [0, 0], "moves": "fat"},
   {"shape": "box", "size": [0.08, 0.01, 0.02], "at": [0, "h - 0.19", "d / 2 - 0.002"], "round": 0.003, "moves": "fat", "material": "plastic_black", "levels": [0, 0]},
   {"shape": "cyl", "size": [0.055, 0.018, 0.055], "at": ["-w / 2 + 0.1 + 0.135 * (i % burgers)", "h - 0.001", "-0.17 + 0.135 * floor(i / burgers)"], "count": "2 * burgers", "round": 0.005, "material": "food_crust", "levels": [0, 0], "when": "goods"},
   {"shape": "cyl", "size": [0.056, 0.004, 0.056], "at": ["-w / 2 + 0.1 + 0.135 * i", "h + 0.0175", -0.17], "count": "burgers", "when": "(i % 2 == 0) && (goods)", "material": "food_yellow", "levels": [0, 0]},

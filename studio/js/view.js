@@ -63,8 +63,23 @@ export class Models {
   drop(m) { if (m && --m.uses === 0) { this.made.delete(m.key); m.dispose() } }
 }
 
-/** The point of a path at a distance from its start; past its end it stays there. */
-function along(path, s) { let at = new THREE.Vector3(...path[0]); if (s < 0) { const d = new THREE.Vector3(...path[1]).sub(at).normalize(); return at.addScaledVector(d, s) } for (let k = 1; k < path.length; k++) { const to = new THREE.Vector3(...path[k]), l = to.distanceTo(at); if (s <= l) return at.lerp(to, l ? s / l : 0); s -= l; at = to } return at }
+/** A path as a thing that moves along it needs it: how far each corner is, how the thing is turned on each stretch (turned from one to the
+ *  next as little as can be, so that a train goes over in a loop and comes home the right way up), and when it is where, if it falls. */
+const ways = new WeakMap();
+function way(path) {
+  let w = ways.get(path); if (w) return w; const at = path.map(q => new THREE.Vector3(...q)), far = [0], turn = [], dir = []; let q = new THREE.Quaternion();
+  for (let k = 1; k < at.length; k++) { const d = at[k].clone().sub(at[k - 1]), l = d.length(); far.push(far[k - 1] + l); if (l < 1e-9) { dir.push(dir.at(-1) ?? new THREE.Vector3(1, 0, 0)); turn.push(q); continue } d.divideScalar(l); if (dir.length) q = new THREE.Quaternion().setFromUnitVectors(dir.at(-1), d).multiply(q); dir.push(d); turn.push(q) }
+  w = { at, far, turn, dir, whole: far.at(-1), round: at[0].distanceTo(at.at(-1)) < 1e-6 }; ways.set(path, w); return w;
+}
+const stretch = (w, s) => { let k = 0; while (k < w.dir.length - 1 && s > w.far[k + 1]) k++; return k };
+const about = (w, s) => w.round ? ((s % w.whole) + w.whole) % w.whole : s;
+/** The point of a path at a distance from its start: past an open end it stays there, before it the first straight goes on, a ring goes round. */
+function along(w, s) { s = about(w, s); if (s >= w.whole) return w.at.at(-1).clone(); const k = s < 0 ? 0 : stretch(w, s); return w.at[k].clone().addScaledVector(w.dir[k], s - w.far[k]) }
+/** How far a train is after a share of its round: slow up to the highest point, then as fast as the drop makes it. */
+function fallen(w, share) {
+  if (!w.times) { const n = 240, top = Math.max(...w.at.map(q => q.y)), high = w.at.findIndex(q => q.y > top - 1e-6), slow = 2.2, t = [0]; for (let k = 0; k < n; k++) { const s = (k + 0.5) / n * w.whole, y = along(w, s).y; t.push(t[k] + 1 / (s < w.far[high] ? slow : Math.sqrt(slow * slow + 2 * 9.8 * Math.max(0, top - y)))) } w.times = t.map(v => v / t[n]) }
+  const n = w.times.length - 1; let k = 0; while (k < n - 1 && w.times[k + 1] < share) k++; return (k + (share - w.times[k]) / (w.times[k + 1] - w.times[k])) / n * w.whole;
+}
 
 export class ObjectView {
   constructor(library) { this.library = library; this.group = new THREE.Group(); this.meshes = []; this.shares = {}; this.on = false; this.level = 0; this.path = null; this.host = {}; this.time = 0 }
@@ -88,10 +103,12 @@ export class ObjectView {
   }
   /** Where a moving thing is now: { q, p, seen }. What rides on another one (`on`) goes with it. */
   placed(m, all = this.model.details.moving) {
-    const share = this.shares[`${m.id}:${m.index}`] ?? this.shares[m.id] ?? 0, axis = new THREE.Vector3(...m.axis), q = new THREE.Quaternion(), p = new THREE.Vector3(); let seen = true;
-    if (m.kind === 'track' && m.level) p.copy(along(m.path, m.start + m.open * share)).sub(along(m.path, m.start)); // carried along, always upright: the steps of an escalator
-    else if (m.kind === 'track') { // both ends of a panel stay on the rail
-      const half = m.span / 2, was = along(m.path, m.start - half), end = along(m.path, m.start + half), s = m.start + m.open * share, a = along(m.path, s - half), b = along(m.path, s + half), from = end.sub(was), to = b.clone().sub(a), size = to.length(); q.setFromUnitVectors(from.clone().normalize(), size > 1e-5 ? to.normalize() : from.clone().normalize()); p.copy(a).sub(was.applyQuaternion(q)); seen = size > m.span * 0.25 }
+    const told = this.shares[`${m.id}:${m.index}`] ?? this.shares[m.id] ?? 0, share = m.sway ? Math.sin(2 * Math.PI * told) : told, axis = new THREE.Vector3(...m.axis), q = new THREE.Quaternion(), p = new THREE.Vector3(); let seen = true;
+    if (m.kind === 'track') { const w = way(m.path), gone = m.fall ? fallen(w, share) : m.open * share, s = m.start + gone;
+      if (m.level) p.copy(along(w, s)).sub(along(w, m.start)); // carried along, always upright: the steps of an escalator
+      else { // both ends of a panel stay on the rail
+        const half = m.span / 2, was = along(w, m.start - half), from = along(w, m.start + half).sub(was).normalize(), a = along(w, s - half), to = along(w, s + half).sub(a), size = to.length(), k0 = stretch(w, about(w, m.start)), k = stretch(w, about(w, s));
+        q.copy(w.turn[k]).multiply(w.turn[k0].clone().invert()); if (size > 1e-5) q.premultiply(new THREE.Quaternion().setFromUnitVectors(from.clone().applyQuaternion(q), to.normalize())); p.copy(a).sub(was.applyQuaternion(q)); seen = size > m.span * 0.25 } }
     else if (m.kind === 'fold') { // panels that close like a concertina, hung from the first one's edge
       const t = m.open * share * RAD, odd = m.index % 2, turn = odd ? t : -t, edge = new THREE.Vector3(...m.at), first = m.at[0] - m.index * m.width; q.setFromAxisAngle(axis.normalize(), turn); p.set(first + m.index * m.width * Math.cos(t), edge.y, edge.z + (odd ? m.width * Math.sin(t) : 0)).sub(edge.applyQuaternion(q)) }
     else if (m.kind === 'slide') p.copy(axis.normalize().multiplyScalar(m.open * share));

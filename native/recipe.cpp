@@ -1176,6 +1176,8 @@ class Planner {
       if (j.find("span")) m.span = c_.needed(j, "span");
       if (j.find("width")) m.width = c_.needed(j, "width");
       if (const Json* x = j.find("loop")) m.made.loop = truthy(x);
+      if (const Json* x = j.find("sway")) m.made.sway = truthy(x);
+      if (const Json* x = j.find("fall")) m.made.fall = truthy(x);
       if (const Json* x = j.find("level")) m.made.level = truthy(x);
       if (j.find("on")) m.made.on = word(j, "on");
       if (j.find("with")) m.made.with = word(j, "with");

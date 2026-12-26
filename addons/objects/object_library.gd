@@ -308,6 +308,8 @@ func material(name: StringName, double: bool = false, lit: bool = false, picture
 			made.set_shader_parameter(StringName(extra), e[extra])
 	if e.has("glow"):
 		made.set_shader_parameter(&"glow", e["glow"] if lit else 0.0)
+		if e.has("fire") and lit:
+			made.set_shader_parameter(&"takes", 0.0)
 	_materials[key] = made
 	return made
 

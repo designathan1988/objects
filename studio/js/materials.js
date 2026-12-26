@@ -1,6 +1,9 @@
 // objects/materials.json as three.js materials. A name may carry a colour of its own: "oak#7a5230" is oak in another colour, same textures.
 import * as THREE from 'three';
 
+const burning = []; let film = 1;
+/** Flames keep their colour when the film is made more sensitive for the night: it would turn orange into pink. */
+export function burn(exposure = film) { film = exposure; for (const [m, glow] of burning) m.emissiveIntensity = glow * Math.min(1, 1 / film) }
 export const shared = { uStill: { value: 0 }, uGround: { value: new THREE.Color(0, 0, 0) }, uFill: { value: new THREE.Color(0, 0, 0) }, uSeed: { value: 0 } }; // every material reads the same light settings
 
 // Two directional lights at most: the sun, and one ray of the sky at a time. While the picture settles (uStill = 1), many sky rays, each with its own shadow, are
@@ -93,7 +96,7 @@ export class Materials {
     if (e.sheen) { m.sheen = e.sheen; m.sheenRoughness = 0.45; m.sheenColor.set(this.rgb(name)).lerp(new THREE.Color(1, 1, 1), 0.35).multiplyScalar(0.6) }
     if (e.coat) { m.clearcoat = e.coat; m.clearcoatRoughness = 0.28 }
     if (glass) { m.transparent = true; m.opacity = e.alpha ?? 0.3; m.premultipliedAlpha = true; m.depthWrite = false; m.ior = 1.85; m.color.multiplyScalar(e.alpha > 0.5 ? 0.8 : 0.22) } // two faces shine: a pane throws back twice what one surface does
-    if (e.glow) { m.emissive.set(this.rgb(name)); m.emissiveIntensity = lit ? e.glow * (e.maps ? 1.5 : 9) : 0; if (e.maps) m.emissiveMap = m.map }
+    if (e.glow) { m.emissive.set(this.rgb(name)); m.emissiveIntensity = lit ? e.glow * (e.maps ? 1.5 : 9) : 0; if (e.maps) m.emissiveMap = m.map; if (e.fire && lit) { m.color.setScalar(0); burning.push([m, e.glow * 9]); burn() } } // a flame gives light and takes none: its own lamp would bleach it
     patch(m, glass, e.vary ?? 0, e.maps && !picture ? e.detail ?? 1 : 1); if (ground) dig(m, blades); this.made.set(key, m); return m;
   }
   ready() { return Promise.all(this.loading) }

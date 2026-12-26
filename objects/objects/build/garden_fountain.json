@@ -27,7 +27,7 @@
   {"id": "grow", "is": "tiers > 1 ? pow(2.7, 1 / max(1, tiers - 1)) : 1"},
   {"id": "r_top", "is": "tiers > 1 ? w * 0.11 : w * 0.25"},
   {"id": "threads", "is": "round(5 + 6 * flow)"},
-  {"id": "drip", "is": "0.12"},
+  {"id": "drip", "is": "0.18"},
   {"id": "beads", "is": "clamp(floor((drop > 0 ? drop : top_y - curb) / drip) - 1, 1, 6)"},
   {"id": "spouts", "is": "max(1, round((w - 0.5) / 0.6))"},
   {"id": "w_s", "is": "(w - 0.44) / spouts"},

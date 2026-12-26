@@ -28,6 +28,7 @@ var _wall: float = 0.0
 var _shares: Dictionary[StringName, float] = {}
 var _shown: Array[MeshInstance3D] = []
 var _lamps: Array[Light3D] = []
+var _ways: Dictionary[ObjectRecipe.Moving, _Way] = {}
 var _hung: Array[Transform3D] = [] # where each lamp is while nothing has moved
 var _meshers: Array[ObjectMesher] = []
 var _running: Dictionary[StringName, Tween] = {}
@@ -187,6 +188,7 @@ func _let_go() -> void:
 func _refresh() -> bool:
 	if recipe == null or library == null:
 		return false
+	_ways.clear()
 	var kept: Array[ObjectMesher] = _meshers
 	if model == null: # most objects are built once: only one that is changed keeps its forms
 		kept = []
@@ -254,7 +256,8 @@ func _ride() -> void:
 
 
 func _share(m: ObjectRecipe.Moving) -> float:
-	return _shares.get(StringName("%s:%d" % [m.id, m.index]), _shares.get(m.id, 0.0))
+	var share: float = _shares.get(StringName("%s:%d" % [m.id, m.index]), _shares.get(m.id, 0.0))
+	return sin(TAU * share) if m.sway else share
 
 
 ## Where a moving thing is now; of no size where it is rolled up. What rides on another one goes with it.
@@ -267,16 +270,19 @@ func _moved(m: ObjectRecipe.Moving, all: Array[ObjectRecipe.Moving]) -> Transfor
 		&"slide":
 			out.origin = axis * (m.open * share)
 		&"track":
+			var way: _Way = _way(m)
+			var s: float = m.start + (way.fallen(share) if m.fall else m.open * share)
 			if m.level: # carried along, always upright: the steps of an escalator
-				out.origin = _along(m.path, m.start + m.open * share) - _along(m.path, m.start)
+				out.origin = way.point(s) - way.point(m.start)
 			else: # both ends of a panel stay on the rail
-				var was: Vector3 = _along(m.path, m.start - m.span / 2.0)
-				var from: Vector3 = _along(m.path, m.start + m.span / 2.0) - was
-				var a: Vector3 = _along(m.path, m.start + m.open * share - m.span / 2.0)
-				var to: Vector3 = _along(m.path, m.start + m.open * share + m.span / 2.0) - a
+				var was: Vector3 = way.point(m.start - m.span / 2.0)
+				var from: Vector3 = way.point(m.start + m.span / 2.0) - was
+				var a: Vector3 = way.point(s - m.span / 2.0)
+				var to: Vector3 = way.point(s + m.span / 2.0) - a
 				if to.length() <= m.span * 0.25: # on the drum
 					return Transform3D(Basis.from_scale(Vector3.ZERO), a)
-				out.basis = Basis(Quaternion(from.normalized(), to.normalized()))
+				var q: Quaternion = way.turns[way.stretch(s)] * way.turns[way.stretch(m.start)].inverse()
+				out.basis = Basis(Quaternion((q * from).normalized(), to.normalized()) * q)
 				out.origin = a - out.basis * was
 		&"fold": # panels that close like a concertina, hung from the first one's edge
 			var t: float = deg_to_rad(m.open * share)
@@ -297,20 +303,80 @@ func _moved(m: ObjectRecipe.Moving, all: Array[ObjectRecipe.Moving]) -> Transfor
 	return out
 
 
-## The point of a path at a distance from its start; before it the first straight goes on, past the end it stays there.
-static func _along(way: Array[PackedFloat64Array], distance: float) -> Vector3:
-	var at: Vector3 = _vector(way[0])
-	if distance < 0.0:
-		return at + (_vector(way[1]) - at).normalized() * distance
-	var left: float = distance
-	for k: int in range(1, way.size()):
-		var to: Vector3 = _vector(way[k])
-		var l: float = at.distance_to(to)
-		if left <= l:
-			return at.lerp(to, left / l if l > 0.0 else 0.0)
-		left -= l
-		at = to
-	return at
+## A path as a thing that moves along it needs it: how far each corner is, how the thing is turned on each stretch (turned from one to the next
+## as little as can be, so that a train goes over in a loop and comes home the right way up), and when it is where, if it falls.
+class _Way extends RefCounted:
+	const SLOW: float = 2.2 # metres a second, up the hill with the chain
+	const STEPS: int = 240
+	var at: PackedVector3Array
+	var far: PackedFloat64Array = [0.0]
+	var headings: PackedVector3Array
+	var turns: Array[Quaternion] = []
+	var is_round: bool
+	var _times: PackedFloat64Array
+
+	func _init(path: Array[PackedFloat64Array]) -> void:
+		var q: Quaternion = Quaternion.IDENTITY
+		for p: PackedFloat64Array in path:
+			var _more: bool = at.append(Vector3(p[0], p[1], p[2]))
+		for k: int in range(1, at.size()):
+			var d: Vector3 = at[k] - at[k - 1]
+			var _more: bool = far.append(far[k - 1] + d.length())
+			if d.length() < 1e-6:
+				d = headings[-1] if k > 1 else Vector3.RIGHT
+			else:
+				d = d.normalized()
+				if k > 1:
+					q = Quaternion(headings[-1], d) * q
+			_more = headings.append(d)
+			turns.append(q)
+		is_round = at[0].distance_to(at[-1]) < 1e-4
+
+	func stretch(distance: float) -> int:
+		var s: float = _about(distance)
+		var k: int = 0
+		while k < headings.size() - 1 and s > far[k + 1]:
+			k += 1
+		return k
+
+	## Past an open end it stays there, before it the first straight goes on, a ring goes round.
+	func point(distance: float) -> Vector3:
+		var s: float = _about(distance)
+		if s >= far[-1]:
+			return at[-1]
+		var k: int = stretch(s)
+		return at[k] + headings[k] * (s - far[k])
+
+	## How far a train is after a share of its round: slow up to the highest point, then as fast as the drop makes it.
+	func fallen(share: float) -> float:
+		if _times.is_empty():
+			var top: float = -INF
+			var high: int = 0
+			for k: int in at.size():
+				if at[k].y > top + 1e-4:
+					top = at[k].y
+					high = k
+			var t: float = 0.0
+			var _more: bool = _times.append(0.0)
+			for k: int in STEPS:
+				var s: float = (k + 0.5) / STEPS * far[-1]
+				t += 1.0 / (SLOW if s < far[high] else sqrt(SLOW * SLOW + 2.0 * 9.8 * maxf(0.0, top - point(s).y)))
+				_more = _times.append(t)
+			for k: int in _times.size():
+				_times[k] /= t
+		var n: int = 0
+		while n < STEPS - 1 and _times[n + 1] < share:
+			n += 1
+		return (n + (share - _times[n]) / (_times[n + 1] - _times[n])) / STEPS * far[-1]
+
+	func _about(distance: float) -> float:
+		return fposmod(distance, far[-1]) if is_round else distance
+
+
+func _way(m: ObjectRecipe.Moving) -> _Way:
+	if not _ways.has(m):
+		_ways[m] = _Way.new(m.path)
+	return _ways[m]
 
 
 static func _vector(v: PackedFloat64Array) -> Vector3:

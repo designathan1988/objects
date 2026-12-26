@@ -26,7 +26,7 @@
   {"id": "kegs", "is": "max(1, floor((w - 0.06) / 0.4))"},
   {"id": "legs", "is": "taps > 4 ? 2 : 1"},
   {"id": "bar_y", "is": "deck + 0.3"},
-  {"id": "tz", "is": "-d / 2 + 0.24"}
+  {"id": "tz", "is": "d / 2 - 0.335"}
  ],
  "parts": [
   {"shape": "box", "size": ["w", "deck - 0.115", 0.03], "at": [0, 0.085, "-d / 2 + 0.015"], "hide": ["top", "bottom"], "material": "body", "levels": [0, 2]},

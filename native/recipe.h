@@ -119,7 +119,7 @@ struct Moving {
   Vec axis{}, at{};
   double open = 0, seconds = 0;
   std::optional<double> start, span, width;
-  std::optional<bool> loop, level;
+  std::optional<bool> loop, level, sway, fall;
   std::optional<std::string_view> on, with;  // rides on that one; runs whenever that one runs
   std::span<const Vec> path;
 };
