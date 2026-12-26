@@ -175,7 +175,7 @@ def stair(s):
     ], str(yaw))
 
 
-edge = [[f"0 - {XL} - (rr + 0.05) * cos(asn * {t})", f"0 - (rr + 0.05) * sin(asn * {t})"] for t in (-1, -0.6, -0.2, 0.2, 0.6, 1)]  # the side that follows the wheel
+edge = [[f"0 - {XL} - (rr + 0.10) * cos(asn * {t})", f"0 - (rr + 0.10) * sin(asn * {t})"] for t in (-1, -0.6, -0.2, 0.2, 0.6, 1)]  # the side that follows the wheel
 # an awning over it: two slopes of stripes and a scalloped edge
 STRIPES = 9
 awning = [
@@ -262,8 +262,8 @@ ride = recipe("round_up", "Round up", "Medidas de mercado: brinquedo tipo Round-
      PAINT("pa", "Primeira cor (gaiola, letreiro)", "First colour (cage, sign)", "enamel_red"), PAINT("pb", "Segunda cor (gaiola)", "Second colour (cage)", "enamel_cream"), PAINT("pc", "Terceira cor (aro, reboque)", "Third colour (rim, trailer)", "enamel_blue"), PAINT("pd", "Quarta cor (coroa, guarda)", "Fourth colour (crown, guard)", "enamel_yellow"),
      stuff("seat", "Encostos", "Padding", "leather_black", "leather plastic fabric"), PAINT("metal", "Lança e raios", "Boom and spokes", "enamel_blue"), PAINT("bars", "Grade", "Fence", "galvanised"), switch("lit", "Luzes", "Lights", True)],
     [trailer, machine, rides_on("spin", wheel), wings, landing, fence, gates, sign, kiosk],
-    dict(rr="w / 2 - 2.75", ri="rr - 1.55", ng="clamp(round(2 * pi * rr / 2.4), 9, 12)", da="120 / ng", bl=f"clamp(rr - ({YH} + {round(YU - 0.02 - YH, 3)} * cos(lean) - 0.28) / sin(lean), rr * 0.55, rr - 1.1)", yc=f"{YF} + 0.52", slope="0.55 / (ri - 0.5)", tilt="atan2(0.55, ri - 0.5)", yt="h - 1.02", flare="atan2(0.2, yt - yc - 0.16)",
-         gw=f"{RP} * sin(da * 1.5) * 0.985", gh="(ri + 0.04) * sin(180 / ng) - 0.03", lw=f"{XH} - 0.03", asn="atan2(1.25, sqrt((rr + 0.05) * (rr + 0.05) - 1.5625))", gl="1.18", rest_=rest, kx="w / 2 - 1.62"),
+    dict(rr="w / 2 - 2.75", ri="rr - 1.55", ng="clamp(round(2 * pi * rr / 2.4), 9, 12)", da="120 / ng", bl=f"clamp(rr - ({YH} + {round(YU - 0.02 - YH, 3)} * cos(lean) - 0.28) / sin(lean), max(rr * 0.55, 2.55), rr - 1.1)", yc=f"{YF} + 0.52", slope="0.55 / (ri - 0.5)", tilt="atan2(0.55, ri - 0.5)", yt="h - 1.02", flare="atan2(0.2, yt - yc - 0.16)",
+         gw=f"{RP} * sin(da * 1.5) * 0.985", gh="(ri + 0.04) * sin(180 / ng) - 0.03", lw=f"{XH} - 0.03", asn="atan2(1.25, sqrt((rr + 0.10) * (rr + 0.10) - 1.5625))", gl="1.18", rest_=rest, kx="w / 2 - 1.62"),
     over=0.16, loose=True, clear=dict(front=2),
     moving=[*MOVES, *[dict(id=f"gate{q}", name=two(*what), kind="hinge", axis=[0, 1, 0], at=[x, 0, z], open=92, seconds=1.2) for q, (x, z, _, _, what) in enumerate(GATES)]],
     lights=[dict(moves="spin", at=["ri * 0.8 * sin(i * 120)", 3.1, "ri * 0.8 * cos(i * 120)"], count=3, lumens=2600, kelvin=2900, when="lit"), dict(moves="spin", at=["ri * 0.6 * sin(i * 180)", 1.4, "ri * 0.6 * cos(i * 180)"], count=2, lumens=1500, kelvin=2900, when="lit"), dict(at=[0, 2.0, "rr + 4.2"], lumens=1200, kelvin=2900, when="lit"), dict(at=[XL, YP + 1.9, 0], lumens=900, kelvin=2900, when="lit"), dict(at=["kx", 2.2, "kx"], lumens=600, kelvin=2900, when="lit")],
