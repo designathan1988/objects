@@ -64,8 +64,8 @@
    "layers": 3
   },
   "shot": {
-   "azimuth": 52,
-   "raise": 2
+   "azimuth": -50,
+   "raise": -3
   }
  }
 }

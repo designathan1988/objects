@@ -298,8 +298,9 @@ struct Net {
   std::size_t rows = 0, wide = 0;
   bool around = false, along = false;  // whether a row goes round, and whether the rows do
   std::vector<Vec> at, normal, over, up;
+  std::vector<Vec> laid;  // u and v in its picture, where the recipe says them; empty where they are measured
 };
-bool shelled(const Part& p, int level, Net& out);  // false when its path is no net of `across` points a row
+bool shelled(const Part& p, int level, Net& out);  // false when its path is no net of `across` points a row, or `points` do not match it
 
 bool ring(std::span<const Vec> path);  // whether it ends where it begins
 /// A tube's path with its corners bent. False when a bend stands between two points in one place.

@@ -1136,6 +1136,7 @@ class Planner {
     if (shape == Shape::tube && points == 1) c_.fault("a moulding's outline needs two points and more");
     if (shape == Shape::skin && (path < 2 || points != path)) c_.fault("a skin has a ring in `points` for each point of its path, two at least");
     if (shape == Shape::shell && path < 4) c_.fault("a shell has two rows of two points at least");
+    if (shape == Shape::shell && points && points != path) c_.fault("a shell that says where it lies in its picture has one of `points` for each point of its path");
     if (shape == Shape::sheet && points != 4) c_.fault("a sheet has four corners");
     for (const Cells& hole : p.holes)
       if (hole.regs.size() < 8) c_.fault("a hole needs two points and more");
@@ -2172,14 +2173,16 @@ double size_of(const Vec& v) { return std::sqrt(v[0] * v[0] + v[1] * v[1] + v[2]
 Vec less(const Vec& a, const Vec& b) { return {a[0] - b[0], a[1] - b[1], a[2] - b[2]}; }
 Vec crossed(const Vec& a, const Vec& b) { return {a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]}; }
 
-/// recipe.py `eased_line`: a smooth line through the points `line[from + step * i]`, put after what `out` holds.
-void eased_line(const std::vector<Vec>& line, std::size_t from, std::size_t step, std::size_t m, int steps, bool closed, std::vector<Vec>& out) {
+/// recipe.py `eased_line`: a smooth line through the points `line[from + step * i]`, put after what `out` holds. `by`: the line whose lengths it
+/// goes by, where `line` holds something else that goes along it.
+void eased_line(const std::vector<Vec>& line, std::size_t from, std::size_t step, std::size_t m, int steps, bool closed, std::vector<Vec>& out,
+                const std::vector<Vec>& by) {
   const auto at = [&](std::size_t i) -> const Vec& { return line[from + step * i]; };
   std::vector<double> h(m - 1);
   std::vector<Vec> way(m - 1), slope(m);
   for (std::size_t i = 0; i + 1 < m; ++i) {
-    const Vec d = less(at(i + 1), at(i));
-    h[i] = most(1e-6, std::sqrt(std::sqrt(d[0] * d[0] + d[1] * d[1] + d[2] * d[2])));
+    const Vec l = less(by[from + step * (i + 1)], by[from + step * i]), d = less(at(i + 1), at(i));
+    h[i] = most(1e-6, std::sqrt(std::sqrt(l[0] * l[0] + l[1] * l[1] + l[2] * l[2])));
     way[i] = {d[0] / h[i], d[1] / h[i], d[2] / h[i]};
   }
   for (std::size_t i = 0; i < m; ++i) {
@@ -2213,7 +2216,7 @@ bool shelled(const Part& p, int level, Net& out) {
   const double said = rounded(p.across);
   if (!(said >= 2) || !(said * 2 <= static_cast<double>(p.path.size()))) return false;
   const std::size_t n = static_cast<std::size_t>(said), m = p.path.size() / n;
-  if (n * m != p.path.size()) return false;
+  if (n * m != p.path.size() || (!p.points.empty() && p.points.size() != p.path.size())) return false;
   const int steps = p.flat ? 1 : static_cast<int>(most(1, least(8, rounded(p.steps))));
   const auto same = [](const Vec& a, const Vec& b) { return std::fabs(a[0] - b[0]) < 1e-6 && std::fabs(a[1] - b[1]) < 1e-6 && std::fabs(a[2] - b[2]) < 1e-6; };
   const std::vector<Vec> net(p.path.begin(), p.path.end());
@@ -2224,16 +2227,26 @@ bool shelled(const Part& p, int level, Net& out) {
   std::vector<Vec> rows, columns;
   rows.reserve(m * wide);
   columns.reserve(wide * high);
-  for (std::size_t r = 0; r < m; ++r) eased_line(net, r * n, 1, n, steps, out.around, rows);
-  for (std::size_t c = 0; c < wide; ++c) eased_line(rows, c, wide, m, steps, out.along, columns);
+  for (std::size_t r = 0; r < m; ++r) eased_line(net, r * n, 1, n, steps, out.around, rows, net);
+  for (std::size_t c = 0; c < wide; ++c) eased_line(rows, c, wide, m, steps, out.along, columns, rows);
+  std::vector<Vec> places, lines, all;  // its place in the picture bends as the net does
+  for (const Row& q : p.points) places.push_back({q[0], q[1], 0});
+  if (!places.empty()) {
+    for (std::size_t r = 0; r < m; ++r) eased_line(places, r * n, 1, n, steps, out.around, lines, net);
+    for (std::size_t c = 0; c < wide; ++c) eased_line(lines, c, wide, m, steps, out.along, all, rows);
+  }
   const std::size_t each = static_cast<std::size_t>(steps), stride = level == 0 ? 1 : level == 1 ? (each + 1) >> 1 : each;
   out.at.clear();
+  out.laid.clear();
   out.rows = 0;
   for (std::size_t r = 0; r < high; ++r) {
     if (r % each % stride) continue;
     ++out.rows;
     for (std::size_t c = 0; c < wide; ++c)
-      if (c % each % stride == 0) out.at.push_back(columns[c * high + r]);
+      if (c % each % stride == 0) {
+        out.at.push_back(columns[c * high + r]);
+        if (!all.empty()) out.laid.push_back(all[c * high + r]);
+      }
   }
   const std::size_t R = out.rows, C = out.wide = out.at.size() / R;
   const std::vector<Vec>& P = out.at;

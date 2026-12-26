@@ -177,7 +177,7 @@ func _lay(s: _Skin, b: Bucket, place: Transform3D, is_turned: bool, p: ObjectRec
 	if c.joined: # its texture is taken from where it stands, so that its neighbours carry it on
 		own = _join(b, positions, normals, c.grain, s.index, first)
 	else:
-		if c.fit or c.shape == &"card":
+		if c.fit or c.shape == &"card" or (c.shape == &"shell" and not p.form.points.is_empty()):
 			b.uv.append_array(s.uv)
 		else: # each piece gets its own cut of the board
 			var k: int = c.part * 131 + p.copy
@@ -1205,7 +1205,7 @@ func _body(p: ObjectRecipe.Part, level: int) -> void:
 # ---------------------------------------------------------------- shell
 
 ## A surface through a net of points: its front, its back a thickness behind it, and the rims between them. The texture is measured from the
-## middle of each row, and up each column.
+## middle of each row, and up each column, unless `points` say where it lies.
 func _shell(p: ObjectRecipe.Part, level: int) -> void:
 	var net: ObjectRecipe.Net = ObjectRecipe.shelled(p, level)
 	var high: int = net.rows
@@ -1248,6 +1248,23 @@ func _shell(p: ObjectRecipe.Part, level: int) -> void:
 			u[k] = at[k].x
 			v[k] = at[k].y
 			over[k] = Vector3.RIGHT
+	var laid: bool = not net.laid.is_empty()
+	var iu: PackedFloat64Array = u # where the faces take the picture from; the rims go by what is measured
+	var iv: PackedFloat64Array = v
+	var hand_of: PackedFloat64Array = PackedFloat64Array()
+	if laid:
+		iu = PackedFloat64Array()
+		iv = PackedFloat64Array()
+		for k: int in all:
+			var _full: bool = iu.append(net.laid[k * 3])
+			_full = iv.append(net.laid[k * 3 + 1])
+		for k: int in all:
+			var r: int = int(k / float(wide))
+			var a: PackedFloat64Array = ObjectRecipe._way(net.laid, r * wide, 1, k % wide, wide, net.around)
+			var b: PackedFloat64Array = ObjectRecipe._way(net.laid, k % wide, wide, r, high, net.along)
+			var goes: Vector4 = _laid(over[k], Vector3(net.up[k * 3], net.up[k * 3 + 1], net.up[k * 3 + 2]), Vector2(a[0], a[1]), Vector2(b[0], b[1]))
+			over[k] = Vector3(goes.x, goes.y, goes.z)
+			var _full: bool = hand_of.append(goes.w)
 	_room(2 * (4 * (high - 1) * (wide - 1) if p.common.flat else all) + 4 * (high + wide), 4 * (high - 1) * (wide - 1) + 4 * (high + wide))
 	for side: int in 2:
 		if hide.has("back" if side == 1 else "front"):
@@ -1257,7 +1274,7 @@ func _shell(p: ObjectRecipe.Part, level: int) -> void:
 		var first: int = _n
 		if not p.common.flat:
 			for k: int in all:
-				_net_put(at[k] - look[k] * back, look[k] * way, u[k], v[k], over[k], way, turned)
+				_net_put(at[k] - look[k] * back, look[k] * way, iu[k], iv[k], over[k], way * (hand_of[k] if laid else 1.0), turned and not laid)
 		for r: int in high - 1:
 			for c: int in wide - 1:
 				var k: int = r * wide + c
@@ -1273,10 +1290,16 @@ func _shell(p: ObjectRecipe.Part, level: int) -> void:
 					i = _n
 					var foot: Vector3 = Vector3.RIGHT if flat_on else b - a if a != b else d - e
 					var head: Vector3 = Vector3.RIGHT if flat_on else d - e if d != e else b - a
-					_net_put(a, n * way, u[k], v[k], foot, way, turned)
-					_net_put(b, n * way, u[k + 1], v[k + 1], foot, way, turned)
-					_net_put(e, n * way, u[k + wide], v[k + wide], head, way, turned)
-					_net_put(d, n * way, u[k + wide + 1], v[k + wide + 1], head, way, turned)
+					var hand: float = way
+					if laid:
+						var goes: Vector4 = _laid(foot, e - a if e != a else d - b, Vector2(iu[k + 1] - iu[k], iv[k + 1] - iv[k]), Vector2(iu[k + wide] - iu[k], iv[k + wide] - iv[k]))
+						foot = Vector3(goes.x, goes.y, goes.z)
+						head = foot
+						hand = way * goes.w
+					_net_put(a, n * way, iu[k], iv[k], foot, hand, turned and not laid)
+					_net_put(b, n * way, iu[k + 1], iv[k + 1], foot, hand, turned and not laid)
+					_net_put(e, n * way, iu[k + wide], iv[k + wide], head, hand, turned and not laid)
+					_net_put(d, n * way, iu[k + wide + 1], iv[k + wide + 1], head, hand, turned and not laid)
 					next = 2
 				if side == 0:
 					_quad(i, i + 1, i + next + 1, i + next)
@@ -1309,6 +1332,16 @@ func _shell(p: ObjectRecipe.Part, level: int) -> void:
 				_quad(i, i + 1, i + 3, i + 2)
 			else:
 				_quad(i, i + 2, i + 3, i + 1)
+
+
+## Which way a picture runs that is laid on a face: `t` and `s` are two ways along it, `a` and `b` how far one goes in the picture along
+## each. The fourth number is -1 where the picture lies mirrored.
+static func _laid(t: Vector3, s: Vector3, a: Vector2, b: Vector2) -> Vector4:
+	var turn: float = a.cross(b)
+	if absf(turn) < 1e-12:
+		return Vector4(t.x, t.y, t.z, 1.0)
+	var on: Vector3 = (t * b.y - s * a.y) * signf(turn)
+	return Vector4(on.x, on.y, on.z, signf(turn))
 
 
 ## A point of a shell's face: `across` the way its row goes, `way` 1 on the front and -1 on the back.

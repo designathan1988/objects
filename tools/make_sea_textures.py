@@ -109,16 +109,16 @@ def spotted():
         for q in range(many):
             if chance.uniform() < 0.1:
                 continue
-            x, y, r, tone = (p + 0.5 + chance.uniform(-0.3, 0.3)) * step, (q + 0.5 * (p % 2) + chance.uniform(-0.3, 0.3)) * step, step * chance.choice([0.09, 0.13, 0.18], p=[0.35, 0.45, 0.2]), int(chance.uniform(110, 235))
+            x, y, r, tone = (p + 0.5 + chance.uniform(-0.3, 0.3)) * step, (q + 0.5 * (p % 2) + chance.uniform(-0.3, 0.3)) * step, step * chance.choice([0.09, 0.13, 0.18], p=[0.35, 0.45, 0.2]), int(chance.uniform(150, 255))
             for a in (-size * fine, 0, size * fine):
                 for b in (-size * fine, 0, size * fine):
                     d.ellipse([x + a - r * 1.15, y + b - r, x + a + r * 1.15, y + b + r], fill=tone)
     spots = np.asarray(im.filter(ImageFilter.GaussianBlur(fine * 1.6)).resize((size, size), Image.LANCZOS)) / 255
     x = ((np.arange(size) / size * many)[None, :] + 0.12 * noise(chance, size, size, 4)) % 1
     line = np.exp(-(np.minimum(x, 1 - x) / 0.06) ** 2) * np.clip(0.4 + 0.5 * noise(chance, size, size, 7), 0, 1) * 0.28
-    pale = np.clip(np.maximum(spots, line), 0, 1)[..., None] * 0.85
-    base = colour("#3f6680") * (1 + 0.12 * noise(chance, size, size, 5)[..., None] + 0.05 * noise(chance, size, size, 30)[..., None])
-    relief("spotted", 0.5 + 0.12 * noise(chance, size, size, 80), 0.5, base * (1 - pale) + pale * colour("#b3cbd8"), 0.55)
+    pale = np.clip(np.maximum(spots, line), 0, 1)[..., None] * 0.95
+    base = colour("#2f5d80") * (1 + 0.12 * noise(chance, size, size, 5)[..., None] + 0.05 * noise(chance, size, size, 30)[..., None])
+    relief("spotted", 0.5 + 0.12 * noise(chance, size, size, 80), 0.5, base * (1 - pale) + pale * colour("#c4dae4"), 0.55)
 
 
 def polyps():

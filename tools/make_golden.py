@@ -30,7 +30,9 @@ shapes = dict(id="golden_shapes", box=["w", "h", "w"], params=[num("w", 1.2, 0.2
     dict(shape="skin", path=[[0, 0, 0], [0, 0, 0.3], [0.2, 0, 0.5]], points=[[0.1, 0.08], [0.09, 0.09], [0.04, 0.03]], square=0.6, hide=["bottom"], material="skin", levels=[0, 2]),
     dict(shape="shell", size=[0.05], across=3, path=[["-w / 2", 0, 0], [0, 0, 0.1], ["w / 2", 0, 0], ["-w / 2", "h", 0.3], [0, "h * 1.2", 0.3], ["w / 2", "h", 0.35], ["-w / 2", "h * 1.5", 0.9], [0, "h * 1.9", 0.8], ["w / 2", "h * 1.5", 0.9]], hide=["left"], material="skin", levels=[0, 2]),
     dict(shape="shell", size=[0.02], across=7, steps=3, path=[[f"cos({a}) * 0.6 * {k}", f"h * {y}", f"-sin({a}) * 0.6 * {k}"] for k, y in ((1, 0), (0.8, 0.6), (0, 0.9)) for a in (0, 60, 120, 180, 240, 300, 360)], material="skin", grain="y", levels=[0, 2]),
-    dict(shape="shell", size=[0.04], across=5, flat=True, path=[[x, "h" if x in (-0.25, 0.25) else "h - 0.2", z] for z in (0.8, 0, -0.8) for x in (-0.5, -0.25, 0, 0.25, 0.5)], turn=[0, 20, 0], material="skin", levels=[0, 1])])
+    dict(shape="shell", size=[0.04], across=5, flat=True, path=[[x, "h" if x in (-0.25, 0.25) else "h - 0.2", z] for z in (0.8, 0, -0.8) for x in (-0.5, -0.25, 0, 0.25, 0.5)], turn=[0, 20, 0], material="skin", levels=[0, 1]),
+    dict(shape="shell", size=[0.03], across=3, steps=3, path=[[f"{x} * {k}", f"h * {y}", z] for k, y, z in (("w * 0.1", 0, 0), ("w * 0.3", 0.5, 0.1), ("w * 0.5", 0.8, 0.4)) for x in (-1, 0, 1)], points=[[f"{x} * w", f"h * {y}"] for y in (0, 0.6, 1.2) for x in (0, 0.5, 1)], material="skin", levels=[0, 2]),
+    dict(shape="shell", size=[0.01], across=2, flat=True, path=[["w", 0, 0], ["w", 0, -1], ["w + 0.2", 1, 0], ["w + 0.2", 1, -1]], points=[[0, 1], [0, 0], [1, 1], [1, 0]], material="skin", levels=[0, 1])])
 shapes["let"] = [dict(id="leaves", **{"is": "ceil(w / 0.7)"})]
 shapes["cut"] = dict(w="w", h="h")
 shapes["clear"] = dict(front="w / 2")

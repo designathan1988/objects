@@ -8,6 +8,8 @@ board_marks     concrete with the marks of its boards (tile_m 2.4: 26 boards), w
 vault_herring   thin glazed tiles of 15 by 30 cm laid in herringbone (tile_m 1.697: 64 tiles), the zigzags run along u; each tile a little tilted, so that they catch the light one by one.
 band_checker    the glazed tiles of an arch band in their own colours (tile_m 0.9, lay it on #bcbcbc): two cream tiles in every course, moved by one tile from course to course, on dark green ones.
                 u runs across the band, its middle at u = 0; eight courses along v.
+fan_panel       one panel of a fan vault, from rib to rib (u) and from ring to ring (v): a slender rib down its middle, two lights with cusped heads, a small quatrefoil above. It is laid by the shell's
+                own picture coordinates, so that it narrows with the panel (tile_m 1: once each way).
 roof_leads      the small leaded panes of a skylight (tile_m 1.2), in their own colours.
 Neutral, but for the two that say so: mean 0.5 in linear light; seamless both ways."""
 import os
@@ -38,8 +40,8 @@ def write(name, tone, height, metres, deep, ao, rough=0.5, own=False):
     """`tone`: linear light (`own`: left as it is); `height` in shares of `deep` metres; `ao` 0 to 1."""
     tone = tone if tone.ndim == 3 else np.repeat(tone[:, :, None], 3, 2)
     tone = np.clip(tone if own else tone * 0.5 / tone.mean((0, 1)), 0.004 if own else 0.02, 0.98)
-    k = deep / (2 * metres / SIZE)
-    dx, dy = (np.roll(height, -1, 1) - np.roll(height, 1, 1)) * k, (np.roll(height, -1, 0) - np.roll(height, 1, 0)) * k
+    kx, ky = (deep / (2 * m / SIZE) for m in (metres if isinstance(metres, tuple) else (metres, metres)))
+    dx, dy = (np.roll(height, -1, 1) - np.roll(height, 1, 1)) * kx, (np.roll(height, -1, 0) - np.roll(height, 1, 0)) * ky
     n = np.dstack([-dx, dy, np.ones_like(height)])
     n = n / np.linalg.norm(n, axis=2, keepdims=True) * 0.5 + 0.5
     rough = np.broadcast_to(rough, height.shape)
@@ -231,6 +233,56 @@ def band_checker():
     write("band_checker", colour, face * (0.7 * round_ + 0.12 * a * (v * many % 1)) + 0.02 * soft + 0.01 * fine, metres, 0.008, 1 - 0.55 * (1 - face), (0.42 + 0.04 * fine) * face + 0.95 * (1 - face), own=True)
 
 
+def blurred(a, r):
+    """A soft mean over about r points, closed both ways."""
+    k = np.exp(-(np.arange(-2 * r, 2 * r + 1) / r) ** 2)
+    k = np.roll(np.pad(k / k.sum(), (0, SIZE - len(k))), -2 * r)
+    for axis in (0, 1):
+        a = np.fft.irfft(np.fft.rfft(a, axis=axis) * np.fft.rfft(k).reshape((-1, 1) if axis == 0 else (1, -1)), SIZE, axis=axis)
+    return a
+
+
+def fan_panel():
+    rng, wide, high = np.random.default_rng(91), 0.36, 0.8  # what a panel measures in the middle of a fan, in metres: only the slopes ask for it
+    x, y = U * wide, (1 - V) * high  # y upwards: towards the crown
+    circle = lambda cx, cy, r: np.hypot(x - cx, y - cy) - r
+
+    def light(cx):
+        """How far it is to the edge of a light (below nought inside): straight sides, a foot, a head of three foils under a point."""
+        a, foot, neck = 0.069, 0.035, 0.545
+        body = np.maximum(np.abs(x - cx) - a, np.maximum(foot - y, y - neck))
+        side = np.minimum(circle(cx - 0.034, neck + 0.012, 0.0365), circle(cx + 0.034, neck + 0.012, 0.0365))
+        r = 0.105  # the point over them: two arcs that meet
+        top = np.maximum(np.maximum(circle(cx - r + 0.036, neck + 0.045, r), circle(cx + r - 0.036, neck + 0.045, r)), neck + 0.03 - y)
+        heart = np.maximum(np.abs(x - cx) - 0.041, np.abs(y - neck - 0.014) - 0.04)
+        return np.minimum(np.minimum(body, heart), np.minimum(side, top))
+
+    lights = np.minimum(light(0.25 * wide + 0.004), light(0.75 * wide - 0.004))
+    qx, qy, o = 0.5 * wide, 0.7, 0.0235
+    leaf = np.minimum(np.minimum(circle(qx - o, qy, 0.0215), circle(qx + o, qy, 0.0215)), np.minimum(circle(qx, qy - o, 0.0215), circle(qx, qy + o, 0.0215)))
+    leaf = np.minimum(leaf, np.abs(x - qx) + np.abs(y - qy) - 0.026)
+    small = np.minimum(circle(0.115 * wide, 0.715, 0.0165), circle(0.885 * wide, 0.715, 0.0165))  # a dagger beside it, each in its corner
+    small = np.minimum(small, np.minimum(circle(0.16 * wide, 0.742, 0.012), circle(0.84 * wide, 0.742, 0.012)))
+    hole = np.minimum(lights, np.minimum(leaf, small))
+    face = smooth(-0.013, 0.0, hole)  # a splayed edge
+    lip = np.exp(-((hole - 0.0045) / 0.0028) ** 2)  # and a thin roll round every opening
+    round_ = lambda d, r: np.sqrt(np.clip(1 - (d / r) ** 2, 0, 1))
+    clear = smooth(0.0, 0.006, hole)
+    rib = round_(x - wide / 2, 0.011) * (y < 0.655)
+    edge = np.maximum(round_(np.minimum(x, wide - x), 0.02), round_(np.minimum(y, high - y), 0.017))
+    height = 0.5 * face + 0.14 * lip + 0.42 * np.maximum(rib * clear, edge)
+    fine, grit, soft = noise(rng, 150, 150), noise(rng, 330, 330), layered(rng, 3, 0.5, 4)
+    joint = np.zeros_like(x)
+    for at_, own in ((0.21, 1), (0.47, 1), (0.655, 0.6)):
+        joint = np.maximum(joint, own * np.exp(-((y - at_ - 0.0015 * noise(rng, 4, 12)) / 0.0017) ** 2))
+    height = height + 0.012 * fine + 0.008 * grit - 0.05 * joint
+    sunk = np.clip(blurred(height, 26) - height, 0, 1)
+    ao = np.clip(1 - 2.2 * sunk - 0.2 * joint, 0.2, 1)
+    low = 1 - smooth(0.02, 0.42, height)  # the ground of an opening lies in shade, darkest under its head
+    tone = (1 + 0.05 * soft + 0.03 * fine + 0.022 * grit) * (0.3 + 0.7 * ao) * (1 - 0.28 * joint) * (1 - low * (0.26 + 0.3 * smooth(0.42, 0.6, y)))
+    write("fan_panel", tinted(tone, 0.4 * soft), height, (wide, high), 0.03, ao)
+
+
 def roof_leads():
     rng, metres = np.random.default_rng(77), 1.2
     u, v = U + 0.0012 * noise(rng, 14, 14), V + 0.0012 * noise(rng, 14, 14)
@@ -246,6 +298,6 @@ def roof_leads():
 
 
 if __name__ == "__main__":
-    every = dict(vault_courses=vault_courses, vault_stones=vault_stones, vault_plaster=vault_plaster, vault_plaster_even=lambda: vault_plaster("vault_plaster_even", False), worn_stone=worn_stone, board_marks=board_marks, vault_herring=vault_herring, band_checker=band_checker, roof_leads=roof_leads)
+    every = dict(vault_courses=vault_courses, vault_stones=vault_stones, vault_plaster=vault_plaster, vault_plaster_even=lambda: vault_plaster("vault_plaster_even", False), worn_stone=worn_stone, board_marks=board_marks, vault_herring=vault_herring, band_checker=band_checker, roof_leads=roof_leads, fan_panel=fan_panel)
     for name in sys.argv[1:] or every:
         every[name]()

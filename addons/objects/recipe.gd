@@ -1461,10 +1461,12 @@ class Net extends RefCounted:
 	var normal: PackedFloat64Array = PackedFloat64Array()
 	var over: PackedFloat64Array = PackedFloat64Array()
 	var up: PackedFloat64Array = PackedFloat64Array()
+	var laid: PackedFloat64Array = PackedFloat64Array() # u, v and nought in its picture, where the recipe says them; empty where they are measured
 
 
-## recipe.py `eased_line`: a smooth line through the `m` points of `line` that begin at `from` and lie `step` apart.
-static func _eased_line(line: PackedFloat64Array, from: int, step: int, m: int, steps: int, closed: bool, out: PackedFloat64Array) -> void:
+## recipe.py `eased_line`: a smooth line through the `m` points of `line` that begin at `from` and lie `step` apart. `by`: the line whose
+## lengths it goes by, where `line` holds something else that goes along it.
+static func _eased_line(line: PackedFloat64Array, from: int, step: int, m: int, steps: int, closed: bool, out: PackedFloat64Array, by: PackedFloat64Array) -> void:
 	var h: PackedFloat64Array = PackedFloat64Array()
 	var way: PackedFloat64Array = PackedFloat64Array()
 	var slope: PackedFloat64Array = PackedFloat64Array()
@@ -1472,12 +1474,12 @@ static func _eased_line(line: PackedFloat64Array, from: int, step: int, m: int, 
 	for i: int in m - 1:
 		var a: int = (from + step * i) * 3
 		var b: int = a + step * 3
-		var x: float = line[b] - line[a]
-		var y: float = line[b + 1] - line[a + 1]
-		var z: float = line[b + 2] - line[a + 2]
+		var x: float = by[b] - by[a]
+		var y: float = by[b + 1] - by[a + 1]
+		var z: float = by[b + 2] - by[a + 2]
 		var l: float = maxf(1e-6, sqrt(sqrt(x * x + y * y + z * z)))
 		var _full: bool = h.append(l)
-		way.append_array([x / l, y / l, z / l])
+		way.append_array([(line[b] - line[a]) / l, (line[b + 1] - line[a + 1]) / l, (line[b + 2] - line[a + 2]) / l])
 	for i: int in m:
 		var j: int = i - 1 if i > 0 else m - 2
 		var l: int = i if i < m - 1 else 0
@@ -1507,7 +1509,7 @@ static func shelled(p: Part, level: int = 0) -> Net:
 	var out: Net = Net.new()
 	var f: Form = p.form
 	var n: int = int(_rounded(f.across))
-	if n < 2 or f.path.size() < 2 * n or f.path.size() % n != 0:
+	if n < 2 or f.path.size() < 2 * n or f.path.size() % n != 0 or (not f.points.is_empty() and f.points.size() != f.path.size()):
 		return out
 	var m: int = int(f.path.size() / float(n))
 	var steps: int = 1 if p.common.flat else clampi(int(_rounded(f.steps)), 1, 8)
@@ -1523,9 +1525,19 @@ static func shelled(p: Part, level: int = 0) -> Net:
 	var rows: PackedFloat64Array = PackedFloat64Array()
 	var columns: PackedFloat64Array = PackedFloat64Array()
 	for r: int in m:
-		_eased_line(net, r * n, 1, n, steps, out.around, rows)
+		_eased_line(net, r * n, 1, n, steps, out.around, rows, net)
 	for c: int in wide:
-		_eased_line(rows, c, wide, m, steps, out.along, columns)
+		_eased_line(rows, c, wide, m, steps, out.along, columns, rows)
+	var places: PackedFloat64Array = PackedFloat64Array() # its place in the picture bends as the net does
+	var lines: PackedFloat64Array = PackedFloat64Array()
+	var all: PackedFloat64Array = PackedFloat64Array()
+	for q: PackedFloat64Array in f.points:
+		places.append_array([q[0], q[1], 0.0])
+	if not places.is_empty():
+		for r: int in m:
+			_eased_line(places, r * n, 1, n, steps, out.around, lines, net)
+		for c: int in wide:
+			_eased_line(lines, c, wide, m, steps, out.along, all, rows)
 	var stride: int = 1 if level == 0 else (steps + 1) >> 1 if level == 1 else steps
 	for r: int in high:
 		if r % steps % stride != 0:
@@ -1535,6 +1547,8 @@ static func shelled(p: Part, level: int = 0) -> Net:
 			if c % steps % stride == 0:
 				var k: int = (c * high + r) * 3
 				out.at.append_array([columns[k], columns[k + 1], columns[k + 2]])
+				if not all.is_empty():
+					out.laid.append_array([all[k], all[k + 1], 0.0])
 	out.wide = int(out.at.size() / 3.0 / out.rows)
 	var R: int = out.rows
 	var C: int = out.wide

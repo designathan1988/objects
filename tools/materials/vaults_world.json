@@ -19,12 +19,14 @@
  ["concrete_white_smooth", "concrete", "#e6e4de", "concrete", 0.88, 0, "stone", ["Concreto pintado de branco", "White painted concrete"], {"tile_m": 2.2, "vary": 0.05, "detail": 0.16, "normal": 0.35}],
  ["vault_plaster_even", "stucco", "#a99a82", "vault_plaster_even", 0.95, 0, "plaster", ["Reboco antigo", "Old plaster"], {"tile_m": 4.8, "vary": 0.22}],
  ["vault_plaster_light", "stucco", "#d6ccb6", "vault_plaster_even", 0.95, 0, "plaster", ["Reboco claro", "Light old plaster"], {"tile_m": 4.8, "vary": 0.16}],
- ["fan_stone", "stone", "#998674", "worn_stone", 0.95, 0, "stone", ["Calcário dos painéis", "Limestone of the panels"], {"tile_m": 2.4, "vary": 0.18, "normal": 0.7}],
- ["fan_stone_light", "stone", "#cebda8", "vault_stones", 0.92, 0, "stone", ["Calcário das nervuras", "Limestone of the ribs"], {"tile_m": 2.0, "vary": 0.12}],
- ["carved_fan", "stone", "#c7b6a1", "carved_foliage", 0.92, 0, "carved", ["Calcário entalhado", "Carved pale limestone"], {"tile_m": 0.8, "normal": 1.2, "vary": 0.12}],
- ["herring_brown", "tile", "#8a5c36", "vault_herring", 0.42, 0, "tile", ["Tijoleta parda em espinha", "Brown herringbone tile"], {"tile_m": 1.697, "vary": 0.12, "coat": 0.5, "normal": 1.2}],
+ ["fan_panel", "stone", "#b3a18e", "fan_panel", 0.93, 0, "tracery", ["Painéis de calcário cinza", "Panels of warm grey limestone"], {"tile_m": 1.0, "vary": 0.05}],
+ ["fan_panel_pale", "stone", "#cbbea9", "fan_panel", 0.93, 0, "tracery", ["Painéis de calcário claro", "Panels of pale limestone"], {"tile_m": 1.0, "vary": 0.05}],
+ ["fan_panel_gold", "stone", "#b0946c", "fan_panel", 0.93, 0, "tracery", ["Painéis de arenito dourado", "Panels of golden sandstone"], {"tile_m": 1.0, "vary": 0.05}],
+ ["fan_stone_light", "stone", "#c0af9b", "vault_stones", 0.92, 0, "stone", ["Calcário das nervuras", "Limestone of the ribs"], {"tile_m": 2.0, "vary": 0.12}],
+ ["carved_fan", "stone", "#bfae9a", "carved_foliage", 0.92, 0, "carved", ["Calcário entalhado", "Carved pale limestone"], {"tile_m": 0.8, "normal": 1.2, "vary": 0.12}],
+ ["herring_brown", "tile", "#80634a", "vault_herring", 0.42, 0, "tile", ["Tijoleta parda em espinha", "Brown herringbone tile"], {"tile_m": 1.697, "vary": 0.12, "coat": 0.5, "normal": 1.2}],
  ["herring_pale", "tile", "#cdbd98", "vault_herring", 0.45, 0, "tile", ["Tijoleta clara em espinha", "Pale herringbone tile"], {"tile_m": 1.697, "vary": 0.1, "coat": 0.4, "normal": 1.2}],
  ["herring_red", "tile", "#a3583a", "vault_herring", 0.6, 0, "tile", ["Tijoleta vermelha em espinha", "Red herringbone tile"], {"tile_m": 1.697, "vary": 0.14, "normal": 1.1}],
  ["band_checker", "tile", "#bcbcbc", "band_checker", 0.35, 0, "tile", ["Azulejo verde e creme", "Green and cream tiles"], {"tile_m": 0.9, "coat": 0.6}],
- ["roof_leads", "glass", "#bcbcbc", "roof_leads", 0.3, 0, "glass", ["Vidro de claraboia com chumbo", "Leaded skylight glass"], {"tile_m": 1.2, "alpha": 0.86, "coat": 0.4}]
+ ["roof_leads", "glass", "#cfd4dc", "roof_leads", 0.3, 0, "glass", ["Vidro de claraboia com chumbo", "Leaded skylight glass"], {"tile_m": 1.2, "alpha": 0.86, "coat": 0.4}]
 ]}

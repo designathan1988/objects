@@ -170,21 +170,23 @@ export function skinned(p, level = 0) {
   if (level === 2) n = Math.max(4, n >> 2); else if (folds) { const each = folds * (level === 0 ? 4 : 2); n = each * Math.max(1, Math.ceil((level === 0 ? n : n / 2) / each - 1e-9)) } else if (level === 1) n = Math.max(6, n >> 1);
   const stride = [1, (steps + 1) >> 1, steps][level]; return { n, rows: all.filter(w => w.at % steps % stride === 0) };
 }
-/** recipe.py `eased_line`: a smooth line through points. */
-function easedLine(line, steps, closed) {
-  const m = line.length, h = [], way = [], slope = Array(m), out = [], D = [0, 1, 2]; for (let i = 0; i + 1 < m; i++) { const a = line[i], b = line[i + 1]; h.push(Math.max(1e-6, Math.sqrt(Math.sqrt((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2 + (b[2] - a[2]) ** 2)))); way.push(D.map(k => (b[k] - a[k]) / h[i])) }
+/** recipe.py `eased_line`: a smooth line through points. `by`: the line whose lengths it goes by, where `line` holds something else that goes along it. */
+function easedLine(line, steps, closed, by = line) {
+  const m = line.length, h = [], way = [], slope = Array(m), out = [], D = line[0].length === 2 ? [0, 1] : [0, 1, 2]; for (let i = 0; i + 1 < m; i++) { let a = by[i], b = by[i + 1]; h.push(Math.max(1e-6, Math.sqrt(Math.sqrt((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2 + (b[2] - a[2]) ** 2)))); a = line[i]; b = line[i + 1]; way.push(D.map(k => (b[k] - a[k]) / h[i])) }
   for (let i = 0; i < m; i++) { const j = i ? i - 1 : m - 2, l = i < m - 1 ? i : 0; if ((i > 0 && i < m - 1) || closed) slope[i] = D.map(k => (way[j][k] * h[l] + way[l][k] * h[j]) / (h[j] + h[l])) }
   if (!closed) { slope[0] = m > 2 ? D.map(k => 2 * way[0][k] - slope[1][k]) : way[0]; slope[m - 1] = m > 2 ? D.map(k => 2 * way[m - 2][k] - slope[m - 2][k]) : way[0] }
-  for (let i = 0; i + 1 < m; i++) for (let j = 0; j < steps; j++) { const u = j / steps, a = 2 * u ** 3 - 3 * u * u + 1, b = (u ** 3 - 2 * u * u + u) * h[i], c = 3 * u * u - 2 * u ** 3, e = (u ** 3 - u * u) * h[i], p = line[i], q = line[i + 1], f = slope[i], g = slope[i + 1]; out.push([a * p[0] + b * f[0] + c * q[0] + e * g[0], a * p[1] + b * f[1] + c * q[1] + e * g[1], a * p[2] + b * f[2] + c * q[2] + e * g[2]]) }
+  for (let i = 0; i + 1 < m; i++) for (let j = 0; j < steps; j++) { const u = j / steps, a = 2 * u ** 3 - 3 * u * u + 1, b = (u ** 3 - 2 * u * u + u) * h[i], c = 3 * u * u - 2 * u ** 3, e = (u ** 3 - u * u) * h[i], p = line[i], q = line[i + 1], f = slope[i], g = slope[i + 1]; if (D.length === 2) out.push([a * p[0] + b * f[0] + c * q[0] + e * g[0], a * p[1] + b * f[1] + c * q[1] + e * g[1]]); else out.push([a * p[0] + b * f[0] + c * q[0] + e * g[0], a * p[1] + b * f[1] + c * q[1] + e * g[1], a * p[2] + b * f[2] + c * q[2] + e * g[2]]) }
   out.push(line[m - 1]); return out;
 }
-/** recipe.py `shelled`: a smooth surface through a net of points. { R rows, C in a row, around, along, P points, N normals, T ways across, S ways up }, row after row. */
+/** recipe.py `shelled`: a smooth surface through a net of points. { R rows, C in a row, around, along, P points, N normals, T ways across, S ways up, laid [u, v] in its picture, or null where that is measured }, row after row. */
 export function shelled(p, level = 0) {
   const path = p.path, n = rounded(p.across ?? 0); if (n < 2 || path.length < 2 * n || path.length % n) throw Error(`part ${p.part}: a shell has "across" points in each row, two at least, and two rows at least`);
+  if (p.points && p.points.length !== path.length) throw Error(`part ${p.part}: a shell that says where it lies in its picture has one of "points" for each point of its path`);
   const m = path.length / n, steps = p.flat ? 1 : Math.max(1, Math.min(8, rounded(p.steps ?? 4))), same = (a, b) => a.every((x, k) => Math.abs(x - b[k]) < 1e-6); let around = true, along = true; for (let r = 0; r < m; r++) around &&= same(path[r * n], path[r * n + n - 1]); for (let c = 0; c < n; c++) along &&= same(path[c], path[(m - 1) * n + c]);
   const rows = []; for (let r = 0; r < m; r++) rows.push(easedLine(path.slice(r * n, r * n + n), steps, around)); const columns = rows[0].map((_, c) => easedLine(rows.map(row => row[c]), steps, along)), stride = [1, (steps + 1) >> 1, steps][level], keep = count => Array.from({ length: count }, (_, k) => k).filter(k => k % steps % stride === 0), over = keep(columns.length), P = [];
   const up = keep(columns[0].length); for (const r of up) for (const c of over) P.push(columns[c][r]); const R = up.length, C = over.length, N = [], T = [], S = [], less = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], size = v => Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
   const way = (from, step, k, many, closed) => { const get = i => P[from + step * i]; if (k > 0 && k < many - 1) return less(get(k + 1), get(k - 1)); if (closed) return less(get(1), get(many - 2)); const [x, y, z] = k === 0 ? [0, 1, 2] : [many - 1, many - 2, many - 3], a = get(x), b = get(y), c = get(z), d = many > 2 ? [4 * b[0] - 3 * a[0] - c[0], 4 * b[1] - 3 * a[1] - c[1], 4 * b[2] - 3 * a[2] - c[2]] : less(b, a); return k === 0 ? d : d.map(v => -v) };
+  let laid = null; if (p.points) { const lines = rows.map((_, r) => easedLine(p.points.slice(r * n, r * n + n), steps, around, path.slice(r * n, r * n + n))), all = columns.map((_, c) => easedLine(lines.map(l => l[c]), steps, along, rows.map(row => row[c]))); laid = up.flatMap(r => over.map(c => all[c][r])) } // its place in the picture bends as the net does
   const whole = cross(less(P[R * C - 1], P[0]), less(P[(R - 1) * C], P[C - 1]));
   for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
     let t = way(r * C, 1, c, C, around), s = way(c, C, r, R, along); if (size(t) < 1e-9) t = way((r < R - 1 ? r + 1 : r - 1) * C, 1, c, C, around); if (size(s) < 1e-9) s = way(c < C - 1 ? c + 1 : c - 1, C, r, R, along);
@@ -193,7 +195,7 @@ export function shelled(p, level = 0) {
   for (const [from, step, many] of [[0, 1, C], [(R - 1) * C, 1, C], [0, C, R], [C - 1, C, R]]) { // a rim drawn together in one point looks one way
     let one = true; const v = [0, 0, 0]; for (let j = 0; j < many; j++) { const k = from + step * j; if (!(size(less(P[k], P[from])) < 1e-9)) one = false; for (let i = 0; i < 3; i++) v[i] += N[k][i] } const l = size(v); if (one && l > 1e-9) for (let j = 0; j < many; j++) N[from + step * j] = [v[0] / l, v[1] / l, v[2] / l];
   }
-  return { R, C, around, along, P, N, T, S };
+  return { R, C, around, along, P, N, T, S, laid };
 }
 /** recipe.py `on_skin`: the point of a skin's row at `turn` (radians): 0 across, a quarter in front. */
 export function onSkin(p, row, turn) {

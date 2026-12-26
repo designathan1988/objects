@@ -484,11 +484,14 @@ def shelled(p, level=0):
     """A shell: a smooth surface of a certain thickness through a net of points. `path` holds them row after row, `across` in each row.
     Seen from the front, a row goes from left to right and the next row lies above it; the points lie on the front, the thickness behind.
     A row that ends where it began goes round, and so do rows that end with the first one. `flat`: straight from point to point, with edges.
+    `points`, one for each of them: its place in the picture (u, v in metres), which bends with the net; without it the picture is measured.
     Gives (rows, points in a row, round across, round up, points, normals, ways across, ways up), all row after row. Lower levels take fewer
     of the same points."""
     path, n = p["path"], rounded(p.get("across", 0))
     if n < 2 or len(path) < 2 * n or len(path) % n:
         raise RecipeError(f"part {p['part']}: a shell has `across` points in each row, two at least, and two rows at least")
+    if "points" in p and len(p["points"]) != len(path):
+        raise RecipeError(f"part {p['part']}: a shell that says where it lies in its picture has one of `points` for each point of its path")
     m, steps = len(path) // n, 1 if p.get("flat") else max(1, min(8, rounded(p.get("steps", 4))))
     same = lambda a, b: all(abs(x - y) < 1e-6 for x, y in zip(a, b))
     around, along = all(same(path[r * n], path[r * n + n - 1]) for r in range(m)), all(same(path[c], path[(m - 1) * n + c]) for c in range(n))

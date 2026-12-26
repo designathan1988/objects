@@ -262,6 +262,7 @@ def out_(k):
     return (0.0, 1.0) if k == len(ARC) - 1 else (a / math.hypot(a, b), b / math.hypot(a, b))
 
 
+THIN = (0.5, 0.62, 0.8, 1.0, 1.0)  # how wide a rib is along the arch, its foot slender: there two of them meet
 mix = lambda **k: " + ".join(f"{num(c)} * {n}" for n, c in k.items() if abs(c) > 1e-4) or "0"
 QUARTER = [(1 - math.cos(math.pi / 2 * r / 4), 1 - math.sin(math.pi / 2 * r / 4)) for r in range(5)]  # from the wall to the front: how far out, how far still below
 
@@ -274,7 +275,7 @@ def cells_(n, when):
     over two tiers. The lower edge climbs in steps from the corners to the middle of the wall. n: cells of a tier, an odd number, so that a broad one is in the middle."""
     there = lambda t, m: f"min(abs({m} - cb), abs({m} - {n} + cb)) < ({t} == 0 ? 2 : {t} == 1 ? 2.5 : 99)"  # is there a cell of tier t with its middle at m
     lean = lambda k: f"(min(abs({k} - cb), abs({k} - {n} + cb)) < 1.5 ? 0 : ({k}) % 2 == 0 ? -0.15 : 0.15)"  # feet of the even tiers move together in pairs
-    base = {"t_": f"floor(i / {n + 1})", "c_": f"i % {n + 1}", "ev": "t_ % 2 == 0 ? 1 : 0", "o_": "ev ? 0 : -0.5", **plan(0, "t_"), **plan(1, "t_ + 1"), "sg": "0.26 * ts_", "sh": "t_ == tiers - 1 ? 0 : 0.26 * ts_"}
+    base = {"t_": f"floor(i / {n + 1})", "c_": f"i % {n + 1}", "ev": "t_ % 2 == 0 ? 1 : 0", "o_": "ev ? 0 : -0.5", **plan(0, "t_"), **plan(1, "t_ + 1"), "sg": "0.10 * ts_", "sh": "t_ == tiers - 1 ? 0 : 0.10 * ts_"}
     foot = lambda k: f"{k} + o_ + (ev ? {lean(k)} : 0)"
     crown = lambda k: f"{k} + o_ + 0.5 + (ev ? 0 : {lean(k)})"
     back = lambda a, b, f: {"le": f"max(0.02, sqrt((x{b} - x{a}) * (x{b} - x{a}) + (q{b} - q{a}) * (q{b} - q{a})))", "exe": f"(q{b} - q{a}) * {f}", "eqe": f"(x{a} - x{b}) * {f}"}  # into the vault, square to a chord
@@ -290,92 +291,81 @@ def cells_(n, when):
     fk = "(c_ + o_)"
     theirs = dict(let=kite, count=many, when=f"({when}) && (ev || c_ > 0) && !(t_ == 0 && (c_ == cb || c_ == {n} - cb)) && ({there('t_', fk + ' - 0.5')} || {there('t_', fk + ' + 0.5')})")
     at = [0, "spring + y0", "zv"]
-    cols = [(-1, k) for k in range(5)] + [(1, k) for k in (3, 2, 1, 0)]  # from the left foot over the crown to the right one
-    path = []
-    for r in range(6):
-        f = math.pi / 2 * r / 5
-        up, over = math.sin(f), 1 - math.cos(f)
-        for j, (sd, e) in enumerate(cols):
-            g, b = ARC[e]
-            c = -math.cos(math.pi * j / 8)  # along the base: -1 at the left foot (b), 1 at the right one (a)
-            deep = math.sqrt(max(0, 1 - c * c)) * (1 - over)
-            k = dict(a=(1 + c) / 2 * (1 - over) + ((1 - g) * over if sd > 0 else 0), b=(1 - c) / 2 * (1 - over) + ((1 - g) * over if sd < 0 else 0), c=g * over)
-            path.append([mix(xa=k["a"], xb=k["b"], xc=k["c"], exe=deep), f"ts_ * {num(b * up)} - sg * {num((1 - c * c) * (1 - over))}", f"-({mix(qa=k['a'], qb=k['b'], qc=k['c'], eqe=deep)})"])
-    flare = []
-    for g, b in ARC:
-        for c in (-1, -0.5, 0, 0.5, 1):
-            deep = math.sqrt(max(0, 1 - c * c)) * g
-            flare.append([mix(xa=1 - g, xd=(1 - c) / 2 * g, xc=(1 + c) / 2 * g, exe=deep), f"ts_ * {num(b)} - sh * {num((1 - c * c) * g * g)}", f"-({mix(qa=1 - g, qd=(1 - c) / 2 * g, qc=(1 + c) / 2 * g, eqe=deep)})"])
-    inner = "left right top bottom"
-    out = [shell(9, path, 0.01, at, "cells", NEAR, steps=1, hide="back " + inner, **mine), shell(5, flare, 0.01, at, "tile_arabesque_rust", NEAR, steps=1, hide="back " + inner, **theirs)]
+    inner, out = "left right top bottom", []
+    for lv, arc, rows_, hood in ((NEAR, (0, 1, 2, 3, 4), 5, QUARTER), ([1, 1], (0, 2, 4), 2, QUARTER[::2])):
+        fine = lv == NEAR
+        cols = [(-1, k) for k in arc] + [(1, k) for k in arc[-2::-1]]  # from the left foot over the crown to the right one
+        path = []
+        for r in range(rows_ + 1):
+            f = math.pi / 2 * r / rows_
+            up, over = math.sin(f), 1 - math.cos(f)
+            for j, (sd, e) in enumerate(cols):
+                g, b = ARC[e]
+                c = -math.cos(math.pi * j / (len(cols) - 1))  # along the base: -1 at the left foot (b), 1 at the right one (a)
+                deep = math.sqrt(max(0, 1 - c * c)) * (1 - over)
+                k = dict(a=(1 + c) / 2 * (1 - over) + ((1 - g) * over if sd > 0 else 0), b=(1 - c) / 2 * (1 - over) + ((1 - g) * over if sd < 0 else 0), c=g * over)
+                path.append([mix(xa=k["a"], xb=k["b"], xc=k["c"], exe=deep), f"ts_ * {num(b * up)} - sg * {num((1 - c * c) * (1 - over))}", f"-({mix(qa=k['a'], qb=k['b'], qc=k['c'], eqe=deep)})"])
+        flare = []
+        for g, b in [ARC[e] for e in arc]:
+            for c in ((-1, -0.5, 0, 0.5, 1) if fine else (-1, 0, 1)):
+                deep = math.sqrt(max(0, 1 - c * c)) * g
+                flare.append([mix(xa=1 - g, xd=(1 - c) / 2 * g, xc=(1 + c) / 2 * g, exe=deep), f"ts_ * {num(b)} - sh * {num((1 - c * c) * g * g)}", f"-({mix(qa=1 - g, qd=(1 - c) / 2 * g, qc=(1 + c) / 2 * g, eqe=deep)})"])
+        out += [shell(len(cols), path, 0.01, at, "cells", lv, steps=1, hide="back " + inner, **mine), shell(5 if fine else 3, flare, 0.01, at, "tile_arabesque_rust", lv, steps=1, hide="back " + inner, **theirs)]
 
-    def rib(places, half, off, before, m, kw, hide="back left right", thick=0.016):
-        """A flat band along an arch, before its edge: off, half: where its middle lies and half its width, in shares of hw."""
-        return shell(len(places), [[f"{mix(xa=(1 - ARC[e][0]) * (sd > 0), xb=(1 - ARC[e][0]) * (sd < 0), xc=ARC[e][0])} + hw * {num((off + s * half) * out_(e)[0] * sd)} * nx + {before} * fx", f"ts_ * {num(ARC[e][1])} + hw * {num((off + s * half) * out_(e)[1])}",
-                                       f"-({mix(qa=(1 - ARC[e][0]) * (sd > 0), qb=(1 - ARC[e][0]) * (sd < 0), qc=ARC[e][0])} + hw * {num((off + s * half) * out_(e)[0] * sd)} * nq + {before} * fq)"] for s in (-1, 1) for sd, e in places], thick, at, m, NEAR, steps=1, hide=hide, **kw)
-    out += [rib(cols, 1.0, 0.0, 0.014, "glaze_straw", edged), rib(cols, 0.16, -0.42, 0.018, "glaze_turquoise", edged, "back " + inner)]
-    # the light line along the round base of a cell
-    out.append(shell(7, [[f"{mix(xa=(1 + c) / 2, xb=(1 - c) / 2, exe=math.sqrt(max(0, 1 - c * c)))} + 0.012 * fx", f"{s} * hw * 0.5 - sg * {num(1 - c * c)}", f"-({mix(qa=(1 + c) / 2, qb=(1 - c) / 2, eqe=math.sqrt(max(0, 1 - c * c)))} + 0.012 * fq)"] for s in (-1, 1) for c in [-math.cos(math.pi * j / 6) for j in range(7)]], 0.012, at, "glaze_straw", NEAR, steps=1, hide="back left right", **mine))
-    # the hoods of the lowest cells, half by half: an open cell has both; where a tier stops, the half arch of the kite that is there has one
-    for hs in (0, 1):
-        f_, next_ = ("c_", mid + " - 1") if hs == 0 else ("(c_ + 1)", mid + " + 1")
-        lets = {**base, **spot("a", foot(f_), 0, n, True), **spot("c", crown("c_"), 1, n, True), "lw": "max(0.02, sqrt((Xc - Xa) * (Xc - Xa) + (Qc - Qa) * (Qc - Qa)))", "nx": "(Xa - Xc) / lw", "nq": "(Qa - Qc) / lw", "wx_": f"pa < cb ? -1 : pa > {n} - cb ? 1 : 0", "wq_": "wx_ == 0 ? -1 : 0"}
-        kw = dict(let=lets, count=f"3 * {n + 1}", when=f"{in_tier} && ({there('t_', mid)} ? !({carried}) : {there('t_', next_)})")
-        order_ = (4, 3, 2, 1, 0) if hs == 0 else (0, 1, 2, 3, 4)
-        out.append(shell(5, [[mix(Xa=(1 - F) * (1 - ARC[e][0]), Xc=(1 - F) * ARC[e][0], xa=F * (1 - ARC[e][0]), xc=F * ARC[e][0]), f"ts_ * {num(ARC[e][1] - 0.85 * down)}", f"-({mix(Qa=(1 - F) * (1 - ARC[e][0]), Qc=(1 - F) * ARC[e][0], qa=F * (1 - ARC[e][0]), qc=F * ARC[e][0])})"] for F, down in QUARTER for e in order_], 0.01, at, "cells", NEAR, steps=1, hide="back " + inner, **kw))
-        # where the hood meets the wall, the light line that makes an arched panel of it
-        out.append(shell(5, [[f"{mix(Xa=1 - ARC[e][0], Xc=ARC[e][0])} + rb_ * {num(s * 0.6 * out_(e)[0])} * nx + 0.012 * wx_", f"ts_ * {num(ARC[e][1] - 0.85)} + rb_ * {num(s * 0.6 * out_(e)[1])}", f"-({mix(Qa=1 - ARC[e][0], Qc=ARC[e][0])} + rb_ * {num(s * 0.6 * out_(e)[0])} * nq + 0.012 * wq_)"] for s in (-1, 1) for e in order_], 0.012, at, "glaze_straw", NEAR, steps=1, hide="back left right", **kw))
-        half = {**lets, "le": "2 * max(0.02, sqrt((xc - xa) * (xc - xa) + (qc - qa) * (qc - qa)))", "hw": "min(rb_, 0.12 * le)", "nx": "2 * (xa - xc) / le", "nq": "2 * (qa - qc) / le", "fx": f"nq * {1 if hs else -1}", "fq": f"nx * {-1 if hs else 1}"}
-        out.append(shell(5, [[f"{mix(xa=1 - ARC[e][0], xc=ARC[e][0])} + hw * {num(s * out_(e)[0])} * nx + 0.014 * fx", f"ts_ * {num(ARC[e][1])} + hw * {num(s * out_(e)[1])}", f"-({mix(qa=1 - ARC[e][0], qc=ARC[e][0])} + hw * {num(s * out_(e)[0])} * nq + 0.014 * fq)"] for s in (-1, 1) for e in order_], 0.016, at, "glaze_straw", NEAR, steps=1, hide="back left right", let=half, count=f"3 * {n + 1}", when=f"{in_tier} && !({there('t_', mid)}) && {there('t_', next_)}"))
-    # every foot ends in a small drop; a free one is a bracket: its edge runs back to the wall and tapers
-    out.append(skin([[0, "-0.24 * ts_", 0], [0, "-0.08 * ts_", 0], [0, "0.10 * ts_", 0]], [[0.004, 0.004], ["rb_ * 0.72", 0.02], ["rb_ * 1.05", 0.024]], ["xa", "spring + y0", "zv - qa + 0.006"], "glaze_straw", NEAR, steps=1, around=4, turn=[0, "atan2(qd - qc, xc - xd)", 0], hide="top", **theirs))
-    free = {**base, **spot("a", foot("c_"), 0, n, True)}
-    out.append(part("tube", "glaze_straw", NEAR, at, points=[["rb_ * 0.55", -0.006], ["rb_ * 0.3", 0.014], ["-rb_ * 0.3", 0.014], ["-rb_ * 0.55", -0.006]], path=[[mix(Xa=1 - F, xa=F), f"-0.85 * ts_ * {num(down)}", f"-({mix(Qa=1 - F, qa=F)})"] for F, down in QUARTER[::-1]], let=free, count=f"3 * {n + 1}", when=f"({when}) && (ev || c_ > 0) && !(t_ == 0 && (c_ == cb || c_ == {n} - cb)) && ({there('t_', fk + ' - 0.5')} || {there('t_', fk + ' + 0.5')}) && (t_ == 0 || !({there('(t_ - 1)', fk)}))"))
-    # the great ones: their edge is that of the three small ones they take the place of, their hood goes to the two walls and into the corner
-    big = {"m_": f"i == 0 ? cb : {n} - cb", **plan(0, "0"), **plan(1, "1"), **plan(2, "2"), **spot("a", "m_ - 1", 0, n, True), **spot("b", "m_ + 1", 0, n, True), **spot("g", "m_ - 0.5", 1, n, True), **spot("h", "m_ + 0.5", 1, n, True), **spot("c", "m_", 2, n, True), **back("a", "b", 0.52), "hw": "rb_", "nx": "(xa - xb) / le", "nq": "(qa - qb) / le", "fx": "-exe / (0.52 * le)", "fq": "-eqe / (0.52 * le)"}
-    edge = [(dict(b=1 - g, h=g), b, -1, e) for e, (g, b) in enumerate(ARC)] + [(dict(h=1 - g, c=g), 1 + b, -1, e + 1) for e, (g, b) in enumerate(ARC[1:])]
-    edge += [({dict(b="a", h="g", c="c")[q]: v for q, v in k.items()}, b, 1, e) for k, b, _, e in edge[-2::-1]]
-    kw = dict(let=big, count=2, when=when)
-    pick_ = lambda k, small, large, F: mix(**{small + a: v * F for a, v in k.items()}, **{large + a: v * (1 - F) for a, v in k.items()})
-    out.append(shell(len(edge), [[pick_(k, "x", "X", F), f"ts_ * {num(b - 0.85 * down)}", f"-({pick_(k, 'q', 'Q', F)})"] for F, down in QUARTER for k, b, _, _ in edge], 0.01, at, "cells", NEAR, steps=1, hide="back " + inner, **kw))
-    for m, half, off, before in (("glaze_straw", 1.0, 0.0, 0.016), ("glaze_turquoise", 0.16, -0.42, 0.02)):
-        out.append(shell(len(edge), [[f"{pick_(k, 'x', 'X', 1)} + hw * {num((off + s * half) * out_(e)[0] * sd)} * nx + {before} * fx", f"ts_ * {num(b)} + hw * {num((off + s * half) * out_(e)[1])}", f"-({pick_(k, 'q', 'Q', 1)} + hw * {num((off + s * half) * out_(e)[0] * sd)} * nq + {before} * fq)"] for s in (-1, 1) for k, b, sd, e in edge], 0.016, at, m, NEAR, steps=1, hide="back left right", **kw))
+        def rib(places, half, off, before, m, kw, hide="back left right" if fine else "back left right top bottom", thick=0.016):
+            """A flat band along an arch, before its edge: off, half: where its middle lies and half its width, in shares of hw."""
+            return shell(len(places), [[f"{mix(xa=(1 - ARC[e][0]) * (sd > 0), xb=(1 - ARC[e][0]) * (sd < 0), xc=ARC[e][0])} + hw * {num((off + s * half) * THIN[e] * out_(e)[0] * sd)} * nx + {before} * fx", f"ts_ * {num(ARC[e][1])} + hw * {num((off + s * half) * THIN[e] * out_(e)[1])}",
+                                           f"-({mix(qa=(1 - ARC[e][0]) * (sd > 0), qb=(1 - ARC[e][0]) * (sd < 0), qc=ARC[e][0])} + hw * {num((off + s * half) * THIN[e] * out_(e)[0] * sd)} * nq + {before} * fq)"] for s in (-1, 1) for sd, e in places], thick, at, m, lv, steps=1, hide=hide, **kw)
+        out += [rib(cols, 1.0, 0.0, 0.014, "glaze_straw", edged)] + ([rib(cols, 0.16, -0.42, 0.018, "glaze_turquoise", edged, "back " + inner)] if fine else [])
+        # the light line along the round base of a cell
+        if fine:
+            out.append(shell(7, [[f"{mix(xa=(1 + c) / 2, xb=(1 - c) / 2, exe=math.sqrt(max(0, 1 - c * c)))} + 0.012 * fx", f"{s} * hw * 0.5 - sg * {num(1 - c * c)}", f"-({mix(qa=(1 + c) / 2, qb=(1 - c) / 2, eqe=math.sqrt(max(0, 1 - c * c)))} + 0.012 * fq)"] for s in (-1, 1) for c in [-math.cos(math.pi * j / 6) for j in range(7)]], 0.012, at, "glaze_straw", lv, steps=1, hide="back left right", **mine))
+        # the hoods of the lowest cells, half by half: an open cell has both; where a tier stops, the half arch of the kite that is there has one
+        for hs in (0, 1):
+            f_, next_ = ("c_", mid + " - 1") if hs == 0 else ("(c_ + 1)", mid + " + 1")
+            lets = {**base, **spot("a", foot(f_), 0, n, True), **spot("c", crown("c_"), 1, n, True), "lw": "max(0.02, sqrt((Xc - Xa) * (Xc - Xa) + (Qc - Qa) * (Qc - Qa)))", "nx": "(Xa - Xc) / lw", "nq": "(Qa - Qc) / lw", "wx_": f"pa < cb ? -1 : pa > {n} - cb ? 1 : 0", "wq_": "wx_ == 0 ? -1 : 0"}
+            kw = dict(let=lets, count=f"3 * {n + 1}", when=f"{in_tier} && ({there('t_', mid)} ? !({carried}) : {there('t_', next_)})")
+            order_ = arc[::-1] if hs == 0 else arc
+            out.append(shell(len(order_), [[mix(Xa=(1 - F) * (1 - ARC[e][0]), Xc=(1 - F) * ARC[e][0], xa=F * (1 - ARC[e][0]), xc=F * ARC[e][0]), f"ts_ * {num(ARC[e][1] - 0.85 * down)}", f"-({mix(Qa=(1 - F) * (1 - ARC[e][0]), Qc=(1 - F) * ARC[e][0], qa=F * (1 - ARC[e][0]), qc=F * ARC[e][0])})"] for F, down in hood for e in order_], 0.01, at, "cells", lv, steps=1, hide="back " + inner, **kw))
+            # where the hood meets the wall, the light line that makes an arched panel of it
+            out.append(shell(len(order_), [[f"{mix(Xa=1 - ARC[e][0], Xc=ARC[e][0])} + rb_ * {num(s * 0.6 * (0.16, 0.6, 0.9, 1, 1)[e] * out_(e)[0])} * nx + 0.012 * wx_", f"ts_ * {num(ARC[e][1] - 0.85)} + rb_ * {num(s * 0.6 * (0.16, 0.6, 0.9, 1, 1)[e] * out_(e)[1])}", f"-({mix(Qa=1 - ARC[e][0], Qc=ARC[e][0])} + rb_ * {num(s * 0.6 * (0.16, 0.6, 0.9, 1, 1)[e] * out_(e)[0])} * nq + 0.012 * wq_)"] for s in (-1, 1) for e in order_], 0.012, at, "glaze_straw", lv, steps=1, hide="back left right", **kw))
+            half = {**{k: v for k, v in lets.items() if k not in ("lw", "nx", "nq", "wx_", "wq_")}, "le": "2 * max(0.02, sqrt((xc - xa) * (xc - xa) + (qc - qa) * (qc - qa)))", "hw": "min(rb_, 0.12 * le)", "nx": "2 * (xa - xc) / le", "nq": "2 * (qa - qc) / le", "fx": f"nq * {-1 if hs else 1}", "fq": f"nx * {1 if hs else -1}"}
+            out.append(shell(len(order_), [[f"{mix(xa=1 - ARC[e][0], xc=ARC[e][0])} + hw * {num(s * THIN[e] * out_(e)[0])} * nx + 0.014 * fx", f"ts_ * {num(ARC[e][1])} + hw * {num(s * THIN[e] * out_(e)[1])}", f"-({mix(qa=1 - ARC[e][0], qc=ARC[e][0])} + hw * {num(s * THIN[e] * out_(e)[0])} * nq + 0.014 * fq)"] for s in (-1, 1) for e in order_], 0.016, at, "glaze_straw", lv, steps=1, hide="back left right", let=half, count=f"3 * {n + 1}", when=f"{in_tier} && !({there('t_', mid)}) && {there('t_', next_)}"))
+        # every foot ends in a small drop; a free one is a bracket: its edge runs back to the wall and tapers
+        if fine:
+            out.append(skin([[0, "-0.24 * ts_", 0], [0, "-0.08 * ts_", 0], [0, "0.10 * ts_", 0]], [[0.004, 0.004], ["rb_ * 0.72", 0.02], ["rb_ * 1.05", 0.024]], ["xa", "spring + y0", "zv - qa + 0.006"], "glaze_straw", lv, steps=1, around=4, turn=[0, "atan2(qd - qc, xc - xd)", 0], hide="top", **theirs))
+        free = {**base, **spot("a", foot("c_"), 0, n, True), "ux": f"pa < cb - 0.01 || pa > {n} - cb + 0.01 ? 0 : 1", "uq": f"pa < cb - 0.01 ? -1 : pa > {n} - cb + 0.01 ? 1 : 0"}  # u: along the wall behind it, to the right as one looks at it
+        out.append(shell(3, [[f"{mix(Xa=1 - F, xa=F)} + {u} * rb_ * {num(0.10 + 0.75 * F ** 0.8)} * ux", f"-0.85 * ts_ * {num(down)} - {num(0.010 + (0.016 if u == 0 else 0))}", f"-({mix(Qa=1 - F, qa=F)} + {u} * rb_ * {num(0.10 + 0.75 * F ** 0.8)} * uq) + {num(0.008 * (1 - F))}"] for F, down in hood for u in (-1, 0, 1)], 0.012, at, "glaze_straw", lv, steps=1, hide="back bottom", let=free, count=f"3 * {n + 1}", when=f"({when}) && (ev || c_ > 0) && !(t_ == 0 && (c_ == cb || c_ == {n} - cb)) && ({there('t_', fk + ' - 0.5')} || {there('t_', fk + ' + 0.5')}) && (t_ == 0 || !({there('(t_ - 1)', fk)}))"))
+        # the great ones: their edge is that of the three small ones they take the place of, their hood goes to the two walls and into the corner
+        big = {"m_": f"i == 0 ? cb : {n} - cb", **plan(0, "0"), **plan(1, "1"), **plan(2, "2"), **spot("a", "m_ - 1", 0, n, True), **spot("b", "m_ + 1", 0, n, True), **spot("g", "m_ - 0.5", 1, n, True), **spot("h", "m_ + 0.5", 1, n, True), **spot("c", "m_", 2, n, True), **back("a", "b", 0.52), "hw": "rb_", "nx": "(xa - xb) / le", "nq": "(qa - qb) / le", "fx": "-exe / (0.52 * le)", "fq": "-eqe / (0.52 * le)"}
+        edge = [(dict(b=1 - ARC[e][0], h=ARC[e][0]), ARC[e][1], -1, e) for e in arc] + [(dict(h=1 - ARC[e][0], c=ARC[e][0]), 1 + ARC[e][1], -1, e) for e in arc[1:]]
+        edge += [({dict(b="a", h="g", c="c")[q]: v for q, v in k.items()}, b, 1, e) for k, b, _, e in edge[-2::-1]]
+        kw = dict(let=big, count=2, when=when)
+        pick_ = lambda k, small, large, F: mix(**{small + a: v * F for a, v in k.items()}, **{large + a: v * (1 - F) for a, v in k.items()})
+        out.append(shell(len(edge), [[pick_(k, "x", "X", F), f"ts_ * {num(b - 0.85 * down)}", f"-({pick_(k, 'q', 'Q', F)})"] for F, down in hood for k, b, _, _ in edge], 0.01, at, "cells", lv, steps=1, hide="back " + inner, **kw))
+        for m, half, off, before in (("glaze_straw", 1.0, 0.0, 0.016), ("glaze_turquoise", 0.16, -0.42, 0.02))[:2 if fine else 1]:
+            out.append(shell(len(edge), [[f"{pick_(k, 'x', 'X', 1)} + hw * {num((off + s * half) * THIN[e] * out_(e)[0] * sd)} * nx + {before} * fx", f"ts_ * {num(b)} + hw * {num((off + s * half) * THIN[e] * out_(e)[1])}", f"-({pick_(k, 'q', 'Q', 1)} + hw * {num((off + s * half) * THIN[e] * out_(e)[0] * sd)} * nq + {before} * fq)"] for s in (-1, 1) for k, b, sd, e in edge], 0.016, at, m, lv, steps=1, hide="back left right", **kw))
     # a plate round the foot of the half shell, with the last line cut out of it
     ring = {"t_": "tiers", **plan(0, "t_")}
     for k in range(n + 1):
         ring.update(spot(f"r{k}", f"{k} + (tiers % 2) * 0.5", 0, n))
-    out.append(upright(BOXED + [[f"xr{k}", f"0.002 + qr{k}"] for k in range(n, -1, -1)], 0.045, [0, "spring + y0 - 0.006", "zv - 0.002"], "glaze_turquoise", NEAR, let=ring, when=when))
+    out.append(upright(BOXED + [[f"xr{k}", f"0.002 + qr{k}"] for k in range(n, -1, -1)], 0.045, [0, "spring + y0 - 0.006", "zv - 0.002"], "glaze_turquoise", MID, let=ring, when=when))
     # by the arch: what stands before the first cell of every tier; the lowest one comes down to the wall as the hoods do
     edge_ = {"t_": "floor(i / 2) + 2", **plan(0, "t_"), **plan(1, "t_ + 1")}
-    out.append(prism(0.02, [["wa0 - 0.004", 0], [f"max(wa0, {I.reach('y0')}) + 0.02", 0], [f"max(wa1, {I.reach('y1')}) + 0.02", "ts_"], ["wa1 - 0.004", "ts_"]], [0, "spring + y0", "zv - 0.012"], "cells", NEAR, let=edge_, count="2 * (tiers - 2)", when=when, turn=[0, "i % 2 == 0 ? 0 : 180", 0]))
-    out.append(prism(0.02, [["aa + 0.02", "-0.86 * ts_"], ["aa + 0.02", 0.001]] + [[f"{num(F)} * (wa0 - 0.004) + {num(1 - F)} * (aa - 0.004)", f"-0.85 * ts_ * {num(down)}"] for F, down in QUARTER[::-1]], [0, "spring + y0", "zv - 0.012"], "cells", NEAR, let={"t_": "2", **plan(0, "t_")}, count=2, when=when, turn=[0, "i * 180", 0]))
-    # from farther off: the same vault as one skin with its cells painted on, its lower edge in arches, and in each corner one body that slopes from the wall to it
-    for lv, fine, tiers_ in (([1, 1], 1, (2, 3, 4, 5)), (FAR, 2, (2, 3.5, 5))):
-        names, line = {}, [n - fine * 0.5 * k for k in range(int(2 * n / fine) + 1)] if fine == 1 else [n - k for k in range(n + 1)]
-        coarse = [n - k * (1 if fine == 1 else 2) for k in range(n + 1) if n - k * (1 if fine == 1 else 2) >= 0]
-        coarse = coarse if coarse[-1] == 0 else coarse + [0]
-        rows = []
-        for r, T in enumerate(tiers_):
-            names.update(plan(r, f"2 + (tiers - 2) * {num((T - 2) / 3)}"))
-            for c, pos in enumerate(coarse):
-                names.update({a: v for a, v in spot(f"{r}_{c}", num(pos), r, n).items()})
-                rows.append([f"x{r}_{c}", f"y{r}", f"-q{r}_{c}"])
-        out.append(shell(len(coarse), rows, 0.01, [0, "spring", "zv"], "tile_honeycomb", lv, steps=1, hide="back " + inner, let=names, when=when))
-        names, low = dict(plan(0, "2")), []
-        for c, pos in enumerate(line):
-            names.update(spot(f"s{c}", num(pos), 0, n, True))
-        for F, down in ((0, 1), (1, 0)):
-            low += [[mix(**{f"xs{c}": F, f"Xs{c}": 1 - F}), f"y0 + ts_ * {num((0.55 if (c % 2 if fine == 1 else 0) else 0.0) - 0.85 * down)}", f"-({mix(**{f'qs{c}': F, f'Qs{c}': 1 - F})})"] for c in range(len(line))]
-        out.append(shell(len(line), low, 0.01, [0, "spring", "zv"], "tile_honeycomb", lv, steps=1, hide="back " + inner, let=names, when=when))
-        names, body = {"m_": f"i == 0 ? cb : {n} - cb", **plan(0, "0"), **plan(1, "2")}, []
-        steps_ = [2 - 0.25 * fine * k for k in range(int(16 / fine) + 1)]
-        for c, pos in enumerate(steps_):
-            names.update({**spot(f"l{c}", f"m_ + {num(pos)}", 0, n, True), **spot(f"u{c}", f"m_ + {num(pos * 1.25)}", 1, n)})
-        high = [0.92 * math.sin(math.pi * (pos % 1)) ** 0.7 if pos % 1 else 0.0 for pos in steps_]
-        for F, down in (((0, 1), (0.3, 0.29), (1, 0)) if fine == 1 else ((0, 1), (1, 0))):
-            body += [[mix(**{f"xl{c}": F, f"Xl{c}": 1 - F}), f"y0 + ts_ * {num(high[c] - 0.85 * down)}", f"-({mix(**{f'ql{c}': F, f'Ql{c}': 1 - F})})"] for c in range(len(steps_))]
-        body += [[f"xu{c}", "y1 + 0.02", f"-qu{c}"] for c in range(len(steps_))]
-        out.append(shell(len(steps_), body, 0.01, [0, "spring", "zv"], "tile_honeycomb", lv, steps=1, hide="back " + inner, let=names, count=2, when=when))
+    out.append(prism(0.02, [["wa0 - 0.004", 0], [f"max(wa0, {I.reach('y0')}) + 0.02", 0], [f"max(wa1, {I.reach('y1')}) + 0.02", "ts_"], ["wa1 - 0.004", "ts_"]], [0, "spring + y0", "zv - 0.012"], "cells", MID, let=edge_, count="2 * (tiers - 2)", when=when, turn=[0, "i % 2 == 0 ? 0 : 180", 0]))
+    out.append(prism(0.02, [["aa + 0.02", "-0.86 * ts_"], ["aa + 0.02", 0.001]] + [[f"{num(F)} * (wa0 - 0.004) + {num(1 - F)} * (aa - 0.004)", f"-0.85 * ts_ * {num(down)}"] for F, down in QUARTER[::-1]], [0, "spring + y0", "zv - 0.012"], "cells", ALL, let={"t_": "2", **plan(0, "t_")}, count=2, when=when, turn=[0, "i * 180", 0]))
+    # from afar: one skin from the wall to the half shell with its cells painted on. Its lower edge follows the steps: low about the corners, high in the middle
+    places = [f"{n}", f"{n} - cb + 2", f"{n} - cb", f"{n} - cb - 2", f"{n} - cb - 2.6", num(n / 2), "cb + 2.6", "cb + 2", "cb", "cb - 2", "0"]
+    names, rows = {**plan(0, "0"), **plan(1, "2"), **plan(2, "3.5"), **plan(3, "tiers")}, []
+    for c, pos in enumerate(places):
+        low = c in (1, 2, 3, 7, 8, 9)
+        names.update({**spot(f"l{c}", pos, 0 if low else 1, n, True), **{k: v for r in (1, 2, 3) for k, v in spot(f"m{r}_{c}", pos, r, n).items()}})
+    for F, down in ((0, 1), (1, 0)):
+        rows += [[mix(**{f"xl{c}": F, f"Xl{c}": 1 - F}), f"y{0 if c in (1, 2, 3, 7, 8, 9) else 1} + ts_ * {num(0.3 * F - 0.7 * down)}", f"-({mix(**{f'ql{c}': F, f'Ql{c}': 1 - F})})"] for c in range(11)]
+    for r in (1, 2, 3):
+        rows += [[f"xm{r}_{c}", f"y{r} + ts_ * {0.6 if r == 1 else 0}", f"-qm{r}_{c}"] for c in range(11)]
+    out.append(shell(11, rows, 0.01, [0, "spring", "zv"], "tile_honeycomb", FAR, steps=1, hide="back " + inner, let=names, when=when))
+    out.append(prism(0.02, [["wa0 - 0.004", 0], [f"max(wa0, {I.reach('y0')}) + 0.02", 0], [f"max(wa1, {I.reach('y1')}) + 0.02", "y1 - y0"], [f"max(wa2, {I.reach('y2')}) + 0.02", "y2 - y0"], ["wa2 - 0.004", "y2 - y0"], ["wa1 - 0.004", "y1 - y0"]], [0, "spring + y0", "zv - 0.012"], "cells", FAR, let={**plan(0, "2"), **plan(1, "3.5"), **plan(2, "tiers")}, count=2, when=when, turn=[0, "i * 180", 0]))
     return out
 
 

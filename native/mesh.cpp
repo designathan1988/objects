@@ -464,7 +464,7 @@ class Mesh::Maker {
     }
     joined_ = p.joined;
     along_ = p.grain == Grain::y ? 1 : p.grain == Grain::z ? 2 : p.grain == Grain::other ? -1 : 0;
-    const bool own = !(joined_ || p.fit);  // each piece gets its own cut of the board
+    const bool own = !(joined_ || p.fit || (p.shape == Shape::shell && !p.points.empty()));  // each piece gets its own cut of the board
     ou_ = own ? hashed(static_cast<std::int64_t>(p.part) * 131 + p.copy, 1) * 3 : 0;
     ov_ = own ? hashed(static_cast<std::int64_t>(p.part) * 131 + p.copy, 2) * 3 : 0;
   }
@@ -1069,7 +1069,7 @@ class Mesh::Maker {
 
   // ---------------------------------------------------------------- shell
   /// A surface through a net of points: its front, its back a thickness behind it, and the rims between them. The texture is measured from the
-  /// middle of each row, and up each column.
+  /// middle of each row, and up each column, unless `points` say where it lies.
   void shell(const Part& p, int level) {
     if (!shelled(p, level, net_)) return;
     const std::size_t R = net_.rows, C = net_.wide, all = R * C, middle = C >> 1;
@@ -1105,12 +1105,16 @@ class Mesh::Maker {
     const auto put = [&](std::size_t k, double back, const Vec& n, double way, double u, double v) {
       vertex(Vec{P[k][0] - N[k][0] * back, P[k][1] - N[k][1] * back, P[k][2] - N[k][2] * back}, Vec{n[0] * way, n[1] * way, n[2] * way}, turned ? v : u, turned ? u : v);
     };
+    const auto face = [&](std::size_t k, double back, const Vec& n, double way) {
+      if (net_.laid.empty()) put(k, back, n, way, net_u_[k], net_v_[k]);
+      else vertex(Vec{P[k][0] - N[k][0] * back, P[k][1] - N[k][1] * back, P[k][2] - N[k][2] * back}, Vec{n[0] * way, n[1] * way, n[2] * way}, net_.laid[k][0], net_.laid[k][1]);
+    };
     for (const bool front : {true, false}) {
       if (hides(p, static_cast<std::size_t>(front ? Side::front : Side::back))) continue;
       const double back = front ? 0 : thick, way = front ? 1 : -1;
       const Id first = next_, wide = static_cast<Id>(C);
       if (!p.flat)
-        for (std::size_t k = 0; k < all; ++k) put(k, back, N[k], way, net_u_[k], net_v_[k]);
+        for (std::size_t k = 0; k < all; ++k) face(k, back, N[k], way);
       for (std::size_t r = 0; r + 1 < R; ++r)
         for (std::size_t c = 0; c + 1 < C; ++c) {
           const std::size_t k = r * C + c;
@@ -1127,7 +1131,7 @@ class Mesh::Maker {
           n = across({at[2][0] - at[0][0], at[2][1] - at[0][1], at[2][2] - at[0][2]}, {at[3][0] - at[1][0], at[3][1] - at[1][1], at[3][2] - at[1][2]});
           n = length(n[0], n[1], n[2]) > 1e-14 ? unit(n) : N[k];
           const Id i = next_;
-          for (const std::size_t j : q) put(j, back, n, way, net_u_[j], net_v_[j]);
+          for (const std::size_t j : q) face(j, back, n, way);
           if (front) quad(i, i + 1, i + 2, i + 3);
           else quad(i, i + 3, i + 2, i + 1);
         }
