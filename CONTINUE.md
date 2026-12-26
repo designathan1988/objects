@@ -1,6 +1,40 @@
 # Continue the city objects
 
-You are taking over the parametric objects of a commercial city-building game (Godot 4.7.2, Forward+, Direct3D 12, C++ core). The whole project is at https://github.com/designathan1988/objects (public, by the owner's choice). **All 1,048 objects of the list are made, and 23 fairground rides besides (1,071 objects, 59 groups).** A second list has begun, `reference/proposed_objects.csv`: what is missing to build in any style, time and culture. 8 of its 299 are made (`walls_world.py`), so 1,079 in all. What is left is what stands under "What to do next".
+You are taking over the parametric objects of a commercial city-building game (Godot 4.7.2, Forward+, Direct3D 12, C++ core). The whole project is at https://github.com/designathan1988/objects (public, by the owner's choice). **The first list is finished: 1,048 objects and 23 rides (1,071).** The work now is the second list, `reference/proposed_objects.csv` (299 new objects and 11 lines that extend old ones): 30 accepted (`gallery/state.json`, `approved`, counts the paratrooper too), 38 more drawn but not accepted, the rest not begun.
+
+## Where the second list stands (26 December 2026)
+
+Accepted, do not touch: vault_barrel vault_groin vault_rib vault_fan shell_hypar, wall_timber_frame wall_log wall_siding wall_rammed wall_adobe wall_bamboo wall_polygonal wall_paper, portal_carved portal_iwan door_cave window_tracery window_rose, roof_asian roof_tier roof_thatch roof_horn, pyramid_stepped bell_tower, theatre_box orchestra_pit cinema_projector planetarium telescope, ride_paratrooper.
+
+Under way, with what is still wrong (the maker was stopped in the middle; look first, some of it may be done):
+
+| Object, family file | Still to mend |
+|---|---|
+| `column_figure`, columns_world | Body, cloth, locks and poses accepted. The HEAD is to be carved by the measures in `docs/REVIEW.md`, "Carved heads", seen level: egg with the narrow end down, forehead and nose one upright line, lips two soft rolls whose corners lie far back, hair parted in the middle in eight or nine fine waves. Back hair finer and shallower. The owner refused this statue once: be strict |
+| `aquarium_tank`, public_sea | From the public's place right. Near: take out the golden plate, brain coral as winding ropes, cream coral with 25 to 40 thin arms, ten sides on the nearest fingers, the shark's belly fading softly, tunas at medium with a true outline |
+| `roof_thai`, roofs_world | Roof, tiles, finials right. Gold as metal, not wax; the serpent a flat band with raised edge in full hooks; slats as overlapping fins; the gable one composition round the wheel; no saw teeth at medium, no white slits at far |
+| `tower_round`, monuments | Form right. Wall: large weather patches, courses of unequal height, worn stones; a wall of small rough stones for the tiled kind; windows staggered, with bonded jambs; lantern inside; windows flush at far |
+| `vault_catalan`, vaults_world | Drawn, never judged |
+| `door_monumental`, openings_world | Drawn anew from its photographs, never judged |
+| `parliament_bench`, `casino_table`, public_world | Being redone, never judged |
+| `column_moorish`, columns_world | Double capital: hanging cells, double mouldings, lace as material, warm gold. Never judged since |
+| `roof_polygon` roof_half_hip roof_gambrel roof_monitor roof_tented (its part 12 lacks brackets in a sum), roofs_world | MEND, see `docs/REVIEW.md` |
+| the other columns, `bracket_dougong`, `entablature`, windows and doors of openings_world | REDO or MEND, see `docs/REVIEW.md` |
+
+Then, in this order: the rest of openings, roofs, columns and Gothic pieces; vaults and free forms; monuments and fortress (gatehouse, machicolation, bastion take the merlons of tower_round: every 2.4 m, two thirds stone, 0.9 m on a parapet of 1 m, 0.45 m thick, wall 1.4 m); public places; trees and gardens (with cliff_piece REDO and tea_cups MEND); walls; facades; stairs; ceilings and floors; site; bridges; heavy works; the future; hearths, rooms, lights, worship and crafts. Last the 11 lines that extend old pieces.
+
+**Photographs are chosen for all of them.** What to see in each is in `docs/REVIEW.md`. They are not in the repository: `python3 tools/photos.py --chosen [ids]` brings them into `sheets/work/refs/<id>/` from `reference/photographs.json`. Where an address is missing it says by which words the picture was found: search again and `--keep`.
+
+## The method the owner asked for
+
+The coordinator does not draw objects: they look, find why a thing is wrong, give the right reference and order it redone. Makers (agents, one family file each) read `docs/BRIEF_FOR_MAKERS.md` and send ONE object at a time.
+
+1. `python3 tools/look.py id,2.8`, then open its pictures ONE BY ONE, large, never a sheet of many: `_beside1.png` (whole, beside the photograph), `_near`, `_below`, `_levels.jpg`; and `sheets/work/make/<id>_ways.jpg` for the options and the back.
+2. Faults go back with their cause and numbers measured on the photograph. A face is measured on a head seen level, never from below.
+3. What holds: `python3 tools/accept.py id` (in the background, it can take minutes), update the catalogue page, `python3 tools/make_gallery.py --sent`, commit and push.
+4. **Show the owner each accepted object here in the chat, large, beside its real photograph**, with a short caption in Portuguese.
+5. `node tools/speed.mjs id`: 40 ms at most to build again; `make.py` measures it too. In C++ carved objects take up to 6 ms, over the 1 ms the brief asks: tell the owner so.
+6. A push after every commit, without being asked: `git push origin main` (the hook that did it lives only in the old machine).
 
 ## Read first, in this order
 
@@ -36,9 +70,9 @@ The owner's word: no more slowness, and not by adding agents. What made the firs
 Prove that what you have is whole before you change anything:
 
 ```
-python check_objects.py objects --phase 4        "1079 objects, no fault"
-node recipe.js                                   "12184 values, all the same"
-node tools/test_mesh.mjs                         "124 meshes, no fault"
+python check_objects.py objects --phase 4        "1139 objects, no fault" (several minutes)
+node recipe.js                                   "13394 values, all the same"
+node tools/test_mesh.mjs                         "172 meshes, no fault"
 node tools/test_page.mjs                         "17 tests, no fault"
 ```
 
@@ -70,7 +104,8 @@ Run on the final recipes, on a Linux cloud machine without a graphics card.
 
 ## What to do next
 
-0. **The second list**, priority 1 first: free forms and larger ranges of the pieces there are, then `build.walls_world` to its end, openings, columns, vaults, roofs. A slab or a roof over any plan needs an outline drawn by the player: recipes take only measures and a path today, so all four interpreters need that first.
+0. **The second list**, as told at the top. A slab or a roof over any plan needs an outline drawn by the player: recipes take only measures and a path today, so all four interpreters need that first (slab_free, roof_free).
+0. **Before a delivery**: `python3 tools/levels.py` over all in parts (about an hour, never yet run over all since it was written), the whole Godot test (last whole run before `shell` took `points`; 18 objects tested since), and the studio page, which does not have the newest objects nor the shapes `skin` and `shell`.
 1. **What the owner decides**: `sign_no_parking` shows a P, because everything written is in English. In Brazil the sign always shows an E.
 2. **Handles that stop having effect near an end**: 43 handles do nothing on 30 % or more of their way at the usual sizes, because one measure limits another inside the recipe. `recipe.py` already takes a sum as `min` or `max`; `check_objects.py` (`sets`), `extremes.py`, `idle.py`, `studio/js/panel.js` and `studio/js/app.js` take them as plain numbers. Teach those, then write the limits in the recipes.
 3. **Speed on a real machine**, near, medium and far, with a city of thousands.
