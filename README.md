@@ -1,6 +1,6 @@
 # City objects
 
-Parametric objects for a city-building game. Every object is a text recipe. The same recipe is drawn by the studio page, by the Godot add-on and by the C++ core. Phase 1 is whole: 614 objects.
+Parametric objects for a city-building game. Every object is a text recipe. The same recipe is drawn by the studio page, by the Godot add-on and by the C++ core. All three phases are whole, and the fairground rides too: 1,071 objects in 59 groups.
 
 ```
 python studio/serve.py        opens the studio at http://localhost:8000
@@ -21,15 +21,17 @@ python studio/serve.py        opens the studio at http://localhost:8000
 | `tools/families/` | how the recipes are written, group by group: see `docs/FAMILIES.md` |
 | `tools/` | textures, materials, pictures, sheets, measures |
 | `docs/HOW_TO_ADD.md` | how to make a new object |
+| `docs/STANDARDS.md` | every standard named in a recipe: what it says, where that was read, whether the shape agrees |
 | `docs/BRIEF.md` | what the owner asked for, in the owner's words |
 | `CONTINUE.md` | where the work stands and how to go on with it |
-| `sheets/phase1/` | every object as it comes, and three of each group in six sizes |
+| `gallery/` | the catalogue page of all objects: `tools/make_gallery.py` |
+| `sheets/phase1/` to `phase4/` | every object as it comes, and three of each group in six sizes (4: the rides) |
 | `tools/godot_view/` | pictures of the demo in Godot on a machine without a graphics card |
 
 ## Tests
 
 ```
-python check_objects.py objects --phase 1          the contract, some minutes
+python check_objects.py objects --phase 4          the contract, on all 1,071, some minutes
 python tools/extremes.py 0 4                       the same questions where several measures are at their ends, on a quarter of the objects
 node recipe.js                                     the numbers of golden.json
 node tools/test_mesh.mjs                           the mesher, on the shapes of golden.json
@@ -37,6 +39,8 @@ node tools/test_mesh.mjs recipes 0 3               the mesher, on a third of the
 python tools/idle.py 0 3                           controls that change nothing, on a third of the objects
 node tools/levels.mjs 0 4                          near, medium and far against each other, on a quarter of the objects
 node tools/bench.mjs                               how long a rebuild takes
+node tools/low.mjs [ids]                           how low every moving thing comes, at rest and in its run
+node tools/graze.mjs <id>                          what touches what while it runs: 426 moments of a ride
 node tools/test_page.mjs                           the studio, driven as a person would; needs Playwright
 GROUP=city node tools/test_page.mjs placing        every object of a group added to its scene, some minutes
 ```

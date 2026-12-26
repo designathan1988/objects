@@ -1,150 +1,91 @@
 # Continue the city objects
 
-You are taking over the parametric objects of a commercial city-building game (Godot 4.7.2, Forward+, Direct3D 12, C++ core). `city-objects-source.zip` is the whole project; `city-objects-sheets.zip` holds only the large sheets of phase 1 (`sheets/phase1/`), to be laid over it. **Phase 1 is finished: 614 of 1,048 objects.** Your work is what stands under "What to do now", then phase 2, then phase 3.
+You are taking over the parametric objects of a commercial city-building game (Godot 4.7.2, Forward+, Direct3D 12, C++ core). The whole project is at https://github.com/designathan1988/objects (public, by the owner's choice). **All 1,048 objects of the list are made, and 23 fairground rides besides: 1,071 objects, 59 groups.** What is left is what stands under "What to do next".
 
 ## Read first, in this order
 
 1. `docs/BRIEF.md`: the owner's own words, in Portuguese. It is the contract. Where this file and the brief differ, the brief wins.
 2. `README.md`: what is where, and how to run each test.
-3. `docs/HOW_TO_ADD.md`: the recipe, the shapes, the coordinates.
+3. `docs/HOW_TO_ADD.md`: the recipe, the shapes, the coordinates, what moves.
 4. `docs/FAMILIES.md`: how recipes are written in families, and what goes wrong.
-5. `recipe.py`, whole. Then one finished family close to what you will write.
+5. `docs/STANDARDS.md`: every standard a recipe names, where it was read, whether the shape agrees.
+6. `recipe.py`, whole. Then one finished family close to what you will write.
 
-Then say in a few lines what your environment has and what it lacks, and start. Do not ask what the brief already answers.
+Do not ask what the brief already answers.
 
 ## How to work with the owner
 
-- Write to the owner in Brazilian Portuguese, in short sentences. Code, file names, folders, documents and every other artefact are in English. Object names are in Portuguese and English; the texts of the page are in Portuguese.
-- Work fast. The owner asked for parallel agents "keeping the necessary rigour". Give each agent its own family files, so that no two write the same file, and look at everything they deliver yourself.
-- Show large images at each stage without being asked. Look at each one first and repair what is ugly.
-- Say plainly what was not tested. Never invent a performance number or the number of a norm.
+- Write to the owner in Brazilian Portuguese, in short sentences. Code, file names, folders, documents, and **every word written on an object** are in English. Object names are in Portuguese and English; the texts of the pages are in Portuguese.
+- **Look for photographs before making or judging a thing, and set yours beside them from the same side.** The owner sees at once what was made from memory.
+- Look at every picture yourself, large and one by one, before the owner does. A sheet of small pictures hides faults.
+- Fire, foam and leaves must never look like cut paper.
+- Commit and push at every step. The repository stays public.
+- Say plainly what was not tested. Never invent a performance number, or the number of a standard.
 - When the checker complains, repair the recipe, never the checker.
-- Save at every finished group. The archive comes without git history: start with `git init` and one commit. In a temporary machine, also send the owner a new archive at every stage.
+- **The list of rides is closed**: repair them, add nothing.
 
 ## Set up
 
-- Python 3.11 or later. The checker, the interpreters and the families need nothing else; `tools/make_*.py` and the pictures need `numpy` and `Pillow`.
-- Node 20 or later with Playwright and its Chromium, for the pictures, the sheets and the tests of the page. If it is not found, set `PLAYWRIGHT` to the folder that holds `node_modules`.
-- ImageMagick (`convert`, `montage`), for the sheets.
-- Godot 4.7.2. A C++20 compiler and CMake.
+- Python 3.11 or later; `numpy` and `Pillow` for the textures and the pictures. Node 20 or later with Playwright and its Chromium (`PLAYWRIGHT` may point at the folder that holds `node_modules`). ImageMagick for the sheets. Godot 4.7.2. A C++20 compiler and CMake.
 - Two browser renders at a time at most when there is no graphics card.
 
-Prove that the archive arrived whole before you change anything:
+Prove that what you have is whole before you change anything:
 
 ```
-python check_objects.py objects --phase 1        "614 objects, no fault", 4 to 5 minutes
-node recipe.js                                   "11966 values, all the same"
-node tools/test_mesh.mjs                         "100 meshes, no fault"
-node tools/test_page.mjs                         "12 tests, no fault"
+python check_objects.py objects --phase 4        "1071 objects, no fault"
+node recipe.js                                   "12184 values, all the same"
+node tools/test_mesh.mjs                         "124 meshes, no fault"
+node tools/test_page.mjs                         "17 tests, no fault"
 ```
 
 ## What is proved
 
-All of this was run on the final recipes, on a Linux cloud machine without a graphics card.
+Run on the final recipes, on a Linux cloud machine without a graphics card.
 
 | What | Result |
 |---|---|
-| The contract, whole, phase 1 | 614 objects, no fault |
-| `tools/extremes.py`: several measures at their ends at once | 614 objects, no fault |
-| `golden.json` in JavaScript, GDScript and C++ | all the same |
-| The mesher on every recipe, about 348,000 meshes | no fault |
-| C++ on every recipe | no fault |
-| Godot, in a new empty project, warnings as errors | import, 614 objects shown, 4,030 handles, 761 moving things: no fault |
-| The page, driven as a person would, plain and packed | 12 tests, no fault |
-| Near, medium and far (`tools/levels.mjs`) | the 97 that stood out were repaired and looked at; the whole list was not measured again |
-| The 73 pieces of today's game | exported in order; 45 are baked from recipes, the other 28 belong to phase 2 and keep the game's own data until then |
-
-After those runs only the panel's rule for the leaf colour of the two ipês changed, and it passed the checker.
+@@PROVED@@
 
 ## What is not proved: say so whenever it matters
 
-- A real graphics card, Windows, Direct3D 12, touch, and browsers other than Chromium.
-- The brief's speed goals. The C++ rebuild had a median under 0.1 ms on a busy cloud machine. In the page most objects are rebuilt in under 4 ms, but some took 6 to 7 ms there (`attic`, `kitchen_tower`, `chandelier`). Measure with `node tools/bench.mjs`, and ask the owner to run `demo/measure.tscn` on their own machine.
-- In Godot, GDScript rebuilds a large bookshelf in 40 to 60 ms: a drag may stutter there. The C++ core is the cure.
-- The numbers of norms in `source` (NBR 9050, 14006, 16071, 5419, NM 195, CONTRAN, CONAMA, RBAC 155 and others) came from memory. They must be checked in the official texts before the game is sold.
-- `tools/godot_view/view.sh`: its parts worked, but the script was tidied afterwards and not run again.
+- A real graphics card, Windows, Direct3D 12, touch, and browsers other than Chromium. Ask the owner to run `demo/measure.tscn` on their own machine.
+- The brief's speed goals. A rebuild stayed under 40 ms in the page for what was measured on a busy machine; some rides took more there (`music_express`, `kamikaze`, `flying_planes`, `mexican_hat`, `bungee_trampoline`). Measure with `node tools/bench.mjs <id>` on a quiet one. In Godot, GDScript is slower than the page; the C++ core is the cure.
+- **Likeness.** Every group was gone through against photographs, but a good photograph was found for only part of the objects; the rest were judged by eye and knowledge. Weakest there: office, school, hotel and security (8 of 71 with a photograph), lot (3 of 66), bridges and rail (15 of 63).
+- **Standards.** Most ABNT texts are sold: many rows of `docs/STANDARDS.md` rest on pages that quote them. Have the ones that matter read in the official text before the game is sold.
 
-## What to do now
+## What to do next
 
-1. **Keep the page online up to date.** The owner tries the objects at https://claude.ai/artifact/PiAepSntwMTN8FUhxtC5Yo (private, slug `b7e87e4d-54b4-4357-a501-96a23acdd88c`). It holds phase 1 as it is in this archive. After each group: `python tools/pack_page.py`, test it with `PAGE=/dist/page/index.html node tools/test_page.mjs`, then update that same artifact with the files of `dist/page` that changed (256 files and 64 MB at most in one call). If you cannot reach it, make a new one and give the owner the link.
-2. **Look at the demo's lot at night in Godot.** The street, the room and the front were looked at (`sheets/godot/night.jpg`); the lot was not.
-3. **Make the sheets again where they are older than the repairs.** In `sheets/phase1/` only `build_stairs.jpg` is new. The others show the objects as they come, which did not change, except `bay_window`, `bike_station`, `shop_counter`, `shrub_flowering` and `flower_bed`; the `_sizes` sheets may show older extremes.
-4. **Repair the weak points below**, then start phase 2.
+1. **What the owner decides**: `sign_no_parking` shows a P, because everything written is in English. In Brazil the sign always shows an E.
+2. **Handles that stop having effect near an end**: 43 handles do nothing on 30 % or more of their way at the usual sizes, because one measure limits another inside the recipe. `recipe.py` already takes a sum as `min` or `max`; `check_objects.py` (`sets`), `extremes.py`, `idle.py`, `studio/js/panel.js` and `studio/js/app.js` take them as plain numbers. Teach those, then write the limits in the recipes.
+3. **Speed on a real machine**, near, medium and far, with a city of thousands.
+4. **The weak points below**, as the owner sees fit.
 
 ### Known weak points
 
-- `piano`, as a grand: the stick crosses the lid when it is half open.
-- `awning`: the arms stay where they are when the cloth folds.
-- `toilet`: the seat passes through the closed lid if it is lifted alone.
-- `crash_cushion` has a nose at both ends.
-- Racks that slide out can do so with the door shut.
-- The light of a lamp that moves (track, desk lamp) stays where it was.
-- `library_shelf`, at its largest, looks half empty.
-- `floor_raised` over about 50 m²: the plates grow beyond the size chosen, to stay under 600 parts.
-- Some handles stop having effect near an end, because one measure limits another inside the recipe. The checker does not take a sum as `min` or `max`, so the limit cannot be shown in the panel.
+- `tree_palm` has a longer free trunk than the photographs; `tree_mango` has few red shoots; the leaf pads of `bonsai` run together.
+- `hydro_gate`: the white threads of the water are too dark in the shadow of the piers.
+- `pantry`, `tool_cabinet`: with everything open, a single leaf shut by a double click goes through what is out.
+- `awning`, about 1 m wide and 2 m deep: a folded elbow sticks out past the side.
+- `library_shelf`, `book_cart`: the books stand in blocks of one colour.
+- `bridge_truss` as a railway over 90 m: the sleepers lie too far apart, because of the 600-part limit.
+- `edging` 40 cm high: one brick stands out at the corner. `surface` at 0.5 m overflows its edging.
+- `globe` grows in eight steps, one print for each ball: a `fit` that lays a picture once over a whole lathe would free it.
 - The page's Godot twin looks too bright in the Compatibility renderer. The game uses Forward+.
-
-## Phase 2: 361 objects, then phase 3: 73
-
-The list is `reference/objects.csv`. Take the groups in this order, whole ones only.
-
-**Phase 2**
-
-| Kind | Groups |
-|---|---|
-| build | lot_special 18, systems 32 |
-| interior | culture 18, decor 26, electronics 17, health 20, hotel_bank 9, industry 25, kids 10, laundry 8, security_transit 17, sport 17, worship 11 |
-| city | bridges 14, power 20, rail 15, sport 14, waste 12, water 24, works 20 |
-| nature | ground 14 |
-
-**Phase 3**
-
-| Kind | Groups |
-|---|---|
-| city | airport 10, events 16, farm 15, telecom 8, waterfront 14 |
-| interior | beauty_pets 10 |
-
-### For each group
-
-1. Look up the real measures of each object. Where you are not sure of a norm's number, write "Medidas de mercado".
-2. Write one family file in `tools/families/`, from the helpers of `lib.py` and `parts.py`. A shape that is missing goes into all the interpreters, the meshers, the checker, `golden.json` and the documents, and you tell the owner.
-3. Write how each is shown in `looks/`, and the six sizes of three of them in `sizes/`.
-4. Run, until each is silent:
-
-```
-python tools/families/<file>.py
-python tools/build_index.py
-node tools/pictures.mjs --missing
-python check_objects.py objects --only <ids>
-python tools/extremes.py --only <ids>            several measures at their ends
-python tools/idle.py --only <ids>                controls that do nothing: give them a "when"
-node tools/levels.mjs 0 1 <ids>                  far tone under about 30, medium under about 18
-```
-
-5. Look at `node tools/side_by_side.mjs <ids> <file>.jpg`, at the sheet of the group and at the sheet of sizes. Repair, and look again.
-6. Add every object to its scene: `GROUP=<group> node tools/test_page.mjs placing`.
-7. Pieces with a `today` name in the list: `python tools/bake_today.py` must say it baked them. After phase 2 all 73 come from recipes.
-8. Commit, and show the owner the two sheets.
-
-### For each stage
-
-- The whole checker with `--phase N`, `extremes.py` on all, the mesher on all, the C++ test, and Godot in a new empty project with warnings as errors.
-- The four scenes, near and far, day and night. After a change in `studio/js/scenes.js`, run `node demo/from_studio.mjs`.
-- Page packed, tested and updated online. Archive sent.
-- A last message of a few lines: what is ready, what was not tested, what is missing.
 
 ## What this project learned the hard way
 
-- **The checker is not enough.** It passed objects that lost their dial from afar, broke when two measures met at their ends, or showed controls that did nothing. That is why `extremes.py`, `idle.py`, `levels.mjs` and `side_by_side.mjs` exist. Use them from the first object of a group, not at the end.
-- **Look at the back, from below and at the far level.** A `sheet` has one face only from afar and shades itself: use a thin box there.
-- **Give the far view its own few blocks**, with the colours of the near ones. A tall white block in place of plates is seen at once.
-- **Thickness, spacing and count come from real life**, and are held with `min`, `max` and `clamp`. Hold a count so that all three levels together stay under 600 parts.
-- **`box` is the game's collision.** It follows what is drawn. `over`, `below` and `loose` are only for what truly spills.
-- **Lamps**: a lamp with a `cone` is a spotlight aimed by `turn`; what glows throws no shadow while it is lit; above 4 m a lamp counts 2.4 times. The page and Godot do the same: change both together.
+- **The checker is not enough.** It passed objects that lost their dial from afar, broke when two measures met at their ends, or showed controls that did nothing: `extremes.py`, `idle.py`, `levels.mjs` and `side_by_side.mjs` exist for that. It also passed rides that hit the ground: `low.mjs` and `graze.mjs` exist for that.
+- **A ride is judged while it runs and when it is stopped at any moment**, the first second included.
+- **Look at the back, from below, open, half open and at the far level.**
+- **Thickness, spacing and count come from real life**, and are held with `min`, `max` and `clamp`. All three levels together stay under 600 parts (1,400 for rides).
+- **A crown is boughs, not leaves**: one card shows a whole bough of small leaves of true size. The same holds for heaps of food and for foam.
 - **A recipe changed by hand is never written over by its family** (`tools/families/written.json` remembers). Change the family, not the JSON.
-- **A saved scene in the browser hides a new one**: "Como veio" brings it back. The page keeps only the scenes that were changed.
-- **Two agents that write the same family file lose work.** Share out files, not objects.
+- **Every texture needs a licence line**: `python tools/make_materials.py` says WITHOUT A LICENCE when one is missing.
+- **Two agents that write the same file lose work.** Share out files, not objects.
 
-## Done means
+## Pages the owner uses
 
-What section 9 of the brief says, and also: no fault in `extremes.py`, no idle control without a reason you can name, and every sheet looked at by you.
+- The catalogue, by category, with a picture of every object: https://claude.ai/artifact/BAiajWYKKwjzjezwJpQDF7. `python tools/build_index.py`, `python tools/make_gallery.py`, update that artifact with the files of `dist/gallery_new.json`, then `python tools/make_gallery.py --sent`.
+- The page to try the objects: https://claude.ai/artifact/PiAepSntwMTN8FUhxtC5Yo. `python tools/pack_page.py`, test with `PAGE=/dist/page/index.html node tools/test_page.mjs`, then update it with the files of `dist/page` (256 files and 64 MB at most in one call).
+
+Both are private to the owner. If you cannot reach them, make new ones and give the owner the links.
