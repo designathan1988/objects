@@ -102,8 +102,8 @@ teeth = lambda grow: [[-LW / 2 - grow, 0.3], [-LW / 2 - grow, 0], [-LW / 4, -0.7
 PART1, PART2 = "(long * 0.34)", "(long * 0.7)"  # where red gives way to yellow, and yellow to white
 beam_x = lambda s: f"(xh + (xf - xh) * {s})"  # half the way between the legs at a share of the way down
 lamp_pair = lambda x, y: [board(0.05, [[-0.03, 0], [0.03, 0], [0.03, 0.3], [0.35, 0.3], [0.35, 0.35], [-0.35, 0.35], [-0.35, 0.3], [-0.03, 0.3]], x, y, 0, "graphite", NEAR), [[box(0.32, 0.24, 0.12, [f"{x} + {g * 0.2}", f"{y} + 0.33", 0.05], "graphite", MID, turn=[50, 0, 0], round=0.012), box(0.28, 0.2, 0.012, [f"{x} + {g * 0.2}", f"{y} + 0.31", 0.1], "lamp_cool", NEAR, turn=[50, 0, 0])] for g in (-1, 1)]]
-V_ = lambda g: [[g * 0.95, "0 - span * 0.26", 0], [g * 0.12, "0 - span * 0.585", 0]]
-LOW = lambda g, s: [f"{g} * lerp(0.12, {beam_x(0.95)} - 0.2, {s})", f"0 - span * lerp(0.6, 0.95, {s})", 0]
+V_ = lambda g: [[g * 0.95, "0 - span * 0.26", 0], [g * 0.12, "0 - span * 0.645", 0]]
+LOW = lambda g, s: [f"{g} * lerp(0.12, {beam_x(0.95)} - 0.2, {s})", f"0 - span * lerp(0.66, 0.95, {s})", 0]
 legs = [
     leg(box(LW, f"{PART1} + 0.1", LD, [0, f"0 - {PART1}", 0], "pa", ALL, round=0.012), box(LW - 0.004, f"{PART2} - {PART1}", LD - 0.004, [0, f"0 - {PART2}", 0], "pb", ALL, round=0.012), box(LW - 0.008, f"long - {PART2} - 0.12", LD - 0.008, [0, "0.12 - long", 0], "metal", ALL, round=0.012),
         prism(LD + 0.012, teeth(0.004), [0, f"0 - {PART1}", 0], "pa", MID), prism(LD + 0.008, teeth(0.002), [0, f"0 - {PART2}", 0], "pb", MID),
@@ -114,10 +114,10 @@ legs = [
     # feet: a shoe on a plate, on a block
     box(1.5, 0.16, 1.5, ["(i % 2 == 0 ? -1 : 1) * xf", 0, "(i < 2 ? 1 : -1) * (zf + 0.02)"], "concrete_fair", MID, count=4, round=0.02, hide="bottom"), box(1.0, 0.04, 1.0, ["(i % 2 == 0 ? -1 : 1) * xf", 0.16, "(i < 2 ? 1 : -1) * zf"], "graphite", MID, count=4), box(0.72, 0.34, 0.7, ["(i % 2 == 0 ? -1 : 1) * xf", 0.2, "(i < 2 ? 1 : -1) * zf"], "metal", ALL, count=4, taper=0.86, round=0.01),
     [box(0.07, 0.05, 0.07, [f"(i % 2 == 0 ? -1 : 1) * xf + {x}", 0.2, f"(i < 2 ? 1 : -1) * zf + {z}"], "steel", NEAR, count=4) for x, z in ((-0.42, 0.42), (0.42, 0.42))],
-    trestle(box(f"2 * {beam_x(0.26)}", 0.26, 0.24, [0, "0 - span * 0.26 - 0.13", 0], "pb", ALL, round=0.01), box(f"2 * {beam_x(0.6)}", 0.24, 0.22, [0, "0 - span * 0.6 - 0.12", 0], "pb", ALL, round=0.01), [lamp_pair(f"{g} * {beam_x(0.6)} * {s}", "0 - span * 0.6 + 0.12") for g in (-1, 1) for s in (0.33, 0.72)],
-            box(0.34, 0.4, 0.3, [f"{side.replace('i', 'k')} * {beam_x(0.6)}", "0 - span * 0.6 - 0.2", 0], "graphite", NEAR, count=2, round=0.01), box(0.3, 0.4, 0.3, [f"{side.replace('i', 'k')} * {beam_x(0.26)}", "0 - span * 0.26 - 0.2", 0], "graphite", NEAR, count=2, round=0.01)),
+    trestle(box(f"2 * {beam_x(0.26)}", 0.26, 0.24, [0, "0 - span * 0.26 - 0.13", 0], "pb", ALL, round=0.01), box(f"2 * {beam_x(0.66)}", 0.24, 0.22, [0, "0 - span * 0.66 - 0.12", 0], "pb", ALL, round=0.01), [lamp_pair(f"{g} * {beam_x(0.66)} * {s}", "0 - span * 0.66 + 0.12") for g in (-1, 1) for s in (0.33, 0.72)],
+            box(0.34, 0.4, 0.3, [f"{side.replace('i', 'k')} * {beam_x(0.66)}", "0 - span * 0.66 - 0.2", 0], "graphite", NEAR, count=2, round=0.01), box(0.3, 0.4, 0.3, [f"{side.replace('i', 'k')} * {beam_x(0.26)}", "0 - span * 0.26 - 0.2", 0], "graphite", NEAR, count=2, round=0.01)),
     # the rear frame alone has struts: nobody walks under it. Their stripes warn
-    trestle([tube(0.055, V_(g), [0, 0, 0], "pb", ALL) for g in (-1, 1)], [tube(0.06, [LOW(g, 0), LOW(g, 1)], [0, 0, 0], "pb", ALL) for g in (-1, 1)], [tube(0.064, [LOW(g, 0.12 + 0.2 * q), LOW(g, 0.21 + 0.2 * q)], [0, 0, 0], "enamel_blue", MID) for g in (-1, 1) for q in range(4)], cyl(0.2, 0.26, [0, "0 - span * 0.6 - 0.13", 0], "graphite", NEAR, turn=[90, 0, 0]), rear=True)]
+    trestle([tube(0.055, V_(g), [0, 0, 0], "pb", ALL) for g in (-1, 1)], [tube(0.06, [LOW(g, 0), LOW(g, 1)], [0, 0, 0], "pb", ALL) for g in (-1, 1)], [tube(0.064, [LOW(g, 0.12 + 0.2 * q), LOW(g, 0.21 + 0.2 * q)], [0, 0, 0], "enamel_blue", MID) for g in (-1, 1) for q in range(4)], cyl(0.2, 0.26, [0, "0 - span * 0.66 - 0.13", 0], "graphite", NEAR, turn=[90, 0, 0]), rear=True)]
 
 # the ladder stands on the back leg to the left of who looks at the rear: drawn in the leg's own frame, one leg alone
 UP = lambda o, e, w: ["(xh + ({0}) * cs - ({1}) * sn)".format(o, e), "yh + ({0}) * cf * sn + ({1}) * cf * cs + ({2}) * sf".format(o, e, w), "0 - (zh - ({0}) * sf * sn - ({1}) * sf * cs + ({2}) * cf)".format(o, e, w)]
@@ -166,7 +166,7 @@ arm_ = [
          board(0.04, [[f"0.04 - {low('dw - 1.1')}", "1.1 - dw"], [f"{low('dw - 1.1')} - 0.04", "1.1 - dw"], [0.7, -1.0], [-0.7, -1.0]], 0, 0, FACE + 0.02, "pb", ALL), prism(0.014, [[-0.54, between("0 - dw * 0.62")], [0.54, between("0 - dw * 0.62")], [0.54, -1.02], [-0.54, -1.02]], [0, 0, B], "bulbs_warm", ALL, fit=True, when="lit"), prism(0.014, [[-0.54, between("1.3 - dw")], [0.54, between("1.3 - dw")], [0.54, between("0 - dw * 0.62")], [-0.54, between("0 - dw * 0.62")]], [0, 0, B], "bulbs_white", ALL, fit=True, when="lit"))]
 
 # ------------------------------------------------------------------ the sign: two boards of three straights with struts between them
-TILT, MID_, END_, TALL = 9.0, 1.05, 2.42, 1.62  # an end piece leans by so much; half the middle piece, an end piece, how high they are
+TILT, MID_, END_, TALL = 9.0, 1.05, 2.1, 1.62  # an end piece leans by so much; half the middle piece, an end piece, how high they are
 SZ = 0.66
 ct, st = co(TILT), si(TILT)
 sag = lambda u, v: (round(MID_ + u * ct + v * st, 4), round(v * ct - u * st, 4))  # a point of the right end piece: u outwards, v up from its top edge
@@ -191,8 +191,8 @@ BARS = {  # the same letters in plain bars for the far view: middle, width, heig
 
 def word(text, s):
     """Three letters in the middle of one piece: s says which, -1, 0, 1."""
-    out, gap = [], 0.15
-    x = (0 if s == 0 else -0.06 * s) - (sum(GLYPH[c][0] for c in text) * u_ + gap * (len(text) - 1)) / 2
+    out, gap = [], 0.09
+    x = (0 if s == 0 else -0.05 * s) - (sum(GLYPH[c][0] for c in text) * u_ + gap * (len(text) - 1)) / 2
     for c in text:
         wide, line, hole = GLYPH[c]
         u, v = x - 0.06, -TALL / 2 - 0.06
@@ -210,7 +210,7 @@ ends = lambda u, v, many, turn: [edge_(g * sag(u, v)[0], sag(u, v)[1], many, u_,
 sign = [
     boom(board(0.05, bent(0), 0, "up", SZ, "enamel_cream", ALL), board(0.09, bent(0.025), 0, "up", SZ - 0.03, "metal", NEAR), word("EVO", -1), word("LUT", 0), word("ION", 1),
          # two rows of bulbs all round it
-         [edge_(0, y, 17, u_, 90) for y in (-0.09, -0.21, 0.09 - TALL, 0.21 - TALL)], [ends(END_ / 2 - 0.12, v, 17, 90) for v in (-0.09, -0.21, 0.09 - TALL, 0.21 - TALL)], ends(END_ - 0.09, -TALL / 2, 9, 0), ends(END_ - 0.21, -TALL / 2, 9, 0),
+         [edge_(0, y, 17, u_, 90) for y in (-0.09, -0.21, 0.09 - TALL, 0.21 - TALL)], [ends(END_ / 2 - 0.1, v, 15, 90) for v in (-0.09, -0.21, 0.09 - TALL, 0.21 - TALL)], ends(END_ - 0.09, -TALL / 2, 9, 0),
          # frame on the back of each board, struts across to the other
          [rod(0.03, [[-MID_ - 1.9, y - 0.3, 0], [-MID_, y, 0], [MID_, y, 0], [MID_ + 1.9, y - 0.3, 0]], [0, "up", SZ - 0.1], "metal", NEAR) for y in (-0.35, -1.25)]),
     boom(box(2.3, 0.72, 0.96, [0, "up - 1.5", 0], "pa", ALL, round=0.02), box(1.0, 0.5, 0.9, [0, "up - 0.8", 0], "pa", MID, round=0.02), [rod(0.026, [[g * x, f"up - {y}", -SZ + 0.08], [g * x, f"up - {y}", SZ - 0.08]], [0, 0, 0], "graphite", MID) for g in (1, -1) for x, y in ((1.9, 0.5), (1.9, 1.4), (3.0, 0.7), (3.0, 1.55))], [rod(0.026, [[g * 1.0, "up - 1.4", 0], [g * 3.0, "up - 1.5", s * (SZ - 0.1)]], [0, 0, 0], "graphite", MID) for g in (1, -1) for s in (1, -1)], [tube(0.02, [[g * 0.3, "up - 1.9", 0.3], [g * 0.8, "up - 2.1", 0.45], [g * 1.2, "up - 1.75", 0.5], [g * 1.5, "up - 1.4", SZ - 0.1]], [0, 0, 0], "rubber", NEAR, bend=0.2) for g in (1, -1)], both=False)]
@@ -329,12 +329,12 @@ moving = [dict(id="boom", name=two("Girar", "Ride"), kind="hinge", axis=[0, 0, 1
 
 evolution = recipe("evolution", "Evolution", M + "evolution with 40 seats in 10 gondolas (32 to 40 here), 20 to 21 m at its highest point, boom at about 3 turns a minute and wheel at 10, set up on 20 x 24 m; sizes of the members taken from photographs, with people and fences for scale",
     ["w", "h", "deep"],
-    [length("w", "Comprimento do estrado", "Length of the deck", 17, 15.4, 21, "x"), length("d", "Profundidade entre as sapatas", "Depth between the feet", 21, 19, 25, "z"), length("h", "Altura parado", "Height at rest", 18.4, 16.8, 20.4, "y"), count("ng", "Gôndolas", "Gondolas", 10, 8, 10),
+    [length("w", "Comprimento do estrado", "Length of the deck", 17, 15.4, 21, "x"), length("d", "Profundidade entre as sapatas", "Depth between the feet", 20, 19, 25, "z"), length("h", "Altura parado", "Height at rest", 20.4, 18.8, 22, "y"), count("ng", "Gôndolas", "Gondolas", 10, 8, 10),
      PAINT("pa", "Pintura, primeira cor", "Paint, first colour", "enamel_red"), PAINT("pb", "Pintura, segunda cor", "Paint, second colour", "enamel_yellow"), PAINT("metal", "Aço claro, roda e grades", "Light steel, wheel and rails", "lacquer_white"), PAINT("car", "Gôndolas", "Gondolas", "enamel_red"), stuff("seat", "Assentos", "Seats", "enamel_yellow", "paint plastic"), stuff("bars", "Travas de ombro", "Shoulder bars", "plastic_black", "paint plastic metal"), switch("lit", "Lâmpadas", "Bulbs", True), switch("fence", "Grade em volta", "Fence round it", True)],
     [base, stair, gates(), pillars, cabin, legs, ladder, head, arm_, sign, wheel, gondola, harness],
     dict(sw="sin(180 / ng)", cw="cos(180 / ng)", rs="1.2 / (sw / cw)", tip="(rs + 0.12) / cw", rq="tip * 0.74", ro="sqrt(pow(rs + 1.12, 2) + 1.4)", rp="ro + 0.25",
-         ra="pow(rs + 0.92, 2) + 1.4", hh="h - 0.32 + 0.645", dw="(sqrt(2.9584 * hh * hh + 1.0416 * (hh * hh - ra)) - 1.72 * hh) / 0.5208 - 0.75", reach="0.02 + max(max(sqrt(pow(dw + 0.75, 2) + ra), sqrt(pow(dw + 0.35, 2) + ro * ro)), sqrt(pow(dw * 0.86 + 0.05, 2) + 12.2))", yc="reach + 0.3", dk="yc - dw - 0.8", up="h - yc", yw="yc - dw", yg="yw - 0.75",
-         xh="0.5", xf="5.7", zh="1.45", yh="yc - 0.2", s1="(dw - 1.35) / sqrt(xf * xf + yh * yh)", s2="(yh - dk - 1.3) / yh", deep="max(d, 1.7 + 2 * max(zh + (ro + 0.5 - zh) / s1, zh + (rp + 1.4 - zh) / s2))", zf="deep / 2 - 0.85", hz="zh + (zf - zh) * s2 - 0.45", risers="max(7, round(dk / 0.175))", going="0.27",
+         ra="pow(rs + 0.92, 2) + 1.4", hh="h - 0.32 + 0.8175", dw="(2.18 * hh - sqrt(4.7524 * hh * hh - 0.7524 * (hh * hh - ra))) / 0.3762 - 0.75", reach="0.02 + max(max(sqrt(pow(dw + 0.75, 2) + ra), sqrt(pow(dw + 0.35, 2) + ro * ro)), sqrt(pow(dw * 1.09 + 0.05, 2) + 10.8))", yc="reach + 0.3", dk="yc - dw - 0.8", up="h - yc", yw="yc - dw", yg="yw - 0.75",
+         xh="0.5", zh="1.45", yh="yc - 0.2", xf="yh * 0.45", s1="(dw - 1.35) / sqrt(xf * xf + yh * yh)", s2="(yh - dk - 1.3) / yh", deep="max(d, 1.7 + 2 * max(zh + (ro + 0.5 - zh) / s1, zh + (rp + 1.4 - zh) / s2))", zf="deep / 2 - 0.85", hz="zh + (zf - zh) * s2 - 0.45", risers="max(7, round(dk / 0.175))", going="0.27",
          span="sqrt(yh * yh + pow(zf - zh, 2))", long="sqrt(span * span + pow(xf - xh, 2))", sf="(zf - zh) / span", cf="yh / span", sn="(xf - xh) / long", cs="span / long", phi="atan2(sf, cf)", lx="atan2(0 - sf * cs, cf)", ly="atan2(sf * sn, sqrt(cs * cs + cf * cf * sn * sn))", lz="atan2(cf * sn, cs)",
          nf="max(2, round((w / 2 - 1.6) / 2.6))", nx="round(w / 2.6)", nz="round(2 * hz / 2.6)"),
     over=0.16, loose=True, clear=dict(left="max(0, reach - w / 2)", right="max(0, reach - w / 2)", front=2), moving=moving,

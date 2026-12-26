@@ -106,6 +106,11 @@ class Moving extends RefCounted:
 	var hold: float = 0.0 # seconds of rest at the highest point
 	var brake: float = 7.0 # metres a second, lost every second before it is home
 	var slow: float = 2.2 # metres a second, on the way up
+	## Each copy runs by its own clock, from where it is drawn.
+	var apart: bool
+	var drag: float = -1.0 # lost for every metre; below nothing: the train runs from its one crest
+	var wet: float = -1.0 # the same at or below the height `pool`
+	var pool: float = -INF
 	## Carried along its path always upright.
 	var level: bool
 	## The moving thing it rides on.
@@ -757,6 +762,11 @@ static func _moving(m: Dictionary, i: int, n: int, ask: _Ask) -> Moving:
 	x.hold = ask.one(m.get("hold", x.hold))
 	x.brake = ask.one(m.get("brake", x.brake))
 	x.slow = ask.one(m.get("slow", x.slow))
+	x.drag = ask.one(m.get("drag", x.drag))
+	x.wet = ask.one(m.get("wet", x.drag))
+	if m.has("pool"):
+		x.pool = ask.one(m["pool"])
+	x.apart = _yes(m, "apart")
 	x.loop = _yes(m, "loop")
 	x.level = _yes(m, "level")
 	x.sway = _yes(m, "sway")

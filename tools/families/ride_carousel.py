@@ -205,8 +205,8 @@ def kiosk(px, pz, face, sign, wall="pc", trim="pa", roofs=("canvas_b", "canvas_a
     return [
         stands(block(BR + 0.12, 0, 0.12, "graphite"), block(BR, 0.12, 0.95, wall, ALL), block(BR + 0.06, 1.05, 0.05, "oak_natural"), block(BR - 0.05, 1.1, 0.95, "glass_smoke"), block(BR + 0.03, 2.05, 0.32, trim, ALL), lathe([[BR + 0.24, 2.33], [0.42, 2.72], [0.0, 3.05]], [0, 0, 0], roofs[0], ALL), lathe([[0.05, 3.0], [0.1, 3.08], [0.05, 3.16], [0, 3.17]], [0, 0, 0], "fair_gold", NEAR),
                lathe([[BR + 0.27, 2.335], [0.43, 2.745], [0.05, 3.045]], [0, 0, 0], roofs[1], MID, count=8, sweep=22.5, turn=[0, "i * 45", 0])),
-        sides([box(0.09, 0.95, 0.09, [0, 1.1, -0.05], trim, MID, hide="top bottom")], R4(BR * C8), True), sides([prism(0.03, scaled(oval(14), 0.18, 0.26, 0, 0.58), [0, 0, 0], ["cloth_blue", "cloth_green"], NEAR, pick="k"), bulbs([[-0.33, 2.34, 0.05], [0.33, 2.34, 0.05]], "right")], BR),
-        ring(1, face, BR, base, [box(0.62, 0.03, 0.22, [0, 1.12, 0.12], "oak_natural", NEAR, round=0.006)] + plate(sign, 0.16, [0, 2.12, 0.045], "opal_lit", deep=0.02), mid=(px, pz))]
+        sides([box(0.09, 0.95, 0.09, [0, 1.1, -0.05], trim, MID, hide="top bottom")], R4(BR * C8), True), sides([prism(0.03, scaled(oval(14), 0.18, 0.26, 0, 0.58), [0, 0, 0], ["cloth_blue", "cloth_green"], NEAR, pick="k"), bulbs([[-0.33, 2.27, 0.05], [0.33, 2.27, 0.05]], "right")], BR),
+        ring(1, face, BR, base, [box(0.62, 0.03, 0.22, [0, 1.12, 0.12], "oak_natural", NEAR, round=0.006)] + plate(sign, 0.13, [0, 2.072, 0.045], "opal_lit", deep=0.02), mid=(px, pz))]
 
 
 FULL = R4(32 * math.sin(math.pi / 16))  # the way round a circle of sixteen sides, its radius 1

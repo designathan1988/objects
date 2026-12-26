@@ -338,7 +338,7 @@ func _moved(m: ObjectRecipe.Moving, all: Array[ObjectRecipe.Moving]) -> Transfor
 			out.origin = axis * (m.open * share)
 		&"track":
 			var way: _Way = _route(m)
-			var s: float = m.start + (way.fallen(share, m) if m.fall else m.open * share)
+			var s: float = (way.fallen(share, m) if m.apart else m.start + way.fallen(share, m)) if m.fall else m.start + m.open * share
 			if m.level: # carried along, always upright: the steps of an escalator
 				out.origin = way.point(s) - way.point(m.start)
 			else: # both ends of a panel stay on the rail
@@ -416,29 +416,63 @@ class _Way extends RefCounted:
 		return at[k] + headings[k] * (s - far[k])
 
 	## How far a train is after a share of its round: slowly up to the highest point, `hold` seconds of rest there, then as fast as
-	## the drop makes it, and braked before it is home.
+	## the drop makes it, and braked before it is home. With `drag` the speed is worked out from stretch to stretch, over as many
+	## crests as there are; `apart` gives each copy its own clock.
 	func fallen(share: float, m: ObjectRecipe.Moving) -> float:
 		if _times.is_empty():
-			var top: float = -INF
-			var high: int = 0
-			for k: int in at.size():
-				if at[k].y > top + 1e-4:
-					top = at[k].y
-					high = k
-			var t: float = 0.0
-			var _more: bool = _times.append(0.0)
-			for k: int in STEPS:
-				var s: float = (k + 0.5) / STEPS * far[-1]
-				t += far[-1] / STEPS / (m.slow if s < far[high] else minf(sqrt(m.slow * m.slow + 2.0 * 9.8 * maxf(0.0, top - point(s).y)), sqrt(m.slow * m.slow + 2.0 * m.brake * (far[-1] - s))))
-				_more = _times.append(t)
-			_top = far[high]
-			var step: float = _top / far[-1] * STEPS
-			var n: int = mini(STEPS - 1, floori(step))
-			_top_time = _times[n] + (_times[n + 1] - _times[n]) * (step - n)
-		var now: float = share * (_times[STEPS] + m.hold)
+			_reckon(m)
+		var rest: float = m.hold if m.drag < 0.0 else 0.0
+		var whole: float = _times[STEPS] + rest
+		if share >= 1.0 and not m.apart:
+			return far[-1]
+		var own: float = 0.0
+		if m.apart:
+			own = _when(_about(m.start))
+			if own > _top_time:
+				own += rest
+		var now: float = fposmod(own / whole + share, 1.0) * whole
 		if now < _top_time:
 			return _found(now)
-		return _top if now < _top_time + m.hold else _found(now - m.hold)
+		return _top if now < _top_time + rest else _found(now - rest)
+
+	func _reckon(m: ObjectRecipe.Moving) -> void:
+		var top: float = -INF
+		var high: int = 0
+		for k: int in at.size():
+			if at[k].y > top + 1e-4:
+				top = at[k].y
+				high = k
+		var step: float = far[-1] / STEPS
+		var v: PackedFloat64Array = []
+		var _more: int = v.resize(STEPS)
+		if m.drag >= 0.0:
+			var heights: PackedFloat64Array = []
+			for k: int in STEPS + 1:
+				var _put: bool = heights.append(point(k * step).y)
+			if is_round:
+				heights[STEPS] = heights[0]
+			var square: float = m.slow * m.slow
+			for k: int in 2 * STEPS: # twice round, so that it closes
+				var j: int = k % STEPS
+				var lost: float = m.wet if minf(heights[j], heights[j + 1]) <= m.pool else m.drag
+				square = maxf(m.slow * m.slow, (square + 19.6 * (heights[j] - heights[j + 1])) * exp(-2.0 * lost * step))
+				v[j] = sqrt(square)
+		else:
+			for k: int in STEPS:
+				var s: float = (k + 0.5) * step
+				v[k] = m.slow if s < far[high] else minf(sqrt(m.slow * m.slow + 19.6 * maxf(0.0, top - point(s).y)), sqrt(m.slow * m.slow + 2.0 * m.brake * (far[-1] - s)))
+		var t: float = 0.0
+		var _first: bool = _times.append(0.0)
+		for k: int in STEPS:
+			t += step / v[k]
+			var _put: bool = _times.append(t)
+		_top = far[high]
+		_top_time = _when(_top)
+
+	func _when(distance: float) -> float:
+		var along: float = distance / far[-1] * STEPS
+		var n: int = mini(STEPS - 1, floori(along))
+		return _times[n] + (_times[n + 1] - _times[n]) * (along - n)
 
 	func _found(t: float) -> float:
 		var n: int = 0

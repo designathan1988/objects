@@ -291,11 +291,15 @@ void same_details(const Details& d, const Json& g, const std::string& where) {
     maybe(m.hold, "hold");
     maybe(m.brake, "brake");
     maybe(m.slow, "slow");
-    const Json *loop = w.find("loop"), *level = w.find("level"), *sway = w.find("sway"), *fall = w.find("fall"), *on = w.find("on"), *with = w.find("with"), *path = w.find("path");
+    maybe(m.drag, "drag");
+    maybe(m.wet, "wet");
+    maybe(m.pool, "pool");
+    const Json *loop = w.find("loop"), *level = w.find("level"), *sway = w.find("sway"), *fall = w.find("fall"), *apart = w.find("apart"), *on = w.find("on"), *with = w.find("with"), *path = w.find("path");
     if (m.loop.has_value() != (loop != nullptr) || (loop && *m.loop != loop->truth)) fail(at + " loop");
     if (m.level.has_value() != (level != nullptr) || (level && *m.level != level->truth)) fail(at + " level");
     if (m.sway.has_value() != (sway != nullptr) || (sway && *m.sway != sway->truth)) fail(at + " sway");
     if (m.fall.has_value() != (fall != nullptr) || (fall && *m.fall != fall->truth)) fail(at + " fall");
+    if (m.apart.has_value() != (apart != nullptr) || (apart && *m.apart != apart->truth)) fail(at + " apart");
     if (m.on.has_value() != (on != nullptr) || (on && *m.on != on->text)) fail(at + " on");
     if (m.with.has_value() != (with != nullptr) || (with && *m.with != with->text)) fail(at + " with");
     same_rows(m.path, path ? *path : Json{}, at + " path");

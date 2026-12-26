@@ -418,7 +418,7 @@ struct MovingPlan {
   Block block;
   Moving made;  // all that is no number
   std::array<Reg, 3> axis{}, at{};
-  Reg open = 0, seconds = 0, start = kNone, span = kNone, width = kNone, hold = kNone, brake = kNone, slow = kNone;
+  Reg open = 0, seconds = 0, start = kNone, span = kNone, width = kNone, hold = kNone, brake = kNone, slow = kNone, drag = kNone, wet = kNone, pool = kNone;
   Cells path;
 };
 struct LightPlan {
@@ -1178,9 +1178,13 @@ class Planner {
       if (j.find("hold")) m.hold = c_.needed(j, "hold");
       if (j.find("brake")) m.brake = c_.needed(j, "brake");
       if (j.find("slow")) m.slow = c_.needed(j, "slow");
+      if (j.find("drag")) m.drag = c_.needed(j, "drag");
+      if (j.find("wet")) m.wet = c_.needed(j, "wet");
+      if (j.find("pool")) m.pool = c_.needed(j, "pool");
       if (const Json* x = j.find("loop")) m.made.loop = truthy(x);
       if (const Json* x = j.find("sway")) m.made.sway = truthy(x);
       if (const Json* x = j.find("fall")) m.made.fall = truthy(x);
+      if (const Json* x = j.find("apart")) m.made.apart = truthy(x);
       if (const Json* x = j.find("level")) m.made.level = truthy(x);
       if (j.find("on")) m.made.on = word(j, "on");
       if (j.find("with")) m.made.with = word(j, "with");
@@ -1597,6 +1601,9 @@ Fault Recipe::details(const Ask& ask, Details& out) const {
       q.hold = maybe(m.hold);
       q.brake = maybe(m.brake);
       q.slow = maybe(m.slow);
+      q.drag = maybe(m.drag);
+      q.wet = maybe(m.wet);
+      q.pool = maybe(m.pool);
       if (!begun || !m.path.still) path = t.cells(m.path, out.vecs_);
       q.path = path;
       if (!begun) {

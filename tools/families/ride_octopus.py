@@ -104,16 +104,16 @@ tilted = lambda x, y, z: dict(at=[x, y, z], turn=[58, 90, 0])  # a round thing t
 nose_disc = lambda r, thick, x, y, z, m, lv=NEAR, n=14: prism(thick, [[R4(r * a), R4(r * b)] for a, b in oval(n)], [x, y, z], m, lv, turn=[-34, 90, 0])
 CREAM = "enamel_cream"
 car = [
-    box(1.36, 0.05, 1.3, [0, 0.02, 0], "graphite", NEAR), flat_on(0.24, plan(0.025, 2, 1), 0.05, "silver_lacquer", NEAR, round=0.03), flat_on(0.28, plan(0.025, 1, 1), 0.05, "silver_lacquer", [1, 1]),
+    box(1.36, 0.05, 1.3, [0, 0.02, 0], "graphite", NEAR), flat_on(0.275, plan(0.025, 2, 1), 0.05, "silver_lacquer", NEAR, round=0.03), flat_on(0.28, plan(0.025, 1, 1), 0.05, "silver_lacquer", [1, 1]),
     flat_on(0.44, plan(0, 3, 1), 0.32, "car_c", NEAR, round=0.045, holes=[[[-0.56, -0.62], [0.2, -0.62], [0.2, 0.62], [-0.56, 0.62]]]),
     # the brow with its eyes, the lips
     side_view(1.24, [(0.2, 0.74), (0.74, 0.74), (0.72, 0.84), (0.56, 0.96), (0.34, 1.0), (0.2, 0.98)], "car_c", NEAR, round=0.05),
-    *[q for g in (1, -1) for q in (nose_disc(0.17, 0.09, 0.66, 0.93, g * 0.37, "chrome", NEAR, 10), nose_disc(0.135, 0.04, 0.7, 0.955, g * 0.37, "lamp_cool", MID, 8), nose_disc(0.06, 0.02, 0.725, 0.968, g * 0.35, "plastic_black", NEAR, 6))],
+    *[q for g in (1, -1) for q in (nose_disc(0.17, 0.09, 0.66, 0.93, g * 0.37, "chrome", NEAR, 12), nose_disc(0.135, 0.04, 0.7, 0.955, g * 0.37, "lamp_cool", MID, 10), nose_disc(0.06, 0.02, 0.725, 0.968, g * 0.35, "plastic_black", NEAR, 8))],
     rod(0.05, LIP(0.62, 0.035, 0.6), "lip_red", lv=NEAR, sides=4), rod(0.05, LIP(0.52, -0.06, 0.6), "lip_red", lv=NEAR, sides=4), rod(0.06, [LIP(0.57, 0, 0.55)[q] for q in (0, 3, 6)], "lip_red", lv=[1, 1], sides=3),
     # fins, a tail, a shell on each side
     *[prism(0.03, acw([(0.12, 0.4), (-0.06, 0.62), (-0.34, 0.66), (-0.24, 0.52), (-0.4, 0.42), (-0.22, 0.38), (-0.28, 0.27)]), [0, 0, g * (CZ_ + 0.008)], "fin_c", NEAR) for g in (1, -1)], side_view(0.05, [(-0.72, 0.5), (-0.98, 0.98), (-0.88, 0.7), (-1.0, 0.36)], "fin_c", NEAR, round=0.012),
     # bench and back, the shell behind it, rails and bar
-    side_view(1.16, [(-0.5, 0.33), (0.02, 0.33), (0.02, 0.5), (-0.04, 0.54), (-0.4, 0.49), (-0.5, 0.49)], "leather_black", NEAR, round=0.03), side_view(1.14, [(-0.52, 0.5), (-0.4, 0.49), (-0.54, 1.12), (-0.62, 1.12)], "leather_black", NEAR, round=0.025), prism(0.08, acw([(-0.68, 0.7), (0.68, 0.7), (0.68, 1.0), (0.6, 1.12), (0.4, 1.17), (-0.4, 1.17), (-0.6, 1.12), (-0.68, 1.0)]), [-0.665, 0, 0], "car_c", NEAR, turn=[0, 90, 0]),
+    side_view(1.16, [(-0.5, 0.33), (0.02, 0.33), (0.02, 0.5), (-0.04, 0.54), (-0.4, 0.49), (-0.5, 0.49)], "leather_black", NEAR), side_view(1.14, [(-0.52, 0.5), (-0.4, 0.49), (-0.54, 1.12), (-0.62, 1.12)], "leather_black", NEAR, round=0.025), prism(0.08, acw([(-0.68, 0.7), (0.68, 0.7), (0.68, 1.0), (0.6, 1.12), (0.4, 1.17), (-0.4, 1.17), (-0.6, 1.12), (-0.68, 1.0)]), [-0.665, 0, 0], "car_c", NEAR, turn=[0, 90, 0]),
     *[rod(0.018, eased([[-0.6, 0.98, g * 0.66], [-0.5, 1.06, g * 0.69], [0.12, 0.98, g * 0.69], [0.2, 0.75, g * 0.69]], 0.08, 1), "enamel_red", lv=NEAR, sides=4) for g in (1, -1)], rod(0.022, eased([[0.18, 0.78, 0.5], [-0.06, 0.8, 0.5], [-0.06, 0.8, -0.5], [0.18, 0.78, -0.5]], 0.1, 1), "enamel_yellow", lv=NEAR, sides=4),
     side_view(1.42, [(-0.74, 0.3), (0.8, 0.3), (0.76, 0.86), (0.56, 0.97), (0.2, 0.97), (0.14, 0.76), (-0.44, 0.76), (-0.6, 1.16), (-0.72, 1.16)], "car_c", [1, 1]), side_view(1.4, [(-0.74, 0.04), (0.8, 0.04), (0.78, 0.86), (-0.4, 0.76), (-0.72, 1.14)], "car_c", FAR)]
 COLOURS = ["enamel_orange", "octo_blue", "enamel_yellow", "enamel_purple", "enamel_green"]
@@ -183,7 +183,7 @@ def tentacle():
 
 
 octopus = [lathe([[OX(r), up_(y)] for r, y in HEAD], [0, 0, 0], "octo", NEAR), lathe([[OX(r), up_(y)] for r, y in (HEAD[1], HEAD[3], HEAD[6], HEAD[9], HEAD[11], HEAD[13], HEAD[15])], [0, 0, 0], "octo", FROM_MID), band_of(0.16, "bulbs_blue"), band_of(0.86, "bulbs_warm"), band_of(2.62, "bulbs_blue"), FACE, [gem(a, y, r, "octo_pale", d=0.0 if y < 2 else -0.03) for a, y, r in ((80, 2.0, 0.17), (104, 1.6, 0.13), (130, 2.1, 0.19), (165, 1.7, 0.15), (205, 2.15, 0.18), (250, 1.9, 0.17))],
-           lathe([[0.5, "yo - 0.32"], *[[0.62 if q % 2 else 0.5, f"yo - {R4(0.28 - 0.056 * q)}"] for q in range(6)]], [0, 0, 0], "rubber", NEAR)]
+           lathe([[0.5, "yo - 0.32"], *[[0.62 if q % 2 else 0.5, f"yo - {R4(0.28 - 0.056 * q)}"] for q in (0, 1, 3)]], [0, 0, 0], "rubber", NEAR)]
 tentacles = ring("na", f"(k + 0.5) * 360 / na", 0, "yo", tentacle(), "spin")
 
 # ------------------------------------------------------------------ the deck, painted with waves

@@ -35,7 +35,7 @@
   {"shape": "box", "size": [0.01, "ch - 0.02", 0.004], "at": ["((r_ + 0.001) * sin((i % nc + 0.5 * (floor(i / nc) % 2)) * 360 / nc))", "0.12 + hw * 0.2 + ch * floor(i / nc)", "((r_ + 0.001) * cos((i % nc + 0.5 * (floor(i / nc) % 2)) * 360 / nc))"], "count": "nc * nr", "turn": [0, "(i % nc + 0.5 * (floor(i / nc) % 2)) * 360 / nc", 0], "material": "wall_grey", "levels": [0, 0]},
   {"shape": "lathe", "points": [["r_ + 0.003", -0.005], ["r_ + 0.003", 0.005]], "at": [0, "0.11 + hw * 0.2 + ch * (i + 1)", 0], "count": "nr - 1", "material": "wall_grey", "levels": [0, 0]},
   {"shape": "lathe", "points": [["r_ - 0.02", 0], ["r_ + 0.1", 0], ["r_ + 0.1", 0.07], [0.22, "hc"], [0, "hc"]], "at": [0, "hw", 0], "material": "conc", "levels": [0, 2]},
-  {"shape": "tube", "path": [["r_ + 0.06", 0.09, 0], [0.24, "hc + 0.005", 0]], "at": [0, "hw", 0], "radius": 0.014, "section": "square", "count": "nc", "turn": [0, "i * 360 / nc", 0], "material": "conc", "levels": [0, 1]},
+  {"shape": "tube", "path": [["r_ + 0.06", 0.078, 0], [0.24, "hc", 0]], "at": [0, "hw", 0], "radius": 0.007, "section": "square", "count": "nc", "turn": [0, "i * 360 / nc", 0], "material": "conc", "levels": [0, 1]},
   {"shape": "cyl", "size": [0.22, 0.06, 0.22], "at": [0, "hw + hc", 0], "round": 0.015, "material": "conc", "levels": [0, 1]},
   {"shape": "box", "size": [0.66, 0.24, 0.66], "at": [0, "hw + 0.06", "r_ * 0.68"], "round": 0.01, "material": "conc", "levels": [0, 2]},
   {"shape": "box", "size": [0.6, 0.025, 0.6], "at": [0, "hw + 0.302", "r_ * 0.68"], "round": 0.004, "moves": "lid", "material": "lacquer_blue", "levels": [0, 2]},

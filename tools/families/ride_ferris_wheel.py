@@ -60,9 +60,9 @@ spiky = lambda many, r, inner: [[R4((r if q % 2 == 0 else inner) * co(90 + 180 *
 
 def disc(z, way):
     """The round face of the hub: a ring of blue lamps round stars filled with lamps, one on the other."""
-    ring_ = bulbs([[R4(way * 1.03 * co(-q * 12)), R4(1.03 * si(-q * 12)), way * 0.12] for q in range(30)] + [[way * 1.03, 0, way * 0.12]], "left", "bulbs_blue")
-    faces = [prism(0.02, spiky(12, 0.95, 0.66), [0, 0, way * 0.09], "paint_ivory", MID), prism(0.02, spiky(10, 0.84, 0.5), [0, 0, way * 0.105], "bulbs_red", ALL, fit=True, when="lit"), prism(0.02, spiky(5, 0.62, 0.3), [0, 0, way * 0.12], "bulbs_warm", MID, fit=True, when="lit"), prism(0.02, OCT(0.2), [0, 0, way * 0.135], "bulbs_white", NEAR, fit=True, when="lit"), prism(0.02, spiky(10, 0.84, 0.5), [0, 0, way * 0.104], "enamel_red", MID, when="!lit")]
-    return [{**cyl(1.12, 0.16, [0, "0 - 0.08", z], "pb", ALL, round=0.02), "turn": [90, 0, 0]}, *[{**q, "at": [0, 0, R4(z + q["at"][2])]} for q in [ring_, *faces]]]
+    ring_ = bulbs([[R4(way * 0.92 * co(-q * 12)), R4(0.92 * si(-q * 12)), way * 0.12] for q in range(30)] + [[way * 0.92, 0, way * 0.12]], "left", "bulbs_blue")
+    faces = [prism(0.02, spiky(12, 0.85, 0.6), [0, 0, way * 0.09], "paint_ivory", MID), prism(0.02, spiky(10, 0.76, 0.46), [0, 0, way * 0.105], "bulbs_red", ALL, fit=True, when="lit"), prism(0.02, spiky(5, 0.56, 0.28), [0, 0, way * 0.12], "bulbs_warm", MID, fit=True, when="lit"), prism(0.02, OCT(0.2), [0, 0, way * 0.135], "bulbs_white", NEAR, fit=True, when="lit"), prism(0.02, spiky(10, 0.76, 0.46), [0, 0, way * 0.104], "enamel_red", MID, when="!lit")]
+    return [{**cyl(1.0, 0.16, [0, "0 - 0.08", z], "pb", ALL, round=0.02), "turn": [90, 0, 0]}, *[{**q, "at": [0, 0, R4(z + q["at"][2])]} for q in [ring_, *faces]]]
 
 
 axle = [
@@ -179,7 +179,7 @@ run = lambda many, x, z, long, yaw=0: [{**p, "at": [x, 0.03, z], "count": many, 
 fence = [
     *[run("nf", f"{s} * (2.45 + (i + 0.5) * lf)", FRONT - 0.05, "lf") for s in (1, -1)], *[run("ns_", f"{s} * {HX}", f"{BACK} + (i + 0.5) * ls", "ls", 90) for s in (1, -1)], run("nb", f"0 - {HX} + (i + 0.5) * 2 * {HX} / nb", BACK, f"(2 * {HX} / nb)"),
     *[{**p, "moves": f"gate{0 if s < 0 else 1}"} for s in (-1, 1) for p in moved(grid(2.16, "enamel_yellow"), s * 1.12, 0.05, FRONT - 0.05)]]
-booth = kiosk(f"{HX} - 1.35", R4(FRONT - 1.4 + ZO), "20", "TICKETS", "scroll_ivory", "pb", ("tarp_white", "tarp_red"))
+booth = kiosk(f"{HX} - 1.35", R4(FRONT - 1.4 + ZO), "0", "TICKETS", "scroll_ivory", "pb", ("tarp_white", "tarp_red"))
 
 POLY = 60
 LAP = R4(2 * POLY * math.sin(math.pi / POLY))
@@ -193,7 +193,7 @@ wheel_ = recipe("ferris_wheel", "Ferris wheel", "Market sizes: travelling wheel 
             *[dict(id=f"tyre{k}", **{"with": "wheel"}, name=two("Pneu do acionamento", "Driving tyre"), kind="hinge", axis=[0, 0, 1], at=[f"{s} * (rg + {TYRE + 0.1}) * {si(TA)}", f"yh - (rg + {TYRE + 0.1}) * {co(TA)}", 0], open=f"0 - 360 * rg / {TYRE}", seconds=40, loop=True) for k, s in enumerate((1, -1))],
             *[dict(id=f"gate{k}", name=two(*(("Entrada", "Way in"), ("Saída", "Way out"))[k]), kind="hinge", axis=[0, 1, 0], at=[s * 2.24, 0, R4(FRONT - 0.05 + ZO)], open=s * 85, seconds=1.2, when="fence") for k, s in enumerate((-1, 1))]],
     lights=[dict(moves="wheel", at=["rg * 0.62 * cos(i * 90 + 45)", "yh + rg * 0.62 * sin(i * 90 + 45)", ZL + 1.2 + ZO], count=4, lumens=3200, kelvin=3000, when="lit"), dict(at=[0, "yh", ZL + 2 + ZO], lumens=1500, kelvin=4000, when="lit"), dict(at=[0, "low + 2.3", 2.6 + ZO], lumens=1500, kelvin=3300, when="lit"), dict(at=["i == 0 ? 0 - fx + 1 : fx - 1", 3.2, 3.6 + ZO], count=2, lumens=1500, kelvin=3000, when="lit")],
-    anchors=[anchor("board", "stand", [0, "low", R4(2.4 + ZO)], 180), anchor("ride", "sit", [f"rg * cos(i * 360 / ng - 90)", f"yh + rg * sin(i * 360 / ng - 90) - 1.86", R4(-0.68 + ZO)], 0, count="ng"), anchor("operator", "stand", [f"{HX} - 1.35", 0.12, R4(FRONT - 1.4 + ZO)], 20)],
+    anchors=[anchor("board", "stand", [0, "low", R4(2.4 + ZO)], 180), anchor("ride", "sit", [f"rg * cos(i * 360 / ng - 90)", f"yh + rg * sin(i * 360 / ng - 90) - 1.86", R4(-0.68 + ZO)], 0, count="ng"), anchor("operator", "stand", [f"{HX} - 1.35", 0.12, R4(FRONT - 1.4 + ZO)], 0)],
     facts=[fact("cabins", "Cabines", "Tubs", "ng"), fact("seats", "Lugares", "Seats", "4 * ng"), fact("height", "Altura", "Height", "yh + rg + 0.2", "m"), fact("boarding", "Altura do embarque", "Boarding height", "low", "m")])
 
 if __name__ == "__main__":
