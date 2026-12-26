@@ -115,20 +115,139 @@ def masonry(name, tile, tall, wide, joint, wear, seed, tone=0.12, hue=0.05, stai
     if equal and shade:  # the middle of a row lies where the texture begins
         c, n, rough, grey, ao = (np.roll(a, S // equal // 2, 0) for a in (c, n, rough, grey, ao))
     if lime_rgb[2] > 1:  # pale lime between red bricks: the colour of the brick tints the whole picture, so the lime is bluer here than it will be seen
-        c = c / (c * stone[..., None]).sum((0, 1)) * stone.sum()
-    save(name, c, n, np.clip(0.5 + 0.04 * rough - 0.05 * (grey - 1), 0.35, 0.62), ao, lime_rgb[2] > 1)
+        c = c / (c * stone[..., None]).sum((0, 1)) * stone.sum() * 0.5
+    save(name, c, n, np.clip(0.5 + 0.04 * rough - 0.05 * (grey - 1), 0.35, 0.62), ao, True) if lime_rgb[2] > 1 else save(name, c, n, np.clip(0.5 + 0.04 * rough - 0.05 * (grey - 1), 0.35, 0.62), ao)
 
 
-def save(name, c, n, rough, ao, lime=False):
-    if lime:
-        c = np.clip(c * 0.5, 0, 1)
-    else:
+def save(name, c, n, rough, ao, own=False):
+    """`own`: the colours carry their own measure (0.5 = as light as the material says) and are not evened."""
+    for _ in () if own else range(2):
         c = np.clip(c / c.mean((0, 1)) * 0.5, 0, 1)
-        c = np.clip(c / c.mean((0, 1)) * 0.5, 0, 1)
+    c = np.clip(c, 0, 1)
     for tag, a, q in (("colour", c, 88), ("normal", n, 90), ("orm", np.dstack([ao, rough / rough.mean() * 0.5, np.ones_like(ao)]), 86)):
         small = np.clip(a.reshape(S // 2, 2, S // 2, 2, 3).mean((1, 3)), 0, 1)
         Image.fromarray(np.uint8((srgb(small) if tag == "colour" else small) * 255 + 0.5)).save(os.path.join(OUT, f"{name}_{tag}.jpg"), quality=q, optimize=True)
     print(name, np.round(c.mean((0, 1)), 3))
+
+
+def castle(name, seed, heights, ratio, joint, wander, wear, tone, eaten=0.12, split=0.28, corner=(0.02, 0.06), holes=False, only_base=False, tile=6.0):
+    """The wall of a castle, six metres of it: courses of very different height, stones cut and set by hand, some eaten back, some dark or reddish, over them the patches of centuries that do not mind the stones.
+    Three pictures of one bond that go over into one another upwards: `_foot` (green and dark at its lower edge), the wall itself, `_high` (black at its upper edge, with runs below the string course)."""
+    if ONLY and name not in ONLY:
+        return
+    rng, P, src = np.random.default_rng(seed), S / tile, picture("rock")
+    yy, xx = np.mgrid[0:S, 0:S]
+    x = (xx + wander * P * band(rng, 60, 420) + 0.3 * wander * P * band(rng, 12, 60)) % S
+    y = (yy + wander * P * band(rng, 60, 520) + 0.3 * wander * P * band(rng, 12, 60)) % S
+    rows = cut(rng, heights[0] * P, heights[1] * P)
+    edges = np.concatenate([[0], np.cumsum(rows)])
+    r = np.clip(np.searchsorted(edges, y, "right") - 1, 0, len(rows) - 1)
+    u, v, wide, high, block, many = (np.zeros((S, S), np.float32) for _ in range(4)), None, None, None, np.zeros((S, S), int), 0
+    u, v, wide, high = u
+    for k, tall in enumerate(rows):
+        w = cut(rng, max(0.12 * P, ratio[0] * tall), min(0.95 * P, ratio[1] * tall))
+        e, start, on = np.concatenate([[0], np.cumsum(w)]), rng.uniform(0, S), r == k
+        q = (x[on] - start) % S
+        b = np.clip(np.searchsorted(e, q, "right") - 1, 0, len(w) - 1)
+        up = y[on] - edges[k]
+        two = np.where((rng.random(len(w)) < split) & (tall > 0.28 * P), rng.uniform(0.36, 0.64, len(w)), 0.0)[b] * tall  # a tall course is made up of two stones here and there
+        lower = up > two
+        u[on], wide[on], v[on], high[on], block[on] = q - e[b], w[b], np.where(lower, up - two, up), np.where(lower, tall - two, two), many + 2 * b + lower
+        many += 2 * len(w)
+    big = rng.uniform(*corner, many)[block] * P
+    du, dv = np.minimum(u, wide - u), np.minimum(v, high - v)
+    d = np.where((du < big) & (dv < big), big - np.hypot(np.maximum(big - du, 0), np.maximum(big - dv, 0)), np.minimum(du, dv)) / P
+    lot = rng.random(many)
+    rough, fine = band(rng, 5, 40), band(rng, 2, 9)
+    j = joint * (1 + 0.4 * band(rng, 10, 70)) + 1.6 * joint * soft(band(rng, 50, 260), 0.5, 1.5) + 0.0010 * fine
+    stone, fall = soft(d, j, j + 0.004), soft(d, j, j + wear * np.clip(1 + 0.6 * band(rng, 16, 90), 0.3, 3))
+    ou, ov, k = rng.integers(0, 1024, many)[block], rng.integers(0, 1024, many)[block], 512 / P
+    skin = src[(np.int64(yy * k) + ov) % 1024, (np.int64(xx * k) + ou) % 1024]
+    skin = 1 + (skin / skin.mean((0, 1)) - 1) * 0.6
+    grey = skin.mean(2)
+    own = np.exp(rng.normal(0, tone, many)) * np.where(lot < 0.08, 0.64, np.where(lot > 0.90, 1.16, 1.0))
+    c = skin * (own[block] * (1 + 0.06 * rough))[..., None]
+    red = ((lot > 0.10) & (lot < 0.17)).astype(float)
+    hue = np.maximum(rng.normal(0, 0.035, many), -0.02)
+    c = c * np.dstack([1 + 0.12 * red[block] + hue[block], 1 - 0.05 * red[block], 1 - 0.16 * red[block] - hue[block]])
+    back = ((lot > 0.20) & (lot < 0.20 + eaten)).astype(float)[block]  # the stones that are eaten back
+    c *= (0.70 + 0.30 * fall)[..., None] * (1 - 0.42 * back * np.exp(-np.maximum(v / P - j, 0) / 0.035) - 0.10 * back)[..., None]
+    lime = 0.40 * (1 + 0.10 * fine + 0.14 * rough)
+    c = c * stone[..., None] + (lime * (1 - stone))[..., None] * np.array([1.0, 0.95, 0.86])
+    pit = soft(band(rng, 3, 13) + 0.5 * band(rng, 40, 200) + 0.7 * back, 1.7, 2.6) * stone
+    c *= (1 - 0.45 * pit)[..., None]
+    hole = np.zeros((S, S))
+    if holes:  # where the scaffolding stood: square holes in rows
+        for a in range(3):
+            for b in range(4):
+                cx, cy, q = (b + 0.25 + 0.5 * (a % 2) + rng.uniform(-0.05, 0.05)) * S / 4, (a + 0.5 + rng.uniform(-0.02, 0.02)) * S / 3, rng.uniform(0.05, 0.07) * P
+                hole = np.maximum(hole, 1 - soft(np.maximum(np.abs((xx - cx + S / 2) % S - S / 2), np.abs((yy - cy + S / 2) % S - S / 2)) + 1.5 * rough, q, q + 5))
+        c *= (1 - 0.93 * hole)[..., None]
+    # patches of one to four metres, over stones and joints alike
+    wash = lambda c, rgb, k: c * (1 + (np.array(rgb) - 1) * k[..., None])
+    broad = lambda: band(rng, 230, 1300)
+    c = wash(c, (1.20, 1.00, 0.66), 0.85 * soft(broad() + 0.18 * rough, 0.25, 1.4))
+    c = wash(c, (0.66, 0.67, 0.65), 0.85 * soft(broad() + 0.25 * rough + 0.15 * band(rng, 20, 120, 3), 0.35, 1.5))
+    c = wash(c, (0.84, 0.97, 0.70), 0.75 * soft(broad() + 0.18 * rough, 0.3, 1.4))
+    blot = soft(band(rng, 26, 80) + 0.55 * band(rng, 200, 900) + 0.12 * fine, 1.55, 1.95) * stone
+    pale = lambda c, k: c * (1 - k)[..., None] + np.array([1.42, 1.41, 1.26]) * (k * (1 + 0.10 * rough))[..., None]
+    h = fall * (0.012 + rng.normal(0, 0.004, many)[block]) - 0.022 * back * fall + (grey - 1) * 0.005 + rough * 0.0012 + fine * 0.0004 - pit * 0.008 - 0.05 * hole
+    h += fall * ((2 * u - wide) * rng.normal(0, 0.012, many)[block] + (2 * v - high) * rng.normal(0, 0.012, many)[block]) / P * 0.5
+    H = h * P
+    dx, dy = (np.roll(H, -1, 1) - np.roll(H, 1, 1)) * 0.5, (np.roll(H, -1, 0) - np.roll(H, 1, 0)) * 0.5
+    n = np.dstack([-dx, dy, np.ones_like(h)])
+    n = n / np.linalg.norm(n, axis=2, keepdims=True) * 0.5 + 0.5
+    ao, dull = np.clip(0.42 + 0.58 * soft(d, 0, joint + wear), 0, 1) * (1 - 0.4 * pit), np.clip(0.5 + 0.04 * rough, 0.35, 0.62)
+    base = pale(c, 0.62 * blot)
+    scale = 0.5 / base.mean((0, 1)).mean()  # one measure for the three: dark is dark
+    save(name, base * scale, n, dull, ao, True)
+    if only_base:
+        return
+    up = 1 - yy / S  # 0 at the lower edge of the picture, 1 at the upper
+    lump, streak = band(rng, 120, 800), band(rng, 14, 120, 7)
+    black = soft(up + 0.085 * lump + 0.045 * streak + 0.02 * rough, 0.30, 0.68)
+    f1, col = np.fft.fftfreq(S), np.int64(xx + 0.02 * P * band(rng, 40, 260, 3)) % S
+    line = lambda size: (lambda a: (a - a.mean()) / a.std())(np.fft.ifft(np.fft.fft(rng.standard_normal(S)) * np.exp(-2 * (np.pi * size * P) ** 2 * f1 ** 2)).real)
+    for size, share, low, long in ((0.03, 0.45, 0.10, 0.36), (0.07, 0.6, 0.12, 0.46), (0.17, 0.6, 0.12, 0.42)):  # runs from the string course, which stands at 0.62 of the picture
+        a, b = line(size), line(size * 1.4)
+        fade = np.clip(1 - np.maximum(0.62 - up, 0) / (low + (long - low) * soft(b, -1.2, 1.6))[col], 0, 1) * (up < 0.64)
+        black = np.maximum(black, share * soft(a[col] + 0.15 * rough + 0.1 * fine, 0.3, 1.1) * fade ** 0.8)
+    soot = c.mean(2, keepdims=True) * np.array([0.330, 0.335, 0.325]) + 0.35 * c * 0.33
+    save(name + "_high", pale(c * (1 - 0.92 * black)[..., None] + soot * (0.92 * black)[..., None], 0.62 * blot * (1 - 0.35 * black)) * scale, n, dull, ao, True)
+    damp, tide = soft(0.50 - up + 0.075 * lump + 0.03 * rough, 0.0, 0.34), soft(0.085 - up + 0.012 * lump + 0.010 * rough, 0.0, 0.05)
+    save(name + "_foot", pale(wash(wash(c, (0.62, 0.74, 0.50), 0.85 * damp), (0.46, 0.46, 0.44), 0.9 * tide), 0.62 * blot * (1 - 0.6 * tide)) * scale, n, dull, ao, True)
+
+
+def plain_tiles():
+    """Old plain tiles, each of its own fire: orange, yellow, brown, a grey one with lichen; each lies a little askew over the next."""
+    if ONLY and "monument_tiles" not in ONLY:
+        return
+    rng, m, tall, wide = np.random.default_rng(113), 3.0, 20, 17
+    yy, xx = np.mgrid[0:S, 0:S]
+    r = np.int64(yy / S * tall)
+    shift = 0.5 * (r % 2) + rng.uniform(-0.08, 0.08, tall)[r]
+    q = (xx / S * wide + shift) % wide
+    b = np.int64(q)
+    n = r * wide + b
+    off = rng.normal(0, 0.045, tall * wide)[n] + rng.normal(0, 0.05, tall * wide)[n] * (q % 1 - 0.5)  # its lower edge is not in line
+    t = yy / S * tall % 1 + off
+    side = np.minimum(q % 1, 1 - q % 1) * m / wide
+    lot = rng.random(tall * wide)[n]
+    c = np.ones((S, S, 1)) * np.array([1.0, 1.0, 1.0])
+    for lo, hi, rgb in ((0.0, 0.14, (1.22, 1.32, 1.30)), (0.14, 0.30, (0.62, 0.66, 0.78)), (0.30, 0.38, (0.68, 0.98, 1.55)), (0.38, 0.50, (1.10, 0.86, 0.72))):
+        c = np.where(((lot >= lo) & (lot < hi))[..., None], np.array(rgb), c)
+    rough, fine = band(rng, 5, 50), band(rng, 2, 9)
+    c = c * (np.exp(rng.normal(0, 0.13, tall * wide)[n]) * (1 + 0.06 * rough + 0.03 * fine))[..., None]
+    c *= (1 - 0.35 * soft(band(rng, 200, 1100) + 0.3 * rough, 0.5, 1.7))[..., None]
+    spot = soft(band(rng, 8, 34) + 0.6 * band(rng, 100, 700), 1.7, 2.2) * 0.6
+    c = c * (1 - spot)[..., None] + np.array([0.95, 1.45, 1.9]) * spot[..., None]
+    gap = np.maximum(1 - soft(side, 0.002, 0.007), np.exp(-np.maximum(t, 0) / 0.05) * 0.9)
+    c *= (1 - 0.72 * gap)[..., None]
+    h = 0.016 * np.clip(t, 0, 1) + 0.0012 * rough - 0.006 * (1 - soft(side, 0.001, 0.008)) + rng.normal(0, 0.05, tall * wide)[n] * (q % 1 - 0.5) * 0.06
+    H = h * S / m
+    dx, dy = (np.roll(H, -1, 1) - np.roll(H, 1, 1)) * 0.5, (np.roll(H, -1, 0) - np.roll(H, 1, 0)) * 0.5
+    v = np.dstack([-np.clip(dx, -1.5, 1.5), np.clip(dy, -1.5, 1.5), np.ones_like(h)])
+    save("monument_tiles", c / c.mean() * 0.5, v / np.linalg.norm(v, axis=2, keepdims=True) * 0.5 + 0.5, np.clip(0.5 + 0.03 * rough, 0.4, 0.6), 1 - 0.5 * gap, True)
 
 
 WHITE, GREEN, ROSE, DARK = "#dcd3c2", "#34493c", "#b98478", "#17140f"
@@ -304,7 +423,10 @@ if __name__ == "__main__":
     masonry("monument_blocks", 4.0, (0.30, 0.37), (0.42, 0.78), 0.005, 0.024, 11, tone=0.12, hue=0.022, stain=0.16, pits=0.007, wander=0.003, even=0.0, broad=(150, 900), small=0.45, streak=2.0, runs=1.15)  # Chichen Itza: level courses, and streaks that run down from the cornice at the upper edge
     masonry("monument_cornice", 2.0, (0.5, 0.5), (0.20, 0.42), 0.006, 0.026, 23, tone=0.12, hue=0.022, stain=0.72, pits=0.007, wander=0.003, even=0.3, equal=4, top=2.6, small=0.6, streak=3.0)  # upright stones of half a metre, black where the rain stands on them
     masonry("monument_long", 4.0, (4, 4), (0.75, 1.6), 0.004, 0.018, 29, tone=0.07, hue=0.015, stain=0.35, pits=0.006, courses=False, streak=1.0, even=0.6)  # long plain stones, no level joint: steps, sills, smooth walls
-    masonry("monument_castle", 4.0, (0.24, 0.40), (0.34, 0.90), 0.004, 0.018, 71, tone=0.13, hue=0.02, stain=0.20, pits=0.006, wander=0.0045, even=0.6, broad=(60, 300), small=0.7, streak=1.2, tints=(((0.90, 1.0, 0.78), 60, 420, 0.8), ((1.10, 1.0, 0.76), 50, 300, 0.5), ((0.66, 0.66, 0.62), 40, 200, 0.45)))  # Bodiam: squared stone under green and ochre lichen
+    castle("monument_castle", 71, (0.15, 0.45), (0.9, 2.5), 0.0055, 0.0085, 0.022, 0.13)  # Bodiam: squared stone
+    castle("monument_rubble", 97, (0.09, 0.24), (0.9, 2.8), 0.0075, 0.016, 0.026, 0.20, eaten=0.18, split=0.0, corner=(0.02, 0.05))  # Harlech: field stones, hardly squared
+    castle("monument_putlog", 131, (0.08, 0.19), (1.0, 3.0), 0.0085, 0.018, 0.030, 0.17, eaten=0.22, split=0.0, corner=(0.02, 0.05), holes=True, only_base=True)  # Carcassonne: small rough stones, the holes of the scaffolding
+    plain_tiles()
     masonry("monument_brick", 1.3, (0.064, 0.066), (0.20, 0.29), 0.0055, 0.005, 31, tone=0.22, hue=0.05, stain=0.30, pits=0.002, wander=0.0016, mortar=1.0, face=0.4, lean=0.012, even=0.7, big=0.007, lime_rgb=(1.05, 1.75, 2.0))  # thin old bricks in pale lime
     masonry("monument_copper", 2.4, (0.78, 0.82), (0.55, 0.62), 0.004, 0.014, 53, tone=0.05, hue=0.02, stain=0.62, pits=0.0, wander=0.0006, mortar=0.65, face=0.12, lean=0.012, streak=6.0, even=0.7, big=0.0, rust=(1.55, 0.85, 0.75))  # sheets of old copper, rain in long streaks
     masonry("monument_slabs", 4.0, (0.55, 0.75), (0.9, 1.7), 0.0012, 0.003, 83, tone=0.045, hue=0.012, stain=0.14, pits=0.0, wander=0.0004, mortar=0.72, face=0.12, lean=0.002, even=0.6, big=0.0)  # smooth slabs of white marble, nearly without joints

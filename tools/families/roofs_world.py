@@ -829,6 +829,7 @@ def thai_rows(which):
     leaf = [(-0.5, 0.0, 0), (-0.25, 0.64, 0.018), (0, 1.12, 0.036), (0.25, 0.64, 0.018), (0.5, 0.0, 0)]  # a leaf with a drawn-up tip
     points = [(f"x0 + ({r + 0.5} + {0.74 * x:.3f}) * ps", h, z) for r in range(rows_n) for x, h, z in leaf]
     one, n_, way = WHOLE[which]
+    sd = "i % 2 == 0 ? 1 : -1" if which == "middle" else "floor(i / 2) % 2 == 0 ? 1 : -1"
     whole = [["xa", "yo", "zo + 0.02"], ["xb", "yo", "zo + 0.02"], ["xa", "yi", "zi"], ["xb", "yi", "zi"]]
     under = [[x, f"{y} - 0.075", z] for x, y, z in whole]
     bare = ["left", "right", "top", "bottom"]
@@ -837,7 +838,7 @@ def thai_rows(which):
             *[shell(2, [[x, y, "zo + 0.026"] for y in ("yo - 0.075", top_) for x in ("xa", "xb")], 0.01, [0, 0, 0], "tile_end", lv_, let=one, count=n_, turn=way, steps=1, flat=True, hide=["back", *bare]) for lv_, top_ in ((NEAR, "yo + 0.03"), ([1, 1], "yo + 0.085"))],
             shell(2, whole, 0.09, [0, 0, 0], "tile_end", FAR, let=one, count=n_, turn=way, steps=1, hide=["back", "left", "right", "top"], grain="y"),
             shell(2, under, 0.02, [0, 0, 0], "wood", ALL, let=one, count=n_, turn=way, steps=1, hide=["front", *bare]),
-            box("xb - xa", 0.17, 0.045, ["(xa + xb) / 2", "yo - 0.235", "zo - 0.02"], "wood", ALL, let=one, count=n_, turn=way, grain="x", hide="top left right"), box("xb - xa", 0.025, 0.02, ["(xa + xb) / 2", "yo - 0.17", "zo + 0.008"], "gold", NEAR, let=one, count=n_, turn=way, hide="back left right", grain="x")]
+            box("xb - xa", 0.17, 0.045, [f"({sd}) * (xa + xb) / 2", "yo - 0.235", f"({sd}) * (zo - 0.02)"], "wood", ALL, let=one, count=n_, turn=way, grain="x", hide="top left right"), box("xb - xa", 0.025, 0.02, [f"({sd}) * (xa + xb) / 2", "yo - 0.17", f"({sd}) * (zo + 0.008)"], "gold", NEAR, let=one, count=n_, turn=way, hide="back left right", grain="x")]
 
 
 # the board of a gable: straight above, then it winds like a serpent; below each slope it rears up in flames
@@ -957,7 +958,7 @@ thai = recipe("roof_thai", "Overlapping Thai roof", M + "2 to 4 layers stepping 
      prism(0.05, [["zi", "yi - 0.1"], ["zi", "yi - 0.12 - stepy - 0.1"], ["zo - 0.06", "yo - 0.12 - stepy - 0.1"], ["zo - 0.06", "yo - 0.1"]], ["e_ * (ln_ - 0.3)", 0, 0], "wood", MID, let={**EACH, **lay("1 + floor(i / (4 * slopes))", "floor(i / 4) % slopes")}, turn=[0, "floor(i / 2) % 2 * 180 - 90", 0], count="(layers - 1) * 4 * slopes"),
      shell(2, [["e_ * (ln_ - 0.28)", y, z] for y, z in (("yo - 0.12 - stepy - 0.1", "e_ > 0 ? zo - 0.06 : zi"), ("yo - 0.12 - stepy - 0.1", "e_ > 0 ? zi : zo - 0.06"), ("e_ > 0 ? yo - 0.1 : yi - 0.1", "e_ > 0 ? zo - 0.06 : zi"), ("e_ > 0 ? yi - 0.1 : yo - 0.1", "e_ > 0 ? zi : zo - 0.06"))], 0.03, [0, 0, 0], "wood", FAR, let={**EACH, **lay("1 + floor(i / (4 * slopes))", "floor(i / 4) % slopes")}, turn=TURNED, count="(layers - 1) * 4 * slopes", steps=1, flat=True, hide=["back", "left", "right", "top", "bottom"]),
      shell(2, [[f"e_ > 0 ? ln_ - {0.0 if right else 0.2} : -(ln_ - {0.2 if right else 0.0})", y, z] for y, z in (("yo + 0.06", "zo + 0.04"), ("yi + 0.06", "zi")) for right in (0, 1)], 0.03, [0, 0, 0], "trim", FAR, let=EACH, turn=TURNED, count=PIECES, steps=1, flat=True, hide=["back", "left", "right", "top", "bottom"]),
-     box(0.28, "st_ + 0.27", 0.36, ["e_ * (ln_ - 0.1)", "yo - st_ - 0.18", "zo - 0.11"], "wood", ALL, let={**lay("floor(i / (4 * (slopes - 1)))", "floor(i / 4) % (slopes - 1)"), "e_": "i % 2 == 0 ? -1 : 1"}, turn=TURNED, count="layers * 4 * (slopes - 1)", hide="top back"),
+     box(0.28, "st_ + 0.27", 0.36, ["sd_ * e_ * (ln_ - 0.1)", "yo - st_ - 0.18", "sd_ * (zo - 0.11)"], "wood", ALL, let={"sd_": "floor(i / 2) % 2 == 0 ? 1 : -1", **lay("floor(i / (4 * (slopes - 1)))", "floor(i / 4) % (slopes - 1)"), "e_": "i % 2 == 0 ? -1 : 1"}, turn=TURNED, count="layers * 4 * (slopes - 1)", hide="top back"),
      # the outermost gables: a wall, over it a field of gilded scrolls in mouldings, a wheel in its middle
      prism(0.12, [["-d / 2", 0], ["d / 2", 0], ["d / 2", under_("d / 2") + " - 0.13"], ["min(b1_ * bo, d / 2 - 0.02)", "yo - st_ - 0.13"], ["min(b1_ * bo, d / 2 - 0.02) - 0.1", "yo - 0.1"], [0, "yp - 0.13"], ["0.1 - min(b1_ * bo, d / 2 - 0.02)", "yo - 0.1"], ["-min(b1_ * bo, d / 2 - 0.02)", "yo - st_ - 0.13"], ["-d / 2", under_("d / 2") + " - 0.13"]], [f"{OUT2} * xg", 0, 0], "wood", ALL, let=GABLE_AT, count=2, turn=[0, 90, 0]),
      shell(2, [["-bw_", "ylo_", "xg + 0.1"], ["bw_", "ylo_", "xg + 0.1"], [0, "yhi_", "xg + 0.1"], [0, "yhi_", "xg + 0.1"]], 0.03, [0, 0, 0], "gable_upper", ALL, points=[[0, 0], [1, 0], [0.5, 1], [0.5, 1]], let=WHEEL, count=2, turn=[0, "i == 0 ? -90 : 90", 0], steps=1, flat=True, hide=["back"]),

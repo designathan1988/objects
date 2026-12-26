@@ -335,7 +335,7 @@ def cells_(when):
                 deep = math.sqrt(max(0, 1 - c * c)) * (1 - over)
                 k = dict(a=(1 + c) / 2 * (1 - over) + ((1 - g) * over if sd > 0 else 0), b=(1 - c) / 2 * (1 - over) + ((1 - g) * over if sd < 0 else 0), c=g * over)
                 q = r / rows_  # in the picture of a cell, half a metre square: from its foot to its arch
-                laid.append([num(0.5 * (j / (len(cols) - 1) * (1 - q) + (g / 2 if sd < 0 else 1 - g / 2) * q)), num(0.5 * b * q)])
+                laid.append([float(num(0.5 * (j / (len(cols) - 1) * (1 - q) + (g / 2 if sd < 0 else 1 - g / 2) * q))), float(num(0.5 * b * q))])
                 path.append([mix(xa=k["a"], xb=k["b"], xc=k["c"], exe=deep), f"ts_ * {num(b * up)} - sg * {num((1 - c * c) * (1 - over))}", f"-({mix(qa=k['a'], qb=k['b'], qc=k['c'], eqe=deep)})"])
         flare = []
         for g, b in [ARC[e] for e in arc]:

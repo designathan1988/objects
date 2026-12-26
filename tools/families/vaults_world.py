@@ -814,6 +814,8 @@ T_NEAR, T_FAR = [15 * k for k in range(13)], [0, 30, 60, 90, 120, 150, 180]
 ACROSS = lambda n: [-cos(180 * k / n) for k in range(n + 1)]
 OPEN, PLAIN_BAY, SKY_BAY = "stand > 0", dict(zc="-gz + bz * ((sky == 0 ? i : 2 * i) + 0.5)"), dict(zc="-gz + bz * (so + ss * i + 0.5)")
 PANES, POSTS = ((31, 67), (73, 107), (113, 149)), ((67, 73), (107, 113))
+# the back is cut at the same angles as the curbs of the skylights, so that nothing gapes between them
+B_NEAR, B_FAR = [0, 10, 20, *[a + (b - a) * q / 3 for a, b in PANES for q in range(4)], 160, 170, 180], [0, *[q for pane_ in PANES for q in pane_], 180]
 
 
 def tile_webs():
@@ -843,7 +845,7 @@ def skylights():
         # the curb round the glass, up to the back of the vault: along both sides, then towards both arches
         curb = lambda rows, lv: shell(2, [p for r in rows for p in r], 0.03, at, "mortar_rough", lv, steps=1, hide="back left right top bottom", **k)
         for lv, s_, t_ in ((MID, side, ts), (FAR, (-1, 0, 1), (a, b))):
-            out += [curb([(on_tile(t, s), back_of(t, s)) for s in s_][::way], lv) for t, way in ((a, 1), (b, -1))]
+            out += [curb([(on_tile(t, s), back_of(t, s)) for s in s_][::way], lv) for t, way in ((31, -1), (149, 1)) if t in (a, b)]
             out += [curb([(on_tile(t, 0.995 * s), back_of(t, s)) for t in t_][::way], lv) for s, way in ((-1, 1), (1, -1))]
     for a, b in POSTS:  # the tiled strips between them
         out += [shell(2, [on_tile(t, s, 0.03) for s in s_ for t in (b, a)], 0.09, at, "band", lv, steps=1, hide="top bottom", points=[[f"{q} * pw", times("lw", s) if s else "0"] for s in s_ for q in (-0.5, 0.5)], **k) for lv, s_ in ((MID, side), (FAR, (-1, 0, 1)))]
@@ -861,15 +863,15 @@ def back_of(t, s):
 
 def tile_backs():
     out = []
-    for ts, ss, lv in ((T_NEAR, (1, 0.5, 0, -0.5, -1), MID), (T_FAR, (1, 0, -1), FAR)):
+    for ts, ss, lv in ((B_NEAR, (1, 0.5, 0, -0.5, -1), MID), (B_FAR, (1, 0, -1), FAR)):
         net = lambda part_: [back_of(t, s) for t in part_ for s in ss]
         k = dict(steps=1, hide="back left right top bottom")
         out.append(shell(len(ss), net(ts), 0.03, [0, "spring", "zc"], "mortar_rough", lv, count="nb - ns", let=PLAIN_BAY, **k))
-        low = [t for t in ts if t < 31 and (lv is MID or t == 0)] + [31]
+        low = [t for t in ts if t <= 31]
         edge = (1, 0.75, 0.4, 0, -0.4, -0.75, -1) if lv is MID else ss  # as the curb that meets it
         out += [shell(len(edge), [back_of(t, s) for t in part_ for s in edge], 0.03, [0, "spring", "zc"], "mortar_rough", lv, count="ns", let=SKY_BAY, **k) for part_ in (low, [180 - t for t in low[::-1]])]
     # over the first and the last arch it runs on to the end
-    out += [shell(2, [[*back_of(t, 1)[:2], z] for t in ts for z in ("0.5 * bw", "-0.03")], 0.03, [0, "spring", "side * gz"], "mortar_rough", lv, steps=1, count=2, let=of_side, turn=[0, "90 - 90 * side", 0], hide="back left right top bottom") for ts, lv in ((T_NEAR, MID), (T_FAR, FAR))]
+    out += [shell(2, [[*back_of(t, 1)[:2], z] for t in ts for z in ("0.5 * bw", "-0.03")], 0.03, [0, "spring", "side * gz"], "mortar_rough", lv, steps=1, count=2, let=of_side, turn=[0, "90 - 90 * side", 0], hide="back left right top bottom") for ts, lv in ((B_NEAR, MID), (B_FAR, FAR))]
     # the shoulders: a flat bed of mortar out to the walls
     out.append(box("wt - tb + 0.02", 0.05, "d - 0.02", ["side * (w / 2 - (wt - tb + 0.02) / 2 - 0.01)", "spring + hw + tb - 0.045", 0], "mortar_rough", ALL, count=2, let=of_side))
     return out
@@ -886,8 +888,8 @@ def tile_arches():
         for way in (1, -1):
             edge = [("bd", "0"), ("-0.12", "bd + 0.12")][::way]
             out.append(shell(2, [[*OVAL(e, t), f"{way} * 0.5 * bw"] for t in ts for e, _ in edge], 0.03, at, "trim", lv, steps=st, points=[[u if way > 0 else f"-1 * ({u})", times("la", t / 180) if t else "0"] for t in ts for _, u in edge], hide="back left right top bottom", **k))
-    for ts, lv in ((T_NEAR, MID), (T_FAR, FAR)):
-        outer = [["gx + rd + 0.02", "0"], ["gx + rd + 0.02", "hw + tb - 0.04"], *[back_of(t, 1)[:2] for t in ts[1:-1]], ["-1 * (gx + rd + 0.02)", "hw + tb - 0.04"], ["-1 * (gx + rd + 0.02)", "0"]]
+    for ts, bs, lv in ((T_NEAR, B_NEAR, MID), (T_FAR, B_FAR, FAR)):
+        outer = [["gx + rd + 0.02", "0"], ["gx + rd + 0.02", "hw + tb - 0.04"], *[back_of(t, 1)[:2] for t in bs[1:-1]], ["-1 * (gx + rd + 0.02)", "hw + tb - 0.04"], ["-1 * (gx + rd + 0.02)", "0"]]
         out.append(prism("0.35 * bw", outer + [OVAL("0.004", t) for t in ts[::-1]], [0, "spring", "side * (gz + 0.325 * bw - 0.012)"], "wall_", lv, count=2, let=of_side, joined=True, grain="z"))
     return out
 
