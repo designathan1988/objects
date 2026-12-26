@@ -11188,6 +11188,28 @@
    "picture": "objects/pictures/round_up.png"
   },
   {
+   "id": "star_flyer",
+   "name": {
+    "pt": "Torre de cadeiras voadoras",
+    "en": "Star flyer"
+   },
+   "group": "city.rides",
+   "place": "ground",
+   "path": "objects/objects/city/star_flyer.json",
+   "picture": "objects/pictures/star_flyer.png"
+  },
+  {
+   "id": "top_spin",
+   "name": {
+    "pt": "Top spin",
+    "en": "Top spin"
+   },
+   "group": "city.rides",
+   "place": "ground",
+   "path": "objects/objects/city/top_spin.json",
+   "picture": "objects/pictures/top_spin.png"
+  },
+  {
    "id": "viking_ship",
    "name": {
     "pt": "Barco viking",

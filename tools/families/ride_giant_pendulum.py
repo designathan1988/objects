@@ -22,7 +22,7 @@ def around(many, a, r, parts, more=None):
         x, h, z = p["at"]
         tx, ty, tz = p.get("turn", [0, 0, 0])
         assert tz == 0, "a part that rolls cannot be set round a circle"
-        far = f"({r} + {z})" if z else r
+        far = f"({r} + {z})" if z else f"({r})"
         q["at"] = [f"{far} * sin(a) + ({x}) * cos(a)" if x else f"{far} * sin(a)", h, f"{far} * cos(a) - ({x}) * sin(a)" if x else f"{far} * cos(a)"]
         q["turn"] = [tx, f"a + ({ty})" if ty else "a", 0]
         q["let"] = lets(**(dict(k="i") if n == 1 else dict(k=f"floor(i / {n})", j=f"i % {n}")), **(more or {}), a=a, **own)

@@ -288,6 +288,9 @@ void same_details(const Details& d, const Json& g, const std::string& where) {
     maybe(m.start, "start");
     maybe(m.span, "span");
     maybe(m.width, "width");
+    maybe(m.hold, "hold");
+    maybe(m.brake, "brake");
+    maybe(m.slow, "slow");
     const Json *loop = w.find("loop"), *level = w.find("level"), *sway = w.find("sway"), *fall = w.find("fall"), *on = w.find("on"), *with = w.find("with"), *path = w.find("path");
     if (m.loop.has_value() != (loop != nullptr) || (loop && *m.loop != loop->truth)) fail(at + " loop");
     if (m.level.has_value() != (level != nullptr) || (level && *m.level != level->truth)) fail(at + " level");

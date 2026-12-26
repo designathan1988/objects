@@ -418,7 +418,7 @@ struct MovingPlan {
   Block block;
   Moving made;  // all that is no number
   std::array<Reg, 3> axis{}, at{};
-  Reg open = 0, seconds = 0, start = kNone, span = kNone, width = kNone;
+  Reg open = 0, seconds = 0, start = kNone, span = kNone, width = kNone, hold = kNone, brake = kNone, slow = kNone;
   Cells path;
 };
 struct LightPlan {
@@ -1175,6 +1175,9 @@ class Planner {
       if (j.find("start")) m.start = c_.needed(j, "start");
       if (j.find("span")) m.span = c_.needed(j, "span");
       if (j.find("width")) m.width = c_.needed(j, "width");
+      if (j.find("hold")) m.hold = c_.needed(j, "hold");
+      if (j.find("brake")) m.brake = c_.needed(j, "brake");
+      if (j.find("slow")) m.slow = c_.needed(j, "slow");
       if (const Json* x = j.find("loop")) m.made.loop = truthy(x);
       if (const Json* x = j.find("sway")) m.made.sway = truthy(x);
       if (const Json* x = j.find("fall")) m.made.fall = truthy(x);
@@ -1591,6 +1594,9 @@ Fault Recipe::details(const Ask& ask, Details& out) const {
       q.start = maybe(m.start);
       q.span = maybe(m.span);
       q.width = maybe(m.width);
+      q.hold = maybe(m.hold);
+      q.brake = maybe(m.brake);
+      q.slow = maybe(m.slow);
       if (!begun || !m.path.still) path = t.cells(m.path, out.vecs_);
       q.path = path;
       if (!begun) {

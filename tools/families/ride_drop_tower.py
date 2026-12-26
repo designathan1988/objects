@@ -104,9 +104,9 @@ def tower():
     web = [[f"{s} * (tw / 2 - 0.04)", f"(ht - y0) * {q / 10}", 0] for q, s in enumerate([-1, 1] * 5 + [-1])]
     out += ringed(4, "k * 90", half, [rod(0.06, web, [0, "y0", 0], "metal", FAR),
         box(0.16, "ht - y0", 0.05, [0, "y0", 0.11], "rail", MID, hide="top bottom"), box(0.06, "ht - y0", 0.1, [0, "y0", 0.04], "metal", NEAR, hide="top bottom"),
-        box(0.27, "ht - y0 - 0.3", 0.04, [f"{side} * (tw / 2 - 0.13)", "y0 + 0.15", 0.125], "board", MID, count=2), box(0.24, "ht - y0 - 0.3", 0.04, [f"{side} * (tw / 2 - 0.13)", "y0 + 0.15", 0.125], ["bulb_rose", "bulb_warm"], FAR, count=2, pick="k", hide="back top bottom")])
+        box(0.27, "ht - y0 - 0.3", 0.04, [f"{side} * (tw / 2 - 0.13)", "y0 + 0.15", 0.125], "board", MID, count=2)])
     # bulbs in lengths of one section: red, amber, green, and again
-    out += ringed("8 * ns", "(k % 4) * 90", half, strip(0.24, "floor((sh - 0.12) / 0.12) * 0.12", ["(floor(k / 4) % 2 == 0 ? -1 : 1) * (tw / 2 - 0.13)", "y0 + 0.06 + sh * floor(k / 8)", 0.16], ["bulbs_red", "bulbs_warm", "bulbs_green"], MID, pick="floor(k / 8)"))
+    out += ringed("8 * ns", "(k % 4) * 90", half, strip(0.24, "floor((sh - 0.12) / 0.12) * 0.12", ["(floor(k / 4) % 2 == 0 ? -1 : 1) * (tw / 2 - 0.13)", "y0 + 0.06 + sh * floor(k / 8)", 0.16], ["bulbs_red", "bulbs_warm", "bulbs_green"], ALL, pick="floor(k / 8)"))
     out += ringed("4 * nf", "(k % 4) * 90", half, [box(0.018, "fh - 0.1", 0.17, [f"{side} * 0.13", "y0 + 0.5 + fh * floor(k / 4)", 0.17], "copper", MID, count=2), box(0.34, 0.05, 0.05, [0, "y0 + 0.7 + fh * floor(k / 4)", 0.07], "steel", NEAR)])
     # inside: a ladder and the ropes of the hoist
     rungs = [["-0.18" if q % 4 in (1, 2) else "0.18", f"sh * {q // 2 / 16}", 0] for q in range(33)]
@@ -167,18 +167,18 @@ def catch_car():
 def crown():
     """At the top: a gallery with its rail, FREE FALL on two sides and a star on the others, ribs of bulbs that close in a ball under a flag, floodlights."""
     out = [lathe([[0.4, -0.14], [1.66, -0.1], [1.7, 0.0], [1.7, 0.06], [0.3, 0.06]], [0, "ht", 0], "trim", MID), box("tw + 0.1", 0.9, "tw + 0.1", [0, "ht + 0.06", 0], "metal", FAR)]
-    out += ringed(12, "k * 30", "1.62", [bar(0.02, [[0, 0.05, 0], [0, 0.6, 0]], [0, 0, 0], "metal", NEAR), strip(0.6, 0.12, [0, -0.08, 0.085], ["bulbs_warm", "bulbs_red"], MID, pick="k")], y="ht")
-    out.append(rod(0.02, [[round(1.62 * si(q * 30), 4), 0.6, round(1.62 * co(q * 30), 4)] for q in range(13)], [0, "ht", 0], "metal", MID))
+    out += ringed(10, "k * 36", "1.62", [bar(0.02, [[0, 0.05, 0], [0, 0.6, 0]], [0, 0, 0], "metal", NEAR), strip(0.6, 0.12, [0, -0.08, 0.085], ["bulbs_warm", "bulbs_red"], MID, pick="k")], y="ht")
+    out += [lathe([[1.6, 0.58], [1.64, 0.58], [1.64, 0.62], [1.6, 0.62]], [0, "ht", 0], "metal", MID), prism(0.16, ngon(1.7, 8, 22.5), [0, "ht", 0], "trim", FAR, turn=[90, 0, 0])]
     # the name, on boards that lean out a little
-    lines = ringed(2, "k * 180", "1.24", [prism(0.08, [[-1.32, 0], [1.32, 0], [1.32, 2.12, 0, 0.16], [-1.32, 2.12]], [0, 0.35, 0], "letters", ALL), prism(0.05, [[-1.4, -0.08], [1.4, -0.08], [1.4, 2.18, 0, 0.16], [-1.4, 2.18]], [0, 0.35, -0.05], "trim", MID), strip(2.52, 0.12, [0, 0.38, 0.055], "bulbs_red", MID), *lamps("FREE", 1.56, 0.065, "seat"), *lamps("FALL", 0.58, 0.065, "seat")], y="ht")
+    lines = ringed(2, "k * 180", "1.24", [prism(0.08, [[-1.32, 0], [1.32, 0], [1.32, 2.12, 0, 0.16], [-1.32, 2.12]], [0, 0.35, 0], "letters", ALL), prism(0.05, [[-1.4, -0.08], [1.4, -0.08], [1.4, 2.18, 0, 0.16], [-1.4, 2.18]], [0, 0.35, -0.05], "trim", MID), strip(2.52, 0.12, [0, 0.38, 0.055], "bulbs_red", MID), box(0.44, 0.76, 0.03, ["(j % 4 - 1.5) * 0.59", "j < 4 ? 1.58 : 0.6", 0.06], "enamel_cream", FAR, count=8, hide="back top bottom"), *lamps("FREE", 1.56, 0.065, "seat"), *lamps("FALL", 0.58, 0.065, "seat")], y="ht")
     star = [[round((0.62 if q % 2 == 0 else 0.26) * co(90 + q * 36), 4), round((0.62 if q % 2 == 0 else 0.26) * si(90 + q * 36), 4)] for q in range(10)]
     out += lines + ringed(2, "k * 180 + 90", "1.24", [prism(0.08, [[-1.2, 0], [1.2, 0], [1.2, 2.12], [-1.2, 2.12]], [0, 0.35, 0], "letters", ALL), prism(0.05, star, [0, 1.4, 0.06], "trim", MID), prism(0.03, [[round(a * 0.6, 4), round(b * 0.6, 4)] for a, b in star], [0, 1.4, 0.095], "seat", NEAR), strip(2.28, 0.12, [0, 0.39, 0.055], "bulbs_red", MID), strip(2.28, 0.12, [0, 2.31, 0.055], "bulbs_red", MID)], y="ht")
     out.append(box(2.4, 0.06, 2.4, [0, "ht + 2.48", 0], "metal", MID))
     # ribs: from the boards out, up and in again
     rib = [(0.55 + 0.95 * si(12 + q * 18) ** 0.9 - 0.42 * (q / 9) ** 3, 2.54 + 2.0 * (1 - co(q * 20)) / 2) for q in range(10)]
     line = [[0, round(b, 4), round(a, 4)] for a, b in rib]
-    out += ringed(8, "k * 45 + 22.5", "0", [along(line, [0, -0.3, 1], 0.09, "metal", ALL), along([[x, round(b_ + 0.012 * si(q * 20 - 90), 4), round(z + 0.012, 4)] for q, (x, b_, z) in enumerate(line)], [0, -0.3, 1], 0.06, ["bulbs_red", "bulbs_warm"], MID, True, pick="k")], y="ht")
-    out += [lathe([[0, 0], [0.62, 0.02], [0.62, 0.1], [0.3, 0.2], [0.1, 0.36], [0, 0.38]], [0, "ht + 4.5", 0], "trim", NEAR), cyl(0.03, "h - ht - 4.8", [0, "ht + 4.8", 0], "galvanised", MID), ball(0.09, [0, "h - 0.09", 0], "neon_pink", NEAR, when="lit"), ball(0.09, [0, "h - 0.09", 0], "trim", NEAR, when="!lit"), prism(0.012, [[0.03, 0], [0.5, 0.05], [1.0, 0.02], [1.0, 0.42], [0.5, 0.45], [0.03, 0.4]], [0, "h - 0.62", 0], "seat", MID)]
+    out += ringed(8, "k * 45 + 22.5", "0", [along(line, [0, -0.3, 1], 0.09, "metal", MID), along(line[::3], [0, -0.3, 1], 0.09, "bulb_rose", FAR), along([[x, round(b_ + 0.012 * si(q * 20 - 90), 4), round(z + 0.012, 4)] for q, (x, b_, z) in enumerate(line)], [0, -0.3, 1], 0.06, ["bulbs_red", "bulbs_warm"], MID, True, pick="k")], y="ht")
+    out += [lathe([[0, 0], [0.62, 0.02], [0.62, 0.1], [0.3, 0.2], [0.1, 0.36], [0, 0.38]], [0, "ht + 4.5", 0], "trim", NEAR), cyl(0.03, "h - ht - 4.5", [0, "ht + 4.5", 0], "galvanised", ALL), ball(0.09, [0, "h - 0.09", 0], "neon_pink", NEAR, when="lit"), ball(0.09, [0, "h - 0.09", 0], "trim", NEAR, when="!lit"), prism(0.012, [[0.03, 0], [0.5, 0.05], [1.0, 0.02], [1.0, 0.42], [0.5, 0.45], [0.03, 0.4]], [0, "h - 0.62", 0], "seat", ALL)]
     out += ringed(4, "k * 90 + 45", "1.42", [box(0.34, 0.26, 0.16, [0, 0.62, 0.08], "graphite", NEAR, turn=[28, 0, 0]), box(0.28, 0.2, 0.012, [0, 0.62, 0.17], "bulb_warm", NEAR, turn=[28, 0, 0], when="lit"), box(0.06, 0.5, 0.06, [0, 0.1, 0], "metal", NEAR)], y="ht")
     return out
 

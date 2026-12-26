@@ -3,6 +3,7 @@
  "viking_ship": {"swing": 0.25, "tyre": 0.25},
  "chair_swing": {"spin": 0.1, "fly": 1},
  "mexican_hat": {"spin": 0.1, "table": 0.05, "lean": 0.8, "barrel": 0.8, "stage": 0.8, "rod": 0.8},
+ "round_up": {"spin": 0.1, "lean": 0.9, "barrel": 0.9, "stage": 0.9, "rod": 0.9, "wing0": 1, "wing1": 1},
  "kamikaze": {"run": 0.2, "beat1": 0.2, "beat2": 0.8, "beat3": 0.6},
  "roller_coaster_track": {"train": 0.5},
  "evolution": {"boom": 0.28, "ease": 0.28, "wheel": 0.8},

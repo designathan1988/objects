@@ -107,35 +107,83 @@ func swing(part: StringName, share: float) -> void:
 	for m: ObjectRecipe.Moving in model.details.moving:
 		if String(m.with) == whose and String(m.id) != whose and not along.has(m.id):
 			along.append(m.id)
-	for id: StringName in along:
-		swing(id, share)
 	for m: ObjectRecipe.Moving in model.details.moving:
 		if String(m.id) != whose:
 			continue
-		if _running.has(part):
-			_running[part].kill()
 		if not is_inside_tree(): # nobody is there to see it move
 			open(part, share)
-			return
-		var from: float = _shares.get(part, 0.0)
-		var tween: Tween = create_tween()
-		_running[part] = tween
-		if m.loop and share > 0.0:
-			var at_speed: float = from + SOFT * 0.5 / m.seconds
-			var _start: MethodTweener = tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN).tween_method(func(x: float) -> void: open(part, fposmod(x, 1.0)), from, at_speed, SOFT)
-			var _then: CallbackTweener = tween.tween_callback(_run_on.bind(part, at_speed, m.seconds))
-		elif m.loop: # it runs down to where it began, and never hangs in the air
-			var _rest: MethodTweener = tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT).tween_method(func(x: float) -> void: open(part, x), from, 1.0, clampf((1.0 - from) * m.seconds, 0.5, 4.0))
-			var _done: CallbackTweener = tween.tween_callback(open.bind(part, 0.0))
+			for id: StringName in along:
+				open(id, share)
+		elif m.loop:
+			_set_going(m, along, share > 0.0)
 		else:
-			var _run: MethodTweener = tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT).tween_method(func(x: float) -> void: open(part, x), from, share, maxf(m.seconds * absf(share - from), 0.01))
+			var from: float = _shares.get(part, 0.0)
+			_glide(part, from, share, maxf(m.seconds * absf(share - from), 0.01), 0.0)
 		return
+
+
+## A ride with everything that runs along with it is set going, or runs down and comes to rest: what opened first closes last.
+func _set_going(lead: ObjectRecipe.Moving, along: Array[StringName], going: bool) -> void:
+	var all: Array[ObjectRecipe.Moving] = [lead]
+	for m: ObjectRecipe.Moving in model.details.moving:
+		if along.has(m.id):
+			along.erase(m.id)
+			all.append(m)
+	var least: float = 4.0
+	for m: ObjectRecipe.Moving in all:
+		if not m.loop:
+			least = maxf(least, m.seconds)
+	var long: float = 0.0
+	for m: ObjectRecipe.Moving in all:
+		if m.loop:
+			var from: float = _shares.get(m.id, 0.0)
+			long = maxf(long, 2.0 * m.seconds * (_rest_after(m, from, least * 0.5 / m.seconds) - from))
+	long = maxf(least, minf(20.0 if lead.kind == &"track" else 12.0, long)) # seconds until all is still, so that nothing goes faster than it ran
+	for m: ObjectRecipe.Moving in all:
+		var from: float = _shares.get(m.id, 0.0)
+		if not m.loop:
+			_glide(m.id, from, 1.0 if going else 0.0, m.seconds, 0.0 if going else long - m.seconds)
+			continue
+		var tween: Tween = _fresh(m.id)
+		if going:
+			var at_speed: float = from + SOFT * 0.5 / m.seconds
+			var _start: MethodTweener = tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN).tween_method(func(x: float) -> void: open(m.id, fposmod(x, 1.0)), from, at_speed, SOFT)
+			var _then: CallbackTweener = tween.tween_callback(_run_on.bind(m.id, at_speed, m.seconds))
+		else:
+			var _rest: MethodTweener = tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT).tween_method(func(x: float) -> void: open(m.id, fposmod(x, 1.0)), from, _rest_after(m, from, least * 0.5 / m.seconds), long)
+			var _done: CallbackTweener = tween.tween_callback(open.bind(m.id, 0.0))
+
+
+## The next share at which a loop is at rest, at least `least` further on: a swing hangs down twice a round, what turns over many times is back
+## at every whole turn.
+static func _rest_after(m: ObjectRecipe.Moving, from: float, least: float) -> float:
+	var turns: float = absf(m.open) / 360.0
+	var step: float = 1.0
+	if m.sway:
+		step = 0.5
+	elif m.kind == &"hinge" and turns >= 2.0 and is_equal_approx(turns, roundf(turns)):
+		step = 1.0 / turns
+	return ceilf((from + least) / step - 0.000001) * step
+
+
+func _fresh(part: StringName) -> Tween:
+	if _running.has(part):
+		_running[part].kill()
+	var tween: Tween = create_tween()
+	_running[part] = tween
+	return tween
+
+
+func _glide(part: StringName, from: float, to: float, seconds: float, wait: float) -> void:
+	var tween: Tween = _fresh(part)
+	if wait > 0.0:
+		var _wait: IntervalTweener = tween.tween_interval(wait)
+	var _run: MethodTweener = tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT).tween_method(func(x: float) -> void: open(part, x), from, to, seconds)
 
 
 ## What runs in a loop goes on at its full speed.
 func _run_on(part: StringName, from: float, seconds: float) -> void:
-	var tween: Tween = create_tween()
-	_running[part] = tween
+	var tween: Tween = _fresh(part)
 	var _run: MethodTweener = tween.set_loops().tween_method(func(x: float) -> void: open(part, fposmod(x, 1.0)), from, from + 1.0, seconds)
 
 
@@ -290,7 +338,7 @@ func _moved(m: ObjectRecipe.Moving, all: Array[ObjectRecipe.Moving]) -> Transfor
 			out.origin = axis * (m.open * share)
 		&"track":
 			var way: _Way = _route(m)
-			var s: float = m.start + (way.fallen(share) if m.fall else m.open * share)
+			var s: float = m.start + (way.fallen(share, m) if m.fall else m.open * share)
 			if m.level: # carried along, always upright: the steps of an escalator
 				out.origin = way.point(s) - way.point(m.start)
 			else: # both ends of a panel stay on the rail
@@ -325,8 +373,6 @@ func _moved(m: ObjectRecipe.Moving, all: Array[ObjectRecipe.Moving]) -> Transfor
 ## A path as a thing that moves along it needs it: how far each corner is, how the thing is turned on each stretch (turned from one to the next
 ## as little as can be, so that a train goes over in a loop and comes home the right way up), and when it is where, if it falls.
 class _Way extends RefCounted:
-	const SLOW: float = 2.2 # metres a second, up the hill with the chain
-	const BRAKE: float = 7.0 # metres a second, lost every second before it is home
 	const STEPS: int = 240
 	var at: PackedVector3Array
 	var far: PackedFloat64Array = [0.0]
@@ -334,6 +380,8 @@ class _Way extends RefCounted:
 	var turns: Array[Quaternion] = []
 	var is_round: bool
 	var _times: PackedFloat64Array
+	var _top: float = 0.0 # how far the highest point is
+	var _top_time: float = 0.0
 
 	func _init(path: Array[PackedFloat64Array]) -> void:
 		var q: Quaternion = Quaternion.IDENTITY
@@ -367,9 +415,9 @@ class _Way extends RefCounted:
 		var k: int = stretch(s)
 		return at[k] + headings[k] * (s - far[k])
 
-	## How far a train is after a share of its round: slow up to the highest point, then as fast as the drop makes it, and braked
-	## before it is home.
-	func fallen(share: float) -> float:
+	## How far a train is after a share of its round: slowly up to the highest point, `hold` seconds of rest there, then as fast as
+	## the drop makes it, and braked before it is home.
+	func fallen(share: float, m: ObjectRecipe.Moving) -> float:
 		if _times.is_empty():
 			var top: float = -INF
 			var high: int = 0
@@ -381,14 +429,22 @@ class _Way extends RefCounted:
 			var _more: bool = _times.append(0.0)
 			for k: int in STEPS:
 				var s: float = (k + 0.5) / STEPS * far[-1]
-				t += 1.0 / (SLOW if s < far[high] else minf(sqrt(SLOW * SLOW + 2.0 * 9.8 * maxf(0.0, top - point(s).y)), sqrt(SLOW * SLOW + 2.0 * BRAKE * (far[-1] - s))))
+				t += far[-1] / STEPS / (m.slow if s < far[high] else minf(sqrt(m.slow * m.slow + 2.0 * 9.8 * maxf(0.0, top - point(s).y)), sqrt(m.slow * m.slow + 2.0 * m.brake * (far[-1] - s))))
 				_more = _times.append(t)
-			for k: int in _times.size():
-				_times[k] /= t
+			_top = far[high]
+			var step: float = _top / far[-1] * STEPS
+			var n: int = mini(STEPS - 1, floori(step))
+			_top_time = _times[n] + (_times[n + 1] - _times[n]) * (step - n)
+		var now: float = share * (_times[STEPS] + m.hold)
+		if now < _top_time:
+			return _found(now)
+		return _top if now < _top_time + m.hold else _found(now - m.hold)
+
+	func _found(t: float) -> float:
 		var n: int = 0
-		while n < STEPS - 1 and _times[n + 1] < share:
+		while n < STEPS - 1 and _times[n + 1] < t:
 			n += 1
-		return (n + (share - _times[n]) / (_times[n + 1] - _times[n])) / STEPS * far[-1]
+		return (n + (t - _times[n]) / (_times[n + 1] - _times[n])) / STEPS * far[-1]
 
 	func _about(distance: float) -> float:
 		return fposmod(distance, far[-1]) if is_round else distance

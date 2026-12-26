@@ -76,10 +76,12 @@ const stretch = (w, s) => { let k = 0; while (k < w.dir.length - 1 && s > w.far[
 const about = (w, s) => w.round ? ((s % w.whole) + w.whole) % w.whole : s;
 /** The point of a path at a distance from its start: past an open end it stays there, before it the first straight goes on, a ring goes round. */
 function along(w, s) { s = about(w, s); if (s >= w.whole) return w.at.at(-1).clone(); const k = s < 0 ? 0 : stretch(w, s); return w.at[k].clone().addScaledVector(w.dir[k], s - w.far[k]) }
-/** How far a train is after a share of its round: slow up to the highest point, then as fast as the drop makes it, and braked before it is home. */
-function fallen(w, share) {
-  if (!w.times) { const n = 240, top = Math.max(...w.at.map(q => q.y)), high = w.at.findIndex(q => q.y > top - 1e-6), slow = 2.2, t = [0]; for (let k = 0; k < n; k++) { const s = (k + 0.5) / n * w.whole, y = along(w, s).y; t.push(t[k] + 1 / (s < w.far[high] ? slow : Math.min(Math.sqrt(slow * slow + 2 * 9.8 * Math.max(0, top - y)), Math.sqrt(slow * slow + 2 * 7 * (w.whole - s))))) } w.times = t.map(v => v / t[n]) }
-  const n = w.times.length - 1; let k = 0; while (k < n - 1 && w.times[k + 1] < share) k++; return (k + (share - w.times[k]) / (w.times[k + 1] - w.times[k])) / n * w.whole;
+/** How far a train is after a share of its round: slowly up to the highest point, `hold` seconds of rest there, then as fast as the drop makes
+ *  it, and braked before it is home. */
+function fallen(w, share, { hold = 0, brake = 7, slow = 2.2 } = {}) {
+  const n = 240, find = t => { let k = 0; while (k < n - 1 && w.times[k + 1] < t) k++; return (k + (t - w.times[k]) / (w.times[k + 1] - w.times[k])) / n * w.whole };
+  if (!w.times) { const top = Math.max(...w.at.map(q => q.y)), high = w.at.findIndex(q => q.y > top - 1e-6), t = [0]; for (let k = 0; k < n; k++) { const s = (k + 0.5) / n * w.whole, y = along(w, s).y; t.push(t[k] + w.whole / n / (s < w.far[high] ? slow : Math.min(Math.sqrt(slow * slow + 2 * 9.8 * Math.max(0, top - y)), Math.sqrt(slow * slow + 2 * brake * (w.whole - s))))) } w.times = t; const at = w.far[high] / w.whole * n, k = Math.min(n - 1, Math.floor(at)); w.top = { far: w.far[high], time: t[k] + (t[k + 1] - t[k]) * (at - k) } }
+  const t = share * (w.times[n] + hold); return t < w.top.time ? find(t) : t < w.top.time + hold ? w.top.far : find(t - hold);
 }
 
 export class ObjectView {
@@ -105,7 +107,7 @@ export class ObjectView {
   /** Where a moving thing is now: { q, p, seen }. What rides on another one (`on`) goes with it. */
   placed(m, all = this.model.details.moving) {
     const lead = m.with && !m.loop && all.find(x => x.id === m.with && !x.loop), told = lead ? this.shares[`${lead.id}:${m.index}`] ?? this.shares[lead.id] ?? 0 : this.shares[`${m.id}:${m.index}`] ?? this.shares[m.id] ?? 0, share = m.sway ? Math.sin(2 * Math.PI * told) : told, axis = new THREE.Vector3(...m.axis), q = new THREE.Quaternion(), p = new THREE.Vector3(); let seen = true;
-    if (m.kind === 'track') { const w = way(m.path), gone = m.fall ? fallen(w, share) : m.open * share, s = m.start + gone;
+    if (m.kind === 'track') { const w = way(m.path), gone = m.fall ? fallen(w, share, m) : m.open * share, s = m.start + gone;
       if (m.level) p.copy(along(w, s)).sub(along(w, m.start)); // carried along, always upright: the steps of an escalator
       else { // both ends of a panel stay on the rail
         const half = m.span / 2, was = along(w, m.start - half), from = along(w, m.start + half).sub(was).normalize(), a = along(w, s - half), to = along(w, s + half).sub(a), size = to.length(), k0 = stretch(w, about(w, m.start)), k = stretch(w, about(w, s));

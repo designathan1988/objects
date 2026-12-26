@@ -103,6 +103,9 @@ class Moving extends RefCounted:
 	var sway: bool
 	## A train on its circuit: slow up to the highest point, then as fast as the drop makes it.
 	var fall: bool
+	var hold: float = 0.0 # seconds of rest at the highest point
+	var brake: float = 7.0 # metres a second, lost every second before it is home
+	var slow: float = 2.2 # metres a second, on the way up
 	## Carried along its path always upright.
 	var level: bool
 	## The moving thing it rides on.
@@ -751,6 +754,9 @@ static func _moving(m: Dictionary, i: int, n: int, ask: _Ask) -> Moving:
 	x.start = ask.one(m.get("start", 0.0))
 	x.span = ask.one(m.get("span", 0.0))
 	x.width = ask.one(m.get("width", 0.0))
+	x.hold = ask.one(m.get("hold", x.hold))
+	x.brake = ask.one(m.get("brake", x.brake))
+	x.slow = ask.one(m.get("slow", x.slow))
 	x.loop = _yes(m, "loop")
 	x.level = _yes(m, "level")
 	x.sway = _yes(m, "sway")

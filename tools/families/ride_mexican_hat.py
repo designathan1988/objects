@@ -242,9 +242,9 @@ machine = [
 ]
 
 
-RAMS = [dict(id="barrel", **{"with": "lean"}, name=two("Pistões", "Rams"), kind="hinge", axis=[0, 0, 1], at=[hx(AX), round(AY, 4), 0], open="lean / 2", seconds=7, on="table"),
-        dict(id="stage", **{"with": "lean"}, name=two("Pistões, meio", "Rams, middle stage"), kind="slide", axis=[co(way), si(way), 0], open=f"{RAM} * (sin({(UP - LOW) / 2} + lean / 2) - sin({(UP - LOW) / 2}))", seconds=7, on="barrel"),
-        dict(id="rod", **{"with": "lean"}, name=two("Hastes", "Rods"), kind="hinge", axis=[0, 0, 1], at=[hx(BX), round(BY, 4), 0], open="0 - lean / 2", seconds=7, on="lean")]
+RAMS = [dict(id="barrel", **{"with": "spin"}, name=two("Pistões", "Rams"), kind="hinge", axis=[0, 0, 1], at=[hx(AX), round(AY, 4), 0], open="lean / 2", seconds=7, on="table"),
+        dict(id="stage", **{"with": "spin"}, name=two("Pistões, meio", "Rams, middle stage"), kind="slide", axis=[co(way), si(way), 0], open=f"{RAM} * (sin({(UP - LOW) / 2} + lean / 2) - sin({(UP - LOW) / 2}))", seconds=7, on="barrel"),
+        dict(id="rod", **{"with": "spin"}, name=two("Hastes", "Rods"), kind="hinge", axis=[0, 0, 1], at=[hx(BX), round(BY, 4), 0], open="0 - lean / 2", seconds=7, on="lean")]
 
 # ------------------------------------------------------------------ the deck
 skirt = lambda lv, many: lathe([["rd + 0.012", 0.03], ["rd + 0.012", DK - 0.15]], [0, 0, 0], BODY, lv, count=many, pick="i", sweep=f"360 / ({many})", turn=[0, f"i * 360 / ({many}) - 90", 0])
@@ -353,7 +353,7 @@ ride = recipe("mexican_hat", "Mexican hat", "Market sizes: Trabant-type ride (Me
          nc="2 * round(pi * rm / 1.33)", na="nc / 2", nd="clamp(round(2 * pi * rc * 0.72 / 0.88), 6, 10)", dw_="0.23 * rc / 1.55", bl=f"clamp(rr - ({YH} + {round(YS - 0.03 - YH, 3)} * cos(lean) - 0.23) / sin(lean), rr * 0.62, rr - 0.7)",
          gin="atan2(1.25, sqrt(rf * rf - 1.5625))", gout="atan2(0.65, sqrt(rf * rf - 0.4225))", nb="round(2 * pi * rd / 2.4)", n1="round(pi * rf * (270 - gout - gin) / 180 / 2.1)", n2="round(pi * rf * (90 - gout - gin) / 180 / 2.1)", m1="round(n1 / 2)", m2="2", rl=f"min({DK} * 12, w / 2 - 0.85)", hx_="w / 2 - 1.75"),
     over=0.14, loose=True, clear=dict(front=2),
-    moving=[dict(id="spin", name=two("Girar", "Turn"), kind="hinge", axis=[0, 1, 0], at=[0, 0, 0], open=360, seconds=4, loop=True, on="lean"), dict(id="lean", name=two("Inclinar", "Lean"), say=dict(pt=["Inclinar", "Baixar"], en=["Tilt", "Lower"]), kind="hinge", axis=[0, 0, 1], at=["0 - bl", YH, 0], open="lean", seconds=7, on="table"), *RAMS,
+    moving=[dict(id="spin", name=two("Girar", "Turn"), kind="hinge", axis=[0, 1, 0], at=[0, 0, 0], open=360, seconds=4, loop=True, on="lean"), dict(id="lean", **{"with": "spin"}, name=two("Inclinar", "Lean"), kind="hinge", axis=[0, 0, 1], at=["0 - bl", YH, 0], open="lean", seconds=7, on="table"), *RAMS,
             dict(id="table", **{"with": "spin"}, name=two("Base girando", "Turntable"), kind="hinge", axis=[0, 1, 0], at=[0, 0, 0], open=-360, seconds=8, loop=True),
             dict(id="bar", name=two("Travas", "Lap bars"), say=dict(pt=["Levantar", "Baixar"], en=["Raise", "Lower"]), kind="hinge", each="nc", axis=["sin(i * 360 / nc)", 0, "cos(i * 360 / nc)"], at=["rm * sin(i * 360 / nc)", YF + 0.62, "rm * cos(i * 360 / nc)"], open=62, seconds=1.5, on="spin"),
             *[dict(id=f"gate{q}", name=two(*name), kind="hinge", axis=[0, 1, 0], at=[x, 0, z], open=o, seconds=1.2) for q, (x, z, _, _, o, name) in enumerate(GATES)]],

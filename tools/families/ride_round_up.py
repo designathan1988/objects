@@ -124,10 +124,10 @@ machine = [
 ]
 spread = f"{(HIGH - LOW) / 2}"
 MOVES = [dict(id="spin", name=two("Girar", "Turn"), kind="hinge", axis=[0, 1, 0], at=[0, 0, 0], open=360, seconds=4, loop=True, on="lean"),
-         dict(id="lean", name=two("Levantar", "Lift"), say=dict(pt=["Levantar", "Baixar"], en=["Lift", "Lower"]), kind="hinge", axis=[1, 0, 0], at=[0, YH, "bl"], open="lean", seconds=9),
-         dict(id="barrel", **{"with": "lean"}, name=two("Pistões", "Rams"), kind="hinge", axis=[1, 0, 0], at=[0, round(AY, 4), hz(AU)], open="lean / 2", seconds=9),
-         dict(id="stage", **{"with": "lean"}, name=two("Pistões, meio", "Rams, middle stage"), kind="slide", axis=[0, si(way), -co(way)], open=f"{RAM} * (sin({spread} + lean / 2) - sin({spread}))", seconds=9, on="barrel"),
-         dict(id="rod", **{"with": "lean"}, name=two("Hastes", "Rods"), kind="hinge", axis=[1, 0, 0], at=[0, round(BY, 4), hz(BU)], open="0 - lean / 2", seconds=9, on="lean"),
+         dict(id="lean", **{"with": "spin"}, name=two("Levantar", "Lift"), kind="hinge", axis=[1, 0, 0], at=[0, YH, "bl"], open="lean", seconds=9),
+         dict(id="barrel", **{"with": "spin"}, name=two("Pistões", "Rams"), kind="hinge", axis=[1, 0, 0], at=[0, round(AY, 4), hz(AU)], open="lean / 2", seconds=9),
+         dict(id="stage", **{"with": "spin"}, name=two("Pistões, meio", "Rams, middle stage"), kind="slide", axis=[0, si(way), -co(way)], open=f"{RAM} * (sin({spread} + lean / 2) - sin({spread}))", seconds=9, on="barrel"),
+         dict(id="rod", **{"with": "spin"}, name=two("Hastes", "Rods"), kind="hinge", axis=[1, 0, 0], at=[0, round(BY, 4), hz(BU)], open="0 - lean / 2", seconds=9, on="lean"),
          *[dict(id=f"wing{q}", **{"with": "spin"}, name=two("Portinhola da gaiola", "Gate of the cage"), kind="hinge", axis=[0, 1, 0], at=[f"0 - {ZH}", 0, f"{'0 - ' if q == 0 else ''}{XH}"], open=o, seconds=2, on="spin") for q, o in enumerate((-96, 96))]]
 
 # ------------------------------------------------------------------ the trailer under it
@@ -257,7 +257,7 @@ kiosk = at_("kx", 0, "kx", kiosk) + sides8 + at_("kx", KF, "kx", [
 ] + ring(16, "(k + 0.5) * 22.5 + 90", KR + 0.275, KF + KT, [prism(0.012, [[-0.253, 0], [-0.19, -0.12], [0, -0.18], [0.19, -0.12], [0.253, 0]], [0, 0.005, -0.02], ["pa", "pb"], NEAR, pick="k")], mid=("kx", "kx")) + lamps(ring(8, "k * 45", flat8, KF, [box(0.60, 0.12, 0.03, [0, KT - 0.19, 0.025], "bulbs_warm", MID, hide="back left right")], mid=("kx", "kx")))
 
 spot = f"{group_at.replace('k', 'floor(i / 3)')} + da * (i % 3 - 1)"
-ride = recipe("round_up", "Round up", "Medidas de mercado: brinquedo tipo Round-Up (Meteor, Zero Gravity) com 30 a 42 pessoas em pé, transportado em um reboque. Pelas fotografias: gaiola de 9 a 10 m por 2,1 m de altura, lugares de 75 a 85 cm, piso da roda de 1,8 a 2 m do chão; inclinação de 50 a 70 graus conforme o modelo, 14 a 18 voltas por minuto", ["w", "h", "w"],
+ride = recipe("round_up", "Round up", "Market sizes: Round-Up type ride (Meteor, Zero Gravity) for 30 to 42 people standing, carried on one trailer. From photographs: cage of 9 to 10 m by 2.1 m high, places of 75 to 85 cm, wheel floor 1.8 to 2 m over the ground; 50 to 70 degrees according to the model, 14 to 18 turns per minute", ["w", "h", "w"],
     [length("w", "Largura com a grade", "Width with the fence", 14.5, 13, 15.5, "r"), length("h", "Altura da torre", "Height of the tower", 5.0, 4.75, 5.6, "y"), angle("lean", "Inclinação máxima", "Most it leans", 68, 40, 72),
      PAINT("pa", "Primeira cor (gaiola, letreiro)", "First colour (cage, sign)", "enamel_red"), PAINT("pb", "Segunda cor (gaiola)", "Second colour (cage)", "enamel_cream"), PAINT("pc", "Terceira cor (aro, reboque)", "Third colour (rim, trailer)", "enamel_blue"), PAINT("pd", "Quarta cor (coroa, guarda)", "Fourth colour (crown, guard)", "enamel_yellow"),
      stuff("seat", "Encostos", "Padding", "leather_black", "leather plastic fabric"), PAINT("metal", "Lança e raios", "Boom and spokes", "enamel_blue"), PAINT("bars", "Grade", "Fence", "galvanised"), switch("lit", "Luzes", "Lights", True)],
