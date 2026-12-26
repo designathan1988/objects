@@ -1,6 +1,6 @@
 """Draws the carved ornament of a theatre box as it is seen from in front, from the very bodies of tools/families/public_ornament.py and public_stage.py, into objects/textures for `card`, for the medium view:
 card_gilt_scroll.png (the right half of the running scroll), card_gilt_medal.png (the frame of the medallion, its field left open), card_gilt_lamp.png and card_gilt_flames.png (the bracket over a post, and its
-flames alone), card_gilt_lamp_half.png and card_gilt_flames_half.png (its right half, for the ends), card_gilt_post.png and card_gilt_post_half.png (what hangs down a post, its head and foot), card_gilt_star.png (the shell and leaves on the hanging of the royal box). Grey: the material
+flames alone), card_gilt_lamp_half.png and card_gilt_flames_half.png (its right half, for the ends), card_gilt_post.png and card_gilt_post_half.png (what hangs down a post, its head and foot), card_gilt_star.png and card_gilt_drop.png (the shell on the hanging of the royal box, the leaves down its pilasters). Grey: the material
 gives the colour. Each shape is a little fuller than the body, so that it holds when it is small. Usage: python3 tools/make_gilt_cards.py"""
 import math, os, sys
 import numpy as np
@@ -98,6 +98,7 @@ if __name__ == "__main__":
     draw("gilt_lamp_half", S.half_lamp(1), 0, *S.CARD_LAMP[1:])
     draw("gilt_flames_half", S.half_lamp(1), 0, *S.CARD_LAMP[1:], fuller=0.012, which=flame)
     draw("gilt_star", [{**q, "at": [0, 0, 0]} for q in O.flat_list(S.STAR)], *S.CARD_STAR)
+    draw("gilt_drop", S.DROP, *S.CARD_DROP)
     top = plain(S.HEAD)
     draw("gilt_post", S.post, *S.CARD_POST, 0.88, top, 0.007)
     draw("gilt_post_half", S.half_post(1), 0, S.CARD_POST[1], 0.88, top, 0.007)

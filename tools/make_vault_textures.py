@@ -2,6 +2,7 @@
 vault_courses   the web of a vault: small stones laid in courses, no two alike in length and tone. u runs along the courses (tile_m 1.6: twelve courses of 13 cm).
 vault_stones    a rib or an arch: stones one after another. u runs along the arch (tile_m 2.0: five stones of about 40 cm).
 vault_plaster   old lime plaster (tile_m 4.8): clouds, repairs, stains, hair cracks; darkest along v = 0, where a web laid with `fit` has its crease.
+vault_plaster_even  the same without the dark line, for vaults that have no crease.
 worn_stone      dressed stone worn by hands and damp (tile_m 2.4): so uneven in tone that no two stones cut from it are alike.
 board_marks     concrete with the marks of its boards (tile_m 2.4: 26 boards), which run along u.
 Neutral: mean 0.5 in linear light; seamless both ways."""
@@ -124,7 +125,7 @@ def cracks(rng, many, steps, metres, wide):
     return np.clip(out, 0, 1)
 
 
-def vault_plaster():
+def vault_plaster(name="vault_plaster", crease=True):
     rng, metres = np.random.default_rng(31), 4.8
     big, mid, fine, grit = layered(rng, 2, 0.5, 5), layered(rng, 6, 0.5, 5), layered(rng, 40, 0.6, 4), noise(rng, 330, 330)
     tone, warm = 1 + 0.24 * big + 0.1 * mid + 0.055 * fine + 0.03 * grit, 0.8 * layered(rng, 3, 0.45, 4) + 0.2 * mid
@@ -139,9 +140,9 @@ def vault_plaster():
     hair = cracks(rng, 4, 330, metres, 0.55)  # few, thin and dark; they are colour alone, so that no light catches on a rim
     tone = tone * (1 - 0.42 * hair)
     far = np.minimum(V, 1 - V) * metres * np.where(V < 0.5, 1, 4)  # metres from the crease
-    soot = np.exp(-far / np.clip(0.2 + 0.12 * layered(rng, 7), 0.04, 0.4))
+    soot = np.exp(-far / np.clip(0.2 + 0.12 * layered(rng, 7), 0.04, 0.4)) * crease
     tone, warm = tone * (1 - 0.5 * soot), warm - 0.4 * soot
-    write("vault_plaster", tinted(tone, warm), height, metres, 0.012, 1 - 0.2 * hair, 0.5 + 0.03 * fine)
+    write(name, tinted(tone, warm), height, metres, 0.012, 1 - 0.2 * hair, 0.5 + 0.03 * fine)
 
 
 def worn_stone():
@@ -171,6 +172,6 @@ def board_marks():
 
 
 if __name__ == "__main__":
-    every = dict(vault_courses=vault_courses, vault_stones=vault_stones, vault_plaster=vault_plaster, worn_stone=worn_stone, board_marks=board_marks)
+    every = dict(vault_courses=vault_courses, vault_stones=vault_stones, vault_plaster=vault_plaster, vault_plaster_even=lambda: vault_plaster("vault_plaster_even", False), worn_stone=worn_stone, board_marks=board_marks)
     for name in sys.argv[1:] or every:
         every[name]()

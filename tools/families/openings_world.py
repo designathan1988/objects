@@ -595,16 +595,16 @@ def rock_face():
     far_door, far_window = (0, 3, 6, 9, 11, 13, 15, 17, 20, 23, 26), (0, 3, 6, 9, 11, 13, 16, 19, 22, 24, 26)  # from afar: the corners stay, and where two nets meet both keep the same heights
     for lv, every, st in ((NEAR, 1, 2), ([1, 1], 1, 1), (FAR, 2, 1)):
         k = dict(levels=lv, steps=st)
-        # medium does without the row next to the last: so near the edge it would turn the light round there
-        thin = lambda rows: rows if st == 2 else [q for q in rows if q[1] != 0.94] if every == 1 else [rows[r] for r in (0, 3, 6, 8)]
+        # where two nets meet, medium does without the row next to the last: so near the seam it would leave a slit
+        thin = lambda rows, seam=False: rows if st == 2 or every == 1 and not seam else [q for q in rows if q[1] != 0.94] if every == 1 else [rows[r] for r in ((0, 3, 6, 8) if seam else (0, 3, 5, 7, 8))]
         inner_ = lambda rows: rows if every == 1 else rows[::2]
         cols = lambda q, few=far_door: q if every == 1 else [q[c] for c in few]
         for lime, m in ((1, "cliff_door"), (0, "rock_")):
             c = f"shut == 0 && {'lime' if lime else '!lime'}"
             out.append(net(cols(DOOR_NET("xm", True)), inner_(IN_(fz)), at_door, cliff, c, "limewash" if lime else m, at0="dx", laid=False, **{**k, "steps": 3 if st == 2 else 1}))
             for q, w_ in ((True, "lit_"), (False, "!lit_")):
-                out.append(net(cols(DOOR_NET("xm" if q else "-ox", q)), thin([IN_(fz)[4]] + OUT_), at_door, joined_ if q else cliff, f"{c} && {w_}", m, at0="dx", **k))
-            out.append(net(cols(window_net(), far_window), thin([IN_(wz)[4]] + OUT_), at_door, joined_, f"{c} && lit_", m, at0="dx", **k))
+                out.append(net(cols(DOOR_NET("xm" if q else "-ox", q)), thin([IN_(fz)[4]] + OUT_, q), at_door, joined_ if q else cliff, f"{c} && {w_}", m, at0="dx", **k))
+            out.append(net(cols(window_net(), far_window), thin([IN_(wz)[4]] + OUT_, True), at_door, joined_, f"{c} && lit_", m, at0="dx", **k))
         out.append(net(cols(window_net(), far_window), inner_(IN_(wz)), at_door, cliff, "shut == 0 && lit_", "rock_", at0="dx", laid=False, **k))
         for q, names, w_ in ((DOOR_NET("-ox", False), deep, "shut == 2"), (MOUTH_NET, at_mouth, "shut == 1")):
             out.append(net(cols(q), inner_(IN_(fz)), names, other, w_, "rock_", at0="0", laid=False, **k))
@@ -654,10 +654,10 @@ cave = recipe("door_cave", "Cave door", M + "cave houses: doors of 80 cm to 1.10
      # behind the rock: the wall that fills the cut, finished to the room
      Y_.band(-0.012, 0.11, 0.024, "bs_", "-wall / 2 - 0.008", "inner", MID, "bs_", 2, x="dx", when="shut != 1"), *[bitten(door_line(0.06, 2), "wall + 0.002", 0, "inner", MID, f"shut != 1 && {c}", h_) for c, h_ in (("lit_", [square("wx", "wy", "ws", "ws")]), ("!lit_", None))], *[bitten([[x if x == "0" else x, f"ms_ + {y}"] for x, y in V.line(0.05, 0, 2)], "wall + 0.002", 0, "inner", MID, "shut == 1")],
      # a wall of cut stone across a wide mouth
-     when_("shut == 1", [*[prism("wt", [[door_line(0.0)[0][0], 0], ["ma + 0.06", 0]] + [[x, f"ms_ + {y}"] for x, y in V.line(0.06, 0, 2)] + [["-ma - 0.06", 0], [door_line(0.0)[-1][0], 0]] + door_line(0.0)[::-1], [0, 0, "zs"], "stone", MID, holes=h_, when=c, joined=True) for c, h_ in (("lit_", [square("wx", "wy", "ws", "ws")]), ("!lit_", None))],
-         Y_.stones(0.0, 0.17, 0.05, "bs_", "zs + wt / 2 + 0.008", "limestone", NEAR, each=3, joint=0.008, x="dx", round=0.008), box(0.17, "bs_ / 5 - 0.008", 0.05, [f"dx + {side} * (dw / 2 + 0.085)", "bs_ * floor(i / 2) / 5 + 0.004", "zs + wt / 2 + 0.008"], "limestone", MID, count=10, round=0.008)]),
+     when_("shut == 1", [*[prism("wt", [[door_line(0.0)[0][0], 0], ["ma + 0.06", 0]] + [[x, f"ms_ + {y}"] for x, y in V.line(0.06, 0, 2)] + [["-ma - 0.06", 0], [door_line(0.0)[-1][0], 0]] + door_line(0.0)[::-1], [0, 0, "zs"], "stone", ALL, holes=h_, when=c, joined=True) for c, h_ in (("lit_", [square("wx", "wy", "ws", "ws")]), ("!lit_", None))],
+         Y_.band(0.0, 0.17, 0.05, "bs_", "zs + wt / 2 + 0.008", "limestone", FROM_MID, "0", 3, x="dx"), Y_.stones(0.0, 0.17, 0.05, "bs_", "zs + wt / 2 + 0.008", "limestone", NEAR, each=3, joint=0.008, x="dx", round=0.008), box(0.17, "bs_ / 5 - 0.008", 0.05, [f"dx + {side} * (dw / 2 + 0.085)", "bs_ * floor(i / 2) / 5 + 0.004", "zs + wt / 2 + 0.008"], "limestone", MID, count=10, round=0.008), box(0.17, "bs_", 0.05, [f"dx + {side} * (dw / 2 + 0.085)", 0, "zs + wt / 2 + 0.008"], "limestone", FAR, count=2, hide="top bottom back")]),
      # the window: a rounded niche, bars, shutters of dark glass
-     when_("lit_", [prism(0.06, niche(0.09), [0, 0, "zs + wt / 2 + 0.012"], "limestone", MID, holes=[niche(0.0)], round=0.01, when="shut == 1"), part("tube", "iron_black", NEAR, [0, "wy - ws", "zw_ - 0.14"], radius=0.0085, path=[["wx + (i - 2) * ws * 0.4", 0, 0], ["wx + (i - 2) * ws * 0.4 + 0.01 * (rand(i) - 0.5)", "ws * 1.96", 0]], count=5), *[box("2 * ws", 0.02, 0.01, ["wx", f"wy + {f} * ws", "zw_ - 0.14"], "iron_black", MID) for f in (-0.35, 0.35)],
+     when_("lit_", [prism(0.06, niche(0.09), [0, 0, "zs + wt / 2 + 0.012"], "limestone", ALL, holes=[niche(0.0)], round=0.01, when="shut == 1"), part("tube", "iron_black", NEAR, [0, "wy - ws", "zw_ - 0.14"], radius=0.0085, path=[["wx + (i - 2) * ws * 0.4", 0, 0], ["wx + (i - 2) * ws * 0.4 + 0.01 * (rand(i) - 0.5)", "ws * 1.96", 0]], count=5), *[box("2 * ws", 0.02, 0.01, ["wx", f"wy + {f} * ws", "zw_ - 0.14"], "iron_black", MID) for f in (-0.35, 0.35)],
          box(0.016, "2 * ws", 0.016, ["wx + (i - 2) * ws * 0.4", "wy - ws", "zw_ - 0.14"], "iron_black", [1, 1], count=5, hide="top bottom"), box("i < 3 ? 0.03 : 2 * ws", "i < 3 ? 2 * ws : 0.03", 0.02, ["wx + (i < 3 ? (i - 1) * ws * 0.5 : 0)", "i < 3 ? wy - ws : wy - 0.015", "zw_ - 0.14"], "iron_black", FAR, count=4),
          box("2 * ws", "2 * ws", 0.008, ["wx", "wy - ws", "-wall / 2 + 0.06"], "glass_smoke", ALL, hide="left right top bottom"), box("i < 2 ? 0.045 : 2 * ws + 0.09", "i < 2 ? 2 * ws : 0.045", 0.05, ["wx + (i < 2 ? (i == 0 ? -1 : 1) * (ws + 0.0225) : 0)", "i < 2 ? wy - ws : i == 2 ? wy - ws - 0.045 : wy + ws", "-wall / 2 - 0.005"], "leaf", MID, count=4), box(0.03, "2 * ws", 0.03, ["wx", "wy - ws", "-wall / 2 + 0.06"], "leaf", NEAR)]),
      # the door: planks on ledges, strap hinges, a latch
@@ -673,7 +673,7 @@ cave = recipe("door_cave", "Cave door", M + "cave houses: doors of 80 cm to 1.10
          part("tube", "tile_old", NEAR, ["dx + (c_ - nt_ / 2) * 0.17", "yp_ + 0.05 + 0.1 * (1 - r_)", "zr_ + 0.02 + 0.3 * r_"], points=[[f"-({x})", f"-({y})"] for x, y in half_pipe("0.092", "0.013")], path=[[0, 0, -0.17], [0, 0, 0.2]], let={"r_": "floor(i / (nt_ + 1))", "c_": "i % (nt_ + 1)"}, count="2 * nt_ + 2", turn=[17, 0, 0]), box("nt_ * 0.17 + 0.1", 0.05, 0.5, ["dx", "yp_ - 0.04", "zr_ + 0.12"], "tile_old", FROM_MID, turn=[17, 0, 0]),
          part("tube", "weathered", MID, ["dx + (i - 1.5) * (nt_ * 0.17 - 0.1) / 3", "yp_ - 0.09", "zr_"], radius="0.026 + 0.008 * rand(i)", path=[[0, 0.1, -0.3], [0, 0.01, 0.12], [0, -0.095, 0.5]], count=4, grain="z"), part("tube", "weathered", MID, ["dx", "yp_ - 0.13", "zr_ + 0.42"], radius=0.03, path=[["-nt_ * 0.085 - 0.06", 0, 0], [0, 0.015, 0], ["nt_ * 0.085 + 0.06", -0.01, 0]])]),
      # the stone that rolls before a low passage, and the channel it runs in
-     when_("shut == 2", [prism("rt", [[f"({x}) * (0.985 + 0.03 * rand({k}))", f"({y}) * (0.985 + 0.03 * rand({k}))"] for k, (x, y) in enumerate(circle("rr", 40))], ["dx", "rr + 0.02", "zc_"], "rock_", ALL, holes=[circle("rr * 0.13", 16)], round=0.03, moves="roll"), cyl("rr * 0.16", "rt * 0.6", ["dx", "rr + 0.02 - rt * 0.3", "zc_ - 0.02"], "rock_", NEAR, turn=[90, 0, 0], moves="roll"),
+     when_("shut == 2", [prism("rt", [[f"({x}) * (0.985 + 0.03 * rand({k}))", f"({y}) * (0.985 + 0.03 * rand({k}))"] for k, (x, y) in enumerate(circle("rr", 40))], ["dx", "rr + 0.02", "zc_"], "rock_", ALL, holes=[circle("rr * 0.13", 16)], round=0.03, moves="roll"), cyl("rr * 0.16", "rt * 0.6", ["dx", "rr + 0.02 - rt * 0.3", "zc_ - 0.02"], "rock_", ALL, turn=[90, 0, 0], moves="roll"),
          prism("rt + 0.34", [["-rr * 0.9", -0.02], ["dw * 1.05 + rr * 0.95", -0.02], ["dw * 1.05 + rr * 1.0", 0.24], ["dw * 1.05 + rr * 0.72", 0.1], ["dw * 1.05", 0.015], [0, 0.015], ["-rr * 0.5", 0.05], ["-rr * 0.98", 0.2]], ["dx", 0, "zc_ + 0.02"], "rock_", MID, round=0.03), prism(0.14, [["-rr * 0.95", -0.02], ["dw * 1.05 + rr * 0.95", -0.02], ["dw * 1.05 + rr * 0.8", 0.2], ["dw * 0.6", 0.15], ["-rr * 0.3", 0.17], ["-rr * 0.9", 0.24]], ["dx", 0, "zc_ + rt / 2 + 0.12"], "rock_", NEAR, round=0.045)])],
     CAVE,
     cut=dict(w="w", h="h"), clear=dict(front=1.2, back=1), over="1 + lip", loose=True,

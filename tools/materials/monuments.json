@@ -1,5 +1,10 @@
 {"materials": [
  ["ashlar_bodiam", "stone", "#a4957a", "monument_ashlar", 0.92, 0, "masonry", ["Pedra lavrada antiga", "Old squared stone"], {"tile_m": 3.6, "vary": 0.22, "normal": 1.3}],
+ ["castle_green", "stone", "#a09a80", "monument_castle", 0.94, 0, "masonry", ["Pedra de castelo com líquen", "Castle stone with lichen"], {"tile_m": 4.0, "vary": 0.4, "normal": 1.4}],
+ ["castle_ochre", "stone", "#b0956a", "monument_castle", 0.94, 0, "masonry", ["Pedra de castelo ocre", "Ochre castle stone"], {"tile_m": 4.0, "vary": 0.35, "normal": 1.4}],
+ ["castle_grey", "stone", "#8f8c86", "monument_castle", 0.94, 0, "masonry", ["Pedra de castelo cinza", "Grey castle stone"], {"tile_m": 4.0, "vary": 0.35, "normal": 1.4}],
+ ["dressed_green", "stone", "#a8a28b", "concrete", 0.92, 0, "stone", ["Cantaria com líquen", "Dressed stone with lichen"], {"tile_m": 1.3, "vary": 0.35, "normal": 1.8}],
+ ["dressed_grey", "stone", "#989590", "concrete", 0.92, 0, "stone", ["Cantaria cinza", "Grey dressed stone"], {"tile_m": 1.3, "vary": 0.3, "normal": 1.8}],
  ["ashlar_grey", "stone", "#8f8c84", "monument_ashlar", 0.92, 0, "masonry", ["Pedra lavrada cinza", "Grey squared stone"], {"tile_m": 3.6, "vary": 0.22, "normal": 1.3}],
  ["ashlar_gold", "stone", "#b89c72", "monument_ashlar", 0.92, 0, "masonry", ["Pedra lavrada dourada", "Golden squared stone"], {"tile_m": 3.6, "vary": 0.18, "normal": 1.3}],
  ["ashlar_lime", "stone", "#aca79d", "monument_ashlar", 0.94, 0, "masonry", ["Calcário lavrado cinza", "Grey squared limestone"], {"tile_m": 3.6, "vary": 0.45, "normal": 1.3}],

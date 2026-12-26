@@ -44,5 +44,23 @@
    "margin": 1.0,
    "samples": 12
   }
+ },
+ "vault_barrel": {
+  "values": {
+   "d": 20,
+   "lamp": true
+  },
+  "shot": {
+   "azimuth": 0,
+   "raise": -9,
+   "fov": 56,
+   "look": [
+    0,
+    3.7,
+    0
+   ],
+   "distance": 11.5,
+   "on": true
+  }
  }
 }

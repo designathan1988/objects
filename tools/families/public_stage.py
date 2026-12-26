@@ -8,7 +8,7 @@ Y_ = "(lift + rise * tt)"  # the floor of a storey
 HEAD = "(rise - 0.16)"  # from its floor to the soffit over it
 MIDONLY = [1, 1]
 # From the middle distance the carving is a picture of itself, drawn from these same bodies by tools/make_gilt_cards.py: what each card covers (left, right, foot, head), in metres
-CARD_SCROLL, CARD_MEDAL, CARD_LAMP, CARD_POST, CARD_STAR = (-0.02, 0.8, -0.25, 0.23), (-0.16, 0.16, -0.27, 0.25), (-0.24, 0.24, 0.0, 0.68), (-0.11, 0.11), (-0.34, 0.34, 0.2, 0.82)
+CARD_SCROLL, CARD_MEDAL, CARD_LAMP, CARD_POST, CARD_STAR, CARD_DROP = (-0.02, 0.8, -0.25, 0.23), (-0.16, 0.16, -0.27, 0.25), (-0.24, 0.24, 0.0, 0.68), (-0.11, 0.11), (-0.34, 0.34, 0.2, 0.82), (-0.15, 0.15, -1.98, 0.06)
 carved = lambda name, x0, x1, y, high, z, s=1, m="gilt": part("card", m, MIDONLY, [R4(s * (x0 + x1) / 2), y, z], size=[R4(x1 - x0), high], picture=name, turn=[0, 0 if s > 0 else 180, 0])  # `s` -1: seen from behind, the other way round
 FEW = "nn * ts_ + 3 * ry_ <= 8"  # a large house leaves out what is hardly seen: the second armchair, the last leaf of a post, the handle in the corridor
 sag_ = lambda x: f"({x}) * ({x}) / (2 * r0)"  # how far the curve has come forward, x from the middle of a flat piece
@@ -197,6 +197,7 @@ GATED = "(lift >= 2.7 && fw_ > 2.8)"
 BACK_Z = "(r0 - (r0 + d) * cos(0.85 * st))"
 WAY = f"({FZ} - {BACK_Z} - 0.04)"  # the passage under it, from front to back
 gate_wall = lambda z, half: prism(0.2, [[f"0 - {half}", 0], [half, 0], [half, "lift - 0.14"], [f"0 - {half}", "lift - 0.14"]], [0, "0 - lift", z], "front", ALL, holes=[[[-GATE, 0.004], [GATE, 0.004], [GATE, GH], [-GATE, GH]]])
+DROP = [leaf_knot(0, R4(-0.32 * q), 0.0, 0.32, R4(0.24 - 0.018 * q)) for q in range(6)]  # down each of its pilasters
 STAR = [scallop(0, 0.5, 0.42, 0.27, z=0.0, at=(0, 0, f"{FZ} + 0.06")), *[leaf(0, 0.52, a, 0.3, 0.11, c, at=(0, 0, f"{FZ} + 0.055")) for a, c in ((-8, 50), (188, -50), (-50, 40), (230, -40))]]  # on the hanging of the royal box
 gate_leaf = lambda s: [box(GATE - 0.004, GH - 0.02, 0.05, [f"{s} * {GATE / 2}", "0.01 - lift", f"{FZ} - 0.16"], "leaf_paint", ALL), rod(0.012, [[0, 0, 0], [0, 0, 0.05], [0, 0.3, 0.05], [0, 0.3, 0]], "gilt", at=(f"{s} * 0.09", "0.9 - lift", f"{FZ} - 0.135"), lv=NEAR),
                        *[box(R4(GATE - 0.24 - less), R4(high - less), 0.014, [f"{s} * {GATE / 2}", f"{R4(y + less / 2)} - lift", f"{FZ} - {z}"], m, NEAR, hide="back") for y, high in ((0.2, 0.55), (0.9, 1.15)) for less, z, m in ((0, 0.128, "front"), (0.12, 0.116, "leaf_paint"))]]
@@ -218,9 +219,9 @@ royal = [on(f"!({GATED})", base(KING)), on(GATED, gate), room(KING, "wb2", "rdoo
              *[q for s in (1, -1) for q in (box(0.34, f"{TOP2} + 0.14", 0.2, [f"{s} * {KX}", -0.14, f"{FZ} - 0.02"], "front", ALL, hide="top bottom"), box(0.42, 0.14, 0.28, [f"{s} * {KX}", 0.8, f"{FZ} - 0.02"], "gilt", MID), box(0.44, 0.2, 0.3, [f"{s} * {KX}", f"{TOP2} - 0.2", f"{FZ} - 0.02"], "gilt", [1, 2], hide="top"),
                                                skin([[f"{s} * {KX}", f"{TOP2} - {R4(0.26 * (1 - a))}", f"{FZ} - 0.02"] for a in (0, 0.12, 0.2, 0.6, 0.82, 0.84, 1)], [[R4(0.175 * a), R4(0.106 * a)] for a in (1.0, 1.1, 1.02, 1.08, 1.3, 1.4, 1.4)], [0, 0, 0], "gilt", NEAR, square=1, around=16, steps=1),
                                                *[leaf(0, 0, a, 0.2, 0.1, c, at=(f"{s} * {KX}", f"{TOP2} - 0.24", f"{FZ} + 0.08"), lift=0.05) for a, c in ((65, 20), (115, -20), (90, 0))],
-                                               *[k for q in range(6) for k in leaf_knot(0, R4(-0.32 * q), 0.0, 0.32, R4(0.24 - 0.018 * q), at=(f"{s} * {KX}", f"{TOP2} - 0.42", f"{FZ} + 0.082"))])],
+                                               *[{**k, "at": [f"{s} * {KX}", f"{TOP2} - 0.42", f"{FZ} + 0.082"]} for k in flat_list(DROP)], {**carved("gilt_drop", *CARD_DROP[:2], f"{TOP2} - {R4(0.42 - CARD_DROP[2])}", R4(CARD_DROP[3] - CARD_DROP[2]), f"{FZ} + 0.1"), "at": [f"{s} * {KX}", f"{TOP2} - {R4(0.42 - CARD_DROP[2])}", f"{FZ} + 0.1"]})],
              box(f"fw_ + {MORE}", 0.52, f"{FZ} + 0.3", [0, TOP2, f"({FZ} - 0.1) / 2"], "front", ALL), box(f"fw_ + {MORE} * 2", 0.06, f"{FZ} + 0.38", [0, f"{TOP2} + 0.52", f"({FZ} - 0.1) / 2 + 0.02"], "gilt", MID), box(f"fw_ + {MORE} * 1.5", 0.045, f"{FZ} + 0.33", [0, f"{TOP2} + 0.03", f"({FZ} - 0.1) / 2 + 0.01"], "gilt", NEAR),
-             *[q for s in (1, -1) for q in [{**p, "at": [p["at"][0], f"{TOP2} + 0.29", f"{FZ} + 0.1"]} for p in flat_list(scroll(0, s < 0))]],
+             *[q for s in (1, -1) for q in [{**p, "at": [p["at"][0], f"{TOP2} + 0.29", f"{FZ} + 0.1"]} for p in flat_list(scroll(0, s < 0))]], *[carved("gilt_scroll", *CARD_SCROLL[:2], f"{TOP2} + {R4(0.29 + CARD_SCROLL[2])}", R4(CARD_SCROLL[3] - CARD_SCROLL[2]), f"{FZ} + 0.12", s) for s in (1, -1)],
              *[{**q, "at": [v(q["at"][0], f"{s} * {KX}"), v(q["at"][1], "0.05"), v(q["at"][2], f"{FZ} + 0.08")]} for s in (1, -1) for q in flat_list(lamp)],
              curtain(1), curtain(-1), swag(-0.17, 0.17, 0.04, 0.42), swag(0.17, 0.17, 0.04, 0.42), regalia, lustre,
              *[box(0.07, f"2 * {HEAD} + 0.16", "d - 0.24", [f"{s} * (bw2 / 2 + 0.02)", 0, "0 - (d - 0.24) / 2 - 0.13"], "lining", ALL, hide="top bottom", when="nn > 0") for s in (1, -1)],

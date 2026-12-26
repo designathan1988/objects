@@ -738,7 +738,7 @@ def strip_(ts, vs, m, lv, k, count_, whole, when):
     out = []
     for sd in ((1,) if whole else (1, -1)):
         let, across, path = net(ts, vs, k, whole, sides=(sd, sd), over=False)
-        out.append(shell(across, path, 0.18, [0, 0, 0], m, lv, let=let, turn=[0, "i % 2 * 180", 0], count=count_, when=when, steps=1, grain="z", hide=["top"]))
+        out.append(shell(across, path, "1.4 * er", [0, 0, 0], m, lv, let=let, turn=[0, "i % 2 * 180", 0], count=count_, when=when, steps=1, grain="z", hide=["top"]))
     return out
 
 
@@ -761,8 +761,8 @@ horn = recipe("roof_horn", "Horned roof", M + "Minangkabau houses of 12 to 30 m 
      layer(0, "fibre_moss", "aged"), layer(0, "tile", "!aged"), layer(1, "fibre_mid", "aged"), layer(1, "tile", "!aged"), layer(2, "tile"), layer(3, "fibre_sun", "aged"), layer(3, "tile", "!aged"),
      *[fringe(n_, m, k, c, per, long_, slant, out, seed, w_) for n_, m, w_ in ((1, "fibre_mid", "aged"), (1, "tile", "!aged"), (2, "tile", None), (3, "fibre_sun", "aged"), (3, "tile", "!aged")) for k, c, per in (("0", "4 * ca", "ca"), ("1 + floor(i / (4 * per_))", "4 * cb * (pairs_ - 1)", "cb")) for long_, slant, out, seed in ((0.5, "slope_ - 4", 0.0, 5 * n_), (0.38, "slope_ - 7", 0.012, 5 * n_ + 40))],
      *[fringe(0, m, k, c, per, long_, slant, out, seed, w_) for m, w_ in (("fibre_moss", "aged"), ("tile", "!aged")) for k, c, per in (("0", "4 * ca", "ca"), ("1 + floor(i / (4 * per_))", "4 * cb * (pairs_ - 1)", "cb")) for long_, slant, out, seed in ((0.27, "(slope_ + 22)", 0.02, 21), (0.24, "82", -0.06, 25))],
-     *[strip_(ts, (0, 0.36), m, lv, k, n_, whole, w_) for ts, lv in ((T_HALF, [1, 1]), ((0, 0.42, 0.72, 0.9, 1), FAR)) for m, w_ in (("fibre_far", "aged"), ("tile", "!aged")) for k, n_, whole in (("0", "2", True), (BOTH, "2 * (pairs_ - 1)", False))],
-     *[cloth(ts, vs, k, 0.16, lv, n_, whole, steps=1, grain="z", hide=["bottom", "top"], **more) for ts, vs, lv, more in ((T_HALF, (0.3, 0.62, 0.86, 1), [1, 1], {}), ((0, 0.42, 0.72, 0.9, 1), (0.3, 0.65, 1), FAR, {"flat": True})) for k, n_, whole in (("0", 1, True), (BOTH, "2 * (pairs_ - 1)", False))],
+     *[strip_(ts, (0, 0.36), m, lv, k, n_, whole, w_) for ts, lv in ((T_HALF, [1, 1]), ((0, 0.32, 0.62, 0.86, 1), FAR)) for m, w_ in (("fibre_far", "aged"), ("tile", "!aged")) for k, n_, whole in (("0", "2", True), (BOTH, "2 * (pairs_ - 1)", False))],
+     *[cloth(ts, vs, k, "1.25 * er", lv, n_, whole, steps=1, grain="z", hide=["bottom", "top"], **more) for ts, vs, lv, more in ((T_HALF, (0.3, 0.62, 0.86, 1), [1, 1], {}), ((0, 0.32, 0.62, 0.86, 1), (0.3, 0.65, 1), FAR, {"flat": True})) for k, n_, whole in (("0", 1, True), (BOTH, "2 * (pairs_ - 1)", False))],
      # the verges, bound tight and near black, that run together into the spike; small bands of tin on them, no two alike
      *[skin([[f"{long_x('1', v)} - 0.4 * er", f"{high_y('1', v)}" + (" - 0.5 * er" if v < 0.9 else ""), f"{sd} * ({half_z('1', v)} - 0.3 * er)"] for v in VERGE_V], [[f"er * {0.7 - 0.12 * v:.3f}", f"er * {0.7 - 0.12 * v:.3f}"] for v in VERGE_V], [0, 0, 0], "fibre_dark", MID, let=saddle_("floor(i / 2)"), turn=[0, "i % 2 * 180", 0], count="2 * pairs_", steps=2, around=8) for sd in (1, -1)],
      tube(None, [[f"{long_x('1', v)} - 0.4 * er", f"{high_y('1', v)} - 0.5 * er", f"sd * ({half_z('1', v)} - 0.3 * er)"] for v in ("(vq - dv_)", "(vq + dv_)")], [0, 0, 0], "metal", NEAR, points=circle("er * (0.8 - 0.12 * vq)", 8), let={**saddle_("floor(i / 2) % pairs_"), "sd": "floor(i / (2 * pairs_)) % 2 == 0 ? 1 : -1", "vq": "0.07 + 0.2 * floor(i / (4 * pairs_)) + 0.12 * rand(i)", "dv_": "(0.018 + 0.03 * rand(i + 50)) / (hh_ + 1)"}, turn=[0, "i % 2 * 180", 0], count="horned ? 16 * pairs_ : 0"),
