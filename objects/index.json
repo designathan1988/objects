@@ -12833,6 +12833,17 @@
    "place": "ground",
    "path": "objects/objects/build/pyramid_stepped.json",
    "picture": "objects/pictures/pyramid_stepped.png"
+  },
+  {
+   "id": "tower_round",
+   "name": {
+    "pt": "Torre redonda ou quadrada com ameias",
+    "en": "Castle tower"
+   },
+   "group": "build.fortress",
+   "place": "ground",
+   "path": "objects/objects/build/tower_round.json",
+   "picture": "objects/pictures/tower_round.png"
   }
  ]
 }

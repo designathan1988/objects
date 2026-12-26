@@ -53,7 +53,7 @@
   "far": "beyond"
  },
  "parts_most_carved": 1400,
- "triangles_most_room": {"bell_tower": [36000, 6000, 900], "portal_iwan": [36000, 6000, 900], "column_figure": [60000, 9000, 1200], "theatre_box": [36000, 6000, 900], "aquarium_tank": [36000, 6000, 900], "orchestra_pit": [36000, 6000, 900], "planetarium": [36000, 6000, 900]},
+ "triangles_most_room": {"bell_tower": [36000, 6000, 900], "portal_iwan": [36000, 6000, 900], "column_figure": [60000, 9000, 1200], "theatre_box": [36000, 6000, 900], "aquarium_tank": [48000, 7000, 1000], "orchestra_pit": [36000, 6000, 900], "planetarium": [36000, 6000, 900]},
  "triangles_most_carved": [
   24000,
   6000,

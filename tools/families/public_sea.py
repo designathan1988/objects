@@ -118,7 +118,7 @@ def staghorn(r, seed, m, many=7, up=1.0, bend=0.35, thick=0.04):
     return out
 
 
-brain = lambda r, m: body([(0, -0.62 * r, 0, r * 0.62, r * 0.6, r * 0.6, 0.06), (0, -0.2 * r, 0, r * 0.9, r * 0.86, r * 0.86, 0.12), (0, 0.16 * r, 0, r, r * 0.94, r * 0.94, 0.13), (0.02 * r, 0.5 * r, 0, r * 0.88, r * 0.84, r * 0.82, 0.12), (0.02 * r, 0.74 * r, 0, r * 0.56, r * 0.54, r * 0.52, 0.08), (0.01 * r, 0.84 * r, 0, r * 0.18, r * 0.18, r * 0.18, 0), (0.01 * r, 0.85 * r, 0, r * 0.02, r * 0.02, r * 0.02, 0)], m, NEAR, 24, 2, folds=6, twist=14, hide=["bottom"])  # a dome in six soft lobes
+brain = lambda r, m: body([(0, -0.62 * r, 0, r * 0.62, r * 0.6, r * 0.6, 0.06), (0, -0.2 * r, 0, r * 0.9, r * 0.86, r * 0.86, 0.12), (0, 0.16 * r, 0, r, r * 0.94, r * 0.94, 0.13), (0.02 * r, 0.5 * r, 0, r * 0.88, r * 0.84, r * 0.82, 0.12), (0.02 * r, 0.74 * r, 0, r * 0.56, r * 0.54, r * 0.52, 0.08), (0.01 * r, 0.84 * r, 0, r * 0.18, r * 0.18, r * 0.18, 0), (0.01 * r, 0.85 * r, 0, r * 0.02, r * 0.02, r * 0.02, 0)], m, NEAR, 24, 1, folds=6, twist=14, hide=["bottom"])  # a dome in six soft lobes
 
 
 def plates(r, seed, m):
@@ -214,7 +214,7 @@ tank = recipe("aquarium_tank", "Aquarium wall and tunnel", M + "acrylic windows 
          box(0.1, "h - 0.75", "d - 0.8", ["w / 2 + 0.05", 0.45, 0], "acrylic_sea", ALL), prism(0.2, [["0 - d / 2 - 0.1", 0], ["d / 2 + 0.1", 0], ["d / 2 + 0.1", "h + 0.2"], ["0 - d / 2 - 0.1", "h + 0.2"]], ["w / 2 + 0.1", 0, 0], "frame", ALL, turn=[0, 90, 0], holes=[[["0 - d / 2 + 0.4", 0.45], ["d / 2 - 0.4", 0.45], ["d / 2 - 0.4", "h - 0.3"], ["0 - d / 2 + 0.4", "h - 0.3"]]]),
          s3, reef(0, f"0 - {SIDE_X}", "0 - d * 0.16", 90, "w > 2 * tw + 3.8", True), reef(1, SIDE_X, "d * 0.12", -90, "w > 2 * tw + 3.8", True), on("big", [set_(moves_("cruise", grown(shark, "sk")), ["0 - tw * 0.3", "(ht + h) / 2 + 0.1", 0], [0, 16, 0]), set_(moves_("rays", grown(manta, "mk * 0.8")), [SIDE_X, "h * 0.62", "0 - d * 0.1"], [-20, 190, 0], when="w > 7")]), on("shoal", ball_of_fish([f"0 - {SIDE_X}", "h * 0.5", "d * 0.12"], "min(rb, (w / 2 - tw) * 0.36)", None))])],
     dict(th="1.35", ht="th + tw + 0.08", na="ceil(many * 0.5)", nb_="many - na", nb="max(1, round(d / 1.5) - 1)", nr="max(2, round(w / 2))", np="max(1, round(w / 3.6) - 1)", nl="max(2, round(w / 1.8))",
-         sk="(form == 0 ? min(5.8, w * 0.5, h * 1.15, d * 1.2) : min(5.2, (h - ht) * 2.6, d * 0.8))", mk="min(2.4, w * 0.22, h * 0.45, d * 0.42)", rb="min(1.05, h * 0.19, d * 0.2, w * 0.14)"),
+         sk="(form == 0 ? min(5.8, w * 0.5, h * 1.15, d * 1.2) : min(5.2, (h - ht) * 2.6, d * 0.8))", mk="min(2.4, w * 0.22, h * 0.45, d * 0.42)", rb="min(0.95, h * 0.17, d * 0.19, w * 0.13)"),
     over=0.75, loose=True, clear=dict(front=2),
     moving=[m1, m2, m3, dict(id="shoal", name=two("Cardume", "Shoal"), kind="hinge", axis=[0, 1, 0], each=1, at=[f"form == 0 ? 0 - w * 0.22 : 0 - {SIDE_X}", 0, "form == 0 ? 0 - d * 0.04 : d * 0.12"], open=-360, seconds=24, loop=True, when="shoal"),
             dict(id="cruise", name=two("Tubarão-baleia", "Whale shark"), kind="slide", axis=["form == 0 ? 1 : 0.2", 0, "form == 0 ? 0.1 : 1"], open="form == 0 ? w * 0.14 : d * 0.08", seconds=26, loop=True, sway=True, when="big"), dict(id="rays", name=two("Raias", "Rays"), kind="slide", axis=["form == 0 ? -1 : 0", 0, "form == 0 ? 0.2 : -1"], open="form == 0 ? w * 0.08 : d * 0.1", seconds=20, loop=True, sway=True, when="big && (form == 0 || w > 7)")],
