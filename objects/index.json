@@ -11100,6 +11100,17 @@
    "picture": "objects/pictures/chair_swing.png"
   },
   {
+   "id": "kamikaze",
+   "name": {
+    "pt": "Kamikaze (dois pêndulos)",
+    "en": "Kamikaze (two pendulums)"
+   },
+   "group": "city.rides",
+   "place": "ground",
+   "path": "objects/objects/city/kamikaze.json",
+   "picture": "objects/pictures/kamikaze.png"
+  },
+  {
    "id": "mexican_hat",
    "name": {
     "pt": "Chapéu mexicano",
@@ -11120,6 +11131,17 @@
    "place": "ground",
    "path": "objects/objects/city/roller_coaster_track.json",
    "picture": "objects/pictures/roller_coaster_track.png"
+  },
+  {
+   "id": "viking_ship",
+   "name": {
+    "pt": "Barco viking",
+    "en": "Viking ship"
+   },
+   "group": "city.rides",
+   "place": "ground",
+   "path": "objects/objects/city/viking_ship.json",
+   "picture": "objects/pictures/viking_ship.png"
   },
   {
    "id": "bonsai",

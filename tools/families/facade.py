@@ -62,25 +62,50 @@ gourmet = recipe("gourmet_balcony", "Terrace with a grill", NBR + "avanço de 1,
 S = {"A": (0.72, [[[0, 0], [0.36, 1], [0.72, 0]], [[0.14, 0.36], [0.58, 0.36]]]), "B": (0.62, [[[0, 0], [0, 1], [0.42, 1], [0.56, 0.88], [0.56, 0.66], [0.42, 0.53], [0, 0.53]], [[0.42, 0.53], [0.62, 0.4], [0.62, 0.14], [0.46, 0], [0, 0]]]), "C": (0.68, [[[0.68, 0.82], [0.5, 1], [0.2, 1], [0, 0.78], [0, 0.22], [0.2, 0], [0.5, 0], [0.68, 0.18]]]), "D": (0.68, [[[0, 0], [0, 1], [0.42, 1], [0.68, 0.76], [0.68, 0.24], [0.42, 0], [0, 0.0001]]]), "E": (0.56, [[[0.56, 1], [0, 1], [0, 0], [0.56, 0]], [[0, 0.52], [0.46, 0.52]]]), "F": (0.54, [[[0.54, 1], [0, 1], [0, 0]], [[0, 0.52], [0.44, 0.52]]]),
      "I": (0.0, [[[0, 0], [0, 1]]]), "J": (0.5, [[[0.5, 1], [0.5, 0.2], [0.34, 0], [0.12, 0], [0, 0.16]]]), "L": (0.52, [[[0, 1], [0, 0], [0.52, 0]]]), "M": (0.82, [[[0, 0], [0, 1], [0.41, 0.35], [0.82, 1], [0.82, 0]]]), "N": (0.68, [[[0, 0], [0, 1], [0.68, 0], [0.68, 1]]]), "O": (0.74, [[[0.24, 0], [0, 0.24], [0, 0.76], [0.24, 1], [0.5, 1], [0.74, 0.76], [0.74, 0.24], [0.5, 0], [0.24, 0]]]), "P": (0.6, [[[0, 0], [0, 1], [0.42, 1], [0.6, 0.86], [0.6, 0.6], [0.42, 0.46], [0, 0.46]]]), "R": (0.62, [[[0, 0], [0, 1], [0.42, 1], [0.6, 0.86], [0.6, 0.6], [0.42, 0.46], [0, 0.46]], [[0.3, 0.46], [0.62, 0]]]),
      "S": (0.58, [[[0.56, 0.84], [0.42, 1], [0.16, 1], [0, 0.84], [0, 0.66], [0.14, 0.54], [0.44, 0.46], [0.58, 0.34], [0.58, 0.16], [0.42, 0], [0.14, 0], [0, 0.16]]]), "T": (0.64, [[[0, 1], [0.64, 1]], [[0.32, 1], [0.32, 0]]]), "U": (0.66, [[[0, 1], [0, 0.22], [0.2, 0], [0.46, 0], [0.66, 0.22], [0.66, 1]]]), "V": (0.7, [[[0, 1], [0.35, 0], [0.7, 1]]]), "É": (0.56, [[[0.56, 1], [0, 1], [0, 0], [0.56, 0]], [[0, 0.52], [0.46, 0.52]], [[0.2, 1.14], [0.38, 1.3]]]), "Á": (0.72, [[[0, 0], [0.36, 1], [0.72, 0]], [[0.14, 0.36], [0.58, 0.36]], [[0.3, 1.14], [0.48, 1.3]]])}
+S.update({"G": (0.7, [[[0.68, 0.82], [0.5, 1], [0.2, 1], [0, 0.78], [0, 0.22], [0.2, 0], [0.52, 0], [0.7, 0.18], [0.7, 0.46], [0.4, 0.46]]]), "H": (0.66, [[[0, 0], [0, 1]], [[0.66, 0], [0.66, 1]], [[0, 0.52], [0.66, 0.52]]]), "K": (0.64, [[[0, 0], [0, 1]], [[0.6, 1], [0.03, 0.4]], [[0.22, 0.6], [0.64, 0]]]), "W": (1.0, [[[0, 1], [0.25, 0], [0.5, 0.8], [0.75, 0], [1, 1]]]), "X": (0.68, [[[0, 0], [0.68, 1]], [[0, 1], [0.68, 0]]]), "Y": (0.7, [[[0, 1], [0.35, 0.46], [0.7, 1]], [[0.35, 0.46], [0.35, 0]]])})
 DIGIT = {0: [[[0.18, 0], [0, 0.2], [0, 0.8], [0.18, 1], [0.38, 1], [0.56, 0.8], [0.56, 0.2], [0.38, 0], [0.18, 0]]], 1: [[[0.12, 0.78], [0.34, 1], [0.34, 0]]], 2: [[[0, 0.78], [0.16, 1], [0.4, 1], [0.56, 0.82], [0.56, 0.62], [0, 0], [0.56, 0]]], 3: [[[0.02, 1], [0.54, 1], [0.24, 0.6], [0.42, 0.58], [0.56, 0.42], [0.56, 0.18], [0.4, 0], [0.16, 0], [0, 0.16]]], 4: [[[0.4, 0], [0.4, 1], [0, 0.3], [0.56, 0.3]]], 5: [[[0.52, 1], [0.08, 1], [0.04, 0.54], [0.36, 0.6], [0.56, 0.42], [0.56, 0.18], [0.4, 0], [0.14, 0], [0, 0.14]]], 6: [[[0.48, 0.98], [0.2, 0.74], [0, 0.36], [0, 0.18], [0.18, 0], [0.38, 0], [0.56, 0.18], [0.56, 0.38], [0.38, 0.54], [0.16, 0.52], [0.02, 0.36]]], 7: [[[0, 1], [0.56, 1], [0.2, 0]]], 8: [[[0.18, 0.54], [0.04, 0.7], [0.04, 0.86], [0.18, 1], [0.38, 1], [0.52, 0.86], [0.52, 0.7], [0.38, 0.54], [0.18, 0.54]], [[0.18, 0.54], [0, 0.36], [0, 0.16], [0.18, 0], [0.38, 0], [0.56, 0.16], [0.56, 0.36], [0.38, 0.54]]], 9: [[[0.08, 0.02], [0.36, 0.26], [0.56, 0.64], [0.56, 0.82], [0.38, 1], [0.18, 1], [0, 0.82], [0, 0.62], [0.18, 0.46], [0.4, 0.48], [0.54, 0.64]]]}
 wide_of = lambda word: sum(S[c][0] for c in word) + 0.3 * (len(word) - 1)
 
 
+def outlines(lines, half, legs_=3):
+    """The outlines of strokes `half` wide on each side, mitred at their corners and cut in pieces of a few legs, so that no outline crosses itself."""
+    out = []
+    for line in lines:
+        ring = math.dist(line[0], line[-1]) < 0.01
+        pts = line[:-1] if ring else line
+        n, edge = len(pts), []
+        legs = [(pts[i], pts[(i + 1) % n]) for i in range(n if ring else n - 1)]
+        side = [((a[1] - b[1]) / math.dist(a, b), (b[0] - a[0]) / math.dist(a, b)) for a, b in legs]
+        for i in range(n + 1 if ring else n):
+            a, b = (side[(i - 1) % n], side[i % n]) if ring else (side[max(i - 1, 0)], side[min(i, n - 2)])
+            (x, y), both = pts[i % n], math.hypot(a[0] + b[0], a[1] + b[1])
+            inner, outer = 2 * half / both, min(2 * half / both, 1.7 * half)  # a sharp corner is cut short outside, so that it grows no spike
+            right, left = (outer, inner) if a[0] * b[1] > a[1] * b[0] else (inner, outer)
+            u, v_ = (a[0] + b[0]) / both, (a[1] + b[1]) / both
+            edge.append(((x - u * right, y - v_ * right), (x + u * left, y + v_ * left)))
+        for i in range(0, len(edge) - 1, legs_):
+            some = edge[i:i + legs_ + 1]
+            out.append([q for q, _ in some] + [q for _, q in some[::-1]])
+    return out
+
+
+whole_ = lambda c: 2 if c == "4" else 4 if c in "BDOPRÔÓ0689" else 12  # how many legs of a letter one outline may hold without touching itself
+
+
 def word(text, cap, at, m, r="0.055", when=None, lv=MID, **k):
-    """A word of strokes, centred on `at`; `cap` is the height of its letters."""
-    out, x = [], -wide_of(text) / 2
+    """Raised letters, centred on `at`; `cap` is their height. Sharp corners are cut short, so that no A, M, N or W grows a spike."""
+    x, out = -wide_of(text) / 2, []
     for c in text:
-        for line in S[c][1]:
-            out.append(tube(f"({cap}) * {r}", [[f"({cap}) * {x + p[0]:.4f}", f"({cap}) * {p[1]}", 0] for p in line], list(at), m, lv, section="square", when=when, **k))
+        out += [prism(f"({cap}) * {2 * float(r)}", [[f"({cap}) * {x + a:.4f}", f"({cap}) * {b:.4f}"] for a, b in q], list(at), m, lv, when=when, **k) for q in outlines(S[c][1], float(r), whole_(c))]
         x += S[c][0] + 0.3
     return out
 
 
-WORDS = [("cafe", "CAFÉ"), ("padaria", "PADARIA"), ("livros", "LIVROS"), ("flores", "FLORES"), ("mercado", "MERCADO"), ("moda", "MODA")]
+WORDS = [("cafe", "CAFE"), ("bakery", "BAKERY"), ("books", "BOOKS"), ("flowers", "FLOWERS"), ("market", "MARKET"), ("fashion", "FASHION")]
 WORD = lambda d="cafe": choice("text", "Palavra", "Word", d, *[(a, b.capitalize(), b.capitalize()) for a, b in WORDS])
 words = lambda cap, at, m, **k: [word(b, f"min({cap}, room / {wide_of(b) + 0.12:.3f})", at, m, when=f"text == {n}", **k) for n, (a, b) in enumerate(WORDS)]
 
-shop = recipe("shopfront", "Shopfront", M + "vitrine de 2,50 a 6,00 m por 2,60 a 3,20 m, embasamento de 15 a 45 cm, letreiro de 50 a 80 cm, porta de 90 cm ou mais, vidro laminado (NBR 7199)", ["w", "h", "d"], [X(4.6, 2.2, 12), Y(3.1, 2.6, 4.5), Z(0.9, 0.4, 2, "Profundidade", "Depth"), length("low", "Altura do embasamento", "Stall riser height", 0.35, 0, 0.9, step=0.05), length("fascia", "Altura do letreiro", "Sign height", 0.55, 0.3, 1.1, step=0.05), choice("door_", "Porta", "Door", "right", ("left", "À esquerda", "Left"), ("middle", "No meio", "Middle"), ("right", "À direita", "Right")), WORD("livros"), stuff("frame", "Caixilho e letreiro", "Frame and fascia", "painted_navy", "wood paint metal"), STONE("granite_grey", "Embasamento e piso", "Riser and floor"), stuff("gold", "Letras", "Letters", "brass", "metal paint")],
+shop = recipe("shopfront", "Shopfront", M + "vitrine de 2,50 a 6,00 m por 2,60 a 3,20 m, embasamento de 15 a 45 cm, letreiro de 50 a 80 cm, porta de 90 cm ou mais, vidro laminado (NBR 7199)", ["w", "h", "d"], [X(4.6, 2.2, 12), Y(3.1, 2.6, 4.5), Z(0.9, 0.4, 2, "Profundidade", "Depth"), length("low", "Altura do embasamento", "Stall riser height", 0.35, 0, 0.9, step=0.05), length("fascia", "Altura do letreiro", "Sign height", 0.55, 0.3, 1.1, step=0.05), choice("door_", "Porta", "Door", "right", ("left", "À esquerda", "Left"), ("middle", "No meio", "Middle"), ("right", "À direita", "Right")), WORD("books"), stuff("frame", "Caixilho e letreiro", "Frame and fascia", "painted_navy", "wood paint metal"), STONE("granite_grey", "Embasamento e piso", "Riser and floor"), stuff("gold", "Letras", "Letters", "brass", "metal paint")],
     [box("w", "h - 0.04", 0.02, [0, 0.02, "-d / 2 + 0.01"], "wall_paint_deep", ALL, hide="back"), box("w", 0.04, "d", [0, 0, 0], "stone", ALL, hide="bottom", joined=True), box("w", 0.06, "d", [0, "h - 0.06", 0], "wall_white", ALL, hide="top"), box(0.05, "h", "d", [f"{sg} * (w / 2 - 0.025)", 0, 0], "frame", ALL, count=2, hide="bottom", grain="y"), box("w", "fs", 0.1, [0, "h - fs", "d / 2 - 0.05"], "frame", ALL, round=0.004), box("w + 0.06", 0.05, 0.18, [0, "i == 0 ? h - 0.05 : h - fs - 0.02", "d / 2 - 0.04"], "frame", ALL, count=2, round=0.012), box("(w - dw) / np", "lw", 0.08, ["xp", 0, "d / 2 - 0.08"], "stone", ALL, let=dict(k="i", xp="-w / 2 + (w - dw) / np * (k + 0.5) + (k >= before ? dw : 0)"), count="lw > 0.03 ? np : 0", joined=True, hide="bottom"),
      box("(w - dw) / np - 0.05", "h - fs - lw - 0.05", 0.012, ["xp", "lw + 0.03", "d / 2 - 0.08"], "glass", ALL, let=dict(k="i", xp="-w / 2 + (w - dw) / np * (k + 0.5) + (k >= before ? dw : 0)"), count="np", hide="left right top bottom"), box(0.06, "h - fs - 0.02", 0.08, ["-w / 2 + (w - dw) / np * i + (i > before ? dw : 0)", 0.02, "d / 2 - 0.08"], "frame", ALL, count="np + 1", round=0.003, grain="y"), box(0.06, "h - fs - 0.02", 0.08, ["xd + dw / 2", 0.02, "d / 2 - 0.08"], "frame", ALL, round=0.003, grain="y"), box("w - 0.1", 0.06, 0.08, [0, "h - fs - 0.06", "d / 2 - 0.08"], "frame", ALL, round=0.003), box("(w - dw) / np", 0.05, 0.09, ["xp", "lw", "d / 2 - 0.08"], "frame", MID, let=dict(k="i", xp="-w / 2 + (w - dw) / np * (k + 0.5) + (k >= before ? dw : 0)"), count="np", round=0.003),
      box("dw - 0.07", "dh", 0.01, ["xd", 0.05, "d / 2 - 0.08"], "glass", ALL, hide="left right top bottom", moves="door"), box("i < 2 ? 0.07 : dw - 0.07", "i < 2 ? dh : 0.1", 0.045, ["xd + (i < 2 ? (i == 0 ? -1 : 1) * (dw / 2 - 0.068) : 0)", "0.05 + (i == 3 ? dh - 0.1 : 0)", "d / 2 - 0.08"], "frame", ALL, count=4, round=0.003, moves="door"), tube(0.012, [[0, 0, 0], [0, 0, 0.05], [0, 0.4, 0.05], [0, 0.4, 0]], ["xd + dw / 2 - 0.075", 0.85, "d / 2 - 0.055"], "gold", NEAR, bend=0.02, moves="door"), box("dw", "h - fs - dh - 0.12", 0.01, ["xd", "dh + 0.08", "d / 2 - 0.08"], "glass", ALL, when="h - fs - dh > 0.2", hide="left right top bottom"), box("dw", 0.05, 0.08, ["xd", "dh + 0.055", "d / 2 - 0.08"], "frame", ALL),

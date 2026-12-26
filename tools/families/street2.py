@@ -1,4 +1,5 @@
 """city.street, second part: what stands up to be read, what sells, and the places to stay. Usage: python tools/families/street2.py"""
+from facade import outlines as strokes, whole_
 from street import *
 
 S["Ú"] = (S["U"][0], [*S["U"][1], [[0.26, 1.14], [0.44, 1.3]]])
@@ -20,31 +21,6 @@ def cutout(P, u, r, points, m, lift, yaw="0", lv=MID, **k):
     return prism(0.001, points, P(u, r, lift), m, lv, turn=None if str(yaw) == "0" else [0, yaw, 0], **k)
 
 
-def strokes(lines, half, legs_=3):
-    """The outlines of strokes `half` wide on each side, mitred at their corners and cut in pieces of a few legs, so that no outline crosses itself."""
-    out = []
-    for line in lines:
-        ring = math.dist(line[0], line[-1]) < 0.01
-        pts = line[:-1] if ring else line
-        n, edge = len(pts), []
-        legs = [(pts[i], pts[(i + 1) % n]) for i in range(n if ring else n - 1)]
-        side = [((a[1] - b[1]) / math.dist(a, b), (b[0] - a[0]) / math.dist(a, b)) for a, b in legs]
-        for i in range(n + 1 if ring else n):
-            a, b = (side[(i - 1) % n], side[i % n]) if ring else (side[max(i - 1, 0)], side[min(i, n - 2)])
-            (x, y), both = pts[i % n], math.hypot(a[0] + b[0], a[1] + b[1])
-            inner, outer = 2 * half / both, min(2 * half / both, 1.7 * half)  # a sharp corner is cut short outside, so that it grows no spike
-            right, left = (outer, inner) if a[0] * b[1] > a[1] * b[0] else (inner, outer)
-            u, v_ = (a[0] + b[0]) / both, (a[1] + b[1]) / both
-            edge.append(((x - u * right, y - v_ * right), (x + u * left, y + v_ * left)))
-        for i in range(0, len(edge) - 1, legs_):
-            some = edge[i:i + legs_ + 1]
-            out.append([q for q, _ in some] + [q for _, q in some[::-1]])
-    return out
-
-
-whole_ = lambda c: 2 if c == "4" else 4 if c in "BDOPRÔÓ0689" else 12  # how many legs of a letter one outline may hold without touching itself
-
-
 def printed(text, cap, at, m, half=0.085, lv=MID, **k):
     """A word laid flat on a face: ink, or the lamps of a screen. `text` may also be figures."""
     shape_of = lambda c: (0.56, DIGIT[int(c)]) if c.isdigit() else S[c]
@@ -52,15 +28,6 @@ def printed(text, cap, at, m, half=0.085, lv=MID, **k):
     for c in text:
         out += [prism(0.001, [[f"({cap}) * {x + a:.4f}", f"({cap}) * {b:.4f}"] for a, b in q], at, m, lv, **k) for q in strokes(shape_of(c)[1], half, whole_(c))]
         x += shape_of(c)[0] + 0.3
-    return out
-
-
-def word(text, cap, at, m, r="0.055", when=None, lv=MID, **k):
-    """`facade.word` with its sharp corners cut short, so that no A, M or N grows a spike: raised letters, centred on `at`."""
-    x, out = -wide_of(text) / 2, []
-    for c in text:
-        out += [prism(f"({cap}) * {2 * float(r)}", [[f"({cap}) * {x + a:.4f}", f"({cap}) * {b:.4f}"] for a, b in q], list(at), m, lv, when=when, **k) for q in strokes(S[c][1], float(r), whole_(c))]
-        x += S[c][0] + 0.3
     return out
 
 

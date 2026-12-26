@@ -1,6 +1,6 @@
 {"materials": [
-["tread_bright", "metal", "#b9bcbf", "tread_plate", 0.42, 0.7, null, null],
-["fair_gold", "metal", "#d9a531", null, 0.3, 0.55, "paint", ["Dourado de parque", "Fairground gold"]],
+["tread_bright", "metal", "#d3d5d6", "tread_plate", 0.45, 0.25, null, null],
+["fair_gold", "metal", "#e6ad2c", null, 0.28, 0.12, "paint", ["Dourado de parque", "Fairground gold"]],
 ["paint_sky", "paint", "#8fc4dc", null, 0.45, 0, null, null],
 ["paint_dusk", "paint", "#f1c79a", null, 0.45, 0, null, null],
 ["paint_lake", "paint", "#3f86a6", null, 0.45, 0, null, null],
