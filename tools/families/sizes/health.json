@@ -7,14 +7,14 @@
      "l": 1.9,
      "made": false
     },
-    "85 cm, sem roupa",
+    "85 cm, without bedding",
     {
      "person": false
     }
    ],
    [
     {},
-    "1 m, como vem",
+    "1 m, as it comes",
     {
      "person": false
     }
@@ -25,7 +25,7 @@
      "h": 0.8,
      "back": 45
     },
-    "1,10 m, encosto a 45 graus",
+    "1.10 m, backrest at 45 degrees",
     {
      "person": false
     }
@@ -38,7 +38,7 @@
      "knee": 28,
      "back": 70
     },
-    "1,20 m, sentado",
+    "1.20 m, sitting up",
     {
      "person": false
     }
@@ -51,7 +51,7 @@
      "body": "steel_brushed",
      "cloth": "cloth_olive"
     },
-    "pés fixos, sem grades",
+    "fixed feet, without side rails",
     {
      "person": false
     }
@@ -62,7 +62,7 @@
      "l": 2.0,
      "h": 0.66
     },
-    "larga e baixa",
+    "wide and low",
     {
      "person": false
     }

@@ -9,11 +9,11 @@
      "arm": "slim",
      "cloth": "cloth_sand"
     },
-    "2,00 x 1,90 m, braço fino"
+    "2.00 x 1.90 m, thin arm"
    ],
    [
     {},
-    "2,60 x 1,95 m, como vem"
+    "2.60 x 1.95 m, as it comes"
    ],
    [
     {
@@ -25,7 +25,7 @@
      "accent": "cloth_mustard",
      "pillows": 2
     },
-    "2,90 x 2,40 m, canto à esquerda"
+    "2.90 x 2.40 m, corner on the left"
    ],
    [
     {
@@ -35,7 +35,7 @@
      "accent": "cloth_cream",
      "pillows": 3
     },
-    "3,40 x 2,60 m, couro"
+    "3.40 x 2.60 m, leather"
    ],
    [
     {
@@ -46,7 +46,7 @@
      "accent": "cloth_cream",
      "pillows": 3
     },
-    "4,20 x 3,20 m, encosto alto"
+    "4.20 x 3.20 m, high back"
    ],
    [
     {
@@ -56,7 +56,7 @@
      "cloth": "cloth_navy",
      "pillows": 3
     },
-    "5,00 x 4,50 m"
+    "5.00 x 4.50 m"
    ]
   ],
   "tv_rack": [
@@ -65,7 +65,7 @@
      "w": 1.05,
      "set_": false
     },
-    "1,05 m, sem TV"
+    "1.05 m, without TV"
    ],
    [
     {
@@ -74,11 +74,11 @@
      "layout": "drawers",
      "show": "music"
     },
-    "1,40 m, gavetas"
+    "1.40 m, drawers"
    ],
    [
     {},
-    "1,80 m, como vem"
+    "1.80 m, as it comes"
    ],
    [
     {
@@ -87,7 +87,7 @@
      "layout": "open",
      "body": "walnut_warm"
     },
-    "2,20 m, tudo aberto"
+    "2.20 m, all open"
    ],
    [
     {
@@ -96,7 +96,7 @@
      "show": "match",
      "front": "lacquer_sage"
     },
-    "2,60 m, tela de 72 polegadas"
+    "2.60 m, screen of 72 inches"
    ],
    [
     {
@@ -107,7 +107,7 @@
      "front": "walnut_warm",
      "body": "walnut_warm"
     },
-    "3,20 x 0,60 m"
+    "3.20 x 0.60 m"
    ]
   ],
   "shelf": [
@@ -117,7 +117,7 @@
      "h": 0.8,
      "d": 0.35
     },
-    "0,60 x 0,80 m"
+    "0.60 x 0.80 m"
    ],
    [
     {
@@ -127,11 +127,11 @@
      "style": "thick",
      "frame": "oak_smoked"
     },
-    "1,00 x 1,90 m, montante de madeira"
+    "1.00 x 1.90 m, wooden upright"
    ],
    [
     {},
-    "2,00 x 1,90 m, como vem"
+    "2.00 x 1.90 m, as it comes"
    ],
    [
     {
@@ -141,7 +141,7 @@
      "wood": "walnut_warm",
      "frame": "brass"
     },
-    "2,40 x 1,10 m, baixa"
+    "2.40 x 1.10 m, low"
    ],
    [
     {
@@ -150,14 +150,14 @@
      "d": 0.4,
      "wood": "oak_natural"
     },
-    "3,20 x 2,20 m"
+    "3.20 x 2.20 m"
    ],
    [
     {
      "w": 5.0,
      "h": 2.6
     },
-    "5,00 x 2,60 m"
+    "5.00 x 2.60 m"
    ]
   ]
  },
@@ -170,7 +170,7 @@
      "frame": "iron_black",
      "top": "marble_white"
     },
-    "0,60 m, disco de metal"
+    "0.60 m, metal disc"
    ],
    [
     {
@@ -178,11 +178,11 @@
      "base": "legs",
      "top": "oak_natural"
     },
-    "0,90 m, 4 lugares"
+    "0.90 m, 4 seats"
    ],
    [
     {},
-    "1,20 m, 6 lugares, como vem"
+    "1.20 m, 6 seats, as it comes"
    ],
    [
     {
@@ -191,20 +191,20 @@
      "top": "oak_natural",
      "frame": "oak_natural"
     },
-    "1,50 m, tambor ripado"
+    "1.50 m, slatted drum"
    ],
    [
     {
      "w": 1.8,
      "base": "legs"
     },
-    "1,80 m, seis pés"
+    "1.80 m, six legs"
    ],
    [
     {
      "w": 2.2
     },
-    "2,20 m, cinco pés, 11 lugares"
+    "2.20 m, five legs, 11 seats"
    ]
   ],
   "stool": [
@@ -213,7 +213,7 @@
      "h": 0.45,
      "seat_": "square"
     },
-    "45 cm, quadrada"
+    "45 cm, square"
    ],
    [
     {
@@ -221,11 +221,11 @@
      "base": "column",
      "soft": false
     },
-    "45 cm, coluna"
+    "45 cm, column"
    ],
    [
     {},
-    "65 cm, como vem"
+    "65 cm, as it comes"
    ],
    [
     {
@@ -233,7 +233,7 @@
      "seat_": "saddle",
      "frame": "walnut_warm"
     },
-    "65 cm, sela"
+    "65 cm, saddle"
    ],
    [
     {
@@ -243,7 +243,7 @@
      "back_": true,
      "cloth": "leather_black"
     },
-    "75 cm, giratória com encosto"
+    "75 cm, swivel with back"
    ],
    [
     {
@@ -252,7 +252,7 @@
      "back_": true,
      "cloth": "cloth_navy"
     },
-    "82 cm, com encosto"
+    "82 cm, with back"
    ]
   ],
   "buffet": [
@@ -260,7 +260,7 @@
     {
      "w": 0.8
     },
-    "0,80 m"
+    "0.80 m"
    ],
    [
     {
@@ -270,11 +270,11 @@
      "body": "oak_natural",
      "top": "oak_natural"
     },
-    "1,20 m, só portas"
+    "1.20 m, doors only"
    ],
    [
     {},
-    "1,60 m, como vem"
+    "1.60 m, as it comes"
    ],
    [
     {
@@ -282,7 +282,7 @@
      "layout": "drawers",
      "feet": "metal"
     },
-    "2,00 m, só gavetas"
+    "2.00 m, drawers only"
    ],
    [
     {
@@ -292,14 +292,14 @@
      "body": "lacquer_white",
      "top": "marble_white"
     },
-    "2,40 m, laca e mármore"
+    "2.40 m, lacquer and marble"
    ],
    [
     {
      "w": 3.4,
      "h": 1.05
     },
-    "3,40 x 1,05 m"
+    "3.40 x 1.05 m"
    ]
   ]
  }

@@ -5,7 +5,7 @@
     {
      "w": 1.1
     },
-    "2 lugares",
+    "2 seats",
     {
      "person": false
     }
@@ -15,14 +15,14 @@
      "w": 1.7,
      "form": "soft"
     },
-    "3 estofados",
+    "3 upholstered",
     {
      "person": false
     }
    ],
    [
     {},
-    "4, como vem",
+    "4, as it comes",
     {
      "person": false
     }
@@ -35,7 +35,7 @@
      "cloth": "leather_black",
      "arms": "ends"
     },
-    "com mesa",
+    "with table",
     {
      "person": false
     }
@@ -46,7 +46,7 @@
      "form": "shell",
      "arms": "none"
     },
-    "7 conchas",
+    "7 shells",
     {
      "person": false
     }
@@ -71,7 +71,7 @@
      "h": 1.8,
      "drawn": 0
     },
-    "um módulo",
+    "one module",
     {
      "person": false,
      "open": {}
@@ -79,7 +79,7 @@
    ],
    [
     {},
-    "1,90 m, como vem",
+    "1.90 m, as it comes",
     {
      "person": false,
      "open": {}
@@ -90,7 +90,7 @@
      "w": 3,
      "gap": 0.2
     },
-    "3 m, prateleiras juntas",
+    "3 m, shelves close together",
     {
      "person": false,
      "open": {}
@@ -102,7 +102,7 @@
      "body": "walnut_warm",
      "full": 0.4
     },
-    "madeira, meio cheia",
+    "wood, half full",
     {
      "person": false,
      "open": {}
@@ -115,7 +115,7 @@
      "full": 0,
      "lit": false
     },
-    "vazia, apagada",
+    "empty, switched off",
     {
      "person": false,
      "open": {}

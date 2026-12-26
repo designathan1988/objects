@@ -8,7 +8,7 @@
      "text": "fashion",
      "light": "none"
     },
-    "1,40 x 0,40 m, sem luz"
+    "1.40 x 0.40 m, without light"
    ],
    [
     {
@@ -17,7 +17,7 @@
      "text": "cafe",
      "letter": "iron_black"
     },
-    "letras soltas, noite",
+    "separate letters, night",
     {
      "mood": "night",
      "on": true
@@ -25,11 +25,11 @@
    ],
    [
     {},
-    "3,00 x 0,70 m, como vem"
+    "3.00 x 0.70 m, as it comes"
    ],
    [
     {},
-    "como vem, noite",
+    "as it comes, night",
     {
      "mood": "night",
      "on": true
@@ -44,7 +44,7 @@
      "w": 4,
      "h": 0.9
     },
-    "4,00 m, caixa de luz, noite",
+    "4.00 m, light box, night",
     {
      "mood": "night",
      "on": true
@@ -59,7 +59,7 @@
      "front": "lacquer_terracotta",
      "letter": "lacquer_white"
     },
-    "8,00 x 1,40 m, lâmpadas em volta"
+    "8.00 x 1.40 m, bulbs around"
    ]
   ],
   "flower_box": [
@@ -69,7 +69,7 @@
      "hb": 0.14,
      "tall": 0.16
     },
-    "0,40 m"
+    "0.40 m"
    ],
    [
     {
@@ -77,11 +77,11 @@
      "body": "terracotta",
      "flower": "flower_white"
     },
-    "barro, flor branca"
+    "clay, white flower"
    ],
    [
     {},
-    "1,00 m, como vem"
+    "1.00 m, as it comes"
    ],
    [
     {
@@ -90,7 +90,7 @@
      "flower": "flower_pink",
      "trail": false
     },
-    "grade com vasos"
+    "rack with pots"
    ],
    [
     {
@@ -100,7 +100,7 @@
      "leaf": "leaf_lime",
      "w": 1.6
     },
-    "1,60 m, sem flores"
+    "1.60 m, without flowers"
    ],
    [
     {
@@ -109,7 +109,7 @@
      "d": 0.5,
      "tall": 0.5
     },
-    "3,00 x 0,50 m"
+    "3.00 x 0.50 m"
    ]
   ],
   "entrance_porch": [
@@ -121,7 +121,7 @@
      "top": "flat",
      "form": "square"
     },
-    "1,60 m, plano"
+    "1.60 m, flat"
    ],
    [
     {
@@ -129,15 +129,15 @@
      "cols": "four",
      "w": 3.4
     },
-    "3,40 m, quatro colunas, plano"
+    "3.40 m, four columns, flat"
    ],
    [
     {},
-    "2,60 m, como vem"
+    "2.60 m, as it comes"
    ],
    [
     {},
-    "como vem, noite",
+    "as it comes, night",
     {
      "mood": "night",
      "on": true,
@@ -152,7 +152,7 @@
      "pitch": 20,
      "cw0": 0.14
     },
-    "madeira e telha de barro"
+    "wood and clay tile"
    ],
    [
     {
@@ -163,7 +163,7 @@
      "steps": 4,
      "cw0": 0.4
     },
-    "6,00 x 3,00 m, quatro degraus"
+    "6.00 x 3.00 m, four steps"
    ]
   ]
  }

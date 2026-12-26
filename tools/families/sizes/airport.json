@@ -11,7 +11,7 @@
    ],
    [
     {},
-    "30 x 26 m, como vem"
+    "30 x 26 m, as it comes"
    ],
    [
     {
@@ -22,7 +22,7 @@
      "leaf": "sheet_white",
      "metal": "safety_red"
     },
-    "24 x 36 m, duas águas"
+    "24 x 36 m, two slopes"
    ],
    [
     {
@@ -49,7 +49,7 @@
      "roof": "gable",
      "sky": false
     },
-    "60 x 30 m, 22 m de altura"
+    "60 x 30 m, 22 m high"
    ]
   ],
   "control_tower": [
@@ -63,7 +63,7 @@
    ],
    [
     {},
-    "34 m, como vem"
+    "34 m, as it comes"
    ],
    [
     {
@@ -71,7 +71,7 @@
      "form": "square",
      "w": 10
     },
-    "30 m, fuste quadrado"
+    "30 m, square shaft"
    ],
    [
     {
@@ -80,7 +80,7 @@
      "sd_": 5.5,
      "w": 12
     },
-    "45 m, com nervuras"
+    "45 m, with ribs"
    ],
    [
     {
@@ -89,7 +89,7 @@
      "sd_": 6,
      "base": false
     },
-    "60 m, sem prédio"
+    "60 m, without building"
    ],
    [
     {
@@ -107,11 +107,11 @@
      "h": 2.9,
      "lift": 0.5
     },
-    "18 m, sobe até o avião"
+    "18 m, rises to the plane"
    ],
    [
     {},
-    "25 m, como vem"
+    "25 m, as it comes"
    ],
    [
     {
@@ -119,7 +119,7 @@
      "skin": "sheet",
      "canopy": "cloth_navy"
     },
-    "22 m, de chapa"
+    "22 m, sheet metal"
    ],
    [
     {
@@ -127,7 +127,7 @@
      "h": 5.2,
      "lift": -0.9
     },
-    "28 m, desce 90 cm"
+    "28 m, goes down 90 cm"
    ],
    [
     {
@@ -135,7 +135,7 @@
      "h": 4.6,
      "lift": 0
     },
-    "34 m, em nível"
+    "34 m, level"
    ],
    [
     {
@@ -144,7 +144,7 @@
      "lift": 0.9,
      "skin": "sheet"
     },
-    "34 m, no alto"
+    "34 m, raised"
    ]
   ]
  }

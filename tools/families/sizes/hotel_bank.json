@@ -8,14 +8,14 @@
      "bags": 1,
      "coat": false
     },
-    "95 cm, uma mala",
+    "95 cm, one suitcase",
     {
      "person": false
     }
    ],
    [
     {},
-    "1,12 m, como vem",
+    "1.12 m, as it comes",
     {
      "person": false
     }
@@ -27,7 +27,7 @@
      "h": 2.0,
      "bags": 5
     },
-    "1,40 m, 5 malas",
+    "1.40 m, 5 suitcases",
     {
      "person": false
     }
@@ -36,7 +36,7 @@
     {
      "form": "flat"
     },
-    "plataforma",
+    "platform",
     {
      "person": false
     }
@@ -49,7 +49,7 @@
      "metal": "steel_brushed",
      "cloth": "cloth_navy"
     },
-    "plataforma cheia",
+    "full platform",
     {
      "person": false
     }
@@ -60,7 +60,7 @@
      "coat": false,
      "metal": "chrome"
     },
-    "vazio",
+    "empty",
     {
      "person": false
     }
@@ -71,14 +71,14 @@
     {
      "w": 1.3
     },
-    "um caixa",
+    "one teller",
     {
      "person": false
     }
    ],
    [
     {},
-    "2, como vem",
+    "2, as it comes",
     {
      "person": false
     }
@@ -88,7 +88,7 @@
      "w": 4.4,
      "low": false
     },
-    "3 altos",
+    "3 tall",
     {
      "person": false
     }
@@ -100,7 +100,7 @@
      "d": 1.2,
      "h": 2.6
     },
-    "largos e altos",
+    "wide and tall",
     {
      "person": false
     }
@@ -111,7 +111,7 @@
      "lit": false,
      "front": "walnut_warm"
     },
-    "sem divisórias, apagado",
+    "without dividers, switched off",
     {
      "person": false
     }
@@ -120,7 +120,7 @@
     {
      "w": 7.5
     },
-    "7,50 m",
+    "7.50 m",
     {
      "person": false
     }
@@ -132,14 +132,14 @@
      "w": 1.4,
      "rows": 1
     },
-    "uma fita",
+    "one belt",
     {
      "person": false
     }
    ],
    [
     {},
-    "2 fileiras, como vem",
+    "2 rows, as it comes",
     {
      "person": false
     }
@@ -149,7 +149,7 @@
      "rows": 3,
      "w": 6
     },
-    "3 fileiras de 6 m",
+    "3 rows of 6 m",
     {
      "person": false
     }
@@ -161,7 +161,7 @@
      "metal": "brass",
      "cloth": "cloth_wine"
     },
-    "corda",
+    "rope",
     {
      "person": false
     }
@@ -172,7 +172,7 @@
      "rows": 3,
      "lane": 1.5
     },
-    "corda, 3 fileiras",
+    "rope, 3 rows",
     {
      "person": false
     }
@@ -182,7 +182,7 @@
      "w": 10,
      "rows": 5
     },
-    "10 m, 5 fileiras",
+    "10 m, 5 rows",
     {
      "person": false
     }

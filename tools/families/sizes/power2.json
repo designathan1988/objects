@@ -7,7 +7,7 @@
      "h": 4,
      "belt": 0.6
     },
-    "14 m, correia de 60 cm"
+    "14 m, belt of 60 cm"
    ],
    [
     {
@@ -15,11 +15,11 @@
      "h": 6,
      "walk": false
     },
-    "20 m, sem passarela"
+    "20 m, without walkway"
    ],
    [
     {},
-    "28 m, como vem"
+    "28 m, as it comes"
    ],
    [
     {
@@ -28,7 +28,7 @@
      "end": "tower",
      "hood": true
     },
-    "36 m, torre, coberta"
+    "36 m, tower, covered"
    ],
    [
     {
@@ -37,7 +37,7 @@
      "belt": 1.4,
      "paint": "safety_yellow"
     },
-    "50 m, 1,40 m"
+    "50 m, 1.40 m"
    ],
    [
     {
@@ -46,7 +46,7 @@
      "belt": 2,
      "end": "tower"
     },
-    "70 m, 2,00 m"
+    "70 m, 2.00 m"
    ]
   ],
   "fuel_tank": [
@@ -55,7 +55,7 @@
      "w": 5,
      "h": 4
     },
-    "5,00 x 4,00 m"
+    "5.00 x 4.00 m"
    ],
    [
     {
@@ -63,11 +63,11 @@
      "h": 10,
      "roof": "dome"
     },
-    "8,00 x 10,00 m, domo"
+    "8.00 x 10.00 m, dome"
    ],
    [
     {},
-    "12,00 m, como vem"
+    "12.00 m, as it comes"
    ],
    [
     {
@@ -75,7 +75,7 @@
      "h": 8,
      "roof": "float"
     },
-    "18,00 m, teto flutuante"
+    "18.00 m, floating roof"
    ],
    [
     {
@@ -84,7 +84,7 @@
      "bund": false,
      "mark": "lacquer_blue"
     },
-    "25,00 m, sem bacia"
+    "25.00 m, without bund"
    ],
    [
     {
@@ -92,7 +92,7 @@
      "h": 18,
      "roof": "dome"
     },
-    "36,00 x 18,00 m"
+    "36.00 x 18.00 m"
    ]
   ],
   "solar_farm": [
@@ -109,11 +109,11 @@
      "d": 18,
      "cabin": false
     },
-    "22 x 18 m, sem cabine"
+    "22 x 18 m, without cabin"
    ],
    [
     {},
-    "28 x 30 m, como vem"
+    "28 x 30 m, as it comes"
    ],
    [
     {
@@ -130,7 +130,7 @@
      "tilt": 28,
      "h": 3.2
     },
-    "60 x 45 m, 28 graus"
+    "60 x 45 m, 28 degrees"
    ],
    [
     {

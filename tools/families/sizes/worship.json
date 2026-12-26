@@ -5,7 +5,7 @@
     {
      "w": 1.3
     },
-    "1,30 m, 2 lugares"
+    "1.30 m, 2 seats"
    ],
    [
     {
@@ -14,11 +14,11 @@
      "ornament": "none",
      "knee": false
     },
-    "2,20 m, laterais retas"
+    "2.20 m, straight ends"
    ],
    [
     {},
-    "3,20 m, como vem"
+    "3.20 m, as it comes"
    ],
    [
     {
@@ -28,7 +28,7 @@
      "pads": true,
      "wood": "walnut_warm"
     },
-    "4,00 m, gótico, estofado"
+    "4.00 m, gothic, padded"
    ],
    [
     {
@@ -37,7 +37,7 @@
      "d": 0.7,
      "wood": "painted_white"
     },
-    "5,00 m, encosto alto"
+    "5.00 m, high back"
    ],
    [
     {
@@ -45,7 +45,7 @@
      "pads": true,
      "cloth": "cloth_navy"
     },
-    "6,00 m, 10 lugares"
+    "6.00 m, 10 seats"
    ]
   ],
   "organ": [
@@ -56,7 +56,7 @@
      "h": 2.9,
      "manuals": 1
     },
-    "1,90 x 2,90 m, um teclado"
+    "1.90 x 2.90 m, one keyboard"
    ],
    [
     {
@@ -65,11 +65,11 @@
      "form": "level",
      "tops": "none"
     },
-    "2,60 m, torres iguais"
+    "2.60 m, equal towers"
    ],
    [
     {},
-    "3,20 x 4,00 m, como vem"
+    "3.20 x 4.00 m, as it comes"
    ],
    [
     {
@@ -78,7 +78,7 @@
      "form": "sides",
      "manuals": 3
     },
-    "4,60 x 5,00 m, 3 teclados"
+    "4.60 x 5.00 m, 3 keyboards"
    ],
    [
     {
@@ -86,7 +86,7 @@
      "h": 6.5,
      "wood": "painted_white"
     },
-    "6,00 x 6,50 m"
+    "6.00 x 6.50 m"
    ],
    [
     {
@@ -95,7 +95,7 @@
      "d": 2.6,
      "wood": "walnut_warm"
     },
-    "8,00 x 8,00 m"
+    "8.00 x 8.00 m"
    ]
   ],
   "candle_stand": [
@@ -105,7 +105,7 @@
      "h": 0.95,
      "tall": 0.3
     },
-    "uma vela, 0,95 m"
+    "one candle, 0.95 m"
    ],
    [
     {
@@ -113,7 +113,7 @@
      "h": 1.6,
      "tall": 0.5
     },
-    "uma vela, 1,60 m"
+    "one candle, 1.60 m"
    ],
    [
     {
@@ -121,11 +121,11 @@
      "arms": 3,
      "h": 1.1
     },
-    "3 velas, 0,40 m"
+    "3 candles, 0.40 m"
    ],
    [
     {},
-    "7 velas, como vem"
+    "7 candles, as it comes"
    ],
    [
     {
@@ -134,7 +134,7 @@
      "tiers": 3,
      "h": 1.1
     },
-    "velário de 3 degraus"
+    "votive stand of 3 steps"
    ],
    [
     {
@@ -144,7 +144,7 @@
      "h": 1.6,
      "metal": "iron_black"
     },
-    "velário, 1,60 m, 6 degraus"
+    "votive stand, 1.60 m, 6 steps"
    ]
   ]
  }

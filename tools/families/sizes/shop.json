@@ -5,11 +5,11 @@
     {
      "w": 1.5
     },
-    "1,50 m, o mínimo"
+    "1.50 m, the minimum"
    ],
    [
     {},
-    "1,80 m, como vem"
+    "1.80 m, as it comes"
    ],
    [
     {
@@ -18,7 +18,7 @@
      "num": 7,
      "accent": "safety_green"
     },
-    "2,20 m, 80 cm para ensacar"
+    "2.20 m, 80 cm for bagging"
    ],
    [
     {
@@ -28,7 +28,7 @@
      "top": "granite_black",
      "body": "oak_natural"
     },
-    "2,60 x 1,00 m"
+    "2.60 x 1.00 m"
    ],
    [
     {
@@ -38,7 +38,7 @@
      "accent": "safety_red",
      "pack": 1.0
     },
-    "3,20 x 1,10 m"
+    "3.20 x 1.10 m"
    ],
    [
     {
@@ -50,7 +50,7 @@
      "accent": "lacquer_terracotta",
      "pack": 1.2
     },
-    "4,00 x 1,30 m"
+    "4.00 x 1.30 m"
    ]
   ],
   "gondola_shelf": [
@@ -60,11 +60,11 @@
      "h": 1.0,
      "d": 0.6
     },
-    "0,60 x 1,00 m"
+    "0.60 x 1.00 m"
    ],
    [
     {},
-    "1,00 x 1,60 m, como vem"
+    "1.00 x 1.60 m, as it comes"
    ],
    [
     {
@@ -73,7 +73,7 @@
      "d": 0.8,
      "accent": "safety_green"
     },
-    "2,00 x 1,40 m"
+    "2.00 x 1.40 m"
    ],
    [
     {
@@ -83,7 +83,7 @@
      "sides": "single",
      "body": "lacquer_white"
     },
-    "2,00 x 2,20 m, de parede"
+    "2.00 x 2.20 m, against the wall"
    ],
    [
     {
@@ -92,7 +92,7 @@
      "gap": 0.45,
      "shelf": "oak_natural"
     },
-    "3,00 x 1,80 m, prateleiras a 45 cm"
+    "3.00 x 1.80 m, shelves at 45 cm"
    ],
    [
     {
@@ -101,7 +101,7 @@
      "d": 1.2,
      "gap": 0.3
     },
-    "4,00 x 2,20 m"
+    "4.00 x 2.20 m"
    ]
   ],
   "refrigerated_display": [
@@ -110,18 +110,18 @@
      "w": 0.7,
      "h": 1.4
     },
-    "0,70 x 1,40 m"
+    "0.70 x 1.40 m"
    ],
    [
     {},
-    "1,30 x 2,00 m, como vem"
+    "1.30 x 2.00 m, as it comes"
    ],
    [
     {
      "w": 1.5,
      "shut": "doors"
     },
-    "1,50 m, duas portas",
+    "1.50 m, two doors",
     {
      "open": {
       "door:0": 0.6
@@ -133,7 +133,7 @@
      "w": 2.5,
      "accent": "safety_green"
     },
-    "2,50 m"
+    "2.50 m"
    ],
    [
     {
@@ -145,7 +145,7 @@
      "inner": "lacquer_white",
      "accent": "lacquer_terracotta"
     },
-    "3,75 m com portas",
+    "3.75 m with doors",
     {
      "open": {
       "door:2": 0.7
@@ -159,7 +159,7 @@
      "gap": 0.28,
      "accent": "safety_red"
     },
-    "5,00 x 2,30 m"
+    "5.00 x 2.30 m"
    ]
   ]
  }

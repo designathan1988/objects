@@ -8,18 +8,18 @@
      "h": 3,
      "wheels": true
     },
-    "1,60 m, torre com rodas"
+    "1.60 m, tower on wheels"
    ],
    [
     {
      "w": 3.2,
      "h": 4
     },
-    "3,20 m"
+    "3.20 m"
    ],
    [
     {},
-    "6,20 m, como vem"
+    "6.20 m, as it comes"
    ],
    [
     {
@@ -28,14 +28,14 @@
      "bay": 2.5,
      "d": 1.2
     },
-    "8,00 m, vãos de 2,50 m"
+    "8.00 m, bays of 2.50 m"
    ],
    [
     {
      "w": 11,
      "h": 9.5
     },
-    "11,00 m"
+    "11.00 m"
    ],
    [
     {
@@ -44,7 +44,7 @@
      "h": 12.6,
      "bay": 3
     },
-    "14,00 m, o maior"
+    "14.00 m, the largest"
    ]
   ],
   "hoarding": [
@@ -54,18 +54,18 @@
      "h": 1.8,
      "gate": "none"
     },
-    "2,20 m, sem portão"
+    "2.20 m, without gate"
    ],
    [
     {
      "w": 5,
      "gate": "small"
     },
-    "5,00 m, porta de pedestre"
+    "5.00 m, pedestrian door"
    ],
    [
     {},
-    "8,80 m, como vem"
+    "8.80 m, as it comes"
    ],
    [
     {
@@ -75,7 +75,7 @@
      "body": "signal_white",
      "band": "signal_orange"
     },
-    "12,00 m, telha metálica"
+    "12.00 m, metal sheet"
    ],
    [
     {
@@ -83,7 +83,7 @@
      "h": 3,
      "d": 1.2
     },
-    "17,00 m"
+    "17.00 m"
    ],
    [
     {
@@ -92,7 +92,7 @@
      "d": 1.6,
      "kind": "sheet"
     },
-    "24,00 m, o maior"
+    "24.00 m, the largest"
    ]
   ],
   "brick_pile": [
@@ -103,18 +103,18 @@
      "h": 0.45,
      "used": 0
     },
-    "1,00 m, um palete baixo"
+    "1.00 m, one low pallet"
    ],
    [
     {},
-    "2,35 m, como vem"
+    "2.35 m, as it comes"
    ],
    [
     {
      "kind": "concrete",
      "used": 0.6
     },
-    "2,35 m, blocos de concreto"
+    "2.35 m, concrete blocks"
    ],
    [
     {
@@ -123,7 +123,7 @@
      "kind": "solid",
      "used": 0.2
     },
-    "3,50 m, tijolo maciço"
+    "3.50 m, solid brick"
    ],
    [
     {
@@ -131,7 +131,7 @@
      "used": 1,
      "straps": false
     },
-    "4,00 m, quase no fim"
+    "4.00 m, almost used up"
    ],
    [
     {
@@ -139,7 +139,7 @@
      "d": 1.4,
      "h": 1.6
     },
-    "4,80 m, o maior"
+    "4.80 m, the largest"
    ]
   ]
  }

@@ -10,7 +10,7 @@
      "frame": "oak_natural",
      "duvet_m": "cloth_olive"
     },
-    "1,38 x 1,90 m, ripas"
+    "1.38 x 1.90 m, slats"
    ],
    [
     {
@@ -21,7 +21,7 @@
      "linen_m": "linen",
      "accent": "cloth_terracotta"
     },
-    "1,60 m, com gavetas",
+    "1.60 m, with drawers",
     {
      "open": {
       "drawer:1": 0.8
@@ -31,7 +31,7 @@
    ],
    [
     {},
-    "1,60 x 2,00 m, como vem"
+    "1.60 x 2.00 m, as it comes"
    ],
    [
     {
@@ -43,7 +43,7 @@
      "duvet_m": "cloth_sand",
      "accent": "cloth_navy"
     },
-    "1,80 m, box sem cabeceira"
+    "1.80 m, box base without headboard"
    ],
    [
     {
@@ -56,7 +56,7 @@
      "duvet_m": "cloth_cream",
      "accent": "cloth_petrol"
     },
-    "1,95 m, cabeceira de 1,35 m"
+    "1.95 m, headboard of 1.35 m"
    ],
    [
     {
@@ -68,7 +68,7 @@
      "duvet_m": "cloth_graphite",
      "accent": "cloth_wine"
     },
-    "2,20 x 2,30 m"
+    "2.20 x 2.30 m"
    ]
   ],
   "wardrobe": [
@@ -79,11 +79,11 @@
      "front": "lacquer_white",
      "body": "lacquer_white"
     },
-    "0,80 m, duas portas"
+    "0.80 m, two doors"
    ],
    [
     {},
-    "1,60 m, como vem"
+    "1.60 m, as it comes"
    ],
    [
     {
@@ -95,7 +95,7 @@
      "body": "oak_natural",
      "metal": "iron_black"
     },
-    "2,00 m, de correr",
+    "2.00 m, sliding",
     {
      "open": {
       "glide:0": 0.7
@@ -111,7 +111,7 @@
      "glassy": false,
      "pull": "knob"
     },
-    "2,50 x 2,50 m, seis portas",
+    "2.50 x 2.50 m, six doors",
     {
      "open": {
       "door:2": 1,
@@ -127,7 +127,7 @@
      "front": "oak_natural",
      "body": "oak_natural"
     },
-    "3,00 m, três portas de correr"
+    "3.00 m, three sliding doors"
    ],
    [
     {
@@ -138,7 +138,7 @@
      "low": false,
      "pull": "cut"
     },
-    "4,00 x 2,80 m",
+    "4.00 x 2.80 m",
     {
      "open": {
       "door:0": 1,
@@ -155,11 +155,11 @@
      "w": 1.2,
      "led_": false
     },
-    "1,20 m"
+    "1.20 m"
    ],
    [
     {},
-    "2,70 m, como vem"
+    "2.70 m, as it comes"
    ],
    [
     {
@@ -169,7 +169,7 @@
      "back_m": "lacquer_white",
      "front": "oak_natural"
     },
-    "em L à esquerda",
+    "L-shaped to the left",
     {
      "azimuth": 30,
      "raise": 16
@@ -182,7 +182,7 @@
      "body": "walnut_warm",
      "full": 0.6
     },
-    "3,60 m, meio cheio"
+    "3.60 m, half full"
    ],
    [
     {
@@ -192,7 +192,7 @@
      "h": 2.6,
      "full": 1
     },
-    "em L à direita, 3,20 x 3,20 m",
+    "L-shaped to the right, 3.20 x 3.20 m",
     {
      "azimuth": -30,
      "raise": 16
@@ -207,7 +207,7 @@
      "back_m": "oak_natural",
      "front": "ebonised"
     },
-    "6,00 x 3,00 m"
+    "6.00 x 3.00 m"
    ]
   ]
  }

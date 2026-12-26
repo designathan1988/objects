@@ -8,11 +8,11 @@
      "h": 0.8,
      "load": 0.3
     },
-    "1,80 m, a menor"
+    "1.80 m, the smallest"
    ],
    [
     {},
-    "2,70 m, como vem"
+    "2.70 m, as it comes"
    ],
    [
     {
@@ -23,7 +23,7 @@
      "what": "empty",
      "body": "signal_orange"
     },
-    "3,40 m, com tampas"
+    "3.40 m, with lids"
    ],
    [
     {
@@ -33,7 +33,7 @@
      "kind": "roll",
      "what": "earth"
     },
-    "4,00 m, rolo com terra"
+    "4.00 m, roll-off with earth"
    ],
    [
     {
@@ -44,7 +44,7 @@
      "body": "machine_green",
      "rust": 0.8
     },
-    "6,00 m, rolo com entulho"
+    "6.00 m, roll-off with rubble"
    ],
    [
     {
@@ -55,7 +55,7 @@
      "lids": true,
      "rust": 0
     },
-    "7,00 m, rolo alto com tampas"
+    "7.00 m, high roll-off with lids"
    ]
   ],
   "recycling_station": [
@@ -65,7 +65,7 @@
      "d": 1.4,
      "h": 2.4
     },
-    "2,00 m, a menor"
+    "2.00 m, the smallest"
    ],
    [
     {
@@ -74,11 +74,11 @@
      "h": 2.5,
      "form": "wing"
     },
-    "3,00 m, cobertura em asa"
+    "3.00 m, wing roof"
    ],
    [
     {},
-    "4,60 m, como vem"
+    "4.60 m, as it comes"
    ],
    [
     {
@@ -88,7 +88,7 @@
      "form": "wing",
      "lamps": false
     },
-    "6,00 m, em asa sem luz"
+    "6.00 m, wing without light"
    ],
    [
     {
@@ -96,7 +96,7 @@
      "d": 2.4,
      "h": 3
     },
-    "7,50 m"
+    "7.50 m"
    ],
    [
     {
@@ -104,7 +104,7 @@
      "d": 3,
      "h": 3.4
     },
-    "9,00 m, a maior"
+    "9.00 m, the largest"
    ]
   ],
   "sorting_line": [
@@ -115,18 +115,18 @@
      "h": 4,
      "yp": 1.2
     },
-    "6,00 m, plataforma baixa"
+    "6.00 m, low platform"
    ],
    [
     {
      "w": 7.5,
      "roof": false
     },
-    "7,50 m, sem cobertura"
+    "7.50 m, without roof"
    ],
    [
     {},
-    "9,60 m, como vem"
+    "9.60 m, as it comes"
    ],
    [
     {
@@ -135,7 +135,7 @@
      "yp": 2.4,
      "h": 5
     },
-    "11,00 m, plataforma alta"
+    "11.00 m, high platform"
    ],
    [
     {
@@ -143,7 +143,7 @@
      "bins": false,
      "body": "lacquer_blue"
     },
-    "12,50 m, baias vazias"
+    "12.50 m, empty bays"
    ],
    [
     {
@@ -152,7 +152,7 @@
      "h": 5.4,
      "yp": 2.6
     },
-    "14,00 m, a maior"
+    "14.00 m, the largest"
    ]
   ]
  }

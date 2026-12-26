@@ -1,23 +1,23 @@
 {"interior.industry": {
  "rack": [
-  [{"w": 1.5, "h": 1.8, "per": 1}, "1,50 x 1,80 m, um palete"],
-  [{"w": 2.7, "h": 3.4, "per": 2, "gap": 1.6}, "2,70 m, dois paletes por vão"],
-  [{}, "4,00 x 3,20 m, como vem"],
-  [{"w": 7.6, "h": 4.4, "gap": 1.45, "post": "galvanised"}, "7,60 x 4,40 m, dois vãos"],
-  [{"w": 9.4, "h": 5, "per": 2, "gap": 1.25, "full": 0.6, "beam": "safety_yellow"}, "9,40 x 5,00 m, 60% cheio"],
-  [{"w": 12, "h": 6.2, "gap": 1.2}, "12,00 x 6,20 m"]],
+  [{"w": 1.5, "h": 1.8, "per": 1}, "1.50 x 1.80 m, one pallet"],
+  [{"w": 2.7, "h": 3.4, "per": 2, "gap": 1.6}, "2.70 m, two pallets per bay"],
+  [{}, "4.00 x 3.20 m, as it comes"],
+  [{"w": 7.6, "h": 4.4, "gap": 1.45, "post": "galvanised"}, "7.60 x 4.40 m, two bays"],
+  [{"w": 9.4, "h": 5, "per": 2, "gap": 1.25, "full": 0.6, "beam": "safety_yellow"}, "9.40 x 5.00 m, 60% full"],
+  [{"w": 12, "h": 6.2, "gap": 1.2}, "12.00 x 6.20 m"]],
  "assembly_line": [
-  [{"w": 3.4}, "3,40 m, dois postos"],
-  [{}, "5,40 m, como vem"],
-  [{"w": 6.6, "h": 2.7, "second": "signal_orange", "deck": 0.9}, "6,60 m, esteira a 90 cm"],
-  [{"w": 8, "work": false, "mat": false}, "8,00 m, vazia"],
-  [{"w": 9.5, "d": 2.1, "body": "lacquer_blue", "second": "machine_grey"}, "9,50 x 2,10 m"],
-  [{"w": 12}, "12,00 m, oito postos"]],
+  [{"w": 3.4}, "3.40 m, two stations"],
+  [{}, "5.40 m, as it comes"],
+  [{"w": 6.6, "h": 2.7, "second": "signal_orange", "deck": 0.9}, "6.60 m, belt at 90 cm"],
+  [{"w": 8, "work": false, "mat": false}, "8.00 m, empty"],
+  [{"w": 9.5, "d": 2.1, "body": "lacquer_blue", "second": "machine_grey"}, "9.50 x 2.10 m"],
+  [{"w": 12}, "12.00 m, eight stations"]],
  "overhead_crane": [
-  [{"w": 3.5, "d": 3, "h": 3.2, "tons": "t2"}, "3,50 x 3,00 m, 2 t"],
-  [{}, "6,00 x 5,00 m, como vem"],
-  [{"w": 6, "d": 8, "h": 5, "load_": true}, "6,00 x 8,00 m, com carga", {"open": {"hook": 0.5, "bridge": 0.5, "trolley": 0.4}}],
-  [{"w": 9, "d": 6, "h": 5.5, "body": "signal_orange"}, "9,00 x 6,00 m"],
-  [{"w": 11, "d": 12, "h": 6.5, "tons": "t10"}, "11,00 x 12,00 m, 10 t"],
-  [{"w": 14, "d": 16, "h": 8, "tons": "t10"}, "14,00 x 16,00 m, 8 m de altura"]]
+  [{"w": 3.5, "d": 3, "h": 3.2, "tons": "t2"}, "3.50 x 3.00 m, 2 t"],
+  [{}, "6.00 x 5.00 m, as it comes"],
+  [{"w": 6, "d": 8, "h": 5, "load_": true}, "6.00 x 8.00 m, with load", {"open": {"hook": 0.5, "bridge": 0.5, "trolley": 0.4}}],
+  [{"w": 9, "d": 6, "h": 5.5, "body": "signal_orange"}, "9.00 x 6.00 m"],
+  [{"w": 11, "d": 12, "h": 6.5, "tons": "t10"}, "11.00 x 12.00 m, 10 t"],
+  [{"w": 14, "d": 16, "h": 8, "tons": "t10"}, "14.00 x 16.00 m, 8 m high"]]
 }}

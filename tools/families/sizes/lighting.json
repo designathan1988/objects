@@ -8,7 +8,7 @@
      "form": "tube",
      "shade": "iron_black"
     },
-    "cilindro de 14 cm",
+    "cylinder of 14 cm",
     {
      "raise": -4,
      "azimuth": 22,
@@ -18,7 +18,7 @@
    ],
    [
     {},
-    "meia esfera de 36 cm, como vem",
+    "half sphere of 36 cm, as it comes",
     {
      "raise": -4,
      "azimuth": 22,
@@ -34,7 +34,7 @@
      "h": 0.9,
      "form": "globe"
     },
-    "três globos de 25 cm",
+    "three globes of 25 cm",
     {
      "raise": -4,
      "azimuth": 22,
@@ -51,7 +51,7 @@
      "form": "cone",
      "shade": "iron_black"
     },
-    "quatro cones",
+    "four cones",
     {
      "raise": -4,
      "azimuth": 22,
@@ -66,7 +66,7 @@
      "form": "drum",
      "shade": "shade_cloth"
     },
-    "tambor de 60 cm",
+    "drum of 60 cm",
     {
      "raise": -4,
      "azimuth": 22,
@@ -83,7 +83,7 @@
      "shade": "copper",
      "metal": "iron_black"
     },
-    "seis cúpulas em 4,70 m",
+    "six shades over 4.70 m",
     {
      "raise": -4,
      "azimuth": 22,
@@ -100,7 +100,7 @@
      "crystals": false,
      "metal": "iron_black"
     },
-    "45 cm, quatro velas",
+    "45 cm, four candles",
     {
      "raise": -4,
      "azimuth": 22,
@@ -110,7 +110,7 @@
    ],
    [
     {},
-    "80 cm, como vem",
+    "80 cm, as it comes",
     {
      "raise": -4,
      "azimuth": 22,
@@ -125,7 +125,7 @@
      "top_": "shade",
      "crystals": false
     },
-    "90 cm, com cúpulas",
+    "90 cm, with shades",
     {
      "raise": -4,
      "azimuth": 22,
@@ -139,7 +139,7 @@
      "h": 1.3,
      "metal": "chrome"
     },
-    "1,20 m, dois andares",
+    "1.20 m, two tiers",
     {
      "raise": -4,
      "azimuth": 22,
@@ -155,7 +155,7 @@
      "shade": "cloth_wine",
      "metal": "gold"
     },
-    "1,40 m, cúpulas vinho",
+    "1.40 m, wine-red shades",
     {
      "raise": -4,
      "azimuth": 22,
@@ -169,7 +169,7 @@
      "h": 2.2,
      "metal": "brass"
     },
-    "1,80 m, com corrente longa",
+    "1.80 m, with a long chain",
     {
      "raise": -4,
      "azimuth": 22,
@@ -183,7 +183,7 @@
     {
      "w": 0.5
     },
-    "0,50 m",
+    "0.50 m",
     {
      "raise": -16,
      "azimuth": 26,
@@ -193,7 +193,7 @@
    ],
    [
     {},
-    "1,50 m, como vem",
+    "1.50 m, as it comes",
     {
      "raise": -16,
      "azimuth": 26,
@@ -208,7 +208,7 @@
      "metal": "alu_white",
      "fan": 0
     },
-    "2,40 m, campânula",
+    "2.40 m, bell",
     {
      "raise": -16,
      "azimuth": 26,
@@ -223,7 +223,7 @@
      "lean": 60,
      "metal": "steel_brushed"
     },
-    "3,00 m, pendurado a 60 cm",
+    "3.00 m, hung at 60 cm",
     {
      "raise": -16,
      "azimuth": 26,
@@ -238,7 +238,7 @@
      "lean": 15,
      "fan": 60
     },
-    "4,00 m, spots a cada 80 cm",
+    "4.00 m, spotlights every 80 cm",
     {
      "raise": -16,
      "azimuth": 26,
@@ -253,7 +253,7 @@
      "gap": 0.35,
      "form": "bell"
     },
-    "6,00 m, dezessete spots",
+    "6.00 m, seventeen spotlights",
     {
      "raise": -16,
      "azimuth": 26,

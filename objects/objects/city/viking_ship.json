@@ -3,7 +3,7 @@
  "name": {"pt": "Barco viking", "en": "Viking ship"},
  "group": "city.rides",
  "place": "ground",
- "source": "Medidas de mercado: barcos de 40 lugares ocupam 24,5 x 11 m e têm 13,5 m de altura parados (8 fileiras de 5, até 70 graus); os de 72 lugares, 29,5 x 12 m; os maiores têm cerca de 20 m de altura; balançam 65 a 75 graus para cada lado",
+ "source": "Market sizes: ships of 40 seats take up 24.5 x 11 m and are 13.5 m high at rest (8 rows of 5, up to 70 degrees); those of 72 seats, 29.5 x 12 m; the largest are about 20 m high; they swing 65 to 75 degrees to each side",
  "box": ["fw * 2 + 0.2", "h", "d"],
  "clear": {"front": 2},
  "over": 0.12,

@@ -7,18 +7,18 @@
      "d": 0.75,
      "sinks": "none"
     },
-    "1,50 x 0,75 m, um lado"
+    "1.50 x 0.75 m, one side"
    ],
    [
     {
      "w": 2.4,
      "d": 0.75
     },
-    "2,40 m, um lado, com cuba"
+    "2.40 m, one side, with sink"
    ],
    [
     {},
-    "3,00 x 1,50 m, como vem"
+    "3.00 x 1.50 m, as it comes"
    ],
    [
     {
@@ -26,7 +26,7 @@
      "sinks": "both",
      "front": "lacquer_blue"
     },
-    "4,40 m, cuba nas duas pontas"
+    "4.40 m, sink at both ends"
    ],
    [
     {
@@ -36,7 +36,7 @@
      "body": "oak_natural",
      "front": "oak_natural"
     },
-    "5,60 m, sem prateleira"
+    "5.60 m, without shelf"
    ],
    [
     {
@@ -44,7 +44,7 @@
      "d": 1.7,
      "sinks": "both"
     },
-    "7,20 x 1,70 m"
+    "7.20 x 1.70 m"
    ]
   ],
   "cafeteria_table": [
@@ -52,7 +52,7 @@
     {
      "w": 1.2
     },
-    "1,20 m, 4 lugares"
+    "1.20 m, 4 seats"
    ],
    [
     {
@@ -62,11 +62,11 @@
      "seat_": "plastic_yellow",
      "edge": "plastic_yellow"
     },
-    "1,80 x 0,60 m de altura, infantil"
+    "1.80 x 0.60 m high, for children"
    ],
    [
     {},
-    "2,40 m, 8 lugares, como vem"
+    "2.40 m, 8 seats, as it comes"
    ],
    [
     {
@@ -76,7 +76,7 @@
      "edge": "oak_natural",
      "top": "oak_natural"
     },
-    "3,00 m, bancos corridos"
+    "3.00 m, long benches"
    ],
    [
     {
@@ -84,7 +84,7 @@
      "seat_": "plastic_red",
      "edge": "plastic_red"
     },
-    "4,20 m, 14 lugares"
+    "4.20 m, 14 seats"
    ],
    [
     {
@@ -94,7 +94,7 @@
      "seat_": "plastic_green",
      "edge": "plastic_green"
     },
-    "6,00 m, 20 lugares com encosto"
+    "6.00 m, 20 seats with back"
    ]
   ],
   "library_shelf": [
@@ -103,7 +103,7 @@
      "w": 1,
      "h": 1.1
     },
-    "1,00 x 1,10 m, baixa"
+    "1.00 x 1.10 m, low"
    ],
    [
     {
@@ -111,11 +111,11 @@
      "h": 1.5,
      "wood": "lacquer_white"
     },
-    "1,90 x 1,50 m"
+    "1.90 x 1.50 m"
    ],
    [
     {},
-    "2,80 x 2,10 m, como vem"
+    "2.80 x 2.10 m, as it comes"
    ],
    [
     {
@@ -124,7 +124,7 @@
      "wood": "walnut_warm",
      "metal": "iron_black"
     },
-    "3,70 m, quatro vãos"
+    "3.70 m, four bays"
    ],
    [
     {
@@ -132,7 +132,7 @@
      "h": 2.3,
      "full": 0.6
     },
-    "4,60 x 2,30 m, meio cheia"
+    "4.60 x 2.30 m, half full"
    ],
    [
     {
@@ -141,7 +141,7 @@
      "d": 0.76,
      "gap": 0.42
     },
-    "5,60 x 2,40 m, seis vãos"
+    "5.60 x 2.40 m, six bays"
    ]
   ]
  }

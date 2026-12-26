@@ -3,7 +3,7 @@
  "name": {"pt": "Kamikaze (dois pêndulos)", "en": "Kamikaze (two pendulums)"},
  "group": "city.rides",
  "place": "ground",
- "source": "Medidas de mercado: kamikaze de dois braços: 32 lugares em duas gôndolas de 16 (24 a 40 aqui), cerca de 17 m de altura parado e 20 m com a gôndola no alto, eixo a 10 m, até 14 voltas por minuto, estrado a 80 cm do chão sobre uma carreta; medidas tiradas de fotografias, com pessoas e grades por escala",
+ "source": "Market sizes: kamikaze with two arms: 32 seats in two gondolas of 16 (24 to 40 here), about 17 m high at rest and 20 m with the gondola at the top, axle at 10 m, up to 14 turns per minute, deck 80 cm above the ground on a trailer; sizes taken from photographs, with people and fences as the scale",
  "box": ["w", "h", "d"],
  "clear": {"left": "max(0, rs - w / 2)", "right": "max(0, rs - w / 2)", "front": 2},
  "over": 0.16,

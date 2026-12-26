@@ -8,7 +8,7 @@
      "h": 2.15,
      "leafs": "single"
     },
-    "1,80 x 1,60 m, porta simples"
+    "1.80 x 1.60 m, single door"
    ],
    [
     {
@@ -18,11 +18,11 @@
      "body": "painted_sage",
      "win": false
     },
-    "2,40 x 2,20 m, sem janela"
+    "2.40 x 2.20 m, without window"
    ],
    [
     {},
-    "3,50 x 3,00 m, como vem"
+    "3.50 x 3.00 m, as it comes"
    ],
    [
     {
@@ -33,7 +33,7 @@
      "body": "weathered",
      "tile": "roof_clay"
     },
-    "4,00 x 3,60 m, 30 graus"
+    "4.00 x 3.60 m, 30 degrees"
    ],
    [
     {
@@ -44,7 +44,7 @@
      "body": "sheet_graphite",
      "tile": "sheet_galvanised"
     },
-    "4,50 x 5,00 m, chapa"
+    "4.50 x 5.00 m, sheet metal"
    ],
    [
     {
@@ -54,7 +54,7 @@
      "pitch": 25,
      "body": "walnut_warm"
     },
-    "6,00 x 8,00 x 4,00 m"
+    "6.00 x 8.00 x 4.00 m"
    ]
   ],
   "greenhouse": [
@@ -65,7 +65,7 @@
      "h": 2.6,
      "eave": 1.8
     },
-    "3,00 x 4,00 m"
+    "3.00 x 4.00 m"
    ],
    [
     {
@@ -75,11 +75,11 @@
      "eave": 2.1,
      "metal": "iron_black"
     },
-    "4,50 x 6,00 m, estrutura preta"
+    "4.50 x 6.00 m, black frame"
    ],
    [
     {},
-    "6,00 x 12,00 m, como vem"
+    "6.00 x 12.00 m, as it comes"
    ],
    [
     {
@@ -91,7 +91,7 @@
      "cover": "film_milky",
      "metal": "galvanised"
     },
-    "6,00 x 12,00 m, arco e filme"
+    "6.00 x 12.00 m, arch and film"
    ],
    [
     {
@@ -100,7 +100,7 @@
      "h": 5,
      "eave": 3
     },
-    "9,00 x 18,00 m, três bancadas"
+    "9.00 x 18.00 m, three benches"
    ],
    [
     {
@@ -110,7 +110,7 @@
      "eave": 3.4,
      "bay": 3
     },
-    "12,00 x 36,00 m, módulo de 3 m"
+    "12.00 x 36.00 m, module of 3 m"
    ]
   ],
   "garden_fountain": [
@@ -121,7 +121,7 @@
      "tiers": 1,
      "curb": 0.25
     },
-    "0,90 m, uma taça"
+    "0.90 m, one bowl"
    ],
    [
     {
@@ -130,11 +130,11 @@
      "stone": "marble_warm",
      "lining": "tile_navy"
     },
-    "1,40 m, mármore"
+    "1.40 m, marble"
    ],
    [
     {},
-    "1,70 m, como vem"
+    "1.70 m, as it comes"
    ],
    [
     {
@@ -142,7 +142,7 @@
      "h": 2.6,
      "tiers": 3
     },
-    "2,60 m, três taças"
+    "2.60 m, three bowls"
    ],
    [
     {
@@ -151,7 +151,7 @@
      "h": 1.9,
      "stone": "stone_ashlar"
     },
-    "painel de 2,40 m, bicas"
+    "panel of 2.40 m, spouts"
    ],
    [
     {
@@ -160,7 +160,7 @@
      "tiers": 4,
      "flow": 1
     },
-    "4,00 m, quatro taças"
+    "4.00 m, four bowls"
    ]
   ]
  }

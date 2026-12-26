@@ -1,23 +1,23 @@
 {"city.rail": {
  "track": [
-  [{"h": 0.45, "rail": "tr45"}, "bitola métrica, TR-45", {"path": [[-2, 0], [2, 0]]}],
-  [{}, "como vem, em curva", {"path": [[-4, 0], [0, 0], [3.8, -1.4]]}],
-  [{"gauge": "standard", "kind": "concrete", "rail": "uic60"}, "1,435 m, concreto", {"path": [[-4, 0], [4, 0]]}],
-  [{"gauge": "broad", "kind": "concrete", "h": 0.7}, "1,60 m, lastro alto, curva", {"path": [[-5, 0], [0, 0], [4.6, -1.8]]}],
-  [{"gauge": "broad", "kind": "steel", "pitch": 0.75}, "1,60 m, dormente de aço", {"path": [[-4, 0], [4, 0]]}],
-  [{"h": 1, "gauge": "standard"}, "1,00 m de altura, trecho longo", {"path": [[-9, 0], [0, 0], [8.5, 2.6]]}]],
+  [{"h": 0.45, "rail": "tr45"}, "metre gauge, TR-45", {"path": [[-2, 0], [2, 0]]}],
+  [{}, "as it comes, curved", {"path": [[-4, 0], [0, 0], [3.8, -1.4]]}],
+  [{"gauge": "standard", "kind": "concrete", "rail": "uic60"}, "1.435 m, concrete", {"path": [[-4, 0], [4, 0]]}],
+  [{"gauge": "broad", "kind": "concrete", "h": 0.7}, "1.60 m, deep ballast, curve", {"path": [[-5, 0], [0, 0], [4.6, -1.8]]}],
+  [{"gauge": "broad", "kind": "steel", "pitch": 0.75}, "1.60 m, steel sleeper", {"path": [[-4, 0], [4, 0]]}],
+  [{"h": 1, "gauge": "standard"}, "1.00 m high, long stretch", {"path": [[-9, 0], [0, 0], [8.5, 2.6]]}]],
  "level_crossing": [
-  [{"w": 8, "rw": 3.5, "arms": "none", "panel": "timber", "d": 11}, "rua de 3,50 m, sem cancela"],
-  [{"w": 9, "rw": 6, "panel": "concrete"}, "rua de 6,00 m, concreto"],
-  [{}, "como vem"],
-  [{"arms": "full", "w": 12, "rw": 8}, "pista inteira, 8,00 m"],
-  [{"gauge": "broad", "kind": "concrete", "h": 0.7, "d": 18, "w": 14, "rw": 10}, "1,60 m, rua de 10,00 m"],
-  [{"w": 20, "rw": 14, "d": 24, "h": 0.9, "arms": "full"}, "rua de 14,00 m"]],
+  [{"w": 8, "rw": 3.5, "arms": "none", "panel": "timber", "d": 11}, "street of 3.50 m, without barrier"],
+  [{"w": 9, "rw": 6, "panel": "concrete"}, "street of 6.00 m, concrete"],
+  [{}, "as it comes"],
+  [{"arms": "full", "w": 12, "rw": 8}, "whole roadway, 8.00 m"],
+  [{"gauge": "broad", "kind": "concrete", "h": 0.7, "d": 18, "w": 14, "rw": 10}, "1.60 m, street of 10.00 m"],
+  [{"w": 20, "rw": 14, "d": 24, "h": 0.9, "arms": "full"}, "street of 14.00 m"]],
  "cable_car_tower": [
-  [{"h": 8, "w": 4.4, "sheaves": 4}, "8 m, 4 polias"],
-  [{"h": 11, "form": "lattice", "head": "safety_yellow"}, "11 m, treliça"],
-  [{}, "14 m, como vem"],
-  [{"h": 20, "form": "lattice", "sheaves": 10, "w": 6}, "20 m, treliça"],
-  [{"h": 28, "sheaves": 12, "w": 6.4}, "28 m, 12 polias"],
-  [{"h": 36, "form": "lattice", "sheaves": 14, "w": 7}, "36 m, 14 polias"]]
+  [{"h": 8, "w": 4.4, "sheaves": 4}, "8 m, 4 pulleys"],
+  [{"h": 11, "form": "lattice", "head": "safety_yellow"}, "11 m, truss"],
+  [{}, "14 m, as it comes"],
+  [{"h": 20, "form": "lattice", "sheaves": 10, "w": 6}, "20 m, truss"],
+  [{"h": 28, "sheaves": 12, "w": 6.4}, "28 m, 12 pulleys"],
+  [{"h": 36, "form": "lattice", "sheaves": 14, "w": 7}, "36 m, 14 pulleys"]]
 }}

@@ -9,7 +9,7 @@
      "per": 2,
      "dishes": 0
     },
-    "20 m, uma plataforma"
+    "20 m, one platform"
    ],
    [
     {
@@ -17,11 +17,11 @@
      "w": 4,
      "paint_on": false
     },
-    "28 m, sem pintura"
+    "28 m, unpainted"
    ],
    [
     {},
-    "36 m, como vem"
+    "36 m, as it comes"
    ],
    [
     {
@@ -29,7 +29,7 @@
      "w": 6.5,
      "dishes": 4
     },
-    "50 m, quatro parabólicas"
+    "50 m, four dishes"
    ],
    [
     {
@@ -37,7 +37,7 @@
      "w": 8,
      "plats": 3
     },
-    "65 m, três plataformas"
+    "65 m, three platforms"
    ],
    [
     {
@@ -55,25 +55,25 @@
      "w": 2.4,
      "hh": 2
     },
-    "2,40 m"
+    "2.40 m"
    ],
    [
     {
      "w": 3.6,
      "tilt": 25
     },
-    "3,60 m, baixa no horizonte"
+    "3.60 m, low on the horizon"
    ],
    [
     {},
-    "4,60 m, como vem"
+    "4.60 m, as it comes"
    ],
    [
     {
      "w": 7,
      "tilt": 60
     },
-    "7,00 m"
+    "7.00 m"
    ],
    [
     {
@@ -81,14 +81,14 @@
      "tilt": 35,
      "fence": false
     },
-    "9,00 m"
+    "9.00 m"
    ],
    [
     {
      "w": 13,
      "tilt": 48
     },
-    "13,00 m"
+    "13.00 m"
    ]
   ],
   "radar_dome": [
@@ -97,11 +97,11 @@
      "w": 4,
      "h": 6
     },
-    "domo de 4 m"
+    "dome of 4 m"
    ],
    [
     {},
-    "domo de 7 m, como vem"
+    "dome of 7 m, as it comes"
    ],
    [
     {
@@ -109,14 +109,14 @@
      "h": 15,
      "kind": "bare"
     },
-    "antena à vista, 15 m"
+    "antenna in view, 15 m"
    ],
    [
     {
      "w": 9,
      "h": 18
     },
-    "domo de 9 m a 18 m"
+    "dome of 9 m at 18 m"
    ],
    [
     {
@@ -124,14 +124,14 @@
      "h": 25,
      "room": false
     },
-    "domo de 12 m a 25 m"
+    "dome of 12 m at 25 m"
    ],
    [
     {
      "w": 14,
      "h": 30
     },
-    "domo de 14 m a 30 m"
+    "dome of 14 m at 30 m"
    ]
   ]
  }

@@ -11122,6 +11122,17 @@
    "picture": "objects/pictures/evolution.png"
   },
   {
+   "id": "giant_pendulum",
+   "name": {
+    "pt": "Pêndulo gigante giratório",
+    "en": "Giant pendulum"
+   },
+   "group": "city.rides",
+   "place": "ground",
+   "path": "objects/objects/city/giant_pendulum.json",
+   "picture": "objects/pictures/giant_pendulum.png"
+  },
+  {
    "id": "kamikaze",
    "name": {
     "pt": "Kamikaze (dois pêndulos)",

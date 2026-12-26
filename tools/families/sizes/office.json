@@ -9,11 +9,11 @@
      "legs": "frame",
      "metal": "iron_black"
     },
-    "0,90 x 0,55 m, sem gaveteiro"
+    "0.90 x 0.55 m, without drawer unit"
    ],
    [
     {},
-    "1,40 x 0,70 m, como vem"
+    "1.40 x 0.70 m, as it comes"
    ],
    [
     {
@@ -24,7 +24,7 @@
      "top": "walnut_warm",
      "body": "lacquer_graphite"
     },
-    "1,80 m, gaveteiros dos dois lados"
+    "1.80 m, drawer units on both sides"
    ],
    [
     {
@@ -32,7 +32,7 @@
      "rows": 3,
      "pull": "cut"
     },
-    "2,80 m, dois lugares"
+    "2.80 m, two seats"
    ],
    [
     {
@@ -43,7 +43,7 @@
      "top": "oak_smoked",
      "metal": "iron_black"
     },
-    "4,20 m, três lugares"
+    "4.20 m, three seats"
    ],
    [
     {
@@ -54,7 +54,7 @@
      "pull": "knob",
      "metal": "brass"
     },
-    "4,40 x 0,90 m, seis gaveteiros"
+    "4.40 x 0.90 m, six drawer units"
    ]
   ],
   "workstation": [
@@ -63,17 +63,17 @@
      "w": 1.4,
      "double": false
     },
-    "1 posto"
+    "1 station"
    ],
    [
     {
      "w": 1.4
     },
-    "2 postos, frente a frente"
+    "2 stations, face to face"
    ],
    [
     {},
-    "4 postos, como vem"
+    "4 stations, as it comes"
    ],
    [
     {
@@ -82,7 +82,7 @@
      "cloth": "cloth_mustard",
      "metal": "iron_black"
     },
-    "6 postos com divisórias laterais"
+    "6 stations with side dividers"
    ],
    [
     {
@@ -91,7 +91,7 @@
      "cloth": "cloth_olive",
      "top": "walnut_warm"
     },
-    "8 postos, divisória de 50 cm"
+    "8 stations, divider of 50 cm"
    ],
    [
     {
@@ -101,7 +101,7 @@
      "d": 0.8,
      "metal": "iron_black"
     },
-    "10 postos sem divisória"
+    "10 stations without divider"
    ]
   ],
   "meeting_table": [
@@ -112,7 +112,7 @@
      "base": "disc",
      "shape": "pill"
     },
-    "1,40 m, pontas redondas"
+    "1.40 m, round ends"
    ],
    [
     {
@@ -123,18 +123,18 @@
      "body": "iron_black",
      "top": "oak_natural"
     },
-    "1,80 m, pórtico"
+    "1.80 m, portal frame"
    ],
    [
     {},
-    "2,40 x 1,20 m, como vem"
+    "2.40 x 1.20 m, as it comes"
    ],
    [
     {
      "w": 3.6,
      "d": 1.3
     },
-    "3,60 m, duas caixas de tomadas"
+    "3.60 m, two socket boxes"
    ],
    [
     {
@@ -144,7 +144,7 @@
      "shape": "pill",
      "top": "marble_white"
     },
-    "5,00 m, colunas"
+    "5.00 m, columns"
    ],
    [
     {
@@ -153,7 +153,7 @@
      "top": "oak_smoked",
      "base": "slab"
     },
-    "7,20 x 1,80 m, 22 lugares"
+    "7.20 x 1.80 m, 22 seats"
    ]
   ]
  }

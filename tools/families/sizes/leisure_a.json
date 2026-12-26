@@ -10,18 +10,18 @@
      "stair": "none",
      "stone": "concrete_fair"
     },
-    "3,00 x 2,20 m, 60 cm de fundura"
+    "3.00 x 2.20 m, 60 cm deep"
    ],
    [
     {
      "form": "bean",
      "tile": "tile_white"
     },
-    "5,00 x 3,00 m, feijão"
+    "5.00 x 3.00 m, kidney-shaped"
    ],
    [
     {},
-    "5,00 x 3,00 m, como vem"
+    "5.00 x 3.00 m, as it comes"
    ],
    [
     {
@@ -31,7 +31,7 @@
      "stair": "shelf",
      "stone": "teak"
     },
-    "7,00 x 3,60 m, prainha"
+    "7.00 x 3.60 m, beach entry"
    ],
    [
     {
@@ -42,7 +42,7 @@
      "tile": "tile_navy",
      "cop": 0.4
     },
-    "8,00 x 5,00 m, oval"
+    "8.00 x 5.00 m, oval"
    ],
    [
     {
@@ -50,7 +50,7 @@
      "d": 8,
      "deep": 2.2
     },
-    "14,00 x 8,00 m, 2,20 m de fundura"
+    "14.00 x 8.00 m, 2.20 m deep"
    ]
   ],
   "outdoor_sofa": [
@@ -60,7 +60,7 @@
      "coffee": false,
      "pillows": 1
     },
-    "1,00 m, poltrona"
+    "1.00 m, armchair"
    ],
    [
     {
@@ -70,11 +70,11 @@
      "cloth": "cloth_graphite",
      "accent": "cloth_mustard"
     },
-    "1,60 m, madeira"
+    "1.60 m, wood"
    ],
    [
     {},
-    "2,20 m, como vem"
+    "2.20 m, as it comes"
    ],
    [
     {
@@ -83,7 +83,7 @@
      "weave": "wicker_honey",
      "accent": "cloth_terracotta"
     },
-    "2,40 m, fibra"
+    "2.40 m, wicker"
    ],
    [
     {
@@ -93,7 +93,7 @@
      "weave": "wicker_dark",
      "cloth": "cloth_sand"
     },
-    "2,80 m, canto à direita"
+    "2.80 m, corner on the right"
    ],
    [
     {
@@ -105,7 +105,7 @@
      "pillows": 4,
      "accent": "cloth_olive"
     },
-    "3,80 m, canto à esquerda"
+    "3.80 m, corner on the left"
    ]
   ],
   "gazebo": [
@@ -116,7 +116,7 @@
      "bench": false,
      "rail": "none"
     },
-    "2,40 m, sem guarda-corpo"
+    "2.40 m, without guard rail"
    ],
    [
     {
@@ -125,11 +125,11 @@
      "cover": "timber",
      "rail": "bars"
     },
-    "3,00 m, quadrado, tábuas"
+    "3.00 m, square, boards"
    ],
    [
     {},
-    "3,40 m, como vem"
+    "3.40 m, as it comes"
    ],
    [
     {
@@ -139,7 +139,7 @@
      "rail": "bars",
      "wood": "painted_white"
     },
-    "4,00 m, oito lados, telhas"
+    "4.00 m, eight sides, tiles"
    ],
    [
     {
@@ -148,7 +148,7 @@
      "form": "square",
      "fh": 0.3
     },
-    "5,00 m, quadrado, sapê"
+    "5.00 m, square, thatch"
    ],
    [
     {
@@ -157,7 +157,7 @@
      "form": "oct",
      "wood": "oak_smoked"
     },
-    "6,50 m, oito lados"
+    "6.50 m, eight sides"
    ]
   ]
  }

@@ -6,14 +6,14 @@
      "ns": 1,
      "form": "one"
     },
-    "dentro da tela",
+    "inside the screen",
     {
      "person": false
     }
    ],
    [
     {},
-    "gabinete, como vem",
+    "tower case, as it comes",
     {
      "person": false
     }
@@ -23,7 +23,7 @@
      "ns": 2,
      "form": "mini"
     },
-    "compacto, duas telas",
+    "compact, two screens",
     {
      "person": false
     }
@@ -32,7 +32,7 @@
     {
      "ns": 3
     },
-    "três telas",
+    "three screens",
     {
      "person": false
     }
@@ -42,7 +42,7 @@
      "sw": 0.72,
      "h": 0.55
     },
-    "tela de 32",
+    "screen of 32",
     {
      "person": false
     }
@@ -55,7 +55,7 @@
      "sw": 0.44,
      "lit": false
     },
-    "apagado",
+    "switched off",
     {
      "person": false
     }
@@ -67,7 +67,7 @@
      "form": "tube",
      "w": 0.16
     },
-    "portátil de 16 cm",
+    "portable of 16 cm",
     {
      "person": false
     }
@@ -78,14 +78,14 @@
      "w": 0.32,
      "cloth": "cloth_terracotta"
     },
-    "portátil de 32 cm",
+    "portable of 32 cm",
     {
      "person": false
     }
    ],
    [
     {},
-    "caixa de estante, como vem",
+    "bookshelf speaker, as it comes",
     {
      "person": false
     }
@@ -98,7 +98,7 @@
      "d": 0.3,
      "body": "oak_natural"
     },
-    "45 cm, com tela",
+    "45 cm, with grille",
     {
      "person": false
     }
@@ -110,7 +110,7 @@
      "d": 0.35,
      "gap2": 1.0
     },
-    "torres de 1,10 m",
+    "towers of 1.10 m",
     {
      "person": false
     }
@@ -123,7 +123,7 @@
      "d": 0.18,
      "body": "lacquer_white"
     },
-    "cinco pequenas",
+    "five small ones",
     {
      "person": false
     }
@@ -142,7 +142,7 @@
    ],
    [
     {},
-    "como vem",
+    "as it comes",
     {
      "person": false
     }
@@ -153,7 +153,7 @@
      "w": 0.18,
      "h": 0.26
     },
-    "vidro",
+    "glass",
     {
      "person": false
     }
@@ -166,7 +166,7 @@
      "full": 1,
      "lit": false
     },
-    "vidro, cheia",
+    "glass, full",
     {
      "person": false
     }
@@ -179,7 +179,7 @@
      "shell": "lacquer_terracotta",
      "trim": "walnut_warm"
     },
-    "de fogão, 20 cm",
+    "stovetop, 20 cm",
     {
      "person": false
     }
@@ -190,7 +190,7 @@
      "w": 0.24,
      "h": 0.27
     },
-    "de fogão, 24 cm",
+    "stovetop, 24 cm",
     {
      "person": false
     }

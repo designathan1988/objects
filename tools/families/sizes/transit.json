@@ -1,23 +1,23 @@
 {"city.transit": {
  "bus_shelter": [
-  [{"w": 2.6, "h": 2.4, "d": 1.2, "ad": "none"}, "2,60 m, sem painel"],
-  [{"w": 3.2, "ad": "left", "roof": "arch", "top": "alu_white"}, "3,20 m, em arco, painel à esquerda"],
-  [{}, "4,40 m, como vem"],
-  [{"w": 6, "roof": "clear", "metal": "steel_brushed"}, "6,00 m, cobertura de vidro"],
-  [{"w": 9, "d": 2, "h": 2.8, "roof": "arch", "sign": "lacquer_terracotta"}, "9,00 x 2,00 m"],
-  [{"w": 16, "d": 2.6, "h": 3.2}, "16,00 x 2,60 m"]],
+  [{"w": 2.6, "h": 2.4, "d": 1.2, "ad": "none"}, "2.60 m, without panel"],
+  [{"w": 3.2, "ad": "left", "roof": "arch", "top": "alu_white"}, "3.20 m, arched, panel on the left"],
+  [{}, "4.40 m, as it comes"],
+  [{"w": 6, "roof": "clear", "metal": "steel_brushed"}, "6.00 m, glass roof"],
+  [{"w": 9, "d": 2, "h": 2.8, "roof": "arch", "sign": "lacquer_terracotta"}, "9.00 x 2.00 m"],
+  [{"w": 16, "d": 2.6, "h": 3.2}, "16.00 x 2.60 m"]],
  "brt_station": [
-  [{"w": 10, "d": 4.2, "h": 4.2, "hp": 0.28}, "10 m, piso baixo"],
-  [{}, "14 m, como vem"],
-  [{"w": 14, "sides": "one", "hp": 0.6, "sign": "lacquer_blue", "station": "harbor"}, "portas de um lado, piso a 60 cm"],
+  [{"w": 10, "d": 4.2, "h": 4.2, "hp": 0.28}, "10 m, low floor"],
+  [{}, "14 m, as it comes"],
+  [{"w": 14, "sides": "one", "hp": 0.6, "sign": "lacquer_blue", "station": "harbor"}, "doors on one side, floor at 60 cm"],
   [{"w": 20, "d": 6}, "20 x 6 m"],
   [{"w": 26, "d": 7, "h": 5.4, "sign": "safety_green", "station": "linden"}, "26 x 7 m"],
-  [{"w": 36, "d": 9, "h": 6, "hp": 1.0, "station": "lookout"}, "36 x 9 m, piso a 1,00 m"]],
+  [{"w": 36, "d": 9, "h": 6, "hp": 1.0, "station": "lookout"}, "36 x 9 m, floor at 1.00 m"]],
  "metro_entrance": [
-  [{"w": 2.4, "deep": 2.6, "roof": "none"}, "2,40 m, sem cobertura"],
-  [{"w": 3, "deep": 3, "h": 2.8, "roof": "flat", "sign": "lacquer_blue"}, "3,00 m, cobertura reta"],
-  [{}, "3,60 m, como vem, 3,20 m abaixo"],
-  [{"w": 5, "deep": 5, "sign": "safety_green", "station": "valley"}, "5,00 m, 5,00 m abaixo"],
-  [{"w": 6.5, "deep": 6, "h": 3.8, "roof": "flat", "station": "lake"}, "6,50 m, 6,00 m abaixo"],
-  [{"w": 8, "deep": 7, "h": 4.5, "sign": "lacquer_blue", "station": "harbor"}, "8,00 m, 7,00 m abaixo"]]
+  [{"w": 2.4, "deep": 2.6, "roof": "none"}, "2.40 m, without roof"],
+  [{"w": 3, "deep": 3, "h": 2.8, "roof": "flat", "sign": "lacquer_blue"}, "3.00 m, flat roof"],
+  [{}, "3.60 m, as it comes, 3.20 m down"],
+  [{"w": 5, "deep": 5, "sign": "safety_green", "station": "valley"}, "5.00 m, 5.00 m down"],
+  [{"w": 6.5, "deep": 6, "h": 3.8, "roof": "flat", "station": "lake"}, "6.50 m, 6.00 m down"],
+  [{"w": 8, "deep": 7, "h": 4.5, "sign": "lacquer_blue", "station": "harbor"}, "8.00 m, 7.00 m down"]]
 }}

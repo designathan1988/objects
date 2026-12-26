@@ -6,7 +6,7 @@ import math
 
 from lib import *
 
-M = "Medidas de mercado: "
+M = "Market sizes: "
 SHIFT = -0.65  # the steps stand in front of the deck, so the tower stands behind the middle of the plot
 BEND = 13.0  # each half of a gondola and of the sign leans by so much
 C, SN = round(math.cos(math.radians(BEND)), 5), round(math.sin(math.radians(BEND)), 5)
@@ -331,7 +331,7 @@ moving += [dict(id="gate", name=two("Portões", "Gates"), kind="hinge", axis=[0,
            dict(id="harness", name=two("Travas de ombro", "Shoulder bars"), kind="hinge", axis=[0, 0, 1], each="4 * rows", at=[*hinge_at(f"{U0 + 0.91} + {PITCH} * (i % rows)", 1.21), 0], open=f"{FACING} * -52", seconds=1.6, on=ARM),
            dict(id="grille", name=two("Grades da gôndola", "Cage doors"), kind="hinge", axis=[f"{FACING} * {C}", SN, 0], each=4, at=[*hinge_at(U0, ROOF + 0.02), f"(i < 2 ? 1 : -1) * {ZA + 0.53} + {SHIFT}"], open="(i % 2 == 0 ? -1 : 1) * 100", seconds=2.4, on=ARM)]
 
-kamikaze = recipe("kamikaze", "Kamikaze (two pendulums)", M + "kamikaze de dois braços: 32 lugares em duas gôndolas de 16 (24 a 40 aqui), cerca de 17 m de altura parado e 20 m com a gôndola no alto, eixo a 10 m, até 14 voltas por minuto, estrado a 80 cm do chão sobre uma carreta; medidas tiradas de fotografias, com pessoas e grades por escala",
+kamikaze = recipe("kamikaze", "Kamikaze (two pendulums)", M + "kamikaze with two arms: 32 seats in two gondolas of 16 (24 to 40 here), about 17 m high at rest and 20 m with the gondola at the top, axle at 10 m, up to 14 turns per minute, deck 80 cm above the ground on a trailer; sizes taken from photographs, with people and fences as the scale",
     ["w", "h", "d"],
     [length("w", "Comprimento do estrado", "Length of the deck", 17, 16, 21, "x"), length("d", "Profundidade com a escada", "Depth with its steps", 12.4, 11.8, 15, "z"), length("h", "Altura parado", "Height at rest", 17, 14.5, 19, "y"), count("rows", "Fileiras em cada metade da gôndola", "Rows in each half of a gondola", 4, 3, 5),
      PAINT("metal", "Torre e gaiolas", "Tower and cages", "lacquer_white"), PAINT("arm", "Braços", "Arms", "enamel_blue"), PAINT("pa", "Pintura, primeira cor", "Paint, first colour", "enamel_red"), PAINT("pb", "Pintura, segunda cor", "Paint, second colour", "enamel_yellow"), stuff("seat", "Assentos", "Seats", "enamel_turquoise", "paint plastic"), stuff("bars", "Travas e corrimãos", "Shoulder bars and rails", "safety_yellow", "paint plastic metal"), switch("lit", "Lâmpadas", "Bulbs", True), switch("fence", "Grade em volta", "Fence round it", True)],

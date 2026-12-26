@@ -1,26 +1,26 @@
 {"interior.kitchen": {
  "kitchen_run": [
-  [{"w": 0.6, "above": "low", "washer": false}, "0,60 m: uma cuba, rodabanca", {"margin": 1.05}],
-  [{"w": 1.25, "washer": false, "above": "tiles", "front": "oak_natural", "top": "granite_black", "hob_at": 1, "sink_at": 0}, "1,25 m: cuba e cooktop"],
-  [{"w": 2.1, "front": "lacquer_white", "top": "beech", "tile": "tile_sea", "hob_": "induction"}, "2,10 m: 4 módulos, indução"],
-  [{}, "3,00 m: 5 módulos, como vem"],
-  [{"w": 4.2, "each": 0.7, "sink": "two", "sink_at": 0.5, "hob_at": 0.9, "base": "drawers", "front": "walnut_warm", "top": "granite_grey", "tile": "marble_white", "metal": "iron_black"}, "4,20 m: 6 módulos de 70 cm, cuba dupla"],
-  [{"w": 6.5, "each": 0.55, "sink_at": 0.3, "hob_at": 0.7, "front": "lacquer_graphite", "top": "marble_white", "metal": "brass", "tile": "tile_navy"}, "6,50 m: 12 módulos de 54 cm"]
+  [{"w": 0.6, "above": "low", "washer": false}, "0.60 m: one bowl, splashback", {"margin": 1.05}],
+  [{"w": 1.25, "washer": false, "above": "tiles", "front": "oak_natural", "top": "granite_black", "hob_at": 1, "sink_at": 0}, "1.25 m: sink and hob"],
+  [{"w": 2.1, "front": "lacquer_white", "top": "beech", "tile": "tile_sea", "hob_": "induction"}, "2.10 m: 4 modules, induction"],
+  [{}, "3.00 m: 5 modules, as it comes"],
+  [{"w": 4.2, "each": 0.7, "sink": "two", "sink_at": 0.5, "hob_at": 0.9, "base": "drawers", "front": "walnut_warm", "top": "granite_grey", "tile": "marble_white", "metal": "iron_black"}, "4.20 m: 6 modules of 70 cm, double bowl"],
+  [{"w": 6.5, "each": 0.55, "sink_at": 0.3, "hob_at": 0.7, "front": "lacquer_graphite", "top": "marble_white", "metal": "brass", "tile": "tile_navy"}, "6.50 m: 12 modules of 54 cm"]
  ],
  "sink": [
-  [{"w": 0.6}, "0,60 m"],
-  [{}, "1,00 m com escorredor, como vem"],
-  [{"w": 1.2, "bowls": 2, "drain": false, "top": "marble_white", "front": "painted_sage", "style": "framed"}, "1,20 m, duas cubas"],
-  [{"w": 1.6, "under": "legs", "splash": 0.25}, "1,60 m, pés de metal"],
-  [{"w": 2.2, "bowls": 2, "top": "granite_grey", "front": "lacquer_white"}, "2,20 m, duas cubas e escorredor"],
-  [{"w": 3.2, "bowls": 3, "under": "legs", "splash": 0.3}, "3,20 m, três cubas"]
+  [{"w": 0.6}, "0.60 m"],
+  [{}, "1.00 m with drainer, as it comes"],
+  [{"w": 1.2, "bowls": 2, "drain": false, "top": "marble_white", "front": "painted_sage", "style": "framed"}, "1.20 m, two bowls"],
+  [{"w": 1.6, "under": "legs", "splash": 0.25}, "1.60 m, metal legs"],
+  [{"w": 2.2, "bowls": 2, "top": "granite_grey", "front": "lacquer_white"}, "2.20 m, two bowls and drainer"],
+  [{"w": 3.2, "bowls": 3, "under": "legs", "splash": 0.3}, "3.20 m, three bowls"]
  ],
  "pantry": [
-  [{"w": 0.45, "h": 1.8, "baskets": 2}, "0,45 x 1,80 m", {"open": {"door:0": 1}}],
-  [{"w": 0.7, "baskets": 0, "style": "glass", "front": "oak_natural"}, "0,70 m, portas de vidro"],
-  [{}, "1,00 m, como vem", {"open": {"door:0": 1, "door:1": 1, "door:2": 1, "door:3": 1}}],
-  [{"w": 1.3, "h": 2.4, "baskets": 4, "front": "painted_navy", "style": "framed"}, "1,30 x 2,40 m", {"open": {"door:0": 1, "door:1": 1, "basket:0": 0.6, "basket:4": 0.6}}],
-  [{"w": 1.9, "front": "lacquer_white"}, "1,90 m, três colunas", {"open": {"door:0": 1, "door:1": 1, "door:2": 1, "door:3": 1, "door:4": 1, "door:5": 1}}],
-  [{"w": 2.6, "h": 2.7, "front": "walnut_warm"}, "2,60 x 2,70 m, quatro colunas", {"open": {"door:0": 1, "door:1": 1, "door:2": 1, "door:3": 1, "basket:0": 0.6, "basket:1": 0.4}}]
+  [{"w": 0.45, "h": 1.8, "baskets": 2}, "0.45 x 1.80 m", {"open": {"door:0": 1}}],
+  [{"w": 0.7, "baskets": 0, "style": "glass", "front": "oak_natural"}, "0.70 m, glass doors"],
+  [{}, "1.00 m, as it comes", {"open": {"door:0": 1, "door:1": 1, "door:2": 1, "door:3": 1}}],
+  [{"w": 1.3, "h": 2.4, "baskets": 4, "front": "painted_navy", "style": "framed"}, "1.30 x 2.40 m", {"open": {"door:0": 1, "door:1": 1, "basket:0": 0.6, "basket:4": 0.6}}],
+  [{"w": 1.9, "front": "lacquer_white"}, "1.90 m, three columns", {"open": {"door:0": 1, "door:1": 1, "door:2": 1, "door:3": 1, "door:4": 1, "door:5": 1}}],
+  [{"w": 2.6, "h": 2.7, "front": "walnut_warm"}, "2.60 x 2.70 m, four columns", {"open": {"door:0": 1, "door:1": 1, "door:2": 1, "door:3": 1, "basket:0": 0.6, "basket:1": 0.4}}]
  ]
 }}

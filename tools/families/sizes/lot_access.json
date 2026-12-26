@@ -7,7 +7,7 @@
      "h": 1.1,
      "tips": "flat"
     },
-    "2,40 x 1,10 m"
+    "2.40 x 1.10 m"
    ],
    [
     {
@@ -15,7 +15,7 @@
      "h": 1.8,
      "fill": "weathered"
     },
-    "ripas, 1,80 m",
+    "slats, 1.80 m",
     {
      "open": {
       "leaf:1": 0.4
@@ -24,7 +24,7 @@
    ],
    [
     {},
-    "3,50 x 1,55 m, como vem"
+    "3.50 x 1.55 m, as it comes"
    ],
    [
     {
@@ -33,7 +33,7 @@
      "style": "boards",
      "posts": "pier"
     },
-    "4,50 m, tábuas e pilares"
+    "4.50 m, boards and pillars"
    ],
    [
     {
@@ -43,7 +43,7 @@
      "style": "sheet",
      "fill": "lacquer_graphite"
     },
-    "5,00 m, de correr com motor",
+    "5.00 m, sliding with motor",
     {
      "open": {
       "leaf": 0.3
@@ -61,7 +61,7 @@
      "posts": "pier",
      "front": "brick_white"
     },
-    "8,00 x 3,00 m, de correr",
+    "8.00 x 3.00 m, sliding",
     {
      "open": {
       "leaf": 0.15
@@ -75,7 +75,7 @@
     {
      "w": 1.55
     },
-    "1,55 m, dois contentores",
+    "1.55 m, two bins",
     {
      "open": {
       "door:0": 0.6
@@ -89,11 +89,11 @@
      "leaf": "lacquer_sage",
      "body": "brick_white"
     },
-    "2,40 m, chapa"
+    "2.40 m, sheet metal"
    ],
    [
     {},
-    "3,20 m, como vem",
+    "3.20 m, as it comes",
     {
      "open": {
       "door:1": 0.7
@@ -107,7 +107,7 @@
      "d": 1.4,
      "body": "brick_red"
     },
-    "3,20 x 2,20 m, 1,40 m de fundo"
+    "3.20 x 2.20 m, 1.40 m deep"
    ],
    [
     {
@@ -116,7 +116,7 @@
      "body": "stone_rubble",
      "roof": "graphite"
     },
-    "4,00 m, cinco contentores",
+    "4.00 m, five bins",
     {
      "open": {
       "door:3": 0.7
@@ -129,7 +129,7 @@
      "leaf": "pine",
      "body": "wall_olive"
     },
-    "5,00 m, seis cores",
+    "5.00 m, six colours",
     {
      "open": {
       "door": 0.7
@@ -143,14 +143,14 @@
      "w": 2.8,
      "access": 0
     },
-    "2,80 m, uma vaga",
+    "2.80 m, one space",
     {
      "raise": 42
     }
    ],
    [
     {},
-    "6,00 x 5,00 m, como vem",
+    "6.00 x 5.00 m, as it comes",
     {
      "raise": 42
     }
@@ -161,7 +161,7 @@
      "d": 10.5,
      "ground": "pavers"
     },
-    "12 x 10,50 m, com corredor",
+    "12 x 10.50 m, with aisle",
     {
      "raise": 42
     }
@@ -172,7 +172,7 @@
      "d": 15.7,
      "access": 2
     },
-    "18 x 15,70 m, duas fileiras",
+    "18 x 15.70 m, two rows",
     {
      "raise": 45
     }
@@ -184,7 +184,7 @@
      "access": 4,
      "ground": "concrete"
     },
-    "28 x 26 m, três fileiras",
+    "28 x 26 m, three rows",
     {
      "raise": 50
     }
@@ -195,7 +195,7 @@
      "d": 36,
      "access": 6
     },
-    "40 x 36 m, quatro fileiras",
+    "40 x 36 m, four rows",
     {
      "raise": 50
     }

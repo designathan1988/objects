@@ -3,7 +3,7 @@
  "name": {"pt": "Balança que gira (cadeiras voadoras)", "en": "Flying chairs"},
  "group": "city.rides",
  "place": "ground",
- "source": "Medidas de mercado: balanço giratório de correntes para 40 a 56 pessoas, 18 a 20 m de diâmetro parado e 21 a 22 m com as cadeiras no ar, 9 a 10 m de altura, coroa de 11 a 13 m, cadeira de 50 cm a 55 cm do piso em quatro correntes, uma volta em 6 a 7 s",
+ "source": "Market sizes: rotating chain swing for 40 to 56 people, 18 to 20 m in diameter at rest and 21 to 22 m with the chairs in the air, 9 to 10 m high, crown of 11 to 13 m, chair of 50 cm at 55 cm above the floor on four chains, one turn in 6 to 7 s",
  "box": ["w", "h", "w"],
  "clear": {"front": 2},
  "over": 0.12,

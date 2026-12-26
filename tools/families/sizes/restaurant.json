@@ -5,7 +5,7 @@
     {
      "w": 1.2
     },
-    "1,20 m, duas pessoas"
+    "1.20 m, two people"
    ],
    [
     {
@@ -14,7 +14,7 @@
      "body": "oak_natural",
      "top": "oak_smoked"
     },
-    "2,00 m, ripado"
+    "2.00 m, slatted"
    ],
    [
     {
@@ -22,11 +22,11 @@
      "face": "soft",
      "cloth": "leather_red"
     },
-    "3,00 m, estofado"
+    "3.00 m, padded"
    ],
    [
     {},
-    "4,00 m, como vem"
+    "4.00 m, as it comes"
    ],
    [
     {
@@ -36,7 +36,7 @@
      "metal": "chrome",
      "top": "marble_white"
     },
-    "5,50 x 0,80 m"
+    "5.50 x 0.80 m"
    ],
    [
     {
@@ -45,7 +45,7 @@
      "h": 1.15,
      "body": "lacquer_graphite"
     },
-    "8,00 x 0,95 m"
+    "8.00 x 0.95 m"
    ]
   ],
   "industrial_stove": [
@@ -53,31 +53,31 @@
     {
      "w": 0.46
     },
-    "0,46 m, 2 bocas"
+    "0.46 m, 2 burners"
    ],
    [
     {
      "w": 0.86
     },
-    "0,86 m, 4 bocas"
+    "0.86 m, 4 burners"
    ],
    [
     {},
-    "1,25 m, 6 bocas, como vem"
+    "1.25 m, 6 burners, as it comes"
    ],
    [
     {
      "w": 1.6,
      "under": "shelf"
     },
-    "1,60 m, 8 bocas, prateleira"
+    "1.60 m, 8 burners, shelf"
    ],
    [
     {
      "w": 2.4,
      "d": 0.95
     },
-    "2,40 m, 12 bocas, dois fornos",
+    "2.40 m, 12 burners, two ovens",
     {
      "open": {
       "door:0": 0.7
@@ -90,7 +90,7 @@
      "d": 1.0,
      "under": "shelf"
     },
-    "3,30 x 1,00 m"
+    "3.30 x 1.00 m"
    ]
   ],
   "buffet_line": [
@@ -98,18 +98,18 @@
     {
      "w": 0.95
     },
-    "0,95 m, 2 cubas"
+    "0.95 m, 2 pans"
    ],
    [
     {
      "w": 1.5,
      "rail": false
     },
-    "1,50 m, sem corre-bandeja"
+    "1.50 m, without tray rail"
    ],
    [
     {},
-    "2,20 m, como vem"
+    "2.20 m, as it comes"
    ],
    [
     {
@@ -117,7 +117,7 @@
      "cold": "cold",
      "body": "lacquer_white"
     },
-    "3,00 m, saladas"
+    "3.00 m, salads"
    ],
    [
     {
@@ -125,7 +125,7 @@
      "body": "walnut_warm",
      "metal": "brass"
     },
-    "4,20 m"
+    "4.20 m"
    ],
    [
     {
@@ -134,7 +134,7 @@
      "h": 1.55,
      "body": "lacquer_graphite"
     },
-    "6,00 x 1,25 m"
+    "6.00 x 1.25 m"
    ]
   ]
  }

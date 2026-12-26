@@ -10,7 +10,7 @@
    ],
    [
     {},
-    "18 m, taça, como vem"
+    "18 m, goblet, as it comes"
    ],
    [
     {
@@ -18,7 +18,7 @@
      "w": 8,
      "form": "legs"
     },
-    "20 m sobre 6 pés"
+    "20 m on 6 legs"
    ],
    [
     {
@@ -27,7 +27,7 @@
      "form": "shaft",
      "skin2": "concrete_fair"
     },
-    "26 m, concreto"
+    "26 m, concrete"
    ],
    [
     {
@@ -36,7 +36,7 @@
      "form": "legs",
      "skin2": "lacquer_sage"
     },
-    "35 m sobre 8 pés"
+    "35 m on 8 legs"
    ],
    [
     {
@@ -45,7 +45,7 @@
      "form": "shaft",
      "skin2": "wall_white"
     },
-    "45 m, 14 m de diâmetro"
+    "45 m, 14 m in diameter"
    ]
   ],
   "pipe_segment": [
@@ -66,11 +66,11 @@
      "joint": "bell",
      "skin2": "iron_black"
     },
-    "10 m, bolsa"
+    "10 m, socket joint"
    ],
    [
     {},
-    "14 m, como vem"
+    "14 m, as it comes"
    ],
    [
     {
@@ -79,7 +79,7 @@
      "many": 2,
      "joint": "bell"
     },
-    "20 m, dois tubos"
+    "20 m, two pipes"
    ],
    [
     {
@@ -88,7 +88,7 @@
      "h": 2.4,
      "joint": "weld"
     },
-    "32 m, 1,40 m"
+    "32 m, 1.40 m"
    ],
    [
     {
@@ -96,7 +96,7 @@
      "dia": 1.2,
      "many": 3
     },
-    "60 m, três tubos"
+    "60 m, three pipes"
    ]
   ],
   "reservoir": [
@@ -113,11 +113,11 @@
      "h": 5,
      "form": "square"
     },
-    "9 m, retangular"
+    "9 m, rectangular"
    ],
    [
     {},
-    "13 m, como vem"
+    "13 m, as it comes"
    ],
    [
     {
@@ -126,7 +126,7 @@
      "form": "square",
      "band": "safety_green"
     },
-    "20 m, retangular"
+    "20 m, rectangular"
    ],
    [
     {

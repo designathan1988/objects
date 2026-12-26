@@ -6,25 +6,25 @@
 "h": 1.3,
 "glazed": false
 },
-"1,30 m, biombo"
+"1.30 m, screen"
 ],
 [
 {
 "h": 2.1,
 "low": 0
 },
-"2,10 m, só vidro"
+"2.10 m, glass only"
 ],
 [
 {},
-"2,60 m, como vem"
+"2.60 m, as it comes"
 ],
 [
 {
 "blind": true,
 "bay": 0.9
 },
-"persiana, módulo de 90 cm"
+"blind, module of 90 cm"
 ],
 [
 {
@@ -32,7 +32,7 @@
 "low": 2.1,
 "front": "cloth_navy"
 },
-"2,80 m, tecido até 2,10 m"
+"2.80 m, fabric up to 2.10 m"
 ],
 [
 {
@@ -41,7 +41,7 @@
 "metal": "graphite",
 "front": "walnut_warm"
 },
-"3,20 m, perfil de 12 cm"
+"3.20 m, profile of 12 cm"
 ]
 ],
 "cobogo_wall": [
@@ -50,18 +50,18 @@
 "h": 0.8,
 "figure": "square"
 },
-"0,80 m, quadrado"
+"0.80 m, square"
 ],
 [
 {
 "figure": "diamond",
 "front": "concrete_fair"
 },
-"losango"
+"diamond"
 ],
 [
 {},
-"2,50 m, como vem"
+"2.50 m, as it comes"
 ],
 [
 {
@@ -69,7 +69,7 @@
 "front": "clay_white",
 "block": 0.3
 },
-"folha, bloco de 30 cm"
+"leaf, block of 30 cm"
 ],
 [
 {
@@ -77,14 +77,14 @@
 "front": "clay_blue",
 "block": 0.4
 },
-"lâminas, bloco de 40 cm"
+"slats, block of 40 cm"
 ],
 [
 {
 "h": 4,
 "block": 0.2
 },
-"4,00 m, bloco cresce para caber"
+"4.00 m, block grows to fit"
 ]
 ],
 "wall_curved": [
@@ -93,24 +93,24 @@
 "bulge": 0.05,
 "h": 1
 },
-"1,00 m, quase reta"
+"1.00 m, almost straight"
 ],
 [
 {
 "bulge": -0.4,
 "front": "wall_blue"
 },
-"para dentro"
+"inwards"
 ],
 [
 {},
-"2,70 m, como vem"
+"2.70 m, as it comes"
 ],
 [
 {
 "bulge": 1
 },
-"meio círculo"
+"half circle"
 ],
 [
 {
@@ -118,7 +118,7 @@
 "front": "stone_rubble",
 "base": 0
 },
-"40 cm, pedra"
+"40 cm, stone"
 ],
 [
 {
@@ -126,7 +126,7 @@
 "bulge": 0.6,
 "front": "brick_white"
 },
-"4,50 m, tijolo branco"
+"4.50 m, white brick"
 ]
 ]
 },
@@ -137,7 +137,7 @@
 "w": 0.6,
 "style": "flat"
 },
-"0,60 m, lisa"
+"0.60 m, plain"
 ],
 [
 {
@@ -145,18 +145,18 @@
 "rows": 4,
 "leaf": "painted_white"
 },
-"vidro"
+"glass"
 ],
 [
 {},
-"0,95 m, como vem"
+"0.95 m, as it comes"
 ],
 [
 {
 "style": "louver",
 "leaf": "painted_sage"
 },
-"veneziana"
+"louvre"
 ],
 [
 {
@@ -164,7 +164,7 @@
 "leaf": "pine",
 "h": 2.4
 },
-"tábuas, 2,40 m"
+"boards, 2.40 m"
 ],
 [
 {
@@ -174,7 +174,7 @@
 "rows": 4,
 "cols": 3
 },
-"1,40 x 3,20 m, bandeira"
+"1.40 x 3.20 m, top light"
 ]
 ],
 "garage_door": [
@@ -185,31 +185,31 @@
 "look": "plain",
 "windows": false
 },
-"2,20 x 2,00 m, liso"
+"2.20 x 2.00 m, plain"
 ],
 [
 {
 "look": "ribs",
 "leaf": "lacquer_graphite"
 },
-"frisado"
+"grooved"
 ],
 [
 {},
-"2,60 x 2,30 m, como vem"
+"2.60 x 2.30 m, as it comes"
 ],
 [
 {
 "look": "carriage",
 "leaf": "oak_natural"
 },
-"com ferragem"
+"with ironwork"
 ],
 [
 {
 "w": 5
 },
-"5,00 m, dois carros"
+"5.00 m, two cars"
 ],
 [
 {
@@ -217,7 +217,7 @@
 "h": 3.2,
 "look": "ribs"
 },
-"6,00 x 3,20 m"
+"6.00 x 3.20 m"
 ]
 ],
 "coil_door": [
@@ -226,24 +226,24 @@
 "w": 1,
 "h": 2
 },
-"1,00 x 2,00 m"
+"1.00 x 2.00 m"
 ],
 [
 {
 "look": "holes"
 },
-"vazada"
+"perforated"
 ],
 [
 {},
-"3,00 x 2,60 m, como vem"
+"3.00 x 2.60 m, as it comes"
 ],
 [
 {
 "slat": 0.15,
 "leaf": "lacquer_blue"
 },
-"lâmina de 15 cm"
+"slat of 15 cm"
 ],
 [
 {
@@ -251,14 +251,14 @@
 "h": 3.5,
 "box_on": false
 },
-"4,50 x 3,50 m, tambor à vista"
+"4.50 x 3.50 m, exposed drum"
 ],
 [
 {
 "w": 6,
 "h": 4.5
 },
-"6,00 x 4,50 m"
+"6.00 x 4.50 m"
 ]
 ]
 },
@@ -271,7 +271,7 @@
 "cols": 1,
 "rows": 1
 },
-"0,50 x 0,80 m"
+"0.50 x 0.80 m"
 ],
 [
 {
@@ -279,11 +279,11 @@
 "rows": 1,
 "hood": false
 },
-"2 x 1 vidros"
+"2 x 1 panes"
 ],
 [
 {},
-"0,95 x 1,50 m, como vem"
+"0.95 x 1.50 m, as it comes"
 ],
 [
 {
@@ -292,7 +292,7 @@
 "cols": 4,
 "rows": 3
 },
-"1,20 x 1,80 m"
+"1.20 x 1.80 m"
 ],
 [
 {
@@ -302,7 +302,7 @@
 "cols": 3,
 "rows": 3
 },
-"1,40 x 2,20 m"
+"1.40 x 2.20 m"
 ],
 [
 {
@@ -311,7 +311,7 @@
 "cols": 5,
 "rows": 4
 },
-"1,60 x 2,60 m"
+"1.60 x 2.60 m"
 ]
 ],
 "bay_window": [
@@ -321,25 +321,25 @@
 "h": 1.4,
 "out": 0.35
 },
-"1,60 m, saliência de 35 cm"
+"1.60 m, projection of 35 cm"
 ],
 [
 {
 "side_a": 90,
 "roof": "galvanised"
 },
-"lados retos"
+"straight sides"
 ],
 [
 {},
-"2,60 m, como vem"
+"2.60 m, as it comes"
 ],
 [
 {
 "side_a": 35,
 "out": 0.5
 },
-"lados a 35 graus"
+"sides at 35 degrees"
 ],
 [
 {
@@ -348,7 +348,7 @@
 "low": 0.6,
 "base": "brick_red"
 },
-"3,60 x 2,60 m"
+"3.60 x 2.60 m"
 ],
 [
 {
@@ -356,7 +356,7 @@
 "h": 3,
 "out": 1.1
 },
-"4,50 x 3,00 m"
+"4.50 x 3.00 m"
 ]
 ],
 "factory_sash": [
@@ -365,7 +365,7 @@
 "w": 0.8,
 "h": 0.8
 },
-"0,80 x 0,80 m"
+"0.80 x 0.80 m"
 ],
 [
 {
@@ -373,11 +373,11 @@
 "h": 1.2,
 "vents": 2
 },
-"1,60 x 1,20 m"
+"1.60 x 1.20 m"
 ],
 [
 {},
-"2,40 x 1,80 m, como vem"
+"2.40 x 1.80 m, as it comes"
 ],
 [
 {
@@ -385,7 +385,7 @@
 "h": 2.4,
 "vents": 2
 },
-"3,60 x 2,40 m"
+"3.60 x 2.40 m"
 ],
 [
 {
@@ -395,7 +395,7 @@
 "pane": 0.5,
 "tall": 0.6
 },
-"5,00 x 3,20 m"
+"5.00 x 3.20 m"
 ],
 [
 {
@@ -403,7 +403,7 @@
 "h": 4.5,
 "vents": 3
 },
-"7,00 x 4,50 m"
+"7.00 x 4.50 m"
 ]
 ]
 },
@@ -414,31 +414,31 @@
 "h": 0.9,
 "style": "flat"
 },
-"0,90 m, barra chata"
+"0.90 m, flat bar"
 ],
 [
 {
 "style": "rings"
 },
-"com argolas"
+"with rings"
 ],
 [
 {},
-"1,10 m, como vem"
+"1.10 m, as it comes"
 ],
 [
 {
 "cap": "wood",
 "metal": "graphite"
 },
-"corrimão de madeira"
+"wooden handrail"
 ],
 [
 {
 "bay": 0.6,
 "post": 0.06
 },
-"montante a cada 60 cm"
+"an upright every 60 cm"
 ],
 [
 {
@@ -446,7 +446,7 @@
 "bay": 2.5,
 "metal": "painted_white"
 },
-"1,40 m, vãos de 2,50 m"
+"1.40 m, bays of 2.50 m"
 ]
 ],
 "railing_wood": [
@@ -455,31 +455,31 @@
 "h": 0.9,
 "style": "cross"
 },
-"0,90 m, em X"
+"0.90 m, X-shaped"
 ],
 [
 {
 "style": "turned"
 },
-"torneado"
+"turned"
 ],
 [
 {},
-"1,10 m, como vem"
+"1.10 m, as it comes"
 ],
 [
 {
 "style": "boards",
 "wood": "painted_sage"
 },
-"tábuas recortadas"
+"cut-out boards"
 ],
 [
 {
 "post": 0.14,
 "wood": "teak"
 },
-"montante de 14 cm"
+"upright of 14 cm"
 ],
 [
 {
@@ -488,7 +488,7 @@
 "wood": "weathered",
 "style": "cross"
 },
-"1,40 m"
+"1.40 m"
 ]
 ],
 "balustrade": [
@@ -497,30 +497,30 @@
 "h": 0.7,
 "bay": 1.2
 },
-"0,70 m"
+"0.70 m"
 ],
 [
 {
 "figure": "double"
 },
-"duplo"
+"double"
 ],
 [
 {},
-"1,10 m, como vem"
+"1.10 m, as it comes"
 ],
 [
 {
 "figure": "square"
 },
-"quadrado"
+"square"
 ],
 [
 {
 "fat": 0.2,
 "pier": 0.45
 },
-"balaústre de 20 cm"
+"baluster of 20 cm"
 ],
 [
 {
@@ -528,7 +528,7 @@
 "bay": 3,
 "stone": "travertine"
 },
-"1,50 m, travertino"
+"1.50 m, travertine"
 ]
 ]
 },
@@ -539,7 +539,7 @@
 "h": 0.6,
 "plinth": 0
 },
-"0,60 m"
+"0.60 m"
 ],
 [
 {
@@ -547,18 +547,18 @@
 "front": "block_grey",
 "pier": 0
 },
-"bloco sem pilar"
+"block without pillar"
 ],
 [
 {},
-"2,00 m, como vem"
+"2.00 m, as it comes"
 ],
 [
 {
 "cap": "tiles",
 "front": "wall_clay"
 },
-"telhas no topo"
+"tiles on top"
 ],
 [
 {
@@ -566,7 +566,7 @@
 "front": "brick_red",
 "bay": 2
 },
-"2,50 m, tijolo"
+"2.50 m, brick"
 ],
 [
 {
@@ -575,7 +575,7 @@
 "plinth": 1.2,
 "pier": 0.5
 },
-"4,00 m, 30 cm"
+"4.00 m, 30 cm"
 ]
 ],
 "fence_bars": [
@@ -584,32 +584,32 @@
 "h": 0.8,
 "tips": "ball"
 },
-"0,80 m, esferas"
+"0.80 m, spheres"
 ],
 [
 {
 "style": "welded",
 "metal": "safety_green"
 },
-"painel soldado"
+"welded panel"
 ],
 [
 {},
-"1,80 m, como vem"
+"1.80 m, as it comes"
 ],
 [
 {
 "style": "slats",
 "metal": "graphite"
 },
-"ripas metálicas"
+"metal slats"
 ],
 [
 {
 "gap": 0.05,
 "tips": "flat"
 },
-"vão de 5 cm"
+"gap of 5 cm"
 ],
 [
 {
@@ -617,7 +617,7 @@
 "bay": 3,
 "post": 0.1
 },
-"3,00 m"
+"3.00 m"
 ]
 ],
 "fence_wood": [
@@ -625,18 +625,18 @@
 {
 "h": 0.7
 },
-"0,70 m"
+"0.70 m"
 ],
 [
 {
 "style": "cross",
 "wood": "weathered"
 },
-"em X"
+"X-shaped"
 ],
 [
 {},
-"1,10 m, como vem"
+"1.10 m, as it comes"
 ],
 [
 {
@@ -645,7 +645,7 @@
 "gap": 0.02,
 "wood": "teak"
 },
-"1,80 m, tábuas deitadas"
+"1.80 m, horizontal boards"
 ],
 [
 {
@@ -653,7 +653,7 @@
 "style": "upright",
 "gap": 0
 },
-"1,80 m, fechada"
+"1.80 m, closed"
 ],
 [
 {
@@ -661,7 +661,7 @@
 "style": "lattice",
 "wood": "painted_white"
 },
-"2,20 m, treliça em cima"
+"2.20 m, lattice on top"
 ]
 ]
 },
@@ -673,32 +673,32 @@
 "lx": 1.8,
 "lz": 1.8
 },
-"vence 1,60 m"
+"rises 1.60 m"
 ],
 [
 {
 "structure": "strings",
 "body": "iron_black"
 },
-"vigas de aço"
+"steel beams"
 ],
 [
 {},
-"vence 2,88 m, como vem"
+"rises 2.88 m, as it comes"
 ],
 [
 {
 "side": "left",
 "rail": "inner"
 },
-"para a esquerda"
+"to the left"
 ],
 [
 {
 "lx": 5,
 "lz": 2.2
 },
-"quase toda para o lado"
+"almost all to the side"
 ],
 [
 {
@@ -707,7 +707,7 @@
 "lx": 5,
 "lz": 5
 },
-"vence 4,50 m, 1,80 m de largura"
+"rises 4.50 m, 1.80 m wide"
 ]
 ],
 "stair_spiral": [
@@ -716,25 +716,25 @@
 "w": 1.2,
 "h": 2
 },
-"1,20 m, vence 2,00 m"
+"1.20 m, rises 2.00 m"
 ],
 [
 {
 "face": "plate",
 "tread": "steel_tread"
 },
-"chapa dobrada"
+"folded plate"
 ],
 [
 {},
-"1,60 m, como vem"
+"1.60 m, as it comes"
 ],
 [
 {
 "side": "right",
 "tread": "granite_grey"
 },
-"para a direita"
+"to the right"
 ],
 [
 {
@@ -742,14 +742,14 @@
 "h": 3.2,
 "per": 16
 },
-"2,40 m"
+"2.40 m"
 ],
 [
 {
 "w": 3,
 "h": 5
 },
-"3,00 m, vence 5,00 m"
+"3.00 m, rises 5.00 m"
 ]
 ],
 "ramp_return": [
@@ -758,39 +758,39 @@
 "h": 0.4,
 "l": 4
 },
-"vence 0,40 m"
+"rises 0.40 m"
 ],
 [
 {
 "h": 0.8,
 "l": 6.5
 },
-"vence 0,80 m"
+"rises 0.80 m"
 ],
 [
 {},
-"vence 1,10 m, como vem"
+"rises 1.10 m, as it comes"
 ],
 [
 {
 "side": "left",
 "rail": "none"
 },
-"sem corrimão"
+"without handrail"
 ],
 [
 {
 "h": 1.8,
 "l": 10
 },
-"vence 1,80 m, mais lances"
+"rises 1.80 m, more flights"
 ],
 [
 {
 "h": 2.4,
 "w": 2
 },
-"vence 2,40 m, faixa de 2 m"
+"rises 2.40 m, strip of 2 m"
 ]
 ]
 },
@@ -801,25 +801,25 @@
 "h": 0.6,
 "w": 3
 },
-"0,60 m"
+"0.60 m"
 ],
 [
 {
 "kind": "gravity",
 "body": "stone_rubble"
 },
-"de pedra"
+"of stone"
 ],
 [
 {},
-"2,20 m, como vem"
+"2.20 m, as it comes"
 ],
 [
 {
 "kind": "gabion",
 "h": 3
 },
-"3,00 m, gabião"
+"3.00 m, gabion"
 ],
 [
 {
@@ -827,14 +827,14 @@
 "body": "concrete_dark",
 "h": 2.5
 },
-"blocos encaixados"
+"interlocking blocks"
 ],
 [
 {
 "h": 5,
 "w": 8
 },
-"5,00 m"
+"5.00 m"
 ]
 ],
 "portal_frame": [
@@ -853,11 +853,11 @@
 "h": 4,
 "slope": 0.3
 },
-"8 x 6 m, telhado de 30%"
+"8 x 6 m, roof of 30%"
 ],
 [
 {},
-"10 x 10 m, como vem"
+"10 x 10 m, as it comes"
 ],
 [
 {
@@ -893,7 +893,7 @@
 "h": 0.8,
 "seat": "none"
 },
-"2 fileiras"
+"2 rows"
 ],
 [
 {
@@ -902,18 +902,18 @@
 "h": 1.2,
 "aisles": 0
 },
-"3 fileiras, ripas"
+"3 rows, slats"
 ],
 [
 {},
-"4 fileiras, como vem"
+"4 rows, as it comes"
 ],
 [
 {
 "seat": "shell",
 "colour": "safety_red"
 },
-"cadeiras"
+"chairs"
 ],
 [
 {
@@ -924,7 +924,7 @@
 "seat": "shell",
 "colour": "lacquer_blue"
 },
-"12 m, dois corredores"
+"12 m, two aisles"
 ],
 [
 {
@@ -933,7 +933,7 @@
 "h": 5,
 "aisles": 4
 },
-"24 m, 12 fileiras"
+"24 m, 12 rows"
 ]
 ]
 },
@@ -946,7 +946,7 @@
 "h": 0.8,
 "eave": 0.3
 },
-"3,0 x 2,5 m"
+"3.0 x 2.5 m"
 ],
 [
 {
@@ -954,11 +954,11 @@
 "cover": "sheet",
 "tile": "sheet_galvanised"
 },
-"telha metálica, 25%"
+"metal sheet, 25%"
 ],
 [
 {},
-"8 x 6 m, como vem"
+"8 x 6 m, as it comes"
 ],
 [
 {
@@ -967,7 +967,7 @@
 "tile": "roof_slate",
 "body": "brick_red"
 },
-"ardósia, 94%"
+"slate, 94%"
 ],
 [
 {
@@ -997,7 +997,7 @@
 "d": 3,
 "h": 1
 },
-"3 x 3 m, pirâmide"
+"3 x 3 m, pyramid"
 ],
 [
 {
@@ -1008,7 +1008,7 @@
 ],
 [
 {},
-"8 x 6 m, como vem"
+"8 x 6 m, as it comes"
 ],
 [
 {
@@ -1043,7 +1043,7 @@
 "w": 1.5,
 "h": 1
 },
-"1,50 m"
+"1.50 m"
 ],
 [
 {
@@ -1052,11 +1052,11 @@
 "tile": "alu_white",
 "ribs": 24
 },
-"abatida"
+"shallow"
 ],
 [
 {},
-"6 m, como vem"
+"6 m, as it comes"
 ],
 [
 {
@@ -1067,7 +1067,7 @@
 "top": "lantern",
 "tile": "roof_scales"
 },
-"8 m, tambor com janelas"
+"8 m, drum with windows"
 ],
 [
 {
@@ -1076,7 +1076,7 @@
 "tile": "gold",
 "ribs": 0
 },
-"12 m, dourada"
+"12 m, gilded"
 ],
 [
 {
@@ -1096,7 +1096,7 @@
 "w": 1.5,
 "d": 1.5
 },
-"1,5 x 1,5 m"
+"1.5 x 1.5 m"
 ],
 [
 {
@@ -1104,25 +1104,25 @@
 "long": 1.2,
 "wood": "walnut_warm"
 },
-"tábua de 9 cm"
+"board of 9 cm"
 ],
 [
 {},
-"4 x 4 m, como vem"
+"4 x 4 m, as it comes"
 ],
 [
 {
 "lay": "pattern",
 "border": true
 },
-"espinha de peixe com faixa"
+"herringbone with border"
 ],
 [
 {
 "lay": "pattern",
 "parquet": "parquet_blocks"
 },
-"tacos"
+"wood blocks"
 ],
 [
 {
@@ -1149,24 +1149,24 @@
 {
 "form": "inverted"
 },
-"luz para a parede"
+"light towards the wall"
 ],
 [
 {},
-"4,0 x 3,4 m, como vem"
+"4.0 x 3.4 m, as it comes"
 ],
 [
 {
 "front": "oak_natural"
 },
-"madeira"
+"wood"
 ],
 [
 {
 "band_w": 1,
 "h": 0.4
 },
-"faixa de 1 m"
+"strip of 1 m"
 ],
 [
 {
@@ -1186,7 +1186,7 @@
 "stone": "ceramic_blue",
 "grout": "grout_white"
 },
-"1,2 x 1,2 m"
+"1.2 x 1.2 m"
 ],
 [
 {
@@ -1195,18 +1195,18 @@
 "td": 0.2,
 "stone": "ceramic_terracotta"
 },
-"amarração"
+"running bond"
 ],
 [
 {},
-"4 x 4 m, como vem"
+"4 x 4 m, as it comes"
 ],
 [
 {
 "inset": true,
 "stone": "ceramic_white"
 },
-"com tozetos"
+"with small inset tiles"
 ],
 [
 {

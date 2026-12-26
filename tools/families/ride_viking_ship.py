@@ -9,7 +9,7 @@ import math
 from lib import *
 from facade import S, wide_of
 
-M = "Medidas de mercado: "
+M = "Market sizes: "
 PAINT = lambda id, pt, en, d, when=None: stuff(id, pt, en, d, "paint metal", when)
 END = 0.4  # from the last bench to where the ends of the ship begin
 PITCH, GAP = 1.05, 0.5  # from bench to bench, and from the middle to the first
@@ -488,7 +488,7 @@ def ship():
     row, side = ROW("floor(i / (2 * ab))"), "(floor(i / ab) % 2 == 0 ? 1 : -1)"
     parts = flat_list([hull(), ends(), benches(), laps, inside(), hangers(), frames(), sail(), emblem(), deck_, tyres, booth(), fence()])
     swap = lambda m: [swap(q) for q in m] if isinstance(m, list) else FIXED.get(m, m)
-    return recipe("viking_ship", "Viking ship", M + "barcos de 40 lugares ocupam 24,5 x 11 m e têm 13,5 m de altura parados (8 fileiras de 5, até 70 graus); os de 72 lugares, 29,5 x 12 m; os maiores têm cerca de 20 m de altura; balançam 65 a 75 graus para cada lado", ["fw * 2 + 0.2", "h", "d"],
+    return recipe("viking_ship", "Viking ship", M + "ships of 40 seats take up 24.5 x 11 m and are 13.5 m high at rest (8 rows of 5, up to 70 degrees); those of 72 seats, 29.5 x 12 m; the largest are about 20 m high; they swing 65 to 75 degrees to each side", ["fw * 2 + 0.2", "h", "d"],
         [length("w", "Comprimento da área cercada", "Length of the fenced ground", 24.6, 19, 34, "x"), length("h", "Altura", "Height", 13.5, 11, 18, "y"), length("d", "Largura da área cercada", "Width of the fenced ground", 13, 12.4, 17, "z"), count("rows", "Fileiras em cada metade", "Rows in each half", 4, 3, 6), count("ab", "Lugares por fileira", "Seats in a row", 5, 4, 6), angle("ang", "Balanço para cada lado", "Swing to each side", 70, 55, 75), switch("lit", "Luzes", "Lights", True),
          stuff("hull", "Casco", "Hull", "teak", "wood paint"), PAINT("metal", "Estrutura", "Frames", "enamel_blue"), PAINT("arms", "Braços e corrimãos", "Hangers and rails", "enamel_yellow"), PAINT("seat", "Bancos", "Benches", "enamel_red"), PAINT("beast", "Dragão", "Dragon", "enamel_green"), PAINT("panel", "Painéis", "Panels", "lacquer_blue"), PAINT("shield_a", "Escudos e vela", "Shields and sail", "enamel_red")],
         [{**p, "material": swap(p["material"])} for p in parts], SUMS, over=0.12, clear=dict(front=2),

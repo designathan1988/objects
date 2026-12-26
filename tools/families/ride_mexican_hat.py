@@ -343,7 +343,7 @@ def cactus(x, z, s):
 garden = [cactus("0 - w / 2 + 1.35", "w / 2 - 0.62", 1.15), cactus("w / 2 - 1.1", "1.0 - w / 2", 1.3)]
 
 car_at = "floor(i / 2) * 360 / nc"
-ride = recipe("mexican_hat", "Mexican hat", "Medidas de mercado: brinquedo tipo Trabant (chapéu mexicano) com 20 carros para dois, 40 lugares; a placa de um deles diz lança até 45 graus, disco até 22 voltas por minuto e base até 11 no sentido contrário. Pelas fotografias: disco de 9 a 10 m, piso com grade de 13 a 15 m, copa do chapéu de 2,5 a 3,5 m",
+ride = recipe("mexican_hat", "Mexican hat", "Market sizes: Trabant-type ride (Mexican hat) with 20 cars for two, 40 seats; the plate of one of them gives boom up to 45 degrees, disc up to 22 turns per minute and base up to 11 the opposite way. From photographs: disc of 9 to 10 m, floor with fence of 13 to 15 m, crown of the hat of 2.5 to 3.5 m",
     ["w", "h", "w"],
     [length("w", "Largura com piso e escadas", "Width with deck and steps", 16.5, 14, 18, "r"), length("h", "Altura do chapéu", "Height of the hat", 5.4, 5.2, 6.6, "y"), angle("lean", "Inclinação máxima", "Most it leans", 42, 25, 45),
      PAINT("pa", "Primeira cor (copa, aro, carros)", "First colour (crown, rim, cars)", "enamel_red"), PAINT("pb", "Segunda cor (aba, carros)", "Second colour (brim, cars)", "enamel_yellow"), PAINT("pc", "Terceira cor (borda, carros)", "Third colour (edge, cars)", "enamel_turquoise"), PAINT("pd", "Cor clara (copa, molduras)", "Light colour (crown, frames)", "enamel_cream"),

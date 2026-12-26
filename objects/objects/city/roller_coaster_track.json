@@ -3,7 +3,7 @@
  "name": {"pt": "Montanha-russa", "en": "Looping roller coaster"},
  "group": "city.rides",
  "place": "ground",
- "source": "Medidas de mercado: montanha-russa desmontável com volta completa: 77 x 31,5 m, 24,5 m de altura, volta de 14 m, subida por corrente, 77 km/h, trens de 5 a 7 carros de 4 lugares; bitola de 1,00 m, colunas a cada 4 a 8 m, rampa de 1:12",
+ "source": "Market sizes: transportable roller coaster with a full loop: 77 x 31.5 m, 24.5 m high, loop of 14 m, chain lift, 77 km/h, trains of 5 to 7 cars of 4 seats; gauge of 1.00 m, columns every 4 to 8 m, ramp of 1:12",
  "box": ["w", "max(yc + 3.6, loop && sign ? yv + 1.7 + 1.16 * hl : 0)", "d"],
  "clear": {"front": 3},
  "over": 0.6,

@@ -9,11 +9,11 @@
      "seat": "baby",
      "seat_h": 0.5
     },
-    "2,60 m, 2 cadeirinhas de bebê"
+    "2.60 m, 2 baby seats"
    ],
    [
     {},
-    "3,40 m, como vem"
+    "3.40 m, as it comes"
    ],
    [
     {
@@ -22,7 +22,7 @@
      "metal": "safety_green",
      "colour": "pine"
     },
-    "4,20 m, 3 pranchas"
+    "4.20 m, 3 flat seats"
    ],
    [
     {
@@ -32,7 +32,7 @@
      "metal": "safety_red",
      "colour": "plastic_blue"
     },
-    "5,60 m, 4 lugares"
+    "5.60 m, 4 seats"
    ],
    [
     {
@@ -43,7 +43,7 @@
      "accent": "plastic_red",
      "colour": "plastic_black"
     },
-    "7,40 m, 5 lugares"
+    "7.40 m, 5 seats"
    ],
    [
     {
@@ -54,7 +54,7 @@
      "accent": "plastic_green",
      "colour": "plastic_green"
     },
-    "9,60 m, 6 lugares, 3 vãos"
+    "9.60 m, 6 seats, 3 bays"
    ]
   ],
   "play_tower": [
@@ -66,7 +66,7 @@
      "top": "none",
      "form": "straight"
     },
-    "uma torre, piso a 0,90 m"
+    "one tower, floor at 0.90 m"
    ],
    [
     {
@@ -75,11 +75,11 @@
      "top": "gable",
      "climb": "wall"
     },
-    "uma torre, parede de escalada"
+    "one tower, climbing wall"
    ],
    [
     {},
-    "4,70 m, duas torres, como vem"
+    "4.70 m, two towers, as it comes"
    ],
    [
     {
@@ -90,7 +90,7 @@
      "panel": "plastic_orange",
      "climb": "wall"
     },
-    "6,20 m, ponte de 2,50 m"
+    "6.20 m, bridge of 2.50 m"
    ],
    [
     {
@@ -100,7 +100,7 @@
      "roof": "plastic_yellow",
      "colour": "plastic_red"
     },
-    "7,60 m, três torres"
+    "7.60 m, three towers"
    ],
    [
     {
@@ -112,7 +112,7 @@
      "panel": "plastic_green",
      "colour": "plastic_orange"
     },
-    "9,60 m, piso a 2,10 m"
+    "9.60 m, floor at 2.10 m"
    ]
   ],
   "amphitheatre": [
@@ -125,7 +125,7 @@
      "rail": false,
      "open_": 120
     },
-    "8 m, 2 fileiras, sem palco"
+    "8 m, 2 rows, without stage"
    ],
    [
     {
@@ -135,11 +135,11 @@
      "seat": "stone",
      "open_": 100
     },
-    "12 m, 3 fileiras, pedra"
+    "12 m, 3 rows, stone"
    ],
    [
     {},
-    "17 m, 5 fileiras, como vem"
+    "17 m, 5 rows, as it comes"
    ],
    [
     {
@@ -148,7 +148,7 @@
      "aisles": 3,
      "open_": 180
     },
-    "22 m, 7 fileiras, meio círculo"
+    "22 m, 7 rows, half circle"
    ],
    [
     {
@@ -160,7 +160,7 @@
      "seat": "stone",
      "stage": 0.6
     },
-    "30 m, 10 fileiras"
+    "30 m, 10 rows"
    ],
    [
     {
@@ -170,7 +170,7 @@
      "open_": 160,
      "stage": 0.9
     },
-    "44 m, 14 fileiras, 5 corredores"
+    "44 m, 14 rows, 5 aisles"
    ]
   ]
  }

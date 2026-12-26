@@ -5,17 +5,17 @@
     {
      "w": 0.8
     },
-    "um lugar"
+    "one seat"
    ],
    [
     {
      "w": 2
     },
-    "2,00 m, 3 lugares"
+    "2.00 m, 3 seats"
    ],
    [
     {},
-    "3,30 m, como vem"
+    "3.30 m, as it comes"
    ],
    [
     {
@@ -23,7 +23,7 @@
      "cloth": "leather_red",
      "trim": "walnut_warm"
     },
-    "5,20 m, couro"
+    "5.20 m, leather"
    ],
    [
     {
@@ -31,7 +31,7 @@
      "rows": 2,
      "rise": 0.2
     },
-    "2 fileiras"
+    "2 rows"
    ],
    [
     {
@@ -40,7 +40,7 @@
      "rise": 0.4,
      "cloth": "cloth_wine"
     },
-    "4 fileiras, 32 lugares"
+    "4 rows, 32 seats"
    ]
   ],
   "stage": [
@@ -53,7 +53,7 @@
      "gear": false,
      "front": "boards"
     },
-    "2,40 x 2,40 m, 20 cm"
+    "2.40 x 2.40 m, 20 cm"
    ],
    [
     {
@@ -62,11 +62,11 @@
      "h": 0.4,
      "front": "open"
     },
-    "4,00 m, estrutura à mostra"
+    "4.00 m, exposed structure"
    ],
    [
     {},
-    "5,00 x 3,00 m, como vem"
+    "5.00 x 3.00 m, as it comes"
    ],
    [
     {
@@ -76,7 +76,7 @@
      "front": "boards",
      "steps": "left"
     },
-    "8,00 x 4,00 m"
+    "8.00 x 4.00 m"
    ],
    [
     {
@@ -85,7 +85,7 @@
      "h": 1,
      "front": "open"
     },
-    "10,00 x 6,00 m"
+    "10.00 x 6.00 m"
    ],
    [
     {
@@ -94,7 +94,7 @@
      "h": 1.2,
      "cloth": "cloth_wine"
     },
-    "14,00 x 9,00 m"
+    "14.00 x 9.00 m"
    ]
   ],
   "stage_curtain": [
@@ -104,7 +104,7 @@
      "h": 2.5,
      "valance": "straight"
     },
-    "2,40 x 2,50 m"
+    "2.40 x 2.50 m"
    ],
    [
     {
@@ -113,11 +113,11 @@
      "frame": "posts",
      "cloth": "cloth_navy"
     },
-    "3,60 m, treliça"
+    "3.60 m, truss"
    ],
    [
     {},
-    "5,40 x 3,60 m, como vem"
+    "5.40 x 3.60 m, as it comes"
    ],
    [
     {
@@ -125,7 +125,7 @@
      "h": 5,
      "cloth": "cloth_wine"
     },
-    "8,00 x 5,00 m",
+    "8.00 x 5.00 m",
     {
      "open": {
       "curtain": 0.7
@@ -140,7 +140,7 @@
      "valance": "none",
      "cloth": "cloth_graphite"
     },
-    "11,00 x 6,00 m",
+    "11.00 x 6.00 m",
     {
      "open": {
       "curtain": 1
@@ -152,7 +152,7 @@
      "w": 14,
      "h": 8
     },
-    "14,00 x 8,00 m"
+    "14.00 x 8.00 m"
    ]
   ]
  }
