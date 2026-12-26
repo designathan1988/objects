@@ -19,7 +19,7 @@
   {"id": "wall_", "name": {"pt": "Parede", "en": "Wall"}, "type": "material", "kinds": ["wall", "paint", "panel"], "default": "wall_grey", "when": "wall"}
  ],
  "let": [
-  {"id": "ww", "is": "form == 1 ? w + 0.85 : w"},
+  {"id": "ww", "is": "form == 1 ? max(w, 3.9) : w"},
   {"id": "px", "is": "ww / 2 - 0.98"},
   {"id": "pz", "is": "0.02"},
   {"id": "zl", "is": "pz + 0.2"},

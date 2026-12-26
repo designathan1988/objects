@@ -15,16 +15,16 @@
  },
  "roof_tier": {
   "values": {
-   "w": 5.4,
-   "d": 5.4,
-   "h": 17,
+   "w": 4.6,
+   "d": 4.6,
+   "h": 15,
    "tiers": 5,
-   "eave": 2.2,
+   "eave": 2.4,
    "lift": 0.25
   },
   "shot": {
-   "raise": -3,
-   "azimuth": 25
+   "raise": -6,
+   "azimuth": 22
   }
  },
  "roof_gambrel": {
