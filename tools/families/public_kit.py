@@ -120,7 +120,25 @@ def ribbon(path, thick):
     return r5(out if sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(out, out[1:] + out[:1])) > 0 else out[::-1])
 
 
-along_z = lambda r, long, x, y, z, m, lv=NEAR, top=None, **k: cyl(r, long, [x, v(y, R4(-long / 2)), z], m, lv, top=top, turn=[90, 0, 0], **k)  # a round bar whose middle is (x, y, z); its foot looks back
-along_x = lambda r, long, x, y, z, m, lv=NEAR, top=None, **k: cyl(r, long, [x, v(y, R4(-long / 2)), z], m, lv, top=top, turn=[0, 0, -90], **k)  # its foot looks to the left
+less_ = lambda y, by: R4(y - by) if not isinstance(y, str) else f"{y} - {R4(by)}"
+along_z = lambda r, long, x, y, z, m, lv=NEAR, top=None, **k: cyl(r, long, [x, less_(y, long / 2), z], m, lv, top=top, turn=[90, 0, 0], **k)  # a round bar whose middle is (x, y, z); its foot looks back
+along_x = lambda r, long, x, y, z, m, lv=NEAR, top=None, **k: cyl(r, long, [x, less_(y, long / 2), z], m, lv, top=top, turn=[0, 0, -90], **k)  # its foot looks to the left
 turned_x = lambda points, x, y, z, m, lv=NEAR, **k: lathe(points, [x, y, z], m, lv, turn=[0, 0, -90], **k)  # an outline (radius, how far to the right) turned about a line that runs to the right
 turned_z = lambda points, x, y, z, m, lv=NEAR, **k: lathe(points, [x, y, z], m, lv, turn=[90, 0, 0], **k)  # the same towards the front
+
+
+def tipped(parts, deg, y0=0.0, z0=0.0):
+    """Parts told in plain numbers, tipped about a line that runs along x through (y0, z0): a positive `deg` brings their top forward."""
+    c, s, out = math.cos(math.radians(deg)), math.sin(math.radians(deg)), []
+    for p in flat_list(parts):
+        x, y, z = p["at"]
+        half = p["size"][1] / 2 if p["shape"] in ("box", "cyl", "puff") else 0
+        a, b = y + half - y0, z - z0
+        t = p.get("turn", [0, 0, 0])
+        out.append({**p, "at": [x, R4(y0 + a * c - b * s - half), R4(z0 + a * s + b * c)], "turn": [t[0] + deg, *t[1:]]})
+    return out
+
+
+scallop_ = lambda r, deep, lobes, n=6: [[R4((r + deep * math.cos(2 * math.pi * q / n)) * math.cos(2 * math.pi * q / (n * lobes))), R4((r + deep * math.cos(2 * math.pi * q / n)) * math.sin(2 * math.pi * q / (n * lobes)))] for q in range(n * lobes)]
+round_box = lambda x0, x1, y0, y1, r=0.012, fine=4: curved([(x0, y0, r), (x1, y0, r), (x1, y1, r), (x0, y1, r)], fine)
+turn_ = lambda cx, cy, r, a, b, n=8: [(cx + r * co(a + (b - a) * q / n), cy + r * si(a + (b - a) * q / n)) for q in range(n + 1)]  # points of an arc

@@ -7591,7 +7591,7 @@
    "id": "cinema_projector",
    "name": {
     "pt": "Cabine de projeção",
-    "en": "Projection booth"
+    "en": "Cinema projector and its booth"
    },
    "group": "interior.culture",
    "place": "floor",

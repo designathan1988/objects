@@ -1,14 +1,235 @@
-{"materials": [
- ["tile_lapis", "wall_tile", "#33508c", "tile_small", 0.2, 0, "tile", ["Azulejo lápis-lazúli", "Lapis tile"], {"tile_m": 0.36, "normal": 0.35}],
- ["tile_turquoise", "wall_tile", "#3d8f95", "tile_small", 0.2, 0, "tile", ["Azulejo turquesa", "Turquoise tile"], {"tile_m": 0.36, "normal": 0.35}],
- ["tile_night", "wall_tile", "#26365f", "tile_small", 0.2, 0, "tile", ["Azulejo azul-noite", "Midnight tile"], {"tile_m": 0.36, "normal": 0.35}],
- ["tile_gilt", "wall_tile", "#b9924e", "tile_small", 0.25, 0, "tile", ["Azulejo ocre", "Ochre tile"], {"tile_m": 0.36, "normal": 0.35}],
- ["tile_cream", "wall_tile", "#ddd5bf", "tile_small", 0.25, 0, "tile", ["Azulejo creme", "Cream tile"], {"tile_m": 0.36, "normal": 0.35}],
- ["tile_pale", "wall_tile", "#a9bfc4", "tile_small", 0.25, 0, "tile", ["Azulejo azul-claro", "Pale blue tile"], {"tile_m": 0.36, "normal": 0.35}],
- ["lead_came", "metal", "#3a3c3e", null, 0.75, 0.1, "metal", ["Chumbo", "Lead"]],
- ["stain_blue", "glass", "#1f3f8c", null, 0.12, 0, "glass", ["Vitral azul", "Blue stained glass"], {"alpha": 0.9}],
- ["stain_ruby", "glass", "#8c1f2a", null, 0.12, 0, "glass", ["Vitral rubi", "Ruby stained glass"], {"alpha": 0.9}],
- ["stain_amber", "glass", "#c98f2e", null, 0.12, 0, "glass", ["Vitral âmbar", "Amber stained glass"], {"alpha": 0.9}],
- ["stain_green", "glass", "#2f7350", null, 0.12, 0, "glass", ["Vitral verde", "Green stained glass"], {"alpha": 0.9}],
- ["stain_pearl", "glass", "#cfd6cf", null, 0.2, 0, "glass", ["Vitral pérola", "Pearl stained glass"], {"alpha": 0.85}]
-]}
+{
+"materials": [
+[
+"tile_arabesque",
+"wall_tile",
+"#ffffff",
+"arabesque",
+0.24,
+0,
+"tile",
+[
+"Azulejo de arabescos",
+"Arabesque tile"
+],
+{
+"tile_m": 0.7,
+"normal": 0.6
+}
+],
+[
+"tile_medallion",
+"wall_tile",
+"#ffffff",
+"arabesque_band",
+0.24,
+0,
+"tile",
+[
+"Azulejo de medalhões",
+"Medallion tile"
+],
+{
+"tile_m": 0.7,
+"normal": 0.6
+}
+],
+[
+"glaze_turquoise",
+"ceramic",
+"#3c9aa0",
+null,
+0.16,
+0,
+"tile",
+[
+"Esmalte turquesa",
+"Turquoise glaze"
+],
+{
+"coat": 0.3
+}
+],
+[
+"glaze_cream",
+"ceramic",
+"#ddd6c0",
+null,
+0.24,
+0,
+"tile",
+[
+"Esmalte creme",
+"Cream glaze"
+]
+],
+[
+"glaze_night",
+"ceramic",
+"#25356b",
+null,
+0.2,
+0,
+"tile",
+[
+"Esmalte azul-noite",
+"Midnight glaze"
+]
+],
+[
+"pane_blue",
+"glass",
+"#ffffff",
+"glass_flowers",
+0.16,
+0,
+"glass",
+[
+"Vitral de losangos azuis",
+"Blue lozenge stained glass"
+],
+{
+"tile_m": 0.8,
+"alpha": 0.97
+}
+],
+[
+"pane_red",
+"glass",
+"#ffffff",
+"glass_scroll",
+0.16,
+0,
+"glass",
+[
+"Vitral de ramagem vermelha",
+"Red foliage stained glass"
+],
+{
+"tile_m": 0.62,
+"alpha": 0.97
+}
+],
+[
+"pane_beads",
+"glass",
+"#ffffff",
+"glass_beads",
+0.16,
+0,
+null,
+null,
+{
+"tile_m": 0.09,
+"alpha": 0.97
+}
+],
+[
+"pane_beads_s",
+"glass",
+"#ffffff",
+"glass_beads",
+0.16,
+0,
+null,
+null,
+{
+"tile_m": 0.05,
+"alpha": 0.97
+}
+],
+[
+"lead_came",
+"metal",
+"#3a3c3e",
+null,
+0.75,
+0.1,
+"metal",
+[
+"Chumbo",
+"Lead"
+]
+],
+[
+"stain_blue",
+"glass",
+"#1f3f8c",
+null,
+0.12,
+0,
+"glass",
+[
+"Vitral azul",
+"Blue stained glass"
+],
+{
+"alpha": 0.9
+}
+],
+[
+"stain_ruby",
+"glass",
+"#8c1f2a",
+null,
+0.12,
+0,
+"glass",
+[
+"Vitral rubi",
+"Ruby stained glass"
+],
+{
+"alpha": 0.9
+}
+],
+[
+"stain_amber",
+"glass",
+"#c98f2e",
+null,
+0.12,
+0,
+"glass",
+[
+"Vitral âmbar",
+"Amber stained glass"
+],
+{
+"alpha": 0.9
+}
+],
+[
+"stain_green",
+"glass",
+"#2f7350",
+null,
+0.12,
+0,
+"glass",
+[
+"Vitral verde",
+"Green stained glass"
+],
+{
+"alpha": 0.9
+}
+],
+[
+"stain_pearl",
+"glass",
+"#cfd6cf",
+null,
+0.2,
+0,
+"glass",
+[
+"Vitral pérola",
+"Pearl stained glass"
+],
+{
+"alpha": 0.85
+}
+]
+]
+}

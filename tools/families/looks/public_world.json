@@ -6,12 +6,6 @@
    "on": true
   }
  },
- "cinema_projector": {
-  "shot": {
-   "azimuth": 38,
-   "raise": 20
-  }
- },
  "planetarium": {
   "shot": {
    "azimuth": 18,
@@ -23,12 +17,6 @@
    "azimuth": 18,
    "raise": 6,
    "on": true
-  }
- },
- "casino_table": {
-  "shot": {
-   "azimuth": 24,
-   "raise": 34
   }
  },
  "parliament_bench": {
