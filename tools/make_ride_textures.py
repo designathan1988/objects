@@ -255,8 +255,8 @@ def strands(size=512):
     y, x = np.mgrid[0:size, 0:size] / size
     v = y + 0.035 * np.sin(2 * np.pi * x) + 0.012 * np.sin(2 * np.pi * (2 * x + 0.3))
     h = 0.55 * np.abs(np.sin(np.pi * 4 * v)) ** 0.5 + 0.3 * np.abs(np.sin(np.pi * (11 * v + 0.4 * np.sin(2 * np.pi * x)))) ** 0.7 + 0.15
-    c = 0.17 + 0.42 * h
-    save("strands", np.dstack([c, c * (0.88 + 0.12 * h), c * (0.7 + 0.3 * h)]), h * 3.5, 1.0, 0.6 - 0.25 * h, 0.5 + 0.5 * h)
+    c = 0.3 + 0.27 * h
+    save("strands", np.dstack([c, c * (0.88 + 0.12 * h), c * (0.7 + 0.3 * h)]), h * 5, 1.0, 0.6 - 0.25 * h, 0.5 + 0.5 * h)
 
 twist()
 mesh()

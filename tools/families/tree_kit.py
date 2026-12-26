@@ -90,7 +90,7 @@ def spreading(leaf, *, thick=0.012, flare=1.4, belly=0, roots=4, sprawl=1, wande
         own = {"j": "i % nt", "q": "floor(i / nt)", **where, "u": f"q < 1 ? {tip} : {chance(f'i * 7 + {salt}', back, tip)}", "fy": out("u")[1]}
         if hanging:
             own["s"] = f"min({hanging} * {0.8 + 0.2 * big} * {chance(f'i * 7 + {salt + 1}', 0.7, 1.15)}, max(0.2, fy - 0.15))"
-            turned = [f"aj + 200 * (rand(i * 7 + {salt + 2}) - 0.5)", f"-90 + {swing} * rand(i * 7 + {salt + 3}) + 70 * max(0, v - 0.3) * rand(i * 7 + {salt + 5})", f"120 * (rand(i * 7 + {salt + 4}) - 0.5)"]
+            turned = [f"aj + 200 * (rand(i * 7 + {salt + 2}) - 0.5)", f"-90 + {swing} * rand(i * 7 + {salt + 3}) + 30 * max(0, v - 0.3) * rand(i * 7 + {salt + 5})", f"120 * (rand(i * 7 + {salt + 4}) - 0.5)"]
         elif stands:
             own["s"] = f"cs * {big} * {chance(f'i * 7 + {salt + 1}', 0.72, 1.12)}"
             turned = [f"aj + 125 * (rand(i * 7 + {salt + 2}) - 0.5)", f"58 + 26 * v + 40 * (rand(i * 7 + {salt + 3}) - 0.5)", f"180 * rand(i * 7 + {salt + 4})"]

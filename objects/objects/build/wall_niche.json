@@ -26,10 +26,10 @@
   {"id": "pitch", "is": "len / cols"}
  ],
  "parts": [
-  {"shape": "box", "size": ["len", "h", "t * 0.4"], "at": [0, 0, "-t * 0.3"], "hide": ["left", "right"], "joined": true, "material": "back", "levels": [0, 2]},
-  {"shape": "box", "size": ["len", "y0", "t * 0.6"], "at": [0, 0, "t * 0.2"], "hide": ["left", "right"], "joined": true, "material": "front", "levels": [0, 2]},
-  {"shape": "box", "size": ["len", "h - y0 - rows_n * (tall + 0.1) + 0.1", "t * 0.6"], "at": [0, "y0 + rows_n * (tall + 0.1) - 0.1", "t * 0.2"], "hide": ["left", "right"], "joined": true, "material": "front", "levels": [0, 2]},
-  {"shape": "box", "size": ["len", 0.1, "t * 0.6"], "at": [0, "y0 + (tall + 0.1) * (i + 1) - 0.1", "t * 0.2"], "count": "rows_n - 1", "hide": ["left", "right"], "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", "h", "t * 0.4"], "at": [0, 0, "-t * 0.3"], "joined": true, "material": "back", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", "y0", "t * 0.6"], "at": [0, 0, "t * 0.2"], "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", "h - y0 - rows_n * (tall + 0.1) + 0.1", "t * 0.6"], "at": [0, "y0 + rows_n * (tall + 0.1) - 0.1", "t * 0.2"], "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", 0.1, "t * 0.6"], "at": [0, "y0 + (tall + 0.1) * (i + 1) - 0.1", "t * 0.2"], "count": "rows_n - 1", "joined": true, "material": "front", "levels": [0, 2]},
   {"shape": "box", "size": ["i == 0 || i == cols ? (pitch - wide) / 2 : pitch - wide", "rows_n * (tall + 0.1) - 0.1", "t * 0.6"], "at": ["i == 0 ? -len / 2 + (pitch - wide) / 4 : i == cols ? len / 2 - (pitch - wide) / 4 : -len / 2 + pitch * i", "y0", "t * 0.2"], "count": "cols + 1", "hide": ["top", "bottom"], "joined": true, "material": "front", "levels": [0, 2]},
   {"shape": "box", "let": [{"id": "cell", "is": "floor(i / 2)"}, {"id": "k", "is": "i % 2"}, {"id": "cx", "is": "-len / 2 + pitch * (cell % cols + 0.5)"}, {"id": "cy", "is": "y0 + (tall + 0.1) * floor(cell / cols)"}], "size": ["wide", 0.02, "t * 0.6 + 0.01"], "at": ["cx", "cy + (k == 0 ? 0 : tall - 0.02)", "t * 0.2 + 0.005"], "count": "cols * rows_n * 2", "round": 0.002, "material": "lining", "levels": [0, 1]},
   {"shape": "box", "let": [{"id": "cell", "is": "floor(i / 2)"}, {"id": "k", "is": "i % 2"}, {"id": "cx", "is": "-len / 2 + pitch * (cell % cols + 0.5)"}, {"id": "cy", "is": "y0 + (tall + 0.1) * floor(cell / cols)"}], "size": [0.02, "tall", "t * 0.6 + 0.01"], "at": ["cx + (k == 0 ? -1 : 1) * (wide / 2 - 0.01)", "cy", "t * 0.2 + 0.005"], "count": "cols * rows_n * 2", "round": 0.002, "grain": "y", "material": "lining", "levels": [0, 1]},

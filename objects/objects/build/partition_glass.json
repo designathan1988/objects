@@ -35,7 +35,7 @@
   {"shape": "box", "size": ["t", "h - 0.06", "t"], "at": [0, 0.03, 0], "turn": [0, "turn / 2", 0], "when": "abs(turn) > 0.5", "hide": ["top", "bottom"], "round": 0.002, "grain": "y", "material": "metal", "levels": [0, 2]}
  ],
  "end": [
-  {"shape": "box", "size": ["0.03", "h - 0.06", "t"], "at": [-0.015, 0.03, 0], "hide": ["top", "bottom"], "grain": "y", "material": "metal", "levels": [0, 2]}
+  {"shape": "box", "size": ["0.03", "h", "t"], "at": [0.015, 0, 0], "grain": "y", "material": "metal", "levels": [0, 2]}
  ],
  "facts": [
   {"id": "panes", "name": {"pt": "Vidros", "en": "Panes"}, "is": "spans", "unit": "count"},

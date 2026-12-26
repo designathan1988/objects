@@ -307,10 +307,10 @@ said = lambda which, text, high, y, m, share=0.84: round_word(text, f"min(ph * {
 def sun_disc(which, a0, y, rad, m, lift, lv=MID, n=9):
     """A round patch cut into upright slices, each flat and turned to its place on the column: its edge is a true circle. rad is a share of the poster's width."""
     if lv == MID:
-        return sun_disc(which, a0, y, rad, m, lift, NEAR, n) + sun_disc(which, a0, y, rad, m, lift, [1, 1], 5)
+        return sun_disc(which, a0, y, rad, m, lift, NEAR, n) + sun_disc(which, a0, y, rad, m, lift, [1, 1], 4 if rad > 0.2 else 3)
     out, reach = [], "pa / 57.3 * rd"
     for j in range(n):
-        us = [-1 + 2 * (j + q / 2) / n for q in range(3)]
+        us = [-math.cos(math.pi * (j + q / 2) / n) for q in range(3)]  # equal angles, so that the sides are as round as the top
         a = f"{turn_k} + pa * {a0 + us[1] * rad:.4f}"
         ring = [[f"{reach} * {rad * (u - us[1]) * 1.01:.4f}", f"{reach} * {-rad * math.sqrt(max(0, 1 - u * u)):.4f}"] for u in us] + [[f"{reach} * {rad * (u - us[1]) * 1.01:.4f}", f"{reach} * {rad * math.sqrt(max(0, 1 - u * u)):.4f}"] for u in us[::-1]]
         ring = [p for q, p in enumerate(ring) if not (abs(us[0]) == 1 and q == 5) and not (abs(us[2]) == 1 and q == 3)]

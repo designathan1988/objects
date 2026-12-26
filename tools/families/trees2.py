@@ -9,7 +9,7 @@ def palm(*, stems="1", trunk, foot=1.35, belly=0, pieces=10, rings=0.16, relief=
     `fan`: a test of the leaf shaped as a hand."""
     sh = shaft or "0"
     hand = lambda as_fan, as_feather: f"({fan} ? {as_fan} : {as_feather})" if fan else as_feather  # a hand reaches farther than a feather and hangs lower
-    let = dict(cr="w / 2", stems_=stems, spread_="stems_ > 1 ? cr * 0.30 : 0", lf=f"min((cr - spread_) / {hand('1.06', '0.90')}, 0.85 * h)", ls=sh, yt=f"h - {hand('0.80', '0.66')} * lf", off="tan(lean) * yt", r0=trunk, nf=many, eo=f"lerp(15, {last}, {hand('clamp(yt / lf - 0.9, 0, 1)', 'min(1, yt / lf)')})", a0="360 * rand(3)", np_=f"stems_ > 1 ? 4 : {pieces}", nr=f"clamp(round((yt - ls) / {rings}), 3, floor(64 / stems_))")
+    let = dict(cr="w / 2", stems_=stems, spread_="stems_ > 1 ? cr * 0.30 : 0", lf=f"min((cr - spread_) / {hand('1.06', '0.90')}, 0.85 * h)", ls=sh, yt=f"h - {hand('0.80', '0.66')} * lf", off="tan(lean) * yt", r0=trunk, nf=many, eo=f"lerp(15, {last}, {hand('clamp(yt / lf - 0.9, 0, 1)', 'pow(min(1, yt / lf), 3)')})", a0="360 * rand(3)", np_=f"stems_ > 1 ? 4 : {pieces}", nr=f"clamp(round((yt - ls) / {rings}), 3, floor(64 / stems_))")
     stem = dict(ca0="a0 + 360 * c / stems_", bx="stems_ > 1 ? 0.10 * cr * sin(ca0) : 0", bz="stems_ > 1 ? 0.10 * cr * cos(ca0) : 0", yy="yt * (stems_ > 1 ? 1 - 0.38 * rand(c + 11) * (c > 0) : 1)", tx="off + spread_ * sin(ca0)", tz="spread_ * cos(ca0)")
     X, Z = lambda t: f"(bx + (tx - bx) * (2 * {t} - {t} * {t}) * (0.6 + 0.4 * {t}))", lambda t: f"(bz + (tz - bz) * (2 * {t} - {t} * {t}) * (0.6 + 0.4 * {t}) + 0.012 * yy * sin({t} * 200 + 90 * rand(5)) * (1 - {t}))"
     R = lambda t: f"(r0 * (lerp(1, {slim}, {t}) + {belly} * sin(180 * {t}) + {foot - 1} * pow(1 - min(1, {t} * 9), 2)))"
@@ -48,7 +48,7 @@ FRONDS = lambda d, a, b: count("fronds", "Folhas", "Leaves", d, a, b)
 
 coconut = grown("tree_coconut", "Coconut palm", "Usual sizes: tall coconut palm 6 to 20 m high, leaning trunk of 25 to 35 cm with rings, leaves of 4 to 5.50 m, coconut of 20 to 30 cm",
                 [H(12, 3, 20), W(8.4, 4, 11), THICK(0.28, 0.16, 0.45), FRONDS(26, 10, 34), count("nuts", "Cocos", "Coconuts", 9, 0, 20), LEAN(9, 25), LEAF("crown_fresh"), BARK("bark_grey")],
-                palm(trunk="d / 2", foot=1.7, slim=0.72, many="fronds", first=82, last=-42, sag=(16, 17), rings=0.15),
+                palm(trunk="d / 2", foot=1.7, slim=0.72, many="fronds", first=82, last=-55, sag=(16, 19), rings=0.15),
                 parts=[ball("0.105 + 0.02 * rand(i + 71)", ["off + sin(i * 137.5 + a0) * (r0 + 0.13 + 0.10 * (i % 3))", "yt - 0.30 - 0.14 * (i % 3) - 0.08 * rand(i + 72)", "cos(i * 137.5 + a0) * (r0 + 0.13 + 0.10 * (i % 3))"], "grove_coconut", MID, count="nuts")])
 royal = grown("tree_royal_palm", "Royal palm", "Usual sizes: royal palm 10 to 30 m high, grey column 40 to 60 cm in diameter, green crownshaft of 1.50 to 2 m, leaves of 3 to 5 m",
               [H(16, 4, 32), W(7, 3, 10), THICK(0.5, 0.25, 0.75), FRONDS(18, 8, 24), LEAN(0, 6), LEAF("crown_dark"), stuff("sleeve", "Palmito", "Crownshaft", "crown_shaft", "crown"), BARK("bark_smooth")],
@@ -56,7 +56,7 @@ royal = grown("tree_royal_palm", "Royal palm", "Usual sizes: royal palm 10 to 30
 KIND = choice("kind", "Tipo de folha", "Leaf type", "feather", ("feather", "Pluma (jerivá)", "Feather (queen palm)"), ("fan", "Leque (carnaúba)", "Fan (carnauba)"))
 palm_ = grown("tree_palm", "Palm", "Usual sizes: jerivá and carnauba palms 6 to 15 m high, trunk of 20 to 35 cm, leaves of 2 to 4 m; clumps of up to five stems",
               [H(7.5, 2, 16), W(5.5, 2, 9), KIND, count("stems", "Troncos", "Stems", 1, 1, 5), THICK(0.3, 0.08, 0.4), FRONDS(20, 8, 24), LEAN(3, 20), LEAF("crown_mid"), BARK("bark_grey")],
-              palm(stems="stems", trunk="d / 2 / (stems > 1 ? 1.6 : 1)", foot=1.25, belly=0.05, slim=0.85, many="stems > 1 ? min(fronds, 14) : fronds", first=80, last=-45, sag=(18, 20), rings=0.2, relief=1.03, fan="kind == 1"))
+              palm(stems="stems", trunk="d / 2 / (stems > 1 ? 1.6 : 1)", foot=1.25, belly=0.05, slim=0.85, many="stems > 1 ? min(fronds, 14) : fronds", first=80, last=-62, sag=(18, 22), rings=0.2, relief=1.03, fan="kind == 1"))
 
 if __name__ == "__main__":
     save(coconut, royal, palm_)

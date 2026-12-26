@@ -28,7 +28,7 @@
   {"id": "off", "is": "tan(lean) * yt"},
   {"id": "r0", "is": "d / 2"},
   {"id": "nf", "is": "fronds"},
-  {"id": "eo", "is": "lerp(15, -28, min(1, yt / lf))"},
+  {"id": "eo", "is": "lerp(15, -28, pow(min(1, yt / lf), 3))"},
   {"id": "a0", "is": "360 * rand(3)"},
   {"id": "np_", "is": "stems_ > 1 ? 4 : 10"},
   {"id": "nr", "is": "clamp(round((yt - ls) / 0.26), 3, floor(64 / stems_))"}

@@ -33,10 +33,10 @@ def whorled(leaf, *, thick, rings, each, reach, rise, bend, cards, size, tilt, w
 pine = tree("tree_pine", "Pine", "Usual sizes: pine 10 to 25 m high, conical crown of 4 to 8 m, straight trunk of 30 to 60 cm, one tier of branches per year",
             [H(11, 1.5, 28), W(5.6, 0.8, 12), BOLE(2, 0.2, 14), AGE(0.4), DENSE(0.9), LEAN(0, 8), LEAF("crown_deep"), BARK("bark_red")],
             whorled("needle", thick=0.011, rings="clamp(round(tall / (0.36 + 0.030 * tall)), 4, 15)", each=5, reach="0.14 + 0.86 * pow(1 - t, 1.15 - 0.65 * age)", rise="lerp(-0.12, 0.75, t * t)", bend="lerp(-0.4, 0.4, t)",
-                    cards=(1.0, 0.72, 0.46, 0.9), size="clamp(0.26 + 0.42 * lb, 0.16, min(1.7, 0.35 * ht))", tilt=(2, 60), near=1.35))
+                    cards=(1.0, 0.72, 0.46, 0.9), size="clamp(0.26 + 0.42 * lb, 0.16, min(1.7, 0.35 * ht))", tilt=(2, 60), near=1.1))
 araucaria = tree("tree_araucaria", "Paraná pine", "Usual sizes: mature araucaria 15 to 35 m high, straight bare trunk of 50 to 120 cm, goblet crown of 8 to 14 m with branches in tiers; the young one is a cone",
                  [H(16, 2, 36), W(10, 1.2, 16), BOLE(12, 0.2, 26), AGE(0.65), DENSE(0.9), LEAN(0, 6), LEAF("crown_deep"), BARK("bark_dark")],
-                 whorled("monkey", thick=0.0125, rings="clamp(round(tall / (0.3 + 0.045 * tall)), 3, 8)", each=7, reach="(age < 0.35 ? 0.15 + 0.85 * (1 - t) : 1 - 0.45 * t * t)", rise="(age < 0.35 ? 0.1 : lerp(0.52, 0.18, t))", bend="-0.12", cards=(1.0, *(f"(age < 0.35 ? {a} : {b})" for a, b in ((0.62, 0.93), (0.34, 1.0), (0.82, 0.82), (0.48, 0.97)))), size="clamp(0.20 + 0.22 * lb, 0.16, min(1.5, 0.35 * ht))", tilt=(52, 90), wide=1.05, near=0.98, pieces=4, top=5, roots=4))
+                 whorled("monkey", thick=0.0125, rings="clamp(round(tall / (0.3 + 0.045 * tall)), 3, 8)", each=7, reach="(age < 0.35 ? 0.15 + 0.85 * (1 - t) : 1 - 0.45 * t * t)", rise="(age < 0.35 ? 0.1 : lerp(0.52, 0.18, t))", bend="-0.12", cards=(1.0, *(f"(age < 0.35 ? {a} : {b})" for a, b in ((0.62, 0.93), (0.34, 1.0), (0.82, 0.82), (0.48, 0.97)))), size="clamp(0.20 + 0.22 * lb, 0.16, min(1.5, 0.35 * ht))", tilt=(52, 90), wide=1.05, near=0.98, pieces=3, top=5, roots=4))
 
 # ------------------------------------------------------------------ clipped or close-grown: a dark body with leaves all over it
 flame = lambda t: f"cr * min(1, 1.84 * pow({t} + 0.03, 0.30 - 0.12 * age) * pow(1 - {t}, 0.98 - 0.3 * age) * (1 - 0.06 * age))"
@@ -88,7 +88,7 @@ topiary = recipe("tree_topiary", "Clipped tree", "Usual formal garden sizes: cli
 
 # ------------------------------------------------------------------ small ones
 bonsai_let, bonsai_parts = spreading("smallleaf", high="h - g0", first=dict(tw="clamp(0.62 * w, 0.12, 0.6)", td="clamp(0.42 * w, 0.09, 0.42)", th="clamp(0.10 * h + 0.012, 0.03, 0.09)", g0="th + 0.006"),
-                                     thick=0.029, flare=1.7, roots=4, sprawl=0.45, wander=0.09, into=0.42, limbs=(5, 0, 6), rise=(-0.45, 0.45), arch=0.5, inner=0.66, crook=0.24, share=0.5, crown=0.42, low=-0.35, pads=0.33, tips=(36, 20, 48), card=(0.30, 0.05, 0.04, 0.22), near=(330, 90, 90))
+                                     thick=0.029, flare=1.7, roots=4, sprawl=0.45, wander=0.09, into=0.42, limbs=(5, 0, 6), rise=(-0.8, 0.5), arch=0.5, inner=0.70, crook=0.24, share=0.5, crown=0.42, low=-0.35, pads=0.27, tips=(36, 20, 48), card=(0.30, 0.05, 0.04, 0.22), near=(330, 90, 90))
 ROUND = "tray == 1"
 bonsai = recipe("bonsai", "Bonsai", "Usual sizes: bonsai 20 to 80 cm high with the pot, trunk thick for its height, shallow tray of 3 to 9 cm", ["w + 2 * abs(tan(lean)) * h", "h", "w"],
                 [H(0.46, 0.2, 0.8), W(0.46, 0.2, 0.8), length("bole", "Altura do primeiro galho", "Height of the first limb", 0.13, 0.04, 0.3, "y", at=[0, 0, 0]), AGE(0.7), DENSE(0.8), LEAN(10, 25), choice("tray", "Bandeja", "Tray", "rect", ("rect", "Retangular", "Rectangular"), ("round", "Redonda", "Round")), LEAF("crown_dark"), BARK("bark_grey"), stuff("vase", "Vaso", "Pot", "ceramic_blue", "ceramic clay stone")],

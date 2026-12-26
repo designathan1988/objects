@@ -89,11 +89,18 @@ coil = recipe("coil_door", "Rolling shutter", M + "slat of 7.5 to 10 cm, side gu
     dict(drum="clamp(0.18 + h * 0.05, 0.24, 0.42)", zc="-wall / 2 - 0.04", ns="min(80, round((h - 0.06) / slat))", sh="(h - 0.06) / ns", links="max(4, min(floor(480 / ns), round(w / 0.12)))"), loose=True, **CUT,
     moving=[dict(id="curtain", name=two("Porta", "Door"), kind="track", axis=[1, 0, 0], each="ns", at=[0, "0.06 + sh * (i + 0.5)", "zc"], start="0.06 + sh * (i + 0.5)", span="sh", path=[[0, 0, "zc"], [0, "h + 0.02", "zc"], [0, "h + drum * 0.5", "zc - drum * 0.3"], [0, "h + drum * 0.5", "zc - drum * 0.45"]], open="h", seconds=5)], facts=[fact("slats", "Lâminas", "Slats", "ns")])
 
+def track_ties():
+    """What holds the tracks up under the ceiling: a cross-bar at their far end and a strut from the wall on each side, out of the way of the opening."""
+    x, y, z = "(i == 0 ? -1 : 1) * (w / 2 + 0.085)", "h + 0.12", "zc - 0.01"
+    return [box("w + 0.2", 0.035, 0.035, [0, y, f"{z} - h + 0.02"], "frame", MID, hide="left right"), bar(0.014, [[x, "h * 0.62", "-wall / 2 - 0.02"], [x, y, f"{z} - h * 0.72"]], [0, 0, 0], "frame", MID, count=2), box(0.06, 0.16, 0.012, [x, "h * 0.62 - 0.1", "-wall / 2 - 0.006"], "frame", NEAR, count=2, round=0.002),
+            cyl(0.013, "w + 0.12", [0, "h + 0.2 - (w + 0.12) / 2", "-wall / 2 - 0.055"], "steel", MID, turn=[0, 0, 90], hide="top bottom"), cyl(0.034, "min(1, w * 0.3)", ["(i == 0 ? -1 : 1) * w * 0.22", "h + 0.2 - min(1, w * 0.3) / 2", "-wall / 2 - 0.055"], "graphite", MID, count=2, turn=[0, 0, 90]), box(0.05, 0.12, 0.09, ["(i - 1) * (w / 2 + 0.04)", "h + 0.14", "-wall / 2 - 0.045"], "steel", NEAR, count=3)]
+
+
 def sectional(id, en, src, dw, dh, wlim, hlim, extra_params, extra_parts, extra_let, dleaf, **k):
     return recipe(id, en, src, k.pop("box_"), [W(dw, *wlim), H(dh, *hlim), wall(0.2), *extra_params, stuff("leaf", "Painéis", "Panels", dleaf, "paint wood metal"), stuff("frame", "Guarnição e trilhos", "Trim and tracks", "alu_white", "metal paint wood")],
         [box("w + 0.02", "ph - 0.004", "lt", [0, "0.012 + ph * i", "zc"], "leaf", ALL, count="np", round=0.0025, hide="left right", grain="x", moves="panel"), box("w - 0.06", 0.02, 0.03, [0, 0.0, "zc"], "rubber", NEAR, count="np", when="i == 0", hide="left right", moves="panel"),
-         box(0.05, "h - 0.05", 0.03, ["(i == 0 ? -1 : 1) * (w / 2 + 0.045)", 0, "zc - lt / 2 - 0.02"], "frame", MID, count=2, grain="y"), tube(0.018, [[0, "h - 0.1", 0], [0, "h + 0.14", 0], [0, "h + 0.14", "-h"]], ["(i == 0 ? -1 : 1) * (w / 2 + 0.045)", 0, "zc - 0.01"], "frame", MID, count=2, bend=0.22, section="square"), cyl(0.022, 0.03, ["(i % 2 == 0 ? -1 : 1) * (w / 2 + 0.025)", "0.012 + ph * (floor(i / 2) + 0.5) - 0.015", "zc - lt / 2 - 0.012"], "steel", NEAR, count="np * 2", turn=[0, 0, 90], moves="panel"), *extra_parts],
-        dict(**extra_let, np="max(3, round(h / 0.55))", ph="(h - 0.012) / np", zc="-wall / 2 - lt / 2 - 0.004"), loose=True, **CUT,
+         box(0.05, "h - 0.05", 0.03, ["(i == 0 ? -1 : 1) * (w / 2 + 0.045)", 0, "zc - lt / 2 - 0.02"], "frame", MID, count=2, grain="y"), tube(0.018, [[0, "h - 0.1", 0], [0, "h + 0.14", 0], [0, "h + 0.14", "-h"]], ["(i == 0 ? -1 : 1) * (w / 2 + 0.045)", 0, "zc - 0.01"], "frame", MID, count=2, bend=0.22, section="square"), *track_ties(), cyl(0.022, 0.03, ["(i % 2 == 0 ? -1 : 1) * (w / 2 + 0.025)", "0.012 + ph * (floor(i / 2) + 0.5) - 0.015", "zc - lt / 2 - 0.012"], "steel", NEAR, count="np * 2", turn=[0, 0, 90], moves="panel"), *extra_parts],
+        dict(**extra_let, np="max(3, round(h / 0.55))", ph="(h - 0.012) / np", zc="-wall / 2 - lt / 2 - 0.004"), loose=True, over=0.06, **CUT,
         moving=[dict(id="panel", name=two("Portão", "Door"), kind="track", axis=[1, 0, 0], each="np", at=[0, "0.012 + ph * (i + 0.5)", "zc"], start="0.012 + ph * (i + 0.5)", span="ph", path=[[0, 0, "zc"], [0, "h - 0.08", "zc"], [0, "h + 0.04", "zc - 0.05"], [0, "h + 0.13", "zc - 0.14"], [0, "h + 0.16", "zc - 0.26"], [0, "h + 0.16", "zc - 2 * h - 1"]], open="h + 0.08", seconds=5)], facts=[fact("panels", "Painéis", "Panels", "np")], **k)
 
 
