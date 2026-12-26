@@ -7,7 +7,7 @@ from ride_mexican_hat import LETTERS, PAINT, SECTION, SIDE, at_, co, diamond, ea
 
 # Heights that never change: the wheel's floor and the foot of its spokes, the boom's hinge, the landing
 YF, YU, YH, YP = 2.42, 2.22, 1.80, 2.38
-WALL = 2.10  # how high the cage is
+WALL = 1.86  # how high the cage is
 
 # ------------------------------------------------------------------ the cage: panels of three places, each bulging outwards between its posts
 RP = "(rr - 0.24)"  # the posts stand on this radius
@@ -49,18 +49,18 @@ at_post = lambda more, y: [f"({RP} + {more}) * sin(da * (j - 1.5))", y, f"({RP} 
 SLOT = dict(q_="j - 1")
 panel = [
     swept(slab(0.02, 0.40), scallop(form=BROAD), 0.02, ["pa", "pb"], [1, 1], pick="k"),
-    swept(SECTION(0.005, 3), grid(0.44, 2.07), 0, ["pa", "pb"], NEAR, pick="k"), swept(slab(0.02, 0.40), scallop(), 0.02, ["pa", "pb"], NEAR, pick="k"),
-    swept(SECTION(0.021, 4), scallop(0.012), "j == 0 ? 0.43 : j == 1 ? 0.98 : j == 2 ? 1.52 : 2.08", ["pa", "pb"], NEAR, count=4, pick="k"), swept(SECTION(0.008, 3), scallop(0.004), "0.76 + 0.54 * j", ["pa", "pb"], NEAR, count=2, pick="k"),
+    swept(SECTION(0.005, 3), grid(0.44, 1.83), 0, ["pa", "pb"], NEAR, pick="k"), swept(slab(0.02, 0.40), scallop(), 0.02, ["pa", "pb"], NEAR, pick="k"),
+    swept(SECTION(0.021, 4), scallop(0.012), "j == 0 ? 0.43 : j == 1 ? 0.98 : j == 2 ? 1.42 : 1.84", ["pa", "pb"], NEAR, count=4, pick="k"), swept(SECTION(0.008, 3), scallop(0.004), "0.72 + 0.46 * j", ["pa", "pb"], NEAR, count=2, pick="k"),
     box(0.055, WALL, 0.055, at_post(0, 0), ["pa", "pb"], MID, count=4, pick="k", turn=[0, "da * (j - 1.5)", 0], hide="top bottom"),
     # the board one leans on: painted outside, padded inside
-    swept(slab(0.03, 1.28), scallop(-0.03, 0, (0.16, 0.84)), 0.58, ["pc", "pa"], NEAR, count=3, pick="k", let=SLOT), swept(slab(0.05, 1.28), scallop(-0.03, 0, (0.2, 0.8), form=BROAD), 0.58, ["pc", "pa"], [1, 1], count=3, pick="k", let=SLOT), swept(slab(0.06, 1.24), scallop(-0.075, 0, (0.16, 0.84)), 0.60, "seat", NEAR, count=3, let=SLOT),
+    swept(slab(0.03, 1.12), scallop(-0.03, 0, (0.15, 0.85)), 0.58, ["pc", "pa"], NEAR, count=3, pick="k", let=SLOT), swept(slab(0.05, 1.12), scallop(-0.03, 0, (0.2, 0.8), form=BROAD), 0.58, ["pc", "pa"], [1, 1], count=3, pick="k", let=SLOT), swept(slab(0.06, 1.08), scallop(-0.075, 0, (0.15, 0.85)), 0.60, "seat", NEAR, count=3, let=SLOT),
     # an ornament on the low sheet
     prism(0.02, star(0.155, 0.065, 5), [f"({RP} + 0.202) * sin(da * q_)", 0.22, f"({RP} + 0.202) * cos(da * q_)"], ["pd", "pc"], NEAR, count=3, pick="k", let=SLOT, turn=[0, "da * (j - 1)", 0]),
     # what one holds, and the strap across each place
     part("tube", "chrome", NEAR, at_post(-0.06, 0), points=SECTION(0.016, 3), path=[[0, 0.92, 0], [0, 0.92, -0.10], [0, 1.36, -0.10], [0, 1.36, 0]], count=4, turn=[0, "da * (j - 1.5)", 0]),
     swept(slab(0.008, 0.05), scallop(-0.10, 0.98, (0, 1), -0.05, 0.20), 0, "safety_yellow", NEAR),
 ]
-panel_lamps = lamps([box(0.12, 1.56, 0.12, at_post(0, 0.48), ["bulbs_red", "bulbs_warm", "bulbs_warm", "bulbs_red"], MID, count=4, pick="j", turn=[0, "da * (j - 1.5)", 0], hide="top bottom")], "pd")
+panel_lamps = lamps([box(0.12, 1.32, 0.12, at_post(0, 0.48), ["bulbs_red", "bulbs_warm", "bulbs_warm", "bulbs_red"], MID, count=4, pick="j", turn=[0, "da * (j - 1.5)", 0], hide="top bottom")], "pd")
 crest = [prism(0.03, [["0 - gw", 0], ["gw", 0], ["gw - 0.10", 0.30], [0, 0.40], ["0 - gw + 0.10", 0.30]], [0, 0, 0], ["pa", "pc"], MID, turn=[-24, 0, 0], pick="k")]
 crest_lamps = lamps([box("1.92 * gw", 0.12, 0.02, [0, 0.03, 0.02], "bulbs_warm", MID, turn=[-24, 0, 0], hide="back"), box("1.2 * gw", 0.12, 0.02, [0, 0.17, "-0.042"], "bulbs_red", MID, turn=[-24, 0, 0], hide="back")], "pd")
 others, group_at = "ng - 1", "(k + 1) * 360 / ng - 90"  # the first panel is left out: the way in, on the left
@@ -131,7 +131,7 @@ MOVES = [dict(id="spin", name=two("Girar", "Turn"), kind="hinge", axis=[0, 1, 0]
          *[dict(id=f"wing{q}", **{"with": "spin"}, name=two("Portinhola da gaiola", "Gate of the cage"), kind="hinge", axis=[0, 1, 0], at=[f"0 - {ZH}", 0, f"{'0 - ' if q == 0 else ''}{XH}"], open=o, seconds=2, on="spin") for q, o in enumerate((-96, 96))]]
 
 # ------------------------------------------------------------------ the trailer under it
-TW, TF, TB = 1.16, "(bl + 0.46)", "(0 - rr - 0.5)"  # half its width; its front and its back end
+TW, TF, TB = 1.16, "(bl + 0.46)", "(0 - rr + 0.45)"  # half its width; its front and its back end
 long_, mid_ = f"({TF} - {TB})", f"(({TF} + {TB}) / 2)"
 teeth = lambda n, high: [[f"0 - {long_} / 2", -0.03], [f"{long_} / 2", -0.03]] + [[f"{long_} / 2 - {long_} * {q} / {2 * n}", 0 if q % 2 == 0 else high] for q in range(2 * n + 1)]
 wheels_at = "0 - rr * 0.62 - (j % 2) * 0.86"
@@ -141,9 +141,11 @@ trailer = pairs([
     box(0.12, 0.30, long_, [f"{SIDE} * 0.66", 0.94, mid_], "graphite", MID, count=2), box(0.24, 0.022, long_, [f"{SIDE} * 0.66", 1.24, mid_], "graphite", NEAR, count=2), box(1.24, 0.16, 0.12, [0, 0.96, f"{TB} + 0.3 + j * ({long_} - 0.6) / 5"], "graphite", NEAR, count=2), box(1.24, 0.16, 0.12, [0, 0.96, f"{TB} + 1.7"], "graphite", NEAR),
     box("2 * 1.12", 0.02, f"0 - {TB} - 1.0", [0, 1.263, f"({TB} - 1.0) / 2"], "tread_dark", MID), box(0.44, 0.02, long_, [f"{SIDE} * 0.94", 1.262, mid_], "tread_dark", MID, count=2),
     # its painted skirts: teeth of two colours
-    box(0.03, 1.08, long_, [f"{SIDE} * {TW}", 0.18, mid_], "pc", ALL, count=2), prism(0.02, teeth(6, 0.92), [f"{SIDE} * {TW + 0.022}", 0.21, mid_], "pd", MID, count=2, turn=SIDEWAYS), box(0.05, 0.06, long_, [f"{SIDE} * {TW + 0.01}", 1.24, mid_], "pa", MID, count=2), box(0.05, 0.05, long_, [f"{SIDE} * {TW + 0.01}", 0.15, mid_], "pa", NEAR, count=2),
-    box(2 * TW, 1.08, 0.03, [0, 0.18, f"j == 0 ? {TB} : {TF}"], "pc", ALL, count=2), prism(0.02, [[-1.0, 0], [0, 0], [-0.5, 0.90]], ["j * 1.0", 0.23, f"{TF} + 0.022"], "pd", NEAR, count=2), prism(0.02, [[-1.0, 0], [0, 0], [-0.5, 0.90]], ["j * 1.0", 0.23, f"{TB} - 0.022"], "pd", NEAR, count=2), prism(0.03, star(0.17, 0.07, 5), [0, 0.86, f"j == 0 ? {TB} - 0.02 : {TF} + 0.02"], "pb", NEAR, count=2),
+    box(0.03, 1.20, long_, [f"{SIDE} * {TW}", 0.06, mid_], "pc", ALL, count=2), prism(0.02, teeth(6, 1.02), [f"{SIDE} * {TW + 0.022}", 0.11, mid_], "pd", MID, count=2, turn=SIDEWAYS), box(0.05, 0.06, long_, [f"{SIDE} * {TW + 0.01}", 1.24, mid_], "pa", MID, count=2), box(0.05, 0.05, long_, [f"{SIDE} * {TW + 0.01}", 0.05, mid_], "pa", NEAR, count=2),
+    box(2 * TW, 1.20, 0.03, [0, 0.06, f"j == 0 ? {TB} : {TF}"], "pc", ALL, count=2), prism(0.02, [[-1.0, 0], [0, 0], [-0.5, 0.90]], ["j * 1.0", 0.23, f"{TF} + 0.022"], "pd", NEAR, count=2), prism(0.02, [[-1.0, 0], [0, 0], [-0.5, 0.90]], ["j * 1.0", 0.23, f"{TB} - 0.022"], "pd", NEAR, count=2), prism(0.03, star(0.17, 0.07, 5), [0, 0.86, f"j == 0 ? {TB} - 0.02 : {TF} + 0.02"], "pb", NEAR, count=2),
     box(0.16, 0.10, 0.03, [f"{SIDE} * 0.85", 1.10, f"{TB} - 0.03"], "lens_red", NEAR, count=2),
+    # the wider housing round the hinge
+    box(2.84, 1.02, 0.03, [0, 0.12, f"{TF} + 0.03"], "pc", ALL), box(0.03, 1.02, 1.3, [f"{SIDE} * 1.405", 0.12, f"{TF} - 0.62"], "pc", ALL, count=2), box(0.26, 0.03, 1.33, [f"{SIDE} * 1.29", 1.14, f"{TF} - 0.62"], "tread_dark", MID, count=2), box(0.05, 0.06, 1.34, [f"{SIDE} * 1.41", 1.12, f"{TF} - 0.61"], "pa", MID, count=2), prism(0.02, [[-0.62, 0], [0.62, 0], [0, 0.90]], [f"{SIDE} * 1.43", 0.17, f"{TF} - 0.62"], "pd", MID, count=2, turn=SIDEWAYS),
     # wheels, jacks, drawbar
     prism(0.012, SECTION(0.47, 16), [f"(j < 2 ? -1 : 1) * {TW + 0.04}", 0.46, wheels_at], "shadow_gap", MID, count=4, turn=SIDEWAYS), cyl(0.40, 0.24, ["(j < 2 ? -1 : 1) * 1.14", 0.28, wheels_at], "rubber", MID, count=4, turn=[0, 0, 90]), cyl(0.21, 0.26, ["(j < 2 ? -1 : 1) * 1.14", 0.27, wheels_at], "pb", NEAR, count=4, turn=[0, 0, 90]), cyl(0.05, 2.0, [0, -0.60, "0 - rr * 0.62 - j * 0.86"], "graphite", NEAR, count=2, turn=[0, 0, 90]),
     bar(0.05, [[f"{SIDE} * 0.60", 0.72, TB], [f"{SIDE} * 0.05", 0.66, f"{TB} - 0.85"]], [0, 0, 0], "metal", MID, count=2), cyl(0.075, 0.09, [0, 0.62, f"{TB} - 0.92"], "steel", NEAR), cyl(0.04, 0.70, [0, 0.02, f"{TB} - 0.55"], "steel", NEAR), box(0.2, 0.02, 0.2, [0, 0, f"{TB} - 0.55"], "steel", NEAR),
@@ -153,7 +155,7 @@ trailer = pairs([
     # power pack on its back: tank, motor, cabinet
     box(0.72, 0.50, 0.9, [-0.62, 1.28, "0 - rr * 0.62"], "pa", MID, round=0.02), box(0.5, 0.36, 0.02, [-0.62, 1.35, "0 - rr * 0.62 + 0.455"], "graphite", NEAR), cyl(0.15, 0.42, [-0.62, 1.42, "0 - rr * 0.62"], "steel_brushed", NEAR, round=0.02, turn=[90, 0, 0]) | {"at": [-0.62, 1.63, "0 - rr * 0.62"]},
     box(0.7, 0.60, 0.5, [0.6, 1.28, "0 - rr * 0.62 - 0.1"], "steel_brushed", MID, round=0.015), box(0.6, 0.5, 0.012, [0.6, 1.33, "0 - rr * 0.62 + 0.156"], "pd", NEAR), cyl(0.11, 0.85, [0.6, 1.00, "0 - rr * 0.62 + 0.75"], "pa", NEAR, round=0.03, turn=[90, 0, 0]),
-    [strut(s, z) for s in (-1, 1) for z in ("(bl - 0.5)", "(bl - 3.4)", "(0 - rr * 0.95)")],
+    [strut(s, z) for s in (-1, 1) for z in ("(bl - 1.15)", "(bl - 4.2)", "(0 - rr * 0.80)")],
 ])
 
 # ------------------------------------------------------------------ the landing on the left, steps to it from the front and away from it to the back
@@ -257,7 +259,7 @@ kiosk = at_("kx", 0, "0 - kx", kiosk) + sides8 + at_("kx", KF, "0 - kx", [
 
 spot = f"{group_at.replace('k', 'floor(i / 3)')} + da * (i % 3 - 1)"
 ride = recipe("round_up", "Round up", "Market sizes: Round-Up type ride (Meteor, Zero Gravity) for 30 to 42 people standing, carried on one trailer. From photographs: cage of 9 to 10 m by 2.1 m high, places of 75 to 85 cm, wheel floor about 2.3 m over the ground, arm as long as the wheel's radius, hinged at the end of the trailer; about 50 degrees, 14 to 18 turns per minute", ["w", "h", "w"],
-    [length("w", "Largura com a grade", "Width with the fence", 15.6, 14, 16.6, "r"), length("h", "Altura da torre", "Height of the tower", 5.5, 5.25, 6.1, "y"), angle("lean", "Inclinação máxima", "Most it leans", 50, 35, 65),
+    [length("w", "Largura com a grade", "Width with the fence", 15.6, 14, 16.6, "r"), length("h", "Altura da torre", "Height of the tower", 5.1, 5.0, 5.7, "y"), angle("lean", "Inclinação máxima", "Most it leans", 50, 35, 65),
      PAINT("pa", "Primeira cor (gaiola, letreiro)", "First colour (cage, sign)", "enamel_red"), PAINT("pb", "Segunda cor (gaiola)", "Second colour (cage)", "enamel_cream"), PAINT("pc", "Terceira cor (aro, reboque)", "Third colour (rim, trailer)", "enamel_blue"), PAINT("pd", "Quarta cor (coroa, guarda)", "Fourth colour (crown, guard)", "enamel_yellow"),
      stuff("seat", "Encostos", "Padding", "leather_black", "leather plastic fabric"), PAINT("metal", "Lança e raios", "Boom and spokes", "enamel_blue"), PAINT("bars", "Grade", "Fence", "galvanised"), switch("lit", "Luzes", "Lights", True)],
     [trailer, machine, rides_on("spin", wheel), wings, landing, fence, gates, sign, kiosk],

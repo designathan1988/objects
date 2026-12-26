@@ -30,15 +30,6 @@
    }
   }
  },
- "carousel": {
-  "shot": {
-   "azimuth": 26,
-   "raise": 10,
-   "open": {
-    "horse": 0.2
-   }
-  }
- },
  "bumper_car_rink": {
   "shot": {
    "azimuth": 28,

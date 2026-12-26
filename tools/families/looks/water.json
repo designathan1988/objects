@@ -19,8 +19,8 @@
  },
  "pump_house": {
   "shot": {
-   "azimuth": 28,
-   "raise": 14,
+   "azimuth": 10,
+   "raise": 10,
    "open": {
     "door": 0.9
    },

@@ -1,4 +1,13 @@
 {"materials": [
  ["water_green", "glass", "#5c7a45", "ripple", 0.08, 0, null, null, {"alpha": 0.88}],
- ["liner_black", "vinyl_sheet", "#24282a", null, 0.42, 0]
+ ["liner_black", "vinyl_sheet", "#24282a", null, 0.42, 0],
+ ["pipe_raw", "paint", "#6f7a45", null, 0.4, 0, "paint", ["Verde-oliva (água bruta)", "Olive green (raw water)"], {"coat": 0.15}],
+ ["pipe_settled", "paint", "#4a9c94", null, 0.4, 0, "paint", ["Verde-água (água decantada)", "Aqua (settled water)"], {"coat": 0.15}],
+ ["pipe_clean", "paint", "#33527a", null, 0.4, 0, "paint", ["Azul-escuro (água tratada)", "Dark blue (treated water)"], {"coat": 0.15}],
+ ["pipe_waste", "paint", "#ab8457", null, 0.42, 0, "paint", ["Marrom-claro (água de lavagem)", "Light brown (wash waste)"], {"coat": 0.15}],
+ ["pipe_sludge", "paint", "#5d3d2b", null, 0.42, 0, "paint", ["Marrom-escuro (lodo)", "Dark brown (sludge)"], {"coat": 0.15}],
+ ["pipe_sewer", "paint", "#565b5e", null, 0.42, 0, "paint", ["Cinza-escuro (esgoto)", "Dark grey (sewage)"], {"coat": 0.15}],
+ ["pipe_air", "paint", "#23683f", null, 0.42, 0, "paint", ["Verde-escuro (ar)", "Dark green (air)"], {"coat": 0.15}],
+ ["water_sludge", "glass", "#4b3a26", "ripple", 0.16, 0, null, null, {"alpha": 0.95}],
+ ["deck_grating", "metal", "#a3a8aa", "tread_plate", 0.55, 0.35]
 ]}

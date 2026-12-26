@@ -5,6 +5,7 @@ The drawing has its own frames: `still` for what stands, `pair` for what stands 
 import math
 
 from lib import *
+from ride_chair_swing import bulbs as tape
 from ride_evolution import GLYPH, g8
 from ride_kamikaze import PLATE, add, booth, bulbs, co, drum, odd, rod, si, star, times
 
@@ -207,7 +208,7 @@ def name(text, y, z, unit=0.12, gap=0.16, space=0.42):
             x += space - gap
             continue
         wide, line, hole = SIGNS[c]
-        out.append(prism(0.03, line, [round(x, 4), y, z], "bulbs_red", ALL, fit=True, when="lit", **({"holes": [hole]} if hole else {})))
+        out.append(prism(0.03, line, [round(x - 0.06, 4), y, z], "bulbs_red", ALL, fit=True, when="lit", **({"holes": [hole]} if hole else {})))
         x += wide * unit + gap
     return out
 
@@ -216,7 +217,7 @@ scroll = lambda g: [[-3.0 - g, -0.7 - g], [3.0 + g, -0.7 - g], [3.3 + g, -0.3, 0
 wall_ = [{**p, "when": f"({p['when']}) && back" if "when" in p else "back"} for p in still(
     prism(0.08, [[f"0 - {AW}", 0.12], [AW, 0.12], *[bend_(180 * q / 24, 0) for q in range(25)]], [0, 0, Z0], "enamel_night", ALL), [prism(0.014, [[0, A0], bend_(180 * q / 14 + 0.01, 0.62), bend_(180 * (q + 0.5) / 14, 0.62), bend_(180 * (q + 1) / 14, 0.62)], [0, 0, f"{Z0} + 0.05"], rays[q % 4], ALL) for q in range(14)],
     # rainbow of bulbs round it, a sun of bulbs in its middle, stars
-    [prism(0.02, band_(a, b), [0, 0, f"{Z0} + 0.055"], m, MID, fit=True, when="lit") for a, b, m in ((0.02, 0.2, "bulbs_red"), (0.21, 0.39, "bulbs_warm"), (0.4, 0.58, "bulbs_green"))], prism(0.02, band_(0.02, 0.58, 8), [0, 0, f"{Z0} + 0.055"], "bulbs_warm", FAR, fit=True, when="lit"),
+    [{**tape([[*bend_(180 - 180 * q / 40, less), 0] for q in range(41)], "up", m), "at": [0, 0, f"{Z0} + 0.03"]} for less, m in ((0.1, "bulbs_red"), (0.28, "bulbs_warm"), (0.46, "bulbs_green"))], prism(0.02, band_(0.02, 0.58, 8), [0, 0, f"{Z0} + 0.055"], "bulbs_warm", FAR, fit=True, when="lit"),
     prism(0.03, [[1.35, 0], *[[round(1.35 * co(a), 3), round(1.35 * si(a), 3)] for a in range(15, 180, 15)], [-1.35, 0]], [0, A0, f"{Z0} + 0.07"], "pb", ALL), prism(0.012, [[1.14, 0.06], *[[round(1.14 * co(a), 3), round(0.06 + 1.1 * si(a), 3)] for a in range(20, 180, 20)], [-1.14, 0.06]], [0, A0, f"{Z0} + 0.09"], "bulbs_warm", MID, fit=True, when="lit"), prism(0.012, [[0.6, 0.06], *[[round(0.6 * co(a), 3), round(0.06 + 0.56 * si(a), 3)] for a in range(30, 180, 30)], [-0.6, 0.06]], [0, A0, f"{Z0} + 0.098"], "bulbs_red", NEAR, fit=True, when="lit"),
     prism(0.012, star(0.26, 0.42, 5), [f"(i % 2 == 0 ? -1 : 1) * {AW} * (0.36 + 0.2 * floor(i / 2))", f"ah * (0.62 - 0.17 * floor(i / 2))", f"{Z0} + 0.066"], "enamel_yellow", MID, count=6),
     # the board on top, the name, two lit wheels, props behind

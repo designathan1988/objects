@@ -171,7 +171,8 @@ def crest():
     return out + [(0.0, 1.62)] + [(-x, y) for x, y in out[::-1]]
 
 
-LOBES = crest()
+LOW = 0.8  # the boards are kept low, so that the crown looks light: 1.3 m to the top of their crest
+LOBES = [(x, R4(y * LOW)) for x, y in crest()]
 SCROLL = [leafwork(1, (0.42, 1.2), [(0.62, 1.18), (0.82, 1.07), (0.95, 0.9), (1.01, 0.7), (1.0, 0.5), (0.92, 0.29), (0.76, 0.14)], (0.57, 0.1), 0.085, 0.062)]
 
 
@@ -179,18 +180,18 @@ def board(grow, m, lift, lv, plain=False, open_=0):
     """One board with its crest cut in lobes; `grow`: how far it stands out behind the one before it."""
     line_ = [q for k, q in enumerate(LOBES) if (k in (0, len(LOBES) // 2, len(LOBES) - 1) if plain else k % 4 == 0 or lv == NEAR)]
     rows = [[f"{x} * bw + {R4(grow * (1 if x > 0 else -1 if x < 0 else 0))}", R4(y + grow)] for x, y in line_]
-    return prism(0.05, [[f"-0.455 * bw - {grow}", -grow], [f"0.455 * bw + {grow}", -grow], *rows], [0, 0, lift], m, lv, fit=True, holes=[hole(open_, "bw * 0.335", 0.42, 0, 0.65)] if open_ else None)
+    return prism(0.05, [[f"-0.455 * bw - {grow}", -grow], [f"0.455 * bw + {grow}", -grow], *rows], [0, 0, lift], m, lv, fit=True, holes=[hole(open_, "bw * 0.28", 0.345, 0, 0.52)] if open_ else None)
 
 
 UX = "bw / 2.35"
 boards = leaning("bt", [
-    board(0.035, "fair_gold", 0, NEAR), board(0.0, "pa", 0.022, NEAR, open_=24), board(0.02, "pa", 0.01, [1, 1], open_=10), board(0.02, "pa", 0.01, FAR, True), picture("bw * 0.335", 0.42, 0.65, 0.032, "k"), box("bw * 0.69", 0.88, 0.01, [0, 0.21, 0.02], "fair_gold", [1, 1], hide="front left right top bottom"), prism(0.03, scaled(oval(6), "bw * 0.33", 0.45, 0, 0.65), [0, 0, 0.04], ["paint_lake", "paint_dusk", "paint_meadow"], FAR, pick="k"),
-    framed("bw * 0.34", 0.43, 0.65, 0.055, r=0.042, n=26, lv=NEAR), framed("bw * 0.34", 0.43, 0.65, 0.05, r=0.042, n=10, lv=[1, 1]), *[prism(0.035, scaled([(way * x, y) for x, y in line_[::way]], UX, 1), [0, 0, 0.062], "fair_gold", NEAR) for line_ in SCROLL for way in (1, -1)],
-    prism(0.04, scaled([(0, 0)] + [(q_ * co(a), q_ * si(a)) for a, q_ in [(10 + 160 * q / 12, 0.24 if q % 2 == 0 else 0.17) for q in range(13)]], UX, 1, 0, 1.28), [0, 0, 0.07], "fair_gold", NEAR),
+    board(0.035, "fair_gold", 0, NEAR), board(0.0, "pa", 0.022, NEAR, open_=24), board(0.02, "pa", 0.01, [1, 1], open_=10), board(0.02, "pa", 0.01, FAR, True), picture("bw * 0.28", 0.345, 0.52, 0.032, "k"), box("bw * 0.58", 0.72, 0.01, [0, 0.16, 0.02], "fair_gold", [1, 1], hide="front left right top bottom"), prism(0.03, scaled(oval(6), "bw * 0.28", 0.36, 0, 0.52), [0, 0, 0.04], ["paint_lake", "paint_dusk", "paint_meadow"], FAR, pick="k"),
+    framed("bw * 0.285", 0.355, 0.52, 0.055, r=0.042, n=26, lv=NEAR), framed("bw * 0.285", 0.355, 0.52, 0.05, r=0.042, n=10, lv=[1, 1]), *[prism(0.035, scaled([(way * x, y * LOW) for x, y in line_[::way]], UX, 1), [0, 0, 0.062], "fair_gold", NEAR) for line_ in SCROLL for way in (1, -1)],
+    prism(0.04, scaled([(0, 0)] + [(q_ * co(a), q_ * si(a)) for a, q_ in [(10 + 160 * q / 12, 0.24 if q % 2 == 0 else 0.17) for q in range(13)]], UX, 0.85, 0, 1.03), [0, 0, 0.07], "fair_gold", NEAR),
     prism(0.08, [["-0.5 * bw", -0.12], ["0.5 * bw", -0.12], ["0.5 * bw", 0.03], ["-0.5 * bw", 0.03]], [0, 0, 0.03], "pb", ALL), bulbs([["-0.5 * bw", -0.045, 0.06], ["0.5 * bw", -0.045, 0.06]], "right")])
 posts = leaning("bt", [
-    prism(0.14, [[-0.17, -0.14], [0.17, -0.14], [0.17, 1.3], [0.1, 1.38], [-0.1, 1.38], [-0.17, 1.3]], [0, 0, 0.03], "pb", MID), bulbs([[0, -0.12, 0.06], [0, 1.26, 0.06]], "up", rows=2),
-    prism(0.12, [[R4(0.16 * co(24 * q)), R4(0.16 * si(24 * q))] for q in range(15)], [0, 1.43, 0.05], "fair_gold", NEAR), prism(0.03, [[R4((0.11 if q % 2 == 0 else 0.047) * co(90 + 36 * q)), R4((0.11 if q % 2 == 0 else 0.047) * si(90 + 36 * q))] for q in range(10)], [0, 1.43, 0.12], "pb", NEAR)])
+    prism(0.14, [[-0.17, -0.14], [0.17, -0.14], [0.17, 1.03], [0.1, 1.1], [-0.1, 1.1], [-0.17, 1.03]], [0, 0, 0.03], "pb", MID), bulbs([[0, -0.12, 0.06], [0, 1.02, 0.06]], "up", rows=2),
+    prism(0.12, [[R4(0.16 * co(24 * q)), R4(0.16 * si(24 * q))] for q in range(15)], [0, 1.15, 0.05], "fair_gold", NEAR), prism(0.03, [[R4((0.11 if q % 2 == 0 else 0.047) * co(90 + 36 * q)), R4((0.11 if q % 2 == 0 else 0.047) * si(90 + 36 * q))] for q in range(10)], [0, 1.15, 0.12], "pb", NEAR)])
 
 # ------------------------------------------------------------------ the painted ceiling and its ribs of lamps
 fan = lambda r0, r1, long, less, grow=0.0: [[f"0 - ({r0} * tn - {less})", grow], [f"{r0} * tn - {less}", grow], [f"{r1} * tn - {less}", f"{long} - {grow}"], [f"0 - ({r1} * tn - {less})", f"{long} - {grow}"]]
@@ -247,12 +248,12 @@ def stage(r, top, tall, colours):
 
 
 OUTER = "(yh - 0.68)"  # the top of the outer column
-telescope = [rides_on("lift_a", stage(1.03, f"{OUTER} + 0.03", "rise / 2 + 0.42", ["enamel_turquoise", "enamel_pink"])), rides_on("lift", stage(0.9, "yh - 0.3", "rise / 2 + 0.72", ["enamel_pink", "enamel_turquoise"]), lathe([[0.9, "yh - 0.3"], [0.8, "yh - 0.12"], [0.5, "yh + 0.02"], [0, "yh + 0.06"]], [0, 0, 0], "steel_brushed", NEAR)),
+telescope = [rides_on("lift_a", stage(1.03, f"{OUTER} + 0.03", "up_ / 2 + 0.42", ["enamel_turquoise", "enamel_pink"])), rides_on("lift", stage(0.9, "yh - 0.3", "up_ / 2 + 0.72", ["enamel_pink", "enamel_turquoise"]), lathe([[0.9, "yh - 0.3"], [0.8, "yh - 0.12"], [0.5, "yh + 0.02"], [0, "yh + 0.06"]], [0, 0, 0], "steel_brushed", NEAR)),
              drum(1.5, "dk + 2.16", 0.06, "pb", MID), drum(1.2, f"{OUTER} - 0.03", 0.06, "fair_gold", MID)]
 
 # ------------------------------------------------------------------ the roof
 roof = [
-    *[lathe([["rb + 0.12", "yb + 0.78"], [0.95, "yb + 1.36"]], [0, 0, 0], ["paint_ivory", "pb"], lv, count=many, pick="i", sweep=f"360 / ({many})", turn=[0, f"i * 360 / ({many})", 0]) for lv, many in ((ALL, "ns"),)], lathe([[0.3, "yb + 0.6"], ["rb", "yb + 0.72"]], [0, 0, 0], "pa", NEAR),
+    *[lathe([["rb + 0.12", "yb + 0.62"], [0.95, "yb + 1.36"]], [0, 0, 0], ["paint_ivory", "pb"], lv, count=many, pick="i", sweep=f"360 / ({many})", turn=[0, f"i * 360 / ({many})", 0]) for lv, many in ((ALL, "ns"),)], lathe([[0.3, "yb + 0.6"], ["rb", "yb + 0.56"]], [0, 0, 0], "pa", NEAR),
     drum(0.86, "yb + 1.28", 0.5, "pb", ALL), *[p for p in ring(8, "k * 45", 0.87, "yb + 1.28", [prism(0.02, scaled(oval(14), 0.22, 0.15, 0, 0.28), [0, 0, 0], "fair_gold", NEAR)])], circle(0.93, "yb + 1.82", n=24), lathe([[0.98, "yb + 1.74"], [1.0, "yb + 1.88"], [0.42, "yb + 2.1"], [0.08, "yb + 2.36"], [0, "yb + 2.37"]], [0, 0, 0], "pc", ALL),
     lathe([[0.1, "yb + 2.34"], [0.05, "yb + 2.4"], [0.11, "yb + 2.47"], [0.13, "yb + 2.53"], [0.1, "yb + 2.6"], [0.03, "yb + 2.65"], [0.02, "yb + 2.86"], [0, "yb + 2.88"]], [0, 0, 0], "fair_gold", MID)]
 collar = [
@@ -322,29 +323,29 @@ deck = [
                                    *[rod(0.022, [[x, "dk", 0.05], [x, "dk + 0.95", 0.05], [x, 0.96, "dk * 8 - 0.05"], [x, 0.02, "dk * 8 - 0.05"]], "metal") for x in (-0.7, 0.7)]])]
 HEAD = [(-1.75, 0.3), (-1.45, 0.55), (-1.05, 0.7), (-0.75, 0.96), (-0.38, 1.12), (0, 1.17), (0.38, 1.12), (0.75, 0.96), (1.05, 0.7), (1.45, 0.55), (1.75, 0.3)]
 gate_sign = ring(1, "0", "rf * cos(gin)", "dk", [
-    *[q for x in (-1.42, 1.42) for q in (cyl(0.17, 0.3, [x, 0, 0], "pb", MID), cyl(0.085, 2.5, [x, 0.3, 0], "pa", MID), lathe([[0.085, 0], [0.14, 0.05], [0.16, 0.14], [0.1, 0.18]], [x, 2.6, 0], "fair_gold", NEAR), lathe([[0.13, 0.05], [0.14, 0.15], [0.08, 0.24], [0, 0.26]], [x, 2.76, 0], "opal_glass", NEAR))],
-    prism(0.1, [[-1.75, -0.12], [1.75, -0.12], *[[x, y] for x, y in HEAD[::-1]]], [0, 2.72, 0], "fair_gold", MID), prism(0.05, [[-1.69, -0.06], [1.69, -0.06], *[[x * 0.965, y - 0.055] for x, y in HEAD[::-1]]], [0, 2.72, 0.05], "pc", ALL), prism(0.05, [[-1.69, -0.06], [1.69, -0.06], *[[x * 0.965, y - 0.055] for x, y in HEAD[::-1]]], [0, 2.72, -0.05], "pc", MID),
-    bulbs([[R4(x * 0.93), R4(2.72 + y - 0.13), 0.04] for x, y in HEAD], "right"), bulbs([[-1.62, 2.74, 0.04], [1.62, 2.74, 0.04]], "right"), word("FLYING", 0.31, [0, 3.22, 0.085], "opal_lit"), word("CHAIRS", 0.31, [0, 2.8, 0.085], "opal_lit")])
+    *[q for x in (-1.42, 1.42) for q in (cyl(0.17, 0.3, [x, 0, 0], "pb", MID), cyl(0.085, 2.12, [x, 0.3, 0], "pa", MID), lathe([[0.085, 0], [0.14, 0.05], [0.16, 0.14], [0.1, 0.18]], [x, 2.22, 0], "fair_gold", NEAR), lathe([[0.13, 0.05], [0.14, 0.15], [0.08, 0.24], [0, 0.26]], [x, 2.38, 0], "opal_glass", NEAR))],
+    prism(0.1, [[-1.75, -0.12], [1.75, -0.12], *[[x, y] for x, y in HEAD[::-1]]], [0, 2.34, 0], "fair_gold", MID), prism(0.05, [[-1.69, -0.06], [1.69, -0.06], *[[x * 0.965, y - 0.055] for x, y in HEAD[::-1]]], [0, 2.34, 0.05], "pc", ALL), prism(0.05, [[-1.69, -0.06], [1.69, -0.06], *[[x * 0.965, y - 0.055] for x, y in HEAD[::-1]]], [0, 2.34, -0.05], "pc", MID),
+    bulbs([[R4(x * 0.93), R4(2.34 + y - 0.13), 0.04] for x, y in HEAD], "right"), bulbs([[-1.62, 2.36, 0.04], [1.62, 2.36, 0.04]], "right"), word("FLYING", 0.31, [0, 2.84, 0.085], "opal_lit"), word("CHAIRS", 0.31, [0, 2.42, 0.085], "opal_lit")])
 
-LEAN = 17  # how far the crown leans while it runs
+LEAN, FLIGHT = 14, 47  # how far the crown leans while it runs, how far the chairs fly out from it
 
-swing = recipe("chair_swing", "Flying chairs", "Market sizes: rotating chain swing for 40 to 56 people, 18 to 20 m in diameter at rest and 21 to 22 m with the chairs in the air, 9 to 10 m high, crown of 11 to 13 m that rises 2.5 to 4 m and leans while it turns, chair of 50 cm at 55 cm above the floor on four chains, one turn in 6 to 7 s", ["w", "top_", "w"],
-    [length("w", "Diâmetro com a grade", "Diameter with its fence", 22.4, 19.5, 26, "r"), length("h", "Altura parado", "Height standing", 9.8, 9, 12, "y", at=["0", "h", "0"]), length("rise", "Subida da coroa", "Rise of the crown", 3.5, 2.5, 4), count("rows", "Fileiras de cadeiras", "Rings of chairs", 3, 1, 3), PAINT("pa", "Painéis e coluna", "Boards and column", "scroll_ivory"), PAINT("pb", "Nervuras e colar", "Ribs and collar", "enamel_red"), PAINT("pc", "Fundo das pinturas", "Ground of the paintings", "panel_scroll_blue"), stuff("seat", "Assentos", "Seats", "enamel_orange", "paint plastic"), PAINT("metal", "Grade", "Fence rails", "lacquer_white"), switch("lit", "Lâmpadas", "Bulbs", True), switch("fence", "Grade em volta", "Fence round it", True)],
+swing = recipe("chair_swing", "Flying chairs", "Market sizes: rotating chain swing for 40 to 56 people, 18 to 20 m in diameter at rest and 21 to 22 m with the chairs in the air, 9 to 10 m high at rest, crown of 11 to 13 m that rises 3 to 4.5 m and leans while it turns; here with chains of 5 to 9 m, chair of 50 cm at 55 cm above the floor on four chains, one turn in 6 to 7 s", ["w", "top_", "w"],
+    [length("w", "Diâmetro com a grade", "Diameter with its fence", 22.4, 20, 26, "r"), length("chains", "Correntes", "Chains", 8, 5, 9, "y", at=["0", "h_", "0"]), length("rise", "Subida da coroa", "Rise of the crown", 4, 3, 4.5), count("rows", "Fileiras de cadeiras", "Rings of chairs", 3, 1, 3), PAINT("pa", "Painéis e coluna", "Boards and column", "scroll_ivory"), PAINT("pb", "Nervuras e colar", "Ribs and collar", "enamel_red"), PAINT("pc", "Fundo das pinturas", "Ground of the paintings", "panel_scroll_blue"), stuff("seat", "Assentos", "Seats", "enamel_orange", "paint plastic"), PAINT("metal", "Grade", "Fence rails", "lacquer_white"), switch("lit", "Lâmpadas", "Bulbs", True), switch("fence", "Grade em volta", "Fence round it", True)],
     [deck, fences(), gate_sign, cabin, ring(8, "k * 45", 1.77, "dk + 2.2", skirt), E8([bulbs([[0, 0.13, -0.05], [0, 0.93, -0.444]], "up")], 1.77 * C8, "dk + 2.2", True), E8([bulbs([[-0.75, 0.0, 0.0], [0.75, 0.0, 0.0]], "right", rows=2)], 1.76, "dk + 2.2"),
      tier(1.26, "y1", "tc", ["enamel_pink", "enamel_turquoise"]), tier(1.16, "y1 + tc", "tc", ["enamel_turquoise", "enamel_pink"]), drum(1.31, "y1 + tc - 0.05", 0.1, "pb", ALL), drum(1.36, "y1 - 0.05", 0.12, "fair_gold", MID), telescope,
      rides_on("spin", collar, roof), bay(boards, "rb", "yb"), bay(posts, "rb * cf", "yb", True), bay(short, "rh", "yh"), bay(long_, "rm", "ym"), bay(ribs, 0, 0, True), bay([box("2 * rm * tn", 0.12, 0.1, [0, -0.07, 0], "pb", MID, hide="top left right")], "rm", "ym"), chairs],
-    dict(rf="w / 2 - 0.8", dk="0.3", rb="rf * 0.585", ns="clamp(2 * round(rb), 10, 14)", cf="1 / cos(180 / ns)", tn="tan(180 / ns)", bw="2 * rb * tn", yb="h - 2.88", yh="yb - 0.8", rh="1.55", rm="rh + (rb - rh) * 0.33", ym="yb - 0.36", la="sqrt((ym - yh) * (ym - yh) + (rm - rh) * (rm - rh))", lb="sqrt((yb - ym) * (yb - ym) + (rb - rm) * (rb - rm))",
+    dict(rf="w / 2 - 0.8", dk="0.3", rb="rf * 0.55", ns="clamp(2 * round(rb), 10, 14)", cf="1 / cos(180 / ns)", tn="tan(180 / ns)", bw="2 * rb * tn", yb="chains + 1.86", h_="yb + 2.88", yh="yb - 0.8", rh="1.55", rm="rh + (rb - rh) * 0.33", ym="yb - 0.36", la="sqrt((ym - yh) * (ym - yh) + (rm - rh) * (rm - rh))", lb="sqrt((yb - ym) * (yb - ym) + (rb - rm) * (rb - rm))",
          ta="90 - atan2(ym - yh, rm - rh)", sta="sin(ta)", cta="cos(ta)", tb="90 - atan2(yb - ym, rb - rm)", stb="sin(tb)", ctb="cos(tb)", bt="13", sbt="sin(bt)", cbt="cos(bt)", bs="-23.8", sbs="sin(bs)", cbs="cos(bs)",
-         y1="dk + 2.2 + 0.93", tc="(yh - 0.68 - y1) / 2", seat_y="dk + 0.52", r1="rb - 0.62", nc="(rows + 1) * ns", step_="min(1.25, (r1 - 2.68) / 2)", long_="yb - 0.1 - seat_y", away="rf - 0.9 - r1", tilt_="clamp(atan2(away, sqrt(max(long_ * long_ - away * away, 0.5))), 30, 43)", top_=f"yh - 0.3 + rise + max((h - yh + 0.3) * {co(LEAN)}, (yb - yh + 1.98) * {co(LEAN)} + (rb + 0.5) * {si(LEAN)}) + 0.03", far=f"r1 + long_ * sin(tilt_ + {LEAN}) + 0.35", gin="atan2(1.25, sqrt(rf * rf - 1.5625))", gout="2 * atan2(0.325, rf)"),
-    over=0.12, loose=True, clear=dict(front=2, **{q: "max(0.6, far + 0.5 - w / 2)" for q in ("back", "left", "right")}),
+         y1="dk + 2.2 + 0.93", tc="(yh - 0.68 - y1) / 2", seat_y="dk + 0.52", r1="rb - 0.62", nc="(rows + 1) * ns", step_="min(1.25, (r1 - 2.68) / 2)", long_="yb - 0.1 - seat_y", up_="max(rise, chains * 0.47)", top_=f"yh - 0.3 + up_ + max((h_ - yh + 0.3) * {co(LEAN)}, (yb - yh + 1.7) * {co(LEAN)} + (rb + 0.5) * {si(LEAN)}) + 0.08", far=f"r1 + long_ * sin({FLIGHT + LEAN}) + 0.35", gin="atan2(1.25, sqrt(rf * rf - 1.5625))", gout="2 * atan2(0.325, rf)"),
+    over=0.12, loose=True, clear=dict(front="max(2, far + 0.5 - w / 2)", **{q: "max(0.6, far + 0.5 - w / 2)" for q in ("back", "left", "right")}),
     moving=[dict(id="spin", name=two("Girar", "Turn"), kind="hinge", axis=[0, 1, 0], at=[0, 0, 0], open=360, seconds=6.5, loop=True, on="lean"),
-            # it climbs, leans, and the low side wanders round against the turn; chairs and lean take the same time, so that no chair hangs back towards the column
-            dict(id="lift", **{"with": "spin"}, name=two("Coroa subindo", "Crown rising"), kind="slide", axis=[0, 1, 0], open="rise", seconds=9), dict(id="lift_a", **{"with": "spin"}, name=two("Coluna subindo", "Column rising"), kind="slide", axis=[0, 1, 0], open="rise / 2", seconds=9),
-            dict(id="wander", **{"with": "spin"}, name=two("Onda", "Wave"), kind="hinge", axis=[0, 1, 0], at=[0, 0, 0], open=-360, seconds=22, loop=True, on="lift"), dict(id="lean", **{"with": "spin"}, name=two("Coroa inclinando", "Crown leaning"), kind="hinge", axis=[1, 0, 0], at=[0, "yh - 0.3", 0], open=LEAN, seconds=9, on="wander"), dict(id="fly", **{"with": "spin"}, name=two("Cadeiras voando", "Chairs flying out"), kind="hinge", each="nc", axis=[f"cos({CA('i')})", 0, f"0 - sin({CA('i')})"], at=[f"{CR('i')} * sin({CA('i')})", HANG("i"), f"{CR('i')} * cos({CA('i')})"], open="0 - tilt_", seconds=9, on="spin"),
+            # it climbs first, so that the chairs are high up before they swing out over the sign and the fence; then it leans, and the low side wanders round against the turn; chairs and lean take the same time, so that no chair hangs back towards the column
+            dict(id="lift", **{"with": "spin"}, name=two("Coroa subindo", "Crown rising"), kind="slide", axis=[0, 1, 0], open="up_", seconds=6.5), dict(id="lift_a", **{"with": "spin"}, name=two("Coluna subindo", "Column rising"), kind="slide", axis=[0, 1, 0], open="up_ / 2", seconds=6.5),
+            dict(id="wander", **{"with": "spin"}, name=two("Onda", "Wave"), kind="hinge", axis=[0, 1, 0], at=[0, 0, 0], open=-360, seconds=22, loop=True, on="lift"), dict(id="lean", **{"with": "spin"}, name=two("Coroa inclinando", "Crown leaning"), kind="hinge", axis=[1, 0, 0], at=[0, "yh - 0.3", 0], open=LEAN, seconds=10, on="wander"), dict(id="fly", **{"with": "spin"}, name=two("Cadeiras voando", "Chairs flying out"), kind="hinge", each="nc", axis=[f"cos({CA('i')})", 0, f"0 - sin({CA('i')})"], at=[f"{CR('i')} * sin({CA('i')})", HANG("i"), f"{CR('i')} * cos({CA('i')})"], open=-FLIGHT, seconds=10, on="spin"),
             *[dict(id=f"gate{k}", name=two(*(("Entrada, folha esquerda", "Way in, left leaf"), ("Entrada, folha direita", "Way in, right leaf"), ("Saída", "Way out"))[k]), kind="hinge", axis=[0, 1, 0], at=[x, 0, z], open=-88 * way, seconds=1.2, when="fence") for k, (x, z, _, way) in enumerate(GATES)]],
     lights=[dict(moves="spin", at=["rb * 0.62 * sin(i * 90 + 11)", "yb - 1.5", "rb * 0.62 * cos(i * 90 + 11)"], count=4, lumens=2600, kelvin=3000, when="lit"), dict(moves="spin", at=["(rb + 2.2) * sin(i * 90 + 30)", "yb - 0.1", "(rb + 2.2) * cos(i * 90 + 30)"], count=4, lumens=3000, kelvin=3200, when="lit"), dict(at=[0, "dk + 1.8", 1.0], lumens=700, kelvin=3200, when="lit"), dict(at=[0, "dk + 3.4", "rf + 1.6"], lumens=1200, kelvin=3000, when="lit")],
     anchors=[anchor("ride", "sit", [f"{CR('i')} * sin({CA('i')})", "seat_y", f"{CR('i')} * cos({CA('i')})"], f"{CA('i')} + 90", count="nc"), anchor("way_in", "stand", [0, "dk", "rf - 1"], 180), anchor("operator", "hand", [0, "dk + 1.05", 1.3], 0)],
-    facts=[fact("seats", "Lugares", "Seats", "nc"), fact("flown", "Diâmetro com as cadeiras no ar", "Diameter with the chairs in the air", "2 * far", "m"), fact("height", "Altura parado", "Height standing", "h", "m"), fact("raised", "Altura com a coroa erguida", "Height with the crown raised", "top_", "m")])
+    facts=[fact("seats", "Lugares", "Seats", "nc"), fact("flown", "Diâmetro com as cadeiras no ar", "Diameter with the chairs in the air", "2 * far", "m"), fact("height", "Altura parado", "Height standing", "h_", "m"), fact("raised", "Altura com a coroa erguida", "Height with the crown raised", "top_", "m")])
 
 if __name__ == "__main__":
     save(swing)

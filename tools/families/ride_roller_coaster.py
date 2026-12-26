@@ -321,7 +321,7 @@ def supports():
 def ring_girder():
     ks, few = range(at["loop"], at["out"] + 1), range(at["loop"], at["out"] + 1, 2)
     out = []
-    face = [["s * 0.462", "y - s * 0.06"], ["s * 0.462", "y + s * 0.06"], ["s * 0.442", "y + s * 0.06"], ["s * 0.442", "y - s * 0.06"]]  # the first edge is the one that is seen: where its row of lamps begins
+    face = flank(0.462, "y")
     for lv, some in ((NEAR, ks), ([1, 1], few)):
         whole_, near_ = way_(some), lv == NEAR
         out.append(swept([[-0.4, -0.96], [0.4, -0.96], [0.4, -0.34], [-0.4, -0.34]] if near_ else [[-0.45, -1.06], [0.45, -1.06], [0.45, -0.32], [-0.45, -0.32]], whole_, [0, 0, 0], "ring", lv))
@@ -329,7 +329,7 @@ def ring_girder():
             out.append(swept([[f"i * 0.85 - {a}", b] for a, b in ((0.45, -1.06), (0.4, -1.06), (0.4, -0.3), (0.45, -0.3))], whole_, [0, 0, 0], "ring", lv, count=2))
         out.append(swept(face, whole_, [0, 0, 0], "bulbs_warm", lv, fit=True, when="lit", count=4, let=dict(s=two_, y="i < 2 ? -0.99 : -0.37")))
         if near_:
-            out.append(swept([[0.36, -0.975], [-0.36, -0.975], [-0.36, -0.955], [0.36, -0.955]], whole_, [0, 0, 0], "bulbs_warm", lv, fit=True, when="lit"))
+            out.append(swept(lit([0.36, -0.975], [-0.36, -0.975]), whole_, [0, 0, 0], "bulbs_warm", lv, fit=True, when="lit"))
     out.append(swept(aside(flat(0.95, 0.75), 0, -0.68), way_(few[::2]), [0, 0, 0], "ring", FAR))
     for k in range(at["loop"] + 1, at["out"] - 2, 2):  # a pattern of diamonds between the two rows of lamps
         q = k - at["loop"]
@@ -366,14 +366,31 @@ def ring_legs():
     return on("loop", out)
 
 
-def facing(stroke, wide, thick, front):
-    """The outline of a flat bar for a stroke that looks to +z. The side it starts from hangs on the way the stroke sets out; its first edge is the face."""
+def lit(a, b, deep=0.06):
+    """The outline (anticlockwise) of a strip of lamps whose lit face runs from a to b, a multiple of 12 cm. It begins on a bulb and is a multiple of
+    12 cm round, so that no bulb is cut in two."""
+    wide = math.dist(a, b)
+    x, y = (b[0] - a[0]) / wide, (b[1] - a[1]) / wide
+    first = (0.5 if round(wide / 0.12) % 2 else 0.5 - 0.06 / wide) * wide
+    return [[round(q, 4) for q in p] for p in ([a[0] + x * first, a[1] + y * first], b, [b[0] - y * deep, b[1] + x * deep], [a[0] - y * deep, a[1] + x * deep], a)]
+
+
+def flank(far, up, s="s"):
+    """The same for one row that looks aside, on the side s (-1 or 1) of a beam: `far` out, `up` high."""
+    y = lambda d: f"{up} {'+' if d > 0 else '-'} {s} * {abs(d)}" if d else up
+    return [[f"{s} * {far}", y(0)], [f"{s} * {far}", y(0.06)], [f"{s} * ({far} - 0.06)", y(0.06)], [f"{s} * ({far} - 0.06)", y(-0.06)], [f"{s} * {far}", y(-0.06)]]
+
+
+def facing(stroke, wide, thick, front, lamps=False):
+    """The outline of a flat bar for a stroke that looks to +z. The side it starts from hangs on the way the stroke sets out."""
     (a0, b0), (a1, b1) = stroke[0], stroke[1]
     w = wide / 2
     if abs(b1 - b0) > 0.95 * math.hypot(a1 - a0, b1 - b0):  # it sets out straight up or down: the height of the outline looks to the front
-        return [[w, front], [-w, front], [-w, front - thick], [w, front - thick]]
-    way = 1 if a1 > a0 else -1
-    return [[way * front, -way * w], [way * front, way * w], [way * (front - thick), way * w], [way * (front - thick), -way * w]]
+        a, b = [w, front], [-w, front]
+    else:
+        way = 1 if a1 > a0 else -1
+        a, b = [way * front, -way * w], [way * front, way * w]
+    return lit(a, b) if lamps else lit(a, b, thick)[1:]
 
 
 def lamps_name(text, cap, x, y, z, plate, m, lv=MID, wide=0.24):
@@ -385,7 +402,7 @@ def lamps_name(text, cap, x, y, z, plate, m, lv=MID, wide=0.24):
                 on_ = lambda p, q: [p[k] + (p[k] - q[k]) / math.dist(p, q) * 0.055 for k in (0, 1)]
                 stroke = [on_(stroke[0], stroke[1]), *stroke[1:-1], on_(stroke[-1], stroke[-2])]
             path = [[f"{cap} * {r4(along + a)}", f"{cap} * {r4(b)}", 0] for a, b in stroke]
-            out.append(swept(facing(stroke, wide, 0.03, 0.09 + 0.006 * q), path, [x, y, z], m, lv, fit=True))
+            out.append(swept(facing(stroke, wide, 0.06, 0.09 + 0.006 * q, lamps=True), path, [x, y, z], m, lv, fit=True))
             if plate:
                 out.append(swept(facing(stroke, wide + 0.14, 0.1, 0.06 + 0.006 * q), path, [x, y, z], plate, lv))
         along += S[c][0] + 0.34
@@ -424,7 +441,7 @@ def lift():
     y_at = lambda u: f"(yb + (yc - yb) * {r4(ease(0.5, *LIFT)[1])} * ({u} - {LIFT[0] / 2}))"
     out = [swept(aside(flat(0.26, 0.08), 0, -0.2), climb, [0, 0, 0], "graphite", NEAR), swept(aside(flat(0.06, 0.06), 0, -0.13), climb, [0, 0, 0], "steel_brushed", NEAR), swept(flat(0.62, 0.05), climb, [0, -0.1, 1.12], "steel_tread", ALL),
            pipe(0.024, climb, [0, "0.45 + 0.55 * i", 1.42], "enamel_cream", NEAR, 6, count=2), rod(0.024, climb, [0, 1.0, 1.42], "enamel_cream", [1, 1]), swept(flat(0.025, 0.3), climb, [0, 0.7, 1.42], "enamel_cream", NEAR), swept(flat(0.012, 0.16), climb, [0, 0.7, 1.435], "pa", NEAR), swept(flat(0.03, 0.3), climb[::2] + climb[-1:] if len(climb) % 2 == 0 else climb[::2], [0, 0.7, 1.42], "pa", [1, 1]),
-           swept([["s * 0.215", f"{-BEAM} - s * 0.06"], ["s * 0.215", f"s * 0.06 - {BEAM}"], ["s * 0.2", f"s * 0.06 - {BEAM}"], ["s * 0.2", f"{-BEAM} - s * 0.06"]], climb, [0, 0, 0], "bulbs_warm", MID, fit=True, when="lit", count=2, let=dict(s=two_)),
+           swept(flank(0.215, f"{-BEAM}"), climb, [0, 0, 0], "bulbs_warm", NEAR, fit=True, when="lit", count=2, let=dict(s=two_)),
            bar(0.022, [["x_", "y_ - 0.12", "za + 1.42"], ["x_", "y_ + 1.0", "za + 1.42"]], [0, 0, 0], "enamel_cream", NEAR, count="nr_ + 1", let=dict(u_=f"{t0} + {r4(t1 - t0)} * i / nr_", x_="xl + ll_ * u_", y_=y_at("u_"))), rod(0.04, [["x_", "y_ - 0.17", "za + 1.42"], ["x_", "y_ - 0.17", "za + 0.68"], ["x_", "y_ - 0.62", "za + 0.18"]], [0, 0, 0], "beam", NEAR, count="ceil(nr_ / 2) + 1", let=dict(u_=f"{t0} + {r4(t1 - t0)} * i / (n - 1)", x_="xl + ll_ * u_", y_=y_at("u_")))]
     flag = dict(k="floor(i / 1)", u_="(k + 0.4) / nf_", x_="k < nf_ ? xl + ll_ * u_ : xc_ + 0.3", y_=f"k < nf_ ? {y_at('clamp(u_, 0.1, 0.9)')} : yc")
     out += [post(0.032, 3.3, ["x_", "y_ - 0.15", "za + 1.5"], "enamel_cream", MID, 6, count="nf_ + 1", let=flag),
@@ -564,7 +581,7 @@ def yard():
     round_, front = [["gr_ + 1", 0, z1], [x1, 0, z1], [x1, 0, z0], [x0, 0, z0], [x0, 0, z1], ["gl_ - 0.9", 0, z1]], [["gl_ + 0.9", 0, z1], ["gr_ - 1", 0, z1]]
     out = [box("w - 0.12", 0.03, "d - 0.12", [0, 0, 0], "gravel", ALL, hide="bottom", joined=True)]
     for path in (round_, front):
-        out += [rod(0.02, path, [0, "i == 0 ? 1.12 : 0.12 + 0.25 * (i - 1)", 0], "metal", NEAR, count=5), rod(0.025, path, [0, 1.12, 0], "metal", [1, 1]), swept(flat(0.03, 0.12), path, [0, 1.24, 0], "pa", MID), swept([[0.02, -0.06], [0.02, 0.06], [0, 0.06], [0, -0.06]], path, [0, 1.24, 0], "bulbs_warm", MID, fit=True, when="lit")]
+        out += [rod(0.02, path, [0, "i == 0 ? 1.12 : 0.12 + 0.25 * (i - 1)", 0], "metal", NEAR, count=5), rod(0.025, path, [0, 1.12, 0], "metal", [1, 1]), swept(flat(0.03, 0.12), path, [0, 1.24, 0], "pa", MID), swept(lit([0.03, -0.06], [0.03, 0.06]), path, [0, 1.24, 0], "bulbs_warm", MID, fit=True, when="lit")]
     stakes = lambda bays, x, z: rod(0.028, [[x(k / bays), y, z(k / bays)] for k in range(bays + 1) for y in ((0, 1.12) if k % 2 == 0 else (1.12, 0))], [0, 0, 0], "metal", NEAR)
     whole_ = lambda half: lambda t: f"{half} * {r4(2 * t - 1)}"
     out += [stakes(17, whole_("fx"), lambda t: "0 - fz"), *[stakes(7, lambda t, side=side: side, whole_("fz")) for side in ("fx", "0 - fx")], stakes(9, lambda t: f"fx - (fx - gr_ - 1) * {r4(t)}", lambda t: "fz"), stakes(6, lambda t: f"gl_ + 0.9 + (gr_ - gl_ - 1.9) * {r4(t)}", lambda t: "fz"), stakes(1, lambda t: f"(gl_ - 0.9 + fx) * {r4(t)} - fx", lambda t: "fz")]

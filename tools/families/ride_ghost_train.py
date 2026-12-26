@@ -17,7 +17,7 @@ order = lambda q: {key: q[key] for key in (*FIELDS, *[c for c in q if c not in F
 
 # ------------------------------------------------------------------ the line the cars follow
 R, U = 1.5, 0.85  # radius of the quarter turns, and of the turns inside
-MOST = 14  # cars at most
+MOST = 12  # cars at most
 # (length of a straight, or degrees of a turn and its radius). It begins in the way out, heading for the front (+z); degrees run from +z towards +x
 LINE = [("zr",), (90, R), ("2 * (xd - 1.5)",), (90, R), ("zr",), ("deep - 1.5",), (90, R), ("back",), (180, U), ("fold",), (-180, U), ("ahead",), (90, R), ("deep - 4 * 0.85 - 1.5",)]
 SPEED = 1.1
@@ -156,28 +156,34 @@ def spun(parts, x, y, z, roll=0, size=1.0, **more):
 STONES = 11
 
 
+def by(k, r, more=0.0):
+    """k times a radius, a number or a sum's name, plus something."""
+    return round(k * r + more, 4) if isinstance(r, (int, float)) else f"{k:.4f} * {r} + {more:.4f}"
+
+
 def arch(x, foot, r, tall, m="glow", lv=NEAR, z=0.2):
     """Stones round an opening: jambs up to where the half circle begins, then a ring of wedges."""
-    ring = f"(180 * (j + 0.5) / {STONES})"
-    out = [prism(0.34, [[-0.17, round(-math.pi * (r + 0.02) / STONES / 2 + 0.012, 4)], [0.2, round(-math.pi * (r + 0.36) / STONES / 2 + 0.014, 4)], [0.2, round(math.pi * (r + 0.36) / STONES / 2 - 0.014, 4)], [-0.17, round(math.pi * (r + 0.02) / STONES / 2 - 0.012, 4)]], [f"{x} + {r + 0.17} * cos{ring}", f"{foot} + {tall} + {r + 0.17} * sin{ring}", z], m, lv, count=STONES, let=dict(j="i"), turn=[0, 0, ring], round=0.02)]
+    ring, w_ = f"(180 * (j + 0.5) / {STONES})", math.pi / STONES / 2
+    out = [prism(0.34, [[-0.17, by(-w_, r, 0.009)], [0.2, by(-w_, r, 0.014 - 0.36 * w_)], [0.2, by(w_, r, 0.36 * w_ - 0.014)], [-0.17, by(w_, r, -0.009)]], [f"{x} + ({r} + 0.17) * cos{ring}", f"{foot} + {tall} + ({r} + 0.17) * sin{ring}", z], m, lv, count=STONES, let=dict(j="i"), turn=[0, 0, ring], round=0.006)]
     many = max(2, round(tall / 0.42))
-    out.append(box("0.34 + 0.05 * (floor(i / 2) % 2)", round(tall / many - 0.02, 4), 0.32, [f"{x} + (i % 2 == 0 ? -1 : 1) * {r + 0.17}", f"{foot} + {tall / many:.4f} * floor(i / 2) + 0.01", z], m, lv, count=2 * many, round=0.02))
-    out.append(prism(0.3, [[r + 0.34, 0], [r + 0.34, tall], *[[round((r + 0.34) * co(a), 4), round(tall + (r + 0.34) * si(a), 4)] for a in range(20, 180, 20)], [-r - 0.34, tall], [-r - 0.34, 0], [-r, 0], [-r, tall], *[[round(r * co(a), 4), round(tall + r * si(a), 4)] for a in range(160, 0, -20)], [r, tall], [r, 0]], [x, foot, z], m, FROM_MID))
+    out.append(box("0.34 + 0.05 * (floor(i / 2) % 2)", round(tall / many - 0.02, 4), 0.32, [f"{x} + (i % 2 == 0 ? -1 : 1) * ({r} + 0.17)", f"{foot} + {tall / many:.4f} * floor(i / 2) + 0.01", z], m, lv, count=2 * many, round=0.006))
+    curve = lambda more, turns: [[by(co(a), r, more * co(a)), by(si(a), r, tall + more * si(a))] for a in turns]
+    out.append(prism(0.3, [[by(1, r, 0.34), 0], *curve(0.34, range(0, 200, 20)), [by(-1, r, -0.34), 0], [by(-1, r), 0], *curve(0.0, range(180, -20, -20)), [by(1, r), 0]], [x, foot, z], m, FROM_MID))
     return out
 
 
 def hole(x, foot, r, tall):
     """The outline of an arched opening, anticlockwise."""
-    return [[plus(x, a), plus(foot, b)] for a, b in ((-r, 0), (r, 0), (r, tall), *[(round(r * co(a), 4), round(tall + r * si(a), 4)) for a in range(20, 180, 20)], (-r, tall))]
+    return [[plus(x, a), plus(foot, b)] for a, b in ((by(-1, r), 0), (by(1, r), 0), *((by(co(a), r), by(si(a), r, tall)) for a in range(0, 200, 20)))]
 
 
 DOOR, DTALL = 1.02, 1.55  # half the doorway, and where its arch begins
-ARCH, ATALL = 1.25, 0.95  # the same for the openings on the balcony
+ARCH, ATALL = "ar", 0.85  # the same for the openings on the balcony
 
 
 def house():
     """Front wall with its two doorways, upper wall with two arched openings and a stepped top edged with bulbs, body behind, roof."""
-    half = "(w / 2 - 2.5)"
+    half = "hw"
     out = [prism(0.24, [[f"0 - {half}", 0], [half, 0], [half, "yb - dk"], [f"0 - {half}", "yb - dk"]], [0, "dk", -0.12], "wall", ALL, holes=[hole("xd", 0.01, DOOR, DTALL), hole("0 - xd", 0.01, DOOR, DTALL)])]
     # the upper wall: battlements that climb to a gable in the middle
     top = [(1.0, 2.75), (1.0, 3.2), (0.86, 3.2), (0.86, 2.75), (0.7, 2.75), (0.7, 3.2), (0.56, 3.2), (0.56, 2.9), (0.42, 3.0), (0.42, 3.45), (0.3, 3.45), (0.3, 3.1), (0.0, 4.35)]
@@ -187,33 +193,33 @@ def house():
         for (a0, b0), (a1, b1) in zip(top, top[1:]):
             if abs(b0 - b1) < 0.01:
                 out.append(strip(f"max(0.12, floor({half} * {a0 - a1:.3f} / 0.12) * 0.12)", 0.12, [f"{s} * {half} * {(a0 + a1) / 2:.3f}", f"yb + {b0} * up - 0.12", 0.02], "bulbs_red", MID))
-    slope = "atan2(1.25 * up, 0.3 * (w / 2 - 2.5))"
+    slope = "atan2(1.25 * up, 0.3 * hw)"
     out.append(prism(0.05, [["0 - gl / 2", -0.07], ["gl / 2", -0.07], ["gl / 2", 0.07], ["0 - gl / 2", 0.07]], [f"{side} * 0.15 * {half}", "yb + 3.725 * up", 0.02], "glow", MID, count=2, turn=[0, 0, f"0 - {side} * {slope}"], let=dict(gl=f"sqrt(1.5625 * up * up + 0.09 * {half} * {half}) + 0.1")))
     # body: side walls, back, roof, all of board; dark passages behind the doorways, and dark rooms behind the openings above
     body = "(depth - 0.2)"
     out += [box(0.12, "yr - 0.1", body, [f"{side} * (w / 2 - 0.5)", 0.1, f"0 - {body} / 2 - 0.2"], "side", ALL, count=2, fit=True), box("w - 1.12", "yr - 0.1", 0.12, [0, 0.1, "0 - depth"], "side", ALL, fit=True), prism("w - 0.7", [[0, 0], ["depth + 0.1", 0.3], ["depth + 0.1", 0.38], [0, 0.1]], [0, "yr - 0.2", "0 - depth - 0.12"], "side", ALL, turn=[0, -90, 0]), box("w - 1.2", "dk - 0.06", "depth - 0.1", [0, 0.05, "0 - depth / 2"], "dark", MID),
-            box("w - 1.2", 0.06, "depth - 0.2", [0, "dk - 0.06", "0 - depth / 2 - 0.05"], "planks", MID), box(0.06, 2.75, 1.9, [f"(i % 2 == 0 ? -1 : 1) * xd + (i < 2 ? -1 : 1) * {DOOR + 0.1}", "dk", -1.25], "dark", MID, count=4), box(2.3, 0.05, 1.9, [f"{side} * xd", "dk + 2.75", -1.25], "dark", MID, count=2), box("w - 5", "yr - yb - 0.4", 0.06, [0, "yb + 0.05", -1.3], "dark", MID), box("w - 5", 0.08, 1.2, [0, "yb - 0.04", -0.7], "planks", MID)]
+            box("w - 1.2", 0.06, "depth - 0.2", [0, "dk - 0.06", "0 - depth / 2 - 0.05"], "planks", MID), box(0.06, 2.75, "i == 2 ? 1.2 : 1.9", [f"(i % 2 == 0 ? -1 : 1) * xd + (i < 2 ? -1 : 1) * {DOOR + 0.36}", "dk", "i == 2 ? -0.9 : -1.25"], "dark", MID, count=4), box("w - 1.3", "yr - 0.8", 0.04, [0, "dk", "0.1 - depth"], "dark", MID), box(2.8, 0.05, 1.9, [f"{side} * xd", "dk + 2.75", -1.25], "dark", MID, count=2), box("2 * hw", "yr - yb - 0.4", 0.06, [0, "yb + 0.05", -1.3], "dark", MID), box("2 * hw", 0.08, 1.2, [0, "yb - 0.04", -0.7], "planks", MID)]
     # what one sees through the openings: a cold glow, and eyes in the dark
-    out += lit([prism(0.02, ngon(0.05, 7), ["(i < 6 ? -1 : 1) * xd + 0.35 * (floor(i / 2) % 3 - 1) + (i % 2 == 0 ? -0.075 : 0.075)", "dk + 1.5 + 0.4 * rand(floor(i / 2))", -2.1], "bulb_lime", NEAR, count=12)])
+    out += lit([prism(0.02, ngon(0.05, 7), ["(i < 6 ? -1 : 1) * xd + 0.35 * (floor(i / 2) % 3 - 1) + (i % 2 == 0 ? -0.075 : 0.075)", "dk + 1.8 + 0.4 * rand(floor(i / 2))", -2.2], "bulb_lime", NEAR, count=12)])
     return out + arch("xd", "dk", DOOR, DTALL) + arch("0 - xd", "dk", DOOR, DTALL) + arch("xa", "yb + 0.32", ARCH, ATALL) + arch("0 - xa", "yb + 0.32", ARCH, ATALL)
 
 
 def towers():
     """Two brick towers with stone corners, tall lit windows with things that look out, a cornice, a steep slate roof with an iron crest and a dormer."""
-    x, W, D = f"{side} * (w / 2 - 1.45)", 2.7, 2.3
-    kx = "(k == 0 ? -1 : 1) * (w / 2 - 1.45)"
-    out = [box(W, "yt", D, [x, 0, -0.35], "brick", ALL, count=2, hide="bottom", fit=True), box(W + 0.3, 0.9, D + 0.3, [x, 0, -0.35], "wall", MID, count=2, hide="bottom", fit=True), box(W + 0.4, 0.12, D + 0.4, [x, 0.9, -0.35], "stone_", NEAR, count=2, round=0.02), box(W + 0.3, 0.16, D + 0.3, [x, "yb - 0.1", -0.35], "stone_", MID, count=2, round=0.02), box(W + 0.36, 0.22, D + 0.36, [x, "yt - 0.12", -0.35], "stone_", MID, count=2, round=0.03), box(W + 0.62, 0.14, D + 0.62, [x, "yt + 0.1", -0.35], "stone_", MID, count=2, round=0.03),
-           box("0.3 + 0.12 * (floor(i / 4) % 2)", 0.3, "0.42 - 0.12 * (floor(i / 4) % 2)", [f"(floor(i / 2) % 2 == 0 ? -1 : 1) * (w / 2 - 1.45) + (i % 2 == 0 ? -1 : 1) * {W / 2 - 0.1}", "1.1 + 0.42 * floor(i / 4) + (1.1 + 0.42 * floor(i / 4) > yb - 0.45 ? 0.55 : 0)", 0.68], "stone_", NEAR, count="4 * nq", round=0.006),
-           box(0.13, 0.26, 0.2, [f"{kx} + {W / 2 + 0.05} * (j - 4) / 4.4", "yt - 0.38", 0.9], "stone_", NEAR, count=18, let=dict(k="floor(i / 9)", j="i % 9")),
+    x, W, D = f"{side} * tc", "tw", 2.3
+    kx = "(k == 0 ? -1 : 1) * tc"
+    out = [box(W, "yt", D, [x, 0, -0.35], "brick", ALL, count=2, hide="bottom", fit=True), box("tw + 0.3", 0.9, D + 0.3, [x, 0, -0.35], "wall", MID, count=2, hide="bottom", fit=True), box("tw + 0.4", 0.12, D + 0.4, [x, 0.9, -0.35], "stone_", NEAR, count=2, round=0.02), box("tw + 0.3", 0.16, D + 0.3, [x, "yb - 0.1", -0.35], "stone_", MID, count=2, round=0.02), box("tw + 0.36", 0.22, D + 0.36, [x, "yt - 0.12", -0.35], "stone_", MID, count=2, round=0.03), box("tw + 0.62", 0.14, D + 0.62, [x, "yt + 0.1", -0.35], "stone_", MID, count=2, round=0.03),
+           box("0.3 + 0.12 * (floor(i / 4) % 2)", 0.3, "0.42 - 0.12 * (floor(i / 4) % 2)", [f"(floor(i / 2) % 2 == 0 ? -1 : 1) * tc + (i % 2 == 0 ? -1 : 1) * (tw / 2 - 0.1)", "1.1 + 0.42 * floor(i / 4) + (1.1 + 0.42 * floor(i / 4) > yb - 0.45 ? 0.55 : 0)", 0.68], "stone_", NEAR, count="4 * nq", round=0.006),
+           box(0.13, 0.26, 0.2, [f"{kx} + (tw / 2 + 0.05) * (j - 4) / 4.4", "yt - 0.38", 0.9], "stone_", NEAR, count=18, let=dict(k="floor(i / 9)", j="i % 9")),
            # roof: a steep lower part that stops at a crest
-           box(W + 0.3, "h - yt - 0.75", D + 0.3, [x, "yt + 0.24", -0.35], "roof", ALL, count=2, taper=0.42, hide="top", turn=[180, 0, 0]), box(1.42, 0.1, 1.26, [x, "h - 0.53", -0.35], "stone_", MID, count=2, round=0.02), box(0.035, 0.3, 0.035, [f"{kx} + (j < 7 ? (j - 3) * 0.2 : (j - 10) * 0.2)", "h - 0.43", "j < 7 ? 0.2 : -0.9"], "iron", NEAR, count=28, let=dict(k="floor(i / 14)", j="i % 14")), rod(0.02, [[-0.64, 0, 0.55], [0.64, 0, 0.55], [0.64, 0, -0.55], [-0.64, 0, -0.55], [-0.64, 0, 0.55]], [x, "h - 0.28", -0.35], "iron", MID, count=2)]
+           box("tw + 0.3", "h - yt - 0.75", D + 0.3, [x, "yt + 0.24", -0.35], "roof", ALL, count=2, taper=0.42, hide="top", turn=[180, 0, 0]), box("0.42 * tw + 0.24", 0.1, 1.26, [x, "h - 0.53", -0.35], "stone_", MID, count=2, round=0.02), box(0.035, 0.3, 0.035, [f"{kx} + (j < 7 ? j - 3 : j - 10) * 0.07 * tw", "h - 0.43", "j < 7 ? 0.2 : -0.9"], "iron", NEAR, count=28, let=dict(k="floor(i / 14)", j="i % 14")), rod(0.02, [["-0.22 * tw", 0, 0.55], ["0.22 * tw", 0, 0.55], ["0.22 * tw", 0, -0.55], ["-0.22 * tw", 0, -0.55], ["-0.22 * tw", 0, 0.55]], [x, "h - 0.28", -0.35], "iron", MID, count=2)]
     # windows: pointed, a cross of iron, warm light, a shape behind; one below, one above on each tower, and one round in the dormer
     point = [[-0.5, 0], [0.5, 0], [0.5, 1.0], [0.44, 1.24], [0.28, 1.46], [0.0, 1.66], [-0.28, 1.46], [-0.44, 1.24], [-0.5, 1.0]]
     big = [[round(a * 1.32, 3), round((b - 0.6) * 1.18 + 0.6, 3)] for a, b in point]
-    at = lambda z, up=0: ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 1.45)", plus("i < 2 ? yb + 1.0 * up : 1.5", up), z]
-    out += [prism(0.12, big, at(0.82), "stone_", MID, count=4, round=0.02), prism(0.06, point, at(0.87), "glass_dark", MID, count=4), prism(0.02, point, at(0.905), "bulb_gold", MID, count=4, when="lit"), box(0.05, 1.6, 0.04, at(0.925), "iron", NEAR, count=4), box(1.0, 0.05, 0.04, ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 1.45)", "(i % 4 < 2 ? yb + 1.0 * up : 1.5) + (i < 4 ? 0.5 : 1.0)", 0.925], "iron", NEAR, count=8), box(1.4, 0.12, 0.26, at(0.9, -0.12), "stone_", NEAR, count=4, round=0.02),
-            prism(0.012, [[-0.34, 0.02], [0.34, 0.02], [0.3, 0.42], [0.14, 0.56], [0.17, 0.74], [0.08, 0.88], [0.16, 1.06], [0.0, 0.94], [-0.16, 1.06], [-0.08, 0.88], [-0.17, 0.74], [-0.14, 0.56], [-0.3, 0.42]], ["(i == 0 ? -1 : 1) * (w / 2 - 1.45)", "yb + 1.0 * up", 0.921], "iron", NEAR, count=2),
-            prism(0.9, [[-0.55, 0], [0.55, 0], [0.55, 0.62], [0, 1.12], [-0.55, 0.62]], [x, "yt + 0.32", 0.42], "stone_", MID, count=2), prism(1.0, [[-0.7, 0.5], [0, 1.14], [0.7, 0.5], [0.7, 0.6], [0, 1.25], [-0.7, 0.6]], [x, "yt + 0.32", 0.42], "roof", MID, count=2), prism(0.03, ngon(0.3, 14), [x, "yt + 0.8", 0.88], "bulb_gold", MID, count=2, when="lit"), prism(0.02, ngon(0.3, 14), [x, "yt + 0.8", 0.874], "glass_dark", MID, count=2, when="!lit"), box(0.04, 0.6, 0.03, [x, "yt + 0.5", 0.9], "iron", NEAR, count=2), box(0.6, 0.04, 0.03, [x, "yt + 0.78", 0.9], "iron", NEAR, count=2), cyl(0.03, 0.5, [x, "h - 0.5", -0.35], "iron", MID, count=2, top=0.008)]
+    at = lambda z, up=0: ["(i % 2 == 0 ? -1 : 1) * tc", plus("i < 2 ? yb + 1.0 * up : 1.5", up), z]
+    out += [prism(0.12, big, at(0.82), "stone_", MID, count=4, round=0.02), prism(0.06, point, at(0.87), "glass_dark", MID, count=4), prism(0.02, point, at(0.905), "lamp_", MID, count=4, when="lit"), box(0.05, 1.6, 0.04, at(0.925), "iron", NEAR, count=4), box(1.0, 0.05, 0.04, ["(i % 2 == 0 ? -1 : 1) * tc", "(i % 4 < 2 ? yb + 1.0 * up : 1.5) + (i < 4 ? 0.5 : 1.0)", 0.925], "iron", NEAR, count=8), box(1.4, 0.12, 0.26, at(0.9, -0.12), "stone_", NEAR, count=4, round=0.02),
+            prism(0.012, [[-0.34, 0.02], [0.34, 0.02], [0.3, 0.42], [0.14, 0.56], [0.17, 0.74], [0.08, 0.88], [0.16, 1.06], [0.0, 0.94], [-0.16, 1.06], [-0.08, 0.88], [-0.17, 0.74], [-0.14, 0.56], [-0.3, 0.42]], ["(i == 0 ? -1 : 1) * tc", "yb + 1.0 * up", 0.921], "iron", NEAR, count=2),
+            prism(0.9, [[-0.55, 0], [0.55, 0], [0.55, 0.62], [0, 1.12], [-0.55, 0.62]], [x, "yt + 0.32", 0.42], "stone_", MID, count=2), prism(1.0, [[-0.7, 0.5], [0, 1.14], [0.7, 0.5], [0.7, 0.6], [0, 1.25], [-0.7, 0.6]], [x, "yt + 0.32", 0.42], "roof", MID, count=2), prism(0.03, ngon(0.3, 14), [x, "yt + 0.8", 0.88], "lamp_", MID, count=2, when="lit"), prism(0.02, ngon(0.3, 14), [x, "yt + 0.8", 0.874], "glass_dark", MID, count=2, when="!lit"), box(0.04, 0.6, 0.03, [x, "yt + 0.5", 0.9], "iron", NEAR, count=2), box(0.6, 0.04, 0.03, [x, "yt + 0.78", 0.9], "iron", NEAR, count=2), cyl(0.03, 0.5, [x, "h - 0.5", -0.35], "iron", MID, count=2, top=0.008)]
     return out
 
 
@@ -239,7 +245,7 @@ def railing(many, half, y, z, tall, x="0", yaw=0, m="iron"):
 
 def porch():
     """Deck on a painted skirt, rail and running boards, arcade of stone piers under the balcony, bulbs in rows beneath it, web railings, steps, fence."""
-    half = "(w / 2 - 2.85)"
+    half = "hp"
     out = [box("w - 0.2", 0.07, "zd + 0.05", [0, "dk - 0.07", "zd / 2"], "planks", ALL), box("w - 0.2", "dk - 0.07", 0.06, [0, 0, "zd - 0.04"], "skirt", ALL, hide="top bottom"), box(0.06, "dk - 0.07", "zd - 0.1", [f"{side} * (w / 2 - 0.15)", 0, "zd / 2"], "skirt", MID, count=2), box("w - 0.18", 0.09, 0.05, [0, "dk - 0.09", "zd + 0.03"], "glow", MID)]
     # gravestones and grass on the skirt, cut out of board
     grave = [[-0.2, 0], [0.2, 0], [0.2, 0.24], [0.14, 0.36], [0, 0.42], [-0.14, 0.36], [-0.2, 0.24]]
@@ -256,7 +262,7 @@ def porch():
     out += [box(0.5, "yb - dk - 0.24", 0.42, [px, "dk", "zp - 0.06"], "wall", ALL, count="np + 1", fit=True, hide="top bottom"), box(0.62, 0.3, 0.54, [px, "dk", "zp - 0.06"], "stone_", MID, count="np + 1", round=0.02), box(0.6, 0.12, 0.52, [px, "yb - 0.98", "zp - 0.06"], "stone_", MID, count="np + 1", round=0.02)]
     haunch = [["0 - wide / 2", 0], *[[f"0 - wide / 2 * {co(a):.4f}", round(0.52 * si(a), 4)] for a in range(15, 180, 15)], ["wide / 2", 0], ["wide / 2", 0.62], ["0 - wide / 2", 0.62]]
     out += [prism(0.3, haunch, [bay, "yb - 0.86", "zp - 0.06"], "wall", MID, count="np", let=dict(k="i", wide=span)), prism(0.36, [["0", "0.012 - wd"], [0.18, "0 - wd * 1.06"], [0.18, "wd * 1.06"], ["0", "wd - 0.012"]], [f"{bay} + wide / 2 * cos(a_)", "yb - 0.88 + 0.52 * sin(a_)", "zp - 0.06"], "glow", NEAR, count="np * 11", let=dict(k="floor(i / 11)", a_="(i % 11 + 0.5) * 180 / 11", wide=span, wd="sqrt(pow(wide / 2 * sin(a_), 2) + pow(0.52 * abs(cos(a_)), 2)) * 0.1428"), turn=[0, 0, "atan2(wide / 2 * sin(a_), 0.52 * cos(a_))"], round=0.012)]
-    out += spun(flat_skull(), "sx", "yb - 0.55", "zp + 0.17", size=0.42, count="np + 1", let=lets(sx=px))
+    out += spun(flat_skull(), "px_", "yb - 0.55", "zp + 0.17", size=0.42, count="np + 1", let=lets(px_=px))
     return out + railing("nw", half, "yb", "zp + 0.02", 0.95)
 
 
@@ -279,7 +285,7 @@ def front_edge():
     out += spun(flat_skull(), "(i - 0.5) * xs", "dk + 1.98", "zd - 0.06", size=0.42, count=2)
     for text, s in (("ENTER", 1), ("EXIT", -1)):  # crooked boards on two posts over the steps
         out += [box(0.09, 2.35, 0.09, [f"{s} * xs + {side} * 0.7", 0, f"zd + {T} * ns + 0.1"], "iron", MID, count=2), prism(0.06, [[-0.86, 0.02], [-0.1, -0.03], [0.84, 0.0], [0.9, 0.2], [0.82, 0.46], [0.1, 0.52], [-0.84, 0.46], [-0.78, 0.24]], [f"{s} * xs", 2.25, f"zd + {T} * ns + 0.17"], "planks", ALL, turn=[0, 0, 2 * s])]
-        out += [{**p, "turn": [0, 0, 2 * s]} for p in painted(text, 0.25, f"{s} * xs", 2.37, f"zd + {T} * ns + 0.21", "slime")]
+        out += [{**p, "turn": [0, 0, 2 * s]} for p in painted(text, 0.25, f"{s} * xs", 2.37, f"zd + {T} * ns + 0.21", "neon_green")]
     return out
 
 
@@ -316,7 +322,7 @@ def pumpkin():
     """A pumpkin with a face cut in it: ribs, a stalk, light within."""
     rib = [[0, -0.42], [0.34, -0.38], [0.5, -0.14], [0.5, 0.12], [0.34, 0.34], [0, 0.36]]
     return [lathe(rib, [0, 0, 0], "glow", MID), *[rod(0.05, [[round(r * co(a), 3), y, round(r * si(a), 3)] for r, y in rib[1:-1]], [0, 0, 0], "glow", NEAR) for a in range(0, 360, 60)], tube(0.07, [[0, 0.3, 0], [0.03, 0.46, 0], [0.12, 0.56, 0]], [0, 0, 0], "slime", NEAR),
-            *[prism(0.12, [[s * 0.18 - 0.09, 0.02], [s * 0.18 + 0.09, 0.02], [s * 0.18, 0.18]], [0, 0, 0.44], "bulb_gold", NEAR) for s in (1, -1)], prism(0.12, [[-0.28, -0.06], [-0.2, -0.2], [-0.08, -0.26], [0.08, -0.26], [0.2, -0.2], [0.28, -0.06], [0.14, -0.13], [0.08, -0.08], [0.02, -0.15], [-0.08, -0.15], [-0.12, -0.08]], [0, 0, 0.44], "bulb_gold", NEAR)]
+            *[prism(0.12, [[s * 0.18 - 0.09, 0.02], [s * 0.18 + 0.09, 0.02], [s * 0.18, 0.18]], [0, 0, 0.44], "lamp_", NEAR) for s in (1, -1)], prism(0.12, [[-0.28, -0.06], [-0.2, -0.2], [-0.08, -0.26], [0.08, -0.26], [0.2, -0.2], [0.28, -0.06], [0.14, -0.13], [0.08, -0.08], [0.02, -0.15], [-0.08, -0.15], [-0.12, -0.08]], [0, 0, 0.44], "lamp_", NEAR)]
 
 
 def figures():
@@ -324,10 +330,10 @@ def figures():
     out, moving = [], []
     turns = lambda id, pt, en, **k: moving.append(dict(id=id, **{"with": "cars"}, name=two(pt, en), kind=k.pop("kind", "hinge"), loop=True, **k))
     # the great skull on the gable
-    sy, big = "yb + 1.82 * up", 2.05
-    out += spun(skull("bulb_red_"), 0, sy, 0.05, size=big) + spun(jaw(), 0, sy, 0.05, size=big, moves="jaw") + [prism(0.1, ngon(1.32, 22), [0, f"{sy} + 0.12", 0.04], "wall_night", MID), prism(0.3, [[-0.34, -1.3], [0.34, -1.3], [0.36, -0.75], [-0.36, -0.75]], [0, sy, 0.3], "black_", MID)]
+    sy, big = "(yb + 1.78 + (up - 0.8) * 1.2)", 2.05
+    out += spun(skull("bulb_red_"), 0, sy, 0.18, size=big) + spun(jaw(), 0, sy, 0.18, size=big, moves="jaw") + [prism(0.1, ngon(1.32, 22), [0, f"{sy} + 0.12", 0.04], "wall_night", MID), prism(0.3, [[-0.34, -1.3], [0.34, -1.3], [0.36, -0.75], [-0.36, -0.75]], [0, sy, 0.3], "black_", MID)]
     out += [prism(0.06, [[1.32, -0.12], [1.75, 0.0], [1.32, 0.12]], [0, f"{sy} + 0.12", 0.04], ["glow", "slime"], NEAR, count=14, pick="i", turn=[0, 0, "i * 360 / 14"])]
-    turns("jaw", "Queixo da caveira", "Skull's jaw", axis=[1, 0, 0], at=[0, f"{sy} - 0.62", 0.2], open=9, seconds=1.6, sway=True)
+    turns("jaw", "Queixo da caveira", "Skull's jaw", axis=[1, 0, 0], at=[0, f"{sy} - 0.62", 0.35], open=7, seconds=1.6, sway=True)
     # a skeleton behind the railing on the right: spine, ribs, shoulders, one hand on the rail, one arm that waves
     bone = lambda r, *pts, m="bone", lv=NEAR, **k: tube(r, [list(q) for q in pts], [0, 0, 0], m, lv, **k)
     ribs = [tube(0.026, [[round(a * co(q * 36), 3), round(y - 0.05 * si(q * 36), 3), round(b * si(q * 36), 3)] for q in range(10)] + [[round(a, 3), round(y, 3), 0]], [0, 0, 0], "bone", NEAR) for y, a, b in ((0.95, 0.24, 0.15), (1.06, 0.27, 0.17), (1.17, 0.29, 0.18), (1.28, 0.28, 0.17), (1.38, 0.23, 0.14))]
@@ -339,23 +345,23 @@ def figures():
     turns("wave", "Esqueleto acenando", "Skeleton waving", axis=[0, 0, 1], at=[f"{kx} - 0.43", f"{ky} + 1.6", kz], open=17, seconds=1.8, sway=True)
     turns("nod", "Cabeça do esqueleto", "Skeleton's head", axis=[0, 1, 0], at=[kx, 0, kz], open=32, seconds=4.2, sway=True)
     # a ghost in the opening on the left: a sheet with a scalloped hem, arms held out, hollow eyes
-    sheet_ = [lathe([[0.5, 0.0], [0.44, 0.3], [0.33, 0.8], [0.3, 1.15], [0.35, 1.3], [0.27, 1.5], [0.27, 1.72], [0.17, 1.9], [0, 1.96]], [0, 0, 0], "sheet_", MID), cyl(0.02, 0.24, ["0.42 * cos(i * 40)", -0.2, "0.42 * sin(i * 40)"], "sheet_", NEAR, top=0.13, count=9), *[prism(0.07, [[-0.05, 0.62], [0.08, 0.5], [0.16, 0.72], [0.28, 0.6], [0.4, 0.86], [0.52, 0.8], [0.6, 1.02], [0.62, 1.16], [0.4, 1.2], [-0.05, 1.36]] if s > 0 else [[0.05, 1.36], [-0.4, 1.2], [-0.62, 1.16], [-0.6, 1.02], [-0.52, 0.8], [-0.4, 0.86], [-0.28, 0.6], [-0.16, 0.72], [-0.08, 0.5], [0.05, 0.62]], [s * 0.2, 0, 0.16], "sheet_", MID, round=0.025) for s in (1, -1)],
+    sheet_ = [lathe([[0.5, 0.0], [0.44, 0.3], [0.33, 0.8], [0.3, 1.15], [0.35, 1.3], [0.27, 1.5], [0.27, 1.72], [0.17, 1.9], [0, 1.96]], [0, 0, 0], "sheet_", MID), prism(0.1, [[-0.17, 0.12], [-0.1, -0.08], [0, -0.2], [0.1, -0.08], [0.17, 0.12]], ["0.45 * cos(i * 40)", 0, "0.45 * sin(i * 40)"], "sheet_", NEAR, count=9, turn=[0, "90 - i * 40", 0]), *[prism(0.07, [[-0.05, 0.62], [0.08, 0.5], [0.16, 0.72], [0.28, 0.6], [0.4, 0.86], [0.52, 0.8], [0.6, 1.02], [0.62, 1.16], [0.4, 1.2], [-0.05, 1.36]] if s > 0 else [[0.05, 1.36], [-0.4, 1.2], [-0.62, 1.16], [-0.6, 1.02], [-0.52, 0.8], [-0.4, 0.86], [-0.28, 0.6], [-0.16, 0.72], [-0.08, 0.5], [0.05, 0.62]], [s * 0.2, 0, 0.16], "sheet_", MID, round=0.025) for s in (1, -1)],
               *[prism(0.04, [[round(s * 0.1 + 0.055 * co(q * 60), 3), round(1.68 + 0.085 * si(q * 60), 3)] for q in range(6)], [0, 0, 0.255], "black_", NEAR) for s in (1, -1)], prism(0.04, [[round(0.07 * co(q * 60), 3), round(1.46 + 0.11 * si(q * 60), 3)] for q in range(6)], [0, 0, 0.265], "black_", NEAR)]
-    out += spun(sheet_, "0 - xa", "yb + 0.42", 0.25, size=1.1, moves="ghost")
+    out += spun(sheet_, "0 - xa", "yb + 0.42", 1.25, size=1.1, moves="ghost")
     turns("ghost", "Fantasma", "Ghost", kind="slide", axis=[0, 0.12, 1], open=0.62, seconds=6.5, sway=True)
     # a bat that flies round the left tower's roof, its wings beating
     wing = [[0, -0.05], [0.12, -0.16], [0.24, -0.06], [0.38, -0.22], [0.52, -0.08], [0.68, -0.2], [0.8, 0.02], [0.72, 0.2], [0.5, 0.26], [0.34, 0.16], [0.14, 0.14], [0, 0.08]]
-    bx, by, bz, far = "1.45 - w / 2", "h - 1.35", "-0.35", 2.15
+    bx, by, bz, far = "0 - tc", "h - 1.35", "-0.35", 2.15
     lay = lambda pts, s: [[a * s, b] for a, b in (pts if s > 0 else pts[::-1])]
     out += spun([lathe([[0, -0.26], [0.09, -0.18], [0.13, 0.0], [0.1, 0.14], [0.12, 0.24], [0.07, 0.34], [0, 0.36]], [0, 0, 0], "bat_", MID), *[prism(0.03, [[s * 0.07 - 0.03, 0.32], [s * 0.07 + 0.03, 0.32], [s * 0.1, 0.46]], [0, 0, 0], "bat_", NEAR) for s in (1, -1)], ball(0.022, ["(i == 0 ? -1 : 1) * 0.05", 0.26, 0.1], "bulb_red_", NEAR, count=2)], bx, by, f"{bz} + {far}", size=1.25, moves="bat")
     for s in (1, -1):
         out += [{**p, "moves": "beat_l" if s < 0 else "beat_r"} for p in spun([prism(0.025, lay(wing, s), [s * 0.08, 0.05, 0], "bat_", ALL), prism(0.035, lay([[0, 0.02], [0.34, 0.13], [0.74, 0.02], [0.35, 0.16], [0, 0.06]], s), [s * 0.08, 0.05, 0], "blood", NEAR)], bx, by, f"{bz} + {far}", size=1.25)]
         moving.append(dict(id="beat_l" if s < 0 else "beat_r", **{"with": "cars"}, on="bat", name=two("Asas", "Wings"), kind="hinge", axis=[0, 1, 0], at=[f"{bx} + {s * 0.1}", 0, f"{bz} + {far}"], open=38 * s, seconds=0.7, loop=True, sway=True))
-    out += [{**p, "moves": "bat"} for p in [rod(0.015, [[0, 0, 0], [0, 0, far - 0.12]], [bx, by, bz], "iron", NEAR)]]
+    out += [{**p, "moves": "bat"} for p in [rod(0.018, [[0, 1.3, 0], [0, 1.3, far - 0.2], [0, 1.15, far], [0, 0.4, far]], [bx, by, bz], "iron", NEAR)]]
     turns("bat", "Morcego", "Bat", axis=[0, 1, 0], at=[bx, 0, bz], open=360, seconds=9)
     # a spider that lets itself down from the balcony between the doors
     legs = [tube(0.014, [[0.06 * s, 0.02, 0.05 * q], [0.24 * s, 0.17, 0.1 * q], [0.34 * s, -0.14, 0.14 * q]], [0, 0, 0], "black_", NEAR) for s in (1, -1) for q in (-1.5, -0.5, 0.5, 1.5)]
-    out += spun([ball(0.15, [0, 0.03, -0.12], "black_", MID), ball(0.09, [0, 0, 0.1], "black_", MID), *legs, ball(0.022, ["(i - 1.5) * 0.032", 0.03, 0.18], "bulb_red_", NEAR, count=4)], "0.42 * (w / 2 - 2.85) / np * 2", "yb - 1.02", "zp - 0.9", size=1.3, moves="spider") + [{**rod(0.006, [[0, 0, 0], [0, 0.62, 0]], ["0.42 * (w / 2 - 2.85) / np * 2", "yb - 1.0", "zp - 0.9"], "bone", sides_=3), "moves": "spider"}]
+    out += spun([ball(0.15, [0, 0.03, -0.12], "black_", MID), ball(0.09, [0, 0, 0.1], "black_", MID), *legs, ball(0.022, ["(i - 1.5) * 0.032", 0.03, 0.18], "bulb_red_", NEAR, count=4)], "sx", "yb - 1.02", "zp - 0.9", size=1.3, moves="spider") + [{**rod(0.006, [[0, 0, 0], [0, 0.62, 0]], ["sx", "yb - 1.0", "zp - 0.9"], "bone", sides_=3), "moves": "spider"}]
     turns("spider", "Aranha", "Spider", kind="slide", axis=[0, 1, 0], open=0.22, seconds=5, sway=True)
     return out, moving
 
@@ -364,25 +370,28 @@ def figures():
 def car():
     """A little car for two: a tub with a monster's face on its nose, a padded bench, a lap bar, bumpers all round, wheels."""
     coat = ["enamel_purple", "slime", "blood"]
-    out = [box(0.94, 0.1, 1.36, [0, 0.12, 0], "iron", MID), across([[-0.72, 0.16], [0.6, 0.16], [0.7, 0.32], [0.66, 0.56], [0.5, 0.64], [0.22, 0.5], [-0.12, 0.46], [-0.3, 0.6], [-0.5, 1.08], [-0.62, 1.16], [-0.74, 1.1]], 0.07, [f"{sd} * 0.5", "dk", 0], coat, MID, count=2, pick="k", round=0.02), across([[0.16, 0.16], [0.6, 0.16], [0.72, 0.34], [0.68, 0.6], [0.52, 0.76], [0.36, 0.74], [0.16, 0.5]], 0.98, [0, "dk", 0], coat, ALL, pick="k", round=0.05), across([[-0.74, 0.2], [-0.62, 0.2], [-0.52, 0.56], [-0.5, 1.0], [-0.6, 1.2], [-0.72, 1.18]], 0.98, [0, "dk", 0], coat, ALL, pick="k", round=0.03),
-           across([[-0.56, 0.24], [0.02, 0.24], [0.05, 0.44], [-0.02, 0.5], [-0.4, 0.46], [-0.46, 0.6], [-0.5, 1.02], [-0.58, 1.06], [-0.6, 0.6]], 0.44, [f"{sd} * 0.225", "dk", 0], "pad", MID, count=2, round=0.03), rod(0.02, [["-0.44", 0.62, 0.3], ["-0.44", 0.72, 0.08], ["0.44", 0.72, 0.08], ["0.44", 0.62, 0.3]], [0, "dk", 0], "steel_", MID),
-           rod(0.045, [[-0.4, 0, 0.8], [0.4, 0, 0.8], [0.56, 0, 0.64], [0.56, 0, -0.68], [0.4, 0, -0.82], [-0.4, 0, -0.82], [-0.56, 0, -0.68], [-0.56, 0, 0.64], [-0.4, 0, 0.8]], [0, "dk + 0.2", 0], "rubber", MID), across(ngon(0.1, 10), 0.07, ["(j % 2 == 0 ? -1 : 1) * 0.42", "dk + 0.112", "(j < 2 ? -1 : 1) * 0.42"], "rubber", NEAR, count=4)]
+    out = [box(0.94, 0.1, 1.36, [0, 0.12, 0], "iron", MID), across([[-0.72, 0.16], [0.6, 0.16], [0.7, 0.34], [0.7, 0.68], [0.54, 0.84], [0.3, 0.74], [0.12, 0.54], [-0.12, 0.5], [-0.3, 0.64], [-0.5, 1.14], [-0.62, 1.22], [-0.74, 1.16]], 0.07, [f"{sd} * 0.5", "dk", 0], coat, MID, count=2, pick="k", round=0.02), across([[0.2, 0.16], [0.6, 0.16], [0.72, 0.36], [0.73, 0.7], [0.66, 0.9], [0.52, 1.0], [0.38, 0.97], [0.26, 0.8], [0.2, 0.5]], 0.98, [0, "dk", 0], coat, ALL, pick="k", round=0.05), across([[-0.74, 0.2], [-0.62, 0.2], [-0.52, 0.56], [-0.5, 1.06], [-0.6, 1.26], [-0.72, 1.24]], 0.98, [0, "dk", 0], coat, ALL, pick="k", round=0.03),
+           across([[-0.56, 0.24], [0.02, 0.24], [0.05, 0.44], [-0.02, 0.5], [-0.4, 0.46], [-0.46, 0.6], [-0.5, 1.02], [-0.58, 1.06], [-0.6, 0.6]], 0.44, [f"{sd} * 0.225", "dk", 0], "pad", NEAR, count=2, round=0.03), rod(0.02, [["-0.44", 0.72, 0.3], ["-0.44", 0.84, 0.06], ["0.44", 0.84, 0.06], ["0.44", 0.72, 0.3]], [0, "dk", 0], "steel_", MID),
+           rod(0.045, [[-0.4, 0, 0.8], [0.4, 0, 0.8], [0.56, 0, 0.64], [0.56, 0, -0.68], [0.4, 0, -0.82], [-0.4, 0, -0.82], [-0.56, 0, -0.68], [-0.56, 0, 0.64], [-0.4, 0, 0.8]], [0, "dk + 0.2", 0], "rubber", MID), across(ngon(0.1, 10), 0.9, [0, "dk + 0.112", f"{sd} * 0.42"], "rubber", NEAR, count=2)]
     # the face: lamps for eyes under heavy brows, horns, a mouth full of teeth
-    out += [prism(0.12, ngon(0.1, 12), [f"{sd} * 0.2", "dk + 0.68", 0.64], "bulb_gold", MID, count=2, round=0.04), prism(0.03, ngon(0.04, 8), [f"{sd} * 0.19", "dk + 0.68", 0.7], "black_", NEAR, count=2), prism(0.1, [[-0.4, 0.1], [-0.04, -0.04], [0.04, -0.04], [0.4, 0.1], [0.34, 0.17], [0, 0.06], [-0.34, 0.17]], [0, "dk + 0.72", 0.62], "bone", NEAR, round=0.03), prism(0.03, [[-0.36, 0.05], [-0.26, -0.12], [0.26, -0.12], [0.36, 0.05], [0.2, 0.0], [-0.2, 0.0]], [0, "dk + 0.42", 0.715], "black_", MID, turn=[8, 0, 0]), prism(0.03, [[-0.06, 0], [0.06, 0], [0.03, 0.09], [-0.03, 0.09]], [0, "dk + 0.52", 0.73], "black_", NEAR),
-            prism(0.035, [[-0.05, 0.0], [0.05, 0.0], [0.0, -0.1]][::-1], ["(j - 1.5) * 0.12", "dk + 0.42", 0.735], "bone", NEAR, count=4), across([[-0.05, 0], [0.06, 0], [0.02, 0.14], [-0.12, 0.24], [-0.06, 0.12]], 0.07, [f"{sd} * 0.36", "dk + 0.76", 0.44], "bone", NEAR, count=2, round=0.015)]
+    out += [prism(0.12, ngon(0.1, 10), [f"{sd} * 0.2", "dk + 0.78", 0.68], "lamp_", MID, count=2, round=0.02), prism(0.03, ngon(0.04, 6), [f"{sd} * 0.19", "dk + 0.78", 0.75], "black_", NEAR, count=2), prism(0.1, [[-0.4, 0.1], [-0.04, -0.04], [0.04, -0.04], [0.4, 0.1], [0.34, 0.17], [0, 0.06], [-0.34, 0.17]], [0, "dk + 0.84", 0.68], "bone", NEAR, round=0.03), prism(0.03, [[-0.38, 0.1], [-0.3, -0.12], [-0.12, -0.2], [0.12, -0.2], [0.3, -0.12], [0.38, 0.1], [0.2, 0.03], [-0.2, 0.03]], [0, "dk + 0.46", 0.735], "black_", MID), prism(0.03, [[-0.06, 0], [0.06, 0], [0.03, 0.09], [-0.03, 0.09]], [0, "dk + 0.58", 0.745], "black_", NEAR),
+            prism(0.035, [*[[round(0.06 * q - 0.24, 2), -0.09 if q % 2 else 0.02] for q in range(9)], [0.24, 0.05], [-0.24, 0.05]], [0, "dk + 0.47", 0.755], "bone", NEAR), prism(0.035, [[-0.18, -0.03], [0.18, -0.03], *[[round(0.18 - 0.06 * q, 2), 0.08 if q % 2 else 0] for q in range(7)]], [0, "dk + 0.29", 0.755], "bone", NEAR),
+            across([[-0.05, 0], [0.06, 0], [0.02, 0.14], [-0.12, 0.24], [-0.06, 0.12]], 0.07, [f"{sd} * 0.36", "dk + 0.98", 0.5], "bone", NEAR, count=2, round=0.015)]
     out[0]["at"][1] = "dk + 0.12"
     return cars(out)
 
 
 def doors():
-    """Two black doors in each doorway that flap both ways as the cars go through: they pass one gap apart, and a door has swung to and fro in two."""
+    """Two black doors in each doorway: they open inwards when the cars set off, flutter in their draught as long as they run, and close after the last."""
     leaf = lambda s: [[0.02, 0], [DOOR - 0.02, 0], [DOOR - 0.02, 2.5], [0.72, 2.44], [0.42, 2.28], [0.18, 2.02], [0.02, 1.62]] if s > 0 else [[-0.02, 0], [-0.02, 1.62], [-0.18, 2.02], [-0.42, 2.28], [-0.72, 2.44], [0.02 - DOOR, 2.5], [0.02 - DOOR, 0]]
     out = []
     for q, (door, s) in enumerate(((d, s) for d in ("0 - xd", "xd") for s in (1, -1))):  # s: hinged on its left (1) or right
         x = plus(door, -s * DOOR)
         wing = [prism(0.05, leaf(s), [x, "dk + 0.03", -0.12], "door_", ALL), *[prism(0.03, [[round(s * 0.55 + 0.17 * co(a), 3), round(1.45 + 0.17 * si(a), 3)] for a in range(0, 360, 45)], [x, "dk + 0.03", z], "slime", NEAR) for z in (-0.085, -0.155)], *[box(0.8, 0.26, 0.02, [plus(x, s * 0.52), "dk + 0.1", z], "rubber", NEAR) for z in (-0.088, -0.152)]]
-        out += [{**p, "moves": f"door{q}"} for p in wing]
-    return out, [dict(id=f"door{q}", **{"with": "cars"}, name=two("Portas", "Doors"), kind="hinge", axis=[0, 1, 0], at=[plus(door, -s * DOOR), 0, -0.12], open=f"{-s} * 98", seconds="2 * gap / speed", loop=True, sway=True) for q, (door, s) in enumerate(((d, s) for d in ("0 - xd", "xd") for s in (1, -1)))]
+        out += [{**p, "moves": f"flap{q}"} for p in wing]
+    each = [(q, plus(door, -s * DOOR), s) for q, (door, s) in enumerate(((d, s) for d in ("0 - xd", "xd") for s in (1, -1)))]
+    hung = lambda x: dict(kind="hinge", axis=[0, 1, 0], at=[x, 0, -0.12], **{"with": "cars"})
+    return out, [dict(id=f"door{q}", name=two("Portas", "Doors"), **hung(x), open=88 * s, seconds=1.5) for q, x, s in each] + [dict(id=f"flap{q}", name=two("Portas batendo", "Doors fluttering"), on=f"door{q}", **hung(x), open=9 * s, seconds=round(1.7 + 0.23 * q, 2), loop=True, sway=True) for q, x, s in each]
 
 
 # ------------------------------------------------------------------ the name, the booth, the yard
@@ -424,21 +433,21 @@ def sign():
 
 def booth():
     """The ticket booth before the right tower: a crypt with a pointed window, a counter, its name, a slab roof with a pumpkin."""
-    x, z = "(w / 2 - 1.5)", 1.75
+    x, z = "tc", 1.75
     B = lambda w, h, d, dx, dy, dz, m, lv=MID, **k: box(w, h, d, [plus(x, dx), plus("dk", dy), z + dz], m, lv, **k)
     frame_ = [[-0.62, 0], [0.62, 0], [0.62, 0.62], [0.5, 0.9], [0.24, 1.14], [0, 1.24], [-0.24, 1.14], [-0.5, 0.9], [-0.62, 0.62]]
     inner = [[round(a * 0.84, 3), round(0.08 + b * 0.86, 3)] for a, b in frame_]
-    out = [B(2.0, 2.45, 1.5, 0, 0, 0, "brick", ALL, fit=True, hide="bottom"), B(2.16, 0.24, 1.66, 0, 0, 0, "wall", MID, fit=True), B(0.3, 2.45, 0.3, f"{side} * 0.92", 0, 0.68, "stone_", MID, count=2, round=0.02), B(2.5, 0.14, 2.0, 0, 2.42, 0.05, "stone_", ALL, round=0.03), B(2.2, 0.16, 1.7, 0, 2.56, 0.03, "wall", MID, round=0.03), prism(0.14, frame_, [x, "dk + 0.95", z + 0.76], "stone_", MID, round=0.02), prism(0.05, inner, [x, "dk + 0.95", z + 0.82], "glass_dark", MID), prism(0.02, inner, [x, "dk + 0.95", z + 0.85], "bulb_gold", MID, when="lit"), B(0.04, 1.1, 0.03, 0, 1.0, 0.87, "iron", NEAR), B(1.04, 0.04, 0.03, 0, 1.5, 0.87, "iron", NEAR), B(1.5, 0.07, 0.42, 0, 0.9, 0.95, "planks", MID, round=0.015),
+    out = [B(2.0, 2.45, 1.5, 0, 0, 0, "brick", ALL, fit=True, hide="bottom"), B(2.16, 0.24, 1.66, 0, 0, 0, "wall", MID, fit=True), B(0.3, 2.45, 0.3, f"{side} * 0.92", 0, 0.68, "stone_", MID, count=2, round=0.02), B(2.5, 0.14, 2.0, 0, 2.42, 0.05, "stone_", ALL, round=0.03), B(2.2, 0.16, 1.7, 0, 2.56, 0.03, "wall", MID, round=0.03), prism(0.14, frame_, [x, "dk + 0.95", z + 0.76], "stone_", MID, round=0.02), prism(0.05, inner, [x, "dk + 0.95", z + 0.82], "glass_dark", MID), prism(0.02, inner, [x, "dk + 0.95", z + 0.85], "lamp_", MID, when="lit"), B(0.04, 1.1, 0.03, 0, 1.0, 0.87, "iron", NEAR), B(1.04, 0.04, 0.03, 0, 1.5, 0.87, "iron", NEAR), B(1.5, 0.07, 0.42, 0, 0.9, 0.95, "planks", MID, round=0.015),
            prism(0.06, [[-0.86, 0.0], [0.88, 0.03], [0.83, 0.4], [-0.9, 0.37]], [x, "dk + 2.6", z + 0.98], "planks", MID), strip(1.8, 0.12, [x, "dk + 2.435", z + 1.07], "bulbs_red", MID)]
-    return out + painted("TICKETS", 0.2, x, "dk + 2.69", z + 1.025, "slime") + spun(pumpkin(), x, "dk + 3.02", z - 0.05, size=0.72)
+    return out + painted("TICKETS", 0.2, x, "dk + 2.69", z + 1.025, "neon_green") + spun(pumpkin(), x, "dk + 3.02", z - 0.05, size=0.72)
 
 
 def yard():
     """What stands about: a dead tree with eyes in it before the left tower, graves, hooded figures beside the doors, a moon with bats painted between them."""
-    x = "(1.5 - w / 2)"
+    x = "(0 - tc)"
     limb = lambda r, *pts: tube(r, [list(p) for p in pts], [x, "dk", 1.7], "bark", MID, bend=0.12)
     out = [cyl(0.24, 1.0, [x, "dk", 1.7], "bark", MID, top=0.16), limb(0.15, (0, 0.95, 0), (0.05, 1.5, 0.03), (-0.12, 2.1, 0.05), (0.02, 2.7, 0)), limb(0.08, (0, 1.4, 0), (0.42, 1.8, 0.12), (0.55, 2.3, 0.2), (0.86, 2.5, 0.16)), limb(0.07, (-0.08, 1.8, 0), (-0.5, 2.1, 0.2), (-0.58, 2.6, 0.2), (-0.86, 2.76, 0.3)), limb(0.045, (0.52, 2.2, 0.18), (0.4, 2.6, 0.3), (0.5, 2.85, 0.3)), limb(0.045, (-0.02, 2.5, 0), (0.2, 2.9, 0.1), (0.16, 3.2, 0.1)), limb(0.05, (0.0, 2.6, 0), (-0.2, 3.0, -0.05), (-0.3, 3.3, 0)), *[limb(0.07, (0.12 * co(a), 0.2, 0.12 * si(a)), (0.34 * co(a), 0.06, 0.34 * si(a)), (0.55 * co(a), 0.0, 0.55 * si(a))) for a in (20, 100, 170, 250, 320)],
-           *[prism(0.05, [[s * 0.1 - 0.06, 1.16], [s * 0.1 + 0.05, 1.12], [s * 0.1 + 0.06, 1.24], [s * 0.1 - 0.05, 1.27]], [x, "dk", 1.87], "bulb_gold", NEAR) for s in (1, -1)], prism(0.05, [[-0.13, 0.86], [-0.05, 0.78], [0.05, 0.8], [0.13, 0.9], [0.05, 0.88], [0, 0.95], [-0.05, 0.88]], [x, "dk", 1.9], "bulb_gold", NEAR)]
+           *[prism(0.05, [[s * 0.1 - 0.06, 1.16], [s * 0.1 + 0.05, 1.12], [s * 0.1 + 0.06, 1.24], [s * 0.1 - 0.05, 1.27]], [x, "dk", 1.87], "lamp_", NEAR) for s in (1, -1)], prism(0.05, [[-0.13, 0.86], [-0.05, 0.78], [0.05, 0.8], [0.13, 0.9], [0.05, 0.88], [0, 0.95], [-0.05, 0.88]], [x, "dk", 1.9], "lamp_", NEAR)]
     stone = [[-0.32, 0], [0.32, 0], [0.32, 0.55], [0.24, 0.76], [0.1, 0.86], [-0.1, 0.86], [-0.24, 0.76], [-0.32, 0.55]]
     for dx, dz, size, lean in ((-0.85, 2.55, 1.0, -6), (0.72, 2.7, 0.8, 7), (0.05, 3.2, 0.72, -3)):
         out += spun([prism(0.16, stone, [0, 0, 0], "stone_", MID, round=0.03), box(0.06, 0.4, 0.03, [0, 0.3, 0.085], "iron", NEAR), box(0.24, 0.06, 0.03, [0, 0.53, 0.085], "iron", NEAR), box(0.86, 0.1, 0.34, [0, 0, 0.02], "wall", NEAR, round=0.02)], plus(x, dx), "dk", dz, roll=lean, size=size)
@@ -451,17 +460,17 @@ def yard():
         out += spun(flat_skull(), fx, "dk + 1.72", 0.12, size=0.36)
     # the painted moon, hills, a crooked tree and bats
     bat = [[-0.5, 0.06], [-0.3, -0.06], [-0.18, 0.02], [-0.06, -0.1], [0.06, -0.1], [0.18, 0.02], [0.3, -0.06], [0.5, 0.06], [0.24, 0.16], [0.08, 0.06], [0.05, 0.14], [-0.05, 0.14], [-0.08, 0.06], [-0.24, 0.16]]
-    out += [prism(0.03, ngon(0.78, 24), [0, "dk + 1.6", 0.03], "bulb_gold", MID), prism(0.04, [[-1.35, 0], [1.35, 0], [1.35, 0.3], [0.9, 0.52], [0.4, 0.36], [-0.1, 0.6], [-0.7, 0.42], [-1.35, 0.5]], [0, "dk + 0.05", 0.05], "wall_night", MID), prism(0.03, bat, [0.2, "dk + 1.86", 0.06], "black_", NEAR), prism(0.03, [[round(a * 0.6, 3), round(b * 0.6, 3)] for a, b in bat], [-0.42, "dk + 1.42", 0.06], "black_", NEAR, turn=[0, 0, 12])]
+    out += [prism(0.03, ngon(0.78, 24), [0, "dk + 1.6", 0.03], "lamp_", MID), prism(0.04, [[-1.35, 0], [1.35, 0], [1.35, 0.3], [0.9, 0.52], [0.4, 0.36], [-0.1, 0.6], [-0.7, 0.42], [-1.35, 0.5]], [0, "dk + 0.05", 0.05], "wall_night", MID), prism(0.03, bat, [0.2, "dk + 1.86", 0.06], "black_", NEAR), prism(0.03, [[round(a * 0.6, 3), round(b * 0.6, 3)] for a, b in bat], [-0.42, "dk + 1.42", 0.06], "black_", NEAR, turn=[0, 0, 12])]
     return out
 
 
 # ------------------------------------------------------------------ the whole
-FIXED = dict(stone_="stone", iron="iron_black", dark="shadow_gap", planks="weathered", steel_="steel_brushed", bone="ivory", black_="lacquer_black", sheet_="chalk", bat_="graphite", bulb_red_="signal_red", door_="lacquer_black", glass_dark="oven_black", wall_night="enamel_night", pad="leather_black", bark="bark_dark", blood="enamel_red", side="skirt")  # the colours that are no parameter, under their working names
-half_ = "(w / 2 - 2.5)"
-SUMS = dict(dk="0.6", zd="4.4", zp="3.05", depth="d - zd - 1.05", deep="depth - 0.95", zr="0.55", yb="dk + 3.05", up="clamp((h - 6.65) / 3.9, 0.8, 1.25)", yt="yb + 3.5 * up", yr="yb + 2.7 * up", yn="yb + 3.62 * up", xd="w / 2 - 4.7", xa="(w / 2 - 2.5) * 0.6", xs="max(2.2, w / 2 - 6.1)", ls="min(1.1, (w / 2 - 2.9) / 5.9)",
-            back="xd - 1.5 + w / 2 - 2.1", ahead="2 * xd - 3 - back + fold", gap=f"(1.1 + {math.pi * R:.5f} + 2 * (xd - 1.5)) / 2", most="xd - 2.2 + w / 2 - 2.1", base_=f"1.1 + {math.pi * R * 2:.5f} + 2 * (xd - 1.5) + deep - 1.5 + {2 * math.pi * U:.5f} + deep - 4 * 0.85 - 1.5 + 2 * xd - 3", nc=f"min({MOST}, floor((base_ + 2 * most) / gap))", fold="(nc * gap - base_) / 2", speed=str(SPEED),
-            ng="round(w / 1.3)", nb="round((w - 5.7) / 0.62)", np="max(3, round((w - 5.7) / 2.9))", nw="round((w - 5.7) / 1.3)", nf="round((xs - 0.85) * 2 / 1.25)", ne="max(1, round((w / 2 - 1.05 - xs) / 1.3))", ns="3", nq="floor((yt - 1.5) / 0.42) - 1")
-SEQUENCE = ("dk", "zd", "zp", "depth", "deep", "zr", "yb", "up", "yt", "yr", "yn", "xd", "xa", "xs", "ls", "back", "gap", "most", "base_", "nc", "fold", "ahead", "speed", "ng", "nb", "np", "nw", "nf", "ne", "ns", "nq")
+FIXED = dict(stone_="stone", iron="iron_black", dark="shadow_gap", planks="weathered", steel_="steel_brushed", bone="ivory", black_="lacquer_black", sheet_="chalk", bat_="graphite", bulb_red_="signal_red", lamp_="signal_amber", door_="lacquer_black", glass_dark="oven_black", wall_night="enamel_night", pad="leather_tan", bark="bark_dark", blood="enamel_red", side="skirt")  # the colours that are no parameter, under their working names
+half_ = "hw"
+SUMS = dict(dk="0.6", zd="4.4", zp="3.25", depth="d - zd - 1.05", deep="depth - 1.2", zr="0.45", tw="clamp(w * 0.158, 2.6, 4.2)", tc="w / 2 - tw / 2 - 0.1", hw="w / 2 - tw + 0.2", hp="w / 2 - tw - 0.15", ar="clamp(hw * 0.19, 1.2, 1.6)", yb="dk + 3.05", up="clamp((h - 6.65) / 3.9, 0.8, 1.25)", yt="yb + 3.5 * up", yr="yb + 2.7 * up", yn="yb + 3.62 * up", xd="hp - 1.5", xa="hw * 0.6", xs="max(2.2, xd - 1.7)", ls="min(1.3, (hw - 0.4) / 5.9)",
+            most="xd - 2.2 + w / 2 - 2.4", base_=f"0.9 + {math.pi * R * 2:.5f} + 2 * (xd - 1.5) + deep - 1.5 + {2 * math.pi * U:.5f} + deep - 4 * 0.85 - 1.5 + 2 * xd - 3", shown=f"max(2, floor((5.61 + 2 * (xd - 1.5)) / max(3.95, (base_ + 0.4) / {MOST})))", gap=f"(0.9 + {math.pi * R:.5f} + 2 * (xd - 1.5)) / shown", nc=f"min({MOST}, floor((base_ + 2 * most) / gap))", fold="(nc * gap - base_) / 2", back="min(xd + w / 2 - 3.9, 2 * xd - 3.3 + fold)", ahead="2 * xd - 3 - back + fold", speed=str(SPEED),
+            sx="(nb % 2 == 0 ? 1 : 1.5) * 2 * hp / nb", ng="round(w / 1.7)", nb="round(2 * hp / 0.8)", np="max(3, round(2 * hp / 2.9))", nw="round(2 * hp / 1.5)", nf="round((xs - 0.85) * 2 / 1.25)", ne="max(1, round((w / 2 - 1.05 - xs) / 1.3))", ns="3", nq="floor((yt - 1.5) / 0.42) - 1")
+SEQUENCE = ("dk", "zd", "zp", "depth", "deep", "zr", "tw", "tc", "hw", "hp", "ar", "yb", "up", "yt", "yr", "yn", "xd", "xa", "xs", "ls", "most", "base_", "shown", "gap", "nc", "fold", "back", "ahead", "speed", "ng", "nb", "sx", "np", "nw", "nf", "ne", "ns", "nq")
 
 
 def ride():
@@ -484,9 +493,9 @@ def ride():
         if p.get("moves") == "car":
             p["moves"] = "cars"
     return recipe("ghost_train", "Ghost train", "Market sizes: travelling fronts are 15 to 30 m long, 9 to 14 m deep with the porch and 8 to 12 m high; cars for two about 1.15 m wide and 1.5 m long, at walking pace; doorways about 2 m wide. Measured from photographs: no maker's sheet was found", ["w", "h", "d"],
-        [length("w", "Comprimento", "Length", 18, 15.4, 26, "x"), length("h", "Altura", "Height", 10.5, 9.6, 12.5, "y"), length("d", "Profundidade", "Depth", 12.2, 11.8, 16, "z"), switch("lit", "Luzes", "Lights", True), stuff("wall", "Pedra da fachada", "Stone of the front", "stone_rubble", "masonry paint"), stuff("brick", "Tijolo das torres", "Brick of the towers", "brick_dark", "masonry paint"), stuff("roof", "Telhado das torres", "Roof of the towers", "roof_slate", "roofing paint metal"), PAINT("glow", "Arcos e abóboras", "Arches and pumpkins", "enamel_orange"), PAINT("slime", "Verde dos fantasmas", "Ghostly green", "enamel_green"), PAINT("skirt", "Painéis e laterais", "Panels and sides", "enamel_purple")],
+        [length("w", "Comprimento", "Length", 24, 16, 28, "x"), length("h", "Altura", "Height", 10.5, 9.6, 12.5, "y"), length("d", "Profundidade", "Depth", 13, 12.6, 16, "z"), switch("lit", "Luzes", "Lights", True), stuff("wall", "Pedra da fachada", "Stone of the front", "stone_rubble", "masonry paint"), stuff("brick", "Tijolo das torres", "Brick of the towers", "brick_dark", "masonry paint"), stuff("roof", "Telhado das torres", "Roof of the towers", "roof_slate", "roofing paint metal"), PAINT("glow", "Arcos e abóboras", "Arches and pumpkins", "enamel_orange"), PAINT("slime", "Verde dos fantasmas", "Ghostly green", "enamel_green"), PAINT("skirt", "Painéis e laterais", "Panels and sides", "enamel_purple")],
         parts, sums, over=0.3, clear=dict(front=2), moving=[run, *swinging, *moving],
-        lights=[dict(at=["(i - 1.5) * (w - 7) / 4", "yb - 0.5", "zs + 1.6"], count=4, lumens=2200, kelvin=2700, when="lit"), dict(at=["(i == 0 ? -1 : 1) * xa", "yb + 1.9", "zs + 1.2"], count=2, lumens=2200, kelvin=4500, when="lit"), dict(at=["(i - 1) * (w / 2 - 1.5)", "yb + 0.6", "zs + 5.2"], count=3, lumens=4200, kelvin=3000, when="lit")],
+        lights=[dict(at=["(i - 1.5) * hp / 2", "yb - 0.5", "zs + 1.6"], count=4, lumens=2200, kelvin=2700, when="lit"), dict(at=["(i == 0 ? -1 : 1) * xa", "yb + 1.9", "zs + 1.2"], count=2, lumens=2200, kelvin=4500, when="lit"), dict(at=["(i - 1) * (w / 2 - 1.5)", "yb + 0.6", "zs + 5.2"], count=3, lumens=4200, kelvin=3000, when="lit")],
         anchors=[anchor("way_in", "stand", ["xs", "dk", "zs + zd - 0.6"], 180), anchor("operator", "hand", ["w / 2 - 1.5", "dk + 1", "zs + 2.7"], 180)],
         facts=[fact("cars", "Carrinhos", "Cars", "nc"), fact("seats", "Lugares", "Seats", "2 * nc"), fact("line", "Comprimento do percurso", "Length of the ride", "whole", "m")])
 

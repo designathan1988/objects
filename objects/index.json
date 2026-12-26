@@ -273,12 +273,12 @@
   {
    "id": "city.events",
    "name": "Eventos",
-   "total": 15
+   "total": 14
   },
   {
    "id": "city.rides",
    "name": "Parque de diversões",
-   "total": 24
+   "total": 25
   },
   {
    "id": "nature.trees",
@@ -10957,17 +10957,6 @@
    "picture": "objects/pictures/bumper_car_rink.png"
   },
   {
-   "id": "carousel",
-   "name": {
-    "pt": "Carrossel",
-    "en": "Carousel"
-   },
-   "group": "city.events",
-   "place": "ground",
-   "path": "objects/objects/city/carousel.json",
-   "picture": "objects/pictures/carousel.png"
-  },
-  {
    "id": "christmas_tree",
    "name": {
     "pt": "Árvore de Natal",
@@ -11087,6 +11076,17 @@
    "place": "ground",
    "path": "objects/objects/city/ticket_stand.json",
    "picture": "objects/pictures/ticket_stand.png"
+  },
+  {
+   "id": "carousel",
+   "name": {
+    "pt": "Carrossel",
+    "en": "Carousel"
+   },
+   "group": "city.rides",
+   "place": "ground",
+   "path": "objects/objects/city/carousel.json",
+   "picture": "objects/pictures/carousel.png"
   },
   {
    "id": "chair_swing",

@@ -1,4 +1,4 @@
-"""city.events, what gathers a crowd: stage, tents, circus, wheel, carousel, bumper cars, tickets. Usage: python tools/families/events.py"""
+"""city.events, what gathers a crowd: stage, tents, circus, wheel, bumper cars, tickets. Usage: python tools/families/events.py"""
 import math
 
 from lib import *
@@ -201,49 +201,6 @@ ferris = recipe("ferris_wheel", "Ferris wheel", M + "amusement park Ferris wheel
     lights=[dict(moves="wheel", at=[f"rg * 0.6 * cos(i * 90 + 45)", "yh + rg * 0.6 * sin(i * 90 + 45)", "zs + 1.2"], count=4, lumens=2500, kelvin=2700, when="lit"), dict(at=[0, "low + 2.4", "zl"], lumens=1800, kelvin=3500)], anchors=[anchor("board", "stand", [0, "low - 0.04", "zl - 1"], 180), anchor("operator", "hand", ["-foot_ * 0.55 - 0.6", 1.2, "zl + 0.4"], 180)],
     facts=[fact("cabins", "Cabines", "Cabins", "ng"), fact("seats", "Lugares", "Seats", "4 * ng"), fact("height", "Altura", "Height", "yh + rg + 0.35", "m")])
 
-# ------------------------------------------------------------------ carousel
-AH = "((k_ + 0.5 * (r_ % 2)) * 360 / nh)"  # the angle of a horse, from +x towards -z
-HORSE = lambda n: dict(hs=f"floor(i / {n})", q_=f"i % {n}", r_="floor(hs / nh)", k_="hs % nh", an=AH, rr="ro_ - 0.62 - 1.0 * r_", up_="rand(hs * 3 + 1)", hy="fl + 0.88 + amp * (1 - abs(2 * up_ - 1))")
-HERE = ["rr * cos(an)", "hy", "-rr * sin(an)"]
-MANES = ["cloth_cream", "ebonised", "walnut_warm", "sign_gold"]
-SADDLES = ["safety_red", "lacquer_blue", "safety_green", "signal_orange", "lacquer_terracotta"]
-ROUND_BOARD = lambda f: f"{f} * 360 / nb_"
-
-
-def horse(make, *size, m, n=1, lv=MID, tilt=None, **k):
-    """A piece of every horse, drawn about its saddle with its nose towards +x."""
-    return make(*size, HERE, m, lv, let=HORSE(n), count=f"horses * {n}", turn=[0, "an + 90", 0] if tilt is None else tilt, moves="horse", **k)
-
-
-carousel = recipe("carousel", "Carousel", M + "carousel 6 to 14 m in diameter with 2 or 3 rows of horses that rise 25 to 30 cm, one turn in 12 to 18 s, saddle at 90 cm above the floor, floor at 25 to 40 cm above the ground", ["w", "h", "w"],
-    [W(8.4, 6, 14, "Diâmetro", "Diameter") | {"handle": dict(axis="r", still="middle")}, H(6, 4.8, 9), count("per", "Cavalos por fileira (0 = automático)", "Horses in a row (0 = automatic)", 0, 0, 11), TARP("cloth", "Lona", "Canvas", "tarp_red"), TARP("second", "Listras", "Stripes", "tarp_yellow"), PAINT("board", "Testeira e centro", "Rounding boards and drum", "lacquer_white"), PAINT("trim", "Molduras", "Mouldings", "sign_gold"), stuff("wood", "Piso", "Deck", "oak_natural", "wood"), switch("bulbs", "Lâmpadas", "Lamps", True)],
-    [# the ground ring and the step, then the deck that turns
-     cyl("ro_ - 0.3", 0.12, [0, 0, 0], "concrete_fair", MID), lathe([["ro_ + 0.36", 0], ["ro_ + 0.36", "fl * 0.5"], ["ro_ + 0.04", "fl * 0.5"]], [0, 0, 0], "wood", MID),
-     lathe([["1.0", "fl - 0.05"], ["ro_", "fl - 0.05"], ["ro_", "fl"], ["1.0", "fl"], ["1.0", "fl - 0.05"]], [0, 0, 0], "wood", NEAR, count="nb_", sweep="360 / nb_ - 0.12", turn=[0, ROUND_BOARD("i"), 0], moves="deck"), cyl("ro_", 0.05, [0, "fl - 0.05", 0], "wood", FROM_MID, moves="deck"), lathe([["ro_ + 0.012", "fl - 0.22"], ["ro_ + 0.012", "fl + 0.006"], ["ro_ - 0.03", "fl + 0.006"]], [0, 0, 0], "board", NEAR, moves="deck"), cyl("ro_ + 0.01", 0.17, [0, "fl - 0.22", 0], "board", FROM_MID, moves="deck"),
-     # the drum in the middle: panels with mirrors in gilt frames
-     *[prism(f"{tall}", [[f"{r_} * {cs(a + 22.5)}", f"{r_} * {sn(a + 22.5)}"] for a in range(0, 360, 45)], [0, y, 0], m, lv, turn=[-90, 0, 0], moves="deck") for r_, tall, y, m, lv in ((0.98, "yc - fl", "(yc + fl) / 2", "board", ALL), (1.05, 0.16, "fl + 0.08", "trim", MID), (1.05, 0.14, "fl + 1.02", "trim", MID), (1.05, 0.14, "yc - 0.5", "trim", MID))],
-     box(0.56, "max(0.1, yc - fl - 1.85)", 0.012, ["0.911 * sin(i * 45)", "fl + 1.2", "0.911 * cos(i * 45)"], "mirror_clean", MID, count=8, turn=[0, "i * 45", 0], moves="deck"), box(0.5, 0.62, 0.012, ["0.911 * sin(i * 45)", "fl + 0.24", "0.911 * cos(i * 45)"], SADDLES, MID, count=8, pick="i", turn=[0, "i * 45", 0], moves="deck"),
-     # the canopy: striped canvas, a crown, the rounding boards with their scallops
-     *[lathe(points, [0, 0, 0], ["cloth", "second"], lv, count=f"nb_ * {many}", pick="i % 2", sweep=f"360 / {many} / nb_", turn=[0, f"i * 360 / {many} / nb_", 0], moves="deck") for points, lv, many in (([["ro_ + 0.1", "yc"], ["ro_ * 0.55", "yc + (yt - yc) * 0.42"], ["ro_ * 0.2", "yc + (yt - yc) * 0.82"], [0.25, "yt"], [0.25, "yt - 0.03"], ["ro_ * 0.2", "yc + (yt - yc) * 0.82 - 0.03"], ["ro_ * 0.55", "yc + (yt - yc) * 0.42 - 0.03"], ["ro_ + 0.08", "yc - 0.03"]], NEAR, 2), ([["ro_ + 0.1", "yc"], ["ro_ * 0.5", "yc + (yt - yc) * 0.48"], [0.25, "yt"]], [1, 1], 2), ([["ro_ + 0.1", "yc"], ["ro_ * 0.5", "yc + (yt - yc) * 0.48"], [0.25, "yt"]], FAR, 1))],
-     lathe([[0.36, "yt - 0.05"], [0.36, "yt + 0.05"], [0.2, "yt + 0.12"], [0.27, "yt + 0.3"], [0.05, "yt + 0.44"], [0, "yt + 0.5"]], [0, 0, 0], "trim", NEAR, moves="deck"), box(0.5, 0.42, 0.5, [0, "yt - 0.04", 0], "trim", FROM_MID, moves="deck", taper=0.5, turn=[180, 0, 0]), cyl(0.014, "h - yt - 0.46", [0, "yt + 0.46", 0], "trim", MID, moves="deck"), prism(0.008, [[0.012, -0.3], [0.6, -0.16], [0.012, -0.02]], [0, "h - 0.02", 0], "cloth", ALL, moves="deck"),
-     prism(0.05, [*[[f"wb_ * {0.5 * math.cos(math.radians(a)):.4f}", f"-0.2 + 0.2 * {math.sin(math.radians(a)):.4f}"] for a in range(180, 361, 30)], ["wb_ * 0.5", 0.3], ["wb_ * 0.3", 0.44], [0, 0.5], ["-wb_ * 0.3", 0.44], ["-wb_ * 0.5", 0.3]], ["(ro_ + 0.09) * sin((i + 0.5) * 360 / nb_)", "yc - 0.02", "(ro_ + 0.09) * cos((i + 0.5) * 360 / nb_)"], "board", NEAR, count="nb_", turn=[0, ROUND_BOARD("(i + 0.5)"), 0], moves="deck"), lathe([["ro_ + 0.1", "yc - 0.3"], ["ro_ + 0.1", "yc + 0.42"]], [0, 0, 0], "board", FROM_MID, moves="deck"),
-     prism(0.02, [["-wb_ * 0.34", -0.14], [0, -0.26], ["wb_ * 0.34", -0.14], ["wb_ * 0.34", 0.2], [0, 0.32], ["-wb_ * 0.34", 0.2]], ["(ro_ + 0.118) * sin((i + 0.5) * 360 / nb_)", "yc - 0.02", "(ro_ + 0.118) * cos((i + 0.5) * 360 / nb_)"], SADDLES, NEAR, count="nb_", pick="i", turn=[0, ROUND_BOARD("(i + 0.5)"), 0], moves="deck"), box(0.09, 0.62, 0.09, ["(ro_ + 0.105) * sin(i * 360 / nb_)", "yc - 0.25", "(ro_ + 0.105) * cos(i * 360 / nb_)"], "trim", MID, count="nb_", turn=[0, ROUND_BOARD("i"), 0], moves="deck"),
-     bar(0.03, [[0.9, "yc - 0.02", 0], ["ro_ + 0.02", "yc - 0.12", 0]], [0, 0, 0], "trim", MID, count="nb_", turn=[0, ROUND_BOARD("i"), 0], moves="deck"),
-     on("bulbs", [box(0.055, 0.055, 0.05, ["(ro_ + 0.17) * sin(i * 360 / nb_)", "yc - 0.12", "(ro_ + 0.17) * cos(i * 360 / nb_)"], "bulb_warm", MID, count="nb_", turn=[0, ROUND_BOARD("i"), 0], moves="deck"), box(0.05, 0.05, 0.05, ["(0.35 + (ro_ - 0.35) * (0.36 + 0.34 * (i % 2))) * sin(floor(i / 2) * 360 / nb_)", "yc - 0.13", "(0.35 + (ro_ - 0.35) * (0.36 + 0.34 * (i % 2))) * cos(floor(i / 2) * 360 / nb_)"], "bulb_warm", NEAR, count="2 * nb_", moves="deck"), box(0.05, 0.05, 0.05, ["0.96 * sin(i * 45 + 22.5) * 1.03", "fl + 1.25", "0.96 * cos(i * 45 + 22.5) * 1.03"], "bulb_warm", NEAR, count=8, moves="deck")]),
-     # the brass poles, fast to deck and canopy
-     box(0.044, "yc - fl - 0.1", 0.044, ["rr * cos(an)", "fl", "-rr * sin(an)"], "brass", NEAR, let=HORSE(1), count="horses", moves="deck", round=0.006, hide="top bottom"), box(0.04, "yc - fl - 0.1", 0.04, ["rr * cos(an)", "fl", "-rr * sin(an)"], "brass", [1, 1], let=HORSE(1), count="horses", moves="deck", hide="top bottom"),
-     # the horses: a carved body, neck and head, four legs at a gallop, mane, tail and saddle
-     horse(prism, 0.27, [[-0.48, -0.08], [-0.43, -0.22], [-0.32, -0.26], [-0.1, -0.21], [0.14, -0.26], [0.33, -0.25], [0.44, -0.12], [0.43, 0.0], [0.3, 0.05], [0.02, 0.0], [-0.3, 0.05], [-0.42, 0.03]], m="ivory", round=0.06, lv=NEAR), horse(prism, 0.15, [[0.2, -0.04], [0.42, -0.12], [0.5, 0.08], [0.57, 0.18], [0.68, 0.14], [0.79, 0.06], [0.85, 0.1], [0.84, 0.18], [0.74, 0.32], [0.62, 0.42], [0.57, 0.5], [0.52, 0.41], [0.38, 0.31], [0.28, 0.12]], m="ivory", round=0.035, lv=NEAR),
-     horse(prism, 0.055, [[0.19, 0.03], [0.29, 0.13], [0.42, 0.34], [0.55, 0.41], [0.52, 0.5], [0.38, 0.44], [0.22, 0.26], [0.1, 0.09]], m=MANES, pick="hs"), horse(prism, 0.05, [[-0.44, -0.02], [-0.42, 0.04], [-0.6, 0.06], [-0.71, -0.04], [-0.78, -0.42], [-0.67, -0.3], [-0.6, -0.08]], m=MANES, pick="hs"),
-     *[horse(bar, 0.032, path, m="ivory", n=1, lv=lv) for path, lv in (([[0.33, -0.18, 0.08], [0.58, -0.27, 0.08], [0.5, -0.52, 0.08]], NEAR), ([[0.3, -0.18, -0.08], [0.47, -0.37, -0.08], [0.4, -0.62, -0.08]], NEAR), ([[-0.36, -0.14, 0.08], [-0.47, -0.4, 0.08], [-0.69, -0.55, 0.08]], NEAR), ([[-0.33, -0.14, -0.08], [-0.35, -0.42, -0.08], [-0.52, -0.64, -0.08]], NEAR))],
-     horse(prism, 0.04, [[0.28, -0.22], [0.46, -0.33], [0.41, -0.55], [0.47, -0.56], [0.55, -0.3], [0.3, -0.18]], m="ivory", lv=[1, 1]), horse(prism, 0.04, [[-0.3, -0.14], [-0.38, -0.14], [-0.56, -0.46], [-0.66, -0.58], [-0.6, -0.6], [-0.48, -0.46]], m="ivory", lv=[1, 1]),
-     horse(prism, 0.31, [[-0.17, -0.12], [0.12, -0.12], [0.16, 0.11], [0.08, 0.075], [-0.1, 0.075], [-0.2, 0.14]], m=SADDLES, pick="hs + r_"), horse(prism, 0.165, [[0.6, 0.22], [0.64, 0.21], [0.7, 0.34], [0.66, 0.36]], m=SADDLES, pick="hs + r_", lv=NEAR),
-     horse(prism, 0.24, [[-0.46, -0.24], [0.42, -0.24], [0.62, 0.1], [0.84, 0.12], [0.6, 0.46], [0.25, 0.05], [-0.46, 0.05]], m="ivory", lv=FROM_MID), horse(bar, 0.012, [[0, -0.3, -0.26], [0, -0.3, 0.26]], m="brass", lv=NEAR)],
-    dict(ro_="w / 2 - 0.4", fl="0.34", yt="h - 1.05", yc="yt - clamp(w * 0.13, 0.9, 1.7)", amp="0.28", rows_="ro_ > 5 ? 3 : 2", nh="per > 3 ? min(per, min(floor(2 * 3.1416 * (ro_ - 1.6 ) / 1.3), floor(20 / rows_))) : clamp(round(2 * 3.1416 * (ro_ - 1.2) / 2.3), 5, floor(20 / rows_))", horses="rows_ * nh", nb_="clamp(2 * round(ro_ * 1.5), 8, 18)", wb_="2 * (ro_ + 0.09) * tan(180 / nb_)"),
-    over=0.12, clear=dict(front=1.5, back=1.5, left=1.5, right=1.5), moving=[dict(id="deck", name=two("Girar", "Turn"), kind="hinge", axis=[0, 1, 0], at=[0, 0, 0], open=360, seconds=15, loop=True), dict(id="horse", **{"with": "deck"}, name=two("Cavalos subindo e descendo", "Horses rising and falling"), kind="track", axis=[1, 0, 0], each="horses", at=[0, 0, 0], path=[[0, y, 0] for y in (0, "amp", 0, "amp", 0)], start="2 * amp * rand(i * 3 + 1)", span=0.02, open="2 * amp", level=True, seconds=2.6, loop=True, on="deck")],
-    lights=[dict(moves="deck", at=["ro_ * 0.6 * sin(i * 120)", "yc - 0.35", "ro_ * 0.6 * cos(i * 120)"], count=3, lumens=2600, kelvin=2700, when="bulbs")], anchors=[anchor("ride", "sit", ["(ro_ - 0.62) * cos(i * 360 / nh)", "fl + 0.95", "-(ro_ - 0.62) * sin(i * 360 / nh)"], "i * 360 / nh + 180", count="nh"), anchor("way_in", "stand", [0, "fl", "ro_ - 0.2"], 180)],
-    facts=[fact("horses", "Cavalos", "Horses", "horses"), fact("rows", "Fileiras", "Rows", "rows_")])
-
 # ------------------------------------------------------------------ bumper cars
 ARC = 8  # pieces of each round end of the lane
 round_end = lambda s, k: [f"{s} * (lx / 2 + rc_ * {sn(k * 180 / ARC)})", 0.5, f"{s} * rc_ * {cs(k * 180 / ARC)}"]
@@ -305,4 +262,4 @@ ticket = recipe("ticket_stand", "Ticket stand", M + "ticket window of 1.20 to 1.
     lights=[dict(at=[0, "yr - 0.1", "zb"], lumens=900, kelvin=3500), dict(at=[0, "yr + 0.5", "zf + 0.4"], lumens=600, kelvin=2700, when="bulbs")], anchors=[anchor("seller", "sit", [wx_("i"), 0.73, "zb - 0.05"], 0, count="wins"), anchor("buyer", "stand", [wx_("i"), 0, "zf + 0.45"], 180, count="wins")], facts=[fact("windows", "Guichês", "Windows", "wins")])
 
 if __name__ == "__main__":
-    save(*map(lean, (stage, tent, circus, ferris, carousel, bumper, ticket)))
+    save(*map(lean, (stage, tent, circus, ferris, bumper, ticket)))

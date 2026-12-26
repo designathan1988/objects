@@ -3,32 +3,33 @@
   "giant_pendulum": [
    [
     {
-     "h": 14,
+     "h": 15,
      "seats": 24
     },
-    "14 m, 24 lugares"
+    "15 m, 24 seats"
    ],
    [
     {
-     "h": 16,
-     "seats": 36,
+     "h": 18,
+     "seats": 32,
      "metal": "enamel_red",
      "arm": "enamel_cream",
      "arm_low": "enamel_cream",
      "low": "enamel_red"
     },
-    "16 m, vermelha"
-   ],
-   [
-    {},
-    "20 m, 40 lugares, como vem"
+    "18 m, red"
    ],
    [
     {
-     "sign": false,
-     "h": 22
+     "h": 20.5,
+     "seats": 36,
+     "sign": false
     },
-    "22 m, sem letreiro"
+    "20.5 m, without its sign"
+   ],
+   [
+    {},
+    "23 m, 40 seats, as it comes"
    ],
    [
     {
@@ -37,14 +38,14 @@
      "metal": "enamel_purple",
      "star": "enamel_turquoise"
     },
-    "25 m, roxa"
+    "25 m, purple"
    ],
    [
     {
      "h": 28,
      "seats": 48
     },
-    "28 m, 48 lugares"
+    "28 m, 48 seats"
    ]
   ]
  }

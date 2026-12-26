@@ -969,7 +969,7 @@ event_stage;Palco de evento;city.events;3;ground;width, length, height, modules,
 tent;Tenda;city.events;3;ground;width, length, height, modules, colours;;;;;
 circus_tent;Lona de circo;city.events;3;ground;width, length, height, modules, colours;;;;;
 ferris_wheel;Roda-gigante;city.events;3;ground;width, length, height, modules, colours;;;;;
-carousel;Carrossel;city.events;3;ground;width, length, height, modules, colours;;;;;
+carousel;Carrossel;city.rides;3;ground;width, length, height, modules, colours;;;;;
 roller_coaster_track;Montanha-russa;city.rides;3;ground;width, length, height, modules, colours;;;;;
 bumper_car_rink;Pista de bate-bate;city.events;3;ground;width, length, height, modules, colours;;;;;
 ticket_stand;Barraca de ingressos;city.events;3;ground;width, length, height, modules, colours;;;;;

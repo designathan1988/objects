@@ -3,48 +3,47 @@
   "twister_ride": [
    [
     {
-     "w": 17.8,
-     "arms": 3
+     "w": 18.5
     },
-    "18 m, three arms"
+    "18.5 m, short arms"
    ],
    [
     {
-     "w": 18.5,
+     "w": 20,
+     "arms": 4,
      "pa": "enamel_blue",
      "low": "enamel_red",
      "seat": "enamel_red",
      "seat_b": "enamel_yellow"
     },
-    "18.5 m, blue and red"
+    "20 m, four arms, blue and red"
    ],
    [
     {},
-    "20 m, four arms, as it comes"
+    "21 m, three arms, as it comes"
    ],
    [
     {
-     "w": 21,
+     "w": 22.6,
      "arms": 5,
      "lit": false
     },
-    "21 m, five arms, without bulbs"
+    "22.6 m, five arms, without bulbs"
    ],
    [
     {
-     "w": 23,
-     "arms": 4,
+     "w": 24,
      "seat": "enamel_turquoise",
      "seat_b": "enamel_pink"
     },
-    "23 m, long arms"
+    "24 m, long arms"
    ],
    [
     {
-     "w": 25,
+     "w": 26,
      "arms": 6
     },
-    "25 m, six arms"
+    "26 m, six arms"
    ]
   ]
  }

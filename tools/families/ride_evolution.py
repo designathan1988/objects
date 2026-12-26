@@ -149,7 +149,8 @@ FACE = 0.42  # half its depth
 upper, lower = "(0.62 - 0.3 * ({0}) / (up - 1))", "(0.64 - 0.16 * ({0}) / (dw - 0.75))"  # half its width so far above and below the axle
 zigzag = lambda w, y0, y1, teeth_=3: [[f"0 - {w(y0)}", f"0 - ({y0})"], *[[f"{w(y0)} * {round(-1 + 2 * (q + 1) / (2 * teeth_), 4)}", f"0 - ({y0}) - {0.45 if q % 2 == 0 else 0}"] for q in range(2 * teeth_ - 1)], [w(y0), f"0 - ({y0})"], [w(y1), f"0 - ({y1})"], [f"0 - {w(y1)}", f"0 - ({y1})"]][::-1]
 low = lambda y: lower.format(y)
-slant = lambda w, tall: [[f"0 - {w}", f"0 - {w}"], [w, w], [w, f"{w} + {tall}"], [f"0 - {w}", f"{tall} - {w}"]]
+slant = lambda w, tall: [[f"0 - {w}", f"0.06 - {w}"], [w, f"{w} + 0.06"], [w, f"{w} + {tall + 0.06}"], [f"0 - {w}", f"{tall + 0.06} - {w}"]]
+between = lambda y: f"(floor(({y}) / 0.12) * 0.12 + 0.06)"  # the next line between two rows of bulbs
 B = FACE + 0.05
 arm_ = [
     boom(board(2 * FACE, [[-0.64, 0], [0.64, 0], [0.32, "up - 1"], [-0.32, "up - 1"]], 0, 0, 0, "pa", ALL, round=0.014), board(2 * FACE, [[f"0 - {low('dw - 0.75')}", "0.75 - dw"], [low("dw - 0.75"), "0.75 - dw"], [0.64, 0.02], [-0.64, 0.02]], 0, 0, 0, "pb", ALL, round=0.014), drum(0.86, 1.3, 0, 0, 0, "pa", ALL, round=0.03), drum(0.72, 0.16, 0, 0, 0.74, "metal", MID), drum(0.72, 0.16, 0, 0, -0.74, "metal", MID),
@@ -160,9 +161,9 @@ arm_ = [
          [[rod(0.02, [[g * 0.5, "0 - dw * 0.62", 0], [g * 0.85, "0.1 - dw * 0.62", 0]], [0, 0, 0], "graphite", NEAR), box(0.2, 0.22, 0.32, [g * 0.92, "0.02 - dw * 0.62", 0], "graphite", NEAR, round=0.012), box(0.16, 0.012, 0.28, [g * 0.92, "0.012 - dw * 0.62", 0], "lamp_cool", NEAR)] for g in (1, -1)], both=False),
     boom(prism(0.03, zigzag(low, "(dw * 0.66)", "dw - 0.76"), [0, 0, FACE + 0.006], "metal", MID),
          # boards of bulbs on both faces: red with slanting bands above, yellow below, white at the end
-         board(0.04, [[-0.56, 1.0], [0.56, 1.0], [0.3, "up - 1.65"], [-0.3, "up - 1.65"]], 0, 0, FACE + 0.02, "pa", ALL), prism(0.014, [[-0.42, 1.08], [0.42, 1.08], [0.3, "up * 0.5"], [-0.3, "up * 0.5"]], [0, 0, B], "bulbs_red", ALL, fit=True, when="lit"), prism(0.014, [[-0.3, "up * 0.5 + 0.12"], [0.3, "up * 0.5 + 0.12"], [0.18, "up - 1.7"], [-0.18, "up - 1.7"]], [0, 0, B], "bulbs_red", ALL, fit=True, when="lit"),
-         prism(0.012, slant("w_", 0.36), [0, "1.68 + 0.96 * k", B + 0.008], "bulbs_warm", MID, let=dict(w_="1.68 + 0.96 * k < up * 0.5 ? 0.3 : 0.18"), count="floor((up - 3.7) / 0.96) + 1", fit=True, when="1.68 + 0.96 * k > up * 0.5 + 0.35 || 1.68 + 0.96 * k < up * 0.5 - 0.7 ? lit : 0"),
-         board(0.04, [[f"0.04 - {low('dw - 1.1')}", "1.1 - dw"], [f"{low('dw - 1.1')} - 0.04", "1.1 - dw"], [0.56, -1.0], [-0.56, -1.0]], 0, 0, FACE + 0.02, "pb", ALL), prism(0.014, [[-0.42, "0 - dw * 0.62"], [0.42, "0 - dw * 0.62"], [0.42, -1.08], [-0.42, -1.08]], [0, 0, B], "bulbs_warm", ALL, fit=True, when="lit"), prism(0.014, [[-0.42, "1.16 - dw"], [0.42, "1.16 - dw"], [0.42, "0 - dw * 0.62"], [0.21, "0.4 - dw * 0.62"], [0, "0 - dw * 0.62"], [-0.21, "0.4 - dw * 0.62"], [-0.42, "0 - dw * 0.62"]], [0, 0, B + 0.004], "bulbs_white", ALL, fit=True, when="lit"))]
+         board(0.04, [[-0.56, 1.0], [0.56, 1.0], [0.36, "up - 1.65"], [-0.36, "up - 1.65"]], 0, 0, FACE + 0.02, "pa", ALL), prism(0.014, [[-0.42, 1.02], [0.42, 1.02], [0.42, between("up * 0.48")], [-0.42, between("up * 0.48")]], [0, 0, B], "bulbs_red", ALL, fit=True, when="lit"), prism(0.014, [[-0.3, between("up * 0.48 + 0.24")], [0.3, between("up * 0.48 + 0.24")], [0.3, between("up - 1.9")], [-0.3, between("up - 1.9")]], [0, 0, B], "bulbs_red", ALL, fit=True, when="lit"),
+         prism(0.012, slant("w_", 0.36), [0, "1.68 + 0.96 * k", B + 0.008], "bulbs_warm", MID, let=dict(w_="1.68 + 0.96 * k < up * 0.5 ? 0.42 : 0.3"), count="floor((up - 3.7) / 0.96) + 1", fit=True, when="1.68 + 0.96 * k > up * 0.5 + 0.35 || 1.68 + 0.96 * k < up * 0.5 - 0.7 ? lit : 0"),
+         board(0.04, [[f"0.04 - {low('dw - 1.1')}", "1.1 - dw"], [f"{low('dw - 1.1')} - 0.04", "1.1 - dw"], [0.56, -1.0], [-0.56, -1.0]], 0, 0, FACE + 0.02, "pb", ALL), prism(0.014, [[-0.42, between("0 - dw * 0.62")], [0.42, between("0 - dw * 0.62")], [0.42, -1.02], [-0.42, -1.02]], [0, 0, B], "bulbs_warm", ALL, fit=True, when="lit"), prism(0.014, [[-0.42, between("1.3 - dw")], [0.42, between("1.3 - dw")], [0.42, between("0 - dw * 0.62")], [-0.42, between("0 - dw * 0.62")]], [0, 0, B], "bulbs_white", ALL, fit=True, when="lit"))]
 
 # ------------------------------------------------------------------ the sign: two boards of three straights with struts between them
 TILT, MID_, END_, TALL = 9.0, 1.05, 2.42, 1.62  # an end piece leans by so much; half the middle piece, an end piece, how high they are
@@ -177,15 +178,15 @@ def bent(grow):
 
 
 u_ = 0.12  # a bulb: the letters stand on its grid, eight high
-g8 = lambda *pts: [[round(x * u_, 3), round((y - 4) * u_, 3)] for x, y in pts]
+g8 = lambda *pts: [[round((x + 0.5) * u_, 3), round((y - 3.5) * u_, 3)] for x, y in pts]  # its edges run between the bulbs, which stand at whole multiples of 12 cm
 GLYPH = {  # outline and holes, in bulbs from the left foot; how wide
-    "E": (4, g8((0, 0), (4, 0), (4, 2), (2, 2), (2, 3), (3.5, 3), (3.5, 5), (2, 5), (2, 6), (4, 6), (4, 8), (0, 8)), None), "V": (5, g8((1.6, 0), (3.4, 0), (5, 8), (3.2, 8), (2.5, 3.6), (1.8, 8), (0, 8)), None), "O": (5, g8((0, 0), (5, 0), (5, 8), (0, 8)), g8((2, 2), (3, 2), (3, 6), (2, 6))), "L": (4, g8((0, 0), (4, 0), (4, 2), (2, 2), (2, 8), (0, 8)), None),
-    "U": (5, g8((0, 0), (5, 0), (5, 8), (3, 8), (3, 2), (2, 2), (2, 8), (0, 8)), None), "T": (5, g8((1.5, 0), (3.5, 0), (3.5, 6), (5, 6), (5, 8), (0, 8), (0, 6), (1.5, 6)), None), "I": (2, g8((0, 0), (2, 0), (2, 8), (0, 8)), None), "N": (6, g8((0, 0), (1.8, 0), (1.8, 4.6), (4, 0), (6, 0), (6, 8), (4.2, 8), (4.2, 3.4), (2, 8), (0, 8)), None)}
+    "E": (4, g8((0, 0), (4, 0), (4, 2), (2, 2), (2, 3), (3, 3), (3, 5), (2, 5), (2, 6), (4, 6), (4, 8), (0, 8)), None), "V": (5, g8((1.6, 0), (3.4, 0), (5, 8), (3.2, 8), (2.5, 3.6), (1.8, 8), (0, 8)), None), "O": (5, g8((0, 0), (5, 0), (5, 8), (0, 8)), g8((2, 2), (3, 2), (3, 6), (2, 6))), "L": (4, g8((0, 0), (4, 0), (4, 2), (2, 2), (2, 8), (0, 8)), None),
+    "U": (5, g8((0, 0), (5, 0), (5, 8), (3, 8), (3, 2), (2, 2), (2, 8), (0, 8)), None), "T": (6, g8((2, 0), (4, 0), (4, 6), (6, 6), (6, 8), (0, 8), (0, 6), (2, 6)), None), "I": (2, g8((0, 0), (2, 0), (2, 8), (0, 8)), None), "N": (6, g8((0, 0), (2, 0), (2, 4), (4, 0), (6, 0), (6, 8), (4, 8), (4, 4), (2, 8), (0, 8)), None)}
 
 
 BARS = {  # the same letters in plain bars for the far view: middle, width, height, lean
     "E": [(1, 4, 2, 8, 0), (3, 7, 2, 2, 0), (2.8, 4, 1.6, 2, 0), (3, 1, 2, 2, 0)], "V": [(1.3, 4, 1.7, 8, 12), (3.7, 4, 1.7, 8, -12)], "O": [(1, 4, 2, 8, 0), (4, 4, 2, 8, 0), (2.5, 7, 1.2, 2, 0), (2.5, 1, 1.2, 2, 0)], "L": [(1, 4, 2, 8, 0), (3, 1, 2, 2, 0)],
-    "U": [(1, 4, 2, 8, 0), (4, 4, 2, 8, 0), (2.5, 1, 1.2, 2, 0)], "T": [(2.5, 3, 2, 6, 0), (2.5, 7, 5, 2, 0)], "I": [(1, 4, 2, 8, 0)], "N": [(0.9, 4, 1.8, 8, 0), (5.1, 4, 1.8, 8, 0), (3, 4, 1.8, 7, 27)]}
+    "U": [(1, 4, 2, 8, 0), (4, 4, 2, 8, 0), (2.5, 1, 1.2, 2, 0)], "T": [(3, 3, 2, 6, 0), (3, 7, 6, 2, 0)], "I": [(1, 4, 2, 8, 0)], "N": [(0.9, 4, 1.8, 8, 0), (5.1, 4, 1.8, 8, 0), (3, 4, 1.8, 7, 27)]}
 
 
 def word(text, s):
@@ -194,7 +195,7 @@ def word(text, s):
     x = (0 if s == 0 else -0.06 * s) - (sum(GLYPH[c][0] for c in text) * u_ + gap * (len(text) - 1)) / 2
     for c in text:
         wide, line, hole = GLYPH[c]
-        u, v = x, -TALL / 2
+        u, v = x - 0.06, -TALL / 2 - 0.06
         px, py = (u, v) if s == 0 else (round(s * (MID_ + (s * u + END_ / 2) * ct + v * st), 4), round(v * ct - (s * u + END_ / 2) * st, 4))
         for a, b, long, tall, lean in BARS[c]:
             du, dv, turn = a * u_, (b - 4) * u_, -s * TILT

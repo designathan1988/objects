@@ -9,12 +9,14 @@
  ["bag_blue", "none", "#335f8f", null, 0.3, 0],
  ["compost_mat", "none", "#4a3626", "soil", 0.98, 0, "compost", ["Composto maduro", "Ripe compost"], {"vary": 0.25}],
  ["compost_fresh", "none", "#6d5532", "foliage", 0.98, 0, "compost", ["Composto novo", "Fresh compost"], {"vary": 0.25, "tile_m": 0.7}],
- ["bale_card", "none", "#a98a63", "bark", 0.95, 0, null, null, {"vary": 0.15, "tile_m": 0.8, "detail": 0.8}],
- ["bale_kraft", "none", "#c0a47c", "paper_edge", 0.95, 0, null, null, {"vary": 0.15, "tile_m": 0.4}],
- ["bale_paper", "none", "#c4c0b4", "paper_edge", 0.95, 0, null, null, {"vary": 0.2, "tile_m": 0.4}],
- ["bale_mix", "none", "#8d9aa0", "foliage", 0.6, 0, null, null, {"vary": 0.4, "tile_m": 0.8}],
- ["bale_pet", "none", "#8fb3a8", "foliage", 0.3, 0, null, null, {"vary": 0.3, "tile_m": 0.75}],
- ["bale_pet_pale", "none", "#b9cdc8", "foliage", 0.3, 0, null, null, {"vary": 0.3, "tile_m": 0.75}],
- ["bale_can_dark", "metal", "#93948f", "foliage", 0.4, 0.7, null, null, {"vary": 0.3, "tile_m": 0.6}],
- ["bale_can", "metal", "#c2c4c4", "foliage", 0.35, 0.8, null, null, {"vary": 0.3, "tile_m": 0.6}]
+ ["bale_card", "none", "#bcbcbc", "bale_cards", 0.95, 0, null, null, {"vary": 0.12, "tile_m": 1.0}],
+ ["bale_kraft", "none", "#a8a49c", "bale_cards", 0.95, 0, null, null, {"vary": 0.12, "tile_m": 1.0}],
+ ["bale_paper", "none", "#c8ccd0", "bale_cards", 0.95, 0, null, null, {"vary": 0.12, "tile_m": 1.0}],
+ ["bale_pet", "none", "#bcbcbc", "bale_bottles", 0.6, 0, null, null, {"vary": 0.12, "tile_m": 1.0}],
+ ["bale_pet_pale", "none", "#a9b4b6", "bale_bottles", 0.6, 0, null, null, {"vary": 0.12, "tile_m": 1.0}],
+ ["bale_can", "metal", "#c4c4c4", "bale_cans", 0.6, 1, null, null, {"vary": 0.12, "tile_m": 1.0}],
+ ["bale_can_dark", "metal", "#a6a6a4", "bale_cans", 0.7, 1, null, null, {"vary": 0.12, "tile_m": 1.0}],
+ ["bale_mix", "none", "#b4b4b2", "bale_films", 0.6, 0, null, null, {"vary": 0.12, "tile_m": 1.0}],
+ ["bale_film", "none", "#96999a", "bale_films", 0.6, 0, null, null, {"vary": 0.12, "tile_m": 1.0}],
+ ["laid_stone", "stone", "#bcbcbc", "laid_stone", 0.95, 0, null, null, {"vary": 0.12, "tile_m": 1.0}]
 ]}

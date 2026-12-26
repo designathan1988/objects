@@ -8,7 +8,7 @@
      "d": 32,
      "cars": 3
     },
-    "84 m, 17 m de altura, 3 carros"
+    "84 m, 17 m high, 3 cars"
    ],
    [
     {
@@ -16,11 +16,11 @@
      "rail": "enamel_red",
      "beam": "enamel_turquoise"
     },
-    "88 m, sem volta"
+    "88 m, without the loop"
    ],
    [
     {},
-    "88 m, como vem"
+    "88 m, as it comes"
    ],
    [
     {
@@ -29,7 +29,7 @@
      "beam": "enamel_red",
      "shell": "enamel_purple"
     },
-    "88 m, baixa, outras cores"
+    "88 m, low, other colours"
    ],
    [
     {
@@ -46,7 +46,7 @@
      "d": 40,
      "cars": 6
     },
-    "104 m, 6 carros"
+    "104 m, 6 cars"
    ]
   ]
  }
