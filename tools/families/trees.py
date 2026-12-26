@@ -32,7 +32,7 @@ def old_fig(t):
     plate = dict(aa="a0 + 360 * (i + 0.5 * rand(i + 420)) / 7", lr="min(0.8 * cr, r0 * (3.0 + 2.2 * rand(i + 421)) * (0.6 + 0.6 * age))", hb="min(0.8 * bo, r0 * (2.0 + 2.0 * rand(i + 422)))", sk="sin(aa)", ck="cos(aa)")
     stem = dict(aa="a0 + 25 + 360 * (i + 0.6 * rand(i + 430)) / 4", up_y="bo * (0.92 + 0.12 * rand(i + 431))")
     fall = {"m": "i", **t.limb, "tt": "0.42 + 0.3 * rand(i + 440)", "x9": t.on("tt")[0], "y9": t.on("tt")[1], "z9": t.on("tt")[2]}
-    return [sheet("0.05 + 0.12 * r0", [["r0 * sk", "hb", "r0 * ck"], ["r0 * sk", -0.05, "r0 * ck"], ["lr * sk", -0.05, "lr * ck"], ["lr * sk", 0.03, "lr * ck"]], [0, 0, 0], "bark", ALL, let=plate, count=7),
+    return [sheet("0.05 + 0.12 * r0", [["r0 * sk", "hb", "r0 * ck"], ["r0 * sk", -0.05, "r0 * ck"], ["lr * sk", -0.05, "lr * ck"], ["lr * sk", 0.03, "lr * ck"]], [0, 0, 0], "bark", MID, let=plate, count=7), prism("0.05 + 0.12 * r0", [["r0", -0.05], ["lr", -0.05], ["lr", 0.03], ["r0", "hb"]], [0, 0, 0], "bark", FAR, let=plate, count=7, turn=[0, "aa - 90", 0]),
             wood("1.12 * r0 * sin(aa)", "-0.05", "1.12 * r0 * cos(aa)", f"{t.tx('up_y')} + 0.52 * r0 * sin(aa + 30)", "up_y", f"{t.tz('up_y')} + 0.52 * r0 * cos(aa + 30)", "0.46 * r0", "0.34 * r0", "bark", MID, 4, stem),
             wood("x9", "y9", "z9", "x9 + 0.2 * (rand(i + 441) - 0.5)", "-0.05", "z9 + 0.2 * (rand(i + 442) - 0.5)", "0.10 * r0", "0.13 * r0", "bark", MID, "round(age * mm * 0.9)", fall, lap=0)]
 

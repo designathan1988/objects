@@ -60,7 +60,7 @@
   {"shape": "cyl", "size": [0.0372, 0.022, 0.0372], "at": ["-0.045 + 0.1 * i", "deck + 0.147", "d / 2 - 0.13 + 0.03 * i"], "count": "tw > 0.3 ? 2 : 1", "round": 0.005, "material": "food_cream", "levels": [0, 0]}
  ],
  "moving": [
-  {"id": "door", "name": {"pt": "Portas", "en": "Doors"}, "kind": "hinge", "axis": [0, 1, 0], "each": "nd", "at": ["i % 2 == 0 ? -w / 2 + dw * i : -w / 2 + dw * (i + 1)", 0, "d / 2 - 0.02"], "open": "i % 2 == 0 ? -100 : 100", "seconds": 0.8},
+  {"id": "door", "name": {"pt": "Portas", "en": "Doors"}, "kind": "hinge", "axis": [0, 1, 0], "each": "nd", "at": ["i % 2 == 0 ? -w / 2 + dw * i : -w / 2 + dw * (i + 1)", 0, "d / 2 - 0.02"], "open": "(nd > 2 ? 84 : 100) * (i % 2 == 0 ? -1 : 1)", "seconds": 0.8},
   {"id": "tap", "name": {"pt": "Torneiras", "en": "Taps"}, "kind": "hinge", "axis": [1, 0, 0], "each": "taps", "at": [0, "bar_y + 0.01", "tz + 0.1"], "open": 32, "seconds": 0.4}
  ],
  "anchors": [

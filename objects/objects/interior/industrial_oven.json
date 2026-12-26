@@ -35,7 +35,7 @@
   {"shape": "box", "size": ["(w) - 0.024", 0.024, "(d - 0.08) - 0.034"], "at": [0, "min(0.2, base_ * 0.3)", "-0.04"], "round": 0.003, "material": "metal", "levels": [0, 2]},
   {"shape": "box", "size": ["w - 0.12", 0.012, "d - 0.2"], "at": [0, "min(0.2, base_ * 0.3) + 0.14", -0.04], "count": "base_ > 0.6 ? 1 : 0", "material": "metal", "levels": [0, 2]},
   {"shape": "box", "size": ["w", "h - base_", 0.05], "at": [0, "base_", "-d / 2 + 0.025"], "material": "metal", "levels": [0, 2]},
-  {"shape": "box", "size": [0.05, "h - base_", "d - 0.12"], "at": ["-w / 2 + 0.025", "base_", "-0.01"], "hide": ["front", "back"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.05, "h - base_", "d - 0.12"], "at": ["-w / 2 + 0.025", "base_", "-0.01"], "material": "metal", "levels": [0, 2]},
   {"shape": "box", "size": ["cp", "h - base_", "d - 0.12"], "at": ["w / 2 - cp / 2", "base_", "-0.01"], "hide": ["back"], "material": "metal", "levels": [0, 2]},
   {"shape": "box", "size": ["w - cp - 0.05", "dt", "d - 0.12"], "at": ["cx", "i == 0 ? base_ : i == nd ? h - dt : base_ + dh * i - dt / 2", "-0.01"], "count": "nd + 1", "hide": ["left", "right", "back"], "material": "metal", "levels": [0, 2]},
   {"shape": "box", "size": ["w + 0.008", 0.024, "d - 0.05"], "at": [0, "h - 0.0235", "-0.02"], "round": 0.003, "material": "trim", "levels": [0, 2]},
