@@ -42,11 +42,11 @@ araucaria = tree("tree_araucaria", "Paraná pine", "Usual sizes: mature araucari
 flame = lambda t: f"cr * min(1, 1.84 * pow({t} + 0.03, 0.30 - 0.12 * age) * pow(1 - {t}, 0.98 - 0.3 * age) * (1 - 0.06 * age))"
 STEPS = (0.0, 0.06, 0.16, 0.30, 0.46, 0.62, 0.78, 0.90, 0.985)
 cypress = recipe("tree_cypress", "Cypress", "Usual sizes: Italian cypress 5 to 15 m high, a column 1 to 2 m wide, foliage almost from the ground up", ["w + 2 * abs(tan(lean)) * h", "h", "w"],
-                 [H(8, 1.2, 20), W(1.5, 0.4, 3.5), BOLE(0.3, 0.05, 1.5), AGE(0.4), DENSE(0.9), LEAN(0, 6), LEAF("crown_cypress"), BARK("bark_brown")],
+                 [H(8, 1.2, 20), W(1.5, 0.4, 3.5), BOLE(0.06, 0.02, 1.5), AGE(0.4), DENSE(0.9), LEAN(0, 6), LEAF("crown_cypress"), BARK("bark_brown")],
                  [wood("0", "-0.05", "0", "0.1 * off", "0.12 * h", "0", "r0 * 1.2", "r0 * 0.9", "bark", ALL),
-                  lathe([[0.001, "bo"]] + [[f"0.62 * ({flame(t)})", f"bo + tall * {t}"] for t in STEPS] + [[0.001, "bo + tall * 0.99"]], [0, 0, 0], "leaf", ALL, turn=[0, 0, "0 - lean"]),
-                  *[leaves("plume", "leaf", "s", f"s * {wide}", count, dict(t=f"pow(rand(i * 5 + {salt + 5}), 0.85) * 0.95", q=f"rand(i * 5 + {salt})", s=f"cs * {big} * (0.75 + 0.5 * rand(i * 5 + {salt + 1})) * (1 - 0.45 * t - 0.35 * pow(t, 8))", aa="a0 + i * 137.508", rr=f"({flame('t')}) * (0.56 + 0.34 * q)"),
-                           ["rr * sin(aa) + off * t", "min(bo + tall * t - 0.3 * s, h - 0.95 * s)", "rr * cos(aa)"], f"aa + 130 * (rand(i * 5 + {salt + 2}) - 0.5)", f"87 + 20 * (rand(i * 5 + {salt + 3}) - 0.5)", f"40 * (rand(i * 5 + {salt + 4}) - 0.5)", levels)
+                  lathe([[0.001, "bo + 0.02 * tall"]] + [[f"{0.74 if t < 0.7 else 0.55} * ({flame(t)})", f"bo + tall * {max(t, 0.03)}"] for t in STEPS[1:]] + [[0.001, "bo + tall * 0.99"]], [0, 0, 0], "leaf", ALL, turn=[0, 0, "0 - lean"]),
+                  *[leaves("plume", "leaf", "s", f"s * {wide}", count, dict(t=f"i < 26 ? 0.012 * rand(i) : 0.96 * pow((i - 26 + rand(i * 5 + {salt + 5})) / max(1, {count} - 26), 0.9)", q=f"rand(i * 5 + {salt})", s=f"cs * {big} * (0.75 + 0.5 * rand(i * 5 + {salt + 1})) * (1 - 0.45 * t - 0.35 * pow(t, 8))", aa="a0 + i * 137.508", rr=f"({flame('t')}) * (0.66 + 0.18 * q)"),
+                           ["rr * sin(aa) + off * t", "min(max(0.01, bo + tall * t - 0.12 * s), h - 0.95 * s)", "rr * cos(aa)"], f"aa + 110 * (rand(i * 5 + {salt + 2}) - 0.5)", f"86 + 10 * t + 9 * (rand(i * 5 + {salt + 3}) - 0.5)", f"16 * (rand(i * 5 + {salt + 4}) - 0.5)", levels)
                     for count, big, wide, levels, salt in (("round(dense * 330)", 1, 0.85, MID, 100), ("round(dense * 150)", 0.8, 0.8, NEAR, 900), ("round(dense * 110)", 1.6, 1.0, FAR, 1500))]],
                  dict(bo="min(bole, 0.3 * h)", cr="w / 2", tall="h - bo", r0="0.05 * w + 0.004 * h", off="tan(lean) * h", a0="360 * rand(3)", cs="min(min(0.32 * tall, 2.2 * cr), 0.10 + 0.42 * cr + 0.022 * tall)"), over="0.15 + 0.55 * cs", loose=True, below=0.06, facts=[TRUNK, SHADE])
 

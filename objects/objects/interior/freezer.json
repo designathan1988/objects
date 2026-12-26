@@ -73,8 +73,8 @@
  ],
  "moving": [
   {"id": "lid", "name": {"pt": "Tampa", "en": "Lid"}, "kind": "hinge", "axis": [1, 0, 0], "each": "lids", "at": [0, "h - 0.05", "-d / 2 + 0.012"], "open": -72, "seconds": 0.9, "when": "kind == 0"},
-  {"id": "door", "name": {"pt": "Porta", "en": "Door"}, "kind": "hinge", "axis": [0, 1, 0], "at": ["0 - ((0) ? 1 : -1) * ((w) / 2 - 0.003)", 0, "(((d / 2 - 0.068)) + (0.006)) + (0.056)"], "open": "-105 * ((0) ? 1 : -1)", "seconds": 2, "when": "kind == 1"},
-  {"id": "box", "name": {"pt": "Gaveta", "en": "Drawer"}, "kind": "track", "level": true, "axis": [0, 0, 1], "at": [0, 0, 0], "each": "bays", "path": [[0, 0, "i == 0 ? (d - 0.102) * 0.7 : 0.0005"], [0, 0, 0]], "start": "sqrt(pow(i == 0 ? (d - 0.102) * 0.7 : 0.0005, 2)) / 0.14", "span": 0.01, "open": "-sqrt(pow(i == 0 ? (d - 0.102) * 0.7 : 0.0005, 2)) / 0.14", "seconds": 1.0, "with": "door", "when": "kind == 1"}
+  {"id": "door", "name": {"pt": "Porta", "en": "Door"}, "kind": "hinge", "axis": [0, 1, 0], "at": ["0 - ((0) ? 1 : -1) * ((w) / 2 - 0.003)", 0, "(((d / 2 - 0.068)) + (0.006)) + (0.056)"], "open": "-116 * ((0) ? 1 : -1)", "seconds": 2.4, "when": "kind == 1"},
+  {"id": "box", "name": {"pt": "Gaveta", "en": "Drawer"}, "kind": "track", "level": true, "axis": [0, 0, 1], "at": [0, 0, 0], "each": "bays", "path": [[0, 0, "i == 0 ? (d - 0.102) * 0.7 : 0.0005"], [0, 0, 0]], "start": "sqrt(pow(i == 0 ? (d - 0.102) * 0.7 : 0.0005, 2)) / 0.07", "span": 0.01, "open": "-sqrt(pow(i == 0 ? (d - 0.102) * 0.7 : 0.0005, 2)) / 0.07", "seconds": 1.0, "with": "door", "when": "kind == 1"}
  ],
  "lights": [
   {"at": [0, "kind == 0 ? h - 0.12 : tall - 0.12", 0], "lumens": 180, "kelvin": 6000}

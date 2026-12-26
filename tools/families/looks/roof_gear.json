@@ -36,8 +36,7 @@
    "azimuth": 28,
    "raise": 30,
    "open": {
-    "lid": 1,
-    "post": 0.8
+    "lid": 1
    },
    "margin": 1.34
   }

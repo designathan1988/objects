@@ -240,17 +240,55 @@ sand_dune = recipe("sand_dune", "Sand dune", M + "windward side of 10 to 15 degr
     dict(hs="min(h, 0.27 * d)"), over="0.3 * hs + 0.6", loose=True, below=0.05, facts=[fact("volume", "Areia, cerca de", "Sand, about", "round(w * d * hs * 0.3 * 10) / 10", "m3")])
 
 # ------------------------------------------------------------------ cliff
-MASS = dict(sx_="w / masses * 0.72", sz_="d * 0.34 * (0.9 + 0.3 * rand(k + 11))", top_="h * (0.94 + 0.1 * rand(k + 12))", oy="top_ * 0.42", sy_="top_ * 0.70", ox="clamp(-w / 2 + w * (k + 0.5) / masses + 0.05 * w * (rand(k + 13) - 0.5), 0.9 * sx_ - w / 2, w / 2 - 0.9 * sx_)", oz="d * (0.14 + 0.1 * (k % 2) - 0.05 * rand(k + 14))", yaw_="24 * (rand(k + 15) - 0.5)", sd="1000 * (k + 1)")
 SCREE = dict(sx_="(0.05 + 0.08 * rand(k + 51)) * min(w, 1.6 * h)", sz_="sx_ * (0.7 + 0.4 * rand(k + 52))", sy_="sx_ * (0.7 + 0.3 * rand(k + 53))", oy="sy_ * 0.42", ox="(w - 2 * sx_) * ((k + 0.5 + 0.8 * (rand(k + 54) - 0.5)) / 6 - 0.5)", oz="d * 0.5 - sz_ * (0.2 + 0.5 * rand(k + 55))", yaw_="360 * rand(k + 56)", sd="1000 * (k + 9)")
-RISE = lambda e: f"(({e}) < 0.5 ? 0 : ({e}) < 1.5 ? 0.62 : ({e}) < 2.5 ? 0.9 : 1)"  # how far up a point is, so many rows from the edge
-HILL = lambda a, b: [f"w / 2 * (2 * ({a}) / 8 - 1) * (0.97 - 0.05 * rand({a} * 9 + {b} + 11))", f"h * 0.9 * {RISE(f'min({a}, 8 - {a})')} * {RISE(f'5 - {b}')} * (1 - 0.09 * rand({a} * 9 + {b} + 41)) - 0.03", f"d * (0.18 - 0.67 * ({b}) / 5 + 0.03 * (rand({a} * 9 + {b} + 71) - 0.5) * step({b}, 4.5))"]
-cliff_piece = recipe("cliff_piece", "Cliff", M + "crag of 3 to 20 m with fractures every 1 to 3 m, top with soil and grass, blocks of 30 cm to 1.50 m fallen at the foot; slope behind to meet the terrain", ["w", "h", "d"],
-    [W(6.5, 2.5, 20), H(4.6, 1.5, 16), length("d", "Profundidade", "Depth", 4.4, 2, 14, "z"), count("masses", "Blocos da face", "Masses in the face", 4, 2, 4), ratio("sharp", "Quinas vivas", "Sharpness", 0.6), switch("scree", "Pedras caídas", "Scree", True), GRASS(0.6), ROCK("rock_brown"), EARTH("clay_red", "Terra da encosta", "Earth of the slope", "grass < 0.2"), BLADE()],
-    [stone("rock", MID, "masses", MASS, 10, 6, sharp="0.2 + 0.3 * sharp", rough="0.07", lean="8", low=-46), stone("rock", FAR, "masses", MASS, 6, 3, sharp="0.2 + 0.3 * sharp", rough="0", lean="8", low=-46), stone("rock", MID, "scree ? 6 : 0", SCREE, 6, 3), stone("rock", FAR, "scree ? 6 : 0", SCREE, 4, 1, rough="0"),
-     sheet(0.02, [HILL("qa", "qb"), HILL("(qa + 1)", "qb"), HILL("(qa + 1)", "(qb + 1)"), HILL("qa", "(qb + 1)")], [0, 0, 0], ["grass", "earth"], ALL, let=dict(qa="i % 8", qb="floor(i / 8)"), count=40, joined=True, pick="grass < 0.2 ? 1 : 0"),
-     *[rising(p, "leaf", many, dict(g_="floor(i / 2)", ga="floor(8.99 * rand(g_ * 5 + 71))", gb="floor(4.99 * rand(g_ * 5 + 72))", gl="(0.2 + 0.2 * rand(i * 5 + 73)) * clamp(0.5 + 0.12 * h, 0.7, 1.6)"), [HILL("ga", "gb")[0], HILL("ga", "gb")[1] + " - 0.03", HILL("ga", "gb")[2]], "4 + 20 * rand(i * 5 + 74)", "i * 90 + 60 * rand(i * 5 + 75)", "gl * 1.15", "gl", lv) for p, many, lv in (("arching", "round(grass * 48)", MID), ("tuft", "round(grass * 10)", NEAR), ("arching", "round(grass * 14)", FAR))],
-     on_stone("clump", "moss_rock", "masses", MASS, "round(8 * grass)", "0.045 * h", (60, 88), MID, sharp="0.2 + 0.3 * sharp", tilt=10)],
-    over="0.8 + 0.1 * h", loose=True, below="0.15 * h + 0.1", facts=[fact("drop", "Queda", "Drop", "h * 0.9", "m")], anchors=[anchor("view", "stand", [0, "h * 0.93", 0], 0)])
+ROUND = lambda a, r: [f"(w / 2 * ({r}) * (({a}) < 0 ? -1 : 1) * pow(abs(sin({a})), 0.85))", f"(0.18 * d + ({r}) * (abs({a}) < 90 ? 0.32 * d : -0.68 * d) * pow(abs(cos({a})), 0.85))"]  # (x, z)
+
+
+def eased_rim(a):
+    """How high the rock's edge stands at the angle a from the front: it dies away into the hill behind."""
+    t = f"clamp((116 - abs({a})) / 50, 0, 1)"
+    return f"(0.90 * h * {t} * {t} * (3 - 2 * {t}) * (1 + 0.04 * sin(3 * ({a}) + 360 * rand(3))))"
+
+
+CRACK = lambda e, C: f"(128 * (2 * ({e}) / {C} - 1) + (({e}) > 0.5 && ({e}) < {C} - 0.5 ? 130 / {C} * (rand(({e}) * 13 + 20) - 0.5) : 0))"  # the angle of crack e
+BED = lambda l, S: f"(({l}) < 0.5 ? -0.04 : ({l}) > {S} - 0.5 ? 1 : (({l}) + 0.7 * (rand(({l}) * 7 + 60) - 0.5)) / {S})"  # the share of the height at which bed l ends
+OUT = lambda c, s, S: f"(1 - 0.13 * ({s}) / {S} - (0.07 + 0.21 * sharp) * (({s}) > {S} - 1.5 ? 0.35 : 1) * (0.55 * rand(({c}) * 31 + ({s}) * 7 + 100) + 0.2 * rand(({c}) * 11 + 400) + 0.25 * rand(({s}) * 17 + 500)))"  # how far out the block in column c and bed s stands
+
+
+def crag(C, S, lv):
+    """One closed face of blocks: every bed and every column stands at its own depth, and what lies between two of them is a ledge or the side of a crack."""
+    let, points = dict(qa=f"i % (2 * {C} - 1)", qb=f"floor(i / (2 * {C} - 1))"), []
+    for k, (da, db) in enumerate(((0, 0), (0, 1), (1, 1), (1, 0))):
+        let |= {f"a{k}": f"qa + {da}", f"b{k}": f"qb + {db}", f"c{k}": f"floor(a{k} / 2)", f"s{k}": f"min(floor(b{k} / 2), {S} - 1)", f"g{k}": CRACK(f"(c{k} + a{k} % 2)", C) + f" + (a{k} % 2 ? -0.7 : 0.7)",  # a crack is a hand wide
+                
+                f"r{k}": f"b{k} > 2 * {S} - 0.5 ? 0.6 : {OUT(f'c{k}', f's{k}', S)} + 0.04 * (rand(a{k} * 9 + b{k} * 41 + 700) - 0.5)", f"y{k}": f"max({eased_rim(f'g{k}')}, 0.05 * h) * {BED(f'min(s{k} + b{k} % 2 + (b{k} > 2 * {S} - 0.5 ? 1 : 0), {S})', S)} + 0.02 * h * (rand(floor((a{k} + 1) / 2) * 5 + floor((b{k} + 1) / 2) * 23 + 900) - 0.5) + (b{k} % 2 ? -0.008 : 0.008) * h - 0.02"}
+        x, z = ROUND(f"g{k}", f"r{k}")
+        points.append([x, f"y{k}", z])
+    return sheet(0.003, points, [0, 0, 0], "rock", lv, let=let, count=f"(2 * {C} - 1) * 2 * {S}", joined=True)
+
+
+def on_hill(a, q):
+    """A point of the turf: q from the top (0) to its edge (1), which lies on the rock in front and on the ground behind."""
+    rim = f"({eased_rim(a)})"
+    return [ROUND(a, f"({q}) * (1 - 0.24 * min(1, {rim} / (0.15 * h)))")[0], f"({rim} + (0.98 * h - {rim}) * (0.5 + 0.5 * cos(180 * clamp((({q}) - 0.04) / 0.96, 0, 1))) + (({q}) > 0.99 ? -0.05 - {rim} * ({rim} < 0.35 * h ? 1 : 0.1) : 0.05 * ({q}) * min(1, {rim} / (0.5 * h))))", ROUND(a, f"({q}) * (1 - 0.24 * min(1, {rim} / (0.15 * h)))")[1]]
+
+
+def turf(A, rows, lv):
+    let, points, share = dict(qa=f"i % {A}", qb=f"floor(i / {A})"), [], lambda b: " : ".join(f"({b}) < {k + 0.5} ? {q}" for k, q in enumerate(rows[:-1])) + f" : {rows[-1]}"
+    for k, (da, db) in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))):
+        let |= {f"g{k}": f"360 * (qa + {da}) / {A} - 180", f"q{k}": share(f"qb + {db}")}
+        points.append(on_hill(f"g{k}", f"q{k}"))
+    return sheet(0.004, points, [0, 0, 0], ["grass", "earth"], lv, let=let, count=A * (len(rows) - 1), joined=True, pick=f"grass < 0.2 || qb > {len(rows) - 2.5} && abs(g0 + {180 / A}) < 125 ? 1 : 0")  # a lip of bare earth over the rock
+
+
+cliff_piece = recipe("cliff_piece", "Cliff", M + "crag of 3 to 20 m in beds of 0.5 to 1.5 m with fractures every 1 to 3 m, top with soil and grass, blocks of 30 cm to 1.50 m fallen at the foot; hill behind that runs out into the terrain", ["w", "h", "d"],
+    [W(6.5, 2.5, 20), H(4.6, 1.5, 16), length("d", "Profundidade com a encosta", "Depth with its hill", 8, 2.5, 20, "z"), count("masses", "Fendas", "Cracks", 4, 2, 4), ratio("sharp", "Relevo da face", "Relief of the face", 0.6), switch("scree", "Pedras caídas", "Scree", True), GRASS(0.6), ROCK("rock_brown"), EARTH("clay_brown", "Terra", "Earth"), BLADE()],
+    [crag("cols", "beds_", MID), crag("7", "2", FAR), stone("rock", MID, "scree ? 6 : 0", SCREE, 5, 2), box("1.6 * sx_", "1.35 * sy_", "1.6 * sz_", ["ox", -0.05, "oz"], "rock", FAR, let=dict(k="i", **SCREE), count="scree ? 6 : 0", turn=[180, "yaw_", 0], taper=0.7, hide="top"), turf(22, (TIP, 0.22, 0.42, 0.6, 0.78, 0.93, 1), MID), turf(14, (TIP, 0.45, 0.93, 1), FAR),
+     *[rising(p, "leaf", many, dict(ga="i < n / 2 ? 230 * (rand(i * 5 + 71) - 0.5) : 360 * rand(i * 5 + 71) - 180", gq="i < n / 2 ? 0.93 : 0.2 + 0.7 * rand(i * 5 + 72)", gl="(0.2 + 0.2 * rand(i * 5 + 73)) * clamp(0.5 + 0.12 * h, 0.7, 1.6)"), [on_hill("ga", "gq")[0], on_hill("ga", "gq")[1] + " - 0.03", on_hill("ga", "gq")[2]], "4 + 20 * rand(i * 5 + 74)", "360 * rand(i * 5 + 75)", "gl * 1.15", "gl", lv) for p, many, lv in (("arching", "round(grass * 44)", MID), ("tuft", "round(grass * 26)", NEAR), ("arching", "round(grass * 10)", FAR))],
+     # and what has taken root on the ledges
+     rising("arching", "leaf", "round(grass * 22)", dict(c_="floor(cols * (0.12 + 0.76 * rand(i * 5 + 81)))", s_="floor((beds_ - 1) * 0.999 * rand(i * 5 + 82))", ga=CRACK("(c_ + 0.2 + 0.6 * rand(i * 5 + 83))", "cols"), gr=f"{OUT('c_', 's_', 'beds_')} - 0.025", gl="(0.14 + 0.16 * rand(i * 5 + 84)) * clamp(0.5 + 0.12 * h, 0.7, 1.6)"), [ROUND("ga", "gr")[0], f"{eased_rim('ga')} * {BED('(s_ + 1)', 'beds_')} - 0.05", ROUND("ga", "gr")[1]], "20 + 25 * rand(i * 5 + 85)", "ga + 60 * (rand(i * 5 + 86) - 0.5)", "gl * 1.2", "gl", MID, when=f"{OUT('c_', 's_', 'beds_')} > {OUT('c_', '(s_ + 1)', 'beds_')} + 0.03")],
+    dict(cols="2 * masses + 3", beds_="clamp(round(h / 0.95), 3, 5)"),
+    over="0.8 + 0.1 * h", loose=True, below="0.15 * h + 0.1", facts=[fact("drop", "Queda", "Drop", "round(h * 9) / 10", "m")], anchors=[anchor("view", "stand", [0, "h * 0.97", "0.18 * d"], 0)])
 
 # ------------------------------------------------------------------ stepping stones
 STEP = dict(sd="50 * (i + 2)", pz="-d / 2 + d * (i + 0.5) / ns", px="bend_ * sin(360 * (i + 0.5) / ns * 0.75 + 40) + 0.05 * (rand(sd + 41) - 0.5)")

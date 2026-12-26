@@ -57,8 +57,7 @@
    "azimuth": 20,
    "raise": 12,
    "open": {
-    "door": 1,
-    "low:3": 0.6
+    "door": 1
    }
   }
  },

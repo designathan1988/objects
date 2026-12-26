@@ -81,9 +81,7 @@
  "dishwasher": {
   "shot": {
    "open": {
-    "washer": 1,
-    "rack_low": 0.9,
-    "rack_high": 0.45
+    "washer": 1
    },
    "margin": 1.2,
    "azimuth": 32,
@@ -149,12 +147,7 @@
    "margin": 1.2,
    "azimuth": 14,
    "open": {
-    "door:0": 1,
-    "door:1": 1,
-    "door:2": 1,
-    "door:3": 1,
-    "basket:0": 0.7,
-    "basket:3": 0.5
+    "door": 1
    }
   }
  },

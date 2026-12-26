@@ -325,19 +325,20 @@ def needles(name, twigs, size, long, thin, seed=8, fanned=1.35, stout=0.0):
     p.save()
 
 
-def plume(name, sprays=84, seed=12):
-    """Fine upright sprays of scale leaves, every one of its own height and place, so that no card ends in a line: cypress."""
+def plume(name, sprays=30, seed=12):
+    """A tongue of fine sprays that rise from one foot, close below and parted above, each running out in a point: cypress."""
     p = Picture(name, seed=seed)
     made = []
     for k in range(sprays):
-        x, low = p.some(-0.40, 0.40), p.some(0.0, 0.66)
-        made.append((p.some(0.25, 1.7), np.array([0.5 + x * (1 - 0.35 * low), low]), x * 0.35 + p.some(-0.14, 0.14), min(0.97 - low, p.some(0.20, 0.42)) * (1 - 0.3 * abs(x)), p.some(-0.25, 0.25)))
+        x, low = p.some(-1, 1), p.some(0.0, 0.42)
+        made.append((p.some(0.3, 1.6), np.array([0.5 + x * (0.10 + 0.34 * low), low]), x * 0.30 + p.some(-0.10, 0.10), min(0.97 - low, p.some(0.40, 0.62) * (1 - 0.35 * abs(x))), -x * 0.22))
     for f, foot, a, long, bend in sorted(made, key=lambda v: v[0]):
-        line = curve(foot, a, long, bend, 20)
-        for k in range(1, 21):
-            ahead, r = np.arctan2(*(line[k] - line[k - 1])), 0.030 * (1.05 - k / 20) ** 0.7
-            for sg in (-1, 1):
-                p.leaf(line[k - 1], ahead + sg * p.some(0.25, 0.65), r * 1.5, 0.010, f * p.some(0.7, 1.3) * (0.75 + 0.5 * k / 20), oval, shade=0.4, rib=False, steps=np.linspace(0, 1, 5))
+        line = curve(foot, a, long, bend, 26)
+        for k in range(26):
+            q, ahead = k / 26, np.arctan2(*(line[k + 1] - line[k]))
+            for sg in (-1, 1):  # side twigs that press upwards, shorter and shorter
+                p.leaf(line[k], ahead + sg * p.some(0.16, 0.42), 0.105 * (1 - q) ** 0.8 * p.some(0.6, 1.15) + 0.018, 0.0125, f * (0.55 + 0.75 * q) * p.some(0.7, 1.3), lance, -sg * 0.12, shade=0.45, rib=False, steps=np.linspace(0, 1, 6))
+        p.leaf(line[-2], np.arctan2(*(line[-1] - line[-2])), 0.05, 0.012, f * 1.3, lance, shade=0, rib=False)
     p.save()
 
 
