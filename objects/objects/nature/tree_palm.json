@@ -23,7 +23,7 @@
   {"id": "cr", "is": "w / 2"},
   {"id": "stems_", "is": "stems"},
   {"id": "spread_", "is": "stems_ > 1 ? cr * 0.30 : 0"},
-  {"id": "lf", "is": "min((cr - spread_) / (kind == 1 ? 1.06 : 0.8), 0.85 * h)"},
+  {"id": "lf", "is": "min((cr - spread_) / (kind == 1 ? 1.06 : 0.83), 0.85 * h)"},
   {"id": "ls", "is": "0"},
   {"id": "yt", "is": "h - (kind == 1 ? 0.80 : 0.66) * lf"},
   {"id": "off", "is": "tan(lean) * yt"},

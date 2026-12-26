@@ -57,7 +57,7 @@ royal = grown("tree_royal_palm", "Royal palm", "Usual sizes: royal palm 10 to 30
 KIND = choice("kind", "Tipo de folha", "Leaf type", "feather", ("feather", "Pluma (jerivá)", "Feather (queen palm)"), ("fan", "Leque (carnaúba)", "Fan (carnauba)"))
 palm_ = grown("tree_palm", "Palm", "Usual sizes: jerivá and carnauba palms 6 to 15 m high, trunk of 20 to 35 cm, leaves of 2 to 4 m; clumps of up to five stems",
               [H(7.5, 2, 16), W(5, 2, 9), KIND, count("stems", "Troncos", "Stems", 1, 1, 5), THICK(0.3, 0.08, 0.4), FRONDS(20, 8, 24), LEAN(3, 20), LEAF("crown_mid"), BARK("bark_grey")],
-              palm(stems="stems", trunk="d / 2 / (stems > 1 ? 1.6 : 1)", foot=1.25, belly=0.05, slim=0.85, many="stems > 1 ? min(fronds, 14) : fronds", first=80, last=-72, sag=(28, 13), reach=0.80, rings=0.2, relief=1.03, fan="kind == 1"))
+              palm(stems="stems", trunk="d / 2 / (stems > 1 ? 1.6 : 1)", foot=1.25, belly=0.05, slim=0.85, many="stems > 1 ? min(fronds, 14) : fronds", first=80, last=-72, sag=(28, 13), reach=0.83, rings=0.2, relief=1.03, fan="kind == 1"))
 
 if __name__ == "__main__":
     save(coconut, royal, palm_)

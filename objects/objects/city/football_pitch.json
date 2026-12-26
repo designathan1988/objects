@@ -30,7 +30,7 @@
   {"shape": "box", "size": ["w", 0.003, 0.12], "at": ["0", "0.021", "0 + (i == 0 ? -1 : 1) * ((d) - 0.12) / 2"], "hide": ["bottom", "left", "right", "front", "back"], "count": 2, "material": "road_paint", "levels": [0, 2]},
   {"shape": "box", "size": [0.12, 0.003, "(d) - 2 * 0.12"], "at": ["0 + (i == 0 ? -1 : 1) * ((w) - 0.12) / 2", "0.021", "0"], "hide": ["bottom", "left", "right", "front", "back"], "count": 2, "material": "road_paint", "levels": [0, 2]},
   {"shape": "box", "size": [0.12, 0.003, "d - 0.24"], "at": [0, "0.021", 0], "hide": ["bottom", "left", "right", "front", "back"], "material": "road_paint", "levels": [0, 2]},
-  {"shape": "lathe", "points": [["9.21", 0], ["9.21", 0.003], ["(9.21) - 0.12", 0.003]], "at": ["0", "0.021", "0"], "sweep": 360, "turn": [0, 0, 0], "material": "road_paint", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["9.15", 0], ["9.15", 0.003], ["(9.15) - 0.12", 0.003]], "at": ["0", "0.021", "0"], "sweep": 360, "turn": [0, 0, 0], "material": "road_paint", "levels": [0, 2]},
   {"shape": "cyl", "size": [0.15, 0.003, 0.15], "at": [0, "0.021", 0], "hide": ["bottom"], "material": "road_paint", "levels": [0, 1]},
   {"shape": "box", "size": [16.5, 0.003, 0.12], "at": ["1 * (w / 2 - 8.25)", "0.021", "(i == 0 ? -1 : 1) * 20.1"], "hide": ["bottom", "left", "right", "front", "back"], "count": 2, "material": "road_paint", "levels": [0, 2]},
   {"shape": "box", "size": [5.5, 0.003, 0.12], "at": ["1 * (w / 2 - 2.75)", "0.021", "(i == 0 ? -1 : 1) * 9.1"], "hide": ["bottom", "left", "right", "front", "back"], "count": 2, "material": "road_paint", "levels": [0, 2]},
