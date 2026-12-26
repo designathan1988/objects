@@ -5,6 +5,7 @@ import sys
 from math import cos, pi, sin
 
 from lib import *
+from tree_kit import facing
 
 M = "Usual sizes: "
 W = lambda v, lo, hi, axis="x", pt="Largura", en="Width": length("w", pt, en, v, lo, hi, axis)
@@ -18,12 +19,6 @@ area = lambda is_="w * d": fact("area", "Área", "Area", is_, "m2")
 r = lambda k: f"rand(i * 11 + {k})"
 
 # ------------------------------------------------------------------ how a card is laid
-
-
-def facing(el, az, spin="0"):
-    """A card that looks `el` degrees up towards `az`, turned by `spin` in its own plane: (its sums, its turn). Its up is (yx, yy, yz)."""
-    return dict(ce=f"cos({el})", se=f"sin({el})", ca=f"cos({az})", sa=f"sin({az})", cf=f"cos({spin})", sf=f"sin({spin})",
-                xx="ca * cf - se * sa * sf", xy="ce * sf", xz="-sa * cf - se * ca * sf", yx="-se * sa * cf - ca * sf", yy="ce * cf", yz="sa * sf - se * ca * cf"), ["atan2(yz, ce * ca)", "atan2(-xz, sqrt(xx * xx + xy * xy))", "atan2(xy, xx)"]
 
 
 def along(lean, az, roll="0"):

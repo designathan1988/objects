@@ -42,12 +42,12 @@ araucaria = tree("tree_araucaria", "Paraná pine", "Usual sizes: mature araucari
 flame = lambda t: f"cr * min(1, 1.84 * pow({t} + 0.03, 0.30 - 0.12 * age) * pow(1 - {t}, 0.98 - 0.3 * age) * (1 - 0.06 * age))"
 STEPS = (0.0, 0.06, 0.16, 0.30, 0.46, 0.62, 0.78, 0.90, 0.985)
 cypress = recipe("tree_cypress", "Cypress", "Usual sizes: Italian cypress 5 to 15 m high, a column 1 to 2 m wide, foliage almost from the ground up", ["w + 2 * abs(tan(lean)) * h", "h", "w"],
-                 [H(8, 1.2, 20), W(1.5, 0.4, 3.5), BOLE(0.3, 0.05, 1.5), AGE(0.4), DENSE(0.9), LEAN(0, 6), LEAF("crown_deep"), BARK("bark_brown")],
+                 [H(8, 1.2, 20), W(1.5, 0.4, 3.5), BOLE(0.3, 0.05, 1.5), AGE(0.4), DENSE(0.9), LEAN(0, 6), LEAF("crown_cypress"), BARK("bark_brown")],
                  [wood("0", "-0.05", "0", "0.1 * off", "0.12 * h", "0", "r0 * 1.2", "r0 * 0.9", "bark", ALL),
                   lathe([[0.001, "bo"]] + [[f"0.70 * ({flame(t)})", f"bo + tall * {t}"] for t in STEPS] + [[0.001, "bo + tall * 0.99"]], [0, 0, 0], "leaf", ALL, turn=[0, 0, "0 - lean"]),
-                  *[leaves("plume", "leaf", "s", f"s * {wide}", count, dict(t=f"pow((i + 0.5) / ({count}), 0.92) * 0.97", q=f"rand(i * 5 + {salt})", s=f"cs * {big} * (0.75 + 0.5 * rand(i * 5 + {salt + 1})) * (1 - 0.45 * t - 0.35 * pow(t, 8))", aa="a0 + i * 137.508", rr=f"({flame('t')}) * (0.72 + 0.20 * q)"),
-                           ["rr * sin(aa) + off * t", "min(bo + tall * t - 0.3 * s, h - 0.95 * s)", "rr * cos(aa)"], f"aa + 50 * (rand(i * 5 + {salt + 2}) - 0.5)", f"86 + 26 * (rand(i * 5 + {salt + 3}) - 0.5)", f"40 * (rand(i * 5 + {salt + 4}) - 0.5)", levels)
-                    for count, big, wide, levels, salt in (("round(dense * 330)", 1, 0.62, MID, 100), ("round(dense * 110)", 0.75, 0.6, NEAR, 900), ("round(dense * 110)", 1.6, 1.0, FAR, 1500))]],
+                  *[leaves("plume", "leaf", "s", f"s * {wide}", count, dict(t=f"pow(rand(i * 5 + {salt + 5}), 0.85) * 0.95", q=f"rand(i * 5 + {salt})", s=f"cs * {big} * (0.75 + 0.5 * rand(i * 5 + {salt + 1})) * (1 - 0.45 * t - 0.35 * pow(t, 8))", aa="a0 + i * 137.508", rr=f"({flame('t')}) * (0.72 + 0.20 * q)"),
+                           ["rr * sin(aa) + off * t", "min(bo + tall * t - 0.3 * s, h - 0.95 * s)", "rr * cos(aa)"], f"aa + 130 * (rand(i * 5 + {salt + 2}) - 0.5)", f"87 + 20 * (rand(i * 5 + {salt + 3}) - 0.5)", f"40 * (rand(i * 5 + {salt + 4}) - 0.5)", levels)
+                    for count, big, wide, levels, salt in (("round(dense * 330)", 1, 0.62, MID, 100), ("round(dense * 150)", 0.8, 0.6, NEAR, 900), ("round(dense * 110)", 1.6, 1.0, FAR, 1500))]],
                  dict(bo="min(bole, 0.3 * h)", cr="w / 2", tall="h - bo", r0="0.05 * w + 0.004 * h", off="tan(lean) * h", a0="360 * rand(3)", cs="min(0.32 * tall, 0.10 + 0.42 * cr + 0.022 * tall)"), over="0.15 + 0.55 * cs", loose=True, below=0.06, facts=[TRUNK, SHADE])
 
 BALLS, CONE, SPIRAL, BENDS = "shape == 0", "shape == 1", "shape == 2", 44
@@ -87,7 +87,7 @@ topiary = recipe("tree_topiary", "Clipped tree", "Usual formal garden sizes: cli
                  over="0.08 + 0.6 * cs", loose=True, below=0.04)
 
 # ------------------------------------------------------------------ small ones
-bonsai_let, bonsai_parts = spreading("smallleaf", high="h - g0", first=dict(tw="clamp(0.62 * w, 0.12, 0.6)", td="clamp(0.42 * w, 0.09, 0.42)", th="clamp(0.10 * h + 0.012, 0.03, 0.09)", g0="th + 0.006"),
+bonsai_let, bonsai_parts = spreading("tiny", massed=True, high="h - g0", first=dict(tw="clamp(0.62 * w, 0.12, 0.6)", td="clamp(0.42 * w, 0.09, 0.42)", th="clamp(0.10 * h + 0.012, 0.03, 0.09)", g0="th + 0.006"),
                                      thick=0.029, flare=1.7, roots=4, sprawl=0.45, wander=0.09, into=0.42, limbs=(5, 0, 6), rise=(-0.8, 0.5), arch=0.5, inner=0.70, crook=0.24, share=0.5, crown=0.42, low=-0.35, pads=0.27, tips=(36, 20, 48), card=(0.30, 0.05, 0.04, 0.22), near=(330, 90, 90))
 ROUND = "tray == 1"
 bonsai = recipe("bonsai", "Bonsai", "Usual sizes: bonsai 20 to 80 cm high with the pot, trunk thick for its height, shallow tray of 3 to 9 cm", ["w + 2 * abs(tan(lean)) * h", "h", "w"],
@@ -99,7 +99,7 @@ bonsai = recipe("bonsai", "Bonsai", "Usual sizes: bonsai 20 to 80 cm high with t
                  puff("tw * (0.16 + 0.14 * rand(i + 81))", "0.012 + 0.008 * rand(i + 82)", "td * (0.22 + 0.16 * rand(i + 83))", ["tw * 0.27 * (i % 2 ? 1 : -1) * (0.5 + 0.5 * rand(i + 84)) * (tray == 1 ? 0.7 : 1)", "th - 0.003", "td * 0.22 * (i % 4 < 2 ? 1 : -1)"], "moss", MID, count=5, round=0.005, crown=0.003)],
                 bonsai_let, over="0.04 + 0.6 * cs", loose=True, facts=[TRUNK])
 
-young_let, young_parts = spreading("bough", lean="0", thick=0.0052, flare=1.15, roots=0, wander=0.008, into=0.6, limbs=(4, 0, 6), rise=(0.0, 0.7), arch=0.4, crown=0.42, low=-0.7, tips=(14, 4, 22), card=(0.50, 0.05, 0.03, 0.5), near=(150, 60, 70))
+young_let, young_parts = spreading("leafy", massed=True, lean="0", thick=0.0052, flare=1.15, roots=0, wander=0.008, into=0.6, limbs=(4, 0, 6), rise=(0.0, 0.7), arch=0.4, crown=0.42, low=-0.7, tips=(14, 4, 22), card=(0.50, 0.05, 0.03, 0.5), near=(150, 60, 70))
 STAKED = "i < stakes"
 young = tree("tree_young", "Young tree", "Usual sizes for pavement tree planting: sapling 1.50 to 3 m high and 2 to 3 cm in diameter, wooden stake tied in a figure of eight, cleared planting pit of 60 cm or more",
              [H(2.4, 1, 4.5), W(1.0, 0.4, 2.2), BOLE(1.25, 0.4, 2.2), AGE(0.5), DENSE(0.9), count("stakes", "Tutores", "Stakes", 1, 0, 3), LEAF("crown_fresh"), BARK("bark_brown"), stuff("wood", "Tutor", "Stake", "pine", "wood", "stakes > 0")], (young_let, young_parts),

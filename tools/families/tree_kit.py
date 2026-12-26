@@ -25,8 +25,14 @@ def leaves(picture, m, long, wide, count, let, foot, az, el, roll, levels=NEAR, 
                 turn=["atan2(ce_ * ca_, ca_ * se_ * cr_ + sa_ * sr_)", "atan2(0 - rz_, sqrt(rx_ * rx_ + ry_ * ry_))", "atan2(ry_, rx_)"])
 
 
+def facing(el, az, spin="0"):
+    """A card that looks `el` degrees up towards `az`, turned by `spin` in its own plane: (its sums, its turn). Its up is (yx, yy, yz)."""
+    return dict(ce=f"cos({el})", se=f"sin({el})", ca=f"cos({az})", sa=f"sin({az})", cf=f"cos({spin})", sf=f"sin({spin})",
+                xx="ca * cf - se * sa * sf", xy="ce * sf", xz="-sa * cf - se * ca * sf", yx="-se * sa * cf - ca * sf", yy="ce * cf", yz="sa * sf - se * ca * cf"), ["atan2(yz, ce * ca)", "atan2(-xz, sqrt(xx * xx + xy * xy))", "atan2(xy, xx)"]
+
+
 def spreading(leaf, *, thick=0.012, flare=1.4, belly=0, roots=4, sprawl=1, wander=0.02, into=0.45, limbs=(3, 0.55, 8), rise=(0.05, 0.6), arch=0.7, inner=0.62, crook=0.10, share=0.62,
-              crown=0.42, low=-0.5, full=1.0, tips=(22, 5, 56), card=(0.27, 0.17, 0.035, 1.6), wide=1.0, high="h", first=None, lean="lean", more=None, near=(370, 90, 110), hanging=None, swing=8, cap=None, airy=0.55, others=0, pads=0, bare=None, bloom=None, blossom=None, fruit=None):
+              crown=0.42, low=-0.5, full=1.0, tips=(22, 5, 56), card=(0.27, 0.17, 0.035, 1.6), wide=1.0, high="h", first=None, lean="lean", more=None, near=(370, 90, 110), hanging=None, swing=8, cap=None, airy=0.55, others=0, pads=0, massed=False, shoots=None, bare=None, bloom=None, blossom=None, fruit=None):
     """A tree that spreads. Gives (let, parts). The recipe has h, w, bole, age, dense, lean and the materials leaf, bark (and flower).
     trunk: `thick` radius for each metre of height and crown, `flare` of its foot, `belly` of a swollen one, `roots` and how far they `sprawl`, `wander`
     how much it bends, `into` how far up the crown it still runs;
@@ -39,8 +45,9 @@ def spreading(leaf, *, thick=0.012, flare=1.4, belly=0, roots=4, sprawl=1, wande
     `airy` the share of the sprays that reach out (the others close the crown like a coat), `cap` (picture, how many) the leaves that close the top over them;
     season: `bare` and `bloom`, tests (bare "1": a dead tree, whose `dense` counts its twigs); `blossom` (picture, the share of the leaves it takes, a
     formula of v, the height in the crown, and "stands" for spikes that stand upright); `fruit` (material, radius, how many);
-    `pads`: the leaves lie in flat clouds on the ends of the limbs, of this share of the crown's radius (a bonsai); `others`: how many parts `more`, `cap` and `fruit` add; `high` and `first`: the tree's own height, and what must be worked out before it; `lean`, its lean; `more`: a function that is given the formulas of
+    `massed`: the leaf's picture shows a whole bough: the cards stand in clumps at the ends of the branches, the light ones look outwards, the dark ones (the picture's _in) cross behind them; `shoots` (material, share) the young shoots of another colour among the light ones; `pads`: the leaves lie in flat clouds on the ends of the limbs, of this share of the crown's radius (a bonsai); `others`: how many parts `more`, `cap` and `fruit` add; `high` and `first`: the tree's own height, and what must be worked out before it; `lean`, its lean; `more`: a function that is given the formulas of
     the trunk (tx, tz, tr at a height) and of a limb, and gives what else grows on them."""
+    even = "-0.95 + 1.5 * (m + 0.3 * rand(m * 5 + 52)) / mm"  # pads stand one over the other
     let = dict(**(first or {}), ht=high, bo="min(bole, 0.6 * ht)", cr="w / 2", tall="ht - bo", cs=f"min({card[3]}, 0.36 * tall, 0.6 * cr, {card[0]} * min(1, cr / 0.9) + {card[1]} * cr + {card[2]} * tall)", r0=f"min({thick} * (ht + 0.8 * w) * (0.5 + age), 0.15 * w)", off=f"tan({lean}) * ht",
                yt=f"bo + {into} * tall", p1="360 * rand(1)", p2="360 * rand(2)", wa=f"min({wander} * (0.5 + age) * ht, 0.06 * w)", yb=f"bo + tall * {crown}", up_="ht - yb - 0.68 * cs", under="yb - bo + 0.2 * cs", cx="off * 0.75", slant="off * clamp(1.4 - 2 * w / tall, 0, 1)", rin="cr - 0.66 * cs",
                mm=f"clamp(round({limbs[0]} + {limbs[1]} * cr + 2 * age), 3, {limbs[2]})", nt=f"clamp(round({tips[0]} + {tips[1]} * cr), 10, {tips[2]})", a0="360 * rand(3)", fine="min(0.004, 0.012 * cr)", dig="min(0.05, 0.1 * bo)", yf="min(0.25 * bo, 0.3 * r0 + 0.12 * bo)")
@@ -56,7 +63,7 @@ def spreading(leaf, *, thick=0.012, flare=1.4, belly=0, roots=4, sprawl=1, wande
 
     # a limb: from the trunk to a point well inside the crown, along a bow. An old one lies lower and is more crooked
     limb = dict(top="m >= mm", am=f"a0 + 360 * m / mm + {chance('m * 5 + 51', -20, 20)}", y0="top ? yt : bo + (yt - bo) * (m * 0.618 % 1) * 0.9", lx=tx("y0"), lz=tz("y0"),
-                ev=f"top ? 0.62 : (1.2 - 0.4 * age) * {chance('m * 5 + 52', *rise)}", er=f"rin * (top ? 0.12 : {inner} * sqrt(1 - ev * ev))", ey="yb + ev * up_", ex="cx + slant * (ey / ht - 0.75) + er * sin(am)", ez="er * cos(am)",
+                ev=f"top ? 0.95 : {even}" if pads else f"top ? 0.62 : (1.2 - 0.4 * age) * {chance('m * 5 + 52', *rise)}", er=f"rin * (top ? 0.12 : {inner} * sqrt(1 - ev * ev))", ey="yb + ev * up_", ex="cx + slant * (ey / ht - 0.75) + er * sin(am)", ez="er * cos(am)",
                 gx=f"lx + (ex - lx) * 0.45 + {crook} * (0.5 + age) * min(tall, w) * (rand(m * 5 + 53) - 0.5)", gy=f"y0 + (ey - y0) * ({arch} + 0.2 * (age - 0.5))", gz=f"lz + (ez - lz) * 0.45 + {crook} * (0.5 + age) * min(tall, w) * (rand(m * 5 + 54) - 0.5)", rl=f"(top ? 0.98 : {share}) * {tr('y0')}")
     on = lambda t: [bow("lx", "gx", "ex", t), bow("y0", "gy", "ey", t), bow("lz", "gz", "ez", t)]
     parts += [wood(*on("ta"), *on("tb"), "max(fine, rl * (1 - 0.68 * ta))", "max(fine, rl * (1 - 0.68 * tb))", "bark", MID, f"(mm + 1) * {S}", {"m": f"floor(i / {S})", **limb, "ta": f"(i % {S}) / {S}", "tb": f"ta + {1 / S}"}),
@@ -101,6 +108,18 @@ def spreading(leaf, *, thick=0.012, flare=1.4, belly=0, roots=4, sprawl=1, wande
         tests = [t for t in ((bare and f"!({bare})"), when and when.replace("LOT", f"rand(i * 7 + {salt + 6})")) if t]
         return leaves(picture, m, "s", f"s * {wide * big if hanging else wide}", f"round(dense * {many})", own, [out("u")[0], "fy", out("u")[2]], *turned, levels, " && ".join(tests) or None)
     for picture, m, taken, stands in [(leaf, "leaf", blossom and f"!({bloom} && LOT < {blossom[1]})", False)] + ([(blossom[0], "flower", f"{bloom} && LOT < {blossom[1]}", blossom[2:] == ("stands",))] if blossom else []):
+        if massed and m == "leaf":
+            for many, levels, salt, big in (("lots", MID, 1001, 1), (near[1], NEAR, 5001, 0.8), (near[2], FAR, 9001, 1.55)):
+                rnd = lambda q: f"rand(i * 7 + {salt + q})"
+                own = {"j": "i % nt", **where, "s": f"cs * {big} * {chance(f'i * 7 + {salt + 1}', 0.75, 1.15)}"}
+                tests = " && ".join(x for x in ((bare and f"!({bare})"), taken and taken.replace("LOT", rnd(6))) if x)
+                ring_ = f"0.55 * s * sqrt({rnd(3)})"  # how far from the branch's end it stands
+                sums, turn = facing("up_", "to_", f"150 * ({rnd(4)} - 0.5)")
+                own_ = {**own, "to_": f"aj + 130 * ({rnd(2)} - 0.5)", "up_": f"{'62' if pads else '10 + 62 * v'} + 70 * ({rnd(5)} - 0.5)", "ro_": ring_, **sums}
+                parts.append(part("card", ["leaf", shoots[0]] if shoots else "leaf", levels, [f"px + ro_ * sin(360 * {rnd(7)}) - s / 2 * yx", f"max(py + {0.35 if pads else 0.75} * ro_ * cos(360 * {rnd(7)}) - s / 2 * yy, 0.05)", f"pz + ro_ * cos(500 * {rnd(7)}) - s / 2 * yz"], size=["s", "s"], let=own_, count=f"round(dense * 0.58 * {many})", when=tests or None, picture=f"crown_{picture}", turn=turn, **({"pick": f"{rnd(6)} < {shoots[1]} * clamp(0.6 + v, 0.2, 1.4) ? 1 : 0"} if shoots else {})))
+                inner = {**own, "u": chance(f"i * 7 + {salt + 11}", 0.25, 0.80)}
+                parts.append(leaves(f"{picture}_in", "leaf", "s", "s", f"round(dense * 0.42 * {many})", inner, [out("u")[0], f"max({out('u')[1]}, 0.1)", out("u")[2]], f"aj + 150 * (rand(i * 7 + {salt + 12}) - 0.5)", f"{'8' if pads else 'max(-10, 50 * v)'} + 80 * (rand(i * 7 + {salt + 13}) - 0.5)", f"180 * rand(i * 7 + {salt + 14})", levels, tests or None))
+            continue
         parts += [cards(picture, m, "lots", MID, 1001, 1, 0.45, 0.97, taken, stands=stands), cards(picture, m, near[1], NEAR, 5001, 0.75, 0.2, 1, taken, stands=stands), cards(picture, m, near[2], FAR, 9001, 1.5, 0.3, 0.82, taken, stands=stands)]
     if cap:
         parts.append(cards(cap[0], "leaf", cap[1], ALL, 7001, 1.4, 0.3, 0.95, "v > 0.05", "1.35 * cs", 0.32, swing=52))
