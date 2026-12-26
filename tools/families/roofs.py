@@ -26,11 +26,14 @@ def slope(outline, at, lean, yaw="0", m="tile", t=T, lv=ALL, **k):
     return prism(t, outline, [f"({x}) - sin({yaw}) * {back} * sin({lean})", f"({y}) - {back} * cos({lean})", f"({z}) - cos({yaw}) * {back} * sin({lean})"], m, lv, turn=[f"({lean}) - 90", yaw, 0], fit=True, **k)
 
 
-def rows_of_tiles(wide, long, at, lean, yaw="0", when="cover == 0", lv=NEAR, whole=False):
-    """The barrel tiles that show their round ends along the eaves; uphill they sink into the slope, unless they go all the way (`whole`)."""
+def rows_of_tiles(wide, long, at, lean, yaw="0", when="cover == 0", lv=NEAR, whole=False, hip=None):
+    """The barrel tiles that show their round ends along the eaves; uphill they sink into the slope, unless they go all the way (`whole`). `hip`: half the
+    width of the slope at its foot and the run of its hips: each row then ends at the hip."""
     x, y, z = at
     n = f"max(3, min(96, round(({wide}) / 0.28)))"
     u = f"(-({wide}) / 2 + ({wide}) * (i + 0.5) / {n})"
+    if hip:
+        long, whole = f"min({long}, ({hip[0]} - abs({u})) * {long} / {hip[1]})", True
     cy, sy = f"cos({yaw})", f"sin({yaw})"
     p = lambda s, sunk=0: [f"-{sy} * (({s}) * cos({lean}) + {sunk} * sin({lean}))", f"({s}) * sin({lean}) - {sunk} * cos({lean})", f"-{cy} * (({s}) * cos({lean}) + {sunk} * sin({lean}))"]
     return tube(0.07, [p(-0.05), p(f"({long}) - 0.01") if whole else p(f"min(0.6, ({long}) * 0.85)", 0.085)], [f"({x}) + {u} * {cy}", f"({y}) + 0.012", f"({z}) - {u} * {sy}"], "tile", lv, count=n, when=when)
@@ -72,7 +75,7 @@ Y0 = "0.07"
 rafters = lambda n, x, side, lean="pit": box(0.05, 0.09, "min(eave + 0.12, 1.4)", [x, f"{Y0} - 0.045 + min(eave + 0.12, 1.4) / 2 * sin({lean}) - 0.12 * cos({lean})", f"{side} * (dd / 2 - 0.05 - min(eave + 0.12, 1.4) / 2 * cos({lean}) - 0.12 * sin({lean}))"], "wood", MID, count=n, turn=[f"{side} * ({lean})", 0, 0], grain="z", when="eave > 0.15")
 
 gable = recipe("roof_gable", "Gable roof", TILE, ["ww", "h", "dd"], [W(), D(), H(1.7), EAVE(), COVER(), GUT, TILES(), WOOD(), WALL(), METAL_G],
-    [slope(pan("ww", "sl"), [0, Y0, "dd / 2"], "pit"), slope(pan("ww", "sl"), [0, Y0, "-dd / 2"], "pit", "180"), rows_of_tiles("ww", "sl", [0, Y0, "dd / 2"], "pit"), rows_of_tiles("ww", "sl", [0, Y0, "-dd / 2"], "pit", "180"), ridge_caps("ww", [0, "h - 0.095", 0]),
+    [slope(pan("ww", "sl"), [0, Y0, "dd / 2"], "pit"), slope(pan("ww", "sl"), [0, Y0, "-dd / 2"], "pit", "180"), rows_of_tiles("ww", "sl", [0, Y0, "dd / 2"], "pit", whole=True), rows_of_tiles("ww", "sl", [0, Y0, "-dd / 2"], "pit", "180", whole=True), ridge_caps("ww", [0, "h - 0.095", 0]),
      prism(0.16, [["-d / 2", 0], ["d / 2", 0], ["d / 2", "eave * tan(pit)"], [0, "h - 0.1 - 0.075 / cos(pit)"], ["-d / 2", "eave * tan(pit)"]], [f"{sg} * (w / 2 - 0.08)", 0, 0], "body", ALL, count=2, turn=[0, 90, 0], joined=True), *[box(0.03, 0.17, "sl", [f"{sg} * (ww / 2 - 0.015)", "0.07 + (h - 0.09) / 2 - 0.13", f"{s} * dd / 4"], "wood", ALL, count=2, turn=[f"{s} * pit", 0, 0], round=0.003, grain="z") for s in ("1", "-1")], box("ww", 0.15, 0.025, [0, "-0.09", f"{sg} * (dd / 2 - 0.035)"], "wood", ALL, count=2, round=0.003), rafters("nr * 2", f"-ww / 2 + 0.1 + (ww - 0.2) * floor(i / 2) / (nr - 1)", sx),
      gutter("ww", [0, -0.03, "dd / 2 + 0.045"]), gutter("ww", [0, -0.03, "-dd / 2 - 0.045"], "180")],
     dict(**G, nr="max(2, min(60, round(ww / 0.6)))"), below=0.1, over=0.16, facts=[slope_f(), fact("area", "Área de telha", "Covering area", "2 * ww * sl", "m2")])
@@ -80,13 +83,13 @@ gable = recipe("roof_gable", "Gable roof", TILE, ["ww", "h", "dd"], [W(), D(), H
 HIP = dict(ww="w + 2 * eave", dd="d + 2 * eave", mm="min(ww, dd) / 2", rx="max(0.004, ww / 2 - mm)", rz="max(0.004, dd / 2 - mm)", hh="h - 0.09", pit="atan2(hh, mm)", sl="sqrt(hh * hh + mm * mm)")
 trap = lambda b, t, l: [[f"-({b}) / 2", 0], [f"({b}) / 2", 0], [t, l], [f"-({t})", l]]
 hip = recipe("roof_hip", "Hip roof", TILE, ["ww", "h", "dd"], [W(), D(), H(1.6), EAVE(), COVER(), GUT, TILES(), WOOD(), METAL_G],
-    [slope(trap("ww", "rx", "sl"), [0, Y0, "dd / 2"], "pit"), slope(trap("ww", "rx", "sl"), [0, Y0, "-dd / 2"], "pit", "180"), slope(trap("dd", "rz", "sl"), ["ww / 2", Y0, 0], "pit", "90"), slope(trap("dd", "rz", "sl"), ["-ww / 2", Y0, 0], "pit", "-90"), rows_of_tiles("ww - 0.3", "sl", [0, Y0, "dd / 2"], "pit"), rows_of_tiles("ww - 0.3", "sl", [0, Y0, "-dd / 2"], "pit", "180"), rows_of_tiles("dd - 0.3", "sl", ["ww / 2", Y0, 0], "pit", "90"), rows_of_tiles("dd - 0.3", "sl", ["-ww / 2", Y0, 0], "pit", "-90"),
+    [slope(trap("ww", "rx", "sl"), [0, Y0, "dd / 2"], "pit"), slope(trap("ww", "rx", "sl"), [0, Y0, "-dd / 2"], "pit", "180"), slope(trap("dd", "rz", "sl"), ["ww / 2", Y0, 0], "pit", "90"), slope(trap("dd", "rz", "sl"), ["-ww / 2", Y0, 0], "pit", "-90"), rows_of_tiles("ww - 0.3", "sl", [0, Y0, "dd / 2"], "pit", hip=("ww / 2", "mm")), rows_of_tiles("ww - 0.3", "sl", [0, Y0, "-dd / 2"], "pit", "180", hip=("ww / 2", "mm")), rows_of_tiles("dd - 0.3", "sl", ["ww / 2", Y0, 0], "pit", "90", hip=("dd / 2", "mm")), rows_of_tiles("dd - 0.3", "sl", ["-ww / 2", Y0, 0], "pit", "-90", hip=("dd / 2", "mm")),
      tube(0.08, [[f"{sx} * ww / 2", 0.06, f"{sz} * dd / 2"], [f"{sx} * rx", "h - 0.08", f"{sz} * rz"]], [0, 0, 0], "tile", ALL, count=4), tube(0.085, [["-rx", 0, "-rz"], ["rx", 0, "rz"]], [0, "h - 0.085", 0], "tile", ALL, when="max(rx, rz) > 0.05"), box("ww", 0.15, 0.025, [0, -0.09, f"{sg} * (dd / 2 - 0.035)"], "wood", ALL, count=2, round=0.003), box(0.025, 0.15, "dd - 0.12", [f"{sg} * (ww / 2 - 0.035)", -0.09, 0], "wood", ALL, count=2, round=0.003, hide="front back"), box("ww - 0.1", 0.012, "dd - 0.1", [0, -0.03, 0], "wood", ALL, when="eave > 0.05", hide="top"),
      part("tube", "metal_g", ALL, [0, -0.03, 0], points=CHANNEL, path=[[f"{a} * (ww / 2 + 0.045)", 0, f"{b} * (dd / 2 + 0.045)"] for a, b in ((-1, 1), (1, 1), (1, -1), (-1, -1), (-1, 1))], when="gutter")],
     HIP, below=0.1, over=0.16, facts=[slope_f("hh / mm"), fact("area", "Área de telha", "Covering area", "ww * dd / cos(pit)", "m2")])
 
 shed = recipe("roof_shed", "Shed roof", TILE + "; single pitch", ["ww", "h", "dd"], [W(6), D(4.5), H(0.9, 0.2, 5), EAVE(0.5), COVER("sheet"), GUT, TILES("sheet_galvanised"), WOOD("graphite"), WALL(pt="Paredes altas", en="Upper walls"), METAL_G],
-    [slope(pan("ww", "sl"), [0, Y0, "dd / 2"], "pit"), rows_of_tiles("ww", "sl", [0, Y0, "dd / 2"], "pit"), prism(0.16, [["-d / 2", 0], ["d / 2", 0], ["d / 2", "(d + eave) * tan(pit) - 0.02"], ["-d / 2", "max(0.005, eave * tan(pit) - 0.02)"]], [f"{sg} * (w / 2 - 0.08)", 0, 0], "body", ALL, count=2, turn=[0, 90, 0], joined=True), box("w - 0.32", "(d + eave) * tan(pit) - 0.03", 0.16, [0, 0, "-d / 2 + 0.08"], "body", ALL, hide="left right", joined=True),
+    [slope(pan("ww", "sl"), [0, Y0, "dd / 2"], "pit"), rows_of_tiles("ww", "sl", [0, Y0, "dd / 2"], "pit", whole=True), prism(0.16, [["-d / 2", 0], ["d / 2", 0], ["d / 2", "(d + eave) * tan(pit) - 0.02"], ["-d / 2", "max(0.005, eave * tan(pit) - 0.02)"]], [f"{sg} * (w / 2 - 0.08)", 0, 0], "body", ALL, count=2, turn=[0, 90, 0], joined=True), box("w - 0.32", "(d + eave) * tan(pit) - 0.03", 0.16, [0, 0, "-d / 2 + 0.08"], "body", ALL, hide="left right", joined=True),
      box(0.03, 0.17, "sl", [f"{sg} * (ww / 2 - 0.015)", "0.07 + hh / 2 - 0.13", 0], "wood", ALL, count=2, turn=["pit", 0, 0], round=0.003, grain="z"), box("ww", 0.15, 0.025, [0, "i == 0 ? -0.09 : h - 0.17", "i == 0 ? dd / 2 - 0.035 : -dd / 2 + 0.02"], "wood", ALL, count=2, round=0.003), box(0.05, 0.09, "sl - 0.1", ["-ww / 2 + 0.1 + (ww - 0.2) * i / (nr - 1)", "0.07 + hh / 2 - 0.12", 0], "wood", MID, count="nr", turn=["pit", 0, 0], grain="z", hide="top"), gutter("ww", [0, -0.03, "dd / 2 + 0.045"])],
     dict(ww="w + 2 * eave", dd="d + 2 * eave", hh="h - 0.09", pit="atan2(hh, dd)", sl="sqrt(hh * hh + dd * dd)", nr="max(2, min(40, round(ww / 0.8)))"), below=0.1, over=0.16, facts=[slope_f("hh / dd"), fact("area", "Área de telha", "Covering area", "ww * sl", "m2")])
 

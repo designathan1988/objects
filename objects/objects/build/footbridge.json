@@ -40,7 +40,7 @@
   {"shape": "box", "size": ["w - 0.1", 0.008, 0.016], "at": [0, "h + 1.062", "(i == 0 ? -1 : 1) * (d / 2 - 0.07)"], "count": "lit ? 2 : 0", "material": "lamp_strip", "levels": [0, 0]},
   {"shape": "lathe", "points": [["ra - 0.2", -0.08], ["ra", -0.08], ["ra", 0.08], ["ra - 0.2", 0.08], ["ra - 0.2", -0.08]], "at": [0, "h - 0.04 - bh - ra", "(i == 0 ? -1 : 1) * (d / 2 - 0.15)"], "count": "kind == 2 ? 2 : 0", "sweep": "2 * aa", "turn": [90, 0, "90 - aa"], "material": "metal", "levels": [0, 2]},
   {"shape": "box", "let": [{"id": "xk", "is": "-w / 2 + w * (floor(i / 2) + 0.5) / 8"}], "size": [0.08, "max(0.02, ra - sqrt(max(0, ra * ra - xk * xk)))", 0.08], "at": ["xk", "h - 0.04 - bh - max(0.02, ra - sqrt(max(0, ra * ra - xk * xk)))", "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.15)"], "count": "kind == 2 ? 16 : 0", "material": "metal", "levels": [0, 1]},
-  {"shape": "box", "size": [0.35, "h - 0.05 - (kind == 0 ? 0.08 : bh)", "d - 0.3"], "at": ["-w / 2 + 0.35 + (w - 0.7) * i / ns", 0, 0], "count": "ends == 0 ? ns + 1 : 0", "round": 0.012, "joined": true, "material": "body", "levels": [0, 2]}
+  {"shape": "box", "size": [0.35, "h - 0.04 - (kind == 0 ? 0.1 : bh)", "d - 0.02"], "at": ["-w / 2 + 0.35 + (w - 0.7) * i / ns", 0, 0], "count": "ends == 0 ? ns + 1 : 0", "round": 0.012, "joined": true, "material": "body", "levels": [0, 2]}
  ],
  "lights": [
   {"at": ["-w / 2 + w * (i + 0.5) / 4", "h + 1", 0], "lumens": 300, "kelvin": 3000, "count": "lit ? 4 : 0"}

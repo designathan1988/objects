@@ -1,5 +1,5 @@
 """Pictures for the rides, drawn here from nothing: the twist of a brass pole, the painted checks of a step, sheets of a rink's floor.
-Usage: python3 tools/make_ride_textures.py      writes twist, checks_red, checks_blue and rink_floor into objects/textures
+Usage: python3 tools/make_ride_textures.py      writes twist, checks_red, checks_blue, rink_floor and the picture card_mesh.png into objects/textures
 A twisted pole is a `cyl` with `fit`, its radius tile_m / (2 pi): the twist then closes round it. Checks go on a riser as tall as tile_m."""
 import os
 import numpy as np
@@ -58,7 +58,27 @@ def rink(size=1024):
     save("rink_floor", np.dstack([c, c, c]), (1 - joint) * 2 - screw, 0.8, np.clip(0.34 + 0.25 * (small(24) - 0.5) + 0.3 * joint, 0.1, 1), 1 - 0.5 * joint)
 
 
+
+def mesh(cells=24, size=1536):
+    """Wire netting as seen through: hexagons of galvanised wire, `cells` across; what is not wire is clear."""
+    y, x = np.mgrid[0:size, 0:size] / size * cells
+    rows = round(cells / np.sqrt(3)) * 2
+    y = y * rows / cells * np.sqrt(3) / 2
+    far = np.full_like(x, 9.0)
+    near = np.full_like(x, 9.0)
+    for ox, oy in ((0, 0), (0.5, np.sqrt(3) / 2)):  # how far to the nearest two middles of the hexagons
+        for kx in (0, 1):
+            for ky in (0, 1):
+                gx, gy = np.floor(x - ox) + kx + ox, (np.floor((y - oy) / np.sqrt(3)) + ky) * np.sqrt(3) + oy
+                d = np.hypot(x - gx, y - gy)
+                near, far = np.minimum(near, d), np.where(d < near, near, np.minimum(far, d))
+    wire = np.clip((0.11 - (far - near)) / 0.03, 0, 1)
+    grey = np.full_like(x, 0.5)
+    Image.fromarray(np.uint8(np.dstack([srgb(grey)] * 3 + [wire]) * 255 + 0.5)).save(os.path.join(OUT, "card_mesh.png"), optimize=True)
+
+
 twist()
+mesh()
 checks("checks_red", "a81c22")
 checks("checks_blue", "1c4b96")
 rink()

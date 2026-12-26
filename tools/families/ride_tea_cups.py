@@ -31,12 +31,17 @@ def wave(profile, y, high, many, steps, first=0.0, span=360.0, out=0.0, sx=None,
     total = round(many * steps)
     pts = []
     for q in range(total + 1):
-        a, h = first + span * q / total, y + high * math.sin(2 * math.pi * q / steps)
+        a, h = first + span * q / total, y + high * math.cos(2 * math.pi * q / steps)
         r = along(profile, h) + out
         x, z = R4(r * math.sin(rad(a))), R4(r * math.cos(rad(a)))
         pts.append([x, R4(h), z] if sx is None else [f"{x} * {sx}", f"{y0} + {R4(h)} * {sy}", f"{z} * {sx}"])
     if span == 360.0:
         pts[-1] = list(pts[0])
+    else:  # it ends level: a short piece at the height of the crest
+        for end, a in ((0, first), (-1, first + span)):
+            h, b = y + high, a + (4 if end == 0 else -4)
+            r = along(profile, h) + out
+            pts.insert(len(pts) - 1 if end else 1, [R4(r * math.sin(rad(b))), R4(h), R4(r * math.cos(rad(b)))])
     return pts
 
 
@@ -68,15 +73,15 @@ cup = [
     lathe([[r, y] for r, y in FOOT], [0, 0, 0], EDGE, NEAR, pick="k % 6"), lathe([[R4(r), R4(y)] for r, y in cut(0.13, SILL)], [0, 0, 0], MAIN, NEAR, pick="k % 6"), round_(cut(SILL, SPLIT), MAIN, NEAR), round_(cut(SPLIT, TOP), "glaze", NEAR),
     round_([(0.865, 1.085), (0.912, 1.14), (0.88, 1.18), (0.832, 1.14)], EDGE, NEAR), round_([(0.835, 1.14), (0.77, 0.75), (0.52, 0.22)], LINING, NEAR),
     # the wavy line between the colours, lamps under the rim
-    part("tube", MAIN, NEAR, (0, 0, 0), points=glaze(0.21, 0.4), path=wave(BOWL, WY, WH, 6, 7, HALF, 360 - 2 * HALF), pick="k % 6"), rod(0.018, wave(BOWL, WY, WH, 6, 7, HALF, 360 - 2 * HALF, 0.012), EDGE, lv=NEAR, sides=3, pick="k % 6"),
-    part("tube", "bulbs_warm", NEAR, (0, 0, 0), points=[[0.014, -0.062], [0.038, 0.06], [-0.03, 0.0]], path=[[R4(along(BOWL, 0.985) * math.sin(rad(a))), 0.985, R4(along(BOWL, 0.985) * math.cos(rad(a)))] for a in [HALF + (360 - 2 * HALF) * q / 22 for q in range(23)]], fit=True, when="lit"),
+    part("tube", MAIN, NEAR, (0, 0, 0), points=glaze(0.2, 0.34, 0.022), path=wave(BOWL, WY, WH, 6, 6, HALF, 360 - 2 * HALF), pick="k % 6"), rod(0.018, wave(BOWL, WY, WH, 6, 6, HALF, 360 - 2 * HALF, 0.02), EDGE, lv=NEAR, sides=3, pick="k % 6"),
+    part("tube", "bulbs_warm", NEAR, (0, 0, 0), points=[[-0.012, -0.06], [0.022, -0.055], [0.034, 0.06], [0.002, 0.06]], path=[[R4(along(BOWL, 0.985) * math.sin(rad(a))), 0.985, R4(along(BOWL, 0.985) * math.cos(rad(a)))] for a in [HALF + (360 - 2 * HALF) * q / 18 for q in range(19)]], fit=True, when="lit"),
     # the doorway: its frame, the floor inside, the bench all round, the wheel on its post
     rod(0.026, [door_at(TOP + 0.02, -1, -0.02), door_at(0.76, -1, -0.02), door_at(SILL, -1, -0.02), [0, SILL, R4(along(BOWL, SILL) - 0.02)], door_at(SILL, 1, -0.02), door_at(0.76, 1, -0.02), door_at(TOP + 0.02, 1, -0.02)], EDGE, lv=NEAR, pick="k % 6"), flat_on(0.03, [[0.5 * x, 0.5 * y] for x, y in oval(16)], 0.23, "rubber", NEAR),
     lathe([[0.44, 0.26], [0.43, 0.57], [0.73, 0.6]], [0, 0, 0], "leather_black", NEAR, sweep=292, turn=[0, 304, 0]), prism(0.52, [[0.055 * x, 0.055 * y] for x, y in oval(8)], [0, 0.5, 0], "chrome", NEAR, turn=[-90, 0, 0]), flat_on(0.045, [[0.28 * x, 0.28 * y] for x, y in oval(16)], 0.76, "glaze", NEAR), rod(0.024, [[R4(0.28 * si(q * 22.5)), 0.785, R4(0.28 * co(q * 22.5))] for q in range(17)], EDGE, lv=NEAR, sides=3, pick="k % 6"), flat_on(0.012, star(0.19, 0.45, 5), 0.802, MAIN, NEAR, pick="k % 6"),
     # the handle
     rod(0.055, HANDLE, EDGE, lv=NEAR, sides=6, pick="k % 6"), rod(0.05, [[-0.76, 0.86, 0], [-1.1, 0.9, 0], [-1.1, 0.62, 0], [-0.7, 0.42, 0]], EDGE, lv=[1, 1], pick="k % 6"),
     # farther off
-    round_([(0.4, 0.05), (0.75, 0.56)], MAIN, [1, 1]), round_([(0.75, 0.56), (0.8, 0.72), (0.88, 1.16)], "glaze", [1, 1]), round_([(0.86, 1.16), (0.6, 0.3)], LINING, [1, 1]), part("tube", MAIN, [1, 1], (0, 0, 0), points=glaze(0.21, 0.4, 0.02), path=wave(BOWL, WY, WH, 6, 3, HALF, 360 - 2 * HALF), pick="k % 6"), lathe([[0.42, 0.24], [0.42, 0.58], [0.74, 0.58]], [0, 0, 0], "leather_black", [1, 1], sweep=292, turn=[0, 304, 0]), flat_on(0.05, [[0.28 * x, 0.28 * y] for x, y in oval(8)], 0.76, "glaze", [1, 1]),
+    round_([(0.4, 0.05), (0.75, 0.56)], MAIN, [1, 1]), round_([(0.75, 0.56), (0.8, 0.72), (0.88, 1.16)], "glaze", [1, 1]), round_([(0.86, 1.16), (0.6, 0.3)], LINING, [1, 1]), part("tube", MAIN, [1, 1], (0, 0, 0), points=glaze(0.2, 0.34, 0.03), path=wave(BOWL, WY, WH, 6, 3, HALF, 360 - 2 * HALF), pick="k % 6"), lathe([[0.42, 0.24], [0.42, 0.58], [0.74, 0.58]], [0, 0, 0], "leather_black", [1, 1], sweep=292, turn=[0, 304, 0]), flat_on(0.05, [[0.28 * x, 0.28 * y] for x, y in oval(8)], 0.76, "glaze", [1, 1]),
     lathe([[0.45, 0.05], [0.77, 0.63]], [0, 0, 0], MAIN, FAR, pick="k % 6"), lathe([[0.77, 0.63], [0.88, 1.16]], [0, 0, 0], "glaze", FAR), lathe([[0.88, 1.16], [0.5, 0.6]], [0, 0, 0], LINING, FAR, pick="k % 6")]
 HINGE = door_at(0.76, -1, -0.03)
 DW = -2 * HINGE[0] - 0.05
@@ -107,7 +112,7 @@ zone = lambda y0, y1: [(along(BODY, y0), y0), *[p for p in BODY if y0 < p[1] < y
 
 def pot_wave(y, high, tall, slope, m, many=6):
     """The edge of a field of glaze on the pot, with its gilt line."""
-    line = lambda out: wave(BODY, y, high, many, 12, 0.0, 360.0, out, "px", "pz", f"(yf + {LIFT} * pz)")
+    line = lambda out: wave(BODY, y, high, many, 10, 0.0, 360.0, out, "px", "pz", f"(yf + {LIFT} * pz)")
     s = slope * tall
     q = [[f"{R4(0.045 - s)} * px", f"{R4(-tall)} * pz"], ["0.035 * px", 0], [-0.03, 0], [f"{R4(-0.03 - s)} * px", f"{R4(-tall)} * pz"]]
     return [part("tube", m, NEAR, (0, 0, 0), points=q if tall > 0 else q[::-1], path=line(0.0)), rod(0.034, line(0.035), "enamel_yellow", lv=NEAR)]
@@ -125,28 +130,29 @@ def smooth(pts, n):
     return out + [tuple(pts[-1])]
 
 
-SPOUT = smooth([(0.95, 1.5, 0.42), (1.34, 1.75, 0.34), (1.58, 2.3, 0.245), (1.66, 2.95, 0.175), (1.84, 3.45, 0.14), (2.14, 3.72, 0.12)], 3)  # across, up, how thick
+SPOUT = smooth([(0.95, 1.5, 0.42), (1.26, 1.75, 0.33), (1.5, 2.3, 0.24), (1.63, 2.95, 0.175), (1.84, 3.45, 0.14), (2.14, 3.72, 0.12)], 3)  # across, up, how thick
 EAR = smooth([(-0.5, 3.9), (-0.84, 4.16), (-1.26, 4.04), (-1.5, 3.56), (-1.48, 2.96), (-1.3, 2.44), (-1.08, 2.14)], 3)
 CURL = [(-0.62, 3.5), (-0.78, 3.44), (-0.92, 3.56), (-0.9, 3.74), (-0.76, 3.78)]
 
 
 def spout():
-    """The swan neck: from joint to joint slimmer, red, white and red again, with a gilt lip."""
-    out, mid = [], lambda p, q: ((p[0] + q[0]) / 2, (p[1] + q[1]) / 2)
-    for k, p in enumerate(SPOUT):
-        path = ([mid(SPOUT[k - 1], p)] if k else []) + [p[:2]] + ([mid(p, SPOUT[k + 1])] if k + 1 < len(SPOUT) else [])
-        out.append(tube(PX(p[2]), [[PX(x), PY(y), 0] for x, y in path], [0, 0, 0], "pa" if k < 7 or k > 12 else "glaze", NEAR))
+    """The swan neck: short cones laid end to end, red, white and red again, with a gilt lip."""
+    out = []
+    for k, ((x0, y0, r0), (x1, y1, r1)) in enumerate(zip(SPOUT, SPOUT[1:])):
+        dx, dy = f"{R4(x1 - x0)} * px", f"{R4(y1 - y0)} * pz"
+        long = f"(sqrt({dx} * {dx} + {dy} * {dy}) + 0.012)"
+        out.append(part("cyl", "pa" if k < 6 or k > 12 else "glaze", NEAR, (PX((x0 + x1) / 2), f"{PY((y0 + y1) / 2)} - {long} / 2", 0), size=[PX(r0), long, PX(r1)], turn=[0, 0, f"0 - atan2({dx}, {dy})"]))
     return out + [rod(0.2, [[PX(x), PY(y), 0] for x, y, _ in SPOUT[::3]], "pa", lv=FROM_MID), rod(0.045, [[PX(x + 0.13 * math.cos(rad(a)) * 0.8), PY(y - 0.13 * math.cos(rad(a)) * 0.6), PX(0.13 * math.sin(rad(a)))] for x, y in [(2.14, 3.735)] for a in range(0, 361, 30)], "enamel_yellow", lv=NEAR)]
 
 
 pot = [
     turned_([(0.84, 0.0), (0.84, 0.08), (0.76, 0.13), (0.74, 0.76), (0.82, 0.82), (0.84, 0.95), (0.6, 0.97)], "pb"), turned_([(0.78, 0.0), (0.78, 0.95)], "pb", FROM_MID), ringed(0.33, 0.72, "bulbs_white"), ringed(0.68, 0.72, "bulbs_white"),
-    turned_(zone(0.95, 1.68), "glaze"), turned_(zone(1.68, 2.47), "pa"), turned_(zone(2.47, 3.34), "glaze"), turned_(zone(3.34, 4.08), "pa"), pot_wave(1.5, 0.15, -0.36, 0.1, "pa"), pot_wave(2.62, 0.13, 0.34, -0.56, "pa"), pot_wave(3.2, 0.11, -0.28, -0.3, "pa"),
+    turned_(zone(0.95, 1.68), "glaze"), turned_(zone(1.68, 2.78), "pa"), turned_(zone(2.78, 3.06), "glaze"), turned_(zone(3.06, 4.08), "pa"), pot_wave(1.5, 0.15, -0.36, 0.12, "pa"), pot_wave(2.62, 0.13, -0.32, -0.58, "glaze"), pot_wave(3.2, 0.11, 0.28, -0.52, "glaze"),
     turned_([(0.5, 4.02), (0.63, 4.08), (0.65, 4.17), (0.58, 4.21)], "enamel_yellow"), turned_([(0.6, 4.2), (0.55, 4.33), (0.4, 4.48), (0.2, 4.57), (0.07, 4.6)], "pa"), turned_([(0.06, 4.58), (0.15, 4.66), (0.18, 4.76), (0.14, 4.86), (0.0, 4.92)], "enamel_yellow"),
     turned_([(0.7, 0.95), (1.12, 1.3), (1.17, 1.7)], "glaze", FROM_MID), turned_([(1.17, 1.7), (1.0, 2.5)], "pa", FROM_MID), turned_([(1.0, 2.5), (0.57, 3.3)], "glaze", FROM_MID), turned_([(0.57, 3.3), (0.5, 3.9), (0.62, 4.15), (0.3, 4.55), (0.0, 4.9)], "pa", FROM_MID),
-    ringed(4.12, 0.6, "bulbs_warm"), ringed(1.02, 0.79, "bulbs_warm"), ringed(2.0, 1.13, "bulbs_warm", 36), ringed(3.66, 0.45, "bulbs_warm", 20), spout(),
+    ringed(4.12, 0.6, "bulbs_warm"), ringed(1.02, 0.79, "bulbs_warm"), ringed(2.0, 1.15, "bulbs_warm", 36), ringed(3.66, 0.45, "bulbs_warm", 20), spout(),
     tube(PX(0.115), [[PX(x), PY(y), 0] for x, y in EAR], [0, 0, 0], "pa", NEAR), tube(PX(0.075), [[PX(x), PY(y), 0] for x, y in CURL], [0, 0, 0], "enamel_yellow", NEAR, bend=0.1), rod(0.1, [[PX(x), PY(y), 0] for x, y in EAR[::4] + EAR[-1:]], "pa", lv=FROM_MID),
-    *[prism(0.06, [[R4(0.12 * x), R4(0.12 * y)] for x, y in star(1, 0.45, 5)], [PX(R4((along(BODY, 2.92) + 0.01) * si(a))), PY(2.86), PX(R4((along(BODY, 2.92) + 0.01) * co(a)))], "enamel_yellow", NEAR, turn=[-28, a, 0]) for a in range(30, 360, 60)]]
+    *[prism(0.06, [[R4(0.12 * x), R4(0.12 * y)] for x, y in star(1, 0.45, 5)], [PX(R4((along(BODY, 2.86) + 0.08) * si(a))), PY(2.86), PX(R4((along(BODY, 2.86) + 0.08) * co(a)))], "enamel_yellow", NEAR, turn=[-28, a, 0]) for a in range(30, 360, 60)]]
 
 # ------------------------------------------------------------------ the floors
 ray = lambda r0, r1, half, m, y, lv=MID, many=12, first=0, **k: ring(many, f"k * {360 / many} + {first}", 0, y, [prism(0.004, [[f"0 - {r0} * {R4(math.tan(rad(half)))}", f"0 - {r0}"], [f"0 - {r1} * {R4(math.tan(rad(half)))}", f"0 - {r1}"], [f"{r1} * {R4(math.tan(rad(half)))}", f"0 - {r1}"], [f"{r0} * {R4(math.tan(rad(half)))}", f"0 - {r0}"]], [0, 0.002, 0], m, lv, turn=[-90, 0, 0])], "spin", **k)
@@ -189,7 +195,7 @@ FACE = "rf * cos(gin)"
 on_board = lambda pts, y, z, deep, m, lv=NEAR, s=1.0, **k: prism(deep, acw([(R4(s * a), R4(s * b)) for a, b in pts]), [0, f"dk + {R4(SIGN + y)}", f"{FACE} + {z}"], m, lv, **k)
 name = [
     *[q for x in (-1.5, 1.5) for q in (cyl(0.09, SIGN + 0.1, [x, "dk", FACE], "glaze", MID), lathe([[0.19, 0], [0.19, 0.16], [0.13, 0.22], [0.09, 0.3]], [x, "dk", FACE], "pa", MID), *[cyl(0.096, 0.17, [x, f"dk + {R4(0.45 + 0.34 * q_)}", FACE], "pa", MID, hide="bottom") for q_ in range(6)])],
-    on_board(board(0.09), 0, 0, 0.14, "pa", ALL, round=0.02), on_board(board(0.0), 0, 0.075, 0.03, "glaze", MID), on_board(board(0.0), 0, -0.075, 0.03, "glaze", MID), plate("TEA CUPS", 0.56, [0, f"dk + {SIGN + 0.23}", f"{FACE} + 0.105"], "pb", MID, deep=0.05),
+    on_board(board(0.09), 0, 0, 0.14, "pa", ALL, round=0.02), on_board(board(0.0), 0, 0.075, 0.03, "glaze", MID), on_board(board(0.0), 0, -0.075, 0.03, "glaze", MID), plate("TEA CUPS", 0.56, [0, f"dk + {SIGN + 0.23}", f"{FACE} + 0.105"], "pb", MID, deep=0.05), *[on_board([(x + a, b + 0.46) for a, b in star(0.26, 0.45, 5)], 0, -0.1, 0.03, "pb", NEAR) for x in (-1.1, 0, 1.1)],
     bulbs([[R4(x), f"dk + {R4(SIGN + y)}", f"{FACE} + 0.05"] for x, y in [(-1.9, 0.08), (1.9, 0.08)]], "right"), bulbs([[R4(x), f"dk + {R4(SIGN + y)}", f"{FACE} + 0.05"] for x, y in [(-1.86, 0.86), *[(1.72 * co(a), 0.86 + 0.25 * si(a)) for a in range(160, 19, -20)], (1.86, 0.86)]], "right"),
     # a cup of steel and glaze on top
     on_board(SIDE, 1.24, 0, 0.18, "glaze", ALL, 0.62, round=0.03), on_board([(-0.46, 0.0), (0.46, 0.0), (0.7, 0.36), (0.79, 0.66), *[(R4(0.79 - 1.58 * q / 12), R4(0.66 + (0.12 if q % 4 in (1, 2, 3) and q % 4 != 2 else 0.17 if q % 4 == 2 else 0))) for q in range(1, 12)], (-0.79, 0.66), (-0.7, 0.36)], 1.24, 0, 0.21, "pa", MID, 0.62), on_board([(-0.94, 1.16), (0.94, 1.16), (0.94, 1.26), (-0.94, 1.26)], 1.24, 0, 0.23, "enamel_pink", NEAR, 0.62, round=0.02),
@@ -216,7 +222,7 @@ HX, HZ = HINGE[0], HINGE[2]
 ride = recipe("tea_cups", "Tea cups", "Market sizes: turning floor of 10 to 14.5 m with 12 cups for 4 to 5 people, plot of 14.5 to 16 m, up to 5.6 m high, floor at up to 6.5 turns and cups at up to 16 turns per minute; shapes taken from photographs", ["w", "tall_", "w"],
     [length("w", "Largura", "Width", 18.4, 16.4, 21.6, "r"), length("h", "Altura do bule", "Height of the pot", 4.3, 3.9, 5.2, "y", at=["0", "h", "0"]), choice("paint", "Cores das xícaras", "Cup colours", "many", ("many", "Várias", "Several"), ("one", "Iguais", "All alike")), PAINT("one_", "Xícaras", "Cups", "enamel_red", "paint == 1"), PAINT("edge_", "Bordas das xícaras", "Rims of the cups", "enamel_pink", "paint == 1"), PAINT("glaze", "Louça", "Glaze", "glaze_white"), PAINT("pa", "Bule e placas", "Pot and signs", "enamel_red"), PAINT("pb", "Base e letras", "Base and letters", "enamel_blue"), PAINT("metal", "Grade", "Rails", "lacquer_white"), switch("roof", "Cobertura", "Canopy", False), switch("lit", "Lâmpadas", "Bulbs", True), switch("fence", "Grade em volta", "Fence round it", True)],
     [deck, turned("spin", floor_, pot), splash, discs, cups, doors_, on("fence", [fences, gates]), ways_in, name, on("!roof", masts), on("roof", canopy), cabin_],
-    dict(rf="w / 2 - 0.95", dk="0.3", yf="dk + 0.17", yt="yf + 0.04", nd="w >= 20.8 ? 6 : w >= 19.3 ? 5 : w >= 17.7 ? 4 : 3", rc=f"{RS + 0.03} / sin(180 / nd)", rd=f"rc + {RS} + 0.06", rt="max(rd + 0.62, (2 * rd + 0.14) / 1.7320508)", rg="rt + rd + 0.14", pz=f"(h - yf) / {POT}", px="0.88 * clamp(pz, 0.7, 0.9)", tall_=f"roof ? dk + {EAVE + 5.4} : max(h, 5.98)", gin="atan2(1.3, sqrt(rf * rf - 1.69))", gout="2 * atan2(0.35, rf)", bl="sqrt((rf + 1.3) * (rf + 1.3) - (rf - 1.45) * (rf - 1.45)) + 0.9"),
+    dict(rf="w / 2 - 0.95", dk="0.3", yf="dk + 0.17", yt="yf + 0.04", nd="w >= 20.8 ? 6 : w >= 19.3 ? 5 : w >= 17.7 ? 4 : 3", rc=f"{RS + 0.03} / sin(180 / nd)", rd=f"rc + {RS} + 0.06", rt="max(rd + 0.75, (2 * rd + 0.14) / 1.7320508)", rg="rt + rd + 0.14", pz=f"(h - yf) / {POT}", px="0.88 * clamp(pz, 0.7, 0.9)", tall_=f"roof ? dk + {EAVE + 5.4} : max(h, 5.98)", gin="atan2(1.3, sqrt(rf * rf - 1.69))", gout="2 * atan2(0.35, rf)", bl="sqrt((rf + 1.3) * (rf + 1.3) - (rf - 1.45) * (rf - 1.45)) + 0.9"),
     over=0.2, loose=True, clear=dict(front=2),
     moving=[dict(id="spin", name=two("Girar", "Turn"), kind="hinge", axis=[0, 1, 0], at=[0, 0, 0], open=360, seconds=10, loop=True), dict(id="disc", **{"with": "spin"}, name=two("Pratos girando", "Turntables turning"), kind="hinge", each=3, axis=[0, 1, 0], at=[f"rt * sin({A('i')})", 0, f"rt * cos({A('i')})"], open=-360, seconds=7, loop=True, on="spin"),
             dict(id="cup", **{"with": "spin"}, name=two("Xícaras girando", "Cups turning"), kind="hinge", each="3 * nd", axis=[0, 1, 0], at=[CUP_AT("i")[0], 0, CUP_AT("i")[1]], open="i % 2 == 0 ? 360 : -360", seconds=4.2, loop=True, on="disc"),

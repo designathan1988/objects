@@ -55,6 +55,8 @@
   {"shape": "tube", "path": [[0, "yg + 2.65 * s1 + rl * 0.72 + 0.5", 0], [0, "h", 0]], "at": ["xc", 0, 0], "radius": 0.02, "section": "square", "material": "iron", "levels": [0, 1]},
   {"shape": "lathe", "points": [[0, 0], [0.075, 0.075], [0, 0.15]], "at": ["xc", "h - 0.3", 0], "material": "sign_gold", "levels": [0, 0]},
   {"shape": "cyl", "size": ["rl * 0.32", "0.5 * s1", "rl * 0.32"], "at": ["xc", "yg + 0.95 * s1", 0], "material": "lacquer_graphite", "levels": [0, 1]},
+  {"shape": "box", "size": [0.62, "0.88 * s1", 0.05], "at": ["xc", "yg + 0.02", "rl - 0.005"], "round": 0.01, "material": "bridge_green", "levels": [0, 1]},
+  {"shape": "box", "size": [0.05, 0.05, 0.05], "at": ["xc + 0.2", "yg + 0.5 * s1", "rl + 0.035"], "material": "brass", "levels": [0, 0]},
   {"shape": "lathe", "points": [["lr * 0.72", 0], ["lr * 0.9", "0.16 * s1"], ["lr", "0.5 * s1"], ["lr * 0.9", "0.84 * s1"], ["lr * 0.72", "1.0 * s1"], ["lr * 0.68", "1.0 * s1"], ["lr * 0.94", "0.5 * s1"], ["lr * 0.68", 0]], "at": ["xc", "yg + 1.47 * s1", 0], "material": "glass_frosted", "levels": [0, 1], "moves": "beam"},
   {"shape": "cyl", "size": ["0.34 * s1", 0.06, "0.34 * s1"], "at": ["xc", "(yg + 1.97 * s1) + (-(0.06) / 2)", "(i == 0 ? -1 : 1) * lr"], "turn": [90, 0, 0], "count": 2, "pick": "lit ? 0 : 1", "round": 0.02, "material": ["lamp_cool", "glass"], "levels": [0, 1], "moves": "beam"},
   {"shape": "cyl", "size": ["0.38 * s1", 0.04, "0.38 * s1"], "at": ["xc", "(yg + 1.97 * s1) + (-(0.04) / 2)", "(i == 0 ? -1 : 1) * (lr - 0.03)"], "turn": [90, 0, 0], "count": 2, "material": "brass", "levels": [0, 0], "moves": "beam"},

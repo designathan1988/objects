@@ -31,8 +31,8 @@
  ],
  "parts": [
   {"shape": "box", "size": ["w + 0.3", 0.06, 0.8], "at": ["xd", 0, "-ld / 2 + 0.25 + (ld - 0.5) * i / nm"], "count": "nm + 1", "round": 0.01, "material": "concrete_fair", "levels": [0, 2]},
-  {"shape": "cyl", "size": [0.06, "h - 0.31 > 0.05 ? h - 0.31 : 0.05", 0.06], "at": ["xd + (i % 2 == 0 ? -1 : 1) * (w / 2 - 0.4)", 0.06, "-ld / 2 + 0.25 + (ld - 0.5) * floor(i / 2) / nm"], "count": "nm * 2 + 2", "round": 0.008, "material": "steel_brushed", "levels": [0, 1]},
-  {"shape": "box", "size": [0.24, 0.025, 0.24], "at": ["xd + (i % 2 == 0 ? -1 : 1) * (w / 2 - 0.4)", 0.059, "-ld / 2 + 0.25 + (ld - 0.5) * floor(i / 2) / nm"], "count": "nm * 2 + 2", "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.06, "h - 0.31 > 0.05 ? h - 0.31 : 0.05", 0.06], "at": ["xd + (i % 2 == 0 ? -1 : 1) * (w / 2 - 0.25)", 0.06, "-ld / 2 + 0.25 + (ld - 0.5) * floor(i / 2) / nm"], "count": "nm * 2 + 2", "round": 0.008, "material": "steel_brushed", "levels": [0, 1]},
+  {"shape": "box", "size": [0.24, 0.025, 0.24], "at": ["xd + (i % 2 == 0 ? -1 : 1) * (w / 2 - 0.25)", 0.059, "-ld / 2 + 0.25 + (ld - 0.5) * floor(i / 2) / nm"], "count": "nm * 2 + 2", "material": "steel", "levels": [0, 0]},
   {"shape": "box", "size": [0.14, "min(0.24, h - 0.12)", "ld - 0.02"], "at": ["xd + (i - 1.5) * (w - 0.5) / 3", "h - 0.02 - min(0.24, h - 0.12)", 0], "count": 4, "material": "metal", "levels": [0, 2]},
   {"shape": "box", "size": ["w", 0.07, "lm - 0.02"], "at": ["xd", "h - 0.07", "(-ld / 2 + lm * (i + 0.5))"], "count": "nm", "pick": "top", "round": 0.005, "grain": "z", "material": ["steel_tread", "concrete_fair"], "levels": [0, 2]},
   {"shape": "box", "size": ["w + 0.02", 0.14, 0.02], "at": ["xd", "h - 0.142", "(i == 0 ? -1 : 1) * (ld / 2 - 0.02)"], "count": 2, "material": "body", "levels": [0, 1]},

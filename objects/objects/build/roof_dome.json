@@ -24,7 +24,7 @@
   {"id": "rb", "is": "w / 2 - 0.09"},
   {"id": "ww_", "is": "clamp(w * 0.07, 0.3, 1)"},
   {"id": "wh", "is": "min(dm * 0.56, ww_ * 3)"},
-  {"id": "wy", "is": "dm * 0.48 - wh / 2"}
+  {"id": "wy", "is": "dm - wh - min(dm * 0.24, w * 0.12)"}
  ],
  "parts": [
   {"shape": "cyl", "size": ["rb", "dm", "rb"], "at": [0, 0, 0], "hide": ["top", "bottom"], "material": "body", "levels": [0, 2]},

@@ -60,6 +60,8 @@ def track():
     a = dict(w_="(i < 5 ? 1 : -1)", a_="(i % 5 + 0.5) * 36", y="i < 5 ? y0 + rise : y0", cx="i < 5 ? xr : xl", sn="w_ * sin(a_)", cs="cos(a_)")
     at_ = lambda far, y: [f"cx + (r + {far}) * sn", y, f"zm + (r + {far}) * cs"]
     out += [rod(0.036, [at_(0.76, 0.05), at_(0.36, "y - 0.06"), at_(-0.36, "y - 0.06"), at_(-0.76, 0.05)], [0, 0, 0], "metal", MID, count=10, let=a), rod(0.02, [at_(0.68, "0.05 + y * 0.2"), at_(-0.38, "y - 0.1")], [0, 0, 0], "metal", NEAR, count=10, let=a, when="y > 0.95"), box(1.9, 0.04, 0.42, at_(0, 0), "planks", MID, count=10, let=a, turn=[0, "w_ * a_ - 90", 0])]
+    # for afar, one post under each place
+    out += [box(0.12, "y", 0.12, ["x", 0, "zs - 2 * r"], "metal", FAR, count="min(ns_, 9)", let=rear("min(ns_, 9)"), hide="top bottom"), box(0.12, "i < 5 ? y0 + rise : y0", 0.12, ["i < 5 ? xr + r * sin((i + 0.5) * 36) : xl - r * sin((i - 4.5) * 36)", 0, "zm + r * cos((i % 5 + 0.5) * 36)"], "metal", FAR, count=10, hide="top bottom")]
     # the lift: two tyres that push the train up, on arms with their motors
     out += [across([[round(0.21 * co(q * 30), 3), round(0.21 * si(q * 30), 3)] for q in range(12)], 0.13, ["xr - ramp * (0.86 - 0.36 * i)", "y0 + rise * (1 - cos(180 * (0.14 + 0.36 * i))) / 2 - 0.12", "zs"], "rubber", MID, count=2), box(0.62, 0.12, 0.2, ["xr - ramp * (0.86 - 0.36 * i) + 0.2", "y0 + rise * (1 - cos(180 * (0.14 + 0.36 * i))) / 2 - 0.34", "zs + 0.17"], "iron", NEAR, count=2, turn=[0, 0, 24]), cyl(0.1, 0.26, ["xr - ramp * (0.86 - 0.36 * i) + 0.42", "y0 + rise * (1 - cos(180 * (0.14 + 0.36 * i))) / 2 - 0.36", "zs + 0.3"], "motor", NEAR, count=2, turn=[90, 0, 0])]
     # tall lamps shaped like flowers that stand inside the oval and bow inwards, clear of the dragon's head
@@ -164,10 +166,11 @@ def castle():
     wall = [["0 - cw / 2", 0], ["0 - ow", 0], ["0 - ow", "ah - 0.8"], ["0.12 - ow", "ah - 0.42"], ["0.4 - ow", "ah - 0.14"], ["0.85 - ow", "ah"], ["ow - 0.85", "ah"], ["ow - 0.4", "ah - 0.14"], ["ow - 0.12", "ah - 0.42"], ["ow", "ah - 0.8"], ["ow", 0], ["cw / 2", 0]]
     out = [prism(0.26, [*wall, *crest, *[[f"0 - {a}" if not a.startswith("0 -") else a, b] for a, b in crest[::-1]]], [X(0), foot, "zc"], "castle", ALL)]
     # stones round the arch, a cornice of brackets, a string course
-    out += [box(0.3, 0.3, 0.06, [X(f"{side.replace('i', '(i % 2)')} * (ow + 0.15)"), "dk + 0.02 + 0.33 * floor(i / 2)", "zc + 0.14"], "stone_", NEAR, count="2 * floor((ah - 0.8) / 0.33)", round=0.006),
+    out += [box(0.3, 0.3, 0.06, [X(f"{side.replace('i', '(i % 2)')} * (ow + 0.15)"), "dk + 0.02 + 0.33 * floor(i / 2)", "zc + 0.14"], "castle", NEAR, count="2 * floor((ah - 0.8) / 0.33)", round=0.006),
             box("cw + 0.1", 0.1, 0.4, [X(0), "dk + wh - 0.5", "zc"], "tower", MID, round=0.01), box(0.12, 0.16, 0.16, [X("(i + 0.5 - nk / 2) * cw / nk"), "dk + wh - 0.66", "zc + 0.18"], "stone_", NEAR, count="nk")]
     # round towers of blue stones at the corners and beside the board, each with teeth
     out += [cyl("cw * 0.034", "1.0", [X("(i < 2 ? -1 : 1) * cw * (i % 2 == 0 ? 0.475 : 0.268)"), "dk + wh - 0.38", "zc + 0.02"], "tower", ALL, count=4), cyl("cw * 0.038", 0.12, [X("(i < 2 ? -1 : 1) * cw * (i % 2 == 0 ? 0.475 : 0.268)"), "dk + wh + 0.57", "zc + 0.02"], "tower", MID, count=4), box(0.1, 0.13, 0.1, [X("(k < 2 ? -1 : 1) * cw * (k % 2 == 0 ? 0.475 : 0.268) + cw * 0.031 * sin(i * 60)"), "dk + wh + 0.68", "zc + 0.02 + cw * 0.031 * cos(i * 60)"], "tower", NEAR, count=24, let=dict(k="floor(i / 6)"), turn=[0, "i * 60", 0])]
+    out += [box("cw * 0.046", 0.98, 0.3, [X("(floor(i / 3) == 0 ? -1 : 1) * cw * 0.37 + (i % 3 - 1) * cw * 0.055"), "dk + wh - 0.02", "zc"], "castle", FAR, count=6, hide="top bottom"), box("cw * 0.33", 0.6, 0.06, [X(0), "i == 0 ? dk + wh - 0.13 : dk + ah + 0.21", "zc + 0.33"], "cone_a", FAR, count=2, hide="back")]
     # three cones on either side, the middle one taller
     cx, tall = "(k == 0 ? -1 : 1) * cw * 0.37 + (j - 1) * cw * 0.055", "(j == 1 ? 1 : 0)"
     three = dict(count=6, let=dict(k="floor(i / 3)", j="i % 3"))
@@ -194,18 +197,18 @@ def board():
     """The name: DRAGON on a long dragon with its head up and its tail curled, COASTER on the stones below it, both in bulbs."""
     body = [[-1.62, 0.12], [-1.2, -0.16], [-0.5, -0.27], [0.4, -0.27], [1.1, -0.18], [1.52, 0.06], [1.64, 0.42], [1.58, 0.78], [1.52, 1.02], [1.66, 1.08], [1.98, 1.1], [2.04, 1.2], [1.96, 1.32], [1.74, 1.38], [1.58, 1.5], [1.4, 1.46], [1.26, 1.24], [1.24, 0.9], [1.2, 0.68], [1.0, 0.56], [-1.2, 0.56], [-1.42, 0.66], [-1.42, 0.92], [-1.62, 1.08], [-1.86, 1.04], [-1.94, 0.86], [-1.78, 0.9], [-1.64, 0.86], [-1.72, 0.6]]
     y, z = "dk + wh - 0.1", "zc + 0.24"
-    size = "cw / 8.6"
+    size = "cw / 8.2"
     lift = lambda a, b: round(b + 0.38 * max(b - 0.6, 0), 3) if a > 0.9 else b  # the neck of the painted one is long
     grown = lambda pts: [[f"{a} * {size}", f"{lift(a, b)} * {size}"] for a, b in pts]
     fin = lambda x, y_, r: [[round(x - 0.11, 3), y_], [round(x + 0.11, 3), y_], [round(x - r, 3), round(y_ + 0.2, 3)]]
     out = [prism(0.12, grown(body), ["xm", y, z], "scales", ALL), prism(0.05, grown([[-1.55, 0.08], [-1.2, -0.15], [-0.5, -0.255], [0.4, -0.255], [1.1, -0.165], [1.5, 0.07], [1.6, 0.42], [1.55, 0.76], [1.4, 0.44], [1.28, 0.16], [0.95, 0.0], [0.3, -0.08], [-0.5, -0.08], [-1.15, 0.02]]), ["xm", y, f"{z} + 0.075"], "belly", MID), prism(0.05, grown([[1.44, 1.42], [1.24, 1.42], [1.02, 1.24], [1.06, 1.12], [0.98, 0.98], [1.12, 0.9], [1.08, 0.74], [1.3, 0.9], [1.4, 1.16]]), ["xm", y, f"{z} + 0.075"], "mane", MID), *[prism(0.05, grown(fin(x, 0.55, 0.05)), ["xm", y, z], "spine", NEAR) for x in (-1.0, -0.6, -0.2, 0.2, 0.6, 1.0)], prism(0.04, ngon(0.07, 8), [f"xm + 1.62 * {size}", f"{y} + 1.54 * {size}", f"{z} + 0.075"], "white_", NEAR), prism(0.05, ngon(0.035, 6), [f"xm + 1.64 * {size}", f"{y} + 1.54 * {size}", f"{z} + 0.08"], "eye", NEAR)]
-    for text, up in (("DRAGON", f"{y} - 0.13"), ("COASTER", "dk + ah + 0.24")):
-        x = -(sum(DOTS[c][0] for c in text) + 0.75 * (len(text) - 1)) * 0.06 + 0.06
+    for text, up in (("DRAGON", f"{y} - 0.13"), ("COASTER", "dk + ah + 0.21")):
+        x = -(sum(DOTS[c][0] for c in text) + 0.55 * (len(text) - 1)) * 0.06 + 0.06
         for c in text:
             for x0, y0, x1, y1 in DOTS[c][1]:
                 w, hi, mid = (x1 - x0 + 1) * 0.12, (y1 - y0 + 1) * 0.12, round(x + (x0 + x1) * 0.06, 4)
                 out += [box(round(w + 0.07, 3), round(hi + 0.07, 3), 0.05, [f"xm + {mid}", f"{up} + {round(y0 * 0.12 - 0.035, 4)}", f"{z} + 0.13"], "cone_a", MID, hide="back"), strip(round(w, 3), round(hi, 3), [f"xm + {mid}", f"{up} + {round(y0 * 0.12, 4)}", f"{z} + 0.16"], "bulbs_white", MID)]
-            x += (DOTS[c][0] + 0.75) * 0.12
+            x += (DOTS[c][0] + 0.55) * 0.12
     return out
 
 
@@ -255,7 +258,7 @@ def yard():
 # ------------------------------------------------------------------ the whole
 FIXED = dict(iron="iron_black", motor="machine_green", planks="pine", stalk="enamel_green", pad="leather_black", belly="enamel_yellow", rib="enamel_red", mane="enamel_orange", spine="enamel_cream", white_="ivory", eye="lacquer_black", face="flank_", gold="sign_gold", stone_="enamel_cream", plate="galvanised", frame="painted_white", bell_a="enamel_pink", bell_b="enamel_turquoise", trim="enamel_yellow", cone_b="enamel_yellow", yellow="enamel_yellow")
 SUMS = dict(dk="1.0", y0="0.8", rise="top_ - y0", zc="d / 2 - 1.45", zs="zc - 2.4", r="min((zs + d / 2 - 1.35) / 2, (w - 16.2) / 2)", zm="zs - r", ls="w - 2 * r - 2.5", xl="0 - ls / 2", xr="ls / 2", ramp="clamp(rise * 3, 4, 6.4)", nt=f"min(cars + 1, floor((ls - ramp - 1.5) / {PITCH}))", xm="(xl + xr - ramp) / 2", whole="2 * ls + 6.2832 * r", x0=f"xm + ({LEAD} + {PITCH} * (nt - 2)) / 2 - 0.1",
-            cw="clamp(ls - ramp - 1.8, 7.4, 8.8)", ow="cw * 0.42", wh="(h - dk) * 0.68", ah="min(wh - 1.36, 3.5)", nk="round(cw / 0.32)", nh="round(cw / 1.7)", nr="round(cw / 1.1)", fr="cw / (2 * nr)", np="round((ow - 1.35) / 0.075)",
+            cw="clamp(ls - ramp - 1.8, 7.4, 8.8)", ow="cw * 0.42", wh="(h - dk) * 0.645", ah="min(wh - 1.32, 3.5)", nk="round(cw / 0.32)", nh="round(cw / 1.7)", nr="round(cw / 1.1)", fr="cw / (2 * nr)", np="round((ow - 1.35) / 0.075)",
             ne="round(ls / 0.95)", nl="round(ramp / 0.8)", nf="round((ls - ramp) / 1.1)", nb="round(3.1416 * r / 0.95)", ns_="round(ls / 2.1)", nz="round(d / 2.4)", nx="round(w / 2.4)", slow_="1.7", trip="(xr - xm + 3.1416 * r) / slow_ + (whole - (xr - xm) - 3.1416 * r) / 4")
 
 
