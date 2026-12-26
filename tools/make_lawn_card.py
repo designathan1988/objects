@@ -1,4 +1,4 @@
-"""Draws a strip of lawn for `card` into objects/textures: card_lawn.png, blades of grass close together, darker at their foot, that joins itself left and right.
+"""Draws a strip of lawn for `card` into objects/textures: card_lawn.png, blades of grass close together, darker at their foot, lower and thinner towards both ends, so that no end is seen.
 From nothing but numbers. Neutral grey whose mean is 0.5 in linear light, the outline in the alpha. Usage: python3 tools/make_lawn_card.py"""
 import os
 import numpy as np
@@ -15,7 +15,7 @@ def blade(d, r, x, tall, lean, wide, tone):
     t = np.linspace(0, 1, 9)
     cx, cy = x + lean * t ** 1.9, H - tall * (t - 0.18 * abs(lean) / tall * t ** 3)
     half = wide / 2 * (1 - t ** 2.2) + 0.25
-    for off in (-W, 0, W):
+    for off in (0,):
         for sides, shade in (((-1, 1), tone), ((0, 1), tone * 1.13)):
             left, right = [[((cx[k] + s * half[k] + off) * FINE, cy[k] * FINE) for k in range(9)] for s in sides]
             for k in range(8):  # darker at the foot, where the others stand in its light
@@ -27,7 +27,9 @@ im = Image.new("RGBA", (W * FINE, H * FINE), (120, 120, 120, 0))
 d, r = ImageDraw.Draw(im), np.random.default_rng(12)
 for row, (many, low, high) in enumerate(((190, 120, 245), (230, 90, 200), (240, 60, 150), (200, 35, 100))):  # the tallest behind
     for x in (np.arange(many) + r.uniform(-0.6, 0.6, many)) * W / many:
-        tall = r.uniform(low, high)
+        end = min(x, W - x) / W / 0.2  # 0 at the ends of the strip, 1 from a fifth of its length on
+        if end < 0.02 or r.uniform() > 0.35 + end: continue
+        tall = r.uniform(low, high) * min(1, 0.3 + 0.7 * end)
         blade(d, r, x, tall, r.normal(0, 0.30) * tall, r.uniform(6, 11), r.uniform(150, 232) * (0.9 + 0.035 * row))
 a = np.asarray(im.resize((W, H), Image.BOX), float) / 255
 alpha, c = a[..., 3], lin(a[..., 0])

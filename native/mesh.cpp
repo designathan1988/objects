@@ -1153,7 +1153,7 @@ class Mesh::Maker {
       return q;
     };
     // The sheet as a whole: what a corner looks to where two corners are one, and it has no two ways of its own.
-    const Vec sheet_wide = across({d[0] - b[0], d[1] - b[1], d[2] - b[2]}, {a[0] - c[0], a[1] - c[1], a[2] - c[2]});
+    const Vec sheet_wide = across({d[0] - b[0], d[1] - b[1], d[2] - b[2]}, {c[0] - a[0], c[1] - a[1], c[2] - a[2]});
     struct Knot { Vec q, n; double u, v; };
     std::array<Knot, 49> grid;
     std::size_t many = 0;

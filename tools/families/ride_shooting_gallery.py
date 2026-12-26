@@ -95,7 +95,7 @@ XW, XS = "0 - w * 0.17", "w * 0.23"
 CORNERS = [f"{TWO} * (w / 2 - 0.12)", f"(i < 2 ? {FZ} - 0.10 : {BZ} + 0.10)"]
 half_disc = lambda r, n: [[round(r * co(180 * q / n), 4), round(r * si(180 * q / n), 4)] for q in range(n + 1)]
 booth = [
-    box("w - 0.1", 0.08, f"{DEPTH} - 0.1", [0, YF - 0.08, MIDDLE], "tread_dark", MID), both(box(0.09, 0.14, f"{DEPTH} - 0.1", [f"{SIDE} * w * 0.36", 0.24, MIDDLE], "graphite", NEAR)),
+    box("w - 0.1", 0.08, f"{DEPTH} - 0.62", [0, YF - 0.08, MIDDLE], "graphite", MID), both(box(0.09, 0.14, f"{DEPTH} - 0.1", [f"{SIDE} * w * 0.36", 0.24, MIDDLE], "graphite", NEAR)),
     prism(0.04, skirt, [0, 0, f"{FZ} - 0.02"], "pa", ALL), prism(0.04, skirt, [0, 0, f"{BZ} + 0.02"], "pc", ALL), box("w", 2.80 - YC + 0.06, 0.04, [0, YC - 0.06, f"{BZ} + 0.02"], "pc", ALL),
     [[cyl(0.29, 0.20, [f"{XW} + {x}", 0.19, z], "rubber", MID, turn=[90, 0, 0], round=0.02), prism(0.21, star(0.17, 0.17, 8), [f"{XW} + {x}", 0.29, z], "steel_brushed", NEAR), prism(0.22, star(0.05, 0.05, 5), [f"{XW} + {x}", 0.29, z], "graphite", NEAR)] for x in (-0.335, 0.335) for z in (f"{FZ} - 0.17", f"{BZ} + 0.17")],
     # painted sides in stripes; jacks on timber

@@ -36,4 +36,11 @@ if (!recipes) for (const round of [0.004, 0.01, 0.02, 0.03]) { // a soft edge wi
   const side = (a, b, x, y) => (b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0]), covered = (x, y) => faces.some(([a, b, q]) => { const s = [side(a, b, x, y), side(b, q, x, y), side(q, a, x, y)]; return Math.abs(side(a, b, ...q)) > 1e-12 && (s.every(v => v > -1e-9) || s.every(v => v < 1e-9)) }); let lost = 0, shut = 0;
   for (let i = 0; i < 40; i++) for (let j = 0; j < 40; j++) { const x = (i + 0.5) / 40, y = (j + 0.5) / 40, far = Math.max(Math.abs(x - 0.5), Math.abs(y - 0.5)); if (far < 0.198 && covered(x, y)) shut++; if (far > 0.202 + round && far < 0.498 - round && !covered(x, y)) lost++ } if (lost || shut) fail(`a plate with an edge of ${round}: ${shut} places of its hole are shut, ${lost} of its face are missing`);
 }
+if (!recipes) for (let twin = 0; twin < 4; twin++) for (const sag of [0, 0.05]) for (let level = 0; level < 3; level++) { // a sheet with two corners in one place: every point looks where its faces look
+  const points = [[0, 0, 0], [1, 0, 0], [1, 0.2, 1], [0, 0.2, 1]]; points[twin] = [...points[(twin + 1) % 4]]; seen++; let wrong = 0;
+  for (const b of mesh([{ shape: 'sheet', size: [0.01], points, sag, at: [0, 0, 0], turn: [0, 0, 0], material: 'a', levels: [0, 2], part: 0, copy: 0, of: 1 }], level, {}, new Map()).values()) for (let k = 0; k < b.indices; k += 3) {
+    const v = [0, 1, 2].map(w => b.index[k + w] * 3), [A, B, C] = v.map(i => b.position.slice(i, i + 3)), u = [0, 1, 2].map(i => B[i] - A[i]), w = [0, 1, 2].map(i => C[i] - A[i]), N = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+    if (Math.hypot(...N) > 1e-9) for (const i of v) if (N[0] * b.normal[i] + N[1] * b.normal[i + 1] + N[2] * b.normal[i + 2] < 0) wrong++; }
+  if (wrong) fail(`a sheet whose corners ${twin} and ${(twin + 1) % 4} are one, sag ${sag}, level ${level}: ${wrong} points look the wrong way`);
+}
 console.log(bad ? `${bad} faults` : `${seen} meshes, no fault`); process.exitCode = bad ? 1 : 0;

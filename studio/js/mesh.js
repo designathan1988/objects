@@ -222,7 +222,7 @@ function tube(p, level) {
 // ---------------------------------------------------------------- sheet, card
 function sheet(p, level) {
   const [a, b, c, d] = p.points, n = p.flat ? 1 : [6, 2, 1][level], sag = level < 2 ? p.sag ?? 0 : 0, thick = p.thick ?? p.size[0], grid = [], lu = Math.hypot(...b.map((v, k) => v - a[k])), lv = Math.hypot(...d.map((v, k) => v - a[k]));
-  const X = (v, w) => [v[1] * w[2] - v[2] * w[1], v[2] * w[0] - v[0] * w[2], v[0] * w[1] - v[1] * w[0]], whole = X(d.map((v, k) => v - b[k]), a.map((v, k) => v - c[k])); // the sheet as a whole: what a corner looks to where two corners are one
+  const X = (v, w) => [v[1] * w[2] - v[2] * w[1], v[2] * w[0] - v[0] * w[2], v[0] * w[1] - v[1] * w[0]], whole = X(d.map((v, k) => v - b[k]), c.map((v, k) => v - a[k])); // the sheet as a whole: what a corner looks to where two corners are one
   const at = (s, t) => { const q = [0, 1, 2].map(k => (a[k] * (1 - s) + b[k] * s) * (1 - t) + (d[k] * (1 - s) + c[k] * s) * t); q[1] -= sag * 16 * s * (1 - s) * t * (1 - t); return q };
   for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) { const s = i / n, t = j / n, e = 1e-3, q = at(s, t), u = at(s + e, t).map((v, k) => v - q[k]), w = at(s, t + e).map((v, k) => v - q[k]), S = X(w, u), N = Math.hypot(...S) > 1e-14 ? S : whole, l = Math.hypot(...N) || 1; grid.push([q, N.map(v => v / l), s * lu, t * lv]) }
   for (const way of level === 2 ? [1] : [1, -1]) { const first = to.vertices; for (const [q, N, u, v] of grid) vertex(...q.map((x, k) => x + N[k] * way * thick / 2), N[0] * way, N[1] * way, N[2] * way, u, v); for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const k = first + j * (n + 1) + i; way > 0 ? quad(k, k + n + 1, k + n + 2, k + 1) : quad(k, k + 1, k + n + 2, k + n + 1) } }

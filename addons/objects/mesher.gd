@@ -1281,9 +1281,9 @@ func _sheet(p: ObjectRecipe.Part, level: int) -> void:
 			u.y -= sag * 16.0 * (1.0 - 2.0 * s) * t * (1.0 - t)
 			v.y -= sag * 16.0 * s * (1.0 - s) * (1.0 - 2.0 * t)
 			var normal: Vector3 = v.cross(u).normalized()
-			lifts[j * (n + 1) + i] = normal * half
 			if normal == Vector3.ZERO:
 				normal = face
+			lifts[j * (n + 1) + i] = normal * half
 			_put(at + lifts[j * (n + 1) + i], normal, s * lu, t * lv, _along(u, normal), -1.0)
 	var wide: int = n + 1
 	var first: int = _n - wide * wide
