@@ -129,7 +129,7 @@ def fish(z, y, s):
     at = lambda d, dz=0.0: [R4(mid + (big + d) * math.cos(rad(a)) - dz * math.sin(rad(a))), y, R4(z + dz * math.cos(rad(a)))]
     return [prism(0.02, [[R4(s * u), R4(s * v)] for u, v in FISH_FINS], at(0.02), "fin_c", NEAR, turn=[0, R4(90 - a), 0]),
             prism(R4(0.12 * s), acw([(R4(s * u), R4(s * v)) for u, v in FISH_BODY]), at(0.03), "fish_c", NEAR, turn=[0, R4(90 - a), 0], round=R4(0.055 * s)),
-            prism(0.012, [[R4(0.024 * s * u), R4(0.024 * s * v)] for u, v in oval(8)], [*at(0.03 + 0.06 * s, 0.13 * s)[:1], R4(y + 0.035 * s), at(0.03 + 0.06 * s, 0.13 * s)[2]], "plastic_black", NEAR, turn=[0, R4(90 - a), 0])]
+            prism(0.012, [[R4(0.024 * s * u), R4(0.024 * s * v)] for u, v in oval(6)], [*at(0.03 + 0.06 * s, 0.13 * s)[:1], R4(y + 0.035 * s), at(0.03 + 0.06 * s, 0.13 * s)[2]], "plastic_black", NEAR, turn=[0, R4(90 - a), 0])]
 
 
 def frame(half, low, high):
@@ -144,7 +144,7 @@ car = [
     flat_on(0.27, plan(0.02, 3, 2), 0.05, "silver_lacquer", MID), flat_on(0.012, plan(-0.05, 1, 1), 0.045, "graphite", MID),
     shell(1, 0.16), shell(-1, 0.18),
     # the nose: a dark field with fishes, two lamps in the bumper
-    round_the(1, [(0.006, 0.4), (0.006, 0.86)], "sea_deep", NEAR, 17.5), frame(17.5, 0.4, 0.86), *fish(0.02, 0.625, 1.0),
+    round_the(1, [(0.006, 0.4), (0.006, 0.86)], "sea_deep", NEAR, 15.6), *[box(0.012, 0.35, 0.07, [R4(bow(1)[1] + bow(1)[0] * math.cos(rad(16.5))), 0.455, R4(g * bow(1)[0] * math.sin(rad(16.5)))], "sea_deep", NEAR, turn=[0, -g * 16.5, 0], hide="top bottom left") for g in (1, -1)], frame(17.5, 0.4, 0.86), *fish(0.02, 0.625, 1.0),
     *[q for g in (1, -1) for q in (prism(0.03, acw([(-0.17, -0.055), (-0.14, -0.08), (0.14, -0.08), (0.17, -0.055), (0.17, 0.055), (0.14, 0.08), (-0.14, 0.08), (-0.17, 0.055)]), [0.777, 0.19, g * 0.36], "plastic_black", NEAR, turn=[0, 90 - g * 11, 0]), box(0.25, 0.09, 0.02, [0.797, 0.145, g * 0.363], "lamp_cool", NEAR, turn=[0, 90 - g * 11, 0], hide="back"))],
     # bench and back, the bar across the knees, a rail round nose and tail
     side_view(1.16, [(-0.6, 0.33), (-0.04, 0.33), (-0.03, 0.5), (-0.44, 0.47), (-0.55, 1.0), (-0.61, 1.0)], "leather_black", NEAR, round=0.02), rod(0.022, [[0.26, 0.86, 0.6], [-0.02, 0.8, 0.5], [-0.02, 0.8, -0.5], [0.26, 0.86, -0.6]], "enamel_yellow", lv=NEAR, sides=4), rail(1, 0.2, 0.9, 1.05), rail(-1, 0.22, 0.9, 1.05),

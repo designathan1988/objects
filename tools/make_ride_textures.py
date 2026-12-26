@@ -1,10 +1,15 @@
 """Pictures for the rides, drawn here from nothing: the twist of a brass pole, the painted checks of a step, sheets of a rink's floor.
-Usage: python3 tools/make_ride_textures.py      writes twist, checks_red, checks_blue, rink_floor and the picture card_mesh.png into objects/textures
+Usage: python3 tools/make_ride_textures.py      writes twist, checks_red, checks_blue, rink_floor the sides and cloths of the carousel's horses and the picture card_mesh.png into objects/textures
 A twisted pole is a `cyl` with `fit`, its radius tile_m / (2 pi): the twist then closes round it. Checks go on a riser as tall as tile_m."""
+import math
 import os
+import sys
 import numpy as np
-from PIL import Image
-OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "objects", "textures")
+from PIL import Image, ImageDraw, ImageFilter
+HERE = os.path.dirname(os.path.abspath(__file__))
+OUT = os.path.join(os.path.dirname(HERE), "objects", "textures")
+sys.path.append(os.path.join(HERE, "families"))
+import ride_carousel_horse as horse
 srgb = lambda a: np.where(a <= 0.0031308, a * 12.92, 1.055 * np.maximum(a, 0) ** (1 / 2.4) - 0.055)
 linear = lambda text: np.array([((int(text[k:k + 2], 16) / 255 + 0.055) / 1.055) ** 2.4 for k in (0, 2, 4)])
 
@@ -77,8 +82,181 @@ def mesh(cells=24, size=1536):
     Image.fromarray(np.uint8(np.dstack([srgb(grey)] * 3 + [wire]) * 255 + 0.5)).save(os.path.join(OUT, "card_mesh.png"), optimize=True)
 
 
+class Brush:
+    """Paints in the horse's own metres on a square picture `tile` metres wide."""
+    def __init__(self, ground, tile, shift, size):
+        self.k, self.shift, self.size = size / tile, shift, size
+        self.im = Image.new("RGB", (size, size), ground)
+        self.d = ImageDraw.Draw(self.im)
+
+    def at(self, points):
+        return [((p[0] + self.shift[0]) * self.k, self.size - (p[1] + self.shift[1]) * self.k) for p in points]
+
+    def fill(self, points, colour):
+        self.d.polygon(self.at(points), fill=colour)
+
+    def dot(self, x, y, r, colour, flat=1.0):
+        (px, py), = self.at([(x, y)])
+        self.d.ellipse([px - r * self.k, py - r * flat * self.k, px + r * self.k, py + r * flat * self.k], fill=colour)
+
+    def stroke(self, points, colour, wide=None, by=0.0, off=0.0):
+        """A line that swells and thins: points (x, y, how wide), or all as wide as `wide`. `by`: so much wider; `off`: moved up."""
+        for x, y, *t in horse.fine([(*p[:2], wide if wide else p[2]) for p in points], False, 40):
+            self.dot(x, y + off, max(t[0] / 2 + by, 0.0006), colour)
+
+    def scroll(self, points, colour, edge, light):
+        """A gilt leaf: a dark edge, the leaf, a light along its back."""
+        self.stroke(points, edge, by=0.0045)
+        self.stroke(points, colour)
+        self.stroke([(x, y, t * 0.22) for x, y, t in points], light, off=0.004)
+
+
+curl = lambda x, y, r, start, turns, wide, n=9, tail=0.25: [(x + r * (1 - 0.8 * q / (n - 1)) * math.cos(math.radians(start + 360 * turns * q / (n - 1))), y + r * (1 - 0.8 * q / (n - 1)) * math.sin(math.radians(start + 360 * turns * q / (n - 1))), wide * (tail + (1 - tail) * math.sin(math.pi * min(1, 0.15 + q / (n - 1))))) for q in range(n)]
+GILT, GLOW, SEAM = "#d99a1e", "#ffe28a", "#5a2a10"
+COATS = {"cream": ("#f0dcae", "#b88a4c", "#1f5aa8", "#b3202a", "#7a4a20"), "grey": ("#eceae6", "#8f959e", "#b3202a", "#1f5aa8", "#4a4c55"), "black": ("#24232b", "#0c0b10", "#c0262c", "#2a72c4", "#d99a1e"), "bay": ("#a3582a", "#5e2a12", "#17704a", "#e9d9a8", "#3c1a0c")}
+
+
+def painted_horse(name, size=3072, kept=1536):
+    """The side of a horse as a fairground painter does it: shaded muscles, scrolls on shoulder and haunch, bridle, eye with its lids, red nostril, teeth, bands on
+    the legs, dark hooves."""
+    coat, shade, one, two, line = COATS[name]
+    b = Brush(coat, horse.TILE, horse.SHIFT, size)
+    # muscles: soft dark lines first
+    soft = Image.new("L", (size, size), 0)
+    s = Brush(coat, horse.TILE, horse.SHIFT, size)
+    s.im, s.d = soft, ImageDraw.Draw(soft)
+    for path in (((-0.33, 0.02, 0.03), (-0.2, -0.06, 0.05), (-0.05, -0.17, 0.04)), ((0.47, -0.1, 0.03), (0.5, 0.05, 0.05), (0.56, 0.16, 0.03)), ((0.62, -0.13, 0.03), (0.71, -0.03, 0.05), (0.74, 0.08, 0.03)), ((-0.19, 0.4, 0.02), (-0.27, 0.33, 0.045), (-0.34, 0.3, 0.02)), ((-0.42, 0.42, 0.012), (-0.35, 0.44, 0.03), (-0.29, 0.5, 0.012)), ((-0.1, 0.28, 0.03), (-0.2, 0.16, 0.05), (-0.3, 0.12, 0.03))):
+        s.stroke(path, 200)
+    for leg in horse.FORE + horse.HIND:
+        half = len(leg) // 2
+        s.stroke([(x, y, 0.016) for x, y in leg[1:half]], 190)
+    mask = np.asarray(soft.resize((kept, kept), Image.BOX).filter(ImageFilter.GaussianBlur(kept * 0.006)), np.float32)[..., None] / 255
+    if name == "grey":
+        rng = np.random.default_rng(4)
+        for _ in range(420):
+            b.dot(rng.uniform(-0.35, 0.85), rng.uniform(-0.4, 0.55), rng.uniform(0.006, 0.014), "#f8f7f4")
+            b.dot(rng.uniform(-0.35, 0.85), rng.uniform(-0.4, 0.55), rng.uniform(0.004, 0.009), "#d2d3d6")
+    # shoulder and haunch: a coloured field in a gilt frame, a scroll that rolls up in it, leaves that run out down the leg
+    for cx, cy, r, way, field in ((0.625, 0.045, 0.098, 1, one), (-0.165, 0.005, 0.078, -1, two)):
+        b.dot(cx, cy, r * 1.12, SEAM)
+        b.dot(cx, cy, r * 1.06, GILT)
+        b.dot(cx, cy, r * 0.92, field)
+        turned = lambda points: [(cx + way * (x - cx), y, t) for x, y, t in points]
+        b.scroll(turned(curl(cx + r * 0.1, cy, r * 0.74, 200, 1.25, r * 0.3)), GILT, SEAM, GLOW)
+        for a in (20, 75, 130):
+            b.scroll(turned([(cx + r * 0.95 * math.cos(math.radians(a)), cy + r * 0.95 * math.sin(math.radians(a)), r * 0.05), (cx + r * 1.2 * math.cos(math.radians(a + 14)), cy + r * 1.2 * math.sin(math.radians(a + 14)), r * 0.16), (cx + r * 1.22 * math.cos(math.radians(a + 34)), cy + r * 1.22 * math.sin(math.radians(a + 34)), r * 0.03)]), two if field == one else one, SEAM, GLOW)
+        b.dot(cx + way * r * 0.1, cy, r * 0.13, "#f6e6bd")
+    for path in (((0.655, -0.07, 0.012), (0.72, -0.13, 0.036), (0.79, -0.175, 0.02), (0.81, -0.215, 0.006)), ((-0.215, -0.075, 0.012), (-0.295, -0.105, 0.034), (-0.375, -0.145, 0.02), (-0.42, -0.185, 0.006)), ((0.6, -0.08, 0.01), (0.625, -0.15, 0.028), (0.68, -0.23, 0.006)), ((-0.16, -0.085, 0.01), (-0.215, -0.155, 0.028), (-0.29, -0.23, 0.006))):
+        b.scroll(path, GILT, SEAM, GLOW)
+    # legs: a painted band over the fetlock, hair at the pastern, hoof
+    for leg in horse.FORE + horse.HIND:
+        half = len(leg) // 2
+        low, up = [((leg[half - 1 - q][0] + leg[half + q][0]) / 2, (leg[half - 1 - q][1] + leg[half + q][1]) / 2) for q in (0, 1)]
+        dx, dy = low[0] - up[0], low[1] - up[1]
+        across = lambda u, half_wide: [(up[0] + dx * u - dy / math.hypot(dx, dy) * w, up[1] + dy * u + dx / math.hypot(dx, dy) * w) for w in (-half_wide, half_wide)]
+        band = lambda u0, u1, colour: b.fill(across(u0, 0.09) + across(u1, 0.09)[::-1], colour)
+        band(0.3, 1.6, "#231c1c")
+        band(0.22, 0.34, GILT)
+        band(-0.35, -0.22, GILT)
+        band(-0.22, -0.02, one)
+        band(-0.02, 0.08, GILT)
+    # neck: a ribbon with a gilt edge that runs down in front of the mane
+    ribbon = [(-0.265, 0.34, 0.03), (-0.255, 0.24, 0.075), (-0.215, 0.13, 0.085), (-0.16, 0.06, 0.03)]
+    b.stroke(ribbon, SEAM, by=0.011)
+    b.stroke(ribbon, GILT, by=0.007)
+    b.stroke(ribbon, one)
+    for u, (x, y, t) in enumerate(horse.fine(ribbon, False, 2)[1:-1]):
+        b.dot(x, y, 0.013, GLOW if u % 2 else two)
+        b.dot(x, y, 0.006, SEAM)
+    # head: bridle with its buckle, rosettes, red nostril, teeth, eye
+    for path in (((-0.215, 0.61), (-0.225, 0.5), (-0.27, 0.41), (-0.345, 0.35), (-0.44, 0.338)), ((-0.43, 0.5), (-0.425, 0.42), (-0.425, 0.35), (-0.43, 0.24)), ((-0.205, 0.565), (-0.29, 0.59))):
+        b.stroke([(*p, 0.034) for p in path], SEAM, by=0.004)
+        b.stroke([(*p, 0.034) for p in path], two)
+        b.stroke([(*p, 0.034) for p in path], GILT, wide=0.007, off=0.011)
+        b.stroke([(*p, 0.034) for p in path], GILT, wide=0.007, off=-0.011)
+    for x, y in ((-0.222, 0.545), (-0.426, 0.372)):
+        b.dot(x, y, 0.03, SEAM)
+        b.dot(x, y, 0.026, GILT)
+        b.dot(x, y, 0.015, one)
+        b.dot(x, y, 0.007, GLOW)
+    b.stroke(((-0.53, 0.4, 0.01), (-0.505, 0.415, 0.03), (-0.48, 0.405, 0.012)), "#2a0c0c", by=0.008)
+    b.stroke(((-0.527, 0.4, 0.008), (-0.505, 0.413, 0.022), (-0.485, 0.405, 0.008)), "#d8242a")
+    b.stroke(((-0.6, 0.325, 0.045), (-0.52, 0.322, 0.042), (-0.455, 0.346, 0.016)), "#a8161c")
+    for x, y0, y1 in [(-0.545 + 0.022 * q, 0.352 + 0.001 * q, 0.334) for q in range(4)] + [(-0.52 + 0.022 * q, 0.29 + 0.012 * q, 0.31 + 0.009 * q) for q in range(3)]:
+        b.fill([(x - 0.009, y0), (x + 0.009, y0), (x + 0.008, y1), (x - 0.008, y1)], "#fbf6e6")
+    ex, ey = horse.EYE
+    almond = lambda grow: [(ex + (0.036 + grow) * math.cos(a), ey + (0.02 + grow) * math.sin(a) * (1 if math.sin(a) > 0 else 0.8)) for a in np.linspace(0, 2 * math.pi, 40)]
+    b.fill(almond(0.011), "#2a1210")
+    b.fill(almond(0.0), "#fdfaf0")
+    b.dot(ex - 0.006, ey, 0.0185, "#6b3410")
+    b.dot(ex - 0.006, ey, 0.0105, "#0b0808")
+    b.dot(ex - 0.012, ey + 0.007, 0.0045, "#ffffff")
+    b.stroke(((ex - 0.05, ey + 0.006, 0.004), (ex - 0.01, ey + 0.037, 0.009), (ex + 0.045, ey + 0.02, 0.004)), line)
+    b.stroke(((ex - 0.045, ey - 0.024, 0.003), (ex, ey - 0.032, 0.006), (ex + 0.04, ey - 0.018, 0.003)), line)
+    # what the edges show is plain coat
+    k = b.k
+    for y0, y1 in ((0, 0.23), (1.77, 2.0)):
+        b.d.rectangle([0, size - y1 * k, size, size - y0 * k], fill=coat)
+    pic = np.asarray(b.im.resize((kept, kept), Image.LANCZOS), np.float32) / 255
+    dark = linear(shade[1:])
+    pic = np.where(pic <= 0.04045, pic / 12.92, ((pic + 0.055) / 1.055) ** 2.4)
+    pic = pic * (1 - 0.55 * mask) + dark * 0.55 * mask
+    high = np.asarray(b.im.convert("L").resize((kept // 2, kept // 2), Image.LANCZOS), np.float32) / 255
+    Image.fromarray(np.uint8(np.clip(srgb(pic * 0.5), 0, 1) * 255 + 0.5)).save(os.path.join(OUT, f"horse_{name}_colour.jpg"), quality=88, subsampling=0, optimize=True)
+    return high
+
+
+def horse_relief(high):
+    """One relief and one gloss for all the horses: enamel, the painted lines a little raised."""
+    dx, dy = np.roll(high, -1, 1) - np.roll(high, 1, 1), np.roll(high, -1, 0) - np.roll(high, 1, 0)
+    v = np.dstack([-dx * 0.9, dy * 0.9, np.ones_like(high)])
+    normal = v / np.linalg.norm(v, axis=2, keepdims=True) * 0.5 + 0.5
+    rough = np.full_like(high, 0.5)
+    for tag, a in (("normal", normal), ("orm", np.dstack([np.ones_like(rough), rough, np.ones_like(rough)]))):
+        for name in COATS:
+            Image.fromarray(np.uint8(np.clip(a, 0, 1) * 255 + 0.5)).save(os.path.join(OUT, f"horse_{name}_{tag}.jpg"), quality=88, subsampling=0, optimize=True)
+
+
+def saddle_cloth(name, ground, stripe, size=2304, kept=768):
+    """A saddle cloth, one metre wide, moved 35 cm to the right and 50 cm up: stripes in a scrolled border. Its edge shows the lowest 20 cm: a gilt roll of tassels."""
+    b = Brush(ground, 1.0, (0.35, 0.5), size)
+    edge = horse.evened(horse.CLOTH, 11)
+    for q in range(-14, 30):
+        x = q * 0.036
+        b.fill([(x, -0.3), (x + 0.018, -0.3), (x + 0.018, 0.4), (x, 0.4)], stripe)
+    ringed = lambda by, wide, colour: b.stroke([(*p, wide) for p in horse.grown(edge, by) + horse.grown(edge, by)[:1]], colour)
+    ringed(-0.07, 0.056, ground)
+    ringed(-0.098, 0.01, GILT)
+    ringed(-0.042, 0.01, GILT)
+    around = horse.evened(horse.grown(edge, -0.07), 24)
+    for q, (x, y) in enumerate(around):
+        b.scroll(curl(x, y, 0.017, 90 * (q % 4), 1.1 if q % 2 else -1.1, 0.0075, 7), GILT, SEAM, GLOW)
+    k = b.k
+    for y0, y1 in ((0, 0.235), (0.77, 1.0)):
+        b.d.rectangle([0, size - y1 * k, size, size - y0 * k], fill="#a8701a")
+        for q in range(64):
+            b.d.rounded_rectangle([(q / 64 + 0.002) * size, size - y1 * k, ((q + 1) / 64 - 0.002) * size, size - y0 * k], radius=size * 0.004, fill="#e3a72c" if q % 2 else "#f1c04a")
+    pic = np.asarray(b.im.resize((kept, kept), Image.LANCZOS), np.float32) / 255
+    pic = np.where(pic <= 0.04045, pic / 12.92, ((pic + 0.055) / 1.055) ** 2.4)
+    save(name, pic * 0.5, pic.mean(2), 0.9, np.full((kept, kept), 0.5), np.ones((kept, kept)))
+
+
+def strands(size=512):
+    """Carved hair: grooves that run along and swing a little; neutral, for gilt or cream."""
+    y, x = np.mgrid[0:size, 0:size] / size
+    v = y + 0.035 * np.sin(2 * np.pi * x) + 0.012 * np.sin(2 * np.pi * (2 * x + 0.3))
+    h = 0.55 * np.abs(np.sin(np.pi * 7 * v)) ** 0.6 + 0.3 * np.abs(np.sin(np.pi * (17 * v + 0.4 * np.sin(2 * np.pi * x)))) ** 0.7 + 0.15
+    c = 0.17 + 0.42 * h
+    save("strands", np.dstack([c, c * (0.88 + 0.12 * h), c * (0.7 + 0.3 * h)]), h * 5, 1.0, 0.6 - 0.25 * h, 0.5 + 0.5 * h)
+
 twist()
 mesh()
 checks("checks_red", "a81c22")
 checks("checks_blue", "1c4b96")
 rink()
+strands()
+for coat in COATS:
+    relief = painted_horse(coat)
+horse_relief(relief)
+for cloth in (("saddle_blue", "#1d4fa0", "#d9e4f2"), ("saddle_red", "#a81c26", "#f2dfb4"), ("saddle_green", "#17704a", "#ecdca6")):
+    saddle_cloth(*cloth)

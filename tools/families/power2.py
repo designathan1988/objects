@@ -217,7 +217,7 @@ nct = recipe("cooling_tower_large", "Cooling tower", M + "natural draught tower 
      # the shell, its thick foot and its rim
      lathe([shell(0, k) for k in range(11)] + [[f"rb * {SHELL_R[k]:.4f} - tk", f"(h - hl) * {SHELL_Y[k]}"] for k in (10, 9, 7, 5, 3, 1)] + [["rb - tk", 0], ["rb", 0]], [0, "hl", 0], "conc", MID), lathe([shell(0, k) for k in (0, 3, 5, 7, 10)] + [[f"rb * {SHELL_R[k]:.4f} - tk", f"(h - hl) * {SHELL_Y[k]}"] for k in (10, 7)], [0, "hl", 0], "conc", FAR), lathe([["rb - tk", -0.3], ["rb + 0.35", -0.3], ["rb + 0.35", 0.35], [rshell("0.9") + " - 0.02", 0.9]], [0, "hl", 0], "conc", MID), lathe([[f"{shell(0, 10)[0]} - tk", -1.1], [f"{shell(0, 10)[0]} + 0.02", -1.1], [f"{shell(0, 10)[0]} + 1", -0.5], [f"{shell(0, 10)[0]} + 1", -0.25], [f"{shell(0, 10)[0]} - tk", -0.25]], [0, "h", 0], "conc", ALL),
      # shallow rings left by the forms
-     lathe([[rshell("yh_") + " + 0.03", -0.06], [rshell("yh_") + " + 0.03", 0.06]], [0, "hl + yh_", 0], "concrete_dark", NEAR, let=dict(yh_="(h - hl) * (i + 1) / 9"), count=8),
+     lathe([[rshell("yh_") + " + rb * 0.0014", -0.06], [rshell("yh_") + " + rb * 0.0014", 0.06]], [0, "hl + yh_", 0], "concrete_dark", NEAR, let=dict(yh_="(h - hl) * (i + 1) / 9"), count=8),
      on("bands", [lathe([shell(0.06, k), shell(0.06, k + 1)], [0, "hl", 0], m, ALL) for k, m in ((6, "signal_orange"), (7, "alu_white"), (8, "signal_orange"), (9, "alu_white"))]),
      rail_ring(f"{shell(0, 10)[0]} + 0.92", "h - 0.24", "min(60, round(rb * 1.4))", "metal", toe=False),
      # the ladder that follows the curve, with landings

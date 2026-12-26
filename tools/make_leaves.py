@@ -235,20 +235,20 @@ def panicles(name, many=14, size=0.24, wide=0.050, r=0.0165, flowers=62, seed=4,
     p.save()
 
 
-def fronds(names, seed=6):
-    """A long feather leaf in three lengths, foot, middle and tip, so that three cards can carry its arch."""
+def fronds(names, seed=6, leaflets=46):
+    """A long feather leaf in three lengths, foot, middle and tip, so that three cards can carry its arch: narrow leaflets with the sky between them."""
     for part, name in enumerate(names):
         p = Picture(name, 256, 512, seed + part)
-        for f, off in ((0.5, 0.45), (1.25, 0.0)):
-            for k in range(-7, 30):
-                q = (part + (k + off) / 29) / 3  # along the whole leaf
-                y = (k + off) / 29 * 2
+        for f, off in ((0.5, 0.5), (1.2, 0.0)):
+            for k in range(-9, leaflets + 1):
+                q = (part + (k + off) / leaflets) / 3  # along the whole leaf
+                y = (k + off) / leaflets * 2
                 if not 0.05 < q < 0.995 or (part == 0 and y < 0.30) or (part > 0 and y < -0.4):
                     continue
-                grow = min(1, 0.35 + (q - 0.05) * 5.0) * min(1, 0.30 + (1 - q) * 2.6)
+                grow = min(1, 0.35 + (q - 0.05) * 5.0) * min(1, 0.34 + (1 - q) * 2.4)
                 for sg in (-1, 1):
-                    a = (1.05 - 0.55 * q) + p.some(-0.10, 0.10)
-                    p.leaf((0.5, y), sg * a, 0.60 * grow * p.some(0.70, 1.08), 0.050, f * p.some(0.78, 1.2), lance, sg * p.some(-0.10, 0.05), shade=0.45)
+                    a = (1.02 - 0.62 * q) + p.some(-0.16, 0.16)
+                    p.leaf((0.5, y), sg * a, 0.60 * grow * p.some(0.62, 1.08), 0.030, f * p.some(0.65, 1.35), lance, sg * p.some(-0.16, 0.10), shade=0.4)
         thick = (0.050, 0.030, 0.016)
         top = 1.98 if part < 2 else 1.7
         p.d.polygon([p.at(q) for q in ((0.5 - thick[part] / 2, 0), (0.5 + thick[part] / 2, 0), (0.5 + (thick + (0.004,))[part + 1] / 2, top), (0.5 - (thick + (0.004,))[part + 1] / 2, top))], fill=p.tone(1.5))
@@ -320,19 +320,6 @@ def strands(name, long, wide, many, every, seed=13, spread=0.40):
     p.save()
 
 
-def rosettes(name, long, wide, heads=8, each=15, hook=0.22, seed=17, spread=2.5, thick=0.010):
-    """Long leaves that stand round the ends of the twigs like the rays of a star, the lower ones hanging: mango."""
-    p = Picture(name, seed=seed)
-    ends = scattered(p, heads, 1.45 * long, 0.38, (0.16, 0.84))
-    forked(p, ends, thick, 0.4)
-    for c in ends:
-        own, out = p.some(0.7, 1.3), np.arctan2(c[0] - 0.5, c[1] + 0.1)
-        for k in range(each):
-            a = out + spread * (1 - 0.75 * k / each) * (1 if k % 2 else -1) * p.some(0.6, 1.1)
-            p.leaf(c + way(a) * 0.012, a, long * p.some(0.75, 1.1), wide * p.some(0.85, 1.1), own * (0.40 + 1.0 * k / each) * p.some(0.75, 1.25), lance, hook * p.some(0.3, 1.2) * (1 if a > 0 else -1), shade=0.4)
-    p.save()
-
-
 def twigs(name, seed=15):
     """The bare end of a branch, forked again and again."""
     p = Picture(name, seed=seed)
@@ -352,14 +339,14 @@ def twigs(name, seed=15):
 DRAWN = {
     "crown_bough": lambda n: spray(n, 0.072, 0.040),
     "crown_oakleaf": lambda n: spray(n, 0.074, 0.044, lobed, arms=11, twigs=5, every=0.034, hook=0.1, seed=21),
-    "crown_mango": lambda n: rosettes(n, 0.135, 0.030, heads=13, each=14),
+    "crown_mango": lambda n: spray(n, 0.130, 0.026, lance, arms=12, twigs=5, every=0.034, angle=0.9, ahead=0.75, hook=0.22, bend=0.2, seed=17),
     "crown_smallleaf": lambda n: spray(n, 0.058, 0.032, arms=12, twigs=5, every=0.026, seed=31),
     "crown_canopy": lambda n: spray(n, 0.046, 0.027, arms=13, twigs=6, every=0.022, seed=41),
     "crown_feather": feathers,
     "crown_blossom": blossom,
     "crown_bloom": bloom,
     "crown_panicle": panicles,
-    "crown_spike": lambda n: panicles(n, 17, 0.20, 0.030, 0.015, 46, 6, True),
+    "crown_spike": lambda n: panicles(n, 16, 0.21, 0.044, 0.0155, 66, 6, True),
     "crown_frond_a": lambda n: fronds(("crown_frond_a", "crown_frond_b", "crown_frond_c")),
     "crown_fan": fan,
     "crown_needle": lambda n: needles(n, 7, 0.62, 0.085, 0.0075),

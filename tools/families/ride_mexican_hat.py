@@ -208,7 +208,7 @@ hat = [
 ]
 
 # ------------------------------------------------------------------ the machine: turntable, boom, rams
-RAM, LOW, UP = 1.7, -13.6, 16.4  # both ends of a ram stand as far from the hinge: then the ram turns by exactly half of what the boom does
+RAM, LOW, UP = 1.7, -26, 4  # both ends of a ram stand as far from the hinge: then the ram turns by exactly half of what the boom does
 lifted = lambda up, parts: [{**p, "at": [p["at"][0], f"({p['at'][1]}) + {round(up, 3)}", p["at"][2]]} for p in pairs(parts)]  # the same parts, higher
 hx = lambda x: f"0 - bl + {round(x, 4)}"
 AX, AY, BX, BY = RAM * co(LOW), YH + RAM * si(LOW), RAM * co(UP), YH + RAM * si(UP)
@@ -218,7 +218,7 @@ beside, cheeks = f"{SIDE} * 0.38", lambda gap: f"(j < 2 ? -1 : 1) * 0.38 + (j % 
 turntable = lifted(YH - 0.62, [
     cyl(0.62, 0.05, [0, 0.27, 0], "steel", NEAR, hide="bottom"),
     box("bl + 1.95", 0.24, 0.12, ["(1.71 - bl) / 2", 0.30, f"{SIDE} * 0.60"], "metal", MID, count=2, round=0.006), box("bl + 1.95", 0.022, 0.2, ["(1.71 - bl) / 2", 0.535, f"{SIDE} * 0.60"], "metal", NEAR, count=2, hide="bottom"),
-    box(0.16, 0.12, 1.1, ["j == 0 ? -0.42 : 0.42", 0.305, 0], "metal", NEAR, count=2, hide="front back"), box(0.16, 0.2, 1.1, [0.95, 0.30, 0], "metal", NEAR, hide="front back"), box(0.2, 0.1, 1.24, [hx(AX), 0.08, 0], "metal", NEAR), box(0.2, 0.14, 0.05, [hx(AX), 0.16, f"{SIDE} * 0.595"], "metal", NEAR, count=2),
+    box(0.16, 0.12, 1.1, ["j == 0 ? -0.42 : 0.42", 0.305, 0], "metal", NEAR, count=2, hide="front back"), box(0.16, 0.2, 1.1, [0.95, 0.30, 0], "metal", NEAR, hide="front back"), box(0.2, 0.1, 1.24, [hx(AX), -0.29, 0], "metal", NEAR), box(0.2, 0.52, 0.05, [hx(AX), -0.21, f"{SIDE} * 0.595"], "metal", NEAR, count=2),
     # the hinge: cheeks, pin and its seat
     prism(0.07, [[-0.20, 0], [0.42, 0], [0.13, 0.27, 0.12], [-0.13, 0.27, 0.12]], [hx(0), 0.52, f"{SIDE} * 0.36"], "metal", NEAR, count=2), cyl(0.065, 1.0, [hx(0), 0.12, 0], "steel", NEAR, turn=[90, 0, 0]), box(0.44, 0.06, 0.34, [hx(0.08), 0.46, f"{SIDE} * 0.45"], "metal", NEAR, count=2),
     # the rams' feet
@@ -236,7 +236,7 @@ machine = [
          box("(bl - 1.25) / cos(atan2(0.07, bl - 1.25))", 0.018, 0.56, ["0 - (bl - 0.55) / 2", YH + 0.198, 0], "metal", NEAR, turn=[0, 0, "atan2(0.07, bl - 1.25)"]), box("bl - 1.0", 0.018, 0.56, ["0 - (bl - 0.3) / 2", YH - 0.183, 0], "metal", NEAR), box(0.02, 0.3, 0.52, ["-0.8 - j * 0.35", YH - 0.13, 0], "metal", NEAR, count=3), pipe(0.018, [["1.9 - bl", YH - 0.02, 0.265], ["0 - bl * 0.5", YH + 0.02, 0.275], [-0.5, YH + 0.02, 0.29], [-0.42, YH + 0.06, 0.30]], [0, 0, 0], "rubber", d=0),
          cyl(0.46, 0.44, [0, YH - 0.2, 0], "metal", MID, round=0.015), cyl(0.54, 0.05, [0, YH + 0.24, 0], "steel_brushed", NEAR), cyl(0.42, 0.07, [0, YH + 0.285, 0], "steel_brushed", NEAR, hide="top bottom"),
          cyl(0.12, 0.34, [-0.72, YH + 0.23, f"{SIDE} * 0.13"], "enamel_blue", NEAR, count=2, round=0.02), cyl(0.05, 0.05, [-0.72, YH + 0.57, f"{SIDE} * 0.13"], "steel", NEAR, count=2),
-         prism(0.03, [[-0.46, -0.52], [0.46, -0.52], [0.10, 0.06, 0.07], [-0.10, 0.06, 0.07]], [hx(BX), BY, cheeks(0.10)], "metal", NEAR, count=4), cyl(0.045, 0.27, [hx(BX), BY - 0.135, beside], "steel", NEAR, count=2, turn=[90, 0, 0])])),
+         prism(0.03, [[-0.40, -0.24], [0.40, -0.24], [0.10, 0.06, 0.07], [-0.10, 0.06, 0.07]], [hx(BX), BY, cheeks(0.10)], "metal", NEAR, count=4), cyl(0.045, 0.27, [hx(BX), BY - 0.135, beside], "steel", NEAR, count=2, turn=[90, 0, 0])])),
     rides_on("barrel", pairs([tube(0.08, along(-0.05, 0.78), [hx(AX), AY, beside], "enamel_night", NEAR, count=2), tube(0.092, along(0.72, 0.79), [hx(AX), AY, beside], "steel", NEAR, count=2)])),
     rides_on("stage", pairs([tube(0.06, along(-0.40, 0.40), [hx((AX + BX) / 2), round((AY + BY) / 2, 4), beside], "chrome", NEAR, count=2), tube(0.068, along(0.35, 0.405), [hx((AX + BX) / 2), round((AY + BY) / 2, 4), beside], "steel", NEAR, count=2)])),
     rides_on("rod", pairs([tube(0.042, along(-0.80, 0.02), [hx(BX), BY, beside], "chrome", NEAR, count=2), cyl(0.075, 0.13, [hx(BX), BY - 0.065, beside], "steel", NEAR, count=2, turn=[90, 0, 0])])),

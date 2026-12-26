@@ -38,7 +38,7 @@ def spreading(leaf, *, thick=0.012, flare=1.4, belly=0, roots=4, sprawl=1, wande
     many (near and medium, near alone, far), `hanging` the length of strands that hang, `swing` how far from straight, `wide` for its length,
     `cap` (picture, how many) the leaves that close the top over them;
     season: `bare` and `bloom`, tests (bare "1": a dead tree, whose `dense` counts its twigs); `blossom` (picture, the share of the leaves it takes, a
-    formula of v, the height in the crown); `fruit` (material, radius, how many);
+    formula of v, the height in the crown, and "stands" for spikes that stand upright); `fruit` (material, radius, how many);
     `high` and `first`: the tree's own height, and what must be worked out before it; `lean`, its lean; `more`: a function that is given the formulas of
     the trunk (tx, tz, tr at a height) and of a limb, and gives what else grows on them."""
     let = dict(**(first or {}), ht=high, bo="min(bole, 0.6 * ht)", cr="w / 2", tall="ht - bo", cs=f"min({card[3]}, 0.36 * tall, 0.6 * cr, {card[0]} * min(1, cr / 0.9) + {card[1]} * cr + {card[2]} * tall)", r0=f"min({thick} * (ht + 0.8 * w) * (0.5 + age), 0.15 * w)", off=f"tan({lean}) * ht",
@@ -82,19 +82,22 @@ def spreading(leaf, *, thick=0.012, flare=1.4, belly=0, roots=4, sprawl=1, wande
         return let, parts
 
     # leaves round the outer part of each branch, and flowers in the place of some of them
-    def cards(picture, m, many, levels, salt, big, back, tip, when, hanging=hanging, wide=wide):
+    def cards(picture, m, many, levels, salt, big, back, tip, when, hanging=hanging, wide=wide, stands=False):
         own = {"j": "i % nt", "q": "floor(i / nt)", **where, "u": f"q < 1 ? {tip} : {chance(f'i * 7 + {salt}', back, tip)}", "fy": out("u")[1]}
         if hanging:
             own["s"] = f"min({hanging} * {0.8 + 0.2 * big} * {chance(f'i * 7 + {salt + 1}', 0.7, 1.15)}, max(0.2, fy - 0.15))"
             turned = [f"aj + 200 * (rand(i * 7 + {salt + 2}) - 0.5)", f"-90 + {swing} * rand(i * 7 + {salt + 3}) + 70 * max(0, v - 0.3) * rand(i * 7 + {salt + 5})", f"120 * (rand(i * 7 + {salt + 4}) - 0.5)"]
+        elif stands:
+            own["s"] = f"cs * {big} * {chance(f'i * 7 + {salt + 1}', 0.72, 1.12)}"
+            turned = [f"aj + 125 * (rand(i * 7 + {salt + 2}) - 0.5)", f"58 + 26 * v + 40 * (rand(i * 7 + {salt + 3}) - 0.5)", f"180 * rand(i * 7 + {salt + 4})"]
         else:
             own["sort_"] = f"rand(i * 7 + {salt + 5})"  # a spray that reaches out, one that hangs before the crown, one that leans back over it
             own["s"] = f"min(cs * {big} * {chance(f'i * 7 + {salt + 1}', 0.72, 1.12)}, max(0.4 * cs, fy))"
             turned = [f"aj + 150 * (rand(i * 7 + {salt + 2}) - 0.5)", f"(sort_ < 0.55 ? lerp(-44, 0, clamp(0.35 + 0.65 * v, 0, 1)) : sort_ < 0.80 ? min(-20, 40 * v - 72) : 90 + max(6, 44 * v + 14)) + 44 * (rand(i * 7 + {salt + 3}) - 0.5)", f"70 * (rand(i * 7 + {salt + 4}) - 0.5)"]
         tests = [t for t in ((bare and f"!({bare})"), when and when.replace("LOT", f"rand(i * 7 + {salt + 6})")) if t]
         return leaves(picture, m, "s", f"s * {wide * big if hanging else wide}", f"round(dense * {many})", own, [out("u")[0], "fy", out("u")[2]], *turned, levels, " && ".join(tests) or None)
-    for picture, m, taken in [(leaf, "leaf", blossom and f"!({bloom} && LOT < {blossom[1]})")] + ([(blossom[0], "flower", f"{bloom} && LOT < {blossom[1]}")] if blossom else []):
-        parts += [cards(picture, m, near[0], MID, 1001, 1, 0.45, 0.97, taken), cards(picture, m, near[1], NEAR, 5001, 0.75, 0.2, 1, taken), cards(picture, m, near[2], FAR, 9001, 1.5, 0.3, 0.82, taken)]
+    for picture, m, taken, stands in [(leaf, "leaf", blossom and f"!({bloom} && LOT < {blossom[1]})", False)] + ([(blossom[0], "flower", f"{bloom} && LOT < {blossom[1]}", blossom[2:] == ("stands",))] if blossom else []):
+        parts += [cards(picture, m, near[0], MID, 1001, 1, 0.45, 0.97, taken, stands=stands), cards(picture, m, near[1], NEAR, 5001, 0.75, 0.2, 1, taken, stands=stands), cards(picture, m, near[2], FAR, 9001, 1.5, 0.3, 0.82, taken, stands=stands)]
     if cap:
         parts.append(cards(cap[0], "leaf", cap[1], ALL, 7001, 1.5, 0.3, 0.95, "v > 0.05", None, 1))
     if fruit:

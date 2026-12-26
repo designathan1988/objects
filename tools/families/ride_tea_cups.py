@@ -80,7 +80,7 @@ SPLIT, WY, WH = 0.585, 0.675, 0.085  # where the two colours part under the glaz
 cup = [
     # saucer: dished, its rim in the edge colour, a thin tread plate that lies on the rim and on the foot of the cup, under the doorway
     lathe([[0.6, 0.005], [RS, 0.145], [1.02, 0.1]], [0, 0, 0], EDGE, NEAR, pick="k % 6"), lathe([[1.02, 0.1], [0.66, 0.045], [0.4, 0.045]], [0, 0, 0], "glaze", NEAR), lathe([[RS, 0.13], [0.5, 0.045]], [0, 0, 0], EDGE, FROM_MID, pick="k % 6"),
-    prism(0.52, acw([(0.42, 0.165), (1.15, 0.135), (1.21, 0.135), (1.21, 0.155), (1.15, 0.163), (0.42, 0.195)]), [0, 0, 0], TREAD, NEAR, turn=[0, -90, 0], pick="k % 6"),
+    prism(0.52, acw([(0.42, 0.165), (1.12, 0.135), (1.17, 0.135), (1.17, 0.157), (1.12, 0.165), (0.42, 0.195)]), [0, 0, 0], TREAD, NEAR, turn=[0, -90, 0], pick="k % 6"),
     # the body: foot, bowl in two colours, rolled rim, lining
     lathe([[r, y] for r, y in FOOT], [0, 0, 0], EDGE, NEAR, pick="k % 6"), lathe([[R4(r), R4(y)] for r, y in cut(0.13, SILL)], [0, 0, 0], MAIN, NEAR, pick="k % 6"), round_(cut(SILL, SPLIT), MAIN, NEAR), round_(cut(SPLIT, TOP), "glaze", NEAR),
     round_([(0.865, 1.085), (0.912, 1.14), (0.88, 1.18), (0.832, 1.14)], EDGE, NEAR), round_([(0.835, 1.14), (0.77, 0.75), (0.52, 0.22)], LINING, NEAR),

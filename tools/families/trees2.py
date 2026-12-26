@@ -29,7 +29,7 @@ def palm(*, stems="1", trunk, foot=1.35, belly=0, pieces=10, rings=0.16, relief=
     index = {"c": "floor(i / nf)", "k": "i % nf", **leaf}
     feather = f"!({fan})" if fan else None
     for side, levels in ((1, ALL), (-1, MID)):
-        parts += [leaves(f"frond_{'abc'[n]}", "leaf", "lk / 3 * 1.03", "lk * 0.27", "stems_ * nf", index, at(n), "ak", f"e{n}", f"{side * 21} + 14 * (rand(k * 5 + 65) - 0.5)", levels, feather) for n in range(3)]
+        parts += [leaves(f"frond_{'abc'[n]}", "leaf", "lk / 3 * 1.03", "lk * 0.32", "stems_ * nf", index, at(n), "ak", f"e{n}", f"{side * 32} + 16 * (rand(k * 5 + 65) - 0.5)", levels, feather) for n in range(3)]
     parts.append({**leaves("clump", "leaf", "lk * 0.40", "lk * 0.22", "stems_ * nf <= 40 ? stems_ * nf : 0", index, at(2), "ak", "e2 - 2", "14 * (rand(k * 5 + 65) - 0.5)", MID, feather), "picture": "plume"})  # it carries the leaf on to a point; a clump of many stems does without
     parts.append(tube("0.0055 * lf", [at(0), at(1), at(2)], [0, 0, 0], "leaf", NEAR, let=index, count="stems_ * nf", when=feather))
     if fan:
@@ -47,7 +47,7 @@ THICK = lambda d, a, b: length("d", "Diâmetro do tronco", "Trunk diameter", d, 
 FRONDS = lambda d, a, b: count("fronds", "Folhas", "Leaves", d, a, b)
 
 coconut = grown("tree_coconut", "Coconut palm", "Usual sizes: tall coconut palm 6 to 20 m high, leaning trunk of 25 to 35 cm with rings, leaves of 4 to 5.50 m, coconut of 20 to 30 cm",
-                [H(9.5, 3, 20), W(8, 4, 11), THICK(0.28, 0.16, 0.45), FRONDS(26, 10, 34), count("nuts", "Cocos", "Coconuts", 9, 0, 20), LEAN(12, 25), LEAF("crown_fresh"), BARK("bark_grey")],
+                [H(12, 3, 20), W(8.4, 4, 11), THICK(0.28, 0.16, 0.45), FRONDS(26, 10, 34), count("nuts", "Cocos", "Coconuts", 9, 0, 20), LEAN(9, 25), LEAF("crown_fresh"), BARK("bark_grey")],
                 palm(trunk="d / 2", foot=1.7, slim=0.72, many="fronds", first=82, last=-42, sag=(16, 17), rings=0.15),
                 parts=[ball("0.105 + 0.02 * rand(i + 71)", ["off + sin(i * 137.5 + a0) * (r0 + 0.13 + 0.10 * (i % 3))", "yt - 0.30 - 0.14 * (i % 3) - 0.08 * rand(i + 72)", "cos(i * 137.5 + a0) * (r0 + 0.13 + 0.10 * (i % 3))"], "grove_coconut", MID, count="nuts")])
 royal = grown("tree_royal_palm", "Royal palm", "Usual sizes: royal palm 10 to 30 m high, grey column 40 to 60 cm in diameter, green crownshaft of 1.50 to 2 m, leaves of 3 to 5 m",

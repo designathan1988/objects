@@ -1,11 +1,12 @@
 """city.rides, the carousel ("carrossel"): gallopers three abreast on twisted brass poles, each hung from the throw of a crank, under a round lettered board.
 Made from photographs of travelling gallopers. Usage: python tools/families/ride_carousel.py
-A horse is drawn from its side (x towards its tail, y up, z towards its near flank), its pole at x = 0."""
+The horse itself is in `ride_carousel_horse.py`."""
 import math
 
 from lib import *
 from parts import on
 from ride_chair_swing import R4, bulbs, circle, co, leafwork, oval, ring, rod, scaled, si
+import ride_carousel_horse as H
 from ride_letters import letter, plate, spread
 
 PAINT = lambda id, pt, en, d, when=None: stuff(id, pt, en, d, "paint metal", when)
@@ -14,56 +15,8 @@ spins = lambda *parts: [{**p, "moves": "spin"} for p in flat_list(list(parts))]
 
 
 # ------------------------------------------------------------------ the horse
-def limb(*spine):
-    """The outline of a leg, a neck or a tail from its middle line: points (x, y, how thick there)."""
-    left, right = [], []
-    for k, (x, y, t) in enumerate(spine):
-        (ax, ay, _), (bx, by, _) = spine[max(k - 1, 0)], spine[min(k + 1, len(spine) - 1)]
-        l = math.hypot(bx - ax, by - ay)
-        nx, ny = (ay - by) / l * t / 2, (bx - ax) / l * t / 2
-        left.append([R4(x + nx), R4(y + ny)])
-        right.append([R4(x - nx), R4(y - ny)])
-    out = right + left[::-1]
-    return out if sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(out, out[1:] + out[:1])) > 0 else out[::-1]
-
-
-def evened(points, n):
-    """The same shape as a smooth closed line through its points, told again by `n` of them at even steps: a soft edge can then be wide without folding over."""
-    many, fine = len(points), []
-    for k in range(many):
-        a, b, c, d = (points[(k + q) % many] for q in (-1, 0, 1, 2))
-        fine += [tuple(0.5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t ** 3) for j in (0, 1)) for t in (q / 12 for q in range(12))]
-    steps = [math.dist(p, q) for p, q in zip(fine, fine[1:] + fine[:1])]
-    whole, out, run, k = sum(steps), [], 0, 0
-    for q in range(n):
-        while run + steps[k] < whole * q / n:
-            run += steps[k]
-            k += 1
-        t = (whole * q / n - run) / steps[k]
-        (ax, ay), (bx, by) = fine[k], fine[(k + 1) % len(fine)]
-        out.append([R4(ax + (bx - ax) * t), R4(ay + (by - ay) * t)])
-    return out
-
-
-BODY = [[-0.385, 0.08], [-0.33, -0.11], [-0.17, -0.22], [0.05, -0.255], [0.32, -0.205], [0.68, -0.185], [0.815, -0.05], [0.81, 0.12], [0.68, 0.235], [0.5, 0.225], [0.22, 0.175], [-0.12, 0.285], [-0.3, 0.25]]
-BULGE = [[-0.335, 0.05], [-0.27, -0.12], [-0.08, -0.2], [0.2, -0.2], [0.42, -0.14], [0.6, -0.165], [0.74, -0.13], [0.775, 0.02], [0.7, 0.16], [0.52, 0.185], [0.18, 0.135], [-0.14, 0.23]]
-NECK = [[-0.365, 0.0], [-0.2, -0.1], [0.05, 0.12], [0.07, 0.3], [-0.01, 0.52], [-0.11, 0.69], [-0.22, 0.73], [-0.33, 0.58], [-0.375, 0.26]]
-HEAD = [[-0.19, 0.69], [-0.255, 0.755], [-0.36, 0.72], [-0.47, 0.6], [-0.585, 0.525], [-0.62, 0.475], [-0.585, 0.43], [-0.57, 0.375], [-0.51, 0.345], [-0.39, 0.38], [-0.27, 0.42], [-0.18, 0.55]]
-MOUTH = [[-0.455, 0.44], [-0.6, 0.432], [-0.58, 0.4], [-0.5, 0.415]]
-MANE = [[-0.23, 0.8], [-0.25, 0.66], [-0.155, 0.62], [-0.19, 0.49], [-0.1, 0.48], [-0.13, 0.35], [-0.045, 0.34], [-0.05, 0.2], [0.09, 0.2], [0.115, 0.31], [0.07, 0.5], [-0.01, 0.62], [-0.05, 0.73], [-0.13, 0.78]]
-TAIL = [[0.77, 0.17], [0.79, 0.06], [0.89, 0.0], [0.91, -0.25], [0.95, -0.17], [1.0, -0.34], [1.02, -0.18], [1.08, -0.2], [1.04, 0.0], [0.93, 0.16]]
-FORE = [limb((-0.16, -0.08, 0.22), (-0.37, -0.19, 0.125), (-0.58, -0.28, 0.075), (-0.71, -0.44, 0.062)), limb((-0.14, -0.1, 0.22), (-0.3, -0.26, 0.125), (-0.47, -0.39, 0.075), (-0.57, -0.555, 0.062))]
-HIND = [limb((0.58, -0.02, 0.32), (0.75, -0.19, 0.14), (0.9, -0.31, 0.078), (0.985, -0.46, 0.062)), limb((0.56, -0.02, 0.32), (0.67, -0.24, 0.14), (0.79, -0.4, 0.078), (0.86, -0.555, 0.062))]
-HOOVES = [limb((-0.705, -0.43, 0.075), (-0.76, -0.525, 0.105)), limb((-0.565, -0.54, 0.075), (-0.615, -0.64, 0.105)), limb((0.98, -0.445, 0.075), (1.035, -0.54, 0.105)), limb((0.855, -0.54, 0.075), (0.905, -0.64, 0.105))]
-CLOTH = [[-0.1, 0.3], [-0.13, 0.12], [-0.1, -0.06], [0.0, -0.13], [0.16, -0.1], [0.31, -0.14], [0.45, -0.08], [0.51, 0.245], [0.24, 0.19]]
-SADDLE = [[-0.05, 0.32], [-0.03, 0.12], [0.06, 0.0], [0.18, -0.045], [0.3, 0.0], [0.38, 0.14], [0.48, 0.36], [0.36, 0.29], [0.2, 0.245], [0.07, 0.27]]
-TRIM = [[-0.165, 0.12], [-0.14, -0.08], [0.0, -0.165], [0.16, -0.135], [0.31, -0.175], [0.485, -0.105], [0.54, 0.1]]  # the gilt edge under the cloth
-SHAPE = [[-0.38, 0.1], [-0.42, -0.13], [-0.64, -0.3], [-0.8, -0.5], [-0.72, -0.55], [-0.56, -0.36], [-0.3, -0.24], [0.02, -0.255], [0.5, -0.155], [0.72, -0.3], [0.9, -0.64], [0.92, -0.6], [0.88, -0.3], [0.82, -0.08], [1.0, -0.2], [0.96, 0.1], [0.72, 0.225], [0.24, 0.18], [0.1, 0.25], [-0.04, 0.6], [-0.2, 0.78], [-0.36, 0.72], [-0.62, 0.48], [-0.51, 0.345], [-0.34, 0.42]]  # the whole of it, from twelve metres on
-SHADE = [[-0.38, 0.0], [-0.7, -0.45], [0.0, -0.26], [0.95, -0.6], [0.8, 0.2], [0.0, 0.25], [-0.3, 0.75]]  # and from far away
-LEAF = [[0.5, 0.08], [0.5, -0.05], [0.58, -0.11], [0.6, -0.04], [0.67, -0.08], [0.65, -0.01], [0.74, 0.02], [0.62, 0.075]]
-EARS = [[-0.06, 0.68], [0.06, 0.68], [0.062, 0.87], [0.022, 0.75], [-0.022, 0.75], [-0.062, 0.87]]  # both at once, seen from the front
-COATS, HAIR = ["horse_cream", "horse_white", "horse_cream", "horse_black", "horse_gold", "horse_cream", "horse_bay"], ["fair_gold", "fair_gold", "paint_ivory", "fair_gold", "paint_ivory"]
-CLOTHS = ["cloth_blue", "cloth_green", "cloth_red", "cloth_purple"]
+COATS, HAIR = ["horse_cream", "horse_black", "horse_grey", "horse_cream", "horse_bay"], ["hair_gilt", "hair_gilt", "hair_cream", "hair_gilt", "hair_cream"]
+CLOTHS = ["saddle_blue", "saddle_red", "saddle_green", "saddle_red", "saddle_blue", "saddle_green", "saddle_red"]
 
 # Every section holds three abreast; where a chariot goes it takes the place of the inner two. The horses that ride outside a chariot are told first.
 ROW = lambda i: f"({i} < 2 ? 0 : ({i} - 2) % 3)"
@@ -73,29 +26,33 @@ AT = lambda sec: f"(({sec}) + 0.5) * 360 / ns"
 HORSE = dict(row=ROW("i"), sec=SEC("i"), ph=PHASE("row", "sec"), a_=AT("sec"), sa="sin(a_)", ca="cos(a_)", rr="r0 - 0.92 * row", px="rr * sa + rc_ * cos(ph) * ca", pz="rr * ca - rc_ * cos(ph) * sa", py="hb + rc_ * sin(ph)")
 
 
-def horse(*parts):
-    """What each horse has, set in its place."""
+def horse(*parts, outer=False):
+    """What each horse has, set in its place; `outer`: only those of the outer ring, which everybody sees from near."""
     out = []
     for p in flat_list(parts):
         q, (x, y, z) = dict(p), p["at"]
-        q["at"] = [f"px + ({z}) * sa" if z != 0 else f"px + {x} * ca" if x != 0 else "px", f"py + {y}" if y != 0 else "py", f"pz + ({z}) * ca" if z != 0 else f"pz - {x} * sa" if x != 0 else "pz"]
-        q["turn"], q["let"], q["count"], q["moves"] = [0, "a_ + 90" if "turn" in p else "a_", 0], lets(**HORSE), "nh", "horse"
+        q["at"] = ["px" + (f" + {z} * sa" if z != 0 else "") + (f" + {x} * ca" if x != 0 else ""), f"py + {y}" if y != 0 else "py", "pz" + (f" + {z} * ca" if z != 0 else "") + (f" - {x} * sa" if x != 0 else "")]
+        yaw = p.get("turn", [0, 0, 0])[1]
+        q["turn"], q["let"], q["count"], q["moves"] = [0, f"a_ + {yaw}" if yaw else "a_", 0], lets(**HORSE), "nh", "horse"
+        if outer:
+            q["when"] = "row < 1"
         out.append(q)
     return out
 
 
-LONG, TALL = 0.92, 0.81  # the outlines are drawn larger than the horse is: 1.65 m from fore hoof to hind hoof, 1.2 m from hoof to ear
-through = lambda thick, points, m, lv=NEAR, z=0, **k: prism(thick, [[R4(x * LONG), R4(y * TALL)] for x, y in points], [0, 0, z], m, lv, **k)
-eight = lambda x, y, r, n=8, first=0: [[R4(x + r * co(first + q * 360 / n)), R4(y + r * si(first + q * 360 / n))] for q in range(n)]
-SIDE = (0.1, -0.1)
+DX, DY = H.SHIFT
+through = lambda thick, points, m, lv=NEAR, z=0, **k: prism(thick, points, [0, 0, z], m, lv, **k)
+painted = lambda thick, points, lv=NEAR, z=0, **k: prism(thick, [[R4(x + DX), R4(y + DY)] for x, y in points], [-DX, -DY, z], COATS, lv, fit=True, grain="x", pick="i", **k)
+covered = lambda thick, points, lv=NEAR, **k: prism(thick, [[R4(x + 0.35), R4(y + 0.5)] for x, y in points], [-0.35, -0.5, 0], CLOTHS, lv, fit=True, grain="x", pick="i + row", **k)
+hair = lambda thick, points, z=0, yaw=0, grain="y": prism(thick, points, [0, 0, z], HAIR, NEAR, round=0.024, grain=grain, pick="i", **({"turn": [0, yaw, 0]} if yaw else {}))
+torso, cloth = H.evened(H.TORSO, 15), H.evened(H.CLOTH, 11)
 animals = [
-    horse(through(0.33, evened(BODY, 13), COATS, NEAR, round=0.125, pick="i"), through(0.385, evened(BULGE, 12), COATS, round=0.135, pick="i"), through(0.175, evened(NECK, 9), COATS, NEAR, round=0.065, pick="i"), through(0.155, HEAD, COATS, NEAR, round=0.045, pick="i"), through(0.16, MOUTH, "enamel_red"),
-          *[through(0.095, leg, COATS, NEAR, z, round=0.032, pick="i") for leg, z in zip(FORE + HIND, SIDE * 2)], *[through(0.1, hoof, "hoof_dark", NEAR, z) for hoof, z in zip(HOOVES, SIDE * 2)],
-          through(0.172, MANE, HAIR, NEAR, pick="i"), through(0.1, TAIL, HAIR, NEAR, pick="i"), prism(0.04, [[x, R4(y * TALL)] for x, y in EARS], [-0.185, 0, 0], COATS, NEAR, turn=[0, 90, 0], pick="i"),
-          through(0.164, eight(-0.378, 0.634, 0.02, 6), "hoof_dark"), through(0.166, limb((-0.3, 0.75, 0.034), (-0.29, 0.6, 0.034), (-0.38, 0.5, 0.034), (-0.475, 0.44, 0.034), (-0.505, 0.58, 0.034)), "enamel_red"),
-          through(0.392, TRIM, "fair_gold"), through(0.404, CLOTH, CLOTHS, MID, round=0.05, pick="i + row"), through(0.424, SADDLE, "enamel_red", round=0.09), through(0.392, LEAF, "fair_gold")),
+    horse(painted(0.31, torso, round=0.07), painted(0.17, H.evened(H.NECK, 10), round=0.06), painted(0.135, H.HEAD, round=0.028), *[painted(0.105, leg, z=z, round=0.04) for leg, z in zip(H.FORE + H.HIND, (0.142, -0.142) * 2)], *[painted(0.032, H.EAR, z=z, round=0.011) for z in (0.05, -0.05)],
+          *[hair(t, H.MANE[q]) for q, t in ((0, 0.2), (2, 0.215), (4, 0.2))], hair(0.09, H.TAIL[0]), hair(0.085, H.TAIL[1], 0.02),
+          covered(0.415, cloth, MID, round=0.05), through(0.44, H.SADDLE, "saddle_leather", round=0.09), rod(0.02, H.STRAP, "saddle_leather", lv=NEAR)),
+    horse(painted(0.385, H.grown(H.evened(H.TORSO, 12), -0.045), round=0.075), painted(0.165, H.CHEEK, round=0.03), painted(0.155, H.LID, round=0.008), *[hair(t, H.MANE[q]) for q, t in ((1, 0.23), (3, 0.23))], hair(0.12, H.FORELOCK, grain="x"), hair(0.08, H.TAIL[2], -0.02, grain="x"), through(0.36, H.ROLL, "saddle_leather", round=0.02), outer=True),
     # its pole up to the crank, the rod below into the slot of the deck, the plank for the feet
-    horse(part("cyl", "twist_brass", MID, (0, 0.14, 0), size=[0.028, "yk - hb - 0.14", 0.028], fit=True), rod(0.02, [[0, "0 - (hb - dk) - 0.22", 0], [0, -0.2, 0]], "graphite", lv=NEAR, sides=3), box(0.3, 0.022, 0.62, [0, -0.27, 0], "enamel_red", NEAR), through(0.26, SHAPE, COATS, [1, 1], pick="i"), through(0.3, SHADE, COATS, FAR, pick="i"))]
+    horse(part("cyl", "twist_brass", MID, (0, 0.14, 0), size=[0.028, "yk - hb - 0.14", 0.028], fit=True), rod(0.02, [[0, "0 - (hb - dk) - 0.22", 0], [0, -0.15, 0]], "graphite", lv=NEAR, sides=3), box(0.3, 0.022, 0.62, [0, -0.27, 0], "enamel_red", NEAR), painted(0.26, H.SHAPE, [1, 1]), painted(0.3, H.SHADE, FAR))]
 
 # ------------------------------------------------------------------ round the ride, one thing to a section
 bays = lambda parts, r, y, off=0.0, many=1, id="spin": ring(f"{many} * ns", f"(k + {off}) * 360 / ({many} * ns)", r, y, parts, id)

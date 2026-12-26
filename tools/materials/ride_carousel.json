@@ -10,10 +10,15 @@
 ["crest_sage", "paint", "#a9b98a", "fair_scroll", 0.36, 0, "paint", ["Painel ornado sálvia", "Sage scrolled panel"], {"tile_m": 0.878}],
 ["canvas_red", "plaster", "#b32426", "cloth_linen", 0.8, 0, "tarp", ["Lona de parque vermelha", "Red fairground canvas"], {"glow": 0.05}],
 ["canvas_yellow", "plaster", "#e8a522", "cloth_linen", 0.8, 0, "tarp", ["Lona de parque amarela", "Yellow fairground canvas"], {"glow": 0.07}],
-["horse_cream", "paint", "#f0dcb4", null, 0.32, 0, null, null],
-["horse_white", "paint", "#f4efe4", null, 0.3, 0, null, null],
-["horse_gold", "paint", "#dba45a", null, 0.32, 0, null, null],
-["horse_bay", "paint", "#8a4a26", null, 0.32, 0, null, null],
-["horse_black", "paint", "#2b2524", null, 0.3, 0, null, null],
-["hoof_dark", "paint", "#1d1a1a", null, 0.35, 0, null, null]
+["horse_cream", "paint", "#ffffff", "horse_cream", 0.22, 0, null, null, {"tile_m": 2.0, "coat": 0.35}],
+["horse_grey", "paint", "#ffffff", "horse_grey", 0.22, 0, null, null, {"tile_m": 2.0, "coat": 0.35}],
+["horse_black", "paint", "#ffffff", "horse_black", 0.22, 0, null, null, {"tile_m": 2.0, "coat": 0.35}],
+["horse_bay", "paint", "#ffffff", "horse_bay", 0.22, 0, null, null, {"tile_m": 2.0, "coat": 0.35}],
+["saddle_blue", "paint", "#ffffff", "saddle_blue", 0.3, 0, null, null, {"tile_m": 1.0}],
+["saddle_red", "paint", "#ffffff", "saddle_red", 0.3, 0, null, null, {"tile_m": 1.0}],
+["saddle_green", "paint", "#ffffff", "saddle_green", 0.3, 0, null, null, {"tile_m": 1.0}],
+["hair_gilt", "metal", "#ffc23a", "strands", 0.28, 0.2, null, null, {"tile_m": 0.16}],
+["hair_cream", "paint", "#ffeec4", "strands", 0.3, 0, null, null, {"tile_m": 0.16}],
+["hair_dark", "paint", "#5a3a26", "strands", 0.3, 0, null, null, {"tile_m": 0.16}],
+["saddle_leather", "paint", "#b3161e", null, 0.26, 0, null, null, {"coat": 0.3}]
 ]}
