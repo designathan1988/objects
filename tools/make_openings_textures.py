@@ -1,10 +1,10 @@
 """Pictures for the doors and windows of other lands, drawn here from nothing: tile painted with stems, flowers and leaves, its borders, and the small panes of old glass.
-Usage: python3 tools/make_openings_textures.py      writes rock_limed, rock_limed_2 to 5, cable, arabesque, arabesque_band, glass_flowers, glass_scroll, glass_beads and the pictures card_glass_*.png into objects/textures
+Usage: python3 tools/make_openings_textures.py      writes rock_limed, cable, arabesque, arabesque_band, glass_flowers, glass_scroll, glass_beads and the pictures card_glass_*.png into objects/textures
 Every one closes on itself on all four sides. They carry their own colours: a material that uses one is #ffffff."""
 import math, os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.abspath(__file__)), "families")]
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "objects", "textures")
 srgb = lambda a: np.where(a <= 0.0031308, a * 12.92, 1.055 * np.maximum(a, 0) ** (1 / 2.4) - 0.055)
 lin = lambda a: np.where(a <= 0.04045, a / 12.92, ((a + 0.055) / 1.055) ** 2.4)
@@ -19,6 +19,12 @@ def save(name, im, height, strength, rough, ao, size=1024):
     v = np.dstack([-dx, dy, np.ones_like(h)])
     for tag, a in (("colour", srgb(c)), ("normal", v / np.linalg.norm(v, axis=2, keepdims=True) * 0.5 + 0.5), ("orm", np.dstack([1 - ao * (1 - h), np.full_like(h, 0.5) * 0 + rough + 0.12 * (1 - h), np.ones_like(h)]))):
         Image.fromarray(np.uint8(np.clip(a, 0, 1) * 255 + 0.5)).save(os.path.join(OUT, f"{name}_{tag}.jpg"), quality=90, optimize=True)
+
+
+def blur(a, r):
+    """A field of numbers made soft over r points; it closes on itself."""
+    f = [np.exp(-2 * (np.pi * r * np.fft.fftfreq(k)) ** 2) for k in a.shape]
+    return np.float32(np.fft.ifft2(np.fft.fft2(a) * f[0][:, None] * f[1][None, :]).real)
 
 
 class Sheet:
@@ -543,19 +549,34 @@ def quatre():
 
 
 def limed():
-    """The rock of a cave front under old lime: the same rock (rock_*.jpg), white where the lime has held. Five pictures, from much to little of it, from one field: laid side by side they go over into one another."""
-    read = lambda tag: np.asarray(Image.open(os.path.join(OUT, f"rock_{tag}.jpg")).convert("RGB").resize((1024, 1024), Image.LANCZOS), float) / 255
+    """The cliff round the door of a cave house, 6 m of it, the door in the middle at its foot: rock (rock_*.jpg), dark where it is hollow, and old lime that
+    lies thick at the door, spreads wide and wears away in patches. The rock's own shape comes from tools/families/openings_rock.py."""
+    from openings_rock import cliff, far_from_door
+    n, metres = 2048, 6.0
+    read = lambda tag: np.tile(np.asarray(Image.open(os.path.join(OUT, f"rock_{tag}.jpg")).convert("RGB").resize((n // 2, n // 2), Image.LANCZOS), float) / 255, (2, 2, 1))
     rng, rock, normal, orm = np.random.default_rng(12), lin(read("colour")), read("normal"), read("orm")
-    field = sum(w * np.asarray(Image.fromarray(np.float32(np.tile(rng.random((n, n)), (3, 3)))).resize((3072, 3072), Image.BICUBIC))[1024:2048, 1024:2048] for n, w in ((4, 0.42), (9, 0.3), (24, 0.18), (90, 0.10)))
+    few = 300  # the shape is smooth: worked out on a coarse grid
+    at = [((c + 0.5) / few * metres - metres / 2, metres - (r + 0.5) / few * metres) for r in range(few) for c in range(few)]
+    grow = lambda q: np.asarray(Image.fromarray(np.float32(np.array(q).reshape(few, few))).resize((n, n), Image.BICUBIC))
+    z, d = grow([cliff(x, y) for x, y in at]), grow([far_from_door(x, y) for x, y in at])
+    y_ = metres * (1 - (np.arange(n)[:, None] + 0.5) / n)
+    soft = lambda r: blur(z, r)
+    hollow = np.clip((soft(150) - z) / 0.16, -1, 1)
+    field = sum(w * np.asarray(Image.fromarray(np.float32(np.tile(rng.random((q, q)), (3, 3)))).resize((3 * n, 3 * n), Image.BICUBIC))[n:2 * n, n:2 * n] for q, w in ((7, 0.36), (17, 0.3), (46, 0.2), (170, 0.14)))
     grey = rock.mean(2)
-    field = (field - field.min()) / (field.max() - field.min()) + 0.0875 * (grey - grey.mean()) / grey.std()  # it holds on what stands out and has gone from the hollows
+    field = (field - field.mean()) / field.std() * 0.28 + 0.08 * (grey - grey.mean()) / grey.std()
+    wear = np.clip((d - 0.10) / 1.25, 0, 1.6) * 1.05 - 0.40 + 0.22 * np.clip(hollow, 0, 1) + 0.5 * np.clip((y_ - 2.75) / 0.5, 0, 1) + 0.25 * np.clip((0.22 - y_) / 0.22, 0, 1)
+    k = np.clip((field - wear) / 0.07, 0, 1)
+    k = np.where(d > 1.45, 0, k)
+    thin = np.clip((field - wear) / 0.5, 0, 1)  # where it is nearly gone the rock shows through
+    k = (k * (0.72 + 0.28 * thin))[..., None]
     earth, white = np.array([lin(np.array(int(c, 16) / 255)) for c in ("ad", "95", "72")]), np.array([lin(np.array(int(c, 16) / 255)) for c in ("ee", "e6", "d2")])
-    for name, limit in (("rock_limed", 0.26), ("rock_limed_2", 0.42), ("rock_limed_3", 0.57), ("rock_limed_4", 0.72), ("rock_limed_5", 0.88)):
-        k = np.clip((field - limit) / 0.05, 0, 1)[..., None]
-        light = 0.82 + 0.18 * np.clip(grey / np.percentile(grey, 80), 0, 1)
-        c = earth * rock * (1 - k) + 0.5 * white * light[..., None] * k
-        for tag, a in (("colour", srgb(c)), ("normal", 0.5 + (normal - 0.5) * (1 - 0.45 * k)), ("orm", orm)):
-            Image.fromarray(np.uint8(np.clip(a, 0, 1) * 255 + 0.5)).save(os.path.join(OUT, f"{name}_{tag}.jpg"), quality=88, optimize=True)
+    shade = (1 - 0.34 * np.clip(hollow, 0, 1) + 0.10 * np.clip(-hollow, 0, 1))[..., None]
+    stain = (0.90 + 0.10 * np.clip(field * 2 + 0.6, 0, 1))[..., None]
+    c = (earth * rock * (1 - k) + 0.5 * white * stain * (0.84 + 0.16 * np.clip(grey / np.percentile(grey, 80), 0, 1))[..., None] * k) * shade
+    for tag, a in (("colour", srgb(c)), ("normal", 0.5 + (normal - 0.5) * (1 - 0.5 * k)), ("orm", orm)):
+        a = np.roll(a, n // 2, 1)  # x = 0, the middle of the door, is where the picture begins
+        Image.fromarray(np.uint8(np.clip(a, 0, 1) * 255 + 0.5)).save(os.path.join(OUT, f"rock_limed_{tag}.jpg"), quality=86, optimize=True)
 
 
 def cable():

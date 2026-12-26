@@ -6,12 +6,6 @@
    "on": true
   }
  },
- "planetarium": {
-  "shot": {
-   "azimuth": 18,
-   "raise": 14
-  }
- },
  "aquarium_tank": {
   "shot": {
    "azimuth": 18,

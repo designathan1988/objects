@@ -1,1 +1,1 @@
-{"vault_groin": {"values": {"w": 10, "d": 10}, "shot": {"azimuth": 0, "raise": -62}}}
+{"vault_groin": {"values": {"w": 10, "d": 10, "lamp": true}, "shot": {"azimuth": 0, "raise": -66, "fov": 60, "on": true}}}

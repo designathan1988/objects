@@ -46,10 +46,16 @@
  ["gilt_leaf", "metal", "#e8b75a", null, 0.3, 0.85, "metal", ["Folha de ouro", "Gold leaf"]],
  ["velvet_red", "plaster", "#a3202c", "cloth_weave", 0.85, 0, "fabric", ["Veludo vermelho", "Red velvet"], {"sheen": 0.7}],
  ["velvet_dark", "plaster", "#6e1822", "cloth_weave", 0.92, 0, "fabric", ["Veludo carmim", "Crimson velvet"], {"sheen": 0.4}],
- ["bulb_flame", "none", "#ffd9a0", null, 0.4, 0, null, null, {"glow": 0.95}],
+ ["bulb_flame", "none", "#ffc24a", null, 0.4, 0, null, null, {"glow": 0.55}],
  ["medal", "paint", "#5f7f86", null, 0.4, 0],
  ["leaf_paint", "paint", "#efe3c6", "wood_fine", 0.5, 0],
  ["glass_lens_clear", "glass", "#f4efe0", null, 0.03, 0, null, null, {"alpha": 0.55}],
  ["gilt_thread", "none", "#d9a441", null, 0.45, 0.2],
- ["gilt_fringe", "metal", "#d9a441", "strands", 0.4, 0.25, null, null, {"tile_m": 0.12}]
+ ["gilt_fringe", "metal", "#d9a441", "strands", 0.4, 0.25, null, null, {"tile_m": 0.12}],
+ ["star_blue", "metal", "#7f8fb2", null, 0.3, 0.45, "paint", ["Azul de projetor", "Projector blue"]],
+ ["star_grey", "metal", "#8d949c", null, 0.36, 0.6],
+ ["star_dark", "metal", "#2b2f35", null, 0.42, 0.35],
+ ["lens_dark", "none", "#120f1c", null, 0.04, 0],
+ ["glow_blue", "none", "#5fa8ff", null, 0.5, 0, null, null, {"glow": 0.75}],
+ ["sky_", "none", "#101a3f", null, 0.9, 0]
 ]}

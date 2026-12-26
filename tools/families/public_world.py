@@ -1,4 +1,4 @@
-"""interior.culture and the chamber of a parliament: pit, planetarium, oceanarium, benches. Usage: python3 tools/make.py public_world.py"""
+"""interior.culture and the chamber of a parliament: pit, oceanarium, benches. Usage: python3 tools/make.py public_world.py"""
 from public_kit import *
 
 # ================================================================== orchestra pit: a floor let down before the stage, players in arcs round the conductor
@@ -42,41 +42,6 @@ pit = recipe("orchestra_pit", "Orchestra pit", M + "1.10 to 1.50 m2 for each pla
     lights=[dict(at=["(i - (n - 1) / 2) * w / 5", "yf + 1.3", "zd - min(2.6, d * 0.5)"], count=5, lumens=220, kelvin=3000)],
     anchors=[anchor("conductor", "stand", [0, "yf + 0.24", "zd + 0.1"], 180), anchor("player", "sit", ["1.75 * sin((i - 2) * 32)", "yf + 0.48", "zd - 1.75 * cos((i - 2) * 32)"], "0 - (i - 2) * 32", count=5)],
     facts=[fact("area", "Área do fosso", "Area of the pit", "w * d * 0.93", "m2")])
-
-# ================================================================== planetarium: a star ball among its seats, and the dome it throws the sky on
-DOME_IN = [["w / 2 * %s" % co(a), "hs + w / 2 * %s" % si(a)] for a in (0, 11, 22, 34, 46, 58, 70, 81, 90)]
-DOME_OUT = [["(w / 2 + 0.16) * %s" % co(a), "hs + (w / 2 + 0.16) * %s" % si(a)] for a in (0, 13, 26, 39, 52, 65, 78, 90)]
-BY = 1.75  # the ball's middle
-lens = lambda r, n, at: [prism(0.08, round_(8, 0.05), [f"{at[0]} + {r} * cos(el) * sin(az)", f"{at[1]} + {r} * sin(el)", f"{at[2]} + {r} * cos(el) * cos(az)"], ["graphite", "steel_brushed"], NEAR, let=dict(el="0", az="i * 137.508"), count=n, turn=["0 - el", "az", 0], pick="i % 2"), prism(0.012, round_(8, 0.034), [f"{at[0]} + {r + 0.043} * cos(el) * sin(az)", f"{at[1]} + {r + 0.043} * sin(el)", f"{at[2]} + {r + 0.043} * cos(el) * cos(az)"], "lamp_cool", NEAR, let=dict(el="0", az="i * 137.508"), count=n, turn=["0 - el", "az", 0])]
-high_of = lambda n, lo=-0.75: f"atan2({lo} + (0.95 - ({lo})) * (i + 0.5) / {n}, sqrt(1 - pow({lo} + (0.95 - ({lo})) * (i + 0.5) / {n}, 2)))"
-eyes = lambda r, n, at, lo=-0.75: [{**p, "let": [{**q, "is": high_of(n, lo)} if q["id"] == "el" else q for q in p["let"]]} for p in lens(r, n, at)]
-TA = 38  # how far the two-headed one leans
-along_ = lambda s, y=1.5: [R4(s * co(TA)), R4(y + s * si(TA)), 0]
-tip_ = [0, 0, TA - 90]
-star_ball = on("form == 0", [
-    cyl(0.62, 0.12, [0, 0, 0], "graphite", MID), cyl(0.5, 0.06, [0, 0.12, 0], "steel_brushed", NEAR), cyl(0.24, 0.9, [0, 0.18, 0], "graphite", MID, top=0.18), moves_("sky", [cyl(0.22, 0.05, [0, 1.06, 0], "steel_brushed", NEAR), box(0.09, 0.72, 0.2, [f"{sg} * 0.52", 1.12, 0], "graphite", MID, count=2, round=0.02), box(1.13, 0.1, 0.2, [0, 1.08, 0], "graphite", NEAR), cyl(0.09, 0.12, [f"{sg} * 0.48", BY - 0.06, 0], "steel_brushed", NEAR, count=2, turn=[0, 0, 90])]),
-    moves_("tilt", [ball(0.42, [0, BY, 0], "body", ALL), lathe([[0.425, BY - 0.03], [0.435, BY], [0.425, BY + 0.03]], [0, 0, 0], "steel_brushed", NEAR), *eyes(0.42, 17, ("0", BY, "0"))])])
-two_heads = on("form == 1", [
-    *[rod(0.035, [[x + 0.0, 0.03, z * 0.62], [x, 1.42, z * 0.14]], "graphite", lv=MID, sides=6) for x in (-0.28, 0.28) for z in (-1, 1)], *[box(0.1, 0.04, 1.4, [x, 0, 0], "graphite", MID) for x in (-0.28, 0.28)], box(0.7, 0.05, 0.12, [0, 0, 0.55], "graphite", NEAR), box(0.7, 0.05, 0.12, [0, 0, -0.55], "graphite", NEAR), *[box(0.14, 0.24, 0.34, [x, 1.38, 0], "graphite", MID, round=0.02) for x in (-0.32, 0.32)],
-    moves_("sky", [cyl(0.24, 0.42, [R4(along_(0)[0]), R4(1.5 - 0.21), 0], "body", MID, turn=tip_), *[q for s in (1, -1) for q in (
-        ball(0.3, along_(s * 1.08), "body", ALL), *[rod(0.022, [[R4(along_(s * 0.2)[0] - 0.17 * co(a) * si(TA)), R4(along_(s * 0.2)[1] + 0.17 * co(a) * co(TA)), R4(0.17 * si(a))], [R4(along_(s * 0.86)[0] - 0.21 * co(a) * si(TA)), R4(along_(s * 0.86)[1] + 0.21 * co(a) * co(TA)), R4(0.21 * si(a))]], "steel_brushed", lv=NEAR) for a in range(0, 360, 60)],
-        cyl(0.24, 0.05, [along_(s * 0.52)[0], R4(along_(s * 0.52)[1] - 0.025), 0], "steel_brushed", NEAR, turn=tip_), cyl(0.25, 0.06, [along_(s * 0.84)[0], R4(along_(s * 0.84)[1] - 0.03), 0], "graphite", MID, turn=tip_), *eyes(0.3, 14, (str(along_(s * 1.08)[0]), along_(s * 1.08)[1], "0"), -0.9), cyl(0.05, 0.16, [along_(s * 0.36)[0], R4(along_(s * 0.36)[1] - 0.08), 0.16], "brass", NEAR, turn=[90, 0, 0]))]])])
-planet_seat = [prism(0.5, [[0.42, 0.3], [0.46, 0.38], [0.06, 0.38], [-0.38, 1.0], [-0.46, 0.96], [-0.04, 0.24]], [0, 0, 0], "seat_", MID, turn=[0, -90, 0]), prism(0.34, [[-0.36, 0.98], [-0.4, 1.06], [-0.5, 1.02], [-0.45, 0.93]], [0, 0, 0], "seat_", NEAR, turn=[0, -90, 0]), box(0.06, 0.06, 0.42, [f"{sg.replace('i', 'j')} * 0.29", 0.5, 0.05], "graphite", NEAR, count=2), box(0.08, 0.3, 0.3, [0, 0, 0.05], "graphite", NEAR, hide="top bottom")]
-planet = recipe("planetarium", "Planetarium projector and dome", M + "domes of 6 to 25 m, horizon 2 to 2.50 m above the floor, star ball of 60 to 90 cm on a stand, two-headed machine 2.50 to 3 m long, reclined seats of 60 to 75 cm in rings, dome of perforated aluminium", ["dome > 0 ? w + 0.36 : max(1.5, min(w, 2 * ro))", "dome > 0 ? hs + w / 2 + 0.2 : 2.5", "dome > 0 ? w + 0.36 : max(1.5, min(w, 2 * ro))"],
-    [length("w", "Diâmetro da cúpula", "Diameter of the dome", 8, 5, 25, "r", at=["w / 2", "hs", 0]), length("hs", "Altura do horizonte", "Height of the horizon", 2.2, 1.8, 3.2, "y"), choice("form", "Projetor", "Projector", "ball", ("ball", "Uma esfera", "One ball"), ("twin", "Duas esferas", "Two balls")), choice("dome", "Cúpula", "Dome", "cut", ("none", "Sem", "None"), ("cut", "Em corte", "Cut open"), ("whole", "Inteira", "Whole")), count("rings", "Anéis de poltronas", "Rings of seats", 2, 0, 5), stuff("body", "Projetor", "Projector", "lacquer_blue", "paint metal"), stuff("seat_", "Poltronas", "Seats", "cloth_navy", "fabric leather", "rings > 0"), stuff("skin", "Cúpula por dentro", "Dome, inside", "enamel_night", "paint metal wall", "dome > 0"), stuff("wall_", "Por fora e parede", "Outside and wall", "wall_white", "wall paint wood", "dome > 0")],
-    [star_ball, two_heads, disc("(dome > 0 ? w / 2 : ro)", 0.012, [0, 0, 0], "carpet_graphite", ALL, 32),
-     fan("count_", "ra", "az_", planet_seat, zc="0", inward=True, kr="k < n0 ? 0 : k < n0 + n1 ? 1 : k < n0 + n1 + n2 ? 2 : k < n0 + n1 + n2 + n3 ? 3 : 4", kc="k - (kr > 0 ? n0 : 0) - (kr > 1 ? n1 : 0) - (kr > 2 ? n2 : 0) - (kr > 3 ? n3 : 0)", ra="r1 + 1.05 * kr", nn="kr == 0 ? n0 : kr == 1 ? n1 : kr == 2 ? n2 : kr == 3 ? n3 : n4", az_="180 + (kc + 0.5) * 360 / nn"),
-     on("dome > 0", [
-         lathe(DOME_IN[::-1], [0, 0, 0], "skin", ALL, sweep="arc_", turn=[0, "90 - arc_ / 2", 0]), lathe(DOME_OUT, [0, 0, 0], "wall_", ALL, sweep="arc_", turn=[0, "90 - arc_ / 2", 0]),
-         lathe(closed(["w / 2 + 0.16", 0], ["w / 2 + 0.16", "hs"], ["w / 2", "hs"], ["w / 2", 0]), [0, 0, 0], "wall_", ALL, sweep="arc_ < 359 ? arc_ : 344", turn=[0, "arc_ < 359 ? 90 - arc_ / 2 : 278", 0]), lathe([["w / 2 - 0.12", "hs - 0.14"], ["w / 2 - 0.12", "hs - 0.02"], ["w / 2 - 0.02", "hs - 0.02"]][::-1], [0, 0, 0], "graphite", MID, sweep="arc_", turn=[0, "90 - arc_ / 2", 0]), lathe([["w / 2 - 0.02", "hs - 0.018"], ["w / 2 - 0.11", "hs - 0.018"]][::1], [0, 0, 0], "neon_blue", NEAR, sweep="arc_", turn=[0, "90 - arc_ / 2", 0]),
-         box("(0.025 + 0.06 * pow(rand(i + 7), 3)) * (0.6 + w / 20)", "(0.025 + 0.06 * pow(rand(i + 7), 3)) * (0.6 + w / 20)", 0.004, ["(w / 2 - 0.05) * cos(e_) * sin(z_)", "hs + (w / 2 - 0.05) * sin(e_)", "0 - (w / 2 - 0.05) * cos(e_) * cos(z_)"], "star_lit", NEAR, let=dict(e_="6 + 78 * pow(rand(i * 3 + 1), 1.4)", z_="(rand(i * 3 + 2) - 0.5) * (arc_ - 8)"), count="min(280, round(w * 30))", turn=["e_", "0 - z_", 0], hide=FACE)]),
-     # who runs it
-     on("dome > 0 && w > 6.4", [fan("1", "w / 2 - 0.85", "0", [box(1.5, 0.05, 0.6, [0, 0.74, 0], "graphite", MID, round=0.006), box(0.05, 0.74, 0.54, [f"{sg.replace('i', 'j')} * 0.7", 0, 0], "graphite", MID, count=2), box(0.46, 0.3, 0.03, [f"(j - 1) * 0.48", 0.86, 0.12], "lacquer_black", NEAR, count=3), box(0.42, 0.26, 0.004, [f"(j - 1) * 0.48", 0.88, 0.1025], ["screen_blue", "screen_deep", "screen_orange"], NEAR, count=3, pick="j", hide="front left right top bottom"), box(1.1, 0.03, 0.2, [0, 0.79, -0.15], "steel_brushed", NEAR)], zc="0")])],
-    dict(arc_="dome == 1 ? 212 : 360", r1="form == 0 ? 1.6 : 2.1", nr="min(rings, max(0, floor((w / 2 - r1 - 1.5) / 1.05) + 1))", **{f"n{q}": f"nr > {q} ? floor(2 * pi * (r1 + {R4(1.05 * q)}) / 0.76) : 0" for q in range(5)}, count_="n0 + n1 + n2 + n3 + n4", ro="nr > 0 ? r1 + 1.05 * (nr - 1) + 0.6 : 1.5"),
-    over=0.2, loose=True,
-    moving=[dict(id="sky", name=two("Girar o céu", "Turn the sky"), kind="hinge", axis=["form == 0 ? 0 : %s" % co(TA), "form == 0 ? 1 : %s" % si(TA), 0], at=[0, "form == 0 ? 0 : 1.5", 0], open=360, seconds=40, loop=True), dict(id="tilt", **{"with": "sky"}, name=two("Latitude", "Latitude"), kind="hinge", axis=[1, 0, 0], at=[0, BY, 0], open=360, seconds=60, loop=True, on="sky", when="form == 0")],
-    lights=[dict(at=[0, "hs + 0.4", 0], lumens=500, kelvin=9000), dict(at=["(i == 0 ? -1 : 1) * (w / 2 - 0.5)", "hs - 0.3", 0], count=2, lumens=300, kelvin=9000, when="dome > 0")],
-    anchors=[anchor("seat", "sit", ["r1 * sin(180 + (i + 0.5) * 360 / max(1, n0))", 0.42, "0 - r1 * cos(180 + (i + 0.5) * 360 / max(1, n0))"], "0 - (180 + (i + 0.5) * 360 / max(1, n0))", count="n0")], facts=[fact("seats", "Lugares", "Seats", "count_")])
 
 # ================================================================== oceanarium: a wall of water, or a tunnel under it
 SWIM = [f"fish_{c}" for c in ("silver", "gold", "blue", "coral", "grey", "pale")]
@@ -164,4 +129,4 @@ house = recipe("parliament_bench", "Parliament benches", M + "rn_ 1 to 1.20 m ap
     anchors=[anchor("member", "sit", ["ri * sin(0 - arc / 2 + part_ * (i + 0.5) / max(1, c0 / sides_))", 0.52, "zc - ri * cos(0 - arc / 2 + part_ * (i + 0.5) / max(1, c0 / sides_))"], "arc / 2 - part_ * (i + 0.5) / max(1, c0 / sides_)", count="c0 / sides_"), anchor("chair", "sit", [0, 0.9, "zp + 0.55"], 180)], facts=[fact("seats", "Lugares", "Seats", "total")])
 
 if __name__ == "__main__":
-    save(pit, planet, tank, house)
+    save(pit, tank, house)

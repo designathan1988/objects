@@ -33,7 +33,7 @@ def cut(rng, low, high, whole=S):
     return np.array(out) * whole / sum(out)
 
 
-def masonry(name, tile, tall, wide, joint, wear, seed, tone=0.12, hue=0.05, stain=0.45, pits=0.004, wander=0.0045, mortar=0.5, rock="rock", courses=True, streak=2.5, face=0.55, lean=0.010, even=0.0, big=0.035):
+def masonry(name, tile, tall, wide, joint, wear, seed, tone=0.12, hue=0.05, stain=0.45, pits=0.004, wander=0.0045, mortar=0.5, rock="rock", courses=True, streak=2.5, face=0.55, lean=0.010, even=0.0, big=0.035, equal=0, shade=0.0):
     """`tile`: metres of the picture; `tall`, `wide`: the blocks, least and most; `joint`, `wear`: half the joint and the worn edge beside it, in metres; `mortar`: how light the joint is beside the stone."""
     if ONLY and name not in ONLY:
         return
@@ -42,6 +42,7 @@ def masonry(name, tile, tall, wide, joint, wear, seed, tone=0.12, hue=0.05, stai
     x = (x + band(rng, 34, 200) * wander * P) % S
     y = (y + band(rng, 34, 260) * wander * P * 0.7) % S if courses else y
     rows = cut(rng, tall[0] * P, tall[1] * P) if courses else np.array([float(S)])
+    rows = np.full(equal, S / equal) if equal else rows
     edges = np.concatenate([[0], np.cumsum(rows)])
     r = np.clip(np.searchsorted(edges, y, "right") - 1, 0, len(rows) - 1)
     lo, hi, block, first = np.zeros((S, S), np.float32), np.zeros((S, S), np.float32), np.zeros((S, S), int), 0
@@ -79,6 +80,9 @@ def masonry(name, tile, tall, wide, joint, wear, seed, tone=0.12, hue=0.05, stai
     c = c * (1 - 0.35 * spots)[..., None] + np.array([1.35, 1.32, 1.12]) * (0.35 * spots)[..., None]
     hole = soft(band(rng, 3, 12) + 0.5 * band(rng, 30, 140), 1.7, 2.6) * stone
     c *= (1 - 0.45 * hole)[..., None]
+    if shade:  # dirt lies where a step meets the next, and feet have worn its edge pale
+        down = (edges[r + 1] - y) / P
+        c *= (1 - shade * np.exp(-np.maximum(down, 0) / 0.035))[..., None] * (1 + 0.22 * np.exp(-np.maximum(y - edges[r], 0) / P / 0.03))[..., None]
     if even:  # what is lighter or darker over large areas would be seen again and again on a big wall
         f = np.exp(-2 * (np.pi * 170) ** 2 * (fx ** 2 + fy ** 2))
         broad = np.fft.ifft2(np.fft.fft2(c.mean(2)) * f).real
@@ -91,6 +95,8 @@ def masonry(name, tile, tall, wide, joint, wear, seed, tone=0.12, hue=0.05, stai
     v = np.dstack([-dx, dy, np.ones_like(h)])
     n = v / np.linalg.norm(v, axis=2, keepdims=True) * 0.5 + 0.5
     ao = np.clip(0.45 + 0.55 * soft(d, 0, joint + wear), 0, 1) * (1 - 0.4 * hole)
+    if equal:  # the middle of a row lies where the texture begins
+        c, n, rough, grey, ao = (np.roll(a, S // equal // 2, 0) for a in (c, n, rough, grey, ao))
     save(name, c, n, np.clip(0.5 + 0.04 * rough - 0.05 * (grey - 1), 0.35, 0.62), ao)
 
 
@@ -105,6 +111,7 @@ def save(name, c, n, rough, ao):
 
 if __name__ == "__main__":
     masonry("monument_ashlar", 3.6, (0.27, 0.42), (0.42, 0.95), 0.005, 0.020, 5, even=0.75)        # Bodiam: squared stone, no two courses alike
-    masonry("monument_blocks", 3.0, (0.20, 0.31), (0.26, 0.66), 0.006, 0.026, 11, tone=0.17, hue=0.03, stain=0.62, pits=0.007, even=0.6)  # Chichen Itza: small rough blocks, black with age
+    masonry("monument_blocks", 3.0, (0.20, 0.31), (0.26, 0.66), 0.006, 0.026, 11, tone=0.19, hue=0.025, stain=0.8, pits=0.007, even=0.6)  # Chichen Itza: small rough blocks, black with age
     masonry("monument_row", 3.0, (3, 3), (0.24, 0.62), 0.006, 0.026, 23, tone=0.17, hue=0.03, stain=0.40, pits=0.007, courses=False, streak=1.0, even=0.6)  # stones side by side, no level joint: the steps of a stair
+    masonry("monument_steps", 2.1, (0.26, 0.27), (0.24, 0.66), 0.005, 0.022, 41, tone=0.20, hue=0.018, stain=0.5, pits=0.007, wander=0.004, streak=1.0, even=0.6, equal=8, shade=0.62)  # eight steps, each with the dirt at its foot
     masonry("monument_brick", 1.3, (0.064, 0.066), (0.20, 0.29), 0.0045, 0.006, 31, tone=0.20, hue=0.05, stain=0.30, pits=0.002, wander=0.0016, mortar=1.2, face=0.4, lean=0.012, even=0.7, big=0.007)  # thin old bricks in pale lime

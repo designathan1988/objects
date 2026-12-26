@@ -1,0 +1,9 @@
+{
+ "planetarium": {
+  "shot": {
+   "azimuth": 12,
+   "raise": 12,
+   "on": true
+  }
+ }
+}

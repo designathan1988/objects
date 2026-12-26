@@ -146,3 +146,34 @@ turn_ = lambda cx, cy, r, a, b, n=8: [(cx + r * co(a + (b - a) * q / n), cy + r 
 def shifted_num(dx, dy, dz, parts):
     """Parts told in plain numbers, moved."""
     return [{**p, "at": [R4(p["at"][0] + dx), R4(p["at"][1] + dy), R4(p["at"][2] + dz)]} for p in flat_list(parts)]
+
+
+# ------------------------------------------------------------------ a thing told upright in plain numbers, then turned as a whole
+def about(axis, deg):
+    c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg))
+    return [[1, 0, 0], [0, c, -s], [0, s, c]] if axis == 0 else [[c, 0, s], [0, 1, 0], [-s, 0, c]] if axis == 1 else [[c, -s, 0], [s, c, 0], [0, 0, 1]]
+
+
+after_ = lambda a, b: [[sum(a[i][k] * b[k][j] for k in range(3)) for j in range(3)] for i in range(3)]  # first b, then a
+moved_by = lambda m, q: [sum(m[i][k] * q[k] for k in range(3)) for i in range(3)]
+
+
+def towards(d, spin=0.0):
+    """The turn that brings the y axis to the direction `d`, after `spin` degrees about itself."""
+    x, y, z = (q / math.sqrt(sum(w * w for w in d)) for q in d)
+    return after_(about(1, math.degrees(math.atan2(x, z))), after_(about(0, math.degrees(math.acos(max(-1, min(1, y))))), about(1, spin)))
+
+
+def posed(parts, m, at=(0, 0, 0), **own):
+    """Parts told in plain numbers, turned by `m` about the origin and set down at `at`, whose three may be formulas."""
+    out = []
+    for p in flat_list(parts):
+        a, b, g = p.get("turn", [0, 0, 0])
+        t = after_(m, after_(about(2, g), after_(about(1, b), about(0, a))))
+        half = p["size"][1] / 2 if p["shape"] in ("box", "cyl", "puff") else 0
+        x, y, z = moved_by(m, [p["at"][0], p["at"][1] + half, p["at"][2]])
+        put = lambda base, q: R4(base + q) if not isinstance(base, str) else base if abs(q) < 1e-9 else f"{base} + {R4(q)}"
+        y_ = math.asin(max(-1, min(1, -t[2][0])))
+        turn = [math.degrees(math.atan2(t[2][1], t[2][2])), math.degrees(y_), math.degrees(math.atan2(t[1][0], t[0][0]))] if abs(t[2][0]) < 0.99999 else [math.degrees(math.atan2(-t[1][2], t[1][1])), math.degrees(y_), 0]
+        out.append({**p, "at": [put(at[0], x), put(at[1], y - half), put(at[2], z)], "turn": [R4(q) for q in turn], **own})
+    return out
