@@ -19,7 +19,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 
 .cover{position:relative;height:min(74vh,47vw);min-height:430px;background:#2b2b38;color:#fff;overflow:hidden}
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
-.cover div{position:absolute;inset:0;padding:clamp(20px,3.4vw,52px) max(4vw,20px);background:linear-gradient(#16161f 0,#16161f99 22%,#16161f00 52%)}
+.cover div{position:absolute;inset:0;padding:clamp(20px,3.4vw,52px) max(4vw,20px);background:radial-gradient(ellipse 62% 78% at 0 0,#14141dcc,#14141d00)}
 .cover h1{font-size:clamp(60px,9vw,136px);font-stretch:125%;font-weight:750;letter-spacing:-.045em;line-height:.82}
 .cover p{font-size:clamp(17px,1.5vw,21px);margin-top:clamp(14px,1.6vw,22px)}
 
@@ -94,7 +94,7 @@ body>footer{border-top:1px solid var(--line);padding:26px max(4vw,20px) 46px;col
  .best{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(150px,42vw,300px)}
  #box[open]{grid-template-columns:minmax(0,1fr);grid-template-rows:46% minmax(0,1fr)}.about{padding:22px 20px;gap:20px}
 }
-@media(max-width:560px){.cover{min-height:400px}.cover img{object-position:56% 100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px}.card strong{font-size:15px}.card em{font-size:13px}.bar{margin-inline:-20px;padding-inline:20px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.bar button{flex:none;padding:0 14px}.bar p{display:none}.best .card strong{left:12px;bottom:9px}}
+@media(max-width:560px){.cover{min-height:400px}.cover div{background:linear-gradient(#14141dee,#14141d88 26%,#14141d00 46%)}.cover img{object-position:56% 100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px}.card strong{font-size:15px}.card em{font-size:13px}.bar{margin-inline:-20px;padding-inline:20px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.bar button{flex:none;padding:0 14px}.bar p{display:none}.best .card strong{left:12px;bottom:9px}}
 @media(prefers-reduced-motion:reduce){.pic img{transition:none}.card:hover img{transform:none}}
 </style>
 </head>
