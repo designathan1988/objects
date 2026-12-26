@@ -75,7 +75,7 @@
  ],
  "moving": [
   {"id": "arm", "name": {"pt": "Braço girando", "en": "Arm turning"}, "kind": "hinge", "axis": [0, 1, 0], "at": ["xp", 0, 0], "open": 360, "seconds": 240, "loop": true},
-  {"id": "tyre", "name": {"pt": "Rodas", "en": "Wheels"}, "kind": "hinge", "axis": [-1, 0, 0], "each": "2 * spans", "at": ["xp + sl * (floor(i / 2) + 1)", "rw", "(i % 2 == 0 ? -1 : 1) * (d / 2 - rw)"], "open": 360, "seconds": "240 * rw / (sl * (floor(i / 2) + 1))", "loop": true, "on": "arm"}
+  {"id": "tyre", "with": "arm", "name": {"pt": "Rodas", "en": "Wheels"}, "kind": "hinge", "axis": [-1, 0, 0], "each": "2 * spans", "at": ["xp + sl * (floor(i / 2) + 1)", "rw", "(i % 2 == 0 ? -1 : 1) * (d / 2 - rw)"], "open": 360, "seconds": "240 * rw / (sl * (floor(i / 2) + 1))", "loop": true, "on": "arm"}
  ],
  "anchors": [
   {"id": "panel", "kind": "hand", "at": ["xp - 1", 1.4, 0.3], "face": 180},

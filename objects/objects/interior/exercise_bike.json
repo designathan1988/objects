@@ -81,7 +81,7 @@
  ],
  "moving": [
   {"id": "crank", "name": {"pt": "Pedais", "en": "Pedals"}, "kind": "hinge", "axis": [-1, 0, 0], "at": [0, "py_", "pz_"], "open": 360, "seconds": 0.9, "loop": true},
-  {"id": "wheel", "name": {"pt": "Volante", "en": "Flywheel"}, "kind": "hinge", "axis": [-1, 0, 0], "at": [0, 0.315, "wz"], "open": 360, "seconds": 0.3, "loop": true}
+  {"id": "wheel", "with": "crank", "name": {"pt": "Volante", "en": "Flywheel"}, "kind": "hinge", "axis": [-1, 0, 0], "at": [0, 0.315, "wz"], "open": 360, "seconds": 0.3, "loop": true}
  ],
  "anchors": [
   {"id": "rider", "kind": "sit", "at": [0, "form == 0 ? sit : 0.49", "form == 0 ? sz_ : seat_z"], "face": 180}

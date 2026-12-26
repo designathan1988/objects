@@ -93,9 +93,9 @@
   {"shape": "tube", "path": [["xp", "h - 0.62", 0], ["xp + 0.12", "h - 0.24", 0], ["xp + 0.5 * (tw / 2 - xp) - 0.2", "h - 0.09", 0]], "at": [0, 0, 0], "radius": 0.018, "bend": 0.35, "material": "metal", "levels": [0, 1], "when": "mount == 1"}
  ],
  "moving": [
-  {"id": "hours", "name": {"pt": "Ponteiro das horas", "en": "Hour hand"}, "kind": "hinge", "loop": true, "axis": [0, 0, 1], "each": 2, "at": ["xc", "yc", 0], "open": "i == 0 ? -360 : 360", "seconds": 43200},
-  {"id": "minutes", "name": {"pt": "Ponteiro dos minutos", "en": "Minute hand"}, "kind": "hinge", "loop": true, "axis": [0, 0, 1], "each": 2, "at": ["xc", "yc", 0], "open": "i == 0 ? -360 : 360", "seconds": 3600},
-  {"id": "seconds", "name": {"pt": "Ponteiro dos segundos", "en": "Second hand"}, "kind": "hinge", "loop": true, "axis": [0, 0, 1], "each": 2, "at": ["xc", "yc", 0], "open": "i == 0 ? -360 : 360", "seconds": 60}
+  {"id": "hours", "name": {"pt": "Ponteiro das horas", "en": "Hour hand"}, "kind": "hinge", "loop": true, "axis": [0, 0, 1], "each": 2, "at": ["xc", "yc", 0], "open": "i == 0 ? -360 : 360", "seconds": 43200, "with": "minutes"},
+  {"id": "minutes", "name": {"pt": "Ponteiros", "en": "Hands"}, "kind": "hinge", "loop": true, "axis": [0, 0, 1], "each": 2, "at": ["xc", "yc", 0], "open": "i == 0 ? -360 : 360", "seconds": 3600},
+  {"id": "seconds", "name": {"pt": "Ponteiro dos segundos", "en": "Second hand"}, "kind": "hinge", "loop": true, "axis": [0, 0, 1], "each": 2, "at": ["xc", "yc", 0], "open": "i == 0 ? -360 : 360", "seconds": 60, "with": "minutes"}
  ],
  "lights": [
   {"at": ["xc", "yc", "(i == 0 ? 1 : -1) * 0.35"], "lumens": 250, "kelvin": 4500, "count": "lit ? 2 : 0"}

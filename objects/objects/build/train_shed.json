@@ -66,8 +66,8 @@
   {"shape": "prism", "size": [0.006], "points": [[-0.014, "-rk * 0.12"], [0.014, "-rk * 0.12"], [0.008, "rk * 0.66"], [-0.008, "rk * 0.66"]], "at": [0, "yk", "d / 2 - 0.005"], "turn": [0, 0, -60], "moves": "minute", "material": "sign_black", "levels": [0, 1], "when": "clock_"}
  ],
  "moving": [
-  {"id": "hour", "name": {"pt": "Ponteiro das horas", "en": "Hour hand"}, "kind": "hinge", "axis": [0, 0, 1], "each": "clock_", "at": [0, "yk", 0], "open": -360, "seconds": 43200, "loop": true},
-  {"id": "minute", "name": {"pt": "Ponteiro dos minutos", "en": "Minute hand"}, "kind": "hinge", "axis": [0, 0, 1], "each": "clock_", "at": [0, "yk", 0], "open": -360, "seconds": 3600, "loop": true}
+  {"id": "hour", "with": "minute", "name": {"pt": "Ponteiro das horas", "en": "Hour hand"}, "kind": "hinge", "axis": [0, 0, 1], "each": "clock_", "at": [0, "yk", 0], "open": -360, "seconds": 43200, "loop": true},
+  {"id": "minute", "name": {"pt": "Ponteiros", "en": "Hands"}, "kind": "hinge", "axis": [0, 0, 1], "each": "clock_", "at": [0, "yk", 0], "open": -360, "seconds": 3600, "loop": true}
  ],
  "lights": [
   {"at": [0, "yk", "d / 2 + 0.3"], "lumens": 300, "kelvin": 3500, "when": "clock_"}

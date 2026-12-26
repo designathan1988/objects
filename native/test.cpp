@@ -288,10 +288,11 @@ void same_details(const Details& d, const Json& g, const std::string& where) {
     maybe(m.start, "start");
     maybe(m.span, "span");
     maybe(m.width, "width");
-    const Json *loop = w.find("loop"), *level = w.find("level"), *on = w.find("on"), *path = w.find("path");
+    const Json *loop = w.find("loop"), *level = w.find("level"), *on = w.find("on"), *with = w.find("with"), *path = w.find("path");
     if (m.loop.has_value() != (loop != nullptr) || (loop && *m.loop != loop->truth)) fail(at + " loop");
     if (m.level.has_value() != (level != nullptr) || (level && *m.level != level->truth)) fail(at + " level");
     if (m.on.has_value() != (on != nullptr) || (on && *m.on != on->text)) fail(at + " on");
+    if (m.with.has_value() != (with != nullptr) || (with && *m.with != with->text)) fail(at + " with");
     same_rows(m.path, path ? *path : Json{}, at + " path");
   }
   for (std::size_t k = 0; k < lights.size(); ++k) {

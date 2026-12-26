@@ -49,8 +49,8 @@
   {"shape": "box", "size": ["pier + 0.06", 0.06, "pier + 0.06"], "at": ["0", "h - 0.06", 0], "turn": [0, "abs(turn) % 90 < 1 ? 0 : turn / 2", 0], "round": 0.01, "material": "stone", "levels": [0, 2]}
  ],
  "end": [
-  {"shape": "box", "size": ["pier", "h - 0.06", "pier"], "at": ["-(pier / 2)", 0, 0], "joined": true, "material": "front", "levels": [0, 2]},
-  {"shape": "box", "size": ["pier + 0.06", 0.06, "pier + 0.06"], "at": ["-(pier / 2)", "h - 0.06", 0], "round": 0.01, "material": "stone", "levels": [0, 2]}
+  {"shape": "box", "size": ["pier / 2", "h - 0.06", "pier"], "at": ["-pier / 4", 0, 0], "joined": true, "material": "front", "levels": [0, 2]},
+  {"shape": "box", "size": ["pier / 2 + 0.06", 0.06, "pier + 0.06"], "at": ["-pier / 4", "h - 0.06", 0], "round": 0.01, "material": "stone", "levels": [0, 2]}
  ],
  "facts": [
   {"id": "blocks", "name": {"pt": "Elementos", "en": "Blocks"}, "is": "figure < 2 ? spans * nc * nr : spans * ns", "unit": "count"}

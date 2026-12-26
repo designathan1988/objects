@@ -74,7 +74,7 @@ Each part may also have:
   - `hinge` turns by `open` degrees, `slide` goes `open` metres;
   - `track` follows a path (a sectional door that goes up and under the ceiling), `fold` closes leaves one on the other.
   - `loop: true` runs without end and `open` is one whole turn or one pitch: fans, wheels, escalators, clock hands.
-  - `level: true` keeps what rides a track upright, `on: "<id>"` rides on another moving thing.
+  - `level: true` keeps what rides a track upright, `on: "<id>"` rides on another moving thing. `with: "<id>"` runs whenever that loop runs and has no button of its own: the cabins of a wheel, the hour hand.
   - `say`: `{"pt": ["Subir", "Descer"], "en": ["Up", "Down"]}` names the button, when opening and closing are not the words.
 - `lights`: `at`, `lumens`, `kelvin`, `cone`, and `moves`: the moving thing the lamp rides on, its copies shared out as those of a part are.
 - `anchors`: `sit`, `lie`, `sit_at`, `hand`, `stand`, `walk`, `surface`, `power`, `water`; `face` is where the person looks.

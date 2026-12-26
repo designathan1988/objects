@@ -144,6 +144,9 @@ def check(recipe, path, materials, say):
             axis = "xyz".find(p.get("handle", {}).get("axis", "-"))
             if axis >= 0 and p["max"] > p["default"] and stretched(first, parts, axis, p["max"] / p["default"]):
                 say(f"{path}: {p['id']} only stretches it: thicknesses must hold and parts must be added")
+    for m in recipe.get("moving", []):
+        if "with" in m and not any(q["id"] == m["with"] and q.get("loop") and m.get("loop") and "with" not in q for q in recipe["moving"]):
+            say(f"{path}: {m['id']} runs with {m['with']!r}, which is no loop with a button of its own")
     for m in {p["moves"] for p in recipe["parts"] + recipe.get("lights", []) if "moves" in p} - {m["id"] for m in recipe.get("moving", [])}:
         say(f"{path}: {m!r} moves and no \"moving\" says how")
     if recipe["place"] == "opening" and "cut" not in recipe:

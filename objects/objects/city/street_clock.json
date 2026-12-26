@@ -194,8 +194,8 @@
   {"shape": "tube", "let": [{"id": "s_", "is": "(i == 0 ? -1 : 1)"}], "path": [["0.05 * s_", "yb - 0.22", 0], ["0.13 * s_", "yb - 0.2", 0], ["0.2 * s_", "yb - 0.11", 0], ["0.17 * s_", "yb - 0.045", 0], ["0.12 * s_", "yb - 0.07", 0], ["0.14 * s_", "yb - 0.11", 0]], "at": [0, 0, 0], "radius": 0.011, "count": 2, "bend": 0.06, "material": "metal", "levels": [0, 1], "when": "kind < 2"}
  ],
  "moving": [
-  {"id": "minutes", "name": {"pt": "Ponteiro dos minutos", "en": "Minute hand"}, "kind": "hinge", "axis": ["sin(yaw_ * i)", 0, "cos(yaw_ * i)"], "at": ["fd * sin(yaw_ * i)", "yc", "fd * cos(yaw_ * i)"], "open": -360, "seconds": 60, "each": "faces", "loop": true, "when": "kind < 2"},
-  {"id": "hours", "name": {"pt": "Ponteiro das horas", "en": "Hour hand"}, "kind": "hinge", "axis": ["sin(yaw_ * i)", 0, "cos(yaw_ * i)"], "at": ["fd * sin(yaw_ * i)", "yc", "fd * cos(yaw_ * i)"], "open": -360, "seconds": 720, "each": "faces", "loop": true, "when": "kind < 2"}
+  {"id": "minutes", "name": {"pt": "Ponteiros", "en": "Hands"}, "kind": "hinge", "axis": ["sin(yaw_ * i)", 0, "cos(yaw_ * i)"], "at": ["fd * sin(yaw_ * i)", "yc", "fd * cos(yaw_ * i)"], "open": -360, "seconds": 60, "each": "faces", "loop": true, "when": "kind < 2"},
+  {"id": "hours", "name": {"pt": "Ponteiro das horas", "en": "Hour hand"}, "kind": "hinge", "axis": ["sin(yaw_ * i)", 0, "cos(yaw_ * i)"], "at": ["fd * sin(yaw_ * i)", "yc", "fd * cos(yaw_ * i)"], "open": -360, "seconds": 720, "each": "faces", "loop": true, "when": "kind < 2", "with": "minutes"}
  ],
  "lights": [
   {"at": ["(fd + 0.7) * sin(yaw_ * i)", "kind == 2 ? yc - w * 0.6 : yc", "(fd + 0.7) * cos(yaw_ * i)"], "lumens": 120, "kelvin": 4000, "count": "faces"}

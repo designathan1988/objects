@@ -101,6 +101,12 @@ func swing(part: StringName, share: float) -> void:
 	if model == null:
 		return
 	var whose: String = String(part).get_slice(":", 0)
+	var along: Array[StringName] = []
+	for m: ObjectRecipe.Moving in model.details.moving:
+		if String(m.with) == whose and String(m.id) != whose and not along.has(m.id):
+			along.append(m.id)
+	for id: StringName in along:
+		swing(id, share)
 	for m: ObjectRecipe.Moving in model.details.moving:
 		if String(m.id) != whose:
 			continue
@@ -119,12 +125,12 @@ func swing(part: StringName, share: float) -> void:
 		return
 
 
-## The ids of what moves, each once.
+## The ids of what moves, each once; what only runs along with another is left out.
 func moving_parts() -> Array[StringName]:
 	var out: Array[StringName] = []
 	if model != null:
 		for m: ObjectRecipe.Moving in model.details.moving:
-			if not out.has(m.id):
+			if m.with.is_empty() and not out.has(m.id):
 				out.append(m.id)
 	return out
 

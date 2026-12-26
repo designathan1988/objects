@@ -38,10 +38,10 @@
   {"shape": "box", "size": [0.04, "h", 0.04], "at": ["0", 0, 0], "turn": [0, "abs(turn) % 90 < 1 ? 0 : turn / 2", 0], "when": "kind == 2", "round": 0.002, "grain": "y", "material": "post_m", "levels": [0, 2]}
  ],
  "end": [
-  {"shape": "box", "size": ["post", "h", "post"], "at": ["-(post / 2)", 0, 0], "round": 0.008, "grain": "y", "when": "kind == 0", "material": "post_m", "levels": [0, 2]},
-  {"shape": "cyl", "size": ["post * 0.6", "h", "post * 0.52"], "at": ["-(post / 2)", 0, 0], "when": "kind == 1", "grain": "y", "material": "post_m", "levels": [0, 2]},
-  {"shape": "box", "size": [0.04, "h", 0.04], "at": ["-(post / 2)", 0, 0], "when": "kind == 2", "round": 0.002, "grain": "y", "material": "post_m", "levels": [0, 2]},
-  {"shape": "tube", "path": [[0, "h * 0.72", 0], [-0.75, 0.0, 0]], "at": ["-post / 2", 0, 0], "radius": "post * 0.36", "material": "post_m", "levels": [0, 2]}
+  {"shape": "box", "size": ["post", "h", "post"], "at": ["-(0.01)", 0, 0], "round": 0.008, "grain": "y", "when": "kind == 0", "material": "post_m", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["post * 0.6", "h", "post * 0.52"], "at": ["-(0.01)", 0, 0], "when": "kind == 1", "grain": "y", "material": "post_m", "levels": [0, 2]},
+  {"shape": "box", "size": [0.04, "h", 0.04], "at": ["-(0.01)", 0, 0], "when": "kind == 2", "round": 0.002, "grain": "y", "material": "post_m", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, "h * 0.72", 0], [-0.8, -0.05, 0]], "at": [-0.01, 0, 0], "radius": "post * 0.36", "material": "post_m", "levels": [0, 2]}
  ],
  "facts": [
   {"id": "posts", "name": {"pt": "Montantes no trecho", "en": "Posts in the run"}, "is": "spans + 1", "unit": "count"},

@@ -77,7 +77,7 @@
  ],
  "moving": [
   {"id": "deck", "name": {"pt": "Girar", "en": "Turn"}, "kind": "hinge", "axis": [0, 1, 0], "at": [0, 0, 0], "open": 360, "seconds": 15, "loop": true},
-  {"id": "horse", "name": {"pt": "Cavalos subindo e descendo", "en": "Horses rising and falling"}, "kind": "track", "axis": [1, 0, 0], "each": "horses", "at": [0, 0, 0], "path": [[0, 0, 0], [0, "amp", 0], [0, 0, 0], [0, "amp", 0], [0, 0, 0]], "start": "2 * amp * rand(i * 3 + 1)", "span": 0.02, "open": "2 * amp", "level": true, "seconds": 2.6, "loop": true, "on": "deck"}
+  {"id": "horse", "with": "deck", "name": {"pt": "Cavalos subindo e descendo", "en": "Horses rising and falling"}, "kind": "track", "axis": [1, 0, 0], "each": "horses", "at": [0, 0, 0], "path": [[0, 0, 0], [0, "amp", 0], [0, 0, 0], [0, "amp", 0], [0, 0, 0]], "start": "2 * amp * rand(i * 3 + 1)", "span": 0.02, "open": "2 * amp", "level": true, "seconds": 2.6, "loop": true, "on": "deck"}
  ],
  "lights": [
   {"moves": "deck", "at": ["ro_ * 0.6 * sin(i * 120)", "yc - 0.35", "ro_ * 0.6 * cos(i * 120)"], "count": 3, "lumens": 2600, "kelvin": 2700, "when": "bulbs"}

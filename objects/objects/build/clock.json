@@ -105,8 +105,8 @@
   {"shape": "lathe", "points": [["nr - nh * 0.62 + rd * 0.012", 0], ["nr - nh * 0.62", 0]], "at": [0, "w / 2", "zd + 0.003"], "turn": [90, 0, 0], "when": "marks == 1", "material": "ink", "levels": [2, 2]}
  ],
  "moving": [
-  {"id": "minute", "name": {"pt": "Ponteiro dos minutos", "en": "Minute hand"}, "kind": "hinge", "axis": [0, 0, 1], "each": 1, "at": [0, "w / 2", 0], "open": -360, "seconds": 60, "loop": true},
-  {"id": "hour", "name": {"pt": "Ponteiro das horas", "en": "Hour hand"}, "kind": "hinge", "axis": [0, 0, 1], "each": 1, "at": [0, "w / 2", 0], "open": -360, "seconds": 720, "loop": true}
+  {"id": "minute", "name": {"pt": "Ponteiros", "en": "Hands"}, "kind": "hinge", "axis": [0, 0, 1], "each": 1, "at": [0, "w / 2", 0], "open": -360, "seconds": 60, "loop": true},
+  {"id": "hour", "name": {"pt": "Ponteiro das horas", "en": "Hour hand"}, "kind": "hinge", "axis": [0, 0, 1], "each": 1, "at": [0, "w / 2", 0], "open": -360, "seconds": 720, "loop": true, "with": "minute"}
  ],
  "lights": [
   {"at": [0, "w / 2", "dd / 2 + w * 0.35 + 0.1"], "lumens": "clamp(w * 250, 150, 1000)", "kelvin": 3500, "when": "lit"}

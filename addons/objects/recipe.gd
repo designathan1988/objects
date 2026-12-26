@@ -103,6 +103,7 @@ class Moving extends RefCounted:
 	var level: bool
 	## The moving thing it rides on.
 	var on: StringName
+	var with: StringName # runs whenever that one runs, and has no switch of its own
 	var path: Array[PackedFloat64Array] = []
 
 
@@ -749,6 +750,7 @@ static func _moving(m: Dictionary, i: int, n: int, ask: _Ask) -> Moving:
 	x.loop = _yes(m, "loop")
 	x.level = _yes(m, "level")
 	x.on = _word(m, "on")
+	x.with = _word(m, "with")
 	for q: Array in _list(m, "path"):
 		x.path.append(ask.row(q))
 	return x

@@ -1178,6 +1178,7 @@ class Planner {
       if (const Json* x = j.find("loop")) m.made.loop = truthy(x);
       if (const Json* x = j.find("level")) m.made.level = truthy(x);
       if (j.find("on")) m.made.on = word(j, "on");
+      if (j.find("with")) m.made.with = word(j, "with");
       if (const Json* path = j.find("path")) cells(*path, "path", 3, 3, m.path);
     });
   }
