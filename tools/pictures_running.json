@@ -20,5 +20,5 @@
  "tagada": {"run": 0.12, "lean": 1, "jolt1": 0.12, "jolt2": 0.12, "roll": 0.12},
  "carousel": {"spin": 0.27, "horse": 0.4, "crank": 0.4},
  "shooting_gallery": {"ducks": 0.05, "ducks_lean": 1, "ducks_tip": 0.2, "hares": 0.05, "hares_lean": 1, "hares_tip": 0.2, "wheel": 0.1},
- "hydro_gate": {"gate": 0.7, "flow": 0.7, "drum": 0.7}
+ "hydro_gate": {"gate": 0.8, "flow": 0.8, "foam": 0.8}
 }
