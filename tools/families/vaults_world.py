@@ -409,7 +409,7 @@ def rib_backs(ar, wa, wb, mi, di, ow, od, rise, base, round_=False):
     zc = f"({ow} + {wa.back(low)} - 0.02)"
     side_ = lambda on_, way: [[f"{on_} ? gx / {di.p}c * {dg} : {ac}", f"{way} * ({on_} ? {od} + (lz - {od}) / {di.p}c * {dg} : {edge_})"]]
     if round_:
-        side_ = lambda on_, way: [[f"{on_} ? {num(1.05 * cos(t))} * {ac} : {ac}", f"{way} * ({on_} ? {num(1.05 * sin(t))} * {ac} : {num(0.33 - t / 1000)} * bt)"] for t in ((68, 45, 22) if way > 0 else (22, 45, 68))]
+        side_ = lambda on_, way: [[f"{on_} ? {num(cos(t))} * {ar.back(low)} : {ar.back(low)}", f"{way} * ({on_} ? {num(sin(t))} * {ar.back(low)} : {num(0.2 + t / 1000)} * bt)"] for t in ((75, 60, 45, 30, 15) if way > 0 else (15, 30, 45, 60, 75))]
     wall_ = [["0.02 - wt", f"-1 * (bk ? {zc} : {edge_})"], ["0.02 - wt", f"fw ? {zc} : {edge_}"]]
     lid = dict(side="i % 2 == 0 ? 1 : -1", k="floor(i / 2)", mid="form == 1 && k % 2 == 1 ? 1 : 0", fw="side > 0 ? k > 0 : k < ns", bk="side > 0 ? k < ns : k > 0")
     where = ["side * gx", f"spring + {top} + 0.012 - 0.06", "-gz + 2 * gz * k / ns"]

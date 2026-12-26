@@ -131,30 +131,7 @@ def save(name, c, n, rough, ao, lime=False):
     print(name, np.round(c.mean((0, 1)), 3))
 
 
-def inlay():
-    """Bands of small stones let into white marble: lozenges of green with a rose heart, little crosses between them. Two by two to a picture, a lozenge at its corner."""
-    if ONLY and "monument_inlay" not in ONLY:
-        return
-    from PIL import ImageDraw
-    rng, white, green, rose = np.random.default_rng(61), "#d8cfbd", "#33483b", "#9a6256"
-    im = Image.new("RGB", (S, S), white)
-    d, q = ImageDraw.Draw(im), S / 2
-    for i in range(-1, 3):
-        for j in range(-1, 3):
-            x, y = i * q, j * q
-            z = lambda r, c: d.polygon([(x + r, y), (x, y + r), (x - r, y), (x, y - r)], fill=c)
-            z(q * 0.47, green), z(q * 0.36, white), z(q * 0.30, green if (i + j) % 2 else rose), z(q * 0.13, white)
-            u, v, a, b = x + q / 2, y + q / 2, q * 0.17, q * 0.05
-            d.rectangle((u - a, v - b, u + a, v + b), fill=rose), d.rectangle((u - b, v - a, u + b, v + a), fill=rose)
-    c = lin(np.asarray(im, np.float32) / 255) * 0.5 * np.clip(1 + 0.07 * band(rng, 5, 40) + 0.05 * band(rng, 40, 300), 0.6, 1.4)[..., None]
-    small = lambda a: a.reshape(S // 4, 4, S // 4, 4, 3).mean((1, 3))
-    flat = np.ones((S, S, 1)) * np.array([[[0.5, 0.5, 1.0]]])
-    for tag, a in (("colour", srgb(small(c))), ("normal", small(flat)), ("orm", small(np.dstack([np.ones((S, S)), 0.5 + 0.03 * band(rng, 5, 60), np.ones((S, S))])))):
-        Image.fromarray(np.uint8(np.clip(a, 0, 1) * 255 + 0.5)).save(os.path.join(OUT, f"monument_inlay_{tag}.jpg"), quality=90, optimize=True)
-    print("monument_inlay")
-
-
-WHITE, GREEN, ROSE, PALE, DARK = "#dcd3c2", "#34493c", "#97665a", "#e6dece", "#17140f"
+WHITE, GREEN, ROSE, DARK = "#dcd3c2", "#34493c", "#b98478", "#17140f"
 
 
 class Marble:
@@ -191,27 +168,27 @@ class Marble:
         u, v, q = x * self.k, (self.tall - y) * self.k, 0.3 * r * self.k
         self.d.ellipse((u - q, v - q, u + q, v + q), fill=fill)
 
-    def save(self, name, seed, tile=False, holes=None):
-        rng, size = np.random.default_rng(seed), (self.w, int(self.w * self.tall))
-        solid = np.ones((size[1], size[0]))
-        if holes:  # where the picture has this colour one looks through it
-            full = np.array(self.im)
-            out = (full == np.array(Image.new("RGB", (1, 1), holes).getpixel((0, 0)))).all(2)
-            full[out] = Image.new("RGB", (1, 1), WHITE).getpixel((0, 0))  # white under the holes: their edges take no colour from them
-            solid, self.im = 1.0 - np.asarray(Image.fromarray(np.uint8(out * 255)).resize(size, Image.LANCZOS), np.float32) / 255, Image.fromarray(full)
-        a = lin(np.asarray(self.im.resize(size, Image.LANCZOS), np.float32) / 255)
-        cloud = lambda lo, hi: band(rng, lo * 2, hi * 2)[: size[1], : size[0]] if size[1] <= S else 0
-        a = np.clip(a * (1 + 0.05 * cloud(4, 30) + 0.07 * cloud(40, 240))[..., None], 0, 1)
-        if tile:
-            for tag, q in (("colour", srgb(a * 0.5)), ("normal", np.ones_like(a) * [0.5, 0.5, 1.0]), ("orm", np.ones_like(a) * [1.0, 0.5, 1.0])):
-                Image.fromarray(np.uint8(np.clip(q, 0, 1) * 255 + 0.5)).save(os.path.join(OUT, f"{name}_{tag}.jpg"), quality=92, optimize=True)
-        else:
-            Image.fromarray(np.uint8(np.dstack([srgb(a), solid]) * 255 + 0.5)).save(os.path.join(OUT, f"card_{name}.png"), optimize=True)
+    def layers(self, name, seed, slabs=0.0):
+        """One picture for each colour (_g green, _r rose, _d dark), pale on nothing: the material of the card gives it its colour, and where the drawing is white the wall is seen. `slabs`: how high the slabs are, each of its own tone."""
+        rng, size = np.random.default_rng(seed), (self.w, max(8, int(self.w * self.tall)))
+        tone = band(rng, 60, 500)[: size[1], : size[0]] * 0.05
+        if slabs:
+            rows, cols = int(self.tall / slabs) + 2, 5
+            y, x = np.mgrid[0:size[1], 0:size[0]]
+            r = np.int64(y / self.w / slabs)
+            tone = tone + rng.normal(0, 0.11, (rows, cols))[r, np.int64(x / size[0] * 2 + 0.5 * (r % 2))] - 0.10 * (np.abs(y / self.w / slabs - np.round(y / self.w / slabs)) < 0.012 / slabs)
+        light = np.round(srgb(np.clip(0.5 * (1 + tone), 0, 1)) * 48) / 48
+        full = np.asarray(self.im)
+        for tag, colour in (("g", GREEN), ("r", ROSE), ("d", DARK)):
+            mask = (full == np.array(Image.new("RGB", (1, 1), colour).getpixel((0, 0)))).all(2)
+            if mask.any():
+                a = np.asarray(Image.fromarray(np.uint8(mask * 255)).resize(size, Image.LANCZOS))
+                Image.fromarray(np.dstack([np.uint8(light * 255)] * 3 + [a])).save(os.path.join(OUT, f"card_{name}_{tag}.png"), optimize=True)
         print(name, size)
 
 
 def florentine():
-    """The inlaid work of the marble tower: panels, bands, and its windows as they are seen from farther away."""
+    """The inlaid work of the marble tower, drawn in white, green and rose: panels, bands, and its windows and cornice as they are seen from farther away."""
     if ONLY and "florentine" not in ONLY:
         return
     # a tall narrow panel: green, white, green, and a rose field with a small lozenge at its middle
@@ -220,9 +197,8 @@ def florentine():
     m.star(0.5, 1.7, 0.17, 2, WHITE, 0.72), m.star(0.5, 1.7, 0.10, 2, GREEN, 0.72)
     for y in (0.52, 2.88):
         m.star(0.5, y, 0.10, 4, WHITE, 0.4)
-    m.save("inlay_tall", 1)
-    # a panel with a lozenge
-    m = Marble(1.5, GREEN)
+    m.layers("inlay_tall", 1, 0.55)
+    m = Marble(1.5, GREEN)  # a panel with a lozenge
     m.frame(0.05, 0.0, WHITE, WHITE), m.frame(0.14, 0.03, GREEN, ROSE)
     for r, c in ((0.31, WHITE), (0.265, GREEN), (0.225, WHITE), (0.19, GREEN)):
         m.p([(0.5, 0.75 - r * 1.5), (0.5 + r, 0.75), (0.5, 0.75 + r * 1.5), (0.5 - r, 0.75)], c)
@@ -230,74 +206,89 @@ def florentine():
     for x in (0.24, 0.76):
         for y in (0.27, 1.23):
             m.star(x, y, 0.045, 4, WHITE, 0.4)
-    m.save("inlay_lozenge", 2)
-    # the same with a six-sided field
-    m = Marble(1.5, GREEN)
+    m.layers("inlay_lozenge", 2, 0.5)
+    m = Marble(1.5, GREEN)  # the same with a six-sided field
     m.frame(0.05, 0.0, WHITE, WHITE), m.frame(0.14, 0.03, GREEN, WHITE)
     six = lambda r: [(0.5 + r * np.sin(np.pi * k / 3), 0.75 + r * 1.35 * np.cos(np.pi * k / 3)) for k in range(6)]
     m.p(six(0.33), GREEN), m.p(six(0.295), WHITE), m.p(six(0.255), ROSE), m.star(0.5, 0.75, 0.15, 6, WHITE, 0.5), m.star(0.5, 0.75, 0.09, 6, GREEN, 0.5)
-    m.save("inlay_six", 3)
-    # a niche under a pointed arch
-    for name, field, seed in (("inlay_niche", ROSE, 4), ("inlay_niche_green", GREEN, 5)):
+    m.layers("inlay_six", 3, 0.5)
+    for name, field, seed in (("inlay_niche", ROSE, 4), ("inlay_niche_green", GREEN, 5)):  # a niche under a pointed arch
         m = Marble(2.0, GREEN)
         m.frame(0.045, 0.0, WHITE, WHITE), m.frame(0.12, 0.028, GREEN, WHITE)
         m.ogive(0.5, 0.24, 0.27, 0.98, GREEN), m.ogive(0.5, 0.275, 0.235, 0.945, WHITE), m.ogive(0.5, 0.31, 0.185, 0.90, field)
         m.foil(0.5, 1.24, 0.12, 4, WHITE), m.foil(0.5, 1.24, 0.085, 4, field if field == GREEN else ROSE)
         for x in (0.235, 0.765):
             m.star(x, 1.69, 0.06, 4, ROSE, 0.45)
-        m.save(name, seed)
-    # the field behind a gable: white under it, rose over it, stars in the corners
-    m = Marble(1.35, ROSE)
-    m.p([(0.0, 0.0), (0.5, 1.30), (1.0, 0.0)], GREEN), m.p([(0.035, 0.0), (0.5, 1.21), (0.965, 0.0)], WHITE), m.p([(0.12, 0.0), (0.5, 0.99), (0.88, 0.0)], GREEN), m.p([(0.145, 0.0), (0.5, 0.925), (0.855, 0.0)], "#ff00ff")  # the wall is seen there, and the head of the window
-    m.foil(0.5, 0.70, 0.085, 4, GREEN), m.foil(0.5, 0.70, 0.056, 4, ROSE)
-    for x in (0.14, 0.86):
-        m.star(x, 1.17, 0.10, 4, WHITE, 0.42), m.star(x, 1.17, 0.055, 4, GREEN, 0.42), m.star(x + (0.02 if x < 0.5 else -0.02), 0.86, 0.06, 4, WHITE, 0.42)
-    m.r(0, 1.32, 1, 1.35, GREEN), m.r(0, 0, 0.012, 1.35, GREEN), m.r(0.988, 0, 1, 1.35, GREEN)
-    m.save("inlay_gable", 6, holes="#ff00ff")
-    # bands: lozenges are monument_inlay; eight-pointed stars, a row of small arches, stripes for the foot
-    m = Marble(1.0, WHITE)
-    for i in range(3):
-        for j in range(3):
-            x, y = i / 2, j / 2
-            m.star(x, y, 0.21, 4, GREEN, 0.54), m.star(x, y, 0.21, 4, GREEN, 0.54, np.pi / 4), m.star(x, y, 0.13, 4, WHITE, 0.5), m.star(x, y, 0.07, 4, ROSE, 0.6)
-            m.star(x + 0.25, y + 0.25, 0.075, 2, ROSE, 0.7)
-    m.save("monument_stars", 7, tile=True)
-    m = Marble(1.0, WHITE)
-    m.r(0, 0.0, 1, 0.05, GREEN), m.r(0, 0.95, 1, 1.0, GREEN), m.r(0, 0.10, 1, 0.14, ROSE)
+        m.layers(name, seed, 0.45)
+    # the field over a window: white, green lines in steep triangles one in another, a row of teeth along the gable, small rose hearts
+    for name, H, top, seed in (("inlay_gable", 1.5, 0.80, 6), ("inlay_gable_top", 1.08, 0.66, 7)):
+        m = Marble(H, WHITE, 1024)
+        apex, foot = top * H, 0.015
+        def nest(A, B, C, rings):
+            sides = [np.hypot(*(np.subtract(q, p))) for p, q in ((B, C), (C, A), (A, B))]
+            mid = sum(np.multiply(p, s) for p, s in zip((A, B, C), sides)) / sum(sides)
+            for s, c in rings:
+                m.p([tuple(mid + (np.array(p) - mid) * s) for p in (A, B, C)], c)
+        m.r(0, 0, 1, H, GREEN), m.r(0.018, 0.0, 0.982, H - 0.018, WHITE)
+        slope = lambda f, out=0.0: (0.5 - 0.5 * (1 - 2 * foot) * (1 - f) - out, apex * f)
+        for side in (0, 1):
+            turn = (lambda q: (1 - q[0], q[1])) if side else (lambda q: q)
+            corner = [turn((0.035, 0.10 * H)), turn((0.035, H - 0.035)), turn((0.485, H - 0.035))]
+            nest(*corner, ((1.0, GREEN), (0.87, WHITE), (0.72, GREEN), (0.60, WHITE), (0.42, ROSE)))
+            n = 15
+            for k in range(n):  # teeth
+                p0, p1 = slope(k / n), slope((k + 1) / n)
+                m.p([turn(p0), turn(p1), turn((p0[0] - 0.022, p1[1] - 0.012))], GREEN)
+        m.p([slope(0), (0.5, apex), (1 - slope(0)[0], 0)], WHITE)  # under the gable
+        nest((0.5, apex * 0.90), (0.5 - 0.40 * 0.42, apex * 0.50), (0.5 + 0.40 * 0.42, apex * 0.50), ((1.0, GREEN), (0.80, WHITE), (0.0, WHITE)))
+        m.foil(0.5, apex * 0.615, 0.050, 4, GREEN), m.foil(0.5, apex * 0.615, 0.034, 4, ROSE)
+        m.layers(name, seed, 0.2)
+    # bands: eight-pointed stars, small lozenges, a row of small arches; four to a picture, or two where there is less room
+    for many, tag in ((4, ""), (2, "_short")):
+        k = 1 / many
+        m = Marble(k, WHITE, 1024 if many == 4 else 512)
+        for i in range(many):
+            x, y = (i + 0.5) * k, 0.5 * k
+            m.star(x, y, 0.40 * k, 4, GREEN, 0.54), m.star(x, y, 0.40 * k, 4, GREEN, 0.54, np.pi / 4), m.star(x, y, 0.25 * k, 4, WHITE, 0.5), m.star(x, y, 0.14 * k, 4, ROSE, 0.6)
+        for i in range(many + 1):
+            [m.star(i * k, y, 0.13 * k, 2, ROSE, 0.7) for y in (0.22 * k, 0.78 * k)]
+        m.r(0, 0, 1, 0.05 * k, GREEN), m.r(0, 0.95 * k, 1, k, GREEN)
+        m.layers("band_stars" + tag, 8)
+    m = Marble(0.25, WHITE, 1024)
     for i in range(4):
-        x = (i + 0.5) / 4
-        m.ogive(x, 0.20, 0.10, 0.40, GREEN), m.ogive(x, 0.20, 0.072, 0.40, ROSE if i % 2 else WHITE), m.foil(x, 0.60, 0.05, 4, WHITE if i % 2 else GREEN), m.star(x - 0.125, 0.86, 0.045, 4, ROSE, 0.4)
-    m.im = Image.fromarray(np.roll(np.array(m.im), m.k // 2, 0))  # the texture is measured from the middle of a strip
-    m.save("monument_arcade", 8, tile=True)
-    m = Marble(1.0, WHITE)
-    for y0, y1, c in ((0.0, 0.16, GREEN), (0.30, 0.42, ROSE), (0.46, 0.50, GREEN), (0.64, 0.80, GREEN), (0.80, 0.84, WHITE), (0.90, 0.94, ROSE)):
-        m.r(0, y0, 1, y1, c)
-    m.save("monument_stripes", 9, tile=True)
-    # windows as they are seen from farther away
-    for name, tall, lights, seed in (("window_twin", 3.0, ((0.325, 0.15), (0.675, 0.15)), 10), ("window_triple", 2.5, ((0.25, 0.105), (0.5, 0.105), (0.75, 0.105)), 11)):
-        m, up = Marble(tall, WHITE), tall - 0.80
-        m.ogive(0.5, 0.03, 0.46, up, ROSE), m.ogive(0.5, 0.05, 0.43, up, WHITE)
-        for x, hw in lights:
-            m.ogive(x, 0.42, hw, up - 0.42 - (0.05 if len(lights) == 2 else 0.0), DARK)
-        for x, y, q in (((0.5, up + 0.30, 0.15),) if len(lights) == 2 else ((0.375, up + 0.30, 0.10), (0.625, up + 0.30, 0.10), (0.5, up + 0.54, 0.10))):
-            m.foil(x, y, q, 4, DARK)
-        m.r(0.07, 0.06, 0.93, 0.37, PALE), [m.foil(0.5 + (k - 1.5) * 0.205, 0.215, 0.09, 4, DARK) for k in range(4)]
-        for x, c in ((0.0, ROSE), (1.0, ROSE)):  # over the arch
-            m.p([(x, up + 0.05), (x, tall), (0.5 + (x - 0.5) * 0.5, tall)], c)
-        m.save(name, seed)
-    m = Marble(1.0, WHITE, 1024)  # the cornice on its corbels, one stretch of it
-    m.r(0, 0, 1, 0.42, "#ff00ff"), m.r(0, 0.42, 1, 0.62, "#3a342a")
-    for i in range(5):
-        x = (i + 0.5) / 5
-        m.r(x - 0.1, 0.36, x + 0.1, 0.66, WHITE), m.ogive(x, 0.42, 0.066, 0.02, "#3a342a"), m.foil(x, 0.44, 0.05, 3, "#3a342a", np.pi)
-        m.p([(i / 5 - 0.035, 0.42), (i / 5 - 0.03, 0.0), (i / 5 + 0.03, 0.0), (i / 5 + 0.035, 0.42)], PALE), m.p([((i + 1) / 5 - 0.035, 0.42), ((i + 1) / 5 - 0.03, 0.0), ((i + 1) / 5 + 0.03, 0.0), ((i + 1) / 5 + 0.035, 0.42)], PALE)
-        m.foil(x, 0.86, 0.075, 4, "#5a5446")
-    m.r(0, 0.66, 1, 0.70, GREEN), m.r(0, 0.97, 1, 1.0, PALE)
-    m.save("inlay_cornice", 12, holes="#ff00ff")
+        for a, b in ((0.0, 0.0), (0.125, 0.0)):
+            x, y = i * 0.25 + 0.0625 + a, 0.125
+            for r, c in ((0.060, GREEN), (0.046, WHITE), (0.036, ROSE if a else GREEN), (0.016, WHITE)):
+                m.p([(x + r, y), (x, y + 1.45 * r), (x - r, y), (x, y - 1.45 * r)], c)
+    m.r(0, 0, 1, 0.012, GREEN), m.r(0, 0.238, 1, 0.25, GREEN)
+    m.layers("band_lozenge", 9)
+    m = Marble(0.25, WHITE, 1024)
+    m.r(0, 0, 1, 0.012, GREEN), m.r(0, 0.238, 1, 0.25, GREEN), m.r(0, 0.028, 1, 0.038, ROSE)
+    for i in range(12):
+        x = (i + 0.5) / 12
+        m.ogive(x, 0.05, 0.034, 0.10, GREEN), m.ogive(x, 0.05, 0.025, 0.10, ROSE if i % 2 else WHITE), m.star(x - 1 / 24, 0.215, 0.012, 4, ROSE, 0.4)
+    m.layers("band_arcade", 10)
+    # windows as they are seen from farther away: only what is dark in them
+    for name, tall, breast, xs, half, eyes, seed in (("window_twin", 3.6, 0.68, (0.25, 0.75), 0.20, ((0.5, 0.31, 0.17),), 11), ("window_triple", 2.55, 0.46, (0.17, 0.5, 0.83), 0.135, ((0.33, 0.21, 0.105), (0.67, 0.21, 0.105), (0.5, 0.49 - 0.0, 0.115)), 12)):
+        m, spring = Marble(tall, WHITE), tall - 0.5
+        [m.ogive(x, breast, half, spring - breast - (0.28 if len(xs) == 2 else 0.15), DARK) for x in xs]
+        for x, y, r in eyes:
+            m.foil(x, spring - (0.0 if len(xs) == 2 else 0.0) + (y - 0.31 if len(xs) == 2 else y - 0.21) + (0.12 if len(xs) == 2 else 0.10), r, 4, DARK)
+        for q in (-0.33, 0, 0.33):
+            m.foil(0.5 + q, breast / 2, min(0.36 * breast, 0.13), 4, DARK)
+        m.layers(name, seed)
+    m = Marble(0.40, WHITE, 1024)  # between the corbels
+    for i in range(10):
+        x, q = (i + 0.5) / 10, 0.1
+        m.p([(x - 0.31 * q, 0.0), (x + 0.31 * q, 0.0), (x + 0.36 * q, 0.22), (x + 0.36 * q, 0.255), (x - 0.36 * q, 0.255), (x - 0.36 * q, 0.22)], DARK)
+        m.foil(x, 0.262, 0.42 * q, 3, DARK, 0.0), m.ogive(x, 0.255, 0.17 * q, 0.02, DARK)
+    m.layers("cornice", 13)
+    m = Marble(0.108, WHITE, 1024)
+    [m.foil((i + 0.5) / 10, 0.054, 0.040, 4, DARK) for i in range(10)]
+    m.layers("parapet", 14)
 
 
 if __name__ == "__main__":
-    inlay()
     florentine()
     masonry("monument_ashlar", 3.6, (0.27, 0.42), (0.42, 0.95), 0.005, 0.020, 5, even=0.75)        # Bodiam: squared stone, no two courses alike
     masonry("monument_blocks", 4.0, (0.30, 0.37), (0.42, 0.78), 0.005, 0.024, 11, tone=0.12, hue=0.022, stain=0.16, pits=0.007, wander=0.003, even=0.0, broad=(150, 900), small=0.45, streak=2.0, runs=1.15)  # Chichen Itza: level courses, and streaks that run down from the cornice at the upper edge
