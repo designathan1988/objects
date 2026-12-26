@@ -49,9 +49,9 @@ def devices(x, y, y2, z, w, count, let, when=None):
 
 # ------------------------------------------------------------------ things on shelves
 def blades(count, x, y, z, w, d, h, kind, let, lv):
-    """The leaves of a snake plant in its pot on a shelf: stiff swords that stand close together, each with a pale margin; three plain ones from afar."""
+    """The leaves of a snake plant in its pot on a shelf: stiff swords that stand close together, each with a pale margin; two plain ones from afar."""
     far = lv == FAR
-    n, tall = 3 if far else 6, f"min(min(0.21, ({d}) * 0.9), ({h}) - min(0.11, ({h}) * 0.4) - 0.015)"
+    n, tall = 2 if far else 6, f"min(min(0.21, ({d}) * 0.9), ({h}) - min(0.11, ({h}) * 0.4) - 0.015)"
     kw = dict(count=f"({count}) * {n}", when=f"({kind}) == 5", let=dict(k=f"floor(i / {n})", **let, g=f"i % {n}", az=f"g * {360 / n:g} + 40 * rand(k + 3)", out="g == 0 ? 0.004 : 0.02", ll=f"{tall} * (g == 0 ? 1 : 0.62 + 0.3 * rand(i + 17))"), turn=["3 + 5 * rand(i + 9)", "az", 0])
     at = [v(x, "out * sin(az)"), v(y, f"min(0.11, ({h}) * 0.4) - 0.012"), v(z, "out * cos(az)")]
     sword = lambda q: [[-0.009 * q, 0], [0.009 * q, 0], [0.0165 * q, "ll * 0.5"], [0.011 * q, "ll * 0.84"], [0, f"ll * {0.94 + 0.05 * q:.3f}"], [-0.011 * q, "ll * 0.84"], [-0.0165 * q, "ll * 0.5"]]

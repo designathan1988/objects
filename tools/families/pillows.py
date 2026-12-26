@@ -12,7 +12,7 @@ def pillow(w, d, t, at, m, lean, yaw=0, roll=0, **k):
             x, y, drawn = (x0 + (x1 - x0) * q) / 2, (y0 + (y1 - y0) * q) / 2, 1 - 0.28 * q * (1 - q)
             x, y = (x * drawn, y) if x0 == x1 else (x, y * drawn)
             case.append([f"({w}) * {x:.4g}", f"({d}) * {y:.4g}"])
-    return [body, prism(0.01, case, at, m, MID, turn=[f"({lean}) - 90", *turn], **k)]
+    return [body, prism(0.01, case, at, m, NEAR, turn=[f"({lean}) - 90", *turn], **k)]
 
 
 def propped(w, d, t, x, y, z, m, lean, yaw=0, **k):

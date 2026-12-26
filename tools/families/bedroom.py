@@ -180,9 +180,9 @@ def berth(y, guard=None, m="duvet_m"):
         p["at"] = [p["at"][0], p["at"][1], v(p["at"][2], "zm")]
     boards = []
     if guard:
-        high, step = (0.07, 0.12) if guard == 3 else (0.08, 0.13)
+        high, step, far = (0.07, 0.12, 0.21) if guard == 3 else (0.08, 0.13, 0.11)
         row = lambda q: v(y, f"{step} * floor(i / {q}) + 0.09")  # the foot of each board
-        boards = [box(inner, 0.19, 0.02, [0, v(y, 0.21), f"zm + {sg} * (db - ps) / 2"], "frame", FAR, count=2), box(0.02, 0.19, "db - 2 * ps", [f"{sg} * (w - ps) / 2", v(y, 0.21), "zm"], "frame", FAR, count=2),
+        boards = [box(inner, 0.19, 0.02, [0, v(y, far), f"zm + {sg} * (db - ps) / 2"], "frame", FAR, count=2), box(0.02, 0.19, "db - 2 * ps", [f"{sg} * (w - ps) / 2", v(y, far), "zm"], "frame", FAR, count=2),
                   box(inner, high, 0.02, [0, row(1), "zm - db / 2 + ps / 2"], "frame", MID, count=guard, round=0.003, hide="left right", grain="x"), box(0.02, high, "db - 2 * ps", [f"{sx} * (w - ps) / 2", row(2), "zm"], "frame", MID, count=f"({guard}) * 2", round=0.003, hide="front back", grain="z"),
                   box(f"{inner} - gate - 0.004", high, 0.02, ["-side_ * gate / 2", row(1), "zm + db / 2 - ps / 2"], "frame", MID, count=guard, round=0.003, grain="x"), box(0.04, f"{step * guard + 0.04 - (step - high):.3g}", 0.03, ["side_ * (w / 2 - ps - gate - 0.02)", v(y, 0.04), "zm + db / 2 - ps / 2 + 0.002"], "frame", MID, round=0.003, grain="y")]
     return bed_ + soft + boards

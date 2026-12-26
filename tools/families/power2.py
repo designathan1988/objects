@@ -351,7 +351,7 @@ def threads(first, fine, wide, lift, x="0", when=None):
     many, out = f"(nx * {fine})", []
     for k in range(first, len(NAPPE) - 1):
         (z0, y0, t0), (z1, y1, t1) = NAPPE[k], NAPPE[k + 1]
-        low = lift if k < len(NAPPE) - 2 else 0.01  # its last end lies close to the hinge, to be hidden in the concrete while the gate is shut
+        low = lift if k < len(NAPPE) - 2 else -0.02  # its last end lies close to the hinge, to be hidden in the concrete while the gate is shut
         dz, dy = f"d * {z1 - z0:.2f}", f"(hc * {y1 - y0:.3f} + hg * {t1 - t0:.3f} + {low - lift:.2f})"
         own = dict(g=f"floor(i / {many})", q=f"i % {many}", zr_=f"d * {z1 - 0.26:.2f}", yr_=f"hc * {y1 - 0.115:.3f} + hg * {t1} + {low}")
         out.append(part("card", "foam_white", MID if k > first else NEAR if first else MID, [f"{BAY_X} + {x} + bw * {wide} * ((q + 0.5) / {many} - 0.5)", f"{TOE[0]} + yr_ * cos(dip) + zr_ * sin(dip)", f"{TOE[1]} + zr_ * cos(dip) - yr_ * sin(dip)"], let=own, size=[f"bw * {wide} / {many}", f"sqrt({dz} * {dz} + {dy} * {dy}) + 0.01"], picture="chute_start" if k == first else "chute" if k < len(NAPPE) - 2 else "chute_end", count=f"{many} * nb", turn=[f"atan2(0 - {dz}, 0 - {dy}) - dip", 0, 0], moves="flow", when=when))
