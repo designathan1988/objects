@@ -458,6 +458,76 @@ def wheel():
     g.save("glass_field")
 
 
+def lights():
+    """Panels for a tall light, one on another: a border at both sides, then a medallion on lozenges, or a stem with leaves; and what fills its pointed head. The first two are 1 wide and 1.25 high."""
+    for name, seed in (("glass_panel_a", 21), ("glass_panel_b", 22)):
+        g = Glass(seed, 1024, 1280)
+        top = 1.25
+        if name.endswith("a"):
+            g.quarries(-1, 1, -top, top, 0.32)
+        else:
+            for k in range(6):
+                for j in range(8):
+                    q = lambda a, b: (-0.8 + 1.6 * a / 6 + (0.05 * math.sin(3 * a + 5 * b) if 0 < a < 6 else 0), -top + 2 * top * b / 8 + (0.05 * math.cos(4 * a + b) if 0 < b < 8 else 0))
+                    g.piece([q(k, j), q(k + 1, j), q(k + 1, j + 1), q(k, j + 1)], RED)
+        for s in (-1, 1):
+            for k in range(12):
+                y0, y1 = -top + 2 * top * k / 12, -top + 2 * top * (k + 1) / 12
+                g.piece([(s * 0.985, y0), (s * 0.80, y0), (s * 0.80, y1), (s * 0.985, y1)], RED if k % 2 else BLUE)
+                g.disc(s * 0.892, (y0 + y1) / 2, 0.052, WHITE if k % 2 else GOLD, 6)
+            for k in range(10):
+                y0, y1 = -top + 2 * top * k / 10, -top + 2 * top * (k + 1) / 10
+                g.piece([(s * 0.80, y0), (s * 0.755, y0), (s * 0.755, y1), (s * 0.80, y1)], WHITE, 6)
+        if name.endswith("a"):
+            g.medal(0, 0, 0.74, RED, BLUE, 8)
+            for x in (-1, 1):
+                for y in (-1, 1):
+                    g.leaf(0.22 * x, 1.18 * y, 0.46, 0.2, math.degrees(math.atan2(-y * 0.55, x)), GREEN, 0.1 * x * y)
+        else:
+            wave = lambda y: 0.34 * math.sin(math.pi * y / top)
+            ys = np.linspace(-top, top, 40)
+            g.piece([(wave(y) - 0.032, y) for y in ys] + [(wave(y) + 0.032, y) for y in ys[::-1]], WHITE, 7)
+            for k in range(8):
+                y = -top + 2 * top * (k + 0.5) / 8
+                s = 1 if k % 2 else -1
+                g.leaf(wave(y), y, 0.44, 0.24, 90 - s * 58, [GREEN, GOLD, GREEN, BLUE][k % 4], -0.2 * s)
+                g.leaf(wave(y), y - 0.05, 0.34, 0.18, 90 + s * 64, [WHITE, GREEN, GOLD, GREEN][k % 4], 0.2 * s)
+            for y in (-top / 2, top / 2):
+                x = -wave(y) * 0.9
+                for k in range(5):
+                    g.leaf(x, y, 0.2, 0.13, 72 * k + 12, WHITE if y > 0 else GOLD, 0, 6, False)
+                g.disc(x, y, 0.05, RED if y < 0 else GOLD, 6)
+        for y in (-top, top):
+            g.d.line(g.px([(-1, y), (1, y)]), fill="#0d0f12", width=26)
+        g.save(name, True)
+    g = Glass(23, 1024, 1024)
+    g.quarries(-1, 1, -1, 1, 0.28)
+    for k in range(5):
+        a = 90 + (k - 2) * 34
+        g.leaf(0, -0.86, 0.95 - 0.12 * abs(k - 2), 0.3, a, [GREEN, GOLD, WHITE, GOLD, GREEN][k], 0.03 * (k - 2))
+    g.medal(0, -0.22, 0.42, BLUE, RED, 8)
+    side = [(-0.89 + 1.89 * math.cos(math.radians(k)), -1 + 2 * math.sin(math.radians(k)) / math.sin(math.radians(61.9))) for k in np.linspace(0, 61.9, 16)]
+    g.keep(side + [(-x, y) for x, y in side[::-1]])
+    g.save("glass_head")
+
+
+def lancet():
+    """The head of a narrow light under crossing arches: 1 wide, 1.8 high."""
+    g, top = Glass(24, 1024, 1843), 1.8
+    g.quarries(-1, 1, -top, top, 0.28)
+    for k in range(5):
+        g.leaf(0, -1.7, 0.95 - 0.12 * abs(k - 2), 0.3, 90 + (k - 2) * 34, [GREEN, GOLD, WHITE, GOLD, GREEN][k], 0.03 * (k - 2))
+    g.medal(0, -0.95, 0.5, BLUE, RED, 8)
+    for y, l in ((-0.42, 0.5), (0.0, 0.42), (0.38, 0.34)):
+        for s in (-1, 1):
+            g.leaf(0, y, l * 0.72, l * 0.34, 90 - s * 48, GREEN, 0.1 * s)
+        g.leaf(0, y, l * 1.05, l * 0.4, 90, [GOLD, WHITE, RED][int((y + 0.42) / 0.41 + 0.4)], 0)
+    r = (1 + (2 * top) ** 2) / 2  # the arch of two arcs that is 2 wide and 3.6 high
+    side = [(1 - r + r * math.cos(v), -top + r * math.sin(v)) for v in np.linspace(0, math.asin(2 * top / r), 18)]
+    g.keep(side + [(-x, y) for x, y in side[::-1]])
+    g.save("glass_lancet")
+
+
 def quatre():
     g = Glass(16)
     n = 9
@@ -482,6 +552,6 @@ def cable():
 
 
 if __name__ == "__main__":
-    for f in (rays, medallion, wheel, medals, petal, moon, quatre, cable, arabesque, band, flowers, scroll, beads):
+    for f in (lancet, lights, rays, medallion, wheel, medals, petal, moon, quatre, cable, arabesque, band, flowers, scroll, beads):
         f()
         print(f.__name__)

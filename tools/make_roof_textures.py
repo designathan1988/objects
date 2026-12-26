@@ -1,7 +1,7 @@
 """Pictures for roofs, drawn here from nothing. Usage: python3 tools/make_roof_textures.py      writes tile_joints_{colour,normal,orm}.jpg into objects/textures
 tile_joints: a row of half-round tiles laid one on the other. u runs up the slope, five tiles to a picture (tile_m 1.35 gives courses of 27 cm); each tile begins at its lower end
-with a small lip, sinks a little towards its upper end, and is there in the shade of the lip of the next one. The joints wander by a finger's breadth from row to row, as laid by hand,
-and no two tiles have quite the same tone. Neutral: mean 0.5 in linear light; seamless both ways."""
+with a small lip, sinks a little towards its upper end, and is there in the shade of the lip of the next one. The joints wander by a hair, as laid by hand, and no two tiles
+have quite the same tone. Neutral: mean 0.5 in linear light; seamless both ways."""
 import os
 
 import numpy as np
@@ -26,7 +26,7 @@ def noise(rng, cells_v, cells_u):
 def main():
     rng = np.random.default_rng(27)
     v, u = np.meshgrid(np.arange(SIZE) / SIZE, np.arange(SIZE) / SIZE, indexing="ij")
-    wander = 0.045 * np.sin(2 * np.pi * (3 * v + 0.13)) + 0.02 * np.sin(2 * np.pi * (5 * v + 0.6)) + 0.006 * np.sin(2 * np.pi * (8 * v + 0.35))  # shares of a tile
+    wander = 0.012 * np.sin(2 * np.pi * (3 * v + 0.13)) + 0.008 * np.sin(2 * np.pi * (5 * v + 0.6))  # shares of a tile
     place = u * TILES + wander
     tile, s = np.floor(place).astype(int) % TILES, place % 1
     smooth = lambda a, b, x: np.clip((x - a) / (b - a), 0, 1) ** 2 * (3 - 2 * np.clip((x - a) / (b - a), 0, 1))

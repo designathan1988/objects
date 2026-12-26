@@ -69,30 +69,46 @@ def spread_(pitch, tier_, na, nb, half="(P - g)"):
     return let
 
 
-def tiles(tier_=None, tiers="1", names=("pa", "pb", "ng"), short=None, segs=4, r=0.066, lv=NEAR, when=None, plain=False):
-    """Round tiles on their bed: bundles of four rows in the plain middle of each side, single rows near the hips, a row of round ends and drip tiles between them."""
-    na_, nb_, ng_ = names
+FEW = [(math.cos(math.radians(a)), math.sin(math.radians(a))) for a in (0, 45, 90, 135, 180)]
+
+
+def tiles(tier_=None, tiers="1", names=("pa", "pb", "ng"), segs=4, pair=1, arc=None, r=0.066, lv=NEAR, when=None, hips=True, plain=True):
+    """Round tiles on their flat ones: pieces of four rows in the plain middle of each side, pieces of `pair` rows near the hips, each cut where its middle meets the hip.
+    All start at the same line, so that the courses run through. In front of each stands the row of round ends, with the lip of the flat tiles between them."""
+    na_, nb_, nq_ = names
     hip_ = "g > 0.05" if tier_ is None else "1"
-    let = spread_("ps", tier_, na_, nb_)
-    n = f"({tiers}) * (2 * {na_} + ({hip_} ? 2 * {nb_} : 0))"
-    line = [["b0", "w0 - 0.075"], [f"b{BUNDLE}", f"w{BUNDLE} - 0.075"], [f"b{BUNDLE}", f"w{BUNDLE} - 0.05"]]
-    for q in range(BUNDLE - 1, -1, -1):
-        line += [[f"(b{q} + b{q + 1}) / 2 + {r * c:.4f}", f"(w{q} + w{q + 1}) / 2 + {r * s - 0.02:.4f}"] for c, s in (ARC if lv is NEAR else ((1, 0), (0, 1), (-1, 0)))]
-    line += [["b0", "w0 - 0.05"]]
-    run = "sd < 2 ? tt : g"
-    path = lambda x, a, tm, out: [[x, surf(f"{tm} * {j / segs:.4f}" if j else f"-{out}", a), f"Q - {tm} * {j / segs:.4f}" if j else f"Q + {out}"] for j in range(segs + 1)]
-    disc = [(1.12 * r * x, 1.12 * r * y - 0.004) for x, y in ((math.cos(math.radians(a)), math.sin(math.radians(a))) for a in range(0, 360, 24))]
-    end_ = [["-ps / 2 + 0.0005", -0.092], ["-ps * 0.36", -0.088]] + [[f"{x:.4f}", f"{y:.4f}"] for x, y in disc if y < -0.03 and x < 0] + [[f"{x:.4f}", f"{y:.4f}"] for x, y in disc if y < -0.03 and x >= 0] + [["ps * 0.36", -0.088], ["ps / 2 - 0.0005", -0.092], ["ps / 2 - 0.0005", -0.03]] + [[f"{x:.4f}", f"{y:.4f}"] for x, y in disc if y >= -0.03 and x >= 0] + [[f"{x:.4f}", f"{y:.4f}"] for x, y in disc if y >= -0.03 and x < 0] + [["-ps / 2 + 0.0005", -0.03]]
-    row_ = {**sides_of(f"({BUNDLE} * {na_})", f"({BUNDLE} * {nb_})", tier_), "ps": "2 * (P - g) / nk", "x": "-(P - g) + ps * (k + 0.5)"}
-    one = {**corner_of(ng_, tier_), "a": f"g * (k + 0.5) / {ng_}", "x": "sx * (P - a)"}
-    if lv is not NEAR:  # from further away: the same rows, with fewer faces
-        out = [sweep(line, path("0", "ac", "run_", "0.03"), "tile", lv, ["xc * cos(yaw)", 0, "-xc * sin(yaw)"], let={**let, "run_": run}, count=n, turn=[0, "yaw", 0], when=when),
-                sweep(rect(1.7 * r, 1.7 * r), [q for k, q in enumerate(path("x", "a", "a", "0.05")) if k in (0, segs - 1, segs)], "tile", lv, [0, -0.018, 0], let=one, count=f"{hip_} ? ({tiers}) * 8 * {ng_} : 0", turn=[0, "yaw", 0], when=when)]
-    return [sweep(line, path("0", "ac", "run_", "0.03"), "tile", lv, ["xc * cos(yaw)", 0, "-xc * sin(yaw)"], let={**let, "run_": run}, count=n, turn=[0, "yaw", 0], when=when),
-            prism(0.022, end_, ["x * cos(yaw) + (Q + 0.045) * sin(yaw)", surf("0", "P - abs(x)") + " - 0.016", "(Q + 0.045) * cos(yaw) - x * sin(yaw)"], "disc", NEAR, let=row_, count=f"{BUNDLE} * {n}", turn=[0, "yaw", 0], when=when),
-            prism(0.022, [[f"{x:.4f}", f"{y:.4f}"] for x, y in disc], ["x * cos(yaw) + (Q + 0.06) * sin(yaw)", surf("0", "a") + " - 0.016", "(Q + 0.06) * cos(yaw) - x * sin(yaw)"], "disc", NEAR, let=one, count=f"{hip_} ? ({tiers}) * 8 * {ng_} : 0", turn=[0, "yaw", 0], when=when),
-            *[sweep(circle(r, 12), [q for k, q in enumerate(path("x", "a", "a", "0.05")) if k in keep], "tile", lv, [0, -0.018, 0], let=one, count=f"{hip_} && {c_} ? ({tiers}) * 8 * {ng_} : 0", turn=[0, "yaw", 0], when=when) for keep, c_ in (((range(segs + 1), "1"),) if short is None else (((0, 2, segs), short), (range(segs + 1), f"!({short})")))]]
-    return out[:2] + out[3:] if plain else out
+    arc = ((1, 0), (0, 1), (-1, 0)) if lv is not NEAR else arc or ARC
+    big = 1.12 * r
+    ring = [(big * math.cos(math.radians(a)), big * math.sin(math.radians(a))) for a in range(0, 360, 24)]
+    low, high = sorted([q for q in ring if q[1] < -0.03]), sorted([q for q in ring if q[1] >= -0.03], reverse=True)
+
+    def outlines(m):
+        half = f"ps * {m / 2}"
+        c = [f"ps * {q - (m - 1) / 2}" for q in range(m)]
+        edge = lambda q: f"w{min(max(q, 0), m - 1)}" if q in (0, m) else f"(w{q - 1} + w{q}) / 2"  # noqa: E731
+        line = [[f"-({half}) - 0.014", "wa - 0.075"], [f"{half} + 0.014", "wb - 0.075"], [f"{half} + 0.014", "wb - 0.05"]]
+        ends_ = []
+        for q in range(m - 1, -1, -1):
+            line += [[f"{c[q]} + {r * x:.4f}", f"w{q} + {r * y - 0.02:.4f}"] for x, y in arc]
+        for q in range(m):
+            ends_ += [[f"{c[q]} - ps * 0.5" + (" + 0.0004" if q == 0 else ""), ("wa" if q == 0 else edge(q)) + " - 0.09"], [f"{c[q]} - ps * 0.34", f"w{q} - 0.086"]] + [[f"{c[q]} + {x:.4f}", f"w{q} + {y:.4f}"] for x, y in low] + [[f"{c[q]} + ps * 0.34", f"w{q} - 0.086"]]
+        ends_ += [[f"{half} - 0.0004", "wb - 0.09"], [f"{half} - 0.0004", "wb - 0.02"]]
+        for q in range(m - 1, -1, -1):
+            ends_ += [[f"{c[q]} + {x:.4f}", f"w{q} + {y:.4f}"] for x, y in high] + ([[f"{c[q]} - ps * 0.5", edge(q) + " - 0.02"]] if q else [])
+        return line + [[f"-({half}) - 0.014", "wa - 0.05"]], ends_ + [[f"-({half}) + 0.0004", "wa - 0.02"]]
+
+    def heights(m):
+        rise_at = lambda off: f"{lift_at(f'P - abs(xc + ps * {off})')} - {lift_at('ac')}"  # noqa: E731
+        return {**{f"w{q}": rise_at(q - (m - 1) / 2) for q in range(m)}, "wa": rise_at(-m / 2), "wb": rise_at(m / 2), "at_": surf("0", "ac")}
+    middle = {**sides_of(na_, nb_, tier_), "xc": "(P - g) * (2 * (k + 0.5) / nk - 1)", "ps": f"2 * (P - g) / nk / {BUNDLE}", "ac": "P - abs(xc)", **heights(BUNDLE), "run_": "sd < 2 ? tt : g"}
+    near_hip = {**corner_of(nq_, tier_), "ac": f"g * (k + 0.5) / {nq_}", "ps": f"g / {nq_} / {pair}", "xc": "sx * (P - ac)", **heights(pair), "run_": "max(ac * 0.5, ac - 0.05)"}
+    out = []
+    for m, let, n in ([(BUNDLE, middle, f"({tiers}) * (2 * {na_} + ({hip_} ? 2 * {nb_} : 0))")] if plain else []) + ([(pair, near_hip, f"{hip_} ? ({tiers}) * 8 * {nq_} : 0")] if hips else []):
+        line, ends_ = outlines(m)
+        out.append(sweep(line, [[0, surf(f"run_ * {j / segs:.4f}" if j else "-0.03", "ac"), f"Q - run_ * {j / segs:.4f}" if j else "Q + 0.03"] for j in range(segs + 1)], "tile", lv, ["xc * cos(yaw)", 0, "-xc * sin(yaw)"], let=let, count=n, turn=[0, "yaw", 0], when=when, fit=True))
+        if lv is NEAR:
+            out.append(prism(0.024, ends_, ["xc * cos(yaw) + (Q + 0.042) * sin(yaw)", "at_ - 0.014", "(Q + 0.042) * cos(yaw) - xc * sin(yaw)"], "disc", NEAR, let=let, count=n, turn=[0, "yaw", 0], when=when))
+    return out
 
 
 def shell_(m, drop, lv, cols, bands, count, tier_=None, thick=0.03, from_="0", **k):
@@ -134,11 +150,26 @@ def fan(t0, t1, drop, m, tier_=None, tiers="1", square=None, r=0.045, lv=NEAR, w
     return sweep(rect(*square), path, m, lv, let=let, count=n, turn=[0, "yaw", 0], when=when) if square else sweep(circle(r, 6), path, m, lv, let=let, count=n, turn=[0, "yaw", 0], when=when)
 
 
-def straight(t0, t1, drop, m, size, tier_=None, tiers="1", lv=NEAR, when=None):
-    """Rafters that stay parallel right to the corner (Japan): each one near the hip is cut where it meets the corner beam."""
-    let = {**corner_of("nf", tier_), "a": "cz * (k + 0.5) / nf", "x": "sx * (P - a)", "t9": f"min({t1}, a)"}
-    q = lambda t: ["x", surf(t, "a") + f" - {drop}", f"Q - ({t})"]
-    return sweep(rect(*size), [q(t0), q("t9")], m, lv, let=let, count=f"({tiers}) * 8 * nf", turn=[0, "yaw", 0], when=f"a > ({t0}) + 0.06" + (f" && ({when})" if when else ""))
+def straight(t0, t1, drop, m, size, tier_, tiers):
+    """Rafters that stay parallel right to the corner (Japan), all on one grid of 4 x `nr4` a side. Groups of four in one piece with their boards in the middle;
+    near the hips one by one, each cut where it meets the corner beam; and their painted heads, four in a piece."""
+    grid = {"half": "P - 0.14", "ps": "half / (2 * nr4)"}
+
+    def group(n, first):
+        let = {**sides_of(n, n, tier_), **grid, "xc": f"4 * ps * (k + {first} + 0.5) - half", "ac": "P - abs(xc)"}
+        for q in range(BUNDLE + 1):
+            let[f"b{q}"], let[f"w{q}"] = f"ps * {q - 2}", f"{lift_at(f'P - abs(xc + ps * {q - 2})')} - {lift_at('ac')}"
+        return let
+
+    def piece(let, n, a, b, down, width, high, web, mat, slice_=None):
+        let = {**let, "tm": f"(({a}) + ({b})) / 2", "lean": f"atan2({surf(b, 'ac')} - {surf(a, 'ac')}, ({b}) - ({a}))", "lg": f"(({b}) - ({a})) / cos(lean)"}
+        pts = [["b0", f"w0 - {web}"]] + [[f"(b{q} + b{q + 1}) / 2 + {x}", f"(w{q} + w{q + 1}) / 2 - {web} + {y}"] for q in range(BUNDLE) for x, y in SQUARE_(width, high)] + [["b4", f"w4 - {web}"]] + [[f"b{q}", f"w{q}"] for q in ((4, 2, 0) if slice_ else range(4, -1, -1))]
+        off = f"(lg / 2 + {slice_} / 2)" if slice_ else "0"
+        return prism(slice_ or "lg", pts, [f"xc * cos(yaw) + (Q - tm + {off} * cos(lean)) * sin(yaw)", f"({surf(a, 'ac')} + {surf(b, 'ac')}) / 2 - {down} - {off} * sin(lean)", f"(Q - tm + {off} * cos(lean)) * cos(yaw) - xc * sin(yaw)"], mat, NEAR, let=let, count=f"({tiers}) * 4 * {n}", turn=["lean", "yaw", 0])
+    one = {**corner_of("(4 * nc4)", tier_), **grid, "x": "sx * (half - ps * (k + 0.5))", "a": "P - abs(x)", "t9": f"min({t1}, a)"}
+    q = lambda t: ["x", surf(t, "a") + f" - {drop} - {0.018 + size[1] / 2:.4f}", f"Q - ({t})"]  # noqa: E731
+    return [piece(group("nm4", "nc4"), "nm4", t0, t1, drop, *size, 0.018, m), piece(group("nr4", 0), "nr4", t0, "e", f"({drop} + 0.004)", size[0] - 0.012, size[1] - 0.012, 0.006, "tips", 0.012),
+            sweep(rect(*size), [q(t0), q("t9")], m, NEAR, let=one, count=f"({tiers}) * 32 * nc4", turn=[0, "yaw", 0], when=f"a > ({t0}) + 0.06")]
 
 
 def eaves_below(tier_=None, tiers="1", two="1", when=None):
@@ -168,7 +199,7 @@ BOAT = lambda wide: mirrored([(wide / 2 - 0.2, 0), (wide / 2 - 0.1, 0.018), (wid
 BLOCKS = lambda wide: [(-wide / 2 - 0.02, 0.07), *[q for c in (-wide / 2 + 0.055, 0, wide / 2 - 0.055) for q in ((c - 0.075, 0.055), (c - 0.05, 0), (c + 0.05, 0), (c + 0.075, 0.055))], (wide / 2 + 0.02, 0.07)]  # three bearing blocks under a thin board
 
 
-def bracket_sets(count, tier_=None, na="(bx + 1)", nb="(bz + 1)", lv=NEAR, base="by", light=False):
+def bracket_sets(count, tier_=None, na="(bx + 1)", nb="(bz + 1)", lv=NEAR, base="by", light=None):
     """Bracket sets as a carpenter puts them together. On the wall's beam a bearing block; in it, crossing at right angles, an arm along the wall and an arm that comes
     out; a small block on each end; on those the next arms, longer; and so on out to the purlin. Air stays between the arms. Each arm shows a light edge round its
     dark face. `jumps` is how many times they step out, `qs` their scale: one storey of arms is 0.2 high."""
@@ -178,7 +209,7 @@ def bracket_sets(count, tier_=None, na="(bx + 1)", nb="(bz + 1)", lv=NEAR, base=
     piece = lambda t, pts, z, y, m, when, turn="yaw": prism(f"{t} * qs", size(pts), at(z, y), m, lv, let=let, count=count, turn=[0, turn, 0], when=when)
 
     def across(wide, y, z, when=None, rim=True):
-        body = [piece(0.075, inset(BOAT(wide), 0.011), z, y, "second", when), piece(0.062, BOAT(wide), z, y, "tips", when)] if rim else [piece(0.07, BOAT(wide), z, y, "second", when)]
+        body = [piece(0.075, inset(BOAT(wide), 0.0055), z, y, "second", when), piece(0.062, BOAT(wide), z, y, "tips", when)] if rim else [piece(0.07, BOAT(wide), z, y, "second", when)]
         return body + [piece(0.11, BLOCKS(wide), z, y + 0.131, "second", when)]
 
     def out(reach_, y, tip, when):
@@ -186,23 +217,27 @@ def bracket_sets(count, tier_=None, na="(bx + 1)", nb="(bz + 1)", lv=NEAR, base=
         far, root = 0.4, f"-({reach_}) - 0.1"  # the root, just behind the wall's face, is put in after the edge line is drawn
         pts = [(-far, 0.0), *tip, (-far, 0.13)]
         rooted = lambda line: [(root if x < -far + 0.02 else x, v) for x, v in line]
-        return [piece(0.075, rooted(inset(pts, 0.011)), reach_, y, "second", when, "yaw - 90"), piece(0.062, rooted(pts), reach_, y, "tips", when, "yaw - 90")]
+        return [piece(0.075, rooted(inset(pts, 0.0055)), reach_, y, "second", when, "yaw - 90"), piece(0.062, rooted(pts), reach_, y, "tips", when, "yaw - 90")]
     r1, r2 = "reach * 0.5", "reach"
     plain = [(-0.2, 0), (-0.1, 0.018), (-0.03, 0.05), (0.0, 0.1), (0.04, 0.13)]
-    beak = [(-0.12, 0), (-0.02, 0.02), (0.13, -0.05), (0.27, -0.12), (0.3, -0.105), (0.2, 0.01), (0.09, 0.09), (0.05, 0.13)]
+    beak = [(-0.12, 0), (-0.03, 0.015), (0.08, -0.025), (0.16, -0.06), (0.185, -0.045), (0.13, 0.03), (0.07, 0.09), (0.05, 0.13)]
     head = [(0.1, 0), (0.16, 0.03), (0.15, 0.07), (0.21, 0.085), (0.19, 0.13)]
     foot = piece(0.22, mirrored([(0.075, 0), (0.115, 0.07), (0.115, 0.15)]), "0", 0, "second", None)
     one, two_ = "jumps == 1", "jumps == 2"
-    if light:  # high up on a tower: the same set with fewer pieces
-        return [foot, *across(0.7, 0.1, "0", None, False), *across(0.9, 0.3, "0", None, False)[:1], *across(0.72, 0.3, r2, None, False), piece(0.09, [(f"-({r2}) - 0.1", 0), *plain, (f"-({r2}) - 0.1", 0.13)], r2, 0.1, "wood", None, "yaw - 90"), piece(0.09, [(f"-({r2}) - 0.1", 0), (0.2, 0), (0.25, 0.06), (0.2, 0.13), (f"-({r2}) - 0.1", 0.13)], r2, 0.3, "wood", None, "yaw - 90")]
+    if light:  # high up on a tower, or where there are very many: arms and their blocks cut in one piece, all of one wood, one step out
+        whole = lambda wide: mirrored([(wide / 2 - 0.2, 0), (wide / 2 - 0.07, 0.025), (wide / 2 - 0.01, 0.085), (wide / 2 + 0.02, 0.155), (wide / 2 + 0.02, 0.2), (wide / 2 - 0.12, 0.2), (wide / 2 - 0.11, 0.125), (0.055, 0.125), (0.07, 0.2)])  # noqa: E731
+        root = f"-({r2}) - 0.1"
+        return [piece(0.22, mirrored([(0.075, 0), (0.115, 0.07), (0.115, 0.15)]), "0", 0, light, None), piece(0.1, whole(0.9), "0", 0.12, light, None), prism("0.1 * qs", size(whole(0.8)), [at(r2)[0], f"{base} + bk - 0.2 * qs", at(r2)[2]], light, lv, let=let, count=count, turn=[0, "yaw", 0]),
+                prism("0.11 * qs", [[root, "0.1 * qs"], ["-0.2 * qs", "0.1 * qs"], ["-0.07 * qs", "0.125 * qs"], ["0.01 * qs", "0.2 * qs"], ["0.05 * qs", "bk - 0.22 * qs"], ["0.22 * qs", "bk - 0.22 * qs"], ["0.26 * qs", "bk - 0.17 * qs"], ["0.22 * qs", "bk - 0.08 * qs"], [root, "bk - 0.08 * qs"]], at(r2), light, lv, let=let, count=count, turn=[0, "yaw - 90", 0])]
     return [foot, across(0.62, 0.1, "0", None, False), across(0.92, 0.3, "0", None, False)[:1], across(0.62, 0.3, r2, one), out(r2, 0.1, plain, one), out(r2, 0.3, head, one),
             across(0.62, 0.3, r1, two_, False), across(0.92, 0.5, r1, two_, False)[:1], across(0.66, 0.5, r2, two_), out(r1, 0.1, plain, two_), out(r2, 0.3, beak, two_), out(r2, 0.5, head, two_)]
 
 
 TALL = [[-0.16, -0.14], [0.16, -0.14], [0.15, 0.02], [0.11, 0.035], [0.11, 0.09], [0.135, 0.1], [0.135, 0.125], [0.1, 0.14], [0.09, 0.2], [0.055, 0.25], [0.0, 0.265]]
 RIDGE = [[f"{x} * rs", f"{y} * rs"] for x, y in TALL] + [[f"{-x} * rs", f"{y} * rs"] for x, y in reversed(TALL[2:-1])]
-LOW = [[-0.11, -0.12], [0.11, -0.12], [0.095, 0.03], [0.095, 0.055], [0.115, 0.065], [0.075, 0.095], [0.05, 0.15], [0, 0.168]]
+LOW = [[-0.115, -0.2], [0.115, -0.2], [0.095, 0.03], [0.095, 0.055], [0.115, 0.065], [0.075, 0.095], [0.05, 0.15], [0, 0.168]]
 HIPCAP = LOW + [[-x, y] for x, y in reversed(LOW[2:-1])]
+HIPQ = [[f"{x} * hq", f"{y} * hq"] for x, y in HIPCAP]
 
 
 def smooth(points, k=3):
@@ -231,43 +266,44 @@ def tails(at, yaw, scale, count, let=None, when=None, small=False):
 
 asian = recipe("roof_asian", "Curved-eaves roof", M + "eaves of 80 cm to 2 m, bays of 3 to 5 m, round tiles every 22 to 34 cm, slopes hollow from 25 degrees at the eaves to 45 degrees at the ridge, corners raised 20 to 90 cm, two rows of rafters of 8 to 12 cm (China, Korea, Japan, Vietnam)", ["2 * aa", "h", "2 * bb"],
     [W(3.2), D(2.4, 2.2), H(2.7, 2.6, 12), choice("form", "Forma", "Form", "hip_gable", ("hip_gable", "Quatro águas com oitão", "Hip and gable"), ("hip", "Quatro águas", "Hipped"), ("gable", "Duas águas", "Gabled")), EAVE(0.85, 0.7, 2.2), length("lift", "Quanto os cantos sobem", "How far the corners rise", 0.45, 0, 1.2, step=0.05), ratio("curve", "Curva da água", "Hollow of the slope", 0.6),
-     choice("carry", "Mísulas", "Brackets", "simple", ("none", "Nenhuma", "None"), ("simple", "De um passo", "One step"), ("double", "De dois passos", "Two steps")), switch("figures", "Enfeites das cumeeiras", "Ridge ornaments", True), stuff("tile", "Telhas", "Tiles", "asia_grey", "asia roofing"), stuff("disc", "Pontas das telhas e enfeites", "Tile ends and ornaments", "asia_grey_plain", "asia_plain roofing metal"), WOOD("beam_red", "Vigas e tábuas", "Beams and boards"), WOOD("beam_green", "Caibros e braços", "Rafters and arms", "second"), stuff("tips", "Filetes, pontas e entalhe", "Edge lines, ends and carving", "sign_gold", "paint wood metal"), WALL("beam_red", "Oitão e entre as mísulas", "Gable and between the brackets", "frieze")],
-    [tiles(short="form == 0"), tiles(segs=3, lv=[1, 1]), shell_("tile", 0.076, NEAR, 6, 4, f"24 * {four}", when="c < 1.5 || c > 3.5 || form == 1"), shell_("tile", 0.084, FROM_MID, 6, 4, f"24 * {four}"), eaves_below(), shell_("wood", "dk", NEAR, 3, 2, f"6 * {four}", thick=0.02, from_="(e + 0.25)"),
+     choice("carry", "Mísulas", "Brackets", "simple", ("none", "Nenhuma", "None"), ("simple", "De um passo", "One step"), ("double", "De dois passos", "Two steps")), switch("figures", "Enfeites das cumeeiras", "Ridge ornaments", True), stuff("tile", "Telhas", "Tiles", "asia_grey", "asia roofing"), stuff("disc", "Pontas das telhas e enfeites", "Tile ends and ornaments", "asia_grey_plain", "asia_plain roofing metal"), WOOD("beam_red", "Vigas e tábuas", "Beams and boards"), WOOD("beam_green", "Caibros e braços", "Rafters and arms", "second"), stuff("tips", "Filetes, pontas e entalhe", "Edge lines, ends and carving", "edge_ochre", "paint wood metal"), WALL("beam_red", "Oitão e entre as mísulas", "Gable and between the brackets", "frieze")],
+    [tiles(segs=4, hips=False), tiles(segs=2, plain=False, when="form == 0"), tiles(segs=4, plain=False, when="form == 1"), tiles(segs=3, lv=[1, 1]), shell_("tile", 0.1, NEAR, 4, 4, f"16 * {four}", when="c < 1.5 || c > 3.5 || form == 1", fit=True), shell_("tile", 0.084, FROM_MID, 6, 4, f"24 * {four}", fit=True), eaves_below(), shell_("wood", "dk", NEAR, 3, 2, f"6 * {four}", thick=0.02, from_="(e + 0.25)"),
      *[sweep(rect(*size), [[f"sx * (aa - ({t}))", surf(t, f"max(0, {t})") + f" - {drop}", f"sz * (bb - ({t}))"] for t in ts], "wood", MID, let=CORNERS, count="g > 0.05 ? 4 : 0") for size, drop, ts in (((0.15, 0.17), 0.19, ("0.02", "(e * 0.4)", "(e * 0.85)")), ((0.17, 0.2), 0.35, ("(e * 0.42)", "(e * 0.75)", "(e + 0.15)")))],
      # the wall's beam, its plate, the brackets on it, the purlin they carry, what fills the wall between them
      *[box(a, b, c, at, m, MID, count=2, round=0.008, grain=gr) for a, b, c, at, m, gr in (("2 * (aa - e) + 0.26", 0.24, 0.2, [0, 0, f"{sg} * (bb - e)"], "wood", "x"), (0.2, 0.236, "2 * (bb - e) + 0.262", [f"{sg} * (aa - e)", 0, 0], "wood", "z"), ("2 * (aa - e) + 0.32", 0.07, 0.3, [0, 0.241, f"{sg} * (bb - e)"], "second", "x"), (0.3, 0.068, "2 * (bb - e) + 0.322", [f"{sg} * (aa - e)", 0.241, 0], "second", "z"))],
-     bracket_sets("jumps > 0 ? 2 * (bx + 1) + (g > 0.05 ? 2 * (bz + 1) : 0) : 0"),
-     sweep(circle(0.085, 8), along_("e - reach", "0.405", "reach * 0.5"), "wood", NEAR, let=sides_of("1", "1"), count=four, turn=[0, "yaw", 0]),
+     bracket_sets("jumps > 0 && many < 32.5 ? many : 0"), bracket_sets("jumps > 0 && many > 32.5 ? many : 0", light="second"),
+     sweep(circle("pole", 6, 0, 0, 30), along_("e - reach", "0.31 - pole", "reach * 0.5"), "wood", NEAR, let=sides_of("1", "1"), count=four, turn=[0, "yaw", 0]),
      prism(0.08, [["-(P - e)", 0.3], ["P - e", 0.3]] + [[f"{f} * (P - e)", surf("e", f"P - abs({f}) * (P - e)") + " - 0.27"] for f in reversed(SPREAD)], ["(Q - e - 0.09) * sin(yaw)", 0, "(Q - e - 0.09) * cos(yaw)"], "frieze", MID, let=sides_of("1", "1"), count=four, turn=[0, "yaw", 0]),
      box("w - 0.02", "ye + 0.1", "d - 0.02", [0, 0, 0], "second", FAR, hide="top bottom"),
      # the ridge in its courses, rising towards its ends
      sweep(RIDGE, [[f"{f} * rl", surf("tt", f"aa - abs({f}) * rl") + f" + {abs(f) ** 3:.3f} * 0.16 * rs + 0.05", 0] for f in (-1, -0.86, -0.68, -0.42, 0, 0.42, 0.68, 0.86, 1)], "tile", MID, when="rl > 0.25"), sweep(rect("0.26 * rs", "0.38 * rs", 0, "0.08 * rs"), [[f"{f} * rl", surf("tt", f"aa - abs({f}) * rl") + f" + {abs(f) * 0.18} * rs", 0] for f in (-1, -0.4, 0.4, 1)], "tile", FAR, when="rl > 0.25"),
+     prism("0.2 * rs", [["-(rl - 0.03)", surf("tt", "aa") + " - 0.3"], ["rl - 0.03", surf("tt", "aa") + " - 0.3"]] + [[f"{f} * (rl - 0.03)", surf("tt", f"aa - abs({f}) * rl") + f" + {abs(f) ** 3:.3f} * 0.16 * rs"] for f in (1, 0.86, 0.68, 0.42, 0, -0.42, -0.68, -0.86, -1)], [0, 0, 0], "disc", MID, when="rl > 0.25"),
      tails(["(i == 0 ? 1 : -1) * (rl - 0.12 * rs)", surf("tt", "aa - rl") + " + 0.2 * rs", 0], "i * 180", "(rs * 0.72)", "figures && rl > 0.6 ? 2 : 0"),
      lathe([[0, 0], ["0.3 * rs", 0], ["0.31 * rs", "0.1 * rs"], ["0.2 * rs", "0.15 * rs"], ["0.16 * rs", "0.24 * rs"], ["0.24 * rs", "0.38 * rs"], ["0.26 * rs", "0.52 * rs"], ["0.19 * rs", "0.66 * rs"], ["0.08 * rs", "0.76 * rs"], ["0.05 * rs", "0.86 * rs"], [0, "1.0 * rs"]], [0, surf("tt", "aa - rl") + " - 0.03", 0], "disc", MID, when="rl <= 0.6"),
      # the ridge that comes down the gable's edge, turns at its foot and runs out along the hip, in one piece
-     sweep(HIPCAP, [[f"sx * {x}", y + " + 0.075", f"sz * {z}"] for x, y, z in [("(rl - 0.13)", surf(t, "g + 0.13"), f"(bb - {t})") for t in ("(tt - 0.1)", "(g + (tt - g) * 0.66)", "(g + (tt - g) * 0.33)", "(g + 0.2)")] + [(f"(aa - {t})", surf(t, t), f"(bb - {t})") for t in ("(g * 0.95)", "(g * 0.74)", "(g * 0.54)", "(g * 0.36)", "(g * 0.22)", "(g * 0.1)")] + [("(aa + 0.02)", surf("0", "0"), "(bb + 0.02)")]], "tile", MID, let=CORNERS, count="form == 0 ? 4 : 0"),
-     sweep(HIPCAP, [[f"sx * (aa - {t})", surf(t, f"max(0, {t})") + " + 0.075", f"sz * (bb - {t})"] for t in ("(tt * 0.985)", "(tt * 0.85)", "(tt * 0.7)", "(tt * 0.55)", "(tt * 0.4)", "(tt * 0.28)", "(tt * 0.17)", "(tt * 0.08)", "(-0.02)")], "tile", MID, let=CORNERS, count="form == 1 ? 4 : 0"),
-     sweep(HIPCAP, [["sx * (rl - 0.13)", surf(t, "0.13") + " + 0.075", f"sz * (bb - {t})"] for t in ("(tt - 0.1)", "(tt * 0.8)", "(tt * 0.6)", "(tt * 0.42)", "(tt * 0.26)", "(tt * 0.12)", "(-0.02)")], "tile", MID, let=CORNERS, count="form == 2 ? 4 : 0"),
-     tails(["sx * (form == 2 ? rl - 0.13 : aa - 0.16)", surf("(form == 2 ? 0.2 : 0.16)", "(form == 2 ? 0.13 : 0.16)") + " + 0.2", "sz * (bb - (form == 2 ? 0.2 : 0.16))"], "form == 2 ? -90 * sz : atan2(-sz, sx)", "0.42", "figures ? 4 : 0", CORNERS, small=True),
-     tails(["sx * (rl - 0.13)", surf("(g + (tt - g) * 0.2)", "g + 0.13") + " + 0.2", "sz * (bb - (g + (tt - g) * 0.2))"], "-90 * sz", "0.5", "figures && form == 0 ? 4 : 0", CORNERS, small=True),
+     sweep(HIPQ, [[f"sx * {x}", y + " + 0.075 * hq", f"sz * {z}"] for x, y, z in [("(rl - 0.1)", surf(t, "g + 0.1"), f"(bb - {t})") for t in ("(tt - 0.1)", "(g + (tt - g) * 0.66)", "(g + (tt - g) * 0.33)", "(g + 0.2)")] + [(f"(aa - {t})", surf(t, t), f"(bb - {t})") for t in ("(g * 0.95)", "(g * 0.7)", "(g * 0.46)", "(g * 0.26)", "(g * 0.1)")] + [("(aa + 0.02)", surf("0", "0"), "(bb + 0.02)")]], "tile", MID, let=CORNERS, count="form == 0 ? 4 : 0"),
+     sweep(HIPQ, [[f"sx * (aa - {t})", surf(t, f"max(0, {t})") + " + 0.075 * hq", f"sz * (bb - {t})"] for t in ("(tt * 0.985)", "(tt * 0.85)", "(tt * 0.7)", "(tt * 0.55)", "(tt * 0.4)", "(tt * 0.28)", "(tt * 0.17)", "(tt * 0.08)", "(-0.02)")], "tile", MID, let=CORNERS, count="form == 1 ? 4 : 0"),
+     sweep(HIPQ, [["sx * (rl - 0.13)", surf(t, "0.13") + " + 0.075 * hq", f"sz * (bb - {t})"] for t in ("(tt - 0.1)", "(tt * 0.8)", "(tt * 0.6)", "(tt * 0.42)", "(tt * 0.26)", "(tt * 0.12)", "(-0.02)")], "tile", MID, let=CORNERS, count="form == 2 ? 4 : 0"),
+     tails(["sx * (form == 2 ? rl - 0.13 : aa - 0.16)", surf("(form == 2 ? 0.2 : 0.16)", "(form == 2 ? 0.13 : 0.16)") + " + 0.2 * hq", "sz * (bb - (form == 2 ? 0.2 : 0.16))"], "form == 2 ? -90 * sz : atan2(-sz, sx)", "0.42 * os_", "figures ? 4 : 0", CORNERS, small=True),
+     tails(["sx * (rl - 0.13)", surf("(g + (tt - g) * 0.2)", "g + 0.13") + " + 0.2 * hq", "sz * (bb - (g + (tt - g) * 0.2))"], "-90 * sz", "0.44 * os_", "figures && form == 0 ? 4 : 0", CORNERS, small=True),
      sweep(rect(0.24, 0.3), [[f"sx * (aa - {t})", surf(t, f"max(0, {t})") + " + 0.1", f"sz * (bb - {t})"] for t in ("g", "(g * 0.45)", "(-0.02)")], "tile", FAR, let=CORNERS, count="g > 0.05 ? 4 : 0"),
      # where the lower roof meets the gable wall: a course of ridge tiles against it
-     sweep(HIPCAP, [["sx * (aa - g + 0.06)", surf("g", "g") + " + 0.05", "-(bb - g) + 0.1"], ["sx * (aa - g + 0.06)", surf("g", "g") + " + 0.05", "(bb - g) - 0.1"]], "tile", MID, let=CORNERS, count="form == 0 ? 2 : 0"),
+     sweep(HIPQ, [["sx * (aa - g + 0.06)", surf("g", "g") + " + 0.05", "-(bb - g) + 0.1"], ["sx * (aa - g + 0.06)", surf("g", "g") + " + 0.05", "(bb - g) - 0.1"]], "tile", MID, let=CORNERS, count="form == 0 ? 2 : 0"),
      # the gable: closed with boards and battens under a sill, broad curved edge boards, one carved pendant under the peak
      prism(0.1, [["-(bb - gz)", "gy"], ["bb - gz", "gy"]] + [[f"{s}(bb - {t})", surf(t, "aa - gx") + " - 0.11"] for s, ts in (("", ("gz", "(gz + (tt - gz) * 0.2)", "(gz + (tt - gz) * 0.4)", "(gz + (tt - gz) * 0.6)", "(gz + (tt - gz) * 0.8)", "tt")), ("-", ("(gz + (tt - gz) * 0.8)", "(gz + (tt - gz) * 0.6)", "(gz + (tt - gz) * 0.4)", "(gz + (tt - gz) * 0.2)", "gz"))) for t in ts], [f"{sg} * gx", 0, 0], "frieze", ALL, turn=[0, 90, 0], grain="y", count="form == 1 ? 0 : 2"),
      box(0.03, "max(0.05, " + surf("(bb - abs(z_))", "aa - gx") + " - 0.2 - y_)", 0.045, ["(i < ngb ? -1 : 1) * (gx + 0.06)", "y_", "z_"], "wood", NEAR, let=dict(z_="(bb - gz - 0.12) * ((i % ngb + 0.5) / ngb * 2 - 1)", y_="max(gy, 0.3)"), hide="top bottom", grain="y", count="form == 1 ? 0 : 2 * ngb"),
-     box(0.07, 0.13, "1.94 * min(bb - gz, bb - gt(max(gy, 0.3) + 0.2))", [f"{ends} * (gx + 0.06)", "max(gy, 0.3) + 0.12", 0], "wood", MID, count="form == 1 ? 0 : 2", grain="z"),
-     sweep([[-0.03, -0.36], [0.03, -0.36], [0.045, -0.33], [0.03, -0.3], [0.03, -0.13], [0.045, -0.1], [-0.03, -0.1]], [["sx * rl", surf(t, "aa - rl"), f"sz * (bb - {t})"] for t in ("(g0 + 0.06)", "(g0 + (tt - g0) * 0.2)", "(g0 + (tt - g0) * 0.4)", "(g0 + (tt - g0) * 0.6)", "(g0 + (tt - g0) * 0.8)", "tt")], "wood", MID, let={**CORNERS, "g0": "g > 0.05 ? g : 0"}, count="form == 1 ? 0 : 4"),
-     *[prism(t_, [[f"{x} * gc", f"{y} * gc"] for x, y in smooth(PENDANT, k_)], [f"{sg} * (rl + 0.05 + {t_} / 2)", surf("tt", "aa - rl") + " - 0.34 * gc", 0], "tips", lv_, turn=[0, 90, 0], count="form == 1 ? 0 : 2") for t_, k_, lv_ in ((0.06, 2, NEAR), (0.06, 1, [1, 1]))],
-     *[prism(t_, circle(f"{r_} * gc", 18), [f"{sg} * (rl + 0.1 + {t_} / 2)", surf("tt", "aa - rl") + " - 0.4 * gc", 0], "tips", NEAR, turn=[0, 90, 0], round=0.01, count="form == 1 ? 0 : 2") for r_, t_ in ((0.13, 0.04), (0.06, 0.07))],
+     box(0.07, 0.13, "max(0.1, 2 * min(bb - gz, bb - gt(max(gy, 0.3) + 0.3)) - 0.5)", [f"{ends} * (gx + 0.06)", "max(gy, 0.3) + 0.12", 0], "wood", MID, count="form == 1 ? 0 : 2", grain="z"),
+     sweep([[-0.03, -0.36], [0.03, -0.36], [0.045, -0.33], [0.03, -0.3], [0.03, -0.13], [0.045, -0.1], [-0.03, -0.1]], [["sx * (rl - 0.11)", surf(t, "aa - rl"), f"sz * (bb - {t})"] for t in ("(g0 + 0.06)", "(g0 + (tt - g0) * 0.2)", "(g0 + (tt - g0) * 0.4)", "(g0 + (tt - g0) * 0.6)", "(g0 + (tt - g0) * 0.8)", "tt")], "wood", MID, let={**CORNERS, "g0": "g > 0.05 ? g : 0"}, count="form == 1 ? 0 : 4"),
+     *[prism(t_, [[f"{x} * gc", f"{y} * gc"] for x, y in smooth(PENDANT, k_)], [f"{sg} * (rl - 0.015 + {t_} / 2)", surf("tt", "aa - rl") + " - 0.34 * gc", 0], "tips", lv_, turn=[0, 90, 0], count="form == 1 ? 0 : 2") for t_, k_, lv_ in ((0.06, 2, NEAR), (0.06, 1, [1, 1]))],
+     *[prism(t_, circle(f"{r_} * gc", 18), [f"{sg} * (rl + 0.04 + {t_} / 2)", surf("tt", "aa - rl") + " - 0.4 * gc", 0], "tips", NEAR, turn=[0, 90, 0], round=0.01, count="form == 1 ? 0 : 2") for r_, t_ in ((0.13, 0.04), (0.06, 0.07))],
      # what one sees from inside: the beam under the ridge, the purlins half way up, the ties and the king posts
      *[tube(0.085, [["-lb_", y, z], ["lb_", y, z]], [0, 0, 0], "wood", NEAR, let=dict(lb_="form == 0 ? gx - 0.05 : rl - 0.1"), when="rl > 0.4") for z, y in (("0", surf("tt", "aa") + " - 0.24"), ("(tt - tq)", surf("tq", "aa") + " - 0.2"), ("-(tt - tq)", surf("tq", "aa") + " - 0.2"))],
      box(0.16, 0.2, "2 * (bb - e) - 0.36", ["xk", 0.31, 0], "wood", NEAR, let=dict(xk="(aa - e) * ((i + 1) / (nt + 1) * 2 - 1)"), count="nt", grain="z"), box(0.13, surf("tt", "aa") + " - 0.8", 0.13, ["(aa - e) * ((i + 1) / (nt + 1) * 2 - 1)", 0.5, 0], "wood", NEAR, count="nt", when="abs((aa - e) * ((i + 1) / (nt + 1) * 2 - 1)) < rl", grain="y")],
-    dict(e="min(eave, d * 0.32)", aa="w / 2 + e", bb="d / 2 + e", tt="bb", hol="curve * 0.6", jumps="carry", qs="clamp(e / 1.35, 0.72, 1.1)", bk="carry == 0 ? 0.1 : carry == 1 ? 0.5 * qs : 0.7 * qs", rs="clamp(h / 3.8, 0.72, 1.6)", reach="carry == 0 ? 0.0001 : min(e * 0.5, carry == 1 ? 0.42 * qs : 0.62 * qs)", fr="(1 - hol) * (e - reach) / tt + hol * pow((e - reach) / tt, 2)",
-         rt="0.265 * rs + 0.05 + 0.16 * rs", rise="min((h - rt - 0.8 - bk) / (1 - fr), h - rt - 0.45)", ye="h - rt - rise", by="ye + rise * fr - 0.49 - bk", zz="max(e * 1.7, bb * 0.72)", up="min(lift, bb * 0.24)", g="form == 0 ? max(e + 0.3, tt * 0.5) : form == 1 ? tt : 0", rl="form == 1 ? aa - tt : aa - g",
-         gx="form == 0 ? rl - 0.34 : w / 2 - 0.05", gz="form == 0 ? g : e", gy="form == 0 ? ye + rise * ((1 - hol) * g / tt + hol * pow(g / tt, 2)) - 0.05 : 0", gtop="ye + rise - 0.2", gc="clamp((gtop - max(gy, 0.3)) * 0.42, 0.25, 1)", ngb="max(4, min(16, round(2 * (bb - gz) / 0.26)))", tq="tt * 0.62", dk="0.14 + hol * rise * 0.1 + up * 0.2",
+    dict(e="min(eave, d * 0.32)", aa="w / 2 + e", bb="d / 2 + e", tt="bb", hol="curve * 0.6", jumps="carry", qs="clamp(min(e / 1.35, h / 3.9), 0.6, 1.7)", pole="0.045 + 0.03 * qs", bk="carry == 0 ? 0.1 : carry == 1 ? 0.5 * qs : 0.7 * qs", rs="clamp(h / 4, 0.6, 2.2)", os_="clamp(h / 4, 0.55, 2.2)", hq="clamp(h / 4.2, 0.72, 1.6)", reach="carry == 0 ? 0.0001 : min(e * 0.42, carry == 1 ? 0.42 * qs : 0.62 * qs)", fr="(1 - hol) * (e - reach) / tt + hol * pow((e - reach) / tt, 2)",
+         rt="0.265 * rs + 0.05 + 0.16 * rs", rise="min((h - rt - 0.62 - 2 * pole - bk) / (1 - fr), h - rt - 0.45)", ye="h - rt - rise", by="ye + rise * fr - 0.31 - 2 * pole - bk", zz="max(e * 1.7, bb * 0.72)", up="min(lift, bb * 0.24)", g="form == 0 ? max(e + 0.3, tt * 0.5) : form == 1 ? tt : 0", rl="form == 1 ? aa - tt : aa - g",
+         gx="form == 0 ? rl - 0.4 : w / 2 - 0.05", gz="form == 0 ? g : e", gy="form == 0 ? ye + rise * ((1 - hol) * g / tt + hol * pow(g / tt, 2)) - 0.05 : 0", gtop="ye + rise - 0.2", gc="clamp((gtop - max(gy, 0.3)) * 0.42, 0.25, 1)", ngb="max(4, min(16, round(2 * (bb - gz) / 0.26)))", tq="tt * 0.62", dk="0.14 + hol * rise * 0.1 + up * 0.2",
          pt="max(0.3, 2 * (aa + bb) / 100)", pa="form == 1 ? (aa - g > 0.3 ? max(1, round(2 * (aa - g) / (4 * pt))) : 0) : max(1, round(2 * (aa - g) / (4 * pt)))", pb="form == 0 ? max(1, round(2 * (bb - g) / (4 * pt))) : 0", ng="max(1, min(12, round(g / pt - 0.12)))",
-         cz="g > 0.05 ? e + 0.55 : 0.1", rp="max(0.27, 2 * (aa + bb) / 95)", na="max(1, round(2 * (aa - cz) / (4 * rp)))", nb="max(1, round(2 * (bb - cz) / (4 * rp)))", nf="max(4, min(9, round(cz / rp)))", bx="max(1, min(7, round(w / 1.35)))", bz="max(1, min(5, round(d / 1.35)))", nt="max(1, min(8, round(w / 2.6)))"),
+         cz="g > 0.05 ? e + 0.55 : 0.1", rp="max(0.28, 2 * (aa + bb) / 95)", na="max(1, round(2 * (aa - cz) / (4 * rp)))", nb="max(1, round(2 * (bb - cz) / (4 * rp)))", nf="max(4, min(9, round(cz / rp)))", bx="max(1, round(w / (1.08 * max(1, qs))))", bz="max(1, round(d / (1.08 * max(1, qs))))", many="2 * (bx + 1) + (g > 0.05 ? 2 * (bz + 1) : 0)", nt="max(1, min(8, round(w / 2.6)))"),
     over=2.4, below=0.05, loose=True, facts=[fact("slope", "Inclinação média", "Mean slope", "rise / tt * 100", "%"), fact("rows", "Fileiras de telhas", "Rows of tiles", "8 * pa + 8 * pb + 8 * ng")])
 # gt(y): how far in the roof has reached the height y, on the gable (the hollow slope read backwards)
 asian = eval(re.sub(r"\bgt\(((?:[^()]|\([^()]*\))*)\)", r"(tt * (sqrt(max(0, (1 - hol) * (1 - hol) + 4 * max(hol, 0.001) * clamp(((\1) - ye) / rise, 0, 1))) - (1 - hol)) / (2 * max(hol, 0.001)))", repr(asian)))
@@ -281,7 +317,7 @@ def tier(k):
     """The names the pieces above look for, for storey number `kk`: 0 the lowest. Its roof runs up to the balcony of the next one; the last closes in a point."""
     half = lambda side, q: f"({side} / 2 * (1 - thin * ({q}) / max(tiers - 1, 1)))"
     return dict(kk=k, last="kk > tiers - 1.5 ? 1 : 0", e="ev * (1 - 0.18 * kk / tiers)", hw=half("w", "kk"), hd=half("d", "kk"), aa="hw + e", bb="hd + e", tt=f"last ? bb : e + hw - {half('w', 'kk + 1')} - bal", g="tt", hol="style == 0 ? 0.35 : 0.1", rise="last ? tt * sl1 * 1.15 : tt * sl1", ye="y00 + kk * st", zz="e * 1.75", up="lift * (1 - 0.3 * kk / tiers)",
-                tprev=f"ev * (1 - 0.18 * (kk - 1) / tiers) + {half('w', 'kk - 1')} - hw - bal", fe="(1 - hol) * e / tt + hol * pow(e / tt, 2)", fr="(1 - hol) * (e - reach) / tt + hol * pow((e - reach) / tt, 2)", by="ye + rise * fr - 0.4 - bk - hol * rise * pow(e / tt, 2) * 0.3", cz="min(e + 0.5, aa * 0.8)", sag_="hol * rise * pow(e / tt, 2) * 0.3")
+                tprev=f"ev * (1 - 0.18 * (kk - 1) / tiers) + {half('w', 'kk - 1')} - hw - bal", fe="(1 - hol) * e / tt + hol * pow(e / tt, 2)", fr="(1 - hol) * (e - reach) / tt + hol * pow((e - reach) / tt, 2)", by="ye + rise * fr - 0.4 - bk - hol * rise * pow(e / tt, 2) * 0.3", sag_="hol * rise * pow(e / tt, 2) * 0.3")
 
 
 only_last = lambda k: {**tier("tiers - 1"), "q_": k}
@@ -298,24 +334,23 @@ hoop = lambda r, y, thick, m, lv=NEAR, k=20, **more: tube(thick, [[f"({r}) * {ma
 # where a storey's wall stands: from the roof below up to its own rafters; the window over a sill
 WALL_K = {"wb_": "kk < 0.5 ? 0 : ye - st + (tprev * sl1) - 0.06", "wt_": "ye + rise * fe - 0.2", "ws_": "clamp((by - wb_) * 0.42, 0.1, 0.9)", "wh_": "min(1.1, by - 0.15 - wb_ - ws_)"}
 FRET = [[["(hx + bal - 0.06) * %.4f" % a, "rh_ * %.3f" % b], ["(hx + bal - 0.06) * %.4f" % c, "rh_ * %.3f" % b], ["(hx + bal - 0.06) * %.4f" % c, "rh_ * %.3f" % d], ["(hx + bal - 0.06) * %.4f" % a, "rh_ * %.3f" % d]]
-        for j in range(6) for a, c, b, d in ((j / 3 - 1 + 0.02, j / 3 - 1 + 0.15, 0.07, 0.3), (j / 3 - 1 + 0.18, j / 3 - 1 + 0.313, 0.07, 0.3), (j / 3 - 1 + 0.02, j / 3 - 1 + 0.313, 0.38, 0.6))]
+        for a, c, b, d in ((-0.97, -0.36, 0.09, 0.3), (-0.97, -0.68, 0.39, 0.6), (-0.65, -0.36, 0.39, 0.6), (-0.32, 0.32, 0.39, 0.6), (-0.32, -0.02, 0.09, 0.3), (0.02, 0.32, 0.09, 0.3), (0.36, 0.97, 0.09, 0.3), (0.36, 0.65, 0.39, 0.6), (0.68, 0.97, 0.39, 0.6))]
+
 
 tiers_ = recipe("roof_tier", "Tiered pagoda roof", M + "3 to 7 storeys in East Asia, each a tenth to a sixth narrower, eaves that reach 2 to 4 m out, a mast of nine rings a fifth to a third of the height; 2 to 5 tiers on slanting struts in Nepal; 3 to 11 close tiers of palm fibre in Bali", ["2 * (w / 2 + ev)", "h", "2 * (d / 2 + ev)"],
     [W(2.6, 2.2, 12, "Largura da torre", "Width of the tower"), D(2.6, 2.2, 12, "Profundidade da torre", "Depth of the tower"), H(6.6, 5.5, 36, "Altura total", "Total height"), choice("style", "Tradição", "Tradition", "pagoda", ("pagoda", "Pagode de telhas", "Tiled pagoda"), ("nepal", "Nepalesa, com escoras", "Nepalese, on struts"), ("bali", "Balinesa, de fibra", "Balinese, palm fibre")), count("tiers", "Andares", "Storeys", 3, 2, 9), EAVE(1.4, 0.6, 3.5), ratio("thin", "Quanto afina para cima", "How much it narrows", 0.35, 0.1, 0.6), length("lift", "Quanto os cantos sobem", "How far the corners rise", 0.2, 0, 0.8, step=0.05, when="style < 2"),
-     only("style < 2", stuff("tile", "Telhas", "Tiles", "asia_grey", "asia roofing")), stuff("fibre", "Fibra", "Fibre", "straw_black", "straw", "style == 2"), WOOD("beam_old", "Vigas, caibros e mísulas", "Beams, rafters and brackets"), WOOD("beam_red", "Guarda-corpo e janelas", "Railing and windows", "second"), stuff("tips", "Pontas pintadas", "Painted ends", "lacquer_white", "paint wood metal", "style < 2"), WALL("wall_white", "Paredes", "Walls"), METAL("bronze_old", "Mastro e sinos", "Mast and bells")],
+     only("style < 2", stuff("tile", "Telhas", "Tiles", "asia_grey", "asia roofing")), only("style < 2", stuff("disc", "Pontas das telhas", "Tile ends", "asia_grey_plain", "asia_plain roofing metal")), stuff("fibre", "Fibra", "Fibre", "straw_black", "straw", "style == 2"), WOOD("beam_old", "Vigas, caibros e mísulas", "Beams, rafters and brackets"), WOOD("beam_red", "Guarda-corpo e janelas", "Railing and windows", "second"), stuff("tips", "Pontas pintadas", "Painted ends", "lacquer_white", "paint wood metal", "style < 2"), WALL("wall_white", "Paredes", "Walls"), METAL("bronze_old", "Mastro e sinos", "Mast and bells")],
     [# tiles: the skirts of the lower storeys, then the closed roof on top
-     tiles(tier, "(tiled_ * (tiers - 1))", segs=2, r=0.07, plain=True), tiles(tier, "(tiled_ * (tiers - 1))", segs=2, r=0.07, lv=[1, 1]), tiles(only_last, "tiled_", names=("pa1", "pb1", "ng1"), segs=4, r=0.07, plain=True), tiles(only_last, "tiled_", names=("pa1", "pb1", "ng1"), segs=3, r=0.07, lv=[1, 1]),
-     shell_("tile", 0.08, ALL, 4, 2, "tiled_ * tiers * 32", tier),
+     tiles(tier, "(tiled_ * (tiers - 1))", ("pa", "pb", "nq"), 2, 2, FEW, 0.075), tiles(tier, "(tiled_ * (tiers - 1))", ("pa", "pb", "nq"), 2, 2, lv=[1, 1], r=0.075), tiles(only_last, "tiled_", ("pa1", "pb1", "nq1"), 3, 2, FEW, 0.075), tiles(only_last, "tiled_", ("pa1", "pb1", "nq1"), 2, 2, lv=[1, 1], r=0.075),
+     shell_("tile", 0.1, ALL, 4, 2, "tiled_ * tiers * 32", tier, fit=True),
      sweep(HIPCAP, [[f"sx * (aa - {t})", surf(t, f"max(0, {t})") + " + 0.07", f"sz * (bb - {t})"] for t in ("(tt - 0.03)", "(tt * 0.62)", "(tt * 0.32)", "(tt * 0.12)", "(-0.02)")], "tile", MID, let=T_CORNER(), count="style < 2 ? tiers * 4 : 0"),
      sweep(HIPCAP, ring_path("aa - tt + 0.03", "bb - tt + 0.03"), "tile", NEAR, [0, "ye + rise + 0.05", 0], let=tier("i"), count="style < 2 ? tiers - 1 : 0"), sweep(HIPCAP, [["-(aa - bb) - 0.1", "ye + rise + 0.08", 0], ["aa - bb + 0.1", "ye + rise + 0.08", 0]], "tile", MID, let=tier("tiers - 1"), when="style < 2 && aa - bb > 0.15"),
      # under them
-     when_(tiled, [sweep(rect(0.05, 0.08), along_("0.05", "0.125"), "wood", MID, let=sides_of("1", "1", tier), count="tiers * 4", turn=[0, "yaw", 0]), comb("0.08", "e + 0.1", "(0.1 + sag_)", SQUARE_(0.075, 0.1), "wood", tier, "tiers"), comb("0.08", "e + 0.1", "(0.104 + sag_)", SQUARE_(0.066, 0.088), "tips", tier, "tiers", thick=0.012, web=0.006),
-         straight("0.08", "e + 0.1", "(0.168 + sag_)", "wood", (0.075, 0.1), tier, "tiers"), straight("0.066", "0.082", "(0.168 + sag_)", "tips", (0.064, 0.086), tier, "tiers"), sweep(rect(0.15, 0.2), [[f"sx * (aa - {t})", surf(t, f"max(0, {t})") + " - 0.25 - sag_", f"sz * (bb - {t})"] for t in ("(-0.06)", "(e * 0.5)", "(e + 0.05)")], "wood", MID, let=T_CORNER(), count="tiers * 4"),
-         sheet(0.012, [["P - 0.1", surf("0.08", "0.08") + " - 0.1 - sag_", "Q - 0.08"], ["-(P - 0.1)", surf("0.08", "0.08") + " - 0.1 - sag_", "Q - 0.08"], ["-(P - e)", surf("e", "e") + " - 0.1 - sag_", "Q - e"], ["P - e", surf("e", "e") + " - 0.1 - sag_", "Q - e"]], [0, 0, 0], "wood", NEAR, let=sides_of("1", "1", tier), count="0", turn=[0, "yaw", 0]),
+     when_(tiled, [sweep(rect(0.05, 0.08), along_("0.05", "0.125"), "wood", MID, let=sides_of("1", "1", tier), count="tiers * 4", turn=[0, "yaw", 0]), *straight("0.08", "e + 0.1", "(0.115 + sag_)", "wood", (0.085, 0.11), tier, "tiers"), sweep(rect(0.15, 0.2), [[f"sx * (aa - {t})", surf(t, f"max(0, {t})") + " - 0.25 - sag_", f"sz * (bb - {t})"] for t in ("(-0.06)", "(e * 0.5)", "(e + 0.05)")], "wood", MID, let=T_CORNER(), count="tiers * 4"),
          sweep(rect(0.13, 0.14), along_("e - reach", "0.325 - sag_", "reach * 0.6"), "wood", MID, let=sides_of("1", "1", tier), count="tiers * 4", turn=[0, "yaw", 0]),
          # a bronze bell under every corner
          cyl(0.06, 0.13, ["sx * (aa - 0.1)", surf("0.1", "0.1") + " - 0.56", "sz * (bb - 0.1)"], "metal", NEAR, top=0.04, let=T_CORNER(), count="tiers * 4"), box(0.012, 0.13, 0.012, ["sx * (aa - 0.1)", surf("0.1", "0.1") + " - 0.44", "sz * (bb - 0.1)"], "metal", NEAR, let=T_CORNER(), count="tiers * 4"), box(0.1, 0.08, 0.006, ["sx * (aa - 0.1)", surf("0.1", "0.1") + " - 0.68", "sz * (bb - 0.1)"], "metal", NEAR, let=T_CORNER(), count="tiers * 4", turn=[0, 45, 0])]),
-     bracket_sets("style == 0 ? tiers * 4 * (bx + 1) : 0", tier, "(bx + 1)", "(bx + 1)", light=True),
+     bracket_sets("style == 0 ? tiers * 4 * (bx + 1) : 0", tier, "(bx + 1)", "(bx + 1)", light="wood"),
      # Nepal: carved struts that lean out from the wall and hold the eaves
      sweep([[-0.05, -0.05], [0.05, -0.05], [0.05, 0.04], [0.02, 0.07], [-0.02, 0.07], [-0.05, 0.04]], [["x", "ye - min(0.9, st * 0.35)", "Q - e + 0.03"], ["x", "ye - min(0.9, st * 0.35) * 0.45", "Q - e * 0.72"], ["x", surf("e * 0.4", "P - abs(x)") + " - 0.24", "Q - e * 0.4"]], "second", MID, let={**sides_of("5", "5", tier), "x": "(k - 2) / 2 * (P - e - 0.06)"}, count="style == 1 ? tiers * 20 : 0", turn=[0, "yaw", 0], when="kk > 0"),
      # palm fibre: one thick combed coat a tier, its edge cut square, soft at the rim
@@ -336,14 +371,14 @@ tiers_ = recipe("roof_tier", "Tiered pagoda roof", M + "3 to 7 storeys in East A
      # the mast: a square base, a bowl, nine rings, an openwork flame, two jewels
      box("0.62 * sc", "0.3 * sc", "0.62 * sc", [0, "yt - 0.12 * sc", 0], "metal", MID, round=0.012, when="style == 0"), box("0.74 * sc", "0.05 * sc", "0.74 * sc", [0, "yt + 0.18 * sc", 0], "metal", MID, when="style == 0"), lathe([["0.26 * sc", 0], ["0.25 * sc", "0.08 * sc"], ["0.17 * sc", "0.17 * sc"], ["0.07 * sc", "0.2 * sc"], ["0.1 * sc", "0.25 * sc"], ["0.2 * sc", "0.31 * sc"], ["0.05 * sc", "0.33 * sc"]], [0, "yt + 0.23 * sc", 0], "metal", MID, when="style == 0"),
      cyl("0.035 * sc", "hs * 0.96", [0, "yt", 0], "metal", ALL, top="0.018 * sc"),
-     hoop("(0.2 - 0.009 * i) * sc", "yt + 0.2 * hs + 0.056 * hs * i", "0.018 * sc", "metal", count="style == 0 ? 9 : 0"), hoop("(0.09 - 0.003 * i) * sc", "yt + 0.2 * hs + 0.056 * hs * i", "0.014 * sc", "metal", k=12, count="style == 0 ? 9 : 0"), cyl("0.19 * sc", "hs * 0.46", [0, "yt + hs * 0.19", 0], "metal", [1, 1], when="style == 0", top="0.12 * sc"),
-     box("0.13 * sc", "0.014 * sc", "0.02 * sc", ["0.14 * sc * cos(i * 45)", "yt + 0.2 * hs + 0.056 * hs * floor(i / 8) - 0.007 * sc", "0.14 * sc * sin(i * 45)"], "metal", NEAR, turn=[0, "-i * 45", 0], count="style == 0 ? 72 : 0", hide="left right"),
+     hoop("(0.2 - 0.009 * i) * sc", "yt + 0.2 * hs + 0.056 * hs * i", "0.016 * sc", "metal", k=16, section="square", count="style == 0 ? 9 : 0"), cyl("0.075 * sc", "0.03 * sc", [0, "yt + 0.2 * hs + 0.056 * hs * i - 0.015 * sc", 0], "metal", NEAR, count="style == 0 ? 9 : 0"), cyl("0.19 * sc", "hs * 0.46", [0, "yt + hs * 0.19", 0], "metal", [1, 1], when="style == 0", top="0.12 * sc"),
+     box("0.13 * sc", "0.014 * sc", "0.02 * sc", ["0.14 * sc * cos(i * 90 + floor(i / 4) * 45)", "yt + 0.2 * hs + 0.056 * hs * floor(i / 4) - 0.007 * sc", "0.14 * sc * sin(i * 90 + floor(i / 4) * 45)"], "metal", NEAR, turn=[0, "-i * 90 - floor(i / 4) * 45", 0], count="style == 0 ? 36 : 0", hide="left right"),
      *[prism("0.012 * sc", [[f"{x} * sc", f"{y} * hs"] for x, y in smooth([(0.02, 0.72), (0.13, 0.735), (0.17, 0.77), (0.12, 0.79), (0.15, 0.83), (0.09, 0.85), (0.1, 0.885), (0.02, 0.915)], 2)], [0, "yt", 0], "metal", MID, turn=[0, "i * 90", 0], count="style == 0 ? 4 : 0", holes=[[[f"{x} * sc", f"{y} * hs"] for x, y in q] for q in (((0.05, 0.745), (0.11, 0.755), (0.12, 0.775), (0.05, 0.78)), ((0.05, 0.8), (0.1, 0.805), (0.09, 0.835), (0.05, 0.84)))])],
      *[lathe([[0, 0], ["0.055 * sc", "0.03 * sc"], ["0.06 * sc", "0.07 * sc"], ["0.03 * sc", "0.12 * sc"], [0, f"{top_} * sc"]], [0, f"yt + hs * {y_}", 0], "metal", NEAR if y_ < 0.95 else MID, when=w_) for y_, top_, w_ in ((0.91, 0.14, "style == 0"), (0.965, 0.2, None))],
      lathe([[0, 0], ["0.3 * sc", 0], ["0.3 * sc", "0.08 * sc"], ["0.24 * sc", "0.12 * sc"], ["0.25 * sc", "0.22 * sc"], ["0.18 * sc", "0.34 * sc"], ["0.05 * sc", "0.4 * sc"]], [0, "yt - 0.08 * sc", 0], "metal", MID, when="style > 0")],
     dict(tiled_="style < 2 ? 1 : 0", ev="min(eave, w * 0.62)", bal="style == 0 ? 0.26 : 0", hs="h * (style == 0 ? 0.24 : 0.1)", qs="clamp(ev / 1.6, 0.5, 1)", jumps="style == 0 ? 1 : 0", reach="style == 0 ? min(ev * 0.42, 0.5 * qs) : 0.0001", bk="style == 0 ? 0.5 * qs : 0.05", y00="0.36 + bk * 0.7", tl_="min(w, d) / 2 * (1 - thin) + ev * 0.82", sl1="min(style == 0 ? 0.46 : style == 1 ? 0.72 : 0.8, 0.5 * (h - hs - y00) / (tiers * (ev + 0.2)))", st="(h - hs - y00 - tl_ * sl1 * 1.15 - 0.05) / (tiers - 1)", yt="h - hs", th_="min(0.32, st * 0.3)", sc="clamp(h / 11, 0.62, 2)", rh_="clamp(st * 0.24, 0.16, 0.5)",
-         pt="max(0.3, (max(w, d) + 2 * ev) * tiers / 125)", pa="max(1, round((w * (1 - thin / (tiers - 1)) + 2 * bal) / (4 * pt)))", pb="max(1, round((d * (1 - thin / (tiers - 1)) + 2 * bal) / (4 * pt)))", ng="max(2, round((ev + w / 2 * thin / (tiers - 1) - bal) / pt))", pa1="w - d > 0.5 ? max(1, round((w - d) * (1 - thin) / (4 * pt))) : 0", pb1="0", ng1="max(3, round(tl_ / pt))",
-         rp="max(0.27, (w + 2 * ev) * tiers / 135)", na="max(1, round(2 * (w / 2 * 0.85) / (4 * rp)))", nb="max(1, round(2 * (d / 2 * 0.85) / (4 * rp)))", nf="max(3, min(10, round(min(ev + 0.5, (w / 2 + ev) * 0.8) / rp)))", bx="tiers > 6 ? 1 : clamp(round(w / 1.3), 2, 3)"),
+         pt="max(0.33, (max(w, d) + 2 * ev) * tiers / 130)", pa="max(1, round((w * (1 - thin / (tiers - 1)) + 2 * bal) / (4 * pt)))", pb="max(1, round((d * (1 - thin / (tiers - 1)) + 2 * bal) / (4 * pt)))", nq="max(1, round((ev + w / 2 * thin / (tiers - 1) - bal) / pt / 2))", pa1="w - d > 0.5 ? max(1, round((w - d) * (1 - thin) / (4 * pt))) : 0", pb1="0", nq1="max(2, round(tl_ / pt / 2))",
+         rp="max(0.3, (w + 2 * ev) * tiers / 150)", nr4="max(3, round((w + 2 * ev) / (4 * rp)))", nc4="max(1, min(floor((nr4 - 1) / 2), ceil((ev + 0.1) * nr4 / (w + 2 * ev))))", nm4="nr4 - 2 * nc4", bx="tiers > 6 ? 1 : clamp(round(w / 1.7), 1, 3)"),
     over="style == 2 ? max(w, h) : 2.6", loose=True, facts=[fact("tiers_n", "Andares", "Storeys", "tiers"), fact("mast", "Altura do mastro", "Height of the mast", "hs", "m")])
 held(tiers_, "d", "min(d, w)")
 held(tiers_, "h", "max(h, tiers * 1.35 + 1.6)")

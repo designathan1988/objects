@@ -40,7 +40,7 @@
  ["shaft_", "metal", "#4d4f52", null, 0.32, 0.7],
  ["stair_", "metal", "#4c2f29", null, 0.5, 0.3],
  ["tread_dark_", "metal", "#3b3e41", null, 0.55, 0.4],
- ["inner_", "paint", "#b39c74", null, 0.8, 0],
- ["rib_", "paint", "#8d7550", null, 0.7, 0],
+ ["inner_", "paint", "#cbb88f", null, 0.8, 0],
+ ["rib_", "paint", "#9c8258", null, 0.7, 0],
  ["tube_white", "paint", "#ece6d6", null, 0.34, 0.05, "paint", ["Branco de telescópio", "Telescope white"]]
 ]}

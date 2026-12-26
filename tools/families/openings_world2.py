@@ -19,54 +19,6 @@ nose = lambda b, d: [[f"{b} / 2", 0], [f"{b} * 0.2", f"{d} / 2"], [f"-{b} * 0.2"
 area = lambda e: fact("glass_m2", "Área de vidro", "Glass area", e, "m2")
 stool = lambda w_, m="stone", lv=MID: [profile([["-wall / 2 - 0.02", 0], ["wall / 2 + 0.07", 0], ["wall / 2 + 0.07", 0.03], ["zt + 0.04", "min(0.16, 0.07 + wall * 0.2)"], ["-wall / 2 - 0.02", "min(0.16, 0.07 + wall * 0.2)"]], w_, [0, 0, 0], m, lv, joined=True)]  # a sill that slopes to the outside
 
-# ------------------------------------------------------------------ tracery. All of it is circles that touch: the lights are the great arch made smaller, and what stands on them touches them and it
-A = Head("a", "w", ("pointed",), form="0", limits=dict(pointed=(1.02, 1.6, 2.5)))
-S = Head("s", "2 * ai / nl", ("pointed",), form="0", rise="figure == 1 ? sqrt(max(0.0001, ri_ * ri_ - pow(ri_ - ai / nl, 2))) : ri / nl", n=8, limits=dict(pointed=(1.0, 1.7, 9)))
-T = Head("t", "2 * ai / nl - 1.1 * b2", ("trefoil",), form="0", rise="0.86 * (sr - b2 * 0.6)", n=8, limits=dict(trefoil=(0.3, 1, 9)))
-G = Head("m", "ai", ("pointed",), form="0", rise="ri / 2", n=8, limits=dict(pointed=(1.0, 1.7, 9)))
-arc = [[f"side_ * (xm - ri_ + ri_ * cos({num(k / 7)} * fi))", f"ri_ * sin({num(k / 7)} * fi)", 0] for k in range(8)]
-three = "(nl == 3 || nl == 6)"
-eye = dict(  # the i-th circle: its middle and its radius. First those of the great arch, then those of its two halves, half the size
-    half="nl == 4 && i > 0 || nl == 6 && i > 2 ? 1 : 0", j="nl == 4 ? 0 : nl == 6 ? (i == 6 ? 0 : (i - (half ? 0 : 0)) % 3) : i", g="nl == 6 && half ? floor((i - 1) / 3) : i - 1")
-rings = "nl == 1 ? 0 : nl == 2 ? 1 : nl == 3 ? 3 : nl == 4 ? 3 : 7"
-place = dict(top="nl == 2 || i == 0 && nl != 3 ? 1 : 0",  # one alone on two arches
-             grp="nl == 3 ? 0 : nl == 4 ? (i == 1 ? -1 : i == 2 ? 1 : 0) : nl == 6 ? (i == 0 ? 0 : i < 4 ? -1 : 1) : 0", kk="nl == 3 ? i : nl == 6 ? (i - 1) % 3 : 0", f="grp == 0 && (nl != 6 || i == 0) || nl == 3 ? 1 : 0.5",
-             trio="nl == 3 || nl == 6 && i > 0 ? 1 : 0", ex="grp * ai / 2 + (trio ? (kk == 0 ? -1 : kk == 1 ? 1 : 0) * ai / 3 * f : 0)", ey="(trio ? (kk < 2 ? y1 : y2) : y0) * f", er="(trio ? (kk < 2 ? q1 : q2) : q0) * f")
-eyes = lambda shape_, m, lv, z, c, **k: shape_(["ex", "spring + ey", z], m, lv, let=place, count=f"figure == 0 ? {rings} : 0", when=c, **k)
-tracery = recipe("window_tracery", "Traceried window", M + "lights of 40 to 80 cm between mullions of 12 to 25 cm by 20 to 40 cm, windows of 1 to 6 m by 2.50 to 12 m, glass in lead of 3 to 8 cm panes tied to bars every 40 to 60 cm",
-    ["w + 0.5", "spring + ar + 0.35", "wall + 0.3"],
-    [W(2.2, 0.8, 6), H(4.2, 1.8, 12), SILL(1.0, 5), WALL(0.4), choice("figure", "Rendilhado", "Tracery", "circles", ("circles", "Círculos lobados", "Foiled circles"), ("crossed", "Arcos cruzados", "Crossing arches"), ("panels", "Montantes até o arco", "Mullions up to the arch")), choice("lights", "Vãos entre montantes", "Lights", "three", ("two", "2", "2"), ("three", "3", "3"), ("four", "4", "4"), ("six", "6", "6")), A.height(0.5), count("bars", "Travessas", "Transoms", 0, 0, 4),
-     choice("glazing", "Vidros", "Glazing", "colour", ("clear", "Claros", "Clear"), ("colour", "Coloridos", "Coloured")), switch("hood", "Moldura e pingadeira por fora", "Label and dripstone outside", True), STONE("limestone"), GLASS("glass_smoke", "glazing == 0"), FACE(), INNER()],
-    [A.wall("w", "ar", "wall", "spring", "face", NEAR, inside="inner"), A.wall("w", "ar", "wall", "spring", "face", [1, 1], every=2), A.wall("w", "ar", "wall", "spring", "face", FAR, every=6), stool("w"), box("w + 0.36", 0.07, 0.1, [0, -0.045, "wall / 2 + 0.045"], "stone", MID, round=0.012),
-     # the frame, moulded, and the reveal
-     A.sweep([["0.5 * fr", "-0.1"], ["0.5 * fr", "fz"], ["0.2 * fr", "fz"], ["-0.1 * fr", "0.6 * fz"], ["-0.1 * fr", "0.35 * fz"], ["-0.5 * fr", "0.03"], ["-0.5 * fr", "-0.06"], ["-0.2 * fr", "-0.1"]], "spring", "stone", NEAR, "-0.5 * fr", "spring - 0.05", let=dict(fz="wall / 2 - zt - 0.004"), z="zt"), A.band("-fr", 0, "0.2", "spring", "zt", "stone", [1, 1], "spring - 0.05", 2), A.band("-fr", 0.14, "0.2", "spring", "wall / 2 - 0.09", "stone", FAR, "spring", 6),
-     A.band(-0.008, 0.002, "wall / 2 + zt", "spring", "(zt - wall / 2) / 2", "stone", NEAR, "spring", 2),
-     when_("hood", [A.band(0, 0.15, 0.03, "spring", "wall / 2 + 0.012", "stone", MID, "spring - 0.03", 2), A.sweep([[-0.035, -0.02], [0.05, -0.02], [0.05, 0.05], [-0.01, 0.09], [-0.035, 0.06]], "spring", "stone", NEAR, 0.16, 0.06, z="wall / 2 + 0.012"), box(0.13, 0.13, 0.1, [f"{side} * (aa + 0.165)", "spring - 0.17", "wall / 2 + 0.05"], "stone", NEAR, count=2, round=0.012)]),
-     # upright bars, the heads of the lights, the arches of the second order
-     part("tube", "stone", NEAR, ["-ai + 2 * ai * (i + 1) / nl", 0, "zt"], points=nose("bb", "dd"), path=[[0, 0.06, 0], [0, "spring + up", 0]], let=dict(first="nl % 2 == 0 && i + 1 == nl / 2 || figure > 0 ? 1 : 0", bb="first ? b1 : b2", dd="first ? d1 : d2", x_="abs(-ai + 2 * ai * (i + 1) / nl)", up="figure == 2 ? sqrt(max(0, ri_ * ri_ - pow(x_ + cx, 2))) : 0"), count="nl - 1"),
-     box("b2 * 0.6", "spring - 0.05 + up", "d2", ["-ai + 2 * ai * (i + 1) / nl", 0.05, "zt"], "stone", FROM_MID, let=dict(x_="abs(-ai + 2 * ai * (i + 1) / nl)", up="figure == 2 ? sqrt(max(0, ri_ * ri_ - pow(x_ + cx, 2))) : 0"), count="nl - 1", hide="top bottom"),
-     *[S.sweep(nose("b2", "d2"), "spring", "stone", NEAR, x="-ai + 2 * ai * (i + 0.5) / nl", z="zt", count="figure == 1 ? 0 : nl"), S.band("-0.3 * b2", "0.3 * b2", "d2", "spring", "zt", "stone", [1, 1], every=2, x="-ai + 2 * ai * (i + 0.5) / nl", count="figure == 1 ? 0 : nl")],
-     S.between(T, 0, 0, 0.06, "spring", "zt", "stone", NEAR, x="-ai + 2 * ai * (i + 0.5) / nl", count="nl"),
-     G.sweep(nose("b1", "d1"), "spring", "stone", NEAR, x="(i == 0 ? -1 : 1) * ai / 2", z="zt", count="figure == 0 && nl >= 4 ? 2 : 0"), G.band("-0.3 * b1", "0.3 * b1", "d1", "spring", "zt", "stone", [1, 1], every=2, x="(i == 0 ? -1 : 1) * ai / 2", count="figure == 0 && nl >= 4 ? 2 : 0"),
-     part("tube", "stone", NEAR, [0, "spring", "zt"], points=nose("b1", "d1"), path=[[f"side_ * (xm - ri_ + ri_ * cos({num(k / 7)} * fi))", f"-0.002 + ri_ * sin({num(k / 7)} * fi)", 0] for k in range(8)], let=dict(side_=side, m_="floor(i / 2) + 1", xm="-ai + 2 * ai * m_ / nl", s_="ai - xm", fi="atan2(sqrt(max(0.0001, 1 - pow((cx + s_ / 2) / ri_, 2))), (cx + s_ / 2) / ri_)"), count="figure == 1 ? 2 * (nl - 1) : 0"),
-     part("tube", "stone", FROM_MID, [0, "spring", "zt"], points=[["b1 * 0.3", "-d1 * 0.4"], ["b1 * 0.3", "d1 * 0.4"], ["-b1 * 0.3", "d1 * 0.4"], ["-b1 * 0.3", "-d1 * 0.4"]], path=[[f"side_ * (xm - ri_ + ri_ * cos({num(k / 3)} * fi))", f"-0.002 + ri_ * sin({num(k / 3)} * fi)", 0] for k in range(4)], let=dict(side_=side, m_="floor(i / 2) + 1", xm="-ai + 2 * ai * m_ / nl", s_="ai - xm", fi="atan2(sqrt(max(0.0001, 1 - pow((cx + s_ / 2) / ri_, 2))), (cx + s_ / 2) / ri_)"), count="figure == 1 ? 2 * (nl - 1) : 0"),
-     # mullions up to the arch: a thinner one over every light, and a cross bar where they start
-     when_("figure == 2", [box("b2 * 0.55", "hi_ - sr", "d2 * 0.8", ["x_", "spring + sr - 0.01", "zt"], "stone", MID, let=dict(x_="-ai + 2 * ai * (i + 0.5) / nl", hi_="sqrt(max(0, ri_ * ri_ - pow(abs(x_) + cx, 2)))"), count="nl", hide="top bottom", when="hi_ > sr + 0.06"), box("2 * min(ai, sqrt(max(0.01, ri_ * ri_ - yb * yb)) - cx)", "b2 * 0.6", "d2 * 0.9", [0, "spring + yb", "zt"], "stone", MID, let=dict(yb="sr + (ri - sr) * 0.3 * (i + 1) - 0.0"), count=2, hide="left right")]),
-     # circles
-     eyes(lambda at, m, lv, **k: prism("i == 0 ? d1 : d2", circle("er + 0.012", 20), at, m, lv, holes=[circle("er - 0.62 * b2", 20)], **k), "stone", NEAR, "zt", "1"), eyes(lambda at, m, lv, **k: prism(0.055, circle("er - 0.4 * b2", 16), at, m, lv, holes=[foils(4, "er - 0.95 * b2", 4)], **k), "stone", NEAR, "zt", "er < 0.24 * ai || trio"), eyes(lambda at, m, lv, **k: prism(0.055, circle("er - 0.4 * b2", 16), at, m, lv, holes=[foils(6, "er - 0.95 * b2", 4)], **k), "stone", NEAR, "zt", "!(er < 0.24 * ai || trio)"),
-     eyes(lambda at, m, lv, **k: prism("d2", circle("er", 10), at, m, lv, holes=[circle("er - 1.1 * b2", 10)], **k), "stone", [1, 1], "zt", "1"), eyes(lambda at, m, lv, **k: prism("d2", circle("er", 6), at, m, lv, holes=[circle("er - 1.1 * b2", 6)], **k), "stone", FAR, "zt", "i == 0"),
-     eyes(lambda at, m, lv, **k: prism(0.008, circle("er - 0.6 * b2", 12), [at[0], at[1], "zt + 0.007"], m, lv, **k), "stain_ruby", NEAR, "zt", "glazing == 1"), eyes(lambda at, m, lv, **k: spike("er * 0.62", 0.012, at[0], at[1], "zt + 0.011", 45, m, lv, **k), "stain_amber", NEAR, "zt", "glazing == 1"),
-     box("2 * ai + 0.02", "b2", "d2 * 0.95", [0, "0.1 + (spring - 0.1) * (i + 1) / (bars + 1)", "zt"], "stone", ALL, count="bars", hide="left right"),
-     # glass: one clear sheet and its leads; or panes of colour, light by light, with the colour of night over them
-     A.fill("-0.6 * fr", 0.006, "spring", "zt", "glass", MID, "spring - 0.08", 2, when="glazing == 0"), A.fill("-0.6 * fr", 0.006, "spring", "zt", "stain_blue", MID, "0", 2, when="glazing == 1"), A.fill("-0.6 * fr", 0.006, "spring", "zt", "glass", FAR, "spring - 0.08", 6, when="glazing == 0"), A.fill("-0.6 * fr", 0.006, "spring", "zt", "stain_blue", FAR, "spring - 0.08", 6, when="glazing == 1"),
-     box("(lw_ - 0.02) / 2 - 0.004", "ph - 0.008", 0.005, ["-ai + 2 * ai * (q + 0.5) / nl + ((i % 2) - 0.5) * (lw_ - 0.02) / 2", "0.1 + ph * floor((i % (2 * np)) / 2) + 0.004", "zt"], COLOURS, MID, let=dict(q="floor(i / (2 * np))"), count="glazing == 1 ? nl * np * 2 : 0", pick="(floor((i % (2 * np)) / 2) + q) % 2 == 0 ? 0 : (i % 2 == 0) == (floor((i % (2 * np)) / 4) % 2 == 0) ? 1 : 4", hide="left right top bottom"),
-     box("min(lw_, ph) * 0.5", "min(lw_, ph) * 0.5", 0.008, ["-ai + 2 * ai * (floor(i / np) + 0.5) / nl", "0.1 + ph * (i % np + 0.5) - min(lw_, ph) * 0.25", "zt + 0.004"], ["stain_amber", "stain_pearl"], NEAR, count="glazing == 1 ? nl * np : 0", turn=[0, 0, 45], pick="i % np + floor(i / np) + 1", hide="left right top bottom"),
-     box("2 * ai", 0.01, 0.014, [0, "0.1 + ph * i - 0.005", "zt"], "lead_came", NEAR, count="np + 1", hide="left right"), box(0.01, "spring - 0.1", 0.014, ["-ai + 2 * ai * (floor(i / nc) + 0.5) / nl + (nc == 1 ? 0 : (i % nc - (nc - 1) / 2) * lw_ / (nc + 1))", 0.1, "zt"], "lead_came", NEAR, count="nl * nc", hide="top bottom")],
-    {**A.let, "nl": "lights == 3 ? 6 : lights + 2", "spring": "max(h - ar, 0.5)", "fr": "clamp(w * 0.05, 0.07, 0.2)", "zt": "min(0, max(wall / 2 - 0.16, 0.02 - wall / 2))", "ai": "aa - fr", "cx": "aq - aa", "ri_": "aq - fr", "ri": "sqrt(ri_ * ri_ - cx * cx)", "b1": "clamp(w * 0.055, 0.07, 0.2)", "b2": "clamp(ai / nl * 0.17, 0.045, 0.13)", "d1": "0.2", "d2": "0.15",
-     **S.let, **T.let, **G.let, "q0": "(ri_ * ri_ - cx * cx) / (3 * ri_)", "y0": "sqrt(ri_ * q0 + q0 * q0)", "e3": "ai / 3", "q1": "min(e3 * 0.98, (ri_ * ri_ - pow(e3 + cx, 2)) * 3 / (8 * ri_))", "y1": "sqrt(pow(ri_ / 3 + q1, 2) - ri_ * ri_ / 9)", "al": "(ri_ * ri_ - cx * cx - q1 * q1 + y1 * y1 + e3 * e3) / (2 * (ri_ + q1))", "be": "y1 / (ri_ + q1)", "b_": "2 * be * (al - ri_)", "a_": "1 - be * be", "c_": "2 * ri_ * al - (ri_ * ri_ - cx * cx) - al * al", "y2": "(-b_ + sqrt(b_ * b_ - 4 * a_ * c_)) / (2 * a_)", "q2": "max(0.06, al - be * y2)",
-     "lw_": "2 * ai / nl - b2", "np": "clamp(round((spring - 0.1) / max(0.3, lw_ * 0.8)), 2, 14)", "ph": "(spring - 0.1) / np", "nc": "glazing == 1 ? 1 : max(1, round(lw_ / 0.16) - 1)"},
-    cut=dict(w="w", h="spring + ar"), over="0.4 + wall / 2", loose=True, facts=[fact("lights", "Vãos", "Lights", "nl"), area("2 * ai * spring + ai * ri * 1.3")])
-
 # ------------------------------------------------------------------ glass in lead, coloured
 def lit(picture, x, y, z, w_, h_, n, turn=None, let=None, when=None, lv=ALL, **k):
     """A light filled with a drawn picture of leaded glass (tools/make_openings_textures.py), w_ by h_, from the middle of its foot."""
@@ -94,6 +46,96 @@ def cusped(k, x, y, r, w_, n, let=None, when=None, turn=None, start=90.0, per=10
 
 
 HALF = lambda r: [[f"{r} * {num(math.cos(math.radians(q)))}", f"{r} * {num(math.sin(math.radians(q)))}"] for q in (-35, 35, 90, 145, 215)]  # the round of a roll that lies on a plate
+
+# ------------------------------------------------------------------ tracery. All of it is circles that touch: the lights are the great arch made smaller, and what stands on them touches them and it
+A = Head("a", "w", ("pointed",), form="0", limits=dict(pointed=(1.02, 1.6, 2.5)))
+S = Head("s", "2 * ai / nl", ("pointed",), form="0", rise="figure == 1 ? sqrt(max(0.0001, ri_ * ri_ - pow(ri_ - ai / nl, 2))) : figure == 3 ? hr_ : ri / nl", n=12, limits=dict(pointed=(1.0, 1.7, 9)))
+T = Head("t", "2 * ai / nl - 0.9 * b2", ("trefoil",), form="0", rise="0.88 * (sr - b2 * 0.5)", n=20, limits=dict(trefoil=(0.3, 1, 9)))
+G = Head("m", "ai", ("pointed",), form="0", rise="ri / 2", n=12, limits=dict(pointed=(1.0, 1.7, 9)))
+bar_ = lambda b, d: [[f"{b} * {num(x)}", f"{d} * {num(y)}"] for x, y in ((0.5, -0.1), (0.5, 0.06), (0.34, 0.16), (0.24, 0.38), (0.1, 0.5), (-0.1, 0.5), (-0.24, 0.38), (-0.34, 0.16), (-0.5, 0.06), (-0.5, -0.1), (-0.22, -0.46), (0.22, -0.46))]  # a bar of tracery: a roll between two hollows to the outside, a chamfer to the room, the groove of the glass between
+few_ = lambda b, d: [[f"{b} * 0.5", f"-{d} * 0.1"], [f"{b} * 0.2", f"{d} * 0.46"], [f"-{b} * 0.2", f"{d} * 0.46"], [f"-{b} * 0.5", f"-{d} * 0.1"], [0, f"-{d} * 0.46"]]
+rings = "nl == 2 ? 1 : nl == 3 ? 3 : nl == 4 ? 3 : 7"
+place = dict(grp="nl == 3 ? 0 : nl == 4 ? (i == 1 ? -1 : i == 2 ? 1 : 0) : nl == 6 ? (i == 0 ? 0 : i < 4 ? -1 : 1) : 0", kk="nl == 3 ? i : nl == 6 ? (i - 1) % 3 : 0", f="grp == 0 && (nl != 6 || i == 0) || nl == 3 ? 1 : 0.5",
+             trio="nl == 3 || nl == 6 && i > 0 ? 1 : 0", ex="grp * ai / 2 + (trio ? (kk == 0 ? -1 : kk == 1 ? 1 : 0) * ai / 3 * f : 0)", ey="(trio ? (kk < 2 ? y1 : y2) : y0) * f", er="(trio ? (kk < 2 ? q1 : q2) : q0) * f")
+ec = dict(n=f"figure == 0 ? {rings} : 0", let=place)
+of_light = "(lf_ - rg_) * (b1 - b2) / 4"  # a light between a stout bar and a slender one is not quite in the middle of its bay
+sides_ = lambda k: dict(li=k, lf_="figure == 0 && (li == 0 || nl % 2 == 0 && li == nl / 2) ? 1 : 0", rg_="figure == 0 && (li == nl - 1 || nl % 2 == 0 && li + 1 == nl / 2) ? 1 : 0")
+big_ = "!(er < 0.24 * ai || trio)"
+xl_ = lambda k: f"(-ai + 2 * ai * (({k}) + 0.5) / nl)"
+crossing = lambda sec, lv, n: part("tube", "stone", lv, [0, "spring", "zt"], points=sec, path=[[f"side_ * (xm - ri_ + ri_ * cos({num(k / n)} * fi))", f"-0.002 + ri_ * sin({num(k / n)} * fi)", 0] for k in range(n + 1)], let=dict(side_=side, m_="floor(i / 2) + 1", xm="-ai + 2 * ai * m_ / nl", s_="ai - xm", fi="atan2(sqrt(max(0.0001, 1 - pow((cx + s_ / 2) / ri_, 2))), (cx + s_ / 2) / ri_)"), count="figure == 1 ? 2 * (nl - 1) : 0")
+# flowing: every bar goes on as a wave to its neighbours, so that the head fills with cells pointed above and below
+net = dict(rw="floor(i / (2 * nl + 2))", q_="i % (2 * nl + 2)", s_="q_ % 2 == 0 ? 1 : -1", x0_="-ai + 2 * ai * (floor(q_ / 2) + (rw % 2) * 0.5) / nl", yb_="hr_ * rw")
+wave = lambda sec, lv, n: part("tube", "stone", lv, ["x0_", "spring + yb_", "zt"], points=sec, path=[[f"s_ * ai / nl * {num((1 - math.cos(math.pi * k / n)) / 2)}", f"hr_ * {num(k / n)} - 0.001", 0] for k in range(n + 1)], let=net, count="figure == 3 ? (2 * nl + 2) * rw_ : 0", when="abs(x0_ + s_ * ai / nl / 2) < " + A.reach("yb_ + hr_ * 0.35", 2) + " + 0.02")
+cell_ = dict(rw="floor(i / nl)", q_="i % nl", xo="-ai + 2 * ai * (q_ + (rw % 2) * 0.5 + 0.0) / nl + (rw % 2) * 0", yc_="hr_ * (rw + 1)")
+within = "abs(xo) + ai / nl * 0.62 < " + A.reach("yc_ + 0.2 * hr_", 2)
+def smooth(p, k=5):
+    """A curve through these points (corners where a point is given twice)."""
+    out = []
+    for a in range(len(p) - 1):
+        if p[a] == p[a + 1]:
+            continue
+        b0, b1, b2, b3 = p[a - 1] if a else p[a], p[a], p[a + 1], p[a + 2] if a + 2 < len(p) else p[a + 1]
+        for j in range(k):
+            u = j / k
+            out.append(tuple(0.5 * (2 * b1[c] + (b2[c] - b0[c]) * u + (2 * b0[c] - 5 * b1[c] + 4 * b2[c] - b3[c]) * u * u + (3 * b1[c] - b0[c] - 3 * b2[c] + b3[c]) * u ** 3) for c in (0, 1)))
+    return out + [p[-1]]
+
+
+# a cell between two waves, in shares of half its width and half its height: its outline, and the opening with a cusp at each side above and below
+up_side = smooth([(0.8, 0.0), (0.74, 0.17), (0.56, 0.31), (0.3, 0.33), (0.3, 0.33), (0.4, 0.43), (0.33, 0.58), (0.14, 0.74), (0.0, 0.86)])
+around = lambda half: half + [(-x, y) for x, y in half[-2::-1]] if half[-1][0] == 0 else half
+scaled = lambda p: [[f"ai / nl * {num(x)}", f"hr_ * {num(y)}"] for x, y in p]
+
+
+def hole_line(halves):
+    top = around(up_side)
+    return scaled(top if halves == 1 else top[:-1] + [(-x, -y) for x, y in top[:-1]])
+
+
+def wave_line(halves):
+    top = around([((1 + math.cos(math.pi * k / 10)) / 2, k / 10) for k in range(11)])
+    return scaled(top if halves == 1 else top[:-1] + [(-x, -y) for x, y in top[:-1]])
+
+
+tracery = recipe("window_tracery", "Traceried window", M + "lights of 40 to 80 cm between mullions of 12 to 25 cm by 20 to 40 cm, windows of 1 to 6 m by 2.50 to 12 m, glass in lead in pieces of 3 to 12 cm tied to bars every 40 to 60 cm",
+    ["w + 0.5", "spring + ar + 0.35", "wall + 0.3"],
+    [W(2.6, 0.9, 6), H(4.6, 1.8, 12), SILL(1.0, 5), WALL(0.45), choice("figure", "Rendilhado", "Tracery", "circles", ("circles", "Círculos lobados", "Foiled circles"), ("crossed", "Arcos cruzados", "Crossing arches"), ("panels", "Montantes até o arco", "Mullions up to the arch"), ("flowing", "Ondas", "Flowing")), choice("lights", "Vãos entre montantes", "Lights", "four", ("two", "2", "2"), ("three", "3", "3"), ("four", "4", "4"), ("six", "6", "6")), A.height(0.5), count("bars", "Travessas", "Transoms", 0, 0, 4),
+     choice("glazing", "Vidros", "Glazing", "colour", ("clear", "Losangos claros", "Clear lozenges"), ("colour", "Vitral", "Stained glass")), switch("hood", "Moldura e pingadeira por fora", "Label and dripstone outside", True), STONE("limestone"), GLASS("glass_tint", "glazing == 0"), FACE(), INNER()],
+    [A.wall("w", "ar", "wall", "spring", "face", NEAR, inside="inner"), A.wall("w", "ar", "wall", "spring", "face", [1, 1], every=2), A.wall("w", "ar", "wall", "spring", "face", FAR, every=4), stool("w"), box("w + 0.36", 0.07, 0.1, [0, -0.045, "wall / 2 + 0.045"], "stone", MID, round=0.012),
+     # the frame: rolls and hollows from the wall's face to the glass, a plain splay to the room
+     A.sweep([["0.5 * fr", "-0.12"], ["0.5 * fr", "fz"], ["0.36 * fr", "fz"], ["0.2 * fr", "fz - 0.02"], ["0.12 * fr", "0.78 * fz"], ["0.2 * fr", "0.62 * fz"], ["0.05 * fr", "0.5 * fz + 0.012"], ["-0.1 * fr", "0.5 * fz + 0.012"], ["-0.22 * fr", "0.36 * fz + 0.012"], ["-0.12 * fr", "0.22 * fz + 0.03"], ["-0.3 * fr", 0.075], ["-0.42 * fr", 0.06], ["-0.5 * fr", 0.03], ["-0.5 * fr", -0.05], ["-0.2 * fr", -0.12]], "spring", "stone", NEAR, "-0.5 * fr", "spring - 0.05", let=dict(fz="wall / 2 - zt - 0.004"), z="zt"), A.band("-fr", 0, "0.2", "spring", "zt", "stone", [1, 1], "spring - 0.05", 2), A.band("-fr", 0.14, "0.2", "spring", "wall / 2 - 0.09", "stone", FAR, "spring", 4),
+     A.band(-0.008, 0.002, "wall / 2 + zt", "spring", "(zt - wall / 2) / 2", "stone", NEAR, "spring", 1), A.band(0, 0.1, 0.02, "spring", "-wall / 2 - 0.008", "stone", MID, "spring", 2),
+     when_("hood", [A.band(-0.004, 0.15, 0.03, "spring", "wall / 2 + 0.012", "stone", MID, "spring - 0.03", 1), A.sweep([[-0.035, -0.02], [0.05, -0.02], [0.056, 0.03], [0.03, 0.075], [0.0, 0.088], [-0.02, 0.07], [-0.028, 0.03]], "spring", "stone", NEAR, 0.16, 0.06, z="wall / 2 + 0.012"), prism(0.1, foils(4, 0.085, 6), [f"{side} * (aa + 0.17)", "spring - 0.09", "wall / 2 + 0.05"], "stone", NEAR, count=2, round=0.02)]),
+     A.sweep(bar_("b1", "d1"), "spring", "stone", NEAR, "-fr", "spring - 0.06", z="zt"),
+     # upright bars, the heads of the lights with their cusps, the arches of the second order
+     *[part("tube", "stone", lv, ["-ai + 2 * ai * (i + 1) / nl", 0, "zt"], points=sec("bb", "dd"), path=[[0, 0.06, 0], [0, "spring + up", 0]], let=dict(first="nl % 2 == 0 && i + 1 == nl / 2 || figure > 0 ? 1 : 0", bb="first ? b1 : b2", dd="first ? d1 : d2", x_="abs(-ai + 2 * ai * (i + 1) / nl)", up="figure == 2 ? sqrt(max(0, ri_ * ri_ - pow(x_ + cx, 2))) + 0.02 : 0"), count="nl - 1") for lv, sec in ((NEAR, bar_), ([1, 1], few_))], box("b2 * 0.7", "spring - 0.05", "d2", ["-ai + 2 * ai * (i + 1) / nl", 0.05, "zt"], "stone", FAR, count="nl - 1", hide="top bottom left right"),
+     S.sweep(bar_("b2", "d2"), "spring", "stone", NEAR, x=xl_("i"), z="zt", count="figure == 1 || figure == 3 ? 0 : nl"), S.sweep(few_("b2", "d2"), "spring", "stone", [1, 1], every=3, x=xl_("i"), z="zt", count="figure == 1 || figure == 3 ? 0 : nl"),
+     when_("figure != 3", [prism(0.06, S.line(0) + T.line("b2 * 0.06", 0, 1)[::-1], [xl_("i"), "spring", "zt - 0.008"], "stone", NEAR, count="nl"), prism(0.07, S.line(0, 0, 3) + T.line(0, 0, 5)[::-1], [xl_("i"), "spring", "zt"], "stone", [1, 1], count="nl"), T.sweep([["b2 * 0.17", -0.004], ["b2 * 0.12", "b2 * 0.24"], [0, "b2 * 0.34"], ["-b2 * 0.12", "b2 * 0.24"], ["-b2 * 0.17", -0.004]], "spring", "stone", NEAR, "b2 * 0.12", "0.004", x=xl_("i"), z="zt + 0.022", count="nl")]),
+     G.sweep(bar_("b1", "d1"), "spring", "stone", NEAR, x="(i == 0 ? -1 : 1) * ai / 2", z="zt", count="figure == 0 && nl >= 4 ? 2 : 0"), G.sweep(few_("b1", "d1"), "spring", "stone", [1, 1], every=3, x="(i == 0 ? -1 : 1) * ai / 2", z="zt", count="figure == 0 && nl >= 4 ? 2 : 0"),
+     crossing(bar_("b1", "d1"), NEAR, 12), crossing(few_("b1", "d1"), [1, 1], 4), wave(bar_("b2 * 1.15", "d1"), NEAR, 10), wave(few_("b2 * 1.15", "d1"), [1, 1], 4),
+     prism(0.06, wave_line(1) + hole_line(1)[::-1], [xl_("i"), "spring", "zt - 0.008"], "stone", NEAR, count="figure == 3 ? nl : 0"), part("tube", "stone", NEAR, [xl_("i"), "spring", "zt + 0.022"], points=HALF("b2 * 0.15"), path=[[*q, 0] for q in hole_line(1)], count="figure == 3 ? nl : 0"),
+     when_("figure == 3 && " + within, [prism(0.06, wave_line(2), ["xo", "spring + yc_", "zt - 0.008"], "stone", NEAR, holes=[hole_line(2)], let=cell_, count="nl * rw_"), part("tube", "stone", NEAR, ["xo", "spring + yc_", "zt + 0.022"], points=HALF("b2 * 0.15"), path=[[*q, 0] for q in hole_line(2) + hole_line(2)[:1]], let=cell_, count="nl * rw_")]),
+     # mullions up to the arch: a thinner one over every light, and cross bars where they start
+     when_("figure == 2", [box("b2 * 0.6", "hi_ - sr + 0.02", 0.1, ["x_", "spring + sr - 0.01", "zt"], "stone", MID, let=dict(x_=xl_("i"), hi_="sqrt(max(0, ri_ * ri_ - pow(abs(x_) + cx, 2)))"), count="nl", hide="top bottom", when="hi_ > sr + 0.06", round=0.012), box("2 * min(ai, sqrt(max(0.01, ri_ * ri_ - yb * yb)) - cx) + 0.03", "b2 * 0.7", 0.104, [0, "spring + yb", "zt"], "stone", MID, let=dict(yb="sr + (ri - sr) * 0.3 * (i + 1)"), count=2, hide="left right", round=0.012),
+         prism(0.05, [["pw_ / 2", 0], ["pw_ / 2", "pw_ * 0.56"], ["-pw_ / 2", "pw_ * 0.56"], ["-pw_ / 2", 0]] + [[f"pw_ * 0.46 * {num(x)}", f"pw_ * 0.5 * {num(y)}"] for x, y in lobes(3, 90, 1.15, 8, 0, 180)][::-1], ["x_", "spring + yb - pw_ * 0.55", "zt - 0.004"], "stone", NEAR, let=dict(rw="floor(i / (2 * nl))", pw_="ai / nl", x_="-ai + ai / nl * (i % (2 * nl) + 0.5)", yb="sr + (ri - sr) * 0.3 * (rw + 1)"), count="4 * nl", when="abs(x_) + pw_ * 0.4 < " + A.reach("yb", 2) + " - fr", joined=True)]),
+     # circles: a round moulding, and in it four or six foils
+     [{**p, "when": c} if c else p for c, k in ((None, 0), (f"!({big_})", 4), (big_, 6)) for p in (roll_ring("ex", "spring + ey", "er - 0.18 * b2", "0.42 * b2", "0.5 * d1", ec["n"], place) if k == 0 else cusped(k, "ex", "spring + ey", "er - 0.6 * b2", "0.17 * b2", ec["n"], place, per=11 if k == 4 else 9, size=1.14))],
+     prism("d2", circle("er", 6), ["ex", "spring + ey", "zt"], "stone", FAR, holes=[circle("er - 1.1 * b2", 6)], let=place, count=ec["n"]),
+     part("tube", "stone", NEAR, [0, "0.1 + (spring - 0.1) * (i + 1) / (bars + 1)", "zt"], points=[["-d2 * 0.1", "-0.5 * b2"], ["0.1 * d2", "-0.5 * b2"], ["0.46 * d2", "-0.2 * b2"], ["0.46 * d2", "0.2 * b2"], ["0.1 * d2", "0.5 * b2"], ["-d2 * 0.1", "0.5 * b2"], ["-0.46 * d2", 0]], path=[["-ai - 0.01", 0, 0], ["ai + 0.01", 0, 0]], count="bars"), box("2 * ai + 0.02", "b2", "d2 * 0.9", [0, "0.1 + (spring - 0.1) * (i + 1) / (bars + 1) - b2 / 2", "zt"], "stone", FROM_MID, count="bars", hide="left right"),
+     # clear glass: lozenges from edge to edge, their leads carried by bars of iron; the stone's groove hides where they end
+     when_("glazing == 0", [box("2 * ai + 0.02", "spring + ri", 0.005, [0, 0.05, "zg"], "glass", FAR, hide="left right top bottom"), A.fill("-0.6 * fr", 0.005, "spring", "zg", "glass", MID, "spring - 0.08", 1),
+         box("ll", 0.007, 0.011, ["f_ * (mx_ - ai)", "0.05 + 1.5 * mx_ + c0 - 0.0035", "zg"], "lead_came", NEAR, let=dict(f_="i % 2 == 0 ? 1 : -1", gh="spring + ri - 0.04", c0="-3 * ai + (floor(i / 2) + 0.5) * (gh + 3 * ai) / nlz", xa_="max(0, -c0 / 1.5)", xb_="min(2 * ai, (gh - c0) / 1.5)", mx_="(xa_ + xb_) / 2", ll="(xb_ - xa_) * 1.80278"), count="2 * nlz", when="xb_ - xa_ > 0.02", turn=[0, 0, "f_ * 56.3099"], hide="left right"),
+         box("2 * ai", 0.013, 0.018, [0, "0.1 + (spring - 0.1) * (i + 1) / (nsb + 1)", "zg - 0.012"], "iron_black", MID, count="nsb", hide="left right"), box("2 * ai", "spring + ri * 0.7", 0.002, [0, 0.05, "zg + 0.004"], "veil_black", FROM_MID, hide="left right top bottom")]),
+     # stained glass: panels one on another in every light, medallions in the circles, a ground of small panes behind the rest
+     when_("glazing == 1", [*[lit(f"panel_{c}", f"{xl_('li')} + {of_light}", "0.06 + ph * (i % np)", "zg", "lw_ + 0.02", "ph", "nl * np", let=sides_("floor(i / np)"), when=f"(i % np + floor(i / np)) % 2 == {j}") for j, c in enumerate("ab")], *[lit(c, f"{xl_('li')} + {of_light}", "spring", z, "lw_ + 0.03", h_, "nl", let=sides_("i"), when=w) for c, h_, w in (("head", "sr", "figure != 1"), ("lancet", "sr", "figure == 1")) for z in ("zg", "zg - 0.024")], box("2 * ai", 0.013, 0.02, [0, "0.06 + ph * (i + 1) - 0.0065", "zg + 0.004"], "iron_black", MID, count="np - 1", hide="left right"),
+         medal("red", "ex", "spring + ey", "zg + 0.003", "er - 0.35 * b2", ec["n"], place), medal("red", "ex", "spring + ey", "zg - 0.024", "er - 0.35 * b2", ec["n"], place), A.fill("-0.6 * fr", 0.006, "spring", "zg - 0.012", "pane_blue", ALL, "0", 2), prism(0.006, circle("er + 0.5 * b2 + 0.035", 28), ["ex", "spring + ey", "zg - 0.008"], "pane_beads_s", NEAR, holes=[circle("er - 0.2 * b2", 24)], let=place, count=ec["n"]),
+         when_("figure == 3", [medal("blue", "xo", "spring + yc_", "zg", "ai / nl * 0.86", "nl * rw_", cell_, within), medal("blue", "xo", "spring + yc_", "zg - 0.024", "ai / nl * 0.86", "nl * rw_", cell_, within)])])],
+    {**A.let, "nl": "lights == 3 ? 6 : lights + 2", "spring": "max(h - ar, 0.5)", "fr": "clamp(w * 0.055, 0.08, 0.24)", "zt": "min(0, max(wall / 2 - 0.2, 0.02 - wall / 2))", "zg": "zt - 0.012", "ai": "aa - fr", "cx": "aq - aa", "ri_": "aq - fr", "ri": "sqrt(ri_ * ri_ - cx * cx)", "b1": "clamp(w * 0.05, 0.07, 0.2)", "b2": "clamp(ai / nl * 0.2, 0.045, 0.14)", "d1": "0.2", "d2": "0.15",
+     "hr_": "ai / nl * 1.5", "rw_": "clamp(ceil(ri / hr_), 1, 12)", **S.let, **T.let, **G.let, "q0": "(ri_ * ri_ - cx * cx) / (3 * ri_)", "y0": "sqrt(ri_ * q0 + q0 * q0)", "e3": "ai / 3", "q1": "min(e3 * 0.98, (ri_ * ri_ - pow(e3 + cx, 2)) * 3 / (8 * ri_))", "y1": "sqrt(pow(ri_ / 3 + q1, 2) - ri_ * ri_ / 9)", "al": "(ri_ * ri_ - cx * cx - q1 * q1 + y1 * y1 + e3 * e3) / (2 * (ri_ + q1))", "be": "y1 / (ri_ + q1)", "b_": "2 * be * (al - ri_)", "a_": "1 - be * be", "c_": "2 * ri_ * al - (ri_ * ri_ - cx * cx) - al * al", "y2": "(-b_ + sqrt(b_ * b_ - 4 * a_ * c_)) / (2 * a_)", "q2": "max(0.06, al - be * y2)",
+     "lw_": "2 * ai / nl - (figure == 0 ? (b1 + b2) / 2 : b1)", "np": "clamp(round((spring - 0.06) / (lw_ * 1.25)), 1, 24)", "ph": "(spring - 0.06) / np", "nlz": "min(250, round((spring + ri + 3 * ai) / 0.24))", "nsb": "max(1, round((spring - 0.1) / 0.45) - 1)"},
+    cut=dict(w="w", h="spring + ar"), over="0.4 + wall / 2", loose=True, facts=[fact("lights", "Vãos", "Lights", "nl"), area("2 * ai * spring + ai * ri * 1.3")])
+
+# ------------------------------------------------------------------ the rose, from the photographs: wheels within wheels, or petals and medallions in a plate of stone
 ring9 = dict(g="floor(i / 3)", h_="i % 3", a1="90 + 120 * g", a2="90 + 120 * h_", x_="0.536 * rm * cos(a1) + 0.2487 * rm * cos(a2)", y_="cy + 0.536 * rm * sin(a1) + 0.2487 * rm * sin(a2)")
 at3 = lambda d, a: (f"{d} * rm * cos({a})", f"cy + {d} * rm * sin({a})")
 wheels = [roll_ring(*at3(0.536, "90 + 120 * i"), "0.45 * rm", "0.036 * rm", "0.075 * rm", 3), roll_ring("x_", "y_", "0.198 * rm", "0.024 * rm", "0.05 * rm", 9, ring9), roll_ring(*at3(0.776, "30 + 120 * i"), "0.198 * rm", "0.024 * rm", "0.05 * rm", 3),

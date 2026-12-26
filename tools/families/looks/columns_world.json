@@ -1,0 +1,20 @@
+{
+ "column_figure": {
+  "shot": {
+   "azimuth": 14,
+   "raise": 4
+  }
+ },
+ "column_persian": {
+  "shot": {
+   "azimuth": 20,
+   "raise": 4
+  }
+ },
+ "column_moorish": {
+  "shot": {
+   "azimuth": 18,
+   "raise": -3
+  }
+ }
+}

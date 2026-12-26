@@ -126,7 +126,7 @@ pier_ = [
     prism(f"2 * {half_d(0.5)}", [[f"0 - {WB}", 0], [WB, 0], [WT, "hq"], [f"0 - {WT}", "hq"]], [0, 0, ZP], "pier", FAR),
     *[angle_bar(a, b) for a in (1, -1) for b in (1, -1)], belt_(0.0, 0.3, 0.09, ALL), belt_(0.02, 0.28, 0.05), *[belt_(u, 0.1, 0.06) for u in (0.36, 0.66)],
     # three framed panels on the front: a door below, a plate, a screen of fine wire above; the maker's plate and a gauge
-    *[q for u0, u1, sh in ((0.07, 0.32, 0.6), (0.4, 0.62, 0.64)) for q in (on_face(u0, u1, sh, 0.022, 0.03, "pier", MID), on_face(u0 + 0.012, u1 - 0.012, sh - 0.07, 0.04, 0.012, "pier", NEAR, r=0.05))], on_face(0.74, 0.93, 0.64, 0.03, 0.04, "pier", MID, 0.05), on_face(0.755, 0.915, 0.58, 0.022, 0.008, "graphite", MID), *[box(f"{half_w(0.84)} * 1.1", 0.004, 0.006, [0, y_(R4(0.765 + 0.0165 * q)), f"{ZP} + {half_d(R4(0.765 + 0.0165 * q))} + 0.028"], "steel", NEAR, hide="left right back") for q in range(9)], on_face(0.69, 0.715, 0.24, 0.024, 0.02, "brass", NEAR, r=0.01), box(0.03, 0.1, 0.03, [f"{half_w(0.2)} * 0.45", y_(0.2), f"{ZP} + {half_d(0.2)} + 0.06"], "brass", NEAR),
+    *[q for u0, u1, sh in ((0.07, 0.32, 0.6), (0.4, 0.62, 0.64)) for q in (on_face(u0, u1, sh, 0.022, 0.03, "pier", MID), on_face(u0 + 0.012, u1 - 0.012, sh - 0.07, 0.04, 0.012, "pier", NEAR, r=0.05))], on_face(0.74, 0.93, 0.64, 0.03, 0.04, "pier", MID, 0.05), on_face(0.755, 0.915, 0.58, 0.022, 0.008, "graphite", MID), *[box(f"{half_w(0.84)} * 1.12", 0.035, 0.012, [0, y_(R4(0.775 + 0.033 * q)), f"{ZP} + {half_d(R4(0.775 + 0.033 * q))} + 0.03"], "steel", NEAR, hide="left right back") for q in range(4)], on_face(0.69, 0.715, 0.24, 0.024, 0.02, "brass", NEAR, r=0.01), box(0.03, 0.1, 0.03, [f"{half_w(0.2)} * 0.45", y_(0.2), f"{ZP} + {half_d(0.2)} + 0.06"], "brass", NEAR),
     *[box(0.024, 0.024, 0.012, [f"{half_w(u)} * {R4(-0.86 + 1.72 * q / 7)}", y_(u) + " - 0.012", f"{ZP} + {half_d(u)} + 0.02"], "pier", NEAR, hide="back") for u in (0.342, 0.4, 0.642, 0.7) for q in range(8)], *[box(0.02, 0.02, 0.012, [f"{half_w(R4(0.05 + 0.92 * q / 15))} * {s} - {s} * 0.085", y_(R4(0.05 + 0.92 * q / 15)), f"{ZP} + {half_d(R4(0.05 + 0.92 * q / 15))} + 0.022"], "pier", NEAR, hide="back") for s in (1, -1) for q in range(1, 16, 2)]]
 PX_, PF, PB = f"({WT} + 0.62)", f"({ZP} + {DT} + 0.6)", f"({ZP} - {DT})"  # the platform: how far to the sides, to the front, to the back
 plan_ = lambda g=0.0: [[f"0 - {PX_} - {g}", f"0 - {PB}"], [f"0 - {PX_} - {g}", f"0.32 - {PF} - {g} + 0.0"], [f"0.094 - {PX_} - {g}", f"0.094 - {PF} - {g}"], [f"0.32 - {PX_} - {g}", f"0 - {PF} - {g}"], [f"{PX_} - 0.32 + {g}", f"0 - {PF} - {g}"], [f"{PX_} - 0.094 + {g}", f"0.094 - {PF} - {g}"], [f"{PX_} + {g}", f"0.32 - {PF} - {g}"], [f"{PX_} + {g}", f"0 - {PB}"]]
@@ -159,27 +159,80 @@ DY = "hh - 0.04 * long"  # its middle, on the axis of the tube's swing
 belt = lambda r, half, sweep_, start, m, lv=MID, thick=0.05, x="0", **k: lathe(closed([r, f"0 - ({half})"], [r, half], [f"{r} - {thick}", half], [f"{r} - {thick}", f"0 - ({half})"]), [x, "dy_", 0], m, lv, sweep=sweep_, turn=[0, start, -90], **k)
 CAPT = [q / 10 for q in range(11)]
 arc_pt = lambda r, q, s: [f"{r} * cos(a0 + (90 - a0) * {R4(q)})", f"{s} * {r} * sin(a0 + (90 - a0) * {R4(q)})"]
-cap_ = lambda s, r, m, inside=False: lathe((lambda l: l[::-1] if (s < 0) != inside else l)([arc_pt(r, q, s) for q in CAPT]), [0, "dy_", 0], m, ALL, sweep=180, turn=[0, 90, -90], moves="dome")
-pole_pt = lambda r, th, a: [f"{r} * sin({a})", f"{r} * cos({a}) * {si(th)}", f"{r} * cos({a}) * {co(th)}"]  # th: from the front horizon over the top to the back one
-seam = lambda s, th, r, w, m, lv: part("tube", m, lv, [0, "dy_", 0], points=[[-w, -w], [w, -w], [w, w], [-w, w]], path=[pole_pt(r, th, f"{s} * (a0 + (89 - a0) * {R4(q / 8)})") for q in range(9)], moves="dome")
+def cap_(s, r, thick, m, q_=1):
+    """One half of the sphere's shell, `thick` metres of it, turned out of its outline about the axis that lies across the slit. It is closed all round: an open one would be given a flat lid at the horizon."""
+    out, back = [arc_pt(r, q, s) for q in CAPT], [arc_pt(f"({r} - {thick})", q, s) for q in CAPT[::-1]]
+    ring_ = out + back
+    return lathe((ring_ if s > 0 else ring_[::-1]) + [(ring_ if s > 0 else ring_[::-1])[0]], [0, "dy_", 0], m, ALL, sweep=180, turn=[0, 90, -90], moves="dome")
+HALF_S = "(sw / 2 - 0.02)"  # the arches of the slit stand here
+
+
+def meridians(r_, wide, deep, m, many, lv):
+    """`many` ribs on each half, each in an upright plane through the middle, told from the slit down to the ring: told from the ring its first stretch would stand upright and the section would not
+    look away from the middle. `deep`: how far it stands out of the sheet (or into the room)."""
+    a = f"(180 * (i % {many} + 0.5) / {many})"
+    let = dict(ma_=a, ms_="sin(ma_)", mc_="cos(ma_)", mk_=f"min(0.9999, {HALF_S} / ({r_} * ms_))", me_="atan2(sqrt(1 - mk_ * mk_), mk_)", sd_=f"i < {many} ? 1 : -1")
+    lo, hi = (0, deep) if deep > 0 else (deep, 0)
+    at = lambda q: f"(me_ * {R4(1 - q / 10)})"
+    return part("tube", m, lv, [0, "dy_", 0], points=[[-wide, lo], [wide, lo], [wide, hi], [-wide, hi]], path=[[f"sd_ * {r_} * cos({at(q)}) * ms_", f"{r_} * sin({at(q)})", f"{r_} * cos({at(q)}) * mc_"] for q in range(11)], let=let, count=2 * many, when="me_ > 20", moves="dome")
+
+
+def ring_at(s, e, r_, wide, deep, m, lv):
+    """A level ring on one half, at `e` degrees above the horizon, from one end of the slit round to the other."""
+    lo, hi = (0, deep) if deep > 0 else (deep, 0)
+    a = lambda q: f"(ra_ + (180 - 2 * ra_) * {R4(q / 18)})"
+    pts = [[lo, -wide], [hi, -wide], [hi, wide], [lo, wide]]
+    return part("tube", m, lv, [0, f"dy_ + {r_} * {si(e)}", 0], points=pts if s > 0 else [[-x, y] for x, y in pts][::-1], path=[[f"{s} * {r_} * {co(e)} * sin({a(q)})", 0, f"{r_} * {co(e)} * cos({a(q)})"] for q in range(19)], let=dict(rk_=f"min(0.9999, {HALF_S} / ({r_} * {co(e)}))", ra_="atan2(rk_, sqrt(1 - rk_ * rk_))"), moves="dome")
+
+
 WALL_T = 0.45
+AROUND = 96
+round_the = lambda outline, y, m, lv=MID, r="ro": part("tube", m, lv, [0, y, 0], points=outline, path=[[f"{r} * {si(360 * q / AROUND)}", 0, f"{r} * {co(360 * q / AROUND)}"] for q in range(AROUND)] + [["0", 0, r]])  # an outline (outwards, up) carried round the whole drum
 bays_ = lambda parts, r, y="0": fan("nb_", r, "90 + (k + 1) * 360 / (nb_ + 1)", parts, y=y, zc="0", inward=False)
-observatory = on("dome", [
-    cap_(1, "rd", "skin"), cap_(-1, "rd", "skin"), cap_(1, "(rd - 0.12)", "inner_", True), cap_(-1, "(rd - 0.12)", "inner_", True), *[seam(s, th, "(rd + 0.005)", 0.016, "skin", MID if th % 30 == 0 else NEAR) for s in (1, -1) for th in range(15, 180, 15)], *[seam(s, th, "(rd - 0.15)", 0.04, "rib_", NEAR) for s in (1, -1) for th in range(15, 180, 15)],
-    *[{**lathe(closed([f"(rd - 0.12) * cos(a0 + (90 - a0) * {f})", f"{s} * (rd - 0.12) * sin(a0 + (90 - a0) * {f}) - 0.04"], [f"(rd - 0.12) * cos(a0 + (90 - a0) * {f})", f"{s} * (rd - 0.12) * sin(a0 + (90 - a0) * {f}) + 0.04"], [f"(rd - 0.12) * cos(a0 + (90 - a0) * {f}) - 0.1", f"{s} * (rd - 0.12) * sin(a0 + (90 - a0) * {f}) + 0.04"], [f"(rd - 0.12) * cos(a0 + (90 - a0) * {f}) - 0.1", f"{s} * (rd - 0.12) * sin(a0 + (90 - a0) * {f}) - 0.04"]), [0, "dy_", 0], "rib_", NEAR, sweep=180, turn=[0, 90, -90]), "moves": "dome"} for s in (1, -1) for f in (0.02, 0.2, 0.4, 0.6, 0.78)],
+PANE = lambda g: [[f"{g} - bw_ / 2", R4(g - 0.12)], [f"bw_ / 2 - {g}", R4(g - 0.12)], *[[f"(bw_ / 2 - {g}) * {co(180 * q / 16)}", f"ah + (bw_ / 2 - {g}) * {si(180 * q / 16)}"] for q in range(17)]]
+SLIT = -100.5  # where the slit looks as it comes, from the front towards the right: there the line of sight of the tube leaves the dome, at every size within 6 cm
+
+
+def aimed(parts):
+    """What turns with the dome, told with the slit to the front, turned so that the slit stands where the tube points."""
+    c, s, out = math.cos(rad_(SLIT)), math.sin(rad_(SLIT)), []
+    times_ = lambda q, k: R4(q * k) if not isinstance(q, str) else f"({q}) * {R4(k)}"
+    spin = lambda axis, a: (lambda k, n: [[k, -n, 0], [n, k, 0], [0, 0, 1]] if axis == 2 else [[k, 0, n], [0, 1, 0], [-n, 0, k]] if axis == 1 else [[1, 0, 0], [0, k, -n], [0, n, k]])(math.cos(rad_(a)), math.sin(rad_(a)))
+    by = lambda a, b: [[sum(a[i][k] * b[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
+    for p in flat_list(parts):
+        if p.get("moves") not in ("dome", "shutter"):
+            out.append(p)
+            continue
+        x, y, z = p["at"]
+        assert z == 0, "told about the middle"
+        a, b, g = p.get("turn", [0, 0, 0])
+        m = by(spin(1, SLIT), by(spin(2, g), by(spin(1, b), spin(0, a))))
+        assert abs(m[2][0]) < 0.9999
+        out.append({**p, "at": [times_(x, c), y, times_(x, -s)] if x != 0 else p["at"], "turn": [R4(math.degrees(math.atan2(m[2][1], m[2][2]))), R4(math.degrees(math.asin(-m[2][0]))), R4(math.degrees(math.atan2(m[1][0], m[0][0])))]})
+    return out
+
+
+observatory = on("dome", aimed([
+    cap_(1, "rd", 0.05, "skin"), cap_(-1, "rd", 0.05, "skin"), cap_(1, "(rd - 0.06)", 0.06, "inner_"), cap_(-1, "(rd - 0.06)", 0.06, "inner_"),
+    # seams outside and ribs inside: meridians that rise from the ring all round towards the top, rings that lie level; both end under the arches of the slit
+    meridians("rd", 0.02, 0.035, "skin", 16, NEAR), meridians("(rd - 0.12)", 0.045, -0.12, "rib_", 12, NEAR), [ring_at(s, e, "rd", 0.018, 0.03, "skin", NEAR) for s in (1, -1) for e in (17, 34, 51, 66)], [ring_at(s, e, "(rd - 0.12)", 0.04, -0.1, "rib_", NEAR) for s in (1, -1) for e in (12, 27, 42, 57, 70)],
+    # the beams of the slit, where all of these end; the band over the ring
+    *[belt("rc - 0.03", 0.08, 180, 90, "rib_", MID, 0.22, x=f"{s} * (sw / 2 + 0.03)", moves="dome") for s in (1, -1)], moves_("dome", [lathe([["rd - 0.13", "dy_ + 0.05"], ["rd - 0.2", "dy_ + 0.02"], ["rd - 0.2", "dy_ - 0.02"], ["rd - 0.13", "dy_ - 0.05"], ["rd - 0.13", "dy_ - 0.43"]], [0, 0, 0], "rib_", MID)]),
     # beside the slit two curved rails; the closed back of it; the shutter, drawn back over the top
-    *[belt("rc + 0.3", 0.07, 190, 85, "skin", MID, 0.42, x=f"{s} * (sw / 2 + 0.05)", moves="dome") for s in (1, -1)], belt("rc + 0.06", "sw / 2 + 0.02", 88, 88, "skin", ALL, 0.1, moves="dome"), belt("rc + 0.42", "sw / 2 + 0.16", 104, 82, "skin", MID, 0.05, moves="shutter"), *[belt("rc + 0.44", 0.05, 104, 82, "skin", NEAR, 0.16, x=f"{s} * (sw / 2 + 0.15)", moves="shutter") for s in (1, -1)], *[belt("rc + 0.445", 0.02, 104, 82, "skin", NEAR, 0.03, x=f"{s} * sw / 6", moves="shutter") for s in (1, -1)],
+    *[belt("rc + 0.3", 0.07, 190, 85, "skin", MID, 0.42, x=f"{s} * (sw / 2 + 0.05)", moves="dome") for s in (1, -1)], belt("rc + 0.06", "sw / 2 + 0.02", 88, 88, "skin", ALL, 0.1, moves="dome"), belt("rc - 0.045", "sw / 2 + 0.02", 92, 86, "inner_", MID, 0.03, moves="dome"), belt("rc + 0.42", "sw / 2 + 0.16", 104, 82, "skin", MID, 0.05, moves="shutter"), belt("rc + 0.365", "sw / 2 + 0.1", 102, 83, "inner_", MID, 0.02, moves="shutter"), *[belt("rc + 0.44", 0.05, 104, 82, "skin", NEAR, 0.16, x=f"{s} * (sw / 2 + 0.15)", moves="shutter") for s in (1, -1)], *[belt("rc + 0.445", 0.02, 104, 82, "skin", NEAR, 0.03, x=f"{s} * sw / 6", moves="shutter") for s in (1, -1)],
     moves_("dome", [lathe(closed(["rd + 0.06", "dy_ - 0.436"], ["rd + 0.06", "dy_ - 0.06"], ["rd + 0.01", "dy_ + 0.02"], ["rd - 0.12", "dy_ + 0.02"], ["rd - 0.12", "dy_ - 0.436"]), [0, 0, 0], "skin", MID)]),
     # the drum: brick, a plinth, the arcade between two cornices, the gallery with its pierced parapet
     lathe(closed(["ro", 0], ["ro", "wh"], [f"ro - {WALL_T}", "wh"], [f"ro - {WALL_T}", 0]), [0, 0, 0], "wall_", ALL, sweep="360 - 2 * da", turn=[0, "da", 0]), prism(WALL_T, [["-0.85", 2.6], ["0.85", 2.6], ["0.85", "wh"], ["-0.85", "wh"]], [f"ro - {WALL_T / 2}", 0, 0], "wall_", ALL, turn=[0, 90, 0]),
     lathe([["ro + 0.1", 0], ["ro + 0.1", 0.7], ["ro + 0.04", 0.8], ["ro - 0.01", 0.8]], [0, 0, 0], "trim_", MID, sweep="360 - 2 * da", turn=[0, "da", 0]), lathe([["ro - 0.01", "ya - 0.22"], ["ro + 0.08", "ya - 0.2"], ["ro + 0.1", "ya - 0.1"], ["ro + 0.16", "ya - 0.06"], ["ro + 0.16", "ya"], ["ro - 0.01", "ya"]], [0, 0, 0], "trim_", MID, sweep="360 - 2 * da", turn=[0, "da", 0]),
-    lathe([["ro - 0.01", "wh - 0.36"], ["ro + 0.1", "wh - 0.34"], ["ro + 0.12", "wh - 0.24"], ["ro + 0.3", "wh - 0.14"], ["ro + 0.34", "wh - 0.12"], ["ro + 0.34", "wh"], ["rd - 0.2", "wh"]], [0, 0, 0], "trim_", ALL),
+    round_the([[-0.3, -0.36], [0.1, -0.34], [0.12, -0.24], [0.2, -0.21], [0.3, -0.14], [0.34, -0.12], [0.34, 0], [-0.3, 0]], "wh", "trim_", MID), lathe([["ro + 0.3", "wh - 0.2"], ["ro + 0.34", "wh"], ["rd - 0.2", "wh"]], [0, 0, 0], "trim_", ALL),
     bays_([prism(0.12, [["0 - bw_ / 2", 0], ["0 - bw_ / 2 + 0.16", 0], ["0 - bw_ / 2 + 0.16", "ah"], *[[f"(0.16 - bw_ / 2) * {co(180 * q / 24)}", f"ah + (bw_ / 2 - 0.16) * {si(180 * q / 24)}"] for q in range(1, 24)], ["bw_ / 2 - 0.16", "ah"], ["bw_ / 2 - 0.16", 0], ["bw_ / 2", 0], ["bw_ / 2", "wh - 0.36 - ya"], ["0 - bw_ / 2", "wh - 0.36 - ya"]], [0, 0, 0.055], "wall_", NEAR), prism(0.12, [["0 - bw_ / 2", 0], ["0 - bw_ / 2 + 0.16", 0], ["0 - bw_ / 2 + 0.16", "ah"], *[[f"(0.16 - bw_ / 2) * {co(180 * q / 6)}", f"ah + (bw_ / 2 - 0.16) * {si(180 * q / 6)}"] for q in range(1, 6)], ["bw_ / 2 - 0.16", "ah"], ["bw_ / 2 - 0.16", 0], ["bw_ / 2", 0], ["bw_ / 2", "wh - 0.36 - ya"], ["0 - bw_ / 2", "wh - 0.36 - ya"]], [0, 0, 0.055], "wall_", [1, 1]), part("tube", "trim_", NEAR, [0, 0, 0.12], points=[[0, -0.03], [0.09, -0.03], [0.09, 0.03], [0, 0.03]], path=[[f"(0.16 - bw_ / 2) * {co(180 * q / 24)}", f"ah + (bw_ / 2 - 0.16) * {si(180 * q / 24)}", 0] for q in range(25)]), box(0.2, 0.12, 0.2, ["0 - bw_ / 2 + 0.08", "ah - 0.12", 0.08], "trim_", NEAR), cyl(0.07, "ah - 0.3", ["0 - bw_ / 2 + 0.08", 0.18, 0.13], "trim_", NEAR, top=0.06), box(0.2, 0.18, 0.2, ["0 - bw_ / 2 + 0.08", 0, 0.1], "trim_", NEAR),
            prism(0.03, [["0 - bw_ / 2 + 0.36", 0.25], ["bw_ / 2 - 0.36", 0.25], ["bw_ / 2 - 0.36", "ah"], *[[f"(bw_ / 2 - 0.36) * {co(180 * q / 16)}", f"ah + (bw_ / 2 - 0.36) * {si(180 * q / 16)}"] for q in range(1, 16)], ["0 - bw_ / 2 + 0.36", "ah"]], [0, 0, 0.012], "lacquer_graphite", MID, when="k % 3 == 1"), box(0.05, "ah - 0.25 + bw_ / 2 - 0.36", 0.03, [0, 0.25, 0.035], "trim_", NEAR, when="k % 3 == 1"), box("bw_ - 0.72", 0.05, 0.03, [0, "ah - 0.02", 0.035], "trim_", NEAR, when="k % 3 == 1")], "ro", "ya"),
-    fan("ng_", "ro + 0.24", "(k + 0.5) * 360 / ng_", [prism(0.03, [["0 - gw_ / 2", 0.06], ["gw_ / 2", 0.06], ["gw_ / 2", 0.86], ["0 - gw_ / 2", 0.86]], [0, 0, 0], "trim_", NEAR, holes=[[[f"gw_ * {R4(c + 0.095 * co(a))}", R4(0.46 + 0.28 * si(a))] for a in range(0, 360, 30)] for c in (-0.375, -0.125, 0.125, 0.375)]), box(0.1, 0.98, 0.12, ["0 - gw_ / 2", 0, 0], "trim_", NEAR), box("gw_", 0.8, 0.03, [0, 0.06, 0], "trim_", [1, 1], hide="left right")], y="wh", zc="0", inward=False), lathe([["ro + 0.16", "wh + 0.86"], ["ro + 0.32", "wh + 0.86"], ["ro + 0.32", "wh + 0.95"], ["ro + 0.16", "wh + 0.95"]], [0, 0, 0], "trim_", MID),
+    # the same windows from inside, and the floor
+    fan("nb_", f"ro - {WALL_T}", "90 + (k + 1) * 360 / (nb_ + 1)", [prism(0.08, PANE(0.3), [0, 0, 0.0], "trim_", MID, when="k % 3 == 1", holes=[PANE(0.4)]), prism(0.03, PANE(0.38), [0, 0, 0.0], "opal_glass", MID, when="k % 3 == 1"), box(0.05, "ah - 0.28 + bw_ / 2 - 0.4", 0.05, [0, 0.28, 0.01], "trim_", NEAR, when="k % 3 == 1"), box("bw_ - 0.8", 0.05, 0.05, [0, "ah - 0.02", 0.01], "trim_", NEAR, when="k % 3 == 1")], y="ya", zc="0"),
+    fan("ng_", "ro + 0.24", "(k + 0.5) * 360 / ng_", [prism(0.03, [["0 - gw_ / 2", 0.02], ["gw_ / 2", 0.02], ["gw_ / 2", 0.88], ["0 - gw_ / 2", 0.88]], [0, 0, 0], "trim_", NEAR, holes=[[[f"gw_ * {R4(c + 0.095 * co(a))}", R4(0.46 + 0.28 * si(a))] for a in range(0, 360, 18)] for c in (-0.375, -0.125, 0.125, 0.375)]), box(0.1, 0.98, 0.12, ["0 - gw_ / 2", 0, 0], "trim_", NEAR), box("gw_", 0.8, 0.03, [0, 0.06, 0], "trim_", [1, 1], hide="left right")], y="wh", zc="0", inward=False), round_the([[0.16, 0.86], [0.33, 0.86], [0.33, 0.91], [0.3, 0.96], [0.19, 0.96], [0.16, 0.91]], "wh", "trim_", MID), round_the([[0.16, -0.01], [0.33, -0.01], [0.33, 0.1], [0.16, 0.1]], "wh", "trim_", NEAR),
     # the door, with its stone surround, on the right
     *[box(0.62, 2.6, 0.24, ["ro - 0.2", 0, f"{s} * 0.78"], "trim_", ALL) for s in (1, -1)], box(0.66, 0.3, 1.9, ["ro - 0.18", 2.45, 0], "trim_", ALL), prism(0.5, [[-1.05, 2.75], [1.05, 2.75], [0, 3.2]], ["ro - 0.12", 0, 0], "trim_", MID, turn=[0, 90, 0]), *[box(0.06, 2.4, 0.65, ["ro - 0.15", 0.03, f"{s} * 0.335"], "walnut_warm", ALL, moves=f"leaf{q}") for q, s in enumerate((1, -1))], *[box(0.02, 0.75, 0.44, ["ro - 0.112", R4(0.25 + 1.0 * j), f"{s} * 0.335"], "walnut", NEAR, moves=f"leaf{q}", round=0.008) for q, s in enumerate((1, -1)) for j in (0, 1)], box(0.9, 0.16, 2.2, ["ro + 0.4", 0, 0], "trim_", MID),
-    prism(0.03, [[f"(ro - 0.4) * {co(a)}", f"(ro - 0.4) * {si(a)}"] for a in range(0, 360, 9)], [0, 0.015, 0], "oak_natural", MID, turn=[-90, 0, 0])])
+    prism(0.03, [[f"(ro - 0.4) * {co(a)}", f"(ro - 0.4) * {si(a)}"] for a in range(0, 360, 9)], [0, 0.015, 0], "oak_natural", MID, turn=[-90, 0, 0])]))
 
 TOPS = f"hh + {L_(TUBE0[1] + 0.5 * TT[1])}"
 scope = recipe("telescope", "Great telescope and its dome", M + "refractors of 6 to 19 m, the tube 15 to 19 times as long as the lens is wide, on iron piers of 3 to 13 m with a platform round the mount; domes of 8 to 27 m with a slit a seventh to a quarter of the diameter", ["dome ? 2 * ro + 1.2 : 0.72 * long", f"dome ? dy_ + rd + 0.44 : {TOPS} + 0.05 * long", "dome ? 2 * ro + 1 : 0.42 * long + 0.6"],
@@ -189,7 +242,7 @@ scope = recipe("telescope", "Great telescope and its dome", M + "refractors of 6
     dict(hq=f"max(hp, 0.345 * long + 1.05, dome ? 4.4 - 0.115 * long : 0)", hh=f"hq + 0.155 * long", ns_="max(8, round(hq / 0.21))", rd="0.58 * long + 1.0", ro="rd + 0.35", sw="0.17 * long + 0.5", a0="atan2(sw / 2, sqrt(rd * rd - sw * sw / 4))", rc="sqrt(rd * rd - sw * sw / 4)", dy_=DY, wh="dy_ - 0.44", da="atan2(0.7, ro - 0.2)", ya="max(1.6, min(wh - 2.1, wh - 0.2 * long - 1.1))", nb_="max(10, round(2 * pi * ro / 1.7) - 1)", bw_="2 * (ro + 0.12) * tan(180 / (nb_ + 1))", ah="max(0.6, wh - 0.36 - ya - bw_ / 2 - 0.12)", ng_="max(16, round(2 * pi * ro / 1.5))", gw_="2 * (ro + 0.24) * tan(180 / ng_)"),
     fixed="z", over=0.9, loose=True, clear=dict(front=0.8),
     moving=[dict(id="hour", name=two("Seguir as estrelas", "Follow the stars"), kind="hinge", axis=[R4(q) for q in AX], at=[0, "hh", 0], open=14, seconds=9), dict(id="dec", name=two("Apontar", "Aim"), kind="hinge", axis=[R4(q) for q in DD_], at=[0, "hh", 0], open=16, seconds=6, on="hour", say=dict(pt=["Subir ao zênite", "Voltar"], en=["Towards the zenith", "Back"])),
-            dict(id="dome", name=two("Girar a cúpula", "Turn the dome"), kind="hinge", axis=[0, 1, 0], at=[0, 0, 0], open=360, seconds=60, loop=True, when="dome"), dict(id="shutter", name=two("Fenda", "Slit"), kind="hinge", axis=[1, 0, 0], at=[0, "dy_", 0], open=88, seconds=9, on="dome", when="dome", say=dict(pt=["Fechar a fenda", "Abrir a fenda"], en=["Close the slit", "Open the slit"])), *[dict(id=f"leaf{q}", name=two("Porta", "Door"), kind="hinge", axis=[0, 1, 0], at=["ro - 0.12", 0, f"{s} * 0.66"], open=88 * s, seconds=1.2, when="dome") for q, s in enumerate((1, -1))]],
+            dict(id="dome", name=two("Girar a cúpula", "Turn the dome"), kind="hinge", axis=[0, 1, 0], at=[0, 0, 0], open=360, seconds=60, loop=True, when="dome"), dict(id="shutter", name=two("Fenda", "Slit"), kind="hinge", axis=[R4(math.cos(rad_(SLIT))), 0, R4(-math.sin(rad_(SLIT)))], at=[0, "dy_", 0], open=88, seconds=9, on="dome", when="dome", say=dict(pt=["Fechar a fenda", "Abrir a fenda"], en=["Close the slit", "Open the slit"])), *[dict(id=f"leaf{q}", name=two("Porta", "Door"), kind="hinge", axis=[0, 1, 0], at=["ro - 0.12", 0, f"{s} * 0.66"], open=88 * s, seconds=1.2, when="dome") for q, s in enumerate((1, -1))]],
     lights=[dict(at=["(i == 0 ? -1 : 1) * (ro - 0.9)", 2.6, 0], count=2, lumens=900, kelvin=2700, when="dome")],
     anchors=[anchor("eye", "stand", [L_(TUBE0[0] - 0.5 * TT[0] + 0.03), 0, L_(TUBE0[2] - 0.5 * TT[2])], 270), anchor("platform", "stand", [0, "hq", f"{PF} - 0.35"], 180)], facts=[fact("tube", "Comprimento do tubo", "Length of the tube", "long", "m"), fact("aperture", "Abertura da lente", "Width of the lens", "0.044 * long", "m")])
 
