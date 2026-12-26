@@ -48,7 +48,7 @@ swept = lambda section, path, y, m, lv=NEAR, **k: part("tube", m, lv, [0, y, 0],
 at_post = lambda more, y: [f"({RP} + {more}) * sin(da * (j - 1.5))", y, f"({RP} + {more}) * cos(da * (j - 1.5))"]
 SLOT = dict(q_="j - 1")
 panel = [
-    swept(slab(0.006, 1.62), scallop(form=BROAD), 0.44, "cage_mesh", [1, 1]), swept(slab(0.02, 0.40), scallop(form=BROAD), 0.02, ["pa", "pb"], [1, 1], pick="k"),
+    swept(slab(0.02, 0.40), scallop(form=BROAD), 0.02, ["pa", "pb"], [1, 1], pick="k"),
     swept(SECTION(0.005, 3), grid(0.44, 2.07), 0, ["pa", "pb"], NEAR, pick="k"), swept(slab(0.02, 0.40), scallop(), 0.02, ["pa", "pb"], NEAR, pick="k"),
     swept(SECTION(0.021, 4), scallop(0.012), "j == 0 ? 0.43 : j == 1 ? 0.98 : j == 2 ? 1.52 : 2.08", ["pa", "pb"], NEAR, count=4, pick="k"), swept(SECTION(0.008, 3), scallop(0.004), "0.70 + 0.55 * floor(j / 2) + 0.14 * j", ["pa", "pb"], NEAR, count=4, pick="k"),
     box(0.055, WALL, 0.055, at_post(0, 0), ["pa", "pb"], MID, count=4, pick="k", turn=[0, "da * (j - 1.5)", 0], hide="top bottom"),
@@ -83,7 +83,7 @@ wheel = [
     fans, lathe([["0.5", f"{cone('0.5')} - 0.012"], ["ri * 0.90", f"{cone('ri * 0.90')} - 0.012"]], [0, 0, 0], "pd", ALL), lathe([["ri * 0.90", cone("ri * 0.90")], ["0.5", cone("0.5")]], [0, 0, 0], "pd", FAR),
     ring("ng", "k * 360 / ng - 90", 0, 0, [bar(0.022, [["0 - 0.62 * ri * tan(180 / ng)", YU + 0.05, "0.62 * ri"], ["0.62 * ri * tan(180 / ng)", YU + 0.05, "0.62 * ri"]], [0, 0, 0], "metal", NEAR)]),
     # hub, tower and its crown of petals, cables to the cage
-    lathe([[0.36, YU - 0.09], [0.6, YU - 0.09], [0.6, YU - 0.02], [0.5, YU], [0.5, "yc - 0.02"], [0.6, "yc"], [0.6, "yc + 0.06"], [0.2, "yc + 0.06"]], [0, 0, 0], "metal", MID), ring(16, "k * 22.5", 0.555, "yc + 0.06", [box(0.035, 0.025, 0.035, [0, 0, 0], "steel", NEAR, hide="bottom")]),
+    lathe([[0.36, YU - 0.09], [0.6, YU - 0.09], [0.6, YU - 0.02], [0.5, YU], [0.5, "yc - 0.02"], [0.6, "yc"], [0.6, "yc + 0.06"], [0.2, "yc + 0.06"]], [0, 0, 0], "metal", MID), ring(8, "k * 45", 0.555, "yc + 0.06", [box(0.035, 0.025, 0.035, [0, 0, 0], "steel", NEAR, hide="bottom")]),
     lathe([[0.27, "yc + 0.06"], [0.24, "yc + 0.16"], [0.44, "yt"], [0.50, "yt + 0.04"], [0.46, "yt + 0.10"], [0, "yt + 0.10"]], [0, 0, 0], "pc", ALL), lathe([[0.43, "yt - 0.04"], [0.49, "yt - 0.02"], [0.49, "yt + 0.05"], [0.42, "yt + 0.07"]], [0, 0, 0], "metal", NEAR), cyl(0.30, 0.80, [0, "yt + 0.08", 0], "pa", NEAR, top=0.24, hide="bottom"),
     ring(12, "k * 30", 0.355, "yt + 0.06", [prism(0.025, petal, [0, 0, 0], "pd", MID, turn=[5, 0, 0])]), lamps(ring(12, "k * 30", 0.375, "yt + 0.10", [box(0.12, 0.72, 0.025, [0, 0, 0.03], ["bulbs_warm", "bulbs_red"], MID, turn=[5, 0, 0], pick="k", hide="back top bottom")])),
     lamps(ring(10, "k * 36", 0, 0, [box(0.12, "(yt - yc - 0.2) / cos(flare)", 0.02, [0, "yc + 0.17", "0.355"], "bulbs_white", MID, turn=["flare", 0, 0], hide="back top bottom")])),
@@ -92,7 +92,7 @@ wheel = [
     ring("ng", "k * 360 / ng - 90", "(ri + 0.04) * cos(180 / ng)", YF, [prism(0.018, plate, [0, 0, 0], "pd", NEAR, holes=slots(9)), prism(0.018, plate, [0, 0, 0], "pd", [1, 1], holes=slots(2)), box("2 * gh", 0.04, 0.05, [0, 1.0, 0], "pd", MID)]), ring("ng", "(k + 0.5) * 360 / ng - 90", "ri + 0.04", YF, [box(0.05, 1.04, 0.05, [0, 0, 0], "pd", NEAR, hide="bottom")]),
     ring(others, group_at, 0, YF, [panel, panel_lamps]), ring(others, group_at, f"{RP} * cos(da * 1.5) + 0.10", YF + WALL + 0.01, [crest, crest_lamps]),
     # far away
-    ring(others, group_at, 0, YF, [swept(slab(0.05, 1.2), [[f"{RP} * sin(da * {t})", 0, f"{RP} * cos(da * {t})"] for t in (-1.4, 0, 1.4)], 0.6, ["pa", "pb"], FAR, pick="k"), swept(slab(0.05, 0.4), [[f"{RP} * sin(da * {t})", 0, f"{RP} * cos(da * {t})"] for t in (-1.5, 1.5)], 0, ["pa", "pb"], FAR, pick="k"), swept(slab(0.05, 0.3), [[f"{RP} * sin(da * {t})", 0, f"{RP} * cos(da * {t})"] for t in (-1.5, 1.5)], WALL, ["pa", "pc"], FAR, pick="k")]), lathe([[0.36, "yt"], [0.48, "yt + 0.4"], [0.2, "yt + 1.0"]], [0, 0, 0], "pd", FAR),
+    ring(others, group_at, 0, YF, [box("rr * da / 57.3 * 0.62", 1.3, 0.05, [f"{RP} * sin(da * (j - 1))", 0.56, f"{RP} * cos(da * (j - 1))"], ["pc", "pa"], FAR, count=3, pick="k", turn=[0, "da * (j - 1)", 0], hide="left right top bottom"), box("rr * da / 57.3 * 0.2", 1.6, 0.08, [f"{RP} * sin(da * (j - 0.5))", 0.45, f"{RP} * cos(da * (j - 0.5))"], "bulbs_warm", FAR, count=2, turn=[0, "da * (j - 0.5)", 0], hide="left right top bottom"), swept(slab(0.05, 0.4), [[f"{RP} * sin(da * {t})", 0, f"{RP} * cos(da * {t})"] for t in (-1.5, 1.5)], 0, ["pa", "pb"], FAR, pick="k"), swept(slab(0.05, 0.3), [[f"{RP} * sin(da * {t})", 0, f"{RP} * cos(da * {t})"] for t in (-1.5, 1.5)], WALL, ["pa", "pc"], FAR, pick="k")]), lathe([[0.36, "yt"], [0.48, "yt + 0.4"], [0.2, "yt + 1.0"]], [0, 0, 0], "pd", FAR),
 ]
 # the gates of the way in: open while it stands, they close when it starts
 XH, ZH = f"({RP} * sin(da * 1.5) - 0.04)", f"({RP} * cos(da * 1.5))"
@@ -169,6 +169,7 @@ def stair(s):
     line = [[0, 0, going * TREADS + 0.02], [0, 0.95, going * TREADS + 0.02], [0, YP + 0.95, 0.02]]
     return at_(XL, 0, str(s * 1.25), [
         box(1.16, 0.03, going + 0.02, [0, f"{YP - rise - 0.03} - {rise} * j", f"{going} * (j + 0.5)"], "tread_bright", MID, count=TREADS), box(1.16, 0.02, 0.035, [0, f"{YP - rise - 0.008} - {rise} * j", f"{going} * (j + 1)"], "safety_yellow", NEAR, count=TREADS, hide="bottom"),
+        sheet(0.02, [[-0.58, 0.1, going * TREADS], [0.58, 0.1, going * TREADS], [0.58, YP - 0.08, 0], [-0.58, YP - 0.08, 0]], [0, 0, 0], "tread_bright", FAR),
         prism(0.05, [[0, YP - 0.30], [going * TREADS - 0.25, 0], [going * TREADS + 0.04, 0], [going * TREADS + 0.04, 0.12], [0, YP - 0.02]], [side, 0, 0], "pc", ALL, count=2, turn=[0, -90, 0]),
         pipe(0.022, line, [side, 0, 0], "chrome", MID, d=0.12, count=2), pipe(0.015, [[0, 0.5, going * TREADS + 0.02], [0, YP + 0.5, 0.02]], [side, 0, 0], "chrome", NEAR, count=2), box(0.03, 0.95, 0.03, [f"(j % 2 == 0 ? -1 : 1) * 0.60", f"{YP} * (1 - (floor(j / 2) + 1) / 4)", f"{going * TREADS} * (floor(j / 2) + 1) / 4"], "chrome", NEAR, count=6),
     ], str(yaw))
@@ -178,14 +179,14 @@ edge = [[f"0 - {XL} - (rr + 0.05) * cos(asn * {t})", f"0 - (rr + 0.05) * sin(asn
 # an awning over it: two slopes of stripes and a scalloped edge
 STRIPES = 9
 awning = [
-    box(0.05, 2.30, 0.05, [f"{XL} + (j % 2 == 0 ? -0.62 : 0.62)", YP, "(j < 2 ? -1 : 1) * 1.18"], "chrome", MID, count=4, hide="top bottom"),
+    box(0.05, 2.30, 0.05, [f"{XL} + (j % 2 == 0 ? -0.62 : 0.62)", YP, "(j < 2 ? -1 : 1) * 1.18"], "chrome", ALL, count=4, hide="top bottom"),
     *[sheet(0.012, [[f"{XL} + {s * 0.72}", 0, f"-1.3 + {2.6 / STRIPES} * i"], [f"{XL} + {s * 0.72}", 0, f"-1.3 + {2.6 / STRIPES} * (i + 1)"], [XL, 0.42, f"-1.3 + {2.6 / STRIPES} * (i + 1)"], [XL, 0.42, f"-1.3 + {2.6 / STRIPES} * i"]][::s], [0, YP + 2.28, 0], ["pa", "pb"], ALL, count=STRIPES, pick="i") for s in (-1, 1)],
     *[prism(0.012, [[-0.144, 0], [-0.11, -0.13], [0, -0.19], [0.11, -0.13], [0.144, 0]], [f"{XL} + {x}", YP + 2.29, f"-1.3 + {2.6 / STRIPES} * (i + 0.5)"], ["pa", "pb"], MID, count=STRIPES, pick="i", turn=[0, 90, 0]) for x in (-0.725, 0.725)],
     *[prism(0.012, [[-0.72, 0], [0.72, 0], [0, 0.42]], [XL, YP + 2.28, z], "pa", MID) for z in (-1.3, 1.3)],
 ]
 landing = [
     prism(0.05, [[-0.56, 1.25], [-0.56, -1.25], *[[x, y] for x, y in edge[::-1]]], [XL, YP - 0.025, 0], "tread_bright", ALL, turn=[-90, 0, 0]), prism(0.12, [[-0.56, 1.25], [-0.56, -1.25], [0.40, -1.25], [0.40, 1.25]], [XL, YP - 0.115, 0], "pc", MID, turn=[-90, 0, 0]),
-    box(0.07, YP - 0.1, 0.07, [f"{XL} + (j % 2 == 0 ? -0.52 : 0.38)", 0, "(j < 2 ? -1 : 1) * 1.2"], "metal", MID, count=4, hide="top"), box(0.2, 0.02, 0.2, [f"{XL} + (j % 2 == 0 ? -0.52 : 0.38)", 0, "(j < 2 ? -1 : 1) * 1.2"], "steel", NEAR, count=4), *[bar(0.018, [[x, 0.15, z0], [x, YP - 0.2, -z0]], [XL, 0, 0], "metal", NEAR) for x in (-0.52, 0.38) for z0 in (-1.2, 1.2)],
+    box(0.07, YP - 0.1, 0.07, [f"{XL} + (j % 2 == 0 ? -0.52 : 0.38)", 0, "(j < 2 ? -1 : 1) * 1.2"], "metal", ALL, count=4, hide="top"), box(0.2, 0.02, 0.2, [f"{XL} + (j % 2 == 0 ? -0.52 : 0.38)", 0, "(j < 2 ? -1 : 1) * 1.2"], "steel", NEAR, count=4), *[bar(0.018, [[x, 0.15, z0], [x, YP - 0.2, -z0]], [XL, 0, 0], "metal", NEAR) for x in (-0.52, 0.38) for z0 in (-1.2, 1.2)],
     pipe(0.022, [[0, 0, -1.22], [0, 1.02, -1.22], [0, 1.02, 1.22], [0, 0, 1.22]], [f"{XL} - 0.58", YP, 0], "chrome", MID, d=0.1), prism(0.018, [["0 - gl", 0.05], ["gl", 0.05], ["gl", 0.98], ["0 - gl", 0.98]], [f"{XL} - 0.58", YP, 0], "chrome", NEAR, turn=[0, 90, 0], holes=[[[round(-1.15 + 2.3 * q / 16 + 0.02, 4), 0.1], [round(-1.15 + 2.3 * (q + 1) / 16, 4), 0.1], [round(-1.15 + 2.3 * (q + 1) / 16, 4), 0.93], [round(-1.15 + 2.3 * q / 16 + 0.02, 4), 0.93]] for q in range(16)]),
     awning, lamps([box(0.03, 0.12, 2.52, [f"{XL} + {SIDE} * 0.70", YP + 2.10, 0], "bulbs_warm", MID, count=2, let=dict(j="i"))]),
 ]
@@ -199,10 +200,10 @@ def barriers(x, z, yaw, long, many):
     at = [f"{x} + gone * {co(yaw)}", 0, f"{z} - gone * {si(yaw)}"]
     frame = [["0 - hb", 0, 0], ["0 - hb", 0.98, 0], ["0 - hb + 0.02", 1.06, 0], ["0 - hb + 0.10", 1.09, 0], ["hb - 0.10", 1.09, 0], ["hb - 0.02", 1.06, 0], ["hb", 0.98, 0], ["hb", 0, 0]]
     gap = lambda q, n: [[f"0 - hb + 0.012 + (2 * hb - 0.012) * {q} / {n}", 0.24], [f"0 - hb + (2 * hb - 0.012) * {q + 1} / {n}", 0.24], [f"0 - hb + (2 * hb - 0.012) * {q + 1} / {n}", 1.05], [f"0 - hb + 0.012 + (2 * hb - 0.012) * {q} / {n}", 1.05]]
-    bars = lambda n, lv: prism(0.014, [["0 - hb", 0.2], ["hb", 0.2], ["hb", 1.07], ["0 - hb", 1.07]], at, "bars", lv, count=many, let=own, turn=[0, yaw, 0], holes=[gap(q, n) for q in range(n)])
+    bars = prism(0.014, [["0 - hb", 0.2], ["hb", 0.2], ["hb", 1.07], ["0 - hb", 1.07]], at, "bars", NEAR, count=many, let=own, turn=[0, yaw, 0], holes=[gap(q, 13) for q in range(13)])
     disc = lambda r, deep, m, lv=NEAR: prism(deep, star(r, r, 8), [at[0], 0.66, at[2]], m, lv, count=many, let=own, turn=[0, yaw, 0], pick="i")
-    return [pipe(0.021, frame, at, "bars", MID, d=0, count=many, let=own, turn=[0, yaw, 0]), bars(13, NEAR), bars(3, [1, 1]), box(0.06, 0.03, 0.5, [f"{at[0]} + {SIDE_K} * hb * 0.8 * {co(yaw)}", 0, f"{at[2]} - {SIDE_K} * hb * 0.8 * {si(yaw)}"], "bars", NEAR, count=f"2 * ({many})", let=dict(hb=own["hb"], gone=f"{step} * (floor(i / 2) + 0.5)"), turn=[0, yaw, 0]),
-            disc(0.21, 0.03, "pb", MID), prism(0.05, star(0.19, 0.08, 5), [at[0], 0.66, at[2]], ["pc", "pa"], NEAR, count=many, let=own, turn=[0, yaw, 0], pick="i"),
+    return [pipe(0.021, frame, at, "bars", MID, d=0, count=many, let=own, turn=[0, yaw, 0]), bars, box(f"({long})", 0.84, 0.012, [f"{x} + ({long}) / 2 * {co(yaw)}", 0.22, f"{z} - ({long}) / 2 * {si(yaw)}"], "cage_mesh", FROM_MID, turn=[0, yaw, 0], hide="top bottom left right"), box(0.06, 0.03, 0.5, [f"{at[0]} + {SIDE_K} * hb * 0.8 * {co(yaw)}", 0, f"{at[2]} - {SIDE_K} * hb * 0.8 * {si(yaw)}"], "bars", NEAR, count=f"2 * ({many})", let=dict(hb=own["hb"], gone=f"{step} * (floor(i / 2) + 0.5)"), turn=[0, yaw, 0]),
+            disc(0.21, 0.03, "pb", MID), prism(0.05, star(0.19, 0.08, 5), [at[0], 0.66, at[2]], ["pc", "pa"], MID, count=many, let=own, turn=[0, yaw, 0], pick="i"),
             box(f"({long})", 0.06, 0.03, [f"{x} + ({long}) / 2 * {co(yaw)}", 1.04, f"{z} - ({long}) / 2 * {si(yaw)}"], "bars", FAR, turn=[0, yaw, 0])]
 
 
@@ -233,10 +234,10 @@ name = lambda dx, dy, dz, m, r, lv: strokes("ROUND", 0.62, dx, SY + 1.13 + dy, f
 sign = [
     box(SW, SH, 0.24, [0, SY, ZS], "pa", ALL, round=0.02), box(SW - 0.34, SH - 0.34, 0.03, [0, SY + 0.17, f"{ZS} + 0.12"], "sign_glow", ALL, hide="back"),
     lamps([box(SW - 0.24, 0.12, 0.03, [0, f"{SY + 0.03} + {SH - 0.18} * j", f"{ZS} + 0.128"], ["bulbs_warm", "bulbs_party"], MID, count=2, let=dict(j="i"), hide="back"), box(0.12, SH - 0.12, 0.03, [f"{SIDE} * {SW / 2 - 0.09}", SY + 0.06, f"{ZS} + 0.130"], "bulbs_warm", MID, count=2, let=dict(j="i"), hide="back")]),
-    name(0.045, -0.045, 0.145, "enamel_night", 0.072, MID), name(0, 0, 0.185, "pa", 0.066, MID),
+    box("i == 0 ? 2.7 : 1.1", 0.5, 0.04, [0, f"{SY} + (i == 0 ? 1.18 : 0.32)", f"{ZS} + 0.14"], "pa", FAR, count=2, hide="back left right top bottom"), name(0.045, -0.045, 0.145, "enamel_night", 0.072, MID), name(0, 0, 0.185, "pa", 0.066, MID),
     *[prism(0.05, star(r, r * 0.42, 5), [x, SY + y, f"{ZS} + 0.15"], m, NEAR) for x, y, r, m in ((-1.28, 0.62, 0.20, "pc"), (1.28, 0.62, 0.20, "pc"), (-0.92, 0.36, 0.10, "pd"), (0.92, 0.36, 0.10, "pd"), (-1.05, 0.90, 0.08, "pa"), (1.05, 0.90, 0.08, "pa"), (-1.45, 0.32, 0.08, "pd"), (1.45, 0.32, 0.08, "pd"))],
     prism(0.10, star(0.34, 0.15, 5), [0, SY + SH + 0.16, ZS], "pd", ALL), prism(0.16, star(0.2, 0.09, 5), [0, SY + SH + 0.16, ZS], "pa", NEAR), *[prism(0.08, star(0.2, 0.085, 5), [x, SY + SH + 0.09, ZS], "pb", NEAR) for x in (-0.62, 0.62)],
-    box(0.12, SY + 0.1, 0.12, [f"{SIDE} * 1.4", 0, ZS], "metal", MID, count=2, let=dict(j="i")), box(0.5, 0.03, 0.7, [f"{SIDE} * 1.4", 0, ZS], "steel", NEAR, count=2, let=dict(j="i")), bar(0.025, [[0, 0.05, -0.32], [0, SY + 0.7, -0.12]], [f"{SIDE} * 1.4", 0, ZS], "metal", NEAR, count=2, let=dict(j="i")),
+    box(0.12, SY + 0.1, 0.12, [f"{SIDE} * 1.4", 0, ZS], "metal", ALL, count=2, let=dict(j="i")), box(0.5, 0.03, 0.7, [f"{SIDE} * 1.4", 0, ZS], "steel", NEAR, count=2, let=dict(j="i")), bar(0.025, [[0, 0.05, -0.32], [0, SY + 0.7, -0.12]], [f"{SIDE} * 1.4", 0, ZS], "metal", NEAR, count=2, let=dict(j="i")),
 ]
 
 # ------------------------------------------------------------------ the operator's kiosk: eight sides under a tent roof; its window looks to the wheel

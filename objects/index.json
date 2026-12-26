@@ -11100,6 +11100,17 @@
    "picture": "objects/pictures/chair_swing.png"
   },
   {
+   "id": "drop_tower",
+   "name": {
+    "pt": "Torre de queda livre",
+    "en": "Drop tower"
+   },
+   "group": "city.rides",
+   "place": "ground",
+   "path": "objects/objects/city/drop_tower.json",
+   "picture": "objects/pictures/drop_tower.png"
+  },
+  {
    "id": "enterprise",
    "name": {
     "pt": "Enterprise",

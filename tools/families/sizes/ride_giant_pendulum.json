@@ -1,0 +1,51 @@
+{
+ "city.rides": {
+  "giant_pendulum": [
+   [
+    {
+     "h": 14,
+     "seats": 24
+    },
+    "14 m, 24 lugares"
+   ],
+   [
+    {
+     "h": 16,
+     "seats": 36,
+     "metal": "enamel_red",
+     "arm": "enamel_cream",
+     "arm_low": "enamel_cream",
+     "low": "enamel_red"
+    },
+    "16 m, vermelha"
+   ],
+   [
+    {},
+    "20 m, 40 lugares, como vem"
+   ],
+   [
+    {
+     "sign": false,
+     "h": 22
+    },
+    "22 m, sem letreiro"
+   ],
+   [
+    {
+     "h": 25,
+     "seats": 44,
+     "metal": "enamel_purple",
+     "star": "enamel_turquoise"
+    },
+    "25 m, roxa"
+   ],
+   [
+    {
+     "h": 28,
+     "seats": 48
+    },
+    "28 m, 48 lugares"
+   ]
+  ]
+ }
+}

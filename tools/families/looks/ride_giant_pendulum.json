@@ -1,0 +1,13 @@
+{
+ "giant_pendulum": {
+  "shot": {
+   "azimuth": 24,
+   "raise": 9,
+   "open": {
+    "swing": 0.06,
+    "spin": 0.1,
+    "floor": 1
+   }
+  }
+ }
+}

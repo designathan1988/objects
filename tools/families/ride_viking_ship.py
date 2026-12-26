@@ -171,8 +171,11 @@ def drawn(section_, path, ex, ez, m, lv, **k):
     middle. Which way is out on the path's own axes depends on the end and the side."""
     pts = [[round(p * ex * ez, 4), round(q, 4)] for p, q in section_]
     if ex * ez < 0:
-        pts = [pts[1], pts[0], *pts[2:][::-1]]
+        pts = [pts[1], pts[0], *pts[2:][::-1]] if len(pts) < 5 else [pts[0], *pts[1:][::-1]]
     return part("tube", m, lv, [0, "ya", 0], points=pts, path=path, moves="swing", **k)
+
+
+LAMPS = lambda out: [[out, 0], [out, 0.06], [out - 0.06, 0.06], [out - 0.06, -0.06], [out, -0.06]]  # a row of bulbs along a path: a bulb stands where its picture begins, so the outline begins in the middle of the face, and is 36 cm round
 
 
 def hull():
@@ -194,7 +197,7 @@ def hull():
     top = strake(1.0, 11)
     for ex, ez in ENDS:
         out.append(drawn([[0.05, -0.03], [0.05, 0.035], [-0.05, 0.035], [-0.05, -0.03]], along([(a, b + 0.09, f) for a, b, f in top], SHEER + 0.09, 1.0, ex, ez), ex, ez, "gild", NEAR))
-        out += lit(drawn([[0.052, -0.06], [0.052, 0.06], [0.03, 0.06], [0.03, -0.06]], along(top[:-1], SHEER, 1.0, ex, ez), ex, ez, "bulbs_warm", MID, fit=True))
+        out += lit(drawn(LAMPS(0.052), along(top[:-1], SHEER, 1.0, ex, ez), ex, ez, "bulbs_warm", MID, fit=True))
     out += [drawn([[0.11, -0.05], [0.11, 0.06], [-0.11, 0.06], [-0.11, -0.05]], along([(x, y + 0.05, None) for x, y in stem[4:20:4]], 0.05, None, ex, 1), ex, 1, "gild", ALL) for ex in (1, -1)]
     return out
 
@@ -311,7 +314,7 @@ def hangers():
     for ex, ez in ENDS:
         for g in (0, 1):
             out.append(bar(0.06, [point(g, 0, ex, ez), point(g, 1, ex, ez)], at0, "arms", ALL, moves="swing"))
-            out += lit(drawn([[0.078, -0.06], [0.078, 0.06], [0.06, 0.06], [0.06, -0.06]], [point(g, 0.06, ex, ez), point(g, 0.95, ex, ez)], ex, ez, "bulbs_warm" if g == 0 else "bulbs_red", MID, fit=True))
+            out += lit(drawn(LAMPS(0.078), [point(g, 0.06, ex, ez), point(g, 0.95, ex, ez)], ex, ez, "bulbs_warm" if g == 0 else "bulbs_red", MID, fit=True))
             y = 0.34 * g
             out += swung(1, foot[g], "rf", box(0.3, 0.3, 0.3, [0, y, f"{ez} * {ZF[g]}"], "arms", NEAR, taper=0.45), side=str(ex))
         out.append(rod(0.03, [point(q % 2, level(q), ex, ez) for q in range(webs + 1)], at0, "arms", MID, moves="swing"))
