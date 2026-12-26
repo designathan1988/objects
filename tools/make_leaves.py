@@ -59,10 +59,10 @@ class Picture:
         if rib:
             self.d.line([self.at(p) for p in spine[:-1]], fill=self.tone(f * 1.25), width=max(1, int(self.w * FINE * 0.0022)))
 
-    def save(self):
+    def save(self, mean=0.5):
         a = np.asarray(self.im.resize((self.w, self.h), Image.LANCZOS), np.float64) / 255
         c, solid = lin(a[..., 0]), a[..., 3]
-        c = np.clip(c * 0.5 / ((c * solid).sum() / solid.sum()), 0, 1)
+        c = np.clip(c * mean / ((c * solid).sum() / solid.sum()), 0, 1)
         grey = np.where(solid > 0, srgb(c), srgb(np.float64(0.32)))
         Image.fromarray(np.uint8(np.dstack([grey] * 3 + [solid]) * 255 + 0.5), "RGBA").save(os.path.join(OUT, f"card_{self.name}.png"), optimize=True)
         print(f"card_{self.name} covers {(solid > 0.5).mean():.2f}, mean {(c * solid).sum() / solid.sum():.2f}")
@@ -132,6 +132,41 @@ def spray(name, long, wide, shape=oval, *, arms=11, twigs=5, every=0.03, angle=0
         if 0.01 < end[0] < 0.99 and 0.0 < end[1] < 0.99:
             p.leaf(c, a, size, wide * p.some(0.75, 1.1), f, shape, p.some(-hook, hook), shade=0.45)
     p.save()
+
+
+def mass(name, long, wide, shape=oval, *, clumps=13, each=22, size=0.105, fan=2.3, hook=0.2, seed=5, mean=0.5):
+    """A whole bough: clumps of small leaves at the ends of fine twigs, strewn over the card without a middle or a side that matches the other, the
+    sky between them, each clump light above and dark below. `long`, `wide`: a leaf's true size over the card's. `mean`: its tone; what stands inside
+    a crown is drawn dark."""
+    p = Picture(name, seed=seed)
+    r, ends = p.chance, []
+    for _ in range(9000):  # a ragged field: three overlapping rounds, none in the middle
+        k = r.integers(3)
+        c = np.array([(0.33, 0.60), (0.68, 0.66), (0.52, 0.31)][k]) + way(p.some(0, 6.283)) * np.sqrt(r.random()) * (0.30, 0.27, 0.27)[k]
+        if 0.06 < c[0] < 0.94 and 0.06 < c[1] < 0.94 and all(np.hypot(*(c - o)) > size * p.some(1.05, 1.7) for o in ends):
+            ends.append(c)
+        if len(ends) == clumps:
+            break
+    hub = np.array([[0.40, 0.42], [0.60, 0.50], [0.50, 0.24]])
+    for h in hub:
+        p.line([(0.5, 0.0), (0.5, 0.12), h], 0.009, 0.40)
+    leaves = []
+    for c in ends:
+        h = hub[np.argmin(np.hypot(*(hub - c).T))]
+        p.line([h, (h + c) / 2 + np.array([p.some(-0.03, 0.03), 0.02]), c], 0.005, 0.42)
+        own, out, flat = p.some(0.62, 1.32), np.arctan2(*(c - h)), p.some(0.55, 0.85)
+        for k in range(each):
+            q = k / each  # the outermost and lowest first
+            a = p.some(-np.pi, np.pi)
+            off = way(a) * size * np.sqrt(1 - 0.9 * q) * p.some(0.35, 1.0) * np.array([1.0, flat])
+            ahead = out + fan * p.some(-0.5, 0.5) + 0.7 * np.sin(a - out)
+            above = 0.5 + 0.5 * np.clip(off[1] / (size * flat), -1, 1)
+            leaves.append((own * (0.30 + 0.55 * q + 0.65 * above) * p.some(0.65, 1.35), c + off, ahead, long * p.some(0.72, 1.12), wide * p.some(0.8, 1.1)))
+    for f, foot, a, l, w in sorted(leaves, key=lambda v: v[0]):
+        end = foot + way(a) * l
+        if 0.01 < min(end) and max(end) < 0.99:
+            p.leaf(foot, a, l, w, f, shape, p.some(-hook, hook), shade=0.38, rib=l > 0.07)
+    p.save(mean)
 
 
 def bough(name, long, wide, shape=oval, knots=9, apart=0.215, size=0.155, leaves=40, hook=0.16, seed=5):
@@ -337,11 +372,16 @@ def twigs(name, seed=15):
 
 
 DRAWN = {
-    "crown_bough": lambda n: spray(n, 0.072, 0.040),
-    "crown_oakleaf": lambda n: spray(n, 0.074, 0.044, lobed, arms=11, twigs=5, every=0.034, hook=0.1, seed=21),
-    "crown_mango": lambda n: spray(n, 0.130, 0.026, lance, arms=12, twigs=5, every=0.034, angle=0.9, ahead=0.75, hook=0.22, bend=0.2, seed=17),
-    "crown_smallleaf": lambda n: spray(n, 0.058, 0.032, arms=12, twigs=5, every=0.026, seed=31),
-    "crown_canopy": lambda n: spray(n, 0.046, 0.027, arms=13, twigs=6, every=0.022, seed=41),
+    "crown_bough": lambda n: mass(n, 0.070, 0.036, clumps=20, each=24, size=0.076, seed=5),
+    "crown_bough_in": lambda n: mass(n, 0.070, 0.036, clumps=20, each=24, size=0.076, seed=55, mean=0.23),
+    "crown_oakleaf": lambda n: mass(n, 0.080, 0.046, lobed, clumps=20, each=22, size=0.075, seed=21),
+    "crown_oakleaf_in": lambda n: mass(n, 0.080, 0.046, lobed, clumps=20, each=22, size=0.075, seed=71, mean=0.23),
+    "crown_mango": lambda n: mass(n, 0.115, 0.027, lance, clumps=17, each=22, size=0.085, seed=17),
+    "crown_mango_in": lambda n: mass(n, 0.115, 0.027, lance, clumps=17, each=22, size=0.085, seed=67, mean=0.23),
+    "crown_smallleaf": lambda n: mass(n, 0.066, 0.036, clumps=20, each=24, size=0.074, seed=31),
+    "crown_smallleaf_in": lambda n: mass(n, 0.066, 0.036, clumps=20, each=24, size=0.074, seed=81, mean=0.23),
+    "crown_canopy": lambda n: mass(n, 0.046, 0.026, clumps=30, each=30, size=0.066, seed=41),
+    "crown_canopy_in": lambda n: mass(n, 0.046, 0.026, clumps=30, each=30, size=0.066, seed=91, mean=0.23),
     "crown_feather": feathers,
     "crown_blossom": blossom,
     "crown_bloom": bloom,
@@ -353,7 +393,8 @@ DRAWN = {
     "crown_monkey": lambda n: needles(n, 11, 0.70, 0.058, 0.017, seed=10, fanned=1.5, stout=0.012),
     "crown_plume": plume,
     "crown_willow": lambda n: strands(n, 0.25, 0.034, 6, 0.075),
-    "crown_gum": lambda n: spray(n, 0.150, 0.024, lance, arms=10, twigs=4, every=0.060, angle=0.7, ahead=0.35, hook=0.30, seed=14),
+    "crown_gum": lambda n: mass(n, 0.090, 0.0135, lance, clumps=24, each=26, size=0.080, fan=1.6, hook=0.3, seed=14),
+    "crown_gum_in": lambda n: mass(n, 0.090, 0.0135, lance, clumps=24, each=26, size=0.080, fan=1.6, hook=0.3, seed=64, mean=0.23),
     "crown_twig": twigs,
 }
 if __name__ == "__main__":
