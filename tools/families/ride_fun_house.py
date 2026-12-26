@@ -19,10 +19,10 @@ star_ = lambda r, tips=5, inner=0.42: [[float(a.split("*")[1]) * r, float(b.spli
 def lion():
     """The wing on the left: a night-blue board with a wavy edge of bulbs, and on it a laughing lion whose open mouth is the door."""
     door = [["0.86", 0], ["0.86", 2.75], ["0.74", 3.0], ["0.45", 3.17], ["0", 3.23], ["-0.45", 3.17], ["-0.74", 3.0], ["-0.86", 2.75], ["-0.86", 0]]
-    edge = [[1.93, 5.75], [1.72, 6.2], [1.3, 6.42], [0.85, 6.4], [0.5, 6.62], [0.05, 6.95], [-0.5, 7.02], [-1.0, 6.82], [-1.28, 6.45], [-1.62, 6.3], [-1.9, 5.95], [-1.95, 5.5], [-1.8, 5.05], [-1.92, 4.6], [-1.95, 4.0], [-1.95, 0.35]]
+    edge = [[1.93, 5.84], [1.72, 6.56], [1.3, 6.91], [0.85, 6.88], [0.5, 7.23], [0.05, 7.76], [-0.5, 7.87], [-1.0, 7.55], [-1.28, 6.96], [-1.62, 6.72], [-1.9, 6.16], [-1.95, 5.5], [-1.8, 5.05], [-1.92, 4.6], [-1.95, 4.0], [-1.95, 0.35]]
     out = [prism(0.12, [[1.93, 0.02], *edge, [-1.95, 0.02], *door[::-1]], ["xm", 0, -0.06], "pb", ALL)]
     # its edge: lamps in three colours, and a rim behind them
-    turns = [[1.93, 5.75], *edge[1:]]
+    turns = edge
     for q, m in enumerate(("bulbs_red", "bulbs_pink", "bulbs_green")):
         part_ = turns[q * 5:q * 5 + 6]
         out.append(swept(flat_row(part_), [[r4(a * 0.965), r4(b - 0.07), 0] for a, b in part_], ["xm", 0, 0], m, MID, fit=True, when="lit"))
@@ -48,7 +48,7 @@ def lion():
     for x, y, wide, long in ((-0.55, 3.08, 0.2, 0.2), (0.55, 3.08, 0.2, 0.2), (-0.32, 3.2, 0.22, 0.17), (0.32, 3.2, 0.22, 0.17), (-0.1, 3.25, 0.2, 0.15), (0.1, 3.25, 0.2, 0.15)):
         out.append(prism(0.08, [[-wide / 2, 0.06], [-wide / 2, -long * 0.5], [0, -long], [wide / 2, -long * 0.5], [wide / 2, 0.06]], [f"xm + {x}", y, 0.12], "enamel_cream", MID, round=0.015))
     # stars on the board
-    for x, y, r, m in ((-1.55, 5.85, 0.2, "pa"), (-0.75, 6.42, 0.26, "enamel_yellow"), (0.0, 6.35, 0.17, "pa"), (0.85, 5.95, 0.2, "enamel_yellow"), (1.55, 5.8, 0.16, "enamel_cream"), (-1.65, 0.75, 0.2, "enamel_yellow"), (1.6, 0.7, 0.2, "pa"), (-1.6, 1.4, 0.14, "enamel_cream"), (1.65, 1.35, 0.15, "enamel_cream")):
+    for x, y, r, m in ((-1.55, 6.0, 0.2, "pa"), (-0.75, 6.91, 0.26, "enamel_yellow"), (0.0, 6.8, 0.17, "pa"), (0.85, 6.16, 0.2, "enamel_yellow"), (1.55, 5.92, 0.16, "enamel_cream"), (-1.65, 0.75, 0.2, "enamel_yellow"), (1.6, 0.7, 0.2, "pa"), (-1.6, 1.4, 0.14, "enamel_cream"), (1.65, 1.35, 0.15, "enamel_cream")):
         out.append(prism(0.03, star_(r), [f"xm + {x}", y, 0.015], m, NEAR))
     # the throat: red walls and a ceiling, as deep as the gallery
     out += [box(0.05, 2.2, 1.0, [f"xm + {two_} * 0.92", DK, -0.62], "enamel_red", MID, count=2), box(1.9, 0.05, 1.0, ["xm", 3.22, -0.62], "enamel_red", MID)]
@@ -76,7 +76,7 @@ def house():
     out += [slab("xl", "xe", UF, -1.26, 0, "steel_tread"), slab("x0", "xs0", UF, ZW, -1.26, "steel_tread", MID), slab("xs1", "xe", UF, ZW, -1.26, "steel_tread", MID), box("xe - xl", 0.18, 0.05, ["(xe + xl) / 2", UF - 0.18, 0.02], "pb", ALL), box("xe - xl", 0.12, 0.03, ["(xe + xl) / 2", UF - 0.15, 0.055], "bulbs_green", MID, fit=True, when="lit")]
     # the painted wall behind: rays of two colours below, stripes above; the sides, the back, the roof
     out += [box(long, r4(TOP - DK), 0.06, ["(x0 + xe) / 2", DK, ZW], "pb", ALL), box(long, r4(TOP - 0.1), 0.06, ["(x0 + xe) / 2", 0.1, r4(ZB + 0.03)], "pb", ALL), box(0.06, r4(TOP - DK), r4(ZW - ZB), ["i == 0 ? x0 + 0.03 : xe - 0.03", DK, r4((ZW + ZB) / 2)], "pb", ALL, count=2), box(0.06, r4(TOP - DK), r4(-0.12 - ZW), ["x0 + 0.03", DK, r4((ZW - 0.12) / 2)], "pb", ALL)]
-    out += [box(f"{long} + 0.1", 0.08, r4(-ZB + 0.1), ["(x0 + xe) / 2", TOP, r4(ZB / 2)], "pa", ALL), prism(0.02, [[-0.1, 0], [0.1, 0], [0.42, 2.1], [-0.42, 2.1]], ["xl + (xe - xl) * (i + 0.5) / n", r4(UF + 0.05), r4(ZW + 0.04)], ["pa", "enamel_turquoise"], MID, count="round((xe - xl) / 0.9)", pick="i"), box("(xe - xl) / n * 0.5", 2.1, 0.02, ["xl + (xe - xl) * (i + 0.5) / n", r4(DK + 0.04), r4(ZW + 0.04)], ["pa", "enamel_orange"], MID, count="round((xe - xl) / 0.8)", pick="i")]
+    out += [box(f"{long} + 0.1", 0.08, r4(-ZB - 0.08), ["(x0 + xe) / 2", TOP, r4(ZB / 2 - 0.09)], "pa", ALL), prism(0.02, [[-0.1, 0], [0.1, 0], [0.42, 2.1], [-0.42, 2.1]], ["xl + (xe - xl) * (i + 0.5) / n", r4(UF + 0.05), r4(ZW + 0.04)], ["pa", "enamel_turquoise"], MID, count="round((xe - xl) / 0.9)", pick="i"), box("(xe - xl) / n * 0.5", 2.1, 0.02, ["xl + (xe - xl) * (i + 0.5) / n", r4(DK + 0.04), r4(ZW + 0.04)], ["pa", "enamel_orange"], MID, count="round((xe - xl) / 0.8)", pick="i")]
     # crooked windows on the balcony, each leaning its own way
     for q, (x, lean, wide) in enumerate((("xl + (xe - xl) * 0.12", 11, 0.86), ("xl + (xe - xl) * 0.38", -9, 0.95), ("xl + (xe - xl) * 0.64", 13, 0.84), ("xl + (xe - xl) * 0.88", -12, 0.8))):
         tilt = dict(turn=[0, 0, lean])
@@ -98,14 +98,14 @@ def house():
 def crest():
     """The wavy board along the top, edged in bulbs, with the name before it."""
     at = lambda t, y: [f"xl + (xe - xl) * {t}", y]
-    top = [(0.0, 6.0), (0.06, 6.35), (0.14, 6.45), (0.22, 6.3), (0.3, 6.5), (0.42, 6.82), (0.55, 6.9), (0.68, 6.8), (0.78, 6.5), (0.86, 6.35), (0.93, 6.5), (1.0, 6.2)]
+    top = [(0.0, 6.24), (0.06, 6.8), (0.14, 6.96), (0.22, 6.72), (0.3, 7.04), (0.42, 7.55), (0.55, 7.68), (0.68, 7.52), (0.78, 7.04), (0.86, 6.8), (0.93, 7.04), (1.0, 6.56)]
     out = [prism(0.08, [at(0, TOP), at(1, TOP), *[at(t, y) for t, y in top[::-1]]], [0, 0, -0.12], "pb", ALL)]
     line = [[*at(t, r4(y - 0.07)), 0] for t, y in top]
     out += [swept(lit([0.05, -0.06], [0.05, 0.06]), line[a:b], [0, 0, -0.1], m, MID, fit=True, when="lit") for a, b, m in ((0, 5, "bulbs_red"), (4, 9, "bulbs_pink"), (8, 12, "bulbs_red"))] + [box("xe - xl", 0.12, 0.03, ["(xe + xl) / 2", r4(TOP - 0.02), 0.0], "bulbs_warm", MID, fit=True, when="lit"), box("xe - xl", 0.2, 0.06, ["(xe + xl) / 2", r4(TOP - 0.1), -0.03], "pa", MID)]
-    cap = 0.78
+    cap = 0.86
     mid = "(xl + (xe - xl) * 0.5"
-    out += lamps_name("FUN", cap, f"{mid} - 1.92)", 5.8, 0.0, "enamel_yellow", "bulbs_warm", wide=0.12) + lamps_name("HOUSE", cap, f"{mid} + 1.18)", 5.8, 0.0, "enamel_yellow", "bulbs_warm", wide=0.12)
-    out += [prism(0.03, star_(0.2), at(t, y) + [-0.06], m, NEAR) for t, y, m in ((0.05, 6.0, "enamel_yellow"), (0.13, 6.12, "pa"), (0.9, 6.05, "pa"), (0.97, 5.95, "enamel_yellow"))]
+    out += lamps_name("FUN", cap, f"{mid} - 2.3)", 6.05, 0.0, "enamel_yellow", "bulbs_warm", wide=0.12) + lamps_name("HOUSE", cap, f"{mid} + 1.42)", 6.05, 0.0, "enamel_yellow", "bulbs_warm", wide=0.12)
+    out += [prism(0.03, star_(0.2), at(t, y) + [-0.06], m, NEAR) for t, y, m in ((0.05, 6.24, "enamel_yellow"), (0.13, 6.43, "pa"), (0.9, 6.32, "pa"), (0.97, 6.16, "enamel_yellow"))]
     return out
 
 
@@ -171,8 +171,8 @@ def yard():
     return out
 
 
-house_ = recipe("fun_house", "Fun house", "Market sizes: travelling fun house on a trailer 10 to 14 m long and 3.5 m deep with two galleries, floor about 1 m up, storeys of 2.3 m, barrel of 2 m that turns 6 to 10 times a minute, stairs of 27 by 20 cm, spiral slide of 1.5 m; galleries, crest, barrel and slide taken from photographs, the lion is our own", ["w", 7.1, 6.8],
-    [length("w", "Comprimento", "Length", 13.5, 12.6, 17, "x"), PAINT("pa", "Frente", "Front", "enamel_pink"), PAINT("pb", "Frente, segunda cor", "Front, second colour", "enamel_purple"), switch("lit", "Lâmpadas", "Bulbs", True)],
+house_ = recipe("fun_house", "Fun house", "Market sizes: travelling fun house on a trailer 10 to 14 m long and 3.5 m deep with two galleries, floor about 1 m up, storeys of 2.3 m, barrel of 2 m that turns 6 to 10 times a minute, stairs of 27 by 20 cm, spiral slide of 1.5 m; galleries, crest, barrel and slide taken from photographs, the lion is our own", ["w", 7.95, 6.8],
+    [length("w", "Comprimento", "Length", 15.5, 13.5, 18, "x"), PAINT("pa", "Frente", "Front", "enamel_pink"), PAINT("pb", "Frente, segunda cor", "Front, second colour", "enamel_purple"), switch("lit", "Lâmpadas", "Bulbs", True)],
     [lion(), house(), crest(), ways(), slide(), yard()],
     dict(x0="0 - w / 2", xe="w / 2 - 2.5", xm="x0 + 1.95", xl="x0 + 3.9", b0="xl + 0.35", b1=f"b0 + {BARREL}", xs1="xe - 0.85", xs0=f"xs1 - {r4(GOING * (RISERS - 1))}", m0="(b1 + xe) / 2 - 1.3", m1="m0 + 1.9", xc="xe + 1.27", nr="round((xe - xl) / 1.25)", wr="(xe - xl - 0.1) / nr", fx0="xm + 0.8", fx1="xc - 1.54", nf="round((fx1 - fx0) / 1.5)", wf="(fx1 - fx0) / nf"),
     fixed="yz", over=0.3, loose=True, clear=dict(front=1.5),

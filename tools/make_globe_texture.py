@@ -6,7 +6,7 @@ Usage: python3 tools/make_globe_texture.py                         writes object
 A picture carries its own colours: its material has the colour #bcbcbc, which leaves them as they are. The west half goes from 150 E over the date line to 30 W."""
 import json, os, sys
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT, COASTS = os.path.join(ROOT, "objects", "textures"), os.path.join(ROOT, "tools", "data", "globe_coasts.json")
 N, S, SEAM = 1024, 3, -30  # points across a picture, how much finer it is drawn, where the first half ends
@@ -15,14 +15,17 @@ colour = lambda t: np.array([int(t[k:k + 2], 16) for k in (0, 2, 4)], float)
 
 
 def coasts(folder):
-    out = {}
+    out, inner = {}, []
     for key, name in (("land", "ne_110m_land"), ("lakes", "ne_110m_lakes"), ("rivers", "ne_110m_rivers_lake_centerlines")):
         lines = []
         for f in json.load(open(os.path.join(folder, name + ".geojson"), encoding="utf8"))["features"]:
             g = f["geometry"]
             c = g["coordinates"]
-            lines += {"Polygon": lambda: c, "MultiPolygon": lambda: [r for p in c for r in p], "LineString": lambda: [c], "MultiLineString": lambda: c}[g["type"]]()
+            lines += {"Polygon": lambda: c[:1], "MultiPolygon": lambda: [p[0] for p in c], "LineString": lambda: [c], "MultiLineString": lambda: c}[g["type"]]()
+            if key == "land":  # an opening in the land: the Caspian Sea
+                inner += {"Polygon": lambda: c[1:], "MultiPolygon": lambda: [r for p in c for r in p[1:]]}[g["type"]]()
         out[key] = [[[round(x, 2), round(y, 2)] for x, y, *_ in line] for line in lines]
+    out["seas"] = [[[round(x, 2), round(y, 2)] for x, y, *_ in line] for line in inner]
     os.makedirs(os.path.dirname(COASTS), exist_ok=True)
     json.dump(dict(source="Natural Earth 1:110m, public domain, https://github.com/nvkelso/natural-earth-vector", **out), open(COASTS, "w"), separators=(",", ":"))
 
@@ -42,6 +45,18 @@ def rounded(line, times=2, ring=True):
 
 # longitude to a place in the picture: it starts 180 degrees west of the seam
 px = lambda p: [(((x - SEAM - 180) / 360) * W, (90 - y) / 180 * H) for x, y in p]
+
+
+def shore(line):
+    """The coast without what is no coast: where the map cuts Antarctica at the date line and at the pole."""
+    p, out, now = np.array(line, float), [], []
+    edge = lambda a, b: (abs(a[0]) > 179.9 and abs(b[0]) > 179.9) or (a[1] < -89 or b[1] < -89)
+    for a, b in zip(p[:-1], p[1:]):
+        if edge(a, b):
+            out, now = out + [now], []
+        else:
+            now = (now or [a]) + [b]
+    return [q for q in out + [now] if len(q) > 1]
 
 
 def drawn(lines, wide=None, ring=True):
@@ -74,7 +89,8 @@ def noise(seed, *sizes):
 
 def main():
     data = json.load(open(COASTS))
-    land_, lakes, rivers = drawn(data["land"]), drawn(data["lakes"]), drawn(data["rivers"], 4, False)
+    lakes, rivers = drawn(data["lakes"]), drawn(data["rivers"], 4, False)
+    land_ = ImageChops.subtract(drawn(data["land"]), drawn(data["seas"]))
     land, near = np.asarray(land_, float)[..., None] / 255, soft(land_, 26)[..., None]
     lat, lon = 90 - (np.arange(H) + 0.5) / H * 180, (np.arange(W) + 0.5) / W * 360 + SEAM + 180
     lon = (lon + 180) % 360 - 180
@@ -90,9 +106,9 @@ def main():
     dry = sum(q * s for q, s in ((spot(23, 5, 8.5, 26), 1.3), (spot(22, 27, 8, 14), 1.0), (spot(23, 48, 9, 11, -30), 1.2), (spot(32, 58, 6, 10), 0.9), (spot(42, 62, 5, 10), 0.8), (spot(41, 88, 5, 14), 1.1), (spot(43, 106, 4, 9), 0.9), (spot(27, 71, 5, 5), 0.6),
                                  (spot(-25, 130, 7, 13), 1.2), (spot(-23, 20, 6, 6), 0.8), (spot(35, -113, 7, 7), 0.8), (spot(28, -105, 6, 4), 0.6), (spot(-23, -69, 9, 2.5), 0.9), (spot(-44, -69, 8, 3), 0.7), (spot(8, 46, 5, 5), 0.6)))
     g = g + (colour("e3c98a") - g) * np.clip(dry * (1 + 0.12 * n2), 0, 1)[..., None]
-    high = sum(q * s for q, s in ((spot(33, 88, 5, 13), 1.2), (spot(37, 73, 3, 5), 0.9), (spot(50, 92, 2.5, 9, 0), 0.6), (spot(42.5, 78, 1.5, 7), 0.6), (spot(-10, -74, 14, 1.8, -28), 0.9), (spot(-30, -69.8, 14, 1.6), 1.0), (spot(3, -75.5, 6, 1.6, 20), 0.8),
-                                  (spot(44, -110, 9, 3.5, -22), 0.9), (spot(57, -126, 8, 3, -35), 0.8), (spot(62.5, -150, 1.8, 7), 0.8), (spot(46.4, 10, 1.0, 5), 0.8), (spot(9, 39, 4, 2.5), 0.7), (spot(42.6, 44, 1, 5, 12), 0.7), (spot(61, 59, 8, 1.2), 0.6), (spot(65, 14, 5, 1.6, 30), 0.6),
-                                  (spot(-28, 28.8, 3, 1.5), 0.5), (spot(-5, 140, 1.2, 6, 14), 0.6), (spot(64, 140, 4, 9), 0.6), (spot(31, -7, 1.2, 5, -20), 0.6), (spot(33, 47, 5, 1.6, 45), 0.6)))
+    high = sum(q * s for q, s in ((spot(33, 88, 5, 13), 1.2), (spot(37, 73, 3, 5), 0.9), (spot(50, 92, 2.5, 9, 0), 0.6), (spot(42.5, 78, 1.5, 7), 0.6), (spot(-10, -75.3, 9, 1.8, 27), 1.0), (spot(-29, -69.6, 12, 1.6), 1.0), (spot(3, -75.7, 6, 1.6, -18), 0.8),
+                                  (spot(44, -110, 9, 3.5, 24), 0.9), (spot(57, -126, 9, 3, 40), 0.8), (spot(62.5, -150, 1.8, 7), 0.8), (spot(46.4, 10, 1.0, 5), 0.8), (spot(9, 39, 4, 2.5), 0.7), (spot(42.6, 44, 1, 5, -12), 0.7), (spot(61, 59, 8, 1.2), 0.6), (spot(64.5, 13.5, 5, 1.6, -40), 0.6),
+                                  (spot(-28, 28.8, 3, 1.5), 0.5), (spot(-5, 141, 1.2, 6, -14), 0.6), (spot(64, 140, 4, 9), 0.6), (spot(32, -5, 1.2, 5, 20), 0.6), (spot(33, 47, 5, 1.6, 45), 0.6)))
     g = g + (colour("a9794f") - g) * np.clip(high * (0.85 + 0.22 * n2), 0, 0.9)[..., None]
     g = g * (1 + 0.025 * n2[..., None])
     ice = np.clip(sum((spot(74, -41, 9, 17), spot(66, -45, 5, 7))) * 2.4 + (LA < -60) * 2.0 + np.clip((np.abs(LA) - 79) / 4, 0, 1), 0, 1)[..., None]
@@ -101,7 +117,7 @@ def main():
     # lakes and rivers, the line of the coast
     water = np.maximum(soft(lakes, 1.2), soft(rivers, 1.0) * 0.8)[..., None] * land
     c = c + (colour("5b97b5") - c) * water
-    coast = soft(drawn(data["land"], 5), 1.0)[..., None]
+    coast = soft(drawn([q for line in data["land"] + data["seas"] for q in shore(line)], 5, False), 1.0)[..., None]
     c = c + (colour("3b5a63") - c) * coast * 0.75
     # the net of degrees
     net = Image.new("L", (W, H), 0)

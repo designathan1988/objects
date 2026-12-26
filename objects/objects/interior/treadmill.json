@@ -22,8 +22,7 @@
   {"id": "bw", "is": "w - 0.28"},
   {"id": "bl", "is": "d - 0.5"},
   {"id": "bz", "is": "0.21"},
-  {"id": "pitch", "is": "0.3"},
-  {"id": "marks", "is": "floor((bl - 0.05) / 0.3)"},
+  {"id": "pitch", "is": "(bl - 0.07) / 2"},
   {"id": "cy_", "is": "h - 0.235"},
   {"id": "cz_", "is": "-d / 2 + 0.36"}
  ],
@@ -37,10 +36,8 @@
   {"shape": "box", "size": ["w - 0.2", 0.03, 0.05], "at": [0, 0.035, "i == 0 ? 0 : d / 2 - 0.3"], "count": 2, "material": "frame", "levels": [0, 1], "moves": "fold"},
   {"shape": "cyl", "size": [0.02, 0.05, 0.02], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.12)", "(0.02) + (-(0.05) / 2)", "d / 2 - 0.2"], "turn": [0, 0, 90], "count": 2, "material": "rubber", "levels": [0, 0], "moves": "fold", "today": "skip"},
   {"shape": "box", "size": [0.05, "dy - 0.11", 0.06], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.1)", 0, "d / 2 - 0.24"], "count": 2, "material": "plastic_black", "levels": [0, 1], "moves": "fold"},
-  {"shape": "box", "size": ["bw - 0.004", 0.0008, 0.02], "at": [0, "dy - 0.0018", "bz - bl / 2 + 0.02 + pitch * i"], "count": "kind == 0 ? marks : 0", "hide": ["bottom", "left", "right", "front", "back"], "material": "plastic_grey", "levels": [0, 0], "moves": "belt", "today": "skip"},
-  {"shape": "box", "size": [0.05, 0.0008, 0.05], "at": [0, "dy - 0.0018", "bz - bl / 2 + 0.02 + pitch * (i + 0.45)"], "count": "kind == 0 ? marks : 0", "hide": ["bottom", "left", "right", "front", "back"], "turn": [0, 45, 0], "material": "accent", "levels": [0, 0], "moves": "belt", "today": "skip"},
-  {"shape": "box", "size": ["bw - 0.004", 0.0008, 0.02], "at": [0, "dy - 0.0018", "bz - bl / 2 + 0.02 + pitch * i"], "count": "kind == 1 ? marks : 0", "hide": ["bottom", "left", "right", "front", "back"], "material": "plastic_grey", "levels": [0, 0], "moves": "belt_fold", "today": "skip"},
-  {"shape": "box", "size": [0.05, 0.0008, 0.05], "at": [0, "dy - 0.0018", "bz - bl / 2 + 0.02 + pitch * (i + 0.45)"], "count": "kind == 1 ? marks : 0", "hide": ["bottom", "left", "right", "front", "back"], "turn": [0, 45, 0], "material": "accent", "levels": [0, 0], "moves": "belt_fold", "today": "skip"},
+  {"shape": "box", "size": ["0.09 - 0.045 * (i % 2)", 0.0008, 0.012], "at": ["bw / 2 - 0.09", "dy - 0.0018", "bz - bl / 2 + 0.03 + pitch * floor(i / 2) + 0.022 * (i % 2)"], "count": "kind == 0 ? 4 : 0", "hide": ["bottom", "left", "right", "front", "back"], "material": "plastic_grey", "levels": [0, 0], "moves": "belt", "today": "skip"},
+  {"shape": "box", "size": ["0.09 - 0.045 * (i % 2)", 0.0008, 0.012], "at": ["bw / 2 - 0.09", "dy - 0.0018", "bz - bl / 2 + 0.03 + pitch * floor(i / 2) + 0.022 * (i % 2)"], "count": "kind == 1 ? 4 : 0", "hide": ["bottom", "left", "right", "front", "back"], "material": "plastic_grey", "levels": [0, 0], "moves": "belt_fold", "today": "skip"},
   {"shape": "prism", "size": ["w - 0.02"], "points": [["-d / 2", 0.03], ["-d / 2 + 0.44", 0.03], ["-d / 2 + 0.44", "dy + 0.012"], ["-d / 2 + 0.36", "dy + 0.09", 0.04], ["-d / 2 + 0.1", "dy + 0.09", 0.06], ["-d / 2", "dy - 0.02", 0.04]], "at": [0, 0, 0], "turn": [0, -90, 0], "round": 0.012, "material": "frame", "levels": [0, 2], "today": "skip"},
   {"shape": "box", "size": ["w - 0.3", 0.004, 0.05], "at": [0, "dy + 0.0885", "-d / 2 + 0.23"], "material": "accent", "levels": [0, 1]},
   {"shape": "box", "size": ["w * 0.4", 0.003, 0.008], "at": [0, "dy * 0.4 + 0.018 * i", "-d / 2 - 0.0002"], "count": 4, "material": "shadow_gap", "levels": [0, 0], "today": "skip"},
@@ -77,8 +74,8 @@
   {"shape": "box", "size": ["w", 0.14, 0.22], "at": [0, "h - 0.14", "-d / 2 + 0.25"], "round": 0.01, "material": "frame", "today": "only"}
  ],
  "moving": [
-  {"id": "belt", "name": {"pt": "Lona", "en": "Belt"}, "kind": "slide", "axis": [0, 0, 1], "open": "pitch", "seconds": 0.35, "loop": true, "each": "kind == 0 ? 1 : 0"},
-  {"id": "belt_fold", "name": {"pt": "Lona", "en": "Belt"}, "kind": "slide", "axis": [0, 0, 1], "open": "pitch", "seconds": 0.35, "loop": true, "on": "fold", "each": "kind == 1 ? 1 : 0"},
+  {"id": "belt", "name": {"pt": "Lona", "en": "Belt"}, "kind": "slide", "axis": [0, 0, 1], "open": "pitch", "seconds": "pitch * 1.17", "loop": true, "each": "kind == 0 ? 1 : 0"},
+  {"id": "belt_fold", "name": {"pt": "Lona", "en": "Belt"}, "kind": "slide", "axis": [0, 0, 1], "open": "pitch", "seconds": "pitch * 1.17", "loop": true, "on": "fold", "each": "kind == 1 ? 1 : 0"},
   {"id": "fold", "name": {"pt": "Prancha", "en": "Deck"}, "say": {"pt": ["Dobrar", "Baixar"], "en": ["Fold", "Lower"]}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, "dy - 0.06", "-d / 2 + 0.4"], "open": -72, "seconds": 1.6, "each": "kind == 1 ? 1 : 0"}
  ],
  "lights": [

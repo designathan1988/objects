@@ -1,0 +1,18 @@
+{"materials": [
+ ["globe_west_16", "paint", "#bcbcbc", null, 0.32, 0, null, null, {"tile_m": 0.25133, "coat": 0.35, "maps": {"color": "textures/globe_west_colour.jpg", "normal": "textures/globe_normal.jpg", "orm": "textures/globe_orm.jpg"}}],
+ ["globe_east_16", "paint", "#bcbcbc", null, 0.32, 0, null, null, {"tile_m": 0.25133, "coat": 0.35, "maps": {"color": "textures/globe_east_colour.jpg", "normal": "textures/globe_normal.jpg", "orm": "textures/globe_orm.jpg"}}],
+ ["globe_west_20", "paint", "#bcbcbc", null, 0.32, 0, null, null, {"tile_m": 0.31416, "coat": 0.35, "maps": {"color": "textures/globe_west_colour.jpg", "normal": "textures/globe_normal.jpg", "orm": "textures/globe_orm.jpg"}}],
+ ["globe_east_20", "paint", "#bcbcbc", null, 0.32, 0, null, null, {"tile_m": 0.31416, "coat": 0.35, "maps": {"color": "textures/globe_east_colour.jpg", "normal": "textures/globe_normal.jpg", "orm": "textures/globe_orm.jpg"}}],
+ ["globe_west_25", "paint", "#bcbcbc", null, 0.32, 0, null, null, {"tile_m": 0.3927, "coat": 0.35, "maps": {"color": "textures/globe_west_colour.jpg", "normal": "textures/globe_normal.jpg", "orm": "textures/globe_orm.jpg"}}],
+ ["globe_east_25", "paint", "#bcbcbc", null, 0.32, 0, null, null, {"tile_m": 0.3927, "coat": 0.35, "maps": {"color": "textures/globe_east_colour.jpg", "normal": "textures/globe_normal.jpg", "orm": "textures/globe_orm.jpg"}}],
+ ["globe_west_30", "paint", "#bcbcbc", null, 0.32, 0, null, null, {"tile_m": 0.47124, "coat": 0.35, "maps": {"color": "textures/globe_west_colour.jpg", "normal": "textures/globe_normal.jpg", "orm": "textures/globe_orm.jpg"}}],
+ ["globe_east_30", "paint", "#bcbcbc", null, 0.32, 0, null, null, {"tile_m": 0.47124, "coat": 0.35, "maps": {"color": "textures/globe_east_colour.jpg", "normal": "textures/globe_normal.jpg", "orm": "textures/globe_orm.jpg"}}],
+ ["globe_west_40", "paint", "#bcbcbc", null, 0.32, 0, null, null, {"tile_m": 0.62832, "coat": 0.35, "maps": {"color": "textures/globe_west_colour.jpg", "normal": "textures/globe_normal.jpg", "orm": "textures/globe_orm.jpg"}}],
+ ["globe_east_40", "paint", "#bcbcbc", null, 0.32, 0, null, null, {"tile_m": 0.62832, "coat": 0.35, "maps": {"color": "textures/globe_east_colour.jpg", "normal": "textures/globe_normal.jpg", "orm": "textures/globe_orm.jpg"}}],
+ ["globe_west_50", "paint", "#bcbcbc", null, 0.32, 0, null, null, {"tile_m": 0.7854, "coat": 0.35, "maps": {"color": "textures/globe_west_colour.jpg", "normal": "textures/globe_normal.jpg", "orm": "textures/globe_orm.jpg"}}],
+ ["globe_east_50", "paint", "#bcbcbc", null, 0.32, 0, null, null, {"tile_m": 0.7854, "coat": 0.35, "maps": {"color": "textures/globe_east_colour.jpg", "normal": "textures/globe_normal.jpg", "orm": "textures/globe_orm.jpg"}}],
+ ["globe_west_60", "paint", "#bcbcbc", null, 0.32, 0, null, null, {"tile_m": 0.94248, "coat": 0.35, "maps": {"color": "textures/globe_west_colour.jpg", "normal": "textures/globe_normal.jpg", "orm": "textures/globe_orm.jpg"}}],
+ ["globe_east_60", "paint", "#bcbcbc", null, 0.32, 0, null, null, {"tile_m": 0.94248, "coat": 0.35, "maps": {"color": "textures/globe_east_colour.jpg", "normal": "textures/globe_normal.jpg", "orm": "textures/globe_orm.jpg"}}],
+ ["globe_west_70", "paint", "#bcbcbc", null, 0.32, 0, null, null, {"tile_m": 1.09956, "coat": 0.35, "maps": {"color": "textures/globe_west_colour.jpg", "normal": "textures/globe_normal.jpg", "orm": "textures/globe_orm.jpg"}}],
+ ["globe_east_70", "paint", "#bcbcbc", null, 0.32, 0, null, null, {"tile_m": 1.09956, "coat": 0.35, "maps": {"color": "textures/globe_east_colour.jpg", "normal": "textures/globe_normal.jpg", "orm": "textures/globe_orm.jpg"}}]
+]}

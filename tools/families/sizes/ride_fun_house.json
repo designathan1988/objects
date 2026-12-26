@@ -3,42 +3,42 @@
   "fun_house": [
    [
     {
-     "w": 12.6
+     "w": 13.5
     },
-    "12.6 m"
-   ],
-   [
-    {
-     "w": 13,
-     "pa": "enamel_turquoise",
-     "pb": "enamel_red"
-    },
-    "13 m, red and turquoise"
-   ],
-   [
-    {},
-    "13.5 m, as it comes"
+    "13.5 m"
    ],
    [
     {
      "w": 14.5,
-     "lit": false
+     "pa": "enamel_turquoise",
+     "pb": "enamel_red"
     },
-    "14.5 m, without its bulbs"
+    "14.5 m, red and turquoise"
+   ],
+   [
+    {},
+    "15.5 m, as it comes"
    ],
    [
     {
-     "w": 15.5,
+     "w": 16,
+     "lit": false
+    },
+    "16 m, without its bulbs"
+   ],
+   [
+    {
+     "w": 17,
      "pa": "enamel_orange",
      "pb": "enamel_blue"
     },
-    "15.5 m, blue and orange"
+    "17 m, blue and orange"
    ],
    [
     {
-     "w": 17
+     "w": 18
     },
-    "17 m"
+    "18 m"
    ]
   ]
  }
