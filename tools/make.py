@@ -205,10 +205,12 @@ def main(args):
     drawn = ThreadPoolExecutor(1).submit(ask, jobs)
     asked, faults = judge(ids, paths)
     told = drawn.result()
+    slow = {line.split(":")[0]: line.split(": ", 1)[1] for line in subprocess.run(["node", "tools/speed.mjs", *ids], cwd=HERE, capture_output=True, text=True).stdout.split("\n") if "TOO SLOW" in line}
     if "--done" in args:
         done_.wait()
     for i in ids:
         mine = [f for k, f in faults if k == i] + [t["fault"] for t in told if t["id"] == i and "fault" in t]
+        mine += [slow[i] + ": say a long sum once, in the recipe's own `let`, not in every point and copy"] if i in slow else []
         mine += far_enough(i) if not any("fault" in t for t in told if t["id"] == i) else []
         main_ = next(t for t in told if t["out"].endswith(f"make/{i}.png"))
         print(f"{i}: {main_.get('parts')} parts, {main_.get('triangles')} triangles{beside(i) if 'fault' not in main_ else ''}: " + ("ok" if not mine else ""))

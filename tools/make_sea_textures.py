@@ -142,7 +142,8 @@ def shark_whole():
         for b in range(int(SHARK / step) + 1):
             if chance.uniform() < 0.12:
                 continue
-            x, y, q = (a + 0.5 + chance.uniform(-0.28, 0.28)) * step, (b + 0.5 * (a % 2) + chance.uniform(-0.28, 0.28)) * step, step * chance.choice([0.13, 0.19, 0.26], p=[0.35, 0.45, 0.2]) * (0.7 if x < 0.12 else 1)
+            x, y = (a + 0.5 + chance.uniform(-0.28, 0.28)) * step, (b + 0.5 * (a % 2) + chance.uniform(-0.28, 0.28)) * step
+            q = step * chance.choice([0.13, 0.19, 0.26], p=[0.35, 0.45, 0.2]) * (0.7 if x < 0.12 else 1)
             for lap in (0, SHARK):
                 yy = 1 - (y + lap)
                 d.ellipse([(x - q) * size * 2, (yy - q) * size * 2, (x + q) * size * 2, (yy + q) * size * 2], fill=int(chance.uniform(140, 250)))

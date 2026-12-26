@@ -58,6 +58,8 @@ What keeps an object right when it is dragged:
 
 `at` is the foot of a `box`, `cyl` or `puff`. `turn` is in degrees about X, then Y, then Z; those three turn about their middle, the others about their origin.
 
+**An object is built again at every step of a drag.** `make.py` measures it (`node tools/speed.mjs ids`): at most 40 ms on the page for its parts, most take under 10. What costs time is a long sum repeated in every point and copy: say it once in the recipe's own `let`, and let the points take the result; a part's `let` is worked out again for each copy.
+
 Each part may also have:
 
 - `count`, `i` (which copy), `n` (how many) and `when`. Never call a sum `n` or `i`.
