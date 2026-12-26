@@ -28,7 +28,7 @@
  ["brick_buff", "stone", "#a08a70", "brick", 0.85, 0, "masonry", ["Tijolo pardo claro", "Buff brick"], {"tile_m": 1.05, "vary": 0.1, "detail": 0.7}],
  ["brick_umber", "stone", "#6f5644", "brick", 0.7, 0, "masonry", ["Tijolo pardo escuro", "Umber brick"], {"tile_m": 1.05, "vary": 0.1, "detail": 0.7}],
  ["herring_brown", "tile", "#80634a", "vault_herring", 0.42, 0, "tile", ["Tijoleta parda em espinha", "Brown herringbone tile"], {"tile_m": 1.697, "vary": 0.12, "coat": 0.5, "normal": 1.2}],
- ["herring_pale", "tile", "#cdbd98", "vault_herring", 0.45, 0, "tile", ["Tijoleta clara em espinha", "Pale herringbone tile"], {"tile_m": 1.697, "vary": 0.1, "coat": 0.4, "normal": 1.2}],
+ ["herring_pale", "tile", "#cdbd98", "vault_herring", 0.45, 0, "tile", ["Tijoleta clara em espinha", "Pale herringbone tile"], {"tile_m": 1.697, "vary": 0.06, "detail": 0.5, "coat": 0.4, "normal": 1.2}],
  ["herring_red", "tile", "#a3583a", "vault_herring", 0.6, 0, "tile", ["Tijoleta vermelha em espinha", "Red herringbone tile"], {"tile_m": 1.697, "vary": 0.14, "normal": 1.1}],
  ["band_checker", "tile", "#bcbcbc", "band_checker", 0.35, 0, "tile", ["Azulejo verde e creme", "Green and cream tiles"], {"tile_m": 0.9, "coat": 0.6}],
  ["roof_leads", "glass", "#cfd4dc", "roof_leads", 0.3, 0, "glass", ["Vidro de claraboia com chumbo", "Leaded skylight glass"], {"tile_m": 1.2, "alpha": 0.86, "coat": 0.4}]

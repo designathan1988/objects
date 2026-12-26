@@ -18,8 +18,8 @@
   {"id": "sky", "name": {"pt": "Claraboias", "en": "Skylights"}, "type": "choice", "default": "some", "options": [{"id": "none", "name": {"pt": "Nenhuma", "en": "None"}}, {"id": "some", "name": {"pt": "Um tramo sim, outro não", "en": "Every other bay"}}, {"id": "all", "name": {"pt": "Em todos os tramos", "en": "In every bay"}}]},
   {"id": "lamp", "name": {"pt": "Lustres", "en": "Hanging lamps"}, "type": "switch", "default": true},
   {"id": "web", "name": {"pt": "Tijoleta", "en": "Vault tiles"}, "type": "material", "kinds": ["tile", "masonry"], "default": "herring_brown"},
-  {"id": "band", "name": {"pt": "Face dos arcos", "en": "Face of the arches"}, "type": "material", "kinds": ["tile", "stone", "masonry"], "default": "band_checker"},
-  {"id": "trim", "name": {"pt": "Bordas", "en": "Edges"}, "type": "material", "kinds": ["masonry", "stone", "tile"], "default": "brick_umber"},
+  {"id": "band", "name": {"pt": "Face dos arcos", "en": "Face of the arches"}, "type": "material", "kinds": ["tile", "masonry", "plaster"], "default": "band_checker"},
+  {"id": "trim", "name": {"pt": "Bordas", "en": "Edges"}, "type": "material", "kinds": ["masonry", "tile", "plaster"], "default": "brick_umber"},
   {"id": "wall_", "name": {"pt": "Paredes", "en": "Walls"}, "type": "material", "kinds": ["masonry", "stone", "plaster"], "default": "brick_buff"},
   {"id": "ledge", "name": {"pt": "Soleira", "en": "Ledge"}, "type": "material", "kinds": ["stone"], "default": "rib_stone_pale", "when": "stand < 2"},
   {"id": "metal", "name": {"pt": "Lustre", "en": "Lamp"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass", "when": "lamp"}

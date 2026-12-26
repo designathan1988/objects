@@ -244,7 +244,7 @@ TIERS = 7  # the lines of the tiers, 0 to the most there can be; what each is wo
 def tier_lets():
     """The height of every line, the half width of the arch there (rt), and of the honeycomb's own line half its width (wt), how deep it lies (dt), how round it is (mt)."""
     line = lambda k, T: {f"yt{k}": lev(T), f"rt{k}": I.reach(f"yt{k}"), f"wt{k}": f"max(0.05, min(rt{k}, aa - 0.52 * cell0) - 0.014)", f"dt{k}": f"dl_ * (1 - 0.5 * pow(({T}) / tiers, 1.15))", f"mt{k}": f"min(1, 0.06 + 1.0 * ({T}) / tiers)"}
-    out = {"cm_": "nn_ - 2 * cb", "dl_": "dv - 0.05 - 1.0 * cell0"}
+    out = {"cm_": "nn_ - 2 * cb", "cn_": "nn_ / 2", "ch_": "cm_ / 2", "dl_": "dv - 0.05 - 1.0 * cell0"}
     for k in range(TIERS):
         out.update(line(k, str(k)))
     return {**out, **line("_half", "3.5"), **line("_last", "tiers")}
@@ -302,23 +302,24 @@ def cells_(when):
     hoods run back and down to the wall and end there in arches, and where two hoods meet a bracket tapers to the wall. In the two corners a great one reaches
     over two tiers. The lower edge climbs in steps from the corners to the middle of the wall. nn_: cells of a tier, an odd number, so that a broad one is in the middle."""
     n, many_ = "nn_", "(nn_ + 1)"
-    there = lambda t, m: f"min(abs({m} - cb), abs({m} - {n} + cb)) < ({t} == 0 ? 2 : {t} == 1 ? 2.5 : 99)"  # is there a cell of tier t with its middle at m
-    lean = lambda k: f"(min(abs({k} - cb), abs({k} - {n} + cb)) < 1.5 ? 0 : ({k}) % 2 == 0 ? -0.15 : 0.15)"  # feet of the even tiers move together in pairs
+    near_ = lambda m: f"abs(abs({m} - cn_) - ch_)"  # how many cells it is from the nearer corner
+    there = lambda t, m: f"{near_(m)} < ({t} == 0 ? 2 : {t} == 1 ? 2.5 : 99)"  # is there a cell of tier t with its middle at m
+    lean = lambda k: f"({near_(k)} < 1.5 ? 0 : ({k}) % 2 == 0 ? -0.15 : 0.15)"  # feet of the even tiers move together in pairs
     base = {"t_": f"floor(i / {many_})", "c_": f"i % {many_}", "ev": "t_ % 2 == 0 ? 1 : 0", "o_": "ev ? 0 : -0.5", **plan(0, "t_"), **plan(1, "t_ + 1"), "sg": "0.10 * ts_", "sh": "t_ == tiers - 1 ? 0 : 0.10 * ts_"}
     foot = lambda k: f"{k} + o_ + (ev ? {lean(k)} : 0)"
     crown = lambda k: f"{k} + o_ + 0.5 + (ev ? 0 : {lean(k)})"
     back = lambda a, b, f: {"le": f"max(0.02, sqrt((x{b} - x{a}) * (x{b} - x{a}) + (q{b} - q{a}) * (q{b} - q{a})))", "exe": f"(q{b} - q{a}) * {f}", "eqe": f"(x{a} - x{b}) * {f}"}  # into the vault, square to a chord
     mid = "(c_ + o_ + 0.5)"
-    great = f"(t_ == 0 && (c_ == cb - 1 || c_ == cb || c_ == {n} - cb - 1 || c_ == {n} - cb) || t_ == 1 && (c_ == cb || c_ == {n} - cb))"
+    great = f"(t_ < 2 && {near_(mid)} < 0.6)"
     carried = f"t_ > 0 && ({there('(t_ - 1)', mid + ' - 0.5')} || {there('(t_ - 1)', mid + ' + 0.5')})"
     one = {**base, **spot("a", foot("c_"), 0), **spot("b", foot("(c_ + 1)"), 0), **spot("c", crown("c_"), 1), **back("a", "b", 0.52), "hw": "min(rb_, 0.12 * le)", "nx": "(xa - xb) / le", "nq": "(qa - qb) / le", "fx": "-exe / (0.52 * le)", "fq": "-eqe / (0.52 * le)"}
     kite = {**base, **spot("a", foot("c_"), 0), **spot("c", crown("(c_ - 1)"), 1), **spot("d", crown("c_"), 1), **back("c", "d", 0.52)}
     in_tier = f"({when}) && c_ < {n} + (1 - ev) && !{great}"
     many = f"tiers * {many_}"
-    mine = dict(let=one, count=many, when=f"{in_tier} && {there('t_', mid)} && {carried}")
+    mine = dict(let={**one, "t_": f"floor(i / {many_}) + 1"}, count=f"(tiers - 1) * {many_}", when=f"{in_tier} && {there('t_', mid)} && {carried}")
     edged = dict(let=one, count=many, when=f"{in_tier} && {there('t_', mid)}")
     fk = "(c_ + o_)"
-    theirs = dict(let=kite, count=many, when=f"({when}) && (ev || c_ > 0) && !(t_ == 0 && (c_ == cb || c_ == {n} - cb)) && ({there('t_', fk + ' - 0.5')} || {there('t_', fk + ' + 0.5')})")
+    theirs = dict(let=kite, count=many, when=f"({when}) && (ev || c_ > 0) && !(t_ == 0 && {near_("c_")} < 0.5) && ({there('t_', fk + ' - 0.5')} || {there('t_', fk + ' + 0.5')})")
     at = [0, "spring + y0", "zv"]
     inner, out = "left right top bottom", []
     for lv, arc, rows_, hood in ((NEAR, (0, 1, 2, 3, 4), 5, QUARTER), ([1, 1], (0, 2, 4), 2, QUARTER[::2])):
@@ -366,7 +367,7 @@ def cells_(when):
         if fine:
             out.append(skin([[0, "-0.24 * ts_", 0], [0, "-0.08 * ts_", 0], [0, "0.10 * ts_", 0]], [[0.004, 0.004], ["rb_ * 0.72", 0.02], ["rb_ * 1.05", 0.024]], ["xa", "spring + y0", "zv - qa + 0.006"], "glaze_straw", lv, steps=1, around=4, turn=[0, "atan2(qd - qc, xc - xd)", 0], hide="top", **theirs))
         free = {**base, **spot("a", foot("c_"), 0, True), "ux": f"pa < cb - 0.01 || pa > {n} - cb + 0.01 ? 0 : 1", "uq": f"pa < cb - 0.01 ? -1 : pa > {n} - cb + 0.01 ? 1 : 0"}  # u: along the wall behind it, to the right as one looks at it
-        out.append(shell(3, [[f"{mix(Xa=1 - F, xa=F)} + {u} * rb_ * {num(0.10 + 0.75 * F ** 0.8)} * ux", f"-0.85 * ts_ * {num(down)} - {num(0.010 + (0.016 if u == 0 else 0))}", f"-({mix(Qa=1 - F, qa=F)} + {u} * rb_ * {num(0.10 + 0.75 * F ** 0.8)} * uq) + {num(0.008 * (1 - F))}"] for F, down in hood for u in (-1, 0, 1)], 0.012, at, "glaze_straw", lv, steps=1, hide="back bottom", let=free, count=f"3 * {many_}", when=f"({when}) && (ev || c_ > 0) && !(t_ == 0 && (c_ == cb || c_ == {n} - cb)) && ({there('t_', fk + ' - 0.5')} || {there('t_', fk + ' + 0.5')}) && (t_ == 0 || !({there('(t_ - 1)', fk)}))"))
+        out.append(shell(3, [[f"{mix(Xa=1 - F, xa=F)} + {u} * rb_ * {num(0.10 + 0.75 * F ** 0.8)} * ux", f"-0.85 * ts_ * {num(down)} - {num(0.010 + (0.016 if u == 0 else 0))}", f"-({mix(Qa=1 - F, qa=F)} + {u} * rb_ * {num(0.10 + 0.75 * F ** 0.8)} * uq) + {num(0.008 * (1 - F))}"] for F, down in hood for u in (-1, 0, 1)], 0.012, at, "glaze_straw", lv, steps=1, hide="back bottom", let=free, count=f"3 * {many_}", when=f"({when}) && (ev || c_ > 0) && !(t_ == 0 && {near_("c_")} < 0.5) && ({there('t_', fk + ' - 0.5')} || {there('t_', fk + ' + 0.5')}) && (t_ == 0 || !({there('(t_ - 1)', fk)}))"))
         # the great ones: their edge is that of the three small ones they take the place of, their hood goes to the two walls and into the corner
         big = {"m_": f"i == 0 ? cb : {n} - cb", **plan(0, "0"), **plan(1, "1"), **plan(2, "2"), **spot("a", "m_ - 1", 0, True), **spot("b", "m_ + 1", 0, True), **spot("g", "m_ - 0.5", 1, True), **spot("h", "m_ + 0.5", 1, True), **spot("c", "m_", 2, True), **back("a", "b", 0.52), "hw": "rb_", "nx": "(xa - xb) / le", "nq": "(qa - qb) / le", "fx": "-exe / (0.52 * le)", "fq": "-eqe / (0.52 * le)"}
         edge = [(dict(b=1 - ARC[e][0], h=ARC[e][0]), ARC[e][1], -1, e) for e in arc] + [(dict(h=1 - ARC[e][0], c=ARC[e][0]), 1 + ARC[e][1], -1, e) for e in arc[1:]]
