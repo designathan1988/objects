@@ -1,5 +1,5 @@
 """Pictures for the doors and windows of other lands, drawn here from nothing: tile painted with stems, flowers and leaves, its borders, and the small panes of old glass.
-Usage: python3 tools/make_openings_textures.py      writes arabesque, arabesque_band, glass_flowers, glass_scroll, glass_beads into objects/textures
+Usage: python3 tools/make_openings_textures.py      writes cable, arabesque, arabesque_band, glass_flowers, glass_scroll, glass_beads and the pictures card_glass_*.png into objects/textures
 Every one closes on itself on all four sides. They carry their own colours: a material that uses one is #ffffff."""
 import math, os, sys
 import numpy as np
@@ -221,7 +221,186 @@ def beads():
     save("glass_beads", weather(sh.im, rng), sh.h, 3.0, 0.16, 0.3, 512)
 
 
+BLUE, RED, GREEN, GOLD, WHITE, DEEP, PALE = ["#1f3fa6", "#2a55c4", "#18308a", "#3b6fd6"], ["#a8161f", "#c22a33", "#8d101b", "#b51d28"], ["#2f7d4a", "#3f9a5a", "#226238"], ["#e1b13c", "#d39a28", "#edc65c"], ["#ece9d8", "#dcdcc8", "#f4f1e2"], ["#4a1f6e", "#5a2a86"], ["#8fb6d8", "#a9c9de"]
+
+
+class Glass:
+    """A picture of leaded glass on nothing: every piece of its own colour, dark leads between. Lengths are shares of half the canvas, from its middle, y up."""
+    def __init__(self, seed, wide=1024, high=1024):
+        self.w, self.h_, self.rng = wide * 2, high * 2, np.random.default_rng(seed)
+        self.im, self.mask = Image.new("RGB", (self.w, self.h_), "#0d0f12"), Image.new("L", (self.w, self.h_), 0)
+        self.d, self.m, self.k = ImageDraw.Draw(self.im), ImageDraw.Draw(self.mask), wide
+
+    def px(self, p):
+        return [(self.w / 2 + x * self.k, self.h_ / 2 - y * self.k) for x, y in p]
+
+    def piece(self, p, colours, lead=9, shade=True):
+        c = colours[self.rng.integers(len(colours))]
+        c = [int(c[k:k + 2], 16) for k in (1, 3, 5)]
+        f = 0.86 + 0.3 * self.rng.random()
+        q = self.px(p)
+        self.d.polygon(q, fill=tuple(int(min(255, v * f)) for v in c))
+        self.m.polygon(q, fill=255)
+        self.d.line(q + q[:2], fill="#0d0f12", width=lead, joint="curve")
+        self.m.line(q + q[:2], fill=255, width=lead, joint="curve")
+
+    def ring(self, r0, r1, n, colours, x=0.0, y=0.0, a0=0.0, a1=360.0, lead=9, by_turns=True):
+        for k in range(n):
+            a, b = math.radians(a0 + (a1 - a0) * k / n), math.radians(a0 + (a1 - a0) * (k + 1) / n)
+            s = [a + (b - a) * j / 5 for j in range(6)]
+            self.piece([(x + r1 * math.cos(v), y + r1 * math.sin(v)) for v in s] + [(x + r0 * math.cos(v), y + r0 * math.sin(v)) for v in s[::-1]], colours[k % len(colours)] if by_turns else colours, lead)
+
+    def disc(self, x, y, r, colours, lead=9):
+        self.piece([(x + r * math.cos(t), y + r * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 41)[:-1]], colours, lead)
+
+    def leaf(self, x, y, length, wide, deg, colours, curl=0.0, lead=8, vein=True):
+        c, s, a, b, mid = math.cos(math.radians(deg)), math.sin(math.radians(deg)), [], [], []
+        for k in range(15):
+            t = k / 14
+            m, h = curl * length * math.sin(t * math.pi) * 0.6, wide / 2 * math.sin(math.pi * t ** 0.8) ** 0.85 if 0 < k < 14 else 0
+            for out, d in ((a, h), (b, -h), (mid, 0)):
+                u, v = t * length, m + d
+                out.append((x + u * c - v * s, y + u * s + v * c))
+        self.piece(a + b[::-1], colours, lead)
+        if vein:
+            self.d.line(self.px(mid[1:-3]), fill="#20242a", width=4)
+
+    def beads(self, r0, r1, n, x=0.0, y=0.0, a0=0.0, a1=360.0, pair=None):
+        self.ring(r0, r1, n, pair or [RED, BLUE], x, y, a0, a1)
+        for k in range(n):
+            a = math.radians(a0 + (a1 - a0) * (k + 0.5) / n)
+            self.disc(x + (r0 + r1) / 2 * math.cos(a), y + (r0 + r1) / 2 * math.sin(a), (r1 - r0) * 0.27, WHITE if k % 2 else GOLD, 6)
+
+    def medal(self, x, y, r, ground, inner, n=8, border=True):
+        """Border of beads, a ring of leaves that follow one another, a flower in the middle."""
+        r1 = r
+        if border:
+            self.ring(r * 0.965, r, 36, [WHITE], x, y, lead=6)
+            self.beads(r * 0.83, r * 0.96, 24, x, y)
+            self.ring(r * 0.795, r * 0.828, 30, [WHITE], x, y, lead=6)
+            r1 = r * 0.79
+        self.ring(r1 * 0.62, r1, 2 * n, [ground], x, y)
+        for k in range(n):
+            a = 360 * k / n
+            for d, colours, turn, size in ((0.0, GREEN, 58, 0.52), (180 / n, WHITE if k % 2 else GOLD, 40, 0.36)):
+                q = math.radians(a + d)
+                self.leaf(x + r1 * 0.68 * math.cos(q), y + r1 * 0.68 * math.sin(q), r1 * size, r1 * 0.17, a + d + turn, colours, 0.35)
+        self.ring(r1 * 0.58, r1 * 0.625, 3 * n, [WHITE], x, y, lead=6)
+        self.ring(r1 * 0.2, r1 * 0.575, n, [inner], x, y, 180 / n, 360 + 180 / n)
+        for k in range(n):
+            self.leaf(x, y, r1 * 0.54, r1 * 0.23, 360 * (k + 0.5) / n, RED if inner is BLUE else BLUE, 0, 8, False)
+        for k in range(n):
+            self.leaf(x, y, r1 * 0.5, r1 * 0.21, 360 * k / n, WHITE, 0, 8)
+        self.disc(x, y, r1 * 0.15, GOLD)
+        self.ring(r1 * 0.07, r1 * 0.115, 6, [RED], x, y, lead=5)
+
+    def quarries(self, x0, x1, y0, y1, step, a=BLUE, b=RED, tall=1.35):
+        """Lozenges with a small red flower where they meet."""
+        nx, ny = int((x1 - x0) / step) + 2, int((y1 - y0) / (step * tall)) + 2
+        for j in range(-1, 2 * ny):
+            for i in range(-1, nx):
+                x, y = x0 + (i + (0.5 if j % 2 else 0)) * step, y0 + j * step * tall / 2
+                self.piece([(x, y - step * tall / 2), (x + step / 2, y), (x, y + step * tall / 2), (x - step / 2, y)], a, 8)
+        for j in range(-1, 2 * ny):
+            for i in range(-1, nx):
+                x, y = x0 + (i + (0.5 if j % 2 else 0)) * step, y0 + (j + 1) * step * tall / 2
+                for k in range(4):
+                    self.leaf(x, y, step * 0.25, step * 0.15, 90 * k + 45, b, 0, 5, False)
+                self.disc(x, y, step * 0.055, WHITE, 4)
+
+    def keep(self, p):
+        """Nothing outside this outline stays."""
+        m = Image.new("L", (self.w, self.h_), 0)
+        ImageDraw.Draw(m).polygon(self.px(p), fill=255)
+        self.mask = Image.fromarray(np.minimum(np.asarray(self.mask), np.asarray(m)))
+
+    def save(self, name, full=False):
+        n = np.asarray(Image.fromarray(np.uint8(self.rng.random((90, 90)) * 255)).resize((self.w, self.h_), Image.BICUBIC), float) / 255
+        m = np.asarray(Image.fromarray(np.uint8(self.rng.random((400, 36)) * 255)).resize((self.w, self.h_), Image.BICUBIC), float) / 255
+        a = np.asarray(self.im, float) * (0.84 + 0.22 * n + 0.14 * m)[..., None]
+        im = Image.fromarray(np.uint8(np.clip(a, 0, 255))).convert("RGBA")
+        im.putalpha(Image.new("L", im.size, 255) if full else self.mask)
+        im.resize((self.w // 4, self.h_ // 4), Image.LANCZOS).save(os.path.join(OUT, f"card_{name}.png"), optimize=True)
+
+
+def medals():
+    g = Glass(11)
+    g.medal(0, 0, 0.99, BLUE, RED)
+    g.save("glass_medal_blue")
+    g = Glass(12)
+    g.medal(0, 0, 0.99, RED, BLUE)
+    g.save("glass_medal_red")
+    g = Glass(13)  # the eye of a rose
+    g.ring(0.955, 0.99, 48, [WHITE], lead=6)
+    g.beads(0.83, 0.95, 36)
+    for k in range(12):
+        a = math.radians(30 * k)
+        g.ring(0.6, 0.825, 1, [RED if k % 2 else BLUE], 0, 0, 30 * k - 15, 30 * k + 15)
+        g.leaf(0.6 * math.cos(a), 0.6 * math.sin(a), 0.21, 0.13, 30 * k, WHITE if k % 2 else GOLD, 0)
+    g.medal(0, 0, 0.6, RED, BLUE, 12, False)
+    g.save("glass_eye")
+
+
+def petal():
+    """A light that widens from its foot to a head of three lobes: 1 wide, 1.42 high."""
+    g = Glass(14, 1024, 1456)
+    top = 1456 / 1024
+    g.quarries(-1, 1, -top, top, 0.34)
+    for s in (-1, 1):  # borders along the slanting sides
+        for k in range(14):
+            y0, y1 = -top + 1.75 * k / 14, -top + 1.75 * (k + 1) / 14
+            e = lambda y: s * (0.42 + 0.5 * (y + top) / 1.75)
+            g.piece([(e(y0), y0), (e(y1), y1), (e(y1) - s * 0.13, y1), (e(y0) - s * 0.13, y0)], RED if k % 2 else WHITE)
+    g.medal(0, 0.42, 0.66, RED, BLUE, 8)
+    for k in range(3):
+        g.leaf(0, -top + 0.12, 0.62 - 0.12 * (k != 1), 0.24, 90 + (k - 1) * 24, [GREEN, GOLD, GREEN][k], 0)
+    g.save("glass_petal", True)
+
+
+def moon():
+    """What a half circle at the rim holds: 2 wide, 1 high, its round side down; the rim's own curve along the top."""
+    g = Glass(15, 1024, 560)
+    top = 560 / 1024
+    for k in range(9):
+        for j in range(4):
+            q = lambda a, b: (-1 + 2 * a / 9 + 0.05 * math.sin(3 * a + 5 * b), -top + 2 * top * b / 4 + 0.05 * math.cos(4 * a + b))
+            g.piece([q(k, j), q(k + 1, j), q(k + 1, j + 1), q(k, j + 1)], RED)
+    for s in (-1, 1):
+        for x, y, l, w, a, c in ((0.42, -0.02, 0.4, 0.2, 14, GREEN), (0.46, -0.06, 0.34, 0.17, -38, WHITE), (0.62, 0.05, 0.3, 0.16, 48, GOLD), (0.42, 0.06, 0.3, 0.15, 62, BLUE)):
+            g.leaf(s * x, y, l, w, a if s > 0 else 180 - a, c, 0.2 * s)
+    for k in range(20):
+        x0, x1 = -1 + k / 10, -1 + (k + 1) / 10
+        c = lambda x: top - 0.10 * x * x
+        g.piece([(x0, c(x0) - 0.17), (x1, c(x1) - 0.17), (x1, c(x1)), (x0, c(x0))], BLUE if k % 2 else RED)
+        g.disc((x0 + x1) / 2, c((x0 + x1) / 2) - 0.085, 0.034, WHITE, 5)
+    g.medal(0, -0.1, 0.42, BLUE, RED, 8)
+    g.save("glass_moon", True)
+
+
+def quatre():
+    g = Glass(16)
+    n = 9
+    for i in range(n):
+        for j in range(n):
+            x, y = -1 + 2 * i / n, -1 + 2 * j / n
+            g.piece([(x, y), (x + 2 / n, y), (x + 2 / n, y + 2 / n), (x, y + 2 / n)], BLUE if (i + j) % 2 else GOLD)
+    for k in range(4):
+        g.leaf(0, 0, 0.82, 0.36, 90 * k, WHITE)
+        g.leaf(0, 0, 0.5, 0.2, 90 * k + 45, RED)
+    g.disc(0, 0, 0.15, GOLD)
+    g.save("glass_quatre", True)
+
+
+def cable():
+    """The lie of a twisted cable of glazed tile: ridges that lean, close to one another; one picture is two strands. A colour of the palette tints it."""
+    y, x = np.mgrid[0:S, 0:S] / S
+    h = np.abs(np.sin(2 * np.pi * (x + y))) ** 0.55
+    c = 0.30 + 0.72 * h
+    im = Image.fromarray(np.uint8(np.clip(np.dstack([c, c, c]), 0, 1) * 255))
+    save("cable", im, Image.fromarray(np.uint8(h * 255)), 16.0, 0.10, 0.6, 256)
+
+
 if __name__ == "__main__":
-    for f in (arabesque, band, flowers, scroll, beads):
+    for f in (medals, petal, moon, quatre, cable, arabesque, band, flowers, scroll, beads):
         f()
         print(f.__name__)

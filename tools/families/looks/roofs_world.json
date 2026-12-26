@@ -1,9 +1,59 @@
 {
- "roof_asian": {"values": {"w": 9, "d": 6.6, "h": 4.2, "eave": 1.3, "lift": 0.7}, "shot": {"raise": 12}},
- "roof_tier": {"values": {"w": 4.4, "d": 4.4, "h": 12, "tiers": 5, "eave": 1.3, "lift": 0.35}, "shot": {"raise": 6}},
- "roof_gambrel": {"shot": {"azimuth": 58, "raise": 10}},
- "roof_half_hip": {"shot": {"azimuth": 58, "raise": 10}},
- "roof_polygon": {"shot": {"raise": 8}},
- "roof_horn": {"shot": {"azimuth": 48, "raise": 8}},
- "roof_thai": {"shot": {"azimuth": 52, "raise": 9}}
+ "roof_asian": {
+  "values": {
+   "w": 10,
+   "d": 6.6,
+   "h": 4.7,
+   "eave": 1.6,
+   "lift": 0.7,
+   "carry": "double"
+  },
+  "shot": {
+   "raise": 3,
+   "azimuth": 28
+  }
+ },
+ "roof_tier": {
+  "values": {
+   "w": 5.4,
+   "d": 5.4,
+   "h": 17,
+   "tiers": 5,
+   "eave": 2.2,
+   "lift": 0.25
+  },
+  "shot": {
+   "raise": -3,
+   "azimuth": 25
+  }
+ },
+ "roof_gambrel": {
+  "shot": {
+   "azimuth": 58,
+   "raise": 10
+  }
+ },
+ "roof_half_hip": {
+  "shot": {
+   "azimuth": 58,
+   "raise": 10
+  }
+ },
+ "roof_polygon": {
+  "shot": {
+   "raise": 8
+  }
+ },
+ "roof_horn": {
+  "shot": {
+   "azimuth": 48,
+   "raise": 8
+  }
+ },
+ "roof_thai": {
+  "shot": {
+   "azimuth": 52,
+   "raise": 9
+  }
+ }
 }

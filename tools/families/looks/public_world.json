@@ -25,12 +25,6 @@
    "raise": 26
   }
  },
- "telescope": {
-  "shot": {
-   "azimuth": 215,
-   "raise": 12
-  }
- },
  "theatre_box": {
   "shot": {
    "azimuth": 16,

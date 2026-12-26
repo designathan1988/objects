@@ -252,7 +252,10 @@ def blob(K, a, b, line, m, lv=NEAR, wide=(1, 0, 0), across=1.0, flow=None, **k):
         z = cross_((0, 0, 1), y) if abs(y[2]) < 0.9 else cross_((1, 0, 0), y)
     z = unit_(z)
     x = cross_(y, z)
-    turn = [math.degrees(math.atan2(y[2], z[2])), math.degrees(math.asin(max(-1.0, min(1.0, -x[2])))), math.degrees(math.atan2(x[1], x[0]))]
+    if abs(x[2]) > 0.999999:  # its broad side lies along z: two of the three turns fall together
+        turn = [math.degrees(math.atan2(-z[1], y[1])), -90.0 if x[2] > 0 else 90.0, 0.0]
+    else:
+        turn = [math.degrees(math.atan2(y[2], z[2])), math.degrees(math.asin(max(-1.0, min(1.0, -x[2])))), math.degrees(math.atan2(x[1], x[0]))]
     line = [[r, s_ * long_] for r, s_ in line]
     flow = max(q[0] for q in line) > 0.03 if flow is None else flow
     return K.lathe(smooth(line) if flow else line, m, lv, a, oval=across, turn=[round(v, 4) for v in turn], **k)
@@ -261,10 +264,13 @@ def blob(K, a, b, line, m, lv=NEAR, wide=(1, 0, 0), across=1.0, flow=None, **k):
 def limb(K, points, m, lv=NEAR, many=4, **k):
     """A tapering, bending round thing (a horn, an arm, a lock of hair): `points` are (x, y, z, radius)."""
     line, out = through(points, many), []
+    way = [[q[j] - p[j] for j in range(3)] for p, q in zip(line, line[1:])]
+    bend = lambda u, v: math.acos(max(-1.0, min(1.0, sum(c * d for c, d in zip(u, v)) / (math.hypot(*u) * math.hypot(*v)))))
+    close = max((bend(u, v) for u, v in zip(way, way[1:])), default=0.0) / 2  # how far two pieces must run into each other at their joint
     for a, b in zip(line, line[1:]):
         d = [b[j] - a[j] for j in range(3)]
         L = math.sqrt(sum(c * c for c in d))
-        e = 0.06 * (a[3] + b[3])
+        e = math.tan(close) * (a[3] + b[3]) * 1.02
         mid = [(a[j] + b[j]) / 2 for j in range(3)]
         out.append(K.cyl(max(a[3], 0.0008), L + e, m, lv, (mid[0], mid[1] - (L + e) / 2, mid[2]), top=max(b[3], 0.0008), turn=[round(math.degrees(math.atan2(math.hypot(d[0], d[2]), d[1])), 3), round(math.degrees(math.atan2(d[0], d[2])), 3), 0], **k))
     return out
@@ -1314,6 +1320,644 @@ def order_column(K, tall, order, m="body", rich="1"):
     return out
 
 
+# ------------------------------------------------------------------ what several of them share
+
+
+def cluster(circles, seg=0):
+    """The plan of round shafts grown together, circles (x, y, r) round the origin. `seg`: straight pieces for each arc; 0 leaves true arcs."""
+    reach = lambda t, c: (lambda b, q: b + math.sqrt(q) if q >= 0 else -1)(c[0] * math.cos(t) + c[1] * math.sin(t), c[2] ** 2 - (c[0] * math.sin(t) - c[1] * math.cos(t)) ** 2)
+    N, best = 2880, []
+    for k in range(N):
+        t = 2 * math.pi * (k + 0.5) / N
+        best.append(max(range(len(circles)), key=lambda j: reach(t, circles[j])))
+    cuts = [k for k in range(N) if best[k] != best[k - 1]] or [0]
+    out = []
+    for a, b in zip(cuts, cuts[1:] + [cuts[0] + N]):
+        c = circles[best[a]]
+        ends = [(reach(t, c) * math.cos(t) - c[0], reach(t, c) * math.sin(t) - c[1]) for t in (2 * math.pi * a / N, 2 * math.pi * b / N)] if len(cuts) > 1 else [(c[2], 0), (c[2], 0)]
+        t0, t1 = (math.atan2(y, x) for x, y in ends)
+        turn = (t1 - t0) % (2 * math.pi) or 2 * math.pi
+        many = seg or max(1, math.ceil(turn / math.radians(100)))
+        for j in range(many):
+            t = t0 + turn * j / many
+            out.append([c[0] + c[2] * math.cos(t), c[1] + c[2] * math.sin(t)] + ([] if seg else [0, c[2] * (1 - math.cos(turn / many / 2))]))
+    return out
+
+
+def corinthian(K, m="body", rib=0.0, rows=8, lv=MID, high=1.1):
+    """A bell with two rows of leaves, four scrolls and a hollow-sided plate; 1.1 high on a shaft of 0.42."""
+    abacus = [q for j in range(4) for q in (lambda c, s_: [[0.7 * c - 0.54 * s_, 0.7 * s_ + 0.54 * c, 0, 0], [0.54 * c - 0.7 * s_, 0.54 * s_ + 0.7 * c, 0, -0.09]])(math.cos(math.radians(90 * j)), math.sin(math.radians(90 * j)))]
+    return [K.lathe([[0.43, 0], [0.45, 0.6], [0.58, 0.97]], m), K.leaf([(0.45, 0.0, 0.12), (0.51, 0.28, 0.155), (0.62, 0.43, 0.08), (0.68, 0.35, 0.02)], rows, m, lv, rib=max(rib, 0.3), thick=0.035),
+            K.leaf([(0.46, 0.25, 0.1), (0.54, 0.62, 0.13), (0.67, 0.77, 0.07), (0.72, 0.69, 0.02)], rows, m, lv, phase=f"{180 / rows}", rib=rib, thick=0.035),
+            K.round(("tube", 0.05, [[0, -0.42, -0.24], [0, -0.1, -0.12], [0, 0.04, 0.03]]), 4, 0.72, K.high(0.9), m, NEAR, phase=45, section="flat", thick=0.05), K.cyl(0.085, 0.14, m, NEAR, [f"{K.v(0.74)} * sin(i * 90 + 45)", 0.8, f"{K.v(0.74)} * cos(i * 90 + 45)"], count=4, turn=[0, "i * 90 + 45", 90]), K.plan(abacus, 0.13, m, ALL, (0, 0.97, 0)), K.round(("box", 0.14, 0.13, 0.06), 4, 0.6, K.high(0.97), m, NEAR)]
+
+
+def order_column(K, tall, order, m="body", rich="1"):
+    """A classical column whose foot is at K.y: order 0 plain, 1 Doric, 2 Ionic, 3 Corinthian. `tall` is a formula, the unit its diameter."""
+    base = 0 if order == 1 else 0.5
+    head = {0: 0.5, 1: 0.52, 2: 0.52, 3: 1.1}[order]
+    top_y = f"{K.y} + {tall} - {K.v(head)}"
+    T = Kit(K.u, top_y)
+    shaft = f"({tall}) - {K.v(base + head)}"
+    body = lambda cut: [["%s * %s" % (K.u, 0.5 - cut), K.v(base)], [K.v(0.495 - cut), f"{K.v(base)} + ({shaft}) * 0.35"], [K.v(0.42 - cut), f"{K.v(base)} + {shaft}"]]
+    out = [K.lathe(body(0), m, NEAR if order else MID, when=f"!({rich})" if order else None), *([K.lathe(body(0.032), m, NEAR, when=rich), K.lathe(body(0), m, [1, 1])] if order else []), K.cyl(0.49, shaft, m, FAR, (0, base, 0), top=0.42)]
+    if base:
+        out += [K.box(1.32, 0.15, 1.32, m, ALL, round=0.008), K.lathe([[0.61, 0.15], [0.655, 0.23], [0.61, 0.31], [0.55, 0.36], [0.59, 0.43], [0.5, 0.5]] if order else [[0.6, 0.15], [0.66, 0.22], [0.66, 0.31], [0.57, 0.4], [0.5, 0.5]], m, MID)]
+    if order and rich:
+        flutes = f"({rich}) ? {20 if order == 1 else 24} : 0"
+        for lo, hi, a, b in ((0.0, 0.35, 0.5, 0.495), (0.35, 0.985, 0.495, 0.4215)):
+            out.append(K.box(0.05, f"({shaft}) * {hi - lo:.3f}", 0.07, m, NEAR, [f"{K.v((a + b) / 2 - 0.034)} * sin(i * 360 / n)", f"{K.high(base)} + ({shaft}) * {lo}", f"{K.v((a + b) / 2 - 0.034)} * cos(i * 360 / n)"], count=flutes, turn=[f"-atan2({K.v(a - b)}, ({shaft}) * {hi - lo:.3f})", "i * 360 / n", 0], hide="top bottom back"))
+    if order < 2:
+        out += [T.lathe([[0.42, 0.0], [0.46, 0.03], [0.46, 0.09], [0.43, 0.11], [0.44, 0.16], [0.6, 0.27], [0.62, 0.32], [0.4, 0.33]] if order == 0 else [[0.42, 0.0], [0.445, 0.05], [0.53, 0.17], [0.63, 0.3], [0.5, 0.33]], m, NEAR), T.cyl(0.42, 0.33, m, [1, 1], top=0.62), T.box(1.32, head - 0.32, 1.32, m, ALL, (0, 0.32, 0), round=0.006)]
+    if order == 2:
+        curl = [[0.2 * (1 - k / 15) * math.cos(math.radians(90 - 50 * k)), 0.2 * (1 - k / 15) * math.sin(math.radians(90 - 50 * k)), 0] for k in range(13)]
+        out += [T.lathe([[0.42, 0.0], [0.45, 0.05], [0.43, 0.1], [0.53, 0.22], [0.54, 0.3]], m, MID), T.box(1.08, 0.16, 0.94, m, ALL, (0, 0.27, 0), round=0.006), T.cyl(0.2, 0.96, m, ALL, [f"{sx} * {K.v(0.52)}", -0.25, 0], count=2, turn=[90, 0, 0]),
+                *[T.tube(0.022, [[q * a, b, 0] for a, b, _ in curl], m, NEAR, [f"{q} * {K.v(0.52)}", 0.23, f"{sx} * {K.v(0.485)}"], count=2, section="square") for q in (-1, 1)], T.box(1.2, head - 0.42, 1.12, m, ALL, (0, 0.42, 0), round=0.006)]
+    if order == 3:
+        out += corinthian(T, m)
+    return out
+
+
+# ------------------------------------------------------------------ what several of them share
+
+
+def cluster(circles, seg=0):
+    """The plan of round shafts grown together, circles (x, y, r) round the origin. `seg`: straight pieces for each arc; 0 leaves true arcs."""
+    reach = lambda t, c: (lambda b, q: b + math.sqrt(q) if q >= 0 else -1)(c[0] * math.cos(t) + c[1] * math.sin(t), c[2] ** 2 - (c[0] * math.sin(t) - c[1] * math.cos(t)) ** 2)
+    N, best = 2880, []
+    for k in range(N):
+        t = 2 * math.pi * (k + 0.5) / N
+        best.append(max(range(len(circles)), key=lambda j: reach(t, circles[j])))
+    cuts = [k for k in range(N) if best[k] != best[k - 1]] or [0]
+    out = []
+    for a, b in zip(cuts, cuts[1:] + [cuts[0] + N]):
+        c = circles[best[a]]
+        ends = [(reach(t, c) * math.cos(t) - c[0], reach(t, c) * math.sin(t) - c[1]) for t in (2 * math.pi * a / N, 2 * math.pi * b / N)] if len(cuts) > 1 else [(c[2], 0), (c[2], 0)]
+        t0, t1 = (math.atan2(y, x) for x, y in ends)
+        turn = (t1 - t0) % (2 * math.pi) or 2 * math.pi
+        many = seg or max(1, math.ceil(turn / math.radians(100)))
+        for j in range(many):
+            t = t0 + turn * j / many
+            out.append([c[0] + c[2] * math.cos(t), c[1] + c[2] * math.sin(t)] + ([] if seg else [0, c[2] * (1 - math.cos(turn / many / 2))]))
+    return out
+
+
+def corinthian(K, m="body", rib=0.0, rows=8, lv=MID, high=1.1):
+    """A bell with two rows of leaves, four scrolls and a hollow-sided plate; 1.1 high on a shaft of 0.42."""
+    abacus = [q for j in range(4) for q in (lambda c, s_: [[0.7 * c - 0.54 * s_, 0.7 * s_ + 0.54 * c, 0, 0], [0.54 * c - 0.7 * s_, 0.54 * s_ + 0.7 * c, 0, -0.09]])(math.cos(math.radians(90 * j)), math.sin(math.radians(90 * j)))]
+    return [K.lathe([[0.43, 0], [0.45, 0.6], [0.58, 0.97]], m), K.leaf([(0.45, 0.0, 0.12), (0.51, 0.28, 0.155), (0.62, 0.43, 0.08), (0.68, 0.35, 0.02)], rows, m, lv, rib=max(rib, 0.3), thick=0.035),
+            K.leaf([(0.46, 0.25, 0.1), (0.54, 0.62, 0.13), (0.67, 0.77, 0.07), (0.72, 0.69, 0.02)], rows, m, lv, phase=f"{180 / rows}", rib=rib, thick=0.035),
+            K.round(("tube", 0.05, [[0, -0.42, -0.24], [0, -0.1, -0.12], [0, 0.04, 0.03]]), 4, 0.72, K.high(0.9), m, NEAR, phase=45, section="flat", thick=0.05), K.cyl(0.085, 0.14, m, NEAR, [f"{K.v(0.74)} * sin(i * 90 + 45)", 0.8, f"{K.v(0.74)} * cos(i * 90 + 45)"], count=4, turn=[0, "i * 90 + 45", 90]), K.plan(abacus, 0.13, m, ALL, (0, 0.97, 0)), K.round(("box", 0.14, 0.13, 0.06), 4, 0.6, K.high(0.97), m, NEAR)]
+
+
+def order_column(K, tall, order, m="body", rich="1"):
+    """A classical column whose foot is at K.y: order 0 plain, 1 Doric, 2 Ionic, 3 Corinthian. `tall` is a formula, the unit its diameter."""
+    base = 0 if order == 1 else 0.5
+    head = {0: 0.5, 1: 0.52, 2: 0.52, 3: 1.1}[order]
+    top_y = f"{K.y} + {tall} - {K.v(head)}"
+    T = Kit(K.u, top_y)
+    shaft = f"({tall}) - {K.v(base + head)}"
+    body = lambda cut: [["%s * %s" % (K.u, 0.5 - cut), K.v(base)], [K.v(0.495 - cut), f"{K.v(base)} + ({shaft}) * 0.35"], [K.v(0.42 - cut), f"{K.v(base)} + {shaft}"]]
+    out = [K.lathe(body(0), m, NEAR if order else MID, when=f"!({rich})" if order else None), *([K.lathe(body(0.032), m, NEAR, when=rich), K.lathe(body(0), m, [1, 1])] if order else []), K.cyl(0.49, shaft, m, FAR, (0, base, 0), top=0.42)]
+    if base:
+        out += [K.box(1.32, 0.15, 1.32, m, ALL, round=0.008), K.lathe([[0.61, 0.15], [0.655, 0.23], [0.61, 0.31], [0.55, 0.36], [0.59, 0.43], [0.5, 0.5]] if order else [[0.6, 0.15], [0.66, 0.22], [0.66, 0.31], [0.57, 0.4], [0.5, 0.5]], m, MID)]
+    if order and rich:
+        flutes = f"({rich}) ? {20 if order == 1 else 24} : 0"
+        for lo, hi, a, b in ((0.0, 0.35, 0.5, 0.495), (0.35, 0.985, 0.495, 0.4215)):
+            out.append(K.box(0.05, f"({shaft}) * {hi - lo:.3f}", 0.07, m, NEAR, [f"{K.v((a + b) / 2 - 0.034)} * sin(i * 360 / n)", f"{K.high(base)} + ({shaft}) * {lo}", f"{K.v((a + b) / 2 - 0.034)} * cos(i * 360 / n)"], count=flutes, turn=[f"-atan2({K.v(a - b)}, ({shaft}) * {hi - lo:.3f})", "i * 360 / n", 0], hide="top bottom back"))
+    if order < 2:
+        out += [T.lathe([[0.42, 0.0], [0.46, 0.03], [0.46, 0.09], [0.43, 0.11], [0.44, 0.16], [0.6, 0.27], [0.62, 0.32], [0.4, 0.33]] if order == 0 else [[0.42, 0.0], [0.445, 0.05], [0.53, 0.17], [0.63, 0.3], [0.5, 0.33]], m, NEAR), T.cyl(0.42, 0.33, m, [1, 1], top=0.62), T.box(1.32, head - 0.32, 1.32, m, ALL, (0, 0.32, 0), round=0.006)]
+    if order == 2:
+        curl = [[0.2 * (1 - k / 15) * math.cos(math.radians(90 - 50 * k)), 0.2 * (1 - k / 15) * math.sin(math.radians(90 - 50 * k)), 0] for k in range(13)]
+        out += [T.lathe([[0.42, 0.0], [0.45, 0.05], [0.43, 0.1], [0.53, 0.22], [0.54, 0.3]], m, MID), T.box(1.08, 0.16, 0.94, m, ALL, (0, 0.27, 0), round=0.006), T.cyl(0.2, 0.96, m, ALL, [f"{sx} * {K.v(0.52)}", -0.25, 0], count=2, turn=[90, 0, 0]),
+                *[T.tube(0.022, [[q * a, b, 0] for a, b, _ in curl], m, NEAR, [f"{q} * {K.v(0.52)}", 0.23, f"{sx} * {K.v(0.485)}"], count=2, section="square") for q in (-1, 1)], T.box(1.2, head - 0.42, 1.12, m, ALL, (0, 0.42, 0), round=0.006)]
+    if order == 3:
+        out += corinthian(T, m)
+    return out
+
+
+# ------------------------------------------------------------------ what several of them share
+
+
+def cluster(circles, seg=0):
+    """The plan of round shafts grown together, circles (x, y, r) round the origin. `seg`: straight pieces for each arc; 0 leaves true arcs."""
+    reach = lambda t, c: (lambda b, q: b + math.sqrt(q) if q >= 0 else -1)(c[0] * math.cos(t) + c[1] * math.sin(t), c[2] ** 2 - (c[0] * math.sin(t) - c[1] * math.cos(t)) ** 2)
+    N, best = 2880, []
+    for k in range(N):
+        t = 2 * math.pi * (k + 0.5) / N
+        best.append(max(range(len(circles)), key=lambda j: reach(t, circles[j])))
+    cuts = [k for k in range(N) if best[k] != best[k - 1]] or [0]
+    out = []
+    for a, b in zip(cuts, cuts[1:] + [cuts[0] + N]):
+        c = circles[best[a]]
+        ends = [(reach(t, c) * math.cos(t) - c[0], reach(t, c) * math.sin(t) - c[1]) for t in (2 * math.pi * a / N, 2 * math.pi * b / N)] if len(cuts) > 1 else [(c[2], 0), (c[2], 0)]
+        t0, t1 = (math.atan2(y, x) for x, y in ends)
+        turn = (t1 - t0) % (2 * math.pi) or 2 * math.pi
+        many = seg or max(1, math.ceil(turn / math.radians(100)))
+        for j in range(many):
+            t = t0 + turn * j / many
+            out.append([c[0] + c[2] * math.cos(t), c[1] + c[2] * math.sin(t)] + ([] if seg else [0, c[2] * (1 - math.cos(turn / many / 2))]))
+    return out
+
+
+def corinthian(K, m="body", rib=0.0, rows=8, lv=MID, high=1.1):
+    """A bell with two rows of leaves, four scrolls and a hollow-sided plate; 1.1 high on a shaft of 0.42."""
+    abacus = [q for j in range(4) for q in (lambda c, s_: [[0.7 * c - 0.54 * s_, 0.7 * s_ + 0.54 * c, 0, 0], [0.54 * c - 0.7 * s_, 0.54 * s_ + 0.7 * c, 0, -0.09]])(math.cos(math.radians(90 * j)), math.sin(math.radians(90 * j)))]
+    return [K.lathe([[0.43, 0], [0.45, 0.6], [0.58, 0.97]], m), K.leaf([(0.45, 0.0, 0.12), (0.51, 0.28, 0.155), (0.62, 0.43, 0.08), (0.68, 0.35, 0.02)], rows, m, lv, rib=max(rib, 0.3), thick=0.035),
+            K.leaf([(0.46, 0.25, 0.1), (0.54, 0.62, 0.13), (0.67, 0.77, 0.07), (0.72, 0.69, 0.02)], rows, m, lv, phase=f"{180 / rows}", rib=rib, thick=0.035),
+            K.round(("tube", 0.05, [[0, -0.42, -0.24], [0, -0.1, -0.12], [0, 0.04, 0.03]]), 4, 0.72, K.high(0.9), m, NEAR, phase=45, section="flat", thick=0.05), K.cyl(0.085, 0.14, m, NEAR, [f"{K.v(0.74)} * sin(i * 90 + 45)", 0.8, f"{K.v(0.74)} * cos(i * 90 + 45)"], count=4, turn=[0, "i * 90 + 45", 90]), K.plan(abacus, 0.13, m, ALL, (0, 0.97, 0)), K.round(("box", 0.14, 0.13, 0.06), 4, 0.6, K.high(0.97), m, NEAR)]
+
+
+def order_column(K, tall, order, m="body", rich="1"):
+    """A classical column whose foot is at K.y: order 0 plain, 1 Doric, 2 Ionic, 3 Corinthian. `tall` is a formula, the unit its diameter."""
+    base = 0 if order == 1 else 0.5
+    head = {0: 0.5, 1: 0.52, 2: 0.52, 3: 1.1}[order]
+    top_y = f"{K.y} + {tall} - {K.v(head)}"
+    T = Kit(K.u, top_y)
+    shaft = f"({tall}) - {K.v(base + head)}"
+    body = lambda cut: [["%s * %s" % (K.u, 0.5 - cut), K.v(base)], [K.v(0.495 - cut), f"{K.v(base)} + ({shaft}) * 0.35"], [K.v(0.42 - cut), f"{K.v(base)} + {shaft}"]]
+    out = [K.lathe(body(0), m, NEAR if order else MID, when=f"!({rich})" if order else None), *([K.lathe(body(0.032), m, NEAR, when=rich), K.lathe(body(0), m, [1, 1])] if order else []), K.cyl(0.49, shaft, m, FAR, (0, base, 0), top=0.42)]
+    if base:
+        out += [K.box(1.32, 0.15, 1.32, m, ALL, round=0.008), K.lathe([[0.61, 0.15], [0.655, 0.23], [0.61, 0.31], [0.55, 0.36], [0.59, 0.43], [0.5, 0.5]] if order else [[0.6, 0.15], [0.66, 0.22], [0.66, 0.31], [0.57, 0.4], [0.5, 0.5]], m, MID)]
+    if order and rich:
+        flutes = f"({rich}) ? {20 if order == 1 else 24} : 0"
+        for lo, hi, a, b in ((0.0, 0.35, 0.5, 0.495), (0.35, 0.985, 0.495, 0.4215)):
+            out.append(K.box(0.05, f"({shaft}) * {hi - lo:.3f}", 0.07, m, NEAR, [f"{K.v((a + b) / 2 - 0.034)} * sin(i * 360 / n)", f"{K.high(base)} + ({shaft}) * {lo}", f"{K.v((a + b) / 2 - 0.034)} * cos(i * 360 / n)"], count=flutes, turn=[f"-atan2({K.v(a - b)}, ({shaft}) * {hi - lo:.3f})", "i * 360 / n", 0], hide="top bottom back"))
+    if order < 2:
+        out += [T.lathe([[0.42, 0.0], [0.46, 0.03], [0.46, 0.09], [0.43, 0.11], [0.44, 0.16], [0.6, 0.27], [0.62, 0.32], [0.4, 0.33]] if order == 0 else [[0.42, 0.0], [0.445, 0.05], [0.53, 0.17], [0.63, 0.3], [0.5, 0.33]], m, NEAR), T.cyl(0.42, 0.33, m, [1, 1], top=0.62), T.box(1.32, head - 0.32, 1.32, m, ALL, (0, 0.32, 0), round=0.006)]
+    if order == 2:
+        curl = [[0.2 * (1 - k / 15) * math.cos(math.radians(90 - 50 * k)), 0.2 * (1 - k / 15) * math.sin(math.radians(90 - 50 * k)), 0] for k in range(13)]
+        out += [T.lathe([[0.42, 0.0], [0.45, 0.05], [0.43, 0.1], [0.53, 0.22], [0.54, 0.3]], m, MID), T.box(1.08, 0.16, 0.94, m, ALL, (0, 0.27, 0), round=0.006), T.cyl(0.2, 0.96, m, ALL, [f"{sx} * {K.v(0.52)}", -0.25, 0], count=2, turn=[90, 0, 0]),
+                *[T.tube(0.022, [[q * a, b, 0] for a, b, _ in curl], m, NEAR, [f"{q} * {K.v(0.52)}", 0.23, f"{sx} * {K.v(0.485)}"], count=2, section="square") for q in (-1, 1)], T.box(1.2, head - 0.42, 1.12, m, ALL, (0, 0.42, 0), round=0.006)]
+    if order == 3:
+        out += corinthian(T, m)
+    return out
+
+
+# ------------------------------------------------------------------ what several of them share
+
+
+def cluster(circles, seg=0):
+    """The plan of round shafts grown together, circles (x, y, r) round the origin. `seg`: straight pieces for each arc; 0 leaves true arcs."""
+    reach = lambda t, c: (lambda b, q: b + math.sqrt(q) if q >= 0 else -1)(c[0] * math.cos(t) + c[1] * math.sin(t), c[2] ** 2 - (c[0] * math.sin(t) - c[1] * math.cos(t)) ** 2)
+    N, best = 2880, []
+    for k in range(N):
+        t = 2 * math.pi * (k + 0.5) / N
+        best.append(max(range(len(circles)), key=lambda j: reach(t, circles[j])))
+    cuts = [k for k in range(N) if best[k] != best[k - 1]] or [0]
+    out = []
+    for a, b in zip(cuts, cuts[1:] + [cuts[0] + N]):
+        c = circles[best[a]]
+        ends = [(reach(t, c) * math.cos(t) - c[0], reach(t, c) * math.sin(t) - c[1]) for t in (2 * math.pi * a / N, 2 * math.pi * b / N)] if len(cuts) > 1 else [(c[2], 0), (c[2], 0)]
+        t0, t1 = (math.atan2(y, x) for x, y in ends)
+        turn = (t1 - t0) % (2 * math.pi) or 2 * math.pi
+        many = seg or max(1, math.ceil(turn / math.radians(100)))
+        for j in range(many):
+            t = t0 + turn * j / many
+            out.append([c[0] + c[2] * math.cos(t), c[1] + c[2] * math.sin(t)] + ([] if seg else [0, c[2] * (1 - math.cos(turn / many / 2))]))
+    return out
+
+
+def corinthian(K, m="body", rib=0.0, rows=8, lv=MID, high=1.1):
+    """A bell with two rows of leaves, four scrolls and a hollow-sided plate; 1.1 high on a shaft of 0.42."""
+    abacus = [q for j in range(4) for q in (lambda c, s_: [[0.7 * c - 0.54 * s_, 0.7 * s_ + 0.54 * c, 0, 0], [0.54 * c - 0.7 * s_, 0.54 * s_ + 0.7 * c, 0, -0.09]])(math.cos(math.radians(90 * j)), math.sin(math.radians(90 * j)))]
+    return [K.lathe([[0.43, 0], [0.45, 0.6], [0.58, 0.97]], m), K.leaf([(0.45, 0.0, 0.12), (0.51, 0.28, 0.155), (0.62, 0.43, 0.08), (0.68, 0.35, 0.02)], rows, m, lv, rib=max(rib, 0.3), thick=0.035),
+            K.leaf([(0.46, 0.25, 0.1), (0.54, 0.62, 0.13), (0.67, 0.77, 0.07), (0.72, 0.69, 0.02)], rows, m, lv, phase=f"{180 / rows}", rib=rib, thick=0.035),
+            K.round(("tube", 0.05, [[0, -0.42, -0.24], [0, -0.1, -0.12], [0, 0.04, 0.03]]), 4, 0.72, K.high(0.9), m, NEAR, phase=45, section="flat", thick=0.05), K.cyl(0.085, 0.14, m, NEAR, [f"{K.v(0.74)} * sin(i * 90 + 45)", 0.8, f"{K.v(0.74)} * cos(i * 90 + 45)"], count=4, turn=[0, "i * 90 + 45", 90]), K.plan(abacus, 0.13, m, ALL, (0, 0.97, 0)), K.round(("box", 0.14, 0.13, 0.06), 4, 0.6, K.high(0.97), m, NEAR)]
+
+
+def order_column(K, tall, order, m="body", rich="1"):
+    """A classical column whose foot is at K.y: order 0 plain, 1 Doric, 2 Ionic, 3 Corinthian. `tall` is a formula, the unit its diameter."""
+    base = 0 if order == 1 else 0.5
+    head = {0: 0.5, 1: 0.52, 2: 0.52, 3: 1.1}[order]
+    top_y = f"{K.y} + {tall} - {K.v(head)}"
+    T = Kit(K.u, top_y)
+    shaft = f"({tall}) - {K.v(base + head)}"
+    body = lambda cut: [["%s * %s" % (K.u, 0.5 - cut), K.v(base)], [K.v(0.495 - cut), f"{K.v(base)} + ({shaft}) * 0.35"], [K.v(0.42 - cut), f"{K.v(base)} + {shaft}"]]
+    out = [K.lathe(body(0), m, NEAR if order else MID, when=f"!({rich})" if order else None), *([K.lathe(body(0.032), m, NEAR, when=rich), K.lathe(body(0), m, [1, 1])] if order else []), K.cyl(0.49, shaft, m, FAR, (0, base, 0), top=0.42)]
+    if base:
+        out += [K.box(1.32, 0.15, 1.32, m, ALL, round=0.008), K.lathe([[0.61, 0.15], [0.655, 0.23], [0.61, 0.31], [0.55, 0.36], [0.59, 0.43], [0.5, 0.5]] if order else [[0.6, 0.15], [0.66, 0.22], [0.66, 0.31], [0.57, 0.4], [0.5, 0.5]], m, MID)]
+    if order and rich:
+        flutes = f"({rich}) ? {20 if order == 1 else 24} : 0"
+        for lo, hi, a, b in ((0.0, 0.35, 0.5, 0.495), (0.35, 0.985, 0.495, 0.4215)):
+            out.append(K.box(0.05, f"({shaft}) * {hi - lo:.3f}", 0.07, m, NEAR, [f"{K.v((a + b) / 2 - 0.034)} * sin(i * 360 / n)", f"{K.high(base)} + ({shaft}) * {lo}", f"{K.v((a + b) / 2 - 0.034)} * cos(i * 360 / n)"], count=flutes, turn=[f"-atan2({K.v(a - b)}, ({shaft}) * {hi - lo:.3f})", "i * 360 / n", 0], hide="top bottom back"))
+    if order < 2:
+        out += [T.lathe([[0.42, 0.0], [0.46, 0.03], [0.46, 0.09], [0.43, 0.11], [0.44, 0.16], [0.6, 0.27], [0.62, 0.32], [0.4, 0.33]] if order == 0 else [[0.42, 0.0], [0.445, 0.05], [0.53, 0.17], [0.63, 0.3], [0.5, 0.33]], m, NEAR), T.cyl(0.42, 0.33, m, [1, 1], top=0.62), T.box(1.32, head - 0.32, 1.32, m, ALL, (0, 0.32, 0), round=0.006)]
+    if order == 2:
+        curl = [[0.2 * (1 - k / 15) * math.cos(math.radians(90 - 50 * k)), 0.2 * (1 - k / 15) * math.sin(math.radians(90 - 50 * k)), 0] for k in range(13)]
+        out += [T.lathe([[0.42, 0.0], [0.45, 0.05], [0.43, 0.1], [0.53, 0.22], [0.54, 0.3]], m, MID), T.box(1.08, 0.16, 0.94, m, ALL, (0, 0.27, 0), round=0.006), T.cyl(0.2, 0.96, m, ALL, [f"{sx} * {K.v(0.52)}", -0.25, 0], count=2, turn=[90, 0, 0]),
+                *[T.tube(0.022, [[q * a, b, 0] for a, b, _ in curl], m, NEAR, [f"{q} * {K.v(0.52)}", 0.23, f"{sx} * {K.v(0.485)}"], count=2, section="square") for q in (-1, 1)], T.box(1.2, head - 0.42, 1.12, m, ALL, (0, 0.42, 0), round=0.006)]
+    if order == 3:
+        out += corinthian(T, m)
+    return out
+
+
+# ------------------------------------------------------------------ what several of them share
+
+
+def cluster(circles, seg=0):
+    """The plan of round shafts grown together, circles (x, y, r) round the origin. `seg`: straight pieces for each arc; 0 leaves true arcs."""
+    reach = lambda t, c: (lambda b, q: b + math.sqrt(q) if q >= 0 else -1)(c[0] * math.cos(t) + c[1] * math.sin(t), c[2] ** 2 - (c[0] * math.sin(t) - c[1] * math.cos(t)) ** 2)
+    N, best = 2880, []
+    for k in range(N):
+        t = 2 * math.pi * (k + 0.5) / N
+        best.append(max(range(len(circles)), key=lambda j: reach(t, circles[j])))
+    cuts = [k for k in range(N) if best[k] != best[k - 1]] or [0]
+    out = []
+    for a, b in zip(cuts, cuts[1:] + [cuts[0] + N]):
+        c = circles[best[a]]
+        ends = [(reach(t, c) * math.cos(t) - c[0], reach(t, c) * math.sin(t) - c[1]) for t in (2 * math.pi * a / N, 2 * math.pi * b / N)] if len(cuts) > 1 else [(c[2], 0), (c[2], 0)]
+        t0, t1 = (math.atan2(y, x) for x, y in ends)
+        turn = (t1 - t0) % (2 * math.pi) or 2 * math.pi
+        many = seg or max(1, math.ceil(turn / math.radians(100)))
+        for j in range(many):
+            t = t0 + turn * j / many
+            out.append([c[0] + c[2] * math.cos(t), c[1] + c[2] * math.sin(t)] + ([] if seg else [0, c[2] * (1 - math.cos(turn / many / 2))]))
+    return out
+
+
+def corinthian(K, m="body", rib=0.0, rows=8, lv=MID, high=1.1):
+    """A bell with two rows of leaves, four scrolls and a hollow-sided plate; 1.1 high on a shaft of 0.42."""
+    abacus = [q for j in range(4) for q in (lambda c, s_: [[0.7 * c - 0.54 * s_, 0.7 * s_ + 0.54 * c, 0, 0], [0.54 * c - 0.7 * s_, 0.54 * s_ + 0.7 * c, 0, -0.09]])(math.cos(math.radians(90 * j)), math.sin(math.radians(90 * j)))]
+    return [K.lathe([[0.43, 0], [0.45, 0.6], [0.58, 0.97]], m), K.leaf([(0.45, 0.0, 0.12), (0.51, 0.28, 0.155), (0.62, 0.43, 0.08), (0.68, 0.35, 0.02)], rows, m, lv, rib=max(rib, 0.3), thick=0.035),
+            K.leaf([(0.46, 0.25, 0.1), (0.54, 0.62, 0.13), (0.67, 0.77, 0.07), (0.72, 0.69, 0.02)], rows, m, lv, phase=f"{180 / rows}", rib=rib, thick=0.035),
+            K.round(("tube", 0.05, [[0, -0.42, -0.24], [0, -0.1, -0.12], [0, 0.04, 0.03]]), 4, 0.72, K.high(0.9), m, NEAR, phase=45, section="flat", thick=0.05), K.cyl(0.085, 0.14, m, NEAR, [f"{K.v(0.74)} * sin(i * 90 + 45)", 0.8, f"{K.v(0.74)} * cos(i * 90 + 45)"], count=4, turn=[0, "i * 90 + 45", 90]), K.plan(abacus, 0.13, m, ALL, (0, 0.97, 0)), K.round(("box", 0.14, 0.13, 0.06), 4, 0.6, K.high(0.97), m, NEAR)]
+
+
+def order_column(K, tall, order, m="body", rich="1"):
+    """A classical column whose foot is at K.y: order 0 plain, 1 Doric, 2 Ionic, 3 Corinthian. `tall` is a formula, the unit its diameter."""
+    base = 0 if order == 1 else 0.5
+    head = {0: 0.5, 1: 0.52, 2: 0.52, 3: 1.1}[order]
+    top_y = f"{K.y} + {tall} - {K.v(head)}"
+    T = Kit(K.u, top_y)
+    shaft = f"({tall}) - {K.v(base + head)}"
+    body = lambda cut: [["%s * %s" % (K.u, 0.5 - cut), K.v(base)], [K.v(0.495 - cut), f"{K.v(base)} + ({shaft}) * 0.35"], [K.v(0.42 - cut), f"{K.v(base)} + {shaft}"]]
+    out = [K.lathe(body(0), m, NEAR if order else MID, when=f"!({rich})" if order else None), *([K.lathe(body(0.032), m, NEAR, when=rich), K.lathe(body(0), m, [1, 1])] if order else []), K.cyl(0.49, shaft, m, FAR, (0, base, 0), top=0.42)]
+    if base:
+        out += [K.box(1.32, 0.15, 1.32, m, ALL, round=0.008), K.lathe([[0.61, 0.15], [0.655, 0.23], [0.61, 0.31], [0.55, 0.36], [0.59, 0.43], [0.5, 0.5]] if order else [[0.6, 0.15], [0.66, 0.22], [0.66, 0.31], [0.57, 0.4], [0.5, 0.5]], m, MID)]
+    if order and rich:
+        flutes = f"({rich}) ? {20 if order == 1 else 24} : 0"
+        for lo, hi, a, b in ((0.0, 0.35, 0.5, 0.495), (0.35, 0.985, 0.495, 0.4215)):
+            out.append(K.box(0.05, f"({shaft}) * {hi - lo:.3f}", 0.07, m, NEAR, [f"{K.v((a + b) / 2 - 0.034)} * sin(i * 360 / n)", f"{K.high(base)} + ({shaft}) * {lo}", f"{K.v((a + b) / 2 - 0.034)} * cos(i * 360 / n)"], count=flutes, turn=[f"-atan2({K.v(a - b)}, ({shaft}) * {hi - lo:.3f})", "i * 360 / n", 0], hide="top bottom back"))
+    if order < 2:
+        out += [T.lathe([[0.42, 0.0], [0.46, 0.03], [0.46, 0.09], [0.43, 0.11], [0.44, 0.16], [0.6, 0.27], [0.62, 0.32], [0.4, 0.33]] if order == 0 else [[0.42, 0.0], [0.445, 0.05], [0.53, 0.17], [0.63, 0.3], [0.5, 0.33]], m, NEAR), T.cyl(0.42, 0.33, m, [1, 1], top=0.62), T.box(1.32, head - 0.32, 1.32, m, ALL, (0, 0.32, 0), round=0.006)]
+    if order == 2:
+        curl = [[0.2 * (1 - k / 15) * math.cos(math.radians(90 - 50 * k)), 0.2 * (1 - k / 15) * math.sin(math.radians(90 - 50 * k)), 0] for k in range(13)]
+        out += [T.lathe([[0.42, 0.0], [0.45, 0.05], [0.43, 0.1], [0.53, 0.22], [0.54, 0.3]], m, MID), T.box(1.08, 0.16, 0.94, m, ALL, (0, 0.27, 0), round=0.006), T.cyl(0.2, 0.96, m, ALL, [f"{sx} * {K.v(0.52)}", -0.25, 0], count=2, turn=[90, 0, 0]),
+                *[T.tube(0.022, [[q * a, b, 0] for a, b, _ in curl], m, NEAR, [f"{q} * {K.v(0.52)}", 0.23, f"{sx} * {K.v(0.485)}"], count=2, section="square") for q in (-1, 1)], T.box(1.2, head - 0.42, 1.12, m, ALL, (0, 0.42, 0), round=0.006)]
+    if order == 3:
+        out += corinthian(T, m)
+    return out
+
+
+# ------------------------------------------------------------------ what several of them share
+
+
+def cluster(circles, seg=0):
+    """The plan of round shafts grown together, circles (x, y, r) round the origin. `seg`: straight pieces for each arc; 0 leaves true arcs."""
+    reach = lambda t, c: (lambda b, q: b + math.sqrt(q) if q >= 0 else -1)(c[0] * math.cos(t) + c[1] * math.sin(t), c[2] ** 2 - (c[0] * math.sin(t) - c[1] * math.cos(t)) ** 2)
+    N, best = 2880, []
+    for k in range(N):
+        t = 2 * math.pi * (k + 0.5) / N
+        best.append(max(range(len(circles)), key=lambda j: reach(t, circles[j])))
+    cuts = [k for k in range(N) if best[k] != best[k - 1]] or [0]
+    out = []
+    for a, b in zip(cuts, cuts[1:] + [cuts[0] + N]):
+        c = circles[best[a]]
+        ends = [(reach(t, c) * math.cos(t) - c[0], reach(t, c) * math.sin(t) - c[1]) for t in (2 * math.pi * a / N, 2 * math.pi * b / N)] if len(cuts) > 1 else [(c[2], 0), (c[2], 0)]
+        t0, t1 = (math.atan2(y, x) for x, y in ends)
+        turn = (t1 - t0) % (2 * math.pi) or 2 * math.pi
+        many = seg or max(1, math.ceil(turn / math.radians(100)))
+        for j in range(many):
+            t = t0 + turn * j / many
+            out.append([c[0] + c[2] * math.cos(t), c[1] + c[2] * math.sin(t)] + ([] if seg else [0, c[2] * (1 - math.cos(turn / many / 2))]))
+    return out
+
+
+def corinthian(K, m="body", rib=0.0, rows=8, lv=MID, high=1.1):
+    """A bell with two rows of leaves, four scrolls and a hollow-sided plate; 1.1 high on a shaft of 0.42."""
+    abacus = [q for j in range(4) for q in (lambda c, s_: [[0.7 * c - 0.54 * s_, 0.7 * s_ + 0.54 * c, 0, 0], [0.54 * c - 0.7 * s_, 0.54 * s_ + 0.7 * c, 0, -0.09]])(math.cos(math.radians(90 * j)), math.sin(math.radians(90 * j)))]
+    return [K.lathe([[0.43, 0], [0.45, 0.6], [0.58, 0.97]], m), K.leaf([(0.45, 0.0, 0.12), (0.51, 0.28, 0.155), (0.62, 0.43, 0.08), (0.68, 0.35, 0.02)], rows, m, lv, rib=max(rib, 0.3), thick=0.035),
+            K.leaf([(0.46, 0.25, 0.1), (0.54, 0.62, 0.13), (0.67, 0.77, 0.07), (0.72, 0.69, 0.02)], rows, m, lv, phase=f"{180 / rows}", rib=rib, thick=0.035),
+            K.round(("tube", 0.05, [[0, -0.42, -0.24], [0, -0.1, -0.12], [0, 0.04, 0.03]]), 4, 0.72, K.high(0.9), m, NEAR, phase=45, section="flat", thick=0.05), K.cyl(0.085, 0.14, m, NEAR, [f"{K.v(0.74)} * sin(i * 90 + 45)", 0.8, f"{K.v(0.74)} * cos(i * 90 + 45)"], count=4, turn=[0, "i * 90 + 45", 90]), K.plan(abacus, 0.13, m, ALL, (0, 0.97, 0)), K.round(("box", 0.14, 0.13, 0.06), 4, 0.6, K.high(0.97), m, NEAR)]
+
+
+def order_column(K, tall, order, m="body", rich="1"):
+    """A classical column whose foot is at K.y: order 0 plain, 1 Doric, 2 Ionic, 3 Corinthian. `tall` is a formula, the unit its diameter."""
+    base = 0 if order == 1 else 0.5
+    head = {0: 0.5, 1: 0.52, 2: 0.52, 3: 1.1}[order]
+    top_y = f"{K.y} + {tall} - {K.v(head)}"
+    T = Kit(K.u, top_y)
+    shaft = f"({tall}) - {K.v(base + head)}"
+    body = lambda cut: [["%s * %s" % (K.u, 0.5 - cut), K.v(base)], [K.v(0.495 - cut), f"{K.v(base)} + ({shaft}) * 0.35"], [K.v(0.42 - cut), f"{K.v(base)} + {shaft}"]]
+    out = [K.lathe(body(0), m, NEAR if order else MID, when=f"!({rich})" if order else None), *([K.lathe(body(0.032), m, NEAR, when=rich), K.lathe(body(0), m, [1, 1])] if order else []), K.cyl(0.49, shaft, m, FAR, (0, base, 0), top=0.42)]
+    if base:
+        out += [K.box(1.32, 0.15, 1.32, m, ALL, round=0.008), K.lathe([[0.61, 0.15], [0.655, 0.23], [0.61, 0.31], [0.55, 0.36], [0.59, 0.43], [0.5, 0.5]] if order else [[0.6, 0.15], [0.66, 0.22], [0.66, 0.31], [0.57, 0.4], [0.5, 0.5]], m, MID)]
+    if order and rich:
+        flutes = f"({rich}) ? {20 if order == 1 else 24} : 0"
+        for lo, hi, a, b in ((0.0, 0.35, 0.5, 0.495), (0.35, 0.985, 0.495, 0.4215)):
+            out.append(K.box(0.05, f"({shaft}) * {hi - lo:.3f}", 0.07, m, NEAR, [f"{K.v((a + b) / 2 - 0.034)} * sin(i * 360 / n)", f"{K.high(base)} + ({shaft}) * {lo}", f"{K.v((a + b) / 2 - 0.034)} * cos(i * 360 / n)"], count=flutes, turn=[f"-atan2({K.v(a - b)}, ({shaft}) * {hi - lo:.3f})", "i * 360 / n", 0], hide="top bottom back"))
+    if order < 2:
+        out += [T.lathe([[0.42, 0.0], [0.46, 0.03], [0.46, 0.09], [0.43, 0.11], [0.44, 0.16], [0.6, 0.27], [0.62, 0.32], [0.4, 0.33]] if order == 0 else [[0.42, 0.0], [0.445, 0.05], [0.53, 0.17], [0.63, 0.3], [0.5, 0.33]], m, NEAR), T.cyl(0.42, 0.33, m, [1, 1], top=0.62), T.box(1.32, head - 0.32, 1.32, m, ALL, (0, 0.32, 0), round=0.006)]
+    if order == 2:
+        curl = [[0.2 * (1 - k / 15) * math.cos(math.radians(90 - 50 * k)), 0.2 * (1 - k / 15) * math.sin(math.radians(90 - 50 * k)), 0] for k in range(13)]
+        out += [T.lathe([[0.42, 0.0], [0.45, 0.05], [0.43, 0.1], [0.53, 0.22], [0.54, 0.3]], m, MID), T.box(1.08, 0.16, 0.94, m, ALL, (0, 0.27, 0), round=0.006), T.cyl(0.2, 0.96, m, ALL, [f"{sx} * {K.v(0.52)}", -0.25, 0], count=2, turn=[90, 0, 0]),
+                *[T.tube(0.022, [[q * a, b, 0] for a, b, _ in curl], m, NEAR, [f"{q} * {K.v(0.52)}", 0.23, f"{sx} * {K.v(0.485)}"], count=2, section="square") for q in (-1, 1)], T.box(1.2, head - 0.42, 1.12, m, ALL, (0, 0.42, 0), round=0.006)]
+    if order == 3:
+        out += corinthian(T, m)
+    return out
+
+
+# ------------------------------------------------------------------ what several of them share
+
+
+def cluster(circles, seg=0):
+    """The plan of round shafts grown together, circles (x, y, r) round the origin. `seg`: straight pieces for each arc; 0 leaves true arcs."""
+    reach = lambda t, c: (lambda b, q: b + math.sqrt(q) if q >= 0 else -1)(c[0] * math.cos(t) + c[1] * math.sin(t), c[2] ** 2 - (c[0] * math.sin(t) - c[1] * math.cos(t)) ** 2)
+    N, best = 2880, []
+    for k in range(N):
+        t = 2 * math.pi * (k + 0.5) / N
+        best.append(max(range(len(circles)), key=lambda j: reach(t, circles[j])))
+    cuts = [k for k in range(N) if best[k] != best[k - 1]] or [0]
+    out = []
+    for a, b in zip(cuts, cuts[1:] + [cuts[0] + N]):
+        c = circles[best[a]]
+        ends = [(reach(t, c) * math.cos(t) - c[0], reach(t, c) * math.sin(t) - c[1]) for t in (2 * math.pi * a / N, 2 * math.pi * b / N)] if len(cuts) > 1 else [(c[2], 0), (c[2], 0)]
+        t0, t1 = (math.atan2(y, x) for x, y in ends)
+        turn = (t1 - t0) % (2 * math.pi) or 2 * math.pi
+        many = seg or max(1, math.ceil(turn / math.radians(100)))
+        for j in range(many):
+            t = t0 + turn * j / many
+            out.append([c[0] + c[2] * math.cos(t), c[1] + c[2] * math.sin(t)] + ([] if seg else [0, c[2] * (1 - math.cos(turn / many / 2))]))
+    return out
+
+
+def corinthian(K, m="body", rib=0.0, rows=8, lv=MID, high=1.1):
+    """A bell with two rows of leaves, four scrolls and a hollow-sided plate; 1.1 high on a shaft of 0.42."""
+    abacus = [q for j in range(4) for q in (lambda c, s_: [[0.7 * c - 0.54 * s_, 0.7 * s_ + 0.54 * c, 0, 0], [0.54 * c - 0.7 * s_, 0.54 * s_ + 0.7 * c, 0, -0.09]])(math.cos(math.radians(90 * j)), math.sin(math.radians(90 * j)))]
+    return [K.lathe([[0.43, 0], [0.45, 0.6], [0.58, 0.97]], m), K.leaf([(0.45, 0.0, 0.12), (0.51, 0.28, 0.155), (0.62, 0.43, 0.08), (0.68, 0.35, 0.02)], rows, m, lv, rib=max(rib, 0.3), thick=0.035),
+            K.leaf([(0.46, 0.25, 0.1), (0.54, 0.62, 0.13), (0.67, 0.77, 0.07), (0.72, 0.69, 0.02)], rows, m, lv, phase=f"{180 / rows}", rib=rib, thick=0.035),
+            K.round(("tube", 0.05, [[0, -0.42, -0.24], [0, -0.1, -0.12], [0, 0.04, 0.03]]), 4, 0.72, K.high(0.9), m, NEAR, phase=45, section="flat", thick=0.05), K.cyl(0.085, 0.14, m, NEAR, [f"{K.v(0.74)} * sin(i * 90 + 45)", 0.8, f"{K.v(0.74)} * cos(i * 90 + 45)"], count=4, turn=[0, "i * 90 + 45", 90]), K.plan(abacus, 0.13, m, ALL, (0, 0.97, 0)), K.round(("box", 0.14, 0.13, 0.06), 4, 0.6, K.high(0.97), m, NEAR)]
+
+
+def order_column(K, tall, order, m="body", rich="1"):
+    """A classical column whose foot is at K.y: order 0 plain, 1 Doric, 2 Ionic, 3 Corinthian. `tall` is a formula, the unit its diameter."""
+    base = 0 if order == 1 else 0.5
+    head = {0: 0.5, 1: 0.52, 2: 0.52, 3: 1.1}[order]
+    top_y = f"{K.y} + {tall} - {K.v(head)}"
+    T = Kit(K.u, top_y)
+    shaft = f"({tall}) - {K.v(base + head)}"
+    body = lambda cut: [["%s * %s" % (K.u, 0.5 - cut), K.v(base)], [K.v(0.495 - cut), f"{K.v(base)} + ({shaft}) * 0.35"], [K.v(0.42 - cut), f"{K.v(base)} + {shaft}"]]
+    out = [K.lathe(body(0), m, NEAR if order else MID, when=f"!({rich})" if order else None), *([K.lathe(body(0.032), m, NEAR, when=rich), K.lathe(body(0), m, [1, 1])] if order else []), K.cyl(0.49, shaft, m, FAR, (0, base, 0), top=0.42)]
+    if base:
+        out += [K.box(1.32, 0.15, 1.32, m, ALL, round=0.008), K.lathe([[0.61, 0.15], [0.655, 0.23], [0.61, 0.31], [0.55, 0.36], [0.59, 0.43], [0.5, 0.5]] if order else [[0.6, 0.15], [0.66, 0.22], [0.66, 0.31], [0.57, 0.4], [0.5, 0.5]], m, MID)]
+    if order and rich:
+        flutes = f"({rich}) ? {20 if order == 1 else 24} : 0"
+        for lo, hi, a, b in ((0.0, 0.35, 0.5, 0.495), (0.35, 0.985, 0.495, 0.4215)):
+            out.append(K.box(0.05, f"({shaft}) * {hi - lo:.3f}", 0.07, m, NEAR, [f"{K.v((a + b) / 2 - 0.034)} * sin(i * 360 / n)", f"{K.high(base)} + ({shaft}) * {lo}", f"{K.v((a + b) / 2 - 0.034)} * cos(i * 360 / n)"], count=flutes, turn=[f"-atan2({K.v(a - b)}, ({shaft}) * {hi - lo:.3f})", "i * 360 / n", 0], hide="top bottom back"))
+    if order < 2:
+        out += [T.lathe([[0.42, 0.0], [0.46, 0.03], [0.46, 0.09], [0.43, 0.11], [0.44, 0.16], [0.6, 0.27], [0.62, 0.32], [0.4, 0.33]] if order == 0 else [[0.42, 0.0], [0.445, 0.05], [0.53, 0.17], [0.63, 0.3], [0.5, 0.33]], m, NEAR), T.cyl(0.42, 0.33, m, [1, 1], top=0.62), T.box(1.32, head - 0.32, 1.32, m, ALL, (0, 0.32, 0), round=0.006)]
+    if order == 2:
+        curl = [[0.2 * (1 - k / 15) * math.cos(math.radians(90 - 50 * k)), 0.2 * (1 - k / 15) * math.sin(math.radians(90 - 50 * k)), 0] for k in range(13)]
+        out += [T.lathe([[0.42, 0.0], [0.45, 0.05], [0.43, 0.1], [0.53, 0.22], [0.54, 0.3]], m, MID), T.box(1.08, 0.16, 0.94, m, ALL, (0, 0.27, 0), round=0.006), T.cyl(0.2, 0.96, m, ALL, [f"{sx} * {K.v(0.52)}", -0.25, 0], count=2, turn=[90, 0, 0]),
+                *[T.tube(0.022, [[q * a, b, 0] for a, b, _ in curl], m, NEAR, [f"{q} * {K.v(0.52)}", 0.23, f"{sx} * {K.v(0.485)}"], count=2, section="square") for q in (-1, 1)], T.box(1.2, head - 0.42, 1.12, m, ALL, (0, 0.42, 0), round=0.006)]
+    if order == 3:
+        out += corinthian(T, m)
+    return out
+
+
+# ------------------------------------------------------------------ what several of them share
+
+
+def cluster(circles, seg=0):
+    """The plan of round shafts grown together, circles (x, y, r) round the origin. `seg`: straight pieces for each arc; 0 leaves true arcs."""
+    reach = lambda t, c: (lambda b, q: b + math.sqrt(q) if q >= 0 else -1)(c[0] * math.cos(t) + c[1] * math.sin(t), c[2] ** 2 - (c[0] * math.sin(t) - c[1] * math.cos(t)) ** 2)
+    N, best = 2880, []
+    for k in range(N):
+        t = 2 * math.pi * (k + 0.5) / N
+        best.append(max(range(len(circles)), key=lambda j: reach(t, circles[j])))
+    cuts = [k for k in range(N) if best[k] != best[k - 1]] or [0]
+    out = []
+    for a, b in zip(cuts, cuts[1:] + [cuts[0] + N]):
+        c = circles[best[a]]
+        ends = [(reach(t, c) * math.cos(t) - c[0], reach(t, c) * math.sin(t) - c[1]) for t in (2 * math.pi * a / N, 2 * math.pi * b / N)] if len(cuts) > 1 else [(c[2], 0), (c[2], 0)]
+        t0, t1 = (math.atan2(y, x) for x, y in ends)
+        turn = (t1 - t0) % (2 * math.pi) or 2 * math.pi
+        many = seg or max(1, math.ceil(turn / math.radians(100)))
+        for j in range(many):
+            t = t0 + turn * j / many
+            out.append([c[0] + c[2] * math.cos(t), c[1] + c[2] * math.sin(t)] + ([] if seg else [0, c[2] * (1 - math.cos(turn / many / 2))]))
+    return out
+
+
+def corinthian(K, m="body", rib=0.0, rows=8, lv=MID, high=1.1):
+    """A bell with two rows of leaves, four scrolls and a hollow-sided plate; 1.1 high on a shaft of 0.42."""
+    abacus = [q for j in range(4) for q in (lambda c, s_: [[0.7 * c - 0.54 * s_, 0.7 * s_ + 0.54 * c, 0, 0], [0.54 * c - 0.7 * s_, 0.54 * s_ + 0.7 * c, 0, -0.09]])(math.cos(math.radians(90 * j)), math.sin(math.radians(90 * j)))]
+    return [K.lathe([[0.43, 0], [0.45, 0.6], [0.58, 0.97]], m), K.leaf([(0.45, 0.0, 0.12), (0.51, 0.28, 0.155), (0.62, 0.43, 0.08), (0.68, 0.35, 0.02)], rows, m, lv, rib=max(rib, 0.3), thick=0.035),
+            K.leaf([(0.46, 0.25, 0.1), (0.54, 0.62, 0.13), (0.67, 0.77, 0.07), (0.72, 0.69, 0.02)], rows, m, lv, phase=f"{180 / rows}", rib=rib, thick=0.035),
+            K.round(("tube", 0.05, [[0, -0.42, -0.24], [0, -0.1, -0.12], [0, 0.04, 0.03]]), 4, 0.72, K.high(0.9), m, NEAR, phase=45, section="flat", thick=0.05), K.cyl(0.085, 0.14, m, NEAR, [f"{K.v(0.74)} * sin(i * 90 + 45)", 0.8, f"{K.v(0.74)} * cos(i * 90 + 45)"], count=4, turn=[0, "i * 90 + 45", 90]), K.plan(abacus, 0.13, m, ALL, (0, 0.97, 0)), K.round(("box", 0.14, 0.13, 0.06), 4, 0.6, K.high(0.97), m, NEAR)]
+
+
+def order_column(K, tall, order, m="body", rich="1"):
+    """A classical column whose foot is at K.y: order 0 plain, 1 Doric, 2 Ionic, 3 Corinthian. `tall` is a formula, the unit its diameter."""
+    base = 0 if order == 1 else 0.5
+    head = {0: 0.5, 1: 0.52, 2: 0.52, 3: 1.1}[order]
+    top_y = f"{K.y} + {tall} - {K.v(head)}"
+    T = Kit(K.u, top_y)
+    shaft = f"({tall}) - {K.v(base + head)}"
+    body = lambda cut: [["%s * %s" % (K.u, 0.5 - cut), K.v(base)], [K.v(0.495 - cut), f"{K.v(base)} + ({shaft}) * 0.35"], [K.v(0.42 - cut), f"{K.v(base)} + {shaft}"]]
+    out = [K.lathe(body(0), m, NEAR if order else MID, when=f"!({rich})" if order else None), *([K.lathe(body(0.032), m, NEAR, when=rich), K.lathe(body(0), m, [1, 1])] if order else []), K.cyl(0.49, shaft, m, FAR, (0, base, 0), top=0.42)]
+    if base:
+        out += [K.box(1.32, 0.15, 1.32, m, ALL, round=0.008), K.lathe([[0.61, 0.15], [0.655, 0.23], [0.61, 0.31], [0.55, 0.36], [0.59, 0.43], [0.5, 0.5]] if order else [[0.6, 0.15], [0.66, 0.22], [0.66, 0.31], [0.57, 0.4], [0.5, 0.5]], m, MID)]
+    if order and rich:
+        flutes = f"({rich}) ? {20 if order == 1 else 24} : 0"
+        for lo, hi, a, b in ((0.0, 0.35, 0.5, 0.495), (0.35, 0.985, 0.495, 0.4215)):
+            out.append(K.box(0.05, f"({shaft}) * {hi - lo:.3f}", 0.07, m, NEAR, [f"{K.v((a + b) / 2 - 0.034)} * sin(i * 360 / n)", f"{K.high(base)} + ({shaft}) * {lo}", f"{K.v((a + b) / 2 - 0.034)} * cos(i * 360 / n)"], count=flutes, turn=[f"-atan2({K.v(a - b)}, ({shaft}) * {hi - lo:.3f})", "i * 360 / n", 0], hide="top bottom back"))
+    if order < 2:
+        out += [T.lathe([[0.42, 0.0], [0.46, 0.03], [0.46, 0.09], [0.43, 0.11], [0.44, 0.16], [0.6, 0.27], [0.62, 0.32], [0.4, 0.33]] if order == 0 else [[0.42, 0.0], [0.445, 0.05], [0.53, 0.17], [0.63, 0.3], [0.5, 0.33]], m, NEAR), T.cyl(0.42, 0.33, m, [1, 1], top=0.62), T.box(1.32, head - 0.32, 1.32, m, ALL, (0, 0.32, 0), round=0.006)]
+    if order == 2:
+        curl = [[0.2 * (1 - k / 15) * math.cos(math.radians(90 - 50 * k)), 0.2 * (1 - k / 15) * math.sin(math.radians(90 - 50 * k)), 0] for k in range(13)]
+        out += [T.lathe([[0.42, 0.0], [0.45, 0.05], [0.43, 0.1], [0.53, 0.22], [0.54, 0.3]], m, MID), T.box(1.08, 0.16, 0.94, m, ALL, (0, 0.27, 0), round=0.006), T.cyl(0.2, 0.96, m, ALL, [f"{sx} * {K.v(0.52)}", -0.25, 0], count=2, turn=[90, 0, 0]),
+                *[T.tube(0.022, [[q * a, b, 0] for a, b, _ in curl], m, NEAR, [f"{q} * {K.v(0.52)}", 0.23, f"{sx} * {K.v(0.485)}"], count=2, section="square") for q in (-1, 1)], T.box(1.2, head - 0.42, 1.12, m, ALL, (0, 0.42, 0), round=0.006)]
+    if order == 3:
+        out += corinthian(T, m)
+    return out
+
+
+# ------------------------------------------------------------------ what several of them share
+
+
+def cluster(circles, seg=0):
+    """The plan of round shafts grown together, circles (x, y, r) round the origin. `seg`: straight pieces for each arc; 0 leaves true arcs."""
+    reach = lambda t, c: (lambda b, q: b + math.sqrt(q) if q >= 0 else -1)(c[0] * math.cos(t) + c[1] * math.sin(t), c[2] ** 2 - (c[0] * math.sin(t) - c[1] * math.cos(t)) ** 2)
+    N, best = 2880, []
+    for k in range(N):
+        t = 2 * math.pi * (k + 0.5) / N
+        best.append(max(range(len(circles)), key=lambda j: reach(t, circles[j])))
+    cuts = [k for k in range(N) if best[k] != best[k - 1]] or [0]
+    out = []
+    for a, b in zip(cuts, cuts[1:] + [cuts[0] + N]):
+        c = circles[best[a]]
+        ends = [(reach(t, c) * math.cos(t) - c[0], reach(t, c) * math.sin(t) - c[1]) for t in (2 * math.pi * a / N, 2 * math.pi * b / N)] if len(cuts) > 1 else [(c[2], 0), (c[2], 0)]
+        t0, t1 = (math.atan2(y, x) for x, y in ends)
+        turn = (t1 - t0) % (2 * math.pi) or 2 * math.pi
+        many = seg or max(1, math.ceil(turn / math.radians(100)))
+        for j in range(many):
+            t = t0 + turn * j / many
+            out.append([c[0] + c[2] * math.cos(t), c[1] + c[2] * math.sin(t)] + ([] if seg else [0, c[2] * (1 - math.cos(turn / many / 2))]))
+    return out
+
+
+def corinthian(K, m="body", rib=0.0, rows=8, lv=MID, high=1.1):
+    """A bell with two rows of leaves, four scrolls and a hollow-sided plate; 1.1 high on a shaft of 0.42."""
+    abacus = [q for j in range(4) for q in (lambda c, s_: [[0.7 * c - 0.54 * s_, 0.7 * s_ + 0.54 * c, 0, 0], [0.54 * c - 0.7 * s_, 0.54 * s_ + 0.7 * c, 0, -0.09]])(math.cos(math.radians(90 * j)), math.sin(math.radians(90 * j)))]
+    return [K.lathe([[0.43, 0], [0.45, 0.6], [0.58, 0.97]], m), K.leaf([(0.45, 0.0, 0.12), (0.51, 0.28, 0.155), (0.62, 0.43, 0.08), (0.68, 0.35, 0.02)], rows, m, lv, rib=max(rib, 0.3), thick=0.035),
+            K.leaf([(0.46, 0.25, 0.1), (0.54, 0.62, 0.13), (0.67, 0.77, 0.07), (0.72, 0.69, 0.02)], rows, m, lv, phase=f"{180 / rows}", rib=rib, thick=0.035),
+            K.round(("tube", 0.05, [[0, -0.42, -0.24], [0, -0.1, -0.12], [0, 0.04, 0.03]]), 4, 0.72, K.high(0.9), m, NEAR, phase=45, section="flat", thick=0.05), K.cyl(0.085, 0.14, m, NEAR, [f"{K.v(0.74)} * sin(i * 90 + 45)", 0.8, f"{K.v(0.74)} * cos(i * 90 + 45)"], count=4, turn=[0, "i * 90 + 45", 90]), K.plan(abacus, 0.13, m, ALL, (0, 0.97, 0)), K.round(("box", 0.14, 0.13, 0.06), 4, 0.6, K.high(0.97), m, NEAR)]
+
+
+def order_column(K, tall, order, m="body", rich="1"):
+    """A classical column whose foot is at K.y: order 0 plain, 1 Doric, 2 Ionic, 3 Corinthian. `tall` is a formula, the unit its diameter."""
+    base = 0 if order == 1 else 0.5
+    head = {0: 0.5, 1: 0.52, 2: 0.52, 3: 1.1}[order]
+    top_y = f"{K.y} + {tall} - {K.v(head)}"
+    T = Kit(K.u, top_y)
+    shaft = f"({tall}) - {K.v(base + head)}"
+    body = lambda cut: [["%s * %s" % (K.u, 0.5 - cut), K.v(base)], [K.v(0.495 - cut), f"{K.v(base)} + ({shaft}) * 0.35"], [K.v(0.42 - cut), f"{K.v(base)} + {shaft}"]]
+    out = [K.lathe(body(0), m, NEAR if order else MID, when=f"!({rich})" if order else None), *([K.lathe(body(0.032), m, NEAR, when=rich), K.lathe(body(0), m, [1, 1])] if order else []), K.cyl(0.49, shaft, m, FAR, (0, base, 0), top=0.42)]
+    if base:
+        out += [K.box(1.32, 0.15, 1.32, m, ALL, round=0.008), K.lathe([[0.61, 0.15], [0.655, 0.23], [0.61, 0.31], [0.55, 0.36], [0.59, 0.43], [0.5, 0.5]] if order else [[0.6, 0.15], [0.66, 0.22], [0.66, 0.31], [0.57, 0.4], [0.5, 0.5]], m, MID)]
+    if order and rich:
+        flutes = f"({rich}) ? {20 if order == 1 else 24} : 0"
+        for lo, hi, a, b in ((0.0, 0.35, 0.5, 0.495), (0.35, 0.985, 0.495, 0.4215)):
+            out.append(K.box(0.05, f"({shaft}) * {hi - lo:.3f}", 0.07, m, NEAR, [f"{K.v((a + b) / 2 - 0.034)} * sin(i * 360 / n)", f"{K.high(base)} + ({shaft}) * {lo}", f"{K.v((a + b) / 2 - 0.034)} * cos(i * 360 / n)"], count=flutes, turn=[f"-atan2({K.v(a - b)}, ({shaft}) * {hi - lo:.3f})", "i * 360 / n", 0], hide="top bottom back"))
+    if order < 2:
+        out += [T.lathe([[0.42, 0.0], [0.46, 0.03], [0.46, 0.09], [0.43, 0.11], [0.44, 0.16], [0.6, 0.27], [0.62, 0.32], [0.4, 0.33]] if order == 0 else [[0.42, 0.0], [0.445, 0.05], [0.53, 0.17], [0.63, 0.3], [0.5, 0.33]], m, NEAR), T.cyl(0.42, 0.33, m, [1, 1], top=0.62), T.box(1.32, head - 0.32, 1.32, m, ALL, (0, 0.32, 0), round=0.006)]
+    if order == 2:
+        curl = [[0.2 * (1 - k / 15) * math.cos(math.radians(90 - 50 * k)), 0.2 * (1 - k / 15) * math.sin(math.radians(90 - 50 * k)), 0] for k in range(13)]
+        out += [T.lathe([[0.42, 0.0], [0.45, 0.05], [0.43, 0.1], [0.53, 0.22], [0.54, 0.3]], m, MID), T.box(1.08, 0.16, 0.94, m, ALL, (0, 0.27, 0), round=0.006), T.cyl(0.2, 0.96, m, ALL, [f"{sx} * {K.v(0.52)}", -0.25, 0], count=2, turn=[90, 0, 0]),
+                *[T.tube(0.022, [[q * a, b, 0] for a, b, _ in curl], m, NEAR, [f"{q} * {K.v(0.52)}", 0.23, f"{sx} * {K.v(0.485)}"], count=2, section="square") for q in (-1, 1)], T.box(1.2, head - 0.42, 1.12, m, ALL, (0, 0.42, 0), round=0.006)]
+    if order == 3:
+        out += corinthian(T, m)
+    return out
+
+
+# ------------------------------------------------------------------ what several of them share
+
+
+def cluster(circles, seg=0):
+    """The plan of round shafts grown together, circles (x, y, r) round the origin. `seg`: straight pieces for each arc; 0 leaves true arcs."""
+    reach = lambda t, c: (lambda b, q: b + math.sqrt(q) if q >= 0 else -1)(c[0] * math.cos(t) + c[1] * math.sin(t), c[2] ** 2 - (c[0] * math.sin(t) - c[1] * math.cos(t)) ** 2)
+    N, best = 2880, []
+    for k in range(N):
+        t = 2 * math.pi * (k + 0.5) / N
+        best.append(max(range(len(circles)), key=lambda j: reach(t, circles[j])))
+    cuts = [k for k in range(N) if best[k] != best[k - 1]] or [0]
+    out = []
+    for a, b in zip(cuts, cuts[1:] + [cuts[0] + N]):
+        c = circles[best[a]]
+        ends = [(reach(t, c) * math.cos(t) - c[0], reach(t, c) * math.sin(t) - c[1]) for t in (2 * math.pi * a / N, 2 * math.pi * b / N)] if len(cuts) > 1 else [(c[2], 0), (c[2], 0)]
+        t0, t1 = (math.atan2(y, x) for x, y in ends)
+        turn = (t1 - t0) % (2 * math.pi) or 2 * math.pi
+        many = seg or max(1, math.ceil(turn / math.radians(100)))
+        for j in range(many):
+            t = t0 + turn * j / many
+            out.append([c[0] + c[2] * math.cos(t), c[1] + c[2] * math.sin(t)] + ([] if seg else [0, c[2] * (1 - math.cos(turn / many / 2))]))
+    return out
+
+
+def corinthian(K, m="body", rib=0.0, rows=8, lv=MID, high=1.1):
+    """A bell with two rows of leaves, four scrolls and a hollow-sided plate; 1.1 high on a shaft of 0.42."""
+    abacus = [q for j in range(4) for q in (lambda c, s_: [[0.7 * c - 0.54 * s_, 0.7 * s_ + 0.54 * c, 0, 0], [0.54 * c - 0.7 * s_, 0.54 * s_ + 0.7 * c, 0, -0.09]])(math.cos(math.radians(90 * j)), math.sin(math.radians(90 * j)))]
+    return [K.lathe([[0.43, 0], [0.45, 0.6], [0.58, 0.97]], m), K.leaf([(0.45, 0.0, 0.12), (0.51, 0.28, 0.155), (0.62, 0.43, 0.08), (0.68, 0.35, 0.02)], rows, m, lv, rib=max(rib, 0.3), thick=0.035),
+            K.leaf([(0.46, 0.25, 0.1), (0.54, 0.62, 0.13), (0.67, 0.77, 0.07), (0.72, 0.69, 0.02)], rows, m, lv, phase=f"{180 / rows}", rib=rib, thick=0.035),
+            K.round(("tube", 0.05, [[0, -0.42, -0.24], [0, -0.1, -0.12], [0, 0.04, 0.03]]), 4, 0.72, K.high(0.9), m, NEAR, phase=45, section="flat", thick=0.05), K.cyl(0.085, 0.14, m, NEAR, [f"{K.v(0.74)} * sin(i * 90 + 45)", 0.8, f"{K.v(0.74)} * cos(i * 90 + 45)"], count=4, turn=[0, "i * 90 + 45", 90]), K.plan(abacus, 0.13, m, ALL, (0, 0.97, 0)), K.round(("box", 0.14, 0.13, 0.06), 4, 0.6, K.high(0.97), m, NEAR)]
+
+
+def order_column(K, tall, order, m="body", rich="1"):
+    """A classical column whose foot is at K.y: order 0 plain, 1 Doric, 2 Ionic, 3 Corinthian. `tall` is a formula, the unit its diameter."""
+    base = 0 if order == 1 else 0.5
+    head = {0: 0.5, 1: 0.52, 2: 0.52, 3: 1.1}[order]
+    top_y = f"{K.y} + {tall} - {K.v(head)}"
+    T = Kit(K.u, top_y)
+    shaft = f"({tall}) - {K.v(base + head)}"
+    body = lambda cut: [["%s * %s" % (K.u, 0.5 - cut), K.v(base)], [K.v(0.495 - cut), f"{K.v(base)} + ({shaft}) * 0.35"], [K.v(0.42 - cut), f"{K.v(base)} + {shaft}"]]
+    out = [K.lathe(body(0), m, NEAR if order else MID, when=f"!({rich})" if order else None), *([K.lathe(body(0.032), m, NEAR, when=rich), K.lathe(body(0), m, [1, 1])] if order else []), K.cyl(0.49, shaft, m, FAR, (0, base, 0), top=0.42)]
+    if base:
+        out += [K.box(1.32, 0.15, 1.32, m, ALL, round=0.008), K.lathe([[0.61, 0.15], [0.655, 0.23], [0.61, 0.31], [0.55, 0.36], [0.59, 0.43], [0.5, 0.5]] if order else [[0.6, 0.15], [0.66, 0.22], [0.66, 0.31], [0.57, 0.4], [0.5, 0.5]], m, MID)]
+    if order and rich:
+        flutes = f"({rich}) ? {20 if order == 1 else 24} : 0"
+        for lo, hi, a, b in ((0.0, 0.35, 0.5, 0.495), (0.35, 0.985, 0.495, 0.4215)):
+            out.append(K.box(0.05, f"({shaft}) * {hi - lo:.3f}", 0.07, m, NEAR, [f"{K.v((a + b) / 2 - 0.034)} * sin(i * 360 / n)", f"{K.high(base)} + ({shaft}) * {lo}", f"{K.v((a + b) / 2 - 0.034)} * cos(i * 360 / n)"], count=flutes, turn=[f"-atan2({K.v(a - b)}, ({shaft}) * {hi - lo:.3f})", "i * 360 / n", 0], hide="top bottom back"))
+    if order < 2:
+        out += [T.lathe([[0.42, 0.0], [0.46, 0.03], [0.46, 0.09], [0.43, 0.11], [0.44, 0.16], [0.6, 0.27], [0.62, 0.32], [0.4, 0.33]] if order == 0 else [[0.42, 0.0], [0.445, 0.05], [0.53, 0.17], [0.63, 0.3], [0.5, 0.33]], m, NEAR), T.cyl(0.42, 0.33, m, [1, 1], top=0.62), T.box(1.32, head - 0.32, 1.32, m, ALL, (0, 0.32, 0), round=0.006)]
+    if order == 2:
+        curl = [[0.2 * (1 - k / 15) * math.cos(math.radians(90 - 50 * k)), 0.2 * (1 - k / 15) * math.sin(math.radians(90 - 50 * k)), 0] for k in range(13)]
+        out += [T.lathe([[0.42, 0.0], [0.45, 0.05], [0.43, 0.1], [0.53, 0.22], [0.54, 0.3]], m, MID), T.box(1.08, 0.16, 0.94, m, ALL, (0, 0.27, 0), round=0.006), T.cyl(0.2, 0.96, m, ALL, [f"{sx} * {K.v(0.52)}", -0.25, 0], count=2, turn=[90, 0, 0]),
+                *[T.tube(0.022, [[q * a, b, 0] for a, b, _ in curl], m, NEAR, [f"{q} * {K.v(0.52)}", 0.23, f"{sx} * {K.v(0.485)}"], count=2, section="square") for q in (-1, 1)], T.box(1.2, head - 0.42, 1.12, m, ALL, (0, 0.42, 0), round=0.006)]
+    if order == 3:
+        out += corinthian(T, m)
+    return out
+
+
+# ------------------------------------------------------------------ what several of them share
+
+
+def cluster(circles, seg=0):
+    """The plan of round shafts grown together, circles (x, y, r) round the origin. `seg`: straight pieces for each arc; 0 leaves true arcs."""
+    reach = lambda t, c: (lambda b, q: b + math.sqrt(q) if q >= 0 else -1)(c[0] * math.cos(t) + c[1] * math.sin(t), c[2] ** 2 - (c[0] * math.sin(t) - c[1] * math.cos(t)) ** 2)
+    N, best = 2880, []
+    for k in range(N):
+        t = 2 * math.pi * (k + 0.5) / N
+        best.append(max(range(len(circles)), key=lambda j: reach(t, circles[j])))
+    cuts = [k for k in range(N) if best[k] != best[k - 1]] or [0]
+    out = []
+    for a, b in zip(cuts, cuts[1:] + [cuts[0] + N]):
+        c = circles[best[a]]
+        ends = [(reach(t, c) * math.cos(t) - c[0], reach(t, c) * math.sin(t) - c[1]) for t in (2 * math.pi * a / N, 2 * math.pi * b / N)] if len(cuts) > 1 else [(c[2], 0), (c[2], 0)]
+        t0, t1 = (math.atan2(y, x) for x, y in ends)
+        turn = (t1 - t0) % (2 * math.pi) or 2 * math.pi
+        many = seg or max(1, math.ceil(turn / math.radians(100)))
+        for j in range(many):
+            t = t0 + turn * j / many
+            out.append([c[0] + c[2] * math.cos(t), c[1] + c[2] * math.sin(t)] + ([] if seg else [0, c[2] * (1 - math.cos(turn / many / 2))]))
+    return out
+
+
+def corinthian(K, m="body", rib=0.0, rows=8, lv=MID, high=1.1):
+    """A bell with two rows of leaves, four scrolls and a hollow-sided plate; 1.1 high on a shaft of 0.42."""
+    abacus = [q for j in range(4) for q in (lambda c, s_: [[0.7 * c - 0.54 * s_, 0.7 * s_ + 0.54 * c, 0, 0], [0.54 * c - 0.7 * s_, 0.54 * s_ + 0.7 * c, 0, -0.09]])(math.cos(math.radians(90 * j)), math.sin(math.radians(90 * j)))]
+    return [K.lathe([[0.43, 0], [0.45, 0.6], [0.58, 0.97]], m), K.leaf([(0.45, 0.0, 0.12), (0.51, 0.28, 0.155), (0.62, 0.43, 0.08), (0.68, 0.35, 0.02)], rows, m, lv, rib=max(rib, 0.3), thick=0.035),
+            K.leaf([(0.46, 0.25, 0.1), (0.54, 0.62, 0.13), (0.67, 0.77, 0.07), (0.72, 0.69, 0.02)], rows, m, lv, phase=f"{180 / rows}", rib=rib, thick=0.035),
+            K.round(("tube", 0.05, [[0, -0.42, -0.24], [0, -0.1, -0.12], [0, 0.04, 0.03]]), 4, 0.72, K.high(0.9), m, NEAR, phase=45, section="flat", thick=0.05), K.cyl(0.085, 0.14, m, NEAR, [f"{K.v(0.74)} * sin(i * 90 + 45)", 0.8, f"{K.v(0.74)} * cos(i * 90 + 45)"], count=4, turn=[0, "i * 90 + 45", 90]), K.plan(abacus, 0.13, m, ALL, (0, 0.97, 0)), K.round(("box", 0.14, 0.13, 0.06), 4, 0.6, K.high(0.97), m, NEAR)]
+
+
+def order_column(K, tall, order, m="body", rich="1"):
+    """A classical column whose foot is at K.y: order 0 plain, 1 Doric, 2 Ionic, 3 Corinthian. `tall` is a formula, the unit its diameter."""
+    base = 0 if order == 1 else 0.5
+    head = {0: 0.5, 1: 0.52, 2: 0.52, 3: 1.1}[order]
+    top_y = f"{K.y} + {tall} - {K.v(head)}"
+    T = Kit(K.u, top_y)
+    shaft = f"({tall}) - {K.v(base + head)}"
+    body = lambda cut: [["%s * %s" % (K.u, 0.5 - cut), K.v(base)], [K.v(0.495 - cut), f"{K.v(base)} + ({shaft}) * 0.35"], [K.v(0.42 - cut), f"{K.v(base)} + {shaft}"]]
+    out = [K.lathe(body(0), m, NEAR if order else MID, when=f"!({rich})" if order else None), *([K.lathe(body(0.032), m, NEAR, when=rich), K.lathe(body(0), m, [1, 1])] if order else []), K.cyl(0.49, shaft, m, FAR, (0, base, 0), top=0.42)]
+    if base:
+        out += [K.box(1.32, 0.15, 1.32, m, ALL, round=0.008), K.lathe([[0.61, 0.15], [0.655, 0.23], [0.61, 0.31], [0.55, 0.36], [0.59, 0.43], [0.5, 0.5]] if order else [[0.6, 0.15], [0.66, 0.22], [0.66, 0.31], [0.57, 0.4], [0.5, 0.5]], m, MID)]
+    if order and rich:
+        flutes = f"({rich}) ? {20 if order == 1 else 24} : 0"
+        for lo, hi, a, b in ((0.0, 0.35, 0.5, 0.495), (0.35, 0.985, 0.495, 0.4215)):
+            out.append(K.box(0.05, f"({shaft}) * {hi - lo:.3f}", 0.07, m, NEAR, [f"{K.v((a + b) / 2 - 0.034)} * sin(i * 360 / n)", f"{K.high(base)} + ({shaft}) * {lo}", f"{K.v((a + b) / 2 - 0.034)} * cos(i * 360 / n)"], count=flutes, turn=[f"-atan2({K.v(a - b)}, ({shaft}) * {hi - lo:.3f})", "i * 360 / n", 0], hide="top bottom back"))
+    if order < 2:
+        out += [T.lathe([[0.42, 0.0], [0.46, 0.03], [0.46, 0.09], [0.43, 0.11], [0.44, 0.16], [0.6, 0.27], [0.62, 0.32], [0.4, 0.33]] if order == 0 else [[0.42, 0.0], [0.445, 0.05], [0.53, 0.17], [0.63, 0.3], [0.5, 0.33]], m, NEAR), T.cyl(0.42, 0.33, m, [1, 1], top=0.62), T.box(1.32, head - 0.32, 1.32, m, ALL, (0, 0.32, 0), round=0.006)]
+    if order == 2:
+        curl = [[0.2 * (1 - k / 15) * math.cos(math.radians(90 - 50 * k)), 0.2 * (1 - k / 15) * math.sin(math.radians(90 - 50 * k)), 0] for k in range(13)]
+        out += [T.lathe([[0.42, 0.0], [0.45, 0.05], [0.43, 0.1], [0.53, 0.22], [0.54, 0.3]], m, MID), T.box(1.08, 0.16, 0.94, m, ALL, (0, 0.27, 0), round=0.006), T.cyl(0.2, 0.96, m, ALL, [f"{sx} * {K.v(0.52)}", -0.25, 0], count=2, turn=[90, 0, 0]),
+                *[T.tube(0.022, [[q * a, b, 0] for a, b, _ in curl], m, NEAR, [f"{q} * {K.v(0.52)}", 0.23, f"{sx} * {K.v(0.485)}"], count=2, section="square") for q in (-1, 1)], T.box(1.2, head - 0.42, 1.12, m, ALL, (0, 0.42, 0), round=0.006)]
+    if order == 3:
+        out += corinthian(T, m)
+    return out
+
+
 # ------------------------------------------------------------------ Egypt: the shaft is a bundle of stems, the capital the flower
 yc = "yl"
 cap = Kit("dm", yc)
@@ -1387,50 +2031,96 @@ egyptian = recipe("column_egyptian", "Egyptian column", M + "halls with shafts o
          [wire(cap, [[s_ * (0.03 + 0.115 * u), y0 + 0.13 * u + 0.0, Bell([[0.445, -0.02], [0.462, 0.3], [0.52, 0.6], [0.65, 0.84], [0.78, 0.9]]).r(y0 + 0.13 * u) + 0.016 - 0.008 * u] for u in (0.0, 0.5, 1.0)], 0.0085, "paint2", NEAR, 9) for s_ in (-1, 1) for y0 in (0.04, 0.13, 0.22, 0.31, 0.4, 0.49, 0.58, 0.67)], cap.box(0.7, 0.36, 0.7, "body", ALL, (0, 0.985, 0), round=0.012)])],
     dict(dm="clamp(w, h / 7.5, h / 4.8)", yl="h - dm * 1.345", thin="dm * 0.07 / (yl - dm * 0.8)", rs="dm * 0.5", ys_="dm * 0.8", y0_="dm * 1.05", yh_="yl - dm * (form == 2 ? 0.5 : 0.85)", regs="max(1, round((yh_ - y0_) / (dm * 0.95)))", step_="(yh_ - y0_) / regs", y1="y0_ + (step_ - dm * 0.66) / 2"), loose=True, over="dm * 0.05", facts=[slim, fact("bands", "Registros", "Bands of relief", "carved ? regs : 0")], anchors=[under("dm * 1.5")])
 
-# ------------------------------------------------------------------ Persia: bell base, many shallow flutes, and two bulls that carry the beam between their necks
-PERSIAN = [q for a, b in zip(poly(0.49, 28), poly(0.46, 28, 180 / 28)) for q in (a, b)]
-ram = Kit("dm", "h - dm * 1.05")
-
-
-def bulls():
-    """Two foreparts back to back along x, one body: a barrel that swells at both chests, round necks and heads that bow, forelegs folded under.
-    A part is written for the one that looks to +x; the other is turned half round."""
-    s = "(i % 2 == 0 ? 1 : -1)"
-    barrel = [[0.0, -1.0], [0.2, -0.95], [0.33, -0.76], [0.34, -0.55], [0.29, -0.25], [0.29, 0.25], [0.34, 0.55], [0.33, 0.76], [0.2, 0.95], [0.0, 1.0]]
-    out = [ram.lathe(barrel, "body", MID, (0, 0.33, 0), turn=[0, 0, -90], oval=0.94), ram.box(1.8, 0.58, 0.6, "body", FAR, (0, 0.03, 0))]
-
-    def put(name, *a, at=(0, 0, 0), lean=0, both=False, lv=MID, **k):  # `lean` turns it in its own plane: positive lifts the front
-        z = f"{s} * (i < 2 ? 1 : -1) * dm * {at[2]}" if both else 0
-        out.append(getattr(ram, name)(*a, "body", lv, at=[f"{s} * dm * {at[0]}", at[1], z], turn=[0, f"{s} > 0 ? 0 : 180", f"{s} * {lean}"], count=4 if both else 2, **k))
-    put("lathe", [[0.3, -0.16], [0.265, 0.12], [0.2, 0.36], [0.16, 0.55], [0.0, 0.66]], at=(0.68, 0.36, 0), lean=-22, oval=1.12)  # neck
-    put("lathe", [[0.0, -0.2], [0.13, -0.14], [0.145, 0.02], [0.1, 0.22], [0.095, 0.32], [0.0, 0.38]], at=(0.95, 0.87, 0), lean=-128, oval=0.98)  # head, bowed
-    put("box", 0.36, 0.6, 0.3, at=(0.84, 0.4, 0), lean=-22, lv=FAR)
-    put("tube", 0.036, [[-0.02, -0.05, 0.0], [0.0, 0.05, 0.05], [0.09, 0.12, 0.03]], at=(0.9, 0.93, 0.09), both=True)  # horns
-    put("box", 0.05, 0.15, 0.08, at=(0.83, 0.86, 0.16), lean=42, both=True, taper=0.5)  # ears
-    put("box", 0.05, 0.035, 0.03, at=(1.02, 0.86, 0.128), lean=-38, both=True, lv=NEAR)  # eyes
-    put("tube", 0.088, [[-0.16, 0.3, -0.05], [0.1, 0.17, 0.03], [0.36, 0.1, 0.0], [0.3, 0.02, 0.0]], at=(0.6, 0.06, 0.26), both=True)  # foreleg, folded at the knee
-    put("tube", 0.062, [[0.36, 0.06, 0.0], [-0.1, 0.0, 0.0]], at=(0.6, 0.05, 0.27), both=True)  # shank and hoof under the body
-    out.append(ram.box(0.07, 0.09, 0.34, "body", NEAR, [f"{s} * dm * (0.84 - 0.06 * floor(i / 2))", "dm * (0.93 - 0.115 * floor(i / 2)) + (h - dm * 1.05)", 0], count=8, turn=[0, 0, f"{s} * -22"]))  # curls down the mane
+# ------------------------------------------------------------------ Persia: a bell of leaves, a fluted shaft, drooping leaves, a cup, scrolls on all four sides, and two bulls
+def scallop(r, many, deep, fillet=0.16):
+    """The plan of a shaft with round flutes and narrow fillets, on true arcs."""
+    out = []
+    for k in range(many):
+        a, b = 360 / many * k, 360 / many * (k + fillet)
+        out += [[r * A_(a), r * B_(a), 0, 0], [r * A_(b), r * B_(b), 0, -deep]]
     return out
 
 
-def scroll(y, r=0.155):
-    a = f"dm * {0.42 - r:.4f}"
-    K = ram.up(y)
-    return [K.cyl(q, d, "body", lv, [f"i < 2 ? {sx} * {a} : 0", -d / 2, f"i < 2 ? 0 : {sx} * {a}"], count=4, turn=[90, "i < 2 ? 0 : 90", 0]) for q, d, lv in ((r, 0.8, MID), (r * 0.4, 0.86, NEAR))]
+def half_lobe(K, foot, lean, long_, wide, thick, m, count_, phase=0.0, form=PETAL, lv=NEAR, down=False):
+    """A swelling leaf of which only the outer half is carved: its foot at `foot` (radius, height), leaning outwards by `lean` degrees."""
+    line = [[thick * a, long_ * b] for a, b in form]
+    a = f"(i * 360 / {count_} + {phase:g})"
+    return K.lathe(line, m, lv, [f"{K.v(foot[0])} * sin({a})", K.high(foot[1]), f"{K.v(foot[0])} * cos({a})"], sweep=180, oval=wide / thick, count=count_, turn=[-lean, f"{a} + 180", 0])
 
 
-persian = recipe("column_persian", "Persian column with bulls", M + "shafts of 0.90 to 1.60 m across and 6 to 20 m high, 9 to 13 diameters, 32 to 48 shallow flutes, a bell-shaped base; the double bull is about 2.4 diameters long and the beam lies on its back", ["dm * 2.62", "h", "dm * 1.72"],
-    [W(0.8, 0.25, 1.7), H(7.4, 2.4, 20), choice("cap", "Capitel", "Capital", "short", ("short", "Só os touros", "The bulls alone"), ("full", "Completo, com volutas", "Full, with scrolls")), choice("foot", "Base", "Base", "steps", ("bell", "Sino", "Bell"), ("steps", "Quadrada em degraus", "Square and stepped")), switch("flutes", "Caneluras", "Flutes", True), STONE("limestone_grey"), PAINT("limestone", "Pétalas e sela", "Petals and saddle")],
-    [on("foot == 0", [D.lathe([[0.84, 0], [0.86, 0.12], [0.8, 0.24], [0.69, 0.46], [0.63, 0.62]], "body"), D.leaf([(0.885, 0.06, 0.13), (0.825, 0.25, 0.12), (0.71, 0.47, 0.1), (0.655, 0.6, 0.06)], 16, "paint", NEAR), D.lathe([[0.6, 0.62], *torus(0.58, 0.62, 0.16), [0.46, 0.785]], "body", MID)]),
-     on("foot == 1", [D.box(1.7, 0.24, 1.7, "body", ALL, round="0.006"), D.box(1.4, 0.26, 1.4, "body", ALL, (0, 0.23, 0), round="0.006"), D.lathe([[0.56, 0.49], [0.66, 0.57], [0.66, 0.69], [0.47, 0.785]], "body", ALL)]),
-     D.lathe([[0.51, 0.77], ["dm * 0.485", "dm * 0.84"], ["dm * 0.43", yc]], "body", ALL, when="!flutes"),
-     on("flutes", [Kit("dm", "dm * 0.77 + sh * i / n").plan([[f"dm * {a:.4f} * k", f"dm * {b:.4f} * k"] for a, b in PERSIAN], "sh / n", "body", NEAR, let=dict(k="1 - 0.03 * i"), count="max(1, min(6, round(sh / (dm * 5))))"), D.cyl(0.475, "sh", "body", FROM_MID, (0, 0.77, 0), top=0.46)]),
-     on("cap == 1", [cap.lathe([[0.46, -0.04], [0.5, 0.0], [0.6, 0.02], [0.62, 0.08], [0.56, 0.3], [0.47, 0.52], [0.4, 0.56]], "body", MID), cap.leaf([(0.62, 0.02, 0.1), (0.645, 0.1, 0.12), (0.585, 0.3, 0.11), (0.5, 0.5, 0.08)], 12, "paint", MID), cap.lathe([[0.38, 0.56], [0.42, 0.62], [0.43, 0.8], [0.5, 1.0], [0.58, 1.1], [0.57, 1.16], [0.3, 1.16]], "body", MID), cap.leaf([(0.44, 0.6, 0.07), (0.45, 0.8, 0.09), (0.52, 1.0, 0.1), (0.6, 1.1, 0.07)], 12, "paint", NEAR, phase=15),
-         cap.box(0.62, 1.36, 0.62, "body", MID, (0, 1.14, 0), round=0.01), cap.cyl(0.52, 2.5, "body", FAR), [cap.box(0.09, 1.3, 0.68, "body", NEAR, (f"(i - 1) * dm * 0.2", 1.17, 0), count=3), cap.box(0.68, 1.3, 0.09, "body", NEAR, (0, 1.17, f"(i - 1) * dm * 0.2"), count=3)], [scroll(y) for y in (-0.17, -0.5, -0.93, -1.26)]]),
-     on("cap == 0", [cap.lathe([[0.46, -0.03], [0.5, 0.03], [0.6, 0.29], [0.6, 0.35], [0.3, 0.36]], "body", MID), cap.leaf([(0.53, 0.06, 0.1), (0.57, 0.17, 0.12), (0.63, 0.29, 0.09)], 12, "paint", NEAR)]),
-     bulls(), ram.box(0.52, 0.07, 0.6, "paint", MID, (0, 0.57, 0), round=0.006), ram.box(0.44, 0.45, 0.36, "body", ALL, (0, 0.6, 0), round=0.006)],
-    dict(dm="clamp(w, h / 13, h / 8)", capital="cap == 1 ? 3.55 : 1.4", sh="h - dm * (capital + 0.77)"), loose=True, over="dm * 0.05", facts=[slim], anchors=[under("dm * 1.7")])
+def bull(K, s, m="body"):
+    """The forepart of a lying bull that looks to `s` along x: arched neck, deep chest, bowed head, horns forward, forelegs folded, knees in front."""
+    out = []
+    add = lambda *q: out.extend(q)
+    P = lambda x, y, z: (s * x, y, z)
+    side_, up_ = (0, 0, 1), (0, 1, 0)
+    plain = dict(flow=False)
+    # neck: a great arch from the withers to the poll; the breast below it
+    add(blob(K, P(0.4, 0.3, 0), P(0.67, 1.125, 0), ((0.27, 0.0), (0.315, 0.28), (0.308, 0.52), (0.27, 0.74), (0.19, 0.91), (0.09, 0.985), (0.0, 1.0)), m, MID, wide=side_, across=0.93, **plain), blob(K, P(0.45, 0.4, 0), P(1.0, 0.43, 0), ((0.3, 0.0), (0.315, 0.42), (0.27, 0.72), (0.17, 0.92), (0.0, 1.0)), m, MID, wide=side_, across=1.12, **plain))
+    # head: broad brow, long flat cheeks, a square muzzle
+    add(blob(K, P(0.735, 1.1, 0), P(0.93, 0.44, 0), ((0.0, 0.0), (0.1, 0.02), (0.165, 0.09), (0.192, 0.24), (0.172, 0.48), (0.132, 0.74), (0.11, 0.95), (0.0, 1.0)), m, MID, wide=side_, across=1.06, **plain), blob(K, P(0.918, 0.655, 0), P(0.965, 0.425, 0), ((0.09, 0.0), (0.112, 0.3), (0.119, 0.62), (0.1, 0.88), (0.0, 1.0)), m, MID, wide=side_, across=1.2, **plain))
+    add(K.box(0.2, 0.62, 0.32, m, FAR, (s * 0.84, 0.48, 0)), K.box(0.4, 0.8, 0.46, m, FAR, (s * 0.52, 0.3, 0)))
+    for q in (-1, 1):
+        # eye under its brow, nostril, mouth, the strap of the halter
+        add(blob(K, P(0.89, 0.862, q * 0.145), P(0.925, 0.858, q * 0.207), ((0.043, 0.0), (0.036, 0.6), (0.0, 1.0)), m, NEAR, wide=up_, across=0.8), K.tube(0.013, through([P(0.835, 0.85, q * 0.202), P(0.865, 0.912, q * 0.194), P(0.93, 0.92, q * 0.172), P(0.985, 0.87, q * 0.138)], 2), m, NEAR), K.tube(0.009, through([P(0.835, 0.85, q * 0.202), P(0.9, 0.807, q * 0.194), P(0.985, 0.87, q * 0.138)], 2), m, NEAR))
+        add(K.tube(0.012, [P(1.064, 0.575, q * 0.055), P(1.056, 0.553, q * 0.1), P(1.045, 0.515, q * 0.098), P(1.062, 0.51, q * 0.062)], m, NEAR), K.tube(0.009, [P(1.055, 0.462, 0.0), P(1.03, 0.462, q * 0.09), P(0.955, 0.49, q * 0.145)], m, NEAR), K.tube(0.008, [P(0.79, 0.9, q * 0.205), P(0.85, 0.76, q * 0.2), P(0.93, 0.66, q * 0.166), P(1.03, 0.65, q * 0.08)], m, NEAR))
+        # horns: from the brow outwards, then forward and up
+        add(limb(K, [(s * 0.8, 1.02, q * 0.09, 0.066), (s * 0.87, 1.025, q * 0.215, 0.061), (s * 0.985, 1.05, q * 0.3, 0.048), (s * 1.11, 1.115, q * 0.325, 0.031), (s * 1.215, 1.2, q * 0.305, 0.01)], m, MID, 2))
+        # ears: a leaf with a hollow, on a round root
+        add(blob(K, P(0.735, 0.975, q * 0.165), P(0.625, 1.15, q * 0.33), ((0.016, 0.0), (0.024, 0.2), (0.036, 0.48), (0.024, 0.82), (0.0, 1.0)), m, MID, wide=(s, 0, q * 0.6), across=1.9, **plain), blob(K, P(0.745, 0.95, q * 0.175), P(0.73, 1.0, q * 0.215), ((0.0, 0.0), (0.042, 0.4), (0.036, 0.75), (0.0, 1.0)), m, NEAR, **plain), K.tube(0.009, [P(0.765, 1.0, q * 0.205), P(0.735, 1.065, q * 0.28), P(0.655, 1.13, q * 0.33)], m, NEAR))
+        # foreleg: the arm lies forward to a square knee, the shank is folded back under it to the hoof
+        add(blob(K, P(0.22, 0.44, q * 0.25), P(0.8, 0.27, q * 0.29), ((0.0, 0.0), (0.095, 0.08), (0.155, 0.3), (0.162, 0.55), (0.12, 0.88), (0.06, 1.0)), m, NEAR, wide=up_, across=1.12, **plain), blob(K, P(0.5, 0.3, q * 0.29), P(1.17, 0.205, q * 0.3), ((0.09, 0.0), (0.126, 0.35), (0.138, 0.78), (0.126, 0.91), (0.085, 0.975), (0.0, 1.0)), m, MID, wide=up_, across=1.12, **plain))
+        add(blob(K, P(1.14, 0.115, q * 0.3), P(0.3, 0.095, q * 0.3), ((0.0, 0.0), (0.08, 0.02), (0.112, 0.08), (0.1, 0.35), (0.078, 0.72), (0.085, 0.86), (0.07, 1.0)), m, MID, wide=up_, across=1.0, **plain), blob(K, P(0.38, 0.1, q * 0.3), P(0.17, 0.085, q * 0.3), ((0.074, 0.0), (0.098, 0.4), (0.105, 0.86), (0.07, 0.98), (0.0, 1.0)), m, NEAR, wide=up_, across=0.85, **plain), K.tube(0.013, [P(0.41, 0.1 + 0.092 * B_(a), q * 0.3 + 0.092 * A_(a)) for a in range(0, 361, 40)], m, NEAR))
+        add(K.tube(0.0085, [P(0.52, 0.2, q * 0.404), P(0.8, 0.185, q * 0.428), P(1.06, 0.165, q * 0.41)], m, NEAR), K.tube(0.0085, [P(0.55, 0.245, q * 0.412), P(0.85, 0.24, q * 0.438), P(1.0, 0.225, q * 0.432)], m, NEAR))
+    # curls: along the crest of the neck, and in a collar behind the ears
+    crest = [(0.232, 0.78), (0.245, 0.865), (0.285, 0.945), (0.345, 1.015), (0.42, 1.07), (0.505, 1.108), (0.6, 1.123)]
+    for k, (x, y) in enumerate(crest):
+        a = math.degrees(math.atan2(y - 0.72, x - 0.56))
+        for q in (-1, 1):
+            add(K.cyl(0.031, 0.034, m, NEAR, P(x + 0.004, y - 0.017, q * 0.042), turn=[0, 0, s * (a - 90)], top=0.02))
+    return out
+
+
+def reeded_roll(K, z, y, r, wide, m):
+    """The scrolls of the four-sided member at one height: bands run round each as they ran up the panel, and a flower fills its ends. The
+    middle of a scroll stands `z` out from the axis."""
+    n_, out = 4, []
+    line = [[0.0, 0.0]]
+    for k in range(n_):
+        a, b = k / n_, 1 / n_
+        line += [[r * 0.88, a + 0.004], [r, a + b * 0.27], [r, a + b * 0.73]]
+    line += [[r * 0.88, 0.996], [0.0, 1.0]]
+    flower_ = [[r * 0.74 * q * A_(a), r * 0.74 * q * B_(a)] for k in range(9) for a, q in ((40 * k, 0.72), (40 * k + 11, 0.98), (40 * k + 29, 0.98))]
+    for f in range(4):
+        ox, oz = round(B_(90 * f)), round(A_(90 * f))  # outwards; along the face it is (oz, -ox)
+        a, b = [(ox * z + e * wide / 2 * oz, y, oz * z - e * wide / 2 * ox) for e in (-1, 1)]
+        out.append(blob(K, a, b, line, m, MID, wide=(-0.4 * ox, 0.9, -0.4 * oz), flow=False, sweep=236))
+        for q in (a, b):
+            out += [K.prism(0.05, flower_, m, NEAR, q, turn=[0, 90 * f + 90, 0]), K.prism(0.08, poly(r * 0.22, 10), m, NEAR, q, turn=[0, 90 * f + 90, 0])]
+    return out
+
+
+vol, cup, ram = Kit("dm", "h - dm * (1.2 + tall_)"), Kit("dm", "h - dm * (2.3 + tall_)"), Kit("dm", "h - dm * 1.2")
+DROOP = [[0.5, 0.0], [0.6, 0.03], [0.615, 0.1], [0.6, 0.26], [0.545, 0.44], [0.47, 0.56], [0.44, 0.6]]
+CUP = [[0.4, 0.56], [0.42, 0.62], [0.43, 0.78], [0.47, 0.94], [0.52, 1.04], [0.5, 1.1], [0.3, 1.12]]
+BASE = [[0.74, 0.0], [0.775, 0.02], [0.78, 0.12], [0.74, 0.28], [0.65, 0.46], [0.58, 0.56], [0.5, 0.57]]
+persian = recipe("column_persian", "Persian column with bulls", M + "shafts of 0.70 to 1.60 m across and 6 to 20 m high, 9 to 13 diameters, 24 to 48 flutes; above them a ring of drooping leaves, a cup, scrolls on four sides and two bulls back to back, together three to four diameters high; the beam lies between their necks", ["dm * 2.5", "h", "dm * 1.6"],
+    [W(0.66, 0.25, 1.7), H(7.2, 2.6, 20), choice("cap", "Capitel", "Capital", "full", ("full", "Completo, uma voluta em cima e uma embaixo", "Full, a scroll above and one below"), ("double", "Completo, volutas duplas", "Full, double scrolls"), ("short", "Folhas e touros", "Leaves and bulls")), choice("foot", "Base", "Base", "bell", ("bell", "Sino de folhas", "Bell of leaves"), ("steps", "Quadrada em degraus", "Square and stepped")), switch("beam", "Viga entre os touros", "Beam between the bulls", True), STONE("limestone"), WOOD("oak_smoked", "Viga", "Beam", when="beam")],
+    [on("foot == 0", [D.lathe(BASE, "body", MID), D.cyl(0.8, 0.56, "body", FAR, top=0.6), half_lobe(D, (0.775, 0.025), -17, 0.56, 0.132, 0.062, "body", 18, form=((0.35, 0.0), (0.85, 0.05), (1.0, 0.25), (0.92, 0.62), (0.55, 1.0))), D.lathe([[0.5, 0.555], [0.585, 0.563], [0.615, 0.6], [0.612, 0.645], [0.575, 0.685], [0.4, 0.69]], "body", MID)]),
+     on("foot == 1", [D.box(1.6, 0.22, 1.6, "body", ALL, round=0.012), D.box(1.34, 0.24, 1.34, "body", ALL, (0, 0.215, 0), round=0.012), D.lathe(smooth([[0.52, 0.45], [0.64, 0.47], [0.64, 0.66], [0.54, 0.69], [0.4, 0.69]], 3), "body", MID), D.cyl(0.6, 0.24, "body", FAR, (0, 0.45, 0))]),
+     # the shaft: round flutes between narrow fillets, in drums each a hair thinner than the one below
+     Kit("dm", "dm * 0.68 + sh * i / n").plan([[f"dm * {a:.5f} * k", f"dm * {b:.5f} * k", 0, f"dm * {w_:.4f}"] for a, b, _, w_ in scallop(0.49, 26, 0.024)], "sh / n", "body", NEAR, let=dict(k="1 - 0.014 * i"), count="max(1, min(5, round(sh / (dm * 5))))"), D.lathe([["dm * 0.482", 0], ["dm * 0.45", "sh"]], "body", FROM_MID, [0, "dm * 0.68", 0]),
+     D.lathe([[0.44, 0.68], [0.515, 0.695], [0.515, 0.73], [0.46, 0.75]], "body", NEAR),
+     on("cap < 2", [cup.lathe([[0.4, 0.02], [0.58, 0.02], [0.59, 0.12], [0.53, 0.44], [0.44, 0.6]], "body", MID), half_lobe(cup, (0.612, 0.02), Bell(DROOP, 1).lean(0.3), 0.55, 0.108, 0.052, "body", 16, form=((0.0, 0.0), (0.76, 0.05), (1.0, 0.22), (0.9, 0.6), (0.5, 1.0))), cup.cyl(0.6, 0.55, "body", FAR, top=0.45),
+         cup.lathe([[0.42, 0.6], [0.43, 0.78], [0.5, 1.0], [0.525, 1.05], [0.515, 1.11], [0.3, 1.12]], "body", MID), cup.cyl(0.42, 0.55, "body", FAR, (0, 0.56, 0), top=0.52), half_lobe(cup, (0.418, 0.6), Bell(CUP, 4).lean(0.85), 0.42, 0.085, 0.042, "body", 15, form=((0.6, 0.0), (0.95, 0.5), (0.98, 0.78), (0.7, 0.95), (0.0, 1.0))), cup.lathe([[0.42, 0.555], [0.468, 0.562], [0.482, 0.585], [0.468, 0.608], [0.42, 0.615]], "body", NEAR),
+         # the tall member: reeds run up each side and roll over, once or twice above and below
+         vol.box(0.56, "dm * tall_", 0.56, "body", ALL), *[vol.lathe([[0.052, 0.02], [0.052, "dm * (tall_ - 0.06)"]], "body", NEAR, [f"dm * 0.27 * sin(floor(i / 4) * 90) + (i % 4 - 1.5) * dm * 0.117 * cos(floor(i / 4) * 90)", 0, f"dm * 0.27 * cos(floor(i / 4) * 90) - (i % 4 - 1.5) * dm * 0.117 * sin(floor(i / 4) * 90)"], count=16, sweep=180, turn=[0, "floor(i / 4) * 90 + 180", 0])], ram.box(0.68, 0.06, 0.68, "body", MID, (0, -0.052, 0), round=0.008)]),
+     on("cap == 0", [reeded_roll(vol, 0.375, y, 0.162, 0.48, "body") for y in (0.17, 0.95)]), on("cap == 1", [reeded_roll(vol, 0.375, y, 0.158, 0.48, "body") for y in (0.16, 0.475, 0.925, 1.24)]),
+     on("cap == 2", [Kit("dm", "h - dm * 1.82").lathe([[0.4, 0.02], [0.58, 0.02], [0.59, 0.12], [0.53, 0.44], [0.44, 0.6]], "body", MID), half_lobe(Kit("dm", "h - dm * 1.82"), (0.612, 0.02), Bell(DROOP, 1).lean(0.3), 0.55, 0.108, 0.052, "body", 16, form=((0.0, 0.0), (0.76, 0.05), (1.0, 0.22), (0.9, 0.6), (0.5, 1.0))), ram.box(0.9, 0.05, 0.9, "body", ALL, (0, -0.045, 0), round=0.01)]),
+     # the bulls share one body
+     blob(ram, (-0.62, 0.38, 0), (0.62, 0.38, 0), ((0.3, 0.0), (0.285, 0.3), (0.285, 0.7), (0.3, 1.0)), "body", MID, wide=(0, 0, 1), across=1.12, flow=False), ram.box(1.7, 0.62, 0.7, "body", FAR, (0, 0.03, 0)), ram.box(1.5, 0.1, 0.42, "body", MID, (0, 0.0, 0), round=0.02), bull(ram, 1), bull(ram, -1),
+     on("beam", [ram.box(0.23, 0.52, 1.5, "wood", ALL, [f"{sg} * dm * 0.117", 0.655, 0], count=2, round=0.006, grain="z")]), ram.box(0.5, 0.06, 0.56, "body", MID, (0, 0.62, 0), round=0.012)],
+    dict(dm="clamp(w, h / 13, h / 7.6)", tall_="cap == 1 ? 1.42 : 1.14", sh="h - dm * (cap < 2 ? 2.28 + tall_ : 1.8) - dm * 0.68"), loose=True, over="dm * 0.06", facts=[slim], anchors=[under("dm * 1.7")])
 
 # ------------------------------------------------------------------ India: turned like wood on a lathe, or cut square, octagon, square again; always the cross of brackets above
 top_ = Kit("dm", "h - dm * 0.52")
@@ -1628,12 +2318,22 @@ def skin(q, y, off=0.0):
     return [OVAL * r * B_(q), y, r * A_(q)]
 
 
+RIDGE = ((-1.0, -0.4), (1.0, -0.4), (0.8, 0.5), (0.28, 1.0), (-0.36, 0.92), (-0.86, 0.36))  # a fold of cloth cut across: one flank steeper than the other
+
+
+def pleat(K, q, path, r, m, lv=NEAR):
+    """A fold of cloth cut in stone, lying on the body `q` degrees from the front, with a ridge to the outside. `path`: points in the round."""
+    phi = math.degrees(math.atan2(B_(q) / OVAL, A_(q)))
+    c, s = A_(phi), B_(phi)
+    return part("tube", m, lv, [0, K.y, 0], points=K.rows([[r * a, r * b] for a, b in RIDGE]), path=K.rows([[x * c - z * s, y, x * s + z * c] for x, y, z in path]), turn=[0, round(phi, 3), 0])
+
+
 def breast(x, y, off=0.0):
     """How far forward the cloth lies at (x, y) on the breast, one soft surface over both."""
     r = TRUNK.r(y)
     z = r * math.sqrt(max(0.0, 1 - (x / (OVAL * r)) ** 2))
     swell = sum(math.exp(-(((x - s * 0.045) / 0.031) ** 2 + ((y - 0.757) / 0.036) ** 2)) for s in (-1, 1))
-    return [x, y, z + 0.026 * min(swell, 1.0) + off]
+    return [x, y, z + 0.0125 * min(swell, 1.0) + off]
 
 
 def figure(K, m="body", pose="robe", lv=MID):
@@ -1645,17 +2345,18 @@ def figure(K, m="body", pose="robe", lv=MID):
     trunk = [[0.065, 0.32], [0.068, 0.5], [0.07, 0.6], [0.064, 0.68], [0.072, 0.76], [0.066, 0.815], [0.046, 0.842], [0.033, 0.86]]
     add(K.box(0.33, 0.024, 0.27, m, ALL, (0, 0, 0.005), round="0.008"))
     if pose != "term":
-        add(K.lathe(smooth([[0.074, 0.02], [0.066, 0.12], *trunk], 0), m, MID, oval=OVAL), K.lathe([[0.084, 0.02], [0.076, 0.3], [0.078, 0.56], [0.064, 0.68], [0.072, 0.77], [0.035, 0.855]], m, FAR, oval=OVAL))
+        add(K.lathe([[0.074, 0.02], [0.065, 0.2], [0.07, 0.6], [0.064, 0.68], [0.071, 0.75], [0.066, 0.815], [0.054, 0.834], [0.033, 0.86]], m, MID, oval=OVAL), K.lathe([[0.084, 0.02], [0.076, 0.3], [0.078, 0.56], [0.064, 0.68], [0.072, 0.77], [0.035, 0.855]], m, FAR, oval=OVAL))
         # the straight folds: over the standing leg and all round the back
         for k in range(26):
             q = -3 - 9.4 * k
             r_, deep = 0.0118 + 0.0024 * math.sin(k * 2.4), 0.004 * math.sin(k * 1.7)
-            add(K.tube(r_, [skin(q - 1.5, 0.022, 0.012 + deep), skin(q - 0.4, 0.15, 0.004 + deep), skin(q + 0.7 * math.sin(k), 0.36, 0.001 + deep), skin(q, 0.62 if k < 7 else 0.56, -0.008)], m, half(k)))
+            add(pleat(K, q, [skin(q - 1.5, 0.022, 0.012 + deep), skin(q - 0.4, 0.15, 0.004 + deep), skin(q + 0.7 * math.sin(k), 0.36, 0.001 + deep), skin(q, 0.62 if k < 7 else 0.56, -0.008)], r_ * 1.12, m, half(k)))
         # the other leg: thigh, knee and shin under thin cloth, set a little aside
-        add(blob(K, (0.028, 0.63, 0.006), (0.053, 0.285, 0.07), ((0.03, 0.0), (0.056, 0.2), (0.057, 0.45), (0.047, 0.75), (0.036, 0.92), (0.0, 1.0)), m, MID, across=1.08), blob(K, (0.05, 0.385, 0.062), (0.06, 0.028, 0.046), ((0.0, 0.0), (0.036, 0.09), (0.0435, 0.24), (0.038, 0.55), (0.036, 0.82), (0.043, 1.0)), m, MID, across=1.12))
+        leg = through([(0.03, 0.64, -0.006), (0.044, 0.47, 0.034), (0.053, 0.325, 0.058), (0.056, 0.18, 0.052), (0.061, 0.026, 0.05)], 2)
+        add(K.tube(0.0455, leg, m, MID), blob(K, (0.032, 0.62, 0.0), (0.052, 0.34, 0.052), ((0.02, 0.0), (0.05, 0.3), (0.053, 0.55), (0.036, 1.0)), m, NEAR, across=1.06, flow=False))
         # the cloth that hangs from the knee to the outside, and the long fold between the legs
         for k, (x0, y0, z0, x1, z1, r_) in enumerate(((0.016, 0.6, 0.06, 0.01, 0.108, 0.013), (0.03, 0.56, 0.06, 0.03, 0.1, 0.0085), (0.066, 0.36, 0.085, 0.09, 0.08, 0.0075), (0.078, 0.42, 0.064, 0.104, 0.062, 0.0085), (0.086, 0.5, 0.044, 0.114, 0.04, 0.0095), (0.092, 0.56, 0.02, 0.118, 0.014, 0.0105))):
-            add(K.tube(r_, through([(x0, y0, z0), (x0 * 0.55 + x1 * 0.45 + (0.008 if k > 1 else -0.004), y0 * 0.55, z0 * 0.45 + z1 * 0.55), (x1, 0.024, z1)], 3), m, NEAR))
+            add(pleat(K, math.degrees(math.atan2(x1 / OVAL, z1)), [(x0, y0, z0), (x0 * 0.55 + x1 * 0.45 + (0.008 if k > 1 else -0.004), y0 * 0.55, z0 * 0.45 + z1 * 0.55), ((x0 + 3 * x1) / 4, y0 * 0.28, (z0 + 3 * z1) / 4), (x1, 0.024, z1)], r_ * 1.15, m, NEAR))
         # feet: the toes and the thick sole under the hem
         for x, z, a in ((-0.045, 0.092, -6), (0.066, 0.075, 14)):
             tip = lambda j: 0.0035 * abs(j - (0.6 if a > 0 else 3.4))
@@ -1664,73 +2365,79 @@ def figure(K, m="body", pose="robe", lv=MID):
         add(K.lathe(smooth([[0.07, 0.5], *trunk[2:]], 0), m, ALL, oval=OVAL), K.box(0.2, 0.44, 0.17, m, ALL, (0, 0.02, 0), taper=0.62, round="0.008"), K.box(0.25, 0.035, 0.21, m, ALL, (0, 0.455, 0), round="0.008"), K.box(0.215, 0.03, 0.18, m, MID, (0, 0.425, 0), round="0.008"), K.box(0.1, 0.33, 0.176, m, MID, (0, 0.06, 0), taper=0.62, round="0.005"))
         for k in range(26):
             q = 360 / 26 * k
-            add(K.tube(0.0115 + 0.002 * math.sin(k * 2.4), [skin(q, 0.488, 0.006), skin(q + 1, 0.54, 0.0), skin(q, 0.6, -0.009)], m, half(k)))
+            add(pleat(K, q, [skin(q, 0.488, 0.006), skin(q + 1, 0.54, 0.0), skin(q, 0.6, -0.009)], 0.0125 + 0.002 * math.sin(k * 2.4), m, half(k)))
     # breasts, and the folds that swing from pin to pin, deeper and deeper, half sunk in the cloth
-    add(*[blob(K, (s * 0.043, 0.757, 0.028), (s * 0.046, 0.754, 0.0945), ((0.047, 0.0), (0.045, 0.35), (0.032, 0.78), (0.0, 1.0)), m, MID) for s in (-1, 1)])
-    for k, (wide_, y0, sag, r_) in enumerate(((0.052, 0.846, 0.026, 0.0052), (0.058, 0.842, 0.046, 0.0066), (0.063, 0.836, 0.066, 0.0056), (0.068, 0.829, 0.09, 0.0066), (0.072, 0.82, 0.112, 0.005), (0.075, 0.808, 0.134, 0.005))):
-        line = [breast(wide_ * u, y0 - sag * (1 - abs(u) ** 1.6) ** 0.9, -0.0022 - 0.006 * abs(u) ** 6) for u in (-1, -0.86, -0.68, -0.48, -0.26, -0.08, 0.08, 0.26, 0.48, 0.68, 0.86, 1)]
+    add(*[blob(K, (s * 0.043, 0.757, 0.03), (s * 0.0445, 0.75, 0.0765), ((0.051, 0.0), (0.0485, 0.3), (0.042, 0.58), (0.03, 0.81), (0.015, 0.95), (0.0, 1.0)), m, MID, flow=False) for s in (-1, 1)])
+    for k, (wide_, y0, sag, r_) in enumerate(((0.052, 0.846, 0.026, 0.0052), (0.058, 0.842, 0.046, 0.0066), (0.063, 0.836, 0.066, 0.0056), (0.068, 0.829, 0.092, 0.0066), (0.072, 0.818, 0.12, 0.0055))):
+        line = [breast(wide_ * u, y0 - sag * (1 - abs(u) ** 1.6) ** 0.9, -0.0022 - 0.006 * abs(u) ** 6) for u in (-1, -0.85, -0.62, -0.38, -0.13, 0.13, 0.38, 0.62, 0.85, 1)]
         add(K.tube(r_, line, m, half(k, 2)))
     for s in (-1, 1):  # fine folds from the breast to the girdle
-        for x0, x1, r_, y_ in ((0.012, 0.01, 0.004, 0.69), (0.026, 0.02, 0.0048, 0.72), (0.041, 0.033, 0.0044, 0.728), (0.056, 0.047, 0.0052, 0.735), (0.069, 0.064, 0.0062, 0.77)):
-            add(K.tube(r_, [breast(s * x0, y_, -r_ * 1.1), breast(s * (x0 * 0.7 + x1 * 0.3), y_ * 0.6 + 0.64 * 0.4, -0.001), breast(s * (x0 * 0.3 + x1 * 0.7), y_ * 0.25 + 0.64 * 0.75, 0.0), breast(s * x1, 0.625, 0.003)], m, NEAR))
+        for x0, x1, r_, y_ in ((0.012, 0.01, 0.004, 0.69), (0.026, 0.02, 0.0048, 0.72), (0.041, 0.033, 0.0044, 0.728), (0.056, 0.047, 0.0052, 0.735), (0.066, 0.06, 0.0062, 0.77)):
+            add(pleat(K, s * math.degrees(math.asin(min(1.0, x0 / (OVAL * 0.068)))), [breast(s * x0, y_, -r_ * 1.1), breast(s * (x0 * 0.7 + x1 * 0.3), y_ * 0.6 + 0.64 * 0.4, -0.001), breast(s * (x0 * 0.3 + x1 * 0.7), y_ * 0.25 + 0.64 * 0.75, 0.0), breast(s * x1, 0.625, 0.003)], r_ * 1.25, m, NEAR))
+    for s in (-1, 1):
+        for x0, x1, r_ in ((0.05, 0.036, 0.0052), (0.061, 0.054, 0.0058), (0.07, 0.072, 0.0062)):
+            add(pleat(K, s * 40 * x1 / 0.054, [breast(s * x0, 0.846, -0.0125), breast(s * (x0 + 0.002), 0.805, 0.001), breast(s * (x0 + x1) / 2, 0.755, 0.0055), breast(s * x1, 0.715, 0.001), breast(s * x1, 0.69, -0.005)], r_, m, NEAR))
     # the overfold: drawn up in the middle, hanging low at both sides, gathered in close small folds that roll under
     edge = lambda q: max(0.515, 0.606 - 0.1 * (1 - A_(min(abs(q), 100) * 0.9)) ** 0.9) - 0.004 * math.sin(math.radians(q * 9))
-    add(K.tube(0.0135, [skin(q, edge(q) + 0.012, 0.004) for q in range(-180, 181, 15)], m, MID))
-    for k in range(48):
-        q = -180 + 7.5 * k + 1.5 * math.sin(k * 3.1)
-        y, r_ = edge(q), 0.0074 + 0.0018 * math.sin(k * 1.9)
-        add(K.tube(r_, [skin(q, y + 0.055, -0.008), skin(q, y + 0.034, 0.006), skin(q, y + 0.012, 0.0145), skin(q + math.sin(k), y - 0.004, 0.012), skin(q, y - 0.012, 0.0)], m, half(k, 4)))
+    add(K.tube(0.0135, [skin(q, edge(q) + 0.012, 0.004) for q in range(-180, 181, 15)], m, [1, 1]))
+    for k in range(36):
+        q = -90 + 6.9 * k if k < 27 else 97 + 16 * (k - 27)
+        q += 1.2 * math.sin(k * 3.1)
+        y, r_ = edge(q), 0.0062 + 0.0014 * math.sin(k * 1.9) + (0.003 if k > 26 else 0)
+        add(pleat(K, q, [skin(q, y + 0.085, -0.0085), skin(q + 0.8 * math.sin(k * 2.2), y + 0.045, 0.0015), skin(q, y + 0.022, 0.011), skin(q + math.sin(k), y + 0.003, 0.0125), skin(q, y - 0.01, 0.003)], r_ * 1.15, m, half(k, 4)))
     # the side falls: from the shoulder pins down past the hips in close folds, their ends stepped
     for s in (-1, 1):
         for k, (q0, low, r_) in enumerate(((52, 0.495, 0.0085), (62, 0.47, 0.0095), (73, 0.44, 0.0105), (84, 0.425, 0.01), (96, 0.44, 0.0105), (108, 0.465, 0.01), (120, 0.49, 0.0095))):
-            add(K.tube(r_, [skin(s * q0, 0.818 - 0.01 * abs(k - 3), -r_), skin(s * q0, 0.74, 0.008), skin(s * (q0 - 1), 0.6, 0.02), skin(s * q0, low, 0.024)], m, half(k + 1)), blob(K, skin(s * q0, low + 0.002, 0.024), skin(s * q0, low - 0.009, 0.024), ((r_ * 0.98, 0.0), (r_ * 0.8, 0.6), (0.0, 1.0)), m, NEAR))
+            add(pleat(K, s * q0, [skin(s * q0, 0.818 - 0.01 * abs(k - 3), -r_), skin(s * q0, 0.74, 0.008), skin(s * (q0 - 1), 0.6, 0.02), skin(s * q0, low, 0.024)], r_ * 1.15, m, half(k + 1)))
     for q in range(134, 227, 11):  # and down the back
-        add(K.tube(0.0085, [skin(q, 0.835, -0.01), skin(q, 0.79, 0.001), skin(180 + (q - 180) * 1.05, 0.68, 0.003), skin(180 + (q - 180) * 1.1, 0.55, 0.008)], m, half(q)))
+        add(pleat(K, q, [skin(q, 0.835, -0.01), skin(q, 0.79, 0.001), skin(180 + (q - 180) * 1.05, 0.68, 0.003), skin(180 + (q - 180) * 1.1, 0.55, 0.008)], 0.0105, m, half(q)))
     # arms: whole round shoulders, lost in the cloth above the elbow, or raised to the load
     for s in (-1, 1):
         if pose == "atlas":
-            add(blob(K, (s * 0.085, 0.785, -0.002), (s * 0.178, 0.9, 0.0), ((0.034, 0.0), (0.04, 0.25), (0.033, 0.7), (0.024, 0.95), (0.0, 1.0)), m, MID), blob(K, (s * 0.182, 0.875, 0.0), (s * 0.112, 1.04, 0.002), ((0.0, 0.0), (0.026, 0.1), (0.0295, 0.25), (0.024, 0.6), (0.017, 1.0)), m, MID), blob(K, (s * 0.116, 1.025, 0.002), (s * 0.096, 1.085, 0.012), ((0.015, 0.0), (0.02, 0.4), (0.016, 0.8), (0.004, 1.0)), m, MID, wide=(0, 0, 1), across=1.5), *[K.tube(0.0048, [(s * 0.1, 1.055, -0.012 + 0.0095 * j), (s * 0.094, 1.08, -0.01 + 0.009 * j), (s * 0.078, 1.0915, -0.008 + 0.0085 * j)], m, NEAR) for j in range(4)])
+            add(blob(K, (s * 0.085, 0.785, -0.002), (s * 0.178, 0.9, 0.0), ((0.034, 0.0), (0.04, 0.25), (0.033, 0.7), (0.024, 0.95), (0.0, 1.0)), m, MID), blob(K, (s * 0.184, 0.868, 0.0), (s * 0.112, 1.04, 0.002), ((0.0, 0.0), (0.026, 0.1), (0.0295, 0.25), (0.024, 0.6), (0.017, 1.0)), m, MID), blob(K, (s * 0.116, 1.025, 0.002), (s * 0.096, 1.085, 0.012), ((0.015, 0.0), (0.02, 0.4), (0.016, 0.8), (0.004, 1.0)), m, MID, wide=(0, 0, 1), across=1.5), *[K.tube(0.0048, [(s * 0.1, 1.055, -0.012 + 0.0095 * j), (s * 0.094, 1.08, -0.01 + 0.009 * j), (s * 0.078, 1.0915, -0.008 + 0.0085 * j)], m, NEAR) for j in range(4)])
         else:
-            add(blob(K, (s * 0.1, 0.84, -0.006), (s * 0.128, 0.62, -0.014), ((0.0, 0.0), (0.028, 0.06), (0.039, 0.22), (0.0365, 0.5), (0.032, 0.85), (0.0, 1.0)), m, MID, wide=(0, 0, 1), across=1.1))
+            add(blob(K, (s * 0.1, 0.836, -0.006), (s * 0.128, 0.625, -0.014), ((0.0, 0.0), (0.0215, 0.025), (0.0335, 0.09), (0.0385, 0.22), (0.0385, 0.42), (0.036, 0.72), (0.0285, 0.93), (0.0, 1.0)), m, MID, wide=(0, 0, 1), across=1.1, flow=False), blob(K, (s * 0.016, 0.848, -0.004), (s * 0.12, 0.807, -0.007), ((0.027, 0.0), (0.0265, 0.5), (0.02, 0.86), (0.0, 1.0)), m, NEAR, wide=(0, 0, 1), across=1.2))
             for k in range(6):  # the cloth thrown over the forearm hides where it goes
                 a = 74 + 15 * k
-                add(K.tube(0.0095, [skin(s * a, 0.7 - 0.008 * abs(k - 2.5), 0.012), skin(s * a, 0.66, 0.032), skin(s * a, 0.57, 0.036), skin(s * (a + 1), 0.475 + 0.012 * abs(k - 2.5), 0.03)], m, half(k)), blob(K, skin(s * (a + 1), 0.477 + 0.012 * abs(k - 2.5), 0.03), skin(s * (a + 1), 0.466 + 0.012 * abs(k - 2.5), 0.03), ((0.0094, 0.0), (0.008, 0.6), (0.0, 1.0)), m, NEAR))
-        for k in range(6):  # the pins on the shoulders: cloth bunched into a twist
-            u = k / 5
-            add(blob(K, (s * (0.054 + 0.038 * u), 0.853 - 0.018 * u ** 2, 0.036 - 0.055 * u), (s * (0.069 + 0.038 * u), 0.834 - 0.018 * u ** 2, 0.026 - 0.055 * u), ((0.003, 0.0), (0.0095, 0.35), (0.0088, 0.7), (0.0, 1.0)), m, NEAR, across=1.2))
+                add(pleat(K, s * a, [skin(s * a, 0.73, -0.004), skin(s * a, 0.69 - 0.006 * abs(k - 2.5), 0.017), skin(s * a, 0.645, 0.0295), skin(s * a, 0.57, 0.034), skin(s * (a + 1), 0.47 + 0.012 * abs(k - 2.5), 0.029)], 0.011, m, half(k)))
+        for k in range(5):  # the pins on the shoulders: cloth bunched into a twist
+            u = k / 4
+            add(blob(K, (s * (0.054 + 0.038 * u), 0.853 - 0.018 * u ** 2, 0.036 - 0.055 * u), (s * (0.069 + 0.038 * u), 0.834 - 0.018 * u ** 2, 0.026 - 0.055 * u), ((0.0, 0.0), (0.0104, 0.32), (0.0104, 0.66), (0.0, 1.0)), m, NEAR, across=1.2))
     # neck and head
     add(K.lathe(smooth([[0.045, 0.836], [0.0355, 0.856], [0.0335, 0.88], [0.035, 0.9]]), m, MID, oval=1.02), K.box(0.08, 0.13, 0.08, m, FAR, (0, 0.86, 0)))
-    add(blob(K, (0, 0.859, 0.026), (0, 0.985, 0.006), ((0.0, 0.0), (0.021, 0.05), (0.035, 0.24), (0.0415, 0.52), (0.039, 0.78), (0.0, 1.0)), m, MID, across=0.94))
-    add(blob(K, (0, 0.874, 0.04), (0, 0.8745, 0.0575), ((0.0125, 0.0), (0.0105, 0.6), (0.0, 1.0)), m, NEAR, across=1.3), blob(K, (0, 0.941, 0.0475), (0, 0.909, 0.0625), ((0.003, 0.0), (0.0042, 0.35), (0.0064, 0.8), (0.0, 1.0)), m, NEAR), *[K.tube(0.0032, through([(s * 0.004, 0.94, 0.0485), (s * 0.018, 0.9435, 0.0445), (s * 0.032, 0.9365, 0.031)], 3), m, NEAR) for s in (-1, 1)])
+    add(blob(K, (0, 0.859, 0.026), (0, 0.985, 0.006), ((0.0, 0.0), (0.0145, 0.02), (0.0245, 0.08), (0.032, 0.19), (0.038, 0.34), (0.0415, 0.52), (0.0405, 0.7), (0.034, 0.86), (0.0, 1.0)), m, MID, across=0.94, flow=False))
+    add(blob(K, (0, 0.871, 0.03), (0, 0.873, 0.0505), ((0.0125, 0.0), (0.0115, 0.45), (0.0075, 0.8), (0.0, 1.0)), m, NEAR, across=1.3), K.prism(0.0115, [[-0.012, 0.0], [0.006, -0.001, 0.003], [0.0145, 0.004, 0.0035], [0.0115, 0.0125, 0.01], [0.004, 0.034, 0.02], [0.0045, 0.041, 0.006], [-0.012, 0.045]], m, NEAR, (0, 0.905, 0.0482), turn=[0, -90, 0], round=0.0042), *[blob(K, (s * 0.0058, 0.9035, 0.0535), (s * 0.0062, 0.912, 0.0545), ((0.0, 0.0), (0.0042, 0.35), (0.0, 1.0)), m, NEAR) for s in (-1, 1)], *[K.tube(0.0032, through([(s * 0.003, 0.94, 0.049), (s * 0.017, 0.945, 0.0482), (s * 0.034, 0.937, 0.0355)], 3), m, NEAR) for s in (-1, 1)])
     # hair: a full mass, parted in the middle, waves rolled back over the ears, twisted locks before the shoulders and the plait behind
-    add(blob(K, (0, 0.885, -0.016), (0, 1.001, -0.012), ((0.03, 0.0), (0.047, 0.28), (0.05, 0.62), (0.041, 0.88), (0.0, 1.0)), m, MID))
+    add(blob(K, (0, 0.885, -0.016), (0, 1.001, -0.012), ((0.03, 0.0), (0.045, 0.25), (0.05, 0.6), (0.044, 0.82), (0.026, 0.96), (0.0, 1.0)), m, MID, flow=False))
     for s in (-1, 1):
-        for k in range(7):
-            u = k / 6
+        for k in range(6):
+            u = k / 5
             wave = lambda j: 0.0028 * (-1) ** (j + k)
-            add(K.tube(0.0062, through([(s * 0.0015, 0.993 - 0.037 * u, 0.018 + 0.033 * u - 0.01 * u * u), (s * 0.018, 0.99 - 0.037 * u + wave(0), 0.0165 + 0.03 * u), (s * 0.035, 0.977 - 0.037 * u + wave(1), 0.008 + 0.027 * u), (s * (0.0485 + 0.001 * u), 0.953 - 0.034 * u + wave(0), -0.006 + 0.023 * u), (s * 0.051, 0.927 - 0.028 * u, -0.025 + 0.018 * u), (s * 0.042, 0.905 - 0.02 * u, -0.046 + 0.01 * u)], 2), m, half(k)))
-        for x, z in ((0.0415, 0.016), (0.05, -0.004)):
-            for ph in (0, 180):
-                add(K.tube(0.0052, [(s * (x + 0.014 * (j / 12) ** 2 + 0.0046 * B_(ph + 75 * j)), 0.905 - 0.0095 * j, z + 0.016 * (j / 12) ** 2 + 0.0046 * A_(ph + 75 * j)) for j in range(13)], m, NEAR))
-    add(blob(K, (0, 0.95, -0.035), (0, 0.775, -0.081), ((0.026, 0.0), (0.036, 0.2), (0.031, 0.55), (0.019, 0.9), (0.012, 1.0)), m, MID, across=1.4), blob(K, (0, 0.79, -0.08), (0, 0.662, -0.079), ((0.008, 0.0), (0.021, 0.16), (0.026, 0.6), (0.022, 0.95), (0.0, 1.0)), m, MID, across=1.4, flow=True), K.tube(0.0055, [(0.021 * B_(a), 0.783, -0.081 + 0.016 * A_(a)) for a in range(0, 361, 45)], m, NEAR))
+            add(K.tube(0.0072, through([(s * -0.001, 0.993 - 0.037 * u, 0.018 + 0.033 * u - 0.01 * u * u), (s * 0.018, 0.99 - 0.037 * u + wave(0), 0.0165 + 0.03 * u), (s * 0.035, 0.977 - 0.037 * u + wave(1), 0.008 + 0.027 * u), (s * (0.0485 + 0.001 * u), 0.953 - 0.034 * u + wave(0), -0.006 + 0.023 * u), (s * 0.051, 0.927 - 0.028 * u, -0.025 + 0.018 * u), (s * 0.042, 0.905 - 0.02 * u, -0.046 + 0.01 * u)], 1), m, half(k)))
+        for x, z, both_ in ((0.0415, 0.016, (0, 180)), (0.0505, -0.004, (0,))):
+            for ph in both_:
+                add(K.tube(0.0052 if len(both_) > 1 else 0.0085, [(s * (x + 0.014 * (j / 9) ** 2 + 0.0046 * B_(ph + 72 * j)), 0.905 - 0.0125 * j, z + 0.016 * (j / 9) ** 2 + 0.0046 * A_(ph + 72 * j)) for j in range(10)], m, NEAR))
+    add(blob(K, (0, 0.95, -0.035), (0, 0.775, -0.081), ((0.026, 0.0), (0.036, 0.2), (0.031, 0.55), (0.019, 0.9), (0.012, 1.0)), m, MID, across=1.4, flow=False), blob(K, (0, 0.79, -0.08), (0, 0.662, -0.079), ((0.008, 0.0), (0.021, 0.16), (0.026, 0.6), (0.022, 0.95), (0.0, 1.0)), m, MID, across=1.4), K.tube(0.0055, [(0.021 * B_(a), 0.783, -0.081 + 0.016 * A_(a)) for a in range(0, 361, 45)], m, NEAR))
     for s in (-1, 1):
-        for k in range(9):  # herring-bone strands above the tie
-            u = k / 8
+        for k in range(7):  # herring-bone strands above the tie
+            u = k / 6
             w_ = 0.05 - 0.026 * u
-            add(K.tube(0.0056, through([(s * 0.001, 0.94 - 0.147 * u, -0.0775 - 0.02 * u), (s * w_ * 0.55, 0.936 - 0.147 * u, -0.073 - 0.021 * u), (s * w_, 0.914 - 0.143 * u, -0.052 - 0.026 * u)], 3), m, half(k, 4)))
-        for j in range(3):  # crimped ends below it
-            add(K.tube(0.0068, [(s * (0.006 + 0.012 * j) * (0.8 + 0.25 * min(1, k / 4)) + 0.0016 * (-1) ** k, 0.778 - 0.0165 * k, -0.101 + 0.003 * j * j) for k in range(8)], m, NEAR))
+            add(K.tube(0.0074, through([(s * -0.002, 0.941 - 0.147 * u, -0.0775 - 0.02 * u), (s * w_ * 0.55, 0.936 - 0.147 * u, -0.073 - 0.021 * u), (s * w_, 0.914 - 0.143 * u, -0.052 - 0.026 * u)], 2), m, half(k, 4)))
+        for j in range(2):  # crimped ends below it
+            add(K.tube(0.0088, [(s * (0.008 + 0.0165 * j) * (0.8 + 0.25 * min(1, k / 4)) + 0.0016 * (-1) ** k, 0.778 - 0.0285 * k, -0.101 + 0.003 * j * j) for k in range(5)], m, NEAR))
     return out
 
 
 def basket(K, m="body"):
     """What she carries: a cushion, a string of beads, eggs between darts on a swelling bowl, and a square slab with a hollow edge."""
-    line = [[0.05, 0.984], [0.066, 0.989], [0.077, 1.006], [0.079, 1.024], [0.087, 1.044], [0.1, 1.07], [0.104, 1.086], [0.098, 1.096], [0.04, 1.097]]
-    bowl = Bell(line[:-1], 0, 7)
+    line = [[0.05, 0.984], [0.075, 0.99], [0.079, 1.024], [0.096, 1.06], [0.105, 1.084], [0.098, 1.096], [0.04, 1.097]]
+    bowl = Bell(line[:-1], 0, 5)
     lean = bowl.lean(1.055)
-    out = [K.lathe(smooth(line, 7, 8), m, MID), K.cyl(0.07, 0.11, m, FAR, (0, 0.985, 0), top=0.102)]
-    out += [lobe(K, bowl.at(0, 1.093, -0.003), (0, -A_(lean), -B_(lean)), 0.058, 0.0135, 0.0165, m, MID, 16, form=((0.0, 0.0), (0.85, 0.1), (1.0, 0.36), (0.72, 0.74), (0.0, 1.0)), flow=False), wire(K, [bowl.at(a, y, 0.0025) for a, y in ((-10, 1.092), (-9.6, 1.066), (-6.6, 1.042), (0, 1.03), (6.6, 1.042), (9.6, 1.066), (10, 1.092))], 0.0038, m, NEAR, 16), lobe(K, bowl.at(0, 1.09, 0.0), (0, -A_(lean), -B_(lean)), 0.06, 0.0032, 0.007, m, NEAR, 16, 11.25, form=((0.8, 0.0), (0.5, 0.35), (1.2, 0.75), (0.0, 1.0)), flow=False)]
-    out += [lobe(K, (0, 1.016, 0.08), (0, 1, 0), 0.0125, 0.0052, 0.0052, m, NEAR, 34, form=((0.0, 0.0), (0.9, 0.25), (0.9, 0.75), (0.0, 1.0)), flow=False)]
+    out = [K.lathe([[0.05, 0.984], [0.066, 0.986], [0.075, 0.993], [0.079, 1.005], [0.0795, 1.024], [0.0875, 1.047], [0.1, 1.074], [0.102, 1.09], [0.04, 1.097]], m, MID), K.cyl(0.07, 0.11, m, FAR, (0, 0.985, 0), top=0.102)]
+    egg = [[0.0108 * q, 0.056 * t] for q, t in ((0.0, 0.0), (0.66, 0.2), (1.0, 0.6), (0.72, 0.92), (0.0, 1.0))]  # only its outer half is carved
+    foot = bowl.at(0, 1.036, -0.001)
+    out += [K.lathe(egg, m, NEAR, [f"{K.v(foot[2])} * sin(i * 22.5)", foot[1], f"{K.v(foot[2])} * cos(i * 22.5)"], sweep=180, oval=1.25, count=16, turn=[-round(lean, 2), "i * 22.5 + 180", 0]), wire(K, [bowl.at(a, y, 0.0025) for a, y in ((-10.6, 1.092), (-8.9, 1.052), (0, 1.027), (8.9, 1.052), (10.6, 1.092))], 0.0038, m, NEAR, 16)]
+    out += [K.round(("cyl", 0.0055, 0.01), 18, 0.0795, K.high(1.018), m, NEAR, tilt=90, top=0.0038)]
     # the slab: fillet, hollow, fillet
     out += [K.ring([[-0.02, 1.094], [0.004, 1.096], [0.004, 1.106], [0.006, 1.118], [0.011, 1.127], [0.018, 1.132], [0.018, 1.148], [-0.02, 1.148]], C_SQUARE(0.104), m, ALL), K.box(0.2, 0.052, 0.2, m, ALL, (0, 1.0945, 0))]
     return out
@@ -1739,7 +2446,7 @@ def basket(K, m="body"):
 C_SQUARE = lambda a: [[-a, -a], [a, -a], [a, a], [-a, a]]
 fg = Kit("fh", "yp")
 figured = recipe("column_figure", "Figure as a column", M + "draped figures of 1.80 to 3.50 m under a slab of 0.50 to 0.90 m, on a block of 15 to 60 cm; terms that grow out of a tapering post from the Renaissance on", ["fh * 0.4", "h", "fh * 0.4"],
-    [H(2.9, 1.2, 6.5), length("w", "Largura da base", "Width of the base", 0.88, 0.4, 2.4, "r"), choice("pose", "Figura", "Figure", "robe", ("robe", "Cariátide, em repouso", "Caryatid, at rest"), ("atlas", "Braços erguidos à carga", "Arms raised to the load"), ("term", "Sobre pilastra", "On a tapering post")), length("plinth", "Altura do pedestal", "Height of the pedestal", 0.2, 0.08, 1.2, step=0.02), STONE("marble_aged")],
+    [H(2.6, 1.2, 6.5), length("w", "Largura da base", "Width of the base", 0.8, 0.4, 2.4, "r"), choice("pose", "Figura", "Figure", "robe", ("robe", "Cariátide, em repouso", "Caryatid, at rest"), ("atlas", "Braços erguidos à carga", "Arms raised to the load"), ("term", "Sobre pilastra", "On a tapering post")), length("plinth", "Altura do pedestal", "Height of the pedestal", 0.2, 0.08, 1.2, step=0.02), STONE("marble_aged")],
     [box("bw", "yp + 0.001", "bw", [0, 0, 0], "body", ALL, round=0.012), *[on(f"pose == {k}", figure(fg, "body", q)) for k, q in enumerate(("robe", "atlas", "term"))], basket(fg)],
     dict(yp="min(plinth, h * 0.35)", fh="(h - yp) / 1.1482", bw="clamp(w, fh * 0.36, fh * 0.4)"), loose=True, over="fh * 0.05", facts=[fact("figure", "Altura da figura", "Height of the figure", "fh", "m")], anchors=[under("bw")])
 

@@ -1,6 +1,47 @@
 {
 "materials": [
 [
+"glass_picture",
+"paint",
+"#bcbcbc",
+null,
+0.16,
+0
+],
+[
+"cable_turquoise",
+"ceramic",
+"#5fc4c2",
+"cable",
+0.2,
+0,
+"tile",
+[
+"Cordão turquesa",
+"Turquoise cable"
+],
+{
+"tile_m": 0.14
+}
+],
+[
+"tile_arabesque_warm",
+"wall_tile",
+"#f4d6a6",
+"arabesque",
+0.3,
+0,
+"tile",
+[
+"Azulejo de arabescos dourado",
+"Golden arabesque tile"
+],
+{
+"tile_m": 0.6,
+"normal": 0.6
+}
+],
+[
 "tile_arabesque",
 "wall_tile",
 "#ffffff",
@@ -78,36 +119,28 @@ null,
 ],
 [
 "pane_blue",
-"glass",
-"#ffffff",
+"paint",
+"#f2f2f2",
 "glass_flowers",
 0.16,
 0,
-"glass",
-[
-"Vitral de losangos azuis",
-"Blue lozenge stained glass"
-],
+null,
+null,
 {
-"tile_m": 0.8,
-"alpha": 0.97
+"tile_m": 0.8
 }
 ],
 [
 "pane_red",
-"glass",
-"#ffffff",
+"paint",
+"#f2f2f2",
 "glass_scroll",
 0.16,
 0,
-"glass",
-[
-"Vitral de ramagem vermelha",
-"Red foliage stained glass"
-],
+null,
+null,
 {
-"tile_m": 0.62,
-"alpha": 0.97
+"tile_m": 0.62
 }
 ],
 [

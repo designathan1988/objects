@@ -90,7 +90,6 @@ def curved(points, fine=7):
 
 
 acw_ = lambda pts: [[R4(q[0]), R4(q[1])] for q in (pts if sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(pts, list(pts[1:]) + [pts[0]])) > 0 else list(pts)[::-1])]
-cw_ = lambda pts: acw_(pts)[::-1]
 ring_ = lambda r, n=40, cx=0.0, cy=0.0: [[R4(cx + r * math.cos(2 * math.pi * q / n)), R4(cy + r * math.sin(2 * math.pi * q / n))] for q in range(n)]
 
 
@@ -142,3 +141,8 @@ def tipped(parts, deg, y0=0.0, z0=0.0):
 scallop_ = lambda r, deep, lobes, n=6: [[R4((r + deep * math.cos(2 * math.pi * q / n)) * math.cos(2 * math.pi * q / (n * lobes))), R4((r + deep * math.cos(2 * math.pi * q / n)) * math.sin(2 * math.pi * q / (n * lobes)))] for q in range(n * lobes)]
 round_box = lambda x0, x1, y0, y1, r=0.012, fine=4: curved([(x0, y0, r), (x1, y0, r), (x1, y1, r), (x0, y1, r)], fine)
 turn_ = lambda cx, cy, r, a, b, n=8: [(cx + r * co(a + (b - a) * q / n), cy + r * si(a + (b - a) * q / n)) for q in range(n + 1)]  # points of an arc
+
+
+def shifted_num(dx, dy, dz, parts):
+    """Parts told in plain numbers, moved."""
+    return [{**p, "at": [R4(p["at"][0] + dx), R4(p["at"][1] + dy), R4(p["at"][2] + dz)]} for p in flat_list(parts)]
