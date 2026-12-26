@@ -22,5 +22,9 @@
 ["saddle_black", "paint", "#ffffff", "saddle_black", 0.3, 0, null, null, {"tile_m": 1.25}],
 ["saddle_grey", "paint", "#ffffff", "saddle_grey", 0.3, 0, null, null, {"tile_m": 1.25}],
 ["saddle_bay", "paint", "#ffffff", "saddle_bay", 0.3, 0, null, null, {"tile_m": 1.25}],
+["coat_cream", "paint", "#f0dcae", null, 0.44, 0, null, null, {"coat": 0.35}],
+["coat_black", "paint", "#24232b", null, 0.44, 0, null, null, {"coat": 0.35}],
+["coat_grey", "paint", "#eceae6", null, 0.44, 0, null, null, {"coat": 0.35}],
+["coat_bay", "paint", "#a3582a", null, 0.44, 0, null, null, {"coat": 0.35}],
 ["saddle_leather", "paint", "#b3161e", null, 0.26, 0, null, null, {"coat": 0.3}]
 ]}

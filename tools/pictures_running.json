@@ -6,12 +6,13 @@
  "round_up": {"spin": 0.1, "lean": 1, "barrel": 1, "stage": 1, "rod": 1, "wing0": 1, "wing1": 1},
  "kamikaze": {"run": 0.2, "beat1": 0.2, "beat2": 0.8, "beat3": 0.6},
  "roller_coaster_track": {"train": 0.5},
- "evolution": {"boom": 0.28, "ease": 0.28, "wheel": 0.8},
+ "evolution": {"boom": 0.28, "ease": 0.28, "wheel": 0.8, "tilt": 1, "floor": 1},
  "giant_pendulum": {"swing": 0.2, "spin": 0.2, "floor": 1},
  "top_spin": {"run": 0.88, "ease": 0.88, "roll": 0.88, "rock1": 0.88, "rock2": 0.52, "rock3": 0.64},
  "star_flyer": {"spin": 0.1, "rise": 0.8, "weight": 0.8, "fly": 0.8},
  "music_express": {"ride": 0.3, "hub": 0.3},
  "flying_planes": {"spin": 0.12, "screw": 0.4, "arm_a": 1, "arm_b": 0.25, "arm": 0.75, "plane": 1, "plane_b": 0.25, "plane_a": 0.75, "rod_a": 1, "rod_b": 0.25, "rod": 0.75, "barrel_a": 1, "barrel_b": 0.25, "barrel": 0.75, "piston": 1, "piston_b": 0.25, "piston_a": 0.75},
  "log_flume": {"boat": 0.022},
- "ghost_train": {"cars": 0.03, "bat": 0.1, "wave": 0.3, "beat_r": 0.2, "beat_l": 0.2}
+ "ghost_train": {"cars": 0.03, "bat": 0.1, "wave": 0.3, "beat_r": 0.2, "beat_l": 0.2},
+ "bungee_trampoline": {"lift": 1, "jump": 0.2, "hop": 0.6, "rope_lift": 1, "rope_jump": 0.2, "rope_hop": 0.6, "bundle_lift": 1, "bundle_jump": 0.2, "bundle_hop": 0.6}
 }

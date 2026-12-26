@@ -31,7 +31,7 @@ mast = [
     # winches
     box(0.20, 0.22, 0.24, [f"{SIDE} * 0.22", YD, ZF - 0.42], "graphite", MID, count=2, round=0.012), prism(0.12, SECTION(0.075, 10), [f"{SIDE} * 0.38", YD + 0.12, ZF - 0.42], "steel_brushed", NEAR, count=2, turn=[0, 90, 0]),
     # spare cords in bundles under the head
-    *[part("tube", "strap_orange", NEAR, [x, f"ht - 0.10", f"rm + {z}"], points=SECTION(0.012, 3), path=[[0, 0, 0], [0.012, -0.62, 0.02], [0.03, -y, 0], [0.055, -y, 0], [0.05, -0.55, -0.01], [0.03, 0, 0]]) for x, z, y in ((-0.06, 0.16, 1.05), (0.02, 0.18, 1.30))],
+    *[part("tube", "cord_red", NEAR, [x, "ht - 0.10", f"rm + {z}"], points=SECTION(0.010, 3), path=[[0, 0, 0], [-0.02, -0.6 * y, 0.02], [-0.01, -0.95 * y, 0], [0.03, -y, 0], [0.07, -0.95 * y, 0], [0.08, -0.55 * y, -0.02], [0.04, 0, 0]]) for x, z, y in ((-0.06, 0.16, 1.05), (0.02, 0.18, 1.30))],
 ]
 mast_lamps = lamps([strip(0.52, 0.105, ["bulbs_red", "bulbs_warm"]) | {"pick": "k"}, strip(0.52, -0.105, ["bulbs_warm", "bulbs_red"]) | {"pick": "k"}])
 stays = places([part("tube", "steel", NEAR, [0, 0, 0], points=SECTION(0.006, 3), path=[[f"xm * {t}", f"ht + 0.05 - {round(0.34 * (1 - t * t), 3)}", 0] for t in (-1, -0.5, 0, 0.5, 1)])])
@@ -61,16 +61,21 @@ trampoline = [
 ]
 
 # ------------------------------------------------------------------ the harness at rest, its hip rings YR over the ground
+THIGH = [[round(0.105 + 0.092 * co(q * 36), 4), round(-0.215 + 0.105 * co(q * 36), 4), round(0.112 * si(q * 36), 4)] for q in range(10)]  # a leg loop: high at the hip, low between the legs
+mirror = lambda path, s: [[round(s * x, 4), y, z] for x, y, z in path]
+webbing = lambda path, m="plastic_black", wide=0.021, lv=NEAR: part("tube", m, lv, [0, YR, 0], points=[[-0.004, -wide], [0.004, -wide], [0.004, wide], [-0.004, wide]], path=path)
 harness = [
-    lathe([[0.150, -0.085], [0.178, -0.07], [0.186, 0.0], [0.178, 0.07], [0.150, 0.085], [0.140, 0.0], [0.150, -0.085]], [0, YR, 0], "belt", MID), lathe([[0.183, -0.028], [0.194, -0.02], [0.194, 0.02], [0.183, 0.028]], [0, YR, 0], "plastic_black", NEAR), box(0.09, 0.07, 0.02, [0, YR - 0.035, 0.196], "chrome", NEAR, round=0.004), box(0.05, 0.17, 0.008, [0.03, YR - 0.20, 0.200], "plastic_black", NEAR),
-    lathe([[0.070, -0.035], [0.094, -0.03], [0.094, 0.03], [0.070, 0.035], [0.064, 0.0], [0.070, -0.035]], [f"{SIDE} * 0.098", YR - 0.34, 0.01], "belt", MID, count=2), *[part("tube", "plastic_black", NEAR, [f"{SIDE} * 0.098", YR, 0], points=[[-0.02, -0.003], [0.02, -0.003], [0.02, 0.003], [-0.02, 0.003]], path=[[0, -0.03, z * 0.165], [0, -0.33, z * 0.092]], count=2) for z in (-1, 1)],
-    box(0.10, 0.045, 0.012, [f"{SIDE} * 0.225", YR - 0.022, 0], "plastic_black", NEAR, count=2), lathe([[0.022, -0.006], [0.034, -0.006], [0.034, 0.006], [0.022, 0.006]], [f"{SIDE} * {HIP}", YR, 0], "chrome", NEAR, count=2, turn=[90, 0, 0]), box(0.44, 0.55, 0.34, [0, YR - 0.42, 0], "belt", FAR, hide="top"),
+    # a padded belt, higher at the back, with its strap and buckle
+    lathe([[0.148, -0.060], [0.172, -0.052], [0.180, 0.0], [0.172, 0.052], [0.148, 0.060], [0.142, 0.0], [0.148, -0.060]], [0, YR, 0], "belt", MID), lathe([[0.150, 0.03], [0.176, 0.03], [0.172, 0.135], [0.158, 0.150], [0.146, 0.135], [0.150, 0.03]], [0, YR, 0], "belt", MID, sweep=150, turn=[0, 15, 0]), lathe([[0.177, -0.026], [0.187, -0.02], [0.187, 0.02], [0.177, 0.026]], [0, YR, 0], "plastic_black", NEAR), box(0.085, 0.062, 0.018, [0, YR - 0.031, 0.188], "chrome", NEAR, round=0.004), webbing([[0.03, -0.02, 0.195], [0.036, -0.12, 0.200], [0.030, -0.20, 0.196]]),
+    # two loops for the legs, the straps that hold them, the webbing out to the hip rings
+    *[p for s in (-1, 1) for p in (part("tube", "belt", MID, [0, YR, 0], points=[[-0.012, -0.030], [0.012, -0.030], [0.012, 0.030], [-0.012, 0.030]], path=(lambda q: q + [q[0]])(mirror(THIGH, s))), webbing(mirror([[0.10, -0.03, 0.150], [0.115, -0.20, 0.122]], s)), webbing(mirror([[0.10, -0.03, -0.150], [0.115, -0.20, -0.122]], s)), webbing(mirror([[0.176, 0.0, 0], [0.198, -0.10, 0]], s)))], webbing([[-0.012, -0.315, 0], [0.012, -0.315, 0]], "plastic_black", 0.030),
+    box(0.10, 0.045, 0.012, [f"{SIDE} * 0.225", YR - 0.022, 0], "plastic_black", NEAR, count=2), lathe([[0.022, -0.006], [0.034, -0.006], [0.034, 0.006], [0.022, 0.006]], [f"{SIDE} * {HIP}", YR, 0], "chrome", NEAR, count=2, turn=[90, 0, 0]), box(0.40, 0.46, 0.32, [0, YR - 0.34, 0], "belt", FAR, hide="top"),
 ]
 # the cords: the lower rope turns about the hip ring and rides with the harness; the upper bundle slides along it, its head in the pulley
 ray = lambda a, b: [[f"{SIDE} * sin(pr) * ({a})", f"cos(pr) * ({a})", 0], [f"{SIDE} * sin(pr) * ({b})", f"cos(pr) * ({b})", 0]]
 hip = [f"{SIDE} * {HIP}", YR, 0]
-rope = [tube(0.013, ray(0.03, "lr"), hip, "strap_orange", MID, count=2), tube(0.034, ray(0.10, 0.17), hip, "pvc_white", NEAR, count=2), tube(0.018, ray(0.02, 0.11), hip, "steel", NEAR, count=2), bar(0.016, ray(0.03, "l0"), hip, "strap_orange", FAR, count=2)]
-bundle = [tube(0.026, ray("l0 - lb", "l0 - 0.02"), hip, "cord_red", MID, count=2), tube(0.034, ray("l0 - lb - 0.02", "l0 - lb + 0.06"), hip, "plastic_black", NEAR, count=2), tube(0.034, ray("l0 - lb * 0.5", "l0 - lb * 0.5 + 0.05"), hip, "plastic_black", NEAR, count=2)]
+rope = [tube(0.015, ray(0.03, "lr"), hip, "cord_red", MID, count=2), tube(0.034, ray(0.10, 0.17), hip, "pvc_white", NEAR, count=2), tube(0.018, ray(0.02, 0.11), hip, "steel", NEAR, count=2), bar(0.018, ray(0.03, "l0"), hip, "cord_red", FAR, count=2)]
+bundle = [tube(0.022, ray("l0 - lb", "l0 - 0.02"), hip, "cord_red", MID, count=2), tube(0.027, ray("l0 - lb - 0.02", "l0 - lb + 0.06"), hip, "plastic_black", NEAR, count=2), tube(0.027, ray("l0 - lb * 0.5", "l0 - lb * 0.5 + 0.05"), hip, "plastic_black", NEAR, count=2)]
 cords = lambda parts, id: rides_on(id, places(parts))
 
 # ------------------------------------------------------------------ round it: barriers, gates, cones, the counter under its parasol
@@ -85,8 +90,9 @@ kiosk = at_(KX, 0, KZ, [
     cyl(CR + 0.10, 0.06, [0, 0, 0], "tread_dark", MID), lathe([[CR - 0.03, 0.06], [CR, 0.06], [CR, 1.0], [CR - 0.03, 1.0]], [0, 0, 0], ["pa", "pd"], MID, count=10, pick="j", sweep=29.5, turn=[0, "j * 29.5 - 57", 0]), lathe([[CR - 0.26, 1.0], [CR + 0.06, 1.0], [CR + 0.08, 1.025], [CR + 0.06, 1.05], [CR - 0.26, 1.05]], [0, 0, 0], "pc", ALL, sweep=295, turn=[0, -57, 0]),
     cyl(0.035, 2.50, [0, 0.06, 0], "steel", MID), cyl(0.18, 0.08, [0, 0.06, 0], "graphite", NEAR), lathe([[1.22, 2.22], [0.95, 2.42], [0.50, 2.60], [0.05, 2.70]], [0, 0, 0], ["pa", "pb"], MID, count=12, pick="j", sweep=30, turn=[0, "j * 30", 0]), lathe([[0.05, 2.68], [1.215, 2.20]], [0, 0, 0], "pd", NEAR), lathe([[1.22, 2.22], [0.05, 2.70]], [0, 0, 0], "pa", FAR), prism(0.010, [[-0.31, 0], [-0.22, -0.13], [0, -0.18], [0.22, -0.13], [0.31, 0]], [f"1.205 * sin(j * 30 + 15)", 2.225, "1.205 * cos(j * 30 + 15)"], ["pb", "pa"], NEAR, count=12, pick="j", turn=[0, "j * 30 + 15", 0]), lathe([[0.05, 2.69], [0.06, 2.78], [0, 2.82]], [0, 0, 0], "pc", NEAR),
     prism(0.56, [[-0.12, 0], [0.13, 0], [0.13, 0.04], [-0.12, 0.13]], [0, 1.05, CR - 0.12], "graphite", NEAR, turn=[0, 90, 0]), cyl(0.024, 0.02, ["0.18 - 0.12 * j", 1.14, CR - 0.10], ["signal_green", "signal_amber", "signal_red", "led_blue"], NEAR, count=4, pick="j"), cyl(0.17, 0.05, [0.05, 0.64, -0.26], "plastic_black", NEAR), cyl(0.03, 0.58, [0.05, 0.06, -0.26], "steel", NEAR, hide="top bottom"),
+], "225") + at_(KX, 0, KZ, [
     prism(0.04, [[-0.44, 0], [0.44, 0], [0.44, 0.30], [-0.44, 0.30]], [0, 0.52, CR + 0.03], "pc", MID), strokes("TICKETS", 0.135, 0, 0.60, CR + 0.056, "pb", 0.013, NEAR),
-], "225")
+], "0")
 
 # ------------------------------------------------------------------ what moves: a lift and two swings of their own time, for the harness, the ropes that turn on it and the bundles that slide on the ropes
 AP, AC = "(i * 360 / np)", "(floor(i / 2) * 360 / np)"  # the place of a harness, of a cord

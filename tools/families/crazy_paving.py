@@ -4,8 +4,8 @@ from lib import *
 
 
 def crazy(wide, deep, nx, nz, cx, cz, joint, high, y, m, lv=MID, on="1", when=None, seed=0, **k):
-    X = lambda b, q: f"({cx}) * ({q} / 2 + ({q} > 0 && {q} < 2 * ({nx}) ? 0.44 * (rand(({b}) * 131 + {q} + {seed}) - 0.5) : 0))"
-    Z = lambda b, q: f"({cz}) * ({b} + ({b} > 0 && {b} < {nz} ? 0.52 * (rand(({b}) * 131 + {q} + {seed + 5000}) - 0.5) : 0))"
+    X = lambda b, q: f"({cx}) * ({q} / 2 + ({q} > 0 && {q} < 2 * ({nx}) ? 0.36 * (rand(({b}) * 131 + {q} + {seed}) - 0.5) : 0))"
+    Z = lambda b, q: f"({cz}) * ({b} + ({b} > 0 && {b} < {nz} ? 0.42 * (rand(({b}) * 131 + {q} + {seed + 5000}) - 0.5) : 0))"
     names = dict(c_=f"i % (({nx}) + 1)", r_=f"floor(i / (({nx}) + 1))", o_="r_ % 2", qa="max(0, 2 * c_ - o_)", qc=f"min(2 * ({nx}), 2 * c_ + 2 - o_)", qm="2 * c_ + 1 - o_", mid="qc - qa > 1.5 ? 1 : 0")
     for n, b in (("0", "r_"), ("1", "r_ + 1")):
         for p in "ac":

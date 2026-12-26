@@ -33,7 +33,7 @@
   {"id": "zd", "is": "-d / 2 + rd + 0.04"},
   {"id": "half", "is": "atan2(mw / 2 + 0.05, sqrt(rd * rd - (mw / 2 + 0.05) * (mw / 2 + 0.05)))"},
   {"id": "yq", "is": "hd - 0.082"},
-  {"id": "zi", "is": "min(zd + (rd - 0.09) * cos(half) - 0.03, zd + rd * sqrt(max(0, 1 - yq * yq / (hd * hd))))"},
+  {"id": "zi", "is": "min(zd + (rd - 0.09) * cos(half) - 0.03, zd + rd * sqrt(max(0, 1 - yq * yq / (hd * hd))) - 0.035)"},
   {"id": "qx", "is": "sqrt(max(0.0004, (mr + 0.13) * (mr + 0.13) - (yq - ms - 0.02) * (yq - ms - 0.02)))"},
   {"id": "zm", "is": "min(d / 2 - 0.07, zd + rd + 0.2)"},
   {"id": "yk", "is": "table + ms + mr + 0.09"},

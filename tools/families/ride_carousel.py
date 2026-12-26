@@ -16,6 +16,7 @@ spins = lambda *parts: [{**p, "moves": "spin"} for p in flat_list(list(parts))]
 
 # ------------------------------------------------------------------ the horse
 COATS, HAIR = ["horse_cream", "horse_black", "horse_grey", "horse_cream", "horse_bay"], ["hair_gilt", "hair_gilt", "hair_cream", "hair_gilt", "hair_cream"]
+SKINS = [c.replace("horse", "coat") for c in COATS]
 CLOTHS = [c.replace("horse", "saddle") for c in COATS]
 
 # Every section holds three abreast; where a chariot goes it takes the place of the inner two. The horses that ride outside a chariot are told first.
@@ -44,24 +45,30 @@ eight = lambda x, y, r, n=8, first=0: [[R4(x + r * co(first + q * 360 / n)), R4(
 DX, DY = H.SHIFT
 through = lambda thick, points, m, lv=NEAR, z=0, **k: prism(thick, points, [0, 0, z], m, lv, **k)
 painted = lambda thick, points, lv=NEAR, z=0, **k: prism(thick, [[R4(x + DX), R4(y + DY)] for x, y in points], [-DX, -DY, z], COATS, lv, fit=True, grain="x", pick="i", **k)
-hair = lambda thick, points, soft, z=0, grain="y": prism(thick, points, [0, 0, z], HAIR, NEAR, round=0.021 if soft else None, grain=grain, pick="i")
+hair = lambda thick, points, soft, z=0, grain="y": prism(thick, points, [0, 0, z], HAIR, NEAR, round=0.021 if soft > 1 else None, grain=grain, pick="i")
 GAIT = (0.125, -0.125) * 2  # how far each leg stands from the middle
+
+
+near_far = lambda near, far: [near[0], far[1], near[2], far[3]]
 
 
 def galloper(n, curls, locks, streams, soft=2):
     """What all the horses have, their curves told by `n` points a side, those of the hair by `curls`. The outer ring has soft edges all over (2), the one behind it
     where they show (1), the inner one, half hidden, none."""
     edge = lambda r, least=1: r if soft >= least else None
-    return [painted(0.17, H.evened(H.NECK, n + 4), round=edge(0.065)), painted(0.132, H.HEAD, round=edge(0.017, 2)), *[painted(0.12, leg, z=z, round=edge(0.036, 2 if z > 0 else 3)) for leg, z in zip(H.legs(n), GAIT)], *[through(0.09, hoof, "hoof_dark", z=z, round=edge(0.014, 2 if z > 0 else 3)) for hoof, z in zip(H.HOOVES, GAIT)], *[painted(0.034, H.EAR, z=z, round=edge(0.012, 2 if z > 0 else 3)) for z in (0.05, -0.05)],
-            *[hair(0.2 + 0.03 * (q % 2), lock, soft) for q, lock in enumerate(H.locks(curls)) if q in locks], *[hair(0.1 - 0.01 * q, stream, soft, 0.02 * (q % 2)) for q, stream in enumerate(H.tail(curls)) if q in streams], painted(0.33, H.evened(H.TORSO, n + 6), round=edge(0.075)), through(0.424, H.SADDLE, "saddle_leather", round=edge(0.045))]
+    return [painted(0.17, H.evened(H.NECK, n + 3), round=edge(0.065, 2)), painted(0.105, H.HEAD, round=edge(0.017, 2)), *[painted(0.145, H.SKULL, round=edge(0.013, 2))] * (soft > 0), *[painted(0.12, leg, z=z, round=edge(0.04, 2 if z > 0 else 3)) for leg, z in zip(near_far(H.legs(n), H.legs(min(n, 5))), GAIT)], *[through(0.09, hoof, "hoof_dark", z=z, round=edge(0.02, 2 if z > 0 else 3)) for hoof, z in zip(H.HOOVES, GAIT)],
+            *[hair(0.2 + 0.03 * (q % 2), lock, soft) for q, lock in enumerate(H.locks(curls)) if q in locks], *[hair(0.1 - 0.01 * q, stream, soft, 0.02 * (q % 2)) for q, stream in enumerate(H.tail(5)) if q in streams],
+            part("tube", "saddle_leather", NEAR, (0, 0, 0), points=H.FLAPS, path=[[0.03, 0, 0], [0.29, 0, 0]]), through(0.24, H.SEAT, "saddle_leather", round=edge(0.055, 2))]
 
 
 animals = [
-    horse(galloper(7, 7, range(5), range(3)), painted(0.15, H.LID, round=0.008), hair(0.12, H.FORELOCK, True, grain="x"), through(0.36, H.ROLL, "saddle_leather", round=0.02), rod(0.018, H.STRAP, "saddle_leather", lv=NEAR), when="row < 1"),
-    horse(galloper(5, 5, (0, 2, 3), (0,), 1), when="row == 1"), horse(galloper(4, 5, (1, 3), (0,), 0), when="row > 1"),
-    horse(part("tube", CLOTHS, MID, (0, -0.002, 0), points=H.BARREL, path=[[x, 0, 0] for x in H.CLOTHED], fit=True, pick="i")),
+    horse(galloper(7, 6, range(5), range(3)), part("tube", "fair_gold", NEAR, (0, -0.002, 0), points=H.arc(0.21, 1, 179, 6) + H.arc(0.18, 170, 10, 3), path=[[0.012, 0, 0], [0.308, 0, 0]]), lathe(H.TRUNK, [0, 0, 0], SKINS, NEAR, turn=[90, 90, 0], pick="i"), *[lathe([[0.027, 0], [0.0, 0.13]], [-0.175, 0.57, z], SKINS, NEAR, turn=[-14, 90, 0], pick="i") for z in (0.048, -0.048)],
+          painted(0.157, H.LID, round=0.008), hair(0.12, H.FORELOCK, 2, grain="x"), through(0.35, H.ROLL, "saddle_leather", round=0.025), rod(0.018, H.STRAP, "saddle_leather", lv=NEAR), when="row < 1"),
+    horse(galloper(6, 5, (0, 2, 3), (0,), 1), when="row == 1"), horse(galloper(4, 5, (1, 3), (0,), 0), when="row > 1"),
+    horse(prism(0.33, H.evened(H.TORSO, 11), [0, 0, 0], SKINS, NEAR, round=0.1, pick="i"), prism(0.12, [[-0.026, 0], [0.026, 0], [0.0, 0.13]], [-0.175, 0.47, 0], SKINS, NEAR, pick="i"), when="row > 0"),
+    horse(part("tube", CLOTHS, MID, (0, 0, 0), points=H.BARREL, path=[[x, 0, 0] for x in H.CLOTHED], fit=True, pick="i")),
     # its pole up to the crank, the rod below into the slot of the deck, the plank for the feet
-    horse(part("tube", "twist_brass", MID, (0, 0, 0), points=eight(0, 0, 0.02847, 10), path=[[0, 0.14, 0], [0, "yk - hb", 0]], fit=True), rod(0.02, [[0, "0 - (hb - dk) - 0.22", 0], [0, -0.15, 0]], "graphite", lv=NEAR, sides=3), box(0.3, 0.022, 0.62, [0, -0.27, 0], "enamel_red", NEAR), painted(0.26, H.SHAPE, [1, 1]), painted(0.3, H.SHADE, FAR))]
+    horse(part("tube", "twist_brass", MID, (0, 0, 0), points=eight(0, 0, 0.02874, 8), path=[[0, 0.14, 0], [0, "yk - hb", 0]], fit=True), rod(0.02, [[0, "0 - (hb - dk) - 0.22", 0], [0, -0.15, 0]], "graphite", lv=NEAR, sides=3), box(0.3, 0.022, 0.62, [0, -0.27, 0], "enamel_red", NEAR, hide="bottom"), painted(0.26, H.SHAPE, [1, 1]), painted(0.3, H.SHADE, FAR))]
 
 # ------------------------------------------------------------------ round the ride, one thing to a section
 bays = lambda parts, r, y, off=0.0, many=1, id="spin": ring(f"{many} * ns", f"(k + {off}) * 360 / ({many} * ns)", r, y, parts, id)
@@ -91,7 +98,7 @@ def seated(parts):
 
 
 # ------------------------------------------------------------------ the rounding boards: a round band with lettered panels, a waved crest, gilt droppers
-WORDS = ["GALLOPING", "HORSES", "ALL THE", "FUN OF", "THE FAIR", "ON THE", "GOLDEN", "GALLOPERS", "HOLD ON", "TIGHT", "COME ALONG", "AND RIDE"]
+WORDS = ["GALLOPING", "HORSES", "ALL THE", "FUN OF", "THE FAIR", "ON THE", "GOLDEN", "GALLOPERS", "HOLD ON", "TIGHT", "COME AND", "RIDE"]
 CAP = 0.315
 
 
@@ -102,13 +109,13 @@ def lettered(text, bay):
 
 def crest(rise, grow, m, lift, lv):
     """Half a section of the crest, from the dip at its left to the peak at its right or the other way round; x in widths of the facet."""
-    top = [[q / 6 - 0.5, 0.6 - 0.17 * co(180 * q / 6)] for q in range(7)][::-1]
+    top = [[q / 4 - 0.5, 0.6 - 0.17 * co(180 * q / 4)] for q in range(5)][::-1]
     return prism(0.03, [[0, 0], ["fw", 0], *[[f"{R4((x if rise else -x) + 0.5)} * fw", R4(y + grow)] for x, y in (top if rise else top[::-1])]], ["-0.5 * fw", 0, lift], m, lv, fit=True)
 
 
 star = lambda y, r: [[R4((r if q % 2 == 0 else 0.41 * r) * co(90 + 36 * q)), R4(y + (r if q % 2 == 0 else 0.41 * r) * si(90 + 36 * q))] for q in range(10)]
-PALM = [[0.0, 0.1], [0.1, 0.17]] + [[R4(q_ * co(a)), R4(0.36 + q_ * si(a))] for a, q_ in [(-28 + 236 * q / 10, 0.3 if q % 2 == 0 else 0.2) for q in range(11)]] + [[-0.1, 0.17]]
-DROP = [[-0.5, 0.1]] + [[R4(-0.5 + (q + u) / 3), y] for q in range(3) for u, y in ((0.0, -0.04), (0.22, -0.22), (0.5, -0.27), (0.78, -0.22))] + [[0.5, -0.04], [0.5, 0.1]]
+PALM = [[0.0, 0.1], [0.1, 0.17]] + [[R4(q_ * co(a)), R4(0.36 + q_ * si(a))] for a, q_ in [(-28 + 236 * q / 8, 0.3 if q % 2 == 0 else 0.2) for q in range(9)]] + [[-0.1, 0.17]]
+DROP = [[-0.5, 0.1]] + [[R4(-0.5 + (q + u) / 3), y] for q in range(3) for u, y in ((0.0, -0.05), (0.27, -0.24), (0.73, -0.24))] + [[0.5, -0.04], [0.5, 0.1]]
 boards = [
     spins(lathe([["rb - 0.05", 0.75], ["rb - 0.05", 0], ["rb", 0], ["rb", 0.75]], [0, "yb", 0], "pa", ALL), lathe([["rb", -0.03], ["rb + 0.075", 0.03], ["rb + 0.01", 0.09]], [0, "yb", 0], "fair_gold", MID), lathe([["rb + 0.01", 0.67], ["rb + 0.075", 0.74], ["rb", 0.79]], [0, "yb", 0], "fair_gold", NEAR)),
     spins(lathe([["rb + 0.022", 0.125], ["rb + 0.022", 0.635]], [0, "yb", 0], "pb", ALL, count="ns", sweep="246 / ns", turn=[0, "(i + 1) * 360 / ns - 123 / ns - 90", 0])),
@@ -116,10 +123,10 @@ boards = [
     bays([prism(0.05, PALM, [0, 0, 0.02], "fair_gold", NEAR)], "rb", "yb", 0.5),
     # crest: a facet to each side of a panel's middle
     *[bays([crest(rise, 0, "pd", 0, MID), crest(rise, 0.035, "fair_gold", -0.015, NEAR)], "rb * cos(90 / ns) - 0.01", "yb + 0.78", 0.75 if rise else 0.25) for rise in (True, False)],
-    bays([prism(0.06, eight(0, 0.48, 0.2, 10), [0, 0, 0.03], "enamel_blue", NEAR), prism(0.08, star(0.48, 0.18), [0, 0, 0.035], "fair_gold", NEAR)], "rb", "yb + 0.78"),
+    bays([prism(0.06, eight(0, 0.48, 0.2, 8), [0, 0, 0.03], "enamel_blue", NEAR), prism(0.08, star(0.48, 0.18), [0, 0, 0.035], "fair_gold", NEAR)], "rb", "yb + 0.78"),
     # droppers, and the rows of lamps over them and at the foot of the crest
     bays([prism(0.03, [[f"{x} * fw", y] for x, y in DROP], [0, 0, -0.03], "fair_gold", NEAR)], "rb * cos(90 / ns)", "yb - 0.06", 0.5, 2),
-    spins(lathe([["rb - 0.01", 0.78], ["rb - 0.01", 1.38]], [0, "yb", 0], "pd", FAR), lathe([["rb - 0.02", -0.14], ["rb - 0.02", 0.0]], [0, "yb", 0], "fair_gold", [1, 1]), circle("rb + 0.085", "yb + 0.02", "right", n=36), circle("rb + 0.085", "yb + 0.74", "right", n=36, lv=NEAR))]
+    spins(lathe([["rb - 0.01", 0.78], ["rb - 0.01", 1.38]], [0, "yb", 0], "pd", FAR), lathe([["rb - 0.02", -0.14], ["rb - 0.02", 0.0]], [0, "yb", 0], "fair_gold", [1, 1]), circle("rb + 0.085", "yb + 0.02", "right", n=36), circle("rb + 0.085", "yb + 0.74", "right", n=24, lv=NEAR))]
 
 # ------------------------------------------------------------------ under the canvas: swifts, ring beams with lamps, cranks; and the canvas itself
 RT = 0.95  # the lantern on top
@@ -130,11 +137,9 @@ stripes = lambda points, lv: lathe(points, [0, 0, 0], "canvas_a", lv, count="ns"
 over_head = [
     crank, spins(lathe(canvas(0), [0, 0, 0], "canvas_b", ALL), stripes(canvas(0.03), ALL), lathe(canvas(-0.01, True), [0, 0, 0], "canvas_b", MID), stripes(canvas(-0.04, True), NEAR)),
     bays([box(0.1, 0.16, "rb - 0.75", [0, 0.06, "(rb + 0.6) / 2"], "oak_natural", MID), rod(0.028, [[0, 0.2, "rb - 0.3"], [0, "(yt - yb) * 0.42 + 0.35", "rb * 0.6"], [0, 0.2, "rb * 0.45"], [0, "(yt - yb) * 0.72 + 0.2", "rb * 0.3"]], "oak_natural", lv=NEAR), bulbs([[0, 0.055, "rc"], [0, 0.055, "rb - 0.2"]], "down")], 0, "yb"),
-    *[spins(lathe([[f"{r} - 0.05", "yb + 0.2"], [f"{r} - 0.05", "yb + 0.05"], [f"{r} + 0.05", "yb + 0.05"], [f"{r} + 0.05", "yb + 0.2"]], [0, 0, 0], "oak_natural", NEAR), circle(r, "yb + 0.045", "down", n=24, lv=NEAR)) for r in ("(r0 - 0.46)", "(r0 - 1.38)")],
-    # oval shields that hang at the rim, between the horses
-    bays([prism(0.03, scaled(oval(10), 0.27, 0.34, 0, -0.42), [0, 0, 0], "fair_gold", NEAR), prism(0.04, scaled(oval(10), 0.22, 0.29, 0, -0.42), [0, 0, 0], ["cloth_blue", "cloth_green", "cloth_purple"], NEAR, pick="k", fit=True)], "rb - 0.55", "yb + 0.05", 0.25),
+    *[spins(lathe([[f"{r} - 0.05", "yb + 0.05"], [f"{r} + 0.05", "yb + 0.05"], [f"{r} + 0.05", "yb + 0.2"]], [0, 0, 0], "oak_natural", NEAR), circle(r, "yb + 0.045", "down", n=24, lv=NEAR)) for r in ("(r0 - 0.46)", "(r0 - 1.38)")],
     # the lantern: lights all round, a cap in leaves, a ball and a flag
-    spins(cyl(RT, 0.42, [0, "yt - 0.05", 0], "pa", ALL), lathe([[RT + 0.12, "yt + 0.37"], [RT * 0.6, "yt + 0.66"], [0.2, "yt + 0.88"], [0, "yt + 1.02"]], [0, 0, 0], "canvas_a", ALL), circle(RT + 0.06, "yt + 0.32", n=18, lv=NEAR), lathe([[0.05, "yt + 0.92"], [0.17, "yt + 1.1"], [0.05, "yt + 1.24"]], [0, 0, 0], "fair_gold", NEAR),
+    spins(lathe([[RT, "yt - 0.05"], [RT, "yt + 0.37"]], [0, 0, 0], "pa", ALL), lathe([[RT + 0.12, "yt + 0.37"], [RT * 0.6, "yt + 0.66"], [0.2, "yt + 0.88"], [0, "yt + 1.02"]], [0, 0, 0], "canvas_a", ALL), circle(RT + 0.06, "yt + 0.32", n=18, lv=NEAR), lathe([[0.03, "yt + 0.95"], [0.15, "yt + 1.08"], [0.02, "yt + 1.24"]], [0, 0, 0], "fair_gold", NEAR),
           cyl(0.014, "h - yt - 1.2", [0, "yt + 1.2", 0], "fair_gold", MID), prism(0.008, [[0.012, -0.3], [0.28, -0.24], [0.56, -0.16], [0.28, -0.08], [0.012, -0.02]], [0, "h", 0], "pa", MID))]
 
 # ------------------------------------------------------------------ the middle: shutters with mirrors, lit windows above
@@ -142,21 +147,21 @@ C8 = 1.0824  # from the middle of a side of the octagon to its corner
 drum = lambda r, y, tall, m, lv=MID: prism(tall, [[f"({r}) * {R4(C8 * co(22.5 + q * 45))}", f"({r}) * {R4(C8 * si(22.5 + q * 45))}"] for q in range(8)], [0, f"{y} + ({tall}) / 2", 0], m, lv, turn=[-90, 0, 0])
 E8 = lambda parts, r, y, half=False: ring(8, f"(k + {0.5 if half else 0}) * 45", r, y, parts, "spin")
 T1 = 2.05  # how tall the shutters are
-CROWN = [(-0.5, 0.0), (0.5, 0.0), (0.5, 0.1), (0.4, 0.2), (0.3, 0.2), (0.2, 0.3), (0.1, 0.42), (0.0, 0.46), (-0.1, 0.42), (-0.2, 0.3), (-0.3, 0.2), (-0.4, 0.2), (-0.5, 0.1)]
+CROWN = [(-0.5, 0.0), (0.5, 0.0), (0.5, 0.1), (0.4, 0.2), (0.28, 0.2), (0.12, 0.4), (0.0, 0.46), (-0.12, 0.4), (-0.28, 0.2), (-0.4, 0.2), (-0.5, 0.1)]
 middle = [
     spins(drum("rc", "dk", T1, "pc", ALL), drum("rc + 0.05", "dk", 0.16, "pa"), drum("rc + 0.06", f"dk + {T1}", 0.09, "fair_gold"), drum("rc - 0.4", f"dk + {T1}", f"yb + 0.3 - dk - {T1}", "pa", ALL)),
-    E8([prism(0.03, scaled(oval(12), "cw * 0.33", 0.42, 0, 1.38), [0, 0, 0.0], "fair_gold", NEAR), prism(0.04, scaled(oval(12), "(cw * 0.33 - 0.06)", 0.36, 0, 1.38), [0, 0, 0.004], "mirror_clean", NEAR), prism(0.024, [["-0.4 * cw", 0.24], ["0.4 * cw", 0.24], ["0.4 * cw", 0.86], ["-0.4 * cw", 0.86]], [0, 0, 0], ["pa", "cloth_blue", "cloth_green", "cloth_blue"], MID, pick="k"),
+    E8([prism(0.03, scaled(oval(10), "cw * 0.33", 0.42, 0, 1.38), [0, 0, 0.0], "fair_gold", NEAR), prism(0.04, scaled(oval(10), "(cw * 0.33 - 0.06)", 0.36, 0, 1.38), [0, 0, 0.004], "mirror_clean", NEAR), prism(0.024, [["-0.4 * cw", 0.24], ["0.4 * cw", 0.24], ["0.4 * cw", 0.86], ["-0.4 * cw", 0.86]], [0, 0, 0], ["pa", "cloth_blue", "cloth_green", "cloth_blue"], MID, pick="k"),
         prism(0.05, scaled(CROWN, "cw", 1, 0, T1 + 0.08), [0, 0, 0.03], "pa", NEAR), bulbs([["-0.48 * cw", T1 + 0.04, 0.08], ["0.48 * cw", T1 + 0.04, 0.08]], "right")], "rc", "dk"),
     E8([box(0.2, T1, 0.1, [0, 0, -0.02], "pa", MID, hide="top bottom"), bulbs([[0, 0.18, 0.03], [0, T1 - 0.05, 0.03]], "up")], f"rc * {C8}", "dk", True),
     E8([bulbs([[0, 0.12, 0.0], [0, "wt - 0.1", 0.0]], "up", rows=2)], f"(rc - 0.4) * {C8}", f"dk + {T1}", True)]
 
 # ------------------------------------------------------------------ deck with its star, chequered risers, poles at its edge
 deck = [
-    spins(cyl("rd - 0.02", 0.12, [0, "dk - 0.121", 0], "paint_ivory", ALL), lathe([["rd", "dk - 0.27"], ["rd", "dk"]], [0, 0, 0], "steps", ALL, fit=True), lathe([["rd + 0.005", "dk - 0.035"], ["rd + 0.03", "dk + 0.005"], ["rd - 0.06", "dk + 0.003"]], [0, 0, 0], "steel_brushed", NEAR)),
+    spins(lathe([["rd - 0.02", "dk - 0.001"], [0, "dk - 0.001"]], [0, 0, 0], "paint_ivory", ALL), lathe([["rd", "dk - 0.27"], ["rd", "dk"]], [0, 0, 0], "steps", ALL, fit=True), lathe([["rd + 0.004", "dk - 0.03"], ["rd - 0.05", "dk + 0.004"]], [0, 0, 0], "steel_brushed", NEAR)),
     bays([prism(0.006, [["rc * tan(180 / ns)", "0 - rc"], [0, "0 - rd + 0.08"], ["0 - rc * tan(180 / ns)", "0 - rc"]][::-1], [0, 0.003, 0], "pa", MID, turn=[-90, 0, 0])], 0, "dk"),
     *[spins(lathe([[f"{r} + 0.03", "dk + 0.004"], [f"{r} - 0.03", "dk + 0.004"]], [0, 0, 0], "graphite", NEAR)) for r in ("r0", "(r0 - 0.92)", "(r0 - 1.84)")],  # the slots the rods run in
-    lathe([["rs", 0.012], ["rs", 0.282]], [0, 0, 0], "steps", ALL, fit=True), lathe([["rs + 0.03", 0.262], ["rs + 0.03", 0.284], ["rd - 0.1", 0.286]], [0, 0, 0], "enamel_red", ALL),
-    bays([part("tube", "twist_brass_wide", MID, (0, 0, 0), points=eight(0, 0, 0.0366, 10), path=[[0, 0, 0], [0, "yb - dk + 0.06", 0]], fit=True), box(0.17, 0.045, 0.17, [0, 0, 0], "fair_gold", NEAR, taper=0.8), rod(0.03, [[0, 0, 0], [0, "yb - dk", 0]], "fair_gold", lv=FAR, sides=3)], "rd - 0.13", "dk")]
+    lathe([["rs", 0.012], ["rs", 0.282]], [0, 0, 0], "steps", ALL, fit=True), lathe([["rs + 0.02", 0.27], ["rd - 0.1", 0.286]], [0, 0, 0], "enamel_red", ALL),
+    bays([part("tube", "twist_brass_wide", MID, (0, 0, 0), points=eight(0, 0, 0.03695, 8), path=[[0, 0, 0], [0, "yb - dk + 0.06", 0]], fit=True), box(0.17, 0.045, 0.17, [0, 0, 0], "fair_gold", NEAR, taper=0.8), rod(0.03, [[0, 0, 0], [0, "yb - dk", 0]], "fair_gold", lv=FAR, sides=3)], "rd - 0.13", "dk")]
 
 # ------------------------------------------------------------------ the pay box in the corner beside it
 BR = 0.78
@@ -169,7 +174,7 @@ def kiosk(px, pz, face, sign, wall="pc", trim="pa", roofs=("canvas_b", "canvas_a
     stands = lambda *parts: [{**p, "at": [px, p["at"][1] if base == 0 else f"{base} + {p['at'][1]}", pz]} for p in parts]
     block = lambda r, y, tall, m, lv=MID: prism(tall, [[R4(r * C8 * co(22.5 + q * 45)), R4(r * C8 * si(22.5 + q * 45))] for q in range(8)], [0, R4(y + tall / 2), 0], m, lv, turn=[-90, 0, 0])
     return [
-        stands(block(BR + 0.12, 0, 0.12, "graphite"), block(BR, 0.12, 0.95, wall, ALL), block(BR + 0.06, 1.05, 0.05, "oak_natural"), block(BR - 0.05, 1.1, 0.95, "glass_smoke", ALL), block(BR + 0.03, 2.05, 0.32, trim, ALL), lathe([[BR + 0.24, 2.33], [0.42, 2.72], [0.0, 3.05]], [0, 0, 0], roofs[0], ALL), lathe([[0.05, 3.0], [0.1, 3.08], [0, 3.17]], [0, 0, 0], "fair_gold", NEAR),
+        stands(block(BR + 0.12, 0, 0.12, "graphite"), block(BR, 0.12, 0.95, wall, ALL), block(BR + 0.06, 1.05, 0.05, "oak_natural"), block(BR - 0.05, 1.1, 0.95, "glass_smoke", ALL), block(BR + 0.03, 2.05, 0.32, trim, ALL), lathe([[BR + 0.24, 2.33], [0.42, 2.72], [0.0, 3.05]], [0, 0, 0], roofs[0], ALL), lathe([[0.09, 3.0], [0, 3.18]], [0, 0, 0], "fair_gold", NEAR),
                lathe([[BR + 0.27, 2.335], [0.43, 2.745], [0.05, 3.045]], [0, 0, 0], roofs[1], MID, count=8, sweep=22.5, turn=[0, "i * 45", 0])),
         sides([box(0.09, 0.95, 0.09, [0, 1.1, -0.05], trim, MID, hide="top bottom")], R4(BR * C8), True), sides([prism(0.03, scaled(oval(8), 0.18, 0.26, 0, 0.58), [0, 0, 0], ["cloth_blue", "cloth_green"], NEAR, pick="k"), bulbs([[-0.33, 2.27, 0.05], [0.33, 2.27, 0.05]], "right")], BR),
         ring(1, face, BR, base, [box(0.62, 0.03, 0.22, [0, 1.12, 0.12], "oak_natural", NEAR, round=0.006)] + plate(sign, 0.13, [0, 2.072, 0.045], "opal_lit", deep=0.02), mid=(px, pz))]

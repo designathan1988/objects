@@ -4,7 +4,7 @@
  "group": "interior.restaurant",
  "place": "floor",
  "source": "Market sizes: modular cold room with panels of 8 to 10 cm every 1.15 m, 2.20 to 2.60 m high, door of 80 cm to 1.00 m by 1.90 m with a strip curtain, 0 to 4 degrees or -18 degrees",
- "box": ["w", "h", "d"],
+ "box": ["w", "unit_ == 0 ? h + 0.44 : h", "d"],
  "clear": {"front": 1.0},
  "over": "leaf_ == 1 && w < 2.9 ? 0.75 : 0.2",
  "params": [
@@ -13,6 +13,7 @@
   {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 2.15, "max": 2.9, "step": 0.001, "default": 2.35, "handle": {"axis": "y", "still": "floor"}},
   {"id": "where", "name": {"pt": "Porta", "en": "Door"}, "type": "choice", "default": "middle", "options": [{"id": "left", "name": {"pt": "À esquerda", "en": "Left"}}, {"id": "middle", "name": {"pt": "No meio", "en": "Middle"}}, {"id": "right", "name": {"pt": "À direita", "en": "Right"}}]},
   {"id": "leaf_", "name": {"pt": "Abertura", "en": "Opening"}, "type": "choice", "default": "hinged", "options": [{"id": "hinged", "name": {"pt": "De abrir", "en": "Hinged"}}, {"id": "sliding", "name": {"pt": "De correr", "en": "Sliding"}}]},
+  {"id": "unit_", "name": {"pt": "Máquina de frio", "en": "Cooling machine"}, "type": "choice", "default": "top", "options": [{"id": "top", "name": {"pt": "Em cima", "en": "On the roof"}}, {"id": "remote", "name": {"pt": "Em outro lugar", "en": "Elsewhere"}}]},
   {"id": "stock_", "name": {"pt": "Com produtos", "en": "Stocked"}, "type": "switch", "default": true},
   {"id": "panel", "name": {"pt": "Painéis", "en": "Panels"}, "type": "material", "kinds": ["metal", "paint"], "default": "lacquer_white"},
   {"id": "metal", "name": {"pt": "Ferragens", "en": "Hardware"}, "type": "material", "kinds": ["metal"], "default": "steel_brushed"}
@@ -78,7 +79,23 @@
   {"shape": "box", "size": [0.03, 0.035, 0.6], "at": ["0", "h - t - 0.036", "d / 2 - t - 0.45"], "material": "lamp_cool", "levels": [0, 0]},
   {"shape": "box", "size": ["sl", 0.02, 0.42], "at": ["-w / 2 + t + 0.03 + sl * (i % sn + 0.5)", "0.24 + 0.48 * floor(i / sn)", "-d / 2 + t + 0.23"], "count": "3 * sn", "round": 0.002, "material": "galvanised", "levels": [0, 1]},
   {"shape": "box", "size": [0.03, 1.62, 0.03], "at": ["-w / 2 + t + 0.03 + sl * floor(i / 2) + (floor(i / 2) == 0 ? 0.015 : floor(i / 2) == sn ? -0.015 : 0)", 0.06, "-d / 2 + t + 0.23 + (i % 2 == 0 ? -1 : 1) * 0.195"], "count": "2 * (sn + 1)", "hide": ["bottom"], "material": "galvanised", "levels": [0, 1]},
-  {"shape": "box", "size": ["sl * 0.24", "0.2 + 0.14 * rand(i)", 0.32], "at": ["-w / 2 + t + 0.03 + sl * (floor(i / 3) % sn) + sl * (i % 3 + 0.5) / 3", "0.2605 + 0.48 * floor(i / 3 / sn)", "-d / 2 + t + 0.23"], "count": "stock_ ? 9 * sn : 0", "pick": "floor(rand(i + 7) * 4.99)", "round": 0.005, "hide": ["bottom"], "material": ["cardboard", "plastic_blue", "food_red", "plastic_green", "cardboard"], "levels": [0, 0]}
+  {"shape": "box", "size": ["sl * 0.24", "0.2 + 0.14 * rand(i)", 0.32], "at": ["-w / 2 + t + 0.03 + sl * (floor(i / 3) % sn) + sl * (i % 3 + 0.5) / 3", "0.2605 + 0.48 * floor(i / 3 / sn)", "-d / 2 + t + 0.23"], "count": "stock_ ? 9 * sn : 0", "pick": "floor(rand(i + 7) * 4.99)", "round": 0.005, "hide": ["bottom"], "material": ["cardboard", "plastic_blue", "food_red", "plastic_green", "cardboard"], "levels": [0, 0]},
+  {"shape": "box", "size": [0.05, 0.05, 0.56], "at": ["(i == 0 ? -1 : 1) * 0.3", "h", "-d / 2 + 0.4"], "count": 2, "hide": ["bottom"], "material": "galvanised", "levels": [0, 1], "when": "unit_ == 0"},
+  {"shape": "box", "size": [0.86, 0.02, 0.56], "at": [0, "h + 0.05", "-d / 2 + 0.4"], "material": "galvanised", "levels": [0, 2], "when": "unit_ == 0"},
+  {"shape": "box", "size": [0.8, 0.34, 0.05], "at": [0, "h + 0.07", "(-d / 2 + 0.4) + (-0.235)"], "material": "alu_natural", "levels": [0, 2], "when": "unit_ == 0"},
+  {"shape": "box", "size": [0.8, 0.004, 0.003], "at": [0, "h + 0.085 + 0.02 * i", "(-d / 2 + 0.4) + (-0.2615)"], "count": 16, "hide": ["left", "right", "top", "bottom", "front"], "material": "shadow_gap", "levels": [0, 0], "when": "unit_ == 0"},
+  {"shape": "box", "size": [0.8, 0.36, 0.1], "at": [0, "h + 0.07", "(-d / 2 + 0.4) + (-0.16)"], "round": 0.004, "material": "metal", "levels": [0, 2], "when": "unit_ == 0"},
+  {"shape": "lathe", "points": [[0.15, 0], [0.165, 0], [0.165, 0.03], [0.15, 0.03], [0.15, 0]], "at": [-0.18, "h + 0.25", "(-d / 2 + 0.4) + (-0.11)"], "turn": [90, 0, 0], "material": "plastic_black", "levels": [0, 1], "when": "unit_ == 0"},
+  {"shape": "cyl", "size": [0.15, 0.006, 0.15], "at": [-0.18, "h + 0.247", "(-d / 2 + 0.4) + (-0.107)"], "turn": [90, 0, 0], "material": "shadow_gap", "levels": [0, 1], "when": "unit_ == 0"},
+  {"shape": "tube", "path": [[0.15, 0.0, 0], [-0.15, -0.0, 0]], "at": [-0.18, "h + 0.25", "(-d / 2 + 0.4) + (-0.078)"], "radius": 0.0025, "material": "chrome", "levels": [0, 0], "when": "unit_ == 0"},
+  {"shape": "tube", "path": [[0.0, 0.15, 0], [-0.0, -0.15, 0]], "at": [-0.18, "h + 0.25", "(-d / 2 + 0.4) + (-0.078)"], "radius": 0.0025, "material": "chrome", "levels": [0, 0], "when": "unit_ == 0"},
+  {"shape": "tube", "path": [[0.10606499999999999, 0.10606499999999999, 0], [-0.10606499999999999, -0.10606499999999999, 0]], "at": [-0.18, "h + 0.25", "(-d / 2 + 0.4) + (-0.078)"], "radius": 0.0025, "material": "chrome", "levels": [0, 0], "when": "unit_ == 0"},
+  {"shape": "tube", "path": [[0.10606499999999999, -0.10606499999999999, 0], [-0.10606499999999999, 0.10606499999999999, 0]], "at": [-0.18, "h + 0.25", "(-d / 2 + 0.4) + (-0.078)"], "radius": 0.0025, "material": "chrome", "levels": [0, 0], "when": "unit_ == 0"},
+  {"shape": "cyl", "size": [0.085, 0.2, 0.085], "at": [0.2, "h + 0.07", "(-d / 2 + 0.4) + (0.1)"], "round": 0.03, "material": "plastic_black", "levels": [0, 1], "when": "unit_ == 0"},
+  {"shape": "cyl", "size": [0.05, 0.24, 0.05], "at": [-0.05, "h + 0.07", "(-d / 2 + 0.4) + (0.16)"], "round": 0.015, "material": "metal", "levels": [0, 0], "when": "unit_ == 0"},
+  {"shape": "box", "size": [0.14, 0.2, 0.09], "at": [0.33, "h + 0.12", "(-d / 2 + 0.4) + (-0.065)"], "round": 0.005, "material": "plastic_grey", "levels": [0, 0], "when": "unit_ == 0"},
+  {"shape": "tube", "path": [[0.2, "h + 0.26", "(-d / 2 + 0.4) + (0.1)"], [0.2, "h + 0.31", "(-d / 2 + 0.4) + (0.1)"], [0.06, "h + 0.31", "(-d / 2 + 0.4) + (0.03)"], [0.06, "h - 0.01", "(-d / 2 + 0.4) + (0.03)"]], "at": [0, 0, 0], "radius": 0.011, "bend": 0.03, "material": "gasket", "levels": [0, 0], "when": "unit_ == 0"},
+  {"shape": "tube", "path": [[-0.05, "h + 0.3", "(-d / 2 + 0.4) + (0.16)"], [-0.05, "h + 0.34", "(-d / 2 + 0.4) + (0.16)"], [0.03, "h + 0.34", "(-d / 2 + 0.4) + (0.03)"], [0.03, "h - 0.01", "(-d / 2 + 0.4) + (0.03)"]], "at": [0, 0, 0], "radius": 0.006, "bend": 0.02, "material": "copper", "levels": [0, 0], "when": "unit_ == 0"}
  ],
  "moving": [
   {"id": "door", "name": {"pt": "Porta", "en": "Door"}, "kind": "hinge", "axis": [0, 1, 0], "each": "leaf_ == 0 ? 1 : 0", "at": ["dx - dw / 2 - 0.066", 0, "d / 2 + 0.05"], "open": -110, "seconds": 1.2},

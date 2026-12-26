@@ -11,8 +11,8 @@ from ride_kamikaze import add, booth, bulbs, co, drum, odd, rod, si, star, times
 from ride_top_spin import rail, text_
 
 PAINT = lambda id, pt, en, d: stuff(id, pt, en, d, "paint metal")
-HZ, HY = 1.0, 1.1  # the hinge it leans about
-LEAN, JOLTS, ROLL = 9.0, (2.2, 1.4), 1.3  # degrees: how far it leans, the two beats of the rams, sideways
+HZ, HY = "(rim - 0.9)", "dk + 0.4"  # the hinge it leans about lies under its front: what leans or hops goes up, never down into the deck
+LEAN, JOLTS, ROLL = 9.0, (1.8, 1.1), 1.2  # degrees: how far it leans, the two beats of the rams, sideways
 placed = lambda *parts: [{**p, **({"material": "silver_lacquer"} if p["material"] == "metal" else {}), "at": [add(p["at"][0], "xs"), p["at"][1], add(p["at"][2], "zs")]} for p in flat_(*parts)]
 tub = lambda *parts: [{**p, "at": [p["at"][0], add(p["at"][1], "yf"), p["at"][2]], "moves": "run"} for p in flat_(*parts)]
 ringed = lambda angle, r, *parts, many: round_(angle, r, *parts, many=many, y="yf", moves="run")
@@ -44,7 +44,7 @@ bowl = [
         prism(0.05, [[0.5, -0.34], ["rim - 0.7", -0.2], ["rim - 0.6", -0.1], [0.5, -0.1]], [0, 0, 0], "pa", MID, count=12, turn=[0, "i * 30", 0]), lathe([["rim * 0.55 - 0.04", -0.3], ["rim * 0.55 + 0.04", -0.3], ["rim * 0.55 + 0.04", -0.1], ["rim * 0.55 - 0.04", -0.1]], [0, 0, 0], "pa", NEAR)),
     # the bench, panel by panel right round, with its seams; lamps on the shell
     ringed(PAD, "rim", prism("2 * rim * sin(90 * (1 - gap / 90) / (seats / 2)) - 0.1", BACK_, [0, 0, 0], "seat", NEAR, turn=[0, -90, 0], round=0.008), many="seats"), tub(hoop([p[:2] for p in BACK_], "seat", [1, 1]), hoop([[-0.16, 0.92], [-0.36, 0.46], [-0.72, 0.42], [-0.72, 0]], "seat", FAR)),
-    ringed(PAD, "rim", cyl(0.085, 0.03, [0, 0.245, -0.2], ["lens_red", "lens_amber", "lens_green", "bulb_sky"], NEAR, turn=[73, 0, 0], pick="k"), prism(0.02, [[round(0.12 * co(45 * q + 22.5), 4), round(0.12 * si(45 * q + 22.5), 4)] for q in range(8)], [0, 0.262, -0.2], "chrome", NEAR, turn=[-17, 0, 0]), many="seats"),
+    ringed(PAD, "rim", cyl(0.085, 0.03, [0, 0.245, -0.166], ["lens_red", "lens_amber", "lens_green", "bulb_sky"], NEAR, turn=[106, 0, 0], pick="k"), prism(0.02, [[round(0.12 * co(45 * q + 22.5), 4), round(0.12 * si(45 * q + 22.5), 4)] for q in range(8)], [0, 0.26, -0.174], "chrome", NEAR, turn=[16, 0, 0]), many="seats"),
     # posts bent outwards, two rails wrapped in foam
     ringed(POST, "rim", rod(0.017, [[0, 0.7, 0.0], [0, 0.84, 0.1], [0, 1.24, 0.11], [0, 1.5, 0.09]], [0, 0, 0], "chrome", MID), many="posts"),
     [[tub(hoop([[r - 0.02, y - 0.02], [r + 0.02, y - 0.02], [r + 0.02, y + 0.02], [r - 0.02, y + 0.02], [r - 0.02, y - 0.02]], "chrome", NEAR)), tub(lathe([[f"rim + {r} + {a}", y + b] for a, b in hexa(0.052)], [0, 0, 0], BAND, MID, count=28, let=dict(k="i"), sweep=f"({HALF_} - 2) / 14 - 0.35", turn=[0, TAPE, 0], pick=f"k + {q}")), tub(hoop([[r - 0.05, y], [r + 0.05, y - 0.05], [r, y + 0.05]], "enamel_blue" if q else "enamel_yellow", FAR))] for q, (r, y) in enumerate(RAILS)]]
@@ -55,47 +55,49 @@ doors_ = ringed("90 + 180 * k", "rim",
     box(0.11, 1.5, 0.5, [f"(j == 0 ? -1 : 1) * {DOOR / 2 + 0.05}", 0, -0.28], "pad", ALL, count=2, round=0.03), rod(0.02, [[0, 0.9, 0.0], [0, 1.56, 0.0], [0, 1.56, -0.5], [0, 0.9, -0.5]], [f"(j == 0 ? -1 : 1) * {DOOR / 2 + 0.05}", 0, 0], "chrome", NEAR, count=2), many="2")
 leaf = [{**p, "moves": "door"} for p in ringed("90 + 180 * k", "rim", [rod(0.02, [[-0.44, 0.1, -0.12], [0.44, 0.1, -0.12], [0.44, top, -0.12], [-0.44, top, -0.12], [-0.44, 0.1, -0.12]], [0, 0, 0], "bars", MID) for top in (1.46,)], box(0.84, 0.62, 0.07, [0, 0.16, -0.12], "pad", ALL, round=0.025), [rod(0.02, [[-0.42, y, -0.12], [0.42, y, -0.12]], [0, 0, 0], "bars", MID) for y in (0.96, 1.21)], prism(0.012, star(0.2, 0.5, 8), [0, 0.47, -0.079], "pb", NEAR), many="2")]
 
-# ------------------------------------------------------------------ what carries it: cradle, slewing ring, motor, two rams on the trailer's frame
-RX, RZ = 1.25, -1.0
-cradle = [{**p, "moves": "roll"} for p in flat_(
-    [box(0.24, 0.26, 3.1, [g * 0.85, 1.12, -0.42], "frame", MID, round=0.01) for g in (-1, 1)], box(3.1, 0.24, 0.26, [0, 1.22, RZ], "frame", MID, round=0.01), box(1.9, 0.22, 0.24, [0, 1.16, 0.4], "frame", MID, round=0.01), cyl(0.82, 0.08, [0, 1.38, 0], "steel_brushed", MID), cyl(0.9, 0.06, [0, "yf - 0.36", 0], "graphite", NEAR), cyl(0.7, "yf - 1.81", [0, 1.45, 0], "steel", MID), box(0.05, 0.04, 0.05, ["0.76 * cos(i * 30)", 1.46, "0.76 * sin(i * 30)"], "steel", NEAR, count=12),
-    cyl(0.17, 0.5, [0.3, 0.9, 0.75], "pa", NEAR, round=0.02), cyl(0.12, 0.08, [0.3, 1.4, 0.75], "steel", NEAR), [drum(0.11, 0.3, g * 0.85, HY, HZ, "steel", NEAR) for g in (-1, 1)], [cyl(0.07, 1.1, [g * RX, 0.17, RZ], "chrome", MID) for g in (-1, 1)])]
-frame_ = [[box(0.2, 0.24, "rim + 3.6", [g * 1.25, 0.03, "1.0 - rim / 2"], "frame", MID, round=0.01) for g in (-1, 1)], [box(2.7, 0.2, 0.2, [0, 0.05, z], "frame", MID) for z in (2.7, HZ, RZ, "0 - rim - 0.5")], [cyl(0.3, 1.05, [g * RX, 0.03, RZ], "frame", MID, round=0.02) for g in (-1, 1)], [cyl(0.31, 0.04, [g * RX, y, RZ], "graphite", NEAR) for g in (-1, 1) for y in (0.1, 0.98)],
-          [prism(0.05, [[-0.16, 0], [0.16, 0], [0.09, 0.94, 0.06], [-0.09, 0.94, 0.06]], [g * 0.85 + s * 0.17, 0.24, HZ], "frame", NEAR, turn=[0, 90, 0]) for g in (-1, 1) for s in (-1, 1)], tube(0.025, [[-RX, 0.3, RZ + 0.3], [-RX, 0.34, RZ + 0.7], [0, 0.34, RZ + 0.7], [RX, 0.34, RZ + 0.7], [RX, 0.3, RZ + 0.3]], [0, 0, 0], "rubber", NEAR, bend=0.15), [cyl(0.18, 1.1, [g * 1.25, -0.1, 1.1], "machine_grey", NEAR, turn=[90, 0, 0], round=0.05) for g in (-1, 1)]]
+# ------------------------------------------------------------------ what carries it, all of it on the deck: a frame, a cradle hinged in front, two rams that lift it, on it the ring the tub turns on
+RX, RZ = 1.25, "(rim - 2.3)"
+raised = lambda *parts: [{**p, "at": [p["at"][0], add(p["at"][1], "dk"), p["at"][2]]} for p in flat_(*parts)]
+cradle = [{**p, "moves": "roll"} for p in raised(
+    [box(0.22, 0.22, "rim + 0.1", [g * 0.85, 0.31, "rim / 2 - 0.85"], "frame", MID, round=0.01) for g in (-1, 1)], [box(0.78, 0.14, 0.24, [g * 1.13, 0.53, RZ], "frame", MID, round=0.01) for g in (-1, 1)], [box(1.9, 0.18, 0.22, [0, 0.33, z], "frame", MID, round=0.01) for z in (-0.62, RZ)],
+    cyl(0.84, 0.07, [0, 0.54, 0], "steel_brushed", MID), cyl(0.72, "yf - dk - 0.98", [0, 0.6, 0], "steel", MID), cyl(0.9, 0.05, [0, "yf - dk - 0.4", 0], "graphite", NEAR), box(0.05, 0.03, 0.05, ["0.78 * cos(i * 30)", 0.61, "0.78 * sin(i * 30)"], "steel", NEAR, count=12),
+    cyl(0.15, 0.27, [0.3, 0.32, -0.98], "pa", NEAR, round=0.02), cyl(0.1, 0.06, [0.3, 0.6, -0.94], "steel", NEAR), [cyl(0.09, 0.36, [g * 0.85, 0.22, HZ], "steel", NEAR, turn=[0, 0, 90]) for g in (-1, 1)], [cyl(0.075, 0.46, [g * RX, 0.105, RZ], "chrome", MID) for g in (-1, 1)])]
+frame_ = raised([box(0.16, 0.14, "2 * rim - 1.6", [g * 1.72, 0.02, 0], "frame", MID, round=0.01) for g in (-1, 1)], [box(3.6, 0.12, 0.2, [0, 0.02, z], "frame", MID) for z in (HZ, RZ, "0.9 - rim")], box(0.42, 0.02, 0.42, ["(i % 2 == 0 ? -1 : 1) * 1.72", 0, "(floor(i / 2) - 1) * (rim - 1.0)"], "graphite", NEAR, count=6),
+    [cyl(0.27, 0.42, [g * RX, 0.02, RZ], "frame", MID, round=0.02) for g in (-1, 1)], [cyl(0.28, 0.03, [g * RX, y, RZ], "graphite", NEAR) for g in (-1, 1) for y in (0.06, 0.4)],
+    [prism(0.05, [[-0.17, 0], [0.17, 0], [0.08, 0.34, 0.06], [-0.08, 0.34, 0.06]], [g * 0.85 + s * 0.15, 0.12, HZ], "frame", MID, turn=[0, 90, 0]) for g in (-1, 1) for s in (-1, 1)], tube(0.025, [[-RX, 0.1, "rim - 2.6"], [-RX, 0.05, "rim - 2.9"], [0, 0.05, "rim - 2.9"], [RX, 0.05, "rim - 2.9"], [RX, 0.1, "rim - 2.6"]], [0, 0, 0], "rubber", NEAR, bend=0.12), cyl(0.15, 1.0, ["(i == 0 ? -1 : 1) * 1.98", -0.33, -0.3], "machine_grey", NEAR, count=2, turn=[90, 0, 0], round=0.05))
 
-# ------------------------------------------------------------------ the deck with its round pit, broad steps, boards round the pit, masts
+# ------------------------------------------------------------------ the deck, broad steps, boards and rails round the tub, masts
 DX = "(rim + 2.4)"  # half the deck
-PIT = [[f"(rim + 0.29) * {co(a * 9)}", f"(rim + 0.37) * {si(a * 9)} - 0.05"] for a in range(40)]
-PIT_FAR = [PIT[a] for a in range(0, 40, 3)]
 DECK = [[f"0 - {DX}", "0 - zf"], [DX, "0 - zf"], [DX, "zk"], [f"0 - {DX}", "zk"]]
-RISERS, GOING = 5, 0.36
+RISERS, GOING = 4, 0.36
 tread = lambda q: f"zf + {round((RISERS - 1 - q) * GOING, 3)}"
 NB = "round(2 * rim / 1.75)"
-FACE = f"(i + 0.5 - {NB} / 2) * 2 * rim / {NB}"  # the middle of a board before the pit
+FACE = f"(i + 0.5 - {NB} / 2) * 2 * rim / {NB}"  # the middle of a board before the tub
 wave = lambda s: [[-0.7, -0.04], [-0.42, -0.04], [-0.32, 0.2 * s], [-0.18, -0.22 * s], [-0.04, 0.26 * s], [0.1, -0.2 * s], [0.24, 0.14 * s], [0.34, -0.04], [0.7, -0.04], [0.7, 0.03], [0.38, 0.03], [0.24, 0.26 * s], [0.1, -0.08 * s], [-0.04, 0.38 * s], [-0.18, -0.1 * s], [-0.32, 0.32 * s], [-0.46, 0.03], [-0.7, 0.03]]
 deck = [
-    upright(DECK, 0.06, [0, "dk - 0.06", 0], "tread_bright", MID, holes=[PIT]), upright(DECK, 0.06, [0, "dk - 0.06", 0], "tread_bright", FAR, holes=[PIT_FAR]), tube(0.03, [[p[0], "dk + 0.01", f"0 - ({p[1]})"] for p in [*PIT[::2], PIT[0]]], [0, 0, 0], "safety_yellow", NEAR), box("2 * rim + 1.6", 0.02, "2 * rim + 1.4", [0, 0, 0], "graphite", ALL),
+    upright(DECK, 0.06, [0, "dk - 0.06", 0], "tread_bright", ALL), lathe([["rim + 0.36", 0.003], ["rim + 0.26", 0.004]], [0, "dk", 0], "safety_yellow", MID),
     [box(0.04, "dk - 0.1", "zf + zk", [f"{g} * ({DX} - 0.02)", 0.04, "(zf - zk) / 2"], "pb", ALL) for g in (1, -1)], [prism(0.012, [[-0.42, 0], [0, -0.26], [0.42, 0], [0, 0.26]], [f"{g} * ({DX} + 0.005)", "dk / 2", "(i + 0.5) / n * (zf + zk) - zk"], "pa", MID, count="round((zf + zk) / 1.3)", turn=[0, 90 * g, 0]) for g in (1, -1)], box(f"2 * {DX} - 0.1", "dk - 0.1", 0.04, [0, 0.04, "0 - zk + 0.02"], "graphite", MID),
-    # five risers over the whole width, their edges painted and lit
+    # four risers over the whole width, their edges painted and lit
     [[box(f"2 * {DX}", 0.05, GOING + 0.03, [0, f"dk * {q + 1} / {RISERS} - 0.05", f"{tread(q)} - {GOING / 2}"], "tread_bright", MID), box(f"2 * {DX}", f"dk / {RISERS} - 0.05", 0.03, [0, f"dk * {q} / {RISERS}", f"{tread(q)} - 0.03"], "pb", MID), box(f"2 * {DX}", 0.024, 0.02, [0, f"dk * {q + 1} / {RISERS} - 0.026", f"{tread(q)} + 0.02"], "pa", NEAR), box(odd(f"2 * {DX} - 0.05"), 0.12, 0.012, [0, f"dk * {q} / {RISERS} + 0.006", f"{tread(q)} - 0.009"], "bulbs_warm" if q % 2 == 0 else "bulbs_red", MID, hide="back left right top bottom", fit=True, grain="x", when="lit")] for q in range(RISERS)],
     [prism(0.05, [[0, 0], [RISERS * GOING - GOING + 0.02, 0], *[pt for q in range(RISERS - 1) for pt in ([round((RISERS - 1 - q) * GOING + 0.02, 3), f"dk * {q + 1} / {RISERS} + 0.02"], [round((RISERS - 2 - q) * GOING + 0.02, 3), f"dk * {q + 1} / {RISERS} + 0.02"])], [0, "dk"]], [f"{g} * ({DX} + 0.02)", 0, "zf"], "pa", ALL, turn=[0, -90, 0]) for g in (1, -1)], sheet(0.04, [[f"0 - {DX}", 0.1, tread(0)], [DX, 0.1, tread(0)], [DX, "dk - 0.03", "zf"], [f"0 - {DX}", "dk - 0.03", "zf"]], [0, 0, 0], "pb", FAR), [tube(0.022, [[x, "dk", "zf - 0.3"], [x, "dk + 1.0", "zf - 0.3"], [x, "dk + 1.0", "zf"], [x, 1.02, f"{tread(0)} - 0.1"], [x, 0.18, f"{tread(0)} - 0.1"]], [0, 0, 0], "chrome", MID, bend=0.08) for x in (f"{DX} - 0.1", f"0.1 - {DX}")],
-    # painted boards before the pit, under a rail
+    # painted boards before the tub, under a rail
     [{**p, "when": f"fence && ({p.get('when', 1)})"} for p in (box(f"2 * rim / {NB} - 0.04", 0.56, 0.04, [FACE, "dk + 0.06", "zn"], ["pa", "enamel_blue"], MID, count=NB, pick="i"), prism(0.012, wave(0.86), [FACE, "dk + 0.32", "zn + 0.026"], ["pb", "enamel_cream"], MID, count=NB, pick="i"), box(f"2 * rim", 0.6, 0.03, [0, "dk + 0.06", "zn"], "pa", FAR), box(0.06, 1.12, 0.06, [f"(i / {NB} - 0.5) * 2 * rim", "dk", "zn"], "chrome", MID, count=f"{NB} + 1"), rod(0.022, [["0 - rim", "dk + 1.08", 0], ["rim", "dk + 1.08", 0]], [0, 0, "zn"], "chrome", MID), box(odd("2 * rim - 0.1"), 0.12, 0.012, [0, "dk + 0.64", "zn + 0.03"], "bulbs_warm", ALL, hide="back left right top bottom", fit=True, grain="x", when="lit"), box("2 * rim", 0.14, 0.05, [0, "dk + 0.63", "zn"], "chrome", MID))],
-    # rails at the sides of the pit but for the doors, and round the deck
+    # rails at the sides of the tub but for the doors, and round the deck
     [[rail((f"{g} * (rim + 0.42)", "1.0"), (f"{g} * (rim + 0.42)", "zn"), "max(1, round((zn - 1) / 1.6))"), rail((f"{g} * (rim + 0.42)", "0 - rim * 0.42"), (f"{g} * (rim + 0.42)", "-1.0"), "1")] for g in (1, -1)], rail((f"{DX} - 0.05", "0 - rim * 0.42"), (f"{DX} - 0.05", "zf - 0.05"), "3"), rail((f"0.05 - {DX}", "0 - rim * 0.42"), (f"0.05 - {DX}", "zn - 1.1"), "2"),
-    # two steps up to each door
-    [[box(0.3, h_, 1.1, [f"{g} * (rim + {x})", "dk", 0], "tread_bright", MID, round=0.008), box(0.03, 0.03, 1.1, [f"{g} * (rim + {x + 0.14})", f"dk + {h_ - 0.027}", 0], "safety_yellow", NEAR)] for g in (1, -1) for x, h_ in ((0.47, 0.52), (0.77, 0.26))]]
+    # four steps up to each door, a handrail on both sides
+    [[box(0.27, f"(yf - dk) * {4 - q} / 5", 1.1, [f"{g} * (rim + {round(0.36 + 0.26 * q, 3)})", "dk", 0], "pb", MID, faces={"top": "steel_tread"}), box(0.03, 0.03, 1.1, [f"{g} * (rim + {round(0.485 + 0.26 * q, 3)})", f"dk + (yf - dk) * {4 - q} / 5 - 0.026", 0], "safety_yellow", NEAR)] for g in (1, -1) for q in range(4)],
+    [tube(0.02, [[f"{g} * (rim + 0.3)", "dk", z], [f"{g} * (rim + 0.3)", "yf + 0.72", z], [f"{g} * (rim + 1.3)", "dk + 1.0", z], [f"{g} * (rim + 1.3)", "dk", z]], [0, 0, 0], "chrome", MID, bend=0.06) for g in (1, -1) for z in (-0.6, 0.6)]]
 gates_ = [[cyl(0.03, 1.5, [f"{g} * (rim + 0.42)", "dk", "zn + 0.02"], "chrome", MID), prism(0.05, [[-0.56, 0], [0.56, 0], [0.56, 0.4, 0.06], [-0.56, 0.4, 0.06]], [f"{g} * (rim + 1.0)", "dk + 1.08", "zn + 0.03"], "pa", ALL, round=0.006), text_(text, 0.2, [f"{g} * (rim + 1.0)", "dk + 1.18", "zn + 0.066"], "enamel_cream", 0.016)] for g, text in ((1, "ENTER"), (-1, "EXIT"))]
-MZ = "(zf - 0.45)"
+MZ = -1.6  # beside the wall, where they hide neither the name nor the ways in and out
 
 
 def mast(g):
-    """A lattice mast at the corner of the deck, a round lit board on top of it, floodlights."""
-    x, a, tall = f"{g} * ({DX} - 0.9)", 0.14, 3.7
+    """A lattice mast at the side fence, a round lit board on top of it, floodlights."""
+    x, a, tall = f"{g} * ({DX} - 0.44)", 0.14, 3.7
     zig = [[a if q % 2 else -a, round(0.1 + (tall - 0.2) * q / 11, 3), a] for q in range(12)]
     return [[rod(0.02, [[u, 0, v], [u, tall, v]], [x, "dk", MZ], "silver_lacquer", MID) for u in (-a, a) for v in (-a, a)], [rod(0.01, [[u * co(t) + v * si(t), y, v * co(t) - u * si(t)] for u, y, v in zig], [x, "dk", MZ], "silver_lacquer", NEAR) for t in (0, 90, 180, 270)], box(0.6, 0.03, 0.6, [x, "dk", MZ], "graphite", MID), bulbs(3.0, [x, "dk + 0.25", f"{MZ} + {a + 0.03}"], "bulbs_red", ALL), box(0.14, 3.1, 0.02, [x, "dk + 0.2", f"{MZ} + {a + 0.012}"], "silver_lacquer", MID),
-            drum(0.78, 0.12, x, f"dk + {tall + 0.6}", MZ, "pa", MID, round=0.02), box(1.3, 1.3, 0.06, [x, f"dk + {tall + 0.6} - 0.65", MZ], "pa", FAR, turn=[0, 0, 45]), drum(0.64, 0.02, x, f"dk + {tall + 0.6}", f"{MZ} + 0.066", "enamel_cream", MID), bulbs(0.36, [f"{x} + 0.7 * cos(i * 30)", f"dk + {tall + 0.6} + 0.7 * sin(i * 30) - 0.18", f"{MZ} + 0.072"], "bulbs_warm", MID, count=12, turn=[0, 0, "i * 30"]), prism(0.012, star(0.56, 0.5, 8), [x, f"dk + {tall + 0.6}", f"{MZ} + 0.082"], "bulbs_blue", MID, fit=True, when="lit"), prism(0.012, star(0.3, 0.5, 8), [x, f"dk + {tall + 0.6}", f"{MZ} + 0.09"], "bulbs_white", NEAR, fit=True, when="lit"),
-            box(0.7, 0.05, 0.05, [x, f"dk + {tall + 1.42}", MZ], "silver_lacquer", NEAR), [[box(0.3, 0.22, 0.14, [f"{x} + {u}", f"dk + {tall + 1.46}", MZ], "graphite", MID, turn=[-32, 0, 0], round=0.012), box(0.26, 0.18, 0.012, [f"{x} + {u}", f"dk + {tall + 1.44}", f"{MZ} - 0.062"], "lamp_cool", NEAR, turn=[-32, 0, 0])] for u in (-0.22, 0.22)]]
+            drum(0.78, 0.12, x, f"dk + {tall + 0.6}", MZ, "pa", MID, round=0.02), box(1.1, 1.1, 0.06, [x, f"dk + {tall + 0.6} - 0.55", MZ], "pa", FAR, turn=[0, 0, 45]), drum(0.64, 0.02, x, f"dk + {tall + 0.6}", f"{MZ} + 0.066", "enamel_cream", MID), bulbs(0.36, [f"{x} + 0.7 * cos(i * 30)", f"dk + {tall + 0.6} + 0.7 * sin(i * 30) - 0.18", f"{MZ} + 0.072"], "bulbs_warm", MID, count=12, turn=[0, 0, "i * 30"]), prism(0.012, star(0.56, 0.5, 8), [x, f"dk + {tall + 0.6}", f"{MZ} + 0.082"], "bulbs_blue", MID, fit=True, when="lit"), prism(0.012, star(0.3, 0.5, 8), [x, f"dk + {tall + 0.6}", f"{MZ} + 0.09"], "bulbs_white", NEAR, fit=True, when="lit"),
+            box(0.7, 0.05, 0.05, [x, f"dk + {tall + 1.42}", MZ], "silver_lacquer", NEAR), [[box(0.3, 0.22, 0.14, [f"{x} + {u}", f"dk + {tall + 1.46}", MZ], "graphite", MID, turn=[32, 0, 0], round=0.012), box(0.26, 0.18, 0.012, [f"{x} + {u}", f"dk + {tall + 1.44}", f"{MZ} + 0.062"], "lamp_cool", NEAR, turn=[32, 0, 0])] for u in (-0.22, 0.22)]]
 
 
 # ------------------------------------------------------------------ the painted wall: five panels round the back, an outline like a crown
@@ -129,7 +131,7 @@ def wall():
         top = TOPS[abs(k)] if k >= 0 else [(-u, h) for u, h in reversed(TOPS[abs(k)])]
         out += panel(k, prism(0.07, [[W_(-0.99), 0.02], [W_(0.99), 0.02], *[[W_(0.99 * u), f"ph * {h}"] for u, h in reversed(top)]], [0, 0, 0], {0: "enamel_orange", 1: "enamel_purple", 2: "enamel_blue"}[abs(k)], ALL),
                      tape([[W_(0.985 * u), f"ph * {h} - 0.16", 0] for u, h in top], "right", {0: "bulbs_warm", 1: "bulbs_pink", 2: "bulbs_blue"}[abs(k)], 2, ALL),
-                     [rod(0.04, [[0, "0 - dk + 0.04", 0], [0, "ph * 0.9", 0]], [W_(u), 0, -0.08], "graphite", MID) for u in (-0.7, 0.7)], [rod(0.035, [[0, "ph * 0.7", -0.09], [0, 0.1 - 1.05, -0.8]], [0, 0, 0], "graphite", NEAR)])
+                     [rod(0.04, [[0, "0 - dk + 0.04", 0], [0, "ph * 0.9", 0]], [W_(u), 0, -0.08], "graphite", MID) for u in (-0.7, 0.7)], [rod(0.035, [[0, "ph * 0.7", -0.09], [0, "0.1 - dk", -0.8]], [0, 0, 0], "graphite", NEAR)])
         if k == 0:  # a sunburst with a record on it, loudspeakers on both sides
             out += panel(0, [prism(0.012, [[0, "ph * 0.6"], *[[W_(0.96 * u), f"ph * {v} - {0.06 if v > 0.9 else 0}"] for u, v in pair_]][::-1], [0, 0, 0.042], ["enamel_red", "enamel_yellow"][q % 2], ALL) for q, pair_ in enumerate(zip(RIM_, RIM_[1:]))],
                          [cyl(r, 0.03, [0, "ph * 0.63 - 0.015", z], m, lv, turn=[90, 0, 0]) for r, z, m, lv in ((1.02, 0.06, "plastic_black", ALL), (0.86, 0.066, "graphite", NEAR), (0.78, 0.07, "plastic_black", NEAR), (0.62, 0.074, "graphite", NEAR), (0.54, 0.078, "plastic_black", NEAR), (0.38, 0.082, "enamel_turquoise", MID), (0.05, 0.09, "graphite", NEAR))], prism(0.012, star(0.32, 0.5, 5), [0, "ph * 0.63", 0.102], "pb", NEAR), box(0.05, 1.0, 0.03, [0.86, "ph * 0.63 + 0.05", 0.12], "chrome", NEAR, turn=[0, 0, 28]),
@@ -177,9 +179,9 @@ tagada = recipe("tagada", "Tagada", "Market sizes: tagada with about 40 places o
     [length("w", "Largura", "Width", 14.8, 13.3, 16.6, "x"), length("d", "Profundidade", "Depth", 14.4, 12.2, 18, "z"), length("h", "Altura do letreiro", "Height of the sign", 9, 8, 10, "y"),
      PAINT("pa", "Pintura, primeira cor", "Paint, first colour", "enamel_red"), PAINT("pb", "Pintura, segunda cor", "Paint, second colour", "enamel_yellow"), stuff("seat", "Banco", "Bench", "enamel_orange", "paint plastic fabric leather"), stuff("pad", "Acolchoados", "Padding", "enamel_blue", "paint plastic fabric leather"), stuff("bars", "Portas", "Doors", "safety_yellow", "paint plastic metal"), PAINT("frame", "Chassi", "Frame", "enamel_turquoise"), switch("lit", "Lâmpadas", "Bulbs", True), switch("fence", "Grade", "Fence", True)],
     [placed(bowl, doors_, leaf, cradle, frame_, deck, gates_, mast(1), mast(-1), wall(), sign(), cabin)],
-    dict(dk="1.05", yf="1.85", rim="w / 2 - 3.55", gap="atan2(0.61, rim)", seats="2 * round(pi * (rim - 0.3) * (1 - gap / 90) / 0.5)", posts="2 * round(seats / 5) + 2", rb="rim + 0.8", zk="rb + 0.15", zn="rim + 0.85", deep="max(d, zk + zn + 4.0)", zf="deep - zk - 2.36", ph="(h - dk - 2.52) / 1.06", xs="min(0.9, w / 2 - rb * 1.375)", zs="(zk + 0.9 - zf - 1.46) / 2"),
+    dict(dk="0.75", rim="w / 2 - 3.55", yf="dk + 0.82 + (2 * rim - 1.6) * 0.0506", gap="atan2(0.61, rim)", seats="2 * round(pi * (rim - 0.3) * (1 - gap / 90) / 0.5)", posts="2 * round(seats / 5) + 2", rb="rim + 0.8", zk="rb + 0.15", zn="rim + 0.85", deep="max(d, zk + zn + 3.6)", zf="deep - zk - 2.0", ph="(h - dk - 2.52) / 1.06", xs="min(0.9, w / 2 - rb * 1.375)", zs="(zk + 0.9 - zf - 1.1) / 2"),
     over=0.12, loose=True, clear=dict(front=2), moving=moving,
-    lights=[dict(at=[f"xs + (i == 0 ? -1 : 1) * (rim - 0.3)", "dk + 4.6", f"zs + {MZ} - 0.4"], count=2, lumens=5200, kelvin=4000, when="lit"), dict(at=["xs + (i - 1) * 2.6", "dk + ph * 0.55", "zs - rb * 0.72 + abs(i - 1) * 0.5"], count=3, lumens=1100, kelvin=3000, when="lit"), dict(moves="run", at=["xs", "yf + 0.5", "zs"], lumens=700, kelvin=2800, when="lit"), dict(at=["xs", 1.4, "zs + zf + 2.2"], lumens=700, kelvin=2700, when="lit")],
+    lights=[dict(at=[f"xs + (i == 0 ? -1 : 1) * ({DX} - 0.7)", "dk + 5.4", "zs + 0.6"], count=2, lumens=4200, kelvin=4000, when="lit"), dict(at=["xs + (i - 1) * 2.6", "dk + ph * 0.55", "zs - rb * 0.72 + abs(i - 1) * 0.5"], count=3, lumens=1100, kelvin=3000, when="lit"), dict(moves="run", at=["xs", "yf + 0.5", "zs"], lumens=700, kelvin=2800, when="lit"), dict(at=["xs", 1.4, "zs + zf + 2.2"], lumens=700, kelvin=2700, when="lit")],
     anchors=[anchor("ride", "sit", [f"xs + (rim - 0.5) * sin({PAD.replace('(k %', '(i %').replace('floor(k', 'floor(i')})", "yf + 0.48", f"zs + (rim - 0.5) * cos({PAD.replace('(k %', '(i %').replace('floor(k', 'floor(i')})"], f"{PAD.replace('(k %', '(i %').replace('floor(k', 'floor(i')} + 180", count="seats"), anchor("way_in", "stand", ["xs + rim + 1.3", "dk", "zs + zf - 0.4"], 180), anchor("operator", "hand", [f"xs + {CX}", "dk + 1.0", f"zs + {CZ}"], 0)],
     facts=[fact("seats", "Lugares", "Seats", "seats"), fact("across", "Diâmetro do disco", "Diameter of the tub", "2 * rim", "m")])
 
