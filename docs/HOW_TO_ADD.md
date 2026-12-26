@@ -112,7 +112,7 @@ One command does the round, in seconds: `tools/make.py` writes the family, check
 ```
 python tools/photos.py wall_log "log cabin wall"       photographs of the real thing, before the first line is written
 python tools/make.py walls_world.py                    writes, checks and draws the objects whose recipe changed
-python tools/make.py walls_world.py --ways             also the back, both ends of the sizes, the corners, opened, and each option
+python tools/make.py walls_world.py --ways             also near where it has most to see, from below, the back, both ends of the sizes, the corners, opened, and each option
 python tools/make.py walls_world.py --done             also the picture of the catalogue
 ```
 

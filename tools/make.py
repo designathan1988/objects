@@ -146,7 +146,9 @@ def beside(id):
 def ways(recipe, look):
     """What else has to be seen of it."""
     span = [p for p in recipe["params"] if p["type"] == "length" and "handle" in p and not isinstance(p["min"], str) and not isinstance(p["max"], str)]
-    yield "close", {}, dict(zoom=2.6)
+    shot = look.get("shot", {})
+    yield "close", {}, dict(zoom=3.4, rich=True)  # where it has most to see: a column's capital, not its shaft
+    yield "from below", {}, dict(zoom=3.4, rich=True, azimuth=shot.get("azimuth", 34) - 50, **{"raise": -14})
     yield "back", {}, dict(azimuth=(look.get("shot", {}).get("azimuth", 34) + 180))
     yield "smallest", {p["id"]: p["min"] for p in span}, {}
     yield "largest", {p["id"]: p["max"] for p in span}, {}
