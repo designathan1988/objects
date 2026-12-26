@@ -22,8 +22,8 @@
  "let": [
   {"id": "planks", "is": "clamp(round(d / 0.75), 1, 4)"},
   {"id": "reach", "is": "w / 2 - 0.24"},
-  {"id": "hp", "is": "min(h, 0.165 + reach * 0.342)"},
-  {"id": "rest", "is": "atan2(hp - 0.165, sqrt(reach * reach - (hp - 0.165) * (hp - 0.165)))"},
+  {"id": "hp", "is": "min(h, 0.173 + reach * 0.342)"},
+  {"id": "rest", "is": "atan2(hp - 0.173, sqrt(reach * reach - (hp - 0.173) * (hp - 0.173)))"},
   {"id": "ht", "is": "hp + sin(rest) * w / 2 + cos(rest) * 0.37 + 0.05"}
  ],
  "parts": [

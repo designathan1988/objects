@@ -3,6 +3,7 @@ import math
 import random
 
 from parts import *
+from pillows import pillow, propped
 
 M = "Market sizes: "
 W = lambda d, lo, hi, pt="Largura", en="Width": length("w", pt, en, d, lo, hi, "x")
@@ -33,6 +34,8 @@ def across(parts, way=1):
             q["grain"] = {"x": "z", "z": "x"}.get(p["grain"], p["grain"])
         if p["shape"] == "prism" and p.get("turn", [0])[0] == -90:  # an outline seen from above
             q["turn"] = [-90, 90 * way, 0]
+        elif p["shape"] == "prism" and isinstance(p.get("turn", [0])[0], str):  # the case of a pillow
+            q["turn"] = [p["turn"][0], f"{90 * way} - ({p['turn'][1]})", 0]
         elif p["shape"] == "prism":  # an outline drawn along x stands across it now
             q["turn"] = [0, 0 if way > 0 else 180, 0]
         elif p["shape"] == "cyl" and "turn" in p:  # a rod that lay along x lies along z
@@ -75,23 +78,20 @@ def duvet(w, top, low, z0, z1, m="duvet_m", ripple=1.0):
             puff(v(w, 0.02 if ripple == 1 else 0.012), f"({top}) + 0.072 - ({low})", 0.27, [0, v(low, 0.012), v(z0, 0.085)], "linen_m", ALL, round=0.05, crown=0.014)]
 
 
-def pillow(w, d, t, at, m, lean, yaw, full=0.37, **k):
-    """A loose pillow, its back edge `lean` degrees up; at: its very middle."""
-    return puff(w, t, d, [at[0], v(at[1], f"-({t}) / 2"), at[2]], m, MID, turn=[lean, yaw, 0], round=0.03 if full < 0.4 else 0.01, crown=f"({t}) * {full}", **k)
-
-
 def pillows(w, y, z0, rows=2):
-    """Pillows by the width of the bed: one flat to each sleeper and one more leaning on the headboard. y: the top of the mattress, z0: its head end."""
+    """Pillows by the width of the bed: two to each sleeper leaning on the headboard, one before the other, or a single one lying flat. y: the top of the mattress, z0: its head end."""
     each = f"(({w}) / np)"
     kw = dict(let=dict(np=f"max(1, round(({w}) / 0.8))"), count=f"max(1, round(({w}) / 0.8))")
-    wide, x = f"min(0.7, {each} - 0.03)", f"-({w}) / 2 + {each} * (i + 0.5)"
-    return [box(wide, f"{rows} * 0.17", 0.34, [x, y, v(z0, 0.25)], "linen_m", FAR, **kw), pillow(wide, 0.46, 0.14, [x, v(y, 0.03), v(z0, 0.28)], "linen_m", "1 + rand(i + 40)", "4 * rand(i + 41) - 2", **kw)] + ([pillow(wide, 0.44, 0.17, [x, v(y, 0.265), v(z0, 0.205)], "linen_m", "58 + 5 * rand(i + 42)", "5 * rand(i + 43) - 2.5", **kw)] if rows > 1 else [])
+    wide, x = f"min(0.68, {each} - 0.03)", f"-({w}) / 2 + {each} * (i + 0.5)"
+    if rows == 1:
+        return [box(wide, 0.14, 0.38, [x, y, v(z0, 0.25)], "linen_m", FAR, **kw), pillow(wide, 0.46, 0.17, [x, v(y, 0.062), v(z0, 0.26)], "linen_m", "2 + 2 * rand(i + 40)", "4 * rand(i + 41) - 2", **kw)]
+    return [box(wide, 0.34, 0.36, [x, y, v(z0, 0.24)], "linen_m", FAR, **kw), propped(wide, 0.46, 0.17, x, y, v(z0, 0.27), "linen_m", "59 + 2 * rand(i + 42)", "3 * rand(i + 43) - 1.5", **kw), propped(wide, 0.46, 0.18, x, y, v(z0, 0.475), "linen_m", "51 + 4 * rand(i + 40)", "7 * rand(i + 41) - 3.5", **kw)]
 
 
 def dressing(w, top, z0, z1, most=3):
     """What a bed is dressed with: loose cushions before the pillows and a throw over its foot."""
     many, small = f"({w}) > 1.2 ? {most} : 1", "(nc == 3 && i == 1)"  # a long one lies between two square ones
-    return [pillow(f"{small} ? 0.5 : 0.42", f"{small} ? 0.3 : 0.42", 0.15, ["(i - (nc - 1) / 2) * (nc == 2 ? 0.52 : 0.43)", v(top, f"{small} ? 0.215 : 0.255"), v(z0, f"{small} ? 0.63 : 0.5")], "accent", f"{small} ? 58 : 62", "(i - (nc - 1) / 2) * -5 + 3 * rand(i + 50)", full=0.43, let=dict(nc=many), count=many),
+    return [propped(f"{small} ? 0.5 : 0.44", f"{small} ? 0.31 : 0.44", 0.16, "(i - (nc - 1) / 2) * (nc == 2 ? 0.52 : 0.43)", v(top, 0.045), v(z0, f"{small} ? 0.83 : 0.7"), "accent", f"{small} ? 52 : 57", "(i - (nc - 1) / 2) * -5 + 3 * rand(i + 50)", let=dict(nc=many), count=many),
             puff(v(w, 0.042), 0.25, 0.52, [0, v(top, 0.104, -0.25), v(z1, -0.42)], "accent", ALL, turn=[0, 1.2, 0], round=0.055, crown=0.018)]
 
 

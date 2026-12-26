@@ -1,5 +1,6 @@
 """interior.living and interior.dining, first half: what one sits on, and tables. Usage: python tools/families/living.py"""
 from parts import *
+import pillows
 
 M = "Market sizes: "
 W = lambda d, lo, hi, pt="Largura", en="Width", **k: length("w", pt, en, d, lo, hi, "x", **k)
@@ -44,8 +45,9 @@ def arms(at, d, count=None, across=False, soft=True, m="cloth"):
     return [straight, prism(d, [["-aw / 2", 0, 0.012], ["aw / 2", 0, 0.012], ["aw / 2", "ah - foot", "aw / 2"], ["-aw / 2", "ah - foot", "aw / 2"]], at, m, ALL, count=count, when="arm == 1", round=0.016, turn=[0, 90, 0] if across else None), box(*size, at, m, ALL, count=count, when="arm == 2", round=0.024)]
 
 
-def pillow(size, at, turn, m="accent", when=None, count=None, seam=0.0032, let=None):
-    return puff(size, size, 0.17, at, m, MID, turn=turn, when=when, count=count, round=0.007, crown=0.076, seam=seam, let=let)
+def pillow(size, at, turn, m="accent", **k):
+    """A loose pillow that stands on a seat; at: the middle of its lower edge, turn[0]: how far it leans back from upright."""
+    return pillows.pillow(size, size, 0.17, [at[0], v(at[1], f"({size}) / 2"), at[2]], m, f"90 + ({turn[0]})", turn[1], turn[2], **k)
 
 
 def plainer(lv, whole, far):
@@ -124,7 +126,7 @@ sofa_l = recipe("sofa_l", "Corner sofa", M + "60 to 75 cm per seat, corner modul
      puff("e1 - 0.01", "bh", 0.185, [main_x, "sit - 0.03", main_z], "cloth", MID, turn=["-lean", 0, 0], count="n1", round=0.052, crown="0.026 + 0.008 * rand(i + 20)", sag=0.006, seam=0.0045), puff("e2 - 0.01", "bh", 0.185, [side_x, "sit - 0.03", side_z], "cloth", MID, turn=["-lean", "-90 * s", 0], count="n2", round=0.052, crown="0.026 + 0.008 * rand(i + 30)", sag=0.006, seam=0.0045),
      puff(bend + " - 0.012", "bh", 0.185, ["s * (w / 2 - (sd + bk) / 2)", "sit - 0.03", main_z], "cloth", MID, turn=["-lean", 0, 0], round=0.052, crown=0.028, sag=0.006), puff(bend + " - 0.235", "bh", 0.185, [side_x, "sit - 0.03", "-d / 2 + sd - (sd - bk - 0.235) / 2"], "cloth", MID, turn=["-lean", "-90 * s", 0], round=0.052, crown=0.028, sag=0.006),
      box("w - aw - bk", 0.18, "sd - bk", ["s * (aw - bk) / 2", "top", "-d / 2 + (sd + bk) / 2"], "cloth", FAR), box("sd - bk", 0.18, "d - sd - aw", ["s * (w / 2 - (sd + bk) / 2)", "top", "(sd - aw) / 2"], "cloth", FAR),
-     pillow("ps", ["s * (w / 2 - bk - 0.4)", "sit - 0.022", "-d / 2 + bk + 0.4"], [-15, "-45 * s", 0], when="pillows > 0", seam=0), pillow("ps", ["-s * (w / 2 - aw - ps / 2 - 0.03)", "sit - 0.022", main_z + " + 0.17"], [-17, "6 * s", "3 * s"], when="pillows > 1", seam=0), pillow("ps", [side_x.replace("- 0.093", "- 0.263"), "sit - 0.022", "d / 2 - aw - ps / 2 - 0.03"], [-17, "-96 * s", "-3 * s"], when="pillows > 2", seam=0),
+     pillow("ps", ["s * (w / 2 - bk - 0.4)", "sit - 0.022", "-d / 2 + bk + 0.4"], [-15, "-45 * s", 0], when="pillows > 0"), pillow("ps", ["-s * (w / 2 - aw - ps / 2 - 0.03)", "sit - 0.022", main_z + " + 0.17"], [-17, "6 * s", "3 * s"], when="pillows > 1"), pillow("ps", [side_x.replace("- 0.093", "- 0.263"), "sit - 0.022", "d / 2 - aw - ps / 2 - 0.03"], [-17, "-96 * s", "-3 * s"], when="pillows > 2"),
      box(0.044, "foot", 0.044, ["-w / 2 + 0.09 + (w - 0.18) * (i % row) / (row - 1)", 0, "i < row ? -d / 2 + 0.09 : -d / 2 + sd - 0.09"], "leg", MID, taper=0.62, round=0.002, count="2 * row"), box(0.044, "foot", 0.044, ["s * (i % 2 == 0 ? w / 2 - 0.09 : w / 2 - sd + 0.1)", 0, "d / 2 - 0.09 - (d - sd) * floor(i / 2) / col"], "leg", MID, taper=0.62, round=0.002, count="2 * col")],
     dict(s="side == 0 ? -1 : 1", **SOFA, foot="0.1", top="0.25", sit="0.435", bk="0.15", lean="9", bh="h - sit + 0.035", n1="max(1, round((w - sd - aw) / place))", e1="(w - sd - aw) / n1", n2="max(1, round((d - sd - aw) / place))", e2="(d - sd - aw) / n2", row="2 + floor((w - 0.3) / 1.4)", col="1 + floor((d - sd) / 1.4)", ps="clamp((h - sit) * 0.94, 0.26, 0.42)"),
     clear=dict(front=0.6), anchors=[anchor("seat", "sit", [main_x, "sit", "-d / 2 + bk + 0.42"], 0, count="n1"), anchor("side_seat", "sit", ["s * (w / 2 - bk - 0.42)", "sit", side_z], "-90 * s", count="n2"), anchor("corner", "sit", ["s * (w / 2 - bk - 0.4)", "sit", "-d / 2 + bk + 0.4"], "-45 * s"), anchor("nap", "lie", ["s * (aw - bk) / 2", "sit", "-d / 2 + bk + 0.4"], 90)],
@@ -136,7 +138,7 @@ sofa_bed = recipe("sofa_bed", "Sofa bed", M + "width of 1.40 to 2.40 m, seat at 
     [W(2.1, 1.3, 2.9), D(0.98, 0.88, 1.15), H(0.86, 0.75, 1.05, "Altura do encosto", "Back height"), length("place", "Largura de cada lugar", "Width of each seat", 0.64, 0.55, 0.95), ARM, count("pillows", "Almofadas soltas", "Loose pillows", 1, 0, 2), CLOTH("cloth_olive"), stuff("mat", "Colchão", "Mattress", "cloth_cream", "fabric"), ACCENT("pillows > 0", "cloth_cream"), FEET("iron_black")],
     [box("inner + 0.02", "h - foot - 0.02", "bk", [0, "foot + 0.02", "-d / 2 + bk / 2"], "cloth", ALL, round=0.046), arms([f"{sg} * (w - aw) / 2", "foot", 0], "d - 0.005", count=2),
      box("inner + 0.02", 0.02, "d - bk - 0.04", [0, "deck", "bk / 2 - 0.02"], "cloth", MID, hide="left right"), puff("each - 0.006", "sit - deck - 0.017", "d - bk - 0.005", ["-inner / 2 + each * (i + 0.5)", "deck + 0.017", "bk / 2 - 0.0025"], "cloth", MID, count="seats", round=0.04, crown="0.012 + 0.005 * rand(i)", sag=0.006, seam=0.0045), puff("each - 0.01", "bh", 0.18, ["-inner / 2 + each * (i + 0.5)", "sit - 0.028", "-d / 2 + bk + 0.09 + bh / 2 * sin(lean)"], "cloth", MID, turn=["-lean", 0, 0], count="seats", round=0.052, crown="0.026 + 0.008 * rand(i + 20)", sag=0.006, seam=0.0045), box("inner - 0.01", "sit - deck", "d - bk - 0.02", [0, "deck", "bk / 2"], "cloth", FAR),
-     pillow("ps", [f"{sg} * (inner / 2 - ps / 2 - 0.03)", "sit - 0.02", "-d / 2 + bk + 0.09 + bh / 2 * sin(lean) + 0.165"], [-17, f"-{sg} * 6", f"-{sg} * 3"], count="pillows", seam=0), cyl(0.018, "foot", [f"{sx} * (w / 2 - aw / 2)", 0, f"{sz} * (d / 2 - 0.09)"], "leg", MID, top=0.024, count=4),
+     pillow("ps", [f"{sg} * (inner / 2 - ps / 2 - 0.03)", "sit - 0.02", "-d / 2 + bk + 0.09 + bh / 2 * sin(lean) + 0.165"], [-17, f"-{sg} * 6", f"-{sg} * 3"], count="pillows"), cyl(0.018, "foot", [f"{sx} * (w / 2 - aw / 2)", 0, f"{sz} * (d / 2 - 0.09)"], "leg", MID, top=0.024, count=4),
      # the frame that rolls out: a padded front with its strap, two rails, a floor and castors
      bed(0, box("inner - 0.008", "deck - 0.045", 0.05, [0, 0.04, "d / 2 - 0.03"], "cloth", ALL, round=0.016), tube(0.017, [["-0.075", 0, 0], ["-0.06", 0, 0.011], ["0.06", 0, 0.011], ["0.075", 0, 0]], [0, "deck * 0.68", "d / 2 - 0.0055"], "leg", NEAR, section="flat", thick=0.004), box(0.022, 0.17, "md", [f"{sx.replace('i', 'k')} * (inner / 2 - 0.02)", 0.066, "zm"], "leg", MID, count=2, round=0.002), box("inner - 0.06", 0.016, "md", [0, 0.056, "zm"], "leg", MID, hide="left right"), box(0.024, 0.034, 0.06, [f"{sx.replace('i', 'k')} * (inner / 2 - 0.09)", 0.024, "zm + (k < 2 ? -1 : 1) * (md / 2 - 0.05)"], "steel", NEAR, count=4, hide="top"), cyl(0.022, 0.018, [f"{sx.replace('i', 'k')} * (inner / 2 - 0.09)", 0.013, "zm + (k < 2 ? -1 : 1) * (md / 2 - 0.05)"], "plastic_black", NEAR, count=4, turn=[0, 0, 90])),
      # the mattress on its posts

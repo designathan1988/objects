@@ -13,3 +13,8 @@ def pillow(w, d, t, at, m, lean, yaw=0, roll=0, **k):
             x, y = (x * (1 - drawn), y) if x0 == x1 else (x, y * (1 - drawn))
             case.append([f"({w}) * {x:.4g}", f"({d}) * {y:.4g}", *([0.014] if q == 0 else [])])
     return [body, prism(0.01, case, at, m, MID, turn=[f"({lean}) - 90", *turn], **k)]
+
+
+def propped(w, d, t, x, y, z, m, lean, yaw=0, **k):
+    """A pillow that leans back: its lower edge rests at (y, z)."""
+    return pillow(w, d, t, [x, v(y, f"({d}) / 2 * sin({lean}) - 0.012"), v(z, f"-({d}) / 2 * cos({lean})")], m, lean, yaw, **k)
