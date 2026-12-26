@@ -33,8 +33,8 @@
  ],
  "parts": [
   {"shape": "box", "size": ["w", "seat_ == 2 ? 0.032 : 0.022", "d"], "at": [0, "h - pad", 0], "round": 0.004, "material": "wood", "levels": [0, 2]},
-  {"shape": "box", "size": ["w / nx - 0.002", 0.058, "d / nz - 0.002"], "at": ["-w / 2 + w / nx * (i % nx + 0.5)", "h - 0.062", "-d / 2 + d / nz * (floor(i / nx) + 0.5)"], "count": "seat_ == 0 ? nx * nz : 0", "round": 0.02, "material": "cloth", "levels": [0, 0]},
-  {"shape": "cyl", "size": [0.01, 0.007, 0.01], "at": ["-w / 2 + w / nx * (i % (nx - 1) + 1)", "h - 0.018", "-d / 2 + d / nz * (floor(i / (nx - 1)) + 1)"], "count": "seat_ == 0 ? (nx - 1) * (nz - 1) : 0", "material": "cloth", "levels": [0, 0]},
+  {"shape": "box", "size": ["(w - 0.012) / nx + 0.012", 0.058, "(d - 0.012) / nz + 0.012"], "at": ["-(w - 0.012) / 2 + (w - 0.012) / nx * (i % nx + 0.5)", "h - 0.062", "-(d - 0.012) / 2 + (d - 0.012) / nz * (floor(i / nx) + 0.5)"], "count": "seat_ == 0 ? nx * nz : 0", "round": 0.02, "material": "cloth", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.0105, 0.007, 0.0105], "at": ["-(w - 0.012) / 2 + (w - 0.012) / nx * (i % (nx - 1) + 1)", "h - 0.0175", "-(d - 0.012) / 2 + (d - 0.012) / nz * (floor(i / (nx - 1)) + 1)"], "count": "seat_ == 0 ? (nx - 1) * (nz - 1) : 0", "material": "cloth", "levels": [0, 0]},
   {"shape": "box", "size": ["w / nx - 0.012", 0.03, "d / nz - 0.012"], "at": ["-w / 2 + w / nx * (i % nx + 0.5)", "h - 0.035", "-d / 2 + d / nz * (floor(i / nx) + 0.5)"], "count": "seat_ == 0 ? nx * nz : 0", "hide": ["bottom"], "material": "cloth", "levels": [1, 1]},
   {"shape": "box", "size": ["w - 0.006", 0.032, "d - 0.006"], "at": [0, "h - 0.062", 0], "when": "seat_ == 0", "material": "cloth", "levels": [1, 1]},
   {"shape": "box", "size": ["w - 0.01", 0.055, "d - 0.01"], "at": [0, "h - 0.063", 0], "when": "seat_ == 0", "material": "cloth", "levels": [2, 2]},

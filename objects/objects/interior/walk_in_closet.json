@@ -29,7 +29,7 @@
   {"id": "dh", "is": "0.6"},
   {"id": "ns1", "is": "max(3, round((h - 0.7) / 0.36))"},
   {"id": "piles", "is": "(leg > 0 ? nm + nw : nm) > 8 ? 1 : 2"},
-  {"id": "ng", "is": "max(5, round(bay / (piles == 1 ? 0.15 : 0.1)))"},
+  {"id": "ng", "is": "max(5, round(bay / (piles == 1 ? 0.17 : 0.1)))"},
   {"id": "ns2", "is": "max(5, round((h - 0.1) / (piles == 1 ? 0.29 : 0.24))) - 1"}
  ],
  "parts": [
