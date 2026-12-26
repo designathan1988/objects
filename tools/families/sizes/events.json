@@ -1,47 +1,5 @@
 {
  "city.events": {
-  "ferris_wheel": [
-   [
-    {
-     "w": 11,
-     "fence": false
-    },
-    "11 m, without fence"
-   ],
-   [
-    {
-     "w": 14,
-     "paint": "one"
-    },
-    "14 m, one colour"
-   ],
-   [
-    {},
-    "18 m, as it comes"
-   ],
-   [
-    {
-     "w": 24,
-     "low": 1.4,
-     "cars": 12
-    },
-    "24 m, 12 cabins"
-   ],
-   [
-    {
-     "w": 30,
-     "metal": "lacquer_blue"
-    },
-    "30 m, blue"
-   ],
-   [
-    {
-     "w": 40,
-     "low": 2.4
-    },
-    "40 m"
-   ]
-  ],
   "circus_tent": [
    [
     {

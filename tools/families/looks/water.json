@@ -38,8 +38,8 @@
  },
  "filter_bed": {
   "shot": {
-   "azimuth": 26,
-   "raise": 26
+   "azimuth": -24,
+   "raise": 20
   }
  },
  "chlorinator": {

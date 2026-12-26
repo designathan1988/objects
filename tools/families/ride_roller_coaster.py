@@ -423,7 +423,7 @@ def loop_name():
     top, mid = "(yv + hl + 1.05)", f"(xq - hl * {r4((WIDE + BACK) / 2)})"
     cap = "cb"
     out = lamps_name("COMET", cap, mid, f"{top} + 0.45", "(zb - lead / 2 + 0.16)", "pa", "bulbs_warm")
-    for k in range(TURNS // 2 - 6, TURNS // 2 + 7, 2):
+    for k in range(TURNS // 2 - 4, TURNS // 2 + 5, 2):
         x, y, z = beside(at["loop"] + k, 0, -1.0)
         out.append(bar(0.035, [[x, y, "zb - lead / 2"], [x, f"{top} + 0.3 + {cap}", "zb - lead / 2"]], [0, 0, 0], "metal", MID))
         if k % 4 == 0:

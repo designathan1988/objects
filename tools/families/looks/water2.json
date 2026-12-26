@@ -60,7 +60,7 @@
  },
  "grit_screen": {
   "shot": {
-   "azimuth": 26,
+   "azimuth": -30,
    "raise": 20,
    "open": {
     "rake": 0.3

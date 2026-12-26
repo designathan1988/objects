@@ -208,7 +208,7 @@ def towers():
     """Two brick towers with stone corners, tall lit windows with things that look out, a cornice, a steep slate roof with an iron crest and a dormer."""
     x, W, D = f"{side} * tc", "tw", 2.3
     kx = "(k == 0 ? -1 : 1) * tc"
-    out = [box(W, "yt", D, [x, 0, -0.35], "brick", ALL, count=2, hide="bottom", fit=True), box("tw + 0.3", 0.9, D + 0.3, [x, 0, -0.35], "wall", MID, count=2, hide="bottom", fit=True), box("tw + 0.4", 0.12, D + 0.4, [x, 0.9, -0.35], "stone_", NEAR, count=2, round=0.02), box("tw + 0.3", 0.16, D + 0.3, [x, "yb - 0.1", -0.35], "stone_", MID, count=2, round=0.02), box("tw + 0.36", 0.22, D + 0.36, [x, "yt - 0.12", -0.35], "stone_", MID, count=2, round=0.03), box("tw + 0.62", 0.14, D + 0.62, [x, "yt + 0.1", -0.35], "stone_", MID, count=2, round=0.03),
+    out = [box(W, "yt", D, [x, 0, -0.35], "brick", ALL, count=2, hide="bottom", fit=True), box("tw + 0.3", 0.9, D + 0.3, [x, 0, -0.35], "wall", MID, count=2, hide="bottom", fit=True), box("tw + 0.4", 0.12, D + 0.4, [x, 0.9, -0.35], "stone_", NEAR, count=2, round=0.02), box("tw + 0.3", 0.16, D + 0.3, [x, "yb - 0.1", -0.35], "stone_", MID, count=2, round=0.02), box("tw + 0.36", 0.22, D + 0.36, [x, "yt - 0.12", -0.35], "stone_", MID, count=2, round=0.03), box("tw + 0.62", 0.14, D + 0.62, [x, "yt + 0.1", -0.35], "stone_", MID, count=2, round=0.03), box("tw + 0.5", 0.36, D + 0.5, [x, "yt - 0.12", -0.35], "stone_", FAR, count=2), box(1.0, 1.4, 0.05, ["(i % 2 == 0 ? -1 : 1) * tc", "i < 2 ? yb + 1.0 * up : 1.5", 0.84], "lamp_", FAR, count=4, hide="back"),
            box("0.3 + 0.12 * (floor(i / 4) % 2)", 0.3, "0.42 - 0.12 * (floor(i / 4) % 2)", [f"(floor(i / 2) % 2 == 0 ? -1 : 1) * tc + (i % 2 == 0 ? -1 : 1) * (tw / 2 - 0.1)", "1.1 + 0.42 * floor(i / 4) + (1.1 + 0.42 * floor(i / 4) > yb - 0.45 ? 0.55 : 0)", 0.68], "stone_", NEAR, count="4 * nq", round=0.006),
            box(0.13, 0.26, 0.2, [f"{kx} + (tw / 2 + 0.05) * (j - 4) / 4.4", "yt - 0.38", 0.9], "stone_", NEAR, count=18, let=dict(k="floor(i / 9)", j="i % 9")),
            # roof: a steep lower part that stops at a crest
@@ -333,6 +333,7 @@ def figures():
     sy, big = "(yb + 1.78 + (up - 0.8) * 1.2)", 2.05
     out += spun(skull("bulb_red_"), 0, sy, 0.18, size=big) + spun(jaw(), 0, sy, 0.18, size=big, moves="jaw") + [prism(0.1, ngon(1.32, 22), [0, f"{sy} + 0.12", 0.04], "wall_night", MID), prism(0.3, [[-0.34, -1.3], [0.34, -1.3], [0.36, -0.75], [-0.36, -0.75]], [0, sy, 0.3], "black_", MID)]
     out += [prism(0.06, [[1.32, -0.12], [1.75, 0.0], [1.32, 0.12]], [0, f"{sy} + 0.12", 0.04], ["glow", "slime"], NEAR, count=14, pick="i", turn=[0, 0, "i * 360 / 14"])]
+    out += [prism(0.5, [[-0.55, -1.7], [0.55, -1.7], [0.8, 0.1], [0.92, 0.6], [0.5, 1.3], [-0.5, 1.3], [-0.92, 0.6], [-0.8, 0.1]], [0, sy, 0.3], "bone", FAR), prism(0.5, [[-0.55, 0], [0.55, 0], [0.7, 1.2], [0.25, 2.15], [-0.25, 2.15], [-0.7, 1.2]], ["0 - xa", "yb + 0.3", 0.9], "sheet_", FAR)]
     turns("jaw", "Queixo da caveira", "Skull's jaw", axis=[1, 0, 0], at=[0, f"{sy} - 0.62", 0.35], open=7, seconds=1.6, sway=True)
     # a skeleton behind the railing on the right: spine, ribs, shoulders, one hand on the rail, one arm that waves
     bone = lambda r, *pts, m="bone", lv=NEAR, **k: tube(r, [list(q) for q in pts], [0, 0, 0], m, lv, **k)
@@ -370,14 +371,14 @@ def figures():
 def car():
     """A little car for two: a tub with a monster's face on its nose, a padded bench, a lap bar, bumpers all round, wheels."""
     coat = ["enamel_purple", "slime", "blood"]
-    out = [box(0.94, 0.1, 1.36, [0, 0.12, 0], "iron", MID), across([[-0.72, 0.16], [0.6, 0.16], [0.7, 0.34], [0.7, 0.68], [0.54, 0.84], [0.3, 0.74], [0.12, 0.54], [-0.12, 0.5], [-0.3, 0.64], [-0.5, 1.14], [-0.62, 1.22], [-0.74, 1.16]], 0.07, [f"{sd} * 0.5", "dk", 0], coat, MID, count=2, pick="k", round=0.02), across([[0.2, 0.16], [0.6, 0.16], [0.72, 0.36], [0.73, 0.7], [0.66, 0.9], [0.52, 1.0], [0.38, 0.97], [0.26, 0.8], [0.2, 0.5]], 0.98, [0, "dk", 0], coat, ALL, pick="k", round=0.05), across([[-0.74, 0.2], [-0.62, 0.2], [-0.52, 0.56], [-0.5, 1.06], [-0.6, 1.26], [-0.72, 1.24]], 0.98, [0, "dk", 0], coat, ALL, pick="k", round=0.03),
+    out = [box(1.0, 0.95, 1.4, [0, "dk + 0.15", 0], coat, FAR, pick="k", hide="bottom"), box(0.94, 0.1, 1.36, [0, 0.12, 0], "iron", MID), across([[-0.72, 0.16], [0.6, 0.16], [0.7, 0.34], [0.7, 0.68], [0.54, 0.84], [0.3, 0.74], [0.12, 0.54], [-0.12, 0.5], [-0.3, 0.64], [-0.5, 1.14], [-0.62, 1.22], [-0.74, 1.16]], 0.07, [f"{sd} * 0.5", "dk", 0], coat, MID, count=2, pick="k", round=0.02), across([[0.2, 0.16], [0.6, 0.16], [0.72, 0.36], [0.73, 0.7], [0.66, 0.9], [0.52, 1.0], [0.38, 0.97], [0.26, 0.8], [0.2, 0.5]], 0.98, [0, "dk", 0], coat, MID, pick="k", round=0.05), across([[-0.74, 0.2], [-0.62, 0.2], [-0.52, 0.56], [-0.5, 1.06], [-0.6, 1.26], [-0.72, 1.24]], 0.98, [0, "dk", 0], coat, MID, pick="k", round=0.03),
            across([[-0.56, 0.24], [0.02, 0.24], [0.05, 0.44], [-0.02, 0.5], [-0.4, 0.46], [-0.46, 0.6], [-0.5, 1.02], [-0.58, 1.06], [-0.6, 0.6]], 0.44, [f"{sd} * 0.225", "dk", 0], "pad", NEAR, count=2, round=0.03), rod(0.02, [["-0.44", 0.72, 0.3], ["-0.44", 0.84, 0.06], ["0.44", 0.84, 0.06], ["0.44", 0.72, 0.3]], [0, "dk", 0], "steel_", MID),
            rod(0.045, [[-0.4, 0, 0.8], [0.4, 0, 0.8], [0.56, 0, 0.64], [0.56, 0, -0.68], [0.4, 0, -0.82], [-0.4, 0, -0.82], [-0.56, 0, -0.68], [-0.56, 0, 0.64], [-0.4, 0, 0.8]], [0, "dk + 0.2", 0], "rubber", MID), across(ngon(0.1, 10), 0.9, [0, "dk + 0.112", f"{sd} * 0.42"], "rubber", NEAR, count=2)]
     # the face: lamps for eyes under heavy brows, horns, a mouth full of teeth
     out += [prism(0.12, ngon(0.1, 10), [f"{sd} * 0.2", "dk + 0.78", 0.68], "lamp_", MID, count=2, round=0.02), prism(0.03, ngon(0.04, 6), [f"{sd} * 0.19", "dk + 0.78", 0.75], "black_", NEAR, count=2), prism(0.1, [[-0.4, 0.1], [-0.04, -0.04], [0.04, -0.04], [0.4, 0.1], [0.34, 0.17], [0, 0.06], [-0.34, 0.17]], [0, "dk + 0.84", 0.68], "bone", NEAR, round=0.03), prism(0.03, [[-0.38, 0.1], [-0.3, -0.12], [-0.12, -0.2], [0.12, -0.2], [0.3, -0.12], [0.38, 0.1], [0.2, 0.03], [-0.2, 0.03]], [0, "dk + 0.46", 0.735], "black_", MID), prism(0.03, [[-0.06, 0], [0.06, 0], [0.03, 0.09], [-0.03, 0.09]], [0, "dk + 0.58", 0.745], "black_", NEAR),
             prism(0.035, [*[[round(0.06 * q - 0.24, 2), -0.09 if q % 2 else 0.02] for q in range(9)], [0.24, 0.05], [-0.24, 0.05]], [0, "dk + 0.47", 0.755], "bone", NEAR), prism(0.035, [[-0.18, -0.03], [0.18, -0.03], *[[round(0.18 - 0.06 * q, 2), 0.08 if q % 2 else 0] for q in range(7)]], [0, "dk + 0.29", 0.755], "bone", NEAR),
             across([[-0.05, 0], [0.06, 0], [0.02, 0.14], [-0.12, 0.24], [-0.06, 0.12]], 0.07, [f"{sd} * 0.36", "dk + 0.98", 0.5], "bone", NEAR, count=2, round=0.015)]
-    out[0]["at"][1] = "dk + 0.12"
+    out[1]["at"][1] = "dk + 0.12"
     return cars(out)
 
 
@@ -413,6 +414,9 @@ def sign():
         for stroke in glyph[c][1]:
             line = [((a - glyph[c][0] / 2) * cap, b * cap) for a, b in stroke]
             line = [(a * co(roll) - b * si(roll), a * si(roll) + b * co(roll)) for a, b in line]
+            far = band([line[0], *line[1:-1:2], line[-1]] if len(line) > 4 else line, [0, 0, 0], 0.17, "neon_green", FAR)
+            far["path"] = [[f"{a} * ls", f"{b} * ls", 0] for a, b, _ in far["path"]]
+            out.append({**far, "at": [f"{x:.3f} * ls", f"yn + {y:.3f} * ls", 0.3]})
             for half, z, m, bulbs in ((0.15, 0, "bone", False), (0.06, 0.02, "bulbs_green", True)):
                 p = band(line, [0, 0, 0], half, m, MID, bulbs)
                 p["path"] = [[f"{a} * ls", f"{b} * ls", 0] for a, b, _ in p["path"]]

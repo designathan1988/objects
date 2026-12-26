@@ -4,12 +4,12 @@
  "group": "city.water",
  "place": "ground",
  "source": "Usual sizes: cement-plate cistern of the semi-arid region: 16 thousand litres, 3.50 m in diameter by 2.40 m of total height with 60 cm to 1 m buried, 17 to 22 plates per course, conical roof of 10 to 15 degrees, gutter and PVC pipe of 75 to 100 mm, hand pump and door of 60 cm with padlock",
- "box": ["w + 0.7", "h + (hand ? 1.05 : gut ? 0.38 : 0.1)", "w + 0.7"],
+ "box": ["w + 0.7", "h + (hand ? 0.75 : gut ? 0.38 : 0.1)", "w + 0.7"],
  "over": 0.6,
  "loose": true,
  "params": [
   {"id": "w", "name": {"pt": "Diâmetro", "en": "Diameter"}, "type": "length", "unit": "m", "min": 2, "max": 7, "step": 0.001, "default": 3.5, "handle": {"axis": "r", "still": "middle"}},
-  {"id": "h", "name": {"pt": "Altura fora do chão", "en": "Height above ground"}, "type": "length", "unit": "m", "min": 1.3, "max": 3.4, "step": 0.001, "default": 2.1, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "h", "name": {"pt": "Altura fora do chão", "en": "Height above ground"}, "type": "length", "unit": "m", "min": 1.3, "max": 3, "step": 0.001, "default": 1.75, "handle": {"axis": "y", "still": "floor"}},
   {"id": "plate", "name": {"pt": "Largura das placas", "en": "Plate width"}, "type": "length", "unit": "m", "min": 0.35, "max": 0.9, "step": 0.05, "default": 0.5},
   {"id": "gut", "name": {"pt": "Tubo que traz a chuva do telhado", "en": "Pipe from the roof gutter"}, "type": "switch", "default": true},
   {"id": "hand", "name": {"pt": "Bomba de mão", "en": "Hand pump"}, "type": "switch", "default": true},
@@ -23,7 +23,10 @@
   {"id": "hw", "is": "h - hc - 0.06"},
   {"id": "nc", "is": "clamp(round(3.1416 * w / plate), 10, 40)"},
   {"id": "nr", "is": "max(1, round(hw * 0.8 / 0.6))"},
-  {"id": "ch", "is": "(hw * 0.8 - 0.12) / nr"}
+  {"id": "ch", "is": "(hw * 0.8 - 0.12) / nr"},
+  {"id": "yk_", "is": "hw < 1.5 ? 0.1 + max(0.12, hw - 1.05) : 0.05 + (hw - 1.1)"},
+  {"id": "xh_", "is": "r_ * 0.62"},
+  {"id": "zh_", "is": "r_ * 0.58"}
  ],
  "parts": [
   {"shape": "cyl", "size": ["w / 2 + 0.35", 0.1, "w / 2 + 0.35"], "at": [0, 0, 0], "material": "concrete_fair", "levels": [0, 2]},
@@ -39,13 +42,17 @@
   {"shape": "box", "size": [0.5, 0.004, 0.5], "at": [0, "hw + 0.299", "r_ * 0.68"], "material": "well", "levels": [0, 1]},
   {"shape": "box", "size": [0.05, 0.06, 0.02], "at": [0, "hw + 0.25", "r_ * 0.68 + 0.345"], "round": 0.006, "moves": "lid", "material": "brass", "levels": [0, 0]},
   {"shape": "box", "size": [0.12, 0.03, 0.03], "at": ["(i == 0 ? -1 : 1) * 0.18", "hw + 0.3", "r_ * 0.68 - 0.32"], "count": 2, "material": "steel", "levels": [0, 0]},
-  {"shape": "prism", "size": [1.05], "points": [["(0.045) * 0.9239", "(0.045) * 0.3827"], ["(0.045) * 0.3827", "(0.045) * 0.9239"], ["(0.045) * -0.3827", "(0.045) * 0.9239"], ["(0.045) * -0.9239", "(0.045) * 0.3827"], ["(0.045) * -0.9239", "(0.045) * -0.3827"], ["(0.045) * -0.3827", "(0.045) * -0.9239"], ["(0.045) * 0.3827", "(0.045) * -0.9239"], ["(0.045) * 0.9239", "(0.045) * -0.3827"]], "at": ["r_ * 0.55", "hw + hc * 0.5 + 0.36", "r_ * 0.5"], "turn": [90, 0, 0], "material": "plastic_white", "levels": [0, 2], "when": "hand"},
-  {"shape": "prism", "size": [0.7], "points": [["(0.02) * 0.9239", "(0.02) * 0.3827"], ["(0.02) * 0.3827", "(0.02) * 0.9239"], ["(0.02) * -0.3827", "(0.02) * 0.9239"], ["(0.02) * -0.9239", "(0.02) * 0.3827"], ["(0.02) * -0.9239", "(0.02) * -0.3827"], ["(0.02) * -0.3827", "(0.02) * -0.9239"], ["(0.02) * 0.3827", "(0.02) * -0.9239"], ["(0.02) * 0.9239", "(0.02) * -0.3827"]], "at": ["r_ * 0.55", "hw + hc * 0.5 + 0.85", "r_ * 0.5"], "turn": [90, 0, 0], "moves": "pump", "material": "steel", "levels": [0, 1], "when": "hand"},
-  {"shape": "cyl", "size": [0.018, 0.34, 0.018], "at": ["r_ * 0.55", "(hw + hc * 0.5 + 1.2) + (-(0.34) / 2)", "r_ * 0.5"], "turn": [0, 0, 90], "moves": "pump", "material": "lacquer_blue", "levels": [0, 1], "when": "hand"},
-  {"shape": "tube", "path": [["r_ * 0.55", "hw + hc * 0.5 + 0.78", "r_ * 0.5"], ["(r_ + 0.2) * 0.75", "hw + hc * 0.5 + 0.78", "(r_ + 0.2) * 0.72"], ["(r_ + 0.2) * 0.75", "hw * 0.55", "(r_ + 0.2) * 0.72"]], "at": [0, 0, 0], "radius": 0.03, "bend": 0.06, "material": "plastic_white", "levels": [0, 2], "when": "hand"},
-  {"shape": "lathe", "points": [[0.105, 0], [0.145, 0.27], [0.135, 0.27], [0.1, 0.012], [0, 0.012]], "at": ["(r_ + 0.2) * 0.75", 0.1, "(r_ + 0.2) * 0.72"], "material": "lacquer_blue", "levels": [0, 2], "when": "hand"},
-  {"shape": "cyl", "size": [0.13, 0.004, 0.13], "at": ["(r_ + 0.2) * 0.75", 0.29, "(r_ + 0.2) * 0.72"], "material": "water", "levels": [0, 0], "when": "hand"},
-  {"shape": "tube", "path": [[-0.14, 0.26, 0], [-0.1, 0.4, 0], [0.1, 0.4, 0], [0.14, 0.26, 0]], "at": ["(r_ + 0.2) * 0.75", 0.1, "(r_ + 0.2) * 0.72"], "radius": 0.005, "material": "steel", "levels": [0, 0], "when": "hand"},
+  {"shape": "cyl", "size": [0.13, 0.05, 0.13], "at": ["xh_", "hw + hc * 0.2", "zh_"], "round": 0.012, "material": "conc", "levels": [0, 1], "when": "hand"},
+  {"shape": "cyl", "size": [0.045, 0.52, 0.045], "at": ["xh_", "(hw + hc * 0.2 + 0.24) + (-(0.52) / 2)", "zh_"], "material": "plastic_white", "levels": [0, 2], "when": "hand"},
+  {"shape": "cyl", "size": [0.056, 0.05, 0.056], "at": ["xh_", "(hw + hc * 0.2 + 0.5) + (-(0.05) / 2)", "zh_"], "material": "plastic_white", "levels": [0, 1], "when": "hand"},
+  {"shape": "prism", "size": [0.5], "points": [["(0.016) * 0.9239", "(0.016) * 0.3827"], ["(0.016) * 0.3827", "(0.016) * 0.9239"], ["(0.016) * -0.3827", "(0.016) * 0.9239"], ["(0.016) * -0.9239", "(0.016) * 0.3827"], ["(0.016) * -0.9239", "(0.016) * -0.3827"], ["(0.016) * -0.3827", "(0.016) * -0.9239"], ["(0.016) * 0.3827", "(0.016) * -0.9239"], ["(0.016) * 0.9239", "(0.016) * -0.3827"]], "at": ["xh_", "hw + hc * 0.2 + 0.42", "zh_"], "turn": [90, 0, 0], "moves": "pump", "material": "steel", "levels": [0, 1], "when": "hand"},
+  {"shape": "cyl", "size": [0.018, 0.32, 0.018], "at": ["xh_", "(hw + hc * 0.2 + 0.68) + (-(0.32) / 2)", "zh_"], "turn": [0, 0, 90], "moves": "pump", "material": "lacquer_blue", "levels": [0, 1], "when": "hand"},
+  {"shape": "tube", "path": [["xh_", "hw + hc * 0.2 + 0.36", "zh_"], ["(r_ + 0.18) * 0.721", "hw + hc * 0.2 + 0.36", "(r_ + 0.18) * 0.693"], ["(r_ + 0.18) * 0.721", "hw - 0.12", "(r_ + 0.18) * 0.693"]], "at": [0, 0, 0], "radius": 0.03, "bend": 0.06, "material": "plastic_white", "levels": [0, 2], "when": "hand"},
+  {"shape": "cyl", "size": [0.17, "max(0.12, hw - 1.05)", 0.17], "at": ["(r_ + 0.18) * 0.721", 0.1, "(r_ + 0.18) * 0.693"], "round": 0.012, "when": "(hw < 1.5) && (hand)", "material": "concrete_fair", "levels": [0, 1]},
+  {"shape": "box", "size": [0.9, "(hw - 1.1) * (i + 1) / 2", 0.36], "at": ["(r_ + 0.18) * 0.721 - 0.25", 0.05, "(r_ + 0.18) * 0.693 + 0.72 - 0.36 * i"], "count": 2, "joined": true, "when": "(hw >= 1.5) && (hand)", "material": "concrete_fair", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0.105, 0], [0.145, 0.27], [0.135, 0.27], [0.1, 0.012], [0, 0.012]], "at": ["(r_ + 0.18) * 0.721", "yk_", "(r_ + 0.18) * 0.693"], "material": "lacquer_blue", "levels": [0, 2], "when": "hand"},
+  {"shape": "cyl", "size": [0.13, 0.004, 0.13], "at": ["(r_ + 0.18) * 0.721", "yk_ + 0.19", "(r_ + 0.18) * 0.693"], "material": "water", "levels": [0, 0], "when": "hand"},
+  {"shape": "tube", "path": [[-0.14, 0.26, 0], [-0.1, 0.4, 0], [0.1, 0.4, 0], [0.14, 0.26, 0]], "at": ["(r_ + 0.18) * 0.721", "yk_", "(r_ + 0.18) * 0.693"], "radius": 0.005, "material": "steel", "levels": [0, 0], "when": "hand"},
   {"shape": "tube", "path": [["-w / 2 - 0.32", "h + 0.24", 0], ["-0.05", "h + 0.18", 0], ["-0.05", "hw + hc", 0]], "at": [0, 0, 0], "radius": 0.045, "bend": 0.12, "material": "plastic_white", "levels": [0, 2], "when": "gut"},
   {"shape": "tube", "path": [["-w / 2 - 0.22", 0.036, 0], ["-w / 2 - 0.22", "h + 0.02", 0], ["-w / 2 - 0.22", "h + 0.32", 0.1]], "at": [0, 0, 0], "radius": 0.035, "material": "wood", "levels": [0, 2], "when": "gut"},
   {"shape": "tube", "path": [["-w / 2 - 0.22", "h - 0.02", 0], ["-w / 2 - 0.22", "h + 0.3", -0.12]], "at": [0, 0, 0], "radius": 0.03, "material": "wood", "levels": [0, 1], "when": "gut"},
@@ -59,7 +66,7 @@
  ],
  "anchors": [
   {"id": "pump", "kind": "hand", "at": ["r_ * 0.7", "hw", "r_ + 0.4"], "face": 180, "when": "hand"},
-  {"id": "bucket", "kind": "water", "at": ["(r_ + 0.2) * 0.75", 0.3, "(r_ + 0.2) * 0.72"], "face": 0, "when": "hand"}
+  {"id": "bucket", "kind": "water", "at": ["(r_ + 0.18) * 0.721", 0.3, "(r_ + 0.18) * 0.693"], "face": 0, "when": "hand"}
  ],
  "facts": [
   {"id": "volume", "name": {"pt": "Água guardada (litros)", "en": "Water stored (litres)"}, "is": "round(3.1416 * r_ * r_ * (hw + 0.4) * 1000 / 500) * 500", "unit": "count"},

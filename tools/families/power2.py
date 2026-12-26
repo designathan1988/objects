@@ -5,18 +5,41 @@ SPAN_X = lambda q, n, l="w": f"(-({l}) / 2 + ({l}) * ({q}) / ({n}))"
 
 # ------------------------------------------------------------------ wind
 ROT = [0, "h", "zr"]
-blade_at = lambda r: [f"({r}) * sin(120 * i)", f"h + ({r}) * cos(120 * i)", "zr"]
+# a blade at shares of its length: how wide it is (of its widest), how thick (of its own width), how far its edge is turned into the wind (degrees), how much of
+# a wing it is already (0 the round root, 1 the wing). The leading edge stays nearly straight, the trailing one swells and draws in.
+BLADE = [(0.036, 0.5, 1, 13, 0), (0.08, 0.5, 1, 13, 0), (0.13, 0.7, 0.66, 12.5, 0.5), (0.18, 0.93, 0.4, 11, 0.95), (0.23, 1, 0.32, 9.5, 1), (0.31, 0.93, 0.28, 7.5, 1), (0.45, 0.735, 0.25, 5, 1), (0.7, 0.46, 0.21, 2, 1), (0.78, 0.385, 0.2, 1, 1), (0.88, 0.29, 0.19, 0.4, 1), (0.95, 0.21, 0.18, 0, 1), (1, 0.05, 0.18, 0, 1)]
 
 
-def blade(r0, r1, chord, deep, taper, m="skin", lv=ALL, flip=True, **k):
-    """A length of a blade between two radii: a box that narrows outwards (or inwards, where the root is round), eased all along."""
-    long = f"(({r1}) - ({r0}))"
-    at = blade_at(f"(({r0}) + ({r1})) / 2")
-    return box(chord, long, deep, [at[0], f"{at[1]} - {long} / 2", at[2]], m, lv, count=3, taper=taper, round=f"({deep}) * 0.48", turn=[180, 14, "-120 * i"] if flip else [0, 14, "-120 * i"], moves="rotor", **k)
+def section(share, wide, thick, twist, wing, n=10):
+    """Points round a blade at one of its stations, from the leading edge over the side of the wind: x where it runs to, z into the wind, in widest chords."""
+    out = []
+    for q in range(n):
+        c, d = math.cos(math.radians(360 * q / n)), math.sin(math.radians(360 * q / n))
+        a = (1 - c) / 2
+        full = (2.969 * math.sqrt(a) - 1.26 * a - 3.516 * a * a + 2.843 * a ** 3 - 1.015 * a ** 4) if q % n else 0
+        half = (1 - wing) * abs(d) / 2 + wing * full / 2
+        x, z = wide * (0.5 - 0.2 * wing - a), wide * thick * half * (1 if d >= 0 else -1)
+        t = math.radians(twist)
+        out.append((x * math.cos(t) - z * math.sin(t), share, x * math.sin(t) + z * math.cos(t)))
+    return out
 
 
-CHORD = lambda a: 1 - 0.85 * (a - 0.2) / 0.8  # how wide a blade is at a share of its length, over its widest
-wind = recipe("wind_turbine", "Wind turbine", M + "wind turbine of 1.5 to 3 MW: hub at 60 to 120 m, rotor of 70 to 130 m, blade with a chord of up to 8% of its length, steel tower of 4 to 4.60 m at the foot in three or four sections, 8 to 18 turns per minute; red tips and top light for air traffic", ["2 * rr", "h + rr", "max(zb, 2 * rf)"],
+def blades():
+    """The three blades as panels between their stations, each sharing its corners with the next; from afar three plain lengths."""
+    out, rings = [], [section(*b) for b in BLADE]
+    say = lambda p: [f"cx_ * {p[0]:.4f}", f"rr * {p[1]}", f"cx_ * {p[2]:.4f}"]
+    kw = dict(count=3, turn=[0, 0, "-120 * i"], moves="rotor")
+    for k, (low, high) in enumerate(zip(rings, rings[1:])):
+        for q in range(len(low)):
+            m = dict(material=["skin", "safety_red"], pick="tips ? 1 : 0") if k in (7, 9) else dict(material="skin")
+            out.append(sheet(0.012, [say(low[q]), say(low[(q + 1) % len(low)]), say(high[(q + 1) % len(low)]), say(high[q])], ROT, m.pop("material"), MID, **m, **kw))
+    for a, b, wide, taper, m in ((0.036, 0.42, 0.8, 0.9, "skin"), (0.42, 0.7, 0.74, 0.62, "skin"), (0.7, 0.78, 0.46, 0.84, "red"), (0.78, 0.88, 0.385, 0.75, "skin"), (0.88, 0.95, 0.29, 0.72, "red"), (0.95, 1, 0.2, 0.3, "skin")):
+        mid, long = (a + b) / 2, f"rr * {b - a:.4f}"
+        out.append(box(f"cx_ * {wide}", long, f"cx_ * {wide * 0.3:.3f}", [f"rr * {mid:.4f} * sin(120 * i)", f"h + rr * {mid:.4f} * cos(120 * i) - {long} / 2", "zr"], ["skin", "safety_red"] if m == "red" else m, FAR, taper=taper, **{**kw, "turn": [180, -5, "-120 * i"]}, **(dict(pick="tips ? 1 : 0") if m == "red" else {}), hide="top bottom"))
+    return out
+
+
+wind = recipe("wind_turbine", "Wind turbine", M + "wind turbine of 1.5 to 3 MW: hub at 60 to 120 m, rotor of 70 to 130 m, three blades turning clockwise seen from the wind, chord of up to 8% of their length at a fifth of it, twisted by some 13 degrees from root to tip, round root bolted to the hub; steel tower of 4 to 4.60 m at the foot in three or four sections, 8 to 18 turns per minute; red tips and top light for air traffic", ["2 * rr", "h + rr", "max(zb, 2 * rf)"],
     [H(78, 30, 130, "Altura do cubo", "Hub height"), length("w", "Diâmetro do rotor", "Rotor diameter", 80, 20, 140, "x"), choice("form", "Nacele", "Nacelle", "gear", ("gear", "Comprida, com caixa de engrenagens", "Long, with gearbox"), ("ring", "Curta, com gerador em anel", "Short, with a ring generator")), switch("tips", "Faixas vermelhas nas pás", "Red bands on the blades", True), switch("hut", "Transformador ao pé", "Transformer at the foot", True), BEACON, stuff("skin", "Torre e pás", "Tower and blades", "alu_white", "paint metal"), METAL("galvanised", "Escada e guarda-corpo", "Steps and guard rail")],
     [cyl("rf", 0.35, [0, 0, 0], "concrete_fair", ALL), cyl("r0 + 0.35", 0.2, [0, 0.35, 0], "concrete_fair", MID), cyl("r0 + 0.18", 0.08, [0, 0.55, 0], "metal", MID), bolts("r0 + 0.1", 24, [0, 0.64, 0], "y", 0.16, size=0.07),
      cyl("lerp(r0, r1, i / ng)", "(ht - 0.6) / ng", [0, "0.6 + (ht - 0.6) * i / ng", 0], "skin", MID, top="lerp(r0, r1, (i + 1) / ng)", count="ng"), cyl("r0", "ht - 0.6", [0, 0.6, 0], "skin", FAR, top="r1"), cyl("lerp(r0, r1, (i + 1) / ng) + 0.03", 0.12, [0, "0.54 + (ht - 0.6) * (i + 1) / ng", 0], "skin", MID, count="ng - 1"),
@@ -27,12 +50,11 @@ wind = recipe("wind_turbine", "Wind turbine", M + "wind turbine of 1.5 to 3 MW: 
      *[{**q, "moves": "yaw"} for q in flat_list([cyl("r1 + 0.15", 0.35, [0, "ht - 0.05", 0], "skin", ALL),
         on("form == 0", [box("nw", "nh", "nl", [0, "h - nh * 0.46", "zn - nl / 2"], "skin", ALL, round="nh * 0.2"), box("nw * 0.7", 0.12, "nl * 0.5", [0, "h + nh * 0.53", "zn - nl * 0.6"], "skin", MID, round=0.05), box("nw * 0.8", "nh * 0.34", 0.08, [0, "h - nh * 0.2", "zn - nl - 0.02"], "lacquer_graphite", MID), box("nw * 0.76", 0.05, 0.05, [0, "h - nh * 0.18 + nh * 0.065 * i", "zn - nl - 0.07"], "skin", NEAR, count=5), box(0.02, "nh * 0.1", "nl * 0.4", [f"{sg} * (nw / 2 + 0.005)", "h + nh * 0.12", "zn - nl * 0.6"], "lacquer_graphite", NEAR, count=2)]),
         on("form == 1", [rod("nh * 0.92", "nh * 0.42", [0, "h", "zn - nh * 0.21"], "z", "skin", ALL, round=0.08), rod("nh * 0.94", 0.06, [0, "h", "zn - nh * 0.21"], "z", "lacquer_graphite", MID), lathe([["nh * 0.9", 0], ["nh * 0.84", "nl * 0.12"], ["nh * 0.6", "nl * 0.42"], ["nh * 0.3", "nl * 0.6"], [0, "nl * 0.66"]], [0, "h", "zn - nh * 0.42"], "skin", ALL, turn=[-90, 0, 0]), box("nh * 0.36", "nh * 0.84", "nh * 0.7", [0, "ht + 0.2", 0], "skin", ALL, round=0.1)]),
-        lamp_red(["nw * 0.2", "h + nh * (form == 0 ? 0.52 : 0.46)", "zn - nl * (form == 0 ? 0.85 : 0.3)"]), box(0.05, "nh * 0.4 + 0.5", 0.05, ["-nw * 0.2", "h + nh * (form == 0 ? 0.52 : 0.42)", "zn - nl * (form == 0 ? 0.85 : 0.3)"], "steel", MID), box(0.7, 0.04, 0.04, ["-nw * 0.2", "h + nh * (form == 0 ? 0.92 : 0.82) + 0.44", "zn - nl * (form == 0 ? 0.85 : 0.3)"], "steel", NEAR), ball(0.09, [f"-nw * 0.2 + {sg} * 0.32", "h + nh * (form == 0 ? 0.92 : 0.82) + 0.54", "zn - nl * (form == 0 ? 0.85 : 0.3)"], "lacquer_graphite", NEAR, count=2)])],
+        lamp_red(["nw * 0.2", "h + nh * (form == 0 ? 0.52 : 0.46)", "zn - nl * (form == 0 ? 0.85 : 0.3)"]), box(0.05, "nh * 0.4 + 0.5", 0.05, ["-nw * 0.2", "h + nh * (form == 0 ? 0.52 : 0.42)", "zn - nl * (form == 0 ? 0.85 : 0.3)"], "steel", MID), box(0.7, 0.04, 0.04, ["-nw * 0.2", "h + nh * (form == 0 ? 0.92 : 0.82) + 0.44", "zn - nl * (form == 0 ? 0.85 : 0.3)"], "steel", NEAR), drum(0.09, 0.1, [f"-nw * 0.2 + {sg} * 0.32", "h + nh * (form == 0 ? 0.92 : 0.82) + 0.48", "zn - nl * (form == 0 ? 0.85 : 0.3)"], "lacquer_graphite", NEAR, count=2)])],
      # hub and blades
-     lathe([["rh", "-rh * 0.9"], ["rh * 1.02", 0], ["rh * 0.93", "rh * 0.5"], ["rh * 0.66", "rh * 0.95"], ["rh * 0.3", "rh * 1.2"], [0, "rh * 1.28"]], ROT, "skin", ALL, turn=[90, 0, 0], moves="rotor"), cyl("cr * 0.52", "rr * 0.05", [blade_at("rh * 0.9 + rr * 0.02")[0], f"{blade_at('rh * 0.9 + rr * 0.02')[1]} - rr * 0.025", "zr"], "skin", MID, count=3, turn=[0, 0, "-120 * i"], moves="rotor"),
-     blade("rh * 0.9 + rr * 0.03", "rr * 0.21 + cr * 0.4", "cx_", "cr * 0.7", 0.62, flip=False), blade("rr * 0.21 - cr * 0.4", "rr", "cx_", "cr * 0.7", 0.15),
-     *[blade(f"rr * {a}", f"rr * {b}", f"cx_ * {CHORD(a):.4f} + 0.03", f"cr * 0.7 * {CHORD(a):.4f} + 0.03", CHORD(b) / CHORD(a), "safety_red", when="tips") for a, b in ((0.7, 0.78), (0.88, 0.95))]],
-    dict(rr="min(w / 2, h - 8)", r0="clamp(h * 0.027, 1.1, 2.8)", r1="r0 * 0.58", rf="r0 + 2.2", ng="clamp(round(h / 24), 2, 5)", nh="clamp(rr * 0.095, 1.5, 4.6)", nw="nh * 0.95", nl="nh * 2.7", ht="h - nh * 0.5", zn="r1 + 0.7 + nh * 0.3", rh="nh * 0.46", zr="zn + rh * 0.92", cr="rr * 0.042", cx_="rr * 0.088", zb="2 * max(nl - zn, zr + rh * 1.3)"), fixed="z", loose=True, over=1,
+     lathe([["rh", "-rh * 0.9"], ["rh * 1.02", 0], ["rh * 0.93", "rh * 0.5"], ["rh * 0.66", "rh * 0.95"], ["rh * 0.3", "rh * 1.2"], [0, "rh * 1.28"]], ROT, "skin", ALL, turn=[90, 0, 0], moves="rotor"),
+     blades(), lathe([["cx_ * 0.25", "rh * 0.8"], ["cx_ * 0.29", "rh * 0.8"], ["cx_ * 0.29", "rh * 1.02 + 0.12"], ["cx_ * 0.25", "rh * 1.02 + 0.12"]], ROT, "skin", MID, count=3, turn=[0, 0, "-120 * i"], moves="rotor")],
+    dict(rr="min(w / 2, h - 8)", r0="clamp(h * 0.027, 1.1, 2.8)", r1="r0 * 0.58", rf="r0 + 2.2", ng="clamp(round(h / 24), 2, 5)", nh="clamp(rr * 0.095, 1.5, 4.6)", nw="nh * 0.95", nl="nh * 2.7", ht="h - nh * 0.5", zn="r1 + 0.7 + nh * 0.3", rh="nh * 0.46", zr="zn + rh * 0.92", cx_="rr * 0.088", zb="2 * max(nl - zn, zr + rh * 1.3)"), fixed="z", loose=True, over=1,
     moving=[dict(id="yaw", name=two("Nacele", "Nacelle"), say=dict(pt=["Virar para o vento", "Voltar"], en=["Turn to the wind", "Back"]), kind="hinge", axis=[0, 1, 0], each=1, at=[0, 0, 0], open=60, seconds=12), dict(id="rotor", name=two("Rotor", "Rotor"), kind="hinge", loop=True, axis=[0, 0, -1], each=1, at=ROT, open=360, seconds="clamp(rr * 0.13, 2.5, 8)", on="yaw"), dict(id="door", name=two("Porta", "Door"), kind="hinge", axis=[0, 1, 0], each=1, at=[-0.45, 0, "r0 + 0.12"], open=-100, seconds=1.4)],
     lights=[red_light(["nw * 0.2", "h + nh", "zn - nl * 0.6"], moves="yaw")], anchors=[anchor("enter", "walk", [0, 0.36, "r0 + 3.4"], 180)], facts=[fact("power", "Potência (MW)", "Power (MW)", "round(rr * rr * 0.00125 * 10) / 10"), fact("tip", "Altura da ponta da pá", "Blade tip height", "h + rr", "m"), fact("clear", "Ponta da pá ao chão", "Blade tip to the ground", "h - rr", "m")])
 
@@ -46,7 +68,7 @@ def on_table(w, h, d, x, up, s, m, lv, **k):
 
 ON_POST = "(-w / 2 + 0.7 + (w - 1.4) * %s / (np - 1))"
 TABLE = dict(moves="sun")
-table = recipe("solar_table", "Solar table", M + "module of 1.13 x 2.28 m and 550 W, two upright rows per table, fixed tilt of 10 to 25 degrees or single-axis tracker with 45 to 60 degrees to each side, steel piles every 3 to 6 m, low edge 50 cm or more above the ground", ["w", "h", "d"],
+table = recipe("solar_table", "Solar table", M + "module of 1.13 x 2.28 m and 550 W, two upright rows per table, fixed tilt of 10 to 25 degrees or single-axis tracker with 45 to 60 degrees to each side, steel H piles every 3 to 6 m, one slewing drive in the middle, the cables of each string gathered along the torque tube to the inverter, low edge 50 cm or more above the ground", ["w", "h", "d"],
     [W(9.1, 2.2, 30, "Comprimento", "Length"), D(4.4, 2, 6.4, "Largura no chão", "Width on the ground"), H(2.5, 1.7, 4.5, "Altura no ponto mais alto", "Height at the highest point"), choice("form", "Tipo", "Type", "track", ("track", "Seguidor do sol", "Sun tracker"), ("fixed", "Fixa, com duas fileiras de estacas", "Fixed, on two rows of piles")), angle("tilt", "Inclinação", "Tilt", 22, 5, 40), switch("box_on", "Inversor na ponta", "Inverter at the end", True), stuff("cell", "Células", "Cells", "solar_black", "solar"), METAL("galvanised", "Estrutura", "Frame")],
     [# modules: frame, glass, silver lines
      on_table("mw - 0.02", 0.035, "ml - 0.02", "-w / 2 + mw * (i % nc + 0.5)", -0.0325, "-sr / 2 + ml * (floor(i / nc) + 0.5)", "alu_natural", MID, count="nc * nm", **TABLE), on_table("mw - 0.05", 0.02, "ml - 0.05", "-w / 2 + mw * (i % nc + 0.5)", -0.0075, "-sr / 2 + ml * (floor(i / nc) + 0.5)", "cell", MID, count="nc * nm", hide="bottom", **TABLE), on_table("w - 0.02", 0.035, "sr - 0.02", 0, -0.0175, 0, "cell", FAR, **TABLE), on_table("w - 0.04", 0.012, 0.03, 0, -0.004, 0, "alu_natural", FAR, **TABLE),
@@ -54,8 +76,10 @@ table = recipe("solar_table", "Solar table", M + "module of 1.13 x 2.28 m and 55
      # junction boxes and cables behind, purlins, rafters
      on_table(0.12, 0.024, 0.08, "-w / 2 + mw * (i % nc + 0.5)", -0.05, "-sr / 2 + ml * (floor(i / nc) + 0.5)", "plastic_black", NEAR, count="nc * nm", **TABLE), on_table("w - 0.3", 0.012, 0.012, 0, -0.056, "-sr / 2 + ml * (i + 0.5) + 0.03", "rubber", NEAR, count="nm", **TABLE), on_table("w - 0.02", 0.05, 0.05, 0, -0.061, "-sr / 2 + ml * (floor(i / 2) + 0.5) + (i % 2 == 0 ? -1 : 1) * ml * 0.27", "metal", MID, count="nm * 2", **TABLE), on_table(0.05, 0.1, "sr * 0.86", ON_POST % "i", -0.137, 0, "metal", MID, count="np", grain="z", **TABLE),
      # tracker: a torque tube on one row of piles, its bearings, the drive in the middle
-     on("form == 0", [box("w - 0.1", 0.14, 0.14, [0, "yp - 0.07", 0], "metal", ALL, grain="x", moves="sun"), box(0.12, "yp - 0.1", 0.2, [ON_POST % "i", 0, 0], "metal", ALL, count="np", hide="top", when="abs(i - (np - 1) / 2) > 0.4"), box(0.05, 0.3, 0.32, [ON_POST % "i", "yp - 0.17", 0], "steel", MID, count="np", round=0.01, when="abs(i - (np - 1) / 2) > 0.4"),
-        box(0.34, "yp - 0.16", 0.3, [0, 0, 0], "metal", ALL, hide="top"), rod(0.2, 0.24, [0, "yp", 0], "x", "lacquer_graphite", ALL, round=0.02), box(0.26, 0.16, 0.42, [0, "yp - 0.32", 0.2], "lacquer_graphite", MID, round=0.02), rod(0.07, 0.34, [0, "yp - 0.24", 0.54], "z", "lacquer_blue", MID), box(0.3, 0.36, 0.14, [0, "max(0.06, yp - 0.86)", 0.23], "alu_white", MID, round=0.01), tube(0.012, [[0.1, "yp - 0.5", 0.22], [0.1, "yp - 0.4", 0.32], [0.06, "yp - 0.3", 0.42]], [0, 0, 0], "rubber", NEAR)]),
+     on("form == 0", [box("w - 0.1", 0.14, 0.14, [0, "yp - 0.07", 0], "metal", ALL, grain="x", moves="sun"), box(0.012, "yp - 0.12", 0.18, [ON_POST % "i", 0, 0], "metal", MID, count="np", hide="top", when="abs(i - (np - 1) / 2) > 0.4"), box(0.13, "yp - 0.1", 0.014, [ON_POST % "floor(i / 2)", 0, f"{sx} * 0.093"], "metal", ALL, count="2 * np", hide="top", when="abs(floor(i / 2) - (np - 1) / 2) > 0.4"), box(0.05, 0.3, 0.32, [ON_POST % "i", "yp - 0.17", 0], "steel", MID, count="np", round=0.01, when="abs(i - (np - 1) / 2) > 0.4"),
+        box(0.34, "yp - 0.16", 0.3, [0, 0, 0], "metal", ALL, hide="top"), rod(0.2, 0.24, [0, "yp", 0], "x", "lacquer_graphite", ALL, round=0.02), box(0.26, 0.16, 0.42, [0, "yp - 0.32", 0.2], "lacquer_graphite", MID, round=0.02), rod(0.07, 0.34, [0, "yp - 0.24", 0.54], "z", "lacquer_blue", MID), box(0.3, 0.36, 0.14, [0, "max(0.06, yp - 0.86)", 0.23], "alu_white", MID, round=0.01), tube(0.012, [[0.1, "yp - 0.5", 0.22], [0.1, "yp - 0.4", 0.32], [0.06, "yp - 0.3", 0.42]], [0, 0, 0], "rubber", NEAR),
+        # the strings: from each row of modules down a rafter to the tube, along the tube in ties, and a loose loop to the inverter
+        *[on_table(0.02, 0.02, "ml * 0.5 * nm / 2 + 0.02", "w / 2 - 0.62", -0.075, f"{s} * (ml * 0.25 * nm / 2)", "rubber", NEAR, when="nm > 1", **TABLE) for s in (-1, 1)], box("w / 2 - 0.4", 0.03, 0.05, ["w / 4 - 0.02 - 0.1", "yp - 0.1", -0.045], "rubber", NEAR, moves="sun"), box(0.012, 0.18, 0.17, ["0.6 + (w / 2 - 1.4) * i / 4", "yp - 0.105", -0.005], "plastic_black", NEAR, count=5, moves="sun"), *[tube(0.011, [[f"w / 2 - {0.72 - 0.05 * k}", "yp - 0.085", -0.05], [f"w / 2 - {0.72 - 0.05 * k}", "yp - 0.3", -0.02], [f"w / 2 - {0.74 - 0.06 * k}", "yv + 0.86", 0.16], [f"w / 2 - {0.76 - 0.07 * k}", "yv + 0.71", 0.24]], [0, 0, 0], m, NEAR, section="square", when="box_on && yp > yv + 1") for k, m in enumerate(("rubber", "rubber", "safety_red"))]]),
      # fixed: a low and a high row of piles, struts between them
      on("form == 1", [box(0.1, "max(0.1, ym - sr * 0.33 * sin(tl) - 0.19 / cos(tl))", 0.14, [ON_POST % "i", 0, "sr * 0.33 * cos(tl)"], "metal", ALL, count="np", hide="top"), box(0.1, "ym + sr * 0.3 * sin(tl) - 0.19 / cos(tl)", 0.14, [ON_POST % "i", 0, "-sr * 0.3 * cos(tl)"], "metal", ALL, count="np", hide="top"), bar(0.024, [[ON_POST % "i" + " + 0.075", 0.35, "-sr * 0.3 * cos(tl)"], [ON_POST % "i" + " + 0.075", "ym - 0.2 / cos(tl) + sr * 0.02 * sin(tl)", "-sr * 0.02 * cos(tl)"]], [0, 0, 0], "metal", MID, count="np"), strut(dict(x1=ON_POST % "i", y1=0.3, z1="-sr * 0.3 * cos(tl) - 0.08", x2=ON_POST % "(i + 1)", y2="ym", z2="z1"), "np - 1", 0.04, "metal", MID)]),
      cyl(0.2, 0.06, [ON_POST % "(i % np)", 0, "form == 0 ? 0 : (i < np ? sr * 0.33 : -sr * 0.3) * cos(tl)"], "concrete_fair", MID, count="form == 0 ? np : 2 * np"),

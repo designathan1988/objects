@@ -98,7 +98,7 @@ RAM = lambda s, z: [f"lerp(xh - 0.6, {edge('tall * 0.36')} - 0.02, {s})", f"lerp
 HOOP = f"{edge('2.6 + 0.9 * i')} + 0.17"
 tower = still(
     slab(2 * FACE, [[-0.78, 0], [0.78, 0], [0.5, "tall"], [-0.5, "tall"]], "dk", 0, "metal", ALL, round=0.012),
-    [slab(0.012, flames(a, b), "dk", g * (FACE + 0.007 + 0.006 * q), m, ALL if q < 2 else MID) for q, (m, a, b) in enumerate(FLAMES) for g in (1, -1)],
+    [slab(0.012, flames(a, b), "dk", g * (FACE + 0.007 + 0.006 * q), m, ALL if q == 0 else MID) for q, (m, a, b) in enumerate(FLAMES) for g in (1, -1)],
     [prism(0.012, flames_side(a, b), [g * (0.787 + 0.006 * q), "dk", 0], m, MID, turn=[0, 90 * g, f"{g} * slope"]) for q, (m, a, b) in enumerate(FLAMES) for g in (1, -1)],
     # foot plate with gussets and bolts, site joint half way up
     box(2.3, 0.05, 1.22, [0, "dk", 0], "graphite", MID, round=0.006), [prism(0.03, [[0, 0], [0.34, 0], [0, 0.5]], [g * 0.8, "dk + 0.05", "(i - 1) * 0.45"], "metal", NEAR, count=3, turn=[0, 0 if g > 0 else 180, 0]) for g in (1, -1)],
@@ -149,14 +149,14 @@ arms = arm(
     slab(0.54, hexagon(0), "hx", ZA, "arm", ALL, round=0.016), slab(0.05, hexagon(-0.03), "hx", FRONT - 0.025, "enamel_cream", MID), slab(0.012, star(0.5, 0.5, 4), "hx", LAST - 0.004, "bulbs_red", MID, fit=True, when="lit"), slab(0.012, star(0.3, 0.55, 4), "hx", LAST + 0.004, "bulbs_warm", NEAR, fit=True, when="lit"),
     [bulbs(l, [x, f"hx + {round(y - l / 2, 3)}", LAST], "bulbs_blue", MID, turn=[0, 0, t]) for x, y, l, t in ((0, 0.52, 0.6, 90), (0, -0.52, 0.6, 90), (0.6, 0, 0.6, 0), (-0.6, 0, 0.6, 0))],
     # short struts to the sign, and the rods that hold its ends
-    box(0.12, 0.66, 0.16, ["(k - 1) * 0.42", "hx + 0.5", ZA], "arm", MID, count=3), [rod(0.026, [[g * 0.45, "hx - 1.4", ZA], [round(g * (1.8 * C - 1.1 * SN), 3), f"up - {round(1.8 * SN + 1.1 * C, 3)}", ZA]], [0, 0, 0], "steel_brushed", MID) for g in (1, -1)],
+    box(0.12, 0.66, 0.16, ["(k - 1) * 0.42", "hx + 0.5", ZA], "arm", MID, count=3), [rod(0.026, [[g * 0.45, "hx - 1.4", ZA], [round(g * (1.45 * C - 1.1 * SN), 3), f"up - {round(1.45 * SN + 1.1 * C, 3)}", ZA]], [0, 0, 0], "steel_brushed", MID) for g in (1, -1)],
     # the braces of the gondola
     [tube(0.042, [[g * 0.45, "3 - drop", ZA + z], [round(g * (2.7 * C - 1.77 * SN), 3), f"yb - yc + {round(2.7 * SN + 1.77 * C, 3)}", ZA + z * 2.5]], [0, 0, 0], "pa", MID) for g in (1, -1) for z in (-0.2, 0.2)], [box(0.2, 0.14, 0.5, [g * 0.46, "2.95 - drop", ZA - 0.03], "arm", NEAR, round=0.01) for g in (1, -1)],
     # lamps on the arm
     [[rod(0.018, [[g * 0.47, "0 - drop * 0.3", ZA], [g * 0.72, "0.1 - drop * 0.3", ZA]], [0, 0, 0], "graphite", NEAR), box(0.2, 0.12, 0.3, [g * 0.78, "0.06 - drop * 0.3", ZA], "graphite", NEAR, round=0.012), box(0.17, 0.01, 0.26, [g * 0.78, "0.052 - drop * 0.3", ZA], "lamp_cool", NEAR)] for g in (1, -1)])
 
 # ------------------------------------------------------------------ the sign, which is the counterweight
-LS, HS = 2.32, 1.22
+LS, HS = 1.86, 1.22
 bent_ = lambda u, v: (round(u * C + v * SN, 4), round(v * C - u * SN, 4))  # the right half of the sign: u outwards along it, v up from its top edge
 
 
@@ -166,28 +166,24 @@ def board(grow):
     return [[x, y] for x, y in [(0, round((-HS - grow) / C, 4)), *right, (0, round(grow / C, 4)), *[(-x, y) for x, y in reversed(right)]]]
 
 
-STROKES = {  # how wide a letter is, and of each stroke: its middle, its bulbs, its lean. Letters are 0.6 high
-    "K": (0.36, [(0, 0.3, 5, 0), (0.21, 0.42, 3, -45), (0.21, 0.18, 3, 45)]), "A": (0.44, [(0.09, 0.3, 5, -17), (0.35, 0.3, 5, 17), (0.22, 0.2, 1, 90)]), "M": (0.56, [(0, 0.3, 5, 0), (0.56, 0.3, 5, 0), (0.18, 0.41, 3, 35), (0.38, 0.41, 3, -35)]),
-    "I": (0, [(0, 0.3, 5, 0)]), "Z": (0.36, [(0.18, 0.54, 3, 90), (0.18, 0.06, 3, 90), (0.18, 0.3, 3, -34)]), "E": (0.36, [(0, 0.3, 5, 0), (0.24, 0.54, 3, 90), (0.24, 0.3, 3, 90), (0.24, 0.06, 3, 90)])}
+STROKES = {"K": (0.6, [[[0, 0], [0, 1]], [[0.58, 1], [0, 0.4]], [[0.2, 0.61], [0.6, 0]]]), "A": (0.68, [[[0, 0], [0.34, 1], [0.68, 0]], [[0.12, 0.34], [0.56, 0.34]]]), "M": (0.78, [[[0, 0], [0, 1], [0.39, 0.36], [0.78, 1], [0.78, 0]]]), "I": (0, [[[0, 0], [0, 1]]]), "Z": (0.58, [[[0, 1], [0.58, 1], [0, 0], [0.58, 0]]]), "E": (0.5, [[[0.5, 1], [0, 1], [0, 0], [0.5, 0]], [[0, 0.5], [0.42, 0.5]]])}  # one high
 
 
-def letters(text, s):
-    """Letters of bulbs on dark strokes, along one half of the sign: s is -1 for the left half."""
-    out, gap = [], 0.24
+def letters(text, s, cap=0.48, gap=0.32):
+    """Letters of blue tubes along one half of the sign: s is -1 for the left half."""
     long = sum(STROKES[c][0] for c in text) + gap * (len(text) - 1)
-    x = 0.14 if s > 0 else -0.14 - long
+    out, x = [], 0.64 if s > 0 else -0.64 - long
     for c in text:
-        for a, b, many, lean in STROKES[c][1]:
-            u, v, long, over_ = x + a, -HS / 2 - 0.3 + b, many * 0.12, 0.001 * (len(out) % 5)
-            px, py, turn = round(u * C + s * v * SN, 4), v * C - s * u * SN, round(lean - s * BEND, 3)
-            out += [box(0.19, long + 0.07, 0.012, [px, f"up + {round(py - long / 2 - 0.04, 4)}", LAST - 0.006 + over_], "enamel_night", ALL, turn=[0, 0, turn], hide="back"), bulbs(long, [px, f"up + {round(py - long / 2, 4)}", LAST + 0.006 + over_], "bulbs_blue", MID, turn=[0, 0, turn])]
+        for line in STROKES[c][1]:
+            at = [((x + a) * cap, -HS / 2 + (b - 0.5) * cap) for a, b in line]
+            out.append(rod(0.042, [[round(u * C + s * v * SN, 4), f"up + {round(v * C - s * u * SN, 4)}", LAST + 0.03] for u, v in at], [0, 0, 0], "neon_blue", ALL))
         x += STROKES[c][0] + gap
     return out
 
 
 rim = lambda u, v, many, lean: [bulbs(many * 0.12, [g * bent_(u, v)[0], f"up + {round(bent_(u, v)[1] - many * 0.06, 4)}", LAST], "bulbs_warm", MID, turn=[0, 0, round(g * (lean - BEND), 3)]) for g in (1, -1)]
-sign = arm(slab(0.44, board(0), "up", ZA, "arm", ALL, round=0.016), slab(0.09, board(-0.03), "up", FRONT - 0.045, "enamel_cream", ALL), slab(0.03, board(0.03), "up", ZA + 0.2, "pa", NEAR), rim(LS / 2 + 0.1, -0.09, 17, 90), rim(LS / 2 + 0.17, -HS + 0.085, 17, 90), rim(LS + 0.2, -HS / 2, 3, 0), letters("KAMI", -1), letters("KAZE", 1),
-           box(0.05, 0.05, 0.05, ["(k - 1) * 1.1", f"up - 0.75 - abs(k - 1) * {round(1.1 * SN / C, 3)}", ZA - 0.23], "steel", NEAR, count=3), [prism(0.03, [[-0.06, 0], [0.06, 0], [0.06, 0.8], [-0.06, 0.8]], [x, f"up - {round(1.0 + abs(x) * SN / C, 3)}", ZA - 0.23], "arm", NEAR) for x in (-1.2, -0.4, 0.4, 1.2)])
+sign = arm(slab(0.44, board(0), "up", ZA, "arm", ALL, round=0.016), slab(0.09, board(-0.03), "up", FRONT - 0.045, "enamel_cream", ALL), slab(0.03, board(0.03), "up", ZA + 0.2, "pa", NEAR), rim(LS / 2 + 0.1, -0.09, 13, 90), rim(LS / 2 + 0.17, -HS + 0.085, 13, 90), rim(LS + 0.2, -HS / 2, 3, 0), letters("KAMI", -1), letters("KAZE", 1),
+           box(0.05, 0.05, 0.05, ["(k - 1) * 0.85", f"up - 0.75 - abs(k - 1) * {round(0.85 * SN / C, 3)}", ZA - 0.23], "steel", NEAR, count=3), [prism(0.03, [[-0.06, 0], [0.06, 0], [0.06, 0.8], [-0.06, 0.8]], [x, f"up - {round(1.0 + abs(x) * SN / C, 3)}", ZA - 0.23], "arm", NEAR) for x in (-0.95, -0.3, 0.3, 0.95)])
 
 # ------------------------------------------------------------------ gondolas
 SHOULDER = [(WIDE, 1.3), (0.5, ROOF)]  # the cage bends in here (z, v)
@@ -339,7 +335,7 @@ kamikaze = recipe("kamikaze", "Kamikaze (two pendulums)", M + "kamikaze with two
     dict(dk="0.8", wd="w - 1.92", dd="d - 1.3", ul=f"{U0} + {PITCH} * rows + 0.3", ua="ul + 0.52", rg="(h - 0.4) / 1.72", rs=f"max(rg, sqrt(pow(ul * {C}, 2) + pow(rg - ul * {SN}, 2)))", yc="rs + 0.36", yb="yc - rg", up="h - yc", hx=f"up - {round(HS / C + 0.36 + 0.62, 3)}", drop="rg - 1.95", tall="yc - 0.3 - dk", ts="0.28 / tall", slope="atan2(0.28, tall)", xh="ua + 0.1", xb="min(xh, wd / 2 - 2)",
          nf="max(2, round((wd * 0.52 - 1.5) / 2.1))", nc="max(1, round((wd * 0.31 - 0.75) / 2.1))", nx="round(wd / 2.1)", nz="round(dd / 2.1)"),
     over=0.16, loose=True, clear=dict(left="max(0, rs - w / 2)", right="max(0, rs - w / 2)", front=2), moving=moving,
-    lights=[dict(moves=ARM, at=[0, "yc - drop * 0.5", f"(i == 0 ? 1 : -1) * {ZA + 1.5} + {SHIFT}"], count=2, lumens=1100, kelvin=2800, when="lit"), dict(moves=ARM, at=[0, "h - 0.6", f"(i == 0 ? 1 : -1) * {ZA + 1.4} + {SHIFT}"], count=2, lumens=500, kelvin=3200, when="lit"),
+    lights=[dict(moves=ARM, at=[0, "yc - drop * 0.5", f"(i == 0 ? 1 : -1) * {ZA + 1.5} + {SHIFT}"], count=2, lumens=1100, kelvin=2800, when="lit"), dict(moves=ARM, at=[0, "h - 0.6", f"(i == 0 ? 1 : -1) * {ZA + 1.4} + {SHIFT}"], count=2, lumens=160, kelvin=3200, when="lit"),
             dict(at=["(i % 2 == 0 ? -1 : 1) * (wd / 2 - 0.5)", "dk + 4.4", f"(i < 2 ? -1 : 1) * (dd / 2 - 0.6) + {SHIFT}"], count=4, lumens=5200, kelvin=4300, when="lit"), dict(at=["(i == 0 ? -1 : 1) * wd * 0.25", 1.3, f"dd / 2 + 1.0 + {SHIFT}"], count=2, lumens=900, kelvin=2700, when="lit")],
     anchors=[anchor("ride", "sit", [f"{FACING} * {own_u} * {C}", f"yb + 0.62 + {SN} * {own_u}", f"(i < n / 2 ? 1 : -1) * {ZA} + (i % 2 == 0 ? -0.27 : 0.27) + {SHIFT}"], f"{FACING} * -90", count="8 * rows"), anchor("way_in", "stand", [WAY_IN, "dk", f"dd / 2 - 0.6 + {SHIFT}"], 180), anchor("operator", "hand", ["wd / 2 - 1.5", "dk + 1.0", f"dd / 2 - 1.0 + {SHIFT}"], 270)],
     facts=[fact("seats", "Lugares", "Seats", "8 * rows"), fact("top", "Altura com a gôndola no alto", "Height with a gondola at the top", "yc + rs", "m"), fact("across", "Largura do giro", "Width of the swing", "2 * rs", "m")])

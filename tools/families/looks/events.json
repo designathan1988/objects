@@ -20,16 +20,6 @@
    }
   }
  },
- "ferris_wheel": {
-  "shot": {
-   "azimuth": 28,
-   "raise": 6,
-   "open": {
-    "wheel": 0.03,
-    "cabins": 0.03
-   }
-  }
- },
  "bumper_car_rink": {
   "shot": {
    "azimuth": 28,

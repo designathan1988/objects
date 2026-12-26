@@ -195,19 +195,24 @@ deck = [
 # ------------------------------------------------------------------ the pay box in the corner beside it
 BR = 0.78
 PX = PZ = "(rs + 1.25) * 0.7071"
-K8 = lambda parts, r, half=False: ring(8, f"(k + {0.5 if half else 0}) * 45", r, 0, parts, mid=(PX, PZ))
-stands = lambda *parts: [{**p, "at": [PX, p["at"][1], PZ]} for p in parts]
-prism8 = lambda r, y, tall, m, lv=MID: prism(tall, [[R4(r * C8 * co(22.5 + q * 45)), R4(r * C8 * si(22.5 + q * 45))] for q in range(8)], [0, R4(y + tall / 2), 0], m, lv, turn=[-90, 0, 0])
-paybox = [
-    stands(prism8(BR + 0.12, 0, 0.12, "graphite"), prism8(BR, 0.12, 0.95, "pc", ALL), prism8(BR + 0.06, 1.05, 0.05, "oak_natural"), prism8(BR - 0.05, 1.1, 0.95, "glass_smoke", MID), prism8(BR + 0.03, 2.05, 0.32, "pa", ALL), lathe([[BR + 0.24, 2.33], [0.42, 2.72], [0.0, 3.05]], [0, 0, 0], "canvas_b", ALL), lathe([[0.05, 3.0], [0.1, 3.08], [0.05, 3.16], [0, 3.17]], [0, 0, 0], "fair_gold", NEAR),
-           lathe([[BR + 0.27, 2.335], [0.43, 2.745], [0.05, 3.045]], [0, 0, 0], "canvas_a", MID, count=8, sweep=22.5, turn=[0, "i * 45", 0])),
-    K8([box(0.09, 0.95, 0.09, [0, 1.1, -0.05], "pa", MID, hide="top bottom")], R4(BR * C8), True), K8([prism(0.03, scaled(oval(14), 0.18, 0.26, 0, 0.58), [0, 0, 0], ["cloth_blue", "cloth_green"], NEAR, pick="k"), bulbs([[-0.33, 2.34, 0.05], [0.33, 2.34, 0.05]], "right")], BR),
-    ring(1, "45", BR, 0, [box(0.62, 0.03, 0.22, [0, 1.12, 0.12], "oak_natural", NEAR, round=0.006)] + plate("TICKETS", 0.16, [0, 2.12, 0.045], "opal_lit", deep=0.02), mid=(PX, PZ))]
+
+
+def kiosk(px, pz, face, sign, wall="pc", trim="pa", roofs=("canvas_b", "canvas_a"), base=0):
+    """An octagonal box with a window on every side and a striped roof; its counter and its sign look to the angle `face`."""
+    sides = lambda parts, r, half=False: ring(8, f"(k + {0.5 if half else 0}) * 45", r, base, parts, mid=(px, pz))
+    stands = lambda *parts: [{**p, "at": [px, p["at"][1] if base == 0 else f"{base} + {p['at'][1]}", pz]} for p in parts]
+    block = lambda r, y, tall, m, lv=MID: prism(tall, [[R4(r * C8 * co(22.5 + q * 45)), R4(r * C8 * si(22.5 + q * 45))] for q in range(8)], [0, R4(y + tall / 2), 0], m, lv, turn=[-90, 0, 0])
+    return [
+        stands(block(BR + 0.12, 0, 0.12, "graphite"), block(BR, 0.12, 0.95, wall, ALL), block(BR + 0.06, 1.05, 0.05, "oak_natural"), block(BR - 0.05, 1.1, 0.95, "glass_smoke"), block(BR + 0.03, 2.05, 0.32, trim, ALL), lathe([[BR + 0.24, 2.33], [0.42, 2.72], [0.0, 3.05]], [0, 0, 0], roofs[0], ALL), lathe([[0.05, 3.0], [0.1, 3.08], [0.05, 3.16], [0, 3.17]], [0, 0, 0], "fair_gold", NEAR),
+               lathe([[BR + 0.27, 2.335], [0.43, 2.745], [0.05, 3.045]], [0, 0, 0], roofs[1], MID, count=8, sweep=22.5, turn=[0, "i * 45", 0])),
+        sides([box(0.09, 0.95, 0.09, [0, 1.1, -0.05], trim, MID, hide="top bottom")], R4(BR * C8), True), sides([prism(0.03, scaled(oval(14), 0.18, 0.26, 0, 0.58), [0, 0, 0], ["cloth_blue", "cloth_green"], NEAR, pick="k"), bulbs([[-0.33, 2.34, 0.05], [0.33, 2.34, 0.05]], "right")], BR),
+        ring(1, face, BR, base, [box(0.62, 0.03, 0.22, [0, 1.12, 0.12], "oak_natural", NEAR, round=0.006)] + plate(sign, 0.16, [0, 2.12, 0.045], "opal_lit", deep=0.02), mid=(px, pz))]
+
 
 FULL = R4(32 * math.sin(math.pi / 16))  # the way round a circle of sixteen sides, its radius 1
 carousel = recipe("carousel", "Carousel", "Market sizes: travelling gallopers of 12 to 16 m in diameter and 7 to 9 m high, 9 to 12 sections of three horses abreast and two chariots, horse of 1.7 m that rises and falls 30 to 40 cm on a crank, deck at 55 cm in two steps, one turn in 10 to 13 s", ["w", "h", "w"],
     [length("w", "Diâmetro com o degrau", "Diameter with the step", 13.7, 12, 15, "r"), length("h", "Altura", "Height", 7.8, 7.2, 9, "y"), length("rc_", "Meia altura do galope", "Half the height of the gallop", 0.17, 0.1, 0.2), PAINT("pa", "Testeira e carruagens", "Rounding boards and chariots", "enamel_red"), PAINT("pb", "Fundo do letreiro", "Ground of the lettering", "paint_ivory"), PAINT("pd", "Coroa", "Crest", "crest_sage"), PAINT("pc", "Painéis do centro", "Middle panels", "scroll_ivory"), PAINT("steps", "Degraus", "Steps", "checks_red"), TARP("canvas_a", "Lona", "Canvas", "canvas_red"), TARP("canvas_b", "Listras da lona", "Stripes of the canvas", "canvas_yellow"), switch("lit", "Lâmpadas", "Bulbs", True), switch("booth", "Bilheteria", "Pay box", True)],
-    [deck, animals, seated(chariot()), boards, over_head, middle, on("booth", paybox)],
+    [deck, animals, seated(chariot()), boards, over_head, middle, on("booth", kiosk(PX, PZ, "45", "TICKETS"))],
     dict(rd="round((w / 2 - 0.5) * 23.271) / 23.271", rs="rd + 9 / 23.271", dk="0.555", rb="rd + 0.36", yb="3.72 + (h - 7.8) * 0.3", yt="h - 1.75", yk="yb + 0.36", hb="dk + 1.03", r0="rd - 0.66", ns="clamp(floor((r0 - 1.84) * 3.2), 9, 12)", nh="3 * ns - 4", sb_="1 + floor(ns / 2)", rc="clamp(r0 - 1.84 - 1.35, 1.6, 2.6)", cw="rc * 0.8284", wt=f"yb + 0.05 - dk - {T1}", fw="2 * rb * tan(90 / ns)"),
     over=0.12, loose=True, clear=dict(front=1.5, back=1.5, left=1.5, right=1.5),
     moving=[dict(id="spin", name=two("Girar", "Turn"), kind="hinge", axis=[0, 1, 0], at=[0, 0, 0], open=-360, seconds=11.5, loop=True),

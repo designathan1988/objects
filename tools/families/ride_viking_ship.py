@@ -307,7 +307,7 @@ def hangers():
     def point(g, q, ex, ez):
         """A point on a chord: g 0 the inner, 1 the outer; q from the hub (0) to the ship (1)."""
         spread = f"({foot[g]} * 0.6 + {g * 62})"
-        return [f"{ex} * (0.42 * sin{spread} * {1 - q:.4f} + (rf - 0.02) * sin({foot[g]}) * {q:.4f})", f"0 - 0.42 * cos{spread} * {1 - q:.4f} - (rf - 0.02) * cos({foot[g]}) * {q:.4f}", f"{ez} * ({0.62 * (1 - q):.4f} + {ZF[g]} * {q:.4f})"]
+        return [f"{ex} * (0.42 * sin{spread} * {1 - q:.4f} + (rf - 0.02) * sin({foot[g]}) * {q:.4f})", f"0 - 0.42 * cos{spread} * {1 - q:.4f} - (rf - 0.02) * cos({foot[g]}) * {q:.4f}", f"{ez} * ({0.53 * (1 - q):.4f} + {ZF[g]} * {q:.4f})"]
 
     webs, at0 = 9, [0, "ya", 0]
     level = lambda q: 0.12 + 0.82 * q / webs
@@ -323,7 +323,7 @@ def hangers():
         for g in (0, 1):
             out += [rod(0.028, [point(g, 0.16 + 0.22 * (q // 2), ex, 1 if q % 4 in (1, 2) else -1) for q in range(8)], at0, "arms", MID, moves="swing"), rod(0.022, [point(g, 0.16 + 0.22 * q, ex, 1 if q % 2 else -1) for q in range(4)], at0, "arms", NEAR, moves="swing")]
     turned_ = dict(turn=[90, 0, 0], moves="swing")  # the hub: a sleeve on the axle with flanged discs that hold the chords
-    return out + [cyl(0.3, 1.5, [0, "ya - 0.75", 0], "arms", MID, **turned_), *[prism(0.05, ngon(0.62, 24), [0, "ya", z], "arms", MID, moves="swing") for z in (0.5, 0.74, -0.5, -0.74)], box(0.045, 0.045, 0.34, ["0.53 * cos(i * 90 + 45)", "ya + 0.53 * sin(i * 90 + 45) - 0.022", "i < 4 ? 0.62 : -0.62"], "steel_brushed", NEAR, count=8, moves="swing")]
+    return out + [cyl(0.3, 1.32, [0, "ya - 0.66", 0], "arms", MID, **turned_), *[prism(0.05, ngon(0.62, 24), [0, "ya", z], "arms", MID, moves="swing") for z in (0.42, 0.64, -0.42, -0.64)], box(0.045, 0.045, 0.34, ["0.53 * cos(i * 90 + 45)", "ya + 0.53 * sin(i * 90 + 45) - 0.022", "i < 4 ? 0.53 : -0.53"], "steel_brushed", NEAR, count=8, moves="swing")]
 
 
 # ------------------------------------------------------------------ the A-frames
@@ -378,8 +378,8 @@ def sail():
 
 def emblem():
     """A great shield at the head of each frame, a sun on it, between two horns."""
-    r, y, z = 1.12, 0.15, 0.34
-    sun = lambda first: [[round(e * co(first + q * 60 + b), 4), round(e * si(first + q * 60 + b), 4)] for q in range(6) for e, b in ((0.42, -12), (0.86, 0), (0.42, 12))]
+    r, y, z = 1.04, 0.15, 0.34
+    sun = lambda first: [[round(e * co(first + q * 60 + b), 4), round(e * si(first + q * 60 + b), 4)] for q in range(6) for e, b in ((0.4, -12), (0.8, 0), (0.4, 12))]
     out = [prism(0.13, ngon(r, 48), [0, y, z], "shield_b", NEAR), prism(0.12, ngon(r, 14), [0, y, z], "shield_b", FROM_MID), disc([[r + 0.05, -0.02], [r + 0.05, 0.08], [r - 0.02, 0.09]], [0, y, z], "gild", NEAR), prism(0.05, sun(0), [0, y, z + 0.09], "gild", MID), prism(0.04, sun(30), [0, y, z + 0.085], "shield_a", NEAR),
            disc([[0.44, 0.07], [0, 0.27]], [0, y, z], "shield_a", NEAR), prism(0.2, ngon(0.42, 10), [0, y, z + 0.1], "shield_a", FROM_MID), disc([[0.18, 0.2], [0, 0.3]], [0, y, z], "gild", NEAR),
            strip(0.12, 0.6, [f"{r - 0.12} * cos(j * 36 + 18)", f"{y - 0.3} + {r - 0.12} * sin(j * 36 + 18)", z + 0.09], ["bulbs_warm", "bulbs_red"], NEAR, count=10, pick="j", turn=[0, 0, "j * 36 + 18"]), prism(0.02, ngon(r - 0.03, 24), [0, y, z + 0.07], "bulb_warm", [1, 1], when="lit", holes=[ngon(r - 0.15, 24)])]
@@ -482,7 +482,7 @@ def fence():
 # ------------------------------------------------------------------ the whole
 FIXED = dict(gild="sign_gold", horn="ivory", shield_b="enamel_night", trim="enamel_red", deckwood="oak", pad="leather_white", board="enamel_cream", letters="enamel_night", sea_light="enamel_turquoise", roof="roof_shingle", plate="galvanised", seam="walnut_warm")  # the colours that are no parameter, under their working names
 SUMS = dict(mn="rows > 4 ? 2 : 3", ya="h - 2.02", rk="ya - 0.86", rf=f"rk - {FLOOR}", nr=f"min(rows, floor((0.52 * rf - {GAP}) / {PITCH}))", hb="ab * 0.23 + 0.14", te=f"({GAP} + nr * {PITCH} + {END}) / rf * 57.29578", se="sin(te)", ce="cos(te)", th="te - 0.16 / rf * 57.29578", to="te + 0.85 / rf * 57.29578",
-            fl="ya - rf", dk="fl - 0.14", fw="max(w / 2 - 0.1, rk + 0.55)", fd="d / 2 - 0.05", zi="hb + 0.38", zo="d / 2 - 2.5", ld=f"rf * sin(({GAP} + nr * {PITCH}) / rf * 57.29578) + 0.7", zt="1.3", zf="d / 2 - 1.05", lx="max(0.54 * ya, (ld + 0.05) * ya / (ya - 2.2))", be="atan2(zf - zt, ya - 0.45)", sb="sin(be)", cb="cos(be)", leg_v="(ya - 0.45) / cb - 0.3", leg_a="atan2(lx - 0.34, leg_v)", leg_l="leg_v / cos(leg_a)", board_l="leg_l - 2.6", ladder_l="leg_l - 4.2", zn="min(12, floor((board_l - 0.2) / 0.54))", zz="(board_l - 0.2) / zn",
+            fl="ya - rf", dk="fl - 0.14", fw="max(w / 2 - 0.1, rk + 0.55)", fd="d / 2 - 0.05", zi="hb + 0.38", zo="d / 2 - 2.5", ld=f"rf * sin(({GAP} + nr * {PITCH}) / rf * 57.29578) + 0.7", zt="1.05", zf="max(0.279 * ya, zt + (hb - 0.3) / 0.62)", lx="max(0.57 * ya, (ld + 0.4) * ya / (ya - 2.5))", be="atan2(zf - zt, ya - 0.45)", sb="sin(be)", cb="cos(be)", leg_v="(ya - 0.45) / cb - 0.3", leg_a="atan2(lx - 0.34, leg_v)", leg_l="leg_v / cos(leg_a)", board_l="leg_l - 2.6", ladder_l="leg_l - 4.2", zn="min(12, floor((board_l - 0.2) / 0.54))", zz="(board_l - 0.2) / zn",
             ns="round(dk / 0.17) - 1", lb="ld - 1.95", nb="2 * round(lb / 1.7)", bx="0 - lb * 0.42", nw="min(7, round(ld / 0.62))", gx="ld - 0.55", gi="ld - 2.05", nz="round(d / 2.6)", nx="max(1, round((fw - gx) / 2.6))", nm="round(gi / 1.4)", beat="2 * pi * sqrt(rk / 9.81) * 1.12")
 
 

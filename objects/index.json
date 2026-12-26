@@ -273,12 +273,12 @@
   {
    "id": "city.events",
    "name": "Eventos",
-   "total": 14
+   "total": 13
   },
   {
    "id": "city.rides",
    "name": "Parque de diversões",
-   "total": 25
+   "total": 26
   },
   {
    "id": "nature.trees",
@@ -10990,17 +10990,6 @@
    "picture": "objects/pictures/event_stage.png"
   },
   {
-   "id": "ferris_wheel",
-   "name": {
-    "pt": "Roda-gigante",
-    "en": "Ferris wheel"
-   },
-   "group": "city.events",
-   "place": "ground",
-   "path": "objects/objects/city/ferris_wheel.json",
-   "picture": "objects/pictures/ferris_wheel.png"
-  },
-  {
    "id": "festive_flags",
    "name": {
     "pt": "Bandeirinhas",
@@ -11133,6 +11122,17 @@
    "picture": "objects/pictures/evolution.png"
   },
   {
+   "id": "ferris_wheel",
+   "name": {
+    "pt": "Roda-gigante",
+    "en": "Ferris wheel"
+   },
+   "group": "city.rides",
+   "place": "ground",
+   "path": "objects/objects/city/ferris_wheel.json",
+   "picture": "objects/pictures/ferris_wheel.png"
+  },
+  {
    "id": "ghost_train",
    "name": {
     "pt": "Trem fantasma",
@@ -11186,6 +11186,17 @@
    "place": "ground",
    "path": "objects/objects/city/music_express.json",
    "picture": "objects/pictures/music_express.png"
+  },
+  {
+   "id": "octopus_ride",
+   "name": {
+    "pt": "Polvo",
+    "en": "Octopus"
+   },
+   "group": "city.rides",
+   "place": "ground",
+   "path": "objects/objects/city/octopus_ride.json",
+   "picture": "objects/pictures/octopus_ride.png"
   },
   {
    "id": "roller_coaster_track",
