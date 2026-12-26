@@ -162,7 +162,7 @@ def mass(name, long, wide, shape=oval, *, clumps=13, each=22, size=0.105, fan=2.
             off = way(a) * size * np.sqrt(1 - 0.9 * q) * p.some(0.35, 1.0) * np.array([1.0, flat])
             ahead = (1 - hang) * out + hang * np.pi * (1 if off[0] > 0 else -1) + fan * p.some(-0.5, 0.5) + 0.7 * (1 - hang) * np.sin(a - out)
             above = 0.5 + 0.5 * np.clip(off[1] / (size * flat), -1, 1)
-            leaves.append((own * (0.30 + 0.55 * q + 0.65 * above) * p.some(0.65, 1.35), c + off, ahead, long * p.some(0.72, 1.12), wide * p.some(0.8, 1.1)))
+            leaves.append((own * (0.30 + 0.55 * q + 0.65 * above) * p.some(0.5, 1.5), c + off, ahead, long * p.some(0.72, 1.12), wide * p.some(0.8, 1.1)))
     for f, foot, a, l, w in sorted(leaves, key=lambda v: v[0]):
         end = foot + way(a) * l
         if 0.01 < min(end) and max(end) < 0.99:
@@ -375,18 +375,18 @@ def twigs(name, seed=15):
 
 DRAWN = {
     "crown_bough": lambda n: spray(n, 0.072, 0.040),
-    "crown_leafy": lambda n: mass(n, 0.070, 0.036, clumps=20, each=24, size=0.076, seed=5),
-    "crown_leafy_in": lambda n: mass(n, 0.070, 0.036, clumps=20, each=24, size=0.076, seed=55, mean=0.23),
+    "crown_leafy": lambda n: mass(n, 0.066, 0.032, clumps=26, each=15, size=0.095, fan=4.2, seed=5),
+    "crown_leafy_in": lambda n: mass(n, 0.066, 0.032, clumps=26, each=15, size=0.095, fan=4.2, seed=55, mean=0.23),
     "crown_shoots": lambda n: mass(n, 0.095, 0.022, lance, clumps=9, each=13, size=0.055, fan=2.8, seed=77),
-    "crown_oakleaf": lambda n: mass(n, 0.080, 0.046, lobed, clumps=20, each=22, size=0.075, seed=21),
-    "crown_oakleaf_in": lambda n: mass(n, 0.080, 0.046, lobed, clumps=20, each=22, size=0.075, seed=71, mean=0.23),
+    "crown_oakleaf": lambda n: mass(n, 0.076, 0.040, lobed, clumps=24, each=14, size=0.098, fan=4.0, seed=21),
+    "crown_oakleaf_in": lambda n: mass(n, 0.076, 0.040, lobed, clumps=24, each=14, size=0.098, fan=4.0, seed=71, mean=0.23),
     "crown_mango": lambda n: mass(n, 0.086, 0.020, lance, clumps=52, each=17, size=0.054, hang=0.35, seed=17),
     "crown_mango_in": lambda n: mass(n, 0.086, 0.020, lance, clumps=52, each=17, size=0.054, hang=0.35, seed=67, mean=0.23),
     "crown_smallleaf": lambda n: spray(n, 0.058, 0.032, arms=12, twigs=5, every=0.026, seed=31),
-    "crown_tiny": lambda n: mass(n, 0.066, 0.036, clumps=20, each=24, size=0.074, seed=31),
-    "crown_tiny_in": lambda n: mass(n, 0.066, 0.036, clumps=20, each=24, size=0.074, seed=81, mean=0.23),
-    "crown_canopy": lambda n: mass(n, 0.046, 0.026, clumps=30, each=30, size=0.066, seed=41),
-    "crown_canopy_in": lambda n: mass(n, 0.046, 0.026, clumps=30, each=30, size=0.066, seed=91, mean=0.23),
+    "crown_tiny": lambda n: mass(n, 0.060, 0.032, clumps=26, each=16, size=0.092, fan=4.2, seed=31),
+    "crown_tiny_in": lambda n: mass(n, 0.060, 0.032, clumps=26, each=16, size=0.092, fan=4.2, seed=81, mean=0.23),
+    "crown_canopy": lambda n: mass(n, 0.044, 0.023, clumps=38, each=17, size=0.088, fan=4.2, seed=41),
+    "crown_canopy_in": lambda n: mass(n, 0.044, 0.023, clumps=38, each=17, size=0.088, fan=4.2, seed=91, mean=0.23),
     "crown_feather": feathers,
     "crown_blossom": blossom,
     "crown_bloom": bloom,

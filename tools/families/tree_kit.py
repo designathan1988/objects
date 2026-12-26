@@ -65,8 +65,9 @@ def spreading(leaf, *, thick=0.012, flare=1.4, belly=0, roots=4, sprawl=1, wande
     limb = dict(top="m >= mm", am=f"a0 + 360 * m / mm + {chance('m * 5 + 51', -20, 20)}", y0="top ? yt : bo + (yt - bo) * (m * 0.618 % 1) * 0.9", lx=tx("y0"), lz=tz("y0"),
                 ev=f"top ? 0.95 : {even}" if pads else f"top ? 0.62 : (1.2 - 0.4 * age) * {chance('m * 5 + 52', *rise)}", er=f"rin * (top ? 0.12 : {inner} * sqrt(1 - ev * ev))", ey="yb + ev * up_", ex="cx + slant * (ey / ht - 0.75) + er * sin(am)", ez="er * cos(am)",
                 gx=f"lx + (ex - lx) * 0.45 + {crook} * (0.5 + age) * min(tall, w) * (rand(m * 5 + 53) - 0.5)", gy=f"y0 + (ey - y0) * ({arch} + 0.2 * (age - 0.5))", gz=f"lz + (ez - lz) * 0.45 + {crook} * (0.5 + age) * min(tall, w) * (rand(m * 5 + 54) - 0.5)", rl=f"(top ? 0.98 : {share}) * {tr('y0')}")
+    thin = 0.90 if massed else 0.68  # of its radius a limb loses this share: under small leaves its end is seen
     on = lambda t: [bow("lx", "gx", "ex", t), bow("y0", "gy", "ey", t), bow("lz", "gz", "ez", t)]
-    parts += [wood(*on("ta"), *on("tb"), "max(fine, rl * (1 - 0.68 * ta))", "max(fine, rl * (1 - 0.68 * tb))", "bark", MID, f"(mm + 1) * {S}", {"m": f"floor(i / {S})", **limb, "ta": f"(i % {S}) / {S}", "tb": f"ta + {1 / S}"}),
+    parts += [wood(*on("ta"), *on("tb"), f"max(fine, rl * (1 - {thin} * ta))", f"max(fine, rl * (1 - {thin} * tb))", "bark", MID, f"(mm + 1) * {S}", {"m": f"floor(i / {S})", **limb, "ta": f"(i % {S}) / {S}", "tb": f"ta + {1 / S}"}),
               wood("lx", "y0", "lz", "ex", "ey", "ez", "max(fine, rl)", "max(fine, rl * 0.3)", "bark", FAR, "mm + 1", {"m": "i", **limb}, lap=0)]
 
     # a branch: from a limb to a tip on the crown's outline

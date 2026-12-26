@@ -235,7 +235,7 @@ def dune_faces(C, wind, lee, lv):
 
 sand_dune = recipe("sand_dune", "Sand dune", M + "windward side of 10 to 15 degrees, slip face of 32 to 34 degrees, crescent-shaped barchan with the horns pointing downwind; ripples of 8 to 15 cm", ["w", "hs", "d"],
     [W(7, 2, 24), D(6, 3, 20, "Profundidade", "Depth"), H(1.3, 0.25, 4), choice("form", "Forma", "Form", "crescent", ("crescent", "Meia-lua", "Crescent"), ("ridge", "Cordão", "Ridge")), ratio("grass", "Capim de praia", "Beach grass", 0.4), SAND("dune_gold_wind"), stuff("leaf", "Cor do capim", "Grass colour", "leaf_straw", "leaf", "grass > 0")],
-    [dune_faces(20, WIND, LEE, NEAR), dune_faces(12, 7, 2, [1, 1]), profile([[f"{BACK('u_')}", -0.02], [f"{CREST('u_')} + 1.5 * tp_", -0.02], [f"{CREST('u_')}", "tp_"]], "w / 30 * 1.01", ["u_ * w / 2", 0, 0], "sand", FAR, let=dict(u_="(i + 0.5) / 15 - 1", tp_=f"max(0.02, {TOP('u_')})"), count=30, joined=True),
+    [dune_faces(20, WIND, LEE, NEAR), dune_faces(12, 7, 2, [1, 1]), dune_faces(10, 4, 1, FAR),
      *[rising(p, "leaf", many, dict(gc="i % 9", ru="0.9 * (rand(gc + 71) * 2 - 1)", rv="gc % 3 == 0 ? 0.15 + 0.5 * rand(gc + 72) : 1.75 + 0.3 * rand(gc + 73)", gl="(0.35 + 0.35 * rand(i + 74)) * clamp(0.5 + 0.35 * h, 0.4, 1.2)"), [dune_at("ru", "rv")[0] + " + 0.3 * gl * sin(i * 80)", f"max(-0.01, {dune_at('ru', 'rv')[1]}) - 0.02", dune_at("ru", "rv")[2] + " + 0.3 * gl * cos(i * 80)"], "10 + 26 * rand(i + 75)", "i * 137.5", "gl", "gl", lv) for p, many, lv in (("arching", "round(grass * 36)", ALL), ("arching", "round(grass * 27)", MID), ("tuft", "round(grass * 27)", NEAR))]],
     dict(hs="min(h, 0.27 * d)"), over="0.3 * hs + 0.6", loose=True, below=0.05, facts=[fact("volume", "Areia, cerca de", "Sand, about", "round(w * d * hs * 0.3 * 10) / 10", "m3")])
 
