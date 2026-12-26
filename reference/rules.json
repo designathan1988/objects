@@ -52,6 +52,7 @@
   "medium": 40,
   "far": "beyond"
  },
+ "parts_most_carved": 1400,
  "triangles_most_carved": [
   24000,
   6000,

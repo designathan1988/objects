@@ -14,10 +14,14 @@ SIDES = {"left", "right", "bottom", "top", "back", "front"}
 KINDS = {"length", "angle", "count", "ratio", "number", "choice", "switch", "material"}
 
 
+def second_list(id):
+    return int(LIST.get(id, {}).get("phase") or 0) >= 5
+
+
 def limits(group, id=None):
     """Triangles near, medium and far. The second list (phase 5 and on) is carved work, monuments and whole rooms: it has the room of a tree."""
     most = next(v for k, v in RULES["triangles_most"].items() if group.startswith(k))
-    return [max(a, b) for a, b in zip(most, RULES["triangles_most_carved"])] if int(LIST.get(id, {}).get("phase") or 0) >= 5 else most
+    return [max(a, b) for a, b in zip(most, RULES["triangles_most_carved"])] if second_list(id) else most
 
 
 def sets(recipe):
@@ -115,7 +119,7 @@ def check(recipe, path, materials, say):
         first = first or parts
         if not parts:
             return say(f"{path}: {title}: nothing is left of it")
-        room = RULES["parts_most_of"].get(recipe["group"], RULES["parts_most"])
+        room = RULES["parts_most_carved"] if second_list(recipe["id"]) else RULES["parts_most_of"].get(recipe["group"], RULES["parts_most"])
         if len(parts) > room:
             return say(f"{path}: {title}: {len(parts)} parts ({room} at most)")
         for p in parts:
