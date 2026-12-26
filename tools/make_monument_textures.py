@@ -269,11 +269,11 @@ def florentine():
         m.ogive(x, 0.05, 0.034, 0.10, GREEN), m.ogive(x, 0.05, 0.025, 0.10, ROSE if i % 2 else WHITE), m.star(x - 1 / 24, 0.215, 0.012, 4, ROSE, 0.4)
     m.layers("band_arcade", 10)
     # windows as they are seen from farther away: only what is dark in them
-    for name, tall, breast, xs, half, eyes, seed in (("window_twin", 3.6, 0.68, (0.25, 0.75), 0.20, ((0.5, 0.31, 0.17),), 11), ("window_triple", 2.55, 0.46, (0.17, 0.5, 0.83), 0.135, ((0.33, 0.21, 0.105), (0.67, 0.21, 0.105), (0.5, 0.49 - 0.0, 0.115)), 12)):
+    for name, tall, breast, xs, half, eyes, seed in (("window_twin", 3.6, 0.68, (0.25, 0.75), 0.20, ((0.5, 0.31, 0.17),), 11), ("window_triple", 2.55, 0.46, (0.17, 0.5, 0.83), 0.135, ((0.34, 0.21, 0.10), (0.66, 0.21, 0.10), (0.5, 0.37, 0.105)), 12)):
         m, spring = Marble(tall, WHITE), tall - 0.5
-        [m.ogive(x, breast, half, spring - breast - (0.28 if len(xs) == 2 else 0.15), DARK) for x in xs]
+        [m.ogive(x, breast, half, spring - breast - (0.28 if len(xs) == 2 else 0.16), DARK) for x in xs]
         for x, y, r in eyes:
-            m.foil(x, spring - (0.0 if len(xs) == 2 else 0.0) + (y - 0.31 if len(xs) == 2 else y - 0.21) + (0.12 if len(xs) == 2 else 0.10), r, 4, DARK)
+            m.foil(x, spring + (0.21 if len(xs) == 2 else y - 0.02), r, 4, DARK)
         for q in (-0.33, 0, 0.33):
             m.foil(0.5 + q, breast / 2, min(0.36 * breast, 0.13), 4, DARK)
         m.layers(name, seed)

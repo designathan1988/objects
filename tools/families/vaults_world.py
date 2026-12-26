@@ -416,6 +416,11 @@ def rib_backs(ar, wa, wb, mi, di, ow, od, rise, base, round_=False):
     whole = wall_ + side_("fw", 1) + [[ac, "0"]] + side_("bk", -1)
     for pts, c in ((whole, "!mid"), (wall_ + [[f"0.97 * {mi.back(low)}", "0"]], "mid")) if mi else ((whole, None),):
         out.append(prism(0.12, [[f"-1 * ({x})", y] for x, y in pts], where, "mortar_rough", MID, let=lid, count=n, turn=[-90, "side > 0 ? 0 : 180", 0], when=c))
+    if round_:  # and from far a plain one, as wide as the coarse trumpets are at that height
+        r_ = lambda q: f"({low} < fh * {q.p}s2 ? {low} / (fh * {q.p}s2) * fa * (1 - {q.p}k2) : fa * (1 - {q.p}k2) + ({low} - fh * {q.p}s2) / max({q.p}h - fh * {q.p}s2, 0.001) * ({q.p}c - fa * (1 - {q.p}k2)))"
+        far_ = lambda on_, way: [f"{on_} ? {r_(di)} * gx / {di.p}c : {r_(ar)}", f"{way} * ({on_} ? {r_(di)} * lz / {di.p}c : 0.25 * bt)"]
+        side_ = lambda on_, way: ["0.02 - wt", f"{way} * ({on_} ? {r_(wa)} : {edge_})"]
+        out.append(prism(0.12, [[f"-1 * ({x})", y] for x, y in [side_("bk", -1), side_("fw", 1), far_("fw", 1), [r_(ar), "0"], far_("bk", -1)]], where, "mortar_rough", FAR, let=lid, count=n, turn=[-90, "side > 0 ? 0 : 180", 0]))
     return out
 
 
@@ -704,7 +709,8 @@ def fan_ribs():
     # the rings, cut where the next trumpet begins
     for n, r in enumerate(RINGS):
         cut_ = dict(**quarter("i"), f=f"{r} * de", ro="fa * (1 - cos(f))", ta="ro > gx ? atan2(sqrt(ro * ro - gx * gx), gx) : 0", tb="ro > lz ? atan2(lz, sqrt(ro * ro - lz * lz)) : 90")
-        out += [tube(0.01, [on_fan("f", f"(ta + (tb - ta) * {num(s / (m - 1))})") for s in range(m)], [0, 0, 0], "stone", lv, points=line, let=cut_, count="4 * nv", when="tb > ta + 1") for m, line, lv in ((9 if n < 2 else 7, wedge("br", 0.8), NEAR), (4, thin("br"), [1, 1]))]
+        in_ = lambda q, m: [q[0].replace("sx * (gx - ", "sx * (gx - 0.012 * fa - "), q[1] + " - 0.012 * fa", q[2]] if m in (5, 8) else q  # the coarse trumpets of the middle distance lie a little lower
+        out += [tube(0.01, [in_(on_fan("f", f"(ta + (tb - ta) * {num(s / (m - 1))})"), m) for s in range(m)], [0, 0, 0], "stone", lv, points=line, let=cut_, count="4 * nv", when="tb > ta + 1") for m, line, lv in ((9 if n < 2 else 7, wedge("br", 0.8), NEAR), (5 if n < 2 else 8, thin("br"), [1, 1]))]
         # under each ring the panels end in small pointed arches
         many = "nr" if n < 2 else "(2 * nr)"
         head = dict(**quarter(f"floor(i / {many})"), t=f"90 * (i % {many} + 0.5) / {many}", f=f"{r} * de - 0.5", ro="fa * (1 - cos(f))", half=f"45 / {many}", tall_=f"1.05 * ro * half * 0.0349 / sqrt(fh * fh * cos(f) * cos(f) + fa * fa * sin(f) * sin(f)) * 57.3")

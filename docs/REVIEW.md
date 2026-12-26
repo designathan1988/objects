@@ -299,6 +299,7 @@ Chosen by the coordinator, one by one: `sheets/work/refs/<id>/1.jpg`, `2.jpg`...
 
 ## Site: what to see in each photograph (sheets/work/refs/<id>/)
 
+- **earth_cover**: 1, 2 long meadow grass on a hill that swells over white hand-plastered walls, openings like rounded eyes, the plaster edge as thick as an arm. 3 a row of them from above: paths, courts. 4 the northern kind, turf on boards. `shell` for hill and wall; grass as blades and tufts at the edge, not a green skin.
 - **house_stilts**: 1 thin round posts of unequal length in brown water, beams tied across, a boarded deck; boards of many colours above are the player's own house. 2 on dry ground: short posts, a stair, a rail of slanting slats. 3 tall ones with cross bracing. The base only: posts, beams, deck, stair, rail; dark tide line on the posts.
 - **cave_wall**: 1 curtains of dripstone: folds running down side by side, ledges with fringes, ochre to rust, wet shine. 2 stalagmites, columns, a floor of humps. 3 icicles from the roof over a clear pool. Wall, roof and corner pieces that join; `shell` for the walls, `skin` for the drips.
 - **terrace_wall**: Walls of fitted brown stone leaning into the hill, each with a level strip of grass or crop on top, following the contour in curves; stones standing out as steps. Number of steps, height, depth and curve to be chosen.
@@ -309,12 +310,17 @@ Chosen by the coordinator, one by one: `sheets/work/refs/<id>/1.jpg`, `2.jpg`...
 
 ## Hearths and stoves: what to see in each photograph (sheets/work/refs/<id>/)
 
+- **wood_stove**: The Minas stove: a waist-high bench of masonry in polished red cement or whitewash, a thick iron plate with rings, two or three holes, an open mouth where whole logs stick out burning, black with soot above it; aluminium and iron pots, a kettle; 3 sausages on a rail and tiles behind.
+- **stove_iron**: 1, 2 the pot-bellied kind: ribbed belly in two halves, a door with a turning draught wheel, a ring one can touch, ash drawer, bent legs, a round flat top, a pipe. 3 the parlour one: mica windows glowing red, nickel trim. 4 the cooking range with ovens. Black lead shine.
+- **hearth_kitchen**: 1 a low wide stone arch, black with soot up the wall, inside it racks leaning with notches that hold spits across the fire, logs stacked at both sides, a dripping tray. 3 an iron plate behind the fire. 4 a crane with a cauldron, ladles on the beam. The fire of real bodies and glow, never flat cut-outs.
 - **stove_tiled**: 1 deep green dished tiles that mirror the light, a cornice, a warming niche with a pierced door, a bench. 2 white tiles with a frieze of lilies. 3 patterned relief, a glass door with a fire. 4 the round modern kind with a seat. Every tile a little cushion, joints thin.
 - **irori**: A square pit in a dark boarded floor, wooden rim, grey ash raked in lines, a hook of bamboo and iron with a fish-shaped lever from the ceiling carrying a kettle, embers under it, an iron trivet, round straw seats.
 - **tandoor**: A clay jar narrowing to a round thick mouth, cracked by heat, set in a clay or tiled block; embers glowing below, flat breads stuck to the wall, iron hooks, a lid.
 
 ## Living rooms of the world: what to see in each photograph (sheets/work/refs/<id>/)
 
+- **divan**: 1 a low padded bench running round the room in buttoned red cloth under the windows, a brazier in the middle. 2 the Moroccan one: striped cloth, many cushions of different size, a brass table, leather poufs. 3 cushions on the floor along three walls. Length and corners follow the room.
+- **throne**: 1, 2 a gilt chair with a carved crest on a platform behind a low gilt balustrade of scrolls, red velvet drapes gathered with tassels. 3 a flat canopy with fringes and a hanging of red cloth. 4 the frame of a chair near. The device on the back is our own.
 - **futon**: On tatami: a thin cotton mattress in a white sheet, a thick quilt in a cover with an open oval showing its pattern, a small hard pillow; soft swelling edges, creases. Folded in three as its other state.
 - **low_table**: Lacquered or oiled wood, a hand above the knee when one sits; 1 short curved legs, a raised rim. 2 black lacquer with square legs. 3 with legless chairs and flat cushions. A round one with folding legs and a kotatsu with its quilt are the other forms.
 - **folding_screen**: 1 four leaves, brocade borders, black lacquer edge, a painted peacock, cock and flowers on gold. 2 cranes and pines on gold leaf squares; mist in ink. Ours: own paintings of birds and plants, four of them. The angle of the fold is a parameter.
@@ -327,6 +333,8 @@ Chosen by the coordinator, one by one: `sheets/work/refs/<id>/1.jpg`, `2.jpg`...
 
 ## Lights of older times: what to see in each photograph (sheets/work/refs/<id>/)
 
+- **torch**: 1 an iron cage of bars and two rings on a bracket, rusted, for burning wood. 2 a long cone holder with a leafy cup on an arm. 3 a socket with a ring. In it a stick wound with tarred cloth. The flame: bodies that glow and move as in the camp fire objects that were accepted, never paper cut-outs.
+- **candle_wheel**: An iron or wooden wheel with spokes hung level on chains or rods, spikes with drip pans and candles round the rim, wax run down; one, two or three rings one under another. 4 the large hoop of a church hall.
 - **oil_lamp**: A foot, a glass bowl with amber oil and the wick seen in it, a brass burner with a small wheel and claws, a tall chimney swelling in the middle. Lit: a flat flame, the glass glows. The other form is the small clay lamp with a spout.
 - **gas_lamp**: 1 a four-sided lantern with a crest of gilt leaves and a ventilated top, a ladder bar below. 2 on its fluted post. 3 the great one with arms. 4 the round-topped kind. Also on a wall bracket. Greenish-white mantle light.
 - **paper_lantern**: Red silk over thin ribs, slightly flattened, gold lines, a tassel; strings of many colours and sizes. Light through the skin is brighter near the bulb, ribs show dark. The long white Japanese one with fine rings is another form.
@@ -336,6 +344,8 @@ Chosen by the coordinator, one by one: `sheets/work/refs/<id>/1.jpg`, `2.jpg`...
 
 ## Worship of the world: what to see in each photograph (sheets/work/refs/<id>/)
 
+- **retable**: 1 gilt all over: twisted columns with vines, birds and leaves so close that no ground is seen, an arched recess with steps. 2 fluted columns, a throne of steps with a sunburst. 3 gold on pale green and red. 4 winged heads near: ours are leaves, shells and rosettes in their place. Gold lies old: bright on the ridges, brown in the hollows.
+- **home_shrine**: 1 a small wall cabinet painted blue with gilt touches, bellied foot, glazed arch, a sunburst inside. 2 the manner of its gilding. The wooden house oratory with two doors, painted flowers inside, a cross and candles is the main form; the congá: steps with a white lace cloth, vases, candles, bowls and beads, simple figures of our own.
 - **mihrab**: 1, 2 Cordoba: a horseshoe arch of wedge stones in gold mosaic with plant patterns, a square frame with bands, a row of lobed arches above, marble below, a shell in the niche. 3 a plain modern one of pierced white panels. Bands with leaf patterns in place of writing.
 - **minbar**: 1 a marble one: a steep straight stair behind a triangular side full of star patterns, small arches below. 2 a painted wooden one, green and white, red carpet. 3 its front: a tall doorway with a crest. On top a canopy with a cone.
 - **ablution_fountain**: An eight-sided marble tank with taps and a stone seat before each, a brass grille above, a roof on columns: 1 a tall lead cone, twisted columns. 2 a dome with a crest of leaves. 3 a wide eave with a painted underside. Water runs when open.
@@ -351,6 +361,9 @@ Chosen by the coordinator, one by one: `sheets/work/refs/<id>/1.jpg`, `2.jpg`...
 
 ## Crafts of older times: what to see in each photograph (sheets/work/refs/<id>/)
 
+- **wine_barrels**: Oak barrels bellied by a tenth, staves with fine joints, steel or chestnut hoops, a red wine-stained belly round the bung, heads of boards; lying in two or three rows on wooden cradles, or each on the two below. Own marks on the heads.
+- **brew_tanks**: 1 great copper kettles: a low drum, a dome drawn up into a tall neck and pipe, manhole with lid, reflections. 2 riveted seams, wooden lagging round the drum with brass bands. 3 valves with wheels, a gauge. The other form: steel cone-bottomed tanks in a row.
+- **steam_engine**: 1 a green riveted boiler with the engine on top: two cylinders, rods, a large flywheel with a belt, brass governor with balls. 2 the portable on wheels with a tall chimney. Working parts move together: piston, rod, crank, wheel, belt.
 - **forge**: A brick hearth with a hood and a glowing bed of coal, a bellows of leather, an anvil on a tree stump (2: flat face, square hole, long horn, waist and feet), tongs in a rack, a water barrel, a bench.
 - **spinning_wheel**: A wheel with a grooved rim and turned spokes in two posts, a sloping bench on three legs, treadle and rod, a driving cord to the flyer with hooks and bobbin, a distaff with wool; it turns.
 - **water_wheel**: 1 an overshot wheel of buckets between two rims with eight arms, iron teeth round one side, a wooden trough above that drips, stone piers. 2 the trough on trestles. Wet dark wood, green below; it turns with the water.

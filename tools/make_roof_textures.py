@@ -131,7 +131,7 @@ def palm():
     deep = np.clip((sunk - 0.12) / 0.5, 0, 1)  # long narrow streaks where strands are gone: faint, so that no eye finds where the picture repeats
     tone = tone * (1 - 0.75 * gap) * (1 - 0.24 * deep)
     scale, height = 0.5 / tone.mean(), top - 0.4 * deep
-    green = np.array([0.82, 0.96, 0.5]) * (1 - sun[:, :, None]) + np.array([1.36, 1.22, 0.55]) * sun[:, :, None]
+    green = np.array([0.84, 0.97, 0.62]) * (1 - sun[:, :, None]) + np.array([1.34, 1.22, 0.7]) * sun[:, :, None]
     for name, share in (("palm_fibre", 0.0), ("palm_moss_1", 0.85), ("palm_moss_2", 0.6), ("palm_moss_3", 0.35), ("palm_moss_4", 0.14)):
         moss = np.clip((share - rank) / 0.05, 0, 1)[:, :, None]
         save(name, tone[:, :, None] * (1 - moss + moss * green), height, 3.4, 1 - 0.75 * gap, 0.5 + 0.05 * noise(rng, 30, 30), scale)
