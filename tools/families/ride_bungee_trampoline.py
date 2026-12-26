@@ -33,7 +33,7 @@ mast = [
     # spare cords in bundles under the head
     *[part("tube", "strap_orange", NEAR, [x, f"ht - 0.10", f"rm + {z}"], points=SECTION(0.012, 3), path=[[0, 0, 0], [0.012, -0.62, 0.02], [0.03, -y, 0], [0.055, -y, 0], [0.05, -0.55, -0.01], [0.03, 0, 0]]) for x, z, y in ((-0.06, 0.16, 1.05), (0.02, 0.18, 1.30))],
 ]
-mast_lamps = lamps([strip(0.56, 0.105, ["bulbs_red", "bulbs_warm"]) | {"pick": "k"}, strip(0.56, -0.105, ["bulbs_warm", "bulbs_red"]) | {"pick": "k"}])
+mast_lamps = lamps([strip(0.52, 0.105, ["bulbs_red", "bulbs_warm"]) | {"pick": "k"}, strip(0.52, -0.105, ["bulbs_warm", "bulbs_red"]) | {"pick": "k"}])
 stays = places([part("tube", "steel", NEAR, [0, 0, 0], points=SECTION(0.006, 3), path=[[f"xm * {t}", f"ht + 0.05 - {round(0.34 * (1 - t * t), 3)}", 0] for t in (-1, -0.5, 0, 0.5, 1)])])
 
 # ------------------------------------------------------------------ the platform, its jacks, the sign in the middle
@@ -112,8 +112,8 @@ ride = recipe("bungee_trampoline", "Bungee trampoline", "Market sizes: portable 
      PAINT("pa", "Primeira cor (trampolins)", "First colour (trampolines)", "enamel_blue"), PAINT("pb", "Segunda cor (trampolins)", "Second colour (trampolines)", "enamel_yellow"), PAINT("pc", "Terceira cor (base, letreiro)", "Third colour (base, sign)", "enamel_red"), PAINT("pd", "Cor clara", "Light colour", "enamel_cream"),
      stuff("belt", "Cintos", "Harnesses", "cloth_terracotta", "fabric leather plastic"), PAINT("metal", "Mastros", "Masts", "alu_natural"), PAINT("bars", "Grade", "Fence", "galvanised"), switch("lit", "Luzes", "Lights", True)],
     [platform, masts(mast), masts(mast_lamps), stays, sign, places(trampoline), rides_on("hop", places(harness)), cords(rope, "rope_hop"), cords(bundle, "bundle_hop"), fence, gates, cones, kiosk],
-    dict(dt="w / 2 - 2.70", rm="dt / cos(180 / np)", xm="dt * tan(180 / np)", ht="h - 0.17", el=f"atan2(ht - {YF}, rm - {ZF})", se="sin(el)", ce="cos(el)", lm=f"(rm - {ZF}) / cos(el)", ls="0.12 * floor(lm * 0.80 / 0.12)", rs="0.92 / tan(180 / np)", sw=0.84,
-         xc=f"xm - {HIP}", y0=f"ht - {YR}", rise=f"bounce * (y0 - 1.3)", p0="atan2(xc, y0)", p1="atan2(xc, y0 - rise)", pr="p0 + (atan2(xc, y0 - rise / 2) - (p0 + p1) / 2) / 2", l2="sqrt(xc * xc + y0 * y0)", l1="sqrt(xc * xc + (y0 - rise) * (y0 - rise))", l0="l2", lr="l1 - 0.12", lb="l0 - lr + 0.25"),
+    dict(dt="w / 2 - 2.70", rm="dt / cos(180 / np)", xm="dt * tan(180 / np)", ht="h - 0.17", el=f"atan2(ht - {YF}, rm - {ZF})", se="sin(el)", ce="cos(el)", lm=f"(rm - {ZF}) / cos(el)", ls="0.12 * floor(lm * 0.74 / 0.12)", rs="0.92 / tan(180 / np)", sw=0.84,
+         xc=f"xm - {HIP}", y0=f"ht - {YR}", l2="sqrt(xc * xc + y0 * y0)", rise="min(bounce * (y0 - 1.3), y0 - sqrt(max((l2 + 0.60) * (l2 + 0.60) / 4 - xc * xc, 1)))", p0="atan2(xc, y0)", p1="atan2(xc, y0 - rise)", pr="p0 + (atan2(xc, y0 - rise / 2) - (p0 + p1) / 2) / 2", l1="sqrt(xc * xc + (y0 - rise) * (y0 - rise))", l0="l2", lr="l1 - 0.12", lb="min(l0 - lr + 0.25, l1 - 0.35)"),
     over=0.16, loose=True, clear=dict(front=2),
     moving=[*MOVES, *[dict(id=f"gate{q}", name=two(*name), kind="hinge", axis=[0, 1, 0], at=[x, 0, z], open=92, seconds=1.2) for q, (x, z, _, _, name) in enumerate(GATES)]],
     lights=[dict(at=[0, "ht * 0.72", 0], lumens=3200, kelvin=3000, when="lit"), dict(at=["dt * sin(i * 360 / np)", 3.4, "dt * cos(i * 360 / np)"], count="np", lumens=700, kelvin=2900, when="lit"), dict(at=[KX, 2.0, KZ], lumens=500, kelvin=3000, when="lit")],

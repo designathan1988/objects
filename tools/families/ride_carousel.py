@@ -16,8 +16,7 @@ spins = lambda *parts: [{**p, "moves": "spin"} for p in flat_list(list(parts))]
 
 # ------------------------------------------------------------------ the horse
 COATS, HAIR = ["horse_cream", "horse_black", "horse_grey", "horse_cream", "horse_bay"], ["hair_gilt", "hair_gilt", "hair_cream", "hair_gilt", "hair_cream"]
-CLOTHS = ["cloth_blue", "cloth_green", "cloth_red", "cloth_purple"]
-TRUNKS = [c.replace("horse", "trunk") for c in COATS]
+CLOTHS = [c.replace("horse", "saddle") for c in COATS]
 
 # Every section holds three abreast; where a chariot goes it takes the place of the inner two. The horses that ride outside a chariot are told first.
 ROW = lambda i: f"({i} < 2 ? 0 : ({i} - 2) % 3)"
@@ -49,16 +48,18 @@ hair = lambda thick, points, soft, z=0, grain="y": prism(thick, points, [0, 0, z
 GAIT = (0.125, -0.125) * 2  # how far each leg stands from the middle
 
 
-def galloper(n, locks, streams, soft=True):
-    """What all the horses have, their curves told by `n` points a side or fewer: the inner rows, half hidden, are drawn with fewer than the outer."""
-    edge = lambda r: r if soft else None
-    return [painted(0.17, H.evened(H.NECK, n + 4), round=0.065), painted(0.13, H.HEAD, round=edge(0.028)), *[painted(0.12, leg, z=z, round=edge(0.045)) for leg, z in zip(H.legs(n), GAIT)], *[through(0.09, hoof, "hoof_dark", z=z, round=0.014 if n > 5 else None) for hoof, z in zip(H.HOOVES, GAIT)], *[painted(0.034, H.EAR, z=z, round=0.012 if n > 5 else None) for z in (0.05, -0.05)],
-            *[hair(0.2 + 0.03 * (q % 2), lock, soft) for q, lock in enumerate(H.locks(n)) if q in locks], *[hair(0.1 - 0.01 * q, stream, soft, 0.02 * (q % 2)) for q, stream in enumerate(H.tail(n)) if q in streams], through(0.43, H.evened(H.SADDLE, n + 4) if n > 5 else H.SADDLE, "saddle_leather", round=edge(0.09))]
+def galloper(n, curls, locks, streams, soft=2):
+    """What all the horses have, their curves told by `n` points a side, those of the hair by `curls`. The outer ring has soft edges all over (2), the one behind it
+    where they show (1), the inner one, half hidden, none."""
+    edge = lambda r, least=1: r if soft >= least else None
+    return [painted(0.17, H.evened(H.NECK, n + 4), round=edge(0.065)), painted(0.132, H.HEAD, round=edge(0.017, 2)), *[painted(0.12, leg, z=z, round=edge(0.036, 2 if z > 0 else 3)) for leg, z in zip(H.legs(n), GAIT)], *[through(0.09, hoof, "hoof_dark", z=z, round=edge(0.014, 2 if z > 0 else 3)) for hoof, z in zip(H.HOOVES, GAIT)], *[painted(0.034, H.EAR, z=z, round=edge(0.012, 2 if z > 0 else 3)) for z in (0.05, -0.05)],
+            *[hair(0.2 + 0.03 * (q % 2), lock, soft) for q, lock in enumerate(H.locks(curls)) if q in locks], *[hair(0.1 - 0.01 * q, stream, soft, 0.02 * (q % 2)) for q, stream in enumerate(H.tail(curls)) if q in streams], painted(0.33, H.evened(H.TORSO, n + 7), round=edge(0.11)), through(0.43, H.evened(H.SADDLE, n + 4) if soft > 1 else H.SADDLE, "saddle_leather", round=edge(0.09))]
 
 
 animals = [
-    horse(galloper(6, range(5), range(3)), lathe(H.TRUNK, [0, 0.015, 0], TRUNKS, NEAR, turn=[90, 90, 0], pick="i", fit=True), painted(0.15, H.LID, round=0.008), hair(0.12, H.FORELOCK, True, grain="x"), through(0.36, H.ROLL, "saddle_leather", round=0.02), rod(0.018, H.STRAP, "saddle_leather", lv=NEAR), when="row < 1"),
-    horse(galloper(5, (0, 2, 3), (0,)), when="row == 1"), horse(galloper(4, (0, 2, 3), (0,), False), when="row > 1"), horse(painted(0.35, H.evened(H.TORSO, 12), round=0.09), through(0.4, H.CLOTH, CLOTHS, round=0.07, fit=True, pick="i + row"), when="row > 0"), horse(through(0.4, H.CLOTH, CLOTHS, [1, 1], pick="i + row")),
+    horse(galloper(7, 8, range(5), range(3)), painted(0.15, H.LID, round=0.008), hair(0.12, H.FORELOCK, True, grain="x"), through(0.36, H.ROLL, "saddle_leather", round=0.02), rod(0.018, H.STRAP, "saddle_leather", lv=NEAR), when="row < 1"),
+    horse(galloper(5, 6, (0, 2, 3), (0,), 1), when="row == 1"), horse(galloper(4, 5, (1, 3), (0,), 0), when="row > 1"),
+    horse(part("tube", CLOTHS, MID, (0, -0.002, 0), points=H.BARREL, path=[[x, 0, 0] for x in H.CLOTHED], fit=True, pick="i")),
     # its pole up to the crank, the rod below into the slot of the deck, the plank for the feet
     horse(part("tube", "twist_brass", MID, (0, 0, 0), points=eight(0, 0, 0.02847, 10), path=[[0, 0.14, 0], [0, "yk - hb", 0]], fit=True), rod(0.02, [[0, "0 - (hb - dk) - 0.22", 0], [0, -0.15, 0]], "graphite", lv=NEAR, sides=3), box(0.3, 0.022, 0.62, [0, -0.27, 0], "enamel_red", NEAR), painted(0.26, H.SHAPE, [1, 1]), painted(0.3, H.SHADE, FAR))]
 
@@ -74,7 +75,7 @@ def chariot():
         out += [prism(0.06, side, [0, 0, z], "fair_gold", NEAR), prism(0.075, [[R4(x * 0.94), R4(0.6 + (y - 0.6) * 0.93 - 0.02)] for x, y in side], [0, 0, z], "pa", MID), prism(0.09, leafwork(1, (-0.42, 0.5), [(-0.25, 0.3), (0.0, 0.24), (0.25, 0.34)], (0.5, 0.56), 0.09, 0.06), [0, 0, z], "fair_gold", NEAR)]
     out += [box(1.5, 0.05, 1.66, [0, 0.12, 0], "enamel_red", MID)]
     for x, way in ((0.38, 1), (-0.42, -1)):
-        out += [box(0.4, 0.27, 1.64, [x, 0.17, 0], "pa", NEAR, hide="bottom"), box(0.4, 0.1, 1.62, [x, 0.44, 0], "leather_red", MID, round=0.011), box(0.09, 0.56, 1.62, [x + way * 0.22, 0.5, 0], "leather_red", MID, round=0.011, turn=[0, 0, -10 * way], faces={"right" if way > 0 else "left": "panel_scroll_red"})]
+        out += [box(0.4, 0.27, 1.64, [x, 0.17, 0], "pa", NEAR, hide="bottom"), box(0.4, 0.1, 1.62, [x, 0.44, 0], "leather_red", MID, round=0.011), box(0.09, 0.56, 1.62, [x + way * 0.22, 0.5, 0], "leather_red", MID, turn=[0, 0, -10 * way], faces={"right" if way > 0 else "left": "panel_scroll_red"})]
     return out
 
 
@@ -101,13 +102,13 @@ def lettered(text, bay):
 
 def crest(rise, grow, m, lift, lv):
     """Half a section of the crest, from the dip at its left to the peak at its right or the other way round; x in widths of the facet."""
-    top = [[0.5, 0.77, 0, 0.045], [0.12, 0.64, 0, -0.04], [-0.3, 0.46, 0, 0.0], [-0.5, 0.43]] if rise else [[0.5, 0.43], [0.3, 0.46, 0, -0.04], [-0.12, 0.64, 0, 0.045], [-0.5, 0.77]]
-    return prism(0.03, [[0, 0], ["fw", 0], *[[f"{R4(x + 0.5)} * fw", R4(y + grow), *more] for x, y, *more in top]], ["-0.5 * fw", 0, lift], m, lv, fit=True)
+    top = [[q / 6 - 0.5, 0.6 - 0.17 * co(180 * q / 6)] for q in range(7)][::-1]
+    return prism(0.03, [[0, 0], ["fw", 0], *[[f"{R4((x if rise else -x) + 0.5)} * fw", R4(y + grow)] for x, y in (top if rise else top[::-1])]], ["-0.5 * fw", 0, lift], m, lv, fit=True)
 
 
 star = lambda y, r: [[R4((r if q % 2 == 0 else 0.41 * r) * co(90 + 36 * q)), R4(y + (r if q % 2 == 0 else 0.41 * r) * si(90 + 36 * q))] for q in range(10)]
 PALM = [[0.0, 0.1], [0.1, 0.17]] + [[R4(q_ * co(a)), R4(0.36 + q_ * si(a))] for a, q_ in [(-28 + 236 * q / 10, 0.3 if q % 2 == 0 else 0.2) for q in range(11)]] + [[-0.1, 0.17]]
-DROP = [[-0.5, 0.1]] + [[R4(-0.5 + (q + u) / 3), y] for q in range(3) for u, y in ((0.0, -0.04), (0.13, -0.17), (0.5, -0.28), (0.87, -0.17))] + [[0.5, -0.04], [0.5, 0.1]]
+DROP = [[-0.5, 0.1]] + [[R4(-0.5 + (q + u) / 3), y] for q in range(3) for u, y in ((0.0, -0.04), (0.22, -0.22), (0.5, -0.27), (0.78, -0.22))] + [[0.5, -0.04], [0.5, 0.1]]
 boards = [
     spins(lathe([["rb - 0.05", 0.75], ["rb - 0.05", 0], ["rb", 0], ["rb", 0.75]], [0, "yb", 0], "pa", ALL), lathe([["rb", -0.03], ["rb + 0.075", 0.03], ["rb + 0.01", 0.09]], [0, "yb", 0], "fair_gold", MID), lathe([["rb + 0.01", 0.67], ["rb + 0.075", 0.74], ["rb", 0.79]], [0, "yb", 0], "fair_gold", NEAR)),
     spins(lathe([["rb + 0.022", 0.125], ["rb + 0.022", 0.635]], [0, "yb", 0], "pb", ALL, count="ns", sweep="246 / ns", turn=[0, "(i + 1) * 360 / ns - 123 / ns - 90", 0])),
@@ -147,15 +148,14 @@ middle = [
     E8([prism(0.03, scaled(oval(14), "cw * 0.33", 0.42, 0, 1.38), [0, 0, 0.0], "fair_gold", NEAR), prism(0.04, scaled(oval(14), "(cw * 0.33 - 0.06)", 0.36, 0, 1.38), [0, 0, 0.004], "mirror_clean", NEAR), prism(0.024, [["-0.4 * cw", 0.24], ["0.4 * cw", 0.24], ["0.4 * cw", 0.86], ["-0.4 * cw", 0.86]], [0, 0, 0], ["pa", "cloth_blue", "cloth_green", "cloth_blue"], MID, pick="k"),
         prism(0.05, scaled(CROWN, "cw", 1, 0, T1 + 0.08), [0, 0, 0.03], "pa", NEAR), bulbs([["-0.48 * cw", T1 + 0.04, 0.08], ["0.48 * cw", T1 + 0.04, 0.08]], "right")], "rc", "dk"),
     E8([box(0.2, T1, 0.1, [0, 0, -0.02], "pa", MID, hide="top bottom"), bulbs([[0, 0.18, 0.03], [0, T1 - 0.05, 0.03]], "up")], f"rc * {C8}", "dk", True),
-    E8([prism(0.03, [["-0.3 * cw", 0.45], ["0.3 * cw", 0.45], ["0.3 * cw", "wt - 0.35"], ["-0.3 * cw", "wt - 0.35"]], [0, 0, 0], "fair_gold", NEAR), prism(0.04, [["-0.3 * cw + 0.06", 0.5], ["0.3 * cw - 0.06", 0.5], ["0.3 * cw - 0.06", "wt - 0.41"], ["-0.3 * cw + 0.06", "wt - 0.41"]], [0, 0, 0.004], ["cloth_blue", "cloth_green"], NEAR, pick="k")], "rc - 0.4", f"dk + {T1}"),
     E8([bulbs([[0, 0.12, 0.0], [0, "wt - 0.1", 0.0]], "up", rows=2)], f"(rc - 0.4) * {C8}", f"dk + {T1}", True)]
 
 # ------------------------------------------------------------------ deck with its star, chequered risers, poles at its edge
 deck = [
-    spins(cyl("rd - 0.02", 0.12, [0, "dk - 0.121", 0], "paint_ivory", ALL), lathe([["rd", "dk - 0.27"], ["rd", "dk"]], [0, 0, 0], "steps", ALL, fit=True), lathe([["rd", "dk - 0.03"], ["rd + 0.035", "dk - 0.015"], ["rd + 0.02", "dk + 0.008"], ["rd - 0.06", "dk + 0.003"]], [0, 0, 0], "steel_brushed", NEAR)),
+    spins(cyl("rd - 0.02", 0.12, [0, "dk - 0.121", 0], "paint_ivory", ALL), lathe([["rd", "dk - 0.27"], ["rd", "dk"]], [0, 0, 0], "steps", ALL, fit=True), lathe([["rd + 0.005", "dk - 0.035"], ["rd + 0.03", "dk + 0.005"], ["rd - 0.06", "dk + 0.003"]], [0, 0, 0], "steel_brushed", NEAR)),
     bays([prism(0.006, [["rc * tan(180 / ns)", "0 - rc"], [0, "0 - rd + 0.08"], ["0 - rc * tan(180 / ns)", "0 - rc"]][::-1], [0, 0.003, 0], "pa", MID, turn=[-90, 0, 0])], 0, "dk"),
     *[spins(lathe([[f"{r} + 0.03", "dk + 0.004"], [f"{r} - 0.03", "dk + 0.004"]], [0, 0, 0], "graphite", NEAR)) for r in ("r0", "(r0 - 0.92)", "(r0 - 1.84)")],  # the slots the rods run in
-    lathe([["rs", 0.012], ["rs", 0.282]], [0, 0, 0], "steps", ALL, fit=True), lathe([["rs + 0.03", 0.262], ["rs + 0.03", 0.284], ["rd - 0.1", 0.286]], [0, 0, 0], "enamel_red", ALL), cyl("rs - 0.06", 0.05, [0, 0, 0], "graphite", NEAR),
+    lathe([["rs", 0.012], ["rs", 0.282]], [0, 0, 0], "steps", ALL, fit=True), lathe([["rs + 0.03", 0.262], ["rs + 0.03", 0.284], ["rd - 0.1", 0.286]], [0, 0, 0], "enamel_red", ALL),
     bays([part("tube", "twist_brass_wide", MID, (0, 0, 0), points=eight(0, 0, 0.0366, 10), path=[[0, 0, 0], [0, "yb - dk + 0.06", 0]], fit=True), box(0.17, 0.045, 0.17, [0, 0, 0], "fair_gold", NEAR, taper=0.8), rod(0.03, [[0, 0, 0], [0, "yb - dk", 0]], "fair_gold", lv=FAR, sides=3)], "rd - 0.13", "dk")]
 
 # ------------------------------------------------------------------ the pay box in the corner beside it
@@ -169,7 +169,7 @@ def kiosk(px, pz, face, sign, wall="pc", trim="pa", roofs=("canvas_b", "canvas_a
     stands = lambda *parts: [{**p, "at": [px, p["at"][1] if base == 0 else f"{base} + {p['at'][1]}", pz]} for p in parts]
     block = lambda r, y, tall, m, lv=MID: prism(tall, [[R4(r * C8 * co(22.5 + q * 45)), R4(r * C8 * si(22.5 + q * 45))] for q in range(8)], [0, R4(y + tall / 2), 0], m, lv, turn=[-90, 0, 0])
     return [
-        stands(block(BR + 0.12, 0, 0.12, "graphite"), block(BR, 0.12, 0.95, wall, ALL), block(BR + 0.06, 1.05, 0.05, "oak_natural"), block(BR - 0.05, 1.1, 0.95, "glass_smoke", ALL), block(BR + 0.03, 2.05, 0.32, trim, ALL), lathe([[BR + 0.24, 2.33], [0.42, 2.72], [0.0, 3.05]], [0, 0, 0], roofs[0], ALL), lathe([[0.05, 3.0], [0.1, 3.08], [0.05, 3.16], [0, 3.17]], [0, 0, 0], "fair_gold", NEAR),
+        stands(block(BR + 0.12, 0, 0.12, "graphite"), block(BR, 0.12, 0.95, wall, ALL), block(BR + 0.06, 1.05, 0.05, "oak_natural"), block(BR - 0.05, 1.1, 0.95, "glass_smoke", ALL), block(BR + 0.03, 2.05, 0.32, trim, ALL), lathe([[BR + 0.24, 2.33], [0.42, 2.72], [0.0, 3.05]], [0, 0, 0], roofs[0], ALL), lathe([[0.05, 3.0], [0.1, 3.08], [0, 3.17]], [0, 0, 0], "fair_gold", NEAR),
                lathe([[BR + 0.27, 2.335], [0.43, 2.745], [0.05, 3.045]], [0, 0, 0], roofs[1], MID, count=8, sweep=22.5, turn=[0, "i * 45", 0])),
         sides([box(0.09, 0.95, 0.09, [0, 1.1, -0.05], trim, MID, hide="top bottom")], R4(BR * C8), True), sides([prism(0.03, scaled(oval(10), 0.18, 0.26, 0, 0.58), [0, 0, 0], ["cloth_blue", "cloth_green"], NEAR, pick="k"), bulbs([[-0.33, 2.27, 0.05], [0.33, 2.27, 0.05]], "right")], BR),
         ring(1, face, BR, base, [box(0.62, 0.03, 0.22, [0, 1.12, 0.12], "oak_natural", NEAR, round=0.006)] + plate(sign, 0.13, [0, 2.072, 0.045], "opal_lit", deep=0.02), mid=(px, pz))]

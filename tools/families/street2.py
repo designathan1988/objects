@@ -307,7 +307,7 @@ said = lambda which, text, high, y, m, share=0.84: round_word(text, f"min(ph * {
 def sun_disc(which, a0, y, rad, m, lift, lv=MID, n=9):
     """A round patch cut into upright slices, each flat and turned to its place on the column: its edge is a true circle. rad is a share of the poster's width."""
     if lv == MID:
-        return sun_disc(which, a0, y, rad, m, lift, NEAR, n) + sun_disc(which, a0, y, rad, m, lift, [1, 1], 3)
+        return sun_disc(which, a0, y, rad, m, lift, NEAR, n) + sun_disc(which, a0, y, rad, m, lift, [1, 1], 5)
     out, reach = [], "pa / 57.3 * rd"
     for j in range(n):
         us = [-1 + 2 * (j + q / 2) / n for q in range(3)]

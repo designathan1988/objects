@@ -13,7 +13,7 @@
   {"id": "w", "name": {"pt": "Largura da copa", "en": "Crown width"}, "type": "length", "unit": "m", "min": 2, "max": 9, "step": 0.01, "default": 5.5, "handle": {"axis": "r", "still": "middle"}},
   {"id": "kind", "name": {"pt": "Tipo de folha", "en": "Leaf type"}, "type": "choice", "default": "feather", "options": [{"id": "feather", "name": {"pt": "Pluma (jerivá)", "en": "Feather (queen palm)"}}, {"id": "fan", "name": {"pt": "Leque (carnaúba)", "en": "Fan (carnauba)"}}]},
   {"id": "stems", "name": {"pt": "Troncos", "en": "Stems"}, "type": "count", "unit": "count", "min": 1, "max": 5, "step": 1, "default": 1},
-  {"id": "d", "name": {"pt": "Diâmetro do tronco", "en": "Trunk diameter"}, "type": "length", "unit": "m", "min": 0.08, "max": 0.4, "step": 0.01, "default": 0.24},
+  {"id": "d", "name": {"pt": "Diâmetro do tronco", "en": "Trunk diameter"}, "type": "length", "unit": "m", "min": 0.08, "max": 0.4, "step": 0.01, "default": 0.3},
   {"id": "fronds", "name": {"pt": "Folhas", "en": "Leaves"}, "type": "count", "unit": "count", "min": 8, "max": 24, "step": 1, "default": 20},
   {"id": "lean", "name": {"pt": "Inclinação", "en": "Lean"}, "type": "angle", "unit": "deg", "min": 0, "max": 20, "step": 1, "default": 3},
   {"id": "leaf", "name": {"pt": "Folha", "en": "Leaf"}, "type": "material", "kinds": ["crown"], "default": "crown_mid"},

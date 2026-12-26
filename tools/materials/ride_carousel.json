@@ -18,9 +18,9 @@
 ["hair_cream", "paint", "#ffeec4", "strands", 0.3, 0, null, null, {"tile_m": 0.16}],
 ["hair_dark", "paint", "#5a3a26", "strands", 0.3, 0, null, null, {"tile_m": 0.16}],
 ["hoof_dark", "paint", "#231c1c", null, 0.3, 0, null, null],
-["trunk_cream", "paint", "#ffffff", "trunk_cream", 0.24, 0, null, null, {"tile_m": 1.4, "coat": 0.35}],
-["trunk_black", "paint", "#ffffff", "trunk_black", 0.24, 0, null, null, {"tile_m": 1.4, "coat": 0.35}],
-["trunk_grey", "paint", "#ffffff", "trunk_grey", 0.24, 0, null, null, {"tile_m": 1.4, "coat": 0.35}],
-["trunk_bay", "paint", "#ffffff", "trunk_bay", 0.24, 0, null, null, {"tile_m": 1.4, "coat": 0.35}],
+["saddle_cream", "paint", "#ffffff", "saddle_cream", 0.3, 0, null, null, {"tile_m": 1.25}],
+["saddle_black", "paint", "#ffffff", "saddle_black", 0.3, 0, null, null, {"tile_m": 1.25}],
+["saddle_grey", "paint", "#ffffff", "saddle_grey", 0.3, 0, null, null, {"tile_m": 1.25}],
+["saddle_bay", "paint", "#ffffff", "saddle_bay", 0.3, 0, null, null, {"tile_m": 1.25}],
 ["saddle_leather", "paint", "#b3161e", null, 0.26, 0, null, null, {"coat": 0.3}]
 ]}
