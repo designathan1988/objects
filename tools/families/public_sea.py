@@ -89,7 +89,7 @@ def mound(wide, deep, high, seed, m="rock", lv=MID, rows=(1.12, 0.88, 0.62, 0.36
     return shell(around + 1, net, 0.03, [0, 0, 0], m, lv, steps=2, hide=["back", "bottom"])
 
 
-def twig(foot, way, long, r, bend, m, n=8, lv=NEAR, sway=0.0, rows=((0, 1.2), (0.34, 1.0), (0.68, 0.92), (0.9, 0.8), (1.0, 0.36))):
+def twig(foot, way, long, r, bend, m, n=8, lv=NEAR, sway=0.0, rows=((0, 1.2), (0.36, 1.0), (0.7, 0.92), (0.93, 0.78), (0.985, 0.46), (1.0, 0.04))):
     """One arm of a coral, told from its round tip back to its `foot`, because its picture begins with the pale tip: it bends upwards by `bend` and to one side by `sway`."""
     d = [w / math.hypot(*way) for w in way]
     at = arm_at(foot, d, long, bend, sway)
@@ -97,7 +97,7 @@ def twig(foot, way, long, r, bend, m, n=8, lv=NEAR, sway=0.0, rows=((0, 1.2), (0
 
 
 arm_at = lambda foot, d, long, bend, sway: lambda t: [foot[k] + d[k] * long * t + (d[2], 0, -d[0])[k] * sway * long * math.sin(2.6 * t) + (bend * long * t * t if k == 1 else 0) for k in range(3)]
-KNOB = ((0, 1.1), (0.7, 0.9), (1.0, 0.4))
+KNOB = ((0, 1.1), (0.72, 0.9), (0.95, 0.5), (1.0, 0.05))
 
 
 def staghorn(r, seed, m, many=7, up=1.0, bend=0.35, thick=0.04):
@@ -118,7 +118,7 @@ def staghorn(r, seed, m, many=7, up=1.0, bend=0.35, thick=0.04):
     return out
 
 
-brain = lambda r, m: body([(0, -0.1 * r, 0, r * 0.86, r * 0.8, r * 0.8, 0.1), (0, 0.18 * r, 0, r, r * 0.93, r * 0.93, 0.13), (0.02 * r, 0.5 * r, 0, r * 0.88, r * 0.84, r * 0.82, 0.12), (0.02 * r, 0.74 * r, 0, r * 0.56, r * 0.54, r * 0.52, 0.08), (0.01 * r, 0.84 * r, 0, r * 0.18, r * 0.18, r * 0.18, 0)], m, NEAR, 24, 1, folds=6, twist=14, hide=["bottom"])  # a dome in six soft lobes
+brain = lambda r, m: body([(0, -0.62 * r, 0, r * 0.62, r * 0.6, r * 0.6, 0.06), (0, -0.2 * r, 0, r * 0.9, r * 0.86, r * 0.86, 0.12), (0, 0.16 * r, 0, r, r * 0.94, r * 0.94, 0.13), (0.02 * r, 0.5 * r, 0, r * 0.88, r * 0.84, r * 0.82, 0.12), (0.02 * r, 0.74 * r, 0, r * 0.56, r * 0.54, r * 0.52, 0.08), (0.01 * r, 0.84 * r, 0, r * 0.18, r * 0.18, r * 0.18, 0), (0.01 * r, 0.85 * r, 0, r * 0.02, r * 0.02, r * 0.02, 0)], m, NEAR, 24, 2, folds=6, twist=14, hide=["bottom"])  # a dome in six soft lobes
 
 
 def plates(r, seed, m):
@@ -142,7 +142,7 @@ def fingers(r, seed, m, many=9):
         a, d = 137.5 * q, r * 0.26 * math.sqrt(q)
         x, z, t, high = d * si(a), d * co(a), r * c.uniform(0.2, 0.28), r * c.uniform(0.42, 0.86) * (1.1 - 0.35 * d / r)
         lean, b = c.uniform(0.04, 0.12) * r, a + c.uniform(-40, 40)
-        rows = [(-0.25, 0.8, 0), (high * 0.35, 1.0, 0.3), (high * 0.62, 0.84, 0.6), (high * 0.86, 1.02, 0.9), (high * 1.0, 0.72, 1.0), (high * 1.05, 0.24, 1.0)]
+        rows = [(-0.25, 0.8, 0), (high * 0.35, 1.0, 0.3), (high * 0.62, 0.84, 0.6), (high * 0.86, 1.02, 0.9), (high * 0.99, 0.74, 1.0), (high * 1.045, 0.36, 1.0), (high * 1.055, 0.03, 1.0)]
         out.append(body([(x + lean * k * si(b), y, z + lean * k * co(b), t * w, t * w * c.uniform(0.9, 1.1), t * w) for y, w, k in rows[::-1]], m, NEAR, 8, 1, hide=["top"], fit=True))
     return out
 
