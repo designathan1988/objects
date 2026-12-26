@@ -212,7 +212,7 @@ class Relief:
         rng, h = np.random.default_rng(seed), blur(self.h, 1.5)
         hidden = np.clip(sum(np.clip(blur(h, r) - h, 0, None) * f for r, f in ((4, 0.9), (12, 1.0), (30, 0.9))), 0, 1)
         grain = blur(rng.random(h.shape) - 0.5, 1.2) * 2.2 + blur(rng.random(h.shape) - 0.5, 14) * 12
-        ao = np.clip(1 - 1.25 * hidden, 0.12, 1)
+        ao = np.clip(1.06 - 2.3 * hidden, 0.10, 1)
         light = (0.62 + 0.22 * grain) * (0.26 + 0.74 * ao) * (0.92 + 0.14 * np.clip(h, 0, 1))
         light *= 0.46 / light.mean()
         dx, dy = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * deep / 2 + (np.roll(grain, -1, 1) - grain) * 0.3, (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * deep / 2 + (np.roll(grain, -1, 0) - grain) * 0.3

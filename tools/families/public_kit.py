@@ -177,3 +177,15 @@ def posed(parts, m, at=(0, 0, 0), **own):
         turn = [math.degrees(math.atan2(t[2][1], t[2][2])), math.degrees(y_), math.degrees(math.atan2(t[1][0], t[0][0]))] if abs(t[2][0]) < 0.99999 else [math.degrees(math.atan2(-t[1][2], t[1][1])), math.degrees(y_), 0]
         out.append({**p, "at": [put(at[0], x), put(at[1], y - half), put(at[2], z)], "turn": [R4(q) for q in turn], **own})
     return out
+
+
+def scaled(parts, k):
+    """Parts told in plain numbers, all their measures times `k`."""
+    times_ = lambda q: R4(q * k) if not isinstance(q, (list, tuple)) else [times_(w) for w in q]
+    out = []
+    for p in flat_list(parts):
+        q = {**p, **{a: times_(p[a]) for a in ("at", "size", "path", "radius", "thick", "holes", "round") if a in p}}
+        if "points" in p:
+            q["points"] = [[*times_(w[:3]), *w[3:]] for w in p["points"]] if p["shape"] == "skin" else times_(p["points"])
+        out.append(q)
+    return out

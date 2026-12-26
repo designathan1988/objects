@@ -158,7 +158,8 @@ vault_groin = recipe("vault_groin", "Groin vault", M + "crypts and aisles with b
     [web(NEAR, steps=2), web([1, 1], steps=1),
      # from afar: each web one bent sheet
      [shell(5, [q for v in (1, 0.02) for q in [[times("hx" if f == 0 else "hz", -s * v), f"spring + {times('ri', math.sqrt(max(0, 1 - (s * v) ** 2)))} + {times('dome', 1 - v * v)}", times("hz" if f == 0 else "hx", v)] for s in (-1, -0.72, 0, 0.72, 1)]], "tw", ["-gx + px * (b % nx + 0.5)", 0, "-gz + pz * (floor(b / nx) + 0.5)"], "web", FAR, let=dict(b="floor(i / 2)"), count="2 * nx * nz", turn=[0, f"{90 * f} + 180 * (i % 2)", 0], hide="left right top bottom", flat=True) for f in (0, 1)],
-     on(WHEN_ARCH, [[arch(a, lv, "as_ - 0.012", "0.03", "(ad - 0.006)", "stone", st, o, when=("l == 0 || l == %s" % dict(x="nz", z="nx")[a]) if lv == FAR else None) for a in "xz" for lv, st, o in ((NEAR, 8, 1 / cos(11.25)), ([1, 1], 7, 1), (FAR, 3, 1))],
+     on(WHEN_ARCH, [[arch(a, lv, "as_ - 0.012", "0.03", "(ad - 0.006)", "stone", st, o, when=c.replace("LAST", dict(x="nz", z="nx")[a]) if c else None) for a in "xz"
+          for lv, st, o, c in ((NEAR, 8, 1 / cos(11.25), None), ([1, 1], 12, 1, "!many"), ([1, 1], 7, 1, "many"), (FAR, 3, 1, "l == 0 || l == LAST"))],
          [voussoirs(a, ["stone", "second"], NEAR, "as_", "0", 1, pick="arches == 1 ? s % 2 : 0", count=f"many ? 0 : {c}", round=0.005) for a, c in (("x", "nx * (nz + 1) * sx"), ("z", "nz * (nx + 1) * sz"))],
          [voussoirs(a, "second", [1, 1], "as_", "0.002", f"(({s} - 1) / 2)", count=f"arches == 1 && !many ? {c} * ({s} - 1) / 2 : 0") for a, s, c in (("x", "sx", "nx * (nz + 1)"), ("z", "sz", "nz * (nx + 1)"))],
          [comb(a, "second", MID, "as_", count=f"arches == 1 && many ? {c} : 0") for a, c in (("x", "nx * (nz + 1)"), ("z", "nz * (nx + 1)"))]]),

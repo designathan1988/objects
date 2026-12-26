@@ -32,8 +32,8 @@ half = lambda axis, i: f"(b{axis} - ({i}) * s{axis})"
 def terrace(levels, bend):
     """One terrace: a leaning face, a fillet over it, and a cornice of upright darker stones."""
     go = lambda material, y, pts: part("tube", material, levels, [0, f"(i + {y}) * t1", 0], points=[[a, f"({b} - {y}) * t1"] for a, b in pts], path=ring(half("x", "i"), half("z", "i"), 0, "cz"), count="tn", bend=bend)
-    return go("stone", 0.4, [["0", 0], ["-0.77 * lean", 0.77], ["-lean - 0.6", 0.77], ["-lean - 0.6", 0]]), go("stone", 0.8, [["-0.77 * lean + 0.10", 0.77], ["-0.83 * lean + 0.10", 0.83], ["-lean - 0.6", 0.83], ["-lean - 0.6", 0.77]]), \
-        go("dark", 0.9, [["-0.83 * lean + 0.19", 0.83], ["-lean + 0.17", 1], ["-lean - 0.6", 1], ["-lean - 0.6", 0.83]])
+    return go("stone", 0.4, [["0", 0], ["-cb * lean", "cb"], ["-lean - 0.6", "cb"], ["-lean - 0.6", 0]]), go("stone", 0.8, [["-cb * lean + 0.10", "cb"], ["-ca * lean + 0.10", "ca"], ["-lean - 0.6", "ca"], ["-lean - 0.6", "cb"]]), \
+        go("dark", 0.9, [["-ca * lean + 0.19", "ca"], ["-lean + 0.17", 1], ["-lean - 0.6", 1], ["-lean - 0.6", "ca"]])
 
 
 def stairs(k, yaw, n_, cx, e, foot, when, cz_):
@@ -76,8 +76,9 @@ def temple(cx, when):
         b(f"{x} - {wl} - {dw} / 2 + 0.02", f"{y1} - {y0} - 0.3", 0.6, [f"(i == 0 ? -1 : 1) * ({x} - {wl} + {dw} / 2) / 2", f"{y0} + 0.3", "0.08 * td_"], lv=NEAR, count=2, hide="bottom top"),
         b(f"{dw} + 0.02", f"{y1} - {door}", 0.56, [0, door, "0.08 * td_"], lv=NEAR, hide="top left right"),
         # frieze, mouldings, roof
-        moulding([[0, 0], [0.16, 0.0], [0.26, "0.07 * th"], [0.13, "0.07 * th + 0.03"], [0.13, "0.115 * th"], [0.0, "0.115 * th + 0.03"], [0.0, "0.29 * th"], [0.14, "0.29 * th"], [0.14, "0.335 * th"], [-0.9, "0.335 * th"], [-0.9, 0]], x, z, "stone", ALL, y1, "cz", cx),
-        moulding([[0.0, 0], [0.17, 0], [0.42, "0.105 * th"], [-1.2, "0.105 * th"], [-1.2, 0]], x, z, "dark", ALL, "hh + th - 0.105 * th", "cz", cx),
+        moulding([[0, 0], [0.16, 0.0], [0.26, "0.075 * th"], [-0.9, "0.075 * th"], [-0.9, 0]], x, z, "dark", ALL, y1, "cz", cx),
+        moulding([[0.13, "0.075 * th"], [0.13, "0.115 * th"], [0.0, "0.115 * th + 0.03"], [0.0, "0.29 * th"], [0.14, "0.29 * th"], [0.14, "0.335 * th"], [-0.9, "0.335 * th"], [-0.9, "0.075 * th"]], x, z, "stone", ALL, y1, "cz", cx),
+        moulding([[0.0, 0], [0.18, 0], [0.32, "0.105 * th"], [-1.2, "0.105 * th"], [-1.2, 0]], x, z, "dark", ALL, "hh + th - 0.105 * th", "cz", cx),
         b("tw_ - 1.0", "0.12 * th", "td_ - 1.0", [0, "hh + th - 0.125 * th", 0], "stone", ALL),
         b("tw_ - 2 * wl + 0.1", 0.12, "td_ - 2 * wl + 0.1", [0, f"{y1} - 0.1", 0], "stone", NEAR, hide="left right front back top"),
         # raised fields of the frieze, four faces
@@ -98,7 +99,7 @@ pyramid_stepped = recipe("pyramid_stepped", "Stepped pyramid", M + "bases of 15 
      box(f"2 * {half('x', 'i')}", "t1", f"2 * {half('z', 'i')}", [0, "i * t1", "cz"], "stone", FAR, count="tn", taper=f"({half('x', 'i')} - lean + 0.17) / {half('x', 'i')}", hide="bottom", joined=True),
      box("2 * (tx - 0.3)", 0.3, "2 * (tz - 0.3)", [0, "hh - 0.292", "cz"], "steps", ALL, hide="bottom left right front back", joined=True),
      # the fields that hang from the band and leave sunken ones between them
-     box("pw_", "0.545 * t1", 0.32, on_face("sd * (u0 + (l_ - u0 - 1.1) * (j * 2 + 1.5) / (2 * m_))", "(tt + 0.215) * t1", "o_ - 0.4875 * lean + 0.06", "yaw", "cz"), "stone", MID,
+     box("pw_", "(cb - 0.225) * t1", 0.32, on_face("sd * (u0 + (l_ - u0 - 1.1) * (j * 2 + 1.5) / (2 * m_))", "(tt + 0.215) * t1", "o_ - (0.215 + cb - 0.01) / 2 * lean + 0.06", "yaw", "cz"), "stone", MID,
          let=dict(f="i % 8", yaw="floor(f / 2) * 90", sd="f % 2 == 0 ? -1 : 1", j="floor(i / 8) % 4", tt="floor(i / 32)", ax="yaw % 180", l_=f"ax == 0 ? {half('x', 'tt')} : {half('z', 'tt')}", o_=f"ax == 0 ? {half('z', 'tt')} : {half('x', 'tt')}", open_="stairs == 0 || (stairs == 1 && yaw == 0)", u0="stairs == 2 && yaw == 0 ? xo + ws / 2 + bal : open_ ? ws / 2 + bal : 0", m_="clamp(round((l_ - u0 - 1.1) / 4.6), 1, 4)", pw_="(l_ - u0 - 1.1) / (2 * m_) * 1.05"),
          count="panels ? 32 * tn : 0", when="j < m_ && l_ - u0 > 2.6", turn=["-atan2(lean, t1)", "yaw", 0], hide="back top", grain="x"),
      stairs(0, "s * 180", "stairs == 0 ? 2 : 1", "0", "tz", "zf_", "stairs < 2", "cz"),
@@ -112,7 +113,7 @@ pyramid_stepped = recipe("pyramid_stepped", "Stepped pyramid", M + "bases of 15 
          dz_="nz == 1 ? d / 2 + 2 : d / 2", pz="nz > 0 ? max(min(4.4, 0.17 * min(hh, d / 2)), (0.6 * (tn - 1) + dz_ - max(min(tminz, dz_ - 0.3 * hh - 3), dz_ - 1.05 * hh, 2.6)) / tn) : 0",
          bx="(w - nx * px) / 2", bz="(d - nz * pz) / 2", cz="nz == 1 ? -pz / 2 : 0", zf_="bz + pz",
          tx="clamp(max(tmin, bx + px - 1.05 * hh), 2.6, max(bx - 0.3 * hh, 2.6))", tz="clamp(max(tminz, zf_ - 1.05 * hh), 2.6, max(bz - 0.3 * hh, 2.6))",
-         lean="min(0.27 * t1, 0.62 * min(bx - tx, bz - tz) / tn)", sx="(bx - tx - lean) / (tn - 1)", sz="(bz - tz - lean) / (tn - 1)",
+         lean="min(0.27 * t1, 0.62 * min(bx - tx, bz - tz) / tn)", ca="1 - min(0.17, 0.55 / t1)", cb="ca - min(0.06, 0.2 / t1)", sx="(bx - tx - lean) / (tn - 1)", sz="(bz - tz - lean) / (tn - 1)",
          bal="clamp(sw * 0.14, 0.45, 1.3)", ws="min(sw, (twin ? tx - 0.5 : 2 * min(tx, nx > 0 ? tz : tx) - 0.4) - 2 * bal)", ns="clamp(round(hh / 0.262), 6, 118)", hs="hh / ns",
          tw_="min(tt_, twin ? min(tx - 0.6, ws + 2 * bal - 0.5) : 2 * (tx - 0.7))", td_="min(tt_ * 0.84, 2 * (tz - 0.7))", xo="ws / 2 + bal + 0.01", wl="min(0.85, 0.13 * min(tw_, td_))", cols="tw_ > 6.2 ? 2 : 0", dw_="clamp(tw_ * 0.12, 0.8, 1.6)", side_="cols > 0 ? tw_ / 2 - 1.5 * dw_ - 1.24 : (tw_ - dw_) / 2"),
     anchors=[anchor("top", "stand", [0, "hh", "cz + tz - 0.6"], 0), anchor("foot", "stand", [0, 0, "d / 2 - 0.2"], 180, when="stairs < 2")],

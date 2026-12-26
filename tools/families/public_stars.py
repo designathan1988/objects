@@ -4,7 +4,8 @@ The hall is round about the origin; its door is in front (+z). Usage: python3 to
 from public_kit import *
 
 MIDONLY = [1, 1]
-PY = "(hs - 0.05)"  # the machine turns about a point at the height of the horizon
+PY = "py_"  # the machine turns about a point a little over the horizon
+BIG = 1.25  # the machine with two balls is told 3.5 m long and drawn 4.4
 # ------------------------------------------------------------------ what both machines are made of
 wheel_ = lambda line, m="body", lv=NEAR, n=16, x=0.0, z=0.0, **k: skin([[x, R4(y), z] for _, y in line], [[R4(r), R4(r)] for r, _ in line], [0, 0, 0], m, lv, around=n, steps=1, **k)  # turned round an upright line: (radius, height) from below upwards
 on_ball = lambda th, ph: (si(th) * si(ph), co(th), si(th) * co(ph))  # a direction, th degrees from the top
@@ -17,22 +18,25 @@ def on_dir(d, r, parts, spin=0.0):
     return posed(parts, m, [R4(q / l * r) for q in d])
 
 
-def lens(r, n=12, high=0.05):
-    """The mount of a lens: a flange, a stepped collar, the glass sunk in it."""
-    return [wheel_([(r, -0.02), (r, 0.012), (r * 0.88, 0.015), (r * 0.8, high * 0.62), (r * 0.62, high * 0.66), (r * 0.58, high)], "body", n=n, hide=["bottom"]), wheel_([(r * 0.47, high - 0.002), (r * 0.3, high + 0.006)], "lens_dark", n=n, hide=["bottom"])]
+plate_ = lambda r, y0, y1, m="body", n=12: skin([[0, R4(y0), 0], [0, R4(y1), 0]], [[R4(r), R4(r)], [R4(r), R4(r)]], [0, 0, 0], m, NEAR, around=n, steps=1, hide=["bottom"])  # one step of something turned: its edge stays sharp
 
 
-small_lens = lambda r, high=0.03: [wheel_([(r, -0.01), (r, high), (r * 0.7, high + 0.004)], "star_dark", n=8, hide=["bottom"]), wheel_([(r * 0.62, high + 0.003), (r * 0.4, high + 0.008)], "lens_dark", n=8, hide=["bottom"])]
-lid = lambda r, high=0.022: [wheel_([(r, -0.02), (r, high * 0.7), (r * 0.94, high)], "body", n=20, hide=["bottom"]), wheel_([(r * 0.16, high), (r * 0.14, high + 0.012)], "steel_brushed", n=8, hide=["bottom"])]
+def lens(r, n=12, high=0.044, m="body", ring_m="star_dark"):
+    """The mount of a lens: a flat flange, a collar on it, the glass in the collar."""
+    return [plate_(r, -0.025, high * 0.36, m, n), plate_(r * 0.66, high * 0.3, high, ring_m, n), plate_(r * 0.5, high * 0.9, high + 0.003, "lens_dark", n)]
+
+
+small_lens = lambda r, high=0.03: [plate_(r, -0.012, high, "star_dark", 8), plate_(r * 0.66, high - 0.002, high + 0.004, "lens_dark", 8)]
+lid = lambda r, high=0.022, m="body": [plate_(r, -0.025, high * 0.7, m, 20), plate_(r * 0.16, high * 0.6, high + 0.012, "steel_brushed", 8)]
 tube_up = lambda r, high, m="star_dark", n=10: [wheel_([(r * 0.8, 0), (r, 0.01), (r, high - 0.03), (r * 1.08, high - 0.028), (r * 1.08, high)], m, n=n), wheel_([(r * 0.8, high), (r * 0.5, high + 0.006)], "lens_dark", n=n, hide=["bottom"])]
-globe = lambda r, y, m="body", n=14, x=0.0, z=0.0: wheel_([(r * si(a), y - r * co(a)) for a in (12, 40, 65, 90, 115, 140, 168)], m, n=n, x=x, z=z)
+globe = lambda r, y, m="body", n=12, x=0.0, z=0.0: wheel_([(r * si(a), y - r * co(a)) for a in (12, 40, 65, 90, 115, 140, 168)], m, n=n, x=x, z=z)
 
 # ------------------------------------------------------------------ the machine with two star balls
 BALL, BR = 1.24, 0.36  # how far the middle of a star ball is from the pivot; its radius
 
 
 def star_ball(first):
-    out = [ball(BR, [0, BALL, 0], "body", NEAR)]
+    out = [wheel_([(BR * si(a), BALL - BR * co(a)) for a in range(4, 180, 19)] + [(BR * si(178), BALL + BR * co(2))], "body", n=24)]
     at_ = lambda th, ph, parts, spin=0: posed(on_dir(on_ball(th, ph), BR, parts, spin), about(1, 0), [0, BALL, 0])
     for q in range(5):
         out.append(at_(40, 72 * q + first, lens(0.088)))
@@ -94,75 +98,76 @@ trunnion = lambda s: [posed([wheel_([(0.19, 0.5), (0.19, 0.6), (0.15, 0.62), (0.
                       box(0.22, 0.17, 0.26, [s * 1.02, 0.16, -0.05], "star_dark", NEAR), box(0.02, 0.05, 0.08, [s * 1.135, 0.22, -0.05], "steel_brushed", NEAR), posed(tube_up(0.062, 0.24), about(2, -8 * s), [s * 1.1, 0.17, 0.16]), box(0.34, 0.016, 0.3, [s * 1.12, 0.155, 0.05], "steel_brushed", NEAR),
                       posed([wheel_([(0.15, 0), (0.16, 0.012), (0.15, 0.024)], "steel_brushed", n=16)], about(0, 0), [s * 1.16, -0.29, 0.0]), box(0.13, 0.09, 0.12, [s * 1.16, -0.265, 0.0], "star_dark", NEAR)]
 FOOT = 0.66  # how far the feet of a trestle stand apart, half
-trestle = lambda s: [*[rod(0.036, [[R4(s * 1.02), PY + " - 0.12", R4(f * 0.07)], [R4(s * 1.2), 0.02, R4(f * FOOT)]], "star_grey", lv=MID, sides=8) for f in (1, -1)], *[rod(0.012, [[R4(s * (1.02 + 0.18 * t)), f"{PY} * {R4(1 - t)} - {R4(0.12 * (1 - t))}", R4(f * (0.07 + (FOOT - 0.07) * t))] for f in (-1, 1)], "star_grey", lv=NEAR) for t in (0.3, 0.62)],
-                     *[rod(0.004, [[R4(s * (1.02 + 0.18 * t)), f"{PY} * {R4(1 - t)} - {R4(0.12 * (1 - t))}", R4(f * g * (0.07 + (FOOT - 0.07) * t))] for t, g in ((0.62, 1), (0.98, -1))], "steel_brushed", lv=NEAR) for f in (1, -1)], *[box(0.2, 0.02, 0.2, [R4(s * 1.2), 0, R4(f * FOOT)], "star_dark", NEAR) for f in (1, -1)]]
+leg_at = lambda s, f, u: [R4(BIG * s * (1.02 + 0.18 * u)), f"({PY} - 0.15) * {R4(1 - u)} + 0.02" if u < 1 else 0.02, R4(BIG * f * (0.07 + (FOOT - 0.07) * u))]  # a point of a leg, u from its head to its foot
+trestle = lambda s: [*[rod(0.042, [leg_at(s, f, 0), leg_at(s, f, 1)], "star_grey", lv=MID, sides=8) for f in (1, -1)], *[rod(0.014, [leg_at(s, -1, u), leg_at(s, 1, u)], "star_grey", lv=NEAR) for u in (0.3, 0.62)], *[rod(0.005, [leg_at(s, f, 0.62), leg_at(s, -f, 0.98)], "steel_brushed", lv=NEAR) for f in (1, -1)],
+                     *[box(0.24, 0.02, 0.24, [R4(BIG * s * 1.2), 0, R4(BIG * f * FOOT)], "star_dark", NEAR) for f in (1, -1)]]
 
 # ------------------------------------------------------------------ the modern one: a single ball full of unequal lenses, a slit round its waist, and the planets in a row of cases beside it
 MR = 0.52
-SIZES = (0.082, 0.03, 0.055, 0.036, 0.07, 0.026, 0.048, 0.03)
+KINDS = (("lens", 0.088), ("small", 0.026), ("blank", 0.062), ("lens", 0.05), ("small", 0.032), ("lens", 0.07), ("blank", 0.04), ("small", 0.024))
 
 
-def many_lenses():
-    out, n = [], 64
+def many_lenses(n=104):
+    out = []
     for q in range(n):
         y = 1 - 2 * (q + 0.5) / n
-        if abs(y) < 0.17:
+        if abs(y) < 0.16:
             continue
-        th, ph, r = math.degrees(math.acos(y)), (q * 137.508) % 360, SIZES[q % 8]
-        out.append(on_dir(on_ball(th, ph), MR, lens(r, 12, 0.045) if r > 0.045 else small_lens(r, 0.022)))
+        th, ph, (kind, r) = math.degrees(math.acos(y)), (q * 137.508) % 360, KINDS[(q * 3) % 8]
+        out.append(on_dir(on_ball(th, ph), MR, lens(r, 12 if r > 0.055 else 10, 0.04, "star_grey") if kind == "lens" else small_lens(r, 0.02) if kind == "small" else [plate_(r, -0.02, 0.01, "star_grey", 12), plate_(r * 0.2, 0.005, 0.018, "star_dark", 6)]))
     return out
 
 
-single = [ball(MR, [0, 0, 0], "body", ALL), many_lenses(), wheel_([(MR - 0.01, -0.075), (MR + 0.014, -0.07), (MR + 0.014, -0.016), (MR - 0.02, -0.012)], "star_grey", NEAR, n=32, hide=["bottom", "top"]), wheel_([(MR - 0.02, 0.012), (MR + 0.014, 0.016), (MR + 0.014, 0.07), (MR - 0.01, 0.075)], "star_grey", NEAR, n=32, hide=["bottom", "top"]), wheel_([(MR + 0.002, -0.014), (MR + 0.002, 0.014)], "lens_dark", NEAR, n=32, hide=["bottom", "top"])]
+single = [ball(MR, [0, 0, 0], "body", [1, 2]), wheel_([(MR * si(a), -MR * co(a)) for a in range(3, 180, 14)] + [(MR * si(178), MR * co(2))], "body", n=30), many_lenses(), wheel_([(MR - 0.01, -0.075), (MR + 0.014, -0.07), (MR + 0.014, -0.016), (MR - 0.02, -0.012)], "star_grey", NEAR, n=32, hide=["bottom", "top"]), wheel_([(MR - 0.02, 0.012), (MR + 0.014, 0.016), (MR + 0.014, 0.07), (MR - 0.01, 0.075)], "star_grey", NEAR, n=32, hide=["bottom", "top"]), wheel_([(MR + 0.002, -0.014), (MR + 0.002, 0.014)], "lens_dark", NEAR, n=32, hide=["bottom", "top"])]
 yoke = [*[q for s in (1, -1) for q in (posed([wheel_([(0.12, MR - 0.03), (0.12, MR + 0.07), (0.07, MR + 0.08), (0.07, MR + 0.12)], "star_dark", n=12)], about(2, -90 * s)), box(0.12, 0.3, 0.2, [s * (MR + 0.13), -0.14, 0], "star_grey", MID), box(0.05, 0.05, 0.16, [s * (MR + 0.2), -0.02, 0.05], "steel_brushed", NEAR))]]
 struts = [rod(0.021, [[R4(s * (MR + 0.13)), PY + " - 0.12", 0], [R4(s * (MR + 0.02) + x), 1.0, z]], "star_grey", lv=MID, sides=8) for s in (1, -1) for x, z in ((0.1, 0.42), (0.1, -0.42), (-0.16 * s, 0.5), (-0.16 * s, -0.5))]
 plinth = [lathe(closed([0, 0], [0.86, 0], [0.86, 0.08], [0.82, 0.09], [0.82, 0.9], [0.87, 0.92], [0.87, 0.99], [0, 1.0])[:-1], [0, 0, 0], "star_dark", MID), *[posed([box(0.4, 0.62, 0.012, [0, 0.18, 0.818], "star_grey", NEAR, hide="back"), box(0.26, 0.03, 0.02, [0, 0.66, 0.828], "steel_brushed", NEAR, hide="back")], about(1, 45 * q)) for q in range(8)]]
 case_ = curved([(-0.26, 0), (0.26, 0), (0.26, 0.6, 0.12), (-0.26, 0.6, 0.12)], 4)
-cases = [box(1.16, 0.99, 0.62, [1.5, 0, 0], "star_dark", MID), box(1.2, 0.05, 0.66, [1.5, 0.98, 0], "star_grey", NEAR), *[q for w in range(5) for q in (prism(0.17, case_, [R4(1.08 + 0.21 * w), 1.09, 0], "star_grey", NEAR, turn=[0, 90, 0], round=0.0), box(0.1, 0.1, 0.2, [R4(1.08 + 0.21 * w), 1.03, 0], "star_dark", NEAR), box(0.015, 0.36, 0.3, [R4(1.08 + 0.21 * w + 0.088), 1.18, 0], "body", NEAR, hide="left"),
-         box(0.09, 0.1, 0.12, [R4(1.08 + 0.21 * w), 1.66, 0.08], "star_dark", NEAR), posed(small_lens(0.035, 0.04), towards((0.2, 0.7, 0.7)), [R4(1.08 + 0.21 * w), 1.76, 0.1]))], box(1.05, 0.62, 0.5, [1.5, 1.07, 0], "star_grey", [1, 2], hide="bottom")]
+cases = [box(0.92, 0.99, 0.62, [1.31, 0, 0], "star_dark", MID), box(0.96, 0.05, 0.66, [1.31, 0.98, 0], "star_grey", NEAR), *[q for w in range(4) for q in (prism(0.17, case_, [R4(0.99 + 0.215 * w), 1.09, 0], "star_grey", NEAR, turn=[0, 90, 0], round=0.0), box(0.1, 0.1, 0.2, [R4(0.99 + 0.215 * w), 1.03, 0], "star_dark", NEAR), box(0.015, 0.36, 0.3, [R4(0.99 + 0.215 * w + 0.088), 1.18, 0], "body", NEAR, hide="left"),
+         box(0.09, 0.1, 0.12, [R4(0.99 + 0.215 * w), 1.66, 0.08], "star_dark", NEAR), posed(small_lens(0.035, 0.04), towards((0.2, 0.7, 0.7)), [R4(0.99 + 0.215 * w), 1.76, 0.1]))], box(0.86, 0.62, 0.5, [1.31, 1.07, 0], "star_grey", [1, 2], hide="bottom")]
 
 YAW, TILT = -50, 36
 STAND, LEAN = about(1, YAW), after_(about(1, YAW), about(0, TILT))
 SPIN = dict(moves="spin")
-machine = [on("form == 0", [posed(twin, LEAN, (0, PY, 0), **SPIN), posed([trunnion(1), trunnion(-1)], STAND, (0, PY, 0)), [{**p, "turn": [0, YAW, 0]} if p["shape"] != "box" else posed([p], STAND)[0] for p in flat_list([trestle(1), trestle(-1)])]]),
+machine = [on("form == 0", [posed(scaled(twin, BIG), LEAN, (0, PY, 0), **SPIN), posed(scaled([trunnion(1), trunnion(-1)], BIG), STAND, (0, PY, 0)), [{**p, "turn": [0, YAW, 0]} if p["shape"] != "box" else posed([p], STAND)[0] for p in flat_list([trestle(1), trestle(-1)])]]),
            on("form == 1", [posed(single, after_(about(1, -38), about(0, 40)), (0, PY, 0), **SPIN), posed(yoke, about(1, -38), (0, PY, 0)), [{**p, "turn": [0, -38, 0]} for p in struts], plinth, posed(cases, about(1, -24))])]
 
 # ------------------------------------------------------------------ the desk round the machine, the seats
-DESK = 1.78
+DESK, ROW1 = 2.02, 2.98
 desk = [lathe(closed([DESK - 0.12, 0], [DESK, 0], [DESK, 0.5], [DESK - 0.12, 0.5]), [0, 0, 0], "star_dark", MID), lathe(closed([DESK - 0.16, 0.5], [DESK + 0.03, 0.5], [DESK + 0.04, 0.52], [DESK + 0.03, 0.54], [DESK - 0.16, 0.54]), [0, 0, 0], "walnut_warm", MID), lathe([[DESK + 0.002, 0.04], [DESK + 0.012, 0.05], [DESK + 0.012, 0.075], [DESK + 0.002, 0.085]], [0, 0, 0], "glow_blue", NEAR)]
 lean_ = lambda t: (R4(0.44 + 0.62 * t), R4(-0.19 - 0.5 * t))  # up the back of a reclined seat
-seat = [skin([[0, 0.405, -0.24], [0, 0.42, -0.08], [0, 0.45, 0.14], [0, 0.455, 0.26], [0, 0.43, 0.31]], [[0.235, 0.05, 0.05], [0.25, 0.06, 0.06], [0.25, 0.065, 0.06], [0.245, 0.055, 0.055], [0.22, 0.02, 0.02]], [0, 0, 0], "seat_", NEAR, square=0.55, around=12, steps=1),
-        skin([[0, *lean_(t)] for t in (0, 0.3, 0.66, 0.78, 0.94, 1.04)], [[0.225, 0.055, 0.05], [0.245, 0.06, 0.05], [0.235, 0.045, 0.045], [0.2, 0.06, 0.045], [0.19, 0.062, 0.045], [0.15, 0.02, 0.02]], [0, 0, 0], "seat_", NEAR, square=0.5, around=12, steps=1),
+seat = [skin([[0, 0.41, -0.22], [0, 0.45, 0.12], [0, 0.455, 0.26], [0, 0.43, 0.31]], [[0.24, 0.055, 0.055], [0.25, 0.065, 0.06], [0.245, 0.055, 0.055], [0.22, 0.02, 0.02]], [0, 0, 0], "seat_", NEAR, square=0.55, around=10, steps=1),
+        skin([[0, *lean_(t)] for t in (0, 0.36, 0.7, 0.8, 1.02)], [[0.23, 0.055, 0.05], [0.245, 0.06, 0.05], [0.225, 0.04, 0.045], [0.195, 0.065, 0.045], [0.16, 0.03, 0.03]], [0, 0, 0], "seat_", NEAR, square=0.5, around=10, steps=1),
         box(0.3, 0.36, 0.2, [0, 0, -0.06], "star_dark", NEAR, hide="top bottom"), prism(0.48, [[-0.26, 0.34], [0.3, 0.38], [0.3, 0.5], [-0.12, 0.47], [-0.62, 1.12], [-0.74, 1.05]], [0, 0, 0], "seat_", MIDONLY, turn=[0, -90, 0])]
 arm = [prism(0.055, curved([(-0.2, 0.0), (0.08, 0.0), (0.06, 0.42), (0.24, 0.58, 0.05), (0.22, 0.65, 0.03), (-0.34, 0.66, 0.03), (-0.34, 0.6), (-0.14, 0.56)], 2), [0, 0, 0], "star_grey", NEAR, turn=[0, -90, 0])]
-rows_ = [on(f"rings > {q} && w / 2 > {R4(2.72 + 1.08 * q + 0.85)}", [
-    fan(f"ns{q}", R4(2.72 + 1.08 * q), f"gap_ / 2 + 180 + (k + 0.5) * (360 - gap_) / ns{q}", seat, zc="0", y=f"{R4(0.12 * q)}"), fan(f"ns{q} + 1", R4(2.72 + 1.08 * q), f"gap_ / 2 + 180 + k * (360 - gap_) / ns{q}", arm, zc="0", y=f"{R4(0.12 * q)}"),
-    lathe(closed([R4(2.72 + 1.08 * q - 0.26), 0.4], [R4(2.72 + 1.08 * q + 0.7), 1.1], [R4(2.72 + 1.08 * q + 0.76), 1.02], [R4(2.72 + 1.08 * q + 0.1), 0.3]), [0, R4(0.12 * q), 0], "seat_", FAR, sweep="360 - gap_", turn=[0, "gap_ / 2 - 90", 0])]) for q in range(5)]
-steps_ = [on(f"rings > {q} && w / 2 > {R4(2.72 + 1.08 * q + 0.85)}", [lathe(closed([R4(2.72 + 1.08 * q - 0.42), 0], ["w / 2 - 0.02", 0], ["w / 2 - 0.02", R4(0.12 * q)], [R4(2.72 + 1.08 * q - 0.42), R4(0.12 * q)]), [0, 0.001, 0], "carpet_", MID), lathe([[R4(2.72 + 1.08 * q - 0.424), R4(0.12 * q - 0.03)], [R4(2.72 + 1.08 * q - 0.432), R4(0.12 * q - 0.02)], [R4(2.72 + 1.08 * q - 0.424), R4(0.12 * q - 0.01)]][::-1], [0, 0, 0], "glow_blue", NEAR)]) for q in range(1, 5)]
+rows_ = [on(f"rings > {q} && w / 2 > {R4(ROW1 + 1.08 * q + 0.85)}", [
+    fan(f"ns{q}", R4(ROW1 + 1.08 * q), f"gap_ / 2 + 180 + (k + 0.5) * (360 - gap_) / ns{q}", seat, zc="0", y=f"{R4(0.12 * q)}"), fan(f"ns{q} + 1", R4(ROW1 + 1.08 * q), f"gap_ / 2 + 180 + k * (360 - gap_) / ns{q}", arm, zc="0", y=f"{R4(0.12 * q)}"),
+    lathe(closed([R4(ROW1 + 1.08 * q - 0.26), 0.4], [R4(ROW1 + 1.08 * q + 0.7), 1.1], [R4(ROW1 + 1.08 * q + 0.76), 1.02], [R4(ROW1 + 1.08 * q + 0.1), 0.3]), [0, R4(0.12 * q), 0], "seat_", FAR, sweep="360 - gap_", turn=[0, "gap_ / 2 - 90", 0])]) for q in range(5)]
+steps_ = [on(f"rings > {q} && w / 2 > {R4(ROW1 + 1.08 * q + 0.85)}", [lathe(closed([R4(ROW1 + 1.08 * q - 0.42), 0], ["w / 2 - 0.02", 0], ["w / 2 - 0.02", R4(0.12 * q)], [R4(ROW1 + 1.08 * q - 0.42), R4(0.12 * q)]), [0, 0.001, 0], "carpet_", MID), lathe([[R4(ROW1 + 1.08 * q - 0.424), R4(0.12 * q - 0.03)], [R4(ROW1 + 1.08 * q - 0.432), R4(0.12 * q - 0.02)], [R4(ROW1 + 1.08 * q - 0.424), R4(0.12 * q - 0.01)]][::-1], [0, 0, 0], "glow_blue", NEAR)]) for q in range(1, 5)]
 
 # ------------------------------------------------------------------ the dome
 CUT = 16  # the plane that cuts the dome open stands this many degrees past its middle
 THICK = 0.14
 arc_at = lambda r, a: [f"({r}) * {co(a)}", f"({r}) * {si(a)}"]
-bowl = lambda r0, r1, m, lv, n: lathe(closed(*[arc_at(r1, -90 + (90 + CUT) * q / n) for q in range(n + 1)], *[arc_at(r0, -90 + (90 + CUT) * q / n) for q in range(n, -1, -1)]), [0, "hs", 0], m, lv, sweep=180, turn=[90, 0, 0])
+face_ = lambda r, m, lv, n, inside=False: lathe([arc_at(r, -90 + (90 + CUT) * q / n) for q in range(n + 1)][::-1 if inside else 1], [0, "hs", 0], m, lv, sweep=180, turn=[90, 0, 0])  # one face of the open dome
 whole_ = lambda r0, r1, m, lv, n: lathe(closed(*[arc_at(r1, 90 * q / n) for q in range(n + 1)], *[arc_at(r0, 90 * q / n) for q in range(n, -1, -1)]), [0, "hs", 0], m, lv)
 R_ = "w / 2"
 EDGE = [[f"({R_} * {co(CUT)} + 0.06) * {co(a)}", f"({R_} * {co(CUT)} + 0.06) * {si(a)}", 0] for a in range(0, 181, 6)]
 WALL_SWEEP = 180 + 2 * CUT
 ring_wall = lambda pts, m, lv, y="0": [on("dome == 0", [lathe(pts, [0, y, 0], m, lv, sweep=WALL_SWEEP, turn=[0, -CUT, 0])]), on("dome == 1", [lathe(pts, [0, y, 0], m, lv, sweep="360 - 2 * da_", turn=[0, "da_ - 90", 0])])]
-STARS = 210
+STARS = 230
 near_cut = f"(dome == 0 ? {si(CUT)} : 2)"
-stars = [prism(0.004, [[f"sr_ * {co(60 * q)}", f"sr_ * {si(60 * q)}"] for q in range(6)], [f"({R_} - 0.02) * sin(ph_) * cos(el_)", f"hs + ({R_} - 0.02) * sin(el_)", f"({R_} - 0.02) * cos(ph_) * cos(el_)"], "star_lit", NEAR, count=STARS, turn=["el_", "ph_ + 180", 0],
-               let=dict(u_="rand(i)", el_="5 + 83 * (1 - pow(1 - u_, 0.62))", ph_="360 * rand(i + 500)", sr_=f"{R_} * (0.0014 + 0.0034 * pow(rand(i + 1000), 4))"), when=f"cos(ph_) * cos(el_) < {near_cut} - 0.03")]
+stars = [prism(0.004, [[f"sr_ * {co(72 * q)}", f"sr_ * {si(72 * q)}"] for q in range(5)], [f"({R_} - 0.02) * sin(ph_) * cos(el_)", f"hs + ({R_} - 0.02) * sin(el_)", f"({R_} - 0.02) * cos(ph_) * cos(el_)"], "star_lit", NEAR, count=STARS, turn=["el_", "ph_ + 180", 0],
+               let=dict(u_="rand(i)", el_="5 + 83 * (1 - pow(1 - u_, 0.62))", ph_="360 * rand(i + 500)", sr_=f"{R_} * (0.0021 + 0.0042 * pow(rand(i + 1000), 3))"), when=f"cos(ph_) * cos(el_) < {near_cut} - 0.03")]
 # a few figures everybody knows: (azimuth from the back, height) of their stars, and how bright
 FIGURES = {"plough": ((-62, 48, 3), (-55, 50, 3), (-49, 47, 2.6), (-43, 44, 2.4), (-42, 37, 2.8), (-33, 36, 2.8), (-31, 44, 3)), "hunter": ((22, 42, 3.6), (31, 41, 3), (24, 34, 2.8), (26.5, 33, 2.8), (29, 32, 2.8), (22, 24, 2.8), (32, 23, 3.8)), "chair": ((-8, 62, 2.8), (0, 65, 3), (8, 61, 3), (17, 64, 2.6), (24, 59, 2.4)), "cross": ((58, 30, 3.2), (58, 20, 3.4), (54, 26, 3), (63, 25, 2.6))}
-figures = [prism(0.004, [[f"{R_} * {R4(0.0016 * b * co(45 * q))}", f"{R_} * {R4(0.0016 * b * si(45 * q))}"] for q in range(8)], [f"({R_} - 0.025) * {R4(-si(a) * co(e))}", f"hs + ({R_} - 0.025) * {si(e)}", f"({R_} - 0.025) * {R4(-co(a) * co(e))}"], "star_lit", NEAR, turn=[e, a, 0]) for f in FIGURES.values() for a, e, b in f]
+figures = [prism(0.004, [[f"{R_} * {R4(0.0021 * b * co(45 * q))}", f"{R_} * {R4(0.0021 * b * si(45 * q))}"] for q in range(8)], [f"({R_} - 0.025) * {R4(-si(a) * co(e))}", f"hs + ({R_} - 0.025) * {si(e)}", f"({R_} - 0.025) * {R4(-co(a) * co(e))}"], "star_lit", NEAR, turn=[e, a, 0]) for f in FIGURES.values() for a, e, b in f]
 DOOR_H = "min(2.1, hs - 0.12)"
 hall = on("dome < 2", [
-    on("dome == 0", [bowl(R_, f"{R_} + {THICK}", "skin", MID, 14), bowl(f"{R_} - 0.012", f"{R_} - 0.002", "sky_", MID, 14), bowl(f"{R_} - 0.01", f"{R_} + {THICK}", "sky_", FAR, 5),
+    on("dome == 0", [face_(f"{R_} + {THICK}", "skin", MID, 14), face_(R_, "sky_", MID, 14, True), face_(f"{R_} + {THICK}", "skin", FAR, 5), face_(R_, "sky_", FAR, 5, True),
                      part("tube", "lacquer_white", MID, [0, "hs", f"{R_} * {si(CUT)}"], points=[[-0.09, -0.1], [0.1, -0.1], [0.12, -0.06], [0.12, 0.0], [0.09, 0.03], [0.09, 0.07], [-0.09, 0.09]], path=EDGE), *[box(0.24, "hs + 0.02", 0.2, [f"{s} * ({R_} * {co(CUT)} + 0.06)", 0, f"{R_} * {si(CUT)}"], "lacquer_white", ALL) for s in (1, -1)]]),
     on("dome == 1", [whole_(R_, f"{R_} + {THICK}", "skin", MID, 9), whole_(f"{R_} - 0.012", f"{R_} - 0.002", "sky_", NEAR, 9), whole_(f"{R_} - 0.01", f"{R_} + {THICK}", "skin", FAR, 4), lathe([[0.16, 0], [0.16, 0.06], [0.06, 0.1], [0.05, 0.26], [0, 0.28]], [0, f"hs + {R_} + {THICK - 0.01}", 0], "lacquer_white", NEAR)]),
-    ring_wall(closed([R_, 0], [f"{R_} + {THICK}", 0], [f"{R_} + {THICK}", "hs"], [R_, "hs"]), "skin", ALL), ring_wall(closed([f"{R_} - 0.03", 0], [f"{R_} + 0.01", 0], [f"{R_} + 0.01", "hs - 0.02"], [f"{R_} - 0.03", "hs - 0.02"]), "wall_", MID),
+    ring_wall(closed([R_, 0], [f"{R_} + {THICK}", 0], [f"{R_} + {THICK}", "hs"], [R_, "hs"]), "skin", ALL), ring_wall(closed([f"{R_} - 0.03", 0], [f"{R_} + 0.01", 0], [f"{R_} + 0.01", "hs - 0.02"], [f"{R_} - 0.03", "hs - 0.02"]), "wall_", ALL),
     # the horizon: a ledge, and the light that rises from behind it
     lathe(closed([f"{R_} - 0.2", "hs - 0.05"], [f"{R_} + 0.02", "hs - 0.05"], [f"{R_} + 0.02", "hs + 0.0"], [f"{R_} - 0.18", "hs + 0.0"], [f"{R_} - 0.2", "hs - 0.015"]), [0, 0, 0], "lacquer_white", MID, sweep=f"dome == 0 ? {WALL_SWEEP} : 360", turn=[0, f"dome == 0 ? {-CUT} : 0", 0]),
     lathe([[f"{R_} - 0.02", "hs + 0.055"], [f"{R_} - 0.05", "hs + 0.002"]], [0, 0, 0], "glow_blue", MID, sweep=f"dome == 0 ? {WALL_SWEEP} : 360", turn=[0, f"dome == 0 ? {-CUT} : 0", 0]),
@@ -176,19 +181,19 @@ hall = on("dome < 2", [
                      box(2.4, 0.06, 0.9, [0, -0.0, f"{R_} + 0.7"], "lacquer_white", MID)])])
 floor = [lathe([[f"dome < 2 ? {R_} + 0.02 : flr_", 0], [f"dome < 2 ? {R_} + 0.02 : flr_", 0.03], [0, 0.031]], [0, -0.03, 0], "carpet_", ALL)]
 
-planet = recipe("planetarium", "Planetarium projector and dome", M + "domes of 8 to 25 m with the horizon 1.80 to 2.50 m above the floor, two-ball machines 3 to 5 m long, single star balls of 0.70 to 1.10 m, reclined seats 60 to 75 cm wide in rings a metre apart", ["dome < 2 ? w + 0.46 : 2 * flr_", "dome < 2 ? hs + w / 2 + 0.45 : hs + 1.75", "dome < 2 ? w + 0.46 : 2 * flr_"],
+planet = recipe("planetarium", "Planetarium projector and dome", M + "domes of 8 to 25 m with the horizon 1.80 to 2.50 m above the floor, two-ball machines 3 to 5 m long, single star balls of 0.70 to 1.10 m, reclined seats 60 to 75 cm wide in rings a metre apart", ["dome < 2 ? w + 0.46 : 2 * flr_", "dome < 2 ? hs + w / 2 + 0.45 : py_ + 2.0", "dome < 2 ? w + 0.46 : 2 * flr_"],
     [length("w", "Diâmetro da cúpula", "Diameter of the dome", 10, 8, 25, "x"), length("hs", "Altura do horizonte", "Height of the horizon", 2.1, 1.8, 2.8, "y", at=["0", "hs", "0"]), choice("form", "Projetor", "Projector", "twin", ("twin", "Duas esferas", "Two star balls"), ("single", "Esfera única, moderno", "Single ball, modern")),
      choice("dome", "Cúpula", "Dome", "cut", ("cut", "Em corte", "Cut open"), ("whole", "Inteira, com porta", "Whole, with its door"), ("none", "Sem cúpula", "None")), count("rings", "Fileiras de poltronas", "Rows of seats", 2, 0, 5),
-     stuff("body", "Projetor", "Projector", "star_blue", "metal paint"), stuff("seat_", "Poltronas", "Seats", "cloth_navy", "fabric leather"), stuff("skin", "Casca da cúpula", "Shell of the dome", "lacquer_white", "paint metal roofing sheet"), stuff("wall_", "Forro da parede", "Lining of the wall", "cloth_graphite", "fabric wall paint wood"), stuff("carpet_", "Piso", "Floor", "carpet_navy", "fabric fibre wood tile stone")],
+     stuff("body", "Projetor", "Projector", "star_blue", "metal paint"), stuff("seat_", "Poltronas", "Seats", "cloth_navy", "fabric leather"), stuff("skin", "Casca da cúpula", "Shell of the dome", "lacquer_white", "paint metal roofing sheet", "dome < 2"), stuff("wall_", "Forro da parede", "Lining of the wall", "cloth_graphite", "fabric wall paint wood", "dome < 2"), stuff("carpet_", "Piso", "Floor", "carpet_navy", "fabric fibre wood tile stone")],
     [machine, desk, rows_, steps_, floor, hall],
-    dict(gap_="dome == 0 ? 96 : 34", da_=f"atan2(0.86, {R_})", npl_=f"round(pi * w * (dome == 0 ? {R4(WALL_SWEEP / 360)} : 1) / 1.1)", flr_="rings > 0 ? 2.72 + 1.08 * (min(rings, 5) - 1) + 1.0 : 2.1", **{f"ns{q}": f"floor({R4(2 * math.pi * (2.72 + 1.08 * q) / 360)} * (360 - gap_) / 0.66)" for q in range(5)}),
+    dict(py_="max(hs + 0.25, 2.3)", gap_="dome == 0 ? 96 : 34", da_=f"atan2(0.86, {R_})", npl_=f"round(pi * w * (dome == 0 ? {R4(WALL_SWEEP / 360)} : 1) / 1.1)", flr_=f"rings > 0 ? {ROW1} + 1.08 * (min(rings, 5) - 1) + 1.0 : 2.3", **{f"ns{q}": f"floor({R4(2 * math.pi * (ROW1 + 1.08 * q) / 360)} * (360 - gap_) / 0.66)" for q in range(5)}),
     fixed="z", over=0.5, loose=True,
     moving=[dict(id="tilt", name=two("Latitude", "Latitude"), kind="hinge", axis=[R4(q) for q in moved_by(STAND, [1, 0, 0])], at=[0, PY, 0], open=-34, seconds=14, when="form == 0", say=dict(pt=["Ir para o polo", "Voltar"], en=["Go to the pole", "Back"])),
             dict(id="spin", name=two("Girar o céu", "Turn the sky"), kind="hinge", axis=[R4(q) for q in moved_by(LEAN, [0, 1, 0])], at=[0, PY, 0], open=360, seconds=60, loop=True, on="tilt"),
             *[dict(id=f"leaf{g}", name=two("Porta", "Door"), kind="hinge", axis=[0, 1, 0], at=[f"{s} * 0.83", 0, f"{R_} + 0.1"], open=86 * s, seconds=1.4, when="dome == 1") for g, s in enumerate((1, -1))]],
-    lights=[dict(at=[f"(i - 1.5) * {R_} * 0.5", "hs - 0.35", f"0 - {R_} * (i == 0 || i == 3 ? 0.35 : 0.7)"], count=4, lumens=260, kelvin=9000, when="dome < 2"), dict(at=["0", "hs + 1.4", 1.2], lumens=300, kelvin=5000)],
-    anchors=[anchor("seat", "sit", ["2.72 * sin(a_)".replace("a_", "gap_ / 2 + 180 + (i + 0.5) * (360 - gap_) / ns0"), 0.47, "0 - 2.72 * cos(a_)".replace("a_", "gap_ / 2 + 180 + (i + 0.5) * (360 - gap_) / ns0")], "0 - (a_)".replace("a_", "gap_ / 2 + 180 + (i + 0.5) * (360 - gap_) / ns0"), count="rings > 0 ? ns0 : 0")],
-    facts=[fact("seats", "Lugares", "Seats", " + ".join(f"(rings > {q} && w / 2 > {R4(2.72 + 1.08 * q + 0.85)} ? ns{q} : 0)" for q in range(5)))])
+    lights=[dict(at=[f"(i - 1.5) * {R_} * 0.5", "hs - 0.35", f"0 - {R_} * (i == 0 || i == 3 ? 0.35 : 0.7)"], count=4, lumens=260, kelvin=9000, when="dome < 2"), dict(at=["0", "hs + 1.6", 2.4], lumens=900, kelvin=5600)],
+    anchors=[anchor("seat", "sit", [f"{ROW1} * sin(a_)".replace("a_", "gap_ / 2 + 180 + (i + 0.5) * (360 - gap_) / ns0"), 0.47, f"0 - {ROW1} * cos(a_)".replace("a_", "gap_ / 2 + 180 + (i + 0.5) * (360 - gap_) / ns0")], "0 - (a_)".replace("a_", "gap_ / 2 + 180 + (i + 0.5) * (360 - gap_) / ns0"), count="rings > 0 ? ns0 : 0")],
+    facts=[fact("seats", "Lugares", "Seats", " + ".join(f"(rings > {q} && w / 2 > {R4(ROW1 + 1.08 * q + 0.85)} ? ns{q} : 0)" for q in range(5)))])
 
 if __name__ == "__main__":
     save(planet)

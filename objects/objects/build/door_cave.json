@@ -10,8 +10,8 @@
  "over": "1 + lip",
  "loose": true,
  "params": [
-  {"id": "w", "name": {"pt": "Largura cortada na parede", "en": "Width cut in the wall"}, "type": "length", "unit": "m", "min": 2.4, "max": 7, "step": 0.001, "default": 3.7, "handle": {"axis": "x", "still": "middle"}},
-  {"id": "h", "name": {"pt": "Altura cortada", "en": "Height cut"}, "type": "length", "unit": "m", "min": 2.5, "max": 6, "step": 0.001, "default": 3.0, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "w", "name": {"pt": "Largura cortada na parede", "en": "Width cut in the wall"}, "type": "length", "unit": "m", "min": 2.4, "max": 5.2, "step": 0.001, "default": 3.7, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura cortada", "en": "Height cut"}, "type": "length", "unit": "m", "min": 2.5, "max": 4.2, "step": 0.001, "default": 3.0, "handle": {"axis": "y", "still": "floor"}},
   {"id": "wall", "name": {"pt": "Espessura da parede", "en": "Wall thickness"}, "type": "length", "unit": "m", "min": 0.09, "max": 1.5, "step": 0.01, "default": 0.5, "from": "host"},
   {"id": "shut", "name": {"pt": "Fechamento", "en": "Closing"}, "type": "choice", "default": "cliff", "options": [{"id": "cliff", "name": {"pt": "Porta na própria rocha", "en": "Door in the rock itself"}}, {"id": "wall_", "name": {"pt": "Boca fechada com parede de pedra", "en": "Mouth closed by a stone wall"}}, {"id": "disc", "name": {"pt": "Pedra de rolar", "en": "Rolling stone"}}]},
   {"id": "lip", "name": {"pt": "Quanto a rocha avança", "en": "How far the rock stands out"}, "type": "length", "unit": "m", "min": 0.22, "max": 0.65, "step": 0.01, "default": 0.38},

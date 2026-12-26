@@ -373,6 +373,74 @@ null,
 "tile_m": 6.0,
 "normal": 1.4
 }
+],
+[
+"carved_limestone",
+"stone",
+"#cfc3a8",
+"carved_foliage",
+0.9,
+0,
+"carved",
+[
+"Calcário entalhado",
+"Carved limestone"
+],
+{
+"tile_m": 0.8,
+"normal": 1.0
+}
+],
+[
+"carved_sandstone",
+"stone",
+"#c4a279",
+"carved_foliage",
+0.9,
+0,
+"carved",
+[
+"Arenito entalhado",
+"Carved sandstone"
+],
+{
+"tile_m": 0.8,
+"normal": 1.0
+}
+],
+[
+"carved_grey",
+"stone",
+"#a7a294",
+"carved_foliage",
+0.9,
+0,
+"carved",
+[
+"Calcário cinza entalhado",
+"Carved grey limestone"
+],
+{
+"tile_m": 0.8,
+"normal": 1.0
+}
+],
+[
+"carved_red",
+"stone",
+"#a5694c",
+"carved_foliage",
+0.9,
+0,
+"carved",
+[
+"Arenito vermelho entalhado",
+"Carved red sandstone"
+],
+{
+"tile_m": 0.8,
+"normal": 1.0
+}
 ]
 ]
 }
