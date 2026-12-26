@@ -30,7 +30,7 @@
   {"id": "wide", "is": "min(pw_held * 0.42, tall * 0.18)"},
   {"id": "by", "is": "pe + 0.1 * tall - 0.004"},
   {"id": "bird_", "is": "0.9 * tall"},
-  {"id": "reach", "is": "form == 0 ? 2 * (big + rt) : form == 2 ? 2 * ra : form == 4 ? 2.7 * ra : form == 5 ? 2.1 * ra : 0"}
+  {"id": "reach", "is": "form == 0 ? 2 * (big + rt) : form == 2 ? 2 * ra : form == 4 ? 2.7 * ra : form == 5 ? 2.26 * ra : 0"}
  ],
  "parts": [
   {"shape": "box", "size": ["pw_held + 0.1", 0.06, "pw_held + 0.1"], "at": [0, 0, 0], "round": 0.008, "material": "stone", "levels": [0, 2]},

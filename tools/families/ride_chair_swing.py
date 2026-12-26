@@ -157,7 +157,7 @@ def circle(r, y, face="right", m="bulbs_warm", n=36, rows=1, lv=MID, turn_=0, **
 
 eight = lambda r, first=22.5: [[f"({r}) * {co(first + q * 45)}", f"({r}) * {si(first + q * 45)}"] for q in range(8)]
 C8 = 1.0824  # from the middle of a side of the octagon to its corner
-drum = lambda r, y, tall, m, lv=MID: prism(tall, eight(f"({r}) * {C8}"), [0, f"{y} + ({tall}) / 2", 0], m, lv, turn=[-90, 0, 0])
+drum = lambda r, y, tall, m, lv=MID, bore=None: prism(tall, eight(f"({r}) * {C8}"), [0, f"{y} + ({tall}) / 2", 0], m, lv, turn=[-90, 0, 0], holes=bore and [eight(f"({bore}) * {C8}")])
 bay = lambda parts, r, y, half=False, id="spin": ring("ns", f"(k + {0.5 if half else 0}) * 360 / ns", r, y, parts, id)
 
 # ------------------------------------------------------------------ the rounding boards
@@ -249,7 +249,7 @@ def stage(r, top, tall, colours):
 
 OUTER = "(yh - 0.68)"  # the top of the outer column
 telescope = [rides_on("lift_a", stage(1.03, f"{OUTER} + 0.03", "up_ / 2 + 0.42", ["enamel_turquoise", "enamel_pink"])), rides_on("lift", stage(0.9, "yh - 0.3", "up_ / 2 + 0.72", ["enamel_pink", "enamel_turquoise"]), lathe([[0.9, "yh - 0.3"], [0.8, "yh - 0.12"], [0.5, "yh + 0.02"], [0, "yh + 0.06"]], [0, 0, 0], "steel_brushed", NEAR)),
-             drum(1.5, "dk + 2.16", 0.06, "pb", MID), drum(1.2, f"{OUTER} - 0.03", 0.06, "fair_gold", MID)]
+             drum(1.5, "dk + 2.16", 0.06, "pb", MID), drum(1.2, f"{OUTER} - 0.03", 0.06, "fair_gold", MID, bore=1.105)]  # a collar: the middle tube slides through it
 
 # ------------------------------------------------------------------ the roof
 roof = [

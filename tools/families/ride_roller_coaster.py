@@ -457,7 +457,7 @@ def lift():
 # ------------------------------------------------------------------ the train
 CARX = "xs + 1.35 + 2.5 * kc"
 ROWS = (0.44, -0.62)
-BLOCK = [[-0.5, 0.0], [0.4, 0.0], [0.5, 0.1], [0.47, 0.3], [0.38, 0.42], [0.1, 0.36], [-0.12, 0.38], [-0.3, 0.52], [-0.5, 0.6], [-0.56, 0.5]]  # a tub's flank: cut low beside the rider, high behind the back
+BLOCK = [[-0.46, 0.0], [0.4, 0.0], [0.5, 0.1], [0.47, 0.3], [0.38, 0.42], [0.1, 0.36], [-0.12, 0.38], [-0.3, 0.52], [-0.46, 0.6], [-0.5, 0.5]]  # a tub's flank: cut low beside the rider, high behind the back
 SHELL = [[-0.32, 0.0], [0.1, 0.02], [0.13, 0.1], [0.08, 0.16], [-0.14, 0.13], [-0.24, 0.5], [-0.24, 0.6], [-0.3, 0.67], [-0.37, 0.62], [-0.4, 0.5]]
 HARNESS = [[-0.28, 0.62, 0], [-0.18, 0.75, 0], [-0.03, 0.69, 0], [0.08, 0.46, 0], [0.07, 0.22, 0]]
 SIT = 0.36  # the seat's foot over the rail
@@ -472,22 +472,22 @@ def train():
         own = {"kc": "i" if each == 1 else f"floor(i / {each})", **k.pop("let", {})}
         out.append(make(*size, [f"{CARX} + ({x})" if x else CARX, f"yb + {y}" if y else "yb", f"za + ({z})" if z else "za"], m, lv, let=own, count="cars" if each == 1 else f"cars * {each}", moves=moves, **({"when": when} if when else {}), **k))
 
-    row, hand, end = f"((floor(i / 2) % 2 == 0 ? {ROWS[0]} : {ROWS[1]}))", "((i % 2 == 0 ? -0.29 : 0.29))", "((i % 4 < 2 ? -0.82 : 0.82))"
+    row, hand, end = f"((floor(i / 2) % 2 == 0 ? {ROWS[0]} : {ROWS[1]}))", "((i % 2 == 0 ? -0.29 : 0.29))", "((i % 4 < 2 ? -0.72 : 0.72))"
     rowx, sides = f"((floor(i / 2) % 2 == 0 ? {ROWS[0]} : {ROWS[1]}))", "((i % 2 == 0 ? -0.62 : 0.62))"
     one = f"((i % 2 == 0 ? {ROWS[0]} : {ROWS[1]}))"
     # tray and running gear
-    car(prism, 0.05, [[-1.17, 0.22], [1.12, 0.22], [1.17, 0.27], [1.17, 0.38], [-1.17, 0.38]], z="((i % 2 == 0 ? -0.6 : 0.6))", m="plastic_black", each=2, round=0.012)
+    car(prism, 0.05, [[-1.0, 0.22], [0.95, 0.22], [1.0, 0.27], [1.0, 0.38], [-1.0, 0.38]], z="((i % 2 == 0 ? -0.6 : 0.6))", m="plastic_black", each=2, round=0.012)
     car(box, 0.5, 0.08, 0.1, x=-1.25, y=0.2, m="graphite", lv=MID)
-    car(prism, 0.06, [[-0.31, 0.15], [-0.07, 0.12], [-0.06, -0.12], [-0.03, -0.17], [0.03, -0.17], [0.06, -0.12], [0.07, 0.12], [0.31, 0.15], [0.31, 0.21], [0.1, 0.25], [-0.1, 0.25], [-0.31, 0.21]], x=end, z="((i % 2 == 0 ? -0.72 : 0.72))", m="steel_brushed", each=4)
-    wheels = "((i % 8 < 4 ? -0.82 : 0.82) + (floor(i / 2) % 2 == 0 ? -0.19 : 0.19))"
+    car(prism, 0.06, [[-0.28, 0.15], [-0.07, 0.12], [-0.06, -0.12], [-0.03, -0.17], [0.03, -0.17], [0.06, -0.12], [0.07, 0.12], [0.28, 0.15], [0.28, 0.21], [0.1, 0.25], [-0.1, 0.25], [-0.28, 0.21]], x=end, z="((i % 2 == 0 ? -0.72 : 0.72))", m="steel_brushed", each=4)
+    wheels = "((i % 8 < 4 ? -0.72 : 0.72) + (floor(i / 2) % 2 == 0 ? -0.19 : 0.19))"
     car(wheel, 0.115, 0.075, x=wheels, y=0.177, z="((i % 2 == 0 ? -0.5 : 0.5))", m="rubber", each=8)
     for place, r, y, z, turn in (("under", 0.075, -0.137, 0.5, None), ("beside", 0.075, 0, 0.638, [90, 0, 0])):
         car(wheel, r, 0.07, x=end, y=y, z=f"((i % 2 == 0 ? {-z} : {z}))", m="rubber", each=4, corners=8, turn=turn)
     # the tubs
     car(prism, 0.05, BLOCK, x=rowx, y=0.33, z=sides, m="shell", each=4)
     for low, high, m in ((0.06, 0.12, "pb"), (0.155, 0.185, "enamel_cream")):
-        car(prism, 0.012, [[-0.49, low], [0.46, low], [0.47, high], [-0.51, high]], x=rowx, y=0.33, z="((i % 2 == 0 ? -0.648 : 0.648))", m=m, each=4)
-    car(prism, 1.2, [[-0.565, -0.08], [0.495, -0.08], [0.5, 0.1], [0.47, 0.3], [0.38, 0.42], [0.27, 0.44], [0.24, 0.38], [0.36, 0.28], [0.37, 0.1], [0.3, 0.0], [-0.42, 0.0], [-0.44, 0.58], [-0.5, 0.6], [-0.56, 0.5]], x=one, y=0.33, m="shell", each=2)
+        car(prism, 0.012, [[-0.455, low], [0.46, low], [0.47, high], [-0.47, high]], x=rowx, y=0.33, z="((i % 2 == 0 ? -0.648 : 0.648))", m=m, each=4)
+    car(prism, 1.2, [[-0.5, -0.05], [0.48, -0.05], [0.5, 0.1], [0.47, 0.3], [0.38, 0.42], [0.27, 0.44], [0.24, 0.38], [0.36, 0.28], [0.37, 0.1], [0.3, 0.0], [-0.42, 0.0], [-0.43, 0.58], [-0.47, 0.6], [-0.5, 0.5]], x=one, y=0.33, m="shell", each=2)
     car(prism, 1.24, [[-1.12, 0.33], [0.9, 0.33], [0.94, 0.6], [0.6, 0.72], [0.0, 0.7], [-0.06, 0.92], [-0.12, 0.7], [-1.06, 0.7], [-1.16, 0.93]], m="shell", lv=[1, 1])
     car(prism, 1.2, [[-1.16, 0.15], [1.1, 0.15], [1.0, 0.7], [-1.1, 0.95]], m="shell", lv=FAR)
     # the riders' places
@@ -499,13 +499,13 @@ def train():
     car(prism, 0.4, [[-0.02, 0.17], [0.07, 0.15], [0.12, 0.2], [0.13, 0.38], [0.09, 0.42], [0.04, 0.36], [0.03, 0.25]], x=row, y=SIT, z=hand, m="plastic_black", each=4, moves="bars")
     # nose and tail
     head = dict(when="kc == cars - 1")
-    car(lathe, [[0.5, 0.15], [0.62, 0.22], [0.63, 0.42], [0.58, 0.6], [0.44, 0.72], [0.2, 0.78], [0, 0.79]], x=0.93, m="shell", lv=NEAR, sweep=180, turn=[0, -90, 0], **head)
-    car(lathe, [[0.5, 0.15], [0.62, 0.4], [0.4, 0.74], [0, 0.79]], x=0.93, m="shell", lv=FROM_MID, sweep=180, turn=[0, -90, 0], **head)
+    car(lathe, [[0.44, 0.31], [0.58, 0.35], [0.63, 0.45], [0.58, 0.6], [0.44, 0.72], [0.2, 0.78], [0, 0.79]], x=0.93, m="shell", lv=NEAR, sweep=180, turn=[0, -90, 0], **head)
+    car(lathe, [[0.5, 0.31], [0.63, 0.45], [0.4, 0.74], [0, 0.79]], x=0.93, m="shell", lv=FROM_MID, sweep=180, turn=[0, -90, 0], **head)
     car(lathe, [[0.635, 0.4], [0.641, 0.4], [0.638, 0.46], [0.63, 0.46]], x=0.93, m="pb", sweep=180, turn=[0, -90, 0], **head)
     car(lathe, [[0.63, 0.5], [0.622, 0.5], [0.615, 0.53], [0.6, 0.53]][::-1], x=0.93, m="enamel_cream", sweep=180, turn=[0, -90, 0], **head)
-    car(prism, 0.05, polygon(0.085, 12), x="0.93 + 0.575", y=0.32, z="(i % 2 == 0 ? -0.24 : 0.24)", m="lamp_strip", each=2, turn=[0, "i % 2 == 0 ? 112 : 68", 0], when="kc == cars - 1")
-    car(prism, 0.06, polygon(0.105, 12), x="0.93 + 0.56", y=0.32, z="(i % 2 == 0 ? -0.24 : 0.24)", m="steel_brushed", each=2, turn=[0, "i % 2 == 0 ? 112 : 68", 0], when="kc == cars - 1")
-    car(box, 0.04, 0.09, 0.14, x=-1.19, y=0.5, z="(i % 2 == 0 ? -0.42 : 0.42)", m="signal_red", each=2, when="kc == 0")
+    car(prism, 0.05, polygon(0.085, 12), x="0.93 + 0.575", y=0.45, z="(i % 2 == 0 ? -0.24 : 0.24)", m="lamp_strip", each=2, turn=[0, "i % 2 == 0 ? 112 : 68", 0], when="kc == cars - 1")
+    car(prism, 0.06, polygon(0.105, 12), x="0.93 + 0.56", y=0.45, z="(i % 2 == 0 ? -0.24 : 0.24)", m="steel_brushed", each=2, turn=[0, "i % 2 == 0 ? 112 : 68", 0], when="kc == cars - 1")
+    car(box, 0.04, 0.09, 0.14, x=-1.13, y=0.5, z="(i % 2 == 0 ? -0.42 : 0.42)", m="signal_red", each=2, when="kc == 0")
     return out
 
 
@@ -603,7 +603,7 @@ coaster = recipe("roller_coaster_track", "Looping roller coaster", M + "transpor
     [length("w", "Comprimento", "Length", 88, 84, 104, "x"), length("d", "Largura", "Width", 34, 32, 40, "z"), length("h", "Altura com as bandeiras", "Height with its flags", 25, 17, 32, "y"), switch("loop", "Volta completa (looping)", "Vertical loop", True), count("cars", "Carros do trem", "Cars in the train", 5, 3, 6), PAINT("rail", "Trilhos", "Rails", "enamel_yellow"), PAINT("beam", "Viga do trilho", "Track beam", "enamel_yellow"), PAINT("ring", "Anel da volta", "Loop girder", "enamel_blue", "loop"), PAINT("metal", "Colunas", "Columns", "enamel_cream"), PAINT("shell", "Carros", "Cars", "enamel_red"),
      stuff("seat", "Assentos", "Seats", "plastic_black", "paint plastic"), PAINT("guard", "Travas e portões", "Restraints and gates", "enamel_yellow"), PAINT("pa", "Painéis", "Panels", "enamel_red"), PAINT("pb", "Painéis, segunda cor", "Panels, second colour", "enamel_yellow"), switch("sign", "Letreiros", "Signs", True), switch("lit", "Lâmpadas", "Bulbs", True), switch("fence", "Grade em volta", "Fence round it", True)],
     [track(), supports(), ring_girder(), ring_legs(), loop_name(), lift(), station_(), yard(), train()],
-    {**SUMS, **sums}, over=0.6, loose=True, clear=dict(front=3), moving=[dict(id="train", name=two("Trem", "Train"), kind="track", axis=[0, 0, 1], each="cars", at=[0, 0, 0], path=way_(range(END + 1)), start="1.35 + 2.5 * i", span=1.64, open="1", seconds="26 + 0.2 * w + yc", loop=True, fall=True),
+    {**SUMS, **sums}, over=0.6, loose=True, clear=dict(front=3), moving=[dict(id="train", name=two("Trem", "Train"), kind="track", axis=[0, 0, 1], each="cars", at=[0, 0, 0], path=way_(range(END + 1)), start="1.35 + 2.5 * i", span=1.44, open="1", seconds="26 + 0.2 * w + yc", loop=True, fall=True),
         dict(id="bars", name=two("Travas", "Shoulder bars"), kind="hinge", axis=[0, 0, 1], each="2 * cars", at=[f"xs + 1.35 + 2.5 * floor(i / 2) + (i % 2 == 0 ? {ROWS[0]} : {ROWS[1]}) - 0.3", f"yb + {SIT + 0.62}", "za"], open=78, seconds=1.4, on="train", say=dict(pt=["Abrir travas", "Fechar travas"], en=["Open the bars", "Close the bars"])),
         dict(id="gates", name=two("Portões da plataforma", "Platform gates"), kind="hinge", axis=[0, 1, 0], each="cars", at=["xs + 1.35 + 2.5 * i - 0.83", 0, "za + 1.12"], open=-88, seconds=1), dict(id="doors", name=two("Portões da grade", "Fence gates"), kind="hinge", axis=[0, 1, 0], each=4, at=["i == 0 ? gl_ - 0.84 : i == 1 ? gl_ + 0.84 : i == 2 ? gr_ - 0.94 : gr_ + 0.94", 0, "d / 2 - 0.06"], open="i % 2 == 0 ? -92 : 92", seconds=1.2, when="fence")],
     lights=[dict(at=["xs + 2 + (ls - 4) * i / 2", "yr_ - 0.1", "za + 2.2"], count=3, lumens=2600, kelvin=3300, when="lit"), dict(at=["xs + ls / 2 + 4 * (i - 0.5)", "yr_ + 3.5", "za + 8.5"], count=2, lumens=1500, kelvin=2900, when="lit"), dict(at=[f"xq - hl * {r4((WIDE + BACK) / 2)}", "yv + hl * (0.35 + 0.75 * i)", "zb + 3"], count=2, lumens=5000, kelvin=2800, when="lit && loop")],

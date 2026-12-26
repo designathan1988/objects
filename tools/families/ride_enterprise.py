@@ -151,17 +151,18 @@ PIT = -1.3
 HOLE = lambda x, z0, z1: [[-x, f"0 - ({z1})"], [x, f"0 - ({z1})"], [x, z0], [-x, z0]]
 cheek = [["bl - 0.62", PIT], ["bl + 0.5", PIT], ["bl + 0.5", PIT + 0.12], ["bl + 0.34", "yp - 0.12"], ["bl + 0.3", "yp + 0.16"], ["bl + 0.14", "yp + 0.31"], ["bl - 0.14", "yp + 0.31"], ["bl - 0.3", "yp + 0.16"], ["bl - 0.34", "yp - 0.12"], ["bl - 0.62", PIT + 0.12]]
 pit = [
-    prism(0.1, HOLE(1.2, 1.75, "bl + 0.8"), [0, -0.05, 0], "concrete_fair", ALL, turn=[-90, 0, 0], holes=[HOLE(0.9, 1.45, "bl + 0.5")]),
-    *[box(0.12, 1.3, "bl + 1.95", [x, PIT, "(bl - 0.95) / 2"], "concrete_dark", MID, joined=True) for x in (-0.96, 0.96)], *[box(1.8, 1.3, 0.12, [0, PIT, z], "concrete_dark", MID, joined=True) for z in ("bl + 0.56", -1.51)], box(2.04, 0.1, "bl + 2.2", [0, PIT - 0.1, "(bl - 0.95) / 2"], "concrete_dark", MID),
+    prism(0.1, HOLE(1.2, 1.75, "bl + 0.94"), [0, -0.05, 0], "concrete_fair", ALL, turn=[-90, 0, 0], holes=[HOLE(0.9, 1.45, "bl + 0.64")]),
+    *[box(0.12, 1.3, "bl + 2.09", [x, PIT, "(bl - 0.81) / 2"], "concrete_dark", MID, joined=True) for x in (-0.96, 0.96)], *[box(1.8, 1.3, 0.12, [0, PIT, z], "concrete_dark", MID, joined=True) for z in ("bl + 0.7", -1.51)], box(2.04, 0.1, "bl + 2.34", [0, PIT - 0.1, "(bl - 0.81) / 2"], "concrete_dark", MID),
     *[side_view(0.09, cheek, x, "boom", MID, round=0.008) for x in (-0.52, 0.52)], *[cyl(0.24, 0.1, [x, "yp - 0.05", "bl"], "steel_brushed", NEAR, turn=[0, 0, 90], round=0.01) for x in (-0.6, 0.6)], *[box(0.2, 0.34, 0.24, [x, PIT, f"bl - {BX}"], "boom", NEAR) for x in (-0.7, 0.7)], box(1.7, 0.1, 0.3, [0, PIT, "bl - 0.7"], "graphite", NEAR), box(0.7, 0.5, 0.9, [0, PIT, "bl - 3"], "machine_grey", NEAR, round=0.02)]
 
 # ------------------------------------------------------------------ the deck, low enough to walk on to, and what stands round it
 ARC = 24
 OUT = lambda g=0.0: [(f"0 - (rf - 1 + {g})", f"zf + {g}"), (f"rf - 1 + {g}", f"zf + {g}"), (f"rf + {g}", f"zf - 1 + {g}"), *[(f"(rf + {g}) * {si(a)}", f"(rf + {g}) * {co(a)}") for a in [90 + 180 * q / ARC for q in range(ARC + 1)]], (f"0 - (rf + {g})", f"zf - 1 + {g}")]
 edge = lambda y, g=0.0: [[x, y, z] for x, z in OUT(g) + OUT(g)[:1]]
-ringed = lambda r, w, y, m, lv=NEAR: lathe([[f"{r} + {w}", y], [f"{r} - {w}", y]], [0, 0, 0], m, lv)
+GAP_ = lambda r: f"atan2(0.92, sqrt(({r}) * ({r}) - 0.8464))"  # half the angle that the slot takes out of a ring painted on the deck
+ringed = lambda r, w, y, m, lv=NEAR: lathe([[f"{r} + {w}", y], [f"{r} - {w}", y]], [0, 0, 0], m, lv, sweep=f"360 - 2 * {GAP_(f'{r} - {w}')}", turn=[0, f"270 + {GAP_(f'{r} - {w}')}", 0])
 deck = [
-    prism("dk - 0.002", [[x, f"0 - ({z})"] for x, z in OUT(0.12)], [0, "(dk - 0.002) / 2", 0], "tread_bright", ALL, turn=[-90, 0, 0], holes=[HOLE(0.87, 1.53, "bl + 0.5")]), bulbs(edge("dk - 0.06", 0.12), "right"), rod(0.03, edge("dk - 0.02", 0.15), "pa", lv=NEAR),
+    prism("dk - 0.002", [[x, f"0 - ({z})"] for x, z in OUT(0.12)], [0, "(dk - 0.002) / 2", 0], "tread_bright", ALL, turn=[-90, 0, 0], holes=[HOLE(0.87, 1.53, "bl + 0.64")]), bulbs(edge("dk - 0.06", 0.12), "right"), rod(0.03, edge("dk - 0.02", 0.15), "pa", lv=NEAR),
     ringed("rr + 0.78", 0.05, "dk + 0.003", "enamel_yellow", MID), ringed("rr - 0.78", 0.05, "dk + 0.003", "enamel_yellow", MID), ringed("rr * 0.55", 0.24, "dk + 0.002", "pb", MID), ringed("rr * 0.55 - 0.4", 0.07, "dk + 0.002", "pa", NEAR),
     ring(12, "k * 30 + 15", "rr * 0.72", "dk", [prism(0.006, star(0.3, 0.45, 5), [0, 0.003, 0], ["enamel_yellow", "enamel_cream"], NEAR, turn=[-90, 0, 0], pick="k")]),
     # steps and a ramp at the two gates

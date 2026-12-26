@@ -10,6 +10,7 @@ from ride_roller_coaster import PAINT, S, booth, co, facing, lit, pipe, plain_na
 GLYPHS = {**S, "K": (0.64, [[[0, 0], [0, 1]], [[0.62, 1], [0, 0.42]], [[0.2, 0.6], [0.64, 0]]]), "Y": (0.7, [[[0, 1], [0.35, 0.48], [0.7, 1]], [[0.35, 0.48], [0.35, 0]]])}
 disc = lambda r, n, thick, y, m, lv=MID, **k: prism(thick, circle(r, n) if isinstance(r, str) else polygon(r, n), [0, f"{y} + {thick / 2}", 0], m, lv, turn=[-90, 0, 0], **k)
 UP = dict(turn=[-90, 0, 0])
+SQUARE = ((-1, -1), (1, -1), (1, 1), (-1, 1))
 
 
 # ------------------------------------------------------------------ the tower
@@ -50,7 +51,7 @@ def foot():
     lean = lambda t: f"lerp(tw + 0.12, tw + spread, {t})"
     low = lambda t: f"lerp(yl, 0.42, {t})"
     out = [part("tube", "low", MID, [0, 0, 0], points=[[-0.2, -0.2], [0.2, -0.2], [0.2, 0.2], [-0.2, 0.2]], path=[[f"sx * ({lean(0)})", "yl + 0.35", f"sz * ({lean(0)})"], [f"sx * ({lean(1)})", 0.42, f"sz * ({lean(1)})"]], count=4, let=corner), box(0.4, "yl", 0.4, ["sx * (tw + spread * 0.5)", 0.3, "sz * (tw + spread * 0.5)"], "low", FAR, count=4, let=corner, hide="top bottom"),
-           box("2 * tw + 0.62", 0.26, "2 * tw + 0.62", [0, "yl + 0.18", 0], "low", MID, round=0.02), box(0.5, 0.34, 0.5, ["sx * tw", "yl + 0.42", "sz * tw"], "graphite", NEAR, count=4, let=corner, round=0.02), prism(0.12, polygon(0.045, 6), ["(e - 1.5) / 1.5 * tw * 0.8 * (f % 2 == 0 ? 1 : 0) + (f % 2 == 0 ? 0 : (f == 1 ? 1 : -1) * (tw + 0.33))", "yl + 0.31", "(e - 1.5) / 1.5 * tw * 0.8 * (f % 2 == 1 ? 1 : 0) + (f % 2 == 1 ? 0 : (f == 0 ? 1 : -1) * (tw + 0.33))"], "steel", NEAR, count=16, let=dict(e="i % 4", f="floor(i / 4)"), turn=[0, "f * 90", 0]),
+           prism(0.26, [[f"{a} * (tw + 0.31)", f"{b} * (tw + 0.31)"] for a, b in SQUARE], [0, "yl + 0.31", 0], "low", MID, holes=[[[f"{a} * (tw - 0.3)", f"{b} * (tw - 0.3)"] for a, b in SQUARE]], **UP), box(0.5, 0.34, 0.5, ["sx * tw", "yl + 0.42", "sz * tw"], "graphite", NEAR, count=4, let=corner, round=0.02), prism(0.12, polygon(0.045, 6), ["(e - 1.5) / 1.5 * tw * 0.8 * (f % 2 == 0 ? 1 : 0) + (f % 2 == 0 ? 0 : (f == 1 ? 1 : -1) * (tw + 0.33))", "yl + 0.31", "(e - 1.5) / 1.5 * tw * 0.8 * (f % 2 == 1 ? 1 : 0) + (f % 2 == 1 ? 0 : (f == 0 ? 1 : -1) * (tw + 0.33))"], "steel", NEAR, count=16, let=dict(e="i % 4", f="floor(i / 4)"), turn=[0, "f * 90", 0]),
            box(1.1, 0.42, 1.1, [f"sx * ({lean(1)})", 0, f"sz * ({lean(1)})"], "concrete_fair", MID, count=4, let=corner, round=0.02), box(0.72, 0.06, 0.72, [f"sx * ({lean(1)})", 0.42, f"sz * ({lean(1)})"], "steel", NEAR, count=4, let=corner)]
     side = dict(f="floor(i / 3)", q="i % 3", a="f * 90", t="0.2 + 0.27 * q", u="0.2 + 0.27 * (q + 1)", w="lerp(tw + 0.12, tw + spread, t)", v="lerp(tw + 0.12, tw + spread, min(u, 0.93))")
     at = lambda x, y, far: [f"({x}) * cos(a) + ({far}) * sin(a)", y, f"({far}) * cos(a) - ({x}) * sin(a)"]
@@ -68,7 +69,7 @@ def carriage():
     """The ring with its rollers round the tower, and the star of closed, painted spikes that turns on it, one for each pair of chairs."""
     ring_ = lambda *q, **k: solid(square(*q), [0, "yr", 0], k.pop("m", "graphite"), k.pop("lv", MID), **k)
     held = [ring_("rh - 0.16", "rh + 0.12", -0.62, -0.4), ring_("rh - 0.1", "rh + 0.02", -0.42, 1.45, m="steel", lv=NEAR)]
-    held += around(4, "k * 90 + 45", "1.415 * tw", [box(0.3, 0.5, 0.22, [0, "yr - 0.55 + 1.6 * j", 0.36], "graphite", NEAR, count=2), prism(0.12, polygon(0.1, 12), [0, "yr - 0.3 + 1.6 * j", 0.28], "rubber", NEAR, count=2, turn=[0, 90, 0])])
+    held += around(4, "k * 90 + 45", "1.415 * tw", [box(0.3, 0.5, 0.22, [0, "yr - 0.55 + 1.6 * j", 0.36], "graphite", NEAR, count=2), prism(0.12, polygon(0.08, 12), [0, "yr - 0.3 + 1.6 * j", 0.3], "rubber", NEAR, count=2, turn=[0, 90, 0])])
     turning = [ring_("rh + 0.02", "rh + 0.3", -0.4, -0.2, m="metal"), solid([("rh + 0.32 - 0.06", -0.36), ("rh + 0.32", -0.36), ("rh + 0.32", -0.24)], [0, "yr", 0], "bulbs_white", MID, fit=True, when="lit"), ring_("rh + 0.02", "rh + 0.12", -0.2, 1.5, m="pa"), ring_("rh - 0.02", "rh + 0.2", 1.48, 1.6, m="metal")]
     # one spike: its root is a kite on the ring, its point lies far out and higher; four faces that end in a blunt tip
     w, top, keel, mid = "wr", "yr + ka", "yr - kb", "yr + km"

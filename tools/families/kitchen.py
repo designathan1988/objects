@@ -1,5 +1,6 @@
 """interior.kitchen, first half: what the pieces of a kitchen share (fronts that open, bowls, hobs, ovens, racks, food) and the appliances.
 kitchen2.py writes the cabinets with these same helpers. Usage: python tools/families/kitchen.py"""
+import math
 from parts import *
 
 M = "Market sizes: "
@@ -62,7 +63,7 @@ def drawer_box(x, y, z, w, h, long, moves, m="lacquer_white", **k):
 
 def units(n, x0, ew, y0, y1, z, deep, q, style="style", low=False, pane=None, door="door", drawer="drawer", when=None, reach=None):
     """The fronts of n modules `ew` wide from x0, between y0 and y1. q(u): what module u has: 0 doors, 1 a drawer over doors, 2 three drawers, else nothing.
-    `pair`, a name of the recipe, says whether a module has two doors; z: the back of the fronts; `low`: the handles at the foot of the doors (wall cabinets); `reach`: at that height (tall ones). Gives (parts, moving)."""
+    `pair`, a name of the recipe, says whether a module has two doors, and where not, the single doors of two neighbours open from the middle; z: the back of the fronts; `low`: the handles at the foot of the doors (wall cabinets); `reach`: at that height (tall ones). Gives (parts, moving)."""
     dh = "0.165"
     lw = f"(({ew}) / (pair ? 2 : 1))"
     rest = f"(({y1}) - ({y0}) - {dh})"
@@ -70,9 +71,9 @@ def units(n, x0, ew, y0, y1, z, deep, q, style="style", low=False, pane=None, do
     has = both(when, "q_ == 0 || q_ == 1", f"pair || s_ == 0")
     x = v(x0, f"({ew}) * u", f"{lw} * (s_ + 0.5)")
     parts = leaves(f"({n}) * 2", x, y0, z, lw, f"top_ - ({y0})", door, let, has, style, pane)
-    parts += on(has, handles(f"({n}) * 2", v(x, f"(s_ == 0 ? 1 : -1) * ({lw} / 2 - 0.032)"), reach or (v(y0, 0.13) if low else "top_ - 0.13"), v(z, 0.018), door, True, more=let))
-    at = lambda i_: v(x0, f"({ew}) * floor(i / 2)", f"{lw} * (i % 2) * 2" if i_ else 0)
-    moving = [dict(id=door, name=two("Portas", "Doors"), kind="hinge", axis=[0, 1, 0], each=f"({n}) * 2", when=both(when, f"{q('floor(i / 2)')} == 0 || {q('floor(i / 2)')} == 1", f"pair || i % 2 == 0"), at=[at(True), 0, v(z, 0.018)], open=f"(pair && ({n}) > 1 ? 84 : 100) * (i % 2 == 0 ? -1 : 1)", seconds=0.7)]  # two doors that swing from one upright must not meet
+    parts += on(has, handles(f"({n}) * 2", v(x, f"((pair ? s_ : u % 2) == 0 ? 1 : -1) * ({lw} / 2 - 0.032)"), reach or (v(y0, 0.13) if low else "top_ - 0.13"), v(z, 0.018), door, True, more=let))
+    at = lambda i_: v(x0, f"({ew}) * floor(i / 2)", f"(pair ? {lw} * (i % 2) * 2 : ({ew}) * (floor(i / 2) % 2))" if i_ else 0)
+    moving = [dict(id=door, name=two("Portas", "Doors"), kind="hinge", axis=[0, 1, 0], each=f"({n}) * 2", when=both(when, f"{q('floor(i / 2)')} == 0 || {q('floor(i / 2)')} == 1", f"pair || i % 2 == 0"), at=[at(True), 0, v(z, 0.018)], open=f"(({n}) > 1 ? 84 : 100) * ((pair ? i % 2 : floor(i / 2) % 2) == 0 ? -1 : 1)", seconds=0.7)]  # two doors that swing from one upright must not meet
     if drawer:
         own = lambda per: dict(u=f"floor(i / {per * 3})", r_=f"floor(i / {per}) % 3", q_=q(f"floor(i / {per * 3})"), hh=f"r_ == 2 ? {dh} : {rest} / 2", yy=f"({y0}) + r_ * {rest} / 2")
         is_ = both(when, "q_ == 2 || (q_ == 1 && r_ == 2)")
@@ -92,8 +93,8 @@ def boards(n, w, y0, y1, z, deep, q, top=False):
             box(f"({w}) - 0.036", t, f"({deep}) - 0.002", [0, y0, z], inner, MID, hide="left right", grain="x"), box(f"({w}) - 0.036", t, f"({deep}) - 0.002" if top else "0.09", [0, f"({y1}) - 0.018", z if top else v(z, f"{sg} * (({deep}) / 2 - 0.046)")], "front" if top else inner, MID, count=1 if top else 2, hide="left right", grain="x"),
             box(f"{ew} - 0.0365", 0.016, f"({deep}) - 0.04", [f"-({w}) / 2 + {ew} * (u + 0.5)", f"({y0}) + (({y1}) - ({y0})) * 0.5", v(z, -0.008)], inner, NEAR, let=dict(u="i", q_=q("i")), count=n, when="q_ < 2", hide="left right", grain="x"),
             box(w, f"({y1}) - ({y0}) - 0.001", deep, [0, y0, z], "front", FAR, hide="top bottom"),
-            box(f"({w}) - 0.036", f"({y1}) - ({y0}) - 0.036", 0.006, [0, v(y0, t), v(z, f"-({deep}) / 2 + 0.005")], inner, MID, hide="left right top bottom"), box(f"({w}) - 0.01", y0, 0.016, [0, 0, v(z, f"({deep}) / 2 - 0.045")], "lacquer_graphite", ALL, hide="top bottom", grain="x"),
-            box(0.016, y0, f"({deep}) - 0.08", [f"{sg} * (({w}) / 2 - 0.013)", 0, v(z, -0.0185)], "lacquer_graphite", MID, count=2, hide="top bottom")]
+            box(f"({w}) - 0.036", f"({y1}) - ({y0}) - 0.036", 0.006, [0, v(y0, t), v(z, f"-({deep}) / 2 + 0.005")], inner, MID, hide="left right top bottom"), box(f"({w}) - 0.01", y0, 0.016, [0, 0, v(z, f"({deep}) / 2 - 0.045")], "lacquer_graphite", ALL, hide="bottom", grain="x"),
+            box(0.016, y0, f"({deep}) - 0.0745", [f"{sg} * (({w}) / 2 - 0.013)", 0, v(z, -0.01575)], "lacquer_graphite", MID, count=2, hide="top bottom")]
 
 
 # ------------------------------------------------------------------ water, fire
@@ -171,7 +172,7 @@ def micro_unit(x, y, z, w, h, d, side, id="micro", keys="1", when=None):
     """Body, white cavity, turning plate, a door hinged on the left and the panel (`side` wide) on the right. y: its foot; z: the middle of its depth. Gives (parts, moving, light)."""
     zf, mid = v(z, f"({d}) / 2"), f"{x} - ({side}) / 2"
     panel, dw = f"{x} + ({w}) / 2 - ({side}) / 2 - 0.001", f"(({w}) - ({side}) - 0.002)"
-    kw, tray = dict(moves=id), f"min(({w} - ({side})) / 2 - 0.045, ({d}) / 2 - 0.045)"
+    kw, tray = dict(moves=id), f"min(0.165, ({w} - ({side})) / 2 - 0.045, ({d}) / 2 - 0.045)"
     parts = [frame(f"({w}) - 0.002", h, 0.008, f"({d}) - 0.036", [x, y, v(z, -0.016)], "front", MID, r=0.006, round=0.0015), box(f"({w}) - 0.003", h, f"({d}) - 0.035", [x, y, v(z, -0.018)], "front", FAR), prism(f"({d}) - 0.04", rect(f"-({w}) / 2 + 0.0095", 0.0085, f"({w}) / 2 - 0.0095", f"({h}) - 0.0085"), [x, y, v(z, -0.0155)], "plastic_white", MID, holes=[rect(f"-({w}) / 2 + 0.03", 0.028, f"({w}) / 2 - ({side}) - 0.03", f"({h}) - 0.018", 0.01)]), box(f"{dw} - 0.056", f"({h}) - 0.044", 0.006, [mid, v(y, 0.027), v(z, f"-({d}) / 2 + 0.03")], "plastic_white", MID, hide="left right top bottom"), box(f"({w}) - 0.004", f"({h}) - 0.004", 0.002, [x, v(y, 0.002), v(z, f"-({d}) / 2 + 0.001")], "front", MID),
              lathe([[0, 0], [f"{tray} - 0.02", 0], [tray, 0.01], [f"{tray} - 0.004", 0.011], [f"{tray} - 0.022", 0.004], [0, 0.004]], [mid, v(y, 0.033), v(z, -0.005)], "glass_frosted", NEAR, moves=f"{id}_plate"),
              frame(dw, f"({h}) - 0.002", 0.034, 0.03, [f"{mid} - 0.0005", v(y, 0.001), v(zf, -0.0155)], "glassy", MID, round=0.002, r=0.004, **kw), box(f"{dw} - 0.066", f"({h}) - 0.068", 0.004, [f"{mid} - 0.0005", v(y, 0.034), v(zf, -0.008)], "screen_mesh", MID, hide="left right top bottom", **kw), box(dw, f"({h}) - 0.002", 0.03, [mid, v(y, 0.001), v(zf, -0.0155)], "glassy", FAR, hide="back"),
@@ -246,8 +247,8 @@ def washer_unit(x, y, z, w, h, d, full="full", when=None, leaf=0.032, inset=0.00
 # ------------------------------------------------------------------ stove
 oven_parts, oven_door, oven_light = oven_unit("0", "foot + 0.15", 0, "w", "yt - 0.022 - foot - 0.15", "d - 0.03", panel="0.115", skin="0.014", dials=False)
 stove_parts = [
-    [box(0.013, "yt - foot - 0.02", "d - 0.065", [f"{sg} * (w / 2 - 0.0066)", "foot", -0.0165], "front", MID, count=2, round=0.001), box("w - 0.028", "yt - foot - 0.024", 0.004, [0, "foot + 0.002", "-d / 2 + 0.018"], "galvanised", MID, hide="left right"), box("w - 0.004", "yt - foot - 0.022", "d - 0.07", [0, "foot", -0.018], "front", FAR, hide="top bottom"), box("w - 0.05", "foot", "d - 0.16", [0, 0, -0.02], "shadow_gap", FAR, hide="top bottom"),
-     cyl(0.018, "foot", [f"{sx} * (w / 2 - 0.05)", 0, f"{sz} * (d / 2 - 0.09)"], "plastic_black", MID, count=4, top=0.022, round=0.002)],
+    [box(0.013, "yt - foot - 0.02", "d - 0.065", [f"{sg} * (w / 2 - 0.0066)", "foot", -0.0165], "front", MID, count=2, round=0.001), box("w - 0.028", "yt - foot - 0.024", 0.004, [0, "foot + 0.002", "-d / 2 + 0.018"], "galvanised", MID, hide="left right"), box("w - 0.004", "yt - foot - 0.022", "d - 0.07", [0, "foot", -0.018], "front", FAR, hide="top bottom"), 
+     box(0.09, "foot", 0.075, [f"{sx} * (w / 2 - 0.0475)", 0, f"i < 2 ? -d / 2 + 0.06 : d / 2 - 0.058"], "plastic_black", ALL, count=4, taper=0.8, round=0.006, hide="top")],
     # the drawer below, for trays
     [box("w - 0.004", 0.144, 0.03, [0, "foot + 0.002", "d / 2 - 0.0305"], "front", ALL, round=0.003, moves="tray"), drawer_box(0, "foot + 0.02", "d / 2 - 0.0465", "w - 0.05", 0.1, "d - 0.12", "tray", "galvanised"), box("w * 0.4", 0.012, 0.0014, [0, "foot + 0.118", "d / 2 - 0.0156"], "shadow_gap", NEAR, moves="tray")],
     oven_parts, knobs("nb + 1", "(i - nb / 2) * min(0.095, (w - 0.1) / nb)", "yt - 0.08", "d / 2 - 0.017", r=0.018),
@@ -259,7 +260,7 @@ stove = recipe("stove", "Stove", M + "4 burners at 50 to 55 cm wide, 5 burners a
     count("burners", "Bocas", "Burners", 5, 4, 6, when="w >= 0.6"), switch("lid", "Tampa de vidro", "Glass lid", True), BODY("lacquer_white"), stuff("tray", "Mesa", "Top", "steel_brushed", "metal paint"), stuff("glassy", "Porta do forno", "Oven door", "oven_black", "oven_glass paint metal"), METAL("steel_brushed", "Puxador e botões", "Handle and knobs")],
     plain_today(stove_parts, box("w - 0.03", "yt - foot - 0.02", "d - 0.08", [0, "foot", -0.02], "front"), box("w - 0.004", "yt - 0.30 - foot", 0.03, [0, "foot + 0.15", "d / 2 - 0.0305"], "glassy", round=0.002), box("w * 0.78", 0.018, 0.018, [0, "yt - 0.17", "d / 2 + 0.02"], "metal"), box("w", 0.022, "d", [0, "yt - 0.022", 0], "tray"), box(0.034, 0.034, 0.024, ["(i - nb / 2) * min(0.095, (w - 0.1) / nb)", "yt - 0.097", "d / 2 - 0.004"], "metal", count="nb + 1"),
                 box("w - 0.012", 0.006, "d - 0.04", [0, "h - 0.006", 0.012], "glass_smoke")),
-    dict(foot="0.06", yt="h - 0.05", nb="w < 0.6 ? 4 : burners"), over=0.04, clear=dict(front=0.9), today=dict(kind="stove", set=dict(w=0.7, d=0.6, h=0.9)),
+    dict(foot="0.1", yt="h - 0.05", nb="w < 0.6 ? 4 : burners"), over=0.04, clear=dict(front=0.9), today=dict(kind="stove", set=dict(w=0.7, d=0.6, h=0.9)),
     moving=[oven_door, dict(id="tray", name=two("Gaveta", "Drawer"), kind="slide", axis=[0, 0, 1], open="d * 0.6", seconds=0.6), dict(id="lid", name=two("Tampa", "Lid"), kind="hinge", axis=[1, 0, 0], at=[0, "h - 0.003", "-d / 2 + 0.018"], open=-91, seconds=0.7, when="lid")], lights=[oven_light],
     anchors=[anchor("cook", "stand", [0, 0, "d / 2 + 0.35"], 180), anchor("hob", "hand", [0, "h", 0.05], 180), anchor("plug", "power", [0, 0.3, "-d / 2"], 0)], facts=[fact("burners", "Bocas", "Burners", "nb"), fact("litres", "Forno (litros)", "Oven (litres)", "round((w - 0.11) * (yt - foot - 0.382) * (d - 0.14) * 1000)")])
 
@@ -430,22 +431,24 @@ dishwasher = recipe("dishwasher", "Dishwasher", M + "60 x 60 x 82 to 87 cm for 1
 clay, pure = "kind == 0", "kind > 0"
 r_ = lambda k: f"rad * {k}"
 yb = lambda k: f"stand_ + (h - stand_) * {k}"  # along the clay body, from its foot to the knob
-water_filter = recipe("water_filter", "Water filter", M + "clay water filter 23 to 30 cm in diameter and 45 to 60 cm high, 6 to 12 litres in two parts, tap at 8 cm from the base; purifier of 25 to 30 cm by 30 to 45 cm; on a counter at 90 cm", ["w", "h", "kind == 0 ? w : d"], [W(0.28, 0.2, 0.36, "Largura ou diâmetro", "Width or diameter"), D(0.32, 0.12, 0.42, when=pure), H(0.56, 0.36, 0.72),
-    choice("kind", "Tipo", "Type", "clay", ("clay", "De barro", "Clay"), ("counter", "Purificador de bancada", "Counter purifier"), ("wall", "Purificador de parede", "Wall purifier")), switch("stool", "Suporte de madeira", "Wooden stand", True, clay), switch("glass_", "Copo", "Glass", True, "kind == 1 || kind == 0 && stool"), stuff("clay_", "Barro", "Clay", "terracotta", "clay ceramic", clay), only("kind != 0", BODY("lacquer_white", "Gabinete", "Housing")), METAL("steel_brushed", "Torneira", "Tap")],
-    [on(clay, [lathe([[0, yb(0)], [r_(0.72), yb(0)], [r_(0.8), yb(0.02)], [r_(0.94), yb(0.12)], [r_(0.97), yb(0.24)], [r_(0.93), yb(0.36)], [r_(0.9), yb(0.41)], [r_(0.99), yb(0.418)], [r_(0.99), yb(0.44)], [r_(0.9), yb(0.448)], [0, yb(0.448)]], [0, 0, 0], "clay_", MID),
-               lathe([[0, yb(0.449)], [r_(0.89), yb(0.449)], [r_(0.95), yb(0.52)], [r_(0.98), yb(0.62)], [r_(0.95), yb(0.74)], [r_(0.89), yb(0.81)], [r_(0.96), yb(0.818)], [r_(0.96), yb(0.836)], [0, yb(0.836)]], [0, 0, 0], "clay_", MID),
-               lathe([[0, yb(0.837)], [r_(1), yb(0.837)], [r_(1), yb(0.85)], [r_(0.8), yb(0.885)], [r_(0.4), yb(0.91)], [r_(0.13), yb(0.918)], [r_(0.1), yb(0.935)], [r_(0.19), yb(0.96)], [r_(0.17), yb(0.99)], [0, yb(1)]], [0, 0, 0], "clay_", MID), cyl(r_(0.94), "(h - stand_) * 0.86", [0, "stand_", 0], "clay_", FAR), cyl(r_(0.9), "(h - stand_) * 0.12", [0, yb(0.86), 0], "clay_", FAR, top=r_(0.2)),
-               lathe([[r_(0.94), 0], [r_(0.97), 0], [f"rad * 0.972 + 0.0025", 0.003], [r_(0.97), 0.006], [r_(0.94), 0.006]], [0, f"stand_ + (h - stand_) * (0.23 + 0.39 * (i % 2)) - 0.012 * floor(i / 2)", 0], "clay_", NEAR, count=4),
-               # the tap: a nut, a body, its spout and its lever
-               cyl(0.014, 0.012, [0, "ty - 0.006", "rad * 0.95 + 0.004"], "metal", NEAR, turn=[90, 0, 0], round=0.002), tube(0.0075, [[0, 0, -0.01], [0, 0, 0.042], [0, -0.03, 0.05]], [0, "ty", "rad * 0.95"], "metal", MID, bend=0.012), cyl(0.0085, 0.02, [0, "ty + 0.004", "rad * 0.95 + 0.026"], "metal", NEAR, round=0.002), box(0.034, 0.005, 0.009, [0, "ty + 0.024", "rad * 0.95 + 0.026"], "metal", NEAR, round=0.002),
+water_filter = recipe("water_filter", "Water filter", M + "clay water filter 23 to 30 cm in diameter and 45 to 60 cm high, 6 to 12 litres in two parts, two jars one on the other with red lines at the joints, flared foot, tap of 12 to 15 cm above the base; purifier of 25 to 30 cm by 30 to 45 cm; on a counter at 90 cm", ["w", "h", "kind == 0 ? w : d"], [W(0.28, 0.2, 0.36, "Largura ou diâmetro", "Width or diameter"), D(0.32, 0.12, 0.42, when=pure), H(0.56, 0.36, 0.72),
+    choice("kind", "Tipo", "Type", "clay", ("clay", "De barro", "Clay"), ("counter", "Purificador de bancada", "Counter purifier"), ("wall", "Purificador de parede", "Wall purifier")), switch("stool", "Suporte de madeira", "Wooden stand", False, clay), switch("glass_", "Copo", "Glass", True, "kind < 2"), stuff("clay_", "Barro", "Clay", "clay_smooth", "clay ceramic", clay), only("kind != 0", BODY("lacquer_white", "Gabinete", "Housing")), only("kind != 0", METAL("steel_brushed", "Torneira", "Tap"))],
+    [on(clay, [# the lower jar with its flared foot, the upper jar, the lid; red lines at the joints and the maker's badge
+               lathe([[0, yb(0)], [r_(0.8), yb(0)], [r_(0.8), yb(0.022), 0.004], [r_(0.62), yb(0.075)], [r_(0.61), yb(0.095)], [r_(0.8), yb(0.135)], [r_(0.94), yb(0.17)], [r_(0.985), yb(0.215)], [r_(0.99), yb(0.49)], [r_(0.965), yb(0.496)], [r_(0.965), yb(0.502)], [0, yb(0.502)]], [0, 0, 0], "clay_", MID),
+               lathe([[0, yb(0.503)], [r_(0.965), yb(0.503)], [r_(0.99), yb(0.51)], [r_(1), yb(0.82)], [r_(0.97), yb(0.826)], [0, yb(0.826)]], [0, 0, 0], "clay_", MID),
+               lathe([[0, yb(0.827)], [r_(0.97), yb(0.827)], [r_(1), yb(0.834)], [r_(0.99), yb(0.865)], [r_(0.93), yb(0.9)], [r_(0.75), yb(0.928)], [r_(0.45), yb(0.942)], [r_(0.2), yb(0.947)], [r_(0.16), yb(0.955)], [r_(0.17), yb(0.985)], [r_(0.13), yb(0.998)], [0, yb(1)]], [0, 0, 0], "clay_", MID), cyl(r_(0.97), "(h - stand_) * 0.75", [0, yb(0.15), 0], "clay_", FAR), cyl(r_(0.78), "(h - stand_) * 0.15", [0, "stand_", 0], "clay_", FAR), cyl(r_(0.95), "(h - stand_) * 0.06", [0, yb(0.9), 0], "clay_", FAR, top=r_(0.3)),
+               lathe([["rad * 0.98", 0], ["rad + 0.0012", 0], ["rad + 0.0012", 0.0045], ["rad * 0.98", 0.0045]], [0, "stand_ + (h - stand_) * (i == 0 ? 0.225 : i == 1 ? 0.478 : i == 2 ? 0.513 : 0.806)", 0], "signal_red", MID, count=4),
+               cyl("rad * 0.24", 0.008, [0, yb(0.66), "rad - 0.0035"], "signal_red", NEAR, turn=[90, 0, 0], round=0.0015), cyl("rad * 0.19", 0.0084, [0, yb(0.66), "rad - 0.0033"], "food_yellow", NEAR, turn=[90, 0, 0]), prism(0.0012, [[f"rad * {0.13 * math.sin(math.radians(a)) * (1 if q % 2 == 0 else 0.45):.4f}", f"rad * {0.13 * math.cos(math.radians(a)) * (1 if q % 2 == 0 else 0.45):.4f}"] for q, a in enumerate(range(0, -360, -36))], [0, yb(0.66), "rad + 0.0014"], "signal_red", NEAR),
+               # the tap, of the same colour as the jar: a nut, a barrel, its spout and the wing it is turned by
+               cyl(0.017, 0.014, [0, "ty - 0.007", "rad * 0.985 + 0.004"], "clay_", NEAR, turn=[90, 0, 0], round=0.002), tube(0.0095, [[0, 0, -0.01], [0, 0, 0.044], [0, -0.032, 0.05]], [0, "ty", "rad * 0.985"], "clay_", MID, bend=0.014), cyl(0.0125, 0.026, [0, "ty - 0.006", "rad * 0.985 + 0.03"], "clay_", NEAR, round=0.003), prism(0.006, [[-0.007, 0], [0.007, 0], [0.017, 0.022, 0.006], [0.012, 0.032, 0.006], [-0.012, 0.032, 0.006], [-0.017, 0.022, 0.006]], [0, "ty + 0.017", "rad * 0.985 + 0.03"], "clay_", NEAR, round=0.0015),
                on("stool", [cyl("rad * 0.92", 0.02, [0, "stand_ - 0.0205", 0], "oak_natural", ALL, round=0.003, grain="x"), box(0.026, "stand_ - 0.0205", 0.026, [f"{sx} * rad * 0.51", 0, f"{sz} * rad * 0.51"], "oak_natural", ALL, count=4, round=0.002, grain="y"), box("rad * 1.02 - 0.026", 0.018, 0.016, [0, "stand_ - 0.06", "-rad * 0.51"], "oak_natural", NEAR, round=0.002)])]),
      on(pure, [box("w", "h - hb - 0.012", "d - 0.0085", [0, "hb + 0.012", 0.00125], "front", ALL, round=0.012), box("w - 0.03", "min(0.09, h * 0.2)", 0.002, [0, "h - 0.03 - min(0.09, h * 0.2)", "d / 2 - 0.0018"], "oven_black", MID, hide="back"), box("w - 0.004", 0.012, "d - 0.012", [0, "hb", -0.004], "plastic_grey", MID, hide="top"),
                cyl(0.011, 0.003, ["(i - 1) * w * 0.24", "h - 0.0315 - min(0.09, h * 0.2) / 2", "d / 2 + 0.0002"], ["led_blue", "screen_white", "led_red"], NEAR, count=3, turn=[90, 0, 0]), box(0.02, 0.0012, 0.0014, ["(i - 1) * w * 0.24", "h - 0.055 - min(0.09, h * 0.2) / 2 + 0.006", "d / 2 - 0.0011"], "screen_white", NEAR, count=3, hide="back"),
                cyl(0.013, 0.04, [0, "hb - 0.0275", "d / 2 - 0.05"], "metal", MID, round=0.002, top=0.016)]),
      on("kind == 1", [box("w - 0.002", "hb - 0.0175", "d * 0.42", [0, 0.0175, "-d * 0.288"], "front", ALL, round=0.006), slab("w", "d", 0.018, [0, 0, 0], "front", ALL, r=0.02, round=0.003), box("w - 0.06", 0.004, "d * 0.42", [0, 0.018, "d * 0.22"], "plastic_grey", MID, round=0.001), box("w - 0.08", 0.0012, 0.004, [0, 0.0219, "d * 0.22 + (i - 4) * d * 0.045"], "shadow_gap", NEAR, count=9, hide="bottom")]),
      on("kind == 2", [box("w * 0.5", "h - 0.14", 0.004, [0, 0.09, "-d / 2 + 0.0025"], "steel", NEAR), box("w - 0.01", 0.0545, "d * 0.4", [0, "hb - 0.055", "-d * 0.28"], "front", MID, round=0.006), tube(0.004, [[0, 0, 0], [0, "-hb + 0.075", 0]], ["w * 0.3", "hb - 0.05", "-d / 2 + 0.02"], "plastic_white", NEAR)]),
-     lathe([[0, 0], [0.026, 0], [0.033, "gh"], [0.031, "gh"], [0.0245, 0.006], [0, 0.006]], [0, "kind == 1 ? 0.0222 : 0", "kind == 0 ? rad * 0.95 + 0.05 : d / 2 - 0.05"], "glass", NEAR, when="cup"), cyl(0.0258, "gh * 0.6", [0, "kind == 1 ? 0.029 : 0.0065", "kind == 0 ? rad * 0.95 + 0.05 : d / 2 - 0.05"], "water", NEAR, top=0.029, when="cup")],
-    dict(rad="w / 2", stand_="stool ? 0.12 : 0", ty="stand_ + (h - stand_) * 0.13", hb="kind == 1 ? h * 0.48 : kind == 2 ? 0.075 : 0", gh="kind == 0 ? 0.105 : 0.1", cup="glass_ && (kind == 1 || kind == 0 && stool)"), over="kind == 0 ? 0.085 : 0.02", mount=0.9,
+     lathe([[0, 0], [0.026, 0], [0.033, "gh"], [0.031, "gh"], [0.0245, 0.006], [0, 0.006]], [0, "kind == 1 ? 0.0222 : 0", "kind == 0 ? rad * 0.95 + 0.05 : d / 2 - 0.05"], "glass", NEAR, when="cup"), cyl(0.0258, "gh * 0.55", [0, "kind == 1 ? 0.029 : 0.0065", "kind == 0 ? rad * 0.95 + 0.05 : d / 2 - 0.05"], "water", NEAR, top=0.029, when="cup")],
+    dict(rad="w / 2", stand_="stool ? 0.12 : 0", ty="stand_ + (h - stand_) * 0.275", hb="kind == 1 ? h * 0.48 : kind == 2 ? 0.075 : 0", gh="kind == 0 ? min(0.105, ty - 0.045) : 0.1", cup="glass_ && kind < 2"), over="kind == 0 ? 0.085 : 0.02", mount=0.9,
     anchors=[anchor("glass", "hand", [0, "kind == 0 ? ty - 0.05 : hb", "(kind == 0 ? rad : d / 2) + 0.03"], 180), anchor("pipe", "water", [0, 0.05, "kind == 0 ? -rad : -d / 2"], 0, when=pure), anchor("plug", "power", [0.05, 0.1, "-d / 2"], 0, when=pure)], facts=[fact("litres", "Litros", "Litres", "round(3.14 * (rad * 0.88) * (rad * 0.88) * (h - stand_) * 0.72 * 1000)", when=clay)])
 
 # ------------------------------------------------------------------ shelf

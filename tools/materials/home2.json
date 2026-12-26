@@ -1,0 +1,6 @@
+{"materials": [
+ ["wicker_willow", "fibre", "#a9743f", "wicker_weave", 0.7, 0, "wicker", ["Vime", "Willow"], {"tile_m": 0.144, "normal": 1.6}],
+ ["wicker_willow_dark", "fibre", "#6b4327", "wicker_weave", 0.65, 0, "wicker", ["Vime escuro", "Dark willow"], {"tile_m": 0.144, "normal": 1.6}],
+ ["wicker_willow_white", "fibre", "#d8d2c4", "wicker_weave", 0.7, 0, "wicker", ["Vime branco", "White willow"], {"tile_m": 0.144, "normal": 1.6}],
+ ["clay_smooth", "ceramic", "#b5602f", null, 0.6, 0, "clay", ["Barro liso", "Smooth clay"]]
+]}

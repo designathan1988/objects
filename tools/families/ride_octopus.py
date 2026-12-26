@@ -64,8 +64,8 @@ REACH = 1.86
 PIN, LUG = (REACH * math.cos(rad(134)), REACH * math.sin(rad(134))), (REACH * math.cos(rad(LINE + 8)), REACH * math.sin(rad(LINE + 8)))  # (z, y): on the column, on the arm
 span_ = math.dist(PIN, LUG)
 on_strut = lambda s: [0, R4(PIN[1] + (LUG[1] - PIN[1]) * s / span_), R4(PIN[0] + (LUG[0] - PIN[0]) * s / span_)]
-barrels = ring("na", A("k"), "rp", "yp", [tube(0.1, [on_strut(-0.08), on_strut(1.2)], [0, 0, 0], "metal", MID), tube(0.12, [on_strut(1.1), on_strut(1.22)], [0, 0, 0], "graphite", NEAR), prism(0.34, [[R4(0.09 * x), R4(0.09 * y)] for x, y in oval(10)], on_strut(0), "steel_brushed", NEAR, turn=[0, 90, 0])], "barrel")
-plungers = ring("na", A("k"), "rp", "yp", [tube(0.055, [on_strut(1.02), on_strut(span_)], [0, 0, 0], "chrome", MID), prism(0.4, [[R4(0.08 * x), R4(0.08 * y)] for x, y in oval(10)], on_strut(span_), "steel_brushed", NEAR, turn=[0, 90, 0])], "plunger")
+barrels = ring("na", A("k"), "rp", "yp", [tube(0.1, [on_strut(-0.08), on_strut(0.88)], [0, 0, 0], "metal", MID), tube(0.12, [on_strut(0.8), on_strut(0.91)], [0, 0, 0], "graphite", NEAR), prism(0.34, [[R4(0.09 * x), R4(0.09 * y)] for x, y in oval(10)], on_strut(0), "steel_brushed", NEAR, turn=[0, 90, 0])], "barrel")
+plungers = ring("na", A("k"), "rp", "yp", [tube(0.055, [on_strut(0.87), on_strut(span_)], [0, 0, 0], "chrome", MID), prism(0.4, [[R4(0.08 * x), R4(0.08 * y)] for x, y in oval(10)], on_strut(span_), "steel_brushed", NEAR, turn=[0, 90, 0])], "plunger")
 lugs = ring("na", A("k"), "rp", "yp", [arm_view(0.05, [(LUG[0] - 0.1, LUG[1] + 0.12), (LUG[0] - 0.14, LUG[1] - 0.05), (LUG[0] - 0.02, LUG[1] - 0.42), (LUG[0] + 0.4, LUG[1] + 0.06), (LUG[0] + 0.08, LUG[1] + 0.14)], "arm", MID, x=g * 0.16) for g in (1, -1)], "rock")
 
 # ------------------------------------------------------------------ the cross under a cone

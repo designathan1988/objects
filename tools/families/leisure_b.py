@@ -199,7 +199,7 @@ statue = recipe("statue", "Statue", M + "garden pieces of 60 cm to 1.60 m on a p
              cyl("ra * 0.13", "ra * 0.34", [0, "by + 0.68 * bird_ - ra * 0.17", "ra * 0.92"], "art", MID, top="ra * 0.012", turn=[158, 0, 0]), cyl("ra * 0.17", "ra * 0.46", [f"{side} * ra * 0.44", "by + 0.88 * bird_ - ra * 0.16", "ra * 0.16"], "art", MID, top="ra * 0.015", count=2, turn=[8, 0, f"{side} * -20"]),
              lathe([["ra * 0.14", 0], ["ra * 0.2", "ra * 0.06"], [0, "ra * 0.2"]], [f"{side} * ra * 0.26 + (floor(i / 2) - 1) * ra * 0.13", "by - ra * 0.03", "ra * 0.62"], "art", NEAR, count=6))],
     dict(ra="form == 2 ? min((h - min(ph, h - 0.35)) / 2 - 0.02, pw * 0.7) : min((h - min(ph, h - 0.35)) * 0.36, pw * 0.66)", pe="form == 2 ? h - 2 * ra - 0.03 : max(min(ph, h - 0.35), form > 3 ? h - 3.5 * ra : 0)", tall="h - pe", rt="clamp(tall * 0.016, 0.009, 0.03)", foot="tall * 0.16", big="(tall - foot - 0.05 - rt) / 2", yc="h - big - rt - 0.045", bands="max(4, ceil(twist / 24))", wide="min(pw * 0.42, tall * 0.18)",
-         by="pe + 0.1 * tall - 0.004", bird_="0.9 * tall", reach="form == 0 ? 2 * (big + rt) : form == 2 ? 2 * ra : form == 4 ? 2.7 * ra : form == 5 ? 2.1 * ra : 0"),
+         by="pe + 0.1 * tall - 0.004", bird_="0.9 * tall", reach="form == 0 ? 2 * (big + rt) : form == 2 ? 2 * ra : form == 4 ? 2.7 * ra : form == 5 ? 2.26 * ra : 0"),
     loose=True, over=0.05, anchors=[anchor("look", "stand", [0, 0, "max(pw / 2 + 0.05, reach / 2) + 0.9"], 180)], facts=[fact("piece", "Altura da peça", "Height of the piece", "tall", "m")])
 
 # ------------------------------------------------------------------ fountain

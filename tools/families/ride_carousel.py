@@ -57,7 +57,7 @@ def galloper(n, curls, locks, streams, soft=2):
     where they show (1), the inner one, half hidden, none."""
     edge = lambda r, least=1: r if soft >= least else None
     return [painted(0.17, H.evened(H.NECK, n + 3), round=edge(0.065, 2)), painted(0.105, H.HEAD, round=edge(0.017, 2)), *[painted(0.126, H.SKULL, round=edge(0.013, 2))] * (soft > 0), *[painted(0.12, leg, z=z, round=edge(0.04, 2 if z > 0 else 3)) for leg, z in zip(near_far(H.legs(n), H.legs(min(n, 5))), GAIT)], *[through(0.09, hoof, "hoof_dark", z=z) for hoof, z in zip(H.HOOVES, GAIT)],
-            *[hair(0.2 + 0.03 * (q % 2), lock, soft) for q, lock in enumerate(H.locks(curls)) if q in locks], *[hair(0.1 - 0.01 * q, stream, soft, 0.02 * (q % 2)) for q, stream in enumerate(H.tail(5)) if q in streams],
+            *[hair(0.2 + 0.03 * (q % 2), lock, soft) for q, lock in enumerate(H.locks(curls, soft > 1)) if q in locks], *[hair(0.1 - 0.01 * q, stream, soft, 0.02 * (q % 2)) for q, stream in enumerate(H.tail(5, soft > 1)) if q in streams],
             part("tube", "saddle_leather", NEAR, (0, 0, 0), points=H.FLAPS, path=[[0.03, 0, 0], [0.29, 0, 0]]), through(0.24, H.SEAT, "saddle_leather", round=edge(0.055, 2))]
 
 

@@ -19,7 +19,7 @@
   {"id": "metal", "name": {"pt": "Puxador e botões", "en": "Handle and knobs"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed"}
  ],
  "let": [
-  {"id": "foot", "is": "0.06"},
+  {"id": "foot", "is": "0.1"},
   {"id": "yt", "is": "h - 0.05"},
   {"id": "nb", "is": "w < 0.6 ? 4 : burners"}
  ],
@@ -27,8 +27,7 @@
   {"shape": "box", "size": [0.013, "yt - foot - 0.02", "d - 0.065"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.0066)", "foot", -0.0165], "count": 2, "round": 0.001, "material": "front", "levels": [0, 1]},
   {"shape": "box", "size": ["w - 0.028", "yt - foot - 0.024", 0.004], "at": [0, "foot + 0.002", "-d / 2 + 0.018"], "hide": ["left", "right"], "material": "galvanised", "levels": [0, 1]},
   {"shape": "box", "size": ["w - 0.004", "yt - foot - 0.022", "d - 0.07"], "at": [0, "foot", -0.018], "hide": ["top", "bottom"], "material": "front", "levels": [2, 2]},
-  {"shape": "box", "size": ["w - 0.05", "foot", "d - 0.16"], "at": [0, 0, -0.02], "hide": ["top", "bottom"], "material": "shadow_gap", "levels": [2, 2]},
-  {"shape": "cyl", "size": [0.018, "foot", 0.022], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.05)", 0, "(i < 2 ? -1 : 1) * (d / 2 - 0.09)"], "count": 4, "round": 0.002, "material": "plastic_black", "levels": [0, 1]},
+  {"shape": "box", "size": [0.09, "foot", 0.075], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.0475)", 0, "i < 2 ? -d / 2 + 0.06 : d / 2 - 0.058"], "count": 4, "taper": 0.8, "round": 0.006, "hide": ["top"], "material": "plastic_black", "levels": [0, 2]},
   {"shape": "box", "size": ["w - 0.004", 0.144, 0.03], "at": [0, "foot + 0.002", "d / 2 - 0.0305"], "round": 0.003, "moves": "tray", "material": "front", "levels": [0, 2]},
   {"shape": "box", "let": [], "size": [0.012, 0.1, "(d - 0.12) - 0.013"], "at": ["((i % 2 == 0 ? -1 : 1) * ((w - 0.05) / 2 - 0.006))", "foot + 0.02", "(d / 2 - 0.0465) + (-(d - 0.12) / 2 + 0.0065)"], "count": "(1) * 2", "hide": ["bottom"], "grain": "z", "moves": "tray", "material": "galvanised", "levels": [0, 0], "today": "skip"},
   {"shape": "box", "let": [], "size": ["(w - 0.05) - 0.0245", 0.008, "(d - 0.12) - 0.013"], "at": [0, "foot + 0.02", "(d / 2 - 0.0465) + (-(d - 0.12) / 2 + 0.0065)"], "count": "1", "hide": ["left", "right"], "moves": "tray", "material": "galvanised", "levels": [0, 0], "today": "skip"},
