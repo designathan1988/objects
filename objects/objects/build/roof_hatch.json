@@ -54,7 +54,7 @@
  ],
  "moving": [
   {"id": "lid", "name": {"pt": "Tampa", "en": "Lid"}, "kind": "hinge", "axis": [1, 0, 0], "each": 1, "at": [0, "h - 0.085", "-cd / 2 - 0.03"], "open": -80, "seconds": 2.4},
-  {"id": "post", "name": {"pt": "Barra de apoio", "en": "Grab bar"}, "kind": "track", "level": true, "axis": [0, 0, 1], "at": [0, 0, 0], "each": 4, "path": [[0, "max(0.0005, i * (h - 0.2))", 0], [0, 0, 0]], "start": "sqrt(pow(max(0.0005, i * (h - 0.2)), 2)) / 0.3", "span": 0.01, "open": "-sqrt(pow(max(0.0005, i * (h - 0.2)), 2)) / 0.3", "seconds": 1.0, "with": "lid"},
+  {"id": "post", "name": {"pt": "Barra de apoio", "en": "Grab bar"}, "kind": "track", "level": true, "axis": [0, 0, 1], "at": [0, 0, 0], "each": 4, "path": [[0, "max(0.0005, i * (h - 0.2))", 0], [0, 0, 0]], "start": "sqrt(pow(max(0.0005, i * (h - 0.2)), 2)) / 0.15", "span": 0.01, "open": "-sqrt(pow(max(0.0005, i * (h - 0.2)), 2)) / 0.15", "seconds": 1.0, "with": "lid"},
   {"id": "top", "name": {"pt": "Punho", "en": "Grip"}, "on": "lid", "kind": "slide", "axis": [0, 1, 0], "each": 1, "open": 0, "seconds": 1}
  ],
  "anchors": [
