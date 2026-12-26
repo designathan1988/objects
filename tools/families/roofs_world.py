@@ -681,10 +681,16 @@ inner = lambda v: f"(x0 + in_ * pow(1 - {v}, 3))"  # where a saddle begins
 long_x = lambda t, v: f"({inner(v)} + (X - lean_ * pow(1 - {v}, 1.6) - {inner(v)}) * ({t}))"
 high_y = lambda t, v: f"({eaves_y(t)} + ({ridge_y(t)} - {eaves_y(t)}) * {v})"
 T_HALF = (0, 0.24, 0.45, 0.62, 0.75, 0.84, 0.905, 0.95, 0.98, 1)
-LAYERS = [(0, 0.3, 0.15), (0.25, 0.53, 0.045), (0.48, 0.77, 0.04), (0.72, 1, 0.04)]  # layers of fibre: from where to where up the slope, and how far each stands out at its foot
+LAYERS = [(0, 0.3, 0.15)]  # where the fringe hangs, and how far the coat stands out there
 
 
-def net(ts, vs, k, whole, lifts=None, sides=(1, -1), over=True):
+def uneven(t, v, sx, side):
+    """How far the coat stands out here or sinks in, in metres: up to about 5 cm, nothing at the ridge, the verge and the horn."""
+    wave = 0.5 * math.sin(9.3 * t * sx + 13 * v + 2.1 * side) + 0.35 * math.sin(21 * t - 8 * v * sx + 0.7 * side) + 0.3 * math.sin(5 * t + 23 * v + sx)
+    return 0.05 * wave * (1 - t ** 3) * min(1, 5 * (1 - v)) * min(1, 0.35 + 4 * v)
+
+
+def net(ts, vs, k, whole, lifts=None, sides=(1, -1), over=True, rough=False):
     """The points of a saddle, row over row from the eaves of the first side; with `over` it goes on across the ridge. `lifts`: how far each row stands out."""
     columns = [(-1, t) for t in reversed(ts[1:])] + [(1, t) for t in ts] if whole else [(1, t) for t in ts]
     let = {**saddle_(k)}
@@ -696,6 +702,7 @@ def net(ts, vs, k, whole, lifts=None, sides=(1, -1), over=True):
     for row, (side, v) in enumerate([(sides[0], v) for v in vs] + ([(sides[1], v) for v in vs[-2::-1]] if over else [])):
         for sx, t in columns:
             c, u, up = ts.index(t), 1 - v, lifts[row] * (1 - t ** 6) if lifts else 0
+            up = round(up + 0.15 * max(0, 1 - v / 0.34) ** 1.6 * (1 - t ** 6) + uneven(t, v, sx, side), 4) if rough else up
             path.append([f"{sx} * (x0 + in_ * {u ** 3:.4f} + (X - lean_ * {u ** 1.6:.4f} - x0 - in_ * {u ** 3:.4f}) * {t})", f"E{c} + (R{c} - E{c}) * {v}" + (f" + {up * 0.75:.4f}" if up else ""), f"{side} * (D{c} * {u * (1 - 0.25 * v):.4f} * (1 - H{c} * {v ** 2.2:.4f}) + N{c}" + (f" + {up * 0.65:.4f}" if up else "") + ")" if u else 0])
     return let, len(columns), path
 
@@ -708,21 +715,26 @@ def cloth(ts, vs, k, thick, lv, count_, whole=False, m="tile", **more):
 BOTH = "1 + floor(i / 2)"
 
 
-def layer(n_, m, when=None):
-    """One layer of fibre over all the roof, its foot standing clear of the layer below."""
-    a, b, out = LAYERS[n_]
-    out_ = dict(thick=0.14 if n_ == 0 else 0.02)
-    vs, lifts = (a, a + (b - a) * 0.35, b), (out, out * 0.45, 0.0)
+MOSS = ("palm_moss_1", "palm_moss_2", "palm_moss_3", "palm_moss_4", "tile")  # from the eaves up; the same strands in every picture, so that nothing shows where one ends
+BANDS = [(0, 0.05, 0.1), (0.1, 0.24), (0.24, 0.42), (0.42, 0.62), (0.62, 0.76, 0.9, 1)]
+T_IN, T_OUT = (0, 0.12, 0.24), (0.24, 0.45, 0.62, 0.75, 0.84, 0.905, 0.95, 0.98, 1)
+
+
+def coat_of(bands, inner_, outer_, whole_, lv, steps, when, thick="1.25 * er", plain=False):
+    """The fibre over all the roof. `inner_`: the columns of an outer saddle that lie in the valley beside the next one: moss climbs one band higher there."""
     parts = []
-    let, across, path = net(T_HALF, vs, "0", True, lifts, over=False)
-    parts.append(shell(across, path, out_["thick"], [0, 0, 0], m, NEAR, let=let, turn=[0, "i * 180", 0], count=2, when=when, steps=2, hide=["back", "left", "right", "top"], grain="z"))
-    for sd in (1, -1):
-        let, across, path = net(T_HALF, vs, BOTH, False, lifts, sides=(sd, sd), over=False)
-        parts.append(shell(across, path, out_["thick"], [0, 0, 0], m, NEAR, let=let, turn=[0, "i % 2 * 180", 0], count="2 * (pairs_ - 1)", when=when, steps=2, hide=["back", "left", "right", "top"], grain="z"))
+    for n_, vs in enumerate(bands):
+        bare = dict(steps=steps, grain="z", fit=True, hide=(["back", "left", "right"] if lv == NEAR else []) + ["top"] + (["bottom"] if n_ else []))  # `fit`: the picture lies where the roof lies, so that the strands run on from band to band
+        m = lambda up: "tile" if plain else MOSS[max(0, min(len(MOSS) - 1, n_ * (len(MOSS) // len(bands)) - up))]  # noqa: B023,E731
+        let, across, path = net(whole_, vs, "0", True, over=False, rough=True)
+        parts.append(shell(across, path, 0.14 if n_ == 0 else thick, [0, 0, 0], m(0), lv, let=let, turn=[0, "i * 180", 0], count=2, when=when, **bare))
+        for ts, up in ((inner_, 1), (outer_, 0)) if inner_ else ((outer_, 0),):
+            for sd in (1, -1):
+                let, across, path = net(ts, vs, BOTH, False, sides=(sd, sd), over=False, rough=True)
+                parts.append(shell(across, path, 0.14 if n_ == 0 else thick, [0, 0, 0], m(up), lv, let=let, turn=[0, "i % 2 * 180", 0], count="2 * (pairs_ - 1)", when=when, **bare))
     return parts
 
 
-# the ragged foot of a layer: strands that hang over the one below, longest at the eaves. `ca` cards to a half of the middle roof, `cb` to each of the others
 def fringe(n_, m, k, count_, per, long_, slant, out=0.0, seed=0, when=None):
     v = LAYERS[n_][0]
     let = {"per_": per, **saddle_(k), "it": "i % (4 * per_)", "e_": "it % 2 == 0 ? 1 : -1", "sd": "floor(it / 2) % 2 == 0 ? 1 : -1", "t": f"(floor(it / 4) + 0.5 + 0.3 * (rand(i * 7 + {seed}) - 0.5)) / per_ * tmax_", "wide_": f"({long_x('tmax_', v)} - x0) / per_ * 1.6", "slope_": f"atan2({high_y('t', v + 0.12)} - {high_y('t', v)}, {half_z('t', v)} - {half_z('t', v + 0.12)})",
@@ -731,15 +743,6 @@ def fringe(n_, m, k, count_, per, long_, slant, out=0.0, seed=0, when=None):
     vu = v if n_ == 0 else f"({v} + {up})"
     return part("card", m, NEAR, [f"e_ * {long_x('t', vu)}", f"{high_y('t', vu)} + {lift * (0.45 if n_ == 0 else 0.8) + (0 if n_ == 0 else 0.03):.4f}", f"sd * ({half_z('t', vu)} + {lift * (0.4 if n_ == 0 else 0.7) + out:.4f})"], size=["wide_", f"{long_} * (0.86 + 0.28 * rand(i * 7 + {seed + 1}))"], let=let,
                 turn=[f"90 - ({slant}) - 7 * (rand(i * 7 + {seed + 2}) - 0.5)", "sd > 0 ? 0 : 180", f"180 + roll + 14 * (rand(i * 7 + {seed + 3}) - 0.5)"], picture="palm_fringe", fit=True, count=count_, when=when)
-
-
-def strip_(ts, vs, m, lv, k, count_, whole, when):
-    """The lowest band of the roof as seen from farther off, on both slopes."""
-    out = []
-    for sd in ((1,) if whole else (1, -1)):
-        let, across, path = net(ts, vs, k, whole, sides=(sd, sd), over=False)
-        out.append(shell(across, path, "1.4 * er", [0, 0, 0], m, lv, let=let, turn=[0, "i % 2 * 180", 0], count=count_, when=when, steps=1, grain="z", hide=["top"]))
-    return out
 
 
 END_ = {**saddle_("pairs_ - 1"), "xw": "X - lean_ - 0.45"}  # the gable stands under the outermost saddle, `xw` from the middle
@@ -758,11 +761,12 @@ horn = recipe("roof_horn", "Horned roof", M + "Minangkabau houses of 12 to 30 m 
     [W(8.4, 5, 32, "Comprimento", "Length"), D(4.6, 3, 12, "Largura", "Width"), H(5.4, 3, 14, "Altura até as pontas", "Height to the tips"), choice("form", "Tradição", "Tradition", "horns", ("horns", "Várias pontas", "Several horns"), ("boat", "Em barco", "Boat-shaped")), count("pairs", "Pares de pontas", "Pairs of horns", 2, 1, 3, "form == 0"), ratio("sweep_", "Quanto as pontas sobem", "How far the tips rise", 0.6, 0.35, 0.7), stuff("tile", "Cobertura", "Covering", "fibre_grey", "straw"), switch("aged", "Musgo e sol", "Moss and sun", True), WOOD("painted_red", "Oitão e testeiras", "Gable and fascia"), stuff("second", "Entalhe e faixas", "Carving and bands", "sign_gold", "paint wood metal"), METAL("tin_old", "Ponteiras", "Tips", when="form == 0")],
     [# the lining, seen from below; over it the fibre in four layers, each with its ragged foot
      cloth(T_HALF, VERGE_V, "0", "0.25 * er", NEAR, 1, True, "fibre_dark", steps=1, hide=["front", "left", "right", "top", "bottom"]), cloth(T_HALF, VERGE_V, BOTH, "0.25 * er", NEAR, "2 * (pairs_ - 1)", False, "fibre_dark", steps=1, hide=["front", "left", "right", "top", "bottom"]),
-     layer(0, "fibre_moss", "aged"), layer(0, "tile", "!aged"), layer(1, "fibre_mid", "aged"), layer(1, "tile", "!aged"), layer(2, "tile"), layer(3, "fibre_sun", "aged"), layer(3, "tile", "!aged"),
-     *[fringe(n_, m, k, c, per, long_, slant, out, seed, w_) for n_, m, w_ in ((1, "fibre_mid", "aged"), (1, "tile", "!aged"), (2, "tile", None), (3, "fibre_sun", "aged"), (3, "tile", "!aged")) for k, c, per in (("0", "4 * ca", "ca"), ("1 + floor(i / (4 * per_))", "4 * cb * (pairs_ - 1)", "cb")) for long_, slant, out, seed in ((0.5, "slope_ - 4", 0.0, 5 * n_), (0.38, "slope_ - 7", 0.012, 5 * n_ + 40))],
-     *[fringe(0, m, k, c, per, long_, slant, out, seed, w_) for m, w_ in (("fibre_moss", "aged"), ("tile", "!aged")) for k, c, per in (("0", "4 * ca", "ca"), ("1 + floor(i / (4 * per_))", "4 * cb * (pairs_ - 1)", "cb")) for long_, slant, out, seed in ((0.27, "(slope_ + 22)", 0.02, 21), (0.24, "82", -0.06, 25))],
-     *[strip_(ts, (0, 0.36), m, lv, k, n_, whole, w_) for ts, lv in ((T_HALF, [1, 1]), ((0, 0.32, 0.62, 0.86, 1), FAR)) for m, w_ in (("fibre_far", "aged"), ("tile", "!aged")) for k, n_, whole in (("0", "2", True), (BOTH, "2 * (pairs_ - 1)", False))],
-     *[cloth(ts, vs, k, "1.25 * er", lv, n_, whole, steps=1, grain="z", hide=["bottom", "top"], **more) for ts, vs, lv, more in ((T_HALF, (0.3, 0.62, 0.86, 1), [1, 1], {}), ((0, 0.32, 0.62, 0.86, 1), (0.3, 0.65, 1), FAR, {"flat": True})) for k, n_, whole in (("0", 1, True), (BOTH, "2 * (pairs_ - 1)", False))],
+     coat_of(BANDS, T_IN, T_OUT, T_HALF, NEAR, 2, "aged"), coat_of([(0, 0.05, 0.1), (0.1, 0.24, 0.42, 0.62, 0.8, 0.92, 1)], None, T_HALF, T_HALF, NEAR, 2, "!aged", plain=True),
+     *[fringe(0, m, k, c, per, long_, slant, out, seed, w_) for m, w_ in ((["fibre_moss", "fibre_moss", "fibre_grey"], "aged"), ("tile", "!aged")) for k, c, per in (("0", "4 * ca", "ca"), ("1 + floor(i / (4 * per_))", "4 * cb * (pairs_ - 1)", "cb")) for long_, slant, out, seed in ((0.27, "(slope_ + 22)", 0.02, 21), (0.24, "82", -0.06, 25))],
+     # from farther off: the same, with fewer points
+     coat_of([(0, 0.1), (0.1, 0.24), (0.24, 0.42), (0.42, 0.62), (0.62, 0.86, 1)], None, T_HALF, T_HALF, [1, 1], 1, "aged"), coat_of([(0, 0.1), (0.1, 0.42, 0.7, 0.88, 1)], None, T_HALF, T_HALF, [1, 1], 1, "!aged", plain=True),
+     *[shell(across, path, "1.3 * er", [0, 0, 0], m, FAR, let=let, turn=[0, way, 0], count=n_, when=w_, steps=1, grain="z", fit=True, hide=["top"] if vs[0] == 0 else ["top", "bottom"]) for vs, moss in (((0, 0.34), "palm_moss_2"), ((0.34, 0.7, 1), "tile")) for m, w_ in ([(moss, "aged"), ("tile", "!aged")] if moss != "tile" else [("tile", None)])
+       for k, whole, sides, n_, way in (("0", True, (1, 1), 2, "i * 180"), (BOTH, False, (1, 1), "2 * (pairs_ - 1)", "i % 2 * 180"), (BOTH, False, (-1, -1), "2 * (pairs_ - 1)", "i % 2 * 180")) for let, across, path in [net((0, 0.34, 0.68, 0.88, 1), vs, k, whole, sides=sides, over=False)]],
      # the verges, bound tight and near black, that run together into the spike; small bands of tin on them, no two alike
      *[skin([[f"{long_x('1', v)} - 0.4 * er", f"{high_y('1', v)}" + (" - 0.5 * er" if v < 0.9 else ""), f"{sd} * ({half_z('1', v)} - 0.3 * er)"] for v in VERGE_V], [[f"er * {0.7 - 0.12 * v:.3f}", f"er * {0.7 - 0.12 * v:.3f}"] for v in VERGE_V], [0, 0, 0], "fibre_dark", MID, let=saddle_("floor(i / 2)"), turn=[0, "i % 2 * 180", 0], count="2 * pairs_", steps=1, around=8) for sd in (1, -1)],
      tube(None, [[f"{long_x('1', v)} - 0.4 * er", f"{high_y('1', v)} - 0.5 * er", f"sd * ({half_z('1', v)} - 0.3 * er)"] for v in ("(vq - dv_)", "(vq + dv_)")], [0, 0, 0], "metal", NEAR, points=circle("er * (0.8 - 0.12 * vq)", 8), let={**saddle_("floor(i / 2) % pairs_"), "sd": "floor(i / (2 * pairs_)) % 2 == 0 ? 1 : -1", "vq": "0.07 + 0.2 * floor(i / (4 * pairs_)) + 0.12 * rand(i)", "dv_": "(0.018 + 0.03 * rand(i + 50)) / (hh_ + 1)"}, turn=[0, "i % 2 * 180", 0], count="horned ? 16 * pairs_ : 0"),
@@ -781,18 +785,18 @@ horn = recipe("roof_horn", "Horned roof", M + "Minangkabau houses of 12 to 30 m 
      # the fascia, well back in the shade of the fringe; under the higher roofs the wall goes up with them, in painted panels
      *[sweep(rect(a, f"{b} * gs"), [[f"{sx} * {long_x(t, 0)}", f"{eaves_y(t)} - {dy} * gs", f"{half_z(t, 0)} - 0.3 - {dz}"] for sx, t in ([(-1, f"({u} * tw_)") for u in FINE[:0:-1]] + [(1, f"({u} * tw_)") for u in FINE])], m, MID, let={**saddle_("0"), "tw_": ENDS_AT}, turn=[0, "i * 180", 0], count=2) for a, b, dy, dz, m in ((0.05, 0.2, 0.2, 0.03, "wood"), (0.03, 0.04, 0.2, 0.0, "second"))],
      *[sweep(rect(a, f"{b} * gs"), [[long_x(t, 0), f"{eaves_y(t)} - {dy} * gs", f"sd * ({half_z(t, 0)} - 0.3 - {dz})"] for t in [f"({u} * tw_)" for u in FINE]], m, MID, let={**saddle_("1 + floor(i / 4)"), "tw_": ENDS_AT, "sd": "i % 4 < 2 ? 1 : -1"}, turn=[0, "i % 2 * 180", 0], count="4 * (pairs_ - 1)") for a, b, dy, dz, m in ((0.05, 0.2, 0.2, 0.03, "wood"), (0.03, 0.04, 0.2, 0.0, "second"))],
-     box("xo_ - xi_", "ye_ + 0.06", 0.06, ["(i % 2 == 0 ? 1 : -1) * (xi_ + xo_) / 2", 0.1, "(i % 4 < 2 ? 1 : -1) * (d / 2 - 0.06)"], "scroll_painted", ALL, let={**saddle_("1 + floor(i / 4)"), "xi_": "X - dxs - lean_ - 0.2", "xo_": "kk == nh_ ? X - lean_ - 0.42 : X - lean_ - 0.2"}, count="4 * nh_", joined=True),
-     prism(0.06, [["-xe_", 0.1], ["xe_", 0.1]] + [[f"{sx} * xe_ * {u}", f"{eaves_y(f'(xe_ * {u} / (X - lean_))')} - 0.06"] for sx, u in [(1, 1), (1, 0.8), (1, 0.55), (1, 0.3), (1, 0), (-1, 0.3), (-1, 0.55), (-1, 0.8), (-1, 1)]], [0, 0, f"{sg} * (d / 2 - 0.06)"], "scroll_painted", ALL, let={**saddle_("0"), "xe_": "nh_ > 0 ? X - lean_ - 0.1 : X - lean_ - 0.42"}, count=2, joined=True),
+     box("xo_ - xi_", "ye_ + 0.06", 0.06, ["(i % 2 == 0 ? 1 : -1) * (xi_ + xo_) / 2", 0.1, "(i % 4 < 2 ? 1 : -1) * (d / 2 - 0.06)"], "panels_painted", ALL, let={**saddle_("1 + floor(i / 4)"), "xi_": "X - dxs - lean_ - 0.2", "xo_": "kk == nh_ ? X - lean_ - 0.42 : X - lean_ - 0.2"}, count="4 * nh_", joined=True),
+     prism(0.06, [["-xe_", 0.1], ["xe_", 0.1]] + [[f"{sx} * xe_ * {u}", f"{eaves_y(f'(xe_ * {u} / (X - lean_))')} - 0.06"] for sx, u in [(1, 1), (1, 0.8), (1, 0.55), (1, 0.3), (1, 0), (-1, 0.3), (-1, 0.55), (-1, 0.8), (-1, 1)]], [0, 0, f"{sg} * (d / 2 - 0.06)"], "panels_painted", ALL, let={**saddle_("0"), "xe_": "nh_ > 0 ? X - lean_ - 0.1 : X - lean_ - 0.42"}, count=2, joined=True),
      box(0.03, eaves_y("T0") + " - 0.2", "2 * hz_", ["(i == 0 ? -1 : 1) * (xw + 0.045)", 0.18, 0], "scroll_painted", MID, let={**END_, "T0": at_wall(0.02), "hz_": "min(d / 2 - 0.08, " + half_z("T0", 0.02) + " - 0.12)"}, count=2, when=eaves_y("T0") + " > 0.45", joined=True),
      box(0.13, "ye_ - 0.05", 0.13, ["(i % 2 == 0 ? 1 : -1) * (X - lean_ - (kk == nh_ ? 0.47 : 0.15))", 0.15, "(i % 4 < 2 ? 1 : -1) * (d / 2 - 0.05)"], "fibre_post", MID, let=saddle_("floor(i / 4)"), count="4 * pairs_", grain="y"),
      box("xo_ - xi_", 0.04, 0.03, ["(i % 2 == 0 ? 1 : -1) * (xi_ + xo_) / 2", "i % 8 < 4 ? 0.22 : ye_ - 0.12", "(floor(i / 2) % 2 == 0 ? 1 : -1) * (d / 2 - 0.02)"], "second", NEAR, let={**saddle_("1 + floor(i / 8)"), "xi_": "X - dxs - lean_ - 0.2", "xo_": "kk == nh_ ? X - lean_ - 0.42 : X - lean_ - 0.2"}, count="8 * nh_", grain="x"),
      # from below: rafters, the ridge beam, plates and ties
-     sweep(rect("0.07 * gs", "0.08 * gs"), [[long_x("ss", v), f"{high_y('ss', v)} - 0.12 * gs - 0.02 * h", f"sd * {half_z('ss', v)}"] for v in (0.06, 0.32, 0.58, 0.82)], "beam_old", NEAR, let={**saddle_("floor(i / 24)"), "sd": "i % 2 == 0 ? 1 : -1", "ss": "kk == 0 ? (floor(i / 4) % 6) / 6.6 : 0.3 + (floor(i / 4) % 6) / 11"}, turn=[0, "i % 4 < 2 ? 0 : 180", 0], count="24 * pairs_"),
+     sweep(rect("0.07 * gs", "0.08 * gs"), [[long_x("ss", v), f"{high_y('ss', v)} - 0.12 * gs - 0.02 * h", f"sd * {half_z('ss', v)}"] for v in (0.06, 0.32, 0.58, 0.82)], "beam_old", NEAR, let={**saddle_("floor(i / 24)"), "sd": "i % 2 == 0 ? 1 : -1", "ss": "kk == 0 ? (floor(i / 4) % 6) / (horned ? 6.6 : 11) : 0.3 + (floor(i / 4) % 6) / 11"}, turn=[0, "i % 4 < 2 ? 0 : 180", 0], count="24 * pairs_"),
      sweep(rect(0.12, 0.16), [[f"{sx} * {long_x(t, 1)}", f"{ridge_y(t)} - 0.2 - 0.03 * h", 0] for sx, t in ([(-1, u) for u in (0.68, 0.45, 0.25)] + [(1, u) for u in (0, 0.25, 0.45, 0.68)])], "beam_old", MID, let=saddle_("0")),
      box("2 * wl", 0.18, 0.18, [0, 0, f"{sg} * (d / 2 - 0.09)"], "weathered", MID, count=2, grain="x"), box(0.14, 0.18, "d - 0.3", ["wl * (2 * i / nt - 1) * 0.985", 0, 0], "weathered", MID, count="nt + 1", grain="z"), box(0.12, "yv0 - 0.5", 0.12, ["wl * (2 * i / nt - 1) * 0.985", 0.17, 0], "weathered", MID, count="nt + 1", when="abs(2 * i / nt - 1) < 0.99", grain="y")],
     dict(horned="form == 0 ? 1 : 0", gs="clamp(h / 7, 0.55, 1.4)", sink_="0.2 * gs", er="clamp(h * 0.0115, 0.05, 0.12)", pairs_="form == 0 ? min(pairs, max(1, floor(w / 3.6))) : 1", nh_="pairs_ - 1", step_="0.37 * gs", bb="d / 2 + 0.13 * d + 0.12", y0="0.18 + 0.2 * gs", tip_="form == 0 ? clamp(h * 0.14, 0.42, 1.5) : 0.01", dxs="w / 2 * (nh_ > 0 ? 0.92 / (nh_ + 1) : 0.4)", xr0="w / 2 - nh_ * dxs",
          lean_="form == 0 ? min(0.34 * dxs + 0.1, clamp(h * 0.1, 0.3, 1.2)) : w * 0.2", taper_="form == 0 ? 0.03 : 0.3", re_="form == 0 ? 0.02 * h : 0.27 * h", ta_="nh_ > 0 ? max(0.05, (xr0 - lean_ - 0.4) / xr0) : 0", tb_="nh_ > 1 ? dxs / (dxs + lean_ + 0.4) : 0", ka="nh_ > 0 ? 0.5 * pow(ta_, 2.6) + 0.5 * pow(ta_, 12) : 0", kb="nh_ > 1 ? 0.5 * pow(tb_, 2.6) + 0.5 * pow(tb_, 12) : 0",
-         top_="h - tip_ - 0.02", yv0="y0 + (top_ - y0) * (1 - sweep_)", hh_="(top_ - yv0 + sink_ * nh_) / (1 + ka + kb)", wl="w / 2 - lean_ - 0.45", nt="max(2, round(w / 3))", nc_="35", tmax_="0.84", ca="clamp(round(xr0 / 0.5), 3, 10)", cb="clamp(round((dxs + lean_) / 0.5), 3, 8)"), over=0.75, loose=True, facts=[fact("horns_n", "Pontas", "Horns", "2 * pairs_")])
+         top_="h - tip_ - 0.02", yv0="y0 + (top_ - y0) * (1 - sweep_)", hh_="(top_ - yv0 + sink_ * nh_) / (1 + ka + kb)", wl="w / 2 - lean_ - 0.45", nt="max(2, round(w / 3))", nc_="35", tmax_="horned ? 0.84 : 0.5", ca="clamp(round(xr0 / 0.5), 3, 10)", cb="clamp(round((dxs + lean_) / 0.5), 3, 8)"), over=0.75, loose=True, facts=[fact("horns_n", "Pontas", "Horns", "2 * pairs_")])
 
 # ------------------------------------------------------------------ roofs laid over one another, like the leaves of a fan
 # Everything is told for the side that looks forward (z > 0) and turned round for the other. `kl` is the layer (0 the longest and lowest), `j` the slope (0 at the ridge),
@@ -828,7 +832,7 @@ def thai_rows(which):
     under = [[x, f"{y} - 0.075", z] for x, y, z in whole]
     bare = ["left", "right", "top", "bottom"]
     return [shell(len(across), tiles_, 0.03, [0, 0, 0], "tile", MID, let=let, count=count_, turn=turn, steps=1, hide=["back", *bare], grain="y", fit=True),
-            shell(len(points), [[x, "yo - 0.07", f"zo + 0.035 + {z}"] for x, _, z in points] + [[x, f"yo - 0.06 + {h} * lh_", f"zo + 0.035 + {z} + {h} * 0.02"] for x, h, z in points], 0.012, [0, 0, 0], "tile_end", NEAR, let=let, count=count_, turn=turn, steps=1, flat=True, hide=bare),
+            shell(len(points), [[x, "yo - 0.07", f"zo + 0.035 + {z}"] for x, _, z in points] + [[x, f"yo - 0.06 + {h} * lh_", f"zo + 0.035 + {z} + {h} * 0.02"] for x, h, z in points], 0.012, [0, 0, 0], "tile_end", NEAR, let=let, count=count_, turn=turn, steps=1, flat=True, hide=["back", *bare]),
             shell(2, whole, 0.09, [0, 0, 0], "tile", FAR, let=one, count=n_, turn=way, steps=1, hide=["back", "left", "right", "top"], grain="y"),
             shell(2, under, 0.02, [0, 0, 0], "wood", ALL, let=one, count=n_, turn=way, steps=1, hide=["front", *bare]),
             box("xb - xa", 0.17, 0.045, ["(xa + xb) / 2", "yo - 0.235", "zo - 0.02"], "wood", ALL, let=one, count=n_, turn=way, grain="x", hide="top left right"), box("xb - xa", 0.025, 0.02, ["(xa + xb) / 2", "yo - 0.17", "zo + 0.008"], "gold", NEAR, let=one, count=n_, turn=way, hide="back left right", grain="x")]
@@ -887,7 +891,7 @@ thai = recipe("roof_thai", "Overlapping Thai roof", M + "2 to 4 layers stepping 
      prism(0.12, [["-d / 2", 0], ["d / 2", 0], ["d / 2", under_("d / 2") + " - 0.13"], ["min(b1_ * bo, d / 2 - 0.02)", "yo - st_ - 0.13"], ["min(b1_ * bo, d / 2 - 0.02) - 0.1", "yo - 0.1"], [0, "yp - 0.13"], ["0.1 - min(b1_ * bo, d / 2 - 0.02)", "yo - 0.1"], ["-min(b1_ * bo, d / 2 - 0.02)", "yo - st_ - 0.13"], ["-d / 2", under_("d / 2") + " - 0.13"]], [f"{OUT2} * xg", 0, 0], "wood", ALL, let=GABLE_AT, count=2, turn=[0, 90, 0]),
      prism(0.03, FIELD, [f"{OUT2} * (xg + 0.07)", 0, 0], "gilt_scroll", ALL, let=GABLE_AT, count=2, turn=[0, "i == 0 ? -90 : 90", 0]),
      prism(0.03, [["-(d / 2 - 0.12)", 0.3], ["d / 2 - 0.12", 0.3], ["d / 2 - 0.12", "yb_"], ["zc_", "yc_"], ["zc_ - 0.05", "ys_ - 0.06"], ["0.05 - zc_", "ys_ - 0.06"], ["-zc_", "yc_"], ["-(d / 2 - 0.12)", "yb_"]], [f"{OUT2} * (xg + 0.07)", 0, 0], "gilt_scroll", ALL, let={**GABLE_AT, "yb_": "min(" + under_("d / 2") + " - 0.25, ys_ - 0.08)", "zc_": "min(b1_ * bo, d / 2 - 0.16)", "yc_": "max(yb_ + 0.005, min(ys_ - 0.07, yo - st_ - 0.25))"}, count=2, turn=[0, "i == 0 ? -90 : 90", 0], when="yb_ > 0.42"),
-     *[box(dx, dy, f"2 * ({hz})", [f"{OUT2} * (xg + 0.09)", y, 0], "gold", lv, let=GABLE_AT, count=2, grain="z") for y, dy, dx, hz, lv in (("ys_ + 0.02", 0.05, 0.12, "b1_ * bo - 0.1", ALL), ("ys_ + 0.09", 0.03, 0.08, "b1_ * bo - 0.16", NEAR), ("ys_ - 0.04", 0.03, 0.08, "b1_ * bo - 0.14", NEAR), (0.2, 0.06, 0.12, "d / 2 - 0.02", ALL), (0.28, 0.025, 0.08, "d / 2 - 0.05", NEAR))],
+     *[box(dx, dy, f"2 * ({hz})", [f"{OUT2} * (xg + 0.09)", y, 0], "gold", lv, let=GABLE_AT, count=2, grain="z") for y, dy, dx, hz, lv in (("ys_ + 0.02", 0.05, 0.12, "b1_ * bo - 0.1", ALL), ("ys_ + 0.09", 0.03, 0.08, "b1_ * bo - 0.16", NEAR), ("ys_ - 0.04", 0.03, 0.08, "b1_ * bo - 0.14", NEAR), (0.2, 0.06, 0.12, "d / 2 - 0.02", MID), (0.28, 0.025, 0.08, "d / 2 - 0.05", NEAR))],
      tube(None, [["(i % 2 == 0 ? -1 : 1) * (xg + 0.085)", "ys_ + 0.1", "(i < 2 ? -1 : 1) * (b1_ * bo - 0.2)"], ["(i % 2 == 0 ? -1 : 1) * (xg + 0.085)", "yp - 0.33", 0]], [0, 0, 0], "gold", MID, points=[[-0.04, -0.03], [0.04, -0.03], [0.05, 0.0], [0.03, 0.035], [-0.03, 0.035], [-0.05, 0]], let=GABLE_AT, count=4),
      lathe([["0.53 * wh_", 0], ["0.51 * wh_", 0.035], ["0.46 * wh_", 0.05], ["0.42 * wh_", 0.03], ["0.4 * wh_", 0]], [f"{OUT2} * (xg + 0.08)", "yw_", 0], "gold", MID, let=WHEEL, count=2, turn=[0, 0, "i == 0 ? 90 : -90"]), lathe([["0.13 * wh_", 0], ["0.12 * wh_", 0.05], ["0.07 * wh_", 0.075], [0, 0.08]], [f"{OUT2} * (xg + 0.08)", "yw_", 0], "gold", MID, let=WHEEL, count=2, turn=[0, 0, "i == 0 ? 90 : -90"]),
      skin([["ex * (xg + 0.09)", f"yw_ + {r} * wh_ * sin(an)", f"{r} * wh_ * cos(an)"] for r in (0.09, 0.2, 0.32, 0.38, 0.4)], [[f"{b} * wh_", f"{b} * wh_ * 0.5"] for b in (0.02, 0.046, 0.068, 0.045, 0.006)], [0, 0, 0], "gold", NEAR, let={**WHEEL, "ex": "i < 12 ? -1 : 1", "an": "i * 30"}, count=24, steps=1, around=6),

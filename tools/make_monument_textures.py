@@ -195,7 +195,10 @@ class Marble:
         rng, size = np.random.default_rng(seed), (self.w, int(self.w * self.tall))
         solid = np.ones((size[1], size[0]))
         if holes:  # where the picture has this colour one looks through it
-            solid = 1.0 - (np.abs(np.asarray(self.im.resize(size, Image.LANCZOS), np.float32) - np.array(Image.new("RGB", (1, 1), holes).getpixel((0, 0)))).sum(2) < 60)
+            full = np.array(self.im)
+            out = (full == np.array(Image.new("RGB", (1, 1), holes).getpixel((0, 0)))).all(2)
+            full[out] = Image.new("RGB", (1, 1), WHITE).getpixel((0, 0))  # white under the holes: their edges take no colour from them
+            solid, self.im = 1.0 - np.asarray(Image.fromarray(np.uint8(out * 255)).resize(size, Image.LANCZOS), np.float32) / 255, Image.fromarray(full)
         a = lin(np.asarray(self.im.resize(size, Image.LANCZOS), np.float32) / 255)
         cloud = lambda lo, hi: band(rng, lo * 2, hi * 2)[: size[1], : size[0]] if size[1] <= S else 0
         a = np.clip(a * (1 + 0.05 * cloud(4, 30) + 0.07 * cloud(40, 240))[..., None], 0, 1)

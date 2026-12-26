@@ -4,7 +4,9 @@ with a small lip, sinks a little towards its upper end, and is there in the shad
 have quite the same tone. Neutral: mean 0.5 in linear light; seamless both ways.
 reed_face: a dressed coat of water reed seen from outside (tile_m 1.2): the last 3 to 6 cm of many thousand stalks, v up the slope, each one's cut end pale and standing a little out,
 the gap under it dark; faint level bands where it was beaten into place. reed_ends: the same stalks cut across, as at the eaves (tile_m 0.4): rings of pale straw, hollow, packed.
-palm_fibre: the coarse black-brown fibre of the sugar palm (tile_m 1.6): strands of 20 to 50 cm that hang straight down, dark between them.
+palm_fibre: the coarse black-brown fibre of the sugar palm (tile_m 2.4): strands of 20 to 50 cm that hang straight down, dark between them, with darker sunken patches; and
+palm_moss_1 to _4: the very same strands, 85, 60, 35 and 14 of a hundred of them green or, where the sun reaches, yellowish with moss, so that one picture runs on into the next.
+house_panels: a painted and carved house front (tile_m 1.4): upright panels of small flowers on dark red between dark posts, with thin white and pale blue lines; an own drawing.
 card_palm_fringe.png: the same strands where a layer ends, for a `card`: their torn ends at the top, their upper ends lost among each other at its foot; it repeats sideways.
 gilt_scroll: carved scrolls with flame-shaped leaves, gold on a dark red ground (tile_m 0.8 to 1.1); an own drawing. Its colours are its own; metal where it is gilt."""
 import os
@@ -28,10 +30,10 @@ def noise(rng, cells_v, cells_u):
     return (at(0, 0) * (1 - fu) + at(0, 1) * fu) * (1 - fv) + (at(1, 0) * (1 - fu) + at(1, 1) * fu) * fv
 
 
-def save(name, tone, height, deep, ao, rough):
+def save(name, tone, height, deep, ao, rough, scale=None):
     """`tone` in linear light, one number or three a point; `height` in shares, `deep` how many pixels one share is high."""
     tone = tone if tone.ndim == 3 else np.repeat(tone[:, :, None], 3, 2)
-    tone = np.clip(tone * 0.5 / tone.mean(), 0.01, 0.99)
+    tone = np.clip(tone * (scale or 0.5 / tone.mean()), 0.01, 0.99)
     dx, dy = (np.roll(height, -1, 1) - np.roll(height, 1, 1)) * deep / 2, (np.roll(height, -1, 0) - np.roll(height, 1, 0)) * deep / 2
     n = np.dstack([-dx, dy, np.ones_like(height)])
     n = n / np.linalg.norm(n, axis=2, keepdims=True) * 0.5 + 0.5
@@ -100,6 +102,80 @@ def reed_ends():
     dark = best > 8
     tone = np.where(dark[:, :, None], 0.1, tone) * (1 + 0.16 * noise(rng, 9, 9) + 0.1 * noise(rng, 24, 24))[:, :, None]
     save("reed_ends", tone, height, 4.5, np.where(dark, 0.3, 1.0) * (0.7 + 0.3 * np.clip(height, 0, 1)), 0.5 + 0.05 * noise(rng, 30, 30))
+
+
+def palm():
+    rng = np.random.default_rng(33)
+    pixel, many = 2.4 / SIZE, 14500
+    lush = 0.55 * noise(rng, 3, 8) + 0.3 * noise(rng, 7, 19) + 0.25 * noise(rng, 2, 3)  # where moss grows: tongues that run down the slope
+    sunny, sunk = noise(rng, 3, 5) + 0.4 * noise(rng, 9, 12), 0.7 * noise(rng, 5, 8) + 0.5 * noise(rng, 11, 21)
+    top, tone, rank, sun = np.full((SIZE, SIZE), -9.0), np.zeros((SIZE, SIZE)), np.ones((SIZE, SIZE)), np.zeros((SIZE, SIZE))
+    ends_u, ends_v = rng.uniform(0, SIZE, many), rng.uniform(0, SIZE, many)
+    grows = lush[ends_v.astype(int), ends_u.astype(int)] + rng.normal(0, 0.1, many)
+    order = np.empty(many)
+    order[np.argsort(-grows)] = np.arange(many) / many  # 0: the first to be green, 1: the last
+    for k in range(many):
+        long, wide, lean, u, v = rng.uniform(0.2, 0.5) / pixel, rng.uniform(0.006, 0.014) / pixel, rng.normal(0, 0.03), ends_u[k], ends_v[k]
+        rows, cols = np.arange(int(v - long) - 1, int(v) + 2), np.arange(int(u - wide - abs(lean) * long) - 1, int(u + wide + abs(lean) * long) + 2)
+        along = (v - rows)[:, None] / long
+        across = (cols[None, :] - u - lean * (v - rows)[:, None]) / (wide / 2)
+        lift = rng.uniform(0, 1.0) + 0.9 * (1 - along) + 0.35 * np.sqrt(np.clip(1 - across ** 2, 0, 1))
+        at = np.ix_(rows % SIZE, cols % SIZE)
+        seen = (along >= 0) & (along <= 1) & (np.abs(across) < 1) & (lift > top[at])
+        shade = (rng.uniform(0.2, 0.4) if rng.random() < 0.12 else rng.uniform(0.5, 1.3)) * (0.7 + 0.3 * np.sqrt(np.clip(1 - across ** 2, 0, 1))) * (1 - 0.5 * along)
+        for field, value in ((top, lift), (tone, shade), (rank, order[k]), (sun, np.clip(0.5 + 0.7 * sunny[int(v), int(u)] + rng.normal(0, 0.15), 0, 1))):
+            field[at] = np.where(seen, value, field[at])
+    top = np.where(top < -8, top.min(where=top > -8, initial=0), top)
+    above, beside = (np.maximum.reduce([np.roll(top, k, axis) for k in steps]) for axis, steps in ((0, (1, 3, 5, 8)), (1, (-2, -1, 1, 2))))
+    gap = np.maximum(np.clip((above - top - 0.3) / 0.8, 0, 1), np.clip((beside - top - 0.25) / 0.9, 0, 1))
+    deep = np.clip((sunk - 0.32) / 0.3, 0, 1)  # patches where strands are gone
+    tone = tone * (1 - 0.75 * gap) * (1 - 0.5 * deep)
+    scale, height = 0.5 / tone.mean(), top - 0.8 * deep
+    green = np.array([0.7, 0.88, 0.5]) * (1 - sun[:, :, None]) + np.array([1.3, 1.2, 0.62]) * sun[:, :, None]
+    for name, share in (("palm_fibre", 0.0), ("palm_moss_1", 0.85), ("palm_moss_2", 0.6), ("palm_moss_3", 0.35), ("palm_moss_4", 0.14)):
+        moss = np.clip((share - rank) / 0.05, 0, 1)[:, :, None]
+        save(name, tone[:, :, None] * (1 - moss + moss * green), height, 3.4, 1 - 0.75 * gap, 0.5 + 0.05 * noise(rng, 30, 30), scale)
+
+
+def house_panels():
+    big = SIZE * 2
+    red, dark, gold, pale, blue, green = (118, 40, 26), (30, 22, 20), (196, 138, 62), (226, 214, 190), (128, 160, 186), (62, 84, 60)
+    paint, relief = Image.new("RGB", (big, big), red), Image.new("L", (big, big), 60)
+    pens = ImageDraw.Draw(paint), ImageDraw.Draw(relief)
+
+    def shape(points, colour, high):
+        for dy in (-big, 0, big):
+            moved = [(x, y + dy) for x, y in points]
+            pens[0].polygon(moved, fill=colour)
+            pens[1].polygon(moved, fill=high)
+
+    def petal(x, y, way, long, wide, colour, high):
+        t = np.linspace(0, 1, 9)
+        w = wide * np.sin(np.pi * t ** 0.8)
+        side = [(long * a, b) for a, b in zip(t, w)] + [(long * a, -b) for a, b in zip(t[::-1], w[::-1])]
+        shape([(x + a * np.cos(way) - b * np.sin(way), y + a * np.sin(way) + b * np.cos(way)) for a, b in side], colour, high)
+    panel, post = big // 2, big * 0.075
+    step = big / 12  # flowers stand 12 cm apart
+    for n in range(2):
+        x0 = n * panel
+        for c in range(4):
+            x = x0 + post + (panel - post) * (c + 0.5) / 4
+            for r in range(12):
+                y = (r + 0.5 * (c % 2)) * step
+                for way in (0.6, 2.54, 3.74, 5.68):  # leaves that reach to the next flower
+                    petal(x, y, way, step * 0.62, step * 0.09, gold if (r + c) % 2 else green, 150)
+                for k in range(8):
+                    petal(x, y, k * np.pi / 4, step * 0.3, step * 0.075, pale if (r + c) % 3 == 0 else gold, 220)
+                shape([(x + step * 0.07 * np.cos(a), y + step * 0.07 * np.sin(a)) for a in np.linspace(0, 6.28, 14)], dark, 255)
+        for a, b, colour, high in ((0, post, dark, 200), (post * 0.12, post * 0.2, blue, 215), (post * 0.8, post * 0.88, blue, 215), (post * 1.06, post * 1.17, pale, 130), (panel - post * 0.17, panel - post * 0.06, pale, 130)):
+            for pen, value in zip(pens, (colour, high)):
+                pen.rectangle([x0 + a, 0, x0 + b, big], fill=value)
+    rng = np.random.default_rng(36)
+    colour = np.asarray(paint.resize((SIZE, SIZE), Image.LANCZOS)) / 255.0
+    height = np.asarray(relief.resize((SIZE, SIZE), Image.LANCZOS)) / 255.0
+    worn = 1 + 0.12 * noise(rng, 9, 9) + 0.08 * noise(rng, 60, 60)
+    colour = np.where(colour <= 0.04045, colour / 12.92, ((colour + 0.055) / 1.055) ** 2.4) * worn[:, :, None]
+    save("house_panels", colour, height, 7, np.clip(0.55 + 0.6 * height, 0, 1), 0.5 + 0.04 * noise(rng, 30, 30), 1.0)
 
 
 def palm_fringe():
@@ -218,7 +294,8 @@ def main():
 if __name__ == "__main__":
     main()
     strands("reed_face", 31, 1.2, 26000, (0.03, 0.062), (0.0045, 0.0072), 0.09, 1.3, 3.4)
-    strands("palm_fibre", 33, 1.6, 6500, (0.2, 0.5), (0.006, 0.013), 0.03, 1.0, 3.4)
+    palm()
+    house_panels()
     palm_fringe()
     reed_ends()
     gilt_scroll()

@@ -262,12 +262,12 @@ ROLL = both([(0.44, 0.1), (0.42, -0.2), (0.24, -0.42), (0.36, -0.74), (0, -1.0)]
 PLAIN = both([(0.45, 0.1), (0.42, -0.45), (0, -0.92)])
 
 
-def between(*arcs, levels, count, at, turn, rows=(4, 3, 2, 1, 0), above=False, **k):
+def between(*arcs, levels, count, at, turn, rows=(4, 3, 2, 1, 0), above=False, skin_=0.02, **k):
     """A web that hangs from arc to arc: rows from the ridge down to the springing, the stones in courses from rib to rib. The arcs are named so that its front looks down.
     `above`: its back, in rough mortar, a web's thickness farther out: there two webs meet on the ridge without a gap."""
     arcs = arcs[::-1] if arcs[0].flipped else arcs
     crown = lambda q: [x if n != 1 else f"{x} + 1.12 * (tw - 0.02)" for n, x in enumerate(q.at(4))]  # one height for all, or a crack opens where they meet
-    return shell(len(arcs), [(crown(q) if r == 4 else q.at(r, "0", "(tw - 0.02)")) if above else q.at(r) for r in rows for q in arcs], 0.02 if above else "tw", at, "mortar_rough" if above else "web", levels, count=count, turn=turn, hide="front top bottom left right" if above else "back top left right", **k)
+    return shell(len(arcs), [(crown(q) if r == 4 else q.at(r, "0", "(tw - 0.02)")) if above else q.at(r) for r in rows for q in arcs], skin_ if above else "tw", at, "mortar_rough" if above else "web", levels, count=count, turn=turn, hide="front top bottom left right" if above else "back top left right", **k)
 
 
 def arc_ring(arc, inner, outer, deep, at, turn, count, let, beyond=(0, 2, 4), **k):
@@ -683,7 +683,7 @@ on_fan = lambda f, t: [f"sx * (gx - fa * (1 - cos({f})) * cos({t}))", f"spring +
 
 def fan_webs():
     bay = dict(count="2 * nv", at=[0, 0, "-gz + 2 * lz * (floor(i / 2) + 0.5)"], turn=[0, "180 * (i % 2)", 0])
-    whole = lambda levels, lines, **k: [between(*(q.mirror() if m else q for q in part_), levels=levels, above=up, **bay, **k) for part_ in lines for m in (False, True) for up in (False, True)]
+    whole = lambda levels, lines, **k: [between(*(q.mirror() if m else q for q in part_), levels=levels, above=up, skin_=0.004, **bay, **k) for part_ in lines for m in (False, True) for up in (False, True)]
     return [whole(NEAR, (FAN[:4], FAN[3:]), steps=2), whole([1, 1], (FAN[:4], FAN[3:]), steps=1), whole(FAR, ((FAN[0], FAN[3]), (FAN[3], FAN[6])), steps=1, rows=(4, 2, 0))]
 
 
@@ -708,7 +708,7 @@ def fan_ribs():
         out += [tube(0.01, [on_fan("f", f"(ta + (tb - ta) * {num(s / (m - 1))})") for s in range(m)], [0, 0, 0], "stone", lv, points=line, let=cut_, count="4 * nv", when="tb > ta + 1") for m, line, lv in ((9 if n < 2 else 7, wedge("br", 0.8), NEAR), (4, thin("br"), [1, 1]))]
         # under each ring the panels end in small pointed arches
         many = "nr" if n < 2 else "(2 * nr)"
-        head = dict(**quarter(f"floor(i / {many})"), t=f"90 * (i % {many} + 0.5) / {many}", f=f"{r} * de - 0.5", ro="fa * (1 - cos(f))", half=f"45 / {many} - 0.3 * br / ro * 57.3", tall_=f"1.5 * ro * half * 0.0349 / sqrt(fh * fh * cos(f) * cos(f) + fa * fa * sin(f) * sin(f)) * 57.3")
+        head = dict(**quarter(f"floor(i / {many})"), t=f"90 * (i % {many} + 0.5) / {many}", f=f"{r} * de - 0.5", ro="fa * (1 - cos(f))", half=f"45 / {many} - 0.3 * br / ro * 57.3", tall_=f"1.05 * ro * half * 0.0349 / sqrt(fh * fh * cos(f) * cos(f) + fa * fa * sin(f) * sin(f)) * 57.3")
         out.append(tube(0.01, [on_fan(f"(f - tall_ * {num(d)})", f"(t + half * {num(s)})") for s, d in ((-1, 1), (-0.8, 0.5), (-0.42, 0.2), (0, 0), (0.42, 0.2), (0.8, 0.5), (1, 1))], [0, 0, 0], "stone", NEAR, points=thin("0.75 * br"), let=head, count=f"4 * nv * {many}", when="ro < min(gx / cos(t), lz / sin(t)) * 1.0"))
     # ribs along the two ridges, where the trumpets meet
     ridge = lambda path, lv, **k: tube(0.01, path, [0, 0, "-gz + 2 * lz * (floor(i / 2) + 0.5)"], "stone", lv, points=wedge("(1.5 * br)", 0.9), count="2 * nv", turn=[0, "180 * (i % 2)", 0], **k)
@@ -732,12 +732,12 @@ def great_boss():
 
 vault_fan = recipe("vault_fan", "Fan vault", M + "chapels and cloisters of 4 to 13 m between the walls, bays of 3 to 7.5 m; ribs of 5 to 12 cm on cones that open from a shaft, arches of 30 to 70 cm between the bays, bosses of 40 cm to 1.10 m; springing 3 to 15 m above the floor",
     ["w", "spring + low", "d"],
-    [length("w", "Vão entre as paredes", "Span between the walls", 8, 3.6, 15, "x"), length("d", "Comprimento", "Length", 9.6, 3.6, 40, "z"), length("h", "Altura", "Height", 9, 4.4, 28, "y", when="stand < 2"), length("bay", "Distância entre apoios", "Distance between supports", 4.4, 2.6, 8, step=0.05), ratio("tall", "Altura dos leques", "Rise of the fans", 0.78, 0.5, 1.2),
-     count("ribs", "Nervuras em cada quarto de leque", "Ribs in each quarter of a fan", 6, 3, 9), length("rib", "Largura dos arcos", "Width of the arches", 0.4, 0.26, 0.9),
+    [length("w", "Vão entre as paredes", "Span between the walls", 8, 3.6, 15, "x"), length("d", "Comprimento", "Length", 5.3, 3.6, 28, "z"), length("h", "Altura", "Height", 9, 4.4, 28, "y", when="stand < 2"), length("bay", "Distância entre apoios", "Distance between supports", 4.4, 2.6, 8, step=0.05), ratio("tall", "Altura dos leques", "Rise of the fans", 0.78, 0.5, 1.2),
+     count("ribs", "Nervuras em cada quarto de leque", "Ribs in each quarter of a fan", 7, 3, 10), length("rib", "Largura dos arcos", "Width of the arches", 0.4, 0.26, 0.9),
      choice("stand", "Apoio", "Stands on", "shafts", ("shafts", "Feixes de colunas", "Clusters of shafts"), ("corbels", "Mísulas na parede", "Corbels on the wall"), ("none", "Nada: para as suas paredes", "Nothing: for your own walls")), switch("lamp", "Luzes sobre os capitéis", "Lights on the capitals", False),
      WEB("fan_stone", "Painéis", "Panels"), STONE("fan_stone_light", "Nervuras e colunas", "Ribs and shafts"), stuff("carving", "Pedra entalhada", "Carved stone", "carved_fan", "carved stone", "stand < 2")],
     [fan_webs(), fan_ribs(), supports(), rib_backs(FAN[0], FAN[6], None, None, FAN[3], "0", "0", "wh", "0.02 * bt"), great_boss(), lamps_up(LIT["at"], LIT["count"])],
-    dict(form="0", bt="stand < 2 ? max(rib, 0.02 * h) : rib", bw="0.55 * bt", tw="clamp(0.018 * w, 0.12, 0.22)", wt="max(0.42 * bt, 1.35 * tw)", gx="w / 2 - wt", gz="d / 2 - 1.12 * bt", big="max(bay, 2 * gz / 4)", nv="max(1, round(2 * gz / big))", ns="nv", lz="gz / nv", hk="1.05 * bt", nr="ribs", br="clamp(0.0085 * w + 0.02, 0.05, 0.13)", bb="0.035 * w + 0.12",
+    dict(form="0", bt="stand < 2 ? max(rib, 0.02 * h) : rib", bw="0.55 * bt", tw="clamp(0.018 * w, 0.12, 0.22)", wt="max(0.42 * bt, 1.35 * tw)", gx="w / 2 - wt", gz="d / 2 - 1.12 * bt", big="max(bay, 2 * gz / 3.4)", nv="max(1, round(2 * gz / big))", ns="nv", lz="gz / nv", hk="1.05 * bt", nr="ribs", br="clamp(0.0075 * w + 0.014, 0.045, 0.12)", bb="0.035 * w + 0.12",
          fa="1.05 * sqrt(gx * gx + lz * lz)", fh="tall * fa / 1.05", **{k: v for q in FAN for k, v in q.let.items()}, low="dh + 1.4 * tw + 0.02", spring="stand == 2 ? 0.28 * bt : max(h - low, stand == 1 ? 3.6 * bt : 1.5 + bt)"),
     over=0.05, loose=True, lights=[dict(at=["(i % 2 == 0 ? 1 : -1) * (gx - 1.7 * bt)", "spring + 0.35", LIT["at"][2]], lumens="2000 * max(1, gx * lz / 7)", kelvin=4200, count=LIT["count"], when="lamp")], facts=[fact("bays", "Tramos", "Bays", "nv"), fact("spring", "Altura do nascimento", "Height of the springing", "spring", "m")])
 

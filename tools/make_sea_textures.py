@@ -1,5 +1,5 @@
 """Draws the sea of an oceanarium into objects/textures. For `card`: card_sea.png (the far wall of a tank: one blue, lighter where the day falls in, with the ghosts of fish far off), card_sea_side.png
-(the same without fish), card_sea_top.png (the surface seen from below, with the net of light that plays in it), card_bubbles.png (a column of air that rises), card_shoal.png (a ball of small fish, for the medium and the far view). To be laid on bodies, with their normals and roughness:
+(the same without fish), card_sea_upper.png (its upper half, for over a tunnel), card_sea_top.png (the surface seen from below, with the net of light that plays in it), card_bubbles.png (a column of air that rises), card_shoal.png (a ball of small fish, for the medium and the far view). To be laid on bodies, with their normals and roughness:
 spotted_* (the skin of a whale shark: pale spots in rows between pale lines), coral_brain_* (winding ridges), coral_polyp_* (close grains). From nothing but numbers. Usage: python3 tools/make_sea_textures.py"""
 import os
 import numpy as np
@@ -41,12 +41,13 @@ def water():
     chance = np.random.default_rng(3)
     high, wide = 640, 1280
     y = np.linspace(0, 1, high)
-    stops = [(0, "#8fe0fb"), (0.05, "#57c1f5"), (0.2, "#2b9cec"), (0.5, "#157ade"), (0.8, "#0f63c8"), (0.93, "#1a70c8"), (1, "#3b92d4")]
+    stops = [(0, "#93e6ff"), (0.05, "#4fc4fb"), (0.2, "#1f9df5"), (0.5, "#0a79ea"), (0.8, "#0860d6"), (0.93, "#1572d8"), (1, "#3c9ce4")]
     tone = np.stack([np.interp(y, [s for s, _ in stops], [colour(h)[k] for _, h in stops]) for k in range(3)], 1)[:, None, :]
     cloud = 1 + 0.07 * noise(chance, high, wide, 1.6)[..., None] + 0.03 * noise(chance, high, wide, 5)[..., None]
     top = np.exp(-y / 0.16)[:, None, None] * np.clip(noise(chance, high, wide, 2.6), 0, 3)[..., None] * 0.09  # where the day falls in, as broad soft patches
     sea = tone * cloud + top * colour("#bff0ff")
     save(sea, "card_sea_side.png")
+    save(sea[:int(high * 0.52)], "card_sea_upper.png")
     ghosts = Image.new("L", (wide * 2, high * 2), 0)
     d = ImageDraw.Draw(ghosts)
     for _ in range(90):
@@ -109,7 +110,7 @@ def spotted():
     x = (np.arange(size) / size * many) % 1
     line = np.exp(-((np.minimum(x, 1 - x)) / 0.045) ** 2)[None, :] * np.clip(0.55 + 0.4 * noise(chance, size, size, 6), 0, 1) * 0.5
     pale = np.clip(np.maximum(spots, line), 0, 1)[..., None]
-    base = colour("#40596b") * (1 + 0.1 * noise(chance, size, size, 5)[..., None])
+    base = colour("#345a74") * (1 + 0.1 * noise(chance, size, size, 5)[..., None])
     relief("spotted", 0.5 + 0.12 * noise(chance, size, size, 60), 0.6, base * (1 - pale) + pale * colour("#c3d6df"), 0.55)
 
 
@@ -135,7 +136,7 @@ def corals():
             dx, dy = np.abs(gx - x) % size, np.abs(gy - y) % size
             p = np.minimum(p, np.hypot(np.minimum(dx, size - dx), np.minimum(dy, size - dy)) / (size / many))
     h = np.sqrt(np.clip(1 - (p / 0.56) ** 2, 0, 1)) * (1 - 0.5 * np.exp(-(p / 0.13) ** 2))  # a grain with a small mouth in its middle
-    tone = (0.26 + 0.44 * h)[..., None]
+    tone = (0.36 + 0.26 * h)[..., None]
     relief("coral_polyp", h, 5, np.repeat(tone, 3, 2), 0.8)
 
 

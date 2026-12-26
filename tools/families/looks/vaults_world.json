@@ -62,5 +62,23 @@
    "distance": 11.5,
    "on": true
   }
+ },
+ "vault_fan": {
+  "values": {
+   "d": 14,
+   "lamp": true
+  },
+  "shot": {
+   "azimuth": -24,
+   "raise": -40,
+   "fov": 66,
+   "look": [
+    -1.4,
+    7.2,
+    0.4
+   ],
+   "distance": 7.2,
+   "on": true
+  }
  }
 }

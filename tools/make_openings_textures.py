@@ -284,10 +284,10 @@ def tilework(name, im, rough=0.2, size=(2048, 1024)):
         Image.fromarray(np.uint8(np.clip(a, 0, 1) * 255 + 0.5)).save(os.path.join(OUT, f"{name}_{tag}.jpg"), quality=87, optimize=True)
 
 
-def field(wide, high, seed, ground="#2759bb", cols=5, rows=5, r=0.098, scale=3600, open_=False, dense=1.0, loose=0.0, small=None):
-    g, few = Web(wide, high, scale, ground, seed, open_), small or SMALL
-    g.web(cols, rows, r * 1.02, "#d8a844", 0.0026, few, LARGE, [LEAFY, SKY, LEAFY], (0.31, 0.2), 1.3, loose)
-    g.web(cols, rows, r, "#dfe0d2", 0.0036, few, LARGE, [SKY, LEAFY, SKY, OCHRE], loose=loose)
+def field(wide, high, seed, ground="#2759bb", cols=5, rows=5, r=0.098, scale=3600, open_=False, dense=1.0, loose=0.0, small=None, big=None, leaves=None):
+    g, few, big = Web(wide, high, scale, ground, seed, open_), small or SMALL, big or LARGE
+    g.web(cols, rows, r * 1.02, "#d8a844", 0.0026, few, big, leaves or [LEAFY, SKY, LEAFY], (0.31, 0.2), 1.3, loose)
+    g.web(cols, rows, r, "#dfe0d2", 0.0036, few, big, leaves or [SKY, LEAFY, SKY, OCHRE], loose=loose)
     g.sow(round(2600 * wide * high * dense), 0.013, 0.0065, few)
     return g
 
@@ -295,26 +295,29 @@ def field(wide, high, seed, ground="#2759bb", cols=5, rows=5, r=0.098, scale=360
 def arabesque():
     """The tile of the frame: blue, a dense web. And that of the cells: darker, more white and ochre in it."""
     tilework("arabesque", field(2.0, 2.0, 3, "#2759bb", 11, 11, 0.088, 2800, loose=0.5).tiles(0.2).im)
-    warm = [("5", MILK, ROSE), ("5", MILK, OCHRE), ("6", MILK, OCHRE), ("5", OCHRE, ROSE), ("5", OCHRE, MILK), ("bud", ROSE, OCHRE), ("5", ROSE, MILK), ("5", SKY, MILK)]
-    tilework("arabesque_pale", field(0.8, 0.8, 8, "#17346f", 5, 6, 0.074, 4400, dense=2.2, loose=0.4, small=warm).tiles(0.16, 0.09).im, size=(1024, 1024))
+    tilework("arabesque_pale", field(0.8, 0.8, 8, "#1b2f63", 5, 6, 0.074, 4400, dense=2.4, loose=0.4, **WARM).tiles(0.16, 0.09).im, size=(1024, 1024))
     honeycomb()
+
+
+RUST = ["#a9652c", "#8f5226", "#bd7a35"]
+WARM = dict(small=[("5", MILK, ROSE), ("5", MILK, OCHRE), ("6", MILK, OCHRE), ("5", OCHRE, ROSE), ("5", OCHRE, MILK), ("bud", RUST, OCHRE), ("5", RUST, MILK), ("5", SKY, MILK)], big=[("lotus", OCHRE, RUST), ("lotus", RUST, OCHRE), ("8", MILK, OCHRE), ("8", OCHRE, ROSE), ("lotus", SKY, OCHRE)], leaves=[RUST, OCHRE, LEAFY, RUST, SKY])
 
 
 def honeycomb():
     """The half vault as it is seen from afar: tiers of pointed niches, each dark under its arch and lit at its foot, edged in cream. Four cells wide, four tiers high."""
     n, k = 1.2, 1700
-    g = field(n, n, 9, "#17346f", 8, 9, 0.074, k, dense=1.4, loose=0.4)
+    g = field(n, n, 9, "#1b2f63", 8, 9, 0.074, k, dense=1.8, loose=0.4, **WARM)
     a = np.asarray(g.im, np.float32)
     y, x = (np.mgrid[0:g.h_, 0:g.w] + 0.5) / g.w * 4
     tier = np.floor(y)
-    u, v = (x + 0.5 * (tier % 2)) % 1 - 0.5, 1 - (y - tier)  # in a cell: from side to side, from its foot up
+    u, v = (x + 0.5 * (tier % 2)) % 1 - 0.5, y - tier  # in a cell: from side to side, from its foot up
     edge = 0.5 * np.clip(1 - v ** 1.9, 0, 1) ** 0.62
     inside = np.abs(u) < edge
-    shade = np.where(inside, 0.42 + 0.62 * (1 - v) ** 1.2, 0.92)
+    shade = np.where(inside, 0.50 + 0.60 * (1 - v) ** 1.1, 1.0)
     a = a * shade[..., None]
-    line = np.minimum(np.abs(np.abs(u) - edge), np.minimum(v, 1 - v) * 1.4 + 0.012 * 0)
+    line = np.minimum(np.abs(np.abs(u) - edge), np.minimum(v, 1 - v) * 1.4)
     m = np.clip(1.5 - line / 0.022, 0, 1)[..., None]
-    a = a * (1 - m) + np.array([196, 190, 160], np.float32) * m
+    a = a * (1 - m) + np.array([205, 193, 142], np.float32) * m
     g.im = Image.fromarray(np.uint8(np.clip(a, 0, 255)))
     tilework("honeycomb", g.im, size=(512, 512))
 
