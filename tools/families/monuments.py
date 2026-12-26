@@ -299,10 +299,10 @@ def eye(cx, cy, r, n=8):
 def picture(name, w, h, at, count, let, turn="yaw", levels=ALL, colours="gr", **k):
     """Inlaid marble as large as its panel: one picture for each colour, on nothing; the green and the rose take the colour of their own marble, and between them the wall is seen."""
     stone = dict(g="green", r="rose", d="recess_shade")
-    return [part("card", stone[c], levels if c != "g" or levels != ALL or high_enough(name) else MID, at, size=[w, h], picture=f"{name}_{c}", count=count, let=let, turn=turn if isinstance(turn, list) else [0, turn, 0], **k) for c in colours]
+    return [part("card", stone[c], levels if levels != ALL or high_enough(name) or name in ("inlay_sides", "inlay_pair") and c == "r" else MID, at, size=[w, h], picture=f"{name}_{c}", count=count, let=let, turn=turn if isinstance(turn, list) else [0, turn, 0], **k) for c in colours]
 
 
-high_enough = lambda name: name.startswith("inlay_gable")  # from far away only the green lines over the windows are seen
+high_enough = lambda name: name[:11] in ("inlay_gable", "inlay_niche", "inlay_lozen", "inlay_six")  # from far away the finer green lines are not seen
 
 
 def band(name, y, door=False):
@@ -311,7 +311,7 @@ def band(name, y, door=False):
     out = [picture(name, f"{wide} / nbd", "bh", on_face(f"(j - (nbd - 1) / 2) * {wide} / nbd", y, "wo / 2 + 0.02", "yaw"), "4 * nbd", dict(yaw="floor(i / nbd) * 90", j="i % nbd"), when="yaw > 0" if door else None)]
     if door:  # on the front it stops before the door
         out.append(picture(name + "_short", f"{wide} / 2 - 1.4 * dr", "bh", [f"(i == 0 ? -1 : 1) * ({wide} / 4 + 0.7 * dr)", y, "wo / 2 + 0.02"], 2, None, turn="0"))
-    return out + [upright(octagon("bu + 0.012"), "0.07 * bh", OUTER(f"{y} + {o} * bh"), "green", NEAR, count=4) for o in (0, 0.93)]
+    return out + [upright(octagon("bu + 0.012"), "0.07 * bh", OUTER(f"{y} + 0.93 * bh"), "green", NEAR, count=4)]
 
 
 def stripe(material, high, y):
@@ -327,7 +327,7 @@ def gable(half, high, thick, at, material, crockets=4, **k):
     for j in range(crockets):  # up the right hand slope
         s0, s1 = (j + 0.45) / (crockets + 0.4), (j + 0.95) / (crockets + 0.4)
         p = lambda s, o: [f"{1 - s:.4f} * ({half}) + {o * 0.93:.3f} * {thick}", f"{s:.4f} * ({high}) + {o * 0.36:.3f} * {thick}"]
-        out += [p(s0, 0.0), p(s0 + 0.03, 0.85), p((s0 + s1) / 2, 1.15), p(s1 - 0.03, 0.55), p(s1, 0.0)]
+        out += [p(s0, 0.0), p(s0 + 0.035, 0.95), p(s1 - 0.045, 0.95), p(s1, 0.0)]
     tip = [[f"0.45 * {thick}", f"{high}"], [f"0.8 * {thick}", f"{high} + 0.9 * {thick}"], ["0", f"{high} + 2.1 * {thick}"]]
     right = [[half, 0], *out, *tip]
     mirror = [[f"-({x})" if x != "0" else "0", y] for x, y in right[:-1]][::-1]
@@ -352,21 +352,21 @@ def marble_windows(k, hw, n):
     at = lambda y, out: on_face(u, f"{lev(k)} + {y}", f"wo / 2 + {out}", "yaw")
     many = dict(let=g, count=4 * n, turn=[0, "yaw", 0])
     foot, up = (f"(0.135 * {S})", f"(0.575 * {S})") if n == 2 else (f"(0.10 * {S})", f"(0.545 * {S})")  # where the opening begins and where its arch springs
-    hs, head, rail = f"({up} - {foot})", f"({S} - bh - 0.62 * si - {up})", f"(0.10 * {S})"
+    hs, head, rail = f"({up} - {foot})", f"({S} - {1 if n == 2 else 0} * bh - 0.62 * si - {up})", f"(0.10 * {S})"
     xs, each = ((-0.5, 0.5), 0.40) if n == 2 else ((-0.66, 0, 0.66), 0.27)
     eyes = ((0, 0.50, 0.33),) if n == 2 else ((-0.34, 0.36, 0.21), (0.34, 0.36, 0.21), (0, 0.69, 0.22))
     lift = 0.55 if n == 2 else 0.30  # the lights end so far under the springing, in half widths
     light = lambda x: ogive(f"{x} * {hw}", rail, f"{each} * {hw}", f"{hs} - {rail} - {lift} * {hw}", 3)
-    round_ = lambda cx, y0, r: arch_line(cx, y0, r, hs, 10)
+    round_ = lambda cx, y0, r: arch_line(cx, y0, r, hs, 8)
     plain = [["-wo / 2", 0], ["wo / 2", 0], ["wo / 2", S], ["-wo / 2", S]]
-    slope = (0.485, 0.80, 4) if n == 2 else (0.485, 0.66, 5)
+    slope = (0.485, 0.80, 3) if n == 2 else (0.485, 0.66, 5)
     out = [prism("t", plain, on_face(0, lev(k), "wo / 2 - t / 2", "i * 90"), "slab", NEAR, count=4, turn=[0, "i * 90", 0], joined=True, grain="x", holes=[round_(f"{x} * {zone} / 2" if n == 2 else "0", foot, hw) for x in ((-1, 1) if n == 2 else (0,))]),
            box("wo", S, "t", on_face(0, lev(k), "wo / 2 - t / 2", "i * 90"), "slab", [1, 1], count=4, turn=[0, "i * 90", 0], **WALL_FROM_MID),
            picture("inlay_gable" if n == 2 else "inlay_gable_top", zone, head, at(up, 0.02), 4 * n, g),
            picture("window_twin" if n == 2 else "window_triple", f"2 * {hw}", f"{hs} + {hw}", at(foot, 0.03), 4 * n, g, levels=FROM_MID, colours="d"),
            prism(0.18, round_("0", "0", f"{hw} + 0.01"), at(foot, -0.24), "trim", NEAR, holes=[light(x) for x in xs] + [foil(f"{x} * {hw}", f"{hs} + {y} * {hw}", f"{q} * {hw}") for x, y, q in eyes], **many),
-           arch_ring(hw, hs, f"0.07 * {hw} + 0.02", 0.20, at(foot, -0.04), "trim", NEAR, foot=False, n=10, **many), carved_arch(f"1.06 * {hw} + 0.02", f"1.17 * {hw} + 0.03", hs, 0.14, at(foot, 0.03), "trim", 13 if n == 2 else 17, **many),
-           arch_ring(f"1.16 * {hw} + 0.03", hs, f"0.055 * {hw} + 0.01", 0.05, at(foot, 0.015), "green", MID, foot=False, n=8, **many),
+           carved_arch(hw, f"1.17 * {hw} + 0.03", hs, 0.14, at(foot, 0.03), "trim", 9 if n == 2 else 13, **many),
+           arch_ring(f"1.16 * {hw} + 0.03", hs, f"0.055 * {hw} + 0.01", 0.05, at(foot, 0.015), "green", NEAR, foot=False, n=6, **many),
            # the breast of pierced stone at the foot
            prism(0.12, [[f"-1.02 * {hw}", 0], [f"1.02 * {hw}", 0], [f"1.02 * {hw}", rail], [f"-1.02 * {hw}", rail]], at(foot, 0.10), "trim", NEAR, holes=[eye(f"{q} * {hw}", f"0.5 * {rail}", f"min(0.38 * {rail}, 0.27 * {hw})") for q in (-0.66, 0, 0.66)], **many),
            box(f"2.3 * {hw} + 0.1", 0.07, 0.30, at(f"{foot} + {rail}", 0.08), "trim", MID, **many), box(f"2.4 * {hw} + 0.1", 0.09, 0.26, at(f"{foot} - 0.09", 0.08), "trim", MID, **many),
@@ -397,34 +397,33 @@ def marble_tower():
     y1 = f"({lev(1)} + 0.65 * si)"
     out += [band("band_arcade", y1), row("inlay_niche", "n1", "r1", f"{y1} + bh + 0.12", "0.94 * 2 * wm / n1"), band("band_stars", f"{y1} + bh + r1 + 0.24"), row("inlay_niche_green", "n1", "r1", f"{y1} + 2 * bh + r1 + 0.36", "0.94 * 2 * wm / n1"), band("band_lozenge", f"{lev(2)} - 0.55 * si - bh")]
     # the storeys of the windows: a band at the foot and one under the next string
-    out += [band("band_stars" if k == 3 else "band_lozenge" if k == 4 else "band_arcade", f"{lev(k)} - 0.55 * si - bh") for k in (3, 4, 5)] + [band("band_lozenge", f"{lev(k)} + 0.65 * si") for k in (2, 3)]
-    # narrow fields beside the windows, and on the three outer sides of each buttress
+    out += [band("band_stars" if k == 3 else "band_lozenge" if k == 4 else "band_arcade", f"{lev(k)} - 0.55 * si - bh") for k in (3, 4)] + [band("band_lozenge", f"{lev(k)} + 0.65 * si") for k in (2, 3)]
+    # narrow fields beside the windows (one picture for both sides of a face), and on the three outer sides of each buttress (one for two of them)
     for k in (2, 3, 4):
-        S, many = f"({tall(k)} - 1.2 * si - {2 if k < 4 else 1} * bh)", 3 if k < 4 else 2
-        out.append(picture("inlay_tall", "0.054 * w", f"{0.30 if k < 4 else 0.25} * {S}", on_face("s * (wm - 0.032 * w)", f"{lev(k)} + 0.75 * si {'+ bh ' if k < 4 else ''}+ (0.02 + {0.325 if k < 4 else 0.27} * j) * {S}", "wo / 2 + 0.02", "yaw"), 8 * many, dict(yaw=f"floor(i / {2 * many}) * 90", s="i % 2 == 0 ? -1 : 1", j=f"floor(i / 2) % {many}")))
+        S = f"({tall(k)} - 1.4 * si - {2 if k < 4 else 0} * bh)"
+        out.append(picture("inlay_sides", "2 * wm", S if k < 4 else f"0.52 * {S}", on_face(0, f"{lev(k)} + 0.75 * si{' + bh' if k < 4 else ''}", "wo / 2 + 0.016", "yaw"), 4, dict(yaw="i * 90")))
     for k in range(5):
         low = f"({lev(0)} + 0.3 * si + sh)" if k == 0 else f"({lev(k)} + 0.65 * si{' + bh' if k < 4 else ''})"
-        S = f"({tall(0)} - sh - bh - si)" if k == 0 else f"({tall(k)} - 1.2 * si - {2 if k < 4 else 1} * bh)"
-        g = dict(c="floor(i / 6)", j="floor(i / 3) % 2", q="i % 3", yaw="(c == 0 ? -90 : c == 1 ? 0 : c == 2 ? 180 : 90) + 45 * q", px="(c % 2 == 0 ? -1 : 1) * (w / 2 - bu)", pz="(c < 2 ? 1 : -1) * (w / 2 - bu)")
-        out.append(picture("inlay_tall", "0.72 * bu", f"0.465 * {S}", ["px + (bu + 0.02) * sin(yaw)", f"{low} + (0.02 + 0.495 * j) * {S}", "pz + (bu + 0.02) * cos(yaw)"], 24, g))
+        S = f"({tall(0)} - sh - bh - si)" if k == 0 else f"({tall(k)} - 1.2 * si - {2 if k < 4 else 0} * bh)"
+        g = dict(c="floor(i / 3)", yaw="(c == 0 ? -90 : c == 1 ? 0 : c == 2 ? 180 : 90) + 45 * (i % 3)", px="(c % 2 == 0 ? -1 : 1) * (w / 2 - bu)", pz="(c < 2 ? 1 : -1) * (w / 2 - bu)")
+        out.append(picture("inlay_pair", "0.72 * bu", f"0.96 * {S}", ["px + (bu + 0.02) * sin(yaw)", f"{low} + 0.02 * {S}", "pz + (bu + 0.02) * cos(yaw)"], 12, g))
     # strings between the storeys, white and green, round the buttresses too
     for k in range(6):
         y = lev(k)
         line = [[f"{a} * bu", f"{b} * si"] for a, b in ((0, -0.5), (0.10, -0.5), (0.19, 0.0), (0.19, 0.25), (0.12, 0.6), (0, 0.6))]
-        out += [part("tube", "trim", NEAR, OUTER(y), points=line, path=[[a, 0, f"-({b})"] for a, b in [*octagon("bu"), octagon("bu")[0]]], count=4),
+        out += [upright(octagon("1.13 * bu"), "1.1 * si", OUTER(f"{y} - 0.5 * si"), "trim", NEAR, count=4) if k == 5 else part("tube", "trim", NEAR, OUTER(y), points=line, path=[[a, 0, f"-({b})"] for a, b in [*octagon("bu"), octagon("bu")[0]]], count=4),
                 prism("w - 2.6 * bu", [[f"{c} - 0.1" if q in (0, 5) else c, e] for q, (c, e) in enumerate(line)], on_face(0, y, "wo / 2", "i * 90"), "trim", NEAR, count=4, turn=[0, "i * 90 - 90", 0]),
-                upright(octagon("1.21 * bu"), "0.22 * si", OUTER(y), "green", MID, count=4), box("w - 2.6 * bu", "0.22 * si", "0.21 * bu", on_face(0, y, "wo / 2 + 0.105 * bu", "i * 90"), "green", MID, count=4, turn=[0, "i * 90", 0], hide="back"),
-                upright(octagon("1.13 * bu"), "1.1 * si", OUTER(f"{y} - 0.5 * si"), "trim", [1, 1], count=4), box("w - 2.6 * bu", "1.1 * si", "0.14 * bu", on_face(0, f"{y} - 0.5 * si", "wo / 2 + 0.07 * bu", "i * 90"), "trim", [1, 1], count=4, turn=[0, "i * 90", 0], hide="back")]
+                upright(octagon("1.21 * bu"), "0.22 * si", OUTER(y), "green", MID if k < 5 else NEAR, count=4), box("w - 2.6 * bu", "0.22 * si", "0.21 * bu", on_face(0, y, "wo / 2 + 0.105 * bu", "i * 90"), "green", MID if k < 5 else NEAR, count=4, turn=[0, "i * 90", 0], hide="back"),
+                upright(octagon("1.13 * bu"), "1.1 * si", OUTER(f"{y} - 0.5 * si"), "trim", [1, 1], count=4 if k < 5 else 0), box("w - 2.6 * bu", "1.1 * si", "0.14 * bu", on_face(0, f"{y} - 0.5 * si", "wo / 2 + 0.07 * bu", "i * 90"), "trim", [1, 1], count=4 if k < 5 else 0, turn=[0, "i * 90", 0], hide="back")]
     out.append(box("w + 0.2 * bu", "si", "w + 0.2 * bu", [0, f"(i == 0 ? {LEVELS[1]} : i == 1 ? {LEVELS[2]} : i == 2 ? {LEVELS[3]} : {LEVELS[4]}) * h - 0.5 * si", 0], "trim", FAR, count=4))
     # cornice: corbels, pointed arches with three lobes from one to the next, a line of green, an openwork parapet
     n, y, C, ov = 10, lev(5), "(0.045 * h)", "cv"
-    cw, g = f"((w + 2 * {ov}) / {n})", dict(yaw=f"floor(i / {n}) * 90", j=f"i % {n}")
-    at = lambda dy, dout: on_face(f"(j - {(n - 1) / 2}) * {cw}", f"{y} + {dy}", dout, "yaw")
+    cw = f"((w + 2 * {ov}) / {n})"
     three = [(-0.40, 0.0), (-0.43, 0.18), (-0.36, 0.32), (-0.23, 0.33), (-0.17, 0.52), (0.0, 0.68)]
-    head = [[f"{a} * {cw}", f"{b} * {cw}"] for a, b in three + [(-a, b) for a, b in three[-2::-1]]]
     outline = lambda inner, foot, k, end: [[inner, f"-0.40 * {C}"], [foot, f"-0.40 * {C}"], [f"{0.28 * k:.3f} * {ov}", f"-0.26 * {C}"], [f"{0.55 * k:.3f} * {ov}", f"-0.12 * {C}"], [f"{0.64 * k:.3f} * {ov}", f"0.08 * {C}"], [end, f"0.30 * {C}"], [end, f"0.42 * {C}"], [inner, f"0.42 * {C}"]]
     lean = f"atan2({ov}, 1.36 * {C})"
-    out += [prism(0.34, [[f"-0.5 * {cw}", 0], *head, [f"0.5 * {cw}", 0], [f"0.5 * {cw}", f"0.62 * {C}"], [f"-0.5 * {cw}", f"0.62 * {C}"]], at(f"0.40 * {C}", f"w / 2 + {ov} - 0.17"), "trim", NEAR, let=g, count=4 * n, turn=[0, "yaw", 0]),
+    row_ = [[f"({j - (n - 1) / 2} + {x}) * {cw}", f"{z} * {cw}"] for j in range(n) for x, z in three + [(-c, d) for c, d in three[-2::-1]]]
+    out += [prism(0.34, [[f"-{n / 2} * {cw}", 0], *row_, [f"{n / 2} * {cw}", 0], [f"{n / 2} * {cw}", f"0.62 * {C}"], [f"-{n / 2} * {cw}", f"0.62 * {C}"]], on_face(0, f"{y} + 0.40 * {C}", f"w / 2 + {ov} - 0.17", "i * 90"), "trim", NEAR, count=4, turn=[0, "i * 90", 0]),
             prism(f"0.24 * {cw}", outline("-0.06 * w - 0.1", "0.02", 1, f"{ov} - 0.02"), on_face(f"(j - {n / 2}) * {cw}", y, "w / 2", "yaw"), "trim", NEAR, let=dict(yaw=f"floor(i / {n - 1}) * 90", j=f"i % {n - 1} + 1"), count=4 * (n - 1), turn=[0, "yaw - 90", 0]),
             prism(f"0.24 * {cw}", outline("-0.5 * bu", "0.25 * bu", 1.38, f"1.38 * {ov}"), ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.12 * bu)", y, "(i % 4 < 2 ? 1 : -1) * (w / 2 - 0.12 * bu)"], "trim", NEAR, count=4, turn=[0, "(i == 0 ? -45 : i == 1 ? 45 : i == 2 ? 225 : 135) - 90", 0]),
             box(f"w + 2 * {ov} - 0.6", f"0.60 * {C}", f"w + 2 * {ov} - 0.6", [0, f"{y} + 0.42 * {C}", 0], "slab", NEAR, hide="top"), box("wo", f"1.0 * {C}", "wo", [0, y, 0], "slab", NEAR, joined=True, grain="x", hide="top"), upright(octagon("bu"), f"0.5 * {C}", OUTER(y), "slab", NEAR, count=4),
@@ -433,7 +432,7 @@ def marble_tower():
             picture("cornice", f"w + 0.9 * {ov}", f"1.20 * sqrt(1.36 * 1.36 * {C} * {C} + {ov} * {ov}) / 1.36", on_face(0, f"{y} - 0.33 * {C}", f"w / 2 + 0.03 * {ov} / 1.36 + 0.03", "yaw"), 4, dict(yaw="i * 90"), turn=[lean, "yaw", 0], levels=FROM_MID, colours="d"),
             picture("parapet", f"w + 2 * {ov}", "op", on_face(0, f"{y} + 1.18 * {C}", f"w / 2 + {ov} + 0.02", "yaw"), 4, dict(yaw="i * 90"), levels=FROM_MID, colours="d"),
             box(f"w + 2 * {ov} + 0.06", f"0.10 * {C}", f"w + 2 * {ov} + 0.06", [0, f"{y} + 1.0 * {C}", 0], "green", ALL), box(f"w + 2 * {ov} + 0.2", f"0.08 * {C}", f"w + 2 * {ov} + 0.2", [0, f"{y} + 1.1 * {C}", 0], "trim", ALL),
-            prism(0.24, [[f"-0.5 * {cw}", 0], [f"0.5 * {cw}", 0], [f"0.5 * {cw}", "op"], [f"-0.5 * {cw}", "op"]], at(f"1.18 * {C}", f"w / 2 + {ov} - 0.12"), "trim", NEAR, let=g, count=4 * n, turn=[0, "yaw", 0], holes=[foil("0", "0.5 * op", f"min(0.44 * op, 0.44 * {cw})")]),
+            prism(0.24, [[f"-{n / 2} * {cw}", 0], [f"{n / 2} * {cw}", 0], [f"{n / 2} * {cw}", "op"], [f"-{n / 2} * {cw}", "op"]], on_face(0, f"{y} + 1.18 * {C}", f"w / 2 + {ov} - 0.12", "i * 90"), "trim", NEAR, count=4, turn=[0, "i * 90", 0], holes=[foil(f"{j - (n - 1) / 2} * {cw}", "0.5 * op", f"min(0.44 * op, 0.44 * {cw})", each=3) for j in range(n)]),
             box(f"w + 2 * {ov} + 0.12", 0.14, 0.40, on_face(0, "h - 0.14", f"w / 2 + {ov} - 0.14", "i * 90"), "trim", ALL, count=4, turn=[0, "i * 90", 0], hide="left right"),
             box(f"w + 2 * {ov}", "op", 0.24, on_face(0, f"{y} + 1.18 * {C}", f"w / 2 + {ov} - 0.12", "i * 90"), "trim", FROM_MID, count=4, turn=[0, "i * 90", 0], hide="bottom")]
     # the door with its gable, the foot, and the plain body of the far view

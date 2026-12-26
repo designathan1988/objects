@@ -295,31 +295,44 @@ def field(wide, high, seed, ground="#2759bb", cols=5, rows=5, r=0.098, scale=360
 def arabesque():
     """The tile of the frame: blue, a dense web. And that of the cells: darker, more white and ochre in it."""
     tilework("arabesque", field(2.0, 2.0, 3, "#2759bb", 11, 11, 0.088, 2800, loose=0.5).tiles(0.2).im)
-    tilework("arabesque_pale", field(0.8, 0.8, 8, "#1b2f63", 5, 6, 0.074, 4400, dense=2.4, loose=0.4, **WARM).tiles(0.16, 0.09).im, size=(1024, 1024))
+    tilework("arabesque_pale", field(0.8, 0.8, 8, "#34529a", 5, 6, 0.074, 4400, dense=2.4, loose=0.4, **WARM).tiles(0.16, 0.09).im, size=(1024, 1024))
+    cool = dict(small=[("5", MILK, ROSE), ("6", MILK, SKY), ("5", SKY, MILK), ("5", ["#2f55a8"], MILK), ("bud", MILK, ROSE)], big=[("lotus", MILK, SKY), ("lotus", ["#2f55a8"], MILK), ("8", MILK, ROSE)], leaves=[["#2f55a8"], SKY, LEAFY, MILK])
+    tilework("arabesque_rust", field(0.8, 0.8, 12, "#b57a38", 5, 6, 0.074, 4400, dense=2.0, loose=0.4, **cool).tiles(0.16, 0.09).im, size=(1024, 1024))
     honeycomb()
 
 
-RUST = ["#a9652c", "#8f5226", "#bd7a35"]
+RUST = ["#c27a38", "#ad6830", "#d08c42"]
 WARM = dict(small=[("5", MILK, ROSE), ("5", MILK, OCHRE), ("6", MILK, OCHRE), ("5", OCHRE, ROSE), ("5", OCHRE, MILK), ("bud", RUST, OCHRE), ("5", RUST, MILK), ("5", SKY, MILK)], big=[("lotus", OCHRE, RUST), ("lotus", RUST, OCHRE), ("8", MILK, OCHRE), ("8", OCHRE, ROSE), ("lotus", SKY, OCHRE)], leaves=[RUST, OCHRE, LEAFY, RUST, SKY])
 
 
 def honeycomb():
-    """The half vault as it is seen from afar: tiers of pointed niches, each dark under its arch and lit at its foot, edged in cream. Four cells wide, four tiers high."""
-    n, k = 1.2, 1700
-    g = field(n, n, 9, "#1b2f63", 8, 9, 0.074, k, dense=1.8, loose=0.4, **WARM)
-    a = np.asarray(g.im, np.float32)
-    y, x = (np.mgrid[0:g.h_, 0:g.w] + 0.5) / g.w * 4
+    """The half vault as it is seen from afar: tiers of pointed niches, broad and narrow by turns, dark under the arch and lit at the foot, kites of ochre between
+    them, over all of it a net of light ribs with a turquoise line. Four cells wide, four tiers high."""
+    n, k = 1.7, 1300
+    blue, rust = field(n, n, 9, "#34529a", 11, 12, 0.074, k, dense=1.8, loose=0.4, **WARM), field(n, n, 10, "#b57a38", 11, 12, 0.074, k, dense=1.6, loose=0.4)
+    y, x = (np.mgrid[0:blue.h_, 0:blue.w] + 0.5) / blue.w * 4
     tier = np.floor(y)
-    u, v = (x + 0.5 * (tier % 2)) % 1 - 0.5, y - tier  # in a cell: from side to side, from its foot up
-    edge = 0.5 * np.clip(1 - v ** 1.9, 0, 1) ** 0.62
+    even = tier % 2 == 0
+    x = (x + np.where(even, 0, 0.5)) % 4
+    cell = np.floor(x)
+    left, right = cell + np.where(even, np.where(cell % 2 == 0, -0.15, 0.15), 0), cell + 1 + np.where(even, np.where(cell % 2 == 0, 0.15, -0.15), 0)
+    for q in (-1, 1):  # what a foot moved past belongs to the neighbour
+        out = np.where(even, (x - right) * q > 0 if q > 0 else (left - x) > 0, False)
+        cell = np.where(out, cell + q, cell)
+        left, right = np.where(out, cell + np.where(cell % 2 == 0, -0.15, 0.15), left), np.where(out, cell + 1 + np.where(cell % 2 == 0, 0.15, -0.15), right)
+    wide = (right - left) / 2
+    u, v = x - (left + right) / 2, y - tier  # v: down from the crown
+    v = 1 - v
+    edge = wide * np.clip(1 - v ** 2.2, 0, 1) ** 0.7
     inside = np.abs(u) < edge
-    shade = np.where(inside, 0.50 + 0.60 * (1 - v) ** 1.1, 1.0)
-    a = a * shade[..., None]
-    line = np.minimum(np.abs(np.abs(u) - edge), np.minimum(v, 1 - v) * 1.4)
-    m = np.clip(1.5 - line / 0.022, 0, 1)[..., None]
-    a = a * (1 - m) + np.array([205, 193, 142], np.float32) * m
-    g.im = Image.fromarray(np.uint8(np.clip(a, 0, 255)))
-    tilework("honeycomb", g.im, size=(512, 512))
+    a = np.where(inside[..., None], np.asarray(blue.im, np.float32) * (0.62 + 0.5 * (1 - v) ** 1.1)[..., None], np.asarray(rust.im, np.float32) * 0.92)
+    d = np.abs(np.abs(u) - edge) * np.where(v > 0.75, 0.55 + 1.4 * (1 - v), 1.0)
+    line = np.minimum(d, np.minimum(v, 1 - v) * 1.6 + 0.02)
+    m, blue_ = np.clip(3.0 - line / 0.026, 0, 1)[..., None], np.clip(1.6 - np.abs(np.abs(u) - edge + 0.045) / 0.012, 0, 1)[..., None]
+    a = a * (1 - m) + np.array([214, 199, 142], np.float32) * m
+    a = a * (1 - blue_) + np.array([72, 158, 160], np.float32) * blue_
+    blue.im = Image.fromarray(np.uint8(np.clip(a, 0, 255)))
+    tilework("honeycomb", blue.im, size=(1024, 1024))
 
 
 def scallop(cx, cy, rx, ry, n, deep=0.10, turn=0.0):

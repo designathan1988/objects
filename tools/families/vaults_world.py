@@ -418,7 +418,7 @@ def rib_backs(ar, wa, wb, mi, di, ow, od, rise, base, round_=False):
         out.append(prism(0.12, [[f"-1 * ({x})", y] for x, y in pts], where, "mortar_rough", MID, let=lid, count=n, turn=[-90, "side > 0 ? 0 : 180", 0], when=c))
     if round_:  # and from far a plain one, as wide as the coarse trumpets are at that height
         r_ = lambda q: f"({low} < fh * {q.p}s2 ? {low} / (fh * {q.p}s2) * fa * (1 - {q.p}k2) : fa * (1 - {q.p}k2) + ({low} - fh * {q.p}s2) / max({q.p}h - fh * {q.p}s2, 0.001) * ({q.p}c - fa * (1 - {q.p}k2)))"
-        far_ = lambda on_, way: [f"{on_} ? {r_(di)} * gx / {di.p}c : {r_(ar)}", f"{way} * ({on_} ? {r_(di)} * lz / {di.p}c : 0.25 * bt)"]
+        far_ = lambda on_, way: [f"{on_} ? 0.9 * {r_(di)} * gx / {di.p}c : {r_(ar)}", f"{way} * ({on_} ? 0.9 * {r_(di)} * lz / {di.p}c : 0.25 * bt)"]
         side_ = lambda on_, way: ["0.02 - wt", f"{way} * ({on_} ? {r_(wa)} : {edge_})"]
         out.append(prism(0.12, [[f"-1 * ({x})", y] for x, y in [side_("bk", -1), side_("fw", 1), far_("fw", 1), [r_(ar), "0"], far_("bk", -1)]], where, "mortar_rough", FAR, let=lid, count=n, turn=[-90, "side > 0 ? 0 : 180", 0]))
     return out
@@ -709,8 +709,8 @@ def fan_ribs():
     # the rings, cut where the next trumpet begins
     for n, r in enumerate(RINGS):
         cut_ = dict(**quarter("i"), f=f"{r} * de", ro="fa * (1 - cos(f))", ta="ro > gx ? atan2(sqrt(ro * ro - gx * gx), gx) : 0", tb="ro > lz ? atan2(lz, sqrt(ro * ro - lz * lz)) : 90")
-        in_ = lambda q, m: [q[0].replace("sx * (gx - ", "sx * (gx - 0.012 * fa - "), q[1] + " - 0.012 * fa", q[2]] if m in (5, 8) else q  # the coarse trumpets of the middle distance lie a little lower
-        out += [tube(0.01, [in_(on_fan("f", f"(ta + (tb - ta) * {num(s / (m - 1))})"), m) for s in range(m)], [0, 0, 0], "stone", lv, points=line, let=cut_, count="4 * nv", when="tb > ta + 1") for m, line, lv in ((9 if n < 2 else 7, wedge("br", 0.8), NEAR), (5 if n < 2 else 8, thin("br"), [1, 1]))]
+        in_ = lambda q, m: [q[0].replace("sx * (gx - ", "sx * (gx - 0.018 * fa - "), q[1] + " - 0.018 * fa", q[2]] if m in (5, 8) else q  # the coarse trumpets of the middle distance lie a little lower
+        out += [tube(0.01, [in_(on_fan("f", f"(ta + (tb - ta) * {num(s / (m - 1))})"), m) for s in range(m)], [0, 0, 0], "stone", lv, points=line, let=cut_, count="4 * nv", when="tb > ta + 1") for m, line, lv in ((9 if n < 2 else 7, wedge("br", 0.8), NEAR), (5 if n < 2 else 8, [["-0.5 * br", "0.5 * br"], ["-0.36 * br", "-0.9 * br"], ["0.36 * br", "-0.9 * br"], ["0.5 * br", "0.5 * br"]], [1, 1]))]
         # under each ring the panels end in small pointed arches
         many = "nr" if n < 2 else "(2 * nr)"
         head = dict(**quarter(f"floor(i / {many})"), t=f"90 * (i % {many} + 0.5) / {many}", f=f"{r} * de - 0.5", ro="fa * (1 - cos(f))", half=f"45 / {many}", tall_=f"1.05 * ro * half * 0.0349 / sqrt(fh * fh * cos(f) * cos(f) + fa * fa * sin(f) * sin(f)) * 57.3")
@@ -747,4 +747,156 @@ vault_fan = recipe("vault_fan", "Fan vault", M + "chapels and cloisters of 4 to 
     over=0.05, loose=True, lights=[dict(at=["(i % 2 == 0 ? 1 : -1) * (gx - 1.7 * bt)", "spring + 0.35", LIT["at"][2]], lumens="1500 * max(1, gx * lz / 7)", kelvin=5700, count=LIT["count"], when="lamp")], facts=[fact("bays", "Tramos", "Bays", "nv"), fact("spring", "Altura do nascimento", "Height of the springing", "spring", "m")])
 
 
-save(vault_groin, vault_rib, shell_hypar, vault_barrel, vault_fan)
+# ------------------------------------------------------------------ thin tile vault: shallow sails of glazed tile between flat arches, their edges trimmed; some bays open to the sky
+def swell(t, s):
+    """How far the vault rises over a plain barrel, in shares of the height of the arch along the wall: at the angle `t` from the springing (0 to 180), at `s` (-1 to 1) of the way from arch to arch.
+    At the wall it follows the round arch there, over the middle it is a flat sail."""
+    c = abs(cos(t))
+    return (0.4 + 0.6 * c ** 4) * max(0, 1 - s * s) ** (0.5 + 0.5 * min(1, 1.6 * sin(t)))
+
+
+def on_tile(t, s, low=0.0, z="lw"):
+    """A point on the underside; `low`: that much nearer to the middle of the room."""
+    lift, tail = swell(t, s), f" - {num(low)}" if low else ""
+    return [times(f"(gx{tail})", cos(t)) if abs(cos(t)) > 1e-9 else "0", f"{times(f'(ha{tail})', sin(t)) if sin(t) > 1e-9 else '0'} + {num(lift)} * hw", times(z, s) if s else "0"]
+
+
+OVAL = lambda a, t: [times(f"(gx - {a})", cos(t)) if abs(cos(t)) > 1e-9 else "0", times(f"(ha - {a})", sin(t)) if sin(t) > 1e-9 else "0"]
+T_NEAR, T_FAR = [15 * k for k in range(13)], [0, 30, 60, 90, 120, 150, 180]
+ACROSS = lambda n: [-cos(180 * k / n) for k in range(n + 1)]
+OPEN, PLAIN_BAY, SKY_BAY = "stand > 0", dict(zc="-gz + bz * ((sky == 0 ? i : 2 * i) + 0.5)"), dict(zc="-gz + bz * (so + ss * i + 0.5)")
+PANES, POSTS = ((31, 67), (73, 107), (113, 149)), ((67, 73), (107, 113))
+
+
+def tile_webs():
+    patch = lambda ts, ss, m, lv, **k: shell(len(ss), [on_tile(t, s) for t in ts for s in ss], 0.03, [0, "spring", "zc"], m, lv, hide="back left right top bottom", **k)
+    out = []
+    for ts, ss, lv, st in ((T_NEAR, ACROSS(6), NEAR, 2), (T_NEAR, ACROSS(6), [1, 1], 1), (T_FAR, ACROSS(2), FAR, 1)):
+        out.append(patch(ts, ss, "web", lv, steps=st, count="nb - ns", let=PLAIN_BAY))
+        low = [t for t in ts if t < 31] + [31] if st > 1 else [0, 15, 31] if lv[0] == 1 else [0, 31]
+        out += [patch(part_, ss, "web", lv, steps=st, count="ns", let=SKY_BAY) for part_ in (low, [180 - t for t in low[::-1]])]
+    return out
+
+
+def skylights():
+    k = dict(count="ns", let=SKY_BAY)
+    at, out = [0, "spring", "zc"], []
+    side = [-1, -0.75, -0.4, 0, 0.4, 0.75, 1]
+    for a, b in PANES:
+        ts = [a + (b - a) * q / 3 for q in range(4)]
+        for lv, s_, t_ in ((MID, side, ts), (FAR, (-1, 0, 1), (a, b))):
+            out.append(shell(len(s_), [on_tile(t, s, -0.05) for t in t_ for s in s_], 0.02, at, "roof_leads", lv, steps=1, hide="left right top bottom", **k))
+        mid, wide = (a + b) / 2, (b - a) / 2
+        line = lambda pts, r=0.016, lv=NEAR: tube(r, [on_tile(mid + wide * u, v, -0.035) for u, v in pts], at, "leads", lv, section="square", **k)
+        circle = [(0.5 * cos(x), 0.42 * sin(x)) for x in range(0, 361, 30)]
+        out += [line(circle), line([(0.97 * q, 0) for q in (-1, -0.5, 0, 0.5, 1)]), line([(0, 0.97 * q) for q in (-1, -0.66, -0.33, 0, 0.33, 0.66, 1)])]
+        out += [line([(p * (0.98 - 0.9 * math.sin(math.radians(x))), q * (0.97 - 0.62 * (1 - math.cos(math.radians(x))))) for x in (0, 22, 45, 68, 90)]) for p in (-1, 1) for q in (-1, 1)]
+        out += [line([(p * 0.985, 0.98 * q) for q in (-1, -0.6, -0.2, 0.2, 0.6, 1)], 0.028, MID) for p in (-1, 1)]
+        # the curb round the glass, up to the back of the vault
+        for t, way in ((a, 1), (b, -1)):
+            rows = [on_tile(t, s) + back_of(t, s) for s in side][::way]
+            out.append(shell(2, [p for r in rows for p in (r[:3], r[3:])], 0.03, at, "web", MID, steps=1, hide="back left right top bottom", **k))
+        for s, way in ((-0.995, 1), (0.995, -1)):
+            rows = [on_tile(t, s) + back_of(t, s) for t in ts][::way]
+            out.append(shell(2, [p for r in rows for p in (r[:3], r[3:])], 0.03, at, "web", MID, steps=1, hide="back left right top bottom", **k))
+    for a, b in POSTS:  # the tiled strips between them
+        out += [shell(2, [on_tile(t, s, 0.03) for s in s_ for t in (b, a)], 0.09, at, "band", lv, steps=1, hide="top bottom", fit=True, **k) for lv, s_ in ((MID, side), (FAR, (-1, 0, 1)))]
+        out += [shell(2, [back_of(t, s) for s in s_ for t in (a, b)], 0.06, at, "mortar_rough", lv, steps=1, hide="back top bottom", **k) for lv, s_ in ((MID, side), (FAR, (-1, 0, 1)))]
+        out += [shell(2, [p for s in side[::w] for p in (on_tile(t, s, -0.02), back_of(t, s))], 0.03, at, "web", MID, steps=1, hide="back left right top bottom", **k) for t, w in ((a, -1), (b, 1))]
+    return out
+
+
+def back_of(t, s):
+    """The same on the back: smoother than below, thickest beside the arches."""
+    c = abs(cos(t))
+    lift = 0.4 + 0.6 * c ** 4 - 0.16 * sin(t) * s * s
+    return [times("(gx + tb)", cos(t)) if abs(cos(t)) > 1e-9 else "0", f"{times('ha', sin(t)) if sin(t) > 1e-9 else '0'} + {num(lift)} * hw + tb", times("(bz / 2)", s) if s else "0"]
+
+
+def tile_backs():
+    out = []
+    for ts, ss, lv in ((T_NEAR, (1, 0.5, 0, -0.5, -1), MID), (T_FAR, (1, 0, -1), FAR)):
+        net = lambda part_: [back_of(t, s) for t in part_ for s in ss]
+        k = dict(steps=1, hide="back left right top bottom")
+        out.append(shell(len(ss), net(ts), 0.03, [0, "spring", "zc"], "mortar_rough", lv, count="nb - ns", let=PLAIN_BAY, **k))
+        low = [t for t in ts if t < 31 and (lv is MID or t == 0)] + [31]
+        out += [shell(len(ss), net(part_), 0.03, [0, "spring", "zc"], "mortar_rough", lv, count="ns", let=SKY_BAY, **k) for part_ in (low, [180 - t for t in low[::-1]])]
+    # over the first and the last arch it runs on to the end
+    out += [shell(2, [[*back_of(t, 1)[:2], z] for t in ts for z in ("0.5 * bw", "-0.03")], 0.03, [0, "spring", "side * gz"], "mortar_rough", lv, steps=1, count=2, let=of_side, turn=[0, "90 - 90 * side", 0], hide="back left right top bottom") for ts, lv in ((T_NEAR, MID), (T_FAR, FAR))]
+    # the shoulders: a flat bed of mortar out to the walls
+    out.append(box("wt - tb + 0.02", 0.05, "d - 0.02", ["side * (w / 2 - (wt - tb + 0.02) / 2 - 0.01)", "spring + hw + tb - 0.045", 0], "mortar_rough", ALL, count=2, let=of_side))
+    return out
+
+
+def tile_arches():
+    at, k = [0, "spring", "-gz + bz * i"], dict(count="nb + 1")
+    out = []
+    for ts, lv, st in ((T_NEAR, NEAR, 2), (T_NEAR, [1, 1], 1), (T_FAR, FAR, 1)):
+        plain = dict(steps=st, hide="back left right top bottom", **k)
+        out.append(shell(2, [[*OVAL("bd", t), z] for t in ts for z in ("-0.5 * bw", "0.5 * bw")], 0.03, at, "band", lv, fit=True, **plain))
+        # its cheeks between two bays, and the ends of the whole
+        out += [shell(2, [[*OVAL(a, t), f"{way} * 0.5 * bw"] for t in ts for a in (("bd", "-0.12") if way > 0 else ("-0.12", "bd"))], 0.03, at, "trim", lv, when="nb > 0", **plain) for way in (1, -1)]
+    for ts, lv in ((T_NEAR, MID), (T_FAR, FAR)):
+        outer = [["gx + rd + 0.02", "0"], ["gx + rd + 0.02", "hw + tb - 0.04"], *[back_of(t, 1)[:2] for t in ts[1:-1]], ["-1 * (gx + rd + 0.02)", "hw + tb - 0.04"], ["-1 * (gx + rd + 0.02)", "0"]]
+        out.append(prism("0.35 * bw", outer + [OVAL("0.004", t) for t in ts[::-1]], [0, "spring", "side * (gz + 0.325 * bw - 0.012)"], "wall_", lv, count=2, let=of_side, joined=True, grain="z"))
+    return out
+
+
+def tile_walls():
+    """Along the walls: a niche in every bay under an arch of its own, or an opening from the floor; what stands below."""
+    k = dict(count="2 * nb", let=dict(side="i % 2 == 0 ? 1 : -1", zc="-gz + bz * (floor(i / 2) + 0.5)"))
+    at, turn = lambda x: [f"side * ({x})", "spring", "zc"], [0, "90 - 90 * side", 0]
+    arc = lambda a, p: [times(f"(lw - tr + {a})" if a != "0" else "(lw - tr)", cos(p)) if abs(cos(p)) > 1e-9 else "0", times(f"(hb + {a})" if a != "0" else "hb", sin(p)) if sin(p) > 1e-9 else "0"]
+    out = []
+    for n, lv, st in ((6, NEAR, 2), (6, [1, 1], 1), (4, FAR, 1)):
+        ps = [180 * q / n for q in range(n + 1)]
+        # written for the wall at +x: the ring faces -x, the soffit the middle of the arch
+        out.append(shell(2, [[0, arc(a, p)[1], arc(a, p)[0]] for p in ps for a in ("0", "(tr + 0.02)")], 0.03, at("gx - 0.014"), "trim", lv, steps=st, turn=turn, hide="back left right top bottom", **k))
+        out.append(shell(2, [[x, arc("0", p)[1], arc("0", p)[0]] for p in ps for x in ("deep", "-0.014")], 0.03, at("gx"), "trim", lv, steps=st, turn=turn, hide="back left right top bottom", **k))
+        out.append(shell(2, [[0, arc(a, p)[1], arc(a, p)[0]] for p in ps for a in ("tr", "0")], 0.03, at("w / 2 + 0.012"), "trim", lv, steps=st, turn=turn, hide="back", when=OPEN, **k))
+        hole = [[x, f"spring + {y}"] for x, y in (arc("0.004", p) for p in ps[::-1])]
+        out.append(prism("wo", [["-0.5 * bz", "0"], ["-1 * (lw - tr + 0.004)", "0"], *hole, ["lw - tr + 0.004", "0"], ["0.5 * bz", "0"], ["0.5 * bz", "spring + hw + tb - 0.02"], ["-0.5 * bz", "spring + hw + tb - 0.02"]], ["side * (w / 2 - wo / 2)", 0, "zc"], "wall_", lv if lv != NEAR else NEAR, turn=[0, 90, 0], joined=True, grain="z", when=OPEN, **k))
+    ends = dict(count=4, let=dict(side="i % 2 == 0 ? 1 : -1", far_="i < 2 ? 1 : -1"))
+    out.append(box("wo", "spring + hw + tb - 0.02", "0.5 * bw - 0.012", ["side * (w / 2 - wo / 2)", 0, "far_ * (gz + 0.25 * bw - 0.006)"], "wall_", ALL, joined=True, grain="z", when=OPEN, hide="bottom", **ends))
+    two_ = dict(count=2, let=of_side)
+    out += on("stand == 0", [box("wo", "spring + hw + tb - 0.02", "d - 0.024", ["side * (w / 2 - wo / 2)", 0, 0], "wall_", ALL, joined=True, grain="z", hide="bottom", **two_),
+        box("bd + rd + 0.02", "spring - 0.1", "d - 0.024", ["side * (gx + (rd + 0.02 - bd) / 2)", 0, 0], "wall_", ALL, joined=True, grain="z", hide="bottom top", **two_),
+        prism("d", [["0.05 - rd - 0.05", "0"], ["bd - 0.02", "0"], ["bd + 0.015", "0.02"], ["bd + 0.04", "0.045"], ["bd + 0.045", "0.085"], ["bd + 0.03", "0.1"], ["0.05 - rd - 0.05", "0.1"]], ["side * gx", "spring - 0.1", 0], "ledge", MID, turn=[0, "90 + 90 * side", 0], **two_),
+        box("bd + 0.045 + rd", 0.1, "d", ["side * (gx + (rd - bd - 0.045) / 2)", "spring - 0.1", 0], "ledge", FAR, **two_)])
+    pier = dict(count="2 * (nb + 1)", let=dict(side="i % 2 == 0 ? 1 : -1", g="floor(i / 2)", z0="g == 0 ? -0.5 * bw + 0.012 : -0.5 * bw - tr", z1="g == nb ? 0.5 * bw - 0.012 : 0.5 * bw + tr"))
+    z = "-gz + bz * g + (z0 + z1) / 2"
+    out += on("stand == 1", [box("bd + rd + 0.02", "spring - 0.1", "z1 - z0", ["side * (gx + (rd + 0.02 - bd) / 2)", 0, z], "wall_", ALL, joined=True, grain="z", hide="bottom top", **pier),
+        box("bd + rd + 0.06", 0.12, "z1 - z0 + 0.08", ["side * (gx + (rd - bd - 0.02) / 2)", "spring - 0.12", z], "ledge", ALL, round=0.02, **pier),
+        box("wt + bd + 0.05", 0.3, "z1 - z0 + 0.06", ["side * (gx + (wt - bd) / 2)", 0, z], "ledge", ALL, round=0.012, hide="bottom", **pier)])
+    return out
+
+
+def bowl_lamp():
+    """The lamp of such halls: a turned body on a rod, four bent arms, bare bulbs that hang."""
+    crown = "(spring + ha + 0.4 * hw)"
+    at = lambda y: [0, f"{crown} - drop + {y}", "zc"]
+    k = dict(count="nb - ns", let=PLAIN_BAY)
+    arm = [(0.1, 0.02), (0.24, 0.0), (0.36, 0.09), (0.47, 0.13), (0.56, 0.07), (0.58, -0.02)]
+    four = dict(count="4 * (nb - ns)", let=dict(yaw="45 + 90 * (i % 4)", zc="-gz + bz * ((sky == 0 ? floor(i / 4) : 2 * floor(i / 4)) + 0.5)"))
+    tip = lambda y: [f"{num(0.58)} * lk * cos(yaw)", f"{crown} - drop + {y}", f"zc - {num(0.58)} * lk * sin(yaw)"]
+    body = [[0, -0.2], [0.05, -0.19], [0.08, -0.15], [0.1, -0.13, 0.01], [0.16, -0.06], [0.175, 0.02], [0.15, 0.1], [0.07, 0.15], [0.085, 0.18], [0.04, 0.2], [0.03, 0.3], [0, 0.3]]
+    drop_ = [[0, 0.0], [0.02, -0.005], [0.034, -0.05], [0.03, -0.085], [0, -0.105]]
+    scale = lambda pts: [[f"{x} * lk", f"{y} * lk", *r] for x, y, *r in pts]
+    return on("lamp", [lathe(scale(body), at("0"), "metal", MID, **k), box("0.3 * lk", "0.4 * lk", "0.3 * lk", at("-0.18 * lk"), "metal", FAR, **k), cyl("0.018 * lk + 0.004", "drop - 0.28 * lk", at("0.28 * lk"), "metal", ALL, **k), lathe(scale([[0, -0.06], [0.05, -0.055], [0.11, -0.02], [0.13, 0.03], [0, 0.03]]), [0, crown, "zc"], "metal", MID, **k),
+        tube("0.016 * lk", [[f"{x} * lk", f"{y} * lk", 0] for x, y in arm], [0, f"{crown} - drop", "zc"], "metal", MID, turn=[0, "yaw", 0], bend=0.1, **four),
+        lathe(scale([[0.0, 0.02], [0.03, 0.015], [0.036, -0.04], [0.0, -0.04]]), tip("-0.02 * lk"), "metal", NEAR, **four), lathe(scale(drop_), tip("-0.06 * lk"), "bulb_warm", MID, **four), lathe(scale(drop_), at("-0.2 * lk"), "bulb_warm", MID, **k)])
+
+
+vault_catalan = recipe("vault_catalan", "Thin tile vault", M + "halls and stations of 5 to 15 m between the walls, shallow vaults of two to four layers of tiles of 15 by 30 cm, 8 to 20 cm together; tiled arches of 40 to 80 cm every 3 to 6 m; springing 1.2 to 4 m above the floor",
+    ["w", "spring + low", "d"],
+    [length("w", "Largura", "Width", 9, 4.5, 16, "x"), length("d", "Comprimento", "Length", 9.4, 3.2, 40, "z"), length("h", "Altura", "Height", 5.7, 3.2, 14, "y", when="stand < 2"), length("bay", "Distância entre os arcos", "Distance between the arches", 4.4, 2.6, 7, step=0.05), length("bw", "Largura dos arcos", "Width of the arches", 0.55, 0.35, 0.9), ratio("tall", "Curvatura", "Rise", 0.75, 0.3, 1),
+     choice("stand", "Laterais", "Sides", "walls", ("walls", "Paredes com nichos", "Walls with niches"), ("piers", "Pilares e arcos abertos", "Piers and open arches"), ("none", "Nada: para os seus pilares", "Nothing: for your own piers")),
+     choice("sky", "Claraboias", "Skylights", "some", ("none", "Nenhuma", "None"), ("some", "Um tramo sim, outro não", "Every other bay"), ("all", "Em todos os tramos", "In every bay")), switch("lamp", "Lustres", "Hanging lamps", True),
+     stuff("web", "Tijoleta", "Vault tiles", "herring_brown", "tile masonry"), stuff("band", "Face dos arcos", "Face of the arches", "band_checker", "tile stone masonry"), stuff("trim", "Bordas", "Edges", "brick_venice", "masonry stone tile"), stuff("wall_", "Paredes", "Walls", "brick_fire", "masonry stone plaster"), stuff("ledge", "Soleira", "Ledge", "rib_stone_pale", "stone", "stand < 2"), stuff("metal", "Lustre", "Lamp", "brass", "metal paint", "lamp")],
+    [tile_webs(), skylights(), tile_backs(), tile_arches(), tile_walls(), bowl_lamp()],
+    dict(wt="clamp(0.03 * w + 0.25, 0.4, 0.75)", rd="0.45 * wt", wo="wt - rd", deep="stand == 0 ? rd + 0.01 : wt + 0.012", gx="w / 2 - wt", gz="(d - bw) / 2", nb="clamp(round(2 * gz / bay), 1, 9)", bz="2 * gz / nb", lw="(bz - bw) / 2", bd="0.1 + 0.18 * bw", tr="clamp(0.09 * lw, 0.1, 0.24)", tb="0.14",
+         ha="tall * gx", hb="min(0.8 * (lw - tr), 0.5 * ha)", hw="hb + tr", low="ha + 0.4 * hw + tb", spring="stand == 2 ? 0.02 : max(h - low, 0.9)", ns="sky == 0 ? 0 : sky == 2 ? nb : max(1, floor(nb / 2))", so="sky == 2 || nb == 1 ? 0 : 1", ss="sky == 2 ? 1 : 2", lk="clamp(0.09 * w, 0.6, 1.15)", drop="clamp(0.32 * (spring + ha), 0.75 * lk, 2.2)"),
+    over=0.06, loose=True, lights=[dict(at=[0, "spring + ha + 0.4 * hw - drop - 0.42 * lk", PLAIN_BAY["zc"]], lumens="1900 * max(0.6, gx * bz / 18)", kelvin=3900, count="nb - ns", when="lamp")], facts=[fact("bays", "Tramos", "Bays", "nb"), fact("spring", "Altura do nascimento", "Height of the springing", "spring", "m")])
+
+
+save(vault_groin, vault_rib, shell_hypar, vault_barrel, vault_fan, vault_catalan)

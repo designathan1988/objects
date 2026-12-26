@@ -2,7 +2,7 @@
 which git does not keep, and nothing of them goes into the game.
 Search by the name of a real building or make ("Karnak hypostyle column capital"), never by the plain word ("Egyptian column"): the plain word brings anything.
 Usage: python3 tools/photos.py id "what to search for" [id "..."] ...      or a file with one `id: search` a line
-Puts them in sheets/work/photos/<id>/ and lays them side by side in sheets/work/photos/<id>.jpg."""
+Puts them in sheets/work/photos/<id>/, with where they come from in from.txt, and lays them side by side in sheets/work/photos/<id>.jpg."""
 import glob, io, os, re, subprocess, sys, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image, ImageDraw
@@ -22,7 +22,7 @@ def fetch(job):
     os.makedirs(folder, exist_ok=True)
     for old in glob.glob(os.path.join(folder, "*")):  # the choice too: it was among other pictures
         os.remove(old)
-    pictures = []
+    pictures, kept = [], []
     for url in [f"https://live.staticflickr.com/{a}/{b}_{c}_b.jpg" for a, b, c in found]:
         try:
             im = Image.open(io.BytesIO(get(url))).convert("RGB")
@@ -30,8 +30,10 @@ def fetch(job):
             continue
         im.thumbnail((1024, 1024))
         pictures.append(im)
+        kept.append(url)
         im.save(os.path.join(folder, f"{len(pictures)}.jpg"), quality=88)
     if pictures:
+        open(os.path.join(folder, "from.txt"), "w", encoding="utf-8").write("\n".join([query, *kept]) + "\n")
         wide, high = 660, 500
         sheet = Image.new("RGB", (wide * 3, high * ((len(pictures) + 2) // 3)), "#dddddd")
         for k, im in enumerate(pictures):

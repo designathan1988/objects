@@ -2913,6 +2913,17 @@
    "picture": "objects/pictures/vault_barrel.png"
   },
   {
+   "id": "vault_catalan",
+   "name": {
+    "pt": "Abóbada catalã de tijolo",
+    "en": "Thin tile vault"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/vault_catalan.json",
+   "picture": "objects/pictures/vault_catalan.png"
+  },
+  {
    "id": "vault_fan",
    "name": {
     "pt": "Abóbada em leque",

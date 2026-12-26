@@ -826,7 +826,7 @@ def thai_rows(which):
     let = {**let, "ps": f"(xb - xa) / nq / {rows_n}", "x0": f"xa + q_ * {rows_n} * ps"}
     across = [("x0", 0)] + [(f"x0 + {r + 0.5} * ps + {x} * rr", y) for r in range(rows_n) for x, y in ((-1, 0), (-0.72, 0.7), (0, 1), (0.72, 0.7), (1, 0))] + [(f"x0 + {rows_n} * ps", 0)]
     tiles_ = [[x, f"{y} + {h} * 1.25 * rr" if h else y, z] for y, z in (("yo", "zo + 0.02"), ("yi", "zi")) for x, h in across]
-    leaf = [(-0.56, 0.04, 0), (-0.5, 0.4, 0.008), (-0.24, 0.72, 0.022), (0, 1.12, 0.034), (0.24, 0.72, 0.022), (0.5, 0.4, 0.008), (0.56, 0.04, 0)]  # a leaf with round shoulders and a drawn-up tip
+    leaf = [(-0.5, 0.02, 0), (-0.4, 0.42, 0.01), (-0.2, 0.74, 0.022), (0, 1.12, 0.034), (0.2, 0.74, 0.022), (0.4, 0.42, 0.01), (0.5, 0.02, 0)]  # a leaf with round shoulders and a drawn-up tip
     points = [(f"x0 + ({r + 0.5} + {0.74 * x:.3f}) * ps", h, z) for r in range(rows_n) for x, h, z in leaf]
     one, n_, way = WHOLE[which]
     whole = [["xa", "yo", "zo + 0.02"], ["xb", "yo", "zo + 0.02"], ["xa", "yi", "zi"], ["xb", "yi", "zi"]]
@@ -841,35 +841,64 @@ def thai_rows(which):
 
 
 # the board of a gable: straight above, then it winds like a serpent; below each slope it rears up in flames
-# (how far down the slope, how deep its lower edge hangs): a straight run, then two hooks that turn back up the slope, like a serpent
-WINDING = [(0, 0.19), (0.44, 0.19), (0.52, 0.23), (0.572, 0.33), (0.562, 0.44), (0.592, 0.52), (0.645, 0.52), (0.684, 0.43), (0.694, 0.31), (0.735, 0.23), (0.79, 0.26), (0.826, 0.36), (0.818, 0.46), (0.85, 0.54), (0.904, 0.53), (0.945, 0.42), (1.0, 0.22)]
-SHORT_WIND = [(0, 0.18), (0.2, 0.2), (0.33, 0.3), (0.32, 0.42), (0.4, 0.48), (0.51, 0.42), (0.54, 0.29), (0.65, 0.22), (0.78, 0.29), (0.79, 0.42), (0.88, 0.47), (0.97, 0.38), (1, 0.22)]
+# A serpent of even width, in shares of `fl`: (along the slope, up from its line, half the width). On the upper slope it runs straight, lets its tail hang, and goes on beside it in a wave.
+TAIL = [(0, -0.1, 0.1), (1.42, -0.1, 0.1), (1.66, -0.13, 0.1), (1.81, -0.24, 0.095), (1.86, -0.4, 0.085), (1.9, -0.54, 0.075), (2.0, -0.62, 0.06), (2.1, -0.6, 0.03)]
+WAVE = [(1.97, -0.27, 0.05), (2.04, -0.15, 0.08), (2.17, -0.1, 0.095), (2.3, -0.18, 0.1), (2.37, -0.33, 0.1), (2.49, -0.44, 0.1), (2.64, -0.4, 0.1), (2.73, -0.27, 0.095), (2.86, -0.18, 0.095), (2.99, -0.26, 0.1), (3.07, -0.4, 0.1), (3.2, -0.48, 0.1), (3.36, -0.43, 0.095), (3.45, -0.32, 0.09)]
+SHORT = [(0, -0.1, 0.095), (0.2, -0.1, 0.095), (0.35, -0.18, 0.095), (0.41, -0.33, 0.095), (0.52, -0.43, 0.095), (0.66, -0.38, 0.095), (0.74, -0.25, 0.09), (0.86, -0.17, 0.09), (0.99, -0.24, 0.095), (1.07, -0.37, 0.095), (1.19, -0.42, 0.09), (1.3, -0.32, 0.085)]
+UPPER, LOWER = 3.45, 1.3  # how long those slopes are
 
 
-def board_of(line, when):
-    """The gilded board of a gable, rounded towards its lower edge. The inner ones wind only as deep as the step down to the roof under them allows."""
-    n_ = len(line)
-    let = {**EACH, "wd_": "kl == 0 ? fl : clamp((stepy * cos(lean) - 0.04) / 0.54, 0.3, fl)"}
-    pick = lambda a, b: f"(e_ > 0 ? {b} : {a})" if a != b else str(a)  # noqa: E731  seen from outside the points run down the slope at one end and up it at the other
-    rows = [(0.0, lambda a, h: (a, -h)), (0.055, lambda a, h: (a + (k_ / (n_ - 1) - a) * 0.3, -h * 0.72)), (0.05, lambda a, h: (k_ / (n_ - 1), -0.02)), (0.02, lambda a, h: (k_ / (n_ - 1), 0.06))]
-    points = []
-    for out, at in rows:
-        line_ = []
-        for k_, (a, h) in enumerate(line):
-            line_.append(at(a, h))
-        points += [on_gable(0.03 + out, f"lg * {pick(round(line_[k][0], 3), round(line_[n_ - 1 - k][0], 3))}", f"{pick(round(line_[k][1], 3), round(line_[n_ - 1 - k][1], 3))} * wd_") for k in range(n_)]
-    return shell(n_, points, 0.07, [0, 0, 0], "gold", NEAR, let=let, turn=TURNED, count=PIECES, when=when, steps=1, hide=["back", "left", "right", "top"])
+def rounded(line, many):
+    """The same line through the same points, drawn as a curve and kept at the `many` points that tell most of it."""
+    fine = []
+    for a, b, c, d in zip([line[0], *line], line, line[1:], [*line[2:], line[-1]]):
+        fine += [tuple(0.5 * (2 * q + (r - p) * t + (2 * p - 5 * q + 4 * r - o) * t * t + (3 * q - p - 3 * r + o) * t ** 3) for p, q, r, o in zip(a, b, c, d)) for t in (0, 0.2, 0.4, 0.6, 0.8)]
+    fine.append(line[-1])
+    kept = [0, len(fine) - 1]
+    while len(kept) < many:
+        worst = (0, None)
+        for i, j in zip(kept, kept[1:]):
+            (x0, y0, _), (x1, y1, _) = fine[i], fine[j]
+            for k in range(i + 1, j):
+                off = abs((fine[k][0] - x0) * (y1 - y0) - (fine[k][1] - y0) * (x1 - x0)) / max(math.hypot(x1 - x0, y1 - y0), 1e-6)
+                worst = max(worst, (off, k), key=lambda w: w[0])
+        kept = sorted([*kept, worst[1]])
+    return [fine[k] for k in kept]
 
 
-LEAF_ = [(0.02, 0.3, 0.02, 0), (0.12, 0.84, -0.6, 0.012), (0.34, 1.0, -0.42, 0.02), (0.62, 0.9, 0.05, 0.018), (0.98, 0.3, 0.98, 0)]  # a leaf of the comb: (its foot, how high, where that point lies along the slope, how far out)
+WINDS = {**EACH, "wd_": "kl == 0 ? fl : clamp((stepy * cos(lean) - 0.04) / 0.6, 0.35, fl)"}  # the inner ones wind only as deep as the step down to the roof under them allows
+either = lambda a, b: str(a) if a == b else f"(e_ > 0 ? {b} : {a})"  # noqa: E731  seen from outside the points run down the slope at one end of the roof and up it at the other
 
 
-def comb_of(first, many, leaves, when):
-    """Leaves of the comb in one piece; `first`: how far down the slope it begins, `many`: how many pieces there are to the slope."""
-    let = {**EACH, "pp": f"(lg - 0.12) / ({many}) / {leaves}", "a0": f"0.06 + ({first}) * {leaves} * pp"}
-    foot = [(n_ + a, o) for n_ in range(leaves) for a, _, _, o in LEAF_]
-    tips = [(n_ + a, h, o) for n_ in range(leaves) for _, h, a, o in LEAF_]
-    return shell(len(foot), [on_gable(f"0.02 + {o}", f"a0 + {a:.2f} * pp", "-0.05") for a, o in foot] + [on_gable(f"0.02 + {o}", f"a0 + {a:.2f} * pp", f"-0.05 + {h} * 0.25 * fl") for a, h, o in tips], 0.035, [0, 0, 0], "gold", NEAR, let=let, turn=TURNED, count=PIECES, when=when, steps=1, flat=True, hide=["left", "right", "bottom"])
+def from_outside(rows, long):
+    """Rows of (along, up, out) in shares of `fl`, each with whether it stands above the roof, as points of a surface whose front looks outwards at both ends."""
+    return [on_gable(f"0.02 + {either(round(p[2], 3), round(o[2], 3))}", f"lg * {either(round(p[0] / long, 4), round(o[0] / long, 4))}", f"{either(round(p[1], 3), round(o[1], 3))} * {'fl' if upright else 'wd_'}") for row, upright in rows for p, o in zip(row, row[::-1])]
+
+
+def serpent(line, long, when):
+    side = []
+    for n_, (u, v, half) in enumerate(line):
+        (u0, v0, _), (u1, v1, _) = line[max(n_ - 1, 0)], line[min(n_ + 1, len(line) - 1)]
+        far = math.hypot(u1 - u0, v1 - v0)
+        side.append((-(v1 - v0) / far * half, (u1 - u0) / far * half))
+    rows = [([(u + k * a, v + k * b, out) for (u, v, _), (a, b) in zip(line, side)], False) for k, out in ((-1, 0.03), (-0.45, 0.075), (0.45, 0.075), (1, 0.03))]
+    return shell(len(line), from_outside(rows, long), 0.06, [0, 0, 0], "gold", NEAR, let=WINDS, turn=TURNED, count=PIECES, when=when, steps=1, hide=["back"])
+
+
+def comb_of(lines, long, first, last, many, when):
+    """Slats that stand close, from the serpent up to one straight line, and lean up the slope; `many` of them between `first` and `last`."""
+    def deep(u):
+        at = [v0 + (v1 - v0) * (u - u0) / (u1 - u0) for line in lines for (u0, v0, _), (u1, v1, _) in zip(line, line[1:]) if u1 > u0 and u0 <= u <= u1]
+        return max(at) if at else -0.12
+    step, foot, tips = (last - first) / many, [], []
+    for n_ in range(many):
+        for share, high, out in ((0.0, 0.8, -0.005), (0.14, 0.94, 0.03), (0.84, 1.0, 0.03)):
+            u = first + (n_ + share) * step
+            foot.append((u, deep(min(max(u, 0), long)), out))
+            tips.append((max(u - 0.17 * high, -0.02), 0.21 * high, out))
+    for row in (foot, tips):  # the next piece begins where this one ends
+        row.append((min(row[-1][0] + 0.18 * step, long), row[-1][1], -0.005))
+    return shell(len(foot), from_outside([(foot, False), (tips, True)], long), 0.04, [0, 0, 0], "gold", NEAR, let=WINDS, turn=TURNED, count=PIECES, when=when, steps=1, flat=True, hide=["left", "right", "bottom"])
 
 
 def flame_(points, dz=0.0, dy=0.0, lv=NEAR, when="flames", **k):
@@ -888,7 +917,7 @@ WHEEL = {**GABLE_AT, "wh_": "(yp - ys_) * 0.36", "yw_": "ys_ + (yp - ys_) * 0.36
 FIELD = [["-(b1_ * bo - 0.22)", "ys_ + 0.12"], ["b1_ * bo - 0.22", "ys_ + 0.12"], [0, "yp - 0.36"]]
 OUT2 = "(i == 0 ? -1 : 1)"
 under_ = lambda z: f"(({z}) < b1_ * bo ? yp - ({z}) * s0 : ({z}) < b2_ * bo ? yp - d1_ - st_ - (({z}) - b1_ * bo) * s0 * 0.82 : yp - d1_ - d2_ - 2 * st_ - (({z}) - b2_ * bo) * s0 * 0.68)"
-thai = recipe("roof_thai", "Overlapping Thai roof", M + "2 to 4 layers stepping down 20 to 50 cm towards the ends, each slope broken 2 or 3 times, 50 to 60 degrees at the ridge and 30 to 40 at the eaves, half-round glazed tiles every 20 to 28 cm, finials of 1 to 2 m (Thailand, Laos)", ["ww", "h", "2 * bo"],
+thai = recipe("roof_thai", "Overlapping Thai roof", M + "2 to 4 layers stepping down 20 to 60 cm towards the ends, each slope broken 2 or 3 times, 50 to 60 degrees at the ridge and 30 to 40 at the eaves, half-round glazed tiles every 20 to 28 cm, finials of 1 to 2 m (Thailand, Laos)", ["ww", "h", "2 * bo"],
     [W(8, 4, 40, "Comprimento", "Length"), D(5, 3, 18, "Largura (sem o beiral)", "Width (without eaves)"), H(5.6, 3.6, 18), count("layers", "Camadas", "Layers", 2, 1, 4), count("slopes", "Quebras de cada água", "Breaks in each slope", 3, 2, 3), EAVE(0.8, 0.4, 1.5), switch("flames", "Pontas e chamas", "Finials and flames", True), TILES("asia_orange", kinds="asia"), stuff("tile_end", "Folhas do beiral", "Leaves at the eaves", "asia_orange_plain", "asia_plain"), stuff("trim", "Cumeeiras e bordas", "Ridges and borders", "wall_white", "wall plaster"), stuff("gold", "Douração", "Gilding", "gilt_pale", "metal paint"), WOOD("painted_red", "Vigas e testeiras", "Beams and fascias")],
     [thai_rows("middle"), thai_rows("ends"),
      # white cement: the ridges, that sweep up to their finials, and a border along every gable
@@ -896,12 +925,12 @@ thai = recipe("roof_thai", "Overlapping Thai roof", M + "2 to 4 layers stepping 
      sweep(rect(0.2, 0.36), [[f"{f} * (ln_ - 0.02)", f"yp + 0.05 + {abs(f) ** 5:.4f} * (ridge_ - 0.16)", 0] for f in (-1, -0.8, 0.8, 1)], "trim", FAR, let=lay("i", "0"), count="layers"),
      sweep(rect(0.2, 0.09, 0, 0.03), [["e_ * (ln_ - 0.1)", y, z] for y, z in (("yo + 0.02", "zo + 0.03"), ("yi + 0.02", "zi"))], "trim", MID, let=EACH, turn=TURNED, count=PIECES),
      # the gilded edge of every gable
-     board_of(WINDING, "j == 0"), board_of(SHORT_WIND, "j > 0"),
+     serpent([TAIL[0], *rounded(TAIL[1:], 10)], UPPER, "j == 0"), serpent(rounded(WAVE, 19), UPPER, "j == 0"), serpent(rounded(SHORT, 15), LOWER, "j > 0"),
      tube(None, [on_gable(0.02, "0", "-0.03 * fl"), on_gable(0.02, "lg", "-0.03 * fl")], [0, 0, 0], "gold", [1, 1], points=rect(0.09, "0.32 * fl"), let=EACH, turn=TURNED, count=PIECES),
      shell(2, [on_gable(0.06, a, b) for b in ("-0.2 * fl", "0.08 * fl") for a in (0, "lg")], 0.09, [0, 0, 0], "gold", FAR, let=EACH, turn=TURNED, count=PIECES, steps=1, hide=["left", "bottom"]),
      prism(0.07, [[f"zo + {z} * fl", f"yo + {y} * fl"] for z, y in ((-0.1, -0.18), (0.16, -0.16), (0.25, 0.62))], ["e_ * (ln_ + 0.02)", 0, 0], "gold", FAR, let={**EACH, "j": "0", **{k: v for k, v in lay("floor(i / 4)", "0").items()}}, turn=[0, "floor(i / 2) % 2 * 180 - 90", 0], count="flames ? layers * 4 : 0"),
-     *[comb_of(str(k), "2", 9, "flames && j == 0") for k in range(2)], comb_of("0", "1", 6, "flames && j > 0"),
-     flame_(TALL_FLAME, around=5), flame_(LOW_FLAME, -0.1, 0.0, around=5),
+     *[comb_of((TAIL, WAVE), UPPER, a, b, 10, "flames && j == 0") for a, b in ((0.12, 1.74), (1.74, 3.36))], comb_of((SHORT,), LOWER, 0.12, 1.16, 6, "flames && j > 0"),
+     flame_(TALL_FLAME, around=5), *[flame_([(z * big, y * big, b, t) for z, y, b, t in LOW_FLAME], dz, dy, around=5) for dz, dy, big in ((0.03, 0.02, 1.15), (-0.12, 0.05, 0.85))],
      flame_([TALL_FLAME[1], TALL_FLAME[2], TALL_FLAME[4], TALL_FLAME[6]], 0, 0, [1, 1], around=8),
      finial_(FINIAL, NEAR, steps=2, around=8), finial_([(0.14, 0.61, 0.03, 0.022), (0.25, 0.575, 0.02, 0.016), (0.32, 0.61, 0.003, 0.003)], NEAR, steps=1, around=5), finial_([FINIAL[k] for k in (0, 2, 4, 6, 9, 11)], [1, 1], steps=1, around=8), finial_([FINIAL[k] for k in (1, 6, 11)], FAR, steps=1, around=8),
      # red boards that close each gable down to the roof under it
@@ -915,10 +944,10 @@ thai = recipe("roof_thai", "Overlapping Thai roof", M + "2 to 4 layers stepping 
      *[box(dx, dy, f"2 * ({hz})", [f"{OUT2} * (xg + 0.09)", y, 0], "gold", lv, let=GABLE_AT, count=2, grain="z") for y, dy, dx, hz, lv in (("ys_ + 0.02", 0.05, 0.12, "b1_ * bo - 0.1", ALL), ("ys_ + 0.09", 0.03, 0.08, "b1_ * bo - 0.16", NEAR), ("ys_ - 0.04", 0.03, 0.08, "b1_ * bo - 0.14", NEAR), (0.2, 0.06, 0.12, "d / 2 - 0.02", MID), (0.28, 0.025, 0.08, "d / 2 - 0.05", NEAR))],
      tube(None, [["(i % 2 == 0 ? -1 : 1) * (xg + 0.085)", "ys_ + 0.1", "(i < 2 ? -1 : 1) * (b1_ * bo - 0.2)"], ["(i % 2 == 0 ? -1 : 1) * (xg + 0.085)", "yp - 0.33", 0]], [0, 0, 0], "gold", MID, points=[[-0.04, -0.03], [0.04, -0.03], [0.05, 0.0], [0.03, 0.035], [-0.03, 0.035], [-0.05, 0]], let=GABLE_AT, count=4),
      lathe([["0.53 * wh_", 0], ["0.51 * wh_", 0.035], ["0.46 * wh_", 0.05], ["0.42 * wh_", 0.03], ["0.4 * wh_", 0]], [f"{OUT2} * (xg + 0.08)", "yw_", 0], "gold", MID, let=WHEEL, count=2, turn=[0, 0, "i == 0 ? 90 : -90"]), lathe([["0.13 * wh_", 0], ["0.12 * wh_", 0.05], ["0.07 * wh_", 0.075], [0, 0.08]], [f"{OUT2} * (xg + 0.08)", "yw_", 0], "gold", MID, let=WHEEL, count=2, turn=[0, 0, "i == 0 ? 90 : -90"]),
-     skin([["ex * (xg + 0.09)", f"yw_ + {r} * wh_ * sin(an)", f"{r} * wh_ * cos(an)"] for r in (0.09, 0.2, 0.32, 0.38, 0.4)], [[f"{b} * wh_", f"{b} * wh_ * 0.5"] for b in (0.02, 0.046, 0.068, 0.045, 0.006)], [0, 0, 0], "gold", NEAR, let={**WHEEL, "ex": "i < 12 ? -1 : 1", "an": "i * 30"}, count=24, steps=1, around=6),
+     skin([["ex * (xg + 0.09)", f"yw_ + {r} * wh_ * sin(an)", f"{r} * wh_ * cos(an)"] for r in (0.09, 0.2, 0.32, 0.38, 0.4)], [[f"{b} * wh_", f"{b} * wh_ * 0.5"] for b in (0.02, 0.046, 0.068, 0.045, 0.006)], [0, 0, 0], "gold", NEAR, let={**WHEEL, "ex": "i < 12 ? -1 : 1", "an": "i * 30"}, count=24, steps=1, around=4),
      # timbers seen from below
      box("w - 0.7", 0.16, 0.16, [0, 0, f"{sg} * (d / 2 - 0.08)"], "wood", MID, count=2, grain="x"), box(0.14, 0.18, "d - 0.1", ["(w - 1.1) * (i / nt - 0.5)", 0.02, 0], "wood", NEAR, count="nt + 1", grain="z"), box(0.14, "ytop - (layers - 1) * stepy - 0.55", 0.14, ["(w - 1.1) * (i / nt - 0.5)", 0.2, 0], "wood", NEAR, count="nt + 1", grain="y"), box("w - 0.8", 0.18, 0.12, [0, "ytop - (layers - 1) * stepy - 0.42", 0], "wood", NEAR, grain="x")],
-    dict(ww="w + 0.9", bo="d / 2 + eave", fs="clamp(h / 5.2, 0.75, 2)", fl="clamp((d / 2 + eave) / 3.3, 0.65, 1.5)", ridge_="0.34 * (0.6 + 0.4 * fl)", ytop="h - (flames ? ridge_ + 1.41 * fs : 0.3)", stepx="clamp(w * 0.11, 0.7, 2.6)", stepy="clamp(h * 0.055, 0.2, 0.6)", st_="0.2 * (0.5 + 0.5 * fl)", b1_="slopes == 3 ? 0.58 : 0.66", b2_="slopes == 3 ? 0.8 : 1",
+    dict(ww="w + 0.9", bo="d / 2 + eave", fs="clamp(h / 5.2, 0.75, 2)", fl="clamp((d / 2 + eave) / 3.3, 0.65, 1.5)", ridge_="0.34 * (0.6 + 0.4 * fl)", ytop="h - (flames ? ridge_ + 1.41 * fs : 0.3)", stepx="clamp(w * 0.11, 0.7, 2.6)", stepy="clamp(h * 0.066, 0.25, 0.6)", st_="0.2 * (0.5 + 0.5 * fl)", b1_="slopes == 3 ? 0.58 : 0.66", b2_="slopes == 3 ? 0.8 : 1",
          s0="(ytop - (layers - 1) * stepy - 0.3 - st_ * (slopes - 1)) / (bo * (b1_ + 0.82 * (b2_ - b1_) + 0.68 * (1 - b2_)))", d1_="b1_ * bo * s0", d2_="(b2_ - b1_) * bo * s0 * 0.82", nc_="max(1, min(23, round((ww - 2 * (layers - 1) * stepx - 0.2) / 1.5)))", nw_="max(1, round((stepx + 0.02) / 0.75))", rr="0.06", lh_="0.2", nt="max(1, min(12, round((w - 1.1) / 2.6)))"),
     over=0.75, below=0.05, loose=True, facts=[fact("slope", "Inclinação na cumeeira", "Slope at the ridge", "atan2(s0, 1)", "deg"), fact("leaves", "Lâminas de telhado", "Roof leaves", "(2 * layers - 1) * slopes * 2")])
 ALL_OF = [asian, tiers_, gambrel, hh, polygon, monitor, horn, thai]

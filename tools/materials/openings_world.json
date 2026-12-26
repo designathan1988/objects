@@ -17,8 +17,8 @@ null,
 0,
 "tile",
 [
-"Azulejo miúdo azul-noite",
-"Fine midnight tile"
+"Azulejo miúdo azul e ocre",
+"Fine blue and ochre tile"
 ],
 {
 "tile_m": 0.8,
@@ -709,7 +709,7 @@ null,
 null,
 null,
 {
-"tile_m": 1.2,
+"tile_m": 1.7,
 "normal": 0.5
 }
 ],
@@ -724,6 +724,23 @@ null,
 null,
 {
 "coat": 0.3
+}
+],
+[
+"tile_arabesque_rust",
+"wall_tile",
+"#ffffff",
+"arabesque_rust",
+0.24,
+0,
+"tile",
+[
+"Azulejo miúdo ocre",
+"Fine ochre tile"
+],
+{
+"tile_m": 0.8,
+"normal": 0.5
 }
 ]
 ]

@@ -191,13 +191,20 @@ def florentine():
     """The inlaid work of the marble tower, drawn in white, green and rose: panels, bands, and its windows and cornice as they are seen from farther away."""
     if ONLY and "florentine" not in ONLY:
         return
-    # a tall narrow panel: green, white, green, and a rose field with a small lozenge at its middle
-    m = Marble(3.4, GREEN)
-    m.frame(0.09, 0.0, WHITE, WHITE), m.frame(0.24, 0.05, GREEN, ROSE)
-    m.star(0.5, 1.7, 0.17, 2, WHITE, 0.72), m.star(0.5, 1.7, 0.10, 2, GREEN, 0.72)
-    for y in (0.52, 2.88):
-        m.star(0.5, y, 0.10, 4, WHITE, 0.4)
-    m.layers("inlay_tall", 1, 0.55)
+    def narrow(m, x, y, w, H):
+        """A tall narrow panel: green, white, green, and a rose field with a small lozenge at its middle."""
+        q = lambda at, c: m.r(x + at * w, y + at * w, x + w - at * w, y + H - at * w, c)
+        q(0, GREEN), q(0.09, WHITE), q(0.22, GREEN), q(0.275, ROSE)
+        for r, c in ((0.17, WHITE), (0.10, GREEN)):
+            m.star(x + w / 2, y + H / 2, r * w, 2, c, 0.72)
+        for v in (0.55 * w, H - 0.55 * w):
+            m.star(x + w / 2, y + v, 0.10 * w, 4, WHITE, 0.4)
+    m = Marble(7.0, WHITE, 256)
+    narrow(m, 0, 0, 1, 3.42), narrow(m, 0, 3.58, 1, 3.42)
+    m.layers("inlay_pair", 1, 0.55)
+    m = Marble(1.46, WHITE, 1024)
+    [narrow(m, x, k * 0.49, 0.10, 0.48) for x in (0.004, 0.896) for k in range(3)]
+    m.layers("inlay_sides", 15, 0.12)
     m = Marble(1.5, GREEN)  # a panel with a lozenge
     m.frame(0.05, 0.0, WHITE, WHITE), m.frame(0.14, 0.03, GREEN, ROSE)
     for r, c in ((0.31, WHITE), (0.265, GREEN), (0.225, WHITE), (0.19, GREEN)):

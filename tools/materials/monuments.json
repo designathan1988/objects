@@ -26,6 +26,6 @@
  ["marble_ivory", "stone", "#d2c7b3", "marble", 0.42, 0, "stone", ["Mármore marfim antigo", "Old ivory marble"], {"vary": 0.2}],
  ["marble_verde", "stone", "#3f5447", "marble_dark", 0.4, 0, "stone", ["Mármore verde de Prato", "Green marble"], {"vary": 0.15}],
  ["marble_slabs", "stone", "#cfc6b6", "monument_slabs", 0.45, 0, "stone", ["Mármore branco em placas", "White marble slabs"], {"tile_m": 4.0, "vary": 0.16}],
-  ["recess_shade", "stone", "#5d5446", null, 0.95, 0],
+  ["recess_shade", "stone", "#575247", null, 0.95, 0],
  ["marble_rose", "stone", "#b98478", "marble", 0.42, 0, "stone", ["Mármore rosa", "Rose marble"], {"vary": 0.3}]
 ]}
