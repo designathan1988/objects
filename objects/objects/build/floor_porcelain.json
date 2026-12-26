@@ -17,7 +17,7 @@
   {"id": "mirror", "name": {"pt": "Peças viradas", "en": "Turned pieces"}, "type": "choice", "default": "plain", "options": [{"id": "plain", "name": {"pt": "Todas iguais", "en": "All alike"}}, {"id": "mixed", "name": {"pt": "Tons alternados", "en": "Mixed tones"}}], "when": "lay == 0"},
   {"id": "stone", "name": {"pt": "Porcelanato", "en": "Porcelain"}, "type": "material", "kinds": ["stone", "wood"], "default": "marble_white"},
   {"id": "second", "name": {"pt": "Segundo tom", "en": "Second tone"}, "type": "material", "kinds": ["stone", "wood"], "default": "marble_warm", "when": "(mirror == 1) && (lay == 0)"},
-  {"id": "grout", "name": {"pt": "Rejunte", "en": "Grout"}, "type": "material", "kinds": ["grout"], "default": "grout_white"}
+  {"id": "grout", "name": {"pt": "Rejunte", "en": "Grout"}, "type": "material", "kinds": ["grout"], "default": "grout_grey"}
  ],
  "let": [
   {"id": "t", "is": "0.012"},

@@ -15,7 +15,7 @@
   {"id": "size", "name": {"pt": "Largura da placa", "en": "Tile width"}, "type": "length", "unit": "m", "min": 0.3, "max": 1.25, "step": 0.005, "default": 0.625},
   {"id": "shape", "name": {"pt": "Placa", "en": "Tile"}, "type": "choice", "default": "square", "options": [{"id": "square", "name": {"pt": "Quadrada", "en": "Square"}}, {"id": "long", "name": {"pt": "Dupla", "en": "Double"}}]},
   {"id": "every", "name": {"pt": "Uma luminária a cada (0 = sem)", "en": "One light panel in (0 = none)"}, "type": "count", "unit": "count", "min": 0, "max": 6, "step": 1, "default": 3},
-  {"id": "front", "name": {"pt": "Placa", "en": "Tile"}, "type": "material", "kinds": ["wall", "wood", "metal", "paint"], "default": "ceiling_mineral"},
+  {"id": "front", "name": {"pt": "Placa", "en": "Tile"}, "type": "material", "kinds": ["wall", "wood", "metal", "paint"], "default": "wall_white"},
   {"id": "metal", "name": {"pt": "Perfis", "en": "Grid"}, "type": "material", "kinds": ["metal", "paint"], "default": "alu_white"}
  ],
  "let": [

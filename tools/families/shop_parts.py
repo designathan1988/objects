@@ -68,7 +68,7 @@ def stock(cells, per, x, y, z, cw, ch, deep, face="1", full="1", seed="0", mid="
 def price_rail(cells, x, y, z, cw, face="1", m="accent", tags="2"):
     """The strip on a shelf's front edge, with `tags` paper tags to a cell (2 or 0). z: the shelf's edge."""
     f = f"({face})"
-    return [box(cw, 0.034, 0.004, [x, y, v(z, f"{f} * 0.0025")], m, MID, let=dict(c="i"), count=cells, hide="left right"),
+    return [box(cw, 0.034, 0.004, [x, y, v(z, f"{f} * 0.0025")], m, MID, let=dict(c="i"), count=cells),
             box(0.055, 0.026, 0.001, [v(x, f"({cw}) * (i % 2 == 0 ? -0.24 : 0.22)"), v(y, 0.004), v(z, f"{f} * 0.0055")], ["paper_white", "paper_white", "label_gold"], NEAR, let=dict(c="floor(i / 2)"), count=f"({cells}) * ({tags})", pick="floor(rand(i + 11) * 2.99)", turn=[0, f"{f} > 0 ? 0 : 180", 0], hide=FLAT)]
 
 
