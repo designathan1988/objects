@@ -259,6 +259,9 @@ bedside = recipe("bedside_table", "Bedside table", M + "bedside table of 40 to 6
 
 # ------------------------------------------------------------------ wardrobe
 leaves, swing = doors("nd", 0, "y0 + 0.002", "d / 2 - 0.02", "w - 0.004", "h - y0 - 0.02", id="door", pull="pull", only="slide_ == 0", open_="(nd > 2 ? 84 : 95)")
+at_hand = lambda parts, y: [{**p, "at": [p["at"][0], p["at"][1].replace(TOP_HAND, y), p["at"][2]]} if p["material"] == "metal" and isinstance(p["at"][1], str) else p for p in flat_list(parts)]
+TOP_HAND = v("y0 + 0.002", "(h - y0 - 0.02) - 0.14")  # where `doors` puts a handle: right for a wall cabinet, out of reach on a door of two metres
+leaves = at_hand(leaves, "1.06")
 boxes_, pull_out = drawers("nc", "1", 0, "0.072", "d / 2 - 0.02", "w - 0.004", "y0 - 0.074", "bd - 0.05", id="drawer", only="low")
 wardrobe = recipe("wardrobe", "Wardrobe", M + "wardrobe 55 to 65 cm deep and 2.00 to 2.70 m high, hinged door of 35 to 50 cm, sliding door of 80 cm to 1.20 m, hanging rail at 1.60-1.75 m with 10 cm clear behind the hanger", ["w", "h", "d"], [W(1.6, 0.7, 4), D(0.6, 0.5, 0.7), H(2.0, 1.8, 2.8), choice("slide_", "Portas", "Doors", "hinged", ("hinged", "De abrir", "Hinged"), ("sliding", "De correr", "Sliding")), switch("low", "Gavetões embaixo", "Drawers below", True), switch("glassy", "Espelho", "Mirror", True), {**PULL, "when": "slide_ == 0 || low"}, CABINET("walnut_warm"), FRONT("walnut_warm"), METAL("brass", "Metais", "Metalwork")],
     plain_today([carcass("w", "h", "bd", (0, 0, "(bd - d) / 2"), shelves="0", columns="nc", plinth="0.07", open_front=True, lv=ALL), box("w", 0.018, "bd - 0.02", [0, "y0 - 0.018", "(bd - d) / 2"], "body", NEAR, when="low", hide="left right"), leaves, boxes_,

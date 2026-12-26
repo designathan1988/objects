@@ -48,7 +48,7 @@
   {"shape": "cyl", "size": [0.0055, 0.002, 0.0055], "at": [0, "ht - 0.066", "d / 2 - 0.0025"], "turn": [90, 0, 0], "material": "shadow_gap", "levels": [0, 0]},
   {"shape": "tube", "path": [[0, 0, -0.06], [0.03, -0.035, -0.05], [0.03, -0.035, 0.05], [0, 0, 0.06]], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.006)", "0.03 + hb * 0.7", 0], "radius": 0.007, "count": 2, "turn": [0, "i == 0 ? 180 : 0", 0], "bend": 0.015, "material": "metal", "levels": [0, 1]},
   {"shape": "box", "size": [0.004, 0.03, 0.03], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.0045)", "0.015 + hb * 0.7", "(i < 2 ? -1 : 1) * 0.06"], "count": 4, "round": 0.001, "material": "metal", "levels": [0, 0]},
-  {"shape": "box", "size": ["(w - 0.12) / nf - 0.03", 0.055, "d - 0.12"], "at": ["-(w - 0.12) / 2 + (w - 0.12) / nf * (i % nf + 0.5)", "0.047 + 0.056 * floor(i / nf)", 0], "count": "nf * max(1, floor((hb - 0.09) / 0.056))", "pick": "floor(rand(i + 8) * 7.99)", "round": 0.012, "material": ["cloth_navy", "cloth_cream", "cloth_terracotta", "cloth_petrol", "cloth_graphite", "cloth_blush", "cloth_sand", "cloth_olive"], "levels": [0, 0]}
+  {"shape": "box", "size": ["(w - 0.12) / nf - 0.03", 0.055, "d - 0.12"], "at": ["-(w - 0.12) / 2 + (w - 0.12) / nf * (i % nf + 0.5)", "0.047 + 0.056 * floor(i / nf)", 0], "count": "nf * max(1, floor((hb - 0.09) / 0.056))", "pick": "floor(rand(i + 8) * 7.99)", "round": 0.012, "material": ["cotton_navy", "cotton_white", "cloth_terracotta", "cotton_petrol", "cloth_graphite", "cotton_rose", "cotton_sand", "cloth_olive", "cotton_grey", "cotton_white"], "levels": [0, 0]}
  ],
  "moving": [
   {"id": "lid", "name": {"pt": "Tampa", "en": "Lid"}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, "ht", "-d / 2 + 0.006"], "open": -82, "seconds": 1.2}
