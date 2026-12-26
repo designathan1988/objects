@@ -42,7 +42,7 @@
  ],
  "parts": [
   {"shape": "box", "size": ["w - 0.004", "h - 0.004", 0.018], "at": [0, 0.002, "zb + 0.009"], "grain": "y", "material": "wood", "levels": [0, 2]},
-  {"shape": "box", "size": [0.028, "h", 0.0275], "at": ["-w / 2 + 0.014 + (w - 0.028) * i / (slats - 1)", 0, "zb + 0.0325"], "count": "slats", "when": "look == 0 || (look == 2 && i > slats * 0.72)", "round": 0.002, "hide": ["back"], "grain": "y", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": [0.028, "h", 0.0275], "at": ["-w / 2 + 0.014 + (w - 0.028) * i / (slats - 1)", 0, "zb + 0.0325"], "count": "slats", "when": "look == 0 || (look == 2 && i > slats * 0.72)", "round": 0.002, "hide": ["back", "bottom"], "grain": "y", "material": "wood", "levels": [0, 1]},
   {"shape": "box", "size": ["(look == 1 ? w : w * 0.72) / sheets - 0.004", "h", 0.012], "at": ["-w / 2 + (look == 1 ? w : w * 0.72) / sheets * (i + 0.5)", 0, "zb + 0.0245"], "count": "look == 0 ? 0 : sheets", "round": 0.002, "hide": ["back"], "grain": "y", "material": "wood", "levels": [0, 2]},
   {"shape": "box", "size": ["tw", "((tw) * 0.5625 + 0.014)", 0.022], "at": ["tx", "ty", "(zf + 0.032) + (0.029)"], "round": 0.004, "material": "plastic_black", "levels": [0, 2]},
   {"shape": "box", "size": ["(tw) * 0.62", "((tw) * 0.5625 + 0.014) * 0.5", 0.018], "at": ["tx", "(ty) + (((tw) * 0.5625 + 0.014) * 0.08)", "(zf + 0.032) + (0.009)"], "round": 0.005, "material": "plastic_black", "levels": [0, 1]},

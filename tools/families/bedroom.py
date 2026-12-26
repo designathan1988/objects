@@ -84,7 +84,7 @@ def pillows(w, y, z0, rows=2):
     kw = dict(let=dict(np=f"max(1, round(({w}) / 0.8))"), count=f"max(1, round(({w}) / 0.8))")
     wide, x = f"min(0.68, {each} - 0.03)", f"-({w}) / 2 + {each} * (i + 0.5)"
     if rows == 1:
-        return [box(wide, 0.14, 0.38, [x, y, v(z0, 0.25)], "linen_m", FAR, **kw), pillow(wide, 0.46, 0.17, [x, v(y, 0.062), v(z0, 0.26)], "linen_m", "2 + 2 * rand(i + 40)", "4 * rand(i + 41) - 2", **kw)]
+        return [box(wide, 0.14, 0.38, [x, y, v(z0, 0.25)], "linen_m", FAR, **kw), pillow(wide, 0.46, 0.17, [x, v(y, 0.045), v(z0, 0.275)], "linen_m", "2 + 2 * rand(i + 40)", "4 * rand(i + 41) - 2", **kw)]
     return [box(wide, 0.34, 0.36, [x, y, v(z0, 0.24)], "linen_m", FAR, **kw), propped(wide, 0.46, 0.17, x, y, v(z0, 0.27), "linen_m", "59 + 2 * rand(i + 42)", "3 * rand(i + 43) - 1.5", **kw), propped(wide, 0.46, 0.18, x, y, v(z0, 0.475), "linen_m", "51 + 4 * rand(i + 40)", "7 * rand(i + 41) - 3.5", **kw)]
 
 
@@ -164,7 +164,7 @@ canopy = recipe("canopy_bed", "Canopy bed", M + "queen mattress 1.58 x 1.98 m, p
     [box("ps", "h", "ps", [f"{sx} * (w - ps) / 2", 0, f"{sz} * (l - ps) / 2"], "frame", ALL, count=4, round=0.006, grain="y"), box("w - 2 * ps", 0.05, 0.036, [0, "h - 0.06", f"{sg} * (l - ps) / 2"], "frame", ALL, count=2, round=0.004, hide="left right", grain="x"), box(0.036, 0.05, "l - 2 * ps", [f"{sg} * (w - ps) / 2", "h - 0.06", 0], "frame", ALL, count=2, round=0.004, hide="front back", grain="z"),
      box("w - 2 * ps", 0.2, 0.03, [0, "under - 0.15", "l / 2 - ps / 2"], "frame", ALL, round=0.004, hide="left right", grain="x"), box(0.03, 0.2, "l - 2 * ps", [f"{sg} * (w - ps) / 2", "under - 0.15", 0], "frame", ALL, count=2, round=0.004, hide="front back", grain="z"),
      box("w - 2 * ps", "min(1.25, h - 0.5) - under + 0.15", 0.024, [0, "under - 0.15", "-l / 2 + ps / 2"], "frame", ALL, round=0.003, hide="left right", grain="x"), box("w - 2 * ps", 0.05, 0.045, [0, "min(1.25, h - 0.5)", "-l / 2 + ps / 2"], "frame", MID, round=0.005, hide="left right", grain="x"),
-     mattress("mw", "l - 2 * ps - 0.03", "sleep_h - under", "under", 0), duvet("mw + 0.02", "sleep_h", "under + 0.055", "z0 + 0.5", "l / 2 - ps + 0.006", ripple=0.4), pillows("mw", "sleep_h", "z0"), on("dressed", dressing("mw + 0.022", "sleep_h", "z0", "l / 2 - ps", 2)),
+     mattress("mw", "l - 2 * ps - 0.03", "sleep_h - under", "under", 0), duvet("mw + 0.02", "sleep_h", "under + 0.055", "z0 + 0.5", "l / 2 - ps + 0.006", ripple=0.4), pillows("mw", "sleep_h", "z0"), on("dressed", dressing("mw + 0.022", "sleep_h", "z0", "l / 2 - ps", 1)),
      curtain(0.36, "h - 0.075", [f"{sx} * (w / 2 - ps - 0.19)", 0.015, "i < 2 ? -l / 2 + ps / 2 + 0.045 : l / 2 - 0.004"], "sides == 0 ? 4 : sides == 1 ? 2 : 0"),
      sheet(0.004, [["-(w - ps) / 2 + 0.02", 0, "z1"], ["(w - ps) / 2 - 0.02", 0, "z1"], ["(w - ps) / 2 - 0.02", 0, "z2"], ["-(w - ps) / 2 + 0.02", 0, "z2"]], [0, "h - 0.004", 0], "drape", ALL, sag=0.09, let=dict(z1="-(l - ps) / 2 + (l - ps) * i / 2", z2="-(l - ps) / 2 + (l - ps) * (i + 1) / 2"), count="roof ? 2 : 0")],
     dict(ps="0.06", under="sleep_h - 0.22", z0="-l / 2 + ps * 0.7", mw="w - 2 * ps - 0.012"), clear=dict(left=0.6, right=0.6), over=0.04, anchors=[anchor("sleep", "lie", ["(i - 0.5) * mw / 2", "sleep_h + 0.03", "z0 + 1"], 0, count=2), anchor("side", "sit", [f"{sg} * (mw / 2 - 0.2)", "sleep_h + 0.05", "z0 + 1.1"], "i == 0 ? -90 : 90", count=2)], facts=[fact("places", "Lugares", "Sleeps", "2")])
