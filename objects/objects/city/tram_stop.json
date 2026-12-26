@@ -34,7 +34,7 @@
  "parts": [
   {"shape": "prism", "size": ["d - 0.3"], "points": [["-w / 2", 0], ["w / 2", 0], ["fl / 2", "hp"], ["-fl / 2", "hp"]], "at": [0, 0, -0.15], "joined": true, "material": "stone", "levels": [0, 2]},
   {"shape": "prism", "size": [0.3], "points": [["-w / 2", 0], ["w / 2", 0], ["fl / 2", "hp + 0.002"], ["-fl / 2", "hp + 0.002"]], "at": [0, 0, "d / 2 - 0.15"], "joined": true, "material": "concrete_fair", "levels": [0, 2]},
-  {"shape": "box", "size": ["fl", 0.006, 0.25], "at": [0, "hp", "d / 2 - 0.55"], "joined": true, "hide": ["bottom"], "material": "tactile_yellow", "levels": [0, 1]},
+  {"shape": "box", "size": ["fl", 0.006, 0.4], "at": [0, "hp", "d / 2 - 0.7"], "joined": true, "hide": ["bottom"], "material": "tactile_yellow", "levels": [0, 1]},
   {"shape": "box", "size": [0.25, 0.006, "d - 0.75"], "at": ["(i == 0 ? -1 : 1) * (fl / 2 - 0.13)", "hp", "-0.35"], "joined": true, "hide": ["bottom"], "count": 2, "material": "tactile_yellow", "levels": [0, 1]},
   {"shape": "box", "size": [0.05, 1.07, 0.05], "at": ["(-fl / 2 + ls_ / 2) + (((ls_ - 0.1) - 0.05) * (i / max(1, round((ls_ - 0.1) / 1.5)) - 0.5))", "(hp)", "-d / 2 + 0.1"], "count": "max(1, round((ls_ - 0.1) / 1.5)) + 1", "round": 0.004, "grain": "y", "when": "ls_ > 1", "material": "metal", "levels": [0, 2]},
   {"shape": "box", "size": ["ls_ - 0.1", 0.035, 0.06], "at": ["(-fl / 2 + ls_ / 2)", "(hp) + (1.0650000000000002)", "-d / 2 + 0.1"], "round": 0.006, "when": "ls_ > 1", "material": "metal", "levels": [0, 2]},

@@ -33,7 +33,8 @@
   {"shape": "box", "size": ["w", "h", 0.009], "at": [0, 0, -0.0015], "hide": ["back"], "joined": true, "material": "grout", "levels": [0, 2]},
   {"shape": "box", "let": [{"id": "r_", "is": "floor(i / (nx + 1))"}, {"id": "o_", "is": "lay == 0 ? 0 : lay == 1 ? (r_ % 2) / 2 : (r_ % 3) / 3"}, {"id": "x0", "is": "max(0, px * (i % (nx + 1) - o_))"}, {"id": "x1", "is": "min(w, px * (i % (nx + 1) + 1 - o_))"}], "size": ["max(0.004, x1 - x0 - joint)", "py - joint", 0.0055], "at": ["-w / 2 + (x0 + x1) / 2", "py * r_ + joint / 2", 0.00325], "count": "(nx + 1) * ny", "when": "x1 - x0 > joint + 0.006 && r_ != rb", "round": "nx * ny > 260 ? 0 : 0.0018", "hide": ["back"], "material": "stone", "levels": [0, 0]},
   {"shape": "box", "size": ["w / nk - joint", "py - joint", 0.007], "at": ["-w / 2 + w / nk * (i + 0.5)", "py * rb + joint / 2", 0.0025], "count": "band_ > 0 ? nk : 0", "round": 0.002, "hide": ["back"], "material": "second", "levels": [0, 1]},
-  {"shape": "box", "size": ["w", "h", 0.0115], "at": [0, 0, -0.0003], "hide": ["back"], "material": "stone", "levels": [1, 2]}
+  {"shape": "box", "size": ["w", "h", 0.0115], "at": [0, 0, -0.0003], "hide": ["back"], "material": "stone", "levels": [1, 2]},
+  {"shape": "box", "size": [0.008, "h", 0.0121], "at": [0, 0, 0], "when": "w > 8", "hide": ["back"], "material": "grout_grey", "levels": [0, 1]}
  ],
  "facts": [
   {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * h", "unit": "m2"},

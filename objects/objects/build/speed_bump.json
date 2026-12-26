@@ -3,11 +3,11 @@
  "name": {"pt": "Quebra-molas", "en": "Speed bump"},
  "group": "build.lot_access",
  "place": "ground",
- "source": "Brazilian Traffic Signing Manual (CONTRAN), Volume VI: type B speed hump of 1.50 m by 6 to 8 cm and type A of 3.70 m by 8 to 10 cm; market sizes: rubber module of 50 x 35 cm by 5 cm, rounded end pieces, three bolts per module",
+ "source": "Brazilian Traffic Signing Manual (CONTRAN), Volume VI: type B speed hump of 1.50 m by 6 to 8 cm and type A of 3.70 m by 8 to 10 cm; market sizes: rubber module of 50 x 35 cm by 5 to 6 cm, rounded end pieces, three bolts per module",
  "box": ["w", "h", "dd"],
  "params": [
   {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 1, "max": 9, "step": 0.001, "default": 3, "handle": {"axis": "x", "still": "middle"}},
-  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.03, "max": 0.1, "step": 0.001, "default": 0.05, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.03, "max": 0.1, "step": 0.001, "default": 0.06, "handle": {"axis": "y", "still": "floor"}},
   {"id": "d", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.3, "max": 0.6, "step": 0.001, "default": 0.35, "handle": {"axis": "z", "still": "middle"}, "when": "kind == 0"},
   {"id": "long", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1.2, "max": 3.7, "step": 0.001, "default": 1.5, "handle": {"axis": "z", "still": "middle"}, "when": "kind == 1"},
   {"id": "kind", "name": {"pt": "Modelo", "en": "Model"}, "type": "choice", "default": "rubber", "options": [{"id": "rubber", "name": {"pt": "Módulos de borracha", "en": "Rubber modules"}}, {"id": "asphalt", "name": {"pt": "Asfalto pintado", "en": "Painted asphalt"}}]},

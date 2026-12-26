@@ -9,7 +9,7 @@
  "over": 0.05,
  "loose": true,
  "params": [
-  {"id": "w", "name": {"pt": "Largura do lance", "en": "Flight width"}, "type": "length", "unit": "m", "min": 0.7, "max": 2.5, "step": 0.001, "default": 1.1, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "w", "name": {"pt": "Largura do lance", "en": "Flight width"}, "type": "length", "unit": "m", "min": 0.7, "max": 2.5, "step": 0.001, "default": 1.2, "handle": {"axis": "x", "still": "middle"}},
   {"id": "h", "name": {"pt": "Altura a vencer", "en": "Rise"}, "type": "length", "unit": "m", "min": 1.2, "max": 4.5, "step": 0.001, "default": 2.88, "handle": {"axis": "y", "still": "floor"}},
   {"id": "l", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 2.2, "max": 7, "step": 0.001, "default": 3.4, "handle": {"axis": "z", "still": "left"}},
   {"id": "gap", "name": {"pt": "Vão entre os lances", "en": "Gap between flights"}, "type": "length", "unit": "m", "min": 0.02, "max": 1.2, "step": 0.01, "default": 0.12},

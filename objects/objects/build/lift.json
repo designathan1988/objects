@@ -35,8 +35,8 @@
   {"shape": "box", "size": ["i % 3 < 2 ? 0.06 : dwo + 0.12", "i % 3 < 2 ? 2.14 : 0.06", 0.16], "at": ["i % 3 == 2 ? 0 : (i % 3 == 0 ? -1 : 1) * (dwo / 2 + 0.03)", "floor(i / 3) * h + (i % 3 == 2 ? 2.09 : 0)", "sd / 2 - 0.065"], "count": "stops * 3", "round": 0.003, "material": "metal", "levels": [0, 2]},
   {"shape": "box", "size": ["dwo + 0.1", 0.012, 0.215], "at": [0, "i * h", "sd / 2 - 0.1075"], "count": "stops", "material": "steel_tread", "levels": [0, 1]},
   {"shape": "box", "size": ["dwo / 2 - 0.002", 2.08, 0.035], "at": ["(i % 2 == 0 ? -1 : 1) * dwo / 4", "(floor(i / 2)) * h + 0.012", "sd / 2 - 0.172"], "count": "stops * 2", "round": 0.002, "grain": "y", "moves": "doors", "material": "door", "levels": [0, 2]},
-  {"shape": "box", "size": [0.09, 0.22, 0.014], "at": ["dwo / 2 + 0.17", "i * h + 1.0", "sd / 2 + 0.007"], "count": "stops", "round": 0.002, "material": "steel_brushed", "levels": [0, 0]},
-  {"shape": "cyl", "size": [0.017, 0.006, 0.017], "at": ["dwo / 2 + 0.17", "floor(i / 2) * h + (i % 2 == 0 ? 1.075 : 1.14)", "sd / 2 + 0.014"], "count": "stops * 2", "turn": [90, 0, 0], "material": "led_red", "levels": [0, 0]},
+  {"shape": "box", "size": [0.09, 0.22, 0.014], "at": ["dwo / 2 + 0.17", "i * h + 0.92", "sd / 2 + 0.007"], "count": "stops", "round": 0.002, "material": "steel_brushed", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.017, 0.006, 0.017], "at": ["dwo / 2 + 0.17", "floor(i / 2) * h + (i % 2 == 0 ? 1.0 : 1.065)", "sd / 2 + 0.014"], "count": "stops * 2", "turn": [90, 0, 0], "material": "led_red", "levels": [0, 0]},
   {"shape": "box", "size": [0.2, 0.09, 0.012], "at": [0, "i * h + 2.24", "sd / 2 + 0.006"], "count": "stops", "round": 0.002, "material": "lacquer_black", "levels": [0, 0]},
   {"shape": "prism", "size": [0.002], "points": [[-0.022, -0.012], [0.022, -0.012], [0, 0.024]], "at": [0, "i * h + 2.28", "sd / 2 + 0.0125"], "count": "stops", "material": "led_red", "levels": [0, 0]},
   {"shape": "box", "size": ["w + 0.04", 0.05, "d + 0.04"], "at": [0, -0.05, "zc"], "moves": "car", "material": "lacquer_graphite", "levels": [0, 2]},
@@ -48,7 +48,7 @@
   {"shape": "box", "size": ["w * 0.86", 0.9, 0.004], "at": [0, 1.05, "zc - d / 2 + 0.004"], "moves": "car", "material": "mirror", "levels": [0, 1]},
   {"shape": "tube", "path": [["-w / 2 + 0.1", 0.9, 0], ["w / 2 - 0.1", 0.9, 0]], "at": [0, 0, "zc - d / 2 + 0.06"], "radius": 0.016, "moves": "car", "material": "metal", "levels": [0, 1]},
   {"shape": "box", "size": [0.012, 0.55, 0.16], "at": ["w / 2 - 0.008", 0.9, "zc + d / 4"], "moves": "car", "round": 0.002, "material": "steel_brushed", "levels": [0, 0]},
-  {"shape": "cyl", "size": [0.014, 0.008, 0.014], "at": ["w / 2 - 0.02", "0.98 + 0.05 * i", "zc + d / 4"], "count": "stops", "turn": [0, 0, 90], "moves": "car", "material": "lamp_strip", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.014, 0.008, 0.014], "at": ["w / 2 - 0.02", "0.94 + 0.05 * i", "zc + d / 4"], "count": "stops", "turn": [0, 0, 90], "moves": "car", "material": "lamp_strip", "levels": [0, 0]},
   {"shape": "box", "size": ["dwo / 2 - 0.002", 2.08, 0.035], "at": ["(i % 2 == 0 ? -1 : 1) * dwo / 4", "0 + 0.012", "sd / 2 - 0.235"], "count": "2", "round": 0.002, "grain": "y", "moves": "car_doors", "material": "door", "levels": [0, 2]}
  ],
  "moving": [
@@ -63,7 +63,7 @@
   {"id": "bottom", "kind": "walk", "at": [0, 0, "sd / 2 + 0.6"], "face": 180},
   {"id": "top", "kind": "walk", "at": [0, "(stops - 1) * h", "sd / 2 + 0.6"], "face": 0},
   {"id": "inside", "kind": "stand", "at": [0, 0.004, "zc"], "face": 0},
-  {"id": "button", "kind": "hand", "at": ["dwo / 2 + 0.17", 1.1, "sd / 2 + 0.05"], "face": 180}
+  {"id": "button", "kind": "hand", "at": ["dwo / 2 + 0.17", 1.03, "sd / 2 + 0.05"], "face": 180}
  ],
  "facts": [
   {"id": "people", "name": {"pt": "Pessoas", "en": "People"}, "is": "floor(w * d * 4.2)", "unit": "count"},

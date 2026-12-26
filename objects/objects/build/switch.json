@@ -13,7 +13,7 @@
   {"id": "mods", "name": {"pt": "Módulos por coluna", "en": "Modules in a column"}, "type": "count", "unit": "count", "min": 1, "max": 3, "step": 1, "default": 2},
   {"id": "last", "name": {"pt": "Último módulo", "en": "Last module"}, "type": "choice", "default": "socket", "options": [{"id": "key", "name": {"pt": "Tecla", "en": "Key"}}, {"id": "socket", "name": {"pt": "Tomada", "en": "Socket"}}, {"id": "dimmer", "name": {"pt": "Regulador de luz", "en": "Dimmer"}}]},
   {"id": "pilot", "name": {"pt": "Tecla com luz-guia", "en": "Keys with a pilot light"}, "type": "switch", "default": true, "when": "mods > 1 || last == 0 || plate == 2"},
-  {"id": "height", "name": {"pt": "Altura do eixo", "en": "Height of the middle"}, "type": "choice", "default": "std", "options": [{"id": "access", "name": {"pt": "Acessível, 90 cm", "en": "Accessible, 90 cm"}}, {"id": "std", "name": {"pt": "Comum, 1,10 m", "en": "Usual, 1.10 m"}}]},
+  {"id": "height", "name": {"pt": "Altura do eixo", "en": "Height of the middle"}, "type": "choice", "default": "access", "options": [{"id": "access", "name": {"pt": "Acessível, 90 cm", "en": "Accessible, 90 cm"}}, {"id": "std", "name": {"pt": "Comum, 1,10 m", "en": "Usual, 1.10 m"}}]},
   {"id": "cover", "name": {"pt": "Placa", "en": "Plate"}, "type": "material", "kinds": ["plastic", "paint", "metal"], "default": "plastic_white"},
   {"id": "front", "name": {"pt": "Teclas", "en": "Keys"}, "type": "material", "kinds": ["plastic", "paint", "metal"], "default": "plastic_white"}
  ],

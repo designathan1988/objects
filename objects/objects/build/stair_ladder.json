@@ -27,7 +27,7 @@
  ],
  "parts": [
   {"shape": "tube", "let": [{"id": "sd", "is": "i == 0 ? -1 : 1"}], "path": [["sd * w / 2", 0, "zl"], ["sd * w / 2", "h + 0.02", "zl"], ["sd * (w / 2 + 0.08)", "h + 0.25", "zl"], ["sd * (w / 2 + 0.08)", "h + 1.08", "zl"], ["sd * (w / 2 + 0.08)", "h + 1.08", "-dz / 2 + 0.03"], ["sd * (w / 2 + 0.08)", "h + 0.02", "-dz / 2 + 0.03"]], "at": [0, 0, 0], "radius": 0.022, "count": 2, "bend": 0.09, "material": "metal", "levels": [0, 2]},
-  {"shape": "cyl", "size": [0.012, "w", 0.012], "at": [0, "h - pitch * i - w / 2", "zl"], "count": "floor((h - 0.1) / pitch) + 1", "turn": [0, 0, 90], "hide": ["top", "bottom"], "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.014, "w", 0.014], "at": [0, "h - pitch * i - w / 2", "zl"], "count": "floor((h - 0.1) / pitch) + 1", "turn": [0, 0, 90], "hide": ["top", "bottom"], "material": "metal", "levels": [0, 2]},
   {"shape": "box", "size": [0.05, 0.006, "off"], "at": ["(i % 2 == 0 ? -1 : 1) * w / 2", "0.4 + (h - 0.8) * floor(i / 2) / (nk - 1)", "zl - off / 2"], "count": "nk * 2", "material": "metal", "levels": [0, 1]},
   {"shape": "box", "size": [0.1, 0.1, 0.006], "at": ["(i % 2 == 0 ? -1 : 1) * w / 2", "0.36 + (h - 0.8) * floor(i / 2) / (nk - 1)", "-dz / 2 + 0.004"], "count": "nk * 2", "material": "metal", "levels": [0, 0]},
   {"shape": "tube", "path": [["-w / 2", 0, 0], ["-w / 2 - 0.09", 0, 0.16], ["-w * 0.42 - 0.04", 0, 0.52], [0, 0, 0.7], ["w * 0.42 + 0.04", 0, 0.52], ["w / 2 + 0.09", 0, 0.16], ["w / 2", 0, 0]], "at": [0, "2.1 + (h + 1.0 - 2.1) * i / max(1, nh - 1)", "zl"], "radius": 0.025, "count": "cage_on ? nh : 0", "bend": 0.12, "section": "flat", "thick": 0.005, "material": "metal", "levels": [0, 1]},

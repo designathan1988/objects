@@ -20,6 +20,8 @@
   {"id": "grout", "name": {"pt": "Rejunte", "en": "Grout"}, "type": "material", "kinds": ["grout"], "default": "grout_grey"}
  ],
  "let": [
+  {"id": "ja", "is": "ceil(w / 8)"},
+  {"id": "jb", "is": "ceil(d * w / ja / 32)"},
   {"id": "t", "is": "0.012"},
   {"id": "k0", "is": "max(1, sqrt(w * d / (tw * td) / (inset ? 230 : 430)))"},
   {"id": "nx", "is": "max(1, round(w / (tw * k0)))"},
@@ -31,7 +33,9 @@
   {"shape": "box", "size": ["w", "t", "d"], "at": [0, 0, 0], "joined": true, "material": "stone", "levels": [0, 2]},
   {"shape": "box", "size": ["w", 0.0006, "joint"], "at": [0, "t", "-d / 2 + pz * (i + 1)"], "count": "nz - 1", "hide": ["left", "right", "front", "back", "bottom"], "material": "grout", "levels": [0, 1]},
   {"shape": "box", "let": [{"id": "r_", "is": "floor(i / nx)"}, {"id": "xj", "is": "-w / 2 + px * (i % nx) + px * (lay == 0 ? 0 : lay == 1 ? (r_ % 2) / 2 : (r_ % 3) / 3)"}], "size": ["joint", 0.0006, "pz - joint"], "at": ["xj", "t", "-d / 2 + pz * (r_ + 0.5)"], "count": "min(500, nx * nz)", "when": "xj > -w / 2 + 0.01 && xj < w / 2 - 0.01", "hide": ["left", "right", "front", "back", "bottom"], "material": "grout", "levels": [0, 1]},
-  {"shape": "box", "size": ["min(px, pz) * 0.24", 0.0012, "min(px, pz) * 0.24"], "at": ["-w / 2 + px * (i % (nx - 1) + 1)", "t", "-d / 2 + pz * (floor(i / (nx - 1)) + 1)"], "count": "inset && lay == 0 && nx > 1 ? min(420, (nx - 1) * (nz - 1)) : 0", "turn": [0, 45, 0], "hide": ["bottom", "left", "right", "front", "back"], "material": "second", "levels": [0, 1]}
+  {"shape": "box", "size": ["min(px, pz) * 0.24", 0.0012, "min(px, pz) * 0.24"], "at": ["-w / 2 + px * (i % (nx - 1) + 1)", "t", "-d / 2 + pz * (floor(i / (nx - 1)) + 1)"], "count": "inset && lay == 0 && nx > 1 ? min(420, (nx - 1) * (nz - 1)) : 0", "turn": [0, 45, 0], "hide": ["bottom", "left", "right", "front", "back"], "material": "second", "levels": [0, 1]},
+  {"shape": "box", "size": [0.01, 0.0004, "d"], "at": ["-w / 2 + w * (i + 1) / ja", "t", 0], "count": "w * d > 32 ? ja - 1 : 0", "hide": ["bottom", "left", "right", "front", "back"], "material": "grout_grey", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.0005, 0.01], "at": [0, "t", "-d / 2 + d * (i + 1) / jb"], "count": "w * d > 32 ? jb - 1 : 0", "hide": ["bottom", "left", "right", "front", "back"], "material": "grout_grey", "levels": [0, 1]}
  ],
  "facts": [
   {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * d", "unit": "m2"},
