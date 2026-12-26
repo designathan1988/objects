@@ -7,8 +7,6 @@ R_ = lambda d, lo, hi, pt="Diâmetro", en="Diameter": length("w", pt, en, d, lo,
 # ------------------------------------------------------------------ straw: one thick coat, drawn as one surface through rings of points, on any plan
 FORMS = ("cottage", "Quatro águas de cantos moles", "Soft-cornered hip"), ("gable", "Duas águas", "Gabled"), ("round_", "Redonda", "Round"), ("oca", "Oca, até o chão", "Oca, down to the ground"), ("gassho", "Gassho, bem íngreme", "Gassho, very steep")
 GABLED = "(form == 1 || form == 4)"
-SIXTHS = [q / 6 for q in range(-6, 7)]
-WAVE = lambda s: f"bw{round(abs(s) * 6)}" if s is not None and abs(s) < 0.99 else None  # how much of a wave over a window there is at the share `s` of half the front
 S_, C_ = lambda a: round(math.sin(math.radians(a)), 4), lambda a: round(math.cos(math.radians(a)), 4)
 SLOPE_Y = lambda u: f"(ye + (hs - ye) * (({u}) - 0.05 * sin(180 * ({u}))))"  # a slope a little hollow, as straw settles
 
@@ -21,60 +19,85 @@ def ring(j, u, lift="0", dome=False):
     return k | {f"o{j}": f"l{j} * sin(sl)", f"A{j}": f"aa - (aa - rl) * u{j} + o{j}", f"B{j}": f"bb * (1 - u{j}) + o{j}", f"R{j}": f"form == 2 ? B{j} : min(B{j}, ro * (1 - 0.72 * u{j}) + o{j})", f"Y{j}": SLOPE_Y(f"u{j}") + f" + l{j} * cos(sl)", f"W{j}": f"amp * pow(max(0, 1 - u{j}), 1.7)"}
 
 
-# plans: each point says where it lies between the straight part and the corner's arc: (x of A - R, x of R, z of B - R, z of R, its share of the front)
+# plans: each point says where it lies between the straight part and the corner's arc: (x of A - R, x of R, z of B - R, z of R)
 _turn = lambda f: [f(a) for a in (30, 60)]
-SOFT = ([(s, 0, 1, 1, s) for s in SIXTHS] + _turn(lambda a: (1, S_(a), 1, C_(a), None)) + [(1, 1, s, 0, None) for s in (1, 0.5, 0, -0.5, -1)] + _turn(lambda a: (1, C_(a), -1, -S_(a), None)) + [(-s, 0, -1, -1, None) for s in SIXTHS] +
-        _turn(lambda a: (-1, -S_(a), -1, -C_(a), None)) + [(-1, -1, s, 0, None) for s in (-1, -0.5, 0, 0.5, 1)] + _turn(lambda a: (-1, -C_(a), 1, S_(a), None)))
-LEAN_ = SOFT[:15] + [(1, 1, 0, 0, None)] + SOFT[20:37] + [(-1, -1, 0, 0, None)] + SOFT[42:]  # the same with one point in the middle of each short side: near the ridge these sides are no more than points
-SHORT_ = [q for q in LEAN_ if q[4] is None and abs(q[0]) == 1 or abs(q[0]) in (0, 0.5)]  # for a short ridge
-CIRCLE = [(0, S_(15 * j), 0, C_(15 * j), None) for j in range(24)]
+REST = ([(1, 0, 1, 1)] + _turn(lambda a: (1, S_(a), 1, C_(a))) + [(1, 1, s, 0) for s in (1, 0, -1)] + _turn(lambda a: (1, C_(a), -1, -S_(a))) + [(-s, 0, -1, -1) for s in (-1, -0.5, 0, 0.5, 1)] +
+        _turn(lambda a: (-1, -S_(a), -1, -C_(a))) + [(-1, -1, s, 0) for s in (-1, 0, 1)] + _turn(lambda a: (-1, -C_(a), 1, S_(a))) + [(-1, 0, 1, 1)])  # all but the front: from its right end round to its left one
+CIRCLE = [(0, S_(15 * j), 0, C_(15 * j)) for j in range(24)]
 
 
 def spot(p, j):
     """Where point `p` of a plan lies on ring `j`."""
-    cx, px, cz, pz, s = p
+    cx, px, cz, pz = p
     put = lambda c, q, half: " + ".join([f"({c:.4f}) * ({half}{j} - R{j})"] * (c != 0) + [f"({q}) * R{j}"] * (q != 0)) or "0"  # noqa: E731
-    return [put(cx, px, "A"), f"Y{j}" + (f" + W{j} * {WAVE(s)}" if WAVE(s) else ""), put(cz, pz, "B")]
+    return [put(cx, px, "A"), f"Y{j}", put(cz, pz, "B")]
 
 
-def coat(plan, rows, m, thick, lv, more=None, shift=None, **k):
-    """A closed coat through `rows`, each (share of the way up, how far above the straw, and how much higher besides). `shift`: how far every other point of the lowest row lies further up: a scalloped edge."""
+def coat(plan, rows, m, thick, lv, more=None, closed=True, **k):
+    """A coat through `rows`, each (share of the way up, how far above the straw), on a plan that closes on itself or on a part of one."""
     let = dict(more or {})
-    for j, (u, lift, *more_) in enumerate(rows):
+    for j, (u, lift) in enumerate(rows):
         let |= ring(j, u, lift)
-        if more_:
-            let[f"Y{j}"] += f" + {more_[0]}"
-    if shift:
-        let |= ring(90, f"({rows[0][0]}) + {shift}", rows[0][1])
-    path = [spot(p, 90 if shift and j == 0 and q % 2 else j) for j in range(len(rows)) for q, p in enumerate(plan + plan[:1])]
-    return shell(len(plan) + 1, path, thick, [0, 0, 0], m, lv, let=let, **k)
+    points = plan + plan[:1] if closed else plan
+    return shell(len(points), [spot(p, j) for j in range(len(rows)) for p in points], thick, [0, 0, 0], m, lv, let=let, **k)
 
 
-# a gabled coat: from the eaves in front over the ridge to the eaves behind; its verges are rolled down
-VERGE = [("-A0", 1), ("-(A0 - 0.14)", 0.25), ("-(A0 - 0.45)", 0)]
-ACROSS = [(x, r, None) for x, r in VERGE] + [(f"{s:.4f} * (A0 - 0.45)", 0, s) for s in SIXTHS[1:-1]] + [("A0 - 0.45", 0, None), ("A0 - 0.14", 0.25, None), ("A0", 1, None)]
-TWENTY = [(f"{q / 10} * A0", 0, None) for q in range(-10, 11)]
+# a wave over a window: how far from its middle, in shares of its half width, and how high there: a broad round brow, level over the window
+BROW = [(-1, 0), (-0.86, 0.09), (-0.72, 0.36), (-0.58, 0.7), (-0.42, 0.92), (-0.22, 0.99), (0, 1), (0.22, 0.99), (0.42, 0.92), (0.58, 0.7), (0.72, 0.36), (0.86, 0.09), (1, 0)]
+BAY = {"mid": "(2 * (i % nb) + 1) / nb - 1", "half": "1 / nb"}  # one bay of the front to a window, told in shares of half its straight part
 
 
-def saddle(shares, m, thick, lv, lift="0", across=ACROSS, scallop=None, over="0", half=False, **k):
-    """`shares`: how far up from the eaves each row lies in front; the same behind, the ridge between them. `scallop`: how far every other point of the first and last row is let down.
-    `half`: only the front, for courses that are counted: six in front, six turned behind."""
-    let = {"A0": f"aa + {over}"}
-    if half:
-        let["c"], k["turn"] = "i % 6", [0, "i < 6 ? 0 : 180", 0]
+def bays(rows, m, thick, lv, more=None, over="1", **k):
+    """The front of a hipped roof, one surface to a bay, each with its wave. `over`: how many times (courses of palm)."""
+    let = {**BAY, **(more or {})}
+    for c, (x, _) in enumerate(BROW):
+        let[f"s{c}"] = f"mid + {x} * wave_ / ff"
+    for j, (u, lift) in enumerate(rows):
+        let |= ring(j, u, lift)
+    ends = [("mid - half", 0)] + [(f"s{c}", h) for c, (_, h) in enumerate(BROW)] + [("mid + half", 0)]
+    path = [[f"({x}) * (A{j} - R{j})", f"Y{j}" + (f" + W{j} * {h}" if h else ""), f"B{j}"] for j in range(len(rows)) for x, h in ends]
+    return shell(len(ends), path, thick, [0, 0, 0], m, lv, let=let, count=f"form == 0 ? nb * ({over}) : 0", **k)
+
+
+# a gabled coat: from the eaves in front over a round ridge to the eaves behind, one surface to a bay; and a strip at each end that rolls down over the verge
+SIDES_ = lambda shares: [(1, j) for j in range(len(shares))] + [(0, 0)] + [(-1, j) for j in reversed(range(len(shares)))]
+VERGE = [("A0 - 0.45", 0), ("A0 - 0.14", 0.25), ("A0", 1)]
+
+
+def slopes(shares):
+    let = {"A0": "aa"}
     for j, u in enumerate(shares):
         let |= {f"u{j}": u, f"Z{j}": f"bb * (1 - u{j})", f"Y{j}": SLOPE_Y(f"u{j}"), f"W{j}": f"amp * pow(max(0, 1 - u{j}), 1.7)"}
-    path = []
-    for side, j in [(1, j) for j in range(len(shares))] + ([] if half else [(0, 0)] + [(-1, j) for j in reversed(range(len(shares)))]):
-        for q, (x, roll, s) in enumerate(across):
-            down = f" - {roll} * roll_" if roll else ""
-            low = f"({scallop})" if scallop and j == 0 and side and q % 2 else "0"
-            path.append([x, f"hs - 0.05 + ({lift}) * 0.95{down}"] + [0] if side == 0 else [x, f"Y{j} + ({lift}) * cos(sl) - {low} * sin(sl)" + (f" + W{j} * {WAVE(s)}" if side == 1 and WAVE(s) else "") + down, f"{side} * (Z{j} + ({lift}) * sin(sl) + {low} * cos(sl))"])
-    return shell(len(across), path, thick, [0, 0, 0], m, lv, let=let, **k)
+    return let
+
+
+def saddle(shares, m, thick, lv, **k):
+    let = {**BAY, **slopes(shares)}
+    for c, (x, _) in enumerate(BROW):
+        let[f"x{c}"] = f"mid * ff + {x} * wave_"
+    across = [("(mid - half) * ff", 0)] + [(f"x{c}", h) for c, (_, h) in enumerate(BROW)] + [("(mid + half) * ff", 0)]
+    path = [[x, "hs - 0.09" if side == 0 else f"Y{j}" + (f" + W{j} * {h}" if side == 1 and h else ""), f"{side} * Z{j}" if side else 0] for side, j in SIDES_(shares) for x, h in across]
+    return shell(len(across), path, thick, [0, 0, 0], m, lv, let=let, count=f"{GABLED} ? nb : 0", **k)
+
+
+def verges(shares, m, thick, lv, **k):
+    path = [[x, ("hs - 0.09" if side == 0 else f"Y{j}") + (f" - {roll} * roll_" if roll else ""), f"{side} * Z{j}" if side else 0] for side, j in SIDES_(shares) for x, roll in VERGE]
+    return shell(3, path, thick, [0, 0, 0], m, lv, let=slopes(shares), turn=[0, "i * 180", 0], count=f"{GABLED} ? 2 : 0", **k)
+
+
+# the cut face at the eaves, from its rounded lower corner to its upper edge: (share up the slope, height in thicknesses, how far it stands out)
+FACE = [("0.045", -1, 0), ("0", -0.86, 0.004), ("0", -0.45, 0.02), ("0", 0, 0.003)]
+FACE_ROWS = [("0.045", "-th"), ("-0.002", "-th * 0.86"), ("-0.007", "-th * 0.45"), ("-0.001", "0.002")]
+
+
+def gable_eaves(points, let, count_, **k):
+    """The same face at the eaves of a gabled roof; `points`: across, (x, how much of the wave, how far rolled down)."""
+    face_ = lambda u, h, o: [[x, f"{SLOPE_Y(u)} + {h} * th * cos(sl)" + (f" + amp * front * {w}" if w else "") + (f" - {r} * roll_" if r else ""), f"bb * (1 - {u}) + {h} * th * sin(sl) + {o}"] for x, w, r in points]  # noqa: E731
+    return shell(len(points), [p for row in FACE for p in face_(*row)], 0.012, [0, 0, 0], "straw_ends", MID, let=let, count=count_, **k)
 
 
 STEPS_UP = [0.0, 0.14, 0.34, 0.56, 0.78, 0.93]
-BARE = dict(steps=3, hide=["back", "left", "right", "top", "bottom"])
+BARE = dict(steps=2, hide=["back", "left", "right", "top", "bottom"])
 
 
 def verge(side):
@@ -82,32 +105,72 @@ def verge(side):
     order = [(1, u) for u in STEPS_UP] + [(0, 1)] + [(-1, u) for u in reversed(STEPS_UP)]
     order = order if side > 0 else order[::-1]
     x = f"{side} * (aa + 0.004)"
-    out = lambda q, u: [x, SLOPE_Y(f"{u}") + " - roll_" if q else "hs - 0.05 - roll_", f"{q} * bb * {1 - u:.4f}" if q else 0]  # noqa: E731
-    low = lambda q, u: [x, f"min(hs - 0.05 - th / cos(sl), {SLOPE_Y(f'{u}')} - th * cos(sl)) - roll_ * 0.4", f"{q} * max(0, bb * {1 - u:.4f} - th * sin(sl))" if q else 0]  # noqa: E731
+    out = lambda q, u: [x, SLOPE_Y(f"{u}") + " - roll_" if q else "hs - 0.09 - roll_", f"{q} * bb * {1 - u:.4f}" if q else 0]  # noqa: E731
+    low = lambda q, u: [x, f"min(hs - 0.09 - th / cos(sl), {SLOPE_Y(f'{u}')} - th * cos(sl)) - roll_ * 0.4", f"{q} * max(0, bb * {1 - u:.4f} - th * sin(sl))" if q else 0]  # noqa: E731
     return shell(len(order), [low(*p) for p in order] + [out(*p) for p in order], 0.012, [0, 0, 0], "straw_ends", MID, when=GABLED, **BARE)
 
 
-def cut_eaves(side):
-    """The cut face at the eaves of a gabled roof, in front (1) or behind (-1)."""
-    face_ = lambda y, z: [[x if side > 0 else f"-({x})", y + (f" - {r} * roll_" if r else "") + (f" + amp * {WAVE(s)}" if side > 0 and WAVE(s) else ""), z] for x, r, s in ACROSS]  # noqa: E731
-    return shell(len(ACROSS), face_("ye - th * cos(sl)", f"{side} * (bb - th * sin(sl) + 0.003)") + face_("ye", f"{side} * (bb + 0.003)"), 0.012, [0, 0, 0], "straw_ends", MID, let={"A0": "aa"}, when=GABLED, **BARE)
+# the ridge: a second coat, in lobes. One surface to a lobe, over the top from its edge in front to its edge behind; at a hipped end a fan of lobes that rises to a small peak
+LOBE = [(t / 4, round(math.sqrt(max(0, 1 - (t / 4) ** 2)), 3)) for t in range(-4, 5)]
+RIDGE_ROWS = (("ue_", "rt_"), ("ue_ + 0.5 * (ut_ - ue_)", "rt_ * 1.04"), ("ut_", "rt_ * 0.96"))  # its edge, half way, where the round back begins
+PEAK = lambda s: f"pk_ * pow(abs({s}), 6)"
+TOPS = "hs + rt_ / cos(sl) - round_"
+LIES = "(form == 0 ? A{j} - R{j} : aa + (form == 4 ? 0.12 : 0.02))"
 
 
-rod = lambda points, **k: tube(None, points, [0, 0, 0], "wood", NEAR, points=circle("0.013 * gs", 5), **k)  # noqa: E731
-RUNGS = ("ue_ + 0.2 * (1 - ue_)", "ue_ + 0.62 * (1 - ue_)")
+def lobes(m, lv, points=LOBE, **k):
+    let = {"mid": "(2 * i + 1) / nl - 1"}
+    for j, (u, lift) in enumerate(RIDGE_ROWS):
+        let |= ring(j, u, lift)
+        let[f"L{j}"] = LIES.format(j=j)
+    let["L3"] = "form == 0 ? rl : aa + (form == 4 ? 0.12 : 0.02)"
+    down = lambda j, hang: f"lobe_ * {hang}" if j == 0 and hang else "0"  # noqa: E731
+    path = []
+    for side, j in SIDES_(RIDGE_ROWS):
+        for t, hang in points:
+            s_ = f"(mid + {t} / nl)"
+            path.append([f"{s_} * L3", f"{TOPS} + {PEAK(s_)}", 0] if side == 0 else [f"{s_} * L{j}", f"Y{j} - {down(j, hang)} * sin(sl)" + (f" + 0.6 * {PEAK(s_)}" if j == 2 else ""), f"{side} * (B{j} + {down(j, hang)} * cos(sl))"])
+    return shell(len(points), path, "rt_ + 0.02", [0, 0, 0], m, lv, let=let, **k)
 
 
-def ring_rods(plan, when, lift):
-    """Split hazel rods that hold the ridge: two level ones, and two that cross between them in diamonds."""
-    let = {**ring(0, RUNGS[0], lift), **ring(1, RUNGS[1], f"{lift} + 0.025")}
-    closed = plan + plan[:1]
-    return [rod([spot(p, which(q)) for q, p in enumerate(closed)], let=let, when=when) for which in (lambda q: 0, lambda q: 1, lambda q: q % 2, lambda q: 1 - q % 2)]
+def fan(m, lv, turns, **k):
+    """The hipped end: `turns` pairs of an angle from the front round to the back and how far the edge hangs there."""
+    let = {}
+    for j, (u, lift) in enumerate(RIDGE_ROWS):
+        let |= ring(j, u, lift)
+    path = []
+    for j in range(4):
+        for a, hang in turns:
+            down = f"lobe_ * {hang} * cos(sl)" if j == 0 and hang else "0"
+            path.append(["rl", f"{TOPS} + pk_", 0] if j == 3 else [f"A{j} - R{j} + {S_(a)} * (R{j} + {down})", f"Y{j} - {down} * tan(sl)" + (" + 0.6 * pk_" if j == 2 else ""), f"{C_(a)} * (B{j} + {down})"])
+    return shell(len(turns), path, "rt_ + 0.02", [0, 0, 0], m, lv, let=let, turn=[0, "i * 180", 0], count="form == 0 ? 2 : 0", hide=["back", "left", "right", "top"], **k)
 
 
-def saddle_rods(when, lift, across=TWENTY):
-    let = {"A0": "aa", "v0": RUNGS[0], "v1": RUNGS[1]}
-    at = lambda side, x, j: [x, SLOPE_Y(f"v{j}") + f" + ({lift} + {0.02 * j}) * cos(sl)", f"{side} * (bb * (1 - v{j}) + ({lift} + {0.02 * j}) * sin(sl))"]  # noqa: E731
-    return [rod([at(side, x, which(q)) for q, (x, _, _) in enumerate(across)], let=let, when=when) for side in (1, -1) for which in (lambda q: 0, lambda q: 1, lambda q: q % 2, lambda q: 1 - q % 2)]
+FAN = [(60 * q + 30 * (t + 1), h) for q in range(3) for t, h in LOBE[0 if q == 0 else 1:]]
+# split hazel, a little crooked, close on the straw; every crossing pinned
+hazel = lambda points, **k: tube(None, points, [0, 0, 0], "hazel", NEAR, points=circle("0.0095 * gs", 5), **k)  # noqa: E731
+U_A, U_B = "(ue_ + 0.24 * (ut_ - ue_))", "(ue_ + 0.86 * (ut_ - ue_))"
+STICK = {"mid": "(2 * (i % nl) + 1) / nl - 1", "sd": "i < nl ? 1 : -1", "ra": "rand(i * 5 + 1) - 0.5", "rb": "rand(i * 5 + 2) - 0.5", "rc": "rand(i * 5 + 3) - 0.5"}
+
+
+def on_ridge(s, u, lift="rt_ + 0.012"):
+    """A point on the ridge coat of the side `sd`, at the share `s` of its length and `u` up the slope."""
+    half = f"(form == 0 ? aa - (aa - rl) * ({u}) + ({lift}) * sin(sl) - min(bb * (1 - ({u})) + ({lift}) * sin(sl), ro * (1 - 0.72 * ({u})) + ({lift}) * sin(sl)) : aa)"
+    return [f"clamp({s}, -1, 1) * {half}", f"{SLOPE_Y(u)} + ({lift}) * cos(sl)", f"sd * (bb * (1 - ({u})) + ({lift}) * sin(sl))"]
+
+
+def sticks():
+    out = [hazel([on_ridge(f"mid - {1.12} / nl", f"{u} + 0.008 * {r}"), on_ridge("mid", f"{u} - 0.014 * {r}", "rt_ + 0.018"), on_ridge(f"mid + {1.12} / nl", f"{u} + 0.008 * {r}")], let=STICK, count="form < 2 ? 2 * nl : 0") for u, r in ((U_A, "ra"), (U_B, "rb"))]
+    out += [hazel([on_ridge(f"mid - {q} * (0.98 + 0.1 * rc) / nl", U_A, "rt_ + 0.022"), on_ridge("mid + 0.05 * ra / nl", f"({U_A} + {U_B}) / 2 + 0.012 * rb", "rt_ + 0.03"), on_ridge(f"mid + {q} * (0.98 + 0.1 * ra) / nl", U_B, "rt_ + 0.022")], let=STICK, count="form < 2 ? 2 * nl : 0") for q in (1, -1)]
+    pin = lambda s, u: tube(None, [on_ridge(s, u, "rt_ - 0.02"), on_ridge(s, u, "rt_ + 0.045 * gs")], [0, 0, 0], "hazel", NEAR, points=circle("0.012 * gs", 5), let=STICK, count="form < 2 ? 2 * nl : 0")  # noqa: E731
+    return out + [pin("mid", f"({U_A} + {U_B}) / 2"), pin("mid + 0.98 / nl", U_A), pin("mid + 0.98 / nl", U_B)]
+
+
+def fan_sticks():
+    let = {**ring(0, U_A, "rt_ + 0.014"), **ring(1, U_B, "rt_ + 0.014")}
+    at = lambda a, j: [f"A{j} - R{j} + {S_(a)} * R{j}", f"Y{j}", f"{C_(a)} * B{j}"]  # noqa: E731
+    turn = [0, "i * 180", 0]
+    return [hazel([at(a, j) for a in range(0, 181, 20)], let=let, turn=turn, count="form == 0 ? 2 : 0") for j in (0, 1)] + [hazel([at(a, (q + first) % 2) for q, a in enumerate((0, 45, 90, 135, 180))], let=let, turn=turn, count="form == 0 ? 2 : 0") for first in (0, 1)]
 
 
 # an oca: open in front of its door below, closed above it
@@ -128,36 +191,43 @@ def oca_coat(rows, m, thick, lv, open_, more=None, **k):
     return shell(len(points), [at(p, j, s) for j in range(len(rows)) for p, s in points], thick, [0, 0, 0], m, lv, let=let, **k)
 
 
-CLIMB = ("0", "0.16", "0.42", "0.72", "0.96")
+CLIMB = ("0", "0.14", "0.4", "0.7", "0.955")
 TOP = ("1", "0")
+CLIMB_ROWS = [(u, "0") for u in CLIMB]
+COARSE_UP = ("0", "0.35", "0.955")
 FAR_ = dict(steps=1, flat=True, hide=["back"])
-WHERE = dict(xv="((2 * i + 1) / max(1, nw_) - 1) * (form == 0 ? aa - ro : aa - 0.45)")
+WHERE = dict(xv="((2 * i + 1) / nb - 1) * ff")
+IN_BROW = {"mid": "(2 * (i % nb) + 1) / nb - 1", "front": "i < nb ? 1 : 0"}
+ACROSS_ = [("(mid - 1 / nb) * ff", 0, 0)] + [(f"mid * ff + {x} * wave_", h, 0) for x, h in BROW] + [("(mid + 1 / nb) * ff", 0, 0)]
+LOBES64 = [(0, S_(360 / 64 * q), 0, C_(360 / 64 * q)) for q in range(64)]
 thatch = recipe("roof_thatch", "Thick thatched roof", M + "water reed or straw 25 to 45 cm thick, slope of 45 to 60 degrees, a second coat 8 to 15 cm thick over the ridge, held by hazel rods and renewed every 10 to 15 years; Japanese gassho roofs of 60 degrees; ocas of 6 to 30 m, 5 to 10 m high", ["2 * aa", "h", "2 * bb"],
-    [W(7.6, 3, 30), only("form != 2", D(4.6, 3, 16)), H(3.8, 2, 13, "Altura", "Height"), choice("form", "Forma", "Form", "cottage", *FORMS), length("eave", "Beiral", "Eaves", 0.5, 0.2, 1.4, step=0.05, when="form != 3"), length("thick", "Espessura da palha", "Thickness of the straw", 0.35, 0.25, 0.6), count("waves", "Janelas sob ondas da palha", "Windows under waves of the straw", 2, 0, 3, when="form < 2"),
-     choice("coat", "Palha", "Thatch", "combed", ("combed", "Junco ou palha, penteada e aparada", "Reed or straw, combed and trimmed"), ("palm", "Palmeira, em fiadas", "Palm, in courses")), stuff("straw", "Cor da palha", "Colour of the straw", "straw_brown", "straw"), stuff("ridge", "Palha da cumeeira", "Ridge straw", "straw_brown", "straw"), WALL("wall_white", when="form == 1 || (form == 0 && waves > 0)"), only("form == 4", WOOD("beam_old", "Tábuas do oitão", "Boards of the gable", "planks")), WOOD("weathered")],
+    [W(7.6, 3, 30), only("form != 2", D(4.6, 3, 16)), H(3.8, 2, 13, "Altura", "Height"), choice("form", "Forma", "Form", "cottage", *FORMS), length("eave", "Beiral", "Eaves", 0.5, 0.2, 1.4, step=0.05, when="form != 3"), length("thick", "Espessura da palha", "Thickness of the straw", 0.35, 0.25, 0.6), switch("waves", "Janelas sob ondas da palha", "Windows under waves of the straw", True, when="form < 2"),
+     choice("coat", "Palha", "Thatch", "combed", ("combed", "Junco ou palha, penteada e aparada", "Reed or straw, combed and trimmed"), ("palm", "Palmeira, em fiadas", "Palm, in courses")), stuff("straw", "Cor da palha", "Colour of the straw", "straw_brown", "straw"), stuff("ridge", "Palha da cumeeira", "Ridge straw", "straw_brown", "straw"), WALL("wall_white", when="form == 1 || (form == 0 && waves)"), only("form == 4", WOOD("beam_old", "Tábuas do oitão", "Boards of the gable", "planks")), WOOD("weathered")],
     [# the coat, on its four plans
-     coat(SOFT, [(u, "0") for u in CLIMB], "straw", "th", MID, when="form == 0", steps=3, hide=["top"]), coat(CIRCLE, [(u, "0") for u in CLIMB], "straw", "th", MID, when="form == 2", steps=3, hide=["top"]), saddle(CLIMB, "straw", "th", MID, when=GABLED, steps=3),
+     *[bays(rows_, "straw", "th", lv_, steps=st, hide=["left", "right", "top", "bottom"]) for rows_, lv_, st in ((CLIMB_ROWS, NEAR, 2), ([(u, "0") for u in COARSE_UP], [1, 1], 1))], *[coat(REST, rows_, "straw", "th", lv_, closed=False, when="form == 0", steps=st, hide=["left", "right", "top", "bottom"]) for rows_, lv_, st in ((CLIMB_ROWS, NEAR, 2), ([(u, "0") for u in COARSE_UP], [1, 1], 1))],
+     coat(CIRCLE, CLIMB_ROWS, "straw", "th", MID, when="form == 2", steps=2, hide=["top", "bottom"]),
+     *[make_(shares, "straw", "th", lv_, steps=st, hide=["left", "right", "top", "bottom"]) for make_ in (saddle, verges) for shares, lv_, st in ((CLIMB, NEAR, 2), (COARSE_UP, [1, 1], 1))],
      oca_coat([("0", "0"), ("ud * 0.5", "0"), ("ud", "0")], "straw", "th", MID, True, when="form == 3", steps=3), oca_coat([("ud", "0"), ("ud + (1 - ud) * 0.3", "0"), ("ud + (1 - ud) * 0.6", "0"), ("ud + (1 - ud) * 0.85", "0"), ("ud + (1 - ud) * 0.97", "0")], "straw", "th", MID, False, when="form == 3", steps=3, hide=["top"]),
      # what is left of it from afar
-     coat([SOFT[q] for q in (0, 12, 13, 14, 15, 19, 20, 21, 22, 34, 35, 36, 37, 41, 42, 43)], [("0", "-th"), ("0", "0"), ("0.5", "0"), TOP], "straw", 0.02, FAR, when="form == 0", **FAR_), coat(CIRCLE[::2], [("0", "-th"), ("0", "0"), ("0.5", "0"), TOP], "straw", 0.02, FAR, when="form == 2", **FAR_),
-     saddle(("0", "0.96"), "straw", "th", FAR, when=GABLED, across=[ACROSS[0], ACROSS[-1]], steps=1, flat=True), oca_coat([("0", "0"), ("0.3", "0"), ("0.65", "0"), TOP], "straw", 0.02, FAR, False, when="form == 3", **FAR_),
+     coat([(-1, 0, 1, 1)] + REST[:1] + REST[1:-1], [("0", "-th"), ("0", "0"), ("0.5", "0"), TOP], "straw", 0.02, FAR, when="form == 0", **FAR_), coat(CIRCLE[::2], [("0", "-th"), ("0", "0"), ("0.5", "0"), TOP], "straw", 0.02, FAR, when="form == 2", **FAR_),
+     shell(2, [[f"{x} * aa", y, z] for y, z in ((SLOPE_Y("0"), "bb"), ("hs - 0.05", 0), (SLOPE_Y("0"), "-bb")) for x in (-1, 1)], "th", [0, 0, 0], "straw", FAR, when=GABLED, steps=1, flat=True), oca_coat([("0", "0"), ("0.3", "0"), ("0.65", "0"), TOP], "straw", 0.02, FAR, False, when="form == 3", **FAR_),
      # its cut edges: the ends of the straws, all of one length
-     coat(SOFT, [("0", "-th"), ("0", "0.002")], "straw_ends", 0.012, MID, when="form == 0", **BARE), coat(CIRCLE, [("0", "-th"), ("0", "0.002")], "straw_ends", 0.012, MID, when="form == 2", **BARE), cut_eaves(1), cut_eaves(-1), verge(1), verge(-1),
+     bays(FACE_ROWS, "straw_ends", 0.012, MID, **BARE), coat(REST, FACE_ROWS, "straw_ends", 0.012, MID, closed=False, when="form == 0", **BARE), coat(CIRCLE, FACE_ROWS, "straw_ends", 0.012, MID, when="form == 2", **BARE),
+     gable_eaves(ACROSS_, IN_BROW, f"{GABLED} ? 2 * nb : 0", turn=[0, "i < nb ? 0 : 180", 0], **BARE), *[gable_eaves(points, {"A0": "aa", "front": "0"}, f"{GABLED} ? 2 : 0", turn=[0, "i * 180", 0], **BARE) for points in ([(x, 0, r) for x, r in VERGE], [(f"-({x})", 0, r) for x, r in reversed(VERGE)])], verge(1), verge(-1),
      # palm: courses hung one over the other, their lower edges ragged
-     *[coat(plan, [("c / 7 - (c > 0 ? 0.015 : 0)", "0.11"), ("(c + 1) / 7 + 0.02", "0.02")], "straw", 0.05, MID, when=f"form == {f}", count="coat == 1 ? 6 : 0", more=dict(c="i"), steps=2, shift="0.022") for f, plan in ((0, SOFT), (2, CIRCLE))],
-     saddle(("c / 7 - (c > 0 ? 0.015 : 0)", "(c + 1) / 7 + 0.02"), "straw", 0.05, MID, "0.1", TWENTY, "0.07", half=True, count=f"coat == 1 && {GABLED} ? 12 : 0", steps=2),
+     bays([("c / 7 - (c > 0 ? 0.015 : 0)", "0.11"), ("(c + 1) / 7 + 0.02", "0.02")], "straw", 0.05, MID, {"c": "floor(i / nb)"}, "coat == 1 ? 6 : 0", steps=1), *[coat(plan, [("c / 7 - (c > 0 ? 0.015 : 0)", "0.11"), ("(c + 1) / 7 + 0.02", "0.02")], "straw", 0.05, MID, dict(c="i"), shut, when=f"form == {f}", count="coat == 1 ? 6 : 0", steps=2) for f, plan, shut in ((0, REST, False), (2, CIRCLE, True))],
+     shell(len(ACROSS_) + 2, [[x, f"{SLOPE_Y(u)} + {l} * cos(sl)" + (f" + amp * front * pow(max(0, 1 - ({u})), 1.7) * {h}" if h else ""), f"bb * (1 - ({u})) + {l} * sin(sl)"] for u, l in (("(c / 7 - (c > 0 ? 0.015 : 0))", 0.11), ("((c + 1) / 7 + 0.02)", 0.02)) for x, h, _ in [("mid * ff - ff / nb - (k_ == 0 ? 0.43 : 0)", 0, 0)] + ACROSS_ + [("mid * ff + ff / nb + (k_ == nb - 1 ? 0.43 : 0)", 0, 0)]], 0.05, [0, 0, 0], "straw", MID, let={"k_": "i % nb", "mid": "(2 * k_ + 1) / nb - 1", "front": "i % (2 * nb) < nb ? 1 : 0", "c": "floor(i / (2 * nb))"}, turn=[0, "front ? 0 : 180", 0], count=f"coat == 1 && {GABLED} ? 12 * nb : 0", steps=1),
      oca_coat([("c * ud / 2", "0.11"), ("(c + 1) * ud / 2 + 0.02", "0.02")], "straw", 0.05, MID, True, dict(c="i"), when="form == 3", count="coat == 1 ? 2 : 0", steps=2), oca_coat([("ud + (1 - ud) * c / 5 - 0.012", "0.11"), ("ud + (1 - ud) * (c + 1) / 5 + 0.02", "0.02")], "straw", 0.05, MID, False, dict(c="i"), when="form == 3", count="coat == 1 ? 4 : 0", steps=2),
      # the ridge: a second coat with a scalloped edge, held by rods in a pattern
-     *[part_ for plan_, when_ridge in ((LEAN_, "form == 0 && rl > 1.1"), (SHORT_, "form == 0 && rl <= 1.1")) for part_ in [coat(plan_, [("ue_", "rt_"), ("(1 + ue_) / 2", "rt_"), ("0.97", "rt_"), ("1", "0", "rt_ * 1.15")], "ridge", "rt_ + 0.02", MID, when=when_ridge, steps=4, hide=["back", "top"], shift="-0.05"), *ring_rods(plan_, when_ridge, "rt_ + 0.012")]],
-     saddle(("ue_", "(1 + ue_) / 2", "0.97"), "ridge", "rt_ + 0.02", MID, "rt_", TWENTY, "form == 1 ? 0.13 * gs : 0.03", over="(form == 4 ? 0.12 : 0.02)", when=GABLED, steps=3), *saddle_rods("form == 1", "rt_ + 0.012"),
-     coat(CIRCLE, [("0.8", "0.1"), ("0.9", "0.1"), ("0.97", "0.12"), ("1", "0", "0.2")], "ridge", 0.1, MID, when="form == 2", steps=4, hide=["back", "top"], shift="-0.03"), lathe([[0.3, -0.1], [0.2, 0.05], [0.13, 0.2], [0.19, 0.3], [0.17, 0.42], [0.05, 0.5], [0, 0.5]], [0, "hs - 0.02", 0], "ridge", ALL, when="form == 2"), lathe([[0.15, 0], [0.165, 0.02], [0.165, 0.05], [0.15, 0.07]], [0, "hs + 0.16", 0], "wood", NEAR, when="form == 2"),
+     lobes("ridge", NEAR, count="form == 0 || form == 1 || form == 4 ? nl : 0", steps=2), fan("ridge", NEAR, FAN, steps=2), lobes("ridge", [1, 1], [(-1, 0.5), (0, 0.7), (1, 0.5)], count="form == 0 || form == 1 || form == 4 ? nl : 0", steps=1), fan("ridge", [1, 1], [(a, 0.6) for a in range(0, 181, 30)], steps=1), *sticks(), *fan_sticks(),
+     shell(65, [[f"{S_(360 / 64 * q)} * R{j}" + (f" + {S_(360 / 64 * q) * hang:.4f} * 0.09 * cos(sl)" if hang else ""), f"Y{j}" + (f" - {hang:.4f} * 0.09 * sin(sl)" if hang else "") + (" + 0.14" if j == 3 else ""), f"{C_(360 / 64 * q)} * R{j}" + (f" + {C_(360 / 64 * q) * hang:.4f} * 0.09 * cos(sl)" if hang else "")] for j in range(4) for q in range(65) for hang in [LOBE[q % 8][1] if j == 0 else 0]], 0.1, [0, 0, 0], "ridge", MID, let={**ring(0, "0.8", "0.1"), **ring(1, "0.9", "0.1"), **ring(2, "0.97", "0.12"), **ring(3, "1", "0")}, when="form == 2", steps=1, hide=["back", "top"]), lathe([[0.3, -0.1], [0.2, 0.05], [0.13, 0.2], [0.19, 0.3], [0.17, 0.42], [0.05, 0.5], [0, 0.5]], [0, "hs - 0.02", 0], "ridge", ALL, when="form == 2"), lathe([[0.15, 0], [0.165, 0.02], [0.165, 0.05], [0.15, 0.07]], [0, "hs + 0.16", 0], "wood", NEAR, when="form == 2"),
      # Japan: poles along the ridge, bamboo bent over it; the oca's ridge under crossed poles
      *[tube(0.05, [["-aa - 0.2", y, z], ["aa + 0.2", y, z]], [0, 0, 0], "wood", MID, when="form == 4") for y, z in (("hs + 0.17", 0), ("hs + (rt_ + 0.02) / cos(sl) - 0.3 * tan(sl)", 0.3), ("hs + (rt_ + 0.02) / cos(sl) - 0.3 * tan(sl)", -0.3))],
      *[tube(0.028, [["x", "hs + 0.27", 0.02 * v], ["x", "hs + (rt_ + 0.05) / cos(sl) - 0.62 * tan(sl)", 0.62 * v]], [0, 0, 0], "wood", MID, let=dict(x="-aa + 0.25 + (2 * aa - 0.5) * i / (ng2 - 1)"), count="form == 4 ? ng2 : 0") for v in (1, -1)],
      tube(0.24, [["-rl - 0.25", "hs + 0.02", 0], ["-rl * 0.5", "hs + 0.04", 0], ["rl * 0.5", "hs + 0.04", 0], ["rl + 0.25", "hs + 0.02", 0]], [0, 0, 0], "ridge", ALL, when="form == 3 && rl > 0.1", bend=0.5), tube(0.035, [["x", "hs - 0.75", "-0.5 * v"], ["x", "hs + 0.42", "0.24 * v"]], [0, 0, 0], "wood", MID, let=dict(v="i % 2 == 0 ? 1 : -1", x="(-rl + 0.3) + (2 * rl - 0.6) * floor(i / 2) / (ng2 - 1) + v * 0.045"), count="form == 3 && rl > 0.5 ? 2 * ng2 : 0"),
      # the frame, seen from inside
      tube(0.045, [["x0", "ue(0.03)", "z0"], ["x0 + (x1 - x0) * ie(0.35)", "ue(0.35)", "z0 + (z1 - z0) * ie(0.35)"], ["x0 + (x1 - x0) * ie(0.7)", "ue(0.7)", "z0 + (z1 - z0) * ie(0.7)"], ["x1", "ue(0.97)", "z1"]], [0, 0, 0], "wood", NEAR, let=dict(sd="floor(i / nr) % 2", ph="(i % nr + 0.5) / nr", an="i * 360 / (2 * nr) + 360 / (4 * nr)", off="th * 0.95",
-          x0="form == 2 || form == 3 ? cos(an) * (bb - off) + (cos(an) < 0 ? -1 : 1) * (aa - bb) : (2 * ph - 1) * (w / 2 - 0.25)", z0="form == 2 || form == 3 ? sin(an) * (bb - off) : (sd ? -1 : 1) * (bb - off)", x1="form == 2 || form == 3 ? (cos(an) < 0 ? -1 : 1) * (aa - bb) + cos(an) * 0.05 : clamp(x0, -rl, rl)", z1="form == 2 || form == 3 ? sin(an) * 0.05 : (sd ? -1 : 1) * 0.05"), count="2 * nr", when="form == 3 ? abs(x0) > dw / 2 + 0.1 || z0 < 0 : form > 1 || sd || nw_ < 1 || pow(max(0, 0.5 - 0.5 * cos(180 * nw_ * (x0 / (aa - (form == 0 ? ro : 0.45)) + 1))), 1.6) < 0.12"),
+          x0="form == 2 || form == 3 ? cos(an) * (bb - off) + (cos(an) < 0 ? -1 : 1) * (aa - bb) : (2 * ph - 1) * (w / 2 - 0.25)", z0="form == 2 || form == 3 ? sin(an) * (bb - off) : (sd ? -1 : 1) * (bb - off)", x1="form == 2 || form == 3 ? (cos(an) < 0 ? -1 : 1) * (aa - bb) + cos(an) * 0.05 : clamp(x0, -rl, rl)", z1="form == 2 || form == 3 ? sin(an) * 0.05 : (sd ? -1 : 1) * 0.05"), count="2 * nr", when="form == 3 ? abs(x0) > dw / 2 + 0.1 || z0 < 0 : form > 1 || sd || nw_ < 1 || abs((x0 / ff + 1) * nb / 2 % 1 - 0.5) * 2 * ff / nb > wave_"),
      box("2 * aa - 0.3", 0.07, 0.07, [0, "ue(u_) - 0.02", "(i % 2 == 0 ? 1 : -1) * (bb - th * 1.12 - bb * u_)"], "wood", NEAR, let=dict(u_="(floor(i / 2) + 1) / 4.6"), count=f"{GABLED} ? 6 : 0", grain="x"), box("2 * rl", 0.16, 0.08, [0, "hs - th / cos(sl) - 0.2", 0], "wood", NEAR, when="form != 2 && form != 3 && rl > 0.3", grain="x"),
      # what stands under it: plates; the gable wall with its small windows; the doorway of an oca
      box("w", 0.14, 0.14, [0, 0, f"{sg} * (d / 2 - 0.07)"], "wood", MID, count="form == 3 || form == 2 ? 0 : 2", grain="x"), box(0.14, 0.14, "d - 0.28", [f"{sg} * (w / 2 - 0.07)", 0, 0], "wood", MID, count="form == 3 || form == 2 ? 0 : 2", grain="z"), lathe([["w / 2 - 0.16", 0], ["w / 2", 0], ["w / 2", 0.14], ["w / 2 - 0.16", 0.14], ["w / 2 - 0.16", 0]], [0, 0, 0], "wood", MID, when="form == 2"),
@@ -167,16 +237,16 @@ thatch = recipe("roof_thatch", "Thick thatched roof", M + "water reed or straw 2
      box(0.06, "gh", 0.025, ["(i < 5 ? -1 : 1) * (w / 2 - 0.045)", "gy", "gw * ((i % 5 + 1) / 6 - 0.5)"], "wood", NEAR, count=f"{GABLED} && gh > 0.3 ? 10 : 0"),
      box(0.05, 0.12, "max(0.2, 2 * (hs - th / cos(sl) - yy - 0.12 - 0.05 * (hs - ye)) / tan(sl) - 0.12)", ["(i % 2 == 0 ? -1 : 1) * (w / 2 + 0.02)", "yy", 0], "wood", MID, let=dict(yy="i < 2 ? 0 : i < 4 ? gy - 0.18 : gy + gh + 0.06"), count="form == 4 && gh > 0.3 ? 6 : 0", grain="z"),
      # under each wave a piece of wall with its casement
-     when_("form < 2 && amp > 0.1", [prism(0.12, [["-wv", 0], ["wv", 0], ["wv * 0.95", "vb"], ["wv * 0.5", "vb + (vh - vb) * 0.7"], ["wv * 0.22", "vh"], ["-wv * 0.22", "vh"], ["-wv * 0.5", "vb + (vh - vb) * 0.7"], ["-wv * 0.95", "vb"]], ["xv", 0, "d / 2 - 0.06"], "body", MID, let=WHERE, count="nw_"),
-         box("ww", "wh", 0.012, ["xv", "0.16", "d / 2 + 0.002"], "glass_smoke", MID, let=WHERE, count="nw_", hide="top bottom left right"),
-         prism(0.06, [["-ww / 2 - 0.03", "0.13"], ["ww / 2 + 0.03", "0.13"], ["ww / 2 + 0.03", "0.19 + wh"], ["-ww / 2 - 0.03", "0.19 + wh"]], ["xv", 0, "d / 2 + 0.02"], "wood", MID, let=WHERE, count="nw_", holes=[[[f"ww * {a} + {b}", f"0.16 + wh * {c} + 0.02"], [f"ww * {a_} - {b}", f"0.16 + wh * {c} + 0.02"], [f"ww * {a_} - {b}", f"0.16 + wh * {c + 0.5} - 0.015"], [f"ww * {a} + {b}", f"0.16 + wh * {c + 0.5} - 0.015"]] for a, a_, b in ((-0.5, -0.17, 0.02), (-0.17, 0.17, 0.014), (0.17, 0.5, 0.02)) for c in (0, 0.5)]),
-         box("ww + 0.2", 0.05, 0.16, ["xv", 0.09, "d / 2 + 0.05"], "wood", MID, let=WHERE, count="nw_")]),
+     when_("form < 2 && nw_ > 0", [prism(0.12, [["-wave_", 0], ["wave_", 0]] + [[f"{x} * wave_", f"vb + {h} * vh"] for x, h in reversed(BROW)], ["xv", 0, "d / 2 - 0.06"], "body", MID, let=WHERE, count="nw_"),
+         box("ww", "wh", 0.012, ["xv", "0.17", "d / 2 + 0.002"], "glass_smoke", MID, let=WHERE, count="nw_", hide="top bottom left right back"),
+         prism(0.07, [["-ww / 2 - 0.07", "0.1"], ["ww / 2 + 0.07", "0.1"], ["ww / 2 + 0.07", "0.24 + wh"], ["-ww / 2 - 0.07", "0.24 + wh"]], ["xv", 0, "d / 2 + 0.025"], "lacquer_white", MID, let=WHERE, count="nw_", holes=[[[f"ww * {a} + {l}", f"0.17 + wh * {c} + {b}"], [f"ww * {a_} - {r}", f"0.17 + wh * {c} + {b}"], [f"ww * {a_} - {r}", f"0.17 + wh * {c_} - {t}"], [f"ww * {a} + {l}", f"0.17 + wh * {c_} - {t}"]] for a, a_, l, r in ((-0.5, 0, 0.0, 0.028), (0, 0.5, 0.028, 0.0)) for c, c_, b, t in ((0, 0.34, 0, 0.01), (0.34, 0.67, 0.01, 0.01), (0.67, 1, 0.01, 0))]),
+         box("ww + 0.26", 0.05, 0.17, ["xv", 0.06, "d / 2 + 0.06"], "lacquer_white", MID, let=WHERE, count="nw_", hide="back")]),
      *[tube(0.06, [[f"{s} * (dw / 2 - 0.02)", 0, "bb + 0.02"], [f"{s} * (dw / 2 - 0.02)", "hs * sin(44 * ud)", "bb - tb * (1 - cos(44 * ud)) + 0.03"], [f"{s} * (dw / 2 - 0.02)", "yd + 0.1", "bb - tb * (1 - cos(88 * ud)) + 0.03"]], [0, 0, 0], "wood", MID, when="form == 3") for s in (1, -1)],
      tube(0.07, [["-dw / 2 - 0.2", "yd - 0.03", "bb - tb * (1 - cos(88 * ud)) + 0.05"], ["dw / 2 + 0.2", "yd - 0.03", "bb - tb * (1 - cos(88 * ud)) + 0.05"]], [0, 0, 0], "wood", MID, when="form == 3")],
     dict(e_="form == 3 ? 0 : eave", hd="form == 2 ? w / 2 : d / 2", bb="hd + e_", aa="form == 2 ? bb : w / 2 + e_", th="min(thick, hd * 0.2)", tb="bb - 0.03", hs="h - (form == 2 ? 0.48 : form == 4 ? 0.36 : form == 3 ? 0.44 : 0.12)", sl0="atan2(hs - 0.35, bb)", ye="form == 3 ? 0 : max(th * cos(sl0) + 0.03, th / cos(sl0) + 0.16 - e_ * tan(sl0))", sl="form == 3 ? 20 : atan2(hs - ye, bb)", rl="form == 1 || form == 4 ? aa : form == 2 ? 0 : form == 3 ? aa - bb : max(0.05, aa - bb * 0.8)",
-         ro="min(bb * 0.45, clamp((1.414 * e_ - 0.8 * th - 0.04) / 0.414, 0.4, 1.6))", roll_="form == 4 ? 0.03 : 0.09", gs="clamp(h / 4.5, 0.8, 2)", rt_="form == 4 ? 0.2 : 0.11 * min(gs, 1.5)", ue_="1 - min(0.42, (form == 4 ? 0.8 : 0.62) * gs / sqrt(bb * bb + (hs - ye) * (hs - ye)))", nw_="form < 2 ? min(waves, floor((w + 2 * e_) / 2.4)) : 0", amp="nw_ > 0 ? clamp(min(0.78, (hs - ye) * 0.25), 0, 0.42 * aa / max(1, nw_)) : 0", **{f"bw{q}": f"nw_ > 0 ? pow(max(0, 0.5 - 0.5 * cos(180 * nw_ * ({q / 6:.4f} + 1))), 1.6) : 0" for q in range(6)},
-         ud="atan2(min(0.95, 1.9 / hs), sqrt(1 - pow(min(0.95, 1.9 / hs), 2))) / 88", yd="hs * sin(88 * ud)", dw="1.1", ng2="max(2, min(12, round(2 * rl / 1.1)))", nr="max(5, min(16, round((aa + bb) / 0.75)))", gw="form == 4 ? min(2, d * 0.3) : min(1, d * 0.2)", gh="clamp((hs - th / cos(sl)) * 0.3, 0, 1.2)", gy="(hs - th / cos(sl)) * 0.24",
-         vb="max(0.05, ye + e_ * tan(sl) - th / cos(sl) + 0.1)", vh="vb + amp * 0.8", wh="max(0.12, vh - 0.42)", ww="min(1.1, aa / max(1, nw_) * 0.7)", wv="ww / 2 + 0.3"),
+         ro="min(bb * 0.45, clamp((1.414 * e_ - 0.8 * th - 0.04) / 0.414, 0.4, 1.6))", roll_="form == 4 ? 0.03 : 0.09", gs="clamp(h / 4.5, 0.8, 1.8)", rt_="form == 4 ? 0.2 : 0.11 * min(gs, 1.5)", long_="sqrt(bb * bb + (hs - ye) * (hs - ye))", ue_="1 - min(0.42, (form == 4 ? 0.85 : 0.72) * gs / long_)", ut_="1 - min(0.12, 0.24 * gs / long_)", round_="0.24 * gs * (1 - cos(sl)) / max(0.3, sin(sl)) * 0.62", lobe_="form == 4 ? 0.03 : 0.1 * gs", pk_="form == 0 ? 0.13 * gs : 0.06 * gs", nl="clamp(round(2 * (form == 0 ? rl : aa) / (0.68 * gs)), 1, 40)",
+         ff="form == 0 ? aa - min(bb, ro) : aa - 0.45", nw_="form < 2 && waves ? clamp(floor(2 * ff / 2.9), 1, 9) : 0", nb="max(1, nw_)", ww="min(1.15, 2 * ff / nb * 0.4)", wave_="min(ff / nb * 0.98, ww / 2 + 0.95)", amp="nw_ > 0 ? min(1.15, (hs - ye) * 0.36) : 0", wh="clamp(ye - th * cos(sl) + amp - 0.42, 0.15, 0.8)", vb="max(0.05, ye + (hs - ye) * (e_ / bb - 0.05 * sin(180 * e_ / bb)) - th / cos(sl) + 0.07)", vh="amp * pow(1 - e_ / bb, 1.7)",
+         ud="atan2(min(0.95, 1.9 / hs), sqrt(1 - pow(min(0.95, 1.9 / hs), 2))) / 88", yd="hs * sin(88 * ud)", dw="1.1", ng2="max(2, min(12, round(2 * rl / 1.1)))", nr="max(5, min(16, round((aa + bb) / 0.75)))", gw="form == 4 ? min(2, d * 0.3) : min(1, d * 0.2)", gh="clamp((hs - th / cos(sl)) * 0.3, 0, 1.2)", gy="(hs - th / cos(sl)) * 0.24"),
     over=1.2, below=0.05, loose=True, facts=[fact("slope", "Inclinação", "Slope", "sl", "deg"), fact("straw_t", "Espessura da palha", "Thickness of the straw", "th", "m")])
 IN = lambda u: f"(form == 3 ? 1 - cos(88 * ({u})) : ({u}))"  # noqa: E731
 UNDER = lambda u: f"(form == 3 ? hs * sin(88 * ({u})) - th * 1.05 * sin(88 * ({u})) : ye + (hs - ye) * (({u}) - 0.05 * sin(180 * ({u}))) - th * 1.05 * cos(sl) - 0.08)"  # noqa: E731

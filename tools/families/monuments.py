@@ -41,13 +41,14 @@ def terrace(levels, bend):
 def stairs(k, yaw, n_, cx, e, foot, when, cz_):
     """A flight on one or two faces: dark risers under paler treads that stand out over them, the two side walls. `e`: how far from the middle the top step stands, `foot`: the lowest."""
     f = dict(k="i % ns", s="floor(i / ns)", yaw=yaw, tr_=f"({foot} - 0.4 - ({e})) / ns", zf=f"{foot} - 0.4 - k * tr_", low="0.014 * (rand(k * 7 + s * 5 + 2) - 0.5)", out_="0.03 * (rand(k * 5 + s * 3 + 1) - 0.5)")
-    out = [box("ws", "hs - 0.05", "tr_ + 0.05", on_face(cx, "k * hs", "zf - 0.045 - tr_ / 2 + out_", "yaw", cz_), "risers", MID, let=f, count=f"ns * ({n_})", turn=[0, "yaw", 0], hide="left right top bottom back", grain="x", when=when),
+    out = [box("ws", "hs - 0.05", "tr_ + 0.05", on_face(cx, "k * hs", "zf - 0.045 - tr_ / 2 + out_", "yaw", cz_), "risers", NEAR, let=f, count=f"ns * ({n_})", turn=[0, "yaw", 0], hide="left right top bottom back", grain="x", when=when),
            box("ws", "0.075", "tr_ + 0.06", on_face(cx, "(k + 1) * hs - 0.075 + low", "zf - tr_ / 2 - 0.03 + out_", "yaw", cz_), "steps", MID, let=f, count=f"ns * ({n_})", turn=[0, "yaw", 0], hide="left right back", grain="x", when=when)]
     wall_ = [[f"{foot}", 0], [f"{foot}", "1.0"], [f"({e}) + 0.15", "hh + 0.62"], [f"({e}) - 0.9", "hh + 0.62"], [f"({e}) - 0.9", 0]]
     out += [prism("bal", wall_, on_face(f"{cx} + (i % 2 == 0 ? -1 : 1) * (ws + bal) / 2", 0, 0, "yaw", cz_), "stone", ALL, let=dict(s="floor(i / 2)", yaw=yaw), count=f"2 * ({n_})", turn=[0, "yaw - 90", 0], when=when, grain="x")]
     lie = dict(s="floor(i / 2)", yaw=yaw, xo_=f"{cx} + (i % 2 == 0 ? -1 : 1) * (ws + bal) / 2", rz=f"{foot} - ({e}) - 0.15", ry="hh - 0.38", up_="atan2(ry, rz)", long_="sqrt(rz * rz + ry * ry)")
     cap = lambda h, d, at, turn, hide: box("bal + 0.07", h, d, at, "stone", MID, let=lie, count=f"2 * ({n_})", turn=turn, when=when, grain="x", round=0.02, hide=hide)
     out += [cap(0.16, "long_ + 0.05", on_face("xo_", "1.0 + ry / 2 - 0.05", f"{foot} - rz / 2", "yaw", cz_), ["up_", "yaw", 0], "bottom"), cap(1.06, 0.12, on_face("xo_", 0, f"{foot} - 0.05", "yaw", cz_), [0, "yaw", 0], "back bottom"), cap(0.16, 1.05, on_face("xo_", "hh + 0.56", f"({e}) - 0.375", "yaw", cz_), [0, "yaw", 0], "bottom")]
+    out += [prism("ws", [[f"{foot} - 0.55", 0], [f"({e}) - 0.18", "hh"], [f"({e}) - 0.9", "hh"], [f"({e}) - 0.9", 0]], on_face(cx, 0, 0, "yaw", cz_), "risers", [1, 1], let=dict(s="i", yaw=yaw), count=n_, turn=[0, "yaw - 90", 0], when=when, grain="z")]
     out += [prism("ws", [[f"{foot} - 0.42", 0], [f"({e}) - 0.05", "hh"], [f"({e}) - 0.9", "hh"], [f"({e}) - 0.9", 0]], on_face(cx, 0, 0, "yaw", cz_), "steps", FAR, let=dict(s="i", yaw=yaw), count=n_, turn=[0, "yaw - 90", 0], when=when, grain="z")]
     return out
 

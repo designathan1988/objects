@@ -114,7 +114,7 @@ def save(name, c, n, rough, ao):
 
 if __name__ == "__main__":
     masonry("monument_ashlar", 3.6, (0.27, 0.42), (0.42, 0.95), 0.005, 0.020, 5, even=0.75)        # Bodiam: squared stone, no two courses alike
-    masonry("monument_blocks", 4.0, (0.30, 0.37), (0.42, 0.78), 0.005, 0.024, 11, tone=0.12, hue=0.022, stain=0.55, pits=0.007, wander=0.003, even=0.35, broad=(170, 1000), small=0.35, streak=2.2)  # Chichen Itza: level courses, broad stains that run down over several of them
+    masonry("monument_blocks", 4.0, (0.30, 0.37), (0.42, 0.78), 0.005, 0.024, 11, tone=0.12, hue=0.022, stain=0.40, pits=0.007, wander=0.003, even=0.45, broad=(150, 900), small=0.45, streak=3.2)  # Chichen Itza: level courses, broad stains that run down over several of them
     masonry("monument_cornice", 2.0, (0.5, 0.5), (0.20, 0.42), 0.006, 0.026, 23, tone=0.12, hue=0.022, stain=0.72, pits=0.007, wander=0.003, even=0.3, equal=4, top=2.6, small=0.6, streak=3.0)  # upright stones of half a metre, black where the rain stands on them
     masonry("monument_long", 4.0, (4, 4), (0.75, 1.6), 0.004, 0.018, 29, tone=0.07, hue=0.015, stain=0.35, pits=0.006, courses=False, streak=1.0, even=0.6)  # long plain stones, no level joint: steps, sills, smooth walls
     masonry("monument_brick", 1.3, (0.064, 0.066), (0.20, 0.29), 0.0045, 0.006, 31, tone=0.20, hue=0.05, stain=0.30, pits=0.002, wander=0.0016, mortar=1.2, face=0.4, lean=0.012, even=0.7, big=0.007)  # thin old bricks in pale lime

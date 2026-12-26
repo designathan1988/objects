@@ -14,7 +14,7 @@
   {"id": "form", "name": {"pt": "Tradição", "en": "Tradition"}, "type": "choice", "default": "horns", "options": [{"id": "horns", "name": {"pt": "Várias pontas", "en": "Several horns"}}, {"id": "boat", "name": {"pt": "Em barco", "en": "Boat-shaped"}}]},
   {"id": "pairs", "name": {"pt": "Pares de pontas", "en": "Pairs of horns"}, "type": "count", "unit": "count", "min": 1, "max": 3, "step": 1, "default": 2, "when": "form == 0"},
   {"id": "sweep_", "name": {"pt": "Quanto as pontas sobem", "en": "How far the tips rise"}, "type": "ratio", "unit": "ratio", "min": 0.3, "max": 0.7, "step": 0.05, "default": 0.55},
-  {"id": "tile", "name": {"pt": "Cobertura", "en": "Covering"}, "type": "material", "kinds": ["straw", "sheet", "roofing"], "default": "straw_grey"},
+  {"id": "tile", "name": {"pt": "Cobertura", "en": "Covering"}, "type": "material", "kinds": ["straw", "sheet", "roofing"], "default": "fibre_grey"},
   {"id": "wood", "name": {"pt": "Oitão e testeiras", "en": "Gable and fascia"}, "type": "material", "kinds": ["wood", "paint"], "default": "painted_red"},
   {"id": "second", "name": {"pt": "Entalhe e faixas", "en": "Carving and bands"}, "type": "material", "kinds": ["paint", "wood", "metal"], "default": "sign_gold"},
   {"id": "metal", "name": {"pt": "Ponteiras", "en": "Tips"}, "type": "material", "kinds": ["metal", "paint", "asia"], "default": "steel_brushed", "when": "form == 0"}
