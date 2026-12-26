@@ -7,7 +7,7 @@ from ride_giant_pendulum import moved
 from ride_roller_coaster import PAINT, S, co, ease, facing, flat, lit, pipe, plain_name, polygon, post, r4, rod, si, slim, swept, two_
 
 UP = dict(turn=[-90, 0, 0])
-X0, A, B, FLOOR = 1.5, 3.4, 7.0, 1.0  # the middle of the lanes, how far the inner and the outer pair lie from it, the level troughs' floor
+X0, A, B = 2.0, 3.4, 6.5  # the middle of the lanes, how far the inner and the outer pair lie from it
 R = (A + B) / 2  # the bends at the top
 RUN, FALL = 0.47, 1.3  # how steep a lift is on the whole, how long a chute is over its height
 xs = lambda x: r4(X0 + x)
@@ -173,7 +173,7 @@ def towers():
 
 def name_board():
     """The name in lit letters on a light frame over the higher bend, facing the near end."""
-    text, cap, x0, y0, z = "SPLASH CREEK", 0.95, X0 + (B - A) / 2, "hh + 2.35", "zb - 3.6"
+    text, cap, x0, y0, z = "SPLASH CREEK", 0.9, X0 + (B - A) / 2, "hh + 2.35", "zb - 3.6"
     gap = 0.3
     widths = [0.42 if c == " " else S[c][0] for c in text]
     whole = (sum(widths) + gap * (len(text) - 1)) * cap
@@ -187,8 +187,8 @@ def name_board():
         at += (w + gap) * cap
     lo, hi = r4(x0 - whole / 2 - 0.3), r4(x0 + whole / 2 + 0.3)
     out += [bar(0.03, [[lo, f"{y0} + {r4(q)}", 0], [hi, f"{y0} + {r4(q)}", 0]], [0, 0, f"{z} - 0.1"], "metal", MID) for q in (-0.12, 0.42, cap + 0.12)]
-    out += [bar(0.05, [[r4(x0 + s * 3.75), "hh - 0.1", 0], [r4(x0 + s * 3.75), f"{y0} + {cap + 0.12}", 0]], [0, 0, f"{z} - 0.1"], "metal", MID) for s in (-1.24, 1.24)]
-    out += [rod(0.025, [[r4(x0 + whole * (q / 8 - 0.5)), f"{y0} + {-0.12 if q % 2 == 0 else cap + 0.12}", 0] for q in range(9)], [0, 0, f"{z} - 0.1"], "metal", NEAR), rod(0.04, [[r4(x0 + 4.65), f"{y0} + 0.9", 0], [r4(x0 + 4.65), "hh + 0.1", -1.9]], [0, 0, f"{z} - 0.1"], "metal", NEAR), rod(0.04, [[r4(x0 - 4.65), f"{y0} + 0.9", 0], [r4(x0 - 4.65), "hh + 0.1", -1.9]], [0, 0, f"{z} - 0.1"], "metal", NEAR), box(r4(whole), cap, 0.1, [r4(x0), y0, z], "pb", FAR)]
+    out += [bar(0.05, [[r4(x0 + s * 4), "hh - 0.1", 0], [r4(x0 + s * 3.75), f"{y0} + {cap + 0.12}", 0]], [0, 0, f"{z} - 0.1"], "metal", MID) for s in (-1.24, 1.24)]
+    out += [rod(0.025, [[r4(x0 + whole * (q / 8 - 0.5)), f"{y0} + {-0.12 if q % 2 == 0 else cap + 0.12}", 0] for q in range(9)], [0, 0, f"{z} - 0.1"], "metal", NEAR), rod(0.04, [[r4(x0 + 4.96), f"{y0} + 0.9", 0], [r4(x0 + 4.96), "hh + 0.1", -1.9]], [0, 0, f"{z} - 0.1"], "metal", NEAR), rod(0.04, [[r4(x0 - 4.96), f"{y0} + 0.9", 0], [r4(x0 - 4.96), "hh + 0.1", -1.9]], [0, 0, f"{z} - 0.1"], "metal", NEAR), box(r4(whole), cap, 0.1, [r4(x0), y0, z], "pb", FAR)]
     return [{**p, "when": f"({p['when']}) && sign" if "when" in p else "sign"} for p in out]
 
 
@@ -234,13 +234,12 @@ def boats():
 # ------------------------------------------------------------------ splashes
 def spray():
     """Where a chute runs out: foam on the water, sheets of spray thrown to both sides, water over the rims into the pool, clear screens."""
-    crown = [[-1.7, 0], [1.6, 0], [1.42, 0.55], [1.16, 0.8], [1.02, 0.58], [0.84, 1.2], [0.6, 1.42], [0.44, 1.0], [0.22, 1.62], [-0.05, 1.86], [-0.24, 1.25], [-0.5, 1.5], [-0.72, 1.38], [-0.86, 0.8], [-1.1, 1.0], [-1.35, 0.72], [-1.5, 0.3]]
-    foam = [[-0.86, -1.2], [0.86, -1.2], [0.84, 1.6], [0.62, 2.2], [0.5, 3.1], [0.3, 3.4], [0.14, 2.7], [-0.1, 2.9], [-0.3, 4.0], [-0.5, 4.1], [-0.62, 3.0], [-0.84, 2.0]]
     out = []
     for x, z in ((A, "(zl + c1)"), (B, "(zb + c2)")):
-        for s in (-1, 1):  # sheets one behind the other, each leaning out a little more
-            out += [prism(0.04, [[r4(a * k * s), r4(b * k)] for a, b in crown][::s], [r4(X0 + x + s * far), 1.42, f"{z} + {r4(on_)}"], ("water_white", "water_fall")[q % 2], MID if q in (1, 3) else NEAR, turn=[s * lean, 90, 0]) for q, (far, k, on_, lean) in enumerate(((0.3, 0.62, -0.2, 12), (0.55, 0.95, 0.4, 26), (0.72, 1.1, 1.0, 38), (0.8, 0.8, 1.8, 48), (0.45, 0.55, 2.5, 30)))]
-        out += [prism(0.02, foam, [xs(x), 1.52, f"{z} + 0.5"], "water_white", MID, turn=[90, 0, 0]), prism(0.02, [[r4(a * 0.6), r4(b * 0.7)] for a, b in foam], [xs(x), 1.55, f"{z} + 2.6"], "water_foam", NEAR, turn=[90, 0, 0])]
+        own = dict(s=two_, q="rand(i)", p="rand(i + 70)", e="rand(i + 140)", up="1.6 + 2.6 * q", aside="(0.35 + 1.5 * p) * s", ahead="0.4 + 2.4 * e", fly="(up + sqrt(up * up + 3)) / 9.8")
+        fall = [[f"aside * fly * {t}", f"up * fly * {t} - 4.9 * fly * fly * {r4(t * t)}", f"ahead * fly * {t}"] for t in (0, 0.22, 0.45, 0.7, 1)]
+        out += [swept(polygon(0.034, 3), fall, [f"{r4(X0 + x)} + s * (0.25 + 0.5 * p)", 1.46, f"{z} - 0.5 + 2.2 * rand(i + 30)"], "water_white", NEAR, count=64, let=own), swept(polygon(0.09, 4), fall, [f"{r4(X0 + x)} + s * 0.5", 1.44, f"{z} + 1.4 * rand(i + 30)"], "water_foam", MID, count=12, let={**own, "q": "0.3 * rand(i)", "p": "0.5 * rand(i + 70)"})]
+        out += [puff("0.5 + 0.5 * rand(i)", "0.2 + 0.16 * rand(i + 9)", "0.7 + 0.6 * rand(i + 5)", [f"{r4(X0 + x)} + (i % 3 - 1) * 0.46", 1.42, f"{z} - 0.3 + 0.5 * floor(i / 3) + 0.3 * rand(i + 3)"], "water_white", NEAR, count=15), box(1.7, 0.02, 2.8, [xs(x), 1.5, f"{z} + 0.9"], "water_white", MID)]
         out += [prism(0.02, [[-0.32, 0.93], [-0.36, 0.35], [-0.24, -0.1], [-0.3, -0.78], [0.26, -0.78], [0.2, -0.2], [0.34, 0.3], [0.3, 0.93]], [f"{r4(X0 + x)} + {two_} * 1.2", 1.1, f"{z} + 1.4 + 0.86 * floor(i / 2) + 0.3 * rand(i)"], "water_fall", NEAR, count=8, turn=[0, 90, 0]), prism(0.012, polygon(0.42, 9), [f"{r4(X0 + x)} + {two_} * 1.3", 0.316, f"{z} + 1.4 + 0.86 * floor(i / 2) + 0.3 * rand(i)"], "water_foam", NEAR, count=8, **UP)]
     return out
 
@@ -256,56 +255,56 @@ def ground():
     out += [box(r4(10.45 + xa - 0.3), 0.05, "d", [r4((xa - 0.3 - 10.45) / 2), 0, 0], "paving", ALL)]
     # rocks: in the pool's corners and at the foot of the towers
     rock = [[-0.95, -0.5], [-0.3, -0.8], [0.6, -0.72], [1.0, -0.1], [0.72, 0.62], [-0.05, 0.85], [-0.8, 0.45]]
-    spots = [(9.0, "d / 2 - 2.0", 1.0), (7.7, "d / 2 - 1.6", 0.66), (9.4, "d / 2 - 3.6", 0.62), (-5.9, "d / 2 - 1.9", 0.95), (-4.7, "d / 2 - 1.5", 0.6), (-6.2, "d / 2 - 3.4", 0.6), (1.3, "zf - 1.2", 1.05), (2.2, "zf - 0.3", 0.62), (1.5, "zf + 1.0", 0.8), (0.5, "zf - 0.2", 0.6), (6.6, "zl + 0.5", 0.8), (6.8, "zl + 2.4", 0.55), (1.4, "zl + 1", 0.95), (2.3, "zl + 2.4", 0.6), (9.3, "0 - d / 2 + 2", 0.9), (-5.9, "0 - d / 2 + 2", 0.9)]
+    spots = [(9.0, "d / 2 - 2.0", 1.0), (7.7, "d / 2 - 1.6", 0.66), (9.4, "d / 2 - 3.6", 0.62), (-4.9, "d / 2 - 1.9", 0.95), (-3.7, "d / 2 - 1.5", 0.6), (-5.3, "d / 2 - 3.4", 0.55), (1.8, "zf - 1.2", 1.05), (2.7, "zf - 0.3", 0.62), (2.0, "zf + 1.0", 0.8), (1.0, "zf - 0.2", 0.6), (1.9, "zl + 1", 0.95), (2.8, "zl + 2.4", 0.6), (9.3, "0 - d / 2 + 2", 0.9), (-4.9, "0 - d / 2 + 2.4", 0.8)]
     for q, (x, z, k) in enumerate(spots):
         turn = [-90 + (q * 7 % 16 - 8), q * 77 % 360, 0]
         out += [prism(r4(1.25 * k), [[r4(a * k), r4(b * k), r4(0.12 * k)] for a, b in rock], [x, r4(0.5 * k), z], ("rock_grey", "rock_brown", "rock_pale")[q % 3], MID, turn=turn, round=r4(0.22 * k)), prism(r4(0.7 * k), [[r4(a * k * 0.62), r4(b * k * 0.7)] for a, b in rock], [r4(x + 0.12 * k), r4(1.2 * k), z], ("rock_grey", "rock_brown", "rock_pale")[q % 3], NEAR, turn=[turn[0] + 14, turn[1] + 60, 0], round=r4(0.2 * k))]
     # the fence: posts and three boards; it leaves the front left corner to the gates
-    ends = [[-6.95, 0, "d / 2 - 0.12"], [10.33, 0, "d / 2 - 0.12"], [10.33, 0, "0.12 - d / 2"], [-10.33, 0, "0.12 - d / 2"], [-10.33, 0, "d / 2 - 0.12"]]
+    ends = [[-5.95, 0, "d / 2 - 0.12"], [10.33, 0, "d / 2 - 0.12"], [10.33, 0, "0.12 - d / 2"], [-10.33, 0, "0.12 - d / 2"], [-10.33, 0, "d / 2 - 0.12"]]
     out += [swept(flat(0.05, 0.14), ends, [0, y, 0], "timber", MID) for y in (0.35, 0.68, 1.02)]
-    out += [box(0.12, 1.2, 0.12, ["i < np ? (i % 2 * 2 - 1) * 10.33 : -10.33 + 20.66 * (i - np) / 8", 0, "i < np ? 0.12 - d / 2 + (d - 0.24) * floor(i / 2) / (np / 2 - 1) : 0.12 - d / 2"], "timber", MID, count="np + 9"), box(0.12, 1.2, 0.12, ["-6.95 + 17.28 * i / 6", 0, "d / 2 - 0.12"], "timber", MID, count=7)]
+    out += [box(0.12, 1.2, 0.12, ["i < np ? (i % 2 * 2 - 1) * 10.33 : -10.33 + 20.66 * (i - np) / 8", 0, "i < np ? 0.12 - d / 2 + (d - 0.24) * floor(i / 2) / (np / 2 - 1) : 0.12 - d / 2"], "timber", MID, count="np + 9"), box(0.12, 1.2, 0.12, ["-5.95 + 16.28 * i / 6", 0, "d / 2 - 0.12"], "timber", MID, count=7)]
     # the two ways: a frame of logs, a board, a gate
-    for q, (text, x, hue, way) in enumerate((("ENTER", -9.45, "enamel_green", "in"), ("EXIT", -7.8, "enamel_red", "out"))):
-        out += [post(0.1, 2.7, [f"{x} + {two_} * 0.8", 0, "d / 2 - 0.12"], "timber", MID, 8, count=2), box(1.95, 0.42, 0.09, [x, 2.32, "d / 2 - 0.12"], hue, MID, round=0.02), box(1.8, 0.12, 0.05, [x, 2.76, "d / 2 - 0.12"], "bulbs_warm", MID, fit=True, when="lit"), *plain_name(text, 0.24, x, 2.41, "d / 2 - 0.075", "enamel_cream")]
-        out += moved(f"gate_{way}", box(1.4, 0.12, 0.04, [x, "0.25 + 0.34 * i", "d / 2 - 0.12"], "timber", MID, count=3), box(0.08, 0.95, 0.05, [f"{x} + {two_} * 0.68", 0.15, "d / 2 - 0.12"], "timber", MID, count=2))
+    for q, (text, x, hue, way) in enumerate((("ENTER", -9.3, "enamel_green", "in"), ("EXIT", -7.05, "enamel_red", "out"))):
+        out += [post(0.1, 2.7, [f"{x} + {two_} * 1.0", 0, "d / 2 - 0.12"], "timber", MID, 8, count=2), box(2.2, 0.42, 0.09, [x, 2.32, "d / 2 - 0.12"], hue, MID, round=0.02), box(2.04, 0.12, 0.05, [x, 2.76, "d / 2 - 0.12"], "bulbs_warm", MID, fit=True, when="lit"), *plain_name(text, 0.24, x, 2.41, "d / 2 - 0.075", "enamel_cream")]
+        out += moved(f"gate_{way}", box(1.78, 0.12, 0.04, [x, "0.25 + 0.34 * i", "d / 2 - 0.12"], "timber", MID, count=3), box(0.08, 0.95, 0.05, [f"{x} + {two_} * 0.85", 0.15, "d / 2 - 0.12"], "timber", MID, count=2))
     return out
 
 
 def station():
     """The deck beside the outer trough, stairs up from the gates, the striped awning, the operator's desk; the pump house and its pipe."""
-    out = [box(3.6, 0.1, "zs - ze", [-8.6, "dk - 0.1", "(zs + ze) / 2"], "floor_planks", ALL), box(3.6, 0.3, 0.06, [-8.6, "dk - 0.4", "i == 0 ? zs - 0.03 : ze + 0.03"], "timber", MID, count=2), box(0.06, 0.3, "zs - ze", [f"i == 0 ? -10.37 : -6.83", "dk - 0.4", "(zs + ze) / 2"], "timber", MID, count=2), box(0.16, "dk - 0.1", 0.16, [f"{two_} * 1.68 - 8.6", 0, "ze + 0.15 + (zs - ze - 0.3) * floor(i / 2) / (n / 2 - 1)"], "timber", MID, count="2 * (round((zs - ze) / 3) + 1)")]
+    out = [box(4.6, 0.1, "zs - ze", [-8.1, "dk - 0.1", "(zs + ze) / 2"], "floor_planks", ALL), box(4.6, 0.3, 0.06, [-8.1, "dk - 0.4", "i == 0 ? zs - 0.03 : ze + 0.03"], "timber", MID, count=2), box(0.06, 0.3, "zs - ze", [f"i == 0 ? -10.37 : -5.83", "dk - 0.4", "(zs + ze) / 2"], "timber", MID, count=2), box(0.16, "dk - 0.1", 0.16, [f"{two_} * 2.18 - 8.1", 0, "ze + 0.15 + (zs - ze - 0.3) * floor(i / 2) / (n / 2 - 1)"], "timber", MID, count="2 * (round((zs - ze) / 3) + 1)")]
     # stairs: two flights of ten steps with the middle rail between them
-    out += [box(1.66, 0.045, 0.31, [-8.6 - 0.86, "dk * (i + 1) / 10 - 0.045", "zs + 0.28 * (9 - i) - 0.14"], "floor_planks", MID, count=9), box(1.66, 0.045, 0.31, [-8.6 + 0.86, "dk * (i + 1) / 10 - 0.045", "zs + 0.28 * (9 - i) - 0.14"], "floor_planks", MID, count=9), sheet(0.06, [[0, "dk - 0.02", 0], [0, "dk - 0.36", 0], [0, 0.0, 2.3], [0, 0.17, 2.66]], ["-10.36 + 1.76 * i", 0, "zs"], "timber", MID, count=3), swept(flat(0.07, 0.07), [[0, "dk", 0.0], [0, "dk + 0.95", 0], [0, 1.0, 2.6], [0, 0, 2.6]], ["-10.36 + 1.76 * i", 0, "zs"], "timber", MID, count=3)]
+    out += [box(2.16, 0.045, 0.31, [-8.1 - 1.11, "dk * (i + 1) / 10 - 0.045", "zs + 0.28 * (9 - i) - 0.14"], "floor_planks", MID, count=9), box(2.16, 0.045, 0.31, [-8.1 + 1.11, "dk * (i + 1) / 10 - 0.045", "zs + 0.28 * (9 - i) - 0.14"], "floor_planks", MID, count=9), sheet(0.06, [[0, "dk - 0.02", 0], [0, "dk - 0.36", 0], [0, 0.0, 2.3], [0, 0.17, 2.66]], ["-10.36 + 2.26 * i", 0, "zs"], "timber", MID, count=3), swept(flat(0.07, 0.07), [[0, "dk", 0.0], [0, "dk + 0.95", 0], [0, 1.0, 2.6], [0, 0, 2.6]], ["-10.36 + 2.26 * i", 0, "zs"], "timber", MID, count=3)]
     # rails: behind, at the far end, and beside the trough but where one gets in
-    out += [swept(flat(0.05, 0.12), [[-10.33, "dk", "zs - 0.05"], [-10.33, "dk", "ze + 0.06"], [-6.86, "dk", "ze + 0.06"], [-6.86, "dk", "ze + 0.9"]], [0, y, 0], "timber", MID) for y in (0.4, 0.72, 1.02)]
+    out += [swept(flat(0.05, 0.12), [[-10.33, "dk", "zs - 0.05"], [-10.33, "dk", "ze + 0.06"], [-5.86, "dk", "ze + 0.06"], [-5.86, "dk", "ze + 0.9"]], [0, y, 0], "timber", MID) for y in (0.4, 0.72, 1.02)]
     # the awning: stripes over an arch, a scalloped edge, posts
-    arch = [(-2.1, 0.0), (-1.45, 0.42), (-0.7, 0.66), (0, 0.74), (0.7, 0.66), (1.45, 0.42), (2.1, 0.0)]
+    arch = [(-2.6, 0.0), (-1.8, 0.48), (-0.87, 0.75), (0, 0.84), (0.87, 0.75), (1.8, 0.48), (2.6, 0.0)]
     vault = [[r4(a), r4(b)] for a, b in arch[::-1]][::1] + [[r4(a * 0.985), r4(b - 0.035)] for a, b in arch]
-    out += [prism("(aw - ae) / ns", vault, [-8.5, "dk + 2.65", "ae + (aw - ae) * (i + 0.5) / ns"], ["stripe", "enamel_cream"], MID, count="ns", pick="i"), prism("aw - ae", [[r4(a), r4(b)] for a, b in arch[::-1]], [-8.5, "dk + 2.65", "(aw + ae) / 2"], "stripe", FAR)]
-    out += [prism(0.025, [["(aw - ae) / ns / -2", 0], ["(aw - ae) / ns / -2", -0.18], ["(aw - ae) / ns * -0.3", -0.29], ["(aw - ae) / ns * 0.3", -0.29], ["(aw - ae) / ns / 2", -0.18], ["(aw - ae) / ns / 2", 0]], [f"i < ns ? -10.6 : -6.4", "dk + 2.66", "ae + (aw - ae) * (i % ns + 0.5) / ns"], ["stripe", "enamel_cream"], NEAR, count="2 * ns", pick="i % ns", turn=[0, 90, 0])]
-    out += [box(0.1, 2.66, 0.1, [f"i % 2 == 0 ? -10.3 : -6.95", "dk", "ae + 0.4 + (aw - ae - 0.8) * floor(i / 2) / 3"], "stripe", ALL, count=8), swept(flat(0.06, 0.06), [[-2.05, 0, 0], [0, 0.0, 0], [2.05, 0, 0]], [-8.5, "dk + 2.62", "ae + 0.4 + (aw - ae - 0.8) * i / 3"], "stripe", NEAR, count=4), box(0.05, 0.12, "aw - ae - 0.2", [-6.36, "dk + 2.68", "(aw + ae) / 2"], "bulbs_warm", NEAR, fit=True, when="lit")]
+    out += [prism("(aw - ae) / ns", vault, [-8.0, "dk + 2.65", "ae + (aw - ae) * (i + 0.5) / ns"], ["stripe", "enamel_cream"], MID, count="ns", pick="i"), prism("aw - ae", [[r4(a), r4(b)] for a, b in arch[::-1]], [-8.0, "dk + 2.65", "(aw + ae) / 2"], "stripe", FAR)]
+    out += [prism(0.025, [["(aw - ae) / ns / -2", 0], ["(aw - ae) / ns / -2", -0.18], ["(aw - ae) / ns * -0.3", -0.29], ["(aw - ae) / ns * 0.3", -0.29], ["(aw - ae) / ns / 2", -0.18], ["(aw - ae) / ns / 2", 0]], [f"i < ns ? -10.6 : -5.4", "dk + 2.66", "ae + (aw - ae) * (i % ns + 0.5) / ns"], ["stripe", "enamel_cream"], NEAR, count="2 * ns", pick="i % ns", turn=[0, 90, 0])]
+    out += [box(0.1, 2.66, 0.1, [f"i % 2 == 0 ? -10.3 : -5.95", "dk", "ae + 0.4 + (aw - ae - 0.8) * floor(i / 2) / 3"], "stripe", ALL, count=8), swept(flat(0.06, 0.06), [[-2.5, 0, 0], [2.5, 0, 0]], [-8.0, "dk + 2.62", "ae + 0.4 + (aw - ae - 0.8) * i / 3"], "stripe", NEAR, count=4), box(0.05, 0.12, "aw - ae - 0.2", [-5.36, "dk + 2.68", "(aw + ae) / 2"], "bulbs_warm", NEAR, fit=True, when="lit")]
     # the operator's desk, waiting lines, a clock-face of the tide
-    out += [box(0.9, 0.95, 0.5, [-9.7, "dk", "ze + 0.8"], "timber", MID), prism(0.9, [[-0.3, 0], [0.3, 0], [0.3, 0.06], [-0.3, 0.26]], [-9.7, "dk + 0.95", "ze + 0.8"], "graphite", NEAR, turn=[0, 180, 0]), prism(0.03, polygon(0.035, 8), ["-10.0 + 0.15 * i", "dk + 1.18", "ze + 0.8"], ["signal_green", "signal_amber", "signal_red"], NEAR, count=5, pick="i", turn=[-70, 180, 0]), swept(flat(0.05, 0.05), [[0, "dk", 0], [0, "dk + 1.0", 0], [0, "dk + 1.0", "aw - ae - 3.4"], [0, "dk", "aw - ae - 3.4"]], [-8.5, 0, "ae + 2.6"], "timber", MID)]
+    out += [box(0.9, 0.95, 0.5, [-9.7, "dk", "ze + 0.8"], "timber", MID), prism(0.9, [[-0.3, 0], [0.3, 0], [0.3, 0.06], [-0.3, 0.26]], [-9.7, "dk + 0.95", "ze + 0.8"], "graphite", NEAR, turn=[0, 180, 0]), prism(0.03, polygon(0.035, 8), ["-10.0 + 0.15 * i", "dk + 1.18", "ze + 0.8"], ["signal_green", "signal_amber", "signal_red"], NEAR, count=5, pick="i", turn=[-70, 180, 0]), swept(flat(0.05, 0.05), [[0, "dk", 0], [0, "dk + 1.0", 0], [0, "dk + 1.0", "aw - ae - 3.4"], [0, "dk", "aw - ae - 3.4"]], [-8.0, 0, "ae + 2.6"], "timber", MID)]
     # the pump house
     hx, hz = -8.75, "(3.1 - d / 2)"
     out += [box(2.9, 2.3, 3.4, [hx, 0, hz], "timber", ALL), prism(3.42, [[-1.45, 0], [1.45, 0], [0, 1.15]], [hx, 2.3, hz], "timber", ALL), *[prism(3.9, [[0, 1.22], [s * 1.75, -0.18], [s * 1.75, -0.09], [0, 1.32]][::s], [hx, 2.3, hz], "roof_shingle", ALL) for s in (-1, 1)], box(0.95, 1.95, 0.06, [hx, 0.05, f"{hz} + 1.72"], "enamel_red", MID), box(0.7, 0.55, 0.05, [r4(hx + 1.46), 1.2, hz], "graphite", MID, turn=[0, 90, 0]), box(0.05, 0.05, 0.72, [r4(hx + 1.49), "1.28 + 0.1 * i", hz], "steel", NEAR, count=4), box(3.0, 0.12, 0.12, [hx, 2.24, f"{hz} + 1.72"], "enamel_cream", NEAR)]
     zp = "(1.15 - d / 2)"
     top = X0 + (B - A) / 2
-    out += [pipe(0.16, [[-7.3, 0.75, hz], [-6.7, 0.75, hz], [-6.7, 0.75, zp], [r4(top), 0.75, zp], [r4(top), "hh + 1.0", zp], [r4(top), "hh + 1.0", f"{zp} + 0.95"], [r4(top), "hh + 0.7", f"{zp} + 1.15"]], [0, 0, 0], "enamel_green", MID, 8), prism(0.08, polygon(0.23, 10), [r4(top), "1.5 + (hh - 2.5) * i / 4", zp], "enamel_green", NEAR, count=5, **UP), prism(0.1, polygon(0.26, 10), ["-5.5 + 2.6 * i", 0.75, zp], "enamel_green", NEAR, count=4, turn=[0, 90, 0])]
+    out += [pipe(0.16, [[-7.3, 0.75, hz], [-6.7, 0.75, hz], [-6.7, 0.75, zp], [r4(top), 0.75, zp], [r4(top), "hh + 1.2", zp], [r4(top), "hh + 1.2", f"{zp} + 0.3"], [r4(top), "hh + 0.9", f"{zp} + 0.45"]], [0, 0, 0], "enamel_green", MID, 8), prism(0.08, polygon(0.23, 10), [r4(top), "1.5 + (hh - 2.5) * i / 4", zp], "enamel_green", NEAR, count=5, **UP), prism(0.1, polygon(0.26, 10), ["-5.5 + 2.6 * i", 0.75, zp], "enamel_green", NEAR, count=4, turn=[0, 90, 0])]
     return out
 
 
 wood = lambda id, pt, en, d: stuff(id, pt, en, d, "wood paint")
 SPEED = 2.3
 flume = recipe("log_flume", "Log flume", "Market sizes: transportable flume of 47.5 x 18.6 m with 187 m of channel and 8 boats for 4 people; two belt lifts, two chutes of about 45 degrees; troughs, towers, boats and station taken from photographs, with people as the scale", [21.3, "hh + 3.55", "d"],
-    [length("d", "Comprimento", "Length", 47, 43, 56, "z"), length("h", "Altura da queda grande", "Height of the great chute", 11, 9, 14, "y"), PAINT("flume", "Calha", "Trough", "enamel_turquoise"), PAINT("metal", "Torres", "Towers", "enamel_cream"), PAINT("rail", "Guarda-corpos", "Handrails", "enamel_yellow"), PAINT("pb", "Cor do letreiro", "Letters", "enamel_red", "sign"), PAINT("stripe", "Toldo", "Awning", "enamel_blue"), stuff("log", "Barcos", "Boats", "bark_red", "bark wood paint"), wood("timber", "Madeira", "Timber", "weathered"), switch("sign", "Letreiro", "Sign", True), switch("lit", "Lâmpadas", "Bulbs", True)],
+    [length("d", "Comprimento", "Length", 47, 43, 56, "z"), length("h", "Altura da queda grande", "Height of the great chute", 12, 9.5, 14, "y"), PAINT("flume", "Calha", "Trough", "enamel_turquoise"), PAINT("metal", "Torres", "Towers", "enamel_cream"), PAINT("rail", "Guarda-corpos", "Handrails", "enamel_yellow"), PAINT("pb", "Cor do letreiro", "Letters", "enamel_red", "sign"), PAINT("stripe", "Toldo", "Awning", "enamel_blue"), stuff("log", "Barcos", "Boats", "bark_red", "bark wood paint"), wood("timber", "Madeira", "Timber", "weathered"), switch("sign", "Letreiro", "Sign", True), switch("lit", "Lâmpadas", "Bulbs", True)],
     [ground(), troughs(), towers(), name_board(), spray(), station(), boats()],
-    {**dict(hh="min(h, 1 + (d - 30) / 1.426)", h1="1 + 0.67 * (hh - 1)", zf="d / 2 - 9.5", zb="7.7 - d / 2", zl="zb + 5.2", l1=f"(h1 - 1) / {RUN}", l2=f"(hh - 1) / {RUN}", z1="zl + l1", z2="zb + l2", c1=f"{FALL} * (h1 - 1)", c2=f"{FALL} * (hh - 1)", dk="1.75", zs="zf + 2.2", ze="z1 + 0.6", aw="zs - 0.1", ae="ze - 0.1", np="2 * (round(d / 2.6) + 1)", ns="2 * round((aw - ae) / 1.1) + 1"), **GONE},
+    {**dict(hh="min(h, 1 + (d - 30) / 1.426)", h1="1 + 0.6 * (hh - 1)", zf="d / 2 - 9.5", zb="7.7 - d / 2", zl="zb + 5.2", l1=f"(h1 - 1) / {RUN}", l2=f"(hh - 1) / {RUN}", z1="zl + l1", z2="zb + l2", c1=f"{FALL} * (h1 - 1)", c2=f"{FALL} * (hh - 1)", dk="1.75", zs="zf + 2.2", ze="z1 + 0.6", aw="zs - 0.1", ae="ze - 0.1", np="2 * (round(d / 2.6) + 1)", ns="2 * round((aw - ae) / 1.1) + 1"), **GONE},
     fixed="x", over=0.6, loose=True, clear=dict(front=2),
     moving=[dict(id="boat", name=two("Barcos", "Boats"), kind="track", axis=[0, 0, 1], each=N, at=[0, 0, 0], path=[p["at"] for p in line], start="0", span=2.4, open="g12", seconds="g12 / 2.7", loop=True, fall=True, apart=True, slow=SPEED, drag=0.012, wet=0.16, pool=1.05),
-            *[dict(id=f"gate_{way}", name=two(pt, en), kind="hinge", axis=[0, 1, 0], at=[f"{x} - 0.72", 0, "d / 2 - 0.12"], open=88, seconds=1.2) for way, pt, en, x in (("in", "Entrada", "Entrance", -9.45), ("out", "Saída", "Exit", -7.8))]],
-    lights=[dict(at=[-8.5, "dk + 2.5", "ae + (aw - ae) * (i + 0.5) / 2"], count=2, lumens=900, kelvin=2900, when="lit"), dict(at=[r4(X0 + B - 1.2), 3.4, "zb + c2 + 3"], lumens=1600, kelvin=4000, when="lit"), dict(at=[r4(X0 + 2.0), "hh + 2.6", "zb - 1.5"], lumens=1200, kelvin=3000, when="lit && sign")],
-    anchors=[anchor("way_in", "stand", [-9.4, "dk", "zs - 1"], 180), anchor("operator", "stand", [-9.7, "dk", "ze + 1.5"], 180), anchor("boarding", "stand", [-7.3, "dk", "(zs + ze) / 2"], 90)],
+            *[dict(id=f"gate_{way}", name=two(pt, en), kind="hinge", axis=[0, 1, 0], at=[f"{x} - 0.9", 0, "d / 2 - 0.12"], open=88, seconds=1.2) for way, pt, en, x in (("in", "Entrada", "Entrance", -9.3), ("out", "Saída", "Exit", -7.05))]],
+    lights=[dict(at=[-8.0, "dk + 2.5", "ae + (aw - ae) * (i + 0.5) / 2"], count=2, lumens=900, kelvin=2900, when="lit"), dict(at=[r4(X0 + B - 1.2), 3.4, "zb + c2 + 3"], lumens=1600, kelvin=4000, when="lit"), dict(at=[r4(X0 + (A + B) / 2), "hh * 0.75", "zb + c2 + 1"], lumens=2200, kelvin=4000, when="lit"), dict(at=[r4(X0 + 2.0), "hh + 2.6", "zb - 1.5"], lumens=1200, kelvin=3000, when="lit && sign")],
+    anchors=[anchor("way_in", "stand", [-9.4, "dk", "zs - 1"], 180), anchor("operator", "stand", [-9.7, "dk", "ze + 1.5"], 180), anchor("boarding", "stand", [-6.4, "dk", "(zs + ze) / 2"], 90)],
     facts=[fact("boats", "Barcos", "Boats", str(N)), fact("seats", "Lugares", "Seats", str(4 * N)), fact("channel", "Comprimento da calha", "Length of the channel", "g12", "m"), fact("drop", "Queda grande", "Great drop", "hh - 1", "m")])
 flume["moving"][0]["start"] = None
 

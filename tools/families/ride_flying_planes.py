@@ -7,7 +7,7 @@ from ride_mexican_hat import PAINT, SECTION, SIDE, at_, co, lamps, leaf, pairs, 
 from ride_round_up import barriers, strokes
 
 COLOURS = ["pa", "pb", "pc", "pe"]
-YP = 0.72  # the axis of a plane at rest
+YP = 0.84  # the axis of a plane at rest
 TURN0 = 10  # where the first arm stands
 A_K = f"(k * 360 / np + {TURN0})"
 arms = lambda parts, id=None: ring("np", A_K, "0", "0", parts, id)  # z outwards, x along the circle
@@ -71,7 +71,7 @@ plane = [
     # far away: a hull and a fin; the wings have their own blocks
     prism(0.80, [[-1.5, 0.0], [-0.9, -0.34], [0.2, -0.46], [1.38, -0.46], [1.38, 0.46], [0.4, 0.44], [-1.5, 0.12]], [0, 0, 0], COLOURS, FAR, pick="k"),
 ]
-screw = [lathe([[0.11, 1.30], [0.10, 1.42], [0.06, 1.50], [0, 1.54]], [0, 0, 0], "plastic_black", NEAR, turn=AHEAD), prism(0.025, [[0.035, -0.10], [0.035, 0.10], [0.085, 0.36], [0.06, 0.58], [0, 0.61], [-0.03, 0.56], [-0.035, 0.10], [-0.035, -0.10], [-0.085, -0.36], [-0.06, -0.58], [0, -0.61], [0.03, -0.56]], [1.43, 0, 0], "pd", MID, turn=[0, 90, 0])]
+screw = [lathe([[0.11, 1.30], [0.10, 1.42], [0.06, 1.50], [0, 1.54]], [0, 0, 0], "plastic_black", NEAR, turn=AHEAD), prism(0.025, [[0.035, -0.10], [0.035, 0.10], [0.08, 0.32], [0.055, 0.50], [0, 0.53], [-0.03, 0.48], [-0.035, 0.10], [-0.035, -0.10], [-0.08, -0.32], [-0.055, -0.50], [0, -0.53], [0.03, -0.48]], [1.43, 0, 0], "pd", MID, turn=[0, 90, 0])]
 
 # ------------------------------------------------------------------ the arms: u runs from the hinge outwards along the arm at rest, v above it
 along = lambda u, v: [f"zh + ({u}) * ct + ({v}) * st", f"yh - ({u}) * st + ({v}) * ct"]

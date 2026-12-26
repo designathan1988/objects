@@ -9,7 +9,7 @@ co, si = (lambda a: round(math.cos(math.radians(a)), 4)), (lambda a: round(math.
 PAINT = lambda id, pt, en, d: stuff(id, pt, en, d, "paint metal")
 SIDE = "(j == 0 ? -1 : 1)"
 # Heights that never change: the deck, the dish's floor, the boom's hinge, the step that hangs under the dish's rim
-DK, YF, YH, YS = 1.25, 1.87, 1.39, 1.57
+DK, YF, YH, YS = 1.25, 2.03, 1.55, 1.73
 
 # ------------------------------------------------------------------ helpers
 
@@ -220,7 +220,7 @@ turntable = lifted(YH - 0.62, [
     box("bl + 1.95", 0.24, 0.12, ["(1.71 - bl) / 2", 0.30, f"{SIDE} * 0.60"], "metal", MID, count=2, round=0.006), box("bl + 1.95", 0.022, 0.2, ["(1.71 - bl) / 2", 0.535, f"{SIDE} * 0.60"], "metal", NEAR, count=2, hide="bottom"),
     box(0.16, 0.12, 1.1, ["j == 0 ? -0.42 : 0.42", 0.305, 0], "metal", NEAR, count=2, hide="front back"), box(0.16, 0.2, 1.1, [0.95, 0.30, 0], "metal", NEAR, hide="front back"), box(0.2, 0.1, 1.24, [hx(AX), 0.08, 0], "metal", NEAR), box(0.2, 0.14, 0.05, [hx(AX), 0.16, f"{SIDE} * 0.595"], "metal", NEAR, count=2),
     # the hinge: cheeks, pin and its seat
-    prism(0.07, [[-0.32, 0], [0.32, 0], [0.14, 0.27, 0.12], [-0.14, 0.27, 0.12]], [hx(0), 0.52, f"{SIDE} * 0.36"], "metal", NEAR, count=2), cyl(0.065, 1.0, [hx(0), 0.12, 0], "steel", NEAR, turn=[90, 0, 0]), box(0.5, 0.06, 0.34, [hx(0), 0.46, f"{SIDE} * 0.45"], "metal", NEAR, count=2),
+    prism(0.07, [[-0.20, 0], [0.42, 0], [0.13, 0.27, 0.12], [-0.13, 0.27, 0.12]], [hx(0), 0.52, f"{SIDE} * 0.36"], "metal", NEAR, count=2), cyl(0.065, 1.0, [hx(0), 0.12, 0], "steel", NEAR, turn=[90, 0, 0]), box(0.44, 0.06, 0.34, [hx(0.08), 0.46, f"{SIDE} * 0.45"], "metal", NEAR, count=2),
     # the rams' feet
     prism(0.03, [[-0.13, -0.1], [0.13, -0.1], [0.09, 0.09, 0.07], [-0.09, 0.09, 0.07]], [hx(AX), AY - YH + 0.62, cheeks(0.115)], "metal", NEAR, count=4), cyl(0.035, 0.34, [hx(AX), AY - YH + 0.45, beside], "steel", NEAR, count=2, turn=[90, 0, 0]),
     # oil pack and counterweight at the other end
@@ -261,12 +261,12 @@ def flight(wide):
 
 
 deck = pairs([
-    cyl("rr + 0.2", 0.025, [0, 0, 0], "concrete_dark", ALL, hide="bottom"),
-    lathe([["rr + 0.17", DK], ["rr + 0.17", 0.02]], [0, 0, 0], "graphite", MID), lathe([["rd", DK], ["rr + 0.17", DK]], [0, 0, 0], "floor_planks", ALL, grain="y"),
+    cyl("rr + 0.48", 0.025, [0, 0, 0], "concrete_dark", ALL, hide="bottom"),
+    lathe([["rr + 0.46", DK], ["rr + 0.46", 0.02]], [0, 0, 0], "graphite", MID), lathe([["rd", DK], ["rr + 0.46", DK]], [0, 0, 0], "floor_planks", ALL, grain="y"),
     lathe([["rd + 0.02", DK - 0.15], ["rd + 0.05", DK - 0.14], ["rd + 0.05", DK], ["rd - 0.05", DK + 0.006]], [0, 0, 0], "pd", MID), lamps([band("rd + 0.056", DK - 0.133)], "pb"),
     skirt(MID, "nb"), skirt(FAR, 12), ring("nb", "k * 360 / nb", "rd + 0.03", 0, [box(0.07, DK - 0.12, 0.05, [0, 0, 0], "pd", NEAR, hide="top bottom")]),
     ring("nb", "(k + 0.5) * 360 / nb", "rd + 0.03", 0.48, [prism(0.03, diamond(0.72, 0.30), [0, 0, 0], "pd", NEAR), prism(0.04, diamond(0.42, 0.17), [0, 0, 0], ["pc", "pa", "pb"], NEAR, pick="k")]),
-    lathe([["rr + 0.24", DK + 0.004], ["rr + 0.17", DK + 0.004]], [0, 0, 0], "safety_yellow", MID),
+    lathe([["rr + 0.53", DK + 0.004], ["rr + 0.46", DK + 0.004]], [0, 0, 0], "safety_yellow", MID),
     # the steps at the front; on the left a landing with steps along the deck: the way out
     at_("0", 0, "rd + 0.02", flight(2.5)), at_("0 - rd - 0.65", 0, "0.64", flight(1.1)),
     box(1.24, 0.05, 1.3, ["0 - rd - 0.58", DK - 0.052, 0], "tread_bright", MID), box(0.06, DK - 0.05, 0.06, ["0 - rd - 1.14", 0, f"{SIDE} * 0.59"], "metal", NEAR, count=2),
@@ -349,12 +349,12 @@ garden = [cactus("0 - w / 2 + 1.35", "w / 2 - 0.62", 1.15), cactus("w / 2 - 1.1"
 car_at = "floor(i / 2) * 360 / nc"
 ride = recipe("mexican_hat", "Mexican hat", "Market sizes: Trabant-type ride (Mexican hat) with 20 cars for two, 40 seats; the plate of one of them gives boom up to 45 degrees, disc up to 22 turns per minute and base up to 11 the opposite way. From photographs: disc of 9 to 10 m, floor with fence of 13 to 15 m, crown of the hat of 2.5 to 3.5 m",
     ["w", "max(h, 6.95)", "w"],
-    [length("w", "Largura com piso e escadas", "Width with deck and steps", 18.0, 15.4, 19.0, "r"), length("h", "Altura do chapéu", "Height of the hat", 6.2, 6.0, 7.4, "y"), angle("lean", "Inclinação máxima", "Most it leans", 32, 20, 40),
+    [length("w", "Largura com piso e escadas", "Width with deck and steps", 18.0, 15.4, 19.0, "r"), length("h", "Altura do chapéu", "Height of the hat", 6.4, 6.2, 7.6, "y"), angle("lean", "Inclinação máxima", "Most it leans", 32, 20, 40),
      PAINT("pa", "Primeira cor (copa, aro, carros)", "First colour (crown, rim, cars)", "enamel_red"), PAINT("pb", "Segunda cor (aba, carros)", "Second colour (brim, cars)", "enamel_yellow"), PAINT("pc", "Terceira cor (borda, carros)", "Third colour (edge, cars)", "enamel_turquoise"), PAINT("pd", "Cor clara (copa, molduras)", "Light colour (crown, frames)", "enamel_cream"),
      stuff("seat", "Assentos", "Seats", "leather_black", "leather plastic fabric"), PAINT("metal", "Estrutura", "Structure", "enamel_blue"), PAINT("bars", "Grade", "Fence", "iron_black"), switch("arches", "Arcos de lâmpadas", "Arches of bulbs", True), switch("lit", "Luzes", "Lights", True)],
     [deck, machine, rides_on("spin", hat), ring("nc", "k * 360 / nc", "rm", YF, lap_bar, "bar"), fence, masts, gates, sign, hut, garden],
     dict(rd="w / 2 - 1.50", rf="rd - 0.1", rr="rd - 2.60", ri="rr - 1.30", rm="rr - 0.655", r1="ri - 0.5", rc="0.315 * rr", rise="0.17 * rr", slope="(rise - 0.12) / (r1 - rc)", tilt="atan2(rise - 0.12, r1 - rc)", yc=f"{YF} + rise", hc="h - yc - 0.21",
-         nc="2 * round(pi * rm / 1.33)", na="nc / 2", nd="clamp(round(2 * pi * rc * 0.72 / 0.88), 6, 10)", dw_="0.23 * rc / 1.55", bl="rr - 0.30",
+         nc="2 * round(pi * rm / 1.33)", na="nc / 2", nd="clamp(round(2 * pi * rc * 0.72 / 0.88), 6, 10)", dw_="0.23 * rc / 1.55", bl="rr + 0.15",
          gin="atan2(1.25, sqrt(rf * rf - 1.5625))", gout="atan2(0.65, sqrt(rf * rf - 0.4225))", nb="round(2 * pi * rd / 2.4)", n1="round(pi * rf * (270 - gout - gin) / 180 / 2.1)", n2="round(pi * rf * (90 - gout - gin) / 180 / 2.1)", m1="round(n1 / 2)", m2="2", hx_="w / 2 - 1.75"),
     over=0.14, loose=True, clear=dict(front=2),
     moving=[dict(id="spin", name=two("Girar", "Turn"), kind="hinge", axis=[0, 1, 0], at=[0, 0, 0], open=360, seconds=4, loop=True, on="lean"), dict(id="lean", **{"with": "spin"}, name=two("Inclinar", "Lean"), kind="hinge", axis=[0, 0, 1], at=["0 - bl", YH, 0], open="lean", seconds=7, on="table"), *RAMS,

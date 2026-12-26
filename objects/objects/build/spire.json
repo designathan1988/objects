@@ -3,13 +3,13 @@
  "name": {"pt": "Agulha", "en": "Spire"},
  "group": "build.roof_gear",
  "place": "roof",
- "source": "Classical reference: church and tower spire 5 to 8 times as high as its base, faces at 80 to 85 degrees, eight faces on a square base with pinnacles at the corners",
+ "source": "Measured on photographs of parish churches: roof 1.5 to 2.5 times as high as the tower is wide, needles up to 4 times, eight faces on a square belfry with pinnacles at the corners",
  "box": ["w", "h", "w"],
  "over": 0.06,
  "params": [
-  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.7, "max": 6, "step": 0.001, "default": 1.5, "handle": {"axis": "r", "still": "middle"}},
-  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 3, "max": 40, "step": 0.001, "default": 11.7, "handle": {"axis": "y", "still": "floor"}},
-  {"id": "base", "name": {"pt": "Altura da base", "en": "Base height"}, "type": "length", "unit": "m", "min": 0.3, "max": 8, "step": 0.05, "default": 2},
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1, "max": 7, "step": 0.001, "default": 2.9, "handle": {"axis": "r", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 6, "max": 40, "step": 0.001, "default": 11.7, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "roof", "name": {"pt": "Altura do telhado", "en": "Roof height"}, "type": "length", "unit": "m", "min": 2, "max": 20, "step": 0.05, "default": 6},
   {"id": "faces_n", "name": {"pt": "Faces", "en": "Faces"}, "type": "choice", "default": "eight", "options": [{"id": "eight", "name": {"pt": "Oito", "en": "Eight"}}, {"id": "four", "name": {"pt": "Quatro", "en": "Four"}}]},
   {"id": "top", "name": {"pt": "Remate", "en": "Finial"}, "type": "choice", "default": "vane", "options": [{"id": "ball", "name": {"pt": "Esfera e ponta", "en": "Ball and spike"}}, {"id": "vane", "name": {"pt": "Cata-vento", "en": "Weather vane"}}]},
   {"id": "pins", "name": {"pt": "Pináculos nos cantos", "en": "Corner pinnacles"}, "type": "switch", "default": true},
@@ -18,10 +18,12 @@
   {"id": "metal", "name": {"pt": "Remate", "en": "Finial"}, "type": "material", "kinds": ["metal", "paint"], "default": "gold"}
  ],
  "let": [
-  {"id": "ft", "is": "min(clamp(w * 0.85, 0.6, 3), h * 0.25)"},
-  {"id": "hb", "is": "min(base, h * 0.4)"},
-  {"id": "hs", "is": "h - hb - ft - 0.02"},
-  {"id": "arch", "is": "min(w * 0.2, hb * 0.4 - 0.16)"},
+  {"id": "ft", "is": "min(clamp(w * 0.6, 0.6, 2.6), h * 0.25)"},
+  {"id": "hs", "is": "min(clamp(roof, w, w * 4), (h - ft) * 0.78)"},
+  {"id": "hb", "is": "h - hs - ft - 0.02"},
+  {"id": "bf", "is": "min(hb, w * 1.3)"},
+  {"id": "yo", "is": "hb - bf"},
+  {"id": "arch", "is": "min(w * 0.2, bf * 0.4 - 0.16)"},
   {"id": "pk", "is": "min(w, hs * 0.6)"},
   {"id": "nf", "is": "faces_n == 0 ? 8 : 4"},
   {"id": "ap", "is": "w / 2 - (faces_n == 0 ? 0.04 : 0.12)"}
@@ -31,11 +33,12 @@
   {"shape": "box", "size": ["w", "min(0.3, hb * 0.2)", "w"], "at": [0, 0, 0], "joined": true, "grain": "z", "round": 0.012, "material": "body", "levels": [0, 2]},
   {"shape": "box", "size": ["w", 0.04, "w"], "at": [0, "min(0.3, hb * 0.2)", 0], "taper": 0.93, "turn": [180, 0, 0], "hide": ["top"], "joined": true, "grain": "z", "material": "body", "levels": [0, 1]},
   {"shape": "box", "size": ["w - 0.06", 0.06, "w - 0.06"], "at": [0, "hb - 0.13", 0], "round": 0.012, "material": "concrete_fair", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.05", 0.12, "w - 0.05"], "at": [0, "hb - bf * (i + 1)", 0], "round": 0.02, "count": "hb > bf * 1.25 ? floor(hb / bf - 0.2) : 0", "material": "concrete_fair", "levels": [0, 1]},
   {"shape": "box", "size": ["w", 0.08, "w"], "at": [0, "hb - 0.07", 0], "round": 0.015, "material": "concrete_fair", "levels": [0, 2]},
   {"shape": "box", "size": ["w - 0.02", 0.05, "w - 0.02"], "at": [0, "hb + 0.01", 0], "taper": 0.86, "turn": [180, 0, 0], "hide": ["top"], "material": "tile", "levels": [0, 2]},
-  {"shape": "prism", "size": [0.05], "points": [["-(arch)", "hb * 0.3 - 0.03"], ["arch", "hb * 0.3 - 0.03"], ["arch", "hb * 0.62", 0, "(arch) * 0.95"], ["-(arch)", "hb * 0.62"]], "at": ["(w / 2 - 0.06) * sin(i * 90)", "0", "(w / 2 - 0.06) * cos(i * 90)"], "turn": [0, "i * 90", 0], "count": "hb > 1 ? 4 : 0", "material": "concrete_fair", "levels": [0, 1]},
-  {"shape": "prism", "size": [0.056], "points": [["-(arch - 0.05)", "hb * 0.3"], ["arch - 0.05", "hb * 0.3"], ["arch - 0.05", "hb * 0.62", 0, "(arch - 0.05) * 0.95"], ["-(arch - 0.05)", "hb * 0.62"]], "at": ["(w / 2 - 0.06) * sin(i * 90)", "0", "(w / 2 - 0.06) * cos(i * 90)"], "turn": [0, "i * 90", 0], "count": "hb > 1 ? 4 : 0", "material": "shadow_gap", "levels": [0, 1]},
-  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 7)"}, {"id": "q", "is": "i % 7"}], "size": ["2 * arch - 0.11", 0.012, 0.09], "at": ["(w / 2 - 0.03) * sin(k * 90)", "hb * 0.3 + 0.03 + (hb * 0.32 - 0.05) * q / 6", "(w / 2 - 0.03) * cos(k * 90)"], "count": "hb > 1 ? 28 : 0", "turn": [35, "k * 90", 0], "hide": ["left", "right"], "material": "oak_smoked", "levels": [0, 0]},
+  {"shape": "prism", "size": [0.05], "points": [["-(arch)", "yo + bf * 0.3 - 0.03"], ["arch", "yo + bf * 0.3 - 0.03"], ["arch", "yo + bf * 0.62", 0, "(arch) * 0.95"], ["-(arch)", "yo + bf * 0.62"]], "at": ["(w / 2 - 0.06) * sin(i * 90)", "0", "(w / 2 - 0.06) * cos(i * 90)"], "turn": [0, "i * 90", 0], "count": "hb > 1 ? 4 : 0", "material": "concrete_fair", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.056], "points": [["-(arch - 0.05)", "yo + bf * 0.3"], ["arch - 0.05", "yo + bf * 0.3"], ["arch - 0.05", "yo + bf * 0.62", 0, "(arch - 0.05) * 0.95"], ["-(arch - 0.05)", "yo + bf * 0.62"]], "at": ["(w / 2 - 0.06) * sin(i * 90)", "0", "(w / 2 - 0.06) * cos(i * 90)"], "turn": [0, "i * 90", 0], "count": "hb > 1 ? 4 : 0", "material": "shadow_gap", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 7)"}, {"id": "q", "is": "i % 7"}], "size": ["2 * arch - 0.11", 0.012, 0.09], "at": ["(w / 2 - 0.03) * sin(k * 90)", "yo + bf * 0.3 + 0.03 + (bf * 0.32 - 0.05) * q / 6", "(w / 2 - 0.03) * cos(k * 90)"], "count": "hb > 1 ? 28 : 0", "turn": [35, "k * 90", 0], "hide": ["left", "right"], "material": "oak_smoked", "levels": [0, 0]},
   {"shape": "prism", "size": ["0.03"], "points": [["-ap * tan(180 / nf)", 0], ["ap * tan(180 / nf)", 0], [0.012, "sqrt(hs * hs + ap * ap)"], [-0.012, "sqrt(hs * hs + ap * ap)"]], "at": ["((ap) * sin(i * 360 / nf)) - sin(i * 360 / nf) * (0.03) / 2 * sin(atan2(hs, ap))", "(hb + 0.03) - (0.03) / 2 * cos(atan2(hs, ap))", "((ap) * cos(i * 360 / nf)) - cos(i * 360 / nf) * (0.03) / 2 * sin(atan2(hs, ap))"], "turn": ["(atan2(hs, ap)) - 90", "i * 360 / nf", 0], "fit": true, "count": "nf", "material": "tile", "levels": [0, 2]},
   {"shape": "tube", "path": [["ap / cos(180 / nf)", 0, 0], [0.006, "hs", 0]], "at": [0, "hb + 0.03", 0], "radius": "clamp(w * 0.012, 0.014, 0.04)", "turn": [0, "90 + (i + 0.5) * 360 / nf", 0], "count": "nf", "material": "metal", "levels": [0, 1]},
   {"shape": "lathe", "points": [["ap * 0.085 / cos(180 / nf) + 0.012", 0], ["ap * 0.085 / cos(180 / nf) + 0.02", 0.02], [0.03, "hs * 0.08"], [0.02, "hs * 0.08 + 0.03"]], "at": [0, "hb + 0.03 + hs * 0.915", 0], "material": "metal", "levels": [0, 1]},
@@ -56,6 +59,6 @@
  ],
  "facts": [
   {"id": "lean", "name": {"pt": "Inclinação das faces", "en": "Pitch of the faces"}, "is": "atan2(hs, ap)", "unit": "deg"},
-  {"id": "ratio", "name": {"pt": "Altura sobre a base", "en": "Height over width"}, "is": "h / w", "unit": "count"}
+  {"id": "ratio", "name": {"pt": "Telhado sobre a largura", "en": "Roof over width"}, "is": "hs / w", "unit": "count"}
  ]
 }
