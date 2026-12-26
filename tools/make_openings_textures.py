@@ -1,5 +1,5 @@
 """Pictures for the doors and windows of other lands, drawn here from nothing: tile painted with stems, flowers and leaves, its borders, and the small panes of old glass.
-Usage: python3 tools/make_openings_textures.py      writes rock_limed, cable, arabesque, arabesque_band, glass_flowers, glass_scroll, glass_beads and the pictures card_glass_*.png into objects/textures
+Usage: python3 tools/make_openings_textures.py      writes carved_foliage, rock_limed, cable, arabesque, arabesque_band, glass_flowers, glass_scroll, glass_beads and the pictures card_glass_*.png into objects/textures
 Every one closes on itself on all four sides. They carry their own colours: a material that uses one is #ffffff."""
 import math, os, sys
 import numpy as np
@@ -133,6 +133,116 @@ def arabesque():
         stems(sh, 4, 4, 292, stem, edge, 15, petals, hearts, leaves, 0.36, rng)
         sown(sh, 5000, 74, lambda x, y: (sh.leaf(x - 50, y + 14, 112, 48, -0.4, leaves[rng.integers(3)], edge), sh.flower(x, y, 40, 5, petals[rng.integers(3)], hearts[0], edge, rng.random() * 6)), rng)
         save(name, sh.im, sh.h, 5.0, 0.12, 0.35)
+
+
+def distance(mask):
+    """How far every point within the mask is from its edge, in points: worn away ring by ring, straight and slanting by turns."""
+    out, m, k = np.zeros(mask.shape, np.float32), mask.copy(), 0
+    while m.any() and k < 60:
+        out += m
+        n = m & np.roll(m, 1, 0) & np.roll(m, -1, 0) & np.roll(m, 1, 1) & np.roll(m, -1, 1)
+        m = n & np.roll(m, (1, 1), (0, 1)) & np.roll(m, (-1, -1), (0, 1)) & np.roll(m, (1, -1), (0, 1)) & np.roll(m, (-1, 1), (0, 1)) if k % 2 else n
+        k += 1
+    return out
+
+
+class Relief:
+    """Stone carved in leaves: a field of heights on a sheet that closes on itself. What is laid later lies over what was there."""
+    def __init__(self, size=1024):
+        self.n, self.h = size, np.zeros((size, size), np.float32)
+
+    def lay(self, polys, up, soft, grooves=(), lift=0.35, groove=5):
+        """polys: outlines in shares of the sheet; up: how high; soft: over how many points its edge rounds off; grooves: lines cut into it."""
+        n = self.n
+        every = [q for p in polys for q in p]
+        x0, y0 = math.floor(min(q[0] for q in every) * n) - 8, math.floor(min(q[1] for q in every) * n) - 8
+        w, h = math.ceil(max(q[0] for q in every) * n) + 8 - x0, math.ceil(max(q[1] for q in every) * n) + 8 - y0
+        im, cutl = Image.new("L", (w, h), 0), Image.new("L", (w, h), 0)
+        d, e = ImageDraw.Draw(im), ImageDraw.Draw(cutl)
+        for q in polys:
+            d.polygon([(x * n - x0, y * n - y0) for x, y in q], fill=255)
+        for q in grooves:
+            e.line([(x * n - x0, y * n - y0) for x, y in q], fill=255, width=groove, joint="curve")
+        m = np.asarray(im) > 127
+        body = np.sqrt(np.clip(distance(m) / soft, 0, 1)) * up
+        if grooves:
+            body -= up * 0.45 * np.asarray(cutl.filter(ImageFilter.GaussianBlur(groove * 0.45)), np.float32) / 255
+        rows, cols = np.arange(y0, y0 + h) % n, np.arange(x0, x0 + w) % n
+        here = self.h[np.ix_(rows, cols)]
+        self.h[np.ix_(rows, cols)] = np.where(m, here.mean(where=m) * lift + body, here)
+
+    def leaf(self, x, y, length, wide, turn, up, lobes_=3, curl=0.2, lift=0.35):
+        """A leaf with pairs of lobes and a point, its ribs cut in."""
+        c, s, half, ribs = math.cos(turn), math.sin(turn), [], []
+        place = lambda u, v: (x + (u * c - (v + curl * u * u / length) * s), y + (u * s + (v + curl * u * u / length) * c))
+        env = lambda u: math.sin(math.pi * u ** 0.75) ** 0.7 if 0 < u < 1 else 0
+        for side in (1, -1):
+            edge = []
+            for k in range(61):
+                u = k / 60
+                q = u * (lobes_ + 0.6)
+                bite = 1 - 0.46 * (0.5 + 0.5 * math.cos(2 * math.pi * q)) ** 3 * (0.4 < q < lobes_ + 0.3)
+                edge.append(place(u * length, side * wide / 2 * env(u) * bite))
+            half.append(edge)
+            for j in range(lobes_):
+                u = (j + 0.6) / (lobes_ + 0.6)
+                ribs.append([place(max(u - 0.2, 0.02) * length, 0), place((u + 0.03) * length, side * wide * 0.36 * env(u))])
+        ribs.append([place(0.02 * length, 0), place(0.9 * length, 0)])
+        self.lay([half[0] + half[1][::-1]], up, max(3, wide * self.n * 0.17), ribs, lift, max(3, int(wide * self.n * 0.045)))
+
+    def stem(self, pts, w_, up):
+        out = [[], []]
+        for k, (x, y) in enumerate(pts):
+            (x0, y0), (x1, y1) = pts[max(k - 1, 0)], pts[min(k + 1, len(pts) - 1)]
+            l = math.hypot(x1 - x0, y1 - y0) or 1
+            for j, s in enumerate((1, -1)):
+                out[j].append((x - (y1 - y0) / l * w_ / 2 * s, y + (x1 - x0) / l * w_ / 2 * s))
+        self.lay([[a, b, d, c] for (a, b), (c, d) in zip(zip(out[0], out[0][1:]), zip(out[1], out[1][1:]))], up, w_ * self.n * 0.5, lift=0.4)
+
+    def disc(self, x, y, r, up, lift=0.6):
+        self.lay([[(x + r * math.cos(v), y + r * math.sin(v)) for v in np.linspace(0, 2 * math.pi, 33)[:-1]]], up, r * self.n * 0.9, lift=lift)
+
+    def flower(self, x, y, r, n, up, turn=0.0, lift=0.35):
+        for k in range(n):
+            self.leaf(x, y, r, r * 2.3 * math.sin(math.pi / n), turn + 2 * math.pi * k / n, up, 1, 0.0, lift)
+        self.disc(x, y, r * 0.24, up * 0.8)
+
+    def save(self, name, seed, deep=70.0):
+        """The colour is the stone's own grain, darker where it lies deep, for a colour of the palette to tint."""
+        rng, h = np.random.default_rng(seed), blur(self.h, 1.5)
+        hidden = np.clip(sum(np.clip(blur(h, r) - h, 0, None) * f for r, f in ((4, 0.9), (12, 1.0), (30, 0.9))), 0, 1)
+        grain = blur(rng.random(h.shape) - 0.5, 1.2) * 2.2 + blur(rng.random(h.shape) - 0.5, 14) * 12
+        ao = np.clip(1 - 1.25 * hidden, 0.12, 1)
+        light = (0.62 + 0.22 * grain) * (0.26 + 0.74 * ao) * (0.92 + 0.14 * np.clip(h, 0, 1))
+        light *= 0.46 / light.mean()
+        dx, dy = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * deep / 2 + (np.roll(grain, -1, 1) - grain) * 0.3, (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * deep / 2 + (np.roll(grain, -1, 0) - grain) * 0.3
+        v = np.dstack([-dx, dy, np.full_like(h, 1.0)])
+        for tag, a in (("colour", srgb(np.dstack([light, light * 0.99, light * 0.97]))), ("normal", v / np.linalg.norm(v, axis=2, keepdims=True) * 0.5 + 0.5), ("orm", np.dstack([ao, np.full_like(h, 0.5), np.ones_like(h)]))):
+            Image.fromarray(np.uint8(np.clip(a, 0, 1) * 255 + 0.5)).save(os.path.join(OUT, f"{name}_{tag}.jpg"), quality=90, optimize=True)
+
+
+def carved():
+    """Foliage without a gap, as on the arches of a cathedral: stems that wind right and left, lobed leaves over them, a flower in every eye."""
+    rng = np.random.default_rng(5)
+    r = Relief()
+    for _ in range(170):  # leaves lying deep, wherever
+        r.leaf(rng.random(), rng.random(), 0.15, 0.085, rng.random() * 6.28, 0.30, 2)
+    n, eyes = 4, []
+    for j in range(n):
+        for i in range(n):
+            x, y, way = (i + (0.5 if j % 2 else 0.0) + 0.25) / n, (j + 0.5) / n, 1 if (i + j) % 2 else -1
+            a0 = 1.3 * i + 2.1 * j
+            arm = [(x + 0.118 * (1 - 0.74 * k / 40) * math.cos(a0 + way * 7.6 * k / 40), y + 0.118 * (1 - 0.74 * k / 40) * math.sin(a0 + way * 7.6 * k / 40)) for k in range(41)]
+            r.stem(arm, 0.017, 0.62)
+            for k in (1, 7, 13, 19, 26):
+                t_ = math.atan2(arm[k + 1][1] - arm[k][1], arm[k + 1][0] - arm[k][0])
+                r.leaf(*arm[k], 0.125 - 0.0012 * k, 0.082, t_ - way * (0.75 + 0.35 * rng.random()), 0.66, 3, -0.3 * way)
+                if k in (7, 19):
+                    r.leaf(*arm[k], 0.085, 0.055, t_ + way * 1.1, 0.62, 2, 0.3 * way)
+            eyes.append((x, y, 6 if (i + j) % 2 else 5))
+    for x, y, k in eyes:
+        r.flower(x, y, 0.05, k, 0.7, rng.random(), 0.5)
+    r.save("carved_foliage", 5)
 
 
 def rays():
@@ -589,6 +699,6 @@ def cable():
 
 
 if __name__ == "__main__":
-    for f in (limed, lancet, lights, rays, medallion, wheel, medals, petal, moon, quatre, cable, arabesque, band, flowers, scroll, beads):
+    for f in (carved, limed, lancet, lights, rays, medallion, wheel, medals, petal, moon, quatre, cable, arabesque, band, flowers, scroll, beads):
         f()
         print(f.__name__)
