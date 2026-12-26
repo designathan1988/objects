@@ -142,32 +142,6 @@ def flagstone(points, a, b, thick, at, m, lv, many, own, uneven=0.3, soft=0.4, t
     return prism("tk", line, at, m, lv, let={**own, "tk": thick}, count=many, turn=[f"-90 + {tilt} * (rand(sd + 21) - 0.5)", yaw, f"{tilt} * (rand(sd + 23) - 0.5)"], round=f"{soft} * tk" if soft else None, **k)
 
 
-def low_heap(steps, N, m, lv, own=None, **k):
-    """A broad, low pile whose height at the share t of the way out is LOW(t)."""
-    return heap([(t, 1 if t == 0 else (1 - t * t) ** 1.4 if t < 1 else -0.02) for t in steps], N, m, lv, own, **k)
-
-
-LOW = lambda t: f"pow(max(0, 1 - ({t}) * ({t})), 1.4)"
-OVER = lambda seed=0: dict(ga=f"i * 137.508 + 360 * rand({seed + 3})", gt="sqrt((i + 0.5) / n)")  # spread over the round of a low heap
-
-
-def wander(degrees, seed, wob=0.12):
-    """How an irregular outline swells and sinks on its way round."""
-    return f"(1 + {wob} * (sin(2 * ({degrees}) + 360 * rand({seed})) + sin(3 * ({degrees}) + 360 * rand({seed + 1})) - 1.4) / 2)"
-
-
-def blot(points, a, b, seed, wob=0.12, out="0"):
-    """An irregular outline (x, -z), anticlockwise, of half sizes a and b."""
-    return [[f"(({a}) * {wander(f'{360 * k / points:.2f}', seed, wob)} + {out}) * {cos(2 * pi * k / points):.4f}", f"(({b}) * {wander(f'{360 * k / points:.2f}', seed, wob)} + {out}) * {sin(2 * pi * k / points):.4f}"] for k in range(points)]
-
-
-def flagstone(points, a, b, thick, at, m, lv, many, own, uneven=0.3, soft=0.4, tilt="8", yaw="360 * rand(sd + 22)", **k):
-    """A flat stone with an irregular outline, lying; `own` gives sd, its number; `at` is its middle."""
-    q = [f"(1 + {uneven} * (rand(sd + {j}) - 0.6))" for j in range(points)]
-    line = [[f"({a}) * {cos(2 * pi * j / points):.4f} * {q[j]}", f"({b}) * {sin(2 * pi * j / points):.4f} * {q[j]}"] for j in range(points)]
-    return prism("tk", line, at, m, lv, let={**own, "tk": thick}, count=many, turn=[f"-90 + {tilt} * (rand(sd + 21) - 0.5)", yaw, f"{tilt} * (rand(sd + 23) - 0.5)"], round=f"{soft} * tk" if soft else None, **k)
-
-
 # ------------------------------------------------------------------ rocks: a big one and what lies round it
 LIE = dict(big="k == 0 ? 1 : 0", sc="big ? 1 : (0.86 - 0.34 * k / num) * (0.7 + 0.4 * rand(k + 11))", sx_="min(w, d) * 0.29 * sc * (0.9 + 0.35 * rand(k + 12))", sz_="min(w, d) * 0.29 * sc * (0.8 + 0.3 * rand(k + 13))", top_="big ? h : min(h * 0.85, max(sx_, sz_) * (1.5 - 1.0 * flat) * (0.8 + 0.4 * rand(k + 14)))", oy="top_ * 0.36", sy_="top_ * 0.7",
            la="k * 137.508 + 360 * rand(15) + 30 * rand(k + 16)", lr="(big ? 0.35 : 0.72 + 0.28 * rand(k + 17)) * (0.6 + 0.45 * apart)", ox="(w / 2 - sx_) * lr * sin(la)", oz="(d / 2 - sx_) * lr * cos(la)", yaw_="360 * rand(k + 18)", sd="1000 * (k + 1)")
@@ -311,7 +285,7 @@ pond = recipe("pond", "Garden pond", M + "small pond 40 to 90 cm deep (60 cm or 
 TIER = dict(tj="floor(k / 3)", side="k % 3 - 1", yl="h * (0.86 - 0.62 * tj / tiers)", zl="-d / 2 + d * (0.24 + 0.42 * tj / tiers)", top_="side == 0 ? 1.1 * yl : yl + h * (0.10 + 0.12 * rand(k + 11)) * (1 + side * 0.3)", sx_="side == 0 ? fw * 0.62 : (w / 2 - fw * 0.44) * 0.66", sz_="side == 0 ? d * 0.19 : d * (0.24 + 0.05 * rand(k + 12))", oy="top_ * 0.42", sy_="top_ * 0.72", ox="side == 0 ? 0 : side * (w / 2 - sx_ * 0.92)", oz="side == 0 ? zl - sz_ * 0.88 : zl - sz_ * 0.45 + 0.05 * d * rand(k + 13)", yaw_="20 * (rand(k + 14) - 0.5)", sd="1000 * (k + 1)")
 BASIN = dict(tk_="-8 + 196 * k / 5", sx_="min(w, d) * 0.135 * (0.9 + 0.5 * rand(k + 31))", sz_="sx_ * (0.75 + 0.3 * rand(k + 32))", sy_="min(sx_ * (0.65 + 0.3 * rand(k + 33)), 0.3 * h)", oy="sy_ * 0.42", ox="(w / 2 - sx_ * 0.9) * cos(tk_)", oz="zp + (d / 2 - zp - sz_ * 0.9) * sin(tk_)", yaw_="tk_ + 90", sd="1000 * (k + 20)")
 SIDE = {"kt": "floor(k / 2) * 3 + (k % 2) * 2", **{a: re.sub(r"\bk\b", "kt", b) for a, b in TIER.items()}}
-JET = dict(tj="floor(i / 11)", cj="i % 11", yl="h * (0.86 - 0.62 * tj / tiers)", zl="-d / 2 + d * (0.24 + 0.42 * tj / tiers)", yn="tj + 1 < tiers ? h * (0.86 - 0.62 * (tj + 1) / tiers) : wl", hw="fw * (0.007 + 0.022 * pow(rand(i + 45), 2))")
+JET = dict(tj="floor(i / 10)", cj="i % 10", yl="h * (0.86 - 0.62 * tj / tiers)", zl="-d / 2 + d * (0.24 + 0.42 * tj / tiers)", yn="tj + 1 < tiers ? h * (0.86 - 0.62 * (tj + 1) / tiers) : wl", hw="fw * (0.007 + 0.022 * pow(rand(i + 45), 2))")
 WAVES = [(-1, 0.0), (-0.8, 0.028), (-0.58, 0.012), (-0.36, 0.034), (-0.1, 0.02), (0.14, 0.036), (0.36, 0.014), (0.6, 0.03), (0.82, 0.024), (1, 0.0)]
 VEIL = [[f"{x} * fw / 2", f"{y} * clamp(fw, 0.6, 2.2) * (0.6 + 0.8 * rand(i * 20 + {k}))"] for k, (x, y) in enumerate(WAVES)] + [[f"{x} * fw / 2", f"{y} * 0.4 - 0.012"] for x, y in WAVES[::-1]]
 STRAND = [[f"{x} * hw", f"{1 - x * x:.3f} * 0.4 * hw"] for x in (-1, -0.6, -0.2, 0.2, 0.6, 1)] + [["0", "-0.01"]]
@@ -323,12 +297,12 @@ waterfall = recipe("waterfall", "Waterfall", M + "garden cascade of 1 to 4 m and
      upright(BOWL, "wl - 0.01", [0, 0, 0], "rock", ALL), upright(BOWL, 0.006, [0, "wl - 0.004", 0], "water", ALL),
      # over the ledge and down in one bend: a broad sheet and two veils before it; then what breaks white, and the froth where it lands
      *[part("tube", m, lv, at, points=[[f"0 - ({x})", y] for x, y in line][::-1], path=[[0, "yl + 0.016", "0 - d * 0.1"], [0, "yl + 0.012", 0.09], [0, "yn - 0.03", 0.15]], let=let, count=n, bend="min(0.07, 0.2 * (yl - yn))")
-       for m, lv, at, line, let, n in (("water_fall", MID, [0, 0, "zl"], VEIL, {**JET, "tj": "i"}, "tiers"), ("water_foam", NEAR, ["fw * ((cj + 0.5 + 0.7 * (rand(i + 40) - 0.5)) / 11 - 0.5)", 0, "zl + 0.012 + 0.01 * (cj % 2)"], STRAND, JET, "11 * tiers"))],
+       for m, lv, at, line, let, n in (("water_fall", MID, [0, 0, "zl"], VEIL, {**JET, "tj": "i"}, "tiers"), ("water_foam", NEAR, ["fw * ((cj + 0.5 + 0.7 * (rand(i + 40) - 0.5)) / 10 - 0.5)", 0, "zl + 0.012 + 0.01 * (cj % 2)"], STRAND, JET, "10 * tiers"))],
      box("fw", "yl - yn", 0.05, [0, "yn", "zl + 0.1"], "water_white", FAR, let={**JET, "tj": "i"}, count="tiers"),
      # from the middle distance the same white in plain strips, 
-     box("2 * hw", "yl - yn", 0.006, ["fw * ((cj + 0.5 + 0.7 * (rand(i + 40) - 0.5)) / 11 - 0.5)", "yn", "zl + 0.165"], "water_white", [1, 1], let=JET, count="11 * tiers", hide="bottom back"),
+     box("2 * hw", "yl - yn", 0.006, ["fw * ((cj + 0.5 + 0.7 * (rand(i + 40) - 0.5)) / 10 - 0.5)", "yn", "zl + 0.165"], "water_white", [1, 1], let=JET, count="10 * tiers", hide="bottom back"),
      prism(0.004, [[0, "0 - sl_ * 0.96"], ["sw_ * 0.5", "0 - sl_ * 0.6"], ["sw_ * 0.4", "0 - sl_ * 0.2"], [0, 0], ["0 - sw_ * 0.4", "0 - sl_ * 0.3"], ["0 - sw_ * 0.5", "0 - sl_ * 0.7"]], ["xs", "yt_", "zs"], "water_white", NEAR, let=STREAK, count="tiers * rows_ * 5", turn=[-2, 0, 0], moves="flow"),
-     card_("foam_run", "foam_white", "fw * 1.2", "run_", "tiers", {}, [0, "yn + (i + 1 < tiers ? 0.02 : 0.012)", "zl + 0.1 + run_"], [-90, 0, 0], ALL, more={**JET, "tj": "i", "run_": "i + 1 < tiers ? min(0.45, 0.24 * d / tiers) : 0.62 * (d / 2 - zp)"}),
+     card_("foam_run", "foam_white", "fw * (i + 1 < tiers ? 0.9 : 1.2)", "run_", "tiers", {}, [0, "yn + (i + 1 < tiers ? 0.02 : 0.012)", "zl + 0.1 + run_"], [-90, 0, 0], ALL, more={**JET, "tj": "i", "run_": "i + 1 < tiers ? min(0.45, 0.24 * d / tiers) : 0.62 * (d / 2 - zp)"}),
      card_("foam_patch", "foam_white", "ps", "ps", 4, {}, ["(i % 2 ? 1 : -1) * fw * (0.25 + 0.25 * rand(i + 71)) + ps / 2 * sin(ya)", "wl + 0.016 + 0.002 * i", "zp + (d / 2 - zp) * (0.42 + 0.1 * i) + ps / 2 * cos(ya)"], [-90, "ya", 0], MID, more=dict(ps="fw * (0.45 + 0.25 * rand(i + 72))", ya="360 * rand(i + 73)")),
      *[grown(p, "leaf_fresh", "2 * tiers", SIDE, f"round(ferns * {each})", long, (52, 86), lv, seed=q, sharp="0.34", wide=wide) for p, each, long, lv, q, wide in (("arching", 4, "0.3 * clamp(0.6 + 0.15 * h, 0.7, 1.8)", ALL, 0, 1.2), ("fern_3", 3, "0.3 * clamp(0.6 + 0.15 * h, 0.7, 1.8)", MID, 40, 0.42))], on_stone("clump", "moss_rock", "2 * tiers", SIDE, "round(6 * moss)", "0.1 * min(w, 1.6 * h)", (50, 90), MID, sharp="0.34", tilt=10),
      fringe("3 * round(ferns * 5)", {}, "w * 0.5", "d * 0.5", "0.22", MID, m="leaf_hedge", spread="0.12")],
@@ -369,8 +343,8 @@ stream_bed = recipe("stream_bed", "Stream bed", M + "stream 60 cm to 3 m wide wi
      stone("rock", MID, "num", BANKS, 5, 3), stone("rock", FAR, "num", BANKS, 4, 1, rough="0"),
      *[flagstone(6, "ps", "ps * 0.72", "ps * 0.5", ["px", "0 - deep * (abs(pq) > 0.8 ? 0.55 - 0.1 * (abs(pq) - 0.8) : 0.94 - 0.42 * pow(abs(pq), 1.5)) + tk * 0.3", "pz"], TONES, lv, many, dict(sd=f"40 * i + {s}", pz="d * 0.97 * ((i + rand(sd + 31)) / n - 0.5)", pq="2.5 * (rand(sd + 32) - 0.5)", px=f"{MEANDER('pz')} + pq * {WET('pz', 1)}", ps="(0.03 + 0.06 * rand(sd + 33)) * (0.7 + 0.8 * size)"), soft=soft, tilt="24", pick="floor(rand(sd + 34) * 3.99)") for lv, many, s, soft in ((MID, 17, 50000, None), (NEAR, 56, 80000, 0.4))],
      # white water behind the stones and in the narrows, carried along
-     card_("foam_patch", "foam_white", "ps", "ps * 1.5", "round(num * 1.6)", {}, ["fx + ps * 0.75 * sin(ya)", "wl + 0.012 + 0.0008 * (i % 5)", "fz + ps * 0.75 * cos(ya)"], [-90, "ya", 0], ALL, moves="flow",
-           more={"k": "i % num", **{q: BANKS[q] for q in ("side", "oz", "mid_", "ox", "sx_", "sz_")}, "ps": "wet * (0.2 + 0.16 * rand(i + 34))", "fz": "clamp(i < num ? oz + sz_ * 0.8 : oz + 0.5 * d / num, ps * 1.6 - d / 2, d / 2 - ps * 1.6 - 0.22)", "fx": f"i < num ? clamp(ox - side * sx_ * 0.5, {MEANDER('fz')} - 0.34 * wet, {MEANDER('fz')} + 0.34 * wet) : {MEANDER('fz')} + 0.5 * wet * (rand(i + 36) - 0.5)", "ya": "180 + 50 * (rand(i + 35) - 0.5)"}),
+     card_("foam_patch", "foam_white", "ps", "ps * 1.5", "round(num * 1.25)", {}, ["fx + ps * 0.75 * sin(ya)", "wl + 0.012 + 0.0008 * (i % 5)", "fz + ps * 0.75 * cos(ya)"], [-90, "ya", 0], ALL, moves="flow",
+           more={"k": "i % num", **{q: BANKS[q] for q in ("side", "oz", "mid_", "ox", "sx_", "sz_")}, "ps": "min(wet, 0.45 * d) * (i < num ? 0.16 + 0.10 * rand(i + 34) : 0.24)", "fz": "clamp(i < num ? oz + sz_ * 0.8 : oz + 0.5 * d / num, ps * 1.6 - d / 2, d / 2 - ps * 1.6 - 0.22)", "fx": f"i < num ? clamp(ox - side * sx_ * 0.5, {MEANDER('fz')} - 0.34 * wet, {MEANDER('fz')} + 0.34 * wet) : {MEANDER('fz')} + 0.5 * wet * (rand(i + 36) - 0.5)", "ya": "180 + 50 * (rand(i + 35) - 0.5)"}),
      *[rising(p, "leaf_hedge", many, dict(side="i % 2 ? 1 : -1", gz="(d - 0.2) * (rand(i * 5 + 71) - 0.5)", gx=f"{MEANDER('gz')} + side * {WET('gz', 1)} * (1.45 + 0.5 * rand(i * 5 + 72))", gl=f"(0.16 + 0.2 * rand(i * 5 + 73)) * {t}"), ["clamp(gx, 0 - w / 2, w / 2)", "0 - deep * 0.3 * clamp((w / 2 - abs(gx)) / max(0.05, w / 2 - 1.35 * wet / 2), 0, 1) - 0.02", "gz"], "6 + 24 * rand(i * 5 + 74)", "360 * rand(i * 5 + 75)", "gl * 1.3", "gl", lv) for p, many, lv, t in (("tuft", "round(grass * 80)", MID, 1), ("arching", "round(grass * 24)", ALL, 1.5))]],
     dict(long_="max(3.2, d / round(d / 4.5 + 0.2))", wet="min(wet_w, w * 0.52)", wl="0 - deep * 0.36", num="clamp(2 * round(d / 0.7), 6, 14)"),
     moving=[dict(id="flow", name=two("Água", "Water"), kind="slide", axis=[0, 0, 1], at=[0, 0, 0], each=1, open=0.22, seconds=0.9, loop=True, say=dict(pt=["Correr", "Parar"], en=["Run", "Stop"]))],

@@ -445,6 +445,7 @@
   {"name": "carrot_skin", "finish": "none", "rgb": "#d2691e", "tile_m": 1.0, "rough": 0.6, "metal": 0, "maps": null},
   {"name": "opal_glass", "finish": "none", "rgb": "#f5f1e6", "tile_m": 1.0, "rough": 0.2, "metal": 0, "maps": null, "family": "glass", "label": {"pt": "Vidro leitoso", "en": "Opal glass"}, "glow": 0.3},
   {"name": "crystal", "finish": "glass", "rgb": "#f2f8fa", "tile_m": 1.0, "rough": 0.02, "metal": 0, "maps": null, "alpha": 0.5},
+  {"name": "louvre_lit", "finish": "none", "rgb": "#eef1f2", "tile_m": 1.0, "rough": 0.4, "metal": 0, "maps": null, "glow": 0.06},
   {"name": "screen_sky", "finish": "none", "rgb": "#8fc6e4", "tile_m": 1.0, "rough": 0.3, "metal": 0, "maps": null, "glow": 0.12},
   {"name": "screen_sun", "finish": "none", "rgb": "#ffd584", "tile_m": 1.0, "rough": 0.3, "metal": 0, "maps": null, "glow": 0.25},
   {"name": "screen_hill", "finish": "none", "rgb": "#3f7d63", "tile_m": 1.0, "rough": 0.3, "metal": 0, "maps": null, "glow": 0.1},

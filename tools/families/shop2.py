@@ -1,4 +1,6 @@
 """interior.shop, second part: fresh and frozen food, wine, shoes, jewels. Usage: python3 tools/families/shop2.py"""
+import math
+
 from shop_parts import *
 
 # ------------------------------------------------------------------ fruit and vegetables
@@ -6,32 +8,43 @@ P = tilted("lean", "ym")
 CR = dict(col="c % cols", row="floor(c / cols)", x="-w / 2 + 0.03 + cw * (col + 0.5)", q="slope / 2 - rl * (row + 0.5)", kd="c % 7", tone="floor(rand(c * 5 + 3) * 2.99)")
 
 
-def crop(kind, many, across, down, p, make, wide="cw - 0.075", deep="rl - 0.075"):
-    """`many` of something in the crates of one kind, `across` by `down`; make(x, y, z, let) draws it at p above the floor of the crate."""
-    own = dict(c=f"floor(i / ({many}))", k=f"i % ({many})", **CR, u=f"((k % ({across}) + 0.5 + (floor(k / ({across})) % 2 - 0.5) * 0.36) / ({across}) - 0.5) * ({wide})", s=f"(0.5 - (floor(k / ({across})) + 0.5) / ({down})) * ({deep})")
-    y, z = P("q + s", p)
-    return on(f"kd == {kind}", [make("x + u", y, z, dict(let=own, count=f"crates * ({many})"))])
-
-
 sy, sz1 = P("q", "0.012", 0.012)
 wy, wz = P("q + (e % 2 == 0 ? -1 : 1) * (rl / 2 - 0.012)", "sl == 2 ? 0.076 : 0.045 + 0.062 * floor(e / 2)", "sh")
 ty, tz = P("q", "sl == 2 ? 0.076 : 0.045 + 0.062 * floor(e / 2)", "sh")
-fy, fz = P("q", "0.0565", 0.095)
 gy, gz = P("q + rl / 2 - 0.01", "0.15", 0.05)
 dy, dz = P("0", "-0.011", 0.018)
 HEAPS = ["food_meat", "food_crust", "food_crust", "food_leaf", "food_crust", "food_leaf", "food_crust"]  # the shade between the fruit
-CUCUMBER = ["food_green", "food_leaf", "food_aubergine"]
-HARVEST = ["food_red", "food_yellow", "food_orange", "food_lettuce", "food_orange", "food_green", "food_potato"]
+HEAPS = ["heap_apples", "heap_bananas", "heap_carrots", "heap_greens", "heap_oranges", "heap_cucumbers", "food_potato"]  # what lies under the top layer
+ON_HEAP = "(0.1 + 1.28 * (0.25 - u / (cw - 0.03) * u / (cw - 0.03)) * (0.25 - s / (rl - 0.03) * s / (rl - 0.03)))"  # how high the heap is at (u, s)
+BRICKS = dict(u="(k < 3 ? k - 1 : k < 5 ? k - 3.5 : k - 6) * cw * 0.25 + 0.012 * (rand(i + 3) - 0.5)", s="(k < 3 ? 1 : k < 5 ? 0 : -1) * rl * 0.245 + 0.012 * (rand(i + 4) - 0.5)")  # eight in three rows, each row in the gaps of the one before
+
+
+def top_layer(kind, many, u, s, up, make):
+    """The things that lie on the heap of one kind, `up` above its surface; make(x, y, z, let) draws them."""
+    own = dict(c=f"floor(i / {many})", k=f"i % {many}", **CR, u=u, s=s, top_=f"{ON_HEAP} + {up}")
+    y, z = P("q + s", "top_")
+    return on(f"kd == {kind}", [make("x + u", y, z, dict(let=own, count=f"crates * {many}"))])
+
+
+ROUND_FRUIT = [[0.0385, 0.0], [0.031, 0.026], [0.004, 0.027]]  # with a hollow for the stalk
+FINGER = [[-0.088, 0.034], [-0.082, 0.026], [-0.05, -0.006], [0.0, -0.02], [0.05, -0.008], [0.088, 0.03], [0.05, 0.022], [0.0, 0.012], [-0.045, 0.021]]  # a banana seen from its side, stalk at the left
+HAND = dict(b="floor(k / 5)", e="k % 5 - 2")  # two hands of five
 stand = recipe("produce_stand", "Fruit and vegetable stand", M + "stand of 1.20 to 3.00 m by 80 cm to 1.20 m, front at 50-60 cm and back at 90 cm-1.10 m, crate of 40 x 40 to 60 x 40 cm, slope of 12 to 20 degrees", ["w", "roof ? 2.25 : h", "d"],
     [W(1.35, 0.6, 3.6), D(0.95, 0.5, 1.4), H(0.95, 0.75, 1.2, "Altura do fundo", "Back height"), length("size", "Largura da caixa", "Crate width", 0.43, 0.36, 0.7), switch("roof", "Toldo listrado", "Striped awning", False), stuff("wood", "Banca", "Stand", "oak_natural", "wood paint metal"), stuff("crate_", "Caixas", "Crates", "pine", "wood plastic polymer"), ACCENT("safety_green", "Cor do toldo", "Awning colour", when="roof")],
     [profile([["-d / 2", 0.06], ["-d / 2 + 0.07", 0.06], ["-d / 2 + 0.07", 0.13], ["d / 2 - 0.07", 0.13], ["d / 2 - 0.07", 0.06], ["d / 2", 0.06], ["d / 2", "yf"], ["-d / 2", "yb"]], 0.026, ["-w / 2 + 0.013 + (w - 0.026) * i / spans", 0, 0], "wood", ALL, count="spans + 1", round=0.003, grain="y"), box(0.026, 0.06, 0.066, ["-w / 2 + 0.013 + (w - 0.026) * floor(i / 2) / spans", 0, "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.035)"], "rubber", NEAR, count="(spans + 1) * 2"),
      box("w - 0.052", 0.018, "slope - 0.01", [0, dy, dz], "wood", ALL, turn=["lean", 0, 0]), box("w - 0.052", "yf - 0.134", 0.018, [0, 0.13, "d / 2 - 0.012"], "wood", ALL, hide="left right", grain="x"), box("w - 0.052", 0.1, 0.018, [0, 0.16, "-d / 2 + 0.012"], "wood", MID, hide="left right", grain="x"),
      box("cw - 0.012", 0.012, "rl - 0.012", ["x", sy, sz1], "crate_", MID, let=dict(c="i", **CR), count="crates", turn=["lean", 0, 0]), box("cw - 0.012", "sh", 0.01, ["x", wy, wz], "crate_", NEAR, let=dict(c="floor(i / sl)", e="i % sl", **CR), count="crates * sl", turn=["lean", 0, 0], hide="bottom", grain="x"), box(0.01, "sh", "rl - 0.034", ["x + (e % 2 == 0 ? -1 : 1) * (cw / 2 - 0.011)", ty, tz], "crate_", NEAR, let=dict(c="floor(i / sl)", e="i % sl", **CR), count="crates * sl", turn=["lean", 0, 0], hide="front back bottom", grain="z"),
-     box("cw - 0.014", 0.13, "rl - 0.014", ["x", *P("q", "0.066", 0.13)], "crate_", FROM_MID, let=dict(c="i", **CR), count="crates", turn=["lean", 0, 0], hide="top bottom"), box("cw - 0.036", 0.095, "rl - 0.036", ["x", fy, fz], HEAPS, NEAR, let=dict(c="i", **CR), count="crates", turn=["lean", 0, 0], pick="kd", hide="bottom left right front back"), box("0.8 * (cw - 0.05) / 3", 0.05, "0.86 * (rl - 0.05) / 2", ["x + ((k % 3 + 0.5) / 3 - 0.5) * (cw - 0.05)", *P("q + (floor(k / 3) - 0.5) * (rl - 0.05) / 2", "0.165", 0.05)], HARVEST, [1, 1], let=dict(c="floor(i / 6)", k="i % 6", **CR), count="crates > 14 ? 0 : 6 * crates", turn=["lean", "12 * (rand(i) - 0.5)", 0], pick="kd", hide="bottom"), box("cw - 0.03", 0.06, "rl - 0.03", ["x", *P("q", "0.125", 0.06)], HARVEST, FROM_MID, let=dict(c="i", **CR), count="crates", turn=["lean", 0, 0], pick="kd", hide="bottom"),
-     *[crop(kind, "nu * nd", "nu", "nd", "0.108", lambda x, y, z, kw, colours=colours: fruit("0.0475 + 0.0025 * rand(i)", [x, y, z], colours, turn=["lean + 16 * (rand(i + 5) - 0.5)", 0, "16 * (rand(i + 6) - 0.5)"], pick=pick, squash="0.92", **kw)) for kind, colours, pick in ((0, ["food_red", "food_red", "food_green"], "rand(i + 9) < 0.85 ? tone : 0"), (4, ["food_orange", "food_yellow", "food_orange"], "tone"))],
-     crop(1, "mb * 2", "mb", 2, "0.118", lambda x, y, z, kw: tube(0.0195, [[0, 0.024, -0.085], [0, -0.006, 0.002], [0, 0.026, 0.088]], [x, y, z], "food_yellow", NEAR, turn=["lean", "8 * (rand(i + 5) - 0.5)", 0], **kw)), crop(2, "mc * 2", "mc", 2, "0.1 + 0.012 * (k % 2)", lambda x, y, z, kw: cyl(0.008, 0.17, [x, v(y, -0.085), z], "food_orange", NEAR, top=0.021, turn=["lean - 90", "14 * (rand(i + 5) - 0.5)", 0], **kw)), crop(2, "mc * 2", "mc", 2, "0.1 + 0.012 * (k % 2)", lambda x, y, z, kw: box(0.016, 0.05, 0.02, [x, v(y, 0.012), v(z, -0.098)], "food_leaf", NEAR, turn=["lean - 78", 0, 0], hide="bottom", **kw)),
-     crop(3, "me * 2", "me", 2, "0.065", lambda x, y, z, kw: lathe([["0.084 + 0.008 * rand(i)", 0.04], ["0.07 + 0.007 * rand(i)", 0.1], [0, 0.134]], [x, y, z], ["food_lettuce", "food_leaf"], NEAR, turn=["lean", "rand(i) * 90", 0], pick="k % 2", **kw)), crop(5, "mc * 2", "mc", 2, "0.105 + 0.014 * (k % 2)", lambda x, y, z, kw: tube(0.0195, [[0, 0, -0.09], [0, 0, 0.09]], [x, y, z], CUCUMBER, NEAR, turn=["lean", "10 * (rand(i + 5) - 0.5)", 0], pick="tone", **kw)),
-     crop(6, "nu * nd", "nu", "nd", "0.105", lambda x, y, z, kw: box("0.078 + 0.012 * rand(i)", 0.052, 0.06, [x, v(y, -0.026), z], "food_potato", NEAR, turn=["lean", "rand(i + 5) * 170", "10 * rand(i + 6)"], round=0.018, hide="bottom", **kw)), tag("x - cw * 0.22 + cw * 0.44 * rand(i + 70)", gy, gz, "crates", let=dict(c="i", **CR)),
+     box("cw - 0.014", 0.13, "rl - 0.014", ["x", *P("q", "0.066", 0.13)], "crate_", FROM_MID, let=dict(c="i", **CR), count="crates", turn=["lean", 0, 0], hide="top bottom"),
+     sheet(0.01, [["-cw / 2 + 0.013", 0, "rl / 2 - 0.013"], ["cw / 2 - 0.013", 0, "rl / 2 - 0.013"], ["cw / 2 - 0.013", 0, "0.013 - rl / 2"], ["0.013 - cw / 2", 0, "0.013 - rl / 2"]], ["x", *P("q", "0.1", 0)], HEAPS, ALL, let=dict(c="i", **CR), count="crates", turn=["lean", 0, 0], sag=-0.08, pick="kd"),
+     *[top_layer(kind, 8, BRICKS["u"], BRICKS["s"], "0.004", lambda x, y, z, kw, m=m: lathe(ROUND_FRUIT, [x, y, z], m, NEAR, turn=["lean + 50 * (rand(i + 5) - 0.5)", 0, "50 * (rand(i + 6) - 0.5)"], pick="floor(rand(i + 9) * 2.99)", **kw)) for kind, m in ((0, ["food_red", "food_red", "food_blush"]), (4, ["food_orange", "food_orange", "food_tangerine"]))],
+     # hands of bananas: fingers side by side, fanned out from one dark stalk
+     top_layer(1, 10, "(floor(k / 5) - 0.5) * cw * 0.44 + (k % 5 - 2) * 0.021", "(floor(k / 5) - 0.5) * 0.05", "0.032 - 0.004 * abs(k % 5 - 2)", lambda x, y, z, kw: prism(0.034, FINGER, [x, y, z], ["food_yellow", "food_banana"], NEAR, turn=["lean", "90 + 7 * (k % 5 - 2)", 0], round=0.012, pick="k % 2", **kw)),
+     top_layer(1, 2, "(k - 0.5) * cw * 0.44", "(k - 0.5) * 0.05 + 0.092", "0.06", lambda x, y, z, kw: box(0.05, 0.02, 0.03, [x, y, z], "food_stalk", NEAR, turn=["lean - 30", 0, 0], **kw)),
+     top_layer(2, 8, "(k - 3.5) * cw * 0.115", "0.05 * (rand(i + 2) - 0.5)", "0.013 + 0.006 * (k % 2)", lambda x, y, z, kw: lathe([[0, -0.1], [0.0165, 0.055], [0.005, 0.075]], [x, y, z], ["food_orange", "food_carrot"], NEAR, turn=["lean - 90", "8 * (rand(i + 5) - 0.5)", 0], pick="k % 2", **kw)),
+     top_layer(2, 16, "(floor(k / 2) - 3.5) * cw * 0.115 + (k % 2 - 0.5) * 0.012", "0.05 * (rand(floor(i / 2) + 2) - 0.5) - 0.1", "0.02 + 0.006 * (floor(k / 2) % 2)", lambda x, y, z, kw: box(0.014, 0.012, 0.07, [x, y, z], ["food_leaf", "food_lettuce"], NEAR, turn=["lean + 14", "(k % 2 - 0.5) * 50", 0], pick="k % 2", hide="bottom", **kw)),
+     top_layer(3, 4, "(k % 2 - 0.5) * cw * 0.47 + (floor(k / 2) - 0.5) * 0.02", "(floor(k / 2) - 0.5) * rl * 0.43", "0.012", lambda x, y, z, kw: lathe([[0.07, -0.04], [0.093, 0.0], [0.074, 0.05], [0, 0.076]], [x, y, z], "cabbage_leaves", NEAR, turn=["lean + 24 * (rand(i + 5) - 0.5)", "rand(i) * 360", "24 * (rand(i + 6) - 0.5)"], **kw)),
+     top_layer(5, 6, "(k % 3 - 1) * cw * 0.27 + (floor(k / 3) - 0.5) * 0.04", "(floor(k / 3) - 0.5) * rl * 0.42", "0.014", lambda x, y, z, kw: lathe([[0, -0.085], [0.021, -0.066], [0.022, 0.06], [0, 0.085]], [x, y, z], ["food_cucumber", "food_green", "food_cucumber"], NEAR, turn=["lean - 90", "34 * (rand(i + 5) - 0.5)", 0], pick="k % 3", **kw)),
+     top_layer(6, 8, BRICKS["u"], BRICKS["s"], "0.0", lambda x, y, z, kw: box("0.078 + 0.012 * rand(i)", 0.05, 0.06, [x, v(y, -0.02), z], "food_potato", NEAR, turn=["lean", "rand(i + 5) * 170", "10 * rand(i + 6)"], round=0.018, **kw)), tag("x - cw * 0.22 + cw * 0.44 * rand(i + 70)", gy, gz, "crates", let=dict(c="i", **CR)),
      on("roof", [box(0.045, "i < 2 ? 2.2 - yb : 1.93 - yf", 0.045, [f"{sx} * (w / 2 - 0.05)", "i < 2 ? yb - 0.02 : yf - 0.02", "i < 2 ? -d / 2 + 0.05 : d / 2 - 0.05"], "wood", ALL, count=4, round=0.003, hide="top bottom"), box("w / ns + 0.0005", 0.012, "d + 0.2", ["-w / 2 + w / ns * (i + 0.5)", "2.06", 0.04], ["accent", "lacquer_white"], ALL, count="ns", turn=["atan2(0.27, d - 0.1)", 0, 0], pick="i", hide="left right"), box("w / ns + 0.0005", "0.13 + 0.02 * (i % 2)", 0.008, ["-w / 2 + w / ns * (i + 0.5)", "av - 0.14 - 0.02 * (i % 2)", "0.04 + (d / 2 + 0.1) * cos(aw) - 0.004"], ["accent", "lacquer_white"], MID, count="ns", pick="i", hide="left right")])],
     dict(lean="15", cols="max(1, round((w - 0.06) / size))", cw="(w - 0.06) / cols", rows="max(1, round(d / 0.45))", crates="cols * rows", sl="crates > 12 ? 2 : 4", sh="sl == 2 ? 0.112 : 0.05", big="crates > 12 ? 1.45 : 1", slope="(d - 0.02) / cos(lean)", rl="slope / rows", yb="h - 0.15", yf="yb - d * tan(lean)", ym="(yb + yf) / 2 + 0.012", spans="max(1, round(w / 1.6))", nu="max(3, floor((cw - 0.05) / (0.093 * big)))", nd="max(2, round((rl - 0.05) / (0.105 * big)))", mb="max(3, floor((cw - 0.05) / (0.078 * big)))", mc="max(3, floor((cw - 0.05) / (0.08 * big)))", me="max(2, floor(cw / 0.19))", ns="2 * round(w / 0.44) + 1", aw="atan2(0.27, d - 0.1)", av="2.066 - (d / 2 + 0.1) * sin(aw)"),
     over="roof ? 0.2 : 0.05", clear=dict(front=0.8), anchors=[anchor("choose", "stand", ["-w / 2 + 0.03 + cw * (i + 0.5)", 0, "d / 2 + 0.35"], 180, count="cols"), anchor("seller", "stand", [0, 0, "-d / 2 - 0.4"], 0)], facts=[fact("crates", "Caixas", "Crates", "crates")])
@@ -65,7 +78,7 @@ island = recipe("freezer_island", "Freezer island", M + "frozen food island of 1
 
 # ------------------------------------------------------------------ butcher and baker
 Q = tilted(6, "low + 0.024")
-TR = dict(col="c % nt", row="floor(c / nt)", x="-w / 2 + 0.04 + tw * (col + 0.5)", q="rl * (0.5 - row)", kd="(c + 2 * row) % 6")
+TR = dict(col="c % nt", row="floor(c / nt)", x="-w / 2 + 0.04 + tw * (col + 0.5)", q="rl * (0.5 - row)", kd="(col + 4 * row) % 7")
 
 
 def meat(kind, many, make, u="0", s="0", p="0.02"):
@@ -75,18 +88,27 @@ def meat(kind, many, make, u="0", s="0", p="0.02"):
     return on(f"kd == {kind}", [make("x + u", y, z, dict(let=own, count=f"trays * {many}"))])
 
 
+R3 = lambda a: round(a, 4)
+STEAK = [(-0.3, -0.045), (0.1, -0.06), (0.36, -0.035), (0.4, 0.02), (0.3, 0.055), (0.0, 0.05), (-0.22, 0.062), (-0.4, 0.02)]
+COIL = [[R3((0.03 + 0.0128 * q / 3) * math.cos(q * math.pi / 5)), 0, R3((0.03 + 0.0128 * q / 3) * math.sin(q * math.pi / 5))] for q in range(20)]
 case_parts, case_move = showcase("low", "min(0.26, (h - low) * 0.7)", front="front", slab="d * 0.4")
 butcher = recipe("meat_counter", "Meat counter", M + "refrigerated counter of 1.25 to 3.75 m by 90 cm to 1.20 m and 1.20 to 1.30 m high, curved glass, tray of 30 cm, scale for 15 to 30 kg, goods at 0-4 degrees", ["w", "h", "d"],
     [W(1.6, 1.0, 5), D(1.05, 0.85, 1.3), H(1.22, 1.1, 1.4), switch("scale", "Balança", "Scale", True), stuff("front", "Frente", "Front", "lacquer_white", "paint wood metal tile"), ACCENT("safety_red", "Faixa", "Band"), INOX("steel_brushed", "Inox", "Stainless steel")],
     [case_parts, box("w + 0.004", 0.08, 0.01, [0, "low * 0.5", "d / 2 - 0.0005"], "accent", MID), box("w - 0.06", 0.014, "d - 0.07", [0, "low + 0.008", 0], "wall_white", ALL, turn=[6, 0, 0], hide="bottom"), profile([["-(d - 0.07) / 2 * cos(6)", "low - 0.001"], ["0.008 / tan(6)", "low - 0.001"], ["-(d - 0.07) / 2 * cos(6)", "low + 0.011 + (d - 0.07) / 2 * cos(6) * tan(6)"]], "w - 0.06", [0, 0, 0], "wall_white", [0, 1]),
      box("tw - 0.014", 0.014, "rl - 0.02", ["x", *Q("q", "0.0075", 0.014)], "metal", MID, let=dict(c="i", **TR), count="trays", turn=[6, 0, 0]), box("w - 0.1", 0.022, 0.026, [0, *Q("rl * (i - 1)", "0.02", 0.022)], "food_leaf", NEAR, count=3, turn=[6, 0, 0], hide="bottom"),
-     box("tw * 0.8", 0.05, "rl * 0.7", ["x", *Q("q", "0.035", 0.05)], ["food_meat", "food_ham", "food_meat", "food_fat", "food_ham", "food_meat"], FROM_MID, let=dict(c="i", **TR), count="trays", pick="kd", turn=[6, 0, 0], hide="bottom"),
-     meat(0, 5, lambda x, y, z, kw: box("tw * 0.62", 0.024, 0.1, [x, v(y, -0.012), z], "food_meat", NEAR, turn=[-14, "12 * (rand(i) - 0.5)", 0], round=0.006, **kw), s="(k - 2) * 0.062", p="0.04"), meat(0, 5, lambda x, y, z, kw: box(0.014, 0.0245, 0.09, [v(x, "tw * 0.31"), v(y, -0.012), z], "food_fat", NEAR, turn=[-14, "12 * (rand(i) - 0.5)", 0], hide="bottom", **kw), s="(k - 2) * 0.062", p="0.04"),
-     meat(1, 5, lambda x, y, z, kw: tube(0.0175, [[0, 0, -0.13], [0.012, 0.004, -0.045], [0.012, 0.004, 0.045], [0, 0, 0.13]], [x, y, z], ["food_ham", "food_meat"], NEAR, turn=[6, 0, 0], pick="floor(rand(c) * 1.99)", **kw), u="(k - 2) * 0.046", p="0.031"),
-     meat(2, 2, lambda x, y, z, kw: fruit("min(0.1, tw * 0.36)", [x, v(y, -0.03), z], "food_meat", turn=[6, "rand(i) * 90", 0], squash="0.62", **kw), s="(k - 0.5) * 0.17", p="0.016"),
-     meat(3, 4, lambda x, y, z, kw: cyl(0.034, 0.1, [x, v(y, -0.05), z], "food_fat", NEAR, top=0.013, turn=[84, "(k % 2 == 0 ? 20 : -20)", 0], **kw), u="(k % 2 - 0.5) * tw * 0.42", s="(floor(k / 2) - 0.5) * 0.17", p="0.05"), meat(3, 4, lambda x, y, z, kw: cyl(0.0075, 0.05, [v(x, "(k % 2 == 0 ? 0.024 : -0.024)"), v(y, -0.032), v(z, 0.066)], "food_cream", NEAR, turn=[84, "(k % 2 == 0 ? 20 : -20)", 0], **kw), u="(k % 2 - 0.5) * tw * 0.42", s="(floor(k / 2) - 0.5) * 0.17", p="0.05"),
-     meat(4, 4, lambda x, y, z, kw: cyl(0.058, 0.007, [x, v(y, -0.003), z], ["food_ham", "food_fat"], NEAR, turn=[-8, 0, 0], pick="k % 2", **kw), s="(k - 1) * 0.05", p="0.033 + 0.003 * k"), meat(4, 1, lambda x, y, z, kw: cyl(0.05, 0.12, [v(x, 0), v(y, -0.06), z], "food_ham", NEAR, turn=[90, 0, 0], round=0.008, **kw), s="-0.13", p="0.066"),
-     meat(5, 16, lambda x, y, z, kw: box(0.038, 0.034, 0.038, [x, v(y, -0.017), z], ["food_meat", "food_meat", "food_ham"], NEAR, turn=[6, "rand(i) * 90", 0], pick="floor(rand(i + 4) * 2.99)", hide="bottom", **kw), u="(k % 4 - 1.5) * tw * 0.19", s="(floor(k / 4) - 1.5) * 0.066", p="0.033"), tag("x", *Q("q + rl / 2 - 0.035", "0.03", 0.05), "trays", let=dict(c="i", **TR)),
+     # what fills a tray: mince and diced beef in a heap; under the rest a low bed of its own kind
+     sheet(0.01, [["-tw / 2 + 0.016", 0, "rl / 2 - 0.05"], ["tw / 2 - 0.016", 0, "rl / 2 - 0.05"], ["tw / 2 - 0.016", 0, "0.02 - rl / 2"], ["0.016 - tw / 2", 0, "0.02 - rl / 2"]], ["x", *Q("q", "0.02", 0)], ["beef_marbled", "sausage_skin", "frost", "frost", "food_ham", "heap_cubes", "heap_mince"], ALL, let=dict(c="i", **TR), count="trays", when="kd > 4", pick="kd", turn=[6, 0, 0], sag=-0.085), box("tw - 0.036", 0.012, "rl - 0.075", ["x", *Q("q - 0.012", "0.02", 0.012)], ["beef_marbled", "food_leaf", "food_leaf", "frost", "food_leaf"], NEAR, let=dict(c="i", **TR), count="trays", when="kd < 5", pick="kd", turn=[6, 0, 0], hide="bottom"), box("tw - 0.05", 0.05, "rl - 0.12", ["x", *Q("q", "0.045", 0.05)], ["beef_marbled", "sausage_skin", "beef_marbled", "chicken_skin", "food_ham"], FROM_MID, let=dict(c="i", **TR), count="trays", when="kd < 5", pick="kd", turn=[6, 0, 0], hide="bottom"),
+     # steaks laid one on the edge of the next, each with its rim of fat
+     *[meat(0, 5, lambda x, y, z, kw, big=big, m=m, deep=deep: prism(deep, [[f"tw * {R3(a * big + off)}", R3(b * big)] for a, b in STEAK], [x, y, z], m, NEAR, turn=[-70, "8 * (rand(i) - 0.5)", 0], **kw), s="(k - 2) * 0.07 - 0.005", p="0.052") for big, off, m, deep in ((1.0, 0.0, "beef_marbled", 0.024), (1.09, 0.024, "food_fat", 0.0225))],
+     # a coil of sausage
+     meat(1, 1, lambda x, y, z, kw: tube(0.0155, COIL, [x, y, z], "sausage_skin", NEAR, turn=[6, 0, 0], **kw), s="-0.02", p="0.042"),
+     # a joint tied with string
+     meat(2, 1, lambda x, y, z, kw: lathe([[0, -0.15], [0.05, -0.135], [0.068, -0.05], [0.066, 0.06], [0.045, 0.135], [0, 0.145]], [x, y, z], "beef_marbled", NEAR, turn=[96, 0, 0], **kw), s="-0.02", p="0.082"), meat(2, 5, lambda x, y, z, kw: lathe([["0.0695 - 0.004 * abs(k - 2)", -0.0025], ["0.0695 - 0.004 * abs(k - 2)", 0.0025]], [x, y, z], "food_cream", NEAR, turn=[96, 0, 0], **kw), s="(k - 2) * 0.052 - 0.02", p="0.082"),
+     # plucked birds, breast up, legs drawn in
+     meat(3, 2, lambda x, y, z, kw: lathe([[0, -0.1], [0.05, -0.085], [0.07, -0.01], [0.045, 0.075], [0, 0.095]], [x, y, z], "chicken_skin", NEAR, turn=[84, 0, 0], **kw), s="(k - 0.5) * 0.21 - 0.02", p="0.078"),
+     meat(3, 4, lambda x, y, z, kw: lathe([[0, -0.05], [0.031, -0.02], [0.012, 0.045], [0.014, 0.06]], [x, y, z], "chicken_skin", NEAR, turn=[70, "(k % 2 == 0 ? 24 : -24)", 0], **kw), u="(k % 2 - 0.5) * 0.112", s="(floor(k / 2) - 0.5) * 0.21 + 0.025", p="0.085"),
+     # sliced ham in front of the piece it comes from
+     meat(4, 4, lambda x, y, z, kw: cyl(0.062, 0.006, [x, v(y, -0.003), z], ["food_ham", "food_fat"], NEAR, turn=[-14, 0, 0], pick="k % 2", **kw), s="(k - 1) * 0.045", p="0.036 + 0.003 * k"), meat(4, 1, lambda x, y, z, kw: cyl(0.066, 0.13, [x, v(y, -0.065), z], "food_ham", NEAR, turn=[90, 0, 0], **kw), s="-0.14", p="0.082"), tag("x", *Q("q + rl / 2 - 0.035", "0.03", 0.05), "trays", let=dict(c="i", **TR)),
      on("scale", [box(0.3, 0.06, 0.27, ["xs", "h + 0.001", "-d / 2 + 0.2"], "plastic_white", MID, round=0.008), cyl(0.05, 0.012, ["xs", "h + 0.06", "-d / 2 + 0.2"], "plastic_black", NEAR), box(0.31, 0.01, 0.25, ["xs", "h + 0.072", "-d / 2 + 0.2"], "metal", MID, round=0.003), box(0.035, 0.36, 0.03, ["xs", "h + 0.05", "-d / 2 + 0.052"], "plastic_white", MID, round=0.004), box(0.25, 0.11, 0.05, ["xs", "h + 0.38", "-d / 2 + 0.052"], "plastic_white", MID, round=0.006), box(0.2, 0.055, 0.002, ["xs", "h + 0.41", "-d / 2 + 0.0775"], "screen_dark", NEAR, hide="back"), digit("k == 0 ? 0 : floor(rand(k + 6) * 9.99)", 0.03, ["xs - 0.05 + 0.034 * k + (k > 0 ? 0.008 : 0)", "h + 0.422", "-d / 2 + 0.0792"], "led_green", count=4, let=dict(k="i"), r=0.08), box(0.004, 0.004, 0.001, ["xs - 0.029", "h + 0.422", "-d / 2 + 0.079"], "led_green", NEAR, hide="back")])],
     dict(low="h * 0.62", mg="max(1, round(w / 1.25))", nt="max(2, round((w - 0.08) / 0.31))", tw="(w - 0.08) / nt", trays="nt * 2", rl="(d - 0.1) / 2 / cos(6)", xs="w / 2 - 0.3"), over="scale ? 0.51 : 0.02", clear=dict(front=0.9, back=1.0), moving=[case_move], lights=[CASE_LIGHT],
     anchors=[anchor("choose", "stand", ["-w / 2 + w / mg * (i + 0.5)", 0, "d / 2 + 0.4"], 180, count="mg"), anchor("butcher", "stand", [0, 0, "-d / 2 - 0.4"], 0), anchor("weigh", "hand", ["xs", "h + 0.1", "-d / 2 + 0.2"], 0, when="scale"), anchor("power", "power", [0, 0.1, "-d / 2"], 180)], facts=[fact("trays", "Bandejas", "Trays", "trays")])

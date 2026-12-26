@@ -216,12 +216,12 @@ ribs = [part("tube", "pb", MID, (0, 0, 0), points=[[-0.11, -0.03], [0.11, -0.03]
 E8 = lambda parts, r, y, half=False: ring(8, f"(k + {0.5 if half else 0}) * 45", r, y, parts)
 
 
-def tier(r, y, tall, colours):
+def tier(r, y, tall, colours, bore=None):
     """Eight sides of the column: an arched field with a lattice over it, a gold line round it, bulbs up every edge."""
     wide, top = R4(r * 0.4142 - 0.15), f"({tall}) - 0.24"
     arch_ = [[-wide, 0.1], [wide, 0.1], [wide, top, 0, 0.1], [-wide, top]]
     zig = lambda way: [[way * wide * (1 if q % 2 == 0 else -1), f"0.1 + ({top} - 0.1) * {q / 4:.4f}", 0] for q in range(5)]
-    return [drum(r, y, tall, "pa", ALL), E8([prism(0.02, arch_, [0, 0, 0.006], colours, MID, pick="k"), rod(0.018, [[-wide, 0.1, 0], [wide, 0.1, 0], [wide, top, 0], [wide * 0.6, f"{top} + 0.075", 0], [0, f"{top} + 0.105", 0], [-wide * 0.6, f"{top} + 0.075", 0], [-wide, top, 0], [-wide, 0.1, 0]], "fair_gold", [0, 0, 0.018], NEAR), rod(0.01, zig(1) + zig(-1)[::-1], "fair_gold", [0, 0, 0.022], NEAR, 3)], r, y),
+    return [drum(r, y, tall, "pa", ALL, bore), E8([prism(0.02, arch_, [0, 0, 0.006], colours, MID, pick="k"), rod(0.018, [[-wide, 0.1, 0], [wide, 0.1, 0], [wide, top, 0], [wide * 0.6, f"{top} + 0.075", 0], [0, f"{top} + 0.105", 0], [-wide * 0.6, f"{top} + 0.075", 0], [-wide, top, 0], [-wide, 0.1, 0]], "fair_gold", [0, 0, 0.018], NEAR), rod(0.01, zig(1) + zig(-1)[::-1], "fair_gold", [0, 0, 0.022], NEAR, 3)], r, y),
             E8([bulbs([[0, 0.04, 0], [0, f"({tall}) - 0.02", 0]], "up")], r * C8, y, True)]
 
 
@@ -249,7 +249,7 @@ def stage(r, top, tall, colours):
 
 OUTER = "(yh - 0.68)"  # the top of the outer column
 telescope = [rides_on("lift_a", stage(1.03, f"{OUTER} + 0.03", "up_ / 2 + 0.42", ["enamel_turquoise", "enamel_pink"])), rides_on("lift", stage(0.9, "yh - 0.3", "up_ / 2 + 0.72", ["enamel_pink", "enamel_turquoise"]), lathe([[0.9, "yh - 0.3"], [0.8, "yh - 0.12"], [0.5, "yh + 0.02"], [0, "yh + 0.06"]], [0, 0, 0], "steel_brushed", NEAR)),
-             drum(1.5, "dk + 2.16", 0.06, "pb", MID), drum(1.2, f"{OUTER} - 0.03", 0.06, "fair_gold", MID, bore=1.105)]  # a collar: the middle tube slides through it
+             drum(1.5, "dk + 2.16", 0.06, "pb", MID), drum(1.2, f"{OUTER} - 0.03", 0.06, "fair_gold", MID, 1.105)]  # a collar: the middle tube slides through it
 
 # ------------------------------------------------------------------ the roof
 roof = [
@@ -332,7 +332,7 @@ LEAN, FLIGHT = 8, 40  # how far the crown leans while it runs, how far the chair
 swing = recipe("chair_swing", "Flying chairs", "Market sizes: rotating chain swing for 40 to 56 people, 18 to 20 m in diameter at rest and 21 to 22 m with the chairs in the air, 9 to 10 m high at rest, crown of 11 to 13 m that rises 1 to 3 m and leans while it turns; here with chains of 5 to 9 m, chair of 50 cm at 55 cm above the floor on four chains, one turn in 6 to 7 s", ["w", "top_", "w"],
     [length("w", "Diâmetro com a grade", "Diameter with its fence", 22.4, 20, 26, "r"), length("chains", "Correntes", "Chains", 8, 5, 9, "y", at=["0", "h_", "0"]), length("rise", "Subida da coroa", "Rise of the crown", 3.4, 3.2, 4.5), count("rows", "Fileiras de cadeiras", "Rings of chairs", 3, 1, 3), PAINT("pa", "Painéis e coluna", "Boards and column", "scroll_ivory"), PAINT("pb", "Nervuras e colar", "Ribs and collar", "enamel_red"), PAINT("pc", "Fundo das pinturas", "Ground of the paintings", "panel_scroll_blue"), stuff("seat", "Assentos", "Seats", "enamel_orange", "paint plastic"), PAINT("metal", "Grade", "Fence rails", "lacquer_white"), switch("lit", "Lâmpadas", "Bulbs", True), switch("fence", "Grade em volta", "Fence round it", True)],
     [deck, fences(), gate_sign, cabin, ring(8, "k * 45", 1.77, "dk + 2.2", skirt), E8([bulbs([[0, 0.13, -0.05], [0, 0.93, -0.444]], "up")], 1.77 * C8, "dk + 2.2", True), E8([bulbs([[-0.75, 0.0, 0.0], [0.75, 0.0, 0.0]], "right", rows=2)], 1.76, "dk + 2.2"),
-     tier(1.26, "y1", "tc", ["enamel_pink", "enamel_turquoise"]), tier(1.16, "y1 + tc", "tc", ["enamel_turquoise", "enamel_pink"]), drum(1.31, "y1 + tc - 0.05", 0.1, "pb", ALL), drum(1.36, "y1 - 0.05", 0.12, "fair_gold", MID), telescope,
+     tier(1.26, "y1", "tc", ["enamel_pink", "enamel_turquoise"]), tier(1.16, "y1 + tc", "tc", ["enamel_turquoise", "enamel_pink"], 1.105), drum(1.31, "y1 + tc - 0.05", 0.1, "pb", ALL), drum(1.36, "y1 - 0.05", 0.12, "fair_gold", MID), telescope,
      rides_on("spin", collar, roof), bay(boards, "rb", "yb"), bay(posts, "rb * cf", "yb", True), bay(short, "rh", "yh"), bay(long_, "rm", "ym"), bay(ribs, 0, 0, True), bay([box("2 * rm * tn", 0.12, 0.1, [0, -0.07, 0], "pb", MID, hide="top left right")], "rm", "ym"), chairs],
     dict(rf="w / 2 - 0.8", dk="0.3", rb="rf * 0.55", ns="clamp(2 * round(rb), 10, 14)", cf="1 / cos(180 / ns)", tn="tan(180 / ns)", bw="2 * rb * tn", yb="chains + 1.86", h_="yb + 2.88", yh="yb - 0.8", rh="1.55", rm="rh + (rb - rh) * 0.33", ym="yb - 0.36", la="sqrt((ym - yh) * (ym - yh) + (rm - rh) * (rm - rh))", lb="sqrt((yb - ym) * (yb - ym) + (rb - rm) * (rb - rm))",
          ta="90 - atan2(ym - yh, rm - rh)", sta="sin(ta)", cta="cos(ta)", tb="90 - atan2(yb - ym, rb - rm)", stb="sin(tb)", ctb="cos(tb)", bt="13", sbt="sin(bt)", cbt="cos(bt)", bs="-23.8", sbs="sin(bs)", cbs="cos(bs)",

@@ -139,7 +139,7 @@ over_head = [
     bays([box(0.1, 0.16, "rb - 0.75", [0, 0.06, "(rb + 0.6) / 2"], "oak_natural", MID), rod(0.028, [[0, 0.2, "rb - 0.3"], [0, "(yt - yb) * 0.42 + 0.35", "rb * 0.6"], [0, 0.2, "rb * 0.45"], [0, "(yt - yb) * 0.72 + 0.2", "rb * 0.3"]], "oak_natural", lv=NEAR), bulbs([[0, 0.055, "rc"], [0, 0.055, "rb - 0.2"]], "down")], 0, "yb"),
     *[spins(lathe([[f"{r} - 0.05", "yb + 0.05"], [f"{r} + 0.05", "yb + 0.05"], [f"{r} + 0.05", "yb + 0.2"]], [0, 0, 0], "oak_natural", NEAR), circle(r, "yb + 0.045", "down", n=24, lv=NEAR)) for r in ("(r0 - 0.46)", "(r0 - 1.38)")],
     # the lantern: lights all round, a cap in leaves, a ball and a flag
-    spins(lathe([[RT, "yt - 0.05"], [RT, "yt + 0.37"]], [0, 0, 0], "pa", ALL), lathe([[RT + 0.12, "yt + 0.37"], [RT * 0.6, "yt + 0.66"], [0.2, "yt + 0.88"], [0, "yt + 1.02"]], [0, 0, 0], "canvas_a", ALL), circle(RT + 0.06, "yt + 0.32", n=18, lv=NEAR), lathe([[0.03, "yt + 0.95"], [0.15, "yt + 1.08"], [0.02, "yt + 1.24"]], [0, 0, 0], "fair_gold", NEAR),
+    spins(lathe([[0, "yt - 0.05"], [RT, "yt - 0.05"], [RT, "yt + 0.37"]], [0, 0, 0], "pa", ALL), lathe([[RT + 0.12, "yt + 0.37"], [RT * 0.6, "yt + 0.66"], [0.2, "yt + 0.88"], [0, "yt + 1.02"]], [0, 0, 0], "canvas_a", ALL), circle(RT + 0.06, "yt + 0.32", n=18, lv=NEAR), lathe([[0.03, "yt + 0.95"], [0.15, "yt + 1.08"], [0.02, "yt + 1.24"]], [0, 0, 0], "fair_gold", NEAR),
           cyl(0.014, "h - yt - 1.2", [0, "yt + 1.2", 0], "fair_gold", MID), prism(0.008, [[0.012, -0.3], [0.28, -0.24], [0.56, -0.16], [0.28, -0.08], [0.012, -0.02]], [0, "h", 0], "pa", MID))]
 
 # ------------------------------------------------------------------ the middle: shutters with mirrors, lit windows above

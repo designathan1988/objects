@@ -646,14 +646,15 @@ def soy_leaf(b, at, way, l, f):
 
 
 def berries(seed=26):
-    """Fruit in bunches along a twig."""
+    """Fruit in tight knots round a twig, one knot at every joint: coffee."""
     b = Board(1, seed)
     r = b.chance
-    for k in range(6):
-        y = 0.1 + 0.155 * k
-        for j in range(9):
-            a, far = r.random() * 6.28, 0.10 * np.sqrt(r.random())
-            b.ball((far * np.cos(a) * 1.25, y + far * np.sin(a) * 0.55), 0.052 * (0.85 + 0.3 * r.random()), 0.75 + 0.5 * j / 9)
+    b.stem([(0, 0.02), (0.01, 0.5), (0, 0.98)], 0.018, 0.012, 0.5, 0)
+    for k in range(4):
+        y = 0.14 + 0.24 * k
+        for j in range(19):
+            a, far = j * 2.4 + r.random(), 0.115 * np.sqrt(1 - j / 19)
+            b.ball((far * np.cos(a) * 1.15, y + far * np.sin(a) * 0.72), 0.041 * (0.85 + 0.3 * r.random()), 0.45 + 0.85 * j / 19)
     return b
 
 

@@ -127,17 +127,17 @@ topiary = recipe("hedge_plant", "Clipped shrub", M + "boxwood or myrtle clipped 
 
 # ------------------------------------------------------------------ flowers
 rim = lambda n_, long, deep, x, z, **k: box(f"{long} / {n_} - 0.006", "hr + 0.012 * rand(i + 5) * (edge == 1 ? 1 : 0)", deep, [x, 0, z], "rim", MID, round="edge == 1 ? 0.018 : 0.005", hide="bottom", **k)
-IN_BED = dict(jit="layout == 0 ? 0.8 : 0.25", ux="(i % gx + 0.5 + jit * (rand(i * 11 + 91) - 0.5)) / gx - 0.5", uz="(floor(i / gx) + 0.5 + jit * (rand(i * 11 + 92) - 0.5)) / gz - 0.5", px="ux * (a - min(hs * 0.7, a * 0.6))", pz="uz * (b - min(hs * 0.7, b * 0.6))")
+IN_BED = dict(jit="layout == 0 ? 0.8 : 0.25", ux="(i % beds % gx + 0.5 + jit * (rand(i * 11 + 91) - 0.5)) / gx - 0.5", uz="(floor(i % beds / gx) + 0.5 + jit * (rand(i * 11 + 92) - 0.5)) / gz - 0.5", px="ux * (a - min(hs * 0.7, a * 0.6))", pz="uz * (b - min(hs * 0.7, b * 0.6))")
 HIGH = dict(IN_BED, hy="h - 0.03 - 0.2 * h * rand(i * 11 + 30)", qx="px", qz="pz")  # the bunches on top, and those that fill in between them
 LOW = dict(IN_BED, hy="h - 0.05 - 0.36 * h * rand(i * 11 + 40)", qx="px + hs * 1.1 * (rand(i * 11 + 41) - 0.5)", qz="pz + hs * (layout == 1 ? 0.2 : 1.1) * (rand(i * 11 + 42) - 0.5)")
 
 
-def bunches(picture, m, k, spot, size, levels, lift=0, **more):
+def bunches(picture, m, k, spot, size, levels, lift=0, each=1, **more):
     seed = 31 if spot is HIGH else 43
-    return lying(picture, m, f"kind == {k} ? beds : 0", spot, [f"qx + {lift} * ce * sa", f"hy + {lift} * se", f"qz + {lift} * ce * ca"], f"{'72 + 16' if spot is HIGH else '52 + 34'} * rand(i * 11 + {seed})", f"atan2(qx, qz) + 70 * (rand(i * 11 + {seed + 1}) - 0.5)", f"hs * {size}", levels, spin="77 * i", **more)
+    return lying(picture, m, f"kind == {k} ? {each} * beds : 0", spot, [f"qx + {lift} * ce * sa", f"hy + {lift} * se", f"qz + {lift} * ce * ca"], f"{'46 + 38' if spot is HIGH else '30 + 44'} * rand(i * 11 + {seed})", f"atan2(qx, qz) + 70 * (rand(i * 11 + {seed + 1}) - 0.5)", f"hs * {size}", levels, spin="77 * i", **more)
 
 
-COLOURS = dict(m=["flower", "flower2"], pick="layout == 1 ? floor(i / gx) % 2 : rand(i * 11 + 33) < 0.5 ? 0 : 1")
+COLOURS = dict(m=["flower", "flower2"], pick="layout == 1 ? floor(i % beds / gx) % 2 : rand(i * 11 + 33) < 0.5 ? 0 : 1")
 flower_bed = recipe("flower_bed", "Flower bed", M + "flower bed with soil 5 to 10 cm above the floor, flowers 15 to 60 cm high, one plant every 15 to 25 cm, edging of 6 to 15 cm", ["w", "h", "d"],
     [W(1.4, 0.5, 5), D(1.4, 0.5, 5), H(0.4, 0.22, 0.8), choice("kind", "Flor", "Flower", "daisy", ("daisy", "Margarida", "Daisy"), ("marigold", "Cravo-de-defunto", "Marigold"), ("bunch", "Beijinho", "Busy lizzie")), choice("layout", "Disposição", "Layout", "mixed", ("mixed", "Misturadas", "Mixed"), ("rows", "Em fileiras", "In rows")),
      choice("edge", "Borda", "Edge", "stones", ("none", "Sem borda", "None"), ("stones", "Pedras", "Stones"), ("bricks", "Tijolos", "Bricks"), ("timber", "Madeira", "Timber")), DENSE(0.8), FLOWER("flower_white", pt="Primeira cor", en="First colour"), FLOWER("flower_pink", id="flower2", pt="Segunda cor", en="Second colour"), LEAF("leaf_fresh"), stuff("rim", "Material da borda", "Edge material", "granite_grey", "stone clay masonry wood", "edge > 0")],
@@ -146,10 +146,10 @@ flower_bed = recipe("flower_bed", "Flower bed", M + "flower bed with soil 5 to 1
      box("i < 2 ? w : eg", "hr", "i < 2 ? eg : d - 2 * eg", ["i < 2 ? 0 : (i == 2 ? 1 : -1) * (w / 2 - eg / 2)", 0, "i < 2 ? (i == 0 ? 1 : -1) * (d / 2 - eg / 2) : 0"], "rim", FAR, count="edge > 0 ? 4 : 0", hide="bottom"),
      lying("bush", "leaf", "beds", IN_BED, ["px", "0.09 + (h - 0.2) * (0.3 + 0.35 * rand(i * 11 + 20))", "pz"], "60 + 28 * rand(i * 11 + 21)", "atan2(ux, uz) + 90 * (rand(i * 11 + 22) - 0.5)", "hs * 1.25", ALL),
      rising("crown_smallleaf", "leaf", "beds * 2", dict(px="(rand(i * 11 + 91) - 0.5) * (a - min(h * 0.7, a * 0.6))", pz="(rand(i * 11 + 92) - 0.5) * (b - min(h * 0.7, b * 0.6))"), ["px", 0.075, "pz"], "8 + 30 * open_ * rand(i * 11 + 23)", "atan2(px, pz) + 160 * (rand(i * 11 + 24) - 0.5)", "min(h - 0.12, min(a, b) * 0.6) * (0.7 + 0.2 * rand(i * 11 + 25))", "(h - 0.12) * (0.75 + 0.2 * rand(i * 11 + 26))", NEAR),
-     [[bunches(pic, k=k, spot=HIGH, size=high, levels=ALL, **COLOURS), bunches(pic, k=k, spot=LOW, size=low, levels=NEAR, **COLOURS)] for k, (pic, high, low) in enumerate((("daisies", 0.95, 0.75), ("pompom", 0.55, 0.45), ("posy", 0.95, 0.75)))],
+     [[bunches(pic, k=k, spot=HIGH, size=high, levels=ALL, each=2, **COLOURS), bunches(pic, k=k, spot=LOW, size=low, levels=NEAR, **COLOURS)] for k, (pic, high, low) in enumerate((("daisies", 0.62, 0.5), ("pompom", 0.45, 0.36), ("posy", 0.62, 0.5)))],
      # the hearts of the daisies: the same cards again, a hair in front
-     bunches("daisies_heart", "flower_heart", 0, HIGH, 0.95, MID, 0.004), bunches("daisies_heart", "flower_heart", 0, LOW, 0.75, NEAR, 0.004)],
-    dict(eg="edge == 0 ? 0 : edge == 3 ? 0.05 : 0.1", hr="edge == 1 ? 0.1 : edge == 2 ? 0.09 : 0.12", a="w - 2 * eg", b="d - 2 * eg", nx="clamp(round(w / (edge == 1 ? 0.3 : edge == 2 ? 0.21 : 1.4)), 1, 12)", nz="clamp(round((d - 2 * eg) / (edge == 1 ? 0.3 : edge == 2 ? 0.21 : 1.4)), 1, 12)", cells="clamp(round(min(a * b, 1.58) * (16 + 28 * dense)), 6, 70)", gx="max(1, round(sqrt(cells * a / b)))", gz="max(1, round(cells / gx))", beds="gx * gz", hs="clamp(sqrt(a * b / beds) * 1.45, 0.16, 0.62)", open_="clamp(min(a, b) / h * 0.4, 0.2, 1)"),
+     bunches("daisies_heart", "flower_heart", 0, HIGH, 0.62, MID, 0.004, each=2), bunches("daisies_heart", "flower_heart", 0, LOW, 0.5, NEAR, 0.004)],
+    dict(eg="edge == 0 ? 0 : edge == 3 ? 0.05 : 0.1", hr="edge == 1 ? 0.1 : edge == 2 ? 0.09 : 0.12", a="w - 2 * eg", b="d - 2 * eg", nx="clamp(round(w / (edge == 1 ? 0.3 : edge == 2 ? 0.21 : 1.4)), 1, 12)", nz="clamp(round((d - 2 * eg) / (edge == 1 ? 0.3 : edge == 2 ? 0.21 : 1.4)), 1, 12)", cells="clamp(round(min(a * b, 1.58) * (14 + 24 * dense)), 6, 56)", gx="max(1, round(sqrt(cells * a / b)))", gz="max(1, round(cells / gx))", beds="gx * gz", hs="clamp(sqrt(a * b / beds) * 1.45, 0.16, 0.62)", open_="clamp(min(a, b) / h * 0.4, 0.2, 1)"),
     over="0.66 * hs", loose=True, facts=[area(), fact("seedlings", "Mudas", "Seedlings", "round(a * b * 25)")])
 
 THREE = [FLOWER("flower_red", pt="Primeira cor", en="First colour"), FLOWER("flower_white", id="flower2", pt="Segunda cor", en="Second colour"), FLOWER("flower_purple", id="flower3", pt="Terceira cor", en="Third colour")]
@@ -159,7 +159,7 @@ wild = recipe("wildflowers", "Wildflowers", M + "wildflowers of 20 cm to 1.00 m,
     [rising("arching", "leaf", "many", dict(SPOT, s_="h * (0.66 + 0.3 * rand(i * 11 + 1))"), ["ux * (w - min(w * 0.7, s_ * 0.7))", 0, "uz * (d - min(d * 0.7, s_ * 0.7))"], "4 + 16 * open_ * rand(i * 11 + 2)", "atan2(ux, uz) + 200 * (rand(i * 11 + 3) - 0.5)", "min(s_, slim * 0.7)", "s_ * 0.86", ALL),
      rising("turf", "leaf", "round(many * 1.4)", dict(s_="h * (0.35 + 0.3 * rand(i * 11 + 6))", px="(rand(i * 11 + 4) - 0.5) * (w - min(w * 0.7, s_ * 0.9))", pz="(rand(i * 11 + 5) - 0.5) * (d - min(d * 0.7, s_ * 0.9))"), ["px", 0, "pz"], "10 * open_ + 26 * open_ * rand(i * 11 + 7)", "atan2(px, pz) + 200 * (rand(i * 11 + 8) - 0.5)", "min(s_ * 1.3, slim * 0.7)", "s_", NEAR),
      tube(0.0022, [[0, 0, 0], ["-tx * 0.4", "sh * 0.5", "-tz * 0.4"], ["tx", "sh", "tz"]], ["px", 0, "pz"], "leaf_fresh", NEAR, let=HEAD_AT, count="heads"),
-     [lying(pic, name, "heads", HEAD_AT, ["px + tx", "sh + 0.004", "pz + tz"], "52 + 34 * rand(i * 11 + 53)", "360 * rand(i * 11 + 54)", f"{size} * (0.8 + 0.5 * rand(i * 11 + 55))", MID, when=f"kind_ == {k}") for k, (pic, name, size) in enumerate((("hibiscus", "flower", 0.095), ("daisy", "flower2", 0.085), ("posy", "flower3", 0.1)))],
+     [lying(pic, name, "heads", HEAD_AT, ["px + tx", "sh + 0.004", "pz + tz"], "24 + 44 * rand(i * 11 + 53)", "360 * rand(i * 11 + 54)", f"{size} * (0.8 + 0.5 * rand(i * 11 + 55))", MID, when=f"kind_ == {k}") for k, (pic, name, size) in enumerate((("hibiscus", "flower", 0.095), ("daisy", "flower2", 0.085), ("posy", "flower3", 0.1)))],
      cyl(0.013, 0.008, ["px + tx", "sh + 0.003", "pz + tz"], "flower_heart", NEAR, top=0.006, let=HEAD_AT, count="heads", when="kind_ == 1"),
      [lying("posy", name, "round(heads * 0.5)", HEAD_AT, ["px + tx", "sh", "pz + tz"], "50 + 30 * rand(i * 11 + 56)", "360 * rand(i * 11 + 57)", 0.16, FAR, when=f"kind_ == {k}") for k, name in enumerate(("flower", "flower2", "flower3"))]],
     dict(many="clamp(round(w * d * (14 + 20 * dense)), 8, 110)", heads="round(bloom * clamp(w * d * 52, 12, 110))", slim="min(w, d)", open_="clamp(slim / h * 0.6, 0.2, 1)"), over="0.07 + 0.17 * h", loose=True, facts=[area()])
@@ -204,8 +204,8 @@ ornamental = recipe("ornamental_grass", "Ornamental grass", M + "pampas grass of
 
 # ------------------------------------------------------------------ ferns
 fern = recipe("fern", "Fern", M + "fern 30 cm to 1.20 m high, fronds of 40 cm to 1.30 m by 12 to 30 cm, 12 to 30 in each clump, one clump every 80 cm to 1.20 m", ["w", "h", "d"],
-    [W(1.2, 0.4, 4), D(1.2, 0.4, 4), H(0.7, 0.25, 1.3), DENSE(), angle("droop", "Caimento das frondes", "Droop of the fronds", 85, 40, 110), LEAF("leaf_fresh")],
-    [arch("fern", "leaf", "plants * each", dict(HOLD("each"), t_="(k_ + 0.5) / each", lg="min(rx * 1.65, ry / 0.74 * (1 - t_) + rx / 0.86 * t_) * (0.82 + 0.18 * rand(i * 11 + 1))"), ["bx", 0.01, "bz"], "k_ * 137.508 + 24 * rand(i * 11 + 2) + c_ * 50", "lg * (0.25 + 0.05 * rand(i * 11 + 3))", "lg", "24 * t_ + 9 * rand(i * 11 + 4)", "l0 + droop * (0.86 + 0.42 * t_) + 20 * (rand(i * 11 + 5) - 0.5)", ALL),
+    [W(1.2, 0.4, 4), D(1.2, 0.4, 4), H(0.7, 0.25, 1.3), DENSE(), angle("droop", "Caimento das frondes", "Droop of the fronds", 105, 50, 130), LEAF("leaf_fresh")],
+    [arch("fern", "leaf", "plants * each", dict(HOLD("each"), t_="(k_ + 0.5) / each", lg="min(rx * 1.65, ry / 0.74 * (1 - t_) + rx / 0.86 * t_) * (0.82 + 0.18 * rand(i * 11 + 1))"), ["bx", 0.01, "bz"], "k_ * 137.508 + 24 * rand(i * 11 + 2) + c_ * 50", "lg * (0.25 + 0.05 * rand(i * 11 + 3))", "lg", "24 * t_ + 9 * rand(i * 11 + 4)", "l0 + droop * (0.92 + 0.36 * t_) + 20 * (rand(i * 11 + 5) - 0.5)", ALL),
      # the young ones, still curled at the tip
      tube("0.0035 + 0.002 * rand(i + 30)", [[0, 0, 0], [0, "cr", 0], [0, "cr + 0.03", 0.012], [0, "cr + 0.04", 0.034], [0, "cr + 0.024", 0.048], [0, "cr + 0.008", 0.036], [0, "cr + 0.016", 0.022]], ["bx + 0.02 * sin(i * 80)", 0, "bz + 0.02 * cos(i * 80)"], "leaf_fresh", NEAR, let=dict(HOLD(3), cr="ry * (0.22 + 0.24 * rand(i + 31))"), count="3 * plants", turn=[0, "i * 100 + 40 * rand(i + 32)", 0]),
      cyl("0.05 + 0.02 * rand(i + 8)", 0.05, ["bx", 0, "bz"], "trunk_fern", MID, top=0.03, count="plants", let=HOLD(1))],
@@ -224,7 +224,7 @@ tree_fern = recipe("tree_fern", "Tree fern", M + "tree fern of 1.50 to 6.00 m, t
 # ------------------------------------------------------------------ bamboo
 # a cane: joint after joint along a curve that leans out more and more towards its tip
 CANE = dict(ang="c_ * 137.508 + 30 * rand(c_ * 7 + 1)", far="sqrt((c_ + 0.5) / canes)", hc="h * (1 - 0.3 * far * rand(c_ * 7 + 2)) * 0.99", out="(0.3 + 0.7 * far) * (0.6 + 0.4 * rand(c_ * 7 + 3))", rc="thick / 2 * (0.75 + 0.4 * rand(c_ * 7 + 4))")
-AT = lambda q: [f"((far * foot_x + out * reach_x * pow({q}, 2.6)) * sin(ang))", f"(hc * ({q}) * (1 - 0.13 * pow({q}, 3)))", f"((far * foot_z + out * reach_z * pow({q}, 2.6)) * cos(ang))"]
+AT = lambda q: [f"((far * foot_x + out * reach_x * pow({q}, 2.6)) * sin(ang))", f"(hc * ({q}) * (1 - 0.24 * pow({q}, 4)))", f"((far * foot_z + out * reach_z * pow({q}, 2.6)) * cos(ang))"]
 JOINT = dict(c_="floor(i / joints)", k_="i % joints", **CANE, **{f"{a}{j}": f for j, q in enumerate(("(k_ * 0.62 / joints)", "((k_ + 1) * 0.62 / joints)")) for a, f in zip("xyz", AT(q))}, flat_="sqrt(pow(x1 - x0, 2) + pow(z1 - z0, 2))", sl="sqrt(pow(flat_, 2) + pow(y1 - y0, 2))")
 curve = lambda qs: [AT(q) for q in qs]
 
@@ -237,7 +237,7 @@ def sprays(many, seed, low, size, levels):
 
 
 bamboo = recipe("bamboo", "Bamboo", M + "culms 2 to 12 cm in diameter and 2 to 15 m high, nodes every 25 to 50 cm, leaves of 8 to 25 cm, clump that opens out at the top", ["w", "h", "d"],
-    [W(2.4, 0.8, 6), D(2.4, 0.8, 6), H(5, 1.5, 12), length("thick", "Grossura dos colmos", "Cane thickness", 0.05, 0.015, 0.14), DENSE(), LEAF("leaf_fresh"), stuff("cane", "Cor dos colmos", "Cane colour", "cane_yellow", "cane")],
+    [W(4.2, 0.8, 7), D(4.2, 0.8, 7), H(6.5, 1.5, 12), length("thick", "Grossura dos colmos", "Cane thickness", 0.05, 0.015, 0.14), DENSE(), LEAF("leaf_fresh"), stuff("cane", "Cor dos colmos", "Cane colour", "cane_yellow", "cane")],
     [cyl("rc * (1 - 0.3 * k_ / joints)", "sl - 0.003", ["(x0 + x1) / 2", "(y0 + y1) / 2 - sl / 2", "(z0 + z1) / 2"], "cane", NEAR, top="rc * (0.84 - 0.3 * k_ / joints)", count="canes * joints", let=JOINT, turn=["atan2(flat_, y1 - y0)", "atan2(x1 - x0, z1 - z0)", 0]),
      tube("rc * 0.48", curve(("0.61", "0.78", "0.9", "1")), [0, 0, 0], "cane", NEAR, count="canes", let=dict(c_="i", **CANE)), tube("rc * 0.84", curve(("0", "0.62")), [0, 0, 0], "cane", [1, 1], count="canes", let=dict(c_="i", **CANE)), tube("rc * 0.5", curve(("0.62", "0.85", "1")), [0, 0, 0], "cane", [1, 1], count="canes", let=dict(c_="i", **CANE)),
      tube("rc * 0.8", curve(("0", "0.6", "1")), [0, 0, 0], "cane", FAR, count="min(8, canes)", let=dict(c_="i", **CANE)),
