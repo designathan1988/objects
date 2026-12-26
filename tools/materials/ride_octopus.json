@@ -1,0 +1,15 @@
+{"materials": [
+["octo_blue", "paint", "#1f7fd0", null, 0.25, 0.15, "paint", ["Azul metálico", "Metallic blue"]],
+["octo_pale", "paint", "#8fd0ee", null, 0.3, 0.05, null, null],
+["octo_shade", "paint", "#12508f", null, 0.3, 0.1, null, null],
+["lip_red", "paint", "#d4141f", null, 0.22, 0, null, null],
+["sea_deep", "paint", "#0f4f8c", null, 0.42, 0, null, null],
+["sea_blue", "paint", "#2f86c9", null, 0.42, 0, null, null],
+["sea_foam", "paint", "#e6f1f2", null, 0.42, 0, null, null],
+["sea_green", "paint", "#17898c", null, 0.42, 0, null, null],
+["sea_sky", "paint", "#8ecbe6", null, 0.45, 0, null, null],
+["sea_sand", "paint", "#e6cf97", null, 0.5, 0, null, null],
+["deck_blue", "metal", "#3a82c4", "tread_plate", 0.45, 0.1, null, null],
+["deck_teal", "metal", "#3aa09c", "tread_plate", 0.45, 0.1, null, null],
+["deck_white", "metal", "#e4e8e6", "tread_plate", 0.45, 0.1, null, null]
+]}

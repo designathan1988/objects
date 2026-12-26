@@ -11,7 +11,7 @@ SHIFT = -0.65  # the steps stand in front of the deck, so the tower stands behin
 BEND = 13.0  # each half of a gondola and of the sign leans by so much
 C, SN = round(math.cos(math.radians(BEND)), 5), round(math.sin(math.radians(BEND)), 5)
 ARM, ZA = "beat3", 1.55  # the last of the four motions that make the swing; how far an arm stands from the tower's axis
-U0, PITCH, ROOF, WIDE = 0.62, 0.8, 1.76, 0.76  # half a gondola: where it begins, a row, its height, half its width
+U0, PITCH, ROOF, WIDE = 0.62, 0.72, 1.76, 0.76  # half a gondola: where it begins, a row, its height, half its width
 co, si = (lambda a: round(math.cos(math.radians(a)), 4)), (lambda a: round(math.sin(math.radians(a)), 4))
 PAINT = lambda id, pt, en, d: stuff(id, pt, en, d, "paint metal")
 
@@ -126,7 +126,7 @@ tower = still(
 FRONT = ZA + 0.25 + 0.06  # the face of the white boards
 LAST = FRONT + 0.012
 COLOURS = ["bulbs_red", "bulbs_warm", "bulbs_blue", "bulbs_white"]
-STAR = (("bulbs_red", 0.86, 0.56), ("bulbs_warm", 0.66, 0.5), ("bulbs_blue", 0.44, 0.5), ("bulbs_white", 0.2, 0.6))
+STAR = (("bulbs_red", 0.92, 0.56), ("bulbs_warm", 0.7, 0.5), ("bulbs_blue", 0.44, 0.5), ("bulbs_white", 0.2, 0.6))
 low = "(0.54 - y * 0.14 / drop)"  # half the width of the lower arm, y below the axle
 chevron = lambda w: [[0, -0.06], [w, f"{w} - 0.06"], [w, f"{w} + 0.3"], [0, 0.3], [f"0 - {w}", f"{w} + 0.3"], [f"0 - {w}", f"{w} - 0.06"]]
 hexagon = lambda g: [[-0.4 - g * 0.41, -0.62 - g], [0.4 + g * 0.41, -0.62 - g], [0.7 + g, -0.3 - g * 0.41], [0.7 + g, 0.3 + g * 0.41], [0.4 + g * 0.41, 0.62 + g], [-0.4 - g * 0.41, 0.62 + g], [-0.7 - g, 0.3 + g * 0.41], [-0.7 - g, -0.3 - g * 0.41]]
@@ -136,8 +136,8 @@ arms = arm(
     [[box(2 * w + 0.16, 0.12, 0.54, [0, f"{y} - 0.06", ZA - 0.03], "arm", NEAR, round=0.006), box(0.05, 0.18, 0.05, [f"(k % 2 == 0 ? -1 : 1) * {w + 0.045}", f"{y} - 0.09", f"{ZA} + (floor(k / 2) - 0.5) * 0.3"], "steel", NEAR, count=4)] for y, w in (("0 - drop * 0.5", 0.47),)],
     tube(0.022, [[0.12, -0.7, ZA - 0.28], [0.12, "1.2 - drop", ZA - 0.28]], [0, 0, 0], "rubber", NEAR), drum(0.6, 0.3, 0, 0, ZA - 0.38, "arm", MID, round=0.02), box(0.05, 0.05, 0.03, ["0.52 * cos(k * 45)", "0.52 * sin(k * 45) - 0.025", ZA - 0.545], "steel", NEAR, count=8, turn=[0, 0, "k * 45"]),
     # the hub: a disc with nested stars, a painted rim, bulbs round it
-    drum(1.0, 0.16, 0, 0, FRONT, "enamel_cream", ALL), lathe([[0.98, -0.1], [1.06, -0.11], [1.11, -0.04], [1.11, 0.05], [1.05, 0.11], [0.99, 0.1]], [0, 0, FRONT], "pa", MID, turn=[90, 0, 0]), [slab(0.01, star(r, inner, 10), 0, FRONT + 0.086 + 0.006 * q, m, ALL if q == 0 else MID, fit=True, when="lit") for q, (m, r, inner) in enumerate(STAR)],
-    bulbs(0.36, ["0.925 * cos(k * 22.5)", "0.925 * sin(k * 22.5) - 0.18", FRONT + 0.09], "bulbs_warm", MID, count=16, turn=[0, 0, "k * 22.5"]),
+    drum(1.09, 0.16, 0, 0, FRONT, "enamel_cream", ALL), lathe([[1.06, -0.1], [1.14, -0.11], [1.19, -0.04], [1.19, 0.05], [1.13, 0.11], [1.07, 0.1]], [0, 0, FRONT], "pa", MID, turn=[90, 0, 0]), [slab(0.01, star(r, inner, 10), 0, FRONT + 0.086 + 0.006 * q, m, ALL if q == 0 else MID, fit=True, when="lit") for q, (m, r, inner) in enumerate(STAR)],
+    bulbs(0.36, ["0.99 * cos(k * 360 / 17)", "0.99 * sin(k * 360 / 17) - 0.18", FRONT + 0.09], "bulbs_warm", MID, count=17, turn=[0, 0, "k * 360 / 17"]),
     # boards and bulbs down the arm and up the arm
     slab(0.06, [["0 - 0.42 - 0.056 / drop", "0.4 - drop"], ["0.42 + 0.056 / drop", "0.4 - drop"], ["0.56 - 0.126 / drop", -0.9], ["0.126 / drop - 0.56", -0.9]], 0, FRONT - 0.03, "enamel_cream", ALL), slab(0.06, [["0.09 / hx - 0.56", 0.9], ["0.56 - 0.09 / hx", 0.9], [0.46, "hx - 0.5"], [-0.46, "hx - 0.5"]], 0, FRONT - 0.03, "enamel_cream", ALL),
     bulbs(odd("drop - 1.55"), ["(k == 0 ? -1 : 1) * (0.54 - (drop + 0.6) / 2 * 0.14 / drop - 0.055)", f"0 - (drop + 0.6) / 2 - {odd('drop - 1.55')} / 2", LAST], "bulbs_warm", ALL, count=2, turn=[0, 0, "(k == 0 ? 1 : -1) * atan2(0.14, drop)"]),
@@ -149,14 +149,14 @@ arms = arm(
     slab(0.54, hexagon(0), "hx", ZA, "arm", ALL, round=0.016), slab(0.05, hexagon(-0.03), "hx", FRONT - 0.025, "enamel_cream", MID), slab(0.012, star(0.5, 0.5, 4), "hx", LAST - 0.004, "bulbs_red", MID, fit=True, when="lit"), slab(0.012, star(0.3, 0.55, 4), "hx", LAST + 0.004, "bulbs_warm", NEAR, fit=True, when="lit"),
     [bulbs(l, [x, f"hx + {round(y - l / 2, 3)}", LAST], "bulbs_blue", MID, turn=[0, 0, t]) for x, y, l, t in ((0, 0.52, 0.6, 90), (0, -0.52, 0.6, 90), (0.6, 0, 0.6, 0), (-0.6, 0, 0.6, 0))],
     # short struts to the sign, and the rods that hold its ends
-    box(0.12, 0.66, 0.16, ["(k - 1) * 0.42", "hx + 0.5", ZA], "arm", MID, count=3), [rod(0.026, [[g * 0.45, "hx - 1.4", ZA], [round(g * (2.5 * C - 1.1 * SN), 3), f"up - {round(2.5 * SN + 1.1 * C, 3)}", ZA]], [0, 0, 0], "steel_brushed", MID) for g in (1, -1)],
+    box(0.12, 0.66, 0.16, ["(k - 1) * 0.42", "hx + 0.5", ZA], "arm", MID, count=3), [rod(0.026, [[g * 0.45, "hx - 1.4", ZA], [round(g * (1.8 * C - 1.1 * SN), 3), f"up - {round(1.8 * SN + 1.1 * C, 3)}", ZA]], [0, 0, 0], "steel_brushed", MID) for g in (1, -1)],
     # the braces of the gondola
     [tube(0.042, [[g * 0.45, "3 - drop", ZA + z], [round(g * (2.7 * C - 1.77 * SN), 3), f"yb - yc + {round(2.7 * SN + 1.77 * C, 3)}", ZA + z * 2.5]], [0, 0, 0], "pa", MID) for g in (1, -1) for z in (-0.2, 0.2)], [box(0.2, 0.14, 0.5, [g * 0.46, "2.95 - drop", ZA - 0.03], "arm", NEAR, round=0.01) for g in (1, -1)],
     # lamps on the arm
     [[rod(0.018, [[g * 0.47, "0 - drop * 0.3", ZA], [g * 0.72, "0.1 - drop * 0.3", ZA]], [0, 0, 0], "graphite", NEAR), box(0.2, 0.12, 0.3, [g * 0.78, "0.06 - drop * 0.3", ZA], "graphite", NEAR, round=0.012), box(0.17, 0.01, 0.26, [g * 0.78, "0.052 - drop * 0.3", ZA], "lamp_cool", NEAR)] for g in (1, -1)])
 
 # ------------------------------------------------------------------ the sign, which is the counterweight
-LS, HS = 3.45, 1.22
+LS, HS = 2.32, 1.22
 bent_ = lambda u, v: (round(u * C + v * SN, 4), round(v * C - u * SN, 4))  # the right half of the sign: u outwards along it, v up from its top edge
 
 
@@ -166,28 +166,28 @@ def board(grow):
     return [[x, y] for x, y in [(0, round((-HS - grow) / C, 4)), *right, (0, round(grow / C, 4)), *[(-x, y) for x, y in reversed(right)]]]
 
 
-STROKES = {  # how wide a letter is, and of each stroke: its middle, its bulbs, its lean. Letters are 0.84 high
-    "K": (0.54, [(0, 0.42, 7, 0), (0.31, 0.6, 5, -45), (0.31, 0.24, 5, 45)]), "A": (0.56, [(0.14, 0.42, 7, -19), (0.42, 0.42, 7, 19), (0.28, 0.27, 3, 90)]), "M": (0.72, [(0, 0.42, 7, 0), (0.72, 0.42, 7, 0), (0.19, 0.56, 5, 33), (0.53, 0.56, 5, -33)]),
-    "I": (0.02, [(0, 0.42, 7, 0)]), "Z": (0.56, [(0.28, 0.78, 5, 90), (0.28, 0.06, 5, 90), (0.28, 0.42, 5, -36)]), "E": (0.42, [(0, 0.42, 7, 0), (0.24, 0.78, 3, 90), (0.24, 0.42, 3, 90), (0.24, 0.06, 3, 90)])}
+STROKES = {  # how wide a letter is, and of each stroke: its middle, its bulbs, its lean. Letters are 0.6 high
+    "K": (0.36, [(0, 0.3, 5, 0), (0.21, 0.42, 3, -45), (0.21, 0.18, 3, 45)]), "A": (0.44, [(0.09, 0.3, 5, -17), (0.35, 0.3, 5, 17), (0.22, 0.2, 1, 90)]), "M": (0.56, [(0, 0.3, 5, 0), (0.56, 0.3, 5, 0), (0.18, 0.41, 3, 35), (0.38, 0.41, 3, -35)]),
+    "I": (0, [(0, 0.3, 5, 0)]), "Z": (0.36, [(0.18, 0.54, 3, 90), (0.18, 0.06, 3, 90), (0.18, 0.3, 3, -34)]), "E": (0.36, [(0, 0.3, 5, 0), (0.24, 0.54, 3, 90), (0.24, 0.3, 3, 90), (0.24, 0.06, 3, 90)])}
 
 
 def letters(text, s):
     """Letters of bulbs on dark strokes, along one half of the sign: s is -1 for the left half."""
-    out, gap = [], 0.3
+    out, gap = [], 0.24
     long = sum(STROKES[c][0] for c in text) + gap * (len(text) - 1)
-    x = 0.36 if s > 0 else -0.36 - long
+    x = 0.14 if s > 0 else -0.14 - long
     for c in text:
         for a, b, many, lean in STROKES[c][1]:
-            u, v, long, over_ = x + a, -HS / 2 - 0.42 + b, many * 0.12, 0.001 * (len(out) % 5)
+            u, v, long, over_ = x + a, -HS / 2 - 0.3 + b, many * 0.12, 0.001 * (len(out) % 5)
             px, py, turn = round(u * C + s * v * SN, 4), v * C - s * u * SN, round(lean - s * BEND, 3)
-            out += [box(0.2, long + 0.08, 0.012, [px, f"up + {round(py - long / 2 - 0.04, 4)}", LAST - 0.006 + over_], "enamel_night", ALL, turn=[0, 0, turn], hide="back"), bulbs(long, [px, f"up + {round(py - long / 2, 4)}", LAST + 0.006 + over_], "bulbs_blue", MID, turn=[0, 0, turn])]
+            out += [box(0.19, long + 0.07, 0.012, [px, f"up + {round(py - long / 2 - 0.04, 4)}", LAST - 0.006 + over_], "enamel_night", ALL, turn=[0, 0, turn], hide="back"), bulbs(long, [px, f"up + {round(py - long / 2, 4)}", LAST + 0.006 + over_], "bulbs_blue", MID, turn=[0, 0, turn])]
         x += STROKES[c][0] + gap
     return out
 
 
 rim = lambda u, v, many, lean: [bulbs(many * 0.12, [g * bent_(u, v)[0], f"up + {round(bent_(u, v)[1] - many * 0.06, 4)}", LAST], "bulbs_warm", MID, turn=[0, 0, round(g * (lean - BEND), 3)]) for g in (1, -1)]
-sign = arm(slab(0.44, board(0), "up", ZA, "arm", ALL, round=0.016), slab(0.09, board(-0.03), "up", FRONT - 0.045, "enamel_cream", ALL), slab(0.03, board(0.03), "up", ZA + 0.2, "pa", NEAR), rim(LS / 2 + 0.06, -0.09, 27, 90), rim(LS / 2 + 0.17, -HS + 0.085, 25, 90), rim(LS + 0.2, -HS / 2, 3, 0), letters("KAMI", -1), letters("KAZE", 1),
-           box(0.05, 0.05, 0.05, ["(k - 1) * 1.6", f"up - 0.75 - abs(k - 1) * {round(1.6 * SN / C, 3)}", ZA - 0.23], "steel", NEAR, count=3), [prism(0.03, [[-0.06, 0], [0.06, 0], [0.06, 0.8], [-0.06, 0.8]], [x, f"up - {round(1.0 + abs(x) * SN / C, 3)}", ZA - 0.23], "arm", NEAR) for x in (-1.65, -0.55, 0.55, 1.65)])
+sign = arm(slab(0.44, board(0), "up", ZA, "arm", ALL, round=0.016), slab(0.09, board(-0.03), "up", FRONT - 0.045, "enamel_cream", ALL), slab(0.03, board(0.03), "up", ZA + 0.2, "pa", NEAR), rim(LS / 2 + 0.1, -0.09, 17, 90), rim(LS / 2 + 0.17, -HS + 0.085, 17, 90), rim(LS + 0.2, -HS / 2, 3, 0), letters("KAMI", -1), letters("KAZE", 1),
+           box(0.05, 0.05, 0.05, ["(k - 1) * 1.1", f"up - 0.75 - abs(k - 1) * {round(1.1 * SN / C, 3)}", ZA - 0.23], "steel", NEAR, count=3), [prism(0.03, [[-0.06, 0], [0.06, 0], [0.06, 0.8], [-0.06, 0.8]], [x, f"up - {round(1.0 + abs(x) * SN / C, 3)}", ZA - 0.23], "arm", NEAR) for x in (-1.2, -0.4, 0.4, 1.2)])
 
 # ------------------------------------------------------------------ gondolas
 SHOULDER = [(WIDE, 1.3), (0.5, ROOF)]  # the cage bends in here (z, v)
@@ -336,7 +336,7 @@ kamikaze = recipe("kamikaze", "Kamikaze (two pendulums)", M + "kamikaze with two
     [length("w", "Comprimento do estrado", "Length of the deck", 17, 16, 21, "x"), length("d", "Profundidade com a escada", "Depth with its steps", 12.4, 11.8, 15, "z"), length("h", "Altura parado", "Height at rest", 17, 14.5, 19, "y"), count("rows", "Fileiras em cada metade da gôndola", "Rows in each half of a gondola", 4, 3, 5),
      PAINT("metal", "Torre e gaiolas", "Tower and cages", "lacquer_white"), PAINT("arm", "Braços", "Arms", "enamel_blue"), PAINT("pa", "Pintura, primeira cor", "Paint, first colour", "enamel_red"), PAINT("pb", "Pintura, segunda cor", "Paint, second colour", "enamel_yellow"), stuff("seat", "Assentos", "Seats", "enamel_turquoise", "paint plastic"), stuff("bars", "Travas e corrimãos", "Shoulder bars and rails", "safety_yellow", "paint plastic metal"), switch("lit", "Lâmpadas", "Bulbs", True), switch("fence", "Grade em volta", "Fence round it", True)],
     [base, cabin, tower, arms, sign, gondola, harness, grille, yoke],
-    dict(dk="0.8", wd="w - 1.92", dd="d - 1.3", ul=f"{U0} + {PITCH} * rows + 0.3", ua="ul + 0.6", rg="(h - 0.4) / 1.72", rs=f"max(rg, sqrt(pow(ul * {C}, 2) + pow(rg - ul * {SN}, 2)))", yc="rs + 0.36", yb="yc - rg", up="h - yc", hx=f"up - {round(HS / C + 0.36 + 0.62, 3)}", drop="rg - 1.95", tall="yc - 0.3 - dk", ts="0.28 / tall", slope="atan2(0.28, tall)", xh="ua + 0.1", xb="min(xh, wd / 2 - 2)",
+    dict(dk="0.8", wd="w - 1.92", dd="d - 1.3", ul=f"{U0} + {PITCH} * rows + 0.3", ua="ul + 0.52", rg="(h - 0.4) / 1.72", rs=f"max(rg, sqrt(pow(ul * {C}, 2) + pow(rg - ul * {SN}, 2)))", yc="rs + 0.36", yb="yc - rg", up="h - yc", hx=f"up - {round(HS / C + 0.36 + 0.62, 3)}", drop="rg - 1.95", tall="yc - 0.3 - dk", ts="0.28 / tall", slope="atan2(0.28, tall)", xh="ua + 0.1", xb="min(xh, wd / 2 - 2)",
          nf="max(2, round((wd * 0.52 - 1.5) / 2.1))", nc="max(1, round((wd * 0.31 - 0.75) / 2.1))", nx="round(wd / 2.1)", nz="round(dd / 2.1)"),
     over=0.16, loose=True, clear=dict(left="max(0, rs - w / 2)", right="max(0, rs - w / 2)", front=2), moving=moving,
     lights=[dict(moves=ARM, at=[0, "yc - drop * 0.5", f"(i == 0 ? 1 : -1) * {ZA + 1.5} + {SHIFT}"], count=2, lumens=1100, kelvin=2800, when="lit"), dict(moves=ARM, at=[0, "h - 0.6", f"(i == 0 ? 1 : -1) * {ZA + 1.4} + {SHIFT}"], count=2, lumens=500, kelvin=3200, when="lit"),

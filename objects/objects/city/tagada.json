@@ -34,7 +34,7 @@
   {"id": "deep", "is": "max(d, zk + zn + 4.0)"},
   {"id": "zf", "is": "deep - zk - 2.36"},
   {"id": "ph", "is": "(h - dk - 2.52) / 1.06"},
-  {"id": "xs", "is": "min(0.9, w / 2 - rb * 1.37)"},
+  {"id": "xs", "is": "min(0.9, w / 2 - rb * 1.375)"},
   {"id": "zs", "is": "(zk + 0.9 - zf - 1.46) / 2"}
  ],
  "parts": [

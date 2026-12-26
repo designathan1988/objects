@@ -177,7 +177,7 @@ def hole(x, foot, r, tall):
     return [[plus(x, a), plus(foot, b)] for a, b in ((by(-1, r), 0), (by(1, r), 0), *((by(co(a), r), by(si(a), r, tall)) for a in range(0, 200, 20)))]
 
 
-DOOR, DTALL = 1.02, 1.55  # half the doorway, and where its arch begins
+DOOR, DTALL = 1.12, 1.4  # half the doorway, and where its arch begins
 ARCH, ATALL = "ar", 0.85  # the same for the openings on the balcony
 
 
@@ -212,7 +212,7 @@ def towers():
            box("0.3 + 0.12 * (floor(i / 4) % 2)", 0.3, "0.42 - 0.12 * (floor(i / 4) % 2)", [f"(floor(i / 2) % 2 == 0 ? -1 : 1) * tc + (i % 2 == 0 ? -1 : 1) * (tw / 2 - 0.1)", "1.1 + 0.42 * floor(i / 4) + (1.1 + 0.42 * floor(i / 4) > yb - 0.45 ? 0.55 : 0)", 0.68], "stone_", NEAR, count="4 * nq", round=0.006),
            box(0.13, 0.26, 0.2, [f"{kx} + (tw / 2 + 0.05) * (j - 4) / 4.4", "yt - 0.38", 0.9], "stone_", NEAR, count=18, let=dict(k="floor(i / 9)", j="i % 9")),
            # roof: a steep lower part that stops at a crest
-           box("tw + 0.3", "h - yt - 0.75", D + 0.3, [x, "yt + 0.24", -0.35], "roof", ALL, count=2, taper=0.42, hide="top", turn=[180, 0, 0]), box("0.42 * tw + 0.24", 0.1, 1.26, [x, "h - 0.53", -0.35], "stone_", MID, count=2, round=0.02), box(0.035, 0.3, 0.035, [f"{kx} + (j < 7 ? j - 3 : j - 10) * 0.07 * tw", "h - 0.43", "j < 7 ? 0.2 : -0.9"], "iron", NEAR, count=28, let=dict(k="floor(i / 14)", j="i % 14")), rod(0.02, [["-0.22 * tw", 0, 0.55], ["0.22 * tw", 0, 0.55], ["0.22 * tw", 0, -0.55], ["-0.22 * tw", 0, -0.55], ["-0.22 * tw", 0, 0.55]], [x, "h - 0.28", -0.35], "iron", MID, count=2)]
+           box("tw + 0.3", "h - yt - 0.75", D + 0.3, [x, "yt + 0.24", -0.35], "roof", ALL, count=2, taper=0.32, hide="top", turn=[180, 0, 0]), box("0.32 * tw + 0.24", 0.1, 1.26, [x, "h - 0.53", -0.35], "stone_", MID, count=2, round=0.02), box(0.035, 0.3, 0.035, [f"{kx} + (j < 7 ? j - 3 : j - 10) * 0.053 * tw", "h - 0.43", "j < 7 ? 0.2 : -0.9"], "iron", NEAR, count=28, let=dict(k="floor(i / 14)", j="i % 14")), rod(0.02, [["-0.165 * tw", 0, 0.55], ["0.165 * tw", 0, 0.55], ["0.165 * tw", 0, -0.55], ["-0.165 * tw", 0, -0.55], ["-0.165 * tw", 0, 0.55]], [x, "h - 0.28", -0.35], "iron", MID, count=2)]
     # windows: pointed, a cross of iron, warm light, a shape behind; one below, one above on each tower, and one round in the dormer
     point = [[-0.5, 0], [0.5, 0], [0.5, 1.0], [0.44, 1.24], [0.28, 1.46], [0.0, 1.66], [-0.28, 1.46], [-0.44, 1.24], [-0.5, 1.0]]
     big = [[round(a * 1.32, 3), round((b - 0.6) * 1.18 + 0.6, 3)] for a, b in point]
@@ -351,13 +351,13 @@ def figures():
     turns("ghost", "Fantasma", "Ghost", kind="slide", axis=[0, 0.12, 1], open=0.62, seconds=6.5, sway=True)
     # a bat that flies round the left tower's roof, its wings beating
     wing = [[0, -0.05], [0.12, -0.16], [0.24, -0.06], [0.38, -0.22], [0.52, -0.08], [0.68, -0.2], [0.8, 0.02], [0.72, 0.2], [0.5, 0.26], [0.34, 0.16], [0.14, 0.14], [0, 0.08]]
-    bx, by, bz, far = "0 - tc", "h - 1.35", "-0.35", 2.15
+    bx, by, bz, far = "0 - tc", "h - 1.35", "-0.35", "(0.75 + 0.38 * tw)"
     lay = lambda pts, s: [[a * s, b] for a, b in (pts if s > 0 else pts[::-1])]
     out += spun([lathe([[0, -0.26], [0.09, -0.18], [0.13, 0.0], [0.1, 0.14], [0.12, 0.24], [0.07, 0.34], [0, 0.36]], [0, 0, 0], "bat_", MID), *[prism(0.03, [[s * 0.07 - 0.03, 0.32], [s * 0.07 + 0.03, 0.32], [s * 0.1, 0.46]], [0, 0, 0], "bat_", NEAR) for s in (1, -1)], ball(0.022, ["(i == 0 ? -1 : 1) * 0.05", 0.26, 0.1], "bulb_red_", NEAR, count=2)], bx, by, f"{bz} + {far}", size=1.25, moves="bat")
     for s in (1, -1):
         out += [{**p, "moves": "beat_l" if s < 0 else "beat_r"} for p in spun([prism(0.025, lay(wing, s), [s * 0.08, 0.05, 0], "bat_", ALL), prism(0.035, lay([[0, 0.02], [0.34, 0.13], [0.74, 0.02], [0.35, 0.16], [0, 0.06]], s), [s * 0.08, 0.05, 0], "blood", NEAR)], bx, by, f"{bz} + {far}", size=1.25)]
         moving.append(dict(id="beat_l" if s < 0 else "beat_r", **{"with": "cars"}, on="bat", name=two("Asas", "Wings"), kind="hinge", axis=[0, 1, 0], at=[f"{bx} + {s * 0.1}", 0, f"{bz} + {far}"], open=38 * s, seconds=0.7, loop=True, sway=True))
-    out += [{**p, "moves": "bat"} for p in [rod(0.018, [[0, 1.3, 0], [0, 1.3, far - 0.2], [0, 1.15, far], [0, 0.4, far]], [bx, by, bz], "iron", NEAR)]]
+    out += [{**p, "moves": "bat"} for p in [rod(0.018, [[0, 1.3, 0], [0, 1.3, f"{far} - 0.2"], [0, 1.15, far], [0, 0.4, far]], [bx, by, bz], "iron", NEAR)]]
     turns("bat", "Morcego", "Bat", axis=[0, 1, 0], at=[bx, 0, bz], open=360, seconds=9)
     # a spider that lets itself down from the balcony between the doors
     legs = [tube(0.014, [[0.06 * s, 0.02, 0.05 * q], [0.24 * s, 0.17, 0.1 * q], [0.34 * s, -0.14, 0.14 * q]], [0, 0, 0], "black_", NEAR) for s in (1, -1) for q in (-1.5, -0.5, 0.5, 1.5)]
@@ -383,7 +383,7 @@ def car():
 
 def doors():
     """Two black doors in each doorway: they open inwards when the cars set off, flutter in their draught as long as they run, and close after the last."""
-    leaf = lambda s: [[0.02, 0], [DOOR - 0.02, 0], [DOOR - 0.02, 2.5], [0.72, 2.44], [0.42, 2.28], [0.18, 2.02], [0.02, 1.62]] if s > 0 else [[-0.02, 0], [-0.02, 1.62], [-0.18, 2.02], [-0.42, 2.28], [-0.72, 2.44], [0.02 - DOOR, 2.5], [0.02 - DOOR, 0]]
+    leaf = lambda s: [[0.02, 0], [DOOR - 0.02, 0], [DOOR - 0.02, 2.5], [0.72, 2.44], [0.42, 2.28], [0.18, 2.02], [0.02, 1.45]] if s > 0 else [[-0.02, 0], [-0.02, 1.45], [-0.18, 2.02], [-0.42, 2.28], [-0.72, 2.44], [0.02 - DOOR, 2.5], [0.02 - DOOR, 0]]
     out = []
     for q, (door, s) in enumerate(((d, s) for d in ("0 - xd", "xd") for s in (1, -1))):  # s: hinged on its left (1) or right
         x = plus(door, -s * DOOR)
@@ -455,19 +455,19 @@ def yard():
     robe = [[-0.42, 0], [0.42, 0], [0.36, 0.5], [0.3, 1.0], [0.4, 1.3], [0.32, 1.62], [0.2, 1.9], [0.0, 2.08], [-0.2, 1.9], [-0.32, 1.62], [-0.4, 1.3], [-0.3, 1.0], [-0.36, 0.5]]
     fold = lambda a, b: [[a, 0.08], [a + 0.05, 0.08], [b + 0.02, 1.2], [b - 0.02, 1.2]]
     for s in (1, -1):
-        fx = f"{s} * (xd - 1.86)"
+        fx = f"{s} * (xd - 1.96)"
         out += [prism(0.06, robe, [fx, "dk + 0.06", 0.05], "sheet_", MID, round=0.015), prism(0.03, [[-0.19, 1.42], [0.19, 1.42], [0.2, 1.66], [0.1, 1.86], [0, 1.92], [-0.1, 1.86], [-0.2, 1.66]], [fx, "dk + 0.06", 0.09], "black_", MID), *[prism(0.02, fold(a, b), [fx, "dk + 0.06", 0.085], "stone_", NEAR) for a, b in ((-0.3, -0.14), (-0.1, -0.05), (0.1, 0.06), (0.26, 0.16))], rod(0.025, [[0.46 * s, 0.0, 0], [0.5 * s, 2.2, 0]], [fx, "dk + 0.06", 0.09], "planks", NEAR), prism(0.03, [[0, 0], [0.24, 0.1], [0.52, 0.08], [0.78, -0.12], [0.5, 0.18], [0.22, 0.22], [0, 0.12]] if s < 0 else [[0, 0.12], [-0.22, 0.22], [-0.5, 0.18], [-0.78, -0.12], [-0.52, 0.08], [-0.24, 0.1], [0, 0]], [f"{fx} + {0.5 * s}", "dk + 2.2", 0.1], "steel_", NEAR)]
         out += spun(flat_skull(), fx, "dk + 1.72", 0.12, size=0.36)
     # the painted moon, hills, a crooked tree and bats
     bat = [[-0.5, 0.06], [-0.3, -0.06], [-0.18, 0.02], [-0.06, -0.1], [0.06, -0.1], [0.18, 0.02], [0.3, -0.06], [0.5, 0.06], [0.24, 0.16], [0.08, 0.06], [0.05, 0.14], [-0.05, 0.14], [-0.08, 0.06], [-0.24, 0.16]]
-    out += [prism(0.03, ngon(0.78, 24), [0, "dk + 1.6", 0.03], "lamp_", MID), prism(0.04, [[-1.35, 0], [1.35, 0], [1.35, 0.3], [0.9, 0.52], [0.4, 0.36], [-0.1, 0.6], [-0.7, 0.42], [-1.35, 0.5]], [0, "dk + 0.05", 0.05], "wall_night", MID), prism(0.03, bat, [0.2, "dk + 1.86", 0.06], "black_", NEAR), prism(0.03, [[round(a * 0.6, 3), round(b * 0.6, 3)] for a, b in bat], [-0.42, "dk + 1.42", 0.06], "black_", NEAR, turn=[0, 0, 12])]
+    out += [prism(0.03, ngon(0.78, 24), [0, "dk + 1.6", 0.03], "lamp_", MID), prism(0.04, [[-1.35, 0], [1.35, 0], [1.35, 0.3], [0.9, 0.52], [0.4, 0.36], [-0.1, 0.6], [-0.7, 0.42], [-1.35, 0.5]], [0, "dk + 0.05", 0.05], "wall_night", NEAR), prism(0.03, bat, [0.2, "dk + 1.86", 0.06], "black_", NEAR), prism(0.03, [[round(a * 0.6, 3), round(b * 0.6, 3)] for a, b in bat], [-0.42, "dk + 1.42", 0.06], "black_", NEAR, turn=[0, 0, 12])]
     return out
 
 
 # ------------------------------------------------------------------ the whole
 FIXED = dict(stone_="stone", iron="iron_black", dark="shadow_gap", planks="weathered", steel_="steel_brushed", bone="ivory", black_="lacquer_black", sheet_="chalk", bat_="graphite", bulb_red_="signal_red", lamp_="signal_amber", door_="lacquer_black", glass_dark="oven_black", wall_night="enamel_night", pad="leather_tan", bark="bark_dark", blood="enamel_red", side="skirt")  # the colours that are no parameter, under their working names
 half_ = "hw"
-SUMS = dict(dk="0.6", zd="4.4", zp="3.25", depth="d - zd - 1.05", deep="depth - 1.2", zr="0.45", tw="clamp(w * 0.158, 2.6, 4.2)", tc="w / 2 - tw / 2 - 0.1", hw="w / 2 - tw + 0.2", hp="w / 2 - tw - 0.15", ar="clamp(hw * 0.19, 1.2, 1.6)", yb="dk + 3.05", up="clamp((h - 6.65) / 3.9, 0.8, 1.25)", yt="yb + 3.5 * up", yr="yb + 2.7 * up", yn="yb + 3.62 * up", xd="hp - 1.5", xa="hw * 0.6", xs="max(2.2, xd - 1.7)", ls="min(1.3, (hw - 0.4) / 5.9)",
+SUMS = dict(dk="0.6", zd="4.4", zp="3.25", depth="d - zd - 1.05", deep="depth - 1.2", zr="0.45", tw="clamp(w * 0.135, 2.5, 3.8)", tc="w / 2 - tw / 2 - 0.1", hw="w / 2 - tw + 0.2", hp="w / 2 - tw - 0.15", ar="clamp(hw * 0.19, 1.2, 1.6)", yb="dk + 3.05", up="clamp((h - 5.9) / 4.1, 0.8, 1.25)", yt="yb + 3.5 * up", yr="yb + 2.7 * up", yn="yb + 3.62 * up", xd="hp - 1.6", xa="hw * 0.6", xs="max(2.2, xd - 1.7)", ls="min(1.3, (hw - 1.2) / 5.6)",
             most="xd - 2.2 + w / 2 - 2.4", base_=f"0.9 + {math.pi * R * 2:.5f} + 2 * (xd - 1.5) + deep - 1.5 + {2 * math.pi * U:.5f} + deep - 4 * 0.85 - 1.5 + 2 * xd - 3", shown=f"max(2, floor((5.61 + 2 * (xd - 1.5)) / max(3.95, (base_ + 0.4) / {MOST})))", gap=f"(0.9 + {math.pi * R:.5f} + 2 * (xd - 1.5)) / shown", nc=f"min({MOST}, floor((base_ + 2 * most) / gap))", fold="(nc * gap - base_) / 2", back="min(xd + w / 2 - 3.9, 2 * xd - 3.3 + fold)", ahead="2 * xd - 3 - back + fold", speed=str(SPEED),
             sx="(nb % 2 == 0 ? 1 : 1.5) * 2 * hp / nb", ng="round(w / 1.7)", nb="round(2 * hp / 0.8)", np="max(3, round(2 * hp / 2.9))", nw="round(2 * hp / 1.5)", nf="round((xs - 0.85) * 2 / 1.25)", ne="max(1, round((w / 2 - 1.05 - xs) / 1.3))", ns="3", nq="floor((yt - 1.5) / 0.42) - 1")
 SEQUENCE = ("dk", "zd", "zp", "depth", "deep", "zr", "tw", "tc", "hw", "hp", "ar", "yb", "up", "yt", "yr", "yn", "xd", "xa", "xs", "ls", "most", "base_", "shown", "gap", "nc", "fold", "back", "ahead", "speed", "ng", "nb", "sx", "np", "nw", "nf", "ne", "ns", "nq")
@@ -493,7 +493,7 @@ def ride():
         if p.get("moves") == "car":
             p["moves"] = "cars"
     return recipe("ghost_train", "Ghost train", "Market sizes: travelling fronts are 15 to 30 m long, 9 to 14 m deep with the porch and 8 to 12 m high; cars for two about 1.15 m wide and 1.5 m long, at walking pace; doorways about 2 m wide. Measured from photographs: no maker's sheet was found", ["w", "h", "d"],
-        [length("w", "Comprimento", "Length", 24, 16, 28, "x"), length("h", "Altura", "Height", 10.5, 9.6, 12.5, "y"), length("d", "Profundidade", "Depth", 13, 12.6, 16, "z"), switch("lit", "Luzes", "Lights", True), stuff("wall", "Pedra da fachada", "Stone of the front", "stone_rubble", "masonry paint"), stuff("brick", "Tijolo das torres", "Brick of the towers", "brick_dark", "masonry paint"), stuff("roof", "Telhado das torres", "Roof of the towers", "roof_slate", "roofing paint metal"), PAINT("glow", "Arcos e abóboras", "Arches and pumpkins", "enamel_orange"), PAINT("slime", "Verde dos fantasmas", "Ghostly green", "enamel_green"), PAINT("skirt", "Painéis e laterais", "Panels and sides", "enamel_purple")],
+        [length("w", "Comprimento", "Length", 24, 16, 28, "x"), length("h", "Altura", "Height", 10, 9.2, 12.5, "y"), length("d", "Profundidade", "Depth", 13, 12.6, 16, "z"), switch("lit", "Luzes", "Lights", True), stuff("wall", "Pedra da fachada", "Stone of the front", "stone_rubble", "masonry paint"), stuff("brick", "Tijolo das torres", "Brick of the towers", "brick_dark", "masonry paint"), stuff("roof", "Telhado das torres", "Roof of the towers", "roof_slate", "roofing paint metal"), PAINT("glow", "Arcos e abóboras", "Arches and pumpkins", "enamel_orange"), PAINT("slime", "Verde dos fantasmas", "Ghostly green", "enamel_green"), PAINT("skirt", "Painéis e laterais", "Panels and sides", "enamel_purple")],
         parts, sums, over=0.3, clear=dict(front=2), moving=[run, *swinging, *moving],
         lights=[dict(at=["(i - 1.5) * hp / 2", "yb - 0.5", "zs + 1.6"], count=4, lumens=2200, kelvin=2700, when="lit"), dict(at=["(i == 0 ? -1 : 1) * xa", "yb + 1.9", "zs + 1.2"], count=2, lumens=2200, kelvin=4500, when="lit"), dict(at=["(i - 1) * (w / 2 - 1.5)", "yb + 0.6", "zs + 5.2"], count=3, lumens=4200, kelvin=3000, when="lit")],
         anchors=[anchor("way_in", "stand", ["xs", "dk", "zs + zd - 0.6"], 180), anchor("operator", "hand", ["w / 2 - 1.5", "dk + 1", "zs + 2.7"], 180)],

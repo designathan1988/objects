@@ -27,17 +27,35 @@ def limb(*spine):
     return out if sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(out, out[1:] + out[:1])) > 0 else out[::-1]
 
 
+def evened(points, n):
+    """The same shape as a smooth closed line through its points, told again by `n` of them at even steps: a soft edge can then be wide without folding over."""
+    many, fine = len(points), []
+    for k in range(many):
+        a, b, c, d = (points[(k + q) % many] for q in (-1, 0, 1, 2))
+        fine += [tuple(0.5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t ** 3) for j in (0, 1)) for t in (q / 12 for q in range(12))]
+    steps = [math.dist(p, q) for p, q in zip(fine, fine[1:] + fine[:1])]
+    whole, out, run, k = sum(steps), [], 0, 0
+    for q in range(n):
+        while run + steps[k] < whole * q / n:
+            run += steps[k]
+            k += 1
+        t = (whole * q / n - run) / steps[k]
+        (ax, ay), (bx, by) = fine[k], fine[(k + 1) % len(fine)]
+        out.append([R4(ax + (bx - ax) * t), R4(ay + (by - ay) * t)])
+    return out
+
+
 BODY = [[-0.385, 0.08], [-0.33, -0.11], [-0.17, -0.22], [0.05, -0.255], [0.32, -0.205], [0.68, -0.185], [0.815, -0.05], [0.81, 0.12], [0.68, 0.235], [0.5, 0.225], [0.22, 0.175], [-0.12, 0.285], [-0.3, 0.25]]
-BULGE = [[-0.32, 0.03], [-0.24, -0.12], [-0.06, -0.18], [0.2, -0.165], [0.42, -0.09], [0.58, -0.16], [0.73, -0.155], [0.79, -0.01], [0.74, 0.14], [0.56, 0.17], [0.16, 0.11], [-0.16, 0.18]]
+BULGE = [[-0.335, 0.05], [-0.27, -0.12], [-0.08, -0.2], [0.2, -0.2], [0.42, -0.14], [0.6, -0.165], [0.74, -0.13], [0.775, 0.02], [0.7, 0.16], [0.52, 0.185], [0.18, 0.135], [-0.14, 0.23]]
 NECK = [[-0.365, 0.0], [-0.2, -0.1], [0.05, 0.12], [0.07, 0.3], [-0.01, 0.52], [-0.11, 0.69], [-0.22, 0.73], [-0.33, 0.58], [-0.375, 0.26]]
 HEAD = [[-0.19, 0.69], [-0.255, 0.755], [-0.36, 0.72], [-0.47, 0.6], [-0.585, 0.525], [-0.62, 0.475], [-0.585, 0.43], [-0.57, 0.375], [-0.51, 0.345], [-0.39, 0.38], [-0.27, 0.42], [-0.18, 0.55]]
 MOUTH = [[-0.455, 0.44], [-0.6, 0.432], [-0.58, 0.4], [-0.5, 0.415]]
 MANE = [[-0.23, 0.8], [-0.25, 0.66], [-0.155, 0.62], [-0.19, 0.49], [-0.1, 0.48], [-0.13, 0.35], [-0.045, 0.34], [-0.05, 0.2], [0.09, 0.2], [0.115, 0.31], [0.07, 0.5], [-0.01, 0.62], [-0.05, 0.73], [-0.13, 0.78]]
 TAIL = [[0.77, 0.17], [0.79, 0.06], [0.89, 0.0], [0.91, -0.25], [0.95, -0.17], [1.0, -0.34], [1.02, -0.18], [1.08, -0.2], [1.04, 0.0], [0.93, 0.16]]
 FORE = [limb((-0.16, -0.08, 0.22), (-0.37, -0.19, 0.125), (-0.58, -0.28, 0.075), (-0.71, -0.44, 0.062)), limb((-0.14, -0.1, 0.22), (-0.3, -0.26, 0.125), (-0.47, -0.39, 0.075), (-0.57, -0.555, 0.062))]
-HIND = [limb((0.58, -0.02, 0.32), (0.75, -0.19, 0.14), (0.9, -0.31, 0.078), (0.925, -0.46, 0.062)), limb((0.56, -0.02, 0.32), (0.67, -0.24, 0.14), (0.79, -0.4, 0.078), (0.86, -0.555, 0.062))]
-HOOVES = [limb((-0.705, -0.43, 0.075), (-0.76, -0.525, 0.105)), limb((-0.565, -0.54, 0.075), (-0.615, -0.64, 0.105)), limb((0.92, -0.445, 0.075), (1.035, -0.54, 0.105)), limb((0.855, -0.54, 0.075), (0.905, -0.64, 0.105))]
-CLOTH = [[-0.1, 0.3], [-0.13, 0.12], [-0.1, -0.06], [0.0, -0.13], [0.16, -0.1], [0.31, -0.14], [0.45, -0.08], [0.5, 0.06], [0.5, 0.245], [0.24, 0.19]]
+HIND = [limb((0.58, -0.02, 0.32), (0.75, -0.19, 0.14), (0.9, -0.31, 0.078), (0.985, -0.46, 0.062)), limb((0.56, -0.02, 0.32), (0.67, -0.24, 0.14), (0.79, -0.4, 0.078), (0.86, -0.555, 0.062))]
+HOOVES = [limb((-0.705, -0.43, 0.075), (-0.76, -0.525, 0.105)), limb((-0.565, -0.54, 0.075), (-0.615, -0.64, 0.105)), limb((0.98, -0.445, 0.075), (1.035, -0.54, 0.105)), limb((0.855, -0.54, 0.075), (0.905, -0.64, 0.105))]
+CLOTH = [[-0.1, 0.3], [-0.13, 0.12], [-0.1, -0.06], [0.0, -0.13], [0.16, -0.1], [0.31, -0.14], [0.45, -0.08], [0.51, 0.245], [0.24, 0.19]]
 SADDLE = [[-0.05, 0.32], [-0.03, 0.12], [0.06, 0.0], [0.18, -0.045], [0.3, 0.0], [0.38, 0.14], [0.48, 0.36], [0.36, 0.29], [0.2, 0.245], [0.07, 0.27]]
 TRIM = [[-0.165, 0.12], [-0.14, -0.08], [0.0, -0.165], [0.16, -0.135], [0.31, -0.175], [0.485, -0.105], [0.54, 0.1]]  # the gilt edge under the cloth
 SHAPE = [[-0.38, 0.1], [-0.42, -0.13], [-0.64, -0.3], [-0.8, -0.5], [-0.72, -0.55], [-0.56, -0.36], [-0.3, -0.24], [0.02, -0.255], [0.5, -0.155], [0.72, -0.3], [0.9, -0.64], [0.92, -0.6], [0.88, -0.3], [0.82, -0.08], [1.0, -0.2], [0.96, 0.1], [0.72, 0.225], [0.24, 0.18], [0.1, 0.25], [-0.04, 0.6], [-0.2, 0.78], [-0.36, 0.72], [-0.62, 0.48], [-0.51, 0.345], [-0.34, 0.42]]  # the whole of it, from twelve metres on
@@ -50,7 +68,7 @@ CLOTHS = ["cloth_blue", "cloth_green", "cloth_red", "cloth_purple"]
 # Every section holds three abreast; where a chariot goes it takes the place of the inner two. The horses that ride outside a chariot are told first.
 ROW = lambda i: f"({i} < 2 ? 0 : ({i} - 2) % 3)"
 SEC = lambda i: f"({i} < 2 ? ({i} < 1 ? 1 : sb_) : floor(({i} - 2) / 3) + (floor(({i} - 2) / 3) >= 1 ? 1 : 0) + (floor(({i} - 2) / 3) + 1 >= sb_ ? 1 : 0))"
-PHASE = lambda row, sec: f"({row} * 120 + {sec} * 30)"  # where the throw of the crank stands
+PHASE = lambda row, sec: f"({row} * 120 + {sec} * 360 / ns)"  # where the throw of the crank stands
 AT = lambda sec: f"(({sec}) + 0.5) * 360 / ns"
 HORSE = dict(row=ROW("i"), sec=SEC("i"), ph=PHASE("row", "sec"), a_=AT("sec"), sa="sin(a_)", ca="cos(a_)", rr="r0 - 0.92 * row", px="rr * sa + rc_ * cos(ph) * ca", pz="rr * ca - rc_ * cos(ph) * sa", py="hb + rc_ * sin(ph)")
 
@@ -70,7 +88,7 @@ through = lambda thick, points, m, lv=NEAR, z=0, y=0, **k: prism(thick, points, 
 eight = lambda x, y, r, n=8, first=0: [[R4(x + r * co(first + q * 360 / n)), R4(y + r * si(first + q * 360 / n))] for q in range(n)]
 SIDE = (0.1, -0.1)
 animals = [
-    horse(through(0.3, BODY, COATS, NEAR, round=0.085, pick="i"), through(0.37, BULGE, COATS, round=0.05, pick="i"), through(0.165, NECK, COATS, NEAR, round=0.05, pick="i"), through(0.155, HEAD, COATS, NEAR, round=0.045, pick="i"), through(0.16, MOUTH, "enamel_red"),
+    horse(through(0.33, evened(BODY, 13), COATS, NEAR, round=0.125, pick="i"), through(0.385, evened(BULGE, 12), COATS, round=0.135, pick="i"), through(0.175, evened(NECK, 9), COATS, NEAR, round=0.065, pick="i"), through(0.155, HEAD, COATS, NEAR, round=0.045, pick="i"), through(0.16, MOUTH, "enamel_red"),
           *[through(0.095, leg, COATS, NEAR, z, round=0.032, pick="i") for leg, z in zip(FORE + HIND, SIDE * 2)], *[through(0.1, hoof, "hoof_dark", NEAR, z) for hoof, z in zip(HOOVES, SIDE * 2)],
           through(0.172, MANE, HAIR, NEAR, pick="i"), through(0.1, TAIL, HAIR, NEAR, pick="i"), prism(0.04, EARS, [-0.195, 0, 0], COATS, NEAR, turn=[0, 90, 0], pick="i"),
           through(0.164, eight(-0.378, 0.634, 0.02, 6), "hoof_dark"), through(0.166, limb((-0.3, 0.75, 0.034), (-0.29, 0.6, 0.034), (-0.38, 0.5, 0.034), (-0.475, 0.44, 0.034), (-0.505, 0.58, 0.034)), "enamel_red"),
@@ -106,7 +124,7 @@ def seated(parts):
 
 
 # ------------------------------------------------------------------ the rounding boards: a round band with lettered panels, a waved crest, gilt droppers
-WORDS = ["GALLOPING", "HORSES", "ALL THE", "FUN OF", "THE FAIR", "ON THE", "GOLDEN", "GALLOPERS", "HOLD ON", "TIGHT", "COME &", "RIDE"]
+WORDS = ["GALLOPING", "HORSES", "ALL THE", "FUN OF", "THE FAIR", "ON THE", "GOLDEN", "GALLOPERS", "HOLD ON", "TIGHT", "COME ALONG", "AND RIDE"]
 CAP = 0.315
 
 
@@ -117,12 +135,12 @@ def lettered(text, bay):
 
 def crest(rise, grow, m, lift, lv):
     """Half a section of the crest, from the dip at its left to the peak at its right or the other way round; x in widths of the facet."""
-    top = [[0.5, 0.98, 0, 0.05], [0.12, 0.78, 0, -0.045], [-0.3, 0.5, 0, 0.0], [-0.5, 0.47]] if rise else [[0.5, 0.47], [0.3, 0.5, 0, -0.045], [-0.12, 0.78, 0, 0.05], [-0.5, 0.98]]
+    top = [[0.5, 0.9, 0, 0.05], [0.12, 0.73, 0, -0.045], [-0.3, 0.5, 0, 0.0], [-0.5, 0.47]] if rise else [[0.5, 0.47], [0.3, 0.5, 0, -0.045], [-0.12, 0.73, 0, 0.05], [-0.5, 0.9]]
     return prism(0.03, [[0, 0], ["fw", 0], *[[f"{R4(x + 0.5)} * fw", R4(y + grow), *more] for x, y, *more in top]], ["-0.5 * fw", 0, lift], m, lv, fit=True)
 
 
 star = lambda y, r: [[R4((r if q % 2 == 0 else 0.41 * r) * co(90 + 36 * q)), R4(y + (r if q % 2 == 0 else 0.41 * r) * si(90 + 36 * q))] for q in range(10)]
-PALM = [[0.0, 0.1], [0.1, 0.17]] + [[R4(q_ * co(a)), R4(0.36 + q_ * si(a))] for a, q_ in [(-28 + 236 * q / 14, 0.3 if q % 2 == 0 else 0.21) for q in range(15)]] + [[-0.1, 0.17]]
+PALM = [[0.0, 0.1], [0.1, 0.17]] + [[R4(q_ * co(a)), R4(0.36 + q_ * si(a))] for a, q_ in [(-28 + 236 * q / 12, 0.3 if q % 2 == 0 else 0.2) for q in range(13)]] + [[-0.1, 0.17]]
 DROP = [[-0.5, 0.1]] + [[R4(-0.5 + (q + u) / 4), y] for q in range(4) for u, y in ((0.0, -0.04), (0.13, -0.17), (0.5, -0.28), (0.87, -0.17))] + [[0.5, -0.04], [0.5, 0.1]]
 boards = [
     spins(lathe([["rb - 0.05", 0.75], ["rb - 0.05", 0], ["rb", 0], ["rb", 0.75]], [0, "yb", 0], "pa", ALL), lathe([["rb", -0.03], ["rb + 0.075", 0.03], ["rb + 0.01", 0.09]], [0, "yb", 0], "fair_gold", MID), lathe([["rb + 0.01", 0.67], ["rb + 0.075", 0.74], ["rb", 0.79]], [0, "yb", 0], "fair_gold", NEAR)),
@@ -130,11 +148,11 @@ boards = [
     [lettered(w, k) for k, w in enumerate(WORDS)],
     bays([prism(0.05, PALM, [0, 0, 0.02], "fair_gold", NEAR)], "rb", "yb", 0.5),
     # crest: a facet to each side of a panel's middle
-    *[bays([crest(rise, 0, "pd", 0, ALL), crest(rise, 0.035, "fair_gold", -0.015, NEAR)], "rb * cos(90 / ns) - 0.01", "yb + 0.78", 0.75 if rise else 0.25) for rise in (True, False)],
+    *[bays([crest(rise, 0, "pd", 0, MID), crest(rise, 0.035, "fair_gold", -0.015, NEAR)], "rb * cos(90 / ns) - 0.01", "yb + 0.78", 0.75 if rise else 0.25) for rise in (True, False)],
     bays([prism(0.06, eight(0, 0.55, 0.22, 12), [0, 0, 0.03], "enamel_blue", NEAR), prism(0.08, star(0.55, 0.2), [0, 0, 0.035], "fair_gold", NEAR)], "rb", "yb + 0.78"),
     # droppers, and the rows of lamps over them and at the foot of the crest
     bays([prism(0.03, [[f"{x} * fw", y] for x, y in DROP], [0, 0, -0.03], "fair_gold", NEAR)], "rb * cos(90 / ns)", "yb - 0.06", 0.5, 2),
-    spins(lathe([["rb - 0.02", -0.14], ["rb - 0.02", 0.0]], [0, "yb", 0], "fair_gold", [1, 1]), circle("rb + 0.085", "yb + 0.02", "right", n=42), circle("rb + 0.085", "yb + 0.74", "right", n=42, lv=NEAR), circle("rb - 0.12", "yb - 0.02", "down", n=42, lv=NEAR))]
+    spins(lathe([["rb - 0.01", 0.78], ["rb - 0.01", 1.48]], [0, "yb", 0], "pd", FAR), lathe([["rb - 0.02", -0.14], ["rb - 0.02", 0.0]], [0, "yb", 0], "fair_gold", [1, 1]), circle("rb + 0.085", "yb + 0.02", "right", n=36), circle("rb + 0.085", "yb + 0.74", "right", n=36, lv=NEAR), circle("rb - 0.12", "yb - 0.02", "down", n=36, lv=NEAR))]
 
 # ------------------------------------------------------------------ under the canvas: swifts, ring beams with lamps, cranks; and the canvas itself
 RT = 0.95  # the lantern on top
@@ -145,11 +163,11 @@ stripes = lambda points, lv: lathe(points, [0, 0, 0], "canvas_a", lv, count="ns"
 over_head = [
     crank, spins(lathe(canvas(0), [0, 0, 0], "canvas_b", ALL), stripes(canvas(0.03), ALL), lathe(canvas(-0.01, True), [0, 0, 0], "canvas_b", MID), stripes(canvas(-0.04, True), NEAR)),
     bays([box(0.1, 0.16, "rb - 0.75", [0, 0.06, "(rb + 0.6) / 2"], "oak_natural", MID), rod(0.028, [[0, 0.2, "rb - 0.3"], [0, "(yt - yb) * 0.42 + 0.35", "rb * 0.6"], [0, 0.2, "rb * 0.45"], [0, "(yt - yb) * 0.72 + 0.2", "rb * 0.3"]], "oak_natural", lv=NEAR), bulbs([[0, 0.055, "rc"], [0, 0.055, "rb - 0.2"]], "down")], 0, "yb"),
-    *[spins(lathe([[f"{r} - 0.05", "yb + 0.2"], [f"{r} - 0.05", "yb + 0.05"], [f"{r} + 0.05", "yb + 0.05"], [f"{r} + 0.05", "yb + 0.2"]], [0, 0, 0], "oak_natural", NEAR), circle(r, "yb + 0.045", "down", n=33, lv=NEAR)) for r in ("(r0 - 0.46)", "(r0 - 1.38)")],
+    *[spins(lathe([[f"{r} - 0.05", "yb + 0.2"], [f"{r} - 0.05", "yb + 0.05"], [f"{r} + 0.05", "yb + 0.05"], [f"{r} + 0.05", "yb + 0.2"]], [0, 0, 0], "oak_natural", NEAR), circle(r, "yb + 0.045", "down", n=30, lv=NEAR)) for r in ("(r0 - 0.46)", "(r0 - 1.38)")],
     # oval shields that hang at the rim, between the horses
     bays([prism(0.03, scaled(oval(14), 0.27, 0.34, 0, -0.42), [0, 0, 0], "fair_gold", NEAR), prism(0.04, scaled(oval(14), 0.22, 0.29, 0, -0.42), [0, 0, 0], ["cloth_blue", "cloth_green", "cloth_purple"], NEAR, pick="k", fit=True)], "rb - 0.55", "yb + 0.05", 0.25),
     # the lantern: lights all round, a cap in leaves, a ball and a flag
-    spins(cyl(RT, 0.42, [0, "yt - 0.05", 0], "pa", ALL), lathe([[RT + 0.12, "yt + 0.37"], [RT * 0.6, "yt + 0.66"], [0.2, "yt + 0.88"], [0, "yt + 1.02"]], [0, 0, 0], "canvas_a", ALL), circle(RT + 0.06, "yt + 0.32", n=24, lv=NEAR), lathe([[0.05, "yt + 0.92"], [0.17, "yt + 1.1"], [0.05, "yt + 1.24"]], [0, 0, 0], "fair_gold", NEAR),
+    spins(cyl(RT, 0.42, [0, "yt - 0.05", 0], "pa", ALL), lathe([[RT + 0.12, "yt + 0.37"], [RT * 0.6, "yt + 0.66"], [0.2, "yt + 0.88"], [0, "yt + 1.02"]], [0, 0, 0], "canvas_a", ALL), circle(RT + 0.06, "yt + 0.32", n=18, lv=NEAR), lathe([[0.05, "yt + 0.92"], [0.17, "yt + 1.1"], [0.05, "yt + 1.24"]], [0, 0, 0], "fair_gold", NEAR),
           cyl(0.014, "h - yt - 1.2", [0, "yt + 1.2", 0], "fair_gold", MID), prism(0.008, [[0.012, -0.3], [0.28, -0.24], [0.56, -0.16], [0.28, -0.08], [0.012, -0.02]], [0, "h", 0], "pa", MID))]
 
 # ------------------------------------------------------------------ the middle: shutters with mirrors, lit windows above

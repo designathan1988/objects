@@ -2,7 +2,7 @@
  "enterprise": {"spin": 0.1, "fly": 1, "boom": 1, "ram": 1, "rod_": 1},
  "viking_ship": {"swing": 0.25, "tyre": 0.25},
  "chair_swing": {"spin": 0.1, "lift": 1, "lift_a": 1, "wander": 0.05, "lean": 1, "fly": 1},
- "mexican_hat": {"spin": 0.1, "table": 0.05, "lean": 1, "barrel": 1, "stage": 1, "rod": 1},
+ "mexican_hat": {"spin": 0.1, "lean": 1, "barrel": 1, "stage": 1, "rod": 1, "table": 0.1},
  "round_up": {"spin": 0.1, "lean": 1, "barrel": 1, "stage": 1, "rod": 1, "wing0": 1, "wing1": 1},
  "kamikaze": {"run": 0.2, "beat1": 0.2, "beat2": 0.8, "beat3": 0.6},
  "roller_coaster_track": {"train": 0.5},
