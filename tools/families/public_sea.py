@@ -96,7 +96,7 @@ def ball_of_fish(at, r, when):
     x, y, z = at
     let = lets(q_="360 * rand(i * 3 + 41)", v_="2 * rand(i * 5 + 42) - 1", rr_=f"({r}) * sqrt(1 - v_ * v_) * (0.8 + 0.2 * rand(i * 7 + 43))", s_=f"({r}) * (0.105 + 0.03 * rand(i * 11 + 44))")
     more = {"when": when} if when else {}
-    return [{**grown([body(LITTLE, ["shoal_", "shoal_pale"], NEAR, 4, 1, hide=["bottom", "top"])], "s_")[0], "at": [f"{x} + rr_ * cos(q_)", f"{y} + ({r}) * 0.95 * v_", f"{z} + rr_ * sin(q_)"], "let": let, "count": 150, "moves": "shoal", "pick": "i % 2", "turn": ["12 * (rand(i * 13) - 0.5)", "0 - q_ + 20 * (rand(i) - 0.5)", 0], **more},
+    return [{**grown([body(LITTLE, ["shoal_", "shoal_pale"], NEAR, 4, 1, hide=["bottom", "top"])], "s_")[0], "at": [f"{x} + rr_ * cos(q_)", f"{y} + ({r}) * 0.95 * v_", f"{z} + rr_ * sin(q_)"], "let": let, "count": 124, "moves": "shoal", "pick": "i % 2", "turn": ["12 * (rand(i * 13) - 0.5)", "0 - q_ + 20 * (rand(i) - 0.5)", 0], **more},
             part("card", "shoal_card", ALL, [x, f"{y} - ({r}) * 1.02", z], size=[f"({r}) * 2.08", f"({r}) * 2.08"], picture="shoal", count=3, moves="shoal", turn=[0, "i * 60", 0], **more)]
 
 
@@ -278,21 +278,21 @@ def planted(rock, seed, plan, fill, greens):
     for k in range(900):
         if fill[1] <= 0:
             break
-        phi, t, r = c.uniform(-105, 105), c.uniform(0.7, 3.6), c.uniform(0.09, 0.2)
+        phi, t, r = c.uniform(-105, 105), c.uniform(0.6, 3.6), c.uniform(0.09, 0.2)
         at = surface(phi, t)[0]
         if all(math.dist(at, q) > 0.5 * (r + s) for q, s in taken):
             fill = (0, fill[1] - 1)
             pick = c.random()
-            put(*((tuft(r * 1.2, c.choice(("tuft_green", "tuft_olive"))), r, phi, t, 0.6) if pick < 0.8 else (fingers(r, k, c.choice(greens), 5), r, phi, t, 0.6) if pick < 0.92 else (sponge(r, k, c.choice(("coral_sponge", "coral_mauve"))), r, phi, t, 0.5)))
+            put(*((tuft(r * 1.2, c.choice(("tuft_green", "tuft_olive"))), r, phi, t, 0.6) if pick < 0.86 else (fingers(r, k, c.choice(greens), 5), r, phi, t, 0.6) if pick < 0.94 else (sponge(r, k, c.choice(("coral_sponge", "coral_mauve"))), r, phi, t, 0.5)))
     return out
 
 
 REEFS = [  # three heaps, in plain metres; the first two are drawn for the corners of the tank
     planted(heap(2.7, 1.8, 0.95, 5), 61, [(staghorn(0.62, 3, "coral_violet", 7), 0.4, -12, 3.6, 0.2), (lobes(0.36, 7, "coral_rust", "coral_rust_deep"), 0.4, -62, 2.3, 0.6), (fingers(0.36, 4, "coral_green", 15, 10), 0.34, 48, 1.9, 0.5), (fingers(0.27, 31, "coral_teal", 12, 10), 0.26, 16, 1.55, 0.6), (drooping(0.5, 33, "coral_cream"), 0.42, 68, 3.0, 0.25),
-             (lobes(0.17, 9, "coral_rust", "coral_rust_deep", 6), 0.19, 2, 0.95, 0.7), (fingers(0.24, 41, "coral_rose", 12), 0.23, -86, 1.4, 0.5)], (15, 24), ("coral_mauve", "coral_teal", "coral_rose")),
+             (lobes(0.17, 9, "coral_rust", "coral_rust_deep", 6), 0.19, 2, 0.95, 0.7), (fingers(0.24, 41, "coral_rose", 12), 0.23, -86, 1.4, 0.5)], (15, 32), ("coral_mauve", "coral_teal", "coral_rose")),
     planted(heap(2.4, 1.7, 0.82, 12), 62, [(drooping(0.58, 9, "coral_cream"), 0.46, -38, 3.3, 0.2), (staghorn(0.46, 43, "coral_violet", 6), 0.32, 52, 3.1, 0.25), (lobes(0.33, 17, "coral_rust", "coral_rust_deep"), 0.36, 18, 1.8, 0.6), (fingers(0.32, 14, "coral_rose", 14, 10), 0.3, -22, 1.6, 0.5), (fingers(0.3, 44, "coral_green", 15), 0.29, -64, 1.5, 0.5),
-             (fingers(0.2, 45, "coral_green", 10), 0.19, -48, 1.0, 0.6), (lobes(0.16, 19, "coral_rust", "coral_rust_deep", 6), 0.18, 46, 1.0, 0.7)], (15, 24), ("coral_mauve", "coral_teal", "coral_rose")),
-    planted(heap(1.8, 1.4, 0.6, 21), 63, [(fingers(0.3, 25, "coral_green", 13, 10), 0.29, -40, 2.2, 0.4), (staghorn(0.42, 23, "coral_rose", 6), 0.3, 24, 3.4, 0.2), (lobes(0.24, 27, "coral_rust", "coral_rust_deep", 7), 0.27, 30, 1.5, 0.6)], (9, 14), ("coral_mauve", "coral_teal", "coral_rose"))]
+             (fingers(0.2, 45, "coral_green", 10), 0.19, -48, 1.0, 0.6), (lobes(0.16, 19, "coral_rust", "coral_rust_deep", 6), 0.18, 46, 1.0, 0.7)], (15, 32), ("coral_mauve", "coral_teal", "coral_rose")),
+    planted(heap(1.8, 1.4, 0.6, 21), 63, [(fingers(0.3, 25, "coral_green", 13, 10), 0.29, -40, 2.2, 0.4), (staghorn(0.42, 23, "coral_rose", 6), 0.3, 24, 3.4, 0.2), (lobes(0.24, 27, "coral_rust", "coral_rust_deep", 7), 0.27, 30, 1.5, 0.6)], (12, 26), ("coral_mauve", "coral_teal", "coral_rose"))]
 CARD_REEF = (-1.7, 1.7, -0.1, 2.0)  # what the picture of a reef covers from in front (left, right, foot, head); drawn from these bodies by tools/make_reef_cards.py
 
 

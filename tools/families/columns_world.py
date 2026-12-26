@@ -7380,6 +7380,64 @@ def order_column(K, tall, order, m="body", rich="1"):
     return out
 
 
+# ------------------------------------------------------------------ what several of them share
+
+
+def cluster(circles, seg=0):
+    """The plan of round shafts grown together, circles (x, y, r) round the origin. `seg`: straight pieces for each arc; 0 leaves true arcs."""
+    reach = lambda t, c: (lambda b, q: b + math.sqrt(q) if q >= 0 else -1)(c[0] * math.cos(t) + c[1] * math.sin(t), c[2] ** 2 - (c[0] * math.sin(t) - c[1] * math.cos(t)) ** 2)
+    N, best = 2880, []
+    for k in range(N):
+        t = 2 * math.pi * (k + 0.5) / N
+        best.append(max(range(len(circles)), key=lambda j: reach(t, circles[j])))
+    cuts = [k for k in range(N) if best[k] != best[k - 1]] or [0]
+    out = []
+    for a, b in zip(cuts, cuts[1:] + [cuts[0] + N]):
+        c = circles[best[a]]
+        ends = [(reach(t, c) * math.cos(t) - c[0], reach(t, c) * math.sin(t) - c[1]) for t in (2 * math.pi * a / N, 2 * math.pi * b / N)] if len(cuts) > 1 else [(c[2], 0), (c[2], 0)]
+        t0, t1 = (math.atan2(y, x) for x, y in ends)
+        turn = (t1 - t0) % (2 * math.pi) or 2 * math.pi
+        many = seg or max(1, math.ceil(turn / math.radians(100)))
+        for j in range(many):
+            t = t0 + turn * j / many
+            out.append([c[0] + c[2] * math.cos(t), c[1] + c[2] * math.sin(t)] + ([] if seg else [0, c[2] * (1 - math.cos(turn / many / 2))]))
+    return out
+
+
+def corinthian(K, m="body", rib=0.0, rows=8, lv=MID, high=1.1):
+    """A bell with two rows of leaves, four scrolls and a hollow-sided plate; 1.1 high on a shaft of 0.42."""
+    abacus = [q for j in range(4) for q in (lambda c, s_: [[0.7 * c - 0.54 * s_, 0.7 * s_ + 0.54 * c, 0, 0], [0.54 * c - 0.7 * s_, 0.54 * s_ + 0.7 * c, 0, -0.09]])(math.cos(math.radians(90 * j)), math.sin(math.radians(90 * j)))]
+    return [K.lathe([[0.43, 0], [0.45, 0.6], [0.58, 0.97]], m), K.leaf([(0.45, 0.0, 0.12), (0.51, 0.28, 0.155), (0.62, 0.43, 0.08), (0.68, 0.35, 0.02)], rows, m, lv, rib=max(rib, 0.3), thick=0.035),
+            K.leaf([(0.46, 0.25, 0.1), (0.54, 0.62, 0.13), (0.67, 0.77, 0.07), (0.72, 0.69, 0.02)], rows, m, lv, phase=f"{180 / rows}", rib=rib, thick=0.035),
+            K.round(("tube", 0.05, [[0, -0.42, -0.24], [0, -0.1, -0.12], [0, 0.04, 0.03]]), 4, 0.72, K.high(0.9), m, NEAR, phase=45, section="flat", thick=0.05), K.cyl(0.085, 0.14, m, NEAR, [f"{K.v(0.74)} * sin(i * 90 + 45)", 0.8, f"{K.v(0.74)} * cos(i * 90 + 45)"], count=4, turn=[0, "i * 90 + 45", 90]), K.plan(abacus, 0.13, m, ALL, (0, 0.97, 0)), K.round(("box", 0.14, 0.13, 0.06), 4, 0.6, K.high(0.97), m, NEAR)]
+
+
+def order_column(K, tall, order, m="body", rich="1"):
+    """A classical column whose foot is at K.y: order 0 plain, 1 Doric, 2 Ionic, 3 Corinthian. `tall` is a formula, the unit its diameter."""
+    base = 0 if order == 1 else 0.5
+    head = {0: 0.5, 1: 0.52, 2: 0.52, 3: 1.1}[order]
+    top_y = f"{K.y} + {tall} - {K.v(head)}"
+    T = Kit(K.u, top_y)
+    shaft = f"({tall}) - {K.v(base + head)}"
+    body = lambda cut: [["%s * %s" % (K.u, 0.5 - cut), K.v(base)], [K.v(0.495 - cut), f"{K.v(base)} + ({shaft}) * 0.35"], [K.v(0.42 - cut), f"{K.v(base)} + {shaft}"]]
+    out = [K.lathe(body(0), m, NEAR if order else MID, when=f"!({rich})" if order else None), *([K.lathe(body(0.032), m, NEAR, when=rich), K.lathe(body(0), m, [1, 1])] if order else []), K.cyl(0.49, shaft, m, FAR, (0, base, 0), top=0.42)]
+    if base:
+        out += [K.box(1.32, 0.15, 1.32, m, ALL, round=0.008), K.lathe([[0.61, 0.15], [0.655, 0.23], [0.61, 0.31], [0.55, 0.36], [0.59, 0.43], [0.5, 0.5]] if order else [[0.6, 0.15], [0.66, 0.22], [0.66, 0.31], [0.57, 0.4], [0.5, 0.5]], m, MID)]
+    if order and rich:
+        flutes = f"({rich}) ? {20 if order == 1 else 24} : 0"
+        for lo, hi, a, b in ((0.0, 0.35, 0.5, 0.495), (0.35, 0.985, 0.495, 0.4215)):
+            out.append(K.box(0.05, f"({shaft}) * {hi - lo:.3f}", 0.07, m, NEAR, [f"{K.v((a + b) / 2 - 0.034)} * sin(i * 360 / n)", f"{K.high(base)} + ({shaft}) * {lo}", f"{K.v((a + b) / 2 - 0.034)} * cos(i * 360 / n)"], count=flutes, turn=[f"-atan2({K.v(a - b)}, ({shaft}) * {hi - lo:.3f})", "i * 360 / n", 0], hide="top bottom back"))
+    if order < 2:
+        out += [T.lathe([[0.42, 0.0], [0.46, 0.03], [0.46, 0.09], [0.43, 0.11], [0.44, 0.16], [0.6, 0.27], [0.62, 0.32], [0.4, 0.33]] if order == 0 else [[0.42, 0.0], [0.445, 0.05], [0.53, 0.17], [0.63, 0.3], [0.5, 0.33]], m, NEAR), T.cyl(0.42, 0.33, m, [1, 1], top=0.62), T.box(1.32, head - 0.32, 1.32, m, ALL, (0, 0.32, 0), round=0.006)]
+    if order == 2:
+        curl = [[0.2 * (1 - k / 14) * math.cos(math.radians(90 - 50 * k)), 0.2 * (1 - k / 14) * math.sin(math.radians(90 - 50 * k)), 0] for k in range(13)]
+        out += [T.lathe([[0.42, 0.0], [0.45, 0.05], [0.43, 0.1], [0.53, 0.22], [0.54, 0.3]], m, MID), T.box(1.08, 0.16, 0.94, m, ALL, (0, 0.27, 0), round=0.006), T.cyl(0.2, 0.96, m, ALL, [f"{sx} * {K.v(0.52)}", -0.25, 0], count=2, turn=[90, 0, 0]),
+                *[T.tube(0.022, [[q * a, b, 0] for a, b, _ in curl], m, NEAR, [f"{q} * {K.v(0.52)}", 0.23, f"{sx} * {K.v(0.485)}"], count=2, section="square") for q in (-1, 1)], T.box(1.2, head - 0.42, 1.12, m, ALL, (0, 0.42, 0), round=0.006)]
+    if order == 3:
+        out += corinthian(T, m)
+    return out
+
+
 # ------------------------------------------------------------------ Egypt: the shaft is a bundle of stems, the capital the flower
 yc = "yl"
 cap = Kit("dm", yc)
@@ -8246,7 +8304,7 @@ at_face = lambda x, t, z: (x * FACE_UNIT, HAIR_AT - t * FACE_UNIT, FACE_Z + z * 
 # an egg, its narrow end down. At every height an oval: half its width, how far forward its middle stands without the features, where it is widest, where it ends behind
 OVAL_ = Smooth((-60, 338, 270, -330, -760), (0, 350, 284, -340, -760), (100, 360, 285, -350, -760), (200, 365, 281, -360, -760), (262, 367, 268, -365, -760), (300, 368, 215, -370, -760), (360, 369, 176, -375, -760), (440, 369, 160, -380, -760), (520, 367, 142, -380, -740), (600, 356, 116, -375, -700), (700, 333, 88, -355, -600), (770, 311, 72, -330, -520), (800, 299, 70, -315, -480), (850, 269, 72, -275, -412), (900, 222, 86, -215, -345), (935, 178, 86, -160, -292), (960, 139, 77, -112, -240), (980, 98, 62, -70, -188), (993, 58, 44, -45, -142), (1000, 26, 12, -40, -98))
 PROFILE = Smooth((140, 284), (200, 282), (235, 278), (262, 271), (300, 260), (350, 253), (420, 262), (500, 276), (560, 289), (605, 297), (632, 294), (652, 279), (668, 246), (681, 204), (698, 160), (722, 125))  # the line of the nose, nearly upright from the forehead
-BROW = Smooth((0, 262), (45, 268), (75, 283), (100, 277), (145, 259), (195, 254), (250, 261), (300, 281), (345, 312), (400, 350))  # the edge of the brow at each place across: it runs down into the side of the nose
+BROW = Smooth((0, 352), (45, 346), (58, 328), (76, 300), (100, 279), (145, 259), (195, 254), (250, 261), (300, 281), (345, 312), (400, 350))  # the edge of the brow at each place across: it runs down into the side of the nose
 SOCKET = Smooth((0, 140), (50, 100), (80, 74), (105, 62), (145, 62), (190, 62), (240, 40), (285, 0), (330, -72), (360, -170), (400, -400))  # how far forward the hollow under it stands
 BALL = (170, 357, 122, -42)  # the ball of the eye: across, height, its radius, where its middle lies
 
@@ -8254,7 +8312,7 @@ BALL = (170, 357, 122, -42)  # the ball of the eye: across, height, its radius, 
 def oval(q, t):
     """The bare egg at the share `q` of its half width: (across, forward)."""
     w, front, wide, _ = OVAL_(t)
-    e = 2.25 - 0.3 * step_((t - 500) / 250)
+    e = 2.25 - 0.32 * step_((t - 480) / 270)
     return q * w, wide + (front - wide) * max(0.0, 1 - min(1.0, abs(q)) ** e) ** (1 / e)
 
 
@@ -8266,31 +8324,31 @@ def features(x, t, z):
         edge = BROW(a)[0]
         over = oval(a / OVAL_(t)[0], min(t, 262))[1] if a < OVAL_(t)[0] else z
         low = z + (min(z, SOCKET(a)[0]) - z) * (1 - step_((t - 392) / 120))
-        cut_ = step_((t - edge + 10) / (46 + 0.05 * a + 75 * step_((112 - a) / 60)))
+        cut_ = step_((t - edge + 10) / (48 + 26 * step_((a - 80) / 90)))
         z = (over + 6 * bell_(t - edge + 12, 20) * step_((330 - a) / 120)) * (1 - cut_) + low * cut_
         far = math.hypot((a - BALL[0]) * 0.98, (t - BALL[1]) * 1.25)
         if far < BALL[2]:  # the skin over the ball
             z = soft_max(z, BALL[3] + math.sqrt(BALL[2] ** 2 - far * far) - 2, 6.0) if cut_ > 0.5 else z
     z += 10 * bell_(a - 215, 95) * bell_(t - 470, 80)  # cheekbone
     # the mouth lies on a barrel; the lips are two soft rolls, their corners sunk in the cheek
-    z += 92 * bell_(a, 98) * (bell_(t - 735, 110) if t < 735 else bell_(t - 735, 185))
+    z += 100 * bell_(a, 90) * (bell_(t - 735, 120) if t < 735 else bell_(t - 735, 150))
     m = min(1.0, a / 130)
     line = 769 - 5 * bell_(a, 22) + 5 * m ** 2
     top, bottom = line - (33 + 5 * bell_(a - 30, 20) - 4 * bell_(a, 12)) * (1 - m ** 2.2), line + 58 * (1 - min(1.0, a / 116) ** 2.4)
     fade = step_((130 - a) / 60)
     if top - 10 < t <= line:  # full just above its edge, running out softly into the skin
         q = (line - t) / (line - top + 10)
-        z += 27 * fade * (math.sqrt(max(0.0, 1 - (1 - q / 0.42) ** 2)) if q < 0.42 else 1 - step_((q - 0.42) / 0.58))
+        z += 13 * fade * (math.sqrt(max(0.0, 1 - (1 - q / 0.42) ** 2)) if q < 0.42 else 1 - step_((q - 0.42) / 0.58))
     elif line < t < bottom:
         q = (t - line) / (bottom - line)
-        z += 19 * fade * (math.sqrt(max(0.0, 1 - (1 - q / 0.46) ** 2)) if q < 0.46 else 1 - step_((q - 0.46) / 0.54))
-    z -= 15 * bell_(t - line, 4.5) * step_((132 - a) / 60) + 13 * bell_(a - 131, 20) * bell_(t - 774, 20)
+        z += 13 * fade * (math.sqrt(max(0.0, 1 - (1 - q / 0.46) ** 2)) if q < 0.46 else 1 - step_((q - 0.46) / 0.54))
+    z -= 15 * bell_(t - line, 4.5) * step_((132 - a) / 60) + 18 * bell_(a - 131, 20) * bell_(t - 774, 20)
     z -= 7 * bell_(a, 10) * bell_(t - 712, 20)  # the furrow above it
     z -= 15 * bell_(a, 88) * bell_(t - 839, 18)
     z += 14 * bell_(a, 82) * bell_(t - 895, 40)  # the ball of the chin
     # the nose
     if 150 < t < 725:
-        c = 58 + 12 * step_((t - 330) / 260) + 46 * bell_(t - 262, 52)  # broad where the brows run into it
+        c = 58 + 12 * step_((t - 330) / 260) + 30 * bell_(t - 250, 50)  # broad where the brows run into it
         lift = max(0.0, PROFILE(t + 26 * min(1.0, a / 66) ** 2)[0] - 9 * min(1.0, a / 50) ** 2 - z)
         ridge = lift / (1 + (a / c) ** 4.2) * step_((t - 150) / 60) * step_((725 - t) / 40)
         d2 = 1 - ((a - 84) / 34) ** 2 - ((t - 612) / (44 if t < 612 else 33)) ** 2
@@ -8316,7 +8374,7 @@ def lids(p):
 
 def eye(K, m, s):
     """An eye on her right (-1) or left (1): the ball, and two thin ribbons round it, the upper one over the lower at the outer corner."""
-    columns, rows = [-0.06, -0.02, 0.02, 0.08, 0.17, 0.28, 0.4, 0.52, 0.64, 0.75, 0.85, 0.93, 0.98, 1.03, 1.08], []
+    columns, rows = [-0.06, -0.01, 0.05, 0.14, 0.26, 0.39, 0.52, 0.65, 0.78, 0.89, 0.97, 1.02, 1.08], []
     ball = lambda x, t, off: BALL[3] + math.sqrt(max(0.0, (BALL[2] + off) ** 2 - ((x - BALL[0]) * 0.98) ** 2 - ((t - BALL[1]) * 1.25) ** 2))
     for part_, off, out in ((-1, 24, -24), (-1, 17, 3), (-1, 12, 11), (-1, 2, 12), (-1, 0, 5), (-1, -1, -3), (0, 0.25, 0), (0, 0.5, 0), (0, 0.75, 0), (1, 2, -3), (1, 1.5, 9), (1, 0, 16), (1, -9, 17), (1, -15, 13), (1, -19, 6), (1, -27, -7)):
         row = []
@@ -8332,7 +8390,7 @@ def eye(K, m, s):
 def face(K, m, level=0):
     """The face in one carved surface, from under the chin to the hairline and round to behind the ears; the eyes lie in it."""
     places = (0, 0.03, 0.06, 0.095, 0.13, 0.165, 0.2, 0.235, 0.27, 0.305, 0.34, 0.375, 0.415, 0.46, 0.51, 0.56, 0.61, 0.66, 0.71, 0.76, 0.81, 0.86, 0.91, 0.95, 0.98, 1.0)
-    rows_ = (1000, 993, 980, 960, 935, 912, 893, 875, 858, 846, 836, 827, 818, 809, 799, 789, 780, 774, 770, 766, 761, 755, 748, 741, 734, 726, 716, 704, 692, 682, 674, 667, 660, 652, 643, 633, 621, 608, 592, 572, 548, 520, 490, 462, 438, 420, 406, 394, 383, 371, 358, 345, 333, 322, 312, 302, 292, 282, 272, 262, 252, 240, 220, 180, 120, 40, -45)
+    rows_ = (1000, 993, 980, 960, 935, 912, 893, 875, 858, 846, 836, 827, 818, 809, 799, 789, 780, 774, 770, 766, 761, 755, 748, 741, 734, 726, 716, 704, 692, 682, 674, 667, 660, 652, 643, 633, 621, 608, 592, 572, 548, 520, 490, 462, 438, 420, 406, 394, 383, 371, 358, 345, 333, 322, 312, 302, 292, 282, 272, 262, 252, 240, 218, 165, 80, -45)
     behind = (112, 145)
     if level:
         places, rows_, behind = (0, 0.08, 0.17, 0.26, 0.36, 0.5, 0.65, 0.8, 0.93, 1.0), (1000, 980, 935, 890, 845, 805, 770, 742, 700, 668, 625, 560, 470, 410, 360, 315, 275, 235, 120, -20), (125,)
@@ -8364,26 +8422,27 @@ def face(K, m, level=0):
 # goes in behind, both in hundredths of the figure's height
 HAIRLINE = Smooth((0, 0, -4), (0.2, 122, 38), (0.4, 242, 122), (0.6, 332, 236), (0.78, 364, 355), (0.9, 369, 465), (1, 364, 505))
 SWELL = Smooth((0, 0.0, 87.7, 7.3), (0.25, 2.9, 87.5, 6.9), (0.5, 5.2, 86.1, 5.0), (0.75, 6.1, 83.4, 2.4), (0.9, 5.1, 81.3, 0.5), (1, 3.6, 81.1, -0.9))
-BEHIND = Smooth((0, 0.0, 87.5, 5.4), (0.25, 2.8, 87.1, 4.5), (0.5, 4.5, 85.8, 1.6), (0.75, 4.6, 83.2, -1.5), (0.9, 4.0, 81.6, -2.0), (1, 3.2, 81.2, -1.9))
+BEHIND = Smooth((0, 0.0, 87.5, 5.4), (0.25, 2.8, 87.1, 4.5), (0.5, 4.2, 85.7, 0.6), (0.75, 3.7, 83.2, -1.7), (0.9, 3.1, 81.8, -1.9), (1, 2.8, 81.3, -1.8))
 
 
 def hair(K, m, level=0):
     """Parted in the middle and drawn back over the ears in fine even waves, each a long S; shallow, so that the mass stays one."""
     out, locks, many = [], (8, 5)[level], (31, 16)[level]
+    end = 2 * locks + 5  # so many rows would reach right in behind; those under the cushion are left out
     for s in (-1, 1):
         def bare(u, v):
             (x, t), c, b = HAIRLINE(u), SWELL(u), BEHIND(u)
             x, t, z = oval(x / OVAL_(t)[0], t)[0], t, features(x, t, oval(x / OVAL_(t)[0], t)[1])
             return [i * (1 - v) ** 2 + 2 * j * v * (1 - v) + k * v * v for i, j, k in zip(at_face(x, t, z - 16), c, b)]
         rows = []
-        for r in range(2 * locks + 1):  # every second row is a crest and follows its strand
+        for r in [*range(2 * locks + 1), end]:  # every second row is a crest and follows its strand
             row = []
             for u in evenly(many):
-                sway = 0.62 * math.sin(2 * math.pi * (5 * u + 0.012 * r)) * step_(u / 0.12) * step_(r / 1.5) * step_((2 * locks - r) / 5)
-                v = min(1.0, max(0.0, ((r + sway) / (2 * locks)) ** 1.12))
+                sway = 0.62 * math.sin(2 * math.pi * (5 * u + 0.012 * r)) * step_(u / 0.12) * step_(r / 1.5) * step_((2 * locks - r) / 4)
+                v = min(1.0, max(0.0, ((r + sway) / end) ** 1.3))
                 p, d1, d2 = bare(u, v), [q - w for q, w in zip(bare(min(1, u + 0.01), v), bare(max(0, u - 0.01), v))], [q - w for q, w in zip(bare(u, min(1, v + 0.01)), bare(u, max(0, v - 0.01)))]
                 n = [d1[1] * d2[2] - d1[2] * d2[1], d1[2] * d2[0] - d1[0] * d2[2], d1[0] * d2[1] - d1[1] * d2[0]]
-                h = (0.19 if r % 2 else 0.0) * step_((1 - u) / 0.1) * step_((2 * locks - r) / 4) - 0.22 * bell_(u, 0.025)
+                h = (0.19 if r % 2 else 0.0) * step_((1 - u) / 0.1) * step_((2 * locks - r) / 5) - 0.22 * bell_(u, 0.025)
                 q = [i + h * j / (math.hypot(*n) or 1.0) for i, j in zip(p, n)]
                 row.append([s * max(0.0, q[0]), q[1], q[2]])
             rows.append(row if s > 0 else row[::-1])
@@ -8403,8 +8462,8 @@ def tail(K, m, level=0, combed_="hair"):
     band = []
     for y in evenly((7, 4)[level], 83.7, 86.6):
         row, roll = [], (y - 83.85) / 1.6
-        for c in range((33, 13)[level]):
-            q = 80 + 200 * c / (32, 12)[level]
+        for c in range((25, 13)[level]):
+            q = 80 + 200 * c / (24, 12)[level]
             lift = 0.6 * abs(math.sin(math.pi * roll)) ** 0.7 + 0.12 * math.cos(2 * math.pi * (8 * (q - 80) / 200 + 1.1 * (y - 85) * (1 if math.floor(roll) % 2 else -1)))
             row.append([(4.3 + lift) * B_(q), y, 0.3 + (4.65 + lift) * A_(q)])
         band.append(row)
@@ -8430,7 +8489,7 @@ def tail(K, m, level=0, combed_="hair"):
 def head(K, m, combed="hair"):
     """The head without likeness, for the three distances: carved, carved coarsely, and a plain form with its mass of hair. `combed`: the stone of the
     hair behind, with its strands."""
-    out = [K.skin([(0.0, 76.2, -1.0), (0.0, 78.4, -1.2), (0.0, 80.5, -1.3), (0.0, 83.0, -0.9), (0.0, 85.5, -0.2), (0.0, 88.0, 0.4)], [[2.7, 1.8, 2.4], [2.8, 1.3, 2.4], [3.1, 1.1, 2.9], [4.0, 1.5, 3.5], [4.4, 2.4, 4.0], [3.6, 3.6, 3.8]], m, MID, steps=2, around=24)]
+    out = [K.skin([(0.0, 76.2, -1.0), (0.0, 78.4, -1.2), (0.0, 80.5, -1.3), (0.0, 83.0, -0.9), (0.0, 85.5, -0.2), (0.0, 88.0, 0.4)], [[2.7, 1.8, 2.4], [2.8, 1.3, 2.4], [3.1, 1.1, 2.9], [4.0, 1.5, 3.5], [4.4, 2.4, 4.0], [3.6, 3.6, 3.8]], m, MID, steps=2, around=20)]
     out += [q for level in (0, 1) for part_ in (face, hair, tail) for q in (part_(K.fine, m, level) if part_ is face else part_(K, m, level, combed) if part_ is tail else part_(K, m, level))]
     out.append(K.skin([(0, y, 0.4) for y in (76.6, 77.5, 79.0, 81.0, 83.6, 86.0)], [[1.7, 4.5, 1.0], [2.9, 5.1, 2.0], [3.5, 5.4, 3.0], [3.75, 5.7, 3.5], [3.7, 5.6, 3.5], [2.7, 4.9, 3.0]], m, FAR, steps=1, around=32, hide="top"))  # an egg with a chin
     out.append(K.skin([(0, y, 0.2) for y in (79.8, 82.6, 85.0, 87.2)], [[4.5, 1.8, 5.0], [5.3, 2.9, 5.4], [5.1, 6.0, 5.1], [3.7, 6.8, 4.4]], m, FAR, steps=1, around=32, hide="top"))  # the hair, a cap round it

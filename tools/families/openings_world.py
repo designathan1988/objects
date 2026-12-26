@@ -1,5 +1,6 @@
 """build.doors, of other lands and times: portals and doors drawn from photographs, with the heads of arches.py. Usage: python3 tools/make.py openings_world.py"""
 from arches import *
+import json, re
 
 M = "Usual sizes: "
 W = lambda d, lo, hi, pt="Largura do vão", en="Opening width": length("w", pt, en, d, lo, hi, "x")
@@ -242,8 +243,8 @@ lev = lambda t: f"(-vb + ts_ * (({t}) + 0.85))"  # the height of a tier above th
 TIERS = 7  # the lines of the tiers, 0 to the most there can be; what each is worth is said once, in the recipe's own `let`
 def tier_lets():
     """The height of every line, the half width of the arch there (rt), and of the honeycomb's own line half its width (wt), how deep it lies (dt), how round it is (mt)."""
-    line = lambda k, T: {f"yt{k}": lev(T), f"rt{k}": I.reach(f"yt{k}"), f"wt{k}": f"max(0.05, min(rt{k}, aa - 0.52 * cell0) - 0.014)", f"dt{k}": f"(dv - 0.05 - 1.0 * cell0) * (1 - 0.5 * pow(({T}) / tiers, 1.15))", f"mt{k}": f"min(1, 0.06 + 1.0 * ({T}) / tiers)"}
-    out = {"cm_": "nn_ - 2 * cb"}
+    line = lambda k, T: {f"yt{k}": lev(T), f"rt{k}": I.reach(f"yt{k}"), f"wt{k}": f"max(0.05, min(rt{k}, aa - 0.52 * cell0) - 0.014)", f"dt{k}": f"dl_ * (1 - 0.5 * pow(({T}) / tiers, 1.15))", f"mt{k}": f"min(1, 0.06 + 1.0 * ({T}) / tiers)"}
+    out = {"cm_": "nn_ - 2 * cb", "dl_": "dv - 0.05 - 1.0 * cell0"}
     for k in range(TIERS):
         out.update(line(k, str(k)))
     return {**out, **line("_half", "3.5"), **line("_last", "tiers")}
@@ -261,8 +262,9 @@ def of_tier(name, t):
 
 def plan(k, t, half=False):
     """The line of a tier seen from above: at the foot it follows the three walls, higher up it draws in to half an oval and comes forward. wa, da: half its width, how deep."""
-    y = f"-vb + ts_ * ({t} + 0.85)" if not str(t).isdigit() and t not in ("3.5", "tiers") else of_tier("yt", t)
-    return {f"y{k}": y, f"wa{k}": of_tier("wt", t), f"da{k}": of_tier("dt", t), f"om{k}": of_tier("mt", t), **({f"ra{k}": of_tier("rt", t)} if half else {})}
+    said = str(t).isdigit() or t in ("3.5", "tiers")
+    y, d, m = [of_tier(q, t) for q in ("yt", "dt", "mt")] if said else (f"-vb + ts_ * ({t} + 0.85)", f"dl_ * (1 - 0.5 * pow(({t}) / tiers, 1.15))", f"min(1, 0.06 + ({t}) / tiers)")
+    return {f"y{k}": y, f"wa{k}": of_tier("wt", t), f"da{k}": d, f"om{k}": m, **({f"ra{k}": of_tier("rt", t)} if half else {})}
 
 
 def place_(name, pos):
@@ -461,6 +463,23 @@ iwan = recipe("portal_iwan", "Iwan portal", M + "arches of 3 to 12 m by 5 to 20 
      "xi": "sx - 0.04", "yi": "sy - 0.03", "rs": "clamp(0.13 * aa, 0.1, 0.5)", "xs": "xi - rs * 1.5", "ys": "yi - rs * 1.5", "rp": "clamp(w * 0.016, 0.06, 0.12)", "bh_": "clamp(hi * 0.055, 0.22, 0.6)", "yb_": "spring - vb - 0.14 - bh_", "dh": "min(yb_ - br - 0.24, dw * 1.75)", "dl": "dh - 0.075",
      "st_": f"{lev('tiers')}", "sa_": f"max(0.05, {I.reach(lev('tiers'))} - 0.014)", "sd_": "(dv - 0.05 - 1.0 * cell0) * 0.5", **tier_lets()},
     cut=dict(w="w", h="hi"), clear=dict(front=2, back="depth"), over=0.7, loose=True, moving=[HUNG("dw / 2 - 0.04", "zb - 0.105")], anchors=[anchor("niche", "stand", [0, 0, "zw - depth * 0.45"], 180)], facts=[fact("clear", "Vão da porta", "Door opening", "dw - 0.1", "m"), fact("height", "Altura do pórtico", "Height of the portal", "hh", "m")])
+
+
+def only_used(p):
+    """A part without the names of its own that nothing in it asks for: each of them would be worked out again for every copy."""
+    if "let" not in p:
+        return p
+    words = lambda o: set(re.findall(r"[A-Za-z_][A-Za-z0-9_]*", json.dumps(o)))
+    asked = set().union(*(words(v) for k, v in p.items() if k not in ("let", "material", "shape", "hide", "levels")))
+    keep = []
+    for l in reversed(p["let"]):
+        if l["id"] in asked:
+            keep.append(l)
+            asked |= words(l["is"])
+    return {**p, "let": keep[::-1]}
+
+
+iwan["parts"] = [only_used(p_) for p_ in iwan["parts"]]
 
 # ------------------------------------------------------------------ the great door, from Marrakesh and from two English churches: studs in full rows, hinges that branch into scrolls, bands of iron; a small door in the large one
 G = Head("a", "w - 0.07 - 2 * fw_", ("horseshoe", "pointed", "round", "segmental"), n=15, limits=dict(horseshoe=(1.25, 1.52, 1.75), pointed=(1.1, 1.5, 2.2)))

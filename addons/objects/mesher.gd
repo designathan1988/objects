@@ -1247,8 +1247,8 @@ func _shell(p: ObjectRecipe.Part, level: int) -> void:
 		for k: int in all:
 			u[k] = at[k].x
 			v[k] = at[k].y
-			over[k] = Vector3.RIGHT
-	var laid: bool = not net.laid.is_empty()
+	var given: bool = not net.laid.is_empty()
+	var laid: bool = given or flat_on # the picture does not simply follow the rows: which way it runs, and whether it lies mirrored, is worked out
 	var iu: PackedFloat64Array = u # where the faces take the picture from; the rims go by what is measured
 	var iv: PackedFloat64Array = v
 	var hand_of: PackedFloat64Array = PackedFloat64Array()
@@ -1256,13 +1256,19 @@ func _shell(p: ObjectRecipe.Part, level: int) -> void:
 		iu = PackedFloat64Array()
 		iv = PackedFloat64Array()
 		for k: int in all:
-			var _full: bool = iu.append(net.laid[k * 3])
-			_full = iv.append(net.laid[k * 3 + 1])
+			var _full: bool = iu.append(net.laid[k * 3] if given else u[k])
+			_full = iv.append(net.laid[k * 3 + 1] if given else v[k])
 		for k: int in all:
-			var r: int = int(k / float(wide))
-			var a: PackedFloat64Array = ObjectRecipe._way(net.laid, r * wide, 1, k % wide, wide, net.around)
-			var b: PackedFloat64Array = ObjectRecipe._way(net.laid, k % wide, wide, r, high, net.along)
-			var goes: Vector4 = _laid(over[k], Vector3(net.up[k * 3], net.up[k * 3 + 1], net.up[k * 3 + 2]), Vector2(a[0], a[1]), Vector2(b[0], b[1]))
+			var up: Vector3 = Vector3(net.up[k * 3], net.up[k * 3 + 1], net.up[k * 3 + 2])
+			var a: Vector2 = Vector2(over[k].x, over[k].y)
+			var b: Vector2 = Vector2(up.x, up.y)
+			if given:
+				var r: int = int(k / float(wide))
+				var row: PackedFloat64Array = ObjectRecipe._way(net.laid, r * wide, 1, k % wide, wide, net.around)
+				var column: PackedFloat64Array = ObjectRecipe._way(net.laid, k % wide, wide, r, high, net.along)
+				a = Vector2(row[0], row[1])
+				b = Vector2(column[0], column[1])
+			var goes: Vector4 = _laid(over[k], up, a, b)
 			over[k] = Vector3(goes.x, goes.y, goes.z)
 			var _full: bool = hand_of.append(goes.w)
 	_room(2 * (4 * (high - 1) * (wide - 1) if p.common.flat else all) + 4 * (high + wide), 4 * (high - 1) * (wide - 1) + 4 * (high + wide))
@@ -1288,8 +1294,8 @@ func _shell(p: ObjectRecipe.Part, level: int) -> void:
 					var n: Vector3 = (d - a).cross(e - b)
 					n = n.normalized() if n.length_squared() > 1e-28 else look[k]
 					i = _n
-					var foot: Vector3 = Vector3.RIGHT if flat_on else b - a if a != b else d - e
-					var head: Vector3 = Vector3.RIGHT if flat_on else d - e if d != e else b - a
+					var foot: Vector3 = b - a if a != b else d - e
+					var head: Vector3 = d - e if d != e else b - a
 					var hand: float = way
 					if laid:
 						var goes: Vector4 = _laid(foot, e - a if e != a else d - b, Vector2(iu[k + 1] - iu[k], iv[k + 1] - iv[k]), Vector2(iu[k + wide] - iu[k], iv[k + wide] - iv[k]))
@@ -1319,7 +1325,10 @@ func _shell(p: ObjectRecipe.Part, level: int) -> void:
 			var w: Vector3 = Vector3(net.up[k * 3], net.up[k * 3 + 1], net.up[k * 3 + 2]) if rim % 2 == 0 else Vector3(net.over[k * 3], net.over[k * 3 + 1], net.over[k * 3 + 2])
 			var out: Vector3 = (w - look[k] * w.dot(look[k])).normalized() * (1.0 if rim == 1 or rim == 2 else -1.0)
 			var run: float = u[k] if rim % 2 == 0 else v[k]
-			var along: Vector3 = _along(at[mini(j + 1, many - 1) * step + from] - at[maxi(j - 1, 0) * step + from], out)
+			var one: int = maxi(j - 1, 0) * step + from
+			var two: int = mini(j + 1, many - 1) * step + from
+			var goes_on: bool = u[two] >= u[one] if rim % 2 == 0 else v[two] >= v[one] # laid on from in front, a picture may run against the rim
+			var along: Vector3 = _along((at[two] - at[one]) * (1.0 if goes_on else -1.0), out)
 			var hand: float = 1.0 if out.cross(along).dot(look[k]) >= 0.0 else -1.0
 			for down: float in PackedFloat64Array([0.0, p.form.size[0]]):
 				if turned:
