@@ -183,7 +183,7 @@ def board(grow, m, lift, lv, plain=False, open_=0):
 
 UX = "bw / 2.35"
 boards = leaning("bt", [
-    board(0.035, "fair_gold", 0, NEAR), board(0.0, "pa", 0.022, NEAR, open_=26), board(0.02, "pa", 0.01, [1, 1], open_=12), board(0.02, "pa", 0.01, FAR, True), picture("bw * 0.335", 0.42, 0.65, 0.032, "k"), prism(0.03, scaled(oval(6), "bw * 0.33", 0.45, 0, 0.65), [0, 0, 0.04], ["paint_lake", "paint_dusk", "paint_meadow"], FAR, pick="k"),
+    board(0.035, "fair_gold", 0, NEAR), board(0.0, "pa", 0.022, NEAR, open_=26), board(0.02, "pa", 0.01, [1, 1], open_=12), board(0.02, "pa", 0.01, FAR, True), picture("bw * 0.335", 0.42, 0.65, 0.032, "k"), box("bw * 0.69", 0.88, 0.01, [0, 0.21, 0.02], "fair_gold", [1, 1], hide="front left right top bottom"), prism(0.03, scaled(oval(6), "bw * 0.33", 0.45, 0, 0.65), [0, 0, 0.04], ["paint_lake", "paint_dusk", "paint_meadow"], FAR, pick="k"),
     framed("bw * 0.34", 0.43, 0.65, 0.055, r=0.042, n=40, lv=NEAR), framed("bw * 0.34", 0.43, 0.65, 0.05, r=0.042, n=12, lv=[1, 1]), *[prism(0.035, scaled([(way * x, y) for x, y in line_[::way]], UX, 1), [0, 0, 0.062], "fair_gold", NEAR) for line_ in SCROLL for way in (1, -1)],
     prism(0.04, scaled([(0, 0)] + [(q_ * co(a), q_ * si(a)) for a, q_ in [(10 + 160 * q / 12, 0.24 if q % 2 == 0 else 0.17) for q in range(13)]], UX, 1, 0, 1.28), [0, 0, 0.07], "fair_gold", NEAR),
     prism(0.08, [["-0.5 * bw", -0.12], ["0.5 * bw", -0.12], ["0.5 * bw", 0.03], ["-0.5 * bw", 0.03]], [0, 0, 0.03], "pb", ALL), bulbs([["-0.5 * bw", -0.045, 0.06], ["0.5 * bw", -0.045, 0.06]], "right")])

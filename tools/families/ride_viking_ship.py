@@ -212,7 +212,7 @@ def ends():
     slim = [0.2 + 0.1 * smooth(q * CURL / (len(back) - 1) / 2.4) - 0.21 * smooth((q * CURL / (len(back) - 1) - 2.6) / 2.85) for q in range(len(back))]
     here, out = (lambda parts, s: swung(1, "te", "rk", parts, side=str(s))), []
     for s, l, w, last in ((1, front, wide, len(front) - 3), (-1, back, slim, len(back) - 9)):
-        out += here([prism(0.17, outline(l, w), [0, LIFT, 0], "beast", NEAR, round=0.03), *[prism(0.17, outline(l[::q], w[::q]), [0, LIFT, 0], "beast", lv) for q, lv in ((3, [1, 1]), (6, FAR))]], s)
+        out += here([prism(0.17, outline(l, w), [0, LIFT, 0], "beast", NEAR, round=0.03), *[prism(0.17, outline([*l[:-1:q], l[-1]], [*w[:-1:q], w[-1]]), [0, LIFT, 0], "beast", lv) for q, lv in ((3, [1, 1]), (6, FAR))]], s)
         for z in (1, -1):  # carving: two strands that cross and cross again, between two edges, on both cheeks of the stem
             line = lambda off, first, step: [[*(round(v, 4) for v in beside(l, q, off(q) * w[q])), 0] for q in range(first, last, step)]
             out += here([*[rod(0.017, line(lambda q: e * math.sin(q * 0.9), 5, 1)[:last - (12 if s > 0 else 0)], [0, LIFT, z * (0.087 + 0.004 * e)], "gild", sides_=3) for e in (0.25, -0.25)], *[rod(0.014, line(lambda q: e, 4, 2), [0, LIFT, z * 0.087], "gild", sides_=3) for e in (0.42, -0.42)]], s)
@@ -307,7 +307,7 @@ def hangers():
             out.append(bar(0.06, [point(g, 0, ex, ez), point(g, 1, ex, ez)], at0, "arms", ALL, moves="swing"))
             out += lit(drawn([[0.078, -0.06], [0.078, 0.06], [0.06, 0.06], [0.06, -0.06]], [point(g, 0.06, ex, ez), point(g, 0.95, ex, ez)], ex, ez, "bulbs_warm" if g == 0 else "bulbs_red", MID, fit=True))
             y = 0.34 * g
-            out += swung(1, foot[g], "rf", [box(0.34, 0.03, 0.3, [0, y, f"{ez} * {ZF[g]}"], "steel", NEAR), box(0.16, 0.3, 0.16, [0, y + 0.02, f"{ez} * {ZF[g]}"], "arms", NEAR, taper=0.75)], side=str(ex))
+            out += swung(1, foot[g], "rf", box(0.3, 0.3, 0.3, [0, y, f"{ez} * {ZF[g]}"], "arms", NEAR, taper=0.45), side=str(ex))
         out.append(rod(0.03, [point(q % 2, level(q), ex, ez) for q in range(webs + 1)], at0, "arms", MID, moves="swing"))
         out.append(rod(0.022, [point(1 if q % 4 in (1, 2) else 0, level(1.5 + q // 2), ex, ez) for q in range(2 * webs - 2)], at0, "arms", NEAR, moves="swing"))
     for ex in (1, -1):  # across the ship, from the front truss to the back one
@@ -325,10 +325,10 @@ def frames():
     out += framed([box(0.36, "leg_l", 0.3, [0, "0 - leg_l", 0], "metal", ALL, hide="top bottom", round=0.02), box(0.5, 0.05, 0.36, [0, "0 - leg_l * 0.34 * (j + 1)", 0], "metal", NEAR, count=2),
                    # the board: cream, a row of bulbs down either edge, a wave between them
                    box(0.62, "board_l", 0.05, [0, f"{top} - board_l", 0.18], "board", ALL), strip(0.12, "floor(board_l / 0.12 - 1) * 0.12", ["(j == 0 ? -1 : 1) * 0.235", f"{top} - board_l + 0.08", 0.22], "bulbs_warm", MID, count=2),
-                   strip(0.12, "zz * 1.08", [0, f"{top} - zz * (j + 0.6) - zz * 0.54", "0.21 + 0.004 * (j % 2)"], ["bulbs_red", "bulbs_blue"], NEAR, count="zn", pick="floor(j / 2)", turn=[0, 0, "j % 2 == 0 ? 21 : -21"])], 4, base=("(k < 2 ? 1 : -1) * 0.34", "-0.3"), lean="(k < 2 ? 1 : -1) * leg_a")
+                   strip(0.3, "board_l - 0.2", [0, f"{top} - board_l + 0.1", 0.22], "bulb_warm", FAR), strip(0.12, "zz * 1.08", [0, f"{top} - zz * (j + 0.6) - zz * 0.54", "0.21 + 0.004 * (j % 2)"], ["bulbs_red", "bulbs_blue"], NEAR, count="zn", pick="floor(j / 2)", turn=[0, 0, "j % 2 == 0 ? 21 : -21"])], 4, base=("(k < 2 ? 1 : -1) * 0.34", "-0.3"), lean="(k < 2 ? 1 : -1) * leg_a")
     rungs = [["-0.2" if q % 4 in (1, 2) else "0.2", f"0 - {q // 2 / 24:.4f} * ladder_l", 0] for q in range(48)]
     out += framed([rod(0.013, rungs, [0, -1.6, -0.36], "steel", sides_=3), *[bar(0.02, [[x, 0.3, 0], [x, "0 - ladder_l - 0.2", 0]], [0, -1.6, -0.36], "metal", MID) for x in (-0.22, 0.22)], box(0.04, 0.04, 0.24, ["(j % 2 == 0 ? -1 : 1) * 0.2", "0 - 1.9 - floor(j / 2) * ladder_l / 2.1", -0.24], "metal", NEAR, count=6)], 2, base=("0 - 0.34", "-0.3"), lean="0 - leg_a")
-    return out + framed([prism(0.36, [[-0.62, -0.95, 0.05], [0.62, -0.95, 0.05], [0.72, -0.7, 0.05], [0.4, 0.5, 0.08], [-0.4, 0.5, 0.08], [-0.72, -0.7, 0.05]], [0, 0, 0], "metal", ALL, round=0.02), disc([[0.17, -0.34], [0.34, -0.34], [0.36, -0.1]], [0, 0, 0], "steel", NEAR), box(0.05, 0.05, 0.05, ["0.27 * cos(j * 60)", "0.27 * sin(j * 60) - 0.025", -0.35], "steel_brushed", NEAR, count=6)]) + feet()
+    return out + framed([prism(0.36, [[-0.62, -0.95, 0.05], [0.62, -0.95, 0.05], [0.72, -0.7, 0.05], [0.4, 0.5, 0.08], [-0.4, 0.5, 0.08], [-0.72, -0.7, 0.05]], [0, 0, 0], "metal", ALL, round=0.02), disc([[0.17, -0.34], [0.34, -0.34], [0.36, -0.1]], [0, 0, 0], "steel", NEAR), box(0.05, 0.05, 0.05, ["0.27 * cos(j * 72)", "0.27 * sin(j * 72) - 0.025", -0.35], "steel_brushed", NEAR, count=5)]) + feet()
 
 
 def feet():
@@ -337,7 +337,7 @@ def feet():
     ax, az, bx_, bz = "ex * lx", "(zf - 0.35)", "ex * (ld - 0.1)", "(zi + 0.25)"
     between = lambda t: (f"{ax} * {1 - t:.4f} + {bx_} * {t:.4f}", f"{az} * {1 - t:.4f} + {bz} * {t:.4f}")
     web = [[between(q / 6)[0], 0.26 if q % 2 == 0 else round(0.5 + 0.06 * q, 3), between(q / 6)[1]] for q in range(1, 7)]
-    out += sided([bar(0.045, [[ax, 0.26, az], [bx_, 0.26, bz]], [0, 0, 0], "galvanised", ALL), bar(0.045, [[ax, 0.5, az], [bx_, 0.86, bz]], [0, 0, 0], "galvanised", MID), rod(0.026, web, [0, 0, 0], "galvanised", NEAR), bar(0.05, [["ex * (lx - (lx - 0.34) * 0.27)", "ya * 0.27 + 0.1", "zf - (zf - zt) * 0.27 - 0.1"], ["ex * (ld + 0.1)", 0.3, "zi + 0.7"]], [0, 0, 0], "galvanised", MID)], 4)
+    out += sided([bar(0.045, [[ax, 0.26, az], [bx_, 0.26, bz]], [0, 0, 0], "galvanised", ALL), bar(0.045, [[ax, 0.5, az], [bx_, 0.86, bz]], [0, 0, 0], "galvanised", MID), rod(0.026, web, [0, 0, 0], "galvanised", NEAR), bar(0.05, [["ex * (lx - (lx - 0.34) * 0.2)", "ya * 0.2 + 0.1", "zf - (zf - zt) * 0.2 - 0.1"], ["ex * lx", 0.3, "zi + 0.3"]], [0, 0, 0], "galvanised", MID)], 4)
     return out + [bar(0.06, [["ex * lx", 0.24, "0.5 - zf"], ["ex * lx", 0.24, "zf - 0.5"]], [0, 0, 0], "galvanised", ALL, count=2, let=dict(ex="i == 0 ? -1 : 1"))]
 
 
@@ -351,16 +351,20 @@ def sail():
     W, H, cap, many = 5.9, 2.0, 1.12, 11
     low = lambda x: round(-0.26 * (1 - (2 * x / W) ** 2), 4)
     edge = lambda q: round(W * (q / many - 0.5), 4)
-    out = [prism(0.05, [[edge(q), low(edge(q))], [edge(q + 0.5), low(edge(q + 0.5)) - 0.05], [edge(q + 1), low(edge(q + 1))], [edge(q + 1), H], [edge(q), H]], [0, 0, 0.36], "shield_a" if q % 2 == 0 else "enamel_cream", ALL) for q in range(many)]
+    out = [prism(0.05, [[edge(q), low(edge(q))], [edge(q + 0.5), low(edge(q + 0.5)) - 0.05], [edge(q + 1), low(edge(q + 1))], [edge(q + 1), H], [edge(q), H]], [0, 0, 0.36], "shield_a" if q % 2 == 0 else "enamel_cream", MID) for q in range(many)]
+    out += [box(W, H + 0.18, 0.04, [0, -0.18, 0.36], "enamel_cream", FAR, hide="top bottom left right"), box(W / many, H + 0.18, 0.05, [f"{W / many:.4f} * (2 * j - 5)", -0.18, 0.36], "shield_a", FAR, count=6, hide="top bottom left right")]
+    far = []
     out += [cyl(0.075, W + 0.5, [0, H + 0.04 - (W + 0.5) / 2, 0.36], "hull", MID, turn=[0, 0, 90]), *[cyl(0.13, 0.1, [s * (W / 2 + 0.27), H - 0.01, 0.36], "gild", NEAR, top=0.05, turn=[0, 0, -90 * s]) for s in (1, -1)], rod(0.026, [[edge(q * many / 8), low(edge(q * many / 8)) - 0.04, 0] for q in range(9)], [0, 0, 0.36], "gild"), box(0.16, 0.16, 0.5, ["(j == 0 ? -1 : 1) * ya * 0.465 * tan(leg_a)", 0.7, 0.05], "metal", NEAR, count=2), strip(W - 0.02, 0.12, [0, H - 0.2, 0.4], "bulbs_warm", MID)]
+    glyphs = {c: S[c][1] for c in "VIKNG"}  # for afar, each a bent bar or two
     x = -(sum(WORD[c][0] for c in "VIKING") * cap + 5 * 0.42) / 2
     for c in "VIKING":
         for (ax, ay), (bx, by) in WORD[c][1]:
             l, a = math.hypot(bx - ax, by - ay) * cap, round(deg(math.atan2(by - ay, bx - ax)) - 90, 3)
             mx, my, row = round(x + (ax + bx) / 2 * cap, 4), 0.3 + (ay + by) / 2 * cap, round(max(1, round(l / 0.12)) * 0.12, 4)
             out += [box(0.25, round(l + 0.2, 4), 0.09, [mx, round(my - l / 2 - 0.1, 4), 0.44], "letters", MID, turn=[0, 0, a]), strip(0.12, row, [mx, round(my - row / 2, 4), 0.5], "bulbs_white", MID, turn=[0, 0, a])]
+        far += [part("tube", "letters", FAR, [round(x, 4), 0.3, 0.42], points=[[-0.1, -0.02], [0.1, -0.02], [0.1, 0.02], [-0.1, 0.02]], path=[[round(a * cap, 4), round(b * cap, 4), 0] for a, b in line]) for line in glyphs[c]]
         x += WORD[c][0] * cap + 0.42
-    return framed(out, base=("0", "0 - ya * 0.5"))
+    return framed(out, base=("0", "0 - ya * 0.5")) + framed(far, 1, base=("0", "0 - ya * 0.5"))
 
 
 def emblem():
@@ -411,7 +415,7 @@ def decks():
     # floodlights on the posts, each within a ring of bulbs
     mast = dict(count=2, let=dict(mx="(j - 0.5) * lb * 1.5"))
     out += [box(0.07, 2.1, 0.07, ["mx", "dk + 0.2", "zo - 0.24"], "arms", MID, hide="top bottom", **mast), box(0.34, 0.26, 0.16, ["mx", "dk + 2.3", "zo - 0.3"], "graphite", MID, turn=[24, 180, 0], **mast), box(0.28, 0.2, 0.012, ["mx", "dk + 2.29", "zo - 0.388"], "bulb_warm", NEAR, turn=[24, 180, 0], when="lit", **mast),
-            prism(0.05, ngon(0.34, 12), ["mx", "dk + 1.86", "zo - 0.18"], "shield_a", NEAR, holes=[ngon(0.18, 12)], **mast), strip(0.12, 0.12, ["(floor(j / 8) - 0.5) * lb * 1.5 + 0.26 * cos(j * 45)", "dk + 1.8 + 0.26 * sin(j * 45)", "zo - 0.135"], "bulbs_warm", NEAR, count=16, turn=[0, 0, "j * 45"])]
+            prism(0.05, ngon(0.34, 12), ["mx", "dk + 1.86", "zo - 0.18"], "shield_a", NEAR, holes=[ngon(0.18, 12)], **mast), strip(0.12, 0.12, ["(floor(j / 6) - 0.5) * lb * 1.5 + 0.26 * cos(j * 60)", "dk + 1.8 + 0.26 * sin(j * 60)", "zo - 0.135"], "bulbs_warm", NEAR, count=12, turn=[0, 0, "j * 60"])]
     # over the foot of the front stairs, which is the way in and which the way out
     front = [box(0.07, 2.42, 0.07, ["(j % 2 == 0 ? -1 : 1) * (ld - 1.3) + (j < 2 ? -1 : 1) * 0.6", 0, f"{end} + 0.05"], "arms", MID, count=4), box(1.34, 0.4, 0.06, [f"{end_} * (ld - 1.3)", 2.4, f"{end} + 0.05"], "letters", MID, count=2), strip(1.32, 0.12, [f"{end_} * (ld - 1.3)", 2.8, f"{end} + 0.066"], "bulbs_warm", MID, count=2)]
     glyph = {**S, "N": (0.68, [[[0, 0], [0, 1]], [[0, 1], [0.68, 0]], [[0.68, 0], [0.68, 1]]])}
@@ -469,7 +473,7 @@ def fence():
 # ------------------------------------------------------------------ the whole
 FIXED = dict(gild="sign_gold", horn="ivory", shield_b="enamel_night", trim="enamel_red", deckwood="oak", pad="leather_white", board="enamel_cream", letters="enamel_night", sea_light="enamel_turquoise", roof="roof_shingle", plate="galvanised", seam="walnut_warm")  # the colours that are no parameter, under their working names
 SUMS = dict(mn="rows > 4 ? 2 : 3", ya="h - 2.02", rk="ya - 0.86", rf=f"rk - {FLOOR}", nr=f"min(rows, floor((0.52 * rf - {GAP}) / {PITCH}))", hb="ab * 0.23 + 0.14", te=f"({GAP} + nr * {PITCH} + {END}) / rf * 57.29578", se="sin(te)", ce="cos(te)", th="te - 0.16 / rf * 57.29578", to="te + 0.85 / rf * 57.29578",
-            fl="ya - rf", dk="fl - 0.14", fw="max(w / 2 - 0.1, rk + 0.55)", fd="d / 2 - 0.05", zi="hb + 0.38", zo="d / 2 - 2.5", ld=f"rf * sin(({GAP} + nr * {PITCH}) / rf * 57.29578) + 0.7", zt="1.3", zf="d / 2 - 1.05", lx="max(0.54 * ya, (ld + 0.05) * ya / (ya - 2.2))", be="atan2(zf - zt, ya - 0.45)", sb="sin(be)", cb="cos(be)", leg_v="(ya - 0.45) / cb - 0.3", leg_a="atan2(lx - 0.34, leg_v)", leg_l="leg_v / cos(leg_a)", board_l="leg_l - 2.6", ladder_l="leg_l - 4.2", zn="min(14, floor((board_l - 0.2) / 0.54))", zz="(board_l - 0.2) / zn",
+            fl="ya - rf", dk="fl - 0.14", fw="max(w / 2 - 0.1, rk + 0.55)", fd="d / 2 - 0.05", zi="hb + 0.38", zo="d / 2 - 2.5", ld=f"rf * sin(({GAP} + nr * {PITCH}) / rf * 57.29578) + 0.7", zt="1.3", zf="d / 2 - 1.05", lx="max(0.54 * ya, (ld + 0.05) * ya / (ya - 2.2))", be="atan2(zf - zt, ya - 0.45)", sb="sin(be)", cb="cos(be)", leg_v="(ya - 0.45) / cb - 0.3", leg_a="atan2(lx - 0.34, leg_v)", leg_l="leg_v / cos(leg_a)", board_l="leg_l - 2.6", ladder_l="leg_l - 4.2", zn="min(12, floor((board_l - 0.2) / 0.54))", zz="(board_l - 0.2) / zn",
             ns="round(dk / 0.17) - 1", lb="ld - 1.95", nb="2 * round(lb / 1.7)", bx="0 - lb * 0.42", nw="min(7, round(ld / 0.62))", gx="ld - 0.55", gi="ld - 2.05", nz="round(d / 2.6)", nx="max(1, round((fw - gx) / 2.6))", nm="round(gi / 1.4)", beat="2 * pi * sqrt(rk / 9.81) * 1.12")
 
 
