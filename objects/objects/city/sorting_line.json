@@ -86,6 +86,7 @@
   {"shape": "sheet", "size": [0.05], "points": [["x0 - 0.3", "h - 0.28", "d / 2 + 0.25"], ["x1 + 0.3", "h - 0.28", "d / 2 + 0.25"], ["x1 + 0.3", "h - 0.02", 0], ["x0 - 0.3", "h - 0.02", 0]], "at": [0, 0, 0], "flat": true, "material": "sheet_white", "levels": [0, 2], "when": "roof"},
   {"shape": "sheet", "size": [0.05], "points": [["x0 - 0.3", "h - 0.02", 0], ["x1 + 0.3", "h - 0.02", 0], ["x1 + 0.3", "h - 0.28", "-d / 2 - 0.25"], ["x0 - 0.3", "h - 0.28", "-d / 2 - 0.25"]], "at": [0, 0, 0], "flat": true, "material": "sheet_white", "levels": [0, 2], "when": "roof"},
   {"shape": "box", "size": [0.06, 0.08, "d - 0.1"], "at": ["x0 + 0.06 + (x1 - x0 - 0.12) * i / (nr - 1)", "h - 0.36", 0], "count": "nr", "material": "steel", "levels": [0, 1]},
+  {"shape": "box", "size": ["x1 - x0 - 0.12", 0.06, 0.06], "at": ["(x0 + x1) / 2", "h - 0.375", 0], "material": "steel", "levels": [0, 1]},
   {"shape": "box", "size": ["(x1 - x0) * 0.8", 0.05, 0.14], "at": ["(x0 + x1) / 2", "h - 0.42", 0], "material": "alu_white", "levels": [0, 1]},
   {"shape": "box", "size": ["(x1 - x0) * 0.8 - 0.05", 0.012, 0.09], "at": ["(x0 + x1) / 2", "h - 0.43", 0], "material": "lamp_strip", "levels": [0, 1]}
  ],

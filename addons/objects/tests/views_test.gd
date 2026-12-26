@@ -165,9 +165,9 @@ func _run() -> void:
 			kinds.append("%s %.1f %.0f" % [p.which, p.extra[&"len"], p.extra[&"turn"]])
 		told.append(", ".join(PackedStringArray(kinds)))
 	var want: Array[String] = [
-		"parts 4.0 0, parts 3.0 0, corner 1.0 90, end 1.0 0, end 1.0 0",
+		"parts 4.0 0, parts 3.0 0, corner 1.0 90, end 1.0 180, end 1.0 0",
 		"parts 4.0 0, parts 3.0 0, parts 4.0 0, parts 3.0 0, corner 1.0 90, corner 1.0 90, corner 1.0 90, corner 1.0 90",
-		"parts 8.3 0, parts 8.3 0, parts 8.3 0, corner 1.0 0, corner 1.0 0, end 1.0 0, end 1.0 0",
+		"parts 8.3 0, parts 8.3 0, parts 8.3 0, corner 1.0 0, corner 1.0 0, end 1.0 180, end 1.0 0",
 	]
 	for k: int in 3:
 		if told[k] != want[k]:

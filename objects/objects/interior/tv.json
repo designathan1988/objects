@@ -116,7 +116,7 @@
   {"shape": "box", "size": ["tw * 0.72", 0.045, 0.06], "at": [0, "cab", "zt + 0.03"], "round": 0.004, "material": "plastic_black", "today": "only"}
  ],
  "moving": [
-  {"id": "door", "name": {"pt": "Portas", "en": "Doors"}, "kind": "hinge", "axis": [0, 1, 0], "each": "base == 0 ? cols : 0", "at": ["(-(w - 0.032) / 2 + ((w - 0.032) / (cols)) * (((cols) == 1 || i % 2 == 0) ? i : i + 1))", 0, "(d / 2 - 0.05) + (0.016)"], "open": "((cols) == 1 || i % 2 == 0) ? -95 : 95", "seconds": 0.7}
+  {"id": "door", "name": {"pt": "Portas", "en": "Doors"}, "kind": "hinge", "axis": [0, 1, 0], "each": "base == 0 ? cols : 0", "at": ["(-(w - 0.032) / 2 + ((w - 0.032) / (cols)) * (((cols) == 1 || i % 2 == 0) ? i : i + 1))", 0, "(d / 2 - 0.05) + (0.016)"], "open": "((cols) == 1 || i % 2 == 0) ? -(cols > 2 ? 84 : 95) : (cols > 2 ? 84 : 95)", "seconds": 0.7}
  ],
  "lights": [
   {"at": [0, "h - tw * 0.28", "(zt) + (0.35)"], "lumens": "150 * (tw)", "kelvin": 7000, "when": "show > 0"}

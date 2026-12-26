@@ -391,8 +391,8 @@ ROOTS = dict(ra_a="i * 137.508 + 20", rl="thk * (1.0 + 1.1 * rand(i + 42)) * (si
 KNUCKLE = lambda r: [[f"{r} * {a}", f"{r} * {b}"] for a, b in ((0, -1), (0.75, -0.66), (0.998, 0), (0.75, 0.66), (0, 1))]
 driftwood = recipe("driftwood", "Driftwood", M + "galho lavado pelo mar ou pelo rio, de 80 cm a 5 m, 8 a 35 cm de grossura na base, sem casca, cinza-claro, pontas gastas", ["l", "h", "d"],
     [length("l", "Comprimento", "Length", 2.3, 0.7, 6, "x"), H(0.75, 0.25, 2.4), D(1.1, 0.4, 3, "Largura", "Width"), length("thick", "Grossura na base", "Thickness at the root", 0.17, 0.06, 0.5), count("arms", "Galhos", "Branches", 5, 0, 8), switch("roots", "Raízes", "Roots", True), ratio("lift", "Ponta erguida", "Raised end", 0.3), stuff("bark", "Madeira", "Wood", "drift_grey", "bark wood")],
-    [wood(*on_curve("ta"), *on_curve("tb"), RAD("ta"), RAD("tb"), "bark", MID, SEG, dict(ta=f"i / {SEG}", tb=f"(i + 1) / {SEG}"), lap=0.06),
-     wood(*BP("qa"), *BP("qb"), "rb * (1.15 - pow(qa, 0.6))", "rb * (1.15 - pow(qb, 0.6))", "bark", MID, "arms * 3", {"i0": "floor(i / 3)", **BRANCH, "qa": "(i % 3) / 3", "qb": "(i % 3 + 1) / 3"}, lap=0.03),
+    [wood(*on_curve("ta"), *on_curve("tb"), RAD("ta"), RAD("tb"), "bark", MID, SEG, dict(ta=f"i / {SEG}", tb=f"(i + 1) / {SEG}"), lap=0.15),
+     wood(*BP("qa"), *BP("qb"), "rb * (1.15 - pow(qa, 0.6))", "rb * (1.15 - pow(qb, 0.6))", "bark", MID, "arms * 3", {"i0": "floor(i / 3)", **BRANCH, "qa": "(i % 3) / 3", "qb": "(i % 3 + 1) / 3"}, lap=0.15),
      wood(*BP("0.55"), "x0 + bl * 0.55 * cos(ba) + bl * 0.34 * cos(ba - side * 50)", f"{BP('0.55')[1]} + 0.10 * bl", "z0 + bl * 0.6 * sin(ba) + bl * 0.34 * sin(ba - side * 50)", "rb * 0.45", "rb * 0.10", "bark", MID, "arms", {"i0": "i", **BRANCH}, lap=0),
      # a knuckle in every joint, so that no bend opens
      lathe(KNUCKLE(RAD("ta")), on_curve("ta"), "bark", NEAR, count=SEG - 1, let=dict(ta=f"(i + 1) / {SEG}")), lathe(KNUCKLE("rb * (1.15 - pow(qa, 0.6))"), BP("qa"), "bark", NEAR, count="arms * 2", let={"i0": "floor(i / 2)", **BRANCH, "qa": "(i % 2 + 1) / 3"}),
