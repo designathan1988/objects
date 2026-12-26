@@ -41,7 +41,7 @@
   {"shape": "box", "size": [0.003, 0.019799999999999998, 0.0012], "at": ["0 + (w) / 2 - (side) / 2 - 0.001", "(0.012) + (0.048) + (0.075 * i)", "((((d) / 2)) + (-0.001)) + (0.024) + (-0.0002)"], "count": "(panel_ == 0) ? 0 : 2", "material": "shadow_gap", "levels": [0, 0]},
   {"shape": "cyl", "size": [0.012, 0.0125, 0.012], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.05)", 0, "(i < 2 ? -1 : 1) * (d / 2 - 0.06)"], "count": 4, "material": "rubber", "levels": [0, 1]},
   {"shape": "lathe", "points": [[0, 0], [0.045, 0], [0.085, 0.045], [0.081, 0.045], [0.045, 0.006], [0, 0.006]], "at": ["-side / 2", 0.0495, -0.005], "moves": "door_plate", "material": "ceramic_sand", "levels": [0, 0], "when": "dish"},
-  {"shape": "lathe", "points": [[0, 0.03], [0.072, 0.03], [0.05, 0.042], [0, 0.048]], "at": ["-side / 2", 0.0495, -0.005], "moves": "door_plate", "material": "food_orange", "levels": [0, 0], "when": "dish"}
+  {"shape": "lathe", "points": [[0, 0.03], [0.069, 0.03], [0.05, 0.042], [0, 0.048]], "at": ["-side / 2", 0.0495, -0.005], "moves": "door_plate", "material": "food_orange", "levels": [0, 0], "when": "dish"}
  ],
  "lights": [
   {"at": ["0 - (side) / 2", "(0.012) + ((h - 0.012) - 0.04)", 0], "lumens": 150, "kelvin": 3000}

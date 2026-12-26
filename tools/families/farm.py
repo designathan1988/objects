@@ -1,5 +1,7 @@
 """city.farm: barn, silo, pens, troughs, hay, windmill, irrigation, gate, field, scarecrow and hives. Usage: python tools/families/farm.py"""
+import json
 import math
+import re
 
 from lib import *
 from leisure_b import D, H, M, METAL, STONE, W, WOOD, fore, side
@@ -10,7 +12,6 @@ TILE = lambda d="roof_clay", pt="Telhado", en="Roof", when=None: stuff("tile", p
 BODY = lambda d, pt="Paredes", en="Walls", k="wood paint masonry wall sheet": stuff("body", pt, en, d, k)
 TRIM = lambda d="painted_white", pt="Molduras e portas", en="Trim and doors", when=None: stuff("trim", pt, en, d, "wood paint metal", when)
 HAY = lambda d="hay", pt="Feno", en="Hay", when=None: stuff("straw", pt, en, d, "hay", when)
-circle = lambda r, n, y=0: [[f"({r}) * {math.cos(math.radians(a * 360 / n)):.4f}", y, f"({r}) * {math.sin(math.radians(a * 360 / n)):.4f}"] for a in range(n)]
 
 
 def slopes(low, y0, high, y1, long, m, along="z", at=(0, 0), t="0.04", many="1", both=True, own=None, lv=ALL, **k):
@@ -28,6 +29,20 @@ def hoop(r, t, at, m, lv=MID, tall=None, **k):
     """A ring of square section round a vertical axis."""
     b = tall or t
     return lathe([[f"({r}) - ({t})", f"-({b})"], [f"({r}) + ({t})", f"-({b})"], [f"({r}) + ({t})", b], [f"({r}) - ({t})", b], [f"({r}) - ({t})", f"-({b})"]], at, m, lv, **k)
+
+
+def lean(r):
+    """The recipe without the sums that a shared helper wrote and a part never uses: less to work out while dragging."""
+    for p in r["parts"]:
+        while "let" in p:
+            used = json.dumps(p)
+            kept = [l for l in p["let"] if len(re.findall(rf"\b{l['id']}\b", used)) > 1]
+            if len(kept) == len(p["let"]):
+                break
+            p["let"] = kept
+            if not kept:
+                del p["let"]
+    return r
 
 
 def plank(z0, y0, z1, y1, t):
@@ -207,7 +222,7 @@ stable = recipe("stable", "Stable", M + "baia de cavalo de 3,00 x 3,00 a 4,00 x 
      box(0.1, "2.4", "zf - zr - 0.28", ["-wb / 2 + box_ * (i + 1)", 0.12, "(zf + zr) / 2"], "trim", MID, count="boxes - 1", hide="front back bottom", grain="z"),
      # doors in two halves, braced
      [box("q < 2 ? 0.09 : 1.38", "q < 2 ? dt - 0.12 : 0.1", 0.18, [bx("floor(i / 3)") + " + dc + (q == 0 ? -0.645 : q == 1 ? 0.645 : 0)", "q < 2 ? 0.12 : dt - 0.001", "zf - 0.06"], "trim", MID, let=dict(q="i % 3"), count="3 * boxes", round=0.004),
-      *[q_ for id_, y0, hh in (("lower", "0.14", "1.13"), ("upper", "1.285", "dt - 1.3")) for q_ in (
+      *[q_ for id_, y0, hh in (("lower", "0.14", "1.13"), ("upper", "1.285", "(dt - 1.3)")) for q_ in (
           box(1.18, hh, 0.035, [bx("i") + " + dc", y0, "zf - 0.02"], "trim", ALL, count="boxes", round=0.003, grain="y", moves=id_), box("q < 2 ? 0.1 : 0.98", f"q < 2 ? {hh} : 0.1", 0.02, [bx("floor(i / 4)") + " + dc + (q == 0 ? -0.54 : q == 1 ? 0.54 : 0)", f"{y0} + (q < 3 ? 0 : {hh} - 0.1)", "zf + 0.0075"], "trim", MID, let=dict(q="i % 4"), count="4 * boxes", round=0.003, moves=id_),
           box(0.09, f"sqrt(0.9 * 0.9 + ({hh} - 0.24) * ({hh} - 0.24))", 0.014, [bx("i") + " + dc", f"{y0} + {hh} / 2 - sqrt(0.9 * 0.9 + ({hh} - 0.24) * ({hh} - 0.24)) / 2", "zf + 0.0045"], "trim", MID, count="boxes", turn=[0, 0, f"-atan2(0.9, {hh} - 0.24)"], hide="top bottom", grain="y", moves=id_),
           box(0.4, 0.035, 0.006, [bx("floor(i / 2)") + " + dc - 0.39", f"{y0} + (i % 2 == 0 ? 0.03 : {hh} - 0.07)", "zf + 0.021"], "iron_black", NEAR, count="2 * boxes", round=0.002, moves=id_), box(0.13, 0.024, 0.024, [bx("i") + " + dc + 0.53", f"{y0} + {hh} / 2", "zf + 0.03"], "iron_black", NEAR, count="boxes", round=0.004, moves=id_))]],
@@ -260,7 +275,7 @@ bale = recipe("hay_bale", "Hay bales", M + "rolo de 1,20 a 1,60 m de diâmetro p
     [W(3, 1, 8), D(1.25, 0.9, 6), H(1.5, 1, 5), choice("form", "Tipo", "Kind", "roll", ("roll", "Rolos", "Round bales"), ("small", "Fardos retangulares", "Square bales"), ("stack", "Meda com mastro", "Haystack on a pole")), only("form == 0", switch("net", "Rede em volta", "Net wrap", True)), HAY(), only("form == 1", stuff("twine", "Fio", "Twine", "plastic_orange", "plastic fabric")), only("form == 2", WOOD("oak_smoked", "Mastro", "Pole"))],
     [# rolls lying side by side, the next tier in the hollows
      on("form == 0 && t_ < tiers && q_ < nx - t_", [
-         cyl("rr", "len_ - 0.03", ["-w / 2 + rr * (2 * q_ + 1 + t_)", "rr + t_ * rr * 1.72 - (len_ - 0.03) / 2", "-d / 2 + len_ * (c_ + 0.5)"], "straw", MID, let=ROLL, count="4 * nx * nz", turn=[90, 0, 0], round=0.05), cyl("rr", "d - 0.03", ["-w / 2 + rr * (2 * q_ + 1 + t_)", "rr + t_ * rr * 1.72 - (d - 0.03) / 2", 0], "straw", FAR, let=ROLL, count="4 * nx", turn=[90, 0, 0]),
+         cyl("rr", "len_ - 0.03", ["-w / 2 + rr * (2 * q_ + 1 + t_)", "rr + t_ * rr * 1.72 - (len_ - 0.03) / 2", "-d / 2 + len_ * (c_ + 0.5)"], "straw", MID, let=ROLL, count="4 * nx * nz", turn=[90, 0, 0], round="nx * nz * tiers > 40 ? 0 : 0.05"), cyl("rr", "d - 0.03", ["-w / 2 + rr * (2 * q_ + 1 + t_)", "rr + t_ * rr * 1.72 - (d - 0.03) / 2", 0], "straw", FAR, let=ROLL, count="4 * nx", turn=[90, 0, 0]),
          *[lathe([[f"rr * {a + 0.1}", 0], [f"rr * {a + 0.055}", 0.02], [f"rr * {a}", 0]], ["-w / 2 + rr * (2 * q_ + 1 + t_)", "rr + t_ * rr * 1.72", "-d / 2 + len_ * (c_ + 0.5) + (i < n / 2 ? 1 : -1) * (len_ / 2 - 0.0155)"], "straw", NEAR, let=dict(q_="i % nx", t_="floor(i / nx) % 4", c_="i < n / 2 ? nz - 1 : 0"), count="nx < 4 ? 8 * nx : 0", turn=["i < n / 2 ? 90 : -90", 0, 0]) for a in (0.02, 0.14, 0.26, 0.38, 0.5, 0.62, 0.74, 0.84)],
          *[lathe([["rr + 0.002", -0.004], ["rr + 0.002", 0.004]], ["-w / 2 + rr * (2 * q_ + 1 + t_)", "rr + t_ * rr * 1.72", f"-d / 2 + len_ * (c_ + {u})"], "strap_orange", NEAR, let=ROLL, count=f"net && {few} ? 4 * nx * nz : 0", turn=[90, 0, 0]) for u, few in ((0.3, "1"), (0.7, "1"), *((u_, "nx * nz * tiers < 13") for u_ in (0.1, 0.2, 0.4, 0.5, 0.6, 0.8, 0.9)))]]),
      card_("tuft", "straw", "rr * (0.3 + 0.2 * rand(i * 7))", "rr * 0.16", "form == 0 ? 10 * nx + 5 * nz : 0", {}, ["i < 10 * nx ? (rand(i * 7 + 1) - 0.5) * (w - 0.4 * rr) : (i % 2 == 0 ? -1 : 1) * (w / 2 - rr * (0.3 + 0.5 * rand(i * 7 + 4)))", 0, "i < 10 * nx ? d / 2 - 0.3 + 0.26 * rand(i * 7 + 2) : (rand(i * 7 + 3) - 0.5) * d"], ["-68 - 18 * rand(i * 7 + 5)", "360 * rand(i * 7 + 6)", 0], NEAR),
@@ -288,7 +303,7 @@ windmill = recipe("windmill", "Windmill", M + "cata-vento de bombear água com r
      *[bar(0.0085, [[f"{a} * ({half_at('ya')})", "ya", f"({half_at('ya')}) + {off}"], [f"{b} * ({half_at('yb')})", "yb", f"({half_at('yb')}) + {off}"]], [0, 0, "zo"], "metal", MID, let=dict(ya="0.15 + (yt - 0.15) * floor(i / 4) / levels_", yb="0.15 + (yt - 0.15) * (floor(i / 4) + 1) / levels_"), count="4 * levels_", turn=[0, FACE("i"), 0]) for a, b, off in ((-1, 1, 0.012), (1, -1, -0.012))],
      # rungs up the side, the platform
      bar(0.012, [["-0.17", 0, 0], [0.17, 0, 0]], [half_at("yr_") + " - 0.02", "yr_", f"zo + 0"], "metal", NEAR, let=dict(yr_="0.5 + (yt - 0.7) * i / rungs"), count="rungs + 1", turn=[0, 90, 0]), bar(0.014, [[half_at("0.3") + " - 0.02", 0.3, 0], ["0.12", "yt", 0]], [0, 0, f"zo + {side} * 0.17"], "metal", MID, count=2),
-     on("deck", [box("2 * ho_ + 0.7", 0.035, 0.16, [0, "yd", "zo + (i < 2 ? -1 : 1) * (ho_ + 0.09 + 0.17 * (i % 2))"], "weathered", MID, count=4, round=0.003, grain="x"), box(0.165, 0.035, "2 * ho_ - 0.004", [f"(i < 2 ? -1 : 1) * (ho_ + 0.0925 + 0.17 * (i % 2))", "yd", "zo"], "weathered", MID, count=4, round=0.003, grain="z"), box(0.05, 0.07, "2 * ho_ + 0.66", [f"{side} * (ho_ + 0.02)", "yd - 0.071", "zo"], "weathered", MID, count=2)]),
+     on("deck", [box("2 * ho_ + 0.7", 0.05, "2 * ho_ + 0.7", [0, "yd - 0.01", "zo"], "weathered", FAR), box("2 * ho_ + 0.7", 0.035, 0.16, [0, "yd", "zo + (i < 2 ? -1 : 1) * (ho_ + 0.09 + 0.17 * (i % 2))"], "weathered", MID, count=4, round=0.003, grain="x"), box(0.165, 0.035, "2 * ho_ - 0.004", [f"(i < 2 ? -1 : 1) * (ho_ + 0.0925 + 0.17 * (i % 2))", "yd", "zo"], "weathered", MID, count=4, round=0.003, grain="z"), box(0.05, 0.07, "2 * ho_ + 0.66", [f"{side} * (ho_ + 0.02)", "yd - 0.071", "zo"], "weathered", MID, count=2)]),
      # the head turns to the wind: gearbox, shaft, tail
      cyl(0.05, 0.3, [0, "yt - 0.06", "zo"], "metal", ALL), box(0.2, 0.26, 0.42, [0, "yh - 0.13", "zo"], "metal", ALL, round=0.03, moves="head"), lathe([[0.1, 0], [0.09, 0.09], [0, 0.13]], [0, "yh + 0.125", "zo"], "metal", MID, moves="head"), tube(0.03, [[0, 0, 0], [0, 0, "zw - zo + 0.06"]], [0, "yh", "zo"], "metal", ALL, moves="head"),
      bar(0.022, [[0, "(i == 0 ? -0.08 : 0.1)", 0], [0, "(i == 0 ? -0.03 : 0.12)", "-tl"]], [0, "yh", "zo - 0.2"], "metal", ALL, count=2, moves="head"),
@@ -319,6 +334,7 @@ pivot = recipe("irrigation_pivot", "Centre pivot", M + "vão de 30 a 55 m entre 
      tube(0.085, [["sl * %.4f" % (k / 8), "rise_ * %.4f" % (4 * k / 8 * (1 - k / 8)), 0] for k in range(9)], ["xp + sl * i", "yp", 0], "metal", ALL, count="spans", moves="arm"), cyl(0.13, 0.03, [sx_("s_", "u_"), arch("u_") + " - 0.015", 0], "metal", NEAR, let=SPAN, count="spans * joints", turn=[0, 0, 90], moves="arm"),
      bar(0.024, [[0, "-0.06", 0], [0, "0 - dp_", "(i % 2 == 0 ? -1 : 1) * dp_ * 0.55"]], [sx_("s_", "u_"), arch("u_"), 0], "metal", MID, let=dict(s_="floor(floor(i / 2) / joints)", u_="(floor(i / 2) % joints + 1) / (joints + 1)", dp_=deep_("u_")), count="2 * spans * joints", moves="arm"), bar(0.018, [[0, 0, "-dp_ * 0.55"], [0, 0, "dp_ * 0.55"]], [sx_("s_", "u_"), arch("u_") + " - dp_", 0], "metal", MID, let=dict(SPAN, dp_=deep_("u_")), count="spans * joints", moves="arm"),
      bar(0.014, [["xa", f"{arch('ua')} - 0.05 - {deep_('ua')}", f"(i % 2 == 0 ? -1 : 1) * 0.55 * {deep_('ua')}"], ["xb", f"{arch('ub')} - 0.05 - {deep_('ub')}", f"(i % 2 == 0 ? -1 : 1) * 0.55 * {deep_('ub')}"]], [0, 0, 0], "metal", MID, let=dict(s_="floor(floor(i / 2) / (joints + 1))", ua="floor(i / 2) % (joints + 1) / (joints + 1)", ub="ua + 1 / (joints + 1)", xa=sx_("s_", "ua"), xb=sx_("s_", "ub")), count="2 * spans * (joints + 1)", moves="arm"),
+     bar(0.035, [["sl * 0.02", 0, 0], ["sl * 0.25", "rise_ * 0.75 - 1.08", 0], ["sl * 0.5", "rise_ - 1.25", 0], ["sl * 0.75", "rise_ * 0.75 - 1.08", 0], ["sl * 0.98", 0, 0]], ["xp + sl * i", "yp", 0], "metal", FAR, count="spans", moves="arm"),
      # what hangs from it: a gooseneck, a hose, a weight and a nozzle
      bar(0.013, [[0, 0.08, 0], [0, 0.2, 0.05], [0, 0.2, 0.17], [0, 0.08, 0.22], [0, "yn - ya_ + 0.12", 0.22]], ["xn_", "ya_", 0], "plastic_black", MID, let=DROP, count="drops", moves="arm"),
      box(0.05, 0.14, 0.05, ["xn_", "yn", 0.22], "plastic_blue", NEAR, let=DROP, count="drops", round=0.006, moves="arm"), box(0.1, 0.012, 0.1, ["xn_", "yn - 0.0125", 0.22], "plastic_white", NEAR, let=DROP, count="drops", moves="arm"),
@@ -474,4 +490,4 @@ opened = recipe("tobacco_barn", "Open barn", M + "galpão aberto de 6 a 12 m de 
     clear=dict(front=2), over=0.09, anchors=[anchor("in", "stand", [0, 0.05, "db / 2 - 1"], 180)], facts=[fact("area", "Área coberta", "Covered area", "w * d", "m2"), fact("eaves", "Pé-direito", "Clear height", f"{under_('wp')} - 0.3", "m"), fact("bays", "Vãos", "Bays", "bays")])
 
 if __name__ == "__main__":
-    save(barn, silo, coop, pigsty, stable, feeder, bale, windmill, pivot, gate, crops, scare, hive, drink, opened)
+    save(*map(lean, (barn, silo, coop, pigsty, stable, feeder, bale, windmill, pivot, gate, crops, scare, hive, drink, opened)))

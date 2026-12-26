@@ -16,7 +16,7 @@ FLOWER = lambda d="flower_pink", when=None: stuff("flower", "Flores", "Flowers",
 
 # the letters that facade.py has no use for
 S.update({"G": (0.7, [[[0.68, 0.82], [0.5, 1], [0.2, 1], [0, 0.78], [0, 0.22], [0.2, 0], [0.52, 0], [0.7, 0.18], [0.7, 0.46], [0.4, 0.46]]]), "H": (0.66, [[[0, 0], [0, 1]], [[0.66, 0], [0.66, 1]], [[0, 0.52], [0.66, 0.52]]]), "X": (0.68, [[[0, 0], [0.68, 1]], [[0, 1], [0.68, 0]]]), "Z": (0.62, [[[0, 1], [0.62, 1], [0, 0], [0.62, 0]]]), "Q": (0.74, [*S["O"][1], [[0.46, 0.26], [0.76, -0.06]]]),
-          "Â": (0.72, [*S["A"][1], [[0.2, 1.12], [0.36, 1.28], [0.52, 1.12]]]), "Ã": (0.72, [*S["A"][1], [[0.16, 1.14], [0.28, 1.24], [0.44, 1.14], [0.56, 1.24]]]), "Ç": (0.68, [*S["C"][1], [[0.36, 0], [0.42, -0.14], [0.26, -0.24]]])})
+          "Â": (0.72, [*S["A"][1], [[0.2, 1.12], [0.36, 1.28], [0.52, 1.12]]]), "Ã": (0.72, [*S["A"][1], [[0.06, 1.2], [0.25, 1.3], [0.47, 1.2], [0.66, 1.3]]]), "Ç": (0.68, [*S["C"][1], [[0.36, 0], [0.42, -0.14], [0.26, -0.24]]])})
 
 
 # ------------------------------------------------------------------ helpers
@@ -45,7 +45,7 @@ def shrub(many, cards, at, rx, ry, rz, size, m="leaf", own=None, seed=0, when=No
     few = f"ceil(({cards}) * 0.4)"
     return [puff(f"({rx}) * 1.55", f"({ry}) * 1.6", f"({rz}) * 1.55", [x, y, z], m, MID, let=dict(b="i", **own), count=many, when=when, round=f"min(({rx}), ({ry})) * 0.7", crown=f"({ry}) * 0.1"),
             part("card", m, MID, [f"{x} + (({rx}) * 0.94 * cos(el) + 0.5 * cs * sin(el)) * sin(az)", f"{y} + ({ry}) * (1 + sin(el)) - cs / 2 * cos(el)", f"{z} + (({rz}) * 0.94 * cos(el) + 0.5 * cs * sin(el)) * cos(az)"], size=["cs", "cs"], let=let(cards), count=f"({many}) * ({cards})", when=when, turn=[f"-el * 0.8 - 30 * {r(5)}", f"az + 70 * ({r(4)} - 0.5)", 0], picture="clump"),
-            part("card", m, NEAR, [f"{x} + ({rx}) * 0.8 * cos(el) * sin(az)", f"{y} + ({ry}) * (1 + 0.75 * sin(el)) - 0.01", f"{z} + ({rz}) * 0.8 * cos(el) * cos(az)"], size=["cs * 0.62", "cs * 0.8"], let=let(few), count=f"({many}) * {few}", when=when, turn=["max(12, el * 0.6 + 35) - 90", f"az + 180 + 50 * ({r(4)} - 0.5)", 0], picture="spray"),
+            part("card", m, NEAR, [f"{x} + ({rx}) * 0.8 * cos(el) * sin(az)", f"{y} + ({ry}) * (1 + 0.75 * sin(el)) - 0.01", f"{z} + ({rz}) * 0.8 * cos(el) * cos(az)"], size=["cs * 0.62", "cs * 0.8"], let=let(few), count=f"({many}) * {few}", when=when, turn=["max(12, el * 0.6 + 35) - 90", f"az + 180 + 50 * ({r(4)} - 0.5)", 0], picture="crown_bough"),
             box(f"({rx}) * 1.85", f"({ry}) * 1.85", f"({rz}) * 1.85", [x, y, z], m, FAR, let=dict(b="i", **own), count=many, when=when, taper=0.8)]
 
 

@@ -35,7 +35,7 @@
   {"shape": "prism", "size": [0.12], "points": [["-(w / 2 - t) + 0.02", 0.02], ["w / 2 - t - 0.02", 0.02, 0, "rise - t - 0.05"]], "at": [0, "h - rise - 0.02", "(i == 0 ? -1 : 1) * (d / 2 - 0.16)"], "when": "ends == 2", "count": 2, "material": "body", "levels": [0, 2]},
   {"shape": "box", "let": [{"id": "xk", "is": "-w / 2 + t + (w - 2 * t) * (floor(i / 2) + 1) / nm"}], "size": [0.05, "max(0.05, sqrt(max(0.0001, (ro - t) * (ro - t) - xk * xk)) - ro + rise)", 0.06], "at": ["xk", "h - rise", "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.16)"], "count": "ends == 1 ? (nm - 1) * 2 : 0", "grain": "y", "material": "metal", "levels": [0, 1]},
   {"shape": "box", "size": ["w", 0.09, "0.12"], "at": [0, "h - rise - 0.02", "(i == 0 ? -1 : 1) * (d / 2 - 0.16)"], "count": "ends > 0 ? 2 : 0", "material": "metal", "levels": [0, 1]},
-  {"shape": "box", "size": [0.16, 0.14, "d"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.08)", "h - rise - 0.02", 0], "count": 2, "round": 0.004, "material": "metal", "levels": [0, 2]}
+  {"shape": "box", "size": [0.18, 0.14, "d + 0.05"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.065)", "h - rise - 0.02", 0], "count": 2, "round": 0.004, "material": "metal", "levels": [0, 2]}
  ],
  "facts": [
   {"id": "rise", "name": {"pt": "Flecha sobre vão", "en": "Rise over span"}, "is": "rise / w * 100", "unit": "%"},

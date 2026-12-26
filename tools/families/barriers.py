@@ -39,12 +39,9 @@ def wave(ridges, lift=0.0, ease=0.014):
     return line(lift, face) + line(lift - 0.006, face[::-1])
 
 
-def closed(ridges, lift=0.0):
-    """The same beam closed on itself, alike from both sides: an end is drawn turned round at the start of a run and never knows it."""
-    ys = [(k - (ridges - 1) / 2) * 0.174 + a for k in range(ridges) for a in (-0.0485, 0.0485)]
-    top = ridges * 0.087 - 0.018 + lift
-    half = [(0.0415 + lift, -top)] + [q for y in ys for q in ((0.0415 + lift, y - 0.0205), (0.014 + lift, y), (0.0415 + lift, y + 0.0205))] + [(0.0415 + lift, top)]
-    return [[round(z, 4), round(y, 4)] for z, y in half] + [[-round(z, 4), round(y, 4)] for z, y in half[::-1]]
+def led(n, lift, f):
+    """The end of a single beam, f(outline, when): it is drawn turned round at the start of a run, and there the outline is led the other way."""
+    return [f(wave(n, lift), "turn < 90"), f(flip(wave(n, lift)), "turn >= 90")]
 
 
 RIDGES = ((0, 2), (1, 3))  # the choice of beam and how many ridges it has
@@ -65,8 +62,9 @@ guard = recipe("guardrail", "Steel guardrail", NBR_V + "medidas de mercado: lâm
                                        box(0.1, 0.034, 0.014, [f"{MIDS} + 0.24", f"yb - 0.017 + {0 if n == 2 else 0.087}", f"{z} - {way * 0.0345}"], "safety_yellow", MID, count="eyes ? spans : 0", round=0.003), stand(CEE, f"{n * 0.174 - 0.13:.3f}", MIDS, f"yb - {n * 0.087 - 0.065:.3f}", "post_m", MID, z=f"{z} - {way * 0.1225}", count="spans")]),
      stand(CEE, "h - 0.03", MIDS, 0, "post_m", ALL, z="sides == 0 ? -0.2725 : 0", count="spans")],
     dict(**SPANS, nr="beam == 0 ? 2 : 3", hb="nr * 0.087 - 0.018", yb="h - hb"),
-    corner=[each_beam(lambda pts, z, way, n: [bent_rail(pts, z, "yb", "metal", SET)] if z != "0" else [part("tube", "metal", ALL, [0, "yb", 0], points=closed(n, 0.004), path=[[-0.12, 0, 0], [0, 0, 0], ["0.12 * cos(turn)", 0, "-0.12 * sin(turn)"]])])],
-    end=[each_beam(lambda pts, z, way, n: [part("tube", "metal", ALL, [0, "yb", z], points=pts if z != "0" else closed(n), path=[[f"-{SET}" if z != "0" else 0, 0, 0], [0.05, 0, 0], ["tl", "-yb - 0.07", 0]], bend=1.2, when="tail == 0"), profile(pts, SET, [f"-{SET} / 2", "yb", z], "metal", ALL, when="tail > 0") if z != "0" else profile(closed(n, 0.004), 0.16, [-0.04, "yb", 0], "metal", ALL, when="tail < 2")])]
+    corner=[each_beam(lambda pts, z, way, n: [bent_rail(pts, z, "yb", "metal", SET)] if z != "0" else [part("tube", "metal", ALL, [0, "yb", 0], points=wave(n, 0.004), path=[[-0.12, 0, 0], [0, 0, 0], ["0.12 * cos(turn)", 0, "-0.12 * sin(turn)"]])])],
+    end=[each_beam(lambda pts, z, way, n: [part("tube", "metal", ALL, [0, "yb", z], points=pts, path=[[f"-{SET}", 0, 0], [0.05, 0, 0], ["tl", "-yb - 0.07", 0]], bend=1.2, when="tail == 0"), profile(pts, SET, [f"-{SET} / 2", "yb", z], "metal", ALL, when="tail > 0")] if z != "0" else
+                   [led(n, 0, lambda o, way_: part("tube", "metal", ALL, [0, "yb", 0], points=o, path=[[0, 0, 0], [0.05, 0, 0], ["tl", "-yb - 0.07", 0]], bend=1.2, when=f"tail == 0 && {way_}")), led(n, 0.004, lambda o, way_: profile(o, 0.16, [-0.04, "yb", 0], "metal", ALL, when=f"tail < 2 && {way_}"))])]
     + [box(0.6, 0.12, "sides == 0 ? 0.5 : 0.9", ["tl - 0.05", 0, 0], "concrete_fair", ALL, when="tail == 0", round=0.015),
        when_("tail == 1 && sides == 0", [prism(0.006, [[0, "-hb"], [0.2, "-hb - 0.045"], [0.36, "-hb - 0.02", 0.12], [0.36, "hb + 0.02", 0.12], [0.2, "hb + 0.045"], [0, "hb"]], [0, "yb", 0], "metal", ALL), cyl(0.04, 0.24, [0.119, "yb - 0.12 + (i - (nr - 1) / 2) * 0.174", 0], "metal", MID, count="nr", top=0.002, turn=[0, 0, -90]), bolt(0.012, 0.02, "0.05 + 0.1 * floor(i / 2)", f"yb + {sx} * (hb - 0.03)", 0, count=4)]),
        *[part("tube", "metal", ALL, [0, "yb", 0], points=wave(n), path=[[0, 0, 0.2725], [0.31, 0, 0.2725], [0.31, 0, -0.2725], [0, 0, -0.2725]], bend=0.26, when=f"tail == 1 && sides == 1 && beam == {b}") for b, n in RIDGES]], over=0.02, loose=True, facts=[fact("posts", "Postes no trecho", "Posts in the run", "spans"), fact("spacing", "Distância real entre postes", "Actual spacing", "span", "m")])
@@ -109,7 +107,7 @@ noise = recipe("noise_barrier", "Noise barrier", M + "barreira acústica de 2 a 
      when_("up > 0.2", [box("span - 0.014", "up - 0.02", 0.02, [MIDS, "base + solid + 0.01", 0], "glass", ALL, count="spans", hide="left right"), box("span - 0.014", 0.05, 0.05, ["-len / 2 + span * (floor(i / 2) + 0.5)", "i % 2 == 0 ? base + solid : h - 0.08", 0], "metal", ALL, count="spans * 2", hide="left right", round=0.003), box(0.03, "up - 0.13", 0.05, ["-len / 2 + span * (floor(i / (nm - 1)) + (i % (nm - 1) + 1) / nm)", "base + solid + 0.05", 0], "metal", MID, count="spans * (nm - 1)", hide="top bottom", round=0.003)]),
      box("span - 0.014", 0.03, 0.12, [MIDS, "h - 0.03", 0], "metal", ALL, count="spans", hide="left right", round=0.004)],
     dict(**SPANS, body="h - base - 0.03", solid="kind == 3 ? 0 : body * (1 - share)", up="body - solid", nr="max(1, round(solid / 0.5))", rh="solid / nr", nc="max(1, round(solid / 1))", nv="max(3, round((span - 0.28) / 0.24))", nb="max(4, round((span - 0.17) / 0.14))", nt="max(2, round(solid / 1.2) + 1)", nm="max(2, round(span / 1.5))"),
-    corner=[cp, cyl(0.075, "base", [0, 0, 0], "stone", MID, when="abs(turn) > 0.5")], end=ep, over=0.02, loose=True, facts=[posts_fact, fact("area", "Área do trecho", "Area of the run", "len * h", "m2")])
+    corner=[cp, box(0.166, "h + 0.002", 0.166, [0, 0, 0], "metal", ALL, when="abs(turn) > 0.5", round=0.006)], end=ep, over=0.02, loose=True, facts=[posts_fact, fact("area", "Área do trecho", "Area of the run", "len * h", "m2")])
 
 # ------------------------------------------------------------------ railings of the pavement
 sp, cp, ep = posted(lambda x, c, t: cyl(0.038, "h - 0.035", [x, 0, 0], "metal", ALL, count=c), lambda x, c, t: lathe([[0, -0.012], [0.047, -0.012], [0.047, 0.004], [0.034, 0.012], [0.042, 0.03], [0.026, 0.055], [0, 0.062]], [x, "h - 0.035", 0], "metal", ALL, count=c), lambda x, c, t: lathe([[0.038, 0], [0.07, 0], [0.07, 0.03], [0.045, 0.05], [0.045, 0.11], [0.038, 0.115]], [x, 0, 0], "metal", ALL, count=c), back="0.038")

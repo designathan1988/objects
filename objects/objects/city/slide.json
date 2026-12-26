@@ -56,7 +56,7 @@
   {"shape": "tube", "path": [["(i == 0 ? -1 : 1) * xl", "h + 0.05", "z0 + 0.025"], ["(i == 0 ? -1 : 1) * xl", "h + 0.05", "z1 - 0.025"]], "at": [0, 0, 0], "radius": 0.014, "count": "panels ? 0 : 2", "material": "metal", "levels": [0, 1]},
   {"shape": "tube", "let": [{"id": "xs", "is": "-xl + 2 * xl * i / (strings - 1)"}], "path": [["xs", 0.005, "zs"], ["xs", "h + 0.02", "z0 - 0.05"], ["xs", "h + 0.68", "z0 - 0.05"], ["xs", "h + 0.68", "z0 + 0.025"]], "at": [0, 0, 0], "radius": 0.021, "count": "strings", "when": "i == 0 || i == strings - 1", "bend": 0.07, "material": "metal", "levels": [0, 2]},
   {"shape": "tube", "path": [["-xl + 2 * xl * (i + 1) / (strings - 1)", 0.005, "zs"], ["-xl + 2 * xl * (i + 1) / (strings - 1)", "h - 0.05", "z0 - 0.05 - 0.07 * ladder / h"], ["-xl + 2 * xl * (i + 1) / (strings - 1)", "h - 0.03", "z0 + 0.02"]], "at": [0, 0, 0], "radius": 0.021, "count": "strings - 2", "material": "metal", "levels": [0, 1]},
-  {"shape": "box", "size": ["2 * xl - 0.04", 0.028, 0.13], "at": [0, "h * (i + 1) / (risers + 1) - 0.014", "zs + (ladder - 0.05) * (i + 1) / (risers + 1) + 0.02"], "count": "risers", "round": 0.003, "hide": ["left", "right"], "material": "steel_tread", "levels": [0, 2]}
+  {"shape": "box", "size": ["2 * xl - 0.04", 0.028, 0.13], "at": [0, "h * (i + 1) / (risers + 1) - 0.014", "zs + (ladder - 0.05) * (i + 1) / (risers + 1) + 0.02"], "count": "risers", "round": 0.003, "material": "steel_tread", "levels": [0, 2]}
  ],
  "anchors": [
   {"id": "top", "kind": "stand", "at": [0, "h", "(z0 + z1) / 2"], "face": 0},

@@ -60,14 +60,16 @@
   "shot": {
    "azimuth": 28,
    "raise": 10,
-   "margin": 0.98
+   "margin": 0.98,
+   "zoom": 1.25
   }
  },
  "bus_shelter_double": {
   "shot": {
    "azimuth": 32,
    "raise": 12,
-   "margin": 1.0
+   "margin": 1.0,
+   "zoom": 1.22
   }
  },
  "bus_platform": {

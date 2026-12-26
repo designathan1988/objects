@@ -42,7 +42,7 @@
   {"shape": "box", "size": [0.2, 0.012, 0.2], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.045)", 0, "zp + (i < 2 ? -1 : 1) * (plat / 2 - 0.045)"], "count": "plat > 0.5 ? 4 : 0", "round": 0.002, "material": "metal", "levels": [0, 0]},
   {"shape": "tube", "path": [["(i % 2 == 0 ? -1 : 1) * vi", "e + (i < 2 ? hr : hr * 0.52)", "tz / 2"], ["(i % 2 == 0 ? -1 : 1) * vi", "h + (i < 2 ? hr : hr * 0.52)", "tz / 2 - td"], ["(i % 2 == 0 ? -1 : 1) * vi", "h + (i < 2 ? 1.1 : 0.55)", "tz / 2 - td - 0.02 - (plat > 0.1 ? 0.12 : 0)"], ["(i % 2 == 0 ? -1 : 1) * vi", "h + (i < 2 ? 1.1 : 0.55)", "-tz / 2 + 0.02"]], "at": [0, 0, 0], "radius": "0.019", "bend": 0.05, "material": "metal", "levels": [0, 2], "count": 4},
   {"shape": "cyl", "let": [{"id": "kk", "is": "round(floor(i / 2) * (steps - 2) / max(1, npo - 1))"}], "size": [0.017, "hr + e / 2 - 0.01", 0.017], "at": ["(i % 2 == 0 ? -1 : 1) * vi", "(kk + 1) * e", "tz / 2 - (kk + 0.5) * p"], "count": "npo * 2", "material": "metal", "levels": [0, 1]},
-  {"shape": "cyl", "size": [0.017, 1.1, 0.017], "at": ["(i % 2 == 0 ? -1 : 1) * vi", "h", "-tz / 2 + 0.04 + (plat - 0.12) * floor(i / 2) / npl"], "count": "plat > 0.3 ? (npl + 1) * 2 : 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.017, 1.1, 0.017], "at": ["(i % 2 == 0 ? -1 : 1) * vi", "h", "-tz / 2 + 0.04 + (plat - 0.18) * floor(i / 2) / npl"], "count": "plat > 0.3 ? (npl + 1) * 2 : 0", "material": "metal", "levels": [0, 1]},
   {"shape": "box", "size": [0.006, 0.1, "plat"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.02)", "h", "zp"], "count": "plat > 0.3 ? 2 : 0", "material": "metal", "levels": [0, 0]}
  ],
  "anchors": [

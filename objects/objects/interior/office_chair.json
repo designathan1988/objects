@@ -31,11 +31,11 @@
   {"id": "zs", "is": "(d / 2 + zb) / 2 + 0.01"}
  ],
  "parts": [
-  {"shape": "tube", "path": [["0.03 * sin(i * 72)", 0.098, "0.03 * cos(i * 72)"], ["0.12 * sin(i * 72)", 0.092, "0.12 * cos(i * 72)"], ["reach * sin(i * 72)", 0.066, "reach * cos(i * 72)"]], "at": [0, 0, 0], "radius": 0.017, "count": 5, "section": "flat", "thick": 0.022, "material": "metal", "levels": [0, 1], "today": "skip"},
+  {"shape": "tube", "path": [["0.03 * sin(i * 72)", 0.098, "0.03 * cos(i * 72)"], ["0.12 * sin(i * 72)", 0.092, "0.12 * cos(i * 72)"], ["(reach + 0.012) * sin(i * 72)", 0.066, "(reach + 0.012) * cos(i * 72)"]], "at": [0, 0, 0], "radius": 0.017, "count": 5, "section": "flat", "thick": 0.022, "material": "metal", "levels": [0, 1], "today": "skip"},
   {"shape": "box", "size": ["i == 0 ? 0.04 : 2 * reach", 0.03, "i == 0 ? 2 * reach : 0.04"], "at": [0, "0.06 + 0.001 * i", 0], "count": 2, "material": "metal", "levels": [2, 2]},
   {"shape": "cyl", "size": [0.034, 0.05, 0.03], "at": [0, 0.073, 0], "material": "metal", "levels": [0, 2]},
   {"shape": "cyl", "let": [{"id": "a", "is": "floor(i / 2) * 72 + 35"}], "size": [0.024, 0.014, 0.024], "at": ["reach * sin(floor(i / 2) * 72) + (i % 2 == 0 ? -1 : 1) * 0.0125 * cos(a)", 0.017, "reach * cos(floor(i / 2) * 72) - (i % 2 == 0 ? -1 : 1) * 0.0125 * sin(a)"], "count": 10, "turn": [0, "a", 90], "material": "plastic_black", "levels": [0, 0], "today": "skip"},
-  {"shape": "box", "size": [0.034, 0.018, 0.034], "at": ["reach * sin(i * 72)", 0.04, "reach * cos(i * 72)"], "count": 5, "turn": [0, "i * 72 + 35", 0], "hide": ["top"], "material": "shell", "levels": [0, 0], "today": "skip"},
+  {"shape": "box", "size": [0.03, 0.022, 0.03], "at": ["reach * sin(i * 72)", 0.04, "reach * cos(i * 72)"], "count": 5, "turn": [0, "i * 72 + 35", 0], "material": "shell", "levels": [0, 0], "today": "skip"},
   {"shape": "box", "size": [0.045, 0.05, 0.045], "at": ["reach * sin(i * 72)", 0, "reach * cos(i * 72)"], "count": 5, "hide": ["top", "bottom"], "material": "plastic_black", "levels": [1, 2]},
   {"shape": "cyl", "size": [0.026, "sit - 0.29", 0.026], "at": [0, 0.115, 0], "material": "shell", "levels": [0, 2]},
   {"shape": "cyl", "size": [0.014, 0.15, 0.014], "at": [0, "sit - 0.265", 0], "hide": ["top", "bottom"], "material": "chrome", "levels": [0, 1], "moves": "lift"},

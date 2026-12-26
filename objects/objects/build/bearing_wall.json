@@ -23,10 +23,10 @@
   {"id": "lw", "is": "ox - ow / 2 + w / 2"}
  ],
  "parts": [
-  {"shape": "box", "size": ["ow > 0 ? lw : w", "h", "t"], "at": ["ow > 0 ? -w / 2 + lw / 2 : 0", 0, 0], "joined": true, "round": 0.004, "material": "body", "levels": [0, 2]},
-  {"shape": "box", "size": ["w - lw - ow", "h", "t"], "at": ["w / 2 - (w - lw - ow) / 2", 0, 0], "when": "ow > 0", "joined": true, "round": 0.004, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["ow > 0 ? lw : w", "h", "t"], "at": ["ow > 0 ? -w / 2 + lw / 2 : 0", 0, 0], "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - lw - ow", "h", "t"], "at": ["w / 2 - (w - lw - ow) / 2", 0, 0], "when": "ow > 0", "joined": true, "material": "body", "levels": [0, 2]},
   {"shape": "box", "size": ["ow", "h - oh", "t"], "at": ["ox", "oh", 0], "when": "ow > 0", "joined": true, "hide": ["left", "right"], "material": "body", "levels": [0, 2]},
-  {"shape": "box", "size": ["w + 0.002", 0.19, "t + 0.003"], "at": [0, "h - 0.19", 0], "when": "kind == 0", "joined": true, "material": "band", "levels": [0, 2]},
+  {"shape": "box", "size": ["w + 0.002", 0.192, "t + 0.003"], "at": [0, "h - 0.19", 0], "when": "kind == 0", "joined": true, "material": "band", "levels": [0, 2]},
   {"shape": "box", "size": ["ow + 0.6", 0.19, "t + 0.003"], "at": ["ox", "oh", 0], "when": "kind == 0 && ow > 0", "joined": true, "material": "band", "levels": [0, 2]},
   {"shape": "cyl", "let": [{"id": "q", "is": "floor(i / 2)"}, {"id": "nx", "is": "max(1, round(w / 0.9))"}], "size": [0.015, 0.003, 0.015], "at": ["-w / 2 + w * (q % nx + 0.5) / nx", "0.4 + (h - 0.8) * floor(q / nx)", "(i % 2 == 0 ? 1 : -1) * t / 2"], "count": "kind == 1 ? max(1, round(w / 0.9)) * 4 : 0", "turn": [90, 0, 0], "material": "shadow_gap", "levels": [0, 0]},
   {"shape": "box", "size": [0.004, "h", "t + 0.002"], "at": ["-w / 2 + w * (i + 1) / ceil(w / 1.2)", 0, 0], "count": "kind == 1 ? ceil(w / 1.2) - 1 : 0", "hide": ["left", "right", "top", "bottom"], "material": "shadow_gap", "levels": [0, 0]}

@@ -33,7 +33,7 @@
   {"shape": "box", "size": ["cl + 0.02", 0.09, 0.09], "at": ["xc", "i < 2 ? 0.2 : h - 0.09", "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.045)"], "count": 4, "round": 0.004, "material": "body", "levels": [0, 2]},
   {"shape": "box", "size": [0.09, "h - 0.29", 0.055], "at": ["xc - cl / 2 + 0.05 + (cl - 0.1) * (i % nr) / (nr - 1)", 0.24, "(i / nr < 1 ? -1 : 1) * (d / 2 - 0.033)"], "count": "2 * nr", "round": 0.004, "hide": ["top", "bottom"], "material": "body", "levels": [0, 2]},
   {"shape": "box", "size": ["cl", 0.19, 0.1], "at": ["xc", 0.01, "(i == 0 ? -1 : 1) * d * 0.27"], "count": 2, "material": "iron_black", "levels": [0, 2]},
-  {"shape": "cyl", "size": [0.1, 0.14, 0.1], "at": ["xc + (i % 2 ? 1 : -1) * (cl / 2 - 0.25)", "(0.1) + (0 - (0.14) / 2)", "(i < 2 ? -1 : 1) * (d * 0.27 + 0.13)"], "count": 4, "turn": [90, 0, 0], "material": "iron_black", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.1, 0.14, 0.1], "at": ["xc + (i % 2 ? 1 : -1) * (cl / 2 - 0.25)", "(0.1) + (0 - (0.14) / 2)", "(i % 4 < 2 ? -1 : 1) * (d * 0.27 + 0.13)"], "count": 4, "turn": [90, 0, 0], "material": "iron_black", "levels": [0, 1]},
   {"shape": "box", "size": [0.09, "h - 0.3", 0.09], "at": ["xc + cl / 2 - 0.035", 0.24, "(i == 0 ? -1 : 1) * (d / 2 - 0.05)"], "count": 2, "material": "body", "levels": [0, 2]},
   {"shape": "box", "size": ["cl - 0.1", 0.03, 0.06], "at": ["xc", "h - 0.001", "(d - 0.4) * (i / 2 - 0.5)"], "count": 3, "round": 0.004, "material": "body", "levels": [0, 1]},
   {"shape": "box", "size": [0.03, "h - 0.3", "d - 0.17"], "at": ["xc + cl / 2 + 0.02", 0.27, 0], "moves": "gate", "material": "body", "levels": [0, 2]},

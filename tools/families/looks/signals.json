@@ -1,7 +1,7 @@
 {
  "traffic_signal": {"values": {"arm": 3.6}, "shot": {"azimuth": -26, "raise": 5, "margin": 1.03, "on": true}},
  "pedestrian_signal": {"shot": {"azimuth": -26, "raise": 6, "margin": 1.03, "on": true}},
- "signal_gantry": {"values": {"lit": "red"}, "shot": {"azimuth": -22, "raise": 4, "margin": 1.03, "on": true, "mood": "night"}},
+ "signal_gantry": {"values": {"lit": "red"}, "shot": {"azimuth": -22, "raise": 4, "margin": 1.03, "on": true}},
  "flashing_signal": {"shot": {"azimuth": -26, "raise": 6, "margin": 1.03, "on": true}},
  "speed_camera": {"shot": {"azimuth": -28, "raise": 6, "margin": 1.03}},
  "sign_stop": {"shot": {"azimuth": -24, "raise": 6, "margin": 1.03}},

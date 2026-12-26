@@ -64,7 +64,7 @@
  ],
  "today": {"kind": "wardrobe", "set": {"w": 1.6, "d": 0.6, "h": 2.0}},
  "moving": [
-  {"id": "door", "name": {"pt": "Portas", "en": "Doors"}, "kind": "hinge", "axis": [0, 1, 0], "each": "nd", "at": ["(-(w - 0.004) / 2 + ((w - 0.004) / (nd)) * (((nd) == 1 || i % 2 == 0) ? i : i + 1))", 0, "(d / 2 - 0.02) + (0.018)"], "open": "((nd) == 1 || i % 2 == 0) ? -95 : 95", "seconds": 0.7, "when": "slide_ == 0"},
+  {"id": "door", "name": {"pt": "Portas", "en": "Doors"}, "kind": "hinge", "axis": [0, 1, 0], "each": "nd", "at": ["(-(w - 0.004) / 2 + ((w - 0.004) / (nd)) * (((nd) == 1 || i % 2 == 0) ? i : i + 1))", 0, "(d / 2 - 0.02) + (0.018)"], "open": "((nd) == 1 || i % 2 == 0) ? -(nd > 2 ? 84 : 95) : (nd > 2 ? 84 : 95)", "seconds": 0.7, "when": "slide_ == 0"},
   {"id": "glide", "name": {"pt": "Portas de correr", "en": "Sliding doors"}, "kind": "slide", "axis": [1, 0, 0], "each": "ns", "open": "(i % 2 == 0 && i < ns - 1 ? 1 : -1) * ((w - 0.036) / ns - 0.02)", "seconds": 1, "when": "slide_ == 1"},
   {"id": "drawer", "name": {"pt": "Gavetas", "en": "Drawers"}, "kind": "slide", "axis": [0, 0, 1], "each": "(nc) * (1)", "open": "(bd - 0.05) * 0.8", "seconds": 0.6, "when": "low"}
  ],

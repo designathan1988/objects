@@ -77,7 +77,7 @@ def lattice(n, y0, y1, b0, b1, wide=0.09, leg=0.16, m="metal", pick=None, towers
     ends = dict(x1="tx_ + s * wa * c + (wa + o) * e", y1="ya", z1="(wa + o) * c - s * wa * e", x2="tx_ - s * wb * c + (wb + o) * e", y2="yb", z2="(wb + o) * c + s * wb * e")
     out = [strut(ends, f"8 * ({n}) * ({towers})", wide, m, lv, let=x, **kw)]
     if near:  # the other side of each angle bar
-        out.append(strut({**ends, "y1": f"ya + {wide / 2}", "y2": f"yb + {wide / 2}"}, f"8 * ({n}) * ({towers})", 0.012, m, NEAR, thick=wide, let=x, hide="top bottom left right", **kw))
+        out.append(strut({**ends, "y1": f"ya + {wide / 2}", "y2": f"yb + {wide / 2}"}, f"8 * ({n}) * ({towers})", 0.012, m, NEAR, thick=round(wide * 0.7, 3), let=x, hide="top bottom left right", **kw))
     if levels:
         out.append(strut(dict(x1="tx_ - wb * c + wb * e", y1="yb", z1="wb * c + wb * e", x2="tx_ + wb * c + wb * e", y2="yb", z2="wb * c - wb * e"), f"4 * ({n}) * ({towers})", wide, m, MID, let=dict(base(4), f="j % 4", **face), **kw))
     if legs:
@@ -219,7 +219,7 @@ def string(at, nd, count, let=None, m="skin", r=0.14, when=None, most=110):
     own, kw, few = let or {}, dict(when=when), f"min({nd}, floor({most} / max({count}, 1)))"
     long = f"0.146 * ({nd})"
     return [upright([[f"{r * a:.4f}", f"{r * b:.4f}"] for a, b in EIGHT], 0.05, [x, v(y, f"-0.18 - {long} * (q + 0.5) / {few}"), z], m, NEAR, let=dict(k=f"floor(i / {few})", q=f"i % {few}", **own), count=f"({count}) * {few}", **kw), box(0.05, f"{long} + 0.36", 0.05, [x, v(y, f"-{long} - 0.36"), z], m, NEAR, let=dict(k="i", **own), count=count, **kw),
-            box(0.2, f"{long} - 0.02", 0.2, [x, v(y, f"-{long} - 0.14"), z], m, FROM_MID, let=dict(k="i", **own), count=count, hide="top bottom", **kw), box(0.3, 0.09, 0.08, [x, v(y, f"-{long} - 0.44"), z], "steel", MID, let=dict(k="i", **own), count=count, round=0.01, **kw)]
+            box(0.2, f"{long} + 0.2", 0.2, [x, v(y, f"-{long} - 0.2"), z], m, FROM_MID, let=dict(k="i", **own), count=count, hide="top bottom", **kw), box(0.3, 0.09, 0.08, [x, v(y, f"-{long} - 0.44"), z], "steel", MID, let=dict(k="i", **own), count=count, round=0.01, **kw)]
 
 
 hang = lambda nd: f"(0.146 * ({nd}) + 0.4)"  # how far under the arm the wire runs
@@ -305,7 +305,7 @@ corner_ = recipe("pylon_corner", "Angle tower", M + "torre de ancoragem em ângu
      arms(reach="arm * (a == 1 ? 1 : 0.86)", blunt="0.42", up="1.1", m=MAST, pick="paint_on ? 1 + a % 2 : 0"), box(0.98, 0.14, 0.12, [0, "ay_ - 0.02", "(i % 2 == 0 ? 1 : -1) * arm * (a == 1 ? 1 : 0.86)"], "metal", MID, let=dict(a="floor(i / 2)", ay_=ARM_Y), count=6),
      # twelve strings, their yoke and clamp, a stub of wire, the jumpers underneath
      prism(0.05, [[0.135 * a, 0.135 * b] for a, b in EIGHT], along("0.2 + 0.146 * q"), "skin", NEAR, let=dict(k="floor(i / nd)", q="i % nd", **TEN), count="nd > 9 ? 0 : 12 * nd", turn=[8, "atan2(ux, uz)", 0]),
-     tube(0.1, [along(0.15), along("0.146 * nd + 0.15")], [0, 0, 0], "skin", [1, 1], let=dict(k="i", **TEN), count=12), strut({f"{c}{w}": e for w, t in ((1, "0.15"), (2, "0.146 * nd + 0.15")) for c, e in zip("xyz", along(t))}, 12, 0.22, "skin", FAR, thick=0.2, let=dict(k="i", **TEN), **POST), tube(0.1, [along(0.15), along("0.146 * nd + 0.15")], [0, 0, 0], "skin", NEAR, let=dict(k="i", **TEN), count="nd > 9 ? 12 : 0"), tube(0.02, [along(0), along(f"{STR} + 0.1"), along(f"{STR} + 2.6")], [0, 0, 0], "alu_natural", MID, let=dict(k="i", **TEN), count=12), box(0.12, 0.12, 0.3, [along(STR)[0], f"{along(STR)[1]} - 0.06", along(STR)[2]], "steel", MID, let=dict(k="i", **TEN), count=12, turn=[8, "atan2(ux, uz)", 0], round=0.02),
+     tube(0.1, [along(0.15), along("0.146 * nd + 0.15")], [0, 0, 0], "skin", [1, 1], let=dict(k="i", **TEN), count=12), strut({f"{c}{w}": e for w, t in ((1, 0), (2, STR)) for c, e in zip("xyz", along(t))}, 12, 0.22, "skin", FAR, thick=0.2, let=dict(k="i", **TEN), **POST), strut({f"{c}{w}": e for w, t in ((1, STR), (2, f"{STR} + 2.6")) for c, e in zip("xyz", along(t))}, 12, 0.05, "alu_natural", FAR, thick=0.05, let=dict(k="i", **TEN)), tube(0.1, [along(0.15), along("0.146 * nd + 0.15")], [0, 0, 0], "skin", NEAR, let=dict(k="i", **TEN), count="nd > 9 ? 12 : 0"), tube(0.02, [along(0), along(f"{STR} + 0.1"), along(f"{STR} + 2.6")], [0, 0, 0], "alu_natural", MID, let=dict(k="i", **TEN), count=12), box(0.12, 0.12, 0.3, [along(STR)[0], f"{along(STR)[1]} - 0.06", along(STR)[2]], "steel", MID, let=dict(k="i", **TEN), count=12, turn=[8, "atan2(ux, uz)", 0], round=0.02),
      bar(0.022, [[f"(j_ + 0.42) * {t}", f"ay_ - 0.02 * nd - 0.08 - (dj - 0.02 * nd - 0.08) * {1 - t * t:.4f}", f"zj + s_ * {0.1 * (1 - t * t):.4f}"] for t in (-1, -0.92, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 0.92, 1)], [0, 0, 0], "alu_natural", MID, let=JUMP, count=6),
      tube(0.025, [["-j_ - 0.42", "ay_ - 0.02 * nd - 0.08", "zj"], [0, "ay_ - dj", "zj + s_ * 0.1"], ["j_ + 0.42", "ay_ - 0.02 * nd - 0.08", "zj"]], [0, 0, 0], "alu_natural", FAR, let=JUMP, count=6),
      signs("3.0"), climbing(), lamp_red([0, "yt + 0.02", 0]), box(0.5, 0.06, 0.5, [0, "yt - 0.04", 0], "metal", MID, when="lit"), box("2 * ht", 0.08, 0.08, [0, "yt - 0.1", 0], "metal", MID, when="lit")],

@@ -23,7 +23,7 @@
  ],
  "parts": [
   {"shape": "box", "size": ["w - 0.02", "h - slab - 0.03", "d - 0.02"], "at": [0, 0, 0], "joined": true, "material": "gravel", "levels": [0, 2]},
-  {"shape": "box", "size": ["w", 0.004, "d"], "at": [0, "h - slab - 0.03", 0], "hide": ["top", "bottom"], "material": "lacquer_black", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.01", 0.004, "d - 0.01"], "at": [0, "h - slab - 0.03", 0], "material": "lacquer_black", "levels": [0, 1]},
   {"shape": "box", "size": ["w", "slab", "d"], "at": [0, "h - slab", 0], "round": 0.012, "joined": true, "material": "body", "levels": [0, 2]},
   {"shape": "box", "size": ["w", "h - slab", "rib"], "at": [0, 0, "(i == 0 ? -1 : 1) * (d - rib) / 2"], "count": 2, "joined": true, "hide": ["top"], "material": "body", "levels": [0, 2]},
   {"shape": "box", "size": ["rib", "h - slab", "d - 2 * rib"], "at": ["(i == 0 ? -1 : 1) * (w - rib) / 2", 0, 0], "count": 2, "joined": true, "hide": ["top"], "material": "body", "levels": [0, 2]},

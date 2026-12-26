@@ -7,7 +7,7 @@
    },
    "raise": 28,
    "on": true,
-   "margin": 1.35
+   "margin": 1.1
   }
  },
  "cooktop": {
@@ -49,7 +49,7 @@
     "door_high": 0.35
    },
    "on": true,
-   "margin": 1.25,
+   "margin": 1.04,
    "azimuth": -24,
    "raise": 14
   }
@@ -62,7 +62,7 @@
     "ice": 0.6
    },
    "on": true,
-   "margin": 1.25,
+   "margin": 1.06,
    "azimuth": 22,
    "raise": 16
   }
@@ -73,7 +73,7 @@
     "lid": 1
    },
    "on": true,
-   "margin": 1.4,
+   "margin": 1.12,
    "azimuth": 28,
    "raise": 38
   }
@@ -85,7 +85,7 @@
     "rack_low": 0.9,
     "rack_high": 0.45
    },
-   "margin": 1.5,
+   "margin": 1.2,
    "azimuth": 32,
    "raise": 30
   }

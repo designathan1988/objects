@@ -23,7 +23,7 @@
   {"id": "gp", "is": "clamp(rd * 0.42, 2.4, 4)"},
   {"id": "ng", "is": "2 * floor((rd - 0.2) / gp) + 1"},
   {"id": "qc", "is": "min(3, rd * 0.44)"},
-  {"id": "gap", "is": "2 * atan2(0.75, w / 2)"},
+  {"id": "gap", "is": "2 * atan2(1, w / 2)"},
   {"id": "na", "is": "round(rd * 6.28 / 2)"},
   {"id": "st", "is": "max(2, round(h / 0.2) - 1)"},
   {"id": "rn_", "is": "min(1.4, st * 0.24)"},

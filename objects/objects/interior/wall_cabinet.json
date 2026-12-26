@@ -56,7 +56,7 @@
  ],
  "today": {"kind": "wall_cabinet", "lift": 1.45, "set": {"w": 0.6, "d": 0.35, "h": 0.7}},
  "moving": [
-  {"id": "door", "name": {"pt": "Portas", "en": "Doors"}, "kind": "hinge", "axis": [0, 1, 0], "each": "(cols) * 2", "when": "(style < 3) && (0 == 0 || 0 == 1) && (pair || i % 2 == 0)", "at": ["(-w / 2) + ((ew) * floor(i / 2)) + (((ew) / (pair ? 2 : 1)) * (i % 2) * 2)", 0, "(d / 2 - 0.018) + (0.018)"], "open": "i % 2 == 0 ? -100 : 100", "seconds": 0.7}
+  {"id": "door", "name": {"pt": "Portas", "en": "Doors"}, "kind": "hinge", "axis": [0, 1, 0], "each": "(cols) * 2", "when": "(style < 3) && (0 == 0 || 0 == 1) && (pair || i % 2 == 0)", "at": ["(-w / 2) + ((ew) * floor(i / 2)) + (((ew) / (pair ? 2 : 1)) * (i % 2) * 2)", 0, "(d / 2 - 0.018) + (0.018)"], "open": "(pair && (cols) > 1 ? 84 : 100) * (i % 2 == 0 ? -1 : 1)", "seconds": 0.7}
  ],
  "lights": [
   {"at": ["-w / 2 + ew * (i + 0.5)", -0.02, "d / 2 - 0.06"], "count": "cols", "lumens": 200, "kelvin": 3000, "cone": 130, "when": "lit"}

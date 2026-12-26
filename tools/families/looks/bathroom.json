@@ -56,7 +56,7 @@
  "shower": {
   "shot": {
    "raise": 16,
-   "azimuth": -30
+   "azimuth": 32
   }
  },
  "shower_box": {

@@ -43,7 +43,8 @@
   {"shape": "box", "size": [0.82, 1.98, 0.04], "at": [0, 0.11, "zb - d / 2 + 0.02"], "round": 0.004, "moves": "door", "material": "trim", "levels": [0, 2]},
   {"shape": "cyl", "size": [0.022, 0.05, 0.022], "at": [0.32, 1.07, "zb - d / 2 - 0.025"], "turn": [90, 0, 0], "round": 0.004, "moves": "door", "material": "steel_brushed", "levels": [0, 0]},
   {"shape": "box", "size": [0.62, 0.7, 0.006], "at": [0, "0.3 + 0.95 * i", "zb - d / 2 - 0.002"], "count": 2, "moves": "door", "round": 0.002, "material": "board", "levels": [0, 0]},
-  {"shape": "box", "size": [0.1, "yr - 0.1", 0.1], "at": ["(i % 2 == 0 ? -1 : 1) * (wb / 2 - 0.02)", 0.1, "zb + (i < 2 ? 1 : -1) * (d / 2 - 0.02)"], "count": 4, "round": 0.006, "material": "trim", "levels": [0, 1]},
+  {"shape": "box", "size": ["wb * 0.09", 0.72, 0.02], "at": ["-wb / 2 + wb * (i + 0.5) / 5", 0.25, "zf + 0.006"], "count": 5, "material": "trim", "levels": [2, 2]},
+  {"shape": "box", "size": [0.1, "yr - 0.1", 0.1], "at": ["(i % 2 == 0 ? -1 : 1) * (wb / 2 - 0.02)", 0.1, "zb + (i < 2 ? 1 : -1) * (d / 2 - 0.02)"], "count": 4, "round": 0.006, "material": "trim", "levels": [0, 2]},
   {"shape": "box", "size": ["wb + 0.06", 0.14, 0.02], "at": [0, 0.1, "zf + 0.012"], "round": 0.003, "material": "trim", "levels": [0, 1]},
   {"shape": "box", "size": ["wb / slats - 0.012", 0.72, 0.014], "at": ["-wb / 2 + wb * (i + 0.5) / slats", 0.25, "zf + 0.006"], "count": "slats", "pick": "i % 2", "round": 0.003, "material": ["trim", "board"], "levels": [0, 0]},
   {"shape": "prism", "size": [0.008], "points": [["-ww / 2 + 0.003", 1.05], ["ww / 2 - 0.003", 1.05], ["ww / 2 - 0.003", 1.85], ["ww * 0.3", 2.025], [0, 2.075], ["-ww * 0.3", 2.025], ["0.003 - ww / 2", 1.85]], "at": ["(-wb / 2 + wb * ((i) + 0.5) / wins)", 0, "zf - 0.03"], "count": "wins", "holes": [[["-0.15", 1.07], [0.15, 1.07], [0.15, 1.17], [0.1, 1.21], [-0.1, 1.21], [-0.15, 1.17]]], "material": "glass", "levels": [0, 2]},
@@ -71,6 +72,7 @@
   {"shape": "box", "size": ["wb * 0.5", 0.03, 0.08], "at": [0, "yr - 0.032", "zb"], "material": "lamp_strip", "levels": [0, 0], "when": "bulbs"},
   {"shape": "cyl", "size": [0.15, 0.03, 0.15], "at": ["(floor(i / 2) - np / 2) * 1.05", 0, "zf + 0.85 + 0.95 * (i % 2)"], "count": "2 * np + 2", "round": 0.008, "material": "brass", "levels": [0, 1], "when": "queue"},
   {"shape": "cyl", "size": [0.024, 0.92, 0.024], "at": ["(floor(i / 2) - np / 2) * 1.05", 0.02, "zf + 0.85 + 0.95 * (i % 2)"], "count": "2 * np + 2", "material": "brass", "levels": [0, 1], "when": "queue"},
+  {"shape": "box", "size": [0.07, 0.98, 0.07], "at": ["(floor(i / 2) - np / 2) * 1.05", 0, "zf + 0.85 + 0.95 * (i % 2)"], "count": "2 * np + 2", "hide": ["bottom"], "material": "brass", "levels": [2, 2], "when": "queue"},
   {"shape": "ball", "size": [0.045], "at": ["(floor(i / 2) - np / 2) * 1.05", 0.96, "zf + 0.85 + 0.95 * (i % 2)"], "count": "2 * np + 2", "material": "brass", "levels": [0, 0], "when": "queue"},
   {"shape": "tube", "path": [[-0.525, 0, 0], [-0.3, -0.16, 0], [0, -0.22, 0], [0.3, -0.16, 0], [0.525, 0, 0]], "at": ["(floor(i / 2) - np / 2 + 0.5) * 1.05", 0.88, "zf + 0.85 + 0.95 * (i % 2)"], "radius": 0.02, "count": "2 * np", "bend": 0.2, "material": "cloth_wine", "levels": [0, 1], "when": "queue"}
  ],

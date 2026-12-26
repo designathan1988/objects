@@ -3,6 +3,7 @@ from ground import LOW, flagstone, heap, low_heap, stone
 from parts import *
 from street import DIGIT, S, round_ring, wide_of, word
 
+sz = "(i % 4 < 2 ? -1 : 1)"  # front or back of a thing that stands in fours, several times over
 S.update({str(k): (0.56, lines) for k, lines in DIGIT.items()})
 S["Ó"] = (S["O"][0], [*S["O"][1], [[0.28, 1.14], [0.46, 1.3]]])
 M = "Medidas de mercado: "
@@ -386,7 +387,7 @@ incinerator_unit = recipe("incinerator_unit", "Waste incinerator", M + "forno de
 LV = {"foot": ("0", "0 - 0.01"), "out": ("bank * 1.4", "bank"), "in": ("bank * 1.4 + crest", "bank"), "bed": ("bank * 1.4 + crest + (bank + deep) * slope", "0 - deep")}
 
 
-def frustum(a, b, m, lv=ALL, lift="0", **k):
+def frustum(a, b, m, lv=MID, lift="0", **k):
     """Four slopes between two levels of the basin."""
     (ia, ya), (ib, yb_) = LV[a], LV[b]
     out_ = []
@@ -397,9 +398,17 @@ def frustum(a, b, m, lv=ALL, lift="0", **k):
 
 
 IN_ = "(bank * 1.4 + crest)"
+def slabs(a, b, m):
+    """The same four slopes from afar, each a flat slab: a sheet has one face there, and lies in its own shadow."""
+    (ia, ya), (ib, yb_) = LV[a], LV[b]
+    let = dict(ia_=ia, ib_=ib, rise_=f"{yb_} - ({ya})", run_="ib_ - ia_", up_="sqrt(rise_ * rise_ + run_ * run_)", along="i % 2 ? d / 2 : w / 2", out_="i % 2 ? w / 2 : d / 2")
+    return prism(0.02, [["ia_ - along", 0], ["along - ia_", 0], ["along - ib_", "up_"], ["ib_ - along", "up_"]], ["(out_ - ia_) * sin(90 * i)", ya, "(out_ - ia_) * cos(90 * i)"], m, FAR, let=let, count=4, turn=["0 - atan2(run_, rise_)", "90 * i", 0])
+
+
 leachate_pond = recipe("leachate_pond", "Leachate lagoon", M + "lagoa de chorume com geomembrana de PEAD de 1,5 a 2,0 mm, taludes de 1 na vertical para 1,5 a 2 na horizontal, dique com crista de 1,00 m, 50 cm de borda livre, aerador flutuante, escada de corda para quem cair", ["w", "bank + 1.15", "d"],
     [W(15, 9, 40, "Comprimento", "Length"), D(10, 8, 30, "Largura", "Width"), length("bank", "Altura do dique", "Height of the bank", 0.7, 0.3, 1.6, "y"), length("deep", "Profundidade", "Depth", 1.3, 0.6, 3.5, step=0.05), ratio("full", "Nível do chorume", "Level of the leachate", 0.7, 0.2, 1), switch("fence", "Cerca", "Fence", True), switch("aerator", "Aerador ligado", "Aerator running", True), stuff("sheet_m", "Geomembrana", "Geomembrane", "geomembrane", "membrane")],
-    [frustum("foot", "out", "grass"), frustum("out", "in", "gravel"), frustum("in", "bed", "sheet_m"), box("2 * bx_", 0.02, "2 * bz_", [0, "0 - deep - 0.02", 0], "sheet_m", ALL), box("2 * (w / 2 - lx)", 0.01, "2 * (d / 2 - lx)", [0, "yl - 0.01", 0], "leachate", ALL, joined=True),
+    [frustum("foot", "out", "grass"), frustum("out", "in", "gravel"), frustum("in", "bed", "sheet_m"),
+     *[slabs(a, b, m) for a, b, m in (("foot", "out", "grass"), ("out", "in", "gravel"), ("in", "bed", "sheet_m"))], box("2 * bx_", 0.02, "2 * bz_", [0, "0 - deep - 0.02", 0], "sheet_m", ALL), box("2 * (w / 2 - lx)", 0.01, "2 * (d / 2 - lx)", [0, "yl - 0.01", 0], "leachate", ALL, joined=True),
      # where the sheets are welded, the fold over the crest, sandbags that hold it
      *[bar(0.012, [[f"0 - (w / 2 - {IN_}) + 1.2 + (w - 2 * {IN_} - 2.4) * i / max(1, nwx - 1)", "bank + 0.014", f"{s} * (d / 2 - {IN_})"], [f"(0 - (w / 2 - {IN_}) + 1.2 + (w - 2 * {IN_} - 2.4) * i / max(1, nwx - 1)) * bx_ / (w / 2 - {IN_})", "0.012 - deep", f"{s} * bz_"]], [0, 0, 0], "sheet_m", MID, count="nwx") for s in (1, -1)], *[bar(0.012, [[f"{s} * (w / 2 - {IN_})", "bank + 0.014", f"0 - (d / 2 - {IN_}) + 1.2 + (d - 2 * {IN_} - 2.4) * i / max(1, nwz - 1)"], [f"{s} * bx_", "0.012 - deep", f"(0 - (d / 2 - {IN_}) + 1.2 + (d - 2 * {IN_} - 2.4) * i / max(1, nwz - 1)) * bz_ / (d / 2 - {IN_})"]], [0, 0, 0], "sheet_m", MID, count="nwz") for s in (1, -1)],
      ring_flat(f"w / 2 - {IN_} + 0.3", f"d / 2 - {IN_} + 0.3", 0.32, "bank + 0.012", "sheet_m"), box(0.5, 0.13, 0.28, [f"(0 - (w / 2 - {IN_})) + (w - 2 * {IN_}) * ((i % nb_) + 0.5) / nb_", "bank + 0.016", f"{out('i / nb_')} * (d / 2 - {IN_} + 0.2)"], "cloth_sand", MID, count="2 * nb_", round=0.02, turn=[0, "16 * (rand(i + 3) - 0.5)", 0]),

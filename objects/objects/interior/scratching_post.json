@@ -61,12 +61,12 @@
   {"shape": "lathe", "points": [[0.143, 0.008], [0.12, -0.07, 0, -0.012], [0, -0.115], [0, -0.121], [0.126, -0.078], [0.151, 0.008], [0.143, 0.008]], "at": ["w * 0.27", "y2_ + 0.27", 0], "material": "cloth", "levels": [0, 1], "when": "hammock && h > 1.25"},
   {"shape": "box", "size": [0.21, 0.11, 0.21], "at": ["w * 0.27", "y2_ + 0.16", 0], "material": "cloth", "levels": [2, 2], "when": "hammock && h > 1.25"},
   {"shape": "tube", "path": [["-w * 0.27 + 0.044", "y2_ + 0.27", -0.055], ["w * 0.27 - 0.13", "y2_ + 0.27", -0.05]], "at": [0, 0, 0], "radius": 0.006, "section": "square", "material": "steel_brushed", "levels": [0, 1], "when": "hammock && h > 1.25"},
-  {"shape": "tube", "path": [[0, "h - 0.18", 0], [0, "h - 0.4", 0]], "at": ["-w * 0.27 + 0.17", 0, 0.13], "radius": 0.0018, "material": "rope_sisal", "levels": [0, 0], "moves": "ball_"},
-  {"shape": "ball", "size": [0.024], "at": ["-w * 0.27 + 0.17", "h - 0.42", 0.13], "material": "pack_coral", "levels": [0, 1], "moves": "ball_"},
+  {"moves": "ball_", "shape": "tube", "path": [[0, "h - 0.18", 0], [0, "h - 0.4", 0]], "at": ["-w * 0.27 - 0.12", 0, 0.13], "radius": 0.0018, "material": "rope_sisal", "levels": [0, 0]},
+  {"moves": "ball_", "shape": "ball", "size": [0.024], "at": ["-w * 0.27 - 0.12", "h - 0.42", 0.13], "material": "pack_coral", "levels": [0, 1]},
   {"shape": "tube", "path": [[0, "h * 0.36", 0.12], [0.012, "h * 0.36 - 0.1", 0.13], [-0.008, "h * 0.36 - 0.2", 0.125]], "at": ["-w * 0.27 - 0.09", 0, 0], "radius": 0.013, "when": "h > 1.25", "bend": 0.05, "material": "rope_sisal", "levels": [0, 0]}
  ],
  "moving": [
-  {"id": "ball_", "name": {"pt": "Bolinha", "en": "Ball"}, "kind": "hinge", "axis": [0, 0, 1], "at": ["-w * 0.27 + 0.17", "h - 0.18", 0], "open": 38, "seconds": 0.7, "say": {"pt": ["Balançar", "Soltar"], "en": ["Swing", "Let go"]}}
+  {"id": "ball_", "name": {"pt": "Bolinha", "en": "Ball"}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, "h - 0.18", 0.13], "open": -38, "seconds": 0.7, "say": {"pt": ["Balançar", "Soltar"], "en": ["Swing", "Let go"]}}
  ],
  "anchors": [
   {"id": "top_", "kind": "lie", "at": ["-w * 0.27 + 0.03", "h - 0.12", 0], "face": 0}

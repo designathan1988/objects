@@ -22,7 +22,7 @@
   {"id": "hb", "is": "h - base_"},
   {"id": "wedges", "is": "2 * max(3, round(w * 3.14 / 0.4))"},
   {"id": "lid_y", "is": "h - clamp(h * 0.2, 0.06, 0.09)"},
-  {"id": "hs", "is": "lid_y - base_ - 0.002"},
+  {"id": "hs", "is": "lid_y - base_ - 0.0006"},
   {"id": "nx", "is": "max(3, round(w / 0.125))"},
   {"id": "nz", "is": "max(3, round(d / 0.125))"}
  ],

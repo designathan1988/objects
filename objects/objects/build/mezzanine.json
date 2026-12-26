@@ -21,7 +21,9 @@
   {"id": "nz", "is": "max(2, round((d - 0.12) / gap) + 1)"},
   {"id": "nj", "is": "max(2, min(40, round(w / 0.6) + 1))"},
   {"id": "na", "is": "min(110, ceil((w - 0.1) / 0.12))"},
-  {"id": "nb", "is": "min(80, ceil((d - 0.1) / 0.12))"}
+  {"id": "nb", "is": "min(80, ceil((d - 0.1) / 0.12))"},
+  {"id": "pa", "is": "ceil(w / 2)"},
+  {"id": "pb", "is": "ceil(d / 2)"}
  ],
  "parts": [
   {"shape": "box", "size": ["w", 0.035, "d"], "at": [0, "h - 0.035", 0], "round": 0.003, "joined": true, "material": "deck", "levels": [0, 2]},
@@ -29,10 +31,13 @@
   {"shape": "box", "size": ["w", 0.196, 0.008], "at": [0, "h - 0.243", "(i == 0 ? -1 : 1) * (d / 2 - 0.055)"], "count": 2, "hide": ["top", "bottom"], "material": "metal", "levels": [0, 2]},
   {"shape": "box", "size": [0.05, 0.12, "d - 0.12"], "at": ["-w / 2 + 0.03 + (w - 0.06) * i / (nj - 1)", "h - 0.157", 0], "count": "nj", "hide": ["front", "back", "top"], "material": "metal", "levels": [0, 1]},
   {"shape": "box", "size": [0.12, "h - 0.255", 0.12], "at": ["-w / 2 + 0.06 + (w - 0.12) * (i % nx) / (nx - 1)", 0, "-d / 2 + 0.06 + (d - 0.12) * floor(i / nx) / (nz - 1)"], "count": "nx * nz", "round": 0.006, "hide": ["top"], "grain": "y", "material": "metal", "levels": [0, 2]},
-  {"shape": "box", "size": [0.2, 0.014, 0.2], "at": ["-w / 2 + 0.06 + (w - 0.12) * (i % nx) / (nx - 1)", 0, "-d / 2 + 0.06 + (d - 0.12) * floor(i / nx) / (nz - 1)"], "count": "nx * nz", "round": 0.002, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.2, 0.014, 0.2], "at": ["-w / 2 + 0.06 + (w - 0.12) * (i % nx) / (nx - 1)", 0, "-d / 2 + 0.06 + (d - 0.12) * floor(i / nx) / (nz - 1)"], "count": "nx * nz", "material": "metal", "levels": [0, 1]},
   {"shape": "box", "size": ["w", 0.03, 0.045], "at": [0, "h + (i == 0 ? 1.07 : 0.09)", "d / 2 - 0.03"], "count": 2, "round": 0.003, "material": "metal", "levels": [0, 2]},
   {"shape": "box", "size": [0.045, 0.03, "d"], "at": ["(i < 2 ? 1 : -1) * (w / 2 - 0.0225)", "h + (i % 2 == 0 ? 1.07 : 0.09)", 0], "count": "open_side == 1 ? 2 : 4", "round": 0.003, "material": "metal", "levels": [0, 2]},
   {"shape": "box", "size": ["w", 0.03, 0.045], "at": [0, "h + (i == 0 ? 1.07 : 0.09)", "-d / 2 + 0.03"], "count": "open_side == 2 ? 2 : 0", "round": 0.003, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.045, 1.07, 0.045], "at": ["-w / 2 + 0.0225 + (w - 0.045) * i / pa", "h", "d / 2 - 0.03"], "count": "pa + 1", "hide": ["top", "bottom"], "grain": "y", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.045, 1.07, 0.045], "at": ["(i < pb ? 1 : -1) * (w / 2 - 0.0225)", "h", "-d / 2 + 0.0225 + (d - 0.045) * (i % pb) / pb"], "count": "open_side == 1 ? pb : 2 * pb", "hide": ["top", "bottom"], "grain": "y", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.045, 1.07, 0.045], "at": ["-w / 2 + 0.0225 + (w - 0.045) * (i + 1) / pa", "h", "-d / 2 + 0.03"], "count": "open_side == 2 ? pa - 1 : 0", "hide": ["top", "bottom"], "grain": "y", "material": "metal", "levels": [0, 1]},
   {"shape": "cyl", "size": [0.0065, 0.95, 0.0065], "at": ["-w / 2 + 0.05 + (w - 0.1) * (i + 0.5) / na", "h + 0.12", "d / 2 - 0.03"], "count": "na", "hide": ["top", "bottom"], "material": "metal", "levels": [0, 0]},
   {"shape": "cyl", "size": [0.0065, 0.95, 0.0065], "at": ["(i < nb ? 1 : -1) * (w / 2 - 0.0225)", "h + 0.12", "-d / 2 + 0.05 + (d - 0.1) * (i % nb + 0.5) / nb"], "count": "open_side == 1 ? nb : nb * 2", "hide": ["top", "bottom"], "material": "metal", "levels": [0, 0]},
   {"shape": "cyl", "size": [0.0065, 0.95, 0.0065], "at": ["-w / 2 + 0.05 + (w - 0.1) * (i + 0.5) / na", "h + 0.12", "-d / 2 + 0.03"], "count": "open_side == 2 ? na : 0", "hide": ["top", "bottom"], "material": "metal", "levels": [0, 0]}

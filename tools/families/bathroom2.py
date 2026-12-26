@@ -57,7 +57,7 @@ shower = recipe("shower", "Shower", M + "área de 80 cm a 1,20 m de lado, base d
      on("screen_", [box(0.008, "1.9 - tray", pane, ["w / 2 - 0.022", "tray + 0.004", f"-d / 2 + 0.004 + ({pane}) / 2"], "glass", ALL, round=0.001), box(0.022, "1.9 - tray", 0.022, ["w / 2 - 0.022", "tray + 0.002", "-d / 2 + 0.0115"], "metal", ALL, round=0.002), box(0.022, 0.014, f"({pane}) - 0.02", ["w / 2 - 0.022", "tray + 0.001", f"-d / 2 + 0.024 + (({pane}) - 0.02) / 2"], "metal", ALL, round=0.002),
       tube(0.008, [["w / 2 - 0.022", 1.915, f"-d / 2 + ({pane}) - 0.08"], ["-w / 2 + 0.4", 1.915, "-d / 2 + 0.001"]], [0, 0, 0], "metal", ALL), box(0.024, 0.04, 0.03, ["w / 2 - 0.022", 1.885, f"-d / 2 + ({pane}) - 0.08"], "metal", NEAR, round=0.003)])],
         box("w", "tray + 0.004", "d", [0, 0, 0], "ware", round=0.01), box("w - 0.1", 0.004, "d - 0.1", [0, "tray + 0.001", 0], "ware"), *today_head, box(0.008, "1.9 - tray", pane, ["w / 2 - 0.012", "tray", f"-d / 2 + ({pane}) / 2"], "glass", when="screen_"), box(0.02, "1.9 - tray", 0.02, ["w / 2 - 0.012", "tray", f"-d / 2 + ({pane})"], "metal", when="screen_")),
-    against="inside", clear=dict(front=0.6), today=dict(kind="shower", set=dict(w=0.9, d=0.9, h=2.1)),
+    against="inside", beside=True, clear=dict(front=0.6), today=dict(kind="shower", set=dict(w=0.9, d=0.9, h=2.1)),
     anchors=[anchor("stand", "stand", [0, "tray", 0.05], 180), anchor("tap", "hand", [0, 1.1, "-d / 2 + 0.05"], 0), anchor("water", "water", [0, 1.1, "-d / 2"], 0), anchor("power", "power", [0.13, "h - 0.06", "-d / 2"], 0, when="head == 1")])
 
 fs, W2 = "(side == 0 ? 1 : -1)", "(w - 0.05)"  # fs: the side away from the wall
@@ -86,10 +86,10 @@ shower_box = recipe("shower_box", "Glass shower enclosure", "NBR 14207 (box com 
     anchors=[anchor("stand", "stand", [0, "tray", 0], 180), anchor("in", "stand", [f"{fs} * w / 4", 0, "d / 2 + 0.4"], 180), anchor("tap", "hand", [0, 1.1, "-d / 2 + 0.05"], 0, when="head_ > 0"), anchor("water", "water", [0, 1.1, "-d / 2"], 0)], facts=[fact("door", "Vão da porta", "Door opening", f"door == 0 ? nl * (pw - 0.03) : {W2} - fixed_w - 0.012", "m")])
 
 # ------------------------------------------------------------------ cabinet and mirror
-cw, ch = "((w - 0.004) / nd)", "((h - 0.036) / (rows + 1))"  # a door's width, a shelf's height
+cw, ch = "((w - 0.004) / nd)", "(h / (rows + 1) - 0.02)"  # a door's width, the room over a shelf
 hinge_left = "(nd == 1 || {k} % 2 == 0)"
 door_x = f"-w / 2 + 0.002 + {cw} * (i + 0.5)"
-cell = lambda k: dict(c=f"{k} % nd", r=f"floor({k} / nd)", x0=f"-w / 2 + 0.002 + {cw} * c", y0=f"0.0185 + {ch} * r")  # shelf k: its left and its board
+cell = lambda k: dict(c=f"{k} % nd", r=f"floor({k} / nd)", x0=f"-w / 2 + 0.002 + {cw} * c", y0="r == 0 ? 0.0185 : h * r / (rows + 1) + 0.0165")  # shelf k: its left and its board
 stock = ["plastic_white", "plastic_green", "glass_amber", "plastic_blue", "plastic_orange", "ceramic_sand"]
 bathroom_cabinet = recipe("bathroom_cabinet", "Bathroom cabinet", M + "armário de parede de 40 cm a 1,50 m por 60 a 80 cm de altura e 12 a 18 cm de fundo, centro do espelho a 1,60 m do piso, portas de 30 a 50 cm, prateleiras a cada 18 a 25 cm", ["w", "h", "d"],
     [W(0.8, 0.35, 2), D(0.15, 0.12, 0.25), H(0.7, 0.45, 1.1), UP(1.25, 0.9, 1.6), choice("doors", "Portas", "Doors", "mirror", ("mirror", "Com espelho", "Mirror"), ("plain", "Lisas", "Plain"), ("open", "Sem portas", "None")), ratio("full", "Quanto está cheio", "How full", 0.75), switch("lamp", "Luz embutida", "Built-in light", True), CABINET("lacquer_white"), {**FRONT("oak_natural", "Portas lisas", "Plain doors"), "when": "doors == 1"}],
@@ -101,7 +101,7 @@ bathroom_cabinet = recipe("bathroom_cabinet", "Bathroom cabinet", M + "armário 
      box("0.05 + 0.02 * rand(i + 60)", f"{ch} * (0.42 + 0.25 * rand(i + 70))", 0.05, [f"x0 + {cw} - 0.075", "y0", "-0.015"], ["paper_white", "plastic_blue", "cardboard", "plastic_green"], NEAR, let=cell("i"), count="nd * (rows + 1)", when="rand(i + 90) < full && i % 3 != 1", pick="floor(rand(i + 80) * 3.99)", round=0.002),
      cyl(0.032, "d - 0.06", [f"x0 + {cw} * 0.5 + (q % 3 == 2 ? 0 : q % 3 - 0.5) * 0.066", "y0 + 0.032 + (q % 3 == 2 ? 0.056 : 0) - (d - 0.06) / 2", -0.012], ["cloth_cream", "cloth_blush", "cloth_sand"], NEAR, let=dict(q="i % 3", k="floor(i / 3)", **cell("k")), count="nd * (rows + 1) * 3", when="(q + 0.5) / 3 < full && k % 3 == 1", pick="i", turn=[90, 0, 0], round=0.008),
      on("lamp", [box("w - 0.06", 0.008, 0.02, [0, -0.009, "d / 2 - 0.05"], "lamp_strip", MID, round=0.002), box("w - 0.05", 0.004, 0.03, [0, -0.0045, "d / 2 - 0.05"], "alu_white", NEAR)])],
-    dict(nd="max(1, round(w / 0.42))", rows="max(1, round(h / 0.23) - 1)"), against="inside", mount="up", clear=dict(front=0.6), moving=[dict(id="door", name=two("Portas", "Doors"), kind="hinge", axis=[0, 1, 0], each="nd", at=[f"-w / 2 + 0.002 + {cw} * ({hinge_left.format(k='i')} ? i : i + 1)", 0, "d / 2 - 0.001"], open=f"{hinge_left.format(k='i')} ? -95 : 95", seconds=0.7, when="doors < 2")],
+    dict(nd="max(1, round(w / 0.42))", rows="max(1, round(h / 0.23) - 1)"), against="inside", mount="up", clear=dict(front=0.6), moving=[dict(id="door", name=two("Portas", "Doors"), kind="hinge", axis=[0, 1, 0], each="nd", at=[f"-w / 2 + 0.002 + {cw} * ({hinge_left.format(k='i')} ? i : i + 1)", 0, "d / 2 - 0.001"], open=f"(nd > 2 ? 84 : 95) * ({hinge_left.format(k='i')} ? -1 : 1)", seconds=0.7, when="doors < 2")],
     lights=[dict(at=[0, -0.09, "d / 2 - 0.05"], lumens=350, kelvin=5000, cone=160, when="lamp")],
     anchors=[anchor("open", "hand", [0, "h * 0.3", "d / 2"], 0), anchor("stand", "stand", [0, "0 - up", "d / 2 + 0.45"], 180), anchor("power", "power", [0, "h / 2", "-d / 2"], 0, when="lamp")], facts=[fact("doors", "Portas", "Doors", "doors == 2 ? 0 : nd"), fact("shelves", "Prateleiras", "Shelves", "rows * nd")])
 

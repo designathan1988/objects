@@ -58,7 +58,7 @@
   {"shape": "tube", "let": [{"id": "at_", "is": "a0 + 360 * i / max(1, stakes)"}], "path": [["sr * sin(at_)", -0.05, "sr * cos(at_)"], ["sr * sin(at_)", "sh_", "sr * cos(at_)"]], "at": [0, 0, 0], "radius": "0.016", "section": "square", "count": "stakes", "material": "wood", "levels": [0, 2]},
   {"shape": "tube", "let": [{"id": "at_", "is": "a0 + 360 * i / max(1, stakes)"}, {"id": "sk", "is": "sin(at_)"}, {"id": "ck", "is": "cos(at_)"}, {"id": "yk", "is": "sh_ - 0.10 - 0.42 * bo * floor(i / max(1, stakes))"}, {"id": "ox", "is": "wa * (sin(yk / ht * 200 + p1) - sin(p1))"}, {"id": "oz", "is": "wa * (sin(yk / ht * 180 + p2) - sin(p2))"}], "path": [["ox - 0.021 * ck", 0, "oz + 0.021 * sk"], ["(sr + 0.018) * sk - 0.021 * ck", 0.012, "(sr + 0.018) * ck + 0.021 * sk"], ["(sr + 0.018) * sk + 0.021 * ck", 0.0, "(sr + 0.018) * ck - 0.021 * sk"], ["ox + 0.021 * ck", 0.012, "oz - 0.021 * sk"], ["ox - 0.021 * sk", 0.006, "oz - 0.021 * ck"], ["ox - 0.021 * ck", 0, "oz + 0.021 * sk"]], "at": [0, "sh_ - 0.10 - 0.42 * bo * floor(i / stakes)", 0], "radius": 0.006, "count": "stakes * 2", "material": "tie", "levels": [0, 1]},
   {"shape": "lathe", "points": [[0.36, 0.001], [0.33, 0.035], [0.27, 0.045], [0.22, 0.018], [0.001, 0.012]], "at": [0, 0, 0], "material": "soil", "levels": [0, 1]},
-  {"shape": "cyl", "size": [0.21, 0.012, 0.21], "at": [0, 0.012, 0], "material": "mulch", "levels": [0, 1]}
+  {"shape": "cyl", "size": [0.21, 0.012, 0.21], "at": [0, 0.012, 0], "material": "mulch_bed", "levels": [0, 1]}
  ],
  "facts": [
   {"id": "trunk", "name": {"pt": "Diâmetro do tronco", "en": "Trunk diameter"}, "is": "2 * r0", "unit": "m"},

@@ -115,8 +115,6 @@ def heap(rows, N, m, lv, own=None, many="1", wob=0.1, jag="0.05", furrow="0", wh
 
 
 TIP = 0.004  # how wide the hole at a top is, against its foot: two corners in one place have no way to look
-SLUMP = ((1, -0.01), (0.93, 0.035), (0.8, 0.12), (0.62, 0.32), (0.44, 0.56), (0.27, 0.79), (0.13, 0.95), (0, 1))  # sand: 33 degrees, a foot that has run out, a blunt top
-SLUMP_FAR = ((1, -0.01), (0.78, 0.13), (0.4, 0.62), (0, 1))
 
 def low_heap(steps, N, m, lv, own=None, **k):
     """A broad, low pile whose height at the share t of the way out is LOW(t)."""
@@ -282,7 +280,6 @@ cliff_piece = recipe("cliff_piece", "Cliff", M + "penhasco de 3 a 20 m com fratu
 
 # ------------------------------------------------------------------ stepping stones
 STEP = dict(sd="50 * (i + 2)", pz="-d / 2 + d * (i + 0.5) / ns", px="bend_ * sin(360 * (i + 0.5) / ns * 0.75 + 40) + 0.05 * (rand(sd + 41) - 0.5)")
-TOPS = "0.012 + rise"
 stepping_stones = recipe("stepping_stones", "Stepping stones", M + "placas de 35 a 60 cm, 4 a 8 cm de espessura, 60 a 65 cm de centro a centro (um passo), 1 a 3 cm acima do gramado", ["w", "rise + 0.012", "d"],
     [W(0.8, 0.4, 2.4), D(3.3, 1.2, 12), length("size", "Tamanho das pedras", "Stone size", 0.48, 0.28, 0.9), length("pitch", "Passo", "Pace", 0.63, 0.45, 0.9), length("rise", "Altura acima do chão", "Height above the ground", 0.03, 0.01, 0.12, "y"), choice("form", "Tipo", "Kind", "wild", ("wild", "Pedra irregular", "Irregular stone"), ("square", "Placa serrada", "Sawn slab"), ("log", "Fatia de tronco", "Log slice")), GRASS(0.6), only("form < 2", ROCK("rock_pale")), only("form == 2", stuff("bark", "Casca", "Bark", "bark_brown", "bark")), BLADE()],
     [flagstone(11, "sz_ / 2 * 1.16", "sz_ / 2 * 0.98", "rise + 0.05", ["px", "0.012 + rise / 2 - 0.025", "pz"], "rock", MID, "form == 0 ? ns : 0", STEP, uneven=0.3, soft=0.2, tilt="2"), flagstone(7, "sz_ / 2 * 1.16", "sz_ / 2 * 0.98", "rise + 0.05", ["px", "0.012 + rise / 2 - 0.025", "pz"], "rock", FAR, "form == 0 ? ns : 0", STEP, uneven=0.3, soft=None, tilt="2"),
@@ -393,7 +390,7 @@ driftwood = recipe("driftwood", "Driftwood", M + "galho lavado pelo mar ou pelo 
     [length("l", "Comprimento", "Length", 2.3, 0.7, 6, "x"), H(0.75, 0.25, 2.4), D(1.1, 0.4, 3, "Largura", "Width"), length("thick", "Grossura na base", "Thickness at the root", 0.17, 0.06, 0.5), count("arms", "Galhos", "Branches", 5, 0, 8), switch("roots", "Raízes", "Roots", True), ratio("lift", "Ponta erguida", "Raised end", 0.3), stuff("bark", "Madeira", "Wood", "drift_grey", "bark wood")],
     [wood(*on_curve("ta"), *on_curve("tb"), RAD("ta"), RAD("tb"), "bark", MID, SEG, dict(ta=f"i / {SEG}", tb=f"(i + 1) / {SEG}"), lap=0.15),
      wood(*BP("qa"), *BP("qb"), "rb * (1.15 - pow(qa, 0.6))", "rb * (1.15 - pow(qb, 0.6))", "bark", MID, "arms * 3", {"i0": "floor(i / 3)", **BRANCH, "qa": "(i % 3) / 3", "qb": "(i % 3 + 1) / 3"}, lap=0.15),
-     wood(*BP("0.55"), "x0 + bl * 0.55 * cos(ba) + bl * 0.34 * cos(ba - side * 50)", f"{BP('0.55')[1]} + 0.10 * bl", "z0 + bl * 0.6 * sin(ba) + bl * 0.34 * sin(ba - side * 50)", "rb * 0.45", "rb * 0.10", "bark", MID, "arms", {"i0": "i", **BRANCH}, lap=0),
+     wood(*BP("0.55"), "x0 + bl * 0.55 * cos(ba) + bl * 0.34 * cos(ba - side * 50)", f"{BP('0.55')[1]} + 0.10 * bl", "z0 + bl * 0.6 * sin(ba) + bl * 0.34 * sin(ba - side * 50)", "rb * 0.34", "rb * 0.08", "bark", MID, "arms", {"i0": "i", **BRANCH}, lap=0),
      # a knuckle in every joint, so that no bend opens
      lathe(KNUCKLE(RAD("ta")), on_curve("ta"), "bark", NEAR, count=SEG - 1, let=dict(ta=f"(i + 1) / {SEG}")), lathe(KNUCKLE("rb * (1.15 - pow(qa, 0.6))"), BP("qa"), "bark", NEAR, count="arms * 2", let={"i0": "floor(i / 2)", **BRANCH, "qa": "(i % 2 + 1) / 3"}),
      # the root plate: the butt closed and rounded, roots that begin inside the trunk as thick as they need to be

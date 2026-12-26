@@ -1,0 +1,4 @@
+{
+ "roof_sawtooth": {"shot": {"azimuth": -38}},
+ "roof_glass": {"values": {"glass": "glass_smoke"}}
+}

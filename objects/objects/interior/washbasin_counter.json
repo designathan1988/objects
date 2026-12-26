@@ -6,6 +6,7 @@
  "source": "Medidas de mercado: bancada a 85 cm com 45 a 55 cm de fundo, cuba de 40 a 50 cm a cada 60 a 80 cm, espelho com base a 1,00 m; NBR 9050: lavatório acessível a 78-80 cm com vão livre de 73 cm embaixo",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.7},
+ "against": "inside",
  "over": "max(splash, 0.23) + 0.01",
  "loose": true,
  "params": [
@@ -30,8 +31,8 @@
   {"id": "cols", "is": "max(1, 2 * round((w - 0.02) / 0.9))"}
  ],
  "parts": [
-  {"shape": "box", "size": ["w", "0.03", "((d) / 2 - (0.02) - (0.32) / 2)"], "at": ["0", "h - 0.03", "((d) / 2 - ((d) / 2 - (0.02) - (0.32) / 2) / 2)"], "round": 0.002, "joined": true, "material": "top", "levels": [0, 2]},
-  {"shape": "box", "size": ["w", "0.03", "((d) / 2 + (0.02) - (0.32) / 2)"], "at": ["0", "h - 0.03", "(-(d) / 2 + ((d) / 2 + (0.02) - (0.32) / 2) / 2)"], "round": 0.002, "joined": true, "material": "top", "levels": [0, 2]},
+  {"shape": "prism", "size": ["w"], "points": [[0.18, 0], ["d / 2", 0, 0.003], ["d / 2", 0.03, 0.003], [0.18, 0.03]], "at": [0, "h - 0.03", 0], "turn": [0, -90, 0], "joined": true, "material": "top", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.03, "d / 2 - 0.14"], "at": [0, "h - 0.03", "-d / 4 - 0.07"], "joined": true, "material": "top", "levels": [0, 2]},
   {"shape": "box", "size": ["((w) - ((nb) * (sw) + ((nb) - 1) * (w / nb - sw))) / 2", "0.03", "0.32"], "at": ["((i == 0 ? -1 : 1) * ((w) + ((nb) * (sw) + ((nb) - 1) * (w / nb - sw))) / 4)", "h - 0.03", "(0.02)"], "count": 2, "hide": ["front", "back"], "joined": true, "material": "top", "levels": [0, 2]},
   {"shape": "box", "size": ["w / nb - sw", "0.03", "0.32"], "at": ["(-((nb) * (sw) + ((nb) - 1) * (w / nb - sw)) / 2 + ((sw) + (w / nb - sw)) * (i + 1) - (w / nb - sw) / 2)", "h - 0.03", "(0.02)"], "count": "(nb) - 1", "hide": ["front", "back"], "joined": true, "material": "top", "levels": [0, 2]},
   {"shape": "box", "let": [{"id": "k", "is": "floor(i / 4)"}, {"id": "q", "is": "i % 4"}], "size": ["q < 2 ? (sw) + 0.006 : 0.004", "0.14", "q < 2 ? 0.004 : (0.32)"], "at": ["((-((nb) * (sw) + ((nb) - 1) * (w / nb - sw)) / 2 + ((sw) + (w / nb - sw)) * k + (sw) / 2)) + (q < 2 ? 0 : (q == 2 ? -1 : 1) * ((sw) / 2 + 0.001))", "(h - 0.03) + (0.03) + (-(0.14) + 0.001)", "((0.02)) + (q < 2 ? (q == 0 ? -1 : 1) * ((0.32) / 2 + 0.001) : 0)"], "count": "(nb) * 4", "material": "sink", "levels": [0, 1]},
@@ -55,7 +56,7 @@
   {"shape": "box", "size": ["w - 0.08", 0.04, 0.02], "at": [0, "h - 0.075", "d / 2 - 0.09"], "when": "under == 1", "round": 0.002, "material": "metal", "levels": [0, 1]}
  ],
  "moving": [
-  {"id": "door", "name": {"pt": "Portas", "en": "Doors"}, "kind": "hinge", "axis": [0, 1, 0], "each": "cols", "at": ["(-(w - 0.004) / 2 + ((w - 0.004) / (cols)) * (((cols) == 1 || i % 2 == 0) ? i : i + 1))", 0, "(d / 2 - 0.022) + (0.018)"], "open": "((cols) == 1 || i % 2 == 0) ? -95 : 95", "seconds": 0.7}
+  {"id": "door", "name": {"pt": "Portas", "en": "Doors"}, "kind": "hinge", "axis": [0, 1, 0], "each": "cols", "at": ["(-(w - 0.004) / 2 + ((w - 0.004) / (cols)) * (((cols) == 1 || i % 2 == 0) ? i : i + 1))", 0, "(d / 2 - 0.022) + (0.018)"], "open": "((cols) == 1 || i % 2 == 0) ? -(cols > 2 ? 84 : 95) : (cols > 2 ? 84 : 95)", "seconds": 0.7}
  ],
  "anchors": [
   {"id": "water", "kind": "water", "at": ["-w / 2 + w / nb * (i + 0.5)", "h - 0.02", 0], "face": 0, "count": "nb"},

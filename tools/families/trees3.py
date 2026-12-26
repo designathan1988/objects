@@ -45,7 +45,7 @@ cypress = recipe("tree_cypress", "Cypress", "Medidas usuais: cipreste-italiano c
                  [H(8, 1.2, 20), W(1.5, 0.4, 3.5), BOLE(0.3, 0.05, 1.5), AGE(0.4), DENSE(0.9), LEAN(0, 6), LEAF("crown_deep"), BARK("bark_brown")],
                  [wood("0", "-0.05", "0", "0.1 * off", "0.12 * h", "0", "r0 * 1.2", "r0 * 0.9", "bark", ALL),
                   lathe([[0.001, "bo"]] + [[f"0.70 * ({flame(t)})", f"bo + tall * {t}"] for t in STEPS] + [[0.001, "bo + tall * 0.99"]], [0, 0, 0], "leaf", ALL, turn=[0, 0, "0 - lean"]),
-                  *[leaves("plume", "leaf", "s", f"s * {wide}", count, dict(t=f"pow((i + 0.5) / ({count}), 0.92) * 0.97", q=f"rand(i * 5 + {salt})", s=f"cs * {big} * (0.75 + 0.5 * rand(i * 5 + {salt + 1})) * (1 - 0.45 * t)", aa="a0 + i * 137.508", rr=f"({flame('t')}) * (0.72 + 0.20 * q)"),
+                  *[leaves("plume", "leaf", "s", f"s * {wide}", count, dict(t=f"pow((i + 0.5) / ({count}), 0.92) * 0.97", q=f"rand(i * 5 + {salt})", s=f"cs * {big} * (0.75 + 0.5 * rand(i * 5 + {salt + 1})) * (1 - 0.45 * t - 0.35 * pow(t, 8))", aa="a0 + i * 137.508", rr=f"({flame('t')}) * (0.72 + 0.20 * q)"),
                            ["rr * sin(aa) + off * t", "min(bo + tall * t - 0.3 * s, h - 0.95 * s)", "rr * cos(aa)"], f"aa + 50 * (rand(i * 5 + {salt + 2}) - 0.5)", f"86 + 26 * (rand(i * 5 + {salt + 3}) - 0.5)", f"40 * (rand(i * 5 + {salt + 4}) - 0.5)", levels)
                     for count, big, wide, levels, salt in (("round(dense * 330)", 1, 0.95, MID, 100), ("round(dense * 110)", 0.7, 0.9, NEAR, 900), ("round(dense * 110)", 1.6, 1.0, FAR, 1500))]],
                  dict(bo="min(bole, 0.3 * h)", cr="w / 2", tall="h - bo", r0="0.05 * w + 0.004 * h", off="tan(lean) * h", a0="360 * rand(3)", cs="min(0.32 * tall, 0.10 + 0.42 * cr + 0.022 * tall)"), over="0.15 + 0.55 * cs", loose=True, below=0.06, facts=[TRUNK, SHADE])
@@ -107,7 +107,7 @@ young = tree("tree_young", "Young tree", "Medidas usuais de arborização de cal
              parts=[bar("0.016", [["sr * sin(at_)", -0.05, "sr * cos(at_)"], ["sr * sin(at_)", "sh_", "sr * cos(at_)"]], [0, 0, 0], "wood", ALL, let=dict(at_="a0 + 360 * i / max(1, stakes)"), count="stakes"),
                     tube(0.006, [["ox - 0.021 * ck", 0, "oz + 0.021 * sk"], ["(sr + 0.018) * sk - 0.021 * ck", 0.012, "(sr + 0.018) * ck + 0.021 * sk"], ["(sr + 0.018) * sk + 0.021 * ck", 0.0, "(sr + 0.018) * ck - 0.021 * sk"], ["ox + 0.021 * ck", 0.012, "oz - 0.021 * sk"], ["ox - 0.021 * sk", 0.006, "oz - 0.021 * ck"], ["ox - 0.021 * ck", 0, "oz + 0.021 * sk"]], [0, "sh_ - 0.10 - 0.42 * bo * floor(i / stakes)", 0], "tie", MID,
                          let=dict(at_="a0 + 360 * i / max(1, stakes)", sk="sin(at_)", ck="cos(at_)", yk="sh_ - 0.10 - 0.42 * bo * floor(i / max(1, stakes))", ox="wa * (sin(yk / ht * 200 + p1) - sin(p1))", oz="wa * (sin(yk / ht * 180 + p2) - sin(p2))"), count="stakes * 2"),
-                    lathe([[0.36, 0.001], [0.33, 0.035], [0.27, 0.045], [0.22, 0.018], [0.001, 0.012]], [0, 0, 0], "soil", MID), cyl(0.21, 0.012, [0, 0.012, 0], "mulch", MID)])
+                    lathe([[0.36, 0.001], [0.33, 0.035], [0.27, 0.045], [0.22, 0.018], [0.001, 0.012]], [0, 0, 0], "soil", MID), cyl(0.21, 0.012, [0, 0.012, 0], "mulch_bed", MID)])
 
 if __name__ == "__main__":
     save(pine, araucaria, cypress, topiary, bonsai, young)

@@ -22,7 +22,7 @@
  "parts": [
   {"shape": "box", "size": ["w", "h", "bt"], "at": [0, 0, "-d / 2 + bt / 2"], "round": 0.003, "grain": "y", "material": "wood", "levels": [0, 2]},
   {"shape": "prism", "size": ["w"], "points": [["-d / 2 + bt", "h - bt"], ["d / 2", "h - bt", "tip == 1 ? bt * 0.7 : 0"], ["d / 2", "h"], ["-d / 2 + bt", "h"]], "at": [0, 0, 0], "turn": [0, -90, 0], "grain": "z", "material": "wood", "levels": [0, 2]},
-  {"shape": "prism", "size": ["w * 0.8"], "points": [["-d / 2 + bt * 0.9", "h * 0.1", 0, "form == 1 ? min(d, h) * 0.1 : 0"], ["d / 2 - bt * 0.6", "h - bt * 0.99"], ["d / 2 - bt * 2", "h - bt * 0.99", 0, "form == 1 ? -min(d, h) * 0.1 : 0"], ["-d / 2 + bt * 0.9", "h * 0.1 + bt * 1.3"]], "at": [0, 0, 0], "turn": [0, -90, 0], "when": "form < 2", "grain": "z", "material": "wood", "levels": [0, 2]},
+  {"shape": "prism", "size": ["w * 0.8"], "points": [["-d / 2 + bt * 0.9", "h * 0.1", 0, "form == 1 ? min(d, h) * 0.1 : 0"], ["d / 2 - bt * 0.6", "h - bt * 0.99"], ["d / 2 - bt * 2", "h - bt * 0.99", 0, "form == 1 ? -min(d, h) * 0.1 : 0"], ["-d / 2 + bt * 0.9", "h * 0.1 + bt * 1.3"]], "at": [0, 0, 0], "turn": [0, -90, 0], "when": "form < 2", "grain": "y", "material": "wood", "levels": [0, 2]},
   {"shape": "tube", "path": [[0, "h * 0.12", "-d / 2 + bt"], [0, "h - bt * 0.6", "d / 2 - bt * 1.5"]], "at": [0, 0, 0], "radius": "bt * 0.35", "section": "square", "when": "form == 2", "material": "wood", "levels": [0, 2]},
   {"shape": "cyl", "size": ["min(0.012, w * 0.2)", 0.01, "min(0.012, w * 0.2)"], "at": [0, "h * (i == 0 ? 0.06 : 0.6)", "-d / 2 + bt + 0.003"], "count": 2, "turn": [90, 0, 0], "material": "iron_black", "levels": [0, 0]}
  ],

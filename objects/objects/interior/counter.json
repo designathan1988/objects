@@ -59,6 +59,7 @@
   {"shape": "cyl", "size": [0.023, 0.03, 0.023], "at": ["(pass_ / 2) + (i - (posts - 1) / 2) * (bw - 0.3) / (posts - 1)", 0.185, "d / 2 - 0.03"], "count": "posts", "turn": [0, 0, 90], "material": "metal", "levels": [0, 0], "when": "rail", "today": "skip"},
   {"shape": "box", "size": ["bw - 0.12", 0.01, 0.02], "at": ["(pass_ / 2)", "h - 0.0552", "(d / 2 - 0.12) + 0.045"], "when": "lit", "material": "lamp_strip", "levels": [0, 1]},
   {"shape": "box", "size": [0.045, "h - 0.046", "d - 0.24"], "at": ["-w / 2 + 0.0235", 0, 0], "round": 0.002, "grain": "y", "material": "front", "levels": [0, 2], "when": "open_"},
+  {"shape": "box", "size": [0.1, 0.01, "d - 0.2"], "at": ["-w / 2 + 0.05", 0.0005, 0], "round": 0.002, "material": "metal", "levels": [0, 0], "when": "open_", "today": "skip"},
   {"shape": "box", "size": ["pass_ - 0.003", 0.045, "d"], "at": ["-w / 2 + (pass_ - 0.003) / 2", "h - 0.045", 0], "round": 0.004, "grain": "x", "moves": "flap", "material": "top", "levels": [0, 2], "when": "open_"},
   {"shape": "box", "size": ["pass_ - 0.058", "h - 0.21", 0.03], "at": ["-w / 2 + 0.049 + (pass_ - 0.058) / 2", 0.13, "(d / 2 - 0.12) - 0.02"], "round": 0.002, "grain": "y", "moves": "gate", "material": "front", "levels": [0, 2], "when": "open_"},
   {"shape": "cyl", "size": [0.012, 0.02, 0.012], "at": ["-w / 2 + 0.1", "h - 0.21", "(d / 2 - 0.12) + 0.005"], "turn": [90, 0, 0], "round": 0.003, "moves": "gate", "material": "metal", "levels": [0, 0], "when": "open_", "today": "skip"},

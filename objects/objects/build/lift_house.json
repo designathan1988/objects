@@ -55,7 +55,7 @@
   {"shape": "cyl", "size": [0.012, 0.12, 0.012], "at": ["dx - dw / 2 + 0.002", "0.3 + 0.75 * i", "dw_ / 2 - 0.006"], "count": 3, "material": "steel", "levels": [0, 0]},
   {"shape": "box", "size": [0.26, 0.26, 0.004], "at": ["dx", 1.42, "dw_ / 2 - 0.01"], "moves": "door", "material": "safety_yellow", "levels": [0, 1]},
   {"shape": "prism", "size": [0.003], "points": [[0.02, 0.11], [-0.05, -0.01], [-0.002, -0.01], [-0.02, -0.11], [0.05, 0.02], [0.004, 0.02]], "at": ["dx", 1.55, "dw_ / 2 - 0.006"], "moves": "door", "material": "shadow_gap", "levels": [0, 0]},
-  {"shape": "box", "size": ["dw + 0.3", 0.09, 0.4], "at": ["dx", 0, "dw_ / 2 + 0.2"], "round": 0.008, "material": "stone", "levels": [0, 1]},
+  {"shape": "box", "size": ["dw + 0.3", 0.024, 0.4], "at": ["dx", 0, "dw_ / 2 + 0.2"], "round": 0.006, "material": "stone", "levels": [0, 1]},
   {"shape": "box", "size": [0.24, 0.1, 0.1], "at": ["dx", 2.24, "dw_ / 2 + 0.05"], "round": 0.012, "material": "metal", "levels": [0, 1]},
   {"shape": "box", "size": [0.2, 0.012, 0.075], "at": ["dx", 2.232, "dw_ / 2 + 0.052"], "when": "lit", "material": "lamp_strip", "levels": [0, 1]},
   {"shape": "box", "size": [0.2, 0.012, 0.075], "at": ["dx", 2.232, "dw_ / 2 + 0.052"], "when": "!lit", "material": "glass_frosted", "levels": [0, 1]},

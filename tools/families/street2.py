@@ -20,8 +20,8 @@ def cutout(P, u, r, points, m, lift, yaw="0", lv=MID, **k):
     return prism(0.001, points, P(u, r, lift), m, lv, turn=None if str(yaw) == "0" else [0, yaw, 0], **k)
 
 
-def strokes(lines, half):
-    """The outlines of strokes `half` wide on each side, mitred at their corners and cut in pieces of three legs, so that no outline crosses itself."""
+def strokes(lines, half, legs_=3):
+    """The outlines of strokes `half` wide on each side, mitred at their corners and cut in pieces of a few legs, so that no outline crosses itself."""
     out = []
     for line in lines:
         ring = math.dist(line[0], line[-1]) < 0.01
@@ -31,13 +31,18 @@ def strokes(lines, half):
         side = [((a[1] - b[1]) / math.dist(a, b), (b[0] - a[0]) / math.dist(a, b)) for a, b in legs]
         for i in range(n + 1 if ring else n):
             a, b = (side[(i - 1) % n], side[i % n]) if ring else (side[max(i - 1, 0)], side[min(i, n - 2)])
-            far = half / max(0.45, (1 + a[0] * b[0] + a[1] * b[1]) / 2)
-            x, y, dx, dy = *pts[i % n], (a[0] + b[0]) / 2 * far, (a[1] + b[1]) / 2 * far
-            edge.append(((x - dx, y - dy), (x + dx, y + dy)))
-        for i in range(0, len(edge) - 1, 3):
-            some = edge[i:i + 4]
+            (x, y), both = pts[i % n], math.hypot(a[0] + b[0], a[1] + b[1])
+            inner, outer = 2 * half / both, min(2 * half / both, 1.7 * half)  # a sharp corner is cut short outside, so that it grows no spike
+            right, left = (outer, inner) if a[0] * b[1] > a[1] * b[0] else (inner, outer)
+            u, v_ = (a[0] + b[0]) / both, (a[1] + b[1]) / both
+            edge.append(((x - u * right, y - v_ * right), (x + u * left, y + v_ * left)))
+        for i in range(0, len(edge) - 1, legs_):
+            some = edge[i:i + legs_ + 1]
             out.append([q for q, _ in some] + [q for _, q in some[::-1]])
     return out
+
+
+whole_ = lambda c: 2 if c == "4" else 4 if c in "BDOPRÔÓ0689" else 12  # how many legs of a letter one outline may hold without touching itself
 
 
 def printed(text, cap, at, m, half=0.085, lv=MID, **k):
@@ -45,8 +50,17 @@ def printed(text, cap, at, m, half=0.085, lv=MID, **k):
     shape_of = lambda c: (0.56, DIGIT[int(c)]) if c.isdigit() else S[c]
     x, out = -sum(shape_of(c)[0] + 0.3 for c in text) / 2 + 0.15, []
     for c in text:
-        out += [prism(0.001, [[f"({cap}) * {x + a:.4f}", f"({cap}) * {b:.4f}"] for a, b in q], at, m, lv, **k) for q in strokes(shape_of(c)[1], half)]
+        out += [prism(0.001, [[f"({cap}) * {x + a:.4f}", f"({cap}) * {b:.4f}"] for a, b in q], at, m, lv, **k) for q in strokes(shape_of(c)[1], half, whole_(c))]
         x += shape_of(c)[0] + 0.3
+    return out
+
+
+def word(text, cap, at, m, r="0.055", when=None, lv=MID, **k):
+    """`facade.word` with its sharp corners cut short, so that no A, M or N grows a spike: raised letters, centred on `at`."""
+    x, out = -wide_of(text) / 2, []
+    for c in text:
+        out += [prism(f"({cap}) * {2 * float(r)}", [[f"({cap}) * {x + a:.4f}", f"({cap}) * {b:.4f}"] for a, b in q], list(at), m, lv, when=when, **k) for q in strokes(S[c][1], float(r), whole_(c))]
+        x += S[c][0] + 0.3
     return out
 
 
@@ -205,7 +219,7 @@ newsstand = recipe("newsstand", "Newsstand", NBR + "medidas de mercado: banca de
      # on the counter: piles of newspapers with their headline, boxes of sweets
      box(0.29, "0.03 + 0.09 * rand(i * 3)", 0.36, ["-w / 2 + 0.04 + bw * (floor(i / 2) + 0.28 + 0.36 * (i % 2))", 0.9405, "d / 2 - 0.27"], "paper_white", MID, count="nb * 2", turn=[0, "rand(i * 3 + 1) * 8 - 4", 0]), box("i % 2 == 0 ? 0.22 : 0.12", 0.001, "i % 2 == 0 ? 0.035 : 0.12", ["-w / 2 + 0.04 + bw * (floor(q / 2) + 0.28 + 0.36 * (q % 2)) - (i % 2) * 0.05", "0.9412 + 0.03 + 0.09 * rand(q * 3)", "d / 2 - 0.27 + (i % 2 == 0 ? -0.12 : -0.01)"], ["lacquer_black", "print_sky"], NEAR, let=dict(q="floor(i / 2)"), count="nb * 4", pick="i % 2", hide="bottom left right front back"), boxes_on("nb * 3", 0, 0.9405, "d / 2 - 0.45", "w - 0.3", 0.09, 0.11, ["print_coral", "print_sun", "print_sky", "print_leaf"]),
      box("w * 0.6", 0.025, 0.08, [0, "hr - 0.026", 0.1], "lamp_cool", MID, when="lit", round=0.004)],
-    dict(hr="h - 0.34", nb="max(2, round((w - 0.08) / 1.1))", bw="(w - 0.08) / nb", nv="max(2, round((w - 1.3) / 0.4))", nc="floor((w - 0.24) / 0.235)", nd="floor((d - 0.3) / 0.235)", nk="max(1, floor((w - 1.16) / 0.23))", large="w * 35 + d * 25 > 250"),
+    dict(hr="h - 0.34", nb="max(2, round((w - 0.08) / 1.1))", bw="(w - 0.08) / nb", nv="max(2, round((w - 1.3) / 0.4))", nc="floor((w - 0.24) / 0.245)", nd="floor((d - 0.3) / 0.245)", nk="max(1, floor((w - 1.16) / 0.23))", large="w * 35 + d * 25 > 250"),
     clear=dict(front=1.2, back=0.8), over=0.03, moving=[dict(id="flap", name=two("Toldos de chapa", "Steel awnings"), kind="hinge", axis=[1, 0, 0], each="nb", at=[0, "hr - 0.035", "d / 2 - 0.01"], open=-82, seconds=1.4), dict(id="door", name=two("Porta", "Door"), kind="hinge", axis=[0, 1, 0], each=1, at=["w / 2 - 0.135", 0, "-d / 2"], open=-100, seconds=0.9)],
     lights=[dict(at=["w * (i - 0.5) * 0.5", "hr - 0.1", 0.1], lumens=1600, kelvin=4000, count="lit ? 2 : 0")], anchors=[anchor("seller", "stand", [0, 0.1, "d / 2 - 0.85"], 0), anchor("buy", "stand", [bay_x, 0, "d / 2 + 0.5"], 180, count="nb"), anchor("counter", "surface", [0, 0.94, "d / 2 - 0.27"])], facts=[fact("covers", "Revistas à vista", "Magazines on show", "2 * nc + 6 * nd + nk * 4")])
 

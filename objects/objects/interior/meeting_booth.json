@@ -35,7 +35,7 @@
   {"shape": "box", "size": ["w - 0.05", 0.05, "d - 0.05"], "at": [0, 0, 0], "material": "plastic_black", "levels": [0, 2]},
   {"shape": "box", "size": ["w - 2 * tw", 0.012, "d - 0.1"], "at": [0, 0.05, 0], "hide": ["bottom", "left", "right"], "material": "carpet_graphite", "levels": [0, 1]},
   {"shape": "box", "size": ["tw - 0.012", "h - 0.05", "d"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - (tw - 0.012) / 2)", 0.05, 0], "count": 2, "round": 0.01, "grain": "y", "material": "body", "levels": [0, 2]},
-  {"shape": "box", "size": ["0.012", "h - 0.16", "d - 0.1"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - tw + 0.006)", 0.062, 0], "count": 2, "hide": ["top", "bottom"], "material": "lining", "levels": [0, 1]},
+  {"shape": "box", "size": ["0.012", "h - 0.16", "d - 0.024"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - tw + 0.006)", 0.062, 0], "count": 2, "hide": ["top", "bottom"], "material": "lining", "levels": [0, 1]},
   {"shape": "box", "size": ["w - 2 * tw + 0.02", 0.1, "d"], "at": [0, "h - 0.1", 0], "round": 0.004, "grain": "x", "material": "body", "levels": [0, 2]},
   {"shape": "box", "size": ["iw - 0.001", 0.014, "d - 0.1"], "at": [0, "h - 0.114", 0], "hide": ["top", "left", "right"], "material": "lining", "levels": [0, 1]},
   {"shape": "box", "size": ["iw", "h - 0.15", 0.05], "at": [0, 0.05, "-d / 2 + 0.03"], "hide": ["left", "right", "top"], "material": "body", "levels": [0, 2], "when": "rear == 1"},

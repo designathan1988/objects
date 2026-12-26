@@ -51,7 +51,7 @@
   {"shape": "box", "size": ["lw * 0.7", 0.16, 0.003], "at": ["i == 0 ? xg0 + 0.03 + lw / 2 : xg0 + gw - 0.03 - lw / 2", "h * 0.36", "zf + 0.0208"], "count": "nleaf", "moves": "gate", "material": "safety_yellow", "levels": [0, 1], "when": "gate > 0"},
   {"shape": "box", "size": [0.2, 0.05, 0.03], "at": ["xg0 + lw - 0.12", 1.1, "zf + 0.034"], "round": 0.004, "moves": "gate", "when": "(nleaf == 1) && (gate > 0)", "material": "steel_brushed", "levels": [0, 1]},
   {"shape": "cyl", "size": [0.014, 0.12, 0.014], "at": ["xg0 + (i % 2 ? gw - 0.062 : 0.062)", "floor(i / 2) ? h - 0.4 : 0.3", "zf - 0.03"], "count": "2 * nleaf", "material": "steel_brushed", "levels": [0, 0], "when": "gate > 0"},
-  {"shape": "box", "size": ["gw", 0.1, 0.06], "at": ["xg0 + gw / 2", "h + 0.1", "zf - 0.055"], "when": "(gate == 1) && (gate > 0)", "round": 0.003, "material": "graphite", "levels": [0, 2]},
+  {"shape": "box", "size": ["gw - 0.1", 0.09, 0.06], "at": ["xg0 + gw / 2", "h + 0.02", "zf - 0.055"], "when": "(gate == 1) && (gate > 0)", "round": 0.003, "material": "graphite", "levels": [0, 2]},
   {"shape": "box", "size": ["pb - gw - 0.06", "h - 0.06", 0.014], "at": ["xg0 + (gw + pb + 0.06) / 2", 0.06, "zf - 0.007"], "round": 0.0015, "grain": "y", "material": "body", "levels": [0, 2], "when": "gate == 1 && pb - gw > 0.1"},
   {"shape": "box", "size": ["pb - gw - 0.06", 0.2, 0.003], "at": ["xg0 + (gw + pb + 0.06) / 2", "h * 0.72", "zf + 0.0016"], "hide": ["back"], "material": "band", "levels": [0, 2], "when": "gate == 1 && pb - gw > 0.1"},
   {"shape": "box", "size": ["pb - gw - 0.06", 0.03, 0.14], "at": ["xg0 + (gw + pb + 0.06) / 2", "h - 0.01", "zf - 0.05"], "round": 0.003, "material": "body", "levels": [0, 2], "when": "gate == 1 && pb - gw > 0.1"},

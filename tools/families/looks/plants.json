@@ -1,4 +1,5 @@
 {
+ "clover": {"shot": {"raise": 26, "zoom": 1.5}},
  "tree_fern": {"shot": {"raise": 10}},
  "bamboo": {"shot": {"raise": 8}},
  "tall_grass": {"shot": {"raise": 12}},

@@ -7,6 +7,7 @@
  "box": ["w", "h", "deep"],
  "clear": {"front": 0.9},
  "against": "inside",
+ "mount": 0,
  "fixed": "z",
  "over": "kind == 1 ? 0.08 : 0.05",
  "loose": true,
@@ -24,7 +25,7 @@
   {"id": "zb", "is": "kind == 1 ? 0 : -deep / 2 + 0.0105"},
   {"id": "zf", "is": "zb + 0.0065"},
   {"id": "tray", "is": "min(w - 0.1, 1.2)"},
-  {"id": "yt", "is": "yb - 0.0045"}
+  {"id": "yt", "is": "yb - (kind == 1 ? 0.05 : 0.0045)"}
  ],
  "parts": [
   {"shape": "box", "size": ["w - 0.03", "bh - 0.03", 0.012], "at": [0, "yb + 0.015", "zb"], "hide": ["left", "right", "top", "bottom"], "material": "signal_white", "levels": [0, 2], "moves": "flip"},
@@ -170,6 +171,7 @@
   {"shape": "box", "size": [0.036, "h - 0.12", 0.03], "at": ["(i == 0 ? -1 : 1) * (w / 2 + 0.026)", 0.1, 0], "count": 2, "round": 0.003, "grain": "y", "material": "metal", "levels": [0, 2], "when": "kind == 1"},
   {"shape": "box", "size": [0.036, 0.03, "deep - 0.06"], "at": ["(i == 0 ? -1 : 1) * (w / 2 + 0.026)", 0.07, 0], "count": 2, "round": 0.004, "material": "metal", "levels": [0, 2], "when": "kind == 1"},
   {"shape": "box", "size": ["w + 0.016", 0.03, 0.03], "at": [0, 0.2, 0], "hide": ["left", "right"], "material": "metal", "levels": [0, 1], "when": "kind == 1"},
+  {"shape": "box", "size": ["w + 0.016", 0.014, 0.026], "at": [0, "yt - 0.0143", 0.013], "hide": ["left", "right"], "material": "metal", "levels": [0, 1], "when": "kind == 1"},
   {"shape": "cyl", "size": [0.02, 0.022, 0.02], "at": ["(i == 0 ? -1 : 1) * (w / 2 + 0.004)", "yb + bh / 2 - 0.011", 0], "count": 2, "turn": [0, 0, 90], "material": "plastic_black", "levels": [0, 0], "when": "kind == 1", "today": "skip"},
   {"shape": "cyl", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": ["0.03", 0.016, "0.03"], "at": ["(((k % 2 == 0 ? -1 : 1) * (w / 2 + 0.026))) + ((i % 2 == 0 ? -1 : 1) * 0.013)", "((0.03) - 0.008)", "((k < 2 ? 1 : -1) * (deep / 2 - 0.055))"], "count": "(4) * 2", "turn": [0, 0, 90], "round": 0.003, "material": "plastic_black", "levels": [0, 0], "when": "kind == 1", "today": "skip"},
   {"shape": "cyl", "let": [{"id": "k", "is": "i"}], "size": [0.008, "0.03", 0.008], "at": ["((k % 2 == 0 ? -1 : 1) * (w / 2 + 0.026))", "((0.03) * 1.6)", "((k < 2 ? 1 : -1) * (deep / 2 - 0.055))"], "count": 4, "material": "steel", "levels": [0, 0], "when": "kind == 1", "today": "skip"},

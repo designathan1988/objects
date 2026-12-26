@@ -116,8 +116,8 @@
   {"shape": "cyl", "size": [0.013, 0.07, 0.013], "at": ["(x0 + pw * 0.5 - 0.08)", "(h) + (0.045)", "(zs0 + cd - 0.24) + (-0.072)"], "turn": [0, 0, 90], "material": "plastic_grey", "levels": [0, 0], "when": "glassware"}
  ],
  "moving": [
-  {"id": "door", "name": {"pt": "Portas", "en": "Doors"}, "kind": "hinge", "axis": [0, 1, 0], "each": "cabs * 2", "at": ["x0 + pw * (2 * floor(floor(i / 2) / sides_n) + 0.5) + (i % 2 == 0 ? -1 : 1) * pw / 2", 0, "zs0 + (floor(i / 2) % sides_n == 0 ? 1 : -1) * (cd + 0.019)"], "open": "(floor(i / 2) % sides_n == 0 ? 1 : -1) * (i % 2 == 0 ? -95 : 95)", "seconds": 0.6},
-  {"id": "sink_door", "name": {"pt": "Portas da pia", "en": "Sink doors"}, "kind": "hinge", "axis": [0, 1, 0], "each": "ns * 2", "at": ["((floor(i / 2) == 0 ? 1 : -1) * (w - sw) / 2) + (i % 2 == 0 ? -1 : 1) * (sw / 2 - 0.004)", 0, "d / 2 - 0.041"], "open": "i % 2 == 0 ? -95 : 95", "seconds": 0.6}
+  {"id": "door", "name": {"pt": "Portas", "en": "Doors"}, "kind": "hinge", "axis": [0, 1, 0], "each": "cabs * 2", "at": ["x0 + pw * (2 * floor(floor(i / 2) / sides_n) + 0.5) + (i % 2 == 0 ? -1 : 1) * pw / 2", 0, "zs0 + (floor(i / 2) % sides_n == 0 ? 1 : -1) * (cd + 0.019)"], "open": "(floor(i / 2) % sides_n == 0 ? 1 : -1) * (i % 2 == 0 ? -84 : 84)", "seconds": 0.6},
+  {"id": "sink_door", "name": {"pt": "Portas da pia", "en": "Sink doors"}, "kind": "hinge", "axis": [0, 1, 0], "each": "ns * 2", "at": ["((floor(i / 2) == 0 ? 1 : -1) * (w - sw) / 2) + (i % 2 == 0 ? -1 : 1) * (sw / 2 - 0.004)", 0, "d / 2 - 0.041"], "open": "i % 2 == 0 ? -84 : 84", "seconds": 0.6}
  ],
  "anchors": [
   {"id": "stool", "kind": "sit", "at": ["(x0 + pw * (2 * floor(i / sides_n) + 1.5))", 0.635, "zs0 + (i % sides_n == 0 ? 1 : -1) * (cd - 0.05)"], "face": "(i % sides_n == 0 ? 1 : -1) == 1 ? 180 : 0", "count": "stools ? opens : 0"},

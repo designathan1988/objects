@@ -118,7 +118,8 @@
   {"shape": "tube", "path": [["(w / 2 + 0.12) * sin(-24)", 0.5, "(w / 2 + 0.12) * cos(-24)"], ["(w / 2 + 0.12) * sin(-24)", "ht - 0.2", "(w / 2 + 0.12) * cos(-24)"]], "at": [0, 0, 0], "radius": 0.06, "material": "safety_red", "levels": [0, 1]},
   {"shape": "cyl", "size": [0.14, 0.5, 0.14], "at": ["(w / 2 + 0.12) * sin(-24)", "ht - 0.35", "(w / 2 + 0.12) * cos(-24)"], "round": 0.03, "material": "safety_red", "levels": [0, 1]},
   {"shape": "box", "size": [0.75, 0.75, 0.012], "at": ["(w / 2 + 0.03) * sin(0)", 2.4, "w / 2 + 0.03"], "turn": [0, 0, 45], "material": "safety_red", "levels": [0, 1]},
-  {"shape": "box", "size": [0.62, 0.62, 0.012], "at": [0, 2.465, "w / 2 + 0.036"], "turn": [0, 0, 45], "material": "sign_white", "levels": [0, 1]}
+  {"shape": "box", "size": [0.62, 0.62, 0.012], "at": [0, 2.465, "w / 2 + 0.036"], "turn": [0, 0, 45], "material": "sign_white", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.008], "points": [[-0.051, -0.145], [0.06, -0.145], [0.145, -0.068], [0.153, 0.034], [0.102, 0.128], [0.076, 0.051], [0.051, 0.17], [-0.017, 0.289], [-0.009, 0.17], [-0.076, 0.076], [-0.093, 0.128], [-0.145, 0.025], [-0.136, -0.076]], "at": [0, 2.72, "w / 2 + 0.045"], "material": "sign_black", "levels": [0, 0]}
  ],
  "moving": [
   {"id": "wheel0", "name": {"pt": "Válvula 1", "en": "Valve 1"}, "kind": "hinge", "axis": [0, 1, 0], "each": 1, "at": ["w * -0.13", 0, "w / 2 + mar * 0.45"], "open": 1080, "seconds": 4, "say": {"pt": ["Fechar", "Abrir"], "en": ["Close", "Open"]}},

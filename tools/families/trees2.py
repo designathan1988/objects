@@ -30,6 +30,7 @@ def palm(*, stems="1", trunk, foot=1.35, belly=0, pieces=10, rings=0.16, relief=
     feather = f"!({fan})" if fan else None
     for side, levels in ((1, ALL), (-1, MID)):
         parts += [leaves(f"frond_{'abc'[n]}", "leaf", "lk / 3 * 1.03", "lk * 0.27", "stems_ * nf", index, at(n), "ak", f"e{n}", f"{side * 21} + 14 * (rand(k * 5 + 65) - 0.5)", levels, feather) for n in range(3)]
+    parts.append({**leaves("clump", "leaf", "lk * 0.40", "lk * 0.22", "stems_ * nf <= 40 ? stems_ * nf : 0", index, at(2), "ak", "e2 - 2", "14 * (rand(k * 5 + 65) - 0.5)", MID, feather), "picture": "plume"})  # it carries the leaf on to a point; a clump of many stems does without
     parts.append(tube("0.0055 * lf", [at(0), at(1), at(2)], [0, 0, 0], "leaf", NEAR, let=index, count="stems_ * nf", when=feather))
     if fan:
         parts += [tube("0.008 * lf", [at(0), [f"{foots[0]} + sk * lk * 0.42 * cos(e0)", f"{foots[1]} + lk * 0.42 * sin(e0)", f"{foots[2]} + ck * lk * 0.42 * cos(e0)"]], [0, 0, 0], "leaf", MID, let=index, count="stems_ * nf", when=fan)]

@@ -29,7 +29,7 @@
   {"id": "bc", "is": "max(1, round(w / 0.8))"},
   {"id": "br", "is": "max(1, round(h / 0.75))"},
   {"id": "fz", "is": "d / 2 - 0.13"},
-  {"id": "many", "is": "round(dense * clamp(w * h * 62, 70, 228))"},
+  {"id": "many", "is": "round(dense * clamp(w * h * 62, 70, 218))"},
   {"id": "cs", "is": "min(clamp(2.7 * sqrt(w * h / (many + 20)), 0.28, 0.75), w * 0.35)"},
   {"id": "nd", "is": "max(2, min(24, round(w / 0.4)))"}
  ],

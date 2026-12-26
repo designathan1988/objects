@@ -24,7 +24,7 @@ def sectors(levels, per, y, r, reach="1.0", tall="1.9", m="panel", when=None):
     at = lambda out, low, side="0": [put(out, side)[0], v("yy", low), put(out, side)[2]]
     kw = dict(let=own, count=n_, when=when)
     face = [0, "a", 0]
-    return [box(f"0.4 + 0.5 * ({per})", tall, 0.13, at(0.2, f"-({tall}) / 2"), m, FAR, turn=face, **{**kw, "count": f"3 * ({levels})", "let": {**own, "l": "floor(i / 3)", "s": "i % 3", "q": f"(({per}) - 1) / 2"}}), box(0.3, tall, 0.13, at(0.2, f"-({tall}) / 2"), m, MID, turn=[2, "a", 0], round=0.02, **kw), box(0.055, f"({tall}) + 0.3", 0.055, at(0, f"-({tall}) / 2 - 0.15"), "galvanised", MID, turn=face, **kw), box(0.2, 0.05, 0.2, at(0.09, f"({tall}) * 0.36"), "galvanised", NEAR, turn=face, **kw), box(0.2, 0.05, 0.2, at(0.09, f"-({tall}) * 0.4"), "galvanised", NEAR, turn=face, **kw), box(0.26, 0.42, 0.13, at(-0.12, f"-({tall}) * 0.3"), "plastic_grey", NEAR, turn=face, round=0.005, **kw)]
+    return [box(f"0.32 * ({per})", tall, 0.13, at(0.2, f"-({tall}) / 2"), m, FAR, turn=face, **{**kw, "count": f"3 * ({levels})", "let": {**own, "l": "floor(i / 3)", "s": "i % 3", "q": f"(({per}) - 1) / 2"}}), box(0.3, tall, 0.13, at(0.2, f"-({tall}) / 2"), m, MID, turn=[2, "a", 0], round=0.02, **kw), box(0.055, f"({tall}) + 0.3", 0.055, at(0, f"-({tall}) / 2 - 0.15"), "galvanised", MID, turn=face, **kw), box(0.2, 0.05, 0.2, at(0.09, f"({tall}) * 0.36"), "galvanised", NEAR, turn=face, **kw), box(0.2, 0.05, 0.2, at(0.09, f"-({tall}) * 0.4"), "galvanised", NEAR, turn=face, **kw), box(0.26, 0.42, 0.13, at(-0.12, f"-({tall}) * 0.3"), "plastic_grey", NEAR, turn=face, round=0.005, **kw)]
 
 
 def platform(levels, y, r, inner, m="metal", when=None, floor_=True):
@@ -53,11 +53,6 @@ def cabinet_at(x, z, w=0.8, d=0.7, h=1.7, yaw=0, when=None):
     """A radio cabinet on its plinth: door with its vents and handle, a fan on the side."""
     q = [box(w + 0.16, 0.14, d + 0.16, [x, 0, z], "stone", MID, round=0.015), box(w, h, d, [x, 0.14, z], "panel", ALL, round=0.02), box(w + 0.05, 0.05, d + 0.05, [x, h + 0.14, z], "panel", MID, round=0.015), box(w - 0.08, h - 0.14, 0.02, [x, 0.21, v(z, d / 2 + 0.008)], "panel", NEAR, round=0.005), box(w * 0.6, 0.014, 0.012, [x, f"{0.36} + 0.04 * i", v(z, d / 2 + 0.02)], "graphite", NEAR, count=6), box(0.03, 0.2, 0.03, [v(x, w / 2 - 0.12), 1.0, v(z, d / 2 + 0.03)], "steel", NEAR, round=0.005)]
     return on(when, q) if when else q
-
-
-def cable_run(y0, y1, x, z, m="rubber", rungs="metal"):
-    """The feeders: five black cables side by side on a ladder rack."""
-    return [box(0.03, f"({y1}) - ({y0})", 0.03, [f"{v(x)} + (i - 2) * 0.055", y0, z], m, MID, count=5, hide="top bottom"), box(0.34, 0.03, 0.03, [x, f"({y0}) + 0.6 + (({y1}) - ({y0}) - 0.8) * i / max(1, round((({y1}) - ({y0})) / 3))", v(z, -0.03)], rungs, NEAR, count=f"max(1, round((({y1}) - ({y0})) / 3)) + 1")]
 
 
 PLATS = lambda d=2, hi=3: count("plats", "Plataformas", "Platforms", d, 1, hi)
@@ -190,7 +185,6 @@ fibre = recipe("fibre_box", "Fibre box", M + "caixa de terminação ótica de 22
     over=0.06, loose=True, fixed="xz", moving=[dict(id="lid", name=two("Tampa", "Lid"), kind="hinge", axis=[1, 0, 0], at=[0, "yb_ + bh_", "zb + bd * 0.1"], open=-115, seconds=0.8)], anchors=[anchor("work", "stand", [0, 0, 0.7], 180)], facts=[fact("ports_", "Portas óticas", "Optical ports", "ports")])
 
 # ------------------------------------------------------------------ the radar: a white ball of flat panels on its tower, or the bare aerial that sweeps
-PHI = (1 + 5 ** 0.5) / 2
 
 
 def ball_panels(freq=3, low=-0.72):
@@ -240,7 +234,7 @@ radar = recipe("radar_dome", "Radar", M + "radomo de painéis de 4 a 14 m de di�
      # the ball: a dark core and its panels; a skirt, a hatch
      lathe([["rd * 0.62", "-rd * 0.62"], ["rd * 0.85", "-rd * 0.2"], ["rd * 0.85", "rd * 0.2"], ["rd * 0.6", "rd * 0.61"], [0, "rd * 0.86"]], [0, "yc", 0], "graphite", MID, when="kind == 0"), cyl("rd * 0.72", "rd * 0.2 + 0.25", [0, "yd", 0], "dome", ALL, when="kind == 0"), box(0.8, "min(1.5, rd * 0.2 + 0.2)", 0.05, [0, "yd + 0.02", "rd * 0.72"], "graphite", MID, when="kind == 0", round=0.01), *[panel(t) for t in ball_panels()], lathe([["rd * 0.68", "-rd * 0.72"], ["rd * 0.97", "-rd * 0.22"], ["rd * 0.97", "rd * 0.22"], ["rd * 0.7", "rd * 0.7"], [0, "rd * 0.98"]], [0, "yc", 0], "dome", FAR, when="kind == 0"), on("kind == 0", [cyl(0.05, 0.3, [0, "yc + rd - 0.02", 0], "metal", MID), cyl(0.09, 0.22, [0, "yc + rd + 0.28", 0], "led_red", ALL, when="lit", round=0.02)]),
      # the bare aerial: pedestal, turntable, a curved grid of bars, its horn on an arm, the long bar of the secondary radar on top
-     on("kind == 1", [cyl(0.55, 1.0, [0, "yd", 0], "metal", ALL, top=0.42), box(0.9, 0.7, 0.6, [0.0, "yd + 0.0", -1.0], "alu_white", MID, round=0.02), go("sweep", cyl(0.5, 0.22, [0, "yd + 1.0", 0], "metal", ALL), box("w * 0.1", "w * 0.3", 0.16, [0, "yd + 1.2", -0.2], "metal", ALL), *[prism("w * 0.012 + 0.02", [[f"-({ww}) / 2", 0, 0, f"({ww}) * 0.09"], [f"({ww}) / 2", 0], [f"({ww}) / 2", 0.05, 0, f"-({ww}) * 0.09"], [f"-({ww}) / 2", 0.05]], [0, f"yd + 1.25 + w * {0.03 + 0.052 * k}", f"w * {0.12 + 0.0016 * (k - 4) ** 2:.4f} - 0.1"], "net_", ALL if k in (0, 4, 8) else MID, turn=[90, 0, 0]) for k in range(9) for ww in (f"w * {0.86 - 0.0065 * (k - 4) ** 2:.4f}",)],
+     on("kind == 1", [cyl(0.55, 1.0, [0, "yd", 0], "metal", ALL, top=0.42), box(0.9, 0.7, 0.6, [0.0, "yd", -1.0], "alu_white", MID, round=0.02), go("sweep", cyl(0.5, 0.22, [0, "yd + 1.0", 0], "metal", ALL), box("w * 0.1", "w * 0.3", 0.16, [0, "yd + 1.2", -0.2], "metal", ALL), *[prism("w * 0.012 + 0.02", [[f"-({ww}) / 2", 0, 0, f"({ww}) * 0.09"], [f"({ww}) / 2", 0], [f"({ww}) / 2", 0.05, 0, f"-({ww}) * 0.09"], [f"-({ww}) / 2", 0.05]], [0, f"yd + 1.25 + w * {0.03 + 0.052 * k}", f"w * {0.12 + 0.0016 * (k - 4) ** 2:.4f} - 0.1"], "net_", ALL if k in (0, 4, 8) else MID, turn=[90, 0, 0]) for k in range(9) for ww in (f"w * {0.86 - 0.0065 * (k - 4) ** 2:.4f}",)],
         *[bar("w * 0.004 + 0.01", [[f"w * {x}", "w * 0.03", f"w * {0.12 + 0.41 * x * x - 0.077:.4f} + w * 0.025 - 0.1"], [f"w * {x}", "w * 0.24", f"w * {0.12 + 0.41 * x * x - 0.077:.4f} - 0.1"], [f"w * {x}", "w * 0.45", f"w * {0.12 + 0.41 * x * x - 0.077:.4f} + w * 0.025 - 0.1"]], [0, "yd + 1.25", 0], "net_", MID) for x in (-0.36, -0.24, -0.12, 0, 0.12, 0.24, 0.36)], tube("w * 0.006 + 0.02", [[0, "yd + 1.35", 0], [0, "yd + 1.3", "w * 0.34"], [0, "yd + 1.25 + w * 0.12", "w * 0.42"]], [0, 0, 0], "metal", MID, bend=0.2), box("w * 0.09", "w * 0.05", "w * 0.05", [0, "yd + 1.25 + w * 0.12", "w * 0.42"], "metal", ALL, turn=[25, 0, 0]), box("w * 0.8", "w * 0.045", "w * 0.03", [0, "yd + 1.25 + w * 0.5", "w * 0.147 - 0.1"], "alu_white", ALL, round=0.02), box(0.08, "w * 0.09", 0.08, [f"{sg} * w * 0.12", "yd + 1.25 + w * 0.42", "w * 0.147 - 0.1"], "metal", MID, count=2)),
         tube(0.03, [[0, "yd", 0], [0, "yd + 1.0", 0]], ["rp - 0.2", 0, 0], "metal", NEAR), cyl(0.09, 0.22, ["rp - 0.2", "yd + 1.0", 0], "led_red", MID, when="lit", round=0.02)]),
      # the room among the legs, the cables that climb to the deck
