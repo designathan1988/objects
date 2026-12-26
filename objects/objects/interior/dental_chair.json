@@ -78,7 +78,7 @@
   {"shape": "tube", "path": [[0.35, 0.006, "-l * 0.2"], [0.29, 0.006, "-l * 0.12"], [0.22, 0.02, "-l * 0.1"]], "at": [0, 0, 0], "radius": 0.005, "bend": 0.03, "material": "plastic_black", "levels": [0, 0]}
  ],
  "lights": [
-  {"at": [0, "h - 0.35", "lz"], "lumens": 900, "kelvin": 5000, "cone": 50, "turn": [18, 0, 0], "when": "lit"}
+  {"moves": "lamp", "at": [0, "h - 0.35", "lz"], "lumens": 900, "kelvin": 5000, "cone": 50, "turn": [18, 0, 0], "when": "lit"}
  ],
  "moving": [
   {"id": "lift", "name": {"pt": "Altura da cadeira", "en": "Chair height"}, "kind": "slide", "axis": [0, 1, 0], "open": 0.17, "seconds": 2, "say": {"pt": ["Subir", "Descer"], "en": ["Up", "Down"]}},

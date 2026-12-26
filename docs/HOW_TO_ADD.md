@@ -76,7 +76,7 @@ Each part may also have:
   - `loop: true` runs without end and `open` is one whole turn or one pitch: fans, wheels, escalators, clock hands.
   - `level: true` keeps what rides a track upright, `on: "<id>"` rides on another moving thing.
   - `say`: `{"pt": ["Subir", "Descer"], "en": ["Up", "Down"]}` names the button, when opening and closing are not the words.
-- `lights`: `at`, `lumens`, `kelvin`, `cone`.
+- `lights`: `at`, `lumens`, `kelvin`, `cone`, and `moves`: the moving thing the lamp rides on, its copies shared out as those of a part are.
 - `anchors`: `sit`, `lie`, `sit_at`, `hand`, `stand`, `walk`, `surface`, `power`, `water`; `face` is where the person looks.
 - `facts`: numbers told to the player: seats, steps, the height of a riser.
 

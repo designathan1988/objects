@@ -112,6 +112,8 @@ class Lamp extends RefCounted:
 	var kelvin: float
 	var cone: float
 	var turn: PackedFloat64Array
+	var moves: StringName # what it rides on, and which copy of that
+	var which: int
 
 
 ## A point of use: sit, lie, hand, power, water... `face` is where the person looks.
@@ -694,6 +696,10 @@ func details(chosen: Dictionary = {}, object_seed: int = 0, extra: Dictionary[St
 				x.kelvin = ask.one(l["kelvin"])
 				x.cone = ask.one(l.get("cone", 360.0))
 				x.turn = ask.row(_row(l, "turn"))
+				x.moves = _word(l, "moves")
+				for m: Moving in out.moving:
+					if m.id == x.moves:
+						x.which = floori(i * m.of / float(n))
 				out.lights.append(x)
 	for a: Dictionary in _list(data, "anchors"):
 		var n: int = ask.many(a.get("count", 1.0))

@@ -34,7 +34,7 @@
  "parts": [
   {"shape": "box", "size": ["hw - 0.001", 0.04, 0.34], "at": ["(-sh * low_w / 2)", "h - 0.04", "d / 2 - 0.17"], "round": 0.003, "grain": "x", "material": "top", "levels": [0, 2]},
   {"shape": "box", "size": ["hw - 0.08", "h - 0.1405", 0.03], "at": ["(-sh * low_w / 2)", 0.1, "zf"], "hide": ["left", "right"], "material": "panel_", "levels": [0, 2]},
-  {"shape": "box", "size": ["hw - 0.06", 0.1, 0.02], "at": ["(-sh * low_w / 2)", 0, "zf - 0.02"], "hide": ["top", "bottom"], "material": "plastic_black", "levels": [0, 2]},
+  {"shape": "box", "size": ["hw - 0.06", 0.1, 0.02], "at": ["(-sh * low_w / 2)", 0, "zf - 0.02"], "hide": ["bottom"], "material": "plastic_black", "levels": [0, 2]},
   {"shape": "box", "size": [0.04, "h - 0.0405", "d - 0.04"], "at": ["(-sh * low_w / 2) + (i == 0 ? -1 : 1) * (hw / 2 - 0.0205)", 0, "-0.0"], "count": 2, "round": 0.002, "grain": "y", "material": "body", "levels": [0, 2]},
   {"shape": "box", "size": [0.032, "h - 0.1505", 0.018], "at": ["(-sh * low_w / 2) - (ribs - 1) * rib / 2 + rib * i", 0.105, "zf + 0.024"], "count": "skin == 1 ? ribs : 0", "hide": ["top", "bottom", "back"], "grain": "y", "material": "body", "levels": [0, 1]},
   {"shape": "box", "size": ["hw - 0.08", "h - 0.1505", 0.012], "at": ["(-sh * low_w / 2)", 0.105, "zf + 0.0215"], "when": "skin == 1", "hide": ["back"], "grain": "y", "material": "body", "levels": [2, 2]},

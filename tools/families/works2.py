@@ -200,7 +200,7 @@ work_light = recipe("work_light", "Site light", M + "refletor de LED de 100 a 20
      head()],
     dict(nl_="form == 0 ? min(2, heads) : heads", hl_="h - 0.45", bw_="max(0.7, w - 0.55)", bd_="max(0.7, min(d - 0.75, 1.5))", hz="form == 0 ? 0.03 : 0 - bd_ / 2 + 0.02", bh_="0.72"),
     moving=[dict(id="nod", name=two("Refletores", "Lamps"), kind="hinge", axis=[1, 0, 0], each="nl_", at=[0, HY, "hz"], open=35, seconds=1.2, say=dict(pt=["Baixar", "Erguer"], en=["Tilt down", "Tilt up"])), dict(id="hatch", name=two("Portas do gerador", "Generator doors"), kind="hinge", axis=[0, 1, 0], each="form == 1 ? 2 : 0", at=["(i ? 1 : -1) * bw_ * 0.4", 0, "bd_ / 2 - 0.016"], open="i ? 110 : -110", seconds=1)],
-    lights=[dict(at=[HX, HY, "hz + 0.08"], lumens=6000, kelvin=5000, cone=100, turn=["aim", 0, 0], count="lit ? nl_ : 0")], over=0.35, loose=True, anchors=[anchor("switch", "hand", [0, "0.6 * hl_", "d * 0.3"], 180), anchor("power", "power", [0.46, 0.05, -0.25], 0, when="form == 0")])
+    lights=[dict(moves="nod", at=[HX, HY, "hz + 0.08"], lumens=6000, kelvin=5000, cone=100, turn=["aim", 0, 0], count="lit ? nl_ : 0")], over=0.35, loose=True, anchors=[anchor("switch", "hand", [0, "0.6 * hl_", "d * 0.3"], 180), anchor("power", "power", [0.46, 0.05, -0.25], 0, when="form == 0")])
 
 # ------------------------------------------------------------------ rubble
 debris_pile = recipe("debris_pile", "Rubble", "Resolução CONAMA 307/2002: classe A (concreto, tijolo, telha) e classe B (madeira, metal, plástico); " + M + "monte de 1 a 6 m3, 1.200 a 1.500 kg por m3, lajes quebradas de 40 cm a 1,20 m com a armadura à mostra", ["w", "h", "d"],

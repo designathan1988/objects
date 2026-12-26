@@ -57,7 +57,7 @@
   {"id": "crown", "name": {"pt": "Coroa", "en": "Crown"}, "kind": "slide", "axis": [0, 1, 0], "each": 1, "open": "-(h - 3.2)", "seconds": 12, "say": {"pt": ["Descer", "Subir"], "en": ["Lower", "Raise"]}}
  ],
  "lights": [
-  {"at": ["(ring + 0.3) * sin(i * 90 + 45)", "yr - 0.5", "(ring + 0.3) * cos(i * 90 + 45)"], "lumens": "lumens * lamps / 4", "kelvin": "kelvin", "cone": 120, "count": 4}
+  {"moves": "crown", "at": ["(ring + 0.3) * sin(i * 90 + 45)", "yr - 0.5", "(ring + 0.3) * cos(i * 90 + 45)"], "lumens": "lumens * lamps / 4", "kelvin": "kelvin", "cone": 120, "count": 4}
  ],
  "anchors": [
   {"id": "feed", "kind": "power", "at": [0, 0.05, 0], "face": 180},

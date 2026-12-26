@@ -128,6 +128,8 @@ struct Light {
   Vec at{};
   double lumens = 0, kelvin = 0, cone = 360;
   Vec turn{};
+  std::string_view moves;  // what it rides on: empty when it stays where it is
+  int which = 0;           // and which copy of that
 };
 
 struct Anchor {

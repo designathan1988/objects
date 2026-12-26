@@ -88,7 +88,7 @@
   {"id": "hatch", "name": {"pt": "Portas do gerador", "en": "Generator doors"}, "kind": "hinge", "axis": [0, 1, 0], "each": "form == 1 ? 2 : 0", "at": ["(i ? 1 : -1) * bw_ * 0.4", 0, "bd_ / 2 - 0.016"], "open": "i ? 110 : -110", "seconds": 1}
  ],
  "lights": [
-  {"at": ["(form == 0 ? (i - (nl_ - 1) / 2) * 0.46 : ((i % 2) - 0.5) * 0.52)", "(form == 0 ? h - 0.30 : h - 0.32 - 0.42 * floor(i / 2))", "hz + 0.08"], "lumens": 6000, "kelvin": 5000, "cone": 100, "turn": ["aim", 0, 0], "count": "lit ? nl_ : 0"}
+  {"moves": "nod", "at": ["(form == 0 ? (i - (nl_ - 1) / 2) * 0.46 : ((i % 2) - 0.5) * 0.52)", "(form == 0 ? h - 0.30 : h - 0.32 - 0.42 * floor(i / 2))", "hz + 0.08"], "lumens": 6000, "kelvin": 5000, "cone": 100, "turn": ["aim", 0, 0], "count": "lit ? nl_ : 0"}
  ],
  "anchors": [
   {"id": "switch", "kind": "hand", "at": [0, "0.6 * hl_", "d * 0.3"], "face": 180},

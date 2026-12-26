@@ -53,7 +53,7 @@
   {"id": "aim", "name": {"pt": "Cúpula", "en": "Head"}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, "y2", "z2"], "open": -45, "seconds": 0.6, "on": "high"}
  ],
  "lights": [
-  {"at": [0, "y2 - (form == 0 ? hd * 0.62 : 0.05)", "z2 + 0.02"], "lumens": "lumens", "kelvin": "kelvin", "cone": 110, "turn": ["form == 0 ? -16 : 0", 0, 0]}
+  {"moves": "aim", "at": [0, "y2 - (form == 0 ? hd * 0.62 : 0.05)", "z2 + 0.02"], "lumens": "lumens", "kelvin": "kelvin", "cone": 110, "turn": ["form == 0 ? -16 : 0", 0, 0]}
  ],
  "anchors": [
   {"id": "switch", "kind": "hand", "at": [0.045, 0.03, "z0 + 0.03"], "face": 180},

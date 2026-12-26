@@ -96,7 +96,7 @@
   {"id": "door", "name": {"pt": "Porta", "en": "Door"}, "kind": "hinge", "axis": [0, 1, 0], "each": 1, "at": [-0.45, 0, "r0 + 0.12"], "open": -100, "seconds": 1.4}
  ],
  "lights": [
-  {"at": ["nw * 0.2", "h + nh", "zn - nl * 0.6"], "lumens": 120, "kelvin": 1800, "when": "lit"}
+  {"at": ["nw * 0.2", "h + nh", "zn - nl * 0.6"], "lumens": 120, "kelvin": 1800, "when": "lit", "moves": "yaw"}
  ],
  "anchors": [
   {"id": "enter", "kind": "walk", "at": [0, 0.36, "r0 + 3.4"], "face": 180}

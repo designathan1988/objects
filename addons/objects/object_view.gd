@@ -28,6 +28,7 @@ var _wall: float = 0.0
 var _shares: Dictionary[StringName, float] = {}
 var _shown: Array[MeshInstance3D] = []
 var _lamps: Array[Light3D] = []
+var _hung: Array[Transform3D] = [] # where each lamp is while nothing has moved
 var _meshers: Array[ObjectMesher] = []
 var _running: Dictionary[StringName, Tween] = {}
 
@@ -155,6 +156,7 @@ func release() -> void:
 	for l: Light3D in _lamps:
 		l.queue_free()
 	_lamps.clear()
+	_hung.clear()
 	_meshers.clear()
 	_let_go()
 
@@ -229,6 +231,20 @@ func _pose() -> void:
 				if _shown[k].visible:
 					_shown[k].transform = body.place * now
 				break
+	_ride()
+
+
+## Lamps go with what they ride on.
+func _ride() -> void:
+	for k: int in _lamps.size():
+		var l: ObjectRecipe.Lamp = model.details.lights[k]
+		for m: ObjectRecipe.Moving in model.details.moving:
+			if m.id == l.moves and m.index == l.which:
+				var now: Transform3D = _moved(m, model.details.moving)
+				_lamps[k].visible = not is_zero_approx(now.basis.determinant())
+				if _lamps[k].visible:
+					_lamps[k].transform = now * _hung[k]
+				break
 
 
 func _share(m: ObjectRecipe.Moving) -> float:
@@ -301,6 +317,7 @@ func _shine() -> void:
 	for l: Light3D in _lamps:
 		l.queue_free()
 	_lamps.clear()
+	_hung.clear()
 	if not is_lit:
 		return
 	for l: ObjectRecipe.Lamp in model.details.lights:
@@ -329,6 +346,8 @@ func _shine() -> void:
 		lamp.shadow_enabled = library.lamp_shadows
 		add_child(lamp, false, Node.INTERNAL_MODE_BACK)
 		_lamps.append(lamp)
+		_hung.append(lamp.transform)
+	_ride()
 
 
 # ---------------------------------------------------------------- handles

@@ -68,7 +68,7 @@
   {"id": "lamp_", "name": {"pt": "Braço da luminária", "en": "Lamp arm"}, "kind": "hinge", "axis": [0, 1, 0], "at": ["-w / 2 + 0.12", 0, "-d / 2 + 0.1"], "open": -55, "seconds": 1}
  ],
  "lights": [
-  {"at": ["-w / 2 + 0.45", "h + 0.4", "-d / 2 + 0.16"], "lumens": 700, "kelvin": 5000, "cone": 130, "when": "lit"}
+  {"moves": "lamp_", "at": ["-w / 2 + 0.45", "h + 0.4", "-d / 2 + 0.16"], "lumens": 700, "kelvin": 5000, "cone": 130, "when": "lit"}
  ],
  "anchors": [
   {"id": "client", "kind": "sit_at", "at": [0, 0, "d / 2 + 0.35"], "face": 180},

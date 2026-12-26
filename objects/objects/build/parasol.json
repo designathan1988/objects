@@ -71,7 +71,7 @@
   {"id": "tilt", "name": {"pt": "Inclinação", "en": "Tilt"}, "kind": "hinge", "axis": [0, 0, 1], "at": ["xc", "kind == 1 ? ya : yt", 0], "open": "closed ? 0 : 24", "seconds": 1.2, "say": {"pt": ["Inclinar", "Endireitar"], "en": ["Tilt", "Straighten"]}}
  ],
  "lights": [
-  {"at": ["xc", "ye - 0.05", 0], "lumens": 520, "kelvin": 2800, "when": "lamps && !closed"}
+  {"moves": "tilt", "at": ["xc", "ye - 0.05", 0], "lumens": 520, "kelvin": 2800, "when": "lamps && !closed"}
  ],
  "anchors": [
   {"id": "shade", "kind": "stand", "at": ["xc + 0.5", 0, 0.5], "face": 0}

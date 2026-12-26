@@ -64,7 +64,7 @@
   {"shape": "box", "size": [0.05, 0.05, 0.3], "at": ["w / 2 - 0.19", "h * 0.5 + 0.58", "zc_ + 0.26"], "round": 0.016, "material": "trim", "levels": [0, 1], "when": "bucky"}
  ],
  "lights": [
-  {"at": ["(-w * 0.12)", "min(ty_ + 1.0, h - 0.42) - 0.23", "zt_"], "lumens": 160, "kelvin": 6000, "cone": 24, "when": "lit"}
+  {"moves": "tube", "at": ["(-w * 0.12)", "min(ty_ + 1.0, h - 0.42) - 0.23", "zt_"], "lumens": 160, "kelvin": 6000, "cone": 24, "when": "lit"}
  ],
  "moving": [
   {"id": "tube", "name": {"pt": "Coluna e ampola", "en": "Column and tube"}, "kind": "slide", "axis": [1, 0, 0], "open": "w * 0.3", "seconds": 2, "say": {"pt": ["Para a direita", "Para a esquerda"], "en": ["To the right", "To the left"]}},

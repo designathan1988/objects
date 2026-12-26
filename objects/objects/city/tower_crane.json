@@ -115,7 +115,7 @@
   {"id": "hook", "name": {"pt": "Gancho", "en": "Hook"}, "kind": "slide", "axis": [0, -1, 0], "open": "max(0.3, min(yj - 0.6 - yk - 0.7, yk - (load == 1 ? 2.45 : load == 2 ? 1.8 : 0.2) - 0.1))", "seconds": 9, "on": "carriage", "say": {"pt": ["Descer", "Subir"], "en": ["Lower", "Raise"]}}
  ],
  "lights": [
-  {"at": ["i == 0 ? xm : w / 2 - 0.12", "i == 0 ? h - 0.05 : yj + 0.1", 0], "lumens": 120, "kelvin": 1800, "count": "lit ? 2 : 0"}
+  {"moves": "slew", "at": ["i == 0 ? xm : w / 2 - 0.12", "i == 0 ? h - 0.05 : yj + 0.1", 0], "lumens": 120, "kelvin": 1800, "count": "lit ? 2 : 0"}
  ],
  "facts": [
   {"id": "jib", "name": {"pt": "Lança", "en": "Jib"}, "is": "jl", "unit": "m"},

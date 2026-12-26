@@ -47,7 +47,7 @@
   {"id": "tilt_", "name": {"pt": "Inclinar", "en": "Tilt"}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, "h - 0.27", -0.05], "open": -32, "seconds": 1, "say": {"pt": ["Levantar", "Baixar"], "en": ["Lift", "Lower"]}}
  ],
  "lights": [
-  {"at": [0, "h - 0.2", 0.1], "lumens": 60, "kelvin": 2200, "when": "lit && look == 1"}
+  {"moves": "tilt_", "at": [0, "h - 0.2", 0.1], "lumens": 60, "kelvin": 2200, "when": "lit && look == 1"}
  ],
  "anchors": [
   {"id": "under", "kind": "sit_at", "at": [0, 0, 0.15], "face": 0},

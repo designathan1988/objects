@@ -152,8 +152,8 @@
   {"id": "cab", "name": {"pt": "Cabine", "en": "Cab"}, "kind": "hinge", "axis": [0, 1, 0], "at": ["xc", 0, 0], "open": -32, "seconds": 4, "on": "reach", "say": {"pt": ["Girar", "Voltar"], "en": ["Turn", "Return"]}}
  ],
  "lights": [
-  {"at": ["xr + (2 + (ue - 3) * i / 3) * cs - (2.2) * sn", "h + (2 + (ue - 3) * i / 3) * sn + (2.2) * cs", 0], "lumens": 900, "kelvin": 4000, "count": 4, "when": "lit"},
-  {"at": ["xc + 0.2", "(h + rise) + 2.3", 0], "lumens": 1200, "kelvin": 4000, "when": "lit"}
+  {"moves": "turn", "at": ["xr + (2 + (ue - 3) * i / 3) * cs - (2.2) * sn", "h + (2 + (ue - 3) * i / 3) * sn + (2.2) * cs", 0], "lumens": 900, "kelvin": 4000, "count": 4, "when": "lit"},
+  {"moves": "cab", "at": ["xc + 0.2", "(h + rise) + 2.3", 0], "lumens": 1200, "kelvin": 4000, "when": "lit"}
  ],
  "anchors": [
   {"id": "terminal", "kind": "walk", "at": ["-w / 2 + 0.6", "h", 0], "face": 90},

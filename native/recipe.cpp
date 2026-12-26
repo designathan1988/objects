@@ -425,6 +425,7 @@ struct LightPlan {
   Block block;
   std::array<Reg, 3> at{}, turn{};
   Reg lumens = 0, kelvin = 0, cone = 0;
+  std::string_view moves;
 };
 struct AnchorPlan {
   Block block;
@@ -1187,6 +1188,7 @@ class Planner {
       l.kelvin = c_.needed(j, "kelvin");
       l.cone = c_.field(j.find("cone"), 360);
       row(j.find("turn"), "turn", l.turn);
+      l.moves = word(j, "moves");
     });
   }
   void anchor(const Json& j, AnchorPlan& a) {
@@ -1599,7 +1601,10 @@ Fault Recipe::details(const Ask& ask, Details& out) const {
   }
   for (std::size_t place = 0; place < plan.lights.size(); ++place) {
     const LightPlan& l = plan.lights[place];
-    if (!t.copies(l.block, kMostThings, [&](int, int) { out.lights.push_back({t.vec(l.at), r[l.lumens], r[l.kelvin], r[l.cone], t.vec(l.turn)}); })) return t.failed("light", place);
+    if (!t.copies(l.block, kMostThings, [&](int i, int n) {
+          const auto it = std::find_if(out.each.begin(), out.each.end(), [&](const Each& e) { return e.id == l.moves; });
+          out.lights.push_back({t.vec(l.at), r[l.lumens], r[l.kelvin], r[l.cone], t.vec(l.turn), l.moves, it == out.each.end() ? 0 : i * it->count / n});
+        })) return t.failed("light", place);
   }
   for (std::size_t place = 0; place < plan.anchors.size(); ++place) {
     const AnchorPlan& a = plan.anchors[place];

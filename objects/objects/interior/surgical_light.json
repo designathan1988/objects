@@ -96,7 +96,8 @@
   {"id": "tilt1", "name": {"pt": "Foco 2", "en": "Head 2"}, "kind": "hinge", "axis": [1, 0, 0], "at": ["px + -reach", "yh + 0.105", 0], "open": 32, "seconds": 0.9, "on": "arm1", "when": "heads > 1", "say": {"pt": ["Inclinar", "Endireitar"], "en": ["Tilt", "Level"]}}
  ],
  "lights": [
-  {"at": ["px + (i == 0 ? 1 : -1) * reach", "yh - 0.03", 0], "count": "heads", "lumens": 2200, "kelvin": 4300, "cone": 46, "when": "lit"}
+  {"moves": "tilt0", "at": ["px + 1 * reach", "yh - 0.03", 0], "lumens": 2200, "kelvin": 4300, "cone": 46, "when": "lit && heads > 0"},
+  {"moves": "tilt1", "at": ["px + -1 * reach", "yh - 0.03", 0], "lumens": 2200, "kelvin": 4300, "cone": 46, "when": "lit && heads > 1"}
  ],
  "anchors": [
   {"id": "grip", "kind": "hand", "at": ["px + reach", 0.0, 0], "face": 0}

@@ -75,7 +75,7 @@
   {"id": "nod", "name": {"pt": "Elevação", "en": "Elevation"}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, "yc", 0], "open": "tilt > 45 ? 25 : -25", "seconds": 5, "on": "turn_", "say": {"pt": ["Inclinar", "Voltar"], "en": ["Nod", "Return"]}}
  ],
  "lights": [
-  {"at": ["0", "yc + w * 0.4", "0"], "lumens": 120, "kelvin": 1800, "when": "lit"}
+  {"at": ["0", "yc + w * 0.4", "0"], "lumens": 120, "kelvin": 1800, "when": "lit", "moves": "nod"}
  ],
  "facts": [
   {"id": "area", "name": {"pt": "Área do refletor", "en": "Reflector area"}, "is": "pi * w * w / 4", "unit": "m2"}

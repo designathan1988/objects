@@ -52,7 +52,7 @@
   {"id": "sway", "name": {"pt": "Balanço das ondas", "en": "Sway of the waves"}, "kind": "hinge", "axis": [0.35, 0, 1], "at": [0, 0, 0], "open": 11, "seconds": 2.4, "say": {"pt": ["Inclinar", "Voltar"], "en": ["Lean", "Return"]}}
  ],
  "lights": [
-  {"at": [0, "yl + 0.22", 0], "lumens": 350, "kelvin": "mark == 1 ? 1500 : mark == 3 ? 2400 : 6500", "when": "lit"}
+  {"moves": "sway", "at": [0, "yl + 0.22", 0], "lumens": 350, "kelvin": "mark == 1 ? 1500 : mark == 3 ? 2400 : 6500", "when": "lit"}
  ],
  "facts": [
   {"id": "focus", "name": {"pt": "Altura do foco", "en": "Height of the light"}, "is": "yl + 0.22", "unit": "m"}

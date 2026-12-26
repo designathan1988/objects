@@ -301,6 +301,9 @@ void same_details(const Details& d, const Json& g, const std::string& where) {
     same(d.lights[k].lumens, number(lights[k], "lumens"), at);
     same(d.lights[k].kelvin, number(lights[k], "kelvin"), at);
     same(d.lights[k].cone, number(lights[k], "cone"), at);
+    const Json* const moves = lights[k].find("moves");
+    if (d.lights[k].moves != (moves ? std::string_view(moves->text) : std::string_view())) fail(at + " moves");
+    if (moves) same(d.lights[k].which, number(lights[k], "which"), at + " which");
   }
   for (std::size_t k = 0; k < anchors.size(); ++k) {
     const std::string at = where + " anchor " + std::to_string(k);

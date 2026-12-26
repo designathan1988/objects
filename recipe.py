@@ -256,7 +256,8 @@ def details(recipe, chosen=None, seed=0, extra=None):
     if "cut" in recipe:
         out["cut"] = {k: f(v) for k, v in recipe["cut"].items()}
     out["moving"] = [dict(id=m["id"], index=int(h["i"]), of=int(h["n"]), kind=m["kind"], axis=row(m["axis"], h), at=row(m.get("at", [0, 0, 0]), h), open=f(m["open"], h), seconds=f(m["seconds"], h), **{k: f(m[k], h) for k in ("start", "span", "width") if k in m}, **{k: m[k] for k in ("loop", "level", "on") if k in m}, **({"path": [row(q, h) for q in m["path"]]} if "path" in m else {})) for m, h in many(recipe.get("moving", []), "each") if f(m.get("when", 1), h)]
-    out["lights"] = [dict(at=row(l["at"], h), lumens=f(l["lumens"], h), kelvin=f(l["kelvin"], h), cone=f(l.get("cone", 360), h), turn=row(l.get("turn", [0, 0, 0]), h)) for l, h in many(recipe.get("lights", []), "count") if f(l.get("when", 1), h)]
+    each = {m["id"]: m["of"] for m in out["moving"]}  # a lamp that rides on a moving thing is told which one, as a part's copy is
+    out["lights"] = [dict(at=row(l["at"], h), lumens=f(l["lumens"], h), kelvin=f(l["kelvin"], h), cone=f(l.get("cone", 360), h), turn=row(l.get("turn", [0, 0, 0]), h), **(dict(moves=l["moves"], which=int(h["i"] * each.get(l["moves"], 1) // h["n"])) if "moves" in l else {})) for l, h in many(recipe.get("lights", []), "count") if f(l.get("when", 1), h)]
     out["anchors"] = [dict(id=a["id"], kind=a["kind"], at=row(a["at"], h), face=f(a.get("face", 0), h)) for a, h in many(recipe.get("anchors", []), "count") if f(a.get("when", 1), h)]
     out["facts"] = [dict(id=x["id"], value=f(x["is"]), unit=x.get("unit", "")) for x in recipe.get("facts", []) if f(x.get("when", 1))]
     return out

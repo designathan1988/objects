@@ -102,7 +102,10 @@ export class ObjectView {
   /** Puts every moving mesh where its share says, within its own stretch. */
   pose() {
     for (const x of this.meshes) { const { moves, which, place } = x.userData; if (!moves) continue; const m = place.moving.find(q => q.id === moves && q.index === which); if (!m) continue; const { q, p, seen } = this.placed(m, place.moving), turn = new THREE.Quaternion().setFromAxisAngle(UP, place.turn * RAD); x.quaternion.copy(turn).multiply(q); x.position.copy(p.applyQuaternion(turn)).add(new THREE.Vector3(place.at[0], 0, place.at[1])); x.visible = seen }
+    this.ride();
   }
+  /** Lamps go with what they ride on. */
+  ride() { this.lamps?.forEach(x => { const l = x.userData.lamp, m = l.moves && this.model.details.moving.find(q => q.id === l.moves && q.index === l.which); if (!m) { x.position.set(...l.at); x.quaternion.identity() } else { const { q, p, seen } = this.placed(m); x.quaternion.copy(q); x.position.set(...l.at).applyQuaternion(q).add(p); x.visible = seen } x.userData.at = x.position.toArray() }) }
   open(id, share) { this.shares[id] = share; this.pose() }
   light(on) { if (this.on === on) return; this.on = on; this.dress() }
   shine() {
@@ -110,8 +113,9 @@ export class ObjectView {
     list.forEach((l, k) => { // a lamp that throws its light one way is a spot: straight down, unless it is turned
       const spot = (l.cone ?? 360) <= 170, half = Math.min(l.cone ?? 360, 170) * RAD / 2; let x = this.lamps[k]; if (x && x.isSpotLight !== (spot || undefined)) { x.removeFromParent(); x = null }
       if (!x) { x = spot ? new THREE.SpotLight() : new THREE.PointLight(); this.lamps[k] = x; this.group.add(x); if (spot) x.add(x.target); x.castShadow = true; x.shadow.mapSize.set(512, 512); x.shadow.camera.near = spot ? 0.06 : 0.03; x.shadow.bias = spot ? -0.0012 : -0.002; x.shadow.normalBias = 0.02; x.shadow.radius = 3; x.shadow.intensity = 0.72; x.decay = 2 }
-      x.position.set(...l.at); x.userData.at = [...l.at]; x.distance = Math.max(14, l.at[1] * 2.6); x.shadow.camera.far = x.distance; x.color.copy(kelvin(l.kelvin)).lerp(WHITE, 0.3); x.color.g = Math.min(1, x.color.g * 1.16); // the eye makes up for part of the warmth, and the film turns the rest from orange to pink: a little green keeps it amber
+      x.userData.lamp = l; x.distance = Math.max(14, l.at[1] * 2.6); x.shadow.camera.far = x.distance; x.color.copy(kelvin(l.kelvin)).lerp(WHITE, 0.3); x.color.g = Math.min(1, x.color.g * 1.16); // the eye makes up for part of the warmth, and the film turns the rest from orange to pink: a little green keeps it amber
       if (spot) { x.angle = half; x.penumbra = 0.6; x.target.position.set(...turned([0, -1, 0], l.turn ?? [0, 0, 0])) } x.userData.lumens = l.lumens; x.intensity = l.lumens / (spot ? 2 * Math.PI * (1 - Math.cos(half)) : 4 * Math.PI) * this.library.lumen * (l.at[1] > 4 ? 2.4 : 1) }); // out of doors at night the eye opens: a street lamp counts for more
+    this.ride();
   }
   setLevel(level) { if (level === this.level) return; this.level = level; this.refresh() }
   release() { this.library.models.drop(this.model); this.model = null; this.group.removeFromParent() }
