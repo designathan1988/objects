@@ -48,6 +48,18 @@ def devices(x, y, y2, z, w, count, let, when=None):
 
 
 # ------------------------------------------------------------------ things on shelves
+def blades(count, x, y, z, w, d, h, kind, let, lv):
+    """The leaves of a snake plant in its pot on a shelf: stiff swords that stand close together, each with a pale margin; three plain ones from afar."""
+    far = lv == FAR
+    n, tall = 3 if far else 6, f"min(min(0.21, ({d}) * 0.9), ({h}) - min(0.11, ({h}) * 0.4) - 0.015)"
+    kw = dict(count=f"({count}) * {n}", when=f"({kind}) == 5", let=dict(k=f"floor(i / {n})", **let, g=f"i % {n}", az=f"g * {360 / n:g} + 40 * rand(k + 3)", out="g == 0 ? 0.004 : 0.02", ll=f"{tall} * (g == 0 ? 1 : 0.62 + 0.3 * rand(i + 17))"), turn=["3 + 5 * rand(i + 9)", "az", 0])
+    at = [v(x, "out * sin(az)"), v(y, f"min(0.11, ({h}) * 0.4) - 0.012"), v(z, "out * cos(az)")]
+    sword = lambda q: [[-0.009 * q, 0], [0.009 * q, 0], [0.0165 * q, "ll * 0.5"], [0.011 * q, "ll * 0.84"], [0, f"ll * {0.94 + 0.05 * q:.3f}"], [-0.011 * q, "ll * 0.84"], [-0.0165 * q, "ll * 0.5"]]
+    if far:
+        return [prism(0.004, [[-0.018, 0], [0.018, 0], [0, "ll"]], at, "succulent_green", FAR, **kw)]
+    return [prism(0.0035, sword(0.7), at, "succulent_green", lv, **kw), prism(0.002, sword(1.0), at, "succulent_lime", lv, **kw)]
+
+
 def displays(count, x, y, z, w, d, h, kind, let=None, lv=NEAR, books="6"):
     """What stands on open shelves: `count` places (k), each w wide, d deep and h high, x, y, z the middle of its foot. `kind`: a formula from 0 to 7 for each place:
     books, a basket, a vase, boxes, books lying, a plant, frames, bowls; anything else leaves it empty. `books`: how many in a row. `lv` is for what is square: the round things are near only, `far_displays` has the plain ones."""
@@ -55,14 +67,13 @@ def displays(count, x, y, z, w, d, h, kind, let=None, lv=NEAR, books="6"):
     one = lambda q: dict(count=count, let=dict(k="i", **let), when=f"({kind}) == {q}")
     many = lambda q, each: dict(count=f"({count}) * {each}", let=dict(k=f"floor(i / {each})", b=f"i % {each}", **let), when=f"({kind}) == {q}")
     hh = lambda most: f"min({most}, ({h}) - 0.02)"
-    leafy = f"min(min(0.2, ({d}) * 0.75), ({h}) - min(0.11, ({h}) * 0.4) - 0.01)"
     mats = ["book_navy", "book_bone", "book_rust", "book_teal", "book_ochre", "book_wine", "book_slate"]
     row = box("0.0385 + 0.006 * rand(i + 60)", f"({hh(0.27)}) * (0.74 + 0.26 * rand(i + 20))", f"min(0.17, ({d}) - 0.03)", [v(x, f"-({w}) / 2 + 0.03 + 0.046 * b"), y, z], mats, lv, pick="floor(rand(floor(i / 2) + 9) * 6.99)", faces=dict(top="book_page"), label=dict(material="label_cream", at=[0.25, 0.68, 0.75, 0.8]), bow=0.003, hide="bottom", **{**many(0, books), "when": f"({kind}) == 0 && 0.05 * b + 0.06 < ({w})"})
     return [row, [on(f"({kind}) == 1", basket([x, y, z], f"min(0.34, ({w}) - 0.04)", f"min(0.3, ({d}) - 0.03)", hh(0.2), lv=lv, count=count, let=let))],
             lathe([[0, 0], [0.032, 0], [0.052, "vh * 0.2"], [0.055, "vh * 0.44"], [0.043, "vh * 0.68"], [0.022, "vh * 0.87"], [0.028, "vh"], [0, "vh * 0.97"]], [x, y, z], ["lacquer_terracotta", "ceramic_white", "ceramic_blue"], NEAR, pick="k", **{**one(2), "let": dict(k="i", **let, vh=hh(0.21))}),
             box(f"min(0.3, ({w}) - 0.05) - 0.03 * b", f"min(0.125, ({h}) / 2 - 0.02)", f"min(0.24, ({d}) - 0.03)", [x, v(y, f"(min(0.125, ({h}) / 2 - 0.02) + 0.001) * b"), z], ["cloth_graphite", "cloth_sand", "cloth_petrol"], lv, pick="k + b", round=0.004, label=dict(material="label_cream", at=[0.36, 0.5, 0.64, 0.74]), **many(3, 2)),
             box(f"min(0.25, ({w}) - 0.01) - 0.022 * b", 0.03, f"min(0.19, ({d}) - 0.03)", [x, v(y, "0.0305 * b"), z], mats, lv, pick="b + k * 2", turn=[0, "12 * rand(i + 5) - 6", 0], faces=dict(right="book_page", left="book_page"), round=0.002, **many(4, 3)), bowl_row(count, x, v(y, 0.092), z, let, f"({kind}) == 4", 0.055),
-            cyl(0.045, "ph", [x, y, z], ["terracotta", "ceramic_white"], lv, top=0.06, pick="k", **{**one(5), "let": dict(k="i", **let, ph=f"min(0.11, ({h}) * 0.4)")}), card_("clump", "leaf_deep", leafy, leafy, f"({count}) * 5", dict(k="floor(i / 5)", **let), [x, v(y, f"min(0.11, ({h}) * 0.4) - 0.008"), z], ["-12 - 26 * rand(i + 3)", "i * 72 + 30 * rand(i + 8)", 0], lv, when=f"({kind}) == 5"),
+            cyl(0.045, "ph", [x, y, z], ["terracotta", "ceramic_white"], lv, top=0.06, pick="k", **{**one(5), "let": dict(k="i", **let, ph=f"min(0.11, ({h}) * 0.4)")}), blades(count, x, y, z, w, d, h, kind, let, lv),
             box(f"min(0.2, ({h}) - 0.03)", hh(0.26), 0.014, [x, y, v(z, -0.02)], ["walnut_warm", "brass"], lv, pick="k", turn=[-8, 0, 0], round=0.002, **one(6)), box(f"min(0.2, ({h}) - 0.03) - 0.03", f"{hh(0.26)} - 0.03", 0.001, [x, v(y, 0.0165), v(z, -0.0124)], ["cloth_sand", "ceramic_blue"], lv, pick="k", turn=[-8, 0, 0], hide="back", **one(6)),
             bowl_row(count, x, y, z, let, f"({kind}) == 7", f"min(0.085, ({d}) / 2)")]
 
@@ -72,7 +83,6 @@ def far_displays(count, x, y, z, w, d, h, kind, books="6"):
     one = lambda q: dict(count=count, let=dict(k="i"), when=f"({kind}) == {q}")
     many = lambda q, each: dict(count=f"({count}) * {each}", let=dict(k=f"floor(i / {each})", b=f"i % {each}"), when=f"({kind}) == {q}")
     hh = lambda most: f"min({most}, ({h}) - 0.02)"
-    leafy = f"min(min(0.2, ({d}) * 0.75), ({h}) - min(0.11, ({h}) * 0.4) - 0.01)"
     mats = ["book_navy", "book_bone", "book_rust", "book_teal", "book_ochre", "book_wine", "book_slate"]
     glaze = ["ceramic_green", "ceramic_sand", "brass"]
     bowls = lambda q, up, r: [lathe([[f"{r} * 0.5", 0], [r, f"{r} * 0.62"], [f"{r} * 0.4", 0.012], [0, 0.012]], [x, v(y, up), z], glaze, [1, 1], pick="k", **one(q)), box(f"{r} * 1.7", f"{r} * 0.62", f"{r} * 1.7", [x, v(y, up), z], glaze, FAR, pick="k", taper=0.55, hide="bottom", **one(q))]
@@ -81,7 +91,7 @@ def far_displays(count, x, y, z, w, d, h, kind, books="6"):
             lathe([[0.036, 0], [0.055, f"{hh(0.21)} * 0.45"], [0.025, hh(0.21)]], [x, y, z], vases := ["lacquer_terracotta", "ceramic_white", "ceramic_blue"], [1, 1], pick="k", **one(2)), cyl(0.048, f"{hh(0.21)} * 0.95", [x, y, z], vases, FAR, top=0.028, pick="k", **one(2)),
             box(f"min(0.3, ({w}) - 0.05) - 0.03 * b", f"min(0.125, ({h}) / 2 - 0.02)", f"min(0.24, ({d}) - 0.03)", [x, v(y, f"(min(0.125, ({h}) / 2 - 0.02) + 0.001) * b"), z], ["cloth_graphite", "cloth_sand", "cloth_petrol"], FAR, pick="k + b", hide="bottom", **many(3, 2)),
             box(f"min(0.25, ({w}) - 0.01) - 0.022 * b", "b == 0 ? 0.061 : 0.03", f"min(0.19, ({d}) - 0.03)", [x, v(y, "0.0615 * b"), z], mats, FAR, pick="b * 2 + k * 2", faces=dict(right="book_page", left="book_page"), hide="bottom left", **many(4, 2)), bowls(4, 0.092, "0.055"),
-            box(0.092, f"min(0.11, ({h}) * 0.4)", 0.092, [x, y, z], ["terracotta", "ceramic_white"], FAR, pick="k", taper=0.8, hide="bottom", **one(5)), card_("clump", "leaf_deep", leafy, leafy, f"({count}) * 5", dict(k="floor(i / 5)"), [x, v(y, f"min(0.11, ({h}) * 0.4) - 0.008"), z], ["-12 - 26 * rand(i + 3)", "i * 72 + 30 * rand(i + 8)", 0], FAR, when=f"({kind}) == 5"),
+            box(0.092, f"min(0.11, ({h}) * 0.4)", 0.092, [x, y, z], ["terracotta", "ceramic_white"], FAR, pick="k", taper=0.8, hide="bottom", **one(5)), blades(count, x, y, z, w, d, h, kind, {}, FAR),
             box(f"min(0.2, ({h}) - 0.03)", hh(0.26), 0.014, [x, y, v(z, -0.02)], ["walnut_warm", "brass"], FAR, pick="k", turn=[-8, 0, 0], label=dict(material=["cloth_sand", "ceramic_blue"], pick="k", at=[0.08, 0.07, 0.92, 0.93]), hide="bottom", **one(6)), bowls(7, 0, f"min(0.085, ({d}) / 2)")]
 
 

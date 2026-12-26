@@ -20,29 +20,29 @@
  "let": [
   {"id": "aw", "is": "0.19"},
   {"id": "iw", "is": "w - 2 * aw"},
-  {"id": "foot", "is": "base == 0 ? 0.05 : 0.075"},
+  {"id": "foot", "is": "0.075"},
+  {"id": "ah", "is": "0.64 - foot"},
   {"id": "zf", "is": "d / 2 - 0.1"},
   {"id": "zb", "is": "-d / 2 + 0.36"},
   {"id": "long", "is": "(h - 0.42) / cos(11) + 0.02"}
  ],
  "parts": [
-  {"shape": "puff", "size": ["aw", "0.62 - foot", "d - 0.09"], "at": ["(i == 0 ? -1 : 1) * (w - aw) / 2", "foot", -0.025], "count": 2, "round": 0.06, "crown": 0.014, "seam": 0.0045, "material": "cloth", "levels": [0, 2]},
+  {"shape": "prism", "size": ["d - 0.04"], "points": [[-0.087, 0, 0.015], [0.055, 0, 0.015], [0.055, "ah - 0.1725", 0.02, 0.054251162326701116], [0.0253, "ah - 0.0034", 0, 0.054251162326701116], [-0.087, "ah - 0.13319999999999999", 0.02]], "at": ["1 * (w - aw) / 2", "foot", 0.005], "round": 0.03, "material": "cloth", "levels": [0, 2]},
+  {"shape": "prism", "size": ["d - 0.04"], "points": [[0.087, "ah - 0.13319999999999999", 0.02, 0.054251162326701116], [-0.0253, "ah - 0.0034", 0, 0.054251162326701116], [-0.055, "ah - 0.1725", 0.02], [-0.055, 0, 0.015], [0.087, 0, 0.015]], "at": ["-1 * (w - aw) / 2", "foot", 0.005], "round": 0.03, "material": "cloth", "levels": [0, 2]},
   {"shape": "box", "size": ["iw + 0.02", "0.296 - foot", "zf + d / 2 - 0.05"], "at": [0, "foot + 0.004", "(zf - d / 2 + 0.03) / 2"], "round": 0.012, "material": "cloth", "levels": [0, 1]},
   {"shape": "puff", "size": ["iw - 0.01", 0.17, "zf - zb + 0.02"], "at": [0, 0.295, "(zf + zb - 0.03) / 2"], "round": 0.05, "crown": 0.016, "sag": 0.006, "seam": 0.0045, "material": "cloth", "levels": [0, 2]},
   {"shape": "box", "size": ["iw - 0.02", "long - 0.03", 0.07], "at": [0, "((0.42) + ((long / 2 - 0.01) * cos(11)) + ((-0.14) * sin(11))) + (-(long - 0.03) / 2)", "(zb) + (-(long / 2 - 0.01) * sin(11)) + ((-0.14) * cos(11))"], "turn": [-11, 0, 0], "round": 0.03, "material": "cloth", "levels": [0, 2], "let": [{"id": "k", "is": "i"}], "count": "2 * (1)", "when": "i < (1)", "moves": "recline"},
-  {"shape": "puff", "size": ["iw - 0.012", "long * 0.4", 0.18], "at": [0, "((0.42) + ((long * 0.19) * cos(11)) + ((-0.034) * sin(11))) + (-(long * 0.4) / 2)", "(zb) + (-(long * 0.19) * sin(11)) + ((-0.034) * cos(11))"], "turn": [-11, 0, 0], "crown": 0.026, "round": 0.055, "material": "cloth", "levels": [0, 2], "let": [{"id": "k", "is": "i"}], "count": "2 * (1)", "when": "i < (1)", "moves": "recline"},
-  {"shape": "puff", "size": ["iw - 0.012", "long * 0.37", 0.17], "at": [0, "((0.42) + ((long * 0.53) * cos(11)) + ((-0.045) * sin(11))) + (-(long * 0.37) / 2)", "(zb) + (-(long * 0.53) * sin(11)) + ((-0.045) * cos(11))"], "turn": [-11, 0, 0], "crown": 0.026, "round": 0.055, "material": "cloth", "levels": [0, 2], "let": [{"id": "k", "is": "i"}], "count": "2 * (1)", "when": "i < (1)", "moves": "recline"},
-  {"shape": "puff", "size": ["iw - 0.012", "long * 0.33", 0.19], "at": [0, "((0.42) + ((long * 0.845) * cos(11)) + ((-0.042) * sin(11))) + (-(long * 0.33) / 2)", "(zb) + (-(long * 0.845) * sin(11)) + ((-0.042) * cos(11))"], "turn": [-11, 0, 0], "crown": 0.028, "round": 0.06, "material": "cloth", "levels": [0, 2], "let": [{"id": "k", "is": "i"}], "count": "2 * (1)", "when": "i < (1)", "moves": "recline"},
-  {"shape": "puff", "size": ["iw - 0.012", 0.17, 0.09], "at": [0, 0.215, "zf + 0.05"], "round": 0.036, "crown": 0.012, "material": "cloth", "levels": [0, 2], "let": [{"id": "k", "is": "i - (1)"}], "count": "2 * (1)", "when": "i >= (1)", "moves": "recline"},
-  {"shape": "puff", "size": ["iw - 0.012", 0.155, 0.09], "at": [0, 0.058, "zf + 0.05"], "round": 0.036, "crown": 0.012, "material": "cloth", "levels": [0, 2], "let": [{"id": "k", "is": "i - (1)"}], "count": "2 * (1)", "when": "i >= (1)", "moves": "recline"},
+  {"shape": "puff", "size": ["iw - 0.012", "long * 0.6", 0.17], "at": [0, "((0.42) + ((long * 0.29) * cos(11)) + ((-0.04) * sin(11))) + (-(long * 0.6) / 2)", "(zb) + (-(long * 0.29) * sin(11)) + ((-0.04) * cos(11))"], "turn": [-11, 0, 0], "crown": 0.026, "round": 0.055, "material": "cloth", "levels": [0, 2], "let": [{"id": "k", "is": "i"}], "count": "2 * (1)", "when": "i < (1)", "moves": "recline"},
+  {"shape": "puff", "size": ["iw - 0.012", "long * 0.42", 0.21], "at": [0, "((0.42) + ((long * 0.79) * cos(11)) + ((-0.038) * sin(11))) + (-(long * 0.42) / 2)", "(zb) + (-(long * 0.79) * sin(11)) + ((-0.038) * cos(11))"], "turn": [-11, 0, 0], "crown": 0.034, "round": 0.07, "material": "cloth", "levels": [0, 2], "let": [{"id": "k", "is": "i"}], "count": "2 * (1)", "when": "i < (1)", "moves": "recline"},
+  {"shape": "puff", "size": ["iw + 0.006", 0.3, 0.08], "at": [0, 0.085, "zf + 0.045"], "round": 0.03, "crown": 0.012, "seam": 0.0045, "material": "cloth", "levels": [0, 2], "let": [{"id": "k", "is": "i - (1)"}], "count": "2 * (1)", "when": "i >= (1)", "moves": "recline"},
   {"shape": "box", "size": [0.03, 0.26, 0.006], "at": ["(k == 0 ? -1 : 1) * iw * 0.36", 0.1, "zf + 0.004"], "count": "2 * (2)", "material": "metal", "levels": [0, 1], "let": [{"id": "k", "is": "i - (2)"}], "when": "i >= (2)", "moves": "recline"},
-  {"shape": "tube", "path": [[0, 0, 0], [0.018, 0, 0], [0.018, 0.075, 0.07]], "at": ["w / 2 - 0.004", 0.3, 0.06], "radius": 0.009, "section": "square", "when": "lever == 0", "material": "metal", "levels": [0, 0]},
-  {"shape": "puff", "size": [0.024, 0.09, 0.05], "at": ["w / 2 + 0.014", 0.36, 0.145], "round": 0.01, "crown": 0.003, "when": "lever == 0", "turn": [42, 0, 0], "material": "plastic_black", "levels": [0, 0]},
-  {"shape": "box", "size": [0.003, 0.03, 0.09], "at": ["w / 2 + 0.0012", 0.45, 0.13], "when": "lever == 1", "round": 0.001, "material": "plastic_black", "levels": [0, 0]},
-  {"shape": "cyl", "size": [0.008, 0.004, 0.008], "at": ["w / 2 + 0.0035", 0.463, "0.11 + 0.04 * i"], "count": 2, "when": "lever == 1", "turn": [0, 0, 90], "material": "metal", "levels": [0, 0]},
-  {"shape": "lathe", "points": [[0, 0.002], [0.036, 0.002], [0.038, 0.009], [0.047, 0.009], [0.047, 0], [0, 0]], "at": ["(w - aw) / 2", 0.6185, "d / 2 - 0.23"], "when": "cup", "material": "metal", "levels": [0, 0]},
-  {"shape": "cyl", "size": [0.036, 0.0012, 0.036], "at": ["(w - aw) / 2", 0.6205, "d / 2 - 0.23"], "when": "cup", "material": "shadow_gap", "levels": [0, 0]},
-  {"shape": "cyl", "size": [0.022, "foot + 0.004", 0.022], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.09)", 0, "i < 2 ? -d / 2 + 0.12 : d / 2 - 0.17"], "count": 4, "when": "base == 0", "material": "plastic_black", "levels": [0, 1]},
+  {"shape": "tube", "path": [[0, 0, 0], [0.018, 0, 0], [0.018, 0.075, 0.07]], "at": ["w / 2 - 0.043", 0.3, 0.06], "radius": 0.009, "section": "square", "when": "lever == 0", "material": "metal", "levels": [0, 0]},
+  {"shape": "puff", "size": [0.024, 0.09, 0.05], "at": ["w / 2 - 0.025", 0.36, 0.145], "round": 0.01, "crown": 0.003, "when": "lever == 0", "turn": [42, 0, 0], "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "box", "size": [0.003, 0.03, 0.09], "at": ["w / 2 - 0.0385", 0.38, 0.13], "when": "lever == 1", "round": 0.001, "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.008, 0.004, 0.008], "at": ["w / 2 - 0.0365", 0.393, "0.11 + 0.04 * i"], "count": 2, "when": "lever == 1", "turn": [0, 0, 90], "material": "metal", "levels": [0, 0]},
+  {"shape": "lathe", "points": [[0, 0.002], [0.036, 0.002], [0.038, 0.009], [0.047, 0.009], [0.047, -0.014], [0, -0.014]], "at": ["(w - aw) / 2", "foot + ah - 0.0005", "d / 2 - 0.23"], "when": "cup", "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.036, 0.0012, 0.036], "at": ["(w - aw) / 2", "foot + ah + 0.0015", "d / 2 - 0.23"], "when": "cup", "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.018, "foot + 0.004", 0.027], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.11)", 0, "i < 2 ? -d / 2 + 0.08 : d / 2 - 0.075"], "count": 4, "when": "base == 0", "material": "walnut_dark", "levels": [0, 1]},
   {"shape": "cyl", "size": ["min(w, d) * 0.32", 0.022, "min(w, d) * 0.32"], "at": [0, 0, -0.02], "round": 0.004, "material": "metal", "levels": [0, 2], "when": "base == 1"},
   {"shape": "cyl", "size": [0.07, "foot - 0.02", 0.07], "at": [0, 0.021, -0.02], "material": "metal", "levels": [0, 1], "when": "base == 1"}
  ],
@@ -51,6 +51,6 @@
  ],
  "anchors": [
   {"id": "seat", "kind": "sit", "at": [0, 0.46, "zb + 0.25"], "face": 0},
-  {"id": "lever", "kind": "hand", "at": ["w / 2", 0.38, 0.13], "face": -90}
+  {"id": "lever", "kind": "hand", "at": ["w / 2 - 0.02", 0.38, 0.13], "face": -90}
  ]
 }

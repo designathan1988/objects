@@ -1,5 +1,6 @@
 """Draws broken water for `card` into objects/textures: card_jet.png (a jet that rises, widens and breaks up) and card_fall.png (a curtain that
-falls from a rim: strands above, drops below). From nothing but numbers. Neutral grey whose mean is 0.5 in linear light, the outline in the alpha.
+falls from a rim: strands above, drops below); card_chute.png (fast water on a slope: threads that run down it, joined to itself on all four sides, so that
+cards may follow one another down a curve) and card_chute_start.png (the same threads, each beginning at a height of its own; card_chute goes on below it). From nothing but numbers. Neutral grey whose mean is 0.5 in linear light, the outline in the alpha.
 Usage: python3 tools/make_water_cards.py"""
 import os
 import numpy as np
@@ -66,5 +67,28 @@ def fall():
     s.save()
 
 
-jet()
-fall()
+def chute():
+    s, t = Sheet("chute", 512, 512, 31), Sheet("chute_start", 512, 512, 31)
+    r, TAU, rows = s.chance, 2 * np.pi, s.h * FINE
+    v = (np.arange(rows) + 0.5) / rows  # from the top down
+    wave = lambda low, high, many: sum(r.uniform(low, high) * np.sin(TAU * (n * v + r.uniform())) for n in many)
+    knots = np.array([(k + r.uniform(0.1, 0.9)) / 15 for k in range(15)])
+    for k in range(64):  # threads in loose bundles, blue between them; each swells and thins, some part for a while
+        x = knots[k % 15] + r.normal(0, 0.017) if k < 44 else r.uniform(0, 1)
+        half = r.choice((1.3, 2.1, 3.4), p=(0.5, 0.35, 0.15)) * r.uniform(0.8, 1.3) / 512
+        middle, wide, begin = x + wave(0.0002, 0.001, (1, 2)), half * np.clip(0.8 + wave(0.1, 0.36, (1, 2, 3)), 0, 1.5), r.uniform(0.04, 0.9)
+        tone = r.uniform(178, 206) + wave(2, 6, (1, 2, 4))
+        for sheet, own in ((s, wide), (t, wide * np.clip((v - begin) / 0.16, 0, 1) ** 0.6)):
+            for row in np.nonzero(own * sheet.w * FINE > 1.2)[0]:
+                for side in (-1, 0, 1):
+                    m, w = (middle[row] + side) * sheet.w * FINE, own[row] * sheet.w * FINE
+                    if m + w > 0 and m - w < sheet.w * FINE:
+                        sheet.d.line((m - w, int(row), m + w, int(row)), fill=(int(tone[row]),) * 3 + (255,))
+    s.save()
+    t.save()
+
+
+if __name__ == "__main__":
+    jet()
+    fall()
+    chute()

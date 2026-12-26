@@ -180,10 +180,11 @@ def berth(y, guard=None, m="duvet_m"):
         p["at"] = [p["at"][0], p["at"][1], v(p["at"][2], "zm")]
     boards = []
     if guard:
-        row = lambda q: v(y, f"0.12 * floor(i / {q}) + 0.09")  # the foot of each board
+        high, step = (0.07, 0.12) if guard == 3 else (0.08, 0.13)
+        row = lambda q: v(y, f"{step} * floor(i / {q}) + 0.09")  # the foot of each board
         boards = [box(inner, 0.19, 0.02, [0, v(y, 0.21), f"zm + {sg} * (db - ps) / 2"], "frame", FAR, count=2), box(0.02, 0.19, "db - 2 * ps", [f"{sg} * (w - ps) / 2", v(y, 0.21), "zm"], "frame", FAR, count=2),
-                  box(inner, 0.07, 0.02, [0, row(1), "zm - db / 2 + ps / 2"], "frame", MID, count=guard, round=0.003, hide="left right", grain="x"), box(0.02, 0.07, "db - 2 * ps", [f"{sx} * (w - ps) / 2", row(2), "zm"], "frame", MID, count=f"({guard}) * 2", round=0.003, hide="front back", grain="z"),
-                  box(f"{inner} - gate - 0.004", 0.07, 0.02, ["-side_ * gate / 2", row(1), "zm + db / 2 - ps / 2"], "frame", MID, count=guard, round=0.003, grain="x"), box(0.04, f"0.12 * ({guard}) + 0.02", 0.03, ["side_ * (w / 2 - ps - gate - 0.02)", v(y, 0.04), "zm + db / 2 - ps / 2 + 0.002"], "frame", MID, round=0.003, grain="y")]
+                  box(inner, high, 0.02, [0, row(1), "zm - db / 2 + ps / 2"], "frame", MID, count=guard, round=0.003, hide="left right", grain="x"), box(0.02, high, "db - 2 * ps", [f"{sx} * (w - ps) / 2", row(2), "zm"], "frame", MID, count=f"({guard}) * 2", round=0.003, hide="front back", grain="z"),
+                  box(f"{inner} - gate - 0.004", high, 0.02, ["-side_ * gate / 2", row(1), "zm + db / 2 - ps / 2"], "frame", MID, count=guard, round=0.003, grain="x"), box(0.04, f"{step * guard + 0.04 - (step - high):.3g}", 0.03, ["side_ * (w / 2 - ps - gate - 0.02)", v(y, 0.04), "zm + db / 2 - ps / 2 + 0.002"], "frame", MID, round=0.003, grain="y")]
     return bed_ + soft + boards
 
 
@@ -200,11 +201,11 @@ LONG = length("w", "Comprimento", "Length", 2.04, 1.85, 2.3, "x")
 
 drawer_x, front_z = "-side_ * gate / 2 + dw * (i - 0.5)", "zm + db / 2 - ps / 2 + 0.004"  # the drawers keep clear of the ladder
 bunk = recipe("bunk_bed", "Bunk bed", M + "single mattress 0.88 x 1.88 m up to 14 cm high, 85 to 95 cm between the beds, rail 16 cm or more above the mattress, gaps of up to 7.5 cm, a step every 25 cm", ["w", "h", "d"], [LONG, D(1.0, 0.85, 1.5), H(1.82, 1.65, 2.1), SIDE, switch("lower", "Gavetões embaixo", "Drawers below", False), FRAME("oak_natural"), DUVET("cotton_petrol", "Edredom de cima", "Upper duvet"), DUVET("cotton_mustard", "Edredom de baixo", "Lower duvet", "second"), LINEN()],
-    [POSTS, berth("up", guard=3), berth("0.3", m="second"), ladder("up + 0.4"),
-     on("lower", [box("gate - 0.006", 0.17, 0.018, ["side_ * (w / 2 - ps - gate / 2)", 0.03, front_z], "frame", ALL, round=0.002, grain="x"), box("dw - 0.006", 0.17, 0.018, [drawer_x, 0.03, front_z], "frame", ALL, count=2, round=0.002, grain="x", moves="drawer"), box("dw - 0.085", 0.01, "db - 0.174", [drawer_x, 0.038, "zm + 0.005"], "pine", NEAR, count=2, moves="drawer"),
-        box(0.012, 0.12, "db - 0.16", [f"-side_ * gate / 2 + dw * (floor(i / 2) - 0.5) + {sx} * (dw / 2 - 0.036)", 0.036, "zm"], "pine", NEAR, count=4, moves="drawer", grain="z"), box("dw - 0.0845", 0.12, 0.012, [drawer_x, 0.036, "zm - (db - 0.16) / 2 + 0.007"], "pine", NEAR, count=2, moves="drawer"), box(0.16, 0.018, 0.001, [drawer_x, 0.15, "zm + db / 2 - ps / 2 + 0.0134"], "shadow_gap", NEAR, count=2, moves="drawer")])],
-    dict(HIGH, up="h - 0.42", dw="(w - 2 * ps - gate) / 2"), over=0.02, clear=dict(front=0.7), moving=[dict(id="drawer", name=two("Gavetões", "Drawers"), kind="slide", axis=[0, 0, 1], each=2, open="db - 0.3", seconds=0.8, when="lower")],
-    anchors=[anchor("sleep", "lie", [0, "(i == 0 ? 0.3 : up) + 0.17", "zm"], 90, count=2), anchor("climb", "stand", ["side_ * (w / 2 - ps - gate / 2)", 0, "d / 2 + 0.3"], 180)], facts=[fact("places", "Lugares", "Sleeps", "2"), fact("between", "Altura livre embaixo", "Headroom below", "up - 0.09 - 0.44", "m")])
+    [POSTS, berth("up", guard=2), berth("low_", m="second"), ladder("up + 0.32"),
+     on("lower", [box("gate - 0.006", 0.28, 0.018, ["side_ * (w / 2 - ps - gate / 2)", 0.03, front_z], "frame", ALL, round=0.002, grain="x"), box("dw - 0.006", 0.28, 0.018, [drawer_x, 0.03, front_z], "frame", ALL, count=2, round=0.002, grain="x", moves="drawer"), box("dw - 0.085", 0.01, "db - 0.174", [drawer_x, 0.038, "zm + 0.005"], "pine", NEAR, count=2, moves="drawer"),
+        box(0.012, 0.2, "db - 0.16", [f"-side_ * gate / 2 + dw * (floor(i / 2) - 0.5) + {sx} * (dw / 2 - 0.036)", 0.036, "zm"], "pine", NEAR, count=4, moves="drawer", grain="z"), box("dw - 0.0845", 0.2, 0.012, [drawer_x, 0.036, "zm - (db - 0.16) / 2 + 0.007"], "pine", NEAR, count=2, moves="drawer"), box(0.16, 0.018, 0.001, [drawer_x, 0.26, "zm + db / 2 - ps / 2 + 0.0134"], "shadow_gap", NEAR, count=2, moves="drawer")])],
+    dict({**HIGH, "ps": "0.08"}, up="h - 0.35", low_="0.42", dw="(w - 2 * ps - gate) / 2"), over=0.02, clear=dict(front=0.7), moving=[dict(id="drawer", name=two("Gavetões", "Drawers"), kind="slide", axis=[0, 0, 1], each=2, open="db - 0.3", seconds=0.8, when="lower")],
+    anchors=[anchor("sleep", "lie", [0, "(i == 0 ? low_ : up) + 0.17", "zm"], 90, count=2), anchor("climb", "stand", ["side_ * (w / 2 - ps - gate / 2)", 0, "d / 2 + 0.3"], 180)], facts=[fact("places", "Lugares", "Sleeps", "2"), fact("between", "Altura livre embaixo", "Headroom below", "up - 0.09 - low_ - 0.14", "m")])
 
 book_n = "max(4, round((w - 0.7) / 0.05))"
 loft = recipe("loft_bed", "Loft bed", M + "single mattress 0.88 x 1.88 m at 1.60 m above the floor, clearance of 1.45 to 1.70 m underneath, desk at 74 cm and 50 to 55 cm deep, a step every 25 cm", ["w", "h", "d"], [LONG, D(1.05, 0.9, 1.5), H(2.02, 1.8, 2.4), SIDE, choice("under_", "Embaixo", "Below", "desk", ("desk", "Escrivaninha", "Desk"), ("shelves", "Estante", "Shelves"), ("free", "Livre", "Open")), FRAME("painted_white"), stuff("top", "Tampo e prateleiras", "Top and shelves", "oak_natural", "wood stone", "under_ < 2"), DUVET("cotton_navy"), LINEN()],
