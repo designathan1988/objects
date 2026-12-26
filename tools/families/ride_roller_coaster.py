@@ -1,5 +1,6 @@
 """city.rides, the compact looping coaster: a closed circuit folded in four lanes. Its rails, brackets, beam and train all follow one line, worked out here
 point by point. Drawn after photographs of travelling loop coasters of the seventies. Usage: python tools/families/ride_roller_coaster.py"""
+import json
 import math
 import re
 
@@ -216,36 +217,71 @@ way_ = lambda ks: [line[k]["at"] for k in ks if not line[k]["plain"]]
 aside = lambda outline, out, up=0: [[r4(float(a) + out), r4(float(b) + up)] for a, b in outline]
 
 
+REACH = 1.5  # how far the half turns three and four go on straight past their end
+BENDS = dict(way=two_ + " * -1", cx="i % 2 == 0 ? x3 : x4", cz="i % 2 == 0 ? zf : zg")  # the two half turns are one drawn twice, the other way round
+WAVES = dict(h="floor(i / 3)", way="h == 0 ? 1 : -1", x="h == 0 ? xg + dc * %d * (i %% 3) : xh - de * %d * (i %% 3)" % (STEP, STEP), dx="h == 0 ? dc : 0 - de", ak="hb_ * (h == 0 ? 1 - 0.14 * (i % 3) : 0.62 - 0.08 * (i % 3))", z="h == 0 ? zc : zd")  # and the six low hills one hill six times
+
+
+def bends():
+    """One of the two half turns: its points, and its brackets as (left rail, beam, right rail)."""
+    spot = lambda t, out: [f"cx + way * (r2 {'+' if out >= 0 else '-'} {abs(out)}) * {r4(si(t))}" if out else f"cx + way * r2 * {r4(si(t))}", "yh", f"cz - (r2 {'+' if out >= 0 else '-'} {abs(out)}) * {r4(co(t))}" if out else f"cz - r2 * {r4(co(t))}"]
+    turns = [180 * q / TURN for q in range(TURN + 1)]
+    path = [["cx - way", "yh", "cz - r2"], *[spot(t, 0) for t in turns], [f"cx - way * {REACH}", "yh", "cz + r2"]]
+    return path, [[spot(t, -GAUGE), [*spot(t, 0)[:1], f"yh - {BEAM - 0.14}", spot(t, 0)[2]], spot(t, GAUGE)] for t in turns]
+
+
+def waves():
+    """One of the low hills, the same way."""
+    path, across = [], []
+    for q in range(STEP + 1):
+        t = 360 * q / STEP
+        x, y, steep = f"x + dx * {q}", f"yh + ak * {r4(0.5 - 0.5 * co(t))}", f"atan2(ak * {r4(math.pi * si(t))}, dx * {STEP} * way) * way"
+        path.append([x, y, "z"])
+        across.append([[x, y, f"z - {GAUGE}"], [f"{x} + {BEAM - 0.14} * sin({steep})", f"{y} - {BEAM - 0.14} * cos({steep})", "z"] if abs(si(t)) > 1e-9 else [x, f"{y} - {BEAM - 0.14}", "z"], [x, y, f"z + {GAUGE}"]])
+    return path, across[:-1]
+
+
 def ties():
     """The brackets, one at each point: a bar bent down from rail to rail over the beam, then along inside the rail to the next one."""
     hump = lambda k, out, up: (lambda t: [add(line[k]["at"][0], up * si(t)), add(line[k]["at"][1], up * co(t)), add(line[k]["at"][2], -out)])(math.degrees(math.atan(math.pi * 0.26 * si(360 * (k - at["loop"]) / TURNS))))
-    out = []
-    for ks, place, when in ((range(0, at["loop"] + 1), beside, None), (range(at["loop"], at["out"] + 1), beside, "loop"), (range(at["loop"], at["out"] + 1), hump, "loop == 0"), (range(at["out"], END), beside, None)):
-        near, far = [], []
-        for k in ks:
-            side = GAUGE if k % 2 == 0 else -GAUGE
-            near += [place(k, -side, 0), place(k, 0, 0.14 - BEAM), place(k, side, 0)]
-            if k % 5 == 0:
-                far += [place(k, a, b) for a, b in ((0, -BEAM), (-GAUGE, 0), (GAUGE, 0))]
+    laced = lambda across: [p for q, three in enumerate(across) for p in (three if q % 2 == 0 else three[::-1])]
+    bracket = lambda path, **kw: swept(polygon(0.062, 3, 90), path, [0, 0, 0], "beam", NEAR, **kw)
+    out = [bracket(laced(bends()[1]), count=2, let=BENDS), bracket(laced(waves()[1]), count=6, let=WAVES)]
+    for ks, place, when, lv in ((range(0, at["loop"] + 1), beside, None, MID), (range(at["loop"], at["out"] + 1), beside, "loop", MID), (range(at["loop"], at["out"] + 1), hump, "loop == 0", MID), (range(at["out"], at["lane3"] + 1), beside, None, NEAR), (range(at["brakes"] + 1, END), beside, None, NEAR), (range(at["out"], END), beside, None, [1, 1])):
         kw = dict(when=when) if when else {}
-        out += [swept(polygon(0.062, 3, 90), near, [0, 0, 0], "beam", NEAR, **kw), swept(polygon(0.065, 3, 90), far, [0, 0, 0], "beam", [1, 1], **kw)]
+        if lv != [1, 1]:
+            out.append(bracket(laced([[place(k, -GAUGE, 0), place(k, 0, 0.14 - BEAM), place(k, GAUGE, 0)] for k in ks]), **kw))
+        if lv != NEAR:
+            out.append(swept(polygon(0.065, 3, 90), [place(k, a, b) for k in ks if k % 6 == 0 for a, b in ((0, -BEAM), (-GAUGE, 0), (GAUGE, 0))], [0, 0, 0], "beam", [1, 1], **kw))
     return out
 
 
 def track():
-    near, medium, thick = way_(range(END + 1)), way_(FEW), [[-0.2, -0.71], [0.2, -0.71], [0.2, -0.35], [-0.2, -0.35]]
-    return [*[swept([[f"i - 0.5 + {a}", b] for a, b in polygon(r, n, 90)], path, [0, 0, 0], "rail", lv, count=2) for r, n, path, lv in ((RAIL, 9, near, NEAR), (RAIL * 1.1, 3, medium, [1, 1]))],
-            swept(thick, near, [0, 0, 0], "beam", NEAR), swept(thick, medium, [0, 0, 0], "beam", [1, 1]), swept(aside(flat(1.1, 0.4), 0, -0.3), way_(FEWER), [0, 0, 0], "beam", FAR), ties()]
+    last = [f"x4 + {REACH}", "yh", "za"]
+    pieces = ((way_(range(at["lane3"] + 1)), 1, None), (bends()[0], 2, BENDS), (waves()[0], 6, WAVES), ([last, *way_(range(at["down"], END + 1))], 1, None))
+    medium, thick = way_(FEW), [[-0.2, -0.71], [0.2, -0.71], [0.2, -0.35], [-0.2, -0.35]]
+    rails = lambda r, n, path, lv, many=1, let=None: swept([[f"g - 0.5 + {a}", b] for a, b in polygon(r, n, 90)], path, [0, 0, 0], "rail", lv, count=2 * many, let={**{k: re.sub(r"\bi\b", "j", v) for k, v in (let or {}).items()}, "g": f"floor(i / {many})"} if many == 1 else dict([("j", f"i % {many}"), ("g", f"floor(i / {many})"), *((k, re.sub(r"\bi\b", "j", v)) for k, v in let.items())]))
+    return [*[q for path, many, let in pieces for q in (rails(RAIL, 9, path, NEAR, many, let), swept(thick, path, [0, 0, 0], "beam", NEAR, count=many, let=let))],
+            rails(RAIL * 1.1, 3, medium, [1, 1]), swept(thick, medium, [0, 0, 0], "beam", [1, 1]), swept(aside(flat(1.1, 0.4), 0, -0.3), way_(FEWER), [0, 0, 0], "beam", FAR), ties()]
 
 
 # ------------------------------------------------------------------ what carries it
 def bents(many, x, y, z, h, kind="both", steep="0", push=None, **more):
     """Columns under the beam where the rails are at height y, all in formulas of k: a post on its plate while they are low; higher up two slim legs that
     open downwards, bolted together of lengths, with ties. h: which way the track goes; steep: how it climbs there; push: how far a rolled beam moves its foot aside."""
-    own = dict(**more, hk=h, pk=steep, xk=f"({x}) + {FOOT + 0.05} * sin(pk) * cos(hk)" if steep != "0" else x, zk=z, tk=f"({y}) - {FOOT + 0.05} * cos(pk)" if steep != "0" else f"({y}) - {FOOT + 0.05}", sk="sin(hk)", ck="cos(hk)")
+    level_, away = steep == "0", h in (0, 180)  # `away`: the track runs along x, so the legs spread along z alone
+    own = dict(more) if away else dict(**more, hk=h)
+    if not level_:
+        own["pk"] = steep
+    drop = f"{FOOT + 0.05}"
+    own.update(xk=x if level_ else f"({x}) {'-' if h == 180 else '+'} {drop} * sin(pk)" if away else f"({x}) + {drop} * sin(pk) * cos(hk)", zk=z, tk=f"({y}) - {drop}" if level_ else f"({y}) - {drop} * cos(pk)")
     if push:
         own["xk"], own["zk"] = f"({x}) + ({push}) * sin(hk)", f"({z}) + ({push}) * cos(hk)"
-    leg = lambda way, t, r=0: [f"xk + {way} * {'ok' if t == 0 else '0.2' if t == 1 else f'(0.2 + (ok - 0.2) * {r4(1 - t)})'} * sk", (f"tk * {t} + {r}" if r else f"tk * {t}") if t else "0.25", f"zk + {way} * {'ok' if t == 0 else '0.2' if t == 1 else f'(0.2 + (ok - 0.2) * {r4(1 - t)})'} * ck"]
+
+    def leg(way, t, r=0):
+        out_ = "ok" if t == 0 else "0.2" if t == 1 else f"(0.2 + (ok - 0.2) * {r4(1 - t)})"
+        sign_ = "+" if way > 0 else "-"
+        return ["xk" if away else f"xk {sign_} {out_} * sin(hk)", (f"tk * {t} + {r}" if r else f"tk * {t}" if t != 1 else "tk") if t else "0.25", f"zk {sign_} {out_}" if away else f"zk {sign_} {out_} * cos(hk)"]
 
     def kw(when, k="i", n=1):
         let = {"k": k, **own}
@@ -254,14 +290,15 @@ def bents(many, x, y, z, h, kind="both", steep="0", push=None, **more):
         test = {"low": "tk <= 3.2", "high": "tk > 3.2"}.get(when, when)
         return dict(count=many if n == 1 else f"({many}) * {n}", let=let, **({} if when == "all" or (kind != "both" and when == kind) else {"when": test}))
 
-    out = [box(0.62, 0.07, 0.5, ["xk", "tk - 0.02", "zk"], "metal", NEAR, turn=[0, "hk", "pk * ck"] if steep != "0" else [0, "hk", 0], **kw("all"))]
+    yaw = None if away else [0, "hk", 0]
+    out = [box(0.62, 0.07, 0.5, ["xk", "tk - 0.02", "zk"], "metal", NEAR, turn=yaw if level_ else [0, 0, "0 - pk" if h == 180 else "pk"] if away else [0, "hk", "pk * cos(hk)"], **kw("all"))]
     if kind != "high":
-        out += [prism("tk - 0.2", polygon(0.13, 8), ["xk", "0.2 + (tk - 0.2) / 2", "zk"], "metal", MID, turn=[-90, 0, 0], **kw("low")), box(0.8, 0.25, 0.8, ["xk", 0, "zk"], "concrete_fair", MID, turn=[0, "hk", 0], hide="bottom", **kw("low"))]
+        out += [prism("tk - 0.2", polygon(0.13, 8), ["xk", "0.2 + (tk - 0.2) / 2", "zk"], "metal", MID, turn=[-90, 0, 0], **kw("low")), box(0.8, 0.25, 0.8, ["xk", 0, "zk"], "concrete_fair", MID, turn=yaw, hide="bottom", **kw("low"))]
     if kind != "low":
         frame = [leg(-1, 0), leg(-1, 1), leg(1, 1), leg(1, 0)]
-        out += [tube("rk", frame, [0, 0, 0], "metal", MID, **kw("high")), box(0.95, 0.25, 0.95, [f"xk + {two_} * ok * sk", 0, f"zk + {two_} * ok * ck"], "concrete_fair", MID, turn=[0, "hk", 0], hide="bottom", **kw("high", "floor(i / 2)", 2)),
+        out += [tube("rk", frame, [0, 0, 0], "metal", MID, **kw("high")), box(0.95, 0.25, 0.95, ["xk", 0, f"zk + {two_} * ok"] if away else [f"xk + {two_} * ok * sin(hk)", 0, f"zk + {two_} * ok * cos(hk)"], "concrete_fair", MID, turn=yaw, hide="bottom", **kw("high", "floor(i / 2)", 2)),
                 *[tube("rk + 0.06", [leg(way, 0.5), leg(way, 0.5, 0.1)], [0, 0, 0], "metal", NEAR, **kw("tk > 8")) for way in (-1, 1)], *[bar(0.06, [leg(-1, t), leg(1, t)], [0, 0, 0], "metal", NEAR, **kw(when)) for t, when in ((0.36, "tk > 4.5"), (0.7, "tk > 11"))]]
-    return out + [box("tk > 6 ? 0.5 : 0.28", "tk", 0.24, ["xk", 0, "zk"], "metal", FAR, turn=[0, "hk", 0], hide="top bottom", **kw("tk > 1.7"))]
+    return out + [box("tk > 6 ? 0.5 : 0.28", "tk", 0.24, ["xk", 0, "zk"], "metal", FAR, turn=yaw, hide="top bottom", **kw("tk > 1.7"))]
 
 
 def supports():
@@ -528,7 +565,8 @@ def yard():
     out = [box("w - 0.12", 0.03, "d - 0.12", [0, 0, 0], "gravel", ALL, hide="bottom", joined=True)]
     for path in (round_, front):
         out += [rod(0.02, path, [0, "i == 0 ? 1.12 : 0.12 + 0.25 * (i - 1)", 0], "metal", NEAR, count=5), rod(0.025, path, [0, 1.12, 0], "metal", [1, 1]), swept(flat(0.03, 0.12), path, [0, 1.24, 0], "pa", MID), swept([[-0.02 if path is round_ else 0.02, 0.06 if path is round_ else -0.06], [-0.02 if path is round_ else 0.02, -0.06 if path is round_ else 0.06], [0, -0.06 if path is round_ else 0.06], [0, 0.06 if path is round_ else -0.06]], path, [0, 1.24, 0], "bulbs_warm", MID, fit=True, when="lit")]
-    out += [box(0.06, 1.2, 0.06, [f"{x0} + (w - 0.12) * i / nx_", 0, z0], "metal", NEAR, count="nx_ + 1", hide="bottom"), box(0.06, 1.2, 0.06, [f"{x0} + (w - 0.12) * i / nx_", 0, z1], "metal", NEAR, count="nx_ + 1", hide="bottom", let=dict(xf=f"{x0} + (w - 0.12) * i / nx_"), when="abs(xf - gl_) > 1 && abs(xf - gr_) > 1.1"), box(0.06, 1.2, 0.06, [f"{two_} * (w / 2 - 0.06)", 0, f"{z0} + (d - 0.12) * (floor(i / 2) + 1) / nz_"], "metal", NEAR, count="2 * nz_ - 2", hide="bottom")]
+    stakes = lambda a, b, bays: rod(0.028, [[*(f"{p} + ({q} - {p}) * {r4(k / bays)}" if p != q else p for p, q in zip(a, b))][:1] + [y] + [f"{a[1]} + ({b[1]} - {a[1]}) * {r4(k / bays)}" if a[1] != b[1] else a[1]] for k in range(bays + 1) for y in ((0, 1.12) if k % 2 == 0 else (1.12, 0))], [0, 0, 0], "metal", NEAR)
+    out += [stakes((x0, z0), (x1, z0), 17), stakes((x0, z0), (x0, z1), 7), stakes((x1, z0), (x1, z1), 7), stakes(("(gr_ + 1)", z1), (x1, z1), 9), stakes(("(gl_ + 0.9)", z1), ("(gr_ - 1)", z1), 6), stakes((x0, z1), ("(gl_ - 0.9)", z1), 1)]
     out += [box(0.12, 1.35, 0.12, ["i == 0 ? gl_ - 0.9 : i == 1 ? gl_ + 0.9 : i == 2 ? gr_ - 1 : gr_ + 1", 0, z1], "pa", MID, count=4, round=0.01)]
     for text, x, m, back in (("ENTER", "gr_", "enamel_cream", "enamel_green"), ("EXIT", "gl_", "enamel_cream", "enamel_red")):  # a board over each gate
         out += [post(0.05, 2.75, [f"{x} + {two_} * {1.0 if x == 'gr_' else 0.9}", 0, z1], "enamel_cream", MID, count=2), box(2.1, 0.52, 0.08, [x, 2.4, z1], back, MID, round=0.02), box(2.0, 0.12, 0.03, [x, 2.94, z1], "bulbs_warm", MID, fit=True, when="lit"), *plain_name(text, 0.3, x, 2.51, f"{z1} + 0.05", m)]
@@ -537,11 +575,11 @@ def yard():
     return on("fence", out)
 
 
-far_of = "(xc_ - xl) + 0.31 * (yc - yb) + 12.5 + ls + 5.5 + pi * (r1 + 3 * r2) + ld_ + 0.55 * (yt - yv) + la_ + 2.2 * ha_ * ha_ / la_ + (loop ? 2.9 * hl : 13) + lc_ + le_ + 18 * hb_ * hb_ / lc_ + 8"
+far_of = "(xc_ - xl) + 0.31 * (yc - yb) + 14.9 + ls + 5.5 + pi * (r1 + 3 * r2) + ld_ + 0.55 * (yt - yv) + la_ + 2.2 * ha_ * ha_ / la_ + (loop ? 3.32 * hl : 13) + lc_ + le_ + 18 * hb_ * hb_ / lc_ + 8"
 
 
 SUMS = dict(za="d / 2 - 5.4", zb="3.4 - d / 2", lead="loop ? 2.5 : 0", zo="zb - lead", r1="(za - zb) / 2", r2="(za - zo) / 6", zc="zo + 2 * r2", zd="zc + 2 * r2", zm="(za + zb) / 2", ze="(zo + zc) / 2", zf="(zc + zd) / 2", zg="(zd + za) / 2", yb="1", yh="2.2", x2="2 + r2 - w / 2", x4="x2", xs="x4 + 12", ls="max(11.7, 2.5 * cars + 2.2)", xl="xs + ls + 1.2", xr="w / 2 - 3.4 - r1", x3="xr + 1.5",
-            ll_="xr - 7.2 - xl", xc_="xl + ll_ + 1.6", yc="min(h - 3.6, yb + ll_ / 1.5)", yt="yc - 2.4", up="yc - yb", xg="x2 + 1.5", xh="x3 - 1.5", hl="0.7 * yc", lr_=f"lead / hl / {REF}", rl_=f"{r4(ROLL)} * lr_", pt_="0 - atan2(rl_, sqrt(32400 - rl_ * rl_))", yv="yh - pi * r2 * tan(pt_)", xd="xr - 0.8", dn="yv - yt", ld_="1.02 * (yt - yv)", fw=f"loop ? hl * {r4(FORWARD)} : 12", xf_="xd - ld_", xq="x2 + 1.2 + fw", la_="xd - ld_ - xq - 1", ha_="min(0.46 * yc, 0.3 * la_, 0.66 * yt - yv)", lc_="x3 - x2 - 2.5", le_="x3 - 2.5 - x4", da="la_ / 28", dc=f"lc_ / {3 * STEP}", de=f"le_ / {3 * STEP}", hb_="min(0.42 * yc, 0.072 * lc_)", ca="ls * 0.075", cb="hl * 0.135", yp="yb + 0.2", yr_="yp + 2.75", nd_="clamp(round(ld_ / 5), 2, 4)", nl_="max(4, round(ll_ * 0.66 / 4.2) + 1)", nx_="round(w / 6)", nz_="round(d / 6)", nr_="round(ll_ / 3)", nf_="max(4, round(ll_ / 5.2))", nb_="round(ls / 2.4)", np_="max(3, round(ls / 4.6) + 1)", nh_="round((ls + 0.9) / 1.2)", gl_="xs - 11.6 * yp + 0.4", gr_="xs + ls + 3.2")
+            ll_="xr - 7.2 - xl", xc_="xl + ll_ + 1.6", yc="min(h - 3.6, yb + ll_ / 1.5)", yt="yc - 2.4", up="yc - yb", xg="x2 + 1.5", xh="x3 - 1.5", hl="0.7 * yc", lr_=f"lead / hl / {REF}", rl_=f"{r4(ROLL)} * lr_", pt_="0 - atan2(rl_, sqrt(32400 - rl_ * rl_))", yv="yh - pi * r2 * tan(pt_)", xd="xr - 0.8", dn="yv - yt", ld_="1.02 * (yt - yv)", fw=f"loop ? hl * {r4(FORWARD)} : 12", xf_="xd - ld_", xq="x2 + 1.2 + fw", la_="xd - ld_ - xq - 1", ha_="min(0.46 * yc, 0.3 * la_, 0.66 * yt - yv)", lc_="x3 - x2 - 2.5", le_="x3 - 2.5 - x4", da="la_ / 28", dc=f"lc_ / {3 * STEP}", de=f"le_ / {3 * STEP}", hb_="min(0.42 * yc, 0.072 * lc_)", ca="ls * 0.075", cb="hl * 0.135", yp="yb + 0.2", yr_="yp + 2.75", nd_="clamp(round(ld_ / 5), 2, 4)", nl_="max(4, round(ll_ * 0.66 / 4.2) + 1)", nr_="round(ll_ / 3)", nf_="max(4, round(ll_ / 5.2))", nb_="round(ls / 2.4)", np_="max(3, round(ls / 4.6) + 1)", nh_="round((ls + 0.9) / 1.2)", gl_="xs - 11.6 * yp + 0.4", gr_="xs + ls + 3.2")
 
 coaster = recipe("roller_coaster_track", "Looping roller coaster", M + "montanha-russa desmontável com volta completa: 77 x 31,5 m, 24,5 m de altura, volta de 14 m, subida por corrente, 77 km/h, trens de 5 a 7 carros de 4 lugares; bitola de 1,00 m, colunas a cada 4 a 8 m, rampa de 1:12", ["w", "max(yc + 3.6, loop && sign ? yv + 1.7 + 1.16 * hl : 0)", "d"],
     [length("w", "Comprimento", "Length", 88, 84, 104, "x"), length("d", "Largura", "Width", 34, 32, 40, "z"), length("h", "Altura com as bandeiras", "Height with its flags", 25, 17, 32, "y"), switch("loop", "Volta completa (looping)", "Vertical loop", True), count("cars", "Carros do trem", "Cars in the train", 5, 3, 6), PAINT("rail", "Trilhos", "Rails", "enamel_yellow"), PAINT("beam", "Viga do trilho", "Track beam", "enamel_yellow"), PAINT("ring", "Anel da volta", "Loop girder", "enamel_blue", "loop"), PAINT("metal", "Colunas", "Columns", "enamel_cream"), PAINT("shell", "Carros", "Cars", "enamel_red"),
@@ -567,6 +605,16 @@ def slim(r):
             x = re.sub(a, b, x)
         return float(x) if re.fullmatch(r"-?\d+\.\d+", x) else int(x) if re.fullmatch(r"-?\d+", x) else x
 
+    def used(p):
+        while "let" in p:
+            rest = json.dumps(p)
+            keep = [l for l in p["let"] if len(re.findall(rf"\b{l['id']}\b", rest)) > 1]
+            if len(keep) == len(p["let"]):
+                break
+            p = {**p, "let": keep} if keep else {k: v for k, v in p.items() if k != "let"}
+        return p
+
+    r = {**r, "parts": [used(p) for p in r["parts"]]}
     return {**r, "let": short(r["let"]), "parts": short(r["parts"]), "moving": [{k: v if k in ("name", "say") else short(v) for k, v in m.items()} for m in r["moving"]]}
 
 

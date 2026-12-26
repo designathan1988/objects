@@ -12,14 +12,15 @@ WALL = 2.10  # how high the cage is
 # ------------------------------------------------------------------ the cage: panels of three places, each bulging outwards between its posts
 RP = "(rr - 0.24)"  # the posts stand on this radius
 BULGE = ((0, 0), (0.16, 0.62), (0.34, 0.95), (0.5, 1.0), (0.66, 0.95), (0.84, 0.62))
+BROAD = ((0, 0), (0.28, 0.88), (0.72, 0.88))  # the same for the middle distance
 
 
-def scallop(more=0.0, y=0.0, cut=(0, 1), deep=0.19, sag=0.0):
+def scallop(more=0.0, y=0.0, cut=(0, 1), deep=0.19, sag=0.0, form=BULGE):
     """A path along the wall of one panel, over its three places, `more` metres outside it. `cut` keeps a part of one place only (the slot is `q_`)."""
     whole = cut == (0, 1)
     out = []
     for s in range(3) if whole else (0,):
-        for t, f in BULGE:
+        for t, f in form:
             if cut[0] <= t <= cut[1]:
                 a = f"da * {round(s - 1.5 + t, 3)}" if whole else f"da * (q_ + {round(t - 0.5, 3)})"
                 r = f"({RP} + {round(more + deep * f, 4)})"
@@ -29,16 +30,30 @@ def scallop(more=0.0, y=0.0, cut=(0, 1), deep=0.19, sag=0.0):
     return out
 
 
+
+
+def grid(low, high, wires=6):
+    """One wire that goes up and down along the wall of a panel: with the hoops across it, the wire mesh."""
+    out, line = [], [(s + t, f) for s in range(3) for t, f in BULGE] + [(3, 0)]
+    for q in range(3 * wires):
+        t = (q + 0.5) / wires
+        (t0, f0), (t1, f1) = next((a, b) for a, b in zip(line, line[1:]) if a[0] <= t <= b[0])
+        f, a = f0 + (f1 - f0) * (t - t0) / (t1 - t0), f"da * {round(t - 1.5, 4)}"
+        out += [[f"({RP} + {round(0.19 * f, 4)}) * sin({a})", y, f"({RP} + {round(0.19 * f, 4)}) * cos({a})"] for y in ((low, high) if q % 2 == 0 else (high, low))]
+    return out
+
+
 slab = lambda thick, high: [[-thick / 2, 0], [thick / 2, 0], [thick / 2, high], [-thick / 2, high]]  # an upright sheet, drawn along a path
 swept = lambda section, path, y, m, lv=NEAR, **k: part("tube", m, lv, [0, y, 0], points=section, path=path, **k)
 at_post = lambda more, y: [f"({RP} + {more}) * sin(da * (j - 1.5))", y, f"({RP} + {more}) * cos(da * (j - 1.5))"]
 SLOT = dict(q_="j - 1")
 panel = [
-    swept(slab(0.006, 1.62), scallop(), 0.44, "cage_mesh", MID), swept(slab(0.02, 0.40), scallop(), 0.02, ["pa", "pb"], MID, pick="k"),
-    swept(SECTION(0.021, 4), scallop(0.012), "j == 0 ? 0.43 : j == 1 ? 0.98 : j == 2 ? 1.52 : 2.08", ["pa", "pb"], NEAR, count=4, pick="k"), swept(SECTION(0.008, 3), scallop(0.004), "0.70 + 0.56 * j", ["pa", "pb"], NEAR, count=3, pick="k"),
+    swept(slab(0.006, 1.62), scallop(form=BROAD), 0.44, "cage_mesh", [1, 1]), swept(slab(0.02, 0.40), scallop(form=BROAD), 0.02, ["pa", "pb"], [1, 1], pick="k"),
+    swept(SECTION(0.005, 3), grid(0.44, 2.07), 0, ["pa", "pb"], NEAR, pick="k"), swept(slab(0.02, 0.40), scallop(), 0.02, ["pa", "pb"], NEAR, pick="k"),
+    swept(SECTION(0.021, 4), scallop(0.012), "j == 0 ? 0.43 : j == 1 ? 0.98 : j == 2 ? 1.52 : 2.08", ["pa", "pb"], NEAR, count=4, pick="k"), swept(SECTION(0.008, 3), scallop(0.004), "0.61 + 0.182 * (j + (j > 1 ? 1 : 0) + (j > 3 ? 1 : 0))", ["pa", "pb"], NEAR, count=6, pick="k"),
     box(0.055, WALL, 0.055, at_post(0, 0), ["pa", "pb"], MID, count=4, pick="k", turn=[0, "da * (j - 1.5)", 0], hide="top bottom"),
     # the board one leans on: painted outside, padded inside
-    swept(slab(0.03, 1.28), scallop(-0.03, 0, (0.16, 0.84)), 0.58, ["pc", "pa"], MID, count=3, pick="k", let=SLOT), swept(slab(0.06, 1.24), scallop(-0.075, 0, (0.16, 0.84)), 0.60, "seat", NEAR, count=3, let=SLOT),
+    swept(slab(0.03, 1.28), scallop(-0.03, 0, (0.16, 0.84)), 0.58, ["pc", "pa"], NEAR, count=3, pick="k", let=SLOT), swept(slab(0.05, 1.28), scallop(-0.03, 0, (0.2, 0.8), form=BROAD), 0.58, ["pc", "pa"], [1, 1], count=3, pick="k", let=SLOT), swept(slab(0.06, 1.24), scallop(-0.075, 0, (0.16, 0.84)), 0.60, "seat", NEAR, count=3, let=SLOT),
     # an ornament on the low sheet
     prism(0.02, star(0.155, 0.065, 5), [f"({RP} + 0.202) * sin(da * q_)", 0.22, f"({RP} + 0.202) * cos(da * q_)"], ["pd", "pc"], NEAR, count=3, pick="k", let=SLOT, turn=[0, "da * (j - 1)", 0]),
     # what one holds, and the strap across each place
@@ -60,21 +75,21 @@ petal = [[-0.10, 0], [0.10, 0], [0.135, 0.30], [0.115, 0.62], [0.06, 0.84], [0, 
 wheel = [
     # rim, floor and its underside
     lathe([["rr - 0.08", YU], ["rr", YU], ["rr", YF + 0.02], ["rr - 0.08", YF + 0.02]], [0, 0, 0], "pc", ALL), lamps([lathe([["rr - 0.06", YU + 0.04], ["rr + 0.006", YU + 0.04], ["rr + 0.006", YU + 0.16]], [0, 0, 0], "bulbs_warm", MID)]),
-    lathe([["rr - 0.07", YF], ["ri", YF], ["ri", YF - 0.06], ["rr - 0.07", YF - 0.06]], [0, 0, 0], "tread_bright", ALL), lathe([["ri + 0.01", YF + 0.012], ["ri - 0.05", YF + 0.012], ["ri - 0.05", YF - 0.12], ["ri + 0.01", YF - 0.12]], [0, 0, 0], "pc", MID),
+    lathe([["rr - 0.07", YF], ["ri", YF], ["ri", YF - 0.06], ["rr - 0.07", YF - 0.06]], [0, 0, 0], "tread_bright", ALL), lathe([["ri", YF - 0.062], ["rr - 0.07", YF - 0.062]], [0, 0, 0], ["pa", "pb"], ALL, count="ng", pick="i", sweep="360 / ng", turn=[0, "(i + 0.5) * 360 / ng - 180", 0]), lathe([["ri + 0.01", YF + 0.012], ["ri - 0.05", YF + 0.012], ["ri - 0.05", YF - 0.12], ["ri + 0.01", YF - 0.12]], [0, 0, 0], "pc", MID),
     lathe([["rr - 0.07", YF + 0.003], ["rr - 0.13", YF + 0.003]], [0, 0, 0], "safety_yellow", NEAR), lathe([["ri + 0.14", YF + 0.003], ["ri + 0.08", YF + 0.003]], [0, 0, 0], "safety_yellow", NEAR),
     # spokes: plates with openings, a flange beneath, bulbs above and below
     ring("ng", "(k + 0.5) * 360 / ng - 90", 0, 0, [prism(0.05, [[0.4, YU], ["rr - 0.08", YU], ["rr - 0.08", YF - 0.07], ["ri", YF - 0.04], [0.4, f"{cone('0.4')} + 0.03"]], [0, 0, 0], "metal", MID, turn=[0, -90, 0], holes=[truss("0.72", "0.44 * ri - 0.04"), truss("0.44 * ri + 0.04", "0.70 * ri - 0.04"), truss("0.70 * ri + 0.04", "0.92 * ri", 0.06)]), box(0.14, 0.014, "rr - 0.5", [0, YU - 0.002, "(rr + 0.32) / 2"], "metal", NEAR)]),
     lamps(ring("ng", "(k + 0.5) * 360 / ng - 90", 0, 0, [box(0.12, 0.03, "(ri - 0.7) / cos(tilt)", [0, f"{cone('(ri + 0.6) / 2')} + 0.03", "(ri + 0.6) / 2"], "bulbs_warm", MID, turn=["tilt", 0, 0], hide="bottom"), box(0.12, 0.014, "ri - 0.62", [0, YU - 0.018, "(ri + 0.62) / 2"], ["bulbs_white", "bulbs_red"], MID, pick="k", hide="top")])),
-    fans, lathe([["0.5", f"{cone('0.5')} - 0.012"], ["ri * 0.90", f"{cone('ri * 0.90')} - 0.012"]], [0, 0, 0], "pc", ALL), lathe([["ri * 0.90", cone("ri * 0.90")], ["0.5", cone("0.5")]], [0, 0, 0], "pd", FAR),
+    fans, lathe([["0.5", f"{cone('0.5')} - 0.012"], ["ri * 0.90", f"{cone('ri * 0.90')} - 0.012"]], [0, 0, 0], "pd", ALL), lathe([["ri * 0.90", cone("ri * 0.90")], ["0.5", cone("0.5")]], [0, 0, 0], "pd", FAR),
     ring("ng", "k * 360 / ng - 90", 0, 0, [bar(0.022, [["0 - 0.62 * ri * tan(180 / ng)", YU + 0.05, "0.62 * ri"], ["0.62 * ri * tan(180 / ng)", YU + 0.05, "0.62 * ri"]], [0, 0, 0], "metal", NEAR)]),
     # hub, tower and its crown of petals, cables to the cage
     lathe([[0.36, YU - 0.09], [0.6, YU - 0.09], [0.6, YU - 0.02], [0.5, YU], [0.5, "yc - 0.02"], [0.6, "yc"], [0.6, "yc + 0.06"], [0.2, "yc + 0.06"]], [0, 0, 0], "metal", MID), ring(16, "k * 22.5", 0.555, "yc + 0.06", [box(0.035, 0.025, 0.035, [0, 0, 0], "steel", NEAR, hide="bottom")]),
     lathe([[0.27, "yc + 0.06"], [0.24, "yc + 0.16"], [0.44, "yt"], [0.50, "yt + 0.04"], [0.46, "yt + 0.10"], [0, "yt + 0.10"]], [0, 0, 0], "pc", ALL), lathe([[0.43, "yt - 0.04"], [0.49, "yt - 0.02"], [0.49, "yt + 0.05"], [0.42, "yt + 0.07"]], [0, 0, 0], "metal", NEAR), cyl(0.30, 0.80, [0, "yt + 0.08", 0], "pa", NEAR, top=0.24, hide="bottom"),
     ring(12, "k * 30", 0.355, "yt + 0.06", [prism(0.025, petal, [0, 0, 0], "pd", MID, turn=[5, 0, 0])]), lamps(ring(12, "k * 30", 0.375, "yt + 0.10", [box(0.12, 0.72, 0.025, [0, 0, 0.03], ["bulbs_warm", "bulbs_red"], MID, turn=[5, 0, 0], pick="k", hide="back top bottom")])),
     lamps(ring(10, "k * 36", 0, 0, [box(0.12, "(yt - yc - 0.2) / cos(flare)", 0.02, [0, "yc + 0.17", "0.355"], "bulbs_white", MID, turn=["flare", 0, 0], hide="back top bottom")])),
-    ring(others, group_at, 0, 0, [part("tube", "steel", NEAR, [0, 0, 0], points=SECTION(0.008, 3), path=[[0, "yt - 0.02", 0.46], [0, YF + WALL - 0.02, f"{RP} * cos(da / 2)"]])]),
+    ring(others, group_at, 0, 0, [part("tube", "graphite", NEAR, [0, 0, 0], points=SECTION(0.008, 3), path=[[0, "yt - 0.02", 0.46], [0, YF + WALL - 0.02, f"{RP} * cos(da / 2)"]])]),
     # the guard round the middle
-    ring("ng", "k * 360 / ng - 90", "(ri + 0.04) * cos(180 / ng)", YF, [prism(0.018, plate, [0, 0, 0], "pd", NEAR, holes=slots(9)), prism(0.018, plate, [0, 0, 0], "pd", [1, 1], holes=slots(3)), box("2 * gh", 0.04, 0.05, [0, 1.0, 0], "pd", MID)]), ring("ng", "(k + 0.5) * 360 / ng - 90", "ri + 0.04", YF, [box(0.05, 1.04, 0.05, [0, 0, 0], "pd", NEAR, hide="bottom")]),
+    ring("ng", "k * 360 / ng - 90", "(ri + 0.04) * cos(180 / ng)", YF, [prism(0.018, plate, [0, 0, 0], "pd", NEAR, holes=slots(9)), prism(0.018, plate, [0, 0, 0], "pd", [1, 1], holes=slots(2)), box("2 * gh", 0.04, 0.05, [0, 1.0, 0], "pd", MID)]), ring("ng", "(k + 0.5) * 360 / ng - 90", "ri + 0.04", YF, [box(0.05, 1.04, 0.05, [0, 0, 0], "pd", NEAR, hide="bottom")]),
     ring(others, group_at, 0, YF, [panel, panel_lamps]), ring(others, group_at, f"{RP} * cos(da * 1.5) + 0.10", YF + WALL + 0.01, [crest, crest_lamps]),
     # far away
     ring(others, group_at, 0, YF, [swept(slab(0.05, 1.2), [[f"{RP} * sin(da * {t})", 0, f"{RP} * cos(da * {t})"] for t in (-1.4, 0, 1.4)], 0.6, ["pa", "pb"], FAR, pick="k"), swept(slab(0.05, 0.4), [[f"{RP} * sin(da * {t})", 0, f"{RP} * cos(da * {t})"] for t in (-1.5, 1.5)], 0, ["pa", "pb"], FAR, pick="k"), swept(slab(0.05, 0.3), [[f"{RP} * sin(da * {t})", 0, f"{RP} * cos(da * {t})"] for t in (-1.5, 1.5)], WALL, ["pa", "pc"], FAR, pick="k")]), lathe([[0.36, "yt"], [0.48, "yt + 0.4"], [0.2, "yt + 1.0"]], [0, 0, 0], "pd", FAR),
@@ -185,20 +200,20 @@ def barriers(x, z, yaw, long, many):
     gap = lambda q, n: [[f"0 - hb + 0.012 + (2 * hb - 0.012) * {q} / {n}", 0.24], [f"0 - hb + (2 * hb - 0.012) * {q + 1} / {n}", 0.24], [f"0 - hb + (2 * hb - 0.012) * {q + 1} / {n}", 1.05], [f"0 - hb + 0.012 + (2 * hb - 0.012) * {q} / {n}", 1.05]]
     bars = lambda n, lv: prism(0.014, [["0 - hb", 0.2], ["hb", 0.2], ["hb", 1.07], ["0 - hb", 1.07]], at, "bars", lv, count=many, let=own, turn=[0, yaw, 0], holes=[gap(q, n) for q in range(n)])
     disc = lambda r, deep, m, lv=NEAR: prism(deep, star(r, r, 8), [at[0], 0.66, at[2]], m, lv, count=many, let=own, turn=[0, yaw, 0], pick="i")
-    return [pipe(0.021, frame, at, "bars", MID, d=0, count=many, let=own, turn=[0, yaw, 0]), bars(13, NEAR), bars(4, [1, 1]), box(0.06, 0.03, 0.5, [f"{at[0]} + {SIDE_K} * hb * 0.8 * {co(yaw)}", 0, f"{at[2]} - {SIDE_K} * hb * 0.8 * {si(yaw)}"], "bars", NEAR, count=f"2 * ({many})", let=dict(hb=own["hb"], gone=f"{step} * (floor(i / 2) + 0.5)"), turn=[0, yaw, 0]),
+    return [pipe(0.021, frame, at, "bars", MID, d=0, count=many, let=own, turn=[0, yaw, 0]), bars(13, NEAR), bars(3, [1, 1]), box(0.06, 0.03, 0.5, [f"{at[0]} + {SIDE_K} * hb * 0.8 * {co(yaw)}", 0, f"{at[2]} - {SIDE_K} * hb * 0.8 * {si(yaw)}"], "bars", NEAR, count=f"2 * ({many})", let=dict(hb=own["hb"], gone=f"{step} * (floor(i / 2) + 0.5)"), turn=[0, yaw, 0]),
             disc(0.21, 0.03, ["pa", "pc"], MID), disc(0.165, 0.04, "pb"), prism(0.05, star(0.145, 0.06, 5), [at[0], 0.66, at[2]], ["pc", "pa"], NEAR, count=many, let=own, turn=[0, yaw, 0], pick="i"),
             box(f"({long})", 0.06, 0.03, [f"{x} + ({long}) / 2 * {co(yaw)}", 1.04, f"{z} - ({long}) / 2 * {si(yaw)}"], "bars", FAR, turn=[0, yaw, 0])]
 
 
 SIDE_K = "(i % 2 == 0 ? -1 : 1)"
-hw = "(w / 2 - 0.08)"
+hw = "(w / 2 - 0.16)"
 rest = f"({hw} - {XL} - 0.66)"  # from the gate to the corner
 fence = [barriers(f"{XL} + 0.66", hw, 0, rest, "round(rest_ / 2.3)"), barriers(f"0 - {hw}", hw, 0, f"({hw} + {XL} - 0.66)", 1), barriers(hw, hw, 90, f"2 * {hw}", "round(w / 2.4)"), barriers(f"0 - {hw}", f"0 - {hw}", -90, f"2 * {hw}", "round(w / 2.4)"), barriers(hw, f"0 - {hw}", 180, rest, "round(rest_ / 2.3)"), barriers(f"{XL} - 0.66", f"0 - {hw}", 180, f"({hw} + {XL} - 0.66)", 1)]
 GATES = [(f"{XL} - 0.62", hw, 0, "ENTER", ("Entrada", "Way in")), (f"{XL} + 0.62", f"0 - {hw}", 180, "EXIT", ("Saída", "Way out"))]
 gates = [rides_on(f"gate{q}", at_(x, 0.04, z, leaf(text), str(yaw))) for q, (x, z, yaw, text, _) in enumerate(GATES)]
 
 # ------------------------------------------------------------------ the sign: a lit board low in front of the wheel, its frame full of bulbs
-ZS, SW, SH, SY = "(rr + 2.36)", 3.6, 2.04, 0.62  # its plane; how wide and tall it is; its foot
+ZS, SW, SH, SY = "(rr + 2.32)", 3.6, 2.04, 0.94  # its plane; how wide and tall it is; its foot
 
 
 def strokes(text, cap, x, y, z, m, r, lv):
@@ -247,7 +262,7 @@ ride = recipe("round_up", "Round up", "Medidas de mercado: brinquedo tipo Round-
     [trailer, machine, rides_on("spin", wheel), wings, landing, fence, gates, sign, kiosk],
     dict(rr="w / 2 - 2.75", ri="rr - 1.55", ng="clamp(round(2 * pi * rr / 2.4), 9, 14)", da="120 / ng", bl=f"clamp(rr - ({YH} + {round(YU - 0.02 - YH, 3)} * cos(lean) - 0.28) / sin(lean), rr * 0.55, rr - 1.1)", yc=f"{YF} + 0.52", slope="0.55 / (ri - 0.5)", tilt="atan2(0.55, ri - 0.5)", yt="h - 1.02", flare="atan2(0.2, yt - yc - 0.16)",
          gw=f"{RP} * sin(da * 1.5) * 0.985", gh="(ri + 0.04) * sin(180 / ng) - 0.03", lw=f"{XH} - 0.03", asn="atan2(1.25, sqrt((rr + 0.05) * (rr + 0.05) - 1.5625))", gl="1.18", rest_=rest, kx="w / 2 - 1.62"),
-    over=0.14, loose=True, clear=dict(front=2),
+    over=0.16, loose=True, clear=dict(front=2),
     moving=[*MOVES, *[dict(id=f"gate{q}", name=two(*what), kind="hinge", axis=[0, 1, 0], at=[x, 0, z], open=92, seconds=1.2) for q, (x, z, _, _, what) in enumerate(GATES)]],
     lights=[dict(moves="spin", at=["ri * 0.8 * sin(i * 120)", 3.1, "ri * 0.8 * cos(i * 120)"], count=3, lumens=2600, kelvin=2900, when="lit"), dict(moves="spin", at=["ri * 0.6 * sin(i * 180)", 1.4, "ri * 0.6 * cos(i * 180)"], count=2, lumens=1500, kelvin=2900, when="lit"), dict(at=[0, 2.0, "rr + 4.2"], lumens=1200, kelvin=2900, when="lit"), dict(at=[XL, YP + 1.9, 0], lumens=900, kelvin=2900, when="lit"), dict(at=["kx", 2.2, "kx"], lumens=600, kelvin=2900, when="lit")],
     anchors=[anchor("ride", "stand", [f"({RP} - 0.25) * sin({spot})", YF, f"({RP} - 0.25) * cos({spot})"], f"{spot} + 180", count="3 * (ng - 1)"), anchor("way_in", "stand", [XL, YP, 0.6], 90), anchor("operator", "hand", ["kx - 0.45", KF + 1.0, "kx - 0.45"], 225)],

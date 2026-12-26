@@ -3,7 +3,7 @@
  "name": {"pt": "Placa de advertência", "en": "Warning sign"},
  "group": "city.signals",
  "place": "ground",
- "source": "Brazilian Traffic Signing Manual (CONTRAN), warning signs A-2, A-6, A-14, A-18, A-24 (orange background), A-25 and A-28: losango amarelo com orla preta, lado de 45 a 60 cm ou mais em via rápida, post of 5 to 7.5 cm, lower edge between 2.00 and 2.50 m in town",
+ "source": "Brazilian Traffic Signing Manual (CONTRAN), warning signs A-2, A-6, A-14, A-18, A-24 (orange background), A-25 and A-28: yellow diamond with a black border, side of 45 to 60 cm or more on a fast road, post of 5 to 7.5 cm, lower edge between 2.00 and 2.50 m in town",
  "box": ["w * 1.41421", "yc + w * 0.70711", 0.14],
  "fixed": "z",
  "over": 0.09,

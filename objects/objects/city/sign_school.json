@@ -3,7 +3,7 @@
  "name": {"pt": "Placa de escola", "en": "School sign"},
  "group": "city.signals",
  "place": "ground",
- "source": "Brazilian Traffic Signing Manual (CONTRAN), A-33a School zone and A-33b Marked school crossing: losango amarelo com orla preta, lado de 45 a 60 cm ou mais em via rápida, post of 5 to 7.5 cm, lower edge between 2.00 and 2.50 m in town",
+ "source": "Brazilian Traffic Signing Manual (CONTRAN), A-33a School zone and A-33b Marked school crossing: yellow diamond with a black border, side of 45 to 60 cm or more on a fast road, post of 5 to 7.5 cm, lower edge between 2.00 and 2.50 m in town",
  "box": ["w * 1.41421", "yc + w * 0.70711", 0.14],
  "fixed": "z",
  "over": 0.09,

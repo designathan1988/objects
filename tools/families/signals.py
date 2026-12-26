@@ -165,7 +165,7 @@ speed = sign("sign_speed", "Speed limit sign", MBST + "R-19 Maximum speed allowe
     params=[number("limit", "Limite", "Limit", "number", "km/h", 60, 10, 120, 10)])
 
 # ------------------------------------------------------------------ orders and warnings
-RULE = MBST + "{}; medidas usuais de 50 cm a 1,00 m, " + UNDER
+RULE = MBST + "{}; usual sizes of 50 cm to 1.00 m, " + UNDER
 below = lambda y, cond: Aim([0, f"yc - w * {y}", 0], yaw="k * 180", n="1 + both", when=cond)  # a smaller plate under the sign
 small = lambda a, wide, high, m: [panel(wide, high)(a, 0, 0.003, "zf - 0.0015", "alu_natural", ALL), panel(wide, high)(a, 0, LAYER, z_of(1), m, ALL)]
 STRETCH = choice("stretch", "Placa de trecho", "Stretch plate", "none", ("none", "Sem", "None"), ("left", "Seta à esquerda", "Arrow left"), ("right", "Seta à direita", "Arrow right"), ("two", "Duas setas", "Both arrows"))
@@ -180,7 +180,7 @@ no_entry = sign("sign_no_entry", "No entry sign", RULE.format("R-3 No entry: red
 YELLOW = [("sign_yellow", 0), ("sign_black", "w * 0.03"), ("sign_yellow", "w * 0.055")]
 WARN = dict(up=0.70711, down=0.70711, wide=1.41421, head=0.52, grips=(-0.36, 0.36))
 SIDE = lambda d=0.6: SIZE(d, 0.4, 1, "Lado da placa", "Side of the sign")
-CAUTION = MBST + "{}: losango amarelo com orla preta, lado de 45 a 60 cm ou mais em via rápida, " + UNDER
+CAUTION = MBST + "{}: yellow diamond with a black border, side of 45 to 60 cm or more on a fast road, " + UNDER
 STRIPES = [("area", [(-0.35 + 0.152 * k, -0.57), (-0.258 + 0.152 * k, -0.57), (-0.216 + 0.13 * k, -0.45), (-0.296 + 0.13 * k, -0.45)]) for k in range(5)]
 ZEBRA = lambda default: switch("stripes", "Com a faixa de pedestres", "With the crossing", default)
 lift = "w * (stripes ? 0.075 : 0)"

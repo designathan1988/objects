@@ -260,11 +260,11 @@ def steps(x):
 PLATE = {"E": (0.54, [[[0.54, 1], [0, 1], [0, 0], [0.54, 0]], [[0, 0.5], [0.44, 0.5]]]), "N": (0.62, [[[0, 0], [0, 1], [0.62, 0], [0.62, 1]]]), "T": (0.6, [[[0, 1], [0.6, 1]], [[0.3, 1], [0.3, 0]]]), "R": (0.58, [[[0, 0], [0, 1], [0.44, 1], [0.58, 0.86], [0.58, 0.64], [0.44, 0.5], [0, 0.5]], [[0.3, 0.5], [0.6, 0]]]), "X": (0.6, [[[0, 0], [0.6, 1]], [[0, 1], [0.6, 0]]]), "I": (0, [[[0, 0], [0, 1]]])}  # letters of the plates, one high
 
 
-def plate(text, leaf, at, cap=0.12):
+def plate(text, leaf, at, cap=0.09):
     """A word on the plate of one leaf of the gates."""
     out, x = [], -(sum(PLATE[c][0] for c in text) + 0.3 * (len(text) - 1)) / 2
     for c in text:
-        out += [{**rod(0.0075, [[round((x + a) * cap, 4), round(b * cap, 4), 0] for a, b in line], at, "enamel_cream", NEAR), "count": 4, "moves": "gate", "when": f"fence && i == {leaf}"} for line in PLATE[c][1]]
+        out += [{**rod(0.006, [[round((x + a) * cap, 4), round(b * cap, 4), 0] for a, b in line], at, "enamel_cream", NEAR), "count": 4, "moves": "gate", "when": f"fence && i == {leaf}"} for line in PLATE[c][1]]
         x += PLATE[c][0] + 0.3
     return out
 
@@ -274,7 +274,7 @@ def gates():
     hung, way = "(i < 2 ? {0} : {1}) + (i % 2 == 0 ? -0.68 : 0.68)".format(WAY_IN, WAY_OUT), "(i % 2 == 0 ? 1 : -1)"
     leaf = [[0.03, 0.14], [0.64, 0.14], [0.64, 1.0], [0.03, 1.0], [0.03, 0.14]]
     comb = [[0.03 + 0.1 * (q // 2 + 1), 1.0 if (q // 2 + q) % 2 else 0.14] for q in range(10)]
-    return [{**q, "count": 4, "moves": "gate", "when": "fence"} for q in (*[rod(r, [[f"{way} * {round(x, 3)}", y, 0] for x, y in line], [hung, "dk", f"{zf} - 0.07"], "bars" if r > 0.01 else "metal", lv) for r, line, lv in ((0.018, leaf, MID), (0.008, comb, NEAR))], box(0.4, 0.26, 0.02, [f"{hung} + {way} * 0.33", "dk + 0.46", f"{zf} - 0.045"], "pa", MID, round=0.004))] + [q for text, leaf in (("ENTER", 1), ("EXIT", 3)) for q in plate(text, leaf, [f"{hung} + {way} * 0.33", "dk + 0.53", f"{zf} - 0.032"])]
+    return [{**q, "count": 4, "moves": "gate", "when": "fence"} for q in (*[rod(r, [[f"{way} * {round(x, 3)}", y, 0] for x, y in line], [hung, "dk", f"{zf} - 0.07"], "bars" if r > 0.01 else "metal", lv) for r, line, lv in ((0.018, leaf, MID), (0.008, comb, NEAR))], box(0.4, 0.26, 0.02, [f"{hung} + {way} * 0.33", "dk + 0.46", f"{zf} - 0.045"], "pa", MID, round=0.004))] + [q for text, leaf in (("ENTER", 1), ("EXIT", 3)) for q in plate(text, leaf, [f"{hung} + {way} * 0.33", "dk + 0.545", f"{zf} - 0.032"])]
 
 
 def pole(x, z, yaw):
