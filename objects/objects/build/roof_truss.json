@@ -3,7 +3,7 @@
  "name": {"pt": "Tesoura de telhado", "en": "Roof truss"},
  "group": "build.structure",
  "place": "structure",
- "source": "ABNT NBR 7190: roof truss with a span of 6 to 14 m, slope of 25 to 40% for clay tile, distance of 2.50 to 4.00 m between trusses",
+ "source": "ABNT NBR 7190-1 (timber structures); usual sizes: roof truss with a span of 6 to 14 m, slope of 25 to 40% for clay tile, distance of 2.50 to 4.00 m between trusses",
  "box": ["w", "h_held", "d"],
  "over": "0.02 + d * 0.1",
  "params": [

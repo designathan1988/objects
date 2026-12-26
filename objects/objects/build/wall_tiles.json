@@ -3,7 +3,7 @@
  "name": {"pt": "Azulejo", "en": "Wall tiles"},
  "group": "build.finishes",
  "place": "area",
- "source": "ABNT NBR 13754: wall tile of 7.5 x 15 to 30 x 60 cm, joint of 1.5 to 5 mm, movement joint every 3 m; half height of 1.20 to 1.50 m",
+ "source": "ABNT NBR 13754: movement joint every 32 m2 or 8 m on inside walls; market sizes: wall tile of 7.5 x 15 to 30 x 60 cm, joint of 1.5 to 5 mm; half height of 1.20 to 1.50 m",
  "box": ["w", "h", "0.012"],
  "against": "inside",
  "fixed": "z",

@@ -3,7 +3,7 @@
  "name": {"pt": "Semáforo de pedestres", "en": "Pedestrian light"},
  "group": "city.signals",
  "place": "ground",
- "source": "Brazilian Traffic Signing Manual (CONTRAN), pedestrian traffic light signing: red standing figure above and green walking figure below, lenses of 200 to 250 mm, clear height of 2.10 m or more; push button between 0.80 and 1.20 m (ABNT NBR 9050)",
+ "source": "Brazilian Traffic Signing Manual (CONTRAN), pedestrian traffic light signing: red standing figure above and green walking figure below; usual sizes: lenses of 200 to 250 mm, clear height of 2.10 m or more; push button between 0.80 and 1.20 m (ABNT NBR 9050)",
  "box": [0.36, "yc + sq + (timer ? sq * 0.95 : 0) + 0.12", 0.86],
  "fixed": "xz",
  "over": 0.05,

@@ -3,7 +3,7 @@
  "name": {"pt": "Console", "en": "Corbel"},
  "group": "build.structure",
  "place": "structure",
- "source": "ABNT NBR 6118: short corbel that projects less than its height; height at the tip of half the height at the fixed end or more",
+ "source": "ABNT NBR 6118: short corbel, which projects less than its height; usual: height at the tip of half the height at the fixed end or more",
  "box": ["w", "h", "d"],
  "below": "form == 2 ? bulge * 0.14 : 0",
  "against": "outside",

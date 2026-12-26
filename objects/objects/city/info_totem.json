@@ -3,7 +3,7 @@
  "name": {"pt": "Totem de informação", "en": "Information totem"},
  "group": "city.street",
  "place": "ground",
- "source": "ABNT NBR 9283 (street furniture); NBR 9050: signs between 1.20 m and 1.60 m above the floor, controls up to 1.20 m; Market sizes: totem of 2.00 to 2.50 m by 60 cm to 1.20 m, 12 to 20 cm thick",
+ "source": "Street furniture; NBR 9050: signs between 1.20 m and 1.60 m above the floor, controls up to 1.20 m; Market sizes: totem of 2.00 to 2.50 m by 60 cm to 1.20 m, 12 to 20 cm thick",
  "box": ["w", "h", "d"],
  "clear": {"front": 1},
  "over": 0.08,

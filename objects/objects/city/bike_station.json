@@ -3,7 +3,7 @@
  "name": {"pt": "Estação de bicicletas", "en": "Bicycle station"},
  "group": "city.street",
  "place": "ground",
- "source": "ABNT NBR 9283 (street furniture); market sizes: one space every 60 to 75 cm, bicycle of 1.70 m with a wheel of 66 cm, modular steel base with no building work, totem of 2.20 m with map and screen",
+ "source": "Street furniture; market sizes: one space every 60 to 75 cm, bicycle of 1.70 m with a wheel of 66 cm, modular steel base with no building work, totem of 2.20 m with map and screen",
  "box": ["w", "h", "d"],
  "clear": {"front": 1},
  "over": 0.05,

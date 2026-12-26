@@ -3,7 +3,7 @@
  "name": {"pt": "Parquímetro", "en": "Parking meter"},
  "group": "city.street",
  "place": "ground",
- "source": "NBR 9050: controls between 80 cm and 1.20 m above the floor; ABNT NBR 9283 (street furniture); market sizes: station of 30 to 40 cm by 1.60 to 1.80 m with a solar panel of 20 W, head of 18 cm on a post of 60 mm",
+ "source": "NBR 9050: controls between 80 cm and 1.20 m above the floor; Street furniture; market sizes: station of 30 to 40 cm by 1.60 to 1.80 m with a solar panel of 20 W, head of 18 cm on a post of 60 mm",
  "box": ["w", "h", "kind == 0 ? d : 0.18"],
  "clear": {"front": 0.8},
  "over": 0.12,

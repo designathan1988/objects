@@ -2,7 +2,7 @@
 from signals import WALKING, arrow, draw, limb
 from systems import *
 
-NBR_FIRE = "ABNT NBR 13434-2: emergency sign; "
+NBR_FIRE = "ABNT NBR 16820 (formerly NBR 13434): emergency sign; "
 PLACE = lambda d: choice("height", "Altura na parede", "Height on the wall", d, ("low", "Baixa, 30 cm", "Low, 30 cm"), ("mid", "Média, 1,10 m", "Middle, 1.10 m"), ("high", "Alta, 2,10 m", "High, 2.10 m"))
 AT = "height == 0 ? 0.3 : height == 1 ? 1.1 : 2.1"
 PLATE = lambda d="p42": choice("plate", "Placa", "Plate", d, ("p42", "4 x 2, em pé", "4 x 2, upright"), ("h42", "4 x 2, deitada", "4 x 2, on its side"), ("p44", "4 x 4", "4 x 4"))
@@ -20,7 +20,7 @@ def cover(colour="cover"):
 
 
 HEX = [[-0.0135, 0, 0.003], [-0.0085, -0.0078, 0.002], [0.0085, -0.0078, 0.002], [0.0135, 0, 0.003], [0.0085, 0.0078, 0.002], [-0.0085, 0.0078, 0.002]]
-socket = recipe("socket", "Power socket", "ABNT NBR 14136: hexagonal 2P+E socket, pins of 4 mm (10 A) or 4.8 mm (20 A) at 19 mm, earth pin 3 mm off the axis; box of 4 x 2 inches, plate of 7.6 x 12 cm; ABNT NBR 5410 and NBR 9050: low at 30 cm, medium at 1.10 m, high at 2.00 m or more", ["pw", "ph", 0.012],
+socket = recipe("socket", "Power socket", "ABNT NBR 14136: hexagonal 2P+E socket, pins of 4 mm (10 A) or 4.8 mm (20 A) at 19 mm, earth pin 3 mm off the axis; box of 4 x 2 inches, plate of 7.6 x 12 cm; ABNT NBR 9050: between 40 cm and 1.00 m for universal access; usual heights: low at 30 cm, medium at 1.10 m, high at 2.00 m or more", ["pw", "ph", 0.012],
     [PLATE(), count("mods", "Módulos por coluna", "Modules in a column", 2, 1, 3), choice("amps", "Corrente", "Rating", "a10", ("a10", "10 A", "10 A"), ("a20", "20 A", "20 A")), switch("usb", "Módulo USB", "USB module", False), PLACE("low"), WHITE("cover", "Placa", "Plate"), WHITE("front", "Módulos", "Modules")],
     [cover(), prism(0.0035, rect("plate == 1 ? 0.0228 : 0.0448", "plate == 1 ? 0.0448 : 0.0228", 0.001), ["mx", "my", 0.00175], "front", MID, let=WHERE, count="nm - usb", holes=[[[f"plate == 1 ? {-y} : {x}", f"plate == 1 ? {x} : {y}", r] for x, y, r in HEX]]), prism(0.0006, [[f"plate == 1 ? {-y} : {x}", f"plate == 1 ? {x} : {y}"] for x, y, r in HEX], ["mx", "my", 0.0006], ["plastic_white", "plastic_red"], MID, let=WHERE, count="nm - usb", pick="amps"),
      disc("0.0021 + 0.0004 * amps", 0.0006, "mx + (plate == 1 ? (q == 1 ? 0.003 : 0) : 0.0095 * (q - 1))", "my + (plate == 1 ? 0.0095 * (q - 1) : (q == 1 ? -0.003 : 0))", 0.0008, "shadow_gap", NEAR, let={**WHERE, "k": "floor(i / 3)", "q": "i % 3"}, count="(nm - usb) * 3"),
@@ -91,7 +91,7 @@ detector = recipe("smoke_detector", "Smoke detector", "ABNT NBR 17240: one point
 
 SPX = "-w / 2 + ps * (i + 0.5)"
 STAR = [[f"{r * math.cos(math.radians(k * 15)):.5f}", f"{r * math.sin(math.radians(k * 15)):.5f}"] for k in range(24) for r in [0.017 if k % 2 == 0 else 0.0125]]
-sprinkler = recipe("sprinkler", "Sprinkler", "ABNT NBR 10897: a sprinkler every 4.60 m or less and one for up to 20.9 m2 in light hazard, deflector 2.5 to 30 cm below the ceiling, red bulb at 68 °C; market sizes: pipe of 25 to 65 mm, sprinkler of 1/2 inch with 5 to 6 cm", ["w", "h", 0.12],
+sprinkler = recipe("sprinkler", "Sprinkler", "ABNT NBR 10897: a sprinkler every 4.60 m or less and one for up to 20.9 m2 in light hazard; market sizes: deflector 2.5 to 30 cm below the ceiling, red bulb at 68 °C, pipe of 25 to 65 mm, sprinkler of 1/2 inch with 5 to 6 cm", ["w", "h", 0.12],
     [W(1.6, 0.4, 12, "Comprimento do tubo", "Pipe length"), H(0.24, 0.2, 1.0, "Distância do teto ao defletor", "Ceiling to deflector"), length("dia", "Diâmetro do tubo", "Pipe diameter", 0.034, 0.026, 0.09), choice("form", "Chuveiro", "Head", "pendent", ("pendent", "Para baixo", "Pendent"), ("upright", "Para cima", "Upright")), length("pitch", "Distância entre chuveiros", "Distance between heads", 3.2, 1.8, 4.6, step=0.1, when="w > 2.7"), stuff("pipe", "Tubo", "Pipe", "safety_red", "paint metal"), stuff("head", "Chuveiro", "Head", "brass", "metal paint")],
     [lying("r", "w", 0, "yp", 0, "pipe", ALL), lying("r + 0.006", 0.04, f"{sg} * (w / 2 - 0.02)", "yp", 0, "pipe", MID, count=2, round=0.002), lying("r + 0.006", 0.07, SPX, "yp", 0, "pipe", MID, count="ns", round=0.003), cyl(0.017, "form == 0 ? 0.05 : h - yp - r - 0.057", [SPX, "form == 0 ? yp - r - 0.03 : yp + r - 0.02", 0], "pipe", MID, count="ns", round=0.002),
      # the head: hexagon, two arms, the glass bulb between them, the toothed plate
@@ -152,7 +152,7 @@ emergency = recipe("emergency_light", "Emergency light", "ABNT NBR 10898: 5 lux 
 
 RUNNER = [("dot", 0.13, 0.36, 0.085), limb(0.07, 0.2, -0.03, -0.03, 0.078, 0.066), limb(0.0, -0.06, 0.17, -0.16, 0.056, 0.048), limb(0.17, -0.16, 0.12, -0.37, 0.044, 0.034), limb(0.12, -0.39, 0.2, -0.39, 0.026), limb(-0.05, -0.06, -0.14, -0.25, 0.056, 0.046), limb(-0.14, -0.25, -0.34, -0.27, 0.042, 0.032), limb(-0.34, -0.28, -0.36, -0.2, 0.026), limb(0.1, 0.21, 0.23, 0.07, 0.036, 0.03), limb(0.23, 0.07, 0.35, 0.13, 0.028, 0.024), limb(0.02, 0.22, -0.16, 0.2, 0.036, 0.03), limb(-0.16, 0.2, -0.24, 0.06, 0.028, 0.024)]
 BOARD = Aim(["form == 2 ? sd * 0.0132 : 0", 0, "form == 2 ? 0.015 : form == 1 ? d / 2 - 0.006 : -d / 2"], yaw="form == 2 ? sd * 90 : 0", n="form == 2 ? 2 : 1", let=dict(sd="k == 0 ? 1 : -1"))
-exit_sign = recipe("exit_sign", "Exit sign", NBR_FIRE + "green and white, letters of 5 cm or more to be seen at 20 m, 1.80 m above the floor or just above the door; market sizes: 24 x 12 to 50 x 25 cm, self-contained unit with LED of 4 to 6 cm", ["bx", "h", "d"],
+exit_sign = recipe("exit_sign", "Exit sign", NBR_FIRE + "green and white, letters as high as the distance they are read from divided by 125 or more (5 cm for 6 m), 1.80 m above the floor or just above the door; market sizes: 24 x 12 to 50 x 25 cm, self-contained unit with LED of 4 to 6 cm", ["bx", "h", "d"],
     [W(0.4, 0.24, 1), H(0.18, 0.1, 0.5), choice("form", "Tipo", "Type", "block", ("plate", "Placa fotoluminescente", "Photoluminescent plate"), ("block", "Bloco com luz", "Lit block"), ("flag", "Bandeira, de lado", "Flag, side on")), choice("way", "Direção", "Direction", "right", ("word", "Sem seta", "No arrow"), ("left", "À esquerda", "To the left"), ("right", "À direita", "To the right"), ("down", "Logo abaixo", "Right below")), WHITE("body", "Caixa", "Case", when="form > 0")],
     [on("form == 1", [slab("w", "h", "d - 0.006", 0, "h / 2", B, "body", ALL, round=0.006), disc(0.003, 0.001, "w / 2 - 0.02", 0.0062, F + " - 0.0062", "led_green", NEAR)]), on("form == 2", [box(0.026, "h", "w", [0, 0, 0.015], "body", ALL, round=0.004), box(0.02, "h * 0.5", 0.026, [0, "h * 0.25", B + " + 0.0165"], "body", ALL), slab(0.06, "h * 0.7", 0.006, 0, "h / 2", B, "body", ALL, round=0.002), bolts("2", 0, f"h / 2 + {sg} * h * 0.3", B + " + 0.0055", 0.004)]),
      BOARD.box("w - e * 2", "h - e * 2", 0.003, 0, "h / 2", 0.0015, "exit_white", ALL, round=0.0008), BOARD.box("w - e * 2 - 0.008", "h - e * 2 - 0.008", 0.001, 0, "h / 2", 0.0034, "exit_green", ALL),

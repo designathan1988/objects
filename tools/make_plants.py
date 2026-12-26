@@ -150,14 +150,19 @@ class Board:
 # ------------------------------------------------------------------ what is drawn
 
 
-def cushion(seed, many, long, wide, shape=OVATE, low=0.5, high=1.35, veins=5, reach=0.44, loose=70, draw=None):
-    """Leaves that point every way, the dark ones inside and below, the light ones on top."""
+def cushion(seed, many, long, wide, shape=OVATE, low=0.5, high=1.35, veins=5, reach=0.44, loose=70, draw=None, knots=0):
+    """Leaves that point every way, the dark ones inside and below, the light ones on top; in `knots` with the
+    soil seen between them, if it says how many."""
     b = Board(1, seed)
     r = b.chance
+    homes = [(j * 137.5 + 40 * r.random(), 0.40 * np.sqrt((j + 0.5) / knots)) for j in range(knots)]
     for i in range(many):
         t = i / many
         far, a = reach * r.random() ** 0.62 * (1 - 0.25 * t), r.random() * 360
         at = np.array([far * np.sin(np.radians(a)), 0.5 + far * np.cos(np.radians(a))])
+        if knots:
+            round_, off = homes[i % knots]
+            at = np.array([off * np.sin(np.radians(round_)), 0.5 + off * np.cos(np.radians(round_))]) + r.normal(size=2) * 0.034
         way, l = a + (r.random() - 0.5) * 2 * loose, long * (0.75 + 0.5 * r.random())
         f = low + (high - low) * (0.4 * r.random() + 0.6 * t)
         d = np.array([np.sin(np.radians(way)), np.cos(np.radians(way))])
@@ -678,7 +683,7 @@ PICTURES = {
     "clovers": clovers, "ivy": ivy_mat, "ivy_trail": ivy_trail, "plume": plume, "panicle": panicle, "spines": spines, "lily_pad": lily_pad,
     "lettuce": lambda: salad(22, 0.022, 5, 0.6), "cabbage": lambda: salad(23, 0.006, 4, 0.75), "feathers": feathers,
     "tomato": lambda: twigs(25, 3, 38, 8, 0.25, 0.11, 62, OVATE, 14, 0.82, 0.18, 4, teeth=0.22, pairs=True),
-    "soy": lambda: cushion(27, 105, 0.115, 0, draw=soy_leaf, reach=0.44, low=0.35, high=1.5),
+    "soy": lambda: cushion(27, 110, 0.120, 0, draw=soy_leaf, low=0.35, high=1.5, knots=17),
     "coffee": lambda: twigs(28, 5, 36, 7, 0.17, 0.062, 60, OVATE, 14, 0.84, 0.16, 5, 0.42, 1.45, pairs=True),
     "berries": berries, "tomatoes": tomatoes, "daisies": daisies, "daisies_heart": lambda: daisies(True), "hibiscus": hibiscus, "reed": reed, "cactus_pad": cactus_pad, "pad_spines": pad_spines, "pods": pods,
     "petal": petal, "corn": lambda: stand(35, 3, 10, 0.42, 0.058, 36, 96, True, True), "corn_one": lambda: stand(39, 1, 12, 0.56, 0.062, 34, 100, True, True), "rosette": rosette, "cane": lambda: stand(36, 6, 8, 0.50, 0.030, 14, 118),

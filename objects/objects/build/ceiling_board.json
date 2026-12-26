@@ -3,7 +3,7 @@
  "name": {"pt": "Forro liso", "en": "Plasterboard ceiling"},
  "group": "build.finishes",
  "place": "area",
- "source": "ABNT NBR 15758: board of 12.5 mm on profiles every 60 cm, edge trim or shadow gap of 1 to 3 cm along the wall, inspection hatch",
+ "source": "ABNT NBR 15758 (plasterboard systems); market sizes: board of 12.5 mm on profiles every 60 cm, edge trim or shadow gap of 1 to 3 cm along the wall, inspection hatch",
  "box": ["w", "h", "d"],
  "mount": 2.5,
  "rest": "ceiling",

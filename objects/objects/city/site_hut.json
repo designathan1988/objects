@@ -3,7 +3,7 @@
  "name": {"pt": "Barracão de obra", "en": "Site hut"},
  "group": "city.works",
  "place": "ground",
- "source": "NR 18 (welfare areas): floor-to-ceiling height of 2.40 m or more in the containers, natural ventilation, washable floor; Market sizes: module of 6.00 x 2.44 x 2.60 m, door of 80 cm, windows of 1.00 to 1.20 m with bars",
+ "source": "NR 18 (welfare areas); usual: floor-to-ceiling height of 2.40 m or more in the containers, natural ventilation, washable floor; Market sizes: module of 6.00 x 2.44 x 2.60 m, door of 80 cm, windows of 1.00 to 1.20 m with bars",
  "box": ["w", "hb_", "d"],
  "clear": {"front": 1.2},
  "over": "nf > 1 ? 2.4 : 0.6",

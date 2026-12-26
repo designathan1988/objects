@@ -116,7 +116,7 @@ CON = lambda q=1: dict(k="i" if q == 1 else f"floor(i / {q})", q="0" if q == 1 e
 con = lambda q=1: dict(let=CON(q), count=f"nk * {q}")
 LEAF = dict(k="floor(i / nd)", q="i % nd", zk="(k - (nk - 1) / 2) * step_z", xq="-w / 2 + 0.12 + lw * (q + 0.5)")
 leaf_ = dict(let=LEAF, count="nk * nd")
-battery = recipe("battery_bank", "Battery bank", M + "20-foot battery container: 6.06 x 2.44 x 2.90 m, 2 to 5 MWh of lithium-ion, doors on both sides or on one only, aisle of 1.80 to 3 m between rows, two air conditioners, explosion relief panels in the roof, concrete base of 30 cm; at the end the isolator with its cables down to the trench, the dry pipe for the fire brigade (NFPA 855), stop button and earth wire", ["w", "h", "d"],
+battery = recipe("battery_bank", "Battery bank", M + "20-foot battery container: 6.06 x 2.44 x 2.90 m, 2 to 5 MWh of lithium-ion, doors on both sides or on one only, aisle of 1.80 to 3 m between rows, two air conditioners, explosion relief panels in the roof, concrete base of 30 cm; at the end the isolator with its cables down to the trench, the dry pipe for the fire brigade, stop button and earth wire", ["w", "h", "d"],
     [W(6.06, 3, 12.2, "Comprimento de cada contêiner", "Length of each container"), D(7.2, 2.6, 18, "Comprimento da fileira", "Row depth"), H(3.2, 2.7, 3.7, "Altura com a base", "Height with the plinth"), switch("vents", "Alívio de explosão no teto", "Roof relief panels", True), PAINTED("alu_white", "Contêineres", "Containers"), stuff("mark", "Faixa", "Stripe", "safety_green", "paint")],
     [box("w", 0.3, 2.5, [0, 0, "zk"], "concrete_fair", ALL, round=0.02, hide="bottom", **con()),
      # the shell: back, ends, roof, floor, corner posts with their castings

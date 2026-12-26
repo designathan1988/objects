@@ -3,7 +3,7 @@
  "name": {"pt": "Placa de direção", "en": "Direction sign"},
  "group": "city.signals",
  "place": "ground",
- "source": "Brazilian Traffic Signing Manual (CONTRAN), guide signing: green panel with a white border, letters and arrows, letters of 10 to 25 cm according to the speed, lower edge at 2.00 m or more",
+ "source": "Brazilian Traffic Signing Manual (CONTRAN), guide signing: green panel with a white border, letters and arrows, letters of 10 to 25 cm according to the speed, lower edge at 2.10 m or more",
  "box": ["w", "yc + hp / 2", 0.16],
  "fixed": "z",
  "over": 0.09,

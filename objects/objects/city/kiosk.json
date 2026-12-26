@@ -3,7 +3,7 @@
  "name": {"pt": "Quiosque", "en": "Kiosk"},
  "group": "city.street",
  "place": "ground",
- "source": "ABNT NBR 9283 (street furniture); market sizes: kiosk of 2.40 to 5.00 m a side, counter at 1.05 m and 40 cm deep, stool of 75 cm every 65 cm, eaves of 55 cm; NBR 9050: stretch of counter at 75-85 cm for a wheelchair",
+ "source": "Street furniture; market sizes: kiosk of 2.40 to 5.00 m a side, counter at 1.05 m and 40 cm deep, stool of 75 cm every 65 cm, eaves of 55 cm; NBR 9050: stretch of counter at 75-85 cm for a wheelchair",
  "box": ["w + 1.1", "h", "d + 1.1"],
  "clear": {"front": 0.8, "back": 0.8},
  "over": 0.09,

@@ -3,7 +3,7 @@
  "name": {"pt": "Espelho de banheiro", "en": "Bathroom mirror"},
  "group": "interior.bathroom",
  "place": "floor",
- "source": "Market sizes: mirror of 40 cm to 1.50 m, 4 to 6 mm thick, bottom at 1.00-1.15 m above the counter, centre at 1.60 m; NBR 9050 (2004): upright mirror with its bottom at up to 0.90 m and its top at 1.80 m or more, or tilted 10° with its bottom at up to 1.10 m",
+ "source": "Market sizes: mirror of 40 cm to 1.50 m, 4 to 6 mm thick, bottom at 1.00-1.15 m above the counter, centre at 1.60 m; NBR 9050: upright mirror with its bottom at up to 0.90 m and its top at 1.80 m or more; tilted ones usually lean 10°",
  "box": ["w", "hh * cos(tilt)", "deep"],
  "clear": {"front": 0.6},
  "against": "inside",

@@ -119,7 +119,7 @@ def spreading(leaf, *, thick=0.012, flare=1.4, belly=0, roots=4, sprawl=1, wande
                 at_ = [f"px + ro_ * sin(360 * {rnd(7)}) - s / 2 * yx", f"max(py + {0.35 if pads else 0.75} * ro_ * cos(360 * {rnd(7)}) - s / 2 * yy, 0.05)", f"pz + ro_ * cos(500 * {rnd(7)}) - s / 2 * yz"]
                 parts.append(part("card", "leaf", levels, at_, size=["s", "s"], let=own_, count=f"round(dense * 0.58 * {many})", when=tests or None, picture=f"crown_{picture}", turn=turn))
                 if shoots and levels != NEAR:
-                    parts.append(part("card", shoots[0], levels, at_, size=["s", "s"], let={**own_, "j": "i * 7 % nt", "to_": f"aj + 90 * ({rnd(22)} - 0.5)", "ro_": f"0.7 * s * sqrt({rnd(23)})"}, count=shoots[1], when="v > -0.35", picture="crown_shoots", turn=turn))
+                    parts.append(part("card", shoots[0], levels, at_, size=["s", "s"], let={**own_, "j": "i * 7 % nt", "to_": f"aj + 90 * ({rnd(22)} - 0.5)", "ro_": f"0.7 * s * sqrt({rnd(23)})"}, count=shoots[1], when="v > -0.1", picture="crown_shoots", turn=turn))
                 inner = {**own, "u": chance(f"i * 7 + {salt + 11}", 0.25, 0.80)}
                 parts.append(leaves(f"{picture}_in", "leaf", "s", "s", f"round(dense * 0.42 * {many})", inner, [out("u")[0], f"max({out('u')[1]}, 0.1)", out("u")[2]], f"aj + 150 * (rand(i * 7 + {salt + 12}) - 0.5)", f"{'8' if pads else 'max(-10, 50 * v)'} + 80 * (rand(i * 7 + {salt + 13}) - 0.5)", f"180 * rand(i * 7 + {salt + 14})", levels, tests or None))
             continue

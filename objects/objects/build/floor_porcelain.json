@@ -3,7 +3,7 @@
  "name": {"pt": "Porcelanato", "en": "Porcelain floor"},
  "group": "build.finishes",
  "place": "area",
- "source": "ABNT NBR 15463: rectified porcelain tile of 60 x 60 cm to 1.20 x 2.40 m, joint of 1 to 2 mm, absorption of up to 0.5%",
+ "source": "ABNT NBR ISO 13006 (formerly NBR 15463): absorption of up to 0.5%; market sizes: rectified porcelain tile of 60 x 60 cm to 1.20 x 2.40 m, joint of 1 to 2 mm",
  "box": ["w", "0.012", "d"],
  "fixed": "y",
  "over": 0.004,

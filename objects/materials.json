@@ -889,6 +889,7 @@
   {"what": "recipes and pictures of the objects", "source": "made for this project", "licence": "the project's own", "holder": "the game's owner"},
   {"what": "textures/globe_*.jpg", "source": "drawn by tools/make_globe_texture.py; coasts, lakes and rivers from Natural Earth 1:110m, https://github.com/nvkelso/natural-earth-vector (naturalearthdata.com)", "licence": "CC0-1.0 (Natural Earth: public domain)", "holder": "this project; Natural Earth"},
   {"what": "textures/wicker_weave_*.jpg", "source": "made by tools/make_wicker_textures.py", "licence": "CC0-1.0", "holder": "this project"},
-  {"what": "textures/card_lawn.png", "source": "made by tools/make_lawn_card.py", "licence": "CC0-1.0", "holder": "this project"}
+  {"what": "textures/card_lawn.png", "source": "made by tools/make_lawn_card.py", "licence": "CC0-1.0", "holder": "this project"},
+  {"what": "textures/wind_ripples_*.jpg", "source": "made by tools/make_sand_texture.py", "licence": "CC0-1.0", "holder": "this project"}
  ]
 }

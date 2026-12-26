@@ -3,7 +3,7 @@
  "name": {"pt": "Andaime", "en": "Scaffold"},
  "group": "city.works",
  "place": "ground",
- "source": "NR 18 and ABNT NBR 6494 (scaffolds): guard rail at 1.20 m with a mid rail at 70 cm and toe board of 20 cm, complete non-slip deck, access ladder; Market sizes: tube of 48.3 mm, frames of 1.00 x 2.00 m, bays of 1.50 to 2.50 m, wall anchors at every other upright",
+ "source": "NR 18 and ABNT NBR 6494 (scaffolds): guard rail at 1.20 m with a mid rail at 70 cm and toe board of 15 cm or more, complete non-slip deck, access ladder; Market sizes: tube of 48.3 mm, frames of 1.00 x 2.00 m, bays of 1.50 to 2.50 m, wall anchors at every other upright",
  "box": ["w", "h", "d"],
  "below": 0.01,
  "over": 0.36,

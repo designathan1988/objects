@@ -3,7 +3,7 @@
  "name": {"pt": "Semáforo", "en": "Traffic light"},
  "group": "city.signals",
  "place": "ground",
- "source": "Brazilian Traffic Signing Manual (CONTRAN), traffic light signing: lenses of 200 or 300 mm, signal head over the roadway with 5.50 m clear, repeater on the post at 2.40 m or more; arm of 3 to 7 m",
+ "source": "Brazilian Traffic Signing Manual (CONTRAN), traffic light signing; usual sizes: lenses of 200 or 300 mm, signal head over the roadway with 5.50 m clear, repeater on the post at 2.40 m or more; arm of 3 to 7 m",
  "box": ["arm + 0.8", "ya + (1.5 * sec + (back ? 0.13 : 0) + (timer ? sec : 0))", 1.2],
  "fixed": "z",
  "over": 0.12,

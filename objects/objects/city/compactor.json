@@ -5,7 +5,7 @@
  "place": "ground",
  "source": "Market sizes: stationary compactor before a closed container of 20 to 30 m3 on rollers: 6.00 x 2.40 x 2.50 m; sill at 1.05 to 1.30 m, ram of 25 to 40 t that reaches 20 to 40 cm into the container, held to it by four ratchet screws; hook of the lorry at 1.57 m (DIN 30722); emergency stop, door that stops the ram",
  "box": ["w", "h", "d"],
- "clear": {"front": 1.5, "right": 1.3},
+ "clear": {"front": 1.5, "right": 1.0},
  "over": 0.05,
  "loose": true,
  "params": [
@@ -150,7 +150,7 @@
  "moving": [
   {"id": "ram", "name": {"pt": "Prensa", "en": "Ram"}, "kind": "slide", "axis": [1, 0, 0], "open": "lm + 0.2", "seconds": 4, "say": {"pt": ["Prensar", "Recuar"], "en": ["Press", "Draw back"]}},
   {"id": "lid", "name": {"pt": "Porta da boca", "en": "Feeding door"}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, "hc - 0.03", "d / 2 - 0.59"], "open": -75, "seconds": 1.5},
-  {"id": "away", "name": {"pt": "Contêiner", "en": "Container"}, "kind": "slide", "axis": [1, 0, 0], "open": 1.2, "seconds": 6, "say": {"pt": ["Desengatar", "Engatar"], "en": ["Undock", "Dock"]}},
+  {"id": "away", "name": {"pt": "Contêiner", "en": "Container"}, "kind": "slide", "axis": [1, 0, 0], "open": 1.0, "seconds": 6, "say": {"pt": ["Desengatar", "Engatar"], "en": ["Undock", "Dock"]}},
   {"id": "screw", "name": {"pt": "Tensores", "en": "Ratchet screws"}, "kind": "hinge", "axis": [0, 1, 0], "each": 4, "at": ["xj - 0.42", 0, "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.12)"], "open": "i % 2 == 0 ? 168 : -168", "seconds": 6, "with": "away"}
  ],
  "anchors": [

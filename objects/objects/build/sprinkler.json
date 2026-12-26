@@ -3,7 +3,7 @@
  "name": {"pt": "Sprinkler", "en": "Sprinkler"},
  "group": "build.systems",
  "place": "ceiling",
- "source": "ABNT NBR 10897: a sprinkler every 4.60 m or less and one for up to 20.9 m2 in light hazard, deflector 2.5 to 30 cm below the ceiling, red bulb at 68 °C; market sizes: pipe of 25 to 65 mm, sprinkler of 1/2 inch with 5 to 6 cm",
+ "source": "ABNT NBR 10897: a sprinkler every 4.60 m or less and one for up to 20.9 m2 in light hazard; market sizes: deflector 2.5 to 30 cm below the ceiling, red bulb at 68 °C, pipe of 25 to 65 mm, sprinkler of 1/2 inch with 5 to 6 cm",
  "box": ["w", "h", 0.12],
  "rest": "ceiling",
  "fixed": "z",

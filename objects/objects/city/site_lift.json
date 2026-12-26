@@ -3,7 +3,7 @@
  "name": {"pt": "Elevador de obra", "en": "Site lift"},
  "group": "city.works",
  "place": "ground",
- "source": "NR 18 (rack and pinion hoists): gates at each stop, closed cage, enclosure of 2.00 m at the base; Market sizes: cage of 1.30 to 1.50 x 3.00 m for 1,500 to 2,000 kg, 30 to 60 m per minute, mast of 65 x 65 cm in sections of 1.508 m, tied to the building every 6 to 9 m",
+ "source": "NR 18 (rack and pinion hoists): gates of 1.80 m or more at each stop, closed cage, enclosure at the base, usually of 2.00 m; Market sizes: cage of 1.30 to 1.50 x 3.00 m for 1,500 to 2,000 kg, 30 to 60 m per minute, mast of 65 x 65 cm in sections of 1.508 m, tied to the building every 6 to 9 m",
  "box": ["w", "h", "d"],
  "clear": {"front": 1.2},
  "over": 0.46,

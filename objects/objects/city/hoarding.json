@@ -3,7 +3,7 @@
  "name": {"pt": "Tapume", "en": "Hoarding"},
  "group": "city.works",
  "place": "ground",
- "source": "NR 18: hoarding of 2.20 m or more around the whole perimeter; Market sizes: plywood sheets of 2.20 x 1.10 m by 10 to 14 mm or steel sheet, posts every 2.20 m, braces, gate of 4.00 to 5.00 m",
+ "source": "NR 18: hoarding of 2.00 m or more around the whole perimeter; Market sizes: plywood sheets of 2.20 x 1.10 m by 10 to 14 mm or steel sheet, posts every 2.20 m, braces, gate of 4.00 to 5.00 m",
  "box": ["w", "h", "d"],
  "below": 0.06,
  "over": 0.3,

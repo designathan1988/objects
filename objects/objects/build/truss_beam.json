@@ -3,7 +3,7 @@
  "name": {"pt": "Viga treliçada", "en": "Truss beam"},
  "group": "build.structure",
  "place": "structure",
- "source": "ABNT NBR 8800: height of 1/10 to 1/15 of the span, diagonals between 40 and 60 degrees",
+ "source": "ABNT NBR 8800 (steel structures); usual sizes: height of 1/10 to 1/15 of the span, diagonals between 40 and 60 degrees",
  "box": ["w", "h_held", "d"],
  "over": "d * 0.8",
  "loose": true,

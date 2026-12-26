@@ -3,7 +3,7 @@
  "name": {"pt": "Arco estrutural", "en": "Structural arch"},
  "group": "build.structure",
  "place": "structure",
- "source": "ABNT NBR 6118: arch with a rise of 1/4 to 1/8 of the span at least, tie or block for the thrust; semicircular when the rise is half the span",
+ "source": "ABNT NBR 6118: usual sizes: arch with a rise of 1/4 to 1/8 of the span at least, tie or block for the thrust; semicircular when the rise is half the span",
  "box": ["w", "h", "d"],
  "below": "0.3 + tk * cos(half)",
  "over": 0.31,

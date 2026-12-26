@@ -3,7 +3,7 @@
  "name": {"pt": "Pórtico", "en": "Portal frame"},
  "group": "build.structure",
  "place": "structure",
- "source": "ABNT NBR 8800: solid-web portal frame of 10 to 30 m span, frames every 5 to 7 m, slope of 10%, purlins every 1.50 to 2.00 m",
+ "source": "ABNT NBR 8800 (steel structures); usual sizes: solid-web portal frame of 10 to 30 m span, frames every 5 to 7 m, slope of 10%, purlins every 1.50 to 2.00 m",
  "box": ["w", "h", "d"],
  "clear": {"front": 2},
  "over": 0.16,

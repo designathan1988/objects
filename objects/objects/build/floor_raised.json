@@ -3,7 +3,7 @@
  "name": {"pt": "Piso elevado", "en": "Raised floor"},
  "group": "build.finishes",
  "place": "area",
- "source": "ABNT NBR 11802: panel of 60 x 60 cm in steel with lightweight concrete, adjustable pedestal of 7 to 60 cm or more, load of 5 kN/m2",
+ "source": "ABNT NBR 11802 (raised floors); market sizes: panel of 60 x 60 cm in steel with lightweight concrete, adjustable pedestal of 7 to 60 cm or more, load of 5 kN/m2",
  "box": ["w", "h", "d"],
  "over": 0.004,
  "params": [

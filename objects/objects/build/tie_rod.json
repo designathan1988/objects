@@ -3,7 +3,7 @@
  "name": {"pt": "Tirante", "en": "Tie rod"},
  "group": "build.structure",
  "place": "structure",
- "source": "ABNT NBR 8800: rod of 12 to 40 mm with forks and turnbuckle, gusset plate of 10 to 16 mm",
+ "source": "ABNT NBR 8800 (steel structures); usual sizes: rod of 12 to 40 mm with forks and turnbuckle, gusset plate of 10 to 16 mm",
  "box": ["w", "max(h, h / 2 + disc)", "0.1 + dm"],
  "below": "max(0, disc - h / 2)",
  "fixed": "z",

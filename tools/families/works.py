@@ -29,7 +29,7 @@ def ladder(x, z, y0, y1, wide=0.36, step_="0.28", m="steel", lv=MID, many="1", l
 PX = "(-w / 2 + 0.025 + (w - 0.05) * (i % (nb + 1)) / nb)"
 CELL = dict(k="floor(i / npl)", q="i % npl", bx="k % nb", ly="floor(k / nb)")
 HATCH = "ladders && bx == min(nb - 1, ly % 2)"
-scaffold = recipe("scaffold", "Scaffold", "NR 18 and ABNT NBR 6494 (scaffolds): guard rail at 1.20 m with a mid rail at 70 cm and toe board of 20 cm, complete non-slip deck, access ladder; " + M + "tube of 48.3 mm, frames of 1.00 x 2.00 m, bays of 1.50 to 2.50 m, wall anchors at every other upright", ["w", "h", "d"],
+scaffold = recipe("scaffold", "Scaffold", "NR 18 and ABNT NBR 6494 (scaffolds): guard rail at 1.20 m with a mid rail at 70 cm and toe board of 15 cm or more, complete non-slip deck, access ladder; " + M + "tube of 48.3 mm, frames of 1.00 x 2.00 m, bays of 1.50 to 2.50 m, wall anchors at every other upright", ["w", "h", "d"],
     [W(6.2, 1.6, 14, "Comprimento", "Length"), D(1, 0.7, 1.5, "Largura", "Width"), H(5.5, 3, 12.6), length("bay", "Distância entre quadros", "Frame spacing", 2, 1.5, 3, step=0.1), switch("braces", "Travamento em X", "Cross bracing", True), switch("ladders", "Escada com alçapão", "Ladder with trapdoor", True), switch("wheels", "Rodízios", "Castors", False), switch("ties", "Presa à parede", "Tied to the wall", True, when="!wheels"), STEEL(), stuff("deck", "Piso", "Deck", "pine", "wood metal")],
     [cyl(0.024, "h - 0.12", [PX, 0.12, f"{out('i / (nb + 1)')} * (d / 2 - 0.025)"], "steel", ALL, count="2 * (nb + 1)", hide="top bottom"),
      # feet: a screw jack on a plate on a board, or a castor with its brake
@@ -81,7 +81,7 @@ scaffold_net = recipe("scaffold_net", "Facade net", "NR 18: protective net over 
 # ------------------------------------------------------------------ hoarding
 BAYX = "(-w / 2 + pb * (k + 0.5))"
 GATED = "(gate == 1 ? k == ng : gate == 2 ? k == ng || k == ng + 1 : 0)"
-hoarding = recipe("hoarding", "Hoarding", "NR 18: hoarding of 2.20 m or more around the whole perimeter; " + M + "plywood sheets of 2.20 x 1.10 m by 10 to 14 mm or steel sheet, posts every 2.20 m, braces, gate of 4.00 to 5.00 m", ["w", "h", "d"],
+hoarding = recipe("hoarding", "Hoarding", "NR 18: hoarding of 2.00 m or more around the whole perimeter; " + M + "plywood sheets of 2.20 x 1.10 m by 10 to 14 mm or steel sheet, posts every 2.20 m, braces, gate of 4.00 to 5.00 m", ["w", "h", "d"],
     [W(8.8, 2.2, 24, "Comprimento", "Length"), H(2.3, 1.8, 3.6), D(0.9, 0.5, 1.6, "Profundidade das escoras", "Depth of the props"), choice("kind", "Fechamento", "Cladding", "ply", ("ply", "Compensado", "Plywood"), ("sheet", "Telha de aço", "Steel sheet")), choice("gate", "Portão", "Gate", "wide", ("none", "Sem", "None"), ("small", "De pedestres", "For people"), ("wide", "De caminhões", "For lorries")), switch("lamps", "Luzes no alto", "Lights on top", True), switch("signs", "Placas de aviso", "Warning signs", True), BODY("lacquer_blue", "Cor", "Colour"), BODY("signal_white", "Faixa", "Band", "band")],
     [# posts and rails behind, props that hold them
      box(0.08, "h + 0.02", 0.08, ["-w / 2 + 0.04 + (w - 0.08) * i / nb", 0, "zf - 0.055"], "pine", ALL, count="nb + 1", when="gate < 2 || i != ng + 1", round=0.003, grain="y"), box("pb - 0.04", 0.07, 0.045, [BAYX, "0.3 + (h - 0.6) * (i % 3) / 2 - 0.035", "zf - 0.037"], "pine", MID, let=dict(k="floor(i / 3)"), count="3 * nb", when=f"!{GATED}", grain="x"), bar(0.035, [["-w / 2 + 0.04 + (w - 0.08) * i / nb", "h * 0.68", "zf - 0.09"], ["-w / 2 + 0.04 + (w - 0.08) * i / nb", 0.05, "-d / 2 + 0.08"]], [0, 0, 0], "pine", ALL, count="nb + 1", when="gate < 2 || i != ng + 1"), box(0.07, 0.34, 0.05, ["-w / 2 + 0.04 + (w - 0.08) * i / nb", -0.05, "-d / 2 + 0.05"], "pine", MID, count="nb + 1", when="gate < 2 || i != ng + 1"), box(0.05, 0.05, "zf + d / 2 - 0.16", ["-w / 2 + 0.04 + (w - 0.08) * i / nb", 0.06, "(zf - d / 2) / 2"], "pine", MID, count="nb + 1", when="gate < 2 || i != ng + 1"),
@@ -164,7 +164,7 @@ tower_crane = recipe("tower_crane", "Tower crane", "NR 18 (tower cranes) for sig
 
 # ------------------------------------------------------------------ site hut: steel cabins, one on the other if there is no room
 ZB = "(dd / 2 + zo)"  # the front wall
-site_hut = recipe("site_hut", "Site hut", "NR 18 (welfare areas): floor-to-ceiling height of 2.40 m or more in the containers, natural ventilation, washable floor; " + M + "module of 6.00 x 2.44 x 2.60 m, door of 80 cm, windows of 1.00 to 1.20 m with bars", ["w", "hb_", "d"],
+site_hut = recipe("site_hut", "Site hut", "NR 18 (welfare areas); usual: floor-to-ceiling height of 2.40 m or more in the containers, natural ventilation, washable floor; " + M + "module of 6.00 x 2.44 x 2.60 m, door of 80 cm, windows of 1.00 to 1.20 m with bars", ["w", "hb_", "d"],
     [W(6.06, 3, 12.2, "Comprimento", "Length"), D(2.44, 2.2, 5, "Largura dos módulos", "Width of the cabins"), H(2.76, 2.62, 5.7), choice("glaze", "Janelas", "Windows", "grille", ("grille", "Com grade", "With grilles"), ("plain", "Sem grade", "Without grilles")), switch("cool", "Ar-condicionado", "Air conditioner", True), switch("lit", "Luz acesa", "Lights on", True), stuff("wall_m", "Paredes", "Walls", "sheet_white", "sheet paint metal"), BODY("lacquer_blue", "Estrutura", "Frame"), RUST(0.2)],
     [box(0.4, 0.16, 0.3, [f"{sx} * (w / 2 - 0.5)", 0, f"zo + {sz} * (dd / 2 - 0.3)"], "concrete_fair", ALL, count=4, round=0.008), box(0.4, 0.16, 0.3, [0, 0, f"zo + {sg} * (dd / 2 - 0.3)"], "concrete_fair", MID, count="w > 7 ? 2 : 0", round=0.008),
      # frame: rails, posts, floor, roof
@@ -193,7 +193,7 @@ site_hut = recipe("site_hut", "Site hut", "NR 18 (welfare areas): floor-to-ceili
 
 # ------------------------------------------------------------------ site lift: a cage that climbs a toothed mast
 CY = "0.55"
-site_lift = recipe("site_lift", "Site lift", "NR 18 (rack and pinion hoists): gates at each stop, closed cage, enclosure of 2.00 m at the base; " + M + "cage of 1.30 to 1.50 x 3.00 m for 1,500 to 2,000 kg, 30 to 60 m per minute, mast of 65 x 65 cm in sections of 1.508 m, tied to the building every 6 to 9 m", ["w", "h", "d"],
+site_lift = recipe("site_lift", "Site lift", "NR 18 (rack and pinion hoists): gates of 1.80 m or more at each stop, closed cage, enclosure at the base, usually of 2.00 m; " + M + "cage of 1.30 to 1.50 x 3.00 m for 1,500 to 2,000 kg, 30 to 60 m per minute, mast of 65 x 65 cm in sections of 1.508 m, tied to the building every 6 to 9 m", ["w", "h", "d"],
     [W(4.4, 3.6, 6, "Largura", "Width"), H(14, 7, 42), D(2.5, 2.2, 3.2, "Profundidade", "Depth"), length("storey", "Altura de cada andar", "Storey height", 3, 2.6, 4.5, step=0.05), switch("landings", "Paradas com cancela", "Landings with gates", True), STEEL("galvanised", "Mastro e paradas", "Mast and landings"), BODY("safety_yellow", "Cabine", "Cage")],
     [box("w", 0.18, "d", [0, 0, 0], "concrete_fair", ALL, round=0.01), 
      # mast at the left: four tubes, rings and diagonals each section, the rack; springs at its foot

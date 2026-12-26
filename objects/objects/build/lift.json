@@ -3,7 +3,7 @@
  "name": {"pt": "Elevador", "en": "Lift"},
  "group": "build.stairs",
  "place": "flight",
- "source": "ABNT NBR NM 207 and NBR 16858; NBR NM 313: accessible car of 1.10 x 1.40 m or more, door of 80 cm or more, buttons between 89 cm and 1.35 m; masonry shaft with 20 cm per side beyond the car, top floor height of 3.60 m",
+ "source": "ABNT NBR 16858 (formerly NBR NM 207 and NM 313): accessible car of 1.10 x 1.40 m or more, door of 80 cm or more, buttons from 90 cm up to 1.10 m on the landing and 1.30 m in the car; masonry shaft with 20 cm per side beyond the car, top floor height of 3.60 m",
  "box": ["sw", "stops * h + 0.9", "sd"],
  "clear": {"front": 1.5},
  "below": 0.06,

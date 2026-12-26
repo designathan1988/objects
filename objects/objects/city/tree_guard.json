@@ -3,7 +3,7 @@
  "name": {"pt": "Protetor de árvore", "en": "Tree guard"},
  "group": "city.street",
  "place": "ground",
- "source": "ABNT NBR 9283 (street furniture); market sizes: 40 to 80 cm in diameter and 1.20 to 1.80 m high, bars of 10 mm every 8 to 12 cm, 30 cm buried or bolted to the floor",
+ "source": "Street furniture; market sizes: 40 to 80 cm in diameter and 1.20 to 1.80 m high, bars of 10 mm every 8 to 12 cm, 30 cm buried or bolted to the floor",
  "box": ["w", "h", "w"],
  "over": 0.05,
  "params": [

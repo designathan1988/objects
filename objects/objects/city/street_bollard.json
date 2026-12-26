@@ -3,7 +3,7 @@
  "name": {"pt": "Balizador de rua", "en": "Bollard"},
  "group": "city.street",
  "place": "ground",
- "source": "NBR 9050: clear gap of 1.20 m or more between bollards at the pedestrian crossing; Market sizes: 75 cm to 1.00 m high by 9 to 20 cm in diameter, reflective band, one every 1.50 m",
+ "source": "NBR 9050: free strip of 1.20 m or more, kept between the bollards at the pedestrian crossing; Market sizes: 75 cm to 1.00 m high by 9 to 20 cm in diameter, reflective band, one every 1.50 m",
  "box": ["w", "h", "0.24"],
  "fixed": "z",
  "loose": true,

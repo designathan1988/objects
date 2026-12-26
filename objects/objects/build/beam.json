@@ -3,7 +3,7 @@
  "name": {"pt": "Viga de concreto", "en": "Concrete beam"},
  "group": "build.structure",
  "place": "structure",
- "source": "ABNT NBR 6118: width of 12 cm or more, height of 1/10 to 1/12 of the span, haunch of up to 1/10 of the span",
+ "source": "ABNT NBR 6118: usual sizes: width of 12 cm or more, height of 1/10 to 1/12 of the span, haunch of up to 1/10 of the span",
  "box": ["w", "h_held", "bw"],
  "below": "hh",
  "loose": true,

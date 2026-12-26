@@ -3,7 +3,7 @@ from facade import DIGIT, S, blunt, wide_of, word
 from parts import *
 
 M = "Market sizes: "
-NBR = "ABNT NBR 9283 (street furniture); "
+NBR = "Street furniture; "
 W = lambda d, lo, hi, pt="Largura", en="Width", **k: length("w", pt, en, d, lo, hi, "x", **k)
 D = lambda d, lo, hi, pt="Profundidade", en="Depth", **k: length("d", pt, en, d, lo, hi, "z", **k)
 H = lambda d, lo, hi, pt="Altura", en="Height", **k: length("h", pt, en, d, lo, hi, "y", **k)
@@ -122,7 +122,7 @@ def moulded_bin(x, y, z, wide, deep, tall, m="body", moves="bin", many=None, let
 bx = "-w / 2 + w / n0 * (i + 0.5)"
 drum_x = "-w / 2 + w / nb * ({} + 0.5)"
 shell = lambda r, t, a, b: [[f"{r} - {t}", a], [r, a], [r, b], [f"{r} - {t}", b], [f"{r} - {t}", a]]
-bin_ = recipe("street_bin", "Litter bin", NBR + "measured on the 50-litre plastic bins of Brazilian city halls: 43 cm wide, 35 cm deep, 75 cm high with its hood, hung on a steel post with its mouth at 1 to 1.10 m; cylindrical basket of 45 cm; NBR 9050: opening between 40 cm and 1.20 m above the floor", ["w", "h", "d"],
+bin_ = recipe("street_bin", "Litter bin", NBR + "measured on the 50-litre plastic bins of Brazilian city halls: 43 cm wide, 35 cm deep, 75 cm high with its hood, hung on a steel post with its mouth at 1 to 1.10 m; cylindrical basket of 45 cm; NBR 9050: opening within reach of a wheelchair user, here between 40 cm and 1.20 m above the floor", ["w", "h", "d"],
     [W(0.48, 0.4, 4), D(0.42, 0.34, 0.6), H(1.22, 0.95, 1.4), choice("kind", "Modelo", "Model", "post", ("post", "Papeleira no poste", "Plastic, on a post"), ("drum", "Cilíndrica", "Drum"), ("slats", "Quadrada com ripas", "Square with slats")), switch("sign", "Letreiro", "Sign", True, "kind < 2"), PAINT("plastic_green", "Cor", "Colour", "kind < 2"), METAL("graphite", "Estrutura", "Frame"), WOOD("oak_natural", "Ripas", "Slats", "kind == 2")],
     [# the plastic bin, hung before its post by two brackets
      on("kind == 0", [moulded_bin(bx, "yb", "zb", "bw", "bd", "tb", many="n0"), box(0.06, "h - 0.16", 0.06, [bx, 0.006, "-d / 2 + 0.032"], "metal", ALL, count="n0", round=0.004, grain="y"), box(0.066, 0.01, 0.066, [bx, "h - 0.156", "-d / 2 + 0.032"], "plastic_black", NEAR, count="n0", round=0.003), foot("-w / 2 + w / n0 * (k + 0.5)", "-d / 2 + 0.09", 0.18, many="n0"), box("i % 2 == 0 ? 0.11 : 0.09", 0.05, "zb - bd * (i % 2 == 0 ? 0.485 : 0.43) + d / 2 - 0.03", ["-w / 2 + w / n0 * (floor(i / 2) + 0.5)", "i % 2 == 0 ? yb + tb - 0.12 : yb + tb * 0.3", "(zb - bd * (i % 2 == 0 ? 0.485 : 0.43) - d / 2 + 0.05) / 2"], "metal", MID, count="n0 * 2", round=0.003),
@@ -161,7 +161,7 @@ def three_arrows(y, z, lean="0", **k):
     return prism(0.0015, ARROW, ["-w / 2 + u * (floor(i / 3) + 0.5)", y, z], "signal_white", MID, count="nb * 3", let=dict(tl=lean), turn=["tl * cos(120 * i)", "-tl * sin(120 * i)", "120 * i"], **k)
 
 
-recycling = recipe("recycling_bins", "Recycling bins", "CONAMA Resolution 275/2001: blue paper, red plastic, green glass, yellow metal, brown organic, grey general; " + M + "basket of 50 to 80 litres 40 to 50 cm wide; NBR 9050: opening between 40 cm and 1.20 m above the floor", ["w", "h", "d"],
+recycling = recipe("recycling_bins", "Recycling bins", "CONAMA Resolution 275/2001: blue paper, red plastic, green glass, yellow metal, brown organic, grey general; " + M + "basket of 50 to 80 litres 40 to 50 cm wide; NBR 9050: opening within reach of a wheelchair user, here between 40 cm and 1.20 m above the floor", ["w", "h", "d"],
     [W(2.0, 0.9, 3.4), D(0.46, 0.38, 0.65), H(1.4, 1.2, 1.8), choice("kind", "Modelo", "Model", "rack", ("rack", "Cestos com tampa na estrutura", "Lidded bins on a frame"), ("cabinet", "Armário com portas", "Cabinet with doors")), METAL("graphite", "Estrutura", "Frame")],
     [# the frame: posts at the back, their feet, the rails that carry the bins
      on("kind == 0", [box(0.05, "h", 0.05, [post_x.format("i"), 0, "-d / 2 + 0.03"], "metal", ALL, count="np + 1", round=0.003, grain="y"), box(0.07, 0.012, "d - 0.02", [post_x.format("i"), 0, 0], "metal", MID, count="np + 1", round=0.002), cyl(0.008, 0.01, [post_x.format("floor(i / 2)"), 0.0115, f"{sx} * (d / 2 - 0.05) + 0.03"], "galvanised", NEAR, count="(np + 1) * 2", hide="bottom"),
@@ -256,7 +256,7 @@ phone = recipe("phone", "Telephone hood", "Measured on photographs of the Brazil
 
 # ------------------------------------------------------------------ hydrant
 barrel = lambda points, at, m, lv=ALL, **k: lathe([[0, points[0][1]], *points, [0, points[-1][1]]], at, m, lv, **k)
-hydrant = recipe("hydrant", "Fire hydrant", "ABNT NBR 5667 (pillar street hydrants of ductile cast iron, DN 100: two outlets of 60 mm and one of 100 mm); proportions measured on photographs of the hydrants of Brazilian cities: a straight column of 22 cm on a broad foot, a low domed cap that overhangs it, flat round caps; 65 to 90 cm above the floor, with no obstacle within 50 cm", ["pad ? w + 0.44 : w", "h", "pad ? w + 0.44 : d"],
+hydrant = recipe("hydrant", "Fire hydrant", "ABNT NBR 5667-1 (pillar street hydrants of ductile cast iron, DN 100: two outlets of 60 mm and one of 100 mm); proportions measured on photographs of the hydrants of Brazilian cities: a straight column of 22 cm on a broad foot, a low domed cap that overhangs it, flat round caps; 65 to 90 cm above the floor, with no obstacle within 50 cm", ["pad ? w + 0.44 : w", "h", "pad ? w + 0.44 : d"],
     [length("w", "Largura entre as bocas", "Width across the outlets", 0.42, 0.36, 0.6, "x", at=["w / 2", "yn", 0]), D(0.4, 0.34, 0.5, "Avanço da boca da frente", "Reach of the front outlet", when="!pad && front"), H(0.78, 0.62, 1.1), switch("front", "Boca grande na frente", "Large front outlet", True), switch("chains", "Correntes nas tampas", "Chains on the caps", False), switch("pad", "Base de concreto pintada", "Painted concrete pad", False), PAINT("safety_red", "Corpo", "Body"), PAINT("safety_red", "Tampas", "Caps", id="caps"), STONE("concrete_fair", "Base", "Pad", "pad")],
     [box("w + 0.44", 0.05, "w + 0.44", [0, 0, 0], "stone", ALL, when="pad", round=0.012), box("i < 2 ? w + 0.32 : 0.05", 0.0012, "i < 2 ? 0.05 : w + 0.22", [f"i < 2 ? 0 : {sx} * (w + 0.27) / 2", 0.0502, f"i < 2 ? {sx} * (w + 0.27) / 2 : 0"], "road_paint", MID, count="pad ? 4 : 0", hide="bottom left right front back"),
      # one casting: the broad foot with its rolled edge, the straight column, a bead under the cap
@@ -292,7 +292,7 @@ drain = recipe("storm_drain", "Kerb inlet", "ABNT NBR 10160 (covers and gratings
 # ------------------------------------------------------------------ manhole
 circle = lambda r, n=32: [[f"({r}) * {a:.4f}", f"({r}) * {b:.4f}"] for a, b in cuts(n)]
 SERVICE = [("none", None), ("water", "WATER"), ("sewer", "SEWER"), ("storm", "STORM"), ("power", "POWER")]
-manhole = recipe("manhole", "Manhole cover", "ABNT NBR 10160 (covers and gratings of ductile cast iron: class B125 on the pavement, D400 on the road, opening of 60 cm for one person); " + M + "cover of 60 cm, 4 cm thick, hinged to a slotted frame, short raised bars set crosswise, steps every 30 cm", ["w + 0.36", 0.0155, "w + 0.36"],
+manhole = recipe("manhole", "Manhole cover", "ABNT NBR 10160 (covers and gratings of ductile cast iron: class B125 on the pavement, D400 on the road); usual opening of 60 cm for one person; " + M + "cover of 60 cm, 4 cm thick, hinged to a slotted frame, short raised bars set crosswise, steps every 30 cm", ["w + 0.36", 0.0155, "w + 0.36"],
     [length("w", "Diâmetro da tampa", "Lid diameter", 0.6, 0.4, 0.9, "r", at=["w / 2", 0.012, 0]), choice("pattern", "Desenho", "Pattern", "bars", ("squares", "Quadrados", "Squares"), ("rings", "Anéis e raios", "Rings and rays"), ("diamonds", "Losangos", "Diamonds"), ("bars", "Barrinhas cruzadas", "Crossed bars")), choice("text", "Palavra", "Word", "sewer", *[(a, b.capitalize() if b else "Sem", b.capitalize() if b else "None") for a, b in SERVICE]), switch("collar", "Colarinho de concreto", "Concrete collar", True), length("deep", "Fundo do poço", "Depth of the shaft", 1.2, 0.5, 2.4, step=0.05), METAL("iron_black", "Tampa e aro", "Lid and frame"), STONE("concrete_fair", "Colarinho", "Collar", "collar")],
     # what fills the square cut in the ground: a concrete collar, or asphalt laid up to the iron
     [*[upright([[f"{x} * (w / 2 + 0.18)", f"{y} * (w / 2 + 0.18)", 0.02] for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))], 0.126, [0, -0.12, 0], m, ALL, when=on_, holes=[circle("w / 2 + 0.074")], round=0.003) for m, on_ in (("stone", "collar"), ("asphalt", "!collar"))],

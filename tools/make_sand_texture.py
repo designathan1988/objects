@@ -16,7 +16,7 @@ def field(most, power):
 
 
 phase = (10 * y + 2.2 * field(3, 0.7) + 0.5 * field(9, 0.5)) % (2 * np.pi) / (2 * np.pi)
-crest = np.where(phase < 0.68, np.sin(phase / 0.68 * np.pi / 2) ** 1.4, np.cos((phase - 0.68) / 0.32 * np.pi / 2) ** 1.2)
+crest = np.where(phase < 0.68, np.sin(phase / 0.68 * np.pi / 2) ** 1.4, np.cos(np.clip((phase - 0.68) / 0.32, 0, 1) * np.pi / 2).clip(0) ** 1.2)
 h = crest * (0.62 + 0.38 * field(4, 0.6)) * 6 + 0.35 * rng.normal(size=(S, S))
 for _ in range(2):  # sand is soft
     h = (h * 2 + np.roll(h, 1, 0) + np.roll(h, -1, 0) + np.roll(h, 1, 1) + np.roll(h, -1, 1)) / 6

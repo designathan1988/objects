@@ -3,7 +3,7 @@
  "name": {"pt": "Tomada", "en": "Power socket"},
  "group": "build.systems",
  "place": "wall",
- "source": "ABNT NBR 14136: hexagonal 2P+E socket, pins of 4 mm (10 A) or 4.8 mm (20 A) at 19 mm, earth pin 3 mm off the axis; box of 4 x 2 inches, plate of 7.6 x 12 cm; ABNT NBR 5410 and NBR 9050: low at 30 cm, medium at 1.10 m, high at 2.00 m or more",
+ "source": "ABNT NBR 14136: hexagonal 2P+E socket, pins of 4 mm (10 A) or 4.8 mm (20 A) at 19 mm, earth pin 3 mm off the axis; box of 4 x 2 inches, plate of 7.6 x 12 cm; ABNT NBR 9050: between 40 cm and 1.00 m for universal access; usual heights: low at 30 cm, medium at 1.10 m, high at 2.00 m or more",
  "box": ["pw", "ph", 0.012],
  "mount": "height == 0 ? 0.3 : height == 1 ? 1.1 : 2.1",
  "fixed": "xyz",

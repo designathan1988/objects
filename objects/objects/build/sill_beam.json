@@ -3,7 +3,7 @@
  "name": {"pt": "Contraverga", "en": "Sill beam"},
  "group": "build.structure",
  "place": "structure",
- "source": "ABNT NBR 8545: lintel and sill beam run 30 cm or more past each side of the opening and are 10 cm or more high",
+ "source": "ABNT NBR 8545: lintel and sill beam run 20 cm or more past each side of the opening (30 cm is usual) and are 10 cm or more high",
  "box": ["w", "h", "d + 0.05"],
  "over": 0.06,
  "loose": true,

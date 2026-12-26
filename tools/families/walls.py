@@ -86,7 +86,7 @@ def rails(t, h, m="metal", deep=None, tall=0.04, top=True):
 
 POSTS = dict(spans="max(1, round(len / bay))", span="len / spans")
 METAL = lambda d="alu_natural", pt="Perfis", en="Profiles": stuff("metal", pt, en, d, "metal paint wood")
-drywall = recipe("partition_drywall", "Drywall partition", "ABNT NBR 15758: studs every 40 or 60 cm, board of 12.5 mm; finished walls of 7.3 to 12 cm",
+drywall = recipe("partition_drywall", "Drywall partition", "ABNT NBR 15758 (plasterboard systems); market sizes: studs every 40 or 60 cm, board of 12.5 mm; finished walls of 7.3 to 12 cm",
     ["len", "h", "t + (base > 0 ? 0.02 : 0)"],
     [H(), T(0.095, 0.073, 0.16), choice("look", "Etapa", "Stage", "done", ("done", "Pronta", "Finished"), ("open", "Um lado sem chapa", "One side open")), choice("pitch", "Montantes a cada", "Studs every", "sixty", ("sixty", "60 cm", "60 cm"), ("forty", "40 cm", "40 cm")), length("base", "Altura do rodapé (0 = sem)", "Skirting height (0 = none)", 0.07, 0, 0.3), switch("joint", "Juntas das chapas à vista", "Visible board joints", True), FRONT("wall_white", "look == 0"), BACK("wall_white"), stuff("trim", "Rodapé", "Skirting", "painted_white", "wood stone paint", "base > 0")],
     [box("len", "h", 0.0125, [0, 0, "t / 2 - 0.00625"], "front", ALL, when="look == 0", hide="left right", joined=True), box("len", "h", 0.0125, [0, 0, "-t / 2 + 0.00625"], "back", ALL, joined=True, hide="left right"),
@@ -100,7 +100,7 @@ drywall = recipe("partition_drywall", "Drywall partition", "ABNT NBR 15758: stud
     facts=[fact("studs", "Montantes", "Studs", "studs + 1"), fact("boards", "Chapas por face", "Boards on each face", "ceil(len / 1.2)")])
 
 r, rc = rails("t", "h")
-glazed = recipe("partition_glass", "Glass partition", "ABNT NBR 7199: laminated or tempered safety glass of 10 to 12 mm in a partition down to the floor; marking strip between 0.90 and 1.00 m (NBR 9050)",
+glazed = recipe("partition_glass", "Glass partition", "ABNT NBR 7199: laminated or tempered safety glass, usually of 10 to 12 mm, in a partition down to the floor; marking strip between 0.90 and 1.00 m (NBR 9050)",
     ["len", "h", "t"],
     [H(2.7, 1.8, 4), length("t", "Largura do perfil", "Profile width", 0.05, 0.03, 0.12), length("bay", "Largura do painel", "Panel width", 1.0, 0.5, 1.8, step=0.05), count("rows", "Travessas", "Cross bars", 0, 0, 5), choice("joint", "Junta entre vidros", "Joint between panes", "clear", ("clear", "Só silicone", "Silicone only"), ("post", "Com montante", "With mullion")), choice("film", "Faixa de sinalização", "Safety band", "band", ("none", "Sem faixa", "None"), ("band", "Uma faixa", "One band"), ("frost", "Jateado até 1,20 m", "Frosted to 1.20 m")), stuff("glass", "Vidro", "Glass", "glass", "glass"), METAL("graphite")],
     [r, box("span - 0.003", "h - 0.06", 0.01, ["-len / 2 + span * (i + 0.5)", 0.03, 0], "glass", ALL, count="spans", hide="top bottom"), box(0.003, "h - 0.08", 0.011, ["-len / 2 + span * (i + 1)", 0.04, 0], "gasket", ALL, count="joint == 0 ? spans - 1 : 0", hide="top bottom"),
@@ -119,7 +119,7 @@ office = recipe("partition_office", "Office partition", "Market sizes: modular p
      box("span - 0.07", "h - 0.13 - solid", 0.004, ["-len / 2 + span * (i + 0.5)", "solid + 0.06", 0], "alu_white", FROM_MID, count="glazed && blind && solid < h - 0.2 ? spans : 0", hide="left right top bottom")],
     dict(**POSTS, solid="min(low, h - 0.05)", slats="max(4, floor(min((h - 0.13 - solid) / 0.024, 460 / spans)))"), corner=[box("t + 0.01", "h", "t + 0.01", [0, 0, 0], "metal", ALL, turn=[0, "turn / 2", 0], round=0.004, grain="y")], end=[box(0.03, "h", "t + 0.004", [-0.015, 0, 0], "metal", ALL, round=0.003, grain="y")], facts=[fact("mods", "Módulos", "Modules", "spans")])
 
-toilet = recipe("partition_toilet", "Toilet partition", "Market sizes: cubicle of 80 to 90 cm by 1.20 to 1.60 m, door of 60 cm, panel of 10 to 18 mm, 15 to 20 cm above the floor, 1.80 to 2.10 m high; accessible cubicle to NBR 9050 is 1.50 x 1.70 m",
+toilet = recipe("partition_toilet", "Toilet partition", "Market sizes: cubicle of 80 to 90 cm by 1.20 to 1.60 m, door of 60 cm, panel of 10 to 18 mm, 15 to 20 cm above the floor, 1.80 to 2.10 m high; accessible cubicle usually 1.50 x 1.70 m, with the turning space of 1.50 m that NBR 9050 asks for",
     ["len", "h", "2 * deep + 0.1"],
     [H(2.0, 1.6, 2.4), length("bay", "Largura de cada boxe", "Width of each stall", 0.9, 0.8, 1.7, step=0.05), length("deep", "Profundidade do boxe", "Stall depth", 1.4, 0, 1.9, step=0.05), length("lift", "Vão sob o painel", "Gap under the panel", 0.15, 0.05, 0.3), length("t", "Espessura do painel", "Panel thickness", 0.018, 0.01, 0.03, step=0.001), stuff("front", "Painel", "Panel", "wall_grey", "paint wood stone wall"), METAL("steel_brushed", "Ferragens", "Hardware")],
     [box("len", 0.03, 0.03, [0, "h - 0.03", 0], "metal", ALL, hide="left right", grain="x"),

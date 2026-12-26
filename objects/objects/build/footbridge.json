@@ -3,7 +3,7 @@
  "name": {"pt": "Passarela", "en": "Footbridge"},
  "group": "build.structure",
  "place": "structure",
- "source": "ABNT NBR 9050 and NBR 7188: clear width of 1.20 m or more, a pier every 18 m or less, crowd load of 5 kN/m2, clear height of 5.50 m over a highway, guard rail of 1.10 m",
+ "source": "ABNT NBR 9050 and NBR 7188: clear width of 1.20 m or more, crowd load of 5 kN/m2; usual sizes: a pier every 18 m or less, clear height of 5.50 m over a highway, guard rail of 1.10 m",
  "box": ["w", "h + 1.14", "d"],
  "below": "kind == 2 ? 0.1 : 0",
  "over": 0.1,

@@ -3,7 +3,7 @@
  "name": {"pt": "Tenso-estrutura", "en": "Tensile canopy"},
  "group": "build.structure",
  "place": "structure",
- "source": "ABNT NBR 16325 and market practice: PVC or PTFE membrane of 0.7 to 1.2 mm, alternating high and low points, curvature of 5 to 10% of the chord, mast of 10 to 25 cm",
+ "source": "Market practice: PVC or PTFE membrane of 0.7 to 1.2 mm, alternating high and low points, curvature of 5 to 10% of the chord, mast of 10 to 25 cm",
  "box": ["w", "h + 0.1", "d"],
  "over": 0.72,
  "loose": true,

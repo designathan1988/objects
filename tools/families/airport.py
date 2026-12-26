@@ -4,7 +4,7 @@ from power import *
 from transit import LETTERS, text
 
 M = "Market sizes: "
-RBAC = "RBAC 154 (ANAC): "
+RBAC = "RBAC 154 (ANAC) and ICAO Annex 14: "
 W = lambda d, lo, hi, pt="Largura", en="Width", **k: length("w", pt, en, d, lo, hi, "x", **k)
 D = lambda d, lo, hi, pt="Profundidade", en="Depth", **k: length("d", pt, en, d, lo, hi, "z", **k)
 H = lambda d, lo, hi, pt="Altura", en="Height", **k: length("h", pt, en, d, lo, hi, "y", **k)
@@ -135,7 +135,7 @@ sock = recipe("windsock", "Wind cone", RBAC + "windsock in the shape of a trunca
 COLOURS = choice("colour", "Cor da luz", "Light colour", "white", ("white", "Branca (borda de pista)", "White (runway edge)"), ("yellow", "Amarela (últimos 600 m)", "Yellow (last 600 m)"), ("blue", "Azul (pista de táxi)", "Blue (taxiway)"), ("green", "Verde (cabeceira)", "Green (threshold)"), ("red", "Vermelha (fim de pista)", "Red (runway end)"))
 BULB = ["lamp_cool", "signal_amber", "led_blue", "signal_green", "led_red", "glass_frosted", "glass_amber", "glass_cobalt", "glass_green", "glass_ruby"]
 BP = "colour + (lit ? 0 : 5)"
-runway = recipe("runway_light", "Runway edge light", RBAC + "elevated edge light up to 36 cm high, every 60 m at most, white on the runway, blue on the taxiway, green at the threshold and red at the end; base with a joint that breaks on impact; inset light up to 13 mm above the pavement", ["w", "kind == 0 ? h : 0.028", "w"],
+runway = recipe("runway_light", "Runway edge light", RBAC + "elevated edge light every 60 m at most, white on the runway, blue on the taxiway, green at the threshold and red at the end; base with a joint that breaks on impact; usual sizes: edge light up to 36 cm high, inset light up to 13 mm above the pavement", ["w", "kind == 0 ? h : 0.028", "w"],
     [length("w", "Diâmetro da base", "Base diameter", 0.3, 0.25, 0.45, "r", at=["w / 2", "0.01", "0"]), only("kind == 0", H(0.34, 0.25, 0.6)), choice("kind", "Tipo", "Kind", "raised", ("raised", "Elevada", "Elevated"), ("inset", "Embutida", "Inset")), COLOURS, LIT, STEEL("safety_yellow", "Corpo", "Body")],
     [cyl("w / 2", 0.012, [0, 0, 0], "galvanised", ALL, round=0.003), cyl("w / 2 - 0.03", "kind == 0 ? 0.02 : 0.0165", [0, 0.0, 0], "metal", ALL, round=0.004), cyl(0.0075, 0.007, ["(w / 2 - 0.045) * cos(i * 60)", "kind == 0 ? 0.0195 : 0.016", "(w / 2 - 0.045) * sin(i * 60)"], "steel", NEAR, count=6, round=0.0015),
      on("kind == 0", [cyl(0.048, 0.022, [0, 0.019, 0], "metal", MID, round=0.004), cyl(0.032, "h * 0.12", [0, 0.04, 0], "metal", MID), lathe([[0.032, 0], [0.032, 0.006], [0.023, 0.014], [0.032, 0.022], [0.032, 0.028], [0.026, 0.028]], [0, "0.04 + h * 0.12 - 0.001", 0], "steel", NEAR), cyl(0.027, "yh - 0.06 - h * 0.12", [0, "0.06 + h * 0.12", 0], "metal", ALL), lathe([[0.027, 0], [0.05, 0.012], [0.078, 0.03], [0.078, 0.052], [0.071, 0.058], [0, 0.058]], [0, "yh - 0.004", 0], "metal", ALL),
@@ -144,7 +144,7 @@ runway = recipe("runway_light", "Runway edge light", RBAC + "elevated edge light
     dict(ld="clamp(h * 0.3, 0.085, 0.13)", yh="h - 0.0535 - ld"), lights=[dict(at=[0, "kind == 0 ? h - ld / 2 : 0.05", 0], lumens=700, kelvin="colour == 0 ? 5000 : colour == 1 ? 2700 : 6500", when="lit")], over=0.02, loose=True)
 
 LX = "-(w - 0.5) / 2 + (w - 0.5) * i / (lamps - 1)"
-approach = recipe("approach_lights", "Approach light bar", RBAC + "approach bar of at least 4 m with five white lights every 1 to 1.50 m, one bar every 30 m before the threshold, sequenced flasher in the middle; supports that give way on impact, latticed when over 1.80 m", ["w", "h", "deep"],
+approach = recipe("approach_lights", "Approach light bar", RBAC + "approach bar of at least 4 m with five white lights every 1 to 1.50 m, one bar every 30 m before the threshold, sequenced flasher in the middle; supports that give way on impact, usually latticed when over 1.80 m", ["w", "h", "deep"],
     [W(4.4, 3, 9, "Comprimento da barra", "Bar length"), H(3.2, 0.9, 12), count("lamps", "Luzes", "Lights", 5, 3, 9), switch("flash", "Lampejador", "Flasher", True), LIT, STEEL("signal_orange", "Suporte", "Support"), STONE()],
     [box("mw + 0.7", 0.16, "mw + 0.7", ["mx", 0, 0], "stone", ALL, let=dict(mx=f"tall_ ? 0 : {sg} * (w / 2 - 0.7)"), count="tall_ ? 1 : 2", round=0.02), box("mw + 0.3", 0.02, "mw + 0.3", ["mx", 0.16, 0], "galvanised", MID, let=dict(mx=f"tall_ ? 0 : {sg} * (w / 2 - 0.7)"), count="tall_ ? 1 : 2"),
      go("mast", on("!tall_", [tube(0.045, [[0, 0.17, 0], [0, "h - 0.38", 0]], [f"{sg} * (w / 2 - 0.7)", 0, 0], "metal", ALL, count=2), cyl(0.062, 0.09, [f"{sg} * (w / 2 - 0.7)", 0.2, 0], "galvanised", NEAR, count=2, round=0.005)]), on("tall_", [lattice("np", 0.18, "h - 0.45", "mw / 2", "mw / 2 * 0.62", 0.032, 0.05), box("mw * 0.62 + 0.1", 0.03, "mw * 0.62 + 0.1", [0, "h - 0.455", 0], "metal", MID)]),
@@ -248,7 +248,7 @@ def face(n, panels):
     return on(f"msg == {n}", out)
 
 
-sign = recipe("airport_sign", "Taxiway sign", RBAC + "mandatory instruction sign in red with a white inscription, location sign in black with yellow inscription and border, direction sign in yellow with a black inscription; inscription of 20 to 40 cm, sign of 40 to 80 cm, total height of up to 1.10 m; lit from inside, with legs that break on impact", ["w + 0.2", "h", 0.62],
+sign = recipe("airport_sign", "Taxiway sign", RBAC + "mandatory instruction sign in red with a white inscription, location sign in black with yellow inscription and border, direction sign in yellow with a black inscription; inscription of 20 to 40 cm on a face of 30 to 60 cm or more, total height of up to 1.10 m; lit from inside, with legs that break on impact", ["w + 0.2", "h", 0.62],
     [W(2.6, 1.2, 5), H(1.0, 0.6, 1.4), choice("msg", "Mensagem", "Message", "hold", *[(a, b, c) for a, b, c, _ in SAYS]), LIT, STEEL("lacquer_graphite", "Caixa", "Case"), stuff("leg", "Pés", "Legs", "signal_orange", "paint metal"), STONE("concrete_fair", "Base", "Base")],
     [box("w + 0.2", 0.1, 0.62, [0, 0, 0], "stone", ALL, round=0.015), box("w", "ph", "td", [0, "yp", 0], "metal", ALL, round=0.012), box("w + 0.03", 0.025, "td + 0.03", [0, "h - 0.025", 0], "metal", MID, round=0.006), box("iw + 0.02", "ph - 0.07", 0.006, [0, "yp + 0.035", "td / 2 + 0.001"], ["lamp_strip", "sign_white"], MID, pick=ON), box("w - 0.12", "ph - 0.12", 0.012, [0, "yp + 0.06", "-td / 2 - 0.002"], "galvanised", MID, round=0.003), box(0.05, "ph - 0.14", 0.02, ["-(w - 0.12) / 2 + (w - 0.12) * (i + 1) / (nl + 1)", "yp + 0.07", "-td / 2 - 0.004"], "metal", NEAR, count="nl"),
      *[face(n, panels) for n, (_, _, _, panels) in enumerate(SAYS)],

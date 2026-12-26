@@ -3,7 +3,7 @@
  "name": {"pt": "Floreira", "en": "Street planter"},
  "group": "city.street",
  "place": "ground",
- "source": "ABNT NBR 9283 (street furniture); market sizes: 60 cm to 3 m by 50 to 80 cm, edge at 45 cm when it serves as a bench, wall of 6 cm in concrete or 6 mm in steel, soil 5 cm below the edge",
+ "source": "Street furniture; market sizes: 60 cm to 3 m by 50 to 80 cm, edge at 45 cm when it serves as a bench, wall of 6 cm in concrete or 6 mm in steel, soil 5 cm below the edge",
  "box": ["w", "h + tall", "d"],
  "clear": {"front": 0.5},
  "over": "0.12 + tall * 0.25",

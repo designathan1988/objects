@@ -3,7 +3,7 @@
  "name": {"pt": "Sacos de cimento", "en": "Cement bags"},
  "group": "city.works",
  "place": "ground",
- "source": "ABNT NBR 16697 (Portland cement): bags of 25, 40 or 50 kg; Market sizes: bag of 50 kg of 68 x 40 x 12 cm, five per layer, ten layers at most, on a pallet 30 cm from the wall and the ground, covered with a tarpaulin",
+ "source": "ABNT NBR 16697 (Portland cement): usual bags of 25, 40 or 50 kg; Market sizes: bag of 50 kg of 68 x 40 x 12 cm, five per layer, ten layers at most, on a pallet 30 cm from the wall and the ground, covered with a tarpaulin",
  "box": ["w", "h_", "d"],
  "over": "0.2 + 0.7 * open_bag",
  "loose": true,

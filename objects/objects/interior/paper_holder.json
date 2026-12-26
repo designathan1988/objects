@@ -3,7 +3,7 @@
  "name": {"pt": "Papeleira", "en": "Paper holder"},
  "group": "interior.bathroom",
  "place": "floor",
- "source": "Market sizes: roll of 10 cm by 10 to 12 cm, jumbo roll of 18 to 26 cm in a case of 28 cm, interfolded towel of 21 to 23 cm in a case of 26 to 30 cm by 30 to 40 cm; NBR 9050: paper between 1.00 and 1.20 m above the floor, in line with the rim of the toilet",
+ "source": "Market sizes: roll of 10 cm by 10 to 12 cm, jumbo roll of 18 to 26 cm in a case of 28 cm, interfolded towel of 21 to 23 cm in a case of 26 to 30 cm by 30 to 40 cm; NBR 9050: surface-mounted paper holder at 1.00 m above the floor, in line with the front edge of the toilet",
  "box": ["bw", "hh", "d"],
  "clear": {"front": 0.3},
  "against": "inside",

@@ -3,7 +3,7 @@
  "name": {"pt": "Pilha de tubos", "en": "Pipe pile"},
  "group": "city.works",
  "place": "ground",
- "source": "ABNT NBR 8890 (concrete pipes, 30 cm to 2.00 m) and NBR 7362 (PVC for sewage, 100 to 400 mm); Market sizes: concrete pipe 1.00 to 2.50 m long, PVC and steel of 6.00 m; pyramid stack held by wedges",
+ "source": "ABNT NBR 8890 (concrete pipes) and NBR 7362 (PVC for sewage); usual diameters: concrete 30 cm to 2.00 m, PVC 100 to 400 mm; Market sizes: concrete pipe 1.00 to 2.50 m long, PVC and steel of 6.00 m; pyramid stack held by wedges",
  "box": ["w", "h_", "d"],
  "over": 0.16,
  "loose": true,

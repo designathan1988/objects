@@ -3,7 +3,7 @@
  "name": {"pt": "Plataforma elevatória", "en": "Platform lift"},
  "group": "build.stairs",
  "place": "flight",
- "source": "ABNT NBR ISO 9386-1 and NBR 9050: platform of 90 cm x 1.40 m or more, open travel of up to 2.00 m, protection of 1.10 m, 0.15 m/s",
+ "source": "ABNT NBR ISO 9386-1 and NBR 9050: open travel of up to 2.00 m, 0.15 m/s; usual sizes: platform of 90 cm x 1.40 m or more, protection of 1.10 m",
  "box": ["w + 0.34", "h + 1.35", "d + 0.1"],
  "clear": {"front": 1.5, "back": 1.2},
  "over": 0.12,

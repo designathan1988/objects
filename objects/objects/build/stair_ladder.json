@@ -3,7 +3,7 @@
  "name": {"pt": "Escada de marinheiro", "en": "Fixed ladder"},
  "group": "build.stairs",
  "place": "flight",
- "source": "NR 12 and NR 35 (fixed vertical ladder): width of 40 to 60 cm, rung of 20 mm or more every 25 to 30 cm, 15 cm or more from the wall, cage from 2.00 m up when it is over 3.50 m, extended 1.10 m above the arrival",
+ "source": "NR 12 and NR 35 (fixed vertical ladder): width of 40 to 60 cm, rung of 25 to 38 mm every 25 to 30 cm, 15 cm or more from the wall, cage from 2.00 m up when it is over 3.50 m, extended 1.10 m above the arrival",
  "box": ["w + 0.26", "h + 1.1", "dz"],
  "against": "outside",
  "rest": "top",

@@ -3,7 +3,7 @@
  "name": {"pt": "Piso cerâmico", "en": "Ceramic floor"},
  "group": "build.finishes",
  "place": "area",
- "source": "ABNT NBR 13753 and NBR 13818: tile of 20 to 60 cm, joint of 2 to 8 mm, movement joint every 32 m2, friction coefficient of 0.4 or more in wet areas",
+ "source": "ABNT NBR 13753: movement joint every 32 m2 indoors; market sizes: tile of 20 to 60 cm, joint of 2 to 8 mm, friction coefficient of 0.4 or more in wet areas",
  "box": ["w", "0.012", "d"],
  "fixed": "y",
  "over": 0.004,

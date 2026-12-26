@@ -3,7 +3,7 @@
  "name": {"pt": "Banheiro público", "en": "Public toilet"},
  "group": "city.street",
  "place": "ground",
- "source": "ABNT NBR 9050: accessible cubicle of 1.50 x 1.70 m or more, door of 90 cm that opens outwards, toilet at 46 cm with bars at 75 cm, washbasin at 80 cm, turning space of 1.50 m; Market sizes: module of 2.20 x 2.30 m, 2.80 m high",
+ "source": "ABNT NBR 9050: accessible cubicle with a door of 80 cm clear that opens outwards, toilet at 46 cm with bars at 75 cm, washbasin at 80 cm, turning space of 1.50 m; Market sizes: module of 2.20 x 2.30 m, 2.80 m high, cubicle of 1.50 x 1.70 m or more, door of 90 cm",
  "box": ["w + 0.3", "h", "d + 0.3"],
  "clear": {"front": 1.5},
  "over": 0.07,

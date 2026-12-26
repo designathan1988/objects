@@ -3,7 +3,7 @@
  "name": {"pt": "Escada rolante", "en": "Escalator"},
  "group": "build.stairs",
  "place": "flight",
- "source": "ABNT NBR NM 195: slope of 30 or 35 degrees, step of 60, 80 cm or 1.00 m by 40 cm, 0.5 m/s, handrail at 0.90-1.10 m; landings of 80 cm to 1.20 m with level steps",
+ "source": "ABNT NBR 16734-1 (escalators); usual sizes: slope of 30 or 35 degrees, step of 60, 80 cm or 1.00 m by 40 cm, 0.5 m/s, handrail at 0.90-1.10 m; landings of 80 cm to 1.20 m with level steps",
  "box": ["w + 0.56", "h + 1.02", "tz"],
  "clear": {"front": 2.5, "back": 2.5},
  "below": 0.26,

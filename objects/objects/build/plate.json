@@ -3,7 +3,7 @@
  "name": {"pt": "Laje", "en": "Slab"},
  "group": "build.structure",
  "place": "structure",
- "source": "ABNT NBR 6118: solid slab of 8 cm (ceiling), 10 cm (floor), 15 cm (cantilever for cars) or more; edge with a chamfer of 1 to 2 cm",
+ "source": "ABNT NBR 6118: solid slab of 7 cm (roof), 8 cm (floor), 10 cm (cantilever), 12 cm (vehicles of over 30 kN) or more; edge with a chamfer of 1 to 2 cm",
  "box": ["w", "h", "d"],
  "over": "up + 0.001",
  "params": [

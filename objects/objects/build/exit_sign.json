@@ -3,7 +3,7 @@
  "name": {"pt": "Placa de saída", "en": "Exit sign"},
  "group": "build.systems",
  "place": "wall",
- "source": "ABNT NBR 13434-2: emergency sign; green and white, letters of 5 cm or more to be seen at 20 m, 1.80 m above the floor or just above the door; market sizes: 24 x 12 to 50 x 25 cm, self-contained unit with LED of 4 to 6 cm",
+ "source": "ABNT NBR 16820 (formerly NBR 13434): emergency sign; green and white, letters as high as the distance they are read from divided by 125 or more (5 cm for 6 m), 1.80 m above the floor or just above the door; market sizes: 24 x 12 to 50 x 25 cm, self-contained unit with LED of 4 to 6 cm",
  "box": ["bx", "h", "d"],
  "mount": "form == 0 ? 1.8 : 2.15",
  "fixed": "z",
