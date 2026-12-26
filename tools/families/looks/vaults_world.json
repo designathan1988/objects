@@ -38,9 +38,10 @@
  },
  "shell_hypar": {
   "shot": {
-   "azimuth": 22,
-   "raise": 3,
-   "fov": 34
+   "azimuth": 21,
+   "raise": 2,
+   "fov": 34,
+   "margin": 0.88
   }
  }
 }

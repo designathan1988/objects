@@ -149,6 +149,8 @@ def ways(recipe, look):
     shot = look.get("shot", {})
     yield "close", {}, dict(zoom=3.4, rich=True)  # where it has most to see: a column's capital, not its shaft
     yield "from below", {}, dict(zoom=3.4, rich=True, azimuth=shot.get("azimuth", 34) - 50, **{"raise": -14})
+    yield "medium", {}, dict(level=1)  # as large as the near view, where nobody will see it so large: whatever is black, turned over or missing shows
+    yield "far", {}, dict(level=2)
     yield "back", {}, dict(azimuth=(look.get("shot", {}).get("azimuth", 34) + 180))
     yield "smallest", {p["id"]: p["min"] for p in span}, {}
     yield "largest", {p["id"]: p["max"] for p in span}, {}

@@ -607,17 +607,18 @@ held(monitor, "h", "max(h, 1.1 + 0.13 * (d / 2 + eave))")
 # to a horn of their own. On a saddle `t` goes from its low inner end (0) to the horn (1), `v` from the eaves (0) to the ridge (1). Ridge and verge run together at t = 1:
 # the ridge climbs ever steeper, the breadth goes faster than the height, and what is left at the top is a spike as thick as an arm.
 def saddle_(k):
-    return dict(kk=k, X="xr0 + kk * dxs", x0="kk == 0 ? 0 : X - dxs - lean_ - 0.4", yv="kk == 0 ? yv0 : kk == 1 ? yv0 + hh_ * ka - sink_ : yv0 + hh_ * (ka + kb) - 2 * sink_", dk="bb * pow(0.9, kk)", ye_="y0 + step_ * kk")
+    return dict(kk=k, X="xr0 + kk * dxs", x0="kk == 0 ? 0 : X - dxs - lean_ - 0.4", yv="kk == 0 ? yv0 : kk == 1 ? yv0 + hh_ * ka - sink_ : yv0 + hh_ * (ka + kb) - 2 * sink_", in_="kk == 0 ? 0 : 0.36", dk="bb * pow(0.9, kk)", ye_="y0 + step_ * kk")
 
 
 climb = lambda t: f"(horned ? 0.5 * pow({t}, 2.6) + 0.5 * pow({t}, 12) : pow({t}, 2.2))"
 ridge_y = lambda t: f"(yv + hh_ * {climb(t)})"
 eaves_y = lambda t: f"(ye_ + re_ * pow({t}, 2.6))"
 half_z = lambda t, v: f"(dk * (1 - taper_ * pow({t}, 3)) * (1 - {v}) * (1 - 0.25 * {v}) * (1 - 0.97 * horned * pow({t}, 3) * pow({v}, 2.2)) + er * (0.8 - 0.4 * horned * pow({t}, 6)))"
-long_x = lambda t, v: f"(x0 + (X - lean_ * pow(1 - {v}, 1.6) - x0) * ({t}))"
+inner = lambda v: f"(x0 + in_ * pow(1 - {v}, 3))"  # where a saddle begins
+long_x = lambda t, v: f"({inner(v)} + (X - lean_ * pow(1 - {v}, 1.6) - {inner(v)}) * ({t}))"
 high_y = lambda t, v: f"({eaves_y(t)} + ({ridge_y(t)} - {eaves_y(t)}) * {v})"
 T_HALF = (0, 0.24, 0.45, 0.62, 0.75, 0.84, 0.905, 0.95, 0.98, 1)
-LAYERS = [(0, 0.3, 0.15), (0.25, 0.53, 0.07), (0.48, 0.77, 0.065), (0.72, 1, 0.06)]  # layers of fibre: from where to where up the slope, and how far each stands out at its foot
+LAYERS = [(0, 0.3, 0.15), (0.25, 0.53, 0.045), (0.48, 0.77, 0.04), (0.72, 1, 0.04)]  # layers of fibre: from where to where up the slope, and how far each stands out at its foot
 
 
 def net(ts, vs, k, whole, lifts=None, sides=(1, -1), over=True):
@@ -632,7 +633,7 @@ def net(ts, vs, k, whole, lifts=None, sides=(1, -1), over=True):
     for row, (side, v) in enumerate([(sides[0], v) for v in vs] + ([(sides[1], v) for v in vs[-2::-1]] if over else [])):
         for sx, t in columns:
             c, u, up = ts.index(t), 1 - v, lifts[row] * (1 - t ** 6) if lifts else 0
-            path.append([f"{sx} * (x0 + (X - lean_ * {u ** 1.6:.4f} - x0) * {t})", f"E{c} + (R{c} - E{c}) * {v}" + (f" + {up * 0.75:.4f}" if up else ""), f"{side} * (D{c} * {u * (1 - 0.25 * v):.4f} * (1 - H{c} * {v ** 2.2:.4f}) + N{c}" + (f" + {up * 0.65:.4f}" if up else "") + ")" if u else 0])
+            path.append([f"{sx} * (x0 + in_ * {u ** 3:.4f} + (X - lean_ * {u ** 1.6:.4f} - x0 - in_ * {u ** 3:.4f}) * {t})", f"E{c} + (R{c} - E{c}) * {v}" + (f" + {up * 0.75:.4f}" if up else ""), f"{side} * (D{c} * {u * (1 - 0.25 * v):.4f} * (1 - H{c} * {v ** 2.2:.4f}) + N{c}" + (f" + {up * 0.65:.4f}" if up else "") + ")" if u else 0])
     return let, len(columns), path
 
 
@@ -661,39 +662,49 @@ def layer(n_, m, when=None):
 # the ragged foot of a layer: strands that hang over the one below, longest at the eaves. `ca` cards to a half of the middle roof, `cb` to each of the others
 def fringe(n_, m, k, count_, per, long_, slant, out=0.0, seed=0, when=None):
     v = LAYERS[n_][0]
-    let = {"per_": per, **saddle_(k), "it": "i % (4 * per_)", "e_": "it % 2 == 0 ? 1 : -1", "sd": "floor(it / 2) % 2 == 0 ? 1 : -1", "t": f"(floor(it / 4) + 0.5 + 0.3 * (rand(i * 7 + {seed}) - 0.5)) / per_ * tmax_", "wide_": f"({long_x('tmax_', v)} - x0) / per_ * 1.35", "slope_": f"atan2({high_y('t', v + 0.12)} - {high_y('t', v)}, {half_z('t', v)} - {half_z('t', v + 0.12)})",
-           "roll": f"e_ * sd * atan2({high_y('(t + 0.02)', v)} - {high_y('(t - 0.02)', v)}, {long_x('(t + 0.02)', v)} - {long_x('(t - 0.02)', v)})"}
-    lift, up = LAYERS[n_][2], 0.0 if n_ == 0 else 0.03
-    return part("card", m, NEAR, [f"e_ * {long_x('t', v + up)}", f"{high_y('t', v + up)} + {lift * 0.45:.4f}", f"sd * ({half_z('t', v + up)} + {lift * 0.4 + out:.4f})"], size=["wide_", f"{long_} * (0.8 + 0.45 * rand(i * 7 + {seed + 1}))"], let=let,
-                turn=[f"90 + {slant} + 7 * (rand(i * 7 + {seed + 2}) - 0.5)", "sd > 0 ? 0 : 180", "roll"], picture="palm_fringe", fit=True, count=count_, when=when)
+    let = {"per_": per, **saddle_(k), "it": "i % (4 * per_)", "e_": "it % 2 == 0 ? 1 : -1", "sd": "floor(it / 2) % 2 == 0 ? 1 : -1", "t": f"(floor(it / 4) + 0.5 + 0.3 * (rand(i * 7 + {seed}) - 0.5)) / per_ * tmax_", "wide_": f"({long_x('tmax_', v)} - x0) / per_ * 1.6", "slope_": f"atan2({high_y('t', v + 0.12)} - {high_y('t', v)}, {half_z('t', v)} - {half_z('t', v + 0.12)})",
+           "roll": f"e_ * atan2({high_y('(t + 0.02)', v)} - {high_y('(t - 0.02)', v)}, {long_x('(t + 0.02)', v)} - {long_x('(t - 0.02)', v)})"}
+    lift, up = LAYERS[n_][2], "0" if n_ == 0 else f"(0.045 + 0.03 * rand(i * 7 + {seed + 4}))"
+    vu = v if n_ == 0 else f"({v} + {up})"
+    return part("card", m, NEAR, [f"e_ * {long_x('t', vu)}", f"{high_y('t', vu)} + {lift * (0.45 if n_ == 0 else 0.8) + (0 if n_ == 0 else 0.03):.4f}", f"sd * ({half_z('t', vu)} + {lift * (0.4 if n_ == 0 else 0.7) + out:.4f})"], size=["wide_", f"{long_} * (0.86 + 0.28 * rand(i * 7 + {seed + 1}))"], let=let,
+                turn=[f"90 - ({slant}) - 7 * (rand(i * 7 + {seed + 2}) - 0.5)", "sd > 0 ? 0 : 180", f"180 + roll + 14 * (rand(i * 7 + {seed + 3}) - 0.5)"], picture="palm_fringe", fit=True, count=count_, when=when)
+
+
+def strip_(ts, vs, m, lv, k, count_, whole, when):
+    """The lowest band of the roof as seen from farther off, on both slopes."""
+    out = []
+    for sd in ((1,) if whole else (1, -1)):
+        let, across, path = net(ts, vs, k, whole, sides=(sd, sd), over=False)
+        out.append(shell(across, path, 0.18, [0, 0, 0], m, lv, let=let, turn=[0, "i % 2 * 180", 0], count=count_, when=when, steps=1, grain="z", hide=["top"]))
+    return out
 
 
 END_ = {**saddle_("pairs_ - 1"), "xw": "X - lean_ - 0.45"}  # the gable stands under the outermost saddle, `xw` from the middle
-at_wall = lambda v: f"clamp((xw - x0) / max(0.1, X - lean_ * pow(1 - {v}, 1.6) - x0), 0, 1)"
+at_wall = lambda v: f"clamp((xw - {inner(v)}) / max(0.1, X - lean_ * pow(1 - {v}, 1.6) - {inner(v)}), 0, 1)"
+ENDS_AT = f"kk == nh_ ? (X - lean_ - 0.4 - {inner(0)}) / max(0.1, X - lean_ - {inner(0)}) : 1"
 WALL_V = (0.02, 0.2, 0.4, 0.6, 0.8, 0.93)
 VERGE_V = (0, 0.14, 0.3, 0.46, 0.62, 0.76, 0.87, 0.95, 1)
-RINGS_ = [(0.74, -0.2), (0.72, -0.08), (0.6, 0.04), (0.3, 0.1), (0.16, 0.13)] + [q for y, r in ((0.17, 0.46), (0.27, 0.42), (0.37, 0.37), (0.47, 0.32), (0.57, 0.28), (0.66, 0.24)) for q in ((r * 0.6, y), (r, y + 0.022), (r * 0.6, y + 0.044), (0.13, y + 0.055))] + [(0.1, 0.8), (0.22, 0.84), (0.16, 0.88), (0, 1.0)]  # breadths in shares of `er`
+RINGS_ = [(1.02, -0.17), (0.98, -0.06), (0.74, 0.04), (0.34, 0.1), (0.16, 0.13)] + [q for y, r in ((0.17, 0.46), (0.27, 0.42), (0.37, 0.37), (0.47, 0.32), (0.57, 0.28), (0.66, 0.24)) for q in ((r * 0.6, y), (r, y + 0.022), (r * 0.6, y + 0.044), (0.13, y + 0.055))] + [(0.1, 0.8), (0.22, 0.84), (0.16, 0.88), (0, 1.0)]  # breadths in shares of `er`
 FINE = (0, 0.3, 0.5, 0.66, 0.79, 0.9, 1)
-STEM = [(k / 8 - 0.5, round(-0.37 * math.sin(math.pi * k / 8), 4)) for k in range(9)]  # one swing of the vine across its cell: shares of the cell and of the band's height
-CURL = [(0, -0.12)] + [(round(r * math.cos(math.radians(a)), 4), round(0.05 + r / 0.3 * math.sin(math.radians(a)), 4)) for a, r in [(225 + 36 * k, 0.108 - 0.0072 * k) for k in range(13)]]  # out of the vine, then round and inwards
-ROUNDED = [[0, "-0.016 * cs"], ["0.016 * cs", "-0.007 * cs"], ["0.016 * cs", "0.007 * cs"], [0, "0.016 * cs"], ["-0.012 * cs", 0]]
-RINGS_ = [(0.118, -0.24), (0.094, 0.0), (0.05, 0.14), (0.02, 0.19)] + [q for y, r in ((0.23, 0.066), (0.35, 0.057), (0.46, 0.05), (0.56, 0.043), (0.65, 0.036)) for q in ((r * 0.75, y), (r, y + 0.026), (r * 0.75, y + 0.052), (0.017, y + 0.062))] + [(0.013, 0.8), (0.026, 0.84), (0.02, 0.88), (0, 1.0)]
-CARVE = {**END_, "rw": "floor(i / 2) < 14 ? 0 : floor(i / 2) < 25 ? 1 : floor(i / 2) < 32 ? 2 : 3", "q_": "floor(i / 2) - (rw == 0 ? 0 : rw == 1 ? 14 : rw == 2 ? 25 : 32)", "nq": "rw == 0 ? 14 : rw == 1 ? 11 : rw == 2 ? 7 : 3", "vv": "0.15 + 0.2 * rw", "tv": at_wall("vv"), "hz_": half_z("tv", "vv") + " - 0.16", "rh_": high_y("tv", "(vv + 0.1)") + " - " + high_y("tv", "(vv - 0.1)"), "bh_": "clamp(rh_ - 0.17, 0.12, 0.66)", "cs": "bh_ / 0.3", "fl_": "q_ % 2 == 0 ? 1 : -1", "fit": "clamp(floor(2 * hz_ / (0.4 * cs)), 0, nq)", "ym": high_y("tv", "vv") + " - 0.13", "cw": "2 * hz_ / max(1, fit)", "zm": "(q_ - (fit - 1) / 2) * cw"}
+STEM = [(k / 6 - 0.5, round(-0.37 * math.sin(math.pi * k / 6), 4)) for k in range(7)]  # one swing of the vine across its cell: shares of the cell and of the band's height
+CURL = [(0, -0.12)] + [(round(r * math.cos(math.radians(a)), 4), round(0.05 + r / 0.3 * math.sin(math.radians(a)), 4)) for a, r in [(225 + 46 * k, 0.108 - 0.009 * k) for k in range(10)]]  # out of the vine, then round and inwards
+ROUNDED = [[0, "-0.018 * cs"], ["0.017 * cs", 0], [0, "0.018 * cs"], ["-0.012 * cs", 0]]
+CARVE = {**END_, "rw": "floor(i / 2) < 14 ? 0 : floor(i / 2) < 25 ? 1 : floor(i / 2) < 32 ? 2 : 3", "q_": "floor(i / 2) - (rw == 0 ? 0 : rw == 1 ? 14 : rw == 2 ? 25 : 32)", "nq": "rw == 0 ? 14 : rw == 1 ? 11 : rw == 2 ? 7 : 3", "vv": "0.15 + 0.2 * rw", "tv": at_wall("vv"), "hz_": half_z("tv", "vv") + " - 0.16", "rh_": high_y("tv", "(vv + 0.1)") + " - " + high_y("tv", "(vv - 0.1)"), "bh_": "clamp(rh_ - 0.17, 0.12, 0.66)", "cs": "bh_ / 0.3", "fl_": "q_ % 2 == 0 ? 1 : -1", "fit": "clamp(floor(2 * hz_ / (0.45 * cs)), 0, nq)", "ym": high_y("tv", "vv") + " - 0.13", "cw": "2 * hz_ / max(1, fit)", "zm": "(q_ - (fit - 1) / 2) * cw"}
 OUT_ = "q_ < fit"  # those for which there is no room are left out
 horn = recipe("roof_horn", "Horned roof", M + "Minangkabau houses of 12 to 30 m with 4 to 6 horns of palm fibre 20 to 30 cm thick, ends 1.5 to 3 m above the middle of the ridge, each outer roof 20 to 50 cm higher than the next; Toraja houses with one ridge like a boat, ends 3 to 5 m out", ["w", "h", "2 * bb"],
     [W(8.4, 5, 32, "Comprimento", "Length"), D(4.6, 3, 12, "Largura", "Width"), H(5.4, 3, 14, "Altura até as pontas", "Height to the tips"), choice("form", "Tradição", "Tradition", "horns", ("horns", "Várias pontas", "Several horns"), ("boat", "Em barco", "Boat-shaped")), count("pairs", "Pares de pontas", "Pairs of horns", 2, 1, 3, "form == 0"), ratio("sweep_", "Quanto as pontas sobem", "How far the tips rise", 0.6, 0.35, 0.7), stuff("tile", "Cobertura", "Covering", "fibre_grey", "straw"), switch("aged", "Musgo e sol", "Moss and sun", True), WOOD("painted_red", "Oitão e testeiras", "Gable and fascia"), stuff("second", "Entalhe e faixas", "Carving and bands", "sign_gold", "paint wood metal"), METAL("tin_old", "Ponteiras", "Tips", when="form == 0")],
     [# the lining, seen from below; over it the fibre in four layers, each with its ragged foot
-     cloth(T_HALF, (0, 0.3, 0.62, 0.86, 1), "0", 0.05, NEAR, 1, True, "fibre_dark", steps=1, hide=["front"]), cloth(T_HALF, (0, 0.3, 0.62, 0.86, 1), BOTH, 0.05, NEAR, "2 * (pairs_ - 1)", False, "fibre_dark", steps=1, hide=["front"]),
+     cloth(T_HALF, VERGE_V, "0", 0.05, NEAR, 1, True, "fibre_dark", steps=1, hide=["front", "left", "right", "top", "bottom"]), cloth(T_HALF, VERGE_V, BOTH, 0.05, NEAR, "2 * (pairs_ - 1)", False, "fibre_dark", steps=1, hide=["front", "left", "right", "top", "bottom"]),
      layer(0, "fibre_moss", "aged"), layer(0, "tile", "!aged"), layer(1, "tile"), layer(2, "tile"), layer(3, "fibre_sun", "aged"), layer(3, "tile", "!aged"),
-     *[fringe(n_, m, k, c, per, long_, slant, out, seed, w_) for n_, m, w_ in ((1, "tile", None), (2, "tile", None), (3, "fibre_sun", "aged"), (3, "tile", "!aged")) for k, c, per in (("0", "4 * ca", "ca"), ("1 + floor(i / (4 * per_))", "4 * cb * (pairs_ - 1)", "cb")) for long_, slant, out, seed in ((0.34, "slope_ - 7", 0.0, 3 * n_), (0.24, "slope_ - 12", 0.012, 3 * n_ + 40))],
+     *[fringe(n_, m, k, c, per, long_, slant, out, seed, w_) for n_, m, w_ in ((1, "tile", None), (2, "tile", None), (3, "fibre_sun", "aged"), (3, "tile", "!aged")) for k, c, per in (("0", "4 * ca", "ca"), ("1 + floor(i / (4 * per_))", "4 * cb * (pairs_ - 1)", "cb")) for long_, slant, out, seed in ((0.5, "slope_ - 4", 0.0, 5 * n_), (0.38, "slope_ - 7", 0.012, 5 * n_ + 40))],
      *[fringe(0, m, k, c, per, long_, slant, out, seed, w_) for m, w_ in (("fibre_moss", "aged"), ("tile", "!aged")) for k, c, per in (("0", "4 * ca", "ca"), ("1 + floor(i / (4 * per_))", "4 * cb * (pairs_ - 1)", "cb")) for long_, slant, out, seed in ((0.27, "(slope_ + 22)", 0.02, 21), (0.24, "82", -0.06, 25))],
-     cloth(T_HALF[::2] + (1,), (0, 0.3, 0.62, 0.86, 1), "0", 0.2, [1, 1], 1, True, steps=1, grain="z"), cloth(T_HALF, (0, 0.3, 0.62, 0.86, 1), BOTH, 0.18, [1, 1], "2 * (pairs_ - 1)", steps=1, grain="z"),
-     cloth((0, 0.75, 1), (0, 0.6, 1), "0", 0.2, FAR, 1, True, steps=1, flat=True), cloth((0, 0.75, 1), (0, 0.6, 1), BOTH, 0.18, FAR, "2 * (pairs_ - 1)", steps=1, flat=True),
+     *[strip_(ts, (0, 0.3), m, lv, k, n_, whole, w_) for ts, lv in ((T_HALF, [1, 1]), ((0, 0.75, 1), FAR)) for m, w_ in (("fibre_moss", "aged"), ("tile", "!aged")) for k, n_, whole in (("0", "2", True), (BOTH, "2 * (pairs_ - 1)", False))],
+     *[cloth(ts, vs, k, 0.16, lv, n_, whole, steps=1, grain="z", hide=["bottom", "top"], **more) for ts, vs, lv, more in ((T_HALF, (0.3, 0.62, 0.86, 1), [1, 1], {}), ((0, 0.75, 1), (0.3, 0.65, 1), FAR, {"flat": True})) for k, n_, whole in (("0", 1, True), (BOTH, "2 * (pairs_ - 1)", False))],
      # the verges, bound tight and near black, that run together into the spike; small bands of tin on them, no two alike
-     *[skin([[f"{long_x('1', v)} - 0.4 * er", f"{high_y('1', v)}" + (" - 0.5 * er" if v < 0.9 else ""), f"{sd} * ({half_z('1', v)} - 0.3 * er)"] for v in VERGE_V], [[f"er * {0.7 - 0.12 * v:.3f}", f"er * {0.7 - 0.12 * v:.3f}"] for v in VERGE_V], [0, 0, 0], "fibre_dark", NEAR, let=saddle_("floor(i / 2)"), turn=[0, "i % 2 * 180", 0], count="2 * pairs_", steps=2, around=8) for sd in (1, -1)],
+     *[skin([[f"{long_x('1', v)} - 0.4 * er", f"{high_y('1', v)}" + (" - 0.5 * er" if v < 0.9 else ""), f"{sd} * ({half_z('1', v)} - 0.3 * er)"] for v in VERGE_V], [[f"er * {0.7 - 0.12 * v:.3f}", f"er * {0.7 - 0.12 * v:.3f}"] for v in VERGE_V], [0, 0, 0], "fibre_dark", MID, let=saddle_("floor(i / 2)"), turn=[0, "i % 2 * 180", 0], count="2 * pairs_", steps=2, around=8) for sd in (1, -1)],
      tube(None, [[f"{long_x('1', v)} - 0.4 * er", f"{high_y('1', v)} - 0.5 * er", f"sd * ({half_z('1', v)} - 0.3 * er)"] for v in ("(vq - dv_)", "(vq + dv_)")], [0, 0, 0], "metal", NEAR, points=circle("er * (0.8 - 0.12 * vq)", 8), let={**saddle_("floor(i / 2) % pairs_"), "sd": "floor(i / (2 * pairs_)) % 2 == 0 ? 1 : -1", "vq": "0.07 + 0.2 * floor(i / (4 * pairs_)) + 0.12 * rand(i)", "dv_": "(0.018 + 0.03 * rand(i + 50)) / (hh_ + 1)"}, turn=[0, "i % 2 * 180", 0], count="horned ? 16 * pairs_ : 0"),
      # the points: a slim sheath of tin and small rings one over another
-     skin([[0, f"{y} * tip_", 0] for r, y in RINGS_], [[f"{r} * er", f"{r} * er"] for r, y in RINGS_], ["e_ * (X - 0.4 * er)", ridge_y("1"), 0], "metal", NEAR, let={**saddle_("floor(i / 2)"), "e_": "i % 2 == 0 ? -1 : 1"}, count="horned ? 2 * pairs_ : 0", steps=1, around=8, hide="bottom"),
+     skin([[0, f"{y} * tip_", 0] for r, y in RINGS_], [[f"{r} * er", f"{r} * er"] for r, y in RINGS_], ["e_ * (X - 0.4 * er)", ridge_y("1"), 0], "metal", NEAR, let={**saddle_("floor(i / 2)"), "e_": "i % 2 == 0 ? -1 : 1"}, count="horned ? 2 * pairs_ : 0", steps=1, around=6, hide="bottom"),
      cyl("0.7 * er", "1.2 * tip_", ["e_ * (X - 0.4 * er)", ridge_y("1") + " - 0.24 * tip_", 0], "metal", FROM_MID, top="0.12 * er", let={**saddle_("floor(i / 2)"), "e_": "i % 2 == 0 ? -1 : 1"}, count="horned ? 2 * pairs_ : 0"),
      # the gable: boards that follow the roof from the plate up, mouldings across, a carved vine between them
      prism(0.09, [["-(" + half_z("T0", 0.02) + " - 0.1)", 0.16], [half_z("T0", 0.02) + " - 0.1", 0.16]] + [[half_z(f"T{c}", v) + " - 0.06", high_y(f"T{c}", v) + " - 0.15"] for c, v in enumerate(WALL_V)] + [[0, high_y("T5", 0.97) + " - 0.3"]] + [["-(" + half_z(f"T{c}", v) + " - 0.06)", high_y(f"T{c}", v) + " - 0.15"] for c, v in reversed(list(enumerate(WALL_V)))], ["(i == 0 ? -1 : 1) * xw", 0, 0], "wood", ALL, let={**END_, **{f"T{c}": at_wall(v) for c, v in enumerate(WALL_V)}}, turn=[0, 90, 0], count=2, grain="y"),
@@ -702,21 +713,22 @@ horn = recipe("roof_horn", "Horned roof", M + "Minangkabau houses of 12 to 30 m 
      # one vine to a band: it swings below one curl and above the next, and each curl grows out of it and rolls up in the bend; between them a leaf
      tube(None, [[f"{x} * cw", f"{y} * bh_ * fl_", 0] for x, y in STEM], ["(i % 2 == 0 ? -1 : 1) * (xw + 0.05)", "ym", "zm"], "second", NEAR, points=ROUNDED, let=CARVE, count="2 * nc_", turn=[0, "i % 2 == 0 ? -90 : 90", 0], when=OUT_),
      tube(None, [[f"{x} * cs" if k else "-0.4 * cw", f"{y} * bh_ * fl_", 0] for k, (x, y) in enumerate(CURL)], ["(i % 2 == 0 ? -1 : 1) * (xw + 0.055)", "ym", "zm"], "second", NEAR, points=ROUNDED, let=CARVE, count="2 * nc_", turn=[0, "i % 2 == 0 ? -90 : 90", 0], when=OUT_),
-     skin([[f"{x} * cw", f"{y} * bh_ * fl_", f"{z} * cs"] for x, y, z in ((0.34, -0.26, 0), (0.41, -0.06, 0.02), (0.46, 0.16, 0.028), (0.52, 0.36, 0.012))], [[f"{a} * cs", f"{b} * cs"] for a, b in ((0.008, 0.008), (0.03, 0.013), (0.024, 0.011), (0.003, 0.003))], ["(i % 2 == 0 ? -1 : 1) * (xw + 0.045)", "ym", "zm"], "second", NEAR, let=CARVE, count="2 * nc_", turn=[0, "i % 2 == 0 ? -90 : 90", 0], steps=2, around=6, when=OUT_),
+     skin([[f"{x} * cw", f"{y} * bh_ * fl_", f"{z} * cs"] for x, y, z in ((0.34, -0.26, 0), (0.41, -0.06, 0.02), (0.46, 0.16, 0.028), (0.52, 0.36, 0.012))], [[f"{a} * cs", f"{b} * cs"] for a, b in ((0.008, 0.008), (0.03, 0.013), (0.024, 0.011), (0.003, 0.003))], ["(i % 2 == 0 ? -1 : 1) * (xw + 0.045)", "ym", "zm"], "second", NEAR, let=CARVE, count="2 * nc_", turn=[0, "i % 2 == 0 ? -90 : 90", 0], steps=1, around=6, when=OUT_),
      # the fascia, well back in the shade of the fringe; under the higher roofs the wall goes up with them, in painted panels
-     *[sweep(rect(a, f"{b} * gs"), [[f"{sx} * {long_x(t, 0)}", f"{eaves_y(t)} - {dy} * gs", f"{half_z(t, 0)} - 0.3 - {dz}"] for sx, t in ([(-1, u) for u in FINE[:0:-1]] + [(1, u) for u in FINE])], m, MID, let=saddle_("0"), turn=[0, "i * 180", 0], count=2) for a, b, dy, dz, m in ((0.05, 0.2, 0.2, 0.03, "wood"), (0.03, 0.04, 0.2, 0.0, "second"))],
-     *[sweep(rect(a, f"{b} * gs"), [[long_x(t, 0), f"{eaves_y(t)} - {dy} * gs", f"sd * ({half_z(t, 0)} - 0.3 - {dz})"] for t in FINE], m, MID, let={**saddle_("1 + floor(i / 4)"), "sd": "i % 4 < 2 ? 1 : -1"}, turn=[0, "i % 2 * 180", 0], count="4 * (pairs_ - 1)") for a, b, dy, dz, m in ((0.05, 0.2, 0.2, 0.03, "wood"), (0.03, 0.04, 0.2, 0.0, "second"))],
+     *[sweep(rect(a, f"{b} * gs"), [[f"{sx} * {long_x(t, 0)}", f"{eaves_y(t)} - {dy} * gs", f"{half_z(t, 0)} - 0.3 - {dz}"] for sx, t in ([(-1, f"({u} * tw_)") for u in FINE[:0:-1]] + [(1, f"({u} * tw_)") for u in FINE])], m, MID, let={**saddle_("0"), "tw_": ENDS_AT}, turn=[0, "i * 180", 0], count=2) for a, b, dy, dz, m in ((0.05, 0.2, 0.2, 0.03, "wood"), (0.03, 0.04, 0.2, 0.0, "second"))],
+     *[sweep(rect(a, f"{b} * gs"), [[long_x(t, 0), f"{eaves_y(t)} - {dy} * gs", f"sd * ({half_z(t, 0)} - 0.3 - {dz})"] for t in [f"({u} * tw_)" for u in FINE]], m, MID, let={**saddle_("1 + floor(i / 4)"), "tw_": ENDS_AT, "sd": "i % 4 < 2 ? 1 : -1"}, turn=[0, "i % 2 * 180", 0], count="4 * (pairs_ - 1)") for a, b, dy, dz, m in ((0.05, 0.2, 0.2, 0.03, "wood"), (0.03, 0.04, 0.2, 0.0, "second"))],
      box("xo_ - xi_", "ye_ + 0.06", 0.06, ["(i % 2 == 0 ? 1 : -1) * (xi_ + xo_) / 2", 0.1, "(i % 4 < 2 ? 1 : -1) * (d / 2 - 0.06)"], "scroll_painted", MID, let={**saddle_("1 + floor(i / 4)"), "xi_": "X - dxs - lean_ - 0.2", "xo_": "kk == nh_ ? X - lean_ - 0.42 : X - lean_ - 0.2"}, count="4 * nh_", joined=True),
      prism(0.06, [["-xe_", 0.1], ["xe_", 0.1]] + [[f"{sx} * xe_ * {u}", f"{eaves_y(f'(xe_ * {u} / (X - lean_))')} - 0.06"] for sx, u in [(1, 1), (1, 0.8), (1, 0.55), (1, 0.3), (1, 0), (-1, 0.3), (-1, 0.55), (-1, 0.8), (-1, 1)]], [0, 0, f"{sg} * (d / 2 - 0.06)"], "scroll_painted", MID, let={**saddle_("0"), "xe_": "nh_ > 0 ? X - lean_ - 0.1 : X - lean_ - 0.42"}, count=2, joined=True),
+     box(0.03, eaves_y("T0") + " - 0.2", "2 * hz_", ["(i == 0 ? -1 : 1) * (xw + 0.045)", 0.18, 0], "scroll_painted", MID, let={**END_, "T0": at_wall(0.02), "hz_": "min(d / 2 - 0.08, " + half_z("T0", 0.02) + " - 0.12)"}, count=2, when=eaves_y("T0") + " > 0.45", joined=True),
      box(0.13, "ye_ - 0.05", 0.13, ["(i % 2 == 0 ? 1 : -1) * (X - lean_ - (kk == nh_ ? 0.47 : 0.15))", 0.15, "(i % 4 < 2 ? 1 : -1) * (d / 2 - 0.05)"], "fibre_post", MID, let=saddle_("floor(i / 4)"), count="4 * pairs_", grain="y"),
      box("xo_ - xi_", 0.04, 0.03, ["(i % 2 == 0 ? 1 : -1) * (xi_ + xo_) / 2", "i % 8 < 4 ? 0.22 : ye_ - 0.12", "(floor(i / 2) % 2 == 0 ? 1 : -1) * (d / 2 - 0.02)"], "second", NEAR, let={**saddle_("1 + floor(i / 8)"), "xi_": "X - dxs - lean_ - 0.2", "xo_": "kk == nh_ ? X - lean_ - 0.42 : X - lean_ - 0.2"}, count="8 * nh_", grain="x"),
      # from below: rafters, the ridge beam, plates and ties
-     sweep(rect("0.07 * gs", "0.08 * gs"), [[long_x("ss", v), f"{high_y('ss', v)} - 0.12 * gs - 0.02 * h", f"sd * {half_z('ss', v)}"] for v in (0.06, 0.28, 0.5, 0.72, 0.9)], "beam_old", NEAR, let={**saddle_("floor(i / 24)"), "sd": "i % 2 == 0 ? 1 : -1", "ss": "kk == 0 ? (floor(i / 4) % 6) / 6.6 : 0.3 + (floor(i / 4) % 6) / 9.4"}, turn=[0, "i % 4 < 2 ? 0 : 180", 0], count="24 * pairs_"),
-     sweep(rect(0.12, 0.16), [[f"{sx} * {long_x(t, 1)}", f"{ridge_y(t)} - 0.2 - 0.03 * h", 0] for sx, t in ([(-1, u) for u in (0.84, 0.6, 0.3)] + [(1, u) for u in (0, 0.3, 0.6, 0.84)])], "beam_old", MID, let=saddle_("0")),
+     sweep(rect("0.07 * gs", "0.08 * gs"), [[long_x("ss", v), f"{high_y('ss', v)} - 0.12 * gs - 0.02 * h", f"sd * {half_z('ss', v)}"] for v in (0.06, 0.32, 0.58, 0.82)], "beam_old", NEAR, let={**saddle_("floor(i / 24)"), "sd": "i % 2 == 0 ? 1 : -1", "ss": "kk == 0 ? (floor(i / 4) % 6) / 6.6 : 0.3 + (floor(i / 4) % 6) / 11"}, turn=[0, "i % 4 < 2 ? 0 : 180", 0], count="24 * pairs_"),
+     sweep(rect(0.12, 0.16), [[f"{sx} * {long_x(t, 1)}", f"{ridge_y(t)} - 0.2 - 0.03 * h", 0] for sx, t in ([(-1, u) for u in (0.68, 0.45, 0.25)] + [(1, u) for u in (0, 0.25, 0.45, 0.68)])], "beam_old", MID, let=saddle_("0")),
      box("2 * wl", 0.18, 0.18, [0, 0, f"{sg} * (d / 2 - 0.09)"], "weathered", MID, count=2, grain="x"), box(0.14, 0.18, "d - 0.3", ["wl * (2 * i / nt - 1) * 0.985", 0, 0], "weathered", MID, count="nt + 1", grain="z"), box(0.12, "yv0 - 0.5", 0.12, ["wl * (2 * i / nt - 1) * 0.985", 0.17, 0], "weathered", MID, count="nt + 1", when="abs(2 * i / nt - 1) < 0.99", grain="y")],
     dict(horned="form == 0 ? 1 : 0", gs="clamp(h / 7, 0.55, 1.4)", sink_="0.2 * gs", er="clamp(h * 0.0115, 0.05, 0.12)", pairs_="form == 0 ? min(pairs, max(1, floor(w / 3.6))) : 1", nh_="pairs_ - 1", step_="0.37 * gs", bb="d / 2 + 0.13 * d + 0.12", y0="0.18 + 0.2 * gs", tip_="form == 0 ? clamp(h * 0.14, 0.42, 1.5) : 0.01", dxs="w / 2 * (nh_ > 0 ? 0.92 / (nh_ + 1) : 0.4)", xr0="w / 2 - nh_ * dxs",
          lean_="form == 0 ? min(0.34 * dxs + 0.1, clamp(h * 0.1, 0.3, 1.2)) : w * 0.2", taper_="form == 0 ? 0.03 : 0.3", re_="form == 0 ? 0.02 * h : 0.27 * h", ta_="nh_ > 0 ? max(0.05, (xr0 - lean_ - 0.4) / xr0) : 0", tb_="nh_ > 1 ? dxs / (dxs + lean_ + 0.4) : 0", ka="nh_ > 0 ? 0.5 * pow(ta_, 2.6) + 0.5 * pow(ta_, 12) : 0", kb="nh_ > 1 ? 0.5 * pow(tb_, 2.6) + 0.5 * pow(tb_, 12) : 0",
-         top_="h - tip_ - 0.02", yv0="y0 + (top_ - y0) * (1 - sweep_)", hh_="(top_ - yv0 + sink_ * nh_) / (1 + ka + kb)", wl="w / 2 - lean_ - 0.45", nt="max(2, round(w / 3))", nc_="35", tmax_="0.84", ca="max(3, round(xr0 / 0.5))", cb="max(3, round((dxs + lean_) / 0.5))"), over=0.75, loose=True, facts=[fact("horns_n", "Pontas", "Horns", "2 * pairs_")])
+         top_="h - tip_ - 0.02", yv0="y0 + (top_ - y0) * (1 - sweep_)", hh_="(top_ - yv0 + sink_ * nh_) / (1 + ka + kb)", wl="w / 2 - lean_ - 0.45", nt="max(2, round(w / 3))", nc_="35", tmax_="0.84", ca="clamp(round(xr0 / 0.5), 3, 11)", cb="clamp(round((dxs + lean_) / 0.5), 3, 8)"), over=0.75, loose=True, facts=[fact("horns_n", "Pontas", "Horns", "2 * pairs_")])
 
 # ------------------------------------------------------------------ roofs laid over one another, like the leaves of a fan
 def leaf_(kl, j):

@@ -27,8 +27,8 @@ def save(name, light, height, strength, rough):
 
 rng = np.random.default_rng(11)
 grain, patch, cloud = field(rng, 2), field(rng, 9), field(rng, 60)
-pits = np.clip(field(rng, 3) - 0.8, 0, 1) * 1.0 + np.clip(field(rng, 9) - 1.0, 0, 1) * 0.7  # where the surface has gone
-height = 0.14 * grain + 0.2 * patch - pits
+pits = 0.12 * np.clip(field(rng, 3) - 0.8, 0, 1) + 0.08 * np.clip(field(rng, 9) - 1.0, 0, 1)  # where the surface has gone
+height = 0.05 * grain + 0.07 * patch - pits
 tone = 1 + 0.03 * grain + 0.05 * patch + 0.07 * cloud - 0.1 * np.clip(pits, 0, 1)
 warm = 0.025 * field(rng, 90)
 marble = np.dstack([tone * (1 + warm), tone, tone * (1 - 1.3 * warm)])

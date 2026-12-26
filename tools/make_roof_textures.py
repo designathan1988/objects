@@ -5,7 +5,7 @@ have quite the same tone. Neutral: mean 0.5 in linear light; seamless both ways.
 reed_face: a dressed coat of water reed seen from outside (tile_m 1.2): the last 3 to 6 cm of many thousand stalks, v up the slope, each one's cut end pale and standing a little out,
 the gap under it dark; faint level bands where it was beaten into place. reed_ends: the same stalks cut across, as at the eaves (tile_m 0.4): rings of pale straw, hollow, packed.
 palm_fibre: the coarse black-brown fibre of the sugar palm (tile_m 1.6): strands of 20 to 50 cm that hang straight down, dark between them.
-card_palm_fringe.png: the same strands where a layer ends, for a `card`: held at its foot, their torn ends at the top; it repeats sideways.
+card_palm_fringe.png: the same strands where a layer ends, for a `card`: their torn ends at the top, their upper ends lost among each other at its foot; it repeats sideways.
 gilt_scroll: carved scrolls with flame-shaped leaves, gold on a dark red ground (tile_m 0.8 to 1.1); an own drawing. Its colours are its own; metal where it is gilt."""
 import os
 
@@ -110,7 +110,7 @@ def palm_fringe():
     for _ in range(620):
         u, wide, reach, lean = rng.uniform(0, size), rng.uniform(3, 8.5), size * min(0.99, 0.42 + 0.5 * rng.beta(1.6, 1.5)), rng.normal(0, 0.05)
         base, lift = rng.uniform(0.35, 1.35), rng.uniform(0, 1)
-        up = np.arange(int(reach))  # from the foot
+        up = np.arange(int(size * 0.2 * rng.beta(1, 1.6)), int(reach))  # from near the foot
         mid = u + lean * up + 5 * np.sin(up / 90 + u)
         w = wide * np.clip((reach - up) / 60, 0.12, 1)
         off = (x[None, :] - mid[:, None] + size / 2) % size - size / 2
@@ -123,8 +123,8 @@ def palm_fringe():
     solid = top > -8
     beside = np.maximum.reduce([np.roll(top, k, 1) for k in (-2, -1, 1, 2)])
     tone = tone * (1 - 0.6 * np.clip((beside - top - 0.15) / 0.7, 0, 1))
-    tone = np.where(solid, tone * 0.5 / tone[solid].mean(), 0.25)
-    rgba = np.dstack([np.repeat(srgb(np.clip(tone, 0.01, 0.99))[:, :, None], 3, 2), solid * 1.0])
+    tone = np.where(solid, tone * 0.43 / tone[solid].mean(), 0.25)
+    rgba = np.dstack([srgb(np.clip(tone[:, :, None] * (1.1, 1.0, 0.86), 0.01, 0.99)), solid * 1.0])
     Image.fromarray(np.uint8(rgba * 255 + 0.5), "RGBA").save(os.path.join(OUT, "card_palm_fringe.png"), optimize=True)
     print(f"card_palm_fringe: {solid.mean():.2f} of it covered")
 
@@ -146,18 +146,28 @@ def gilt_scroll():
         way /= np.linalg.norm(way, axis=1, keepdims=True) + 1e-9
         side = np.stack([-way[:, 1], way[:, 0]], 1) * wide[:, None] / 2
         fill([tuple(p) for p in line + side] + [tuple(p) for p in (line - side)[::-1]])
-    t = np.linspace(0, 1, 60)
+    t = np.linspace(0, 1, 70)
+    flame = lambda foot, way, bend, long, wide: ribbon(np.array([foot + long * np.array([np.cos(way + bend * k * 0.5), np.sin(way + bend * k * 0.5)]) * k for k in np.linspace(0, 1, 16)]), wide * np.sin(np.pi * np.clip(0.22 + 0.78 * np.linspace(0, 1, 16), 0, 1)) ** 0.7 + 1)  # noqa: E731
     for r in range(half):
         for c in range(half):
-            hand, mid, start = 1 if (r + c) % 2 else -1, np.array([(c + 0.5) * cell, (r + 0.5) * cell]), 90 * ((r * 2 + c) % 4) + 20
-            angle, away = np.radians(start + hand * 620 * t), cell * (0.42 - 0.35 * t)
-            ribbon(mid + np.stack([np.cos(angle), np.sin(angle)], 1) * away[:, None], cell * (0.07 - 0.035 * t))
-            fill([(mid[0] + cell * 0.07 * np.cos(a), mid[1] + cell * 0.07 * np.sin(a)) for a in np.linspace(0, 6.283, 24)[:-1]])
-            for k in range(8):  # flames that leave the scroll on its outer side and curl after it
-                at = 0.02 + 0.062 * k
-                a, d, long, along = np.radians(start + hand * 620 * at), cell * (0.42 - 0.35 * at), cell * rng.uniform(0.17, 0.24), np.linspace(0, 1, 16)
-                turn, out = a + hand * (0.1 + 0.85 * along ** 1.4), d + long * 0.7 * np.sin(along * 1.4)
-                ribbon(mid + np.stack([np.cos(turn), np.sin(turn)], 1) * out[:, None], cell * 0.075 * np.sin(np.pi * np.clip(0.2 + 0.8 * along, 0, 1)) ** 0.8 + 1)
+            hand, mid = 1 if r % 2 else -1, np.array([(c + 0.5 + 0.5 * (r % 2)) * cell, (r + 0.5) * cell])
+            # a stem that waves from cell to cell under the scrolls, and the scroll that rolls up out of it
+            x = np.linspace(-0.5, 0.5, 30)
+            ribbon(np.stack([mid[0] + x * cell, mid[1] + cell * (0.44 - 0.07 * np.cos(2 * np.pi * x))], 1), np.full(30, cell * 0.045))
+            angle, away = np.pi / 2 - hand * np.radians(560) * t, cell * (0.375 - 0.31 * t)
+            ribbon(mid + np.stack([np.cos(angle), np.sin(angle)], 1) * away[:, None], cell * (0.07 - 0.03 * t))
+            fill([(mid[0] + cell * 0.065 * np.cos(a), mid[1] + cell * 0.065 * np.sin(a)) for a in np.linspace(0, 6.283, 24)[:-1]])
+            for k in range(9):  # flames on the outer side of the scroll that lie down along it
+                at = 0.05 + 0.055 * k
+                a, d = np.pi / 2 - hand * np.radians(560) * at, cell * (0.375 - 0.31 * at)
+                flame(mid + d * np.array([np.cos(a), np.sin(a)]), a - hand * 0.75, -hand * 1.1, cell * rng.uniform(0.2, 0.27), cell * 0.1)
+            for k in range(7):  # and smaller ones within
+                at = 0.12 + 0.07 * k
+                a, d = np.pi / 2 - hand * np.radians(560) * at, cell * (0.375 - 0.31 * at)
+                flame(mid + d * np.array([np.cos(a), np.sin(a)]), a + np.pi + hand * 0.8, hand * 1.0, cell * 0.12, cell * 0.06)
+            for way in (-1.0, -0.5, 0, 0.5, 1.0):  # a palmette where four scrolls meet
+                flame(mid + np.array([0.5 * cell, 0.42 * cell]), -np.pi / 2 + way, way * 0.7, cell * (0.3 - 0.07 * abs(way)), cell * 0.085)
+                flame(mid + np.array([0.5 * cell, 0.46 * cell]), np.pi / 2 + way, way * 0.7, cell * (0.17 - 0.03 * abs(way)), cell * 0.06)
     mask = np.asarray(sheet.resize((SIZE, SIZE), Image.LANCZOS)) / 255.0
     f = np.fft.fftfreq(SIZE)
     soft = lambda a, w: np.real(np.fft.ifft2(np.fft.fft2(a) * np.exp(-2 * (np.pi * w) ** 2 * (f[:, None] ** 2 + f[None, :] ** 2))))  # noqa: E731
