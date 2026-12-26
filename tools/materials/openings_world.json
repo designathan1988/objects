@@ -9,6 +9,48 @@ null,
 0
 ],
 [
+"tile_arabesque_pale",
+"wall_tile",
+"#ffffff",
+"arabesque_pale",
+0.24,
+0,
+"tile",
+[
+"Azulejo branco de arabescos",
+"White arabesque tile"
+],
+{
+"tile_m": 0.9,
+"normal": 0.6
+}
+],
+[
+"tile_rays",
+"wall_tile",
+"#ffffff",
+"arabesque_rays",
+0.24,
+0,
+"tile",
+[
+"Azulejo em raios",
+"Rayed tile"
+],
+{
+"tile_m": 0.36,
+"normal": 0.6
+}
+],
+[
+"tile_picture",
+"wall_tile",
+"#bcbcbc",
+null,
+0.22,
+0
+],
+[
 "cable_turquoise",
 "ceramic",
 "#5fc4c2",
@@ -25,23 +67,6 @@ null,
 }
 ],
 [
-"tile_arabesque_warm",
-"wall_tile",
-"#f4d6a6",
-"arabesque",
-0.3,
-0,
-"tile",
-[
-"Azulejo de arabescos dourado",
-"Golden arabesque tile"
-],
-{
-"tile_m": 0.6,
-"normal": 0.6
-}
-],
-[
 "tile_arabesque",
 "wall_tile",
 "#ffffff",
@@ -54,7 +79,7 @@ null,
 "Arabesque tile"
 ],
 {
-"tile_m": 0.7,
+"tile_m": 1.5,
 "normal": 0.6
 }
 ],

@@ -68,38 +68,38 @@ tracery = recipe("window_tracery", "Traceried window", M + "lights of 40 to 80 c
     cut=dict(w="w", h="spring + ar"), over="0.4 + wall / 2", loose=True, facts=[fact("lights", "Vãos", "Lights", "nl"), area("2 * ai * spring + ai * ri * 1.3")])
 
 # ------------------------------------------------------------------ glass in lead, coloured
-def lit(picture, x, y, z, w_, h_, n, turn=None, let=None, when=None, lv=MID, **k):
+def lit(picture, x, y, z, w_, h_, n, turn=None, let=None, when=None, lv=ALL, **k):
     """A light filled with a drawn picture of leaded glass (tools/make_openings_textures.py), w_ by h_, from the middle of its foot."""
     return part("card", "glass_picture", lv, [x, y, z], size=[w_, h_], picture=f"glass_{picture}", turn=turn, count=n, let=let, when=when, **k)
 
 
-def medal(kind, x, y, z, r, n, let=None, when=None, a="0", lv=MID):
+def medal(kind, x, y, z, r, n, let=None, when=None, a="0", lv=ALL):
     return lit(f"medal_{kind}" if kind != "eye" else "eye", f"{x} + ({r}) * sin({a})", f"{y} - ({r}) * cos({a})", z, f"2 * ({r})", f"2 * ({r})", n, [0, 0, a], let, when, lv)
 
 
 # the section of a ring of stone: a roll between two hollows, a softer one behind. b: half its width, d: how far the roll stands out
 def roll_ring(x, y, r, b, d, n, let=None, when=None, z="zt", lv=NEAR):
-    pts = [(-1, -0.12), (0, -0.7), (1, -0.12), (0.94, 0.16), (0.56, 0.3), (0.42, 0.66), (0.16, 0.96), (-0.16, 0.96), (-0.42, 0.66), (-0.56, 0.3), (-0.94, 0.16), (-1, -0.12)]
-    few = [(-1, -0.12), (0, -0.7), (1, -0.12), (0.8, 0.2), (0.36, 0.8), (-0.36, 0.8), (-0.8, 0.2), (-1, -0.12)]
+    pts = [(-1, -0.12), (0, -0.7), (1, -0.12), (0.9, 0.2), (0.5, 0.34), (0.3, 0.9), (-0.3, 0.9), (-0.5, 0.34), (-0.9, 0.2), (-1, -0.12)]
+    few = [(-1, -0.12), (0, -0.7), (1, -0.12), (0.5, 0.7), (-0.5, 0.7), (-1, -0.12)]
     ring_ = lambda q, l: part("lathe", "stone", l, [x, y, z], points=[[f"({r}) + {num(u)} * ({b})", f"{num(v)} * ({d})"] for u, v in q], turn=[90, 0, 0], count=n, let=let, when=when)
     return [ring_(pts, NEAR), ring_(few, [1, 1])]
 
 
-def cusped(k, x, y, r, w_, n, let=None, when=None, turn=None, start=90.0, per=10, z="zt", size=1.22, edge=(-30, 35, 90, 145, 210), disc_=24):
-    """What stands within a ring of radius r: k true round foils, their edge a slender roll, a plate behind it that ends in the points."""
+def cusped(k, x, y, r, w_, n, let=None, when=None, turn=None, start=90.0, per=10, z="zt", size=1.22, band_=None, edge=(-30, 35, 90, 145, 210), disc_=24):
+    """What stands within a ring of radius r: k true round foils, their edge a slender roll, a plate behind it that ends in the points; band_: no plate, the foil stands free and glass fills what it leaves of the circle."""
     shape_ = foils(k, r, per, size, start)
     kw = dict(count=n, let=let, when=when, turn=turn)
-    return [prism(0.07, circle(f"({r}) * 1.02", disc_), [x, y, f"{z} - 0.012"], "stone", NEAR, holes=[foils(k, f"({r}) - {w_} * 0.3", per, size, start)], **kw), part("tube", "stone", NEAR, [x, y, f"{z} + 0.02"], points=[[f"{w_} * {num(math.cos(math.radians(q)))}", f"{w_} * {num(math.sin(math.radians(q)))}"] for q in edge], path=[[*q, 0] for q in shape_ + shape_[:1]], **kw), prism(0.08, circle(f"({r}) * 1.02", 12), [x, y, z], "stone", [1, 1], holes=[foils(k, f"({r}) - {w_}", 3, size, start)], **kw)]
+    outer = foils(k, f"({r}) + {w_} * 0.7", per, size, start) if band_ else circle(f"({r}) * 1.02", disc_)
+    return [prism(0.07, outer, [x, y, f"{z} - 0.012"], "stone", NEAR, holes=[foils(k, f"({r}) - {w_} * (0.3 + {1 if band_ else 0})", per, size, start)], **kw), part("tube", "stone", NEAR, [x, y, f"{z} + 0.02"], points=[[f"{w_} * {num(math.cos(math.radians(q)))}", f"{w_} * {num(math.sin(math.radians(q)))}"] for q in edge], path=[[*q, 0] for q in shape_ + shape_[:1]], **kw), prism(0.08, foils(k, f"({r}) + {w_} * 0.7", 4, size, start) if band_ else circle(f"({r}) * 1.02", 12), [x, y, z], "stone", [1, 1], holes=[foils(k, f"({r}) - {w_}", 4 if band_ else 3, size, start)], **kw)]
 
 
 HALF = lambda r: [[f"{r} * {num(math.cos(math.radians(q)))}", f"{r} * {num(math.sin(math.radians(q)))}"] for q in (-35, 35, 90, 145, 215)]  # the round of a roll that lies on a plate
 ring9 = dict(g="floor(i / 3)", h_="i % 3", a1="90 + 120 * g", a2="90 + 120 * h_", x_="0.536 * rm * cos(a1) + 0.2487 * rm * cos(a2)", y_="cy + 0.536 * rm * sin(a1) + 0.2487 * rm * sin(a2)")
 at3 = lambda d, a: (f"{d} * rm * cos({a})", f"cy + {d} * rm * sin({a})")
 wheels = [roll_ring(*at3(0.536, "90 + 120 * i"), "0.45 * rm", "0.036 * rm", "0.075 * rm", 3), roll_ring("x_", "y_", "0.198 * rm", "0.024 * rm", "0.05 * rm", 9, ring9), roll_ring(*at3(0.776, "30 + 120 * i"), "0.198 * rm", "0.024 * rm", "0.05 * rm", 3),
-          cusped(3, "x_", "y_", "0.178 * rm", "0.011 * rm", 9, ring9), cusped(3, *at3(0.776, "30 + 120 * i"), "0.178 * rm", "0.011 * rm", 3, turn=[0, 0, "120 * i - 60"]),
-          prism(0.1, circle("0.085 * rm", 20), [0, "cy", "zt"], "stone", NEAR, holes=[circle("0.05 * rm", 16)])]
-wheel_glass = [medal("red", "x_", "y_", "zg", "0.192 * rm", 9, ring9), medal("blue", *at3(0.776, "30 + 120 * i"), "zg", "0.192 * rm", 3),
-               prism(0.006, circle("rm * 1.01", 40), [0, "cy", "zg - 0.02"], "pane_blue", NEAR), prism(0.006, circle("rm * 1.01", 16), [0, "cy", "zg - 0.02"], "pane_blue", FROM_MID)]
+          cusped(3, "x_", "y_", "0.168 * rm", "0.0125 * rm", 9, ring9, per=11, size=1.1, band_=True), cusped(3, *at3(0.776, "30 + 120 * i"), "0.168 * rm", "0.0125 * rm", 3, turn=[0, 0, "120 * i - 60"], per=11, size=1.1, band_=True),
+          prism(0.1, circle("0.085 * rm", 20), [0, "cy", "zt"], "stone", MID, holes=[circle("0.05 * rm", 16)])]
+wheel_glass = [medal("red", "x_", "y_", "zg", "0.192 * rm", 9, ring9), medal("blue", *at3(0.776, "30 + 120 * i"), "zg", "0.192 * rm", 3), lit("wheel", at3(0.536, "90 + 120 * i")[0], at3(0.536, "90 + 120 * i")[1] + " - 0.45 * rm", "zg + 0.002", "0.9 * rm", "0.9 * rm", 3), lit("field", 0, "cy - 1.005 * rm", "zg", "2.01 * rm", "2.01 * rm", 1)]
 
 # the other rose, as at Chartres: a plate of stone pierced by petals, circles, quatrefoils and half moons. One slice of it, as many times as there are petals
 be_, kr = "(180 / petals)", "petals"
@@ -114,7 +114,7 @@ def slice_(lv, k, holes):
 turned_ = lambda r, half=0: dict(x=f"-({r}) * sin(360 * (i + {half}) / petals)", y=f"cy + ({r}) * cos(360 * (i + {half}) / petals)")
 C_, Q_, T_ = turned_("0.665 * rm", 0.5), turned_("0.79 * rm"), dict(turn=[0, 0, "360 * i / petals"])
 closed = lambda p: [[*q, 0] for q in p + p[:1]]
-chartres = [slice_(NEAR, 8, [PETAL("0"), foils(4, "qr", 5, 1.12, 90.0, "0", "0.79 * rm")]), slice_([1, 1], 4, [PETAL("0", 2)]), slice_(FAR, 4, []),
+chartres = [slice_(NEAR, 8, [PETAL("0"), foils(4, "qr", 5, 1.12, 90.0, "0", "0.79 * rm")]), slice_([1, 1], 4, [PETAL("0", 2)]), prism(0.004, circle("rm * 1.01", 16), [0, "cy", "zg - 0.006"], "stone", FAR),
             part("tube", "stone", NEAR, [0, "cy", "zt + 0.05"], points=HALF("0.017 * rm"), path=closed(PETAL("0.012 * rm")), count=kr, **T_), part("tube", "stone", NEAR, [0, "cy", "zt + 0.05"], points=HALF("0.011 * rm"), path=closed(foils(4, "qr + 0.007 * rm", 5, 1.12, 90.0, "0", "0.79 * rm")), count=kr, **T_),
             part("lathe", "stone", NEAR, [C_["x"], C_["y"], "zt + 0.03"], points=[["cr + 0.034 * rm", 0.015], ["cr + 0.024 * rm", "0.02 * rm + 0.015"], ["cr + 0.01 * rm", "0.02 * rm + 0.015"], ["cr", 0.015], ["cr", -0.07]], turn=[90, 0, 0], count=kr), cusped(8, C_["x"], C_["y"], "cr * 1.0", "0.006 * rm", kr, turn=[0, 0, "360 * (i + 0.5) / petals"], per=4, edge=(-20, 90, 200), disc_=18),
             part("tube", "stone", NEAR, [0, "cy", "zt + 0.05"], points=HALF("0.015 * rm"), path=[[f"(rm - (mr + 0.01 * rm) * {num(math.cos(math.radians(a)))}) * sin(be_) - (mr + 0.01 * rm) * {num(math.sin(math.radians(a)))} * cos(be_)", f"(rm - (mr + 0.01 * rm) * {num(math.cos(math.radians(a)))}) * cos(be_) + (mr + 0.01 * rm) * {num(math.sin(math.radians(a)))} * sin(be_)", 0] for a in range(-96, 97, 12)], count=kr, **T_),
@@ -122,19 +122,18 @@ chartres = [slice_(NEAR, 8, [PETAL("0"), foils(4, "qr", 5, 1.12, 90.0, "0", "0.7
 pw_, ph_ = "2.26 * hw", "max(2.26 * 1.42 * hw, 0.302 * rm)"
 up_ = lambda r, half=0: dict(x=f"-({r}) * sin(360 * (i + {half}) / petals)", y=f"cy + ({r}) * cos(360 * (i + {half}) / petals)", turn=[0, 0, f"360 * (i + {half}) / petals"])
 ch_glass = [lit("petal", z="zg", w_=pw_, h_=ph_, n=kr, **up_(f"0.43 * rm - 0.6475 * {ph_}")), *[medal(c, C_["x"], C_["y"], "zg", "cr * 1.03", kr, when=f"i % 2 == {j}", a="360 * (i + 0.5) / petals") for j, c in enumerate(("blue", "red"))],
-            lit("quatre", z="zg", w_="2.1 * qr", h_="2.1 * qr", n=kr, **up_("0.79 * rm - 1.05 * qr")), lit("moon", z="zg", w_="2.12 * mr", h_="1.14 * mr", n=kr, **up_("rm - 1.12 * mr", 0.5)), medal("eye", 0, "cy", "zg", "0.172 * rm", 1),
-            prism(0.006, circle("rm * 0.98", 14), [0, "cy", "zg"], "pane_red", FAR)]
-RIM = [(1.0, 0, 0.0), (1.0, 0.055, 0), (0.93, 0.085, 0), (0.84, 0.085, 0), (0.8, 0.05, 0), (0.7, 0.028, 0), (0.6, 0.045, 0), (0.56, 0.085, 0), (0.47, 0.115, 0), (0.37, 0.105, 0), (0.32, 0.065, 0), (0.24, 0.03, 0), (0.12, 0.028, 0), (0.05, 0.05, 0), (0, 0.045, 0)]  # shares of the surround, and how far before the wall
+            lit("quatre", z="zg", w_="2.1 * qr", h_="2.1 * qr", n=kr, **up_("0.79 * rm - 1.05 * qr")), lit("moon", z="zg", w_="2.12 * mr", h_="1.14 * mr", n=kr, **up_("rm - 1.12 * mr", 0.5)), medal("eye", 0, "cy", "zg", "0.172 * rm", 1)]
+RIM = [(1.0, 0, 0.0), (1.0, 0.055, 0), (0.93, 0.085, 0), (0.84, 0.085, 0), (0.8, 0.05, 0), (0.7, 0.028, 0), (0.6, 0.045, 0), (0.56, 0.085, 0), (0.47, 0.115, 0), (0.37, 0.105, 0), (0.32, 0.065, 0), (0.24, 0.03, 0), (0.12, 0.028, 0), (0.05, 0.05, 0), (-0.03, 0.045, 0)]  # shares of the surround, and how far before the wall
 rose = recipe("window_rose", "Rose window", M + "roses of 2 to 8 m across, the largest near 13 m; rings of 6 to 24 lights round an eye, rolls of 8 to 20 cm, a deep moulded rim of 30 to 80 cm, glass in pieces of 2 to 10 cm",
     ["w + 2 * rim", "w + rim", "wall + 0.3"],
-    [W(3.2, 1.4, 10, "Diâmetro", "Diameter"), SILL(1.6, 12), WALL(0.45), choice("style", "Desenho", "Design", "petals_", ("wheels", "Rodas dentro de rodas", "Wheels within wheels"), ("petals_", "Pétalas e medalhões", "Petals and medallions")), count("petals", "Pétalas", "Petals", 12, 8, 16, "style == 1"), length("rim", "Largura da moldura", "Width of the surround", 0.42, 0.16, 1.0), choice("glazing", "Vidros", "Glazing", "colour", ("clear", "Claros", "Clear"), ("colour", "Coloridos", "Coloured")), STONE("limestone"), GLASS("glass_smoke", "glazing == 0")],
-    [part("tube", "stone", NEAR, [0, "cy", "wall / 2"], points=[["rim", -0.004], *[[f"{num(u)} * rim", num(v)] for u, v, _ in RIM[1:]], [0, "-gap_ * 0.28"], ["-fr * 0.1", "-gap_ * 0.45"], ["-fr * 0.3", "-gap_ * 0.62"], ["-fr * 0.7", "0.09 - gap_"], ["-fr - 0.002", "0.05 - gap_"], ["-fr - 0.002", "-0.05 - gap_"], ["-0.014", "-0.14 - gap_"], ["0.002", "-0.14 - gap_"]], path=[[f"rr * {num(math.cos(2 * math.pi * k / 66))}", f"rr * {num(math.sin(2 * math.pi * k / 66))}", 0] for k in range(67)]),
+    [W(3.2, 1.4, 10, "Diâmetro", "Diameter"), {**SILL(1.6, 12), "min": 0.6}, WALL(0.45), choice("style", "Desenho", "Design", "wheels", ("wheels", "Rodas dentro de rodas", "Wheels within wheels"), ("petals_", "Pétalas e medalhões", "Petals and medallions")), count("petals", "Pétalas", "Petals", 12, 8, 16, "style == 1"), length("rim", "Largura da moldura", "Width of the surround", 0.42, 0.16, 0.7), choice("glazing", "Vidros", "Glazing", "colour", ("clear", "Claros", "Clear"), ("colour", "Coloridos", "Coloured")), STONE("limestone"), GLASS("glass_smoke", "glazing == 0")],
+    [part("tube", "stone", NEAR, [0, "cy", "wall / 2"], points=[["rim", -0.004], *[[f"{num(u)} * rim", num(v)] for u, v, _ in RIM[1:]], ["-0.012", "-gap_ * 0.28"], ["-fr * 0.1 - 0.012", "-gap_ * 0.45"], ["-fr * 0.3", "-gap_ * 0.62"], ["-fr * 0.7", "0.09 - gap_"], ["-fr - 0.002", "0.05 - gap_"], ["-fr - 0.002", "-0.05 - gap_"], ["-0.014", "-0.14 - gap_"], ["0.002", "-0.14 - gap_"]], path=[[f"rr * {num(math.cos(2 * math.pi * k / 64))}", f"rr * {num(math.sin(2 * math.pi * k / 64))}", 0] for k in range(65)]),
      part("lathe", "stone", NEAR, [0, "cy", 0], points=[["rr - 0.014", "zt - 0.13"], ["rr - 0.014", "-wall / 2 - 0.02"], ["rr + 0.14", "-wall / 2 - 0.02"], ["rr + 0.14", "-wall / 2 + 0.002"]], turn=[90, 0, 0]),
      part("lathe", "stone", [1, 1], [0, "cy", 0], points=[["rr + rim", "wall / 2"], ["rr + rim", "wall / 2 + 0.07"], ["rr + 0.7 * rim", "wall / 2 + 0.03"], ["rr + 0.47 * rim", "wall / 2 + 0.11"], ["rr + 0.2 * rim", "wall / 2 + 0.03"], ["rr", "wall / 2 + 0.045"], ["rm", "zt + 0.05"], ["rm", "zt - 0.05"], ["rr - 0.014", "-wall / 2 - 0.02"], ["rr + 0.14", "-wall / 2 - 0.02"]], turn=[90, 0, 0]), part("lathe", "stone", FAR, [0, "cy", 0], points=[["rr + rim", "wall / 2 + 0.05"], ["rm", "zt"], ["rr + 0.14", "-wall / 2 - 0.02"]], turn=[90, 0, 0]),
      when_("style == 0", [wheels, prism(0.1, circle("0.486 * rm", 10), [f"0.536 * rm * cos(90 + 120 * i)", "cy + 0.536 * rm * sin(90 + 120 * i)", "zt"], "stone", FAR, holes=[circle("0.41 * rm", 10)], count=3)]), when_("style == 1", chartres), when_("style == 0 && glazing == 1", wheel_glass), when_("style == 1 && glazing == 1", ch_glass),
      when_("glazing == 0", [prism(0.006, circle("rm * 1.01", 40), [0, "cy", "zg"], "glass", ALL), box("2 * rm * 0.99", 0.012, 0.014, [0, "cy - 0.006", "zg"], "lead_came", MID, turn=[0, 0, "15 * i + 7.5"], count=12, hide="left right"), *[prism(0.014, circle(f"rm * {f}", 36), [0, "cy", "zg"], "lead_came", NEAR, holes=[circle(f"rm * {f} - 0.011", 36)]) for f in (0.33, 0.55, 0.8)]])],
     {"rr": "w / 2", "cy": "rr", "zt": "min(0.02, max(wall / 2 - 0.2, 0.05 - wall / 2))", "zg": "zt - 0.005", "gap_": "wall / 2 - zt", "fr": "clamp(w * 0.05, 0.06, 0.3)", "rm": "rr - fr", "be_": "180 / petals", "hw": "0.43 * rm * tan(be_) * 0.8", "cr": "min(0.135 * rm, 0.665 * rm * sin(be_) * 0.8)", "qr": "0.062 * rm", "mr": "min(0.175 * rm, rm * sin(be_) * 0.82)"},
-    cut=dict(w="w", h="w", rise="w / 2", foot="w / 2"), fixed="y", below="rim", over="0.35 + wall / 2", loose=True, facts=[fact("lights_", "Luzes", "Lights", "style == 0 ? 13 : 3 * petals + 1"), area("pi * rm * rm * 0.6")])
+    cut=dict(w="w", h="w", rise="w / 2", foot="w / 2"), fixed="y", below="rim", over="0.35 + wall / 2 + rim", loose=True, facts=[fact("lights_", "Luzes", "Lights", "style == 0 ? 13 : 3 * petals + 1"), area("pi * rm * rm * 0.6")])
 
 # ------------------------------------------------------------------ the window of three: an arch between two straight lights, carried by columns
 from windows import sash

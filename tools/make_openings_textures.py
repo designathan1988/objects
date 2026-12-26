@@ -119,13 +119,57 @@ def sown(sh, tries, need, make, rng):
 
 
 def arabesque():
-    rng = np.random.default_rng(3)
-    sh = Sheet("#23489a")
-    stems(sh, 4, 4, 272, "#a9c9c6", "#132a63", 9, ["#ece6d4", "#e9e2cc", "#d9a64a"], ["#c48a2c", "#2f8f93"], ["#4fa5a4", "#cfa04a", "#8fb9b4", "#e6dfca"], 0.27, rng)
-    more = lambda x, y: (sh.leaf(x - 46, y + 14, 104, 44, -0.5 + rng.random() * 6, ["#4fa5a4", "#cfa04a", "#e6dfca"][rng.integers(3)], "#132a63"), sh.flower(x, y, 40, 5, ["#ece6d4", "#d9a64a", "#ece6d4"][rng.integers(3)], "#2f8f93", "#132a63", rng.random() * 6))
-    sown(sh, 5000, 62, more, rng)
-    sown(sh, 6000, 34, lambda x, y: sh.flower(x, y, 21, 5, ["#cfd9d2", "#4fa5a4"][rng.integers(2)], "#d9a64a", "#132a63", rng.random() * 6), rng)
-    save("arabesque", sh.im, sh.h, 5.0, 0.12, 0.35)
+    """Tile painted with one plant: stems that wind up round large flowers, leaves on them, and a ground that is seen. Blue, and the same on white."""
+    for name, ground, stem, edge, petals, hearts, leaves in (("arabesque", "#1f4da8", "#dfe3d2", "#132a63", ["#f1ecdc", "#e2ae4e", "#f1ecdc"], ["#c8862a", "#2f8f93"], ["#58b3b0", "#58b3b0", "#dfe3d2"]),
+                                                             ("arabesque_pale", "#ece6d3", "#2f6f9a", "#23406f", ["#2454ac", "#c98a34", "#2a8f94"], ["#e2ae4e", "#f1ecdc"], ["#3f9a92", "#2454ac", "#3f9a92"])):
+        rng = np.random.default_rng(3)
+        sh = Sheet(ground)
+        stems(sh, 4, 4, 292, stem, edge, 15, petals, hearts, leaves, 0.36, rng)
+        sown(sh, 5000, 74, lambda x, y: (sh.leaf(x - 50, y + 14, 112, 48, -0.4, leaves[rng.integers(3)], edge), sh.flower(x, y, 40, 5, petals[rng.integers(3)], hearts[0], edge, rng.random() * 6)), rng)
+        save(name, sh.im, sh.h, 5.0, 0.12, 0.35)
+
+
+def rays():
+    """What a half shell is lined with: one gore, narrow at nothing, that is set side by side; along it leaves in a chain, smaller and smaller towards its head."""
+    sh = Sheet("#1f4da8")
+    for k in range(4):
+        y = S * k / 4
+        for s in (-1, 1):
+            sh.leaf(S / 2, y + 20, 430, 210, math.pi / 2 + s * 0.52, "#58b3b0", "#132a63", 0.12 * s)
+        sh.leaf(S / 2, y + 30, 470, 230, math.pi / 2, ["#f1ecdc", "#e2ae4e"][k % 2], "#132a63", 0.0)
+        sh.leaf(S / 2, y + 90, 300, 100, math.pi / 2, "#1f4da8", "#132a63", 0.0)
+        sh.flower(S / 2, y + 10, 74, 6, "#f1ecdc", "#c8862a", "#132a63")
+        for x in (S * 0.12, S * 0.88):
+            sh.flower(x, y + 300, 60, 5, ["#e2ae4e", "#f1ecdc"][k % 2], "#2f8f93", "#132a63")
+    sh.line([(0, -10), (0, S + 10)], "#f1ecdc", 74, 250, "#132a63", 8)
+    sh.line([(0, -10), (0, S + 10)], "#2f8f93", 26, 250)
+    save("arabesque_rays", sh.im, sh.h, 5.0, 0.12, 0.35)
+
+
+def medallion():
+    """A round of leaves on tile, for the middle of a panel."""
+    sh = Sheet("#1f4da8")
+    c, edge = S / 2, "#132a63"
+    lobed = lambda r, n=12, d=0.055: [(c + r * (1 - d + d * abs(math.cos(n * v / 2)) ** 0.6) * math.cos(v), c + r * (1 - d + d * abs(math.cos(n * v / 2)) ** 0.6) * math.sin(v)) for v in np.linspace(0, 2 * math.pi, 361)[:-1]]
+    for r, f in ((1000, "#f1ecdc"), (960, "#2f8f93"), (850, "#f1ecdc"), (826, "#182c6a")):
+        sh.poly(lobed(r), f, 230, edge, 6)
+    for k in range(12):
+        v = math.pi * k / 6
+        x, y = c + 560 * math.cos(v), c + 560 * math.sin(v)
+        sh.line([(c + q * math.cos(v + 0.3 * math.sin((q - 200) / 560 * 3.1)), c + q * math.sin(v + 0.3 * math.sin((q - 200) / 560 * 3.1))) for q in range(200, 720, 26)], "#dfe3d2", 16, 220, edge, 4)
+        sh.leaf(x, y, 250, 118, v + 0.5, "#58b3b0", edge, 0.25)
+        sh.leaf(x, y, 210, 96, v - 0.7, "#e2ae4e" if k % 2 else "#58b3b0", edge, -0.25)
+        sh.flower(c + 745 * math.cos(v), c + 745 * math.sin(v), 62, 5, "#f1ecdc", "#c8862a", edge)
+    for k in range(10):
+        sh.leaf(c, c, 440, 150, math.pi * (k + 0.5) / 5, "#e2ae4e", edge, 0.12)
+    for k in range(10):
+        sh.leaf(c, c, 390, 158, math.pi * k / 5, "#f1ecdc", edge, 0.12)
+    sh.flower(c, c, 96, 6, "#f1ecdc", "#c8862a", edge)
+    m = Image.new("L", (S, S), 0)
+    ImageDraw.Draw(m).polygon(lobed(1004), fill=255)
+    im = sh.im.convert("RGBA")
+    im.putalpha(m)
+    im.resize((512, 512), Image.LANCZOS).save(os.path.join(OUT, "card_tile_medallion.png"), optimize=True)
 
 
 def band():
@@ -308,6 +352,10 @@ class Glass:
                     self.leaf(x, y, step * 0.25, step * 0.15, 90 * k + 45, b, 0, 5, False)
                 self.disc(x, y, step * 0.055, WHITE, 4)
 
+    def bare(self, x, y, r):
+        """Nothing here: another picture, or none, fills this round."""
+        self.m.polygon(self.px([(x + r * math.cos(t), y + r * math.sin(t)) for t in np.linspace(0, 2 * math.pi, 73)[:-1]]), fill=0)
+
     def keep(self, p):
         """Nothing outside this outline stays."""
         m = Image.new("L", (self.w, self.h_), 0)
@@ -377,6 +425,39 @@ def moon():
     g.save("glass_moon", True)
 
 
+def wheel():
+    """What lies behind three circles within a circle, and behind three such wheels and three circles within the great one: the leads go round the stone, with a border along it."""
+    at = lambda d, a: (d * math.cos(math.radians(a)), d * math.sin(math.radians(a)))
+    g = Glass(17, 1024, 1024)
+    for j, (r0, r1, n) in enumerate(((0, 0.2, 6), (0.2, 0.42, 12), (0.42, 0.64, 18), (0.64, 0.86, 30))):
+        g.ring(r0, r1, n, [BLUE if j % 2 else DEEP], 0, 0, 7 * j, 360 + 7 * j)
+    for k in range(3):
+        a = 30 + 120 * k
+        for d, turn, l, w, c in ((0.42, 0, 0.42, 0.2, GOLD), (0.44, 42, 0.36, 0.17, GREEN), (0.44, -42, 0.36, 0.17, GREEN), (0.02, 0, 0.3, 0.15, WHITE)):
+            g.leaf(*at(d, a), l, w, a + turn, c, 0.004 * turn)
+    g.beads(0.87, 0.985, 44)
+    for k in range(3):
+        x, y = at(0.5527, 90 + 120 * k)
+        g.ring(0.49, 0.565, 26, [RED, RED, WHITE], x, y)
+        g.bare(x, y, 0.46)
+    g.save("glass_wheel")
+    g = Glass(18, 2048, 2048)
+    for j, (r0, r1, n) in enumerate(((0, 0.12, 6), (0.12, 0.3, 18), (0.3, 0.46, 30), (0.46, 0.62, 42), (0.62, 0.78, 54), (0.78, 0.92, 66))):
+        g.ring(r0, r1, n, [BLUE if j % 2 else RED], 0, 0, 3 * j, 360 + 3 * j)
+    for k in range(3):
+        for s in (-1, 1):
+            a = 30 + 120 * k + s * 27
+            for d, turn, l, w, c in ((0.71, 0, 0.21, 0.1, GOLD), (0.72, 58, 0.17, 0.08, GREEN), (0.72, -58, 0.17, 0.08, GREEN), (0.8, 90, 0.17, 0.07, WHITE), (0.8, -90, 0.17, 0.07, WHITE)):
+                g.leaf(*at(d, a), l, w, a + turn, c, 0.003 * turn)
+        g.leaf(*at(0.1, 30 + 120 * k), 0.24, 0.1, 30 + 120 * k, WHITE)
+    g.beads(0.925, 0.995, 84)
+    for d, a, r in [(0.536, 90 + 120 * k, 0.486) for k in range(3)] + [(0.776, 30 + 120 * k, 0.222) for k in range(3)]:
+        x, y = at(d, a)
+        g.ring(r - 0.004, r + 0.036, int(r * 110), [WHITE, BLUE, BLUE], x, y, lead=7)
+        g.bare(x, y, r - 0.03)
+    g.save("glass_field")
+
+
 def quatre():
     g = Glass(16)
     n = 9
@@ -401,6 +482,6 @@ def cable():
 
 
 if __name__ == "__main__":
-    for f in (medals, petal, moon, quatre, cable, arabesque, band, flowers, scroll, beads):
+    for f in (rays, medallion, wheel, medals, petal, moon, quatre, cable, arabesque, band, flowers, scroll, beads):
         f()
         print(f.__name__)
