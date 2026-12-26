@@ -689,7 +689,7 @@ def fan_ribs():
     T.z = "0"
     out = [T.rib(section, "bt", ["0", 0, "-gz + 2 * lz * floor(i / 2)"], "stone", lv, steps=st, count="2 * (nv + 1)", turn=[0, "180 * (i % 2)", 0]) for section, lv, st in ((ROLLS, NEAR, 2), (PLAIN, [1, 1], 1))]
     out += [[q.rib(PLAIN, "bw", m="stone", levels=lv, steps=st, **bay) for q in (W, W.mirror())] for lv, st in ((NEAR, 2), ([1, 1], 1))]
-    wedge = lambda u, deep=1.0: [[f"-0.5 * {u}", f"0.2 * {u}"], [f"-0.32 * {u}", f"-{num(0.55 * deep)} * {u}"], [0, f"-{num(deep)} * {u}"], [f"0.32 * {u}", f"-{num(0.55 * deep)} * {u}"], [f"0.5 * {u}", f"0.2 * {u}"]]
+    wedge = lambda u, deep=1.0: [[f"-0.5 * {u}", f"0.2 * {u}"], [f"-0.4 * {u}", f"-{num(0.5 * deep)} * {u}"], [f"-0.24 * {u}", f"-{num(deep)} * {u}"], [f"0.24 * {u}", f"-{num(deep)} * {u}"], [f"0.4 * {u}", f"-{num(0.5 * deep)} * {u}"], [f"0.5 * {u}", f"0.2 * {u}"]]
     thin = lambda u: [[f"-0.5 * {u}", f"0.2 * {u}"], [0, f"-1 * {u}"], [f"0.5 * {u}", f"0.2 * {u}"]]
     square = lambda u: [[f"-0.5 * {u}", f"0.2 * {u}"], [f"-0.34 * {u}", f"-0.9 * {u}"], [f"0.34 * {u}", f"-0.9 * {u}"], [f"0.5 * {u}", f"0.2 * {u}"]]
     reach_ = "atan2(sqrt(1 - (1 - far_ / fa) * (1 - far_ / fa)), 1 - far_ / fa)"
@@ -698,7 +698,7 @@ def fan_ribs():
     out += [tube(0.01, [on_fan(f"(e * {num(s)})", "t") for s in shares], [0, 0, 0], "stone", lv, points=line, let=stick, count="4 * nv * (nr - 1)") for shares, line, lv in (((1, 0.86, 0.7, 0.53, 0.35, 0.17, 0), wedge("br"), NEAR), ((1, 0.66, 0.33, 0), square("br"), [1, 1]))]
     # and those that begin between them at the second ring
     half = dict(**quarter("floor(i / nr)"), t="90 * (i % nr + 0.5) / nr", far_="min(gx / cos(t), lz / sin(t))", e=reach_, f0=f"{RINGS[1]} * de")
-    out.append(tube(0.01, [on_fan(f"(e + (f0 - e) * {num(s)})", "t") for s in (0, 0.18, 0.37, 0.57, 0.78, 1)], [0, 0, 0], "stone", NEAR, points=square("0.8 * br"), let=half, count="4 * nv * nr", when="e > f0 + 3"))
+    out.append(tube(0.01, [on_fan(f"(e + (f0 - e) * {num(s)})", "t") for s in (0, 0.18, 0.37, 0.57, 0.78, 1)], [0, 0, 0], "stone", NEAR, points=square("0.86 * br"), let=half, count="4 * nv * nr", when="e > f0 + 3"))
     # the rings, cut where the next trumpet begins
     for n, r in enumerate(RINGS):
         cut_ = dict(**quarter("i"), f=f"{r} * de", ro="fa * (1 - cos(f))", ta="ro > gx ? atan2(sqrt(ro * ro - gx * gx), gx) : 0", tb="ro > lz ? atan2(lz, sqrt(ro * ro - lz * lz)) : 90")
@@ -736,7 +736,7 @@ vault_fan = recipe("vault_fan", "Fan vault", M + "chapels and cloisters of 4 to 
     [fan_webs(), fan_ribs(), supports(), rib_backs(FAN[0], FAN[6], None, None, FAN[3], "0", "0", "wh", "0.02 * bt"), great_boss(), lamps_up(LIT["at"], LIT["count"])],
     dict(form="0", bt="stand < 2 ? max(rib, 0.02 * h) : rib", bw="0.55 * bt", tw="clamp(0.018 * w, 0.12, 0.22)", wt="max(0.42 * bt, 1.35 * tw)", gx="w / 2 - wt", gz="d / 2 - 1.12 * bt", big="max(bay, 2 * gz / 3.4)", nv="max(1, round(2 * gz / big))", ns="nv", lz="gz / nv", hk="1.05 * bt", nr="ribs", br="clamp(0.0075 * w + 0.014, 0.045, 0.12)", bb="0.035 * w + 0.12",
          fa="1.05 * sqrt(gx * gx + lz * lz)", fh="tall * fa / 1.05", **{k: v for q in FAN for k, v in q.let.items()}, low="dh + 1.4 * tw + 0.02", spring="stand == 2 ? 0.28 * bt : max(h - low, stand == 1 ? 3.6 * bt : 1.5 + bt)"),
-    over=0.05, loose=True, lights=[dict(at=["(i % 2 == 0 ? 1 : -1) * (gx - 1.7 * bt)", "spring + 0.35", LIT["at"][2]], lumens="1500 * max(1, gx * lz / 7)", kelvin=5000, count=LIT["count"], when="lamp")], facts=[fact("bays", "Tramos", "Bays", "nv"), fact("spring", "Altura do nascimento", "Height of the springing", "spring", "m")])
+    over=0.05, loose=True, lights=[dict(at=["(i % 2 == 0 ? 1 : -1) * (gx - 1.7 * bt)", "spring + 0.35", LIT["at"][2]], lumens="1500 * max(1, gx * lz / 7)", kelvin=5700, count=LIT["count"], when="lamp")], facts=[fact("bays", "Tramos", "Bays", "nv"), fact("spring", "Altura do nascimento", "Height of the springing", "spring", "m")])
 
 
 save(vault_groin, vault_rib, shell_hypar, vault_barrel, vault_fan)

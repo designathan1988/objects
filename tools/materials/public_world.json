@@ -69,12 +69,7 @@
  ["bubble_", "none", "#cfeaff", null, 0.5, 0, null, null, {"glow": 0.05}],
  ["shark_dark", "none", "#14242f", null, 0.5, 0],
  ["shoal_card", "none", "#bcbcbc", null, 0.5, 0],
- ["acrylic_sea", "glass", "#4fa8ee", null, 0.03, 0, null, null, {"alpha": 0.09}],
- ["coral_orange", "none", "#b5673c", "coral_brain", 0.85, 0, null, null, {"tile_m": 0.62, "glow": 0.12}],
- ["coral_violet", "none", "#a85cae", "coral_polyp", 0.8, 0, null, null, {"tile_m": 0.22, "glow": 0.12}],
- ["coral_cream", "none", "#d8c49a", "coral_polyp", 0.8, 0, null, null, {"tile_m": 0.22, "glow": 0.12}],
- ["coral_green", "none", "#2f9f78", "coral_polyp", 0.8, 0, null, null, {"tile_m": 0.22, "glow": 0.12}],
- ["coral_rose", "none", "#cf6f7c", "coral_polyp", 0.8, 0, null, null, {"tile_m": 0.22, "glow": 0.12}],
+ ["acrylic_sea", "glass", "#4fa8ee", null, 0.03, 0, null, null, {"alpha": 0.05}],
  ["coral_sand", "none", "#b99a63", "coral_polyp", 0.8, 0, null, null, {"tile_m": 0.22, "glow": 0.12}],
  ["bass_back", "wood", "#bcbcbc", "bass_back", 0.25, 0, null, null, {"tile_m": 1.1424, "coat": 0.45}],
  ["bass_belly", "wood", "#bcbcbc", "bass_belly", 0.25, 0, null, null, {"tile_m": 1.1424, "coat": 0.45}],
@@ -104,5 +99,11 @@
  ["sea_floor_", "none", "#8fc0d2", "wind_ripples", 0.9, 0, null, null, {"detail": 0.6, "glow": 0.14}],
  ["reef_rock", "stone", "#4d6478", "rock", 0.9, 0, "rock", ["Rocha de recife", "Reef rock"], {"glow": 0.06}],
  ["reef_card", "none", "#bcbcbc", "coral_polyp", 0.85, 0, null, null, {"glow": 0.12}],
- ["shark_gill", "none", "#1d3848", null, 0.7, 0, null, null, {"glow": 0.004}]
+ ["shark_gill", "none", "#1d3848", null, 0.7, 0, null, null, {"glow": 0.004}],
+ ["coral_violet", "none", "#b566c2", "coral_arm", 0.8, 0, null, null, {"tile_m": 1.0, "glow": 0.12}],
+ ["coral_cream", "none", "#e6d2a6", "coral_arm", 0.8, 0, null, null, {"tile_m": 1.0, "glow": 0.12}],
+ ["coral_green", "none", "#35b488", "coral_arm", 0.8, 0, null, null, {"tile_m": 1.0, "glow": 0.12}],
+ ["coral_rose", "none", "#e07f8c", "coral_arm", 0.8, 0, null, null, {"tile_m": 1.0, "glow": 0.12}],
+ ["coral_orange", "none", "#b5673c", "coral_brain", 0.85, 0, null, null, {"tile_m": 0.85, "glow": 0.12}],
+ ["coral_moss", "none", "#3f9a62", "coral_brain", 0.85, 0, null, null, {"tile_m": 0.6, "glow": 0.12}]
 ]}

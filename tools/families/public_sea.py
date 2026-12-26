@@ -34,7 +34,7 @@ def ridge(s, a):
     return body([(*q, 0.0045 * k, 0.0045 * k, 0.0045 * k) for q, k in zip(rows, (0.3, 1, 1.1, 1.1, 1, 0.8, 0.3))], "shark_skin", NEAR, 6, 2, hide=["bottom", "top"])
 
 
-shark = [body([(x, y, z, a, b, c) for z, x, y, a, b, c in SPINE], "shark_skin", ALL, 18, 3), body([(x, y - 0.003, z, a * 0.955, b * 0.3, c * 1.07) for z, x, y, a, b, c in SPINE[3:11]], "shark_belly", NEAR, 14, 2),
+shark = [body([(x, y, z, a, b, c) for z, x, y, a, b, c in SPINE], "shark_skin", ALL, 18, 3), body([(x, y - 0.003, z, a * 0.955, b * 0.3, c * 1.07) for z, x, y, a, b, c in SPINE[3:11]], "shark_belly", MID, 14, 2),
          *[fin([(s * 0.045, -0.018, 0.245, 0.014, 0.05, 0.06), (s * 0.095, -0.03, 0.232, 0.013, 0.054, 0.063), (s * 0.14, -0.042, 0.205, 0.011, 0.05, 0.055), (s * 0.2, -0.062, 0.15, 0.007, 0.038, 0.036), (s * 0.245, -0.082, 0.088, 0.003, 0.014, 0.012)], "shark_skin", ALL) for s in (1, -1)],
          fin([(0.006, 0.052, -0.06, 0.011, 0.058, 0.062), (0.006, 0.1, -0.088, 0.007, 0.038, 0.036), (0.006, 0.143, -0.12, 0.003, 0.013, 0.012)], "shark_skin", ALL), fin([(0.0, 0.04, -0.205, 0.006, 0.026, 0.028), (0.0, 0.07, -0.228, 0.002, 0.008, 0.01)], "shark_skin"),
          fin([(-0.02, 0.018, -0.36, 0.009, 0.026, 0.026), (-0.03, 0.075, -0.4, 0.007, 0.028, 0.027), (-0.042, 0.135, -0.446, 0.004, 0.02, 0.018), (-0.054, 0.19, -0.49, 0.002, 0.006, 0.006)], "shark_skin", ALL),
@@ -72,7 +72,7 @@ def ball_of_fish(at, r, when):
     """A shoal drawn together into a ball that turns about itself: every fish near, a picture of it from further off."""
     x, y, z = at
     let = lets(q_="360 * rand(i * 3 + 41)", v_="2 * rand(i * 5 + 42) - 1", rr_=f"({r}) * sqrt(1 - v_ * v_) * (0.35 + 0.65 * sqrt(rand(i * 7 + 43)))", s_=f"({r}) * (0.19 + 0.06 * rand(i * 11 + 44))")
-    return [{**grown([body(LITTLE, ["shoal_", "shoal_pale"], NEAR, 6, 1, hide=["bottom", "top"])], "s_")[0], "at": [f"{x} + rr_ * cos(q_)", f"{y} + ({r}) * 0.9 * v_", f"{z} + rr_ * sin(q_)"], "let": let, "count": 170, "moves": "shoal", "pick": "i % 2", "turn": ["14 * (rand(i * 13) - 0.5)", "0 - q_ + 24 * (rand(i) - 0.5)", 0], **({"when": when} if when else {})},
+    return [{**grown([body(LITTLE, ["shoal_", "shoal_pale"], NEAR, 6, 1, hide=["bottom", "top"])], "s_")[0], "at": [f"{x} + rr_ * cos(q_)", f"{y} + ({r}) * 0.9 * v_", f"{z} + rr_ * sin(q_)"], "let": let, "count": 140, "moves": "shoal", "pick": "i % 2", "turn": ["14 * (rand(i * 13) - 0.5)", "0 - q_ + 24 * (rand(i) - 0.5)", 0], **({"when": when} if when else {})},
             part("card", "shoal_card", AFAR, [x, f"{y} - ({r}) * 1.08", z], size=[f"({r}) * 2.2", f"({r}) * 2.2"], picture="shoal", count=2, turn=[0, "i * 90", 0], when=when)]
 
 
@@ -89,33 +89,36 @@ def mound(wide, deep, high, seed, m="rock", lv=MID, rows=(1.12, 0.88, 0.62, 0.36
     return shell(around + 1, net, 0.03, [0, 0, 0], m, lv, steps=2, hide=["back", "bottom"])
 
 
-def twig(foot, way, long, r, bend, m, n=8, lv=NEAR, sway=0.0):
-    """One arm of a coral with a round tip, from `foot` along `way`: it bends upwards by `bend` and to one side by `sway`."""
+def twig(foot, way, long, r, bend, m, n=8, lv=NEAR, sway=0.0, rows=((0, 1.2), (0.34, 1.0), (0.68, 0.92), (0.9, 0.8), (1.0, 0.36))):
+    """One arm of a coral, told from its round tip back to its `foot`, because its picture begins with the pale tip: it bends upwards by `bend` and to one side by `sway`."""
     d = [w / math.hypot(*way) for w in way]
-    side = [d[2], 0, -d[0]]
-    at = lambda t: [foot[k] + d[k] * long * t + side[k] * sway * long * math.sin(2.6 * t) + (bend * long * t * t if k == 1 else 0) for k in range(3)]
-    return body([(*at(t), r * k, r * k, r * k) for t, k in ((0, 1.2), (0.32, 1.0), (0.64, 0.9), (0.9, 0.84), (0.98, 0.6), (1.01, 0.2))], m, lv, n, 1, hide=["bottom"])
+    at = arm_at(foot, d, long, bend, sway)
+    return body([(*at(t), r * k, r * k, r * k) for t, k in rows[::-1]], m, lv, n, 1, hide=["top"], fit=True)
+
+
+arm_at = lambda foot, d, long, bend, sway: lambda t: [foot[k] + d[k] * long * t + (d[2], 0, -d[0])[k] * sway * long * math.sin(2.6 * t) + (bend * long * t * t if k == 1 else 0) for k in range(3)]
+KNOB = ((0, 1.1), (0.7, 0.9), (1.0, 0.4))
 
 
 def staghorn(r, seed, m, many=7, up=1.0, bend=0.35, thick=0.04):
-    """A bush of arms, most of them forked."""
+    """A bush of arms, forked, with short twigs all along them."""
     c, out = random.Random(seed), []
     for q in range(many):
         a = 360 * q / many + c.uniform(-20, 20)
         lean = c.uniform(0.5, 1.35) if q else 0.12
-        way, long = (lean * si(a), up, lean * co(a)), r * c.uniform(0.8, 1.15)
+        way, long, sway = (lean * si(a), up, lean * co(a)), r * c.uniform(0.8, 1.15), c.uniform(-0.2, 0.2)
         foot = (0.12 * r * si(a), -0.04, 0.12 * r * co(a))
-        sway = c.uniform(-0.16, 0.16)
         out.append(twig(foot, way, long, thick, bend, m, sway=sway))
-        d = [w / math.hypot(*way) for w in way]
-        for t in (0.42, 0.66)[: 1 + q % 2]:
-            b = a + c.uniform(50, 130) * c.choice((1, -1))
-            at = [foot[k] + d[k] * long * t + (d[2], 0, -d[0])[k] * sway * long * math.sin(2.6 * t) + (bend * long * t * t if k == 1 else 0) for k in range(3)]
-            out.append(twig(at, (0.75 * si(b), up * 0.75, 0.75 * co(b)), long * c.uniform(0.34, 0.5), thick * 0.85, bend * 1.5, m, sway=c.uniform(-0.2, 0.2)))
+        at = arm_at(foot, [w / math.hypot(*way) for w in way], long, bend, sway)
+        b = a + c.uniform(50, 130) * c.choice((1, -1))
+        out.append(twig(at(0.45), (0.75 * si(b), up * 0.75, 0.75 * co(b)), long * c.uniform(0.36, 0.52), thick * 0.85, bend * 1.5, m, 7, sway=c.uniform(-0.25, 0.25)))
+        for t in (c.uniform(0.28, 0.4), c.uniform(0.58, 0.68), c.uniform(0.74, 0.84)):
+            b += c.uniform(90, 170)
+            out.append(twig(at(t), (si(b), 0.55, co(b)), thick * c.uniform(1.9, 3.4), thick * 0.62, 0.3, m, 6, rows=KNOB))
     return out
 
 
-brain = lambda r, m: body([(0, -0.1 * r, 0, r * 0.86, r * 0.8, r * 0.8), (0, 0.18 * r, 0, r, r * 0.93, r * 0.93), (0.02 * r, 0.5 * r, 0, r * 0.88, r * 0.84, r * 0.82), (0.02 * r, 0.74 * r, 0, r * 0.56, r * 0.54, r * 0.52), (0.01 * r, 0.84 * r, 0, r * 0.18, r * 0.18, r * 0.18)], m, NEAR, 16, 2, hide=["bottom"])
+brain = lambda r, m: body([(0, -0.1 * r, 0, r * 0.86, r * 0.8, r * 0.8, 0.1), (0, 0.18 * r, 0, r, r * 0.93, r * 0.93, 0.13), (0.02 * r, 0.5 * r, 0, r * 0.88, r * 0.84, r * 0.82, 0.12), (0.02 * r, 0.74 * r, 0, r * 0.56, r * 0.54, r * 0.52, 0.08), (0.01 * r, 0.84 * r, 0, r * 0.18, r * 0.18, r * 0.18, 0)], m, NEAR, 24, 1, folds=6, twist=14, hide=["bottom"])  # a dome in six soft lobes
 
 
 def plates(r, seed, m):
@@ -132,23 +135,25 @@ def plates(r, seed, m):
     return out
 
 
-def fingers(r, seed, m, many=11):
-    """Short fat fingers with round ends, close together."""
+def fingers(r, seed, m, many=9):
+    """Short fat lumpy fingers with round ends, grown together at the foot; told from the tip, as the arms are."""
     c, out = random.Random(seed), []
     for q in range(many):
-        a, d = 137.5 * q, r * 0.225 * math.sqrt(q)
-        x, z, t, high = d * si(a), d * co(a), r * c.uniform(0.17, 0.24), r * c.uniform(0.45, 0.95) * (1.05 - 0.3 * d / r)
-        out.append(body([(x * 0.9, -0.3, z * 0.9, t * 0.7, t * 0.7, t * 0.7), (x * 1.12, high * 0.5, z * 1.12, t * 0.86, t * 0.86, t * 0.86), (x * 1.22, high * 0.85, z * 1.22, t, t, t), (x * 1.24, high * 0.98, z * 1.24, t * 0.7, t * 0.7, t * 0.7), (x * 1.24, high * 1.02, z * 1.24, t * 0.25, t * 0.25, t * 0.25)], m, NEAR, 9, 1, hide=["bottom"]))
+        a, d = 137.5 * q, r * 0.26 * math.sqrt(q)
+        x, z, t, high = d * si(a), d * co(a), r * c.uniform(0.2, 0.28), r * c.uniform(0.42, 0.86) * (1.1 - 0.35 * d / r)
+        lean, b = c.uniform(0.04, 0.12) * r, a + c.uniform(-40, 40)
+        rows = [(-0.25, 0.8, 0), (high * 0.35, 1.0, 0.3), (high * 0.62, 0.84, 0.6), (high * 0.86, 1.02, 0.9), (high * 1.0, 0.72, 1.0), (high * 1.05, 0.24, 1.0)]
+        out.append(body([(x + lean * k * si(b), y, z + lean * k * co(b), t * w, t * w * c.uniform(0.9, 1.1), t * w) for y, w, k in rows[::-1]], m, NEAR, 8, 1, hide=["top"], fit=True))
     return out
 
 
 at_ = lambda x, y, z, parts: shifted_num(x, y, z, parts)
 REEFS = [  # three heaps with what grows on them, in plain metres
-    [mound(2.5, 1.7, 0.95, 5), at_(-0.5, 0.86, 0.12, [brain(0.36, "coral_orange")]), at_(0.22, 0.9, 0.0, staghorn(0.74, 3, "coral_violet", 8)), at_(0.8, 0.56, 0.34, fingers(0.36, 4, "coral_green")), at_(-0.95, 0.34, 0.5, plates(0.42, 6, "coral_sand")), at_(0.12, 0.66, 0.62, fingers(0.24, 31, "coral_rose", 9)),
-     at_(-1.0, 0.5, -0.12, staghorn(0.46, 33, "coral_cream", 7, 0.8, -0.2)), at_(-0.28, 0.42, 0.74, [brain(0.17, "coral_green")])],
-    [mound(2.2, 1.6, 0.8, 12), at_(0.32, 0.74, 0.1, plates(0.6, 8, "coral_sand")), at_(-0.42, 0.72, 0.1, staghorn(0.62, 9, "coral_cream", 9, 0.8, -0.22, 0.045)), at_(0.0, 0.42, 0.62, [brain(0.26, "coral_orange")]), at_(0.84, 0.3, 0.4, fingers(0.3, 14, "coral_rose", 9)), at_(-0.86, 0.36, 0.42, fingers(0.27, 41, "coral_green", 10)),
+    [mound(2.5, 1.7, 0.95, 5), at_(-0.5, 0.86, 0.12, [brain(0.36, "coral_orange")]), at_(0.22, 0.9, 0.0, staghorn(0.74, 3, "coral_violet", 8)), at_(0.8, 0.56, 0.34, fingers(0.4, 4, "coral_green", 10)), at_(-0.95, 0.34, 0.5, plates(0.42, 6, "coral_sand")), at_(0.12, 0.66, 0.62, fingers(0.26, 31, "coral_rose", 7)),
+     at_(-1.0, 0.5, -0.12, staghorn(0.46, 33, "coral_cream", 7, 0.8, -0.2)), at_(-0.28, 0.42, 0.74, [brain(0.17, "coral_moss")])],
+    [mound(2.2, 1.6, 0.8, 12), at_(0.32, 0.74, 0.1, plates(0.6, 8, "coral_sand")), at_(-0.42, 0.72, 0.1, staghorn(0.62, 9, "coral_cream", 9, 0.8, -0.22, 0.045)), at_(0.0, 0.42, 0.62, [brain(0.26, "coral_orange")]), at_(0.84, 0.3, 0.4, fingers(0.32, 14, "coral_rose", 8)), at_(-0.86, 0.36, 0.42, fingers(0.3, 41, "coral_green", 8)),
      at_(0.86, 0.5, -0.2, staghorn(0.5, 43, "coral_violet", 6))],
-    [mound(1.9, 1.5, 0.7, 21), at_(-0.2, 0.62, 0.05, staghorn(0.6, 23, "coral_rose", 7)), at_(0.5, 0.5, 0.2, [brain(0.3, "coral_orange")]), at_(-0.66, 0.3, 0.36, fingers(0.3, 25, "coral_green", 9))]]
+    [mound(1.9, 1.5, 0.7, 21), at_(-0.2, 0.62, 0.05, staghorn(0.6, 23, "coral_rose", 7)), at_(0.5, 0.5, 0.2, [brain(0.3, "coral_orange")]), at_(-0.66, 0.3, 0.36, fingers(0.32, 25, "coral_green", 8))]]
 CARD_REEF = (-1.6, 1.6, -0.1, 2.1)  # what the picture of a reef covers from in front (left, right, foot, head); drawn from these bodies by tools/make_reef_cards.py
 reef = lambda k, x, z, yaw=0, when=None, round_=False: [{**p, **({"when": when} if when else {})} for p in posed(REEFS[k], about(1, yaw), (x, 0.26, z))] + [
     part("card", "reef_card", AFAR, [x, 0.26 + CARD_REEF[2], z if round_ else f"{z} + 0.7"], size=[CARD_REEF[1] - CARD_REEF[0], CARD_REEF[3] - CARD_REEF[2]], picture=f"reef_{k + 1}", turn=[0, yaw + a, 0], **({"when": when} if when else {})) for a in ((0, 90) if round_ else (0,))]

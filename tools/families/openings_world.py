@@ -241,7 +241,7 @@ lev = lambda t: f"(-vb + (vb + 0.7 * ar) * ({t}) / tiers)"
 
 def plan(k, t):
     """The line of a tier seen from above: at the foot it follows the three walls, higher up it draws in to half an oval and comes forward. wa, da: half its width, how deep."""
-    return {f"y{k}": lev(t), f"wa{k}": f"max(0.05, {I.reach(lev(t))} - 0.014)", f"da{k}": f"(dv - 0.05 - 1.0 * cell0) * (1 - 0.56 * pow(({t}) / tiers, 1.15))", f"om{k}": f"min(1, 0.10 + 1.0 * ({t}) / tiers)", f"ln{k}": f"2 * (wa{k} + da{k})"}
+    return {f"y{k}": lev(t), f"wa{k}": f"max(0.05, min({I.reach(lev(t))}, aa - 0.52 * cell0) - 0.014)", f"da{k}": f"(dv - 0.05 - 1.0 * cell0) * (1 - 0.56 * pow(({t}) / tiers, 1.15))", f"om{k}": f"min(1, 0.10 + 1.0 * ({t}) / tiers)", f"ln{k}": f"2 * (wa{k} + da{k})"}
 
 
 def spot(name, s, k):
@@ -321,12 +321,14 @@ def cells_(n, when):
     ring = [[f"(clamp(da0 + wa0 - {num(k / n)} * ln0, -wa0, wa0) * (1 - om0) + om0 * wa0 * {num(math.cos(math.pi * k / n))})", f"0.002 + min(min({num(k / n)} * ln0, da0), ln0 - {num(k / n)} * ln0) * (1 - om0) + om0 * da0 * {num(math.sin(math.pi * k / n))}"] for k in range(n, -1, -1)]
     out.append(upright(BOXED + ring, 0.03, [0, "spring + y0 - 0.004", "zv - 0.002"], "glaze_turquoise", NEAR, let={"t_": "tiers", **plan(0, "t_")}, when=when))
     sill = [[f"{num(-math.cos(math.pi * j / 6))} * lz / 2", f"{num(math.sin(math.pi * j / 6))} * lz * dz"] for j in range(7)]
-    deep_ = "1.0 * cell0 + 0.06 + max(dq0 - da0, 0)"  # from a tier's line back to the wall
-    out.append(prism(0.016, [["lz / 2", deep_], ["-lz / 2", deep_]] + sill, ["(xa + xb) / 2", "spring + y0 + 0.006", "zv - (qa + qb) / 2"], "cells", NEAR, let={"t_": f"floor(i / {n + 1})", "c_": f"i % {n + 1}", "o_": "t_ % 2 == 0 ? 0 : -0.5", "gz": f"t_ == 0 && (c_ == cb - 1 || c_ == {n} - cb - 1) ? 1 : 0", **plan(1, "0"), "dq0": "da1", **plan(0, "t_"), **spot("a", f"clamp((c_ + o_) / {n}, 0, 1)", 0), **spot("b", f"clamp((c_ + o_ + (gz ? 2 : 1)) / {n}, 0, 1)", 0), "lz": "max(0.01, sqrt((xa - xb) * (xa - xb) + (qa - qb) * (qa - qb)))", "dz": "gz ? 0.46 : 0.52"},
+    deep_ = "(gz ? 1.05 * cell0 : sd_ ? aa - wa0 + 0.01 : dv - da0 + 0.01)"  # from a tier's line to the wall behind it; sd_: on a side wall
+    out.append(prism(0.016, [["lz / 2", deep_], ["-lz / 2", deep_]] + sill, ["(xa + xb) / 2", "spring + y0 + 0.006", "zv - (qa + qb) / 2"], "cells", NEAR, let={"t_": f"floor(i / {n + 1})", "c_": f"i % {n + 1}", "o_": "t_ % 2 == 0 ? 0 : -0.5", "gz": f"t_ == 0 && (c_ == cb - 1 || c_ == {n} - cb - 1) ? 1 : 0", "sd_": f"c_ + o_ + 0.5 < cb || c_ + o_ + 0.5 > {n} - cb ? 1 : 0", **plan(0, "t_"), **spot("a", f"clamp((c_ + o_) / {n}, 0, 1)", 0), **spot("b", f"clamp((c_ + o_ + (gz ? 2 : 1)) / {n}, 0, 1)", 0), "lz": "max(0.01, sqrt((xa - xb) * (xa - xb) + (qa - qb) * (qa - qb)))", "dz": "gz ? 0.46 : 0.52"},
         count=f"3 * {n + 1}", when=f"({when}) && c_ < {n} + (t_ % 2) && !(t_ == 0 && (c_ == cb || c_ == {n} - cb)) && {here('t_', '(c_ + o_ + 0.5)')} && (t_ == 0 || !({here('(t_ - 1)', '(c_ + o_)')}) || !({here('(t_ - 1)', '(c_ + o_ + 1)')}))", turn=[-90, "atan2(qa - qb, xa - xb)", 0]))
     # where a tier stops on its way to the middle: a cheek that runs from its last foot back to the wall
-    out.append(box(0.016, "y1 - y0", deep_, [f"xa + ({deep_}) / 2 * nx_", "spring + y0", f"zv - qa - ({deep_}) / 2 * nq_"], "cells", NEAR, let={"t_": "floor(i / 4)", "e_": "i % 4", "sg_": "e_ % 2 == 0 ? -1 : 1", "me_": f"e_ < 2 ? cb : {n} - cb", "ot_": f"{n} - me_", "li_": f"t_ == 0 ? {LIM[0]} : t_ == 1 ? {LIM[1]} : 4", "f_": "me_ + sg_ * li_", **plan(1, "0"), "dq0": "da1", **plan(0, "t_"), **plan(1, "t_ + 1"), **spot("a", f"clamp(f_ / {n}, 0, 1)", 0), "nx_": f"f_ < cb ? 1 : f_ > {n} - cb ? -1 : 0", "nq_": "nx_ == 0 ? 1 : 0"},
+    out.append(box(0.016, "y1 - y0", deep_, [f"xa + ({deep_}) / 2 * nx_", "spring + y0", f"zv - qa - ({deep_}) / 2 * nq_"], "cells", NEAR, let={"t_": "floor(i / 4)", "e_": "i % 4", "sg_": "e_ % 2 == 0 ? -1 : 1", "me_": f"e_ < 2 ? cb : {n} - cb", "ot_": f"{n} - me_", "li_": f"t_ == 0 ? {LIM[0]} : t_ == 1 ? {LIM[1]} : 4", "f_": "me_ + sg_ * li_", "gz": "0", "sd_": f"f_ < cb || f_ > {n} - cb ? 1 : 0", **plan(0, "t_"), **plan(1, "t_ + 1"), **spot("a", f"clamp(f_ / {n}, 0, 1)", 0), "nx_": f"f_ < cb ? 1 : f_ > {n} - cb ? -1 : 0", "nq_": "nx_ == 0 ? 1 : 0"},
         count=12, when=f"({when}) && f_ > 0.4 && f_ < {n} - 0.4 && abs(f_ + sg_ * 0.5 - ot_) >= li_ - 0.4", turn=[0, "nx_ == 0 ? 0 : 90", 0], hide="top bottom"))
+    # and by the arch: what stands before the first cell of every tier, from the arch to its edge
+    out.append(box(f"max(0.01, {I.reach('y0')} - wa0 + 0.02)", "y1 - y0 + 0.01", 0.02, [f"{side} * (wa0 + ({I.reach('y0')} - wa0 + 0.02) / 2)", "spring + y0", "zv - 0.012"], "cells", NEAR, let={"t_": "floor(i / 2)", **plan(0, "t_"), **plan(1, "t_ + 1")}, count="2 * tiers", when=f"({when}) && ({here('t_', '0.5')} && t_ % 2 == 0 || {here('t_', '0')} && t_ % 2 == 1)", hide="top bottom left right back"))
     return out
 
 

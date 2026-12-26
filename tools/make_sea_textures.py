@@ -1,6 +1,6 @@
 """Draws the sea of an oceanarium into objects/textures. For `card`: card_sea.png (the far wall of a tank: one blue, lighter where the day falls in, with the ghosts of fish far off), card_sea_side.png
 (the same without fish), card_sea_upper.png (its upper half, for over a tunnel), card_sea_top.png (the surface seen from below, with the net of light that plays in it), card_bubbles.png (a column of air that rises), card_shoal.png (a ball of small fish, for the medium and the far view). To be laid on bodies, with their normals and roughness:
-spotted_* (the skin of a whale shark: pale spots in rows between pale lines), coral_brain_* (winding ridges), coral_polyp_* (close grains). From nothing but numbers. Usage: python3 tools/make_sea_textures.py"""
+spotted_* (the skin of a whale shark: pale spots in rows between pale lines), coral_brain_* (winding ridges), coral_polyp_* (close grains), coral_arm_* (one metre of a branch from its pale tip, on the left, to its foot). From nothing but numbers. Usage: python3 tools/make_sea_textures.py"""
 import os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -140,6 +140,18 @@ def corals():
     relief("coral_polyp", h, 5, np.repeat(tone, 3, 2), 0.8)
 
 
+def arms():
+    """From the tip: pale and smooth, then the colour of the coral, its grains standing out, darker towards the foot."""
+    size, chance = 1024, np.random.default_rng(14)
+    x = (np.arange(size) / size)[None, :]
+    bumps = np.clip(0.5 + 0.3 * noise(chance, size, size, 52, 0.22) + 0.12 * noise(chance, size, size, 22, 0.3), 0, 1)
+    h = bumps * np.clip((x + 0.02) / 0.05, 0.35, 1)
+    body = (0.2 + 0.3 * bumps) * (1.12 - 0.55 * np.clip(x / 0.75, 0, 1))
+    tip = np.exp(-(x / 0.05) ** 2)
+    tone = (body * (1 - tip) + 0.98 * tip)[..., None] * np.array([1.0, 1.0, 1.0]) + (tip * 0.0)[..., None]
+    relief("coral_arm", h, 7, np.repeat(tone[..., :1], 3, 2), 0.75)
+
+
 if __name__ == "__main__":
-    for make in (water, surface, bubbles, shoal, spotted, corals):
+    for make in (water, surface, bubbles, shoal, spotted, corals, arms):
         make()
