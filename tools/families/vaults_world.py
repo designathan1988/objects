@@ -386,6 +386,7 @@ def lamps_up(at, count):
 def rib_backs(ar, wa, wb, mi, di, ow, od, rise, base, round_=False, plain="web"):
     """What closes it from outside: the wall between two windows and beside the end arches, and rubble in the pockets. Of the arcs: across, along the wall (two, where a middle rib `mi`
     stands between), the diagonal; `ow`, `od`: how far beside the support the last two spring; `rise`: how high the wall between them goes; `round_`: the pockets are round (trumpets); `plain`: what the walls are made of."""
+    ends_ = dict(beyond=(0, 1, 2, 3, 4)) if round_ else {}
     hs = [0.82, 0.64, 0.46, 0.26]
     zs = lambda q: f"({ow} + {wa.back(f'{q} * {rise}')})"
     n = "2 * (ns + 1)"
@@ -398,9 +399,9 @@ def rib_backs(ar, wa, wb, mi, di, ow, od, rise, base, round_=False, plain="web")
     pick = lambda line: [line[j] for j in (0, 2, 4)]
     out.append(prism("wt - 0.02", pick(left) + right[:1] + pick(right[::-1])[:2][::-1], ["side * (gx + wt / 2)", "spring", "-gz + 2 * gz * k / ns"], plain, FAR, let=side, count=n, turn=[0, "90 * side + 180", 0]))
     # over the arch along the wall, and over the first and the last one, a ring of stone closes the vault
-    out.append(arc_ring(ar, "-0.12 * bt", "1.3 * tw", "0.9 * bt", ["(i < 2 ? -1 : 1) * gx", "spring", "(i % 3 == 0 ? 1 : -1) * gz"], [0, "i < 2 ? 0 : 180", 0], 4, None))
+    out.append(arc_ring(ar, "-0.12 * bt", "1.3 * tw", "0.9 * bt", ["(i < 2 ? -1 : 1) * gx", "spring", "(i % 3 == 0 ? 1 : -1) * gz"], [0, "i < 2 ? 0 : 180", 0], 4, None, **ends_))
     four = dict(sd="i % 4 < 2 ? 1 : -1", up="i % 2 == 0 ? 1 : -1", zc="-gz + 2 * lz * (floor(i / 4) + 0.5)")
-    out.append(arc_ring(wa, "-0.02", "1.2 * tw", "wt", ["sd * (gx + wt / 2 - 0.004)", "spring", f"zc + up * (lz - {ow})"], [0, "90 * up", 0], "4 * nv", four))
+    out.append(arc_ring(wa, "-0.02", "1.2 * tw", "wt", ["sd * (gx + wt / 2 - 0.004)", "spring", f"zc + up * (lz - {ow})"], [0, "90 * up", 0], "4 * nv", four, **ends_))
     if wb:
         out.append(arc_ring(wb, "-0.02", "1.2 * tw", "wt", ["sd * (gx + wt / 2 - 0.004)", "spring", f"zc + up * {ow}"], [0, "-90 * up", 0], "4 * nv", four, when=SEXT))
     # rubble and mortar fill the pockets over each support, level with the wall strips

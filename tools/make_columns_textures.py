@@ -1,5 +1,5 @@
 """Stone for the columns and statues, drawn here from nothing: old marble without any direction in it, and the same with the brown grey wash that
-rain leaves low down: it stands at the foot of the picture and fades upwards. Usage: python3 tools/make_columns_textures.py      writes weathered_marble, washed_marble and the carved plaster
+rain leaves low down: it stands at the foot of the picture and fades upwards. Usage: python3 tools/make_columns_textures.py      writes weathered_marble, washed_marble, combed_marble and the carved plaster
 nasrid_arch, nasrid_niche, nasrid_lace and nasrid_panel into objects/textures
 Both close on themselves on all four sides. The maps hold half the light: a material that uses one keeps its own colour."""
 import os
@@ -41,6 +41,21 @@ fade = np.maximum(fade, np.clip((up - 0.97) / 0.03, 0, 1))  # and the picture cl
 runs = np.clip(0.5 + 0.8 * field(rng, 80, 6) + 0.45 * field(rng, 36, 15) + 0.3 * patch, 0, 1) * fade  # what the rain has carried down
 washed = marble * (1 - runs[:, :, None] * (1 - np.array([0.66, 0.57, 0.47])))
 save("washed_marble", washed, height, 0.55, 0.5)
+
+
+# combed hair: left, the tail as one sees it from behind, forty strands a side that leave its middle steeply and turn over to the edge; right, a sheaf of
+# wavy locks that run down side by side
+x, y = (np.arange(N)[None, :] + 0.5) / N, 1 - (np.arange(N)[:, None] + 0.5) / N
+a = np.clip(np.abs(x * 4 - 1), 0, 1)
+strand = 40 * y + 1.2 * np.sin(7 * y + 3 * a) * a - 6.4 * (a ** 0.5 - 1.02 * a ** 2.1)
+tail = 0.72 * np.abs(np.sin(np.pi * strand)) ** 0.8 + 0.3 * np.abs(np.sin(np.pi * 2.6 * strand + 1)) - 0.9 * np.exp(-(a / 0.03) ** 2)
+b = x * 2 - 1
+lock = 9 * b + 0.42 * np.sin(2 * np.pi * (7.5 * y + 0.17 * np.floor(9 * b)))
+wave = np.cos(2 * np.pi * (7.5 * y + 0.17 * np.floor(9 * b)) + 1.2)
+sheaf = 0.8 * np.abs(np.sin(np.pi * lock)) ** 0.7 + 0.26 * np.abs(np.sin(np.pi * 3 * lock)) + 0.22 * wave
+hair = blur(np.where(x < 0.5, tail, sheaf).astype(np.float32), 1.6)
+hidden = np.clip((blur(hair, 7) - hair) * 1.1, 0, 1)
+save("combed_marble", marble * (1 - 0.42 * hidden[:, :, None]), hair + height, 1.6, 0.5)
 
 
 # ---- the carved plaster of the Moorish capitals: each picture is laid on one piece from edge to edge

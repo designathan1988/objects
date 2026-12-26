@@ -2,6 +2,7 @@
  ["sandstone", "stone", "#c4a279", "concrete", 0.95, 0, "stone", ["Arenito dourado", "Golden sandstone"], {"tile_m": 0.9, "vary": 0.2}],
  ["sandstone_light", "stone", "#cdb088", "concrete", 0.95, 0, "stone", ["Arenito claro", "Pale sandstone"], {"tile_m": 0.9, "vary": 0.15}],
  ["marble_aged", "stone", "#c3bcae", "weathered_marble", 0.8, 0, "stone", ["Mármore envelhecido", "Weathered marble"], {"tile_m": 2.2}],
+ ["marble_combed", "stone", "#c3bcae", "combed_marble", 0.85, 0, "stone", ["Mármore penteado", "Combed marble"], {"tile_m": 1}],
  ["marble_shade", "stone", "#8f897d", "weathered_marble", 0.85, 0, "stone", ["Mármore na sombra", "Marble in shade"], {"tile_m": 2.2}],
  ["marble_washed", "stone", "#c3bcae", "washed_marble", 0.85, 0, "stone", ["Mármore com pátina castanha", "Marble with a brown wash"], {"tile_m": 4.0}],
  ["stucco_warm", "stone", "#cbb99c", "concrete", 0.9, 0, "stone", ["Mármore dourado pelo tempo", "Marble gilded by time"], {"tile_m": 1.0, "vary": 0.15}],

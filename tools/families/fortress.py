@@ -107,7 +107,7 @@ def square_tower():
         loops(lambda out: on_face("u", "yo", f"rb + {out}", "q * 90"), [0, "q * 90", 0], openings, hole),
         prism(0.62, DOOR, [0, 0, "rb - 0.24"], "trim", MID, holes=[arch_line("0", "fl - 0.02", "dr", "dh", 12)]), arch_ring("dr + 0.02", "dh", 0.13, 0.09, [0, "fl", "rb + 0.10"], "trim", NEAR, foot=False, n=12),
         # corner stones, long and short by turns
-        box("j % 2 == 0 ? 0.62 : 0.40", "ch - 0.012", "j % 2 == 0 ? 0.40 : 0.62", ["(q % 2 == 0 ? -1 : 1) * (rb + 0.015 - (j % 2 == 0 ? 0.31 : 0.20))", "1.06 + j * ch", "(q < 2 ? 1 : -1) * (rb + 0.015 - (j % 2 == 0 ? 0.20 : 0.31))"], "trim", NEAR, let=dict(q="i % 4", j="floor(i / 4)", ch="(yw - 1.6) / nq"), count="4 * nq", hide="top bottom"),
+        box("j % 2 == 0 ? 0.62 : 0.40", "ch - 0.028", "j % 2 == 0 ? 0.40 : 0.62", ["(q % 2 == 0 ? -1 : 1) * (rb + 0.035 - (j % 2 == 0 ? 0.31 : 0.20))", "1.06 + j * ch", "(q < 2 ? 1 : -1) * (rb + 0.035 - (j % 2 == 0 ? 0.20 : 0.31))"], "trim", NEAR, let=dict(q="i % 4", j="floor(i / 4)", ch="(yw - 1.6) / nq"), count="4 * nq", hide="top bottom"),
         box("2 * rb", "yw", "2 * rb", [0, 0, 0], "stone", FAR, hide="bottom", **wall_), box("2 * rb + 0.4", 0.85, "2 * rb + 0.4", [0, 0, 0], "foot", FAR, hide="bottom", **wall_),
         box(0.4, "oh * 0.66", 0.1, on_face("u", "yo + 0.2", "rb", "q * 90"), "ebonised", FAR, let=hole, count=openings, turn=[0, "q * 90", 0], hide=flat_), box("2 * dr", "dh + 0.7 * dr", 0.1, [0, "fl", "rb + 0.2"], "wood", FAR, hide=flat_)]
 
@@ -166,7 +166,7 @@ tower_round = recipe("tower_round", "Castle tower", M + "towers of 6 to 14 m acr
      choice("top", "Topo", "Top", "battlements", ("battlements", "Ameias", "Battlements"), ("roof", "Telhado cônico", "Pointed roof"), ("both", "Ameias e telhado", "Battlements and roof")),
      choice("opening", "Aberturas", "Openings", "lancet", ("lancet", "Janelas estreitas", "Narrow windows"), ("cross", "Seteiras em cruz", "Slits with a cross")), count("slits", "Aberturas por andar", "Openings on each storey", 5, 3, 8, RO),
      THICK(), SPACING(2.4, "top != 1"), switch("corbels", "Parapeito sobre mísulas", "Parapet on corbels", False, "top != 1"), switch("turret", "Torrinha da escada e chaminé", "Stair turret and chimney", True, "top == 0"),
-     STONE("castle_green"), STONE("dressed_green", "Cantaria", "Dressed stone", "trim"), STONE("castle_wet", "Pedra do pé", "Stone of the foot", "foot"), stuff("tiles", "Telhas", "Tiles", "tile_plain_red", "roofing clay", "top > 0"), stuff("wood", "Porta e pisos", "Door and floors", "oak_smoked", "wood")],
+     STONE("castle_green"), STONE("dressed_green", "Cantaria", "Dressed stone", "trim"), STONE("castle_wet", "Pedra do pé", "Stone of the foot", "foot"), stuff("tiles", "Telhas", "Tiles", "tile_plain_old", "roofing clay", "top > 0"), stuff("wood", "Porta e pisos", "Door and floors", "oak_smoked", "wood")],
     [when_(RO, round_tower()), when_(RO + " && top != 1", round_top()), when_(SQ, square_tower()), when_(SQ + " && top != 1", square_top()), insides(), when_("top == 0 && turret", turret()),
      when_("top == 1 && form == 0", [lathe([["rt - 0.05", "yw - 0.42"], ["rt + 0.02", "yw - 0.42"], ["rt + 0.12", "yw - 0.26"], ["rt + 0.24", "yw - 0.16"], ["rt + 0.24", "yw"], ["rt - 0.3", "yw"]], [0, 0, 0], "trim", MID), cone("yw", "rt + 0.42", False)]),
      when_("top == 1 && form == 1", [cornice("yw - 0.42", 0.42, 0.24, "rt", "rt", "trim"), cone("yw", "rt + 0.42", True)]),

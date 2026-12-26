@@ -1,6 +1,6 @@
 """Draws the sea of an oceanarium into objects/textures. For `card`: card_sea.png (the far wall of a tank: one blue, lighter where the day falls in, with the ghosts of fish far off), card_sea_side.png
 (the same without fish), card_sea_upper.png (its upper half, for over a tunnel), card_sea_top.png (the surface seen from below, with the net of light that plays in it), card_bubbles.png (a column of air that rises), card_shoal.png (a ball of small fish, for the medium and the far view). To be laid on bodies, with their normals and roughness:
-spotted_* (the skin of a whale shark), coral_polyp_* and coral_arm_* (fine fuzz), sea_ground_* (rippled sand under a net of light), fish_jack_*, fish_tuna_*, fish_reef_* (the skins of three fish). From nothing but numbers. Usage: python3 tools/make_sea_textures.py"""
+card_twigs_1.png and card_twigs_2.png (the furred arms of a soft coral), spotted_* (the skin of a whale shark, for its fins), shark_whole_* (the same for its body: once along it from the nose, once round it), coral_polyp_* and coral_arm_* (fine fuzz), sea_ground_* (rippled sand under a net of light), fish_jack_*, fish_tuna_*, fish_reef_* (the skins of three fish). From nothing but numbers. Usage: python3 tools/make_sea_textures.py"""
 import os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -121,6 +121,75 @@ def spotted():
     relief("spotted", 0.5 + 0.12 * noise(chance, size, size, 80), 0.5, base * (1 - pale) + pale * colour("#c4dae4"), 0.55)
 
 
+SHARK = 0.5531  # the way round a whale shark, in its lengths, as recipe.py lays a picture on its rings (tools/families/public_sea.py)
+
+
+def shark_whole():
+    """One length to the right from the nose, once round upwards from the middle of a side. Grey-blue back with spots in loose rows and faint bars, thinning out where the grey fades into the white belly over a
+    hand's breadth; three soft ridges on each flank, five gills, an eye."""
+    chance, size = np.random.default_rng(23), 1536
+    u, v = np.meshgrid((np.arange(size) + 0.5) / size, 1 - (np.arange(size) + 0.5) / size)
+    turn = 360 * (v % SHARK) / SHARK
+    side = np.where(turn < 90, turn, np.where(turn < 270, 180 - turn, turn - 360))  # degrees over the middle of the nearer side: 90 the back, -90 the belly
+    chin = np.clip((0.13 - u) / 0.09, 0, 1)
+    edge = side + 4 * noise(chance, size, size, 5) + 1.6 * noise(chance, size, size, 24)
+    grey = np.clip((edge + 32 + 34 * chin) / 26, 0, 1)
+    grey = grey * grey * (3 - 2 * grey)
+    im = Image.new("L", (size * 2, size * 2), 0)
+    d = ImageDraw.Draw(im)
+    step = 0.0205
+    for a in range(int(1 / step)):
+        for b in range(int(SHARK / step) + 1):
+            if chance.uniform() < 0.12:
+                continue
+            x, y, q = (a + 0.5 + chance.uniform(-0.28, 0.28)) * step, (b + 0.5 * (a % 2) + chance.uniform(-0.28, 0.28)) * step, step * chance.choice([0.13, 0.19, 0.26], p=[0.35, 0.45, 0.2]) * (0.7 if x < 0.12 else 1)
+            for lap in (0, SHARK):
+                yy = 1 - (y + lap)
+                d.ellipse([(x - q) * size * 2, (yy - q) * size * 2, (x + q) * size * 2, (yy + q) * size * 2], fill=int(chance.uniform(140, 250)))
+    spots = np.asarray(im.filter(ImageFilter.GaussianBlur(2.4)).resize((size, size), Image.LANCZOS)) / 255
+    bar = (u / step + 0.1 * noise(chance, size, size, 6)) % 1
+    bars = np.exp(-(np.minimum(bar, 1 - bar) / 0.07) ** 2) * np.clip(0.35 + 0.5 * noise(chance, size, size, 8), 0, 1) * 0.3
+    pale = np.clip(np.maximum(spots, bars), 0, 1) * np.clip((side + 26) / 34, 0, 1)
+    along = np.clip((u - 0.16) / 0.12, 0, 1) * np.clip((0.86 - u) / 0.16, 0, 1)
+    ridge = sum(np.exp(-((side - s - 3 * np.sin(6 * u)) / 3.4) ** 2) for s in (20, 42, 64)) * along
+    back = colour("#2c5674") * (1 + 0.12 * noise(chance, size, size, 5) + 0.05 * noise(chance, size, size, 40))[..., None] * (0.9 + 0.22 * ridge)[..., None]
+    tone = back * (1 - pale)[..., None] + colour("#c6dae3") * pale[..., None]
+    tone = tone * grey[..., None] + colour("#dfe9ec") * (1 - grey)[..., None]
+    for k in range(5):
+        slit = np.exp(-((u - 0.205 - 0.0155 * k - 0.004 * ((side - 2) / 18) ** 2) / 0.0014) ** 2) * np.clip((21 - np.abs(side - 2)) / 5, 0, 1)
+        tone = tone * (1 - 0.72 * slit)[..., None]
+    far = np.hypot(u - 0.0665, (side - 7) / 360 * SHARK * 1.25)
+    for q, h in ((0.0078, "#6f8ea0"), (0.0056, "#0b1318")):
+        k = np.clip((q - far) / 0.0012 + 0.5, 0, 1)[..., None]
+        tone = tone * (1 - k) + k * colour(h)
+    relief("shark_whole", np.clip(0.3 + 0.6 * ridge + 0.02 * noise(chance, size, size, 120), 0, 1), 2.4, tone, 0.5)
+
+
+def twigs(name, seed):
+    """A soft coral from the side: from the head of its trunk many thin arms rise a little and hang, every one furred with tiny branchlets that end in a bright knob."""
+    chance, size, fine = np.random.default_rng(seed), 768, 2
+    im = Image.new("RGBA", (size * fine, size * fine), (150, 150, 150, 0))
+    d = ImageDraw.Draw(im)
+    dot = lambda x, y, q, tone: d.ellipse([(x - q) * size * fine, (1 - y - q) * size * fine, (x + q) * size * fine, (1 - y + q) * size * fine], fill=(int(tone), int(tone), int(tone), 255))
+    arms = []
+    for _ in range(26):
+        way, deep = chance.choice((-1, 1)), chance.uniform(0.45, 1)
+        x0, y0 = 0.5 + way * chance.uniform(0.0, 0.16), chance.uniform(0.5, 0.82)
+        arms.append((deep, x0, y0, way * chance.uniform(0.12, 0.36), chance.uniform(0.0, 0.3), chance.uniform(0.28, 0.62)))
+    for deep, x0, y0, out, rise, fall in sorted(arms):
+        for s in np.linspace(0, 1, 90):
+            x, y = x0 + out * s, y0 + rise * s - fall * s * s * 1.25
+            if y < 0.02:
+                break
+            dot(x, y, 0.0062 * (1.15 - 0.6 * s), 120 * deep + 25)
+            for _ in range(2):
+                a, long = chance.uniform(0, 6.283), chance.uniform(0.009, 0.021) * (1.1 - 0.35 * s)
+                tone = (128 + 70 * chance.uniform() + 30 * np.sin(a)) * (0.55 + 0.45 * deep)
+                for k in (0.45, 0.75, 1.0):
+                    dot(x + long * k * np.cos(a), y + long * k * np.sin(a), 0.0026 + 0.0014 * k, min(250, tone * (0.8 + 0.25 * k)))
+    im.resize((size, size), Image.LANCZOS).save(os.path.join(OUT, f"card_{name}.png"), optimize=True)
+
+
 def polyps():
     """A surface of fine short fuzz, for every coral; `coral_arm`: the same over one metre of a branch from its pale tip, on the left, to its foot."""
     size, chance = 1024, np.random.default_rng(14)
@@ -182,5 +251,7 @@ def fish_skins():
 
 
 if __name__ == "__main__":
-    for make in (water, surface, bubbles, shoal, spotted, polyps, sand, fish_skins):
+    for make in (water, surface, bubbles, shoal, spotted, shark_whole, polyps, sand, fish_skins):
         make()
+    twigs("twigs_1", 5)
+    twigs("twigs_2", 9)

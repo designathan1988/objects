@@ -261,7 +261,7 @@ def gilt_scroll():
     print(f"gilt_scroll: {mask.mean():.2f} of it gilt")
 
 
-GOLD, BROWN, RED = np.array([0.72, 0.4, 0.075]), np.array([0.13, 0.05, 0.012]), np.array([0.105, 0.011, 0.009])
+GOLD, BROWN, RED = np.array([0.86, 0.52, 0.14]), np.array([0.13, 0.05, 0.012]), np.array([0.105, 0.011, 0.009])
 
 
 def gilding():

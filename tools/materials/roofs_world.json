@@ -37,7 +37,7 @@
  ["fibre_post", "none", "#26211e", "wood_fine", 0.7, 0, null, null, {"tile_m": 1.2}],
  ["scroll_gable", "none", "#66504f", "gilt_scroll", 0.8, 0, null, null, {"tile_m": 0.6, "normal": 1.0}],
  ["scroll_painted", "none", "#4d3d3e", "gilt_scroll", 0.85, 0, null, null, {"tile_m": 0.6, "normal": 1.0}],
- ["gilt_pale", "metal", "#d8a23a", "gilt_dents", 0.3, 1, "metal", ["Folha de ouro sobre talha", "Gilding on carved wood"], {"tile_m": 0.9, "normal": 1.0}],
+ ["gilt_pale", "metal", "#efbf68", "gilt_dents", 0.3, 1, "metal", ["Folha de ouro sobre talha", "Gilding on carved wood"], {"tile_m": 0.9, "normal": 1.0}],
  ["gilt_card", "none", "#bcbcbc", null, 0.45, 0.3, null, null, {}],
  ["gable_upper", "none", "#bcbcbc", "gable_upper", 0.8, 0.6, null, null, {"tile_m": 1, "normal": 1.0}],
  ["gable_lower", "none", "#bcbcbc", "gable_lower", 0.8, 0.6, null, null, {"tile_m": 1, "normal": 1.0}],
