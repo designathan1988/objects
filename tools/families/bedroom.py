@@ -225,8 +225,8 @@ def clothes(count, x, y, z, width, long, let=None, when=None, seed="0", lv=NEAR)
     own = dict(let=k, count=count, when=when, turn=[0, "yaw", 0])
     at, thick, hue = [f"{x} + ({width}) * (i + 0.5) / ({count})", y, z], f"min(0.052, ({width}) / ({count}) * 0.72)", dict(pick=f"floor(rand(g * 3 + 3) * {len(CLOTHES) - 0.01})")
     return [prism(thick, [["-hw - 0.012", "-ln + 0.012"], ["-hw * 0.3", "-ln"], ["hw * 0.45", "-ln + 0.01"], ["hw + 0.012", "-ln"], ["hw - 0.012", "-ln * 0.55"], [0.205, -0.15], [0.17, -0.105], [0.05, -0.062], [-0.05, -0.062], [-0.17, -0.105], [-0.205, -0.15]], at, CLOTHES, lv, round=0.016, **hue, **own),
-            prism(f"({thick}) * 1.12", [[0.128, "-0.06 - sl"], [0.196, "-0.066 - sl"], [0.236, "-0.05 - sl * 0.5"], [0.214, -0.15], [0.172, -0.1], [0.14, -0.17]], at, CLOTHES, lv, round=0.02, **hue, **own),
-            prism(0.014, [[-0.185, -0.112], [0.185, -0.112], [0.045, -0.044], [-0.045, -0.044]], at, "oak_natural", NEAR, **own), box(0.003, 0.055, 0.003, [at[0], f"{y} - 0.05", z], "steel", NEAR, let=k, count=count, when=when, hide="top bottom")]
+            prism(f"({thick}) * 1.12", [[0.128, "-0.06 - sl"], [0.196, "-0.066 - sl"], [0.236, "-0.05 - sl * 0.5"], [0.214, -0.15], [0.172, -0.1], [0.14, -0.17]], at, CLOTHES, NEAR, round=0.02, **hue, **own),
+            prism(0.014, [[-0.15, -0.1], [0.15, -0.1], [0.04, -0.044], [-0.04, -0.044]], at, "oak_natural", NEAR, **own), box(0.003, 0.055, 0.003, [at[0], f"{y} - 0.05", z], "steel", NEAR, let=k, count=count, when=when, hide="top bottom")]
 
 
 def folded(count, x, y, z, let, when, seed="0", lv=NEAR):
@@ -235,7 +235,7 @@ def folded(count, x, y, z, let, when, seed="0", lv=NEAR):
 
 
 SHOE = [[-0.128, 0], [0.128, 0], [0.138, 0.022], [0.108, 0.046], [0.045, 0.06], [0.0, 0.092], [-0.045, 0.082], [-0.118, 0.094], [-0.134, 0.04]]  # from the side, its toe to +x: toe cap, instep, tongue, collar, heel
-SOLE = [[-0.032, 0.128], [-0.042, 0.06], [-0.036, -0.03], [-0.047, -0.09], [-0.026, -0.14], [0.026, -0.14], [0.047, -0.09], [0.036, -0.03], [0.042, 0.06], [0.032, 0.128]]  # from above, its toe to the front
+SOLE = [[-0.03, 0.128], [-0.039, 0.06], [-0.034, -0.03], [-0.043, -0.085], [-0.026, -0.132], [0.026, -0.132], [0.043, -0.085], [0.034, -0.03], [0.039, 0.06], [0.03, 0.128]]  # from above, its toe to the front
 
 
 LEATHER = ["leather_black", "leather_brown", "leather_white", "leather_tan", "leather_red"]

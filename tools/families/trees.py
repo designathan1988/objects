@@ -72,7 +72,7 @@ sibipiruna = species("tree_sibipiruna", "Sibipiruna", "Usual sizes: street sibip
                      [(10, 3, 20), (9.5, 2, 16), (2.8, 0.8, 7)], "feather", ["crown_mid", "bark_grey", "bloom_yellow"], season="bloom", blossom=("spike", "0.25 + 0.75 * v", "stands"), thick=0.0115, rise=(0.05, 0.65), crown=0.40, low=-0.7, full=1.1)
 mango = species("tree_mango", "Mango tree", "Usual sizes: mature mango tree 8 to 20 m high, dense round crown of 8 to 15 m, trunk of 50 to 90 cm; mango of 8 to 14 cm",
                 [(9.5, 2.5, 20), (14, 1.8, 18), (2, 0.5, 5)], "mango", ["crown_dark", "bark_dark"], dense=1, options=[ratio("load", "Mangas", "Mangoes", 0.6)], card=(0.30, 0.19, 0.04, 1.9), thick=0.015, roots=5, into=0.4, limbs=(4, 0.5, 8), crown=0.36, low=-0.95, full=1.05, crook=0.08, airy=0.25, others=60,
-                fruit=("grove_mango", "0.06", "load * 40"), near=(210, 60, 100))
+                fruit=("grove_mango", "0.06", "load * 40"), near=(170, 72, 100))
 fruit_tree = species("tree_fruit", "Fruit tree", "Usual orchard sizes: orange, lemon and guava trees 3 to 5 m high with a crown of 2.50 to 4 m, jabuticaba tree of 3 to 8 m; orange of 7 to 9 cm, lemon of 5 to 6 cm, guava of 6 to 8 cm, jabuticaba of 2 to 3.5 cm",
                      [(3.6, 1.4, 8), (3.3, 1, 7), (0.9, 0.3, 2)], "smallleaf", ["crown_dark", "bark_smooth"], dense=0.9, more=berries, others=90,
                      options=[choice("kind", "Fruta", "Fruit", "orange", ("orange", "Laranja", "Orange"), ("lemon", "Limão", "Lemon"), ("guava", "Goiaba", "Guava"), ("jabuticaba", "Jabuticaba", "Jabuticaba")), ratio("load", "Frutas no pé", "Fruit on the tree", 0.6)],
