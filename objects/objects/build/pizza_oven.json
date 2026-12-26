@@ -3,7 +3,7 @@
  "name": {"pt": "Forno de pizza", "en": "Pizza oven"},
  "group": "build.lot_leisure",
  "place": "ground",
- "source": "Medidas de mercado: forno a lenha com 80 cm a 1,20 m de diâmetro interno, abóbada de 40 a 50 cm, boca de 45 a 60 cm com 63% da altura da abóbada, lastro de tijolo refratário a 90 cm do piso, chaminé de 15 cm na boca",
+ "source": "Market sizes: wood-fired oven with an inner diameter of 80 cm to 1.20 m, dome of 40 to 50 cm, mouth of 45 to 60 cm at 63% of the dome height, firebrick hearth 90 cm above the floor, 15 cm chimney at the mouth",
  "box": ["w", "h", "d"],
  "clear": {"front": 1.2},
  "over": 0.01,

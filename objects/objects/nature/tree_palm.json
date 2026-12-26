@@ -3,7 +3,7 @@
  "name": {"pt": "Palmeira", "en": "Palm"},
  "group": "nature.trees",
  "place": "ground",
- "source": "Medidas usuais: jerivá e carnaúba com 6 a 15 m de altura, tronco de 20 a 35 cm, folhas de 2 a 4 m; touceiras de até cinco estipes",
+ "source": "Usual sizes: jerivá and carnauba palms 6 to 15 m high, trunk of 20 to 35 cm, leaves of 2 to 4 m; clumps of up to five stems",
  "box": ["w + 2 * abs(tan(lean)) * h", "h", "w"],
  "below": 0.06,
  "over": "0.15 + 0.07 * w",

@@ -3,7 +3,7 @@
  "name": {"pt": "Púlpito de testemunha", "en": "Witness stand"},
  "group": "interior.security_transit",
  "place": "floor",
- "source": "Medidas de mercado: cercado de madeira de 1,00 a 1,50 m de lado com 90 cm a 1,05 m de altura, estrado de 15 a 18 cm, cadeira de braços, prateleira a 75 cm com microfone, portinhola de 65 a 75 cm atrás",
+ "source": "Market sizes: wooden enclosure of 1.00 to 1.50 m per side and 90 cm to 1.05 m high, dais of 15 to 18 cm, armchair, shelf at 75 cm with a microphone, small gate of 65 to 75 cm at the back",
  "box": ["w", "h", "d"],
  "clear": {"back": 0.8},
  "over": 0.3,

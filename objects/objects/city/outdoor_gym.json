@@ -3,7 +3,7 @@
  "name": {"pt": "Academia ao ar livre", "en": "Outdoor gym"},
  "group": "city.park",
  "place": "ground",
- "source": "Medidas de mercado: aparelhos de academia ao ar livre: tubos de 5 a 11 cm, um aparelho a cada 1,50 m, barra alta a 2,20 m, barras paralelas a 1,25 m, assento a 45 a 55 cm, giro sem trava de 60 a 90 graus",
+ "source": "Market sizes: outdoor gym equipment: tubes of 5 to 11 cm, one machine every 1.50 m, high bar at 2.20 m, parallel bars at 1.25 m, seat at 45 to 55 cm, free swing of 60 to 90 degrees",
  "box": ["w", "top_", 1.6],
  "clear": {"front": 1, "back": 1},
  "fixed": "yz",

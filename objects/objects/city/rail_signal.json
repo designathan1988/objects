@@ -3,7 +3,7 @@
  "name": {"pt": "Sinal de trem", "en": "Railway signal"},
  "group": "city.rail",
  "place": "ground",
- "source": "Medidas de mercado: mastro de 4 a 6,50 m, focos de 20 cm com pestana, alvo preto de borda branca de 70 cm, foco mais baixo a cerca de 3,50 m do trilho para o olho do maquinista; braço de semáforo de 1,20 a 1,50 m que sobe 45 graus, escada de 35 cm com arcos, placa com o número",
+ "source": "Market sizes: mast of 4 to 6.50 m, lenses of 20 cm with a hood, black target board with a white border of 70 cm, lowest lens about 3.50 m above the rail for the driver's eye; semaphore arm of 1.20 to 1.50 m that rises 45 degrees, ladder of 35 cm with hoops, plate with the number",
  "box": ["form == 0 ? 1.0 : 2.6", "h", "1.3"],
  "fixed": "xz",
  "over": 0.06,

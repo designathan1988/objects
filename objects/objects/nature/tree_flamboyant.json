@@ -3,7 +3,7 @@
  "name": {"pt": "Flamboyant", "en": "Flamboyant"},
  "group": "nature.trees",
  "place": "ground",
- "source": "Medidas usuais: flamboyant com 6 a 12 m de altura e copa em guarda-sol de 8 a 15 m, mais larga que alta, raízes tabulares; floresce de outubro a janeiro",
+ "source": "Usual sizes: flamboyant 6 to 12 m high with a parasol crown of 8 to 15 m, wider than high, buttress roots; flowers from October to January",
  "box": ["w + 2 * abs(tan(lean)) * h", "h", "w"],
  "below": 0.06,
  "over": "0.3 + 0.65 * cs",

@@ -3,7 +3,7 @@
  "name": {"pt": "Ipê-amarelo", "en": "Yellow ipê"},
  "group": "nature.trees",
  "place": "ground",
- "source": "Medidas usuais: ipê-amarelo de calçada com 5 a 12 m de altura, copa de 4 a 8 m, tronco de 20 a 40 cm; floresce sem folhas, de julho a setembro",
+ "source": "Usual sizes: pavement yellow ipê 5 to 12 m high, crown of 4 to 8 m, trunk of 20 to 40 cm; flowers without leaves, from July to September",
  "box": ["w + 2 * abs(tan(lean)) * h", "h", "w"],
  "below": 0.06,
  "over": "0.3 + 0.65 * cs",

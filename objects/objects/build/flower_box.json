@@ -3,7 +3,7 @@
  "name": {"pt": "Floreira de janela", "en": "Window box"},
  "group": "build.facade",
  "place": "facade",
- "source": "Medidas de mercado: floreira de 60 cm a 1,20 m por 18 a 25 cm de largura e 15 a 25 cm de altura, apoiada em duas ou mais mãos-francesas, vasos de 15 a 18 cm",
+ "source": "Market sizes: planter of 60 cm to 1.20 m by 18 to 25 cm wide and 15 to 25 cm high, resting on two or more brackets, pots of 15 to 18 cm",
  "box": ["w", "hb + tall", "d"],
  "below": "low + 0.02",
  "mount": 0.9,

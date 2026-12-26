@@ -3,7 +3,7 @@
  "name": {"pt": "TV", "en": "TV"},
  "group": "interior.living",
  "place": "floor",
- "source": "Medidas de mercado: tela de 32 a 75 polegadas (73 cm a 1,67 m de largura, proporção 16:9), 2 a 4 cm de espessura, centro da tela a 85 cm - 1,10 m do piso, móvel baixo de 35 a 50 cm",
+ "source": "Market sizes: screen of 32 to 75 inches (73 cm to 1.67 m wide, 16:9 ratio), 2 to 4 cm thick, centre of the screen 85 cm - 1.10 m above the floor, low cabinet of 35 to 50 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 1.2},
  "params": [

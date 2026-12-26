@@ -3,7 +3,7 @@
  "name": {"pt": "Console", "en": "Corbel"},
  "group": "build.structure",
  "place": "structure",
- "source": "ABNT NBR 6118: console curto com avanço menor que a altura; altura na ponta de metade da altura no engaste ou mais",
+ "source": "ABNT NBR 6118: short corbel that projects less than its height; height at the tip of half the height at the fixed end or more",
  "box": ["w", "h", "d"],
  "below": "form == 2 ? bulge * 0.14 : 0",
  "against": "outside",

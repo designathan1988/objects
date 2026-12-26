@@ -3,7 +3,7 @@
  "name": {"pt": "Bonsai", "en": "Bonsai"},
  "group": "nature.trees",
  "place": "ground",
- "source": "Medidas usuais: bonsai de 20 a 80 cm de altura com o vaso, tronco grosso para a altura, bandeja rasa de 3 a 9 cm",
+ "source": "Usual sizes: bonsai 20 to 80 cm high with the pot, trunk thick for its height, shallow tray of 3 to 9 cm",
  "box": ["w + 2 * abs(tan(lean)) * h", "h", "w"],
  "over": "0.04 + 0.6 * cs",
  "loose": true,

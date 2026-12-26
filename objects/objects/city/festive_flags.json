@@ -3,7 +3,7 @@
  "name": {"pt": "Bandeirinhas", "en": "Festa junina bunting"},
  "group": "city.events",
  "place": "ground",
- "source": "Medidas de mercado: bandeirinha de papel de seda de 15 x 20 a 20 x 25 cm com recorte em V, uma a cada 25 a 30 cm no barbante, fios a cada 60 a 90 cm, bambus de 3,50 a 5 m, flecha de 5 a 8% do vão, balão de papel de 40 a 70 cm",
+ "source": "Market sizes: tissue paper bunting flag of 15 x 20 to 20 x 25 cm with a V cut, one every 25 to 30 cm on the string, lines every 60 to 90 cm, bamboo poles of 3.50 to 5 m, sag of 5 to 8% of the span, paper balloon of 40 to 70 cm",
  "box": ["w", "h", "d"],
  "over": 0.45,
  "loose": true,

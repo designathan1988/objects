@@ -3,7 +3,7 @@
  "name": {"pt": "Boca de lobo", "en": "Kerb inlet"},
  "group": "city.street",
  "place": "ground",
- "source": "ABNT NBR 10160 (tampões e grelhas de ferro fundido dúctil, classe C250 na sarjeta); NBR 9050: vãos da grelha de até 15 mm na rota do pedestre; Medidas de mercado: guia de 15 cm, abertura de 80 cm por 10 cm, caixa de 60 cm a 1,20 m de fundo",
+ "source": "ABNT NBR 10160 (covers and gratings of ductile cast iron, class C250 in the gutter); NBR 9050: gaps of the grating of up to 15 mm on the pedestrian route; Market sizes: kerb of 15 cm, opening of 80 cm by 10 cm, chamber 60 cm to 1.20 m deep",
  "box": ["w", "h", "d"],
  "cut": {"w": "w - 0.02", "d": "d - 0.02"},
  "below": "deep + 0.09",

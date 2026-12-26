@@ -3,7 +3,7 @@
  "name": {"pt": "Púlpito", "en": "Lectern"},
  "group": "interior.school",
  "place": "floor",
- "source": "Medidas de mercado: púlpito de 1,10 a 1,25 m de altura, tampo de 50 a 60 cm por 40 a 50 cm inclinado de 12 a 18 graus com apara-folhas, prateleira a 80 cm do piso",
+ "source": "Market sizes: lectern 1.10 to 1.25 m high, top of 50 to 60 cm by 40 to 50 cm sloped 12 to 18 degrees with a paper stop, shelf 80 cm above the floor",
  "box": ["w", "h", "d"],
  "clear": {"back": 0.6},
  "over": "mic ? 0.31 : lamp ? 0.22 : 0.02",

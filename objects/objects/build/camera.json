@@ -3,7 +3,7 @@
  "name": {"pt": "Câmera de segurança", "en": "Security camera"},
  "group": "build.systems",
  "place": "wall",
- "source": "Medidas de mercado: câmera tubular de 6 a 9 cm por 16 a 28 cm, cúpula de 9 a 16 cm, móvel de 12 a 20 cm; a 2,50 m ou mais do piso, inclinada 15 a 30 graus, infravermelho de 20 a 30 m",
+ "source": "Market sizes: bullet camera of 6 to 9 cm by 16 to 28 cm, dome of 9 to 16 cm, moving camera of 12 to 20 cm; 2.50 m or more above the floor, tilted 15 to 30 degrees, infrared of 20 to 30 m",
  "box": ["w", "h", "d"],
  "mount": 2.6,
  "fixed": "yz",

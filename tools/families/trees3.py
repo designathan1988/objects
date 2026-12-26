@@ -30,18 +30,18 @@ def whorled(leaf, *, thick, rings, each, reach, rise, bend, cards, size, tilt, w
     return let, parts
 
 
-pine = tree("tree_pine", "Pine", "Medidas usuais: pinheiro (pínus) com 10 a 25 m de altura, copa cônica de 4 a 8 m, tronco reto de 30 a 60 cm, um andar de galhos por ano",
+pine = tree("tree_pine", "Pine", "Usual sizes: pine 10 to 25 m high, conical crown of 4 to 8 m, straight trunk of 30 to 60 cm, one tier of branches per year",
             [H(11, 1.5, 28), W(5.6, 0.8, 12), BOLE(2, 0.2, 14), AGE(0.4), DENSE(0.9), LEAN(0, 8), LEAF("crown_deep"), BARK("bark_red")],
             whorled("needle", thick=0.011, rings="clamp(round(tall / (0.36 + 0.030 * tall)), 4, 15)", each=5, reach="0.14 + 0.86 * pow(1 - t, 1.15 - 0.65 * age)", rise="lerp(-0.12, 0.75, t * t)", bend="lerp(-0.4, 0.4, t)",
                     cards=(1.0, 0.72, 0.46, 0.9), size="clamp(0.26 + 0.42 * lb, 0.16, min(1.7, 0.35 * ht))", tilt=(8, 50)))
-araucaria = tree("tree_araucaria", "Paraná pine", "Medidas usuais: araucária adulta com 15 a 35 m de altura, tronco reto e nu de 50 a 120 cm, copa em taça de 8 a 14 m com galhos em andares; a jovem é um cone",
+araucaria = tree("tree_araucaria", "Paraná pine", "Usual sizes: mature araucaria 15 to 35 m high, straight bare trunk of 50 to 120 cm, goblet crown of 8 to 14 m with branches in tiers; the young one is a cone",
                  [H(16, 2, 36), W(10, 1.2, 16), BOLE(10.5, 0.2, 26), AGE(0.65), DENSE(0.9), LEAN(0, 6), LEAF("crown_deep"), BARK("bark_dark")],
                  whorled("monkey", thick=0.0125, rings="clamp(round(tall / (0.3 + 0.045 * tall)), 3, 8)", each=7, reach="(age < 0.35 ? 0.15 + 0.85 * (1 - t) : 1 - 0.45 * t * t)", rise="(age < 0.35 ? 0.1 : lerp(0.52, 0.18, t))", bend="-0.12", cards=(1.0, *(f"(age < 0.35 ? {a} : {b})" for a, b in ((0.62, 0.93), (0.34, 1.0), (0.82, 0.82), (0.48, 0.97)))), size="clamp(0.20 + 0.22 * lb, 0.16, min(1.5, 0.35 * ht))", tilt=(52, 90), wide=1.05, near=0.98, pieces=3, top=5, roots=4))
 
 # ------------------------------------------------------------------ clipped or close-grown: a dark body with leaves all over it
 flame = lambda t: f"cr * min(1, 1.84 * pow({t} + 0.03, 0.30 - 0.12 * age) * pow(1 - {t}, 0.98 - 0.3 * age) * (1 - 0.06 * age))"
 STEPS = (0.0, 0.06, 0.16, 0.30, 0.46, 0.62, 0.78, 0.90, 0.985)
-cypress = recipe("tree_cypress", "Cypress", "Medidas usuais: cipreste-italiano com 5 a 15 m de altura e coluna de 1 a 2 m de largura, folhagem quase desde o chão", ["w + 2 * abs(tan(lean)) * h", "h", "w"],
+cypress = recipe("tree_cypress", "Cypress", "Usual sizes: Italian cypress 5 to 15 m high, a column 1 to 2 m wide, foliage almost from the ground up", ["w + 2 * abs(tan(lean)) * h", "h", "w"],
                  [H(8, 1.2, 20), W(1.5, 0.4, 3.5), BOLE(0.3, 0.05, 1.5), AGE(0.4), DENSE(0.9), LEAN(0, 6), LEAF("crown_deep"), BARK("bark_brown")],
                  [wood("0", "-0.05", "0", "0.1 * off", "0.12 * h", "0", "r0 * 1.2", "r0 * 0.9", "bark", ALL),
                   lathe([[0.001, "bo"]] + [[f"0.70 * ({flame(t)})", f"bo + tall * {t}"] for t in STEPS] + [[0.001, "bo + tall * 0.99"]], [0, 0, 0], "leaf", ALL, turn=[0, 0, "0 - lean"]),
@@ -73,7 +73,7 @@ def coat(count, levels, big, salt):
             clad(climbing, dict(k=f"floor(pow(i / ({climbing}), 1.9) * {BENDS})", **CLIMB, v=f"2 * rand(i * 5 + {salt + 4}) - 1", aq="ac + 230 * (rand(i * 3 + 70) - 0.5)", fl="sqrt(1 - v * v)"), ["xc + rc * 0.88 * fl * sin(aq)", "yc + rc * 0.88 * v", "zc + rc * 0.88 * fl * cos(aq)"], "aq", "atan2(v, fl)", levels, f"{1.35 * big} * (1 - 0.45 * t)", salt, SPIRAL)]
 
 
-topiary = recipe("tree_topiary", "Clipped tree", "Medidas usuais de jardim formal: buxo ou ligustro podado com 0,60 a 3 m de altura, bolas de 25 a 90 cm sobre haste, cone ou espiral, em canteiro ou vaso", ["wide", "h", "wide"],
+topiary = recipe("tree_topiary", "Clipped tree", "Usual formal garden sizes: clipped box or privet 0.60 to 3 m high, balls of 25 to 90 cm on a stem, cone or spiral, in a bed or pot", ["wide", "h", "wide"],
                  [H(1.9, 0.6, 4), length("w", "Largura", "Width", 0.8, 0.3, 2, "r"), choice("shape", "Poda", "Trim", "balls", ("balls", "Bolas", "Balls"), ("cone", "Cone", "Cone"), ("spiral", "Espiral", "Spiral")), count("tiers", "Bolas na haste", "Balls on the stem", 3, 1, 4, when=BALLS), length("stem", "Altura da haste", "Stem height", 0.35, 0.05, 1.5, "y", at=[0, 0, 0]), DENSE(0.9),
                   switch("pot", "Em vaso", "In a pot", False), LEAF("crown_dark"), BARK("bark_brown"), stuff("vase", "Vaso", "Pot", "terracotta", "clay ceramic stone", "pot")],
                  [lathe([[0.001, 0], ["pr * 0.72", 0], ["pr", "ph - 0.05"], ["pr * 1.08", "ph - 0.05"], ["pr * 1.08", "ph"], ["pr * 0.94", "ph"], ["pr * 0.90", "ph - 0.06"], [0.001, "ph - 0.06"]], [0, 0, 0], "vase", ALL, when="pot"),
@@ -90,7 +90,7 @@ topiary = recipe("tree_topiary", "Clipped tree", "Medidas usuais de jardim forma
 bonsai_let, bonsai_parts = spreading("smallleaf", high="h - g0", first=dict(tw="clamp(0.62 * w, 0.12, 0.6)", td="clamp(0.42 * w, 0.09, 0.42)", th="clamp(0.10 * h + 0.012, 0.03, 0.09)", g0="th + 0.006"),
                                      thick=0.029, flare=1.7, roots=4, sprawl=0.45, wander=0.09, into=0.42, limbs=(3, 0, 5), rise=(-0.05, 0.7), arch=0.62, crook=0.22, share=0.6, crown=0.40, low=-0.35, full=1.1, tips=(18, 20, 28), card=(0.55, 0.05, 0.05, 0.4), near=(240, 80, 90))
 ROUND = "tray == 1"
-bonsai = recipe("bonsai", "Bonsai", "Medidas usuais: bonsai de 20 a 80 cm de altura com o vaso, tronco grosso para a altura, bandeja rasa de 3 a 9 cm", ["w + 2 * abs(tan(lean)) * h", "h", "w"],
+bonsai = recipe("bonsai", "Bonsai", "Usual sizes: bonsai 20 to 80 cm high with the pot, trunk thick for its height, shallow tray of 3 to 9 cm", ["w + 2 * abs(tan(lean)) * h", "h", "w"],
                 [H(0.46, 0.2, 0.8), W(0.46, 0.2, 0.8), length("bole", "Altura do primeiro galho", "Height of the first limb", 0.13, 0.04, 0.3, "y", at=[0, 0, 0]), AGE(0.7), DENSE(0.8), LEAN(10, 25), choice("tray", "Bandeja", "Tray", "rect", ("rect", "Retangular", "Rectangular"), ("round", "Redonda", "Round")), LEAF("crown_dark"), BARK("bark_grey"), stuff("vase", "Vaso", "Pot", "ceramic_blue", "ceramic clay stone")],
                 [lifted(bonsai_parts, "g0"),
                  box("tw * 0.96", "th - 0.012", "td * 0.96", [0, 0.006, 0], "vase", ALL, taper=0.9, round=0.004, when=f"!({ROUND})"), box("tw", 0.009, "td", [0, "th - 0.010", 0], "vase", MID, round=0.003, when=f"!({ROUND})"),
@@ -101,7 +101,7 @@ bonsai = recipe("bonsai", "Bonsai", "Medidas usuais: bonsai de 20 a 80 cm de alt
 
 young_let, young_parts = spreading("bough", lean="0", thick=0.0052, flare=1.15, roots=0, wander=0.008, into=0.6, limbs=(4, 0, 6), rise=(0.0, 0.7), arch=0.4, crown=0.42, low=-0.7, tips=(14, 4, 22), card=(0.50, 0.05, 0.03, 0.5), near=(150, 60, 70))
 STAKED = "i < stakes"
-young = tree("tree_young", "Young tree", "Medidas usuais de arborização de calçada: muda de 1,50 a 3 m de altura com 2 a 3 cm de diâmetro, tutor de madeira amarrado em oito, cova coroada de 60 cm ou mais",
+young = tree("tree_young", "Young tree", "Usual sizes for pavement tree planting: sapling 1.50 to 3 m high and 2 to 3 cm in diameter, wooden stake tied in a figure of eight, cleared planting pit of 60 cm or more",
              [H(2.4, 1, 4.5), W(1.0, 0.4, 2.2), BOLE(1.25, 0.4, 2.2), AGE(0.5), DENSE(0.9), count("stakes", "Tutores", "Stakes", 1, 0, 3), LEAF("crown_fresh"), BARK("bark_brown"), stuff("wood", "Tutor", "Stake", "pine", "wood", "stakes > 0")], (young_let, young_parts),
              let=dict(sh_="0.92 * bo + 0.12", sr="0.16"),
              parts=[bar("0.016", [["sr * sin(at_)", -0.05, "sr * cos(at_)"], ["sr * sin(at_)", "sh_", "sr * cos(at_)"]], [0, 0, 0], "wood", ALL, let=dict(at_="a0 + 360 * i / max(1, stakes)"), count="stakes"),

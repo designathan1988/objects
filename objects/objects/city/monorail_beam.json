@@ -3,7 +3,7 @@
  "name": {"pt": "Viga de monotrilho", "en": "Monorail beam"},
  "group": "city.rail",
  "place": "run",
- "source": "Medidas de mercado: viga de concreto protendido de 69 a 85 cm de largura por 1,50 a 2,20 m de altura, vãos de 20 a 30 m na linha (aqui até 10 m, onde o traçado é dividido), eixos das duas vias a cada 3,70 a 4,60 m, trilhos de energia nos lados da viga, pista de 5 a 15 m do chão",
+ "source": "Market sizes: prestressed concrete beam 69 to 85 cm wide by 1.50 to 2.20 m high, spans of 20 to 30 m on the line (here up to 10 m, where the route is divided), centre lines of the two tracks every 3.70 to 4.60 m, power rails on the sides of the beam, track 5 to 15 m above the ground",
  "box": ["len", "h", "max(2 * zh, 2)"],
  "over": 0.02,
  "loose": true,

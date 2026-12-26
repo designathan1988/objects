@@ -3,7 +3,7 @@
  "name": {"pt": "Cornija", "en": "Cornice"},
  "group": "build.facade",
  "place": "facade",
- "source": "Referência clássica: cornija com avanço parecido com a altura, dentículos com vão de meia a dois terços da sua largura, modilhões a cada 30 a 60 cm; rufo de chapa no topo",
+ "source": "Classical reference: cornice with a projection close to its height, dentils with gaps of half to two thirds of their width, modillions every 30 to 60 cm; sheet flashing on top",
  "box": ["w", "h", "out"],
  "mount": 6,
  "over": 0.75,

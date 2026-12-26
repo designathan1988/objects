@@ -3,7 +3,7 @@
  "name": {"pt": "Expositor de calçados", "en": "Shoe display"},
  "group": "interior.shop",
  "place": "floor",
- "source": "Medidas de mercado: expositor de 90 cm a 1,20 m por 30 a 35 cm e 1,20 a 1,80 m de altura, prateleira inclinada a cada 25 a 32 cm, 24 a 28 cm de largura por par, sapato de 27 a 30 cm",
+ "source": "Market sizes: display of 90 cm to 1.20 m by 30 to 35 cm and 1.20 to 1.80 m high, a sloping shelf every 25 to 32 cm, 24 to 28 cm of width per pair, shoe of 27 to 30 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.7},
  "over": 0.03,

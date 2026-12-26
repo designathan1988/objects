@@ -3,7 +3,7 @@
  "name": {"pt": "Fim de linha", "en": "Buffer stop"},
  "group": "city.rail",
  "place": "ground",
- "source": "Medidas de mercado: bitola métrica de 1,00 m, padrão de 1,435 m e larga de 1,60 m (as três são usadas no Brasil), medida entre as faces internas dos boletos; eixo dos amortecedores a 1,05 m do topo do trilho e 1,75 m entre eles, travessa de 2,60 m, cavalete feito de trilhos, bloco de concreto de 1,20 m ou cais de dormentes e terra, lanterna vermelha",
+ "source": "Market sizes: metre gauge of 1.00 m, standard of 1.435 m and broad of 1.60 m (all three are used in Brazil), measured between the inner faces of the rail heads; centre line of the buffers 1.05 m above the top of the rail and 1.75 m between them, crossbeam of 2.60 m, frame made of rails, concrete block of 1.20 m or bank of sleepers and earth, red lantern",
  "box": ["max(sl + 0.6, 2.8)", "h + 0.45", "d"],
  "fixed": "x",
  "over": 0.06,

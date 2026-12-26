@@ -3,7 +3,7 @@
  "name": {"pt": "Cabideiro de equipamentos", "en": "Turnout gear rack"},
  "group": "interior.security_transit",
  "place": "floor",
- "source": "Medidas de mercado: armário aberto para equipamento de proteção de bombeiro: vãos de 50 a 61 cm, 50 cm de fundo, 1,90 a 2,10 m de altura, laterais de grade para arejar, gancho a 1,60 m, prateleira do capacete no alto e botas embaixo",
+ "source": "Market sizes: open locker for firefighters' protective gear: bays of 50 to 61 cm, 50 cm deep, 1.90 to 2.10 m high, grille sides for airing, hook at 1.60 m, helmet shelf at the top and boots at the bottom",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.8},
  "over": 0.05,

@@ -3,7 +3,7 @@
  "name": {"pt": "Capela de laboratório", "en": "Fume hood"},
  "group": "interior.school",
  "place": "floor",
- "source": "Medidas de mercado: capela de exaustão de 1,20 a 1,80 m de largura, 85 cm de fundo e 2,35 m de altura, bancada a 90 cm do piso, janela de guilhotina de vidro com abertura de trabalho de 40 a 50 cm, duto de 25 cm",
+ "source": "Market sizes: fume hood 1.20 to 1.80 m wide, 85 cm deep and 2.35 m high, worktop 90 cm above the floor, glass sash window with a working opening of 40 to 50 cm, duct of 25 cm",
  "box": ["w", "h + duct", "d"],
  "clear": {"front": 0.9},
  "against": "inside",

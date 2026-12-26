@@ -3,7 +3,7 @@
  "name": {"pt": "Janela com veneziana", "en": "Shuttered window"},
  "group": "build.windows",
  "place": "opening",
- "source": "Medidas de mercado: veneziana de abrir com folhas de 35 a 70 cm por 28 a 35 mm, lâmina de 45 a 55 mm; peitoril abaixo de 1,10 m em andar alto pede proteção (NBR 14718)",
+ "source": "Market sizes: hinged shutter with leaves of 35 to 70 cm by 28 to 35 mm, slat of 45 to 55 mm; a sill below 1.10 m on a high floor needs protection (NBR 14718)",
  "box": ["w * 2 + 0.1", "h + 0.05", "wall + 0.14"],
  "cut": {"w": "w", "h": "h"},
  "clear": {"back": "lw"},

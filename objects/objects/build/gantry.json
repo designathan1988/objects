@@ -3,7 +3,7 @@
  "name": {"pt": "Pórtico rolante", "en": "Gantry crane"},
  "group": "build.lot_special",
  "place": "ground",
- "source": "Medidas de mercado: pórtico rolante de 5 a 32 t: vão de 6 a 30 m, 6 a 12 m de altura, pernas em A com base de 3 a 6 m sobre trilhos, carrinho com talha, botoeira pendente a 1,20 m do piso",
+ "source": "Market sizes: rail-mounted gantry crane of 5 to 32 t: span of 6 to 30 m, 6 to 12 m high, A-shaped legs with a base of 3 to 6 m on rails, trolley with hoist, pendant control 1.20 m above the floor",
  "box": ["w", "h", "d"],
  "over": 0.03,
  "params": [

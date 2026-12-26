@@ -3,7 +3,7 @@
  "name": {"pt": "Cúpula bulbosa", "en": "Onion dome"},
  "group": "build.roofs",
  "place": "roof",
- "source": "Referência: cúpula bulbosa com altura de 1,1 a 1,5 vez o diâmetro, tambor com 70% da largura",
+ "source": "Reference: onion dome with a height of 1.1 to 1.5 times the diameter, drum with 70% of the width",
  "box": ["w", "h", "w"],
  "over": "w * 0.32",
  "loose": true,

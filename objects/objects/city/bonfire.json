@@ -3,7 +3,7 @@
  "name": {"pt": "Fogueira de São João", "en": "São João bonfire"},
  "group": "city.events",
  "place": "ground",
- "source": "Medidas de mercado: fogueira quadrada de São João de 1,00 a 2,00 m de lado por 1,50 a 3,50 m, toras de 12 a 18 cm empilhadas em cruz como caixa, lenha fina e palha no meio, areia e pedras em volta, público a 5 m ou mais",
+ "source": "Market sizes: square Saint John's bonfire of 1.00 to 2.00 m a side by 1.50 to 3.50 m, logs of 12 to 18 cm stacked crosswise like a box, thin firewood and straw in the middle, sand and stones around, public at 5 m or more",
  "box": ["w", "h", "w"],
  "clear": {"front": 3, "back": 3, "left": 3, "right": 3},
  "over": "0.36 * h",

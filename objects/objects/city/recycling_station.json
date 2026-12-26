@@ -3,7 +3,7 @@
  "name": {"pt": "Ecoponto", "en": "Recycling drop-off point"},
  "group": "city.waste",
  "place": "ground",
- "source": "Resolução CONAMA 275/2001 para as cores; Medidas de mercado: ponto de entrega voluntária com módulos de 80 cm a 1,10 m, 1,50 m de profundidade, bocas entre 1,00 e 1,30 m do piso, cobertura a 2,50 m",
+ "source": "CONAMA Resolution 275/2001 for the colours; Market sizes: voluntary drop-off point with modules of 80 cm to 1.10 m, 1.50 m deep, openings between 1.00 and 1.30 m above the floor, cover at 2.50 m",
  "box": ["w", "h", "d"],
  "clear": {"front": 1.2},
  "below": 0.01,

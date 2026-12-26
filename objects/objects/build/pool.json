@@ -3,7 +3,7 @@
  "name": {"pt": "Piscina", "en": "Swimming pool"},
  "group": "build.lot_leisure",
  "place": "ground",
- "source": "ABNT NBR 10339 (piscinas) e medidas de mercado: 1,20 a 1,50 m de fundura, borda de 25 a 40 cm, água 10 cm abaixo da borda, degraus de 30 cm por até 30 cm, pastilha de 2,5 a 10 cm",
+ "source": "ABNT NBR 10339 (swimming pools) and market sizes: 1.20 to 1.50 m deep, coping of 25 to 40 cm, water 10 cm below the coping, steps of 30 cm by up to 30 cm, mosaic tile of 2.5 to 10 cm",
  "box": ["w", "0.04", "d"],
  "cut": {"w": "2 * a", "d": "2 * b"},
  "below": "deep + 0.021",

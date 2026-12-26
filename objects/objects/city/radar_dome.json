@@ -3,7 +3,7 @@
  "name": {"pt": "Radar", "en": "Radar"},
  "group": "city.telecom",
  "place": "ground",
- "source": "Medidas de mercado: radomo de painéis de 4 a 14 m de diâmetro em torre de 8 a 35 m, plataforma com guarda-corpo de 1,10 m (NR 12) e escada com gaiola, sala de equipamentos na base; radar primário com antena de 4 a 6 m que dá 12 a 15 voltas por minuto",
+ "source": "Market sizes: panel radome 4 to 14 m in diameter on a tower of 8 to 35 m, platform with guard rail of 1.10 m (NR 12) and ladder with cage, equipment room at the base; primary radar with an antenna of 4 to 6 m that makes 12 to 15 turns per minute",
  "box": ["max(w, 2 * rp) + 1.7", "kind == 0 ? yc + rd + 0.6 : yd + 1.2 + w * 0.62", "max(w, 2 * rp) + 1.7"],
  "over": 0.6,
  "loose": true,

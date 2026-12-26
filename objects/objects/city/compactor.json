@@ -3,7 +3,7 @@
  "name": {"pt": "Compactador", "en": "Waste compactor"},
  "group": "city.waste",
  "place": "ground",
- "source": "Medidas de mercado: compactador estacionário com contêiner de 20 a 30 m3: 6,00 x 2,40 x 2,50 m, boca de 1,50 a 2,00 m, força de 25 a 35 t; botão de emergência e zona listrada",
+ "source": "Market sizes: stationary compactor with a container of 20 to 30 m3: 6.00 x 2.40 x 2.50 m, opening of 1.50 to 2.00 m, force of 25 to 35 t; emergency button and striped zone",
  "box": ["w", "h", "d"],
  "clear": {"front": 1.2},
  "over": 0.05,

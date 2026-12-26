@@ -3,7 +3,7 @@
  "name": {"pt": "Pórtico de entrada", "en": "Entrance porch"},
  "group": "build.facade",
  "place": "facade",
- "source": "ABNT NBR 9050: patamar nivelado diante da porta e degraus de 16 a 18 cm por 28 a 32 cm; Medidas de mercado: avanço de 1,00 a 2,00 m, altura livre de 2,30 a 3,00 m, colunas de 15 a 30 cm",
+ "source": "ABNT NBR 9050: level landing in front of the door and steps of 16 to 18 cm by 28 to 32 cm; Market sizes: projection of 1.00 to 2.00 m, clear height of 2.30 to 3.00 m, columns of 15 to 30 cm",
  "box": ["w + 0.24", "hb + h + (top == 1 ? rise + 0.45 : 0.37)", "dt"],
  "mount": 0,
  "over": 0.06,

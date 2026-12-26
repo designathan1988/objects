@@ -3,7 +3,7 @@
  "name": {"pt": "Desvio", "en": "Turnout"},
  "group": "city.rail",
  "place": "ground",
- "source": "Medidas de mercado: bitola métrica de 1,00 m, padrão de 1,435 m e larga de 1,60 m (as três são usadas no Brasil), medida entre as faces internas dos boletos; abertura de 1:6 a 1:14 (o comprimento cresce com ela), agulhas de 4 a 8 m que se movem 11 cm na ponta, coração com calhas de 45 mm, contratrilhos de 3,20 m, dormentes de 2,00 a 4,50 m",
+ "source": "Market sizes: metre gauge of 1.00 m, standard of 1.435 m and broad of 1.60 m (all three are used in Brazil), measured between the inner faces of the rail heads; crossing angle of 1:6 to 1:14 (the length grows with it), switch blades of 4 to 8 m that move 11 cm at the tip, frog with flangeways of 45 mm, check rails of 3.20 m, sleepers of 2.00 to 4.50 m",
  "box": ["w", "ys + 1.6", "deep"],
  "fixed": "z",
  "over": 0.7,

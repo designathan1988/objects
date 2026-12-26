@@ -3,7 +3,7 @@
  "name": {"pt": "Placa de pista", "en": "Taxiway sign"},
  "group": "city.airport",
  "place": "ground",
- "source": "RBAC 154 (ANAC): placa de instrução obrigatória em vermelho com inscrição branca, de localização em preto com inscrição e borda amarelas, de direção em amarelo com inscrição preta; inscrição de 20 a 40 cm, placa de 40 a 80 cm, altura total de até 1,10 m; iluminada por dentro, com pés que se quebram no choque",
+ "source": "RBAC 154 (ANAC): mandatory instruction sign in red with a white inscription, location sign in black with yellow inscription and border, direction sign in yellow with a black inscription; inscription of 20 to 40 cm, sign of 40 to 80 cm, total height of up to 1.10 m; lit from inside, with legs that break on impact",
  "box": ["w + 0.2", "h", 0.62],
  "fixed": "z",
  "over": 0.03,

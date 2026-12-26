@@ -3,7 +3,7 @@
  "name": {"pt": "Quiosque", "en": "Kiosk"},
  "group": "city.street",
  "place": "ground",
- "source": "ABNT NBR 9283 (mobiliário urbano); medidas de mercado: quiosque de 2,40 a 5,00 m de lado, balcão a 1,05 m com 40 cm de fundo, banqueta de 75 cm a cada 65 cm, beiral de 55 cm; NBR 9050: trecho de balcão a 75-85 cm para cadeira de rodas",
+ "source": "ABNT NBR 9283 (street furniture); market sizes: kiosk of 2.40 to 5.00 m a side, counter at 1.05 m and 40 cm deep, stool of 75 cm every 65 cm, eaves of 55 cm; NBR 9050: stretch of counter at 75-85 cm for a wheelchair",
  "box": ["w + 1.1", "h", "d + 1.1"],
  "clear": {"front": 0.8, "back": 0.8},
  "over": 0.09,

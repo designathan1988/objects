@@ -3,7 +3,7 @@
  "name": {"pt": "Ventilador de teto", "en": "Ceiling fan"},
  "group": "build.systems",
  "place": "ceiling",
- "source": "Medidas de mercado: 90 cm a 1,60 m de diâmetro para cômodo e até 2,40 m para galpão, 3 a 6 pás de 11 a 15 cm com 12 graus de inclinação; pás a 2,30 m ou mais do piso, 20 cm ou mais abaixo do teto e 50 cm ou mais das paredes",
+ "source": "Market sizes: 90 cm to 1.60 m in diameter for a room and up to 2.40 m for a warehouse, 3 to 6 blades of 11 to 15 cm at a pitch of 12 degrees; blades 2.30 m or more above the floor, 20 cm or more below the ceiling and 50 cm or more from the walls",
  "box": ["w", "h", "w"],
  "rest": "ceiling",
  "over": 0.005,

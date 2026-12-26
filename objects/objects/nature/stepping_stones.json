@@ -3,7 +3,7 @@
  "name": {"pt": "Pedras de passagem", "en": "Stepping stones"},
  "group": "nature.ground",
  "place": "ground",
- "source": "Medidas usuais: placas de 35 a 60 cm, 4 a 8 cm de espessura, 60 a 65 cm de centro a centro (um passo), 1 a 3 cm acima do gramado",
+ "source": "Usual sizes: slabs of 35 to 60 cm, 4 to 8 cm thick, 60 to 65 cm from centre to centre (one step), 1 to 3 cm above the lawn",
  "box": ["w", "rise + 0.012", "d"],
  "below": 0.05,
  "over": 0.22,

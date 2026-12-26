@@ -3,7 +3,7 @@
  "name": {"pt": "Pista de boliche", "en": "Bowling lane"},
  "group": "interior.culture",
  "place": "floor",
- "source": "Medidas oficiais do boliche: pista de 1,05 m de largura, 18,29 m da linha de falta ao pino da frente, aproximação de 4,57 m, canaletas de 23,5 cm, pinos de 38,1 cm em triângulo a cada 30,48 cm, sete setas a cerca de 4,6 m, bola de 21,6 cm. Pistas curtas de lazer têm de 9 a 14 m no total",
+ "source": "Official bowling sizes: lane 1.05 m wide, 18.29 m from the foul line to the front pin, approach of 4.57 m, gutters of 23.5 cm, pins of 38.1 cm in a triangle every 30.48 cm, seven arrows at about 4.6 m, ball of 21.6 cm. Short leisure lanes are 9 to 14 m in total",
  "box": ["w", "h", "l"],
  "clear": {"front": 1.5},
  "over": 0.03,

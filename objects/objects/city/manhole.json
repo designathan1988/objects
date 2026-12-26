@@ -3,7 +3,7 @@
  "name": {"pt": "Tampa de bueiro", "en": "Manhole cover"},
  "group": "city.street",
  "place": "ground",
- "source": "ABNT NBR 10160 (tampões e grelhas de ferro fundido dúctil: classe B125 na calçada, D400 na rua, abertura de 60 cm para uma pessoa); Medidas de mercado: tampa de 60 cm com 4 cm de espessura, degraus a cada 30 cm",
+ "source": "ABNT NBR 10160 (covers and gratings of ductile cast iron: class B125 on the pavement, D400 on the road, opening of 60 cm for one person); Market sizes: cover of 60 cm, 4 cm thick, steps every 30 cm",
  "box": ["w + 0.36", 0.012, "w + 0.36"],
  "cut": {"w": "w + 0.32", "d": "w + 0.32"},
  "below": "deep + 0.06",

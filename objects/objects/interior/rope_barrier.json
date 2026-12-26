@@ -3,7 +3,7 @@
  "name": {"pt": "Cordão de isolamento", "en": "Rope barrier"},
  "group": "interior.culture",
  "place": "floor",
- "source": "Medidas de mercado: pedestal de 95 cm a 1,00 m com base de 32 cm, postes a cada 1,20 a 1,60 m, corda de veludo de 38 mm e 1,50 m com ganchos, fita retrátil de 5 cm por 2,00 m; corredor de fila de 80 cm a 1,00 m",
+ "source": "Market sizes: post of 95 cm to 1.00 m with a base of 32 cm, posts every 1.20 to 1.60 m, velvet rope of 38 mm and 1.50 m with hooks, retractable belt of 5 cm by 2.00 m; queue lane of 80 cm to 1.00 m",
  "box": ["w", "h", "d_"],
  "fixed": "z",
  "over": 0.02,

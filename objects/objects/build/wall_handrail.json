@@ -3,7 +3,7 @@
  "name": {"pt": "Corrimão de parede", "en": "Wall handrail"},
  "group": "build.guards",
  "place": "run",
- "source": "ABNT NBR 9050: corrimão de 3 a 4,5 cm de diâmetro, a 92 e 70 cm do piso, afastado 4 cm da parede, prolongado 30 cm e com ponta voltada para a parede",
+ "source": "ABNT NBR 9050: handrail of 3 to 4.5 cm in diameter, at 92 and 70 cm above the floor, 4 cm away from the wall, extended by 30 cm and with its end turned to the wall",
  "box": ["len", "h", "0.085"],
  "against": "wall",
  "over": 0.03,

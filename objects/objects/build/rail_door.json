@@ -3,7 +3,7 @@
  "name": {"pt": "Porta de correr aparente", "en": "Barn door"},
  "group": "build.doors",
  "place": "opening",
- "source": "Medidas de mercado: folha 10 cm mais larga que o vão, trilho com o dobro da folha, roldanas de 10 cm",
+ "source": "Market sizes: leaf 10 cm wider than the opening, track of twice the leaf, rollers of 10 cm",
  "box": ["2 * lw + 0.1", "h + 0.24", "wall + 0.28"],
  "cut": {"w": "w", "h": "h"},
  "clear": {"front": "w / 2", "back": "w / 2"},

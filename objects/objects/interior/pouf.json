@@ -3,7 +3,7 @@
  "name": {"pt": "Pufe", "en": "Pouf"},
  "group": "interior.living",
  "place": "floor",
- "source": "Medidas de mercado: 35 a 60 cm como assento e até 1,00 m como apoio, 40 a 45 cm de altura; baú com tampa estofada de 6 a 10 cm",
+ "source": "Market sizes: 35 to 60 cm as a seat and up to 1.00 m as a rest, 40 to 45 cm high; storage type with an upholstered lid of 6 to 10 cm",
  "box": ["w", "h", "form == 0 ? w : d"],
  "params": [
   {"id": "form", "name": {"pt": "Formato", "en": "Shape"}, "type": "choice", "default": "round", "options": [{"id": "round", "name": {"pt": "Redondo", "en": "Round"}}, {"id": "square", "name": {"pt": "Quadrado", "en": "Square"}}]},

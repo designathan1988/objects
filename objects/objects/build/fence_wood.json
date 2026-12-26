@@ -3,7 +3,7 @@
  "name": {"pt": "Cerca de madeira", "en": "Timber fence"},
  "group": "build.fences",
  "place": "run",
- "source": "Medidas de mercado: mourão de 9 a 15 cm a cada 1,80 a 2,50 m, tábua de 10 a 20 cm por 2 a 2,5 cm; cerca de sítio com 2 a 4 réguas e 1,10 a 1,40 m",
+ "source": "Market sizes: post of 9 to 15 cm every 1.80 to 2.50 m, board of 10 to 20 cm by 2 to 2.5 cm; farm fence with 2 to 4 rails and 1.10 to 1.40 m",
  "box": ["len", "h + 0.02", "post + 0.05"],
  "loose": true,
  "params": [

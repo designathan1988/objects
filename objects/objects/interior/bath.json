@@ -3,7 +3,7 @@
  "name": {"pt": "Banheira", "en": "Bathtub"},
  "group": "interior.bathroom",
  "place": "floor",
- "source": "Medidas de mercado: banheira de embutir de 1,40 a 1,90 m por 70 a 90 cm e 45 a 60 cm de altura, 40 cm de lâmina d'água, borda de 7 a 10 cm, jatos de hidromassagem a cada 35 cm",
+ "source": "Market sizes: built-in bath of 1.40 to 1.90 m by 70 to 90 cm and 45 to 60 cm high, 40 cm of water depth, rim of 7 to 10 cm, whirlpool jets every 35 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0, "right": 0.6},
  "against": "inside",

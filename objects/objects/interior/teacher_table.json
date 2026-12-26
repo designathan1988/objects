@@ -3,7 +3,7 @@
  "name": {"pt": "Mesa do professor", "en": "Teacher's desk"},
  "group": "interior.school",
  "place": "floor",
- "source": "Medidas de mercado: mesa de professor de 1,20 x 0,70 m a 72-76 cm do piso, painel frontal de 45 cm, gaveteiro de 42 cm com chave, tubo quadrado de 40 mm",
+ "source": "Market sizes: teacher's desk of 1.20 x 0.70 m at 72-76 cm above the floor, front panel of 45 cm, lockable drawer unit of 42 cm, square tube of 40 mm",
  "box": ["w", "h", "d"],
  "clear": {"back": 0.8},
  "over": "items ? 0.22 : 0.04",

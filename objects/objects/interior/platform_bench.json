@@ -3,7 +3,7 @@
  "name": {"pt": "Banco de plataforma", "en": "Platform bench"},
  "group": "interior.security_transit",
  "place": "floor",
- "source": "Medidas de mercado: longarina de 3 a 6 lugares com 55 a 62 cm por lugar, assento de chapa de aço perfurada a 43-45 cm, encosto até 85 cm, viga de 60 x 60 mm, pés de alumínio chumbados, braços a 65 cm do piso",
+ "source": "Market sizes: beam seating of 3 to 6 places with 55 to 62 cm per place, perforated steel sheet seat at 43-45 cm, backrest up to 85 cm, beam of 60 x 60 mm, anchored aluminium legs, arms 65 cm above the floor",
  "box": ["w", "0.85", "dd"],
  "clear": {"front": 0.6},
  "fixed": "y",

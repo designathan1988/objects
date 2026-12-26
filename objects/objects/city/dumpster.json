@@ -3,7 +3,7 @@
  "name": {"pt": "Caçamba", "en": "Skip"},
  "group": "city.waste",
  "place": "ground",
- "source": "Medidas de mercado: caçamba estacionária de 3 a 7 m3 com 2,60 x 1,60 x 1,10 m, chapa de 2,65 a 4,75 mm; caçamba rolo de 15 a 38 m3 com 6,00 x 2,40 x 1,30 a 2,60 m; faixas refletivas vermelhas e brancas",
+ "source": "Market sizes: stationary skip of 3 to 7 m3 of 2.60 x 1.60 x 1.10 m, plate of 2.65 to 4.75 mm; roll-on roll-off skip of 15 to 38 m3 of 6.00 x 2.40 x 1.30 to 2.60 m; red and white reflective bands",
  "box": ["w", "h", "d"],
  "clear": {"front": 1},
  "below": 0.01,

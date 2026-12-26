@@ -3,7 +3,7 @@
  "name": {"pt": "Cone", "en": "Traffic cone"},
  "group": "city.signals",
  "place": "ground",
- "source": "ABNT NBR 15071 (cones para sinalização viária); medidas de mercado: 50 ou 75 cm de altura, base quadrada de 30 a 40 cm, duas faixas brancas refletivas, um cone a cada 1 a 3 m",
+ "source": "ABNT NBR 15071 (cones for road signing); market sizes: 50 or 75 cm high, square base of 30 to 40 cm, two reflective white bands, a cone every 1 to 3 m",
  "box": ["max(l, base)", "h + (lamp ? 0.17 : 0)", "base"],
  "fixed": "z",
  "over": 0.02,

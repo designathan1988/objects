@@ -3,7 +3,7 @@
  "name": {"pt": "Parede de cobogó", "en": "Breeze-block wall"},
  "group": "build.walls",
  "place": "run",
- "source": "Medidas de mercado: cobogó de 20 x 20 a 40 x 40 cm por 6 a 10 cm, junta de 8 a 10 mm",
+ "source": "Market sizes: breeze block (cobogó) of 20 x 20 to 40 x 40 cm by 6 to 10 cm, joint of 8 to 10 mm",
  "box": ["len", "h", "t"],
  "params": [
   {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.4, "max": 4, "step": 0.001, "default": 2.5, "handle": {"axis": "y", "still": "floor"}},

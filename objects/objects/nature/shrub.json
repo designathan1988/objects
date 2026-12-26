@@ -3,7 +3,7 @@
  "name": {"pt": "Arbusto", "en": "Shrub"},
  "group": "nature.plants",
  "place": "ground",
- "source": "Medidas usuais: arbusto de jardim de 0,50 a 3,00 m de altura e largura parecida, folhas de 2 a 8 cm, ramos desde o chão",
+ "source": "Usual sizes: garden shrub 0.50 to 3.00 m high and about as wide, leaves of 2 to 8 cm, branches from the ground up",
  "box": ["w", "h", "d"],
  "over": "0.03 + 0.7 * big",
  "loose": true,

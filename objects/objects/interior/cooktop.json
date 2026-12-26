@@ -3,7 +3,7 @@
  "name": {"pt": "Cooktop", "en": "Cooktop"},
  "group": "interior.kitchen",
  "place": "floor",
- "source": "Medidas de mercado: 4 bocas com 56 a 60 cm por 50 cm, 5 bocas com 70 a 76 cm, 6 bocas com 86 a 90 cm; mesa de vidro de 8 mm; 6 a 7 cm com as trempes; sobre bancada a 90 cm",
+ "source": "Market sizes: 4 burners at 56 to 60 cm by 50 cm, 5 burners at 70 to 76 cm, 6 burners at 86 to 90 cm; glass top of 8 mm; 6 to 7 cm with the pan supports; on a counter at 90 cm",
  "box": ["w", "fire == 0 ? 0.07 : 0.03", "d"],
  "clear": {"front": 0.9},
  "mount": 0.9,

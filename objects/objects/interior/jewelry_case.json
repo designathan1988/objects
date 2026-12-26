@@ -3,7 +3,7 @@
  "name": {"pt": "Vitrine de joias", "en": "Jewellery case"},
  "group": "interior.shop",
  "place": "floor",
- "source": "Medidas de mercado: balcão de joias de 90 cm a 1,50 m por 45 a 60 cm e 95 cm a 1,05 m de altura, vitrine de vidro de 25 a 30 cm; torre de 1,60 a 2,00 m com prateleiras a cada 30 cm; luz de 3000 a 4000 K",
+ "source": "Market sizes: jewellery counter of 90 cm to 1.50 m by 45 to 60 cm and 95 cm to 1.05 m high, glass case of 25 to 30 cm; tower of 1.60 to 2.00 m with shelves every 30 cm; light of 3000 to 4000 K",
  "box": ["w", "hh", "d"],
  "clear": {"front": 0.8, "back": 0.7},
  "over": 0.03,

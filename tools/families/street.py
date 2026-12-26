@@ -2,8 +2,8 @@
 from facade import DIGIT, S, blunt, wide_of, word
 from parts import *
 
-M = "Medidas de mercado: "
-NBR = "ABNT NBR 9283 (mobiliário urbano); "
+M = "Market sizes: "
+NBR = "ABNT NBR 9283 (street furniture); "
 W = lambda d, lo, hi, pt="Largura", en="Width", **k: length("w", pt, en, d, lo, hi, "x", **k)
 D = lambda d, lo, hi, pt="Profundidade", en="Depth", **k: length("d", pt, en, d, lo, hi, "z", **k)
 H = lambda d, lo, hi, pt="Altura", en="Height", **k: length("h", pt, en, d, lo, hi, "y", **k)
@@ -87,7 +87,7 @@ rod = lambda path, r=0.015, levels=MID, bend=0.1, at=(fx, 0, 0), **k: tube(r, pa
 piece = dict(j="floor(i / rows)", x0="j == 0 ? -w / 2 : -run_ / 2 + run_ * j / nj", x1="j == nj - 1 ? w / 2 : -run_ / 2 + run_ * (j + 1) / nj")
 slat = lambda n, extra: dict(rows=n, **piece, u=f"(i % ({n}) + 0.5) / ({n})", **extra)
 
-bench = recipe("street_bench", "Street bench", NBR + "medidas de mercado: assento a 45 cm do piso com 45 cm de fundo, 60 cm por pessoa, encosto inclinado 12 graus até 87 cm, ripas de 6 a 9 cm por 3 cm, apoios a cada 1,50 m; NBR 9050: espaço livre ao lado para cadeira de rodas (80 x 120 cm)", ["w", "back ? h + 0.42 : h", "d"],
+bench = recipe("street_bench", "Street bench", NBR + "market sizes: seat 45 cm above the floor and 45 cm deep, 60 cm per person, back tilted 12 degrees up to 87 cm, slats of 6 to 9 cm by 3 cm, supports every 1.50 m; NBR 9050: clear space beside it for a wheelchair (80 x 120 cm)", ["w", "back ? h + 0.42 : h", "d"],
     [W(1.8, 0.7, 8, "Comprimento", "Length"), D(0.62, 0.42, 0.85), H(0.45, 0.4, 0.5, "Altura do assento", "Seat height"), length("board", "Largura da ripa", "Slat width", 0.065, 0.04, 0.16), choice("frame", "Apoio", "Support", "cast", ("cast", "Ferro fundido", "Cast iron"), ("steel", "Barra de aço dobrada", "Bent steel bar"), ("block", "Blocos de concreto", "Concrete blocks")),
      switch("back", "Encosto", "Back", True), choice("arms", "Braços", "Armrests", "all", ("none", "Sem", "None"), ("ends", "Nas pontas", "At the ends"), ("all", "Em todos os apoios", "On every support"), when="back"), WOOD("teak", "Ripas", "Slats"), METAL("iron_black", "Ferro", "Iron"), STONE("concrete_fair", "Blocos", "Blocks", "frame == 2")],
     [box("x1 - x0 - 0.004", 0.03, "sd / ns - 0.012", ["(x0 + x1) / 2", f"h - 0.03 - {dip('u')}", "zf - sd * u"], "wood", ALL, let=slat("ns", {}), count="ns * nj", turn=["-atan2(0.0565 * cos(180 * u), sd)", 0, 0], round=0.005, grain="x"),
@@ -115,7 +115,7 @@ low_ = lambda sx_, sz_: [f"{sx_} * (bw / 2 - 0.045)", 0, f"{sz_} * (d / 2 - 0.05
 high = lambda sx_, sz_: [f"{sx_} * (bw / 2 - 0.004)", "tb", f"{sz_} * (d / 2 - 0.004)"]
 drum_x = "-w / 2 + w / nb * ({} + 0.5)"
 shell = lambda r, t, a, b: [[f"{r} - {t}", a], [r, a], [r, b], [f"{r} - {t}", b], [f"{r} - {t}", a]]
-bin_ = recipe("street_bin", "Litter bin", NBR + "medidas de mercado: papeleira de 50 litros com 40 x 30 cm, cesto cilíndrico de 45 cm; NBR 9050: boca entre 40 cm e 1,20 m do piso", ["w", "h", "d"],
+bin_ = recipe("street_bin", "Litter bin", NBR + "market sizes: litter bin of 50 litres with 40 x 30 cm, cylindrical basket of 45 cm; NBR 9050: opening between 40 cm and 1.20 m above the floor", ["w", "h", "d"],
     [W(0.96, 0.4, 4), D(0.34, 0.3, 0.6), H(1.15, 0.85, 1.4), choice("kind", "Modelo", "Model", "post", ("post", "Basculante no poste", "Tilting, on a post"), ("drum", "Cilíndrica", "Drum"), ("slats", "Quadrada com ripas", "Square with slats")), switch("sign", "Letreiro", "Sign", True, "kind < 2"), PAINT("lacquer_sage", "Cor", "Colour", "kind < 2"), METAL("graphite", "Estrutura", "Frame"), WOOD("oak_natural", "Ripas", "Slats", "kind == 2")],
     [# hung bins: four sloping walls, a floor, a rim, and a hood with an open mouth; the whole bin tips forward
      on("kind == 0", [panel(low_("-1", 1), low_("1", 1), high("1", 1), high("-1", 1)), panel(low_("1", -1), low_("-1", -1), high("-1", -1), high("1", -1)), panel(low_("1", 1), low_("1", -1), high("1", -1), high("1", 1)), panel(low_("-1", -1), low_("-1", 1), high("-1", 1), high("-1", -1)), box("bw - 0.09", 0.008, "d - 0.1", [bx, "yb", 0], "body", ALL, let=HB, count=hung, moves="bin"),
@@ -161,7 +161,7 @@ def three_arrows(y, z, lean="0", **k):
     return prism(0.0015, ARROW, ["-w / 2 + u * (floor(i / 3) + 0.5)", y, z], "signal_white", MID, count="nb * 3", let=dict(tl=lean), turn=["tl * cos(120 * i)", "-tl * sin(120 * i)", "120 * i"], **k)
 
 
-recycling = recipe("recycling_bins", "Recycling bins", "Resolução CONAMA 275/2001: azul papel, vermelho plástico, verde vidro, amarelo metal, marrom orgânico, cinza geral; " + M + "cesto de 50 a 80 litros com 40 a 50 cm de largura; NBR 9050: boca entre 40 cm e 1,20 m do piso", ["w", "h", "d"],
+recycling = recipe("recycling_bins", "Recycling bins", "CONAMA Resolution 275/2001: blue paper, red plastic, green glass, yellow metal, brown organic, grey general; " + M + "basket of 50 to 80 litres 40 to 50 cm wide; NBR 9050: opening between 40 cm and 1.20 m above the floor", ["w", "h", "d"],
     [W(2.0, 0.9, 3.4), D(0.46, 0.38, 0.65), H(1.4, 1.2, 1.8), choice("kind", "Modelo", "Model", "rack", ("rack", "Cestos com tampa na estrutura", "Lidded bins on a frame"), ("cabinet", "Armário com portas", "Cabinet with doors")), METAL("graphite", "Estrutura", "Frame")],
     [# the frame: posts at the back, their feet, the rails that carry the bins
      on("kind == 0", [box(0.05, "h", 0.05, [post_x.format("i"), 0, "-d / 2 + 0.03"], "metal", ALL, count="np + 1", round=0.003, grain="y"), box(0.07, 0.012, "d - 0.02", [post_x.format("i"), 0, 0], "metal", MID, count="np + 1", round=0.002), cyl(0.008, 0.01, [post_x.format("floor(i / 2)"), 0.0115, f"{sx} * (d / 2 - 0.05) + 0.03"], "galvanised", NEAR, count="(np + 1) * 2", hide="bottom"),
@@ -188,7 +188,7 @@ recycling = recipe("recycling_bins", "Recycling bins", "Resolução CONAMA 275/2
 unit = "-w / 2 + u * ({} + 0.5)"
 ux = unit.format("i")
 ARCH = lambda t, y0: [[f"-u / 2 + 0.01 + {t}", y0, 0.012], [f"u / 2 - 0.01 - {t}", y0, 0.012], [f"u / 2 - 0.01 - {t}", f"h - {t}", f"u * 0.42 - {t}"], [f"-u / 2 + 0.01 + {t}", f"h - {t}", f"u * 0.42 - {t}"]]
-post = recipe("postbox", "Letter box", M + "coluna de 40 a 50 cm de diâmetro e 1,30 a 1,50 m de altura, fenda de 25 x 3 cm; NBR 9050: fenda entre 80 cm e 1,20 m do piso", ["w", "h", "kind == 0 ? u : d"],
+post = recipe("postbox", "Letter box", M + "column 40 to 50 cm in diameter and 1.30 to 1.50 m high, slot of 25 x 3 cm; NBR 9050: slot between 80 cm and 1.20 m above the floor", ["w", "h", "kind == 0 ? u : d"],
     [W(0.46, 0.38, 1.5), D(0.4, 0.3, 0.6, when="kind == 1"), H(1.35, 1.2, 1.6), choice("kind", "Modelo", "Model", "pillar", ("pillar", "Coluna redonda", "Round pillar"), ("box", "Caixa com pé", "Box on a post")), switch("word", "Letreiro", "Lettering", True), PAINT("safety_yellow", "Corpo", "Body"), PAINT("lacquer_blue", "Base e letras", "Base and letters", id="trim"), METAL("steel_brushed", "Fenda e fechadura", "Slot and lock")],
     [on("kind == 0", [lathe([[0, 0], ["r + 0.012", 0], ["r + 0.012", 0.09, 0.006], ["r", 0.115, 0.01], ["r", 0.13], [0, 0.13]], [ux, 0, 0], "trim", ALL, count="nu"), lathe([["r - 0.012", 0.13], ["r - 0.006", 0.13], ["r - 0.006", "yd"], ["r - 0.012", "yd"], ["r - 0.012", 0.13]], [ux, 0, 0], "body", ALL, count="nu", sweep=280, turn=[0, -50, 0]), lathe([["r - 0.003", 0.133], ["r + 0.002", 0.133], ["r + 0.002", "yd - 0.003"], ["r - 0.003", "yd - 0.003"], ["r - 0.003", 0.133]], [ux, 0, 0], "body", ALL, count="nu", sweep=84, turn=[0, 228, 0], moves="door"),
       lathe([[0, "yd"], ["r - 0.006", "yd"], ["r - 0.006", "h - 0.17"], ["r + 0.012", "h - 0.16", 0.008], ["r + 0.012", "h - 0.13", 0.008], *[[f"(r - 0.004) * {math.cos(math.radians(a)):.4f}", f"h - 0.12 + 0.12 * {math.sin(math.radians(a)):.4f}"] for a in range(0, 90, 15)], [0, "h"]], [ux, 0, 0], "body", ALL, count="nu"), tube(0.006, round_ring("r - 0.004", "y", 24), [ux, "yd - 0.0005", 0], "trim", MID, count="nu", bend=0)]),
@@ -212,7 +212,7 @@ EGG = [(0.402, 0), (0.428, 0.07), (0.444, 0.16), (0.446, 0.26), (0.43, 0.36), (0
 hood_line = [[f"{a} * q", f"{b} * q"] for a, b in EGG] + [[f"max(0, {a} * q - 0.014)", f"{b} * q - {0.014 if b > 0.5 else 0.0:.3f}"] for a, b in EGG[::-1]] + [["0.402 * q", 0]]
 hx = "-w / 2 + pitch * (i + 0.5)"
 kx = hx.replace("(i ", "(k ")
-phone = recipe("phone", "Telephone hood", NBR + "NBR 9050: comandos entre 80 cm e 1,20 m do piso; " + M + "cúpula de fibra de vidro de 90 cm de diâmetro com o topo a 2,10 m, poste de 76 mm", ["w", "h", "0.92 * q"],
+phone = recipe("phone", "Telephone hood", NBR + "NBR 9050: controls between 80 cm and 1.20 m above the floor; " + M + "fibreglass dome 90 cm in diameter with the top at 2.10 m, post of 76 mm", ["w", "h", "0.92 * q"],
     [W(0.9, 0.75, 4.2), H(2.1, 1.75, 2.3), choice("stand", "Poste", "Post", "one", ("one", "Um para cada cúpula", "One for each hood"), ("shared", "Um para cada duas", "One for every two"), when="w >= 1.5 && round(w) % 2 == 0"), switch("tray", "Prateleira", "Shelf", True), PAINT("plastic_orange", "Cúpula", "Hood"), METAL("lacquer_blue", "Poste", "Post"), PAINT("graphite", "Aparelho", "Telephone", id="set")],
     [# the hood: an egg cut across, its mouth looking down and forward; a lip runs round the cut
      lathe(hood_line, [hx, "yc", "zc"], "body", ALL, count="nh", turn=[-50, 0, 0]), tube(0.011, [[f"0.395 * q * {a:.4f}", f"0.395 * q * {b:.4f} * cos(40)", f"0.395 * q * {b:.4f} * sin(40)"] for a, b in (lambda c: c + c[:1])(cuts(28))], [hx, "yc", "zc"], "body", MID, count="nh"),
@@ -232,7 +232,7 @@ phone = recipe("phone", "Telephone hood", NBR + "NBR 9050: comandos entre 80 cm 
 # ------------------------------------------------------------------ hydrant
 barrel = lambda points, at, m, lv=ALL, **k: lathe([[0, points[0][1]], *points, [0, points[-1][1]]], at, m, lv, **k)
 BONNET = [(0.104, 0.146), (0.1, 0.168), (0.09, 0.19), (0.075, 0.209), (0.056, 0.223)]  # the outline of the bonnet; its ribs follow it
-hydrant = recipe("hydrant", "Fire hydrant", "ABNT NBR 5667 (hidrantes urbanos de coluna, ferro fundido dúctil): corpo de 100 mm, duas bocas de 60 mm e uma de 100 mm; " + M + "75 cm a 1,00 m acima do piso, sem obstáculo a menos de 50 cm", ["pad ? w + 0.44 : w", "h", "pad ? w + 0.44 : d"],
+hydrant = recipe("hydrant", "Fire hydrant", "ABNT NBR 5667 (pillar street hydrants, ductile cast iron): body of 100 mm, two outlets of 60 mm and one of 100 mm; " + M + "75 cm to 1.00 m above the floor, with no obstacle within 50 cm", ["pad ? w + 0.44 : w", "h", "pad ? w + 0.44 : d"],
     [length("w", "Largura entre as bocas", "Width across the outlets", 0.42, 0.34, 0.6, "x", at=["w / 2", "yn", 0]), D(0.36, 0.3, 0.5, "Avanço da boca da frente", "Reach of the front outlet", when="!pad && front"), H(0.8, 0.62, 1.2), switch("front", "Boca grande na frente", "Large front outlet", True), switch("chains", "Correntes nas tampas", "Chains on the caps", True), switch("pad", "Base de concreto pintada", "Painted concrete pad", True), PAINT("safety_red", "Corpo", "Body"), PAINT("safety_yellow", "Tampas", "Caps", id="caps"), STONE("concrete_fair", "Base", "Pad", "pad")],
     [box("w + 0.44", 0.05, "w + 0.44", [0, 0, 0], "stone", ALL, when="pad", round=0.012), box("i < 2 ? w + 0.32 : 0.05", 0.0012, "i < 2 ? 0.05 : w + 0.22", [f"i < 2 ? 0 : {sx} * (w + 0.27) / 2", 0.0502, f"i < 2 ? {sx} * (w + 0.27) / 2 : 0"], "road_paint", MID, count="pad ? 4 : 0", hide="bottom left right front back"),
      barrel([[0.135, "yf"], [0.135, "yf + 0.028", 0.006], [0.098, "yf + 0.034", 0.01], [0.086, "yf + 0.075"], [0.084, "yn - 0.12"], [0.098, "yn - 0.1", 0.012], [0.1, "yn + 0.085", 0.01], [0.128, "yn + 0.094", 0.004], [0.128, "yn + 0.12", 0.004]], [0, 0, "zb_"], "body", grain="y"),
@@ -250,7 +250,7 @@ hydrant = recipe("hydrant", "Fire hydrant", "ABNT NBR 5667 (hidrantes urbanos de
 # ------------------------------------------------------------------ kerb inlet
 mx = "-w / 2 + m_ * (i + 0.5)"
 grate = lambda k: dict(k=k, xl="-w / 2 + (k == 0 ? 0.09 : m_ * k + 0.08)", xr="k == nm - 1 ? w / 2 - 0.09 : -w / 2 + m_ * (k + 1) - 0.08", gx="(xl + xr) / 2", gl="xr - xl - 0.004")
-drain = recipe("storm_drain", "Kerb inlet", "ABNT NBR 10160 (tampões e grelhas de ferro fundido dúctil, classe C250 na sarjeta); NBR 9050: vãos da grelha de até 15 mm na rota do pedestre; " + M + "guia de 15 cm, abertura de 80 cm por 10 cm, caixa de 60 cm a 1,20 m de fundo", ["w", "h", "d"],
+drain = recipe("storm_drain", "Kerb inlet", "ABNT NBR 10160 (covers and gratings of ductile cast iron, class C250 in the gutter); NBR 9050: gaps of the grating of up to 15 mm on the pedestrian route; " + M + "kerb of 15 cm, opening of 80 cm by 10 cm, chamber 60 cm to 1.20 m deep", ["w", "h", "d"],
     [W(1.2, 0.8, 5, "Comprimento", "Length"), D(1.15, 0.95, 1.6), H(0.15, 0.12, 0.25, "Altura da guia", "Kerb height"), length("deep", "Fundo da caixa", "Depth of the pit", 0.8, 0.4, 1.5, step=0.05), choice("kind", "Entrada da água", "Inlet", "both", ("both", "Guia e grelha", "Kerb and grate"), ("kerb", "Só pela guia", "Kerb only"), ("grate", "Só pela grelha", "Grate only")), STONE("concrete_fair", "Concreto", "Concrete"), METAL("iron_black", "Grelha", "Grate", "kind != 1")],
     [# gutter: a slab with a hole for each grate
      box("w", 0.105, "i == 0 ? 0.08 : 0.05", [0, -0.1, "i == 0 ? d / 2 - 0.04 : zk + 0.025"], "stone", ALL, count="kind == 1 ? 0 : 2", joined=True, round=0.004), box("i == 0 || i == nm ? 0.09 : 0.16", 0.105, "gd - 0.13", ["-w / 2 + (i == 0 ? 0.045 : i == nm ? w - 0.045 : m_ * i)", -0.1, "zk + 0.05 + (gd - 0.13) / 2"], "stone", ALL, count="kind == 1 ? 0 : nm + 1", joined=True), box("w", 0.105, "gd", [0, -0.1, "zk + gd / 2"], "stone", ALL, when="kind == 1", joined=True, round=0.004),
@@ -269,7 +269,7 @@ drain = recipe("storm_drain", "Kerb inlet", "ABNT NBR 10160 (tampões e grelhas 
 # ------------------------------------------------------------------ manhole
 circle = lambda r, n=32: [[f"({r}) * {a:.4f}", f"({r}) * {b:.4f}"] for a, b in cuts(n)]
 SERVICE = [("none", None), ("water", "WATER"), ("sewer", "SEWER"), ("storm", "STORM"), ("power", "POWER")]
-manhole = recipe("manhole", "Manhole cover", "ABNT NBR 10160 (tampões e grelhas de ferro fundido dúctil: classe B125 na calçada, D400 na rua, abertura de 60 cm para uma pessoa); " + M + "tampa de 60 cm com 4 cm de espessura, degraus a cada 30 cm", ["w + 0.36", 0.012, "w + 0.36"],
+manhole = recipe("manhole", "Manhole cover", "ABNT NBR 10160 (covers and gratings of ductile cast iron: class B125 on the pavement, D400 on the road, opening of 60 cm for one person); " + M + "cover of 60 cm, 4 cm thick, steps every 30 cm", ["w + 0.36", 0.012, "w + 0.36"],
     [length("w", "Diâmetro da tampa", "Lid diameter", 0.6, 0.4, 0.9, "r", at=["w / 2", 0.012, 0]), choice("pattern", "Desenho", "Pattern", "squares", ("squares", "Quadrados", "Squares"), ("rings", "Anéis e raios", "Rings and rays"), ("diamonds", "Losangos", "Diamonds")), choice("text", "Palavra", "Word", "sewer", *[(a, b.capitalize() if b else "Sem", b.capitalize() if b else "None") for a, b in SERVICE]), switch("collar", "Colarinho de concreto", "Concrete collar", True), length("deep", "Fundo do poço", "Depth of the shaft", 1.2, 0.5, 2.4, step=0.05), METAL("iron_black", "Tampa e aro", "Lid and frame"), STONE("concrete_fair", "Colarinho", "Collar", "collar")],
     # what fills the square cut in the ground: a concrete collar, or asphalt laid up to the iron
     [*[upright([[f"{x} * (w / 2 + 0.18)", f"{y} * (w / 2 + 0.18)", 0.02] for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))], 0.126, [0, -0.12, 0], m, ALL, when=on_, holes=[circle("w / 2 + 0.056")], round=0.003) for m, on_ in (("stone", "collar"), ("asphalt", "!collar"))],
@@ -288,7 +288,7 @@ manhole = recipe("manhole", "Manhole cover", "ABNT NBR 10160 (tampões e grelhas
 half = "(i % 2 == 0 ? -1 : 1)"
 half_bar = dict(row="floor(i / 2)", zr_="-id / 2 + id * (row + 0.5) / nb", from_="abs(zr_) < hole ? sqrt(max(0, hole * hole - zr_ * zr_)) : 0.004", long="iw / 2 - from_")
 low_bed = dict(gx_="b % nx", gz_="floor(b / nx)", px="-iw / 2 + iw * (gx_ + 0.5) / nx", pz="-id / 2 + id * (gz_ + 0.5) / nz", bw="iw / nx", bd="id / nz")
-tree_pit = recipe("tree_pit", "Tree pit", "NBR 9050: vãos da grelha de até 15 mm, faixa livre de 1,20 m ao lado; " + M + "canteiro de 1,20 x 1,20 m ou mais, abertura de 35 a 60 cm para o tronco, borda de até 15 cm", ["w", "hb", "d"],
+tree_pit = recipe("tree_pit", "Tree pit", "NBR 9050: gaps of the grating of up to 15 mm, clear strip of 1.20 m beside it; " + M + "planting bed of 1.20 x 1.20 m or more, opening of 35 to 60 cm for the trunk, edge of up to 15 cm", ["w", "hb", "d"],
     [W(1.3, 0.7, 3.6), D(1.3, 0.7, 3.6, "Comprimento", "Length"), choice("kind", "Cobertura", "Cover", "grate", ("grate", "Grelha de ferro", "Iron grate"), ("plants", "Forração e flores", "Ground cover and flowers"), ("mulch", "Casca de árvore", "Bark chips")), H(0.14, 0.05, 0.45, "Altura da borda", "Edging height", when="kind > 0"), length("trunk", "Vão do tronco", "Opening for the trunk", 0.45, 0.25, 1, step=0.05, when="kind < 2"), ratio("bloom", "Flores", "Flowers", 0.6, when="kind == 1"), METAL("iron_black", "Grelha", "Grate", "kind == 0"), STONE("granite_grey", "Borda", "Edging"), LEAF("leaf_deep", "kind == 1"), FLOWER("flower_yellow", "kind == 1")],
     [box("i < 2 * js ? w / js - 0.003 : bt", "hb + 0.12", "i < 2 * js ? bt : (d - 2 * bt) / js - 0.003", ["i < 2 * js ? -w / 2 + w / js * (i % js + 0.5) : (i < 3 * js ? -1 : 1) * (w - bt) / 2", -0.12, "i < 2 * js ? (i < js ? -1 : 1) * (d - bt) / 2 : -d / 2 + bt + (d - 2 * bt) / js * (i % js + 0.5)"], "stone", ALL, count="4 * js", round=0.008),
      box("iw + 0.02", 0.03, "id + 0.02", [0, "ys - 0.03", 0], "soil", ALL, hide="bottom left right front back"),

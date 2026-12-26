@@ -3,7 +3,7 @@
  "name": {"pt": "Janela de abrir", "en": "Casement window"},
  "group": "build.windows",
  "place": "opening",
- "source": "Medidas de mercado: folha de 40 a 80 cm, perfil de alumínio de 35 a 80 mm, vidro de 6 mm, peitoril de 90 a 110 cm (NBR 14718 pede proteção abaixo de 1,10 m em andar alto), pingadeira 3 cm além da parede",
+ "source": "Market sizes: leaf of 40 to 80 cm, aluminium profile of 35 to 80 mm, glass of 6 mm, sill of 90 to 110 cm (NBR 14718 asks for protection below 1.10 m on upper floors), drip sill 3 cm beyond the wall",
  "box": ["w * (shutter ? 2 : 1) + 0.1", "h + 0.05", "wall + 0.1 + (shutter ? 0.07 : 0)"],
  "cut": {"w": "w", "h": "h", "rise": "rise"},
  "clear": {"back": "lw"},

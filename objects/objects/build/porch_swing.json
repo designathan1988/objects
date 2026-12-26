@@ -3,7 +3,7 @@
  "name": {"pt": "Balanço de varanda", "en": "Porch swing"},
  "group": "build.lot_leisure",
  "place": "ground",
- "source": "Medidas de mercado: assento de 1,20 a 1,80 m a 43-46 cm do piso, 50 cm de fundo, encosto de 50 cm inclinado 12 graus, 8 cm livres até o cavalete",
+ "source": "Market sizes: seat of 1.20 to 1.80 m at 43-46 cm above the floor, 50 cm deep, backrest of 50 cm tilted 12 degrees, 8 cm clear to the frame",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.7, "back": 0.3},
  "over": 0.03,

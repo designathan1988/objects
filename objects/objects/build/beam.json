@@ -3,7 +3,7 @@
  "name": {"pt": "Viga de concreto", "en": "Concrete beam"},
  "group": "build.structure",
  "place": "structure",
- "source": "ABNT NBR 6118: largura de 12 cm ou mais, altura de 1/10 a 1/12 do vão, mísula de até 1/10 do vão",
+ "source": "ABNT NBR 6118: width of 12 cm or more, height of 1/10 to 1/12 of the span, haunch of up to 1/10 of the span",
  "box": ["w", "h", "bw"],
  "below": "hh",
  "loose": true,

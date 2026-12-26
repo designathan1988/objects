@@ -3,7 +3,7 @@
  "name": {"pt": "Lavatório de salão", "en": "Hair wash unit"},
  "group": "interior.beauty_pets",
  "place": "floor",
- "source": "Medidas de mercado: lavatório de 60 a 75 cm por lugar e 1,15 a 1,35 m de fundo, cuba de louça de 52 x 46 cm com apoio para o pescoço a 85 a 95 cm, assento a 42 a 46 cm, encosto inclinado, misturador com ducha; cuba que bascula",
+ "source": "Market sizes: wash unit of 60 to 75 cm per place and 1.15 to 1.35 m deep, ceramic bowl of 52 x 46 cm with a neck rest at 85 to 95 cm, seat at 42 to 46 cm, reclined back, mixer with hand spray; bowl that tilts",
  "box": ["w", "0.92 + 0.14", "d"],
  "clear": {"front": 0.6},
  "fixed": "y",

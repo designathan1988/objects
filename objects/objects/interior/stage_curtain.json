@@ -3,7 +3,7 @@
  "name": {"pt": "Cortina de palco", "en": "Stage curtain"},
  "group": "interior.culture",
  "place": "floor",
- "source": "Medidas de mercado: cortina de veludo com franzido de 2 vezes, gomos de 15 a 20 cm, 2,50 a 6,00 m de altura, bambolina de 15 a 20% da altura, barra 3 cm acima do piso, recolhida ocupa 25% do vão",
+ "source": "Market sizes: velvet curtain with 2 times fullness, folds of 15 to 20 cm, 2.50 to 6.00 m high, valance of 15 to 20% of the height, hem 3 cm above the floor, drawn back it takes up 25% of the opening",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.5, "back": 0.5},
  "over": 0.05,

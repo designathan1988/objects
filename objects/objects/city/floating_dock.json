@@ -3,7 +3,7 @@
  "name": {"pt": "Flutuante", "en": "Floating dock"},
  "group": "city.waterfront",
  "place": "ground",
- "source": "Medidas de mercado: passarela flutuante de 2,00 a 3,00 m e braços de 80 cm a 1,20 m por 5 a 12 m, piso a 50 cm da água, vagas de 3,50 a 5,00 m entre braços, guias em estacas de aço de 30 cm, pedestal de água e energia por vaga; rampa de acesso de alumínio de 1,20 m",
+ "source": "Market sizes: floating walkway of 2.00 to 3.00 m and fingers of 80 cm to 1.20 m by 5 to 12 m, deck 50 cm above the water, berths of 3.50 to 5.00 m between fingers, guides on steel piles of 30 cm, water and power pedestal per berth; aluminium access ramp of 1.20 m",
  "box": ["w", "max(3, h + 1.04)", "2 + sides_ * fl"],
  "below": 0.62,
  "over": 0.12,

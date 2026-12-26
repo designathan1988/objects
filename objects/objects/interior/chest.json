@@ -3,7 +3,7 @@
  "name": {"pt": "Baú", "en": "Chest"},
  "group": "interior.bedroom",
  "place": "floor",
- "source": "Medidas de mercado: baú de 80 cm a 1,20 m por 40 a 50 cm e 45 a 55 cm de altura, tábua de 18 mm, tampa que abre 80 graus com dobradiça atrás",
+ "source": "Market sizes: chest of 80 cm to 1.20 m by 40 to 50 cm and 45 to 55 cm high, boards of 18 mm, lid that opens 80 degrees with a hinge at the back",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.6},
  "over": 0.035,

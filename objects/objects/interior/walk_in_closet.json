@@ -3,7 +3,7 @@
  "name": {"pt": "Closet", "en": "Walk-in closet"},
  "group": "interior.bedroom",
  "place": "floor",
- "source": "Medidas de mercado: módulos de 60 cm a 1,00 m por 45 a 60 cm de fundo, cabideiro longo a 1,75 m ou mais, dois curtos com 1,00 m cada, prateleira a cada 30 a 40 cm, sapateira a cada 18 a 25 cm",
+ "source": "Market sizes: modules of 60 cm to 1.00 m by 45 to 60 cm deep, long hanging rail at 1.75 m or more, two short ones with 1.00 m each, a shelf every 30 to 40 cm, a shoe shelf every 18 to 25 cm",
  "box": ["w", "h", "leg == 0 ? d : side"],
  "clear": {"front": 0.8},
  "over": 0.03,

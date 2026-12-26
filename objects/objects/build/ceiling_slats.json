@@ -3,7 +3,7 @@
  "name": {"pt": "Forro ripado", "en": "Slatted ceiling"},
  "group": "build.finishes",
  "place": "area",
- "source": "Medidas de mercado: ripa de 2 a 5 cm por 4 a 10 cm com vão de 3 a 10 cm, fundo preto, perfil de fixação a cada 60 a 90 cm",
+ "source": "Market sizes: slat of 2 to 5 cm by 4 to 10 cm with gaps of 3 to 10 cm, black background, fixing profile every 60 to 90 cm",
  "box": ["w", "h", "d"],
  "mount": 2.5,
  "rest": "ceiling",

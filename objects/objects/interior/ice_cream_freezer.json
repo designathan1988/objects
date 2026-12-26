@@ -3,7 +3,7 @@
  "name": {"pt": "Freezer de sorvete", "en": "Ice cream display"},
  "group": "interior.restaurant",
  "place": "floor",
- "source": "Medidas de mercado: vitrine de sorvete de 1,00 a 2,00 m por 70 a 90 cm e 1,20 a 1,35 m de altura, cuba de 36 x 16,5 cm em 2 fileiras, 10 a 24 sabores a -14 graus",
+ "source": "Market sizes: ice cream display of 1.00 to 2.00 m by 70 to 90 cm and 1.20 to 1.35 m high, tub of 36 x 16.5 cm in 2 rows, 10 to 24 flavours at -14 degrees",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.9, "back": 0.9},
  "over": "cones ? 0.26 : 0.02",

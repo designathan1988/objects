@@ -3,7 +3,7 @@
  "name": {"pt": "Catraca", "en": "Turnstile"},
  "group": "build.lot_access",
  "place": "ground",
- "source": "Medidas de mercado: catraca de três braços com 1,00 m de altura, braços de 45 a 50 cm a 85 cm do piso, passagem de 50 a 60 cm, giro de 120 graus; torniquete de corpo inteiro de 2,30 m por 1,35 a 1,60 m; a NBR 9050 pede uma passagem acessível de 80 cm ao lado",
+ "source": "Market sizes: three-arm turnstile 1.00 m high, arms of 45 to 50 cm at 85 cm above the floor, passage of 50 to 60 cm, turn of 120 degrees; full-height turnstile of 2.30 m by 1.35 to 1.60 m; NBR 9050 asks for an accessible passage of 80 cm beside it",
  "box": ["kind == 0 ? w : wf", "kind == 0 ? h : tall", "kind == 0 ? max(d, 2 * (al * 0.6124 + 0.02)) : 2 * rr + 0.12"],
  "clear": {"front": 0.8, "back": 0.8},
  "over": "kind == 0 ? 0.06 : 0.02",

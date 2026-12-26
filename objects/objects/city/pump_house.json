@@ -3,7 +3,7 @@
  "name": {"pt": "Casa de bombas", "en": "Pump house"},
  "group": "city.water",
  "place": "ground",
- "source": "Medidas usuais: casa de bombas de 5 a 12 m por 4 a 7 m, pé-direito de 3 a 4 m, um grupo a cada 1,80 m com 80 cm livres em volta, barrilete de recalque na parede do fundo, porta dupla de 2 m, janelas altas com veneziana para ventilar",
+ "source": "Usual sizes: pump house of 5 to 12 m by 4 to 7 m, floor-to-ceiling height of 3 to 4 m, a set every 1.80 m with 80 cm clear around, discharge manifold on the back wall, double door of 2 m, high windows with louvres for ventilation",
  "box": ["w", "h", "d"],
  "over": 1.15,
  "loose": true,

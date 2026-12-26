@@ -3,7 +3,7 @@
  "name": {"pt": "Lavatório", "en": "Washbasin"},
  "group": "interior.bathroom",
  "place": "floor",
- "source": "Medidas de mercado: lavatório de 40 a 60 cm por 32 a 50 cm, borda a 80-85 cm do piso, coluna de 17 a 20 cm; NBR 9050: lavatório acessível suspenso, borda a 78-80 cm, vão livre de 73 cm embaixo e barras dos dois lados",
+ "source": "Market sizes: washbasin of 40 to 60 cm by 32 to 50 cm, rim at 80-85 cm above the floor, pedestal of 17 to 20 cm; NBR 9050: accessible washbasin wall-hung, rim at 78-80 cm, clearance of 73 cm underneath and bars on both sides",
  "box": ["w + (bars ? 0.17 : 0)", "h + top_", "d"],
  "clear": {"front": 0.6},
  "against": "inside",

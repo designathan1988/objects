@@ -3,7 +3,7 @@
  "name": {"pt": "Relógio de fachada", "en": "Facade clock"},
  "group": "build.facade",
  "place": "facade",
- "source": "Medidas de mercado: relógio de fachada de 60 cm a 3,00 m de diâmetro e 12 a 25 cm de fundo, mostrador leitoso com luz por dentro",
+ "source": "Market sizes: facade clock 60 cm to 3.00 m in diameter and 12 to 25 cm deep, milky dial with light inside",
  "box": ["w", "w", "dd"],
  "mount": 4.5,
  "fixed": "y",

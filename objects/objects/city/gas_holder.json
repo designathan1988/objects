@@ -3,7 +3,7 @@
  "name": {"pt": "Gasômetro", "en": "Gas holder"},
  "group": "city.power",
  "place": "ground",
- "source": "Medidas usuais: gasômetro telescópico de coluna de 15 a 60 m de diâmetro e 15 a 45 m de altura: tanque de água no pé, um a três anéis que sobem uns dentro dos outros, 8 a 24 colunas guia com vigas e tirantes, roletes no alto de cada anel",
+ "source": "Usual sizes: telescopic column-guided gas holder 15 to 60 m in diameter and 15 to 45 m high: water tank at the foot, one to three rings that rise inside one another, 8 to 24 guide columns with beams and tie rods, rollers at the top of each ring",
  "box": ["w", "h", "w"],
  "over": 0.85,
  "loose": true,

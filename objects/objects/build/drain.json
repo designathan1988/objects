@@ -3,7 +3,7 @@
  "name": {"pt": "Grelha de drenagem", "en": "Drain grate"},
  "group": "build.lot_access",
  "place": "ground",
- "source": "Medidas de mercado: ralo de 15 x 15 a 40 x 40 cm e canaleta de 13 a 30 cm de largura em módulos de 50 cm, vão de até 1,5 cm entre barras (NBR 9050), grelha de 1 a 2 cm de ferro ou inox; a caixa fica abaixo do piso",
+ "source": "Market sizes: drain of 15 x 15 to 40 x 40 cm and channel 13 to 30 cm wide in modules of 50 cm, gap of up to 1.5 cm between bars (NBR 9050), grate of 1 to 2 cm in iron or stainless steel; the box sits below the floor",
  "box": ["w", "h", "d"],
  "below": "h",
  "loose": true,

@@ -3,7 +3,7 @@
  "name": {"pt": "Aspirador", "en": "Vacuum cleaner"},
  "group": "interior.electronics",
  "place": "floor",
- "source": "Medidas de mercado: de arrastar: corpo de 26 a 32 cm por 40 a 48 cm e 23 a 28 cm de altura, tubo de 32 a 35 mm e 1 m, mangueira de 1,5 m, bocal de 26 a 30 cm, 1.200 a 1.600 W; vertical sem fio: 1,10 a 1,25 m e 2,5 kg; robô de 33 a 35 cm por 9,5 cm na base que o esvazia",
+ "source": "Market sizes: canister: body of 26 to 32 cm by 40 to 48 cm and 23 to 28 cm high, tube of 32 to 35 mm and 1 m, hose of 1.5 m, nozzle of 26 to 30 cm, 1,200 to 1,600 W; cordless upright: 1.10 to 1.25 m and 2.5 kg; robot of 33 to 35 cm by 9.5 cm on the base that empties it",
  "box": ["w", "form == 2 ? 0.36 : h", "d"],
  "clear": {"front": 0.5},
  "over": 0.03,

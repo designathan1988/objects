@@ -3,7 +3,7 @@
  "name": {"pt": "Cadeira de rodas", "en": "Wheelchair"},
  "group": "interior.health",
  "place": "floor",
- "source": "Medidas de mercado: assento de 38 a 50 cm de largura a 48-51 cm do piso, 60 a 70 cm de largura total, 1,00 a 1,10 m de comprimento e 90 a 95 cm de altura, roda traseira de 24 polegadas (61 cm) com aro de propulsão, rodízio dianteiro de 15 a 20 cm; ABNT NBR 9050: módulo de 80 cm por 1,20 m",
+ "source": "Market sizes: seat 38 to 50 cm wide at 48-51 cm above the floor, 60 to 70 cm of total width, 1.00 to 1.10 m long and 90 to 95 cm high, rear wheel of 24 inches (61 cm) with a push rim, front castor of 15 to 20 cm; ABNT NBR 9050: module of 80 cm by 1.20 m",
  "box": ["sw + 0.19", "h", "d"],
  "clear": {"front": 0.4},
  "over": 0.03,

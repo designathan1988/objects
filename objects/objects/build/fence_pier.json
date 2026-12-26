@@ -3,7 +3,7 @@
  "name": {"pt": "Gradil sobre mureta", "en": "Railing on a low wall"},
  "group": "build.fences",
  "place": "run",
- "source": "Medidas de mercado: mureta de 40 a 80 cm, pilar de 30 a 45 cm a cada 2,50 a 3,50 m, gradil até 2,20 m",
+ "source": "Market sizes: low wall of 40 to 80 cm, pillar of 30 to 45 cm every 2.50 to 3.50 m, railing up to 2.20 m",
  "box": ["len", "h + 0.05", "pier + 0.07"],
  "over": 0.06,
  "loose": true,

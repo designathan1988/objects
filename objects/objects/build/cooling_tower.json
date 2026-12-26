@@ -3,7 +3,7 @@
  "name": {"pt": "Torre de resfriamento", "en": "Cooling tower"},
  "group": "build.roof_gear",
  "place": "roof",
- "source": "Medidas de mercado: torre de contracorrente de 20 a 300 m3/h: célula de 1,80 a 3,60 m, bacia de 40 a 60 cm, veneziana de entrada de ar, ventilador axial com difusor de 60 a 90 cm, escada marinheiro",
+ "source": "Market sizes: counterflow tower of 20 to 300 m3/h: cell of 1.80 to 3.60 m, basin of 40 to 60 cm, air inlet louvre, axial fan with a diffuser of 60 to 90 cm, vertical ladder",
  "box": ["w", "h", "d"],
  "clear": {"front": 1.2},
  "over": 0.26,

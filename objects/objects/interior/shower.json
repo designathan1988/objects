@@ -3,7 +3,7 @@
  "name": {"pt": "Chuveiro", "en": "Shower"},
  "group": "interior.bathroom",
  "place": "floor",
- "source": "Medidas de mercado: área de 80 cm a 1,20 m de lado, base de 3 a 15 cm, saída da ducha a 2,00-2,20 m, registro a 1,00-1,10 m, vidro temperado de 8 mm a 1,90 m; chuveiro elétrico de 20 cm num braço de 30 a 40 cm",
+ "source": "Market sizes: area of 80 cm to 1.20 m a side, base of 3 to 15 cm, shower outlet at 2.00-2.20 m, valve at 1.00-1.10 m, tempered glass of 8 mm up to 1.90 m; electric shower of 20 cm on an arm of 30 to 40 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.6},
  "against": "inside",

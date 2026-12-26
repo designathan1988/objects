@@ -3,7 +3,7 @@
  "name": {"pt": "Balanço de quintal", "en": "Garden swing"},
  "group": "build.lot_leisure",
  "place": "ground",
- "source": "Medidas de mercado: travessa a 2,20-2,50 m, assento de 45 x 20 cm a 45-50 cm do chão, 60 cm entre balanços e 45 cm até o cavalete, pés abertos 20 graus",
+ "source": "Market sizes: crossbeam at 2.20-2.50 m, seat of 45 x 20 cm at 45-50 cm above the ground, 60 cm between swings and 45 cm to the frame, legs splayed 20 degrees",
  "box": ["w", "h", "d"],
  "clear": {"front": 1.2, "back": 1.2},
  "params": [

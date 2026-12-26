@@ -3,7 +3,7 @@
  "name": {"pt": "Chaminé de usina", "en": "Power station chimney"},
  "group": "city.power",
  "place": "ground",
- "source": "Medidas usuais: chaminé de usina de 60 a 220 m com base de 1/12 da altura: concreto cônico, aço em virolas com aletas helicoidais no terço de cima ou tijolo com coroa; plataformas a cada 30 m, escada com gaiola, faixas vermelhas e brancas e luzes para o tráfego aéreo",
+ "source": "Usual sizes: power station chimney of 60 to 220 m with a base of 1/12 of the height: tapered concrete, steel in shell rings with helical strakes on the upper third or brick with a crown; platforms every 30 m, ladder with cage, red and white bands and lights for air traffic",
  "box": ["w + dl", "h", "w"],
  "over": 0.7,
  "loose": true,

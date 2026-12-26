@@ -3,7 +3,7 @@
  "name": {"pt": "Entulho", "en": "Rubble"},
  "group": "city.works",
  "place": "ground",
- "source": "Resolução CONAMA 307/2002: classe A (concreto, tijolo, telha) e classe B (madeira, metal, plástico); Medidas de mercado: monte de 1 a 6 m3, 1.200 a 1.500 kg por m3, lajes quebradas de 40 cm a 1,20 m com a armadura à mostra",
+ "source": "CONAMA Resolution 307/2002: class A (concrete, brick, tile) and class B (wood, metal, plastic); Market sizes: heap of 1 to 6 m3, 1,200 to 1,500 kg per m3, broken slabs of 40 cm to 1.20 m with the reinforcement showing",
  "box": ["w", "h", "d"],
  "below": 0.5,
  "over": "0.7 + 0.1 * max(w, d)",

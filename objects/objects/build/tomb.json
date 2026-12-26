@@ -3,7 +3,7 @@
  "name": {"pt": "Jazigo", "en": "Family tomb"},
  "group": "build.lot_special",
  "place": "ground",
- "source": "Medidas de mercado: carneira de 80 cm a 1,30 m por 2,10 a 2,60 m e 40 a 80 cm de altura, cabeceira de 1,00 a 1,60 m, tampa de duas placas de 3 cm com argolas; capela de 1,60 a 3,00 m por 2,20 a 3,50 m e 3,00 a 4,50 m de altura",
+ "source": "Market sizes: above-ground tomb of 80 cm to 1.30 m by 2.10 to 2.60 m and 40 to 80 cm high, headpiece of 1.00 to 1.60 m, lid of two 3 cm slabs with rings; chapel of 1.60 to 3.00 m by 2.20 to 3.50 m and 3.00 to 4.50 m high",
  "box": ["wt", "ht", "d"],
  "over": 0.32,
  "loose": true,

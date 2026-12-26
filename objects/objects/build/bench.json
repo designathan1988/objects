@@ -3,7 +3,7 @@
  "name": {"pt": "Banco", "en": "Bench"},
  "group": "build.lot_leisure",
  "place": "ground",
- "source": "Medidas de mercado: assento a 45 cm do piso, 45 a 55 cm por pessoa, ripas de 6 a 8 cm por 3 cm, encosto de 40 cm inclinado 10 graus, apoios a cada 1,20 m",
+ "source": "Market sizes: seat 45 cm above the floor, 45 to 55 cm per person, slats of 6 to 8 cm by 3 cm, backrest of 40 cm tilted 10 degrees, supports every 1.20 m",
  "box": ["w", "back_ ? h + 0.44 : h", "d"],
  "clear": {"front": 0.6},
  "loose": true,

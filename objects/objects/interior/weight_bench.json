@@ -3,7 +3,7 @@
  "name": {"pt": "Banco de musculação", "en": "Weight bench"},
  "group": "interior.sport",
  "place": "floor",
- "source": "Medidas de mercado: banco de 1,25 a 1,50 m de comprimento por 26 a 30 cm de largura, 42 a 45 cm de altura, encosto de 0 a 85 graus; barra olímpica de 2,20 m e 20 kg, anilhas de 45 cm e 20 kg, suportes a 95 cm-1,10 m",
+ "source": "Market sizes: bench 1.25 to 1.50 m long by 26 to 30 cm wide, 42 to 45 cm high, back from 0 to 85 degrees; Olympic bar of 2.20 m and 20 kg, plates of 45 cm and 20 kg, supports at 95 cm-1.10 m",
  "box": ["form == 0 ? w : 0.62", "form == 0 ? h + 0.14 : 0.55", "d"],
  "clear": {"front": 0.6, "back": 0.6},
  "over": 0.04,

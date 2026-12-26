@@ -3,7 +3,7 @@
  "name": {"pt": "Barraca de feira", "en": "Market stall"},
  "group": "city.street",
  "place": "ground",
- "source": "Medidas de mercado: barraca de feira de 2,00 a 3,00 m por módulo e 1,80 a 2,00 m de fundo, cobertura a 2,50 m, bancada inclinada a 80-95 cm, caixa de 50 x 36 x 14 cm",
+ "source": "Market sizes: market stall of 2.00 to 3.00 m per module and 1.80 to 2.00 m deep, cover at 2.50 m, sloping bench at 80-95 cm, crate of 50 x 36 x 14 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 1},
  "over": 0.03,

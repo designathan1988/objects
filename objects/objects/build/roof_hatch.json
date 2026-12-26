@@ -3,7 +3,7 @@
  "name": {"pt": "Escotilha", "en": "Roof hatch"},
  "group": "build.roof_gear",
  "place": "roof",
- "source": "Medidas de mercado: escotilha de 76 x 91 cm (escada marinheiro) a 76 x 137 cm, meio-fio de 30 cm isolado, tampa com trinco e alça, guarda-corpo de 1,10 m e barra de apoio que sobe 90 cm",
+ "source": "Market sizes: hatch of 76 x 91 cm (vertical ladder) to 76 x 137 cm, insulated curb of 30 cm, cover with latch and handle, guardrail of 1.10 m and grab bar that rises 90 cm",
  "box": ["w", "guard ? 1.12 : h", "d"],
  "over": "dome ? 0.05 : 0.02",
  "loose": true,

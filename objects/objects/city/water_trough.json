@@ -3,7 +3,7 @@
  "name": {"pt": "Bebedouro de gado", "en": "Cattle water trough"},
  "group": "city.farm",
  "place": "ground",
- "source": "Medidas de mercado: 50 a 60 L de água por boi ao dia, borda a 50 a 65 cm do chão, 4 a 7 cm de borda por cabeça do lote; tanque redondo de chapa de 2,00 a 6,00 m ou cocho de concreto de 60 a 90 cm de largura, piso firme de 1,50 m em volta, boia protegida",
+ "source": "Market sizes: 50 to 60 L of water per ox a day, edge at 50 to 65 cm above the ground, 4 to 7 cm of edge per head of the herd; round sheet tank of 2.00 to 6.00 m or concrete trough 60 to 90 cm wide, firm floor of 1.50 m all round, protected float",
  "box": ["w + 2 * pad", "h + 0.62", "(form == 0 ? w : d) + 2 * pad"],
  "over": 0.03,
  "loose": true,

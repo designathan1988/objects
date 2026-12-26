@@ -3,7 +3,7 @@
  "name": {"pt": "Parada de bonde", "en": "Tram stop"},
  "group": "city.transit",
  "place": "ground",
- "source": "Medidas de mercado: plataforma baixa de 25 a 30 cm por 2,50 a 4,00 m e 20 a 45 m para um bonde de piso baixo, abrigo de 2,60 m de altura; ABNT NBR 9050: rampa de até 8,33% com lances que vencem até 80 cm, patamar de 1,20 m ou mais, corrimãos a 70 e 92 cm; faixa tátil de alerta de 25 a 50 cm a 50 cm da borda",
+ "source": "Market sizes: low platform of 25 to 30 cm by 2.50 to 4.00 m and 20 to 45 m for a low-floor tram, shelter 2.60 m high; ABNT NBR 9050: ramp of up to 8.33% with flights that rise up to 80 cm, landing of 1.20 m or more, handrails at 70 and 92 cm; tactile warning strip of 25 to 50 cm at 50 cm from the edge",
  "box": ["w", "h", "d"],
  "clear": {"front": 1},
  "over": 0.03,

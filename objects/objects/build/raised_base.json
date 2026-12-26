@@ -3,7 +3,7 @@
  "name": {"pt": "Fundação elevada", "en": "Raised base"},
  "group": "build.structure",
  "place": "structure",
- "source": "Medidas de mercado: pilotis baixo de 40 cm a 1,50 m, pilares a cada 2 a 3 m, piso ventilado; aberturas de ventilação de 1/150 da área",
+ "source": "Market sizes: low stilts of 40 cm to 1.50 m, columns every 2 to 3 m, ventilated floor; ventilation openings of 1/150 of the area",
  "box": ["w", "h", "d"],
  "params": [
   {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1.5, "max": 14, "step": 0.001, "default": 5, "handle": {"axis": "x", "still": "middle"}},

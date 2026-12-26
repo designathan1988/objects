@@ -3,7 +3,7 @@
  "name": {"pt": "Mesa", "en": "Table"},
  "group": "interior.dining",
  "place": "floor",
- "source": "Medidas de mercado: altura 74-76 cm, 60 cm de borda por pessoa, tampo de 25 a 40 mm; 60 cm livres atrás de cada cadeira",
+ "source": "Market sizes: height 74-76 cm, 60 cm of edge per person, top of 25 to 40 mm; 60 cm clear behind each chair",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.6, "back": 0.6},
  "params": [

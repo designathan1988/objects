@@ -3,7 +3,7 @@
  "name": {"pt": "Poço", "en": "Well"},
  "group": "city.water",
  "place": "ground",
- "source": "Medidas usuais: poço de alvenaria de 1 a 1,80 m de boca com mureta de 80 a 90 cm e sarilho a 1,50 m; poço tubular: tubo de 15 a 25 cm que sobe 50 cm sobre laje de proteção de 1 m² ou mais, com registro, hidrômetro e manômetro",
+ "source": "Usual sizes: masonry well with a mouth of 1 to 1.80 m with a low wall of 80 to 90 cm and a windlass at 1.50 m; tube well: pipe of 15 to 25 cm that rises 50 cm above a protection slab of 1 m² or more, with valve, water meter and pressure gauge",
  "box": ["wide", "h", "wide"],
  "cut": {"w": "form == 0 ? 2 * ri : 0.002", "d": "form == 0 ? 2 * ri : 0.002"},
  "below": "form == 0 ? deep + 0.02 : 0",

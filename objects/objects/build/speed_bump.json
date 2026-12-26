@@ -3,7 +3,7 @@
  "name": {"pt": "Quebra-molas", "en": "Speed bump"},
  "group": "build.lot_access",
  "place": "ground",
- "source": "Resolução CONTRAN 600/2016: ondulação tipo B de 1,50 m por 6 a 8 cm e tipo A de 3,70 m por 8 a 10 cm; medidas de mercado: módulo de borracha de 50 x 35 cm por 5 cm, terminais arredondados, três parafusos por módulo",
+ "source": "CONTRAN Resolution 600/2016: type B speed hump of 1.50 m by 6 to 8 cm and type A of 3.70 m by 8 to 10 cm; market sizes: rubber module of 50 x 35 cm by 5 cm, rounded end pieces, three bolts per module",
  "box": ["w", "h", "dd"],
  "params": [
   {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 1, "max": 9, "step": 0.001, "default": 3, "handle": {"axis": "x", "still": "middle"}},

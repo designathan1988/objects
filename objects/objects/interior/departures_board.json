@@ -3,7 +3,7 @@
  "name": {"pt": "Painel de partidas", "en": "Departures board"},
  "group": "interior.security_transit",
  "place": "floor",
- "source": "Medidas de mercado: painel de 2,00 a 6,00 m por 1,00 a 2,50 m, linhas de 12 a 16 cm, letras de 5 a 7 cm legíveis a 15-20 m, colunas de hora, destino, plataforma e situação, relógio no cabeçalho, base inferior a 1,00-1,30 m do piso",
+ "source": "Market sizes: board of 2.00 to 6.00 m by 1.00 to 2.50 m, rows of 12 to 16 cm, letters of 5 to 7 cm legible at 15-20 m, columns for time, destination, platform and status, clock in the header, bottom edge 1.00-1.30 m above the floor",
  "box": ["w", "h", "d"],
  "clear": {"front": 1.5},
  "over": 0.02,

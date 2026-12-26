@@ -3,7 +3,7 @@
  "name": {"pt": "Perfil de luz", "en": "Linear light"},
  "group": "interior.lighting",
  "place": "ceiling",
- "source": "Medidas de mercado: perfil de alumínio de 2 a 7 cm, barras de até 3 m, fita de 1.200 a 2.500 lm por metro, difusor leitoso; pendente a 70-90 cm da mesa ou 2,10 m do piso",
+ "source": "Market sizes: aluminium profile of 2 to 7 cm, lengths of up to 3 m, strip of 1,200 to 2,500 lm per metre, milky diffuser; suspended 70-90 cm above the table or 2.10 m above the floor",
  "box": ["w", "hung == 0 ? h : ph", "d"],
  "rest": "ceiling",
  "params": [

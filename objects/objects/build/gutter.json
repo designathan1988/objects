@@ -3,7 +3,7 @@
  "name": {"pt": "Calha", "en": "Gutter"},
  "group": "build.roof_gear",
  "place": "roof",
- "source": "ABNT NBR 10844: declividade de 0,5% ou mais, condutor de 70 mm ou mais; Medidas de mercado: calha de 10 a 20 cm de boca, chapa de 0,5 a 0,8 mm ou PVC, suporte a cada 50 a 60 cm, peças de 3,00 m",
+ "source": "ABNT NBR 10844: slope of 0.5% or more, downpipe of 70 mm or more; Market sizes: gutter 10 to 20 cm across the mouth, sheet of 0.5 to 0.8 mm or PVC, bracket every 50 to 60 cm, pieces of 3.00 m",
  "box": ["w", "h", "d"],
  "below": "side == 0 ? 0 : drop",
  "against": "outside",

@@ -3,7 +3,7 @@
  "name": {"pt": "Laje", "en": "Slab"},
  "group": "build.structure",
  "place": "structure",
- "source": "ABNT NBR 6118: laje maciça de 8 cm (forro), 10 cm (piso), 15 cm (balanço de carro) ou mais; borda com chanfro de 1 a 2 cm",
+ "source": "ABNT NBR 6118: solid slab of 8 cm (ceiling), 10 cm (floor), 15 cm (cantilever for cars) or more; edge with a chamfer of 1 to 2 cm",
  "box": ["w", "h", "d"],
  "over": "up + 0.001",
  "params": [

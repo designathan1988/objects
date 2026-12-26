@@ -3,7 +3,7 @@
  "name": {"pt": "Quebra-mar", "en": "Breakwater"},
  "group": "city.waterfront",
  "place": "run",
- "source": "Medidas de mercado: molhe de enrocamento com talude de 1:1,5, crista de 2,50 a 6,00 m de largura a 1,50 a 6,00 m acima da água, pedras de carapaça de 1 a 8 t (75 cm a 1,60 m) ou tetrápodes de concreto, passeio de concreto na crista",
+ "source": "Market sizes: rubble mound breakwater with a slope of 1:1.5, crest 2.50 to 6.00 m wide at 1.50 to 6.00 m above the water, armour stones of 1 to 8 t (75 cm to 1.60 m) or concrete tetrapods, concrete walkway on the crest",
  "box": ["len", "h + 0.2", "2 * (cw / 2 + 1.5 * h) + st"],
  "over": "st",
  "loose": true,

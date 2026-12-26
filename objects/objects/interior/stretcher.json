@@ -3,7 +3,7 @@
  "name": {"pt": "Maca", "en": "Hospital stretcher"},
  "group": "interior.health",
  "place": "floor",
- "source": "Medidas de mercado: maca de transporte de 1,90 a 2,10 m por 60 a 75 cm, leito a 60-90 cm do piso, colchonete de 8 cm, grades rebatíveis de 30 cm, rodízios de 150 a 200 mm com freio, cilindro de oxigênio de 3 a 7 L na base",
+ "source": "Market sizes: transport stretcher of 1.90 to 2.10 m by 60 to 75 cm, bed at 60-90 cm above the floor, mattress of 8 cm, folding side rails of 30 cm, castors of 150 to 200 mm with brake, oxygen cylinder of 3 to 7 L on the base",
  "box": ["w", "max(max(h, yd + w * 0.42 * sin(back) + 0.2 * cos(back) * (back > 0 ? 1 : 0)), pole ? 1.71 : 0)", "d"],
  "clear": {"front": 0.7},
  "over": 0.05,

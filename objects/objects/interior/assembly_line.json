@@ -3,7 +3,7 @@
  "name": {"pt": "Linha de montagem", "en": "Assembly line"},
  "group": "interior.industry",
  "place": "floor",
- "source": "Medidas de mercado: esteira de 40 a 60 cm a 75-90 cm do piso, postos de 1,20 a 1,50 m, luminária a 2,10-2,30 m, caixas de peças a 1,10-1,40 m, parafusadeira suspensa por balancim, tapete antifadiga de 60 cm",
+ "source": "Market sizes: conveyor of 40 to 60 cm at 75-90 cm above the floor, stations of 1.20 to 1.50 m, luminaire at 2.10-2.30 m, parts bins at 1.10-1.40 m, screwdriver hung from a balancer, anti-fatigue mat of 60 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.6},
  "over": 0.26,

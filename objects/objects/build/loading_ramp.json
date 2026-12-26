@@ -3,7 +3,7 @@
  "name": {"pt": "Rampa de doca", "en": "Loading ramp"},
  "group": "build.lot_special",
  "place": "ground",
- "source": "Medidas de mercado: rampa niveladora móvel de 1,00 a 1,60 m para caminhão: 2,00 a 2,40 m de largura por 7,00 a 12,00 m, trecho plano de 1,50 a 2,50 m no alto, 12 a 15% de inclinação para empilhadeira, abas de 20 cm, aba basculante de 40 a 50 cm, 8 a 15 t",
+ "source": "Market sizes: mobile yard ramp of 1.00 to 1.60 m for trucks: 2.00 to 2.40 m wide by 7.00 to 12.00 m, level stretch of 1.50 to 2.50 m at the top, 12 to 15% slope for forklifts, side curbs of 20 cm, hinged lip of 40 to 50 cm, 8 to 15 t",
  "box": ["w", "h + (guard ? 1.05 : 0.2)", "d"],
  "clear": {"front": 2},
  "over": 0.4,

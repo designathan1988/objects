@@ -3,7 +3,7 @@
  "name": {"pt": "Cobertura de estação", "en": "Station canopy"},
  "group": "city.transit",
  "place": "ground",
- "source": "ABNT NBR 8800; medidas de mercado: colunas centrais a cada 6 a 10 m, asas de 2,50 a 5,00 m para cada lado com caimento de 5 a 12%, 3,20 m ou mais livres sobre a plataforma, calha no meio e tubo de queda junto da coluna",
+ "source": "ABNT NBR 8800; market sizes: central columns every 6 to 10 m, wings of 2.50 to 5.00 m to each side with a fall of 5 to 12%, 3.20 m or more clear above the platform, gutter in the middle and downpipe beside the column",
  "box": ["w", "h", "d"],
  "over": 0.03,
  "loose": true,

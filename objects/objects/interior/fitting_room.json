@@ -3,7 +3,7 @@
  "name": {"pt": "Provador", "en": "Fitting room"},
  "group": "interior.shop",
  "place": "floor",
- "source": "Medidas de mercado: cabine de 90 cm a 1,20 m por 1,00 a 1,40 m e 2,00 a 2,30 m de altura, com 1,20 x 1,20 m livres para quem usa cadeira de rodas; espelho de 1,50 m, banco a 45 cm",
+ "source": "Market sizes: booth of 90 cm to 1.20 m by 1.00 to 1.40 m and 2.00 to 2.30 m high, with 1.20 x 1.20 m clear for wheelchair users; mirror of 1.50 m, bench at 45 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.9},
  "over": 0.035,

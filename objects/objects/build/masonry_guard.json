@@ -3,7 +3,7 @@
  "name": {"pt": "Guarda-corpo de alvenaria", "en": "Masonry guard"},
  "group": "build.guards",
  "place": "run",
- "source": "ABNT NBR 14718: altura de 1,10 m, vão de até 11 cm entre barras, sem desenho que sirva de escada; NBR 9050: corrimão de 3 a 4,5 cm de diâmetro; pilarete a cada 2 m no máximo, parede de meio tijolo (12 a 15 cm)",
+ "source": "ABNT NBR 14718: height of 1.10 m, gap of up to 11 cm between bars, no pattern that can serve as a ladder; NBR 9050: handrail of 3 to 4.5 cm in diameter; stub pillar every 2 m at most, half-brick wall (12 to 15 cm)",
  "box": ["len", "h", "max(pier, t) + 0.06"],
  "loose": true,
  "params": [

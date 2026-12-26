@@ -3,7 +3,7 @@
  "name": {"pt": "Bancada com cubas", "en": "Counter with basins"},
  "group": "interior.bathroom",
  "place": "floor",
- "source": "Medidas de mercado: bancada a 85 cm com 45 a 55 cm de fundo, cuba de 40 a 50 cm a cada 60 a 80 cm, espelho com base a 1,00 m; NBR 9050: lavatório acessível a 78-80 cm com vão livre de 73 cm embaixo",
+ "source": "Market sizes: counter at 85 cm and 45 to 55 cm deep, basin of 40 to 50 cm every 60 to 80 cm, mirror with its bottom at 1.00 m; NBR 9050: accessible washbasin at 78-80 cm with a clearance of 73 cm underneath",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.7},
  "against": "inside",

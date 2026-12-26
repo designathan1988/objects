@@ -3,7 +3,7 @@
  "name": {"pt": "Mesa de leitura", "en": "Reading table"},
  "group": "interior.school",
  "place": "floor",
- "source": "Medidas de mercado: mesa de leitura para biblioteca de 1,80 a 3,60 m por 1,10 a 1,40 m, 75 a 90 cm de borda por leitor, 76 cm de altura, uma luminária a cada 1,20 m com a luz abaixo dos olhos e tomadas na base",
+ "source": "Market sizes: library reading table of 1.80 to 3.60 m by 1.10 to 1.40 m, 75 to 90 cm of edge per reader, 76 cm high, one lamp every 1.20 m with the light below eye level and sockets in the base",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.8, "back": 0.8},
  "over": "lamps ? 0.36 : books_ ? 0.1 : 0.02",

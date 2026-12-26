@@ -3,7 +3,7 @@
  "name": {"pt": "Assento de auditório", "en": "Auditorium seat"},
  "group": "interior.culture",
  "place": "floor",
- "source": "Medidas de mercado: poltrona de auditório com 55 a 60 cm de eixo a eixo, assento rebatível a 44 cm do piso, encosto até 90 cm-1,00 m, 70 cm de fundo aberta e 45 cm fechada, braço a 62 cm",
+ "source": "Market sizes: auditorium seat with 55 to 60 cm from centre to centre, tip-up seat at 44 cm above the floor, back up to 90 cm-1.00 m, 70 cm deep open and 45 cm closed, arm at 62 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.35},
  "over": "tablet ? 0.03 : 0.02",

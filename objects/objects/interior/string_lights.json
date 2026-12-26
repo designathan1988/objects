@@ -3,7 +3,7 @@
  "name": {"pt": "Cordão de luzes", "en": "String lights"},
  "group": "interior.lighting",
  "place": "ceiling",
- "source": "Medidas de mercado: varal de luz com um bocal a cada 30 a 60 cm, vão de até 4 m entre ganchos com 8 a 12% de flecha, a 2,20 m ou mais do piso; lâmpada de 1 a 2 W com 50 a 150 lm",
+ "source": "Market sizes: string lights with one socket every 30 to 60 cm, span of up to 4 m between hooks with 8 to 12% of sag, 2.20 m or more above the floor; bulb of 1 to 2 W with 50 to 150 lm",
  "box": ["w", "h", "bs"],
  "rest": "ceiling",
  "fixed": "z",

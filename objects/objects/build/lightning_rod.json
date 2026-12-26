@@ -3,7 +3,7 @@
  "name": {"pt": "Para-raios", "en": "Lightning rod"},
  "group": "build.roof_gear",
  "place": "roof",
- "source": "ABNT NBR 5419: captor Franklin, mastro de 3 a 6 m, estais a cada 120 graus, descida em cabo de cobre de 35 mm2 com suportes a cada 1,00 m, método da esfera rolante (raio de 45 m no nível III); Medidas de mercado: mastro de 1 1/2 a 2 polegadas",
+ "source": "ABNT NBR 5419: Franklin rod, mast of 3 to 6 m, guy wires every 120 degrees, down conductor of 35 mm2 copper cable with supports every 1.00 m, rolling sphere method (radius of 45 m at level III); Market sizes: mast of 1 1/2 to 2 inches",
  "box": ["w", "h", "w"],
  "over": 0.03,
  "loose": true,

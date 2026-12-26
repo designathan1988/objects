@@ -3,7 +3,7 @@
  "name": {"pt": "Porta de doca", "en": "Loading dock door"},
  "group": "build.doors",
  "place": "opening",
- "source": "Medidas de mercado: vão de 2,75 x 3,00 m, abrigo de lona com 60 cm de saliência, batentes de borracha a 1,20 m do pátio",
+ "source": "Market sizes: opening of 2.75 x 3.00 m, canvas shelter projecting 60 cm, rubber bumpers at 1.20 m above the yard",
  "box": ["w + 0.8", "h + 0.32", "wall + 2 * h + 0.2"],
  "cut": {"w": "w", "h": "h"},
  "clear": {"front": 3, "back": "h"},

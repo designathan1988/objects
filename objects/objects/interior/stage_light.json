@@ -3,7 +3,7 @@
  "name": {"pt": "Refletor de palco", "en": "Stage lights"},
  "group": "interior.culture",
  "place": "floor",
- "source": "Medidas de mercado: refletor PAR 64 com 20 a 25 cm de diâmetro, Fresnel de 500 a 1.000 W com barn door de quatro abas, cabeça móvel de 35 a 45 cm; tripé de 2 a 3,5 m com barra de 1,20 a 1,50 m para 4 refletores",
+ "source": "Market sizes: PAR 64 spotlight 20 to 25 cm in diameter, Fresnel of 500 to 1,000 W with a four-leaf barn door, moving head of 35 to 45 cm; tripod of 2 to 3.5 m with a bar of 1.20 to 1.50 m for 4 spotlights",
  "box": ["max(bar_w + 0.17, legs_ * 1.75)", "h", "legs_ * 2"],
  "clear": {"front": 1},
  "fixed": "z",

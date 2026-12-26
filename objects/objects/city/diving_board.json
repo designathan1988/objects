@@ -3,7 +3,7 @@
  "name": {"pt": "Trampolim", "en": "Diving board"},
  "group": "city.sport",
  "place": "ground",
- "source": "World Aquatics: trampolim de 1 m e de 3 m, prancha de 4,88 x 0,51 m em alumínio com superfície antiderrapante, apoio móvel (roldana) ajustável, guarda-corpos até a borda da piscina, plataforma de 5 m em concreto. Medidas de mercado: piscina de clube com prancha de 3,20 a 4,00 m a 50 cm da água; degraus a cada 20 a 25 cm",
+ "source": "World Aquatics: springboard of 1 m and of 3 m, board of 4.88 x 0.51 m in aluminium with a non-slip surface, adjustable movable support (roller), guard rails up to the edge of the pool, platform of 5 m in concrete. Market sizes: club pool with a board of 3.20 to 4.00 m at 50 cm from the water; steps every 20 to 25 cm",
  "box": ["wide + 0.5", "h + 1.0", "d + 0.9"],
  "over": 0.3,
  "loose": true,

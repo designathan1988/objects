@@ -3,7 +3,7 @@
  "name": {"pt": "Lavatório infantil", "en": "Children's washbasin"},
  "group": "interior.kids",
  "place": "floor",
- "source": "Medidas de mercado: lavatório infantil com borda a 50-65 cm (2 a 6 anos), 38 a 50 cm por 30 a 40 cm, torneira de pressão que fecha sozinha, degrau de 12 a 15 cm",
+ "source": "Market sizes: children's washbasin with the rim at 50-65 cm (2 to 6 years), 38 to 50 cm by 30 to 40 cm, push tap that closes by itself, step of 12 to 15 cm",
  "box": ["w", "h + 0.13", "d + (form == 1 ? 0.012 : 0)"],
  "clear": {"front": 0.5},
  "against": "inside",

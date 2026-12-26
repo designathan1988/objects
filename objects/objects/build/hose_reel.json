@@ -3,7 +3,7 @@
  "name": {"pt": "Hidrante de parede", "en": "Fire hose cabinet"},
  "group": "build.systems",
  "place": "wall",
- "source": "ABNT NBR 13714: abrigo com mangueira de 40 mm em lances de 15 m, registro globo angular de 45 graus entre 1,00 e 1,50 m do piso, esguicho e chave; ABNT NBR 13434-2: placa de sinalização de emergência; medidas de mercado: 60 x 90 x 17 a 90 x 120 x 30 cm",
+ "source": "ABNT NBR 13714: cabinet with hose of 40 mm in lengths of 15 m, 45-degree angle globe valve between 1.00 and 1.50 m above the floor, nozzle and spanner; ABNT NBR 13434-2: emergency sign; market sizes: 60 x 90 x 17 to 90 x 120 x 30 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 1},
  "mount": "max(0.1, 1.35 - h * 0.72)",

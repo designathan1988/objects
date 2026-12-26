@@ -3,7 +3,7 @@
  "name": {"pt": "Guarda-corpo de vidro", "en": "Glass railing"},
  "group": "build.guards",
  "place": "run",
- "source": "ABNT NBR 7199 e NBR 14718: vidro laminado (temperado ou não) de 8+8 a 10+10 mm, altura de 1,10 m; perfil de base de 10 a 12 cm ou pinças a cada 30-60 cm",
+ "source": "ABNT NBR 7199 and NBR 14718: laminated glass (tempered or not) of 8+8 to 10+10 mm, height of 1.10 m; base profile of 10 to 12 cm or clamps every 30-60 cm",
  "box": ["len", "h", "0.09"],
  "over": 0.03,
  "loose": true,

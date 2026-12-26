@@ -3,7 +3,7 @@
  "name": {"pt": "Friso entre andares", "en": "String course"},
  "group": "build.facade",
  "place": "facade",
- "source": "Medidas de mercado: friso de 10 a 25 cm de altura e 4 a 12 cm de saliência na altura da laje, peças de 1,00 a 1,50 m com junta aberta, topo inclinado e pingadeira",
+ "source": "Market sizes: band 10 to 25 cm high and projecting 4 to 12 cm at the height of the slab, pieces of 1.00 to 1.50 m with an open joint, sloping top and drip",
  "box": ["w", "h", "d"],
  "mount": 2.9,
  "over": 0.35,

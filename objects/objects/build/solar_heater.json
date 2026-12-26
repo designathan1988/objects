@@ -3,7 +3,7 @@
  "name": {"pt": "Aquecedor solar de tubos", "en": "Vacuum tube solar heater"},
  "group": "build.roof_gear",
  "place": "roof",
- "source": "Medidas de mercado: tubo a vácuo de 58 mm por 1,80 m a cada 7,5 a 8 cm, 10 a 30 tubos, reservatório de 100 a 300 L com 36 a 48 cm de diâmetro, inclinação de 20 a 50 graus",
+ "source": "Market sizes: evacuated tube of 58 mm by 1.80 m every 7.5 to 8 cm, 10 to 30 tubes, tank of 100 to 300 L with a diameter of 36 to 48 cm, tilt of 20 to 50 degrees",
  "box": ["w", "h", "d"],
  "over": 0.03,
  "params": [

@@ -3,7 +3,7 @@
  "name": {"pt": "Quaresmeira", "en": "Quaresmeira"},
  "group": "nature.trees",
  "place": "ground",
- "source": "Medidas usuais: quaresmeira de calçada com 4 a 10 m de altura, copa de 3 a 7 m, tronco fino de 15 a 35 cm; flores roxas de cinco pétalas, duas vezes ao ano",
+ "source": "Usual sizes: pavement quaresmeira 4 to 10 m high, crown of 3 to 7 m, slender trunk of 15 to 35 cm; purple flowers with five petals, twice a year",
  "box": ["w + 2 * abs(tan(lean)) * h", "h", "w"],
  "below": 0.06,
  "over": "0.3 + 0.65 * cs",

@@ -3,7 +3,7 @@
  "name": {"pt": "Compressor", "en": "Air compressor"},
  "group": "interior.industry",
  "place": "floor",
- "source": "Medidas de mercado: compressor de pistão de 100 a 500 litros, 1,20 a 2,20 m de comprimento por 45 a 70 cm e 90 cm a 1,40 m de altura, 5 a 15 cv, 175 libras, reservatório de 36 a 60 cm de diâmetro",
+ "source": "Market sizes: piston compressor of 100 to 500 litres, 1.20 to 2.20 m long by 45 to 70 cm and 90 cm to 1.40 m high, 5 to 15 metric hp, 175 psi, tank 36 to 60 cm in diameter",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.7},
  "over": 0.12,

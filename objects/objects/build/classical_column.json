@@ -3,7 +3,7 @@
  "name": {"pt": "Coluna clássica", "en": "Classical column"},
  "group": "build.structure",
  "place": "structure",
- "source": "Proporções clássicas: toscana com 7 diâmetros de altura, dórica 8, jônica 9, coríntia 10; fuste afina 1/6 no topo, com 20 a 24 caneluras",
+ "source": "Classical proportions: Tuscan 7 diameters high, Doric 8, Ionic 9, Corinthian 10; shaft tapers 1/6 at the top, with 20 to 24 flutes",
  "box": ["dm * 1.4", "h", "dm * 1.4"],
  "over": "dm * 0.04",
  "loose": true,

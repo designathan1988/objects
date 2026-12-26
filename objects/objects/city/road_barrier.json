@@ -3,7 +3,7 @@
  "name": {"pt": "Cavalete", "en": "Road barrier"},
  "group": "city.signals",
  "place": "ground",
- "source": "Medidas de mercado: cavalete dobrável de 1,00 a 1,50 m por 1,00 m de altura, tábuas de 15 a 20 cm com faixas laranja e brancas de 15 cm a 45 graus, pisca amarelo de 18 cm",
+ "source": "Market sizes: folding barricade of 1.00 to 1.50 m by 1.00 m high, boards of 15 to 20 cm with orange and white stripes of 15 cm at 45 degrees, yellow flasher of 18 cm",
  "box": ["w", "h", "2 * foot_ + 0.06"],
  "fixed": "z",
  "over": 0.05,

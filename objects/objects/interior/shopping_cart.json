@@ -3,7 +3,7 @@
  "name": {"pt": "Carrinho de compras", "en": "Shopping cart"},
  "group": "interior.shop",
  "place": "floor",
- "source": "Medidas de mercado: carrinho de 80 a 210 litros, 50 a 60 cm por 80 cm a 1,05 m, puxador a 1,00-1,05 m, rodízio de 100 a 125 mm, passo de 20 a 25 cm quando encaixados",
+ "source": "Market sizes: trolley of 80 to 210 litres, 50 to 60 cm by 80 cm to 1.05 m, handle at 1.00-1.05 m, castor of 100 to 125 mm, spacing of 20 to 25 cm when nested",
  "box": ["w", "h", "d + 0.2 * (row - 1)"],
  "clear": {"back": 0.8},
  "over": 0.05,

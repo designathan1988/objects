@@ -3,7 +3,7 @@
  "name": {"pt": "Espantalho", "en": "Scarecrow"},
  "group": "city.farm",
  "place": "ground",
- "source": "Medidas de mercado: espantalho de 1,60 a 2,20 m com mastro de 5 cm fincado 40 cm, travessa de 1,40 a 1,80 m, cabeça de saco de estopa de 26 cm, roupa velha cheia de palha",
+ "source": "Market sizes: scarecrow of 1.60 to 2.20 m with a pole of 5 cm driven in 40 cm, crossbar of 1.40 to 1.80 m, burlap sack head of 26 cm, old clothes stuffed with straw",
  "box": ["w", "h", "0.62"],
  "below": 0.01,
  "fixed": "z",

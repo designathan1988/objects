@@ -3,7 +3,7 @@
  "name": {"pt": "Pedras", "en": "Rocks"},
  "group": "nature.ground",
  "place": "ground",
- "source": "Medidas usuais: pedras de jardim de 20 cm a 1,20 m, enterradas em cerca de um décimo da altura; 2.600 kg por metro cúbico",
+ "source": "Usual sizes: garden stones of 20 cm to 1.20 m, buried to about a tenth of their height; 2,600 kg per cubic metre",
  "box": ["w", "h", "d"],
  "below": "0.12 * h + 0.05",
  "over": "0.16 + 0.12 * h",

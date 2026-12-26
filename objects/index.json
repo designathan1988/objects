@@ -11100,6 +11100,17 @@
    "picture": "objects/pictures/chair_swing.png"
   },
   {
+   "id": "evolution",
+   "name": {
+    "pt": "Evolution",
+    "en": "Evolution"
+   },
+   "group": "city.rides",
+   "place": "ground",
+   "path": "objects/objects/city/evolution.json",
+   "picture": "objects/pictures/evolution.png"
+  },
+  {
    "id": "kamikaze",
    "name": {
     "pt": "Kamikaze (dois pêndulos)",
@@ -11131,6 +11142,17 @@
    "place": "ground",
    "path": "objects/objects/city/roller_coaster_track.json",
    "picture": "objects/pictures/roller_coaster_track.png"
+  },
+  {
+   "id": "round_up",
+   "name": {
+    "pt": "Round up",
+    "en": "Round up"
+   },
+   "group": "city.rides",
+   "place": "ground",
+   "path": "objects/objects/city/round_up.json",
+   "picture": "objects/pictures/round_up.png"
   },
   {
    "id": "viking_ship",

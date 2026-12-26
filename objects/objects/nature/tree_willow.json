@@ -3,7 +3,7 @@
  "name": {"pt": "Salgueiro", "en": "Willow"},
  "group": "nature.trees",
  "place": "ground",
- "source": "Medidas usuais: salgueiro-chorão com 6 a 12 m de altura, copa de 6 a 10 m, ramos que pendem de 2 a 5 m até perto do chão",
+ "source": "Usual sizes: weeping willow 6 to 12 m high, crown of 6 to 10 m, branches that hang 2 to 5 m almost to the ground",
  "box": ["w + 2 * abs(tan(lean)) * h", "h", "w"],
  "below": 0.06,
  "over": "0.3 + 0.65 * cs",

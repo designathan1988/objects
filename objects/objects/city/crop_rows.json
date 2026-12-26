@@ -3,7 +3,7 @@
  "name": {"pt": "Fileiras de cultivo", "en": "Crop rows"},
  "group": "city.farm",
  "place": "ground",
- "source": "Medidas de mercado: canteiros de 80 cm a 1,00 m erguidos 20 a 25 cm, a cada 1,30 a 1,60 m de centro a centro, cobertos com filme plástico; duas linhas de plantas a cada 30 a 40 cm e um tubo de gotejo no meio",
+ "source": "Market sizes: beds of 80 cm to 1.00 m raised 20 to 25 cm, every 1.30 to 1.60 m from centre to centre, covered with plastic film; two rows of plants every 30 to 40 cm and a drip tube in the middle",
  "box": ["w", "0.36", "d"],
  "fixed": "y",
  "over": 0.2,

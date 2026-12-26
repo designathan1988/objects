@@ -3,7 +3,7 @@
  "name": {"pt": "Cúpula", "en": "Dome"},
  "group": "build.roofs",
  "place": "roof",
- "source": "Medidas de mercado: cúpula de meia esfera ou abatida (flecha de 1/4 a 1/2 do diâmetro), nervuras a cada 30 a 45 graus, tambor com janelas",
+ "source": "Market sizes: hemispherical or flattened dome (rise of 1/4 to 1/2 of the diameter), ribs every 30 to 45 degrees, drum with windows",
  "box": ["w", "h", "w"],
  "over": "w * 0.33",
  "loose": true,

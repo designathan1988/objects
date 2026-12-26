@@ -3,7 +3,7 @@
  "name": {"pt": "Varal", "en": "Clothes line"},
  "group": "build.lot_leisure",
  "place": "ground",
- "source": "Medidas de mercado: linhas a 1,70-1,90 m do chão, 15 a 20 cm entre linhas, vão de até 5 m com 3 a 5 cm de flecha; varal giratório de 2 a 3 m de lado com quatro braços",
+ "source": "Market sizes: lines 1.70-1.90 m above the ground, 15 to 20 cm between lines, span of up to 5 m with 3 to 5 cm of sag; rotary clothes line of 2 to 3 m per side with four arms",
  "box": ["w", "h", "form == 1 ? w : d"],
  "clear": {"front": 0.6, "back": 0.6},
  "over": 0.06,

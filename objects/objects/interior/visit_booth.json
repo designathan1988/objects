@@ -3,7 +3,7 @@
  "name": {"pt": "Cabine de visita", "en": "Visiting booth"},
  "group": "interior.security_transit",
  "place": "floor",
- "source": "Medidas de mercado: cabines de 90 cm a 1,20 m, bancada a 75-78 cm com 35 a 45 cm de cada lado, vidro laminado de 12 a 20 mm até 1,90-2,10 m, divisórias laterais de 50 a 60 cm, interfone dos dois lados, banqueta fixa de 45 cm",
+ "source": "Market sizes: booths of 90 cm to 1.20 m, counter at 75-78 cm with 35 to 45 cm on each side, laminated glass of 12 to 20 mm up to 1.90-2.10 m, side partitions of 50 to 60 cm, intercom on both sides, fixed stool of 45 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.5, "back": 0.5},
  "over": 0.03,

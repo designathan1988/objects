@@ -3,7 +3,7 @@
  "name": {"pt": "Testeira", "en": "Fascia"},
  "group": "build.roofs",
  "place": "roof",
- "source": "Medidas de mercado: testeira de madeira, PVC ou alumínio composto de 15 a 40 cm por 2 a 3 cm, com pingadeira metálica",
+ "source": "Market sizes: fascia of wood, PVC or aluminium composite of 15 to 40 cm by 2 to 3 cm, with a metal drip edge",
  "box": ["w", "h", "d"],
  "against": "outside",
  "mount": 2.4,

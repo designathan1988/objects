@@ -3,7 +3,7 @@
  "name": {"pt": "Gare", "en": "Train shed"},
  "group": "build.lot_special",
  "place": "ground",
- "source": "Medidas de mercado: gare de ferro de 12 a 40 m de vão, arcos a cada 4,50 a 7,50 m, 4,50 m ou mais livres sobre a via, colunas de ferro fundido de 20 a 30 cm, faixa de vidro de um terço da cobertura, lanternim para a fumaça",
+ "source": "Market sizes: iron train shed with a span of 12 to 40 m, arches every 4.50 to 7.50 m, 4.50 m or more clear above the track, cast iron columns of 20 to 30 cm, glass strip of one third of the roof, roof lantern for the smoke",
  "box": ["w", "h", "d"],
  "over": 0.12,
  "loose": true,

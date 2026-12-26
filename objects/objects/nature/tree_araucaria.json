@@ -3,7 +3,7 @@
  "name": {"pt": "Araucária", "en": "Paraná pine"},
  "group": "nature.trees",
  "place": "ground",
- "source": "Medidas usuais: araucária adulta com 15 a 35 m de altura, tronco reto e nu de 50 a 120 cm, copa em taça de 8 a 14 m com galhos em andares; a jovem é um cone",
+ "source": "Usual sizes: mature araucaria 15 to 35 m high, straight bare trunk of 50 to 120 cm, goblet crown of 8 to 14 m with branches in tiers; the young one is a cone",
  "box": ["w + 2 * abs(tan(lean)) * h", "h", "w"],
  "below": 0.06,
  "over": "0.3 + 0.65 * cs",

@@ -3,7 +3,7 @@
  "name": {"pt": "Filtro de água", "en": "Water filter"},
  "group": "interior.kitchen",
  "place": "floor",
- "source": "Medidas de mercado: filtro de barro de 23 a 30 cm de diâmetro e 45 a 60 cm de altura, 6 a 12 litros em duas partes, torneira a 8 cm da base; purificador de 25 a 30 cm por 30 a 45 cm; sobre bancada a 90 cm",
+ "source": "Market sizes: clay water filter 23 to 30 cm in diameter and 45 to 60 cm high, 6 to 12 litres in two parts, tap at 8 cm from the base; purifier of 25 to 30 cm by 30 to 45 cm; on a counter at 90 cm",
  "box": ["w", "h", "kind == 0 ? w : d"],
  "mount": 0.9,
  "over": "kind == 0 ? 0.085 : 0.02",

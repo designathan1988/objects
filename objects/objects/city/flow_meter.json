@@ -3,7 +3,7 @@
  "name": {"pt": "Medidor de vazão", "en": "Flow meter"},
  "group": "city.water",
  "place": "ground",
- "source": "Medidas usuais: medidor eletromagnético de DN 100 a DN 600 com carcaça de aço, flanges, cabeça com mostrador e aterramento por cordoalha; medidor de turbina (Woltmann) com relojoaria e tampa; trecho reto de 5 diâmetros antes e 3 depois",
+ "source": "Usual sizes: electromagnetic meter of DN 100 to DN 600 with a steel housing, flanges, head with display and earthing by braid; turbine meter (Woltmann) with register and lid; straight run of 5 diameters before and 3 after",
  "box": ["w", "hh", "r * 2.6 + 0.3"],
  "fixed": "z",
  "over": 0.03,

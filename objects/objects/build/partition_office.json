@@ -3,7 +3,7 @@
  "name": {"pt": "Divisória de escritório", "en": "Office partition"},
  "group": "build.walls",
  "place": "run",
- "source": "Medidas de mercado: divisória modulada de 35 mm a 9 cm, módulos de 90 cm a 1,25 m; biombo de 1,20 a 1,60 m; peitoril cego de 90 cm a 1,10 m",
+ "source": "Market sizes: modular partition of 35 mm to 9 cm, modules of 90 cm to 1.25 m; screen of 1.20 to 1.60 m; solid lower panel of 90 cm to 1.10 m",
  "box": ["len", "h", "t"],
  "params": [
   {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.1, "max": 3.2, "step": 0.001, "default": 2.6, "handle": {"axis": "y", "still": "floor"}},

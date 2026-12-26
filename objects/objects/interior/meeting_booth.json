@@ -3,7 +3,7 @@
  "name": {"pt": "Cabine de reunião", "en": "Meeting booth"},
  "group": "interior.office",
  "place": "floor",
- "source": "Medidas de mercado: cabine acústica de 1 lugar com 1,00 x 1,00 m e de 4 lugares com 2,20 x 1,30 m, 2,25 m de altura, parede de 8 cm com espuma, vidro laminado de 10 mm, ventilador no teto, banco a 45 cm e mesa a 73 cm",
+ "source": "Market sizes: acoustic booth for 1 person of 1.00 x 1.00 m and for 4 people of 2.20 x 1.30 m, 2.25 m high, wall of 8 cm with foam, laminated glass of 10 mm, fan in the ceiling, bench at 45 cm and table at 73 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.95},
  "over": 0.06,

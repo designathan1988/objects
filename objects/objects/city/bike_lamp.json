@@ -3,7 +3,7 @@
  "name": {"pt": "Luz de ciclovia", "en": "Bike path lamp"},
  "group": "city.lamps",
  "place": "ground",
- "source": "Medidas de mercado: poste baixo de 3,50 a 5 m, luz fria e sem ofuscar de 2.000 a 6.000 lm, faixa refletiva perto do chão, 20 a 25 m entre postes",
+ "source": "Market sizes: low pole of 3.50 to 5 m, cool glare-free light of 2,000 to 6,000 lm, reflective band near the ground, 20 to 25 m between poles",
  "box": [0.36, "h", "deep"],
  "fixed": "x",
  "loose": true,

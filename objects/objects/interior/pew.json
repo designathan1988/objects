@@ -3,7 +3,7 @@
  "name": {"pt": "Banco de igreja", "en": "Church pew"},
  "group": "interior.worship",
  "place": "floor",
- "source": "Medidas de mercado: assento a 43-45 cm do piso por 40 a 45 cm, encosto até 85 cm-1,00 m inclinado 8 graus, 55 a 60 cm por pessoa, laterais de 4 a 5 cm, genuflexório de 15 a 17 cm de altura",
+ "source": "Market sizes: seat 43-45 cm above the floor by 40 to 45 cm, back up to 85 cm-1.00 m tilted 8 degrees, 55 to 60 cm per person, ends of 4 to 5 cm, kneeler 15 to 17 cm high",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.35},
  "over": "knee ? 0.09 : 0.02",

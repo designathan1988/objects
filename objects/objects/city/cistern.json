@@ -3,7 +3,7 @@
  "name": {"pt": "Cisterna", "en": "Rainwater cistern"},
  "group": "city.water",
  "place": "ground",
- "source": "Medidas usuais: cisterna de placas de cimento do semiárido: 16 mil litros, 3,50 m de diâmetro por 2,40 m de altura total com 60 cm a 1 m enterrados, 17 a 22 placas por fiada, cobertura em cone de 10 a 15 graus, calha e tubo de PVC de 75 a 100 mm, bomba de mão e porta de 60 cm com cadeado",
+ "source": "Usual sizes: cement-plate cistern of the semi-arid region: 16 thousand litres, 3.50 m in diameter by 2.40 m of total height with 60 cm to 1 m buried, 17 to 22 plates per course, conical roof of 10 to 15 degrees, gutter and PVC pipe of 75 to 100 mm, hand pump and door of 60 cm with padlock",
  "box": ["w + 0.7", "h + (hand ? 1.05 : gut ? 0.38 : 0.1)", "w + 0.7"],
  "over": 0.6,
  "loose": true,

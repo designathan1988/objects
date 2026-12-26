@@ -3,7 +3,7 @@
  "name": {"pt": "Chapa de obra", "en": "Road plate"},
  "group": "city.works",
  "place": "ground",
- "source": "Medidas de mercado: chapa de aço de 2,00 a 3,00 x 1,50 a 2,40 m por 19 a 38 mm (150 a 300 kg por m2), apoio de 30 cm ou mais em cada borda da vala, rampa de massa asfáltica em volta, furos ou olhais para içar",
+ "source": "Market sizes: steel plate of 2.00 to 3.00 x 1.50 to 2.40 m by 19 to 38 mm (150 to 300 kg per m2), bearing of 30 cm or more on each edge of the trench, asphalt ramp around it, holes or eyes for lifting",
  "box": ["w", "h_", "d"],
  "below": 0.01,
  "over": "cones ? 0.86 : 0.12",

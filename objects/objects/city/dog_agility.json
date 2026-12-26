@@ -3,7 +3,7 @@
  "name": {"pt": "Circuito canino", "en": "Dog agility course"},
  "group": "city.park",
  "place": "ground",
- "source": "Medidas de mercado: obstáculos de agility para lazer: salto de 1,20 m com sarrafo a 25 a 60 cm, túnel de 60 cm de diâmetro, seis balizas a cada 60 cm, rampa em A com 90 cm de largura e 1,50 m de altura, gangorra de 3,00 m por 30 cm",
+ "source": "Market sizes: agility obstacles for leisure: 1.20 m jump with the bar at 25 to 60 cm, tunnel of 60 cm in diameter, six weave poles every 60 cm, A-frame 90 cm wide and 1.50 m high, seesaw of 3.00 m by 30 cm",
  "box": ["w", "kind == 0 || kind == 3 ? 1.55 : 1.1", "d"],
  "fixed": "y",
  "over": 0.12,

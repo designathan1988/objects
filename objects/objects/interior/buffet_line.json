@@ -3,7 +3,7 @@
  "name": {"pt": "Balcão de self-service", "en": "Buffet line"},
  "group": "interior.restaurant",
  "place": "floor",
- "source": "Medidas de mercado: balcão térmico de 1,20 a 3,00 m a 85-90 cm, cuba GN 1/1 de 53 x 32,5 cm, protetor salivar com borda a 1,25-1,35 m, corre-bandeja de 28 a 32 cm a 85 cm, alimento quente acima de 60 graus e frio abaixo de 10",
+ "source": "Market sizes: heated counter of 1.20 to 3.00 m at 85-90 cm, GN 1/1 pan of 53 x 32.5 cm, sneeze guard with the edge at 1.25-1.35 m, tray slide of 28 to 32 cm at 85 cm, hot food above 60 degrees and cold below 10",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.9, "back": 0.8},
  "over": 0.03,

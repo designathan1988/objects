@@ -3,7 +3,7 @@
  "name": {"pt": "Duto com veneziana", "en": "Duct with louvre"},
  "group": "build.roof_gear",
  "place": "roof",
- "source": "Medidas de mercado: duto de chapa galvanizada de 0,5 a 0,95 mm, flange a cada 1,20 m, curva com raio de 0,5 a 1 vez a largura, apoio a cada 1,50 a 2,40 m sobre pé de borracha, veneziana com lâmina de 5 cm e tela",
+ "source": "Market sizes: galvanised sheet duct of 0.5 to 0.95 mm, flange every 1.20 m, bend with a radius of 0.5 to 1 times the width, support every 1.50 to 2.40 m on a rubber foot, louvre with 5 cm blades and mesh",
  "box": ["w", "h", "d"],
  "below": "max(0, max(s, d) * 0.5 - 0.09)",
  "over": "max(s, d) * 0.5 + 0.02",

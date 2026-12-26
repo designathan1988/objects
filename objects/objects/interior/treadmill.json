@@ -3,7 +3,7 @@
  "name": {"pt": "Esteira", "en": "Treadmill"},
  "group": "interior.sport",
  "place": "floor",
- "source": "Medidas de mercado: esteira de 1,80 a 2,10 m por 75 a 90 cm e 1,30 a 1,50 m de altura, lona de 45 a 55 cm por 1,30 a 1,50 m, prancha a 16-20 cm do piso, corrimão a 90 cm-1,00 m, motor sob a tampa da frente",
+ "source": "Market sizes: treadmill of 1.80 to 2.10 m by 75 to 90 cm and 1.30 to 1.50 m high, belt of 45 to 55 cm by 1.30 to 1.50 m, deck at 16-20 cm above the floor, handrail at 90 cm-1.00 m, motor under the front cover",
  "box": ["w", "h", "d"],
  "clear": {"back": 1},
  "over": 0.03,

@@ -3,7 +3,7 @@
  "name": {"pt": "Esqueleto de dinossauro", "en": "Dinosaur skeleton"},
  "group": "interior.culture",
  "place": "floor",
- "source": "Medidas de museus e de fósseis publicados: terópode bípede de 5 a 12 m de comprimento, quadril a 27% do comprimento, crânio com 12 a 14%, 10 vértebras no pescoço, 13 no tronco, 5 no quadril e 35 a 50 na cauda, 12 a 14 pares de costelas",
+ "source": "Measurements from museums and published fossils: bipedal theropod 5 to 12 m long, hip at 27% of the length, skull 12 to 14%, 10 vertebrae in the neck, 13 in the trunk, 5 in the hip and 35 to 50 in the tail, 12 to 14 pairs of ribs",
  "box": ["w", "pb + w * (0.31 + neck * 0.13)", "w * (0.26 + sway * 0.04)"],
  "clear": {"front": 1, "back": 1},
  "fixed": "yz",

@@ -3,7 +3,7 @@
  "name": {"pt": "Atenuador de impacto", "en": "Crash cushion"},
  "group": "city.barriers",
  "place": "run",
- "source": "ABNT NBR 15486 (dispositivos de contenção viária); medidas de mercado: atenuador de 2,5 a 9 m por 60 cm a 1,10 m de largura e 80 cm de altura, quadros de aço a cada 90 cm sobre trilho chumbado, cartuchos que se amassam entre eles, painéis laterais que deslizam uns sobre os outros",
+ "source": "ABNT NBR 15486 (road restraint devices); market sizes: crash cushion of 2.5 to 9 m by 60 cm to 1.10 m wide and 80 cm high, steel frames every 90 cm on an anchored rail, cartridges that crush between them, side panels that slide over one another",
  "box": ["len", "h", "w + 0.12"],
  "over": 0.03,
  "loose": true,

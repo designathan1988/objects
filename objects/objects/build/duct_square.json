@@ -3,7 +3,7 @@
  "name": {"pt": "Duto retangular", "en": "Rectangular duct"},
  "group": "build.systems",
  "place": "wall",
- "source": "Medidas de mercado: duto de chapa galvanizada de 20 x 15 a 1,00 x 0,60 m, chapa de 0,5 a 0,95 mm com vinco em X, flange de 25 a 35 mm a cada 1,20 m, apoio a cada 1,80 m ou menos, grelha a cada 1,50 a 2,50 m",
+ "source": "Market sizes: galvanised sheet duct of 20 x 15 to 1.00 x 0.60 m, sheet of 0.5 to 0.95 mm with an X crease, flange of 25 to 35 mm every 1.20 m, support every 1.80 m or less, grille every 1.50 to 2.50 m",
  "box": ["w", "h + dn", "d"],
  "mount": "max(0.1, 2.6 - h - dn)",
  "over": 0.1,

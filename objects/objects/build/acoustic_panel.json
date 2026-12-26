@@ -3,7 +3,7 @@
  "name": {"pt": "Painel acústico", "en": "Acoustic panel"},
  "group": "build.walls",
  "place": "run",
- "source": "Medidas de mercado: painel de tecido de 60 x 120 cm por 25 a 50 mm, espuma de 50 x 50 cm por 35 a 75 mm, vão de 1 a 3 cm",
+ "source": "Market sizes: fabric panel of 60 x 120 cm by 25 to 50 mm, foam of 50 x 50 cm by 35 to 75 mm, gap of 1 to 3 cm",
  "box": ["len", "h", "t"],
  "against": "wall",
  "params": [

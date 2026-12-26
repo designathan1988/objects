@@ -3,7 +3,7 @@
  "name": {"pt": "Arco de balões", "en": "Balloon arch"},
  "group": "city.events",
  "place": "ground",
- "source": "Medidas de mercado: arco de 2,40 a 5,00 m de largura por 2,20 a 3,00 m de altura, balões de látex de 28 a 46 cm em grupos de três ou quatro, um grupo a cada 30 a 42 cm, haste de PVC de 20 mm em bases de 15 kg",
+ "source": "Market sizes: arch 2.40 to 5.00 m wide by 2.20 to 3.00 m high, latex balloons of 28 to 46 cm in clusters of three or four, one cluster every 30 to 42 cm, PVC rod of 20 mm in bases of 15 kg",
  "box": ["w", "h", "4.1 * rb"],
  "fixed": "z",
  "over": 0.12,

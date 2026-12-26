@@ -3,7 +3,7 @@
  "name": {"pt": "Laje plana", "en": "Flat roof"},
  "group": "build.roofs",
  "place": "roof",
- "source": "ABNT NBR 9575 e NBR 6118: caimento de 1 a 2% para o ralo, manta, isolante e proteção mecânica de 3 cm, platibanda de 20 a 60 cm com rufo",
+ "source": "ABNT NBR 9575 and NBR 6118: fall of 1 to 2% towards the drain, membrane, insulation and mechanical protection of 3 cm, parapet of 20 to 60 cm with flashing",
  "box": ["w", "h", "d"],
  "over": 0.021,
  "params": [

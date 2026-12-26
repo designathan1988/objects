@@ -3,7 +3,7 @@
  "name": {"pt": "Ventilador industrial", "en": "Industrial fan"},
  "group": "interior.industry",
  "place": "floor",
- "source": "Medidas de mercado: ventilador de tambor de 60 cm a 1,30 m de diâmetro e 40 a 55 cm de fundo, 8.000 a 45.000 m3/h; ventilador de coluna de 60 a 75 cm com 1,40 a 2,20 m de altura; grade com vãos de até 5 cm",
+ "source": "Market sizes: drum fan 60 cm to 1.30 m in diameter and 40 to 55 cm deep, 8,000 to 45,000 m3/h; pedestal fan of 60 to 75 cm and 1.40 to 2.20 m high; grille with gaps of up to 5 cm",
  "box": ["w", "hh", "dd"],
  "clear": {"front": 1.5},
  "over": 0.12,

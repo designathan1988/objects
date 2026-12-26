@@ -3,7 +3,7 @@
  "name": {"pt": "Caixa de fibra", "en": "Fibre box"},
  "group": "city.telecom",
  "place": "ground",
- "source": "Medidas de mercado: caixa de terminação ótica de 22 x 32 x 11 cm a 35 x 45 x 16 cm para 8, 16 ou 32 clientes, tampa articulada embaixo com dois fechos, divisor ótico e bandeja de emendas, reserva de cabo em cruzeta de 60 cm; presa ao poste ou em pedestal de 90 cm a 1,20 m",
+ "source": "Market sizes: optical termination box of 22 x 32 x 11 cm to 35 x 45 x 16 cm for 8, 16 or 32 customers, cover hinged at the bottom with two latches, optical splitter and splice tray, spare cable on a cross of 60 cm; fixed to the pole or on a pedestal of 90 cm to 1.20 m",
  "box": ["kind == 0 ? 0.72 : bw_ + 0.14", "h", "kind == 0 ? 0.5 : bd + 0.14"],
  "fixed": "xz",
  "over": 0.06,

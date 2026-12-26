@@ -3,7 +3,7 @@
  "name": {"pt": "Cadeira", "en": "Chair"},
  "group": "interior.dining",
  "place": "floor",
- "source": "Medidas de mercado: assento a 45 cm por 40 a 48 cm, encosto até 80 a 90 cm inclinado de 5 a 10 graus, pé de 3 a 4 cm",
+ "source": "Market sizes: seat at 45 cm by 40 to 48 cm, back up to 80 to 90 cm tilted 5 to 10 degrees, leg of 3 to 4 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.5},
  "over": 0.03,

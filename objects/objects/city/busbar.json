@@ -3,7 +3,7 @@
  "name": {"pt": "Barramento", "en": "Substation busbar"},
  "group": "city.power",
  "place": "ground",
- "source": "Medidas usuais: barramento rígido de tubo de alumínio de 80 a 160 mm sobre isoladores de pedestal, fases a cada 1,50 a 3 m, pórticos a cada 5 a 7 m, condutor a 4,50 a 6 m do chão; seccionadora com lâmina de 1,40 a 2 m; cores usuais das fases: azul, branco e vermelho",
+ "source": "Usual sizes: rigid busbar of aluminium tube of 80 to 160 mm on post insulators, phases every 1.50 to 3 m, gantries every 5 to 7 m, conductor 4.50 to 6 m above the ground; disconnector with a blade of 1.40 to 2 m; usual phase colours: blue, white and red",
  "box": ["l", "h + (blade ? 0.06 : 0)", "d"],
  "over": 0.12,
  "loose": true,

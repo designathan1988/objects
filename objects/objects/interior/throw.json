@@ -3,7 +3,7 @@
  "name": {"pt": "Manta", "en": "Throw"},
  "group": "interior.decor",
  "place": "surface",
- "source": "Medidas de mercado: manta de 1,30 x 1,70 m e 1,50 x 2,00 m, 5 a 8 mm de espessura; dobrada fica com 45 x 35 cm e 1,5 a 2 cm por dobra; franja de 6 a 10 cm",
+ "source": "Market sizes: throw of 1.30 x 1.70 m and 1.50 x 2.00 m, 5 to 8 mm thick; folded it is 45 x 35 cm and 1.5 to 2 cm per fold; fringe of 6 to 10 cm",
  "box": ["w", "form == 0 ? 0.021 * layers + 0.006 : form == 1 ? roll : back + 0.02", "form == 0 ? d : form == 1 ? roll : zlen"],
  "fixed": "y",
  "over": "form == 2 ? w / 2 + 0.02 : 0.02",

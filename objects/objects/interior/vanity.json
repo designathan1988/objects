@@ -3,7 +3,7 @@
  "name": {"pt": "Penteadeira", "en": "Vanity"},
  "group": "interior.bedroom",
  "place": "floor",
- "source": "Medidas de mercado: tampo a 75 cm por 80 cm a 1,40 m e 40 a 50 cm de fundo, espelho com centro a 1,15-1,20 m, banqueta a 45 cm, luz dos dois lados do rosto em 3.000 a 4.000 K",
+ "source": "Market sizes: top at 75 cm by 80 cm to 1.40 m and 40 to 50 cm deep, mirror with its centre at 1.15-1.20 m, stool at 45 cm, light on both sides of the face at 3,000 to 4,000 K",
  "box": ["w", "top_y", "deep"],
  "clear": {"front": 0.6},
  "over": 0.035,

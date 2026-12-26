@@ -3,7 +3,7 @@
  "name": {"pt": "Pilha de pneus", "en": "Tyre stack"},
  "group": "interior.industry",
  "place": "floor",
- "source": "Medidas de mercado: pneu de passeio 205/55 R16 com 63 cm de diâmetro por 20,5 cm, de camionete 265/70 R16 com 78 cm por 26 cm; pilhas de até 1,60 m",
+ "source": "Market sizes: car tyre 205/55 R16, 63 cm in diameter by 20.5 cm, pickup tyre 265/70 R16, 78 cm by 26 cm; stacks of up to 1.60 m",
  "box": ["w", "ny * tw", "d"],
  "over": 0.03,
  "loose": true,

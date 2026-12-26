@@ -3,7 +3,7 @@
  "name": {"pt": "Alarme", "en": "Alarm"},
  "group": "build.systems",
  "place": "wall",
- "source": "Medidas de mercado: sirene com luz de 18 a 30 cm a 2,20 m ou mais do piso, 90 a 120 dB; teclado de 12 a 16 cm a 1,40 m; ABNT NBR 17240: acionador manual de incêndio vermelho, entre 90 cm e 1,35 m do piso",
+ "source": "Market sizes: siren with light of 18 to 30 cm at 2.20 m or more above the floor, 90 to 120 dB; keypad of 12 to 16 cm at 1.40 m; ABNT NBR 17240: red manual fire call point, between 90 cm and 1.35 m above the floor",
  "box": ["w", "form == 2 && sign ? hf + 0.08 + max(w, 0.15) : hf", "d"],
  "mount": "form == 0 ? 2.25 : form == 1 ? 1.3 : 1.1",
  "fixed": "z",

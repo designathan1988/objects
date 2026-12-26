@@ -3,7 +3,7 @@
  "name": {"pt": "Canteiro de árvore", "en": "Tree pit"},
  "group": "city.street",
  "place": "ground",
- "source": "NBR 9050: vãos da grelha de até 15 mm, faixa livre de 1,20 m ao lado; Medidas de mercado: canteiro de 1,20 x 1,20 m ou mais, abertura de 35 a 60 cm para o tronco, borda de até 15 cm",
+ "source": "NBR 9050: gaps of the grating of up to 15 mm, clear strip of 1.20 m beside it; Market sizes: planting bed of 1.20 x 1.20 m or more, opening of 35 to 60 cm for the trunk, edge of up to 15 cm",
  "box": ["w", "hb", "d"],
  "cut": {"w": "w - 0.03", "d": "d - 0.03"},
  "below": 0.12,

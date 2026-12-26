@@ -3,7 +3,7 @@
  "name": {"pt": "Trevo", "en": "Clover"},
  "group": "nature.plants",
  "place": "ground",
- "source": "Medidas usuais: trevo-branco de 5 a 20 cm de altura, folíolos de 1 a 2,5 cm, flores em bola de 1,5 a 2 cm",
+ "source": "Usual sizes: white clover 5 to 20 cm high, leaflets of 1 to 2.5 cm, ball-shaped flowers of 1.5 to 2 cm",
  "box": ["w", "h", "d"],
  "over": "0.055 + 0.32 * size_",
  "loose": true,

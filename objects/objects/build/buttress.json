@@ -3,7 +3,7 @@
  "name": {"pt": "Contraforte", "en": "Buttress"},
  "group": "build.structure",
  "place": "structure",
- "source": "Referência clássica: contraforte de alvenaria com recuos cobertos por pedra inclinada; base de 1/4 a 1/3 da altura",
+ "source": "Classical reference: masonry buttress with set-backs capped by sloping stone; base of 1/4 to 1/3 of the height",
  "box": ["w", "h", "d"],
  "against": "outside",
  "over": 0.08,

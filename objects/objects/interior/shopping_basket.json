@@ -3,7 +3,7 @@
  "name": {"pt": "Cesta de compras", "en": "Shopping basket"},
  "group": "interior.shop",
  "place": "floor",
- "source": "Medidas de mercado: cesta de 20 a 28 litros, 43 a 48 cm por 29 a 33 cm e 22 a 26 cm de altura, alças que dobram, passo de 4 a 5 cm na pilha",
+ "source": "Market sizes: basket of 20 to 28 litres, 43 to 48 cm by 29 to 33 cm and 22 to 26 cm high, folding handles, spacing of 4 to 5 cm in the stack",
  "box": ["w", "h + pitch * (pile - 1)", "d"],
  "over": 0.05,
  "params": [

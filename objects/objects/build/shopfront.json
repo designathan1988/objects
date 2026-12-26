@@ -3,7 +3,7 @@
  "name": {"pt": "Vitrine", "en": "Shopfront"},
  "group": "build.facade",
  "place": "facade",
- "source": "Medidas de mercado: vitrine de 2,50 a 6,00 m por 2,60 a 3,20 m, embasamento de 15 a 45 cm, letreiro de 50 a 80 cm, porta de 90 cm ou mais, vidro laminado (NBR 7199)",
+ "source": "Market sizes: shop window of 2.50 to 6.00 m by 2.60 to 3.20 m, base of 15 to 45 cm, sign of 50 to 80 cm, door of 90 cm or more, laminated glass (NBR 7199)",
  "box": ["w", "h", "d"],
  "cut": {"w": "w", "h": "h"},
  "clear": {"front": 1.2},

@@ -3,7 +3,7 @@
  "name": {"pt": "Escrivaninha", "en": "Desk"},
  "group": "interior.office",
  "place": "floor",
- "source": "Medidas de mercado: tampo de 25 a 30 mm a 73-76 cm do piso, 60 a 80 cm de fundo, 1,20 a 1,60 m por pessoa, gaveteiro de 40 a 45 cm; vão livre para as pernas de 60 cm",
+ "source": "Market sizes: top of 25 to 30 mm at 73-76 cm above the floor, 60 to 80 cm deep, 1.20 to 1.60 m per person, drawer unit of 40 to 45 cm; clear legroom of 60 cm",
  "box": ["w", "h", "d"],
  "clear": {"back": 0.8},
  "over": "pc ? 0.47 : 0.035",

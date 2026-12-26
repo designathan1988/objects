@@ -3,7 +3,7 @@
  "name": {"pt": "Castiçal", "en": "Candle stand"},
  "group": "interior.worship",
  "place": "floor",
- "source": "Medidas de mercado: castiçal de piso de 90 cm a 1,60 m, vela de altar de 6 a 8 cm por 30 a 60 cm, candelabro de 3, 5 ou 7 velas a cada 9 a 14 cm, velário com copos de 6 cm a cada 9 cm em degraus de 10 cm",
+ "source": "Market sizes: floor candlestick of 90 cm to 1.60 m, altar candle of 6 to 8 cm by 30 to 60 cm, candelabrum of 3, 5 or 7 candles every 9 to 14 cm, votive stand with cups of 6 cm every 9 cm in steps of 10 cm",
  "box": ["form == 0 ? base_ : w", "h", "form == 2 ? 0.2 + 0.1 * tiers : base_"],
  "fixed": "z",
  "over": 0.02,

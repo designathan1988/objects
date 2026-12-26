@@ -3,7 +3,7 @@
  "name": {"pt": "Lixeiras seletivas", "en": "Recycling bins"},
  "group": "city.street",
  "place": "ground",
- "source": "Resolução CONAMA 275/2001: azul papel, vermelho plástico, verde vidro, amarelo metal, marrom orgânico, cinza geral; Medidas de mercado: cesto de 50 a 80 litros com 40 a 50 cm de largura; NBR 9050: boca entre 40 cm e 1,20 m do piso",
+ "source": "CONAMA Resolution 275/2001: blue paper, red plastic, green glass, yellow metal, brown organic, grey general; Market sizes: basket of 50 to 80 litres 40 to 50 cm wide; NBR 9050: opening between 40 cm and 1.20 m above the floor",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.7},
  "over": 0.045,

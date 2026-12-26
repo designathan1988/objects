@@ -3,7 +3,7 @@
  "name": {"pt": "Passarela", "en": "Footbridge"},
  "group": "build.structure",
  "place": "structure",
- "source": "ABNT NBR 9050 e NBR 7188: largura livre de 1,20 m ou mais, carga de multidão de 5 kN/m2, altura livre de 5,50 m sobre rodovia, guarda-corpo de 1,10 m",
+ "source": "ABNT NBR 9050 and NBR 7188: clear width of 1.20 m or more, crowd load of 5 kN/m2, clear height of 5.50 m over a highway, guard rail of 1.10 m",
  "box": ["w", "h + 1.14", "d"],
  "below": "kind == 2 ? 0.1 : 0",
  "over": 0.1,

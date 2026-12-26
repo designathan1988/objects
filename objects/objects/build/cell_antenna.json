@@ -3,7 +3,7 @@
  "name": {"pt": "Antena de celular", "en": "Cell antenna"},
  "group": "build.roof_gear",
  "place": "roof",
- "source": "Medidas de mercado: painel de setor de 1,30 a 2,00 m por 25 a 40 cm, três setores a 120 graus, inclinação de 0 a 10 graus, rádio remoto de 40 x 30 x 15 cm junto ao painel, mastro de 4 a 9 polegadas, para-raios e luz de topo",
+ "source": "Market sizes: sector panel of 1.30 to 2.00 m by 25 to 40 cm, three sectors at 120 degrees, tilt of 0 to 10 degrees, remote radio unit of 40 x 30 x 15 cm next to the panel, mast of 4 to 9 inches, lightning rod and top light",
  "box": ["w", "h", "w"],
  "over": "0.12 + pn * 0.12",
  "loose": true,

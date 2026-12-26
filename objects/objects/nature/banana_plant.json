@@ -3,7 +3,7 @@
  "name": {"pt": "Bananeira", "en": "Banana plant"},
  "group": "nature.plants",
  "place": "ground",
- "source": "Medidas usuais: bananeira de 2,00 a 6,00 m, falso caule de 15 a 30 cm, folhas de 1,50 a 3,00 m por 50 a 70 cm rasgadas pelo vento, cacho de 6 a 12 pencas com 60 cm a 1,20 m",
+ "source": "Usual sizes: banana plant of 2.00 to 6.00 m, false stem of 15 to 30 cm, leaves of 1.50 to 3.00 m by 50 to 70 cm torn by the wind, bunch of 6 to 12 hands measuring 60 cm to 1.20 m",
  "box": ["w", "h", "w"],
  "over": "0.28 + 0.05 * h",
  "loose": true,

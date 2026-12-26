@@ -3,7 +3,7 @@
  "name": {"pt": "Cômoda", "en": "Chest of drawers"},
  "group": "interior.bedroom",
  "place": "floor",
- "source": "Medidas de mercado: cômoda de 80 cm a 1,60 m por 45 a 50 cm e 75 cm a 1,00 m de altura, gaveta de 14 a 25 cm, frente de 18 mm com folga de 3 mm",
+ "source": "Market sizes: chest of drawers of 80 cm to 1.60 m by 45 to 50 cm and 75 cm to 1.00 m high, drawer of 14 to 25 cm, front of 18 mm with a gap of 3 mm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.7},
  "over": 0.035,

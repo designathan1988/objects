@@ -3,7 +3,7 @@
  "name": {"pt": "Manômetro", "en": "Pressure gauge"},
  "group": "city.water",
  "place": "ground",
- "source": "Medidas usuais: manômetro de 63 a 250 mm de mostrador com caixa de inox, ponteiro que varre 270 graus, sifão em rabo de porco e torneira de bloqueio de 1/2 polegada, montado entre 1,20 e 1,60 m do chão para leitura em pé",
+ "source": "Usual sizes: pressure gauge with a dial of 63 to 250 mm in a stainless case, pointer that sweeps 270 degrees, pigtail siphon and shut-off cock of 1/2 inch, mounted between 1.20 and 1.60 m above the ground to be read standing",
  "box": ["max((many - 1) * gp + sz_, (many - 1) * gp + 0.5)", "h", "0.42"],
  "fixed": "xz",
  "over": 0.02,

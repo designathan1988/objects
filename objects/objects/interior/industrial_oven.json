@@ -3,7 +3,7 @@
  "name": {"pt": "Forno industrial", "en": "Commercial oven"},
  "group": "interior.restaurant",
  "place": "floor",
- "source": "Medidas de mercado: forno combinado de 6 a 10 GN com 85 a 90 cm por 75 a 85 cm; forno de lastro para pizza com câmara de 90 cm a 1,30 m de largura e 18 a 20 cm de altura, 1 a 3 câmaras, até 350-450 graus",
+ "source": "Market sizes: combi oven of 6 to 10 GN measuring 85 to 90 cm by 75 to 85 cm; deck oven for pizza with a chamber 90 cm to 1.30 m wide and 18 to 20 cm high, 1 to 3 chambers, up to 350-450 degrees",
  "box": ["w", "h", "d"],
  "clear": {"front": 1.0},
  "over": 0.05,

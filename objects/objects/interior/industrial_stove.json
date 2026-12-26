@@ -3,7 +3,7 @@
  "name": {"pt": "Fogão industrial", "en": "Commercial range"},
  "group": "interior.restaurant",
  "place": "floor",
- "source": "Medidas de mercado: fogão industrial de 2 a 8 bocas com grelha de 30 a 40 cm, 80 a 90 cm de altura por 80 a 90 cm de fundo, queimador de 7 a 12 kW, forno de 60 a 100 litros",
+ "source": "Market sizes: commercial range with 2 to 8 burners and grates of 30 to 40 cm, 80 to 90 cm high by 80 to 90 cm deep, burner of 7 to 12 kW, oven of 60 to 100 litres",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.9},
  "over": 0.26,

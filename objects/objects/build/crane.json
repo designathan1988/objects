@@ -3,7 +3,7 @@
  "name": {"pt": "Grua", "en": "Tower crane"},
  "group": "build.lot_special",
  "place": "ground",
- "source": "Medidas de mercado: grua de torre com lança de 20 a 60 m e contralança de 7 a 15 m, torre treliçada de 1,20 a 2,00 m em módulos de 3,00 m, base em cruz de 3,20 a 6,00 m com lastro de concreto, giro de 360 graus; luz vermelha no topo",
+ "source": "Market sizes: tower crane with a jib of 20 to 60 m and a counter-jib of 7 to 15 m, lattice tower of 1.20 to 2.00 m in 3.00 m modules, cross-shaped base of 3.20 to 6.00 m with concrete ballast, slewing of 360 degrees; red light at the top",
  "box": ["w", "h", "d"],
  "over": 0.62,
  "loose": true,

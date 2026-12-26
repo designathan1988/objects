@@ -3,7 +3,7 @@
  "name": {"pt": "Cascalho", "en": "Gravel"},
  "group": "nature.ground",
  "place": "ground",
- "source": "Medidas usuais: brita 1 e 2 de 10 a 25 mm, brita 3 de 25 a 50 mm, cascalho de 5 a 80 mm; 1.500 kg por metro cúbico, talude natural de 35 a 40 graus",
+ "source": "Usual sizes: crushed stone no. 1 and 2 of 10 to 25 mm, no. 3 of 25 to 50 mm, gravel of 5 to 80 mm; 1,500 kg per cubic metre, natural slope of 35 to 40 degrees",
  "box": ["w", "h", "d"],
  "below": 0.03,
  "over": "0.06 + 0.2 * max(w, d)",

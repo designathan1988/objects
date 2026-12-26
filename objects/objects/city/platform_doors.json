@@ -3,7 +3,7 @@
  "name": {"pt": "Portas de plataforma", "en": "Platform screen doors"},
  "group": "city.transit",
  "place": "ground",
- "source": "Medidas de mercado: porta de 1,80 a 2,20 m a cada 4 a 7 m, conforme o trem, painel de 2,50 a 3,00 m de altura ou meia altura de 1,30 a 1,50 m, caixa de operação de 35 cm, vidro temperado laminado (NBR 7199); ABNT NBR 9050: faixa de sinalização entre 90 cm e 1,00 m",
+ "source": "Market sizes: door of 1.80 to 2.20 m every 4 to 7 m, according to the train, panel 2.50 to 3.00 m high or half height of 1.30 to 1.50 m, operating box of 35 cm, laminated tempered glass (NBR 7199); ABNT NBR 9050: marking strip between 90 cm and 1.00 m",
  "box": ["w", "h", "0.34"],
  "clear": {"front": 1, "back": 0.3},
  "fixed": "z",

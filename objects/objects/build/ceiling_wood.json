@@ -3,7 +3,7 @@
  "name": {"pt": "Forro de madeira", "en": "Timber ceiling"},
  "group": "build.finishes",
  "place": "area",
- "source": "Medidas de mercado: lambri de 7 a 15 cm por 10 mm, macho e fêmea, sobre ripas a cada 50 cm, meia-cana junto à parede",
+ "source": "Market sizes: boarding of 7 to 15 cm by 10 mm, tongue and groove, on battens every 50 cm, half-round moulding along the wall",
  "box": ["w", "h", "d"],
  "mount": 2.5,
  "rest": "ceiling",

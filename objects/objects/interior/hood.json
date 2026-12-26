@@ -3,7 +3,7 @@
  "name": {"pt": "Coifa", "en": "Range hood"},
  "group": "interior.kitchen",
  "place": "floor",
- "source": "Medidas de mercado: largura igual ou maior que a do fogão (60, 75, 90 ou 120 cm), 65 a 75 cm acima das bocas, duto de 15 a 25 cm até o forro; de ilha, 5 a 10 cm maior; slim com 6 a 8 cm de altura",
+ "source": "Market sizes: width equal to or greater than that of the cooker (60, 75, 90 or 120 cm), 65 to 75 cm above the burners, duct of 15 to 25 cm up to the ceiling; island one, 5 to 10 cm larger; slim one 6 to 8 cm high",
  "box": ["w", "form == 2 ? 0.12 : h", "d"],
  "against": "inside",
  "mount": 1.6,

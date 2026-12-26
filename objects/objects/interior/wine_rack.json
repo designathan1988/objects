@@ -3,7 +3,7 @@
  "name": {"pt": "Adega", "en": "Wine rack"},
  "group": "interior.shop",
  "place": "floor",
- "source": "Medidas de mercado: garrafa de 75 mm por 30 cm deitada, nicho de 10 a 12 cm, profundidade de 30 a 35 cm, adega climatizada de 60 a 70 cm com porta de vidro a 12-16 graus",
+ "source": "Market sizes: bottle of 75 mm by 30 cm lying down, niche of 10 to 12 cm, depth of 30 to 35 cm, wine fridge of 60 to 70 cm with a glass door at 12-16 degrees",
  "box": ["w", "h", "dd"],
  "clear": {"front": 0.7},
  "over": 0.075,

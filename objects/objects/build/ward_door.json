@@ -3,7 +3,7 @@
  "name": {"pt": "Porta hospitalar", "en": "Hospital door"},
  "group": "build.doors",
  "place": "opening",
- "source": "Medidas de mercado: porta hospitalar de 1,20 a 1,60 m, visor a partir de 1 m, chapa de proteção de 30 a 40 cm e barra bate-maca a 90 cm; folha desigual quando estreita",
+ "source": "Market sizes: hospital door of 1.20 to 1.60 m, vision panel from 1 m up, protection plate of 30 to 40 cm and stretcher bumper rail at 90 cm; unequal leaves when narrow",
  "box": ["w + 2 * cs - 0.024", "h + cs - 0.012", "wall + 0.024"],
  "cut": {"w": "w", "h": "h"},
  "clear": {"front": "la", "back": "la"},

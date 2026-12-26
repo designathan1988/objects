@@ -3,7 +3,7 @@
  "name": {"pt": "Placar", "en": "Scoreboard"},
  "group": "interior.sport",
  "place": "floor",
- "source": "Medidas de mercado: placar eletrônico de 1,20 a 3,00 m por 80 cm a 1,60 m e 8 a 12 cm de fundo, dígitos de 15 a 30 cm legíveis a 50 a 100 m, pendurado de 2,50 a 4,00 m do piso; placar de pé com rodízios e tela a 1,00 m do piso",
+ "source": "Market sizes: electronic scoreboard of 1.20 to 3.00 m by 80 cm to 1.60 m and 8 to 12 cm deep, digits of 15 to 30 cm legible at 50 to 100 m, hung at 2.50 to 4.00 m above the floor; standing scoreboard with castors and the screen at 1.00 m above the floor",
  "box": ["w", "foot_h + h", "form == 0 ? d : 0.62"],
  "clear": {"front": 1},
  "against": "inside",

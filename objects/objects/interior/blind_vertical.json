@@ -3,7 +3,7 @@
  "name": {"pt": "Persiana vertical", "en": "Vertical blind"},
  "group": "interior.decor",
  "place": "surface",
- "source": "Medidas de mercado: persiana vertical com lâminas de tecido de 89 ou 127 mm e 0,5 mm, sobrepostas 1 a 2 cm, peso de 3 cm no pé, trilho de 40 x 25 mm, até 5,00 m de largura e 3,00 m de altura",
+ "source": "Market sizes: vertical blind with fabric vanes of 89 or 127 mm and 0.5 mm, overlapping 1 to 2 cm, weight of 3 cm at the foot, rail of 40 x 25 mm, up to 5.00 m wide and 3.00 m high",
  "box": ["w", "h", "bv * 0.9 + 0.02"],
  "against": "inside",
  "mount": "up",

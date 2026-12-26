@@ -3,7 +3,7 @@
  "name": {"pt": "Armário de parede", "en": "Wall cabinet"},
  "group": "interior.kitchen",
  "place": "floor",
- "source": "Medidas de mercado: módulo de 40 a 90 cm por 32 a 38 cm de fundo e 60 a 90 cm de altura, pendurado a 1,45 m do piso (55 cm acima do tampo), topo a 2,15 m, prateleiras a cada 30 a 35 cm",
+ "source": "Market sizes: module of 40 to 90 cm by 32 to 38 cm deep and 60 to 90 cm high, hung at 1.45 m above the floor (55 cm above the worktop), top at 2.15 m, shelves every 30 to 35 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.5},
  "against": "inside",

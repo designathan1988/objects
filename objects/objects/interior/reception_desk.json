@@ -3,7 +3,7 @@
  "name": {"pt": "Balcão de recepção", "en": "Reception desk"},
  "group": "interior.office",
  "place": "floor",
- "source": "Medidas de mercado: balcão a 1,05-1,15 m do piso, mesa de trabalho a 74 cm, 70 a 90 cm de fundo; ABNT NBR 9050: trecho acessível de 90 cm de largura, a 75-85 cm do piso, com vão livre de 73 cm de altura por 30 cm de fundo",
+ "source": "Market sizes: counter 1.05-1.15 m above the floor, work desk at 74 cm, 70 to 90 cm deep; ABNT NBR 9050: accessible section 90 cm wide, 75-85 cm above the floor, with a clear space 73 cm high by 30 cm deep",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.9, "back": 0.9},
  "over": "pc ? max(0.05, 1.2 - h) : 0.04",

@@ -3,7 +3,7 @@
  "name": {"pt": "Pinheiro", "en": "Pine"},
  "group": "nature.trees",
  "place": "ground",
- "source": "Medidas usuais: pinheiro (pínus) com 10 a 25 m de altura, copa cônica de 4 a 8 m, tronco reto de 30 a 60 cm, um andar de galhos por ano",
+ "source": "Usual sizes: pine 10 to 25 m high, conical crown of 4 to 8 m, straight trunk of 30 to 60 cm, one tier of branches per year",
  "box": ["w + 2 * abs(tan(lean)) * h", "h", "w"],
  "below": 0.06,
  "over": "0.3 + 0.65 * cs",

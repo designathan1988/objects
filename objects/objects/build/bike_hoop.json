@@ -3,7 +3,7 @@
  "name": {"pt": "Paraciclo", "en": "Bicycle stand"},
  "group": "build.lot_access",
  "place": "ground",
- "source": "Medidas de mercado: paraciclo em U invertido de 75 x 75 cm em tubo de 2 pol., 80 cm a 1,00 m entre peças, duas bicicletas por peça; onda com arcos a cada 60 cm",
+ "source": "Market sizes: inverted U rack of 75 x 75 cm in 2 in tube, 80 cm to 1.00 m between pieces, two bicycles per piece; wave type with arches every 60 cm",
  "box": ["w", "h", "form == 1 ? 0.12 : d"],
  "clear": {"front": 1, "back": 1},
  "over": 0.03,

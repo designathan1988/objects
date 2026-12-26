@@ -3,7 +3,7 @@
  "name": {"pt": "Prateleira de parede", "en": "Wall shelf"},
  "group": "interior.living",
  "place": "floor",
- "source": "Medidas de mercado: 15 a 30 cm de profundidade, tábua de 25 a 40 mm, suporte a cada 60 a 80 cm, 28 a 35 cm entre prateleiras, primeira a 1,20 - 1,40 m do piso",
+ "source": "Market sizes: 15 to 30 cm deep, board of 25 to 40 mm, bracket every 60 to 80 cm, 28 to 35 cm between shelves, the first 1.20 - 1.40 m above the floor",
  "box": ["w", "h", "d"],
  "against": "inside",
  "mount": 1.15,

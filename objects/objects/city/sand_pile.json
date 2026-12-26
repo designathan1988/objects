@@ -3,7 +3,7 @@
  "name": {"pt": "Monte de areia", "en": "Sand pile"},
  "group": "city.works",
  "place": "ground",
- "source": "Medidas de mercado: caminhão de 5 a 12 m3 por descarga, talude natural de 30 a 35 graus, altura de 1,00 a 2,00 m; cercadura de tábuas de 20 a 30 cm para a chuva não levar",
+ "source": "Market sizes: lorry of 5 to 12 m3 per load, natural slope of 30 to 35 degrees, height of 1.00 to 2.00 m; surround of boards of 20 to 30 cm so that the rain does not wash it away",
  "box": ["w", "h", "d"],
  "below": 0.05,
  "over": 1.1,

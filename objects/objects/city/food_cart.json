@@ -3,7 +3,7 @@
  "name": {"pt": "Carrinho de comida", "en": "Food cart"},
  "group": "city.street",
  "place": "ground",
- "source": "Medidas de mercado: carrinho de 1,20 a 2,00 m por 70 a 90 cm, balcão a 95 cm, roda de 60 a 66 cm, cobertura a 2,10 m ou mais, chapa a gás de 60 x 45 cm",
+ "source": "Market sizes: cart of 1.20 to 2.00 m by 70 to 90 cm, counter at 95 cm, wheel of 60 to 66 cm, cover at 2.10 m or more, gas griddle of 60 x 45 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.8, "back": 0.8},
  "over": 0.08,

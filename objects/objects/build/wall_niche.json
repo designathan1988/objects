@@ -3,7 +3,7 @@
  "name": {"pt": "Nicho de parede", "en": "Wall niche"},
  "group": "build.walls",
  "place": "run",
- "source": "Medidas de mercado: nicho de 30 a 60 cm de largura, 20 a 40 cm de altura e 10 a 20 cm de profundidade, com borda de pedra de 2 cm",
+ "source": "Market sizes: niche 30 to 60 cm wide, 20 to 40 cm high and 10 to 20 cm deep, with a stone edge of 2 cm",
  "box": ["len", "h", "t"],
  "params": [
   {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.2, "max": 4, "step": 0.001, "default": 2.7, "handle": {"axis": "y", "still": "floor"}},

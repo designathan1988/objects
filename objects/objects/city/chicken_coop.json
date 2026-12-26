@@ -3,7 +3,7 @@
  "name": {"pt": "Galinheiro", "en": "Henhouse"},
  "group": "city.farm",
  "place": "ground",
- "source": "Medidas de mercado: 3 a 4 galinhas por m² no abrigo e 1 a 2 m² de cercado para cada uma, piso erguido 40 a 60 cm, ninho de 30 x 35 x 35 cm para 4 galinhas, portinhola de 30 x 40 cm, tela de 1,80 m",
+ "source": "Market sizes: 3 to 4 hens per m² in the shelter and 1 to 2 m² of run for each one, floor raised 40 to 60 cm, nest of 30 x 35 x 35 cm for 4 hens, small hatch of 30 x 40 cm, netting of 1.80 m",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.8},
  "over": 0.05,

@@ -3,7 +3,7 @@
  "name": {"pt": "Câmara fria", "en": "Cold room"},
  "group": "interior.restaurant",
  "place": "floor",
- "source": "Medidas de mercado: câmara modular com painel de 8 a 10 cm a cada 1,15 m, 2,20 a 2,60 m de altura, porta de 80 cm a 1,00 m por 1,90 m com cortina de tiras, 0 a 4 graus ou -18 graus",
+ "source": "Market sizes: modular cold room with panels of 8 to 10 cm every 1.15 m, 2.20 to 2.60 m high, door of 80 cm to 1.00 m by 1.90 m with a strip curtain, 0 to 4 degrees or -18 degrees",
  "box": ["w", "h", "d"],
  "clear": {"front": 1.0},
  "over": "leaf_ == 1 && w < 2.9 ? 0.75 : 0.2",

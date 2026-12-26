@@ -3,7 +3,7 @@
  "name": {"pt": "Caixa eletrônico", "en": "Cash machine"},
  "group": "interior.shop",
  "place": "floor",
- "source": "ABNT NBR 15250 (acessibilidade em caixa de autoatendimento bancário); medidas de mercado: 60 a 75 cm por 55 a 90 cm e 1,40 a 1,70 m, tela de 15 a 19 polegadas, teclado a 90 cm do piso",
+ "source": "ABNT NBR 15250 (accessibility of bank self-service machines); market sizes: 60 to 75 cm by 55 to 90 cm and 1.40 to 1.70 m, screen of 15 to 19 inches, keypad 90 cm above the floor",
  "box": ["w", "h", "d"],
  "clear": {"front": 1.2},
  "params": [

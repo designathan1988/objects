@@ -3,7 +3,7 @@
  "name": {"pt": "Micro-ondas", "en": "Microwave"},
  "group": "interior.kitchen",
  "place": "floor",
- "source": "Medidas de mercado: 20 a 32 litros: 45 a 54 cm de largura, 26 a 32 cm de altura e 33 a 42 cm de fundo, prato giratório de 25 a 32 cm; na bancada (90 cm) ou em nicho",
+ "source": "Market sizes: 20 to 32 litres: 45 to 54 cm wide, 26 to 32 cm high and 33 to 42 cm deep, turntable of 25 to 32 cm; on the counter (90 cm) or in a niche",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.5},
  "mount": 0.9,

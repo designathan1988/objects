@@ -3,7 +3,7 @@
  "name": {"pt": "Pilar composto", "en": "Compound column"},
  "group": "build.structure",
  "place": "structure",
- "source": "ABNT NBR 8800: pilar treliçado com 2 ou 4 perfis ligados por diagonais ou chapas",
+ "source": "ABNT NBR 8800: latticed column with 2 or 4 sections joined by diagonals or plates",
  "box": ["w", "h", "d"],
  "over": 0.06,
  "params": [

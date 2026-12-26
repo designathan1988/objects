@@ -3,7 +3,7 @@
  "name": {"pt": "Detector de metais", "en": "Metal detector"},
  "group": "interior.security_transit",
  "place": "floor",
- "source": "Medidas de mercado: pórtico de 88 a 95 cm de largura externa, passagem livre de 70 a 76 cm por 2,00 m, 2,15 a 2,25 m de altura e 50 a 60 cm de fundo, 6 a 33 zonas, painel de comando no alto, colunas de luz",
+ "source": "Market sizes: archway of 88 to 95 cm in outer width, clear passage of 70 to 76 cm by 2.00 m, 2.15 to 2.25 m high and 50 to 60 cm deep, 6 to 33 zones, control panel at the top, light columns",
  "box": ["w", "h", "d"],
  "clear": {"front": 1.0, "back": 1.0},
  "over": "ramp ? 0.17 : 0.08",

@@ -3,7 +3,7 @@
  "name": {"pt": "Quadro elétrico", "en": "Distribution board"},
  "group": "build.systems",
  "place": "wall",
- "source": "Medidas de mercado: quadro de 12 a 70 disjuntores padrão DIN, módulo de 18 mm e fileiras a cada 15 cm, 9 a 25 cm de fundo, eixo a 1,50 m do piso; ABNT NBR 5410 pede barreira interna, identificação dos circuitos e aviso",
+ "source": "Market sizes: board of 12 to 70 DIN-standard circuit breakers, module of 18 mm and rows every 15 cm, 9 to 25 cm deep, centre line 1.50 m above the floor; ABNT NBR 5410 requires an inner barrier, identification of the circuits and a warning",
  "box": ["w", "h + (ducts ? up : 0)", "d"],
  "mount": "max(0.2, 1.5 - h / 2)",
  "params": [

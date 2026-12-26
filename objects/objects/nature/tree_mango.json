@@ -3,7 +3,7 @@
  "name": {"pt": "Mangueira", "en": "Mango tree"},
  "group": "nature.trees",
  "place": "ground",
- "source": "Medidas usuais: mangueira adulta com 8 a 20 m de altura, copa densa e redonda de 8 a 15 m, tronco de 50 a 90 cm; manga de 8 a 14 cm",
+ "source": "Usual sizes: mature mango tree 8 to 20 m high, dense round crown of 8 to 15 m, trunk of 50 to 90 cm; mango of 8 to 14 cm",
  "box": ["w + 2 * abs(tan(lean)) * h", "h", "w"],
  "below": 0.06,
  "over": "0.3 + 0.65 * cs",

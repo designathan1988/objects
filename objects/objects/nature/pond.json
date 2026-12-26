@@ -3,7 +3,7 @@
  "name": {"pt": "Laguinho", "en": "Garden pond"},
  "group": "nature.ground",
  "place": "ground",
- "source": "Medidas usuais: laguinho de 40 a 90 cm de profundidade (60 cm ou mais com peixes), manta de vedação, borda de pedras de 25 a 50 cm, um terço da água coberto por plantas",
+ "source": "Usual sizes: small pond 40 to 90 cm deep (60 cm or more with fish), waterproof liner, border of stones of 25 to 50 cm, a third of the water covered by plants",
  "box": ["w", "0.2 * stone_ + 0.05", "d"],
  "cut": {"w": "2 * a", "d": "2 * b"},
  "below": "deep + 0.03",

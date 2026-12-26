@@ -3,7 +3,7 @@
  "name": {"pt": "Guarda-sol de praia", "en": "Beach umbrella"},
  "group": "city.waterfront",
  "place": "ground",
- "source": "Medidas de mercado: guarda-sol de praia de 1,60 a 2,60 m de diâmetro e 1,90 a 2,40 m de altura, oito varetas de 4 mm, haste de alumínio de 25 a 32 mm em duas partes com articulação, ponta enterrada 40 a 50 cm; cadeira baixa com assento a 25 cm, caixa térmica de 30 a 50 litros",
+ "source": "Market sizes: beach parasol 1.60 to 2.60 m in diameter and 1.90 to 2.40 m high, eight ribs of 4 mm, aluminium pole of 25 to 32 mm in two parts with a joint, tip buried 40 to 50 cm; low chair with the seat at 25 cm, cool box of 30 to 50 litres",
  "box": ["ww", "h", "max(w, 1.9)"],
  "below": 0.42,
  "over": 0.1,

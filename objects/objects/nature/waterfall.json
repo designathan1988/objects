@@ -3,7 +3,7 @@
  "name": {"pt": "Cachoeira", "en": "Waterfall"},
  "group": "nature.ground",
  "place": "ground",
- "source": "Medidas usuais: cascata de jardim de 1 a 4 m e cachoeira de 3 a 12 m; lâmina de água de 5 a 20 mm, degraus de 60 cm a 2 m, bacia de 30 a 60 cm no pé",
+ "source": "Usual sizes: garden cascade of 1 to 4 m and waterfall of 3 to 12 m; sheet of water of 5 to 20 mm, steps of 60 cm to 2 m, basin of 30 to 60 cm at the foot",
  "box": ["w", "h", "d"],
  "below": "0.2 * h + 0.1",
  "over": "0.3 + 0.21 * max(w, max(d, h)) + 0.1 * tiers * h",

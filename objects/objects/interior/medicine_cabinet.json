@@ -3,7 +3,7 @@
  "name": {"pt": "Armário de remédios", "en": "Medicine cabinet"},
  "group": "interior.health",
  "place": "floor",
- "source": "Medidas de mercado: armário vitrine de aço de 60 cm a 1,20 m por 35 a 45 cm e 1,60 a 2,00 m de altura, prateleiras de vidro de 6 mm a cada 25 a 32 cm, portas de vidro com chave em cima e cegas embaixo",
+ "source": "Market sizes: steel display cabinet of 60 cm to 1.20 m by 35 to 45 cm and 1.60 to 2.00 m high, glass shelves of 6 mm every 25 to 32 cm, glass doors with a key above and solid ones below",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.7},
  "over": 0.02,

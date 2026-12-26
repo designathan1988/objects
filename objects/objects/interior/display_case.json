@@ -3,7 +3,7 @@
  "name": {"pt": "Vitrine de balcão", "en": "Showcase counter"},
  "group": "interior.shop",
  "place": "floor",
- "source": "Medidas de mercado: vitrine de balcão com 1,00 a 2,00 m por 45 a 60 cm e 90 cm a 1,10 m de altura, vidro de 6 a 8 mm, prateleira a cada 25 a 30 cm",
+ "source": "Market sizes: counter display case of 1.00 to 2.00 m by 45 to 60 cm and 90 cm to 1.10 m high, glass of 6 to 8 mm, a shelf every 25 to 30 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.8, "back": 0.7},
  "params": [

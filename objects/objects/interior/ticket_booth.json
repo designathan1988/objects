@@ -3,7 +3,7 @@
  "name": {"pt": "Bilheteria", "en": "Ticket booth"},
  "group": "interior.culture",
  "place": "floor",
- "source": "Medidas de mercado: guichê de 1,20 a 1,50 m por atendente, balcão a 1,05 m do piso, vidro de 10 mm com passa-documentos de 35 x 6 cm e interfone a 1,45 m, cabine de 2,20 a 2,60 m de altura, porta de 80 cm atrás",
+ "source": "Market sizes: ticket window of 1.20 to 1.50 m per attendant, counter at 1.05 m above the floor, glass of 10 mm with a document slot of 35 x 6 cm and an intercom at 1.45 m, booth 2.20 to 2.60 m high, door of 80 cm behind",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.9, "back": 0.9},
  "over": 0.09,

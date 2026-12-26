@@ -3,7 +3,7 @@
  "name": {"pt": "Antena de satélite", "en": "Earth station dish"},
  "group": "city.telecom",
  "place": "ground",
- "source": "Medidas de mercado: antena parabólica de 2,40 a 13 m, foco a 0,32 a 0,42 do diâmetro, refletor em gomos de alumínio com nervuras atrás, montagem de azimute e elevação com fuso, corneta sobre quatro braços, cubo de equipamentos atrás, base de concreto",
+ "source": "Market sizes: dish antenna of 2.40 to 13 m, focus at 0.32 to 0.42 of the diameter, reflector in aluminium petals with ribs behind, azimuth and elevation mount with screw jack, feed horn on four arms, equipment hub behind, concrete base",
  "box": ["w + 0.2", "yc + w * 0.58 + 0.12", "w * 1.26"],
  "over": 0.6,
  "loose": true,

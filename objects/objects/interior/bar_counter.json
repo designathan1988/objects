@@ -3,7 +3,7 @@
  "name": {"pt": "Balcão de bar", "en": "Bar counter"},
  "group": "interior.restaurant",
  "place": "floor",
- "source": "Medidas de mercado: balcão a 1,05-1,15 m por 60 a 75 cm, tampo com 25 cm livres para os joelhos, apoio de pés a 18-22 cm, bancada de serviço a 85-90 cm, 60 cm por banqueta",
+ "source": "Market sizes: counter at 1.05-1.15 m by 60 to 75 cm, top with 25 cm clear for the knees, footrest at 18-22 cm, service worktop at 85-90 cm, 60 cm per stool",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.9, "back": 0.9},
  "over": 0.14,

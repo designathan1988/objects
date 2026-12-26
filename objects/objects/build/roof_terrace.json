@@ -3,7 +3,7 @@
  "name": {"pt": "Terraço", "en": "Roof terrace"},
  "group": "build.roofs",
  "place": "roof",
- "source": "ABNT NBR 14718: guarda-corpo de 1,10 m; piso sobre calços com caimento de 1 a 2%, deck de 10 a 14 cm com junta de 5 mm",
+ "source": "ABNT NBR 14718: guardrail of 1.10 m; floor on pedestals with a fall of 1 to 2%, decking of 10 to 14 cm with 5 mm joints",
  "box": ["w", "h", "d"],
  "over": 0.021,
  "params": [

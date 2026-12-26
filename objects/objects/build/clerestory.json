@@ -3,7 +3,7 @@
  "name": {"pt": "Clerestório", "en": "Clerestory window"},
  "group": "build.windows",
  "place": "opening",
- "source": "Medidas de mercado: faixa alta de 30 a 80 cm a partir de 2,00 m do piso, folhas que tombam para dentro com braço de corrente",
+ "source": "Market sizes: high strip of 30 to 80 cm from 2.00 m above the floor up, leaves that tilt inwards with a chain arm",
  "box": ["w + 0.1", "h + 0.05", "wall + 0.1 + 2 * (0)"],
  "cut": {"w": "w", "h": "h"},
  "params": [

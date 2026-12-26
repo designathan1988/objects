@@ -3,7 +3,7 @@
  "name": {"pt": "Cercadinho", "en": "Playpen"},
  "group": "interior.kids",
  "place": "floor",
- "source": "Medidas de mercado: cercadinho de 1,00 a 2,00 m de lado e 65 a 75 cm de altura, vãos de 4,5 a 6,5 cm entre barras, portão de 45 a 60 cm com trava do lado de fora, tela de malha fina, colchonete de 3 a 4 cm",
+ "source": "Market sizes: playpen of 1.00 to 2.00 m a side and 65 to 75 cm high, gaps of 4.5 to 6.5 cm between bars, gate of 45 to 60 cm with a latch on the outside, fine mesh screen, mat of 3 to 4 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.6},
  "over": 0.03,

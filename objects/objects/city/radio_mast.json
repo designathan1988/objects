@@ -3,7 +3,7 @@
  "name": {"pt": "Torre de rádio", "en": "Guyed radio mast"},
  "group": "city.telecom",
  "place": "ground",
- "source": "Medidas de mercado: torre estaiada de 30 a 120 m em seções de 6 m com 35 a 90 cm de lado, apoiada em uma rótula e um isolador de porcelana, estais de aço a cada 10 a 20 m presos em blocos a 35 a 80% da altura; casa de sintonia ao lado",
+ "source": "Market sizes: guyed tower of 30 to 120 m in sections of 6 m with sides of 35 to 90 cm, resting on a pivot and a porcelain insulator, steel guys every 10 to 20 m fixed to blocks at 35 to 80% of the height; tuning house beside it",
  "box": ["2 * span * 0.7071 + 1.4", "h + 0.5", "2 * span * 0.7071 + 1.4"],
  "over": 0.1,
  "loose": true,

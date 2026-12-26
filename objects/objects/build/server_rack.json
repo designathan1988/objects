@@ -3,7 +3,7 @@
  "name": {"pt": "Rack de rede", "en": "Server rack"},
  "group": "build.systems",
  "place": "wall",
- "source": "Medidas de mercado: rack de 19 polegadas (482,6 mm) de 12U a 47U com U de 44,45 mm, 60 ou 80 cm de largura por 60 cm a 1,20 m, porta de vidro ou perfurada, ventiladores no teto; ABNT NBR 14565 trata do cabeamento",
+ "source": "Market sizes: 19-inch rack (482.6 mm) of 12U to 47U with U of 44.45 mm, 60 or 80 cm wide by 60 cm to 1.20 m, glass or perforated door, fans in the roof; ABNT NBR 14565 deals with the cabling",
  "box": ["w", "h", "d"],
  "clear": {"front": 1},
  "against": "inside",

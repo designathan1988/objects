@@ -3,7 +3,7 @@
  "name": {"pt": "Toalheiro", "en": "Towel rail"},
  "group": "interior.bathroom",
  "place": "floor",
- "source": "Medidas de mercado: barra de 40 a 90 cm por 7 a 12 cm da parede a 1,20-1,40 m do piso, argola de 18 a 22 cm, escada de 50 cm por 60 cm a 1,60 m com degraus a cada 10 a 14 cm; toalha dobrada de 30 a 42 cm de largura",
+ "source": "Market sizes: bar of 40 to 90 cm, 7 to 12 cm from the wall at 1.20-1.40 m above the floor, ring of 18 to 22 cm, ladder of 50 cm by 60 cm at 1.60 m with rungs every 10 to 14 cm; folded towel 30 to 42 cm wide",
  "box": ["form == 2 ? 0.24 : w", "h", "d"],
  "clear": {"front": 0.4},
  "against": "inside",

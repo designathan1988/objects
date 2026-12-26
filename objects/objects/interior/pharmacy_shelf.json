@@ -3,7 +3,7 @@
  "name": {"pt": "Prateleira de farmácia", "en": "Pharmacy shelving"},
  "group": "interior.health",
  "place": "floor",
- "source": "Medidas de mercado: módulo de 80 cm a 1,00 m por 30 a 45 cm e 2,00 a 2,30 m de altura, prateleira inclinada com aparador a cada 22 a 28 cm, gavetas de medicamentos de 12 a 18 cm embaixo, testeira de 20 a 25 cm com luz",
+ "source": "Market sizes: module of 80 cm to 1.00 m by 30 to 45 cm and 2.00 to 2.30 m high, tilted shelf with a lip every 22 to 28 cm, medicine drawers of 12 to 18 cm below, header of 20 to 25 cm with light",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.9},
  "over": 0.045,

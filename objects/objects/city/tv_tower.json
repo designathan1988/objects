@@ -3,7 +3,7 @@
  "name": {"pt": "Torre de TV", "en": "Television tower"},
  "group": "city.telecom",
  "place": "ground",
- "source": "Medidas de mercado: torre de concreto de 80 a 260 m, fuste de 8 a 16 m na base afinando para 5 a 8 m, cápsula com mirante e restaurante giratório a 55 a 65% da altura, mastro metálico de antenas em faixas laranja e branca no terço de cima",
+ "source": "Market sizes: concrete tower of 80 to 260 m, shaft of 8 to 16 m at the base tapering to 5 to 8 m, pod with viewing deck and revolving restaurant at 55 to 65% of the height, metal antenna mast in orange and white bands in the top third",
  "box": ["max(w * 2.1, pod)", "h", "max(w * 2.1, pod)"],
  "over": 1.2,
  "loose": true,

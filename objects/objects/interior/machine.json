@@ -3,7 +3,7 @@
  "name": {"pt": "Prensa industrial", "en": "Industrial press"},
  "group": "interior.industry",
  "place": "floor",
- "source": "Medidas de mercado: prensa hidráulica de 4 colunas ou excêntrica tipo C, de 40 a 250 t, com 1,20 a 2,50 m de largura, 1,60 a 3,50 m de altura, curso de 12 a 40 cm, mesa a 65-90 cm, comando bimanual e cortina de luz",
+ "source": "Market sizes: 4-column hydraulic press or C-frame eccentric press, of 40 to 250 t, 1.20 to 2.50 m wide, 1.60 to 3.50 m high, stroke of 12 to 40 cm, table at 65-90 cm, two-hand control and light curtain",
  "box": ["w", "h", "d"],
  "clear": {"front": 1.0, "back": 0.6},
  "over": 0.06,

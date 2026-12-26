@@ -3,7 +3,7 @@
  "name": {"pt": "Pórtico", "en": "Portal frame"},
  "group": "build.structure",
  "place": "structure",
- "source": "ABNT NBR 8800: pórtico de alma cheia de 10 a 30 m de vão, pórticos a cada 5 a 7 m, inclinação de 10%, terças a cada 1,50 a 2,00 m",
+ "source": "ABNT NBR 8800: solid-web portal frame of 10 to 30 m span, frames every 5 to 7 m, slope of 10%, purlins every 1.50 to 2.00 m",
  "box": ["w", "h", "d"],
  "clear": {"front": 2},
  "over": 0.16,

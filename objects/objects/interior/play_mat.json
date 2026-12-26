@@ -3,7 +3,7 @@
  "name": {"pt": "Tapete de brincar", "en": "Play mat"},
  "group": "interior.kids",
  "place": "floor",
- "source": "Medidas de mercado: placas de EVA de 30 x 30, 50 x 50 e 62 x 62 cm com 10 a 20 mm e encaixe de quebra-cabeça, tapete dobrável de 1,20 x 1,80 m com 10 a 15 mm, tapete de cidade de 1,00 x 1,50 m",
+ "source": "Market sizes: EVA tiles of 30 x 30, 50 x 50 and 62 x 62 cm with 10 to 20 mm and a jigsaw joint, folding mat of 1.20 x 1.80 m with 10 to 15 mm, town rug of 1.00 x 1.50 m",
  "box": ["w", "form == 2 ? h + 0.09 : h + 0.004", "d"],
  "over": "toys ? 0.2 : 0.02",
  "loose": true,

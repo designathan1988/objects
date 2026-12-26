@@ -3,7 +3,7 @@
  "name": {"pt": "Abrigo de ferramentas", "en": "Tool shed"},
  "group": "build.lot_leisure",
  "place": "ground",
- "source": "Medidas de mercado: armário de 80 cm a 2,00 m por 50 a 90 cm e 1,80 a 2,10 m de altura, telhado de uma água com 15% de caimento; ferramentas de cabo de 1,20 m penduradas",
+ "source": "Market sizes: cabinet of 80 cm to 2.00 m by 50 to 90 cm and 1.80 to 2.10 m high, single-pitch roof with a 15% fall; tools with 1.20 m handles hung up",
  "box": ["w", "h", "d"],
  "clear": {"front": "lw + 0.1"},
  "over": 0.03,

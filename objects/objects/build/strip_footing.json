@@ -3,7 +3,7 @@
  "name": {"pt": "Sapata corrida", "en": "Strip footing"},
  "group": "build.structure",
  "place": "structure",
- "source": "ABNT NBR 6118: sapata corrida de 40 cm a 1,00 m sob parede; alvenaria de embasamento em bloco cheio",
+ "source": "ABNT NBR 6118: strip footing of 40 cm to 1.00 m under a wall; foundation masonry in solid block",
  "box": ["w", "h", "d"],
  "mount": "-(h)",
  "over": 0.21,

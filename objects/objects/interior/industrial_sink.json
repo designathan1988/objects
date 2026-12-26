@@ -3,7 +3,7 @@
  "name": {"pt": "Pia industrial", "en": "Commercial sink"},
  "group": "interior.restaurant",
  "place": "floor",
- "source": "Medidas de mercado: pia de aço inox de 1,00 a 2,80 m por 60 a 75 cm e 85 a 90 cm de altura, cuba de 50 x 40 x 30 cm, frontão de 10 cm, ducha de pré-lavagem a 1,00-1,20 m acima da bancada",
+ "source": "Market sizes: stainless steel sink of 1.00 to 2.80 m by 60 to 75 cm and 85 to 90 cm high, bowl of 50 x 40 x 30 cm, backsplash of 10 cm, pre-rinse spray 1.00-1.20 m above the worktop",
  "box": ["w", "h + 0.1", "d"],
  "clear": {"front": 0.9},
  "over": "spray ? 1.05 : 0.3",

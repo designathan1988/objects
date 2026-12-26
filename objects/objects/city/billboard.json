@@ -3,7 +3,7 @@
  "name": {"pt": "Outdoor", "en": "Billboard"},
  "group": "city.street",
  "place": "ground",
- "source": "Medidas de mercado: quadro de 9,00 x 3,00 m (padrão brasileiro de 32 folhas), base a 2,50 m ou mais do chão, postes a cada 2,50 a 3,00 m, refletores a 1,00 m do quadro",
+ "source": "Market sizes: board of 9.00 x 3.00 m (Brazilian 32-sheet standard), base 2.50 m or more above the ground, posts every 2.50 to 3.00 m, floodlights 1.00 m from the board",
  "box": ["w", "h", "d"],
  "over": 0.22,
  "params": [

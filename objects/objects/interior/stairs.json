@@ -3,7 +3,7 @@
  "name": {"pt": "Escada de manutenção", "en": "Maintenance stair"},
  "group": "interior.industry",
  "place": "floor",
- "source": "Medidas de mercado: escada industrial de aço com 60 cm a 1,20 m de largura, inclinação de 38 a 50 graus, espelho de 18 a 23 cm, degrau de chapa xadrez de 20 a 28 cm, guarda-corpo de 1,10 m com travessa a 55 cm e rodapé de 10 cm",
+ "source": "Market sizes: steel industrial stair 60 cm to 1.20 m wide, slope of 38 to 50 degrees, riser of 18 to 23 cm, chequer plate tread of 20 to 28 cm, railing of 1.10 m with a mid rail at 55 cm and a toe board of 10 cm",
  "box": ["w", "h + 1.1", "dd"],
  "clear": {"front": 0.9, "back": 0.9},
  "over": 0.03,

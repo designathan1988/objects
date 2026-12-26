@@ -3,7 +3,7 @@
  "name": {"pt": "Estaca", "en": "Pile"},
  "group": "build.structure",
  "place": "structure",
- "source": "ABNT NBR 6122: estaca escavada de 25 a 80 cm, pré-moldada de 17 a 35 cm em trechos de até 12 m, metálica em perfil H, madeira de 25 a 40 cm",
+ "source": "ABNT NBR 6122: bored pile of 25 to 80 cm, precast of 17 to 35 cm in lengths of up to 12 m, metal in H section, timber of 25 to 40 cm",
  "box": ["w", "h", "w"],
  "mount": "-(h)",
  "over": 0.42,

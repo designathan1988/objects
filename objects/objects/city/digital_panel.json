@@ -3,7 +3,7 @@
  "name": {"pt": "Painel digital", "en": "Digital panel"},
  "group": "city.street",
  "place": "ground",
- "source": "Medidas de mercado: painel de LED de 2,00 x 3,00 m a 3,00 x 6,00 m, gabinetes de 50 x 50 cm a 96 x 96 cm, base a 2,50 m do chão, brilho reduzido à noite",
+ "source": "Market sizes: LED panel of 2.00 x 3.00 m to 3.00 x 6.00 m, cabinets of 50 x 50 cm to 96 x 96 cm, base 2.50 m above the ground, brightness reduced at night",
  "box": ["w", "h", "d"],
  "over": 0.32,
  "loose": true,

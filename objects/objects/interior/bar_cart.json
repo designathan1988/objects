@@ -3,7 +3,7 @@
  "name": {"pt": "Carrinho de bar", "en": "Bar cart"},
  "group": "interior.living",
  "place": "floor",
- "source": "Medidas de mercado: 60 a 90 cm por 40 a 45 cm, 80 a 90 cm de altura, bandeja com guarda de 4 a 6 cm, tubo de 19 a 22 mm, rodízio de 50 a 75 mm, garrafa de 28 a 32 cm",
+ "source": "Market sizes: 60 to 90 cm by 40 to 45 cm, 80 to 90 cm high, tray with a rail of 4 to 6 cm, tube of 19 to 22 mm, caster of 50 to 75 mm, bottle of 28 to 32 cm",
  "box": ["w", "h", "d"],
  "over": 0.26,
  "loose": true,

@@ -3,7 +3,7 @@
  "name": {"pt": "Antena de pouso", "en": "Landing system antenna"},
  "group": "city.airport",
  "place": "ground",
- "source": "Medidas de mercado: localizador com 8 a 20 antenas de 2,50 a 3,00 m a cada 1,80 a 2,50 m, 2 a 3 m acima do solo, depois do fim da pista; antena de rampa em torre de 10 a 17 m ao lado da pista, com duas ou três antenas; cabine de equipamentos de 2,60 x 2,20 m; pintura laranja e branca de sinalização",
+ "source": "Market sizes: localizer with 8 to 20 antennas of 2.50 to 3.00 m every 1.80 to 2.50 m, 2 to 3 m above the ground, beyond the end of the runway; glide slope antenna on a tower of 10 to 17 m beside the runway, with two or three antennas; equipment cabin of 2.60 x 2.20 m; orange and white marking paint",
  "box": ["kind == 0 ? w : 4.6", "kind == 0 ? h : h2 + 0.3", "kind == 0 ? 3.2 : 3.4"],
  "fixed": "z",
  "over": 1.0,

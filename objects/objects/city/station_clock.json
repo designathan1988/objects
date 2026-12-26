@@ -3,7 +3,7 @@
  "name": {"pt": "Relógio de estação", "en": "Station clock"},
  "group": "city.transit",
  "place": "ground",
- "source": "Medidas de mercado: mostrador de 50 cm a 1,20 m, centro entre 2,40 e 4,00 m do piso, dupla face de 12 a 18 cm de espessura; passagem livre de 2,10 m por baixo (NBR 9050)",
+ "source": "Market sizes: dial of 50 cm to 1.20 m, centre between 2.40 and 4.00 m above the floor, double-sided, 12 to 18 cm thick; clear passage of 2.10 m underneath (NBR 9050)",
  "box": ["tw", "h", "0.44"],
  "fixed": "z",
  "over": 0.05,

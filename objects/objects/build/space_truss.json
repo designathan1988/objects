@@ -3,7 +3,7 @@
  "name": {"pt": "Treliça espacial", "en": "Space truss"},
  "group": "build.structure",
  "place": "structure",
- "source": "ABNT NBR 8800: módulo de 1,50 a 3,00 m, altura de 1/15 a 1/20 do vão, tubos com nós esféricos",
+ "source": "ABNT NBR 8800: module of 1.50 to 3.00 m, height of 1/15 to 1/20 of the span, tubes with spherical nodes",
  "box": ["w", "h", "d"],
  "over": "size",
  "params": [

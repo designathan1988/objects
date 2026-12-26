@@ -3,7 +3,7 @@
  "name": {"pt": "Luz de emergência", "en": "Emergency light"},
  "group": "build.systems",
  "place": "wall",
- "source": "ABNT NBR 10898: 5 lux em desnível e 3 lux em local plano, uma hora ou mais de bateria, a cada 15 m ou menos; medidas de mercado: bloco de 2 faróis de 25 a 40 cm, luminária de 30 LEDs com 20 a 25 cm; a 2,20 a 2,50 m do piso",
+ "source": "ABNT NBR 10898: 5 lux at a change of level and 3 lux on a flat area, one hour or more of battery, every 15 m or less; market sizes: unit with 2 spotlights of 25 to 40 cm, light with 30 LEDs of 20 to 25 cm; 2.20 to 2.50 m above the floor",
  "box": ["w", "form == 0 ? hb + 0.115 : hb", "d"],
  "mount": 2.2,
  "fixed": "z",

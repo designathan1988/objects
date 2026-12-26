@@ -12,7 +12,7 @@ def yearly(r, foot, turn=None):
 
 SIDE = "r * (1.02 + 0.32 * pow(1 - ty, 3))"  # how far the bark stands from the middle, at the share ty of the height
 ROOT = dict(az="a0 + 360 * (i + 0.5 * rand(i + 20)) / roots", bz="az + 50 * (rand(i + 21) - 0.5)", mz="(az + bz) / 2", lr="r * (2.0 + 0.6 * rand(i + 22))")
-stump = recipe("tree_stump", "Tree stump", "Medidas usuais: toco de 25 a 60 cm de altura e 30 a 90 cm de diâmetro no corte, raízes que somem na terra; um anel por ano", ["2.7 * d", "h", "2.7 * d"],
+stump = recipe("tree_stump", "Tree stump", "Usual sizes: stump 25 to 60 cm high and 30 to 90 cm in diameter at the cut, roots that disappear into the soil; one ring per year", ["2.7 * d", "h", "2.7 * d"],
                [length("h", "Altura", "Height", 0.42, 0.12, 1.2, "y"), length("d", "Diâmetro do corte", "Diameter of the cut", 0.55, 0.2, 1.4, "r"), count("roots", "Raízes", "Roots", 7, 3, 10), MOSS, switch("sprouts", "Brotos", "Sprouts", True), BARK("bark_dark"), LEAF("crown_fresh", "sprouts")],
                [lathe([["r * 1.36", -0.05], ["r * 1.32", "0.03 * h"], ["r * 1.12", "0.28 * h"], ["r * 1.03", "0.7 * h"], ["r", "h - 0.012"], ["r - 0.012", "h"], ["r - 0.026", "h - 0.003"], ["r - 0.034", "h - 0.035"]], [0, 0, 0], "bark", ALL),
                 cyl("r - 0.03", 0.01, [0, "h - 0.030", 0], "wood_ring", ALL), yearly("(r - 0.031)", [0, "h - 0.0199 + 0.0007 * i", 0]),
@@ -30,7 +30,7 @@ RT = lambda t: f"(r * (1 - 0.30 * {t}))"
 AXIS = lambda t: [f"l * ({t} - 0.5)", f"({RT(t)} - 0.02)", f"(sway * sin(180 * {t}))"]
 END = "atan2(l / 5, sway * sin(36))"  # which way the first piece looks
 ON = dict(ts=f"0.16 + 0.70 * (i + rand(i + 60)) / max(1, stubs)", up="75 * (rand(i + 61) - 0.5) * 2", ls="(0.6 + 1.2 * rand(i + 62)) * r + 0.06", x0=AXIS("ts")[0], y0=AXIS("ts")[1], z0=AXIS("ts")[2], ux="0.45", uy="cos(up)", uz="sin(up)", rs="r * (0.20 + 0.14 * rand(i + 63))", reach="r + ls")
-log = recipe("tree_log", "Fallen trunk", "Medidas usuais: tronco caído ou serrado de 1,50 a 6 m de comprimento e 25 a 80 cm de diâmetro, mais fino na ponta; a 40 cm de altura serve de banco", ["l", "d", "d"],
+log = recipe("tree_log", "Fallen trunk", "Usual sizes: fallen or sawn trunk 1.50 to 6 m long and 25 to 80 cm in diameter, thinner at the tip; at 40 cm high it serves as a bench", ["l", "d", "d"],
              [length("l", "Comprimento", "Length", 3, 1, 8, "x", step=0.01), length("d", "Diâmetro", "Diameter", 0.46, 0.18, 1.2, "y"), count("stubs", "Galhos cortados", "Cut branches", 3, 0, 6), switch("snapped", "Ponta quebrada", "Broken end", False), MOSS, BARK("bark_brown")],
              [wood(*AXIS("ta"), *AXIS("tb"), RT("ta"), RT("tb"), "bark", ALL, K, dict(ta=f"i / {K}", tb=f"(i + 1) / {K}"), lap=0.01),
               yearly("(r * 0.93)", [f"l * -0.5 - (0.0085 + 0.0007 * i) * sin({END})", "r - 0.02 - 0.0006", f"0 - (0.0085 + 0.0007 * i) * cos({END})"], [90, END, 0]), cyl("r * 0.94", 0.003, [f"l * -0.5 - 0.0068 * sin({END})", "r - 0.0215", f"0 - 0.0068 * cos({END})"], "wood_ring", FAR, turn=[90, END, 0]),

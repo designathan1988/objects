@@ -3,7 +3,7 @@
  "name": {"pt": "Cocho", "en": "Feeding trough"},
  "group": "city.farm",
  "place": "ground",
- "source": "Medidas de mercado: cocho de 60 cm a 1,00 m de largura com a borda a 60 a 80 cm do chão, 12 a 15 cm de borda por boi com ração à vontade e 50 a 70 cm quando todos comem juntos; cobertura a 1,90 m ou mais",
+ "source": "Market sizes: trough 60 cm to 1.00 m wide with the edge at 60 to 80 cm above the ground, 12 to 15 cm of edge per ox with feed always available and 50 to 70 cm when all eat together; roof at 1.90 m or more",
  "box": ["w", "form == 0 ? h : rim + 0.05", "d"],
  "clear": {"front": 1, "back": 1},
  "over": 0.12,

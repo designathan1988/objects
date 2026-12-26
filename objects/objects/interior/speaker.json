@@ -3,7 +3,7 @@
  "name": {"pt": "Caixa de som", "en": "Speaker"},
  "group": "interior.electronics",
  "place": "surface",
- "source": "Medidas de mercado: caixa de estante de 16 a 22 cm por 28 a 38 cm e 22 a 30 cm de fundo, alto-falante de 13 a 16 cm e tweeter de 25 mm; torre de 90 cm a 1,10 m; portátil de 20 a 30 cm por 9 cm",
+ "source": "Market sizes: bookshelf speaker of 16 to 22 cm by 28 to 38 cm and 22 to 30 cm deep, driver of 13 to 16 cm and tweeter of 25 mm; tower of 90 cm to 1.10 m; portable of 20 to 30 cm by 9 cm",
  "box": ["form == 0 ? w * many + gap2 * (many - 1) : w", "form == 0 ? h : rp * 2 + 0.006", "form == 0 ? d : rp * 2"],
  "mount": 0.75,
  "over": 0.03,

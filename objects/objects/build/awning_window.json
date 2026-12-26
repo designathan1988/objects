@@ -3,7 +3,7 @@
  "name": {"pt": "Maxim-ar", "en": "Awning window"},
  "group": "build.windows",
  "place": "opening",
- "source": "Medidas de mercado: maxim-ar de 60 cm a 1,00 m por 40 a 80 cm, dobradiça em cima, abre até 60 a 90 graus para fora; peitoril abaixo de 1,10 m em andar alto pede proteção (NBR 14718)",
+ "source": "Market sizes: awning window of 60 cm to 1.00 m by 40 to 80 cm, hinge at the top, opens outwards up to 60 to 90 degrees; a sill below 1.10 m on a high floor needs protection (NBR 14718)",
  "box": ["w + 0.1", "h + 0.05", "wall + 0.1 + 2 * (0)"],
  "cut": {"w": "w", "h": "h"},
  "params": [

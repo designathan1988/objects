@@ -3,7 +3,7 @@
  "name": {"pt": "Boia", "en": "Navigation buoy"},
  "group": "city.waterfront",
  "place": "ground",
- "source": "Balizamento da região B da IALA, usado no Brasil: verde cilíndrica a bombordo e vermelha cônica a boreste de quem entra, faixas vermelhas e brancas em águas seguras, amarela para uso especial; medidas de mercado: flutuador de 1,20 a 3,00 m de diâmetro, foco a 2 a 5 m da água",
+ "source": "IALA region B buoyage, used in Brazil: green cylindrical to port and red conical to starboard for those entering, red and white stripes in safe water, yellow for special use; market sizes: float 1.20 to 3.00 m in diameter, light 2 to 5 m above the water",
  "box": ["w", "h", "w"],
  "below": 1.75,
  "over": 0.06,

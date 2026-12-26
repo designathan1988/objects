@@ -3,7 +3,7 @@
  "name": {"pt": "Luminária de mesa", "en": "Desk lamp"},
  "group": "interior.lighting",
  "place": "surface",
- "source": "Medidas de mercado: dois braços de 30 a 45 cm com molas, base de 15 a 20 cm e 2 kg ou grampo, cúpula de 12 a 18 cm a 40-50 cm da mesa; 500 lx no papel pedem 450 a 800 lm a 4.000 K",
+ "source": "Market sizes: two arms of 30 to 45 cm with springs, base of 15 to 20 cm and 2 kg or a clamp, shade of 12 to 18 cm at 40-50 cm above the desk; 500 lx on the paper call for 450 to 800 lm at 4,000 K",
  "box": ["max(hd, 0.17)", "h", "d"],
  "over": 0.12,
  "loose": true,

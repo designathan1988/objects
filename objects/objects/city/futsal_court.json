@@ -3,7 +3,7 @@
  "name": {"pt": "Quadra poliesportiva", "en": "Multi-sport court"},
  "group": "city.sport",
  "place": "ground",
- "source": "Regras da FIFA para futsal: 25 a 42 m por 16 a 25 m, linhas de 8 cm, área de 6 m, marcas a 6 e 10 m, círculo de 3 m, gol de 3,00 x 2,00 m. FIBA: aro a 3,05 m, arco de 6,75 m, garrafão de 4,90 x 5,80 m, linhas de 5 cm. FIVB: 18 x 9 m, linha de ataque a 3 m. Na quadra comunitária as linhas de basquete usam as mesmas linhas de fundo",
+ "source": "FIFA rules for futsal: 25 to 42 m by 16 to 25 m, lines of 8 cm, area of 6 m, marks at 6 and 10 m, circle of 3 m, goal of 3.00 x 2.00 m. FIBA: rim at 3.05 m, arc of 6.75 m, key of 4.90 x 5.80 m, lines of 5 cm. FIVB: 18 x 9 m, attack line at 3 m. On the community court the basketball lines use the same end lines",
  "box": ["w + 2 * run", "score ? 3.85 : hoops ? 3.95 : 2.2", "d + 2 * run"],
  "fixed": "y",
  "over": 0.12,

@@ -3,7 +3,7 @@
  "name": {"pt": "Esteira de bagagem", "en": "Baggage carousel"},
  "group": "interior.security_transit",
  "place": "floor",
- "source": "Medidas de mercado: esteira de lâminas de borracha com 80 cm a 1,00 m de largura a 35-45 cm do piso, 0,3 a 0,5 m/s, raio de curva de 80 cm a 1,20 m, 5 a 20 m de comprimento, borda de inox de 10 a 20 cm e painel do voo a 2,20 m",
+ "source": "Market sizes: rubber-slat carousel belt 80 cm to 1.00 m wide at 35-45 cm above the floor, 0.3 to 0.5 m/s, curve radius of 80 cm to 1.20 m, 5 to 20 m long, stainless steel edge of 10 to 20 cm and flight display at 2.20 m",
  "box": ["w", "top_", "d"],
  "clear": {"front": 1.2, "back": 1.2, "left": 1.2, "right": 1.2},
  "over": "sign ? 0.03 : 0.2",

@@ -3,7 +3,7 @@
  "name": {"pt": "Lousa", "en": "Classroom board"},
  "group": "interior.school",
  "place": "floor",
- "source": "Medidas de mercado: lousa de 3,00 a 5,00 m por 1,20 m, pendurada a 90 cm do piso, calha de 8 cm para giz ou canetas, chapas de até 2,00 m emendadas",
+ "source": "Market sizes: board of 3.00 to 5.00 m by 1.20 m, hung 90 cm above the floor, tray of 8 cm for chalk or markers, sheets of up to 2.00 m joined together",
  "box": ["w", "h", "d"],
  "clear": {"front": 1.2},
  "against": "inside",

@@ -3,7 +3,7 @@
  "name": {"pt": "Soja", "en": "Soya"},
  "group": "nature.plants",
  "place": "ground",
- "source": "Medidas usuais: soja de 60 cm a 1,10 m de altura, linhas a cada 40 a 60 cm, folhas de três folíolos com 5 a 10 cm, vagens de 3 a 6 cm; amarela e perde as folhas quando madura",
+ "source": "Usual sizes: soybean 60 cm to 1.10 m high, rows every 40 to 60 cm, leaves of three leaflets of 5 to 10 cm, pods of 3 to 6 cm; turns yellow and sheds its leaves when ripe",
  "box": ["w", "h", "d"],
  "over": "0.05 + max(0.46 * size_, stage * h * 0.17)",
  "loose": true,

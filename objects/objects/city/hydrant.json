@@ -3,7 +3,7 @@
  "name": {"pt": "Hidrante", "en": "Fire hydrant"},
  "group": "city.street",
  "place": "ground",
- "source": "ABNT NBR 5667 (hidrantes urbanos de coluna, ferro fundido dúctil): corpo de 100 mm, duas bocas de 60 mm e uma de 100 mm; Medidas de mercado: 75 cm a 1,00 m acima do piso, sem obstáculo a menos de 50 cm",
+ "source": "ABNT NBR 5667 (pillar street hydrants, ductile cast iron): body of 100 mm, two outlets of 60 mm and one of 100 mm; Market sizes: 75 cm to 1.00 m above the floor, with no obstacle within 50 cm",
  "box": ["pad ? w + 0.44 : w", "h", "pad ? w + 0.44 : d"],
  "clear": {"front": 0.5},
  "loose": true,

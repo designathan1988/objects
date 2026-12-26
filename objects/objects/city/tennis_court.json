@@ -3,7 +3,7 @@
  "name": {"pt": "Quadra de tênis", "en": "Tennis court"},
  "group": "city.sport",
  "place": "ground",
- "source": "Regras da ITF: 23,77 x 10,97 m (duplas) e 8,23 m (simples), linha de saque a 6,40 m da rede, linhas de 5 cm e de fundo de 10 cm, postes a 91,4 cm da linha de duplas, rede com 1,07 m nos postes e 91,4 cm no meio; área total de 36,57 x 18,29 m",
+ "source": "ITF rules: 23.77 x 10.97 m (doubles) and 8.23 m (singles), service line 6.40 m from the net, lines of 5 cm and base lines of 10 cm, posts 91.4 cm from the doubles line, net of 1.07 m at the posts and 91.4 cm in the middle; total area of 36.57 x 18.29 m",
  "box": ["w", "chair ? 2.6 : 1.12", "d"],
  "fixed": "y",
  "over": 0.02,

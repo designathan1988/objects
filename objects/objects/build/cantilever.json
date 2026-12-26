@@ -3,7 +3,7 @@
  "name": {"pt": "Laje em balanço", "en": "Cantilever slab"},
  "group": "build.structure",
  "place": "structure",
- "source": "ABNT NBR 6118: balanço de até 1/8 a 1/10 da altura vezes 80; espessura de 10 cm ou mais, maior no engaste; sobrecarga majorada em balanço",
+ "source": "ABNT NBR 6118: cantilever of up to 1/8 to 1/10 of the height times 80; thickness of 10 cm or more, greater at the fixed end; increased live load on a cantilever",
  "box": ["w", "h", "d"],
  "against": "outside",
  "params": [

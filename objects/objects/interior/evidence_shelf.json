@@ -3,7 +3,7 @@
  "name": {"pt": "Estante de provas", "en": "Evidence shelving"},
  "group": "interior.security_transit",
  "place": "floor",
- "source": "Medidas de mercado: estante de aço de 90 cm a 1,20 m por módulo, 45 a 60 cm de fundo e 1,90 a 2,20 m de altura, 4 a 6 níveis, porta de tela com cadeado, caixas-arquivo de 36 x 25 x 14 cm e 40 x 30 x 26 cm com lacre e etiqueta numerada, envelopes e sacos com lacre",
+ "source": "Market sizes: steel shelving of 90 cm to 1.20 m per module, 45 to 60 cm deep and 1.90 to 2.20 m high, 4 to 6 levels, mesh door with a padlock, archive boxes of 36 x 25 x 14 cm and 40 x 30 x 26 cm with a seal and numbered label, sealed envelopes and bags",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.9},
  "over": 0.04,

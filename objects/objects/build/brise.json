@@ -3,7 +3,7 @@
  "name": {"pt": "Brise horizontal", "en": "Horizontal louvres"},
  "group": "build.facade",
  "place": "facade",
- "source": "Medidas de mercado: lâmina de 10 a 40 cm de largura por 2 a 5 cm, vão de até 1,50 m entre montantes, afastada 6 cm ou mais da parede, giro de 0 a 84 graus",
+ "source": "Market sizes: blade 10 to 40 cm wide by 2 to 5 cm, span of up to 1.50 m between uprights, 6 cm or more away from the wall, turn of 0 to 84 degrees",
  "box": ["w", "h", "d"],
  "mount": 0.9,
  "params": [

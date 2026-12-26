@@ -3,7 +3,7 @@
  "name": {"pt": "Banco estofado", "en": "Booth seat"},
  "group": "interior.restaurant",
  "place": "floor",
- "source": "Medidas de mercado: banco estofado com assento a 45 cm por 45 a 50 cm, encosto até 95 cm-1,20 m inclinado de 5 a 8 graus, 60 cm por lugar, mesa de 70 cm entre dois bancos com 1,60 a 1,75 m no total",
+ "source": "Market sizes: upholstered bench with the seat at 45 cm by 45 to 50 cm, backrest up to 95 cm-1.20 m tilted 5 to 8 degrees, 60 cm per place, table of 70 cm between two benches with 1.60 to 1.75 m in total",
  "box": ["w", "h", "full_"],
  "clear": {"front": 0.6},
  "over": 0.06,

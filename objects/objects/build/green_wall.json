@@ -3,7 +3,7 @@
  "name": {"pt": "Jardim vertical", "en": "Green wall"},
  "group": "build.facade",
  "place": "facade",
- "source": "Medidas de mercado: módulo de 40 a 60 cm com 8 a 15 cm de fundo, 25 a 40 mudas por metro quadrado, irrigação por gotejo com tubo de 16 a 20 mm e calha embaixo",
+ "source": "Market sizes: module of 40 to 60 cm, 8 to 15 cm deep, 25 to 40 seedlings per square metre, drip irrigation with a tube of 16 to 20 mm and a gutter below",
  "box": ["w", "h", "d"],
  "mount": 0.3,
  "over": "0.1 + cs * 0.65",

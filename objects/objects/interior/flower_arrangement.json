@@ -3,7 +3,7 @@
  "name": {"pt": "Arranjo de flores", "en": "Flower arrangement"},
  "group": "interior.decor",
  "place": "surface",
- "source": "Medidas de mercado: arranjo de mesa de 25 a 60 cm de altura e 25 a 50 cm de largura, vaso com metade da altura, rosas de 5 a 8 cm, margaridas de 4 a 7 cm, orquídea com hastes de 40 a 70 cm e flores de 6 a 10 cm, plumas de 25 a 50 cm",
+ "source": "Market sizes: table arrangement 25 to 60 cm high and 25 to 50 cm wide, vase of half the height, roses of 5 to 8 cm, daisies of 4 to 7 cm, orchid with stems of 40 to 70 cm and flowers of 6 to 10 cm, plumes of 25 to 50 cm",
  "box": ["w", "h", "kind == 2 ? min(w, 0.3) : w"],
  "over": 0.16,
  "loose": true,

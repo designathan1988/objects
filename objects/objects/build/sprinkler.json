@@ -3,7 +3,7 @@
  "name": {"pt": "Sprinkler", "en": "Sprinkler"},
  "group": "build.systems",
  "place": "ceiling",
- "source": "ABNT NBR 10897: chuveiro automático a cada 4,60 m ou menos e um para até 20,9 m2 em risco leve, defletor de 2,5 a 30 cm abaixo do teto, ampola vermelha a 68 °C; medidas de mercado: tubo de 25 a 65 mm, chuveiro de 1/2 polegada com 5 a 6 cm",
+ "source": "ABNT NBR 10897: a sprinkler every 4.60 m or less and one for up to 20.9 m2 in light hazard, deflector 2.5 to 30 cm below the ceiling, red bulb at 68 °C; market sizes: pipe of 25 to 65 mm, sprinkler of 1/2 inch with 5 to 6 cm",
  "box": ["w", "h", 0.12],
  "rest": "ceiling",
  "fixed": "z",

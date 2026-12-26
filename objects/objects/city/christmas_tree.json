@@ -3,7 +3,7 @@
  "name": {"pt": "Árvore de Natal", "en": "Christmas tree"},
  "group": "city.events",
  "place": "ground",
- "source": "Medidas de mercado: árvore de praça de 4 a 20 m com diâmetro de 40 a 55% da altura, bolas de 12 a 30 cm, 100 lâmpadas por metro de altura nas de verdade, estrela de 5 a 7% da altura, base com caixa e lastro",
+ "source": "Market sizes: town square tree of 4 to 20 m with a diameter of 40 to 55% of the height, balls of 12 to 30 cm, 100 lamps per metre of height on real ones, star of 5 to 7% of the height, base with a box and ballast",
  "box": ["w", "h", "w"],
  "clear": {"front": 1},
  "over": "0.1 + 0.09 * w",

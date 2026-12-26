@@ -3,7 +3,7 @@
  "name": {"pt": "Ambão", "en": "Ambo"},
  "group": "interior.worship",
  "place": "floor",
- "source": "Medidas de mercado: ambão de 1,10 a 1,25 m de altura acima de onde se lê, estante de 50 a 60 cm por 40 cm inclinada de 15 a 20 graus, estrado de 15 cm; parapeito de 5 cm de espessura",
+ "source": "Market sizes: ambo 1.10 to 1.25 m high above where one reads, book rest of 50 to 60 cm by 40 cm tilted 15 to 20 degrees, dais of 15 cm; parapet 5 cm thick",
  "box": ["w", "h", "d"],
  "clear": {"back": 0.8},
  "over": "mic ? 0.21 : 0.03",

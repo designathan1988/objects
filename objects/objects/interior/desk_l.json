@@ -3,7 +3,7 @@
  "name": {"pt": "Mesa em L", "en": "L-shaped desk"},
  "group": "interior.office",
  "place": "floor",
- "source": "Medidas de mercado: tampo em L de 1,40 a 2,00 m por 1,40 a 1,80 m, 60 a 70 cm de fundo, 73 a 76 cm de altura, canto interno arredondado, gaveteiro de 42 cm",
+ "source": "Market sizes: L-shaped top of 1.40 to 2.00 m by 1.40 to 1.80 m, 60 to 70 cm deep, 73 to 76 cm high, rounded inner corner, drawer unit of 42 cm",
  "box": ["w", "h", "d"],
  "clear": {"back": 0.6},
  "over": "pc ? 0.47 : 0.035",

@@ -3,7 +3,7 @@
  "name": {"pt": "Canteiro de flores", "en": "Flower bed"},
  "group": "nature.plants",
  "place": "ground",
- "source": "Medidas usuais: canteiro com terra 5 a 10 cm acima do piso, flores de 15 a 60 cm de altura, uma muda a cada 15 a 25 cm, limitador de 6 a 15 cm",
+ "source": "Usual sizes: flower bed with soil 5 to 10 cm above the floor, flowers 15 to 60 cm high, one plant every 15 to 25 cm, edging of 6 to 15 cm",
  "box": ["w", "h", "d"],
  "over": "0.66 * hs",
  "loose": true,

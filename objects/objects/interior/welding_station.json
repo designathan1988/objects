@@ -3,7 +3,7 @@
  "name": {"pt": "Estação de solda", "en": "Welding station"},
  "group": "interior.industry",
  "place": "floor",
- "source": "Medidas de mercado: mesa de solda de 1,00 a 2,00 m por 80 cm a 85 cm do piso com tampo de grade; máquina MIG de 250 a 400 A em carrinho; cilindro de gás de 1,30 m por 23 cm; braço extrator de 16 cm de diâmetro; cortina de PVC vermelha de 1,80 m",
+ "source": "Market sizes: welding table of 1.00 to 2.00 m by 80 cm at 85 cm above the floor with a grid top; MIG machine of 250 to 400 A on a trolley; gas cylinder of 1.30 m by 23 cm; extraction arm 16 cm in diameter; red PVC curtain of 1.80 m",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.9},
  "over": 0.1,

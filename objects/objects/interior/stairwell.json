@@ -3,7 +3,7 @@
  "name": {"pt": "Caixa de escada", "en": "Stairwell"},
  "group": "interior.industry",
  "place": "floor",
- "source": "Medidas de mercado: abertura de escada de 1,00 a 1,40 m por 2,50 a 4,50 m, guarda-corpo de 1,00 a 1,10 m em três lados com vãos de até 11 cm, rodapé de 10 a 15 cm, escada com espelho de 17 a 20 cm",
+ "source": "Market sizes: stair opening of 1.00 to 1.40 m by 2.50 to 4.50 m, railing of 1.00 to 1.10 m on three sides with gaps of up to 11 cm, toe board of 10 to 15 cm, stair with a riser of 17 to 20 cm",
  "box": ["w", "h", "d"],
  "cut": {"w": "w - 0.1", "d": "d - 0.1"},
  "clear": {"back": 0.9},

@@ -3,7 +3,7 @@
  "name": {"pt": "Abrigo de resíduos", "en": "Bin store"},
  "group": "build.lot_access",
  "place": "ground",
- "source": "Resolução CONAMA 275/2001 (azul papel, vermelho plástico, verde vidro, amarelo metal, marrom orgânico, cinza rejeito); medidas de mercado: 70 a 80 cm por contentor de 120 a 240 L, 90 cm a 1,00 m de fundo, 1,40 a 1,60 m de altura, piso lavável com caimento",
+ "source": "CONAMA Resolution 275/2001 (blue paper, red plastic, green glass, yellow metal, brown organic, grey non-recyclable waste); market sizes: 70 to 80 cm per bin of 120 to 240 L, 90 cm to 1.00 m deep, 1.40 to 1.60 m high, washable floor with a fall",
  "box": ["w", "h", "d"],
  "clear": {"front": "bw + 0.4"},
  "over": 0.05,

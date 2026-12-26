@@ -3,7 +3,7 @@
  "name": {"pt": "Cadeiras de espera", "en": "Waiting-room seats"},
  "group": "interior.health",
  "place": "floor",
- "source": "Medidas de mercado: longarina de 2 a 6 lugares com 55 a 62 cm por lugar, assento a 42-45 cm, encosto até 78 a 88 cm, chapa de aço perfurada ou estofada, viga de 80 x 40 mm, pés a cada 2 lugares; ABNT NBR 9050 pede assento para pessoa obesa e vaga para cadeira de rodas nas salas de espera",
+ "source": "Market sizes: beam seating of 2 to 6 places with 55 to 62 cm per place, seat at 42-45 cm, back up to 78 to 88 cm, perforated steel sheet or upholstered, beam of 80 x 40 mm, feet every 2 places; ABNT NBR 9050 asks for a seat for an obese person and a wheelchair space in waiting rooms",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.6},
  "over": 0.03,

@@ -3,7 +3,7 @@
  "name": {"pt": "Vaso infantil", "en": "Children's toilet"},
  "group": "interior.kids",
  "place": "floor",
- "source": "Medidas de mercado: vaso infantil com assento a 26-32 cm (3 a 6 anos), 30 a 38 cm de largura por 50 a 60 cm, caixa acoplada até 60-65 cm, eixo a 30 cm da parede lateral",
+ "source": "Market sizes: children's toilet with the seat at 26-32 cm (3 to 6 years), 30 to 38 cm wide by 50 to 60 cm, close-coupled cistern up to 60-65 cm, axis 30 cm from the side wall",
  "box": ["flush == 0 ? w : 2 * hw + 0.02", "flush == 0 ? h : 1.1", "d"],
  "clear": {"front": 0.5},
  "against": "inside",

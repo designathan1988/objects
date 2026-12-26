@@ -3,7 +3,7 @@
  "name": {"pt": "Dreno de gás", "en": "Landfill gas vent"},
  "group": "city.waste",
  "place": "ground",
- "source": "Medidas de mercado: dreno vertical de tubo de concreto perfurado de 40 a 60 cm envolto em pedra de mão e tela, um a cada 30 a 60 m; queimador de aço inox de 1,50 a 3,00 m; coletor de PEAD de 110 a 200 mm. O gás tem cerca de metade de metano",
+ "source": "Market sizes: vertical drain of perforated concrete pipe of 40 to 60 cm wrapped in hand-laid stone and mesh, one every 30 to 60 m; stainless steel flare of 1.50 to 3.00 m; HDPE collector of 110 to 200 mm. The gas is about half methane",
  "box": ["w", "h", "d"],
  "below": 0.03,
  "over": 0.2,

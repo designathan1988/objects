@@ -3,7 +3,7 @@
  "name": {"pt": "Cerca de arame", "en": "Wire fence"},
  "group": "build.fences",
  "place": "run",
- "source": "Medidas de mercado: mourão de concreto de 10 x 10 cm ou eucalipto de 10 a 14 cm a cada 2,50 a 3,00 m, 4 a 9 fios de arame liso ou farpado (farpa a cada 12,5 cm), esticador nos cantos",
+ "source": "Market sizes: concrete post of 10 x 10 cm or eucalyptus of 10 to 14 cm every 2.50 to 3.00 m, 4 to 9 strands of plain or barbed wire (barb every 12.5 cm), strainer at the corners",
  "box": ["len", "h", "post"],
  "over": 0.03,
  "loose": true,

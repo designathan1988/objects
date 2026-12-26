@@ -3,7 +3,7 @@
  "name": {"pt": "Videogame", "en": "Games console"},
  "group": "interior.electronics",
  "place": "surface",
- "source": "Medidas de mercado: console de 28 a 39 cm por 24 a 30 cm e 6 a 10 cm de altura, controle de 16 x 10 x 5 cm; dos antigos: 25 x 18 x 6 cm, controle de 12 x 5 cm com fio de 2 m",
+ "source": "Market sizes: console of 28 to 39 cm by 24 to 30 cm and 6 to 10 cm high, controller of 16 x 10 x 5 cm; old kind: 25 x 18 x 6 cm, controller of 12 x 5 cm with a cord of 2 m",
  "box": ["max(w, pads * 0.2 - 0.04)", "h", "d"],
  "mount": 0.5,
  "over": 0.03,

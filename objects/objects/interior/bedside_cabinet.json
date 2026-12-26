@@ -3,7 +3,7 @@
  "name": {"pt": "Mesa de cabeceira hospitalar", "en": "Hospital bedside cabinet"},
  "group": "interior.health",
  "place": "floor",
- "source": "Medidas de mercado: criado-mudo hospitalar de 45 a 55 cm por 42 a 50 cm e 80 a 90 cm de altura, tampo com borda, gaveta, nicho e porta, rodízios de 50 a 75 mm; mesa de refeição lateral de 35 x 55 cm que sobe a 90 graus",
+ "source": "Market sizes: hospital bedside cabinet of 45 to 55 cm by 42 to 50 cm and 80 to 90 cm high, top with a rim, drawer, niche and door, castors of 50 to 75 mm; side meal table of 35 x 55 cm that swings up to 90 degrees",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.6},
  "over": "things ? 0.18 : 0.03",

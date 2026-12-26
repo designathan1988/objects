@@ -3,7 +3,7 @@
  "name": {"pt": "Balcão de loja", "en": "Shop counter"},
  "group": "interior.shop",
  "place": "floor",
- "source": "Medidas de mercado: balcão de 1,20 a 3,00 m por 50 a 70 cm e 90 cm a 1,10 m de altura, gaveta de dinheiro de 42 cm; NBR 9050: balcão acessível com superfície entre 75 e 85 cm, vão livre de 73 cm embaixo e 90 cm de largura",
+ "source": "Market sizes: counter of 1.20 to 3.00 m by 50 to 70 cm and 90 cm to 1.10 m high, cash drawer of 42 cm; NBR 9050: accessible counter with its surface between 75 and 85 cm, clear space of 73 cm underneath and 90 cm wide",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.9, "back": 0.8},
  "over": 0.4,

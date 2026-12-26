@@ -3,7 +3,7 @@
  "name": {"pt": "Grade de evento", "en": "Crowd barrier"},
  "group": "city.barriers",
  "place": "run",
- "source": "Medidas de mercado: grade de 2,00 a 2,50 m por 1,10 m, tubo de 1 1/2 pol. com cantos curvos, barras de 14 mm a cada 10 a 12 cm, pés de 60 cm, ganchos de engate, 15 a 20 kg",
+ "source": "Market sizes: barricade of 2.00 to 2.50 m by 1.10 m, 1 1/2 in tube with curved corners, bars of 14 mm every 10 to 12 cm, feet of 60 cm, coupling hooks, 15 to 20 kg",
  "box": ["len", "h", "0.62"],
  "over": 0.02,
  "loose": true,

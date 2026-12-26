@@ -3,7 +3,7 @@
  "name": {"pt": "Caixa de correio", "en": "Letter box"},
  "group": "city.street",
  "place": "ground",
- "source": "Medidas de mercado: coluna de 40 a 50 cm de diâmetro e 1,30 a 1,50 m de altura, fenda de 25 x 3 cm; NBR 9050: fenda entre 80 cm e 1,20 m do piso",
+ "source": "Market sizes: column 40 to 50 cm in diameter and 1.30 to 1.50 m high, slot of 25 x 3 cm; NBR 9050: slot between 80 cm and 1.20 m above the floor",
  "box": ["w", "h", "kind == 0 ? u : d"],
  "clear": {"front": 0.7},
  "over": 0.055,

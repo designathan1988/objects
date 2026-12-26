@@ -3,7 +3,7 @@
  "name": {"pt": "Telão", "en": "Giant screen"},
  "group": "city.events",
  "place": "ground",
- "source": "Medidas de mercado: telão de LED de 4 a 16 m em módulos de 50 x 50 cm, proporção 16:9, borda de baixo a 2,00 m ou mais do chão, treliça de 30 cm com lastro de concreto de 1 t por torre, escoras atrás",
+ "source": "Market sizes: LED screen of 4 to 16 m in modules of 50 x 50 cm, ratio 16:9, bottom edge at 2.00 m or more above the ground, truss of 30 cm with a concrete ballast of 1 t per tower, braces behind",
  "box": ["w", "h", "dd"],
  "clear": {"front": 4},
  "fixed": "z",

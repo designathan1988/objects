@@ -3,7 +3,7 @@
  "name": {"pt": "Estante", "en": "Bookshelf"},
  "group": "interior.living",
  "place": "floor",
- "source": "Medidas de mercado: chapa de 18 a 25 mm, vão de até 90 cm sem apoio, nicho de 28 a 36 cm, livro de 18 a 28 cm de altura e 13 a 20 cm de profundidade",
+ "source": "Market sizes: board of 18 to 25 mm, span of up to 90 cm without support, compartment of 28 to 36 cm, book 18 to 28 cm high and 13 to 20 cm deep",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.6},
  "params": [

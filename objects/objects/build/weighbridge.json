@@ -3,7 +3,7 @@
  "name": {"pt": "Balança de caminhão", "en": "Weighbridge"},
  "group": "build.lot_special",
  "place": "ground",
- "source": "Medidas de mercado: balança rodoviária de 60 a 100 t: plataforma de 3,00 a 3,40 m por 9,00 a 30,00 m em módulos de 6 m, 30 a 45 cm acima do piso, células de carga nos encontros, rampas de 10 a 12%, guias laterais de 20 cm, painel a 2,20 m com dígitos de 15 a 30 cm",
+ "source": "Market sizes: truck scale of 60 to 100 t: platform of 3.00 to 3.40 m by 9.00 to 30.00 m in 6 m modules, 30 to 45 cm above the floor, load cells at the joints, ramps of 10 to 12%, side guides of 20 cm, display at 2.20 m with digits of 15 to 30 cm",
  "box": ["w + side_", "ht", "d"],
  "clear": {"front": 4, "back": 4},
  "over": 0.03,

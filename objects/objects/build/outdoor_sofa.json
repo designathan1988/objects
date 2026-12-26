@@ -3,7 +3,7 @@
  "name": {"pt": "Sofá externo", "en": "Outdoor sofa"},
  "group": "build.lot_leisure",
  "place": "ground",
- "source": "Medidas de mercado: assento a 40-43 cm do piso, 60 a 70 cm por lugar, profundidade de 80 a 95 cm, almofada de 15 cm com espuma de secagem rápida; mesa de centro a 35 cm do piso e a 35 cm do sofá",
+ "source": "Market sizes: seat 40-43 cm above the floor, 60 to 70 cm per place, depth of 80 to 95 cm, 15 cm cushion with quick-dry foam; coffee table 35 cm above the floor and 35 cm from the sofa",
  "box": ["w", "h", "deep"],
  "clear": {"front": 0.5},
  "over": 0.05,

@@ -20,7 +20,7 @@ def straps(many, places, foot, wide, long, lean0, lean1, m, **k):
 
 
 STAGE = choice("stage", "Época", "Season", "green", ("green", "Verde", "Green"), ("ripe", "Madura, seca", "Ripe and dry"))
-corn = recipe("crop_corn", "Corn", M + "milho de 1,80 a 2,80 m de altura, linhas a cada 45 a 90 cm, uma planta a cada 20 a 30 cm, folhas de 50 a 90 cm por 5 a 10 cm, espiga a 1,00 a 1,30 m", ["w", "h", "d"],
+corn = recipe("crop_corn", "Corn", M + "maize 1.80 to 2.80 m high, rows every 45 to 90 cm, one plant every 20 to 30 cm, leaves of 50 to 90 cm by 5 to 10 cm, ear at 1.00 to 1.30 m", ["w", "h", "d"],
     [W(3.2, 0.8, 8), D(3.2, 0.8, 8), H(2.2, 0.6, 3), ROW(0.8, 0.45, 1.2), DENSE(), STAGE, LEAF("leaf_hedge", "stage == 0"), stuff("fruit", "Cor das espigas", "Ear colour", "fruit_green", "fruit", "stage == 0")],
     [SOIL, standing("corn", ["leaf", "leaf_straw"], "runs", 0.82, "h / 0.96", "26 * (rand(i * 7 + 9) - 0.5)", ALL, 10, pick="stage"), standing("corn_one", ["leaf", "leaf_straw"], "stalks", "min(0.36 * h, gap * 0.95)", "h / 0.96", "90 + 80 * (rand(i * 7 + 19) - 0.5)", ALL, 20, pick="stage"),
      tube("0.010 + 0.003 * rand(i)", [[0, 0, 0], [0, "h * 0.66", 0]], ["x_", 0.028, "z_"], ["leaf", "leaf_straw"], NEAR, let=along_row("stalks"), count="rows * stalks", pick="stage"),
@@ -30,7 +30,7 @@ corn = recipe("crop_corn", "Corn", M + "milho de 1,80 a 2,80 m de altura, linhas
     over=0.25, loose=True, facts=FACT + [fact("plants", "Plantas", "Plants", "round(w / 0.25) * rows")])
 
 STALKS = dict(along_row("stalks", 0.5), az_="360 * rand(i * 7 + 41)", ln="(2 + 8 * rand(i * 7 + 42)) * min(1, 1.2 * w / h)", cr_="0.013 + 0.006 * rand(i * 7 + 43)")
-cane = recipe("crop_cane", "Sugar cane", M + "cana de 2,00 a 4,00 m de altura, colmos de 2 a 4 cm com nós a cada 10 a 20 cm, linhas a cada 1,00 a 1,50 m, folhas de 1,00 a 1,50 m por 3 a 6 cm", ["w", "h", "d"],
+cane = recipe("crop_cane", "Sugar cane", M + "sugar cane 2.00 to 4.00 m high, stalks of 2 to 4 cm with nodes every 10 to 20 cm, rows every 1.00 to 1.50 m, leaves of 1.00 to 1.50 m by 3 to 6 cm", ["w", "h", "d"],
     [W(3.2, 1, 8), D(2.8, 1, 8), H(2.9, 1, 4), ROW(1.4, 0.9, 1.8), DENSE(), LEAF("leaf_fresh"), stuff("cane", "Cor dos colmos", "Stalk colour", "cane_purple", "cane")],
     [SOIL, standing("cane", "leaf", "runs", "min(0.5 * h, 0.9 * w)", "h / 0.96", "40 * (rand(i * 7 + 9) - 0.5)", ALL, 10, 0.3), standing("cane", "leaf", "runs", "min(0.42 * h, gap * 1.05)", "h / 0.96", "90 + 50 * (rand(i * 7 + 19) - 0.5)", ALL, 20, 0.2),
      # the bare stalks, joint by joint in their colour, and what is dead at their feet
@@ -43,7 +43,7 @@ cane = recipe("crop_cane", "Sugar cane", M + "cana de 2,00 a 4,00 m de altura, c
     over="0.11 + 0.09 * h", loose=True, facts=FACT)
 
 ON_ROW = lambda seed: dict(a_="i % rows", x_=f"(rand(i * 11 + {seed}) - 0.5) * (w - max(0.3, size_ * 1.25))", side_=f"2 * rand(i * 11 + {seed + 1}) - 1", z_="-d / 2 + gap * (a_ + 0.5) + side_ * hw", y_=f"max(size_ * 0.34, 0.04 + (h - 0.06 - size_ * 0.2) * (1 - 0.72 * side_ * side_) * (0.8 + 0.2 * rand(i * 11 + {seed + 2})))")
-soy = recipe("crop_soy", "Soya", M + "soja de 60 cm a 1,10 m de altura, linhas a cada 40 a 60 cm, folhas de três folíolos com 5 a 10 cm, vagens de 3 a 6 cm; amarela e perde as folhas quando madura", ["w", "h", "d"],
+soy = recipe("crop_soy", "Soya", M + "soybean 60 cm to 1.10 m high, rows every 40 to 60 cm, leaves of three leaflets of 5 to 10 cm, pods of 3 to 6 cm; turns yellow and sheds its leaves when ripe", ["w", "h", "d"],
     [W(2.4, 0.6, 7), D(2.4, 0.6, 7), H(0.8, 0.25, 1.2), ROW(0.5, 0.4, 0.9), DENSE(0.8), STAGE, LEAF("leaf_fresh", "stage == 0"), stuff("dry", "Cor das vagens", "Pod colour", "leaf_straw", "leaf cane", "stage == 1")],
     [SOIL, lying("soy", "leaf", "stage == 0 ? many : 0", ON_ROW(0), ["x_", "y_", "z_"], "72 - 40 * abs(side_) + 16 * (rand(i * 11 + 3) - 0.5)", "(side_ > 0 ? 0 : 180) + 90 * (rand(i * 11 + 4) - 0.5)", "size_ * (0.85 + 0.3 * rand(i * 11 + 5))", ALL),
      lying("soy", "leaf", "stage == 0 ? round(many * 1.1) : 0", ON_ROW(300), ["x_", "y_ * 0.96 + 0.02", "z_"], "60 - 44 * abs(side_) + 40 * (rand(i * 11 + 303) - 0.5)", "(side_ > 0 ? 0 : 180) + 130 * (rand(i * 11 + 304) - 0.5)", "size_ * (0.55 + 0.25 * rand(i * 11 + 305))", NEAR),
@@ -54,7 +54,7 @@ soy = recipe("crop_soy", "Soya", M + "soja de 60 cm a 1,10 m de altura, linhas a
 
 # coffee: each bush is copy after copy of the same few parts
 BUSH = lambda each, seed: dict(p_="i % bushes", k_="floor(i / bushes)", a_="p_ % rows", b_="floor(p_ / rows)", x0="((b_ + 0.5) / per - 0.5) * (w - min(rad * 1.1, w * 0.72))", z0="-d / 2 + gap * (a_ + 0.5) + 0.1 * (rand(p_ * 7 + 2) - 0.5)", hb="h * (0.86 + 0.14 * rand(p_ * 7 + 3))", q_=f"(k_ + rand(i * 11 + {seed})) / {each}", az_=f"k_ * 137.508 + p_ * 50 + 30 * rand(i * 11 + {seed + 1})", rb="rad * (q_ < 0.25 ? 0.82 + 0.72 * q_ : 1 - pow((q_ - 0.25) / 0.75, 1.7) * 0.72)")
-coffee = recipe("crop_coffee", "Coffee", M + "cafeeiro de 1,50 a 3,00 m de altura e 1,20 a 1,80 m de copa, plantas a cada 50 cm a 1,00 m em linhas a cada 2,00 a 3,80 m, folhas de 8 a 15 cm, frutos de 1 a 1,5 cm", ["w", "h", "d"],
+coffee = recipe("crop_coffee", "Coffee", M + "coffee bush 1.50 to 3.00 m high with a canopy of 1.20 to 1.80 m, plants every 50 cm to 1.00 m in rows every 2.00 to 3.80 m, leaves of 8 to 15 cm, fruit of 1 to 1.5 cm", ["w", "h", "d"],
     [W(3.4, 1, 9), D(4.2, 1, 9), H(1.9, 0.6, 3), ROW(2.1, 1.5, 4), DENSE(), choice("stage", "Época", "Season", "fruit", ("green", "Só folhas", "Leaves only"), ("flower", "Florada", "In flower"), ("fruit", "Com frutos", "With fruit")), LEAF("leaf_deep"), stuff("fruit", "Cor dos frutos", "Berry colour", "fruit_red", "fruit", "stage == 2"), FLOWER("flower_white", "stage == 1")],
     [SOIL, cyl("0.018 + 0.006 * rand(i)", "h * 0.8", ["x0", 0.028, "z0"], "bark", MID, let=BUSH(1, 0), count="bushes"), lathe([[0, 0], ["0.42 * rad", 0], ["0.55 * rad", "0.16 * hb"], ["0.42 * rad", "0.42 * hb"], ["0.18 * rad", "0.64 * hb"], [0, "0.7 * hb"]], ["x0", 0.16, "z0"], "leaf", NEAR, let=BUSH(1, 0), count="bushes"), box("rad * 1.1", "hb * 0.7", "rad * 1.1", ["x0", 0.2, "z0"], "leaf", FROM_MID, let=BUSH(1, 0), count="bushes", turn=[180, "45 * rand(i + 5)", 0], taper=0.25),
      [lying("coffee", "leaf", f"bushes * {each}", BUSH(each, s), ["x0 + rb * 0.62 * sin(az_)", "size_ * 0.52 + (hb - 0.14 - size_ * 0.52) * q_", "z0 + rb * 0.62 * cos(az_)"], f"(24 + 42 * q_) + 30 * (rand(i * 11 + {s + 2}) - 0.5)", f"az_ + 40 * (rand(i * 11 + {s + 3}) - 0.5)", f"size_ * {k} * (0.85 + 0.3 * rand(i * 11 + {s + 4})) * (1.05 - 0.3 * q_)", lv, spin=f"180 + 70 * (rand(i * 11 + {s + 5}) - 0.5)") for each, s, k, lv in (("few", 0, 1.2, ALL), ("fine", 400, 0.85, NEAR))],
@@ -69,7 +69,7 @@ ONE = dict(s_="i", **KIND)
 CARROT = dict(PLANT, xk="x_ + 0.1 * (k_ % 3 - 1)")
 TOPS = (["xk", "0.03 + ridge - 0.004", "z_ + 0.02 * (rand(i * 5 + 4) - 0.5)"], "4 + 18 * rand(i * 5 + 5)", "360 * rand(i * 5 + 6)", "0.24 * big", "0.29 * big")
 VINE = dict(PLANT, y_="0.1 + ridge + (h - ridge - 0.28) * ((k_ * 0.618 + 0.2 * rand(i * 5 + 10)) % 1)", tz_="k_ * 137.508 + s_ * 60")
-garden = recipe("vegetable_rows", "Vegetable garden", M + "canteiros de 30 a 50 cm entre linhas com terra erguida 10 a 15 cm; alface de 25 a 30 cm, repolho de 30 a 45 cm, cenoura com folhas de 25 a 35 cm, tomateiro de 1,00 a 1,80 m em estacas", ["w", "crop == 0 || crop == 4 ? h : 0.42", "d"],
+garden = recipe("vegetable_rows", "Vegetable garden", M + "beds with 30 to 50 cm between rows and soil raised 10 to 15 cm; lettuce of 25 to 30 cm, cabbage of 30 to 45 cm, carrot with leaves of 25 to 35 cm, tomato plant of 1.00 to 1.80 m on stakes", ["w", "crop == 0 || crop == 4 ? h : 0.42", "d"],
     [W(2.6, 0.6, 6), D(2.2, 0.4, 6), H(1.3, 0.7, 1.9, "Altura dos tomateiros", "Tomato height") | dict(when="crop == 0 || crop == 4"), choice("crop", "Hortaliça", "Vegetable", "mixed", ("mixed", "Variadas", "Mixed"), ("lettuce", "Alface", "Lettuce"), ("carrot", "Cenoura", "Carrot"), ("cabbage", "Repolho", "Cabbage"), ("tomato", "Tomate", "Tomato")), ROW(0.44, 0.35, 0.7), LEAF("leaf_fresh"), stuff("fruit", "Cor dos tomates", "Tomato colour", "fruit_red", "fruit", "crop == 0 || crop == 4")],
     [box("w", 0.03, "d", [0, 0, 0], "soil", ALL, hide="bottom", joined=True), profile([["-gap * 0.36", 0], ["-gap * 0.22", "ridge"], ["gap * 0.22", "ridge"], ["gap * 0.36", 0]][::-1], "w - 0.02", [0, 0.0295, "-d / 2 + gap * (i + 0.5)"], "soil", ALL, count="rows", joined=True),
      # lettuce: rings of waved leaves; from afar its rosette

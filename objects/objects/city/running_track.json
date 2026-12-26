@@ -3,7 +3,7 @@
  "name": {"pt": "Pista de atletismo", "en": "Running track"},
  "group": "city.sport",
  "place": "ground",
- "source": "World Athletics, pista padrão de 400 m: duas retas de 84,39 m e duas curvas de 36,50 m de raio, raias de 1,22 m com linha de 5 cm, guia interna de 5 cm, volta medida a 30 cm da guia; nas provas em volta as raias de fora largam na frente",
+ "source": "World Athletics, standard 400 m track: two straights of 84.39 m and two bends of 36.50 m radius, lanes of 1.22 m with a line of 5 cm, inner kerb of 5 cm, lap measured 30 cm from the kerb; in races around the bends the outer lanes start further ahead",
  "box": ["st + 2 * ro", "jumps ? 1.935 : 0.081", "2 * ro"],
  "fixed": "y",
  "over": 0.05,

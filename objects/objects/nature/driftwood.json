@@ -3,7 +3,7 @@
  "name": {"pt": "Galho seco", "en": "Driftwood"},
  "group": "nature.ground",
  "place": "ground",
- "source": "Medidas usuais: tronco com raiz levado pelo rio ou pelo mar, de 80 cm a 6 m, 12 a 60 cm de grossura, sem casca, cinza-prateado, fendas ao longo do veio, raízes de 2 a 12 cm quebradas em ponta cega, meio enterrado",
+ "source": "Usual sizes: trunk with its root carried by the river or the sea, of 80 cm to 6 m, 12 to 60 cm thick, without bark, silver-grey, cracks along the grain, roots of 2 to 12 cm broken to a blunt end, half buried",
  "box": ["l", "h", "d"],
  "below": "0.05 + 0.75 * thk",
  "over": "0.15 + 0.9 * thk",

@@ -3,7 +3,7 @@
  "name": {"pt": "Balcão de pipoca", "en": "Popcorn stand"},
  "group": "interior.culture",
  "place": "floor",
- "source": "Medidas de mercado: pipoqueira de 60 a 90 cm de largura com panela de 8 oz a 60 cm da bandeja, vidro temperado de 4 mm, carrinho de 75 a 85 cm até o tampo, 1,60 a 2,10 m no total, rodas de 50 cm",
+ "source": "Market sizes: popcorn machine 60 to 90 cm wide with an 8 oz kettle 60 cm above the tray, tempered glass of 4 mm, cart of 75 to 85 cm up to the top, 1.60 to 2.10 m in total, wheels of 50 cm",
  "box": ["w", "h", "d"],
  "clear": {"back": 0.7, "front": 0.6},
  "over": 0.17,

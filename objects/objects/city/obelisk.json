@@ -3,7 +3,7 @@
  "name": {"pt": "Obelisco", "en": "Obelisk"},
  "group": "city.park",
  "place": "ground",
- "source": "Referência clássica: fuste com 1/10 da altura na base e 2/3 desse lado no alto, piramídio de altura igual ao lado; degraus de 18 por 35 cm; pedestal de 1,5 vez o lado",
+ "source": "Classical reference: shaft with 1/10 of the height at the base and 2/3 of that side at the top, pyramidion as high as the side; steps of 18 by 35 cm; pedestal of 1.5 times the side",
  "box": ["ww", "h", "ww"],
  "clear": {"front": 1.5},
  "loose": true,

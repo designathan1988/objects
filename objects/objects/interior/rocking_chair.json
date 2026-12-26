@@ -3,7 +3,7 @@
  "name": {"pt": "Cadeira de balanço", "en": "Rocking chair"},
  "group": "interior.living",
  "place": "floor",
- "source": "Medidas de mercado: 60 a 68 cm de largura, 85 a 105 cm de profundidade, 95 a 115 cm de altura, assento a 42-44 cm, arcos de 1,10 a 1,20 m de raio, balanço de 10 a 15 graus",
+ "source": "Market sizes: 60 to 68 cm wide, 85 to 105 cm deep, 95 to 115 cm high, seat at 42-44 cm, rockers of 1.10 to 1.20 m radius, rocking of 10 to 15 degrees",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.5, "back": 0.3},
  "params": [

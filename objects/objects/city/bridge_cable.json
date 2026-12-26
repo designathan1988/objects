@@ -3,7 +3,7 @@
  "name": {"pt": "Ponte estaiada", "en": "Cable-stayed bridge"},
  "group": "city.bridges",
  "place": "ground",
- "source": "Medidas de mercado: torre com 1/4 a 1/3 do vão principal acima da pista, estais a cada 6 a 15 m presos em leque, bainhas claras de 16 a 25 cm, tabuleiro em caixão de concreto de 1,70 m com bordas finas, vãos de 60 a 300 m, luz vermelha no topo da torre",
+ "source": "Market sizes: tower rising 1/4 to 1/3 of the main span above the roadway, stays every 6 to 15 m fixed in a fan, light-coloured sheaths of 16 to 25 cm, concrete box deck of 1.70 m with thin edges, spans of 60 to 300 m, red light at the top of the tower",
  "box": ["w", "h + tl + 0.3", "max(d + 1, 2 * zl + 2.6)"],
  "over": 9,
  "loose": true,

@@ -3,7 +3,7 @@
  "name": {"pt": "Arara", "en": "Clothes rack"},
  "group": "interior.shop",
  "place": "floor",
- "source": "Medidas de mercado: arara de 1,00 a 1,80 m por 45 a 55 cm, barra a 1,40-1,60 m do piso ou duas a 0,95 e 1,85 m, arara redonda de 90 cm a 1,20 m, cabide de 42 a 46 cm, 5 a 6 cm de barra para cada peça",
+ "source": "Market sizes: clothes rail of 1.00 to 1.80 m by 45 to 55 cm, bar 1.40-1.60 m above the floor or two at 0.95 and 1.85 m, round rail of 90 cm to 1.20 m, hanger of 42 to 46 cm, 5 to 6 cm of bar for each garment",
  "box": ["form == 0 ? w : rd", "h", "form == 0 ? d : rd"],
  "clear": {"front": 0.7},
  "over": 0.03,

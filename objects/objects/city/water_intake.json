@@ -3,7 +3,7 @@
  "name": {"pt": "Tomada d'água", "en": "River intake"},
  "group": "city.water",
  "place": "ground",
- "source": "Medidas usuais: tomada d'água em torre: poço de concreto de 3 a 6 m de diâmetro no leito, janelas com grade de barras a cada 5 cm e comporta de haste, casa de manobra em cima, passarela de 1 a 1,50 m com guarda-corpo, piso 1,50 m ou mais acima da água",
+ "source": "Usual sizes: water intake tower: concrete shaft 3 to 6 m in diameter in the bed, windows with a screen of bars every 5 cm and a gate with stem, valve house on top, walkway of 1 to 1.50 m with guard rail, floor 1.50 m or more above the water",
  "box": ["w", "h", "d"],
  "cut": {"w": "w - 0.4", "d": "d - 0.4"},
  "below": "deep + 0.1",

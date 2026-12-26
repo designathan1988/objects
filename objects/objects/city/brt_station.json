@@ -3,7 +3,7 @@
  "name": {"pt": "Estação BRT", "en": "BRT station"},
  "group": "city.transit",
  "place": "ground",
- "source": "Medidas de mercado: estação fechada com plataforma de 28 cm (piso baixo) a 95 cm (piso alto), 3,50 a 6,00 m de largura, portas de 1,50 a 2,00 m alinhadas com as do ônibus, 2,50 m ou mais de pé-direito; ABNT NBR 9050: rampa de até 8,33% com lances que vencem até 80 cm, patamar de 1,20 m ou mais, corrimãos a 70 e 92 cm; passagem de 80 cm ou mais nas catracas, faixa tátil diante das portas",
+ "source": "Market sizes: closed station with a platform of 28 cm (low floor) to 95 cm (high floor), 3.50 to 6.00 m wide, doors of 1.50 to 2.00 m aligned with those of the bus, 2.50 m or more floor to ceiling; ABNT NBR 9050: ramp of up to 8.33% with flights that rise up to 80 cm, landing of 1.20 m or more, handrails at 70 and 92 cm; passage of 80 cm or more at the turnstiles, tactile strip in front of the doors",
  "box": ["tw", "h", "d"],
  "clear": {"front": 1},
  "over": 0.55,

@@ -3,7 +3,7 @@
  "name": {"pt": "Guichê de banco", "en": "Teller window"},
  "group": "interior.hotel_bank",
  "place": "floor",
- "source": "Medidas de mercado: guichê de banco de 1,30 a 1,60 m por caixa, balcão do cliente a 1,05-1,10 m, mesa do caixa a 74 cm, vidro de segurança de 8 a 12 mm até 2,00-2,20 m com passa-documentos de 30 x 5 cm, divisória lateral de privacidade de 30 a 40 cm; ABNT NBR 9050: um posto rebaixado com tampo a 75-85 cm e vão livre embaixo",
+ "source": "Market sizes: bank counter of 1.30 to 1.60 m per teller, customer's counter at 1.05-1.10 m, teller's desk at 74 cm, security glass of 8 to 12 mm up to 2.00-2.20 m with a document slot of 30 x 5 cm, side privacy screen of 30 to 40 cm; ABNT NBR 9050: one lowered position with the top at 75-85 cm and clear space underneath",
  "box": ["w", "h", "d"],
  "clear": {"front": 1.0, "back": 0.9},
  "over": 0.03,

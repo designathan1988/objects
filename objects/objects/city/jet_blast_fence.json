@@ -3,7 +3,7 @@
  "name": {"pt": "Defletor de jato", "en": "Jet blast deflector"},
  "group": "city.airport",
  "place": "ground",
- "source": "Medidas de mercado: defletor de 2,40 a 6,00 m de altura em módulos de 1,50 a 3,00 m, face curva de chapa ondulada ou venezianas que joga o jato para cima, nervuras de aço chumbadas em laje de concreto, faixa refletiva",
+ "source": "Market sizes: deflector 2.40 to 6.00 m high in modules of 1.50 to 3.00 m, curved face of corrugated sheet or louvres that throws the blast upwards, steel ribs anchored in a concrete slab, reflective strip",
  "box": ["w", "h", "d"],
  "fixed": "z",
  "over": 0.05,

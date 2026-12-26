@@ -3,7 +3,7 @@
  "name": {"pt": "Pedestal", "en": "Display pedestal"},
  "group": "interior.culture",
  "place": "floor",
- "source": "Medidas de mercado: pedestal de exposição de 30 a 50 cm de lado por 80 cm a 1,20 m de altura, rodapé recuado de 2 cm, cúpula de vidro ou acrílico de 5 mm, coluna com 18 caneluras",
+ "source": "Market sizes: display pedestal of 30 to 50 cm a side by 80 cm to 1.20 m high, plinth set back 2 cm, dome of glass or acrylic of 5 mm, column with 18 flutes",
  "box": ["w", "h + top_", "w"],
  "clear": {"front": 0.6},
  "over": 0.02,

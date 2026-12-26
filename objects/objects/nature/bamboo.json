@@ -3,7 +3,7 @@
  "name": {"pt": "Bambu", "en": "Bamboo"},
  "group": "nature.plants",
  "place": "ground",
- "source": "Medidas usuais: colmos de 2 a 12 cm de diâmetro e 2 a 15 m de altura, nós a cada 25 a 50 cm, folhas de 8 a 25 cm, touceira que se abre no alto",
+ "source": "Usual sizes: culms 2 to 12 cm in diameter and 2 to 15 m high, nodes every 25 to 50 cm, leaves of 8 to 25 cm, clump that opens out at the top",
  "box": ["w", "h", "d"],
  "over": "0.03 + 0.56 * spray",
  "loose": true,

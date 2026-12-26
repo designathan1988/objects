@@ -3,7 +3,7 @@
  "name": {"pt": "Comporta", "en": "Sluice gates"},
  "group": "city.water",
  "place": "ground",
- "source": "Medidas usuais: comporta de gaveta de 1 a 3 m de vão por 1 a 3 m de altura em guias de aço, haste rosqueada com pedestal e volante a 90 cm do piso, passarela de 1,20 m com guarda-corpo, pilares de concreto de 40 a 60 cm, degrau de dissipação na saída",
+ "source": "Usual sizes: sluice gate of 1 to 3 m of span by 1 to 3 m high in steel guides, threaded stem with pedestal and handwheel 90 cm above the floor, walkway of 1.20 m with guard rail, concrete piers of 40 to 60 cm, energy-dissipating step at the outlet",
  "box": ["w", "h", "d"],
  "over": 0.05,
  "loose": true,

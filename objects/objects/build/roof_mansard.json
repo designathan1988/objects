@@ -3,7 +3,7 @@
  "name": {"pt": "Mansarda", "en": "Mansard roof"},
  "group": "build.roofs",
  "place": "roof",
- "source": "Referência clássica: água de baixo com 60 a 75 graus, água de cima com 15 a 30 graus, quebra a 2/3 da altura",
+ "source": "Classical reference: lower slope at 60 to 75 degrees, upper slope at 15 to 30 degrees, break at 2/3 of the height",
  "box": ["ww", "h", "dd"],
  "below": 0.03,
  "over": 0.2,

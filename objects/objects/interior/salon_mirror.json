@@ -3,7 +3,7 @@
  "name": {"pt": "Bancada de salão", "en": "Styling station"},
  "group": "interior.beauty_pets",
  "place": "floor",
- "source": "Medidas de mercado: bancada de 90 cm a 1,20 m por profissional e 35 a 45 cm de fundo, tampo a 78 a 85 cm, espelho até 1,90 a 2,20 m do piso com luz dos lados a 90+ de reprodução de cor, porta-secador e tomadas, uma gaveta e um nicho por posto",
+ "source": "Market sizes: counter of 90 cm to 1.20 m per professional and 35 to 45 cm deep, top at 78 to 85 cm, mirror up to 1.90 to 2.20 m above the floor with light at the sides of 90+ colour rendering, dryer holder and sockets, one drawer and one niche per station",
  "box": ["w", "h", "d + 0.01"],
  "clear": {"front": 1.1},
  "against": "inside",

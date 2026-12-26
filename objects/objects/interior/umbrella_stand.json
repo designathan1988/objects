@@ -3,7 +3,7 @@
  "name": {"pt": "Porta-guarda-chuva", "en": "Umbrella stand"},
  "group": "interior.decor",
  "place": "surface",
- "source": "Medidas de mercado: porta-guarda-chuva de 20 a 30 cm de largura por 45 a 60 cm de altura, bandeja de 2 cm para a água; guarda-chuva longo fechado de 85 a 92 cm, cabo curvo de 12 cm",
+ "source": "Market sizes: umbrella stand 20 to 30 cm wide by 45 to 60 cm high, tray of 2 cm for the water; long umbrella closed of 85 to 92 cm, curved handle of 12 cm",
  "box": ["w", "h", "form == 1 ? d : w"],
  "over": "many > 0 ? 0.62 : 0.03",
  "loose": true,

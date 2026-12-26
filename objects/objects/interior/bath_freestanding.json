@@ -3,7 +3,7 @@
  "name": {"pt": "Banheira solta", "en": "Freestanding bathtub"},
  "group": "interior.bathroom",
  "place": "floor",
- "source": "Medidas de mercado: banheira solta de 1,50 a 1,85 m por 72 a 90 cm e 55 a 65 cm de altura, borda de 3 a 4 cm, pés de 12 a 15 cm, torneira de piso a 0,90-1,05 m",
+ "source": "Market sizes: freestanding bath of 1.50 to 1.85 m by 72 to 90 cm and 55 to 65 cm high, rim of 3 to 4 cm, feet of 12 to 15 cm, floor-standing tap at 0.90-1.05 m",
  "box": ["w", "mix ? max(h, 0.98) : h", "d + 2 * off"],
  "clear": {"front": 0.5, "right": 0.6},
  "over": 0.1,

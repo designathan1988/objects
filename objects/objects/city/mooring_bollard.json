@@ -3,7 +3,7 @@
  "name": {"pt": "Cabeço de amarração", "en": "Mooring bollard"},
  "group": "city.waterfront",
  "place": "ground",
- "source": "Medidas de mercado: cabeço de ferro fundido de 30 a 80 cm de altura para 15 a 100 t, chumbado com 6 a 8 parafusos em bloco de concreto; cabo de amarração de 32 a 60 mm",
+ "source": "Market sizes: cast iron bollard 30 to 80 cm high for 15 to 100 t, anchored with 6 to 8 bolts in a concrete block; mooring rope of 32 to 60 mm",
  "box": ["w", "h", "d"],
  "fixed": "z",
  "over": 0.06,

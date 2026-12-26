@@ -3,7 +3,7 @@
  "name": {"pt": "Orelhão", "en": "Telephone hood"},
  "group": "city.street",
  "place": "ground",
- "source": "ABNT NBR 9283 (mobiliário urbano); NBR 9050: comandos entre 80 cm e 1,20 m do piso; Medidas de mercado: cúpula de fibra de vidro de 90 cm de diâmetro com o topo a 2,10 m, poste de 76 mm",
+ "source": "ABNT NBR 9283 (street furniture); NBR 9050: controls between 80 cm and 1.20 m above the floor; Market sizes: fibreglass dome 90 cm in diameter with the top at 2.10 m, post of 76 mm",
  "box": ["w", "h", "0.92 * q"],
  "clear": {"front": 0.8},
  "fixed": "z",

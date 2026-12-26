@@ -3,7 +3,7 @@
  "name": {"pt": "Guarda-roda", "en": "Bridge parapet"},
  "group": "city.bridges",
  "place": "run",
- "source": "Medidas de mercado: guarda-roda de concreto de 28 cm de altura e 40 cm de largura, guarda-corpo vazado de 80 a 90 cm com pilaretes a cada 1,00 a 2,00 m, barreira tipo New Jersey de 81 cm, tubos de aço de 10 cm sobre pilaretes; ABNT NBR 14718 pede 1,10 m onde passa pedestre",
+ "source": "Market sizes: concrete wheel guard 28 cm high and 40 cm wide, openwork railing of 80 to 90 cm with small posts every 1.00 to 2.00 m, New Jersey barrier of 81 cm, steel tubes of 10 cm on small posts; ABNT NBR 14718 asks for 1.10 m where pedestrians pass",
  "box": ["len", "h", "0.42"],
  "over": 0.05,
  "loose": true,

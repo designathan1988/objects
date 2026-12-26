@@ -3,7 +3,7 @@
  "name": {"pt": "Defensa metálica", "en": "Steel guardrail"},
  "group": "city.barriers",
  "place": "run",
- "source": "ABNT NBR 15486 (dispositivos de contenção viária); medidas de mercado: lâmina de duas ondas com 31 cm de altura, 8 cm de profundidade e 3 mm de espessura, topo a 75 cm do piso, poste em C de 15 x 6 cm a cada 2 ou 4 m, espaçador de 15 cm, emenda com 8 parafusos",
+ "source": "ABNT NBR 15486 (road restraint devices); market sizes: two-wave beam 31 cm high, 8 cm deep and 3 mm thick, top at 75 cm above the ground, C post of 15 x 6 cm every 2 or 4 m, spacer of 15 cm, splice with 8 bolts",
  "box": ["len", "h", "sides == 0 ? 0.7 : 0.64"],
  "over": 0.02,
  "loose": true,

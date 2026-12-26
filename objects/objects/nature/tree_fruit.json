@@ -3,7 +3,7 @@
  "name": {"pt": "Árvore frutífera", "en": "Fruit tree"},
  "group": "nature.trees",
  "place": "ground",
- "source": "Medidas usuais de pomar: laranjeira, limoeiro e goiabeira com 3 a 5 m de altura e copa de 2,50 a 4 m, jabuticabeira com 3 a 8 m; laranja de 7 a 9 cm, limão de 5 a 6 cm, goiaba de 6 a 8 cm, jabuticaba de 2 a 3,5 cm",
+ "source": "Usual orchard sizes: orange, lemon and guava trees 3 to 5 m high with a crown of 2.50 to 4 m, jabuticaba tree of 3 to 8 m; orange of 7 to 9 cm, lemon of 5 to 6 cm, guava of 6 to 8 cm, jabuticaba of 2 to 3.5 cm",
  "box": ["w + 2 * abs(tan(lean)) * h", "h", "w"],
  "below": 0.06,
  "over": "0.3 + 0.65 * cs",

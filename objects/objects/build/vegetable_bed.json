@@ -3,7 +3,7 @@
  "name": {"pt": "Canteiro de horta", "en": "Vegetable bed"},
  "group": "build.lot_leisure",
  "place": "ground",
- "source": "Medidas de mercado: canteiro de 1,00 a 1,20 m de largura (alcance dos dois lados), 20 a 60 cm de altura; alface a cada 25-30 cm, cenoura a cada 8-10 cm, tomate a cada 50 cm com tutor de 1,20 a 1,80 m",
+ "source": "Market sizes: bed 1.00 to 1.20 m wide (reach from both sides), 20 to 60 cm high; lettuce every 25-30 cm, carrot every 8-10 cm, tomato every 50 cm with a stake of 1.20 to 1.80 m",
  "box": ["w", "h + tall", "d"],
  "clear": {"front": 0.5, "back": 0.5},
  "over": 0.13,

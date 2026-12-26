@@ -3,7 +3,7 @@
  "name": {"pt": "Planta pendente", "en": "Hanging plant"},
  "group": "interior.decor",
  "place": "surface",
- "source": "Medidas de mercado: vaso pendente de 14 a 30 cm de diâmetro, suporte de macramê de 80 cm a 1,20 m, ramos de jiboia de 30 cm a 1,50 m, samambaia de 60 cm a 1,00 m de diâmetro, gancho no teto a 2,40-2,70 m",
+ "source": "Market sizes: hanging pot 14 to 30 cm in diameter, macrame hanger of 80 cm to 1.20 m, pothos vines of 30 cm to 1.50 m, fern 60 cm to 1.00 m in diameter, ceiling hook at 2.40-2.70 m",
  "box": ["w", "h", "w"],
  "rest": "ceiling",
  "over": 0.27,

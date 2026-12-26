@@ -3,7 +3,7 @@
  "name": {"pt": "Arco", "en": "Arch"},
  "group": "build.doors",
  "place": "opening",
- "source": "Medidas de mercado: arco pleno com flecha igual à metade do vão; arco abatido de 15 a 40 cm de flecha",
+ "source": "Market sizes: round arch with a rise equal to half the opening; segmental arch with a rise of 15 to 40 cm",
  "box": ["w + 2 * cs", "h + cs", "wall + 0.024"],
  "cut": {"w": "w", "h": "h", "rise": "rise"},
  "over": "0.12",

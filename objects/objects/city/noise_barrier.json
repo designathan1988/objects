@@ -3,7 +3,7 @@
  "name": {"pt": "Barreira acústica", "en": "Noise barrier"},
  "group": "city.barriers",
  "place": "run",
- "source": "Medidas de mercado: barreira acústica de 2 a 6 m de altura, perfis H de 16 cm a cada 3 a 5 m, painéis encaixados entre as abas: cassete metálico perfurado de 50 cm, placa de concreto de 1 m, madeira ou acrílico; base de concreto de 30 cm a 1 m",
+ "source": "Market sizes: noise barrier 2 to 6 m high, H profiles of 16 cm every 3 to 5 m, panels slotted between the flanges: perforated metal cassette of 50 cm, concrete panel of 1 m, timber or acrylic; concrete base of 30 cm to 1 m",
  "box": ["len", "h", "0.3"],
  "over": 0.02,
  "loose": true,

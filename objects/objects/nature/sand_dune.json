@@ -3,7 +3,7 @@
  "name": {"pt": "Duna", "en": "Sand dune"},
  "group": "nature.ground",
  "place": "ground",
- "source": "Medidas usuais: barlavento de 10 a 15 graus, face de deslizamento de 32 a 34 graus, barcana em meia-lua com as pontas a favor do vento; ondulações de 8 a 15 cm",
+ "source": "Usual sizes: windward side of 10 to 15 degrees, slip face of 32 to 34 degrees, crescent-shaped barchan with the horns pointing downwind; ripples of 8 to 15 cm",
  "box": ["w", "hs", "d"],
  "below": 0.05,
  "over": "0.3 * hs + 0.6",

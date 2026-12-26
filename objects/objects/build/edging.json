@@ -3,7 +3,7 @@
  "name": {"pt": "Guia de jardim", "en": "Garden edging"},
  "group": "build.fences",
  "place": "run",
- "source": "Medidas de mercado: guia de 5 a 20 cm acima da terra: concreto de 5 a 10 cm, tijolo inclinado, rolete de eucalipto de 6 a 10 cm, chapa de aço de 3 a 5 mm",
+ "source": "Market sizes: edging 5 to 20 cm above the soil: concrete of 5 to 10 cm, slanted brick, eucalyptus log of 6 to 10 cm, steel sheet of 3 to 5 mm",
  "box": ["len", "h", "t + 0.02"],
  "below": 0.05,
  "over": "0.06 + h * 0.35",

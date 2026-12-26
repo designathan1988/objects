@@ -3,7 +3,7 @@
  "name": {"pt": "Abrigo de gás", "en": "Gas cylinder shelter"},
  "group": "build.systems",
  "place": "wall",
- "source": "Medidas de mercado: botijão P-13 com 36 cm por 46 cm e cilindro P-45 com 38 cm por 1,30 m; abrigo ventilado de alvenaria ou tela, no térreo, a 1,50 m ou mais de ralos e aberturas (ABNT NBR 13523 e NBR 15526); tubo de gás amarelo",
+ "source": "Market sizes: P-13 gas bottle of 36 cm by 46 cm and P-45 cylinder of 38 cm by 1.30 m; ventilated shelter of masonry or mesh, on the ground floor, 1.50 m or more from drains and openings (ABNT NBR 13523 and NBR 15526); yellow gas pipe",
  "box": ["w", "h", "d"],
  "clear": {"front": 1},
  "against": "outside",

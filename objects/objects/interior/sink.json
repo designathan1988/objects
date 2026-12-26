@@ -3,7 +3,7 @@
  "name": {"pt": "Pia", "en": "Sink unit"},
  "group": "interior.kitchen",
  "place": "floor",
- "source": "Medidas de mercado: gabinete de 60 cm a 2,00 m por 50 a 60 cm, tampo a 85-90 cm, cuba de 40 a 56 cm por 34 a 40 cm e 15 a 20 cm de profundidade, escorredor de 40 cm, bica a 20-25 cm da borda da cuba",
+ "source": "Market sizes: cabinet of 60 cm to 2.00 m by 50 to 60 cm, top at 85-90 cm, bowl of 40 to 56 cm by 34 to 40 cm and 15 to 20 cm deep, drainer of 40 cm, spout 20-25 cm from the edge of the bowl",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.8},
  "over": "max(splash, 0.36) + 0.05",

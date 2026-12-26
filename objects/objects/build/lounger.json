@@ -3,7 +3,7 @@
  "name": {"pt": "Espreguiçadeira", "en": "Sun lounger"},
  "group": "build.lot_leisure",
  "place": "ground",
- "source": "Medidas de mercado: 60 a 75 cm por 1,85 a 2,05 m, assento a 30 a 38 cm do piso, encosto com 5 posições até 75 graus, ripas de 6 a 8 cm, colchonete de 5 a 8 cm",
+ "source": "Market sizes: 60 to 75 cm by 1.85 to 2.05 m, seat 30 to 38 cm above the floor, backrest with 5 positions up to 75 degrees, slats of 6 to 8 cm, cushion of 5 to 8 cm",
  "box": ["w", "h", "d"],
  "over": 0.16,
  "loose": true,

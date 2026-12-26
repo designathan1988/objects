@@ -3,7 +3,7 @@
  "name": {"pt": "Geladeira de duas portas", "en": "Double-door fridge"},
  "group": "interior.kitchen",
  "place": "floor",
- "source": "Medidas de mercado: 83 a 92 cm de largura, 70 a 78 cm de fundo e 1,75 a 1,90 m de altura, 500 a 640 litros; gaveta de freezer com 60 a 70 cm; saída de água e gelo a 1,00 a 1,30 m do piso; folga de 5 cm dos lados",
+ "source": "Market sizes: 83 to 92 cm wide, 70 to 78 cm deep and 1.75 to 1.90 m high, 500 to 640 litres; freezer drawer of 60 to 70 cm; water and ice outlet at 1.00 to 1.30 m above the floor; gap of 5 cm at the sides",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.9},
  "over": 0.05,

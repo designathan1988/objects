@@ -3,7 +3,7 @@
  "name": {"pt": "Luminária de pé", "en": "Floor lamp"},
  "group": "interior.lighting",
  "place": "floor",
- "source": "Medidas de mercado: 1,45 a 1,75 m de altura, cúpula de 35 a 50 cm, base de 25 a 30 cm; lâmpada LED de 806 lm a 2.700 K equivale a uma incandescente de 60 W",
+ "source": "Market sizes: 1.45 to 1.75 m high, shade of 35 to 50 cm, base of 25 to 30 cm; an 806 lm LED bulb at 2,700 K is equivalent to a 60 W incandescent one",
  "box": ["stem == 1 ? reach + (shade + base) / 2 : max(shade, base)", "h", "max(shade, base)"],
  "loose": true,
  "params": [

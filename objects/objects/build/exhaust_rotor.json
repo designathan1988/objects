@@ -3,7 +3,7 @@
  "name": {"pt": "Exaustor eólico", "en": "Turbine ventilator"},
  "group": "build.roof_gear",
  "place": "roof",
- "source": "Medidas de mercado: exaustor eólico de 30 cm a 1,00 m de garganta (24 polegadas o mais usado), alumínio, 24 a 40 aletas, vazão de 1.000 a 4.000 m3/hh, base plana ou com a inclinação da telha",
+ "source": "Market sizes: wind-driven roof ventilator with a throat of 30 cm to 1.00 m (24 inches the most used), aluminium, 24 to 40 vanes, flow of 1,000 to 4,000 m3/h, base flat or at the slope of the roofing",
  "box": ["w", "hh", "w"],
  "over": 0.05,
  "loose": true,

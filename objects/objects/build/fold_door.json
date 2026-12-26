@@ -3,7 +3,7 @@
  "name": {"pt": "Porta sanfonada", "en": "Accordion door"},
  "group": "build.doors",
  "place": "opening",
- "source": "Medidas de mercado: lâminas de 12 a 18 cm em PVC, trilho no alto, recolhida ocupa cerca de 15% do vão",
+ "source": "Market sizes: PVC slats of 12 to 18 cm, track at the top, folded back it takes up about 15% of the opening",
  "box": ["w + 2 * cs - 0.024", "h + cs - 0.012", "wall + 0.024"],
  "cut": {"w": "w", "h": "h"},
  "params": [

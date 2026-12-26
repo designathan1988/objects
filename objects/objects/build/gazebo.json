@@ -3,7 +3,7 @@
  "name": {"pt": "Quiosque de jardim", "en": "Garden gazebo"},
  "group": "build.lot_leisure",
  "place": "ground",
- "source": "Medidas de mercado: quiosque de 2,50 a 6,00 m entre pilares, pé-direito de 2,20 a 2,50 m na viga, sapê com 15 a 20 cm e 45 graus de inclinação, telha com 30 a 40%, banco a 43 cm, guarda-corpo de 90 cm",
+ "source": "Market sizes: gazebo of 2.50 to 6.00 m between posts, headroom of 2.20 to 2.50 m at the beam, thatch of 15 to 20 cm at a 45 degree slope, tile at 30 to 40%, bench at 43 cm, guardrail of 90 cm",
  "box": ["(form == 0 ? re : ap + ov) * 2", "h", "2 * (ap + ov)"],
  "clear": {"front": 0.8},
  "over": 0.3,

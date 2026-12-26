@@ -3,7 +3,7 @@
  "name": {"pt": "Betoneira", "en": "Concrete mixer"},
  "group": "city.works",
  "place": "ground",
- "source": "Medidas de mercado: betoneira de 120 a 600 litros, tambor de 60 a 110 cm de diâmetro a 25 a 30 giros por minuto, motor de 1 a 3 cv, cremalheira em volta do tambor, volante para bascular; NR 12: polia e correia protegidas",
+ "source": "Market sizes: concrete mixer of 120 to 600 litres, drum 60 to 110 cm in diameter at 25 to 30 turns per minute, motor of 1 to 3 hp, ring gear around the drum, wheel for tipping; NR 12: guarded pulley and belt",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.8},
  "below": 0.01,

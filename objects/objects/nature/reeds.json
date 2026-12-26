@@ -3,7 +3,7 @@
  "name": {"pt": "Taboa", "en": "Cattail"},
  "group": "nature.plants",
  "place": "ground",
- "source": "Medidas usuais: taboa de 1,20 a 3,00 m de altura, folhas de 1 a 2 cm de largura, espigas de 12 a 25 cm por 2 a 3,5 cm, na beira da água",
+ "source": "Usual sizes: cattail 1.20 to 3.00 m high, leaves 1 to 2 cm wide, spikes of 12 to 25 cm by 2 to 3.5 cm, at the water's edge",
  "box": ["w", "h", "d"],
  "over": 0.3,
  "loose": true,

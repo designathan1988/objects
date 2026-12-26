@@ -3,7 +3,7 @@
  "name": {"pt": "Cata-vento", "en": "Windmill"},
  "group": "city.farm",
  "place": "ground",
- "source": "Medidas de mercado: cata-vento de bombear água com roda de 1,80 a 4,30 m e 18 a 24 pás inclinadas, torre treliçada de 6 a 15 m com base de 1/5 da altura, cauda de comprimento igual ao raio, haste até a bomba do poço",
+ "source": "Market sizes: water-pumping windmill with a wheel of 1.80 to 4.30 m and 18 to 24 angled blades, lattice tower of 6 to 15 m with a base of 1/5 of the height, tail as long as the radius, rod down to the well pump",
  "box": ["max(2 * rw, 2 * foot_ + 0.3)", "h", "dd"],
  "below": 0.01,
  "over": 0.12,

@@ -3,7 +3,7 @@
  "name": {"pt": "Trilho", "en": "Track"},
  "group": "city.rail",
  "place": "run",
- "source": "Medidas de mercado: bitola métrica de 1,00 m, padrão de 1,435 m e larga de 1,60 m (as três são usadas no Brasil), medida entre as faces internas dos boletos; dormente de 2,00 a 2,80 m por 24 x 17 cm a cada 54 a 60 cm, trilho de 14 a 17 cm de altura, lastro de 25 a 30 cm sob o dormente com ombro de 28 cm, talas de 60 cm com quatro parafusos a cada barra de 12 m",
+ "source": "Market sizes: metre gauge of 1.00 m, standard of 1.435 m and broad of 1.60 m (all three are used in Brazil), measured between the inner faces of the rail heads; sleeper of 2.00 to 2.80 m by 24 x 17 cm every 54 to 60 cm, rail 14 to 17 cm high, ballast of 25 to 30 cm under the sleeper with a shoulder of 28 cm, fishplates of 60 cm with four bolts at every 12 m rail length",
  "box": ["len", "h", "2 * bf"],
  "over": 0.05,
  "loose": true,

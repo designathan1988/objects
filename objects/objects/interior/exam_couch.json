@@ -3,7 +3,7 @@
  "name": {"pt": "Maca de exame", "en": "Examination couch"},
  "group": "interior.health",
  "place": "floor",
- "source": "Medidas de mercado: divã clínico de 1,80 a 1,90 m por 55 a 70 cm e 65 a 80 cm de altura, estofado de 6 a 8 cm, encosto regulável em 6 posições até 60 graus, lençol de papel em rolo de 50 cm; com gavetas, para consultório",
+ "source": "Market sizes: examination couch of 1.80 to 1.90 m by 55 to 70 cm and 65 to 80 cm high, padding of 6 to 8 cm, back adjustable in 6 positions up to 60 degrees, paper sheet on a roll of 50 cm; with drawers, for the consulting room",
  "box": ["w + (paper ? 0.11 : 0)", "max(h, yd + (w * 0.42 + (paper ? 0.11 : 0)) * sin(back) + 0.13 * cos(back) * (back > 0 ? 1 : 0))", "d"],
  "clear": {"front": 0.8},
  "over": 0.045,

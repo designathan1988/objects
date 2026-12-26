@@ -3,7 +3,7 @@
  "name": {"pt": "Poste solar", "en": "Solar lamp"},
  "group": "city.lamps",
  "place": "ground",
- "source": "Medidas de mercado: poste de 4 a 8 m, painel de 60 a 200 W com 20 a 25 graus voltado para o norte, bateria de lítio para duas ou três noites, luminária LED de 20 a 60 W",
+ "source": "Market sizes: pole of 4 to 8 m, panel of 60 to 200 W at 20 to 25 degrees facing north, lithium battery for two or three nights, LED luminaire of 20 to 60 W",
  "box": ["bx", "h", "bz"],
  "over": 0.06,
  "loose": true,

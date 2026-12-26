@@ -3,7 +3,7 @@
  "name": {"pt": "Pilha de contêineres", "en": "Container stack"},
  "group": "city.waterfront",
  "place": "ground",
- "source": "Medidas de mercado: contêiner ISO de 20 pés (6,06 m) ou 40 pés (12,19 m) por 2,44 m e 2,59 m de altura, dispositivos de canto de 18 cm, até 5 de altura, 11 cm entre fileiras e 35 cm entre pilhas",
+ "source": "Market sizes: ISO container of 20 feet (6.06 m) or 40 feet (12.19 m) by 2.44 m and 2.59 m high, corner castings of 18 cm, up to 5 high, 11 cm between rows and 35 cm between stacks",
  "box": ["nx_ * px_ - 0.3", "ny_ * 2.6 + 0.02", "nz_ * 2.55 - 0.11"],
  "over": 0.06,
  "params": [

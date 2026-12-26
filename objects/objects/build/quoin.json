@@ -3,7 +3,7 @@
  "name": {"pt": "Cunhal", "en": "Quoins"},
  "group": "build.facade",
  "place": "facade",
- "source": "Referência clássica: cunhal de pedras alternadas de 25 a 40 cm de altura, a comprida com uma vez e meia a curta, salientes de 2 a 6 cm, junta de 8 a 15 mm",
+ "source": "Classical reference: quoin of alternating stones 25 to 40 cm high, the long one one and a half times the short one, projecting 2 to 6 cm, joint of 8 to 15 mm",
  "box": ["w", "h", "d"],
  "against": "",
  "mount": 0,

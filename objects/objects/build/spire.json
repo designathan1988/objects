@@ -3,7 +3,7 @@
  "name": {"pt": "Agulha", "en": "Spire"},
  "group": "build.roof_gear",
  "place": "roof",
- "source": "Referência clássica: agulha de igreja e torre com altura de 5 a 8 vezes a base, faces de 80 a 85 graus, oito faces sobre base quadrada com pináculos nos cantos",
+ "source": "Classical reference: church and tower spire 5 to 8 times as high as its base, faces at 80 to 85 degrees, eight faces on a square base with pinnacles at the corners",
  "box": ["w", "h", "w"],
  "over": 0.06,
  "params": [

@@ -3,7 +3,7 @@
  "name": {"pt": "Placa de rua", "en": "Street name sign"},
  "group": "city.signals",
  "place": "ground",
- "source": "Medidas de mercado: placa esmaltada azul de 45 a 60 cm por 20 a 25 cm, letras brancas de 5 a 8 cm, a 2,50 m do chão ou mais, em poste próprio na esquina ou na parede",
+ "source": "Market sizes: blue enamelled plate of 45 to 60 cm by 20 to 25 cm, white letters of 5 to 8 cm, 2.50 m or more above the ground, on its own post at the corner or on the wall",
  "box": ["mount == 0 ? max(w, 0.3) : w", "h", "mount == 0 && other > 0 ? w : 0.14"],
  "fixed": "z",
  "over": 0.09,

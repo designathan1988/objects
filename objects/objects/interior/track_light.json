@@ -3,7 +3,7 @@
  "name": {"pt": "Trilho de luz", "en": "Track light"},
  "group": "interior.lighting",
  "place": "ceiling",
- "source": "Medidas de mercado: trilho eletrificado de 35 mm em barras de 1 e 2 m, um spot a cada 30 a 60 cm, facho de 15 a 40 graus inclinado até 90; spot de 7 a 12 W com 600 a 1.000 lm",
+ "source": "Market sizes: 35 mm electrified track in lengths of 1 and 2 m, one spotlight every 30 to 60 cm, beam of 15 to 40 degrees tilting up to 90; spotlight of 7 to 12 W with 600 to 1,000 lm",
  "box": ["w", "h", "0.12"],
  "rest": "ceiling",
  "fixed": "z",

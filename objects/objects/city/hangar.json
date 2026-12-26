@@ -3,7 +3,7 @@
  "name": {"pt": "Hangar", "en": "Hangar"},
  "group": "city.airport",
  "place": "ground",
- "source": "Medidas de mercado: vão livre de 18 a 60 m, pórticos de aço a cada 6 m, 8 a 22 m de altura, folhas de correr de 4 a 9 m em trilhos no piso que se recolhem umas atrás das outras; telha metálica e faixa de iluminação natural no alto das paredes",
+ "source": "Market sizes: clear span of 18 to 60 m, steel frames every 6 m, 8 to 22 m high, sliding leaves of 4 to 9 m on floor tracks that stack one behind another; metal sheeting and a strip of daylight high on the walls",
  "box": ["w + 0.6", "h", "d + 0.28 * 2 * nl + 0.5"],
  "over": 0.1,
  "params": [

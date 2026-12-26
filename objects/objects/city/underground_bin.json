@@ -3,7 +3,7 @@
  "name": {"pt": "Lixeira enterrada", "en": "Underground bin"},
  "group": "city.waste",
  "place": "ground",
- "source": "Medidas de mercado: contêiner enterrado de 3 a 5 m3: torre de 90 cm a 1,20 m, plataforma de 1,60 a 2,00 m, caixa de concreto com 2,60 m de fundura, içado por gancho ou elevador hidráulico",
+ "source": "Market sizes: underground container of 3 to 5 m3: tower of 90 cm to 1.20 m, platform of 1.60 to 2.00 m, concrete pit 2.60 m deep, lifted by hook or hydraulic lift",
  "box": ["w", "h", "d"],
  "cut": {"w": "w - 0.02", "d": "d - 0.02"},
  "clear": {"front": 1},

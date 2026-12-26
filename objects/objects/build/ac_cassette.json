@@ -3,7 +3,7 @@
  "name": {"pt": "Ar-condicionado cassete", "en": "Cassette air conditioner"},
  "group": "build.systems",
  "place": "ceiling",
- "source": "Medidas de mercado: cassete de quatro vias: painel de 62 a 95 cm e corpo de 25 a 32 cm dentro do forro; de duas vias, 1,10 m por 60 cm; painel 3 a 5 cm abaixo do forro",
+ "source": "Market sizes: four-way cassette: panel of 62 to 95 cm and body of 25 to 32 cm inside the ceiling; two-way, 1.10 m by 60 cm; panel 3 to 5 cm below the ceiling",
  "box": ["w", 0.045, "form == 0 ? w : dz"],
  "rest": "ceiling",
  "fixed": "yz",

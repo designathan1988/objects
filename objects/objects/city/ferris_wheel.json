@@ -3,7 +3,7 @@
  "name": {"pt": "Roda-gigante", "en": "Ferris wheel"},
  "group": "city.events",
  "place": "ground",
- "source": "Medidas de mercado: roda-gigante de parque de 14 a 40 m de diâmetro com 12 a 24 cabines de 4 a 6 lugares, uma volta em 40 a 90 s, embarque a 60 cm a 1,20 m do chão com cabine de comando, montantes em A dos dois lados",
+ "source": "Market sizes: amusement park Ferris wheel 14 to 40 m in diameter with 12 to 24 cabins of 4 to 6 seats, one turn in 40 to 90 s, boarding at 60 cm to 1.20 m above the ground with a control booth, A-shaped supports on both sides",
  "box": ["max(w, fw_ + 0.1)", "yh + rg + 0.35", "dd"],
  "clear": {"front": 2},
  "fixed": "z",

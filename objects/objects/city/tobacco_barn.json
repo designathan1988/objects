@@ -3,7 +3,7 @@
  "name": {"pt": "Galpão aberto", "en": "Open barn"},
  "group": "city.farm",
  "place": "ground",
- "source": "Medidas de mercado: galpão aberto de 6 a 12 m de largura com esteios a cada 3,00 m, pé-direito de 3,50 a 5,00 m, telhado a 30 a 40%; no galpão de fumo as varas de 1,20 m ficam em andares a cada 80 cm a 1,00 m",
+ "source": "Market sizes: open shed 6 to 12 m wide with posts every 3.00 m, clear height of 3.50 to 5.00 m, roof at 30 to 40%; in the tobacco barn the poles of 1.20 m sit in tiers every 80 cm to 1.00 m",
  "box": ["w", "h", "d"],
  "clear": {"front": 2},
  "over": 0.09,

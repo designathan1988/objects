@@ -3,7 +3,7 @@
  "name": {"pt": "Matacão", "en": "Boulder"},
  "group": "nature.ground",
  "place": "ground",
- "source": "Medidas usuais: matacão de granito arredondado pela chuva, de 1 a 6 m, muitas vezes partido ao meio; 2.650 kg por metro cúbico",
+ "source": "Usual sizes: granite boulder rounded by the rain, of 1 to 6 m, often split in half; 2,650 kg per cubic metre",
  "box": ["w", "h", "d"],
  "below": "0.12 * h + 0.05",
  "over": "0.3 + 0.12 * h + 0.09 * max(w, d)",

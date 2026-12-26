@@ -3,7 +3,7 @@
  "name": {"pt": "Bidê", "en": "Bidet"},
  "group": "interior.bathroom",
  "place": "floor",
- "source": "Medidas de mercado: bidê de 35 a 40 cm por 52 a 60 cm, borda a 36-42 cm do piso, ao lado do vaso com 20 a 30 cm livres entre os dois; ducha ou misturador na mesa",
+ "source": "Market sizes: bidet of 35 to 40 cm by 52 to 60 cm, rim at 36-42 cm above the floor, beside the toilet with 20 to 30 cm clear between the two; hand spray or mixer on the deck",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.5},
  "against": "inside",

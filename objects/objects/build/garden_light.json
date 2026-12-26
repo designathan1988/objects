@@ -3,7 +3,7 @@
  "name": {"pt": "Luz de jardim", "en": "Garden light"},
  "group": "build.lot_access",
  "place": "ground",
- "source": "Medidas de mercado: espeto de 15 a 20 cm, luminária baixa de 30 a 80 cm, foco de 5 a 10 W com facho de 24 a 38 graus, embutido de solo de 10 a 20 cm com vidro temperado de 8 mm",
+ "source": "Market sizes: spike of 15 to 20 cm, low luminaire of 30 to 80 cm, spotlight of 5 to 10 W with a beam of 24 to 38 degrees, in-ground light of 10 to 20 cm with 8 mm tempered glass",
  "box": ["kind == 2 ? 0.09 : w", "kind < 2 ? h : kind == 2 ? 0.34 : 0.014", "kind == 2 ? 0.09 : w"],
  "below": 0.17,
  "over": 0.1,

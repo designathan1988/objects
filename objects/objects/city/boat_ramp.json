@@ -3,7 +3,7 @@
  "name": {"pt": "Rampa de barcos", "en": "Boat ramp"},
  "group": "city.waterfront",
  "place": "ground",
- "source": "Medidas de mercado: rampa de concreto de 4,00 a 12,00 m de largura, inclinação de 12 a 15%, ranhuras a cada 10 a 20 cm para os pneus, guia lateral de 20 cm, trecho plano no alto, passarela de embarque de 1,20 m ao lado, guincho para puxar o barco",
+ "source": "Market sizes: concrete ramp 4.00 to 12.00 m wide, slope of 12 to 15%, grooves every 10 to 20 cm for the tyres, side kerb of 20 cm, flat stretch at the top, boarding walkway of 1.20 m beside it, winch to pull the boat",
  "box": ["w + (jetty ? 1.6 : 0)", "h + 1.0", "d"],
  "below": 0.5,
  "over": 0.16,

@@ -3,7 +3,7 @@
  "name": {"pt": "Mesa do juiz", "en": "Judge's bench"},
  "group": "interior.security_transit",
  "place": "floor",
- "source": "Medidas de mercado: estrado de 16 a 60 cm com degraus de 15 a 18 cm, mesa a 74-76 cm do estrado e frente até 1,20-1,60 m do piso, 2,40 a 5,00 m de largura para 1 a 3 lugares, poltrona de espaldar alto de 1,15 a 1,25 m",
+ "source": "Market sizes: dais of 16 to 60 cm with steps of 15 to 18 cm, desk 74-76 cm above the dais and front up to 1.20-1.60 m above the floor, 2.40 to 5.00 m wide for 1 to 3 places, high-backed armchair of 1.15 to 1.25 m",
  "box": ["w", "rise + 1.24", "d"],
  "clear": {"front": 1.2},
  "over": 0.14,

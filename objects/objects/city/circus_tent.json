@@ -3,7 +3,7 @@
  "name": {"pt": "Lona de circo", "en": "Circus tent"},
  "group": "city.events",
  "place": "ground",
- "source": "Medidas de mercado: circo de 16 a 44 m com 2 ou 4 mastros de 9 a 16 m, pano de roda de 3 a 4 m, mastaréus a cada 3 m, estacas a 1,50 a 2,00 m da lona, picadeiro de 13 m nos grandes e menor nos pequenos",
+ "source": "Market sizes: circus of 16 to 44 m with 2 or 4 masts of 9 to 16 m, side wall of 3 to 4 m, side poles every 3 m, stakes 1.50 to 2.00 m from the canvas, ring of 13 m in the large ones and smaller in the small ones",
  "box": ["w", "h", "2 * rt + 3.6 + 1.4"],
  "clear": {"front": 3},
  "below": 0.17,

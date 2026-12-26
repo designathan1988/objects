@@ -3,7 +3,7 @@
  "name": {"pt": "Eucalipto", "en": "Eucalyptus"},
  "group": "nature.trees",
  "place": "ground",
- "source": "Medidas usuais: eucalipto adulto com 15 a 40 m de altura, copa rala e alta de 5 a 12 m, tronco reto de 30 a 80 cm que solta a casca em tiras",
+ "source": "Usual sizes: mature eucalyptus 15 to 40 m high, sparse high crown of 5 to 12 m, straight trunk of 30 to 80 cm that sheds its bark in strips",
  "box": ["w + 2 * abs(tan(lean)) * h", "h", "w"],
  "below": 0.06,
  "over": "0.3 + 0.65 * cs",

@@ -3,7 +3,7 @@
  "name": {"pt": "Condensadora", "en": "Condensing unit"},
  "group": "build.systems",
  "place": "wall",
- "source": "Medidas de mercado: condensadora de 9.000 a 36.000 BTU/h: 70 a 95 cm por 50 a 85 cm e 25 a 38 cm; de descarga vertical, 50 a 75 cm de lado; 8 cm ou mais livres atrás e 60 cm na frente",
+ "source": "Market sizes: condensing unit of 9,000 to 36,000 BTU/h: 70 to 95 cm by 50 to 85 cm and 25 to 38 cm; with vertical discharge, 50 to 75 cm a side; 8 cm or more clear behind and 60 cm in front",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.6},
  "against": "outside",

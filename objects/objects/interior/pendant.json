@@ -3,7 +3,7 @@
  "name": {"pt": "Pendente", "en": "Pendant"},
  "group": "interior.lighting",
  "place": "ceiling",
- "source": "Medidas de mercado: cúpula de 15 a 60 cm, base da luz de 70 a 90 cm acima da mesa ou bancada, um pendente a cada 50 a 70 cm; lâmpada de 806 lm equivale a 60 W incandescentes",
+ "source": "Market sizes: shade of 15 to 60 cm, bottom of the light 70 to 90 cm above the table or counter, one pendant every 50 to 70 cm; an 806 lm bulb is equivalent to 60 W incandescent",
  "box": ["(many - 1) * gap + sw", "top_y", "sw"],
  "rest": "ceiling",
  "params": [

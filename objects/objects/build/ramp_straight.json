@@ -3,7 +3,7 @@
  "name": {"pt": "Rampa", "en": "Ramp"},
  "group": "build.stairs",
  "place": "flight",
- "source": "ABNT NBR 9050:2020: inclinação de até 8,33% (1:12) com desnível de até 80 cm por segmento, patamar de 1,20 m, largura de 1,20 m ou mais, corrimão a 0,92 e 0,70 m prolongado 30 cm, guia de 5 cm, piso tátil a 25-32 cm",
+ "source": "ABNT NBR 9050:2020: slope of up to 8.33% (1:12) with a rise of up to 80 cm per segment, landing of 1.20 m, width of 1.20 m or more, handrail at 0.92 and 0.70 m extended 30 cm, kerb of 5 cm, tactile paving at 25-32 cm",
  "box": ["w", "h + 0.94", "tz"],
  "clear": {"front": 1.5, "back": 1.5},
  "over": 0.04,

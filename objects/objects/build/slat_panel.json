@@ -3,7 +3,7 @@
  "name": {"pt": "Painel ripado", "en": "Slatted panel"},
  "group": "build.walls",
  "place": "run",
- "source": "Medidas de mercado: ripa de 2 a 5 cm por 2 a 4 cm, vão igual à ripa, chapa de fundo de 6 a 15 mm, altura de 2,40 a 2,75 m",
+ "source": "Market sizes: slat of 2 to 5 cm by 2 to 4 cm, gap equal to the slat, backing board of 6 to 15 mm, height of 2.40 to 2.75 m",
  "box": ["len", "h", "t"],
  "against": "wall",
  "params": [

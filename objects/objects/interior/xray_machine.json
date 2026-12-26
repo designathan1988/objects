@@ -3,7 +3,7 @@
  "name": {"pt": "Raio X", "en": "X-ray machine"},
  "group": "interior.health",
  "place": "floor",
- "source": "Medidas de mercado: mesa de 2,10 a 2,40 m por 70 a 80 cm e 65 a 80 cm de altura com tampo flutuante, coluna de piso de 2,10 a 2,40 m, ampola a 1,00 m do tampo, colimador com luz de campo, gaveta de detector de 43 x 43 cm; sala com proteção de chumbo",
+ "source": "Market sizes: table of 2.10 to 2.40 m by 70 to 80 cm and 65 to 80 cm high with a floating top, floor column of 2.10 to 2.40 m, tube at 1.00 m from the top, collimator with a field light, detector tray of 43 x 43 cm; room with lead shielding",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.9},
  "over": 0.04,

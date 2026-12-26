@@ -3,7 +3,7 @@
  "name": {"pt": "Estação de musculação", "en": "Cable machine"},
  "group": "interior.sport",
  "place": "floor",
- "source": "Medidas de mercado: puxada com coluna de pesos de 1,10 a 1,30 m de largura, 1,50 a 1,80 m de fundo e 2,10 a 2,30 m de altura, 15 placas de 5 kg, cabo de 6 mm, polias de 10 cm, barra de 1,15 m, banco a 50 cm com apoio de coxas; crossover de 3 a 3,8 m",
+ "source": "Market sizes: pulldown with a weight stack 1.10 to 1.30 m wide, 1.50 to 1.80 m deep and 2.10 to 2.30 m high, 15 plates of 5 kg, cable of 6 mm, pulleys of 10 cm, bar of 1.15 m, bench at 50 cm with a thigh rest; crossover of 3 to 3.8 m",
  "box": ["form == 0 ? w : 3.4", "h", "d"],
  "clear": {"front": 0.6},
  "over": 0.05,

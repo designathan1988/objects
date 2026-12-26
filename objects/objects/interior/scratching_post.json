@@ -3,7 +3,7 @@
  "name": {"pt": "Arranhador", "en": "Cat tree"},
  "group": "interior.beauty_pets",
  "place": "floor",
- "source": "Medidas de mercado: arranhador de 60 cm a 1,90 m com postes de 8 a 10 cm enrolados em corda de sisal de 6 mm, base de 45 a 60 cm, plataformas de 30 x 30 cm a cada 35 a 45 cm, casinha de 35 a 40 cm com entrada de 18 cm, rede e bolinha pendurada",
+ "source": "Market sizes: scratching post of 60 cm to 1.90 m with posts of 8 to 10 cm wound in 6 mm sisal rope, base of 45 to 60 cm, platforms of 30 x 30 cm every 35 to 45 cm, little house of 35 to 40 cm with an entrance of 18 cm, hammock and hanging ball",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.4},
  "over": 0.09,

@@ -3,7 +3,7 @@
  "name": {"pt": "Seixos", "en": "Pebbles"},
  "group": "nature.ground",
  "place": "ground",
- "source": "Medidas usuais: seixo rolado de rio de 3 a 15 cm, em camada de 5 a 8 cm sobre manta; cerca de 80 kg por metro quadrado",
+ "source": "Usual sizes: rounded river pebble of 3 to 15 cm, in a layer of 5 to 8 cm on a membrane; about 80 kg per square metre",
  "box": ["w", "tall", "d"],
  "below": 0.02,
  "fixed": "y",

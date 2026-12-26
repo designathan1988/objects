@@ -3,7 +3,7 @@
  "name": {"pt": "Viga de borda", "en": "Edge beam"},
  "group": "build.structure",
  "place": "structure",
- "source": "ABNT NBR 6118: viga de borda em L com aba para a laje e pingadeira de 2 cm; peitoril ou platibanda opcional",
+ "source": "ABNT NBR 6118: L-shaped edge beam with a ledge for the slab and a drip of 2 cm; optional sill wall or parapet",
  "box": ["w", "h", "d + 0.7"],
  "over": 0.1,
  "loose": true,

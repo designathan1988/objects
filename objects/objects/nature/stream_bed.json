@@ -3,7 +3,7 @@
  "name": {"pt": "Leito de riacho", "en": "Stream bed"},
  "group": "nature.ground",
  "place": "ground",
- "source": "Medidas usuais: riacho de 60 cm a 3 m de largura e 15 a 50 cm de água, leito de cascalho e seixo, pedras de 20 a 60 cm nas margens",
+ "source": "Usual sizes: stream 60 cm to 3 m wide with 15 to 50 cm of water, bed of gravel and pebble, stones of 20 to 60 cm on the banks",
  "box": ["w", 0.06, "d"],
  "cut": {"w": "w", "d": "d"},
  "below": "1.12 * deep + 0.02",

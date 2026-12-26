@@ -3,7 +3,7 @@
  "name": {"pt": "Computador", "en": "Computer"},
  "group": "interior.electronics",
  "place": "surface",
- "source": "Medidas de mercado: telas de 22 a 32 polegadas em 16:9 (49 a 71 cm de largura) com o topo na altura dos olhos, 45 a 55 cm acima da mesa; gabinete de 21 x 42 x 42 cm; teclado compacto de 32 x 12,5 cm com passo de 19 mm; mini PC de 13 x 13 x 5 cm",
+ "source": "Market sizes: screens of 22 to 32 inches in 16:9 (49 to 71 cm wide) with the top at eye level, 45 to 55 cm above the desk; case of 21 x 42 x 42 cm; compact keyboard of 32 x 12.5 cm with a pitch of 19 mm; mini PC of 13 x 13 x 5 cm",
  "box": ["wide", "max(y0 + sh, form == 0 ? th : 0)", "d"],
  "clear": {"front": 0.6},
  "mount": 0.75,

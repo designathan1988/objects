@@ -3,7 +3,7 @@
  "name": {"pt": "Telhado borboleta", "en": "Butterfly roof"},
  "group": "build.roofs",
  "place": "roof",
- "source": "ABNT NBR 15310 (cerâmica) e NBR 14513 (metálica): telha capa e canal com 25 a 40% de inclinação, ardósia e shingle com 35% ou mais, metálica a partir de 5%; beiral de 50 cm a 1,00 m; calha central de 30 cm ou mais com dois condutores",
+ "source": "ABNT NBR 15310 (ceramic) and NBR 14513 (metal): pan and cover tile with a 25 to 40% slope, slate and shingle with 35% or more, metal from 5% up; eaves of 50 cm to 1.00 m; central gutter of 30 cm or more with two downpipes",
  "box": ["ww", "h", "dd"],
  "below": 0.1,
  "over": 0.09,

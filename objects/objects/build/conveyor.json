@@ -3,7 +3,7 @@
  "name": {"pt": "Esteira transportadora", "en": "Conveyor"},
  "group": "build.lot_special",
  "place": "ground",
- "source": "Medidas de mercado: transportador de correia ou roletes de 2 a 30 m por 40 cm a 1,20 m, plano de trabalho a 75 a 90 cm, roletes de 50 mm a cada 10 cm, pés a cada 1,50 a 2,00 m, até 20 graus de rampa, 0,2 a 0,5 m/s; parada de emergência ao alcance (NR 12)",
+ "source": "Market sizes: belt or roller conveyor of 2 to 30 m by 40 cm to 1.20 m, working level at 75 to 90 cm, rollers of 50 mm every 10 cm, legs every 1.50 to 2.00 m, up to 20 degrees of incline, 0.2 to 0.5 m/s; emergency stop within reach (NR 12)",
  "box": ["w", "h + rise", "d"],
  "over": 0.34,
  "params": [

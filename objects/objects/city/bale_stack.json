@@ -3,7 +3,7 @@
  "name": {"pt": "Fardos", "en": "Bales"},
  "group": "city.waste",
  "place": "ground",
- "source": "Medidas de mercado: fardos de 1,10 x 0,75 x 0,80 m (papelão 250 kg, PET 200 kg, latas 220 kg), pilhas de 3 a 4 alturas, sobre caibros que os livram do chão",
+ "source": "Market sizes: bales of 1.10 x 0.75 x 0.80 m (cardboard 250 kg, PET 200 kg, cans 220 kg), stacks 3 to 4 high, on timbers that keep them off the ground",
  "box": ["w", "h", "d"],
  "over": 0.08,
  "loose": true,

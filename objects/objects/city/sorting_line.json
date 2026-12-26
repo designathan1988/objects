@@ -3,7 +3,7 @@
  "name": {"pt": "Linha de triagem", "en": "Sorting line"},
  "group": "city.waste",
  "place": "ground",
- "source": "Medidas de mercado: esteira de triagem de 80 cm a 1,20 m de largura a 90 cm do piso da plataforma, 1,40 a 1,70 m por posto, velocidade de 6 a 12 m por minuto, plataforma de 2,20 a 3,00 m sobre baias de 1,50 a 3,00 m",
+ "source": "Market sizes: sorting belt 80 cm to 1.20 m wide at 90 cm above the platform floor, 1.40 to 1.70 m per station, speed of 6 to 12 m per minute, platform of 2.20 to 3.00 m over bays of 1.50 to 3.00 m",
  "box": ["w", "h", "d"],
  "clear": {"front": 1.5, "back": 1.5},
  "below": 0.12,

@@ -3,7 +3,7 @@
  "name": {"pt": "Sacada", "en": "Balcony"},
  "group": "build.facade",
  "place": "facade",
- "source": "ABNT NBR 14718: guarda-corpo de 1,10 m, vão de até 11 cm; avanço de 1,00 a 1,50 m, laje de 10 a 15 cm com caimento de 1% e buzinote",
+ "source": "ABNT NBR 14718: railing of 1.10 m, gaps of up to 11 cm; projection of 1.00 to 1.50 m, slab of 10 to 15 cm with a fall of 1% and a drain spout",
  "box": ["w", "h", "d"],
  "clear": {"back": 0.6},
  "below": "under == 1 ? 0.33 : 0",

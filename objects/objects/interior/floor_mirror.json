@@ -3,7 +3,7 @@
  "name": {"pt": "Espelho de chão", "en": "Floor mirror"},
  "group": "interior.bedroom",
  "place": "floor",
- "source": "Medidas de mercado: espelho de corpo inteiro de 50 a 90 cm por 1,60 a 2,00 m, encostado na parede com 5 a 8 graus, vidro de 4 mm, moldura de 2 a 8 cm",
+ "source": "Market sizes: full-length mirror of 50 to 90 cm by 1.60 to 2.00 m, leaning against the wall at 5 to 8 degrees, glass of 4 mm, frame of 2 to 8 cm",
  "box": ["w", "h", "dz"],
  "clear": {"front": 0.8},
  "against": "inside",

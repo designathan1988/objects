@@ -3,7 +3,7 @@
  "name": {"pt": "Banca de hortifruti", "en": "Fruit and vegetable stand"},
  "group": "interior.shop",
  "place": "floor",
- "source": "Medidas de mercado: banca de 1,20 a 3,00 m por 80 cm a 1,20 m, frente a 50-60 cm e fundo a 90 cm-1,10 m, caixa de 40 x 40 a 60 x 40 cm, inclinação de 12 a 20 graus",
+ "source": "Market sizes: stand of 1.20 to 3.00 m by 80 cm to 1.20 m, front at 50-60 cm and back at 90 cm-1.10 m, crate of 40 x 40 to 60 x 40 cm, slope of 12 to 20 degrees",
  "box": ["w", "roof ? 2.25 : h", "d"],
  "clear": {"front": 0.8},
  "over": "roof ? 0.2 : 0.05",

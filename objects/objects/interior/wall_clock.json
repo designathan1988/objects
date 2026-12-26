@@ -3,7 +3,7 @@
  "name": {"pt": "Relógio de parede", "en": "Wall clock"},
  "group": "interior.decor",
  "place": "surface",
- "source": "Medidas de mercado: relógio de parede de 25 a 60 cm de diâmetro e 3 a 5 cm de fundo, ponteiros a 65 e 90 por cento do raio, centro a 1,80-2,10 m do piso",
+ "source": "Market sizes: wall clock 25 to 60 cm in diameter and 3 to 5 cm deep, hands at 65 and 90 per cent of the radius, centre at 1.80-2.10 m above the floor",
  "box": ["w", "w", 0.046],
  "against": "inside",
  "mount": "max(0.3, 1.95 - w / 2)",

@@ -3,7 +3,7 @@
  "name": {"pt": "Portão de pedestres", "en": "Pedestrian gate"},
  "group": "build.lot_access",
  "place": "ground",
- "source": "Medidas de mercado: vão livre de 80 cm ou mais (NBR 9050), folha até 1,20 m, barra de 16 a 20 mm com vão de até 11 cm, montante de 8 a 10 cm ou pilar de 30 cm, interfone a 1,20 m",
+ "source": "Market sizes: clear opening of 80 cm or more (NBR 9050), leaf up to 1.20 m, bar of 16 to 20 mm with gaps of up to 11 cm, post of 8 to 10 cm or pillar of 30 cm, intercom at 1.20 m",
  "box": ["w", "h", "posts == 0 ? 0.12 : pw + 0.07"],
  "clear": {"front": "w / 2", "back": "w / 2"},
  "fixed": "z",

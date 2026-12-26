@@ -3,7 +3,7 @@
  "name": {"pt": "Biruta", "en": "Wind cone"},
  "group": "city.airport",
  "place": "ground",
- "source": "RBAC 154 (ANAC): biruta em tronco de cone com 3,60 m de comprimento no mínimo e 90 cm de diâmetro na boca, cinco faixas alternadas com a primeira e a última na cor escura, círculo branco de 15 m de diâmetro e 1,20 m de largura no solo; mastro de 5 a 8 m que tomba para a troca",
+ "source": "RBAC 154 (ANAC): windsock in the shape of a truncated cone, at least 3.60 m long and 90 cm in diameter at the mouth, five alternating bands with the first and the last in the dark colour, white circle 15 m in diameter and 1.20 m wide on the ground; mast of 5 to 8 m that tips down for replacement",
  "box": ["ring ? 15 : 2 * (0.65 + w)", "h", "ring ? 15 : 1.1"],
  "fixed": "z",
  "over": 0.12,

@@ -3,7 +3,7 @@
  "name": {"pt": "Tanque de aeração", "en": "Aeration tank"},
  "group": "city.water",
  "place": "ground",
- "source": "Medidas usuais: tanque de aeração de lodo ativado de 15 a 60 m por 6 a 15 m e 3 a 5 m de fundura, aeradores de superfície de 15 a 75 kW com rotor de 1,50 a 2,50 m que gira de 40 a 80 voltas por minuto, um a cada 6 a 10 m, passarela central de 1,20 m, borda 50 a 80 cm acima da água",
+ "source": "Usual sizes: activated sludge aeration tank of 15 to 60 m by 6 to 15 m and 3 to 5 m deep, surface aerators of 15 to 75 kW with a rotor of 1.50 to 2.50 m that turns at 40 to 80 turns per minute, one every 6 to 10 m, central walkway of 1.20 m, edge 50 to 80 cm above the water",
  "box": ["w", "hw + 1.75", "d"],
  "cut": {"w": "w - 0.02", "d": "d - 0.02"},
  "below": "deep + 0.2",

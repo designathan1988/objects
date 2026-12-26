@@ -3,7 +3,7 @@
  "name": {"pt": "Palco de evento", "en": "Event stage"},
  "group": "city.events",
  "place": "ground",
- "source": "Medidas de mercado: palco de 8 a 16 m de boca por 6 a 12 m de fundo em módulos de 2,00 x 1,00 m, piso a 1,00 a 1,60 m, treliça de alumínio de 30 cm, 5 a 8 m livres sob a cobertura, caixas de som em coluna dos dois lados",
+ "source": "Market sizes: stage with an opening of 8 to 16 m by 6 to 12 m deep in modules of 2.00 x 1.00 m, floor at 1.00 to 1.60 m, aluminium truss of 30 cm, 5 to 8 m clear under the roof, loudspeakers in columns on both sides",
  "box": ["w", "h", "d + 0.7"],
  "clear": {"front": 3},
  "over": 0.12,

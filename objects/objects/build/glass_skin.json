@@ -3,7 +3,7 @@
  "name": {"pt": "Pele de vidro", "en": "Glass curtain wall"},
  "group": "build.facade",
  "place": "facade",
- "source": "Medidas de mercado: módulos de 1,00 a 1,50 m, montante de 5 cm por 10 a 20 cm, peitoril opaco de 80 cm a 1,10 m, vidro laminado (ABNT NBR 7199), folha maxim-ar que abre até 25 graus",
+ "source": "Market sizes: modules of 1.00 to 1.50 m, mullion of 5 cm by 10 to 20 cm, opaque sill panel of 80 cm to 1.10 m, laminated glass (ABNT NBR 7199), top-hung leaf that opens up to 25 degrees",
  "box": ["w", "h", "d"],
  "cut": {"w": "w - 0.1", "h": "h - 0.1", "y": "0.05"},
  "mount": 0,

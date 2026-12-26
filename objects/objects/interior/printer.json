@@ -3,7 +3,7 @@
  "name": {"pt": "Impressora", "en": "Printer"},
  "group": "interior.electronics",
  "place": "surface",
- "source": "Medidas de mercado: multifuncional a jato: 42 a 48 cm de largura, 33 a 40 cm de fundo e 16 a 25 cm de altura; laser: 36 a 42 cm por 35 a 40 cm por 20 a 30 cm; papel A4 de 21 x 29,7 cm, gaveta de 150 a 250 folhas",
+ "source": "Market sizes: inkjet multifunction printer: 42 to 48 cm wide, 33 to 40 cm deep and 16 to 25 cm high; laser: 36 to 42 cm by 35 to 40 cm by 20 to 30 cm; A4 paper of 21 x 29.7 cm, tray of 150 to 250 sheets",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.3},
  "mount": 0.75,

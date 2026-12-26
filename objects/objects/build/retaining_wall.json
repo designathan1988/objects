@@ -3,7 +3,7 @@
  "name": {"pt": "Muro de contenção", "en": "Retaining wall"},
  "group": "build.structure",
  "place": "structure",
- "source": "ABNT NBR 11682: base de 50 a 70% da altura, dreno e barbacãs de 5 a 10 cm a cada 1,5 a 2 m; gabião em caixas de 1 x 1 x 2 m; acima de 3 m pede projeto específico",
+ "source": "ABNT NBR 11682: base of 50 to 70% of the height, drain and weep holes of 5 to 10 cm every 1.5 to 2 m; gabion in boxes of 1 x 1 x 2 m; above 3 m it needs a specific design",
  "box": ["w", "h", "d"],
  "fixed": "z",
  "over": "rail ? 1.11 : 0.05",

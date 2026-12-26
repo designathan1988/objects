@@ -3,7 +3,7 @@
  "name": {"pt": "Parede de escalada", "en": "Climbing wall"},
  "group": "interior.sport",
  "place": "floor",
- "source": "Medidas de mercado: painéis de compensado de 1,22 x 1,22 m e 18 mm com porcas de garra a cada 20 cm, inclinação de 0 a 40 graus, bloco de até 4,50 m sem corda, agarras de 5 a 16 cm presas por parafuso M10, colchão de 30 a 40 cm de espessura e 2 a 2,50 m de fundo",
+ "source": "Market sizes: plywood panels of 1.22 x 1.22 m and 18 mm with T-nuts every 20 cm, tilt of 0 to 40 degrees, boulder of up to 4.50 m without a rope, holds of 5 to 16 cm fixed by an M10 bolt, crash mat 30 to 40 cm thick and 2 to 2.50 m deep",
  "box": ["w", "top_y", "deep"],
  "against": "inside",
  "over": 0.12,

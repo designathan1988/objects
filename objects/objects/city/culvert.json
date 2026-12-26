@@ -3,7 +3,7 @@
  "name": {"pt": "Bueiro", "en": "Culvert"},
  "group": "city.bridges",
  "place": "run",
- "source": "Medidas de mercado: tubos de concreto de 60 cm a 1,50 m de diâmetro em peças de 1,00 m com bolsa, parede de 1/10 do diâmetro; galeria celular de 1,00 a 3,00 m com paredes de 15 a 25 cm; até três linhas; testa de 25 cm, alas abertas a 30 graus, laje de saída com pedra solta contra a erosão",
+ "source": "Market sizes: concrete pipes 60 cm to 1.50 m in diameter in pieces of 1.00 m with a socket, wall of 1/10 of the diameter; box culvert of 1.00 to 3.00 m with walls of 15 to 25 cm; up to three lines; head wall of 25 cm, wings open at 30 degrees, outlet slab with loose stone against erosion",
  "box": ["len", "tall", "ow"],
  "over": 0.12,
  "loose": true,

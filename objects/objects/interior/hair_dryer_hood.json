@@ -3,7 +3,7 @@
  "name": {"pt": "Secador de coluna", "en": "Hood hair dryer"},
  "group": "interior.beauty_pets",
  "place": "floor",
- "source": "Medidas de mercado: casco de 38 a 44 cm de diâmetro e 30 a 36 cm de altura com visor transparente, coluna regulável de 1,40 a 1,70 m, base de cinco pés com 58 a 64 cm e rodízios, 900 a 1.300 W, painel de temperatura e tempo",
+ "source": "Market sizes: hood 38 to 44 cm in diameter and 30 to 36 cm high with a transparent visor, adjustable column of 1.40 to 1.70 m, five-foot base of 58 to 64 cm with castors, 900 to 1,300 W, temperature and time panel",
  "box": ["0.62", "h", "0.72"],
  "fixed": "xz",
  "over": 0.07,

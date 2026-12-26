@@ -3,7 +3,7 @@
  "name": {"pt": "Ultrassom", "en": "Ultrasound machine"},
  "group": "interior.health",
  "place": "floor",
- "source": "Medidas de mercado: aparelho de ultrassom de 45 a 55 cm por 65 a 85 cm e 1,30 a 1,60 m de altura, tela de 19 a 23 polegadas em braço articulado, painel a 85-105 cm com bola de comando, 3 a 4 transdutores com cabo de 2 m, rodízios de 125 mm",
+ "source": "Market sizes: ultrasound machine of 45 to 55 cm by 65 to 85 cm and 1.30 to 1.60 m high, screen of 19 to 23 inches on a jointed arm, panel at 85-105 cm with a trackball, 3 to 4 transducers with a cable of 2 m, castors of 125 mm",
  "box": ["max(w, sw)", "sy + sh", "d"],
  "clear": {"front": 0.5},
  "over": 0.075,

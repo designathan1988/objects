@@ -3,7 +3,7 @@
  "name": {"pt": "Comporta de usina", "en": "Spillway gates"},
  "group": "city.power",
  "place": "ground",
- "source": "Medidas usuais: vertedouro com comportas segmento (radiais) de 6 a 15 m de vão por 6 a 14 m de altura, raio de 1,1 a 1,25 vez a altura, pilares de concreto de 1,50 a 3 m, soleira em perfil de vertedor, ponte de serviço com guarda-corpo e guinchos sobre os pilares",
+ "source": "Usual sizes: spillway with segment (radial) gates spanning 6 to 15 m by 6 to 14 m high, radius of 1.1 to 1.25 times the height, concrete piers of 1.50 to 3 m, sill with a spillway profile, service bridge with guardrail and winches on the piers",
  "box": ["w", "h", "d"],
  "over": 0.45,
  "loose": true,

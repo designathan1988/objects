@@ -3,7 +3,7 @@
  "name": {"pt": "Lareira", "en": "Fireplace"},
  "group": "build.systems",
  "place": "wall",
- "source": "Medidas de mercado: abertura de 60 cm a 1,20 m por 50 a 80 cm e 35 a 50 cm de fundo, tijolo refratário, consolo de 1,10 a 1,40 m de altura e 15 a 25 cm de fundo, base de pedra 30 cm ou mais à frente do fogo; a gás e embutida, 80 cm a 2,00 m por 30 a 40 cm",
+ "source": "Market sizes: opening of 60 cm to 1.20 m by 50 to 80 cm and 35 to 50 cm deep, firebrick, mantelpiece 1.10 to 1.40 m high and 15 to 25 cm deep, stone hearth 30 cm or more in front of the fire; gas and built-in, 80 cm to 2.00 m by 30 to 40 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 1},
  "against": "inside",

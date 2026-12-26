@@ -3,7 +3,7 @@
  "name": {"pt": "Arandela", "en": "Wall lamp"},
  "group": "interior.lighting",
  "place": "wall",
- "source": "Medidas de mercado: arandela de 10 a 25 cm de largura que avança 10 a 25 cm, a 1,60-1,80 m do piso no corredor e a 1,10-1,30 m ao lado da cama; 300 a 800 lm",
+ "source": "Market sizes: wall light 10 to 25 cm wide that projects 10 to 25 cm, 1.60-1.80 m above the floor in a corridor and 1.10-1.30 m beside the bed; 300 to 800 lm",
  "box": ["w", "h", "d"],
  "against": "inside",
  "mount": 1.6,

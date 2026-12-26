@@ -3,7 +3,7 @@
  "name": {"pt": "Luzes de aproximação", "en": "Approach light bar"},
  "group": "city.airport",
  "place": "ground",
- "source": "RBAC 154 (ANAC): barra de aproximação com 4 m no mínimo e cinco luzes brancas a cada 1 a 1,50 m, uma barra a cada 30 m antes da cabeceira, lampejador em sequência no meio; suportes que cedem ao choque, treliçados quando passam de 1,80 m",
+ "source": "RBAC 154 (ANAC): approach bar of at least 4 m with five white lights every 1 to 1.50 m, one bar every 30 m before the threshold, sequenced flasher in the middle; supports that give way on impact, latticed when over 1.80 m",
  "box": ["w", "h", "deep"],
  "fixed": "z",
  "over": 0.06,

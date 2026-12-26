@@ -3,7 +3,7 @@
  "name": {"pt": "Tela", "en": "Projection screen"},
  "group": "interior.culture",
  "place": "floor",
- "source": "Medidas de mercado: tela de cinema de sala pequena com 5 a 12 m de largura, proporção 1,85 a 2,00, borda preta de 8 a 12 cm em feltro, base a 40-60 cm do piso, estrutura de tubo de 50 mm com travas a cada 1,50 a 2 m",
+ "source": "Market sizes: small-room cinema screen 5 to 12 m wide, ratio 1.85 to 2.00, black felt border of 8 to 12 cm, bottom at 40-60 cm above the floor, frame of 50 mm tube with braces every 1.50 to 2 m",
  "box": ["w", "tall", "d"],
  "clear": {"front": 2},
  "over": "show == 2 ? 0.03 + sh * 0.026 : 0.03",

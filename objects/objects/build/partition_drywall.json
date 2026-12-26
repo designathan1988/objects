@@ -3,7 +3,7 @@
  "name": {"pt": "Divisória leve", "en": "Drywall partition"},
  "group": "build.walls",
  "place": "run",
- "source": "ABNT NBR 15758: montantes a cada 40 ou 60 cm, chapa de 12,5 mm; paredes prontas de 7,3 a 12 cm",
+ "source": "ABNT NBR 15758: studs every 40 or 60 cm, board of 12.5 mm; finished walls of 7.3 to 12 cm",
  "box": ["len", "h", "t + (base > 0 ? 0.02 : 0)"],
  "params": [
   {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.5, "max": 6, "step": 0.001, "default": 2.7, "handle": {"axis": "y", "still": "floor"}},

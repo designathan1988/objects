@@ -3,7 +3,7 @@
  "name": {"pt": "Luminária embutida", "en": "Recessed downlight"},
  "group": "interior.lighting",
  "place": "ceiling",
- "source": "Medidas de mercado: embutido de 7 a 23 cm, furo 1 a 2 cm menor que o aro, 8 a 12 cm livres acima do forro, um a cada 1,00 a 1,50 m; 7 a 18 W com 600 a 1.500 lm",
+ "source": "Market sizes: recessed light of 7 to 23 cm, hole 1 to 2 cm smaller than the rim, 8 to 12 cm clear above the ceiling lining, one every 1.00 to 1.50 m; 7 to 18 W with 600 to 1,500 lm",
  "box": ["(many - 1) * gap + w", 0.006, "w"],
  "rest": "ceiling",
  "fixed": "y",

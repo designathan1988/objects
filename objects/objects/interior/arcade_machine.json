@@ -3,7 +3,7 @@
  "name": {"pt": "Fliperama", "en": "Arcade machine"},
  "group": "interior.culture",
  "place": "floor",
- "source": "Medidas de mercado: gabinete vertical de 60 a 75 cm de largura, 75 a 90 cm de fundo e 1,70 a 1,85 m de altura, painel de comando a 95 cm-1,00 m do piso, tela de 19 a 27 polegadas inclinada 20 graus; grua de pelúcias de 85 cm por 85 cm e 1,95 m",
+ "source": "Market sizes: upright cabinet 60 to 75 cm wide, 75 to 90 cm deep and 1.70 to 1.85 m high, control panel at 95 cm-1.00 m above the floor, screen of 19 to 27 inches tilted 20 degrees; claw machine of 85 cm by 85 cm and 1.95 m",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.8},
  "over": "form == 1 ? 0.13 : 0.04",

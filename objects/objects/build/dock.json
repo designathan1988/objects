@@ -3,7 +3,7 @@
  "name": {"pt": "Doca de carga", "en": "Loading dock"},
  "group": "build.lot_access",
  "place": "ground",
- "source": "Medidas de mercado: plataforma de 1,20 a 1,30 m para carreta e de 20 a 50 cm para furgão, niveladora de 1,80 x 2,00 m, batentes de borracha de 25 x 45 x 10 cm, um vão a cada 3,30 a 4,00 m, degrau de até 18 cm (NBR 9050), balizadores de 1,00 m",
+ "source": "Market sizes: platform of 1.20 to 1.30 m for articulated trucks and of 20 to 50 cm for vans, dock leveller of 1.80 x 2.00 m, rubber bumpers of 25 x 45 x 10 cm, one bay every 3.30 to 4.00 m, step of up to 18 cm (NBR 9050), bollards of 1.00 m",
  "box": ["w", "h", "d"],
  "clear": {"front": 3, "back": 1},
  "over": "posts || steps && h > 0.45 ? 1 : 0.03",

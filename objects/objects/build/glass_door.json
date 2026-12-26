@@ -3,7 +3,7 @@
  "name": {"pt": "Porta de vidro", "en": "Glass door"},
  "group": "build.doors",
  "place": "opening",
- "source": "ABNT NBR 7199 e NBR 14207: vidro temperado de 8 ou 10 mm, folha de até 1,10 m, faixa de sinalização entre 90 cm e 1,00 m (NBR 9050); mola de piso",
+ "source": "ABNT NBR 7199 and NBR 14207: tempered glass of 8 or 10 mm, leaf of up to 1.10 m, marking strip between 90 cm and 1.00 m (NBR 9050); floor spring",
  "box": ["w", "h", "wall"],
  "cut": {"w": "w", "h": "h"},
  "clear": {"front": "lw", "back": "lw"},

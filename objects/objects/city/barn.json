@@ -3,7 +3,7 @@
  "name": {"pt": "Celeiro", "en": "Barn"},
  "group": "city.farm",
  "place": "ground",
- "source": "Medidas de mercado: celeiro de 8 a 12 m de largura por 12 a 30 m, pórticos de madeira a cada 3,00 a 3,60 m, cumeeira a 7 a 10 m, porta de correr de 3,00 a 4,20 m por 3,00 a 3,60 m, baias de 3,00 x 3,00 m",
+ "source": "Market sizes: barn 8 to 12 m wide by 12 to 30 m, timber frames every 3.00 to 3.60 m, ridge at 7 to 10 m, sliding door of 3.00 to 4.20 m by 3.00 to 3.60 m, stalls of 3.00 x 3.00 m",
  "box": ["w", "h + (cupola ? cup : 0)", "d"],
  "clear": {"front": "1.5"},
  "over": 0.05,

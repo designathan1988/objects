@@ -3,7 +3,7 @@
  "name": {"pt": "Vaga de estacionamento", "en": "Parking stall"},
  "group": "build.lot_access",
  "place": "ground",
- "source": "ABNT NBR 9050: vaga acessível com faixa adicional de 1,20 m e símbolo internacional de acesso; medidas de mercado: 2,30 a 2,50 x 4,80 a 5,00 m, faixa de 10 cm, batente a 60 cm do fundo",
+ "source": "ABNT NBR 9050: accessible space with an additional 1.20 m strip and the international symbol of access; market sizes: 2.30 to 2.50 x 4.80 to 5.00 m, line of 10 cm, wheel stop 60 cm from the back",
  "box": ["(w + hz) / co + dz * abs(ta)", 0.12, "dz"],
  "clear": {"front": 2},
  "fixed": "y",

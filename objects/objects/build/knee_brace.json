@@ -3,7 +3,7 @@
  "name": {"pt": "Mão-francesa", "en": "Knee brace"},
  "group": "build.structure",
  "place": "structure",
- "source": "Medidas de mercado: mão-francesa de 30 a 90 cm a 45 graus, peças de 6 a 12 cm, para beiral, prateleira e marquise leve",
+ "source": "Market sizes: knee brace of 30 to 90 cm at 45 degrees, pieces of 6 to 12 cm, for eaves, shelf and light canopy",
  "box": ["w", "h", "d"],
  "against": "outside",
  "mount": 1.8,

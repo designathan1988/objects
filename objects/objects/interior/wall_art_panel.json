@@ -3,7 +3,7 @@
  "name": {"pt": "Painel decorativo", "en": "Decorative wall panel"},
  "group": "interior.decor",
  "place": "surface",
- "source": "Medidas de mercado: painel decorativo de 1,00 a 3,00 m por 60 cm a 2,40 m, módulos de 12 a 20 cm com relevo de 2 a 6 cm, ripas de 15 a 20 mm, quadro de musgo com 4 a 8 cm de fundo, fita de LED de 3000 K atrás",
+ "source": "Market sizes: decorative panel of 1.00 to 3.00 m by 60 cm to 2.40 m, modules of 12 to 20 cm with a relief of 2 to 6 cm, slats of 15 to 20 mm, moss picture 4 to 8 cm deep, LED strip of 3000 K behind",
  "box": ["w", "h", "thick_"],
  "against": "inside",
  "mount": "max(0.1, 1.5 - h / 2)",

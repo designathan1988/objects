@@ -3,7 +3,7 @@
  "name": {"pt": "Quadro", "en": "Picture"},
  "group": "interior.decor",
  "place": "surface",
- "source": "Medidas de mercado: quadros de 20 x 30 cm a 1,00 x 1,50 m, moldura de 1 a 5 cm de largura por 2 a 4 cm de fundo, passe-partout de 4 a 10 cm, tela sem moldura com 2 a 4 cm, vidro de 2 mm; centro a 1,55 m do piso",
+ "source": "Market sizes: pictures of 20 x 30 cm to 1.00 x 1.50 m, frame 1 to 5 cm wide by 2 to 4 cm deep, mount of 4 to 10 cm, unframed canvas of 2 to 4 cm, glass of 2 mm; centre at 1.55 m above the floor",
  "box": ["w", "h", "d"],
  "against": "inside",
  "mount": "max(0.1, 1.55 - h / 2)",

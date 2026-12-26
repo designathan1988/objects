@@ -3,7 +3,7 @@
  "name": {"pt": "Sanca iluminada", "en": "Lit cove ceiling"},
  "group": "build.finishes",
  "place": "area",
- "source": "Medidas de mercado: sanca aberta com aba de 10 a 15 cm, vão de 8 a 12 cm para a luz, faixa de 40 a 80 cm em volta, fita de LED de 10 a 15 W/m",
+ "source": "Market sizes: open cove with a lip of 10 to 15 cm, gap of 8 to 12 cm for the light, band of 40 to 80 cm all round, LED strip of 10 to 15 W/m",
  "box": ["w", "h", "d"],
  "mount": 2.5,
  "rest": "ceiling",

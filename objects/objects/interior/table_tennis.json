@@ -3,7 +3,7 @@
  "name": {"pt": "Mesa de pingue-pongue", "en": "Table tennis table"},
  "group": "interior.sport",
  "place": "floor",
- "source": "Regras do tênis de mesa: tampo de 2,74 x 1,525 m a 76 cm do piso, linhas de 2 cm nas bordas e de 3 mm no meio, rede de 15,25 cm de altura que passa 15,25 cm de cada lado. Medidas de mercado: tampo de 18 a 25 mm, dobrado com 1,60 m de altura; tamanho médio de 2,06 x 1,15 m",
+ "source": "Table tennis rules: top of 2.74 x 1.525 m at 76 cm above the floor, lines of 2 cm at the edges and 3 mm in the middle, net 15.25 cm high that extends 15.25 cm on each side. Market sizes: top of 18 to 25 mm, folded 1.60 m high; medium size of 2.06 x 1.15 m",
  "box": ["w", "h + 0.155", "d + 0.32"],
  "clear": {"front": 0.8, "back": 0.8},
  "over": 0.03,

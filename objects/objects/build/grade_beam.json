@@ -3,7 +3,7 @@
  "name": {"pt": "Baldrame", "en": "Grade beam"},
  "group": "build.structure",
  "place": "structure",
- "source": "ABNT NBR 6118: viga baldrame de 15 a 30 cm por 30 a 60 cm sobre estacas ou sapatas a cada 2 a 4 m, topo impermeabilizado",
+ "source": "ABNT NBR 6118: ground beam of 15 to 30 cm by 30 to 60 cm on piles or footings every 2 to 4 m, waterproofed top",
  "box": ["w", "h", "d"],
  "mount": "-(h - 0.05)",
  "params": [

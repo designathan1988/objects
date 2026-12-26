@@ -3,7 +3,7 @@
  "name": {"pt": "Capacho", "en": "Doormat"},
  "group": "interior.decor",
  "place": "surface",
- "source": "Medidas de mercado: capachos de 40 x 60, 50 x 80 e 60 x 90 cm, fibra de coco de 15 a 20 mm sobre borracha, borracha vazada de 10 a 16 mm",
+ "source": "Market sizes: doormats of 40 x 60, 50 x 80 and 60 x 90 cm, coconut fibre of 15 to 20 mm on rubber, openwork rubber of 10 to 16 mm",
  "box": ["w", "h", "d"],
  "over": 0.006,
  "params": [

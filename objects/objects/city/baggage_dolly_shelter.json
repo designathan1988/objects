@@ -3,7 +3,7 @@
  "name": {"pt": "Abrigo de bagagem", "en": "Baggage shelter"},
  "group": "city.airport",
  "place": "ground",
- "source": "Medidas de mercado: abrigo de pátio com vagas de 2,20 a 3,00 m por 5,00 a 6,00 m, pé-direito de 3,00 a 4,00 m; carrinho de bagagem de 2,50 x 1,45 m com plataforma a 50 cm, cobertura e cortinas; batente de roda, placa com o número da vaga e proteção amarela nos pilares",
+ "source": "Market sizes: apron shelter with bays of 2.20 to 3.00 m by 5.00 to 6.00 m, clear height of 3.00 to 4.00 m; baggage cart of 2.50 x 1.45 m with the platform at 50 cm, roof and curtains; wheel stop, sign with the bay number and yellow guards on the pillars",
  "box": ["w", "h", "d"],
  "over": 0.05,
  "params": [

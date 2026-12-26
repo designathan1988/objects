@@ -3,7 +3,7 @@
  "name": {"pt": "Fogão", "en": "Stove"},
  "group": "interior.kitchen",
  "place": "floor",
- "source": "Medidas de mercado: 4 bocas com 50 a 55 cm de largura, 5 bocas com 70 a 76 cm, 6 bocas com 76 a 90 cm, por 58 a 65 cm de fundo e 85 a 95 cm de altura; forno de 50 a 100 litros; folga de 5 mm dos lados",
+ "source": "Market sizes: 4 burners at 50 to 55 cm wide, 5 burners at 70 to 76 cm, 6 burners at 76 to 90 cm, by 58 to 65 cm deep and 85 to 95 cm high; oven of 50 to 100 litres; gap of 5 mm at the sides",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.9},
  "over": 0.04,

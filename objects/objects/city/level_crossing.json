@@ -3,7 +3,7 @@
  "name": {"pt": "Passagem de nível", "en": "Level crossing"},
  "group": "city.rail",
  "place": "ground",
- "source": "Medidas de mercado: bitola métrica de 1,00 m, padrão de 1,435 m e larga de 1,60 m (as três são usadas no Brasil), medida entre as faces internas dos boletos; cruz de Santo André com braços de 1,30 m, par de focos vermelhos de 20 cm, cancela a 1,00 m do chão com faixas de 40 cm, piso de borracha ou de concreto entre os trilhos com calha de 6 cm, linha de retenção de 40 cm, rampa do asfalto até o nível do trilho",
+ "source": "Market sizes: metre gauge of 1.00 m, standard of 1.435 m and broad of 1.60 m (all three are used in Brazil), measured between the inner faces of the rail heads; St Andrew's cross with arms of 1.30 m, pair of red lights of 20 cm, barrier 1.00 m above the ground with stripes of 40 cm, rubber or concrete surface between the rails with a flangeway of 6 cm, stop line of 40 cm, ramp from the asphalt up to rail level",
  "box": ["w", "tall", "d"],
  "over": 0.35,
  "loose": true,

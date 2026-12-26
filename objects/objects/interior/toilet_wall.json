@@ -3,7 +3,7 @@
  "name": {"pt": "Vaso suspenso", "en": "Wall-hung toilet"},
  "group": "interior.bathroom",
  "place": "floor",
- "source": "Medidas de mercado: bacia suspensa de 35 a 38 cm por 50 a 58 cm, assento a 40-48 cm, placa de descarga a 1,00-1,10 m, carenagem de 12 a 20 cm de fundo e 1,00 a 1,30 m de altura",
+ "source": "Market sizes: wall-hung toilet of 35 to 38 cm by 50 to 58 cm, seat at 40-48 cm, flush plate at 1.00-1.10 m, casing 12 to 20 cm deep and 1.00 to 1.30 m high",
  "box": ["panel ? wide : w", "h", "d + deep"],
  "clear": {"front": 0.6},
  "against": "inside",

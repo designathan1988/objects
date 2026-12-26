@@ -3,7 +3,7 @@
  "name": {"pt": "Muda", "en": "Young tree"},
  "group": "nature.trees",
  "place": "ground",
- "source": "Medidas usuais de arborização de calçada: muda de 1,50 a 3 m de altura com 2 a 3 cm de diâmetro, tutor de madeira amarrado em oito, cova coroada de 60 cm ou mais",
+ "source": "Usual sizes for pavement tree planting: sapling 1.50 to 3 m high and 2 to 3 cm in diameter, wooden stake tied in a figure of eight, cleared planting pit of 60 cm or more",
  "box": ["w", "h", "w"],
  "below": 0.06,
  "over": "0.3 + 0.65 * cs",

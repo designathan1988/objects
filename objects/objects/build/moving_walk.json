@@ -3,7 +3,7 @@
  "name": {"pt": "Esteira rolante", "en": "Moving walkway"},
  "group": "build.stairs",
  "place": "flight",
- "source": "ABNT NBR NM 195: inclinação de até 12 graus, largura de 80 cm a 1,10 m, até 0,75 m/s, corrimão a 0,90-1,10 m",
+ "source": "ABNT NBR NM 195: slope of up to 12 degrees, width of 80 cm to 1.10 m, up to 0.75 m/s, handrail at 0.90-1.10 m",
  "box": ["w + 0.56", "h + 1.02", "l"],
  "clear": {"front": 2.5, "back": 2.5},
  "over": 0.06,

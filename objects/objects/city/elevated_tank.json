@@ -3,7 +3,7 @@
  "name": {"pt": "Reservatório elevado", "en": "Elevated tank"},
  "group": "city.water",
  "place": "ground",
- "source": "Medidas usuais: reservatório metálico tipo taça de 10 a 100 m³ com 6 a 24 m de altura, coluna de 1 a 2 m e taça de 2,50 a 5 m de diâmetro; torre americana com tanque de 5 a 12 m sobre 4 a 8 pés contraventados; escada com gaiola, guarda-corpo no topo, luz de obstáculo",
+ "source": "Usual sizes: goblet-type metal reservoir of 10 to 100 m³, 6 to 24 m high, column of 1 to 2 m and goblet 2.50 to 5 m in diameter; American tower with a tank of 5 to 12 m on 4 to 8 braced legs; ladder with cage, guard rail at the top, obstruction light",
  "box": ["wide_", "h", "wide_"],
  "over": 0.9,
  "loose": true,

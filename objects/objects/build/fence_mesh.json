@@ -3,7 +3,7 @@
  "name": {"pt": "Alambrado", "en": "Chain-link fence"},
  "group": "build.fences",
  "place": "run",
- "source": "Medidas de mercado: tubo galvanizado de 2 pol. a cada 2,50 a 3,00 m, malha de 5 a 7,5 cm em fio de 2,1 a 3,4 mm, altura de 2 a 4 m; quadra pede de 3 a 4 m",
+ "source": "Market sizes: galvanised tube of 2 in every 2.50 to 3.00 m, mesh of 5 to 7.5 cm in wire of 2.1 to 3.4 mm, height of 2 to 4 m; a sports court needs 3 to 4 m",
  "box": ["len", "h + 0.02", "dia + 0.12"],
  "over": "arms ? 0.32 : 0.06",
  "loose": true,

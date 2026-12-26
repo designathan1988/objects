@@ -3,7 +3,7 @@
  "name": {"pt": "Luz de túnel", "en": "Tunnel light"},
  "group": "city.lamps",
  "place": "ground",
- "source": "Medidas de mercado: luminária estanque de 60 cm a 1,20 m em fila contínua ou a cada 3 a 6 m, eletrocalha de 15 a 20 cm, montagem entre 4 e 6 m do piso",
+ "source": "Market sizes: sealed luminaire of 60 cm to 1.20 m in a continuous row or every 3 to 6 m, cable tray of 15 to 20 cm, mounted between 4 and 6 m above the floor",
  "box": ["l", 0.42, 0.42],
  "against": "outside",
  "mount": 4.5,

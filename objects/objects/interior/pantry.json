@@ -3,7 +3,7 @@
  "name": {"pt": "Despensa", "en": "Pantry"},
  "group": "interior.kitchen",
  "place": "floor",
- "source": "Medidas de mercado: 40 cm a 1,20 m por 45 a 60 cm e 2,10 a 2,40 m, prateleiras a cada 30 a 40 cm, cestos aramados que correm até 1,50 m do piso, porta de até 60 cm",
+ "source": "Market sizes: 40 cm to 1.20 m by 45 to 60 cm and 2.10 to 2.40 m, shelves every 30 to 40 cm, wire baskets that slide up to 1.50 m above the floor, door of up to 60 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.8},
  "over": 0.04,

@@ -3,7 +3,7 @@
  "name": {"pt": "Vitória-régia", "en": "Giant water lily"},
  "group": "nature.plants",
  "place": "ground",
- "source": "Medidas usuais: vitória-régia com folhas de 1,00 a 2,50 m de diâmetro e borda erguida de 5 a 15 cm, flores de 20 a 35 cm, folhas novas de 20 a 40 cm; boia na superfície, em y = 0",
+ "source": "Usual sizes: giant water lily with leaves of 1.00 to 2.50 m in diameter and a raised rim of 5 to 15 cm, flowers of 20 to 35 cm, new leaves of 20 to 40 cm; floats on the surface, at y = 0",
  "box": ["w", "rim_h + 0.06", "d"],
  "over": "0.03 + 0.7 * clamp(cell * 0.16, 0.05, 0.18)",
  "loose": true,

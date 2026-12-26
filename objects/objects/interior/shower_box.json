@@ -3,7 +3,7 @@
  "name": {"pt": "Box de vidro", "en": "Glass shower enclosure"},
  "group": "interior.bathroom",
  "place": "floor",
- "source": "NBR 14207 (box com vidro de segurança temperado). Medidas de mercado: vidro de 8 mm a 1,85-2,00 m de altura, porta de 55 a 75 cm, folhas que se cobrem 5 cm, base de 3 a 15 cm",
+ "source": "NBR 14207 (shower enclosure with tempered safety glass). Market sizes: glass of 8 mm at 1.85-2.00 m high, door of 55 to 75 cm, leaves that overlap by 5 cm, base of 3 to 15 cm",
  "box": ["w", "head_ > 0 ? 2.15 : h", "d"],
  "clear": {"front": 0.7},
  "against": "inside",

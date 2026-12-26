@@ -3,7 +3,7 @@
  "name": {"pt": "Porta automática", "en": "Automatic door"},
  "group": "build.doors",
  "place": "opening",
- "source": "Medidas de mercado: vão livre de 1,20 a 2,40 m, folhas com metade do vão, operador de 12 a 20 cm de altura; faixa de sinalização entre 90 cm e 1,00 m (NBR 9050)",
+ "source": "Market sizes: clear opening of 1.20 to 2.40 m, leaves of half the opening, operator 12 to 20 cm high; marking strip between 90 cm and 1.00 m (NBR 9050)",
  "box": ["w", "h", "wall + 0.12"],
  "cut": {"w": "w", "h": "h"},
  "clear": {"front": 1.2, "back": 1.2},

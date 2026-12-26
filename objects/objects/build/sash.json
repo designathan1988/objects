@@ -3,7 +3,7 @@
  "name": {"pt": "Guilhotina", "en": "Sash window"},
  "group": "build.windows",
  "place": "opening",
- "source": "Medidas de mercado: guilhotina de 70 cm a 1,20 m por 1,20 a 1,80 m, folhas iguais que correm na altura, pinázio de 18 a 25 mm; peitoril abaixo de 1,10 m em andar alto pede proteção (NBR 14718)",
+ "source": "Market sizes: sash window of 70 cm to 1.20 m by 1.20 to 1.80 m, equal sashes that slide up and down, glazing bar of 18 to 25 mm; a sill below 1.10 m on a high floor needs protection (NBR 14718)",
  "box": ["w + 0.1", "h + 0.05", "wall + 0.1 + 2 * (0.0)"],
  "cut": {"w": "w", "h": "h"},
  "over": 0.24,

@@ -3,7 +3,7 @@
  "name": {"pt": "Tijolos de vidro", "en": "Glass blocks"},
  "group": "build.windows",
  "place": "opening",
- "source": "Medidas de mercado: bloco de 19 x 19 x 8 cm com junta de 10 mm, painel de até 2,80 m sem reforço",
+ "source": "Market sizes: block of 19 x 19 x 8 cm with joint of 10 mm, panel of up to 2.80 m without reinforcement",
  "box": ["w + 0.1", "h + 0.05", "wall + 0.1 + 2 * (0)"],
  "cut": {"w": "w", "h": "h"},
  "params": [

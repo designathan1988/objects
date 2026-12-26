@@ -3,7 +3,7 @@
  "name": {"pt": "Letreiro de loja", "en": "Shop sign"},
  "group": "build.facade",
  "place": "facade",
- "source": "Medidas de mercado: letreiro de 40 cm a 1,00 m de altura por 6 a 20 cm de espessura, letras com 40 a 70% da altura, base a 2,50 m do piso ou mais, refletor a cada 1,00 a 1,20 m",
+ "source": "Market sizes: sign 40 cm to 1.00 m high by 6 to 20 cm thick, letters of 40 to 70% of the height, bottom at 2.50 m above the ground or more, a spotlight every 1.00 to 1.20 m",
  "box": ["w", "h + up", "dt"],
  "mount": 2.7,
  "over": 0.06,

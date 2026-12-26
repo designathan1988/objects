@@ -3,7 +3,7 @@
  "name": {"pt": "Cofre", "en": "Safe"},
  "group": "interior.office",
  "place": "floor",
- "source": "Medidas de mercado: cofre de 30 a 60 cm de largura e 30 cm a 1,80 m de altura, corpo de 4 a 7 cm, porta de 6 a 9 cm com trincos de aço de 25 a 30 mm, prateleira a cada 30 cm",
+ "source": "Market sizes: safe 30 to 60 cm wide and 30 cm to 1.80 m high, body of 4 to 7 cm, door of 6 to 9 cm with steel bolts of 25 to 30 mm, shelf every 30 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.7},
  "over": 0.055,

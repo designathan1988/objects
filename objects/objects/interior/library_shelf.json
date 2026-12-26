@@ -3,7 +3,7 @@
  "name": {"pt": "Estante de biblioteca", "en": "Library shelving"},
  "group": "interior.school",
  "place": "floor",
- "source": "Medidas de mercado: estante dupla de biblioteca de 90 cm por vão, 50 a 60 cm de fundo, 5 a 6 prateleiras a cada 33 a 36 cm, 2,00 a 2,30 m de altura, placas de assunto nas pontas; corredor de 90 cm a 1,20 m",
+ "source": "Market sizes: double-sided library shelving of 90 cm per bay, 50 to 60 cm deep, 5 to 6 shelves every 33 to 36 cm, 2.00 to 2.30 m high, subject signs at the ends; aisle of 90 cm to 1.20 m",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.9, "back": 0.9},
  "over": 0.02,

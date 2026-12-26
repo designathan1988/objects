@@ -3,7 +3,7 @@
  "name": {"pt": "Sino", "en": "Bell"},
  "group": "interior.worship",
  "place": "floor",
- "source": "Medidas de mercado: sino de bronze de 50 cm (cerca de 80 kg), 80 cm (cerca de 330 kg) e 1,20 m (cerca de 1.100 kg) de diâmetro na boca, altura de 75% do diâmetro mais a coroa, cabeçote de madeira, roda de corda maior que o sino",
+ "source": "Market sizes: bronze bell of 50 cm (about 80 kg), 80 cm (about 330 kg) and 1.20 m (about 1,100 kg) in diameter at the mouth, height of 75% of the diameter plus the crown, wooden headstock, rope wheel larger than the bell",
  "box": ["full_", "tall", "dp"],
  "clear": {"front": 0.6, "back": 0.4},
  "fixed": "z",

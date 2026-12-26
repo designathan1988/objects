@@ -3,7 +3,7 @@
  "name": {"pt": "Porta holandesa", "en": "Dutch door"},
  "group": "build.doors",
  "place": "opening",
- "source": "Medidas de mercado: corte entre 90 cm e 1,10 m do piso; a parte de baixo pode levar um tampo de 12 a 20 cm",
+ "source": "Market sizes: cut between 90 cm and 1.10 m above the floor; the lower part may carry a shelf of 12 to 20 cm",
  "box": ["w + 2 * cs - 0.024", "h + cs - 0.012", "wall + 0.12"],
  "cut": {"w": "w", "h": "h"},
  "clear": {"front": "w", "back": "w"},

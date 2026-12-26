@@ -3,7 +3,7 @@
  "name": {"pt": "Caixa de areia", "en": "Sandbox"},
  "group": "city.park",
  "place": "ground",
- "source": "Medidas de mercado: caixa de areia de 1,50 a 6,00 m, borda de 25 a 40 cm que serve de banco de 24 cm, areia de 20 a 30 cm de altura, tampa contra animais e folhas",
+ "source": "Market sizes: sandbox of 1.50 to 6.00 m, rim of 25 to 40 cm that serves as a 24 cm bench, sand 20 to 30 cm high, cover against animals and leaves",
  "box": ["w", "top_", "d"],
  "over": 0.031,
  "loose": true,

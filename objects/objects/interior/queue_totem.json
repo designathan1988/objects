@@ -3,7 +3,7 @@
  "name": {"pt": "Totem de senha", "en": "Ticket machine"},
  "group": "interior.hotel_bank",
  "place": "floor",
- "source": "Medidas de mercado: totem de senhas de 40 a 50 cm por 35 a 45 cm e 1,30 a 1,60 m, tela de toque de 15 a 19 polegadas a 1,00-1,20 m do piso, bilhete térmico de 58 a 80 mm; o de rolo fica a 1,20 m num pedestal; ABNT NBR 9050: comandos entre 80 cm e 1,20 m",
+ "source": "Market sizes: queue ticket kiosk of 40 to 50 cm by 35 to 45 cm and 1.30 to 1.60 m, touch screen of 15 to 19 inches at 1.00-1.20 m above the floor, thermal ticket of 58 to 80 mm; the roll one is at 1.20 m on a pedestal; ABNT NBR 9050: controls between 80 cm and 1.20 m",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.8},
  "over": 0.03,

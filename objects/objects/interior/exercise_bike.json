@@ -3,7 +3,7 @@
  "name": {"pt": "Bicicleta ergométrica", "en": "Exercise bike"},
  "group": "interior.sport",
  "place": "floor",
- "source": "Medidas de mercado: bicicleta de spinning de 1,05 a 1,20 m por 50 a 55 cm, volante de 45 a 48 cm e 18 a 20 kg, pedivela de 17 cm, selim de 75 cm a 1,05 m do piso, guidão de 95 cm a 1,15 m; horizontal de 1,50 a 1,65 m com banco a 45-55 cm",
+ "source": "Market sizes: spinning bike of 1.05 to 1.20 m by 50 to 55 cm, flywheel of 45 to 48 cm and 18 to 20 kg, crank of 17 cm, saddle at 75 cm to 1.05 m above the floor, handlebar at 95 cm to 1.15 m; recumbent of 1.50 to 1.65 m with the seat at 45-55 cm",
  "box": ["w", "h", "long_"],
  "clear": {"back": 0.3},
  "over": 0.03,

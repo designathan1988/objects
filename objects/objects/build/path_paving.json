@@ -3,7 +3,7 @@
  "name": {"pt": "Calçada", "en": "Path"},
  "group": "build.fences",
  "place": "run",
- "source": "ABNT NBR 9050: faixa livre de 1,20 m no mínimo e inclinação transversal de até 3%; bloco de 6 a 8 cm de espessura, guia de 10 cm",
+ "source": "ABNT NBR 9050: clear path of at least 1.20 m and cross slope of up to 3%; block 6 to 8 cm thick, edging of 10 cm",
  "box": ["len", "tall", "w"],
  "fixed": "y",
  "over": 0.04,

@@ -3,7 +3,7 @@
  "name": {"pt": "Abajur", "en": "Table lamp"},
  "group": "interior.lighting",
  "place": "surface",
- "source": "Medidas de mercado: abajur de 40 a 65 cm, cúpula de 25 a 40 cm com a borda na altura dos olhos de quem lê, base de 12 a 18 cm; 400 a 800 lm a 2.700 K",
+ "source": "Market sizes: table lamp of 40 to 65 cm, shade of 25 to 40 cm with its edge at the reader's eye level, base of 12 to 18 cm; 400 to 800 lm at 2,700 K",
  "box": ["max(w, bw)", "h", "max(w, bw)"],
  "over": 0.005,
  "params": [

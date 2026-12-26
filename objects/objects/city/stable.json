@@ -3,7 +3,7 @@
  "name": {"pt": "Estábulo", "en": "Stable"},
  "group": "city.farm",
  "place": "ground",
- "source": "Medidas de mercado: baia de cavalo de 3,00 x 3,00 a 4,00 x 4,00 m, porta em duas folhas de 1,20 x 2,20 m com a de baixo a 1,20 m, pé-direito de 2,70 m ou mais, beiral de 1,50 m na frente",
+ "source": "Market sizes: horse stall of 3.00 x 3.00 to 4.00 x 4.00 m, two-part door of 1.20 x 2.20 m with the lower part at 1.20 m, clear height of 2.70 m or more, eaves of 1.50 m at the front",
  "box": ["w", "h", "d"],
  "clear": {"front": 1.2},
  "over": 0.09,

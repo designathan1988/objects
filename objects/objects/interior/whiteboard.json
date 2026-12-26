@@ -3,7 +3,7 @@
  "name": {"pt": "Quadro branco", "en": "Whiteboard"},
  "group": "interior.office",
  "place": "floor",
- "source": "Medidas de mercado: chapa branca de 90 x 60 cm a 3,00 x 1,20 m com moldura de alumínio de 2 cm, borda de cima a cerca de 2,00 m do piso; cavalete com rodízios de 60 cm de fundo e quadro que vira",
+ "source": "Market sizes: white sheet of 90 x 60 cm to 3.00 x 1.20 m with a 2 cm aluminium frame, top edge about 2.00 m above the floor; stand on casters 60 cm deep with a board that flips",
  "box": ["w", "h", "deep"],
  "clear": {"front": 0.9},
  "against": "inside",

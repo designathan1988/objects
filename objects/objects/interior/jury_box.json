@@ -3,7 +3,7 @@
  "name": {"pt": "Tribuna de jurados", "en": "Jury box"},
  "group": "interior.security_transit",
  "place": "floor",
- "source": "Medidas de mercado: tribuna para 7 a 21 jurados em fileiras de 85 a 95 cm com desnível de 15 a 18 cm, 58 a 65 cm por lugar, frente de madeira com 85 cm a 1,00 m, assento fixo giratório a 45 cm, portinhola de 70 cm",
+ "source": "Market sizes: jury box for 7 to 21 jurors in rows of 85 to 95 cm with a level difference of 15 to 18 cm, 58 to 65 cm per place, wooden front of 85 cm to 1.00 m, fixed swivel seat at 45 cm, small gate of 70 cm",
  "box": ["w", "h + tier * (rows - 1)", "d"],
  "clear": {"right": 0.8},
  "over": 0.3,

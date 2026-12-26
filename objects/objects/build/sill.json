@@ -3,7 +3,7 @@
  "name": {"pt": "Peitoril", "en": "Window sill"},
  "group": "build.facade",
  "place": "facade",
- "source": "Medidas de mercado: peitoril de pedra ou concreto de 3 a 8 cm, saliente de 3 a 5 cm além da parede com pingadeira, caimento de 3% ou mais; mísulas a cada 50 a 70 cm",
+ "source": "Market sizes: stone or concrete sill of 3 to 8 cm, projecting 3 to 5 cm beyond the wall with a drip, fall of 3% or more; corbels every 50 to 70 cm",
  "box": ["w", "h", "d"],
  "mount": 0.9,
  "over": 0.3,

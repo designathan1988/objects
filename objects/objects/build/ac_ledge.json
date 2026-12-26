@@ -3,7 +3,7 @@
  "name": {"pt": "Suporte de ar-condicionado", "en": "Air-conditioner stand"},
  "group": "build.facade",
  "place": "facade",
- "source": "Medidas de mercado: condensadora de 70 a 90 cm por 50 a 70 cm e 25 a 35 cm, afastada 8 cm ou mais da parede, mão-francesa de 40 a 50 cm, laje técnica de 50 cm ou mais com 10 cm de espessura",
+ "source": "Market sizes: condenser unit of 70 to 90 cm by 50 to 70 cm and 25 to 35 cm, 8 cm or more away from the wall, bracket of 40 to 50 cm, service ledge of 50 cm or more and 10 cm thick",
  "box": ["w", "h", "d"],
  "mount": 2.4,
  "over": 0.03,

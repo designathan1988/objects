@@ -3,7 +3,7 @@
  "name": {"pt": "Mesa de exposição", "en": "Display table"},
  "group": "interior.shop",
  "place": "floor",
- "source": "Medidas de mercado: mesa de exposição de 1,20 a 2,40 m por 70 cm a 1,20 m e 75 a 80 cm de altura, pilha de roupa dobrada de 28 x 35 cm, 40 cm entre centros",
+ "source": "Market sizes: display table of 1.20 to 2.40 m by 70 cm to 1.20 m and 75 to 80 cm high, stack of folded clothes of 28 x 35 cm, 40 cm between centres",
  "box": ["w", "tt", "d"],
  "clear": {"front": 0.8},
  "over": 0.18,

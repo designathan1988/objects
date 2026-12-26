@@ -3,7 +3,7 @@
  "name": {"pt": "Mesa de cabeceira", "en": "Bedside table"},
  "group": "interior.bedroom",
  "place": "floor",
- "source": "Medidas de mercado: mesa de cabeceira de 40 a 60 cm por 35 a 45 cm, com o tampo na altura do colchão (45 a 65 cm), gaveta de 14 a 20 cm",
+ "source": "Market sizes: bedside table of 40 to 60 cm by 35 to 45 cm, with the top at the height of the mattress (45 to 65 cm), drawer of 14 to 20 cm",
  "box": ["w", "h", "d"],
  "over": "things ? 0.11 : 0.035",
  "loose": true,

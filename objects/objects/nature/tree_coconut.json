@@ -3,7 +3,7 @@
  "name": {"pt": "Coqueiro", "en": "Coconut palm"},
  "group": "nature.trees",
  "place": "ground",
- "source": "Medidas usuais: coqueiro-gigante com 6 a 20 m de altura, tronco inclinado de 25 a 35 cm com anéis, folhas de 4 a 5,50 m, coco de 20 a 30 cm",
+ "source": "Usual sizes: tall coconut palm 6 to 20 m high, leaning trunk of 25 to 35 cm with rings, leaves of 4 to 5.50 m, coconut of 20 to 30 cm",
  "box": ["w + 2 * abs(tan(lean)) * h", "h", "w"],
  "below": 0.06,
  "over": "0.15 + 0.07 * w",

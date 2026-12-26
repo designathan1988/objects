@@ -3,7 +3,7 @@
  "name": {"pt": "Agave", "en": "Agave"},
  "group": "nature.plants",
  "place": "ground",
- "source": "Medidas usuais: piteira de 0,60 a 2,00 m de altura e 0,80 a 3,00 m de largura, 20 a 50 folhas grossas de 10 a 25 cm de largura, ponta em espinho de 2 a 5 cm",
+ "source": "Usual sizes: agave 0.60 to 2.00 m high and 0.80 to 3.00 m wide, 20 to 50 thick leaves 10 to 25 cm wide, tip with a spine of 2 to 5 cm",
  "box": ["w", "h", "w"],
  "over": 0.1,
  "loose": true,

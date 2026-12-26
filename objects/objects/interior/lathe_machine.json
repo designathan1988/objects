@@ -3,7 +3,7 @@
  "name": {"pt": "Torno", "en": "Lathe"},
  "group": "interior.industry",
  "place": "floor",
- "source": "Medidas de mercado: torno mecânico de 1,00 a 3,00 m entre pontas, 1,90 a 4,20 m de comprimento por 90 cm a 1,20 m, 1,30 a 1,60 m de altura, eixo a 1,05-1,15 m do piso, placa de 20 a 40 cm",
+ "source": "Market sizes: lathe of 1.00 to 3.00 m between centres, 1.90 to 4.20 m long by 90 cm to 1.20 m, 1.30 to 1.60 m high, spindle at 1.05-1.15 m above the floor, chuck of 20 to 40 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 1.0},
  "over": 0.06,

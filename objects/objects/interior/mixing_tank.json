@@ -3,7 +3,7 @@
  "name": {"pt": "Tanque de mistura", "en": "Mixing tank"},
  "group": "interior.industry",
  "place": "floor",
- "source": "Medidas de mercado: tanque de inox de 500 a 8.000 litros com 90 cm a 2,20 m de diâmetro, fundo cônico, 4 pés, agitador de 0,5 a 7,5 cv a 30-120 rpm, tampa bipartida, válvula borboleta de 2 polegadas, plataforma com guarda-corpo de 1,00 m",
+ "source": "Market sizes: stainless steel tank of 500 to 8,000 litres, 90 cm to 2.20 m in diameter, conical bottom, 4 legs, agitator of 0.5 to 7.5 metric hp at 30-120 rpm, two-part lid, butterfly valve of 2 inches, platform with a railing of 1.00 m",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.8},
  "over": 0.06,

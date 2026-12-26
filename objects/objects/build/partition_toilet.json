@@ -3,7 +3,7 @@
  "name": {"pt": "Divisória de banheiro", "en": "Toilet partition"},
  "group": "build.walls",
  "place": "run",
- "source": "Medidas de mercado: boxe de 80 a 90 cm por 1,20 a 1,60 m, porta de 60 cm, painel de 10 a 18 mm, 15 a 20 cm acima do piso, 1,80 a 2,10 m de altura; boxe acessível pela NBR 9050 tem 1,50 x 1,70 m",
+ "source": "Market sizes: cubicle of 80 to 90 cm by 1.20 to 1.60 m, door of 60 cm, panel of 10 to 18 mm, 15 to 20 cm above the floor, 1.80 to 2.10 m high; accessible cubicle to NBR 9050 is 1.50 x 1.70 m",
  "box": ["len", "h", "2 * deep + 0.1"],
  "loose": true,
  "params": [

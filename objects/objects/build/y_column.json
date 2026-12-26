@@ -3,7 +3,7 @@
  "name": {"pt": "Pilar em Y", "en": "Y column"},
  "group": "build.structure",
  "place": "structure",
- "source": "Medidas de mercado: tronco até 50 a 65% da altura, 2 a 6 galhos (pilar árvore)",
+ "source": "Market sizes: trunk up to 50 to 65% of the height, 2 to 6 branches (tree column)",
  "box": ["w + size", "h", "w + size"],
  "fixed": "z",
  "over": "size * 0.7",

@@ -3,7 +3,7 @@
  "name": {"pt": "Boca de túnel", "en": "Tunnel portal"},
  "group": "city.bridges",
  "place": "ground",
- "source": "Medidas de mercado: boca de 5,50 a 6,50 m de altura livre para duas a três faixas de 3,50 m, parede de testa de 60 a 80 cm, moldura de 45 cm, muros de ala que descem com o terreno, cornija, canaleta, aterro com grama por cima, luminárias de entrada, placa de altura máxima",
+ "source": "Market sizes: portal with 5.50 to 6.50 m of clear height for two to three lanes of 3.50 m, head wall of 60 to 80 cm, surround of 45 cm, wing walls that step down with the ground, cornice, gutter, fill with grass on top, entrance luminaires, maximum height sign",
  "box": ["w", "hw_ + 0.42", "d"],
  "over": 0.3,
  "params": [

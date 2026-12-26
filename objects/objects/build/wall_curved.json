@@ -3,7 +3,7 @@
  "name": {"pt": "Parede curva", "en": "Curved wall"},
  "group": "build.walls",
  "place": "run",
- "source": "Medidas de mercado: raio mínimo de 60 cm para bloco cortado e de 1,20 m para placa de gesso curvada a seco; espessura de 10 a 25 cm",
+ "source": "Market sizes: minimum radius of 60 cm for cut block and of 1.20 m for plasterboard bent dry; thickness of 10 to 25 cm",
  "box": ["len", "h", "2 * b + 2 * t"],
  "over": "0.02 + (t / 2 + 0.014) * sin(fi)",
  "loose": true,

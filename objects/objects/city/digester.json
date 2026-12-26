@@ -3,7 +3,7 @@
  "name": {"pt": "Biodigestor", "en": "Biogas digester"},
  "group": "city.water",
  "place": "ground",
- "source": "Medidas usuais: biodigestor cilíndrico de concreto isolado de 10 a 30 m de diâmetro por 5 a 8 m com cúpula de membrana dupla de 1/4 a 1/2 esfera; digestor em ovo de 15 a 35 m de altura; agitadores de 11 a 18 kW na parede, visores de 30 cm, gás em tubo amarelo até o queimador com anteparo de chama",
+ "source": "Usual sizes: cylindrical digester of insulated concrete 10 to 30 m in diameter by 5 to 8 m with a double membrane dome of 1/4 to 1/2 sphere; egg digester 15 to 35 m high; mixers of 11 to 18 kW in the wall, sight glasses of 30 cm, gas in a yellow pipe to the flare with a flame shield",
  "box": ["w + 5", "hh", "w + 2.6"],
  "over": 0.75,
  "loose": true,

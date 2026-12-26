@@ -3,7 +3,7 @@
  "name": {"pt": "Coroamento escalonado", "en": "Stepped crown"},
  "group": "build.facade",
  "place": "facade",
- "source": "Medidas de mercado: coroamento art déco com 2 a 5 degraus de 15 a 60 cm, frisos verticais de 6 a 12 cm a cada 20 a 30 cm que passam 10 a 25 cm do topo",
+ "source": "Market sizes: art deco crown with 2 to 5 steps of 15 to 60 cm, vertical ribs of 6 to 12 cm every 20 to 30 cm that rise 10 to 25 cm above the top",
  "box": ["w", "h", "d"],
  "mount": 6,
  "over": 0.04,

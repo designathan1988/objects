@@ -3,7 +3,7 @@
  "name": {"pt": "Transformador de subestação", "en": "Power transformer"},
  "group": "city.power",
  "place": "ground",
- "source": "Medidas usuais: transformador de força de 15 a 60 MVA, 138/13,8 kV: 5 a 9 m por 4 a 6 m por 4,50 a 6,50 m, radiadores de aletas a cada 5 cm com ventiladores de 60 cm, conservador de óleo de 70 a 90 cm, buchas de alta de 1,50 a 2,20 m, bacia de contenção com brita",
+ "source": "Usual sizes: power transformer of 15 to 60 MVA, 138/13.8 kV: 5 to 9 m by 4 to 6 m by 4.50 to 6.50 m, radiators with fins every 5 cm and fans of 60 cm, oil conservator of 70 to 90 cm, high-voltage bushings of 1.50 to 2.20 m, containment basin with crushed stone",
  "box": ["w", "h", "d"],
  "over": 0.03,
  "loose": true,

@@ -3,7 +3,7 @@
  "name": {"pt": "Refletor de obra", "en": "Site light"},
  "group": "city.works",
  "place": "ground",
- "source": "Medidas de mercado: refletor de LED de 100 a 200 W (12.000 a 24.000 lumens) em tripé de 1,60 a 2,20 m; torre de iluminação com 4 refletores, mastro de 5 a 9 m, gerador e sapatas; NR 10: cabo com dupla isolação e tomada industrial",
+ "source": "Market sizes: LED floodlight of 100 to 200 W (12,000 to 24,000 lumens) on a tripod of 1.60 to 2.20 m; lighting tower with 4 floodlights, mast of 5 to 9 m, generator and outriggers; NR 10: double-insulated cable and industrial socket",
  "box": ["w", "h", "d"],
  "over": 0.35,
  "loose": true,

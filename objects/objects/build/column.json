@@ -3,7 +3,7 @@
  "name": {"pt": "Coluna circular", "en": "Round column"},
  "group": "build.structure",
  "place": "structure",
- "source": "ABNT NBR 6118: pilar com 360 cm2 de seção ou mais e lado de 19 cm ou mais (14 cm com coeficiente extra); diâmetro usual de 25 a 60 cm",
+ "source": "ABNT NBR 6118: column with a section of 360 cm2 or more and a side of 19 cm or more (14 cm with an extra coefficient); usual diameter of 25 to 60 cm",
  "box": ["cw", "h", "cw"],
  "params": [
   {"id": "w", "name": {"pt": "Diâmetro", "en": "Diameter"}, "type": "length", "unit": "m", "min": 0.2, "max": 1.5, "step": 0.001, "default": 0.4, "handle": {"axis": "r", "still": "middle"}},

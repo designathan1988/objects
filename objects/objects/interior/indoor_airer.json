@@ -3,7 +3,7 @@
  "name": {"pt": "Varal de chão", "en": "Clothes airer"},
  "group": "interior.laundry",
  "place": "floor",
- "source": "Medidas de mercado: varal de chão com abas de 1,60 a 1,85 m aberto por 50 a 56 cm e 95 cm a 1,10 m de altura, 14 a 20 m de varetas de 4 a 5 mm a cada 6 a 7 cm; de torre com 3 andares, 60 a 75 cm por 1,30 a 1,60 m",
+ "source": "Market sizes: floor-standing airer with wings, 1.60 to 1.85 m open by 50 to 56 cm and 95 cm to 1.10 m high, 14 to 20 m of rods of 4 to 5 mm every 6 to 7 cm; tower type with 3 tiers, 60 to 75 cm by 1.30 to 1.60 m",
  "box": ["form == 0 ? w : tw_", "form == 0 ? h + 0.02 : th_", "d"],
  "clear": {"front": 0.5},
  "over": 0.28,

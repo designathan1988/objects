@@ -3,7 +3,7 @@
  "name": {"pt": "Lápide", "en": "Headstone"},
  "group": "build.lot_special",
  "place": "ground",
- "source": "Medidas de mercado: lápide de 50 a 80 cm por 60 cm a 1,20 m e 5 a 12 cm de espessura, sobre base de 10 a 20 cm; letras de 2 a 5 cm gravadas ou de bronze",
+ "source": "Market sizes: headstone of 50 to 80 cm by 60 cm to 1.20 m and 5 to 12 cm thick, on a base of 10 to 20 cm; letters of 2 to 5 cm, engraved or in bronze",
  "box": ["w", "h", "d"],
  "over": 0.06,
  "params": [

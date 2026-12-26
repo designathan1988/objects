@@ -3,7 +3,7 @@
  "name": {"pt": "Balizador luminoso", "en": "Light bollard"},
  "group": "city.lamps",
  "place": "ground",
- "source": "Medidas de mercado: balizador de 40 cm a 1,10 m por 8 a 22 cm de diâmetro, luz quente de 200 a 1.500 lm, um a cada 3 a 5 m do caminho",
+ "source": "Market sizes: bollard light of 40 cm to 1.10 m by 8 to 22 cm in diameter, warm light of 200 to 1,500 lm, one every 3 to 5 m of path",
  "box": ["w + 0.05", "h", "w + 0.05"],
  "loose": true,
  "params": [

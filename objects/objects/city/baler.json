@@ -3,7 +3,7 @@
  "name": {"pt": "Prensa de fardos", "en": "Baling press"},
  "group": "city.waste",
  "place": "ground",
- "source": "Medidas de mercado: prensa enfardadeira vertical de 15 a 30 t: 1,70 x 1,10 x 3,00 m, fardo de 1,10 x 0,75 x 0,80 m com 150 a 250 kg, porta com trava, grade que sobe com a prensa",
+ "source": "Market sizes: vertical baling press of 15 to 30 t: 1.70 x 1.10 x 3.00 m, bale of 1.10 x 0.75 x 0.80 m with 150 to 250 kg, door with lock, guard that rises with the press",
  "box": ["w", "h", "d"],
  "clear": {"front": 1.5},
  "over": 0.13,

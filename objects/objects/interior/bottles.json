@@ -3,7 +3,7 @@
  "name": {"pt": "Garrafas", "en": "Bottles"},
  "group": "interior.decor",
  "place": "surface",
- "source": "Medidas de mercado: garrafa de vinho de 7,5 cm de diâmetro por 30 a 32 cm, decantador de 9 a 12 cm por 22 a 28 cm, azeite de 6 a 7 cm por 26 a 30 cm, bandeja com guarda de 2 cm",
+ "source": "Market sizes: wine bottle 7.5 cm in diameter by 30 to 32 cm, decanter of 9 to 12 cm by 22 to 28 cm, olive oil of 6 to 7 cm by 26 to 30 cm, tray with a rim of 2 cm",
  "box": ["w", "h", "d"],
  "over": 0.01,
  "loose": true,

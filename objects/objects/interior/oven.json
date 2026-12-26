@@ -3,7 +3,7 @@
  "name": {"pt": "Forno", "en": "Oven"},
  "group": "interior.kitchen",
  "place": "floor",
- "source": "Medidas de mercado: forno de embutir de 60 cm (59,5 x 59,5 x 55) ou compacto de 45 cm de altura, 60 a 80 litros, nicho de 56 x 58 cm com folga de 5 mm; móvel sob a bancada com 90 cm de altura",
+ "source": "Market sizes: built-in oven of 60 cm (59.5 x 59.5 x 55) or compact one 45 cm high, 60 to 80 litres, niche of 56 x 58 cm with a gap of 5 mm; unit under the counter 90 cm high",
  "box": ["w", "cab ? lift + h + 0.036 : h", "d"],
  "clear": {"front": 0.9},
  "over": "cab ? 0.05 : 0.06",

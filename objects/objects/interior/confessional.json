@@ -3,7 +3,7 @@
  "name": {"pt": "Confessionário", "en": "Confessional"},
  "group": "interior.worship",
  "place": "floor",
- "source": "Medidas de mercado: confessionário de três corpos com 2,20 a 2,80 m de largura, 90 cm a 1,10 m de profundidade e 2,20 a 2,60 m de altura; banco do padre a 45 cm, grade de 30 x 40 cm a 1,05 m do piso, genuflexório a 15 cm",
+ "source": "Market sizes: three-part confessional 2.20 to 2.80 m wide, 90 cm to 1.10 m deep and 2.20 to 2.60 m high; priest's bench at 45 cm, grille of 30 x 40 cm at 1.05 m above the floor, kneeler at 15 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.9},
  "over": 0.03,

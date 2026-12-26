@@ -3,7 +3,7 @@
  "name": {"pt": "Laje saliente", "en": "Projecting roof slab"},
  "group": "build.facade",
  "place": "facade",
- "source": "Medidas de mercado: laje em balanço de 10 a 20 cm, avanço de 0,60 a 1,50 m, pingadeira a 3 a 5 cm da borda, rufo de chapa, forro ripado a cada 10 cm",
+ "source": "Market sizes: cantilevered slab of 10 to 20 cm, projection of 0.60 to 1.50 m, drip 3 to 5 cm from the edge, sheet flashing, slatted soffit every 10 cm",
  "box": ["w", "h", "d"],
  "below": "under == 2 ? rh : 0.05",
  "mount": 2.9,

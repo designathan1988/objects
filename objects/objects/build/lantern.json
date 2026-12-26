@@ -3,7 +3,7 @@
  "name": {"pt": "Farol", "en": "Lighthouse"},
  "group": "build.roof_gear",
  "place": "roof",
- "source": "Medidas de mercado: farol de costa com torre de 10 a 40 m, base de 4 a 9 m, galeria com guarda-corpo de 1,10 m, lanterna de 2 a 4 m com vidro em 10 a 16 lados, lente que gira em 5 a 20 s",
+ "source": "Market sizes: coastal lighthouse with a tower of 10 to 40 m, base of 4 to 9 m, gallery with a guardrail of 1.10 m, lantern of 2 to 4 m with glass on 10 to 16 sides, lens that turns in 5 to 20 s",
  "box": ["w", "h", "w"],
  "over": 0.68,
  "loose": true,

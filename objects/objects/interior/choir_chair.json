@@ -3,7 +3,7 @@
  "name": {"pt": "Cadeira de coro", "en": "Choir chair"},
  "group": "interior.worship",
  "place": "floor",
- "source": "Medidas de mercado: cadeira de coro empilhável com assento a 45-46 cm do piso, 48 a 52 cm de largura e fundo, 85 a 95 cm de altura, porta-hinário sob o assento, gancho lateral para unir a fila",
+ "source": "Market sizes: stackable choir chair with the seat 45-46 cm above the floor, 48 to 52 cm wide and deep, 85 to 95 cm high, hymn book rack under the seat, side hook to join the row",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.4},
  "over": "hook ? 0.035 : 0.02",

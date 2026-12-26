@@ -3,7 +3,7 @@
  "name": {"pt": "Secadora", "en": "Dryer"},
  "group": "interior.laundry",
  "place": "floor",
- "source": "Medidas de mercado: secadora de 60 x 55-65 x 85 cm e 8 a 11 kg, porta de 40 a 46 cm, gaveta do filtro no aro, reservatório de água em cima, base com gaveta de 30 a 35 cm; duto de 10 cm nas de exaustão",
+ "source": "Market sizes: dryer of 60 x 55-65 x 85 cm and 8 to 11 kg, door of 40 to 46 cm, filter drawer in the rim, water tank at the top, base with a drawer of 30 to 35 cm; 10 cm duct on vented models",
  "box": ["w", "h + base_", "d"],
  "clear": {"front": 0.8},
  "over": 0.13,

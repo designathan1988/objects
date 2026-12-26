@@ -3,7 +3,7 @@
  "name": {"pt": "Máquina de bilhetes", "en": "Ticket machine"},
  "group": "interior.security_transit",
  "place": "floor",
- "source": "Medidas de mercado: máquina de 70 a 90 cm de largura, 55 a 75 cm de fundo e 1,75 a 1,95 m de altura, tela sensível de 19 a 32 polegadas com centro a 1,10-1,25 m, comandos entre 80 cm e 1,20 m, saída de bilhetes a 60-70 cm",
+ "source": "Market sizes: machine 70 to 90 cm wide, 55 to 75 cm deep and 1.75 to 1.95 m high, touch screen of 19 to 32 inches with its centre at 1.10-1.25 m, controls between 80 cm and 1.20 m, ticket outlet at 60-70 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 1.2},
  "over": 0.045,

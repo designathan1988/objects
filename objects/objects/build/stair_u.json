@@ -3,7 +3,7 @@
  "name": {"pt": "Escada em U", "en": "U-shaped stair"},
  "group": "build.stairs",
  "place": "flight",
- "source": "ABNT NBR 9050:2020: espelho de 16 a 18 cm, piso de 28 a 32 cm, 0,63 <= piso + 2 x espelho <= 0,65 m, largura mínima de 1,20 m em rota acessível, corrimão a 0,92 e 0,70 m; patamar com profundidade igual à largura do lance, vão central de 5 a 20 cm",
+ "source": "ABNT NBR 9050:2020: riser of 16 to 18 cm, tread of 28 to 32 cm, 0.63 <= tread + 2 x riser <= 0.65 m, minimum width of 1.20 m on an accessible route, handrail at 0.92 and 0.70 m; landing as deep as the flight is wide, central well of 5 to 20 cm",
  "box": ["tw", "h + (rail > 0 ? 0.94 : 0)", "td"],
  "clear": {"front": 1.2},
  "over": 0.05,

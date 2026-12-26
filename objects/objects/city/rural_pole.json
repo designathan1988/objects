@@ -3,7 +3,7 @@
  "name": {"pt": "Poste rural", "en": "Rural pole"},
  "group": "city.lamps",
  "place": "ground",
- "source": "Medidas de mercado: poste de eucalipto tratado de 8 a 11 m com 18 a 26 cm no pé, rede de um fio com neutro ou de três fios em cruzeta, estai de aço com capa amarela de 2 m",
+ "source": "Market sizes: treated eucalyptus pole of 8 to 11 m, 18 to 26 cm at the foot, line of one wire with neutral or of three wires on a crossarm, steel guy wire with a yellow 2 m sleeve",
  "box": ["guy ? out_ + 0.6 : 0.7", "h + 0.2", "phases == 1 ? w + 0.1 : lamp ? 1.8 : 0.6"],
  "over": 0.25,
  "loose": true,

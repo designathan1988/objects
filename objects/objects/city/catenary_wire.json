@@ -3,7 +3,7 @@
  "name": {"pt": "Rede aérea", "en": "Overhead line"},
  "group": "city.rail",
  "place": "run",
- "source": "Medidas de mercado: fio de contato de 5,00 a 6,00 m acima do trilho, cabo mensageiro 1,00 a 1,40 m acima dele, pendurais a cada 4 a 6 m, vãos de 20 a 40 m na linha e de até 10 m aqui, onde o traçado é dividido; bonde e trem urbano com postes dos dois lados e fio transversal ou viga, isoladores de 36 cm",
+ "source": "Market sizes: contact wire 5.00 to 6.00 m above the rail, messenger wire 1.00 to 1.40 m above it, droppers every 4 to 6 m, spans of 20 to 40 m on the line and of up to 10 m here, where the route is divided; tram and urban train with poles on both sides and a cross-span wire or beam, insulators of 36 cm",
  "box": ["len", "tall", "2 * pz + 0.5"],
  "over": 0.06,
  "loose": true,

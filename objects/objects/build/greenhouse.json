@@ -3,7 +3,7 @@
  "name": {"pt": "Estufa", "en": "Greenhouse"},
  "group": "build.lot_leisure",
  "place": "ground",
- "source": "Medidas de mercado: módulos de 1,50 a 3,00 m, pé-direito de 2,00 a 3,00 m, tubo de aço galvanizado de 60 mm, vidro de 4 a 6 mm ou filme de 150 micras, abertura zenital de 15 a 25% da área, bancadas a 80 cm",
+ "source": "Market sizes: modules of 1.50 to 3.00 m, headroom of 2.00 to 3.00 m, galvanised steel tube of 60 mm, glass of 4 to 6 mm or film of 150 microns, roof vent opening of 15 to 25% of the area, benches at 80 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 1},
  "over": 0.04,

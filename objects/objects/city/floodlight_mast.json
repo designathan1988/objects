@@ -3,7 +3,7 @@
  "name": {"pt": "Torre de refletores", "en": "Floodlight mast"},
  "group": "city.sport",
  "place": "ground",
- "source": "Medidas de mercado: mastro de aço cônico de 12 a 45 m em gomos de 6 a 11 m, base de 60 a 90 cm presa por chumbadores, grade de projetores de LED de 500 a 1.500 W com 60 x 45 cm inclinados de 60 a 70 graus, plataforma com guarda-corpo, escada com arcos, quadro elétrico a 1,50 m, luz vermelha no topo acima de 30 m e para-raios",
+ "source": "Market sizes: tapered steel mast of 12 to 45 m in sections of 6 to 11 m, base of 60 to 90 cm held by anchor bolts, rack of LED floodlights of 500 to 1,500 W of 60 x 45 cm tilted 60 to 70 degrees, platform with guard rail, ladder with hoops, electrical panel at 1.50 m, red light at the top above 30 m and lightning rod",
  "box": ["max(nc * 0.72 + 0.4, 1.9)", "h", "2 * r0 + 1.6"],
  "fixed": "xz",
  "over": 0.4,

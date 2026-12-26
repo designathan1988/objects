@@ -3,7 +3,7 @@
  "name": {"pt": "Mesa de reunião", "en": "Meeting table"},
  "group": "interior.office",
  "place": "floor",
- "source": "Medidas de mercado: 60 a 75 cm de borda por pessoa, 1,00 a 1,40 m de largura, tampo de 25 a 36 mm a 74-75 cm do piso, caixa de tomadas a cada 2 m, 90 cm livres atrás das cadeiras",
+ "source": "Market sizes: 60 to 75 cm of edge per person, 1.00 to 1.40 m wide, top of 25 to 36 mm at 74-75 cm above the floor, socket box every 2 m, 90 cm clear behind the chairs",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.8, "back": 0.8},
  "params": [

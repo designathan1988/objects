@@ -3,7 +3,7 @@
  "name": {"pt": "Aquário", "en": "Aquarium"},
  "group": "interior.decor",
  "place": "surface",
- "source": "Medidas de mercado: aquário de 60 x 30 x 35 cm (54 L), 80 x 35 x 45 cm (110 L) e 1,20 x 0,45 x 0,55 m (260 L), vidro de 6 a 10 mm, areia de 4 a 7 cm, tampa com LED de 10 a 30 W, um peixe pequeno para cada 5 a 10 L",
+ "source": "Market sizes: aquarium of 60 x 30 x 35 cm (54 L), 80 x 35 x 45 cm (110 L) and 1.20 x 0.45 x 0.55 m (260 L), glass of 6 to 10 mm, sand of 4 to 7 cm, lid with an LED of 10 to 30 W, one small fish for every 5 to 10 L",
  "box": ["w", "h", "d"],
  "over": 0.03,
  "params": [

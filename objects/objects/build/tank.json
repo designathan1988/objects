@@ -3,7 +3,7 @@
  "name": {"pt": "Caixa d'água", "en": "Water tank"},
  "group": "build.roof_gear",
  "place": "roof",
- "source": "ABNT NBR 5626 e NBR 14799: reservatório de polietileno com tampa travada, extravasor e ventilação com tela; Medidas de mercado: 500 L (1,20 m) a 10.000 L (2,80 m), parede de 6 a 12 mm, base plana e inteira",
+ "source": "ABNT NBR 5626 and NBR 14799: polyethylene tank with a locked lid, overflow and screened vent; Market sizes: 500 L (1.20 m) to 10,000 L (2.80 m), wall of 6 to 12 mm, flat and unbroken base",
  "box": ["w", "h", "d"],
  "over": 0.11,
  "loose": true,

@@ -3,7 +3,7 @@
  "name": {"pt": "Cadeira de visitante", "en": "Visitor chair"},
  "group": "interior.office",
  "place": "floor",
- "source": "Medidas de mercado: assento a 45 cm por 45 a 50 cm, encosto até 80 a 88 cm, tubo de aço de 25 mm dobrado, braço a 65 cm do piso",
+ "source": "Market sizes: seat at 45 cm by 45 to 50 cm, backrest up to 80 to 88 cm, bent steel tube of 25 mm, arm 65 cm above the floor",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.45},
  "over": 0.03,

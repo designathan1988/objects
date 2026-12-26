@@ -3,7 +3,7 @@
  "name": {"pt": "Rampa de skate", "en": "Skate ramp"},
  "group": "city.park",
  "place": "ground",
- "source": "Medidas de mercado: quarter pipe de 90 cm a 1,80 m com raio de 1,80 a 2,70 m, rampa plana com 30 a 35 graus, coping de tubo de 60 mm, plataforma de 1,00 m com guarda-corpo de 1,10 m, corrimão de manobra a 35 a 60 cm",
+ "source": "Market sizes: quarter pipe of 90 cm to 1.80 m with a radius of 1.80 to 2.70 m, flat ramp at 30 to 35 degrees, coping of 60 mm tube, platform of 1.00 m with a guardrail of 1.10 m, grind rail at 35 to 60 cm",
  "box": ["w", "kind == 3 ? hr + 0.02 : h + 1.12", "dt"],
  "clear": {"front": 3},
  "over": 0.05,

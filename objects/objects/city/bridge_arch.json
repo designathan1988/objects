@@ -3,7 +3,7 @@
  "name": {"pt": "Ponte em arco", "en": "Arch bridge"},
  "group": "city.bridges",
  "place": "ground",
- "source": "Medidas de mercado: arco superior com tabuleiro pendurado: vão de 40 a 120 m, flecha de 1/5 a 1/7 do vão, pendurais a cada 4 a 8 m, contraventamento acima de 5,50 m da pista; arco inferior com pilaretes; arcos de pedra de 5 a 14 m com pilares de 1,20 m; barreira de 87 cm; faixa de 3,00 a 3,60 m",
+ "source": "Market sizes: arch above with the deck hung from it: span of 40 to 120 m, rise of 1/5 to 1/7 of the span, hangers every 4 to 8 m, bracing above 5.50 m over the roadway; arch below with spandrel columns; stone arches of 5 to 14 m with piers of 1.20 m; barrier of 87 cm; lane of 3.00 to 3.60 m",
  "box": ["w", "top", "d + 1"],
  "over": "lit ? 9 : 0.4",
  "loose": true,

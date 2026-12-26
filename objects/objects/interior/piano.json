@@ -3,7 +3,7 @@
  "name": {"pt": "Piano", "en": "Piano"},
  "group": "interior.living",
  "place": "floor",
- "source": "Medidas de mercado: armário de 1,45 a 1,53 m de largura, 58 a 65 cm de fundo e 1,10 a 1,32 m de altura; cauda de 1,50 a 2,75 m; teclado de 88 teclas com 1,22 m, teclas a 72 cm do piso, banco a 48-50 cm",
+ "source": "Market sizes: upright 1.45 to 1.53 m wide, 58 to 65 cm deep and 1.10 to 1.32 m high; grand of 1.50 to 2.75 m; 88-key keyboard of 1.22 m, keys 72 cm above the floor, bench at 48-50 cm",
  "box": ["1.5", "form == 0 ? h : 1.0", "deep"],
  "clear": {"front": 0.5},
  "fixed": "x",

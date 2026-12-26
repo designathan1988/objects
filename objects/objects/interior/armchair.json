@@ -3,7 +3,7 @@
  "name": {"pt": "Poltrona", "en": "Armchair"},
  "group": "interior.living",
  "place": "floor",
- "source": "Medidas de mercado: 70 a 95 cm de largura, 75 a 95 cm de profundidade, assento a 42-45 cm do piso com 50 a 60 cm entre os braços, braço a 56-62 cm",
+ "source": "Market sizes: 70 to 95 cm wide, 75 to 95 cm deep, seat 42-45 cm above the floor with 50 to 60 cm between the arms, arm at 56-62 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.5},
  "params": [

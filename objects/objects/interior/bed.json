@@ -3,7 +3,7 @@
  "name": {"pt": "Cama de casal", "en": "Double bed"},
  "group": "interior.bedroom",
  "place": "floor",
- "source": "Medidas de mercado: colchão casal 1,38 x 1,88 m, queen 1,58 x 1,98 m, king 1,93 x 2,03 m, com 45 a 60 cm do piso ao topo; cabeceira de 1,00 a 1,40 m; travesseiro de 50 x 70 cm",
+ "source": "Market sizes: double mattress 1.38 x 1.88 m, queen 1.58 x 1.98 m, king 1.93 x 2.03 m, 45 to 60 cm from floor to top; headboard of 1.00 to 1.40 m; pillow of 50 x 70 cm",
  "box": ["w", "max(h + 0.46, head == 3 ? 0 : tall + 0.02)", "l"],
  "clear": {"left": 0.6, "right": 0.6},
  "over": 0.06,

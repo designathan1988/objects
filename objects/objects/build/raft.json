@@ -3,7 +3,7 @@
  "name": {"pt": "Radier", "en": "Raft slab"},
  "group": "build.structure",
  "place": "structure",
- "source": "ABNT NBR 6118: radier de 10 a 30 cm com bordo engrossado de 30 a 40 cm sobre lona e brita; junta de dilatação a cada 6 m",
+ "source": "ABNT NBR 6118: raft slab of 10 to 30 cm with a thickened edge of 30 to 40 cm over plastic sheet and gravel; expansion joint every 6 m",
  "box": ["w", "h", "d"],
  "mount": "-(h - 0.1)",
  "over": 0.32,

@@ -3,7 +3,7 @@
  "name": {"pt": "Cadeira de barbeiro", "en": "Barber chair"},
  "group": "interior.beauty_pets",
  "place": "floor",
- "source": "Medidas de mercado: assento a 50 a 65 cm com curso hidráulico de 14 cm, 50 a 56 cm de assento, 66 a 74 cm entre braços, base de 60 a 66 cm de diâmetro, 28 a 60 kg, encosto que reclina até 45° e apoio de pernas que acompanha",
+ "source": "Market sizes: seat at 50 to 65 cm with a hydraulic travel of 14 cm, seat of 50 to 56 cm, 66 to 74 cm across the arms, base 60 to 66 cm in diameter, 28 to 60 kg, back that reclines up to 45° and leg rest that follows it",
  "box": ["w", "h", 1.24],
  "clear": {"front": 0.8, "back": 0.8},
  "fixed": "z",

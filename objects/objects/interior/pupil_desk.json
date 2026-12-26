@@ -3,7 +3,7 @@
  "name": {"pt": "Carteira", "en": "Pupil desk"},
  "group": "interior.school",
  "place": "floor",
- "source": "ABNT NBR 14006 (móveis escolares): tampo de 60 x 45 cm por aluno, a 71 cm do piso no tamanho 5 (1,46 a 1,76 m de estatura) e a 76 cm no tamanho 6. Medidas de mercado: tubo de 29 mm, porta-livros com 12 cm de vão",
+ "source": "ABNT NBR 14006 (school furniture): top of 60 x 45 cm per pupil, 71 cm above the floor in size 5 (1.46 to 1.76 m of stature) and 76 cm in size 6. Market sizes: tube of 29 mm, book rack with a 12 cm opening",
  "box": ["w", "h", "d"],
  "clear": {"back": 0.55},
  "over": 0.03,

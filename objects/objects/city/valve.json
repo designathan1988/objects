@@ -3,7 +3,7 @@
  "name": {"pt": "Válvula", "en": "Valve"},
  "group": "city.water",
  "place": "ground",
- "source": "Medidas usuais: registro de gaveta de DN 200 a DN 800 com volante de 35 a 90 cm; válvula borboleta de mesma face com redutor e volante de lado; corpo de ferro fundido azul, flanges com 8 a 24 parafusos, tocos de tubo apoiados em blocos de concreto",
+ "source": "Usual sizes: gate valve of DN 200 to DN 800 with a handwheel of 35 to 90 cm; butterfly valve of the same face with gearbox and handwheel at the side; blue cast iron body, flanges with 8 to 24 bolts, pipe stubs resting on concrete blocks",
  "box": ["w", "hh", "max(r * 2.6 + 0.2, form == 0 ? r * 2.2 + 0.2 : r * 5)"],
  "fixed": "z",
  "over": 0.06,

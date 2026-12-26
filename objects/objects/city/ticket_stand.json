@@ -3,7 +3,7 @@
  "name": {"pt": "Barraca de ingressos", "en": "Ticket stand"},
  "group": "city.events",
  "place": "ground",
- "source": "Medidas de mercado: guichê de 1,20 a 1,60 m por atendente, balcão a 1,00 m com 30 cm, vidro com passa-dinheiro e furo de voz, porta de 80 cm atrás, fila com postes a cada 1,50 m",
+ "source": "Market sizes: ticket window of 1.20 to 1.60 m per attendant, counter of 30 cm at 1.00 m, glass with a money slot and speaking hole, door of 80 cm behind, queue with posts every 1.50 m",
  "box": ["w", "h", "d + (queue ? 2.15 : 0.84)"],
  "clear": {"front": 0.8, "back": 0.9},
  "over": 0.12,

@@ -3,7 +3,7 @@
  "name": {"pt": "Detector de fumaça", "en": "Smoke detector"},
  "group": "build.systems",
  "place": "ceiling",
- "source": "ABNT NBR 17240: um detector pontual para até 81 m2 com teto de até 8 m, a 15 cm ou mais da parede; medidas de mercado: 10 a 13 cm de diâmetro por 4 a 6 cm de altura",
+ "source": "ABNT NBR 17240: one point detector for up to 81 m2 with a ceiling of up to 8 m, 15 cm or more from the wall; market sizes: 10 to 13 cm in diameter by 4 to 6 cm high",
  "box": ["w", "h", "w"],
  "rest": "ceiling",
  "params": [

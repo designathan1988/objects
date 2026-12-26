@@ -3,7 +3,7 @@
  "name": {"pt": "Tabela de basquete", "en": "Basketball hoop"},
  "group": "city.sport",
  "place": "ground",
- "source": "FIBA: aro de 45 cm a 3,05 m do piso, tabela de 1,80 x 1,05 m com a borda de baixo a 2,90 m, retângulo de 59 x 45 cm, face a 1,20 m para dentro da linha de fundo, proteção no poste até 2,15 m. Medidas de mercado: mini-basquete com aro a 2,60 m, base móvel de 1,00 x 1,00 m com contrapeso",
+ "source": "FIBA: rim of 45 cm at 3.05 m above the floor, backboard of 1.80 x 1.05 m with the lower edge at 2.90 m, rectangle of 59 x 45 cm, face 1.20 m inside the end line, padding on the post up to 2.15 m. Market sizes: mini-basketball with the rim at 2.60 m, mobile base of 1.00 x 1.00 m with counterweight",
  "box": ["1.8", "h + 0.95", "reach + 1.35"],
  "clear": {"front": 2},
  "fixed": "x",

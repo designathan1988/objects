@@ -3,7 +3,7 @@
  "name": {"pt": "Guichê", "en": "Service counter"},
  "group": "interior.office",
  "place": "floor",
- "source": "Medidas de mercado: guichê de 90 cm a 1,20 m por posto, balcão a 1,05-1,10 m e mesa a 74 cm, vidro com 60 a 80 cm acima do balcão e passa-documentos de 12 cm; ABNT NBR 9050: um posto a 75-85 cm do piso com 90 cm de largura",
+ "source": "Market sizes: service window of 90 cm to 1.20 m per position, counter at 1.05-1.10 m and desk at 74 cm, glass rising 60 to 80 cm above the counter and document slot of 12 cm; ABNT NBR 9050: one position 75-85 cm above the floor and 90 cm wide",
  "box": ["w", "h + (glazed ? gh + 0.03 : 0)", "d"],
  "clear": {"front": 1.2, "back": 0.9},
  "over": "pc && !glazed ? max(0.04, 1.25 - h) : 0.04",

@@ -3,7 +3,7 @@
  "name": {"pt": "Mesa infantil", "en": "Children's table"},
  "group": "interior.kids",
  "place": "floor",
- "source": "Medidas de mercado: mesa infantil com tampo a 45-52 cm (2 a 6 anos), 60 a 80 cm por 50 a 60 cm, cantos com raio de 4 cm ou mais, tampo de 18 mm, pés de 4 a 5 cm",
+ "source": "Market sizes: children's table with the top at 45-52 cm (2 to 6 years), 60 to 80 cm by 50 to 60 cm, corners with a radius of 4 cm or more, top of 18 mm, legs of 4 to 5 cm",
  "box": ["w", "h", "form == 1 ? w : d"],
  "clear": {"front": 0.5},
  "over": 0.17,

@@ -3,7 +3,7 @@
  "name": {"pt": "Forro liso", "en": "Plasterboard ceiling"},
  "group": "build.finishes",
  "place": "area",
- "source": "ABNT NBR 15758: chapa de 12,5 mm em perfis a cada 60 cm, tabica ou negativo de 1 a 3 cm junto à parede, alçapão de inspeção",
+ "source": "ABNT NBR 15758: board of 12.5 mm on profiles every 60 cm, edge trim or shadow gap of 1 to 3 cm along the wall, inspection hatch",
  "box": ["w", "h", "d"],
  "mount": 2.5,
  "rest": "ceiling",

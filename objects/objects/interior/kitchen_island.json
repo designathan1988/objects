@@ -3,7 +3,7 @@
  "name": {"pt": "Ilha de cozinha", "en": "Kitchen island"},
  "group": "interior.kitchen",
  "place": "floor",
- "source": "Medidas de mercado: 1,20 a 3,00 m por 80 cm a 1,20 m, tampo a 90 cm avançando 25 a 35 cm para as pernas, 60 cm por banqueta de 65 cm, circulação de 90 cm a 1,20 m em volta; mão-francesa sob balanço acima de 30 cm",
+ "source": "Market sizes: 1.20 to 3.00 m by 80 cm to 1.20 m, top at 90 cm overhanging 25 to 35 cm for the legs, 60 cm per stool of 65 cm, passage of 90 cm to 1.20 m all round; bracket under an overhang of more than 30 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.9, "back": 0.9},
  "over": "gear == 1 ? 0.4 : 0.06",

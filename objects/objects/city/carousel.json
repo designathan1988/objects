@@ -3,7 +3,7 @@
  "name": {"pt": "Carrossel", "en": "Carousel"},
  "group": "city.events",
  "place": "ground",
- "source": "Medidas de mercado: carrossel de 6 a 14 m de diâmetro com 2 ou 3 fileiras de cavalos que sobem 25 a 30 cm, uma volta em 12 a 18 s, sela a 90 cm do piso, piso a 25 a 40 cm do chão",
+ "source": "Market sizes: carousel 6 to 14 m in diameter with 2 or 3 rows of horses that rise 25 to 30 cm, one turn in 12 to 18 s, saddle at 90 cm above the floor, floor at 25 to 40 cm above the ground",
  "box": ["w", "h", "w"],
  "clear": {"front": 1.5, "back": 1.5, "left": 1.5, "right": 1.5},
  "over": 0.12,

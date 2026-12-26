@@ -3,7 +3,7 @@
  "name": {"pt": "Ilha de congelados", "en": "Freezer island"},
  "group": "interior.shop",
  "place": "floor",
- "source": "Medidas de mercado: ilha de congelados de 1,50 a 2,50 m por 85 cm a 1,10 m e 80 a 90 cm de altura, isolamento de 6 a 7 cm, tampas de vidro de correr, produto a -18 graus",
+ "source": "Market sizes: frozen food island of 1.50 to 2.50 m by 85 cm to 1.10 m and 80 to 90 cm high, insulation of 6 to 7 cm, sliding glass lids, goods at -18 degrees",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.9, "back": 0.9},
  "over": 0.06,

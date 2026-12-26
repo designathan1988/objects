@@ -3,7 +3,7 @@
  "name": {"pt": "Monitor de paciente", "en": "Patient monitor"},
  "group": "interior.health",
  "place": "floor",
- "source": "Medidas de mercado: monitor multiparamétrico de 10 a 17 polegadas a 1,20-1,40 m do piso, carro com base de 50 a 60 cm, cinco rodízios de 75 mm e cesto de 30 x 20 cm; curvas de eletrocardiograma, oximetria e respiração",
+ "source": "Market sizes: multiparameter monitor of 10 to 17 inches at 1.20-1.40 m above the floor, trolley with a base of 50 to 60 cm, five castors of 75 mm and a basket of 30 x 20 cm; electrocardiogram, oximetry and respiration curves",
  "box": ["max(sw, base)", "h", "base"],
  "over": 0.08,
  "loose": true,

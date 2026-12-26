@@ -3,7 +3,7 @@
  "name": {"pt": "Pia batismal", "en": "Baptismal font"},
  "group": "interior.worship",
  "place": "floor",
- "source": "Medidas de mercado: pia batismal de 60 cm a 1,20 m de diâmetro, borda a 85 cm-1,00 m do piso, bacia de 20 a 25 cm de profundidade, tampa de madeira",
+ "source": "Market sizes: baptismal font 60 cm to 1.20 m in diameter, edge 85 cm-1.00 m above the floor, basin 20 to 25 cm deep, wooden lid",
  "box": ["w", "h", "w"],
  "clear": {"front": 0.8, "back": 0.6},
  "over": "lid ? 0.45 : 0.02",

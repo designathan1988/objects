@@ -3,7 +3,7 @@
  "name": {"pt": "Cafeteira", "en": "Coffee machine"},
  "group": "interior.electronics",
  "place": "surface",
- "source": "Medidas de mercado: cafeteira elétrica de 18 a 24 cm por 24 a 28 cm e 32 a 38 cm de altura, jarra de 1,2 a 1,8 L, 800 a 1.000 W; de espresso: 25 a 32 cm por 28 a 36 cm e 31 a 40 cm, 15 bar, porta-filtro de 58 mm",
+ "source": "Market sizes: electric coffee maker of 18 to 24 cm by 24 to 28 cm and 32 to 38 cm high, jug of 1.2 to 1.8 L, 800 to 1,000 W; espresso: 25 to 32 cm by 28 to 36 cm and 31 to 40 cm, 15 bar, portafilter of 58 mm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.3},
  "mount": 0.9,

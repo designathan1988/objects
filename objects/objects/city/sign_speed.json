@@ -3,7 +3,7 @@
  "name": {"pt": "Placa de velocidade", "en": "Speed limit sign"},
  "group": "city.signals",
  "place": "ground",
- "source": "Manual Brasileiro de Sinalização de Trânsito (CONTRAN), R-19 Velocidade máxima permitida: círculo branco com orla vermelha, número e km/h em preto; medidas usuais de 50 cm a 1,00 m, poste de 5 a 7,5 cm, borda de baixo entre 2,00 e 2,50 m na cidade",
+ "source": "Brazilian Traffic Signing Manual (CONTRAN), R-19 Maximum speed allowed: white circle with a red border, number and km/h in black; usual sizes of 50 cm to 1.00 m, post of 5 to 7.5 cm, lower edge between 2.00 and 2.50 m in town",
  "box": ["w * 1", "yc + w * 0.5", 0.14],
  "fixed": "z",
  "over": 0.09,

@@ -3,7 +3,7 @@
  "name": {"pt": "Armário de comando", "en": "Control cabinet"},
  "group": "city.power",
  "place": "ground",
- "source": "Medidas usuais: painel de comando de aço de 60 a 80 cm por porta, 1,80 a 2,20 m de altura, 40 a 80 cm de fundo, base de 10 cm, grau de proteção IP54 ou mais, botões entre 80 cm e 1,60 m do chão, porta que abre 120 graus",
+ "source": "Usual sizes: steel control panel of 60 to 80 cm per door, 1.80 to 2.20 m high, 40 to 80 cm deep, base of 10 cm, protection rating IP54 or higher, buttons between 80 cm and 1.60 m above the ground, door that opens 120 degrees",
  "box": ["w", "h", "d + 0.12"],
  "clear": {"front": "bw"},
  "over": 0.11,

@@ -3,7 +3,7 @@
  "name": {"pt": "Arbusto florido", "en": "Flowering shrub"},
  "group": "nature.plants",
  "place": "ground",
- "source": "Medidas usuais: azaleia de 0,60 a 1,50 m com flores de 4 a 6 cm em cachos, hortênsia de 0,80 a 1,50 m com cabeças de 15 a 25 cm, hibisco de 1,00 a 3,00 m com flores de 8 a 15 cm",
+ "source": "Usual sizes: azalea of 0.60 to 1.50 m with flowers of 4 to 6 cm in clusters, hydrangea of 0.80 to 1.50 m with heads of 15 to 25 cm, hibiscus of 1.00 to 3.00 m with flowers of 8 to 15 cm",
  "box": ["w", "h", "d"],
  "over": "0.03 + 0.7 * big",
  "loose": true,

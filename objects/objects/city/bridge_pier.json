@@ -3,7 +3,7 @@
  "name": {"pt": "Pilar de ponte", "en": "Bridge pier"},
  "group": "city.bridges",
  "place": "ground",
- "source": "Medidas de mercado: pilar em T, pórtico de colunas de 90 cm a 1,20 m ou parede de pontas redondas, travessa de 1,20 a 1,60 m de altura, aparelhos de apoio de neoprene de 50 x 40 x 10 cm sobre calços de 12 cm, batentes laterais, sapata de 80 cm, régua de nível de água",
+ "source": "Market sizes: T pier, frame of columns of 90 cm to 1.20 m or wall with rounded ends, crosshead 1.20 to 1.60 m high, neoprene bearings of 50 x 40 x 10 cm on plinths of 12 cm, side stops, footing of 80 cm, water level gauge",
  "box": ["w", "h", "d + 1.4"],
  "over": 0.3,
  "params": [

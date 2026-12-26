@@ -3,7 +3,7 @@
  "name": {"pt": "Cadeira de escritório", "en": "Office chair"},
  "group": "interior.office",
  "place": "floor",
- "source": "Medidas de mercado: assento regulável de 42 a 50 cm, base de cinco patas com rodízios de 50 mm, assento de 46 a 50 cm de largura, encosto que inclina, apoio de braço 20 cm acima do assento",
+ "source": "Market sizes: seat adjustable from 42 to 50 cm, five-star base with casters of 50 mm, seat 46 to 50 cm wide, reclining backrest, armrest 20 cm above the seat",
  "box": ["w", "h", "d"],
  "over": 0.035,
  "params": [

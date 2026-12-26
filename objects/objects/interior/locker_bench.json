@@ -3,7 +3,7 @@
  "name": {"pt": "Banco de vestiário", "en": "Changing room bench"},
  "group": "interior.sport",
  "place": "floor",
- "source": "Medidas de mercado: banco de vestiário de 1,00 a 2,00 m por 35 a 40 cm e 45 cm de altura, ripas de 9 cm por 2,5 cm, ganchos a 1,55-1,70 m do piso a cada 20 cm, prateleira a 1,75-1,90 m, sapateira a 15 cm; duplo com 80 a 90 cm de fundo",
+ "source": "Market sizes: changing room bench of 1.00 to 2.00 m by 35 to 40 cm and 45 cm high, slats of 9 cm by 2.5 cm, hooks at 1.55-1.70 m above the floor every 20 cm, shelf at 1.75-1.90 m, shoe rack at 15 cm; double one 80 to 90 cm deep",
  "box": ["w", "form == 0 ? 0.45 : h", "deep"],
  "clear": {"front": 0.7},
  "over": "form == 0 && things ? 0.23 : 0.05",

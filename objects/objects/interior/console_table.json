@@ -3,7 +3,7 @@
  "name": {"pt": "Aparador", "en": "Console table"},
  "group": "interior.living",
  "place": "floor",
- "source": "Medidas de mercado: 80 cm a 1,60 m de largura, 30 a 40 cm de profundidade, 75 a 90 cm de altura, gaveta de 12 a 15 cm",
+ "source": "Market sizes: 80 cm to 1.60 m wide, 30 to 40 cm deep, 75 to 90 cm high, drawer of 12 to 15 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.6},
  "over": "things ? 0.62 : 0.035",

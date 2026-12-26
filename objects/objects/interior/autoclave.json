@@ -3,7 +3,7 @@
  "name": {"pt": "Autoclave", "en": "Autoclave"},
  "group": "interior.health",
  "place": "floor",
- "source": "Medidas de mercado: autoclave de 60 a 100 L: câmara de 30 a 45 cm de diâmetro, 55 a 70 cm de largura, 65 a 80 cm de fundo e 1,20 a 1,45 m de altura; 121 graus a 1 bar ou 134 graus a 2 bar, porta de aço com volante, manômetro de 6 a 10 cm",
+ "source": "Market sizes: autoclave of 60 to 100 L: chamber 30 to 45 cm in diameter, 55 to 70 cm wide, 65 to 80 cm deep and 1.20 to 1.45 m high; 121 degrees at 1 bar or 134 degrees at 2 bar, steel door with a handwheel, pressure gauge of 6 to 10 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.8},
  "over": 0.085,

@@ -3,7 +3,7 @@
  "name": {"pt": "Cama de animal", "en": "Pet bed"},
  "group": "interior.beauty_pets",
  "place": "floor",
- "source": "Medidas de mercado: cama de 45 cm a 1,20 m, borda de 12 a 22 cm de altura com entrada rebaixada, almofada removível de 8 a 12 cm; toca de 40 a 50 cm de altura para gatos",
+ "source": "Market sizes: bed of 45 cm to 1.20 m, rim 12 to 22 cm high with a lowered entrance, removable cushion of 8 to 12 cm; cat den 40 to 50 cm high",
  "box": ["w", "form == 2 ? h2_ : max(h, toy ? 0.225 : 0)", "form == 2 ? w : d"],
  "over": "0.05 + max(0, h - bt_) / 2",
  "loose": true,

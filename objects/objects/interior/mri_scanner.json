@@ -3,7 +3,7 @@
  "name": {"pt": "Ressonância", "en": "MRI scanner"},
  "group": "interior.health",
  "place": "floor",
- "source": "Medidas de mercado: ressonância de 1,5 a 3 T: bloco de 2,00 a 2,30 m de largura, 1,95 a 2,30 m de altura e 1,60 a 1,90 m de fundo, túnel de 60 ou 70 cm, mesa de 2,30 a 2,60 m por 50 cm que sobe de 55 a 95 cm, sala blindada de 6 x 4 m",
+ "source": "Market sizes: MRI scanner of 1.5 to 3 T: block 2.00 to 2.30 m wide, 1.95 to 2.30 m high and 1.60 to 1.90 m deep, bore of 60 or 70 cm, table of 2.30 to 2.60 m by 50 cm that rises from 55 to 95 cm, shielded room of 6 x 4 m",
  "box": ["w", "h", "d"],
  "clear": {"left": 0.8, "right": 0.8},
  "over": 0.03,

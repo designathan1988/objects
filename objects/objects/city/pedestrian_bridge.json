@@ -3,7 +3,7 @@
  "name": {"pt": "Passarela de pedestres", "en": "Footbridge"},
  "group": "city.bridges",
  "place": "ground",
- "source": "ABNT NBR 9050: rampa de até 8,33% que vence no máximo 80 cm por lance, patamar de 1,20 m, corrimãos a 70 e 92 cm; ABNT NBR 14718: guarda-corpo de 1,10 m; degrau de 17,5 x 29 cm. Medidas de mercado: 5,50 m livres sobre a rua, passarela de 2,00 a 3,00 m de largura, treliça de tubos com tela de 2,00 m, cobertura de chapa",
+ "source": "ABNT NBR 9050: ramp of up to 8.33% that climbs at most 80 cm per flight, landing of 1.20 m, handrails at 70 and 92 cm; ABNT NBR 14718: railing of 1.10 m; step of 17.5 x 29 cm. Market sizes: 5.50 m clear over the street, footbridge 2.00 to 3.00 m wide, tubular truss with a mesh of 2.00 m, sheet roof",
  "box": ["w + 2 * aw", "h + (cover ? 2.75 : 2.15)", "d + back"],
  "below": 0.2,
  "over": 0.35,

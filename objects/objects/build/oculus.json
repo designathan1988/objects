@@ -3,7 +3,7 @@
  "name": {"pt": "Óculo", "en": "Round window"},
  "group": "build.windows",
  "place": "opening",
- "source": "Medidas de mercado: óculo de 50 cm a 1,20 m de diâmetro, pivotante no eixo deitado; peitoril abaixo de 1,10 m em andar alto pede proteção (NBR 14718)",
+ "source": "Market sizes: round window 50 cm to 1.20 m in diameter, pivoting on the horizontal axis; a sill below 1.10 m on a high floor needs protection (NBR 14718)",
  "box": ["w + 0.16", "w + 0.1", "wall + 0.08"],
  "cut": {"w": "w", "h": "w", "rise": "r", "foot": "r"},
  "below": 0.1,

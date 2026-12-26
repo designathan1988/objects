@@ -3,7 +3,7 @@
  "name": {"pt": "Moldura de janela", "en": "Window surround"},
  "group": "build.facade",
  "place": "facade",
- "source": "Referência clássica: moldura de 1/7 a 1/5 da largura do vão, sobreverga saliente de 15 a 25 cm, peitoril com pingadeira de 3 a 5 cm sobre mísulas",
+ "source": "Classical reference: surround of 1/7 to 1/5 of the width of the opening, hood mould projecting 15 to 25 cm, sill with a drip of 3 to 5 cm on corbels",
  "box": ["2 * hw", "yo + h + jw + crown_h", "d"],
  "mount": 0.7,
  "over": 0.45,

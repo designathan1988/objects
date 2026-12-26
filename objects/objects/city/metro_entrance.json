@@ -3,7 +3,7 @@
  "name": {"pt": "Entrada de metrô", "en": "Metro entrance"},
  "group": "city.transit",
  "place": "ground",
- "source": "ABNT NBR 9050 e NBR 9077: degrau de 16 a 18 cm por 28 a 32 cm, patamar a cada 3,20 m de desnível no máximo, corrimãos dos dois lados a 70 e 92 cm e no meio quando passa de 2,40 m, guarda-corpo de 1,10 m; medidas de mercado: boca de 2,40 a 6,00 m de largura, totem de 3,50 a 4,00 m",
+ "source": "ABNT NBR 9050 and NBR 9077: step of 16 to 18 cm by 28 to 32 cm, landing every 3.20 m of rise at most, handrails on both sides at 70 and 92 cm and in the middle when it is wider than 2.40 m, guard rail of 1.10 m; market sizes: entrance 2.40 to 6.00 m wide, totem of 3.50 to 4.00 m",
  "box": ["w + 1.56", "h + 0.35", "tz"],
  "cut": {"w": "w - 2 * t", "d": "tz - 2 * t"},
  "clear": {"front": 2},

@@ -3,7 +3,7 @@
  "name": {"pt": "Azulejo", "en": "Wall tiles"},
  "group": "build.finishes",
  "place": "area",
- "source": "ABNT NBR 13754: azulejo de 7,5 x 15 a 30 x 60 cm, junta de 1,5 a 5 mm, junta de movimentação a cada 3 m; meia altura de 1,20 a 1,50 m",
+ "source": "ABNT NBR 13754: wall tile of 7.5 x 15 to 30 x 60 cm, joint of 1.5 to 5 mm, movement joint every 3 m; half height of 1.20 to 1.50 m",
  "box": ["w", "h", "0.012"],
  "against": "inside",
  "fixed": "z",

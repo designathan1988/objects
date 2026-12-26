@@ -3,7 +3,7 @@
  "name": {"pt": "Secador de mãos", "en": "Hand dryer"},
  "group": "interior.bathroom",
  "place": "floor",
- "source": "Medidas de mercado: secador de parede de 24 a 32 cm por 22 a 35 cm e 14 a 20 cm de fundo, saída de ar a 1,00-1,20 m do piso (NBR 9050: comandos entre 80 cm e 1,20 m); secador de lâmina de 30 cm por 65 cm e 22 a 25 cm de fundo, 1.600 W",
+ "source": "Market sizes: wall dryer of 24 to 32 cm by 22 to 35 cm and 14 to 20 cm deep, air outlet at 1.00-1.20 m above the floor (NBR 9050: controls between 80 cm and 1.20 m); blade dryer of 30 cm by 65 cm and 22 to 25 cm deep, 1,600 W",
  "box": ["bw", "hh", "d"],
  "clear": {"front": 0.5},
  "against": "inside",

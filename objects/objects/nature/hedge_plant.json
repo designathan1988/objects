@@ -3,7 +3,7 @@
  "name": {"pt": "Sebe podada", "en": "Clipped shrub"},
  "group": "nature.plants",
  "place": "ground",
- "source": "Medidas usuais: buxinho ou murta podados de 30 cm a 2,50 m, folhas de 1 a 2,5 cm, poda reta, em bola, em cone ou em bolas sobre um tronco",
+ "source": "Usual sizes: boxwood or myrtle clipped at 30 cm to 2.50 m, leaves of 1 to 2.5 cm, clipped straight, as a ball, as a cone or as balls on a trunk",
  "box": ["w", "h", "d"],
  "over": 0.25,
  "loose": true,

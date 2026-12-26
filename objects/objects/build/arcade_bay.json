@@ -3,7 +3,7 @@
  "name": {"pt": "Vão de arcada", "en": "Arcade bay"},
  "group": "build.facade",
  "place": "facade",
- "source": "Referência clássica: vão de 2,00 a 4,00 m entre eixos, arco pleno sobre impostas a 2/3 da altura, coluna de 30 a 45 cm com base e capitel, pedra de fecho saliente, cornija por cima",
+ "source": "Classical reference: bay of 2.00 to 4.00 m between axes, round arch on imposts at 2/3 of the height, column of 30 to 45 cm with base and capital, projecting keystone, cornice on top",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.6},
  "mount": 0,

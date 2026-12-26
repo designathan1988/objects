@@ -3,7 +3,7 @@
  "name": {"pt": "Cama com dossel", "en": "Canopy bed"},
  "group": "interior.bedroom",
  "place": "floor",
- "source": "Medidas de mercado: colchão queen 1,58 x 1,98 m, montantes de 5 a 7 cm com 2,00 a 2,30 m de altura, cortina com o dobro da largura em pregas",
+ "source": "Market sizes: queen mattress 1.58 x 1.98 m, posts of 5 to 7 cm and 2.00 to 2.30 m high, curtain with twice the width in pleats",
  "box": ["w", "h", "l"],
  "clear": {"left": 0.6, "right": 0.6},
  "over": 0.04,

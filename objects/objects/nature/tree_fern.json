@@ -3,7 +3,7 @@
  "name": {"pt": "Samambaia-açu", "en": "Tree fern"},
  "group": "nature.plants",
  "place": "ground",
- "source": "Medidas usuais: samambaiaçu de 1,50 a 6,00 m, tronco de 10 a 25 cm coberto de fibras, coroa de 12 a 25 frondes de 1,00 a 2,50 m",
+ "source": "Usual sizes: tree fern of 1.50 to 6.00 m, trunk of 10 to 25 cm covered in fibres, crown of 12 to 25 fronds of 1.00 to 2.50 m",
  "box": ["w", "h", "w"],
  "over": "max(0.51 * thick, 0.07 + 0.04 * w)",
  "loose": true,

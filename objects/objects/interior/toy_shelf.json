@@ -3,7 +3,7 @@
  "name": {"pt": "Estante de brinquedos", "en": "Toy shelf"},
  "group": "interior.kids",
  "place": "floor",
- "source": "Medidas de mercado: estante infantil de 80 cm a 1,60 m por 30 a 40 cm de fundo e 60 cm a 1,10 m de altura, nichos de 30 a 38 cm, caixas de 28 x 28 cm, última prateleira ao alcance de 90 cm",
+ "source": "Market sizes: children's shelf unit of 80 cm to 1.60 m by 30 to 40 cm deep and 60 cm to 1.10 m high, niches of 30 to 38 cm, boxes of 28 x 28 cm, top shelf within a reach of 90 cm",
  "box": ["w", "h + (top > 0 ? up_ : 0)", "d"],
  "clear": {"front": 0.7},
  "over": "toys ? 0.24 : 0.03",

@@ -3,7 +3,7 @@
  "name": {"pt": "Rancho de pesca", "en": "Fishing shack"},
  "group": "city.waterfront",
  "place": "ground",
- "source": "Medidas de mercado: rancho de pesca de 4,00 a 8,00 m por 5,00 a 12,00 m, tábuas de 15 a 20 cm em pé com mata-junta, portas largas viradas para o mar, telha de barro, piso de areia; redes e boias penduradas para secar",
+ "source": "Market sizes: fishing shed of 4.00 to 8.00 m by 5.00 to 12.00 m, upright boards of 15 to 20 cm with cover strips, wide doors facing the sea, clay tile, sand floor; nets and buoys hung up to dry",
  "box": ["w + 0.9", "h", "d + 1.5"],
  "clear": {"front": 2},
  "over": 0.14,

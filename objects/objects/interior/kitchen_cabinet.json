@@ -3,7 +3,7 @@
  "name": {"pt": "Armário de cozinha", "en": "Kitchen cabinet"},
  "group": "interior.kitchen",
  "place": "floor",
- "source": "Medidas de mercado: módulo de 30 cm a 1,20 m por 55 a 60 cm, 85 a 92 cm de altura com o tampo, chapa de 18 mm, rodapé de 9 a 10 cm recuado 5 cm, porta de até 60 cm",
+ "source": "Market sizes: module of 30 cm to 1.20 m by 55 to 60 cm, 85 to 92 cm high with the top, board of 18 mm, plinth of 9 to 10 cm set back 5 cm, door of up to 60 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.8},
  "over": 0.04,

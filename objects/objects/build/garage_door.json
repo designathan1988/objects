@@ -3,7 +3,7 @@
  "name": {"pt": "Portão de garagem", "en": "Garage door"},
  "group": "build.doors",
  "place": "opening",
- "source": "Medidas de mercado: vão de 2,40 a 2,80 m para um carro e 4,80 a 5,50 m para dois, altura de 2,20 a 2,50 m, painel de 40 a 60 cm",
+ "source": "Market sizes: opening of 2.40 to 2.80 m for one car and 4.80 to 5.50 m for two, height of 2.20 to 2.50 m, panel of 40 to 60 cm",
  "box": ["w + 0.16", "h + 0.2", "wall + 2 * h + 0.2"],
  "cut": {"w": "w", "h": "h"},
  "clear": {"front": 0.6, "back": "h"},

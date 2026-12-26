@@ -3,7 +3,7 @@
  "name": {"pt": "Cesto de roupa", "en": "Laundry basket"},
  "group": "interior.laundry",
  "place": "floor",
- "source": "Medidas de mercado: cesto com tampa de 35 a 45 cm por 55 a 65 cm de altura (60 a 80 L), bacia de alças de 55 a 65 x 38 a 45 x 25 cm (40 L), carrinho com saco de 40 x 40 x 75 cm",
+ "source": "Market sizes: lidded hamper of 35 to 45 cm by 55 to 65 cm high (60 to 80 L), basket with handles of 55 to 65 x 38 to 45 x 25 cm (40 L), trolley with a bag of 40 x 40 x 75 cm",
  "box": ["w", "form == 0 ? h : form == 1 ? tubh : hb", "form == 0 ? w : d"],
  "clear": {"front": 0.4},
  "over": 0.09,

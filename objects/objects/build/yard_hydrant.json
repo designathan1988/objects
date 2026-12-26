@@ -3,7 +3,7 @@
  "name": {"pt": "Hidrante de coluna", "en": "Pillar hydrant"},
  "group": "build.lot_access",
  "place": "ground",
- "source": "ABNT NBR 5667 (hidrante urbano de coluna) e ABNT NBR 13714 (sistemas de hidrantes): saída frontal de 100 mm e laterais de 65 mm (2 1/2 pol.); medidas de mercado: 75 cm a 1,00 m acima do piso, flange de oito parafusos, tampões com corrente",
+ "source": "ABNT NBR 5667 (pillar-type street hydrant) and ABNT NBR 13714 (hydrant systems): front outlet of 100 mm and side outlets of 65 mm (2 1/2 in); market sizes: 75 cm to 1.00 m above the floor, eight-bolt flange, caps with chain",
  "box": [0.44, "h", 0.44],
  "clear": {"front": 1, "left": 0.5, "right": 0.5},
  "fixed": "xz",

@@ -3,7 +3,7 @@
  "name": {"pt": "Pilastra", "en": "Pilaster"},
  "group": "build.facade",
  "place": "facade",
- "source": "Referência clássica: fuste de 7 a 10 larguras de altura, base de meia largura, capitel de meia a uma largura, avanço de 1/6 a 1/4 da largura; caneluras em número ímpar",
+ "source": "Classical reference: shaft 7 to 10 widths high, base of half a width, capital of half to one width, projection of 1/6 to 1/4 of the width; flutes in an odd number",
  "box": ["w", "h", "d"],
  "mount": 0,
  "over": 0.26,

@@ -3,7 +3,7 @@
  "name": {"pt": "Cabine de DJ", "en": "DJ booth"},
  "group": "interior.culture",
  "place": "floor",
- "source": "Medidas de mercado: cabine de 1,60 a 2,40 m por 60 a 80 cm com bancada a 90 cm-1,00 m do piso, toca-discos de 45 x 35 cm com prato de 30 cm, mixer de 30 cm no meio, caixas de retorno na altura do ouvido",
+ "source": "Market sizes: booth of 1.60 to 2.40 m by 60 to 80 cm with the counter at 90 cm-1.00 m above the floor, turntables of 45 x 35 cm with a platter of 30 cm, mixer of 30 cm in the middle, monitor speakers at ear height",
  "box": ["w", "h + (subs ? 0.42 : laptop ? 0.3 : 0)", "d"],
  "clear": {"back": 0.8, "front": 0.5},
  "over": 0.05,

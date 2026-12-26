@@ -3,7 +3,7 @@
  "name": {"pt": "Deck", "en": "Deck"},
  "group": "build.lot_leisure",
  "place": "ground",
- "source": "Medidas de mercado: réguas de 9 a 14 cm por 2 a 3 cm com 4 a 8 mm de folga, barrotes a cada 40 a 50 cm; ABNT NBR 9050: degrau de 16 a 18 cm por 28 a 32 cm; NBR 14718: guarda-corpo de 1,10 m",
+ "source": "Market sizes: boards of 9 to 14 cm by 2 to 3 cm with gaps of 4 to 8 mm, joists every 40 to 50 cm; ABNT NBR 9050: step of 16 to 18 cm by 28 to 32 cm; NBR 14718: guardrail of 1.10 m",
  "box": ["w", "h + (rail ? 1.1 : 0)", "deep"],
  "below": 0.02,
  "params": [

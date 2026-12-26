@@ -3,7 +3,7 @@
  "name": {"pt": "Cristaleira", "en": "Glass cabinet"},
  "group": "interior.living",
  "place": "floor",
- "source": "Medidas de mercado: 80 cm a 1,20 m de largura, 35 a 45 cm de profundidade, 1,80 a 2,10 m de altura, prateleira de vidro de 8 mm a cada 28 a 35 cm, armário embaixo de 50 a 70 cm",
+ "source": "Market sizes: 80 cm to 1.20 m wide, 35 to 45 cm deep, 1.80 to 2.10 m high, glass shelf of 8 mm every 28 to 35 cm, cupboard below of 50 to 70 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.6},
  "over": 0.035,

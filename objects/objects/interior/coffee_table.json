@@ -3,7 +3,7 @@
  "name": {"pt": "Mesa de centro", "en": "Coffee table"},
  "group": "interior.living",
  "place": "floor",
- "source": "Medidas de mercado: 80 cm a 1,40 m por 50 a 80 cm, redonda de 70 cm a 1,00 m, altura de 35 a 45 cm (a do assento do sofá ou 5 cm menos), tampo de 22 a 25 mm",
+ "source": "Market sizes: 80 cm to 1.40 m by 50 to 80 cm, round of 70 cm to 1.00 m, height of 35 to 45 cm (that of the sofa seat or 5 cm less), top of 22 to 25 mm",
  "box": ["w", "h", "deep"],
  "over": "things ? 0.4 : 0.02",
  "loose": true,

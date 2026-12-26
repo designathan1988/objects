@@ -5,7 +5,7 @@ from street import DIGIT, S, round_ring, wide_of, word
 
 sz = "(i % 4 < 2 ? -1 : 1)"  # front or back of a thing that stands in fours, several times over
 S.update({str(k): (0.56, lines) for k, lines in DIGIT.items()})
-M = "Medidas de mercado: "
+M = "Market sizes: "
 W = lambda d, lo, hi, pt="Largura", en="Width", **k: length("w", pt, en, d, lo, hi, "x", **k)
 D = lambda d, lo, hi, pt="Profundidade", en="Depth", **k: length("d", pt, en, d, lo, hi, "z", **k)
 H = lambda d, lo, hi, pt="Altura", en="Height", **k: length("h", pt, en, d, lo, hi, "y", **k)
@@ -80,7 +80,7 @@ def sacks(many, own, m=("bag_black",), lv=MID):
 # ------------------------------------------------------------------ dumpster: the skip that is left at the kerb, or the long one that a lorry rolls off
 A = lambda y: f"(a0 + sl * (({y}) - y0) / hb)"  # half the length at the height y
 SX = "(w / 2 - 0.2) * 0.62"
-dumpster = recipe("dumpster", "Skip", M + "caçamba estacionária de 3 a 7 m3 com 2,60 x 1,60 x 1,10 m, chapa de 2,65 a 4,75 mm; caçamba rolo de 15 a 38 m3 com 6,00 x 2,40 x 1,30 a 2,60 m; faixas refletivas vermelhas e brancas", ["w", "h", "d"],
+dumpster = recipe("dumpster", "Skip", M + "stationary skip of 3 to 7 m3 of 2.60 x 1.60 x 1.10 m, plate of 2.65 to 4.75 mm; roll-on roll-off skip of 15 to 38 m3 of 6.00 x 2.40 x 1.30 to 2.60 m; red and white reflective bands", ["w", "h", "d"],
     [W(2.7, 1.8, 7, "Comprimento", "Length"), D(1.65, 1.3, 2.6, "Largura", "Width"), H(1.2, 0.8, 2.7), choice("kind", "Tipo", "Kind", "skip", ("skip", "Estacionária, pontas inclinadas", "Skip with sloping ends"), ("roll", "Rolo, com porta e roletes", "Roll-off, with door and rollers")), choice("what", "Carga", "Load", "rubble", ("rubble", "Entulho", "Rubble"), ("earth", "Terra", "Earth"), ("empty", "Vazia", "Empty")), only("what != 2", ratio("load", "Quanto de carga", "How full", 0.75, 0.2, 1)), switch("lids", "Tampas", "Lids", False), RUST(), BODY("safety_yellow")],
     [[prism(0.012, [["-a0", "y0"], ["a0", "y0"], [A("h - 0.05"), "h - 0.05"], [f"0 - {A('h - 0.05')}", "h - 0.05"]], [0, 0, f"{sg} * zi"], "body", ALL, count=2)],
      sheet(0.012, [[f"{sg} * a0", "y0", f"0 - {sg} * zi"], [f"{sg} * a0", "y0", f"{sg} * zi"], [f"{sg} * {A('h - 0.05')}", "h - 0.05", f"{sg} * zi"], [f"{sg} * {A('h - 0.05')}", "h - 0.05", f"0 - {sg} * zi"]], [0, 0, 0], "body", ALL, count="kind == 0 ? 2 : 1"),
@@ -116,7 +116,7 @@ SORTED = ["plastic_blue", "plastic_red", "plastic_green", "plastic_yellow", "pla
 LIDS, HUES_ = ["lid_m", *SORTED], ["body", *SORTED]
 TZ = "(-d / 2 + 0.62)"  # where the inlet stands on its platform
 CX = "-w / 2 + u * (k + 0.5)"
-waste_container = recipe("waste_container", "Wheeled container", M + "contêiner de 660 a 1.100 litros, 1,37 x 0,78 a 1,08 x 1,20 a 1,45 m, quatro rodízios de 200 mm, tampa que abre para trás; EN 840 (medidas de coletores com rodas)", ["w", "h", "d"],
+waste_container = recipe("waste_container", "Wheeled container", M + "container of 660 to 1,100 litres, 1.37 x 0.78 to 1.08 x 1.20 to 1.45 m, four castors of 200 mm, lid that opens backwards; EN 840 (sizes of wheeled bins)", ["w", "h", "d"],
     [W(2.9, 0.95, 5.9), D(1.02, 0.7, 1.2), H(1.36, 1.05, 1.55), ratio("full", "Quanto de lixo", "How full", 0.6), choice("lid_kind", "Tampa", "Lid", "dome", ("dome", "Curva", "Domed"), ("flat", "Reta com nervuras", "Flat, ribbed")), choice("sorts", "Cores das tampas", "Lid colours", "one", ("one", "Todas iguais", "All alike"), ("sorted", "Uma para cada material", "One for each material")), BODY("plastic_green", "Corpo", "Body"), only("sorts == 0", BODY("plastic_green", "Tampa", "Lid", "lid_m"))],
     [[sheet(0.009, [[v(CX, f"{a} * bx"), "yb", f"{b} * bz + zo"], [v(CX, f"{c} * bx"), "yb", f"{e} * bz + zo"], [v(CX, f"{c} * tx_"), "yt", f"{e} * tz_"], [v(CX, f"{a} * tx_"), "yt", f"{b} * tz_"]], [0, 0, 0], "body", ALL, let=dict(k="i"), count="nc") for a, b, c, e in ((1, 1, -1, 1), (-1, -1, 1, -1), (-1, 1, -1, -1), (1, -1, 1, 1))], box("2 * bx", 0.012, "2 * bz", [CX, "yb", "zo"], "body", ALL, let=dict(k="i"), count="nc"),
      ring_box("2 * tx_ + 0.05", "2 * tz_ + 0.05", 0.05, 0.022, [CX, "yt - 0.045", 0], "body", ALL, count="nc", let=dict(k="floor(i / 2)"))[:2],
@@ -139,7 +139,7 @@ waste_container = recipe("waste_container", "Wheeled container", M + "contêiner
 
 # ------------------------------------------------------------------ bins with their load under the pavement
 UX = "-w / 2 + pit * (k + 0.5)"
-underground_bin = recipe("underground_bin", "Underground bin", M + "contêiner enterrado de 3 a 5 m3: torre de 90 cm a 1,20 m, plataforma de 1,60 a 2,00 m, caixa de concreto com 2,60 m de fundura, içado por gancho ou elevador hidráulico", ["w", "h", "d"],
+underground_bin = recipe("underground_bin", "Underground bin", M + "underground container of 3 to 5 m3: tower of 90 cm to 1.20 m, platform of 1.60 to 2.00 m, concrete pit 2.60 m deep, lifted by hook or hydraulic lift", ["w", "h", "d"],
     [W(5.6, 1.6, 9.6), D(1.85, 1.5, 2.4), H(1.15, 0.9, 1.5, "Altura da torre", "Height of the inlet"), length("deep", "Profundidade", "Depth", 2.4, 1.2, 3, step=0.05), choice("form", "Torre", "Inlet", "round", ("round", "Redonda", "Round"), ("square", "Quadrada inclinada", "Square, leaning")), choice("sorts", "Cores", "Colours", "sorted", ("sorted", "Uma para cada material", "One for each material"), ("one", "Todas iguais", "All alike")), only("sorts == 1", BODY("lacquer_graphite")), STEEL("steel_brushed", "Tampa e detalhes", "Flap and trim"), CONC(), stuff("floor_m", "Piso da plataforma", "Platform floor", "paver_grey", "paving stone metal")],
     [# the kerb round the pits, and the pits
      [box("w", 0.16, 0.11, [0, -0.14, f"{sg} * (d / 2 - 0.055)"], "conc", ALL, count=2, joined=True, round=0.006), box(0.11, 0.16, "d - 0.22", ["-w / 2 + 0.055 + (w - 0.11) * i / np", -0.14, 0], "conc", ALL, count="np + 1", joined=True, hide="front back"), box("w - 0.02", "deep", 0.1, [0, "-deep - 0.02", f"{sg} * (d / 2 - 0.06)"], "conc", ALL, count=2, joined=True), box(0.1, "deep", "d - 0.22", ["-w / 2 + 0.06 + (w - 0.12) * i / np", "-deep - 0.02", 0], "conc", ALL, count="np + 1", joined=True), box("w - 0.02", 0.1, "d - 0.02", [0, "-deep - 0.12", 0], "conc", ALL, joined=True)],
@@ -162,7 +162,7 @@ BAY = "-w / 2 + 0.14 + bw * (k + 0.5)"
 NAMES = [("PAPER", "plastic_blue"), ("PLASTIC", "plastic_red"), ("GLASS", "plastic_green"), ("METAL", "plastic_yellow"), ("OIL", "signal_orange"), ("WASTE", "plastic_grey"), ("BATTERIES", "lacquer_black"), ("CLOTHES", "pack_teal")]
 TINTS = [m for _, m in NAMES]
 LOOP_ = [[-0.36, -0.36], [0.1, -0.36], [0.1, -0.5], [0.42, -0.27], [0.1, -0.04], [0.1, -0.18], [-0.257, -0.18]]
-recycling_station = recipe("recycling_station", "Recycling drop-off point", "Resolução CONAMA 275/2001 para as cores; " + M + "ponto de entrega voluntária com módulos de 80 cm a 1,10 m, 1,50 m de profundidade, bocas entre 1,00 e 1,30 m do piso, cobertura a 2,50 m", ["w", "h", "d"],
+recycling_station = recipe("recycling_station", "Recycling drop-off point", "CONAMA Resolution 275/2001 for the colours; " + M + "voluntary drop-off point with modules of 80 cm to 1.10 m, 1.50 m deep, openings between 1.00 and 1.30 m above the floor, cover at 2.50 m", ["w", "h", "d"],
     [W(4.6, 2, 9), D(1.9, 1.4, 3), H(2.75, 2.4, 3.4), choice("form", "Cobertura", "Roof", "shed", ("shed", "Uma água", "Single slope"), ("wing", "Borboleta", "Butterfly")), switch("lamps", "Luz sob a cobertura", "Lights under the roof", True), STEEL("graphite"), stuff("wall_m", "Fundo e laterais", "Back and sides", "teak", "wood paint metal"), stuff("roof_m", "Telhado", "Roof", "sheet_graphite", "sheet roofing metal")],
     [box("w", 0.1, "d", [0, 0, 0], "concrete_fair", ALL, round=0.01, joined=True), box("w - 0.1", 0.004, 0.06, [0, 0.0985, "d / 2 - 0.07"], "tactile_yellow", MID, hide="bottom"),
      # posts, beams, roof
@@ -185,7 +185,7 @@ recycling_station = recipe("recycling_station", "Recycling drop-off point", "Res
     moving=[dict(id="door", name=two("Portas de coleta", "Collection doors"), kind="hinge", axis=[0, 1, 0], each="nb", at=[BAY.replace("k", "i") + " - bw / 2 + 0.03", 0, "zf + 0.006"], open=-105, seconds=1)], lights=[dict(at=["w * (i - 0.5) * 0.4", "yr - 0.09", "zf - 0.3"], lumens=900, kelvin=4000, cone=150, count="lamps ? 2 : 0")], anchors=[anchor("throw", "hand", [BAY.replace("k", "i"), 1.27, "zf"], 180, count="nb")], facts=[fact("kinds", "Materiais", "Materials", "nb")])
 
 # ------------------------------------------------------------------ stationary compactor: a press that fills a closed container
-compactor = recipe("compactor", "Waste compactor", M + "compactador estacionário com contêiner de 20 a 30 m3: 6,00 x 2,40 x 2,50 m, boca de 1,50 a 2,00 m, força de 25 a 35 t; botão de emergência e zona listrada", ["w", "h", "d"],
+compactor = recipe("compactor", "Waste compactor", M + "stationary compactor with a container of 20 to 30 m3: 6.00 x 2.40 x 2.50 m, opening of 1.50 to 2.00 m, force of 25 to 35 t; emergency button and striped zone", ["w", "h", "d"],
     [W(6.6, 4.4, 9, "Comprimento", "Length"), D(2.3, 1.7, 2.6, "Largura", "Width"), H(2.6, 1.9, 3), length("press", "Comprimento da prensa", "Length of the press", 1.9, 1.4, 2.6, step=0.05), switch("hood", "Tampa na boca", "Hood over the mouth", True), RUST(0.25), BODY("sign_green", "Contêiner", "Container"), BODY("lacquer_graphite", "Prensa", "Press", "press_m")],
     [# the container: ribbed box on rails and rollers
      box("cl - 0.02", "h - 0.2", "d - 0.12", ["xc", 0.2, 0], "body", ALL, faces=dict(top="body"), hide="right"), box("cl", 0.03, "d - 0.1", ["xc", "h - 0.05", 0], "body", ALL), box("cl + 0.02", 0.09, 0.09, ["xc", "i < 2 ? 0.2 : h - 0.09", f"{sx} * (d / 2 - 0.045)"], "body", ALL, count=4, round=0.004), box(0.09, "h - 0.29", 0.055, ["xc - cl / 2 + 0.05 + (cl - 0.1) * (i % nr) / (nr - 1)", 0.24, f"{out('i / nr')} * (d / 2 - 0.033)"], "body", ALL, count="2 * nr", round=0.004, hide="top bottom"), box("cl", 0.19, 0.1, ["xc", 0.01, f"{sg} * d * 0.27"], "iron_black", ALL, count=2), lying_pin(0.1, 0.14, ["xc + (i % 2 ? 1 : -1) * (cl / 2 - 0.25)", 0.1, f"{sz} * (d * 0.27 + 0.13)"], "iron_black", 4), box(0.09, "h - 0.3", 0.09, ["xc + cl / 2 - 0.035", 0.24, f"{sg} * (d / 2 - 0.05)"], "body", ALL, count=2),
@@ -223,7 +223,7 @@ def bales(many, own, a, b, c, kind="goods", lv=ALL, **k):
             box("0.05 + 0.09 * r1", "0.008 + 0.03 * (j % 2)", "0.05 + 0.05 * r2", [f"ox + ({a}) * 0.9 * (r3 - 0.5)", f"oy + ({b}) * (0.08 + 0.84 * r2)", f"oz + ({c}) * 0.478"], BALE_M, NEAR, let=bit, count=f"({many}) * 7", pick=f"({kind}) * 4 + (j % 4)", turn=["60 * (r1 - 0.5)", "50 * (r2 - 0.5)", "70 * (r3 - 0.5)"], round=0.004, **k)]
 
 
-baler = recipe("baler", "Baling press", M + "prensa enfardadeira vertical de 15 a 30 t: 1,70 x 1,10 x 3,00 m, fardo de 1,10 x 0,75 x 0,80 m com 150 a 250 kg, porta com trava, grade que sobe com a prensa", ["w", "h", "d"],
+baler = recipe("baler", "Baling press", M + "vertical baling press of 15 to 30 t: 1.70 x 1.10 x 3.00 m, bale of 1.10 x 0.75 x 0.80 m with 150 to 250 kg, door with lock, guard that rises with the press", ["w", "h", "d"],
     [W(1.75, 1.3, 2.4), D(1.05, 0.8, 1.5), H(3.05, 2.4, 3.8), KIND("card"), switch("bale", "Fardo dentro", "Bale inside", True), RUST(0.25), BODY("sign_blue", "Corpo", "Body"), BODY("safety_yellow", "Prensa e porta", "Ram and door", "accent")],
     [box("w - 0.04", 0.12, 0.12, [0, 0, f"{sg} * (d / 2 - 0.1)"], "body", ALL, count=2, round=0.004), box("w - 0.1", 0.05, "d - 0.06", [0, 0.12, 0], "iron_black", ALL),
      # side walls with their ribs, the back, the two posts that take the pull
@@ -246,7 +246,7 @@ baler = recipe("baler", "Baling press", M + "prensa enfardadeira vertical de 15 
     clear=dict(front=1.5), over=0.13, loose=True, anchors=[anchor("feed", "stand", [0, 0, "d / 2 + 0.6"], 180), anchor("panel", "hand", ["w / 2", 1.4, "d * 0.12"], 270), anchor("power", "power", ["-w / 2", 0.4, "-d / 2"], 0)], facts=[fact("bale", "Peso do fardo, cerca de", "Bale weight, about", "round((cw - 0.03) * (yd - 0.32) * (d - 0.21) * (goods == 0 ? 340 : goods == 1 ? 250 : goods == 2 ? 300 : 280) / 5) * 5", "kg")])
 
 STACK = dict(ly="k < n0 ? 0 : k < n0 + n1 ? 1 : k < n0 + n1 + n2 ? 2 : k < n0 + n1 + n2 + n3 ? 3 : 4", kq="k - (ly > 0 ? n0 : 0) - (ly > 1 ? n1 : 0) - (ly > 2 ? n2 : 0) - (ly > 3 ? n3 : 0)", ex="stepped ? max(1, nx - ly) : nx", ox="(kq % ex - (ex - 1) / 2) * px + 0.03 * (rand(k + 71) - 0.5)", oz="(floor(kq / ex) - (nz - 1) / 2) * pz + 0.03 * (rand(k + 72) - 0.5)", oy="0.1 + ly * (bh + 0.004)")
-bale_stack = recipe("bale_stack", "Bales", M + "fardos de 1,10 x 0,75 x 0,80 m (papelão 250 kg, PET 200 kg, latas 220 kg), pilhas de 3 a 4 alturas, sobre caibros que os livram do chão", ["w", "h", "d"],
+bale_stack = recipe("bale_stack", "Bales", M + "bales of 1.10 x 0.75 x 0.80 m (cardboard 250 kg, PET 200 kg, cans 220 kg), stacks 3 to 4 high, on timbers that keep them off the ground", ["w", "h", "d"],
     [W(3.5, 1.1, 7.2, "Comprimento", "Length"), D(1.65, 0.75, 3.4), H(2.4, 0.8, 4.2), KIND("mix_", ("mix_", "Cada fileira de um material", "One for each row")), length("size", "Comprimento do fardo", "Bale length", 1.12, 0.8, 1.6, step=0.05), switch("stepped", "Pilha em degraus", "Stepped stack", True, when="w > 2 * size && h > 1.4"), switch("tag", "Etiquetas", "Tags", True)],
     [bales("nall", STACK, "px - 0.03", "bh", "pz - 0.03", "goods == 4 ? (k % ex + ly) % 4 : goods"), box(0.09, 0.09, "d - 0.05", ["-(nx * px) / 2 + 0.15 + (nx * px - 0.3) * i / (nx * 2 - 1)", 0.005, 0], "weathered", ALL, count="nx * 2", grain="z", round=0.004),
      box(0.14, 0.1, 0.002, ["ox - px * 0.2", "oy + bh * 0.6", "oz + pz / 2 + 0.004"], "signal_white", MID, let=dict(k="i", **STACK), count="tag ? nall : 0", hide="back", when="oz > (nz - 1.5) * pz / 2"), box("0.1 - 0.03 * (i % 2)", 0.01, 0.0015, ["ox - px * 0.2", "oy + bh * 0.6 + 0.025 + 0.03 * (i % 2)", "oz + pz / 2 + 0.0055"], "lacquer_black", NEAR, let=dict(k="floor(i / 2)", **STACK), count="tag ? nall * 2 : 0", when="oz > (nz - 1.5) * pz / 2")],
@@ -266,7 +266,7 @@ def on_belt(x, y0, y1, lift):
     return f"({x} < xk ? {y0} + ({y1} - {y0}) * ({x} - xa) / (xk - xa) : {y1}) + {lift}"
 
 
-sorting_line = recipe("sorting_line", "Sorting line", M + "esteira de triagem de 80 cm a 1,20 m de largura a 90 cm do piso da plataforma, 1,40 a 1,70 m por posto, velocidade de 6 a 12 m por minuto, plataforma de 2,20 a 3,00 m sobre baias de 1,50 a 3,00 m", ["w", "h", "d"],
+sorting_line = recipe("sorting_line", "Sorting line", M + "sorting belt 80 cm to 1.20 m wide at 90 cm above the platform floor, 1.40 to 1.70 m per station, speed of 6 to 12 m per minute, platform of 2.20 to 3.00 m over bays of 1.50 to 3.00 m", ["w", "h", "d"],
     [W(9.6, 6, 14, "Comprimento", "Length"), D(3, 2.6, 4, "Largura", "Width"), H(4.4, 4, 5.4), length("yp", "Altura da plataforma", "Platform height", 1.9, 1.2, 2.6, step=0.05), switch("roof", "Cobertura", "Roof", True), switch("bins", "Material nas baias", "Material in the bays", True), STEEL("safety_yellow", "Estrutura", "Frame"), BODY("machine_green", "Esteira e calhas", "Belt frame and chutes")],
     [# the platform on its columns, its floor, its guard rails
      box("x1 - x0", 0.16, 0.08, ["(x0 + x1) / 2", "yp - 0.19", f"{sg} * (d / 2 - 0.06)"], "steel", ALL, count=2, round=0.003), box("x1 - x0", 0.03, "d - 0.04", ["(x0 + x1) / 2", "yp - 0.03", 0], "steel_tread", ALL, joined=True), box(0.12, "yp - 0.19", 0.12, ["x0 + 0.06 + (x1 - x0 - 0.12) * (i % (ns + 1)) / ns", 0, f"{out('i / (ns + 1)')} * (d / 2 - 0.07)"], "steel", ALL, count="2 * (ns + 1)", round=0.004), box(0.24, 0.015, 0.24, ["x0 + 0.12 + (x1 - x0 - 0.24) * (i % (ns + 1)) / ns", 0, f"{out('i / (ns + 1)')} * (d / 2 - 0.12)"], "steel", NEAR, count="2 * (ns + 1)"), box(0.07, 0.12, "d - 0.2", ["x0 + 0.06 + (x1 - x0 - 0.12) * i / ns", "yp - 0.16", 0], "steel", MID, count="ns + 1"),
@@ -297,7 +297,7 @@ sorting_line = recipe("sorting_line", "Sorting line", M + "esteira de triagem de
 
 # ------------------------------------------------------------------ gas well of a landfill, with its flare
 VX = "-w / 2 + pv * (k + 0.5)"
-landfill_vent = recipe("landfill_vent", "Landfill gas vent", M + "dreno vertical de tubo de concreto perfurado de 40 a 60 cm envolto em pedra de mão e tela, um a cada 30 a 60 m; queimador de aço inox de 1,50 a 3,00 m; coletor de PEAD de 110 a 200 mm. O gás tem cerca de metade de metano", ["w", "h", "d"],
+landfill_vent = recipe("landfill_vent", "Landfill gas vent", M + "vertical drain of perforated concrete pipe of 40 to 60 cm wrapped in hand-laid stone and mesh, one every 30 to 60 m; stainless steel flare of 1.50 to 3.00 m; HDPE collector of 110 to 200 mm. The gas is about half methane", ["w", "h", "d"],
     [W(1.7, 1.2, 7.4), D(1.7, 1.2, 3), H(2.7, 1.8, 5), switch("lit", "Chama acesa", "Flame burning", True), switch("header", "Tubo coletor", "Collecting pipe", True), switch("plate", "Placa de aviso", "Warning sign", True), stuff("pipe_m", "Tubo", "Pipe", "plastic_black", "plastic metal paint"), STEEL("steel_brushed", "Queimador", "Burner")],
     [# the mound and the cage of stones
      heap(((1, -0.02), (0.8, 0.2), (0.6, 0.8), (0, 1)), 12, "clay_brown", ALL, own=dict(ox=VX, oz="0", sx_="pv * 0.5", sz_="d * 0.48", sy_="0.16", sd="100 * k"), many="nv", jag="0.08", wob=0.14), cyl("rg - 0.03", "hg - 0.03", [VX, 0.02, 0], "stone_rubble", ALL, let=dict(k="i"), count="nv", hide="bottom"),
@@ -337,7 +337,7 @@ def ridge(m, lv, lift=0, when=None, **k):
     return out_
 
 
-compost_row = recipe("compost_row", "Compost windrow", M + "leira de 2,00 a 4,00 m de largura e 1,00 a 2,00 m de altura, comprimento livre, corredor de 1,00 a 3,00 m; de 55 a 65 graus na fase quente, revirada a cada 3 a 7 dias, 90 a 120 dias até o composto pronto", ["w", "h", "d"],
+compost_row = recipe("compost_row", "Compost windrow", M + "windrow 2.00 to 4.00 m wide and 1.00 to 2.00 m high, free length, aisle of 1.00 to 3.00 m; 55 to 65 degrees in the hot phase, turned every 3 to 7 days, 90 to 120 days until the compost is ready", ["w", "h", "d"],
     [W(7, 2.4, 20, "Comprimento", "Length"), D(2.5, 1.5, 9, "Largura", "Width"), H(1.3, 0.6, 2.2), ratio("fresh", "Palha e folhas por cima", "Straw and leaves on it", 0.55), ratio("cover", "Manta de cobertura", "Breathing cover", 0.3), switch("air", "Tubo de aeração", "Aeration pipe", True), switch("plate", "Estaca com termômetro e número", "Thermometer and number stake", True), stuff("mass", "Composto", "Compost", "compost_mat", "compost"), CLOTH("cloth_sand", "Manta", "Cover", when="cover > 0")],
     [ridge("mass", MID, when="a1 > cover_ + 0.001"), box("l_ * 0.9", "h * 0.9", "rw * 0.84", [0, 0, "(i - (rows_ - 1) / 2) * pr_"], "mass", FAR, count="rows_", taper=0.45, turn=[180, 0, 0]), ridge("cloth", MID, 0.03, when="a1 <= cover_ + 0.001"), box("l_ * cover_ * 0.96", "h * 0.94", "rw * 0.88", ["-l_ / 2 + l_ * cover_ * 0.5", 0, "(i - (rows_ - 1) / 2) * pr_"], "cloth", FAR, count="cover_ > 0.05 ? rows_ : 0", taper=0.45, turn=[180, 0, 0]),
      # clods, twigs, straw, leaves
@@ -351,7 +351,7 @@ compost_row = recipe("compost_row", "Compost windrow", M + "leira de 2,00 a 4,00
     dict(rows_="clamp(round((d + 0.8) / 3.4), 1, 3)", rw="(d - 0.2) / (rows_ * 1.28 - 0.28)", pr_="rw * 1.28", l_="w - 0.2", na="clamp(round(w / (rows_ > 1 ? 1.1 : 0.62)), 4, rows_ > 2 ? 9 : rows_ > 1 ? 13 : 26)", cover_="round(cover * na) / na"), over=0.45, below=0.03, loose=True, facts=[fact("rows", "Leiras", "Windrows", "rows_"), fact("volume", "Volume, cerca de", "Volume, about", "round(rows_ * l_ * rw * h * 0.55)", "m3")])
 
 # ------------------------------------------------------------------ incinerator
-incinerator_unit = recipe("incinerator_unit", "Waste incinerator", M + "forno de duas câmaras para 50 a 200 kg por hora: primária a 800 °C, secundária a 1.000 °C ou mais, tijolo refratário de 11 a 23 cm, chaminé de 30 a 50 cm de diâmetro e 6 a 12 m; lavador de gases ao lado", ["w", "h", "d"],
+incinerator_unit = recipe("incinerator_unit", "Waste incinerator", M + "two-chamber furnace for 50 to 200 kg per hour: primary at 800 °C, secondary at 1,000 °C or more, firebrick of 11 to 23 cm, chimney 30 to 50 cm in diameter and 6 to 12 m; gas scrubber beside it", ["w", "h", "d"],
     [W(5, 4.2, 8, "Comprimento", "Length"), D(2.3, 1.8, 3.4), H(7, 5, 13, "Altura da chaminé", "Height of the stack"), switch("lit", "Aceso", "Burning", True), switch("scrub", "Lavador de gases", "Gas scrubber", True), count("bins", "Cargas esperando", "Loads waiting", 2, 0, 4), RUST(0.3), BODY("machine_grey", "Forno", "Furnace"), BODY("signal_orange", "Queimadores", "Burners", "accent"), STEEL("steel_brushed", "Chaminé e dutos", "Stack and ducts")],
     [# skid
      box("w", 0.16, 0.12, [0, 0, f"{sg} * (d / 2 - 0.1)"], "iron_black", ALL, count=2, round=0.004), box(0.1, 0.14, "d - 0.3", ["-w / 2 + 0.1 + (w - 0.2) * i / 5", 0.01, 0], "iron_black", MID, count=6), box("w - 0.02", 0.02, "d - 0.04", [0, 0.16, 0], "steel_tread", ALL, joined=True),
@@ -404,7 +404,7 @@ def slabs(a, b, m):
     return prism(0.02, [["ia_ - along", 0], ["along - ia_", 0], ["along - ib_", "up_"], ["ib_ - along", "up_"]], ["(out_ - ia_) * sin(90 * i)", ya, "(out_ - ia_) * cos(90 * i)"], m, FAR, let=let, count=4, turn=["0 - atan2(run_, rise_)", "90 * i", 0])
 
 
-leachate_pond = recipe("leachate_pond", "Leachate lagoon", M + "lagoa de chorume com geomembrana de PEAD de 1,5 a 2,0 mm, taludes de 1 na vertical para 1,5 a 2 na horizontal, dique com crista de 1,00 m, 50 cm de borda livre, aerador flutuante, escada de corda para quem cair", ["w", "bank + 1.15", "d"],
+leachate_pond = recipe("leachate_pond", "Leachate lagoon", M + "leachate pond with HDPE geomembrane of 1.5 to 2.0 mm, slopes of 1 vertical to 1.5 to 2 horizontal, dyke with a crest of 1.00 m, 50 cm of freeboard, floating aerator, rope ladder for anyone who falls in", ["w", "bank + 1.15", "d"],
     [W(15, 9, 40, "Comprimento", "Length"), D(10, 8, 30, "Largura", "Width"), length("bank", "Altura do dique", "Height of the bank", 0.7, 0.3, 1.6, "y"), length("deep", "Profundidade", "Depth", 1.3, 0.6, 3.5, step=0.05), ratio("full", "Nível do chorume", "Level of the leachate", 0.7, 0.2, 1), switch("fence", "Cerca", "Fence", True), switch("aerator", "Aerador ligado", "Aerator running", True), stuff("sheet_m", "Geomembrana", "Geomembrane", "geomembrane", "membrane")],
     [frustum("foot", "out", "grass"), frustum("out", "in", "gravel"), frustum("in", "bed", "sheet_m"),
      *[slabs(a, b, m) for a, b, m in (("foot", "out", "grass"), ("out", "in", "gravel"), ("in", "bed", "sheet_m"))], box("2 * bx_", 0.02, "2 * bz_", [0, "0 - deep - 0.02", 0], "sheet_m", ALL), box("2 * (w / 2 - lx)", 0.01, "2 * (d / 2 - lx)", [0, "yl - 0.01", 0], "leachate", ALL, joined=True),

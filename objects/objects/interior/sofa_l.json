@@ -3,7 +3,7 @@
  "name": {"pt": "Sofá de canto", "en": "Corner sofa"},
  "group": "interior.living",
  "place": "floor",
- "source": "Medidas de mercado: 60 a 75 cm por lugar, módulo de canto de 85 a 105 cm de lado, assento a 42-45 cm do piso, braço a 56-60 cm, 2,00 a 3,50 m no lado maior",
+ "source": "Market sizes: 60 to 75 cm per seat, corner module of 85 to 105 cm per side, seat 42-45 cm above the floor, arm at 56-60 cm, 2.00 to 3.50 m on the longer side",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.6},
  "params": [

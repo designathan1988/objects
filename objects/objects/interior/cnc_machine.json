@@ -3,7 +3,7 @@
  "name": {"pt": "Centro de usinagem", "en": "Machining centre"},
  "group": "interior.industry",
  "place": "floor",
- "source": "Medidas de mercado: centro de usinagem vertical de 2,00 a 3,60 m de largura, 1,80 a 2,60 m de fundo e 2,30 a 2,90 m de altura, mesa de 80 cm a 1,60 m a 85-95 cm do piso, transportador de cavacos lateral com saída a 1,00 m",
+ "source": "Market sizes: vertical machining centre 2.00 to 3.60 m wide, 1.80 to 2.60 m deep and 2.30 to 2.90 m high, table of 80 cm to 1.60 m at 85-95 cm above the floor, side chip conveyor with its outlet at 1.00 m",
  "box": ["w", "h", "d"],
  "clear": {"front": 1.2, "back": 0.6},
  "over": 0.4,

@@ -3,7 +3,7 @@
  "name": {"pt": "Duto redondo", "en": "Round duct"},
  "group": "build.systems",
  "place": "wall",
- "source": "Medidas de mercado: duto espiralado de 10 a 63 cm de chapa galvanizada de 0,5 a 0,8 mm, emendas a cada 1,20 a 3,00 m, apoio a cada 1,80 m ou menos, curva com raio de uma vez o diâmetro, difusor de jato a cada 1,00 a 2,00 m",
+ "source": "Market sizes: spiral duct of 10 to 63 cm of galvanised sheet of 0.5 to 0.8 mm, joints every 1.20 to 3.00 m, support every 1.80 m or less, bend with a radius of once the diameter, jet diffuser every 1.00 to 2.00 m",
  "box": ["w", "hh", "d"],
  "mount": "max(0.1, 2.65 - hh)",
  "over": 0.12,

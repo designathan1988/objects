@@ -3,7 +3,7 @@
  "name": {"pt": "Luminária tubular", "en": "Tube light"},
  "group": "interior.lighting",
  "place": "ceiling",
- "source": "Medidas de mercado: calha de 1,24 m para tubos T8 de 26 mm: LED de 18 W com 1.850 lm e 4.000 a 6.500 K, tubos a cada 9 cm, aletas de alumínio nos escritórios (UGR até 19)",
+ "source": "Market sizes: batten of 1.24 m for 26 mm T8 tubes: 18 W LED with 1,850 lm and 4,000 to 6,500 K, tubes every 9 cm, aluminium louvres in offices (UGR up to 19)",
  "box": ["w", "h", "bw"],
  "rest": "ceiling",
  "fixed": "z",

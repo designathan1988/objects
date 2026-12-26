@@ -3,7 +3,7 @@
  "name": {"pt": "Arandela externa", "en": "Outdoor wall light"},
  "group": "build.facade",
  "place": "facade",
- "source": "Medidas de mercado: arandela de 10 a 20 cm de largura por 20 a 40 cm de altura, a 1,80 m do piso; de 400 a 1.000 lm por ponto, IP44 ou mais",
+ "source": "Market sizes: wall lamp 10 to 20 cm wide by 20 to 40 cm high, at 1.80 m above the ground; 400 to 1,000 lm per point, IP44 or more",
  "box": ["w", "h", "d"],
  "mount": 1.8,
  "over": 0.02,

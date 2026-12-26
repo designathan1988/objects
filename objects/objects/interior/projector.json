@@ -3,7 +3,7 @@
  "name": {"pt": "Projetor", "en": "Projector"},
  "group": "interior.electronics",
  "place": "surface",
- "source": "Medidas de mercado: projetor de 30 a 40 cm por 22 a 30 cm e 9 a 14 cm de altura, 3.000 a 4.500 lm, lente de 5 a 7 cm; imagem de 100 polegadas a 3 m; cubo portátil de 11 a 15 cm com 300 a 500 lm",
+ "source": "Market sizes: projector of 30 to 40 cm by 22 to 30 cm and 9 to 14 cm high, 3,000 to 4,500 lm, lens of 5 to 7 cm; image of 100 inches at 3 m; portable cube of 11 to 15 cm with 300 to 500 lm",
  "box": ["form == 0 ? w : cube", "form == 0 ? h : cube + 0.022", "form == 0 ? d : cube"],
  "clear": {"front": 1.5},
  "mount": 0.75,

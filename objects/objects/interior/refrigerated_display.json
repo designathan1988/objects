@@ -3,7 +3,7 @@
  "name": {"pt": "Expositor refrigerado", "en": "Refrigerated display"},
  "group": "interior.shop",
  "place": "floor",
- "source": "Medidas de mercado: expositor vertical de 1,25 a 3,75 m por 75 a 90 cm e 1,95 a 2,10 m de altura, prateleira de 40 a 50 cm, porta de vidro de 60 a 75 cm, produto a 2-5 graus",
+ "source": "Market sizes: upright display fridge of 1.25 to 3.75 m by 75 to 90 cm and 1.95 to 2.10 m high, shelf of 40 to 50 cm, glass door of 60 to 75 cm, goods at 2-5 degrees",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.9},
  "over": 0.05,

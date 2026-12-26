@@ -3,7 +3,7 @@
  "name": {"pt": "Antena antifurto", "en": "Anti-theft gate"},
  "group": "interior.shop",
  "place": "floor",
- "source": "Medidas de mercado: antena de 1,45 a 1,65 m por 30 a 60 cm e 2 a 5 cm de espessura, passagem de 90 cm a 1,80 m entre antenas, base parafusada",
+ "source": "Market sizes: antenna of 1.45 to 1.65 m by 30 to 60 cm and 2 to 5 cm thick, passage of 90 cm to 1.80 m between antennas, bolted base",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.8, "back": 0.8},
  "params": [

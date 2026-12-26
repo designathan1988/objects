@@ -3,7 +3,7 @@
  "name": {"pt": "Tufo de grama", "en": "Grass tuft"},
  "group": "nature.plants",
  "place": "ground",
- "source": "Medidas usuais: tufo de 10 a 60 cm de altura e largura parecida, folhas de 2 a 6 mm",
+ "source": "Usual sizes: tuft 10 to 60 cm high and about as wide, blades of 2 to 6 mm",
  "box": ["w", "h", "w"],
  "over": 0.2,
  "loose": true,

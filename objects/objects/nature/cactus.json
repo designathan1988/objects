@@ -3,7 +3,7 @@
  "name": {"pt": "Cacto", "en": "Cactus"},
  "group": "nature.plants",
  "place": "ground",
- "source": "Medidas usuais: mandacaru e outros colunares de 1,00 a 6,00 m com 12 a 40 cm de diâmetro, cacto-bola de 20 a 80 cm, palma de 0,80 a 3,00 m com raquetes de 20 a 40 cm",
+ "source": "Usual sizes: mandacaru and other columnar cacti of 1.00 to 6.00 m, 12 to 40 cm in diameter, ball cactus of 20 to 80 cm, prickly pear of 0.80 to 3.00 m with pads of 20 to 40 cm",
  "box": ["w", "kind == 1 ? hb : h", "w"],
  "over": 0.25,
  "loose": true,

@@ -3,7 +3,7 @@
  "name": {"pt": "Conjunto escolar", "en": "School desk set"},
  "group": "interior.school",
  "place": "floor",
- "source": "ABNT NBR 14006 (móveis escolares): conjunto aluno por estatura: tamanho 1 (93 cm a 1,16 m) com assento a 26 e mesa a 46 cm; 3 (1,19 a 1,42 m) com 35 e 59; 4 (1,33 a 1,59 m) com 38 e 64; 5 (1,46 a 1,76 m) com 43 e 71; 6 (1,59 a 1,88 m) com 46 e 76 cm. Medidas de mercado: tampo de 60 x 45 cm",
+ "source": "ABNT NBR 14006 (school furniture): pupil set by stature: size 1 (93 cm to 1.16 m) with the seat at 26 and the table at 46 cm; 3 (1.19 to 1.42 m) with 35 and 59; 4 (1.33 to 1.59 m) with 38 and 64; 5 (1.46 to 1.76 m) with 43 and 71; 6 (1.59 to 1.88 m) with 46 and 76 cm. Market sizes: top of 60 x 45 cm",
  "box": ["w", "max(ht, hb)", "d"],
  "fixed": "y",
  "loose": true,

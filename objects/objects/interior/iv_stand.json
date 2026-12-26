@@ -3,7 +3,7 @@
  "name": {"pt": "Suporte de soro", "en": "Drip stand"},
  "group": "interior.health",
  "place": "floor",
- "source": "Medidas de mercado: suporte de soro de 1,40 a 2,20 m regulável, base de cinco pés com 50 a 60 cm e rodízios de 50 mm, haste de 19 a 25 mm, 2 a 4 ganchos, bolsa de 250 a 1.000 mL, bomba de infusão de 12 x 20 cm",
+ "source": "Market sizes: drip stand of 1.40 to 2.20 m, adjustable, five-foot base of 50 to 60 cm with castors of 50 mm, pole of 19 to 25 mm, 2 to 4 hooks, bag of 250 to 1,000 mL, infusion pump of 12 x 20 cm",
  "box": ["base", "h", "base"],
  "over": 0.03,
  "loose": true,

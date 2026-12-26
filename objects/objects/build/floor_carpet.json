@@ -3,7 +3,7 @@
  "name": {"pt": "Carpete", "en": "Carpet"},
  "group": "build.finishes",
  "place": "area",
- "source": "ABNT NBR 14606 e medidas de mercado: placa de 50 x 50 cm por 6 a 8 mm, rolo de 3,66 m, tapete com barra de 2 a 5 cm",
+ "source": "ABNT NBR 14606 and market sizes: tile of 50 x 50 cm by 6 to 8 mm, roll of 3.66 m, rug with a border of 2 to 5 cm",
  "box": ["w", "0.012", "d"],
  "fixed": "y",
  "over": 0.004,

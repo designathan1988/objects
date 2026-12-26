@@ -3,7 +3,7 @@
  "name": {"pt": "Cabideiro", "en": "Coat rack"},
  "group": "interior.bedroom",
  "place": "floor",
- "source": "Medidas de mercado: cabideiro de pé de 1,65 a 1,80 m com base de 40 a 60 cm, régua de parede com ganchos a cada 12 a 20 cm a 1,60-1,70 m do piso, casaco de 1,00 m, bolsa com alça de 40 a 50 cm",
+ "source": "Market sizes: coat stand of 1.65 to 1.80 m with a base of 40 to 60 cm, wall rail with hooks every 12 to 20 cm at 1.60-1.70 m above the floor, coat of 1.00 m, bag with a strap of 40 to 50 cm",
  "box": ["form == 0 ? base : w", "h", "form == 0 ? base : 0.32"],
  "against": "inside",
  "fixed": "z",

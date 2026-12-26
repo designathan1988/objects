@@ -3,7 +3,7 @@
  "name": {"pt": "Escultura", "en": "Sculpture"},
  "group": "interior.decor",
  "place": "surface",
- "source": "Medidas de mercado: esculturas de mesa de 20 a 50 cm e de chão de 80 cm a 1,60 m, base de 3 a 5 cm de altura, bronze de 6 a 12 mm, mármore maciço",
+ "source": "Market sizes: table sculptures of 20 to 50 cm and floor sculptures of 80 cm to 1.60 m, base 3 to 5 cm high, bronze of 6 to 12 mm, solid marble",
  "box": ["w", "h", "form == 1 ? w : form == 2 ? max(d, er * 0.82) : d"],
  "over": 0.03,
  "loose": true,

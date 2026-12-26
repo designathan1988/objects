@@ -3,7 +3,7 @@
  "name": {"pt": "Bufê", "en": "Buffet"},
  "group": "interior.dining",
  "place": "floor",
- "source": "Medidas de mercado: 1,20 a 2,20 m de largura, 40 a 50 cm de profundidade, 80 a 90 cm de altura, gaveta de 14 a 20 cm, porta de 40 a 55 cm de largura, frente de 18 mm com folga de 3 mm",
+ "source": "Market sizes: 1.20 to 2.20 m wide, 40 to 50 cm deep, 80 to 90 cm high, drawer of 14 to 20 cm, door 40 to 55 cm wide, front of 18 mm with a 3 mm gap",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.7},
  "over": "things ? 0.56 : 0.035",

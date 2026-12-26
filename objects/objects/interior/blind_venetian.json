@@ -3,7 +3,7 @@
  "name": {"pt": "Persiana horizontal", "en": "Venetian blind"},
  "group": "interior.decor",
  "place": "surface",
- "source": "Medidas de mercado: persiana horizontal com lâmina de alumínio de 25 mm ou de madeira de 50 mm, uma a cada 21 ou 42 mm, trilho de 40 x 40 mm, cordão a até 70 cm, 40 cm a 2,40 m de largura",
+ "source": "Market sizes: horizontal blind with aluminium slats of 25 mm or wooden slats of 50 mm, one every 21 or 42 mm, rail of 40 x 40 mm, cord up to 70 cm, 40 cm to 2.40 m wide",
  "box": ["w", "h", 0.07],
  "against": "inside",
  "mount": "up",

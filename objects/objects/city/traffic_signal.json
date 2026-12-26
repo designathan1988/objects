@@ -3,7 +3,7 @@
  "name": {"pt": "Semáforo", "en": "Traffic light"},
  "group": "city.signals",
  "place": "ground",
- "source": "Manual Brasileiro de Sinalização de Trânsito (CONTRAN), sinalização semafórica: lentes de 200 ou 300 mm, grupo focal sobre a pista com 5,50 m livres, repetidor no poste a 2,40 m ou mais; braço de 3 a 7 m",
+ "source": "Brazilian Traffic Signing Manual (CONTRAN), traffic light signing: lenses of 200 or 300 mm, signal head over the roadway with 5.50 m clear, repeater on the post at 2.40 m or more; arm of 3 to 7 m",
  "box": ["arm + 0.8", "ya + (1.5 * sec + (back ? 0.13 : 0) + (timer ? sec : 0))", 1.2],
  "fixed": "z",
  "over": 0.12,

@@ -3,7 +3,7 @@
  "name": {"pt": "Clorador", "en": "Chlorination shelter"},
  "group": "city.water",
  "place": "ground",
- "source": "Medidas usuais: cilindro de cloro de 900 kg com 2,10 m por 76 cm sobre roletes, clorador de parede com rotâmetro de vidro, abrigo aberto e ventilado com cobertura a 3 m, talha em monovia, chuveiro e lava-olhos de emergência a menos de 10 m, placas de risco",
+ "source": "Usual sizes: chlorine cylinder of 900 kg of 2.10 m by 76 cm on rollers, wall chlorinator with glass rotameter, open ventilated shelter with a roof at 3 m, hoist on a monorail, emergency shower and eyewash less than 10 m away, hazard signs",
  "box": ["w", "h", "d"],
  "over": 0.05,
  "loose": true,

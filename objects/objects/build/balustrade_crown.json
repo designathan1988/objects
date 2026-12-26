@@ -3,7 +3,7 @@
  "name": {"pt": "Balaustrada de coroamento", "en": "Crowning balustrade"},
  "group": "build.facade",
  "place": "facade",
- "source": "Referência clássica: balaústres de 45 a 70 cm de altura e 10 a 14 cm de diâmetro a cada 18 a 24 cm, pilar a cada 1,50 a 2,50 m, com vaso, bola ou pinha por cima",
+ "source": "Classical reference: balusters 45 to 70 cm high and 10 to 14 cm in diameter every 18 to 24 cm, a pier every 1.50 to 2.50 m, with an urn, ball or pine cone on top",
  "box": ["w", "h + top_", "d"],
  "mount": 6,
  "over": 0.02,

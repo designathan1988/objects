@@ -3,7 +3,7 @@
  "name": {"pt": "Linha de alta tensão", "en": "Transmission line"},
  "group": "city.power",
  "place": "ground",
- "source": "Medidas usuais: poste tubular de aço de 22 a 45 m com 60 cm a 1,40 m de diâmetro no pé, vãos de 60 a 200 m em área urbana e 300 a 450 m no campo, flecha de 1,5 a 4% do vão, esferas laranja de 60 cm a cada 30 m no cabo para-raios",
+ "source": "Usual sizes: tubular steel pole of 22 to 45 m, 60 cm to 1.40 m in diameter at the foot, spans of 60 to 200 m in urban areas and 300 to 450 m in the countryside, sag of 1.5 to 4% of the span, orange balls of 60 cm every 30 m on the shield wire",
  "box": ["l + (hold == 2 ? 0.1 : 1.6)", "h", "max(reach + 0.2, hold == 1 ? h * 0.2 + 0.9 : 1.6)"],
  "over": "h * 0.1 + 0.6",
  "loose": true,

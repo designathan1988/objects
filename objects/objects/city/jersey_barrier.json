@@ -3,7 +3,7 @@
  "name": {"pt": "Barreira de concreto", "en": "Concrete barrier"},
  "group": "city.barriers",
  "place": "run",
- "source": "ABNT NBR 15486 (dispositivos de contenção viária); medidas de mercado: perfil New Jersey de 81 cm de altura, 60 cm de base e 15 cm de topo, pé reto de 7,5 cm e quebra a 33 cm; módulo pré-moldado de 3 a 4 m com junta de 1 a 2 cm e passagem de água na base",
+ "source": "ABNT NBR 15486 (road restraint devices); market sizes: New Jersey profile 81 cm high, 60 cm at the base and 15 cm at the top, straight foot of 7.5 cm and break at 33 cm; precast module of 3 to 4 m with a joint of 1 to 2 cm and a water passage at the base",
  "box": ["len", "h", "2 * zb"],
  "over": 0.1,
  "loose": true,

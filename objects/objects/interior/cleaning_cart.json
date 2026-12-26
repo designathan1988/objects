@@ -3,7 +3,7 @@
  "name": {"pt": "Carrinho de limpeza", "en": "Cleaning cart"},
  "group": "interior.laundry",
  "place": "floor",
- "source": "Medidas de mercado: carrinho funcional de 1,00 a 1,20 m por 45 a 55 cm e 95 cm a 1,05 m de altura, duas ou três prateleiras, saco de 90 L, balde espremedor de 20 a 30 L, rodízios de 75 e 200 mm, esfregão de 1,30 a 1,40 m, placa de piso molhado de 60 cm",
+ "source": "Market sizes: janitorial cart of 1.00 to 1.20 m by 45 to 55 cm and 95 cm to 1.05 m high, two or three shelves, 90 L bag, wringer bucket of 20 to 30 L, casters of 75 and 200 mm, mop of 1.30 to 1.40 m, 60 cm wet floor sign",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.5},
  "over": "tools_ ? 0.45 : 0.26",

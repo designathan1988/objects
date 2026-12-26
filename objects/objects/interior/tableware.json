@@ -3,7 +3,7 @@
  "name": {"pt": "Mesa posta", "en": "Laid table"},
  "group": "interior.decor",
  "place": "surface",
- "source": "Medidas de mercado: 60 cm de borda por pessoa, prato raso de 26 a 28 cm, prato de sobremesa de 19 a 21 cm, garfo de 19 cm à esquerda, faca de 21 cm e colher à direita, taça de 20 a 22 cm e copo de 9 cm acima da faca, jogo americano de 30 x 42 cm",
+ "source": "Market sizes: 60 cm of edge per person, dinner plate of 26 to 28 cm, dessert plate of 19 to 21 cm, fork of 19 cm on the left, knife of 21 cm and spoon on the right, wine glass of 20 to 22 cm and tumbler of 9 cm above the knife, place mat of 30 x 42 cm",
  "box": ["w", 0.23, "dd"],
  "fixed": "y",
  "over": 0.05,

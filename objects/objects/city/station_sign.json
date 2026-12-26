@@ -3,7 +3,7 @@
  "name": {"pt": "Placa de estação", "en": "Station sign"},
  "group": "city.transit",
  "place": "ground",
- "source": "Medidas de mercado: placa de 2,00 a 4,00 m por 45 a 70 cm em dupla face, letra de 12 a 25 cm, borda de baixo a 2,10 m do piso onde se passa por baixo (NBR 9050) ou a partir de 1,20 m junto à parede",
+ "source": "Market sizes: double-sided sign of 2.00 to 4.00 m by 45 to 70 cm, letters of 12 to 25 cm, lower edge 2.10 m above the floor where people pass underneath (NBR 9050) or from 1.20 m up against the wall",
  "box": ["w", "h", "0.24"],
  "fixed": "z",
  "over": 0.02,

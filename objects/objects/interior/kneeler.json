@@ -3,7 +3,7 @@
  "name": {"pt": "Genuflexório", "en": "Prie-dieu"},
  "group": "interior.worship",
  "place": "floor",
- "source": "Medidas de mercado: genuflexório individual de 60 a 70 cm de largura, 55 a 65 cm de fundo e 85 a 95 cm de altura, apoio dos joelhos estofado a 15-18 cm do piso, apoio dos braços a 88 cm levemente inclinado",
+ "source": "Market sizes: individual prie-dieu 60 to 70 cm wide, 55 to 65 cm deep and 85 to 95 cm high, padded knee rest 15-18 cm above the floor, arm rest at 88 cm slightly tilted",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.4},
  "params": [

@@ -3,7 +3,7 @@
  "name": {"pt": "Junta de dilatação", "en": "Expansion joint"},
  "group": "city.bridges",
  "place": "run",
- "source": "Medidas de mercado: abertura de 3 a 20 cm conforme o comprimento da ponte, pente de aço com dentes a cada 12 a 16 cm, perfil de borracha entre cantoneiras ou módulos de borracha armada de 1,00 m, berço de concreto de 20 a 30 cm de cada lado, parafusos M20 a cada 20 cm",
+ "source": "Market sizes: gap of 3 to 20 cm depending on the length of the bridge, steel comb with teeth every 12 to 16 cm, rubber profile between angles or reinforced rubber modules of 1.00 m, concrete bed of 20 to 30 cm on each side, M20 bolts every 20 cm",
  "box": ["len", "0.02", "2 * (gap / 2 + side)"],
  "below": "deep",
  "fixed": "y",

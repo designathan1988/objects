@@ -3,7 +3,7 @@
  "name": {"pt": "Poltrona reclinável", "en": "Recliner"},
  "group": "interior.living",
  "place": "floor",
- "source": "Medidas de mercado: 80 a 100 cm de largura, 90 a 100 cm de profundidade fechada e 1,50 a 1,65 m aberta, assento a 46 cm, 30 a 40 cm livres atrás para deitar o encosto",
+ "source": "Market sizes: 80 to 100 cm wide, 90 to 100 cm deep closed and 1.50 to 1.65 m open, seat at 46 cm, 30 to 40 cm clear behind to recline the backrest",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.6, "back": 0.35},
  "over": 0.04,

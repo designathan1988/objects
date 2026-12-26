@@ -3,7 +3,7 @@
  "name": {"pt": "Mesa extensível", "en": "Extending table"},
  "group": "interior.dining",
  "place": "floor",
- "source": "Medidas de mercado: 1,20 a 2,00 m fechada, cada aba de 35 a 55 cm, 80 a 100 cm de largura, 75 a 77 cm de altura, tampo e abas de 22 a 25 mm; 60 cm de borda por pessoa",
+ "source": "Market sizes: 1.20 to 2.00 m closed, each leaf of 35 to 55 cm, 80 to 100 cm wide, 75 to 77 cm high, top and leaves of 22 to 25 mm; 60 cm of edge per person",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.6, "back": 0.6, "left": "leaf", "right": "leaf"},
  "params": [

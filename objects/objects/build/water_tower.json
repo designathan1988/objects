@@ -3,7 +3,7 @@
  "name": {"pt": "Caixa d'água elevada", "en": "Elevated water tank"},
  "group": "build.lot_special",
  "place": "ground",
- "source": "Medidas de mercado: reservatório elevado de 5 a 200 m3 e 6 a 30 m: metálico tipo taça com coluna de 90 cm a 2,20 m, sobre 4 a 8 pernas contraventadas ou cilindro de concreto de 2,50 a 6,00 m; guarda-corpo de 1,10 m; escada com gaiola (NR 12)",
+ "source": "Market sizes: elevated tank of 5 to 200 m3 and 6 to 30 m: metal goblet type with a column of 90 cm to 2.20 m, on 4 to 8 braced legs or a concrete cylinder of 2.50 to 6.00 m; guardrail of 1.10 m; ladder with cage (NR 12)",
  "box": ["w", "h", "w"],
  "over": 0.95,
  "loose": true,

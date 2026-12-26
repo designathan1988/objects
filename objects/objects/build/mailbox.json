@@ -3,7 +3,7 @@
  "name": {"pt": "Caixa de correio residencial", "en": "Letter box"},
  "group": "build.lot_access",
  "place": "ground",
- "source": "Medidas de mercado: caixa de 20 a 30 cm de largura por 25 a 40 cm de fundo, abertura de 23 x 3 cm a 1,00 a 1,20 m do piso, módulo coletivo de 32 x 15 cm por unidade, algarismos de 6 a 12 cm",
+ "source": "Market sizes: box 20 to 30 cm wide by 25 to 40 cm deep, slot of 23 x 3 cm at 1.00 to 1.20 m above the floor, communal module of 32 x 15 cm per unit, numerals of 6 to 12 cm",
  "box": ["kind == 1 ? max(w, 0.36) : w", "h", "kind == 1 ? max(d, 0.26) : d"],
  "clear": {"front": 0.6},
  "over": 0.04,

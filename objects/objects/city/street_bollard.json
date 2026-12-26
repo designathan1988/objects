@@ -3,7 +3,7 @@
  "name": {"pt": "Balizador de rua", "en": "Bollard"},
  "group": "city.street",
  "place": "ground",
- "source": "NBR 9050: vão livre de 1,20 m ou mais entre balizadores na faixa de pedestre; Medidas de mercado: 75 cm a 1,00 m de altura por 9 a 20 cm de diâmetro, faixa refletiva, um a cada 1,50 m",
+ "source": "NBR 9050: clear gap of 1.20 m or more between bollards at the pedestrian crossing; Market sizes: 75 cm to 1.00 m high by 9 to 20 cm in diameter, reflective band, one every 1.50 m",
  "box": ["w", "h", "0.24"],
  "fixed": "z",
  "loose": true,

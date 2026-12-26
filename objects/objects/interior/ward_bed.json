@@ -3,7 +3,7 @@
  "name": {"pt": "Leito hospitalar", "en": "Hospital bed"},
  "group": "interior.health",
  "place": "floor",
- "source": "Medidas de mercado: leito hospitalar de 90 cm a 1,05 m por 2,00 a 2,20 m, colchão de 12 a 14 cm com o topo a 55-65 cm do piso, encosto de 0 a 70 graus e joelhos de 0 a 30 a manivela, grades 30 a 35 cm acima do estrado, rodízios de 125 mm com freio",
+ "source": "Market sizes: hospital bed of 90 cm to 1.05 m by 2.00 to 2.20 m, mattress of 12 to 14 cm with the top at 55-65 cm above the floor, back from 0 to 70 degrees and knees from 0 to 30 by crank, side rails 30 to 35 cm above the bed base, castors of 125 mm with brake",
  "box": ["w", "max(h, yd + ((l - 0.09) * 0.37) * sin(back) + 0.25 * cos(back))", "l"],
  "clear": {"front": 0.9, "left": 0.9, "right": 0.9},
  "over": 0.13,

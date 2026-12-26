@@ -3,7 +3,7 @@
  "name": {"pt": "Geladeira de vacinas", "en": "Vaccine fridge"},
  "group": "interior.health",
  "place": "floor",
- "source": "Medidas de mercado: câmara de conservação de 280 a 420 L, 60 a 75 cm por 65 a 80 cm e 1,80 a 2,00 m de altura, trabalha de 2 a 8 graus com alvo de 4, porta de vidro triplo aquecido, 4 a 7 gavetas ou prateleiras de aço, bateria para 24 a 48 h",
+ "source": "Market sizes: storage refrigerator of 280 to 420 L, 60 to 75 cm by 65 to 80 cm and 1.80 to 2.00 m high, works from 2 to 8 degrees with a target of 4, heated triple-glass door, 4 to 7 steel drawers or shelves, battery for 24 to 48 h",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.8},
  "over": 0.045,

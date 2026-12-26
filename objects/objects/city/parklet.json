@@ -3,7 +3,7 @@
  "name": {"pt": "Parklet", "en": "Parklet"},
  "group": "city.street",
  "place": "ground",
- "source": "Medidas de mercado: ocupa uma ou mais vagas de 5,00 x 2,20 m, piso no nível da calçada (15 a 18 cm), guarda-corpo de 90 cm a 1,10 m do lado da rua, balizas refletivas nas pontas; NBR 9050: entrada nivelada de 1,20 m ou mais e giro de 1,50 m",
+ "source": "Market sizes: takes up one or more parking spaces of 5.00 x 2.20 m, floor level with the pavement (15 to 18 cm), guard rail of 90 cm to 1.10 m on the road side, reflective markers at the ends; NBR 9050: level entrance of 1.20 m or more and turning space of 1.50 m",
  "box": ["w", "y0 + h", "d"],
  "clear": {"front": 1.2},
  "over": "sun ? 1.5 : 0.26",

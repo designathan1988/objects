@@ -3,7 +3,7 @@
  "name": {"pt": "Guarda-roupa", "en": "Wardrobe"},
  "group": "interior.bedroom",
  "place": "floor",
- "source": "Medidas de mercado: guarda-roupa com 55 a 65 cm de fundo e 2,00 a 2,70 m de altura, porta de abrir de 35 a 50 cm, porta de correr de 80 cm a 1,20 m, cabideiro a 1,60-1,75 m com 10 cm livres atrás do cabide",
+ "source": "Market sizes: wardrobe 55 to 65 cm deep and 2.00 to 2.70 m high, hinged door of 35 to 50 cm, sliding door of 80 cm to 1.20 m, hanging rail at 1.60-1.75 m with 10 cm clear behind the hanger",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.75},
  "over": 0.035,

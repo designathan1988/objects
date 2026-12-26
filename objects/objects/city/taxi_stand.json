@@ -3,7 +3,7 @@
  "name": {"pt": "Ponto de táxi", "en": "Taxi stand"},
  "group": "city.transit",
  "place": "ground",
- "source": "Medidas de mercado: abrigo de 2,40 a 4,00 m por 1,40 a 1,80 m com 2,40 a 2,60 m de altura, totem luminoso de 2,80 a 3,20 m, vaga de táxi de 5,00 m; ABNT NBR 9050: assento a 45 cm e espaço de 80 cm x 1,20 m para cadeira de rodas",
+ "source": "Market sizes: shelter of 2.40 to 4.00 m by 1.40 to 1.80 m, 2.40 to 2.60 m high, illuminated totem of 2.80 to 3.20 m, taxi bay of 5.00 m; ABNT NBR 9050: seat at 45 cm and space of 80 cm x 1.20 m for a wheelchair",
  "box": ["w + 0.75", "h + 0.45", "d"],
  "clear": {"front": 1.5},
  "over": 0.03,

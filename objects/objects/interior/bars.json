@@ -3,7 +3,7 @@
  "name": {"pt": "Grade de cela", "en": "Cell bars"},
  "group": "interior.security_transit",
  "place": "floor",
- "source": "Medidas de mercado: barras redondas de aço de 22 a 25 mm com vão livre de até 11,5 cm, travessas de 60 x 12 mm a cada 80 a 90 cm, porta de correr de 80 a 90 cm com fechadura de caixa e passa-prato de 32 x 14 cm a 95 cm do piso, altura de 2,20 a 3,00 m",
+ "source": "Market sizes: round steel bars of 22 to 25 mm with a clear gap of up to 11.5 cm, crossbars of 60 x 12 mm every 80 to 90 cm, sliding door of 80 to 90 cm with a box lock and food slot of 32 x 14 cm at 95 cm above the floor, height of 2.20 to 3.00 m",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.9},
  "over": 0.03,

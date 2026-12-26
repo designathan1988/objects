@@ -3,7 +3,7 @@
  "name": {"pt": "Elevatória de esgoto", "en": "Sewage pumping station"},
  "group": "city.water",
  "place": "ground",
- "source": "Medidas usuais (elevatória de esgoto com bombas submersíveis): poço de 2 a 5 m de fundura, tampas de alumínio de 80 cm a 1,20 m com trava, tubo guia duplo por bomba, retenção e gaveta em cada recalque, turco de içamento de 250 kg, respiro a 3 m ou mais, quadro de comando a 1,20 m",
+ "source": "Usual sizes (sewage pumping station with submersible pumps): well 2 to 5 m deep, aluminium covers of 80 cm to 1.20 m with lock, double guide rail per pump, check and gate valve on each discharge, lifting davit of 250 kg, vent at 3 m or more, control panel at 1.20 m",
  "box": ["w", "h", "d"],
  "cut": {"w": "lw_", "d": "dh"},
  "below": "deep + 0.1",

@@ -3,7 +3,7 @@
  "name": {"pt": "Viga de madeira laminada", "en": "Glulam beam"},
  "group": "build.structure",
  "place": "structure",
- "source": "ABNT NBR 7190: madeira laminada colada com lâminas de 25 a 45 mm, altura de 1/15 a 1/20 do vão, contraflecha de vão/300",
+ "source": "ABNT NBR 7190: glued laminated timber with laminations of 25 to 45 mm, height of 1/15 to 1/20 of the span, camber of span/300",
  "box": ["w", "h + bend_", "d"],
  "over": 0.03,
  "params": [

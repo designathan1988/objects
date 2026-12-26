@@ -3,7 +3,7 @@
  "name": {"pt": "Lixeira", "en": "Bin"},
  "group": "build.lot_access",
  "place": "ground",
- "source": "Resolução CONAMA 275/2001 (azul papel, vermelho plástico, verde vidro, amarelo metal, marrom orgânico, cinza rejeito); medidas de mercado: contentor de 120 L com 48 x 55 x 94 cm e de 240 L com 58 x 73 x 107 cm, rodas de 20 cm; papeleira de 50 L em poste de 1,00 a 1,20 m",
+ "source": "CONAMA Resolution 275/2001 (blue paper, red plastic, green glass, yellow metal, brown organic, grey non-recyclable waste); market sizes: 120 L wheeled bin of 48 x 55 x 94 cm and 240 L of 58 x 73 x 107 cm, wheels of 20 cm; 50 L litter bin on a post of 1.00 to 1.20 m",
  "box": ["w", "h", "d"],
  "over": 0.03,
  "loose": true,

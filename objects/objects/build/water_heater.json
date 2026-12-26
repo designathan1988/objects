@@ -3,7 +3,7 @@
  "name": {"pt": "Aquecedor de água", "en": "Water heater"},
  "group": "build.systems",
  "place": "wall",
- "source": "Medidas de mercado: aquecedor de passagem a gás de 8 a 35 L/min: 31 a 47 cm por 50 a 68 cm e 14 a 24 cm, chaminé de 60 a 100 mm com 35 cm ou mais de subida antes da curva (ABNT NBR 13103); elétrico de acumulação de 50 a 150 L: 40 a 55 cm de diâmetro",
+ "source": "Market sizes: instantaneous gas water heater of 8 to 35 L/min: 31 to 47 cm by 50 to 68 cm and 14 to 24 cm, flue of 60 to 100 mm with 35 cm or more of rise before the bend (ABNT NBR 13103); electric storage heater of 50 to 150 L: 40 to 55 cm in diameter",
  "box": ["w", "h + top_", "dz"],
  "below": 0.09,
  "mount": 1.15,

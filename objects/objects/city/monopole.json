@@ -3,7 +3,7 @@
  "name": {"pt": "Monoposte", "en": "Monopole"},
  "group": "city.telecom",
  "place": "ground",
- "source": "Medidas de mercado: poste metálico cônico de 15 a 50 m em seções de 6 a 12 m flangeadas, 70 cm a 1,60 m de diâmetro na base e 45 a 50 cm no topo, chumbadores M36 a M64, degraus removíveis a cada 40 cm, plataforma triangular ou antenas encostadas",
+ "source": "Market sizes: tapered metal pole of 15 to 50 m in flanged sections of 6 to 12 m, 70 cm to 1.60 m in diameter at the base and 45 to 50 cm at the top, anchor bolts M36 to M64, removable steps every 40 cm, triangular platform or close-mounted antennas",
  "box": ["max(ps_ ? 4.7 : 2.2, w + 1.3)", "h + 2.0", "max(ps_ ? 4.7 : 2.2, w + 1.3)"],
  "over": 0.4,
  "loose": true,

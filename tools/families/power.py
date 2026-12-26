@@ -5,7 +5,7 @@ import math
 
 from parts import *
 
-M = "Medidas usuais: "
+M = "Usual sizes: "
 W = lambda d, lo, hi, pt="Largura", en="Width", axis="x", **k: length("w", pt, en, d, lo, hi, axis, **k)
 D = lambda d, lo, hi, pt="Profundidade", en="Depth", **k: length("d", pt, en, d, lo, hi, "z", **k)
 H = lambda d, lo, hi, pt="Altura", en="Height", **k: length("h", pt, en, d, lo, hi, "y", **k)
@@ -280,7 +280,7 @@ def climbing():
 
 
 PAINT = switch("paint_on", "Pintura de sinalização aérea", "Aviation paint", False)
-pylon = recipe("pylon", "Transmission tower", M + "torre de suspensão treliçada de 24 a 60 m, base de 5 a 12 m, três níveis de braços a cada 3,50 a 6 m, cadeia de 5 discos em 69 kV, 9 em 138 kV e 14 em 230 kV (disco de 254 mm a cada 146 mm); sapata de concreto em cada pé", ["w + 0.9", "h", "max(w + 0.9, reach + 0.2)"],
+pylon = recipe("pylon", "Transmission tower", M + "lattice suspension tower of 24 to 60 m, base of 5 to 12 m, three levels of arms every 3.50 to 6 m, string of 5 discs at 69 kV, 9 at 138 kV and 14 at 230 kV (254 mm disc every 146 mm); concrete footing at each leg", ["w + 0.9", "h", "max(w + 0.9, reach + 0.2)"],
     [H(32, 24, 60), W(6.4, 4, 13, "Abertura da base", "Base width"), length("reach", "Envergadura dos braços", "Arm span", 9.6, 7, 18, "z"), choice("form", "Circuitos", "Circuits", "double", ("double", "Dois, três fases de cada lado", "Two, three phases a side"), ("single", "Um, fases alternadas", "One, staggered phases")), KV, PAINT, BEACON, stuff("metal", "Aço", "Steel", "galvanised", "metal paint"), SKIN()],
     [feet(), lattice("n1", 0.3, "yw", "hb", "hw", m=MAST, pick=BAND), lattice("n2", "yw", "yt", "hw", "ht", 0.07, 0.13, m=MAST, pick=UPPER, near=False),
      # the bracing that halves the long legs of the two lowest panels
@@ -297,7 +297,7 @@ TEN = dict(k_="k", s_="k % 2 == 0 ? 1 : -1", a="floor(k / 2) % 3", way="k < 6 ? 
 along = lambda t: [f"px + ux * ({t}) * cos(8)", f"ay_ - ({t}) * sin(8)", f"pz + uz * ({t}) * cos(8)"]
 STR = "(0.146 * nd + 0.35)"
 JUMP = dict(s_="i % 2 == 0 ? 1 : -1", a="floor(i / 2)", ay_=ARM_Y, j_=f"{STR} * cos(bend / 2) * 0.99", zj=f"s_ * arm * (a == 1 ? 1 : 0.86) - {STR} * sin(bend / 2) * 0.99", dj="0.9 + 0.07 * nd")
-corner_ = recipe("pylon_corner", "Angle tower", M + "torre de ancoragem em ângulo de 10 a 60 graus, base 40 a 60% mais larga que a de suspensão, cadeias duplas na horizontal e jumper de um lado ao outro; altura de 22 a 45 m", ["w + 1.4", "h", "max(w + 1.4, reach + 0.6)"],
+corner_ = recipe("pylon_corner", "Angle tower", M + "tension tower for angles of 10 to 60 degrees, base 40 to 60% wider than that of the suspension tower, double horizontal strings and a jumper from one side to the other; height of 22 to 45 m", ["w + 1.4", "h", "max(w + 1.4, reach + 0.6)"],
     [H(27, 22, 48), W(9, 6, 16, "Abertura da base", "Base width"), length("reach", "Envergadura dos braços", "Arm span", 10.4, 8, 18, "z"), angle("bend", "Ângulo da linha", "Line angle", 40, 0, 60), KV, PAINT, BEACON, stuff("metal", "Aço", "Steel", "galvanised", "metal paint"), SKIN("glass_green")],
     [feet(1.4, 0.5), lattice("n1", 0.45, "yw", "hb", "hw", 0.13, 0.24, m=MAST, pick=BAND), lattice("n2", "yw", "yt", "hw", "ht", 0.1, 0.18, m=MAST, pick=UPPER, near=False),
      # a head with two horns for the earth wires
@@ -322,7 +322,7 @@ def conductor(ts, lv, r):
 
 
 DAVIT = dict(g="floor(i / 6)", s_="i % 2 == 0 ? 1 : -1", a="floor(i / 2) % 3", ay_=ARM_Y, r_="arm * (a == 1 ? 1 : 0.8)")
-line_ = recipe("power_line", "Transmission line", M + "poste tubular de aço de 22 a 45 m com 60 cm a 1,40 m de diâmetro no pé, vãos de 60 a 200 m em área urbana e 300 a 450 m no campo, flecha de 1,5 a 4% do vão, esferas laranja de 60 cm a cada 30 m no cabo para-raios", ["l + (hold == 2 ? 0.1 : 1.6)", "h", "max(reach + 0.2, hold == 1 ? h * 0.2 + 0.9 : 1.6)"],
+line_ = recipe("power_line", "Transmission line", M + "tubular steel pole of 22 to 45 m, 60 cm to 1.40 m in diameter at the foot, spans of 60 to 200 m in urban areas and 300 to 450 m in the countryside, sag of 1.5 to 4% of the span, orange balls of 60 cm every 30 m on the shield wire", ["l + (hold == 2 ? 0.1 : 1.6)", "h", "max(reach + 0.2, hold == 1 ? h * 0.2 + 0.9 : 1.6)"],
     [length("l", "Comprimento da linha", "Line length", 90, 40, 360, "x"), H(30, 24, 48), length("reach", "Envergadura dos braços", "Arm span", 8.4, 6, 16, "z"), length("gap", "Vão máximo", "Longest span", 120, 60, 200, step=5, when="hold != 1"), number("sag", "Flecha dos cabos", "Sag", "ratio", "ratio", 0.03, 0.01, 0.06, 0.005), choice("hold", "Apoios", "Supports", "mono", ("mono", "Postes tubulares de aço", "Tubular steel poles"), ("lattice", "Torres treliçadas", "Lattice towers"), ("none", "Só os cabos", "Wires only")), choice("form2", "Circuitos", "Circuits", "double", ("double", "Dois", "Two"), ("single", "Um", "One")), KV, switch("balls", "Esferas de sinalização", "Marker balls", True), stuff("metal", "Aço", "Steel", "galvanised", "metal paint", "hold < 2"), SKIN(when="hold < 2")],
     [conductor([k / 14 for k in range(15)], MID, 0.022), conductor([0, 0.2, 0.5, 0.8, 1], FAR, 0.03), ball(0.3, ["(g + (q + 1) / (nb + 1) - spans / 2) * span", "h - 0.1 - sag * span * 0.8 * 4 * ((q + 1) / (nb + 1)) * (1 - (q + 1) / (nb + 1))", 0], ["signal_orange", "sign_white"], ALL, let=dict(g="floor(i / nb)", q="i % nb"), pick="i % 2", count="balls ? nb * spans : 0"),
      string([TX, "ay_ - 0.02", "s_ * (arm * (a == 1 ? 1 : 0.8) - 0.04)"], "nd", "6 * nt", dict(g="floor(k / 6)", s_="k % 2 == 0 ? 1 : -1", a="floor(k / 2) % 3", ay_=ARM_Y), when="form2 == 0 || s_ == (a == 1 ? 1 : -1)", most=80),
@@ -351,7 +351,7 @@ FIN = dict(b="floor(i / (2 * nf))", s="floor(i / nf) % 2 == 0 ? 1 : -1", q="i % 
 BANK = dict(b="floor(k / 2)", s="k % 2 == 0 ? 1 : -1", xb="-tl / 2 + tl * (b + 0.5) / nb")
 KTWO = dict(b="floor(i / 4)", s="floor(i / 2) % 2 == 0 ? 1 : -1", top_="i % 2", xb="-tl / 2 + tl * (b + 0.5) / nb")
 PAINTED = lambda d="lacquer_sage", pt="Pintura", en="Paint", id="paint", when=None: stuff(id, pt, en, d, "paint metal", when)
-transformer = recipe("substation_transformer", "Power transformer", M + "transformador de força de 15 a 60 MVA, 138/13,8 kV: 5 a 9 m por 4 a 6 m por 4,50 a 6,50 m, radiadores de aletas a cada 5 cm com ventiladores de 60 cm, conservador de óleo de 70 a 90 cm, buchas de alta de 1,50 a 2,20 m, bacia de contenção com brita", ["w", "h", "d"],
+transformer = recipe("substation_transformer", "Power transformer", M + "power transformer of 15 to 60 MVA, 138/13.8 kV: 5 to 9 m by 4 to 6 m by 4.50 to 6.50 m, radiators with fins every 5 cm and fans of 60 cm, oil conservator of 70 to 90 cm, high-voltage bushings of 1.50 to 2.20 m, containment basin with crushed stone", ["w", "h", "d"],
     [W(6.8, 5, 11, "Comprimento", "Length"), D(5, 4.2, 7, "Largura", "Width"), H(5.4, 4.4, 7), switch("cool", "Ventiladores", "Cooling fans", True), switch("fire", "Parede corta-fogo", "Fire wall", False), switch("basin", "Bacia de contenção", "Oil basin", True), PAINTED("lacquer_sage", "Tanque e radiadores", "Tank and radiators"), SKIN(), CONC("concrete_fair", "Bacia e parede", "Basin and wall", when="basin || fire")],
     [on("basin", [box("w", 0.26, 0.2, [0, 0, f"{sg} * (d / 2 - 0.1)"], "conc", ALL, count=2, round=0.015, joined=True), box(0.2, 0.26, "d - 0.4", [f"{sg} * (w / 2 - 0.1)", 0, 0], "conc", ALL, count=2, round=0.015, joined=True, hide="front back"), box("w - 0.4", 0.14, "d - 0.4", [0, 0, 0], "gravel", ALL, hide="bottom left right front back", joined=True)]),
      box("w - 0.42", "h * 0.86", 0.24, [0, 0, "-d / 2 + 0.33"], "conc", ALL, when="fire", round=0.015, joined=True), box("w - 0.3", 0.08, 0.36, [0, "h * 0.86", "-d / 2 + 0.33"], "conc", MID, when="fire", round=0.015),
@@ -376,7 +376,7 @@ transformer = recipe("substation_transformer", "Power transformer", M + "transfo
     anchors=[anchor("panel", "hand", ["tl / 2 + 0.6", 1.5, "zc"], -90), anchor("line", "power", [0, "h", "zc + td * 0.24"], 0)], facts=[fact("power", "Potência (MVA)", "Power (MVA)", "round(tl * td * th * 3.2)"), fact("oil", "Óleo (litros)", "Oil (litres)", "round(tl * td * th * 720 / 100) * 100"), fact("fins", "Aletas", "Fins", "2 * nb * nf")])
 
 PX = "(k - 1) * ps"
-breaker = recipe("switchgear", "Circuit breaker", M + "disjuntor a gás SF6 de 145 kV: três polos a cada 1,70 a 2,50 m, coluna de porcelana de 1,20 a 1,60 m sob a câmara de 1,20 a 1,50 m, estrutura de 2 a 2,50 m, altura total de 4,60 a 6,50 m; comando a mola em armário a 1 m do chão", ["w", "h", "form == 0 ? 1.24 : d"],
+breaker = recipe("switchgear", "Circuit breaker", M + "SF6 gas circuit breaker of 145 kV: three poles every 1.70 to 2.50 m, porcelain column of 1.20 to 1.60 m under the chamber of 1.20 to 1.50 m, structure of 2 to 2.50 m, total height of 4.60 to 6.50 m; spring drive in a cabinet 1 m above the ground", ["w", "h", "form == 0 ? 1.24 : d"],
     [W(4.4, 3.2, 8, "Largura dos três polos", "Width of the three poles"), H(5.4, 4.6, 7.5), D(1.3, 1, 3.4, "Comprimento da câmara", "Chamber length", when="form == 1"), choice("form", "Câmaras", "Chambers", "one", ("one", "Uma por polo, de pé", "One a pole, upright"), ("two", "Duas por polo, em T", "Two a pole, T-shaped")), switch("closed", "Indicador de ligado", "Closed indicator", True), SKIN("ceramic_brown"), METAL("galvanised", "Estrutura", "Frame"), PAINTED("alu_white", "Armário", "Drive box")],
     [box(0.62, 0.3, 0.62, ["(i * 2 - 1) * lx", 0, 0], "concrete_fair", ALL, count=2, round=0.015, hide="bottom"), box(0.42, 0.025, 0.42, ["(i * 2 - 1) * lx", 0.3, 0], "metal", MID, count=2), box(0.2, "hf - 0.325", 0.2, ["(i * 2 - 1) * lx", 0.325, 0], "metal", ALL, count=2, hide="top bottom", round=0.01), prism(0.014, [[0, 0], [0.12, 0], [0, 0.26]], ["(i < 4 ? -1 : 1) * lx + 0.1 * cos(i * 90)", 0.325, "-0.1 * sin(i * 90)"], "metal", NEAR, count=8, turn=[0, "i * 90", 0]), box(0.035, 0.08, 0.035, [f"(i < 4 ? -1 : 1) * lx + {sx} * 0.16", 0.325, "(i % 4 < 2 ? -1 : 1) * 0.16"], "steel", NEAR, count=8),
      box("w - 0.5", 0.26, 0.22, [0, "hf", 0], "metal", ALL, round=0.008), box("w - 0.52", 0.02, 0.3, [0, "hf + 0.26 * i - 0.02 * i", 0], "metal", MID, count=2), bar(0.03, [["(i * 2 - 1) * lx", "hf - 0.7", 0], ["(i * 2 - 1) * (lx - 0.6)", "hf", 0]], [0, 0, 0], "metal", MID, count=2),
@@ -395,7 +395,7 @@ breaker = recipe("switchgear", "Circuit breaker", M + "disjuntor a gás SF6 de 1
 
 BX = "(-l / 2 + 0.3 + (l - 0.6) * %s / nb)"
 COLOURS = ["lacquer_blue", "sign_white", "safety_red"]
-bus = recipe("busbar", "Substation busbar", M + "barramento rígido de tubo de alumínio de 80 a 160 mm sobre isoladores de pedestal, fases a cada 1,50 a 3 m, pórticos a cada 5 a 7 m, condutor a 4,50 a 6 m do chão; seccionadora com lâmina de 1,40 a 2 m; cores usuais das fases: azul, branco e vermelho", ["l", "h + (blade ? 0.06 : 0)", "d"],
+bus = recipe("busbar", "Substation busbar", M + "rigid busbar of aluminium tube of 80 to 160 mm on post insulators, phases every 1.50 to 3 m, gantries every 5 to 7 m, conductor 4.50 to 6 m above the ground; disconnector with a blade of 1.40 to 2 m; usual phase colours: blue, white and red", ["l", "h + (blade ? 0.06 : 0)", "d"],
     [length("l", "Comprimento", "Length", 12, 7, 48, "x"), D(4.6, 3.2, 9, "Largura das três fases", "Width of the three phases"), H(5, 4.2, 8), length("pitch", "Distância entre pórticos", "Support spacing", 6, 4, 8, step=0.1), length("across", "Diâmetro do tubo", "Tube diameter", 0.12, 0.08, 0.2), switch("blade", "Chave seccionadora", "Disconnector", True), switch("cover", "Capas com a cor da fase", "Phase colour sleeves", True), SKIN(), METAL("galvanised", "Pórticos", "Supports")],
     [# portals: two lattice-braced posts and a beam
      box(0.6, 0.3, 0.6, [BX % "floor(i / 2)", 0, f"{sx} * lz"], "concrete_fair", ALL, count="2 * (nb + 1)", round=0.015, hide="bottom"), box(0.4, 0.02, 0.4, [BX % "floor(i / 2)", 0.3, f"{sx} * lz"], "metal", NEAR, count="2 * (nb + 1)"), box(0.18, "hf - 0.32", 0.18, [BX % "floor(i / 2)", 0.32, f"{sx} * lz"], "metal", ALL, count="2 * (nb + 1)", hide="top bottom"), box(0.2, 0.2, "d - 0.3", [BX % "i", "hf", 0], "metal", ALL, count="nb + 1"),
@@ -412,7 +412,7 @@ bus = recipe("busbar", "Substation busbar", M + "barramento rígido de tubo de a
 
 IX = "(k - (many - 1) / 2) * gap"
 SECT = dict(p="floor(i / nh)", k="floor(p / ns)", q="i % nh", y_="yi + (p % ns) * hs")
-stack = recipe("insulator_stack", "Post insulator", M + "isolador de pedestal de porcelana: gomos de 1 a 1,50 m com 25 a 36 cm de diâmetro, saias a cada 5 a 7 cm em dois tamanhos, 1,20 m em 138 kV e 2,30 m em 230 kV, anel anticorona de 40 a 80 cm, base de aço de 1 a 2,50 m sobre bloco de concreto", ["(many - 1) * gap + side", "h", "side"],
+stack = recipe("insulator_stack", "Post insulator", M + "porcelain post insulator: units of 1 to 1.50 m with a diameter of 25 to 36 cm, sheds every 5 to 7 cm in two sizes, 1.20 m at 138 kV and 2.30 m at 230 kV, corona ring of 40 to 80 cm, steel base of 1 to 2.50 m on a concrete block", ["(many - 1) * gap + side", "h", "side"],
     [H(3.4, 1.6, 8), length("size", "Diâmetro das saias", "Shed diameter", 0.34, 0.2, 0.5, step=0.01), length("stand", "Altura da base", "Stand height", 1.3, 0, 3, step=0.05), count("many", "Quantidade", "How many", 1, 1, 6), length("gap", "Distância entre eles", "Spacing", 1.6, 0.9, 4, step=0.05, when="many > 1"), switch("corona", "Anel anticorona", "Grading ring", True), switch("wire", "Conector com cabo", "Clamp with its cable", True), SKIN(), METAL("galvanised", "Base", "Stand")],
     [box("side", 0.3, "side", ["(i - (many - 1) / 2) * gap", 0, 0], "concrete_fair", ALL, count="many", round=0.02, hide="bottom"),
      # a small lattice stand: four angles and their braces, plates at both ends
@@ -429,7 +429,7 @@ stack = recipe("insulator_stack", "Post insulator", M + "isolador de pedestal de
 
 BAY = lambda q: dict(k=f"floor(i / {q})", q=f"i % {q}", xk="-w / 2 + bw * (k + 0.5)")
 bay = lambda q=1: dict(let=BAY(q), count=f"nb * {q}")
-cabinet = recipe("control_cabinet", "Control cabinet", M + "painel de comando de aço de 60 a 80 cm por porta, 1,80 a 2,20 m de altura, 40 a 80 cm de fundo, base de 10 cm, grau de proteção IP54 ou mais, botões entre 80 cm e 1,60 m do chão, porta que abre 120 graus", ["w", "h", "d + 0.12"],
+cabinet = recipe("control_cabinet", "Control cabinet", M + "steel control panel of 60 to 80 cm per door, 1.80 to 2.20 m high, 40 to 80 cm deep, base of 10 cm, protection rating IP54 or higher, buttons between 80 cm and 1.60 m above the ground, door that opens 120 degrees", ["w", "h", "d + 0.12"],
     [W(1.6, 0.6, 6), H(2.15, 1.4, 2.6), D(0.6, 0.35, 1.2), length("leaf", "Largura de cada porta", "Width of each door", 0.8, 0.5, 1, step=0.05), switch("rain", "Pingadeira para ficar ao tempo", "Rain hood, for outdoors", True), switch("duct", "Eletrodutos na lateral", "Conduits at the side", True), PAINTED("alu_white", "Painel", "Cabinet"), METAL("lacquer_graphite", "Base e fechos", "Plinth and handles")],
     [box("w - 0.02", 0.1, "d - 0.04", [0, 0, "zc"], "metal", ALL, round=0.004), box("w", "ht - 0.1", 0.02, [0, 0.1, "zc - d / 2 + 0.01"], "paint", ALL), box("0.02", "ht - 0.1", "d - 0.02", [f"{sg} * (w / 2 - 0.01)", 0.1, "zc + 0.01"], "paint", ALL, count=2, round=0.002), box("w - 0.04", 0.02, "d - 0.02", [0, "i == 0 ? 0.1 : ht - 0.02", "zc + 0.01"], "paint", ALL, count=2, hide="left right"), box(0.03, "ht - 0.14", 0.03, ["-w / 2 + bw * (i + 1)", 0.12, "zc + d / 2 - 0.02"], "paint", MID, count="nb - 1"), box("w - 0.05", "ht - 0.16", 0.01, [0, 0.13, "zc + d / 2 - 0.03"], "shadow_gap", FAR),
      on("rain", [prism("d + 0.12", [["-w / 2 - 0.05", "ht"], ["w / 2 + 0.05", "ht"], ["w / 2 + 0.05", "ht + 0.03"], [0, "h"], ["-w / 2 - 0.05", "ht + 0.03"]], [0, 0, 0], "paint", ALL, round=0.003)]), box(0.05, 0.05, 0.02, [f"{sx} * (w / 2 - 0.08)", "ht - 0.0", f"zc + {sz} * d * 0.35"], "steel", NEAR, count=4, when="!rain", round=0.006),

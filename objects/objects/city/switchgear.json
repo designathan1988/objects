@@ -3,7 +3,7 @@
  "name": {"pt": "Disjuntor", "en": "Circuit breaker"},
  "group": "city.power",
  "place": "ground",
- "source": "Medidas usuais: disjuntor a gás SF6 de 145 kV: três polos a cada 1,70 a 2,50 m, coluna de porcelana de 1,20 a 1,60 m sob a câmara de 1,20 a 1,50 m, estrutura de 2 a 2,50 m, altura total de 4,60 a 6,50 m; comando a mola em armário a 1 m do chão",
+ "source": "Usual sizes: SF6 gas circuit breaker of 145 kV: three poles every 1.70 to 2.50 m, porcelain column of 1.20 to 1.60 m under the chamber of 1.20 to 1.50 m, structure of 2 to 2.50 m, total height of 4.60 to 6.50 m; spring drive in a cabinet 1 m above the ground",
  "box": ["w", "h", "form == 0 ? 1.24 : d"],
  "over": 0.05,
  "loose": true,

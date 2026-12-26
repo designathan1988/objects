@@ -3,7 +3,7 @@
  "name": {"pt": "Platibanda", "en": "Parapet"},
  "group": "build.facade",
  "place": "facade",
- "source": "Medidas de mercado: platibanda de 60 cm a 1,50 m para esconder o telhado, espessura de 12 a 20 cm, pingadeira de 3 a 4 cm para cada lado, gárgula ou buzinote a cada 2,00 a 3,00 m",
+ "source": "Market sizes: parapet of 60 cm to 1.50 m to hide the roof, thickness of 12 to 20 cm, drip of 3 to 4 cm on each side, gargoyle or drain spout every 2.00 to 3.00 m",
  "box": ["w", "h", "d"],
  "mount": 3,
  "over": 0.32,

@@ -3,7 +3,7 @@
  "name": {"pt": "Cadeira odontológica", "en": "Dental chair"},
  "group": "interior.health",
  "place": "floor",
- "source": "Medidas de mercado: cadeira de 1,80 a 1,95 m deitada por 60 cm, assento de 40 a 80 cm do piso, encosto até 85 graus do assento; equipo com 4 a 6 pontas, refletor de 8.000 a 30.000 lux a 5.000 K em braço de 2 articulações, cuspideira de louça, área de 1,60 x 2,00 m",
+ "source": "Market sizes: chair of 1.80 to 1.95 m reclined by 60 cm, seat at 40 to 80 cm above the floor, back up to 85 degrees from the seat; delivery unit with 4 to 6 handpieces, light of 8,000 to 30,000 lux at 5,000 K on an arm with 2 joints, ceramic spittoon, area of 1.60 x 2.00 m",
  "box": ["w", "h", "l"],
  "clear": {"left": 0.6, "right": 0.9, "back": 0.6},
  "over": 0.04,

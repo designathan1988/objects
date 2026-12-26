@@ -3,7 +3,7 @@
  "name": {"pt": "Alambrado de quadra", "en": "Court fence"},
  "group": "city.sport",
  "place": "ground",
- "source": "Medidas de mercado: alambrado de 3 a 6 m de altura, tubo galvanizado de 2 a 2 1/2 pol. a cada 2,50 a 3,00 m, tela de 5 a 7,5 cm com fios de tensão a cada 50 a 60 cm, portão de 1,20 x 2,10 m, mureta de 30 a 60 cm, lona ou sombrite até 2,00 m contra vento, rede de cobertura de malha de 12 cm",
+ "source": "Market sizes: sports fence 3 to 6 m high, galvanised tube of 2 to 2 1/2 in. every 2.50 to 3.00 m, mesh of 5 to 7.5 cm with tension wires every 50 to 60 cm, gate of 1.20 x 2.10 m, low wall of 30 to 60 cm, canvas or shade cloth up to 2.00 m against wind, cover net with mesh of 12 cm",
  "box": ["w + 0.06", "h", "d + 0.06"],
  "over": 0.1,
  "loose": true,

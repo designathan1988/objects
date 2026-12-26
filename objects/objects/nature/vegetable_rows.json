@@ -3,7 +3,7 @@
  "name": {"pt": "Horta", "en": "Vegetable garden"},
  "group": "nature.plants",
  "place": "ground",
- "source": "Medidas usuais: canteiros de 30 a 50 cm entre linhas com terra erguida 10 a 15 cm; alface de 25 a 30 cm, repolho de 30 a 45 cm, cenoura com folhas de 25 a 35 cm, tomateiro de 1,00 a 1,80 m em estacas",
+ "source": "Usual sizes: beds with 30 to 50 cm between rows and soil raised 10 to 15 cm; lettuce of 25 to 30 cm, cabbage of 30 to 45 cm, carrot with leaves of 25 to 35 cm, tomato plant of 1.00 to 1.80 m on stakes",
  "box": ["w", "crop == 0 || crop == 4 ? h : 0.42", "d"],
  "over": 0.25,
  "loose": true,

@@ -3,7 +3,7 @@
  "name": {"pt": "Chaleira", "en": "Kettle"},
  "group": "interior.electronics",
  "place": "surface",
- "source": "Medidas de mercado: chaleira elétrica de 1,5 a 1,8 L: 15 a 17 cm de corpo, 22 a 25 cm de altura e 1.200 a 1.850 W; de fogão: 20 a 23 cm de diâmetro por 20 a 24 cm com a alça, 2 a 3 L",
+ "source": "Market sizes: electric kettle of 1.5 to 1.8 L: body of 15 to 17 cm, 22 to 25 cm high and 1,200 to 1,850 W; stovetop: 20 to 23 cm in diameter by 20 to 24 cm with the handle, 2 to 3 L",
  "box": ["w", "h", "w"],
  "mount": 0.9,
  "over": 0.05,

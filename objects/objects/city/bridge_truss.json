@@ -3,7 +3,7 @@
  "name": {"pt": "Ponte treliçada", "en": "Truss bridge"},
  "group": "city.bridges",
  "place": "ground",
- "source": "Medidas de mercado: treliça de aço com tabuleiro embaixo: vãos de 24 a 80 m, painéis de 4 a 6 m, altura de 5,50 a 9,00 m para passar caminhão ou trem, montantes e diagonais de 20 cm, chapas de nó, travessas em cada nó, pórtico na entrada; pilar entre dois vãos",
+ "source": "Market sizes: steel truss with the deck at the bottom: spans of 24 to 80 m, panels of 4 to 6 m, height of 5.50 to 9.00 m to let a lorry or train through, posts and diagonals of 20 cm, gusset plates, cross beams at each node, portal at the entrance; pier between two spans",
  "box": ["w", "h + tall + 0.17", "d"],
  "over": 0.5,
  "params": [

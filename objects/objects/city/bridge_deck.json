@@ -3,7 +3,7 @@
  "name": {"pt": "Tabuleiro", "en": "Bridge deck"},
  "group": "city.bridges",
  "place": "run",
- "source": "Medidas de mercado: laje de 20 a 25 cm sobre vigas I a cada 2,20 m, caixão ou laje maciça; altura total de 1/20 a 1/16 do vão; asfalto de 5 cm, barreira de concreto de 82 cm acima da pista, faixa de borda de 12 cm, ralos dos dois lados, transversinas a cada 5 m",
+ "source": "Market sizes: slab of 20 to 25 cm on I beams every 2.20 m, box girder or solid slab; total depth of 1/20 to 1/16 of the span; asphalt of 5 cm, concrete barrier 82 cm above the roadway, edge line of 12 cm, drains on both sides, diaphragms every 5 m",
  "box": ["len", "h + 0.82", "wide"],
  "over": 0.02,
  "loose": true,

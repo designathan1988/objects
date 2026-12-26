@@ -3,7 +3,7 @@
  "name": {"pt": "Trilho em rua", "en": "Street track"},
  "group": "city.rail",
  "place": "run",
- "source": "Medidas de mercado: bitola métrica de 1,00 m, padrão de 1,435 m e larga de 1,60 m (as três são usadas no Brasil), medida entre as faces internas dos boletos; trilho de fenda de 18 cm com gola de 36 mm, embutido em laje de concreto, faixa de 2,60 a 3,40 m com meio-fio de 15 cm, topo no nível da rua ou até 20 cm acima, juntas de borracha dos dois lados do trilho",
+ "source": "Market sizes: metre gauge of 1.00 m, standard of 1.435 m and broad of 1.60 m (all three are used in Brazil), measured between the inner faces of the rail heads; grooved rail of 18 cm with a 36 mm groove, embedded in a concrete slab, strip of 2.60 to 3.40 m with a kerb of 15 cm, top at street level or up to 20 cm above, rubber joints on both sides of the rail",
  "box": ["len", "h", "wd"],
  "below": 0.2,
  "over": 0.06,

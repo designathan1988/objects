@@ -3,7 +3,7 @@
  "name": {"pt": "Sibipiruna", "en": "Sibipiruna"},
  "group": "nature.trees",
  "place": "ground",
- "source": "Medidas usuais: sibipiruna de rua com 8 a 16 m de altura, copa arredondada de 8 a 14 m, tronco de 30 a 60 cm; espigas amarelas de agosto a novembro",
+ "source": "Usual sizes: street sibipiruna 8 to 16 m high, rounded crown of 8 to 14 m, trunk of 30 to 60 cm; yellow spikes from August to November",
  "box": ["w + 2 * abs(tan(lean)) * h", "h", "w"],
  "below": 0.06,
  "over": "0.3 + 0.65 * cs",

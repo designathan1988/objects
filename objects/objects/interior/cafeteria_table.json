@@ -3,7 +3,7 @@
  "name": {"pt": "Mesa de refeitório", "en": "Canteen table"},
  "group": "interior.school",
  "place": "floor",
- "source": "Medidas de mercado: mesa de refeitório com assentos presos: 60 cm de borda por pessoa, tampo de 75 cm a 75 cm do piso, banco de 30 cm a 45 cm do piso, 1,50 a 1,60 m de fundo no total, uma estrutura a cada 1,50 m",
+ "source": "Market sizes: canteen table with attached seats: 60 cm of edge per person, top of 75 cm at 75 cm above the floor, bench of 30 cm at 45 cm above the floor, 1.50 to 1.60 m deep in total, one frame every 1.50 m",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.6, "back": 0.6},
  "over": "seats == 2 ? 0.12 : trays ? 0.1 : 0.02",

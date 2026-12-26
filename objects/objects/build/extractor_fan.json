@@ -3,7 +3,7 @@
  "name": {"pt": "Exaustor", "en": "Extractor fan"},
  "group": "build.systems",
  "place": "wall",
- "source": "Medidas de mercado: exaustor axial de 20 a 100 cm, moldura 6 a 10 cm maior que a hélice, motor de 1.100 a 1.750 rpm; doméstico, veneziana de 15 a 30 cm que fecha sozinha; a 30 cm ou menos do teto",
+ "source": "Market sizes: axial extractor fan of 20 to 100 cm, frame 6 to 10 cm larger than the propeller, motor of 1,100 to 1,750 rpm; domestic, louvre of 15 to 30 cm that closes by itself; 30 cm or less from the ceiling",
  "box": ["w", "h", "d"],
  "mount": 2.0,
  "over": 0.03,

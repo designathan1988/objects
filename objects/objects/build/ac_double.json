@@ -3,7 +3,7 @@
  "name": {"pt": "Condensadora comercial", "en": "Commercial condensing unit"},
  "group": "build.systems",
  "place": "wall",
- "source": "Medidas de mercado: condensadora de dois ventiladores de 36.000 a 60.000 BTU/h: 90 cm a 1,10 m por 1,20 a 1,60 m e 32 a 42 cm; 10 cm entre unidades, 15 cm atrás e 1,00 m na frente; calços antivibração",
+ "source": "Market sizes: two-fan condensing unit of 36,000 to 60,000 BTU/h: 90 cm to 1.10 m by 1.20 to 1.60 m and 32 to 42 cm; 10 cm between units, 15 cm behind and 1.00 m in front; anti-vibration pads",
  "box": ["w", "h", "d"],
  "clear": {"front": 1},
  "against": "outside",

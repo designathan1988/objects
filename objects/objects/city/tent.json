@@ -3,7 +3,7 @@
  "name": {"pt": "Tenda", "en": "Party tent"},
  "group": "city.events",
  "place": "ground",
- "source": "Medidas de mercado: tenda de 3,00 x 3,00 a 10,00 x 10,00 m por módulo, pé-direito de 2,40 a 3,00 m, bico a 4,50 a 6,00 m, sanefa de 25 a 30 cm em ondas, estacas de 60 cm com cinta a 45 graus",
+ "source": "Market sizes: tent of 3.00 x 3.00 to 10.00 x 10.00 m per module, clear height of 2.40 to 3.00 m, peak at 4.50 to 6.00 m, scalloped valance of 25 to 30 cm, stakes of 60 cm with a strap at 45 degrees",
  "box": ["w", "h", "d"],
  "below": 0.07,
  "over": 0.05,

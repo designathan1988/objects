@@ -3,7 +3,7 @@
  "name": {"pt": "Cortina", "en": "Curtain"},
  "group": "interior.decor",
  "place": "surface",
- "source": "Medidas de mercado: cortina de 1,20 a 5,00 m de largura e 2,20 a 2,80 m de altura, tecido com o dobro da largura em pregas, bainha de 8 a 10 cm a 1 cm do piso, varão de 19 a 28 mm a 8-10 cm da parede com argolas, suporte a cada 1,50 a 2,00 m",
+ "source": "Market sizes: curtain 1.20 to 5.00 m wide and 2.20 to 2.80 m high, fabric with twice the width in pleats, hem of 8 to 10 cm at 1 cm above the floor, rod of 19 to 28 mm at 8-10 cm from the wall with rings, a bracket every 1.50 to 2.00 m",
  "box": ["w", "h", 0.14],
  "against": "inside",
  "mount": "up",

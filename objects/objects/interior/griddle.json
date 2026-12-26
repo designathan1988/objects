@@ -3,7 +3,7 @@
  "name": {"pt": "Chapa", "en": "Griddle"},
  "group": "interior.restaurant",
  "place": "floor",
- "source": "Medidas de mercado: chapa de 60 cm a 1,20 m por 50 a 70 cm em aço de 10 a 20 mm, borda de proteção de 8 a 12 cm, um comando a cada 30 a 40 cm, altura de trabalho de 85 a 92 cm",
+ "source": "Market sizes: griddle of 60 cm to 1.20 m by 50 to 70 cm in steel of 10 to 20 mm, splash guard of 8 to 12 cm, one control every 30 to 40 cm, working height of 85 to 92 cm",
  "box": ["w", "h + 0.12", "d"],
  "clear": {"front": 0.9},
  "over": 0.03,

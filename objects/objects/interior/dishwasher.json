@@ -3,7 +3,7 @@
  "name": {"pt": "Lava-louças", "en": "Dishwasher"},
  "group": "interior.kitchen",
  "place": "floor",
- "source": "Medidas de mercado: 60 x 60 x 82 a 87 cm para 14 serviços, 45 cm de largura para 9 a 10; nicho com folga de 5 mm; pés de 5 cm; porta que desce até a horizontal",
+ "source": "Market sizes: 60 x 60 x 82 to 87 cm for 14 place settings, 45 cm wide for 9 to 10; niche with a gap of 5 mm; feet of 5 cm; door that drops to horizontal",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.8},
  "over": "top_ ? 0.05 : 0.065",

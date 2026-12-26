@@ -3,7 +3,7 @@
  "name": {"pt": "Pergolado", "en": "Pergola"},
  "group": "build.lot_leisure",
  "place": "ground",
- "source": "Medidas de mercado: pilares de 10 a 15 cm a cada 2,50 a 3,50 m, pé-direito de 2,20 a 2,80 m, vigas duplas de 5 x 15 cm, caibros de 5 x 15 cm a cada 30 a 60 cm com ponta de 30 a 40 cm em balanço",
+ "source": "Market sizes: posts of 10 to 15 cm every 2.50 to 3.50 m, headroom of 2.20 to 2.80 m, double beams of 5 x 15 cm, rafters of 5 x 15 cm every 30 to 60 cm with ends overhanging by 30 to 40 cm",
  "box": ["w", "h", "d"],
  "over": "cover == 2 ? 0.55 : 0.012",
  "loose": true,

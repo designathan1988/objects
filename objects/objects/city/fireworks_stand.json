@@ -3,7 +3,7 @@
  "name": {"pt": "Base de fogos", "en": "Fireworks base"},
  "group": "city.events",
  "place": "ground",
- "source": "Medidas de mercado: estantes de madeira com 5 a 10 morteiros de 75 a 100 mm por 40 a 90 cm, tubos afastados 5 cm, leque de até 15 graus, disparo elétrico por central a distância, área isolada por fita e cones",
+ "source": "Market sizes: wooden racks with 5 to 10 mortars of 75 to 100 mm by 40 to 90 cm, tubes 5 cm apart, fan of up to 15 degrees, electric firing from a remote control unit, area closed off by tape and cones",
  "box": ["w", "0.12 + h + 0.1", "d + 0.9"],
  "clear": {"front": 3, "back": 3, "left": 3, "right": 3},
  "over": 0.2,

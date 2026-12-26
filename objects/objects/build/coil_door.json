@@ -3,7 +3,7 @@
  "name": {"pt": "Porta de enrolar", "en": "Rolling shutter"},
  "group": "build.doors",
  "place": "opening",
- "source": "Medidas de mercado: lâmina de 7,5 a 10 cm, guia lateral de 5 a 8 cm, tambor de 25 a 40 cm acima do vão",
+ "source": "Market sizes: slat of 7.5 to 10 cm, side guide of 5 to 8 cm, drum of 25 to 40 cm above the opening",
  "box": ["w + 0.16", "h + drum", "wall + 2 * drum + 0.08"],
  "cut": {"w": "w", "h": "h"},
  "loose": true,

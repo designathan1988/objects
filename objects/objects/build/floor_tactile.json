@@ -3,7 +3,7 @@
  "name": {"pt": "Piso tátil", "en": "Tactile paving"},
  "group": "build.finishes",
  "place": "area",
- "source": "ABNT NBR 16537: placa de 25 x 25 cm; alerta com relevos tronco-cônicos de 3 a 5 mm e 24 a 28 mm de base, direcional com barras de 30 a 40 mm; faixa de 25 a 60 cm, com contraste de cor",
+ "source": "ABNT NBR 16537: tile of 25 x 25 cm; warning with truncated-cone studs of 3 to 5 mm and 24 to 28 mm at the base, directional with bars of 30 to 40 mm; strip of 25 to 60 cm, with colour contrast",
  "box": ["w", "0.014", "d"],
  "fixed": "y",
  "over": 0.004,

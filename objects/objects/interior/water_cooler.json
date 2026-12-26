@@ -3,7 +3,7 @@
  "name": {"pt": "Bebedouro de galão", "en": "Water cooler"},
  "group": "interior.office",
  "place": "floor",
- "source": "Medidas de mercado: bebedouro de coluna de 31 x 33 cm e cerca de 1,00 m de altura, galão de 20 litros com 27 cm de diâmetro por 38 cm, torneiras a 80 cm do piso",
+ "source": "Market sizes: column water dispenser of 31 x 33 cm and about 1.00 m high, 20 litre bottle 27 cm in diameter by 38 cm, taps 80 cm above the floor",
  "box": ["w", "h + 0.37", "d"],
  "clear": {"front": 0.6},
  "over": 0.095,

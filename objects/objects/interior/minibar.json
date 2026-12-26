@@ -3,7 +3,7 @@
  "name": {"pt": "Frigobar", "en": "Minibar"},
  "group": "interior.hotel_bank",
  "place": "floor",
- "source": "Medidas de mercado: frigobar de 40 a 50 cm de largura, 42 a 50 cm de fundo e 50 a 85 cm de altura, 30 a 80 L, porta reversível de 4 cm, silencioso por absorção; bandeja com copos e petiscos em cima",
+ "source": "Market sizes: minibar 40 to 50 cm wide, 42 to 50 cm deep and 50 to 85 cm high, 30 to 80 L, reversible door of 4 cm, silent by absorption; tray with glasses and snacks on top",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.5},
  "over": "tray ? 0.11 : 0.03",

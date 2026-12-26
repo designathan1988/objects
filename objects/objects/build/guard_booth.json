@@ -3,7 +3,7 @@
  "name": {"pt": "Guarita", "en": "Guard booth"},
  "group": "build.lot_access",
  "place": "ground",
- "source": "Medidas de mercado: guarita de 1,50 x 1,50 a 2,50 x 2,50 m por 2,50 a 2,80 m, janela em três lados com peitoril de 90 cm a 1,00 m, porta de 80 cm, bancada a 75 cm, beiral de 15 a 25 cm",
+ "source": "Market sizes: guardhouse of 1.50 x 1.50 to 2.50 x 2.50 m by 2.50 to 2.80 m, window on three sides with the sill at 90 cm to 1.00 m, door of 80 cm, counter at 75 cm, eaves of 15 to 25 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.6},
  "over": "roof == 1 ? 0.1 : 0.03",

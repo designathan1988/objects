@@ -3,7 +3,7 @@
  "name": {"pt": "Bancada de laboratório", "en": "Laboratory bench"},
  "group": "interior.school",
  "place": "floor",
- "source": "Medidas de mercado: bancada de laboratório a 90 cm do piso com 75 cm de fundo (um lado) ou 1,50 m (dois lados), tampo de granito ou resina, 80 a 90 cm por aluno, cuba de 42 x 38 cm, prateleira de reagentes a 35 cm do tampo, banqueta a 62 cm",
+ "source": "Market sizes: laboratory bench 90 cm above the floor and 75 cm deep (one side) or 1.50 m (two sides), granite or resin top, 80 to 90 cm per pupil, sink of 42 x 38 cm, reagent shelf 35 cm above the top, stool at 62 cm",
  "box": ["w", "h + (rack ? 0.8 : 0)", "d"],
  "clear": {"front": 0.9, "back": "sides_n == 2 ? 0.9 : 0"},
  "over": "max(rack ? 0.04 : 0.39, stools ? 0.17 : 0)",

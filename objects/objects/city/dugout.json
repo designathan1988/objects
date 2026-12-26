@@ -3,7 +3,7 @@
  "name": {"pt": "Banco de reservas", "en": "Dugout"},
  "group": "city.sport",
  "place": "ground",
- "source": "Medidas de mercado: abrigo de reservas de 4 a 10 m para 8 a 18 pessoas, 2,00 a 2,30 m de altura por 1,40 a 1,80 m de fundo, arcos de aço a cada 1,00 m, policarbonato de 4 a 6 mm, poltronas de 50 cm a 43 cm do piso, estrado sobre o gramado",
+ "source": "Market sizes: team shelter of 4 to 10 m for 8 to 18 people, 2.00 to 2.30 m high by 1.40 to 1.80 m deep, steel arches every 1.00 m, polycarbonate of 4 to 6 mm, seats of 50 cm at 43 cm above the floor, duckboard over the grass",
  "box": ["w", "h", "d"],
  "clear": {"front": 1},
  "over": 0.04,

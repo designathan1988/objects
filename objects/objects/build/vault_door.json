@@ -3,7 +3,7 @@
  "name": {"pt": "Porta de cofre", "en": "Vault door"},
  "group": "build.doors",
  "place": "opening",
- "source": "Medidas de mercado: porta redonda de 1,80 a 2,40 m por 30 a 60 cm de aço, 12 a 24 pinos, volante de 40 a 50 cm",
+ "source": "Market sizes: round door of 1.80 to 2.40 m by 30 to 60 cm of steel, 12 to 24 bolts, wheel of 40 to 50 cm",
  "box": ["w", "h", "wall + 0.6"],
  "cut": {"w": "w", "h": "h"},
  "clear": {"front": "2 * r"},

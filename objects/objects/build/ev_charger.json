@@ -3,7 +3,7 @@
  "name": {"pt": "Estação de recarga", "en": "Charging station"},
  "group": "build.lot_access",
  "place": "ground",
- "source": "Medidas de mercado: totem de carga CA de 7 a 22 kW com 1,30 a 1,80 m de altura, 35 a 45 cm de largura, tela a 1,30 m, conector tipo 2 e cabo de 4 a 5 m, base de concreto",
+ "source": "Market sizes: AC charging post of 7 to 22 kW, 1.30 to 1.80 m high, 35 to 45 cm wide, screen at 1.30 m, type 2 connector and cable of 4 to 5 m, concrete base",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.9},
  "over": "guard ? 0.35 : 0.14",

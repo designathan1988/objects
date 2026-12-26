@@ -3,7 +3,7 @@
  "name": {"pt": "Capim ornamental", "en": "Ornamental grass"},
  "group": "nature.plants",
  "place": "ground",
- "source": "Medidas usuais: capim-dos-pampas de 1,50 a 3,00 m com plumas de 40 a 70 cm, capim-do-texas de 0,70 a 1,20 m com espigas de 15 a 25 cm, folhas finas que caem em arco",
+ "source": "Usual sizes: pampas grass of 1.50 to 3.00 m with plumes of 40 to 70 cm, fountain grass of 0.70 to 1.20 m with spikes of 15 to 25 cm, thin blades that arch over",
  "box": ["w", "h", "w"],
  "over": "0.2 + 0.1 * h",
  "loose": true,

@@ -3,7 +3,7 @@
  "name": {"pt": "Píer", "en": "Timber pier"},
  "group": "city.waterfront",
  "place": "run",
- "source": "Medidas de mercado: píer de 1,20 a 6,00 m de largura, tábuas de 14 a 15 cm por 4,5 cm com fresta de 1 cm, estacas de 20 a 22 cm a cada 2,50 a 3,50 m, contraventadas em X; guarda-corpo de 1,10 m (NBR 9050 pede piso firme e largura livre de 1,20 m)",
+ "source": "Market sizes: pier 1.20 to 6.00 m wide, boards of 14 to 15 cm by 4.5 cm with a gap of 1 cm, piles of 20 to 22 cm every 2.50 to 3.50 m, X-braced; guard rail of 1.10 m (NBR 9050 requires a firm floor and a clear width of 1.20 m)",
  "box": ["len", "ph + (lamps ? (rail == 1 ? 1.34 : 0.26) : rail == 1 ? 1.13 : 0.03)", "w"],
  "below": "deep",
  "over": 0.1,

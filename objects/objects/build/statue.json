@@ -3,7 +3,7 @@
  "name": {"pt": "Estátua", "en": "Statue"},
  "group": "build.lot_leisure",
  "place": "ground",
- "source": "Medidas de mercado: peças de jardim de 60 cm a 1,60 m sobre pedestal de 40 cm a 1,00 m; formas próprias, sem modelo de obra existente",
+ "source": "Market sizes: garden pieces of 60 cm to 1.60 m on a pedestal of 40 cm to 1.00 m; original shapes, not modelled on any existing work",
  "box": ["max(pw + 0.1, reach)", "h", "max(pw + 0.1, reach)"],
  "over": 0.05,
  "loose": true,

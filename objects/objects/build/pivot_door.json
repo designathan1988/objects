@@ -3,7 +3,7 @@
  "name": {"pt": "Porta pivotante", "en": "Pivot door"},
  "group": "build.doors",
  "place": "opening",
- "source": "Medidas de mercado: folha de 1,00 a 1,80 m por 2,10 a 3,20 m e 45 a 60 mm, eixo a 20-30 cm da borda, puxador de 60 cm a 2 m",
+ "source": "Market sizes: leaf of 1.00 to 1.80 m by 2.10 to 3.20 m and 45 to 60 mm, pivot 20-30 cm from the edge, pull handle of 60 cm to 2 m",
  "box": ["w", "h", "max(wall, 0.18)"],
  "cut": {"w": "w", "h": "h"},
  "clear": {"front": "w", "back": "w"},

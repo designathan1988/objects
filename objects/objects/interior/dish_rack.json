@@ -3,7 +3,7 @@
  "name": {"pt": "Escorredor", "en": "Dish drainer"},
  "group": "interior.restaurant",
  "place": "floor",
- "source": "Medidas de mercado: estante escorredora de 90 cm a 1,20 m por 35 a 45 cm e 1,60 a 1,80 m, um nível a cada 35 a 42 cm, prato de 26 cm a cada 4 a 5 cm, copo virado para baixo; de bancada com 50 a 90 cm",
+ "source": "Market sizes: draining rack of 90 cm to 1.20 m by 35 to 45 cm and 1.60 to 1.80 m, one level every 35 to 42 cm, plate of 26 cm every 4 to 5 cm, glass turned upside down; countertop type of 50 to 90 cm",
  "box": ["w", "ht", "d"],
  "clear": {"front": 0.6},
  "over": 0.03,

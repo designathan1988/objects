@@ -3,7 +3,7 @@
  "name": {"pt": "Saboneteira", "en": "Soap dispenser"},
  "group": "interior.bathroom",
  "place": "floor",
- "source": "Medidas de mercado: saboneteira de parede de 10 a 14 cm por 18 a 28 cm e 9 a 12 cm de fundo para 400 a 1.000 ml, a 1,00-1,20 m do piso (NBR 9050: entre 80 cm e 1,20 m); frasco de 250 a 400 ml; prato de 12 a 15 cm",
+ "source": "Market sizes: wall soap dispenser of 10 to 14 cm by 18 to 28 cm and 9 to 12 cm deep for 400 to 1,000 ml, at 1.00-1.20 m above the floor (NBR 9050: between 80 cm and 1.20 m); bottle of 250 to 400 ml; dish of 12 to 15 cm",
  "box": ["bw", "hh", "d"],
  "clear": {"front": 0.4},
  "against": "inside",

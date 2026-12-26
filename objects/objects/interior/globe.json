@@ -3,7 +3,7 @@
  "name": {"pt": "Globo", "en": "Globe"},
  "group": "interior.school",
  "place": "floor",
- "source": "Medidas de mercado: globo de mesa de 25 a 30 cm de diâmetro e globo de biblioteca de 40 a 60 cm sobre pedestal de 90 cm a 1,10 m; eixo inclinado 23,4 graus; terras inventadas",
+ "source": "Market sizes: desk globe of 25 to 30 cm in diameter and library globe of 40 to 60 cm on a pedestal of 90 cm to 1.10 m; axis tilted 23.4 degrees; invented lands",
  "box": ["w", "tall_", "w"],
  "over": 0.02,
  "loose": true,

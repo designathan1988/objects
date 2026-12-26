@@ -3,7 +3,7 @@
  "name": {"pt": "Barreira plástica", "en": "Water-filled barrier"},
  "group": "city.barriers",
  "place": "run",
- "source": "Medidas de mercado: barreira de polietileno de 1,00 a 2,00 m por 80 cm a 1,10 m de altura e 40 a 60 cm de base, encaixe macho e fêmea com pino, bocal de enchimento de 10 cm no topo, dreno na base, 10 a 20 kg vazia e 200 a 600 kg cheia",
+ "source": "Market sizes: polyethylene barrier of 1.00 to 2.00 m by 80 cm to 1.10 m high and 40 to 60 cm at the base, male and female joint with a pin, filling mouth of 10 cm at the top, drain at the base, 10 to 20 kg empty and 200 to 600 kg full",
  "box": ["len", "h", "d"],
  "over": 0.035,
  "loose": true,

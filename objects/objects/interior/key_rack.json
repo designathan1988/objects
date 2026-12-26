@@ -3,7 +3,7 @@
  "name": {"pt": "Quadro de chaves", "en": "Key rack"},
  "group": "interior.hotel_bank",
  "place": "floor",
- "source": "Medidas de mercado: quadro de chaves de recepção de 60 cm a 1,40 m por 45 a 90 cm, um gancho a cada 9 a 12 cm e fileira a cada 13 a 16 cm, chaveiro com o número do quarto de 4 x 7 cm, na parede com a base a 1,20 m do piso",
+ "source": "Market sizes: reception key board of 60 cm to 1.40 m by 45 to 90 cm, a hook every 9 to 12 cm and a row every 13 to 16 cm, key tag with the room number of 4 x 7 cm, on the wall with the bottom at 1.20 m above the floor",
  "box": ["w", "h", 0.075],
  "against": "inside",
  "mount": 1.2,

@@ -3,7 +3,7 @@
  "name": {"pt": "Cupinzeiro", "en": "Termite mound"},
  "group": "nature.ground",
  "place": "ground",
- "source": "Medidas usuais: cupinzeiro do cerrado de 40 cm a 2,50 m de altura e 0,60 a 2 m de base, terra vermelha endurecida, sulcos de chuva, torres menores encostadas",
+ "source": "Usual sizes: cerrado termite mound 40 cm to 2.50 m high and 0.60 to 2 m at the base, hardened red earth, rain furrows, smaller towers leaning against it",
  "box": ["w", "h", "d"],
  "below": 0.06,
  "over": "0.3 + 0.16 * max(w, d)",

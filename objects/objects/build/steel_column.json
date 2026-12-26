@@ -3,7 +3,7 @@
  "name": {"pt": "Pilar metálico", "en": "Steel column"},
  "group": "build.structure",
  "place": "structure",
- "source": "ABNT NBR 8800: perfil W, HP ou tubo de 10 a 40 cm, chapa de base de 16 a 32 mm com 4 chumbadores",
+ "source": "ABNT NBR 8800: W or HP section or tube of 10 to 40 cm, base plate of 16 to 32 mm with 4 anchor bolts",
  "box": ["w + 0.14", "h", "w + 0.14"],
  "params": [
   {"id": "w", "name": {"pt": "Largura do perfil", "en": "Section width"}, "type": "length", "unit": "m", "min": 0.08, "max": 0.6, "step": 0.001, "default": 0.2, "handle": {"axis": "r", "still": "middle"}},

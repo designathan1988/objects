@@ -3,7 +3,7 @@
  "name": {"pt": "Torre de alta tensão", "en": "Transmission tower"},
  "group": "city.power",
  "place": "ground",
- "source": "Medidas usuais: torre de suspensão treliçada de 24 a 60 m, base de 5 a 12 m, três níveis de braços a cada 3,50 a 6 m, cadeia de 5 discos em 69 kV, 9 em 138 kV e 14 em 230 kV (disco de 254 mm a cada 146 mm); sapata de concreto em cada pé",
+ "source": "Usual sizes: lattice suspension tower of 24 to 60 m, base of 5 to 12 m, three levels of arms every 3.50 to 6 m, string of 5 discs at 69 kV, 9 at 138 kV and 14 at 230 kV (254 mm disc every 146 mm); concrete footing at each leg",
  "box": ["w + 0.9", "h", "max(w + 0.9, reach + 0.2)"],
  "over": 0.4,
  "loose": true,

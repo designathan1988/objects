@@ -3,7 +3,7 @@
  "name": {"pt": "Torre de resfriamento", "en": "Cooling tower"},
  "group": "city.power",
  "place": "ground",
- "source": "Medidas usuais: torre de tiragem natural em casca hiperbólica de concreto: 60 a 165 m de altura, base de 50 a 120 m, garganta a 3/4 da altura com 60% da base, casca de 16 a 30 cm com o pé e a borda mais grossos, entrada de ar de 6 a 10 m sobre colunas inclinadas, bacia de água fria de 2 m",
+ "source": "Usual sizes: natural draught tower with a hyperbolic concrete shell: 60 to 165 m high, base of 50 to 120 m, throat at 3/4 of the height with 60% of the base, shell of 16 to 30 cm with a thicker foot and rim, air inlet of 6 to 10 m on slanted columns, cold water basin of 2 m",
  "box": ["w", "h", "w"],
  "over": 8.2,
  "loose": true,

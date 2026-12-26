@@ -3,7 +3,7 @@
  "name": {"pt": "Poste de iluminação", "en": "Street lamp"},
  "group": "city.lamps",
  "place": "ground",
- "source": "Medidas de mercado: poste cônico de aço de 6 a 12 m, braço de 1 a 3 m, luminária LED de 60 a 250 W ou de sódio de 100 a 400 W, espaço entre postes de 3 a 4 vezes a altura",
+ "source": "Market sizes: tapered steel pole of 6 to 12 m, arm of 1 to 3 m, LED luminaire of 60 to 250 W or sodium of 100 to 400 W, poles spaced 3 to 4 times their height",
  "box": ["0.5", "h", "deep"],
  "fixed": "x",
  "over": 0.05,

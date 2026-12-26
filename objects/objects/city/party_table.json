@@ -3,7 +3,7 @@
  "name": {"pt": "Mesa de festa", "en": "Party table"},
  "group": "city.events",
  "place": "ground",
- "source": "Medidas de mercado: mesa de festa de 1,60 a 3,00 m por 70 a 90 cm e 75 cm de altura, toalha até o chão, bolo de três andares com 16 a 30 cm, 4 a 6 doces por pessoa, painel redondo de 1,50 a 2,00 m atrás",
+ "source": "Market sizes: party table of 1.60 to 3.00 m by 70 to 90 cm and 75 cm high, cloth down to the ground, three-tier cake of 16 to 30 cm, 4 to 6 sweets per person, round panel of 1.50 to 2.00 m behind",
  "box": ["w", "panel ? 2.24 : 1.33", "d + (panel ? 0.42 : 0) + (gifts ? 0.4 : 0)"],
  "clear": {"front": 0.9},
  "fixed": "y",

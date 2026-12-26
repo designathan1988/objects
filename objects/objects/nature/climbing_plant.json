@@ -3,7 +3,7 @@
  "name": {"pt": "Trepadeira", "en": "Climbing plant"},
  "group": "nature.plants",
  "place": "ground",
- "source": "Medidas usuais: treliça de 1,00 a 2,40 m com ripas a cada 15 a 25 cm, arco de jardim de 1,20 a 2,00 m por 2,10 a 2,60 m, primavera, alamanda ou jasmim com folhas de 3 a 8 cm",
+ "source": "Usual sizes: trellis of 1.00 to 2.40 m with slats every 15 to 25 cm, garden arch of 1.20 to 2.00 m by 2.10 to 2.60 m, bougainvillea, allamanda or jasmine with leaves of 3 to 8 cm",
  "box": ["w", "h", "support == 0 ? 0.36 : d"],
  "over": "0.04 + 0.68 * size_",
  "loose": true,

@@ -3,7 +3,7 @@
  "name": {"pt": "Painéis solares", "en": "Solar panels"},
  "group": "build.roof_gear",
  "place": "roof",
- "source": "Medidas de mercado: módulo de 72 a 144 células com 1,00 a 1,15 m por 2,00 a 2,28 m e 35 mm de moldura; inclinação de 5 a 25 graus; 0,21 kWp por m2; corredor de 60 cm entre fileiras",
+ "source": "Market sizes: module of 72 to 144 cells measuring 1.00 to 1.15 m by 2.00 to 2.28 m with a 35 mm frame; tilt of 5 to 25 degrees; 0.21 kWp per m2; aisle of 60 cm between rows",
  "box": ["w", "h", "d"],
  "over": 0.045,
  "params": [

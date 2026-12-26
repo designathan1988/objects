@@ -3,7 +3,7 @@
  "name": {"pt": "Armário de telefonia", "en": "Telephone cabinet"},
  "group": "city.telecom",
  "place": "ground",
- "source": "Medidas de mercado: armário de rua de 75 cm a 1,80 m de largura, 1,10 a 1,60 m de altura e 30 a 50 cm de fundo, chapa de alumínio ou poliéster, soco de concreto de 20 cm, duas portas com venezianas e fecho de três pontos, blocos de conexão, módulos óticos e ventiladores dentro",
+ "source": "Market sizes: street cabinet 75 cm to 1.80 m wide, 1.10 to 1.60 m high and 30 to 50 cm deep, aluminium sheet or polyester, concrete plinth of 20 cm, two doors with louvres and a three-point lock, connection blocks, optical modules and fans inside",
  "box": ["w + 0.1", "h", "d + 0.08"],
  "clear": {"front": 0.9},
  "over": 0.04,

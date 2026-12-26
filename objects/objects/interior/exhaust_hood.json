@@ -3,7 +3,7 @@
  "name": {"pt": "Coifa industrial", "en": "Exhaust hood"},
  "group": "interior.restaurant",
  "place": "floor",
- "source": "Medidas de mercado: coifa com 10 a 15 cm além do equipamento de cada lado, borda inferior a 1,90-2,10 m do piso, filtro inercial de 50 x 50 cm a 45-60 graus, calha de gordura, duto de 30 a 45 cm",
+ "source": "Market sizes: hood with 10 to 15 cm beyond the equipment on each side, lower edge 1.90-2.10 m above the floor, baffle filter of 50 x 50 cm at 45-60 degrees, grease trough, duct of 30 to 45 cm",
  "box": ["w", "h + pipe", "d"],
  "below": 0.05,
  "against": "inside",

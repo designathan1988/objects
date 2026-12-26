@@ -3,7 +3,7 @@
  "name": {"pt": "Armário de banheiro", "en": "Bathroom cabinet"},
  "group": "interior.bathroom",
  "place": "floor",
- "source": "Medidas de mercado: armário de parede de 40 cm a 1,50 m por 60 a 80 cm de altura e 12 a 18 cm de fundo, centro do espelho a 1,60 m do piso, portas de 30 a 50 cm, prateleiras a cada 18 a 25 cm",
+ "source": "Market sizes: wall cabinet of 40 cm to 1.50 m by 60 to 80 cm high and 12 to 18 cm deep, centre of the mirror at 1.60 m above the floor, doors of 30 to 50 cm, shelves every 18 to 25 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.6},
  "against": "inside",

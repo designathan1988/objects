@@ -3,7 +3,7 @@
  "name": {"pt": "Tambor", "en": "Drum"},
  "group": "interior.industry",
  "place": "floor",
- "source": "Medidas de mercado: tambor de aço de 200 litros com 58,5 cm de diâmetro e 88 cm de altura, 2 frisos de rolagem, bocas de 2 e 3/4 de polegada; bombona plástica de 60 a 98 cm; palete de contenção com 15 a 30 cm de altura",
+ "source": "Market sizes: steel drum of 200 litres, 58.5 cm in diameter and 88 cm high, 2 rolling hoops, openings of 2 and 3/4 inch; plastic drum of 60 to 98 cm; spill pallet 15 to 30 cm high",
  "box": ["w", "base_ + h", "d"],
  "over": "pump && form != 1 ? 0.4 : 0.03",
  "loose": true,

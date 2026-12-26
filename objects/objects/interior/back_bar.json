@@ -3,7 +3,7 @@
  "name": {"pt": "Prateleira de bar", "en": "Back bar"},
  "group": "interior.restaurant",
  "place": "floor",
- "source": "Medidas de mercado: estante de bar de 1,20 a 4,00 m por 40 a 50 cm e 2,10 a 2,40 m de altura, balcão a 90-95 cm, prateleira de 25 cm a cada 32 a 38 cm, garrafa de 28 a 33 cm",
+ "source": "Market sizes: back bar of 1.20 to 4.00 m by 40 to 50 cm and 2.10 to 2.40 m high, counter at 90-95 cm, shelf of 25 cm every 32 to 38 cm, bottle of 28 to 33 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.9},
  "over": 0.035,

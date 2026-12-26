@@ -3,7 +3,7 @@
  "name": {"pt": "Jardineira", "en": "Planter"},
  "group": "build.lot_leisure",
  "place": "ground",
- "source": "Medidas de mercado: de 40 cm a 2 m por 40 a 60 cm de altura, parede de 4 a 6 cm em concreto ou 2,5 cm em madeira, terra 4 cm abaixo da borda",
+ "source": "Market sizes: from 40 cm to 2 m by 40 to 60 cm high, wall of 4 to 6 cm in concrete or 2.5 cm in wood, soil 4 cm below the rim",
  "box": ["w", "h + tall", "form == 1 ? w : d"],
  "over": "max(0.24, plant == 2 ? tall * 0.36 : 0)",
  "loose": true,

@@ -3,7 +3,7 @@
  "name": {"pt": "Refletor", "en": "Floodlight"},
  "group": "city.lamps",
  "place": "ground",
- "source": "Medidas de mercado: refletor LED de 100 a 500 W com 25 a 60 cm, poste de quadra de 6 a 10 m, tripé de obra de 1 a 5 m, inclinação de 20 a 60 graus abaixo do horizonte",
+ "source": "Market sizes: LED floodlight of 100 to 500 W measuring 25 to 60 cm, sports court pole of 6 to 10 m, work site tripod of 1 to 5 m, tilt of 20 to 60 degrees below the horizon",
  "box": ["max(max(wide, 0.5), mount * 1.8 * spread)", "h", "max(max(0.5, 2 * z0 + 0.4), mount * 2 * spread)"],
  "fixed": "z",
  "over": 0.12,

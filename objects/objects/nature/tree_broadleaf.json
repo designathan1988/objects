@@ -3,7 +3,7 @@
  "name": {"pt": "Árvore de copa larga", "en": "Broadleaf tree"},
  "group": "nature.trees",
  "place": "ground",
- "source": "Medidas usuais: árvore de copa larga de rua, 4 a 15 m de altura, copa de 3 a 12 m, primeiro galho a 1,80 m ou mais sobre a calçada",
+ "source": "Usual sizes: broad-crowned street tree, 4 to 15 m high, crown of 3 to 12 m, first branch 1.80 m or more above the pavement",
  "box": ["w + 2 * abs(tan(lean)) * h", "h", "w"],
  "below": 0.06,
  "over": "0.3 + 0.65 * cs",

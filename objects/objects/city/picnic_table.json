@@ -3,7 +3,7 @@
  "name": {"pt": "Mesa de piquenique", "en": "Picnic table"},
  "group": "city.park",
  "place": "ground",
- "source": "Medidas de mercado: tampo a 77 cm por 74 cm de largura, bancos a 45 cm por 25 cm, 60 cm por pessoa; ponta livre de 55 cm para cadeira de rodas (ABNT NBR 9050: vão livre de 73 cm sob o tampo)",
+ "source": "Market sizes: top at 77 cm by 74 cm wide, benches at 45 cm by 25 cm, 60 cm per person; free end of 55 cm for a wheelchair (ABNT NBR 9050: clear space of 73 cm under the top)",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.6, "back": 0.6},
  "params": [

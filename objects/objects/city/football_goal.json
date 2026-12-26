@@ -3,7 +3,7 @@
  "name": {"pt": "Gol", "en": "Football goal"},
  "group": "city.sport",
  "place": "ground",
- "source": "Regras da FIFA: campo 7,32 x 2,44 m, trave de até 12 cm; futsal 3,00 x 2,00 m, trave de 8 cm com faixas; futebol de areia 5,50 x 2,20 m. Medidas de mercado: society 5,00 x 2,20 m, malha de 12 cm, fundo de 1,00 a 2,00 m, contrapeso atrás",
+ "source": "FIFA rules: field 7.32 x 2.44 m, post of up to 12 cm; futsal 3.00 x 2.00 m, post of 8 cm with bands; beach soccer 5.50 x 2.20 m. Market sizes: small-sided football 5.00 x 2.20 m, mesh of 12 cm, depth of 1.00 to 2.00 m, counterweight behind",
  "box": ["w + 4 * rp", "h + 2 * rp", "db"],
  "over": 0.08,
  "params": [

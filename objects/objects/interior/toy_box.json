@@ -3,7 +3,7 @@
  "name": {"pt": "Caixa de brinquedos", "en": "Toy box"},
  "group": "interior.kids",
  "place": "floor",
- "source": "Medidas de mercado: baú de brinquedos de 60 cm a 1,00 m por 38 a 45 cm e 40 a 50 cm de altura, tampa com amortecedor que não fecha sozinha e vão de 12 mm para os dedos, rodízios de 40 mm",
+ "source": "Market sizes: toy chest of 60 cm to 1.00 m by 38 to 45 cm and 40 to 50 cm high, lid with a damper that does not close by itself and a gap of 12 mm for the fingers, castors of 40 mm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.6},
  "over": "kind == 1 && toys ? 0.24 : 0.06",

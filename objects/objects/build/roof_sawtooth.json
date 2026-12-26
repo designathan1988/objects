@@ -3,7 +3,7 @@
  "name": {"pt": "Dente de serra", "en": "Sawtooth roof"},
  "group": "build.roofs",
  "place": "roof",
- "source": "Medidas de mercado: shed de galpão: dentes a cada 4 a 8 m, face de vidro para o sul no hemisfério sul, inclinação de 15 a 30 graus",
+ "source": "Market sizes: warehouse sawtooth roof: teeth every 4 to 8 m, glass face to the south in the southern hemisphere, slope of 15 to 30 degrees",
  "box": ["w", "h", "d"],
  "over": 0.06,
  "loose": true,

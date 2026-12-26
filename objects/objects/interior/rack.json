@@ -3,7 +3,7 @@
  "name": {"pt": "Porta-paletes", "en": "Pallet rack"},
  "group": "interior.industry",
  "place": "floor",
- "source": "Medidas de mercado: porta-paletes com montantes de 80 a 100 mm furados a cada 50 mm, fundo de 1,00 a 1,10 m, longarinas de 2,30 m (2 paletes) a 3,60 m (3 paletes) com 10 a 14 cm de altura, 1.000 a 3.000 kg por nível, protetores de coluna de 40 cm",
+ "source": "Market sizes: pallet rack with uprights of 80 to 100 mm punched every 50 mm, depth of 1.00 to 1.10 m, beams of 2.30 m (2 pallets) to 3.60 m (3 pallets) and 10 to 14 cm high, 1,000 to 3,000 kg per level, column guards of 40 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 1.5},
  "over": 0.12,

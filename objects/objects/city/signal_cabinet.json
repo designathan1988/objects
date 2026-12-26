@@ -3,7 +3,7 @@
  "name": {"pt": "Armário de sinalização", "en": "Signalling cabinet"},
  "group": "city.rail",
  "place": "ground",
- "source": "Medidas de mercado: armário de chapa de 1,20 a 2,00 m de altura por 50 a 60 cm de profundidade, módulos de 60 a 90 cm, base de concreto de 20 cm, telhado com beiral, venezianas de ventilação, prateleiras de relés com luzes, bornes e canaletas dentro",
+ "source": "Market sizes: sheet metal cabinet 1.20 to 2.00 m high by 50 to 60 cm deep, modules of 60 to 90 cm, concrete base of 20 cm, roof with eaves, ventilation louvres, relay shelves with lights, terminals and cable ducts inside",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.9},
  "over": 0.1,

@@ -3,7 +3,7 @@
  "name": {"pt": "Palco", "en": "Stage"},
  "group": "interior.culture",
  "place": "floor",
- "source": "Medidas de mercado: palco montável em módulos de 1 x 1 m ou 2 x 1 m com 20 cm a 1,20 m de altura, piso de compensado naval de 18 a 25 mm, degraus de até 18 cm, caixa de som de 60 cm por 1,20 m",
+ "source": "Market sizes: demountable stage in modules of 1 x 1 m or 2 x 1 m, 20 cm to 1.20 m high, floor of marine plywood of 18 to 25 mm, steps of up to 18 cm, loudspeaker of 60 cm by 1.20 m",
  "box": ["w", "gear ? h + 1.62 : h", "d"],
  "over": 0.03,
  "loose": true,

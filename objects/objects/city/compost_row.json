@@ -3,7 +3,7 @@
  "name": {"pt": "Leira de compostagem", "en": "Compost windrow"},
  "group": "city.waste",
  "place": "ground",
- "source": "Medidas de mercado: leira de 2,00 a 4,00 m de largura e 1,00 a 2,00 m de altura, comprimento livre, corredor de 1,00 a 3,00 m; de 55 a 65 graus na fase quente, revirada a cada 3 a 7 dias, 90 a 120 dias até o composto pronto",
+ "source": "Market sizes: windrow 2.00 to 4.00 m wide and 1.00 to 2.00 m high, free length, aisle of 1.00 to 3.00 m; 55 to 65 degrees in the hot phase, turned every 3 to 7 days, 90 to 120 days until the compost is ready",
  "box": ["w", "h", "d"],
  "below": 0.03,
  "over": 0.45,

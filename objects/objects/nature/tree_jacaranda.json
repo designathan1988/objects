@@ -3,7 +3,7 @@
  "name": {"pt": "Jacarandá", "en": "Jacaranda"},
  "group": "nature.trees",
  "place": "ground",
- "source": "Medidas usuais: jacarandá-mimoso com 8 a 15 m de altura, copa aberta de 8 a 12 m, tronco de 30 a 50 cm; floresce em lilás de setembro a novembro",
+ "source": "Usual sizes: blue jacaranda 8 to 15 m high, open crown of 8 to 12 m, trunk of 30 to 50 cm; flowers in lilac from September to November",
  "box": ["w + 2 * abs(tan(lean)) * h", "h", "w"],
  "below": 0.06,
  "over": "0.3 + 0.65 * cs",

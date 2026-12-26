@@ -3,7 +3,7 @@
  "name": {"pt": "Vitral", "en": "Stained glass"},
  "group": "build.windows",
  "place": "opening",
- "source": "Medidas de mercado: vitral de 60 cm a 1,50 m por 1,00 a 3,00 m, perfil de chumbo de 6 a 10 mm, cacos de 8 a 25 cm, barras de reforço a cada 40-60 cm",
+ "source": "Market sizes: stained glass of 60 cm to 1.50 m by 1.00 to 3.00 m, lead came of 6 to 10 mm, pieces of 8 to 25 cm, reinforcing bars every 40-60 cm",
  "box": ["w + 0.1", "h + 0.05", "wall + 0.1 + 2 * (0)"],
  "cut": {"w": "w", "h": "h"},
  "params": [

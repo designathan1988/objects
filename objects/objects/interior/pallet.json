@@ -3,7 +3,7 @@
  "name": {"pt": "Palete com carga", "en": "Loaded pallet"},
  "group": "interior.industry",
  "place": "floor",
- "source": "Medidas de mercado: palete PBR de 1,00 x 1,20 m e 14 cm de altura, carga de até 1.200 kg e 1,00 a 2,00 m de altura total, filme esticável e cantoneiras",
+ "source": "Market sizes: PBR pallet of 1.00 x 1.20 m and 14 cm high, load of up to 1,200 kg and 1.00 to 2.00 m of total height, stretch film and corner boards",
  "box": ["w", "h", "d"],
  "over": 0.03,
  "loose": true,

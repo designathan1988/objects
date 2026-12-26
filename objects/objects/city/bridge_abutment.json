@@ -3,7 +3,7 @@
  "name": {"pt": "Encontro de ponte", "en": "Bridge abutment"},
  "group": "city.bridges",
  "place": "ground",
- "source": "Medidas de mercado: parede de frente de 90 cm, berço de apoio de 80 cm, espelho de 35 cm, muros de ala de 35 cm, laje de aproximação de 4,00 m, barbacãs de 75 mm a cada 1,50 m, saia de aterro com pedra rejuntada na inclinação de 1:1,25",
+ "source": "Market sizes: front wall of 90 cm, bearing seat of 80 cm, back wall of 35 cm, wing walls of 35 cm, approach slab of 4.00 m, weep holes of 75 mm every 1.50 m, embankment skirt of grouted stone at a slope of 1:1.25",
  "box": ["w + 2 * cone_r", "h + 0.82", "d + cone_r"],
  "over": 0.7,
  "loose": true,

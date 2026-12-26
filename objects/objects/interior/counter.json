@@ -3,7 +3,7 @@
  "name": {"pt": "Balcão", "en": "Counter"},
  "group": "interior.kitchen",
  "place": "floor",
- "source": "Medidas de mercado: balcão de atendimento a 1,05-1,10 m por 60 a 75 cm, tampo avançando 10 a 25 cm, apoio dos pés a 20 cm do piso, passagem de 60 a 70 cm com tampo que levanta; NBR 9050: um trecho rebaixado a 75-85 cm para quem usa cadeira de rodas",
+ "source": "Market sizes: service counter at 1.05-1.10 m by 60 to 75 cm, top overhanging 10 to 25 cm, footrest at 20 cm above the floor, passage of 60 to 70 cm with a top that lifts; NBR 9050: a lowered stretch at 75-85 cm for wheelchair users",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.6, "back": 0.8},
  "params": [

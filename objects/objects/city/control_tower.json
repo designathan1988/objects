@@ -3,7 +3,7 @@
  "name": {"pt": "Torre de controle", "en": "Control tower"},
  "group": "city.airport",
  "place": "ground",
- "source": "Medidas de mercado: torre de 18 a 80 m, cabine de 6 a 12 m entre lados opostos com os vidros inclinados 15° para fora, peitoril baixo, passarela de limpeza de 1,00 m em volta; fuste de concreto de 4 a 8 m; luz de obstáculo no topo e radar de superfície",
+ "source": "Market sizes: tower of 18 to 80 m, cab of 6 to 12 m between opposite sides with the panes leaning 15° outwards, low sill, cleaning walkway of 1.00 m all round; concrete shaft of 4 to 8 m; obstacle light at the top and surface radar",
  "box": ["max(w, base ? pw : 0)", "h + 3.4", "max(w, (base ? pw : 2 * fz) + 2.7)"],
  "over": 0.35,
  "loose": true,

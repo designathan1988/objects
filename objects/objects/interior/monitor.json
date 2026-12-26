@@ -3,7 +3,7 @@
  "name": {"pt": "Monitor", "en": "Monitor"},
  "group": "interior.electronics",
  "place": "surface",
- "source": "Medidas de mercado: 24 polegadas: 54 x 31 cm; 27: 61 x 35 cm; 34 em 21:9: 81 x 35 cm; base de 20 a 25 cm, ajuste de altura de 10 a 13 cm, furação de 10 x 10 cm atrás",
+ "source": "Market sizes: 24 inches: 54 x 31 cm; 27: 61 x 35 cm; 34 in 21:9: 81 x 35 cm; base of 20 to 25 cm, height adjustment of 10 to 13 cm, mounting holes of 10 x 10 cm at the back",
  "box": ["sw", "y0 + sh", "d"],
  "clear": {"front": 0.5},
  "mount": 0.75,

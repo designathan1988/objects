@@ -3,7 +3,7 @@
  "name": {"pt": "Estacionamento", "en": "Car park"},
  "group": "build.lot_access",
  "place": "ground",
- "source": "ABNT NBR 9050: vaga acessível com faixa adicional de 1,20 m, 2% das vagas para pessoa com deficiência (Lei 13.146/2015); medidas de mercado: vaga de 2,30 a 2,50 x 5,00 m, corredor de 5,00 a 6,00 m em mão dupla",
+ "source": "ABNT NBR 9050: accessible space with an additional 1.20 m strip, 2% of the spaces for people with disabilities (Law 13.146/2015); market sizes: space of 2.30 to 2.50 x 5.00 m, aisle of 5.00 to 6.00 m for two-way traffic",
  "box": ["w", 0.12, "d"],
  "clear": {"front": 2},
  "fixed": "y",

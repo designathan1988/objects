@@ -3,7 +3,7 @@
  "name": {"pt": "Máquina de lavar", "en": "Washing machine"},
  "group": "interior.laundry",
  "place": "floor",
- "source": "Medidas de mercado: lava e seca de abertura frontal com 60 x 55-65 x 85 cm e 8 a 12 kg, porta de 34 cm de vão a 45 cm do piso; de abertura superior com 55-65 cm e 95 cm a 1,05 m; folga de 2 a 5 cm dos lados",
+ "source": "Market sizes: front-loading washer-dryer of 60 x 55-65 x 85 cm and 8 to 12 kg, door with a 34 cm opening 45 cm above the floor; top-loading with 55-65 cm and 95 cm to 1.05 m; clearance of 2 to 5 cm at the sides",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.8},
  "over": 0.11,

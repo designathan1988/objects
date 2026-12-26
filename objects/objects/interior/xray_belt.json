@@ -3,7 +3,7 @@
  "name": {"pt": "Esteira de raio X", "en": "X-ray belt"},
  "group": "interior.security_transit",
  "place": "floor",
- "source": "Medidas de mercado: túnel de 60 x 40 cm a 100 x 100 cm, esteira a 65-80 cm do piso, 2,40 a 5,00 m com mesas de roletes, 0,2 m/s, cortinas de borracha plumbífera, bandejas de 60 x 40 cm, dois monitores de 19 a 24 polegadas",
+ "source": "Market sizes: tunnel of 60 x 40 cm to 100 x 100 cm, belt 65-80 cm above the floor, 2.40 to 5.00 m with roller tables, 0.2 m/s, lead rubber curtains, trays of 60 x 40 cm, two monitors of 19 to 24 inches",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.8, "back": 0.8},
  "over": "desk ? 0.5 : 0.31",

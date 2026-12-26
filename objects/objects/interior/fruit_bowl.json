@@ -3,7 +3,7 @@
  "name": {"pt": "Fruteira", "en": "Fruit bowl"},
  "group": "interior.decor",
  "place": "surface",
- "source": "Medidas de mercado: fruteira de 25 a 40 cm de diâmetro e 8 a 14 cm de altura, de dois andares com 35 a 45 cm; maçã e laranja de 7 a 8 cm, banana de 16 a 20 cm, uva de 1,8 cm",
+ "source": "Market sizes: fruit bowl 25 to 40 cm in diameter and 8 to 14 cm high, two-tier one of 35 to 45 cm; apple and orange of 7 to 8 cm, banana of 16 to 20 cm, grape of 1.8 cm",
  "box": ["w", "form == 2 ? max(h, 0.3) : bh + 0.09", "w"],
  "over": 0.12,
  "loose": true,

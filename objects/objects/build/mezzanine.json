@@ -3,7 +3,7 @@
  "name": {"pt": "Mezanino", "en": "Mezzanine"},
  "group": "build.structure",
  "place": "structure",
- "source": "Medidas de mercado: pé-direito livre de 2,30 m ou mais embaixo e em cima, viga principal a cada 4 a 6 m, barrote a cada 60 cm a 1,20 m, guarda-corpo de 1,10 m (NBR 14718)",
+ "source": "Market sizes: clear headroom of 2.30 m or more below and above, main beam every 4 to 6 m, joist every 60 cm to 1.20 m, guard rail of 1.10 m (NBR 14718)",
  "box": ["w", "h + 1.1", "d"],
  "clear": {"front": 1},
  "over": 0.06,

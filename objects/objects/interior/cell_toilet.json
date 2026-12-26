@@ -3,7 +3,7 @@
  "name": {"pt": "Vaso de cela", "en": "Cell toilet"},
  "group": "interior.security_transit",
  "place": "floor",
- "source": "Medidas de mercado: conjunto de aço inox antivandalismo com vaso e lavatório, 38 a 50 cm de largura, 60 a 75 cm de fundo, vaso a 38-42 cm, lavatório a 85-95 cm, chapa de 2 mm, botões pneumáticos, sem parafusos aparentes",
+ "source": "Market sizes: vandal-proof stainless steel unit with toilet and washbasin, 38 to 50 cm wide, 60 to 75 cm deep, toilet at 38-42 cm, washbasin at 85-95 cm, sheet of 2 mm, pneumatic buttons, no exposed screws",
  "box": ["w", "hh", "d"],
  "clear": {"front": 0.6},
  "against": "inside",

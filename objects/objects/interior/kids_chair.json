@@ -3,7 +3,7 @@
  "name": {"pt": "Cadeira infantil", "en": "Children's chair"},
  "group": "interior.kids",
  "place": "floor",
- "source": "Medidas de mercado: cadeira infantil com assento a 26-30 cm (2 a 6 anos), 28 a 32 cm de largura e fundo, encosto até 52-60 cm, tampo a 20-22 cm do assento, madeira de 15 a 18 mm",
+ "source": "Market sizes: children's chair with the seat at 26-30 cm (2 to 6 years), 28 to 32 cm wide and deep, back up to 52-60 cm, table top 20-22 cm from the seat, wood of 15 to 18 mm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.35},
  "over": 0.06,

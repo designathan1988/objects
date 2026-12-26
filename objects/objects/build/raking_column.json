@@ -3,7 +3,7 @@
  "name": {"pt": "Pilar inclinado", "en": "Raking column"},
  "group": "build.structure",
  "place": "structure",
- "source": "Medidas de mercado: inclinação de 5 a 30 graus com a vertical, base articulada ou engastada",
+ "source": "Market sizes: tilt of 5 to 30 degrees from the vertical, pinned or fixed base",
  "box": ["run + size + 0.18", "h", "size + 0.18"],
  "fixed": "z",
  "over": "size * 0.7",

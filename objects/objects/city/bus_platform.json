@@ -3,7 +3,7 @@
  "name": {"pt": "Plataforma de terminal", "en": "Bus terminal platform"},
  "group": "city.transit",
  "place": "ground",
- "source": "Medidas de mercado: ilha de 2,50 a 5,00 m com guia de 18 a 28 cm, vaga de 12 a 15 m para cada ônibus, colunas a cada 6 a 8 m, cobertura entre 3,50 e 4,50 m; ABNT NBR 9050: faixa tátil de alerta de 25 a 50 cm a 50 cm da borda, bancos com espaço para cadeira de rodas",
+ "source": "Market sizes: island of 2.50 to 5.00 m with a kerb of 18 to 28 cm, bay of 12 to 15 m for each bus, columns every 6 to 8 m, roof between 3.50 and 4.50 m; ABNT NBR 9050: tactile warning strip of 25 to 50 cm at 50 cm from the edge, benches with space for a wheelchair",
  "box": ["w", "cover ? h : 2.75 + hp", "d"],
  "clear": {"front": 1, "back": 1},
  "over": 0.03,

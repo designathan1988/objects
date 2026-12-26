@@ -3,7 +3,7 @@
  "name": {"pt": "Gangorra", "en": "Seesaw"},
  "group": "city.park",
  "place": "ground",
- "source": "ABNT NBR 16071 (parques infantis), em linhas gerais: guarda a partir de 60 cm de altura, vãos que não prendem a cabeça (menos de 8,9 cm ou mais de 23 cm). Gangorra: prancha de 2,50 a 4,00 m, eixo a 50 a 70 cm, inclinação de até 20 graus, alças a 25 a 30 cm do assento e amortecedor de pneu nas pontas",
+ "source": "ABNT NBR 16071 (children's playgrounds), in general terms: guard from 60 cm of height up, openings that do not trap the head (less than 8.9 cm or more than 23 cm). Seesaw: plank of 2.50 to 4.00 m, pivot at 50 to 70 cm, tilt of up to 20 degrees, handles 25 to 30 cm from the seat and tyre buffer at the ends",
  "box": ["w", "ht", "d"],
  "clear": {"left": 1, "right": 1},
  "over": 0.09,

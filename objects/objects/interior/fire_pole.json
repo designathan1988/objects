@@ -3,7 +3,7 @@
  "name": {"pt": "Mastro de bombeiros", "en": "Fire pole"},
  "group": "interior.security_transit",
  "place": "floor",
- "source": "Medidas de mercado: mastro de latão ou inox de 8 a 10 cm de diâmetro, descida de 2,60 a 4,50 m, abertura de 90 cm a 1,00 m com guarda-corpo de 1,10 m e portinhola, almofada de 1,00 a 1,20 m de diâmetro por 15 a 20 cm no piso",
+ "source": "Market sizes: brass or stainless steel pole of 8 to 10 cm in diameter, descent of 2.60 to 4.50 m, opening of 90 cm to 1.00 m with a guardrail of 1.10 m and a small gate, pad of 1.00 to 1.20 m in diameter by 15 to 20 cm on the floor",
  "box": ["w", "h", "d"],
  "clear": {"front": 1.0},
  "over": 0.1,

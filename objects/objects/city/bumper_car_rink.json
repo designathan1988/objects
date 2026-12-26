@@ -3,7 +3,7 @@
  "name": {"pt": "Pista de bate-bate", "en": "Bumper car rink"},
  "group": "city.events",
  "place": "ground",
- "source": "Medidas de mercado: pista de bate-bate de 8 x 12 a 12 x 24 m, um carro a cada 9 a 12 m², carro de 1,90 x 1,10 m com para-choque de borracha a 25 cm do chão, teto de tela a 2,80 a 3,20 m com haste de contato, borda de 30 cm",
+ "source": "Market sizes: bumper car floor of 8 x 12 to 12 x 24 m, one car for every 9 to 12 m², car of 1.90 x 1.10 m with a rubber bumper at 25 cm above the ground, mesh ceiling at 2.80 to 3.20 m with a contact pole, kerb of 30 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 1.5},
  "over": 0.09,

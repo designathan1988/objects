@@ -3,7 +3,7 @@
  "name": {"pt": "Espelho", "en": "Mirror"},
  "group": "interior.decor",
  "place": "surface",
- "source": "Medidas de mercado: espelho de parede de 40 cm a 1,20 m, vidro de 4 mm com bisotê de 1 a 2 cm, moldura de 1 a 6 cm por 2 a 4 cm de fundo, centro a 1,55-1,60 m do piso",
+ "source": "Market sizes: wall mirror of 40 cm to 1.20 m, glass of 4 mm with a bevel of 1 to 2 cm, frame of 1 to 6 cm by 2 to 4 cm deep, centre at 1.55-1.60 m above the floor",
  "box": ["w", "h", 0.032],
  "clear": {"front": 0.5},
  "against": "inside",

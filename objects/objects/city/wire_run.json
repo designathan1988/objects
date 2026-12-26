@@ -3,7 +3,7 @@
  "name": {"pt": "Fiação aérea", "en": "Overhead wires"},
  "group": "city.lamps",
  "place": "ground",
- "source": "Medidas de mercado: vão de 25 a 40 m entre postes, barriga de 1 a 3% do vão, três fios altos na cruzeta, cinco baixos nas roldanas e cabos de telefonia a 5 m do chão ou mais",
+ "source": "Market sizes: span of 25 to 40 m between poles, sag of 1 to 3% of the span, three high wires on the crossarm, five low ones on the spool insulators and telephone cables 5 m or more above the ground",
  "box": ["l + (poles ? 0.5 : 0)", "h + 0.1", "max(w, 0.6) + 0.1"],
  "over": 0.1,
  "loose": true,

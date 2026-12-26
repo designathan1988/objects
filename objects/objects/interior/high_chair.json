@@ -3,7 +3,7 @@
  "name": {"pt": "Cadeira alta infantil", "en": "High chair"},
  "group": "interior.dining",
  "place": "floor",
- "source": "Medidas de mercado: assento a 52-58 cm do piso, bandeja 18 a 20 cm acima do assento, 1,00 a 1,05 m de altura, pés abertos em 55 x 60 cm, cinto de cinco pontos, apoio de pé regulável",
+ "source": "Market sizes: seat 52-58 cm above the floor, tray 18 to 20 cm above the seat, 1.00 to 1.05 m high, legs splayed to 55 x 60 cm, five-point harness, adjustable footrest",
  "box": ["w", "h", "d"],
  "over": 0.03,
  "params": [

@@ -3,7 +3,7 @@
  "name": {"pt": "Porta de correr embutida", "en": "Pocket door"},
  "group": "build.doors",
  "place": "opening",
- "source": "Medidas de mercado: folha de 70 cm a 1,20 m que corre dentro da parede; a parede precisa do dobro do vão e de 10 cm ou mais",
+ "source": "Market sizes: leaf of 70 cm to 1.20 m that slides inside the wall; the wall needs twice the opening and 10 cm or more",
  "box": ["w + 2 * cs - 0.024", "h + cs - 0.012", "wall + 0.12"],
  "cut": {"w": "w", "h": "h"},
  "clear": {"front": "w / 2", "back": "w / 2"},

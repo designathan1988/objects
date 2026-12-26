@@ -3,7 +3,7 @@
  "name": {"pt": "Central de ar-condicionado", "en": "Air-cooled chiller"},
  "group": "build.roof_gear",
  "place": "roof",
- "source": "Medidas de mercado: resfriador a ar de 30 a 400 TR: módulos de 1,10 m, 2,00 a 2,30 m de fundo, 2,10 a 2,50 m de altura, ventilador axial de 80 cm por módulo, 1,00 a 1,50 m livre em volta",
+ "source": "Market sizes: air-cooled chiller of 30 to 400 TR: modules of 1.10 m, 2.00 to 2.30 m deep, 2.10 to 2.50 m high, one axial fan of 80 cm per module, 1.00 to 1.50 m clear all round",
  "box": ["w", "h", "d"],
  "clear": {"front": 1.0, "back": 1.0},
  "over": 0.29,

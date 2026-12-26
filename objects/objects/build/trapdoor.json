@@ -3,7 +3,7 @@
  "name": {"pt": "Alçapão", "en": "Trapdoor"},
  "group": "build.doors",
  "place": "opening",
- "source": "Medidas de mercado: alçapão de 60 x 60 cm a 1,00 x 1,50 m, tampa de 25 a 40 mm, com escada ou amortecedor",
+ "source": "Market sizes: hatch of 60 x 60 cm to 1.00 x 1.50 m, lid of 25 to 40 mm, with a ladder or a damper",
  "box": ["w", "0.07", "d"],
  "cut": {"w": "w - 0.1", "d": "d - 0.1"},
  "clear": {"front": 0.6},

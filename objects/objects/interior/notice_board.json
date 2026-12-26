@@ -3,7 +3,7 @@
  "name": {"pt": "Mural", "en": "Notice board"},
  "group": "interior.office",
  "place": "floor",
- "source": "Medidas de mercado: mural de cortiça de 60 x 40 cm a 2,40 x 1,20 m com moldura de 3 cm, centro a cerca de 1,50 m do piso, folha A4 de 21 x 29,7 cm e bilhete de 10 x 10 cm",
+ "source": "Market sizes: cork board of 60 x 40 cm to 2.40 x 1.20 m with a 3 cm frame, centre about 1.50 m above the floor, A4 sheet of 21 x 29.7 cm and note of 10 x 10 cm",
  "box": ["w", "h", 0.03],
  "clear": {"front": 0.6},
  "against": "inside",

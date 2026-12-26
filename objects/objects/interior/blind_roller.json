@@ -3,7 +3,7 @@
  "name": {"pt": "Persiana rolô", "en": "Roller blind"},
  "group": "interior.decor",
  "place": "surface",
- "source": "Medidas de mercado: persiana rolô de 60 cm a 3,00 m de largura e até 3,00 m de altura, tubo de 38 a 45 mm, tecido de 0,5 mm, faixas de 7,5 cm na dia e noite, peso de 25 mm na barra, corrente de bolinhas",
+ "source": "Market sizes: roller blind 60 cm to 3.00 m wide and up to 3.00 m high, tube of 38 to 45 mm, fabric of 0.5 mm, bands of 7.5 cm on the day-and-night kind, weight of 25 mm in the hem, bead chain",
  "box": ["w", "h", 0.09],
  "against": "inside",
  "mount": "up",

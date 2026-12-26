@@ -3,7 +3,7 @@
  "name": {"pt": "Superposte", "en": "High mast"},
  "group": "city.lamps",
  "place": "ground",
- "source": "Medidas de mercado: poste de 20 a 40 m em gomos encaixados, coroa móvel com guincho na base, 6 a 16 refletores de 400 a 1.000 W, luz vermelha de obstáculo no topo",
+ "source": "Market sizes: pole of 20 to 40 m in slip-fitted sections, lowering ring with a winch at the base, 6 to 16 floodlights of 400 to 1,000 W, red obstruction light at the top",
  "box": ["w", "h", "w"],
  "over": 0.16,
  "loose": true,

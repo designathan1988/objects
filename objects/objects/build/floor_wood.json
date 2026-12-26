@@ -3,7 +3,7 @@
  "name": {"pt": "Piso de madeira", "en": "Timber floor"},
  "group": "build.finishes",
  "place": "area",
- "source": "ABNT NBR 15799 e medidas de mercado: tábua de 10 a 20 cm por 1,20 a 2,40 m e 15 a 20 mm; espinha de peixe de 9 x 36 cm; folga de 10 mm na parede sob o rodapé",
+ "source": "ABNT NBR 15799 and market sizes: board of 10 to 20 cm by 1.20 to 2.40 m and 15 to 20 mm; herringbone of 9 x 36 cm; gap of 10 mm at the wall under the skirting",
  "box": ["w", "0.02", "d"],
  "fixed": "y",
  "over": 0.004,

@@ -3,7 +3,7 @@
  "name": {"pt": "Fritadeira", "en": "Fryer"},
  "group": "interior.restaurant",
  "place": "floor",
- "source": "Medidas de mercado: fritadeira de 35 a 45 cm por cuba, 70 a 85 cm de fundo e 85 a 95 cm de altura, 15 a 25 litros de óleo a 160-190 graus, 2 cestos por cuba",
+ "source": "Market sizes: fryer of 35 to 45 cm per tank, 70 to 85 cm deep and 85 to 95 cm high, 15 to 25 litres of oil at 160-190 degrees, 2 baskets per tank",
  "box": ["w", "h + 0.2", "d"],
  "clear": {"front": 0.9},
  "over": 0.09,

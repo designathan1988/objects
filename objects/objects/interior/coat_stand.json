@@ -3,7 +3,7 @@
  "name": {"pt": "Mancebo", "en": "Coat stand"},
  "group": "interior.office",
  "place": "floor",
- "source": "Medidas de mercado: mancebo de 1,65 a 1,85 m com 6 a 8 ganchos, base de 40 a 55 cm, haste de 35 mm, porta-guarda-chuva a 45 cm do piso",
+ "source": "Market sizes: coat stand of 1.65 to 1.85 m with 6 to 8 hooks, base of 40 to 55 cm, pole of 35 mm, umbrella holder 45 cm above the floor",
  "box": ["w", "h", "w"],
  "clear": {"front": 0.4},
  "over": 0.13,

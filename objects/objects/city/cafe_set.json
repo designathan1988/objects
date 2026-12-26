@@ -3,7 +3,7 @@
  "name": {"pt": "Mesas de calçada", "en": "Pavement tables"},
  "group": "city.street",
  "place": "ground",
- "source": "NBR 9050: faixa livre de 1,20 m na calçada, mesa a 73-75 cm; Medidas de mercado: mesa de 60 a 80 cm, cadeira dobrável de 42 x 45 cm com assento a 45 cm, guarda-sol de 2,00 a 2,60 m, um conjunto a cada 1,90 m",
+ "source": "NBR 9050: clear strip of 1.20 m on the pavement, table at 73-75 cm; Market sizes: table of 60 to 80 cm, folding chair of 42 x 45 cm with the seat at 45 cm, parasol of 2.00 to 2.60 m, one set every 1.90 m",
  "box": ["w", "sun ? h : 0.88", "d"],
  "over": 0.12,
  "loose": true,

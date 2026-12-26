@@ -3,7 +3,7 @@
  "name": {"pt": "Freezer", "en": "Freezer"},
  "group": "interior.kitchen",
  "place": "floor",
- "source": "Medidas de mercado: horizontal de 60 cm a 1,70 m por 60 a 75 cm e 85 a 97 cm de altura, uma tampa até 1,20 m e duas acima; vertical de 55 a 70 cm por 1,40 a 1,85 m; parede isolada de 5 a 7 cm",
+ "source": "Market sizes: chest type of 60 cm to 1.70 m by 60 to 75 cm and 85 to 97 cm high, one lid up to 1.20 m and two above that; upright of 55 to 70 cm by 1.40 to 1.85 m; insulated wall of 5 to 7 cm",
  "box": ["w", "kind == 0 ? h : tall", "d"],
  "clear": {"front": 0.8},
  "over": 0.05,

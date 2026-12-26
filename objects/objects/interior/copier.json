@@ -3,7 +3,7 @@
  "name": {"pt": "Copiadora", "en": "Copier"},
  "group": "interior.electronics",
  "place": "floor",
- "source": "Medidas de mercado: copiadora multifuncional de piso: 58 a 62 cm de largura, 65 a 75 cm de fundo e 1,10 a 1,20 m de altura com alimentador, 2 a 4 gavetas de 500 folhas, painel de 7 a 10 polegadas a 1 m do piso",
+ "source": "Market sizes: floor-standing multifunction copier: 58 to 62 cm wide, 65 to 75 cm deep and 1.10 to 1.20 m high with the feeder, 2 to 4 trays of 500 sheets, panel of 7 to 10 inches at 1 m above the floor",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.7},
  "over": 0.03,

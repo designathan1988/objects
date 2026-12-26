@@ -3,7 +3,7 @@
  "name": {"pt": "Penhasco", "en": "Cliff"},
  "group": "nature.ground",
  "place": "ground",
- "source": "Medidas usuais: penhasco de 3 a 20 m com fraturas a cada 1 a 3 m, topo com terra e capim, blocos de 30 cm a 1,50 m caídos no pé; encosta atrás para encostar no terreno",
+ "source": "Usual sizes: crag of 3 to 20 m with fractures every 1 to 3 m, top with soil and grass, blocks of 30 cm to 1.50 m fallen at the foot; slope behind to meet the terrain",
  "box": ["w", "h", "d"],
  "below": "0.15 * h + 0.1",
  "over": "0.8 + 0.1 * h",

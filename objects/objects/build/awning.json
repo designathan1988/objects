@@ -3,7 +3,7 @@
  "name": {"pt": "Toldo", "en": "Awning"},
  "group": "build.facade",
  "place": "facade",
- "source": "Medidas de mercado: toldo de lona acrílica com avanço de 0,80 a 2,00 m, bambinela de 15 a 25 cm a 2,20 m ou mais do piso, armação de ferro com braço a cada 1,50 a 1,80 m, listras de 10 a 25 cm",
+ "source": "Market sizes: acrylic canvas awning with a projection of 0.80 to 2.00 m, valance of 15 to 25 cm at 2.20 m or more above the ground, iron frame with an arm every 1.50 to 1.80 m, stripes of 10 to 25 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.3},
  "mount": 2.25,

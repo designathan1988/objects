@@ -3,7 +3,7 @@
  "name": {"pt": "Rede de vôlei", "en": "Volleyball net"},
  "group": "city.sport",
  "place": "ground",
- "source": "FIVB: rede de 9,50 a 10,00 m por 1,00 m com malha de 10 cm, topo a 2,43 m (homens) ou 2,24 m (mulheres), postes de 2,55 m a 50-100 cm da linha, antenas de 1,80 m com faixas de 10 cm, faixa superior de 7 cm, proteção nos postes, cadeira do juiz com os olhos 50 cm acima da rede",
+ "source": "FIVB: net of 9.50 to 10.00 m by 1.00 m with mesh of 10 cm, top at 2.43 m (men) or 2.24 m (women), posts of 2.55 m at 50-100 cm from the line, antennas of 1.80 m with bands of 10 cm, top band of 7 cm, padding on the posts, referee's chair with the eyes 50 cm above the net",
  "box": ["w + 0.4", "max(2.55, h + 0.12)", "stand ? 1.3 : 0.7"],
  "fixed": "z",
  "over": 0.95,

@@ -3,7 +3,7 @@
  "name": {"pt": "Gaiola de animais", "en": "Pet cages"},
  "group": "interior.beauty_pets",
  "place": "floor",
- "source": "Medidas de mercado: módulos de aço inox de 60 a 90 cm de largura, 60 a 75 cm de fundo e 55 a 75 cm de altura, grade com vãos de até 4 cm, porta com trinco, bandeja de limpeza que corre, comedouro preso à porta, conjunto sobre rodízios",
+ "source": "Market sizes: stainless steel modules 60 to 90 cm wide, 60 to 75 cm deep and 55 to 75 cm high, grille with gaps of up to 4 cm, door with a latch, cleaning tray that slides, feeder fixed to the door, the whole on castors",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.8},
  "over": 0.04,

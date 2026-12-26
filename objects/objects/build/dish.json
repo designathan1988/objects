@@ -3,7 +3,7 @@
  "name": {"pt": "Antena parabólica", "en": "Satellite dish"},
  "group": "build.roof_gear",
  "place": "roof",
- "source": "Medidas de mercado: antena de 60 a 90 cm (banda Ku) e de tela de 1,50 a 3,00 m (banda C); foco a 0,35 do diâmetro; mastro de 38 a 60 mm; apontamento típico no Brasil de 40 a 80 graus de elevação para o norte",
+ "source": "Market sizes: dish of 60 to 90 cm (Ku band) and mesh dish of 1.50 to 3.00 m (C band); focus at 0.35 of the diameter; mast of 38 to 60 mm; typical aim in Brazil of 40 to 80 degrees of elevation towards the north",
  "box": ["w", "hh", "w"],
  "over": "0.35 + w * 0.1",
  "loose": true,

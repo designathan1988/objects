@@ -3,7 +3,7 @@
  "name": {"pt": "Quadro de cardápio", "en": "Menu board"},
  "group": "interior.restaurant",
  "place": "floor",
- "source": "Medidas de mercado: cavalete de 55 a 70 cm por 90 cm a 1,20 m, aberto 45 a 55 cm; quadro de parede de 60 cm a 1,50 m com base a 1,00-1,10 m; giz ou caneta de 4 a 5 cm de altura",
+ "source": "Market sizes: A-frame of 55 to 70 cm by 90 cm to 1.20 m, opened 45 to 55 cm; wall board of 60 cm to 1.50 m with the bottom at 1.00-1.10 m; chalk or marker lettering 4 to 5 cm high",
  "box": ["w", "form == 0 ? h : h + 1.05", "form == 0 ? 0.5 : 0.04"],
  "clear": {"front": 0.8},
  "fixed": "z",

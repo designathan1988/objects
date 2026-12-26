@@ -3,7 +3,7 @@
  "name": {"pt": "Usina solar", "en": "Solar farm"},
  "group": "city.power",
  "place": "ground",
- "source": "Medidas usuais: fileiras de mesas fixas de duas placas em pé (4,50 m) com 2 a 4 m de corredor, 550 W por módulo, cerca de tela de 2 m com arame farpado, portão de 4 m, cabine de inversor e transformador de 3 x 2,40 m, estação de sol e vento",
+ "source": "Usual sizes: rows of fixed tables of two upright panels (4.50 m) with 2 to 4 m of aisle, 550 W per module, mesh fence of 2 m with barbed wire, gate of 4 m, inverter and transformer cabin of 3 x 2.40 m, sun and wind station",
  "box": ["w", "max(h, fence ? 2.45 : cabin ? 2.42 : 2.28)", "d"],
  "over": 0.1,
  "loose": true,

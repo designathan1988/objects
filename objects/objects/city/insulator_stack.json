@@ -3,7 +3,7 @@
  "name": {"pt": "Isolador", "en": "Post insulator"},
  "group": "city.power",
  "place": "ground",
- "source": "Medidas usuais: isolador de pedestal de porcelana: gomos de 1 a 1,50 m com 25 a 36 cm de diâmetro, saias a cada 5 a 7 cm em dois tamanhos, 1,20 m em 138 kV e 2,30 m em 230 kV, anel anticorona de 40 a 80 cm, base de aço de 1 a 2,50 m sobre bloco de concreto",
+ "source": "Usual sizes: porcelain post insulator: units of 1 to 1.50 m with a diameter of 25 to 36 cm, sheds every 5 to 7 cm in two sizes, 1.20 m at 138 kV and 2.30 m at 230 kV, corona ring of 40 to 80 cm, steel base of 1 to 2.50 m on a concrete block",
  "box": ["(many - 1) * gap + side", "h", "side"],
  "fixed": "xz",
  "over": 0.02,

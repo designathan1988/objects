@@ -3,7 +3,7 @@
  "name": {"pt": "Ar-condicionado de janela", "en": "Window air conditioner"},
  "group": "build.systems",
  "place": "wall",
- "source": "Medidas de mercado: aparelho de janela de 7.500 a 21.000 BTU/h: 47 a 66 cm por 34 a 45 cm e 50 a 75 cm de fundo, com 5 a 8 cm para dentro do cômodo e 20 cm ou mais para fora",
+ "source": "Market sizes: window unit of 7,500 to 21,000 BTU/h: 47 to 66 cm by 34 to 45 cm and 50 to 75 cm deep, with 5 to 8 cm into the room and 20 cm or more outside",
  "box": ["w", "h", "d"],
  "cut": {"w": "w - 0.06", "h": "h - 0.06", "y": 0.03},
  "mount": 1.25,

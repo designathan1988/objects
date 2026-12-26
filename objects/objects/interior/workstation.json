@@ -3,7 +3,7 @@
  "name": {"pt": "Estação de trabalho", "en": "Workstation row"},
  "group": "interior.office",
  "place": "floor",
- "source": "Medidas de mercado: posto de 1,20 a 1,60 m por 60 a 80 cm, divisória de 30 a 50 cm acima do tampo, calha de cabos ao centro, gaveteiro volante de 38 x 50 x 56 cm, tampo a 73-75 cm",
+ "source": "Market sizes: workstation of 1.20 to 1.60 m by 60 to 80 cm, screen 30 to 50 cm above the top, cable tray in the centre, mobile drawer unit of 38 x 50 x 56 cm, top at 73-75 cm",
  "box": ["w", "h + max(scr, wings && cols > 1 ? 0.2 : 0.01)", "dd"],
  "clear": {"front": 0.9, "back": "double ? 0.9 : 0"},
  "over": "pc ? max(0.02, 0.47 - scr) : 0.02",

@@ -3,7 +3,7 @@
  "name": {"pt": "Placa lateral", "en": "Projecting sign"},
  "group": "build.facade",
  "place": "facade",
- "source": "Medidas de mercado: placa de 40 a 80 cm, 2 a 15 cm de espessura, avanço de até 1,00 m, parte de baixo a 2,50 m do piso ou mais",
+ "source": "Market sizes: sign of 40 to 80 cm, 2 to 15 cm thick, projection of up to 1.00 m, underside at 2.50 m above the ground or more",
  "box": ["look == 0 && lit ? 0.4 : wt + 0.026", "h", "d"],
  "mount": 2.6,
  "loose": true,

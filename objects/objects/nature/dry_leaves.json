@@ -3,7 +3,7 @@
  "name": {"pt": "Folhas secas", "en": "Dry leaves"},
  "group": "nature.ground",
  "place": "ground",
- "source": "Medidas usuais: folhas caídas de 5 a 15 cm; monte varrido de 10 a 40 cm de altura; 60 a 100 kg por metro cúbico",
+ "source": "Usual sizes: fallen leaves of 5 to 15 cm; swept pile 10 to 40 cm high; 60 to 100 kg per cubic metre",
  "box": ["w", "h", "d"],
  "below": 0.03,
  "over": "0.1 + 0.16 * max(w, d) + size",

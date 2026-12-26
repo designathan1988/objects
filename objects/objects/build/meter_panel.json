@@ -3,7 +3,7 @@
  "name": {"pt": "Quadro de medidores", "en": "Meter cabinet"},
  "group": "build.systems",
  "place": "wall",
- "source": "Medidas de mercado: caixa de medição individual de 26 a 40 cm por 45 a 60 cm e 18 a 25 cm de fundo, visor de policarbonato, disjuntor geral abaixo do medidor, visor entre 1,20 e 1,70 m do piso; cada distribuidora tem a sua norma",
+ "source": "Market sizes: single meter box of 26 to 40 cm by 45 to 60 cm and 18 to 25 cm deep, polycarbonate window, main circuit breaker below the meter, window between 1.20 and 1.70 m above the floor; each power company has its own standard",
  "box": ["w", "h + (ducts ? 0.25 : 0)", "d"],
  "clear": {"front": 0.7},
  "against": "outside",

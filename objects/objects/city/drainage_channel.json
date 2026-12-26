@@ -3,7 +3,7 @@
  "name": {"pt": "Canal de drenagem", "en": "Drainage channel"},
  "group": "city.water",
  "place": "ground",
- "source": "Medidas usuais: canal aberto de concreto de 2 a 10 m de boca por 1 a 3 m de fundura, taludes de 1:1 a 1:1,5 ou paredes retas com estroncas a cada 3 a 4 m, juntas a cada 3 a 5 m, calha de estiagem no meio, bocas de galeria de 40 a 80 cm, guarda-corpo de 1,10 m, escada de marinheiro",
+ "source": "Usual sizes: open concrete channel 2 to 10 m wide at the top by 1 to 3 m deep, slopes of 1:1 to 1:1.5 or straight walls with struts every 3 to 4 m, joints every 3 to 5 m, low-flow channel in the middle, drain outlets of 40 to 80 cm, guard rail of 1.10 m, rung ladder",
  "box": ["l", "hh", "d"],
  "cut": {"w": "l", "d": "2 * bo_"},
  "below": "deep + 0.32",

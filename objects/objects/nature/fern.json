@@ -3,7 +3,7 @@
  "name": {"pt": "Samambaia", "en": "Fern"},
  "group": "nature.plants",
  "place": "ground",
- "source": "Medidas usuais: samambaia de 30 cm a 1,20 m de altura, frondes de 40 cm a 1,30 m por 12 a 30 cm, 12 a 30 em cada touceira, uma touceira a cada 80 cm a 1,20 m",
+ "source": "Usual sizes: fern 30 cm to 1.20 m high, fronds of 40 cm to 1.30 m by 12 to 30 cm, 12 to 30 in each clump, one clump every 80 cm to 1.20 m",
  "box": ["w", "h", "d"],
  "over": "0.2 + 0.06 * max(w, d)",
  "loose": true,

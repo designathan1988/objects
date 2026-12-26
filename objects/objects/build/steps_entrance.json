@@ -3,7 +3,7 @@
  "name": {"pt": "Degraus de entrada", "en": "Entrance steps"},
  "group": "build.stairs",
  "place": "flight",
- "source": "ABNT NBR 9050:2020: espelho de 16 a 18 cm, piso de 28 a 32 cm, 0,63 <= piso + 2 x espelho <= 0,65 m, largura mínima de 1,20 m em rota acessível; patamar de 1,20 m diante da porta",
+ "source": "ABNT NBR 9050:2020: riser of 16 to 18 cm, tread of 28 to 32 cm, 0.63 <= tread + 2 x riser <= 0.65 m, minimum width of 1.20 m on an accessible route; landing of 1.20 m in front of the door",
  "box": ["tw", "h", "td"],
  "clear": {"front": 1.2},
  "arrive": false,

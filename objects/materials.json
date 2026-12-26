@@ -486,6 +486,8 @@
   {"name": "paint_petal", "finish": "paint", "rgb": "#e2557f", "tile_m": 1.0, "rough": 0.45, "metal": 0, "maps": null},
   {"name": "paint_ivory", "finish": "paint", "rgb": "#f3e6c4", "tile_m": 1.0, "rough": 0.42, "metal": 0, "maps": null},
   {"name": "adobe", "finish": "stucco", "rgb": "#d8894c", "tile_m": 1.2, "rough": 0.92, "metal": 0, "maps": {"color": "textures/render_colour.jpg", "normal": "textures/render_normal.jpg", "orm": "textures/render_orm.jpg"}, "family": "wall", "label": {"pt": "Adobe ocre", "en": "Ochre adobe"}},
+  {"name": "cage_mesh", "finish": "glass", "rgb": "#d3d8d8", "tile_m": 1.0, "rough": 0.7, "metal": 0, "maps": null, "alpha": 0.26},
+  {"name": "sign_glow", "finish": "none", "rgb": "#fff3d6", "tile_m": 1.0, "rough": 0.35, "metal": 0, "maps": null, "glow": 0.05},
   {"name": "enamel_red", "finish": "paint", "rgb": "#c3141c", "tile_m": 1.0, "rough": 0.3, "metal": 0, "maps": null, "family": "paint", "label": {"pt": "Esmalte vermelho", "en": "Red enamel"}},
   {"name": "enamel_blue", "finish": "paint", "rgb": "#17479e", "tile_m": 1.0, "rough": 0.3, "metal": 0, "maps": null, "family": "paint", "label": {"pt": "Esmalte azul", "en": "Blue enamel"}},
   {"name": "enamel_yellow", "finish": "paint", "rgb": "#f4b80a", "tile_m": 1.0, "rough": 0.3, "metal": 0, "maps": null, "family": "paint", "label": {"pt": "Esmalte amarelo", "en": "Yellow enamel"}},

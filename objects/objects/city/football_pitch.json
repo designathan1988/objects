@@ -3,7 +3,7 @@
  "name": {"pt": "Campo de futebol", "en": "Football pitch"},
  "group": "city.sport",
  "place": "ground",
- "source": "Regras da FIFA: 90 a 120 m por 45 a 90 m (105 x 68 m nos jogos internacionais), linhas de até 12 cm, grande área de 40,32 x 16,50 m, pequena área de 18,32 x 5,50 m, marca do pênalti a 11 m, círculo e meia-lua de 9,15 m, quarto de círculo de 1 m, gol de 7,32 x 2,44 m, bandeira de 1,50 m; faixa de grama de 3 m em volta",
+ "source": "FIFA rules: 90 to 120 m by 45 to 90 m (105 x 68 m in international matches), lines of up to 12 cm, penalty area of 40.32 x 16.50 m, goal area of 18.32 x 5.50 m, penalty mark at 11 m, circle and arc of 9.15 m, quarter circle of 1 m, goal of 7.32 x 2.44 m, flag of 1.50 m; strip of grass of 3 m around",
  "box": ["w + 2 * run", "2.6", "d + 2 * run"],
  "fixed": "y",
  "over": 0.12,

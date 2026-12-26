@@ -3,7 +3,7 @@
  "name": {"pt": "Monumento", "en": "Monument"},
  "group": "city.park",
  "place": "ground",
- "source": "Medidas de mercado: degraus de 16 por 32 cm, pedestal com 15 a 25% da altura, placa de bronze de 50 por 34 cm na altura dos olhos ou abaixo, chapa e tubo de 8 a 20 mm; forma abstrata, sem retratar ninguém",
+ "source": "Market sizes: steps of 16 by 32 cm, pedestal with 15 to 25% of the height, bronze plaque of 50 by 34 cm at eye level or below, plate and tube of 8 to 20 mm; abstract shape, portraying no one",
  "box": ["w", "h", "w"],
  "clear": {"front": 1.5},
  "over": 0.15,

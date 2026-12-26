@@ -3,7 +3,7 @@
  "name": {"pt": "Piso de pedra", "en": "Stone floor"},
  "group": "build.finishes",
  "place": "area",
- "source": "Medidas de mercado: pedra de 2 a 3 cm: placa serrada de 30 a 60 cm, caco com junta de 1 a 2 cm, paralelepípedo de 10 x 10 x 20 cm",
+ "source": "Market sizes: stone of 2 to 3 cm: sawn slab of 30 to 60 cm, crazy paving with a joint of 1 to 2 cm, sett of 10 x 10 x 20 cm",
  "box": ["w", "0.03", "d"],
  "fixed": "y",
  "over": 0.01,

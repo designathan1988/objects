@@ -3,7 +3,7 @@
  "name": {"pt": "Muro de pedra", "en": "Stone wall"},
  "group": "build.fences",
  "place": "run",
- "source": "Medidas de mercado: muro de pedra de 60 cm a 2,00 m por 30 a 60 cm, base mais larga (1 cm por 10 cm de altura), pedras de topo em pé",
+ "source": "Market sizes: stone wall of 60 cm to 2.00 m by 30 to 60 cm, wider base (1 cm per 10 cm of height), capstones on edge",
  "box": ["len", "h", "t"],
  "over": 0.05,
  "loose": true,

@@ -3,7 +3,7 @@
  "name": {"pt": "Tronco caído", "en": "Fallen trunk"},
  "group": "nature.trees",
  "place": "ground",
- "source": "Medidas usuais: tronco caído ou serrado de 1,50 a 6 m de comprimento e 25 a 80 cm de diâmetro, mais fino na ponta; a 40 cm de altura serve de banco",
+ "source": "Usual sizes: fallen or sawn trunk 1.50 to 6 m long and 25 to 80 cm in diameter, thinner at the tip; at 40 cm high it serves as a bench",
  "box": ["l", "d", "d"],
  "below": 0.03,
  "fixed": "z",

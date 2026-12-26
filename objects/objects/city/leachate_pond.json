@@ -3,7 +3,7 @@
  "name": {"pt": "Lagoa de chorume", "en": "Leachate lagoon"},
  "group": "city.waste",
  "place": "ground",
- "source": "Medidas de mercado: lagoa de chorume com geomembrana de PEAD de 1,5 a 2,0 mm, taludes de 1 na vertical para 1,5 a 2 na horizontal, dique com crista de 1,00 m, 50 cm de borda livre, aerador flutuante, escada de corda para quem cair",
+ "source": "Market sizes: leachate pond with HDPE geomembrane of 1.5 to 2.0 mm, slopes of 1 vertical to 1.5 to 2 horizontal, dyke with a crest of 1.00 m, 50 cm of freeboard, floating aerator, rope ladder for anyone who falls in",
  "box": ["w", "bank + 1.15", "d"],
  "cut": {"w": "w - 2 * (bank * 1.4 + 1 + bank * slope)", "d": "d - 2 * (bank * 1.4 + 1 + bank * slope)"},
  "below": "deep + 0.04",

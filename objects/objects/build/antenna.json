@@ -3,7 +3,7 @@
  "name": {"pt": "Antena de TV", "en": "TV antenna"},
  "group": "build.roof_gear",
  "place": "roof",
- "source": "Medidas de mercado: antena UHF digital (470 a 698 MHz): elementos de 20 a 32 cm, barra de 60 cm a 1,60 m, 10 a 28 elementos; log-periódica com elementos de 15 a 90 cm; mastro de 1 a 2 polegadas",
+ "source": "Market sizes: digital UHF antenna (470 to 698 MHz): elements of 20 to 32 cm, boom of 60 cm to 1.60 m, 10 to 28 elements; log-periodic with elements of 15 to 90 cm; mast of 1 to 2 inches",
  "box": ["w", "h", "d"],
  "over": 0.4,
  "loose": true,

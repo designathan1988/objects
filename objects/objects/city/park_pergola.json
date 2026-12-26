@@ -3,7 +3,7 @@
  "name": {"pt": "Pergolado de parque", "en": "Park pergola"},
  "group": "city.park",
  "place": "ground",
- "source": "Medidas de mercado: pergolado de 2,40 a 3,60 m de largura, pilar a cada 2,40 a 3,00 m, pé-direito de 2,40 m, vigas duplas de 5 por 18 cm, caibros de 5 por 15 cm a cada 45 cm, bancos a 45 cm",
+ "source": "Market sizes: pergola 2.40 to 3.60 m wide, post every 2.40 to 3.00 m, headroom of 2.40 m, double beams of 5 by 18 cm, rafters of 5 by 15 cm every 45 cm, benches at 45 cm",
  "box": ["w", "h", "d"],
  "clear": {"left": 0.8, "right": 0.8},
  "over": 0.65,

@@ -3,7 +3,7 @@
  "name": {"pt": "Estrelícia", "en": "Bird of paradise"},
  "group": "nature.plants",
  "place": "ground",
- "source": "Medidas usuais: estrelícia de 0,90 a 1,60 m de altura, folhas de 25 a 50 cm por 10 a 20 cm em talos de 50 cm a 1,00 m, flor com bico de 12 a 20 cm",
+ "source": "Usual sizes: bird of paradise 0.90 to 1.60 m high, leaves of 25 to 50 cm by 10 to 20 cm on stalks of 50 cm to 1.00 m, flower with a beak of 12 to 20 cm",
  "box": ["w", "h", "w"],
  "over": "0.05 + 1.4 * bk",
  "loose": true,

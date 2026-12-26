@@ -3,7 +3,7 @@
  "name": {"pt": "Emissário", "en": "Outfall"},
  "group": "city.water",
  "place": "ground",
- "source": "Medidas usuais: boca de lançamento com muro de testa e alas a 30 a 45 graus, tubos de concreto de 60 cm a 2 m de diâmetro, válvula de retenção tipo flap com 5 a 10 graus de folga, laje de dissipação com blocos, enrocamento de pedra de 30 a 60 cm, guarda-corpo de 1,10 m sobre o muro",
+ "source": "Usual sizes: outfall with headwall and wing walls at 30 to 45 degrees, concrete pipes 60 cm to 2 m in diameter, flap check valve with 5 to 10 degrees of play, energy-dissipating slab with blocks, riprap of stone of 30 to 60 cm, guard rail of 1.10 m on the wall",
  "box": ["w", "h + 1.14", "d"],
  "cut": {"w": "w - 0.3", "d": "d - 0.3"},
  "below": 1.12,

@@ -3,7 +3,7 @@
  "name": {"pt": "Bagageiro", "en": "Luggage rack"},
  "group": "interior.hotel_bank",
  "place": "floor",
- "source": "Medidas de mercado: suporte dobrável de 55 a 75 cm por 38 a 48 cm e 45 a 55 cm de altura, 3 a 5 cintas de 5 cm, carga de 40 a 60 kg; banco de ripas de 80 cm a 1,60 m por 50 cm com encosto que protege a parede",
+ "source": "Market sizes: folding rack of 55 to 75 cm by 38 to 48 cm and 45 to 55 cm high, 3 to 5 straps of 5 cm, load of 40 to 60 kg; slatted bench of 80 cm to 1.60 m by 50 cm with a back that protects the wall",
  "box": ["w", "h + (back ? 0.24 : 0)", "d"],
  "clear": {"front": 0.6},
  "over": "case ? 0.25 : 0.03",

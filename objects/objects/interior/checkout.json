@@ -3,7 +3,7 @@
  "name": {"pt": "Caixa de supermercado", "en": "Checkout"},
  "group": "interior.shop",
  "place": "floor",
- "source": "Medidas de mercado: caixa de supermercado de 1,80 a 3,50 m por 80 cm a 1,20 m, esteira a 90-95 cm de altura com 35 a 60 cm de largura, placa de número acima de 2,00 m",
+ "source": "Market sizes: supermarket checkout of 1.80 to 3.50 m by 80 cm to 1.20 m, belt 90-95 cm high and 35 to 60 cm wide, number sign above 2.00 m",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.9, "back": 0.9},
  "over": "sign ? 2.24 - h : 0.62",

@@ -3,7 +3,7 @@
  "name": {"pt": "Lixeira de papel", "en": "Waste paper bin"},
  "group": "interior.office",
  "place": "floor",
- "source": "Medidas de mercado: lixeira de escritório de 24 a 35 cm de boca por 28 a 40 cm de altura, 10 a 25 litros, chapa ou tela de aço; tampa basculante opcional",
+ "source": "Market sizes: office waste bin 24 to 35 cm across the mouth by 28 to 40 cm high, 10 to 25 litres, steel sheet or mesh; optional swing lid",
  "box": ["w", "h", "w"],
  "over": 0.04,
  "params": [

@@ -3,7 +3,7 @@
  "name": {"pt": "Basculante", "en": "Louvred sash window"},
  "group": "build.windows",
  "place": "opening",
- "source": "Medidas de mercado: basculante de 40 cm a 1,20 m por 40 cm a 1,00 m, báscula de 15 a 25 cm que gira no meio, alavanca lateral; peitoril abaixo de 1,10 m em andar alto pede proteção (NBR 14718)",
+ "source": "Market sizes: louvred sash window of 40 cm to 1.20 m by 40 cm to 1.00 m, flap of 15 to 25 cm that turns on its middle, lever at the side; a sill below 1.10 m on a high floor needs protection (NBR 14718)",
  "box": ["w + 0.1", "h + 0.05", "wall + 0.1 + 2 * (0)"],
  "cut": {"w": "w", "h": "h"},
  "params": [

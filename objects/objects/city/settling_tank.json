@@ -3,7 +3,7 @@
  "name": {"pt": "Decantador", "en": "Settling tank"},
  "group": "city.water",
  "place": "ground",
- "source": "Medidas usuais: decantador retangular de 12 a 40 m por 4 a 8 m em cada câmara, 3 a 4,50 m de fundura, relação de 3 a 5 para 1, ponte raspadora de 1,20 a 3 m por minuto, calhas de coleta com vertedor em dentes no lado da saída, borda 50 cm acima da água, parede de 25 a 35 cm",
+ "source": "Usual sizes: rectangular settling tank of 12 to 40 m by 4 to 8 m in each chamber, 3 to 4.50 m deep, ratio of 3 to 5 to 1, scraper bridge at 1.20 to 3 m per minute, collection channels with toothed weir on the outlet side, edge 50 cm above the water, wall of 25 to 35 cm",
  "box": ["w", "1.1 + hw", "d"],
  "cut": {"w": "w - 0.02", "d": "d - 0.02"},
  "below": "deep + 0.2",

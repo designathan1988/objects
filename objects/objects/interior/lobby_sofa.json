@@ -3,7 +3,7 @@
  "name": {"pt": "Sofá de saguão", "en": "Lobby sofa"},
  "group": "interior.hotel_bank",
  "place": "floor",
- "source": "Medidas de mercado: sofá redondo de 1,60 a 2,40 m de diâmetro com assento de 50 a 58 cm de fundo a 42-45 cm do piso e 55 a 65 cm de borda por pessoa, encosto a 80-95 cm; ilha de duas frentes de 1,20 a 1,35 m de fundo com 60 a 70 cm por lugar",
+ "source": "Market sizes: round sofa 1.60 to 2.40 m in diameter with a seat 50 to 58 cm deep at 42-45 cm above the floor and 55 to 65 cm of edge per person, back at 80-95 cm; two-sided island 1.20 to 1.35 m deep with 60 to 70 cm per place",
  "box": ["w", "h", "form == 0 ? w : dd_"],
  "clear": {"front": 0.7, "back": 0.7},
  "fixed": "z",

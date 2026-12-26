@@ -3,7 +3,7 @@
  "name": {"pt": "Estante de serviço", "en": "Service shelf"},
  "group": "interior.laundry",
  "place": "floor",
- "source": "Medidas de mercado: estante de aço de 92 cm por 30 a 45 cm e 1,60 a 2,00 m, colunas em cantoneira de 30 x 30 mm com furos a cada 5 cm, 4 a 6 bandejas de 30 mm de borda, 30 a 80 kg por bandeja, travamento em X atrás",
+ "source": "Market sizes: steel shelving of 92 cm by 30 to 45 cm and 1.60 to 2.00 m, uprights of 30 x 30 mm angle with holes every 5 cm, 4 to 6 shelves with a 30 mm edge, 30 to 80 kg per shelf, X-bracing at the back",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.6},
  "over": "goods ? 0.28 : 0.02",

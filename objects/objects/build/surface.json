@@ -3,7 +3,7 @@
  "name": {"pt": "Cobertura de solo", "en": "Ground cover"},
  "group": "build.lot_leisure",
  "place": "ground",
- "source": "Medidas de mercado: grama com 3 a 6 cm de altura, brita e pedrisco em camada de 5 cm, areia de 5 a 10 cm, casca de pinus de 5 a 8 cm, terra solta de 10 cm; limitador de 5 a 15 cm",
+ "source": "Market sizes: grass 3 to 6 cm high, crushed stone and pea gravel in a 5 cm layer, sand of 5 to 10 cm, pine bark of 5 to 8 cm, loose soil of 10 cm; edging of 5 to 15 cm",
  "box": ["w", "h", "d"],
  "over": "0.03 + (kind == 0 ? tall * 1.7 + 0.12 : 0.06)",
  "params": [

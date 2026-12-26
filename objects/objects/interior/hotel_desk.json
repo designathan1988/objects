@@ -3,7 +3,7 @@
  "name": {"pt": "Mesa de hotel", "en": "Hotel desk"},
  "group": "interior.hotel_bank",
  "place": "floor",
- "source": "Medidas de mercado: bancada de quarto de hotel de 1,40 a 2,40 m por 50 a 60 cm e 75 cm de altura, espelho de 60 a 80 cm com luz atrás, tomadas e USB no tampo, gaveteiro de 45 a 55 cm, bandeja de café e pasta de couro",
+ "source": "Market sizes: hotel room desk of 1.40 to 2.40 m by 50 to 60 cm and 75 cm high, mirror of 60 to 80 cm with light behind, sockets and USB in the top, drawer unit of 45 to 55 cm, coffee tray and leather folder",
  "box": ["w", "mirror ? 1.75 : h", "d"],
  "clear": {"front": 0.8},
  "against": "inside",

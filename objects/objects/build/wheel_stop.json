@@ -3,7 +3,7 @@
  "name": {"pt": "Batente de vaga", "en": "Wheel stop"},
  "group": "build.lot_access",
  "place": "ground",
- "source": "Medidas de mercado: batente de borracha ou concreto de 55 cm a 1,80 m por 15 cm de largura e 9 a 12 cm de altura, faixas amarelas refletivas, fixado por parafusos a cada 50 a 80 cm",
+ "source": "Market sizes: rubber or concrete wheel stop of 55 cm to 1.80 m by 15 cm wide and 9 to 12 cm high, yellow reflective stripes, fixed by bolts every 50 to 80 cm",
  "box": ["w", "h", "d"],
  "over": 0.03,
  "params": [

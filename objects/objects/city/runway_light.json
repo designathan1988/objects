@@ -3,7 +3,7 @@
  "name": {"pt": "Luz de pista", "en": "Runway edge light"},
  "group": "city.airport",
  "place": "ground",
- "source": "RBAC 154 (ANAC): luz de borda elevada com até 36 cm de altura, a cada 60 m no máximo, branca na pista, azul na pista de táxi, verde na cabeceira e vermelha no fim; base com junta que se quebra no choque; luz embutida com até 13 mm acima do piso",
+ "source": "RBAC 154 (ANAC): elevated edge light up to 36 cm high, every 60 m at most, white on the runway, blue on the taxiway, green at the threshold and red at the end; base with a joint that breaks on impact; inset light up to 13 mm above the pavement",
  "box": ["w", "kind == 0 ? h : 0.028", "w"],
  "over": 0.02,
  "loose": true,

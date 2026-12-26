@@ -3,7 +3,7 @@
  "name": {"pt": "Mastro com bandeira", "en": "Flagpole"},
  "group": "build.roof_gear",
  "place": "roof",
- "source": "Medidas de mercado: mastro cônico de aço ou alumínio de 4 a 12 m, bandeira na proporção de 7 por 10 com largura de 1/7 a 1/5 da altura do mastro (como pede a Lei 5.700), roldana no topo e adriça",
+ "source": "Market sizes: tapered steel or aluminium pole of 4 to 12 m, flag in the proportion of 7 by 10 with a width of 1/7 to 1/5 of the height of the pole (as Law 5.700 requires), pulley at the top and halyard",
  "box": ["2 * fw + 0.16", "h", "max(0.5, fw * 0.4)"],
  "fixed": "z",
  "over": 0.12,

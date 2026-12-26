@@ -3,7 +3,7 @@
  "name": {"pt": "Tábua de passar", "en": "Ironing board"},
  "group": "interior.laundry",
  "place": "floor",
- "source": "Medidas de mercado: tábua de 1,10 a 1,30 m por 30 a 40 cm, altura de 75 a 95 cm, capa com 6 mm de espuma, pés em X de tubo de 22 mm, apoio de ferro de 24 x 22 cm; ferro a vapor de 28 x 12 x 14 cm",
+ "source": "Market sizes: board of 1.10 to 1.30 m by 30 to 40 cm, height of 75 to 95 cm, cover with 6 mm of foam, X-shaped legs of 22 mm tube, iron rest of 24 x 22 cm; steam iron of 28 x 12 x 14 cm",
  "box": ["w", "h + 0.16", "footd"],
  "clear": {"front": 0.6},
  "over": 0.1,

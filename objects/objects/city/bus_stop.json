@@ -3,7 +3,7 @@
  "name": {"pt": "Ponto de ônibus", "en": "Bus stop"},
  "group": "city.transit",
  "place": "ground",
- "source": "Medidas de mercado: poste de 3 pol. com 2,50 a 3,00 m de altura, placa de 40 a 60 cm, um letreiro de 11 cm para cada linha, quadro de horários com o meio a 1,40 m do piso; assento a 45 cm (NBR 9050)",
+ "source": "Market sizes: post of 3 in. 2.50 to 3.00 m high, sign of 40 to 60 cm, a sign strip of 11 cm for each line, timetable board with its middle 1.40 m above the floor; seat at 45 cm (NBR 9050)",
  "box": ["tw", "h", "seat ? 0.52 : 0.4"],
  "clear": {"front": 1.2},
  "fixed": "z",

@@ -3,7 +3,7 @@
  "name": {"pt": "Estante de caixas", "en": "Bin shelving"},
  "group": "interior.industry",
  "place": "floor",
- "source": "Medidas de mercado: estante de 90 cm a 1,20 m por 30 a 50 cm e 1,50 a 2,20 m, caixas bin de 10 a 30 cm de largura e 8 a 20 cm de altura, 20 a 60 caixas",
+ "source": "Market sizes: shelving of 90 cm to 1.20 m by 30 to 50 cm and 1.50 to 2.20 m, bins 10 to 30 cm wide and 8 to 20 cm high, 20 to 60 bins",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.8},
  "over": 0.03,

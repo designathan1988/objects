@@ -3,7 +3,7 @@ import math, re
 
 from lib import *
 
-N9050 = "ABNT NBR 9050:2020: espelho de 16 a 18 cm, piso de 28 a 32 cm, 0,63 <= piso + 2 x espelho <= 0,65 m, largura mínima de 1,20 m em rota acessível, corrimão a 0,92 e 0,70 m"
+N9050 = "ABNT NBR 9050:2020: riser of 16 to 18 cm, tread of 28 to 32 cm, 0.63 <= tread + 2 x riser <= 0.65 m, minimum width of 1.20 m on an accessible route, handrail at 0.92 and 0.70 m"
 W = lambda d=1.1, lo=0.7, hi=3, axis=None: length("w", "Largura do lance", "Flight width", d, lo, hi, axis, step=0.05 if not axis else 0.001)
 H = lambda d=2.88, lo=1.2, hi=4.5: length("h", "Altura a vencer", "Rise", d, lo, hi, "y")
 TREAD = lambda d="oak_natural": stuff("tread", "Degraus", "Treads", d, "wood stone metal tile")
@@ -80,7 +80,7 @@ COMMON = dict(**STEPS, tt="0.04", hr="0.92", wv="0.14 * sqrt(e * e + p * p) / p"
 f1 = Flight("-sg * (tw - w) / 2", "td / 2", "-z", "0", "n_a")
 f2 = Flight("-sg * (tw / 2 - w)", "-td / 2 + w / 2", "side", "n_a * e", "n_b")
 yl = "n_a * e"
-stair_l = recipe("stair_l", "L-shaped stair", N9050 + "; patamar quadrado com a largura do lance", ["tw", "h + (rail > 0 ? 0.94 : 0)", "td"],
+stair_l = recipe("stair_l", "L-shaped stair", N9050 + "; square landing as wide as the flight", ["tw", "h + (rail > 0 ? 0.94 : 0)", "td"],
     [W(), H(), length("lx", "Comprimento para o lado", "Length sideways", 2.6, 1.6, 8, "x", still="left"), length("lz", "Comprimento para a frente", "Length forwards", 3.0, 1.6, 8, "z", still="left"), SIDE, STRUCT, RAILS, TREAD(), BODY(), only("rail != 0", METAL())],
     [flight(f1), flight(f2), box("w", "structure == 0 ? 0.16 : 0.05", "w", ["-sg * (tw - w) / 2", f"{yl} - (structure == 0 ? 0.16 : 0.05)", "-(td - w) / 2"], "body", ALL, round=0.003), box("w", "tt", "w", ["-sg * (tw - w) / 2", f"{yl} - tt + 0.001", "-(td - w) / 2"], "tread", ALL, round=0.004, grain="x"), box("structure == 0 ? 0.18 : 0.08", f"{yl} - 0.1", "structure == 0 ? 0.18 : 0.08", ["-sg * (tw / 2 - (i % 2 == 0 ? 0.1 : w - 0.1))", 0, "-td / 2 + (i < 2 ? 0.1 : w - 0.1)"], "body", ALL, count=4, when="i == 0 || structure == 1", round=0.004),
      # the inner rail goes round the corner of the landing, the outer one round its back
@@ -95,7 +95,7 @@ order_(stair_l)
 
 f1 = Flight("-sg * (tw - w) / 2", "zs", "-z", "0", "n_a")
 f2 = Flight("sg * (tw - w) / 2", "-td / 2 + w", "+z", "n_a * e", "n_b")
-stair_u = recipe("stair_u", "U-shaped stair", N9050 + "; patamar com profundidade igual à largura do lance, vão central de 5 a 20 cm", ["tw", "h + (rail > 0 ? 0.94 : 0)", "td"],
+stair_u = recipe("stair_u", "U-shaped stair", N9050 + "; landing as deep as the flight is wide, central well of 5 to 20 cm", ["tw", "h + (rail > 0 ? 0.94 : 0)", "td"],
     [length("w", "Largura do lance", "Flight width", 1.1, 0.7, 2.5, "x"), H(), length("l", "Comprimento", "Length", 3.4, 2.2, 7, "z", still="left"), length("gap", "Vão entre os lances", "Gap between flights", 0.12, 0.02, 1.2), SIDE, STRUCT, RAILS, TREAD(), BODY(), only("rail != 0", METAL())],
     [flight(f1), flight(f2), box("tw", "structure == 0 ? 0.16 : 0.05", "w", [0, f"{yl} - (structure == 0 ? 0.16 : 0.05)", "-(td - w) / 2"], "body", ALL, round=0.003), box("tw", "tt", "w", [0, f"{yl} - tt + 0.001", "-(td - w) / 2"], "tread", ALL, round=0.004, grain="x"), box("structure == 0 ? 0.18 : 0.08", f"{yl} - 0.1", "structure == 0 ? 0.18 : 0.08", ["(i % 2 == 0 ? -1 : 1) * (tw / 2 - 0.1)", 0, "-td / 2 + (i < 2 ? 0.1 : w - 0.1)"], "body", ALL, count=4, when="i < 2 || structure == 1", round=0.004),
      rails([f1.point("0", "e + hr", "sg * vi"), f1.point("(n_a - 1) * p", f"{yl} + hr", "sg * vi"), ["-sg * (gap / 2 + 0.04)", f"{yl} + hr", "-td / 2 + w - 0.05"], ["sg * (gap / 2 + 0.04)", f"{yl} + hr + 0.05", "-td / 2 + w - 0.05"], f2.point("0.02", f"{yl} + hr + e", "-sg * vi"), f2.point("(n_b - 1) * p", "h + hr", "-sg * vi")], when="rail > 0"),
@@ -124,7 +124,7 @@ def wedges(r0, r1, h, y, m, lv, count, bowed=True, **k):
     return out
 
 
-spiral = recipe("stair_spiral", "Spiral stair", "Medidas de mercado: diâmetro de 1,20 a 2,40 m, coluna de 10 a 17 cm, 12 a 16 degraus por volta, pé-direito livre de 2,00 m, piso de 25 cm ou mais na linha de subida; não serve de saída de emergência (NBR 9077)", ["w", "h + 0.95", "w"],
+spiral = recipe("stair_spiral", "Spiral stair", "Market sizes: diameter of 1.20 to 2.40 m, column of 10 to 17 cm, 12 to 16 steps per turn, clear headroom of 2.00 m, tread of 25 cm or more on the walking line; does not serve as an emergency exit (NBR 9077)", ["w", "h + 0.95", "w"],
     [length("w", "Diâmetro", "Diameter", 1.6, 1.2, 3, "r"), H(2.88, 2, 5), count("per", "Degraus por volta", "Steps per turn", 13, 10, 18), HAND, choice("face", "Degrau", "Tread", "wood", ("wood", "Placa grossa", "Thick board"), ("plate", "Chapa dobrada", "Folded plate")), TREAD(), METAL("graphite", "Coluna e guarda-corpo", "Pole and railing")],
     [cyl(0.055, "h + 0.9", [0, 0, 0], "metal", ALL, round=0.006), cyl(0.16, 0.012, [0, 0, 0], "metal", MID, round=0.003), wedges("0.05", "r - 0.03", "tt", "(k + 1) * e - tt", "tread", MID, "steps - 1", round=0.003), wedges("0.05", "r - 0.03", "tt", "(k + 1) * e - tt", "tread", FAR, "steps - 1", bowed=False), cyl(0.068, "e * 0.8", [0, "(i + 1) * e - e * 0.8", 0], "metal", MID, count="steps - 1"), box("r - 0.1", 0.045, 0.03, ["(r / 2) * cos(aa)", "(i + 1) * e - tt - 0.045", "-(r / 2) * sin(aa)"], "metal", MID, let=dict(k="i", aa="dirn * (k * da + a0 + dw / 2)"), count="steps - 1", when="face == 0", turn=[0, "aa", 0]),
      upright([["0.03 * cos(as_)", "0.03 * sin(as_)"], ["(r - 0.01) * cos(as_)", "(r - 0.01) * sin(as_)"], ["(r - 0.01) * cos(as_ + 60)", "(r - 0.01) * sin(as_ + 60)"], ["0.03 * cos(as_ + 60)", "0.03 * sin(as_ + 60)"]], 0.05, [0, "h - 0.05", 0], "tread", ALL, round=0.004, let=dict(as_="dirn > 0 ? at_ : -at_ - 60")),
@@ -141,7 +141,7 @@ def wall_strip(r, y_low, y_high, m, lv=ALL, thick=0.03):
 
 
 RL = lambda r, m="metal": tube(0.021, [pt(r, "dirn * (i * da + a0)", "(i + 1) * e + hr"), pt(r, "dirn * (i * da + a0 + da / 2)", "(i + 1.5) * e + hr"), pt(r, "dirn * (i * da + a0 + da)", "(i + 2) * e + hr")], [0, 0, 0], m, MID, count="steps - 1")
-helical = recipe("stair_helical", "Helical stair", N9050 + "; escada curva: piso de 28 cm medido a 55 cm da borda interna", ["2 * ro", "h + 0.96", "2 * ro"],
+helical = recipe("stair_helical", "Helical stair", N9050 + "; curved stair: tread of 28 cm measured 55 cm from the inner edge", ["2 * ro", "h + 0.96", "2 * ro"],
     [W(1.1, 0.8, 2), H(), length("ri", "Raio do vão central", "Inner radius", 0.8, 0.3, 3, "r"), angle("sweep_a", "Quanto gira", "Turn", 200, 90, 360, step=5), HAND, choice("fill", "Guarda-corpo", "Railing", "bars", ("bars", "Barras", "Bars"), ("glass", "Vidro curvo", "Curved glass")), TREAD(), BODY(), METAL("brass")],
     [wedges("ri + 0.02", "ro - 0.02", "0.05", "(k + 1) * e - 0.05", "tread", ALL, "steps - 1", round=0.004), wedges("ri + 0.03", "ro - 0.03", "e - 0.05", "k * e", "body", MID, "steps - 1"), wall_strip("ri + 0.015", "-e - 0.02", "e + 0.05", "body"), wall_strip("ro - 0.015", "-e - 0.02", "e + 0.05", "body"), RL("ri + 0.04"), RL("ro - 0.04"),
      cyl(0.0065, "hr + e * 0.5 - 0.02 + e * (i % 3 - 1) / 3", ["(ro - 0.04) * cos(a)", "(floor(i / 3) + 1) * e", "-(ro - 0.04) * sin(a)"], "metal", NEAR, let=dict(a="dirn * ((floor(i / 3) + (i % 3 + 0.5) / 3) * da + a0)"), count="fill == 0 ? (steps - 1) * 3 : 0", hide="top bottom"), cyl(0.0065, "hr + e * 0.5 - 0.02", ["(ri + 0.04) * cos(a)", "(i + 1) * e", "-(ri + 0.04) * sin(a)"], "metal", NEAR, let=dict(a="dirn * ((i + 0.5) * da + a0)"), count="fill == 0 ? steps - 1 : 0", hide="top bottom"),

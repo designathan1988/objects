@@ -3,7 +3,7 @@
  "name": {"pt": "Leito de UTI", "en": "Intensive care bed"},
  "group": "interior.health",
  "place": "floor",
- "source": "Medidas de mercado: leito elétrico de UTI de 95 cm a 1,06 m por 2,10 a 2,25 m, altura do estrado de 42 a 80 cm, encosto até 70 graus, quatro grades bipartidas com comando, rodízios de 150 mm com pedal central, suporte de soro a 1,90 m",
+ "source": "Market sizes: electric ICU bed of 95 cm to 1.06 m by 2.10 to 2.25 m, height of the bed base from 42 to 80 cm, back up to 70 degrees, four split side rails with controls, castors of 150 mm with a central pedal, drip stand at 1.90 m",
  "box": ["w", "max(max(yd + 0.47, yd + ((l - 0.09) * 0.37) * sin(back) + 0.25 * cos(back)), pole ? 1.89 : 0)", "l"],
  "clear": {"front": 0.9, "left": 0.9, "right": 0.9},
  "over": 0.09,

@@ -3,7 +3,7 @@
  "name": {"pt": "Revestimento de túnel", "en": "Tunnel lining"},
  "group": "city.bridges",
  "place": "run",
- "source": "Medidas de mercado: abóbada de concreto de 30 a 50 cm, anel de aduelas de 1,50 m, galeria retangular em vala; 5,50 m livres sobre a pista, passeios de serviço de 90 cm a 25 cm do asfalto, painéis claros até a imposta, luminárias em duas filas a cada 3,00 m, jatoventilador de 70 cm, eletrocalhas, hidrante e placa de saída",
+ "source": "Market sizes: concrete vault of 30 to 50 cm, ring of segments of 1.50 m, rectangular gallery in a trench; 5.50 m clear above the roadway, service walkways of 90 cm raised 25 cm above the asphalt, light panels up to the springing, luminaires in two rows every 3.00 m, jet fan of 70 cm, cable trays, hydrant and exit sign",
  "box": ["len", "topy", "2 * wz"],
  "over": 0.05,
  "loose": true,

@@ -3,7 +3,7 @@
  "name": {"pt": "Churrasqueira", "en": "Barbecue"},
  "group": "build.lot_leisure",
  "place": "ground",
- "source": "Medidas de mercado: churrasqueira de alvenaria de 70 cm a 1,20 m de boca por 60 a 75 cm de fundo, braseiro a 75-80 cm do piso, grelha 25 a 40 cm acima da brasa, chaminé 50 cm acima do telhado; de aço a carvão com 60 a 90 cm",
+ "source": "Market sizes: masonry barbecue with an opening of 70 cm to 1.20 m by 60 to 75 cm deep, firebox 75-80 cm above the floor, grill 25 to 40 cm above the embers, chimney 50 cm above the roof; steel charcoal barbecue of 60 to 90 cm",
  "box": ["ww", "hh", "d"],
  "clear": {"front": 1},
  "over": "kind == 0 && spits ? 0.13 : 0.03",

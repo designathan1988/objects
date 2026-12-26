@@ -3,7 +3,7 @@
  "name": {"pt": "Papeleira", "en": "Paper holder"},
  "group": "interior.bathroom",
  "place": "floor",
- "source": "Medidas de mercado: rolo de 10 cm por 10 a 12 cm, rolo jumbo de 18 a 26 cm numa caixa de 28 cm, toalha interfolhada de 21 a 23 cm numa caixa de 26 a 30 cm por 30 a 40 cm; NBR 9050: papel entre 1,00 e 1,20 m do piso, alinhado à borda da bacia",
+ "source": "Market sizes: roll of 10 cm by 10 to 12 cm, jumbo roll of 18 to 26 cm in a case of 28 cm, interfolded towel of 21 to 23 cm in a case of 26 to 30 cm by 30 to 40 cm; NBR 9050: paper between 1.00 and 1.20 m above the floor, in line with the rim of the toilet",
  "box": ["bw", "hh", "d"],
  "clear": {"front": 0.3},
  "against": "inside",

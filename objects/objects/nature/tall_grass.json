@@ -3,7 +3,7 @@
  "name": {"pt": "Capim alto", "en": "Tall grass"},
  "group": "nature.plants",
  "place": "ground",
- "source": "Medidas usuais: capim-colonião de 1,00 a 3,00 m de altura em touceiras, folhas de 1 a 3,5 cm de largura, panículas de 20 a 50 cm",
+ "source": "Usual sizes: guinea grass 1.00 to 3.00 m high in clumps, blades 1 to 3.5 cm wide, panicles of 20 to 50 cm",
  "box": ["w", "h", "d"],
  "over": "0.2 + 0.12 * h",
  "loose": true,

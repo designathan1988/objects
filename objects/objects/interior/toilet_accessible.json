@@ -3,7 +3,7 @@
  "name": {"pt": "Vaso acessível", "en": "Accessible toilet"},
  "group": "interior.bathroom",
  "place": "floor",
- "source": "NBR 9050: borda da bacia a 43-45 cm e no máximo 46 cm com o assento; barras de 80 cm a 75 cm do piso ao lado e atrás (até 89 cm sobre caixa acoplada), barra vertical de 70 cm a 30 cm à frente da bacia, tubo de 3 a 4,5 cm a pelo menos 4 cm da parede; eixo da bacia a 40 cm da face da barra; transferência de 80 cm por 1,20 m",
+ "source": "NBR 9050: rim of the bowl at 43-45 cm and at most 46 cm with the seat; bars of 80 cm at 75 cm above the floor beside and behind (up to 89 cm over a close-coupled cistern), vertical bar of 70 cm placed 30 cm in front of the bowl, tube of 3 to 4.5 cm at least 4 cm from the wall; axis of the bowl 40 cm from the face of the bar; transfer space of 80 cm by 1.20 m",
  "box": ["w", 1.55, "d"],
  "clear": {"front": 0.7, "left": "side == 0 ? 0 : 0.8", "right": "side == 0 ? 0.8 : 0"},
  "against": "inside",

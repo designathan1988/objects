@@ -3,7 +3,7 @@
  "name": {"pt": "Gradil", "en": "Metal fence"},
  "group": "build.fences",
  "place": "run",
- "source": "Medidas de mercado: gradil de 1,00 a 2,40 m, painel de 2,00 a 2,50 m, barra de 13 a 25 mm com vão de 8 a 12 cm; painel soldado com fio de 5 mm e vincos",
+ "source": "Market sizes: railing of 1.00 to 2.40 m, panel of 2.00 to 2.50 m, bar of 13 to 25 mm with gaps of 8 to 12 cm; welded panel with 5 mm wire and folds",
  "box": ["len", "h + 0.02", "post + 0.08"],
  "over": 0.03,
  "loose": true,

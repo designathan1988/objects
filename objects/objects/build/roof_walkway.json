@@ -3,7 +3,7 @@
  "name": {"pt": "Passarela de telhado", "en": "Roof walkway"},
  "group": "build.roof_gear",
  "place": "roof",
- "source": "NR 12 (meios de acesso): passarela de 60 cm ou mais, guarda-corpo de 1,10 m, travessa a 70 cm e rodapé de 20 cm; Medidas de mercado: grade com malha de 40 x 100 mm, apoio a cada 1,40 m",
+ "source": "NR 12 (means of access): walkway of 60 cm or more, guardrail of 1.10 m, mid-rail at 70 cm and toe board of 20 cm; Market sizes: grating with a 40 x 100 mm mesh, support every 1.40 m",
  "box": ["w", "rail > 0 ? h + 1.1 : h", "d"],
  "over": "steps_on && h > 0.28 ? 0.03 + 0.29 * nq : 0.03",
  "params": [

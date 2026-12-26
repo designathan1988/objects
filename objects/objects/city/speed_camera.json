@@ -3,7 +3,7 @@
  "name": {"pt": "Radar", "en": "Speed camera"},
  "group": "city.signals",
  "place": "ground",
- "source": "Medidas de mercado: caixa de medidor de 24 por 20 por 40 cm, a 3 ou 4 m num poste ou a 5 m sobre as faixas; lombada eletrônica de até 2,80 m com mostrador de 50 cm; placa R-19 junto (Manual Brasileiro de Sinalização de Trânsito (CONTRAN))",
+ "source": "Market sizes: meter box of 24 by 20 by 40 cm, at 3 or 4 m on a post or at 5 m over the lanes; electronic speed display of up to 2.80 m with a readout of 50 cm; R-19 sign beside it (Brazilian Traffic Signing Manual (CONTRAN))",
  "box": ["form == 1 ? arm + 0.6 : 0.8", "tall", 0.8],
  "fixed": "z",
  "over": 0.15,

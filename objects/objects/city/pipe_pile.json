@@ -3,7 +3,7 @@
  "name": {"pt": "Pilha de tubos", "en": "Pipe pile"},
  "group": "city.works",
  "place": "ground",
- "source": "ABNT NBR 8890 (tubos de concreto, 30 cm a 2,00 m) e NBR 7362 (PVC para esgoto, 100 a 400 mm); Medidas de mercado: tubo de concreto com 1,00 a 2,50 m de comprimento, de PVC e aço com 6,00 m; pilha em pirâmide calçada com cunhas",
+ "source": "ABNT NBR 8890 (concrete pipes, 30 cm to 2.00 m) and NBR 7362 (PVC for sewage, 100 to 400 mm); Market sizes: concrete pipe 1.00 to 2.50 m long, PVC and steel of 6.00 m; pyramid stack held by wedges",
  "box": ["w", "h_", "d"],
  "over": 0.16,
  "loose": true,

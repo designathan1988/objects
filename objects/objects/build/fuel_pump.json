@@ -3,7 +3,7 @@
  "name": {"pt": "Bomba de combustível", "en": "Fuel pump"},
  "group": "build.lot_special",
  "place": "ground",
- "source": "Medidas de mercado: bomba de 1 a 4 produtos com duas faces: 80 cm a 1,30 m por 45 a 60 cm e 1,60 a 2,30 m, visor a 1,30 a 1,50 m do piso, mangueira de 4 m, bicos em descanso com sensor, sobre ilha de 15 cm; ABNT NBR 15594",
+ "source": "Market sizes: pump for 1 to 4 products with two faces: 80 cm to 1.30 m by 45 to 60 cm and 1.60 to 2.30 m, display 1.30 to 1.50 m above the floor, hose of 4 m, nozzles in holsters with a sensor, on an island of 15 cm; ABNT NBR 15594",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.9, "back": 0.9},
  "over": 0.2,

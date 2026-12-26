@@ -8,7 +8,7 @@ T = lambda d=0.15, lo=0.08, hi=0.5: length("t", "Espessura", "Thickness", d, lo,
 FACE = "wall masonry stone tile wood"
 FRONT = lambda d="wall_paint", when=None: stuff("front", "Acabamento da frente", "Front finish", d, FACE, when)
 BACK = lambda d="wall_white", when=None: stuff("back", "Acabamento do outro lado", "Back finish", d, FACE, when)
-MARKET = "Medidas de mercado: "
+MARKET = "Market sizes: "
 
 
 def halves(t, y, h, top=0.01, x="len"):
@@ -41,7 +41,7 @@ JOINT = length("joint", "Junta a cada (0 = sem junta)", "Joint every (0 = none)"
 JOINTS = lambda t, h: box(0.012, h, 0.0012, ["-len / 2 + len / joints_n * (floor(i / 2) + 1)", 0, f"(i % 2 == 0 ? 1 : -1) * (({t}) / 2 + 0.0002)"], "shadow_gap", NEAR, count="joint > 0 ? min(200, (joints_n - 1) * 2) : 0")
 base, base_c = foot("t", "base", "trim")
 top, top_c = cap("t", "h", "coping", when="cap")
-solid = recipe("wall_solid", "Straight wall", "Medidas de mercado: parede interna de 10 a 15 cm e externa de 15 a 25 cm acabadas, pé-direito de 2,50 a 2,80 m, junta de movimentação a cada 6 m no máximo (aqui, juntas aparentes de até 3 m)",
+solid = recipe("wall_solid", "Straight wall", "Market sizes: inner wall of 10 to 15 cm and outer wall of 15 to 25 cm finished, floor-to-ceiling height of 2.50 to 2.80 m, movement joint every 6 m at most (here, visible joints of up to 3 m)",
     ["len", "h + (cap ? 0.03 : 0)", "t + (cap ? 0.05 : base > 0 ? 0.028 : 0)"],
     [H(), T(), length("base", "Altura do rodapé (0 = sem)", "Skirting height (0 = none)", 0.08, 0, 0.3), switch("cap", "Pingadeira no topo", "Coping", False), JOINT, FRONT(), BACK(), stuff("trim", "Rodapé", "Skirting", "painted_white", "wood stone paint", "base > 0"), stuff("coping", "Pingadeira", "Coping", "granite_grey", "stone clay", "cap")],
     [halves("t", 0, "h"), JOINTS("t", "h"), base, top], dict(joints_n="max(1, round(len / max(joint, 0.1)))"),
@@ -64,7 +64,7 @@ def arc(r_out, r_in, y, h, material, side, levels=ALL):
     return upright(pts, h, [0, y, 0], material, levels, when="s > 0" if side > 0 else "s < 0")
 
 
-curved = recipe("wall_curved", "Curved wall", "Medidas de mercado: raio mínimo de 60 cm para bloco cortado e de 1,20 m para placa de gesso curvada a seco; espessura de 10 a 25 cm",
+curved = recipe("wall_curved", "Curved wall", "Market sizes: minimum radius of 60 cm for cut block and of 1.20 m for plasterboard bent dry; thickness of 10 to 25 cm",
     ["len", "h", "2 * b + 2 * t"],
     [H(), T(), {**ratio("bulge", "Curva (negativa vira para o outro lado)", "Curve (negative bends the other way)", 0.35, -1, 1)}, length("base", "Altura do rodapé (0 = sem)", "Skirting height (0 = none)", 0.08, 0, 0.3), FRONT("wall_clay"), BACK(), stuff("trim", "Rodapé", "Skirting", "painted_white", "wood stone paint", "base > 0")],
     [[arc("ro", "rad", 0, "h", "front", 1), arc("rad", "ri", 0, "h", "back", 1), arc("ro", "rad", 0, "h", "back", -1), arc("rad", "ri", 0, "h", "front", -1)],
@@ -73,7 +73,7 @@ curved = recipe("wall_curved", "Curved wall", "Medidas de mercado: raio mínimo 
 
 base, base_c = foot("t", "base", "trim")
 top, top_c = cap("t", "h - 0.03", "coping", over=0.02)
-half = recipe("half_wall", "Half wall", "Medidas de mercado: 90 cm a 1,20 m de altura, tampo 2 a 4 cm mais largo que a parede; como guarda-corpo, a NBR 14718 pede 1,10 m",
+half = recipe("half_wall", "Half wall", "Market sizes: 90 cm to 1.20 m high, top 2 to 4 cm wider than the wall; as a guard, NBR 14718 requires 1.10 m",
     ["len", "h", "t + 0.04"], [H(1.05, 0.4, 1.6), T(0.12), length("base", "Altura do rodapé (0 = sem)", "Skirting height (0 = none)", 0.08, 0, 0.3), FRONT("wall_paint"), BACK("wall_paint"), stuff("coping", "Tampo", "Top", "oak_natural", "wood stone"), stuff("trim", "Rodapé", "Skirting", "painted_white", "wood stone paint", "base > 0")],
     [halves("t", 0, "h - 0.03", 0), base, top], corner=[turn_corner("t", 0, "h - 0.03"), base_c, top_c], anchors=[anchor("top", "surface", [0, "h", 0])])
 
@@ -86,7 +86,7 @@ def rails(t, h, m="metal", deep=None, tall=0.04, top=True):
 
 POSTS = dict(spans="max(1, round(len / bay))", span="len / spans")
 METAL = lambda d="alu_natural", pt="Perfis", en="Profiles": stuff("metal", pt, en, d, "metal paint wood")
-drywall = recipe("partition_drywall", "Drywall partition", "ABNT NBR 15758: montantes a cada 40 ou 60 cm, chapa de 12,5 mm; paredes prontas de 7,3 a 12 cm",
+drywall = recipe("partition_drywall", "Drywall partition", "ABNT NBR 15758: studs every 40 or 60 cm, board of 12.5 mm; finished walls of 7.3 to 12 cm",
     ["len", "h", "t + (base > 0 ? 0.02 : 0)"],
     [H(), T(0.095, 0.073, 0.16), choice("look", "Etapa", "Stage", "done", ("done", "Pronta", "Finished"), ("open", "Um lado sem chapa", "One side open")), choice("pitch", "Montantes a cada", "Studs every", "sixty", ("sixty", "60 cm", "60 cm"), ("forty", "40 cm", "40 cm")), length("base", "Altura do rodapé (0 = sem)", "Skirting height (0 = none)", 0.07, 0, 0.3), switch("joint", "Juntas das chapas à vista", "Visible board joints", True), FRONT("wall_white", "look == 0"), BACK("wall_white"), stuff("trim", "Rodapé", "Skirting", "painted_white", "wood stone paint", "base > 0")],
     [box("len", "h", 0.0125, [0, 0, "t / 2 - 0.00625"], "front", ALL, when="look == 0", hide="left right", joined=True), box("len", "h", 0.0125, [0, 0, "-t / 2 + 0.00625"], "back", ALL, joined=True, hide="left right"),
@@ -100,7 +100,7 @@ drywall = recipe("partition_drywall", "Drywall partition", "ABNT NBR 15758: mont
     facts=[fact("studs", "Montantes", "Studs", "studs + 1"), fact("boards", "Chapas por face", "Boards on each face", "ceil(len / 1.2)")])
 
 r, rc = rails("t", "h")
-glazed = recipe("partition_glass", "Glass partition", "ABNT NBR 7199: vidro de segurança laminado ou temperado de 10 a 12 mm em divisória até o piso; faixa de sinalização entre 0,90 e 1,00 m (NBR 9050)",
+glazed = recipe("partition_glass", "Glass partition", "ABNT NBR 7199: laminated or tempered safety glass of 10 to 12 mm in a partition down to the floor; marking strip between 0.90 and 1.00 m (NBR 9050)",
     ["len", "h", "t"],
     [H(2.7, 1.8, 4), length("t", "Largura do perfil", "Profile width", 0.05, 0.03, 0.12), length("bay", "Largura do painel", "Panel width", 1.0, 0.5, 1.8, step=0.05), count("rows", "Travessas", "Cross bars", 0, 0, 5), choice("joint", "Junta entre vidros", "Joint between panes", "clear", ("clear", "Só silicone", "Silicone only"), ("post", "Com montante", "With mullion")), choice("film", "Faixa de sinalização", "Safety band", "band", ("none", "Sem faixa", "None"), ("band", "Uma faixa", "One band"), ("frost", "Jateado até 1,20 m", "Frosted to 1.20 m")), stuff("glass", "Vidro", "Glass", "glass", "glass"), METAL("graphite")],
     [r, box("span - 0.003", "h - 0.06", 0.01, ["-len / 2 + span * (i + 0.5)", 0.03, 0], "glass", ALL, count="spans", hide="top bottom"), box(0.003, "h - 0.08", 0.011, ["-len / 2 + span * (i + 1)", 0.04, 0], "gasket", ALL, count="joint == 0 ? spans - 1 : 0", hide="top bottom"),
@@ -109,7 +109,7 @@ glazed = recipe("partition_glass", "Glass partition", "ABNT NBR 7199: vidro de s
     POSTS, corner=[rc, box("t", "h - 0.06", "t", [0, 0.03, 0], "metal", ALL, turn=[0, "turn / 2", 0], when="abs(turn) > 0.5", hide="top bottom", round=0.002, grain="y")], end=[box("0.03", "h - 0.06", "t", [-0.015, 0.03, 0], "metal", ALL, hide="top bottom", grain="y")], facts=[fact("panes", "Vidros", "Panes", "spans"), fact("span", "Largura de cada vidro", "Width of each pane", "span", "m")])
 
 r, rc = rails("t", "h", tall=0.045)
-office = recipe("partition_office", "Office partition", "Medidas de mercado: divisória modulada de 35 mm a 9 cm, módulos de 90 cm a 1,25 m; biombo de 1,20 a 1,60 m; peitoril cego de 90 cm a 1,10 m",
+office = recipe("partition_office", "Office partition", "Market sizes: modular partition of 35 mm to 9 cm, modules of 90 cm to 1.25 m; screen of 1.20 to 1.60 m; solid lower panel of 90 cm to 1.10 m",
     ["len", "h", "t"],
     [H(2.6, 1.1, 3.2), length("t", "Espessura", "Thickness", 0.06, 0.035, 0.12), length("bay", "Largura do módulo", "Module width", 1.2, 0.6, 1.5, step=0.05), length("low", "Altura da parte cega", "Height of the solid part", 1.0, 0, 2.2, step=0.05), switch("glazed", "Vidro na parte de cima", "Glass above", True), switch("blind", "Persiana entre vidros", "Blinds between panes", False, "glazed"), stuff("front", "Painel", "Panel", "maple", "wood fabric paint"), METAL()],
     [r, box(0.045, "h - 0.09", "t", ["-len / 2 + span * (i + 1)", 0.045, 0], "metal", ALL, count="spans - 1", hide="top bottom", round=0.002, grain="y"), box("len", 0.045, "t", [0, "solid", 0], "metal", ALL, when="solid < h - 0.2 && solid > 0.05", hide="left right", grain="x"),
@@ -119,7 +119,7 @@ office = recipe("partition_office", "Office partition", "Medidas de mercado: div
      box("span - 0.07", "h - 0.13 - solid", 0.004, ["-len / 2 + span * (i + 0.5)", "solid + 0.06", 0], "alu_white", FROM_MID, count="glazed && blind && solid < h - 0.2 ? spans : 0", hide="left right top bottom")],
     dict(**POSTS, solid="min(low, h - 0.05)", slats="max(4, floor(min((h - 0.13 - solid) / 0.024, 460 / spans)))"), corner=[box("t + 0.01", "h", "t + 0.01", [0, 0, 0], "metal", ALL, turn=[0, "turn / 2", 0], round=0.004, grain="y")], end=[box(0.03, "h", "t + 0.004", [-0.015, 0, 0], "metal", ALL, round=0.003, grain="y")], facts=[fact("mods", "Módulos", "Modules", "spans")])
 
-toilet = recipe("partition_toilet", "Toilet partition", "Medidas de mercado: boxe de 80 a 90 cm por 1,20 a 1,60 m, porta de 60 cm, painel de 10 a 18 mm, 15 a 20 cm acima do piso, 1,80 a 2,10 m de altura; boxe acessível pela NBR 9050 tem 1,50 x 1,70 m",
+toilet = recipe("partition_toilet", "Toilet partition", "Market sizes: cubicle of 80 to 90 cm by 1.20 to 1.60 m, door of 60 cm, panel of 10 to 18 mm, 15 to 20 cm above the floor, 1.80 to 2.10 m high; accessible cubicle to NBR 9050 is 1.50 x 1.70 m",
     ["len", "h", "2 * deep + 0.1"],
     [H(2.0, 1.6, 2.4), length("bay", "Largura de cada boxe", "Width of each stall", 0.9, 0.8, 1.7, step=0.05), length("deep", "Profundidade do boxe", "Stall depth", 1.4, 0, 1.9, step=0.05), length("lift", "Vão sob o painel", "Gap under the panel", 0.15, 0.05, 0.3), length("t", "Espessura do painel", "Panel thickness", 0.018, 0.01, 0.03, step=0.001), stuff("front", "Painel", "Panel", "wall_grey", "paint wood stone wall"), METAL("steel_brushed", "Ferragens", "Hardware")],
     [box("len", 0.03, 0.03, [0, "h - 0.03", 0], "metal", ALL, hide="left right", grain="x"),
@@ -134,7 +134,7 @@ toilet = recipe("partition_toilet", "Toilet partition", "Medidas de mercado: box
     moving=[dict(id="door", name=two("Portas", "Doors"), kind="hinge", axis=[0, 1, 0], each="spans", at=["-len / 2 + span * (i + 0.5) - door / 2", 0, "t / 2"], open="-100", seconds=0.6)],
     corner=[box(0.05, "h - lift", 0.05, [0, "lift", 0], "metal", ALL, round=0.003, turn=[0, "turn / 2", 0], when="abs(turn) > 0.5")], facts=[fact("stalls", "Boxes", "Stalls", "spans"), fact("door", "Vão da porta", "Door opening", "door", "m")])
 
-folding = recipe("partition_folding", "Folding partition", "Medidas de mercado: painéis de 60 cm a 1,20 m por 8 a 10 cm, trilho no teto, até 4 m de altura; recolhidos ocupam cerca de 10 cm cada um",
+folding = recipe("partition_folding", "Folding partition", "Market sizes: panels of 60 cm to 1.20 m by 8 to 10 cm, ceiling track, up to 4 m high; stacked away they take up about 10 cm each",
     ["len", "h", "pw + 0.12"],
     [H(2.7, 2, 4.5), length("panel", "Largura do painel", "Panel width", 0.9, 0.5, 1.2, step=0.05), length("t", "Espessura do painel", "Panel thickness", 0.075, 0.04, 0.1), ratio("open", "Quanto fica recolhida", "How far folded", 0.15, 0, 0.95), stuff("front", "Painel", "Panel", "cloth_sand", "fabric wood paint"), METAL("alu_natural")],
     [box("len", 0.07, 0.1, [0, "h - 0.07", 0], "metal", ALL, hide="left right", grain="x"), box("len", 0.004, 0.03, [0, 0, 0], "metal", NEAR, hide="left right", grain="x"),
@@ -146,14 +146,14 @@ folding = recipe("partition_folding", "Folding partition", "Medidas de mercado: 
 # ------------------------------------------------------------------ what covers a wall
 CLAD = dict(against="wall")
 D = lambda d, lo, hi: length("t", "Espessura", "Thickness", d, lo, hi, step=0.001)
-slat = recipe("slat_panel", "Slatted panel", "Medidas de mercado: ripa de 2 a 5 cm por 2 a 4 cm, vão igual à ripa, chapa de fundo de 6 a 15 mm, altura de 2,40 a 2,75 m",
+slat = recipe("slat_panel", "Slatted panel", "Market sizes: slat of 2 to 5 cm by 2 to 4 cm, gap equal to the slat, backing board of 6 to 15 mm, height of 2.40 to 2.75 m",
     ["len", "h", "t"],
     [H(2.7, 0.4, 5), length("slat", "Largura da ripa", "Slat width", 0.03, 0.015, 0.12), length("gap", "Vão entre ripas", "Gap", 0.02, 0.005, 0.12), length("t", "Profundidade", "Depth", 0.04, 0.02, 0.12), choice("way", "Direção", "Direction", "up", ("up", "Em pé", "Upright"), ("across", "Deitada", "Level")), stuff("wood", "Ripas", "Slats", "oak_natural", "wood paint"), stuff("backing", "Fundo", "Backing", "felt", "wood paint wall")],
     [box("len", "h", 0.01, [0, 0, "-t / 2 + 0.005"], "backing", ALL, hide="left right back"), box("sw", "h / plates - 0.002", "t - 0.01", ["-len / 2 + pitch * (i % rows + 0.5)", "h / plates * floor(i / rows) + 0.001", 0.005], "wood", MID, count="way == 0 ? rows * plates : 0", round=0.0018, hide="back", grain="y"),
      box("len", "sw", "t - 0.01", [0, "pitch * (i + 0.5) - sw / 2", 0.005], "wood", MID, count="way == 1 ? rows : 0", hide="back left right", grain="x"), box("sw * rows / far_n", "h", "t - 0.01", ["-len / 2 + len * (i + 0.5) / far_n", 0, 0.005], "wood", FAR, count="way == 0 ? far_n : 0", hide="back top bottom", grain="y"), box("len", "sw * rows / far_n", "t - 0.01", [0, "h * (i + 0.5) / far_n - sw * rows / far_n / 2", 0.005], "wood", FAR, count="way == 1 ? far_n : 0", hide="back left right", grain="x")],
     dict(whole="way == 0 ? len : h", plates="ceil(h / 2.75)", rows="clamp(round(whole / (slat + gap)), 1, floor(440 / (way == 0 ? plates : 1)))", pitch="whole / rows", sw="min(slat, pitch * 0.92)", far_n="min(rows, 120)"), **CLAD, corner=corner("t / 2", "t / 2", 0, "h", "wood"), facts=[fact("n_slats", "Ripas", "Slats", "rows")])
 
-wains = recipe("wainscot", "Wainscot", "Medidas de mercado: régua macho e fêmea de 7 a 14 cm por 8 a 12 mm, meia altura de 90 cm a 1,20 m, rodapé de 10 a 15 cm e arremate no topo",
+wains = recipe("wainscot", "Wainscot", "Market sizes: tongue and groove board of 7 to 14 cm by 8 to 12 mm, half height of 90 cm to 1.20 m, skirting of 10 to 15 cm and trim at the top",
     ["len", "h", "0.045"],
     [H(1.1, 0.4, 3), length("board", "Largura da régua", "Board width", 0.1, 0.05, 0.25), length("base", "Altura do rodapé", "Skirting height", 0.12, 0.05, 0.3), choice("bead", "Encaixe", "Joint", "vee", ("vee", "Em V", "V joint"), ("bead", "Com friso", "Beaded")), stuff("wood", "Madeira", "Wood", "painted_white", "wood paint")],
     [box("bw - 0.0006", "h - 0.03 - base + 0.01", 0.012, ["-len / 2 + bw * (i + 0.5)", "base - 0.01", -0.0165], "wood", MID, count="n_b", round=0.003, hide="back top bottom", grain="y"), tube(0.003, [[0, "base", 0], [0, "h - 0.035", 0]], ["-len / 2 + bw * (i + 0.5)", 0, -0.0105], "wood", NEAR, count="bead == 1 && n_b < 90 ? n_b : 0"), box("len", "h - 0.03", 0.012, [0, 0, -0.0165], "wood", FAR, hide="left right back", grain="y"),
@@ -161,7 +161,7 @@ wains = recipe("wainscot", "Wainscot", "Medidas de mercado: régua macho e fême
     dict(n_b="clamp(round(len / board), 1, 300)", bw="len / n_b"), **CLAD, corner=[mitre([[-0.0225, 0], [-0.004, 0], [-0.004, "base - 0.012"], [-0.0105, "base"], [-0.0105, "h - 0.028"], [-0.0225, "h - 0.028"]], 0, "wood"), mitre([[-0.0225, 0], [0.006, 0, 0.006], [0.0225, 0.014, 0.004], [0.0225, 0.028, 0.004], [-0.0225, 0.028]], "h - 0.028", "wood")], facts=[fact("boards", "Réguas", "Boards", "n_b")])
 
 FRAMES = (("low0", "low1", "rl > 0 ? spans : 0"), ("up0", "up1", "spans"))
-bois = recipe("boiserie", "Boiserie", "Medidas de mercado: moldura de 2 a 5 cm de largura por 1,5 a 3 cm de relevo, quadros a 8 a 12 cm uns dos outros, régua de meia parede a 80-95 cm",
+bois = recipe("boiserie", "Boiserie", "Market sizes: moulding 2 to 5 cm wide by 1.5 to 3 cm of relief, frames 8 to 12 cm from one another, chair rail at 80-95 cm",
     ["len", "h", "0.03"],
     [H(2.7, 1, 4.5), length("bay", "Largura do quadro", "Frame width", 0.75, 0.35, 1.6, step=0.05), length("space", "Espaço entre quadros", "Space between frames", 0.1, 0.05, 0.25), length("rail", "Altura da régua (0 = sem)", "Chair rail height (0 = none)", 0.9, 0, 1.4, step=0.05), length("band", "Largura da moldura", "Moulding width", 0.03, 0.015, 0.06), stuff("wood", "Pintura", "Paint", "wall_white", "wall paint wood")],
     [box("len", "h", 0.006, [0, 0, -0.012], "wood", ALL, hide="left right back", joined=True),
@@ -172,7 +172,7 @@ bois = recipe("boiserie", "Boiserie", "Medidas de mercado: moldura de 2 a 5 cm d
      profile([[-0.015, 0], [0.002, 0, 0.004], [0.015, 0.02, 0.006], [0.015, 0.034, 0.006], [-0.002, 0.05], [-0.015, 0.05]], "len", [0, "rl - 0.025", 0], "wood", ALL, when="rl > 0", grain="z")],
     dict(**POSTS, sp="min(space, span * 0.4)", fw="span - sp", bd="min(band, fw * 0.25)", low0="sp + 0.08", rl="rail - 2 * sp - 0.105 > 0.2 && h - rail - 2 * sp - 0.025 > 0.2 ? rail : 0", low1="rl - 0.025 - sp", up0="rl > 0 ? rl + 0.025 + sp : sp + 0.08", up1="h - sp"), **CLAD, corner=corner("0.015", "0.015", 0, "h", "wood"), facts=[fact("frames", "Quadros", "Frames", "rl > 0 ? spans * 2 : spans")])
 
-acoustic = recipe("acoustic_panel", "Acoustic panel", "Medidas de mercado: painel de tecido de 60 x 120 cm por 25 a 50 mm, espuma de 50 x 50 cm por 35 a 75 mm, vão de 1 a 3 cm",
+acoustic = recipe("acoustic_panel", "Acoustic panel", "Market sizes: fabric panel of 60 x 120 cm by 25 to 50 mm, foam of 50 x 50 cm by 35 to 75 mm, gap of 1 to 3 cm",
     ["len", "h", "t"],
     [H(2.4, 0.5, 5), only("kind != 1", length("bay", "Largura da placa", "Panel width", 0.6, 0.3, 1.5, step=0.05)), only("kind != 1", length("tall", "Altura da placa", "Panel height", 1.2, 0.3, 2.4, step=0.05)), D(0.05, 0.025, 0.1), choice("kind", "Tipo", "Kind", "cloth", ("cloth", "Tecido", "Fabric"), ("wedge", "Espuma em cunha", "Wedge foam"), ("groove", "Madeira ranhurada", "Grooved wood")), only("kind != 1", length("gap", "Vão entre placas", "Gap", 0.015, 0, 0.05)), stuff("front", "Acabamento", "Finish", "cloth_graphite", "fabric wood", "kind != 1 && mix < 1"), stuff("second", "Segunda cor", "Second colour", "cloth_mustard", "fabric wood", "kind != 1"), ratio("mix", "Quanto da segunda cor", "Share of the second colour", 0.25, 0, 1, "kind != 1")],
     [box("len", "h", 0.004, [0, 0, "-t / 2 + 0.002"], "felt", MID, hide="left right back"),
@@ -183,7 +183,7 @@ acoustic = recipe("acoustic_panel", "Acoustic panel", "Medidas de mercado: paine
      box("len", "h", "t * 0.45", [0, 0, "-t * 0.275"], "rubber", ALL, when="kind == 1", hide="left right back")],
     dict(big="max(1, sqrt(len * h / (bay * tall * 170)))", cols="max(1, round(len / (bay * big)))", rows="max(1, round(h / (tall * big)))", ng="clamp(floor(560 / (cols * rows)) - 1, 1, 7)", pw="len / cols", ph="h / rows", cell_f="max(0.4, sqrt(len * h / 110))", wc="max(1, round(len / cell_f))", wr="max(1, round(h / cell_f))", fw="len / wc", fh="h / wr"), **CLAD, corner=corner("t / 2", "t / 2", 0, "h", "felt"), facts=[fact("panels", "Placas", "Panels", "kind == 1 ? wc * wr : cols * rows")])
 
-stone = recipe("stone_cladding", "Stone cladding", "Medidas de mercado: filete (canjiquinha) de 2 a 5 cm de altura, pedra serrada de 10 a 20 cm por 20 a 60 cm, relevo de 1 a 4 cm",
+stone = recipe("stone_cladding", "Stone cladding", "Market sizes: stone strip (canjiquinha) 2 to 5 cm high, sawn stone of 10 to 20 cm by 20 to 60 cm, relief of 1 to 4 cm",
     ["len", "h", "t"],
     [H(2.7, 0.4, 5), length("tall", "Altura da pedra", "Stone height", 0.15, 0.08, 0.4), length("long", "Comprimento da pedra", "Stone length", 0.45, 0.15, 1.0, step=0.05), D(0.05, 0.025, 0.1), ratio("rough", "Relevo", "Relief", 0.6, 0, 1), choice("lay", "Assentamento", "Laying", "random", ("random", "Irregular", "Random"), ("regular", "Regular", "Regular")), stuff("front", "Pedra", "Stone", "granite_beige", "stone clay"), stuff("second", "Segunda pedra", "Second stone", "travertine", "stone clay"), ratio("mix", "Quanto da segunda pedra", "Share of the second stone", 0.35)],
     [box("len", "h", "t * 0.45", [0, 0, "-t * 0.275"], "front", ALL, hide="left right back", joined=True),
@@ -198,7 +198,7 @@ edge = [["-bw / 2 + 0.003", "-bh / 2 + 0.003"], ["bw / 2 - 0.003", "-bh / 2 + 0.
 CELL = ["-len / 2 + bw * (i % cols + 0.5)", "bh * (floor(i / cols) + 0.5)", 0]
 half_b = "min(bw, bh) / 2 - rim"
 leaf_hole = lambda sx: [[f"{sx} * -hb", "-hb"], *([[f"{sx} * (hb * {a})", f"hb * {b}"] for a, b in ((-0.25, -0.92), (0.62, -0.62), (0.92, 0.25))]), [f"{sx} * hb", "hb"], *([[f"{sx} * (hb * {a})", f"hb * {b}"] for a, b in ((0.25, 0.92), (-0.62, 0.62), (-0.92, -0.25))])]
-cobogo = recipe("cobogo_wall", "Breeze-block wall", "Medidas de mercado: cobogó de 20 x 20 a 40 x 40 cm por 6 a 10 cm, junta de 8 a 10 mm",
+cobogo = recipe("cobogo_wall", "Breeze-block wall", "Market sizes: breeze block (cobogó) of 20 x 20 to 40 x 40 cm by 6 to 10 cm, joint of 8 to 10 mm",
     ["len", "h", "t"],
     [H(2.5, 0.4, 4), length("block", "Tamanho do bloco", "Block size", 0.25, 0.2, 0.5, step=0.01), D(0.08, 0.05, 0.15), choice("figure", "Desenho", "Pattern", "round", ("square", "Quadrado", "Square"), ("round", "Redondo", "Round"), ("diamond", "Losango", "Diamond"), ("leaf", "Folha", "Leaf"), ("slats", "Lâminas", "Slats")), length("rim", "Espessura da borda", "Rim", 0.03, 0.015, 0.06), stuff("front", "Material", "Material", "terracotta", "clay stone paint")],
     [box("len", 0.012, "t - 0.014", [0, "bh * i - (i == 0 ? 0 : i == rows ? 0.012 : 0.006)", 0], "concrete_fair", MID, count="rows + 1", hide="left right"), box(0.012, "h", "t - 0.014", ["-len / 2 + bw * i + (i == 0 ? 0.006 : i == cols ? -0.006 : 0)", 0, 0], "concrete_fair", MID, count="cols + 1", hide="top bottom"),
@@ -208,7 +208,7 @@ cobogo = recipe("cobogo_wall", "Breeze-block wall", "Medidas de mercado: cobogó
      box("rim * 2.6", "h", "t", ["-len / 2 + bw * i + (i == 0 ? rim * 1.3 : i == cols ? -rim * 1.3 : 0)", 0, 0], "front", FROM_MID, count="cols + 1", hide="top bottom"), box("len", "rim * 2.6", "t * 0.98", [0, "clamp(bh * i - rim * 1.3, 0, h - rim * 2.6)", 0], "front", FROM_MID, count="rows + 1", hide="left right")],
     GRID, corner=[box("t", "h", "t", [0, 0, 0], "front", ALL, turn=[0, "turn / 2", 0], when="abs(turn) > 0.5", round=0.006)], facts=[fact("blocks", "Blocos", "Blocks", "cols * rows")])
 
-gblock = recipe("glass_block_wall", "Glass block wall", "Medidas de mercado: bloco de 19 x 19 x 8 cm, junta de 10 mm, até 6 m sem apoio lateral",
+gblock = recipe("glass_block_wall", "Glass block wall", "Market sizes: block of 19 x 19 x 8 cm, joint of 10 mm, up to 6 m without side support",
     ["len", "h", "t"],
     [H(2.5, 0.4, 4), length("block", "Tamanho do bloco", "Block size", 0.2, 0.19, 0.3, step=0.01), D(0.08, 0.06, 0.1), stuff("glass", "Vidro", "Glass", "glass_block", "glass"), stuff("grout", "Junta", "Grout", "wall_white", "wall stone")],
     [box("bw - 0.01", "bh - 0.01", "t", ["-len / 2 + bw * (i % cols + 0.5)", "bh * floor(i / cols) + 0.005", 0], "glass", NEAR, count="cols * rows", round=0.006, hide="left right top bottom"), box("len", "h", "t * 0.9", [0, 0, 0], "glass", FROM_MID, hide="left right top bottom"),
@@ -216,7 +216,7 @@ gblock = recipe("glass_block_wall", "Glass block wall", "Medidas de mercado: blo
      box("len", 0.01, "t - 0.012", [0, "clamp(bh * i - 0.005, 0, h - 0.01)", 0], "grout", ALL, count="rows + 1", hide="left right"), box(0.01, "h", "t - 0.012", ["clamp(-len / 2 + bw * i, -len / 2 + 0.005, len / 2 - 0.005)", 0, 0], "grout", ALL, count="cols + 1", hide="top bottom")],
     dict(size_b="max(block, sqrt(len * h / 270))", cols="max(1, round(len / size_b))", rows="max(1, round(h / size_b))", bw="len / cols", bh="h / rows"), corner=[box("t", "h", "t", [0, 0, 0], "grout", ALL, turn=[0, "turn / 2", 0], when="abs(turn) > 0.5", round=0.006)], facts=[fact("blocks", "Blocos", "Blocks", "cols * rows")])
 
-niche = recipe("wall_niche", "Wall niche", "Medidas de mercado: nicho de 30 a 60 cm de largura, 20 a 40 cm de altura e 10 a 20 cm de profundidade, com borda de pedra de 2 cm",
+niche = recipe("wall_niche", "Wall niche", "Market sizes: niche 30 to 60 cm wide, 20 to 40 cm high and 10 to 20 cm deep, with a stone edge of 2 cm",
     ["len", "h", "t"],
     [H(2.7, 1.2, 4), T(0.25, 0.15, 0.5), length("from_y", "Altura do primeiro nicho", "Height of the first niche", 0.9, 0.1, 2.5, step=0.05), length("nw", "Largura do nicho", "Niche width", 0.6, 0.25, 1.5, step=0.05), length("nh", "Altura do nicho", "Niche height", 0.35, 0.15, 1.2, step=0.05), count("rows", "Fileiras", "Rows", 2, 1, 4), switch("led", "Fita de luz", "Light strip", True), FRONT("wall_paint"), BACK(), stuff("lining", "Borda do nicho", "Niche lining", "granite_beige", "stone wood paint")],
     [box("len", "h", "t * 0.4", [0, 0, "-t * 0.3"], "back", ALL, hide="left right", joined=True),
@@ -245,9 +245,9 @@ def strip(id, en, src, choices, shapes, h, d, pt_extra=(), rest=None, light=None
 
 
 z0, z1 = "-t / 2", "t / 2"
-skirt = strip("skirting", "Skirting", "Medidas de mercado: rodapé de 7 a 20 cm de altura por 12 a 20 mm", [("flat", "Reto", "Flat"), ("round", "Boleado", "Rounded"), ("classic", "Clássico", "Classic"), ("groove", "Com friso", "Grooved")],
+skirt = strip("skirting", "Skirting", "Market sizes: skirting 7 to 20 cm high by 12 to 20 mm", [("flat", "Reto", "Flat"), ("round", "Boleado", "Rounded"), ("classic", "Clássico", "Classic"), ("groove", "Com friso", "Grooved")],
     [[[z0, 0], [z1, 0], [z1, "h", 0.002], [z0, "h"]], [[z0, 0], [z1, 0], [z1, "h", "t * 0.8"], [z0, "h"]], [[z0, 0], [z1, 0], [z1, "h * 0.66"], ["t * 0.3", "h * 0.7", 0.003], ["t * 0.3", "h * 0.78"], ["t * 0.05", "h * 0.84", 0.004], ["-t * 0.1", "h", 0.003], [z0, "h"]], [[z0, 0], [z1, 0], [z1, "h * 0.7"], ["t * 0.2", "h * 0.71"], ["t * 0.2", "h * 0.75"], [z1, "h * 0.76"], [z1, "h", 0.003], [z0, "h"]]], (0.1, 0.03, 0.3), (0.015, 0.008, 0.04))
-crown = strip("crown_moulding", "Crown moulding", "Medidas de mercado: rodateto de 5 a 15 cm; sanca com fita de luz de 8 a 12 cm afastada do teto", [("cove", "Meia-cana", "Cove"), ("steps", "Escalonado", "Stepped"), ("classic", "Clássico", "Classic")],
+crown = strip("crown_moulding", "Crown moulding", "Market sizes: ceiling moulding of 5 to 15 cm; cove with light strip 8 to 12 cm away from the ceiling", [("cove", "Meia-cana", "Cove"), ("steps", "Escalonado", "Stepped"), ("classic", "Clássico", "Classic")],
     [[[z0, 0], ["-t / 2 + 0.008", 0], ["-t / 2 + 0.008", "h * 0.12", 0, "-min(h, t) * 0.24"], [z1, "h - 0.008"], [z1, "h"], [z0, "h"]], [[z0, 0], ["-t * 0.25", 0], ["-t * 0.25", "h * 0.33"], [0, "h * 0.33"], [0, "h * 0.66"], ["t * 0.25", "h * 0.66"], ["t * 0.25", "h * 0.86"], [z1, "h * 0.86"], [z1, "h"], [z0, "h"]],
      [[z0, 0], ["-t * 0.38", 0], ["-t * 0.38", "h * 0.1"], ["-t * 0.3", "h * 0.16", 0.004], ["-t * 0.3", "h * 0.24"], ["-t * 0.1", "h * 0.52", 0, "h * 0.05"], ["t * 0.26", "h * 0.72", 0, "-h * 0.03"], ["t * 0.4", "h * 0.86"], [z1, "h * 0.88"], [z1, "h"], [z0, "h"]]], (0.1, 0.04, 0.3), (0.09, 0.03, 0.25), rest="ceiling",
     pt_extra=(switch("led", "Fita de luz no topo", "Light strip on top", False),), light=([box("len", 0.004, 0.01, [0, "h - 0.001", "t / 2 - 0.012"], "lamp_strip", NEAR, when="led", hide="left right")], [dict(at=["-len / 2 + 0.5 + i", "h * 0.6", "t / 2 + 0.05"], lumens=250, kelvin=3000, count="led ? min(4, max(1, floor(len))) : 0")]))

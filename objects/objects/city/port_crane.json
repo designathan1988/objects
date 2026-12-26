@@ -3,7 +3,7 @@
  "name": {"pt": "Portêiner", "en": "Ship-to-shore crane"},
  "group": "city.waterfront",
  "place": "ground",
- "source": "Medidas de mercado: portêiner com 24 a 45 m de altura de içamento, lança de 30 a 65 m sobre a água, bitola de 15 a 30,48 m entre trilhos, 17 a 27 m entre pernas, oito rodas em cada canto, spreader para contêiner de 12,19 m, cabine sob o carro",
+ "source": "Market sizes: ship-to-shore gantry crane with 24 to 45 m of lifting height, boom of 30 to 65 m over the water, gauge of 15 to 30.48 m between rails, 17 to 27 m between legs, eight wheels at each corner, spreader for a container of 12.19 m, cab under the trolley",
  "box": ["w + 3", "h + ap", "d"],
  "over": 1.6,
  "loose": true,

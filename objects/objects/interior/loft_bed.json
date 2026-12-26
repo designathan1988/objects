@@ -3,7 +3,7 @@
  "name": {"pt": "Cama alta", "en": "Loft bed"},
  "group": "interior.bedroom",
  "place": "floor",
- "source": "Medidas de mercado: colchão solteiro 0,88 x 1,88 m a 1,60 m do piso, vão livre de 1,45 a 1,70 m embaixo, escrivaninha a 74 cm com 50 a 55 cm de fundo, degrau a cada 25 cm",
+ "source": "Market sizes: single mattress 0.88 x 1.88 m at 1.60 m above the floor, clearance of 1.45 to 1.70 m underneath, desk at 74 cm and 50 to 55 cm deep, a step every 25 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.7},
  "over": 0.02,

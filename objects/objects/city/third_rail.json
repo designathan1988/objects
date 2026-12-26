@@ -3,7 +3,7 @@
  "name": {"pt": "Terceiro trilho", "en": "Third rail"},
  "group": "city.rail",
  "place": "run",
- "source": "Medidas de mercado: trilho de contato de aço ou de alumínio com capa de aço, 10 cm de altura, 750 V em corrente contínua, topo de 15 a 20 cm acima do trilho de rolamento, isoladores a cada 1,50 a 3,00 m, cobertura de proteção de 20 cm e rampa nas pontas para a sapata do trem",
+ "source": "Market sizes: contact rail of steel or of aluminium with a steel cap, 10 cm high, 750 V direct current, top 15 to 20 cm above the running rail, insulators every 1.50 to 3.00 m, protective cover of 20 cm and ramp at the ends for the train's shoe",
  "box": ["len", "h", "0.3"],
  "over": 0.02,
  "loose": true,

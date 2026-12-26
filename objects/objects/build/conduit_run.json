@@ -3,7 +3,7 @@
  "name": {"pt": "Eletroduto aparente", "en": "Surface conduit"},
  "group": "build.systems",
  "place": "wall",
- "source": "Medidas de mercado: eletroduto rígido de 20 a 50 mm (3/4 a 1 1/2 polegada), caixa de derivação de alumínio (condulete) de 5 x 10 cm, abraçadeira a cada 1,00 m; tomadas a 30 cm ou 1,10 m e interruptor a 1,10 m do piso; ABNT NBR 5410",
+ "source": "Market sizes: rigid conduit of 20 to 50 mm (3/4 to 1 1/2 inch), aluminium junction box (conduit body) of 5 x 10 cm, clamp every 1.00 m; sockets 30 cm or 1.10 m and switch 1.10 m above the floor; ABNT NBR 5410",
  "box": ["w", "h", "d"],
  "mount": "fit == 1 ? 1.05 : 0.35",
  "fixed": "z",

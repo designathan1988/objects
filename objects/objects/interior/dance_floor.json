@@ -3,7 +3,7 @@
  "name": {"pt": "Pista de dança", "en": "Dance floor"},
  "group": "interior.culture",
  "place": "floor",
- "source": "Medidas de mercado: pista modular com placas de 50 cm a 1,00 m, vidro temperado fosco de 10 mm sobre caixa de LED de 8 a 12 cm de altura, rampa de alumínio de 15 cm em toda a volta",
+ "source": "Market sizes: modular dance floor with panels of 50 cm to 1.00 m, frosted tempered glass of 10 mm on an LED box 8 to 12 cm high, aluminium ramp of 15 cm all the way round",
  "box": ["w", "h", "d"],
  "over": "max(0.15, h) + 0.01",
  "params": [

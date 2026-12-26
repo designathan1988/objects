@@ -3,7 +3,7 @@
  "name": {"pt": "Prateleira", "en": "Shelving"},
  "group": "interior.living",
  "place": "floor",
- "source": "Medidas de mercado: vão de 80 cm a 1,00 m entre montantes, prateleira de 25 mm a cada 35 a 45 cm, montante de 25 a 30 mm, travas em X no fundo",
+ "source": "Market sizes: span of 80 cm to 1.00 m between uprights, shelf of 25 mm every 35 to 45 cm, upright of 25 to 30 mm, X-bracing at the back",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.7},
  "over": 0.025,

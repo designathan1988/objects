@@ -3,7 +3,7 @@
  "name": {"pt": "Carrinho de bagagem", "en": "Luggage cart"},
  "group": "interior.hotel_bank",
  "place": "floor",
- "source": "Medidas de mercado: carro de bagagem em gaiola: 1,05 a 1,25 m por 58 a 65 cm e 1,75 a 1,90 m de altura, tubo de latão de 38 mm, plataforma acarpetada a 25-30 cm do piso com para-choque, rodas de 20 cm, carga de 250 a 350 kg",
+ "source": "Market sizes: birdcage luggage cart: 1.05 to 1.25 m by 58 to 65 cm and 1.75 to 1.90 m high, brass tube of 38 mm, carpeted platform at 25-30 cm above the floor with a bumper, wheels of 20 cm, load of 250 to 350 kg",
  "box": ["w", "form == 0 ? h : max(1.02, bags > 4 ? 1.32 : bags > 0 ? 0.96 : 0)", "d"],
  "clear": {"front": 0.6},
  "over": 0.03,

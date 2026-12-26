@@ -3,7 +3,7 @@
  "name": {"pt": "Contêiner de lixo", "en": "Wheeled container"},
  "group": "city.waste",
  "place": "ground",
- "source": "Medidas de mercado: contêiner de 660 a 1.100 litros, 1,37 x 0,78 a 1,08 x 1,20 a 1,45 m, quatro rodízios de 200 mm, tampa que abre para trás; EN 840 (medidas de coletores com rodas)",
+ "source": "Market sizes: container of 660 to 1,100 litres, 1.37 x 0.78 to 1.08 x 1.20 to 1.45 m, four castors of 200 mm, lid that opens backwards; EN 840 (sizes of wheeled bins)",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.9},
  "over": 0.08,

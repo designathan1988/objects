@@ -3,7 +3,7 @@
  "name": {"pt": "Vitrine de museu", "en": "Museum display case"},
  "group": "interior.culture",
  "place": "floor",
- "source": "Medidas de mercado: vitrine de museu de 60 cm a 1,80 m de largura por 50 a 80 cm, 1,80 a 2,20 m de altura, base de 40 a 90 cm, vidro laminado de 8 mm, LED de baixo calor no alto, porta com fechadura; vitrine de mesa com peças a 85-95 cm do piso",
+ "source": "Market sizes: museum showcase 60 cm to 1.80 m wide by 50 to 80 cm, 1.80 to 2.20 m high, base of 40 to 90 cm, laminated glass of 8 mm, low-heat LED at the top, door with a lock; table showcase with the pieces at 85-95 cm above the floor",
  "box": ["w", "tall", "d"],
  "clear": {"front": 0.9},
  "over": 0.02,

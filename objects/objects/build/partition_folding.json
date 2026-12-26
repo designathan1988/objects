@@ -3,7 +3,7 @@
  "name": {"pt": "Divisória retrátil", "en": "Folding partition"},
  "group": "build.walls",
  "place": "run",
- "source": "Medidas de mercado: painéis de 60 cm a 1,20 m por 8 a 10 cm, trilho no teto, até 4 m de altura; recolhidos ocupam cerca de 10 cm cada um",
+ "source": "Market sizes: panels of 60 cm to 1.20 m by 8 to 10 cm, ceiling track, up to 4 m high; stacked away they take up about 10 cm each",
  "box": ["len", "h", "pw + 0.12"],
  "loose": true,
  "params": [

@@ -3,7 +3,7 @@
  "name": {"pt": "Linha de catracas", "en": "Ticket gates"},
  "group": "city.transit",
  "place": "ground",
- "source": "ABNT NBR 9050: passagem acessível de 80 cm ou mais em cada linha de catracas; medidas de mercado: gabinete de 20 a 30 cm por 1,20 a 1,60 m e 1,00 m de altura, passagem comum de 50 a 60 cm, folha de vidro de 10 a 12 mm, leitor a 90 cm-1,00 m do piso",
+ "source": "ABNT NBR 9050: accessible passage of 80 cm or more in each line of turnstiles; market sizes: cabinet of 20 to 30 cm by 1.20 to 1.60 m and 1.00 m high, ordinary passage of 50 to 60 cm, glass leaf of 10 to 12 mm, reader 90 cm-1.00 m above the floor",
  "box": ["w", "tall && kind == 0 ? 1.6 : h + 0.03", "d"],
  "clear": {"front": 1.2, "back": 1.2},
  "over": 0.08,

@@ -3,7 +3,7 @@
  "name": {"pt": "Farol costeiro", "en": "Lighthouse"},
  "group": "city.waterfront",
  "place": "ground",
- "source": "Medidas de mercado: torre de alvenaria de 8 a 45 m, 5 a 9 m de diâmetro na base e 60% disso no topo, faixas de cor para o reconhecimento de dia, galeria de 90 cm com guarda-corpo, lanterna de 2,00 a 3,50 m com lente giratória; casa do faroleiro ao lado",
+ "source": "Market sizes: masonry tower of 8 to 45 m, 5 to 9 m in diameter at the base and 60% of that at the top, bands of colour for recognition by day, gallery of 90 cm with guard rail, lantern of 2.00 to 3.50 m with a rotating lens; keeper's house beside it",
  "box": ["ww", "h", "max(w + 3.2, house ? 7.6 : 0)"],
  "over": 0.3,
  "loose": true,

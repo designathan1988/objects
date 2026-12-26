@@ -3,7 +3,7 @@
  "name": {"pt": "Granilite", "en": "Terrazzo floor"},
  "group": "build.finishes",
  "place": "area",
- "source": "Medidas de mercado: granilite de 8 a 12 mm com juntas de latão ou plástico em quadros de até 1,20 x 1,20 m, polido em 3 etapas",
+ "source": "Market sizes: terrazzo of 8 to 12 mm with brass or plastic joints in squares of up to 1.20 x 1.20 m, polished in 3 stages",
  "box": ["w", "0.012", "d"],
  "fixed": "y",
  "over": 0.004,

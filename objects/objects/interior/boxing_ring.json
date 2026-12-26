@@ -3,7 +3,7 @@
  "name": {"pt": "Ringue", "en": "Boxing ring"},
  "group": "interior.sport",
  "place": "floor",
- "source": "Regras do boxe: ringue de 4,90 a 6,10 m por dentro das cordas, piso 85 cm além delas e a 1,00 m do chão (no máximo 1,22 m), quatro cordas a 40, 70, 100 e 130 cm do piso, com 3 a 5 cm de diâmetro, cantos acolchoados: um vermelho, um azul e dois brancos. Medidas de mercado: base de 7,80 m",
+ "source": "Boxing rules: ring of 4.90 to 6.10 m inside the ropes, floor 85 cm beyond them and at 1.00 m above the ground (at most 1.22 m), four ropes at 40, 70, 100 and 130 cm above the floor, 3 to 5 cm in diameter, padded corners: one red, one blue and two white. Market sizes: base of 7.80 m",
  "box": ["w", "ph + 1.45", "steps ? w + 1.3 : w"],
  "clear": {"front": 1, "back": 1},
  "fixed": "z",

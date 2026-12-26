@@ -3,7 +3,7 @@
  "name": {"pt": "Cobertura de terminal", "en": "Terminal canopy"},
  "group": "city.transit",
  "place": "ground",
- "source": "ABNT NBR 8800 (aço) e NBR 6118 (concreto); medidas de mercado: colunas a cada 8 a 12 m, balanço de 2 a 3 m, altura livre de 4,50 m ou mais para ônibus, viga com 1/15 a 1/20 do vão, calha e tubo de queda nas colunas",
+ "source": "ABNT NBR 8800 (steel) and NBR 6118 (concrete); market sizes: columns every 8 to 12 m, cantilever of 2 to 3 m, clear height of 4.50 m or more for buses, beam of 1/15 to 1/20 of the span, gutter and downpipe at the columns",
  "box": ["w", "h", "d"],
  "over": 0.03,
  "loose": true,

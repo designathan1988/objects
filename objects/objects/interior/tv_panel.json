@@ -3,7 +3,7 @@
  "name": {"pt": "Painel de TV", "en": "TV wall panel"},
  "group": "interior.living",
  "place": "floor",
- "source": "Medidas de mercado: painel de 1,80 a 2,60 m por 1,20 a 1,80 m, ripas de 25 a 30 mm com vão de 12 a 15 mm, bancada suspensa de 20 a 25 cm a 30 cm do piso, centro da tela a 1,05 - 1,20 m do piso",
+ "source": "Market sizes: panel of 1.80 to 2.60 m by 1.20 to 1.80 m, slats of 25 to 30 mm with gaps of 12 to 15 mm, floating shelf of 20 to 25 cm at 30 cm above the floor, centre of the screen 1.05 - 1.20 m above the floor",
  "box": ["w", "h", "deep"],
  "clear": {"front": 1.2},
  "against": "inside",

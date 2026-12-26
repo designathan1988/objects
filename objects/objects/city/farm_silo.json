@@ -3,7 +3,7 @@
  "name": {"pt": "Silo de grãos", "en": "Grain silo"},
  "group": "city.farm",
  "place": "ground",
- "source": "Medidas de mercado: silo metálico de 3,60 a 11 m de diâmetro, anéis de chapa ondulada de 1,10 m, montantes a cada 1,00 m, telhado a 28 graus; fundo cônico a 45 graus sobre pilares, elevador de canecas até 4 m acima do silo",
+ "source": "Market sizes: metal silo 3.60 to 11 m in diameter, corrugated sheet rings of 1.10 m, uprights every 1.00 m, roof at 28 degrees; conical bottom at 45 degrees on pillars, bucket elevator up to 4 m above the silo",
  "box": ["tw", "h", "dd"],
  "over": 0.05,
  "loose": true,

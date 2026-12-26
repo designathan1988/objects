@@ -3,7 +3,7 @@
  "name": {"pt": "Planta em vaso", "en": "Potted plant"},
  "group": "interior.decor",
  "place": "surface",
- "source": "Medidas de mercado: plantas de interior de 60 cm a 2,20 m com o vaso, vaso de 20 a 45 cm de diâmetro e 20 a 45 cm de altura; ficus-lira com folhas de 20 a 40 cm, espada-de-são-jorge de 60 cm a 1,20 m, areca de 1,20 a 2,20 m, samambaia com frondes de 40 a 80 cm",
+ "source": "Market sizes: indoor plants of 60 cm to 2.20 m with the pot, pot 20 to 45 cm in diameter and 20 to 45 cm high; fiddle-leaf fig with leaves of 20 to 40 cm, snake plant of 60 cm to 1.20 m, areca palm of 1.20 to 2.20 m, fern with fronds of 40 to 80 cm",
  "box": ["w", "h", "w"],
  "over": "0.3 + 0.12 * h",
  "loose": true,

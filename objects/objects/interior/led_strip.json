@@ -3,7 +3,7 @@
  "name": {"pt": "Fita de LED", "en": "LED strip"},
  "group": "interior.lighting",
  "place": "wall",
- "source": "Medidas de mercado: fita de 8 a 12 mm com 60 a 120 LEDs por metro, 5 a 14 W/m e 450 a 1.400 lm/m em 12 ou 24 V, corte a cada 5 cm, uma fonte a cada 5 m; perfil de alumínio de 17 x 8 mm",
+ "source": "Market sizes: strip of 8 to 12 mm with 60 to 120 LEDs per metre, 5 to 14 W/m and 450 to 1,400 lm/m at 12 or 24 V, cut every 5 cm, one power supply every 5 m; aluminium profile of 17 x 8 mm",
  "box": ["w", 0.03, 0.03],
  "below": "driver ? 0.13 : 0",
  "against": "inside",

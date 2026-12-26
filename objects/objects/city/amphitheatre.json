@@ -3,7 +3,7 @@
  "name": {"pt": "Anfiteatro", "en": "Amphitheatre"},
  "group": "city.park",
  "place": "ground",
- "source": "Medidas de mercado: degrau de 40 a 45 cm por 80 a 90 cm, 50 cm por pessoa, corredor de 1,20 m com meio degrau, palco a 30 a 60 cm, guarda-corpo de 1,10 m no alto",
+ "source": "Market sizes: step of 40 to 45 cm by 80 to 90 cm, 50 cm per person, aisle of 1.20 m with half steps, stage at 30 to 60 cm, guardrail of 1.10 m at the top",
  "box": ["2 * max(rout * sin(min(half, 90)), (half > 89 ? r0 + 0.02 : rs + 0.35))", "rows * rh + (rail ? 1.12 : 0)", "deep"],
  "clear": {"front": 1.5},
  "over": 0.16,

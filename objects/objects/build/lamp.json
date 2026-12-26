@@ -3,7 +3,7 @@
  "name": {"pt": "Poste de pátio", "en": "Yard lamp post"},
  "group": "build.lot_access",
  "place": "ground",
- "source": "Medidas de mercado: poste de jardim de 2,50 a 4,00 m, tubo de 2 a 4 pol., luminária de 30 a 60 cm, 2000 a 4000 lm a 3000 K, um poste a cada 8 a 12 m",
+ "source": "Market sizes: garden post of 2.50 to 4.00 m, tube of 2 to 4 in, luminaire of 30 to 60 cm, 2000 to 4000 lm at 3000 K, one post every 8 to 12 m",
  "box": ["heads == 1 ? w : 2 * w + 0.32", "h", "heads == 1 ? w : 2 * w + 0.32"],
  "over": "0.06 + max(0, 0.15 - w / 2)",
  "loose": true,

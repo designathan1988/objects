@@ -3,7 +3,7 @@
  "name": {"pt": "Banheiro público", "en": "Public toilet"},
  "group": "city.street",
  "place": "ground",
- "source": "ABNT NBR 9050: cabine acessível de 1,50 x 1,70 m ou mais, porta de 90 cm que abre para fora, bacia a 46 cm com barras a 75 cm, lavatório a 80 cm, giro de 1,50 m; Medidas de mercado: módulo de 2,20 x 2,30 m com 2,80 m de altura",
+ "source": "ABNT NBR 9050: accessible cubicle of 1.50 x 1.70 m or more, door of 90 cm that opens outwards, toilet at 46 cm with bars at 75 cm, washbasin at 80 cm, turning space of 1.50 m; Market sizes: module of 2.20 x 2.30 m, 2.80 m high",
  "box": ["w + 0.3", "h", "d + 0.3"],
  "clear": {"front": 1.5},
  "over": 0.07,

@@ -3,7 +3,7 @@
  "name": {"pt": "Sapata isolada", "en": "Pad footing"},
  "group": "build.structure",
  "place": "structure",
- "source": "ABNT NBR 6118: sapata com lado de 60 cm ou mais, altura de 25 cm ou mais, topo inclinado até 3:4; lastro de concreto magro de 5 cm (NBR 6122)",
+ "source": "ABNT NBR 6118: footing with a side of 60 cm or more, height of 25 cm or more, top sloping up to 3:4; blinding of lean concrete of 5 cm (NBR 6122)",
  "box": ["w + 0.2", "h", "d + 0.2"],
  "mount": "-(h)",
  "over": 0.45,

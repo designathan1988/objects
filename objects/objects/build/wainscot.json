@@ -3,7 +3,7 @@
  "name": {"pt": "Lambri", "en": "Wainscot"},
  "group": "build.walls",
  "place": "run",
- "source": "Medidas de mercado: régua macho e fêmea de 7 a 14 cm por 8 a 12 mm, meia altura de 90 cm a 1,20 m, rodapé de 10 a 15 cm e arremate no topo",
+ "source": "Market sizes: tongue and groove board of 7 to 14 cm by 8 to 12 mm, half height of 90 cm to 1.20 m, skirting of 10 to 15 cm and trim at the top",
  "box": ["len", "h", "0.045"],
  "against": "wall",
  "params": [

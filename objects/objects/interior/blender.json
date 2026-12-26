@@ -3,7 +3,7 @@
  "name": {"pt": "Liquidificador", "en": "Blender"},
  "group": "interior.electronics",
  "place": "surface",
- "source": "Medidas de mercado: liquidificador de 17 a 21 cm de base por 36 a 44 cm de altura, copo de 1,5 a 3 L com 14 a 17 cm de boca, 500 a 1.200 W, 3 a 12 velocidades",
+ "source": "Market sizes: blender with a base of 17 to 21 cm by 36 to 44 cm high, jar of 1.5 to 3 L with a mouth of 14 to 17 cm, 500 to 1,200 W, 3 to 12 speeds",
  "box": ["w", "h", "w"],
  "mount": 0.9,
  "over": 0.035,

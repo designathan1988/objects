@@ -3,7 +3,7 @@
  "name": {"pt": "Semáforo em pórtico", "en": "Signal gantry"},
  "group": "city.signals",
  "place": "ground",
- "source": "Manual Brasileiro de Sinalização de Trânsito (CONTRAN), sinalização semafórica: um grupo focal por faixa de 3,00 a 3,60 m, altura livre de 5,50 m; pórtico metálico de 8 a 24 m",
+ "source": "Brazilian Traffic Signing Manual (CONTRAN), traffic light signing: one signal head per lane of 3.00 to 3.60 m, clear height of 5.50 m; metal gantry of 8 to 24 m",
  "box": ["w", "ya + (1.5 * sec + (back ? 0.13 : 0) + (timer ? sec : 0)) + 0.02", 1.2],
  "clear": {"front": 2},
  "fixed": "z",

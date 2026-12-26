@@ -3,7 +3,7 @@
  "name": {"pt": "Vão na laje", "en": "Slab with an opening"},
  "group": "build.structure",
  "place": "structure",
- "source": "ABNT NBR 6118: furo em laje com reforço nas bordas; proteção de 1,10 m em volta (NBR 14718)",
+ "source": "ABNT NBR 6118: hole in a slab with reinforced edges; protection of 1.10 m around it (NBR 14718)",
  "box": ["w", "h", "d"],
  "below": 0.13,
  "over": "edge == 2 ? 1.12 : 0.21",

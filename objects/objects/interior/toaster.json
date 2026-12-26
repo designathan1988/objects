@@ -3,7 +3,7 @@
  "name": {"pt": "Torradeira", "en": "Toaster"},
  "group": "interior.electronics",
  "place": "surface",
- "source": "Medidas de mercado: torradeira de 2 fatias: 27 a 32 cm por 16 a 19 cm e 17 a 20 cm de altura, 700 a 900 W; de 4 fatias em linha, 40 a 46 cm; abertura de 13 x 3 cm",
+ "source": "Market sizes: 2-slice toaster: 27 to 32 cm by 16 to 19 cm and 17 to 20 cm high, 700 to 900 W; 4 slices in line, 40 to 46 cm; slot of 13 x 3 cm",
  "box": ["w", "h", "d"],
  "mount": 0.9,
  "over": "bread ? 0.06 : 0.025",

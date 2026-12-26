@@ -3,7 +3,7 @@
  "name": {"pt": "Painel de ferramentas", "en": "Tool panel"},
  "group": "interior.industry",
  "place": "floor",
- "source": "Medidas de mercado: painel perfurado de aço em módulos de 60 cm a 1,00 m por 60 cm a 1,20 m, furos a cada 38 a 50 mm, ganchos de 5 a 15 cm, instalado com a base a 90 cm-1,10 m do piso",
+ "source": "Market sizes: perforated steel panel in modules of 60 cm to 1.00 m by 60 cm to 1.20 m, holes every 38 to 50 mm, hooks of 5 to 15 cm, installed with the bottom at 90 cm-1.10 m above the floor",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.8},
  "against": "inside",

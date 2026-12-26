@@ -3,7 +3,7 @@
  "name": {"pt": "Fôrma", "en": "Formwork"},
  "group": "city.works",
  "place": "ground",
- "source": "ABNT NBR 15696 (fôrmas e escoramentos); Medidas de mercado: chapa plastificada de 1,10 x 2,20 m por 14 a 18 mm, sarrafos de 7 cm, gastalhos a cada 40 a 60 cm, barras de ancoragem de 16 mm com porca borboleta, escoras metálicas de 2,00 a 3,10 m",
+ "source": "ABNT NBR 15696 (formwork and shoring); Market sizes: film-faced plywood of 1.10 x 2.20 m by 14 to 18 mm, battens of 7 cm, yokes every 40 to 60 cm, tie rods of 16 mm with wing nut, metal props of 2.00 to 3.10 m",
  "box": ["w", "h", "d"],
  "below": 0.01,
  "over": "kind == 1 ? 0.36 : 0.08",

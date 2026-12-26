@@ -3,7 +3,7 @@
  "name": {"pt": "Balizador de pista", "en": "Flexible delineator"},
  "group": "city.barriers",
  "place": "run",
- "source": "Medidas de mercado: balizador flexível de 45 cm a 1,00 m com base parafusada de 20 cm, 2 a 3 faixas refletivas de 7,5 cm, um a cada 1 a 5 m; segregador de borracha de 18 x 6 cm em peças de 50 cm a 1 m; tachas de 10 x 10 x 2 cm",
+ "source": "Market sizes: flexible bollard of 45 cm to 1.00 m with a bolted base of 20 cm, 2 to 3 reflective bands of 7.5 cm, one every 1 to 5 m; rubber lane separator of 18 x 6 cm in pieces of 50 cm to 1 m; road studs of 10 x 10 x 2 cm",
  "box": ["len", "h", "0.2"],
  "over": 0.02,
  "loose": true,

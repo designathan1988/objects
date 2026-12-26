@@ -3,7 +3,7 @@
  "name": {"pt": "Toco", "en": "Tree stump"},
  "group": "nature.trees",
  "place": "ground",
- "source": "Medidas usuais: toco de 25 a 60 cm de altura e 30 a 90 cm de diâmetro no corte, raízes que somem na terra; um anel por ano",
+ "source": "Usual sizes: stump 25 to 60 cm high and 30 to 90 cm in diameter at the cut, roots that disappear into the soil; one ring per year",
  "box": ["2.7 * d", "h", "2.7 * d"],
  "below": 0.06,
  "over": "max(0.1 + 0.1 * d, sprouts * (1.8 * sz - 0.6 * h))",

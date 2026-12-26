@@ -3,7 +3,7 @@
  "name": {"pt": "Livros", "en": "Books"},
  "group": "interior.decor",
  "place": "surface",
- "source": "Medidas de mercado: livros de 14 x 21, 16 x 23 e 21 x 28 cm com 1,5 a 4,5 cm de lombada, capa de 3 mm, pilha de 3 a 8 livros, aparador de 12 a 16 cm",
+ "source": "Market sizes: books of 14 x 21, 16 x 23 and 21 x 28 cm with a spine of 1.5 to 4.5 cm, cover of 3 mm, stack of 3 to 8 books, bookend of 12 to 16 cm",
  "box": ["w", "h", "d"],
  "over": 0.07,
  "loose": true,

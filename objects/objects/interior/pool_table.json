@@ -3,7 +3,7 @@
  "name": {"pt": "Mesa de sinuca", "en": "Billiard table"},
  "group": "interior.culture",
  "place": "floor",
- "source": "Medidas de mercado: mesa de sinuca com campo de jogo de 2,84 x 1,42 m (2 por 1), topo da tabela a 85 cm do piso, seis caçapas de 9 a 11 cm, tabela de 12 a 15 cm; bola de 54 mm, taco de 1,45 m",
+ "source": "Market sizes: pool table with a playing area of 2.84 x 1.42 m (2 by 1), top of the cushion rail at 85 cm above the floor, six pockets of 9 to 11 cm, rail of 12 to 15 cm; ball of 54 mm, cue of 1.45 m",
  "box": ["fl + 0.36", "h", "fw + 0.36"],
  "clear": {"front": 1.5, "back": 1.5},
  "fixed": "z",

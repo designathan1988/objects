@@ -3,7 +3,7 @@
  "name": {"pt": "Posto de salva-vidas", "en": "Lifeguard tower"},
  "group": "city.waterfront",
  "place": "ground",
- "source": "Medidas de mercado: posto elevado de madeira com piso a 1,50 a 3,00 m da areia, cabine de 2,00 a 3,00 m de lado aberta para o mar, varanda com guarda-corpo de 1,10 m, escada de 55° com corrimão, bandeira de condição do mar, prancha e boias de resgate",
+ "source": "Market sizes: raised wooden post with the floor 1.50 to 3.00 m above the sand, cabin of 2.00 to 3.00 m a side open to the sea, veranda with guard rail of 1.10 m, stair at 55° with handrail, sea condition flag, rescue board and buoys",
  "box": ["w", "h + 1.5", "d"],
  "clear": {"front": 1.5},
  "fixed": "z",

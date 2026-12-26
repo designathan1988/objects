@@ -3,7 +3,7 @@
  "name": {"pt": "Tela de fachada", "en": "Facade net"},
  "group": "city.works",
  "place": "ground",
- "source": "NR 18: tela de proteção em toda a face externa do andaime; Medidas de mercado: tela de polietileno de 1,50 a 3,00 m de largura, 80 a 150 g por m2, presa a cada 50 cm com lacres; andaime com quadros a cada 2,00 a 2,50 m",
+ "source": "NR 18: protective net over the whole outer face of the scaffold; Market sizes: polyethylene net 1.50 to 3.00 m wide, 80 to 150 g per m2, fixed every 50 cm with ties; scaffold with frames every 2.00 to 2.50 m",
  "box": ["w", "h", "d"],
  "below": "0.6 * px",
  "over": "0.4 + 0.6 * px",

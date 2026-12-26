@@ -3,7 +3,7 @@
  "name": {"pt": "Poste duplo", "en": "Double street lamp"},
  "group": "city.lamps",
  "place": "ground",
- "source": "Medidas de mercado: poste de canteiro central de 8 a 14 m com dois braços de 1 a 3 m; na calçada, a segunda luminária fica a cerca de 60% da altura",
+ "source": "Market sizes: median pole of 8 to 14 m with two arms of 1 to 3 m; on the pavement side, the second luminaire sits at about 60% of the height",
  "box": ["0.5", "h", "2 * (arm + 0.7)"],
  "fixed": "x",
  "over": 0.05,

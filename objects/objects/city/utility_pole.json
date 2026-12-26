@@ -3,7 +3,7 @@
  "name": {"pt": "Poste de energia", "en": "Utility pole"},
  "group": "city.lamps",
  "place": "ground",
- "source": "ABNT NBR 8451 (postes de concreto): poste de 10 a 13 m, enterrado em 10% do comprimento mais 60 cm; medidas de mercado: cruzeta de 2,00 a 2,40 m por 9 por 11,5 cm, isoladores de pino, rede baixa com cinco roldanas a cada 20 cm",
+ "source": "ABNT NBR 8451 (concrete poles): pole of 10 to 13 m, buried by 10% of its length plus 60 cm; market sizes: crossarm of 2.00 to 2.40 m by 9 by 11.5 cm, pin insulators, low-voltage line with five spool insulators every 20 cm",
  "box": [0.7, "h + 0.1", "2 * max(w / 2 + 0.05, lamp ? reach + 0.85 : 0.3)"],
  "fixed": "x",
  "over": 0.12,

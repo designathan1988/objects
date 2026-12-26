@@ -3,7 +3,7 @@
  "name": {"pt": "Fonte", "en": "Fountain"},
  "group": "city.park",
  "place": "ground",
- "source": "Medidas de mercado: tanque com borda de 45 cm que serve de banco, lâmina de água de 30 a 35 cm, taças com 40 a 60% do diâmetro de baixo, jatos de 0,50 a 3,00 m, luzes de 2700 a 4000 K dentro da água",
+ "source": "Market sizes: basin with a 45 cm rim that serves as a bench, water depth of 30 to 35 cm, bowls with 40 to 60% of the diameter of the one below, jets of 0.50 to 3.00 m, lights of 2700 to 4000 K in the water",
  "box": ["w", "h", "w"],
  "clear": {"front": 1, "back": 1},
  "over": 0.1,

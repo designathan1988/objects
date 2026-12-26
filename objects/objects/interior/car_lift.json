@@ -3,7 +3,7 @@
  "name": {"pt": "Elevador de oficina", "en": "Car lift"},
  "group": "interior.industry",
  "place": "floor",
- "source": "Medidas de mercado: elevador de 2 colunas para 2,5 a 4 t, 3,20 a 3,60 m de largura total, colunas de 2,60 a 3,90 m, vão entre colunas de 2,50 a 2,90 m, braços telescópicos de 60 cm a 1,20 m, curso de 1,85 m, motor de 3 cv",
+ "source": "Market sizes: 2-post lift for 2.5 to 4 t, 3.20 to 3.60 m of total width, posts of 2.60 to 3.90 m, opening between posts of 2.50 to 2.90 m, telescopic arms of 60 cm to 1.20 m, travel of 1.85 m, motor of 3 metric hp",
  "box": ["w", "h", "d"],
  "clear": {"front": 1.6, "back": 1.6},
  "over": "link == 1 ? 0.14 : 0.02",

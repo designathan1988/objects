@@ -3,7 +3,7 @@
  "name": {"pt": "Geladeira", "en": "Fridge"},
  "group": "interior.kitchen",
  "place": "floor",
- "source": "Medidas de mercado: geladeira de 55 a 75 cm de largura, 60 a 75 cm de fundo e 1,45 a 1,95 m de altura, 240 a 460 litros; freezer em cima com 40 a 50 cm; folga de 5 cm dos lados e 10 cm acima",
+ "source": "Market sizes: refrigerator 55 to 75 cm wide, 60 to 75 cm deep and 1.45 to 1.95 m high, 240 to 460 litres; freezer on top of 40 to 50 cm; gap of 5 cm at the sides and 10 cm above",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.8},
  "over": 0.05,

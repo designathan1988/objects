@@ -3,7 +3,7 @@
  "name": {"pt": "Gasoduto", "en": "Gas pipeline"},
  "group": "city.power",
  "place": "ground",
- "source": "ABNT NBR 12712 (transporte de gás canalizado): tubulação amarela identificada, válvulas de bloqueio, marcos de aviso; Medidas usuais: tubo de aço de 8 a 36 polegadas (22 a 91 cm), apoios a cada 6 a 9 m com berço e abraçadeira, trecho aéreo de 80 cm a 2 m do chão, lira de dilatação a cada 60 a 100 m",
+ "source": "ABNT NBR 12712 (transport of piped gas): identified yellow pipework, shut-off valves, warning markers; Usual sizes: steel pipe of 8 to 36 inches (22 to 91 cm), supports every 6 to 9 m with cradle and clamp, above-ground stretch 80 cm to 2 m above the ground, expansion loop every 60 to 100 m",
  "box": ["l", "h + top_", "(lines - 1) * gap + max(2 * r + 0.8, 1.5)"],
  "below": "0.36 + r",
  "fixed": "z",

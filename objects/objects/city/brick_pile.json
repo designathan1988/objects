@@ -3,7 +3,7 @@
  "name": {"pt": "Pilha de tijolos", "en": "Brick pile"},
  "group": "city.works",
  "place": "ground",
- "source": "ABNT NBR 15270 (blocos cerâmicos 9 x 19 x 19 cm) e NBR 6136 (blocos de concreto 14 x 19 x 39 cm); Medidas de mercado: tijolo maciço de 5,7 x 9 x 19 cm, palete de 1,00 x 1,00 m com 1,00 a 1,50 m de altura e 1.000 a 1.300 kg, cintado",
+ "source": "ABNT NBR 15270 (clay blocks 9 x 19 x 19 cm) and NBR 6136 (concrete blocks 14 x 19 x 39 cm); Market sizes: solid brick of 5.7 x 9 x 19 cm, pallet of 1.00 x 1.00 m, 1.00 to 1.50 m high and 1,000 to 1,300 kg, strapped",
  "box": ["w", "h", "d"],
  "below": 0.02,
  "over": 0.36,

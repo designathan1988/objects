@@ -3,7 +3,7 @@
  "name": {"pt": "Árvore seca", "en": "Dead tree"},
  "group": "nature.trees",
  "place": "ground",
- "source": "Medidas usuais: árvore seca de 5 a 15 m de altura, sem folhas, madeira acinzentada pelo tempo, galhos quebrados",
+ "source": "Usual sizes: dead tree 5 to 15 m high, without leaves, wood greyed by the weather, broken branches",
  "box": ["w + 2 * abs(tan(lean)) * h", "h", "w"],
  "below": 0.06,
  "over": "0.3 + 0.65 * cs",

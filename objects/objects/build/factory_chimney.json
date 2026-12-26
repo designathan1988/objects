@@ -3,7 +3,7 @@
  "name": {"pt": "Chaminé de fábrica", "en": "Factory chimney"},
  "group": "build.lot_special",
  "place": "ground",
- "source": "Medidas de mercado: chaminé de tijolo de 12 a 60 m, base de 1,80 a 6,00 m, afina 2 a 3 cm por metro, cintas de aço a cada 1,50 a 3,00 m, coroamento de 4 a 8 fiadas; de concreto, faixas vermelhas e brancas e luz vermelha acima de 45 m; escada com gaiola (NR 12) e para-raios (ABNT NBR 5419)",
+ "source": "Market sizes: brick chimney of 12 to 60 m, base of 1.80 to 6.00 m, tapers 2 to 3 cm per metre, steel bands every 1.50 to 3.00 m, crown of 4 to 8 courses; concrete type, red and white bands and red light above 45 m; ladder with cage (NR 12) and lightning protection (ABNT NBR 5419)",
  "box": ["w", "h", "w"],
  "over": 0.75,
  "loose": true,

@@ -3,7 +3,7 @@
  "name": {"pt": "Jardim de chuva", "en": "Rain garden"},
  "group": "city.water",
  "place": "ground",
- "source": "Medidas usuais: jardim de chuva de calçada de 1,20 a 3 m de largura, rebaixado de 15 a 30 cm, guia de 10 a 15 cm com aberturas de 40 a 60 cm a cada 3 a 5 m, camadas de substrato e brita de 60 a 90 cm, extravasor com grelha 15 cm acima do fundo, plantas que toleram água e seca",
+ "source": "Usual sizes: pavement rain garden 1.20 to 3 m wide, sunk 15 to 30 cm, kerb of 10 to 15 cm with openings of 40 to 60 cm every 3 to 5 m, layers of substrate and gravel of 60 to 90 cm, overflow with grating 15 cm above the bottom, plants that tolerate water and drought",
  "box": ["w", "h + rise_", "d"],
  "cut": {"w": "w - 0.28", "d": "d - 0.28"},
  "below": "deep + 0.08",

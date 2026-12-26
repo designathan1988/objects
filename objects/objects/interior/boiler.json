@@ -3,7 +3,7 @@
  "name": {"pt": "Caldeira", "en": "Boiler"},
  "group": "interior.industry",
  "place": "floor",
- "source": "Medidas de mercado: caldeira horizontal flamotubular de 300 a 5.000 kg/h, 2,50 a 6,00 m de comprimento por 1,50 a 2,60 m e 1,90 a 3,20 m de altura, 8 a 12 kgf/cm2; duas válvulas de segurança, visor de nível, manômetro de 15 cm e chaminé de 25 a 60 cm",
+ "source": "Market sizes: horizontal fire-tube boiler of 300 to 5,000 kg/h, 2.50 to 6.00 m long by 1.50 to 2.60 m and 1.90 to 3.20 m high, 8 to 12 kgf/cm2; two safety valves, level gauge, pressure gauge of 15 cm and chimney of 25 to 60 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.9, "left": 1.2},
  "over": "stack + 0.05",

@@ -3,7 +3,7 @@
  "name": {"pt": "Marquise", "en": "Canopy"},
  "group": "build.facade",
  "place": "facade",
- "source": "Medidas de mercado: avanço de 0,80 a 2,00 m sobre a porta, a 2,50 m ou mais do piso; laje de 10 a 15 cm; vidro laminado 8+8 mm (NBR 7199) sobre nervuras a cada 1,00 a 1,20 m, tirantes de 12 a 16 mm",
+ "source": "Market sizes: projection of 0.80 to 2.00 m over the door, at 2.50 m or more above the ground; slab of 10 to 15 cm; laminated glass 8+8 mm (NBR 7199) on ribs every 1.00 to 1.20 m, tie rods of 12 to 16 mm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.4},
  "mount": 2.6,

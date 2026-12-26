@@ -3,7 +3,7 @@
  "name": {"pt": "Tapete redondo", "en": "Round rug"},
  "group": "interior.decor",
  "place": "surface",
- "source": "Medidas de mercado: tapetes redondos de 1,00 a 2,50 m, sisal ou juta em trança de 4 a 6 cm costurada em espiral, lã de 10 a 25 mm de pelo, franja de 4 a 8 cm em volta",
+ "source": "Market sizes: round rugs of 1.00 to 2.50 m, sisal or jute in a braid of 4 to 6 cm sewn in a spiral, wool with a pile of 10 to 25 mm, fringe of 4 to 8 cm all round",
  "box": ["w", "pile + 0.005", "w"],
  "over": 0.012,
  "params": [

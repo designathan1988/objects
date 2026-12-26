@@ -3,7 +3,7 @@
  "name": {"pt": "Cavalete de pintura", "en": "Art easel"},
  "group": "interior.school",
  "place": "floor",
- "source": "Medidas de mercado: cavalete de estúdio de 60 cm de largura por 65 cm de fundo e 1,60 a 2,00 m de altura, apoio da tela regulável de 60 cm a 1,00 m, telas de 40 x 30 a 90 x 70 cm",
+ "source": "Market sizes: studio easel 60 cm wide by 65 cm deep and 1.60 to 2.00 m high, canvas support adjustable from 60 cm to 1.00 m, canvases of 40 x 30 to 90 x 70 cm",
  "box": ["max(w, cw)", "hh", "d"],
  "clear": {"front": 0.8},
  "over": 0.06,

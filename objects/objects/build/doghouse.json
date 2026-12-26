@@ -3,7 +3,7 @@
  "name": {"pt": "Casinha de cachorro", "en": "Doghouse"},
  "group": "build.lot_leisure",
  "place": "ground",
- "source": "Medidas de mercado: de 60 x 70 cm para cães pequenos a 1,00 x 1,30 m para grandes, porta 5 cm mais alta que o ombro, piso erguido 5 cm do chão",
+ "source": "Market sizes: from 60 x 70 cm for small dogs to 1.00 x 1.30 m for large ones, door 5 cm higher than the shoulder, floor raised 5 cm off the ground",
  "box": ["w", "h", "deep"],
  "clear": {"front": 0.4},
  "params": [

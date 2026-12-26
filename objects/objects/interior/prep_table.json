@@ -3,7 +3,7 @@
  "name": {"pt": "Mesa de preparo", "en": "Prep table"},
  "group": "interior.restaurant",
  "place": "floor",
- "source": "Medidas de mercado: mesa de inox de 1,00 a 2,40 m por 60 a 80 cm e 85 a 90 cm de altura, tampo de 1,2 mm com borda de 4 cm, frontão de 10 cm, pés com sapata regulável, prateleira aérea a 45 cm do tampo",
+ "source": "Market sizes: stainless steel table of 1.00 to 2.40 m by 60 to 80 cm and 85 to 90 cm high, top of 1.2 mm with a 4 cm edge, backsplash of 10 cm, legs with adjustable feet, overshelf 45 cm above the top",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.8},
  "over": "over_ ? 0.57 : 0.13",

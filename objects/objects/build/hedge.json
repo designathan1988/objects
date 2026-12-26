@@ -3,7 +3,7 @@
  "name": {"pt": "Sebe", "en": "Hedge"},
  "group": "build.fences",
  "place": "run",
- "source": "Medidas de jardim: sebe podada de 40 cm a 2,50 m por 40 a 80 cm, mudas a cada 30 a 50 cm, base um pouco mais larga que o topo",
+ "source": "Garden sizes: clipped hedge of 40 cm to 2.50 m by 40 to 80 cm, plants every 30 to 50 cm, base slightly wider than the top",
  "box": ["len", "h", "d"],
  "over": 0.5,
  "loose": true,

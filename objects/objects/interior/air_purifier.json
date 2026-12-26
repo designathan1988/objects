@@ -3,7 +3,7 @@
  "name": {"pt": "Purificador", "en": "Air purifier"},
  "group": "interior.electronics",
  "place": "floor",
- "source": "Medidas de mercado: torre redonda de 22 a 30 cm de diâmetro por 45 a 65 cm de altura para 20 a 40 m²; de painel, 35 a 45 cm por 18 a 25 cm por 50 a 70 cm; filtro de alta eficiência trocado a cada 6 a 12 meses",
+ "source": "Market sizes: round tower 22 to 30 cm in diameter by 45 to 65 cm high for 20 to 40 m²; panel type, 35 to 45 cm by 18 to 25 cm by 50 to 70 cm; high-efficiency filter changed every 6 to 12 months",
  "box": ["w", "h", "form == 0 ? w : d"],
  "clear": {"front": 0.3},
  "over": 0.02,

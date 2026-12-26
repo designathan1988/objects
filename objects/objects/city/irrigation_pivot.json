@@ -3,7 +3,7 @@
  "name": {"pt": "Pivô de irrigação", "en": "Centre pivot"},
  "group": "city.farm",
  "place": "ground",
- "source": "Medidas de mercado: vão de 30 a 55 m entre torres, tubo de 168 mm (6 5/8 pol.) a 3 a 4 m do chão, treliça por baixo, aspersores pendurados a cada 2,00 a 3,00 m com bico a 1,80 m do solo, rodas de 1,35 m, balanço de até 25 m com canhão na ponta",
+ "source": "Market sizes: span of 30 to 55 m between towers, pipe of 168 mm (6 5/8 in) at 3 to 4 m above the ground, truss underneath, sprinklers hanging every 2.00 to 3.00 m with the nozzle at 1.80 m above the ground, wheels of 1.35 m, overhang of up to 25 m with a gun at the end",
  "box": ["w", "h + 1.1", "d"],
  "over": 0.75,
  "loose": true,

@@ -3,7 +3,7 @@
  "name": {"pt": "Cruzamento de trilhos", "en": "Diamond crossing"},
  "group": "city.rail",
  "place": "ground",
- "source": "Medidas de mercado: bitola métrica de 1,00 m, padrão de 1,435 m e larga de 1,60 m (as três são usadas no Brasil), medida entre as faces internas dos boletos; ângulo de 40 a 90 graus, corações fundidos com calhas de 45 mm, contratrilhos de 90 cm, dormentes compridos no meio, na direção da bissetriz",
+ "source": "Market sizes: metre gauge of 1.00 m, standard of 1.435 m and broad of 1.60 m (all three are used in Brazil), measured between the inner faces of the rail heads; angle of 40 to 90 degrees, cast frogs with flangeways of 45 mm, check rails of 90 cm, long sleepers in the middle, in the direction of the bisector",
  "box": ["max(w, w * cos(ang) + 2 * bf * sin(ang))", "h", "w * sin(ang) + 2 * bf * cos(ang)"],
  "fixed": "z",
  "over": 0.05,

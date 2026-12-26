@@ -3,7 +3,7 @@
  "name": {"pt": "Interruptor", "en": "Light switch"},
  "group": "build.systems",
  "place": "wall",
- "source": "ABNT NBR NM 60669-1; caixa de 4 x 2 polegadas, placa de 7,6 x 12 cm, módulo de 45 x 22,5 mm; ABNT NBR 9050: comando entre 60 cm e 1,00 m para acesso universal; de mercado, eixo a 1,10 m do piso",
+ "source": "ABNT NBR NM 60669-1; box of 4 x 2 inches, plate of 7.6 x 12 cm, module of 45 x 22.5 mm; ABNT NBR 9050: control between 60 cm and 1.00 m for universal access; market practice, centre line 1.10 m above the floor",
  "box": ["pw", "ph", 0.014],
  "mount": "(height == 0 ? 0.9 : 1.1) - ph / 2",
  "fixed": "xyz",

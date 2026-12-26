@@ -3,7 +3,7 @@
  "name": {"pt": "Tirolesa", "en": "Zip line"},
  "group": "city.park",
  "place": "ground",
- "source": "ABNT NBR 16071 (parques infantis), em linhas gerais: guarda a partir de 60 cm de altura, vãos que não prendem a cabeça (menos de 8,9 cm ou mais de 23 cm). Tirolesa: percurso de 10 a 30 m, cabo de aço de 12 mm com queda de 2 a 4%, assento a 40 a 60 cm do chão, rampa de partida, mola de parada e pista de 2,00 m de cada lado",
+ "source": "ABNT NBR 16071 (children's playgrounds), in general terms: guard from 60 cm of height up, openings that do not trap the head (less than 8.9 cm or more than 23 cm). Zip line: run of 10 to 30 m, steel cable of 12 mm with a fall of 2 to 4%, seat 40 to 60 cm above the ground, starting ramp, stop spring and a 2.00 m lane on each side",
  "box": ["w", "h + 0.03", "d"],
  "clear": {"front": 1, "back": 1},
  "below": 0.07,

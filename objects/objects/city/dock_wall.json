@@ -3,7 +3,7 @@
  "name": {"pt": "Cais", "en": "Quay wall"},
  "group": "city.waterfront",
  "place": "run",
- "source": "Medidas de mercado: cais de 2,00 a 8,00 m de altura à vista, viga de coroamento de 50 x 40 cm, guarda-rodas de 17 cm, defensas de borracha e cabeços a cada 5 a 15 m, escada de marinheiro a cada 30 m com degraus a cada 28 cm; estaca-prancha em U de 60 cm por perfil",
+ "source": "Market sizes: quay 2.00 to 8.00 m high in view, capping beam of 50 x 40 cm, wheel guard of 17 cm, rubber fenders and bollards every 5 to 15 m, rung ladder every 30 m with rungs every 28 cm; U sheet pile of 60 cm per section",
  "box": ["len", "h + 0.17", "w"],
  "over": 0.7,
  "loose": true,

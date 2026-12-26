@@ -3,7 +3,7 @@
  "name": {"pt": "Rodateto", "en": "Crown moulding"},
  "group": "build.walls",
  "place": "run",
- "source": "Medidas de mercado: rodateto de 5 a 15 cm; sanca com fita de luz de 8 a 12 cm afastada do teto",
+ "source": "Market sizes: ceiling moulding of 5 to 15 cm; cove with light strip 8 to 12 cm away from the ceiling",
  "box": ["len", "h", "t"],
  "against": "wall",
  "rest": "ceiling",

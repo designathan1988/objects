@@ -3,7 +3,7 @@
  "name": {"pt": "Torre de teleférico", "en": "Cable car tower"},
  "group": "city.rail",
  "place": "ground",
- "source": "Medidas de mercado: torre de 8 a 40 m, bitola de cabos de 4,50 a 6,50 m, cabo de 40 a 54 mm, baterias de 4 a 16 polias de 42 cm com aro de borracha, passarela de manutenção de cada lado, escada com arcos, tubo de aço em anéis flangeados ou treliça de quatro pés",
+ "source": "Market sizes: tower of 8 to 40 m, cable gauge of 4.50 to 6.50 m, cable of 40 to 54 mm, sheave assemblies of 4 to 16 sheaves of 42 cm with rubber rims, maintenance walkway on each side, ladder with hoops, steel tube in flanged rings or four-legged lattice",
  "box": ["w + 1.9", "h", "deep"],
  "fixed": "z",
  "over": 0.35,

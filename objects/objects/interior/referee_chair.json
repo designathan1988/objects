@@ -3,7 +3,7 @@
  "name": {"pt": "Cadeira de árbitro", "en": "Umpire's chair"},
  "group": "interior.sport",
  "place": "floor",
- "source": "Medidas de mercado: cadeira de árbitro de tênis com assento a 1,80-2,00 m do piso, base de 75 cm por 1,10 m, degraus a cada 28 cm, prancheta e rodas; de vôlei com plataforma a 1,00-1,20 m, para que os olhos fiquem 50 cm acima da rede",
+ "source": "Market sizes: tennis umpire's chair with the seat at 1.80-2.00 m above the floor, base of 75 cm by 1.10 m, steps every 28 cm, clipboard and wheels; volleyball one with a platform at 1.00-1.20 m, so that the eyes are 50 cm above the net",
  "box": ["w", "form == 1 ? sh + 1.02 : shade ? sh + 1.4 : sh + 0.6", "d"],
  "clear": {"front": 0.8},
  "over": "shade && form == 0 ? 0.53 : 0.09",

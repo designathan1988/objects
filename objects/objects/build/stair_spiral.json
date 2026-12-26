@@ -3,7 +3,7 @@
  "name": {"pt": "Escada caracol", "en": "Spiral stair"},
  "group": "build.stairs",
  "place": "flight",
- "source": "Medidas de mercado: diâmetro de 1,20 a 2,40 m, coluna de 10 a 17 cm, 12 a 16 degraus por volta, pé-direito livre de 2,00 m, piso de 25 cm ou mais na linha de subida; não serve de saída de emergência (NBR 9077)",
+ "source": "Market sizes: diameter of 1.20 to 2.40 m, column of 10 to 17 cm, 12 to 16 steps per turn, clear headroom of 2.00 m, tread of 25 cm or more on the walking line; does not serve as an emergency exit (NBR 9077)",
  "box": ["w", "h + 0.95", "w"],
  "clear": {"front": 1},
  "over": 0.03,

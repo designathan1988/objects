@@ -3,7 +3,7 @@
  "name": {"pt": "Velas", "en": "Candles"},
  "group": "interior.decor",
  "place": "surface",
- "source": "Medidas de mercado: vela larga de 6 a 8 cm por 8 a 20 cm, vela de castiçal de 2,2 cm por 20 a 25 cm, copo de 7 a 9 cm por 8 a 12 cm, lanterna de 15 a 20 cm por 25 a 40 cm; cada chama dá 10 a 13 lúmens",
+ "source": "Market sizes: pillar candle of 6 to 8 cm by 8 to 20 cm, candlestick candle of 2.2 cm by 20 to 25 cm, glass of 7 to 9 cm by 8 to 12 cm, lantern of 15 to 20 cm by 25 to 40 cm; each flame gives 10 to 13 lumens",
  "box": ["w", "h", "d"],
  "over": 0.025,
  "loose": true,

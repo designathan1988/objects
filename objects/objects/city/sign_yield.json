@@ -3,7 +3,7 @@
  "name": {"pt": "Placa dê a preferência", "en": "Give way sign"},
  "group": "city.signals",
  "place": "ground",
- "source": "Manual Brasileiro de Sinalização de Trânsito (CONTRAN), R-2 Dê a preferência: triângulo de ponta para baixo, branco com orla vermelha; medidas usuais de 75 cm a 1,00 m de lado, poste de 5 a 7,5 cm, borda de baixo entre 2,00 e 2,50 m na cidade",
+ "source": "Brazilian Traffic Signing Manual (CONTRAN), R-2 Give way: triangle pointing down, white with a red border; usual sizes of 75 cm to 1.00 m a side, post of 5 to 7.5 cm, lower edge between 2.00 and 2.50 m in town",
  "box": ["w * 1", "yc + w * 0.28868", 0.14],
  "fixed": "z",
  "over": 0.09,

@@ -3,7 +3,7 @@
  "name": {"pt": "Filtro de areia", "en": "Sand filter"},
  "group": "city.water",
  "place": "ground",
- "source": "Medidas usuais: filtro rápido de areia: células de 3 a 6 m, leito de 60 a 80 cm de areia sobre 40 cm de pedregulho, lâmina de água de 1,20 a 1,80 m, calhas de lavagem a cada 1,50 a 2 m, galeria de tubos na frente com quatro registros por célula, mesa de comando no piso de cima",
+ "source": "Usual sizes: rapid sand filter: cells of 3 to 6 m, bed of 60 to 80 cm of sand over 40 cm of gravel, water depth of 1.20 to 1.80 m, wash troughs every 1.50 to 2 m, pipe gallery in front with four valves per cell, control desk on the upper floor",
  "box": ["w", "h + 1.1", "d + 1.5"],
  "over": 0.95,
  "loose": true,

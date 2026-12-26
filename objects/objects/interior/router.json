@@ -3,7 +3,7 @@
  "name": {"pt": "Roteador", "en": "Router"},
  "group": "interior.electronics",
  "place": "surface",
- "source": "Medidas de mercado: roteador de 20 a 27 cm por 12 a 17 cm e 3 a 4 cm de altura, antenas de 15 a 19 cm; ponto de malha de 9 a 11 cm de diâmetro por 15 a 19 cm de altura",
+ "source": "Market sizes: router of 20 to 27 cm by 12 to 17 cm and 3 to 4 cm high, antennas of 15 to 19 cm; mesh point 9 to 11 cm in diameter by 15 to 19 cm high",
  "box": ["form == 0 ? w : rm * 2", "h", "form == 0 ? d : rm * 2"],
  "mount": 0.75,
  "over": 0.02,

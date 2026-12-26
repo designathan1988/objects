@@ -3,7 +3,7 @@
  "name": {"pt": "Ponte de jardim", "en": "Garden bridge"},
  "group": "city.park",
  "place": "ground",
- "source": "Medidas de mercado: ponte de jardim de 2 a 8 m, largura livre de 90 cm a 1,50 m, flecha de 1/12 a 1/6 do vão, tábuas de 14 cm com junta de 8 mm, corrimão a 90 cm; montante a cada 1,00 a 1,20 m",
+ "source": "Market sizes: garden bridge of 2 to 8 m, clear width of 90 cm to 1.50 m, rise of 1/12 to 1/6 of the span, boards of 14 cm with 8 mm joints, handrail at 90 cm; post every 1.00 to 1.20 m",
  "box": ["w", "top_", "d + 0.18"],
  "clear": {"left": 1, "right": 1},
  "over": 0.17,

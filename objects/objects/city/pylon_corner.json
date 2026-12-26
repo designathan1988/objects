@@ -3,7 +3,7 @@
  "name": {"pt": "Torre de ângulo", "en": "Angle tower"},
  "group": "city.power",
  "place": "ground",
- "source": "Medidas usuais: torre de ancoragem em ângulo de 10 a 60 graus, base 40 a 60% mais larga que a de suspensão, cadeias duplas na horizontal e jumper de um lado ao outro; altura de 22 a 45 m",
+ "source": "Usual sizes: tension tower for angles of 10 to 60 degrees, base 40 to 60% wider than that of the suspension tower, double horizontal strings and a jumper from one side to the other; height of 22 to 45 m",
  "box": ["w + 1.4", "h", "max(w + 1.4, reach + 0.6)"],
  "over": 2.6,
  "loose": true,

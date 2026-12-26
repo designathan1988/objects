@@ -3,7 +3,7 @@
  "name": {"pt": "Ar-condicionado split", "en": "Split air conditioner"},
  "group": "build.systems",
  "place": "wall",
- "source": "Medidas de mercado: evaporadora de 9.000 a 30.000 BTU/h: 70 cm a 1,25 m por 27 a 36 cm e 19 a 26 cm de fundo, a 2,10 m ou mais do piso e 5 cm ou mais abaixo do teto; canaleta de 7 a 8 cm",
+ "source": "Market sizes: indoor unit of 9,000 to 30,000 BTU/h: 70 cm to 1.25 m by 27 to 36 cm and 19 to 26 cm deep, 2.10 m or more above the floor and 5 cm or more below the ceiling; trunking of 7 to 8 cm",
  "box": ["w", "h", "d"],
  "below": "trunk > 0 ? drop : 0",
  "mount": 2.15,

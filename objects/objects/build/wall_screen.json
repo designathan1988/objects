@@ -3,7 +3,7 @@
  "name": {"pt": "Muro vazado", "en": "Screen wall"},
  "group": "build.fences",
  "place": "run",
- "source": "Medidas de mercado: mureta de 40 a 80 cm, elementos vazados de 25 a 40 cm por 7 a 10 cm até 2,20 m, pilar a cada 2 a 3 m",
+ "source": "Market sizes: low wall of 40 to 80 cm, breeze blocks of 25 to 40 cm by 7 to 10 cm up to 2.20 m, pillar every 2 to 3 m",
  "box": ["len", "h", "pier + 0.06"],
  "loose": true,
  "params": [

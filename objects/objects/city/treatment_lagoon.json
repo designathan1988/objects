@@ -3,7 +3,7 @@
  "name": {"pt": "Lagoa de tratamento", "en": "Treatment lagoon"},
  "group": "city.water",
  "place": "ground",
- "source": "Medidas usuais: lagoa aerada ou facultativa de 1,50 a 4 m de fundura, taludes de 1:1,5 a 1:2,5 revestidos com manta preta de PEAD de 1,5 a 2 mm, crista de 1 a 3 m, borda livre de 50 cm, aeradores flutuantes de 5 a 30 CV amarrados à margem, caixas de entrada e saída de concreto",
+ "source": "Usual sizes: aerated or facultative lagoon 1.50 to 4 m deep, slopes of 1:1.5 to 1:2.5 lined with black HDPE sheet of 1.5 to 2 mm, crest of 1 to 3 m, freeboard of 50 cm, floating aerators of 5 to 30 hp moored to the bank, concrete inlet and outlet chambers",
  "box": ["w", "h", "d"],
  "cut": {"w": "2 * ax_ - 0.02", "d": "2 * bx_ - 0.02"},
  "below": "deep + 0.07",

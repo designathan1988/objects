@@ -3,7 +3,7 @@
  "name": {"pt": "Órgão", "en": "Pipe organ"},
  "group": "interior.worship",
  "place": "floor",
- "source": "Medidas de mercado: órgão de tubos de 2,50 a 6 m de largura e 3 a 7 m de altura, teclado de 5 oitavas com 23,5 mm por tecla a 73-80 cm do piso, 6 cm entre manuais, pedaleira de 30 notas, banco a 53-58 cm; tubos de fachada de 5 a 9 cm de diâmetro",
+ "source": "Market sizes: pipe organ 2.50 to 6 m wide and 3 to 7 m high, keyboard of 5 octaves with 23.5 mm per key 73-80 cm above the floor, 6 cm between manuals, pedalboard of 30 notes, bench at 53-58 cm; front pipes 5 to 9 cm in diameter",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.6},
  "against": "inside",

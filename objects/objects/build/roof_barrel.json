@@ -3,7 +3,7 @@
  "name": {"pt": "Abóbada de berço", "en": "Barrel vault"},
  "group": "build.roofs",
  "place": "roof",
- "source": "Medidas de mercado: abóbada de berço ou cobertura em arco metálica: flecha de 1/5 a 1/2 do vão, arcos a cada 3 a 6 m, chapa zipada contínua",
+ "source": "Market sizes: barrel vault or metal arched roof: rise of 1/5 to 1/2 of the span, arches every 3 to 6 m, continuous standing-seam sheet",
  "box": ["w", "h", "d"],
  "below": "0.14 + t",
  "over": 0.06,

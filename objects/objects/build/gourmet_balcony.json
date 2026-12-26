@@ -3,7 +3,7 @@
  "name": {"pt": "Varanda gourmet", "en": "Terrace with a grill"},
  "group": "build.facade",
  "place": "facade",
- "source": "ABNT NBR 14718: guarda-corpo de 1,10 m, vão de até 11 cm; avanço de 1,80 a 3,00 m, bancada a 90 cm com 60 cm de fundo, churrasqueira de 60 a 80 cm, fechamento de vidro retrátil",
+ "source": "ABNT NBR 14718: railing of 1.10 m, gaps of up to 11 cm; projection of 1.80 to 3.00 m, counter at 90 cm and 60 cm deep, barbecue of 60 to 80 cm, retractable glass enclosure",
  "box": ["w", "h", "d"],
  "mount": 2.7,
  "over": 0.02,

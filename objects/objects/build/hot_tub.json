@@ -3,7 +3,7 @@
  "name": {"pt": "Ofurô", "en": "Hot tub"},
  "group": "build.lot_leisure",
  "place": "ground",
- "source": "Medidas de mercado: ofurô de madeira de 1,20 a 2,20 m de diâmetro por 80 cm a 1,10 m de altura, tábuas de 4 a 5 cm de espessura com cintas de inox, banco interno a 45 cm da borda, água a 38 a 40 graus",
+ "source": "Market sizes: wooden ofuro tub of 1.20 to 2.20 m in diameter by 80 cm to 1.10 m high, staves 4 to 5 cm thick with stainless steel hoops, inner bench 45 cm from the rim, water at 38 to 40 degrees",
  "box": ["w", "h + (lid ? 0.08 : 0)", "deep"],
  "over": 0.022,
  "params": [

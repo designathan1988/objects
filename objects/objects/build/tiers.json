@@ -3,7 +3,7 @@
  "name": {"pt": "Arquibancada", "en": "Bleachers"},
  "group": "build.structure",
  "place": "structure",
- "source": "ABNT NBR 9050 e IT de corpos de bombeiros: degrau de 38 a 45 cm por 70 a 85 cm, 50 cm por pessoa, corredor de 1,20 m a cada 10 a 20 m, guarda-corpo de 1,10 m no fundo e nos lados",
+ "source": "ABNT NBR 9050 and fire brigade technical instructions: step of 38 to 45 cm by 70 to 85 cm, 50 cm per person, aisle of 1.20 m every 10 to 20 m, guard rail of 1.10 m at the back and sides",
  "box": ["w", "h + 1.12", "d"],
  "clear": {"front": 1.2},
  "over": 0.03,

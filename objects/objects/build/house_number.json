@@ -3,7 +3,7 @@
  "name": {"pt": "Número da casa", "en": "House number"},
  "group": "build.facade",
  "place": "facade",
- "source": "Medidas de mercado: algarismos de 10 a 20 cm, legíveis da rua, placa de 3 a 10 mm, azulejo de 7,5 x 15 cm, altura de 1,50 a 2,20 m do piso",
+ "source": "Market sizes: numerals of 10 to 20 cm, legible from the street, plate of 3 to 10 mm, tile of 7.5 x 15 cm, height of 1.50 to 2.20 m above the ground",
  "box": ["wide", "h + top", "dd"],
  "mount": 1.75,
  "fixed": "x",

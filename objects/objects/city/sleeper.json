@@ -3,7 +3,7 @@
  "name": {"pt": "Dormente", "en": "Sleepers"},
  "group": "city.rail",
  "place": "run",
- "source": "Medidas de mercado: bitola métrica de 1,00 m, padrão de 1,435 m e larga de 1,60 m (as três são usadas no Brasil), medida entre as faces internas dos boletos; dormente de madeira de 24 x 17 cm, de concreto monobloco de 26 x 20 cm e de aço em calha de 26 cm, com 2,00 m na bitola métrica e 2,60 a 2,75 m nas outras, a cada 54 a 60 cm; em pilha, camadas a cada 30 cm com sarrafos de 5 cm entre elas",
+ "source": "Market sizes: metre gauge of 1.00 m, standard of 1.435 m and broad of 1.60 m (all three are used in Brazil), measured between the inner faces of the rail heads; wooden sleeper of 24 x 17 cm, concrete monobloc of 26 x 20 cm and steel trough of 26 cm, 2.00 m long on metre gauge and 2.60 to 2.75 m on the others, every 54 to 60 cm; when stacked, layers every 30 cm with battens of 5 cm between them",
  "box": ["len", "h", "sl"],
  "over": 0.06,
  "loose": true,

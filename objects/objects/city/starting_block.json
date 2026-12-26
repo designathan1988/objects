@@ -3,7 +3,7 @@
  "name": {"pt": "Bloco de saída", "en": "Starting block"},
  "group": "city.sport",
  "place": "ground",
- "source": "World Athletics: dois apoios de pé inclinados e ajustáveis sobre um trilho rígido preso à pista por pregos, largura até 45 cm. Medidas de mercado: trilho de alumínio de 80 a 95 cm com entalhes a cada 2 cm, apoios de 13 x 19 cm, o da frente a 40-55 graus e o de trás a 60-80 graus, borracha de 8 mm, cubo de raia de 40 cm",
+ "source": "World Athletics: two sloping, adjustable foot supports on a rigid rail held to the track by spikes, width up to 45 cm. Market sizes: aluminium rail of 80 to 95 cm with notches every 2 cm, foot pads of 13 x 19 cm, the front one at 40-55 degrees and the back one at 60-80 degrees, rubber of 8 mm, lane box of 40 cm",
  "box": ["cube ? 1.0 : 0.42", "cube ? 0.42 : 0.26", "d"],
  "fixed": "xy",
  "over": 0.03,

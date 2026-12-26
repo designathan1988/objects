@@ -3,7 +3,7 @@
  "name": {"pt": "Cogumelos", "en": "Mushrooms"},
  "group": "nature.plants",
  "place": "ground",
- "source": "Medidas usuais: cogumelos de 4 a 25 cm de altura, chapéu de 2 a 18 cm, em grupos de 3 a 20, os maiores no meio",
+ "source": "Usual sizes: mushrooms 4 to 25 cm high, cap of 2 to 18 cm, in groups of 3 to 20, the largest in the middle",
  "box": ["w", "h", "w"],
  "over": "0.01 + 0.05 * w",
  "loose": true,

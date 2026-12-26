@@ -3,7 +3,7 @@
  "name": {"pt": "Flores silvestres", "en": "Wildflowers"},
  "group": "nature.plants",
  "place": "ground",
- "source": "Medidas usuais: flores do campo de 20 cm a 1,00 m, flores de 3 a 8 cm em hastes finas entre o capim, 10 a 30 por metro quadrado",
+ "source": "Usual sizes: wildflowers of 20 cm to 1.00 m, flowers of 3 to 8 cm on thin stems among the grass, 10 to 30 per square metre",
  "box": ["w", "h", "d"],
  "over": "0.07 + 0.17 * h",
  "loose": true,

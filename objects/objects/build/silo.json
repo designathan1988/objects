@@ -3,7 +3,7 @@
  "name": {"pt": "Silo", "en": "Silo"},
  "group": "build.lot_special",
  "place": "ground",
- "source": "Medidas de mercado: silo metálico de chapa corrugada galvanizada de 3 a 18 m de diâmetro, anéis de 1,10 m, montantes a cada 1,00 a 1,50 m, cobertura de 30 graus com respiros; elevado de 45 graus no funil; de concreto, parede de 15 a 20 cm; escada marinheiro com gaiola (NR 12)",
+ "source": "Market sizes: metal silo of galvanised corrugated sheet, 3 to 18 m in diameter, rings of 1.10 m, uprights every 1.00 to 1.50 m, roof at 30 degrees with vents; raised type with 45 degrees at the hopper; concrete type, wall of 15 to 20 cm; vertical ladder with cage (NR 12)",
  "box": ["w", "h", "w"],
  "over": 0.75,
  "loose": true,

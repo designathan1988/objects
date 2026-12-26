@@ -3,7 +3,7 @@
  "name": {"pt": "Porta dupla", "en": "Double door"},
  "group": "build.doors",
  "place": "opening",
- "source": "Medidas de mercado: vão de 80 a 90 cm e folha de 2,10 m por 35 a 40 mm; a NBR 9050 pede vão livre de 80 cm e maçaneta entre 80 cm e 1,10 m do piso; porta dupla de 1,20 a 2,40 m",
+ "source": "Market sizes: opening of 80 to 90 cm and leaf of 2.10 m by 35 to 40 mm; NBR 9050 asks for a clear opening of 80 cm and a handle between 80 cm and 1.10 m above the floor; double door of 1.20 to 2.40 m",
  "box": ["w + 2 * cs - 0.024", "h + cs - 0.012", "wall + 0.12"],
  "cut": {"w": "w", "h": "h"},
  "clear": {"front": "w / 2", "back": "w / 2"},

@@ -3,7 +3,7 @@
  "name": {"pt": "Estrutura tubular", "en": "Tubular structure"},
  "group": "build.structure",
  "place": "structure",
- "source": "Medidas de mercado: estrutura tubular de 48 ou 60 mm, módulos de 1,50 a 2,50 m por 1,00 a 2,00 m de altura, contraventada; palco, andaime e cobertura leve",
+ "source": "Market sizes: tubular structure of 48 or 60 mm, modules of 1.50 to 2.50 m by 1.00 to 2.00 m high, braced; stage, scaffold and light roof",
  "box": ["w", "h", "d"],
  "over": 0.03,
  "params": [

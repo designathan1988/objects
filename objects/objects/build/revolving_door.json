@@ -3,7 +3,7 @@
  "name": {"pt": "Porta giratória", "en": "Revolving door"},
  "group": "build.doors",
  "place": "opening",
- "source": "Medidas de mercado: diâmetro de 1,80 a 3,60 m, 3 ou 4 asas, até 4 a 6 voltas por minuto; precisa de porta comum ao lado para acessibilidade",
+ "source": "Market sizes: diameter of 1.80 to 3.60 m, 3 or 4 wings, up to 4 to 6 turns per minute; needs an ordinary door beside it for accessibility",
  "box": ["w", "h", "w"],
  "cut": {"w": "w", "h": "h"},
  "clear": {"front": 1.5, "back": 1.5},

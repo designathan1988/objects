@@ -3,7 +3,7 @@
  "name": {"pt": "Sofá", "en": "Sofa"},
  "group": "interior.living",
  "place": "floor",
- "source": "Medidas de mercado: 60 a 75 cm por lugar, assento a 42-45 cm do piso, braço a 58-62 cm, profundidade de 85 a 105 cm",
+ "source": "Market sizes: 60 to 75 cm per seat, seat 42-45 cm above the floor, arm at 58-62 cm, depth of 85 to 105 cm",
  "box": ["w", "h", "deep"],
  "clear": {"front": 0.6},
  "params": [

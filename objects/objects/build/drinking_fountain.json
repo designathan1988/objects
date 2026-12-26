@@ -3,7 +3,7 @@
  "name": {"pt": "Bebedouro externo", "en": "Drinking fountain"},
  "group": "build.lot_access",
  "place": "ground",
- "source": "ABNT NBR 9050: duas alturas de bica, uma a 0,90 m e outra entre 1,00 e 1,10 m do piso, com altura livre de 0,73 m sob a mais baixa; medidas de mercado: cuba de 30 a 40 cm, comedouro para cães a 10 cm do piso",
+ "source": "ABNT NBR 9050: two spout heights, one at 0.90 m and another between 1.00 and 1.10 m above the floor, with a clear height of 0.73 m under the lower one; market sizes: bowl of 30 to 40 cm, dog bowl 10 cm above the floor",
  "box": ["left + right", "h", "w"],
  "clear": {"front": 0.9},
  "over": 0.03,

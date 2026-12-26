@@ -3,7 +3,7 @@
  "name": {"pt": "Cancela automática", "en": "Automatic barrier"},
  "group": "build.lot_access",
  "place": "ground",
- "source": "Medidas de mercado: gabinete de 30 x 34 cm por 1,05 m, haste de alumínio de 2,50 a 6,00 m por 8 x 4,5 cm a 85 cm do piso, faixas de 30 a 40 cm, abre em 1,5 a 6 s, laço indutivo de 1,00 x 2,00 m",
+ "source": "Market sizes: cabinet of 30 x 34 cm by 1.05 m, aluminium boom of 2.50 to 6.00 m by 8 x 4.5 cm at 85 cm above the floor, stripes of 30 to 40 cm, opens in 1.5 to 6 s, induction loop of 1.00 x 2.00 m",
  "box": ["w + cw", "h", "loop ? 2.5 : 0.5"],
  "clear": {"front": 1.5, "back": 1.5},
  "fixed": "z",

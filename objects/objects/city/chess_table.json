@@ -3,7 +3,7 @@
  "name": {"pt": "Mesa de xadrez", "en": "Chess table"},
  "group": "city.park",
  "place": "ground",
- "source": "Medidas de mercado: tampo de concreto a 74 cm, tabuleiro embutido com casas de 5 cm, bancos a 45 cm com 34 cm de diâmetro, rei com 7,6 cm",
+ "source": "Market sizes: concrete top at 74 cm, inlaid board with squares of 5 cm, seats at 45 cm with a diameter of 34 cm, king of 7.6 cm",
  "box": ["ww", "h + men * 0.08", "dd"],
  "clear": {"front": 0.4, "back": 0.4},
  "over": 0.03,

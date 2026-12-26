@@ -3,7 +3,7 @@
  "name": {"pt": "Escada reta", "en": "Straight stair"},
  "group": "build.stairs",
  "place": "flight",
- "source": "ABNT NBR 9050:2020: espelho de 16 a 18 cm, piso de 28 a 32 cm, 0,63 <= piso + 2 x espelho <= 0,65 m, patamar de 1,20 m a cada 3,20 m de desnível, corrimão a 0,92 e 0,70 m, prolongado 0,30 m; ABNT NBR 14718: vão de até 11 cm entre barras",
+ "source": "ABNT NBR 9050:2020: riser of 16 to 18 cm, tread of 28 to 32 cm, 0.63 <= tread + 2 x riser <= 0.65 m, landing of 1.20 m every 3.20 m of rise, handrail at 0.92 and 0.70 m, extended by 0.30 m; ABNT NBR 14718: gap of up to 11 cm between bars",
  "box": ["w", "rail == 0 ? (risers || structure == 1 ? h : h - e) : rail == 3 ? h + hr + 0.02 : max(h, yd + 0.02)", "total"],
  "clear": {"front": 1.2, "back": 1.2},
  "params": [

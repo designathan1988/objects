@@ -3,7 +3,7 @@
  "name": {"pt": "Sacada recuada", "en": "Loggia"},
  "group": "build.facade",
  "place": "facade",
- "source": "ABNT NBR 14718: guarda-corpo de 1,10 m, vão de até 11 cm; recuo de 1,00 a 2,00 m dentro da fachada, pé-direito do andar",
+ "source": "ABNT NBR 14718: railing of 1.10 m, gaps of up to 11 cm; recess of 1.00 to 2.00 m into the facade, ceiling height of the storey",
  "box": ["w", "h", "d"],
  "cut": {"w": "w", "h": "h"},
  "mount": 0,

@@ -3,7 +3,7 @@
  "name": {"pt": "Abóbada nervurada", "en": "Ribbed vault"},
  "group": "build.roofs",
  "place": "roof",
- "source": "Referência gótica e românica: tramo de 4 a 8 m com arcos cruzeiros, nervura de 15 a 30 cm, abóbada de 10 a 20 cm",
+ "source": "Gothic and Romanesque reference: bay of 4 to 8 m with crossing arches, rib of 15 to 30 cm, vault of 10 to 20 cm",
  "box": ["w", "h", "d"],
  "over": "0.06 + rib * 0.5",
  "loose": true,

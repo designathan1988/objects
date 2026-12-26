@@ -3,7 +3,7 @@
  "name": {"pt": "Cama de solteiro", "en": "Single bed"},
  "group": "interior.bedroom",
  "place": "floor",
- "source": "Medidas de mercado: colchão solteiro 0,88 x 1,88 m, solteirão 1,08 x 2,03 m, com 45 a 55 cm do piso ao topo; cama auxiliar com colchão de 12 cm",
+ "source": "Market sizes: single mattress 0.88 x 1.88 m, large single 1.08 x 2.03 m, 45 to 55 cm from floor to top; trundle bed with a mattress of 12 cm",
  "box": ["w", "max(h + 0.46, head == 3 ? 0 : tall + 0.02)", "l"],
  "clear": {"right": 0.6},
  "over": 0.06,

@@ -3,7 +3,7 @@
  "name": {"pt": "Ponte em viga", "en": "Beam bridge"},
  "group": "city.bridges",
  "place": "run",
- "source": "Medidas de mercado: viaduto de vigas I ou caixão sobre pórticos de duas colunas de 90 cm a 1,20 m, travessa de 1,05 m, vãos de 15 a 35 m (aqui até 10 m, onde o traçado é dividido), altura livre de 5,50 m sobre rua (CONTRAN), aparelhos de apoio de 12 cm, barreira de 82 cm",
+ "source": "Market sizes: viaduct of I beams or box girder on frames of two columns of 90 cm to 1.20 m, crosshead of 1.05 m, spans of 15 to 35 m (here up to 10 m, where the path is divided), clear height of 5.50 m over a street (CONTRAN), bearings of 12 cm, barrier of 82 cm",
  "box": ["len", "h + 0.82", "wide"],
  "over": "lit ? 8 : 0.02",
  "loose": true,

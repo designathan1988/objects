@@ -3,7 +3,7 @@
  "name": {"pt": "Bancada de cozinha", "en": "Kitchen run"},
  "group": "interior.kitchen",
  "place": "floor",
- "source": "Medidas de mercado: tampo a 85-92 cm por 60 cm, módulos de 45 a 80 cm, rodapé de 10 cm recuado 5 cm, lava-louças de 60 cm ao lado da cuba, armário de cima com 35 cm de fundo entre 1,45 e 2,15 m, coifa a 70 cm ou mais das bocas",
+ "source": "Market sizes: top at 85-92 cm by 60 cm, modules of 45 to 80 cm, plinth of 10 cm set back 5 cm, dishwasher of 60 cm beside the sink, wall cabinet 35 cm deep between 1.45 and 2.15 m, hood 70 cm or more above the burners",
  "box": ["w", "above == 3 ? 2.15 : above == 2 ? 1.45 : above == 1 ? h + 0.1 : h", "d"],
  "clear": {"front": 0.9},
  "against": "inside",

@@ -3,7 +3,7 @@
  "name": {"pt": "Muro", "en": "Boundary wall"},
  "group": "build.fences",
  "place": "run",
- "source": "Medidas de mercado: muro de 1,80 a 2,50 m por 14 a 20 cm, pilar a cada 2,50 a 3,00 m, junta de dilatação, pingadeira ou telha no topo",
+ "source": "Market sizes: wall of 1.80 to 2.50 m by 14 to 20 cm, pillar every 2.50 to 3.00 m, expansion joint, drip coping or tile on top",
  "box": ["len", "h", "max(t + (cap == 2 ? 0.26 : 0.06), pier + 0.06)"],
  "over": 0.07,
  "loose": true,

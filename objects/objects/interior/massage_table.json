@@ -3,7 +3,7 @@
  "name": {"pt": "Maca de massagem", "en": "Massage table"},
  "group": "interior.beauty_pets",
  "place": "floor",
- "source": "Medidas de mercado: maca de 1,80 a 1,95 m por 60 a 80 cm e 60 a 85 cm de altura, espuma de 7 a 10 cm, apoio de rosto com furo de 15 cm em suporte que avança 28 cm, madeira de faia com cabos de aço ou base fixa com prateleira; suporta 200 a 250 kg",
+ "source": "Market sizes: treatment table of 1.80 to 1.95 m by 60 to 80 cm and 60 to 85 cm high, foam of 7 to 10 cm, face rest with a hole of 15 cm on a support that extends 28 cm, beech wood with steel cables or fixed base with a shelf; holds 200 to 250 kg",
  "box": ["w", "h + 0.13", "d"],
  "clear": {"front": 0.7, "back": 0.7},
  "over": 0.05,

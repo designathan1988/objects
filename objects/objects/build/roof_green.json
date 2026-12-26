@@ -3,7 +3,7 @@
  "name": {"pt": "Telhado verde", "en": "Green roof"},
  "group": "build.roofs",
  "place": "roof",
- "source": "Medidas de mercado: telhado verde extensivo: manta antirraiz, dreno de 3 a 5 cm, substrato de 8 a 15 cm; intensivo de 20 a 60 cm; faixa de brita de 30 cm nas bordas; 80 a 180 kg/m2 saturado",
+ "source": "Market sizes: extensive green roof: root barrier, drainage layer of 3 to 5 cm, substrate of 8 to 15 cm; intensive of 20 to 60 cm; gravel strip of 30 cm at the edges; 80 to 180 kg/m2 saturated",
  "box": ["w", "h", "d"],
  "over": 0.75,
  "loose": true,

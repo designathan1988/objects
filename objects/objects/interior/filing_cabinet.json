@@ -3,7 +3,7 @@
  "name": {"pt": "Arquivo", "en": "Filing cabinet"},
  "group": "interior.office",
  "place": "floor",
- "source": "Medidas de mercado: arquivo de aço para pasta suspensa ofício: 47 cm de largura, 62 a 70 cm de fundo, gaveta de 30 a 33 cm, 2 a 5 gavetas, 1,33 m com quatro",
+ "source": "Market sizes: steel filing cabinet for legal-size hanging folders: 47 cm wide, 62 to 70 cm deep, drawer of 30 to 33 cm, 2 to 5 drawers, 1.33 m with four",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.7},
  "over": 0.03,

@@ -3,7 +3,7 @@
  "name": {"pt": "Mesa cirúrgica", "en": "Operating table"},
  "group": "interior.health",
  "place": "floor",
- "source": "Medidas de mercado: mesa cirúrgica de 1,95 a 2,10 m por 50 a 60 cm, altura de 65 cm a 1,05 m, cinco seções, trilhos laterais de 25 x 10 mm, almofadas pretas de 6 a 8 cm, base em T de aço inox com 4 rodízios, carga de 200 a 450 kg",
+ "source": "Market sizes: operating table of 1.95 to 2.10 m by 50 to 60 cm, height of 65 cm to 1.05 m, five sections, side rails of 25 x 10 mm, black pads of 6 to 8 cm, stainless steel T base with 4 castors, load of 200 to 450 kg",
  "box": ["w", "max(h, yd + w * 0.45 * sin(back) + 0.05 * cos(back))", "arms ? d + 1.05 : d"],
  "clear": {"front": 0.9, "back": 0.9},
  "over": 0.05,

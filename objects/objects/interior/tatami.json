@@ -3,7 +3,7 @@
  "name": {"pt": "Tatame", "en": "Judo mat"},
  "group": "interior.sport",
  "place": "floor",
- "source": "Regras do judô: área de combate de 8 x 8 a 10 x 10 m com faixa de segurança de 3 a 4 m em outra cor. Medidas de mercado: placa de 2,00 x 1,00 m e 4 cm de espessura, com textura de palha; placa de EVA de 1,00 x 1,00 m e 2 a 4 cm, de encaixe",
+ "source": "Judo rules: contest area of 8 x 8 to 10 x 10 m with a safety band of 3 to 4 m in another colour. Market sizes: mat of 2.00 x 1.00 m and 4 cm thick, with a straw texture; EVA mat of 1.00 x 1.00 m and 2 to 4 cm, interlocking",
  "box": ["w", "h", "d"],
  "over": 0.02,
  "params": [

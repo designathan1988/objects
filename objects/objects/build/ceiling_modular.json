@@ -3,7 +3,7 @@
  "name": {"pt": "Forro modular", "en": "Suspended tile ceiling"},
  "group": "build.finishes",
  "place": "area",
- "source": "Medidas de mercado: placa mineral de 62,5 x 62,5 cm ou 62,5 x 1,25 m, perfil T de 24 mm, luminária de encaixe a cada 2 ou 3 módulos, rebaixo de 15 cm ou mais",
+ "source": "Market sizes: mineral tile of 62.5 x 62.5 cm or 62.5 x 1.25 m, T profile of 24 mm, recessed luminaire every 2 or 3 modules, drop of 15 cm or more",
  "box": ["w", "h", "d"],
  "mount": 2.5,
  "rest": "ceiling",

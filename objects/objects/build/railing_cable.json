@@ -3,7 +3,7 @@
  "name": {"pt": "Guarda-corpo de cabos", "en": "Cable railing"},
  "group": "build.guards",
  "place": "run",
- "source": "ABNT NBR 14718: altura de 1,10 m, vão de até 11 cm entre barras, sem desenho que sirva de escada; NBR 9050: corrimão de 3 a 4,5 cm de diâmetro. Cabos deitados servem de escada: em prédio, só com anteparo; em casa, cabo de 4 a 5 mm a cada 8 a 10 cm",
+ "source": "ABNT NBR 14718: height of 1.10 m, gap of up to 11 cm between bars, no pattern that can serve as a ladder; NBR 9050: handrail of 3 to 4.5 cm in diameter. Horizontal cables serve as a ladder: in a building, only with a screen; in a house, cable of 4 to 5 mm every 8 to 10 cm",
  "box": ["len", "h", "post + 0.06"],
  "over": 0.05,
  "params": [

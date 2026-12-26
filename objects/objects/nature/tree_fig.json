@@ -3,7 +3,7 @@
  "name": {"pt": "Figueira", "en": "Fig tree"},
  "group": "nature.trees",
  "place": "ground",
- "source": "Medidas usuais: figueira adulta com 10 a 20 m de altura e copa de 12 a 25 m, vários troncos soldados de 1 a 2 m no conjunto e raízes tabulares de 1 a 3 m",
+ "source": "Usual sizes: mature fig tree 10 to 20 m high with a crown of 12 to 25 m, several fused trunks of 1 to 2 m together and buttress roots of 1 to 3 m",
  "box": ["w + 2 * abs(tan(lean)) * h", "h", "w"],
  "below": 0.06,
  "over": "0.3 + 0.65 * cs",

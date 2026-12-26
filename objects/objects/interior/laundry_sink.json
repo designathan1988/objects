@@ -3,7 +3,7 @@
  "name": {"pt": "Tanque", "en": "Laundry tub"},
  "group": "interior.laundry",
  "place": "floor",
- "source": "Medidas de mercado: tanque de louça ou mármore sintético de 50 a 60 cm por 45 a 55 cm e 25 a 30 cm de fundo (20 a 40 L), borda a 80-90 cm do piso, esfregador inclinado, torneira a 1,10-1,20 m do piso",
+ "source": "Market sizes: laundry sink of ceramic or synthetic marble, 50 to 60 cm by 45 to 55 cm and 25 to 30 cm deep (20 to 40 L), rim 80-90 cm above the floor, sloped washboard, tap 1.10-1.20 m above the floor",
  "box": ["w", "h + 0.32", "d"],
  "clear": {"front": 0.7},
  "against": "inside",

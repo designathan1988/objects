@@ -3,7 +3,7 @@
  "name": {"pt": "Paredão de pedra", "en": "Rock face"},
  "group": "nature.ground",
  "place": "ground",
- "source": "Medidas usuais: paredão de arenito em camadas de 10 a 60 cm de espessura, inclinadas de 2 a 6 graus, umas salientes e outras recuadas, de 2 a 10 m de altura; blocos caídos no pé",
+ "source": "Usual sizes: sandstone cliff in layers 10 to 60 cm thick, tilted 2 to 6 degrees, some projecting and others recessed, 2 to 10 m high; fallen blocks at the foot",
  "box": ["w", "h", "d"],
  "below": "0.3 + 0.5 * w * abs(tan(dip))",
  "over": "0.45 + 0.12 * d + 0.17 * min(5, min(w, 2.4 * h))",

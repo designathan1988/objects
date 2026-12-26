@@ -3,7 +3,7 @@
  "name": {"pt": "Gôndola", "en": "Gondola shelving"},
  "group": "interior.shop",
  "place": "floor",
- "source": "Medidas de mercado: módulo de 90 cm a 1,00 m, prateleira de 30 a 50 cm, altura de 1,40 a 2,20 m, primeira prateleira a 10-15 cm do piso",
+ "source": "Market sizes: module of 90 cm to 1.00 m, shelf of 30 to 50 cm, height of 1.40 to 2.20 m, first shelf 10-15 cm above the floor",
  "box": ["w", "h", "dd"],
  "clear": {"front": 0.9},
  "over": 0.03,

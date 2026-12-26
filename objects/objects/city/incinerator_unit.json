@@ -3,7 +3,7 @@
  "name": {"pt": "Forno de incineração", "en": "Waste incinerator"},
  "group": "city.waste",
  "place": "ground",
- "source": "Medidas de mercado: forno de duas câmaras para 50 a 200 kg por hora: primária a 800 °C, secundária a 1.000 °C ou mais, tijolo refratário de 11 a 23 cm, chaminé de 30 a 50 cm de diâmetro e 6 a 12 m; lavador de gases ao lado",
+ "source": "Market sizes: two-chamber furnace for 50 to 200 kg per hour: primary at 800 °C, secondary at 1,000 °C or more, firebrick of 11 to 23 cm, chimney 30 to 50 cm in diameter and 6 to 12 m; gas scrubber beside it",
  "box": ["w", "h", "d"],
  "clear": {"front": 1.6},
  "below": 0.02,

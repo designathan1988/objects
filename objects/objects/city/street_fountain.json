@@ -3,7 +3,7 @@
  "name": {"pt": "Bebedouro público", "en": "Drinking fountain"},
  "group": "city.street",
  "place": "ground",
- "source": "ABNT NBR 9050: uma bica a 90 cm e outra entre 1,00 e 1,10 m do piso, vão livre de 73 cm sob a cuba baixa; Medidas de mercado: cuba de 30 a 36 cm em aço inox ou ferro",
+ "source": "ABNT NBR 9050: one spout at 90 cm and another between 1.00 and 1.10 m above the floor, clear space of 73 cm under the low bowl; Market sizes: bowl of 30 to 36 cm in stainless steel or iron",
  "box": ["w", "h + 0.22", "d"],
  "clear": {"front": 0.8},
  "over": 0.02,

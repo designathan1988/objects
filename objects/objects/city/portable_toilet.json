@@ -3,7 +3,7 @@
  "name": {"pt": "Banheiro químico", "en": "Portable toilet"},
  "group": "city.works",
  "place": "ground",
- "source": "NR 18: um para cada 20 trabalhadores ou fração; Medidas de mercado: cabine de polietileno de 1,10 x 1,20 x 2,30 m, porta de 60 a 65 cm, tanque de 220 litros, assento a 45 cm, mictório, respiro acima do teto, base de trenó",
+ "source": "NR 18: one for every 20 workers or fraction; Market sizes: polyethylene cabin of 1.10 x 1.20 x 2.30 m, door of 60 to 65 cm, tank of 220 litres, seat at 45 cm, urinal, vent above the roof, skid base",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.9},
  "below": 0,

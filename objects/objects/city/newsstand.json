@@ -3,7 +3,7 @@
  "name": {"pt": "Banca de jornal", "en": "Newsstand"},
  "group": "city.street",
  "place": "ground",
- "source": "ABNT NBR 9283 (mobiliário urbano); medidas de mercado: banca de 2,00 x 3,00 m a 3,00 x 5,00 m com 2,70 m de altura, balcão a 90 cm, revista de 20 x 27 cm; NBR 9050: faixa livre de 1,20 m na calçada",
+ "source": "ABNT NBR 9283 (street furniture); market sizes: newsstand of 2.00 x 3.00 m to 3.00 x 5.00 m, 2.70 m high, counter at 90 cm, magazine of 20 x 27 cm; NBR 9050: clear strip of 1.20 m on the pavement",
  "box": ["w + 0.16", "h", "d + 0.16"],
  "clear": {"front": 1.2, "back": 0.8},
  "over": 0.03,

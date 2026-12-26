@@ -3,7 +3,7 @@
  "name": {"pt": "Jatos de água", "en": "Water jets"},
  "group": "city.park",
  "place": "ground",
- "source": "Medidas de mercado: fonte seca: bicos no piso a cada 1,00 a 1,50 m, jatos de 0,40 a 2,50 m, grelha de inox de 30 cm, piso antiderrapante com caimento de 1%, luz em anel de LED em cada bico",
+ "source": "Market sizes: dry fountain: nozzles in the floor every 1.00 to 1.50 m, jets of 0.40 to 2.50 m, stainless steel grate of 30 cm, non-slip floor with a 1% fall, LED ring light at each nozzle",
  "box": ["w", "0.04 + h", "d"],
  "clear": {"front": 1, "back": 1},
  "over": 0.03,

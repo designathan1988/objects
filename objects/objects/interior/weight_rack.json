@@ -3,7 +3,7 @@
  "name": {"pt": "Suporte de pesos", "en": "Weight rack"},
  "group": "interior.sport",
  "place": "floor",
- "source": "Medidas de mercado: suporte de halteres de 1,20 a 2,60 m por 55 a 70 cm e 85 cm a 1,20 m de altura, três níveis inclinados 14 graus, halteres sextavados de 2 a 30 kg a cada 15 a 18 cm; anilhas em pinos de 5 cm; kettlebells de 8 a 32 kg",
+ "source": "Market sizes: dumbbell rack of 1.20 to 2.60 m by 55 to 70 cm and 85 cm to 1.20 m high, three levels tilted 14 degrees, hexagonal dumbbells of 2 to 30 kg every 15 to 18 cm; plates on pins of 5 cm; kettlebells of 8 to 32 kg",
  "box": ["w", "form == 1 ? max(h, 1.2) : h + 0.1", "d"],
  "clear": {"front": 1},
  "over": 0.05,

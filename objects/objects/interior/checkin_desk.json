@@ -3,7 +3,7 @@
  "name": {"pt": "Balcão de check-in", "en": "Check-in desk"},
  "group": "interior.security_transit",
  "place": "floor",
- "source": "Medidas de mercado: posição de 1,80 a 2,20 m de largura: balcão de 1,10 m com tampo de trabalho a 74 cm, balança com esteira de 60 cm a 25-30 cm do piso, 1,20 a 1,60 m de comprimento, monitor, impressora de etiquetas, painel com o número a 2,20-2,40 m",
+ "source": "Market sizes: position 1.80 to 2.20 m wide: counter of 1.10 m with a worktop at 74 cm, scale with a 60 cm belt at 25-30 cm above the floor, 1.20 to 1.60 m long, monitor, label printer, panel with the number at 2.20-2.40 m",
  "box": ["w", "2.3", "d"],
  "clear": {"front": 1.2, "back": 0.9},
  "fixed": "y",

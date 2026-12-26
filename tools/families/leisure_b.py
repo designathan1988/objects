@@ -3,7 +3,7 @@ import math
 
 from lib import *
 
-M = "Medidas de mercado: "
+M = "Market sizes: "
 W = lambda d, lo, hi, pt="Largura", en="Width", **k: length("w", pt, en, d, lo, hi, "x", **k)
 D = lambda d, lo, hi, pt="Profundidade", en="Depth", **k: length("d", pt, en, d, lo, hi, "z", **k)
 H = lambda d, lo, hi, pt="Altura", en="Height", **k: length("h", pt, en, d, lo, hi, "y", **k)
@@ -70,7 +70,7 @@ sway = lambda id, pt, en, each_, at, open_, seconds=1.1: dict(id=id, name=two(pt
 
 # ------------------------------------------------------------------ bench
 place_x = "-w / 2 + inset + (w - 2 * inset) * i / (legs - 1)"
-bench = recipe("bench", "Bench", M + "assento a 45 cm do piso, 45 a 55 cm por pessoa, ripas de 6 a 8 cm por 3 cm, encosto de 40 cm inclinado 10 graus, apoios a cada 1,20 m", ["w", "back_ ? h + 0.44 : h", "d"],
+bench = recipe("bench", "Bench", M + "seat 45 cm above the floor, 45 to 55 cm per person, slats of 6 to 8 cm by 3 cm, backrest of 40 cm tilted 10 degrees, supports every 1.20 m", ["w", "back_ ? h + 0.44 : h", "d"],
     [W(1.6, 0.6, 6), D(0.5, 0.36, 0.75), H(0.45, 0.38, 0.52, "Altura do assento", "Seat height"),
      choice("frame", "Apoio", "Support", "iron", ("iron", "Ferro dobrado", "Bent iron"), ("blocks", "Blocos e ripas", "Blocks and slats"), ("solid", "Maciço, de uma peça", "Solid slab")),
      switch("back", "Encosto", "Back", False, "frame < 2"), switch("arms", "Braços", "Arms", True, "back && frame < 2"),
@@ -97,7 +97,7 @@ bench = recipe("bench", "Bench", M + "assento a 45 cm do piso, 45 a 55 cm por pe
 bed = lambda k: dict(gx=f"({k}) % nx", gz=f"floor(({k}) / nx)", ro=f"form == 1 && bushes > 1 ? (w / 2 - tk) * 0.62 * sqrt(({k}) / bushes) * 1.05 : 0", px=f"form == 1 ? ro * sin(({k}) * 137.5) : -iw / 2 + iw * (gx + 0.5) / nx", pz=f"form == 1 ? ro * cos(({k}) * 137.5) : -il / 2 + il * (gz + 0.5) / nz")
 blossom = dict(b="i % bushes", **bed("b"), el="20 + 70 * rand(i * 5 + 3)", az="360 * rand(i * 5 + 4)", fs="0.026 + 0.012 * rand(i * 5 + 5)")
 bloom_at = ["px + bw * 0.52 * cos(el) * sin(az)", "h - 0.05 + tall * 0.42 * (1 + sin(el))", "pz + bl * 0.52 * cos(el) * cos(az)"]
-planter = recipe("planter", "Planter", M + "de 40 cm a 2 m por 40 a 60 cm de altura, parede de 4 a 6 cm em concreto ou 2,5 cm em madeira, terra 4 cm abaixo da borda", ["w", "h + tall", "form == 1 ? w : d"],
+planter = recipe("planter", "Planter", M + "from 40 cm to 2 m by 40 to 60 cm high, wall of 4 to 6 cm in concrete or 2.5 cm in wood, soil 4 cm below the rim", ["w", "h + tall", "form == 1 ? w : d"],
     [W(1, 0.3, 4, "Largura ou diâmetro", "Width or diameter"), D(1, 0.3, 3, when="form != 1"), H(0.5, 0.25, 1, "Altura do vaso", "Planter height"),
      choice("form", "Forma", "Shape", "square", ("square", "Reta, com friso", "Straight, with a band"), ("round", "Redonda", "Round"), ("boards", "De tábuas", "Boarded")),
      choice("plant", "Plantas", "Plants", "shrub", ("shrub", "Arbusto", "Shrub"), ("flowers", "Flores", "Flowers"), ("grass", "Capim", "Grasses")), length("tall", "Altura das plantas", "Plant height", 0.55, 0.15, 1.2, "y", still="floor", at=[0, "h", 0]),
@@ -129,7 +129,7 @@ hole_x = lambda y: f"(({y}) < sp ? r : sqrt(max(0, r * r - (({y}) - sp) * (({y})
 rungs = [f"lo + (hi - lo) * {q} / 3" for q in range(4)]
 left_board = [[f"-{gable_x('lo')}", "lo"], *[[f"whole ? {gable_x(y)} : -{hole_x(y)}", y] for y in rungs], [f"-{gable_x('hi')}", "hi"]]  # above the arch it is the whole board
 right_board = [[f"{hole_x('lo')}", "lo"], [gable_x("lo"), "lo"], [gable_x("hi"), "hi"], *[[hole_x(y), y] for y in reversed(rungs[1:])]]
-doghouse = recipe("doghouse", "Doghouse", M + "de 60 x 70 cm para cães pequenos a 1,00 x 1,30 m para grandes, porta 5 cm mais alta que o ombro, piso erguido 5 cm do chão", ["w", "h", "deep"],
+doghouse = recipe("doghouse", "Doghouse", M + "from 60 x 70 cm for small dogs to 1.00 x 1.30 m for large ones, door 5 cm higher than the shoulder, floor raised 5 cm off the ground", ["w", "h", "deep"],
     [W(0.8, 0.5, 1.5), D(0.95, 0.6, 1.8), H(0.85, 0.55, 1.5), length("door", "Largura da porta", "Door width", 0.36, 0.2, 0.7), switch("bowl", "Pote de água", "Water bowl", True), switch("bed", "Almofada", "Cushion", True),
      WOOD("oak_natural", "Tábuas", "Boards"), stuff("trim", "Molduras", "Trim", "painted_white", "wood paint"), stuff("tile", "Telhado", "Roof", "roof_shingle", "roofing wood paint"), stuff("cloth", "Almofada", "Cushion", "cloth_petrol", "fabric", "bed")],
     [box(0.06, 0.055, "db - 0.06", [f"{side} * (wb / 2 - 0.09)", 0, "zh"], "wood", MID, count=2, round=0.004, grain="z"), box("wb - 0.036", 0.018, "db - 0.036", [0, "y0", "zh"], "wood", ALL, hide="left right front back", grain="x"),
@@ -147,7 +147,7 @@ doghouse = recipe("doghouse", "Doghouse", M + "de 60 x 70 cm para cães pequenos
     clear=dict(front=0.4), anchors=[anchor("in", "lie", [0, "y0 + 0.09", "zh"], 0), anchor("drink", "stand", ["w / 2 - 0.16", 0, "deep / 2 + 0.25"], 180, when="bowl")], facts=[fact("inside", "Área interna", "Inside area", "(wb - 0.04) * (db - 0.04)", "m2")])
 
 # ------------------------------------------------------------------ bird bath
-bird_bath = recipe("bird_bath", "Bird bath", M + "bacia de 40 a 60 cm com 3 a 5 cm de água, pedestal de 60 a 90 cm", ["w", "h + (bird ? 0.1 : 0)", "w"],
+bird_bath = recipe("bird_bath", "Bird bath", M + "bowl of 40 to 60 cm with 3 to 5 cm of water, pedestal of 60 to 90 cm", ["w", "h + (bird ? 0.1 : 0)", "w"],
     [length("w", "Diâmetro da bacia", "Basin diameter", 0.56, 0.36, 0.95, "r"), H(0.8, 0.4, 1.2, "Altura da borda", "Rim height"), choice("form", "Pedestal", "Pedestal", "turned", ("turned", "Torneado", "Turned"), ("fluted", "Coluna canelada", "Fluted column"), ("pebbles", "Pedras empilhadas", "Stacked stones")),
      switch("bird", "Passarinho", "Bird", True), STONE("concrete_fair", "Pedestal", "Pedestal"), stuff("bowl", "Bacia", "Basin", "concrete_fair", "stone ceramic metal clay"), stuff("plume", "Passarinho", "Bird", "flower_yellow", "flower paint", "bird")],
     [box("ft * 2", 0.05, "ft * 2", [0, 0, 0], "stone", ALL, when="form < 2", round=0.008),
@@ -176,7 +176,7 @@ def band_at(q, way):  # an edge of the twisted ribbon after q of its bands: wide
     return [f"{wide} * cos(({q}) * twist / bands)", f"tall * ({q}) / bands", f"{wide} * sin(({q}) * twist / bands)"]
 
 
-statue = recipe("statue", "Statue", M + "peças de jardim de 60 cm a 1,60 m sobre pedestal de 40 cm a 1,00 m; formas próprias, sem modelo de obra existente", ["max(pw + 0.1, reach)", "h", "max(pw + 0.1, reach)"],
+statue = recipe("statue", "Statue", M + "garden pieces of 60 cm to 1.60 m on a pedestal of 40 cm to 1.00 m; original shapes, not modelled on any existing work", ["max(pw + 0.1, reach)", "h", "max(pw + 0.1, reach)"],
     [length("pw", "Largura do pedestal", "Plinth width", 0.5, 0.3, 1.2, "r"), H(1.8, 0.8, 4, "Altura total", "Overall height"), length("ph", "Altura do pedestal", "Plinth height", 0.7, 0.3, 1.6, "y", at=[0, 0, 0]),
      choice("form", "Peça", "Piece", "rings", ("rings", "Anéis entrelaçados", "Interlocked rings"), ("ribbon", "Fita torcida", "Twisted ribbon"), ("sphere", "Esfera", "Sphere"), ("obelisk", "Obelisco", "Obelisk"), ("urn", "Urna", "Urn"), ("owl", "Coruja", "Owl")),
      count("hoops", "Anéis", "Rings", 4, 2, 7, "form == 0"), angle("twist", "Torção", "Twist", 270, 0, 720, "form == 1", 15), stuff("art", "Peça", "Piece", "brass", "metal stone wood paint clay"), STONE("granite_grey", "Pedestal", "Plinth")],
@@ -204,7 +204,7 @@ statue = recipe("statue", "Statue", M + "peças de jardim de 60 cm a 1,60 m sobr
 # ------------------------------------------------------------------ fountain
 lip = dict(k="floor(i / threads)", a="360 * (i % threads + 0.5 * (k % 2)) / threads", yk="top_y - drop * k", low_="k == tiers - 1 ? curb - 0.077 : yk - drop - 0.012", rk="r_top * pow(grow, k)", out="min(0.05, rk * 0.22)")
 fountain_basin = dict(yk="top_y - drop * i", rk="r_top * pow(grow, i)", db_="0.035 + rk * 0.24")
-garden_fountain = recipe("garden_fountain", "Garden fountain", M + "tanque de 1,20 a 3,00 m com borda a 35-45 cm (serve de banco), taças em raio decrescente, lâmina de água de 15 a 25 cm; bomba submersa de 1.000 a 3.000 l/h", ["w", "h", "form == 0 ? w : deep"],
+garden_fountain = recipe("garden_fountain", "Garden fountain", M + "basin of 1.20 to 3.00 m with the rim at 35-45 cm (serves as a bench), bowls of decreasing radius, water depth of 15 to 25 cm; submersible pump of 1,000 to 3,000 l/h", ["w", "h", "form == 0 ? w : deep"],
     [length("w", "Largura ou diâmetro", "Width or diameter", 1.7, 0.9, 4, "r"), H(1.75, 1, 3.5), choice("form", "Forma", "Shape", "tiers", ("tiers", "Taças empilhadas", "Tiers"), ("wall", "Painel com bicas", "Wall with spouts")), count("tiers", "Taças", "Basins", 2, 1, 4, "form == 0"),
      length("curb", "Altura do tanque", "Pool height", 0.38, 0.2, 0.55, "y", at=["form == 0 ? w / 2 : 0", 0, 0], still="floor"), ratio("flow", "Volume de água", "Water flow", 0.6, 0), switch("lamps", "Luz no tanque", "Pool lights", True), STONE("concrete_fair", "Pedra", "Stone"), stuff("lining", "Revestimento", "Lining", "tile_sea", "tile stone ceramic")],
     [on_form(0,
@@ -242,7 +242,7 @@ garden_fountain = recipe("garden_fountain", "Garden fountain", M + "tanque de 1,
 # ------------------------------------------------------------------ garden swing
 FRAME = lambda d="timber": choice("frame", "Estrutura", "Frame", d, ("timber", "Madeira", "Timber"), ("steel", "Tubo de aço", "Steel tube"))
 seat_x = "(k - (seats_ - 1) / 2) * gap_"
-garden_swing = recipe("garden_swing", "Garden swing", M + "travessa a 2,20-2,50 m, assento de 45 x 20 cm a 45-50 cm do chão, 60 cm entre balanços e 45 cm até o cavalete, pés abertos 20 graus", ["w", "h", "d"],
+garden_swing = recipe("garden_swing", "Garden swing", M + "crossbeam at 2.20-2.50 m, seat of 45 x 20 cm at 45-50 cm above the ground, 60 cm between swings and 45 cm to the frame, legs splayed 20 degrees", ["w", "h", "d"],
     [W(3, 1.4, 5), D(2, 1.2, 2.8), H(2.4, 1.8, 3.2), count("seats", "Balanços", "Swings", 2, 1, 4), FRAME(), choice("kind", "Assento", "Seat", "plank", ("plank", "Tábua", "Plank"), ("belt", "Cinta de borracha", "Rubber belt"), ("tyre", "Pneu", "Tyre")),
      choice("hang", "Suspensão", "Hung by", "rope", ("rope", "Corda", "Rope"), ("chain", "Corrente", "Chain"), when="kind < 2"), stuff("body", "Estrutura", "Frame", "oak_natural", "wood paint metal"), stuff("seat", "Assento", "Seat", "lacquer_terracotta", "wood paint", "kind == 0")],
     [# timber: a squared beam on two trestles, with ties, plates and pads
@@ -267,7 +267,7 @@ garden_swing = recipe("garden_swing", "Garden swing", M + "travessa a 2,20-2,50 
     anchors=[anchor("seat", "sit", ["(i - (seats_ - 1) / 2) * gap_", "kind == 2 ? 0.45 : low + 0.032", 0], 0, count="seats_"), anchor("push", "stand", ["(i - (seats_ - 1) / 2) * gap_", 0, -0.8], 0, count="seats_")], facts=[fact("places", "Balanços", "Swings", "seats_"), fact("gap", "Entre um e outro", "Between swings", "gap_", "m")])
 
 # ------------------------------------------------------------------ porch swing
-porch_swing = recipe("porch_swing", "Porch swing", M + "assento de 1,20 a 1,80 m a 43-46 cm do piso, 50 cm de fundo, encosto de 50 cm inclinado 12 graus, 8 cm livres até o cavalete", ["w", "h", "d"],
+porch_swing = recipe("porch_swing", "Porch swing", M + "seat of 1.20 to 1.80 m at 43-46 cm above the floor, 50 cm deep, backrest of 50 cm tilted 12 degrees, 8 cm clear to the frame", ["w", "h", "d"],
     [W(2, 1.3, 3), D(1.35, 1.1, 1.9), H(2.1, 1.8, 2.6), switch("canopy", "Toldo", "Canopy", True), switch("soft", "Almofadas", "Cushions", True), WOOD("teak", "Madeira", "Timber"), METAL("steel_brushed", "Correntes", "Chains", k="metal paint"), stuff("cloth", "Tecido", "Fabric", "cloth_sand", "fabric", "canopy || soft")],
     [box("w", 0.13, 0.08, [0, "yb - 0.13", 0], "wood", ALL, round=0.006, grain="x"), box(0.08, 0.07, "d", [f"{side} * ex", 0, 0], "wood", ALL, count=2, round=0.006, grain="z"),
      bar(0.036, [[0, 0.055, "(i < 2 ? 1 : -1) * (d / 2 - 0.14)"], [0, "yb - 0.15", "(i < 2 ? 1 : -1) * 0.05"]], [f"{side} * ex", 0, 0], "wood", ALL, count=4), box(0.04, 0.07, "2 * leg_z", [f"{side} * ex", "tie", 0], "wood", MID, count=2, round=0.004, grain="z"),
@@ -297,7 +297,7 @@ lower = lambda q, by, out: [q[0], f"{q[1]} - ({by})", f"{q[2]} + s_ * ({out})"]
 STRIPES = "weave == 2 ? 0 : weave == 1 ? c % 2 : (c == 1 || c == across - 2 || c == (across - 1) / 2 ? 1 : 0)"
 EIGHTH = dict(ua="-1 + g / 4", ub="-1 + (g + 1) / 4", um="(ua + ub) / 2", dx="reach / 4")
 minus = lambda a, b: f"({a}) - ({b})"
-hammock = recipe("hammock", "Hammock", M + "rede de casal com pano de 2,40 x 1,60 m, 3,60 a 4,20 m entre ganchos, ganchos a 1,60-1,80 m em postes ou 1,20-1,40 m em suporte, pano a 40-50 cm do chão, varandas de 15 a 20 cm", ["w", "h", "deep"],
+hammock = recipe("hammock", "Hammock", M + "double hammock with cloth of 2.40 x 1.60 m, 3.60 to 4.20 m between hooks, hooks at 1.60-1.80 m on posts or 1.20-1.40 m on a stand, cloth 40-50 cm above the ground, side fringes of 15 to 20 cm", ["w", "h", "deep"],
     [W(3.5, 2.6, 5), D(1.15, 0.8, 1.6, "Largura do pano", "Cloth width"), H(1.35, 1.1, 2.2, "Altura dos ganchos", "Hook height"), length("low", "Altura do pano no meio", "Cloth height at the middle", 0.45, 0.3, 0.75),
      choice("stand", "Suporte", "Stand", "arc", ("arc", "Arco de madeira", "Timber arc"), ("steel", "Tubo de aço", "Steel tube"), ("posts", "Dois mourões", "Two posts")), choice("weave", "Listras", "Stripes", "broad", ("broad", "Largas", "Broad"), ("fine", "Alternadas", "Alternate"), ("none", "Pano liso", "Plain")), switch("fringe", "Varandas com franja", "Fringed sides", True),
      stuff("cloth", "Pano", "Cloth", "cloth_cream", "fabric"), stuff("band", "Listras", "Stripes", "cloth_terracotta", "fabric", "weave < 2"), stuff("body", "Suporte", "Stand", "walnut_warm", "wood metal paint")],
@@ -329,7 +329,7 @@ SHORTS = [[-0.24, -0.5, 0.01], [-0.03, -0.52, 0.01], [0, -0.24], [0.03, -0.52, 0
 WASHING = ["cloth_cream", "cloth_petrol", "cloth_mustard", "linen", "cloth_terracotta", "duvet", "cloth_blush"]
 hung = dict(k="i", s="form == 1 ? floor(k / 4) : k % slots", l_="form == 1 ? 0 : (s * 2 + floor(k / slots)) % rows", yaw="form == 1 ? (k % 4) * 90 - 90 : 0", u="(s - (slots - 1) / 2) * pitch", v="form == 1 ? rim_ : (l_ - (rows - 1) / 2) * gap_", xk="u * cos(yaw) + v * sin(yaw)", zk="v * cos(yaw) - u * sin(yaw)", yk="form == 1 ? h - 0.03 : line_y - dip * (1 - pow(2 * u / span_, 2)) - 0.001", kind="floor(rand(k * 3 + 11) * 3.99)")
 cloth_moves = dict(count="hung_", moves="wind")
-clothes_line = recipe("clothes_line", "Clothes line", M + "linhas a 1,70-1,90 m do chão, 15 a 20 cm entre linhas, vão de até 5 m com 3 a 5 cm de flecha; varal giratório de 2 a 3 m de lado com quatro braços", ["w", "h", "form == 1 ? w : d"],
+clothes_line = recipe("clothes_line", "Clothes line", M + "lines 1.70-1.90 m above the ground, 15 to 20 cm between lines, span of up to 5 m with 3 to 5 cm of sag; rotary clothes line of 2 to 3 m per side with four arms", ["w", "h", "form == 1 ? w : d"],
     [W(4, 1.6, 7), D(0.6, 0.3, 1.2, when="form == 0"), H(1.9, 1.6, 2.2), choice("form", "Modelo", "Type", "posts", ("posts", "Dois postes", "Two posts"), ("rotary", "Giratório", "Rotary")), count("load", "Roupas penduradas", "Clothes hung", 5, 0, 12), METAL("galvanised", "Estrutura", "Frame", k="metal paint wood"), stuff("cord", "Linhas", "Lines", "plastic_white", "plastic metal")],
     [on_form(0, tube(0.026, [[0, 0.03, 0], [0, "h - 0.03", 0]], [f"{side} * span_ / 2", 0, 0], "metal", ALL, count=2), tube(0.018, [[0, 0, "-d / 2 + 0.02"], [0, 0, "d / 2 - 0.02"]], [f"{side} * span_ / 2", "h - 0.022", 0], "metal", ALL, count=2), tube(0.011, [[0, "h - 0.3", 0], [0, "h - 0.036", "(i < 2 ? 1 : -1) * (d / 2 - 0.08)"]], [f"{side} * span_ / 2", 0, 0], "metal", MID, count=4),
              cyl(0.11, 0.045, [f"{side} * span_ / 2", 0, 0], "concrete_fair", MID, count=2, round=0.012), cyl(0.007, 0.03, [f"{side} * (span_ / 2 - 0.02)", "h - 0.06", "(floor(i / 2) - (rows - 1) / 2) * gap_"], "steel_brushed", NEAR, count="rows * 2"),
@@ -360,7 +360,7 @@ def patch(each, across, along, leaves="1", spread=0.0):
 
 heads, tufts, vines = "2 * lines", "3 * drills", "2 * canes"
 fronds = lambda picture, m, wide, high, code: card_(picture, m, f"{wide} * grow * (0.85 + 0.3 * rand(i + 5))", f"{high} * grow * (0.8 + 0.4 * rand(i + 9))", f"zones * {tufts} * 2", patch(tufts, 3, "drills", "2", 0.03), ["px", "ys - 0.012", "pz"], ["-6 - 12 * rand(i + 2)", "q * 90 + 60 * rand(z * 31 + p)", 0], MID, when=f"kind == {code}")
-vegetable_bed = recipe("vegetable_bed", "Vegetable bed", M + "canteiro de 1,00 a 1,20 m de largura (alcance dos dois lados), 20 a 60 cm de altura; alface a cada 25-30 cm, cenoura a cada 8-10 cm, tomate a cada 50 cm com tutor de 1,20 a 1,80 m", ["w", "h + tall", "d"],
+vegetable_bed = recipe("vegetable_bed", "Vegetable bed", M + "bed 1.00 to 1.20 m wide (reach from both sides), 20 to 60 cm high; lettuce every 25-30 cm, carrot every 8-10 cm, tomato every 50 cm with a stake of 1.20 to 1.80 m", ["w", "h + tall", "d"],
     [W(2.6, 1, 5), D(1.1, 0.6, 1.6), H(0.35, 0.15, 0.8, "Altura do canteiro", "Bed height"), choice("form", "Borda", "Sides", "boards", ("boards", "Tábuas", "Boards"), ("masonry", "Alvenaria", "Masonry")), choice("plant", "Hortaliças", "Vegetables", "mixed", ("mixed", "Variadas", "Mixed"), ("leaves", "Alfaces", "Lettuces"), ("roots", "Cenoura e cebolinha", "Carrots and chives"), ("tomatoes", "Tomates", "Tomatoes")),
      ratio("grow", "Crescimento", "Growth", 1, 0.35, 1), WOOD("oak_natural", "Tábuas e tutores", "Boards and canes"), STONE("brick_red", "Alvenaria", "Masonry", "form == 1", "masonry stone")],
     [on_form(0, box("w - 0.08", "bh - 0.004", 0.03, [0, "bh * (i % rows)", "(i < rows ? 1 : -1) * (d / 2 - 0.025)"], "wood", MID, count="rows * 2", round=0.004, grain="x"), box(0.03, "bh - 0.004", "d - 0.08", ["(i < rows ? 1 : -1) * (w / 2 - 0.025)", "bh * (i % rows)", 0], "wood", MID, count="rows * 2", round=0.004, grain="z"),
@@ -402,7 +402,7 @@ def side_walls(grain, when):
     return [whole("-wb / 2 + 0.0225", "1"), whole("wb / 2 - 0.0225", "!win"), prism(0.045, cut_, ["wb / 2 - 0.0225", 0, wz("i")], "body", ALL, holes=[hole], count="panes", turn=[0, -90, 0], when=f"({when}) && win", grain=grain, joined=True)]
 
 
-shed = recipe("shed", "Shed", M + "de 2,00 x 2,00 m a 6,00 x 4,00 m, 1,80 m livres na lateral, porta dupla de 1,40 a 1,60 m por 1,95 m, telhado com 20 a 35% de inclinação, piso 10 cm acima do terreno", ["w", "h", "d"],
+shed = recipe("shed", "Shed", M + "from 2.00 x 2.00 m to 6.00 x 4.00 m, 1.80 m clear at the side wall, double door of 1.40 to 1.60 m by 1.95 m, roof with a 20 to 35% slope, floor 10 cm above the ground", ["w", "h", "d"],
     [W(3.5, 1.8, 6), D(3, 1.6, 8), H(2.5, 2.15, 4, "Altura da cumeeira", "Ridge height"), angle("pitch", "Inclinação do telhado", "Roof pitch", 18, 8, 40), choice("skin", "Paredes", "Walls", "boards", ("boards", "Tábuas com mata-junta", "Board and batten"), ("sheet", "Chapa ondulada", "Corrugated sheet")),
      choice("leafs", "Porta", "Door", "double", ("single", "Simples", "Single"), ("double", "Dupla", "Double")), switch("win", "Janelas", "Windows", True), switch("shelf", "Prateleiras", "Shelves", True),
      stuff("body", "Paredes", "Walls", "oak_smoked", "wood paint sheet metal"), stuff("trim", "Molduras e porta", "Trim and doors", "painted_white", "wood paint metal"), stuff("tile", "Telhado", "Roof", "roof_shingle", "roofing sheet metal")],
@@ -441,7 +441,7 @@ shed = recipe("shed", "Shed", M + "de 2,00 x 2,00 m a 6,00 x 4,00 m, 1,80 m livr
 hook = lambda i: f"-w / 2 + 0.06 + (tools_ == 1 ? bay / 2 : 0.1 + (bay - 0.1 - (tools_ % 4 == 0 ? 0.15 : tools_ % 4 == 1 ? 0.11 : tools_ % 4 == 2 ? 0.17 : 0.1)) * ({i}) / max(1, tools_ - 1))"
 nail = dict(x_=hook("i"), z_="-db / 2 + 0.1 + 0.07 * (i % 2)", what="i % 4")
 hang = lambda code, *parts: [{**q, "let": lets(**nail), "count": "tools_", "when": f"what == {code}"} for q in flat_list(list(parts))]
-tool_shed = recipe("tool_shed", "Tool shed", M + "armário de 80 cm a 2,00 m por 50 a 90 cm e 1,80 a 2,10 m de altura, telhado de uma água com 15% de caimento; ferramentas de cabo de 1,20 m penduradas", ["w", "h", "d"],
+tool_shed = recipe("tool_shed", "Tool shed", M + "cabinet of 80 cm to 2.00 m by 50 to 90 cm and 1.80 to 2.10 m high, single-pitch roof with a 15% fall; tools with 1.20 m handles hung up", ["w", "h", "d"],
     [W(1.5, 0.7, 2.6), D(0.8, 0.55, 1.2), H(1.95, 1.7, 2.4), count("tools", "Ferramentas", "Tools", 5, 0, 8), count("shelves", "Prateleiras", "Shelves", 3, 1, 5, "w >= 1.05"), stuff("body", "Tábuas", "Boards", "oak_natural", "wood paint metal"), stuff("trim", "Molduras", "Trim", "walnut_warm", "wood paint metal"), stuff("tile", "Telhado", "Roof", "sheet_graphite", "sheet roofing metal")],
     [box(0.09, 0.07, 0.09, [f"{side} * (wb / 2 - 0.06)", 0, f"{fore} * (db / 2 - 0.06)"], "concrete_fair", MID, count=4, round=0.005), box("wb - 0.04", 0.022, "db - 0.04", [0, 0.07, 0], "body", ALL, hide="left right front back", grain="x"),
      # walls of upright boards: the sides follow the slope of the roof
@@ -491,7 +491,7 @@ def end_wall(outline, z, when, door):
 
 pot_x = "(b == 2 ? (i % 2 == 0 ? -0.28 : 0.28) : (b == 0 ? -1 : 1) * (x0 - 0.12 - deck / 2) + ((k % 2) - 0.5) * deck * 0.5)"
 potted = dict(b="k % benches_", pz_="-d / 2 + 0.7 + (d - 1.4) * (floor(k / benches_) + 0.5) / max(1, ceil(pots / benches_))", px_=pot_x)
-greenhouse = recipe("greenhouse", "Greenhouse", M + "módulos de 1,50 a 3,00 m, pé-direito de 2,00 a 3,00 m, tubo de aço galvanizado de 60 mm, vidro de 4 a 6 mm ou filme de 150 micras, abertura zenital de 15 a 25% da área, bancadas a 80 cm", ["w", "h", "d"],
+greenhouse = recipe("greenhouse", "Greenhouse", M + "modules of 1.50 to 3.00 m, headroom of 2.00 to 3.00 m, galvanised steel tube of 60 mm, glass of 4 to 6 mm or film of 150 microns, roof vent opening of 15 to 25% of the area, benches at 80 cm", ["w", "h", "d"],
     [W(6, 3, 12), D(12, 4, 36, "Comprimento", "Length"), H(4, 2.6, 6, "Altura da cumeeira", "Ridge height"), length("eave", "Altura das laterais", "Side height", 2.3, 1.7, 3.5, "y", at=["w / 2", 0, 0], still="floor"), length("bay", "Módulo", "Bay", 2, 1.5, 3, step=0.1), choice("form", "Forma", "Shape", "gable", ("gable", "Duas águas", "Gable"), ("arch", "Arco", "Arch")),
      switch("tables", "Bancadas com plantas", "Benches with plants", True), stuff("cover", "Vidro ou filme", "Glass or film", "glass", "glass"), METAL("alu_white", "Estrutura", "Frame", k="metal paint"), STONE("concrete_fair", "Mureta", "Curb")],
     [# curb, gravel and a path down the middle

@@ -3,7 +3,7 @@
  "name": {"pt": "Bancada de oficina", "en": "Workbench"},
  "group": "interior.industry",
  "place": "floor",
- "source": "Medidas de mercado: bancada de 1,20 a 2,40 m por 60 a 80 cm, tampo de madeira maciça de 40 a 60 mm a 85-95 cm do piso, carga de 300 a 1.000 kg, morsa de 4 a 6 polegadas, painel perfurado até 1,60-1,80 m",
+ "source": "Market sizes: workbench of 1.20 to 2.40 m by 60 to 80 cm, solid wood top of 40 to 60 mm at 85-95 cm above the floor, load of 300 to 1,000 kg, vice of 4 to 6 inches, perforated panel up to 1.60-1.80 m",
  "box": ["w", "top_h", "d"],
  "clear": {"front": 0.9},
  "over": "back ? 0.12 : 0.2",

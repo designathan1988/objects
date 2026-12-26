@@ -3,7 +3,7 @@
  "name": {"pt": "Mesa de som", "en": "Mixing desk"},
  "group": "interior.culture",
  "place": "floor",
- "source": "Medidas de mercado: mesa de som digital de 80 cm a 2,00 m de largura por 55 a 75 cm de fundo, canais a cada 28 a 32 mm em bancos de 8, curso do fader de 100 mm, telas de 12 a 15 polegadas, altura de trabalho de 85 a 95 cm",
+ "source": "Market sizes: digital mixing desk 80 cm to 2.00 m wide by 55 to 75 cm deep, channels every 28 to 32 mm in banks of 8, fader travel of 100 mm, screens of 12 to 15 inches, working height of 85 to 95 cm",
  "box": ["w", "h + 0.5", "d"],
  "clear": {"front": 0.8},
  "over": 0.1,

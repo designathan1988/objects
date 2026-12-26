@@ -3,7 +3,7 @@
  "name": {"pt": "Colmeia", "en": "Beehives"},
  "group": "city.farm",
  "place": "ground",
- "source": "Medidas de mercado: colmeia Langstroth: caixa de 50,8 x 41 cm com 24 cm no ninho e 14,5 cm em cada melgueira, 10 quadros, tampa de zinco, cavalete a 50 cm com proteção contra formigas, 60 cm ou mais entre colmeias",
+ "source": "Market sizes: Langstroth beehive: box of 50.8 x 41 cm with 24 cm in the brood chamber and 14.5 cm in each honey super, 10 frames, zinc lid, stand at 50 cm with protection against ants, 60 cm or more between hives",
  "box": ["w", "leg + 0.025 + 0.24 + supers * 0.145 + 0.13", "0.72"],
  "clear": {"front": 1.2},
  "fixed": "z",

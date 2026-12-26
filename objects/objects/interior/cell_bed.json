@@ -3,7 +3,7 @@
  "name": {"pt": "Cama de cela", "en": "Cell bed"},
  "group": "interior.security_transit",
  "place": "floor",
- "source": "Medidas de mercado: cama de aço chumbada de 70 a 90 cm por 1,90 a 2,00 m, chapa de 3 mm com furos, colchão de 10 cm revestido de vinil, cama de baixo a 40-45 cm e de cima a 1,30-1,60 m, degraus de barra a cada 28 cm; versão em concreto de 10 a 12 cm",
+ "source": "Market sizes: anchored steel bed of 70 to 90 cm by 1.90 to 2.00 m, sheet of 3 mm with holes, 10 cm mattress covered in vinyl, lower bed at 40-45 cm and upper one at 1.30-1.60 m, bar rungs every 28 cm; concrete version of 10 to 12 cm",
  "box": ["w", "top_h", "d"],
  "clear": {"front": 0.7},
  "against": "inside",

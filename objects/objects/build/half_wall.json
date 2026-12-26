@@ -3,7 +3,7 @@
  "name": {"pt": "Meia parede", "en": "Half wall"},
  "group": "build.walls",
  "place": "run",
- "source": "Medidas de mercado: 90 cm a 1,20 m de altura, tampo 2 a 4 cm mais largo que a parede; como guarda-corpo, a NBR 14718 pede 1,10 m",
+ "source": "Market sizes: 90 cm to 1.20 m high, top 2 to 4 cm wider than the wall; as a guard, NBR 14718 requires 1.10 m",
  "box": ["len", "h", "t + 0.04"],
  "params": [
   {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.4, "max": 1.6, "step": 0.001, "default": 1.05, "handle": {"axis": "y", "still": "floor"}},

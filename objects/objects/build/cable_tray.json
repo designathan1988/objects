@@ -3,7 +3,7 @@
  "name": {"pt": "Eletrocalha", "en": "Cable tray"},
  "group": "build.systems",
  "place": "wall",
- "source": "Medidas de mercado: eletrocalha de 10 a 60 cm por 5 a 10 cm de aba em barras de 3,00 m, chapa de 0,8 a 1,5 mm com furos oblongos, mão-francesa a cada 1,50 m; leito com travessas a cada 25 cm; aramada com malha de 5 x 10 cm; ABNT NBR IEC 61537",
+ "source": "Market sizes: cable tray of 10 to 60 cm with sides of 5 to 10 cm in lengths of 3.00 m, sheet of 0.8 to 1.5 mm with oblong holes, bracket every 1.50 m; cable ladder with rungs every 25 cm; wire tray with mesh of 5 x 10 cm; ABNT NBR IEC 61537",
  "box": ["w", "ty + side", "d"],
  "mount": "end_ == 1 ? max(0.1, 2.5 - ty - side) : 2.2",
  "over": 0.03,

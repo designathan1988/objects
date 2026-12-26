@@ -3,7 +3,7 @@
  "name": {"pt": "Cana", "en": "Sugar cane"},
  "group": "nature.plants",
  "place": "ground",
- "source": "Medidas usuais: cana de 2,00 a 4,00 m de altura, colmos de 2 a 4 cm com nós a cada 10 a 20 cm, linhas a cada 1,00 a 1,50 m, folhas de 1,00 a 1,50 m por 3 a 6 cm",
+ "source": "Usual sizes: sugar cane 2.00 to 4.00 m high, stalks of 2 to 4 cm with nodes every 10 to 20 cm, rows every 1.00 to 1.50 m, leaves of 1.00 to 1.50 m by 3 to 6 cm",
  "box": ["w", "h", "d"],
  "over": "0.11 + 0.09 * h",
  "loose": true,

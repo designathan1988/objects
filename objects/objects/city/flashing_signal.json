@@ -3,7 +3,7 @@
  "name": {"pt": "Pisca de advertência", "en": "Flashing warning light"},
  "group": "city.signals",
  "place": "ground",
- "source": "Manual Brasileiro de Sinalização de Trânsito (CONTRAN), sinalização semafórica de advertência: lente amarela de 200 ou 300 mm em pisca, uma ou duas; medidas de mercado: poste de 3 a 4 m, painel solar de 20 a 40 W",
+ "source": "Brazilian Traffic Signing Manual (CONTRAN), warning traffic light signing: flashing yellow lens of 200 or 300 mm, one or two; market sizes: post of 3 to 4 m, solar panel of 20 to 40 W",
  "box": ["pair == 2 ? 1.0 : sign_ > 0 ? 0.86 : 0.5", "h", 0.7],
  "fixed": "xz",
  "over": 0.1,

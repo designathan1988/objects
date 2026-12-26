@@ -3,7 +3,7 @@
  "name": {"pt": "Espaldar", "en": "Wall bars"},
  "group": "interior.sport",
  "place": "floor",
- "source": "Medidas de mercado: espaldar de 80 cm a 1,00 m por módulo e 2,30 a 2,60 m de altura, 14 a 16 barras ovais de 40 x 30 mm a cada 14 a 16 cm, a mais alta avançada 10 cm, montante de 12 x 4 cm, fixado por parafusos",
+ "source": "Market sizes: wall bars of 80 cm to 1.00 m per module and 2.30 to 2.60 m high, 14 to 16 oval bars of 40 x 30 mm every 14 to 16 cm, the highest one 10 cm forward, upright of 12 x 4 cm, fixed by bolts",
  "box": ["w", "h", "deep"],
  "clear": {"front": 1},
  "against": "inside",

@@ -3,8 +3,8 @@ import math
 
 from lib import *
 
-M = "Medidas de mercado: "
-NORM = "ABNT NBR 16071 (parques infantis), em linhas gerais: guarda a partir de 60 cm de altura, vãos que não prendem a cabeça (menos de 8,9 cm ou mais de 23 cm). "
+M = "Market sizes: "
+NORM = "ABNT NBR 16071 (children's playgrounds), in general terms: guard from 60 cm of height up, openings that do not trap the head (less than 8.9 cm or more than 23 cm). "
 W = lambda d, lo, hi, pt="Largura", en="Width", **k: length("w", pt, en, d, lo, hi, "x", **k)
 D = lambda d, lo, hi, pt="Profundidade", en="Depth", **k: length("d", pt, en, d, lo, hi, "z", **k)
 H = lambda d, lo, hi, pt="Altura", en="Height", **k: length("h", pt, en, d, lo, hi, "y", **k)
@@ -29,7 +29,7 @@ def footed(posts, x, z, m="metal", own=None, when=None):
 
 
 # ------------------------------------------------------------------ swing
-swing = recipe("swing", "Swing", NORM + "Balanço: dois assentos por vão, assento a 40 a 50 cm do chão, viga a 2,00 a 2,50 m, corrente de elo curto", ["w", "h", "d"],
+swing = recipe("swing", "Swing", NORM + "Swing: two seats per bay, seat 40 to 50 cm above the ground, beam at 2.00 to 2.50 m, short-link chain", ["w", "h", "d"],
     [W(3.4, 2.6, 9.6, "Comprimento", "Length"), H(2.3, 1.9, 3), D(1.9, 1.4, 2.8, "Abertura dos pés", "Leg spread"), length("seat_h", "Altura do assento", "Seat height", 0.45, 0.36, 0.6), choice("seat", "Assento", "Seat", "belt", ("belt", "Cinta", "Belt"), ("board", "Prancha", "Board"), ("baby", "Cadeirinha de bebê", "Toddler seat"), ("mixed", "Metade de cada", "Half of each")),
      TUBES(), COLOUR("plastic_yellow", "Luvas e tampas", "Sleeves and caps", "accent"), COLOUR("plastic_red", "Assentos", "Seats")],
     [tube(0.045, [["-w / 2 + 0.03", "yb", 0], ["w / 2 - 0.03", "yb", 0]], [0, 0, 0], "metal", ALL), cyl(0.051, 0.035, [f"{sg} * (w / 2 - 0.0175)", "yb - 0.0175", 0], "accent", MID, count=2, turn=[0, 0, 90], round=0.006),
@@ -54,7 +54,7 @@ STEPS_ = 12
 chute_y = lambda t: f"yt - (yt - lo) * {t:.5f} + amp * sin({360 * t:.4f} * waves)"
 CHUTE = [["0", "yt", "z1 + 0.004"], ["0", "yt", "z1 + 0.14"], *[["0", chute_y(k / STEPS_), f"zb + (zc - zb) * {k / STEPS_:.5f}"] for k in range(1, STEPS_)], ["0", "lo", "zc"], ["0", "lo - 0.02", "dd / 2 - 0.005"]]
 TROUGH = lambda half, tall=0.2, t=0.026: [[f"-({half})", 0, 0.03], [half, 0, 0.03], [half, tall, 0.012], [f"({half}) - {t}", tall, 0.012], [f"({half}) - {t}", t], [f"-({half}) + {t}", t], [f"-({half}) + {t}", tall, 0.012], [f"-({half})", tall, 0.012]]
-slide = recipe("slide", "Slide", NORM + "Escorregador: inclinação média de até 40 graus, laterais de 15 a 20 cm, saída plana a 25 a 35 cm do chão, pista de 45 a 55 cm, degraus a cada 24 cm", ["w", "h + 0.86", "dd"],
+slide = recipe("slide", "Slide", NORM + "Slide: average slope of up to 40 degrees, sides of 15 to 20 cm, flat exit 25 to 35 cm above the ground, chute of 45 to 55 cm, steps every 24 cm", ["w", "h + 0.86", "dd"],
     [W(0.6, 0.5, 2.4, "Largura (uma pista a cada 60 cm)", "Width (a lane every 60 cm)"), length("h", "Altura da plataforma", "Platform height", 1.5, 0.8, 3, "y"), D(4.1, 2.4, 9, "Comprimento", "Length"), choice("form", "Pista", "Chute", "straight", ("straight", "Reta", "Straight"), ("wavy", "Ondulada", "Wavy")), switch("panels", "Painéis na plataforma", "Panels at the platform", True),
      TUBES("lacquer_blue"), COLOUR("plastic_yellow", "Pista", "Chute", k="plastic metal paint"), COLOUR("plastic_red", "Painéis e tampas", "Panels and caps", "accent")],
     [part("tube", "colour", MID, ["-w / 2 + lane * (i + 0.5)", 0, 0], points=TROUGH("lane / 2 - 0.004"), path=CHUTE, bend=0.32, count="lanes"), tube("lane / 2 - 0.004", CHUTE[::2] + CHUTE[-1:], ["-w / 2 + lane * (i + 0.5)", 0.07, 0], "colour", FAR, section="flat", thick=0.14, count="lanes"),
@@ -75,7 +75,7 @@ ONE = dict(k="i", e="0")  # one to each plank; `e` is the end of the plank
 TWO = dict(k="floor(i / 2)", e=sx)
 tilt_ = "(k % 2 == 0 ? -1 : 1) * rest"
 plank = lambda let, *parts: [{**p, "let": lets(**let) + p.get("let", [])} for p in swung(parts, tilt_, "0", "hp")]
-seesaw = recipe("seesaw", "Seesaw", NORM + "Gangorra: prancha de 2,50 a 4,00 m, eixo a 50 a 70 cm, inclinação de até 20 graus, alças a 25 a 30 cm do assento e amortecedor de pneu nas pontas", ["w", "ht", "d"],
+seesaw = recipe("seesaw", "Seesaw", NORM + "Seesaw: plank of 2.50 to 4.00 m, pivot at 50 to 70 cm, tilt of up to 20 degrees, handles 25 to 30 cm from the seat and tyre buffer at the ends", ["w", "ht", "d"],
     [W(3, 2, 4.6, "Comprimento", "Length"), D(1.5, 0.6, 3.2, "Largura (uma prancha a cada 75 cm)", "Width (a plank every 75 cm)"), length("h", "Altura do eixo", "Pivot height", 0.58, 0.45, 0.8, "y", at=[0, "h", 0]), choice("grip", "Alça", "Handle", "hoop", ("hoop", "Arco", "Hoop"), ("tee", "Em T", "T-bar")), switch("backs", "Encosto nas pontas", "Backrests at the ends", False),
      TUBES("graphite", "Apoio", "Support"), COLOUR("safety_red", "Pranchas", "Planks", k="paint wood plastic"), COLOUR("safety_yellow", "Pranchas alternadas", "Every other plank", "other", k="paint wood plastic"), COLOUR("plastic_black", "Assentos e punhos", "Seats and grips", "seat_m", k="plastic")],
     [plank(ONE, prism(0.05, [["-w / 2 + 0.01", -0.12, 0.09], ["w / 2 - 0.01", -0.12, 0.09], ["w / 2 - 0.01", 0.12, 0.09], ["-w / 2 + 0.01", 0.12, 0.09]], [0, "hp + 0.08", "zk"], ["colour", "other"], ALL, count="planks", pick="i % 2", turn=[-90, 0, 0], round=0.006, grain="x", moves="plank"), box(0.3, 0.03, 0.18, [0, "hp + 0.028", "zk"], "metal", MID, count="planks", round=0.004, moves="plank"), cyl(0.042, 0.2, [0, "hp - 0.1", "zk"], "metal", MID, count="planks", turn=[90, 0, 0], round=0.004, moves="plank")),
@@ -95,7 +95,7 @@ for q in seesaw["parts"]:  # the place of each plank across the axle, after its 
 
 # ------------------------------------------------------------------ merry-go-round
 ring = lambda r, half, y, m, lv=ALL, sweep=None, **k: lathe([[f"({r}) + {half * a:.5f}", round(half * b, 5)] for a, b in ((0, -1), (0.87, -0.5), (0.87, 0.5), (0, 1), (-0.87, 0.5), (-0.87, -0.5), (0, -1))], [0, y, 0], m, lv, sweep=sweep, **k)
-merry = recipe("merry_go_round", "Merry-go-round", NORM + "Gira-gira: plataforma de 1,50 a 3,00 m de diâmetro a 15 cm do chão, assento a 42 cm, roda central a 75 cm, piso antiderrapante", ["w", "h", "w"],
+merry = recipe("merry_go_round", "Merry-go-round", NORM + "Merry-go-round: platform of 1.50 to 3.00 m in diameter at 15 cm above the ground, seat at 42 cm, central wheel at 75 cm, non-slip floor", ["w", "h", "w"],
     [W(1.9, 1.4, 3.4, "Diâmetro", "Diameter") | {"handle": dict(axis="r", still="middle")}, H(0.88, 0.78, 1.1), choice("form", "Lugares", "Places", "seats", ("seats", "Bancos com encosto", "Benches with backrest"), ("bars", "Barras para ficar em pé", "Bars to stand at")), switch("wheel", "Volante no centro", "Wheel in the middle", True), TUBES("lacquer_blue"), COLOUR("plastic_yellow", "Piso", "Deck", "deck"), COLOUR("plastic_orange", "Piso alternado", "Every other sector", "deck2"), COLOUR("plastic_red", "Bancos", "Benches", when="form == 0")],
     [cyl("w * 0.17", 0.012, [0, 0, 0], "steel", MID, round=0.003), cyl(0.09, "yd - 0.05", [0, 0, 0], "graphite", ALL), lathe([[0.1, 0], ["ro - 0.012", 0], ["ro - 0.012", 0.03], [0.1, 0.03], [0.1, 0]], [0, "yd - 0.03", 0], ["deck", "deck2"], ALL, count="places", pick="i % 2", sweep="360 / places - 0.35", turn=[0, "i * 360 / places", 0], moves="turntable"),
      lathe([["ro - 0.05", 0], ["ro - 0.002", 0], ["ro - 0.002", 0.036], ["ro - 0.011", 0.036], ["ro - 0.011", 0.004], ["ro - 0.05", 0.004], ["ro - 0.05", 0]], [0, "yd - 0.035", 0], "metal", MID, moves="turntable"), bar(0.02, [[0.08, 0, 0], ["ro - 0.05", 0, 0]], [0, "yd - 0.052", 0], "metal", MID, count="places", turn=[0, "i * 360 / places", 0], moves="turntable"), cyl(0.13, 0.02, [0, "yd - 0.002", 0], "metal", ALL, round=0.004, moves="turntable"),
@@ -115,7 +115,7 @@ merry = recipe("merry_go_round", "Merry-go-round", NORM + "Gira-gira: plataforma
 T = 0.0165
 AT = lambda q, a: [f"rr * cos(({q}) * lat) * cos({a})", f"({q}) * lat < 0.01 ? 0.02 : 0.02 + (hd - 0.02) * sin(({q}) * lat) / sin(74)", f"-rr * cos(({q}) * lat) * sin({a})"]
 ARC = [[f"-(w / 2 - 0.03) * {math.cos(math.radians(a)):.5f}", f"0.01 + (h - 0.03) * {math.sin(math.radians(a)):.5f}", 0] for a in range(0, 181, 12)]
-climb = recipe("climbing_frame", "Climbing frame", NORM + "Trepa-trepa: tubos de 33 mm, malha de 45 a 60 cm, altura de até 2,50 a 3,00 m com piso que amortece a queda", ["w", "h", "form == 1 ? w : d"],
+climb = recipe("climbing_frame", "Climbing frame", NORM + "Climbing frame: tubes of 33 mm, grid of 45 to 60 cm, height of up to 2.50 to 3.00 m with impact-absorbing ground", ["w", "h", "form == 1 ? w : d"],
     [W(2.4, 1.2, 5.4), D(2.4, 1, 5.4, when="form != 1"), H(2, 1.1, 3), choice("form", "Forma", "Shape", "cube", ("cube", "Cubo", "Cube"), ("dome", "Cúpula", "Dome"), ("arch", "Arco", "Arch")), only("form != 2", length("cell", "Tamanho da malha", "Cell size", 0.5, 0.4, 0.7, step=0.05)), switch("crown", "Torre no meio", "Turret in the middle", True, "form == 0 && min(w, d) > 2.5 * cell"), TUBES("safety_red", "Tubos em pé", "Uprights", k="paint metal"), COLOUR("safety_yellow", "Tubos deitados", "Cross tubes", k="paint metal"), only("form != 2", COLOUR("plastic_black", "Abraçadeiras", "Clamps", "accent", k="plastic metal paint"))],
     [tube(T, [["-a_ + 2 * a_ * floor(i / (nz + 1)) / nx", 0.004, "-c_ + 2 * c_ * (i % (nz + 1)) / nz"], ["-a_ + 2 * a_ * floor(i / (nz + 1)) / nx", "yc", "-c_ + 2 * c_ * (i % (nz + 1)) / nz"]], [0, 0, 0], "metal", ALL, count="form == 0 ? (nx + 1) * (nz + 1) : 0"),
      tube(T, [["-a_", "yc * (floor(i / (nz + 1)) + 1) / ny", "-c_ + 2 * c_ * (i % (nz + 1)) / nz"], ["a_", "yc * (floor(i / (nz + 1)) + 1) / ny", "-c_ + 2 * c_ * (i % (nz + 1)) / nz"]], [0, 0, 0], "colour", ALL, count="form == 0 ? ny * (nz + 1) : 0"), tube(T, [["-a_ + 2 * a_ * (i % (nx + 1)) / nx", "yc * (floor(i / (nx + 1)) + 1) / ny", "-c_"], ["-a_ + 2 * a_ * (i % (nx + 1)) / nx", "yc * (floor(i / (nx + 1)) + 1) / ny", "c_"]], [0, 0, 0], "colour", ALL, count="form == 0 ? ny * (nx + 1) : 0"),
@@ -133,7 +133,7 @@ climb = recipe("climbing_frame", "Climbing frame", NORM + "Trepa-trepa: tubos de
 # ------------------------------------------------------------------ sandbox
 SQUARE = "(q % 2 == 0 ? -1 : 1)", "(q < 2 ? -1 : 1)"
 castle = lambda x, z: [f"cx + {x}", f"cz + {z}"]
-sandbox = recipe("sandbox", "Sandbox", M + "caixa de areia de 1,50 a 6,00 m, borda de 25 a 40 cm que serve de banco de 24 cm, areia de 20 a 30 cm de altura, tampa contra animais e folhas", ["w", "top_", "d"],
+sandbox = recipe("sandbox", "Sandbox", M + "sandbox of 1.50 to 6.00 m, rim of 25 to 40 cm that serves as a 24 cm bench, sand 20 to 30 cm high, cover against animals and leaves", ["w", "top_", "d"],
     [W(2.4, 1.2, 6), D(2.4, 1.2, 6), H(0.32, 0.2, 0.5, "Altura da borda", "Edge height"), choice("cover", "Cobertura", "Cover", "none", ("none", "Sem", "None"), ("lid", "Tampa de duas folhas", "Two-leaf lid"), ("sail", "Vela de sombra", "Shade sail")), only("min(w, d) > 1.7", switch("toys", "Castelo e brinquedos", "Castle and toys", True, "cover != 1")),
      COLOUR("pine", "Borda", "Edge", "wood", k="wood paint plastic"), COLOUR("lacquer_blue", "Assento e tampa", "Seat and lid", "seat_m", k="paint wood plastic"), stuff("cloth", "Vela", "Sail", "cloth_mustard", "fabric", "cover == 2"), TUBES("alu_white", "Mastros", "Masts", when="cover == 2"), COLOUR("plastic_red", "Balde e pá", "Bucket and spade", k="plastic", when="toys && cover != 1 && min(w, d) > 1.7")],
     [box("w - 0.1", "hb - 0.002", 0.04, [0, "hb * floor(i / 2)", f"{sx} * (d / 2 - 0.07)"], "wood", MID, count="layers * 2", round=0.004, grain="x"), box(0.04, "hb - 0.002", "d - 0.18", [f"{sx} * (w / 2 - 0.07)", "hb * floor(i / 2)", 0], "wood", MID, count="layers * 2", round=0.004, grain="z", hide="front back"), box("w - 0.1", "h - 0.04", "d - 0.1", [0, 0, 0], "wood", FAR, hide="bottom"),
@@ -169,7 +169,7 @@ FACE = "(i == 0 ? -1 : 1) * 0.1325"
 inlay = lambda k, pts, m="accent", z=FACE, lv=MID: prism(0.007, pts, [0, 0, z], m, lv, when=f"form == {k}", count=2, round=0.002, moves="ride")
 COIL = lambda n: [[f"{0.085 * math.cos(math.radians(1620 * k / n)):.5f}", f"0.034 + {0.285 * k / n:.5f}", f"{0.085 * math.sin(math.radians(1620 * k / n)):.5f}"] for k in range(n + 1)]
 HOLD = "(form == 0 ? 0.2 : form == 1 ? 0.13 : form == 2 ? 0.3 : 0.305)"
-rider = recipe("spring_rider", "Spring rider", NORM + "Brinquedo de mola: assento a 45 a 55 cm, mola de aço de 17 a 20 cm de diâmetro, alça e apoio de pés de 30 a 45 cm de ponta a ponta", ["w", "h", 0.46],
+rider = recipe("spring_rider", "Spring rider", NORM + "Spring rider: seat at 45 to 55 cm, steel spring of 17 to 20 cm in diameter, handle and footrests of 30 to 45 cm from end to end", ["w", "h", 0.46],
     [W(0.85, 0.7, 1.6, "Comprimento", "Length"), H(0.82, 0.72, 1), choice("form", "Forma", "Shape", "whale", ("whale", "Baleia", "Whale"), ("bird", "Pássaro", "Bird"), ("snail", "Caracol", "Snail"), ("boat", "Barco", "Boat")), switch("back", "Encosto", "Backrest", False), COLOUR("plastic_blue", "Corpo", "Body", "body", k="plastic paint wood"), COLOUR("plastic_yellow", "Detalhes", "Details", "accent", k="plastic paint wood"), COLOUR("plastic_red", "Assento", "Seat", k="plastic paint wood"), TUBES("steel_brushed", "Barras", "Bars", k="metal paint")],
     [*[prism(0.018, drawn(pts), [0, 0, SIDE], "body", ALL, when=f"form == {k}", count=2, round=0.004, moves="ride") for k, pts in enumerate((WHALE, BIRD, SNAIL, BOAT))],
      # what tells one from another: belly and fin, wing and beak, shell, planks and porthole
@@ -192,7 +192,7 @@ xt = lambda k="i": f"(x0 + ({k}) * (a + bl))"  # the middle of tower k
 corner_x, corner_z = "(q % 2 == 0 ? -1 : 1) * (a / 2 - 0.045)", "(zt + (q < 2 ? -1 : 1) * (a / 2 - 0.045))"
 SAG = lambda t: f"-4 * dip * {t * (1 - t):.4f}"
 roof_side = lambda sgn, yaw, when: sheet(0.03, [["-ov", "y1", "ov"], ["ov", "y1", "ov"], [0.012, "y2", 0.012], [-0.012, "y2", 0.012]], [xt(), 0, "zt"], "roof", MID, count="towers", turn=[0, yaw, 0], when=when)
-tower = recipe("play_tower", "Play tower", NORM + "Torre: plataforma de 1,00 a 1,10 m de lado a 90 cm até 2,10 m, guarda de 70 cm, barras a cada 8,8 cm, escorregador de até 40 graus, rede com malha de 30 cm", ["ww", "roof_y", "dd"],
+tower = recipe("play_tower", "Play tower", NORM + "Tower: platform of 1.00 to 1.10 m per side at 90 cm to 2.10 m, guard of 70 cm, bars every 8.8 cm, slide of up to 40 degrees, net with a 30 cm mesh", ["ww", "roof_y", "dd"],
     [W(4.7, 2.4, 9.6, "Comprimento", "Length"), D(4.1, 3, 7, "Profundidade com o escorregador", "Depth with the slide"), length("h", "Altura das plataformas", "Platform height", 1.35, 0.9, 2.1, "y"), choice("top", "Telhado", "Roof", "pyramid", ("pyramid", "Quatro águas", "Pyramid"), ("gable", "Duas águas", "Gable"), ("none", "Sem", "None")), choice("form", "Pista", "Chute", "wavy", ("straight", "Reta", "Straight"), ("wavy", "Ondulada", "Wavy")), choice("climb", "Subida da ponta", "Climb at the end", "net", ("net", "Rede de cordas", "Rope net"), ("wall", "Parede de escalada", "Climbing wall")),
      TUBES("pine", "Postes e pisos", "Posts and decks", k="wood paint"), COLOUR("plastic_red", "Telhados", "Roofs", "roof"), COLOUR("plastic_yellow", "Escorregador", "Slide", k="plastic metal"), COLOUR("plastic_blue", "Painéis", "Panels", "panel")],
     [box(0.09, "post_h", 0.09, [f"{xt('floor(i / 4)')} + {corner_x}", 0, corner_z], "metal", ALL, let=dict(q="i % 4"), count="towers * 4", round=0.006, grain="y"), box(0.115, 0.03, 0.115, [f"{xt('floor(i / 4)')} + {corner_x}", "post_h", corner_z], "roof", NEAR, let=dict(q="i % 4"), count="top == 2 ? towers * 4 : 0", round=0.008),
@@ -228,7 +228,7 @@ tower = recipe("play_tower", "Play tower", NORM + "Torre: plataforma de 1,00 a 1
 KNOT = lambda s, f: [f"rb * (1 - ({f})) * cos(({s}) * 360 / sides)", f"y0 + (yt - y0) * ({f})", f"-rb * (1 - ({f})) * sin(({s}) * 360 / sides)"]
 FACET = lambda s, u, f: [f"rb * (1 - ({f})) * (cos(({s}) * 360 / sides) * (1 - ({u})) + cos((({s}) + 1) * 360 / sides) * ({u}))", f"y0 + (yt - y0) * ({f})", f"-rb * (1 - ({f})) * (sin(({s}) * 360 / sides) * (1 - ({u})) + sin((({s}) + 1) * 360 / sides) * ({u}))"]
 RO = 0.009
-ropes = recipe("rope_pyramid", "Rope pyramid", NORM + "Pirâmide de cordas: corda de aço revestida de 16 a 18 mm, malha de 40 a 60 cm, mastro de 11 a 14 cm, altura de 2,50 a 6,00 m", ["w", "h", "w"],
+ropes = recipe("rope_pyramid", "Rope pyramid", NORM + "Rope pyramid: covered steel rope of 16 to 18 mm, mesh of 40 to 60 cm, mast of 11 to 14 cm, height of 2.50 to 6.00 m", ["w", "h", "w"],
     [W(5.2, 2.6, 11, "Diâmetro", "Diameter") | {"handle": dict(axis="r", still="middle")}, H(4, 2.2, 7.5), count("sides", "Lados", "Sides", 6, 4, 8), length("cell", "Tamanho da malha", "Mesh size", 0.5, 0.42, 0.7, step=0.02), switch("inner", "Rede por dentro", "Net inside", True), TUBES("galvanised", "Mastro", "Mast", k="metal paint"), COLOUR("plastic_red", "Cordas", "Ropes", k="plastic"), COLOUR("plastic_blue", "Cordas deitadas", "Cross ropes", "rope2", k="plastic"), COLOUR("plastic_black", "Nós", "Knots", "accent", k="plastic metal")],
     [cyl(0.065, "h - 0.1", [0, 0.012, 0], "metal", ALL), cyl(0.2, 0.012, [0, 0, 0], "metal", MID, round=0.003), cyl(0.012, 0.016, ["0.155 * cos(i * 60)", 0.012, "0.155 * sin(i * 60)"], "steel", NEAR, count=6), cyl(0.085, 0.12, [0, "yt - 0.06", 0], "accent", MID, round=0.012), ball(0.085, [0, "h - 0.085", 0], "colour", MID), box(0.15, 0.12, 0.15, [0, "yt - 0.06", 0], "accent", FAR, hide="bottom"), box(0.135, 0.12, 0.135, [0, "h - 0.12", 0], "colour", FAR, hide="bottom"),
      # edges, from the ground anchors to the head of the mast
@@ -246,7 +246,7 @@ ropes = recipe("rope_pyramid", "Rope pyramid", NORM + "Pirâmide de cordas: cord
 LINE = lambda t: [f"xa + (xb - xa) * {t}", f"ya - drop * {t} - 4 * dip * {t * (1 - t):.5f}", 0]
 ALONG = [LINE(k / 8) for k in range(9)]
 ZL = "-d / 2 + d / lanes * (i + 0.5)"
-zip_ = recipe("zip_line", "Zip line", NORM + "Tirolesa: percurso de 10 a 30 m, cabo de aço de 12 mm com queda de 2 a 4%, assento a 40 a 60 cm do chão, rampa de partida, mola de parada e pista de 2,00 m de cada lado", ["w", "h + 0.03", "d"],
+zip_ = recipe("zip_line", "Zip line", NORM + "Zip line: run of 10 to 30 m, steel cable of 12 mm with a fall of 2 to 4%, seat 40 to 60 cm above the ground, starting ramp, stop spring and a 2.00 m lane on each side", ["w", "h + 0.03", "d"],
     [W(12, 7, 32, "Comprimento", "Length"), H(3, 2.5, 4.2, "Altura do cabo", "Cable height"), D(2.4, 1.8, 5, "Largura (um cabo a cada 2 m)", "Width (a cable every 2 m)"), switch("ramp", "Plataforma de partida", "Starting platform", True), choice("ride", "Assento", "Seat", "disc", ("disc", "Disco", "Disc"), ("tyre", "Pneu", "Tyre")), TUBES("pine", "Pórticos", "Frames", k="wood paint metal"), COLOUR("plastic_red", "Assento e topes", "Seat and stops")],
     [ # a frame at each end: two leaning legs, a beam and two stays against the pull
      tube(0.065, [["e * (w / 2 - 0.95)", 0, "s_ * (d / 2 - 0.075)"], ["e * (w / 2 - 0.95)", "h - 0.09", "s_ * (d / 2 - 0.36)"]], [0, 0, 0], "metal", ALL, let=dict(e=sx, s_="(i < 2 ? -1 : 1)"), count=4), tube(0.055, [["e * (w / 2 - 0.07)", 0, "s_ * (d / 2 - 0.2)"], ["e * (w / 2 - 0.88)", "h - 0.42", "s_ * (d / 2 - 0.31)"]], [0, 0, 0], "metal", ALL, let=dict(e=sx, s_="(i < 2 ? -1 : 1)"), count=4), tube(0.07, [["0", 0, "-d / 2 + 0.16"], ["0", 0, "d / 2 - 0.16"]], [f"{sg} * (w / 2 - 0.95)", "h - 0.07", 0], "metal", ALL, count=2),

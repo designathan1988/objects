@@ -3,7 +3,7 @@
  "name": {"pt": "Janela em arco", "en": "Arched window"},
  "group": "build.windows",
  "place": "opening",
- "source": "Medidas de mercado: arco pleno com flecha de meio vão, leque de 3 a 7 raios na bandeira, folhas de 40 a 70 cm; peitoril abaixo de 1,10 m em andar alto pede proteção (NBR 14718)",
+ "source": "Market sizes: semicircular arch with a rise of half the span, fan of 3 to 7 rays in the top light, leaves of 40 to 70 cm; a sill below 1.10 m on a high floor needs protection (NBR 14718)",
  "box": ["w + 0.3", "h + 0.14", "wall + 0.12"],
  "cut": {"w": "w", "h": "h", "rise": "rise"},
  "clear": {"back": "lw"},

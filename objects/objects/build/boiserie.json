@@ -3,7 +3,7 @@
  "name": {"pt": "Boiserie", "en": "Boiserie"},
  "group": "build.walls",
  "place": "run",
- "source": "Medidas de mercado: moldura de 2 a 5 cm de largura por 1,5 a 3 cm de relevo, quadros a 8 a 12 cm uns dos outros, régua de meia parede a 80-95 cm",
+ "source": "Market sizes: moulding 2 to 5 cm wide by 1.5 to 3 cm of relief, frames 8 to 12 cm from one another, chair rail at 80-95 cm",
  "box": ["len", "h", "0.03"],
  "against": "wall",
  "params": [

@@ -3,7 +3,7 @@
  "name": {"pt": "Porta de tela", "en": "Screen door"},
  "group": "build.doors",
  "place": "opening",
- "source": "Medidas de mercado: folha leve de 20 a 28 mm com tela mosquiteira, travessa a 90 cm",
+ "source": "Market sizes: light leaf of 20 to 28 mm with insect screen, cross rail at 90 cm",
  "box": ["w + 2 * cs - 0.024", "h + cs - 0.012", "wall + 0.12"],
  "cut": {"w": "w", "h": "h"},
  "clear": {"front": "lw", "back": "lw"},

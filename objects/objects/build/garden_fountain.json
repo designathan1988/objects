@@ -3,7 +3,7 @@
  "name": {"pt": "Fonte de jardim", "en": "Garden fountain"},
  "group": "build.lot_leisure",
  "place": "ground",
- "source": "Medidas de mercado: tanque de 1,20 a 3,00 m com borda a 35-45 cm (serve de banco), taças em raio decrescente, lâmina de água de 15 a 25 cm; bomba submersa de 1.000 a 3.000 l/h",
+ "source": "Market sizes: basin of 1.20 to 3.00 m with the rim at 35-45 cm (serves as a bench), bowls of decreasing radius, water depth of 15 to 25 cm; submersible pump of 1,000 to 3,000 l/h",
  "box": ["w", "h", "form == 0 ? w : deep"],
  "clear": {"front": 0.6},
  "over": 0.03,

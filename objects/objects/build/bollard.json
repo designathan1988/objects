@@ -3,7 +3,7 @@
  "name": {"pt": "Balizador", "en": "Bollard"},
  "group": "build.lot_access",
  "place": "ground",
- "source": "Medidas de mercado: balizador de 75 cm a 1,00 m, tubo de aço de 4 a 6 pol., concreto de 18 a 30 cm, madeira de 12 x 12 cm, faixa refletiva de 5 a 10 cm; vão livre de 90 cm a 1,50 m entre peças",
+ "source": "Market sizes: bollard of 75 cm to 1.00 m, steel tube of 4 to 6 in, concrete of 18 to 30 cm, wood of 12 x 12 cm, reflective band of 5 to 10 cm; clear gap of 90 cm to 1.50 m between pieces",
  "box": ["w", "h", "w"],
  "params": [
   {"id": "w", "name": {"pt": "Largura da base", "en": "Base width"}, "type": "length", "unit": "m", "min": 0.12, "max": 0.45, "step": 0.001, "default": 0.18, "handle": {"axis": "r", "still": "middle"}},

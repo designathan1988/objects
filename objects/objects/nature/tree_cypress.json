@@ -3,7 +3,7 @@
  "name": {"pt": "Cipreste", "en": "Cypress"},
  "group": "nature.trees",
  "place": "ground",
- "source": "Medidas usuais: cipreste-italiano com 5 a 15 m de altura e coluna de 1 a 2 m de largura, folhagem quase desde o chão",
+ "source": "Usual sizes: Italian cypress 5 to 15 m high, a column 1 to 2 m wide, foliage almost from the ground up",
  "box": ["w + 2 * abs(tan(lean)) * h", "h", "w"],
  "below": 0.06,
  "over": "0.15 + 0.55 * cs",

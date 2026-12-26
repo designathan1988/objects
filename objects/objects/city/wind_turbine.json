@@ -3,7 +3,7 @@
  "name": {"pt": "Turbina eólica", "en": "Wind turbine"},
  "group": "city.power",
  "place": "ground",
- "source": "Medidas usuais: aerogerador de 1,5 a 3 MW: cubo a 60 a 120 m, rotor de 70 a 130 m, pá com corda de até 8% do seu comprimento, torre de aço de 4 a 4,60 m no pé em três ou quatro gomos, 8 a 18 voltas por minuto; pontas vermelhas e luz de topo para o tráfego aéreo",
+ "source": "Usual sizes: wind turbine of 1.5 to 3 MW: hub at 60 to 120 m, rotor of 70 to 130 m, blade with a chord of up to 8% of its length, steel tower of 4 to 4.60 m at the foot in three or four sections, 8 to 18 turns per minute; red tips and top light for air traffic",
  "box": ["2 * rr", "h + rr", "max(zb, 2 * rf)"],
  "fixed": "z",
  "over": 1,

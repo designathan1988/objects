@@ -3,7 +3,7 @@
  "name": {"pt": "Elíptico", "en": "Elliptical trainer"},
  "group": "interior.sport",
  "place": "floor",
- "source": "Medidas de mercado: elíptico de 1,60 a 2,10 m por 60 a 75 cm e 1,55 a 1,80 m de altura, passada de 34 a 50 cm, plataformas de 36 x 15 cm a 25-30 cm do piso, hastes móveis até 1,50 m",
+ "source": "Market sizes: elliptical of 1.60 to 2.10 m by 60 to 75 cm and 1.55 to 1.80 m high, stride of 34 to 50 cm, platforms of 36 x 15 cm at 25-30 cm above the floor, moving arms up to 1.50 m",
  "box": ["w", "h", "d"],
  "clear": {"back": 0.5},
  "over": 0.02,

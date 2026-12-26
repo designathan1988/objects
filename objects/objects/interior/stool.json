@@ -3,7 +3,7 @@
  "name": {"pt": "Banqueta", "en": "Stool"},
  "group": "interior.dining",
  "place": "floor",
- "source": "Medidas de mercado: assento a 45 cm (mesa), 65 cm (bancada de 90 cm) ou 75 cm (balcão de 1,05 m), 32 a 40 cm de diâmetro, apoio de pé 40 a 45 cm abaixo do assento",
+ "source": "Market sizes: seat at 45 cm (table), 65 cm (90 cm counter) or 75 cm (1.05 m bar), 32 to 40 cm in diameter, footrest 40 to 45 cm below the seat",
  "box": ["w", "back_ ? h + 0.2 : h", "w"],
  "over": 0.03,
  "params": [

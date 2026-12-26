@@ -3,7 +3,7 @@
  "name": {"pt": "Ventilador de chão", "en": "Floor fan"},
  "group": "interior.electronics",
  "place": "floor",
- "source": "Medidas de mercado: ventilador de coluna de 40 a 50 cm de hélice e 1,20 a 1,50 m de altura, base de 38 a 45 cm; de chão, 45 a 60 cm; grade com vãos de menos de 12 mm; 80 a 160 W, 3 velocidades",
+ "source": "Market sizes: pedestal fan with blades of 40 to 50 cm and 1.20 to 1.50 m high, base of 38 to 45 cm; floor fan, 45 to 60 cm; grille with gaps of less than 12 mm; 80 to 160 W, 3 speeds",
  "box": ["form == 0 ? max(r_ * 2 + 0.008, base) : r_ * 2 + 0.054", "hh", "form == 0 ? base : 0.3"],
  "clear": {"front": 0.6},
  "over": 0.05,

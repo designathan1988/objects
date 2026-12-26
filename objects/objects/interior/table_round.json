@@ -3,7 +3,7 @@
  "name": {"pt": "Mesa redonda", "en": "Round table"},
  "group": "interior.dining",
  "place": "floor",
- "source": "Medidas de mercado: 90 cm para 4 lugares, 1,20 m para 6, 1,50 m para 7 a 8, 1,80 m para 9; 60 cm de borda por pessoa, 74 a 76 cm de altura, tampo de 25 a 35 mm, centro giratório de 50 a 80 cm",
+ "source": "Market sizes: 90 cm for 4 places, 1.20 m for 6, 1.50 m for 7 to 8, 1.80 m for 9; 60 cm of edge per person, 74 to 76 cm high, top of 25 to 35 mm, lazy Susan of 50 to 80 cm",
  "box": ["w", "h", "w"],
  "clear": {"front": 0.6, "back": 0.6},
  "over": "0.13",

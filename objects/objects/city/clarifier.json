@@ -3,7 +3,7 @@
  "name": {"pt": "Clarificador", "en": "Clarifier"},
  "group": "city.water",
  "place": "ground",
- "source": "Medidas usuais: decantador circular de 10 a 45 m de diâmetro e 3 a 4,50 m de fundura, fundo em cone de 1:12, vertedor em dentes a cada 15 cm sobre a calha de 60 cm, ponte que roda uma volta em 20 a 60 minutos (aqui acelerada), poço central de 15 a 20% do diâmetro, raspador de fundo e de escuma",
+ "source": "Usual sizes: circular settling tank 10 to 45 m in diameter and 3 to 4.50 m deep, conical bottom of 1:12, toothed weir every 15 cm over the channel of 60 cm, bridge that makes one turn in 20 to 60 minutes (speeded up here), central well of 15 to 20% of the diameter, bottom and scum scraper",
  "box": ["w", "hw + 1.85", "w"],
  "cut": {"w": "2 * rw - 0.02", "d": "2 * rw - 0.02"},
  "below": "deep + rw * 0.06 + 0.02",

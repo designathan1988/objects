@@ -3,7 +3,7 @@
  "name": {"pt": "Passa-pratos", "en": "Serving hatch"},
  "group": "build.doors",
  "place": "opening",
- "source": "Medidas de mercado: balcão a 90 cm-1,10 m, vão de 80 cm a 1,80 m por 60 cm a 1,10 m, tampo de 30 a 45 cm; atendimento acessível a 85 cm (NBR 9050)",
+ "source": "Market sizes: counter at 90 cm-1.10 m, opening of 80 cm to 1.80 m by 60 cm to 1.10 m, top of 30 to 45 cm; accessible service at 85 cm (NBR 9050)",
  "box": ["w + 0.1", "h + 0.05", "max(shelf, wall + 0.024)"],
  "cut": {"w": "w", "h": "h"},
  "clear": {"front": 0.6},

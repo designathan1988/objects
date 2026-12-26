@@ -3,7 +3,7 @@
  "name": {"pt": "Revestimento de pedra", "en": "Stone cladding"},
  "group": "build.walls",
  "place": "run",
- "source": "Medidas de mercado: filete (canjiquinha) de 2 a 5 cm de altura, pedra serrada de 10 a 20 cm por 20 a 60 cm, relevo de 1 a 4 cm",
+ "source": "Market sizes: stone strip (canjiquinha) 2 to 5 cm high, sawn stone of 10 to 20 cm by 20 to 60 cm, relief of 1 to 4 cm",
  "box": ["len", "h", "t"],
  "against": "wall",
  "params": [

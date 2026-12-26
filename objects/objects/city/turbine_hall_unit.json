@@ -3,7 +3,7 @@
  "name": {"pt": "Turbina a gás", "en": "Gas turbine"},
  "group": "city.power",
  "place": "ground",
- "source": "Medidas usuais: grupo gerador a gás de 20 a 50 MW: 10 a 20 m de comprimento, eixo a 1,80 a 2,40 m do piso, compressor de 10 a 17 estágios, 8 a 14 câmaras de combustão em volta do eixo, casa de filtros de ar no alto, exaustão de 500 a 600 graus com isolamento, base de aço única",
+ "source": "Usual sizes: gas turbine generator set of 20 to 50 MW: 10 to 20 m long, shaft 1.80 to 2.40 m above the floor, compressor of 10 to 17 stages, 8 to 14 combustion chambers around the shaft, air filter house above, exhaust at 500 to 600 degrees with insulation, single steel base",
  "box": ["w", "h", "d"],
  "over": 0.05,
  "loose": true,

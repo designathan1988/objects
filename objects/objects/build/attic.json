@@ -3,7 +3,7 @@
  "name": {"pt": "Ático", "en": "Attic storey"},
  "group": "build.facade",
  "place": "facade",
- "source": "Referência clássica: ático de 1/4 a 1/3 da altura da ordem de baixo, pilares a prumo com as pilastras a cada 1,20 a 2,50 m, almofadas ou janelas baixas de 40 a 70 cm",
+ "source": "Classical reference: attic of 1/4 to 1/3 of the height of the order below, piers in line with the pilasters every 1.20 to 2.50 m, raised panels or low windows of 40 to 70 cm",
  "box": ["w", "h", "d"],
  "mount": 6,
  "over": 0.45,

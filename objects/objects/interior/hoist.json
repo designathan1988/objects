@@ -3,7 +3,7 @@
  "name": {"pt": "Talha", "en": "Hoist"},
  "group": "interior.industry",
  "place": "floor",
- "source": "Medidas de mercado: talha elétrica de corrente de 250 kg a 2 t em pórtico móvel de 2,00 a 5,00 m de largura e 2,20 a 4,50 m de altura, base de 1,20 a 1,80 m com 4 rodízios de 20 cm com freio, viga I de 16 a 25 cm",
+ "source": "Market sizes: electric chain hoist of 250 kg to 2 t on a mobile gantry 2.00 to 5.00 m wide and 2.20 to 4.50 m high, base of 1.20 to 1.80 m with 4 castors of 20 cm with brake, I beam of 16 to 25 cm",
  "box": ["w", "h", "d"],
  "over": 0.03,
  "params": [

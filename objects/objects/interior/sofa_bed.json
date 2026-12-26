@@ -3,7 +3,7 @@
  "name": {"pt": "Sofá-cama", "en": "Sofa bed"},
  "group": "interior.living",
  "place": "floor",
- "source": "Medidas de mercado: largura de 1,40 a 2,40 m, assento a 44 cm, colchão auxiliar de 14 cm, cama aberta de 1,30 a 1,50 m de fundo por 1,90 m",
+ "source": "Market sizes: width of 1.40 to 2.40 m, seat at 44 cm, auxiliary mattress of 14 cm, open bed 1.30 to 1.50 m deep by 1.90 m",
  "box": ["w", "h", "d"],
  "clear": {"front": "out + 0.3"},
  "over": 0.035,

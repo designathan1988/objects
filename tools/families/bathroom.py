@@ -3,7 +3,7 @@ Porcelain is drawn as one skin: a wall's outline (how far out from the plan, hei
 without a corner, by lathes and prisms. bathroom2.py uses the same helpers for what is metal, glass and paper."""
 from parts import *
 
-M = "Medidas de mercado: "
+M = "Market sizes: "
 W = lambda d, lo, hi, pt="Largura", en="Width", **k: length("w", pt, en, d, lo, hi, "x", **k)
 D = lambda d, lo, hi, pt="Profundidade", en="Depth", **k: length("d", pt, en, d, lo, hi, "z", **k)
 H = lambda d, lo, hi, pt="Altura", en="Height", **k: length("h", pt, en, d, lo, hi, "y", **k)
@@ -164,7 +164,7 @@ def floor_pan(tip, wall_z, x="0"):
 
 
 parts, sums, moves = floor_pan("d / 2", "-d / 2")
-toilet = recipe("toilet", "Toilet", M + "bacia com caixa acoplada de 36 a 46 cm por 66 a 78 cm e 76 a 82 cm de altura, assento a 40-44 cm, saída do esgoto a 30 cm da parede, válvula de descarga a 1,00-1,10 m", ["flush == 0 ? w : min(w, 2 * hw + 0.01)", "flush == 0 ? h : 1.1", "d"],
+toilet = recipe("toilet", "Toilet", M + "close-coupled toilet of 36 to 46 cm by 66 to 78 cm and 76 to 82 cm high, seat at 40-44 cm, waste outlet 30 cm from the wall, flush valve at 1.00-1.10 m", ["flush == 0 ? w : min(w, 2 * hw + 0.01)", "flush == 0 ? h : 1.1", "d"],
     [W(0.45, 0.36, 0.5), D(0.7, 0.66, 0.8), H(0.8, 0.7, 0.95, "Altura da caixa", "Cistern height", when="flush == 0"), SIT(0.42, 0.36, 0.46), FLUSH("cistern"), FOOT, WARE(), SEAT, CHROME("Botão e metais", "Button and fittings")],
     plain_today(parts, puff("hw * 1.95", 0.4, 0.5, [0, 0, 0.08], "ware"), box(0.22, 0.16, 0.42, [0, 0, -0.04], "ware", round=0.05), box(0.24, 0.1, 0.24, [0, 0.29, -0.2], "ware", round=0.02), puff("hw * 2 + 0.01", 0.03, 0.46, [0, 0.4, 0.11], "seat"), puff("hw * 2", 0.026, 0.45, [0, 0.428, 0.11], "seat"), box("w - 0.012", "h - 0.43", 0.17, [0, 0.396, "-d / 2 + 0.097"], "ware", round=0.04), box("w", 0.03, 0.18, [0, "h - 0.034", "-d / 2 + 0.097"], "ware", round=0.012), cyl(0.024, 0.004, [0, "h - 0.004", "-d / 2 + 0.097"], "metal")),
     dict(hw="clamp(w * 0.41, 0.165, 0.19)", cw="w - 0.004", ch="h", rim="sit - 0.022", **FEET, **sums), against="inside", clear=dict(front=0.6), today=dict(kind="toilet", set=dict(w=0.45, d=0.7, h=0.8)), moving=moves,
@@ -172,7 +172,7 @@ toilet = recipe("toilet", "Toilet", M + "bacia com caixa acoplada de 36 a 46 cm 
 
 bowl, sums, body, hole = pan("d2", "d - 0.301", hung="1")
 tops, moves = seat_and_lid(body, hole, "(d2 - d + 0.058)")
-toilet_wall = recipe("toilet_wall", "Wall-hung toilet", M + "bacia suspensa de 35 a 38 cm por 50 a 58 cm, assento a 40-48 cm, placa de descarga a 1,00-1,10 m, carenagem de 12 a 20 cm de fundo e 1,00 a 1,30 m de altura", ["panel ? wide : w", "h", "d + deep"],
+toilet_wall = recipe("toilet_wall", "Wall-hung toilet", M + "wall-hung toilet of 35 to 38 cm by 50 to 58 cm, seat at 40-48 cm, flush plate at 1.00-1.10 m, casing 12 to 20 cm deep and 1.00 to 1.30 m high", ["panel ? wide : w", "h", "d + deep"],
     [W(0.37, 0.34, 0.4, "Largura da bacia", "Bowl width"), D(0.53, 0.5, 0.6, "Profundidade da bacia", "Bowl depth"), H(1.15, 1, 1.4, "Altura do conjunto", "Height of the set"), SIT(0.42, 0.38, 0.5), switch("panel", "Painel com caixa embutida", "Panel with hidden cistern", True), length("wide", "Largura do painel", "Panel width", 0.8, 0.5, 1.6, when="panel"), WARE(), SEAT, stuff("face", "Painel", "Panel", "lacquer_sage", "paint wood stone", "panel"), CHROME("Placa de descarga", "Flush plate")],
     [bowl, tops, wall_valve("0", "h - 0.16", "d2 - d", w="0.24", h="0.16"),
      on("panel", [box("wide", "h - 0.026", "deep - 0.001", [0, 0, "-(d + deep) / 2 + deep / 2"], "face", ALL, round=0.002, grain="y"), box("wide + 0.012", 0.025, "deep + 0.011", [0, "h - 0.025", "-(d + deep) / 2 + deep / 2 + 0.0055"], "face", ALL, round=0.003, grain="x")]),
@@ -195,7 +195,7 @@ xb, s_ = "(side == 0 ? -1 : 1) * (w / 2 - 0.48)", "(side == 0 ? -1 : 1)"
 parts, sums, moves = floor_pan("d / 2 - 0.5", "-d / 2", xb)
 hb, face = "(flush == 0 ? 0.89 : 0.75)", f"{s_} * (w / 2 - 0.0035)"
 stand = f"{s_} * (w / 2 - 0.0625)"
-toilet_accessible = recipe("toilet_accessible", "Accessible toilet", "NBR 9050: borda da bacia a 43-45 cm e no máximo 46 cm com o assento; barras de 80 cm a 75 cm do piso ao lado e atrás (até 89 cm sobre caixa acoplada), barra vertical de 70 cm a 30 cm à frente da bacia, tubo de 3 a 4,5 cm a pelo menos 4 cm da parede; eixo da bacia a 40 cm da face da barra; transferência de 80 cm por 1,20 m", ["w", 1.55, "d"],
+toilet_accessible = recipe("toilet_accessible", "Accessible toilet", "NBR 9050: rim of the bowl at 43-45 cm and at most 46 cm with the seat; bars of 80 cm at 75 cm above the floor beside and behind (up to 89 cm over a close-coupled cistern), vertical bar of 70 cm placed 30 cm in front of the bowl, tube of 3 to 4.5 cm at least 4 cm from the wall; axis of the bowl 40 cm from the face of the bar; transfer space of 80 cm by 1.20 m", ["w", 1.55, "d"],
     [W(1, 1, 1.3, "Largura, da parede lateral à ponta da barra", "Width, from the side wall to the end of the bar"), D(1.2, 1.16, 1.3), SIT(0.46, 0.43, 0.46), choice("side", "Parede lateral", "Side wall", "left", ("left", "À esquerda", "Left"), ("right", "À direita", "Right")), FLUSH("valve"), switch("post", "Barra vertical", "Vertical bar", True), WARE(), SEAT, METAL("steel_brushed", "Barras e metais", "Bars and fittings")],
     [parts, rail(0.0175, [[face, 0.75, "d / 2 - 0.8 + 0.04"], [stand, 0.75, "d / 2 - 0.8 + 0.04"], [stand, 0.75, "d / 2 - 0.04"], [face, 0.75, "d / 2 - 0.04"]]),
      rail(0.0175, [[f"{s_} * (w / 2 - 0.18 + 0.04)", hb, "-d / 2 + 0.0035"], [f"{s_} * (w / 2 - 0.18 + 0.04)", hb, "-d / 2 + 0.0625"], [f"{s_} * (-w / 2 + 0.06)", hb, "-d / 2 + 0.0625"], [f"{s_} * (-w / 2 + 0.06)", hb, "-d / 2 + 0.0035"]]),
@@ -205,7 +205,7 @@ toilet_accessible = recipe("toilet_accessible", "Accessible toilet", "NBR 9050: 
     facts=[fact("sit", "Altura do assento", "Seat height", "sit", "m"), fact("bars", "Altura das barras", "Bar height", hb, "m")])
 
 bowl, sums, body, hole = pan("d / 2", "d - 0.3 - (foot == 2 ? 0.001 : 0.025)", hung="foot == 2", water=False)
-bidet = recipe("bidet", "Bidet", M + "bidê de 35 a 40 cm por 52 a 60 cm, borda a 36-42 cm do piso, ao lado do vaso com 20 a 30 cm livres entre os dois; ducha ou misturador na mesa", ["w", "h", "d"],
+bidet = recipe("bidet", "Bidet", M + "bidet of 35 to 40 cm by 52 to 60 cm, rim at 36-42 cm above the floor, beside the toilet with 20 to 30 cm clear between the two; hand spray or mixer on the deck", ["w", "h", "d"],
     [W(0.37, 0.34, 0.4), D(0.57, 0.5, 0.65), H(0.39, 0.36, 0.42, "Altura da borda", "Rim height"), choice("foot", "Pé", "Foot", "curved", ("curved", "Curvo", "Curved"), ("closed", "Fechado até o piso", "Closed to the floor"), ("hung", "Suspenso", "Wall-hung")), choice("mix", "Torneira", "Tap", "lever", ("lever", "Misturador", "Mixer"), ("two", "Dois registros e ducha", "Two valves and a spray")), WARE(), CHROME()],
     [bowl, plate(hole, 0.003, "rim - 0.214", "ware", NEAR, o="-hw * 0.375"), cyl(0.024, 0.003, [0, "rim - 0.212", hole.at[1]], "metal", NEAR, hide="bottom"), cyl(0.012, 0.0035, [0, "rim - 0.212", hole.at[1]], "shadow_gap", NEAR, hide="bottom"),
      cyl(0.014, 0.004, [0, "rim - 0.075", f"{hole.at[1]} - hw * 0.95 + 0.012"], "metal", NEAR, turn=[78, 0, 0]),
@@ -228,7 +228,7 @@ def basin(outer, inner, when):
 
 
 column = Dee("s", 0.085, 0.1, 0.06, 42, "0.095", None, ("0", "-d / 2 + 0.1"))
-washbasin = recipe("washbasin", "Washbasin", M + "lavatório de 40 a 60 cm por 32 a 50 cm, borda a 80-85 cm do piso, coluna de 17 a 20 cm; NBR 9050: lavatório acessível suspenso, borda a 78-80 cm, vão livre de 73 cm embaixo e barras dos dois lados", ["w + (bars ? 0.17 : 0)", "h + top_", "d"],
+washbasin = recipe("washbasin", "Washbasin", M + "washbasin of 40 to 60 cm by 32 to 50 cm, rim at 80-85 cm above the floor, pedestal of 17 to 20 cm; NBR 9050: accessible washbasin wall-hung, rim at 78-80 cm, clearance of 73 cm underneath and bars on both sides", ["w + (bars ? 0.17 : 0)", "h + top_", "d"],
     [W(0.5, 0.4, 0.7), D(0.42, 0.36, 0.52), H(0.82, 0.65, 0.9, "Altura da borda", "Rim height"), choice("form", "Apoio", "Support", "column", ("column", "Coluna", "Pedestal"), ("half", "Meia coluna", "Half pedestal"), ("hung", "Suspenso, sifão aparente", "Wall-hung, trap in sight")), choice("shape", "Formato", "Shape", "soft", ("soft", "Curvo", "Curved"), ("square", "Reto", "Straight")), choice("mix", "Torneira", "Tap", "low", ("low", "Baixa", "Low"), ("high", "Bica alta", "High spout")), switch("bars", "Barras de apoio laterais", "Grab bars at the sides", False), WARE(), CHROME()],
     plain_today([basin(SOFT, soft_in, "shape == 0"), basin(HARD, hard_in, "shape == 1"), cyl(0.022, 0.003, [0, "h - 0.1325", 0.02], "metal", NEAR, hide="bottom"), cyl(0.011, 0.0035, [0, "h - 0.1325", 0.02], "shadow_gap", NEAR, hide="bottom"), cyl(0.011, 0.004, [0, "h - 0.068", "0.0375 - (d - 0.145) / 2 + 0.002"], "metal", NEAR, turn=[90, 0, 0]),
      tap([0, "h", "-d / 2 + 0.055"], kind="low", when="mix == 0", reach="0.14"), tap([0, "h", "-d / 2 + 0.055"], kind="high", when="mix == 1", reach="0.15"),
@@ -243,7 +243,7 @@ washbasin = recipe("washbasin", "Washbasin", M + "lavatório de 40 a 60 cm por 3
 
 # ------------------------------------------------------------------ urinal
 bowl = Dee("p", "w / 2 - 0.002", "d / 2", 0.13, 40, "d / 2")
-urinal = recipe("urinal", "Urinal", M + "mictório de 34 a 45 cm por 30 a 38 cm, borda a 60-65 cm do piso para adultos e 40-50 cm para crianças; NBR 9050: borda a 60-65 cm e duas barras verticais de 70 cm, a 60 cm uma da outra e a 75 cm do piso", ["bars ? 0.64 : w", "max(h, bars * (1.45 - hang))", "d"],
+urinal = recipe("urinal", "Urinal", M + "urinal of 34 to 45 cm by 30 to 38 cm, rim at 60-65 cm above the floor for adults and 40-50 cm for children; NBR 9050: rim at 60-65 cm and two vertical bars of 70 cm, 60 cm apart and 75 cm above the floor", ["bars ? 0.64 : w", "max(h, bars * (1.45 - hang))", "d"],
     [W(0.4, 0.34, 0.46), D(0.35, 0.3, 0.4), H(0.72, 0.62, 0.9, "Altura do conjunto", "Height of the set"), length("lip", "Altura da borda até o piso", "Lip height from the floor", 0.62, 0.4, 0.65), choice("flush", "Descarga", "Flush", "push", ("push", "Válvula de pressão", "Push valve"), ("sensor", "Sensor na parede", "Wall sensor")), switch("bars", "Barras de apoio (NBR 9050)", "Grab bars", False), WARE(), CHROME()],
     plain_today([skin(bowl, [[-0.085, 0], [-0.045, 0.004, 0.04], [0, 0.16, 0.12], [0, 0.29, 0.013], [-0.03, 0.29, 0.013], [-0.036, 0.22, 0.05], [-0.07, 0.1, 0.05], [-0.098, 0.075]], "ware"), plate(bowl, 0.012, 0, "ware", NEAR, o="-0.084"), plate(bowl, 0.01, 0.0655, "ware", o="-0.096"),
      profile([["-d / 2", 0.21], ["-d / 2 + 0.2", 0.21], ["-d / 2 + 0.2", 0.284], ["-d / 2 + 0.14", 0.33, 0.12], ["-d / 2 + 0.105", "hb - 0.06", 0.2], ["-d / 2 + 0.085", "hb", 0.04], ["-d / 2", "hb"]], 0.03, [f"{sg} * (w / 2 - 0.018)", 0, 0], "ware", count=2, round=0.012),
@@ -276,7 +276,7 @@ def spout(x, y, z, **k):
 tub = Rect("w / 2 - 0.075", "d / 2 - 0.105", 0.17, ("0", "0.03"))
 edge = Rect("w / 2", "d / 2", 0.02)
 sink_ = "(-0.01 - 0.065 * (h - 0.08 - level) / (h - 0.24))"  # how far in the sloping wall stands at the water's height
-bath = recipe("bath", "Bathtub", M + "banheira de embutir de 1,40 a 1,90 m por 70 a 90 cm e 45 a 60 cm de altura, 40 cm de lâmina d'água, borda de 7 a 10 cm, jatos de hidromassagem a cada 35 cm", ["w", "h", "d"],
+bath = recipe("bath", "Bathtub", M + "built-in bath of 1.40 to 1.90 m by 70 to 90 cm and 45 to 60 cm high, 40 cm of water depth, rim of 7 to 10 cm, whirlpool jets every 35 cm", ["w", "h", "d"],
     [W(0.8, 0.7, 1.1), D(1.7, 1.4, 2, "Comprimento", "Length"), H(0.6, 0.45, 0.65), WATER, choice("mix", "Metais", "Taps", "deck", ("deck", "Na borda, com ducha", "On the rim, with hand shower"), ("wall", "Na parede", "On the wall")), switch("jets", "Hidromassagem", "Whirlpool jets", False), switch("rest_", "Encosto de cabeça", "Headrest", True), WARE("Banheira", "Tub"), stuff("face", "Painel", "Panel", "oak_natural", "wood paint stone tile ceramic"), CHROME("Torneira e ralo", "Tap and drain")],
     plain_today([plate(edge, 0.042, "h - 0.042", "ware", hole=tub, round=0.012), skin(tub, [[0.001, "h - 0.018"], [-0.01, "h - 0.08", 0.04], [-0.075, 0.16, 0.08], [-0.15, 0.15], [-0.06, 0.145], [0.01, "h - 0.12"]], "ware"), plate(tub, 0.01, 0.1405, "ware", o="-0.146"),
      plate(tub, 0.004, "level - 0.004", "water", ALL, o=f"{sink_} + 0.003", when="water > 0.04"),
@@ -293,7 +293,7 @@ bath = recipe("bath", "Bathtub", M + "banheira de embutir de 1,40 a 1,90 m por 7
 
 oval = Dee("p", "w / 2", "d / 2", "w * 1.05", 60, at=("0", "off"))
 tz = "-(d + 2 * off) / 2 + 0.09"
-bath_freestanding = recipe("bath_freestanding", "Freestanding bathtub", M + "banheira solta de 1,50 a 1,85 m por 72 a 90 cm e 55 a 65 cm de altura, borda de 3 a 4 cm, pés de 12 a 15 cm, torneira de piso a 0,90-1,05 m", ["w", "mix ? max(h, 0.98) : h", "d + 2 * off"],
+bath_freestanding = recipe("bath_freestanding", "Freestanding bathtub", M + "freestanding bath of 1.50 to 1.85 m by 72 to 90 cm and 55 to 65 cm high, rim of 3 to 4 cm, feet of 12 to 15 cm, floor-standing tap at 0.90-1.05 m", ["w", "mix ? max(h, 0.98) : h", "d + 2 * off"],
     [W(0.78, 0.7, 0.95), D(1.7, 1.45, 2, "Comprimento", "Length"), H(0.6, 0.55, 0.72), choice("base", "Base", "Base", "claw", ("claw", "Pés de garra", "Claw feet"), ("floor", "Apoiada no piso", "On the floor")), switch("mix", "Torneira de piso", "Floor tap", True), WATER, switch("tray", "Bandeja", "Bath tray", True), stuff("out", "Por fora", "Outside", "lacquer_graphite", "paint ceramic metal stone"), WARE("Por dentro", "Inside"), METAL("brass", "Pés e torneira", "Feet and tap")],
     [skin(oval, [[-0.13, "yb"], [-0.09, "yb", 0.05], [-0.05, "yb + 0.2"], [-0.0025, "h - 0.028"]], "out"),
      skin(oval, [[0, "h - 0.034"], [0, "h", 0.01], [-0.038, "h", 0.01], [-0.044, "h - 0.05"], [-0.11, "yb + 0.12", 0.06], [-0.2, "yb + 0.06"], [-0.11, "yb + 0.055"], [-0.03, "h - 0.034"]], "ware"), plate(oval, 0.01, "yb + 0.0505", "ware", o="-0.196"),

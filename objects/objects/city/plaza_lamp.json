@@ -3,7 +3,7 @@
  "name": {"pt": "Luz de praça", "en": "Square lamp"},
  "group": "city.lamps",
  "place": "ground",
- "source": "Medidas de mercado: poste decorativo de 3 a 5 m, globo de 30 a 50 cm ou disco de 50 a 90 cm, luz de 2.700 a 4.000 K",
+ "source": "Market sizes: decorative pole of 3 to 5 m, globe of 30 to 50 cm or disc of 50 to 90 cm, light of 2,700 to 4,000 K",
  "box": ["wide", "h", "wide"],
  "loose": true,
  "params": [

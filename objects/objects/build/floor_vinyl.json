@@ -3,7 +3,7 @@
  "name": {"pt": "Piso vinílico", "en": "Vinyl floor"},
  "group": "build.finishes",
  "place": "area",
- "source": "ABNT NBR 14917: régua vinílica de 18 a 23 cm por 1,20 a 1,50 m e 2 a 5 mm, placa de 45 a 60 cm, manta de 2 m de largura",
+ "source": "ABNT NBR 14917: vinyl plank of 18 to 23 cm by 1.20 to 1.50 m and 2 to 5 mm, tile of 45 to 60 cm, sheet 2 m wide",
  "box": ["w", "0.004", "d"],
  "fixed": "y",
  "over": "cove ? 0.085 : 0.004",

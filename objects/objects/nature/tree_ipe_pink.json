@@ -3,7 +3,7 @@
  "name": {"pt": "Ipê-roxo", "en": "Pink ipê"},
  "group": "nature.trees",
  "place": "ground",
- "source": "Medidas usuais: ipê-roxo com 8 a 20 m de altura, copa arredondada de 5 a 12 m, tronco reto de 30 a 60 cm; floresce sem folhas, de junho a agosto",
+ "source": "Usual sizes: pink ipê 8 to 20 m high, rounded crown of 5 to 12 m, straight trunk of 30 to 60 cm; flowers without leaves, from June to August",
  "box": ["w + 2 * abs(tan(lean)) * h", "h", "w"],
  "below": 0.06,
  "over": "0.3 + 0.65 * cs",

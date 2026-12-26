@@ -3,7 +3,7 @@
  "name": {"pt": "Beiral", "en": "Eaves"},
  "group": "build.roofs",
  "place": "roof",
- "source": "ABNT NBR 15310 (cerâmica) e NBR 14513 (metálica): telha capa e canal com 25 a 40% de inclinação, ardósia e shingle com 35% ou mais, metálica a partir de 5%; beiral de 50 cm a 1,00 m; caibro a cada 50 cm, forro de lambri e testeira de 15 a 20 cm",
+ "source": "ABNT NBR 15310 (ceramic) and NBR 14513 (metal): pan and cover tile with a 25 to 40% slope, slate and shingle with 35% or more, metal from 5% up; eaves of 50 cm to 1.00 m; rafter every 50 cm, tongue-and-groove soffit and fascia of 15 to 20 cm",
  "box": ["w", "fall", "d"],
  "against": "outside",
  "mount": 2.4,

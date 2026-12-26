@@ -3,7 +3,7 @@
  "name": {"pt": "Ruína", "en": "Ruined wall"},
  "group": "city.works",
  "place": "ground",
- "source": "Medidas de mercado: parede de tijolo maciço de 20 a 30 cm, fiadas de 7,5 cm, janela de 1,00 x 1,40 m com verga em arco, reboco que cai em placas, barrotes de telhado; tijolos soltos e mato no pé",
+ "source": "Market sizes: solid brick wall of 20 to 30 cm, courses of 7.5 cm, window of 1.00 x 1.40 m with an arched lintel, render that falls off in patches, roof joists; loose bricks and weeds at the foot",
  "box": ["w", "h", "d"],
  "below": 0.05,
  "over": "0.5 + 0.8 * thick",

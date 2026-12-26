@@ -3,7 +3,7 @@
  "name": {"pt": "Mictório", "en": "Urinal"},
  "group": "interior.bathroom",
  "place": "floor",
- "source": "Medidas de mercado: mictório de 34 a 45 cm por 30 a 38 cm, borda a 60-65 cm do piso para adultos e 40-50 cm para crianças; NBR 9050: borda a 60-65 cm e duas barras verticais de 70 cm, a 60 cm uma da outra e a 75 cm do piso",
+ "source": "Market sizes: urinal of 34 to 45 cm by 30 to 38 cm, rim at 60-65 cm above the floor for adults and 40-50 cm for children; NBR 9050: rim at 60-65 cm and two vertical bars of 70 cm, 60 cm apart and 75 cm above the floor",
  "box": ["bars ? 0.64 : w", "max(h, bars * (1.45 - hang))", "d"],
  "clear": {"front": 0.6},
  "against": "inside",

@@ -3,7 +3,7 @@
  "name": {"pt": "Gradil de pedestres", "en": "Pedestrian railing"},
  "group": "city.barriers",
  "place": "run",
- "source": "Medidas de mercado: gradil de calçada de 90 cm a 1,20 m, painéis de 1,50 a 2,00 m em tubo de 1 1/2 pol. com cantos curvos, barras de 16 mm com vão de até 11 cm, montante chumbado de 3 pol.",
+ "source": "Market sizes: pavement railing of 90 cm to 1.20 m, panels of 1.50 to 2.00 m in 1 1/2 in tube with curved corners, bars of 16 mm with gaps of up to 11 cm, anchored post of 3 in",
  "box": ["len", "h + 0.03", "0.16"],
  "over": 0.02,
  "loose": true,

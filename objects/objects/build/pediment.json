@@ -3,7 +3,7 @@
  "name": {"pt": "Frontão", "en": "Pediment"},
  "group": "build.facade",
  "place": "facade",
- "source": "Referência clássica: frontão triangular com inclinação de 12 a 25 graus, tímpano recuado, cornija de 1/5 a 1/4 da altura; curvo e interrompido no barroco",
+ "source": "Classical reference: triangular pediment with a slope of 12 to 25 degrees, recessed tympanum, cornice of 1/5 to 1/4 of the height; curved and broken in the baroque",
  "box": ["w", "hb + rise + tr + top_", "d"],
  "mount": 5,
  "over": 0.75,

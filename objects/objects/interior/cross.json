@@ -3,7 +3,7 @@
  "name": {"pt": "Cruz", "en": "Standing cross"},
  "group": "interior.worship",
  "place": "floor",
- "source": "Medidas de mercado: cruz de presbitério de 1,80 a 3,00 m com braços de 60% da altura e viga de 10 a 15 cm; cruz processional de 1,90 a 2,20 m com haste de 25 a 30 mm",
+ "source": "Market sizes: chancel cross of 1.80 to 3.00 m with arms of 60% of the height and beam of 10 to 15 cm; processional cross of 1.90 to 2.20 m with a staff of 25 to 30 mm",
  "box": ["form == 2 ? max(w, d) : max(w, bw)", "h", "d"],
  "over": 0.03,
  "loose": true,

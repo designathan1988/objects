@@ -3,7 +3,7 @@
  "name": {"pt": "Poste de catenária", "en": "Catenary pole"},
  "group": "city.rail",
  "place": "ground",
- "source": "Medidas de mercado: poste de 7,50 a 9,50 m a 2,50-3,20 m do eixo da via, perfil H de 25 cm, treliçado ou tubular, fio de contato a 5,00-6,20 m, mensageiro 1,20 m acima, console com tirante e isoladores, contrapesos de 8 a 12 discos que mantêm o fio esticado, base de concreto de 90 cm",
+ "source": "Market sizes: pole of 7.50 to 9.50 m at 2.50-3.20 m from the track centre line, H-section of 25 cm, lattice or tubular, contact wire at 5.00-6.20 m, messenger wire 1.20 m above, cantilever with tie rod and insulators, counterweights of 8 to 12 discs that keep the wire taut, concrete base of 90 cm",
  "box": ["w", "h", "1.4"],
  "fixed": "z",
  "over": 0.04,

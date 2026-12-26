@@ -3,7 +3,7 @@
  "name": {"pt": "Gramado de calçada", "en": "Pavement lawn"},
  "group": "city.street",
  "place": "ground",
- "source": "NBR 9050: faixa livre de 1,20 m ao lado; Medidas de mercado: faixa de serviço de 70 cm a 1,20 m junto à guia, borda de 5 a 15 cm, pisante de 40 x 40 cm a cada 60 cm",
+ "source": "NBR 9050: clear strip of 1.20 m beside it; Market sizes: service strip of 70 cm to 1.20 m along the kerb, edge of 5 to 15 cm, stepping stone of 40 x 40 cm every 60 cm",
  "box": ["w", "h", "d"],
  "over": "0.12 + tall",
  "loose": true,

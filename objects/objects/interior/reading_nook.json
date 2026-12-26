@@ -3,7 +3,7 @@
  "name": {"pt": "Canto de leitura", "en": "Reading nook"},
  "group": "interior.school",
  "place": "floor",
- "source": "Medidas de mercado: nicho de leitura com assento de 60 cm de fundo a 45 cm do piso, 1,00 a 2,00 m de vão, almofadas de 10 cm, prateleiras de 35 cm para livros ao lado, luz de leitura a 1,20 m do assento",
+ "source": "Market sizes: reading nook with a seat 60 cm deep at 45 cm above the floor, 1.00 to 2.00 m of opening, cushions of 10 cm, book shelves of 35 cm at the side, reading light 1.20 m above the seat",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.7},
  "against": "inside",

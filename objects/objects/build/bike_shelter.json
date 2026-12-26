@@ -3,7 +3,7 @@
  "name": {"pt": "Bicicletário coberto", "en": "Bicycle shelter"},
  "group": "build.lot_access",
  "place": "ground",
- "source": "Medidas de mercado: bicicletário coberto com 2,00 a 2,20 m de fundo e 2,20 a 2,50 m de altura, paraciclo em U de 75 x 75 cm a cada 80 cm a 1,00 m, duas bicicletas por paraciclo",
+ "source": "Market sizes: covered bicycle parking 2.00 to 2.20 m deep and 2.20 to 2.50 m high, U-shaped rack of 75 x 75 cm every 80 cm to 1.00 m, two bicycles per rack",
  "box": ["w", "h", "d"],
  "clear": {"front": 1.8},
  "over": 0.12,

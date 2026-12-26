@@ -3,7 +3,7 @@
  "name": {"pt": "Cobertura cônica", "en": "Conical roof"},
  "group": "build.roofs",
  "place": "roof",
- "source": "Referência: torre e quiosque; inclinação de 45 a 70 graus em ardósia, 40 a 50 graus em sapê",
+ "source": "Reference: tower and kiosk; slope of 45 to 70 degrees in slate, 40 to 50 degrees in thatch",
  "box": ["ww", "h", "ww"],
  "below": 0.05,
  "over": "max(0.33, w * 0.16)",

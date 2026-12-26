@@ -3,7 +3,7 @@
  "name": {"pt": "Lustre", "en": "Chandelier"},
  "group": "interior.lighting",
  "place": "ceiling",
- "source": "Medidas de mercado: lustre de 50 cm a 1,50 m, uma vela a cada 30 a 40 cm de roda, 60 a 75 cm livres acima da mesa ou 2,10 m do piso; lâmpada vela de LED de 250 a 470 lm",
+ "source": "Market sizes: chandelier of 50 cm to 1.50 m, one candle every 30 to 40 cm of ring, 60 to 75 cm clear above the table or 2.10 m above the floor; LED candle bulb of 250 to 470 lm",
  "box": ["w", "h", "w"],
  "rest": "ceiling",
  "params": [

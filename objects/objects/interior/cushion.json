@@ -3,7 +3,7 @@
  "name": {"pt": "Almofada", "en": "Cushion"},
  "group": "interior.decor",
  "place": "surface",
- "source": "Medidas de mercado: almofada de 45 x 45, 50 x 50 e 30 x 50 cm com 12 a 18 cm no meio, redonda de 40 cm, rolo de 15 a 20 cm por 45 a 60 cm, franja ou borlas de 5 a 8 cm",
+ "source": "Market sizes: cushion of 45 x 45, 50 x 50 and 30 x 50 cm with 12 to 18 cm in the middle, round one of 40 cm, bolster of 15 to 20 cm by 45 to 60 cm, fringe or tassels of 5 to 8 cm",
  "box": ["w", "bh_", "bd_"],
  "over": "d / 2 + 0.02",
  "loose": true,

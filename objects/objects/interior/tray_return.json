@@ -3,7 +3,7 @@
  "name": {"pt": "Devolução de bandejas", "en": "Tray return"},
  "group": "interior.restaurant",
  "place": "floor",
- "source": "Medidas de mercado: carrinho de 45 a 60 cm por coluna, 60 cm de fundo e 1,60 a 1,80 m de altura, bandeja de 46 x 34 cm a cada 10 a 13 cm; móvel com lixeira de 60 litros, boca a 90 cm-1,00 m do piso",
+ "source": "Market sizes: trolley of 45 to 60 cm per column, 60 cm deep and 1.60 to 1.80 m high, tray of 46 x 34 cm every 10 to 13 cm; unit with a 60 litre bin, opening 90 cm-1.00 m above the floor",
  "box": ["w", "ht", "d"],
  "clear": {"front": 0.8},
  "over": 0.06,

@@ -3,7 +3,7 @@
  "name": {"pt": "Armário individual", "en": "Locker"},
  "group": "interior.office",
  "place": "floor",
- "source": "Medidas de mercado: roupeiro de aço com portas de 25 a 40 cm, 1,80 a 1,95 m de altura por 40 a 50 cm de fundo, venezianas para ventilar, prateleira e cabideiro dentro, pés de 10 cm",
+ "source": "Market sizes: steel locker with doors of 25 to 40 cm, 1.80 to 1.95 m high by 40 to 50 cm deep, louvres for ventilation, shelf and hanging rail inside, feet of 10 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.7},
  "over": 0.03,

@@ -3,7 +3,7 @@
  "name": {"pt": "Escada de piscina", "en": "Pool ladder"},
  "group": "build.lot_leisure",
  "place": "ground",
- "source": "Medidas de mercado: tubo de inox de 43 mm, 50 a 60 cm de largura, alça de 70 a 90 cm acima da borda, degraus a cada 25 cm, apoio na parede da piscina",
+ "source": "Market sizes: stainless steel tube of 43 mm, 50 to 60 cm wide, handrail 70 to 90 cm above the coping, steps every 25 cm, resting on the pool wall",
  "box": ["w", "h", "d"],
  "below": "deep + 0.007",
  "over": 0.032,

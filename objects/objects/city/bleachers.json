@@ -3,7 +3,7 @@
  "name": {"pt": "Arquibancada externa", "en": "Bleachers"},
  "group": "city.sport",
  "place": "ground",
- "source": "ABNT NBR 9050: lugares reservados com 80 cm x 1,20 m na primeira fila; ABNT NBR 14718: guarda-corpo de 1,10 m. Medidas de mercado: assento a 43-45 cm do piso da fila, degrau de 20 a 45 cm por fila e 65 a 80 cm de fundo, pranchas de alumínio de 25 a 28 cm, corredor de 1,20 m, quadros a cada 1,80 m, 50 cm de banco por pessoa",
+ "source": "ABNT NBR 9050: reserved places of 80 cm x 1.20 m in the first row; ABNT NBR 14718: guard rail of 1.10 m. Market sizes: seat 43-45 cm above the floor of the row, rise of 20 to 45 cm per row and 65 to 80 cm deep, aluminium planks of 25 to 28 cm, aisle of 1.20 m, frames every 1.80 m, 50 cm of bench per person",
  "box": ["w + 0.1", "roof ? yb_ + 3.2 : yb_ + 1.15", "d"],
  "clear": {"front": 1.5},
  "over": 0.3,

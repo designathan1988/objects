@@ -3,7 +3,7 @@
  "name": {"pt": "Banco de baterias", "en": "Battery bank"},
  "group": "city.power",
  "place": "ground",
- "source": "Medidas usuais: contêiner de baterias de 20 pés: 6,06 x 2,44 x 2,90 m, 2 a 5 MWh de íon-lítio, portas dos dois lados ou de um só, corredor de 1,80 a 3 m entre fileiras, dois aparelhos de ar-condicionado, painéis de alívio de explosão no teto, base de concreto de 30 cm",
+ "source": "Usual sizes: 20-foot battery container: 6.06 x 2.44 x 2.90 m, 2 to 5 MWh of lithium-ion, doors on both sides or on one only, aisle of 1.80 to 3 m between rows, two air conditioners, explosion relief panels in the roof, concrete base of 30 cm",
  "box": ["w", "h", "d"],
  "over": 0.3,
  "loose": true,

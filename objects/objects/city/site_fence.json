@@ -3,7 +3,7 @@
  "name": {"pt": "Cerca de obra", "en": "Site fence"},
  "group": "city.works",
  "place": "ground",
- "source": "Medidas de mercado: painel móvel de tela de 2,40 a 3,50 x 2,00 m em tubo de 38 a 42 mm, malha de 10 x 20 a 5 x 20 cm, pés de concreto de 25 a 36 kg, abraçadeira a cada união; tela laranja de 1,20 m em estacas a cada 2,00 m",
+ "source": "Market sizes: movable mesh panel of 2.40 to 3.50 x 2.00 m in tube of 38 to 42 mm, mesh of 10 x 20 to 5 x 20 cm, concrete feet of 25 to 36 kg, clamp at each join; orange mesh of 1.20 m on stakes every 2.00 m",
  "box": ["w", "h", "d"],
  "below": 0.03,
  "over": 0.16,

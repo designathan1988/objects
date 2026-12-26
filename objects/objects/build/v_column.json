@@ -3,7 +3,7 @@
  "name": {"pt": "Pilar em V", "en": "V column"},
  "group": "build.structure",
  "place": "structure",
- "source": "Medidas de mercado: abertura de 25 a 60 graus entre os braços, base única",
+ "source": "Market sizes: opening of 25 to 60 degrees between the arms, single base",
  "box": ["w + size", "h", "size + 0.18"],
  "fixed": "z",
  "over": "size * 0.7 + (legs == 1 ? w / 2 : 0)",

@@ -3,7 +3,7 @@
  "name": {"pt": "Prateleira de cozinha", "en": "Kitchen shelf"},
  "group": "interior.kitchen",
  "place": "floor",
- "source": "Medidas de mercado: tábua de 25 a 30 mm com 20 a 30 cm de fundo, 30 a 38 cm entre tábuas, mão-francesa a cada 60 a 80 cm; primeira tábua 50 cm acima da bancada; ganchos a cada 12 a 14 cm",
+ "source": "Market sizes: board of 25 to 30 mm, 20 to 30 cm deep, 30 to 38 cm between boards, a bracket every 60 to 80 cm; first board 50 cm above the counter; hooks every 12 to 14 cm",
  "box": ["w", "drop + h", "d"],
  "against": "inside",
  "mount": 1.4,

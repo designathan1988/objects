@@ -3,7 +3,7 @@
  "name": {"pt": "Fogueira", "en": "Fire pit"},
  "group": "build.lot_leisure",
  "place": "ground",
- "source": "Medidas de mercado: 80 cm a 1,20 m de diâmetro e 25 a 40 cm de altura, pedras de 15 a 25 cm ou blocos de 30 cm, bacia de aço de 3 a 6 mm; bancos a 60 cm ou mais do fogo com assento a 42 cm",
+ "source": "Market sizes: 80 cm to 1.20 m in diameter and 25 to 40 cm high, stones of 15 to 25 cm or blocks of 30 cm, steel bowl of 3 to 6 mm; benches 60 cm or more from the fire with the seat at 42 cm",
  "box": ["ww", "hh", "ww"],
  "clear": {"front": 0.6, "back": 0.6},
  "over": "(burning ? 0.2 + w * 0.32 : 0) + 0.02 + max(grate ? 0.12 : 0, max(kind == 2 ? 0.11 : 0, seats == 0 ? 0.03 : 0)) + max(0, yf + 0.1 + 0.72 * ll - hh)",

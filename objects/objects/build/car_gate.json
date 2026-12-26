@@ -3,7 +3,7 @@
  "name": {"pt": "Portão de veículos", "en": "Vehicle gate"},
  "group": "build.lot_access",
  "place": "ground",
- "source": "Medidas de mercado: vão de 2,80 a 3,50 m para um carro e 5,00 a 6,00 m para dois, folha de correr com 8 cm de transpasse, trilho de cantoneira, roldanas de 9 cm, cremalheira e motor de 1/4 a 1/2 CV",
+ "source": "Market sizes: opening of 2.80 to 3.50 m for one car and 5.00 to 6.00 m for two, sliding leaf with an 8 cm overlap, angle-iron track, wheels of 9 cm, rack and motor of 1/4 to 1/2 hp",
  "box": ["w", "h", "posts == 0 ? 0.12 : pw + 0.07"],
  "clear": {"front": 1, "back": "kind == 0 ? lw : 0.5"},
  "fixed": "z",

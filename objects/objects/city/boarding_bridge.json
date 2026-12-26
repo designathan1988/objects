@@ -3,7 +3,7 @@
  "name": {"pt": "Ponte de embarque", "en": "Boarding bridge"},
  "group": "city.airport",
  "place": "ground",
- "source": "Medidas de mercado: ponte telescópica de dois túneis com 18 a 34 m, piso entre 2,60 e 5,50 m do pátio, rampa de até 1:12, túneis de 2,00 e 2,50 m de largura externa com 2,10 m livres, coluna motriz com dois fusos e quatro pneus, cabine que gira",
+ "source": "Market sizes: boarding bridge of two telescoping tunnels, 18 to 34 m, floor 2.60 to 5.50 m above the apron, slope of up to 1:12, tunnels 2.00 and 2.50 m wide outside with 2.10 m clear, drive column with two screws and four tyres, cab that turns",
  "box": ["w", "max(yt2 + 0.46, h + max(rise, 0) + 2.8)", 5.5],
  "fixed": "z",
  "over": 0.25,

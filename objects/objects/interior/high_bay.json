@@ -3,7 +3,7 @@
  "name": {"pt": "Luminária industrial", "en": "High bay light"},
  "group": "interior.lighting",
  "place": "ceiling",
- "source": "Medidas de mercado: luminária para pé-direito de 5 a 12 m: 100 a 200 W com 13.000 a 28.000 lm, corpo de alumínio com aletas de 25 a 45 cm, gancho e cabo de segurança, uma a cada 5 a 8 m",
+ "source": "Market sizes: luminaire for ceiling heights of 5 to 12 m: 100 to 200 W with 13,000 to 28,000 lm, finned aluminium body of 25 to 45 cm, hook and safety cable, one every 5 to 8 m",
  "box": ["w", "h", "w"],
  "rest": "ceiling",
  "params": [

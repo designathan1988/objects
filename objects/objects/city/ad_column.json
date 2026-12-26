@@ -3,7 +3,7 @@
  "name": {"pt": "Coluna de anúncios", "en": "Advertising column"},
  "group": "city.street",
  "place": "ground",
- "source": "Medidas de mercado: coluna de 1,20 a 1,50 m de diâmetro e 3,20 a 4,20 m de altura, cartaz de 80 cm a 1,20 m por 1,60 m com o meio a 1,60 m do piso",
+ "source": "Market sizes: column 1.20 to 1.50 m in diameter and 3.20 to 4.20 m high, poster of 80 cm to 1.20 m by 1.60 m with its middle 1.60 m above the floor",
  "box": ["w", "h", "w"],
  "over": 0.03,
  "loose": true,

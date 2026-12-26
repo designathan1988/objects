@@ -3,7 +3,7 @@
  "name": {"pt": "Parede de tijolo de vidro", "en": "Glass block wall"},
  "group": "build.walls",
  "place": "run",
- "source": "Medidas de mercado: bloco de 19 x 19 x 8 cm, junta de 10 mm, até 6 m sem apoio lateral",
+ "source": "Market sizes: block of 19 x 19 x 8 cm, joint of 10 mm, up to 6 m without side support",
  "box": ["len", "h", "t"],
  "params": [
   {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.4, "max": 4, "step": 0.001, "default": 2.5, "handle": {"axis": "y", "still": "floor"}},

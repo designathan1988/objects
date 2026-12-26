@@ -3,7 +3,7 @@
  "name": {"pt": "Luminária de teto", "en": "Ceiling lamp"},
  "group": "interior.lighting",
  "place": "ceiling",
- "source": "Medidas de mercado: plafon e semiembutido de 30 a 80 cm, de 6 a 40 cm abaixo do teto; 1.600 a 3.000 lm bastam para um quarto de 10 a 15 m²",
+ "source": "Market sizes: flush and semi-flush ceiling light of 30 to 80 cm, 6 to 40 cm below the ceiling; 1,600 to 3,000 lm are enough for a bedroom of 10 to 15 m²",
  "box": ["w", "h", "w"],
  "rest": "ceiling",
  "over": 0.022,

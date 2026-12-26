@@ -3,7 +3,7 @@
  "name": {"pt": "Organizador de fila", "en": "Queue barrier"},
  "group": "interior.hotel_bank",
  "place": "floor",
- "source": "Medidas de mercado: pedestal de 95 cm a 1,00 m com base de 32 a 36 cm e 8 a 10 kg, tubo de 63 mm, fita retrátil de 5 cm a 90 cm do piso com 2 a 3 m por vão; corda de veludo de 1,50 m com ponteiras; corredor de 80 cm a 1,20 m",
+ "source": "Market sizes: post of 95 cm to 1.00 m with a base of 32 to 36 cm and 8 to 10 kg, tube of 63 mm, retractable belt of 5 cm at 90 cm above the floor with 2 to 3 m per span; velvet rope of 1.50 m with end hooks; lane of 80 cm to 1.20 m",
  "box": ["w", "h", "(rows - 1) * lane + base"],
  "clear": {"front": 0.5},
  "over": "sign ? 0.27 : 0.03",

@@ -3,7 +3,7 @@
  "name": {"pt": "Esteira de carvão", "en": "Coal conveyor"},
  "group": "city.power",
  "place": "ground",
- "source": "Medidas usuais: correia transportadora de 60 cm a 2 m de largura, inclinação de até 16 a 18 graus, roletes em calha a 30 graus a cada 1 a 1,20 m, galeria treliçada com passarela de 70 cm, apoios a cada 8 a 12 m, velocidade de 1,50 a 3 m/s; pilha de carvão com talude de 37 graus",
+ "source": "Usual sizes: conveyor belt 60 cm to 2 m wide, slope of up to 16 to 18 degrees, troughed idlers at 30 degrees every 1 to 1.20 m, lattice gallery with a walkway of 70 cm, supports every 8 to 12 m, speed of 1.50 to 3 m/s; coal pile with a slope of 37 degrees",
  "box": ["l", "hh", "deep"],
  "over": 0.35,
  "loose": true,

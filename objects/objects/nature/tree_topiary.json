@@ -3,7 +3,7 @@
  "name": {"pt": "Árvore podada", "en": "Clipped tree"},
  "group": "nature.trees",
  "place": "ground",
- "source": "Medidas usuais de jardim formal: buxo ou ligustro podado com 0,60 a 3 m de altura, bolas de 25 a 90 cm sobre haste, cone ou espiral, em canteiro ou vaso",
+ "source": "Usual formal garden sizes: clipped box or privet 0.60 to 3 m high, balls of 25 to 90 cm on a stem, cone or spiral, in a bed or pot",
  "box": ["wide", "h", "wide"],
  "below": 0.04,
  "over": "0.08 + 0.6 * cs",

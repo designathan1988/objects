@@ -3,7 +3,7 @@
  "name": {"pt": "Bomba", "en": "Pump set"},
  "group": "city.water",
  "place": "ground",
- "source": "Medidas usuais: bomba centrífuga de eixo horizontal com motor de 15 a 150 kW: 1,20 a 4 m de comprimento, base única de aço sobre bloco de concreto, sucção na ponta e recalque para cima com 10 a 40 cm de diâmetro, válvula de retenção e registro no recalque, protetor amarelo no acoplamento (NR 12)",
+ "source": "Usual sizes: horizontal-shaft centrifugal pump with a motor of 15 to 150 kW: 1.20 to 4 m long, single steel base on a concrete block, suction at the end and discharge upwards 10 to 40 cm in diameter, check valve and gate valve on the discharge, yellow guard on the coupling (NR 12)",
  "box": ["w", "hh", "w * 0.5"],
  "fixed": "z",
  "over": 0.12,

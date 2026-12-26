@@ -3,7 +3,7 @@
  "name": {"pt": "Caixote", "en": "Crate"},
  "group": "interior.industry",
  "place": "floor",
- "source": "Medidas de mercado: caixote de pinus de 60 cm a 2,00 m por 50 cm a 1,20 m, tábuas de 10 a 14 cm por 18 a 25 mm, sarrafos de 7 cm, dois patins de 8 cm, tampa pregada ou de dobradiça",
+ "source": "Market sizes: pine crate of 60 cm to 2.00 m by 50 cm to 1.20 m, boards of 10 to 14 cm by 18 to 25 mm, battens of 7 cm, two skids of 8 cm, lid nailed or hinged",
  "box": ["w", "h", "d"],
  "over": 0.05,
  "params": [

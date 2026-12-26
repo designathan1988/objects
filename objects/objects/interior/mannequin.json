@@ -3,7 +3,7 @@
  "name": {"pt": "Manequim", "en": "Mannequin"},
  "group": "interior.shop",
  "place": "floor",
- "source": "Medidas de mercado: manequim adulto de 1,75 a 1,90 m com a base, sem cabeça 1,55 m, infantil de 1,00 a 1,40 m; busto em haste regulável de 1,30 a 1,70 m; base de 30 a 40 cm",
+ "source": "Market sizes: adult mannequin of 1.75 to 1.90 m with the base, 1.55 m without a head, child of 1.00 to 1.40 m; bust on an adjustable rod of 1.30 to 1.70 m; base of 30 to 40 cm",
  "box": ["0.58 * u", "h", "0.52 * u"],
  "clear": {"front": 0.5},
  "fixed": "xz",

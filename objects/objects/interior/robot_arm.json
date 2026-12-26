@@ -3,7 +3,7 @@
  "name": {"pt": "Braço robótico", "en": "Robot arm"},
  "group": "interior.industry",
  "place": "floor",
- "source": "Medidas de mercado: robô de 6 eixos com alcance de 1,40 a 3,10 m, carga de 10 a 210 kg, base de 50 a 90 cm fixada por chumbadores, eixo 1 com giro de 340 graus e eixo 2 a 50-75 cm da base",
+ "source": "Market sizes: 6-axis robot with a reach of 1.40 to 3.10 m, load of 10 to 210 kg, base of 50 to 90 cm fixed by anchor bolts, axis 1 with a turn of 340 degrees and axis 2 at 50-75 cm from the base",
  "box": ["w", "max(h, ye + 0.22 * q)", "deep"],
  "clear": {"front": 1.6, "back": 1.6, "right": 1.0},
  "fixed": "z",

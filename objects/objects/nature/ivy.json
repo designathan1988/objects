@@ -3,7 +3,7 @@
  "name": {"pt": "Hera", "en": "Ivy"},
  "group": "nature.plants",
  "place": "ground",
- "source": "Medidas usuais: hera de folhas de 4 a 10 cm, camada de 10 a 25 cm no chão ou de 5 a 20 cm no muro, cresce até 3,00 m ou mais",
+ "source": "Usual sizes: ivy with leaves of 4 to 10 cm, layer of 10 to 25 cm on the ground or of 5 to 20 cm on a wall, grows up to 3.00 m or more",
  "box": ["w", "on == 1 ? h : thick_", "on == 1 ? 0.34 : d"],
  "over": "0.1 + 0.4 * mat",
  "loose": true,

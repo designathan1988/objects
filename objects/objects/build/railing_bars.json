@@ -3,7 +3,7 @@
  "name": {"pt": "Guarda-corpo de barras", "en": "Bar railing"},
  "group": "build.guards",
  "place": "run",
- "source": "ABNT NBR 14718: altura de 1,10 m, vão de até 11 cm entre barras, sem desenho que sirva de escada; NBR 9050: corrimão de 3 a 4,5 cm de diâmetro",
+ "source": "ABNT NBR 14718: height of 1.10 m, gap of up to 11 cm between bars, no pattern that can serve as a ladder; NBR 9050: handrail of 3 to 4.5 cm in diameter",
  "box": ["len", "h", "post + 0.06"],
  "over": 0.04,
  "loose": true,

@@ -3,7 +3,7 @@
  "name": {"pt": "Máquina de venda", "en": "Vending machine"},
  "group": "interior.shop",
  "place": "floor",
- "source": "Medidas de mercado: máquina de 75 a 100 cm por 75 a 90 cm e 1,83 m de altura, 5 a 6 bandejas com 6 a 10 molas de 7 a 14 cm, comandos entre 80 cm e 1,20 m, retirada a 40-60 cm do piso",
+ "source": "Market sizes: machine of 75 to 100 cm by 75 to 90 cm and 1.83 m high, 5 to 6 trays with 6 to 10 coils of 7 to 14 cm, controls between 80 cm and 1.20 m, pick-up 40-60 cm above the floor",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.9},
  "params": [

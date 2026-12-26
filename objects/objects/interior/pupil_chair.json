@@ -3,7 +3,7 @@
  "name": {"pt": "Cadeira escolar", "en": "Pupil chair"},
  "group": "interior.school",
  "place": "floor",
- "source": "ABNT NBR 14006 (móveis escolares): assento a 43 cm do piso no tamanho 5 e a 46 cm no tamanho 6. Medidas de mercado: 40 cm de largura, concha de plástico ou compensado sobre tubo de 22 mm; prancheta de 30 x 40 cm a 68 cm do piso",
+ "source": "ABNT NBR 14006 (school furniture): seat 43 cm above the floor in size 5 and 46 cm in size 6. Market sizes: 40 cm wide, plastic or plywood shell on 22 mm tube; writing tablet of 30 x 40 cm at 68 cm above the floor",
  "box": ["w", "h", "d"],
  "over": "tablet > 0 ? 0.14 : 0.02",
  "params": [

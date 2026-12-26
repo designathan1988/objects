@@ -3,7 +3,7 @@
  "name": {"pt": "Carvalho", "en": "Oak"},
  "group": "nature.trees",
  "place": "ground",
- "source": "Medidas usuais: carvalho adulto de parque com 8 a 20 m de altura e copa de 8 a 18 m, tronco grosso de 40 a 90 cm e galhos quase deitados",
+ "source": "Usual sizes: mature park oak 8 to 20 m high with a crown of 8 to 18 m, thick trunk of 40 to 90 cm and almost horizontal branches",
  "box": ["w + 2 * abs(tan(lean)) * h", "h", "w"],
  "below": 0.06,
  "over": "0.3 + 0.65 * cs",

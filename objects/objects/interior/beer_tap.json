@@ -3,7 +3,7 @@
  "name": {"pt": "Chopeira", "en": "Beer tower"},
  "group": "interior.restaurant",
  "place": "floor",
- "source": "Medidas de mercado: torre de chope de 45 a 55 cm acima do balcão, torneiras a cada 11 a 13 cm, chopeira com gabinete de 60 a 90 cm por 60 a 70 cm e 85 a 95 cm de altura, barril de 30 litros com 38 cm por 40 cm",
+ "source": "Market sizes: draught beer tower rising 45 to 55 cm above the counter, taps every 11 to 13 cm, beer cooler with a cabinet of 60 to 90 cm by 60 to 70 cm and 85 to 95 cm high, 30 litre keg of 38 cm by 40 cm",
  "box": ["max(w, tw)", "h", "d"],
  "clear": {"front": 0.7},
  "over": 0.05,

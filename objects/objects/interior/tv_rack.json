@@ -3,7 +3,7 @@
  "name": {"pt": "Rack de TV", "en": "TV rack"},
  "group": "interior.living",
  "place": "floor",
- "source": "Medidas de mercado: 1,20 a 2,40 m de largura, 35 a 45 cm de profundidade, 40 a 60 cm de altura, nicho de 45 a 60 cm para aparelhos; tela até a largura do rack",
+ "source": "Market sizes: 1.20 to 2.40 m wide, 35 to 45 cm deep, 40 to 60 cm high, niche of 45 to 60 cm for equipment; screen up to the width of the TV stand",
  "box": ["w", "tall", "d"],
  "clear": {"front": 0.6},
  "over": "set_ ? 0.035 : 0.44",

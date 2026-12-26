@@ -3,7 +3,7 @@
  "name": {"pt": "Claraboia", "en": "Skylight"},
  "group": "build.roof_gear",
  "place": "roof",
- "source": "Medidas de mercado: claraboia de 60 x 60 cm a 1,50 x 3,00 m por peça, meio-fio de 15 a 30 cm acima da laje, vidro laminado (ABNT NBR 7199) ou domo de acrílico, abertura de 30 a 45 graus",
+ "source": "Market sizes: skylight of 60 x 60 cm to 1.50 x 3.00 m per piece, curb 15 to 30 cm above the slab, laminated glass (ABNT NBR 7199) or acrylic dome, opening of 30 to 45 degrees",
  "box": ["w", "h", "d"],
  "over": 0.03,
  "params": [

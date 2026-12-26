@@ -3,7 +3,7 @@
  "name": {"pt": "Mesa regulável", "en": "Standing desk"},
  "group": "interior.office",
  "place": "floor",
- "source": "Medidas de mercado: mesa elétrica de 65 cm (sentado) a 1,25 m (em pé), coluna de três estágios de 7 x 5 cm, pés de 55 a 70 cm, tampo de 25 mm, duas colunas até 1,80 m",
+ "source": "Market sizes: electric desk from 65 cm (sitting) to 1.25 m (standing), three-stage column of 7 x 5 cm, feet of 55 to 70 cm, top of 25 mm, two columns up to 1.80 m",
  "box": ["w", "h", "d"],
  "clear": {"back": 0.8},
  "over": "pc ? 0.47 : screen_ ? 0.37 : 0.02",

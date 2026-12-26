@@ -3,7 +3,7 @@
  "name": {"pt": "Água-furtada", "en": "Dormer"},
  "group": "build.roof_gear",
  "place": "roof",
- "source": "Medidas de mercado: água-furtada de 1,00 a 2,40 m de frente, janela de 60 cm a 1,60 m, telhado de 35 a 60 graus que a recebe, beiral de 10 cm, rufo de 10 cm nas laterais",
+ "source": "Market sizes: dormer 1.00 to 2.40 m across the front, window of 60 cm to 1.60 m, host roof of 35 to 60 degrees, eaves of 10 cm, flashing of 10 cm at the sides",
  "box": ["w", "h", "d"],
  "over": 0.06,
  "params": [

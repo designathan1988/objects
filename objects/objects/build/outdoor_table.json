@@ -3,7 +3,7 @@
  "name": {"pt": "Mesa externa", "en": "Outdoor table"},
  "group": "build.lot_leisure",
  "place": "ground",
- "source": "Medidas de mercado: mesa de 75 cm de altura com 60 cm de borda por pessoa, ripas de 7 a 10 cm; cadeira com assento a 44 cm e encosto a 84 cm; furo de 40 a 50 mm para guarda-sol",
+ "source": "Market sizes: table 75 cm high with 60 cm of edge per person, slats of 7 to 10 cm; chair with the seat at 44 cm and the backrest at 84 cm; hole of 40 to 50 mm for a parasol",
  "box": ["ww", "seats == 1 ? max(h, 0.86) : h", "dd"],
  "clear": {"front": 0.5, "back": 0.5},
  "over": 0.02,

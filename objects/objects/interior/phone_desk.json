@@ -3,7 +3,7 @@
  "name": {"pt": "Telefone de mesa", "en": "Desk telephone"},
  "group": "interior.electronics",
  "place": "surface",
- "source": "Medidas de mercado: aparelho de mesa de 17 a 21 cm por 18 a 22 cm e 8 a 10 cm de altura, monofone de 19 a 21 cm, teclas de 12 x 15 mm; de disco: 20 x 20 x 13 cm; sem fio: fone de 16 cm na base de 11 cm",
+ "source": "Market sizes: desk phone of 17 to 21 cm by 18 to 22 cm and 8 to 10 cm high, handset of 19 to 21 cm, keys of 12 x 15 mm; rotary: 20 x 20 x 13 cm; cordless: handset of 16 cm on a base of 11 cm",
  "box": ["form == 2 ? 0.12 : w", "form == 0 ? hb + 0.042 : form == 1 ? 0.142 : 0.185", "form == 2 ? 0.12 : d"],
  "mount": 0.75,
  "over": 0.05,

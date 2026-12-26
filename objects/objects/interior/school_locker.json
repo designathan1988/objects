@@ -3,7 +3,7 @@
  "name": {"pt": "Armário escolar", "en": "School locker"},
  "group": "interior.school",
  "place": "floor",
- "source": "Medidas de mercado: armário escolar de aço de 1,60 a 1,90 m de altura por 45 cm de fundo, portas de 30 cm em duas a quatro alturas, furos de ventilação de 13 mm, fechadura individual, banco opcional a 42 cm",
+ "source": "Market sizes: steel school locker 1.60 to 1.90 m high by 45 cm deep, doors of 30 cm in two to four tiers, ventilation holes of 13 mm, individual lock, optional bench at 42 cm",
  "box": ["w", "h", "d + seat_d"],
  "clear": {"front": 0.7},
  "over": 0.03,

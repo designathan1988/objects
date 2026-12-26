@@ -3,7 +3,7 @@
  "name": {"pt": "Mesa de manicure", "en": "Manicure table"},
  "group": "interior.beauty_pets",
  "place": "floor",
- "source": "Medidas de mercado: mesa de 90 cm a 1,20 m por 40 a 50 cm com 74 a 78 cm de altura, almofada para o punho de 30 x 10 cm, aspirador de pó embutido, cabine de LED de 20 x 20 cm, gaveteiro de três ou quatro gavetas, rodízios",
+ "source": "Market sizes: table of 90 cm to 1.20 m by 40 to 50 cm and 74 to 78 cm high, wrist cushion of 30 x 10 cm, built-in dust extractor, LED cabin of 20 x 20 cm, drawer unit of three or four drawers, castors",
  "box": ["w", "h + lamp_h", "d"],
  "clear": {"front": 0.6, "back": 0.6},
  "over": 0.05,

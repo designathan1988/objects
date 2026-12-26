@@ -3,7 +3,7 @@
  "name": {"pt": "Conjunto de quadros", "en": "Set of pictures"},
  "group": "interior.decor",
  "place": "surface",
- "source": "Medidas de mercado: conjuntos de 3 a 12 quadros de 20 x 30 cm a 50 x 70 cm, com 4 a 8 cm entre eles; centro do conjunto a 1,55 m do piso",
+ "source": "Market sizes: sets of 3 to 12 pictures of 20 x 30 cm to 50 x 70 cm, with 4 to 8 cm between them; centre of the set at 1.55 m above the floor",
  "box": ["w", "h", 0.024],
  "against": "inside",
  "mount": "max(0.1, 1.55 - h / 2)",

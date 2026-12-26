@@ -3,7 +3,7 @@
  "name": {"pt": "Palmeira-imperial", "en": "Royal palm"},
  "group": "nature.trees",
  "place": "ground",
- "source": "Medidas usuais: palmeira-imperial com 10 a 30 m de altura, coluna cinza de 40 a 60 cm de diâmetro, palmito verde de 1,50 a 2 m, folhas de 3 a 5 m",
+ "source": "Usual sizes: royal palm 10 to 30 m high, grey column 40 to 60 cm in diameter, green crownshaft of 1.50 to 2 m, leaves of 3 to 5 m",
  "box": ["w + 2 * abs(tan(lean)) * h", "h", "w"],
  "below": 0.06,
  "over": "0.15 + 0.07 * w",

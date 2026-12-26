@@ -3,7 +3,7 @@
  "name": {"pt": "Abrigo de ônibus", "en": "Bus shelter"},
  "group": "city.transit",
  "place": "ground",
- "source": "Medidas de mercado: abrigo de 3 a 6 m por 1,40 a 1,80 m com 2,40 a 2,70 m de altura, montantes a cada 1,40 m, painel de 1,20 x 1,75 m; ABNT NBR 9050: espaço de 80 cm x 1,20 m para cadeira de rodas ao lado do assento e faixa de sinalização no vidro; vidro temperado (NBR 7199)",
+ "source": "Market sizes: shelter of 3 to 6 m by 1.40 to 1.80 m, 2.40 to 2.70 m high, uprights every 1.40 m, panel of 1.20 x 1.75 m; ABNT NBR 9050: space of 80 cm x 1.20 m for a wheelchair beside the seat and marking strip on the glass; tempered glass (NBR 7199)",
  "box": ["w", "h", "d"],
  "clear": {"front": 1.2},
  "over": 0.02,

@@ -3,7 +3,7 @@
  "name": {"pt": "Galpão de lote", "en": "Shed"},
  "group": "build.lot_leisure",
  "place": "ground",
- "source": "Medidas de mercado: de 2,00 x 2,00 m a 6,00 x 4,00 m, 1,80 m livres na lateral, porta dupla de 1,40 a 1,60 m por 1,95 m, telhado com 20 a 35% de inclinação, piso 10 cm acima do terreno",
+ "source": "Market sizes: from 2.00 x 2.00 m to 6.00 x 4.00 m, 1.80 m clear at the side wall, double door of 1.40 to 1.60 m by 1.95 m, roof with a 20 to 35% slope, floor 10 cm above the ground",
  "box": ["w", "h", "d"],
  "clear": {"front": "lw + 0.2"},
  "over": 0.03,

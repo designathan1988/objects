@@ -3,7 +3,7 @@
  "name": {"pt": "Muralha com ameias", "en": "Crenelled wall"},
  "group": "build.lot_special",
  "place": "ground",
- "source": "Medidas de mercado: ameia de 60 cm a 1,20 m por 60 a 90 cm sobre parapeito de 60 a 90 cm, vão de 40 a 70 cm entre ameias, caminho de ronda de 60 cm ou mais, seteira de 8 cm por 60 cm a 1,00 m, porta de 2,40 a 3,50 m",
+ "source": "Market sizes: merlon of 60 cm to 1.20 m by 60 to 90 cm on a parapet of 60 to 90 cm, gap of 40 to 70 cm between merlons, wall walk of 60 cm or more, arrow slit of 8 cm by 60 cm to 1.00 m, gate of 2.40 to 3.50 m",
  "box": ["w", "h", "d"],
  "over": 0.09,
  "loose": true,

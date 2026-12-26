@@ -3,7 +3,7 @@
  "name": {"pt": "Fileira de poltronas", "en": "Row of cinema seats"},
  "group": "interior.culture",
  "place": "floor",
- "source": "Medidas de mercado: poltrona de cinema de 56 a 66 cm de eixo a eixo, encosto alto de 1,05 a 1,15 m, 90 cm a 1,20 m entre fileiras, degraus de plateia de 15 a 40 cm, braço de 10 cm com porta-copos",
+ "source": "Market sizes: cinema seat of 56 to 66 cm from centre to centre, high back of 1.05 to 1.15 m, 90 cm to 1.20 m between rows, seating steps of 15 to 40 cm, arm of 10 cm with a cup holder",
  "box": ["w", "h + rise * (rows - 1)", "full_"],
  "clear": {"front": 0.35},
  "fixed": "z",

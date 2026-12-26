@@ -3,7 +3,7 @@
  "name": {"pt": "Cobertura de garagem", "en": "Carport"},
  "group": "build.lot_access",
  "place": "ground",
- "source": "Medidas de mercado: abrigo de 2,50 a 3,00 m por carro, 5,00 m de comprimento, 2,20 a 2,60 m de altura livre, pilar de 10 cm, telha com 5 a 12% de caimento ou policarbonato, calha atrás",
+ "source": "Market sizes: carport of 2.50 to 3.00 m per car, 5.00 m long, 2.20 to 2.60 m of clear height, post of 10 cm, roofing sheet with a 5 to 12% fall or polycarbonate, gutter at the back",
  "box": ["w", "h", "d"],
  "clear": {"front": 2},
  "over": 0.12,

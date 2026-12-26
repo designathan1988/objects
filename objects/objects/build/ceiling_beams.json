@@ -3,7 +3,7 @@
  "name": {"pt": "Vigas aparentes", "en": "Beamed ceiling"},
  "group": "build.finishes",
  "place": "area",
- "source": "Medidas de mercado: vigas aparentes de 10 x 20 a 20 x 35 cm a cada 60 cm a 1,50 m, forro de tábua por cima",
+ "source": "Market sizes: exposed beams of 10 x 20 to 20 x 35 cm every 60 cm to 1.50 m, board ceiling above",
  "box": ["w", "h", "d"],
  "below": "cross && (way == 0 ? w : d) > 2.5 ? h * 0.36 : 0",
  "mount": 2.4,

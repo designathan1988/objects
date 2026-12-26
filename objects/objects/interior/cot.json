@@ -3,7 +3,7 @@
  "name": {"pt": "Berço", "en": "Cot"},
  "group": "interior.kids",
  "place": "floor",
- "source": "NBR 15860 (berços infantis de uso doméstico): vão entre as grades de 4,5 a 6,5 cm, pelo menos 60 cm do estrado baixo ao topo da grade. Medidas de mercado: colchão de 60 x 120 ou 70 x 130 cm com 10 a 12 cm, estrado em duas alturas",
+ "source": "NBR 15860 (children's cots for household use): gap between the bars of 4.5 to 6.5 cm, at least 60 cm from the low base to the top of the rail. Market sizes: mattress of 60 x 120 or 70 x 130 cm and 10 to 12 cm, base at two heights",
  "box": ["w", "h + (mobile_ && stage < 2 ? 0.42 : 0)", "d"],
  "clear": {"front": 0.6},
  "over": 0.055,

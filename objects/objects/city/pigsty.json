@@ -3,7 +3,7 @@
  "name": {"pt": "Chiqueiro", "en": "Pigsty"},
  "group": "city.farm",
  "place": "ground",
- "source": "Medidas de mercado: baia de 3,00 x 4,00 a 5,00 m para 10 a 15 porcos, muretas de 1,00 m com 14 cm, cocho com 30 cm de borda para cada um, corredor com portão de 80 cm, telhado de fibrocimento sobre dois terços da baia",
+ "source": "Market sizes: pen of 3.00 x 4.00 to 5.00 m for 10 to 15 pigs, low walls of 1.00 m by 14 cm, trough with 30 cm of edge for each one, aisle with a gate of 80 cm, fibre cement roof over two thirds of the pen",
  "box": ["w", "h", "d"],
  "clear": {"front": 1},
  "over": 0.05,

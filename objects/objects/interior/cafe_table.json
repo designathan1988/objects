@@ -3,7 +3,7 @@
  "name": {"pt": "Mesa de café", "en": "Café table"},
  "group": "interior.restaurant",
  "place": "floor",
- "source": "Medidas de mercado: mesa de 60 a 80 cm de diâmetro a 73-76 cm do piso, base de 40 a 45 cm com coluna de 6 a 8 cm, cadeira com assento a 45 cm e 42 cm de largura",
+ "source": "Market sizes: table of 60 to 80 cm in diameter at 73-76 cm above the floor, base of 40 to 45 cm with a column of 6 to 8 cm, chair with the seat at 45 cm and 42 cm wide",
  "box": ["chairs == 0 ? w : 2 * reach", "h", "chairs == 0 || chairs == 2 ? w : 2 * reach"],
  "clear": {"front": 0.5, "back": 0.5},
  "over": 0.16,

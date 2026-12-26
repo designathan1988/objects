@@ -3,7 +3,7 @@
  "name": {"pt": "Cortina de leito", "en": "Cubicle curtain"},
  "group": "interior.health",
  "place": "floor",
- "source": "Medidas de mercado: cortina de leito em trilho de teto: 2,10 a 2,60 m de frente por 2,00 a 2,40 m de lado, barra a 30-40 cm do piso, 45 a 50 cm de tela no alto para o chuveiro automático, trilho de 28 mm suspenso a 2,20-2,40 m",
+ "source": "Market sizes: bed curtain on a ceiling track: 2.10 to 2.60 m at the front by 2.00 to 2.40 m at the side, hem at 30-40 cm above the floor, 45 to 50 cm of mesh at the top for the sprinkler, track of 28 mm hung at 2.20-2.40 m",
  "box": ["w", "h", "form == 0 ? 0.12 : d"],
  "rest": "ceiling",
  "over": 0.03,

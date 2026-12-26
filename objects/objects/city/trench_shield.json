@@ -3,7 +3,7 @@
  "name": {"pt": "Escoramento de vala", "en": "Trench shield"},
  "group": "city.works",
  "place": "ground",
- "source": "NR 18 e ABNT NBR 9061 (escavação a céu aberto): escoramento obrigatório acima de 1,25 m de profundidade, escada a cada 7 m, material a 1 m da borda; Medidas de mercado: caixa metálica de 2,00 a 4,00 x 2,40 m com estroncas reguláveis de 80 cm a 2,50 m",
+ "source": "NR 18 and ABNT NBR 9061 (open excavation): shoring compulsory above 1.25 m of depth, ladder every 7 m, material 1 m from the edge; Market sizes: metal box of 2.00 to 4.00 x 2.40 m with adjustable struts of 80 cm to 2.50 m",
  "box": ["w", "0.45 + mound_", "d"],
  "cut": {"w": "w", "d": "d"},
  "below": "deep + 0.07",

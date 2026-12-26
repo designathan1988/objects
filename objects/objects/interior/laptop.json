@@ -3,7 +3,7 @@
  "name": {"pt": "Notebook", "en": "Laptop"},
  "group": "interior.electronics",
  "place": "surface",
- "source": "Medidas de mercado: telas de 13 a 17 polegadas: 30 a 40 cm de largura por 21 a 27 cm de fundo e 15 a 20 mm fechado, teclas com passo de 19 mm, tampa aberta de 95 a 135 graus",
+ "source": "Market sizes: screens of 13 to 17 inches: 30 to 40 cm wide by 21 to 27 cm deep and 15 to 20 mm closed, keys with a pitch of 19 mm, lid open from 95 to 135 degrees",
  "box": ["w", "0.0148 + lh * sin(ang)", "dt"],
  "mount": 0.75,
  "fixed": "y",

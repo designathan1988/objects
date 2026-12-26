@@ -3,7 +3,7 @@
  "name": {"pt": "Poste histórico", "en": "Historic lamp"},
  "group": "city.lamps",
  "place": "ground",
- "source": "Medidas de mercado: poste de ferro fundido de 3 a 5 m, base ornada, uma a cinco lanternas de 30 a 40 cm, luz de 2.200 a 3.000 K",
+ "source": "Market sizes: cast iron pole of 3 to 5 m, ornate base, one to five lanterns of 30 to 40 cm, light of 2,200 to 3,000 K",
  "box": ["wide", "h", "ring_ == 4 ? wide : max(size * 1.12, 2 * rb + 0.14)"],
  "over": 0.03,
  "loose": true,

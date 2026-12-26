@@ -3,7 +3,7 @@
  "name": {"pt": "Vitrine de padaria", "en": "Bakery case"},
  "group": "interior.shop",
  "place": "floor",
- "source": "Medidas de mercado: vitrine de padaria de 1,00 a 2,00 m por 70 a 90 cm e 1,20 a 1,40 m de altura, 2 ou 3 prateleiras de vidro a cada 25 a 30 cm, bandeja de 40 x 60 cm",
+ "source": "Market sizes: bakery display case of 1.00 to 2.00 m by 70 to 90 cm and 1.20 to 1.40 m high, 2 or 3 glass shelves every 25 to 30 cm, tray of 40 x 60 cm",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.9, "back": 0.9},
  "params": [

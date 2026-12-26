@@ -3,7 +3,7 @@
  "name": {"pt": "Rodapé", "en": "Skirting"},
  "group": "build.walls",
  "place": "run",
- "source": "Medidas de mercado: rodapé de 7 a 20 cm de altura por 12 a 20 mm",
+ "source": "Market sizes: skirting 7 to 20 cm high by 12 to 20 mm",
  "box": ["len", "h", "t"],
  "against": "wall",
  "params": [

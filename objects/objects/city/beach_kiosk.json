@@ -3,7 +3,7 @@
  "name": {"pt": "Quiosque de praia", "en": "Beach kiosk"},
  "group": "city.waterfront",
  "place": "ground",
- "source": "Medidas de mercado: quiosque de 3,00 a 6,00 m por 2,60 a 4,00 m, balcão a 1,10 m com trecho acessível a 80 cm (NBR 9050), bancos de 75 cm, beiral de 80 cm, cobertura de piaçava ou telha, postigos que sobem e fazem sombra",
+ "source": "Market sizes: kiosk of 3.00 to 6.00 m by 2.60 to 4.00 m, counter at 1.10 m with an accessible stretch at 80 cm (NBR 9050), stools of 75 cm, eaves of 80 cm, roof of piassava thatch or tile, shutters that lift and give shade",
  "box": ["w + 1.5", "h + 0.1", "d + 1.7"],
  "clear": {"front": 1.2},
  "over": 0.12,
