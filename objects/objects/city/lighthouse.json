@@ -74,8 +74,8 @@
   {"shape": "box", "size": ["hl", 0.35, 5.7], "at": ["hx", 0, 0], "joined": true, "material": "stone", "levels": [0, 2], "when": "house"},
   {"shape": "box", "size": ["hl - 0.1", 2.75, 5.5], "at": ["hx - 0.05", 0.35, 0], "joined": true, "material": "plaster", "levels": [0, 2], "when": "house"},
   {"shape": "prism", "size": ["hl - 0.1"], "points": [[-2.75, 0], [2.75, 0], [0, 1.55]], "at": ["hx - 0.05", 3.09, 0], "turn": [0, 90, 0], "joined": true, "material": "plaster", "levels": [0, 2], "when": "house"},
-  {"shape": "sheet", "size": [0.1], "points": [["-hl / 2 - 0.1", 1.68, 0], ["-hl / 2 - 0.1", -0.13, "1 * 3.2"], ["hl / 2 + 0.25", -0.13, "1 * 3.2"], ["hl / 2 + 0.25", 1.68, 0]], "at": ["hx", 3.09, 0], "flat": true, "fit": true, "material": "tile", "levels": [0, 2], "when": "house"},
-  {"shape": "sheet", "size": [0.1], "points": [["hl / 2 + 0.25", 1.68, 0], ["hl / 2 + 0.25", -0.13, "-1 * 3.2"], ["-hl / 2 - 0.1", -0.13, "-1 * 3.2"], ["-hl / 2 - 0.1", 1.68, 0]], "at": ["hx", 3.09, 0], "flat": true, "fit": true, "material": "tile", "levels": [0, 2], "when": "house"},
+  {"shape": "prism", "size": ["0.1"], "points": [["-(hl + 0.35) / 2", 0], ["(hl + 0.35) / 2", 0], ["(hl + 0.35) / 2", "3.68"], ["-(hl + 0.35) / 2", "3.68"]], "at": ["(hx + 0.075) - sin(0) * (0.1) / 2 * sin(29.5)", "(3.02) - (0.1) / 2 * cos(29.5)", "(1 * 3.2) - cos(0) * (0.1) / 2 * sin(29.5)"], "turn": ["(29.5) - 90", "0", 0], "fit": true, "material": "tile", "levels": [0, 2], "when": "house"},
+  {"shape": "prism", "size": ["0.1"], "points": [["-(hl + 0.35) / 2", 0], ["(hl + 0.35) / 2", 0], ["(hl + 0.35) / 2", "3.68"], ["-(hl + 0.35) / 2", "3.68"]], "at": ["(hx + 0.075) - sin(180) * (0.1) / 2 * sin(29.5)", "(3.02) - (0.1) / 2 * cos(29.5)", "(-1 * 3.2) - cos(180) * (0.1) / 2 * sin(29.5)"], "turn": ["(29.5) - 90", "180", 0], "fit": true, "material": "tile", "levels": [0, 2], "when": "house"},
   {"shape": "tube", "path": [["hx - hl / 2 - 0.1", 4.76, 0], ["hx + hl / 2 + 0.25", 4.76, 0]], "at": [0, 0, 0], "radius": 0.1, "material": "tile", "levels": [0, 1], "when": "house"},
   {"shape": "box", "size": [1.16, 1.36, 0.1], "at": ["hx - hl * 0.27 + hl * 0.54 * (i % 2)", 1.2, "(i < 2 ? -1 : 1) * 2.76"], "count": 4, "round": 0.005, "material": "stone", "levels": [0, 1], "when": "house"},
   {"shape": "box", "size": [0.94, 1.14, 0.12], "at": ["hx - hl * 0.27 + hl * 0.54 * (i % 2)", 1.31, "(i < 2 ? -1 : 1) * 2.76"], "count": 4, "material": "machine_glass", "levels": [0, 2], "when": "house"},
@@ -86,8 +86,8 @@
   {"shape": "box", "size": [1.5, 0.35, 0.7], "at": ["hx", 0, 3.1], "round": 0.012, "material": "stone", "levels": [0, 1], "when": "house"},
   {"shape": "box", "size": [1.3, 0.17, 0.4], "at": ["hx", 0, 3.6], "round": 0.012, "material": "stone", "levels": [0, 1], "when": "house"},
   {"shape": "box", "size": [0.03, 0.12, 0.05], "at": ["hx + 0.34", 1.4, 2.835], "material": "brass", "levels": [0, 0], "when": "house"},
-  {"shape": "box", "size": [0.6, 1.7, 0.6], "at": ["hx + hl * 0.3", 3.8, -1.2], "material": "plaster", "levels": [0, 2], "when": "house"},
-  {"shape": "box", "size": [0.74, 0.12, 0.74], "at": ["hx + hl * 0.3", 5.5, -1.2], "round": 0.01, "material": "stone", "levels": [0, 1], "when": "house"}
+  {"shape": "box", "size": [0.6, 1.7, 0.6], "at": ["hx + hl * 0.3", 3.8, -1.2], "material": "plaster", "levels": [0, 1], "when": "house"},
+  {"shape": "box", "size": [0.74, 0.12, 0.74], "at": ["hx + hl * 0.3", 5.5, -1.2], "round": 0.01, "material": "stone", "levels": [0, 0], "when": "house"}
  ],
  "moving": [
   {"id": "beam", "name": {"pt": "Lente giratória", "en": "Rotating lens"}, "kind": "hinge", "axis": [0, 1, 0], "each": 1, "at": ["xc", 0, 0], "open": 360, "seconds": 8, "loop": true},

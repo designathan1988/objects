@@ -12,5 +12,6 @@
  ["box_teal", "paint", "#2f7a78", null, 0.5, 0.05, null, null],
  ["box_grey", "paint", "#8c9296", null, 0.5, 0.05, null, null],
  ["box_white", "paint", "#dfe1de", null, 0.5, 0.05, null, null],
- ["box_green", "paint", "#4f6f5c", null, 0.5, 0.05, null, null]
+ ["box_green", "paint", "#4f6f5c", null, 0.5, 0.05, null, null],
+ ["net_cord", "none", "#3c5a63", null, 0.9, 0, null, null]
 ]}

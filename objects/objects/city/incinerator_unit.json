@@ -62,7 +62,7 @@
   {"shape": "box", "size": [0.58, 0.02, 0.62], "at": ["xf", 0.435, "fd / 2 - 0.35"], "moves": "ash", "material": "concrete_fair", "levels": [0, 0]},
   {"shape": "tube", "path": [[-0.1, 0, 0], [-0.1, 0, 0.05], [0.1, 0, 0.05], [0.1, 0, 0]], "at": ["xf", 0.37, "fd / 2 + 0.04"], "radius": 0.01, "section": "square", "moves": "ash", "material": "steel", "levels": [0, 0]},
   {"shape": "cyl", "size": [0.46, "fl * 0.86", 0.46], "at": ["xf", "(2.32) + (0 - (fl * 0.86) / 2)", -0.05], "count": 1, "turn": [0, 0, 90], "round": 0.02, "material": "body", "levels": [0, 2]},
-  {"shape": "cyl", "size": [0.475, 0.05, 0.475], "at": ["xf + fl * 0.86 * (i / 2 - 0.5) * 0.96", "(2.32) + (0 - (0.05) / 2)", -0.05], "count": 3, "turn": [0, 0, 90], "material": "steel", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.475, 0.05, 0.475], "at": ["xf + fl * 0.86 * (i - 0.5) * 0.96", "(2.32) + (0 - (0.05) / 2)", -0.05], "count": 2, "turn": [0, 0, 90], "material": "steel", "levels": [0, 1]},
   {"shape": "box", "size": [0.1, 0.22, 0.7], "at": ["xf + (i == 0 ? -1 : 1) * fl * 0.28", 1.76, -0.05], "count": 2, "material": "body", "levels": [0, 1]},
   {"shape": "cyl", "size": [0.2, 0.34, 0.2], "at": ["xf - fl * 0.12", 1.72, -0.05], "material": "steel", "levels": [0, 2]},
   {"shape": "box", "size": [0.26, 0.3, 0.26], "at": ["xf - fl / 2 - 0.27", "(1.0) + (-0.15)", "0.1"], "round": 0.02, "material": "accent", "levels": [0, 2]},

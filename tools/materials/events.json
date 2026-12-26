@@ -1,0 +1,7 @@
+{"materials": [
+ ["tarp_white", "none", "#e6e4da", "cloth_weave", 0.5, 0, "tarp", ["Lona branca", "White canvas"], {"tile_m": 0.4, "detail": 0.5}],
+ ["tarp_red", "none", "#a32420", "cloth_weave", 0.5, 0, "tarp", ["Lona vermelha", "Red canvas"], {"tile_m": 0.4, "detail": 0.5}],
+ ["tarp_yellow", "none", "#d9a13a", "cloth_weave", 0.5, 0, "tarp", ["Lona amarela", "Yellow canvas"], {"tile_m": 0.4, "detail": 0.5}],
+ ["bulb_amber", "none", "#ffc24a", null, 0.35, 0, null, null, {"glow": 0.9}],
+ ["bulb_rose", "none", "#ff6a8a", null, 0.35, 0, null, null, {"glow": 0.9}]
+]}

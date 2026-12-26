@@ -901,6 +901,19 @@ static func _ringed(f: ObjectRecipe.Form, level: int) -> _Rings:
 	return out
 
 
+## Whether an edge turns back on itself once it is eased.
+static func _folds(drawn: PackedFloat64Array, inset: PackedFloat64Array, from: Array[int]) -> bool:
+	for w: int in from.size() - 1:
+		for k: int in range(from[w], from[w + 1]):
+			var n: int = (k + 1 if k + 1 < from[w + 1] else from[w]) * 2
+			var o: int = k * 2
+			var x: float = drawn[n] - drawn[o]
+			var y: float = drawn[n + 1] - drawn[o + 1]
+			if x * x + y * y > 1e-12 and (inset[n] - inset[o]) * x + (inset[n + 1] - inset[o + 1]) * y <= 0.0:
+				return true
+	return false
+
+
 func _prism(p: ObjectRecipe.Part, level: int) -> void:
 	var f: ObjectRecipe.Form = p.form
 	var z: float = f.size[0] / 2.0
@@ -928,9 +941,11 @@ func _prism(p: ObjectRecipe.Part, level: int) -> void:
 		inset[k * 2 + 1] = q[o + 1] - e * (q[o + 3] + q[o + 5]) / d
 		drawn[k * 2] = q[o]
 		drawn[k * 2 + 1] = q[o + 1]
-	if drawn != _cut_of: # cut as drawn, not as eased: a corner rounder than its edge is soft would fold over
-		_cut_of = drawn
-		_cut_made = cut(drawn, rings.from)
+	# the caps are cut along the eased edge, which a curved hole near it needs; where a corner is tighter than its edge is soft, that edge would fold over, and they are cut as drawn
+	var line: PackedFloat64Array = drawn if eases and _folds(drawn, inset, rings.from) else inset
+	if line != _cut_of:
+		_cut_of = line
+		_cut_made = cut(line, rings.from)
 	_room(2 * n + (12 if eases else 4) * n, 2 * int(_cut_made.size() / 3.0) + (6 if eases else 2) * n)
 	for way: float in [1.0, -1.0]:
 		var first: int = _n

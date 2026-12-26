@@ -9951,6 +9951,17 @@
    "picture": "objects/pictures/cell_tower.png"
   },
   {
+   "id": "fibre_box",
+   "name": {
+    "pt": "Caixa de fibra",
+    "en": "Fibre box"
+   },
+   "group": "city.telecom",
+   "place": "ground",
+   "path": "objects/objects/city/fibre_box.json",
+   "picture": "objects/pictures/fibre_box.png"
+  },
+  {
    "id": "monopole",
    "name": {
     "pt": "Monoposte",
@@ -9960,6 +9971,17 @@
    "place": "ground",
    "path": "objects/objects/city/monopole.json",
    "picture": "objects/pictures/monopole.png"
+  },
+  {
+   "id": "radar_dome",
+   "name": {
+    "pt": "Radar",
+    "en": "Radar"
+   },
+   "group": "city.telecom",
+   "place": "ground",
+   "path": "objects/objects/city/radar_dome.json",
+   "picture": "objects/pictures/radar_dome.png"
   },
   {
    "id": "radio_mast",
@@ -9982,6 +10004,17 @@
    "place": "ground",
    "path": "objects/objects/city/satellite_dish.json",
    "picture": "objects/pictures/satellite_dish.png"
+  },
+  {
+   "id": "telecom_cabinet",
+   "name": {
+    "pt": "Armário de telefonia",
+    "en": "Telephone cabinet"
+   },
+   "group": "city.telecom",
+   "place": "ground",
+   "path": "objects/objects/city/telecom_cabinet.json",
+   "picture": "objects/pictures/telecom_cabinet.png"
   },
   {
    "id": "tv_tower",
@@ -10774,6 +10807,72 @@
    "place": "ground",
    "path": "objects/objects/city/windmill.json",
    "picture": "objects/pictures/windmill.png"
+  },
+  {
+   "id": "carousel",
+   "name": {
+    "pt": "Carrossel",
+    "en": "Carousel"
+   },
+   "group": "city.events",
+   "place": "ground",
+   "path": "objects/objects/city/carousel.json",
+   "picture": "objects/pictures/carousel.png"
+  },
+  {
+   "id": "circus_tent",
+   "name": {
+    "pt": "Lona de circo",
+    "en": "Circus tent"
+   },
+   "group": "city.events",
+   "place": "ground",
+   "path": "objects/objects/city/circus_tent.json",
+   "picture": "objects/pictures/circus_tent.png"
+  },
+  {
+   "id": "event_stage",
+   "name": {
+    "pt": "Palco de evento",
+    "en": "Event stage"
+   },
+   "group": "city.events",
+   "place": "ground",
+   "path": "objects/objects/city/event_stage.json",
+   "picture": "objects/pictures/event_stage.png"
+  },
+  {
+   "id": "ferris_wheel",
+   "name": {
+    "pt": "Roda-gigante",
+    "en": "Ferris wheel"
+   },
+   "group": "city.events",
+   "place": "ground",
+   "path": "objects/objects/city/ferris_wheel.json",
+   "picture": "objects/pictures/ferris_wheel.png"
+  },
+  {
+   "id": "roller_coaster_track",
+   "name": {
+    "pt": "Trilho de montanha-russa",
+    "en": "Roller coaster track"
+   },
+   "group": "city.events",
+   "place": "ground",
+   "path": "objects/objects/city/roller_coaster_track.json",
+   "picture": "objects/pictures/roller_coaster_track.png"
+  },
+  {
+   "id": "tent",
+   "name": {
+    "pt": "Tenda",
+    "en": "Party tent"
+   },
+   "group": "city.events",
+   "place": "ground",
+   "path": "objects/objects/city/tent.json",
+   "picture": "objects/pictures/tent.png"
   },
   {
    "id": "bonsai",

@@ -4,11 +4,12 @@
  "group": "city.telecom",
  "place": "ground",
  "source": "Medidas de mercado: antena parabólica de 2,40 a 13 m, foco a 0,32 a 0,42 do diâmetro, refletor em gomos de alumínio com nervuras atrás, montagem de azimute e elevação com fuso, corneta sobre quatro braços, cubo de equipamentos atrás, base de concreto",
- "box": ["w + 0.2", "yc + w * 0.52", "w * 1.02"],
+ "box": ["w + 0.2", "yc + w * 0.58 + 0.12", "w * 1.26"],
  "over": 0.6,
  "loose": true,
  "params": [
   {"id": "w", "name": {"pt": "Diâmetro do refletor", "en": "Reflector diameter"}, "type": "length", "unit": "m", "min": 2.4, "max": 13, "step": 0.001, "default": 4.6, "handle": {"axis": "r", "still": "middle", "at": ["w / 2", "yc", "0"]}},
+  {"id": "hh", "name": {"pt": "Altura do eixo", "en": "Axis height"}, "type": "length", "unit": "m", "min": 2, "max": 8, "step": 0.001, "default": 3, "handle": {"axis": "y", "still": "floor", "at": ["0", "yc", "0"]}},
   {"id": "tilt", "name": {"pt": "Elevação", "en": "Elevation"}, "type": "angle", "unit": "deg", "min": 15, "max": 80, "step": 1, "default": 48},
   {"id": "fence", "name": {"pt": "Grade de proteção", "en": "Guard fence"}, "type": "switch", "default": true},
   {"id": "lit", "name": {"pt": "Luz de obstáculo", "en": "Obstruction light"}, "type": "switch", "default": true},
@@ -18,7 +19,7 @@
  ],
  "let": [
   {"id": "pr", "is": "w * 0.055 + 0.12"},
-  {"id": "yc", "is": "w * 0.42 + 1.0"},
+  {"id": "yc", "is": "max(hh, w * 0.42 + 0.8)"},
   {"id": "off", "is": "w * 0.2"},
   {"id": "ti", "is": "90 - tilt"}
  ],

@@ -119,7 +119,7 @@ def seat_and_lid(body, hole, zp, x="0"):
     """A seat and a lid on hinges at z = zp, both of the bowl's own plan."""
     top = body.like(f"({body.at[1]}) - ({zp}) - 0.006", "0.045")
     parts = [plate(top, 0.017, "sit - 0.017", "seat", o="0.003", hole=hole, ho="-0.012", round=0.007, moves="seat"), plate(top, 0.015, "sit + 0.003", "seat", ALL, o="0.001", round=0.007, moves="lid"),
-             box(0.036, "sit - rim + 0.014", 0.024, [v(x, f"{sg} * 0.075"), "rim", f"{zp} - 0.012"], "metal", NEAR, count=2, round=0.004), box(0.02, "sit - 0.0175 - rim", 0.012, [v(x, f"{sx} * hw * 0.84"), "rim", f"i < 2 ? {body.at[1]} + 0.07 : {zp} + 0.06"], "rubber", NEAR, count=4, hide="top bottom")]
+             box(0.036, "sit - rim + 0.014", 0.024, [v(x, f"{sg} * 0.075"), "rim", f"{zp} - 0.012"], "metal", NEAR, count=2, round=0.004), box(0.02, "sit - 0.0175 - rim", 0.012, [v(x, f"{sx} * hw * 0.84"), "rim", f"i < 2 ? {body.at[1]} + 0.07 : {zp} + 0.06"], "rubber", NEAR, count=4, hide="bottom")]
     move = lambda id, pt, en: dict(id=id, name=two(pt, en), kind="hinge", axis=[1, 0, 0], at=[x, "sit + 0.001", zp], open=-94, seconds=0.8)
     return parts, [move("lid", "Tampa", "Lid"), move("seat", "Assento", "Seat")]
 
