@@ -5,7 +5,11 @@ vault_plaster   old lime plaster (tile_m 4.8): clouds, repairs, stains, hair cra
 vault_plaster_even  the same without the dark line, for vaults that have no crease.
 worn_stone      dressed stone worn by hands and damp (tile_m 2.4): so uneven in tone that no two stones cut from it are alike.
 board_marks     concrete with the marks of its boards (tile_m 2.4: 26 boards), which run along u.
-Neutral: mean 0.5 in linear light; seamless both ways."""
+vault_herring   thin glazed tiles of 15 by 30 cm laid in herringbone (tile_m 1.697: 64 tiles), the zigzags run along u; each tile a little tilted, so that they catch the light one by one.
+band_checker    the glazed tiles of an arch band in their own colours (tile_m 0.9, lay it on #bcbcbc): two cream tiles in every course, moved by one tile from course to course, on dark green ones.
+                u runs across the band, its middle at u = 0; eight courses along v.
+roof_leads      the small leaded panes of a skylight (tile_m 1.2), in their own colours.
+Neutral, but for the two that say so: mean 0.5 in linear light; seamless both ways."""
 import os
 import sys
 
@@ -30,10 +34,10 @@ def noise(rng, cells_v, cells_u):
     return (at(0, 0) * (1 - fu) + at(0, 1) * fu) * (1 - fv) + (at(1, 0) * (1 - fu) + at(1, 1) * fu) * fv
 
 
-def write(name, tone, height, metres, deep, ao, rough=0.5):
-    """`tone`: linear light; `height` in shares of `deep` metres; `ao` 0 to 1."""
+def write(name, tone, height, metres, deep, ao, rough=0.5, own=False):
+    """`tone`: linear light (`own`: left as it is); `height` in shares of `deep` metres; `ao` 0 to 1."""
     tone = tone if tone.ndim == 3 else np.repeat(tone[:, :, None], 3, 2)
-    tone = np.clip(tone * 0.5 / tone.mean((0, 1)), 0.02, 0.98)
+    tone = np.clip(tone if own else tone * 0.5 / tone.mean((0, 1)), 0.004 if own else 0.02, 0.98)
     k = deep / (2 * metres / SIZE)
     dx, dy = (np.roll(height, -1, 1) - np.roll(height, 1, 1)) * k, (np.roll(height, -1, 0) - np.roll(height, 1, 0)) * k
     n = np.dstack([-dx, dy, np.ones_like(height)])
@@ -171,7 +175,77 @@ def board_marks():
     write("board_marks", tone * (1 - 0.8 * pins), 0.4 + 0.5 * fin + 0.09 * rng.uniform(-1, 1, many)[board] + 0.05 * grain + 0.03 * grit - 0.6 * pins, metres, 0.006, 1 - 0.4 * pins, 0.5 + 0.03 * fine)
 
 
+def herring(n, u, v):
+    """Tiles of one by two laid in herringbone and turned by 45 degrees, `n` cells of the pattern along v (twice as many along u). Gives the number of the tile, and where in it a point lies:
+    across and along, in units, from its middle."""
+    x, y = (u * 2 * n + v * 2 * n), (-u * 2 * n + v * 2 * n)  # units: one is the width of a tile; u and v from 0 to 1 cover a square
+    i, j = np.floor(x).astype(int), np.floor(y).astype(int)
+    k = (i - j) % 4
+    flat = k < 2
+    i0, j0 = np.where(k == 1, i - 1, i), np.where(k == 2, j - 1, j)
+    along, across = np.where(flat, x - i0 - 1, y - j0 - 1), np.where(flat, y - j0 - 0.5, x - i0 - 0.5)
+    # the pattern closes after (2n, 2n) and (2n, -2n): the smallest of all names of the same tile
+    a, b = (i0 + j0), (i0 - j0)
+    return (a % (4 * n)) * 1000 + (b % (4 * n)) + flat * 500000, along, across
+
+
+def vault_herring():
+    n, unit = 4, 0.15
+    metres = unit * 2 * n * np.sqrt(2)
+    rng = np.random.default_rng(23)
+    wob = 0.0007
+    name, along, across = herring(n, U + wob * noise(rng, 26, 26), V + wob * noise(rng, 26, 26))
+    _, tile = np.unique(name, return_inverse=True)
+    tile = tile.reshape(name.shape)
+    many = tile.max() + 1
+    far = np.minimum(1 - np.abs(along), 0.5 - np.abs(across)) * unit
+    face = smooth(0.0026, 0.0062, far)
+    fine, grit, soft = noise(rng, 120, 120), noise(rng, 330, 330), layered(rng, 6, 0.5, 4)
+    own, warm = rng.normal(0, 1, many), rng.normal(0, 1, many)
+    a, b = rng.uniform(-1, 1, many), rng.uniform(-1, 1, many)
+    tone = (1 + 0.15 * own[tile] + 0.09 * soft + 0.04 * fine + 0.02 * grit) * face + 0.42 * (1 - face)
+    round_ = 1 - 0.35 * smooth(0.02, 0.0, far)  # the edge of a pressed tile falls off
+    height = face * (0.6 * round_ + 0.16 * a[tile] * along + 0.2 * b[tile] * across * 2) + 0.012 * soft
+    write("vault_herring", tinted(tone, 0.9 * warm[tile] * face), height, metres, 0.012, 1 - 0.6 * (1 - face), (0.42 + 0.05 * fine) * face + 0.95 * (1 - face))
+
+
+def band_checker():
+    rng, metres, many = np.random.default_rng(64), 0.9, 8
+    u, v = U + 0.0008 * noise(rng, 24, 24), V + 0.0008 * noise(rng, 24, 24)
+    side = metres / many
+    row = np.floor(v * many).astype(int) % many
+    shift = np.where(row % 2 == 0, 0.25, -0.25)
+    x = u * many + shift + 0.5 * 0
+    col = np.floor(x).astype(int) % many
+    far = np.minimum(np.minimum(x % 1, 1 - x % 1), np.minimum(v * many % 1, 1 - v * many % 1)) * side
+    tile = row * many + col
+    face = smooth(0.0016, 0.0044, far)
+    own = rng.normal(0, 1, many * many)[tile]
+    fine, soft = noise(rng, 90, 90), layered(rng, 9, 0.5, 4)
+    cream = ((col == 0) | (col == many - 1))
+    pale, green, lime = np.array([0.72, 0.64, 0.46]), np.array([0.012, 0.045, 0.028]), np.array([0.16, 0.145, 0.115])
+    colour = np.where(cream[:, :, None], pale * (1 + 0.07 * own + 0.06 * soft)[:, :, None], green * (1 + 0.35 * own + 0.25 * soft)[:, :, None])
+    colour = colour * face[:, :, None] + lime * (1 - face)[:, :, None]
+    round_ = 1 - 0.5 * smooth(0.016, 0.0, far)
+    a = rng.uniform(-1, 1, many * many)[tile]
+    write("band_checker", colour, face * (0.7 * round_ + 0.12 * a * (v * many % 1)) + 0.02 * soft + 0.01 * fine, metres, 0.008, 1 - 0.55 * (1 - face), (0.42 + 0.04 * fine) * face + 0.95 * (1 - face), own=True)
+
+
+def roof_leads():
+    rng, metres = np.random.default_rng(77), 1.2
+    u, v = U + 0.0012 * noise(rng, 14, 14), V + 0.0012 * noise(rng, 14, 14)
+    cols, rows = 12, 8
+    far = np.minimum(np.minimum(u * cols % 1, 1 - u * cols % 1) / cols, np.minimum(v * rows % 1, 1 - v * rows % 1) / rows) * metres
+    pane = (np.floor(v * rows).astype(int) % rows) * cols + np.floor(u * cols).astype(int) % cols
+    own, a, b = rng.normal(0, 1, rows * cols)[pane], rng.uniform(-1, 1, rows * cols)[pane], rng.uniform(-1, 1, rows * cols)[pane]
+    glass = smooth(0.0028, 0.0042, far)
+    soft = layered(rng, 8, 0.5, 4)
+    colour = np.array([0.36, 0.42, 0.56]) * (1 + 0.14 * own + 0.12 * soft)[:, :, None] * glass[:, :, None] + np.array([0.02, 0.02, 0.022]) * (1 - glass)[:, :, None]
+    lead = np.sqrt(np.clip(1 - (far / 0.0042) ** 2, 0, 1))
+    write("roof_leads", colour, 0.9 * lead + 0.1 * a * (u * cols % 1) + 0.1 * b * (v * rows % 1) + 0.03 * soft, metres, 0.005, 1 - 0.2 * (1 - glass), 0.2 * glass + 0.9 * (1 - glass), own=True)
+
+
 if __name__ == "__main__":
-    every = dict(vault_courses=vault_courses, vault_stones=vault_stones, vault_plaster=vault_plaster, vault_plaster_even=lambda: vault_plaster("vault_plaster_even", False), worn_stone=worn_stone, board_marks=board_marks)
+    every = dict(vault_courses=vault_courses, vault_stones=vault_stones, vault_plaster=vault_plaster, vault_plaster_even=lambda: vault_plaster("vault_plaster_even", False), worn_stone=worn_stone, board_marks=board_marks, vault_herring=vault_herring, band_checker=band_checker, roof_leads=roof_leads)
     for name in sys.argv[1:] or every:
         every[name]()

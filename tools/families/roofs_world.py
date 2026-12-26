@@ -841,9 +841,26 @@ def thai_rows(which):
 
 
 # the board of a gable: straight above, then it winds like a serpent; below each slope it rears up in flames
-BAND = [[-0.045, -0.085], [-0.025, -0.115], [0.025, -0.115], [0.045, -0.085], [0.05, 0.075], [-0.05, 0.075]]
-WINDING = [(0, -0.1), (0.42, -0.1), (0.52, -0.14), (0.585, -0.24), (0.59, -0.36), (0.635, -0.4), (0.675, -0.31), (0.69, -0.18), (0.745, -0.12), (0.805, -0.17), (0.845, -0.29), (0.86, -0.39), (0.905, -0.38), (0.935, -0.25), (1.0, -0.1)]
-SHORT_WIND = [(0, -0.08), (0.2, -0.12), (0.34, -0.24), (0.37, -0.35), (0.47, -0.35), (0.54, -0.2), (0.68, -0.13), (0.82, -0.25), (0.9, -0.34), (1, -0.14)]
+# (how far down the slope, how deep its lower edge hangs): a straight run, then two hooks that turn back up the slope, like a serpent
+WINDING = [(0, 0.19), (0.44, 0.19), (0.52, 0.23), (0.572, 0.33), (0.562, 0.44), (0.592, 0.52), (0.645, 0.52), (0.684, 0.43), (0.694, 0.31), (0.735, 0.23), (0.79, 0.26), (0.826, 0.36), (0.818, 0.46), (0.85, 0.54), (0.904, 0.53), (0.945, 0.42), (1.0, 0.22)]
+SHORT_WIND = [(0, 0.18), (0.2, 0.2), (0.33, 0.3), (0.32, 0.42), (0.4, 0.48), (0.51, 0.42), (0.54, 0.29), (0.65, 0.22), (0.78, 0.29), (0.79, 0.42), (0.88, 0.47), (0.97, 0.38), (1, 0.22)]
+
+
+def board_of(line, when):
+    """The gilded board of a gable, rounded towards its lower edge. The inner ones wind only as deep as the step down to the roof under them allows."""
+    n_ = len(line)
+    let = {**EACH, "wd_": "kl == 0 ? fl : clamp((stepy * cos(lean) - 0.04) / 0.54, 0.3, fl)"}
+    pick = lambda a, b: f"(e_ > 0 ? {b} : {a})" if a != b else str(a)  # noqa: E731  seen from outside the points run down the slope at one end and up it at the other
+    rows = [(0.0, lambda a, h: (a, -h)), (0.055, lambda a, h: (a + (k_ / (n_ - 1) - a) * 0.3, -h * 0.72)), (0.05, lambda a, h: (k_ / (n_ - 1), -0.02)), (0.02, lambda a, h: (k_ / (n_ - 1), 0.06))]
+    points = []
+    for out, at in rows:
+        line_ = []
+        for k_, (a, h) in enumerate(line):
+            line_.append(at(a, h))
+        points += [on_gable(0.03 + out, f"lg * {pick(round(line_[k][0], 3), round(line_[n_ - 1 - k][0], 3))}", f"{pick(round(line_[k][1], 3), round(line_[n_ - 1 - k][1], 3))} * wd_") for k in range(n_)]
+    return shell(n_, points, 0.07, [0, 0, 0], "gold", NEAR, let=let, turn=TURNED, count=PIECES, when=when, steps=1, hide=["back", "left", "right", "top"])
+
+
 LEAF_ = [(0.02, 0.3, 0.02, 0), (0.12, 0.84, -0.6, 0.012), (0.34, 1.0, -0.42, 0.02), (0.62, 0.9, 0.05, 0.018), (0.98, 0.3, 0.98, 0)]  # a leaf of the comb: (its foot, how high, where that point lies along the slope, how far out)
 
 
@@ -879,7 +896,7 @@ thai = recipe("roof_thai", "Overlapping Thai roof", M + "2 to 4 layers stepping 
      sweep(rect(0.2, 0.36), [[f"{f} * (ln_ - 0.02)", f"yp + 0.05 + {abs(f) ** 5:.4f} * (ridge_ - 0.16)", 0] for f in (-1, -0.8, 0.8, 1)], "trim", FAR, let=lay("i", "0"), count="layers"),
      sweep(rect(0.2, 0.09, 0, 0.03), [["e_ * (ln_ - 0.1)", y, z] for y, z in (("yo + 0.02", "zo + 0.03"), ("yi + 0.02", "zi"))], "trim", MID, let=EACH, turn=TURNED, count=PIECES),
      # the gilded edge of every gable
-     *[tube(None, [on_gable(0.02, f"lg * {a}", f"{b} * wd_") for a, b in line], [0, 0, 0], "gold", NEAR, points=[[f"{x} * 1.1", f"{y} * fl"] for x, y in BAND], let={**EACH, "wd_": "kl == 0 ? fl : clamp((stepy * cos(lean) - 0.05) / 0.5, 0.25, fl)"}, turn=TURNED, count=PIECES, when=w_) for line, w_ in ((WINDING, "j == 0"), (SHORT_WIND, "j > 0"))],
+     board_of(WINDING, "j == 0"), board_of(SHORT_WIND, "j > 0"),
      tube(None, [on_gable(0.02, "0", "-0.03 * fl"), on_gable(0.02, "lg", "-0.03 * fl")], [0, 0, 0], "gold", [1, 1], points=rect(0.09, "0.32 * fl"), let=EACH, turn=TURNED, count=PIECES),
      shell(2, [on_gable(0.06, a, b) for b in ("-0.2 * fl", "0.08 * fl") for a in (0, "lg")], 0.09, [0, 0, 0], "gold", FAR, let=EACH, turn=TURNED, count=PIECES, steps=1, hide=["left", "bottom"]),
      prism(0.07, [[f"zo + {z} * fl", f"yo + {y} * fl"] for z, y in ((-0.1, -0.18), (0.16, -0.16), (0.25, 0.62))], ["e_ * (ln_ + 0.02)", 0, 0], "gold", FAR, let={**EACH, "j": "0", **{k: v for k, v in lay("floor(i / 4)", "0").items()}}, turn=[0, "floor(i / 2) % 2 * 180 - 90", 0], count="flames ? layers * 4 : 0"),
