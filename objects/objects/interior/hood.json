@@ -15,8 +15,8 @@
   {"id": "form", "name": {"pt": "Modelo", "en": "Model"}, "type": "choice", "default": "pyramid", "options": [{"id": "pyramid", "name": {"pt": "Chaminé inclinada", "en": "Sloped chimney"}}, {"id": "tee", "name": {"pt": "Chaminé reta", "en": "Straight chimney"}}, {"id": "slim", "name": {"pt": "Slim, sob o armário", "en": "Slim, under a cabinet"}}]},
   {"id": "island", "name": {"pt": "De ilha", "en": "Island"}, "type": "switch", "default": false, "when": "form != 2"},
   {"id": "lit", "name": {"pt": "Luz", "en": "Lights"}, "type": "switch", "default": true},
-  {"id": "front", "name": {"pt": "Acabamento", "en": "Finish"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed"},
-  {"id": "duct", "name": {"pt": "Duto", "en": "Duct"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed", "when": "form != 2"}
+  {"id": "front", "name": {"pt": "Acabamento", "en": "Finish"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_satin"},
+  {"id": "duct", "name": {"pt": "Duto", "en": "Duct"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_satin", "when": "form != 2"}
  ],
  "let": [
   {"id": "sl", "is": "form == 0 ? min(0.32, h * 0.45) : 0.073"},

@@ -120,7 +120,7 @@ kitchen_island = recipe("kitchen_island", "Kitchen island", M + "1.20 to 3.00 m 
 # ------------------------------------------------------------------ pantry
 fronts, moves_ = units("cols", "-w / 2", "ew", "0.103", "h - 0.003", zf, "0.3", lambda u: "0", drawer=None, pane="glass", reach=1.08)
 wire = dict(u="i % cols", bk="floor(i / cols)")
-wx, wy, ww, wd = "-w / 2 + ew * (u + 0.5)", "(0.13 + rh * bk)", "(ew - 0.1)", "(d - 0.12)"
+wx, wy, ww, wd = "-w / 2 + ew * (u + 0.5)", "(0.13 + rh * bk)", "(ew - (pair && cols > 1 ? 0.2 : 0.1))", "(d - 0.12)"
 of = lambda k: dict(g=f"floor(i / {k})", q=f"i % {k}", u="g % cols", bk="floor(g / cols)")
 pantry = recipe("pantry", "Pantry", M + "40 cm to 1.20 m by 45 to 60 cm and 2.10 to 2.40 m, shelves every 30 to 40 cm, wire baskets that slide up to 1.50 m above the floor, door of up to 60 cm", ["w", "h", "d"], [W(1, 0.4, 2.6), D(0.55, 0.35, 0.7), H(2.2, 1.6, 2.7), count("baskets", "Cestos aramados", "Wire baskets", 3, 0, 4), STYLE(("glass", "De vidro", "Glazed")), PULL, FULL(0.85), switch("lit", "Luz dentro", "Light inside", True), FACE("lacquer_sage"), only("baskets > 0 || pull < 2", METAL("steel_brushed", "Aramados e puxadores", "Baskets and handles"))],
     [boards("cols", "w", "0.1", "h", zm, deep, lambda u: "9", top=True), fronts, box("ew - 0.0365", 0.018, "d - 0.09", ["-w / 2 + ew * (i % cols + 0.5)", "0.1 + rh * (floor(i / cols) + max(1, baskets))", -0.03], "lacquer_white", MID, count="cols * (rows - max(1, baskets))", hide="left right", grain="x"),

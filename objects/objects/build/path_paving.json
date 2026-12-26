@@ -21,6 +21,7 @@
   {"id": "ww", "is": "w - (kerbs && lay != 2 ? 0.16 : 0)"},
   {"id": "ns", "is": "max(1, min(100, round(len / slab)))"},
   {"id": "nz", "is": "lay == 1 ? max(1, min(floor(480 / ns), round(ww / max(0.3, slab)))) : 1"},
+  {"id": "nz_", "is": "max(1, round(ww / max(0.3, slab)))"},
   {"id": "nx", "is": "max(1, min(60, round(len / 0.55)))"},
   {"id": "nq", "is": "max(1, min(floor(480 / nx), round(ww / 0.45)))"},
   {"id": "cx", "is": "len / nx"},
@@ -44,6 +45,8 @@
   {"shape": "prism", "size": ["(tall) + 0.002"], "points": [[0, "1 * (w / 2)"], ["-(w / 2) * tan(min(abs(turn), 150) / 2)", "1 * (w / 2)"], ["-(w / 2) * sin(min(abs(turn), 150))", "1 * (w / 2) * cos(min(abs(turn), 150))"], [0, 0]], "at": [0, "((tall) + 0.002) / 2", 0], "turn": [-90, 0, 0], "when": "turn > 0.5", "joined": true, "material": "stone", "levels": [0, 2]},
   {"shape": "prism", "size": ["(tall) + 0.002"], "points": [["(ww / 2) * sin(min(abs(turn), 150))", "--1 * (ww / 2) * cos(min(abs(turn), 150))"], ["(ww / 2) * tan(min(abs(turn), 150) / 2)", "--1 * (ww / 2)"], [0, "--1 * (ww / 2)"], [0, 0]], "at": [0, "((tall) + 0.002) / 2", 0], "turn": [-90, 0, 0], "when": "turn < -0.5", "joined": true, "material": "stone", "levels": [0, 2]},
   {"shape": "prism", "size": ["(tall) + 0.002"], "points": [[0, 0], ["-(w / 2) * sin(min(abs(turn), 150))", "-1 * (w / 2) * cos(min(abs(turn), 150))"], ["-(w / 2) * tan(min(abs(turn), 150) / 2)", "-1 * (w / 2)"], [0, "-1 * (w / 2)"]], "at": [0, "((tall) + 0.002) / 2", 0], "turn": [-90, 0, 0], "when": "turn < -0.5", "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "q", "is": "ww * ((i + 1) / nz_ - 0.5)"}], "size": ["ww / 2", 0.0012, 0.01], "at": ["(q * turn > 0 ? 1 : -1) * ww / 4", "tall + 0.002", "q"], "count": "nz_ - 1", "hide": ["bottom"], "material": "concrete_dark", "levels": [0, 1], "when": "lay == 1 && abs(abs(turn) - 90) < 2"},
+  {"shape": "box", "let": [{"id": "q", "is": "ww * ((i + 1) / nz_ - 0.5)"}], "size": [0.01, 0.0012, "ww / 2"], "at": ["q", "tall + 0.002", "(q * turn > 0 ? 1 : -1) * ww / 4"], "count": "nz_ - 1", "hide": ["bottom"], "material": "concrete_dark", "levels": [0, 1], "when": "lay == 1 && abs(abs(turn) - 90) < 2"},
   {"shape": "prism", "size": ["tall + 0.003"], "points": [["(ww / 2 * cos(clamp(abs(turn), 20, 150)) - w / 2) / sin(clamp(abs(turn), 20, 150))", "1 * ww / 2"], ["-ww / 2 * tan(clamp(abs(turn), 20, 150) / 2)", "1 * ww / 2"], ["(w / 2 * cos(clamp(abs(turn), 20, 150)) - ww / 2) / sin(clamp(abs(turn), 20, 150))", "1 * w / 2"], ["-w / 2 * tan(clamp(abs(turn), 20, 150) / 2)", "1 * w / 2"]], "at": [0, "(tall + 0.003) / 2", 0], "turn": [-90, 0, 0], "when": "kerbs && lay != 2 && 1 * turn > 20", "material": "edge", "levels": [0, 1]},
   {"shape": "prism", "size": ["tall + 0.003"], "points": [["-w / 2 * tan(clamp(abs(turn), 20, 150) / 2)", "-1 * w / 2"], ["(w / 2 * cos(clamp(abs(turn), 20, 150)) - ww / 2) / sin(clamp(abs(turn), 20, 150))", "-1 * w / 2"], ["-ww / 2 * tan(clamp(abs(turn), 20, 150) / 2)", "-1 * ww / 2"], ["(ww / 2 * cos(clamp(abs(turn), 20, 150)) - w / 2) / sin(clamp(abs(turn), 20, 150))", "-1 * ww / 2"]], "at": [0, "(tall + 0.003) / 2", 0], "turn": [-90, 0, 0], "when": "kerbs && lay != 2 && -1 * turn > 20", "material": "edge", "levels": [0, 1]}
  ],

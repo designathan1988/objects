@@ -12,7 +12,7 @@ FRAME = lambda d="walnut_warm", pt="Estrutura", en="Frame", kinds="wood paint me
 DUVET = lambda d="cotton_petrol", pt="Edredom", en="Duvet", id="duvet_m": stuff(id, pt, en, d, "fabric")
 LINEN = lambda d="cotton_white": stuff("linen_m", "Lençol e fronhas", "Sheets and pillowcases", d, "fabric")
 ACCENT = lambda d="cloth_mustard", when=None: stuff("accent", "Manta e almofadas", "Throw and cushions", d, "fabric", when)
-CLOTHES = ["cloth_navy", "cloth_cream", "cloth_terracotta", "cloth_petrol", "cloth_graphite", "cloth_blush", "cloth_sand", "cloth_olive"]
+CLOTHES = ["cotton_navy", "cotton_white", "cloth_terracotta", "cotton_petrol", "cloth_graphite", "cotton_rose", "cotton_sand", "cloth_olive", "cotton_grey", "cotton_white"]
 
 
 def across(parts, way=1):
@@ -57,9 +57,9 @@ def hem():
     swell = lambda k, most: most * (math.sin(k * 1.75) * (0.55 + 0.45 * chance.random()) + 0.25 * chance.random())
     side = [(1 - 2 * k / 25, swell(k, 0.004 + 0.009 * k / 25)) for k in range(24)]
     out += [(-1, u, -off, 0) for u, off in side]
-    out += [(-1, -1, 0.1 - 0.1 * math.sin(math.radians(a)), 0.1 - 0.1 * math.cos(math.radians(a))) for a in (90, 67, 45, 22, 0)]
+    out += [(-1, -1, 0.065 - 0.065 * math.sin(math.radians(a)), 0.065 - 0.065 * math.cos(math.radians(a))) for a in (90, 67, 45, 22, 0)]
     out += [(2 * k / 18 - 1, -1, 0, -swell(k + 7, 0.012)) for k in range(3, 16)]
-    out += [(1, -1, -0.1 + 0.1 * math.sin(math.radians(a)), 0.1 - 0.1 * math.cos(math.radians(a))) for a in (0, 22, 45, 67, 90)]
+    out += [(1, -1, -0.065 + 0.065 * math.sin(math.radians(a)), 0.065 - 0.065 * math.cos(math.radians(a))) for a in (0, 22, 45, 67, 90)]
     return out + [(1, u, off, 0) for u, off in ((1 - 2 * k / 25, swell(k + 3, 0.004 + 0.009 * k / 25)) for k in range(23, -1, -1))]
 
 
@@ -219,19 +219,23 @@ loft = recipe("loft_bed", "Loft bed", M + "single mattress 0.88 x 1.88 m at 1.60
 
 # ------------------------------------------------------------------ clothes
 def clothes(count, x, y, z, width, long, let=None, when=None, seed="0", lv=NEAR):
-    """Garments on hangers, one behind another along a rod: x: the left end, y: the rod, width: how much of it they fill, long: the longest one."""
-    k = dict(**(let or {}), g=f"i + {seed}", ln=f"({long}) * (0.62 + 0.38 * rand(g * 3 + 1))", hw="0.19 + 0.04 * rand(g * 3 + 2)")
-    at = [f"{x} + ({width}) * (i + 0.5) / ({count})", y, z]
-    return [profile([["-hw", "-ln"], ["hw", "-ln"], [0.215, -0.13, 0.03], [0.05, -0.05], [-0.05, -0.05], [-0.215, -0.13, 0.03]], f"min(0.045, ({width}) / ({count}) * 0.8)", at, CLOTHES, lv, let=k, count=count, when=when, round=0.011, pick=f"floor(rand(g * 3 + 3) * {len(CLOTHES) - 0.01})"),
-            box(0.003, 0.07, 0.003, [at[0], f"{y} - 0.055", at[2]], "steel", NEAR, let=k, count=count, when=when, hide="top bottom")]
+    """Shirts and coats on wooden hangers, one behind another along a rod, each turned a little its own way: x: the left end, y: the rod, width: how much of it they fill, long:
+    the longest one. The shoulders slope, the near sleeve falls in front of the side."""
+    k = dict(**(let or {}), g=f"i + {seed}", ln=f"({long}) * (0.66 + 0.34 * rand(g * 3 + 1))", hw="0.185 + 0.035 * rand(g * 3 + 2)", sl="min(0.6, ln - 0.09)", yaw="-90 + 16 * rand(g * 3 + 4) - 8")
+    own = dict(let=k, count=count, when=when, turn=[0, "yaw", 0])
+    at, thick, hue = [f"{x} + ({width}) * (i + 0.5) / ({count})", y, z], f"min(0.052, ({width}) / ({count}) * 0.72)", dict(pick=f"floor(rand(g * 3 + 3) * {len(CLOTHES) - 0.01})")
+    return [prism(thick, [["-hw - 0.012", "-ln + 0.012"], ["-hw * 0.3", "-ln"], ["hw * 0.45", "-ln + 0.01"], ["hw + 0.012", "-ln"], ["hw - 0.012", "-ln * 0.55"], [0.205, -0.15], [0.17, -0.105], [0.05, -0.062], [-0.05, -0.062], [-0.17, -0.105], [-0.205, -0.15]], at, CLOTHES, lv, round=0.016, **hue, **own),
+            prism(f"({thick}) * 1.12", [[0.128, "-0.06 - sl"], [0.196, "-0.066 - sl"], [0.236, "-0.05 - sl * 0.5"], [0.214, -0.15], [0.172, -0.1], [0.14, -0.17]], at, CLOTHES, lv, round=0.02, **hue, **own),
+            prism(0.014, [[-0.185, -0.112], [0.185, -0.112], [0.045, -0.044], [-0.045, -0.044]], at, "oak_natural", NEAR, **own), box(0.003, 0.055, 0.003, [at[0], f"{y} - 0.05", z], "steel", NEAR, let=k, count=count, when=when, hide="top bottom")]
 
 
 def folded(count, x, y, z, let, when, seed="0", lv=NEAR):
     """Piles of folded clothes: `count` piles of two to four pieces; x, y and `let` speak of k, the number of the pile."""
-    return box("0.27 - 0.03 * rand(i + 5)", 0.034, "0.33 - 0.04 * rand(i + 9)", [x, f"{y} + 0.0355 * (i % 4)", z], CLOTHES, lv, let=dict(k="floor(i / 4)", **let), count=f"({count}) * 4", when=f"({when}) && i % 4 < 2 + rand(k * 7 + {seed}) * 3", pick=f"floor(rand(i * 5 + {seed}) * {len(CLOTHES) - 0.01})", round=0.006)
+    return box("0.27 - 0.03 * rand(i + 5)", 0.034, "0.33 - 0.04 * rand(i + 9)", [x, f"{y} + 0.0355 * (i % 4)", z], CLOTHES, lv, let=dict(k="floor(i / 4)", **let), count=f"({count}) * 4", when=f"({when}) && i % 4 < 2 + rand(k * 7 + {seed}) * 3", pick=f"floor(rand(i * 5 + {seed}) * {len(CLOTHES) - 0.01})", round=0.006, turn=[0, "7 * rand(i * 3 + 2) - 3.5", 0])
 
 
-SHOE = [[-0.13, 0], [0.135, 0], [0.142, 0.028], [0.09, 0.052], [0.03, 0.068], [-0.01, 0.1], [-0.12, 0.092], [-0.135, 0.04]]
+SHOE = [[-0.128, 0], [0.128, 0], [0.138, 0.022], [0.108, 0.046], [0.045, 0.06], [0.0, 0.092], [-0.045, 0.082], [-0.118, 0.094], [-0.134, 0.04]]  # from the side, its toe to +x: toe cap, instep, tongue, collar, heel
+SOLE = [[-0.032, 0.128], [-0.042, 0.06], [-0.036, -0.03], [-0.047, -0.09], [-0.026, -0.14], [0.026, -0.14], [0.047, -0.09], [0.036, -0.03], [0.042, 0.06], [0.032, 0.128]]  # from above, its toe to the front
 
 
 LEATHER = ["leather_black", "leather_brown", "leather_white", "leather_tan", "leather_red"]
@@ -239,7 +243,8 @@ LEATHER = ["leather_black", "leather_brown", "leather_white", "leather_tan", "le
 
 def shoes(pairs, x, y, z, let, when, seed, lv=NEAR):
     """Pairs of shoes, their toes out: x, y and `let` speak of k, the number of the pair."""
-    return profile(SHOE, 0.078, [f"{x} + {sx} * 0.046", y, z], LEATHER, lv, let={"k": "floor(i / 2)", **let}, count=f"({pairs}) * 2", when=when, round=0.012, pick=f"floor(rand(k * 3 + {seed}) * 4.99)")
+    own = dict(let={"k": "floor(i / 2)", **let}, count=f"({pairs}) * 2", when=when)
+    return [upright(SOLE, 0.018, [f"{x} + {sx} * 0.05", y, z], "graphite", NEAR, **own), profile(SHOE, 0.084, [f"{x} + {sx} * 0.05", f"{y} + 0.012", z], LEATHER, lv, round=0.03, pick=f"floor(rand(k * 3 + {seed}) * 4.99)", **own)]
 
 
 # ------------------------------------------------------------------ bedside table
@@ -266,7 +271,7 @@ wardrobe = recipe("wardrobe", "Wardrobe", M + "wardrobe 55 to 65 cm deep and 2.0
                  clothes("nc * ng", "-w / 2 + 0.038 + 0.05 * c_", "ry", "(bd - d) / 2", "(cw - 0.05) * nc", "ry - y0 - 0.1", let=dict(c_="floor(i / ng)"), when="c_ % 2 == 0"),
                  box("cw - 0.02", 0.016, "bd - 0.04", ["-w / 2 + 0.018 + cw * (floor(i / nh) + 0.5) - 0.001", "y0 + (h - y0) * (i % nh + 1) / (nh + 1)", "(bd - d) / 2 - 0.005"], "body", NEAR, count="nc * nh", when="floor(i / nh) % 2 == 1", hide="left right", grain="x"), box("cw - 0.02", 0.016, "bd - 0.04", ["-w / 2 + 0.018 + cw * (i + 0.5) - 0.001", "ry + 0.07", "(bd - d) / 2 - 0.005"], "body", NEAR, count="nc", when="i % 2 == 0", hide="left right", grain="x"),
                  folded("nc * nh * 2", "-w / 2 + 0.018 + cw * (floor(k / (nh * 2)) + 0.5) + (k % 2 == 0 ? -1 : 1) * min(0.17, cw / 4)", "y0 + 0.0005 + (sh_ == 0 ? 0 : (h - y0) * sh_ / (nh + 1) + 0.016)", "(bd - d) / 2 + 0.03", dict(sh_="floor(k / 2) % nh"), when="floor(k / (nh * 2)) % 2 == 1 && cw > 0.6")]),
-    dict(nc="max(1, round(w / 0.85))", cw="(w - 0.036) / nc", nd="nc * 2", ns="max(2, round(w / 0.95))", bd="slide_ == 0 ? d - 0.021 : d - 0.075", y0="low ? 0.36 : 0.072", nh="max(3, round((h - y0) / 0.38))", ng="max(5, round(cw / 0.075))", ry="min(h - 0.13, y0 + 1.62)"),
+    dict(nc="max(1, round(w / 0.85))", cw="(w - 0.036) / nc", nd="nc * 2", ns="max(2, round(w / 0.95))", bd="slide_ == 0 ? d - 0.021 : d - 0.075", y0="low ? 0.36 : 0.072", nh="max(3, round((h - y0) / 0.38))", ng="max(5, round(cw / 0.095))", ry="min(h - 0.13, y0 + 1.62)"),
     over=0.035, clear=dict(front=0.75), today=dict(kind="wardrobe", set=dict(w=1.6, d=0.6, h=2.0)), moving=[{**swing, "when": "slide_ == 0"}, dict(id="glide", name=two("Portas de correr", "Sliding doors"), kind="slide", axis=[1, 0, 0], each="ns", open="(i % 2 == 0 && i < ns - 1 ? 1 : -1) * ((w - 0.036) / ns - 0.02)", seconds=1, when="slide_ == 1"), {**pull_out, "when": "low"}], anchors=[anchor("open", "stand", [0, 0, "d / 2 + 0.5"], 180)], facts=[fact("doors", "Portas", "Doors", "slide_ == 0 ? nd : ns"), fact("rail", "Cabideiro", "Hanging rail", "ceil(nc / 2) * cw", "m")])
 
 # ------------------------------------------------------------------ walk-in closet
@@ -305,7 +310,7 @@ def led(long, x, z):
 
 closet = recipe("walk_in_closet", "Walk-in closet", M + "modules of 60 cm to 1.00 m by 45 to 60 cm deep, long hanging rail at 1.75 m or more, two short ones with 1.00 m each, a shelf every 30 to 40 cm, a shoe shelf every 18 to 25 cm", ["w", "h", "leg == 0 ? d : side"], [W(2.7, 1.2, 6), D(0.5, 0.4, 0.65), H(2.3, 2.0, 3.0), choice("leg", "Formato", "Shape", "straight", ("straight", "Reto", "Straight"), ("left", "Em L à esquerda", "L to the left"), ("right", "Em L à direita", "L to the right")), length("side", "Comprimento da perna do L", "Length of the L", 2.1, 1.5, 5, "z", at=["leg == 1 ? -w / 2 + d / 2 : w / 2 - d / 2", 0.4, "side / 2"], when="leg > 0"), length("bay", "Largura de cada módulo", "Module width", 0.9, 0.6, 1.1), ratio("full", "Roupas", "Clothes", 0.85), switch("led_", "Luz embutida", "Built-in light", True), CABINET("oak_natural"), stuff("back_m", "Fundo", "Back", "lacquer_graphite", WOODS), FRONT("lacquer_graphite", "Frente das gavetas", "Drawer fronts"), METAL("iron_black", "Metais", "Metalwork")],
     [bays("w", 0, "zb", 0, "nm", "drawer"), led("w", 0, "zb"), on("leg == 1", across(bays("side - d - 0.002", "d / 2 + 0.001", "-w / 2 + d / 2", 1, "nw", "drawer_side") + [led("side - d - 0.002", "d / 2 + 0.001", "-w / 2 + d / 2")])), on("leg == 2", across(bays("side - d - 0.002", "d / 2 + 0.001", "-w / 2 + d / 2", 1, "nw", "drawer_side") + [led("side - d - 0.002", "d / 2 + 0.001", "-w / 2 + d / 2")], -1))],
-    dict(zb="leg == 0 ? 0 : -side / 2 + d / 2", each="max(bay, (w + (leg > 0 ? side - d : 0)) / 10)", nm="max(1, round(w / each))", nw="leg > 0 ? max(1, round((side - d) / each)) : 1", dh="0.6", ns1="max(3, round((h - 0.7) / 0.36))", piles="(leg > 0 ? nm + nw : nm) > 8 ? 1 : 2", ng="max(5, round(bay / (piles == 1 ? 0.12 : 0.085)))", ns2="max(5, round((h - 0.1) / (piles == 1 ? 0.29 : 0.24))) - 1"), over=0.03, clear=dict(front=0.8), moving=[dict(id="drawer", name=two("Gavetas", "Drawers"), kind="slide", axis=[0, 0, 1], each="nm * 3", open="d * 0.7", seconds=0.6, when="floor(i / 3) % 4 == 1"), dict(id="drawer_side", name=two("Gavetas da perna do L", "Drawers of the L"), kind="slide", axis=["leg == 2 ? -1 : 1", 0, 0], each="nw * 3", open="d * 0.7", seconds=0.6, when="leg > 0 && (floor(i / 3) + 1) % 4 == 1")],
+    dict(zb="leg == 0 ? 0 : -side / 2 + d / 2", each="max(bay, (w + (leg > 0 ? side - d : 0)) / 10)", nm="max(1, round(w / each))", nw="leg > 0 ? max(1, round((side - d) / each)) : 1", dh="0.6", ns1="max(3, round((h - 0.7) / 0.36))", piles="(leg > 0 ? nm + nw : nm) > 8 ? 1 : 2", ng="max(5, round(bay / (piles == 1 ? 0.13 : 0.1)))", ns2="max(5, round((h - 0.1) / (piles == 1 ? 0.29 : 0.24))) - 1"), over=0.03, clear=dict(front=0.8), moving=[dict(id="drawer", name=two("Gavetas", "Drawers"), kind="slide", axis=[0, 0, 1], each="nm * 3", open="d * 0.7", seconds=0.6, when="floor(i / 3) % 4 == 1"), dict(id="drawer_side", name=two("Gavetas da perna do L", "Drawers of the L"), kind="slide", axis=["leg == 2 ? -1 : 1", 0, 0], each="nw * 3", open="d * 0.7", seconds=0.6, when="leg > 0 && (floor(i / 3) + 1) % 4 == 1")],
     lights=[dict(at=["(i - 1) * w / 3", "h - 0.06", "zb + d / 2"], lumens="w * 250", kelvin=3500, count="led_ ? 3 : 0"), dict(at=["(leg == 2 ? 1 : -1) * (w / 2 - d)", "h - 0.06", "d / 2"], lumens="side * 600", kelvin=3500, when="led_ && leg > 0")], anchors=[anchor("open", "stand", ["leg == 0 ? 0 : leg == 1 ? d / 2 : -d / 2", 0, "zb + d / 2 + 0.6"], 180)], facts=[fact("bays", "Módulos", "Modules", "nm + (leg > 0 ? nw : 0)"), fact("long", "Frente de armários", "Storage front", "w + (leg > 0 ? side - d : 0)", "m")])
 
 # ------------------------------------------------------------------ vanity

@@ -63,7 +63,7 @@ def drawer_box(x, y, z, w, h, long, moves, m="lacquer_white", **k):
 
 def units(n, x0, ew, y0, y1, z, deep, q, style="style", low=False, pane=None, door="door", drawer="drawer", when=None, reach=None):
     """The fronts of n modules `ew` wide from x0, between y0 and y1. q(u): what module u has: 0 doors, 1 a drawer over doors, 2 three drawers, else nothing.
-    `pair`, a name of the recipe, says whether a module has two doors, and where not, the single doors of two neighbours open from the middle; z: the back of the fronts; `low`: the handles at the foot of the doors (wall cabinets); `reach`: at that height (tall ones). Gives (parts, moving)."""
+    `pair`, a name of the recipe, says whether a module has two doors, and where not, two single doors side by side open from the middle, as those of a wardrobe; z: the back of the fronts; `low`: the handles at the foot of the doors (wall cabinets); `reach`: at that height (tall ones). Gives (parts, moving)."""
     dh = "0.165"
     lw = f"(({ew}) / (pair ? 2 : 1))"
     rest = f"(({y1}) - ({y0}) - {dh})"
@@ -71,9 +71,9 @@ def units(n, x0, ew, y0, y1, z, deep, q, style="style", low=False, pane=None, do
     has = both(when, "q_ == 0 || q_ == 1", f"pair || s_ == 0")
     x = v(x0, f"({ew}) * u", f"{lw} * (s_ + 0.5)")
     parts = leaves(f"({n}) * 2", x, y0, z, lw, f"top_ - ({y0})", door, let, has, style, pane)
-    parts += on(has, handles(f"({n}) * 2", v(x, f"((pair ? s_ : u % 2) == 0 ? 1 : -1) * ({lw} / 2 - 0.032)"), reach or (v(y0, 0.13) if low else "top_ - 0.13"), v(z, 0.018), door, True, more=let))
-    at = lambda i_: v(x0, f"({ew}) * floor(i / 2)", f"(pair ? {lw} * (i % 2) * 2 : ({ew}) * (floor(i / 2) % 2))" if i_ else 0)
-    moving = [dict(id=door, name=two("Portas", "Doors"), kind="hinge", axis=[0, 1, 0], each=f"({n}) * 2", when=both(when, f"{q('floor(i / 2)')} == 0 || {q('floor(i / 2)')} == 1", f"pair || i % 2 == 0"), at=[at(True), 0, v(z, 0.018)], open=f"(({n}) > 1 ? 84 : 100) * ((pair ? i % 2 : floor(i / 2) % 2) == 0 ? -1 : 1)", seconds=0.7)]  # two doors that swing from one upright must not meet
+    parts += on(has, handles(f"({n}) * 2", v(x, f"((pair ? s_ : ({n}) == 2 && u == 1 ? 1 : 0) == 0 ? 1 : -1) * ({lw} / 2 - 0.032)"), reach or (v(y0, 0.13) if low else "top_ - 0.13"), v(z, 0.018), door, True, more=let))
+    at = lambda i_: v(x0, f"({ew}) * floor(i / 2)", f"(pair ? {lw} * (i % 2) * 2 : (({n}) == 2 && i == 2 ? ({ew}) : 0))" if i_ else 0)
+    moving = [dict(id=door, name=two("Portas", "Doors"), kind="hinge", axis=[0, 1, 0], each=f"({n}) * 2", when=both(when, f"{q('floor(i / 2)')} == 0 || {q('floor(i / 2)')} == 1", f"pair || i % 2 == 0"), at=[at(True), 0, v(z, 0.018)], open=f"(pair && ({n}) > 1 ? 84 : 100) * ((pair ? i % 2 == 0 : !(({n}) == 2 && i == 2)) ? -1 : 1)", seconds=0.7)]  # two doors that swing from one upright must not meet
     if drawer:
         own = lambda per: dict(u=f"floor(i / {per * 3})", r_=f"floor(i / {per}) % 3", q_=q(f"floor(i / {per * 3})"), hh=f"r_ == 2 ? {dh} : {rest} / 2", yy=f"({y0}) + r_ * {rest} / 2")
         is_ = both(when, "q_ == 2 || (q_ == 1 && r_ == 2)")
@@ -292,7 +292,7 @@ microwave = recipe("microwave", "Microwave", M + "20 to 32 litres: 45 to 54 cm w
 rim = "(form == 2 ? 0.06 : form == 1 ? 0.07 : 0.05)"
 lamps = "(i - (spots - 1) / 2) * (w - 0.16) / max(1, spots - 1)"
 hood = recipe("hood", "Range hood", M + "width equal to or greater than that of the cooker (60, 75, 90 or 120 cm), 65 to 75 cm above the burners, duct of 15 to 25 cm up to the ceiling; island one, 5 to 10 cm larger; slim one 6 to 8 cm high", ["w", "form == 2 ? 0.12 : h", "d"], [W(0.9, 0.6, 1.8), D(0.5, 0.4, 0.9), H(0.95, 0.5, 1.6, "Altura até o forro", "Height to the ceiling", when="form != 2"),
-    choice("form", "Modelo", "Model", "pyramid", ("pyramid", "Chaminé inclinada", "Sloped chimney"), ("tee", "Chaminé reta", "Straight chimney"), ("slim", "Slim, sob o armário", "Slim, under a cabinet")), switch("island", "De ilha", "Island", False, "form != 2"), switch("lit", "Luz", "Lights", True), BODY(), stuff("duct", "Duto", "Duct", "steel_brushed", "metal paint", "form != 2")],
+    choice("form", "Modelo", "Model", "pyramid", ("pyramid", "Chaminé inclinada", "Sloped chimney"), ("tee", "Chaminé reta", "Straight chimney"), ("slim", "Slim, sob o armário", "Slim, under a cabinet")), switch("island", "De ilha", "Island", False, "form != 2"), switch("lit", "Luz", "Lights", True), BODY("steel_satin"), stuff("duct", "Duto", "Duct", "steel_satin", "metal paint", "form != 2")],
     [box("w", rim, 0.012, [0, 0, f"{sg} * (d / 2 - 0.006)"], "front", ALL, count=2, round=0.0015), box(0.012, rim, "d - 0.024", [f"{sg} * (w / 2 - 0.006)", 0, 0], "front", ALL, count=2, round=0.0015, hide="front back"),
      # filters in their frame, a hand above the rim's foot, and the lamps before them
      box("w - 0.024", 0.006, "d - 0.024", [0, 0.022, 0], "steel_brushed", ALL, hide="left right front back"), box("(w - 0.09) / cells - 0.012", 0.006, "d - 0.19", ["(i - (cells - 1) / 2) * (w - 0.09) / cells", 0.0165, -0.045], "inox_dark", MID, count="cells"), box("(w - 0.09) / cells - 0.03", 0.004, 0.008, ["(i % cells - (cells - 1) / 2) * (w - 0.09) / cells", 0.0135, "-d / 2 + 0.07 + (d - 0.24) * floor(i / cells) / 9"], "steel_brushed", NEAR, count="cells * 10", hide="left right"),

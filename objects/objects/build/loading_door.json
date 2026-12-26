@@ -7,7 +7,7 @@
  "box": ["w + 0.8", "h + 0.32", "wall + 2 * h + 0.2"],
  "cut": {"w": "w", "h": "h"},
  "clear": {"front": 3, "back": "h"},
- "below": 0.5,
+ "below": 0.51,
  "over": 0.06,
  "loose": true,
  "params": [
@@ -43,7 +43,10 @@
   {"shape": "box", "size": [0.45, "h + 0.3", "shelter"], "at": ["(i == 0 ? -1 : 1) * (w / 2 + 0.175)", 0, "wall / 2 + shelter / 2"], "count": "shelter > 0.05 ? 2 : 0", "round": 0.02, "grain": "y", "material": "rubber", "levels": [0, 2]},
   {"shape": "box", "size": ["w - 0.1", 0.5, "shelter"], "at": [0, "h - 0.2", "wall / 2 + shelter / 2"], "when": "shelter > 0.05", "round": 0.02, "material": "rubber", "levels": [0, 2]},
   {"shape": "box", "size": [0.06, "h - 0.4", 0.006], "at": ["(i == 0 ? -1 : 1) * (w / 2 + 0.05)", 0.15, "wall / 2 + max(shelter, 0.02) + 0.003"], "count": "marks ? 2 : 0", "material": "safety_yellow", "levels": [0, 1]},
-  {"shape": "box", "size": [0.2, 0.45, 0.12], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.25)", "-0.5", "wall / 2 + 0.06"], "count": 2, "round": 0.012, "material": "rubber", "levels": [0, 1]},
+  {"shape": "box", "size": ["w + 0.8", 0.5, 0.08], "at": [0, -0.502, "wall / 2 + 0.04"], "joined": true, "material": "concrete_fair", "levels": [0, 2]},
+  {"shape": "box", "size": ["w + 0.8", 0.1, 0.008], "at": [0, -0.104, "wall / 2 + 0.084"], "material": "galvanised", "levels": [0, 1]},
+  {"shape": "box", "size": [0.2, 0.45, 0.12], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.25)", -0.48, "wall / 2 + 0.146"], "count": 2, "round": 0.012, "material": "rubber", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.014, 0.008, 0.014], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.25)", "-0.15 - 0.24 * floor(i / 2)", "wall / 2 + 0.208"], "count": 4, "turn": [90, 0, 0], "material": "steel", "levels": [0, 0]},
   {"shape": "box", "size": [0.03, 0.08, 0.02], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.02)", "0.1 + 0.16 * floor(i / 2)", "wall / 2 + 0.005"], "count": "marks && shelter <= 0.05 ? min(60, 2 * floor((h - 0.2) / 0.16)) : 0", "material": "safety_yellow", "levels": [0, 0]}
  ],
  "moving": [

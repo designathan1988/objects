@@ -14,7 +14,7 @@ ty, tz = P("q", "sl == 2 ? 0.076 : 0.045 + 0.062 * floor(e / 2)", "sh")
 gy, gz = P("q + rl / 2 - 0.01", "0.15", 0.05)
 dy, dz = P("0", "-0.011", 0.018)
 HEAPS = ["food_meat", "food_crust", "food_crust", "food_leaf", "food_crust", "food_leaf", "food_crust"]  # the shade between the fruit
-HEAPS = ["heap_apples", "heap_bananas", "heap_carrots", "heap_greens", "heap_oranges", "heap_cucumbers", "food_potato"]  # what lies under the top layer
+HEAPS = ["heap_apples", "heap_bananas", "heap_carrots", "heap_greens", "heap_oranges", "heap_cucumbers", "heap_potatoes"]  # what lies under the top layer
 ON_HEAP = "(0.1 + 1.28 * (0.25 - u / (cw - 0.03) * u / (cw - 0.03)) * (0.25 - s / (rl - 0.03) * s / (rl - 0.03)))"  # how high the heap is at (u, s)
 QUINCUNX = dict(u="(k < 2 ? k - 0.5 : k > 2 ? k - 3.5 : 0) * cw * 0.5 + 0.03 * (rand(i + 3) - 0.5)", s="(k < 2 ? 1 : k > 2 ? -1 : 0) * rl * 0.23 + 0.05 * (rand(i + 4) - 0.5)")  # four and one between them
 
@@ -23,7 +23,7 @@ def top_layer(kind, many, u, s, up, make):
     """The things that lie on the heap of one kind, `up` above its surface; make(x, y, z, let) draws them."""
     own = dict(c=f"floor(i / {many})", k=f"i % {many}", **CR, u=u, s=s, top_=f"{ON_HEAP} + {up}")
     y, z = P("q + s", "top_")
-    return on(f"kd == {kind}", [make("x + u", y, z, dict(let=own, count=f"crates * {many}"))])
+    return on(f"kd == {kind} && (crates < 25 || row < rows - 1)", [make("x + u", y, z, dict(let=own, count=f"crates * {many}"))])  # the largest stands show their back row as a plain heap
 
 
 ROUND_FRUIT = [[0.042, -0.004], [0.037, 0.018], [0.022, 0.034], [0, 0.04]]  # no bend sharper than the mesher smooths

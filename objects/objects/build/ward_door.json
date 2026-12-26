@@ -23,8 +23,9 @@
   {"id": "cs", "is": "0.05"},
   {"id": "g", "is": "0.003"},
   {"id": "top", "is": "h"},
+  {"id": "way", "is": "0"},
   {"id": "lt", "is": "0.045"},
-  {"id": "zl", "is": "0"},
+  {"id": "zl", "is": "-(wall / 2 - lt / 2)"},
   {"id": "tot", "is": "w - 2 * fj - 3 * g"},
   {"id": "la", "is": "w < 1.5 ? min(0.9, tot - 0.3) : tot / 2"},
   {"id": "lb", "is": "tot - la"},
@@ -35,19 +36,21 @@
   {"shape": "box", "size": ["w - 2 * fj", "fj", "wall"], "at": [0, "h - fj", 0], "round": 0.002, "hide": ["left", "right"], "grain": "x", "material": "frame", "levels": [0, 2]},
   {"shape": "box", "size": ["cs", "h + cs - 0.013", 0.012], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 + cs / 2 - 0.012)", 0, "(i < 2 ? 1 : -1) * (wall / 2 + 0.006)"], "count": 4, "round": 0.0025, "hide": ["bottom"], "grain": "y", "material": "frame", "levels": [0, 2]},
   {"shape": "box", "size": ["w - 0.024", "cs", 0.012], "at": [0, "h - 0.012", "(i == 0 ? 1 : -1) * (wall / 2 + 0.006)"], "count": 2, "round": 0.0025, "hide": ["left", "right"], "grain": "x", "material": "frame", "levels": [0, 2]},
-  {"shape": "box", "let": [{"id": "wk", "is": "i == 0 ? la : lb"}, {"id": "cx", "is": "i == 0 ? -w / 2 + fj + g + la / 2 : w / 2 - fj - g - lb / 2"}], "size": ["wk", "lh", "lt"], "at": ["cx", 0.008, 0], "count": 2, "round": 0.002, "moves": "leaf", "material": "leaf", "levels": [0, 2]},
-  {"shape": "box", "size": ["(i < 2 ? la : lb) - 0.02", "kick", 0.0015], "at": ["i < 2 ? -w / 2 + fj + g + la / 2 : w / 2 - fj - g - lb / 2", 0.012, "(i % 2 == 0 ? 1 : -1) * (lt / 2 + 0.0008)"], "count": "kick > 0.02 ? 4 : 0", "moves": "leaf", "material": "metal", "levels": [0, 1]},
-  {"shape": "box", "size": ["(i < 2 ? la : lb) - 0.06", 0.12, 0.022], "at": ["i < 2 ? -w / 2 + fj + g + la / 2 : w / 2 - fj - g - lb / 2", 0.82, "(i % 2 == 0 ? 1 : -1) * (lt / 2 + 0.011)"], "count": "rail ? 4 : 0", "round": 0.006, "moves": "leaf", "material": "wall_blue", "levels": [0, 1]},
-  {"shape": "box", "size": [0.09, 0.28, 0.0025], "at": ["(i < 2 ? -1 : 1) * 0.08 + (la - lb) / 2", 1.0, "(i % 2 == 0 ? 1 : -1) * (lt / 2 + 0.0013)"], "count": 4, "round": 0.0012, "moves": "leaf", "material": "metal", "levels": [0, 0]},
-  {"shape": "box", "size": ["(i == 0 ? la : lb) * 0.3", 0.75, "lt + 0.003"], "at": ["i == 0 ? -w / 2 + fj + g + la / 2 : w / 2 - fj - g - lb / 2", 1.15, 0], "count": "vision == 2 ? 2 : 0", "hide": ["left", "right", "top", "bottom"], "moves": "leaf", "material": "glass_smoke", "levels": [0, 2]},
-  {"shape": "cyl", "size": [0.13, "lt + 0.004", 0.13], "at": ["i == 0 ? -w / 2 + fj + g + la / 2 : w / 2 - fj - g - lb / 2", "1.55 - lt / 2 - 0.002", 0], "count": "vision == 1 ? 2 : 0", "turn": [90, 0, 0], "moves": "leaf", "material": "glass_smoke", "levels": [0, 2]},
-  {"shape": "lathe", "points": [[0.128, "-lt / 2 - 0.004"], [0.148, "-lt / 2 - 0.004"], [0.148, "lt / 2 + 0.004"], [0.128, "lt / 2 + 0.004"]], "at": ["i == 0 ? -w / 2 + fj + g + la / 2 : w / 2 - fj - g - lb / 2", 1.55, 0], "count": "vision == 1 ? 2 : 0", "turn": [90, 0, 0], "moves": "leaf", "material": "metal", "levels": [0, 0]},
-  {"shape": "cyl", "size": [0.0085, 0.12, 0.0085], "at": ["(i < 3 ? -1 : 1) * (w / 2 - fj - 0.002)", "0.16 + (i % 3) * (lh - 0.45) / 2", "lt / 2 + 0.004"], "count": 6, "material": "metal", "levels": [0, 0]},
-  {"shape": "box", "size": ["(i == 0 ? la : lb) - 0.02", "kick", "lt + 0.003"], "at": ["i == 0 ? -w / 2 + fj + g + la / 2 : w / 2 - fj - g - lb / 2", 0.012, 0], "count": "kick > 0.02 ? 2 : 0", "hide": ["left", "right", "top", "bottom"], "moves": "leaf", "material": "metal", "levels": [2, 2]},
-  {"shape": "box", "size": ["(i == 0 ? la : lb) - 0.06", 0.12, "lt + 0.044"], "at": ["i == 0 ? -w / 2 + fj + g + la / 2 : w / 2 - fj - g - lb / 2", 0.82, 0], "count": "rail ? 2 : 0", "hide": ["left", "right"], "moves": "leaf", "material": "wall_blue", "levels": [2, 2]}
+  {"shape": "box", "size": [0.012, "top - fj", 0.03], "at": ["(i == 0 ? -1 : 1) * (w / 2 - fj - 0.006)", 0, "zl - (way == 0 ? -1 : 1) * (lt / 2 + 0.016)"], "count": 2, "hide": ["top", "bottom"], "grain": "y", "material": "frame", "levels": [0, 0]},
+  {"shape": "box", "size": ["w - 2 * fj", 0.012, 0.03], "at": [0, "top - fj - 0.012", "zl - (way == 0 ? -1 : 1) * (lt / 2 + 0.016)"], "hide": ["left", "right"], "grain": "x", "material": "frame", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "wk", "is": "i == 0 ? la : lb"}, {"id": "cx", "is": "i == 0 ? -w / 2 + fj + g + la / 2 : w / 2 - fj - g - lb / 2"}], "size": ["wk", "lh", "lt"], "at": ["cx", 0.008, "zl"], "count": 2, "round": 0.002, "moves": "leaf", "material": "leaf", "levels": [0, 2]},
+  {"shape": "box", "size": ["(i < 2 ? la : lb) - 0.02", "kick", 0.0015], "at": ["i < 2 ? -w / 2 + fj + g + la / 2 : w / 2 - fj - g - lb / 2", 0.012, "zl + (i % 2 == 0 ? 1 : -1) * (lt / 2 + 0.0008)"], "count": "kick > 0.02 ? 4 : 0", "moves": "leaf", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["(i < 2 ? la : lb) - 0.06", 0.12, 0.022], "at": ["i < 2 ? -w / 2 + fj + g + la / 2 : w / 2 - fj - g - lb / 2", 0.82, "zl + (i % 2 == 0 ? 1 : -1) * (lt / 2 + 0.011)"], "count": "rail ? 4 : 0", "round": 0.006, "moves": "leaf", "material": "wall_blue", "levels": [0, 1]},
+  {"shape": "box", "size": [0.09, 0.28, 0.0025], "at": ["(i < 2 ? -1 : 1) * 0.08 + (la - lb) / 2", 1.0, "zl + (i % 2 == 0 ? 1 : -1) * (lt / 2 + 0.0013)"], "count": 4, "round": 0.0012, "moves": "leaf", "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": ["(i == 0 ? la : lb) * 0.3", 0.75, "lt + 0.003"], "at": ["i == 0 ? -w / 2 + fj + g + la / 2 : w / 2 - fj - g - lb / 2", 1.15, "zl"], "count": "vision == 2 ? 2 : 0", "hide": ["left", "right", "top", "bottom"], "moves": "leaf", "material": "glass_smoke", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.13, "lt + 0.004", 0.13], "at": ["i == 0 ? -w / 2 + fj + g + la / 2 : w / 2 - fj - g - lb / 2", "1.55 - lt / 2 - 0.002", "zl"], "count": "vision == 1 ? 2 : 0", "turn": [90, 0, 0], "moves": "leaf", "material": "glass_smoke", "levels": [0, 2]},
+  {"shape": "lathe", "points": [[0.128, "-lt / 2 - 0.004"], [0.148, "-lt / 2 - 0.004"], [0.148, "lt / 2 + 0.004"], [0.128, "lt / 2 + 0.004"]], "at": ["i == 0 ? -w / 2 + fj + g + la / 2 : w / 2 - fj - g - lb / 2", 1.55, "zl"], "count": "vision == 1 ? 2 : 0", "turn": [90, 0, 0], "moves": "leaf", "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.0085, 0.12, 0.0085], "at": ["(i < 3 ? -1 : 1) * (w / 2 - fj - 0.002)", "0.16 + (i % 3) * (lh - 0.45) / 2", "-wall / 2 - 0.004"], "count": 6, "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": ["(i == 0 ? la : lb) - 0.02", "kick", "lt + 0.003"], "at": ["i == 0 ? -w / 2 + fj + g + la / 2 : w / 2 - fj - g - lb / 2", 0.012, "zl"], "count": "kick > 0.02 ? 2 : 0", "hide": ["left", "right", "top", "bottom"], "moves": "leaf", "material": "metal", "levels": [2, 2]},
+  {"shape": "box", "size": ["(i == 0 ? la : lb) - 0.06", 0.12, "lt + 0.044"], "at": ["i == 0 ? -w / 2 + fj + g + la / 2 : w / 2 - fj - g - lb / 2", 0.82, "zl"], "count": "rail ? 2 : 0", "hide": ["left", "right"], "moves": "leaf", "material": "wall_blue", "levels": [2, 2]}
  ],
  "moving": [
-  {"id": "leaf", "name": {"pt": "Folhas", "en": "Leaves"}, "kind": "hinge", "axis": [0, 1, 0], "each": 2, "at": ["(i == 0 ? -1 : 1) * (w / 2 - fj - g / 2)", 0, 0], "open": "(i == 0 ? 1 : -1) * 92", "seconds": 1}
+  {"id": "leaf", "name": {"pt": "Folhas", "en": "Leaves"}, "kind": "hinge", "axis": [0, 1, 0], "each": 2, "at": ["(i == 0 ? -1 : 1) * (w / 2 - fj - g / 2)", 0, "-wall / 2"], "open": "(i == 0 ? 1 : -1) * 90", "seconds": 1}
  ],
  "anchors": [
   {"id": "push", "kind": "hand", "at": ["(la - lb) / 2 - 0.08", 1.1, "(i == 0 ? 1 : -1) * 0.1"], "face": "i == 0 ? 180 : 0", "count": 2}

@@ -23,13 +23,14 @@ def toys(many, x, y, z, yaw, s, shift=0, hang=False):
     m = lambda *v: [round(q * s, 4) for q in v]
     b = lambda size, at, mat, lv=NEAR, rd=0, **k: box(*m(*size), [f"{SIDE} * {m(at[0])[0]}" if "count" in k else m(at[0])[0], *m(*at[1:])], mat, lv, round=m(rd)[0] or None, **k)
     own, tint = dict(pick=f"k * 5 + {shift}"), dict(pick=f"k + {shift}")
-    arm, leg, bent = ((0.055, 0.12, 0.055), (0.098, 0.035, 0.03)), ((0.066, 0.06, 0.12), (0.055, 0.0, 0.105)), [-30, 0, 0]
+    rod_ = lambda q: [m(q * co(22.5 + 45 * e), q * si(22.5 + 45 * e)) for e in range(8)]
+    arm, leg, legs = (0.13, (0.100, 0.085, 0.045), [-55, 0, 0]), (0.13, (0.052, 0.034, 0.105), None), ((0.066, 0.06, 0.12), (0.055, 0.0, 0.105))
     if hang:
-        arm, leg, bent = ((0.055, 0.13, 0.055), (0.105, 0.02, 0.01)), ((0.064, 0.12, 0.066), (0.048, -0.085, 0.01)), None
+        arm, leg, legs = (0.14, (0.102, 0.075, 0.015), [-80, 0, 0]), (0.14, (0.047, -0.030, 0.01), [-90, 0, 0]), ((0.064, 0.12, 0.066), (0.048, -0.085, 0.01))
     parts = [
-        b((0.17, 0.18, 0.14), (0, 0, 0), PLUSH, MID, 0.045, **own), b((0.155, 0.142, 0.135), (0, 0.155, 0.012), PLUSH, MID, 0.045, **own), b((0.10, 0.11, 0.02), (0, 0.035, 0.064), "plush_white", NEAR, hide="back"), b((0.068, 0.052, 0.045), (0, 0.178, 0.082), "plush_white", NEAR, 0.006), b((0.024, 0.018, 0.014), (0, 0.209, 0.105), "plastic_black", NEAR, hide="back"), b((0.017, 0.019, 0.010), (0.036, 0.236, 0.078), "plastic_black", NEAR, count=2, hide="back"),
+        b((0.17, 0.18, 0.14), (0, 0, 0), PLUSH, MID, 0.062, **own), b((0.155, 0.142, 0.135), (0, 0.155, 0.012), PLUSH, MID, 0.062, **own), prism(*m(0.02), rod_(0.055), [0, *m(0.088, 0.064)], "plush_white", NEAR), b((0.068, 0.052, 0.045), (0, 0.178, 0.082), "plush_white", NEAR, 0.006), b((0.024, 0.018, 0.014), (0, 0.209, 0.105), "plastic_black", NEAR, hide="back"), b((0.017, 0.019, 0.010), (0.036, 0.236, 0.078), "plastic_black", NEAR, count=2, hide="back"),
         prism(*m(0.035), [m(0.034 * co(q * 45 + 22.5), 0.034 * si(q * 45 + 22.5)) for q in range(8)], [f"{SIDE} * {m(0.062)[0]}", *m(0.292, 0.005)], PLUSH, NEAR, count=2, when=BEAR, **own), b((0.036, 0.135, 0.022), (0.036, 0.275, 0.0), PLUSH, NEAR, 0.010, count=2, when=BUNNY, **own), b((0.12, 0.045, 0.03), (0, 0.285, 0.0), PLUSH, [1, 1], when=BEAR, **own), b((0.10, 0.135, 0.022), (0, 0.275, 0.0), PLUSH, [1, 1], when=BUNNY, **own),
-        b(*arm, PLUSH, NEAR, 0.006, count=2, turn=bent, **own), b(*leg, PLUSH, NEAR, 0.006, count=2, **own), b((0.17, *leg[0][1:]), (0, *leg[1][1:]), PLUSH, [1, 1], **own), b((0.09, 0.034, 0.03), (0, 0.140, 0.070), DEEP, NEAR, 0.006, **tint),
+        *[prism(*m(long), rod_(thick), [f"{SIDE} * {m(at[0])[0]}", *m(*at[1:])], PLUSH, NEAR, count=2, turn=turned, **own) for (long, at, turned), thick in ((arm, 0.029), (leg, 0.035))], b((0.17, *legs[0][1:]), (0, *legs[1][1:]), PLUSH, [1, 1], **own), b((0.09, 0.034, 0.03), (0, 0.140, 0.070), DEEP, NEAR, 0.006, **tint),
     ]
     if hang:
         parts.append(b((0.008, 0.20, 0.008), (0, 0.29, -0.01), "steel", NEAR))
@@ -94,7 +95,7 @@ XW, XS = "0 - w * 0.17", "w * 0.23"
 CORNERS = [f"{TWO} * (w / 2 - 0.12)", f"(i < 2 ? {FZ} - 0.10 : {BZ} + 0.10)"]
 half_disc = lambda r, n: [[round(r * co(180 * q / n), 4), round(r * si(180 * q / n), 4)] for q in range(n + 1)]
 booth = [
-    box("w", 0.08, DEPTH, [0, YF - 0.08, MIDDLE], "tread_dark", MID), both(box(0.09, 0.14, f"{DEPTH} - 0.1", [f"{SIDE} * w * 0.36", 0.24, MIDDLE], "graphite", NEAR)),
+    box("w - 0.1", 0.08, f"{DEPTH} - 0.1", [0, YF - 0.08, MIDDLE], "tread_dark", MID), both(box(0.09, 0.14, f"{DEPTH} - 0.1", [f"{SIDE} * w * 0.36", 0.24, MIDDLE], "graphite", NEAR)),
     prism(0.04, skirt, [0, 0, f"{FZ} - 0.02"], "pa", ALL), prism(0.04, skirt, [0, 0, f"{BZ} + 0.02"], "pc", ALL), box("w", 2.80 - YC + 0.06, 0.04, [0, YC - 0.06, f"{BZ} + 0.02"], "pc", ALL),
     [[cyl(0.29, 0.20, [f"{XW} + {x}", 0.19, z], "rubber", MID, turn=[90, 0, 0], round=0.02), prism(0.21, star(0.17, 0.17, 8), [f"{XW} + {x}", 0.29, z], "steel_brushed", NEAR), prism(0.22, star(0.05, 0.05, 5), [f"{XW} + {x}", 0.29, z], "graphite", NEAR)] for x in (-0.335, 0.335) for z in (f"{FZ} - 0.17", f"{BZ} + 0.17")],
     # painted sides in stripes; jacks on timber
@@ -124,7 +125,7 @@ moved = lambda parts, x: [{**p, "at": [f"{p['at'][0]} + {x}", *p["at"][1:]]} for
 LEFT, RIGHT = "0 - (w / 2 - 0.27 + 0.30) / 2", "(w / 2 - 0.27 + 0.30) / 2"  # the middle of what lies between the target and the bulbs at the end
 board = [
     prism(0.12, [["0 - w / 2", H0], ["w / 2", H0], ["w / 2", "h - 0.10"], [0, "h"], ["0 - w / 2", "h - 0.10"]], [0, 0, f"{FZ} - 0.02"], "pc", ALL), prism(0.02, [["0 - w / 2 + 0.27", H0 + 0.05], ["w / 2 - 0.27", H0 + 0.05], ["w / 2 - 0.27", "h - 0.34"], [0, "h - 0.25"], ["0 - w / 2 + 0.27", "h - 0.34"]], [0, 0, f"{FZ} + 0.05"], "pd", MID),
-    lamps([*both(box(0.24, "0.24 * floor((h - 3.02) / 0.24)", 0.03, [f"{SIDE} * (w / 2 - 0.13)", H0 + 0.07, f"{FZ} + 0.055"], "bulbs_party", MID, hide="back top bottom left right")), *both(box("0.24 * floor((w / 2 - 0.02) / 0.24)", 0.24, 0.03, [f"{SIDE} * w / 4", "h - 0.31", f"{FZ} + 0.058"], "bulbs_warm", MID, turn=[0, 0, f"0 - {SIDE} * rake"], hide="back top bottom left right"))]),
+    lamps([*[q for x in (0.07, 0.19) for q in both(box(0.12, "0.24 * floor((h - 3.02) / 0.24) + 0.12", 0.03, [f"{SIDE} * (w / 2 - {x})", H0 + 0.05, f"{FZ} + 0.055"], "bulbs_party", MID, hide="back top bottom left right"))], *[q for y in (0.18, 0.30) for q in both(box("0.24 * floor((w / 2 - 0.02) / 0.24 - 0.5) + 0.12", 0.12, 0.03, [f"{SIDE} * w / 4", f"h - {y}", f"{FZ} + 0.058"], "bulbs_warm", MID, turn=[0, 0, f"0 - {SIDE} * rake"], hide="back top bottom left right"))]]),
     moved(strokes("SHOOTING", 0.245, 0, "h - 0.65", f"{FZ} + 0.085", "pa", 0.027, MID), LEFT), moved(strokes("GALLERY", 0.245, 0, "h - 0.65", f"{FZ} + 0.085", "pa", 0.027, MID), RIGHT), box("w / 2 - 0.70", 0.24, 0.02, [f"{TWO} * (w / 2 + 0.03) / 2", "h - 0.65", f"{FZ} + 0.07"], "pa", FAR, count=2),
     [prism(0.014, star(r, r, 14), [0, "h - 0.55", f"{FZ} + {0.066 + 0.005 * q:.3f}"], m, MID if q < 3 else NEAR) for q, (r, m) in enumerate(((0.250, "enamel_night"), (0.230, "pd"), (0.175, "pa"), (0.120, "pd"), (0.068, "pa"), (0.024, "pb")))],
     both([box(0.05, "h - 2.95", 0.05, [f"{SIDE} * w * 0.30", 2.85, f"{FZ} - 0.12"], "metal", NEAR), bar(0.02, [[0, "h - 0.20", f"{FZ} - 0.10"], [0, 2.85, f"{FZ} - 1.0"]], [f"{SIDE} * w * 0.30", 0, 0], "metal", NEAR)]),

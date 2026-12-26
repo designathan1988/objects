@@ -141,7 +141,7 @@ def wall_side(k):
     glazed = f"{span} > 0.35"
     return [block(span, "low", "t", uc, 0.12, off, "body", joined=True, grain="z", hide="left right bottom"), block(span, "hc - 2.1", "t", uc, 2.22, off, "body", joined=True, grain="z", hide="left right"), block(span, "wh", "t", uc, "0.12 + low", off, "body", when=f"!({glazed})", joined=True, grain="z", hide="left right"),
             *on(glazed, [block(f"{span} + 0.06", 0.03, "t + 0.05", uc, "0.116 + low", f"{off} + 0.012", "concrete_fair", MID, round=0.004), block(span, 0.04, 0.06, uc, "i == 0 ? 0.146 + low : 2.18", off, "frame", ALL, count=2, round=0.002, hide="left right"),
-                         block(0.04, "wh - 0.106", 0.06, f"{uc} + (i == 2 ? 0 : {sg} * ({span} / 2 - 0.02))", "0.186 + low", off, "frame", MID, count=f"{span} > 1 ? 3 : 2", round=0.002, hide="top bottom"),
+                         block(0.04, "wh - 0.106", 0.06, f"{uc} + (i == 2 ? 0 : {sg} * ({span} / 2 - 0.02))", "0.186 + low", off, "frame", MID, count=2 if k == 0 else f"{span} > 1 ? 3 : 2", round=0.002, hide="top bottom"),
                          *([block(f"({span} - 0.08) / 2 + 0.03", "wh - 0.104", 0.008, f"{sg} * ({span} - 0.08) / 4", "0.185 + low", f"{off} + (i == 0 ? 0.016 : -0.016)", "glass", count=2, hide="left right top bottom", moves="pane"), block(0.03, "wh - 0.106", 0.014, "i == 0 ? 0.012 : -0.012", "0.186 + low", f"{off} + (i == 0 ? 0.016 : -0.016)", "frame", NEAR, count=2, hide="top bottom", moves="pane")] if k == 0 else [block(f"{span} - 0.076", "wh - 0.104", 0.008, uc, "0.185 + low", off, "glass", hide="left right top bottom")])])]
 
 

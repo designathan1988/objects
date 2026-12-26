@@ -18,5 +18,6 @@
  "tea_cups": {"spin": 0.12, "disc": 0.24, "cup": 0.36},
  "octopus_ride": {"spin": 0.15, "eccentric": 0.15, "arm_up": 1, "arm_back": 0.15, "rock": 0.15, "strut_up": 1, "strut_back": 0.15, "barrel": 0.15, "rod_up": 1, "rod_back": 0.15, "plunger": 0.15, "cross": 0.15},
  "tagada": {"run": 0.12, "lean": 1, "jolt1": 0.12, "jolt2": 0.12, "roll": 0.12},
- "carousel": {"spin": 0.27, "horse": 0.4, "crank": 0.4}
+ "carousel": {"spin": 0.27, "horse": 0.4, "crank": 0.4},
+ "shooting_gallery": {"ducks": 0.05, "ducks_lean": 1, "ducks_tip": 0.2, "hares": 0.05, "hares_lean": 1, "hares_tip": 0.2, "wheel": 0.1}
 }
