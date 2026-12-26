@@ -16,8 +16,8 @@
  "bridge_suspension": [
   [{"w": 60, "d": 7, "h": 5, "tall": 9, "gap": 5}, "60 m"],
   [{"w": 90, "tall": 14, "form": "beams", "steel": "lacquer_blue"}, "90 m, cross beams"],
-  [{}, "130 m, as it comes"],
-  [{"w": 180, "tall": 28, "steel": "bridge_green"}, "180 m"],
+  [{"w": 130, "tall": 20, "steel": "bridge_green"}, "130 m"],
+  [{}, "190 m, as it comes"],
   [{"w": 260, "tall": 40, "h": 16, "gap": 9, "d": 14}, "260 m"],
   [{"w": 360, "tall": 60, "h": 24, "gap": 12, "d": 20, "steel": "graphite"}, "360 m"]]
 }}
