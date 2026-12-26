@@ -49,8 +49,8 @@
   {"shape": "box", "size": [0.36, 0.26, 0.02], "at": ["-w / 2 + mw * (i + 0.5)", 1.05, "d * 0.08"], "count": "machines", "material": "screen", "today": "only"}
  ],
  "moving": [
-  {"id": "cash", "name": {"pt": "Saída de dinheiro", "en": "Cash shutter"}, "kind": "slide", "axis": [0, 1, 0], "each": "machines", "open": 0.036, "seconds": 0.4},
-  {"id": "notes", "name": {"pt": "Notas", "en": "Notes"}, "kind": "slide", "axis": [0, 0, 1], "each": "machines", "open": 0.07, "seconds": 0.8}
+  {"id": "cash", "name": {"pt": "Saída de dinheiro", "en": "Cash shutter"}, "kind": "slide", "axis": [0, 1, 0], "each": "machines", "open": 0.036, "seconds": 1.2},
+  {"id": "notes", "name": {"pt": "Notas", "en": "Notes"}, "kind": "track", "level": true, "axis": [0, 0, 1], "at": [0, 0, 0], "each": "machines", "path": [[0, 0, 0.07], [0, 0, 0]], "start": "sqrt(pow(0.07, 2)) / 0.6", "span": 0.01, "open": "-sqrt(pow(0.07, 2)) / 0.6", "seconds": 1.0, "with": "cash"}
  ],
  "lights": [
   {"at": ["-w / 2 + mw * (i + 0.5)", "h - 0.23", "d / 2 - 0.12"], "lumens": 220, "kelvin": 4500, "cone": 120, "count": "machines"}

@@ -16,6 +16,7 @@
   {"id": "foot", "name": {"pt": "Pé", "en": "Foot"}, "type": "choice", "default": "curved", "options": [{"id": "curved", "name": {"pt": "Curvo", "en": "Curved"}}, {"id": "closed", "name": {"pt": "Fechado até o piso", "en": "Closed to the floor"}}]},
   {"id": "ware", "name": {"pt": "Louça", "en": "Ware"}, "type": "material", "kinds": ["ceramic"], "default": "porcelain"},
   {"id": "seat", "name": {"pt": "Assento e tampa", "en": "Seat and lid"}, "type": "material", "kinds": ["paint", "wood", "plastic"], "default": "plastic_china"},
+  {"id": "both", "name": {"pt": "O assento sobe com a tampa", "en": "The seat goes up with the lid"}, "type": "switch", "default": false},
   {"id": "metal", "name": {"pt": "Botão e metais", "en": "Button and fittings"}, "type": "material", "kinds": ["metal", "paint"], "default": "chrome"}
  ],
  "let": [
@@ -91,7 +92,7 @@
  "today": {"kind": "toilet", "set": {"w": 0.45, "d": 0.7, "h": 0.8}},
  "moving": [
   {"id": "lid", "name": {"pt": "Tampa", "en": "Lid"}, "kind": "hinge", "axis": [1, 0, 0], "at": ["0", "sit + 0.001", "(-d / 2 + 0.232)"], "open": -94, "seconds": 0.8},
-  {"id": "seat", "name": {"pt": "Assento", "en": "Seat"}, "kind": "hinge", "axis": [1, 0, 0], "at": ["0", "sit + 0.001", "(-d / 2 + 0.232)"], "open": -94, "seconds": 0.8}
+  {"id": "seat", "name": {"pt": "Assento", "en": "Seat"}, "kind": "hinge", "axis": [1, 0, 0], "at": ["0", "sit + 0.001", "(-d / 2 + 0.232)"], "open": "both ? -94 : 0", "seconds": 0.8, "with": "lid"}
  ],
  "anchors": [
   {"id": "seat", "kind": "sit", "at": [0, "sit", "d / 2 - 0.25"], "face": 0},

@@ -120,8 +120,8 @@ def seat_and_lid(body, hole, zp, x="0"):
     top = body.like(f"({body.at[1]}) - ({zp}) - 0.006", "0.045")
     parts = [plate(top, 0.017, "sit - 0.017", "seat", o="0.003", hole=hole, ho="-0.012", round=0.007, moves="seat"), plate(top, 0.015, "sit + 0.003", "seat", ALL, o="0.001", round=0.007, moves="lid"),
              box(0.036, "sit - rim + 0.014", 0.024, [v(x, f"{sg} * 0.075"), "rim", f"{zp} - 0.012"], "metal", NEAR, count=2, round=0.004), box(0.02, "sit - 0.0175 - rim", 0.012, [v(x, f"{sx} * hw * 0.84"), "rim", f"i < 2 ? {body.at[1]} + 0.07 : {zp} + 0.06"], "rubber", NEAR, count=4, hide="bottom")]
-    move = lambda id, pt, en: dict(id=id, name=two(pt, en), kind="hinge", axis=[1, 0, 0], at=[x, "sit + 0.001", zp], open=-94, seconds=0.8)
-    return parts, [move("lid", "Tampa", "Lid"), move("seat", "Assento", "Seat")]
+    move = lambda id, pt, en, open_=-94, **k: dict(id=id, name=two(pt, en), kind="hinge", axis=[1, 0, 0], at=[x, "sit + 0.001", zp], open=open_, seconds=0.8, **k)
+    return parts, [move("lid", "Tampa", "Lid"), move("seat", "Assento", "Seat", "both ? -94 : 0", **{"with": "lid"})]  # never the seat alone: it would go through the lid
 
 
 def cistern(w, h, y, z, x, **k):
@@ -145,6 +145,7 @@ def hose(x, y, z, top, tx, tz, **k):
 
 
 SEAT = stuff("seat", "Assento e tampa", "Seat and lid", "plastic_china", "paint wood plastic")
+BOTH = switch("both", "O assento sobe com a tampa", "The seat goes up with the lid", False)
 SIT = lambda d, lo, hi: length("sit", "Altura do assento", "Seat height", d, lo, hi, step=0.005)
 FOOT = choice("foot", "Pé", "Foot", "curved", ("curved", "Curvo", "Curved"), ("closed", "Fechado até o piso", "Closed to the floor"))
 FLUSH = lambda d: choice("flush", "Descarga", "Flush", d, ("cistern", "Caixa acoplada", "Close-coupled cistern"), ("valve", "Válvula na parede", "Wall valve"))
@@ -165,7 +166,7 @@ def floor_pan(tip, wall_z, x="0"):
 
 parts, sums, moves = floor_pan("d / 2", "-d / 2")
 toilet = recipe("toilet", "Toilet", M + "close-coupled toilet of 36 to 46 cm by 66 to 78 cm and 76 to 82 cm high, seat at 40-44 cm, waste outlet 30 cm from the wall, flush valve at 1.00-1.10 m", ["flush == 0 ? w : min(w, 2 * hw + 0.01)", "flush == 0 ? h : 1.1", "d"],
-    [W(0.45, 0.36, 0.5), D(0.7, 0.66, 0.8), H(0.8, 0.7, 0.95, "Altura da caixa", "Cistern height", when="flush == 0"), SIT(0.42, 0.36, 0.46), FLUSH("cistern"), FOOT, WARE(), SEAT, CHROME("Botão e metais", "Button and fittings")],
+    [W(0.45, 0.36, 0.5), D(0.7, 0.66, 0.8), H(0.8, 0.7, 0.95, "Altura da caixa", "Cistern height", when="flush == 0"), SIT(0.42, 0.36, 0.46), FLUSH("cistern"), FOOT, WARE(), SEAT, BOTH, CHROME("Botão e metais", "Button and fittings")],
     plain_today(parts, puff("hw * 1.95", 0.4, 0.5, [0, 0, 0.08], "ware"), box(0.22, 0.16, 0.42, [0, 0, -0.04], "ware", round=0.05), box(0.24, 0.1, 0.24, [0, 0.29, -0.2], "ware", round=0.02), puff("hw * 2 + 0.01", 0.03, 0.46, [0, 0.4, 0.11], "seat"), puff("hw * 2", 0.026, 0.45, [0, 0.428, 0.11], "seat"), box("w - 0.012", "h - 0.43", 0.17, [0, 0.396, "-d / 2 + 0.097"], "ware", round=0.04), box("w", 0.03, 0.18, [0, "h - 0.034", "-d / 2 + 0.097"], "ware", round=0.012), cyl(0.024, 0.004, [0, "h - 0.004", "-d / 2 + 0.097"], "metal")),
     dict(hw="clamp(w * 0.41, 0.165, 0.19)", cw="w - 0.004", ch="h", rim="sit - 0.022", **FEET, **sums), against="inside", clear=dict(front=0.6), today=dict(kind="toilet", set=dict(w=0.45, d=0.7, h=0.8)), moving=moves,
     anchors=[anchor("seat", "sit", [0, "sit", "d / 2 - 0.25"], 0), anchor("stand", "stand", [0, 0, "d / 2 + 0.3"], 180), anchor("flush", "hand", [0, "flush == 0 ? h : 1.04", "flush == 0 ? -d / 2 + 0.1 : -d / 2 + 0.02"], 0), anchor("water", "water", [0, 0.18, "-d / 2"], 0)], facts=[fact("sit", "Altura do assento", "Seat height", "sit", "m")])
@@ -173,7 +174,7 @@ toilet = recipe("toilet", "Toilet", M + "close-coupled toilet of 36 to 46 cm by 
 bowl, sums, body, hole = pan("d2", "d - 0.301", hung="1")
 tops, moves = seat_and_lid(body, hole, "(d2 - d + 0.058)")
 toilet_wall = recipe("toilet_wall", "Wall-hung toilet", M + "wall-hung toilet of 35 to 38 cm by 50 to 58 cm, seat at 40-48 cm, flush plate at 1.00-1.10 m, casing 12 to 20 cm deep and 1.00 to 1.30 m high", ["panel ? wide : w", "h", "d + deep"],
-    [W(0.37, 0.34, 0.4, "Largura da bacia", "Bowl width"), D(0.53, 0.5, 0.6, "Profundidade da bacia", "Bowl depth"), H(1.15, 1, 1.4, "Altura do conjunto", "Height of the set"), SIT(0.42, 0.38, 0.5), switch("panel", "Painel com caixa embutida", "Panel with hidden cistern", True), length("wide", "Largura do painel", "Panel width", 0.8, 0.5, 1.6, when="panel"), WARE(), SEAT, stuff("face", "Painel", "Panel", "lacquer_sage", "paint wood stone", "panel"), CHROME("Placa de descarga", "Flush plate")],
+    [W(0.37, 0.34, 0.4, "Largura da bacia", "Bowl width"), D(0.53, 0.5, 0.6, "Profundidade da bacia", "Bowl depth"), H(1.15, 1, 1.4, "Altura do conjunto", "Height of the set"), SIT(0.42, 0.38, 0.5), switch("panel", "Painel com caixa embutida", "Panel with hidden cistern", True), length("wide", "Largura do painel", "Panel width", 0.8, 0.5, 1.6, when="panel"), WARE(), SEAT, BOTH, stuff("face", "Painel", "Panel", "lacquer_sage", "paint wood stone", "panel"), CHROME("Placa de descarga", "Flush plate")],
     [bowl, tops, wall_valve("0", "h - 0.16", "d2 - d", w="0.24", h="0.16"),
      on("panel", [box("wide", "h - 0.026", "deep - 0.001", [0, 0, "-(d + deep) / 2 + deep / 2"], "face", ALL, round=0.002, grain="y"), box("wide + 0.012", 0.025, "deep + 0.011", [0, "h - 0.025", "-(d + deep) / 2 + deep / 2 + 0.0055"], "face", ALL, round=0.003, grain="x")]),
      plate(body, 0.24, "rim - 0.24", "ware", FAR, o="-0.01")],
@@ -196,7 +197,7 @@ parts, sums, moves = floor_pan("d / 2 - 0.5", "-d / 2", xb)
 hb, face = "(flush == 0 ? 0.89 : 0.75)", f"{s_} * (w / 2 - 0.0035)"
 stand = f"{s_} * (w / 2 - 0.0625)"
 toilet_accessible = recipe("toilet_accessible", "Accessible toilet", "NBR 9050: rim of the bowl at 43-45 cm and at most 46 cm with the seat; bars of 80 cm at 75 cm above the floor beside and behind (up to 89 cm over a close-coupled cistern), vertical bar of 70 cm placed 30 cm in front of the bowl, tube of 3 to 4.5 cm at least 4 cm from the wall; axis of the bowl 40 cm from the face of the bar; transfer space of 80 cm by 1.20 m", ["w", 1.55, "d"],
-    [W(1, 1, 1.3, "Largura, da parede lateral à ponta da barra", "Width, from the side wall to the end of the bar"), D(1.2, 1.16, 1.3), SIT(0.46, 0.43, 0.46), choice("side", "Parede lateral", "Side wall", "left", ("left", "À esquerda", "Left"), ("right", "À direita", "Right")), FLUSH("valve"), switch("post", "Barra vertical", "Vertical bar", True), WARE(), SEAT, METAL("steel_brushed", "Barras e metais", "Bars and fittings")],
+    [W(1, 1, 1.3, "Largura, da parede lateral à ponta da barra", "Width, from the side wall to the end of the bar"), D(1.2, 1.16, 1.3), SIT(0.46, 0.43, 0.46), choice("side", "Parede lateral", "Side wall", "left", ("left", "À esquerda", "Left"), ("right", "À direita", "Right")), FLUSH("valve"), switch("post", "Barra vertical", "Vertical bar", True), WARE(), SEAT, BOTH, METAL("steel_brushed", "Barras e metais", "Bars and fittings")],
     [parts, rail(0.0175, [[face, 0.75, "d / 2 - 0.8 + 0.04"], [stand, 0.75, "d / 2 - 0.8 + 0.04"], [stand, 0.75, "d / 2 - 0.04"], [face, 0.75, "d / 2 - 0.04"]]),
      rail(0.0175, [[f"{s_} * (w / 2 - 0.18 + 0.04)", hb, "-d / 2 + 0.0035"], [f"{s_} * (w / 2 - 0.18 + 0.04)", hb, "-d / 2 + 0.0625"], [f"{s_} * (-w / 2 + 0.06)", hb, "-d / 2 + 0.0625"], [f"{s_} * (-w / 2 + 0.06)", hb, "-d / 2 + 0.0035"]]),
      rail(0.0175, [[face, 0.88, "d / 2 - 0.2"], [stand, 0.88, "d / 2 - 0.2"], [stand, 1.51, "d / 2 - 0.2"], [face, 1.51, "d / 2 - 0.2"]], when="post")],

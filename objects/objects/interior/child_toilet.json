@@ -17,6 +17,7 @@
   {"id": "face", "name": {"pt": "Figura na tampa", "en": "Picture on the lid"}, "type": "choice", "default": "frog", "options": [{"id": "none", "name": {"pt": "Sem", "en": "None"}}, {"id": "frog", "name": {"pt": "Sapo", "en": "Frog"}}, {"id": "whale", "name": {"pt": "Baleia", "en": "Whale"}}]},
   {"id": "ware", "name": {"pt": "Louça", "en": "Ware"}, "type": "material", "kinds": ["ceramic"], "default": "porcelain"},
   {"id": "seat", "name": {"pt": "Assento e tampa", "en": "Seat and lid"}, "type": "material", "kinds": ["paint", "wood", "plastic"], "default": "lacquer_sage"},
+  {"id": "both", "name": {"pt": "O assento sobe com a tampa", "en": "The seat goes up with the lid"}, "type": "switch", "default": false},
   {"id": "metal", "name": {"pt": "Botão e metais", "en": "Button and fittings"}, "type": "material", "kinds": ["metal", "paint"], "default": "chrome"}
  ],
  "let": [
@@ -102,7 +103,7 @@
  "today": {"kind": "child_toilet", "set": {"w": 0.38, "d": 0.55, "h": 0.62}},
  "moving": [
   {"id": "lid", "name": {"pt": "Tampa", "en": "Lid"}, "kind": "hinge", "axis": [1, 0, 0], "at": ["0", "sit + 0.001", "(-d / 2 + 0.2)"], "open": -94, "seconds": 0.8},
-  {"id": "seat", "name": {"pt": "Assento", "en": "Seat"}, "kind": "hinge", "axis": [1, 0, 0], "at": ["0", "sit + 0.001", "(-d / 2 + 0.2)"], "open": -94, "seconds": 0.8}
+  {"id": "seat", "name": {"pt": "Assento", "en": "Seat"}, "kind": "hinge", "axis": [1, 0, 0], "at": ["0", "sit + 0.001", "(-d / 2 + 0.2)"], "open": "both ? -94 : 0", "seconds": 0.8, "with": "lid"}
  ],
  "anchors": [
   {"id": "seat", "kind": "sit", "at": [0, "sit", "d / 2 - 0.2"], "face": 0},

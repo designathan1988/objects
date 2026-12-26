@@ -100,9 +100,9 @@
   {"shape": "prism", "size": [0.0014], "points": [[-0.0211, 0.0787], [-0.0595, 0.0122], [-0.0747, 0.021], [-0.0708, -0.033], [-0.0221, -0.0094], [-0.0373, -0.0006], [-0.0061, 0.0534]], "at": [0, "ys * 0.55", "d / 2 - 0.0142"], "when": "(sign) && (kind == 2)", "material": "road_paint", "levels": [0, 1]}
  ],
  "moving": [
-  {"id": "lid", "name": {"pt": "Tampa", "en": "Lid"}, "kind": "hinge", "axis": [1, 0, 0], "each": "kind == 1 ? 0 : 1", "at": [0, "kind == 0 ? yt + 0.012 : h - 0.052", "kind == 0 ? -d / 2 + 0.066 : -d / 2 + 0.012"], "open": -105, "seconds": 0.8},
+  {"id": "lid", "name": {"pt": "Tampa", "en": "Lid"}, "kind": "hinge", "axis": [1, 0, 0], "each": "kind == 1 ? 0 : 1", "at": [0, "kind == 0 ? yt + 0.012 : h - 0.052", "kind == 0 ? -d / 2 + 0.066 : -d / 2 + 0.012"], "open": -105, "seconds": "kind == 2 ? 2 : 0.8"},
   {"id": "bucket", "name": {"pt": "Balde", "en": "Bucket"}, "kind": "hinge", "axis": [1, 0, 0], "each": "kind == 1 ? 1 : 0", "at": [0, "yb + bh * 0.62", "zk"], "open": 115, "seconds": 1.2},
-  {"id": "bucket", "name": {"pt": "Balde", "en": "Bucket"}, "kind": "slide", "axis": [0, 1, 0], "each": "kind == 2 ? 1 : 0", "open": "ys + 0.1", "seconds": 1.5}
+  {"id": "bucket", "name": {"pt": "Balde", "en": "Bucket"}, "kind": "track", "level": true, "axis": [0, 0, 1], "at": [0, 0, 0], "each": "kind == 2 ? 1 : 0", "path": [[0, "ys + 0.1", 0], [0, 0, 0]], "start": "sqrt(pow(ys + 0.1, 2)) / 0.4", "span": 0.01, "open": "-sqrt(pow(ys + 0.1, 2)) / 0.4", "seconds": 1.0, "with": "lid"}
  ],
  "anchors": [
   {"id": "throw", "kind": "hand", "at": [0, "kind == 0 ? yt : h - 0.12", "d / 2"], "face": 180}

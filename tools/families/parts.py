@@ -1,6 +1,7 @@
 """What furniture and equipment share: cabinets, fronts that open, worktops, basins and taps, chairs, cushions, castors, screens, goods.
 Every position is a formula or a number. Functions that move something give (parts, moving). `k` counts copies; `more` adds a part's own sums."""
 import math
+import re
 
 from lib import *
 
@@ -55,6 +56,28 @@ def handles(n, x, y, z, moves, upright, pull="pull", m="metal", long="0.14", mor
     rod = [[0, f"-({long}) / 2", 0], [0, f"-({long}) / 2", 0.028], [0, f"({long}) / 2", 0.028], [0, f"({long}) / 2", 0]] if upright else [[f"-({long}) / 2", 0, 0], [f"-({long}) / 2", 0, 0.028], [f"({long}) / 2", 0, 0.028], [f"({long}) / 2", 0, 0]]
     return [bar(0.0045, rod, [x, y, z], m, NEAR, let=l, count=n, when=f"{pull} == 0", moves=moves), lathe([[0, 0], [0.006, 0], [0.006, 0.012], [0.014, 0.018], [0.014, 0.026], [0, 0.028]], [x, y, z], m, NEAR, let=l, count=n, when=f"{pull} == 1", turn=[90, 0, 0], moves=moves),
             box("0.012" if upright else long, long if upright else "0.012", "0.0012", [x, v(y, f"-({long}) / 2") if upright else v(y, -0.006), v(z, 0.0003)], "shadow_gap", NEAR, let=l, count=n, when=f"{pull} == 2", moves=moves)]
+
+
+def after(id, name, way, lead, wait=0.8, each=1, when=None, seconds=1.0, **k):
+    """What stands behind a door, a lid or a shutter and slides out with it: it has no button of its own, stays where it is until `lead` is `wait`
+    of its way open, and then comes out by `way` (x, y, z). A moving thing past the end of its path rests there: so the path is run from out to in, backwards."""
+    far = " + ".join(f"pow({q}, 2)" for q in way if q != 0)
+    whole = f"sqrt({far}) / {round(1 - wait, 3)}"
+    return dict(id=id, name=two(*name), kind="track", level=True, axis=[0, 0, 1], at=[0, 0, 0], each=each, path=[list(way), [0, 0, 0]], start=whole, span=0.01, open=f"-{whole}", seconds=seconds, **{"with": lead}, **({"when": when} if when else {}), **k)
+
+
+def behind_all(parts, id, leaves, things):
+    """For `after` behind several leaves that open one by one: `id` gets `leaves` empty copies before its `things` ones, so that no single leaf
+    brings out what stands behind another. A thing's own number, in the moving part's formulas, is then `i - leaves`."""
+    out = []
+    for p in flat_list(parts):
+        if p.get("moves") == id:
+            shift = lambda x: re.sub(r"\bi\b", "i_", x) if isinstance(x, str) else [shift(q) for q in x] if isinstance(x, list) else {k: shift(q) for k, q in x.items()} if isinstance(x, dict) else x
+            own = {k: shift(q) if k in ("size", "at", "turn", "round", "when", "pick", "points", "path", "taper") else q for k, q in p.items() if k != "let"}
+            first = [dict(id="i_", **{"is": f"i - ({leaves}) * ({p['count']}) / max(1, {things})"})]
+            p = {**own, "when": f"i_ >= 0 && ({own.get('when', 1)})", "count": f"({p['count']}) * (1 + ({leaves}) / max(1, {things}))", "let": first + [{**q, "is": shift(q["is"])} for q in p.get("let", [])]}
+        out.append(p)
+    return out
 
 
 def doors(n, x, y, z, w, h, m="front", id="door", name=("Portas", "Doors"), pull="pull", metal="metal", t="0.018", style="flat", glass="glass", high=False, pairs=True, only=None, open_=95, lv=ALL):

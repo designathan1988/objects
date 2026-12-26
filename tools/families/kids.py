@@ -1,7 +1,7 @@
 """interior.kids: cot, changing table, toys, small furniture and small ceramics. Usage: python3 tools/families/kids.py"""
 import re
 
-from bathroom import FEET, SEAT, SIT, SOFT, WARE, basin, column, floor_pan, hose, plate, skin, soft_in
+from bathroom import BOTH, FEET, SEAT, SIT, SOFT, WARE, basin, column, floor_pan, hose, plate, skin, soft_in
 from parts import *
 
 M = "Market sizes: "
@@ -235,7 +235,7 @@ playpen = recipe("playpen", "Playpen", M + "playpen of 1.00 to 2.00 m a side and
 # so short a pan needs its casing cut lower under the bowl, its hinge nearer to the cistern, and a narrow front of rim takes only a small easing
 parts, sums, moves = json.loads(json.dumps(floor_pan("d / 2", "-d / 2")).replace("rim * 0.6", "rim * 0.2").replace("0.232", "0.2").replace('"round": 0.011', '"round": 0.005').replace('"round": 0.007', '"round": 0.004'))
 child_toilet = recipe("child_toilet", "Children's toilet", M + "children's toilet with the seat at 26-32 cm (3 to 6 years), 30 to 38 cm wide by 50 to 60 cm, close-coupled cistern up to 60-65 cm, axis 30 cm from the side wall", ["flush == 0 ? w : 2 * hw + 0.02", "flush == 0 ? h : 1.1", "d"],
-    [W(0.38, 0.34, 0.42), D(0.55, 0.54, 0.64), H(0.62, 0.56, 0.72, "Altura da caixa", "Cistern height", when="flush == 0"), SIT(0.3, 0.26, 0.34), choice("flush", "Descarga", "Flush", "cistern", ("cistern", "Caixa acoplada", "Close-coupled cistern"), ("valve", "Válvula na parede", "Wall valve")), choice("face", "Figura na tampa", "Picture on the lid", "frog", ("none", "Sem", "None"), ("frog", "Sapo", "Frog"), ("whale", "Baleia", "Whale")), WARE(), {**SEAT, "default": "lacquer_sage"}, METAL("chrome", "Botão e metais", "Button and fittings")],
+    [W(0.38, 0.34, 0.42), D(0.55, 0.54, 0.64), H(0.62, 0.56, 0.72, "Altura da caixa", "Cistern height", when="flush == 0"), SIT(0.3, 0.26, 0.34), choice("flush", "Descarga", "Flush", "cistern", ("cistern", "Caixa acoplada", "Close-coupled cistern"), ("valve", "Válvula na parede", "Wall valve")), choice("face", "Figura na tampa", "Picture on the lid", "frog", ("none", "Sem", "None"), ("frog", "Sapo", "Frog"), ("whale", "Baleia", "Whale")), WARE(), {**SEAT, "default": "lacquer_sage"}, BOTH, METAL("chrome", "Botão e metais", "Button and fittings")],
     plain_today([parts,
      # an animal inlaid in the lid, and the two pads a child holds on to
      on("face == 1", [prism(0.0022, [["-0.055", 0, 0, 0.042], [0.055, 0, 0, 0.042]], [0, "lid_", "zl"], "safety_green", ALL, turn=[-90, 0, 0], moves="lid"), cyl(0.021, 0.0032, [f"{sg} * 0.034", "lid_ - 0.0011", "zl - 0.036"], "safety_green", MID, count=2, moves="lid"), cyl(0.012, 0.0044, [f"{sg} * 0.034", "lid_ - 0.0011", "zl - 0.036"], "pack_cream", MID, count=2, moves="lid"), cyl(0.006, 0.0056, [f"{sg} * 0.034", "lid_ - 0.0011", "zl - 0.034"], "ebony", NEAR, count=2, moves="lid"), prism(0.0034, [["-0.03", 0, 0, 0.012], [0.03, 0, 0, "-0.007"]], [0, "lid_", "zl + 0.012"], "pack_rose", NEAR, turn=[-90, 0, 0], moves="lid")]),

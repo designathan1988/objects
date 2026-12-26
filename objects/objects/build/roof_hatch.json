@@ -44,7 +44,7 @@
   {"shape": "tube", "path": [[-0.1, 0, 0], [-0.1, -0.05, 0], [0.1, -0.05, 0], [0.1, 0, 0]], "at": [0, "h - 0.062", "cd / 2 - (dome ? 0.05 : 0.2)"], "radius": 0.008, "bend": 0.02, "moves": "lid", "material": "metal", "levels": [0, 0]},
   {"shape": "box", "size": [0.05, "h - 0.12", 0.012], "at": ["(i == 0 ? -1 : 1) * 0.21", 0.004, "-cd / 2 + 0.14"], "count": 2, "material": "metal", "levels": [0, 1]},
   {"shape": "cyl", "size": [0.012, 0.42, 0.012], "at": [0, "(0.04 + 0.25 * i) - (0.42) / 2", "-cd / 2 + 0.14"], "turn": [0, 0, 90], "count": "max(1, floor((h - 0.14) / 0.25) + 1)", "material": "metal", "levels": [0, 1]},
-  {"shape": "cyl", "size": ["0.016 + 0.004 * (2 - i)", "h - 0.13", "0.016 + 0.004 * (2 - i)"], "at": [0, 0.004, "-cd / 2 + 0.1"], "count": 3, "moves": "post", "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["0.016 + 0.004 * (3 - i)", "h - 0.13", "0.016 + 0.004 * (3 - i)"], "at": [0, 0.004, "-cd / 2 + 0.1"], "count": 4, "when": "i > 0", "moves": "post", "material": "metal", "levels": [0, 1]},
   {"shape": "box", "size": [0.03, 0.02, 0.09], "at": [0, "h - 0.128", "-cd / 2 + 0.1"], "moves": "top", "material": "metal", "levels": [0, 0]},
   {"shape": "box", "size": [0.05, 0.05, 0.05], "at": [0, "h * 0.4", "-cd / 2 + 0.1"], "round": 0.004, "material": "steel", "levels": [0, 0]},
   {"shape": "cyl", "size": [0.019, 1.09, 0.019], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.02)", 0.012, "(i < 2 ? -1 : 1) * (d / 2 - 0.02)"], "count": 4, "material": "metal", "levels": [0, 2], "when": "guard"},
@@ -53,8 +53,8 @@
   {"shape": "tube", "path": [["-w / 2 + 0.03", 1.02, 0], ["-w / 4", 0.93, 0], [0, 0.9, 0], ["w / 4", 0.93, 0], ["w / 2 - 0.03", 1.02, 0]], "at": [0, 0, "d / 2 - 0.02"], "radius": 0.006, "material": "steel", "levels": [0, 1], "when": "guard"}
  ],
  "moving": [
-  {"id": "lid", "name": {"pt": "Tampa", "en": "Lid"}, "kind": "hinge", "axis": [1, 0, 0], "each": 1, "at": [0, "h - 0.085", "-cd / 2 - 0.03"], "open": -80, "seconds": 1.6},
-  {"id": "post", "name": {"pt": "Barra de apoio", "en": "Grab bar"}, "say": {"pt": ["Puxar", "Recolher"], "en": ["Pull up", "Lower"]}, "kind": "slide", "axis": [0, 1, 0], "each": 3, "open": "(i + 1) * (h - 0.2)", "seconds": 1},
+  {"id": "lid", "name": {"pt": "Tampa", "en": "Lid"}, "kind": "hinge", "axis": [1, 0, 0], "each": 1, "at": [0, "h - 0.085", "-cd / 2 - 0.03"], "open": -80, "seconds": 2.4},
+  {"id": "post", "name": {"pt": "Barra de apoio", "en": "Grab bar"}, "kind": "track", "level": true, "axis": [0, 0, 1], "at": [0, 0, 0], "each": 4, "path": [[0, "max(0.0005, i * (h - 0.2))", 0], [0, 0, 0]], "start": "sqrt(pow(max(0.0005, i * (h - 0.2)), 2)) / 0.3", "span": 0.01, "open": "-sqrt(pow(max(0.0005, i * (h - 0.2)), 2)) / 0.3", "seconds": 1.0, "with": "lid"},
   {"id": "top", "name": {"pt": "Punho", "en": "Grip"}, "on": "lid", "kind": "slide", "axis": [0, 1, 0], "each": 1, "open": 0, "seconds": 1}
  ],
  "anchors": [

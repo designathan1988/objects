@@ -19,6 +19,7 @@
   {"id": "post", "name": {"pt": "Barra vertical", "en": "Vertical bar"}, "type": "switch", "default": true},
   {"id": "ware", "name": {"pt": "Louça", "en": "Ware"}, "type": "material", "kinds": ["ceramic"], "default": "porcelain"},
   {"id": "seat", "name": {"pt": "Assento e tampa", "en": "Seat and lid"}, "type": "material", "kinds": ["paint", "wood", "plastic"], "default": "plastic_china"},
+  {"id": "both", "name": {"pt": "O assento sobe com a tampa", "en": "The seat goes up with the lid"}, "type": "switch", "default": false},
   {"id": "metal", "name": {"pt": "Barras e metais", "en": "Bars and fittings"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed"}
  ],
  "let": [
@@ -95,7 +96,7 @@
  ],
  "moving": [
   {"id": "lid", "name": {"pt": "Tampa", "en": "Lid"}, "kind": "hinge", "axis": [1, 0, 0], "at": ["(side == 0 ? -1 : 1) * (w / 2 - 0.48)", "sit + 0.001", "(-d / 2 + 0.232)"], "open": -94, "seconds": 0.8},
-  {"id": "seat", "name": {"pt": "Assento", "en": "Seat"}, "kind": "hinge", "axis": [1, 0, 0], "at": ["(side == 0 ? -1 : 1) * (w / 2 - 0.48)", "sit + 0.001", "(-d / 2 + 0.232)"], "open": -94, "seconds": 0.8}
+  {"id": "seat", "name": {"pt": "Assento", "en": "Seat"}, "kind": "hinge", "axis": [1, 0, 0], "at": ["(side == 0 ? -1 : 1) * (w / 2 - 0.48)", "sit + 0.001", "(-d / 2 + 0.232)"], "open": "both ? -94 : 0", "seconds": 0.8, "with": "lid"}
  ],
  "anchors": [
   {"id": "seat", "kind": "sit", "at": ["(side == 0 ? -1 : 1) * (w / 2 - 0.48)", "sit", "d / 2 - 0.75"], "face": 0},

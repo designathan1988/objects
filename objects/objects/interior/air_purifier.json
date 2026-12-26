@@ -66,8 +66,8 @@
  ],
  "moving": [
   {"id": "fan", "name": {"pt": "Ventoinha", "en": "Fan"}, "kind": "hinge", "axis": [0, 1, 0], "at": [0, 0, 0], "open": 360, "seconds": 0.9, "loop": true, "when": "form == 0"},
-  {"id": "door", "name": {"pt": "Painel", "en": "Panel"}, "kind": "hinge", "axis": [0, 1, 0], "at": ["-w / 2 + 0.003", 0, "d / 2 - 0.002"], "open": -110, "seconds": 0.7, "when": "form == 1"},
-  {"id": "filter", "name": {"pt": "Filtro", "en": "Filter"}, "kind": "slide", "axis": [0, 0, 1], "open": 0.12, "seconds": 0.6, "when": "form == 1", "say": {"pt": ["Tirar", "Pôr"], "en": ["Take out", "Put in"]}}
+  {"id": "door", "name": {"pt": "Painel", "en": "Panel"}, "kind": "hinge", "axis": [0, 1, 0], "at": ["-w / 2 + 0.003", 0, "d / 2 - 0.002"], "open": -110, "seconds": 1.6, "when": "form == 1"},
+  {"id": "filter", "name": {"pt": "Filtro", "en": "Filter"}, "kind": "track", "level": true, "axis": [0, 0, 1], "at": [0, 0, 0], "each": 1, "path": [[0, 0, 0.12], [0, 0, 0]], "start": "sqrt(pow(0.12, 2)) / 0.16", "span": 0.01, "open": "-sqrt(pow(0.12, 2)) / 0.16", "seconds": 1.0, "with": "door", "when": "form == 1"}
  ],
  "anchors": [
   {"id": "use", "kind": "hand", "at": [0, "h", 0], "face": 180},
