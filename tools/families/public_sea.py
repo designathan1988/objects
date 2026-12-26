@@ -24,16 +24,16 @@ fin = lambda rows, m, lv=NEAR, n=8, steps_=2, **k: body(rows, m, lv, n, steps_, 
 set_ = lambda parts, at, turn, **k: [{**p, "at": list(at), "turn": list(turn), **k} for p in flat_list(parts)]
 
 # ------------------------------------------------------------------ a whale shark, one metre from the nose (+z) to the tips of its tail: the broad flat head, the great side fins, the ridge that ends in the tail
-SPINE = [(0.5, 0.0, 0.004, 0.06, 0.01, 0.012), (0.486, 0.0, 0.004, 0.09, 0.026, 0.022), (0.44, 0.0, 0.004, 0.11, 0.043, 0.036), (0.36, 0.0, 0.002, 0.116, 0.058, 0.05), (0.24, 0.002, 0.0, 0.108, 0.074, 0.06), (0.1, 0.005, 0.0, 0.093, 0.082, 0.06),
+SPINE = [(0.5, 0.0, 0.003, 0.07, 0.015, 0.012), (0.494, 0.0, 0.003, 0.095, 0.029, 0.025), (0.47, 0.0, 0.003, 0.11, 0.041, 0.035), (0.43, 0.0, 0.003, 0.117, 0.05, 0.043), (0.36, 0.0, 0.002, 0.116, 0.058, 0.05), (0.24, 0.002, 0.0, 0.108, 0.074, 0.06), (0.1, 0.005, 0.0, 0.093, 0.082, 0.06),
          (-0.05, 0.006, 0.0, 0.074, 0.072, 0.05), (-0.18, 0.002, 0.004, 0.05, 0.052, 0.036), (-0.29, -0.008, 0.01, 0.028, 0.031, 0.022), (-0.37, -0.02, 0.016, 0.014, 0.019, 0.015)]
-shark = [body([(x, y, z, a, b, c) for z, x, y, a, b, c in SPINE], "shark_skin", ALL, 18, 3), body([(x, y - 0.003, z, a * 0.955, b * 0.3, c * 1.07) for z, x, y, a, b, c in SPINE[1:9]], "shark_belly", NEAR, 14, 2),
+shark = [body([(x, y, z, a, b, c) for z, x, y, a, b, c in SPINE], "shark_skin", ALL, 18, 3), body([(x, y - 0.003, z, a * 0.955, b * 0.3, c * 1.07) for z, x, y, a, b, c in SPINE[2:10]], "shark_belly", NEAR, 14, 2),
          *[fin([(s * 0.085, -0.028, 0.235, 0.014, 0.055, 0.065), (s * 0.14, -0.042, 0.205, 0.011, 0.05, 0.055), (s * 0.2, -0.062, 0.15, 0.007, 0.038, 0.036), (s * 0.245, -0.082, 0.088, 0.003, 0.014, 0.012)], "shark_skin", MID) for s in (1, -1)],
-         fin([(0.006, 0.055, -0.035, 0.011, 0.055, 0.06), (0.006, 0.1, -0.062, 0.007, 0.036, 0.034), (0.006, 0.14, -0.092, 0.003, 0.012, 0.012)], "shark_skin", MID), fin([(0.0, 0.04, -0.205, 0.006, 0.026, 0.028), (0.0, 0.07, -0.228, 0.002, 0.008, 0.01)], "shark_skin"),
+         fin([(0.006, 0.052, -0.06, 0.011, 0.058, 0.062), (0.006, 0.1, -0.088, 0.007, 0.038, 0.036), (0.006, 0.143, -0.12, 0.003, 0.013, 0.012)], "shark_skin", MID), fin([(0.0, 0.04, -0.205, 0.006, 0.026, 0.028), (0.0, 0.07, -0.228, 0.002, 0.008, 0.01)], "shark_skin"),
          fin([(-0.02, 0.018, -0.36, 0.009, 0.026, 0.026), (-0.03, 0.075, -0.4, 0.007, 0.028, 0.027), (-0.042, 0.135, -0.446, 0.004, 0.02, 0.018), (-0.054, 0.19, -0.49, 0.002, 0.006, 0.006)], "shark_skin", MID),
          fin([(-0.02, 0.014, -0.362, 0.008, 0.024, 0.024), (-0.028, -0.034, -0.392, 0.005, 0.021, 0.02), (-0.036, -0.08, -0.425, 0.002, 0.006, 0.006)], "shark_skin", MID),
          *[fin([(s * 0.03, -0.028, -0.135, 0.005, 0.02, 0.022), (s * 0.052, -0.052, -0.158, 0.002, 0.006, 0.008)], "shark_skin") for s in (1, -1)],
          *[rod(0.0016, [[R4(s * a), 0.05, z], [R4(s * (a + 0.013)), 0.022, z + 0.004], [R4(s * (a + 0.004)), -0.014, z + 0.002]], "shark_dark", lv=NEAR, sides=3) for s in (1, -1) for a, z in ((0.099, 0.302), (0.097, 0.286), (0.0945, 0.27), (0.092, 0.254), (0.089, 0.24))],
-         rod(0.0028, [[-0.094, 0.006, 0.473], [-0.062, 0.002, 0.503], [0, 0.0, 0.507], [0.062, 0.002, 0.503], [0.094, 0.006, 0.473]], "shark_dark", lv=NEAR, sides=4), *[body([(s * 0.106, 0.014, 0.4375, 0.0045, 0.0045, 0.0045), (s * 0.106, 0.014, 0.443, 0.0045, 0.0045, 0.0045)], "shark_dark", NEAR, 8, 1) for s in (1, -1)]]
+         rod(0.0028, [[-0.108, 0.0, 0.468], [-0.093, -0.002, 0.491], [-0.055, -0.003, 0.5015], [0.055, -0.003, 0.5015], [0.093, -0.002, 0.491], [0.108, 0.0, 0.468]], "shark_dark", lv=NEAR, sides=4), *[body([(s * 0.1095, 0.016, 0.4395, 0.0052, 0.0052, 0.0052), (s * 0.1095, 0.016, 0.446, 0.0052, 0.0052, 0.0052)], "shark_dark", NEAR, 8, 1) for s in (1, -1)]]
 
 # ------------------------------------------------------------------ a manta ray, one metre from wing to wing: wings that sweep back and curl up, two horns, a whip of a tail
 manta = [body([(0, 0, 0.215, 0.07, 0.01, 0.01), (0, 0, 0.19, 0.098, 0.026, 0.024), (0, 0.002, 0.1, 0.112, 0.042, 0.032), (0, 0.002, -0.02, 0.095, 0.042, 0.026), (0, 0, -0.14, 0.05, 0.024, 0.014), (0, 0, -0.215, 0.016, 0.011, 0.007)], "ray_back", ALL, 14, 2),
@@ -43,10 +43,11 @@ manta = [body([(0, 0, 0.215, 0.07, 0.01, 0.01), (0, 0, 0.19, 0.098, 0.026, 0.024
          *[fin([(s * 0.07, 0.0, 0.195, 0.02, 0.014, 0.012), (s * 0.077, -0.006, 0.245, 0.017, 0.007, 0.007), (s * 0.066, -0.018, 0.29, 0.007, 0.004, 0.004)], "ray_back", NEAR, 8, 1) for s in (1, -1)], rod(0.0035, [[0, 0.0, -0.2], [0.01, -0.004, -0.38], [0.035, 0.0, -0.58]], "ray_back", lv=MID, sides=3)]
 
 # ------------------------------------------------------------------ fish that go round together: a full body, and its fins and tail as one thin sheet
-SWIM = ["fish_silver", "fish_gold", "fish_blue", "fish_jack", "fish_grey", "fish_pale"]
+SWIM = [f"sea_fish_{c}" for c in ("silver", "gold", "blue", "jack", "slate", "pale")]
 FULL = [(0, 0.004, 0.5, 0.012, 0.014, 0.014), (0, 0.002, 0.41, 0.045, 0.066, 0.06), (0, 0, 0.24, 0.074, 0.13, 0.12), (0, 0, 0.02, 0.074, 0.155, 0.15), (0, 0.002, -0.2, 0.045, 0.09, 0.085), (0, 0.004, -0.37, 0.014, 0.034, 0.03)]
 FINS = [(0.25, 0.1), (0.03, 0.225), (-0.21, 0.12), (-0.37, 0.022), (-0.54, 0.19), (-0.46, 0.0), (-0.54, -0.19), (-0.37, -0.02), (-0.21, -0.1), (-0.07, -0.215), (0.05, -0.14), (0.1, 0.0)]
 SMALL = [(0.5, 0.0), (0.24, 0.11), (-0.1, 0.12), (-0.33, 0.03), (-0.5, 0.15), (-0.43, 0.0), (-0.5, -0.15), (-0.33, -0.03), (-0.1, -0.12), (0.24, -0.1)]
+LITTLE = [(0, 0, 0.5, 0.016, 0.02, 0.02), (0, 0, 0.2, 0.052, 0.115, 0.105), (0, 0, -0.14, 0.04, 0.085, 0.08), (0, 0, -0.36, 0.01, 0.024, 0.024), (0, 0, -0.52, 0.003, 0.15, 0.15)]  # one body with its tail, for a shoal
 times_s = lambda pts: [[f"s_ * {a}", f"s_ * {b}"] for a, b in pts]
 
 
@@ -62,15 +63,15 @@ def ball_of_fish(at, r, when):
     """A shoal drawn together into a ball that turns about itself: every fish near, a picture of it from further off."""
     x, y, z = at
     let = lets(q_="360 * rand(i * 3 + 41)", v_="2 * rand(i * 5 + 42) - 1", rr_=f"({r}) * sqrt(1 - v_ * v_) * (0.35 + 0.65 * sqrt(rand(i * 7 + 43)))", s_=f"({r}) * (0.19 + 0.06 * rand(i * 11 + 44))")
-    return [prism("s_ * 0.13", times_s(SMALL), [f"{x} + rr_ * cos(q_)", f"{y} + ({r}) * 0.9 * v_", f"{z} + rr_ * sin(q_)"], ["shoal_", "shoal_pale"], NEAR, let=let, count=170, moves="shoal", when=when, pick="i % 2", turn=[0, "0 - q_ - 90 + 24 * (rand(i) - 0.5)", "16 * (rand(i * 13) - 0.5)"]),
+    return [{**grown([body(LITTLE, ["shoal_", "shoal_pale"], NEAR, 6, 1, hide=["bottom", "top"])], "s_")[0], "at": [f"{x} + rr_ * cos(q_)", f"{y} + ({r}) * 0.9 * v_", f"{z} + rr_ * sin(q_)"], "let": let, "count": 170, "moves": "shoal", "pick": "i % 2", "turn": ["14 * (rand(i * 13) - 0.5)", "0 - q_ + 24 * (rand(i) - 0.5)", 0], **({"when": when} if when else {})},
             part("card", "shoal_card", AFAR, [x, f"{y} - ({r}) * 1.08", z], size=[f"({r}) * 2.2", f"({r}) * 2.2"], picture="shoal", count=2, turn=[0, "i * 90", 0], when=when)]
 
 
 # ------------------------------------------------------------------ the reef: rock as one torn surface, corals as bodies
-def mound(wide, deep, high, seed, m="rock", lv=ALL, rows=(1.0, 0.86, 0.62, 0.36), around=11):
+def mound(wide, deep, high, seed, m="rock", lv=ALL, rows=(1.12, 0.88, 0.62, 0.36), around=11):
     """A heap of rock: rings that shrink towards its top, each point pushed in or out by its own chance."""
     c = random.Random(seed)
-    net, lift = [], (0, 0.42, 0.78, 0.97)
+    net, lift = [], (-0.34, 0.4, 0.78, 0.97)
     for k, (s, y) in enumerate(zip(rows, lift)):
         ring = [(s * c.uniform(0.8, 1.14), y + c.uniform(-0.09, 0.09) * (k > 0)) for _ in range(around)]
         ring.append(ring[0])
@@ -91,7 +92,7 @@ def staghorn(r, seed, m, many=7, up=1.0, bend=0.35, thick=0.034):
     c, out = random.Random(seed), []
     for q in range(many):
         a = 360 * q / many + c.uniform(-20, 20)
-        lean = c.uniform(0.25, 0.95) if q else 0.1
+        lean = c.uniform(0.5, 1.35) if q else 0.12
         way, long = (lean * si(a), up, lean * co(a)), r * c.uniform(0.8, 1.15)
         foot = (0.12 * r * si(a), -0.04, 0.12 * r * co(a))
         out.append(twig(foot, way, long, thick, bend, m))
@@ -139,16 +140,17 @@ REEFS = [  # three heaps with what grows on them, in plain metres
 reef = lambda k, x, z, yaw=0, when=None: [{**p, **({"when": when} if when else {})} for p in posed(REEFS[k], about(1, yaw), (x, 0.26, z))]
 
 
-def cliff(seed=2, across=13, rows=6):
-    """The rock along the far wall: high at both ends, low in the middle, so that the blue stands open there. Points from the sand up and back."""
+def cliff(seed=2, across=17, rows=7):
+    """The rock along the far wall: heaps to the left and to the right that step back in ledges, low in the middle and against the side walls, so that the blue stands open. Points from the sand up and back."""
     c, net = random.Random(seed), []
+    heap = lambda u, at, wide: math.exp(-((u - at) / wide) ** 2)
+    tops = [0.07 + 0.3 * heap(u, -0.74, 0.24) + 0.21 * heap(u, 0.8, 0.22) + 0.06 * heap(u, 0.25, 0.2) + c.uniform(-0.03, 0.04) for u in [2 * q / (across - 1) - 1 for q in range(across)]]
     for r in range(rows):
         t = r / (rows - 1)
         for q in range(across):
-            u = 2 * q / (across - 1) - 1
-            top = 0.1 + 0.44 * abs(u) ** 2.2 * (1.15 if u < 0 else 0.8) + c.uniform(-0.04, 0.05)
-            out = (1 - t) ** 1.4 * (0.12 + 0.17 * abs(u) ** 1.5) + c.uniform(-0.022, 0.022) * (0 < r < rows - 1)
-            net.append([f"w * {R4(u * 0.497)}", f"0.2 + h * {R4(top * t ** 0.8 if 0 < r else 0)}", f"0 - d / 2 + 0.05 + d * {R4(max(0, out))}"])
+            u, ledge = 2 * q / (across - 1) - 1, 0.05 * math.sin(9.4 * t + 2.1 * q) * (0 < r < rows - 1)
+            out = (1 - t) ** 1.1 * (0.1 + 0.62 * tops[q]) + ledge + c.uniform(-0.03, 0.03) * (0 < r < rows - 1)
+            net.append([f"w * {R4(u * 0.498 + c.uniform(-0.012, 0.012) * (0 < q < across - 1))}", f"0.2 + h * {R4(tops[q] * t ** 0.75 if r else -0.02)}", f"0 - d / 2 + 0.05 + d * {R4(max(0, out))}"])
     return shell(across, net, 0.03, [0, 0, 0], "rock", ALL, steps=2, grain="z", hide=["back", "bottom", "left", "right"])
 
 
@@ -167,14 +169,15 @@ s2, m2 = school("fish_b", "nb_", "w * 0.26", "h * 0.4", "0 - d * 0.04", "min(d *
 s3, m3 = school("fish_c", "many", "0", "(ht + h) / 2 + 0.05", "0", "min(w, d) * 0.42", "min(0.34, h * 0.06)", 38, ("Peixes", "Fish"), "form == 1 && many > 0", 40)
 s3 = [{**p, "at": [p["at"][0], "(ht + h) / 2 + 0.05 + (rand(i * 11 + 45) - 0.5) * (h - ht) * 0.5", p["at"][2]]} for p in s3]
 ARCH = [[f"0 - tw * {co(180 * q / 12)}", f"th + tw * {si(180 * q / 12)}"] for q in range(13)]  # the tunnel's outline, from its left foot over to the right
+PANES = [[[f"{x0}", 0.75], [x1, 0.75], [x1, "h - 0.45"], [f"{x0}", "h - 0.45"]] for x0, x1 in (("tw + 0.45", "max(tw + 0.5, w / 2 - 0.25)"), ("0 - max(tw + 0.5, w / 2 - 0.25)", "0 - tw - 0.45"))]
 gate = lambda deep, z, m, lv, x="w / 2 + 0.2", top="h + 0.2", **k: prism(deep, [[f"0 - ({x})", 0], ["0 - tw", 0], *ARCH, ["tw", 0], [x, 0], [x, top], [f"0 - ({x})", top]], [0, 0, z], m, lv, **k)
 tank = recipe("aquarium_tank", "Aquarium wall and tunnel", M + "acrylic windows 3 to 8 m high and up to 35 m long, 20 to 60 cm thick, tunnels 2 to 3 m wide with an arch 2.20 to 2.60 m high of acrylic 7 to 12 cm thick, tanks 4 to 10 m deep", ["w + 0.4", "h + 0.3", "d + 0.35"],
     [W(12, 4, 22), H(5.6, 3.4, 9), D(6, 3.4, 14), choice("form", "Montagem", "Layout", "wall", ("wall", "Parede de água", "Wall of water"), ("tunnel", "Túnel", "Tunnel")), length("sill", "Altura da mureta", "Height of the sill", 0.5, 0.1, 1.2, step=0.05, when=WALL_), length("tw", "Meia largura do túnel", "Half the tunnel's width", 1.25, 0.9, 1.6, step=0.05, when=TUNNEL_),
      count("many", "Peixes", "Fish", 36, 0, 70), switch("big", "Tubarão-baleia e raias", "Whale shark and rays", True), switch("shoal", "Cardume em bola", "Shoal in a ball", True), choice("front", "Diante do vidro", "Before the glass", "rail", ("rail", "Guarda-corpo baixo", "Low rail"), ("step", "Degrau para sentar", "Step to sit on"), ("none", "Nada", "Nothing"), when=WALL_),
-     stuff("frame", "Moldura e paredes", "Surround and walls", "lacquer_graphite", "paint wall concrete stone metal"), stuff("rock", "Rochas", "Rocks", "rock_grey", "rock stone")],
+     stuff("frame", "Moldura e paredes", "Surround and walls", "lacquer_graphite", "paint wall concrete stone metal"), stuff("rock", "Rochas", "Rocks", "reef_rock", "rock stone")],
     [  # the water: one picture on each wall, lit; the sand; the surface with its lamps over it
      card("sea_side", "d", "h - 0.12", ["0 - w / 2 + 0.02", 0, 0], turn=[0, 90, 0]), box(0.15, "h + 0.1", "d + 0.12", ["0 - w / 2 - 0.075", 0, 0], "frame", ALL), sand(),
-     box("w", 0.02, "d - 0.1", [0, "h - 0.16", 0], "water_clear", MID), box("w + 0.2", 0.12, 0.16, [0, "h + 0.24", "d * 0.12"], "steel_brushed", MID), box("w + 0.2", 0.04, 0.5, [0, "h + 0.2", "0 - d * 0.2"], "galvanised", MID), box(0.6, 0.06, 0.3, ["0 - w / 2 + (i + 0.5) * w / nl", "h + 0.18", "d * 0.12"], "lamp_cool", NEAR, count="nl"),
+     card("sea_top", "w", "d", [0, "h - 0.14", "0 - d / 2"], turn=[90, 0, 0]), box("w + 0.2", 0.12, 0.16, [0, "h + 0.24", "d * 0.12"], "steel_brushed", MID), box("w + 0.2", 0.04, 0.5, [0, "h + 0.2", "0 - d * 0.2"], "galvanised", MID), box(0.6, 0.06, 0.3, ["0 - w / 2 + (i + 0.5) * w / nl", "h + 0.18", "d * 0.12"], "lamp_cool", NEAR, count="nl"),
      # the wall of water
      on(WALL_, [card("sea", "w", "h - 0.12", [0, 0, "0 - d / 2 + 0.02"]), card("sea_side", "d", "h - 0.12", ["w / 2 - 0.02", 0, 0], turn=[0, 90, 0]), box("w + 0.3", "h + 0.1", 0.12, [0, 0, "0 - d / 2 - 0.06"], "frame", ALL), box(0.15, "h + 0.1", "d + 0.12", ["w / 2 + 0.075", 0, 0], "frame", ALL), cliff(),
                 prism(0.3, [["0 - w / 2 - 0.2", 0], ["w / 2 + 0.2", 0], ["w / 2 + 0.2", "h + 0.3"], ["0 - w / 2 - 0.2", "h + 0.3"]], [0, 0, "d / 2 - 0.1"], "frame", ALL, holes=[[["0 - w / 2 + 0.25", "sill"], ["w / 2 - 0.25", "sill"], ["w / 2 - 0.25", "h - 0.3"], ["0 - w / 2 + 0.25", "h - 0.3"]]]),
@@ -183,9 +186,9 @@ tank = recipe("aquarium_tank", "Aquarium wall and tunnel", M + "acrylic windows 
                 on("front == 1", [box("w", 0.4, 0.5, [0, 0, "d / 2 + 0.3"], "frame", ALL, round=0.012), box("w - 0.02", 0.03, 0.46, [0, 0.4, "d / 2 + 0.31"], "carpet_graphite", MID, round=0.008)]),
                 s1, s2, reef(0, "0 - w / 2 + 1.45", "0 - d / 2 + max(1.1, d * 0.34)"), reef(1, "w / 2 - 1.35", "0 - d / 2 + max(1.05, d * 0.3)", -20, "w > 6"), reef(2, "0 - w / 2 + 4.4", "0 - d / 2 + d * 0.36", 25, "w > 13"), reef(2, "w / 2 - 4.6", "0 - d / 2 + d * 0.5", 160, "w > 16"),
                 *[card("bubbles", 0.6, "h - 0.5", [f"0 - w * {x}", 0.34, f"0 - d * {z}"], MID, "bubble_", count=2, turn=[0, "i * 90 + 20", 0]) for x, z in ((0.33, 0.3), (0.4, 0.22))],
-                on("big", [set_(moves_("cruise", grown(shark, "sk")), ["w * 0.02", "h * 0.63", "0 - d * 0.06"], [4, 78, 5]), set_(moves_("rays", grown(manta, "mk")), ["w * 0.23", "h * 0.76", "0 - d * 0.2"], [-26, 118, 0]), set_(moves_("rays", grown(manta, "mk * 0.8")), ["w * 0.31", "h * 0.34", "d * 0.08"], [-48, 160, 14])]), on("shoal", ball_of_fish(["0 - w * 0.22", "h * 0.38", "0 - d * 0.04"], "rb", None))]),
+                on("big", [set_(moves_("cruise", grown(shark, "sk")), ["w * 0.02", "h * 0.63", "0 - d * 0.06"], [4, 78, 5]), set_(moves_("rays", grown(manta, "mk")), ["w * 0.23", "h * 0.76", "0 - d * 0.2"], [-26, 118, 0]), set_(moves_("rays", grown(manta, "mk * 0.8")), ["w * 0.3", "h * 0.42", "d * 0.06"], [-40, 156, 14])]), on("shoal", ball_of_fish(["0 - w * 0.22", "h * 0.38", "0 - d * 0.04"], "rb", None))]),
      # the tunnel: an arch of acrylic through the tank, ribs, a path with a moving belt, two gates, a window on the right
-     on(TUNNEL_, [*[gate(0.2, f"{s} * d / 2", "frame", ALL) for s in (1, -1)], *[gate(0.01, f"{s} * (d / 2 - 0.106)", "sea_plain", ALL, "w / 2", "h - 0.12") for s in (1, -1)], *[part("tube", "steel_brushed", MID, [0, 0, f"{s} * (d / 2 + 0.11)"], points=[[0, -0.02], [0.1, -0.02], [0.1, 0.02], [0, 0.02]][::s], path=[["0 - tw", 0, 0]] + [[a, b, 0] for a, b in ARCH] + [["tw", 0.0, 0]]) for s in (1, -1)],
+     on(TUNNEL_, [gate(0.2, "d / 2", "frame", ALL, holes=PANES), gate(0.2, "0 - d / 2", "frame", ALL), gate(0.01, "d / 2 - 0.106", "sea_plain", ALL, "w / 2", "h - 0.12", holes=PANES), gate(0.01, "0 - d / 2 + 0.106", "sea_plain", ALL, "w / 2", "h - 0.12"), box("max(0.05, w / 2 - tw - 0.7) + 0.08", "h - 1.12", 0.1, [f"{sg} * (tw + 0.45 + max(0.05, w / 2 - tw - 0.7) / 2)", 0.71, "d / 2 - 0.03"], "acrylic_sea", ALL, count=2), *[part("tube", "steel_brushed", MID, [0, 0, f"{s} * (d / 2 + 0.11)"], points=[[0, -0.02], [0.1, -0.02], [0.1, 0.02], [0, 0.02]][::s], path=[["0 - tw", 0, 0]] + [[a, b, 0] for a, b in ARCH] + [["tw", 0.0, 0]]) for s in (1, -1)],
          lathe(closed(["tw + 0.08", "0 - d / 2 + 0.1"], ["tw + 0.08", "d / 2 - 0.1"], ["tw", "d / 2 - 0.1"], ["tw", "0 - d / 2 + 0.1"]), [0, "th", 0], "acrylic_sea", ALL, sweep=180, turn=[90, 0, 0]), *[box(0.08, "th - 0.6", "d - 0.2", [f"{s} * (tw + 0.04)", 0.6, 0], "acrylic_sea", ALL) for s in (1, -1)], *[box(0.2, 0.6, "d - 0.2", [f"{s} * (tw + 0.02)", 0, 0], "frame", ALL, round=0.01) for s in (1, -1)],
          lathe([["tw + 0.0", -0.035], ["tw - 0.045", -0.035], ["tw - 0.045", 0.035], ["tw", 0.035]][::-1], [0, "th", "0 - d / 2 + d * (i + 1) / (nb + 1)"], "graphite", MID, sweep=180, turn=[90, 0, 0], count="nb"), box(0.045, "th - 0.6", 0.07, ["(i % 2 == 0 ? -1 : 1) * (tw - 0.0225)", 0.6, "0 - d / 2 + d * (floor(i / 2) + 1) / (nb + 1)"], "graphite", MID, count="nb * 2"),
          box("tw * 2", 0.36, "d", [0, 0, 0], "carpet_graphite", ALL), box("tw * 0.8", 0.03, "d", ["tw * 0.4", 0.36, 0], "rubber", MID), box(0.05, 0.04, "d", [f"tw * 0.4 + {sg} * tw * 0.42", 0.36, 0], "steel_brushed", NEAR, count=2),

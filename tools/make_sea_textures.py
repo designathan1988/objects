@@ -1,5 +1,5 @@
 """Draws the sea of an oceanarium into objects/textures. For `card`: card_sea.png (the far wall of a tank: one blue, lighter where the day falls in, with the ghosts of fish far off), card_sea_side.png
-(the same without fish), card_bubbles.png (a column of air that rises), card_shoal.png (a ball of small fish, for the medium and the far view). To be laid on bodies, with their normals and roughness:
+(the same without fish), card_sea_top.png (the surface seen from below, with the net of light that plays in it), card_bubbles.png (a column of air that rises), card_shoal.png (a ball of small fish, for the medium and the far view). To be laid on bodies, with their normals and roughness:
 spotted_* (the skin of a whale shark: pale spots in rows between pale lines), coral_brain_* (winding ridges), coral_polyp_* (close grains). From nothing but numbers. Usage: python3 tools/make_sea_textures.py"""
 import os
 import numpy as np
@@ -53,6 +53,18 @@ def water():
         fish(d, chance.uniform(0.02, 0.98) * wide * 2, chance.uniform(0.12, 0.86) * high * 2, chance.uniform(14, 40), chance.choice([-1, 1]), int(chance.uniform(40, 120)), chance.uniform(0.28, 0.42))
     veil = np.asarray(ghosts.filter(ImageFilter.GaussianBlur(2.2)).resize((wide, high), Image.LANCZOS))[..., None] / 255
     save(sea * (1 - veil) + veil * colour("#8fd0f4"), "card_sea.png")
+
+
+def surface():
+    chance = np.random.default_rng(21)
+    size = 768
+    net = np.zeros((size, size))
+    for waves, share in ((5, 0.6), (9, 0.4)):
+        n = noise(chance, size, size, waves, 0.35) + 0.5 * noise(chance, size, size, waves * 1.7, 0.35)
+        net += share * np.exp(-(np.abs(n) / 0.16) ** 0.8)  # bright where two slopes of the waves meet
+    glow = np.clip(0.5 + 0.22 * noise(chance, size, size, 1.6), 0, 1)
+    tone = colour("#2f9fe6") * (1 - glow[..., None]) + colour("#7fd4f7") * glow[..., None]
+    save(tone + np.clip(net, 0, 1)[..., None] * colour("#9fe0f5") * 0.55, "card_sea_top.png")
 
 
 def bubbles():
@@ -128,5 +140,5 @@ def corals():
 
 
 if __name__ == "__main__":
-    for make in (water, bubbles, shoal, spotted, corals):
+    for make in (water, surface, bubbles, shoal, spotted, corals):
         make()

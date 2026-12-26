@@ -795,40 +795,105 @@ horn = recipe("roof_horn", "Horned roof", M + "Minangkabau houses of 12 to 30 m 
          top_="h - tip_ - 0.02", yv0="y0 + (top_ - y0) * (1 - sweep_)", hh_="(top_ - yv0 + sink_ * nh_) / (1 + ka + kb)", wl="w / 2 - lean_ - 0.45", nt="max(2, round(w / 3))", nc_="35", tmax_="0.84", ca="clamp(round(xr0 / 0.5), 3, 10)", cb="clamp(round((dxs + lean_) / 0.5), 3, 8)"), over=0.75, loose=True, facts=[fact("horns_n", "Pontas", "Horns", "2 * pairs_")])
 
 # ------------------------------------------------------------------ roofs laid over one another, like the leaves of a fan
-def leaf_(kl, j):
-    """Layer `kl` (0 the longest and lowest) and slope `j` (0 at the ridge)."""
-    return dict(kl=kl, j=j, ln_="ww / 2 - kl * stepx", yp="h - fin - (layers - 1 - kl) * stepy", zi="bo * j / slopes - (j > 0 ? 0.14 : 0)", zo="bo * (j + 1) / slopes", sj="s0 * (1 - 0.2 * j)",
-                yi="yp - s0 * bo / slopes * (j * (1.1 - 0.1 * j)) - 0.1 * j + (j > 0 ? 0.14 * sj : 0)", yo="yi - (zo - zi) * sj")
+# Everything is told for the side that looks forward (z > 0) and turned round for the other. `kl` is the layer (0 the longest and lowest), `j` the slope (0 at the ridge),
+# `e_` the end. On a gable a place is told by `a`, metres down the slope from its upper edge, and `b`, metres square to it, upwards.
+def lay(k, j):
+    return dict(kl=k, j=j, ln_="ww / 2 - kl * stepx", yp="ytop - (layers - 1 - kl) * stepy", zi="j == 0 ? 0 : (j == 1 ? b1_ : b2_) * bo - 0.15", zo="(j == 0 ? b1_ : j == 1 ? b2_ : 1) * bo", sj="s0 * (j == 0 ? 1 : j == 1 ? 0.82 : 0.68)",
+                yi="yp - (j == 0 ? 0 : j == 1 ? d1_ + st_ - 0.15 * sj : d1_ + d2_ + 2 * st_ - 0.15 * sj)", yo="yi - (zo - zi) * sj", lean="atan2(sj, 1)", lg="(zo - zi) / cos(lean)")
 
 
-P_L = lambda per: leaf_(f"floor(i / (4 * slopes * {per}))", f"floor(i / (4 * {per})) % slopes")
-ENDS4 = dict(e_="i % 2 == 0 ? -1 : 1", sd="i % 4 < 2 ? 1 : -1", lean="atan2(sj, 1)", lg="(zo - zi) / cos(lean)")
-flame = [[0, "-0.2 * fl"], ["lg", "-0.2 * fl"]] + [q for t in range(5, -1, -1) for q in ([f"lg * {(t + 0.95) / 6:.4f}", "0.03 * fl"], [f"lg * {(t + 0.62) / 6:.4f}", "0.17 * fl"], [f"lg * {(t + 0.2) / 6:.4f}", "0.03 * fl"])]
-thai = recipe("roof_thai", "Overlapping Thai roof", M + "2 to 4 layers stepping down 20 to 50 cm towards the ends, each slope broken 2 or 3 times, 50 to 60 degrees at the ridge and 30 to 40 at the eaves, glazed tiles with a border of another colour (Thailand, Laos)", ["ww", "h", "2 * bo"],
-    [W(8, 4, 40, "Comprimento", "Length"), D(5, 3, 18, "Largura (sem o beiral)", "Width (without eaves)"), H(4.8, 3, 16), count("layers", "Camadas", "Layers", 3, 1, 4), count("slopes", "Quebras de cada água", "Breaks in each slope", 3, 2, 3), EAVE(0.8, 0.4, 1.5), switch("flames", "Pontas e chamas", "Finials and flames", True), TILES("scales_orange", kinds="roofing asia"), stuff("border", "Barrado das telhas", "Border tiles", "scales_green", "roofing asia"), stuff("gold", "Douração", "Gilding", "sign_gold", "paint metal wood"), WALL("lacquer_terracotta", "Oitão", "Gable")],
-    [box("max(0.05, x2 - x1)", 0.03, "lc * 1.14", ["(x1 + x2) / 2", "yi + (yo - yi) * cu + 0.03 * cos(lean) - 0.015", "sd * (zi + (zo - zi) * cu + 0.03 * sin(lean))"], "tile", NEAR,
-         let={"pc": "floor(i / (2 * slopes * rw))", **leaf_("pc == 0 ? layers - 1 : layers - 1 - ceil(pc / 2)", "floor(i / 2) % slopes"), "sd": "i % 2 == 0 ? 1 : -1", "rr": "floor(i / (2 * slopes)) % rw", "lean": "atan2(sj, 1)", "lc": "(zo - zi) / cos(lean) / rw", "cu": "(rr + 0.5) / rw", "e_": "pc % 2 == 1 ? -1 : 1", "xa": "pc == 0 ? 0.32 - ln_ : ww / 2 - (kl + 1) * stepx - 0.05", "xb": "ln_ - 0.32", "x1": "e_ > 0 ? xa : -xb", "x2": "e_ > 0 ? xb : -xa"}, count="(2 * layers - 1) * 2 * slopes * rw", turn=["sd * (lean - atan2(0.02, lc))", 0, 0], hide="bottom", grain="x"),
-     box(0.34, 0.034, "lc * 1.14", ["e_ * (ln_ - 0.17)", "yi + (yo - yi) * cu + 0.034 * cos(lean) - 0.015", "sd * (zi + (zo - zi) * cu + 0.034 * sin(lean))"], "border", NEAR, let={**P_L("rw"), **ENDS4, "rr": "floor(i / 4) % rw", "lc": "lg / rw", "cu": "(rr + 0.5) / rw"}, count="layers * slopes * 4 * rw", turn=["sd * (lean - atan2(0.02, lc))", 0, 0], hide="bottom", grain="x"),
-     *[box(f"max(0.05, x2 - x1 - {l})", h_, "lg" if k < 3 else 0.03, [f"(x1 + x2) / 2 + e2 * {o2}", "(yi + yo) / 2 - 0.05 + " + o if k < 3 else "yo - 0.1", "sd * (zi + zo) / 2" if k < 3 else "sd * (zo - 0.02)"], m, lv,
-          let={"pc": "floor(i / (2 * slopes))", **leaf_("pc == 0 ? layers - 1 : layers - 1 - ceil(pc / 2)", "floor(i / 2) % slopes"), "sd": "i % 2 == 0 ? 1 : -1", "lean": "atan2(sj, 1)", "lg": "(zo - zi) / cos(lean)", "e2": "pc == 0 ? 0 : pc % 2 == 1 ? -1 : 1", "xa": "pc == 0 ? 0.01 - ln_ : ww / 2 - (kl + 1) * stepx - 0.05", "xb": "ln_ - 0.01", "x1": "pc % 2 == 1 ? -xb : xa", "x2": "pc % 2 == 1 ? -xa : xb"}, count="(2 * layers - 1) * slopes * 2", turn=["sd * lean", 0, 0] if k < 3 else None, hide="bottom left right back" if k in (1, 2) else None)
-       for k, (l, h_, m, lv, o, o2) in enumerate((("0", 0.04, "gold", NEAR, "0", "0"), ("(pc == 0 ? 0.6 : 0.3)", 0.04, "tile", FROM_MID, "0.03", "(-0.15)"), ("0", 0.04, "border", FROM_MID, "0", "0"), ("0", 0.13, "gold", MID, "0", "0")))],
-     sweep([[-0.13, -0.12], [0.13, -0.12], [0.08, 0.06], [0.05, 0.16], [-0.05, 0.16], [-0.08, 0.06]], [["-(ln_ - 0.03)", "yp + 0.04", 0], ["-ln_ * 0.5", "yp - 0.02", 0], ["ln_ * 0.5", "yp - 0.02", 0], ["ln_ - 0.03", "yp + 0.04", 0]], "border", ALL, let=leaf_("i", "0"), count="layers"),
-     # the boards of each end, cut in flames, the tall finials and the small ones at each break
-     [prism(0.05, [[f"zi + ({a}) * cos(lean) + ({b}) * sin(lean)", f"yi - ({a}) * sin(lean) + ({b}) * cos(lean)"] for a, b in flame], ["e_ * (ln_ + 0.012)", 0, 0], "gold", NEAR, let={**P_L("1"), **ENDS4}, turn=[0, "-90 * sd", 0], count="flames ? layers * slopes * 4 : 0"),
-      prism(0.05, [[f"zi + ({a}) * cos(lean) + ({b}) * sin(lean)", f"yi - ({a}) * sin(lean) + ({b}) * cos(lean)"] for a, b in ((0, -0.2), ("lg", -0.2), ("lg", 0.05), (0, 0.05))], ["e_ * (ln_ + 0.012)", 0, 0], "gold", [1, 1], let={**P_L("1"), **ENDS4}, turn=[0, "-90 * sd", 0], count="layers * slopes * 4"),
-      prism(0.05, [[f"zi + ({a}) * cos(lean) + ({b}) * sin(lean)", f"yi - ({a}) * sin(lean) + ({b}) * cos(lean)"] for a, b in ((0, -0.2), ("lg", -0.2), ("lg", 0.05), (0, 0.05))], ["e_ * (ln_ + 0.012)", 0, 0], "gold", NEAR, let={**P_L("1"), **ENDS4}, turn=[0, "-90 * sd", 0], count="flames ? 0 : layers * slopes * 4"),
-      prism(0.045, [[f"zo + ({a}) * fl", f"yo + ({b}) * fl"] for a, b in ((-0.16, -0.12), (0.02, -0.16), (0.16, -0.06), (0.25, 0.12), (0.24, 0.36), (0.17, 0.2), (0.08, 0.1), (-0.06, 0.06))], ["e_ * (ln_ + 0.03)", 0, 0], "gold", NEAR, let={**P_L("1"), **ENDS4}, turn=[0, "-90 * sd", 0], count="flames ? layers * slopes * 4 : 0"),
-      prism(0.06, [[f"({a}) * fs", f"({b}) * fs"] for a, b in ((-0.2, -0.1), (0.05, -0.1), (0.1, 0.1), (0.05, 0.28), (0.13, 0.46), (0.3, 0.52), (0.14, 0.58), (0.1, 0.74), (0.18, 1.12), (0.02, 0.8), (-0.04, 0.55), (-0.08, 0.3), (-0.1, 0.12))], ["e_ * (ln_ - 0.05)", "yp + 0.05", 0], "gold", MID, let={**leaf_("floor(i / 2)", "0"), "e_": "i % 2 == 0 ? -1 : 1"}, turn=[0, "90 - e_ * 90", 0], count="flames ? layers * 2 : 0")],
-     # the gable: panels set in a gilded frame
-     prism(0.12, [["-d / 2", 0], ["d / 2", 0], *[[f"{s}{z}", y] for s, z, y in (("", "d / 2", "yg(d / 2)"), ("", "bo / slopes", "yg(bo / slopes)"), ("", "0", "h - fin - (layers - 1) * stepy - 0.14"), ("-", "bo / slopes", "yg(bo / slopes)"), ("-", "d / 2", "yg(d / 2)"))]], [f"{ends} * (w / 2 - 0.35)", 0, 0], "body", ALL, count=2, turn=[0, 90, 0], joined=True),
-     box(0.06, 0.12, "2 * min(d / 2, zg) - 0.1", [f"(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.27)", "yy", 0], "gold", MID, let=dict(yy="0.02 + floor(i / 2) * (h - fin - (layers - 1) * stepy) * 0.27", zg="floor(i / 2) == 0 ? d / 2 : floor(i / 2) == 1 ? bo * 0.6 : bo * 0.26"), count=6),
-     prism(0.05, [[f"xx + {a} * gs", f"yy + {b} * gs"] for a, b in ((0, -0.5), (0.16, -0.16), (0.36, 0), (0.16, 0.16), (0, 0.5), (-0.16, 0.16), (-0.36, 0), (-0.16, -0.16))], ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.27)", 0, 0], "gold", NEAR, turn=[0, 90, 0], let=dict(q="floor(i / 2)", hg="h - fin - (layers - 1) * stepy", gs="q < 5 ? hg * 0.2 : hg * 0.18", yy="0.08 + hg * (q < 5 ? 0.135 : 0.41)", xx="q < 5 ? (q - 2) * d * 0.19 : (q - 6) * bo * 0.28"), count=16),
-     # timbers seen from inside
-     box("w - 0.7", 0.16, 0.16, [0, 0, f"{sg} * (d / 2 - 0.1)"], "wood", MID, count=2, grain="x"), box(0.14, 0.18, "d - 0.1", ["(w - 1.2) * (i / nt - 0.5)", 0.05, 0], "wood", MID, count="nt + 1", grain="z"), box(0.14, "h - fin - (layers - 1) * stepy - 0.4", 0.14, ["(w - 1.2) * (i / nt - 0.5)", 0.2, 0], "wood", MID, count="nt + 1", grain="y"), box("w - 0.8", 0.16, 0.12, [0, "h - fin - (layers - 1) * stepy - 0.32", 0], "wood", MID, grain="x")],
-    dict(ww="w + 0.9", bo="d / 2 + eave", fs="clamp(h / 5, 0.8, 1.8)", fl="clamp((d / 2 + eave) / 3.3, 0.6, 1.3)", fin="flames ? 1.18 * fs : 0.25", stepx="w * 0.1", stepy="clamp(h * 0.06, 0.2, 0.6)", hr="h - fin - (layers - 1) * stepy - 0.16", s0="(hr - 0.1 * (slopes - 1)) / (bo / slopes * (slopes * (1.1 - 0.1 * slopes)))", rw="max(1, min(floor((520 - (2 * layers - 1) * slopes * 8 - layers * slopes * 12) / ((2 * layers - 1) * 2 * slopes + 4 * layers * slopes)), round(bo / slopes / 0.32)))", nt="max(1, min(12, round((w - 1.2) / 2.6)))"),
-    over=0.7, below=0.15, loose=True, facts=[fact("leaves", "Lâminas de telhado", "Roof leaves", "(2 * layers - 1) * slopes * 2")])
-thai["params"].append(WOOD("painted_red", "Vigas", "Beams"))
-thai = eval(re.sub(r"yg\(((?:[^()]|\([^()]*\))*)\)", r"(h - fin - (layers - 1) * stepy - s0 * (\1) * (1 - 0.1 * ((\1) * slopes / bo - 1)) - 0.1 * floor((\1) * slopes / bo) - 0.12)", repr(thai)))
+PIECES = "layers * 2 * slopes * 2"  # one to every layer, end, slope and side
+EACH = {**lay("floor(i / (4 * slopes))", "floor(i / 4) % slopes"), "e_": "i % 2 == 0 ? -1 : 1"}
+TURNED = [0, "floor(i / 2) % 2 * 180", 0]
+on_gable = lambda x, a, b: [f"e_ * (ln_ + {x})", f"yi - ({a}) * sin(lean) + ({b}) * cos(lean)", f"zi + ({a}) * cos(lean) + ({b}) * sin(lean)"]
+THREE = 3  # rows of tiles in one surface
+STRETCH = {  # the middle layer from end to end; the others only where they come out from under the next
+    "middle": ({**lay("layers - 1", "floor(i / (2 * nc_)) % slopes"), "xa": "-ln_ + 0.1", "xb": "ln_ - 0.1", "nq": "nc_", "q_": "i % nc_"}, "2 * slopes * nc_", [0, "floor(i / nc_) % 2 * 180", 0]),
+    "ends": ({**lay("floor(i / (4 * slopes * nw_))", "floor(i / (4 * nw_)) % slopes"), "e_": "floor(i / nw_) % 2 == 0 ? -1 : 1", "xa": "e_ > 0 ? ww / 2 - (kl + 1) * stepx - 0.12 : -(ln_ - 0.1)", "xb": "e_ > 0 ? ln_ - 0.1 : -(ww / 2 - (kl + 1) * stepx - 0.12)", "nq": "nw_", "q_": "i % nw_"}, "(layers - 1) * 4 * slopes * nw_", [0, "floor(i / (2 * nw_)) % 2 * 180", 0])}
+WHOLE = {  # the same stretches, each in one piece: what lies under the tiles, and the roof from afar
+    "middle": ({**STRETCH["middle"][0], "j": "floor(i / 2) % slopes"}, "2 * slopes", [0, "i % 2 * 180", 0]),
+    "ends": ({**STRETCH["ends"][0], "kl": "floor(i / (4 * slopes))", "j": "floor(i / 4) % slopes", "e_": "i % 2 == 0 ? -1 : 1"}, "(layers - 1) * 4 * slopes", [0, "floor(i / 2) % 2 * 180", 0])}
+
+
+def thai_rows(which):
+    """Rows of half-round tiles with the flat ones between them; the leaf that closes each row at the eaves; the red boards and the fascia under them."""
+    let, count_, turn = STRETCH[which]
+    let = {**let, "ps": f"(xb - xa) / nq / {THREE}", "x0": f"xa + q_ * {THREE} * ps"}
+    across = [("x0", 0)] + [(f"x0 + {r + 0.5} * ps + {x} * rr", y) for r in range(THREE) for x, y in ((-1, 0), (-0.72, 0.7), (0, 1), (0.72, 0.7), (1, 0))] + [(f"x0 + {THREE} * ps", 0)]
+    tiles_ = [[x, f"{y} + {h} * 1.25 * rr" if h else y, z] for y, z in (("yo", "zo + 0.02"), ("yi", "zi")) for x, h in across]
+    leaf = [(-0.5, 0.0, 0), (-0.42, 0.24, 0.006), (-0.22, 0.6, 0.02), (0, 1, 0.032), (0.22, 0.6, 0.02), (0.42, 0.24, 0.006), (0.5, 0.0, 0)]
+    points = [(f"x0 + ({r + 0.5} + {0.8 * x:.3f}) * ps", h, z) for r in range(THREE) for x, h, z in leaf]
+    one, n_, way = WHOLE[which]
+    whole = [["xa", "yo", "zo + 0.02"], ["xb", "yo", "zo + 0.02"], ["xa", "yi", "zi"], ["xb", "yi", "zi"]]
+    under = [[x, f"{y} - 0.075", z] for x, y, z in whole]
+    bare = ["left", "right", "top", "bottom"]
+    return [shell(len(across), tiles_, 0.03, [0, 0, 0], "tile", MID, let=let, count=count_, turn=turn, steps=1, hide=["back", *bare], grain="y", fit=True),
+            shell(len(points), [[x, "yo - 0.07", f"zo + 0.035 + {z}"] for x, _, z in points] + [[x, f"yo - 0.06 + {h} * lh_", f"zo + 0.035 + {z} + {h} * 0.02"] for x, h, z in points], 0.012, [0, 0, 0], "tile_end", NEAR, let=let, count=count_, turn=turn, steps=1, flat=True, hide=bare),
+            shell(2, whole, 0.09, [0, 0, 0], "tile", FAR, let=one, count=n_, turn=way, steps=1, hide=["back", "left", "right", "top"], grain="y"),
+            shell(2, under, 0.02, [0, 0, 0], "wood", ALL, let=one, count=n_, turn=way, steps=1, hide=["front", *bare]),
+            box("xb - xa", 0.17, 0.045, ["(xa + xb) / 2", "yo - 0.235", "zo - 0.02"], "wood", ALL, let=one, count=n_, turn=way, grain="x", hide="top left right"), box("xb - xa", 0.025, 0.02, ["(xa + xb) / 2", "yo - 0.17", "zo + 0.008"], "gold", NEAR, let=one, count=n_, turn=way, hide="back left right", grain="x")]
+
+
+# the board of a gable: straight above, then it winds like a serpent; below each slope it rears up in flames
+BAND = [[-0.045, -0.06], [-0.03, -0.085], [0.03, -0.085], [0.045, -0.06], [0.045, 0.06], [-0.045, 0.06]]
+WINDING = [(0, -0.09), (0.3, -0.09), (0.46, -0.095), (0.54, -0.14), (0.61, -0.21), (0.67, -0.17), (0.72, -0.1), (0.78, -0.1), (0.84, -0.18), (0.89, -0.215), (0.94, -0.15), (1.0, -0.09)]
+SHORT_WIND = [(0, -0.08), (0.18, -0.12), (0.34, -0.19), (0.48, -0.14), (0.6, -0.085), (0.74, -0.12), (0.87, -0.185), (1, -0.1)]
+LEAF_ = [(0.0, 0.34, 0), (0.16, 0.8, 0.014), (0.02, 1.0, 0.006), (0.62, 0.62, 0.014)]  # one leaf of the comb: (how far along, how high, how far out); its tip leans up the slope
+
+
+def comb_of(first, many, when):
+    """Four leaves of the comb in one piece; `first`: how far down the slope it begins, `many`: how many pieces there are to the slope."""
+    let = {**EACH, "pp": f"(lg - 0.1) / ({many}) / 4", "a0": f"0.02 + ({first}) * 4 * pp"}
+    points = [(n_ + a, h, o) for n_ in range(4) for a, h, o in LEAF_] + [(4, 0.34, 0)]
+    foot = [(n_ + a, o) for n_ in range(4) for a, o in ((0, 0), (0.2, 0.014), (0.4, 0.014), (0.75, 0.01))] + [(4, 0)]
+    return shell(17, [on_gable(f"0.02 + {o}", f"a0 + {a} * pp", "-0.05") for a, o in foot] + [on_gable(f"0.02 + {o}", f"a0 + {a} * pp", f"-0.05 + {h} * 0.27 * fl") for a, h, o in points], 0.035, [0, 0, 0], "gold", NEAR, let=let, turn=TURNED, count=PIECES, when=when, steps=1, flat=True, hide=["left", "right", "bottom"])
+
+
+def flame_(points, dz=0.0, dy=0.0, lv=NEAR, when="flames", **k):
+    """A flame that rises from the end of a board: points (outwards, up, half its breadth, half its thickness), in shares of `fl`."""
+    return skin([["e_ * (ln_ + 0.02)", f"yo + {dy + y:.3f} * fl", f"zo + {dz + z:.3f} * fl"] for z, y, _, _ in points], [[f"{t} * fl", f"{b} * fl"] for _, _, b, t in points], [0, 0, 0], "gold", lv, let=EACH, turn=TURNED, count=PIECES, when=when, steps=1, **k)
+
+
+TALL_FLAME = [(-0.1, -0.13, 0.05, 0.035), (0.06, -0.12, 0.08, 0.05), (0.17, 0.0, 0.07, 0.045), (0.14, 0.18, 0.052, 0.035), (0.16, 0.36, 0.04, 0.026), (0.225, 0.52, 0.022, 0.018), (0.235, 0.66, 0.003, 0.003)]
+LOW_FLAME = [(0, 0, 0.05, 0.035), (0.075, 0.09, 0.05, 0.034), (0.05, 0.21, 0.034, 0.024), (0.075, 0.33, 0.018, 0.014), (0.1, 0.41, 0.003, 0.003)]
+# the finial: a bulb, a slender neck that leans out, a beak, and a long blade that turns back at the tip: (outwards, up, half its breadth, half its thickness)
+FINIAL = [(-0.03, -0.12, 0.1, 0.08), (0, 0.03, 0.135, 0.115), (0.0, 0.17, 0.1, 0.085), (0.03, 0.32, 0.055, 0.05), (0.1, 0.48, 0.05, 0.043), (0.16, 0.6, 0.055, 0.04), (0.18, 0.74, 0.04, 0.032), (0.185, 0.95, 0.032, 0.026), (0.165, 1.14, 0.025, 0.02), (0.11, 1.3, 0.016, 0.013), (0.03, 1.4, 0.003, 0.003)]
+LAYER_END = {**lay("floor(i / 2)", "0"), "e_": "i % 2 == 0 ? -1 : 1"}
+finial_ = lambda points, lv, **k: skin([[f"e_ * (ln_ + 0.02 + {o} * fs)", f"yp + ridge_ + {y} * fs", 0] for o, y, _, _ in points], [[f"{b} * fs", f"{t} * fs"] for _, _, b, t in points], [0, 0, 0], "gold", lv, let=LAYER_END, count="flames ? layers * 2 : 0", **k)
+GABLE_AT = {"xg": "w / 2 - 0.3", **lay("0", "0"), "ys_": "yo - 0.13"}  # the wall of the outermost gable; `ys_`: where the straight lines of its field end
+WHEEL = {**GABLE_AT, "wh_": "(yp - ys_) * 0.36", "yw_": "ys_ + (yp - ys_) * 0.36"}
+FIELD = [["-(b1_ * bo - 0.22)", "ys_ + 0.12"], ["b1_ * bo - 0.22", "ys_ + 0.12"], [0, "yp - 0.36"]]
+OUT2 = "(i == 0 ? -1 : 1)"
+under_ = lambda z: f"(({z}) < b1_ * bo ? yp - ({z}) * s0 : ({z}) < b2_ * bo ? yp - d1_ - st_ - (({z}) - b1_ * bo) * s0 * 0.82 : yp - d1_ - d2_ - 2 * st_ - (({z}) - b2_ * bo) * s0 * 0.68)"
+thai = recipe("roof_thai", "Overlapping Thai roof", M + "2 to 4 layers stepping down 20 to 50 cm towards the ends, each slope broken 2 or 3 times, 50 to 60 degrees at the ridge and 30 to 40 at the eaves, half-round glazed tiles every 20 to 28 cm, finials of 1 to 2 m (Thailand, Laos)", ["ww", "h", "2 * bo"],
+    [W(8, 4, 40, "Comprimento", "Length"), D(5, 3, 18, "Largura (sem o beiral)", "Width (without eaves)"), H(5.6, 3.6, 18), count("layers", "Camadas", "Layers", 2, 1, 4), count("slopes", "Quebras de cada água", "Breaks in each slope", 3, 2, 3), EAVE(0.8, 0.4, 1.5), switch("flames", "Pontas e chamas", "Finials and flames", True), TILES("asia_orange", kinds="asia"), stuff("tile_end", "Folhas do beiral", "Leaves at the eaves", "asia_orange_plain", "asia_plain"), stuff("trim", "Cumeeiras e bordas", "Ridges and borders", "wall_white", "wall plaster"), stuff("gold", "Douração", "Gilding", "gilt_leaf", "metal paint"), WOOD("painted_red", "Vigas e testeiras", "Beams and fascias")],
+    [thai_rows("middle"), thai_rows("ends"),
+     # white cement: the ridges, that sweep up to their finials, and a border along every gable
+     sweep([[-0.13, -0.16], [0.13, -0.16], [0.13, -0.03], [0.09, 0.02], [0.085, 0.14], [0.05, 0.19], [-0.05, 0.19], [-0.085, 0.14], [-0.09, 0.02], [-0.13, -0.03]], [[f"{f} * (ln_ - 0.02)", f"yp + 0.05 + {abs(f) ** 5:.4f} * (ridge_ - 0.16)", 0] for f in (-1, -0.94, -0.85, -0.7, -0.4, 0.4, 0.7, 0.85, 0.94, 1)], "trim", MID, let=lay("i", "0"), count="layers"),
+     sweep(rect(0.2, 0.36), [[f"{f} * (ln_ - 0.02)", f"yp + 0.05 + {abs(f) ** 5:.4f} * (ridge_ - 0.16)", 0] for f in (-1, -0.8, 0.8, 1)], "trim", FAR, let=lay("i", "0"), count="layers"),
+     sweep(rect(0.2, 0.09, 0, 0.03), [["e_ * (ln_ - 0.1)", y, z] for y, z in (("yo + 0.02", "zo + 0.03"), ("yi + 0.02", "zi"))], "trim", MID, let=EACH, turn=TURNED, count=PIECES),
+     # the gilded edge of every gable
+     *[tube(None, [on_gable(0.02, f"lg * {a}", f"{b} * fl") for a, b in line], [0, 0, 0], "gold", NEAR, points=[[f"{x} * 1.1", f"{y} * fl"] for x, y in BAND], let=EACH, turn=TURNED, count=PIECES, when=w_) for line, w_ in ((WINDING, "j == 0"), (SHORT_WIND, "j > 0"))],
+     tube(None, [on_gable(0.02, "0", "-0.03 * fl"), on_gable(0.02, "lg", "-0.03 * fl")], [0, 0, 0], "gold", FROM_MID, points=rect(0.09, "0.32 * fl"), let=EACH, turn=TURNED, count=PIECES),
+     *[comb_of(str(k), "3", "flames && j == 0") for k in range(3)], comb_of("0", "1", "flames && j > 0"),
+     flame_(TALL_FLAME, around=6), flame_(LOW_FLAME, -0.1, 0.0, around=6), flame_(LOW_FLAME[:1] + LOW_FLAME[2:], -0.24, 0.06, when="flames && j == 0", around=5),
+     flame_([TALL_FLAME[1], TALL_FLAME[2], TALL_FLAME[4], TALL_FLAME[6]], 0, 0, FROM_MID, around=8),
+     finial_(FINIAL, NEAR, steps=2, around=10), finial_([(0.14, 0.61, 0.03, 0.022), (0.25, 0.575, 0.02, 0.016), (0.32, 0.61, 0.003, 0.003)], NEAR, steps=1, around=6), finial_([FINIAL[k] for k in (0, 1, 3, 5, 8, 10)], FROM_MID, steps=1, around=8),
+     # red boards that close each gable down to the roof under it
+     prism(0.05, [["zi", "yi - 0.1"], ["zi", "yi - 0.12 - stepy - 0.1"], ["zo - 0.06", "yo - 0.12 - stepy - 0.1"], ["zo - 0.06", "yo - 0.1"]], ["e_ * (ln_ - 0.3)", 0, 0], "wood", ALL, let={**EACH, **lay("1 + floor(i / (4 * slopes))", "floor(i / 4) % slopes")}, turn=[0, "floor(i / 2) % 2 * 180 - 90", 0], count="(layers - 1) * 4 * slopes"),
+     # the outermost gables: a wall, over it a field of gilded scrolls in mouldings, a wheel in its middle
+     prism(0.12, [["-d / 2", 0], ["d / 2", 0], ["d / 2", under_("d / 2") + " - 0.13"], ["min(b1_ * bo, d / 2 - 0.02)", "yo - st_ - 0.13"], ["min(b1_ * bo, d / 2 - 0.02) - 0.1", "yo - 0.1"], [0, "yp - 0.13"], ["0.1 - min(b1_ * bo, d / 2 - 0.02)", "yo - 0.1"], ["-min(b1_ * bo, d / 2 - 0.02)", "yo - st_ - 0.13"], ["-d / 2", under_("d / 2") + " - 0.13"]], [f"{OUT2} * xg", 0, 0], "wood", ALL, let=GABLE_AT, count=2, turn=[0, 90, 0]),
+     prism(0.03, FIELD, [f"{OUT2} * (xg + 0.07)", 0, 0], "gilt_scroll", ALL, let=GABLE_AT, count=2, turn=[0, "i == 0 ? -90 : 90", 0]),
+     prism(0.03, [["-(d / 2 - 0.12)", 0.3], ["d / 2 - 0.12", 0.3], ["d / 2 - 0.12", "yb_"], ["-(d / 2 - 0.12)", "yb_"]], [f"{OUT2} * (xg + 0.07)", 0, 0], "gilt_scroll", ALL, let={**GABLE_AT, "yb_": "min(" + under_("d / 2") + " - 0.25, ys_ - 0.06)"}, count=2, turn=[0, "i == 0 ? -90 : 90", 0], when="yb_ > 0.42"),
+     *[box(dx, dy, f"2 * ({hz})", [f"{OUT2} * (xg + 0.09)", y, 0], "gold", lv, let=GABLE_AT, count=2, grain="z") for y, dy, dx, hz, lv in (("ys_ + 0.02", 0.05, 0.12, "b1_ * bo - 0.1", ALL), ("ys_ + 0.09", 0.03, 0.08, "b1_ * bo - 0.16", NEAR), ("ys_ - 0.04", 0.03, 0.08, "b1_ * bo - 0.14", NEAR), (0.2, 0.06, 0.12, "d / 2 - 0.02", ALL), (0.28, 0.025, 0.08, "d / 2 - 0.05", NEAR))],
+     tube(None, [["(i % 2 == 0 ? -1 : 1) * (xg + 0.085)", "ys_ + 0.1", "(i < 2 ? -1 : 1) * (b1_ * bo - 0.2)"], ["(i % 2 == 0 ? -1 : 1) * (xg + 0.085)", "yp - 0.33", 0]], [0, 0, 0], "gold", MID, points=[[-0.04, -0.03], [0.04, -0.03], [0.05, 0.0], [0.03, 0.035], [-0.03, 0.035], [-0.05, 0]], let=GABLE_AT, count=4),
+     lathe([["0.36 * wh_", 0], ["0.4 * wh_", 0.035], ["0.45 * wh_", 0.05], ["0.5 * wh_", 0.03], ["0.52 * wh_", 0]], [f"{OUT2} * (xg + 0.08)", "yw_", 0], "gold", MID, let=WHEEL, count=2, turn=[0, 0, "i == 0 ? 90 : -90"]), lathe([["0.13 * wh_", 0], ["0.12 * wh_", 0.05], ["0.07 * wh_", 0.075], [0, 0.08]], [f"{OUT2} * (xg + 0.08)", "yw_", 0], "gold", MID, let=WHEEL, count=2, turn=[0, 0, "i == 0 ? 90 : -90"]),
+     skin([["ex * (xg + 0.09)", f"yw_ + {r} * wh_ * sin(an)", f"{r} * wh_ * cos(an)"] for r in (0.1, 0.24, 0.35, 0.39)], [[f"{b} * wh_", f"{b} * wh_ * 0.6"] for b in (0.02, 0.05, 0.042, 0.006)], [0, 0, 0], "gold", NEAR, let={**WHEEL, "ex": "i < 12 ? -1 : 1", "an": "i * 30"}, count=24, steps=1, around=6),
+     # timbers seen from below
+     box("w - 0.7", 0.16, 0.16, [0, 0, f"{sg} * (d / 2 - 0.08)"], "wood", MID, count=2, grain="x"), box(0.14, 0.18, "d - 0.1", ["(w - 1.1) * (i / nt - 0.5)", 0.02, 0], "wood", NEAR, count="nt + 1", grain="z"), box(0.14, "ytop - (layers - 1) * stepy - 0.55", 0.14, ["(w - 1.1) * (i / nt - 0.5)", 0.2, 0], "wood", NEAR, count="nt + 1", grain="y"), box("w - 0.8", 0.18, 0.12, [0, "ytop - (layers - 1) * stepy - 0.42", 0], "wood", NEAR, grain="x")],
+    dict(ww="w + 0.9", bo="d / 2 + eave", fs="clamp(h / 5.2, 0.75, 2)", fl="clamp((d / 2 + eave) / 3.3, 0.65, 1.5)", ridge_="0.34 * (0.6 + 0.4 * fl)", ytop="h - (flames ? ridge_ + 1.41 * fs : 0.3)", stepx="clamp(w * 0.11, 0.7, 2.6)", stepy="clamp(h * 0.055, 0.2, 0.6)", st_="0.2 * (0.5 + 0.5 * fl)", b1_="slopes == 3 ? 0.58 : 0.66", b2_="slopes == 3 ? 0.8 : 1",
+         s0="(ytop - (layers - 1) * stepy - 0.3 - st_ * (slopes - 1)) / (bo * (b1_ + 0.82 * (b2_ - b1_) + 0.68 * (1 - b2_)))", d1_="b1_ * bo * s0", d2_="(b2_ - b1_) * bo * s0 * 0.82", nc_="max(1, min(46, round((ww - 2 * (layers - 1) * stepx - 0.2) / 0.75)))", nw_="max(1, round((stepx + 0.02) / 0.75))", rr="0.06", lh_="0.2", nt="max(1, min(12, round((w - 1.1) / 2.6)))"),
+    over=0.75, below=0.05, loose=True, facts=[fact("slope", "Inclinação na cumeeira", "Slope at the ridge", "atan2(s0, 1)", "deg"), fact("leaves", "Lâminas de telhado", "Roof leaves", "(2 * layers - 1) * slopes * 2")])
 ALL_OF = [asian, tiers_, gambrel, hh, polygon, monitor, horn, thai]
 if __name__ == "__main__":
     save(*ALL_OF)

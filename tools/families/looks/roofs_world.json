@@ -57,9 +57,15 @@
   }
  },
  "roof_thai": {
+  "values": {
+   "w": 13,
+   "d": 7,
+   "h": 9,
+   "layers": 3
+  },
   "shot": {
    "azimuth": 52,
-   "raise": 9
+   "raise": 2
   }
  }
 }
