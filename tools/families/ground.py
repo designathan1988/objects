@@ -377,36 +377,78 @@ stream_bed = recipe("stream_bed", "Stream bed", M + "riacho de 60 cm a 3 m de la
     cut=dict(w="w", d="d"), below="1.12 * deep + 0.02", over=0.6, loose=True, fixed="y", anchors=[anchor("bank", "water", ["0", "wl", 0], 90)])
 
 # ------------------------------------------------------------------ driftwood
-SEG = 12
-CURVE = lambda t: [f"l_ * (({t}) - 0.5)", f"(rk(TT) * 0.95 + 0.7 * h * lift * pow(max(0, ({t}) - 0.4) / 0.6, 2))", f"(d * 0.3 * sin(({t}) * 290 + 360 * rand(2)) - d * 0.15 * sin(360 * rand(2)))"]
+FLARE = lambda t: f"pow(max(0, 1 - 5.5 * max(0, {t})), 2)"  # how much of the butt's swelling is left at the share t of the trunk
+RAD = lambda t: f"(thk / 2 * (0.94 - 0.5 * pow(clamp({t}, 0, 1), 0.9)) * (1 + 0.5 * {FLARE(t)}))"
+AXIS = lambda t: [f"l_ * (({t}) - 0.5) + shift_", f"(thk * (0.26 - 0.1 * ({t})) + 0.8 * h * lift * pow(max(0, ({t}) - 0.45) / 0.55, 2))", f"(0.13 * d * (sin(({t}) * 210 + 360 * rand(2)) - sin(360 * rand(2))))"]
+RINGS = ((-0.03, 0.02), (-0.035, 0.5), (-0.005, 0.92), (0.05, 1), (0.13, 1), (0.25, 1), (0.42, 1), (0.61, 1), (0.81, 1), (1.0, 0.95), (1.004, 0.02))
 
 
-def on_curve(t):
-    x, y, z = CURVE(t)
-    return [x, y.replace("rk(TT)", RAD(t)), z]
+def on_trunk(q, j, b, N, rings):
+    """Corner b of ring j of the log's net, as names that end in q and the point they make. Ridges and grooves keep their place from ring to ring."""
+    of = lambda k: "(" + " : ".join(f"j{q}_ == {n} ? {r[k]}" for n, r in enumerate(rings[:-1])) + f" : {rings[-1][k]})"
+    let = {f"j{q}_": j, f"b{q}_": f"({b}) % {N}", f"t{q}": of(0), f"a{q}": f"360 * (b{q}_ + 0.4 * (rand(b{q}_ + 210) - 0.5)) / {N}",
+           f"r{q}": f"{RAD(f't{q}')} * {of(1)} * (1 + 0.07 * (rand(b{q}_ + 230) - 0.5) - (rand(b{q}_ + 250) < 0.15 ? 0.05 : 0) + 0.04 * (rand(j{q}_ * {N} + b{q}_ + 300) - 0.5) + 0.06 * sin(2 * a{q} + 200 * t{q}) + 0.2 * {FLARE(f't{q}')} * sin(3 * a{q} + 40))"}
+    x, y, z = AXIS(f"t{q}")
+    return let, [f"{x} + (j{q}_ == {len(rings) - 2} ? 0.45 * thk * (rand(b{q}_ + 270) - 0.5) : t{q} < 0 ? 0.07 * thk * (rand(b{q}_ + 5 * j{q}_ + 290) - 0.5) : 0)", f"{y} + r{q} * sin(a{q})", f"{z} + r{q} * cos(a{q})"]
 
 
-RAD = lambda t: f"(thk / 2 * (0.95 - 0.8 * pow(({t}), 0.8)) * (1 + 0.05 * sin(({t}) * 700) + 0.34 * pow(max(0, 1 - 5 * ({t})), 2)))"
-BRANCH = dict(ts="0.22 + 0.62 * (i0 + 0.5 * rand(i0 + 21)) / max(1, arms)", side="i0 % 2 ? 1 : -1", bl="(0.34 + 0.3 * rand(i0 + 22)) * min(l_ * 0.55, d * 1.3)", ba="side * (28 + 36 * rand(i0 + 23))", bu="0.25 + 0.55 * rand(i0 + 24)", rb=f"{RAD('ts')} * 0.62", x0=on_curve("ts")[0], y0=on_curve("ts")[1], z0=on_curve("ts")[2])
-BP = lambda q: [f"x0 + bl * {q} * cos(ba)", f"(i0 % 3 == 2 ? y0 + (rb * 0.6 - y0) * {q} : y0 + min(h * 0.92 - y0, bl * bu) * {q} * (1.5 - 0.5 * {q}))", f"z0 + bl * {q} * sin(ba) * (0.7 + 0.3 * {q}) + 0.06 * bl * sin({q} * 400 + 90 * i0)"]
-ROOTS = dict(ra_a="i * 137.508 + 20", rl="thk * (1.0 + 1.1 * rand(i + 42)) * (sin(ra_a) < -0.3 ? 0.5 : 1)", rk_="0.27 - 0.008 * i")
-KNUCKLE = lambda r: [[f"{r} * {a}", f"{r} * {b}"] for a, b in ((0, -1), (0.75, -0.66), (0.998, 0), (0.75, 0.66), (0, 1))]
-driftwood = recipe("driftwood", "Driftwood", M + "galho lavado pelo mar ou pelo rio, de 80 cm a 5 m, 8 a 35 cm de grossura na base, sem casca, cinza-claro, pontas gastas", ["l", "h", "d"],
-    [length("l", "Comprimento", "Length", 2.3, 0.7, 6, "x"), H(0.75, 0.25, 2.4), D(1.1, 0.4, 3, "Largura", "Width"), length("thick", "Grossura na base", "Thickness at the root", 0.17, 0.06, 0.5), count("arms", "Galhos", "Branches", 5, 0, 8), switch("roots", "Raízes", "Roots", True), ratio("lift", "Ponta erguida", "Raised end", 0.3), stuff("bark", "Madeira", "Wood", "drift_grey", "bark wood")],
-    [wood(*on_curve("ta"), *on_curve("tb"), RAD("ta"), RAD("tb"), "bark", MID, SEG, dict(ta=f"i / {SEG}", tb=f"(i + 1) / {SEG}"), lap=0.15),
-     wood(*BP("qa"), *BP("qb"), "rb * (1.15 - pow(qa, 0.6))", "rb * (1.15 - pow(qb, 0.6))", "bark", MID, "arms * 3", {"i0": "floor(i / 3)", **BRANCH, "qa": "(i % 3) / 3", "qb": "(i % 3 + 1) / 3"}, lap=0.15),
-     wood(*BP("0.55"), "x0 + bl * 0.55 * cos(ba) + bl * 0.34 * cos(ba - side * 50)", f"{BP('0.55')[1]} + 0.10 * bl", "z0 + bl * 0.6 * sin(ba) + bl * 0.34 * sin(ba - side * 50)", "rb * 0.34", "max(0.0008, rb * 0.08)", "bark", MID, "arms", {"i0": "i", **BRANCH}, lap=0),
-     # a knuckle in every joint, so that no bend opens
-     lathe(KNUCKLE(RAD("ta")), on_curve("ta"), "bark", NEAR, count=SEG - 1, let=dict(ta=f"(i + 1) / {SEG}")), lathe(KNUCKLE("rb * (1.15 - pow(qa, 0.6))"), BP("qa"), "bark", NEAR, count="arms * 2", let={"i0": "floor(i / 2)", **BRANCH, "qa": "(i % 2 + 1) / 3"}),
-     # the root plate: the butt closed and rounded, roots that begin inside the trunk as thick as they need to be
-     ball(f"{RAD('0')} * 0.99", on_curve("0"), "bark", MID), wood("thk * 0.32 - l_ / 2", on_curve("0")[1], on_curve("0")[2], "0 - l_ / 2 - thk * (0.1 + 0.9 * rand(i + 41))", f"max(0.03 * thk, {on_curve('0')[1]} + rl * sin(ra_a))", f"{on_curve('0')[2]} + rl * cos(ra_a)", "thk * rk_", "thk * 0.03", "bark", MID, "roots ? 12 : 0", ROOTS, lap=0),
-     # thinner ones that leave them
-     wood("0 - l_ / 2 - thk * 0.2 * rand(i + 41)", f"{on_curve('0')[1]} + 0.45 * rl * sin(ra_a)", f"{on_curve('0')[2]} + 0.45 * rl * cos(ra_a)", "0 - l_ / 2 - thk * (0.5 + 0.8 * rand(i + 46))", f"max(0.03 * thk, {on_curve('0')[1]} + 0.8 * rl * sin(ra_a + 40))", f"{on_curve('0')[2]} + 0.8 * rl * cos(ra_a + 40)", "thk * 0.1", "thk * 0.015", "bark", NEAR, "roots ? 8 : 0", ROOTS, lap=0),
-     wood(*on_curve("0.985"), f"{on_curve('1')[0]} + thk * (0.2 + 0.5 * rand(i + 71))", f"{on_curve('1')[1]} + 0.06 * thk * cos(i * 72)", f"{on_curve('1')[2]} + 0.06 * thk * sin(i * 72)", "thk * 0.09", "0.001", "bark", NEAR, 5, lap=0),
-     wood(*on_curve("ta"), *on_curve("tb"), RAD("ta"), RAD("tb"), "bark", FAR, 5, dict(ta="i / 5", tb="(i + 1) / 5"), lap=0.1), tube("thk * 0.13", [["thk * 0.3 - l_ / 2", on_curve("0")[1], on_curve("0")[2]], ["0 - l_ / 2 - thk * (0.1 + 0.9 * rand(i + 41))", f"max(0.03 * thk, {on_curve('0')[1]} + rl * 0.9 * sin(ra_a))", f"{on_curve('0')[2]} + rl * 0.9 * cos(ra_a)"]], [0, 0, 0], "bark", FAR, let=ROOTS, count="roots ? 7 : 0"), tube("rb * 0.6", [BP("0"), BP("0.5"), BP("1")], [0, 0, 0], "bark", FAR, let={"i0": "i", **BRANCH}, count="arms"),
-     # grain opened by the sun
-     bar("0.0014 + 0.006 * thk", [[f"{x}{o}" for x, o in zip(on_curve(f"(tc + {q})"), ("", f" + {RAD(f'(tc + {q})')} * sin(ca) * 0.985", f" + {RAD(f'(tc + {q})')} * cos(ca) * 0.985"))] for q in (0, 0.06, 0.12)], [0, 0, 0], "bark_dark", NEAR, let=dict(tc="0.04 + 0.76 * rand(i + 51)", ca="15 + 150 * rand(i + 52)"), count=8)],
-    dict(thk="min(thick, 0.7 * h)", l_="max(0.4, l - thk * (roots ? 1.7 : 0.4))"), over="0.3 + 1.1 * thk + 0.36 * d", loose=True, below="0.05 + 0.3 * thk", anchors=[anchor("seat", "sit", ["0 - l_ * 0.2", "thk * 0.9", 0], when="thk > 0.3 && thk < 0.5")])
+def trunk(N, rings, lv):
+    """The log: one net of flat faces from its butt to its broken end, so that the grain runs through."""
+    let, points = dict(j0=f"floor(i / {N})", b0=f"i % {N}"), []
+    for q, (da, db) in enumerate(((0, 0), (1, 0), (1, 1), (0, 1))):
+        names, spot = on_trunk(q, f"j0 + {da}", f"b0 + {db}", N, rings)
+        let |= names
+        points.append(spot)
+    return sheet(0.003, points, [0, 0, 0], ["bark", "root_m"], lv, let=let, count=N * (len(rings) - 1), joined=True, pick="roots && j0 < 2 ? 1 : 0")
+
+
+def splits(N, many):
+    """Dry splits along the grain: each follows one ridge of the net over three of its faces."""
+    let, path = dict(j0="3 + floor(3.99 * rand(i + 51))", b0=f"floor({N} * (0.03 + 0.44 * rand(i + 52)))"), []
+    for q in range(4):
+        names, spot = on_trunk(q, f"j0 + {q}", "b0", N, RINGS)
+        let |= {**names, f"r{q}": f"0.985 * ({names[f'r{q}']})"}
+        path.append(spot)
+    return bar("0.0012 + 0.009 * thk * rand(i + 53)", path, [0, 0, 0], "drift_split", NEAR, let=let, count=many)
+
+
+# root r_: it leaves the butt at the angle ra, swings round by rs and leans away from the trunk or back over it; its reach is the box's
+ROOT = dict(ra="r_ * 137.508 + 78", rs="(rand(r_ + 31) - 0.5) * 95", rf="(r_ == 0 ? 0.97 : 0.55 + 0.42 * rand(r_ + 32))", rx="thk * (rand(r_ + 33) < 0.3 ? 0.5 : 0 - 0.35 - 1.0 * rand(r_ + 34))", rr="thk * (0.24 - 0.009 * r_) * (0.8 + 0.4 * rand(r_ + 35))", low_="sin(ra) < 0 ? 0.55 : 1")
+SPREAD = lambda q: f"(({q}) * (1.3 - 0.3 * ({q})) * rf)"
+TURN = lambda q: f"(ra + rs * ({q}) * ({q}) + 8 * sin(({q}) * 380 + 80 * r_))"
+ROOT_AT = lambda q: [f"shift_ - l_ / 2 + 0.22 * thk + rx * pow({q}, 1.4)", f"max(0 - 0.35 * rr, {AXIS('0')[1]} + {SPREAD(q)} * low_ * (h - {AXIS('0')[1]}) * sin{TURN(q)})", f"{AXIS('0')[2]} + {SPREAD(q)} * d / 2 * cos{TURN(q)}"]
+THIN = lambda q: f"rr * (1 - 0.68 * ({q})) * (1 + 0.8 * pow(1 - ({q}), 4)) * (1 + 0.12 * sin(({q}) * 900 + 70 * r_))"
+# a fork of root r_, from the share fs of its length, the other way round
+FORK = dict(**ROOT, fs="0.34 + 0.3 * rand(r_ + 41)", fl="(0.35 + 0.35 * rand(r_ + 42)) * min(h, d / 2)", fa="ra - (rs > 0 ? 1 : -1) * (35 + 40 * rand(r_ + 43))", fx="0.8 * (rand(r_ + 44) - 0.6)")
+FORK_AT = lambda q: [f"{ROOT_AT('fs')[0]} + fl * fx * ({q})", f"max(0 - 0.2 * rr, {ROOT_AT('fs')[1]} + fl * ({q}) * sin(fa + 40 * ({q}) * (rand(r_ + 45) - 0.5)))", f"{ROOT_AT('fs')[2]} + fl * ({q}) * cos(fa + 60 * ({q}) * (rand(r_ + 45) - 0.5))"]
+FORK_R = lambda q: f"{THIN('fs')} * (0.75 - 0.42 * ({q})) * (1 + 0.1 * sin(({q}) * 700))"
+# limb r_, broken off
+LIMB = dict(ts="0.3 + 0.55 * (r_ + 0.6 * rand(r_ + 21)) / max(1, arms)", bl="(0.24 + 0.26 * rand(r_ + 22)) * min(l_ * 0.6, d)", ba="(r_ % 2 ? 1 : -1) * (25 + 40 * rand(r_ + 23))", bu="0.25 + 0.75 * rand(r_ + 24)", rb=f"{RAD('ts')} * (0.42 + 0.12 * rand(r_ + 25))")
+LIMB_AT = lambda q: [f"{AXIS('ts')[0]} + bl * ({q}) * cos(ba)", f"{AXIS('ts')[1]} + min(bl * bu, 0.9 * h - {AXIS('ts')[1]}) * ({q}) * (1.35 - 0.35 * ({q}))", f"{AXIS('ts')[2]} + bl * sin(ba) * ({q}) + 0.07 * bl * sin(({q}) * 300 + 90 * r_)"]
+LIMB_R = lambda q: f"rb * (1 - 0.5 * ({q})) * (1 + 0.4 * pow(1 - ({q}), 6)) * (1 + 0.08 * sin(({q}) * 900 + 50 * r_))"
+
+
+def limb(at, thin, own, many, pieces, lv, m="root_m"):
+    """A bent piece of wood from thick to thin, in `pieces` that share their direction and overlap; the last one ends blunt, a little hollow."""
+    out = []
+    for last, count, r_, k in ((False, f"({many}) * {pieces - 1}", f"floor(i / {max(1, pieces - 1)})", f"i % {max(1, pieces - 1)}"), (True, many, "i", str(pieces - 1))):
+        names = {"r_": r_, **own, "qa_": f"({k}) / {pieces}", "qb_": f"qa_ + 1 / {pieces}", "ra_": thin("qa_"), "rb_": thin("qb_"), **{f"{c}0_": v for c, v in zip("xyz", at("qa_"))}, **{f"d{c}_": f"{v} - {c}0_" for c, v in zip("xyz", at("qb_"))}, "flat_": "sqrt(dx_ * dx_ + dz_ * dz_)", "dl_": "max(0.002, sqrt(flat_ * flat_ + dy_ * dy_))"}
+        line = [["ra_", "0 - 0.25 * ra_"], ["rb_", "dl_"], ["0", "dl_ - 0.35 * rb_"]] if last else [["ra_", "0 - 0.25 * ra_"], ["rb_", "dl_ + 0.1 * rb_"]]
+        if last or pieces > 1:
+            out.append(lathe(line, ["x0_", "y0_", "z0_"], m, lv, let=names, count=count, turn=["atan2(flat_, dy_)", "atan2(dx_, dz_)", 0], grain="y"))
+    return out
+
+
+def far_limb(at, thin, own, many, m="root_m"):
+    return tube(thin("0.45"), [at("0"), at("0.5"), at("1")], [0, 0, 0], m, FAR, let={"r_": "i", **own}, count=many)
+
+
+driftwood = recipe("driftwood", "Driftwood", M + "tronco com raiz levado pelo rio ou pelo mar, de 80 cm a 6 m, 12 a 60 cm de grossura, sem casca, cinza-prateado, fendas ao longo do veio, raízes de 2 a 12 cm quebradas em ponta cega, meio enterrado", ["l", "h", "d"],
+    [length("l", "Comprimento", "Length", 2.6, 0.7, 6, "x"), H(1, 0.25, 2.4), D(1.4, 0.4, 3, "Largura", "Width"), length("thick", "Grossura do tronco", "Thickness of the trunk", 0.34, 0.08, 0.7), count("arms", "Galhos quebrados", "Broken limbs", 2, 0, 6), switch("roots", "Raízes", "Roots", True), ratio("lift", "Ponta erguida", "Raised end", 0), stuff("bark", "Madeira", "Wood", "drift_grey", "bark wood"), only("roots", stuff("root_m", "Madeira das raízes", "Wood of the roots", "drift_root", "bark wood"))],
+    [trunk(20, RINGS, NEAR), trunk(10, RINGS[:2] + RINGS[3:], [1, 1]), splits(20, 9),
+     *[[limb(ROOT_AT, THIN, ROOT, "roots ? 11 : 0", a, lv), limb(FORK_AT, FORK_R, FORK, "roots ? 9 : 0", b, lv), limb(LIMB_AT, LIMB_R, LIMB, "arms", c, lv, "bark")] for a, b, c, lv in ((5, 3, 4, NEAR), (3, 2, 2, [1, 1]))],
+     wood(*AXIS("ta"), *AXIS("tb"), RAD("ta"), RAD("tb"), "bark", FAR, 3, dict(ta="i / 3", tb="(i + 1) / 3"), lap=0.1), far_limb(ROOT_AT, THIN, ROOT, "roots ? 7 : 0"), far_limb(LIMB_AT, LIMB_R, LIMB, "arms", "bark")],
+    dict(thk="min(thick, min(0.55 * h, 0.3 * l))", l_="max(0.3, l - (roots ? 1.1 : 0.1) * thk)", shift_="roots ? 0.55 * thk : 0"), over="0.15 + 0.9 * thk", loose=True, below="0.05 + 0.75 * thk", anchors=[anchor("seat", "sit", ["0", "thk * 0.65", 0], when="thk > 0.4")])
 
 # ------------------------------------------------------------------ termite mound
 SPIRE = ((1.0, -0.02), (0.88, 0.09), (0.79, 0.24), (0.72, 0.42), (0.64, 0.6), (0.52, 0.77), (0.36, 0.9), (0.17, 0.98), (0, 1))

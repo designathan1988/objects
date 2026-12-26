@@ -2,9 +2,9 @@
  "roller_coaster_track": {
   "shot": {
    "azimuth": 26,
-   "raise": 16,
+   "raise": 12,
    "open": {
-    "train": 0.62
+    "train": 0.5
    }
   }
  }

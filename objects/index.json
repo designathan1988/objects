@@ -11067,17 +11067,6 @@
    "picture": "objects/pictures/party_table.png"
   },
   {
-   "id": "roller_coaster_track",
-   "name": {
-    "pt": "Montanha-russa",
-    "en": "Roller coaster"
-   },
-   "group": "city.events",
-   "place": "ground",
-   "path": "objects/objects/city/roller_coaster_track.json",
-   "picture": "objects/pictures/roller_coaster_track.png"
-  },
-  {
    "id": "tent",
    "name": {
     "pt": "Tenda",
@@ -11100,6 +11089,17 @@
    "picture": "objects/pictures/ticket_stand.png"
   },
   {
+   "id": "chair_swing",
+   "name": {
+    "pt": "Balança que gira (cadeiras voadoras)",
+    "en": "Flying chairs"
+   },
+   "group": "city.rides",
+   "place": "ground",
+   "path": "objects/objects/city/chair_swing.json",
+   "picture": "objects/pictures/chair_swing.png"
+  },
+  {
    "id": "mexican_hat",
    "name": {
     "pt": "Chapéu mexicano",
@@ -11109,6 +11109,17 @@
    "place": "ground",
    "path": "objects/objects/city/mexican_hat.json",
    "picture": "objects/pictures/mexican_hat.png"
+  },
+  {
+   "id": "roller_coaster_track",
+   "name": {
+    "pt": "Montanha-russa",
+    "en": "Looping roller coaster"
+   },
+   "group": "city.rides",
+   "place": "ground",
+   "path": "objects/objects/city/roller_coaster_track.json",
+   "picture": "objects/pictures/roller_coaster_track.png"
   },
   {
    "id": "bonsai",
