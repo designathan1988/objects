@@ -412,9 +412,9 @@ vault_rib = recipe("vault_rib", "Rib vault", M + "naves of 6 to 15 m between the
 # The flower, in each lobe (r along its axis, s across it): y = y0 + a r^2 - b s^2. With s = c r tan(half) that is y0 + q(c) r^2, and the free edge lies in a plane that leans
 # out, r = r0 + m y, which gives r(c) in one step. The glass stands under it on a circle round the middle and takes its height from the same surface.
 FLOWER, UMBRELLA, SADDLE, GLAZED = "form == 0", "form == 1", "form == 2", "form == 0 && glazed"
-ROUND = (-1, -0.72, -0.38, 0, 0.38, 0.72, 1)
+ROUND = (-1, -0.8, -0.52, -0.24, 0, 0.24, 0.52, 0.8, 1)
 steep = lambda c: f"(fa - {num(c * c)} * fb)" if c else "fa"
-reach = lambda c: f"reach{ROUND.index(abs(c)) - 3}"
+reach = lambda c: f"reach{ROUND.index(abs(c)) - 4}"
 # the glass: `t` from -1 to 1 along its line, which begins and ends in the valleys where the shell is a hand high, and bulges a little outwards between them
 glass_r = lambda t: f"(re + bu * (1 - {t} * {t}))"
 over_glass = lambda t: f"y0 + fa * {glass_r(t)} * {glass_r(t)} - fk * sw * sw * {t} * {t}"
@@ -429,8 +429,8 @@ def pane(k):
 def flower():
     net = [[f"{num(c * t)} * ft * {reach(c)}" if c * t else "0", f"y0 + {num(t * t)} * {steep(c)} * {reach(c)} * {reach(c)}" if t else "y0", f"{num(t)} * {reach(c)}" if t else "0"] for t in (0, 0.3, 0.6, 0.84, 1) for c in ROUND]
     whole = dict(count="lobes", turn=[0, "360 * i / lobes", 0])
-    return [shell(7, net, "thick", [0, 0, 0], "concrete", ALL, steps=3, grain="y", hide="left right bottom", **whole),
-            box("0.8 * fs", 0.4, "1.15 * fs", ["ff * sin(o)", -0.02, "ff * cos(o)"], "concrete", ALL, let=dict(o="360 * (i + 0.5) / lobes"), count="lobes", turn=[0, "o", 0], taper=0.62, round=0.02)]
+    return [shell(9, net, "thick", [0, 0, 0], "concrete", ALL, steps=3, grain="y", hide="left right bottom", **whole),
+            skin([[0, -0.03, 0], [0, 0.1, 0], [0, 0.3, 0]], [["0.62 * fs", "0.8 * fs"], ["0.6 * fs", "0.78 * fs"], ["0.4 * fs", "0.52 * fs"]], ["ff * sin(o)", 0, "ff * cos(o)"], "concrete", ALL, let=dict(o="360 * (i + 0.5) / lobes"), count="lobes", turn=[0, "o", 0], square=0.97, steps=1, around=16)]
 
 
 def glass_front():
@@ -438,7 +438,9 @@ def glass_front():
     bars = dict(j="floor(i / nl)", e="i % nl", **pane("j"), yl="e == 0 ? 0.03 : e * rows_", ta="h0 >= yl ? 0 : (yl - h0) / max(h1 - h0, 0.0001)", tb="h1 >= yl ? 1 : (h0 - yl) / max(h0 - h1, 0.0001)",
                 xa="x0 + (x1 - x0) * ta", za="z0 + (z1 - z0) * ta", xb="x0 + (x1 - x0) * tb", zb="z0 + (z1 - z0) * tb")
     parts = [
-        sheet(0.012, [["x0", "low", "z0"], ["x1", "low", "z1"], ["x1", "max(h1, low) + 0.05", "z1"], ["x0", "max(h0, low) + 0.05", "z0"]], [0, 0, 0], "glass", MID, let={**pane("i"), "low": "way ? dh + 0.06 : 0.05"}, count="np * lobes", when="max(h0, h1) > low + 0.05"),
+        # its head follows the curve of the shell: three points to a pane
+        shell(3, [["x0", "low", "z0"], ["(x0 + x1) / 2", "low", "(z0 + z1) / 2"], ["x1", "low", "z1"], ["x0", "max(h0, low) + 0.05", "z0"], ["(x0 + x1) / 2", "y0 + fa * mr * mr - fk * ms * ms + 0.05", "(z0 + z1) / 2"], ["x1", "max(h1, low) + 0.05", "z1"]], 0.012, [0, 0, 0], "glass", MID,
+              let={**pane("i"), "low": "way ? dh + 0.06 : 0.05", "mr": f"({glass_r('t0')} + {glass_r('t1')}) / 2", "ms": "sw * (t0 + t1) / 2"}, count="np * lobes", steps=3, hide="left right top bottom"),
         box(0.055, "tall_ + 0.05", 0.13, [glass_at("t")[0], 0, glass_at("t")[1]], "frame", MID, let=dict(t="2 * (i % (np + 1)) / np - 1", o="360 * floor(i / (np + 1)) / lobes", tall_=over_glass("t")), count="(np + 1) * lobes", turn=[0, "o + atan2(2 * bu * t, sw)", 0], hide="top bottom", when="i % (np + 1) > 0"),
         box("max(0.001, sqrt((xb - xa) * (xb - xa) + (zb - za) * (zb - za)))", 0.05, 0.1, ["(xa + xb) / 2", "yl - 0.025", "(za + zb) / 2"], "frame", MID, let=bars, count="np * lobes * nl", turn=[0, "atan2(xb - xa, zb - za) - 90", 0], hide="left right", when="max(h0, h1) > yl + 0.03 && tb - ta > 0.02 && !(e == 0 && way)"),
         shell(5, [[f"{num(k)} * sw" if k else "0", over_glass(num(k)) if up else "0", glass_r(num(k))] for up in (0, 1) for k in (-1, -0.5, 0, 0.5, 1)], 0.05, [0, 0, 0], "glass", FAR, count="lobes", turn=[0, "360 * i / lobes", 0], flat=True, hide="back left right top bottom")]
@@ -481,13 +483,13 @@ def saddle():
 shell_hypar = recipe("shell_hypar", "Hyperbolic paraboloid shell", M + "flowers of eight lobes of 20 to 45 m across and 6 to 13 m high in concrete of 4 to 12 cm; umbrellas of 6 to 14 m a side on one column of 4 to 8 m; saddles of 10 to 30 m on two points",
     ["w", "h", "form == 0 ? w : d"],
     [choice("form", "Forma", "Form", "flower", ("flower", "Flor de lóbulos", "Flower of lobes"), ("umbrella", "Guarda-chuvas", "Umbrellas"), ("saddle", "Sela sobre dois pontos", "Saddle on two points")),
-     length("w", "Largura", "Width", 20, 7, 48, "x"), length("d", "Comprimento", "Length", 16, 6, 48, "z", when="form > 0"), length("h", "Altura", "Height", 7.5, 3.6, 18, "y"), count("lobes", "Lóbulos", "Lobes", 8, 4, 12, FLOWER), angle("lean", "Quanto as bordas se inclinam para fora", "How far the edges lean out", 22, 0, 40, FLOWER),
-     ratio("waist", "Altura do meio", "Height of the middle", 0.45, 0.3, 0.8, "form < 2"), length("module", "Lado de cada guarda-chuva", "Side of each umbrella", 8, 5, 16, step=0.1, when=UMBRELLA), length("thick", "Espessura da casca", "Thickness of the shell", 0.12, 0.06, 0.25),
+     length("w", "Largura", "Width", 20, 7, 48, "x"), length("d", "Comprimento", "Length", 16, 6, 48, "z", when="form > 0"), length("h", "Altura", "Height", 6.4, 3.6, 18, "y"), count("lobes", "Lóbulos", "Lobes", 8, 4, 12, FLOWER), angle("lean", "Quanto as bordas se inclinam para fora", "How far the edges lean out", 20, 0, 40, FLOWER),
+     ratio("waist", "Altura do meio", "Height of the middle", 0.5, 0.3, 0.8, "form < 2"), length("module", "Lado de cada guarda-chuva", "Side of each umbrella", 8, 5, 16, step=0.1, when=UMBRELLA), length("thick", "Espessura da casca", "Thickness of the shell", 0.12, 0.06, 0.25),
      switch("glazed", "Vidro sob os lóbulos", "Glass under the lobes", True, FLOWER), count("doors", "Portas", "Doors", 2, 0, 12, GLAZED), stuff("concrete", "Concreto", "Concrete", "concrete_boarded_white", "stone wall plaster"), stuff("glass", "Vidro", "Glass", "glass_deep", "glass", GLAZED), stuff("frame", "Caixilhos", "Frames", "graphite", "metal paint", GLAZED)],
     [on(FLOWER, flower()), on(GLAZED, glass_front()), on(UMBRELLA, umbrellas()), on(SADDLE, saddle())],
     dict(ht="h - thick", rt="w / 2 - 0.02", half="180 / lobes", ft="tan(half)", fm="min(tan(lean), 0.42 * rt / ht)", r0="rt - fm * ht", y0="waist * ht", sk="0.04 * ht + 0.25", rf="r0 - fm * sk", fa="(ht - y0) / (rt * rt)", fb="fa + (y0 + sk) / (rf * rf)", fk="fb / (ft * ft)", fc="r0 + fm * y0",
-         **{f"reach{k}": f"2 * fc / (1 + sqrt(1 - 4 * fm * {steep(c)} * fc))" for k, c in enumerate(ROUND[3:])}, ff="rf / cos(half)", fs="clamp(0.075 * w, 0.5, 1.7)",
-         re="rf * sqrt((y0 - 0.06) / (y0 + sk))", sw="re * ft", bu="min(re * (1 / cos(half) - 1), 0.4 * (rt - re))", np="2 * max(1, floor(sw / 1.45)) + 1", ym="y0 + fa * (re + bu) * (re + bu)",
+         **{f"reach{k}": f"2 * fc / (1 + sqrt(1 - 4 * fm * {steep(c)} * fc))" for k, c in enumerate(ROUND[4:])}, ff="rf / cos(half)", fs="clamp(0.075 * w, 0.5, 1.7)",
+         re="rf * sqrt((y0 - 0.06) / (y0 + sk))", sw="re * ft", bu="min(re * (1 / cos(half) - 1), 0.4 * (rt - re))", np="2 * max(1, floor(sw / 1.25 + 0.2)) + 1", ym="y0 + fa * (re + bu) * (re + bu)",
          dn="glazed ? min(doors, lobes) : 0", dh="min(2.3, 0.72 * ym)", rows_="max(dh + 0.085, ym / 5)", nl="1 + min(4, floor((ym - 0.25) / rows_))", rd="re + bu * (1 - 1 / (np * np))", dw="min(1.8, 2 * sw / np - 0.2)",
          nux="max(1, round(w / module))", nuz="max(1, round(d / module))", ux="w / nux / 2", uz="d / nuz / 2", yh="h - thick - 0.17", yu="yh - max(0.25, min((1 - waist) * 0.55 * yh, 0.42 * min(ux, uz)))", cw="clamp(0.07 * min(ux, uz) + 0.2, 0.32, 0.8)", eb="clamp(0.022 * max(w, d), 0.22, 0.6)"),
     moving=[dict(id="door", name=two("Portas", "Doors"), kind="hinge", axis=[0, 1, 0], at=[f"rd * {f}(360 * ceil(floor(i / 2) * lobes / max(dn, 1)) / lobes) {s} (i % 2 == 0 ? -1 : 1) * dw / 2 * {g}(360 * ceil(floor(i / 2) * lobes / max(dn, 1)) / lobes)" if f else 0 for f, s, g in (("sin", "+", "cos"), (None, "", ""), ("cos", "-", "sin"))], each="2 * dn", open="i % 2 == 0 ? -88 : 88", seconds=1.2, when=FLOWER)],

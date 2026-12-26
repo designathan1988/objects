@@ -1130,7 +1130,7 @@
   {"what": "textures/cable_*.jpg, arabesque_*.jpg, arabesque_band_*.jpg, glass_beads_*.jpg, glass_flowers_*.jpg, glass_scroll_*.jpg, card_glass_*.png", "source": "made by tools/make_openings_textures.py", "licence": "CC0-1.0", "holder": "this project"},
   {"what": "textures/carved_foliage_*.jpg, stone_worn_*.jpg, stone_aged_*.jpg, rock_limed_*.jpg (over rock_*.jpg)", "source": "made by tools/make_openings_textures.py", "licence": "CC0-1.0", "holder": "this project"},
   {"what": "textures/monument_*.jpg", "source": "made by tools/make_monument_textures.py over this list's CC0 stone and brick", "licence": "CC0-1.0", "holder": "this project"},
-  {"what": "textures/vault_courses_*.jpg, vault_stones_*.jpg, vault_plaster_*.jpg, worn_stone_*.jpg", "source": "made by tools/make_vault_textures.py", "licence": "CC0-1.0", "holder": "this project"},
+  {"what": "textures/vault_courses_*.jpg, vault_stones_*.jpg, vault_plaster_*.jpg, worn_stone_*.jpg, board_marks_*.jpg", "source": "made by tools/make_vault_textures.py", "licence": "CC0-1.0", "holder": "this project"},
   {"what": "textures/washed_marble_*.jpg, weathered_marble_*.jpg", "source": "made by tools/make_columns_textures.py", "licence": "CC0-1.0", "holder": "this project"},
   {"what": "textures/tile_joints_*.jpg, reed_face_*.jpg, reed_ends_*.jpg, palm_fibre_*.jpg", "source": "made by tools/make_roof_textures.py", "licence": "CC0-1.0", "holder": "this project"},
   {"what": "textures/wicker_weave_*.jpg", "source": "made by tools/make_wicker_textures.py", "licence": "CC0-1.0", "holder": "this project"},
