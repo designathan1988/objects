@@ -1,0 +1,52 @@
+{
+ "city.rides": {
+  "log_flume": [
+   [
+    {
+     "d": 43,
+     "h": 9
+    },
+    "43 m, chute of 9 m"
+   ],
+   [
+    {
+     "d": 45,
+     "h": 10,
+     "flume": "enamel_blue",
+     "rail": "enamel_cream",
+     "stripe": "enamel_red"
+    },
+    "45 m, blue trough"
+   ],
+   [
+    {},
+    "47 m, chute of 11 m, as it comes"
+   ],
+   [
+    {
+     "d": 49,
+     "h": 12,
+     "sign": false,
+     "lit": false
+    },
+    "49 m, without sign and bulbs"
+   ],
+   [
+    {
+     "d": 52,
+     "h": 13,
+     "flume": "enamel_orange",
+     "metal": "enamel_green"
+    },
+    "52 m, orange and green"
+   ],
+   [
+    {
+     "d": 56,
+     "h": 14
+    },
+    "56 m, chute of 14 m"
+   ]
+  ]
+ }
+}

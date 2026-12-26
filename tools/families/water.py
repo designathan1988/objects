@@ -114,6 +114,11 @@ def weir(long, at, m="steel_brushed", h=0.2, notch=0.07, teeth=5, lv=NEAR, **k):
     return prism(0.008, pts, at, m, lv, **k)
 
 
+def froth(n, x, z, y, yaw="0", big=1, let=None, m=("water_foam", "film_milky", "water_clear"), lv=MID, **k):
+    """Broken water: n small ridges that tumble over each other, each with its own lean, long across the way the water runs (`yaw`). x, z, y may speak of i."""
+    return box(f"({big}) * (0.1 + 0.26 * rand(i + 3))", f"({big}) * (0.03 + 0.06 * rand(i + 5))", f"({big}) * (0.05 + 0.08 * rand(i + 7))", [x, v(y, f"({big}) * -0.03"), z], list(m), lv, let=let, pick="floor(rand(i + 13) * 2.99)", count=n, turn=["50 * (rand(i + 17) - 0.5)", f"({yaw}) + 70 * (rand(i + 19) - 0.5)", "26 * (rand(i + 23) - 0.5)"], taper=0.45, hide="bottom", **k)
+
+
 def pedestal(at, m="paint", wheel="wheel", r=0.24, h=0.8, stem=0.5, count=None, let=None, lv=MID, **k):
     """What a worker turns to lift a gate under the floor: foot, column, handwheel and the threaded stem that comes up through it."""
     x, y, z = at

@@ -3,6 +3,6 @@
 "power_line": {"shot": {"azimuth": 24, "raise": 10}},
 "substation_transformer": {"shot": {"azimuth": 36, "raise": 20, "open": {"door": 0.7, "fans": 0.08}}},
 "switchgear": {"shot": {"azimuth": 28, "raise": 12, "open": {"door": 0.7}}},
-"busbar": {"shot": {"azimuth": -30, "raise": 16, "open": {"blades": 0.8}}},
+"busbar": {"shot": {"azimuth": 28, "raise": 16, "open": {"blades": 0.8}}},
 "insulator_stack": {"shot": {"azimuth": 30, "raise": 14}},
 "control_cabinet": {"shot": {"azimuth": 28, "raise": 14, "open": {"door:1": 0.9}, "on": true}}}

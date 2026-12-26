@@ -1,0 +1,11 @@
+{
+ "log_flume": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 15,
+   "open": {
+    "boat": 0.02
+   }
+  }
+ }
+}

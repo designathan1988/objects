@@ -20,15 +20,6 @@
    }
   }
  },
- "bumper_car_rink": {
-  "shot": {
-   "azimuth": 28,
-   "raise": 10,
-   "open": {
-    "cars": 0.04
-   }
-  }
- },
  "ticket_stand": {
   "shot": {
    "azimuth": 26,

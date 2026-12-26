@@ -31,7 +31,7 @@
   {"id": "xn", "is": "-a0 + 0.04 + pc * (floor((nr - 1) / 2) + 0.5)"},
   {"id": "ns", "is": "max(4, round(w / 0.32))"},
   {"id": "yl", "is": "y0 + 0.03 + (hb - 0.2) * (what == 2 ? 0.2 : load)"},
-  {"id": "hl", "is": "lids ? max(0.03, min(0.1, h - 0.1 - yl)) : 0.13 * d"}
+  {"id": "hl", "is": "lids ? max(0.03, min(0.1, h - 0.1 - yl)) : 0.2 * d"}
  ],
  "parts": [
   {"shape": "prism", "size": [0.012], "points": [["-a0", "y0"], ["a0", "y0"], ["(a0 + sl * ((h - 0.05) - y0) / hb)", "h - 0.05"], ["0 - (a0 + sl * ((h - 0.05) - y0) / hb)", "h - 0.05"]], "at": [0, 0, "(i == 0 ? -1 : 1) * zi"], "count": 2, "material": "body", "levels": [0, 2]},
@@ -43,10 +43,9 @@
   {"shape": "box", "size": ["2 * a0 + 0.02", "y0", 0.09], "at": [0, 0, "(i == 0 ? -1 : 1) * d * 0.28"], "count": 2, "round": 0.004, "material": "body", "levels": [0, 2]},
   {"shape": "box", "size": [0.06, "y0 - 0.02", "d * 0.56 - 0.09"], "at": ["-a0 + 0.1 + (2 * a0 - 0.2) * i / 3", 0.02, 0], "count": 4, "hide": ["front", "back"], "material": "body", "levels": [0, 1]},
   {"shape": "sheet", "let": [{"id": "eh", "is": "i < 2 ? 0.28 : 0.6"}], "size": [0.05], "points": [["(i % 2 == 0 ? -1 : 1) * (a0 + 0.018 + sl * eh)", "y0 + hb * eh", "0 - zi + 0.03"], ["(i % 2 == 0 ? -1 : 1) * (a0 + 0.018 + sl * eh)", "y0 + hb * eh", "zi - 0.03"], ["(i % 2 == 0 ? -1 : 1) * (a0 + 0.018 + sl * (eh + 0.07))", "y0 + hb * (eh + 0.07)", "zi - 0.03"], ["(i % 2 == 0 ? -1 : 1) * (a0 + 0.018 + sl * (eh + 0.07))", "y0 + hb * (eh + 0.07)", "0 - zi + 0.03"]], "at": [0, 0, 0], "flat": true, "count": "kind == 0 ? 4 : 0", "material": "body", "levels": [0, 1]},
-  {"shape": "cyl", "size": [0.036, 0.11, 0.036], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.2) * 0.62", "(y0 + hb * 0.55) + (0 - (0.11) / 2)", "(i % 4 < 2 ? -1 : 1) * (d / 2 + 0.03)"], "count": 4, "turn": [90, 0, 0], "material": "steel_brushed", "levels": [0, 1], "when": "kind == 0"},
-  {"shape": "cyl", "size": [0.06, 0.014, 0.06], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.2) * 0.62", "(y0 + hb * 0.55) + (0 - (0.014) / 2)", "(i % 4 < 2 ? -1 : 1) * (d / 2 + 0.088)"], "count": 4, "turn": [90, 0, 0], "material": "body", "levels": [0, 1], "when": "kind == 0"},
-  {"shape": "box", "size": [0.2, 0.2, 0.014], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.2) * 0.62", "y0 + hb * 0.55 - 0.1", "(i % 4 < 2 ? -1 : 1) * (zi + 0.013)"], "count": 4, "round": 0.004, "material": "body", "levels": [0, 1], "when": "kind == 0"},
-  {"shape": "tube", "path": [[-0.09, 0, 0], [-0.09, 0, 0.07], [0.09, 0, 0.07], [0.09, 0, 0]], "at": ["(i % 2 == 0 ? -1 : 1) * a0 * 0.5", "h - 0.2", "zi"], "radius": 0.012, "section": "square", "count": 2, "material": "body", "levels": [0, 0], "when": "kind == 0"},
+  {"shape": "cyl", "size": [0.036, 0.11, 0.036], "at": ["(i % 2 == 0 ? -1 : 1) * (a0 - 0.04 - pc * 0.5)", "(y0 + hb * 0.55) + (0 - (0.11) / 2)", "(i % 4 < 2 ? -1 : 1) * (d / 2 + 0.03)"], "count": 4, "turn": [90, 0, 0], "material": "steel_brushed", "levels": [0, 1], "when": "kind == 0"},
+  {"shape": "cyl", "size": [0.055, 0.014, 0.055], "at": ["(i % 2 == 0 ? -1 : 1) * (a0 - 0.04 - pc * 0.5)", "(y0 + hb * 0.55) + (0 - (0.014) / 2)", "(i % 4 < 2 ? -1 : 1) * (d / 2 + 0.088)"], "count": 4, "turn": [90, 0, 0], "material": "steel_brushed", "levels": [0, 1], "when": "kind == 0"},
+  {"shape": "box", "size": [0.2, 0.2, 0.014], "at": ["(i % 2 == 0 ? -1 : 1) * (a0 - 0.04 - pc * 0.5)", "y0 + hb * 0.55 - 0.1", "(i % 4 < 2 ? -1 : 1) * (zi + 0.013)"], "count": 4, "round": 0.004, "material": "body", "levels": [0, 1], "when": "kind == 0"},
   {"shape": "cyl", "size": [0.09, 0.12, 0.09], "at": ["(i % 2 == 0 ? -1 : 1) * (a0 - 0.22)", "(0.09) + (0 - (0.12) / 2)", "(i % 4 < 2 ? -1 : 1) * (d * 0.28 + 0.12)"], "count": 4, "turn": [90, 0, 0], "material": "iron_black", "levels": [0, 1], "when": "kind == 1"},
   {"shape": "tube", "path": [["-a0 - 0.02", "y0 + 0.3", "-0.32"], ["-a0 - 0.14", "h * 0.62", "-0.1"], ["-a0 - 0.14", "h * 0.62", "0.1"], ["-a0 - 0.02", "y0 + 0.3", "0.32"]], "at": [0, 0, 0], "radius": 0.028, "bend": 0.05, "material": "steel_brushed", "levels": [0, 2], "when": "kind == 1"},
   {"shape": "box", "size": [0.012, "hb - 0.07", "2 * zi - 0.01"], "at": ["a0 - 0.008", "y0 + 0.014", 0], "moves": "gate", "hide": ["top"], "material": "body", "levels": [0, 2], "when": "kind == 1"},

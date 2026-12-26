@@ -273,12 +273,12 @@
   {
    "id": "city.events",
    "name": "Eventos",
-   "total": 13
+   "total": 12
   },
   {
    "id": "city.rides",
    "name": "Parque de diversões",
-   "total": 26
+   "total": 27
   },
   {
    "id": "nature.trees",
@@ -10946,17 +10946,6 @@
    "picture": "objects/pictures/bonfire.png"
   },
   {
-   "id": "bumper_car_rink",
-   "name": {
-    "pt": "Pista de bate-bate",
-    "en": "Bumper car rink"
-   },
-   "group": "city.events",
-   "place": "ground",
-   "path": "objects/objects/city/bumper_car_rink.json",
-   "picture": "objects/pictures/bumper_car_rink.png"
-  },
-  {
    "id": "christmas_tree",
    "name": {
     "pt": "Árvore de Natal",
@@ -11067,6 +11056,17 @@
    "picture": "objects/pictures/ticket_stand.png"
   },
   {
+   "id": "bumper_car_rink",
+   "name": {
+    "pt": "Pista de bate-bate",
+    "en": "Bumper cars"
+   },
+   "group": "city.rides",
+   "place": "ground",
+   "path": "objects/objects/city/bumper_car_rink.json",
+   "picture": "objects/pictures/bumper_car_rink.png"
+  },
+  {
    "id": "carousel",
    "name": {
     "pt": "Carrossel",
@@ -11087,6 +11087,17 @@
    "place": "ground",
    "path": "objects/objects/city/chair_swing.json",
    "picture": "objects/pictures/chair_swing.png"
+  },
+  {
+   "id": "dragon_coaster",
+   "name": {
+    "pt": "Minhocão (montanha-russa infantil)",
+    "en": "Dragon coaster"
+   },
+   "group": "city.rides",
+   "place": "ground",
+   "path": "objects/objects/city/dragon_coaster.json",
+   "picture": "objects/pictures/dragon_coaster.png"
   },
   {
    "id": "drop_tower",
@@ -11133,6 +11144,17 @@
    "picture": "objects/pictures/ferris_wheel.png"
   },
   {
+   "id": "flying_planes",
+   "name": {
+    "pt": "Aviõezinhos",
+    "en": "Little aeroplanes"
+   },
+   "group": "city.rides",
+   "place": "ground",
+   "path": "objects/objects/city/flying_planes.json",
+   "picture": "objects/pictures/flying_planes.png"
+  },
+  {
    "id": "ghost_train",
    "name": {
     "pt": "Trem fantasma",
@@ -11164,6 +11186,17 @@
    "place": "ground",
    "path": "objects/objects/city/kamikaze.json",
    "picture": "objects/pictures/kamikaze.png"
+  },
+  {
+   "id": "log_flume",
+   "name": {
+    "pt": "Splash (descida na água)",
+    "en": "Log flume"
+   },
+   "group": "city.rides",
+   "place": "ground",
+   "path": "objects/objects/city/log_flume.json",
+   "picture": "objects/pictures/log_flume.png"
   },
   {
    "id": "mexican_hat",
@@ -11241,6 +11274,17 @@
    "place": "ground",
    "path": "objects/objects/city/tagada.json",
    "picture": "objects/pictures/tagada.png"
+  },
+  {
+   "id": "tea_cups",
+   "name": {
+    "pt": "Xícara maluca",
+    "en": "Tea cups"
+   },
+   "group": "city.rides",
+   "place": "ground",
+   "path": "objects/objects/city/tea_cups.json",
+   "picture": "objects/pictures/tea_cups.png"
   },
   {
    "id": "top_spin",

@@ -1,0 +1,6 @@
+{"materials": [
+ ["dragon_scales", "paint", "#3fae74", "scales", 0.35, 0, "paint", ["Escamas de dragão", "Dragon scales"], {"tile_m": 0.62}],
+ ["dragon_lime", "paint", "#6fbf3a", null, 0.3, 0, "paint", ["Verde-lima de dragão", "Dragon lime"]],
+ ["castle_pink", "paint", "#c9738f", "ashlar", 0.6, 0, "paint", ["Pedra pintada de rosa", "Stone painted pink"], {"tile_m": 1.6}],
+ ["castle_blue", "paint", "#3f6fae", "ashlar", 0.6, 0, "paint", ["Pedra pintada de azul", "Stone painted blue"], {"tile_m": 1.6}]
+]}

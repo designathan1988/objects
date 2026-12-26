@@ -21,7 +21,7 @@ arm_view = lambda wide, pts, m, lv=MID, x=0, **k: prism(wide, acw(pts), [x, 0, 0
 A = lambda i: f"({i}) * 360 / na"
 
 # ------------------------------------------------------------------ the hoop of an arm: a straight from the hinge, a half circle, a cone under its end
-AL, RHO, TOP = 4.55, 1.92, 0.74  # from the hinge to the cross, the bend, how far above the hinge the cone begins
+AL, RHO, TOP = 4.55, 1.96, 0.62  # from the hinge to the cross, the bend, how far above the hinge the cone begins
 far_ = math.hypot(AL - RHO, TOP)
 LINE = deg(math.atan2(TOP, AL - RHO)) + deg(math.asin(RHO / far_))  # how steep the straight is
 HOOP = [(AL - RHO + RHO * math.cos(rad(a)), TOP + RHO * math.sin(rad(a))) for a in [(LINE + 90) * (1 - q / 12) for q in range(13)]]
@@ -38,23 +38,23 @@ def hoop(u0, u1):
     return [[0, R4(y), f"{R4(z)} * al" if z else 0] for z, y in [at(u0), *inside, at(u1)]]
 
 
-WX, WY = 0.3, 0.17  # half the beam's width and half its thickness
+WX, WY = 0.34, 0.17  # half the beam's width and half its thickness
 BANDS = {"top": lambda n: [[0.06 * n, WY - 0.045], [0.06 * n, WY + 0.015], [-0.06 * n, WY + 0.015], [-0.06 * n, WY - 0.045]], "in": lambda n: [[-0.06 * n, 0.045 - WY], [-0.06 * n, -0.015 - WY], [0.06 * n, -0.015 - WY], [0.06 * n, 0.045 - WY]],
          "right": lambda n: [[WX - 0.045, -0.06 * n], [WX + 0.015, -0.06 * n], [WX + 0.015, 0.06 * n], [WX - 0.045, 0.06 * n]], "left": lambda n: [[0.045 - WX, 0.06 * n], [-0.015 - WX, 0.06 * n], [-0.015 - WX, -0.06 * n], [0.045 - WX, -0.06 * n]]}
-COARSE = [hoop(0.02, 1)[q] for q in (0, 2, 4, 6, 8, 10, 13)]
+COARSE = [hoop(0.02, 1)[q] for q in (0, 2, 4, 6, 8, 10, -1)]
 band = lambda face, n, u0, u1, m, lv=NEAR: part("tube", m, lv, (0, 0, 0), points=BANDS[face](n), path=hoop(u0, u1), fit=True, when="lit")
 ZE = f"{AL} * al"
 CONE = -1.05  # the cross, below the hinge
 FISH = acw([(-0.2, 0), (-0.12, 0.09), (0.02, 0.13), (0.14, 0.05), (0.24, 0.13), (0.24, -0.13), (0.14, -0.05), (0.02, -0.12), (-0.12, -0.08)])
-on_cone = lambda a, r, y, pts, m, lv, thick, **k: prism(thick, pts, [R4(r * si(a)), CONE + y, f"{ZE} + {R4(r * co(a))}"], m, lv, turn=[-10, a, 0], **k)  # a plate on the cone, turned to `a`
+on_cone = lambda a, r, y, pts, m, lv, thick, **k: prism(thick, pts, [R4(r * si(a)), CONE + y, f"{ZE} + {R4(r * co(a))}"], m, lv, turn=[-9.7, a, 0], **k)  # a plate on the cone, turned to `a`
 arm = [
     part("tube", "arm", NEAR, (0, 0, 0), points=[[WX, -WY], [WX, WY], [-WX, WY], [-WX, -WY]], path=hoop(0.02, 1)),
-    *[band(f, n, a + 0.004, b - 0.004, m) for (a, b, side, top) in ((0.2, 0.44, "bulbs_green", "bulbs_green"), (0.44, 0.7, "bulbs_red", "bulbs_red"), (0.7, 0.99, "bulbs_warm", "bulbs_warm")) for f, n, m in (("top", 4, top), ("right", 2, side), ("left", 2, side))], band("in", 4, 0.3, 0.99, "bulbs_white"), part("tube", "arm", FROM_MID, (0, 0, 0), points=[[WX, -WY], [WX, WY], [-WX, WY], [-WX, -WY]], path=COARSE), *[part("tube", m, [1, 1], (0, 0, 0), points=BANDS[f](n), path=COARSE[1:], fit=True, when="lit") for f, n, m in (("top", 4, "bulbs_red"), ("right", 2, "bulbs_warm"), ("left", 2, "bulbs_warm"))],
+    *[band(f, n, a + 0.004, b - 0.004, m) for (a, b, side, top) in ((0.2, 0.44, "bulbs_green", "bulbs_green"), (0.44, 0.7, "bulbs_red", "bulbs_red"), (0.7, 0.99, "bulbs_warm", "bulbs_warm")) for f, n, m in (("top", 5, top), ("right", 2, side), ("left", 2, side))], band("in", 5, 0.3, 0.99, "bulbs_white"), part("tube", "arm", FROM_MID, (0, 0, 0), points=[[WX, -WY], [WX, WY], [-WX, WY], [-WX, -WY]], path=COARSE), *[part("tube", m, [1, 1], (0, 0, 0), points=BANDS[f](n), path=COARSE[1:], fit=True, when="lit") for f, n, m in (("top", 5, "bulbs_red"), ("right", 2, "bulbs_warm"), ("left", 2, "bulbs_warm"))],
     # the hinge: cheeks, a pin, bolts; the lug of the strut
-    *[arm_view(0.05, [(-0.2, -0.16), (0.0, -0.24), (0.3, 0.05), (0.62, 0.5), (0.42, 0.72), (0.1, 0.36), (-0.2, 0.14)], "metal", MID, x=g * 0.335) for g in (1, -1)], prism(0.86, [[R4(0.1 * x), R4(0.1 * y)] for x, y in oval(12)], [0, 0, 0], "steel_brushed", NEAR, turn=[0, 90, 0]),
+    *[arm_view(0.05, [(-0.2, -0.16), (0.0, -0.24), (0.3, 0.05), (0.62, 0.5), (0.42, 0.72), (0.1, 0.36), (-0.2, 0.14)], "metal", MID, x=g * 0.375) for g in (1, -1)], prism(0.92, [[R4(0.1 * x), R4(0.1 * y)] for x, y in oval(12)], [0, 0, 0], "steel_brushed", NEAR, turn=[0, 90, 0]),
     # the cone at its end, painted, with a flange at its head and a geared ring at its foot
-    prism(0.1, [[R4(0.5 * x), R4(0.44 * y)] for x, y in oval(8)], [0, TOP - 0.02, ZE], "arm", NEAR, turn=[-90, 0, 0], round=0.012), lathe([[0.72, CONE + 0.42], [0.47, TOP - 0.02]], [0, 0, ZE], "pa", ALL), lathe([[0.8, CONE + 0.26], [0.8, CONE + 0.42], [0.68, CONE + 0.46]], [0, 0, ZE], "arm", NEAR),
-    *[q for a in (0, 90, 180, 270) for q in (on_cone(a, 0.665, 0.52, [[-0.24, 0], [0.24, 0], [0.18, 1.1], [-0.18, 1.1]], "sea_blue", MID, 0.07), on_cone(a, 0.65, 0.88, FISH, ["enamel_yellow", "enamel_orange", "enamel_pink"], NEAR, 0.1, pick="k"))],
+    prism(0.1, [[R4(0.53 * x), R4(0.44 * y)] for x, y in oval(8)], [0, TOP - 0.02, ZE], "arm", NEAR, turn=[-90, 0, 0], round=0.012), lathe([[0.72, CONE + 0.42], [0.49, TOP - 0.02]], [0, 0, ZE], "pa", ALL), lathe([[0.8, CONE + 0.26], [0.8, CONE + 0.42], [0.68, CONE + 0.46]], [0, 0, ZE], "arm", NEAR),
+    *[q for a in (0, 90, 180, 270) for q in (on_cone(a, 0.665, 0.52, [[-0.24, 0], [0.24, 0], [0.18, 1.0], [-0.18, 1.0]], "sea_blue", MID, 0.07), on_cone(a, 0.65, 0.88, FISH, ["enamel_yellow", "enamel_orange", "enamel_pink"], NEAR, 0.1, pick="k"))],
     # two lamps on the crown of the hoop
     box(0.62, 0.2, 0.2, [0, TOP + RHO + WY + 0.06, f"{R4(AL - RHO + 0.2)} * al"], "graphite", NEAR, turn=[24, 0, 0], round=0.012), box(0.56, 0.15, 0.012, [0, TOP + RHO + WY + 0.05, f"{R4(AL - RHO + 0.2)} * al + 0.095"], "lamp_cool", NEAR, turn=[24, 0, 0])]
 arms = ring("na", A("k"), "rp", "yp", arm, "rock")
@@ -78,7 +78,7 @@ girders = quarter([
     rod(0.014, [[0.09, 0.03, 0.72], [0.24, 0.03, 0.82], [0.24, 0.03, "rc - 0.86"], [0.09, 0.03, "rc - 0.78"], [-0.09, 0.03, "rc - 0.78"], [-0.24, 0.03, "rc - 0.86"], [-0.24, 0.03, 0.82], [-0.09, 0.03, 0.72], [0.09, 0.03, 0.72]], "chrome", lv=NEAR, sides=3), prism(0.012, acw([(-0.05, 0.8), (0.05, 0.8), (0.05, 1.9), (0.08, 1.9), (0.0, 2.15), (-0.08, 1.9), (-0.05, 1.9)]), [0, -0.066, 0], "enamel_yellow", NEAR, turn=[90, 0, 0])])
 one = lambda parts: ring("na", A("k"), "ra", CROSS, parts, "cross")
 hubs = one([
-    lathe([[0.73, -0.1], [0.73, 0.15], [0.6, 0.22]], [0, 0, 0], "metal", NEAR), lathe([[0.73, -0.1], [0.73, 0.15]], [0, 0, 0], "metal", FROM_MID), bulbs([[R4(0.74 * si(q * 24)), 0.045, R4(0.74 * co(q * 24))] for q in range(16)], "right", lv=NEAR),
+    lathe([[0.73, -0.1], [0.73, 0.15], [0.6, 0.22]], [0, 0, 0], "metal", NEAR), lathe([[0.73, -0.1], [0.73, 0.15]], [0, 0, 0], "metal", FROM_MID), bulbs([[R4(0.75 * si(q * 30)), 0.045, R4(0.75 * co(q * 30))] for q in range(13)], "right", lv=NEAR),
     flat_on(0.012, [[0.62 * x, 0.62 * y] for x, y in oval(16)], -0.112, "sea_deep", NEAR), flat_on(0.014, star(0.52, 0.42, 8), -0.126, "enamel_yellow", NEAR)])
 
 # ------------------------------------------------------------------ a car: a tub with the face of a fish
@@ -153,7 +153,7 @@ YE = "yp + 1.9"  # the octopus sits so high
 column = [
     lathe([[1.5, "yp - 0.62"], [1.95, "yp - 0.56"], [1.95, "yp - 0.4"], [1.4, "yp - 0.3"], [0.9, "yp - 0.2"], [0.96, "yp + 0.3"], [0.9, "yp + 0.75"], [0.6, "yp + 1.02"], [0.42, "yp + 1.1"], [0.42, YE]], [0, 0, 0], "sea_deep", MID), *[bulbs([[R4(x * si(q * 30)), f"yp + {y}", R4(x * co(q * 30))] for q in range(13)], "right", m, lv=NEAR) for x, y, m in ((0.95, 0.42, "bulbs_white"), (0.87, 0.75, "bulbs_blue"))], cyl(0.5, "yp + 2 - dk", [0, "dk", 0], "metal", FAR), lathe([[0.34, f"yp + {R4(PIN[1] - 0.2)}"], [0.52, f"yp + {R4(PIN[1] - 0.16)}"], [0.52, f"yp + {R4(PIN[1] + 0.16)}"], [0.34, f"yp + {R4(PIN[1] + 0.2)}"]], [0, 0, 0], "graphite", MID),
     ring("na", A("k"), "rp", "yp", [box(0.62, 0.3, 0.5, [0, -0.44, -0.12], "metal", NEAR), *[arm_view(0.06, [(-0.34, -0.42), (0.26, -0.42), (0.14, 0.1), (-0.1, 0.14)], "metal", NEAR, x=g * 0.31) for g in (1, -1)]])]
-eccentric = [cyl(0.62, 0.14, [0.1, f"yp + {R4(PIN[1] + 0.24)}", 0], "enamel_yellow", MID), *[box(0.07, 0.05, 0.07, [R4(0.1 + 0.52 * co(a)), f"yp + {R4(PIN[1] + 0.38)}", R4(0.52 * si(a))], "steel", NEAR) for a in range(0, 360, 120)]]
+eccentric = [cyl(0.62, 0.14, [0.1, f"yp + {R4(PIN[1] + 0.24)}", 0], "enamel_yellow", MID), *[box(0.07, 0.05, 0.07, [R4(0.1 + 0.52 * co(a)), f"yp + {R4(PIN[1] + 0.38)}", R4(0.52 * si(a))], "steel", NEAR) for a in range(0, 360, 180)]]
 OZ = lambda v: f"{R4(v)} * oz"
 OX = lambda v: OZ(v * 0.86)  # across: it is slimmer than it was drawn
 up_ = lambda v: f"yo + {R4(v)} * oz"
@@ -179,7 +179,7 @@ def tentacle():
         out.append(tube(t, path, [0, 0, 0], "octo", NEAR))
         if k < 11:
             out.append(part("tube", "bulbs_white", NEAR, (0, 0, 0), points=[[-0.06, 0.05 - t], [-0.06, -0.01 - t], [0.06, -0.01 - t], [0.06, 0.05 - t]], path=path, fit=True, when="lit"))
-    return out + [rod(0.17, [[0, OZ(y), OZ(z)] for z, y in TENT[::3]], "octo", lv=FROM_MID, sides=4)]
+    return out + [rod(0.17, [[0, OZ(y), OZ(z)] for z, y in [TENT[q] for q in (0, 2, 4, 6, 8, 10)]], "octo", lv=FROM_MID, sides=4)]
 
 
 octopus = [lathe([[OX(r), up_(y)] for r, y in HEAD], [0, 0, 0], "octo", NEAR), lathe([[OX(r), up_(y)] for r, y in (HEAD[1], HEAD[3], HEAD[6], HEAD[9], HEAD[11], HEAD[13], HEAD[15])], [0, 0, 0], "octo", FROM_MID), band_of(0.16, "bulbs_blue"), band_of(0.86, "bulbs_warm"), band_of(2.62, "bulbs_blue"), FACE, [gem(a, y, r, "octo_pale", d=0.0 if y < 2 else -0.03) for a, y, r in ((80, 2.0, 0.17), (104, 1.6, 0.13), (130, 2.1, 0.19), (165, 1.7, 0.15), (205, 2.15, 0.18), (250, 1.9, 0.17))],
@@ -231,10 +231,10 @@ SIGN = 3.75  # the foot of the board with the name
 sign = [
     prism(0.16, acw([(-3.5, 0.0), (3.5, 0.0), (3.75, 0.5), (3.5, 1.2), (2.2, 1.45), (0.9, 1.62), (-0.9, 1.62), (-2.2, 1.45), (-3.5, 1.2), (-3.75, 0.5)]), [0, SIGN, "0 - rf"], "pb", ALL, round=0.02), prism(0.03, acw([(-3.3, 0.14), (3.3, 0.14), (3.54, 0.52), (3.32, 1.08), (2.16, 1.31), (0.86, 1.48), (-0.86, 1.48), (-2.16, 1.31), (-3.32, 1.08), (-3.54, 0.52)]), [0, SIGN, "0 - rf + 0.09"], "sea_deep", MID),
     word("OCTOPUS", 0.86, [0, SIGN + 0.32, "0 - rf + 0.17"], "opal_lit", r=0.09), bulbs([[R4(x), R4(SIGN + y), "0 - rf + 0.04"] for x, y in ((-3.42, 0.07), (3.42, 0.07))], "right"), bulbs([[x, R4(SIGN + y), "0 - rf + 0.04"] for x, y in ((-3.42, 1.14), (-2.18, 1.38), (-0.88, 1.55), (0.88, 1.55), (2.18, 1.38), (3.42, 1.14))], "right"),
-    *[rod(0.07, [[x, "dk", "0 - rf - 0.16"], [x, SIGN + 1.0, "0 - rf - 0.16"]], "metal", sides=6) for x in (-2.6, 0, 2.6)]]
+    *[rod(0.07, [[x, "dk", "0 - rf - 0.16"], [x, SIGN + 1.0, "0 - rf - 0.16"]], "metal") for x in (-2.6, 0, 2.6)]]
 back = on("back", [
     ring(PANELS, f"{HOLD - 180} + (k + 0.5) * {2 * half_}", f"0 - rf * cos({half_})", "dk", scene), ring(PANELS + 1, f"{HOLD - 180} + k * {2 * half_}", "0 - rf", "dk", [box(0.18, 3.3, 0.16, [0, 0, 0], "pa", MID, hide="bottom"), bulbs([[0, 0.1, 0.04], [0, 3.24, 0.04]], "up", "bulbs_party"), rod(0.035, [[0, 2.4, -0.06], [0, "0 - dk", -0.62]], "metal", lv=NEAR, sides=3)]), sign])
-MAST = [rod(0.055, [[0, 0, 0], [0, 5.4, 0]], "metal", sides=6), *[q for q in (box(1.2, 0.26, 0.18, [0, 5.32, 0], "graphite", MID, turn=[-24, 0, 0]), box(1.1, 0.2, 0.012, [0, 5.32, -0.095], "lamp_cool", NEAR, turn=[-24, 0, 0]))]]
+MAST = [rod(0.05, [[0, 0, 0], [0, 5.4, 0]], "metal"), *[q for q in (box(1.2, 0.26, 0.18, [0, 5.32, 0], "graphite", MID, turn=[-24, 0, 0]), box(1.1, 0.2, 0.012, [0, 5.32, -0.095], "lamp_cool", NEAR, turn=[-24, 0, 0]))]]
 masts = [ring(1, a, "rf - 0.22", "dk", MAST) for a in ("58", "0 - 82", "112", "0 - 112")]
 cabin_ = [prism("dk - 0.004", [[R4(1.24 * x), R4(1.24 * y)] for x, y in oval(16)], ["rf - 1.45", "(dk - 0.004) / 2", "bl - 0.9"], "tread_bright", ALL, turn=[-90, 0, 0]), box(0.9, "dk / 2", 0.34, ["rf - 1.45 + 0.95", 0, "bl - 0.9 + 0.95"], "tread_bright", MID, turn=[0, 45, 0]), cabin]
 
@@ -266,7 +266,7 @@ def rocking(id, base, y, z, part_, carrier, pt, en):
 ride = recipe("octopus_ride", "Octopus", "Market sizes: five arms with a turning cross of four cars for 2 people each, circle of flight 18 m, plot of 22 x 22 m, 6 to 7.4 m high; sizes and motion taken from photographs", ["w", "h", "w"],
     [length("w", "Largura", "Width", 23, 22, 25, "r"), length("h", "Altura do polvo", "Height of the octopus", 7.4, 6.8, 8.6, "y"), choice("paint", "Cores dos carros", "Car colours", "many", ("many", "Várias", "Several"), ("one", "Uma só", "One")), PAINT("one_", "Carros", "Cars", "enamel_turquoise", "paint == 1"), PAINT("octo", "Polvo", "Octopus", "octo_blue"), PAINT("arm", "Braços", "Arms", "enamel_turquoise"), PAINT("metal", "Estrutura", "Structure", "lacquer_white"), PAINT("pa", "Cones e postes", "Cones and posts", "enamel_blue"), PAINT("pb", "Placa e cabine", "Sign and cabin", "enamel_red"), switch("back", "Painel de fundo", "Painted back wall", True), switch("lit", "Lâmpadas", "Bulbs", True), switch("fence", "Grade em volta", "Fence round it", True)],
     [deck, wall, fences, gates, ways_in, back, masts, cabin_, turned("spin", column, octopus), tentacles, turned("eccentric", eccentric), arms, lugs, barrels, plungers, girders, hubs, cars],
-    dict(rf="w / 2 - 0.95", dk="0.35", rc="2.3", ra="rf - 1.4 - rc - 0.95", rp="1.75", yp="dk + 1.3", al=f"(ra - rp) / {AL}", na="5", yo=YE, oz="(h - yo) / 3.05", gin="atan2(1.3, sqrt(rf * rf - 1.69))", gout="2 * atan2(0.35, rf)", bl="sqrt((rf + 1.3) * (rf + 1.3) - (rf - 1.45) * (rf - 1.45)) + 0.9"),
+    dict(rf="w / 2 - 0.95", dk="0.35", rc="clamp(2.3 - (23 - w) * 0.08, 2.2, 2.3)", ra="rf - clamp(1.4 - (23 - w) * 0.35, 1.05, 1.4) - rc - 0.95", rp="1.75", yp="dk + 1.3", al=f"(ra - rp) / {AL}", na="5", yo=YE, oz="(h - yo) / 3.05", gin="atan2(1.3, sqrt(rf * rf - 1.69))", gout="2 * atan2(0.35, rf)", bl="sqrt((rf + 1.3) * (rf + 1.3) - (rf - 1.45) * (rf - 1.45)) + 0.9"),
     over=0.2, loose=True, clear=dict(front=2),
     moving=[dict(id="spin", name=two("Girar", "Turn"), kind="hinge", axis=[0, 1, 0], at=[0, 0, 0], open=360, seconds=8, loop=True), dict(id="eccentric", **{"with": "spin"}, name=two("Excêntrico", "Eccentric"), kind="hinge", axis=[0, 1, 0], at=[0, 0, 0], open=-360, seconds=7.5, loop=True, on="spin"),
             *rocking("rock", "arm", 0, 0, 1, "spin", "Braço", "Arm"), *rocking("barrel", "strut", PIN[1], PIN[0], 0.5, "spin", "Cilindro", "Strut"), *rocking("plunger", "rod", LUG[1], LUG[0], -0.5, "rock", "Haste", "Strut rod"),

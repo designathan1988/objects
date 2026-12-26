@@ -1,7 +1,7 @@
 {
  "wind_turbine": {
   "shot": {
-   "azimuth": 34,
+   "azimuth": 28,
    "raise": 6,
    "open": {
     "rotor": 0.05
@@ -25,7 +25,7 @@
  },
  "battery_bank": {
   "shot": {
-   "azimuth": 34,
+   "azimuth": 44,
    "raise": 22,
    "open": {
     "door": 0.8,
@@ -63,8 +63,8 @@
  },
  "fuel_tank": {
   "shot": {
-   "azimuth": 24,
-   "raise": 20
+   "azimuth": 20,
+   "raise": 26
   }
  },
  "hydro_gate": {

@@ -1,0 +1,4 @@
+{"materials": [
+["rink_steel", "metal", "#8f969c", "rink_floor", 0.36, 0.55, null, null, {"tile_m": 2.0}],
+["dodgem_mesh", "glass", "#c9cfd0", null, 0.6, 0, null, null, {"alpha": 0.3}]
+]}

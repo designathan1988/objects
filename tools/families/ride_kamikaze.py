@@ -11,7 +11,7 @@ SHIFT = -0.65  # the steps stand in front of the deck, so the tower stands behin
 BEND = 13.0  # each half of a gondola and of the sign leans by so much
 C, SN = round(math.cos(math.radians(BEND)), 5), round(math.sin(math.radians(BEND)), 5)
 ARM, ZA = "beat3", 1.55  # the last of the four motions that make the swing; how far an arm stands from the tower's axis
-U0, PITCH, ROOF, WIDE = 0.62, 0.72, 1.76, 0.76  # half a gondola: where it begins, a row, its height, half its width
+U0, PITCH, ROOF, WIDE = 0.62, 0.76, 1.76, 0.76  # half a gondola: where it begins, a row, its height, half its width
 co, si = (lambda a: round(math.cos(math.radians(a)), 4)), (lambda a: round(math.sin(math.radians(a)), 4))
 PAINT = lambda id, pt, en, d: stuff(id, pt, en, d, "paint metal")
 
@@ -156,7 +156,7 @@ arms = arm(
     [[rod(0.018, [[g * 0.47, "0 - drop * 0.3", ZA], [g * 0.72, "0.1 - drop * 0.3", ZA]], [0, 0, 0], "graphite", NEAR), box(0.2, 0.12, 0.3, [g * 0.78, "0.06 - drop * 0.3", ZA], "graphite", NEAR, round=0.012), box(0.17, 0.01, 0.26, [g * 0.78, "0.052 - drop * 0.3", ZA], "lamp_cool", NEAR)] for g in (1, -1)])
 
 # ------------------------------------------------------------------ the sign, which is the counterweight
-LS, HS = 1.86, 1.22
+LS, HS = 2.0, 1.22
 bent_ = lambda u, v: (round(u * C + v * SN, 4), round(v * C - u * SN, 4))  # the right half of the sign: u outwards along it, v up from its top edge
 
 
@@ -169,7 +169,7 @@ def board(grow):
 STROKES = {"K": (0.6, [[[0, 0], [0, 1]], [[0.58, 1], [0, 0.4]], [[0.2, 0.61], [0.6, 0]]]), "A": (0.68, [[[0, 0], [0.34, 1], [0.68, 0]], [[0.12, 0.34], [0.56, 0.34]]]), "M": (0.78, [[[0, 0], [0, 1], [0.39, 0.36], [0.78, 1], [0.78, 0]]]), "I": (0, [[[0, 0], [0, 1]]]), "Z": (0.58, [[[0, 1], [0.58, 1], [0, 0], [0.58, 0]]]), "E": (0.5, [[[0.5, 1], [0, 1], [0, 0], [0.5, 0]], [[0, 0.5], [0.42, 0.5]]])}  # one high
 
 
-def letters(text, s, cap=0.48, gap=0.32):
+def letters(text, s, cap=0.51, gap=0.32):
     """Letters of blue tubes along one half of the sign: s is -1 for the left half."""
     long = sum(STROKES[c][0] for c in text) + gap * (len(text) - 1)
     out, x = [], 0.64 if s > 0 else -0.64 - long
@@ -332,7 +332,7 @@ kamikaze = recipe("kamikaze", "Kamikaze (two pendulums)", M + "kamikaze with two
     [length("w", "Comprimento do estrado", "Length of the deck", 17, 16, 21, "x"), length("d", "Profundidade com a escada", "Depth with its steps", 12.4, 11.8, 15, "z"), length("h", "Altura parado", "Height at rest", 17, 14.5, 19, "y"), count("rows", "Fileiras em cada metade da gôndola", "Rows in each half of a gondola", 4, 3, 5),
      PAINT("metal", "Torre e gaiolas", "Tower and cages", "lacquer_white"), PAINT("arm", "Braços", "Arms", "enamel_blue"), PAINT("pa", "Pintura, primeira cor", "Paint, first colour", "enamel_red"), PAINT("pb", "Pintura, segunda cor", "Paint, second colour", "enamel_yellow"), stuff("seat", "Assentos", "Seats", "enamel_turquoise", "paint plastic"), stuff("bars", "Travas e corrimãos", "Shoulder bars and rails", "safety_yellow", "paint plastic metal"), switch("lit", "Lâmpadas", "Bulbs", True), switch("fence", "Grade em volta", "Fence round it", True)],
     [base, cabin, tower, arms, sign, gondola, harness, grille, yoke],
-    dict(dk="0.8", wd="w - 1.92", dd="d - 1.3", ul=f"{U0} + {PITCH} * rows + 0.3", ua="ul + 0.52", rg="(h - 0.4) / 1.72", rs=f"max(rg, sqrt(pow(ul * {C}, 2) + pow(rg - ul * {SN}, 2)))", yc="rs + 0.36", yb="yc - rg", up="h - yc", hx=f"up - {round(HS / C + 0.36 + 0.62, 3)}", drop="rg - 1.95", tall="yc - 0.3 - dk", ts="0.28 / tall", slope="atan2(0.28, tall)", xh="ua + 0.1", xb="min(xh, wd / 2 - 2)",
+    dict(dk="0.8", wd="w - 1.92", dd="d - 1.3", ul=f"{U0} + {PITCH} * rows + 0.3", ua="ul + 0.52", rg="(h - 0.36) / 1.77", rs=f"max(rg, sqrt(pow(ul * {C}, 2) + pow(rg - ul * {SN}, 2)))", yc="rs + 0.36", yb="yc - rg", up="h - yc", hx=f"up - {round(HS / C + 0.36 + 0.62, 3)}", drop="rg - 1.95", tall="yc - 0.3 - dk", ts="0.28 / tall", slope="atan2(0.28, tall)", xh="ua + 0.1", xb="min(xh, wd / 2 - 2)",
          nf="max(2, round((wd * 0.52 - 1.5) / 2.1))", nc="max(1, round((wd * 0.31 - 0.75) / 2.1))", nx="round(wd / 2.1)", nz="round(dd / 2.1)"),
     over=0.16, loose=True, clear=dict(left="max(0, rs - w / 2)", right="max(0, rs - w / 2)", front=2), moving=moving,
     lights=[dict(moves=ARM, at=[0, "yc - drop * 0.5", f"(i == 0 ? 1 : -1) * {ZA + 1.5} + {SHIFT}"], count=2, lumens=1100, kelvin=2800, when="lit"), dict(moves=ARM, at=[0, "h - 0.6", f"(i == 0 ? 1 : -1) * {ZA + 1.4} + {SHIFT}"], count=2, lumens=160, kelvin=3200, when="lit"),

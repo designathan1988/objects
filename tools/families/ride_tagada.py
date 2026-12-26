@@ -30,7 +30,7 @@ BACK_ = [[-0.72, 0.4, 0.02], [-0.7, 0.36], [-0.3, 0.36], [-0.14, 0.92], [-0.2, 0
 PAD = f"90 + gap + {HALF_} * (k % (seats / 2) + 0.5) / (seats / 2) + 180 * floor(k / (seats / 2))"
 POST = f"90 + gap + 1 + ({HALF_} - 2) * (k % (posts / 2)) / (posts / 2 - 1) + 180 * floor(k / (posts / 2))"
 TAPE = f"gap + 1 + ({HALF_} - 2) * (k % 14) / 14 + 180 * floor(k / 14)"
-RAILS = ((0.04, 1.34), (0.08, 1.66))
+RAILS = ((0.04, 1.24), (0.08, 1.5))
 hexa = lambda r: [[round(r * co(60 * q), 4), round(r * si(60 * q), 4)] for q in range(7)]
 bowl = [
     tub(hoop([[-0.74, -0.42], [-0.62, -0.42], [-0.44, -0.12], [-0.34, 0.06], [-0.3, 0.06]], "enamel_blue"), hoop([[-0.64, -0.42], [-0.6, -0.46], [-0.54, -0.46], [-0.54, -0.38], [-0.6, -0.36]], "pb"), hoop([[-0.3, 0.05], [-0.24, 0.05], [-0.14, 0.4], [-0.2, 0.4]], "enamel_cream"), hoop([[-0.2, 0.38], [-0.13, 0.38], [-0.06, 0.58], [0.0, 0.84], [-0.05, 0.86]], "pa"), hoop([[-0.7, -0.42], [-0.14, 0.4], [0.0, 0.84], [-0.16, 0.84], [-0.3, 0.36]], "pa", FAR),
@@ -46,14 +46,14 @@ bowl = [
     ringed(PAD, "rim", prism("2 * rim * sin(90 * (1 - gap / 90) / (seats / 2)) - 0.1", BACK_, [0, 0, 0], "seat", NEAR, turn=[0, -90, 0], round=0.008), many="seats"), tub(hoop([p[:2] for p in BACK_], "seat", [1, 1]), hoop([[-0.16, 0.92], [-0.36, 0.46], [-0.72, 0.42], [-0.72, 0]], "seat", FAR)),
     ringed(PAD, "rim", cyl(0.085, 0.03, [0, 0.245, -0.2], ["lens_red", "lens_amber", "lens_green", "bulb_sky"], NEAR, turn=[73, 0, 0], pick="k"), prism(0.02, [[round(0.12 * co(45 * q + 22.5), 4), round(0.12 * si(45 * q + 22.5), 4)] for q in range(8)], [0, 0.262, -0.2], "chrome", NEAR, turn=[-17, 0, 0]), many="seats"),
     # posts bent outwards, two rails wrapped in foam
-    ringed(POST, "rim", rod(0.017, [[0, 0.7, 0.0], [0, 0.84, 0.1], [0, 1.34, 0.11], [0, 1.66, 0.09]], [0, 0, 0], "chrome", MID), many="posts"),
+    ringed(POST, "rim", rod(0.017, [[0, 0.7, 0.0], [0, 0.84, 0.1], [0, 1.24, 0.11], [0, 1.5, 0.09]], [0, 0, 0], "chrome", MID), many="posts"),
     [[tub(hoop([[r - 0.02, y - 0.02], [r + 0.02, y - 0.02], [r + 0.02, y + 0.02], [r - 0.02, y + 0.02], [r - 0.02, y - 0.02]], "chrome", NEAR)), tub(lathe([[f"rim + {r} + {a}", y + b] for a, b in hexa(0.052)], [0, 0, 0], BAND, MID, count=28, let=dict(k="i"), sweep=f"({HALF_} - 2) / 14 - 0.35", turn=[0, TAPE, 0], pick=f"k + {q}")), tub(hoop([[r - 0.05, y], [r + 0.05, y - 0.05], [r, y + 0.05]], "enamel_blue" if q else "enamel_yellow", FAR))] for q, (r, y) in enumerate(RAILS)]]
 # at each door: a sill, padded jambs, and a leaf with bars that opens inwards
 DOOR = 0.98
 doors_ = ringed("90 + 180 * k", "rim",
     box(DOOR + 0.1, 0.1, 0.76, [0, -0.1, -0.36], "steel_tread", ALL), box(DOOR + 0.1, 0.03, 0.03, [0, -0.026, 0.02], "safety_yellow", NEAR), box(DOOR + 0.1, 0.38, 0.04, [0, -0.46, -0.2], "enamel_blue", MID),
-    box(0.11, 1.5, 0.5, [f"(j == 0 ? -1 : 1) * {DOOR / 2 + 0.05}", 0, -0.28], "pad", ALL, count=2, round=0.03), rod(0.02, [[0, 0.9, 0.0], [0, 1.72, 0.0], [0, 1.72, -0.5], [0, 0.9, -0.5]], [f"(j == 0 ? -1 : 1) * {DOOR / 2 + 0.05}", 0, 0], "chrome", NEAR, count=2), many="2")
-leaf = [{**p, "moves": "door"} for p in ringed("90 + 180 * k", "rim", [rod(0.02, [[-0.44, 0.1, -0.12], [0.44, 0.1, -0.12], [0.44, top, -0.12], [-0.44, top, -0.12], [-0.44, 0.1, -0.12]], [0, 0, 0], "bars", MID) for top in (1.6,)], box(0.84, 0.62, 0.07, [0, 0.16, -0.12], "pad", ALL, round=0.025), [rod(0.02, [[-0.42, y, -0.12], [0.42, y, -0.12]], [0, 0, 0], "bars", MID) for y in (0.98, 1.29)], prism(0.012, star(0.2, 0.5, 8), [0, 0.47, -0.079], "pb", NEAR), many="2")]
+    box(0.11, 1.5, 0.5, [f"(j == 0 ? -1 : 1) * {DOOR / 2 + 0.05}", 0, -0.28], "pad", ALL, count=2, round=0.03), rod(0.02, [[0, 0.9, 0.0], [0, 1.56, 0.0], [0, 1.56, -0.5], [0, 0.9, -0.5]], [f"(j == 0 ? -1 : 1) * {DOOR / 2 + 0.05}", 0, 0], "chrome", NEAR, count=2), many="2")
+leaf = [{**p, "moves": "door"} for p in ringed("90 + 180 * k", "rim", [rod(0.02, [[-0.44, 0.1, -0.12], [0.44, 0.1, -0.12], [0.44, top, -0.12], [-0.44, top, -0.12], [-0.44, 0.1, -0.12]], [0, 0, 0], "bars", MID) for top in (1.46,)], box(0.84, 0.62, 0.07, [0, 0.16, -0.12], "pad", ALL, round=0.025), [rod(0.02, [[-0.42, y, -0.12], [0.42, y, -0.12]], [0, 0, 0], "bars", MID) for y in (0.96, 1.21)], prism(0.012, star(0.2, 0.5, 8), [0, 0.47, -0.079], "pb", NEAR), many="2")]
 
 # ------------------------------------------------------------------ what carries it: cradle, slewing ring, motor, two rams on the trailer's frame
 RX, RZ = 1.25, -1.0

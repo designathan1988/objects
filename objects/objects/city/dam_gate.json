@@ -3,7 +3,7 @@
  "name": {"pt": "Comporta", "en": "Sluice gates"},
  "group": "city.water",
  "place": "ground",
- "source": "Usual sizes: sluice gate of 1 to 3 m of span by 1 to 3 m high in steel guides, threaded stem with pedestal and handwheel 90 cm above the floor, walkway of 1.20 m with guard rail, concrete piers of 40 to 60 cm, energy-dissipating step at the outlet",
+ "source": "Usual sizes: sluice gate of 1 to 3 m of span by 1 to 3 m high in steel guides, threaded stem with pedestal and handwheel 90 cm above the floor, walkway of 1.20 m with guard rail, concrete piers of 40 to 60 cm, stilling basin with blocks and an end sill below the gates, rack of bars every 8 to 10 cm above them",
  "box": ["w", "h", "d"],
  "over": 0.05,
  "loose": true,
@@ -26,7 +26,9 @@
   {"id": "yu", "is": "0.25 + (hd - 0.35) * level"},
   {"id": "yl_", "is": "0.25 + min((hd - 0.35) * level * 0.35, hg * 0.6)"},
   {"id": "nr", "is": "clamp(round(hg / 0.4), 3, 6)"},
-  {"id": "np", "is": "clamp(round(w / 1.4), 2, 14)"}
+  {"id": "np", "is": "clamp(round(w / 1.4), 2, 14)"},
+  {"id": "nk", "is": "clamp(round(bw / 0.09), 8, 26)"},
+  {"id": "nw_", "is": "min(40, floor(150 / nb))"}
  ],
  "parts": [
   {"shape": "box", "size": ["w", 0.25, "d"], "at": [0, 0, 0], "round": 0.015, "joined": true, "material": "conc", "levels": [0, 2]},
@@ -34,10 +36,15 @@
   {"shape": "prism", "size": ["hd - 0.25"], "points": [["-tp / 2", "-(-d / 2 + tp * 0.5 + 0.06)"], ["-tp / 2", "-(d / 2 - tp * 0.5 - 0.06)"], [0, "-(d / 2 - 0.06)"], ["tp / 2", "-(d / 2 - tp * 0.5 - 0.06)"], ["tp / 2", "-(-d / 2 + tp * 0.5 + 0.06)"], [0, "-(-d / 2 + 0.06)"]], "at": ["-w / 2 + tp / 2 + (bw + tp) * i", "0.25 + (hd - 0.25) / 2", 0], "turn": [-90, 0, 0], "count": "nb + 1", "when": "i > 0 && i < nb", "joined": true, "material": "conc", "levels": [0, 2]},
   {"shape": "box", "size": ["bw + 0.02", "hd - 0.25 - hg", 0.25], "at": ["(-w / 2 + tp + (bw + tp) * i + bw / 2)", "0.25 + hg", 0.0], "count": "nb", "joined": true, "material": "conc", "levels": [0, 2]},
   {"shape": "box", "size": ["bw + 0.02", 0.12, 0.4], "at": ["(-w / 2 + tp + (bw + tp) * i + bw / 2)", 0.25, 0.0], "count": "nb", "material": "conc", "levels": [0, 1]},
-  {"shape": "box", "size": ["bw + 0.02", 0.2, 0.2], "at": ["(-w / 2 + tp + (bw + tp) * i + bw / 2)", 0.25, "d / 2 - 0.5"], "count": "nb", "material": "conc", "levels": [0, 1]},
-  {"shape": "box", "size": ["bw - 0.004", "yu - 0.25", "d / 2 - 0.16"], "at": ["(-w / 2 + tp + (bw + tp) * i + bw / 2)", 0.25, "-d / 4 - 0.06"], "count": "nb", "material": "water", "levels": [0, 2]},
-  {"shape": "box", "size": ["bw - 0.004", "yl_ - 0.25", "d / 2 - 0.2"], "at": ["(-w / 2 + tp + (bw + tp) * i + bw / 2)", 0.25, "d / 4 + 0.08"], "count": "nb", "material": "water", "levels": [0, 2]},
-  {"shape": "prism", "size": [0.02], "points": [["bw * (0.14 + 0.12 * rand(i + 60)) * 1.000 * (0.84 + 0.16 * rand(i * 16 + 0))", "-(-0.18 * 0.000 * (0.8 + 0.4 * rand(i * 16 + 0 + 500)))"], ["bw * (0.14 + 0.12 * rand(i + 60)) * 0.924 * (0.84 + 0.16 * rand(i * 16 + 1))", "-(-0.18 * 0.383 * (0.8 + 0.4 * rand(i * 16 + 1 + 500)))"], ["bw * (0.14 + 0.12 * rand(i + 60)) * 0.707 * (0.84 + 0.16 * rand(i * 16 + 2))", "-(-0.18 * 0.707 * (0.8 + 0.4 * rand(i * 16 + 2 + 500)))"], ["bw * (0.14 + 0.12 * rand(i + 60)) * 0.383 * (0.84 + 0.16 * rand(i * 16 + 3))", "-(-0.18 * 0.924 * (0.8 + 0.4 * rand(i * 16 + 3 + 500)))"], ["bw * (0.14 + 0.12 * rand(i + 60)) * 0.000 * (0.84 + 0.16 * rand(i * 16 + 4))", "-(-0.18 * 1.000 * (0.8 + 0.4 * rand(i * 16 + 4 + 500)))"], ["bw * (0.14 + 0.12 * rand(i + 60)) * -0.383 * (0.84 + 0.16 * rand(i * 16 + 5))", "-(-0.18 * 0.924 * (0.8 + 0.4 * rand(i * 16 + 5 + 500)))"], ["bw * (0.14 + 0.12 * rand(i + 60)) * -0.707 * (0.84 + 0.16 * rand(i * 16 + 6))", "-(-0.18 * 0.707 * (0.8 + 0.4 * rand(i * 16 + 6 + 500)))"], ["bw * (0.14 + 0.12 * rand(i + 60)) * -0.924 * (0.84 + 0.16 * rand(i * 16 + 7))", "-(-0.18 * 0.383 * (0.8 + 0.4 * rand(i * 16 + 7 + 500)))"], ["bw * (0.14 + 0.12 * rand(i + 60)) * -1.000 * (0.84 + 0.16 * rand(i * 16 + 8))", "-(-0.18 * 0.000 * (0.8 + 0.4 * rand(i * 16 + 8 + 500)))"], ["bw * (0.14 + 0.12 * rand(i + 60)) * -0.924 * (0.84 + 0.16 * rand(i * 16 + 9))", "-(-0.18 * -0.383 * (0.8 + 0.4 * rand(i * 16 + 9 + 500)))"], ["bw * (0.14 + 0.12 * rand(i + 60)) * -0.707 * (0.84 + 0.16 * rand(i * 16 + 10))", "-(-0.18 * -0.707 * (0.8 + 0.4 * rand(i * 16 + 10 + 500)))"], ["bw * (0.14 + 0.12 * rand(i + 60)) * -0.383 * (0.84 + 0.16 * rand(i * 16 + 11))", "-(-0.18 * -0.924 * (0.8 + 0.4 * rand(i * 16 + 11 + 500)))"], ["bw * (0.14 + 0.12 * rand(i + 60)) * -0.000 * (0.84 + 0.16 * rand(i * 16 + 12))", "-(-0.18 * -1.000 * (0.8 + 0.4 * rand(i * 16 + 12 + 500)))"], ["bw * (0.14 + 0.12 * rand(i + 60)) * 0.383 * (0.84 + 0.16 * rand(i * 16 + 13))", "-(-0.18 * -0.924 * (0.8 + 0.4 * rand(i * 16 + 13 + 500)))"], ["bw * (0.14 + 0.12 * rand(i + 60)) * 0.707 * (0.84 + 0.16 * rand(i * 16 + 14))", "-(-0.18 * -0.707 * (0.8 + 0.4 * rand(i * 16 + 14 + 500)))"], ["bw * (0.14 + 0.12 * rand(i + 60)) * 0.924 * (0.84 + 0.16 * rand(i * 16 + 15))", "-(-0.18 * -0.383 * (0.8 + 0.4 * rand(i * 16 + 15 + 500)))"]], "at": ["(-w / 2 + tp + (bw + tp) * (i % nb) + bw / 2) + bw * 0.4 * (rand(i + 7) - 0.5)", "yl_ + 0.002 + (0.02) / 2", "0.5 + 0.3 * floor(i / nb)"], "turn": [-90, 0, 0], "count": "3 * nb", "material": "water_foam", "levels": [0, 1]},
+  {"shape": "box", "size": [0.22, 0.2, 0.24], "at": ["(-w / 2 + tp + (bw + tp) * floor(i / 3) + bw / 2) + (i % 3 - 1) * bw * 0.3", 0.25, "d / 2 - 0.85"], "count": "3 * nb", "material": "conc", "levels": [0, 1]},
+  {"shape": "box", "size": ["bw - 0.004", "yu - 0.25", "d / 2 - 0.36"], "at": ["(-w / 2 + tp + (bw + tp) * i + bw / 2)", 0.25, "-d / 4 + 0.04"], "count": "nb", "material": "water", "levels": [0, 2]},
+  {"shape": "box", "size": ["bw - 0.004", "yl_ - 0.25", "d / 2 - 0.5"], "at": ["(-w / 2 + tp + (bw + tp) * i + bw / 2)", 0.25, "d / 4 - 0.12"], "count": "nb", "material": "water", "levels": [0, 2]},
+  {"shape": "box", "size": ["(1) * (0.1 + 0.26 * rand(i + 3))", "(1) * (0.03 + 0.06 * rand(i + 5))", "(1) * (0.05 + 0.08 * rand(i + 7))"], "at": ["(-w / 2 + tp + (bw + tp) * floor(i / nw_) + bw / 2) + bw * 0.94 * (rand(i + 41) - 0.5)", "(0.12 + 0.04 * rand(i + 47)) + ((1) * -0.03)", "0.45 + (d / 2 - 1.1) * pow(rand(i + 43), 1.6)"], "pick": "floor(rand(i + 13) * 2.99)", "count": "nw_ * nb", "turn": ["50 * (rand(i + 17) - 0.5)", "(0) + 70 * (rand(i + 19) - 0.5)", "26 * (rand(i + 23) - 0.5)"], "taper": 0.45, "hide": ["bottom"], "moves": "froth", "material": ["water_foam", "film_milky", "water_clear"], "levels": [0, 1]},
+  {"shape": "sheet", "size": [0.05], "points": [["-bw / 2 + 0.03", "yl_ + 0.02", 0.75], ["bw / 2 - 0.03", "yl_ + 0.02", 0.75], ["bw / 2 - 0.07", "yl_ - 0.02", 0.3], ["-bw / 2 + 0.07", "yl_ - 0.02", 0.3]], "at": ["(-w / 2 + tp + (bw + tp) * i + bw / 2)", "0.14 - yl_", 0], "flat": true, "count": "nb", "moves": "froth", "material": "water_foam", "levels": [0, 1]},
+  {"shape": "box", "size": ["bw + 0.02", "yl_ - 0.22", 0.3], "at": ["(-w / 2 + tp + (bw + tp) * i + bw / 2)", 0.25, "d / 2 - 0.25"], "count": "nb", "joined": true, "material": "conc", "levels": [0, 2]},
+  {"shape": "box", "size": ["bw + 0.02", "yu - 0.6", 0.24], "at": ["(-w / 2 + tp + (bw + tp) * i + bw / 2)", 0.25, "-d / 2 + 0.24"], "count": "nb", "joined": true, "material": "conc", "levels": [0, 2]},
+  {"shape": "box", "size": [0.014, "yu + 0.3 - (yu - 0.4)", 0.06], "at": ["(-w / 2 + tp + (bw + tp) * floor(i / nk) + bw / 2) - bw / 2 + bw * (i % nk + 0.5) / nk", "yu - 0.4", "-d / 2 + 0.24"], "count": "nb * nk", "hide": ["top", "bottom"], "material": "galvanised", "levels": [0, 1]},
+  {"shape": "box", "size": ["bw + 0.02", 0.07, 0.09], "at": ["(-w / 2 + tp + (bw + tp) * floor(i / 2) + bw / 2)", "i % 2 == 0 ? yu + 0.3 : yu - 0.42", "-d / 2 + 0.24"], "count": "2 * nb", "material": "galvanised", "levels": [0, 2]},
   {"shape": "box", "size": ["bw - 0.12", "hg - 0.04", 0.05], "at": ["(-w / 2 + tp + (bw + tp) * i + bw / 2)", 0.38, 0.19], "count": "nb", "round": 0.004, "moves": "gate", "material": "paint", "levels": [0, 2]},
   {"shape": "box", "size": ["bw - 0.12", 0.1, 0.09], "at": ["(-w / 2 + tp + (bw + tp) * floor(i / nr) + bw / 2)", "0.42 + (hg - 0.24) * (i % nr) / (nr - 1)", 0.25], "count": "nb * nr", "moves": "gate", "material": "paint", "levels": [0, 1]},
   {"shape": "box", "size": [0.08, "hg - 0.06", 0.08], "at": ["(-w / 2 + tp + (bw + tp) * floor(i / 3) + bw / 2) + (i % 3 - 1) * (bw / 2 - 0.14)", 0.39, 0.245], "count": "3 * nb", "moves": "gate", "material": "paint", "levels": [0, 1]},
@@ -60,12 +67,13 @@
   {"shape": "tube", "path": [["-w / 2 + 0.06", "(hd + 0.16) + (1.1)", "1.04"], ["w / 2 - 0.06", "(hd + 0.16) + (1.1)", "1.04"]], "at": [0, 0, 0], "radius": 0.022, "material": "guard", "levels": [0, 2]},
   {"shape": "tube", "path": [["-w / 2 + 0.06", "(hd + 0.16) + (0.65)", "1.04"], ["w / 2 - 0.06", "(hd + 0.16) + (0.65)", "1.04"]], "at": [0, 0, 0], "radius": 0.015, "section": "square", "material": "guard", "levels": [0, 2]},
   {"shape": "sheet", "size": [0.005], "points": [["-w / 2 + 0.06", "(hd + 0.16) + (0.01)", "1.04"], ["w / 2 - 0.06", "(hd + 0.16) + (0.01)", "1.04"], ["w / 2 - 0.06", "(hd + 0.16) + (0.16)", "1.04"], ["-w / 2 + 0.06", "(hd + 0.16) + (0.16)", "1.04"]], "at": [0, 0, 0], "flat": true, "material": "guard", "levels": [0, 1]},
-  {"shape": "box", "size": [0.03, "yu + 0.2", 0.16], "at": ["-w / 2 + tp + 0.016", 0.27, "-d / 2 + 0.5"], "material": "sign_white", "levels": [0, 1]},
-  {"shape": "box", "size": [0.004, 0.02, 0.1], "at": ["-w / 2 + tp + 0.033", "0.35 + (yu - 0.1) * i / 10", "-d / 2 + 0.5"], "count": 11, "material": "sign_black", "levels": [0, 0]},
+  {"shape": "box", "size": [0.03, "yu + 0.2", 0.16], "at": ["-w / 2 + tp + 0.016", 0.27, "-d / 2 + 0.6"], "material": "sign_white", "levels": [0, 1]},
+  {"shape": "box", "size": [0.004, 0.02, 0.1], "at": ["-w / 2 + tp + 0.033", "0.35 + (yu - 0.1) * i / 10", "-d / 2 + 0.6"], "count": 11, "material": "sign_black", "levels": [0, 0]},
   {"shape": "box", "size": ["tp * 0.6", 0.05, 0.05], "at": ["-w / 2 + tp / 2", "hd + 0.05 - 0.32 * (i + 1)", "d / 2 - 0.03"], "count": "floor((hd - 0.5) / 0.32)", "material": "galvanised", "levels": [0, 0]}
  ],
  "moving": [
   {"id": "gate", "name": {"pt": "Comportas", "en": "Gates"}, "say": {"pt": ["Subir", "Baixar"], "en": ["Raise", "Lower"]}, "kind": "slide", "axis": [0, 1, 0], "each": "nb", "open": "hg * 0.92", "seconds": 6},
+  {"id": "froth", "name": {"pt": "Água que passa", "en": "Running water"}, "kind": "slide", "axis": [0, 1, 0], "each": 1, "open": "yl_ - 0.12", "seconds": 6, "with": "gate"},
   {"id": "wheel", "name": {"pt": "Volantes", "en": "Handwheels"}, "kind": "hinge", "axis": [0, 1, 0], "each": "nb", "at": ["(-w / 2 + tp + (bw + tp) * i + bw / 2)", 0, 0.25], "open": 1440, "seconds": 6}
  ],
  "anchors": [
