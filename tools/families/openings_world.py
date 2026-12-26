@@ -437,38 +437,157 @@ iwan = recipe("portal_iwan", "Iwan portal", M + "arches of 3 to 12 m by 5 to 20 
      "st_": f"{lev('tiers')}", "sa_": f"max(0.05, {I.reach(lev('tiers'))} - 0.014)", "sd_": "(dv - 0.05 - 1.0 * cell0) * 0.5"},
     cut=dict(w="w", h="hi"), clear=dict(front=2, back="depth"), over=0.7, loose=True, moving=[HUNG("dw / 2 - 0.04", "zb - 0.105")], anchors=[anchor("niche", "stand", [0, 0, "zw - depth * 0.45"], 180)], facts=[fact("clear", "Vão da porta", "Door opening", "dw - 0.1", "m"), fact("height", "Altura do pórtico", "Height of the portal", "hh", "m")])
 
-# ------------------------------------------------------------------ the great door: nails in rows, a small door in the large one
-G, K = Head("a", "w - 0.02", ("round", "segmental", "pointed", "horseshoe", "flat")), Head("b", "ww", ("segmental",), form="0", rise="ww * 0.16", n=4)
-wicket = lambda d: [[f"wx + ww / 2 + {d}", f"wy - {d}"], *[[f"wx + {x}", f"wy + wh - br + {y}"] for x, y in K.line(d)], [f"wx - ww / 2 - {d}", f"wy - {d}"]]
+# ------------------------------------------------------------------ the great door, from Marrakesh and from two English churches: studs in full rows, hinges that branch into scrolls, bands of iron; a small door in the large one
+G = Head("a", "w - 0.07 - 2 * fw_", ("horseshoe", "pointed", "round", "segmental"), n=15, limits=dict(horseshoe=(1.25, 1.52, 1.75), pointed=(1.1, 1.5, 2.2)))
+
+
+def stilted(d, every=1):
+    """The right half of the arch as the leaf and the wall behind it know it: a horseshoe does not draw in there, it goes straight down from its widest."""
+    return [[f"(ay{k} <= ao + 0.001 ? aa + {d} : {x})", y] for k, (x, y) in zip(range(0, G.n + 1, every), G.right(d, every))]
+
+
+LEAF_ = 0.018  # how far the leaves reach behind the stone
+leaf_top = lambda x: f"({G.top(f'({x}) * aa / (aa + {LEAF_})')} + {LEAF_})"  # above the springing
+leaf_half = lambda every=1: [["0.004", "0.02 - spring"], [f"aa + {LEAF_}", "0.02 - spring"]] + stilted(LEAF_, every)[:-1] + [["0.004", f"ar + {LEAF_} * av15 * 0.98"]]
 flip = lambda pts: [[f"-({x})", y] for x, y in pts][::-1]
-leaf_right = [["0.004", "0.02 - spring"], [G.at(0, -0.02)[0], "0.02 - spring"]] + G.right(-0.02)[:-1] + [["0.004", "ar - 0.02 * av12"]]
-NAIL = "clamp(lw * 0.045, 0.03, 0.075)"
-monumental = recipe("door_monumental", "Monumental door", M + "openings of 2 to 5 m by 3 to 8 m, leaves of 8 to 15 cm of boards on a frame, nails of 3 to 8 cm in rows every 40 to 70 cm, a wicket of 65 to 90 cm by 1.60 to 1.90 m",
-    ["w + 2 * sw + 0.1", "hi + sw * av12 + 0.1", "wall + 0.3"],
-    [W(2.6, 1.6, 6), H(3.9, 2.4, 9), WALL(0.4), G.choice("round"), G.height(0.5), choice("style", "Folhas", "Leaves", "nails", ("nails", "Cravos em fiadas", "Rows of nails"), ("straps", "Ferragens forjadas", "Wrought straps"), ("panels", "Almofadas", "Raised panels")), switch("door", "Porta pequena na folha", "Wicket in the leaf", True, "w >= 2.2"), length("sw", "Largura da moldura de pedra", "Width of the stone surround", 0.32, 0.12, 0.9), TIMBER("oak_smoked"), IRON(), STONE("sandstone", "Moldura", "Surround"), FACE(when="form != 4"), INNER("form != 4")],
-    [G.wall("w", "ar", "wall", "spring", "face", NEAR, inside="inner"), G.wall("w", "ar", "wall", "spring", "face", [1, 1], every=2), box("aa - ax0 + 0.012", "spring", "wall", [f"{side} * (aa + ax0 + 0.012) / 2", 0, 0], "face", ALL, count=2, when="aa - ax0 > 0.004", hide="bottom", joined=True), G.wall("w", "ar", "wall", "spring", "face", FAR, every=4),
-     G.stones(0, "sw", 0.1, "spring", "wall / 2 + 0.02", "stone", NEAR, each=2, joint=0.008, round=0.006), box("sw * (floor(i / 2) % 2 == 0 ? 1 : 0.72)", "spring / nq - 0.008", 0.1, [f"{side} * (ax0 + sw * (floor(i / 2) % 2 == 0 ? 1 : 0.72) / 2)", "spring * floor(i / 2) / nq + 0.004", "wall / 2 + 0.02"], "stone", NEAR, count="2 * nq", round=0.006), G.band(0, "sw * 0.7", 0.09, "spring", "wall / 2 + 0.018", "stone", NEAR, "spring - 0.002"), G.band(0, "sw * 0.9", 0.1, "spring", "wall / 2 + 0.02", "stone", [1, 1], "spring", 2), G.band(0, "sw * 0.9", 0.1, "spring", "wall / 2 + 0.02", "stone", FAR, "spring", 6),
-     G.band(-0.012, 0.002, "wall - 0.004", "spring", 0, "stone", MID, "spring", 2), G.band(0, 0.1, 0.02, "spring", "-wall / 2 - 0.01", "stone", MID, "spring", 2),
-     # each leaf in one piece; the left one is cut for the wicket
-     prism("lt", leaf_right, [0, "spring", "zl"], "leaf", MID, moves="leaf", count=2, when="i == 1 || !has", turn=[0, "i == 0 ? 180 : 0", 0], grain="y"), prism("lt", flip(leaf_right), [0, "spring", "zl"], "leaf", MID, holes=[[[x, f"{y} - spring"] for x, y in wicket("0.004")]], when="has", moves="leaf", grain="y"),
-     prism("lt * 0.86", wicket("-0.004"), [0, 0, "zl"], "leaf", MID, when="has", moves="wicket", grain="y"), prism("lt * 0.2", wicket(0.02), [0, 0, "zl - lt * 0.6"], "leaf", NEAR, when="has", moves="wicket", grain="y"), box("2 * ax0 - 0.04", "hi - 0.3", "lt", [0, 0.02, "zl"], "leaf", FAR),
-     box(0.007, "spring + top_ - 0.09 - yb", "lt + 0.004", ["x", "yb", "zl"], "ebonised", NEAR, let=dict(k="floor(i / (nb - 1))", x="(k == 0 ? -1 : 1) * lw * (i % (nb - 1) + 1) / nb", top_=G.top("x"), yb="has && k == 0 && abs(x - wx) < ww / 2 + 0.03 ? wy + wh + 0.02 : 0.03"), count="style == 2 ? 0 : 2 * (nb - 1)", moves="leaf", hide="left right top bottom"),
-     tube(0.01, [["0", 0, 0], ["0", "wh - 0.12", 0]], ["wx - ww / 2 + ww * (i + 1) / 4", "wy + 0.03", "zl + lt * 0.43 - 0.007"], "ebonised", NEAR, count="has && style != 2 ? 3 : 0", section="square", moves="wicket"),
-     # rows of nails, in pairs, and one all round
-     when_("style == 0", [spike("nail", "nail * 0.6", "x", "y", "zl + lt / 2 - 0.001", 0, "iron", let=dict(k="floor(i / (rows_ * cols_))", q="i % (rows_ * cols_)", r="floor(q / cols_)", x="(k == 0 ? -1 : 1) * (0.09 + (lw - 0.18) * (q % cols_ + 0.5) / cols_)", y="0.16 + (spring - 0.2) * floor(r / 2) / max(rows_ / 2 - 1, 1) + (r % 2 == 0 ? 0 : 1.5) * nail"), count="2 * rows_ * cols_", when="!has || k == 1 || abs(x - wx) > ww / 2 + nail || y > wy + wh + nail || y < wy - nail", moves="leaf"),
-         spike("nail", "nail * 0.6", "wx + ww * ((i % 4) / 3 - 0.5) * 0.8", "wy + 0.1 + (wh - br - 0.16) * floor(i / 4) / 3", "zl + lt * 0.43 - 0.001", 0, "iron", count="has ? 16 : 0", moves="wicket"), G.along("-0.02 - 1.6 * nail", lambda x, y, a, let, n: spike("nail", "nail * 0.6", x, f"spring + {y}", "zl + lt / 2 - 0.001", a, "iron", let=let, count=n, moves="leaf"), first=1, crown=False)]),
-     when_("style == 1", [box("lw * 0.8", "0.02 + nail", 0.014, ["(k == 0 ? -1 : 1) * (lw * 0.6 - 0.02)", "spring * (q + 0.5) / nst", "zl + lt / 2 + 0.006"], "iron", MID, let=dict(k="floor(i / nst)", q="i % nst"), count="2 * nst", when="k == 1 || !has", moves="leaf", hide="back"), box("has ? lw - 0.06 - abs(wx) - ww / 2 : 0.1", "0.02 + nail", 0.014, ["-lw + 0.02 + (lw - 0.06 - abs(wx) - ww / 2) / 2", "spring * (i + 0.5) / nst", "zl + lt / 2 + 0.006"], "iron", MID, count="has ? nst : 0", moves="leaf", hide="back"),
-         part("tube", "iron", NEAR, ["(k == 0 ? -1 : 1) * lw * (0.3 + 0.34 * (floor(q / 2) % 2))", "spring * (floor(q / 4) + 0.5) / nst", "zl + lt / 2 + 0.006"], points=[[0.007, "-0.3 * nail"], [0.007, "0.3 * nail"], [-0.007, "0.3 * nail"], [-0.007, "-0.3 * nail"]], path=[[f"{num(math.sin(math.radians(a)) * f)} * cr_ * (k == 0 ? 1 : -1)", f"{num(1 - math.cos(math.radians(a)) * f)} * cr_ * (q % 2 == 0 ? 1 : -1)", 0] for a, f in ((0, 1), (40, 1), (80, 1), (120, 0.97), (160, 0.92), (200, 0.84), (240, 0.73), (280, 0.6))], let=dict(k="floor(i / (4 * nst))", q="i % (4 * nst)", cr_="min(lw * 0.13, spring * 0.36 / nst)"), count="8 * nst", when="k == 1 || !has", moves="leaf")]),
-     when_("style == 2", [box("pw_", "ph_", 0.05, ["(k == 0 ? -1 : 1) * (0.1 + (lw - 0.2) * (q % 2 + 0.5) / 2)", "0.12 + (spring - 0.16) * floor(q / 2) / np_", "zl + (f == 0 ? 1 : -1) * lt / 2"], "leaf", NEAR, let=dict(k="floor(i / (4 * np_))", f="floor((i % (4 * np_)) / (2 * np_))", q="i % (2 * np_)", pw_="(lw - 0.2) / 2 - 0.05", ph_="(spring - 0.16) / np_ - 0.06"), count="8 * np_", when="!has || k == 1", round=0.018, moves="leaf")]),
-     prism("lt + 0.05", [[0.12, 0.02], [G.at(0, "-0.16")[0], 0.02]] + G.right("-0.16")[1:-2] + [[0.12, G.top(0.12, 2) + " - 0.22"]], [0, "spring", "zl"], "leaf", NEAR, count="style == 2 && form != 4 && ar > 0.6 ? 2 : 0", turn=[0, "i == 0 ? 180 : 0", 0], round=0.018, moves="leaf", grain="y"),
-     box("ww * 0.72", "wh * 0.27", 0.04, ["wx", "wy + 0.1 + (wh - 0.2) * (i % 3) / 3", "zl + (i < 3 ? 1 : -1) * lt * 0.43"], "leaf", NEAR, count="has && style == 2 ? 6 : 0", round=0.014, moves="wicket"),
-     # behind: rails, and the ring of each leaf in front
-     box("lw - 0.1", "clamp(lw * 0.14, 0.12, 0.24)", 0.05, ["(k == 0 ? -1 : 1) * lw / 2", "0.1 + (spring - 0.4) * (i % 3) / 2", "zl - lt / 2 - 0.02"], "leaf", MID, let=dict(k="floor(i / 3)"), count="style == 2 ? 0 : 6", when="!has || k == 1 || i == 0", moves="leaf", hide="front"), box("ww - 0.14", 0.1, 0.04, ["wx", "wy + 0.12 + (wh - 0.5) * i", "zl - lt * 0.43 - 0.015"], "leaf", NEAR, count="has && style != 2 ? 2 : 0", moves="wicket", hide="front"),
-     *[tube(0.011, [[f"0.085 * {num(math.cos(math.radians(a)))}", f"0.085 * {num(math.sin(math.radians(a)))}", 0] for a in range(0, 361, 36)], [x, y, "zl + lt / 2 + 0.03"], "iron", NEAR, moves=mv, **k) for x, y, mv, k in ((f"{side} * 0.2", "ry", "leaf", dict(count=2, when="i == 1 || !has")), ("wx + ww * 0.3", "wy + 0.9", "wicket", dict(when="has")))],
-     *[spike(0.085, 0.045, x, y, "zl + lt / 2 - 0.004", 45, "iron", moves=mv, **k) for x, y, mv, k in ((f"{side} * 0.2", "ry + 0.085", "leaf", dict(count=2, when="i == 1 || !has")), ("wx + ww * 0.3", "wy + 0.985", "wicket", dict(when="has")))]],
-    {**G.let, "hi": "max(h, ar + 1.95)", "spring": "hi - ar", "lt": "0.09", "zl": "-wall / 2 + 0.07", "lw": "ax0 - 0.012", "has": "door && w >= 2.2 ? 1 : 0", "ww": "clamp(lw * 0.62, 0.6, 0.85)", "wh": "min(1.85, spring - 0.3)", "wx": "-lw * 0.5", "wy": "0.16", **K.let, "nail": NAIL, "nb": "max(3, min(16, round(lw / 0.22)))", "cols_": "max(3, min(8, round((lw - 0.18) / (nail * 2.9))))", "rows_": "2 * clamp(round(spring / 0.62), 2, 6)", "nst": "clamp(round(spring / 1.0), 2, 6)", "ry": "style == 1 ? spring / nst * max(1, round(1.2 * nst / spring)) : min(1.25, spring * 0.5)", "np_": "clamp(round(spring / 0.75), 2, 8)", "nq": "max(3, round(spring / 0.42))"},
-    cut=dict(w="w", h="hi"), clear=dict(front=1.5, back="w / 2"), over=0.35, loose=True,
-    moving=[{**HUNG("ax0", "zl - lt / 2"), "each": 2}, dict(id="wicket", name=two("Porta pequena", "Wicket"), kind="hinge", axis=[0, 1, 0], each="has ? 1 : 0", at=["wx - ww / 2", 0, "zl - lt / 2"], open=88, seconds=0.9, on="leaf")], anchors=STAND(), facts=[fact("clear", "Vão livre", "Clear opening", "2 * ax0", "m"), fact("nails", "Cravos", "Nails", "style == 0 ? 2 * rows_ * cols_ : 0")])
+IN_WICKET = lambda x, y, more="0": f"(has && {x} < 0 && abs({x} - wx) < ww / 2 + {more} && {y} > wy - {more} && {y} < wy + wh + {more})"
+
+
+def nail_(x, y, n, let, when=None, m="iron", mv="leaf"):
+    """A large nail: its head a low dome with six soft lobes; from farther off a small pyramid."""
+    ring = lambda f, g: [f"nr_ * {f}", f"nr_ * {f}", f"nr_ * {f}", g]
+    return [skin([[0, 0, 0], [0, 0, "nr_ * 0.42"], [0, 0, "nr_ * 0.74"]], [ring(1, 0.16), ring(0.8, 0.16), ring(0.12, 0.0)], [x, y, "zb"], m, NEAR, steps=1, folds=6, around=12, hide="bottom top", let=let, when=when, count=n, moves=mv),
+            skin([[0, 0, 0], [0, 0, "nr_ * 0.7"]], [["nr_", "nr_"], ["nr_ * 0.2", "nr_ * 0.2"]], [x, y, "zb"], m, [1, 1], steps=1, around=4, hide="bottom top", let=let, when=when, count=n, moves=mv)]
+
+
+def lobed(few=False):
+    """The outline cut in the plaster round the arch, as at Marrakesh: round lobes with a small tongue between two of them. The right half, from its foot to the crown."""
+    out = [["jb_", "-spring"], ["jb_", f"{G.at(0, 'dl_')[1]} - 0.9 * lp_"]]
+    for k in range(1 if not few else 1, G.n + 1, 2 if few else 1):
+        px, py = G.at(k, "dl_")
+        ux, uy = ("0", "1") if k == G.n else (f"au{k}", f"av{k}")
+        big = k % 2 == 1
+        if few:
+            shape = [(-0.8, -0.4), (0, 0.72), (0.8, -0.4)]
+        elif big:
+            shape = [(-0.6, -0.42), (-0.62, 0.1)] + [(-0.62 * math.cos(math.pi * j / 6), 0.1 + 0.62 * math.sin(math.pi * j / 6)) for j in range(1, 6)] + [(0.62, 0.1), (0.6, -0.42)]
+        else:
+            shape = [(-0.14, -0.42), (-0.14, -0.14), (0, 0.0), (0.14, -0.14), (0.14, -0.42)]
+        if k == G.n:
+            shape = [q for q in shape if q[0] <= 0.001]
+        out += [["0" if k == G.n and abs(s) < 0.001 else f"{px} - {num(s)} * lp_ * {uy} + {num(r)} * lp_ * {ux}", f"{py} + {num(s)} * lp_ * {ux} + {num(r)} * lp_ * {uy}"] for s, r in shape]
+    return out
+
+
+def alfiz(right, lv):
+    """The raised field of plaster with that outline cut out of it."""
+    return prism(0.05, [["pw_", "-spring"], ["pw_", "pt_"], ["-pw_", "pt_"], ["-pw_", "-spring"]] + [[f"-({x})", y] for x, y in right[:-1]] + right[::-1], [0, "spring", "wall / 2 + 0.022"], "trim", lv, when="frame == 0")
+
+
+def voussoirs(lv):
+    """Stones of even width with a key at the crown, their joints on the arch's own lines."""
+    out, z, deep = [], "zs + (fd + 0.05) / 2", "fd + 0.05"
+    def lean(q, r, s=0.0045):
+        l = f"sqrt(pow(abs(({r[0]}) - ({q[0]})), 2) + pow(abs(({r[1]}) - ({q[1]})), 2) + 0.000001)"
+        return [f"{q[0]} + {s} * (({r[0]}) - ({q[0]})) / {l}", f"{q[1]} + {s} * (({r[1]}) - ({q[1]})) / {l}"]
+    for k in range(0, G.n - 1, 2):
+        inner, outer = [G.at(j, -0.004) for j in (k, k + 1, k + 2)], [G.at(j, "sw") for j in (k, k + 1, k + 2)]
+        inner, outer = [lean(inner[0], inner[1]), inner[1], lean(inner[2], inner[1])], [lean(outer[0], outer[1]), outer[1], lean(outer[2], outer[1])]
+        out.append(prism(deep, outer + inner[::-1], [0, "spring", z], "stone", lv, count=2, turn=[0, "i * 180", 0], round=0.007))
+    n = G.n
+    a0, b0 = lean(G.at(n - 1, -0.004), G.at(n, -0.004)), lean(G.at(n - 1, "sw + 0.05"), G.at(n, "sw + 0.05"))
+    return out + [prism("fd + 0.075", [b0, G.at(n, "sw + 0.05"), [f"-({b0[0]})", b0[1]], [f"-({a0[0]})", a0[1]], G.at(n, -0.004), a0], [0, "spring", "zs + (fd + 0.075) / 2"], "stone", lv, round=0.007)]
+
+
+moulding = [["-0.5 * os_", "-sd_ - 0.004"], ["0.5 * os_ + 0.003", "-sd_ - 0.004"], ["0.5 * os_ + 0.003", 0], ["0.36 * os_", 0], ["0.29 * os_", "-0.13 * os_"], ["0.15 * os_", "-0.21 * os_"], ["0.0", "-0.15 * os_"]] + [[f"-0.25 * os_ + 0.2 * os_ * {num(math.cos(math.radians(v)))}", f"-0.08 * os_ + 0.2 * os_ * {num(math.sin(math.radians(v)))}"] for v in (20, 60, 100, 140, 180, 225)] + [["-0.5 * os_", "-0.36 * os_"]]
+
+# a hinge that branches: every stem is a flat bar that thins out, drawn in shares of the scroll's radius about its middle; +a: towards the lock, +b: away from the strap
+SCROLL = [(1.0 * (1 - 0.60 * ((v + 100) / 440) ** 1.35) * math.cos(math.radians(v)), 1.02 + 1.0 * (1 - 0.60 * ((v + 100) / 440) ** 1.35) * math.sin(math.radians(v))) for v in range(-100, 341, 32)]
+hook = lambda x, y, way, r, turn, start=0.0, n=8: [(x + r * ((1 - 0.55 * k / n) * math.cos(math.radians(start + turn * k / n)) - math.cos(math.radians(start))) * 1.0, y + r * way * ((1 - 0.55 * k / n) * math.sin(math.radians(start + turn * k / n)) - math.sin(math.radians(start)))) for k in range(n + 1)]
+HINGE = dict(l_="floor(i / (2 * nh_))", h_="floor((i % (2 * nh_)) / 2)", v_="i % 2 == 0 ? 1 : -1", yh="yh0 + h_ * yhp", rh="yh <= spring + ao ? aa : " + G.reach("yh - spring"), lh="rh - 0.09", sr="min(0.255 * lh, 0.27 * yhp, 0.34 * yh0 + 0.1)", way_="l_ == 0 ? 1 : -1", x0_="l_ == 0 ? 0.03 - rh : rh - 0.03", bw_="clamp(sr * 0.052, 0.009, 0.02)")
+
+
+def stem(pts, thick=1.0, lv=NEAR, tip=0.45):
+    m = len(pts) - 1
+    return skin([[f"way_ * (0.52 * lh + sr * {num(a)})", f"v_ * sr * {num(b)}", 0] for a, b in pts], [[f"bw_ * {num(thick * (1 - (1 - tip) * k / m))}", f"bw_ * {num(0.75 * thick * (1 - 0.35 * k / m))}", 0.004] for k in range(m + 1)], ["x0_", "yh", "zb"], "iron", lv, steps=1, around=6, square=0.4, let=HINGE, count="4 * nh_", moves="leaf")
+
+
+def leaf_(a, b, way, r, folds=3):
+    """The end of a stem, hammered out into a leaf of three lobes. way: where it points, in degrees."""
+    return skin([[0, 0, 0.001], [0, 0, "bw_ * 0.6"], [0, 0, "bw_ * 0.95"]], [[f"sr * {r}", f"sr * {r}", f"sr * {r}", 0.52], [f"sr * {num(r * 0.8)}", f"sr * {num(r * 0.8)}", f"sr * {num(r * 0.8)}", 0.5], [f"sr * {num(r * 0.2)}", f"sr * {num(r * 0.2)}", f"sr * {num(r * 0.2)}", 0.0]], [f"x0_ + way_ * (0.52 * lh + sr * {num(a)})", f"yh + v_ * sr * {num(b)}", "zb"], "iron", NEAR, steps=1, folds=folds, around=15, hide="bottom top", let=HINGE, count="4 * nh_", moves="leaf", turn=[0, 0, f"atan2(v_ * {num(math.sin(math.radians(way)))}, way_ * {num(math.cos(math.radians(way)))})"])
+
+
+def scrolls():
+    inner = [(0.10, 2.0), (0.34, 1.72), (0.38, 1.42), (0.22, 1.2), (0.02, 1.24), (-0.06, 1.42)]
+    out = [stem(SCROLL, 1.1, MID), stem(inner, 0.75), leaf_(SCROLL[-1][0] + 0.02, SCROLL[-1][1] + 0.10, 80, 0.17), leaf_(-0.10, 1.52, 110, 0.15)]
+    for (x, y), way, r, start, turn, w_, end in (((0.80, 1.66), 1, 0.24, 180, -250, 0.7, 30), ((-0.42, 1.90), 1, 0.24, 270, 250, 0.7, 200), ((0.97, 0.66), 1, 0.20, 90, -230, 0.65, -20), ((1.35, 0.0), 1, 0.30, 270, 260, 0.8, 160), ((-1.15, 0.0), 1, 0.26, 270, -250, 0.7, 20)):
+        q = hook(x, y, way, r, turn, start)
+        out += [stem(q, w_), leaf_(*q[-1], end, 0.12)]
+    return out
+
+
+def knocker(x, y, n, mv, size=1.0, **k):
+    """A round plate with a toothed rim, a boss, and a long ring that hangs from it."""
+    s = num(size)
+    loop = [(0.0, -0.02), (0.018, -0.05), (0.022, -0.13), (0.052, -0.17), (0.075, -0.225), (0.062, -0.285), (0.0, -0.315), (-0.062, -0.285), (-0.075, -0.225), (-0.052, -0.17), (-0.022, -0.13), (-0.018, -0.05), (0.0, -0.02)]
+    return [prism(0.008, [[f"{s} * {num((0.082 if j % 2 else 0.066) * math.cos(2 * math.pi * j / 44))}", f"{s} * {num((0.082 if j % 2 else 0.066) * math.sin(2 * math.pi * j / 44))}"] for j in range(44)], [x, y, "zb + 0.005"], "iron", NEAR, count=n, moves=mv, **k),
+            skin([[0, 0, 0], [0, 0, 0.012], [0, 0, 0.024], [0, 0, 0.045]], [[0.058 * size, 0.058 * size], [0.046 * size, 0.046 * size], [0.02 * size, 0.02 * size], [0.012 * size, 0.012 * size]], [x, y, "zb + 0.008"], "iron", NEAR, steps=1, around=16, hide="bottom", count=n, moves=mv, **k),
+            part("tube", "iron", NEAR, [x, y, "zb + 0.036"], radius=0.0095 * size, path=[[f"{s} * {a}", f"{s} * {b}", num(-0.012 * min(1, abs(b) / 0.2))] for a, b in loop], count=n, moves=mv, **k), box(0.13 * size, 0.27 * size, 0.012, [x, f"{y} - {num(0.29 * size)}", "zb + 0.02"], "iron", [1, 1], count=n, moves=mv, **k)]
+
+
+GRID = dict(l_="floor(i / (rows_ * (cols_ + 1)))", q_="i % (rows_ * (cols_ + 1))", c_="q_ % (cols_ + 1)", r_="floor(q_ / (cols_ + 1))", x_="(l_ == 0 ? -1 : 1) * (0.058 + c_ * cp_)", y_="ry0 + r_ * rp_", tp_=leaf_top("abs(x_)"))
+MEET = dict(l_="floor(i / (rows_ * sm_ + 4))", k_="i % (rows_ * sm_ + 4)", x_="l_ == 0 ? -0.058 : 0.058", y_="ry0 + k_ * rp_ / sm_")
+BAND = dict(l_="floor(i / rows_)", r_="i % rows_", y_="ry0 + r_ * rp_", rx="y_ <= spring + ao ? aa : " + G.reach("y_ - spring"), cutw="has && l_ == 0 && y_ > wy - 0.06 && y_ < wy + wh + 0.06 ? 1 : 0", e0="0.106", e1="cutw ? bw + 0.003 : rx - 0.012")
+monumental = recipe("door_monumental", "Monumental door", M + "openings of 1.80 to 5 m by 2.80 to 8 m, leaves of 7 to 12 cm of boards on a frame, nails with heads of 4 to 8 cm in rows every 35 to 60 cm, iron bands of 6 to 10 cm, a small door of 65 to 90 cm by 1.60 to 1.90 m",
+    ["2 * ew_", "eh_", "wall + 0.34"],
+    [W(2.4, 1.6, 6), H(3.9, 2.6, 9), WALL(0.45), G.choice("horseshoe"), G.height(0.5), choice("frame", "Moldura", "Surround", "lobed_", ("lobed_", "Recorte de lóbulos no reboco", "Lobed outline in plaster"), ("mouldings", "Arquivoltas de pedra", "Stepped stone mouldings"), ("stones", "Aduelas", "Dressed stones")),
+     choice("iron_", "Ferragens das folhas", "Iron on the leaves", "nails", ("nails", "Cravos em fiadas e ferrolho", "Nails in rows, a bolt"), ("scrolls", "Dobradiças de volutas", "Hinges with scrolls"), ("bands", "Cintas cravejadas e argolas", "Studded bands, ring knockers")), switch("door", "Porta pequena na folha", "Small door in the leaf", False, "iron_ != 1"),
+     TIMBER("walnut_warm"), IRON(), stuff("trim", "Reboco da moldura", "Plaster of the surround", "stucco_warm", "wall stone masonry plaster earth rock paint", "frame == 0"), STONE("worn_sandstone", "Pedra da moldura", "Stone of the surround", when="frame > 0"), FACE(when="frame > 0"), INNER()],
+    [# the wall: before the leaves it follows the arch, behind them it is wider, so that they shut against it
+     when_("frame == 0", [G.wall("w", "topd", "fd", "spring", "trim", NEAR, z="zfm"), G.wall("w", "topd", "fd", "spring", "trim", [1, 1], every=3, z="zfm"), G.wall("w", "topd", "fd", "spring", "trim", FAR, every=5, z="zfm"), box(0.037, "spring", "fd", [f"{side} * (aa + 0.0175)", 0, "zfm"], "trim", ALL, count=2, hide="top bottom back", joined=True)]),
+     when_("frame > 0", [G.wall("w", "topd", "fd", "spring", "face", NEAR, z="zfm", d="fw_"), G.wall("w", "topd", "fd", "spring", "face", [1, 1], every=3, z="zfm", d="fw_"), G.wall("w", "topd", "fd", "spring", "face", FAR, every=5, z="zfm", d="fw_"), box("0.037", "spring", "fd", [f"{side} * (aa + fw_ + 0.0175)", 0, "zfm"], "face", ALL, count=2, hide="top bottom back", joined=True)]),
+     *[prism("bd_", [["w / 2 + 0.002", 0], ["w / 2 + 0.002", "hi - spring"], [0, "hi - spring"]] + stilted(0.035, e)[::-1], [0, "spring", "zs - bd_ / 2"], "inner", lv, count=2, turn=[0, "i * 180", 0], joined=True) for lv, e in ((NEAR, 1), ([1, 1], 3), (FAR, 5))], box("fw_ + 0.002", "spring", "bd_", [f"{side} * (aa + 0.035 + fw_ / 2)", 0, "zs - bd_ / 2"], "inner", ALL, count=2, when="fw_ > 0", hide="top bottom", joined=True),
+     # where a horseshoe draws in: a corbel in two steps
+     *[prism("fd + 0.004", [["aa + 0.03", 0.002], ["ax0", 0.002], ["ax0", "-0.4 * dg_"], ["ax0 + 0.2 * dg_", "-0.4 * dg_"], ["ax0 + 0.42 * dg_", "-0.75 * dg_"], ["ax0 + 0.6 * dg_", "-1.3 * dg_"], ["ax0 + 0.8 * dg_", "-1.3 * dg_"], ["aa", "-2 * dg_"], ["aa + 0.03", "-2 * dg_"]], [0, "spring", "zfm"], m_, ALL, count=2, turn=[0, "i * 180", 0], when=f"form == 0 && {c}") for m_, c in (("trim", "frame == 0"), ("stone", "frame > 0"))],
+     # the plaster: a flat field round the arch, and the raised one with the lobes cut out of it
+     when_("frame == 0", [*[prism(0.016, [["pw_ - 0.03", "-spring"], ["pw_ - 0.03", "pt_ - 0.03"], ["0.03 - pw_", "pt_ - 0.03"], ["0.03 - pw_", "-spring"], ["-aa", "-spring"], ["-aa", "-2 * dg_ - 0.001"]] + G.line(0, 0, e)[::-1] + [["aa", "-2 * dg_ - 0.001"], ["aa", "-spring"]], [0, "spring", "wall / 2 + 0.006"], "trim", lv) for lv, e in ((NEAR, 1), ([1, 1], 3), (FAR, 5))]]), alfiz(lobed(), NEAR), alfiz(lobed(True), MID[1:] * 2), alfiz([["jb_", "-spring"], ["jb_", 0]] + [[x, y] for x, y in G.right("dl_ + 0.2 * lp_", 5)], FAR),
+     # three orders of stone, each a roll and a hollow, on plinths; a hood over them that ends in two bosses
+     when_("frame == 1", [*[G.sweep(moulding, "spring", "stone", NEAR, f"({j} + 0.5) * os_", "spring - 0.3", z=f"zs + {j + 1} * sd_") for j in range(3)], *[G.band(f"{j} * os_", f"({j} + 1) * os_", "sd_ + 0.004", "spring", f"zs + ({j} + 0.5) * sd_", "stone", [1, 1], "spring - 0.002", 3) for j in range(3)], G.band("0", "3 * os_", "fd - 0.05", "spring", "zfm - 0.02", "stone", FAR, "spring - 0.002", 5),
+         box("os_ + 0.022", 0.34, "sd_ + 0.03", [f"{side} * (aa + (floor(i / 2) + 0.5) * os_ + 0.006)", 0, "zs + (floor(i / 2) + 0.5) * sd_ + 0.012"], "stone", MID, count=6, round=0.012, hide="bottom back"), G.sweep([[-0.045, -0.02], [0.05, -0.02], [0.056, 0.03], [0.03, 0.072], [0.0, 0.085], [-0.022, 0.066], [-0.03, 0.028]], "spring", "stone", NEAR, "fw_ + 0.045", 0.04, z="wall / 2"), G.sweep([[-0.045, -0.02], [0.054, -0.02], [0.02, 0.085], [-0.026, 0.06]], "spring", "stone", [1, 1], "fw_ + 0.045", 0.04, 3, z="wall / 2"),
+         skin([[0, 0.03, 0], [0, -0.02, 0.012], [0, -0.085, 0.01], [0, -0.14, -0.01], [0, -0.165, -0.02]], [[0.05, 0.05, 0.05, 0.0], [0.085, 0.078, 0.06, 0.22], [0.09, 0.084, 0.06, 0.26], [0.055, 0.05, 0.04, 0.2], [0.012, 0.012, 0.012, 0.0]], [f"{side} * (ax0 + fw_ + 0.05)", "spring - 0.03", "wall / 2 + 0.02"], "stone", MID, folds=7, around=20, steps=2, count=2)]),
+     # dressed stones round the arch and up the jambs, mortar between them
+     when_("frame == 2", [voussoirs(NEAR), G.band(0, "sw - 0.012", "fd + 0.036", "spring", "zs + (fd + 0.036) / 2", "mortar_rough", NEAR, "0", 1), G.band(-0.004, "sw", "fd + 0.05", "spring", "zs + (fd + 0.05) / 2", "stone", [1, 1], "0", 3), G.band(-0.004, "sw", "fd + 0.05", "spring", "zs + (fd + 0.05) / 2", "stone", FAR, "0", 5),
+         box("sw * (r_ % 2 == 0 ? 0.74 : 1.12) + 0.004", "spring / nq - 0.009", "fd + 0.05", [f"{side} * (jx_ + (sw * (r_ % 2 == 0 ? 0.74 : 1.12) - 0.004) / 2)", "spring * r_ / nq + 0.0045", "zs + (fd + 0.05) / 2"], "stone", MID, let=dict(r_="floor(i / 2)", jx_="form == 0 && spring * (r_ + 0.6) / nq < spring - 2 * dg_ ? aa : form == 0 ? aa : ax0"), count="2 * nq", round=0.007), box("sw * 0.7", "spring", "fd + 0.036", [f"{side} * (aa + sw * 0.35)", 0, "zs + (fd + 0.036) / 2"], "mortar_rough", NEAR, count=2, hide="bottom top"), box("sw * 0.93", "spring", "fd + 0.05", [f"{side} * (aa + sw * 0.465)", 0, "zs + (fd + 0.05) / 2"], "stone", FAR, count=2, hide="bottom top")]),
+     box("2 * (aa + fw_) + (frame == 0 ? 0.3 : 0.1)", 0.05, "wall + 0.2", [0, -0.012, 0.12], "worn_stone_brown", MID, round=0.014, hide="bottom"),
+     # the leaves: a close layer of planks behind, boards before it; those over the small door stop above it
+     prism(0.032, leaf_half(), [0, "spring", "zl - 0.022"], "leaf", MID, moves="leaf", count=2, when="i == 1 || !has", turn=[0, "i == 0 ? 180 : 0", 0], grain="y"), prism(0.032, flip(leaf_half()), [0, "spring", "zl - 0.022"], "leaf", MID, holes=[[["wx - ww / 2", "wy - spring"], ["wx + ww / 2", "wy - spring"], ["wx + ww / 2", "wy + wh - spring"], ["wx - ww / 2", "wy + wh - spring"]]], when="has", moves="leaf", grain="y"), prism(0.078, leaf_half(5), [0, "spring", "zl"], "leaf", FAR, moves="leaf", count=2, turn=[0, "i == 0 ? 180 : 0", 0], grain="y"),
+     prism("0.045 * (0.95 + 0.10 * rand(i * 3 + 1))", [["xl_", "ft_"], ["xr_", "ft_"], ["xr_", "spring + tr_"], ["xm_", "spring + tm_"], ["xl_", "spring + tl_"]], [0, 0, "zl + 0.016"], "leaf", MID, moves="leaf", grain="y", round=0.007, count="2 * nb",
+           let=dict(l_="floor(i / nb)", b_="i % nb", u0="0.003 + bw * b_ + 0.0035", u1="0.003 + bw * (b_ + 1) - 0.0035", xl_="l_ == 0 ? -u1 : u0", xr_="l_ == 0 ? -u0 : u1", xm_="(xl_ + xr_) / 2", tl_=leaf_top("abs(xl_)"), tr_=leaf_top("abs(xr_)"), tm_=leaf_top("abs(xm_)"), ft_="has && l_ == 0 && b_ >= 1 && b_ < 1 + wn ? wy + wh + 0.004 : 0.02")),
+     when_("has", [box("bw - 0.007", "wh - 0.008", 0.045, ["-(0.003 + bw * (i + 1.5))", "wy + 0.004", "zl + 0.016"], "leaf", MID, count="wn", grain="y", round=0.007, moves="wicket"), box("ww - 0.01", "wh - 0.01", 0.032, ["wx", "wy + 0.005", "zl - 0.022"], "leaf", MID, grain="y", moves="wicket"), box("ww", "wy - 0.024", 0.045, ["wx", 0.02, "zl + 0.016"], "leaf", MID, grain="x", round=0.007, moves="leaf"),
+         box("ww - 0.12", 0.12, 0.035, ["wx", "wy + 0.14 + i * (wh - 0.4)", "zl - 0.054"], "leaf", NEAR, count=2, round=0.008, grain="x", moves="wicket"), box(0.05, 0.11, 0.012, ["wx - ww / 2 + 0.045", "wy + 0.2 + i * (wh - 0.5)", "zb + 0.004"], "iron", NEAR, count=2, round=0.004, moves="wicket")]),
+     # behind: ledges, and a brace on each leaf
+     box("aa - 0.14", "clamp(aa * 0.13, 0.12, 0.22)", 0.04, ["(l_ == 0 ? -1 : 1) * (aa + 0.02) / 2", "r_ == 0 ? 0.16 : r_ == 1 ? spring * 0.52 : max(spring - 0.22, wy + wh + 0.05)", "zl - 0.057"], "leaf", MID, let=dict(l_="floor(i / 3)", r_="i % 3"), count=6, when="!has || l_ == 1 || r_ == 2", round=0.008, grain="x", moves="leaf"), box("sqrt(pow(aa - 0.3, 2) + pow(spring * 0.36, 2))", 0.12, 0.036, ["(i == 0 ? -1 : 1) * (aa + 0.02) / 2", "0.16 + spring * 0.18 + 0.04", "zl - 0.056"], "leaf", NEAR, count=2, when="!has || i == 1", grain="x", moves="leaf", turn=[0, 0, "(i == 0 ? 1 : -1) * atan2(spring * 0.36, aa - 0.3)"]),
+     # nails: full rows across both leaves, and two close columns where they meet
+     when_("iron_ != 1", [nail_("x_", "y_", "2 * rows_ * (cols_ + 1)", GRID, f"y_ < spring + tp_ - 1.7 * nr_ && !{IN_WICKET('x_', 'y_', 'nr_')}"), nail_("x_", "y_", "2 * rows_ * (cols_ + 1)", GRID, f"{IN_WICKET('x_', 'y_', '(-1.1 * nr_)')}", mv="wicket"), nail_("x_", "y_", "2 * (rows_ * sm_ + 4)", MEET, "k_ % sm_ > 0 && y_ < spring + ar - 2.4 * nr_ && !(iron_ == 0 && !has && k_ == kb_)")]),
+     # a bolt that slides across, the shoes the leaves turn on
+     when_("iron_ == 0 && !has", [box("0.62 * aa", 0.05, 0.006, ["-0.31 * aa - 0.03", "yb_ - 0.025", "zb + 0.003"], "iron", NEAR, moves="leaf", hide="back"), box(0.1, 0.05, 0.006, [0.066, "yb_ - 0.025", "zb + 0.003"], "iron", NEAR, count=2, when="i == 1", moves="leaf", hide="back"), part("tube", "iron", MID, [0, "yb_", "zb + 0.026"], radius=0.0125, path=[["-0.6 * aa", 0, 0], [0.105, 0, 0]], moves="bolt"),
+         part("tube", "iron", NEAR, ["(i == 0 ? -0.56 : i == 1 ? -0.3 : 0) * aa - (i == 2 ? 0.05 : 0)", "yb_", "zb"], radius=0.007, path=[[0, 0.026, 0], [0, 0.024, 0.03], [0, 0.012, 0.045], [0, -0.012, 0.045], [0, -0.024, 0.03], [0, -0.026, 0]], count=3, moves="leaf"), part("tube", "iron", NEAR, [0.068, "yb_", "zb"], radius=0.007, path=[[0, 0.026, 0], [0, 0.024, 0.03], [0, 0.012, 0.045], [0, -0.012, 0.045], [0, -0.024, 0.03], [0, -0.026, 0]], count=2, when="i == 1", moves="leaf"),
+         skin([[0, 0.014, 0], [0, -0.03, 0.006], [0, -0.13, 0.008], [0, -0.17, 0.006], [0, -0.2, 0.004]], [[0.013, 0.008], [0.011, 0.005], [0.011, 0.005], [0.024, 0.006], [0.004, 0.004]], ["-0.42 * aa", "yb_", "zb + 0.032"], "iron", NEAR, steps=1, around=8, moves="bolt")]),
+     when_("iron_ == 0", [prism(0.009, [[0.0, 0.0]] + [[f"{num(-(0.17 + 0.05 * abs(math.sin(math.radians(v) * 5))) * math.cos(math.radians(v)))} * sf_", f"{num((0.17 + 0.05 * abs(math.sin(math.radians(v) * 5))) * math.sin(math.radians(v)))} * sf_"] for v in range(90, -1, -6)], ["aa - 0.004", 0.035, "zb + 0.004"], "iron", MID, count=2, when="i == 1", moves="leaf"), prism(0.009, [[0.0, 0.0]] + [[f"{num((0.17 + 0.05 * abs(math.sin(math.radians(v) * 5))) * math.cos(math.radians(v)))} * sf_", f"{num((0.17 + 0.05 * abs(math.sin(math.radians(v) * 5))) * math.sin(math.radians(v)))} * sf_"] for v in range(0, 91, 6)], ["0.004 - aa", 0.035, "zb + 0.004"], "iron", MID, moves="leaf"),
+         *[part("tube", "iron", NEAR, [f"{side} * (aa - 0.004)", 0.035, "zb + 0.009"], radius=0.006, path=[[f"-{side} * {num(r * math.cos(math.radians(v)))} * sf_", f"{num(r * math.sin(math.radians(v)))} * sf_", 0] for v in range(2, 91, 11)], count=2, moves="leaf") for r in (0.06, 0.115)]]),
+     # bands of iron, their ring knockers
+     when_("iron_ == 2", [box("e1 - e0", "2.9 * nr_", 0.006, ["(l_ == 0 ? -1 : 1) * (e0 + e1) / 2", "y_ - 1.45 * nr_", "zb - 0.001"], "iron", ALL, let=BAND, when="e1 - e0 > 0.05", count="2 * rows_", moves="leaf", hide="back"), box("max(0.01, rx - 0.012 - e2)", "2.9 * nr_", 0.006, ["-(rx - 0.012 + e2) / 2", "y_ - 1.45 * nr_", "zb - 0.001"], "iron", ALL, let={**BAND, "e2": "0.007 + bw * (1 + wn)"}, when="cutw && rx - e2 > 0.05", count="rows_", moves="leaf", hide="back"), box("ww - 0.012", "2.9 * nr_", 0.006, ["wx", "y_ - 1.45 * nr_", "zb - 0.001"], "iron", ALL, let=BAND, when="cutw && l_ == 0 && y_ > wy + 0.06 && y_ < wy + wh - 0.06", count="rows_", moves="wicket", hide="back"),
+         prism(0.007, [["-0.046", "0.03 - spring"], ["0.046", "0.03 - spring"], ["0.046", leaf_top("0.104") + " - 0.03"], ["-0.046", leaf_top("0.104") + " - 0.03"]], [f"{side} * 0.058", "spring", "zb"], "iron", ALL, count=2, moves="leaf"), knocker("i == 0 ? -kx_ : kx_", "yk_", 2, "leaf", 1.15, when="i == 1 || !has"), knocker("wx + ww * 0.28", "yk_", 1, "wicket", 1.0, when="has")]),
+     when_("iron_ == 1", [strap("x0_", "yh", "zb", "lh", "way_", "2 * nh_", tall=0.075, lv=ALL, let={**HINGE, "l_": "floor(i / nh_)", "h_": "i % nh_"}, moves="leaf"), stud(0.014, "x0_ + way_ * lh * (0.06 + 0.24 * k_)", "yh", "zb + 0.008", "iron", "8 * nh_", let={"k_": "i % 4", **HINGE, "l_": "floor(i / (4 * nh_))", "h_": "floor((i % (4 * nh_)) / 4)"}, moves="leaf"), cyl(0.02, 0.12, ["x0_ - way_ * 0.03", "yh - 0.06", "zb + 0.004"], "iron", NEAR, count="2 * nh_", let={**HINGE, "l_": "floor(i / nh_)", "h_": "i % nh_"}, moves="leaf"),
+         scrolls(), knocker("i == 0 ? -0.11 : 0.11", "yk_", 2, "leaf", 0.8, when="i == 1")])],
+    {"os_": "frame == 1 ? clamp(w * 0.055, 0.08, 0.2) : 0", "fw_": "3 * os_", **G.let, "topd": "ar + (0.035 + fw_) * av15", "hi": "max(h, topd + 1.95)", "spring": "hi - topd", "zl": "-wall / 2 + 0.09", "zb": "zl + 0.0385", "zs": "zl + 0.056", "fd": "wall / 2 - zs", "zfm": "(wall / 2 + zs) / 2", "bd_": "zs + wall / 2", "sd_": "fd / 3", "dg_": "aa - ax0", "sw": "clamp(w * 0.13, 0.2, 0.5)", "nq": "max(3, round(spring / 0.4))",
+     "dl_": "clamp(0.34 * aa, 0.2, 0.9)", "lp_": "sqrt(pow(abs(ax7 + dl_ * au7 - ax8 - dl_ * au8), 2) + pow(abs(ay7 + dl_ * av7 - ay8 - dl_ * av8), 2))", "jb_": "aa + 0.36 * dl_", "pw_": "aa + dl_ + 1.6 * lp_", "pt_": "ar + dl_ + 1.5 * lp_", "ew_": "frame == 0 ? pw_ : frame == 1 ? w / 2 + 0.12 : aa + 1.12 * sw", "eh_": "spring + (frame == 0 ? pt_ : frame == 1 ? topd + 0.12 : ar + (sw + 0.05) * av15)",
+     "nb": f"clamp(round((aa + {LEAF_}) / 0.2), 3, 12)", "bw": f"(aa + {LEAF_ - 0.003}) / nb", "wn": "clamp(round(0.76 / bw), 2, max(2, nb - 2))", "has": "door && iron_ != 1 && nb >= 4 ? 1 : 0", "ww": "wn * bw", "wx": "-(0.003 + bw * (1 + wn / 2))", "wy": "0.16", "wh": "min(1.85, spring - 0.25)",
+     "nr_": "clamp(0.013 * w, 0.024, 0.045) * (iron_ == 2 ? 0.85 : 1)", "cols_": "iron_ == 2 ? clamp(round((aa - 0.12) / 0.125), 4, 22) : clamp(round((aa - 0.12) / 0.2), 3, 12)", "cp_": "(aa - 0.058 - 1.6 * nr_) / cols_", "ry0": "0.15", "rp0": "iron_ == 2 ? 0.86 : 0.43", "rows_": "max(2, round((spring + ar - 0.4) / rp0) + 1)", "rp_": "(spring + ar - 0.4) / (rows_ - 1)", "sm_": "iron_ == 2 ? 6 : 2", "kb_": "2 * round((1.35 - ry0) / rp_ - 0.5) + 1", "yb_": "ry0 + kb_ * rp_ / 2", "sf_": "clamp(w / 2.4, 0.8, 1.6)",
+     "nh_": "clamp(round((spring + 0.4 * ar) / 1.55), 2, 5)", "yh0": "(spring + 0.5 * ar) * (nh_ == 2 ? 0.24 : 0.17)", "yhp": "((spring + 0.42 * ar) - yh0) / (nh_ - 0.55)", "kx_": "0.058 + max(2, round(0.26 / cp_)) * cp_ + cp_ / 2", "yk_": "iron_ == 2 ? ry0 + rp_ * max(1, round((1.3 - ry0) / rp_)) : yh0 + 0.5 * yhp"},
+    cut=dict(w="w", h="hi"), clear=dict(front=1.5, back="w / 2"), over=0.2, loose=True,
+    moving=[dict(id="leaf", name=two("Folhas", "Leaves"), kind="hinge", axis=[0, 1, 0], each=2, at=[f"i == 0 ? -(aa + {LEAF_}) : aa + {LEAF_}", 0, "zl - 0.038"], open="(i == 0 ? 1 : -1) * 86", seconds=1.8), dict(id="wicket", name=two("Porta pequena", "Small door"), kind="hinge", axis=[0, 1, 0], each="has ? 1 : 0", at=["wx - ww / 2", 0, "zl - 0.038"], open=88, seconds=0.9, on="leaf"), dict(id="bolt", name=two("Ferrolho", "Bolt"), kind="slide", axis=[1, 0, 0], each="iron_ == 0 && !has ? 1 : 0", open="-0.125", seconds=0.5, on="leaf")],
+    anchors=STAND(), facts=[fact("clear", "Vão livre", "Clear opening", "2 * (form == 0 ? ax0 : aa)", "m"), fact("height", "Altura do vão", "Clear height", "spring + ar", "m")])
 
 # ------------------------------------------------------------------ the moon gate: a circle whose foot is cut by the floor
 N = Head("a", "w", ("horseshoe",), form="0", rise="w - sink", n=24, limits=dict(horseshoe=(1.2, 1.9, 1.985)), legs=False)
