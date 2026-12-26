@@ -215,7 +215,7 @@ def ends():
         out += here([prism(0.17, outline(l, w), [0, LIFT, 0], "beast", NEAR, round=0.03), *[prism(0.17, outline([*l[:-1:q], l[-1]], [*w[:-1:q], w[-1]]), [0, LIFT, 0], "beast", lv) for q, lv in ((3, [1, 1]), (6, FAR))]], s)
         for z in (1, -1):  # carving: two strands that cross and cross again, between two edges, on both cheeks of the stem
             line = lambda off, first, step: [[*(round(v, 4) for v in beside(l, q, off(q) * w[q])), 0] for q in range(first, last, step)]
-            out += here([*[rod(0.017, line(lambda q: e * math.sin(q * 0.9), 5, 1)[:24 if s > 0 else last], [0, LIFT, z * (0.087 + 0.004 * e)], "gild", sides_=3) for e in (0.25, -0.25)], *[rod(0.014, [*line(lambda q: e, 4, 2), *([[round(v, 4) for v in beside(l, len(l) - 2, e * w[-2])] + [0]] if s > 0 else [])], [0, LIFT, z * 0.087], "gild", sides_=3) for e in (0.42, -0.42)]], s)
+            out += here([*[rod(0.017, line(lambda q: e * math.sin(q * 0.9), 5, 1)[:20 if s > 0 else last], [0, LIFT, z * (0.087 + 0.004 * e)], "gild", sides_=3) for e in (0.25, -0.25)], *[rod(0.014, [*line(lambda q: e, 4, 2), *([[round(v, 4) for v in beside(l, len(l) - 2, e * w[-2])] + [0]] if s > 0 else [])], [0, LIFT, z * 0.087], "gild", sides_=3) for e in (0.42, -0.42)]], s)
     out += here(prism(0.24, outline(front[-13:], [0.62 * w for w in wide[-13:]]), [0, LIFT, 0], "beast", NEAR, round=0.06), 1)
     out += here(prism(0.2, [[round(back[-1][0] + x, 4), round(back[-1][1] + y, 4)] for x, y in ngon(0.1, 12)], [0, LIFT, 0], "gild", MID, round=0.04), -1)
     return out + here(dragon(front, neck(NECK) - 14), 1)

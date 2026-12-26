@@ -67,7 +67,7 @@ export function settle(recipe, chosen = {}) {
 export function build(recipe, chosen = {}, seed = 0, extra = {}, which = 'parts', today = false) {
   const { names, materials } = settle(recipe, chosen); Object.assign(names, extra); for (const l of recipe.let ?? []) names[l.id] = value(l.is, names, seed); const out = [], own = m => materials[m] ?? m, one = (m, pick, n) => own(pick ? m[(Math.floor(pick(n, seed)) % m.length + m.length) % m.length] : m);
   (recipe[which] ?? []).forEach((p, part) => {
-    if (p.today === (today ? 'skip' : 'only')) return; if (!Object.hasOwn(SHAPES, p.shape)) throw Error(`part ${part}: no shape ${p.shape}`); const here = { ...names, i: 0 };
+    if (p.today === (today ? 'skip' : 'only')) return; if (!Object.hasOwn(SHAPES, p.shape)) throw Error(`part ${part}: no shape ${p.shape}`); const here = Object.assign(Object.create(names), { i: 0 }); // it sees the names of the recipe without copying them
     const count = rounded(value(p.count ?? 1, here, seed)); if (count > MOST_COPIES) throw Error(`part ${part}: ${count} copies`); if (count < 1) return; here.n = count; const g = planned(p); turnOf++;
     for (let i = 0; i < count; i++) {
       here.i = i; for (const [id] of g.let) if (id in names) here[id] = names[id]; for (const [id, f] of g.let) here[id] = f(here, seed); if (!g.when(here, seed)) continue;

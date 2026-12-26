@@ -44,7 +44,13 @@ def row(many, x0, z0, x1, z1, y, parts):
 COLOURS = ["enamel_red", "enamel_yellow", "enamel_blue", "enamel_green", "enamel_orange", "enamel_purple"]
 GL, GH = 0.95, 1.7  # half its length, and how far its floor hangs below the hinge
 NECK = [(0.6, -0.1), (0.9, -0.1), (0.945, -0.2), (0.93, -0.42), (0.88, -0.66), (0.87, -0.86), (0.93, -1.04), (0.98, -1.2), (0.5, -1.2), (0.62, -1.06), (0.7, -0.88), (0.735, -0.66), (0.745, -0.42), (0.7, -0.24)]
-HULL = [(-0.62, -1.68), (0.62, -1.68), (0.84, -1.6), (0.965, -1.42), (0.975, -1.2), (0.86, -1.08), (0.6, -1.12), (0.42, -1.26), (-0.42, -1.26), (-0.6, -1.12), (-0.86, -1.08), (-0.975, -1.2), (-0.965, -1.42), (-0.84, -1.6)]
+def bend(cx, cy, rx, ry, a0, a1, steps):
+    """Points of an arc, from a0 to a1 degrees."""
+    return [(R4(cx + rx * math.cos(math.radians(a0 + (a1 - a0) * q / steps))), R4(cy + ry * math.sin(math.radians(a0 + (a1 - a0) * q / steps)))) for q in range(steps + 1)]
+
+
+HULL = [(-0.6, -1.68), *bend(0.6, -1.3, 0.375, 0.38, -90, 15, 4), (0.82, -1.09), (0.6, -1.13), (0.42, -1.26), (-0.42, -1.26), (-0.6, -1.13), (-0.82, -1.09), *bend(-0.6, -1.3, 0.375, 0.38, 165, 252, 4)]
+CHEEK = [(-0.58, -1.62), *bend(0.58, -1.42, 0.3, 0.2, -90, 90, 5), *bend(-0.58, -1.42, 0.3, 0.2, 90, 250, 4)]
 acw = lambda pts: [list(q) for q in (pts if sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(pts, pts[1:] + pts[:1])) > 0 else pts[::-1])]
 grown = lambda pts, sx, sy, oy: acw([(R4(x * sx), R4(oy + (y - oy) * sy)) for x, y in pts])
 mirror = lambda pts: acw([(-x, y) for x, y in pts])
@@ -52,10 +58,11 @@ roof_plan = lambda a, b, r: [[r - a, -b], [a - r, -b], [R4(a - r * 0.29), R4(r *
 NOSE = acw([(0.5, 0.42), (0.5, -0.42), (0.78, -0.42), (0.9, -0.34), (0.965, -0.18), (0.98, 0.0), (0.965, 0.18), (0.9, 0.34), (0.78, 0.42)])
 
 
-def cage(z, lv=NEAR):
-    """The barred door on one side: a frame, an upright, two rails, cut from one plate."""
-    rows, cols = [(-1.2, -0.92), (-0.885, -0.58), (-0.545, -0.22)], [(-0.52, -0.018), (0.018, 0.52)]
-    return prism(0.022, [[-0.55, -1.24], [0.55, -1.24], [0.64, -0.9], [0.67, -0.18], [-0.67, -0.18], [-0.64, -0.9]], [0, 0, z], "chrome", lv, holes=[[[a, b], [c, b], [c, d], [a, d]] for b, d in rows for a, c in cols])
+def cage(g):
+    """The barred door on one side: a frame, three rails and an upright, bent out a little like a basket, drawn as one bar that never lifts off."""
+    rows = [(-1.22, 0.54, 0.455), (-0.98, 0.605, 0.49), (-0.72, 0.65, 0.505), (-0.46, 0.67, 0.495), (-0.2, 0.67, 0.46)]
+    at = lambda q, side: [R4(side * rows[q][1]), rows[q][0], g * rows[q][2]]
+    return rod(0.0125, [at(q, -1) for q in range(5)] + [at(q, 1) for q in (4, 3, 2, 1, 0)] + [at(0, -1), at(1, -1), at(1, 1), at(2, 1), at(2, -1), at(3, -1), at(3, 1), at(4, 1), at(4, 0), at(2, 0), at(0, 0)], "chrome", lv=NEAR)
 
 
 def seat(x):
@@ -71,12 +78,12 @@ gondola = [
     # swan necks that swell into the ends of the hull
     [prism(0.26, side_(NECK), [0, 0, 0], "hull", NEAR, round=0.05) for side_ in (acw, mirror)], [prism(0.26, side_([(0.6, -0.1), (0.92, -0.1), (0.88, -0.8), (0.97, -1.2), (0.5, -1.2), (0.72, -0.8)]), [0, 0, 0], "hull", [1, 1]) for side_ in (acw, mirror)],
     # the hull: two sides with rounded shoulders, closed noses, a floor
-    [prism(0.06, grown(HULL, 1, 1, -1.4), [0, 0, g * 0.415], "hull", NEAR, round=0.025) for g in (1, -1)], [prism(0.05, grown(HULL[:10], 0.93, 0.8, -1.42), [0, 0, g * 0.45], "hull", NEAR, round=0.022) for g in (1, -1)],
+    [prism(0.06, grown(HULL, 1, 1, -1.4), [0, 0, g * 0.415], "hull", NEAR, round=0.025) for g in (1, -1)], [prism(0.05, CHEEK, [0, 0, g * 0.45], "hull", NEAR, round=0.022) for g in (1, -1)],
     [prism(0.42, NOSE if g > 0 else mirror(NOSE), [0, -1.4, 0], "hull", NEAR, turn=[-90, 0, 0], round=0.04) for g in (1, -1)], prism(0.86, acw([(-0.62, -1.68), (0.62, -1.68), (0.96, -1.45), (0.96, -1.12), (0.55, -1.12), (0.4, -1.3), (-0.4, -1.3), (-0.55, -1.12), (-0.96, -1.12), (-0.96, -1.45)]), [0, 0, 0], "hull", [1, 1]),
     box(1.5, 0.05, 0.84, [0, -1.69, 0], "hull", NEAR), prism(0.03, [[-0.7, -0.28], [0.7, -0.28], [0.7, 0.28], [-0.7, 0.28]], [0, -1.7, 0], "steel_brushed", NEAR, turn=[-90, 0, 0], holes=[[[-0.62, a], [0.62, a], [0.62, a + 0.13], [-0.62, a + 0.13]] for a in (-0.235, -0.065, 0.105)]),
     # a coloured line round it, lamps at the ends, the cage, the seats
     [box(1.62, 0.055, 0.012, [0, -1.4, g * 0.478], "roof_c", MID, hide="top bottom left right") for g in (1, -1)], box(0.02, 0.12, 0.48, [-0.985, -1.38, 0], "bulbs_red", MID, fit=True, hide="right top bottom front back"), box(0.02, 0.12, 0.48, [0.985, -1.38, 0], "bulbs_white", MID, fit=True, hide="left top bottom front back"),
-    cage(0.47), cage(-0.47), rod(0.014, [[-0.55, -1.2, 0.47], [-0.64, -0.2, 0.47], [0.64, -0.2, 0.47], [0.55, -1.2, 0.47], [-0.55, -1.2, 0.47]], "chrome", lv=[1, 1], sides=3), seat(-0.28), seat(0.36), box(0.9, 0.5, 0.5, [0.0, -1.3, 0], "enamel_yellow", [1, 1], hide="bottom"),
+    cage(1), cage(-1), rod(0.014, [[-0.55, -1.2, 0.47], [-0.64, -0.2, 0.47], [0.64, -0.2, 0.47], [0.55, -1.2, 0.47], [-0.55, -1.2, 0.47]], "chrome", lv=[1, 1], sides=3), seat(-0.28), seat(0.36), box(0.9, 0.5, 0.5, [0.0, -1.3, 0], "enamel_yellow", [1, 1], hide="bottom"),
     prism(0.86, acw([(-0.62, -1.68), (0.62, -1.68), (0.96, -1.2), (-0.96, -1.2)]), [0, 0, 0], "hull", FAR), box(1.9, 0.08, 0.9, [0, -0.1, 0], "roof_c", FAR)]
 
 
@@ -101,7 +108,7 @@ strip = lambda u0, u1, m: bulbs([[0, f"{chord(u0, False)[1]} + 0.035", chord(u0,
 circle_ = lambda r, y, face, m, n=48, **k: bulbs([[f"({r}) * {si(q * 360 / n)}", y, f"({r}) * {co(q * 360 / n)}"] for q in range(n)] + [[0, y, r]], face, m, **k)
 tie = lambda u, r: lathe([[f"{chord(u, True)[2]} - {r}", f"{chord(u, True)[1]} - {r}"], [f"{chord(u, True)[2]} + {r}", f"{chord(u, True)[1]} - {r}"], [f"{chord(u, True)[2]} + {r}", f"{chord(u, True)[1]} + {r}"], [f"{chord(u, True)[2]} - {r}", f"{chord(u, True)[1]} + {r}"], [f"{chord(u, True)[2]} - {r}", f"{chord(u, True)[1]} - {r}"]], [0, 0, 0], "metal", MID)
 spokes = [
-    rod(0.05, [chord(0, False), chord(1, False)], "metal", lv=MID, sides=6), rod(0.045, [chord(0, True), chord(1, True)], "metal", lv=MID, sides=6), rod(0.022, ZIG, "metal", lv=NEAR), rod(0.055, [chord(0, False), chord(1, False)], "metal", lv=FAR, sides=3),
+    rod(0.055, [chord(0, False), chord(1, False)], "metal", lv=MID, sides=6), rod(0.05, [chord(0, True), chord(1, True)], "metal", lv=MID, sides=6), rod(0.022, ZIG, "metal", lv=NEAR), rod(0.055, [chord(0, False), chord(1, False)], "metal", lv=FAR, sides=3),
     strip(0.05, 0.36, "bulbs_blue"), strip(0.38, 0.68, "bulbs_red"), strip(0.7, 0.96, "bulbs_warm"), box(0.2, 0.22, 0.24, [0, "yw - 0.11", "rc - 0.04"], "metal", NEAR), box(0.3, 0.06, 0.06, [0, "yw - 0.03", "rc - 0.04"], "steel", NEAR, hide="front back")]
 braces = [  # crosses between two spokes, tied by a small plate
     rod(0.018, [["0 - tan(180 / n_) * (0.95 + (rc - 0.95) * 0.45)", chord(0.45, True)[1], chord(0.45, True)[2]], ["tan(180 / n_) * (0.95 + (rc - 0.95) * 0.75)", chord(0.75, True)[1], chord(0.75, True)[2]]], "metal", lv=NEAR, sides=3), rod(0.018, [["tan(180 / n_) * (0.95 + (rc - 0.95) * 0.45)", chord(0.45, True)[1], chord(0.45, True)[2]], ["0 - tan(180 / n_) * (0.95 + (rc - 0.95) * 0.75)", chord(0.75, True)[1], chord(0.75, True)[2]]], "metal", lv=NEAR, sides=3),
@@ -118,6 +125,8 @@ girder = [
     side_view(0.86, [[-0.95, "yp - 0.18"], ["bl - 1.1", "yp - 0.42"], ["bl + 0.05", "yp - 0.4"], ["bl + 0.05", "yp + 0.3"], ["bl - 1.1", "yp + 0.32"], [-0.95, "yp + 0.3"]], 0, "boom", ALL, round=0.014),
     side_view(1.0, [[-1.0, "yp - 0.21"], ["bl - 1.1", "yp - 0.455"], ["bl - 0.5", "yp - 0.45"], ["bl - 0.5", "yp - 0.415"], ["bl - 1.1", "yp - 0.42"], [-1.0, "yp - 0.175"]], 0, "boom", NEAR), side_view(1.0, [[-1.0, "yp + 0.295"], ["bl - 0.5", "yp + 0.315"], ["bl - 0.5", "yp + 0.345"], [-1.0, "yp + 0.325"]], 0, "boom", NEAR),
     *[box(0.05, 0.5, 0.05, [g * 0.45, "yp - 0.2", "0.9 + i * (bl - 2.4) / 5"], "boom", NEAR, count=6) for g in (1, -1)],
+    *[prism(0.012, [[x - 0.05, "0.12 - bl * 0.5"], [x + 0.05, "0.12 - bl * 0.5"], [x + 0.05, "bl * 0.5 - 0.62"], [x - 0.05, "bl * 0.5 - 0.62"]], [0, "yp - 0.3", "bl * 0.5 - 0.6"], "enamel_cream", MID, turn=["sl_ - 90", 0, 0], let=dict(sl_="atan2(0.24, bl)")) for x in (-0.36, 0.36)],
+    prism(0.014, star(0.3, 0.45, 5), [0, "yp - 0.3 - 0.24 * (i * 1.25 + 1.6) / bl", "i * 1.25 + 0.4"], ["enamel_yellow", "enamel_red"], MID, count="floor((bl - 2.4) / 1.25) + 1", pick="i", turn=[-88.5, 0, 0]),
     cyl(0.44, 0.9, [0, "yp - 0.45", "bl"], "boom", MID, turn=[0, 0, 90], round=0.02), cyl(0.2, 1.56, [0, "yp - 0.78", "bl"], "steel_brushed", MID, turn=[0, 0, 90]),
     # the seat of the wheel: a turntable, its ring of bolts, two motors with their gears, hoses along the girder
     lathe([[0.62, "yp + 0.3"], [0.72, "yp + 0.36"], [0.72, "yw - 1.02"], [0.94, "yw - 1.0"], [0.94, "yw - 0.86"], [0.7, "yw - 0.84"]], [0, 0, 0], "boom", ALL), cyl(0.86, 0.05, [0, "yw - 0.86", 0], "graphite", NEAR),
@@ -159,10 +168,10 @@ deck = [
     box(2.7, "dk / 2", 0.4, [4.4, 0, "zf + 0.32"], "tread_bright", MID, hide="bottom"), box(2.7, 0.012, 0.05, [4.4, "dk / 2 - 0.004", "zf + 0.49"], "enamel_yellow", NEAR), side_view(1.3, [["zf + 0.1", 0], ["zf + 0.55 + dk * 4", 0], ["zf + 0.55 + dk * 4", 0.008], ["zf + 0.1", "dk - 0.004"]], -1.2, "tread_bright", MID)]
 BAR = lambda bars, top=0.98, low=0.14: [[f"sl * {R4((q // 2 + 0.5) / bars - 0.5)}", low if (q + 1) // 2 % 2 == 0 else top, 0] for q in range(2 * bars)]
 fence_bay = [
-    rod(0.012, BAR(11), "metal", lv=NEAR), rod(0.014, BAR(5), "metal", lv=[1, 1], sides=3), rod(0.026, [["0 - sl / 2", 1.04, 0], ["sl / 2", 1.04, 0]], "pb", lv=MID), rod(0.016, [["0 - sl / 2", 0.12, 0], ["sl / 2", 0.12, 0]], "metal", lv=NEAR), box("sl", 0.5, 0.02, [0, 0.45, 0], "pb", FAR, hide="top bottom left right"),
+    rod(0.012, BAR(9), "metal", lv=NEAR), rod(0.014, BAR(5), "metal", lv=[1, 1], sides=3), rod(0.026, [["0 - sl / 2", 1.04, 0], ["sl / 2", 1.04, 0]], "pb", lv=MID), rod(0.016, [["0 - sl / 2", 0.12, 0], ["sl / 2", 0.12, 0]], "metal", lv=NEAR), box("sl", 0.5, 0.02, [0, 0.45, 0], "pb", FAR, hide="top bottom left right"),
     box(0.09, 1.12, 0.09, ["0 - sl / 2", 0, 0], "metal", MID, hide="bottom"), box(0.12, 0.48, 0.02, ["0 - sl / 2", 0.5, 0.056], "bulbs_red", MID, fit=True, when="lit", hide="back left right top bottom"), box(0.15, 0.03, 0.15, ["0 - sl / 2", 1.12, 0], "pa", NEAR)]
 runs = [("0 - rf + 1", "zf", -1.9, "zf", 3), (-0.5, "zf", 3.1, "zf", 2), (5.7, "zf", "rf - 1", "zf", 1), ("rf - 1", "zf", "rf", "zf - 1", 1), ("rf", "zf - 1", "rf", 0, 6), ("0 - rf", 0, "0 - rf", "zf - 1", 6), ("0 - rf", "zf - 1", "1 - rf", "zf", 1)]
-leaf = lambda way, long: [rod(0.012, [[way * (0.06 + (long - 0.12) * (q // 2) / 7), 0.14 if (q + 1) // 2 % 2 == 0 else 0.98, 0] for q in range(16)], "enamel_yellow", lv=NEAR), rod(0.022, [[way * 0.03, 0.1, 0], [way * long, 0.1, 0], [way * long, 1.02, 0], [way * 0.03, 1.02, 0], [way * 0.03, 0.1, 0]], "enamel_yellow"), box(0.5, 0.24, 0.02, [way * long / 2, 0.5, 0], "pa", MID)]
+leaf = lambda way, long: [rod(0.012, [[way * (0.06 + (long - 0.12) * (q // 2) / 7), 0.14 if (q + 1) // 2 % 2 == 0 else 0.98, 0] for q in range(16)], "enamel_yellow", lv=NEAR), rod(0.022, [[way * 0.03, 0.1, 0], [way * long, 0.1, 0], [way * long, 1.02, 0], [way * 0.03, 1.02, 0], [way * 0.03, 0.1, 0]], "enamel_yellow"), box(0.5, 0.24, 0.05, [way * long / 2, 0.5, 0], "pa", MID)]
 GATES = [(3.12, 1, 1.24, "Entrada, folha esquerda", "Way in, left leaf"), (5.68, -1, 1.24, "Entrada, folha direita", "Way in, right leaf"), (-1.88, 1, 1.32, "Saída", "Way out")]
 
 
@@ -205,7 +214,7 @@ sign = [
         bulbs([[-2.26, -0.31, 0.2], [2.2, -0.31, 0.2]], "right"), bulbs([[-2.26, 0.39, 0.2], [2.2, 0.39, 0.2]], "right")])]]
 
 ride = recipe("enterprise", "Enterprise", "Medidas de mercado: roda de 15 m com 20 gôndolas para 2 pessoas, 18,4 m de altura com a lança erguida, terreno de 21,7 x 18,4 m, lança que gira até 90 graus, cerca de 13 voltas por minuto", ["w", "h", "dd"],
-    [length("w", "Largura com a grade", "Width with its fence", 19, 16.5, 20.6, "r"), length("h", "Altura da placa", "Height of the sign", 6.4, 5.9, 8, "y"), choice("paint", "Cores das gôndolas", "Gondola colours", "many", ("many", "Várias", "Several"), ("one", "Uma só", "One")), PAINT("one_", "Gôndolas", "Gondolas", "enamel_turquoise", "paint == 1"), PAINT("hull", "Corpo das gôndolas", "Gondola bodies", "alu_natural"), PAINT("metal", "Roda e grade", "Wheel and rails", "lacquer_white"), PAINT("boom", "Lança", "Boom", "enamel_blue"), PAINT("pa", "Placas", "Signs", "enamel_red"), PAINT("pb", "Placas, segunda cor", "Signs, second colour", "enamel_blue"), switch("lit", "Lâmpadas", "Bulbs", True), switch("fence", "Grade em volta", "Fence round it", True)],
+    [length("w", "Largura com a grade", "Width with its fence", 19, 16.5, 20.6, "r"), length("h", "Altura da placa", "Height of the sign", 6.4, 5.9, 8, "y"), choice("paint", "Cores das gôndolas", "Gondola colours", "many", ("many", "Várias", "Several"), ("one", "Uma só", "One")), PAINT("one_", "Gôndolas", "Gondolas", "enamel_turquoise", "paint == 1"), PAINT("hull", "Corpo das gôndolas", "Gondola bodies", "silver_lacquer"), PAINT("metal", "Roda e grade", "Wheel and rails", "lacquer_white"), PAINT("boom", "Lança", "Boom", "enamel_blue"), PAINT("pa", "Placas", "Signs", "enamel_red"), PAINT("pb", "Placas, segunda cor", "Signs, second colour", "enamel_blue"), switch("lit", "Lâmpadas", "Bulbs", True), switch("fence", "Grade em volta", "Fence round it", True)],
     [shift(pit, deck, fences, cabin, [mast(x, z) for x, z in MASTS], sign), turned("boom", shift(girder, board)), turned("ram", shift(barrel)), turned("rod_", shift(plunger)),
      turned("spin", shift(hub, tie(0.45, 0.03), tie(0.75, 0.03), circle_("0.95 + (rc - 0.95) * 0.69", f"{chord(0.69, False)[1]} + 0.05", "up", "bulbs_white", n=60), circle_("0.95 + (rc - 0.95) * 0.37", f"{chord(0.37, False)[1]} + 0.05", "up", "bulbs_pink", n=48))),
      wheel(spokes), wheel(braces, half=True), wheel(bolts, a="k * 30", many="12"), gondolas],
@@ -214,7 +223,7 @@ ride = recipe("enterprise", "Enterprise", "Medidas de mercado: roda de 15 m com 
     moving=[dict(id="spin", name=two("Girar", "Turn"), kind="hinge", axis=[0, 1, 0], at=[0, 0, "zo"], open=360, seconds=4.6, loop=True, on="boom"), dict(id="fly", **{"with": "spin"}, name=two("Gôndolas para fora", "Gondolas swinging out"), kind="hinge", each="n_", axis=["cos((i + 0.5) * 360 / n_)", 0, "0 - sin((i + 0.5) * 360 / n_)"], at=["rr * sin((i + 0.5) * 360 / n_)", "yw", "rr * cos((i + 0.5) * 360 / n_) + zo"], open=-88, seconds=5, on="spin"),
             dict(id="boom", **{"with": "spin"}, name=two("Lança", "Boom"), kind="hinge", axis=[1, 0, 0], at=[0, "yp", "bl + zo"], open=87, seconds=14), dict(id="ram", **{"with": "spin"}, name=two("Cilindros", "Rams"), kind="hinge", axis=[1, 0, 0], at=[0, f"yp - {BY}", f"bl - {BX} + zo"], open=43.5, seconds=14), dict(id="rod_", **{"with": "spin"}, name=two("Hastes", "Ram rods"), kind="hinge", axis=[1, 0, 0], at=[0, f"yp - {PY}", f"bl - {PX} + zo"], open=-43.5, seconds=14, on="boom"),
             *[dict(id=f"gate{q}", name=two(pt, en), kind="hinge", axis=[0, 1, 0], at=[x, 0, "zf + zo"], open=-88 * way, seconds=1.2, when="fence") for q, (x, way, _, pt, en) in enumerate(GATES)]],
-    lights=[dict(moves="spin", at=["rr * 0.62 * sin(i * 120 + 20)", "yw + 1.7", "rr * 0.62 * cos(i * 120 + 20) + zo"], count=3, lumens=2600, kelvin=3400, when="lit"), dict(at=["(i == 0 ? 1 : -1) * (rf - 1.2)", 5.3, "zf - 1.2 + zo"], count=2, lumens=5200, kelvin=4200, when="lit"), dict(at=["(i == 0 ? 1 : -1) * (rf - 1.4) * 0.8", 5.3, "0 - (rf - 1.4) * 0.6 + zo"], count=2, lumens=4200, kelvin=4200, when="lit"), dict(at=[f"{SX}", f"{SY} + 0.4", "zf + 1.6 + zo"], lumens=1400, kelvin=3200, when="lit")],
+    lights=[dict(moves="spin", at=["rr * 0.95 * sin(i * 90 + 20)", "yw + 2.4", "rr * 0.95 * cos(i * 90 + 20) + zo"], count=4, lumens=3600, kelvin=3400, when="lit"), dict(at=["(i == 0 ? 1 : -1) * (rf - 1.2)", 5.3, "zf - 1.2 + zo"], count=2, lumens=5200, kelvin=4200, when="lit"), dict(at=["(i == 0 ? 1 : -1) * (rf - 1.4) * 0.8", 5.3, "0 - (rf - 1.4) * 0.6 + zo"], count=2, lumens=4200, kelvin=4200, when="lit"), dict(at=[f"{SX}", f"{SY} + 0.4", "zf + 1.6 + zo"], lumens=1400, kelvin=3200, when="lit")],
     anchors=[anchor("ride", "sit", ["rr * sin((floor(i / 2) + 0.5) * 360 / n_)", "yw - 1.3", "rr * cos((floor(i / 2) + 0.5) * 360 / n_) + zo"], "(floor(i / 2) + 0.5) * 360 / n_ + 90", count="2 * n_"), anchor("way_in", "stand", [4.4, "dk", "zf - 1 + zo"], 180), anchor("operator", "hand", [f"{CX} - 0.3", "dk + 1.05", f"{CZ} - 0.45 + zo"], 220)],
     facts=[fact("gondolas", "Gôndolas", "Gondolas", "n_"), fact("seats", "Lugares", "Seats", "2 * n_"), fact("top", "Altura com a lança erguida", "Height with the boom up", "yp + bl + rr + 1.74", "m")])
 
