@@ -3,12 +3,32 @@ Usage: python3 tools/make.py <family.py> [--only id,id] [--all]      writes; che
        ... --ways      also its back, its smallest, its largest, opened, and each of its options
        ... --done      also what the catalogue shows (objects/pictures)
 Look at sheets/work/make/<id>.png, one by one: the object, large, beside the photograph chosen in sheets/work/photos/<id>/ (the first, or pick.txt)."""
-import glob, hashlib, json, multiprocessing, os, re, subprocess, sys, tempfile, time, urllib.request
+import contextlib, glob, hashlib, json, multiprocessing, os, re, subprocess, sys, tempfile, time, urllib.request
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path[:0] = [HERE, os.path.join(HERE, "tools")]
 OUT, NOTE, PROVED = os.path.join(HERE, "sheets", "work", "make"), os.path.join(tempfile.gettempdir(), "city_desk.json"), os.path.join(HERE, "sheets", "work", "proved.json")
 RUN = {"path": [[-1.9, 0], [1.9, 0]]}
+
+
+@contextlib.contextmanager
+def alone(name, seats=1):
+    """One at a time, or as many as there are seats: several people may work on this machine at once."""
+    try:
+        import fcntl
+    except ImportError:  # Windows: there, one at a time by agreement
+        yield
+        return
+    files = [open(os.path.join(tempfile.gettempdir(), f"city_{name}_{k}.lock"), "w") for k in range(seats)]
+    while True:
+        for f in files:
+            with contextlib.suppress(BlockingIOError):
+                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                yield
+                for g in files:
+                    g.close()
+                return
+        time.sleep(0.2)
 
 
 def ask(jobs):
@@ -19,6 +39,10 @@ def ask(jobs):
     try:
         return send()
     except (OSError, ValueError):
+        pass
+    with alone("desk"):
+        with contextlib.suppress(OSError, ValueError):
+            return send()  # somebody else has called it meanwhile
         if os.path.exists(NOTE):
             os.remove(NOTE)
         subprocess.Popen(["node", os.path.join(HERE, "tools", "desk.mjs")], cwd=HERE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
@@ -57,14 +81,18 @@ def judge(ids, paths):
     left = [i for i in ids if proved.get(i) != mark(i)]
     faults = []
     if left:
-        with ProcessPoolExecutor(3, multiprocessing.get_context("spawn")) as pool:  # never a fork: the desk is being asked in a thread, and a forked lock is never let go
+        with alone("judge", 2), ProcessPoolExecutor(2, multiprocessing.get_context("spawn")) as pool:  # never a fork: the desk is being asked in a thread, and a forked lock is never let go
             mesher = ThreadPoolExecutor(1).submit(subprocess.run, ["node", "tools/test_mesh.mjs", "recipes", ",".join(left)], cwd=HERE, capture_output=True, text=True)
             for kind, id, found in pool.map(question, [(k, paths[i]) for i in left for k in ("contract", "corners", "idle controls")]):
                 faults += [(id, f"{kind}: {f}") for f in found]
             faults += [("mesher", line) for line in (mesher.result().stdout + mesher.result().stderr).split("\n") if line.strip() and not re.search(r"no fault|objects, \d+ fault", line)]
         if not any(i == "mesher" for i, _ in faults):
-            proved.update({i: mark(i) for i in left if not any(k == i for k, _ in faults)})
-            json.dump(proved, open(PROVED, "w"))
+            with alone("proved"):
+                proved = json.load(open(PROVED)) if os.path.exists(PROVED) else {}
+                proved.update({i: mark(i) for i in left if not any(k == i for k, _ in faults)})
+                with open(PROVED + ".new", "w") as f:
+                    json.dump(proved, f)
+                os.replace(PROVED + ".new", PROVED)
     return left, faults
 
 
@@ -145,7 +173,8 @@ def main(args):
         return print("\n".join((done.stdout + done.stderr).strip().split("\n")[-6:]) or "nothing was written")
     if "left alone" in done.stdout:
         print(done.stdout.strip())
-    subprocess.run([sys.executable, "tools/build_index.py"], cwd=HERE, capture_output=True)
+    with alone("index"):
+        subprocess.run([sys.executable, "tools/build_index.py"], cwd=HERE, capture_output=True)
     known = {o["id"]: o["path"] for o in json.load(open(os.path.join(HERE, "objects", "index.json"), encoding="utf-8"))["objects"]}
     missing = [i for i in ids if i not in known]
     ids = [i for i in ids if i in known and (i in only if only else "--all" in args or read(i, known) != before[i] or not os.path.exists(os.path.join(OUT, i + ".png")))]

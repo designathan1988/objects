@@ -3,32 +3,32 @@
   {
    "id": "build.walls",
    "name": "Paredes",
-   "total": 26
+   "total": 40
   },
   {
    "id": "build.doors",
    "name": "Portas",
-   "total": 23
+   "total": 32
   },
   {
    "id": "build.windows",
    "name": "Janelas",
-   "total": 22
+   "total": 33
   },
   {
    "id": "build.facade",
    "name": "Fachada",
-   "total": 34
+   "total": 53
   },
   {
    "id": "build.structure",
    "name": "Estrutura",
-   "total": 44
+   "total": 66
   },
   {
    "id": "build.stairs",
    "name": "Escadas e elevadores",
-   "total": 16
+   "total": 25
   },
   {
    "id": "build.guards",
@@ -38,17 +38,17 @@
   {
    "id": "build.roofs",
    "name": "Telhados",
-   "total": 18
+   "total": 47
   },
   {
    "id": "build.roof_gear",
    "name": "Sobre o telhado",
-   "total": 24
+   "total": 29
   },
   {
    "id": "build.finishes",
    "name": "Acabamentos",
-   "total": 16
+   "total": 33
   },
   {
    "id": "build.systems",
@@ -68,12 +68,12 @@
   {
    "id": "build.lot_special",
    "name": "Lote especial",
-   "total": 18
+   "total": 23
   },
   {
    "id": "build.fences",
    "name": "Cercas e muros",
-   "total": 14
+   "total": 15
   },
   {
    "id": "interior.living",
@@ -138,7 +138,7 @@
   {
    "id": "interior.health",
    "name": "Saúde",
-   "total": 20
+   "total": 22
   },
   {
    "id": "interior.shop",
@@ -158,17 +158,17 @@
   {
    "id": "interior.worship",
    "name": "Culto",
-   "total": 11
+   "total": 26
   },
   {
    "id": "interior.culture",
    "name": "Cultura",
-   "total": 18
+   "total": 25
   },
   {
    "id": "interior.sport",
    "name": "Esporte",
-   "total": 17
+   "total": 18
   },
   {
    "id": "interior.industry",
@@ -178,7 +178,7 @@
   {
    "id": "interior.security_transit",
    "name": "Segurança e embarque",
-   "total": 17
+   "total": 19
   },
   {
    "id": "interior.beauty_pets",
@@ -188,12 +188,12 @@
   {
    "id": "city.street",
    "name": "Rua",
-   "total": 28
+   "total": 31
   },
   {
    "id": "city.lamps",
    "name": "Postes de luz",
-   "total": 14
+   "total": 15
   },
   {
    "id": "city.signals",
@@ -218,22 +218,22 @@
   {
    "id": "city.bridges",
    "name": "Pontes",
-   "total": 14
+   "total": 19
   },
   {
    "id": "city.park",
    "name": "Parque",
-   "total": 23
+   "total": 24
   },
   {
    "id": "city.sport",
    "name": "Esporte na cidade",
-   "total": 14
+   "total": 18
   },
   {
    "id": "city.water",
    "name": "Água",
-   "total": 24
+   "total": 25
   },
   {
    "id": "city.power",
@@ -258,7 +258,7 @@
   {
    "id": "city.waterfront",
    "name": "Orla",
-   "total": 14
+   "total": 17
   },
   {
    "id": "city.airport",
@@ -278,22 +278,52 @@
   {
    "id": "city.rides",
    "name": "Parque de diversões",
-   "total": 27
+   "total": 28
   },
   {
    "id": "nature.trees",
    "name": "Árvores",
-   "total": 26
+   "total": 42
   },
   {
    "id": "nature.plants",
    "name": "Plantas",
-   "total": 26
+   "total": 33
   },
   {
    "id": "nature.ground",
    "name": "Terreno",
-   "total": 14
+   "total": 21
+  },
+  {
+   "id": "build.monuments",
+   "name": "Monumentos",
+   "total": 18
+  },
+  {
+   "id": "build.fortress",
+   "name": "Castelos e fortes",
+   "total": 9
+  },
+  {
+   "id": "interior.period",
+   "name": "Épocas e culturas",
+   "total": 22
+  },
+  {
+   "id": "interior.crafts",
+   "name": "Ofícios antigos",
+   "total": 12
+  },
+  {
+   "id": "city.industry",
+   "name": "Indústria pesada",
+   "total": 9
+  },
+  {
+   "id": "build.future",
+   "name": "Futuro",
+   "total": 5
   }
  ],
  "objects": [

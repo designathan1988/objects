@@ -1,6 +1,12 @@
 """Writes objects/materials.json: the game's own 91 names of today (their colours untouched) and the studio's new ones.
 Usage: python tools/make_materials.py"""
-import json, os
+import json, os, tempfile
+try:
+    import fcntl
+    only = open(os.path.join(tempfile.gettempdir(), "city_materials.lock"), "w")
+    fcntl.flock(only, fcntl.LOCK_EX)  # let go when this ends: several people may add materials at once
+except ImportError:  # Windows
+    pass
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 today = json.load(open(os.path.join(ROOT, "reference", "today_furniture.json"), encoding="utf8"))["palette"]
