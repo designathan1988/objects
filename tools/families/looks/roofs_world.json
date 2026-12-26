@@ -48,12 +48,12 @@
   "values": {
    "w": 18,
    "d": 6.4,
-   "h": 7.6,
+   "h": 9,
    "pairs": 3
   },
   "shot": {
    "azimuth": 30,
-   "raise": 0
+   "raise": -2
   }
  },
  "roof_thai": {

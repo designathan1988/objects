@@ -33,8 +33,11 @@ half = lambda axis, i: f"(b{axis} - ({i}) * s{axis})"
 def terrace(levels, bend):
     """One terrace: a leaning wall, a band that stands out over it with a fillet, a cornice of upright stones. The panels lie in one plane with the band.
     The texture is measured along the outline: the hidden point `deep_` lies so far inside that the picture's upper edge, where its streaks begin, falls under the cornice."""
-    go = lambda material, y, pts: part("tube", material, levels, [0, f"(i + {y}) * t1", 0], points=[[a, f"({b} - {y}) * t1"] for a, b in pts], path=ring(half("x", "i"), half("z", "i"), 0, "cz"), count="tn", bend=bend, fit=True)
-    return go("stone", 0.4, [["-deep_", 0], ["0", 0], ["-cl * lean", "cl"], ["-cl * lean + pout", "cl"], ["-cb * lean + pout", "cb"], ["-cb * lean + pout + 0.07", "cb"], ["-ca * lean + pout + 0.07", "ca"], ["-lean - 0.4", "ca"]]), \
+    x, z, c = half("x", "i"), half("z", "i"), 1.3
+    way = ring(x, z, 0, "cz") if bend else [[f"{a} * {x} - {a * p} * {c}", 0, f"cz + {b} * {z} - {b * q} * {c}"] for a, b, p, q in ((-1, 1, 1, 0), (1, 1, 1, 0), (1, 1, 0, 1), (1, -1, 0, 1), (1, -1, 1, 0), (-1, -1, 1, 0), (-1, -1, 0, 1), (-1, 1, 0, 1), (-1, 1, 1, 0))]  # from farther away the corner is cut once
+    go = lambda material, y, pts: part("tube", material, levels, [0, f"(i + {y}) * t1", 0], points=[[a, f"({b} - {y}) * t1"] for a, b in pts], path=way, count="tn", bend=bend or None, fit=True)
+    fillet = [["-cb * lean + pout + 0.07", "cb"], ["-ca * lean + pout + 0.07", "ca"]] if bend else []
+    return go("stone", 0.4, [["-deep_", 0], ["0", 0], ["-cl * lean", "cl"], ["-cl * lean + pout", "cl"], ["-cb * lean + pout", "cb"], *fillet, ["-lean - 0.4", "ca"]]), \
         go("trim", 0.9, [["-ca * lean + pout + 0.15", "ca"], ["-lean + pout + 0.13", 1], ["-lean - 0.6", 1]])
 
 
@@ -48,8 +51,8 @@ def stairs(k, yaw, n_, cx, e, foot, when, cz_):
     lie = dict(s="floor(i / 2)", yaw=yaw, xo_=f"{cx} + (i % 2 == 0 ? -1 : 1) * (ws + bal) / 2", rz=f"{foot} - ({e}) - 0.15", ry="hh - 0.38", up_="atan2(ry, rz)", long_="sqrt(rz * rz + ry * ry)")
     cap = lambda h, d, at, turn, hide: box("bal + 0.07", h, d, at, "side", MID, let=lie, count=f"2 * ({n_})", turn=turn, when=when, grain="x", round=0.02, hide=hide)
     out += [cap(0.16, "long_ + 0.05", on_face("xo_", "1.0 + ry / 2 - 0.05", f"{foot} - rz / 2", "yaw", cz_), ["up_", "yaw", 0], "bottom"), cap(1.06, 0.12, on_face("xo_", 0, f"{foot} - 0.05", "yaw", cz_), [0, "yaw", 0], "back bottom"), cap(0.16, 1.05, on_face("xo_", "hh + 0.56", f"({e}) - 0.375", "yaw", cz_), [0, "yaw", 0], "bottom")]
-    out += [prism("ws", [[f"{foot} - 0.55", 0], [f"({e}) - 0.18", "hh"], [f"({e}) - 0.9", "hh"], [f"({e}) - 0.9", 0]], on_face(cx, 0, 0, "yaw", cz_), "risers", [1, 1], let=dict(s="i", yaw=yaw), count=n_, turn=[0, "yaw - 90", 0], when=when, grain="z")]
-    out += [prism("ws", [[f"{foot} - 0.42", 0], [f"({e}) - 0.05", "hh"], [f"({e}) - 0.9", "hh"], [f"({e}) - 0.9", 0]], on_face(cx, 0, 0, "yaw", cz_), "steps", FAR, let=dict(s="i", yaw=yaw), count=n_, turn=[0, "yaw - 90", 0], when=when, grain="z")]
+    out += [prism("ws", [[f"{foot} - 0.32", 0], [f"({e}) + 0.08", "hh"], [f"({e}) - 0.9", "hh"], [f"({e}) - 0.9", 0]], on_face(cx, 0, 0, "yaw", cz_), "risers", [1, 1], let=dict(s="i", yaw=yaw), count=n_, turn=[0, "yaw - 90", 0], when=when, grain="z")]
+    out += [prism("ws", [[f"{foot} - 0.42", 0], [f"({e}) - 0.05", "hh"], [f"({e}) - 0.9", "hh"], [f"({e}) - 0.9", 0]], on_face(cx, 0, 0, "yaw", cz_), "risers", FAR, let=dict(s="i", yaw=yaw), count=n_, turn=[0, "yaw - 90", 0], when=when, grain="x")]
     return out
 
 
@@ -96,6 +99,7 @@ pyramid_stepped = recipe("pyramid_stepped", "Stepped pyramid", M + "bases of 15 
      box(f"2 * ({half('x', 'i')} - lean - 0.45)", 0.3, f"2 * ({half('z', 'i')} - lean - 0.45)", [0, "(i + 1) * t1 - 0.306", "cz"], "stone", MID, count="tn", hide="left right front back bottom", joined=True),
      # far away: one block a terrace
      box(f"2 * {half('x', 'i')}", "t1", f"2 * {half('z', 'i')}", [0, "i * t1", "cz"], "stone", FAR, count="tn", taper=f"({half('x', 'i')} - lean + pout + 0.1) / {half('x', 'i')}", turn=[180, 0, 0], hide="top", joined=True),
+     box(f"2 * ({half('x', 'i')} - ca * lean + pout + 0.13)", "(1 - ca) * t1 - 0.01", f"2 * ({half('z', 'i')} - ca * lean + pout + 0.13)", [0, "(i + ca) * t1", "cz"], "trim", FAR, count="tn", hide="top bottom", grain="x"),
      box("2 * (tx - 0.3)", 0.3, "2 * (tz - 0.3)", [0, "hh - 0.292", "cz"], "steps", ALL, hide="bottom left right front back", joined=True),
      # two rows of raised panels that answer each other: the upper hang from the band, the lower stand on the foot in the gaps between, and between both the wall lies deeper. Their texture goes on from the band.
      *[prism(0.5, [["pu - pw_ / 2", f"4 - (cb - {lo}) * tl"], ["pu + pw_ / 2", f"4 - (cb - {lo}) * tl"], ["pu + pw_ / 2", f"4 - (cb - {hi}) * tl"], ["pu - pw_ / 2", f"4 - (cb - {hi}) * tl"]],

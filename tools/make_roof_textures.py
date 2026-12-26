@@ -1,14 +1,16 @@
-"""Pictures for roofs, drawn here from nothing. Usage: python3 tools/make_roof_textures.py      writes tile_joints, reed_face, reed_ends and palm_fibre, each _{colour,normal,orm}.jpg, into objects/textures
+"""Pictures for roofs, drawn here from nothing. Usage: python3 tools/make_roof_textures.py      writes tile_joints, reed_face, reed_ends, palm_fibre and gilt_scroll, each _{colour,normal,orm}.jpg, into objects/textures
 tile_joints: a row of half-round tiles laid one on the other. u runs up the slope, five tiles to a picture (tile_m 1.35 gives courses of 27 cm); each tile begins at its lower end
 with a small lip, sinks a little towards its upper end, and is there in the shade of the lip of the next one. The joints wander by a hair, as laid by hand, and no two tiles
 have quite the same tone. Neutral: mean 0.5 in linear light; seamless both ways.
 reed_face: a dressed coat of water reed seen from outside (tile_m 1.2): the last 3 to 6 cm of many thousand stalks, v up the slope, each one's cut end pale and standing a little out,
 the gap under it dark; faint level bands where it was beaten into place. reed_ends: the same stalks cut across, as at the eaves (tile_m 0.4): rings of pale straw, hollow, packed.
-palm_fibre: the coarse black-brown fibre of the sugar palm (tile_m 1.6): strands of 10 to 28 cm hanging down the slope in tufts, their ends torn, no two rows level."""
+palm_fibre: the coarse black-brown fibre of the sugar palm (tile_m 1.6): strands of 20 to 50 cm that hang straight down, dark between them.
+card_palm_fringe.png: the same strands where a layer ends, for a `card`: held at its foot, their torn ends at the top; it repeats sideways.
+gilt_scroll: carved scrolls with flame-shaped leaves, gold on a dark red ground (tile_m 0.8 to 1.1); an own drawing. Its colours are its own; metal where it is gilt."""
 import os
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "objects", "textures")
 SIZE, TILES, METRES = 1024, 5, 1.35
@@ -45,12 +47,10 @@ def strands(name, seed, metres, many, longs, wides, leaning, pale, relief):
     """A slope of stalks or strands, each lying over those further up. `pale`: how much lighter its lower end is."""
     rng = np.random.default_rng(seed)
     pixel = metres / SIZE
-    drift = 0.16 * noise(rng, 5, 7) if pale < 1.1 else np.zeros((SIZE, SIZE))  # tufts lean together
     top, tone = np.full((SIZE, SIZE), -9.0), np.zeros((SIZE, SIZE, 3))
     for _ in range(many):
         long, wide, lean = rng.uniform(*longs) / pixel, rng.uniform(*wides) / pixel, rng.normal(0, leaning)
         u, v = rng.uniform(0, SIZE), rng.uniform(0, SIZE)  # its cut end, the lower one: further down the picture
-        lean += drift[int(v), int(u)]
         rows, cols = np.arange(int(v - long) - 1, int(v) + 2), np.arange(int(u - wide - abs(lean) * long) - 1, int(u + wide + abs(lean) * long) + 2)
         along = (v - rows)[:, None] / long  # 0 at the cut end, 1 where it goes under the others
         across = (cols[None, :] - u - lean * (v - rows)[:, None]) / (wide / 2)
@@ -69,6 +69,9 @@ def strands(name, seed, metres, many, longs, wides, leaning, pale, relief):
     # what lies deep, right under a cut end, is dark
     above = np.maximum.reduce([np.roll(top, k, 0) for k in (1, 3, 5, 8)])  # further up the slope
     gap = np.clip((above - top - 0.3) / 0.8, 0, 1)
+    if pale < 1.1:  # long strands: dark beside those that lie higher, too
+        beside = np.maximum.reduce([np.roll(top, k, 1) for k in (-3, -2, -1, 1, 2, 3)])
+        gap = np.maximum(gap, np.clip((beside - top - 0.25) / 0.9, 0, 1))
     v = np.arange(SIZE)[:, None] / SIZE
     bands = 1 + 0.045 * np.sin(2 * np.pi * (4 * v + 0.05 * noise(rng, 4, 5))) + 0.05 * noise(rng, 7, 3) + 0.05 * noise(rng, 20, 9)
     tone = tone * (1 - 0.8 * gap)[:, :, None] * bands[:, :, None]
@@ -97,6 +100,78 @@ def reed_ends():
     dark = best > 8
     tone = np.where(dark[:, :, None], 0.1, tone) * (1 + 0.16 * noise(rng, 9, 9) + 0.1 * noise(rng, 24, 24))[:, :, None]
     save("reed_ends", tone, height, 4.5, np.where(dark, 0.3, 1.0) * (0.7 + 0.3 * np.clip(height, 0, 1)), 0.5 + 0.05 * noise(rng, 30, 30))
+
+
+def palm_fringe():
+    rng = np.random.default_rng(35)
+    size = 512
+    tone, top = np.zeros((size, size)), np.full((size, size), -9.0)
+    x = np.arange(size)
+    for _ in range(620):
+        u, wide, reach, lean = rng.uniform(0, size), rng.uniform(3, 8.5), size * min(0.99, 0.42 + 0.5 * rng.beta(1.6, 1.5)), rng.normal(0, 0.05)
+        base, lift = rng.uniform(0.35, 1.35), rng.uniform(0, 1)
+        up = np.arange(int(reach))  # from the foot
+        mid = u + lean * up + 5 * np.sin(up / 90 + u)
+        w = wide * np.clip((reach - up) / 60, 0.12, 1)
+        off = (x[None, :] - mid[:, None] + size / 2) % size - size / 2
+        inside = np.abs(off) < w[:, None] / 2
+        rows = size - 1 - up
+        seen = inside & (lift > top[rows])
+        shade = base * (0.7 + 0.3 * np.sqrt(np.clip(1 - (2 * off / w[:, None]) ** 2, 0, 1))) * (0.72 + 0.4 * up[:, None] / size)
+        tone[rows] = np.where(seen, shade, tone[rows])
+        top[rows] = np.where(seen, lift, top[rows])
+    solid = top > -8
+    beside = np.maximum.reduce([np.roll(top, k, 1) for k in (-2, -1, 1, 2)])
+    tone = tone * (1 - 0.6 * np.clip((beside - top - 0.15) / 0.7, 0, 1))
+    tone = np.where(solid, tone * 0.5 / tone[solid].mean(), 0.25)
+    rgba = np.dstack([np.repeat(srgb(np.clip(tone, 0.01, 0.99))[:, :, None], 3, 2), solid * 1.0])
+    Image.fromarray(np.uint8(rgba * 255 + 0.5), "RGBA").save(os.path.join(OUT, "card_palm_fringe.png"), optimize=True)
+    print(f"card_palm_fringe: {solid.mean():.2f} of it covered")
+
+
+def gilt_scroll():
+    rng = np.random.default_rng(34)
+    big, half = SIZE * 2, 4
+    sheet = Image.new("L", (big, big), 0)
+    pen, cell = ImageDraw.Draw(sheet), big / half
+
+    def fill(points):
+        for dx in (-big, 0, big):
+            for dy in (-big, 0, big):
+                pen.polygon([(x + dx, y + dy) for x, y in points], fill=255)
+
+    def ribbon(line, wide):
+        """A band along `line`, as broad at each point as `wide` says."""
+        way = np.gradient(line, axis=0)
+        way /= np.linalg.norm(way, axis=1, keepdims=True) + 1e-9
+        side = np.stack([-way[:, 1], way[:, 0]], 1) * wide[:, None] / 2
+        fill([tuple(p) for p in line + side] + [tuple(p) for p in (line - side)[::-1]])
+    t = np.linspace(0, 1, 60)
+    for r in range(half):
+        for c in range(half):
+            hand, mid, start = 1 if (r + c) % 2 else -1, np.array([(c + 0.5) * cell, (r + 0.5) * cell]), 90 * ((r * 2 + c) % 4) + 20
+            angle, away = np.radians(start + hand * 620 * t), cell * (0.42 - 0.35 * t)
+            ribbon(mid + np.stack([np.cos(angle), np.sin(angle)], 1) * away[:, None], cell * (0.07 - 0.035 * t))
+            fill([(mid[0] + cell * 0.07 * np.cos(a), mid[1] + cell * 0.07 * np.sin(a)) for a in np.linspace(0, 6.283, 24)[:-1]])
+            for k in range(8):  # flames that leave the scroll on its outer side and curl after it
+                at = 0.02 + 0.062 * k
+                a, d, long, along = np.radians(start + hand * 620 * at), cell * (0.42 - 0.35 * at), cell * rng.uniform(0.17, 0.24), np.linspace(0, 1, 16)
+                turn, out = a + hand * (0.1 + 0.85 * along ** 1.4), d + long * 0.7 * np.sin(along * 1.4)
+                ribbon(mid + np.stack([np.cos(turn), np.sin(turn)], 1) * out[:, None], cell * 0.075 * np.sin(np.pi * np.clip(0.2 + 0.8 * along, 0, 1)) ** 0.8 + 1)
+    mask = np.asarray(sheet.resize((SIZE, SIZE), Image.LANCZOS)) / 255.0
+    f = np.fft.fftfreq(SIZE)
+    soft = lambda a, w: np.real(np.fft.ifft2(np.fft.fft2(a) * np.exp(-2 * (np.pi * w) ** 2 * (f[:, None] ** 2 + f[None, :] ** 2))))  # noqa: E731
+    dome = np.clip(soft(mask, 5) * 1.6 - 0.6, 0, 1) * mask
+    height = 0.55 * soft(mask, 1.2) + 0.75 * dome
+    shade = np.clip(1 - 1.1 * np.clip(soft(mask, 7) - 0.15, 0, 1) * (1 - mask), 0.25, 1)
+    gold, ground = np.array([0.83, 0.5, 0.135]), np.array([0.13, 0.016, 0.013])
+    tone = mask[:, :, None] * gold * (0.62 + 0.5 * dome + 0.05 * noise(rng, 40, 40))[:, :, None] + (1 - mask)[:, :, None] * ground * shade[:, :, None]
+    dx, dy = (np.roll(height, -1, 1) - np.roll(height, 1, 1)) * 5, (np.roll(height, -1, 0) - np.roll(height, 1, 0)) * 5
+    n = np.dstack([-dx, dy, np.ones_like(height)])
+    n = n / np.linalg.norm(n, axis=2, keepdims=True) * 0.5 + 0.5
+    for tag, a in (("colour", srgb(np.clip(tone, 0, 1))), ("normal", n), ("orm", np.dstack([shade, np.where(mask > 0.5, 0.55, 1.0), mask]))):
+        Image.fromarray(np.uint8(np.clip(a, 0, 1) * 255 + 0.5)).save(os.path.join(OUT, f"gilt_scroll_{tag}.jpg"), quality=92)
+    print(f"gilt_scroll: {mask.mean():.2f} of it gilt")
 
 
 def main():
@@ -133,5 +208,7 @@ def main():
 if __name__ == "__main__":
     main()
     strands("reed_face", 31, 1.2, 26000, (0.03, 0.062), (0.0045, 0.0072), 0.09, 1.3, 3.4)
-    strands("palm_fibre", 33, 1.6, 15000, (0.1, 0.28), (0.004, 0.0085), 0.07, 1.05, 3.0)
+    strands("palm_fibre", 33, 1.6, 6500, (0.2, 0.5), (0.006, 0.013), 0.03, 1.0, 3.4)
+    palm_fringe()
     reed_ends()
+    gilt_scroll()

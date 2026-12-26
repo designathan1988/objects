@@ -63,21 +63,54 @@ def rosette_(x, y, z, r, deep, n, m="stone", let=None, when=None, lobes_=6, lv=N
     return [skin([[0, 0, -0.004], [0, 0, f"({deep}) * 0.55"], [0, 0, f"({deep}) * 0.8"], [0, 0, f"({deep}) * 0.55"]], [[f"({r})", f"({r})", f"({r})", 0.34], [f"({r}) * 0.93", f"({r}) * 0.93", f"({r}) * 0.93", 0.34], [f"({r}) * 0.6", f"({r}) * 0.6", f"({r}) * 0.6", 0.3], [f"({r}) * 0.25", f"({r}) * 0.25", f"({r}) * 0.25", 0.0]], [x, y, z], m, lv, folds=lobes_, steps=1, around=around, count=n, let=let, when=when, hide="bottom", **k), stud(f"({r}) * 0.3", x, y, f"{z} + ({deep}) * 0.45", m, n, let=let, when=when, tall=0.9, **k)]
 
 
-def crocket(x, y, z, h, w_, out, turn, n, m="aged", let=None, when=None, lv=NEAR, lobes_=False, around=8, steps=1, small=0, **k):
-    """A crocket: a leaf that grows out of the stone, thick at its root, bends away and curls over at its tip into a bud; lobes_: with a smaller leaf at each
-    side; small=2: fewer rings, for one behind or no bigger than a hand. h: how high, w_: half its width, out: how far it stands out. It grows along y and looks to z before it is turned."""
-    kw = dict(let=let, when=when, hide="bottom", **k)
+def bud_(x, y, z, h, w_, out, turn, n, m="aged", let=None, when=None, lv=NEAR, around=6, **k):
+    """The bud under the corner of a capital: a leaf that leans out and rolls over. h: how high, w_: half its width, out: how far it stands out."""
+    q = lambda a, b: [0, f"({h}) * {a}", f"({out}) * {b}"]
+    r = lambda a, b: [f"({w_}) * {a}", f"({w_}) * {b}", f"({w_}) * {num(b * 0.7)}"]
+    return skin([q(-0.12, -0.20), q(0.62, 0.22), q(0.87, 0.55), q(0.82, 1.14), q(0.55, 0.92)], [r(0.70, 0.50), r(0.86, 0.34), r(1.00, 0.32), r(0.68, 0.34), r(0.08, 0.08)], [x, y, z], m, lv, turn=turn, cup=-0.14, count=n, around=around, steps=1, let=let, when=when, hide="bottom", **k)
 
-    def leaf(f, lean, n):
-        """f: its size beside the great one; lean: how far round it is turned from it, in degrees."""
-        q = lambda a, b: [0, f"({h}) * {num(a * f)}", f"({out}) * {num(b * f)}"]
-        r = lambda a, b: [f"({w_}) * {num(a * f)}", f"({w_}) * {num(b * f)}", f"({w_}) * {num(b * f * 0.7)}"]
-        # it never opens like a funnel: widest where it bends, thick all along, drawn together to a rolled point
-        way = [q(-0.12, -0.20), q(0.30, 0.04), q(0.62, 0.22), q(0.87, 0.55), q(0.94, 0.90), q(0.82, 1.14), q(0.62, 1.12), q(0.55, 0.92)]
-        rings = [r(0.70, 0.50), r(0.62, 0.40), r(0.86, 0.34), r(1.00, 0.32), r(0.90, 0.34), r(0.68, 0.34), r(0.42, 0.28), r(0.08, 0.08)]
-        keep = (0, 2, 3, 5, 7) if small == 2 else (0, 2, 3, 4, 5, 7) if lean else (0, 2, 3, 4, 5, 6, 7)
-        return skin([way[e] for e in keep], [rings[e] for e in keep], [x, y, z], m, lv, turn=[turn[0], f"({turn[1]}) + {lean}", turn[2]] if lean else turn, cup=-0.14, count=n, around=around if not lean else 6, steps=steps, **kw)
-    return [leaf(1.0, 0, n)] + ([leaf(0.80, 74, n), leaf(0.80, -74, n)] if lobes_ else [])
+
+# A crocket measured on those of the gallery of Notre-Dame in Paris: how far up the slope, how far out from it, half its depth, half its width; its height being 1.
+CROCKET = [(-0.22, -0.20, 0.30, 0.24), (-0.02, 0.04, 0.30, 0.22), (0.26, 0.25, 0.25, 0.20), (0.52, 0.47, 0.20, 0.21), (0.71, 0.72, 0.20, 0.23), (0.74, 0.95, 0.24, 0.26), (0.57, 1.09, 0.25, 0.26), (0.40, 1.02, 0.19, 0.19), (0.32, 0.93, 0.03, 0.03)]
+
+
+def along_(q):
+    """A place on it, q from 0 at the root to 1 at the eye of the knob: up, out, half depth, half width, and which way it is going."""
+    q = min(max(q, 0), 0.9999) * (len(CROCKET) - 1)
+    k, f = int(q), q - int(q)
+    P = [CROCKET[min(max(k + e, 0), len(CROCKET) - 1)] for e in (-1, 0, 1, 2)]
+    at = [0.5 * (2 * b + (c - a) * f + (2 * a - 5 * b + 4 * c - d) * f * f + (3 * b - a - 3 * c + d) * f ** 3) for a, b, c, d in zip(*P)]
+    go = [0.5 * ((c - a) + 2 * (2 * a - 5 * b + 4 * c - d) * f + 3 * (3 * b - a - 3 * c + d) * f * f) for a, b, c, d in zip(*[r[:2] for r in P])]
+    l = math.hypot(*go)
+    return (*at, go[0] / l, go[1] / l)
+
+
+def crocket(x, y, z, size, turn, n, m="aged", let=None, when=None, lv=NEAR, lobes_=3, coat=True, **k):
+    """A crocket: a stout stalk, broad where it leaves the stone, rises in one S and ends in a solid knob; over its back lies one leaf with a raised rib,
+    veins, and lobes at each side turned down close to it. It grows along y, stands out to z. lobes_: 3 for a great one, 2 for one no bigger than a hand."""
+    kw = dict(let=let, when=when, count=n, turn=turn, **k)
+    great = lobes_ == 3
+    ways = [along_(q) for q in ((0, 0.14, 0.28, 0.42, 0.55, 0.68, 0.80, 0.90, 1.0) if great else (0, 0.16, 0.40, 0.58, 0.74, 0.88, 1.0) if coat else (0, 0.30, 0.58, 0.80, 1.0))]
+    out = [skin([[0, f"({size}) * {num(w[0])}", f"({size}) * {num(w[1])}"] for w in ways], [[f"({size}) * {num(w[3])}", f"({size}) * {num(w[2])}", f"({size}) * {num(w[2])}"] for w in ways], [x, y, z], m, lv, around=8 if great else 6, steps=1, hide="bottom", **kw)]
+    if not coat:
+        return out
+    U = (1, 0.30, 0, -0.30, -1) if great else (1, 0.5, 0, -0.5, -1)
+    rows = 10 if great else 5
+    path = []
+    for j in range(rows):  # a great leaf has two rows to a lobe, so that it is round, a small one has one; between them runs a notch
+        up, off, deep, wide, dy, dz = along_(0.12 + 0.70 * j / (rows - 1) if great else 0.17 + 0.66 * j / 4)
+        lobe = (j % 3 > 0) * (0.9 if j % 3 == 1 else 1.0) if great else j % 2
+        ends = great and j in (0, rows - 1)  # there it goes into the stone
+        for u in U:
+            if great:
+                a = math.radians((74 + 26 * lobe) * u if abs(u) == 1 else 32 * u / 0.30)
+                f = 0.90 if ends else 1.24 + 0.52 * lobe if abs(u) == 1 else 1.42 if u == 0 else 1.14 + 0.12 * lobe
+            else:
+                a = math.radians((78 + 26 * lobe) * u)
+                f = 1.10 + abs(u) ** 2.5 * (0.10 + (0.62 if j < 3 else 0.5) * lobe) + (0.20 if u == 0 else 0) - (0.09 if abs(u) == 0.5 and not lobe else 0) + (0.05 if abs(u) == 0.5 and lobe else 0)
+            s, c = f * wide * math.sin(a), f * deep * math.cos(a)  # aside; away from the stalk's middle, on its back
+            path.append([f"({size}) * {num(s)}", f"({size}) * {num(up + c * dz)}", f"({size}) * {num(off - c * dy)}"])
+    return out + [shell(len(U), path, f"({size}) * 0.05", [x, y, z], m, lv, steps=1, hide="bottom top" if great else "back left right top bottom", **kw)]
 
 
 def rosace(x, y, z, r, deep, petals=8, m="aged", n=1, let=None, when=None, lv=NEAR):
@@ -106,7 +139,7 @@ order = [["-0.5 * st", "-dep"], ["0.5 * st + 0.004", "-dep"], ["0.5 * st + 0.004
 garland = [["0.3 * st", "-0.06 * st"], ["0.24 * st", "0.07 * st"], ["0.11 * st", "0.12 * st"], ["-0.02 * st", "0.07 * st"], ["-0.08 * st", "-0.06 * st"]]  # the band of foliage between its two rolls
 order_far = [["-0.5 * st", "-dep"], ["0.5 * st + 0.004", "-dep"], ["0.5 * st + 0.004", 0], ["0.1 * st", "-hd * 0.5"], ["-0.12 * st", "0.15 * st"], ["-0.42 * st", "0.15 * st"], ["-0.5 * st", "-0.1 * st"]]
 nook = dict(o="floor(i / 2)", s=side, x="s * (aa + (o + 0.5) * st)", z=zo("o") + " - cr * 1.25")
-on_shaft = lambda k, ph, r, y, h, w_, out, **q: crocket(f"x + ({r}) * sin({ph})", y, f"z + ({r}) * cos({ph})", h, w_, out, [0, ph, 0], f"{k} * 2 * orders", let={"o": f"floor(i / {2 * k})", "e": f"i % {k}", "s": f"floor(i / {k}) % 2 == 0 ? -1 : 1", "x": nook["x"], "z": nook["z"]}, **q)
+on_shaft = lambda k, ph, r, y, h, w_, out, **q: bud_(f"x + ({r}) * sin({ph})", y, f"z + ({r}) * cos({ph})", h, w_, out, [0, ph, 0], f"{k} * 2 * orders", let={"o": f"floor(i / {2 * k})", "e": f"i % {k}", "s": f"floor(i / {k}) % 2 == 0 ? -1 : 1", "x": nook["x"], "z": nook["z"]}, **q)
 gable = lambda lv, every: prism("zf - zw", [["bb", "-spring"], ["bb", "y1"], [0, "y2"]] + A.right("dd", every)[::-1] + [[A.at(0, "dd")[0], "-spring"]], [0, "spring", "(zf + zw) / 2"], "aged", lv, count=2, turn=[0, "i * 180", 0], when="crown < 2", joined=True)
 top_of = "0"
 for k_ in range(0, 13, 2):
@@ -130,7 +163,7 @@ carved = recipe("portal_carved", "Carved portal", M + "doorways of 1.20 to 5 m b
      # capitals: a ring, a bell all covered with leaves, and three great buds that carry the corners of the abacus
      skin([[0, a, 0] for a in (0, 0.018, 0.036)], [[f"cr * {a}", f"cr * {a}"] for a in (0.98, 1.24, 1.0)], ["x", "spring - ch", "z"], "stone", NEAR, let=nook, count="2 * orders", steps=1, around=14, hide="bottom top"),
      skin([[0, a, 0] for a in ("0.03", "0.2 * cb", "0.42 * cb", "0.7 * cb", "cb + 0.002")], [[f"cr * {a}", f"cr * {a}"] for a in (1.0, 1.16, 1.12, 1.34, 1.66)], ["x", "spring - ch", "z"], "carved", NEAR, let=nook, count="2 * orders", steps=1, around=14, hide="bottom top"), cyl("cr", "ch", ["x", "spring - ch", "z"], "carved", FROM_MID, top="cr * 1.6", let=nook, count="2 * orders", hide="top bottom"),
-     on_shaft(3, "(e - 1) * 45", "cr * 1.0", "spring - ch + 0.4 * cb", "cb * 0.66", "cr * (e == 1 ? 0.42 : 0.52)", "cr * (e == 1 ? 0.6 : 0.95)", small=2, around=6),
+     on_shaft(3, "(e - 1) * 45", "cr * 1.0", "spring - ch + 0.4 * cb", "cb * 0.66", "cr * (e == 1 ? 0.42 : 0.52)", "cr * (e == 1 ? 0.6 : 0.95)"),
      *[box(f"st + {a}", h_, f"sd + cr * 1.2 + {a}", ["s * (aa + (o + 0.5) * st)", f"spring - {y_}", zo("o") + " - sd / 2 + cr * 0.16"], "stone", lv, let=nook, count="2 * orders", hide="back", round=0.006, joined=True) for a, h_, y_, lv, r_ in ((0.0, 0.045, 0.09, NEAR, 0.012), (0.03, 0.05, 0.048, MID, 0.014))],
      # a garland of foliage between the rolls of every ring; or a zigzag roll
      A.sweep(garland, "spring", "carved", NEAR, "(i + 0.5) * st", 0.002, z=zo("i"), count="carve == 0 ? orders : 0"), A.sweep([garland[k] for k in (0, 2, 4)], "spring", "carved", [1, 1], "(i + 0.5) * st", 0.002, 2, z=zo("i") + " + 0.02 * st", count="carve == 0 ? orders : 0"),
@@ -139,8 +172,8 @@ carved = recipe("portal_carved", "Carved portal", M + "doorways of 1.20 to 5 m b
      gable(NEAR, 1), gable([1, 1], 2), gable(FAR, 4), A.band("dd", "dd + pier * 0.6", "zf - zw", "spring", "(zf + zw) / 2", "stone", MID, "spring", 1, when="crown == 2", joined=True), A.band("dd", "dd + pier * 0.6", "zf - zw", "spring", "(zf + zw) / 2", "stone", FAR, "spring", 4, when="crown == 2"),
      A.sweep([[-0.05, -0.03], [0.07, -0.03], [0.075, 0.03], [0.045, 0.075], [0.01, 0.09], [-0.03, 0.07], [-0.045, 0.02]], "spring", "stone", NEAR, "crown == 2 ? dd + pier * 0.6 - 0.03 : dd + 0.05", down=0.05, z="zf"), rosette_(f"{side} * (ax0 + (crown == 2 ? dd + pier * 0.6 - 0.03 : dd + 0.05))", "spring - 0.11", "zf", 0.09, 0.09, 2, lobes_=5, around=20),
      part("tube", "stone", MID, [0, "spring", "(zf + zw) / 2"], points=[["(zw - zf) / 2 - 0.1", 0.0], ["(zf - zw) / 2", -0.01], ["(zf - zw) / 2", 0.13], ["(zw - zf) / 2 + 0.03", 0.15], ["(zw - zf) / 2 - 0.05", 0.12], ["(zw - zf) / 2 - 0.09", 0.07]], path=[[f"{g} * (bb + ce)", f"y2 + (y1 - slope * ce - y2) * {abs(g)}", 0] for g in (1, 0.95, 0.07, 0, -0.07, -0.95, -1)], when="crown < 2"),
-     crocket("s * bb * c_", "spring + y2 - slope * bb * c_ + 0.10", "zf - 0.05", 0.28, 0.095, 0.16, [0, "s * 52", "s * (30 - atan2(1, slope))"], "crown == 0 ? 2 * nc : 0", let=dict(c_="0.05 + 0.84 * (floor(i / 2) + 0.5) / nc", s=side), lobes_=True, around=8),
-     when_("crown == 0", [skin([[0, a, 0] for a in (-0.05, 0.1, 0.17, 0.2, 0.23, 0.42, 0.55, 0.6, 0.66)], [[a, a] for a in (0.09, 0.07, 0.06, 0.1, 0.06, 0.045, 0.075, 0.05, 0.004)], [0, "spring + y2 + 0.1", "zf - 0.12"], "aged", NEAR, steps=1, around=14), crocket("0.05 * sin(45 + 90 * i)", "spring + y2 + (i < 4 ? 0.26 : 0.46)", "zf - 0.12 + 0.05 * cos(45 + 90 * i)", "i < 4 ? 0.24 : 0.16", "i < 4 ? 0.085 : 0.062", "i < 4 ? 0.16 : 0.1", [0, "45 + 90 * i", 0], 8)]),
+     crocket("s * bb * c_", "spring + y2 - slope * bb * c_ + 0.13", "zf - 0.06", "ck", [0, "s * 90", "s * (atan2(1, slope) - 6)"], "crown == 0 ? 2 * nc : 0", let=dict(c_="0.06 + 0.80 * (floor(i / 2) + 0.5) / nc", s=side)),
+     when_("crown == 0", [skin([[0, a, 0] for a in (-0.05, 0.1, 0.17, 0.2, 0.23, 0.42, 0.55, 0.6, 0.66)], [[a, a] for a in (0.09, 0.07, 0.06, 0.1, 0.06, 0.045, 0.075, 0.05, 0.004)], [0, "spring + y2 + 0.1", "zf - 0.12"], "aged", NEAR, steps=1, around=14), crocket("0.035 * sin(45 + 90 * i)", "spring + y2 + (i < 4 ? 0.31 : 0.50)", "zf - 0.12 + 0.035 * cos(45 + 90 * i)", "i < 4 ? 0.155 : 0.105", [0, "45 + 90 * i", 0], 8, lobes_=2)]),
      part("tube", "aged", NEAR, ["gx", "spring + gy", "zf - 0.003"], points=[[0.05, 0], [0.033, 0.042], [0, 0.06], [-0.033, 0.042], [-0.05, 0]], path=[[f"gr * {num(math.cos(math.radians(a)))}", f"gr * {num(math.sin(math.radians(a)))}", 0] for a in range(0, 361, 15)], count="crown == 0 ? 3 : crown == 1 ? 2 : 0", let=field, when="gr > 0.12"), cusped(4, "gx", "spring + gy", "gr * 0.86", 0.018, "crown == 0 ? 3 : crown == 1 ? 2 : 0", field, "gr > 0.12", z="zf + 0.02", per=7, size=1.12, edge=(-20, 90, 200), disc_=20),
      # under a level cornice: a row of leaves
      curl("-bb + 2 * bb * (i + 0.5) / nd", "spring + y2 - 0.2", "zf - 0.005", 0.2, 0.07, 0.13, [0, 0, 0], "crown == 1 ? nd : 0", tip=0.9),
@@ -153,9 +186,9 @@ carved = recipe("portal_carved", "Carved portal", M + "doorways of 1.20 to 5 m b
          prism("pw2 * 1.02", [["-pw2 * 0.5", 0], ["pw2 * 0.5", 0], ["pw2 * 0.5", "pw2 * 0.10"], [0, "pw2 * 0.98"], ["-pw2 * 0.5", "pw2 * 0.10"]], ["(i < 2 ? -1 : 1) * (bb - pw2 / 2)", f"{TOPS} + 0.32 + pw2 * 0.80", "pcz"], "aged", MID, count=4, turn=[0, "90 * (i % 2)", 0], round=0.012),
          prism("pw2 * 0.90", [["-pw2 * 0.24", 0], ["pw2 * 0.24", 0], ["pw2 * 0.24", "pw2 * 0.34"], ["pw2 * 0.13", "pw2 * 0.56"], [0, "pw2 * 0.68"], ["-pw2 * 0.13", "pw2 * 0.56"], ["-pw2 * 0.24", "pw2 * 0.34"]], ["(i < 2 ? -1 : 1) * (bb - pw2 / 2)", f"{TOPS} + 0.32 + pw2 * 0.10", "pcz"], "carved", NEAR, count=4, turn=[0, "90 * (i % 2)", 0]),
          box("pw2 * 0.70", "pw2 * 2.6", "pw2 * 0.70", ["pcx", f"{TOPS} + 0.32 + pw2 * 1.2", "pcz"], "stone", ALL, let=PX, count=2, turn=[180, 0, 0], taper=0.12),
-         crocket("pcx + rr_ * sin(e % 2 == 0 ? 45 : -45)", f"{TOPS} + 0.32 + pw2 * (1.2 + 2.6 * t_)", "pcz + rr_ * cos(e % 2 == 0 ? 45 : -45)", "pw2 * 0.42", "pw2 * 0.12", "pw2 * 0.24", [0, "e % 2 == 0 ? 45 : -45", 0], 12, let=dict(e="i % 6", s="i < 6 ? -1 : 1", pcx="s * (bb - pw2 / 2)", t_="0.20 + 0.24 * floor(e / 2)", rr_="pw2 * 0.48 * (1 - 0.88 * t_)"), around=6),
-         crocket("pcx + rr_ * sin(e % 2 == 0 ? 135 : -135)", f"{TOPS} + 0.32 + pw2 * (1.2 + 2.6 * t_)", "pcz + rr_ * cos(e % 2 == 0 ? 135 : -135)", "pw2 * 0.42", "pw2 * 0.12", "pw2 * 0.24", [0, "e % 2 == 0 ? 135 : -135", 0], 12, let=dict(e="i % 6", s="i < 6 ? -1 : 1", pcx="s * (bb - pw2 / 2)", t_="0.20 + 0.24 * floor(e / 2)", rr_="pw2 * 0.48 * (1 - 0.88 * t_)"), small=2, around=6),
-         crocket("(i < 8 ? -1 : 1) * (bb - pw2 / 2)", f"{TOPS} + 0.32 + pw2 * (i % 8 < 4 ? 3.62 : 3.9)", "pcz", "pw2 * (i % 8 < 4 ? 0.42 : 0.34)", "pw2 * 0.13", "pw2 * (i % 8 < 4 ? 0.26 : 0.17)", [0, "90 * i + (i % 8 < 4 ? 0 : 45)", 0], 16, around=6), stud("pw2 * 0.09", f"{side} * (bb - pw2 / 2)", f"{TOPS} + 0.32 + pw2 * 4.2", "pcz - pw2 * 0.03", "aged", 2, tall=1.2)]),
+         crocket("pcx + rr_ * sin(e % 2 == 0 ? 45 : -45)", f"{TOPS} + 0.32 + pw2 * (1.32 + 2.6 * t_)", "pcz + rr_ * cos(e % 2 == 0 ? 45 : -45)", "pw2 * (0.32 - 0.035 * floor(e / 2))", [0, "e % 2 == 0 ? 45 : -45", 0], 12, let=dict(e="i % 6", s="i < 6 ? -1 : 1", pcx="s * (bb - pw2 / 2)", t_="0.20 + 0.24 * floor(e / 2)", rr_="pw2 * 0.46 * (1 - 0.88 * t_)"), lobes_=2),
+         crocket("pcx + rr_ * sin(e % 2 == 0 ? 135 : -135)", f"{TOPS} + 0.32 + pw2 * (1.32 + 2.6 * t_)", "pcz + rr_ * cos(e % 2 == 0 ? 135 : -135)", "pw2 * (0.32 - 0.035 * floor(e / 2))", [0, "e % 2 == 0 ? 135 : -135", 0], 12, let=dict(e="i % 6", s="i < 6 ? -1 : 1", pcx="s * (bb - pw2 / 2)", t_="0.20 + 0.24 * floor(e / 2)", rr_="pw2 * 0.46 * (1 - 0.88 * t_)"), lobes_=2, coat=False),
+         crocket("(i < 4 ? -1 : 1) * (bb - pw2 / 2) + 0.05 * pw2 * sin(90 * i)", f"{TOPS} + 0.32 + pw2 * 3.80", "pcz + 0.05 * pw2 * cos(90 * i)", "pw2 * 0.26", [0, "90 * i", 0], 8, lobes_=2), skin([[0, 0, 0], [0, "pw2 * 0.30", 0], [0, "pw2 * 0.44", 0], [0, "pw2 * 0.60", 0]], [["pw2 * 0.07", "pw2 * 0.07"], ["pw2 * 0.05", "pw2 * 0.05"], ["pw2 * 0.10", "pw2 * 0.10"], [0.004, 0.004]], [f"{side} * (bb - pw2 / 2)", f"{TOPS} + 0.32 + pw2 * 3.7", "pcz"], "aged", NEAR, steps=1, around=8, count=2, hide="bottom")]),
      # a second band of foliage along the outer arch
      A.sweep([[0.055, -0.01], [0.045, 0.03], [0.0, 0.05], [-0.045, 0.03], [-0.055, -0.01]], "spring", "carved", NEAR, "dd + 0.18", 0.0, z="zf", when="carve == 0 && crown < 2"),
      # lintel and tympanum: a frieze of leaves, a vine that winds out from the middle
@@ -172,7 +205,7 @@ carved = recipe("portal_carved", "Carved portal", M + "doorways of 1.20 to 5 m b
      part("tube", "iron", NEAR, ["(i == 0 ? -1 : 1) * 0.12", 1.1, "zl + 0.06"], points=[[0.009, -0.006], [0, 0.01], [-0.009, -0.006]], path=[[num(0.075 * math.cos(math.radians(a))), num(-0.07 + 0.075 * math.sin(math.radians(a))), num(0.004 - 0.008 * math.sin(math.radians(a)))] for a in range(0, 361, 24)], count="leaves ? 2 : 0", moves="leaf"), skin([[0, 0, 0], [0, 0, 0.012], [0, 0, 0.03]], [[0.055, 0.055], [0.046, 0.046], [0.012, 0.012]], ["(i == 0 ? -1 : 1) * 0.12", 1.1, "zl + 0.036"], "iron", NEAR, count="leaves ? 2 : 0", steps=1, around=16, hide="bottom", moves="leaf")],
     {"zw": "wall / 2", "st": "clamp(w * 0.13, 0.22, 0.46)", "sd": "clamp(w * 0.1, 0.18, 0.38)", "cr": "min(st * 0.3, sd * 0.4)", "ch": "clamp(st * 1.45, 0.3, 0.62)", "cb": "ch - 0.09", "hd": "carve == 1 ? 0.001 : 0.1 * st", "lh": "clamp(w * 0.15, 0.26, 0.6)", "spring": "h + lh", **A.let, "dd": "orders * st", "pier": "clamp(w * 0.22, 0.38, 0.95)", "bb": "aa + dd + pier", "zf": zo("orders - 1"), "pw2": "pier * 0.7", "pcz": "zf + 0.09 - pw2 / 2", "slope": "crown == 0 ? 1.25 : 0", "y2": f"{top_of} + (crown == 0 ? 0.3 : 0.32)", "y1": "y2 - slope * bb",
      "ce": "crown == 0 ? -pw2 / 2 : 0.06", "gm": "ar + dd + (y2 - ar - dd) * 0.48", "gr": "crown == 0 ? min((y2 - ar - dd) * 0.155, 0.6) : min(pier * 0.8 + dd * 0.12, 0.6)",
-     "nc": "max(3, round(bb * 1.6 / 0.66))", "nd": "max(5, round(2 * bb / 0.26))", "mr": "min(0.3 * ar, 0.34 * aa)", "my": "min(1.25 * mr + 0.03, 0.46 * ar)", "sx_": "0.66 * aa", "sy_": "0.46 * mr + 0.07", "pw": "clamp(w * 0.12, 0.2, 0.45)", "zl": "-wall / 2 + 0.07", "lw": "aa - 0.056", "nb": "max(3, min(16, round(lw / 0.2)))"},
+     "ck": "clamp(0.12 + 0.052 * w, 0.18, 0.44)", "nc": "max(3, round(bb * 1.6 / (3.6 * ck)))", "nd": "max(5, round(2 * bb / 0.26))", "mr": "min(0.3 * ar, 0.34 * aa)", "my": "min(1.25 * mr + 0.03, 0.46 * ar)", "sx_": "0.66 * aa", "sy_": "0.46 * mr + 0.07", "pw": "clamp(w * 0.12, 0.2, 0.45)", "zl": "-wall / 2 + 0.07", "lw": "aa - 0.056", "nb": "max(3, min(16, round(lw / 0.2)))"},
     cut=dict(w="w", h="h"), clear=dict(front=2, back="w / 2"), over="max(0.95, sd * (orders + 0.5))", loose=True, moving=[HUNG("aa - 0.052", "zl - 0.036")], anchors=STAND(), facts=[fact("clear", "Vão livre", "Clear opening", "w - (leaves ? 0.1 : 0) - (post ? pw : 0)", "m"), fact("height", "Altura do portal", "Height of the portal", "spring + (crown == 2 ? ar + dd : y2)", "m")])
 
 

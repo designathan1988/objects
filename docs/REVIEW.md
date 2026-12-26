@@ -183,3 +183,7 @@ Chosen by the coordinator, one by one: `sheets/work/refs/<id>/1.jpg`, `2.jpg`...
 - **tree_birch**: Slender white trunk, black diamonds and fine level dashes on papery bark, black and cracked at the foot; thin branches whose twigs hang; light, small green leaves, gold in autumn; often two or three stems together.
 - **tree_ginkgo**: A narrow cone with short level branches packed with leaves; fan-shaped leaves in tufts; pure yellow in autumn, fresh green before; grey, deeply furrowed trunk.
 - **snow_cover**: A thick soft blanket that rounds every edge and hangs a little over the eave; on the ground a drift with a wind-cut lip. The object is a cover one lays on roofs, walls and ground.
+
+## Older objects to mend, now that `shell` and `skin` exist
+- **cliff_piece** REDO: the lawn behind is a cone of flat wedges with an edge at every step, the earth under it a loose brown strip, the rock flat slabs with a rock picture. One `shell` for the ground that runs over the edge, one for the rock face with hollows and ledges (as door_cave, tools/families/openings_rock.py), grass hanging over the lip. The add-on's test names it (the relief of 13% of its earth lies the wrong way: twisted sheets).
+- **tea_cups** MEND: the two icing ribbons round the pot (parts 19 and 21) bend more tightly than they are wide, so their inner edge folds over itself. The add-on's test names it (5.4% of the glaze).

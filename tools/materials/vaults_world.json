@@ -1,8 +1,8 @@
 {"materials": [
- ["vault_stone_grey", "stone", "#a5a093", "vault_courses", 0.92, 0, "masonry", ["Pedra miúda cinza", "Small grey stones"], {"tile_m": 1.2, "vary": 0.2}],
+ ["vault_stone_grey", "stone", "#aa9e8b", "vault_courses", 0.92, 0, "masonry", ["Pedra miúda cinza", "Small grey stones"], {"tile_m": 1.2, "vary": 0.2}],
  ["vault_stone_pale", "stone", "#d3c6a8", "vault_courses", 0.92, 0, "masonry", ["Pedra miúda clara", "Small pale stones"], {"tile_m": 1.2, "vary": 0.18}],
  ["vault_stone_gold", "stone", "#bd9d73", "vault_courses", 0.92, 0, "masonry", ["Pedra miúda dourada", "Small golden stones"], {"tile_m": 1.6, "vary": 0.2}],
- ["rib_stone_grey", "stone", "#aea99c", "vault_stones", 0.9, 0, "stone", ["Pedra de nervura cinza", "Grey rib stone"], {"tile_m": 2.0, "vary": 0.18}],
+ ["rib_stone_grey", "stone", "#b5a996", "vault_stones", 0.9, 0, "stone", ["Pedra de nervura cinza", "Grey rib stone"], {"tile_m": 2.0, "vary": 0.18}],
  ["rib_stone_pale", "stone", "#d9cdb2", "vault_stones", 0.9, 0, "stone", ["Pedra de nervura clara", "Pale rib stone"], {"tile_m": 2.0, "vary": 0.15}],
  ["rib_stone_gold", "stone", "#c0a071", "vault_stones", 0.9, 0, "stone", ["Pedra de nervura dourada", "Golden rib stone"], {"tile_m": 2.0, "vary": 0.18}],
  ["vault_plaster_old", "stucco", "#a99a82", "vault_plaster", 0.95, 0, "plaster", ["Reboco antigo manchado", "Old stained plaster"], {"tile_m": 4.8, "vary": 0.22}],
@@ -14,5 +14,6 @@
  ["mortar_rough", "stucco", "#8f8777", "rubble", 0.98, 0, "plaster", ["Argamassa rústica", "Rough mortar"], {"tile_m": 1.6, "normal": 1.2, "detail": 0.45, "vary": 0.3}],
  ["concrete_boarded_white", "concrete", "#dcd8cd", "board_marks", 0.85, 0, "stone", ["Concreto branco com marcas de tábuas", "White board-marked concrete"], {"tile_m": 2.4, "vary": 0.08}],
  ["concrete_boarded", "concrete", "#aca89e", "board_marks", 0.88, 0, "stone", ["Concreto com marcas de tábuas", "Board-marked concrete"], {"tile_m": 2.4, "vary": 0.14}],
- ["glass_deep", "glass", "#143b5e", null, 0.02, 0, "glass", ["Vidro azul-escuro", "Deep blue glass"], {"alpha": 0.8}]
+ ["glass_deep", "glass", "#143b5e", null, 0.02, 0, "glass", ["Vidro azul-escuro", "Deep blue glass"], {"alpha": 0.8}],
+ ["carved_warm", "stone", "#b1a591", "carved_foliage", 0.92, 0, "carved", ["Pedra cinza entalhada", "Carved warm grey stone"], {"tile_m": 0.8, "normal": 1.2, "vary": 0.12}]
 ]}
