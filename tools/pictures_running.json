@@ -1,24 +1,176 @@
 {
- "enterprise": {"spin": 0.1, "fly": 1, "boom": 1, "ram": 1, "rod_": 1},
- "viking_ship": {"swing": 0.25, "tyre": 0.25},
- "chair_swing": {"spin": 0.1, "lift": 1, "lift_a": 1, "wander": 0.05, "lean": 1, "fly": 1},
- "mexican_hat": {"spin": 0.1, "lean": 1, "barrel": 1, "stage": 1, "rod": 1, "table": 0.1},
- "round_up": {"spin": 0.1, "lean": 1, "barrel": 1, "stage": 1, "rod": 1, "wing0": 1, "wing1": 1},
- "kamikaze": {"run": 0.2, "beat1": 0.2, "beat2": 0.8, "beat3": 0.6},
- "roller_coaster_track": {"train": 0.5},
- "evolution": {"boom": 0.28, "ease": 0.28, "wheel": 0.8, "tilt": 1, "floor": 1},
- "giant_pendulum": {"swing": 0.2, "spin": 0.2, "floor": 1},
- "top_spin": {"run": 0.88, "ease": 0.88, "roll": 0.88, "rock1": 0.88, "rock2": 0.52, "rock3": 0.64},
- "star_flyer": {"spin": 0.1, "rise": 0.8, "weight": 0.8, "fly": 0.8},
- "music_express": {"ride": 0.3, "hub": 0.3},
- "flying_planes": {"spin": 0.12, "screw": 0.4, "arm_a": 1, "arm_b": 0.25, "arm": 0.75, "plane": 1, "plane_b": 0.25, "plane_a": 0.75, "rod_a": 1, "rod_b": 0.25, "rod": 0.75, "barrel_a": 1, "barrel_b": 0.25, "barrel": 0.75, "piston": 1, "piston_b": 0.25, "piston_a": 0.75},
- "log_flume": {"boat": 0.022},
- "ghost_train": {"cars": 0.03, "bat": 0.1, "wave": 0.3, "beat_r": 0.2, "beat_l": 0.2},
- "bungee_trampoline": {"lift": 1, "jump": 0.2, "hop": 0.6, "rope_lift": 1, "rope_jump": 0.2, "rope_hop": 0.6, "bundle_lift": 1, "bundle_jump": 0.2, "bundle_hop": 0.6},
- "tea_cups": {"spin": 0.12, "disc": 0.24, "cup": 0.36},
- "octopus_ride": {"spin": 0.15, "eccentric": 0.15, "arm_up": 1, "arm_back": 0.15, "rock": 0.15, "strut_up": 1, "strut_back": 0.15, "barrel": 0.15, "rod_up": 1, "rod_back": 0.15, "plunger": 0.15, "cross": 0.15},
- "tagada": {"run": 0.12, "lean": 1, "jolt1": 0.12, "jolt2": 0.12, "roll": 0.12},
- "carousel": {"spin": 0.27, "horse": 0.4, "crank": 0.4},
- "shooting_gallery": {"ducks": 0.05, "ducks_lean": 1, "ducks_tip": 0.2, "hares": 0.05, "hares_lean": 1, "hares_tip": 0.2, "wheel": 0.1},
- "hydro_gate": {"gate": 0.8, "flow": 0.8, "foam": 0.8}
+ "enterprise": {
+  "spin": 0.1,
+  "fly": 1,
+  "boom": 1,
+  "ram": 1,
+  "rod_": 1
+ },
+ "viking_ship": {
+  "swing": 0.25,
+  "tyre": 0.25
+ },
+ "chair_swing": {
+  "spin": 0.1,
+  "lift": 1,
+  "lift_a": 1,
+  "wander": 0.05,
+  "lean": 1,
+  "fly": 1
+ },
+ "mexican_hat": {
+  "spin": 0.1,
+  "lean": 1,
+  "barrel": 1,
+  "stage": 1,
+  "rod": 1,
+  "table": 0.1
+ },
+ "round_up": {
+  "spin": 0.1,
+  "lean": 1,
+  "barrel": 1,
+  "stage": 1,
+  "rod": 1,
+  "wing0": 1,
+  "wing1": 1
+ },
+ "kamikaze": {
+  "run": 0.2,
+  "beat1": 0.2,
+  "beat2": 0.8,
+  "beat3": 0.6
+ },
+ "roller_coaster_track": {
+  "train": 0.5
+ },
+ "evolution": {
+  "boom": 0.28,
+  "ease": 0.28,
+  "wheel": 0.8,
+  "tilt": 1,
+  "floor": 1
+ },
+ "giant_pendulum": {
+  "swing": 0.2,
+  "spin": 0.2,
+  "floor": 1
+ },
+ "top_spin": {
+  "run": 0.88,
+  "ease": 0.88,
+  "roll": 0.88,
+  "rock1": 0.88,
+  "rock2": 0.52,
+  "rock3": 0.64
+ },
+ "star_flyer": {
+  "spin": 0.1,
+  "rise": 0.8,
+  "weight": 0.8,
+  "fly": 0.8
+ },
+ "music_express": {
+  "ride": 0.3,
+  "hub": 0.3
+ },
+ "flying_planes": {
+  "spin": 0.12,
+  "screw": 0.4,
+  "arm_a": 1,
+  "arm_b": 0.25,
+  "arm": 0.75,
+  "plane": 1,
+  "plane_b": 0.25,
+  "plane_a": 0.75,
+  "rod_a": 1,
+  "rod_b": 0.25,
+  "rod": 0.75,
+  "barrel_a": 1,
+  "barrel_b": 0.25,
+  "barrel": 0.75,
+  "piston": 1,
+  "piston_b": 0.25,
+  "piston_a": 0.75
+ },
+ "log_flume": {
+  "boat": 0.022
+ },
+ "ghost_train": {
+  "cars": 0.03,
+  "bat": 0.1,
+  "wave": 0.3,
+  "beat_r": 0.2,
+  "beat_l": 0.2
+ },
+ "bungee_trampoline": {
+  "lift": 1,
+  "jump": 0.2,
+  "hop": 0.6,
+  "rope_lift": 1,
+  "rope_jump": 0.2,
+  "rope_hop": 0.6,
+  "bundle_lift": 1,
+  "bundle_jump": 0.2,
+  "bundle_hop": 0.6
+ },
+ "tea_cups": {
+  "spin": 0.12,
+  "disc": 0.24,
+  "cup": 0.36
+ },
+ "octopus_ride": {
+  "spin": 0.15,
+  "eccentric": 0.15,
+  "arm_up": 1,
+  "arm_back": 0.15,
+  "rock": 0.15,
+  "strut_up": 1,
+  "strut_back": 0.15,
+  "barrel": 0.15,
+  "rod_up": 1,
+  "rod_back": 0.15,
+  "plunger": 0.15,
+  "cross": 0.15
+ },
+ "tagada": {
+  "run": 0.12,
+  "lean": 1,
+  "jolt1": 0.12,
+  "jolt2": 0.12,
+  "roll": 0.12
+ },
+ "carousel": {
+  "spin": 0.27,
+  "horse": 0.4,
+  "crank": 0.4
+ },
+ "shooting_gallery": {
+  "ducks": 0.05,
+  "ducks_lean": 1,
+  "ducks_tip": 0.2,
+  "hares": 0.05,
+  "hares_lean": 1,
+  "hares_tip": 0.2,
+  "wheel": 0.1
+ },
+ "hydro_gate": {
+  "gate": 0.8,
+  "flow": 0.8,
+  "foam": 0.8
+ },
+ "paratrooper": {
+  "spin": 0.1,
+  "undo": 0.1,
+  "redo": 0.1,
+  "more": 0.1,
+  "hang": 0.1,
+  "fly": 1,
+  "level": 1,
+  "mirror": 1,
+  "boom": 1,
+  "ram": 1,
+  "rod_": 1,
+  "tyre": 0.7
+ }
 }
