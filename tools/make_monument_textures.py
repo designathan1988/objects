@@ -200,7 +200,10 @@ def florentine():
         for v in (0.55 * w, H - 0.55 * w):
             m.star(x + w / 2, y + v, 0.10 * w, 4, WHITE, 0.4)
     m = Marble(7.0, WHITE, 256)
-    narrow(m, 0, 0, 1, 3.42), narrow(m, 0, 3.58, 1, 3.42)
+    for y in (0, 3.58):  # white with green frames, and a narrow rose field in the middle
+        q = lambda at, c, side=None: m.r(side or at, y + at, 1 - (side or at), y + 3.42 - at, c)
+        q(0, GREEN), q(0.09, WHITE), q(0.19, GREEN), q(0.235, WHITE), q(0.40, ROSE, 0.335)
+        m.star(0.5, y + 1.71, 0.26, 2, WHITE, 0.72), m.star(0.5, y + 1.71, 0.19, 2, GREEN, 0.72), m.star(0.5, y + 1.71, 0.10, 2, WHITE, 0.72)
     m.layers("inlay_pair", 1, 0.55)
     m = Marble(1.46, WHITE, 1024)
     [narrow(m, x, k * 0.49, 0.10, 0.48) for x in (0.004, 0.896) for k in range(3)]
@@ -284,14 +287,14 @@ def florentine():
         for q in (-0.33, 0, 0.33):
             m.foil(0.5 + q, breast / 2, min(0.36 * breast, 0.13), 4, DARK)
         m.layers(name, seed)
-    m = Marble(0.40, WHITE, 1024)  # between the corbels
-    for i in range(10):
-        x, q = (i + 0.5) / 10, 0.1
-        m.p([(x - 0.31 * q, 0.0), (x + 0.31 * q, 0.0), (x + 0.36 * q, 0.22), (x + 0.36 * q, 0.255), (x - 0.36 * q, 0.255), (x - 0.36 * q, 0.22)], DARK)
-        m.foil(x, 0.262, 0.42 * q, 3, DARK, 0.0), m.ogive(x, 0.255, 0.17 * q, 0.02, DARK)
+    m, q = Marble(0.262, WHITE, 1024), 1 / 14  # between the corbels
+    for i in range(14):
+        x = (i + 0.5) * q
+        m.p([(x - 0.31 * q, 0.0), (x + 0.31 * q, 0.0), (x + 0.36 * q, 0.150), (x + 0.36 * q, 0.175), (x - 0.36 * q, 0.175), (x - 0.36 * q, 0.150)], DARK)
+        m.foil(x, 0.180, 0.42 * q, 3, DARK, 0.0), m.ogive(x, 0.176, 0.17 * q, 0.014, DARK)
     m.layers("cornice", 13)
-    m = Marble(0.108, WHITE, 1024)
-    [m.foil((i + 0.5) / 10, 0.054, 0.040, 4, DARK) for i in range(10)]
+    m = Marble(0.084, WHITE, 1024)
+    [m.foil((i + 0.5) * q, 0.042, 0.030, 4, DARK) for i in range(14)]
     m.layers("parapet", 14)
 
 
