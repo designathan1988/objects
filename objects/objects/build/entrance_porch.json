@@ -28,7 +28,7 @@
   {"id": "dt", "is": "d + 0.3 * (ns - 1)"},
   {"id": "zc", "is": "-dt / 2 + d / 2"},
   {"id": "nc", "is": "cols == 0 ? 2 : 4"},
-  {"id": "cw", "is": "min(cw0, w * (cols == 0 ? 0.14 : 0.085))"},
+  {"id": "cw", "is": "min(max(cw0, h / 13), w * (cols == 0 ? 0.14 : 0.085))"},
   {"id": "zf", "is": "zc + d / 2 - 0.05 - cw * 0.68"},
   {"id": "wr", "is": "w / 2 + 0.1"},
   {"id": "rise", "is": "wr * tan(pitch)"},

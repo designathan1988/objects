@@ -304,10 +304,18 @@ def pasted(which, a0, aw, y, hh, m, lift, lv=MID):
 said = lambda which, text, high, y, m, share=0.84: round_word(text, f"min(ph * {high}, pa / 57.3 * rd * {share / wide_of(text):.4f})", f"rd + 0.01 - 0.085 * min(ph * {high}, pa / 57.3 * rd * {share / wide_of(text):.4f})", f"yp + ph * {y}", m, middle=turn_k, thick="0.085", let=dict(k="i", des="(k * 2 + first) % 5"), count="np", when=f"des == {which}", lv=MID)
 
 
-def sun_disc(which, a0, y, rad, m, lift, lv=MID):
-    """A round patch made of strips, many when near; rad is a share of the poster's width."""
-    strips = lambda n, at_: [pasted(which, a0, 2 * rad * math.sqrt(1 - ((2 * j + 1) / n - 1) ** 2), f"{y} + tight * {rad * (2 * j / n - 1):.4f}", f"tight * {2 * rad / n:.4f} + 0.0004", m, lift, at_) for j in range(n)]
-    return strips(33, NEAR) + (strips(5, [1, 1]) if lv == MID else [])
+def sun_disc(which, a0, y, rad, m, lift, lv=MID, n=9):
+    """A round patch cut into upright slices, each flat and turned to its place on the column: its edge is a true circle. rad is a share of the poster's width."""
+    if lv == MID:
+        return sun_disc(which, a0, y, rad, m, lift, NEAR, n) + sun_disc(which, a0, y, rad, m, lift, [1, 1], 3)
+    out, reach = [], "pa / 57.3 * rd"
+    for j in range(n):
+        us = [-1 + 2 * (j + q / 2) / n for q in range(3)]
+        a = f"{turn_k} + pa * {a0 + us[1] * rad:.4f}"
+        ring = [[f"{reach} * {rad * (u - us[1]) * 1.01:.4f}", f"{reach} * {-rad * math.sqrt(max(0, 1 - u * u)):.4f}"] for u in us] + [[f"{reach} * {rad * (u - us[1]) * 1.01:.4f}", f"{reach} * {rad * math.sqrt(max(0, 1 - u * u)):.4f}"] for u in us[::-1]]
+        ring = [p for q, p in enumerate(ring) if not (abs(us[0]) == 1 and q == 5) and not (abs(us[2]) == 1 and q == 3)]
+        out.append(prism(0.001, ring, [f"(rd + {lift} + 0.0006) * sin({a})", f"yp + ph * {y}", f"(rd + {lift} + 0.0006) * cos({a})"], m, lv, turn=[0, a, 0], let=dict(k="i", des="(k * 2 + first) % 5"), count="np", when=f"des == {which}"))
+    return out
 
 
 column = recipe("ad_column", "Advertising column", M + "column 1.20 to 1.50 m in diameter and 3.20 to 4.20 m high, poster of 80 cm to 1.20 m by 1.60 m with its middle 1.60 m above the floor", ["w", "h", "w"],
@@ -478,13 +486,13 @@ toilet = recipe("public_toilet", "Public toilet", "ABNT NBR 9050: accessible cub
 kerb_x = "i < 2 * ja ? -w / 2 + w / ja * (i % ja + 0.5) : (i % 2 == 0 ? -1 : 1) * (w - bt) / 2"
 kerb_z = "i < 2 * ja ? (i < ja ? -1 : 1) * (d - bt) / 2 : -d / 2 + bt + (d - 2 * bt) / jb * (floor((i - 2 * ja) / 2) + 0.5)"
 meadow = recipe("meadow", "Pavement lawn", "NBR 9050: clear strip of 1.20 m beside it; " + M + "service strip of 70 cm to 1.20 m along the kerb, edge of 5 to 15 cm, stepping stone of 40 x 40 cm every 60 cm", ["w", "h", "d"],
-    [W(4, 1, 16, "Comprimento", "Length"), D(1.2, 0.5, 4, "Largura", "Width"), H(0.1, 0.04, 0.3, "Altura da borda", "Edging height"), length("tall", "Altura da grama", "Grass height", 0.18, 0.05, 0.5, step=0.01), ratio("bloom", "Flores", "Flowers", 0.6), choice("edge", "Borda", "Edging", "kerb", ("kerb", "Guia de concreto", "Concrete kerb"), ("bricks", "Tijolos", "Bricks"), ("steel", "Chapa de aço", "Steel strip")), switch("path", "Pisantes", "Stepping stones", True), stuff("stone", "Material da borda", "Edging material", "concrete_fair", "stone masonry metal clay"), LEAF("leaf_fresh"), FLOWER("flower_yellow", "bloom > 0"), stuff("second", "Outras flores", "Other flowers", "flower_white", "flower", "bloom > 0")],
+    [W(4, 1, 16, "Comprimento", "Length"), D(1.2, 0.5, 4, "Largura", "Width"), H(0.1, 0.04, 0.3, "Altura da borda", "Edging height"), length("tall", "Altura da grama", "Grass height", 0.08, 0.04, 0.4, step=0.01), ratio("bloom", "Flores", "Flowers", 0.15), choice("edge", "Borda", "Edging", "kerb", ("kerb", "Guia de concreto", "Concrete kerb"), ("bricks", "Tijolos", "Bricks"), ("steel", "Chapa de aço", "Steel strip")), switch("path", "Pisantes", "Stepping stones", True), stuff("stone", "Material da borda", "Edging material", "concrete_fair", "stone masonry metal clay"), LEAF("leaf_fresh"), FLOWER("flower_yellow", "bloom > 0"), stuff("second", "Outras flores", "Other flowers", "flower_white", "flower", "bloom > 0")],
     [box("w - bt", "h * 0.7", "d - bt", [0, 0, 0], "grass", ALL, hide="bottom left right front back", joined=True), box("i < 2 * ja ? w / ja - gap_ : bt", "h", "i < 2 * ja ? bt : (d - 2 * bt) / jb - gap_", [kerb_x, 0, kerb_z], "stone", ALL, count="2 * ja + 2 * jb", round="edge == 0 ? 0.012 : edge == 1 ? 0.004 : 0", hide="bottom"),
-     card_("tuft", "leaf", "gs * (0.8 + 0.5 * rand(i * 5 + 1))", "tall * (0.7 + 0.45 * rand(i * 5 + 2))", "tufts", dict(px="-w / 2 + bt + 0.05 + (w - 2 * bt - 0.1) * rand(i * 5 + 3)", pz="-d / 2 + bt + 0.05 + (d - 2 * bt - 0.1) * rand(i * 5 + 4)"), ["px", "h * 0.7 - 0.012", "pz"], ["-8 - 22 * rand(i * 5 + 5)", "360 * rand(i * 5 + 6)", 0], MID, when="!path || abs(pz) > 0.25 || abs((px + w / 2) % sp_ - sp_ / 2) > 0.24"),
+     card_("turf", ["leaf", "leaf", "leaf_hedge"], "gs * (0.8 + 0.5 * rand(i * 5 + 1))", "tall * (0.7 + 0.45 * rand(i * 5 + 2))", "tufts", dict(px="-w / 2 + bt + 0.05 + (w - 2 * bt - 0.1) * rand(i * 5 + 3)", pz="-d / 2 + bt + 0.05 + (d - 2 * bt - 0.1) * rand(i * 5 + 4)"), ["px", "h * 0.7 - 0.012", "pz"], ["-8 - 22 * rand(i * 5 + 5)", "360 * rand(i * 5 + 6)", 0], MID, pick="i % 3", when="!path || abs(pz) > 0.25 || abs((px + w / 2) % sp_ - sp_ / 2) > 0.24"),
      box(0.4, "h * 0.7 + 0.012", 0.4, ["-w / 2 + sp_ * (i + 0.5)", 0, 0], "concrete_fair", ALL, count="path ? stones : 0", turn=[0, "8 * rand(i + 4) - 4", 0], round=0.01, hide="bottom"),
      *[blossoms("round(blooms / 2)", dict(fs="0.026 + 0.014 * rand(i * 6 + %d)" % q, px="-w / 2 + bt + 0.06 + (w - 2 * bt - 0.12) * rand(i * 6 + %d)" % (q + 1), pz="-d / 2 + bt + 0.06 + (d - 2 * bt - 0.12) * rand(i * 6 + %d)" % (q + 2)), ["px", "h * 0.7 + tall * (0.75 + 0.4 * rand(i * 6 + %d))" % (q + 3), "pz"], ["-50 + 40 * rand(i * 6 + %d)" % (q + 4), "360 * rand(i * 6 + %d)" % (q + 5), 0], m, when="!path || abs(pz) > 0.24") for q, m in ((400, "flower"), (900, "second"))],
      *[bar(0.0022, [[0, 0, 0], [0, "tall * (0.75 + 0.4 * rand(i * 6 + %d))" % (q + 3), 0]], ["px", "h * 0.7", "pz"], "leaf", NEAR, let=dict(px="-w / 2 + bt + 0.06 + (w - 2 * bt - 0.12) * rand(i * 6 + %d)" % (q + 1), pz="-d / 2 + bt + 0.06 + (d - 2 * bt - 0.12) * rand(i * 6 + %d)" % (q + 2)), count="round(blooms / 2)", when="!path || abs(pz) > 0.24") for q in (400, 900)]],
-    dict(bt="edge == 0 ? 0.1 : edge == 1 ? 0.11 : 0.012", ja="edge == 1 ? round(w / 0.23) : max(1, round(w / (edge == 0 ? 1 : 2)))", jb="edge == 1 ? max(1, round((d - 2 * bt) / 0.23)) : max(1, round((d - 2 * bt) / 1))", gap_="edge == 1 ? 0.008 : 0.004", stones="max(1, floor(w / 0.62))", sp_="w / stones", tufts="round(clamp(w * d * 90, 70, edge == 1 ? 150 : 320))", gs="clamp(tall * 1.4, 0.16, 0.5)", blooms="round(bloom * clamp(w * d * 16, 10, 60))"),
+    dict(bt="edge == 0 ? 0.1 : edge == 1 ? 0.11 : 0.012", ja="edge == 1 ? round(w / 0.23) : max(1, round(w / (edge == 0 ? 1 : 2)))", jb="edge == 1 ? max(1, round((d - 2 * bt) / 0.23)) : max(1, round((d - 2 * bt) / 1))", gap_="edge == 1 ? 0.008 : 0.004", stones="max(1, floor(w / 0.62))", sp_="w / stones", tufts="round(clamp(w * d * 150, 110, edge == 1 ? 200 : 360))", gs="clamp(tall * 2.4, 0.18, 0.5)", blooms="round(bloom * clamp(w * d * 16, 10, 60))"),
     loose=True, over="0.12 + tall", facts=[fact("area", "Área de grama", "Grass area", "(w - 2 * bt) * (d - 2 * bt)", "m2")])
 
 

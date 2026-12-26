@@ -4,9 +4,9 @@
  "group": "build.structure",
  "place": "structure",
  "source": "Market sizes: trunk up to 50 to 65% of the height, 2 to 6 branches (tree column)",
- "box": ["w + size", "h", "w + size"],
+ "box": ["w + size_held", "h", "w + size_held"],
  "fixed": "z",
- "over": "size * 0.7",
+ "over": "size_held * 0.7",
  "loose": true,
  "params": [
   {"id": "w", "name": {"pt": "Abertura no topo", "en": "Spread at the top"}, "type": "length", "unit": "m", "min": 0.8, "max": 7, "step": 0.001, "default": 2.4, "handle": {"axis": "x", "still": "middle"}},
@@ -18,16 +18,19 @@
   {"id": "body", "name": {"pt": "Material", "en": "Material"}, "type": "material", "kinds": ["stone", "wall", "metal", "wood"], "default": "concrete_fair"}
  ],
  "parts": [
-  {"shape": "tube", "path": [["0", 0.02, "0"], ["0", "h * fork", "0"]], "at": [0, 0, 0], "radius": "size / 2", "when": "kind == 0", "material": "body", "levels": [0, 2]},
-  {"shape": "tube", "path": [["0", 0.02, "0"], ["0", "h * fork", "0"]], "at": [0, 0, 0], "radius": "size / 2", "when": "kind == 1", "section": "square", "material": "body", "levels": [0, 2]},
-  {"shape": "tube", "path": [["(0) + ((0) - (0)) * 0.1", "(0.02) + ((h * fork) - (0.02)) * 0.1", "(0) + ((0) - (0)) * 0.1"], ["(0) + ((0) - (0)) * 0.9", "(0.02) + ((h * fork) - (0.02)) * 0.9", "(0) + ((0) - (0)) * 0.9"]], "at": [0, 0, 0], "radius": "(size / 2) * 0.8", "when": "kind == 2", "material": "body", "levels": [0, 2]},
-  {"shape": "tube", "path": [["0", 0.02, "0"], ["0", "h * fork", "0"]], "at": [0, 0, 0], "radius": "(size / 2) * 0.35", "when": "kind == 2", "material": "body", "levels": [0, 2]},
-  {"shape": "tube", "path": [["0", "h * fork - size * 0.15", "0"], ["w / 2 * cos(i * 360 / arms)", "(h - 0.012) - (0.015 + (size * 0.32) * 0.6 * sqrt(((w / 2 * cos(i * 360 / arms)) - (0)) * ((w / 2 * cos(i * 360 / arms)) - (0)) + ((w / 2 * sin(i * 360 / arms)) - (0)) * ((w / 2 * sin(i * 360 / arms)) - (0))) / ((h - 0.012) - (h * fork - size * 0.15)))", "w / 2 * sin(i * 360 / arms)"], ["w / 2 * cos(i * 360 / arms)", "h - 0.012", "w / 2 * sin(i * 360 / arms)"]], "at": [0, 0, 0], "radius": "size * 0.32", "when": "kind == 0", "count": "arms", "material": "body", "levels": [0, 2]},
-  {"shape": "tube", "path": [["0", "h * fork - size * 0.15", "0"], ["w / 2 * cos(i * 360 / arms)", "(h - 0.012) - (0.015 + (size * 0.32) * 0.6 * sqrt(((w / 2 * cos(i * 360 / arms)) - (0)) * ((w / 2 * cos(i * 360 / arms)) - (0)) + ((w / 2 * sin(i * 360 / arms)) - (0)) * ((w / 2 * sin(i * 360 / arms)) - (0))) / ((h - 0.012) - (h * fork - size * 0.15)))", "w / 2 * sin(i * 360 / arms)"], ["w / 2 * cos(i * 360 / arms)", "h - 0.012", "w / 2 * sin(i * 360 / arms)"]], "at": [0, 0, 0], "radius": "size * 0.32", "when": "kind == 1", "section": "square", "count": "arms", "material": "body", "levels": [0, 2]},
-  {"shape": "tube", "path": [["(0) + ((w / 2 * cos(i * 360 / arms)) - (0)) * 0.1", "(h * fork - size * 0.15) + ((h - 0.012) - (h * fork - size * 0.15)) * 0.1", "(0) + ((w / 2 * sin(i * 360 / arms)) - (0)) * 0.1"], ["(0) + ((w / 2 * cos(i * 360 / arms)) - (0)) * 0.9", "(h * fork - size * 0.15) + ((h - 0.012) - (h * fork - size * 0.15)) * 0.9", "(0) + ((w / 2 * sin(i * 360 / arms)) - (0)) * 0.9"]], "at": [0, 0, 0], "radius": "(size * 0.32) * 0.8", "when": "kind == 2", "count": "arms", "material": "body", "levels": [0, 2]},
-  {"shape": "tube", "path": [["0", "h * fork - size * 0.15", "0"], ["w / 2 * cos(i * 360 / arms)", "(h - 0.012) - (0.015 + (size * 0.32) * 0.6 * sqrt(((w / 2 * cos(i * 360 / arms)) - (0)) * ((w / 2 * cos(i * 360 / arms)) - (0)) + ((w / 2 * sin(i * 360 / arms)) - (0)) * ((w / 2 * sin(i * 360 / arms)) - (0))) / ((h - 0.012) - (h * fork - size * 0.15)))", "w / 2 * sin(i * 360 / arms)"], ["w / 2 * cos(i * 360 / arms)", "h - 0.012", "w / 2 * sin(i * 360 / arms)"]], "at": [0, 0, 0], "radius": "(size * 0.32) * 0.35", "when": "kind == 2", "count": "arms", "material": "body", "levels": [0, 2]},
-  {"shape": "ball", "size": ["size * 0.52"], "at": [0, "h * fork", 0], "material": "body", "levels": [0, 2]},
-  {"shape": "cyl", "size": ["size / 2 + 0.09", 0.03, "size / 2 + 0.09"], "at": ["0", 0, "0"], "round": 0.006, "material": "steel", "levels": [0, 2]},
-  {"shape": "cyl", "size": ["size * 0.4 + 0.05", 0.024, "size * 0.4 + 0.05"], "at": ["w / 2 * cos(i * 360 / arms)", "h - 0.024", "w / 2 * sin(i * 360 / arms)"], "count": "arms", "material": "steel", "levels": [0, 2]}
+  {"shape": "tube", "path": [["0", 0.02, "0"], ["0", "h * fork", "0"]], "at": [0, 0, 0], "radius": "size_held / 2", "when": "kind == 0", "material": "body", "levels": [0, 2]},
+  {"shape": "tube", "path": [["0", 0.02, "0"], ["0", "h * fork", "0"]], "at": [0, 0, 0], "radius": "size_held / 2", "when": "kind == 1", "section": "square", "material": "body", "levels": [0, 2]},
+  {"shape": "tube", "path": [["(0) + ((0) - (0)) * 0.1", "(0.02) + ((h * fork) - (0.02)) * 0.1", "(0) + ((0) - (0)) * 0.1"], ["(0) + ((0) - (0)) * 0.9", "(0.02) + ((h * fork) - (0.02)) * 0.9", "(0) + ((0) - (0)) * 0.9"]], "at": [0, 0, 0], "radius": "(size_held / 2) * 0.8", "when": "kind == 2", "material": "body", "levels": [0, 2]},
+  {"shape": "tube", "path": [["0", 0.02, "0"], ["0", "h * fork", "0"]], "at": [0, 0, 0], "radius": "(size_held / 2) * 0.35", "when": "kind == 2", "material": "body", "levels": [0, 2]},
+  {"shape": "tube", "path": [["0", "h * fork - size_held * 0.15", "0"], ["w / 2 * cos(i * 360 / arms)", "(h - 0.012) - (0.015 + (size_held * 0.32) * 0.6 * sqrt(((w / 2 * cos(i * 360 / arms)) - (0)) * ((w / 2 * cos(i * 360 / arms)) - (0)) + ((w / 2 * sin(i * 360 / arms)) - (0)) * ((w / 2 * sin(i * 360 / arms)) - (0))) / ((h - 0.012) - (h * fork - size_held * 0.15)))", "w / 2 * sin(i * 360 / arms)"], ["w / 2 * cos(i * 360 / arms)", "h - 0.012", "w / 2 * sin(i * 360 / arms)"]], "at": [0, 0, 0], "radius": "size_held * 0.32", "when": "kind == 0", "count": "arms", "material": "body", "levels": [0, 2]},
+  {"shape": "tube", "path": [["0", "h * fork - size_held * 0.15", "0"], ["w / 2 * cos(i * 360 / arms)", "(h - 0.012) - (0.015 + (size_held * 0.32) * 0.6 * sqrt(((w / 2 * cos(i * 360 / arms)) - (0)) * ((w / 2 * cos(i * 360 / arms)) - (0)) + ((w / 2 * sin(i * 360 / arms)) - (0)) * ((w / 2 * sin(i * 360 / arms)) - (0))) / ((h - 0.012) - (h * fork - size_held * 0.15)))", "w / 2 * sin(i * 360 / arms)"], ["w / 2 * cos(i * 360 / arms)", "h - 0.012", "w / 2 * sin(i * 360 / arms)"]], "at": [0, 0, 0], "radius": "size_held * 0.32", "when": "kind == 1", "section": "square", "count": "arms", "material": "body", "levels": [0, 2]},
+  {"shape": "tube", "path": [["(0) + ((w / 2 * cos(i * 360 / arms)) - (0)) * 0.1", "(h * fork - size_held * 0.15) + ((h - 0.012) - (h * fork - size_held * 0.15)) * 0.1", "(0) + ((w / 2 * sin(i * 360 / arms)) - (0)) * 0.1"], ["(0) + ((w / 2 * cos(i * 360 / arms)) - (0)) * 0.9", "(h * fork - size_held * 0.15) + ((h - 0.012) - (h * fork - size_held * 0.15)) * 0.9", "(0) + ((w / 2 * sin(i * 360 / arms)) - (0)) * 0.9"]], "at": [0, 0, 0], "radius": "(size_held * 0.32) * 0.8", "when": "kind == 2", "count": "arms", "material": "body", "levels": [0, 2]},
+  {"shape": "tube", "path": [["0", "h * fork - size_held * 0.15", "0"], ["w / 2 * cos(i * 360 / arms)", "(h - 0.012) - (0.015 + (size_held * 0.32) * 0.6 * sqrt(((w / 2 * cos(i * 360 / arms)) - (0)) * ((w / 2 * cos(i * 360 / arms)) - (0)) + ((w / 2 * sin(i * 360 / arms)) - (0)) * ((w / 2 * sin(i * 360 / arms)) - (0))) / ((h - 0.012) - (h * fork - size_held * 0.15)))", "w / 2 * sin(i * 360 / arms)"], ["w / 2 * cos(i * 360 / arms)", "h - 0.012", "w / 2 * sin(i * 360 / arms)"]], "at": [0, 0, 0], "radius": "(size_held * 0.32) * 0.35", "when": "kind == 2", "count": "arms", "material": "body", "levels": [0, 2]},
+  {"shape": "ball", "size": ["size_held * 0.52"], "at": [0, "h * fork", 0], "material": "body", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["size_held / 2 + 0.09", 0.03, "size_held / 2 + 0.09"], "at": ["0", 0, "0"], "round": 0.006, "material": "steel", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["size_held * 0.4 + 0.05", 0.024, "size_held * 0.4 + 0.05"], "at": ["w / 2 * cos(i * 360 / arms)", "h - 0.024", "w / 2 * sin(i * 360 / arms)"], "count": "arms", "material": "steel", "levels": [0, 2]}
+ ],
+ "let": [
+  {"id": "size_held", "is": "max(size, h / 22)"}
  ]
 }

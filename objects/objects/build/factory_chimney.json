@@ -4,7 +4,7 @@
  "group": "build.lot_special",
  "place": "ground",
  "source": "Market sizes: brick chimney of 12 to 60 m, base of 1.80 to 6.00 m, tapers 2 to 3 cm per metre, steel bands every 1.50 to 3.00 m, crown of 4 to 8 courses; concrete type, red and white bands and red light above 45 m; ladder with cage (NR 12) and lightning protection (ABNT NBR 5419)",
- "box": ["w", "h", "w"],
+ "box": ["w_held", "h", "w_held"],
  "over": 0.75,
  "loose": true,
  "params": [
@@ -17,10 +17,11 @@
   {"id": "metal", "name": {"pt": "Cintas e escada", "en": "Bands and ladder"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black"}
  ],
  "let": [
+  {"id": "w_held", "is": "max(w, h / (form == 3 ? 28 : 14))"},
   {"id": "hb", "is": "clamp(h * 0.13, 1.4, 4)"},
   {"id": "hd", "is": "min(1.5, hb - 0.6)"},
   {"id": "hc", "is": "form == 3 ? 0.4 : clamp(h * 0.05, 0.6, 1.6)"},
-  {"id": "rb", "is": "form == 3 ? w * 0.2 : w / 2 - 0.22"},
+  {"id": "rb", "is": "form == 3 ? w_held * 0.2 : w_held / 2 - 0.22"},
   {"id": "rt", "is": "max(rb * (form == 3 ? 0.98 : 0.6), rb - 0.03 * (h - hb))"},
   {"id": "rt2", "is": "rt + (rb - rt) * hc / (h - hb)"},
   {"id": "ns", "is": "form == 2 ? clamp(2 * round((h - hb) / 6) + 1, 3, 11) : 1"},
@@ -29,13 +30,13 @@
   {"id": "nh", "is": "clamp(round((h - hb) / 1.5), 2, 24)"}
  ],
  "parts": [
-  {"shape": "box", "size": ["w", 0.25, "w"], "at": [0, 0, 0], "round": 0.02, "material": "stone", "levels": [0, 2]},
-  {"shape": "box", "size": ["w - 0.12", "hb - 0.36", "w - 0.12"], "at": [0, 0.249, 0], "pick": "form", "joined": true, "grain": "z", "round": 0.01, "material": ["body", "body", "stone", "stone"], "levels": [0, 2]},
-  {"shape": "box", "size": ["w - 0.02", 0.12, "w - 0.02"], "at": [0, "hb - 0.121", 0], "round": 0.015, "material": "stone", "levels": [0, 2]},
-  {"shape": "box", "size": ["min(0.8, w * 0.36)", "hd", 0.05], "at": [0, 0.249, "w / 2 - 0.06"], "round": 0.006, "moves": "door", "material": "metal", "levels": [0, 2]},
-  {"shape": "box", "size": ["min(0.8, w * 0.36) + 0.16", "hd + 0.1", 0.04], "at": [0, 0.249, "w / 2 - 0.0605"], "round": 0.006, "material": "stone", "levels": [0, 1]},
-  {"shape": "box", "size": [0.04, 0.12, 0.05], "at": ["min(0.8, w * 0.36) * 0.36", "0.249 + hd * 0.5", "w / 2 - 0.03"], "moves": "door", "round": 0.004, "material": "steel", "levels": [0, 0]},
-  {"shape": "cyl", "size": [0.018, 0.12, 0.018], "at": ["-min(0.8, w * 0.36) / 2 + 0.02", "0.249 + hd * (0.2 + 0.5 * i)", "w / 2 - 0.03"], "count": 2, "moves": "door", "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": ["w_held", 0.25, "w_held"], "at": [0, 0, 0], "round": 0.02, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["w_held - 0.12", "hb - 0.36", "w_held - 0.12"], "at": [0, 0.249, 0], "pick": "form", "joined": true, "grain": "z", "round": 0.01, "material": ["body", "body", "stone", "stone"], "levels": [0, 2]},
+  {"shape": "box", "size": ["w_held - 0.02", 0.12, "w_held - 0.02"], "at": [0, "hb - 0.121", 0], "round": 0.015, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["min(0.8, w_held * 0.36)", "hd", 0.05], "at": [0, 0.249, "w_held / 2 - 0.06"], "round": 0.006, "moves": "door", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["min(0.8, w_held * 0.36) + 0.16", "hd + 0.1", 0.04], "at": [0, 0.249, "w_held / 2 - 0.0605"], "round": 0.006, "material": "stone", "levels": [0, 1]},
+  {"shape": "box", "size": [0.04, 0.12, 0.05], "at": ["min(0.8, w_held * 0.36) * 0.36", "0.249 + hd * 0.5", "w_held / 2 - 0.03"], "moves": "door", "round": 0.004, "material": "steel", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.018, 0.12, 0.018], "at": ["-min(0.8, w_held * 0.36) / 2 + 0.02", "0.249 + hd * (0.2 + 0.5 * i)", "w_held / 2 - 0.03"], "count": 2, "moves": "door", "material": "metal", "levels": [0, 0]},
   {"shape": "cyl", "let": [{"id": "y0", "is": "hb + (h - hc - hb) * i / ns"}], "size": ["(rb - (rb - rt) * ((y0) - hb) / (h - hb))", "(h - hc - hb) / ns + 0.001", "(rb - (rb - rt) * ((y0 + (h - hc - hb) / ns) - hb) / (h - hb))"], "at": [0, "y0", 0], "count": "form == 1 ? 0 : ns", "pick": "form + 4 * (i % 2)", "grain": "x", "material": ["body", "body", "signal_white", "metal", "body", "body", "safety_red", "metal"], "levels": [0, 2]},
   {"shape": "box", "size": ["rb * 2", "h - hc - hb", "rb * 2"], "at": [0, "hb - 0.001", 0], "taper": "rt2 / rb", "turn": [180, 0, 0], "when": "form == 1", "joined": true, "grain": "z", "material": "body", "levels": [0, 2]},
   {"shape": "cyl", "let": [{"id": "yk", "is": "hb + (h - hc - hb) * (i + 0.7) / (nk + 0.7)"}], "size": ["(rb - (rb - rt) * ((yk) - hb) / (h - hb)) + 0.012", 0.07, "(rb - (rb - rt) * ((yk) - hb) / (h - hb)) + 0.012"], "at": [0, "yk", 0], "count": "nk", "material": "metal", "levels": [0, 1], "when": "form == 0 || form == 3"},
@@ -49,7 +50,7 @@
   {"shape": "cyl", "size": ["rt2 - 0.02", 0.02, "rt2 - 0.02"], "at": [0, "h - 0.12", 0], "when": "form == 0 || form == 2 || form == 3", "material": "charcoal", "levels": [0, 2]},
   {"shape": "lathe", "points": [["rt2 - 0.03", "h - hc"], ["rt2", "h - hc"], ["rt2", "h"], ["rt2 - 0.03", "h"], ["rt2 - 0.03", "h - 0.3"]], "at": [0, 0, 0], "material": "metal", "levels": [0, 2], "when": "form == 3"},
   {"shape": "lathe", "points": [["rt2", "h * 0.7"], ["rt2 + 0.3", "h * 0.7"], ["rt2 + 0.3", "h * 0.7 + 0.05"], ["rt2", "h * 0.7 + 0.05"]], "at": [0, 0, 0], "material": "metal", "levels": [0, 1], "when": "form == 3"},
-  {"shape": "tube", "path": [["cos(i * 120 + 90) * (rt2 + 0.28)", "h * 0.7", "-sin(i * 120 + 90) * (rt2 + 0.28)"], ["cos(i * 120 + 90) * w * 0.485", 0.26, "-sin(i * 120 + 90) * w * 0.485"]], "at": [0, 0, 0], "radius": 0.012, "section": "square", "count": 3, "material": "steel", "levels": [0, 2], "when": "form == 3"},
+  {"shape": "tube", "path": [["cos(i * 120 + 90) * (rt2 + 0.28)", "h * 0.7", "-sin(i * 120 + 90) * (rt2 + 0.28)"], ["cos(i * 120 + 90) * w_held * 0.485", 0.26, "-sin(i * 120 + 90) * w_held * 0.485"]], "at": [0, 0, 0], "radius": 0.012, "section": "square", "count": 3, "material": "steel", "levels": [0, 2], "when": "form == 3"},
   {"shape": "tube", "path": [["cos(i * 90 + 45) * (rt2 + (form == 3 ? 0 : 0.1))", "h - 0.16", "sin(i * 90 + 45) * (rt2 + (form == 3 ? 0 : 0.1))"], ["cos(i * 90 + 45) * (rt2 + (form == 3 ? 0 : 0.1))", "h + 0.7", "sin(i * 90 + 45) * (rt2 + (form == 3 ? 0 : 0.1))"]], "at": [0, 0, 0], "radius": 0.011, "section": "square", "count": 4, "material": "copper", "levels": [0, 1]},
   {"shape": "tube", "path": [["rt2 + 0.14 + 0.09 * (form < 3)", "h - 0.1", 0], ["(rb - (rb - rt) * ((hb + 0.1) - hb) / (h - hb)) + 0.02", "hb + 0.05", 0]], "at": [0, 0, "rt2 * 0.2"], "radius": 0.008, "section": "square", "material": "copper", "levels": [0, 0]},
   {"shape": "cyl", "size": [0.05, 0.05, 0.05], "at": ["cos(i * 180) * (rt2 + 0.3)", "h - hc - 0.1", 0], "count": 2, "material": "graphite", "levels": [0, 1], "when": "h > 14"},
@@ -60,10 +61,13 @@
   {"shape": "box", "let": [{"id": "ys", "is": "hb + 0.4 + (h - hb - 1) * floor(i / 2) / nh"}], "size": [0.03, 0.04, 0.17], "at": ["(i % 2 == 0 ? -1 : 1) * 0.2", "ys", "-(rb - (rb - rt) * ((ys) - hb) / (h - hb)) - 0.085"], "count": "nh * 2 + 2", "material": "metal", "levels": [0, 0], "when": "ladder"},
   {"shape": "tube", "let": [{"id": "ys", "is": "hb + 2 + (h - hb - 2.4) * i / nh"}], "path": [[-0.2, 0, 0], [-0.35, 0, -0.2], [-0.25, 0, -0.56], [0.25, 0, -0.56], [0.35, 0, -0.2], [0.2, 0, 0]], "at": [0, "ys", "-(rb - (rb - rt) * ((ys) - hb) / (h - hb)) - 0.17"], "radius": 0.013, "section": "square", "count": "nh + 1", "material": "metal", "levels": [0, 0], "when": "ladder"},
   {"shape": "tube", "path": [["(i == 0 ? -0.25 : i == 1 ? 0.25 : i == 2 ? -0.35 : 0.35)", "hb + 2", "-(rb - (rb - rt) * ((hb + 2) - hb) / (h - hb)) - (i < 2 ? 0.73 : 0.37)"], ["(i == 0 ? -0.25 : i == 1 ? 0.25 : i == 2 ? -0.35 : 0.35)", "h - 0.4", "-(rb - (rb - rt) * ((h - 0.4) - hb) / (h - hb)) - (i < 2 ? 0.73 : 0.37)"]], "at": [0, 0, 0], "radius": 0.011, "section": "square", "count": 4, "material": "metal", "levels": [0, 1], "when": "ladder"},
-  {"shape": "box", "size": [0.5, 0.05, 0.4], "at": [0, "hb - 0.05", "-(rb - (rb - rt) * ((hb) - hb) / (h - hb)) - 0.3"], "material": "steel_tread", "levels": [0, 1], "when": "ladder"}
+  {"shape": "box", "size": [0.5, 0.05, 0.4], "at": [0, "hb - 0.05", "-(rb - (rb - rt) * ((hb) - hb) / (h - hb)) - 0.3"], "material": "steel_tread", "levels": [0, 1], "when": "ladder"},
+  {"shape": "tube", "path": [["(i == 0 ? -1 : 1) * 0.2", 0.03, "-w_held / 2 - 0.16"], ["(i == 0 ? -1 : 1) * 0.2", "hb", "-w_held / 2 - 0.16"]], "at": [0, 0, 0], "radius": 0.018, "section": "square", "count": "form < 3 ? 2 : 0", "material": "metal", "levels": [0, 1], "when": "ladder"},
+  {"shape": "box", "size": [0.4, 0.022, 0.022], "at": [0, "0.3 * (i + 1)", "-w_held / 2 - 0.16"], "count": "form < 3 ? floor((hb - 0.1) / 0.3) : 0", "hide": ["left", "right"], "material": "metal", "levels": [0, 0], "when": "ladder"},
+  {"shape": "box", "size": [0.03, 0.04, 0.18], "at": ["(i % 2 == 0 ? -1 : 1) * 0.2", "0.35 + (hb - 0.8) * floor(i / 2)", "-w_held / 2 - 0.09"], "count": "form < 3 ? 4 : 0", "material": "metal", "levels": [0, 0], "when": "ladder"}
  ],
  "moving": [
-  {"id": "door", "name": {"pt": "Porta de limpeza", "en": "Cleaning door"}, "kind": "hinge", "axis": [0, 1, 0], "at": ["-min(0.8, w * 0.36) / 2 + 0.01", 0, "w / 2 - 0.035"], "open": -110, "seconds": 1.2}
+  {"id": "door", "name": {"pt": "Porta de limpeza", "en": "Cleaning door"}, "kind": "hinge", "axis": [0, 1, 0], "at": ["-min(0.8, w_held * 0.36) / 2 + 0.01", 0, "w_held / 2 - 0.035"], "open": -110, "seconds": 1.2}
  ],
  "anchors": [
   {"id": "smoke", "kind": "surface", "at": [0, "h", 0], "face": 0}

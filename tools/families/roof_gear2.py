@@ -1,5 +1,6 @@
 """build.roof_gear: towers, antennas, machines and what people walk on. Written by roof_gear.py."""
 from roof_gear import *
+from limits import held
 
 LIT = lambda pt="Luz", en="Light", d=True: switch("lit", pt, en, d)
 hoop = lambda r, t, at, m, lv=MID, **k: lathe([[f"({r}) - {t}", -t], [f"({r}) + {t}", -t], [f"({r}) + {t}", t], [f"({r}) - {t}", t], [f"({r}) - {t}", -t]], at, m, lv, **k)
@@ -98,7 +99,7 @@ cell = recipe("cell_antenna", "Cell antenna", M + "sector panel of 1.30 to 2.00 
     [W(1.9, 1.3, 4, "Diâmetro da cabeça", "Head diameter", "r"), H(6, 3, 18), length("panel", "Altura do painel", "Panel height", 1.5, 1, 2.2, step=0.05), angle("tilt", "Inclinação dos painéis", "Downtilt", 4, 0, 12), switch("box_on", "Armário no pé", "Cabinet at the foot", True), LIT("Luz de topo", "Beacon"), stuff("skin", "Painéis e rádios", "Panels and radios", "alu_white", "paint metal"), METAL("galvanised", "Mastro e suportes", "Mast and brackets")],
     [# mast, foot, gussets, pegs
      cyl("rm", "h - 0.55", [0, 0.025, 0], "metal", ALL), box("rm * 2 + 0.36", 0.025, "rm * 2 + 0.36", [0, 0, 0], "metal", ALL, round=0.003), prism(0.012, [[0, 0], [0.15, 0], [0, 0.32]], ["(rm - 0.002) * cos(i * 90 + 45)", 0.025, "-(rm - 0.002) * sin(i * 90 + 45)"], "metal", MID, turn=[0, "i * 90 + 45", 0], count=4), cyl(0.014, 0.05, [f"{sx} * (rm + 0.12)", 0.02, f"{sz} * (rm + 0.12)"], "steel", NEAR, count=4), lying(0.009, 0.16, [f"{sx} * (rm + 0.07)", "0.6 + 0.3 * i", 0], "metal", NEAR, count="floor((yh - pn / 2 - 0.7) / 0.3)"), cyl("rm + 0.03", 0.04, [0, "(h - 0.55) * (i + 1) / nj", 0], "metal", MID, count="nj - 1", round=0.004),
-     tube(0.03, [["rm", "min(1.6, h * 0.35)", 0], ["min(w / 2 - 0.1, 1.2)", 0.02, 0]], [0, 0, 0], "metal", MID, turn=[0, "i * 120 + 90", 0], count=3), box(0.2, 0.014, 0.16, ["min(w / 2 - 0.1, 1.2) * cos(i * 120 + 90)", 0, "-min(w / 2 - 0.1, 1.2) * sin(i * 120 + 90)"], "metal", MID, turn=[0, "i * 120 + 90", 0], count=3),
+     tube(0.03, [["rm", "min(1.6, h * 0.35)", 0], ["min(w / 2 - 0.1, 1.2)", 0.02, 0]], [0, 0, 0], "metal", MID, turn=[0, "i * 120 + 270", 0], count=3), box(0.2, 0.014, 0.16, ["min(w / 2 - 0.1, 1.2) * cos(i * 120 + 270)", 0, "-min(w / 2 - 0.1, 1.2) * sin(i * 120 + 270)"], "metal", MID, turn=[0, "i * 120 + 270", 0], count=3),
      # the head: arms and a rail for each sector
      bar(0.03, [[0, 0, 0], [0, 0, "rh"]], [0, "yh + (i % 2 == 0 ? -1 : 1) * pn * 0.3", 0], "metal", MID, turn=[0, "floor(i / 2) * 120", 0], count=6), tube(0.024, [["-lf / 2", 0, "rh"], ["lf / 2", 0, "rh"]], [0, "yh + (i % 2 == 0 ? -1 : 1) * pn * 0.3", 0], "metal", ALL, turn=[0, "floor(i / 2) * 120", 0], count=6), cyl("rm + 0.02", 0.12, [0, "yh + (i == 0 ? -1 : 1) * pn * 0.3 - 0.06", 0], "metal", MID, count=2, round=0.006),
      # panels on their own pipes, radios behind
@@ -309,5 +310,7 @@ pergola = recipe("pergola_roof", "Roof pergola", M + "bioclimatic aluminium perg
     moving=[dict(id="blades", name=two("Lâminas", "Blades"), say=dict(pt=["Girar", "Voltar"], en=["Turn", "Back"]), kind="hinge", axis=[0, 0, 1], each="nl * nm", at=["xl0 + w / nm * floor(i / nl) + pitch * (i % nl + 0.5)", "yb", 0], open="lean < 45 ? lean - 90 : lean", seconds=2)],
     lights=[dict(at=["-w / 2 + w * (i + 0.5) / 3", "h - 0.28", 0], lumens=500, kelvin=3000, count=3, when="lit")],
     anchors=[anchor("shade", "stand", [0, 0, 0], 0), anchor("switch", "hand", ["w / 2 - 0.065", 1.15, "d / 2 - 0.2"], 180)], facts=[fact("area", "Área coberta", "Covered area", "w * d", "m2"), fact("blades", "Lâminas", "Blades", "nl * nm")])
+
+held(farol, "w", "max(w, h / 9)")  # a lighthouse is 4 to 9 times as high as wide
 
 MORE = [spire, farol, hatch, dish, antenna, cell, rotor, duct, chiller, tower, lift_h, helipad, flagpole, rod, walkway, pergola]

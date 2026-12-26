@@ -4,7 +4,7 @@
  "group": "build.structure",
  "place": "structure",
  "source": "ABNT NBR 7190: glued laminated timber with laminations of 25 to 45 mm, height of 1/15 to 1/20 of the span, camber of span/300",
- "box": ["w", "h + bend_", "d"],
+ "box": ["w", "h_held + bend_", "d"],
  "over": 0.03,
  "params": [
   {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 1, "max": 20, "step": 0.001, "default": 6, "handle": {"axis": "x", "still": "middle"}},
@@ -17,20 +17,21 @@
   {"id": "metal", "name": {"pt": "Ferragens", "en": "Steelwork"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black", "when": "shoes"}
  ],
  "let": [
+  {"id": "h_held", "is": "max(h, w / 22)"},
   {"id": "bend_", "is": "min(camber, w / 4)"},
-  {"id": "nl", "is": "clamp(round(h / ply), 3, 64)"},
-  {"id": "hl", "is": "h / nl"}
+  {"id": "nl", "is": "clamp(round(h_held / ply), 3, 64)"},
+  {"id": "hl", "is": "h_held / nl"}
  ],
  "parts": [
   {"shape": "box", "size": ["w", "hl - 0.0008", "d"], "at": [0, "hl * i", 0], "count": "bend_ < 0.02 ? nl : 0", "round": 0.0015, "grain": "x", "material": "wood", "levels": [0, 1]},
   {"shape": "prism", "size": ["d"], "points": [["-w / 2", "hl * i", 0, "-bend_"], ["w / 2", "hl * i"], ["w / 2", "hl * (i + 1) - 0.0008", 0, "bend_"], ["-w / 2", "hl * (i + 1) - 0.0008"]], "at": [0, 0, 0], "count": "bend_ >= 0.02 ? nl : 0", "grain": "x", "material": "wood", "levels": [0, 1]},
-  {"shape": "prism", "size": ["d"], "points": [["-w / 2", 0, 0, "-max(0.001, bend_)"], ["w / 2", 0], ["w / 2", "h", 0, "max(0.001, bend_)"], ["-w / 2", "h"]], "at": [0, 0, 0], "material": "wood", "levels": [2, 2]},
+  {"shape": "prism", "size": ["d"], "points": [["-w / 2", 0, 0, "-max(0.001, bend_)"], ["w / 2", 0], ["w / 2", "h_held", 0, "max(0.001, bend_)"], ["-w / 2", "h_held"]], "at": [0, 0, 0], "material": "wood", "levels": [2, 2]},
   {"shape": "box", "size": [0.16, 0.012, "d + 0.05"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.08)", -0.012, 0], "count": "shoes ? 2 : 0", "round": 0.002, "material": "metal", "levels": [0, 1]},
-  {"shape": "box", "size": [0.16, "min(0.18, h * 0.6)", 0.008], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.08)", 0, "(i < 2 ? -1 : 1) * (d / 2 + 0.004)"], "count": "shoes ? 4 : 0", "round": 0.0015, "material": "metal", "levels": [0, 1]},
-  {"shape": "cyl", "let": [{"id": "q", "is": "floor(i / 2)"}], "size": [0.011, "d + 0.036", 0.011], "at": ["(q == 0 ? -1 : 1) * (w / 2 - (i % 2 == 0 ? 0.045 : 0.115))", "min(0.18, h * 0.6) * 0.55 - d / 2 - 0.018", 0], "count": "shoes ? 4 : 0", "turn": [90, 0, 0], "material": "metal", "levels": [0, 0]}
+  {"shape": "box", "size": [0.16, "min(0.18, h_held * 0.6)", 0.008], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.08)", 0, "(i < 2 ? -1 : 1) * (d / 2 + 0.004)"], "count": "shoes ? 4 : 0", "round": 0.0015, "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "q", "is": "floor(i / 2)"}], "size": [0.011, "d + 0.036", 0.011], "at": ["(q == 0 ? -1 : 1) * (w / 2 - (i % 2 == 0 ? 0.045 : 0.115))", "min(0.18, h_held * 0.6) * 0.55 - d / 2 - 0.018", 0], "count": "shoes ? 4 : 0", "turn": [90, 0, 0], "material": "metal", "levels": [0, 0]}
  ],
  "facts": [
   {"id": "plies", "name": {"pt": "Lâminas", "en": "Laminations"}, "is": "nl", "unit": "count"},
-  {"id": "ratio", "name": {"pt": "Vão dividido pela altura", "en": "Span over depth"}, "is": "w / h", "unit": "count"}
+  {"id": "ratio", "name": {"pt": "Vão dividido pela altura", "en": "Span over depth"}, "is": "w / h_held", "unit": "count"}
  ]
 }

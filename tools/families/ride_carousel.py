@@ -84,17 +84,18 @@ def horse(*parts):
     return out
 
 
-through = lambda thick, points, m, lv=NEAR, z=0, y=0, **k: prism(thick, points, [0, y, z], m, lv, **k)
+LONG, TALL = 0.92, 0.81  # the outlines are drawn larger than the horse is: 1.65 m from fore hoof to hind hoof, 1.2 m from hoof to ear
+through = lambda thick, points, m, lv=NEAR, z=0, **k: prism(thick, [[R4(x * LONG), R4(y * TALL)] for x, y in points], [0, 0, z], m, lv, **k)
 eight = lambda x, y, r, n=8, first=0: [[R4(x + r * co(first + q * 360 / n)), R4(y + r * si(first + q * 360 / n))] for q in range(n)]
 SIDE = (0.1, -0.1)
 animals = [
     horse(through(0.33, evened(BODY, 13), COATS, NEAR, round=0.125, pick="i"), through(0.385, evened(BULGE, 12), COATS, round=0.135, pick="i"), through(0.175, evened(NECK, 9), COATS, NEAR, round=0.065, pick="i"), through(0.155, HEAD, COATS, NEAR, round=0.045, pick="i"), through(0.16, MOUTH, "enamel_red"),
           *[through(0.095, leg, COATS, NEAR, z, round=0.032, pick="i") for leg, z in zip(FORE + HIND, SIDE * 2)], *[through(0.1, hoof, "hoof_dark", NEAR, z) for hoof, z in zip(HOOVES, SIDE * 2)],
-          through(0.172, MANE, HAIR, NEAR, pick="i"), through(0.1, TAIL, HAIR, NEAR, pick="i"), prism(0.04, EARS, [-0.195, 0, 0], COATS, NEAR, turn=[0, 90, 0], pick="i"),
+          through(0.172, MANE, HAIR, NEAR, pick="i"), through(0.1, TAIL, HAIR, NEAR, pick="i"), prism(0.04, [[x, R4(y * TALL)] for x, y in EARS], [-0.185, 0, 0], COATS, NEAR, turn=[0, 90, 0], pick="i"),
           through(0.164, eight(-0.378, 0.634, 0.02, 6), "hoof_dark"), through(0.166, limb((-0.3, 0.75, 0.034), (-0.29, 0.6, 0.034), (-0.38, 0.5, 0.034), (-0.475, 0.44, 0.034), (-0.505, 0.58, 0.034)), "enamel_red"),
           through(0.392, TRIM, "fair_gold"), through(0.404, CLOTH, CLOTHS, MID, round=0.05, pick="i + row"), through(0.424, SADDLE, "enamel_red", round=0.09), through(0.392, LEAF, "fair_gold")),
     # its pole up to the crank, the rod below into the slot of the deck, the plank for the feet
-    horse(part("cyl", "twist_brass", MID, (0, 0.2, 0), size=[0.028, "yk - hb - 0.2", 0.028], fit=True), rod(0.02, [[0, "0 - (hb - dk) - 0.22", 0], [0, -0.2, 0]], "graphite", lv=NEAR, sides=3), box(0.3, 0.022, 0.62, [0, -0.36, 0], "enamel_red", NEAR), through(0.26, SHAPE, COATS, [1, 1], pick="i"), through(0.3, SHADE, COATS, FAR, pick="i"))]
+    horse(part("cyl", "twist_brass", MID, (0, 0.14, 0), size=[0.028, "yk - hb - 0.14", 0.028], fit=True), rod(0.02, [[0, "0 - (hb - dk) - 0.22", 0], [0, -0.2, 0]], "graphite", lv=NEAR, sides=3), box(0.3, 0.022, 0.62, [0, -0.27, 0], "enamel_red", NEAR), through(0.26, SHAPE, COATS, [1, 1], pick="i"), through(0.3, SHADE, COATS, FAR, pick="i"))]
 
 # ------------------------------------------------------------------ round the ride, one thing to a section
 bays = lambda parts, r, y, off=0.0, many=1, id="spin": ring(f"{many} * ns", f"(k + {off}) * 360 / ({many} * ns)", r, y, parts, id)
@@ -135,7 +136,7 @@ def lettered(text, bay):
 
 def crest(rise, grow, m, lift, lv):
     """Half a section of the crest, from the dip at its left to the peak at its right or the other way round; x in widths of the facet."""
-    top = [[0.5, 0.9, 0, 0.05], [0.12, 0.73, 0, -0.045], [-0.3, 0.5, 0, 0.0], [-0.5, 0.47]] if rise else [[0.5, 0.47], [0.3, 0.5, 0, -0.045], [-0.12, 0.73, 0, 0.05], [-0.5, 0.9]]
+    top = [[0.5, 0.77, 0, 0.045], [0.12, 0.64, 0, -0.04], [-0.3, 0.46, 0, 0.0], [-0.5, 0.43]] if rise else [[0.5, 0.43], [0.3, 0.46, 0, -0.04], [-0.12, 0.64, 0, 0.045], [-0.5, 0.77]]
     return prism(0.03, [[0, 0], ["fw", 0], *[[f"{R4(x + 0.5)} * fw", R4(y + grow), *more] for x, y, *more in top]], ["-0.5 * fw", 0, lift], m, lv, fit=True)
 
 
@@ -149,10 +150,10 @@ boards = [
     bays([prism(0.05, PALM, [0, 0, 0.02], "fair_gold", NEAR)], "rb", "yb", 0.5),
     # crest: a facet to each side of a panel's middle
     *[bays([crest(rise, 0, "pd", 0, MID), crest(rise, 0.035, "fair_gold", -0.015, NEAR)], "rb * cos(90 / ns) - 0.01", "yb + 0.78", 0.75 if rise else 0.25) for rise in (True, False)],
-    bays([prism(0.06, eight(0, 0.55, 0.22, 12), [0, 0, 0.03], "enamel_blue", NEAR), prism(0.08, star(0.55, 0.2), [0, 0, 0.035], "fair_gold", NEAR)], "rb", "yb + 0.78"),
+    bays([prism(0.06, eight(0, 0.48, 0.2, 12), [0, 0, 0.03], "enamel_blue", NEAR), prism(0.08, star(0.48, 0.18), [0, 0, 0.035], "fair_gold", NEAR)], "rb", "yb + 0.78"),
     # droppers, and the rows of lamps over them and at the foot of the crest
     bays([prism(0.03, [[f"{x} * fw", y] for x, y in DROP], [0, 0, -0.03], "fair_gold", NEAR)], "rb * cos(90 / ns)", "yb - 0.06", 0.5, 2),
-    spins(lathe([["rb - 0.01", 0.78], ["rb - 0.01", 1.48]], [0, "yb", 0], "pd", FAR), lathe([["rb - 0.02", -0.14], ["rb - 0.02", 0.0]], [0, "yb", 0], "fair_gold", [1, 1]), circle("rb + 0.085", "yb + 0.02", "right", n=36), circle("rb + 0.085", "yb + 0.74", "right", n=36, lv=NEAR), circle("rb - 0.12", "yb - 0.02", "down", n=36, lv=NEAR))]
+    spins(lathe([["rb - 0.01", 0.78], ["rb - 0.01", 1.38]], [0, "yb", 0], "pd", FAR), lathe([["rb - 0.02", -0.14], ["rb - 0.02", 0.0]], [0, "yb", 0], "fair_gold", [1, 1]), circle("rb + 0.085", "yb + 0.02", "right", n=36), circle("rb + 0.085", "yb + 0.74", "right", n=36, lv=NEAR), circle("rb - 0.12", "yb - 0.02", "down", n=36, lv=NEAR))]
 
 # ------------------------------------------------------------------ under the canvas: swifts, ring beams with lamps, cranks; and the canvas itself
 RT = 0.95  # the lantern on top
@@ -210,16 +211,16 @@ def kiosk(px, pz, face, sign, wall="pc", trim="pa", roofs=("canvas_b", "canvas_a
 
 
 FULL = R4(32 * math.sin(math.pi / 16))  # the way round a circle of sixteen sides, its radius 1
-carousel = recipe("carousel", "Carousel", "Market sizes: travelling gallopers of 12 to 16 m in diameter and 7 to 9 m high, 9 to 12 sections of three horses abreast and two chariots, horse of 1.7 m that rises and falls 30 to 40 cm on a crank, deck at 55 cm in two steps, one turn in 10 to 13 s", ["w", "h", "w"],
+carousel = recipe("carousel", "Carousel", "Market sizes: travelling gallopers of 12 to 16 m in diameter and 7 to 9 m high, 9 to 12 sections of three horses abreast and two chariots, horse of 1.6 m that rises and falls 30 to 40 cm on a crank, deck at 55 cm in two steps, one turn in 10 to 13 s", ["w", "h", "w"],
     [length("w", "Diâmetro com o degrau", "Diameter with the step", 13.7, 12, 15, "r"), length("h", "Altura", "Height", 7.8, 7.2, 9, "y"), length("rc_", "Meia altura do galope", "Half the height of the gallop", 0.17, 0.1, 0.2), PAINT("pa", "Testeira e carruagens", "Rounding boards and chariots", "enamel_red"), PAINT("pb", "Fundo do letreiro", "Ground of the lettering", "paint_ivory"), PAINT("pd", "Coroa", "Crest", "crest_sage"), PAINT("pc", "Painéis do centro", "Middle panels", "scroll_ivory"), PAINT("steps", "Degraus", "Steps", "checks_red"), TARP("canvas_a", "Lona", "Canvas", "canvas_red"), TARP("canvas_b", "Listras da lona", "Stripes of the canvas", "canvas_yellow"), switch("lit", "Lâmpadas", "Bulbs", True), switch("booth", "Bilheteria", "Pay box", True)],
     [deck, animals, seated(chariot()), boards, over_head, middle, on("booth", kiosk(PX, PZ, "45", "TICKETS"))],
-    dict(rd="round((w / 2 - 0.5) * 23.271) / 23.271", rs="rd + 9 / 23.271", dk="0.555", rb="rd + 0.36", yb="3.72 + (h - 7.8) * 0.3", yt="h - 1.75", yk="yb + 0.36", hb="dk + 1.03", r0="rd - 0.66", ns="clamp(floor((r0 - 1.84) * 3.2), 9, 12)", nh="3 * ns - 4", sb_="1 + floor(ns / 2)", rc="clamp(r0 - 1.84 - 1.35, 1.6, 2.6)", cw="rc * 0.8284", wt=f"yb + 0.05 - dk - {T1}", fw="2 * rb * tan(90 / ns)"),
+    dict(rd="round((w / 2 - 0.5) * 23.271) / 23.271", rs="rd + 9 / 23.271", dk="0.555", rb="rd + 0.36", yb="3.72 + (h - 7.8) * 0.3", yt="h - 1.75", yk="yb + 0.36", hb="dk + 0.84", r0="rd - 0.66", ns="clamp(floor((r0 - 1.84) * 3.2), 9, 12)", nh="3 * ns - 4", sb_="1 + floor(ns / 2)", rc="clamp(r0 - 1.84 - 1.35, 1.6, 2.6)", cw="rc * 0.8284", wt=f"yb + 0.05 - dk - {T1}", fw="2 * rb * tan(90 / ns)"),
     over=0.12, loose=True, clear=dict(front=1.5, back=1.5, left=1.5, right=1.5),
     moving=[dict(id="spin", name=two("Girar", "Turn"), kind="hinge", axis=[0, 1, 0], at=[0, 0, 0], open=-360, seconds=11.5, loop=True),
             dict(id="crank", **{"with": "spin"}, name=two("Virabrequins", "Cranks"), kind="hinge", axis=[f"sin({AT('i')})", 0, f"cos({AT('i')})"], at=[0, "yk", 0], each="ns", open=360, seconds=2.8, loop=True, on="spin"),
             dict(id="horse", **{"with": "spin"}, name=two("Cavalos galopando", "Horses galloping"), kind="track", axis=[0, 1, 0], each="nh", at=[0, 0, 0], path=[[f"rc_ * {co(q * 22.5)} * cos({AT(SEC('i'))})", f"rc_ * {si(q * 22.5)}", f"0 - rc_ * {co(q * 22.5)} * sin({AT(SEC('i'))})"] for q in range(17)], start=f"{PHASE(ROW('i'), SEC('i'))} % 360 / 360 * {FULL} * rc_", span=0.02, open=f"{FULL} * rc_", level=True, seconds=2.8, loop=True, on="spin")],
     lights=[dict(moves="spin", at=["rb * 0.6 * sin(i * 90 + 30)", "yb - 0.35", "rb * 0.6 * cos(i * 90 + 30)"], count=4, lumens=2600, kelvin=2700, when="lit"), dict(moves="spin", at=["(rb + 2.2) * sin(i * 72)", "yb + 0.3", "(rb + 2.2) * cos(i * 72)"], count=5, lumens=2600, kelvin=2900, when="lit"), dict(at=[PX, 1.9, PZ], lumens=500, kelvin=3000, when="lit && booth")],
-    anchors=[anchor("ride", "sit", [f"(r0 - 0.92 * {ROW('i')}) * sin({AT(SEC('i'))})", "hb + 0.27", f"(r0 - 0.92 * {ROW('i')}) * cos({AT(SEC('i'))})"], f"{AT(SEC('i'))} - 90", count="nh"), anchor("way_in", "stand", [0, "dk", "rd - 0.25"], 180), anchor("operator", "stand", [PX, 0.12, PZ], 45)],
+    anchors=[anchor("ride", "sit", [f"(r0 - 0.92 * {ROW('i')}) * sin({AT(SEC('i'))})", "hb + 0.2", f"(r0 - 0.92 * {ROW('i')}) * cos({AT(SEC('i'))})"], f"{AT(SEC('i'))} - 90", count="nh"), anchor("way_in", "stand", [0, "dk", "rd - 0.25"], 180), anchor("operator", "stand", [PX, 0.12, PZ], 45)],
     facts=[fact("horses", "Cavalos", "Horses", "nh"), fact("seats", "Lugares", "Seats", "nh + 8"), fact("sections", "Seções", "Sections", "ns"), fact("deck", "Altura do piso", "Height of the deck", "dk", "m")])
 
 if __name__ == "__main__":

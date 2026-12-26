@@ -27,7 +27,7 @@
   {"id": "sl", "is": "(w - 2 - over_) / spans"},
   {"id": "rise_", "is": "clamp(sl * 0.026, 0.3, 1.1)"},
   {"id": "joints", "is": "clamp(round(sl / 5.5), 4, 8)"},
-  {"id": "drops", "is": "clamp(round(arm_ / max(gap, w / 46)), 4, 64)"},
+  {"id": "drops", "is": "clamp(round(arm_ / max(gap, w / 40)), 4, 56)"},
   {"id": "yn", "is": "min(1.7, h - 1.5)"},
   {"id": "rungs", "is": "round((yp - 0.55) / 0.3)"}
  ],

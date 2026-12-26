@@ -126,7 +126,7 @@ tower = still(
 FRONT = ZA + 0.25 + 0.06  # the face of the white boards
 LAST = FRONT + 0.012
 COLOURS = ["bulbs_red", "bulbs_warm", "bulbs_blue", "bulbs_white"]
-STAR = (("bulbs_red", 0.92, 0.56), ("bulbs_warm", 0.7, 0.5), ("bulbs_blue", 0.44, 0.5), ("bulbs_white", 0.2, 0.6))
+STAR = (("bulbs_red", 0.81, 0.56), ("bulbs_warm", 0.62, 0.5), ("bulbs_blue", 0.44, 0.5), ("bulbs_white", 0.2, 0.6))
 low = "(0.54 - y * 0.14 / drop)"  # half the width of the lower arm, y below the axle
 chevron = lambda w: [[0, -0.06], [w, f"{w} - 0.06"], [w, f"{w} + 0.3"], [0, 0.3], [f"0 - {w}", f"{w} + 0.3"], [f"0 - {w}", f"{w} - 0.06"]]
 hexagon = lambda g: [[-0.4 - g * 0.41, -0.62 - g], [0.4 + g * 0.41, -0.62 - g], [0.7 + g, -0.3 - g * 0.41], [0.7 + g, 0.3 + g * 0.41], [0.4 + g * 0.41, 0.62 + g], [-0.4 - g * 0.41, 0.62 + g], [-0.7 - g, 0.3 + g * 0.41], [-0.7 - g, -0.3 - g * 0.41]]
@@ -136,8 +136,8 @@ arms = arm(
     [[box(2 * w + 0.16, 0.12, 0.54, [0, f"{y} - 0.06", ZA - 0.03], "arm", NEAR, round=0.006), box(0.05, 0.18, 0.05, [f"(k % 2 == 0 ? -1 : 1) * {w + 0.045}", f"{y} - 0.09", f"{ZA} + (floor(k / 2) - 0.5) * 0.3"], "steel", NEAR, count=4)] for y, w in (("0 - drop * 0.5", 0.47),)],
     tube(0.022, [[0.12, -0.7, ZA - 0.28], [0.12, "1.2 - drop", ZA - 0.28]], [0, 0, 0], "rubber", NEAR), drum(0.6, 0.3, 0, 0, ZA - 0.38, "arm", MID, round=0.02), box(0.05, 0.05, 0.03, ["0.52 * cos(k * 45)", "0.52 * sin(k * 45) - 0.025", ZA - 0.545], "steel", NEAR, count=8, turn=[0, 0, "k * 45"]),
     # the hub: a disc with nested stars, a painted rim, bulbs round it
-    drum(1.09, 0.16, 0, 0, FRONT, "enamel_cream", ALL), lathe([[1.06, -0.1], [1.14, -0.11], [1.19, -0.04], [1.19, 0.05], [1.13, 0.11], [1.07, 0.1]], [0, 0, FRONT], "pa", MID, turn=[90, 0, 0]), [slab(0.01, star(r, inner, 10), 0, FRONT + 0.086 + 0.006 * q, m, ALL if q == 0 else MID, fit=True, when="lit") for q, (m, r, inner) in enumerate(STAR)],
-    bulbs(0.36, ["0.99 * cos(k * 360 / 17)", "0.99 * sin(k * 360 / 17) - 0.18", FRONT + 0.09], "bulbs_warm", MID, count=17, turn=[0, 0, "k * 360 / 17"]),
+    drum(0.98, 0.16, 0, 0, FRONT, "enamel_cream", ALL), lathe([[0.95, -0.1], [1.02, -0.11], [1.07, -0.04], [1.07, 0.05], [1.01, 0.11], [0.96, 0.1]], [0, 0, FRONT], "pa", MID, turn=[90, 0, 0]), [slab(0.01, star(r, inner, 10), 0, FRONT + 0.086 + 0.006 * q, m, ALL if q == 0 else MID, fit=True, when="lit") for q, (m, r, inner) in enumerate(STAR)],
+    bulbs(0.36, ["0.88 * cos(k * 24)", "0.88 * sin(k * 24) - 0.18", FRONT + 0.09], "bulbs_warm", MID, count=15, turn=[0, 0, "k * 24"]),
     # boards and bulbs down the arm and up the arm
     slab(0.06, [["0 - 0.42 - 0.056 / drop", "0.4 - drop"], ["0.42 + 0.056 / drop", "0.4 - drop"], ["0.56 - 0.126 / drop", -0.9], ["0.126 / drop - 0.56", -0.9]], 0, FRONT - 0.03, "enamel_cream", ALL), slab(0.06, [["0.09 / hx - 0.56", 0.9], ["0.56 - 0.09 / hx", 0.9], [0.46, "hx - 0.5"], [-0.46, "hx - 0.5"]], 0, FRONT - 0.03, "enamel_cream", ALL),
     bulbs(odd("drop - 1.55"), ["(k == 0 ? -1 : 1) * (0.54 - (drop + 0.6) / 2 * 0.14 / drop - 0.055)", f"0 - (drop + 0.6) / 2 - {odd('drop - 1.55')} / 2", LAST], "bulbs_warm", ALL, count=2, turn=[0, 0, "(k == 0 ? 1 : -1) * atan2(0.14, drop)"]),

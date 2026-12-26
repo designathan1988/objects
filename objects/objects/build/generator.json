@@ -54,7 +54,7 @@
   {"shape": "cyl", "size": ["ed * 0.24", "el * 0.45", "ed * 0.24"], "at": ["ex + el * 0.1", "hb + 0.13 + eh * 0.92 - el * 0.225", "-ed * 0.42"], "turn": [0, 0, 90], "round": 0.006, "material": "graphite", "levels": [0, 1]},
   {"shape": "box", "size": ["el * 0.16", "eh * 0.2", "ed * 0.12"], "at": ["ex + el * 0.1", "hb + 0.13 + eh * 0.6", "-ed * 0.33"], "material": "graphite", "levels": [0, 1]},
   {"shape": "cyl", "size": [0.045, 0.13, 0.045], "at": ["ex + el * (0.18 + 0.14 * i)", "hb + 0.17", "ed / 2 + 0.03"], "count": 2, "round": 0.006, "material": ["plastic_white", "safety_yellow"], "levels": [0, 0]},
-  {"shape": "box", "size": [0.1, "eh * 0.95", "dr"], "at": ["rx", "hb + 0.03", 0], "round": 0.006, "material": "graphite", "levels": [0, 1]},
+  {"shape": "box", "size": [0.1, "eh * 0.95 + 0.04", "dr"], "at": ["rx", "hb - 0.01", 0], "round": 0.006, "material": "graphite", "levels": [0, 1]},
   {"shape": "box", "size": [0.006, "eh * 0.8", "dr - 0.1"], "at": ["rx - 0.052", "hb + 0.1", 0], "material": "shadow_gap", "levels": [0, 1]},
   {"shape": "box", "size": [0.005, 0.006, "dr - 0.1"], "at": ["rx - 0.055", "hb + 0.1 + eh * 0.8 * (i + 0.5) / 14", 0], "count": 14, "material": "alu_natural", "levels": [0, 0]},
   {"shape": "cyl", "size": ["eh * 0.36", 0.06, "eh * 0.36"], "at": ["rx + 0.07", "hb + 0.03 + eh * 0.475 - 0.03", 0], "turn": [0, 0, 90], "material": "base", "levels": [0, 1]},

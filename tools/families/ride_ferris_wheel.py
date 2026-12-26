@@ -104,7 +104,7 @@ KNEE = 3.2  # where a leg stands on its base tower
 
 def leg(s, w):
     """One box girder in the plane z = w ZL, from its base tower at x = s fx to the axle: a web set back between two flanges, lamps down its face."""
-    top, foot = 0.36, 0.52
+    top, foot = 0.29, 0.39
     pts = lambda a, b, c, d: [[f"{s} * (fx - {foot} * {a})", KNEE], [f"{s} * (fx - {foot} * {b})", KNEE], [f"{s} * (0.55 - {top} * {d})", "yh"], [f"{s} * (0.55 - {top} * {c})", "yh"]]
     quad_ = lambda *q: pts(*q) if s < 0 else [pts(*q)[k] for k in (1, 0, 3, 2)]
     z = w * ZL

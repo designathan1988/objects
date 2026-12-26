@@ -4,7 +4,7 @@
  "group": "build.roof_gear",
  "place": "roof",
  "source": "Market sizes: coastal lighthouse with a tower of 10 to 40 m, base of 4 to 9 m, gallery with a guardrail of 1.10 m, lantern of 2 to 4 m with glass on 10 to 16 sides, lens that turns in 5 to 20 s",
- "box": ["w", "h", "w"],
+ "box": ["w_held", "h", "w_held"],
  "over": 0.68,
  "loose": true,
  "params": [
@@ -19,11 +19,12 @@
   {"id": "stone", "name": {"pt": "Base e galeria", "en": "Base and gallery"}, "type": "material", "kinds": ["stone"], "default": "concrete_fair"}
  ],
  "let": [
-  {"id": "rb", "is": "min(w / 2 - 0.28, h * 0.2)"},
+  {"id": "w_held", "is": "max(w, h / 9)"},
+  {"id": "rb", "is": "min(w_held / 2 - 0.28, h * 0.2)"},
   {"id": "rk", "is": "rb * 0.64"},
   {"id": "hl", "is": "clamp(h * 0.24, 3.6, 7)"},
   {"id": "ht", "is": "h - hl"},
-  {"id": "rg", "is": "rk + clamp(w * 0.14, 0.5, 0.9)"},
+  {"id": "rg", "is": "rk + clamp(w_held * 0.14, 0.5, 0.9)"},
   {"id": "rl", "is": "rk * 0.78"},
   {"id": "hd", "is": "min(rl * 0.8, hl * 0.22)"},
   {"id": "vv", "is": "min(rl, 1.2)"},
@@ -34,9 +35,9 @@
   {"id": "nl", "is": "clamp(round(rl * 6.28 / 0.6), 8, 20)"}
  ],
  "parts": [
-  {"shape": "cyl", "size": ["w / 2", 0.3, "w / 2"], "at": [0, 0, 0], "round": 0.03, "material": "stone", "levels": [0, 1]},
-  {"shape": "cyl", "size": ["w / 2 - 0.1", 0.22, "w / 2 - 0.1"], "at": [0, 0.3, 0], "material": "stone", "levels": [0, 1]},
-  {"shape": "box", "size": ["1.5 + 0.2 * i", "0.16 * (3 - i)", 0.6], "at": [0, 0, "w / 2 + 0.27 * i - 0.2"], "count": 3, "joined": true, "material": "stone", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["w_held / 2", 0.3, "w_held / 2"], "at": [0, 0, 0], "round": 0.03, "material": "stone", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["w_held / 2 - 0.1", 0.22, "w_held / 2 - 0.1"], "at": [0, 0.3, 0], "material": "stone", "levels": [0, 1]},
+  {"shape": "box", "size": ["1.5 + 0.2 * i", "0.16 * (3 - i)", 0.6], "at": [0, 0, "w_held / 2 + 0.27 * i - 0.2"], "count": 3, "joined": true, "material": "stone", "levels": [0, 1]},
   {"shape": "cyl", "size": ["lerp(rb, rk, i / bands)", "(ht - 0.5) / bands", "lerp(rb, rk, (i + 1) / bands)"], "at": [0, "0.5 + (ht - 0.5) * i / bands", 0], "grain": "x", "pick": "i", "count": "bands", "material": ["body", "band"], "levels": [0, 2]},
   {"shape": "box", "size": [1.24, 2.4, 0.7], "at": [0, 0.5, "rb - 0.25"], "round": 0.02, "material": "stone", "levels": [0, 2]},
   {"shape": "box", "size": [1.5, 0.3, 0.9], "at": [0, 2.9, "rb - 0.24"], "taper": 0.6, "turn": [180, 0, 0], "hide": ["top"], "material": "tile", "levels": [0, 2]},
@@ -78,7 +79,7 @@
   {"at": [0, "yo", 0], "lumens": 9000, "kelvin": 4000, "when": "lit"}
  ],
  "anchors": [
-  {"id": "enter", "kind": "walk", "at": [0, 0, "w / 2 + 0.9"], "face": 180},
+  {"id": "enter", "kind": "walk", "at": [0, 0, "w_held / 2 + 0.9"], "face": 180},
   {"id": "gallery", "kind": "stand", "at": [0, "ht + 0.16", "(rg + rl) / 2"], "face": 0}
  ],
  "facts": [

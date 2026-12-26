@@ -1,5 +1,6 @@
 """build.structure: beams, slabs and frames. Written by structure.py."""
 from structure import *
+from limits import held
 
 SPAN = lambda d, lo, hi: X(d, lo, hi, "Comprimento", "Length")
 BREADTH = lambda d, lo, hi: Z(d, lo, hi, "Largura", "Width")
@@ -85,5 +86,14 @@ pilotis = recipe("pilotis_frame", "Pilotis", C + "columns every 4 to 7 m, floor-
     [box("w", "min(0.2, t)", "d", [0, "h - min(0.2, t)", 0], "body", ALL, round=RB, joined=True), box("w - 2 * ov + size", "t - 0.2", "min(size, 0.3)", [0, "h - t", "-d / 2 + ov + pz * i"], "body", ALL, count="t > 0.25 ? nz : 0", hide="top", joined=True), box("min(size, 0.3)", "t - 0.2", "d - 2 * ov + size", ["-w / 2 + ov + px * i", "h - t + 0.0005", 0], "body", ALL, count="t > 0.25 ? nx : 0", hide="top", joined=True),
      cyl("size / 2", "h - t", ["-w / 2 + ov + px * (i % nx)", 0, "-d / 2 + ov + pz * floor(i / nx)"], "shaft", MID, count="kind == 0 ? nx * nz : 0", hide="top bottom", grain="y"), box("size * 0.9", "h - t", "size * 0.9", ["-w / 2 + ov + px * (i % nx)", 0, "-d / 2 + ov + pz * floor(i / nx)"], "shaft", FAR, count="kind == 0 ? nx * nz : 0", hide="top bottom", grain="y"), box("kind == 1 ? size : 0.22", "h - t", "kind == 1 ? size : size * 2.2", ["-w / 2 + ov + px * (i % nx)", 0, "-d / 2 + ov + pz * floor(i / nx)"], "shaft", ALL, count="kind > 0 ? nx * nz : 0", round=RB, hide="top bottom", grain="y")],
     dict(ov="max(kind == 2 ? size * 1.2 : size * 0.6, min(over_, min(w, d) * 0.25))", nx="max(2, min(5, round((w - 2 * ov) / gap) + 1))", nz="max(2, min(5, round((d - 2 * ov) / gap) + 1))", px="(w - 2 * ov) / (nx - 1)", pz="(d - 2 * ov) / (nz - 1)"), anchors=[anchor("top", "surface", [0, "h", 0]), anchor("under", "stand", [0, 0, 0], 0)], facts=[fact("columns", "Pilares", "Columns", "nx * nz"), fact("area", "Área coberta", "Covered area", "w * d", "m2")])
+# no shallower than its span allows
+held(beam, "h", "max(h, w / 20)")
+held(edge, "h", "max(h, w / 25)")
+held(ibeam, "h", "max(h, w / 25)")
+held(glulam, "h", "max(h, w / 22)")
+held(truss, "h", "max(h, w / 20)")
+held(lintel, "h", "max(h, w / 16)")
+held(canti, "h", "max(h, d / 9)")
+
 import structure3  # noqa: E402  (it needs what is above)
 MORE = [beam, ibeam, glulam, truss, edge, lintel, sillb, plate, hole, ribbed, precast, canti, mezz, pilotis, *structure3.MORE]

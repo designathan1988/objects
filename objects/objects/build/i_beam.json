@@ -4,7 +4,7 @@
  "group": "build.structure",
  "place": "structure",
  "source": "ABNT NBR 8800: W section of 15 to 61 cm, height of 1/20 to 1/25 of the span; cellular beam with holes of 60 to 70% of the height",
- "box": ["w", "h", "d"],
+ "box": ["w", "h_held", "d"],
  "params": [
   {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 0.5, "max": 18, "step": 0.001, "default": 5, "handle": {"axis": "x", "still": "middle"}},
   {"id": "h", "name": {"pt": "Altura da viga", "en": "Beam depth"}, "type": "length", "unit": "m", "min": 0.1, "max": 1.2, "step": 0.001, "default": 0.3, "handle": {"axis": "y", "still": "floor"}},
@@ -15,25 +15,26 @@
   {"id": "metal", "name": {"pt": "Aço", "en": "Steel"}, "type": "material", "kinds": ["metal", "paint"], "default": "lacquer_graphite"}
  ],
  "let": [
-  {"id": "tf", "is": "clamp(h * 0.045, 0.008, 0.03)"},
-  {"id": "tw", "is": "clamp(h * 0.026, 0.005, 0.018)"},
-  {"id": "nc", "is": "max(1, min(40, floor(w / (h * 0.95))))"},
+  {"id": "h_held", "is": "max(h, w / 25)"},
+  {"id": "tf", "is": "clamp(h_held * 0.045, 0.008, 0.03)"},
+  {"id": "tw", "is": "clamp(h_held * 0.026, 0.005, 0.018)"},
+  {"id": "nc", "is": "max(1, min(40, floor(w / (h_held * 0.95))))"},
   {"id": "pc", "is": "w / nc"},
-  {"id": "nr", "is": "max(1, round(w / max(0.6, h * 2)))"},
+  {"id": "nr", "is": "max(1, round(w / max(0.6, h_held * 2)))"},
   {"id": "pr", "is": "w / nr"}
  ],
  "parts": [
-  {"shape": "box", "size": ["w", "tf", "d"], "at": [0, "i == 0 ? 0 : h - tf", 0], "count": 2, "round": 0.0015, "grain": "x", "material": "metal", "levels": [0, 2]},
-  {"shape": "box", "size": ["w", "h - 2 * tf", "tw"], "at": [0, "tf", 0], "when": "web == 0", "hide": ["top", "bottom"], "grain": "x", "material": "metal", "levels": [0, 2]},
-  {"shape": "prism", "size": ["tw"], "points": [["-pc / 2", "-(h / 2 - tf)"], ["pc / 2", "-(h / 2 - tf)"], ["pc / 2", "h / 2 - tf"], ["-pc / 2", "h / 2 - tf"]], "at": ["-w / 2 + pc * (i + 0.5)", "h / 2", 0], "count": "web == 1 ? nc : 0", "holes": [[["h * 0.31 * 0.9808", "h * 0.31 * 0.1951"], ["h * 0.31 * 0.8315", "h * 0.31 * 0.5556"], ["h * 0.31 * 0.5556", "h * 0.31 * 0.8315"], ["h * 0.31 * 0.1951", "h * 0.31 * 0.9808"], ["h * 0.31 * -0.1951", "h * 0.31 * 0.9808"], ["h * 0.31 * -0.5556", "h * 0.31 * 0.8315"], ["h * 0.31 * -0.8315", "h * 0.31 * 0.5556"], ["h * 0.31 * -0.9808", "h * 0.31 * 0.1951"], ["h * 0.31 * -0.9808", "h * 0.31 * -0.1951"], ["h * 0.31 * -0.8315", "h * 0.31 * -0.5556"], ["h * 0.31 * -0.5556", "h * 0.31 * -0.8315"], ["h * 0.31 * -0.1951", "h * 0.31 * -0.9808"], ["h * 0.31 * 0.1951", "h * 0.31 * -0.9808"], ["h * 0.31 * 0.5556", "h * 0.31 * -0.8315"], ["h * 0.31 * 0.8315", "h * 0.31 * -0.5556"], ["h * 0.31 * 0.9808", "h * 0.31 * -0.1951"]]], "material": "metal", "levels": [0, 0]},
-  {"shape": "prism", "size": ["tw"], "points": [["-pc / 2", "-(h / 2 - tf)"], ["pc / 2", "-(h / 2 - tf)"], ["pc / 2", "h / 2 - tf"], ["-pc / 2", "h / 2 - tf"]], "at": ["-w / 2 + pc * (i + 0.5)", "h / 2", 0], "count": "web == 2 ? nc : 0", "holes": [[["h * 0.31 * 1.0000", "h * 0.31 * 0.0000"], ["h * 0.31 * 0.5000", "h * 0.31 * 0.8660"], ["h * 0.31 * -0.5000", "h * 0.31 * 0.8660"], ["h * 0.31 * -1.0000", "h * 0.31 * 0.0000"], ["h * 0.31 * -0.5000", "h * 0.31 * -0.8660"], ["h * 0.31 * 0.5000", "h * 0.31 * -0.8660"]]], "material": "metal", "levels": [0, 1]},
-  {"shape": "box", "size": ["w", "h - 2 * tf", "tw"], "at": [0, "tf", 0], "when": "web > 0", "hide": ["top", "bottom"], "material": "metal", "levels": [2, 2]},
-  {"shape": "prism", "size": ["tw"], "points": [["-pc / 2", "-(h / 2 - tf)"], ["pc / 2", "-(h / 2 - tf)"], ["pc / 2", "h / 2 - tf"], ["-pc / 2", "h / 2 - tf"]], "at": ["-w / 2 + pc * (i + 0.5)", "h / 2", 0], "count": "web == 1 ? nc : 0", "holes": [[["h * 0.31 * 0.9239", "h * 0.31 * 0.3827"], ["h * 0.31 * 0.3827", "h * 0.31 * 0.9239"], ["h * 0.31 * -0.3827", "h * 0.31 * 0.9239"], ["h * 0.31 * -0.9239", "h * 0.31 * 0.3827"], ["h * 0.31 * -0.9239", "h * 0.31 * -0.3827"], ["h * 0.31 * -0.3827", "h * 0.31 * -0.9239"], ["h * 0.31 * 0.3827", "h * 0.31 * -0.9239"], ["h * 0.31 * 0.9239", "h * 0.31 * -0.3827"]]], "material": "metal", "levels": [1, 1]},
-  {"shape": "box", "size": [0.01, "h - 2 * tf", "d - 0.01"], "at": ["-w / 2 + (web == 0 ? pr * (i + 1) : pc * round(pr * (i + 1) / pc))", "tf", 0], "count": "ribs ? nr - 1 : 0", "hide": ["top", "bottom"], "grain": "y", "material": "metal", "levels": [0, 1]},
-  {"shape": "box", "size": [0.014, "h", "d + 0.02"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.007)", 0, 0], "count": "plates ? 2 : 0", "round": 0.002, "material": "metal", "levels": [0, 1]},
-  {"shape": "cyl", "let": [{"id": "q", "is": "floor(i / 4)"}], "size": [0.012, 0.012, 0.012], "at": ["(q == 0 ? -1 : 1) * (w / 2 - 0.02)", "h * (floor(i / 2) % 2 == 0 ? 0.25 : 0.75) - 0.006", "(i % 2 == 0 ? -1 : 1) * d * 0.32"], "count": "plates ? 8 : 0", "turn": [0, 0, 90], "material": "steel", "levels": [0, 0]}
+  {"shape": "box", "size": ["w", "tf", "d"], "at": [0, "i == 0 ? 0 : h_held - tf", 0], "count": 2, "round": 0.0015, "grain": "x", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", "h_held - 2 * tf", "tw"], "at": [0, "tf", 0], "when": "web == 0", "hide": ["top", "bottom"], "grain": "x", "material": "metal", "levels": [0, 2]},
+  {"shape": "prism", "size": ["tw"], "points": [["-pc / 2", "-(h_held / 2 - tf)"], ["pc / 2", "-(h_held / 2 - tf)"], ["pc / 2", "h_held / 2 - tf"], ["-pc / 2", "h_held / 2 - tf"]], "at": ["-w / 2 + pc * (i + 0.5)", "h_held / 2", 0], "count": "web == 1 ? nc : 0", "holes": [[["h_held * 0.31 * 0.9808", "h_held * 0.31 * 0.1951"], ["h_held * 0.31 * 0.8315", "h_held * 0.31 * 0.5556"], ["h_held * 0.31 * 0.5556", "h_held * 0.31 * 0.8315"], ["h_held * 0.31 * 0.1951", "h_held * 0.31 * 0.9808"], ["h_held * 0.31 * -0.1951", "h_held * 0.31 * 0.9808"], ["h_held * 0.31 * -0.5556", "h_held * 0.31 * 0.8315"], ["h_held * 0.31 * -0.8315", "h_held * 0.31 * 0.5556"], ["h_held * 0.31 * -0.9808", "h_held * 0.31 * 0.1951"], ["h_held * 0.31 * -0.9808", "h_held * 0.31 * -0.1951"], ["h_held * 0.31 * -0.8315", "h_held * 0.31 * -0.5556"], ["h_held * 0.31 * -0.5556", "h_held * 0.31 * -0.8315"], ["h_held * 0.31 * -0.1951", "h_held * 0.31 * -0.9808"], ["h_held * 0.31 * 0.1951", "h_held * 0.31 * -0.9808"], ["h_held * 0.31 * 0.5556", "h_held * 0.31 * -0.8315"], ["h_held * 0.31 * 0.8315", "h_held * 0.31 * -0.5556"], ["h_held * 0.31 * 0.9808", "h_held * 0.31 * -0.1951"]]], "material": "metal", "levels": [0, 0]},
+  {"shape": "prism", "size": ["tw"], "points": [["-pc / 2", "-(h_held / 2 - tf)"], ["pc / 2", "-(h_held / 2 - tf)"], ["pc / 2", "h_held / 2 - tf"], ["-pc / 2", "h_held / 2 - tf"]], "at": ["-w / 2 + pc * (i + 0.5)", "h_held / 2", 0], "count": "web == 2 ? nc : 0", "holes": [[["h_held * 0.31 * 1.0000", "h_held * 0.31 * 0.0000"], ["h_held * 0.31 * 0.5000", "h_held * 0.31 * 0.8660"], ["h_held * 0.31 * -0.5000", "h_held * 0.31 * 0.8660"], ["h_held * 0.31 * -1.0000", "h_held * 0.31 * 0.0000"], ["h_held * 0.31 * -0.5000", "h_held * 0.31 * -0.8660"], ["h_held * 0.31 * 0.5000", "h_held * 0.31 * -0.8660"]]], "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", "h_held - 2 * tf", "tw"], "at": [0, "tf", 0], "when": "web > 0", "hide": ["top", "bottom"], "material": "metal", "levels": [2, 2]},
+  {"shape": "prism", "size": ["tw"], "points": [["-pc / 2", "-(h_held / 2 - tf)"], ["pc / 2", "-(h_held / 2 - tf)"], ["pc / 2", "h_held / 2 - tf"], ["-pc / 2", "h_held / 2 - tf"]], "at": ["-w / 2 + pc * (i + 0.5)", "h_held / 2", 0], "count": "web == 1 ? nc : 0", "holes": [[["h_held * 0.31 * 0.9239", "h_held * 0.31 * 0.3827"], ["h_held * 0.31 * 0.3827", "h_held * 0.31 * 0.9239"], ["h_held * 0.31 * -0.3827", "h_held * 0.31 * 0.9239"], ["h_held * 0.31 * -0.9239", "h_held * 0.31 * 0.3827"], ["h_held * 0.31 * -0.9239", "h_held * 0.31 * -0.3827"], ["h_held * 0.31 * -0.3827", "h_held * 0.31 * -0.9239"], ["h_held * 0.31 * 0.3827", "h_held * 0.31 * -0.9239"], ["h_held * 0.31 * 0.9239", "h_held * 0.31 * -0.3827"]]], "material": "metal", "levels": [1, 1]},
+  {"shape": "box", "size": [0.01, "h_held - 2 * tf", "d - 0.01"], "at": ["-w / 2 + (web == 0 ? pr * (i + 1) : pc * round(pr * (i + 1) / pc))", "tf", 0], "count": "ribs ? nr - 1 : 0", "hide": ["top", "bottom"], "grain": "y", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.014, "h_held", "d + 0.02"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.007)", 0, 0], "count": "plates ? 2 : 0", "round": 0.002, "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "q", "is": "floor(i / 4)"}], "size": [0.012, 0.012, 0.012], "at": ["(q == 0 ? -1 : 1) * (w / 2 - 0.02)", "h_held * (floor(i / 2) % 2 == 0 ? 0.25 : 0.75) - 0.006", "(i % 2 == 0 ? -1 : 1) * d * 0.32"], "count": "plates ? 8 : 0", "turn": [0, 0, 90], "material": "steel", "levels": [0, 0]}
  ],
  "facts": [
-  {"id": "ratio", "name": {"pt": "Vão dividido pela altura", "en": "Span over depth"}, "is": "w / h", "unit": "count"}
+  {"id": "ratio", "name": {"pt": "Vão dividido pela altura", "en": "Span over depth"}, "is": "w / h_held", "unit": "count"}
  ]
 }

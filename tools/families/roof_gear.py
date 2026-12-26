@@ -1,5 +1,6 @@
 """build.roof_gear: what stands on a roof. Usage: python tools/families/roof_gear.py"""
 from lib import *
+from limits import held
 from roofs import pan, slope
 
 M = "Market sizes: "
@@ -203,6 +204,8 @@ dormer = recipe("dormer", "Dormer", M + "dormer 1.00 to 2.40 m across the front,
     dict(zf="d / 2 - 0.12", wb="w - 0.2", yt="h - 0.05", cp="(zf + d / 2) / yt", pit="atan2(1, cp)", rs="form == 0 ? min(w * 0.34, h * 0.42) : form == 1 ? min(d * 0.27, h * 0.25) : min(w * 0.4, h * 0.42)", g="form == 1 ? atan2(rs, d - 0.03) : atan2(rs, w / 2)", sl="form == 1 ? sqrt(rs * rs + (d - 0.03) * (d - 0.03)) : sqrt(rs * rs + w * w / 4)", ra="(w * w / 4 + rs * rs) / (2 * rs)", yc="yt - ra", ha="atan2(w / 2, ra - rs)", hw="form == 0 ? yt - 0.05 / cos(g) - wb / 2 * tan(g) : form == 1 ? yt - rs - 0.055 + 0.12 * tan(g) : yc + sqrt((ra - 0.05) * (ra - 0.05) - wb * wb / 4)", ww="wb - 0.34", ys="min(0.3, h * 0.17)", yw="form == 1 ? hw - 0.16 : hw - 0.03", nl="max(2, 2 * round(ww / 1.2))", lw="(ww - 0.06) / nl", lh="yw - ys - 0.06", lf="(form == 1 ? h - 0.24 : hw) / sin(pit) - 0.09"), over=0.06,
     moving=[dict(id="leaf", name=two("Janela", "Window"), kind="hinge", axis=[0, 1, 0], each="nl", at=["-ww / 2 + 0.03 + lw * (i + (i % 2))", 0, "zf - 0.02"], open="i % 2 == 0 ? -100 : 100", seconds=1)],
     anchors=[anchor("latch", "hand", [0, "ys + lh / 2", "zf - 0.1"], 0)], facts=[fact("pitch", "Inclinação do telhado que a recebe", "Pitch of the roof it stands on", "pit", "deg"), fact("light", "Área de vidro", "Glass area", "nl * (lw - 0.09) * (lh - 0.09)", "m2")])
+
+held(dormer, "d", "max(d, h / 2)")  # it stands in a roof of 65 degrees at the most
 
 if __name__ == "__main__":
     sys.modules["roof_gear"] = sys.modules["__main__"]

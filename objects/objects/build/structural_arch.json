@@ -20,8 +20,9 @@
   {"id": "metal", "name": {"pt": "Tirante", "en": "Tie"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black", "when": "tie"}
  ],
  "let": [
+  {"id": "t_held", "is": "max(t, w / 45)"},
   {"id": "dk", "is": "min(deep, d)"},
-  {"id": "tk", "is": "min(t, min(w * 0.2, h * 0.4))"},
+  {"id": "tk", "is": "min(t_held, min(w * 0.2, h * 0.4))"},
   {"id": "nr", "is": "d <= deep + 0.4 ? 1 : max(2, min(8, round((d - deep) / gap) + 1))"},
   {"id": "zs", "is": "nr > 1 ? (d - dk) / max(1, nr - 1) : 0"},
   {"id": "rise", "is": "min(h, w / 2)"},

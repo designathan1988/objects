@@ -4,7 +4,7 @@
  "group": "build.lot_special",
  "place": "ground",
  "source": "Market sizes: elevated tank of 5 to 200 m3 and 6 to 30 m: metal goblet type with a column of 90 cm to 2.20 m, on 4 to 8 braced legs or a concrete cylinder of 2.50 to 6.00 m; guardrail of 1.10 m; ladder with cage (NR 12)",
- "box": ["w", "h", "w"],
+ "box": ["w_held", "h", "w_held"],
  "over": 0.95,
  "loose": true,
  "params": [
@@ -18,7 +18,8 @@
   {"id": "stone", "name": {"pt": "Concreto", "en": "Concrete"}, "type": "material", "kinds": ["stone", "masonry", "wall"], "default": "concrete_fair"}
  ],
  "let": [
-  {"id": "rk", "is": "form == 0 ? w / 2 - 0.66 : form == 1 ? w / 2 - 0.06 : w / 2 - 0.16"},
+  {"id": "w_held", "is": "max(w, h / 7)"},
+  {"id": "rk", "is": "form == 0 ? w_held / 2 - 0.66 : form == 1 ? w_held / 2 - 0.06 : w_held / 2 - 0.16"},
   {"id": "tk", "is": "min(tall, h * 0.5)"},
   {"id": "rf_", "is": "rk * 0.36"},
   {"id": "yt", "is": "h - 0.1 - rf_"},
@@ -26,9 +27,9 @@
   {"id": "bd", "is": "min(rk * 0.5, yb * 0.3)"},
   {"id": "cd", "is": "min(rk * 0.75, yb * 0.5)"},
   {"id": "rc", "is": "clamp(rk * 0.36, 0.45, 1.1)"},
-  {"id": "nl", "is": "w > 7 ? 8 : w > 4.2 ? 6 : 4"},
+  {"id": "nl", "is": "w_held > 7 ? 8 : w_held > 4.2 ? 6 : 4"},
   {"id": "rl", "is": "rk - 0.08"},
-  {"id": "rf", "is": "min(w / 2 - 0.36, rl + yb * 0.05)"},
+  {"id": "rf", "is": "min(w_held / 2 - 0.36, rl + yb * 0.05)"},
   {"id": "nq", "is": "clamp(round(yb / 3.4), 1, 6)"},
   {"id": "np", "is": "clamp(round(2 * pi * (rk + 0.62) / 1.2), 8, 28)"}
  ],

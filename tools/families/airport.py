@@ -243,7 +243,7 @@ def face(n, panels):
         cap, x = f"min(ph * 0.5, {room} / {total:.3f})", -total / 2
         for s, wd in zip(says, wide_):
             mid = f"{cx} + {cap} * {x + wd / 2:.4f}"
-            out += [arrow(cap, [mid, "yp + ph / 2", z], ANG[s], ink)] if s in ANG else text(s, cap, [mid, f"yp + ph / 2 - {cap} / 2", z], ink, "f", ALL, r=0.075)
+            out += [arrow(cap, [mid, "yp + ph / 2", z], ANG[s], ink)] if s in ANG else [{**p, "size": [0.005]} for p in text(s, cap, [mid, f"yp + ph / 2 - {cap} / 2", "td / 2 + 0.0105"], ink, "f", ALL, r=0.075)]  # film on the panel, not letters in relief
             x += wd + 0.35
     return on(f"msg == {n}", out)
 

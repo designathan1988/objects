@@ -4,7 +4,7 @@
  "group": "build.lot_special",
  "place": "ground",
  "source": "Market sizes: metal silo of galvanised corrugated sheet, 3 to 18 m in diameter, rings of 1.10 m, uprights every 1.00 to 1.50 m, roof at 30 degrees with vents; raised type with 45 degrees at the hopper; concrete type, wall of 15 to 20 cm; vertical ladder with cage (NR 12)",
- "box": ["w", "h", "w"],
+ "box": ["w_held", "h", "w_held"],
  "over": 0.75,
  "loose": true,
  "params": [
@@ -17,7 +17,8 @@
   {"id": "metal", "name": {"pt": "Estrutura e escada", "en": "Structure and ladder"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised"}
  ],
  "let": [
-  {"id": "r", "is": "w / 2"},
+  {"id": "w_held", "is": "max(w, h / 5)"},
+  {"id": "r", "is": "w_held / 2"},
   {"id": "rs", "is": "r - (form == 2 ? 0.14 : 0.36)"},
   {"id": "yb", "is": "form == 1 ? min(0.9 + (rs - 0.25) * 1.05, h * 0.55) : 0.29"},
   {"id": "yt", "is": "h - 0.5"},

@@ -46,15 +46,19 @@ def wing(half, chord, x, y, pick):
 
 FIN = soft([[-1.00, 0.18], [-1.52, -0.02], [-1.60, 0.20, 0.10], [-1.56, 0.70, 0.18], [-1.20, 0.66, 0.20]][::-1], 5)
 LAMP_R = 17 * 0.12 / (2 * math.pi)  # seventeen lamps fit round it
+RIM = hull(-0.77, 0.46)
+LENGTHS, BANDS = ((-1.50, -0.76), (-0.76, 0.46), (0.46, 1.02)), ((-1.30, -0.76), (-0.76, 0.46), (0.46, 1.02))  # the tail, the cockpits, the nose
 plane = [
     # the hull: a boat below, decks over its nose and its tail and a hump between the two seats
-    lathe(back_(hull(-1.50, 1.02)), [0, 0, 0], COLOURS, MID, sweep=180, turn=ASTERN, pick="k"), lathe([[round(r - 0.028, 4), round(x, 4)] for x, r in hull(-0.76, 0.46)][::-1], [0, 0, 0], "graphite", MID, sweep=180, turn=HEAD_IN),
-    lathe(back_(hull(-1.30, 1.02, 0.007)), [0, 0, 0], COLOURS, MID, sweep=42, turn=ASTERN, pick="k + 1"), lathe(fore(hull(-1.30, 1.02, 0.007)), [0, 0, 0], COLOURS, NEAR, sweep=42, turn=HEAD_IN, pick="k + 1"),
+    [lathe(back_(hull(*s)), [0, 0, 0], COLOURS, NEAR, sweep=180, turn=ASTERN, pick="k") for s in LENGTHS], [lathe(back_(hull(*s, 0.007)), [0, 0, 0], COLOURS, NEAR, sweep=42, turn=ASTERN, pick="k + 1") for s in BANDS], [lathe(fore(hull(*s, 0.007)), [0, 0, 0], COLOURS, NEAR, sweep=42, turn=HEAD_IN, pick="k + 1") for s in BANDS],
+    lathe(back_(hull(-1.50, 1.02)), [0, 0, 0], COLOURS, [1, 1], sweep=180, turn=ASTERN, pick="k"), lathe(back_(hull(-1.30, 1.02, 0.007)), [0, 0, 0], COLOURS, [1, 1], sweep=42, turn=ASTERN, pick="k + 1"),
+    lathe([[round(r - 0.028, 4), round(x, 4)] for x, r in hull(-0.76, 0.46)][::-1], [0, 0, 0], "graphite", NEAR, sweep=180, turn=HEAD_IN), *[prism(0.02, [[-round(radius(x) - 0.02, 4), 0.004], *[[round((radius(x) - 0.02) * co(a), 4), round((radius(x) - 0.02) * si(a), 4)] for a in range(180, 361, 30)][1:-1], [round(radius(x) - 0.02, 4), 0.004]], [x, 0, 0], "graphite", NEAR, turn=[0, 90, 0]) for x in (-0.75, 0.45)],
     roof(0.42, 1.02, COLOURS, pick="k"), roof(-0.24, -0.10, COLOURS, pick="k"), roof(-1.50, -0.74, COLOURS, pick="k"),
     # the edge of the cockpits
-    pipe(0.02, [[0.44, 0.012, 0.44], [0.0, 0.012, 0.445], [-0.42, 0.012, 0.415], [-0.76, 0.012, 0.35]], [0, 0, 0], "plastic_black", d=0), pipe(0.02, [[0.44, 0.012, -0.44], [0.0, 0.012, -0.445], [-0.42, 0.012, -0.415], [-0.76, 0.012, -0.35]], [0, 0, 0], "plastic_black", d=0),
+    *[prism(0.022, ([[x, s * (r + 0.014)] for x, r in RIM] + [[x, s * (r - 0.050)] for x, r in RIM[::-1]])[::-s], [0, 0.008, 0], "plastic_black", MID, turn=[-90, 0, 0]) for s in (-1, 1)],
+    box(1.20, 0.02, 0.76, [-0.15, 0, 0], "graphite", [1, 1], hide="bottom"),
     # seats, bars across the lap, levers with red knobs
-    prism(0.58, soft([[-0.10, -0.30], [0.26, -0.30], [0.26, -0.20, 0.03], [0.02, -0.21, 0.04], [-0.06, 0.20, 0.03], [-0.12, 0.20]]), ["-0.62 * j", 0, 0], "seat", NEAR, count=2), prism(0.76, SECTION(0.028, 6), ["0.20 - 0.62 * j", 0.035, 0], "chrome", NEAR, count=2),
+    prism(0.46, soft([[-0.10, -0.26], [0.26, -0.26], [0.26, -0.18, 0.03], [0.02, -0.19, 0.04], [-0.06, 0.20, 0.03], [-0.12, 0.20]]), ["-0.62 * j", 0, 0], "seat", NEAR, count=2), prism(0.76, SECTION(0.028, 6), ["0.20 - 0.62 * j", 0.035, 0], "chrome", NEAR, count=2),
     pipe(0.012, [[0.40, -0.02, 0], [0.33, 0.12, 0], [0.33, 0.12, 0.10]], ["-0.62 * j", 0, 0], "plastic_black", d=0, count=2), prism(0.07, SECTION(0.032, 6), ["0.33 - 0.62 * j", 0.12, 0.13], "enamel_red", NEAR, count=2),
     # the cowl with its lamps
     lathe([[0.40, 0.96], [0.485, 1.00], [0.515, 1.10], [0.515, 1.28], [0.475, 1.38], [0.40, 1.40], [0.36, 1.36], [0.345, 1.29], [0.0, 1.29]], [0, 0, 0], COLOURS, NEAR, turn=AHEAD, pick="k + 2"), lathe([[0.42, 0.96], [0.515, 1.08], [0.50, 1.36], [0.36, 1.39], [0.0, 1.29]], [0, 0, 0], COLOURS, [1, 1], turn=AHEAD, pick="k + 2"), lathe([[0.482, 1.379], [0.40, 1.408]], [0, 0, 0], "pd", NEAR, turn=AHEAD),
@@ -62,7 +66,7 @@ plane = [
     # wings, struts, stays
     wing(1.04, 0.60, 0.66, 0.60, "k + 1"), wing(1.04, 0.56, 0.66, -0.485, "k + 1"),
     pipe(0.017, [[0.44, -0.46, 0], [0.64, 0.58, 0], [0.88, -0.46, 0]], [0, 0, f"{SIDE} * 0.93"], "plastic_black", d=0, count=2), pipe(0.014, [[0.52, 0.40, 0], [0.68, 0.58, 0], [0.92, 0.38, 0]], [0, 0, f"{SIDE} * 0.24"], "plastic_black", d=0, count=2), bar(0.016, [[0.66, -0.46, 0], [0.66, 0.58, 0]], [0, 0, f"{SIDE} * 0.93"], "plastic_black", [1, 1], count=2),
-    part("tube", "steel", NEAR, [0, 0, 0], points=SECTION(0.005, 3), path=[[0.66, -0.40, f"{SIDE} * 0.36"], [0.66, 0.58, f"{SIDE} * 0.91"]], count=2), box(0.44, 0.008, 0.36, [0.66, -0.456, -0.70], "tread_dark", NEAR, hide="bottom"),
+    part("tube", "steel", NEAR, [0, 0, 0], points=SECTION(0.005, 3), path=[[0.66, -0.40, f"{SIDE} * 0.36"], [0.66, 0.58, f"{SIDE} * 0.91"]], count=2), box(0.44, 0.008, 0.36, [0.66, -0.456, -0.70], "plastic_black", NEAR, hide="bottom"),
     # tail
     prism(0.05, FIN, [0, 0, 0], COLOURS, MID, pick="k + 2"), part("tube", "plastic_black", NEAR, [0, 0, 0], points=SECTION(0.028, 4), path=[[x, y, 0] for x, y in FIN if y > 0.17]), prism(0.066, star(0.15, 0.15, 8), [-1.36, 0.42, 0], "pd", MID), prism(0.076, star(0.125, 0.052, 5), [-1.36, 0.42, 0], "enamel_blue", NEAR),
     prism(0.045, soft([[-1.05, -0.30], [-1.02, 0.0], [-1.05, 0.30], [-1.20, 0.56, 0.12], [-1.50, 0.56, 0.12], [-1.50, -0.56, 0.12], [-1.20, -0.56, 0.12]], 4), [0, 0.06, 0], COLOURS, MID, turn=[-90, 0, 0], pick="k + 1"),
@@ -152,7 +156,7 @@ sock = [cyl(0.04, 3.5, [WX, 0, WZ], "pd", ALL), cyl(0.26, 0.10, [WX, 0, WZ], "co
 # What hangs on it by a hinge turns back by as much (the plane), and a cylinder turns by half.
 ANG = f"(i * 360 / np + {TURN0})"
 place = lambda out, up: [f"({out}) * sin({ANG})", up, f"({out}) * cos({ANG})"]
-SHARE = dict(lift="fly", one="0.4 * fly * (0.5 + 0.5 * cos(i * 150))", two_="0.4 * fly * (0.5 - 0.5 * cos(i * 150))")
+SHARE = dict(lift="0.8 * fly", one="0.64 * fly * (0.5 + 0.5 * cos(i * 150))", two_="0.64 * fly * (0.5 - 0.5 * cos(i * 150))")
 CLOCK = dict(lift=dict(seconds=4), one=dict(seconds=16, loop=True, sway=True), two_=dict(seconds=10, loop=True, sway=True))
 
 

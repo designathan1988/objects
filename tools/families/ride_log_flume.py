@@ -52,9 +52,9 @@ def bend(name, cx, cz, r, y, steps, near, g):
     return r4(steps * 2 * r * si(90 / steps))
 
 
-LIFT, CHUTE = (0.10, 0.12), (0.17, 0.42)
-UPS = [q * 0.05 for q in (1, 2)] + [0.3, 0.5, 0.7] + [0.88 + 0.04 * q for q in range(4)]
-DOWNS = [0.17 * q / 4 for q in range(1, 5)] + [0.37] + [0.58 + 0.07 * q for q in range(7)]
+LIFT, CHUTE = (0.16, 0.16), (0.3, 0.42)
+UPS = [LIFT[0] * q / 3 for q in (1, 2, 3)] + [0.33, 0.5, 0.67] + [1 - LIFT[1] * (1 - q / 4) for q in range(5)]
+DOWNS = [CHUTE[0] * q / 6 for q in range(1, 7)] + [0.44] + [1 - CHUTE[1] * (1 - q / 6) for q in range(7)]
 point(xs(-B), "1", "zf", 180, "0")
 level("station", xs(-B), "zf", "z1", 180, "0", 4)
 k1 = slope("lift1", xs(-B), "z1", -1, "l1", RUN, "1", "h1 - 1", *LIFT, UPS, "g1")
@@ -71,6 +71,15 @@ k11 = bend("ring2", X0, "zf", B, "1", 16, True, "g11")
 SPAN = {name: (a, b) for name, a, b in legs}
 GONE = dict(g1="zf - z1", g2=f"g1 + l1 * {k1}", g3=f"g2 + {k2}", g4=f"g3 + c1 * {k3}", g5="g4 + zf - zl - c1", g6=f"g5 + {k5}", g7="g6 + zf - z2", g8=f"g7 + l2 * {k7}", g9=f"g8 + {k8}", g10=f"g9 + c2 * {k9}", g11="g10 + zf - zb - c2", g12=f"g11 + {k11}")
 line[-1]["at"] = line[0]["at"]
+
+
+RISE = {11: 0.02, 12: 0.1, 13: 0.1, 14: 0.09, 26: 0.02, 27: 0.09, 28: 0.17, 29: 0.24, 30: 0.24, 31: 0.14, 32: 0.07, 33: 0.02, 36: 0.04, 37: 0.06, 38: 0.06, 39: 0.02, 82: 0.03, 83: 0.06, 84: 0.09, 85: 0.08, 86: 0.02}  # by how much the boats' own line lies over the trough's where that bends up or down: a boat is stiff and bridges the bend
+
+
+def afloat(k):
+    """The line the boats are led along."""
+    x, y, z = line[k]["at"]
+    return [x, f"{y} + {r4(RISE[k])}" if RISE.get(k) else y, z]
 
 
 def aside(k, side=0.0, up=0.0):
@@ -153,9 +162,9 @@ def trestle(k, bays, wide=1.45, lv=MID):
 def towers():
     out = []
     n = lambda name, q: SPAN[name][0] + q
-    for name, spots in (("lift1", ((3, 1), (4, 2), (5, 3), (7, 3))), ("lift2", ((3, 1), (4, 3), (5, 4))), ("chute1", ((4, 3), (5, 2), (7, 1))), ("chute2", ((2, 5), (4, 4), (5, 3), (7, 2)))):
+    for name, spots in (("lift1", ((4, 1), (5, 2), (6, 3), (8, 3))), ("lift2", ((4, 1), (5, 3), (6, 4))), ("chute1", ((4, 3), (7, 2), (9, 1))), ("chute2", ((2, 5), (5, 4), (7, 3), (9, 2)))):
         for q, bays in spots:
-            out += trestle(n(name, q), bays, lv=ALL if q in (4, 5) else MID)
+            out += trestle(n(name, q), bays, lv=ALL if q in (5, 7) else MID)
     for name, spots, bays in (("top1", (1, 3, 6, 9, 11), 3), ("top2", (2, 4, 6, 8, 10), 5)):
         for q in spots:
             out += trestle(n(name, q), bays, lv=ALL if q in (1, 2, 6, 10, 11) else MID)
@@ -166,7 +175,7 @@ def towers():
     for names in (("lift1", "top1"), ("lift2", "top2")):
         ks = ways(*names)
         out += [swept(flat(wide, thick), [aside(k, side, y) for k in ks], [0, 0, 0], m, MID) for side, y, wide, thick, m in ((-1.3, 0.02, 0.6, 0.05, "steel_tread"), (-1.595, 0.55, 0.05, 0.05, "rail"), (-1.595, 1.05, 0.05, 0.05, "rail"))]
-        stops = [k for k in ks if k not in (SPAN[names[0]][0] + 1, SPAN[names[0]][0] + 7, SPAN[names[0]][0] + 8)]
+        stops = [k for k in ks if k - SPAN[names[0]][0] not in (1, 2, 8, 9, 10)]
         out.append(rod(0.025, [aside(k, -1.595, y) for q, k in enumerate(stops) for y in ((0.02, 1.05) if q % 2 == 0 else (1.05, 0.02))], [0, 0, 0], "rail", NEAR))
     return out
 
@@ -193,13 +202,13 @@ def name_board():
 
 
 # ------------------------------------------------------------------ the boats
-SPOTS = [("station", 2), ("lift1", 6), ("chute1", 1), ("ring1", 5), ("lift2", 3), ("lift2", 9), ("chute2", 5), ("ring2", 5)]  # where each boat stands while the ride rests; about as many seconds from one to the next
+SPOTS = [("station", 2), ("lift1", 7), ("chute1", 1), ("ring1", 5), ("lift2", 3), ("lift2", 9), ("chute2", 5), ("ring2", 5)]  # where each boat stands while the ride rests; about as many seconds from one to the next
 N = len(SPOTS)
 
 
 def aboard(many, outline, path, m, lv=NEAR, **k):
     """A piece of a boat: an outline (across, up) led along points (x, y, z) of the boat's own, z forwards; `many` copies to a boat, j the copy."""
-    pts = [line[SPAN[name][0] + q] for name, q in SPOTS]
+    pts = [{**line[SPAN[name][0] + q], "at": afloat(SPAN[name][0] + q)} for name, q in SPOTS]
 
     def of(values):
         out = values[-1]
@@ -217,30 +226,31 @@ def aboard(many, outline, path, m, lv=NEAR, **k):
 
 def boats():
     """A hollow log: bark, a pale cut face at the bow, black padding round the opening, two benches with backs, hand rails."""
-    y0 = 0.64
+    y0 = 0.7
     arc = lambda r, a, b, n: [[r4(r * co(a + (b - a) * q / n)), r4(r * si(a + (b - a) * q / n))] for q in range(n + 1)]
     shell = lambda r, t, n: arc(r, 152, 388, n) + arc(r - t, 388, 152, n)
-    run = lambda *zs, y=y0, x=0: [[x, y, z] for z in zs]
-    out = [aboard(1, shell(0.58, 0.09, 9), run(-1.5, 0.75), "log", NEAR), aboard(1, polygon(0.58, 12, 15), run(0.72, 1.42), "log", NEAR), aboard(1, polygon(0.5, 12, 15), run(1.42, 1.47), "wood_ring", MID), aboard(1, [[-0.5, 0], [-0.62, -0.16], [-0.44, -0.44], [0, -0.6], [0.44, -0.44], [0.62, -0.16], [0.5, 0], [0.36, -0.34], [0, -0.48], [-0.36, -0.34]], run(1.3, 1.54), "rubber", NEAR),
-           aboard(1, [[r4(a), r4(b + 0.14)] for a, b in (map(float, q) for q in polygon(0.6, 12, 15))], run(-1.62, -1.44), "log", NEAR), aboard(1, [[r4(a), r4(b + 0.14)] for a, b in (map(float, q) for q in polygon(0.52, 12, 15))], run(-1.66, -1.62), "wood_ring", NEAR),
+    run = lambda *zs, y=y0, x=0: [[x, y if isinstance(z, str) else r4(y + (0.12 * max(0, abs(z) - 0.8) / 0.7 if y == y0 else 0)), z] for z in zs]
+    out = [aboard(1, shell(0.58, 0.09, 9), run(-1.5, -0.8, 0.75), "log", NEAR), aboard(1, polygon(0.58, 12, 15), run(0.72, 1.42), "log", NEAR), aboard(1, polygon(0.5, 12, 15), run(1.42, 1.47), "wood_ring", MID), aboard(1, [[-0.5, 0], [-0.62, -0.16], [-0.44, -0.44], [0, -0.6], [0.44, -0.44], [0.62, -0.16], [0.5, 0], [0.36, -0.34], [0, -0.48], [-0.36, -0.34]], run(1.3, 1.54), "rubber", NEAR),
+           aboard(1, [[r4(a), r4(b + 0.05)] for a, b in (map(float, q) for q in polygon(0.6, 12, 15))], run(-1.62, -1.44), "log", NEAR), aboard(1, [[r4(a), r4(b + 0.05)] for a, b in (map(float, q) for q in polygon(0.52, 12, 15))], run(-1.66, -1.62), "wood_ring", NEAR),
            aboard(1, [[-0.62, 0.2], [0.62, 0.2], [0.55, 0.42], [0.3, 0.66], [-0.3, 0.66], [-0.55, 0.42]], run(0.62, 0.78), "leather_black", MID), aboard(1, [[-0.44, -0.34], [0.44, -0.34], [0.46, -0.28], [-0.46, -0.28]], run(-1.44, 0.72), "oak_pale", NEAR),
            aboard(2, [["(j * 2 - 1) * 0.5 - 0.06", 0.24], ["(j * 2 - 1) * 0.5 + 0.06", 0.24], ["(j * 2 - 1) * 0.5 + 0.06", 0.31], ["(j * 2 - 1) * 0.5 - 0.06", 0.31]], run(-1.5, 0.7), "oak_pale", MID), aboard(2, shell(0.6, 0.02, 7), run("j * 1.5 - 1.02", "j * 1.5 - 0.94"), "graphite", NEAR),
            aboard(2, [[-0.42, -0.1], [0.42, -0.1], [0.42, 0.02], [-0.42, 0.02]], run("j * 1.0 - 1.36", "j * 1.0 - 0.9"), "leather_black", NEAR), aboard(2, [[-0.4, 0.0], [0.4, 0.0], [0.34, 0.56], [-0.34, 0.56]], run("j * 1.0 - 1.44", "j * 1.0 - 1.36"), "leather_black", MID),
-           aboard(4, polygon(0.018, 5), [["(j % 2 * 2 - 1) * 0.5", 0.93, "floor(j / 2) * 1.0 - 0.95"], ["(j % 2 * 2 - 1) * 0.5", 1.08, "floor(j / 2) * 1.0 - 0.88"], ["(j % 2 * 2 - 1) * 0.5", 1.08, "floor(j / 2) * 1.0 - 0.52"], ["(j % 2 * 2 - 1) * 0.5", 0.93, "floor(j / 2) * 1.0 - 0.45"]], "steel", NEAR),
+           aboard(4, polygon(0.018, 5), [["(j % 2 * 2 - 1) * 0.5", 0.99, "floor(j / 2) * 1.0 - 0.95"], ["(j % 2 * 2 - 1) * 0.5", 1.14, "floor(j / 2) * 1.0 - 0.88"], ["(j % 2 * 2 - 1) * 0.5", 1.14, "floor(j / 2) * 1.0 - 0.52"], ["(j % 2 * 2 - 1) * 0.5", 0.99, "floor(j / 2) * 1.0 - 0.45"]], "steel", NEAR),
            aboard(1, [[-0.56, -0.2], [-0.4, -0.45], [0.4, -0.45], [0.56, -0.2], [0.5, 0.3], [-0.5, 0.3]], run(-1.6, 1.45), "log", FROM_MID)]
     return moved("boat", out)
 
 
 # ------------------------------------------------------------------ splashes
 def spray():
-    """Where a chute runs out: foam on the water, sheets of spray thrown to both sides, water over the rims into the pool, clear screens."""
+    """Where a chute runs out: broken water that lies in the trough. A swell of low round domes that run into one another, close and
+    white at the chute's foot, lower, thinner and further apart downstream."""
+    dome = [["r_", -0.02], ["0.93 * r_", "0.3 * hy"], ["0.74 * r_", "0.66 * hy"], ["0.42 * r_", "0.92 * hy"], [0, "hy"]]
     out = []
     for x, z in ((A, "(zl + c1)"), (B, "(zb + c2)")):
-        own = dict(s=two_, q="rand(i)", p="rand(i + 70)", e="rand(i + 140)", up="1.6 + 2.6 * q", aside="(0.35 + 1.5 * p) * s", ahead="0.4 + 2.4 * e", fly="(up + sqrt(up * up + 3)) / 9.8")
-        fall = [[f"aside * fly * {t}", f"up * fly * {t} - 4.9 * fly * fly * {r4(t * t)}", f"ahead * fly * {t}"] for t in (0, 0.22, 0.45, 0.7, 1)]
-        out += [swept(polygon(0.018, 3), fall, [f"{r4(X0 + x)} + s * (0.25 + 0.5 * p)", 1.46, f"{z} - 0.5 + 2.2 * rand(i + 30)"], "water_white", NEAR, count=90, let=own), swept(polygon(0.05, 3), fall, [f"{r4(X0 + x)} + s * 0.5", 1.44, f"{z} + 1.4 * rand(i + 30)"], "water_white", [1, 1], count=12, let=own), box("0.03 + 0.05 * rand(i + 4)", "0.03 + 0.05 * rand(i + 4)", "0.03 + 0.05 * rand(i + 4)", [f"{r4(X0 + x)} + {two_} * (0.3 + 1.1 * rand(i))", "1.6 + 1.3 * rand(i + 50) * (1.15 - 0.7 * rand(i))", f"{z} - 0.6 + 3.4 * rand(i + 90)"], "water_white", NEAR, count=50, turn=["90 * rand(i + 2)", "90 * rand(i + 6)", 0])]
-        out += [puff("0.5 + 0.5 * rand(i)", "0.2 + 0.16 * rand(i + 9)", "0.7 + 0.6 * rand(i + 5)", [f"{r4(X0 + x)} + (i % 3 - 1) * 0.46", 1.42, f"{z} - 0.3 + 0.5 * floor(i / 3) + 0.3 * rand(i + 3)"], "water_white", NEAR, count=15), box(1.7, 0.02, 2.8, [xs(x), 1.5, f"{z} + 0.9"], "water_white", MID)]
-        out += [prism(0.02, [[-0.32, 0.93], [-0.36, 0.35], [-0.24, -0.1], [-0.3, -0.78], [0.26, -0.78], [0.2, -0.2], [0.34, 0.3], [0.3, 0.93]], [f"{r4(X0 + x)} + {two_} * 1.2", 1.1, f"{z} + 1.4 + 0.86 * floor(i / 2) + 0.3 * rand(i)"], "water_fall", NEAR, count=8, turn=[0, 90, 0])]
+        for far, power, wide, high, many, m, lv, seed in ((3.0, 1.5, 0.2, 0.13, 46, "water_white", NEAR, 0), (4.4, 1.0, 0.24, 0.06, 26, "water_foam", NEAR, 300), (6.0, 0.8, 0.36, 0.018, 20, "film_milky", MID, 600), (2.6, 1.3, 0.42, 0.12, 12, "water_white", [1, 1], 0)):
+            # t: how far downstream, 0 to 1; a dome is lower and smaller the further it has drifted
+            own = dict(t=f"pow((i + rand(i + {seed})) / n, {power})", r_=f"{wide} * (0.55 + 0.7 * rand(i + {seed + 60})) * (1.1 - 0.45 * t)", hy=f"{high} * (0.45 + 0.7 * rand(i + {seed + 120})) * (1.08 - 0.75 * t)")
+            out.append(lathe(dome, [f"{r4(X0 + x)} + (0.9 - r_) * (2 * rand(i + {seed + 180}) - 1)", 1.5, f"{z} - 0.6 + {far} * t"], m, lv, count=many, let=own))
     return out
 
 
@@ -297,11 +307,11 @@ def station():
 wood = lambda id, pt, en, d: stuff(id, pt, en, d, "wood paint")
 SPEED = 2.3
 flume = recipe("log_flume", "Log flume", "Market sizes: transportable flume of 47.5 x 18.6 m with 187 m of channel and 8 boats for 4 people; two belt lifts, two chutes of about 45 degrees; troughs, towers, boats and station taken from photographs, with people as the scale", [21.3, "hh + 3.55", "d"],
-    [length("d", "Comprimento", "Length", 47, 43, 56, "z"), length("h", "Altura da queda grande", "Height of the great chute", 12, 9.5, 14, "y"), PAINT("flume", "Calha", "Trough", "enamel_turquoise"), PAINT("metal", "Torres", "Towers", "enamel_cream"), PAINT("rail", "Guarda-corpos", "Handrails", "enamel_yellow"), PAINT("pb", "Cor do letreiro", "Letters", "enamel_red", "sign"), PAINT("stripe", "Toldo", "Awning", "enamel_blue"), stuff("log", "Barcos", "Boats", "bark_red", "bark wood paint"), wood("timber", "Madeira", "Timber", "weathered"), switch("sign", "Letreiro", "Sign", True), switch("lit", "Lâmpadas", "Bulbs", True)],
+    [length("d", "Comprimento", "Length", 47, 45, 56, "z"), length("h", "Altura da queda grande", "Height of the great chute", 12, 10.5, 14, "y"), PAINT("flume", "Calha", "Trough", "enamel_turquoise"), PAINT("metal", "Torres", "Towers", "enamel_cream"), PAINT("rail", "Guarda-corpos", "Handrails", "enamel_yellow"), PAINT("pb", "Cor do letreiro", "Letters", "enamel_red", "sign"), PAINT("stripe", "Toldo", "Awning", "enamel_blue"), stuff("log", "Barcos", "Boats", "bark_red", "bark wood paint"), wood("timber", "Madeira", "Timber", "weathered"), switch("sign", "Letreiro", "Sign", True), switch("lit", "Lâmpadas", "Bulbs", True)],
     [ground(), troughs(), towers(), name_board(), spray(), station(), boats()],
     {**dict(hh="min(h, 1 + (d - 30) / 1.426)", h1="1 + 0.6 * (hh - 1)", zf="d / 2 - 9.5", zb="7.7 - d / 2", zl="zb + 5.2", l1=f"(h1 - 1) / {RUN}", l2=f"(hh - 1) / {RUN}", z1="zl + l1", z2="zb + l2", c1=f"{FALL} * (h1 - 1)", c2=f"{FALL} * (hh - 1)", dk="1.75", zs="zf + 2.2", ze="z1 + 0.6", aw="zs - 0.1", ae="ze - 0.1", np="2 * (round(d / 2.6) + 1)", ns="2 * round((aw - ae) / 1.1) + 1"), **GONE},
     fixed="x", over=0.6, loose=True, clear=dict(front=2),
-    moving=[dict(id="boat", name=two("Barcos", "Boats"), kind="track", axis=[0, 0, 1], each=N, at=[0, 0, 0], path=[p["at"] for p in line], start="0", span=2.4, open="g12", seconds="g12 / 2.7", loop=True, fall=True, apart=True, slow=SPEED, drag=0.012, wet=0.16, pool=1.05),
+    moving=[dict(id="boat", name=two("Barcos", "Boats"), kind="track", axis=[0, 0, 1], each=N, at=[0, 0, 0], path=[afloat(k) for k in range(len(line))], start="0", span=2.0, open="g12", seconds="g12 / 2.7", loop=True, fall=True, apart=True, slow=SPEED, drag=0.012, wet=0.16, pool=1.25),
             *[dict(id=f"gate_{way}", name=two(pt, en), kind="hinge", axis=[0, 1, 0], at=[f"{x} - 0.9", 0, "d / 2 - 0.12"], open=88, seconds=1.2) for way, pt, en, x in (("in", "Entrada", "Entrance", -9.3), ("out", "Saída", "Exit", -7.05))]],
     lights=[dict(at=[-8.0, "dk + 2.5", "ae + (aw - ae) * (i + 0.5) / 2"], count=2, lumens=900, kelvin=2900, when="lit"), dict(at=[r4(X0 + B - 1.2), 3.4, "zb + c2 + 3"], lumens=1600, kelvin=4000, when="lit"), dict(at=[r4(X0 + (A + B) / 2), "hh * (i == 0 ? 0.95 : 0.6)", "zb + c2 * (i == 0 ? 0.4 : 0.95)"], count=2, lumens=2400, kelvin=4000, when="lit"), dict(at=[r4(X0 + 2.0), "hh + 2.6", "zb - 1.5"], lumens=1200, kelvin=3000, when="lit && sign")],
     anchors=[anchor("way_in", "stand", [-9.4, "dk", "zs - 1"], 180), anchor("operator", "stand", [-9.7, "dk", "ze + 1.5"], 180), anchor("boarding", "stand", [-6.4, "dk", "(zs + ze) / 2"], 90)],

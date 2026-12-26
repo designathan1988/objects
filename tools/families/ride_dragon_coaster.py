@@ -46,14 +46,14 @@ def track():
             pts = line(s * GAUGE, fine)
             out.append(part("tube", "metal", lv, [0, 0, 0], points=[[a, b] for a, b in ngon(0.05, m, 45)], path=[*pts[:-1], pts[0]]))
     for lv, fine in (([0, 0], 1.0), ([1, 1], 0.7)):  # a row of lamps along its outside
-        pts = line(-0.57, fine)
+        pts = line(-0.68, fine)
         out.append(part("tube", "bulbs_warm", lv, [0, 0, 0], points=[[0.03, 0.04], [0.03, 0.1], [-0.03, 0.1], [-0.03, -0.02], [0.03, -0.02]], path=[*pts[:-1], pts[0]], fit=True, when="lit"))
     # what stands on the straights: x and the height come from u, the share of the straight behind, or from v, that of the lift
     rear = lambda many, more="0.5": dict(u=f"(i + {more}) / {many}", x="xr - ls * u", y=f"y0 + rise * ({hill_at})")
     lift = lambda many, more="0.5": dict(v=f"(i + {more}) / {many}", x="xr - ramp * (1 - v)", y="y0 + rise * (1 - cos(180 * v)) / 2")
     for many, let, z, lean in (("ne", rear("ne"), "zs - 2 * r", f"0 - atan2(rise * ({hill_way}), ls)"), ("nl", lift("nl"), "zs", "atan2(rise * 1.5708 * sin(180 * v), ramp)"), ("nf", dict(x="xl + (i + 0.5) * (ls - ramp) / nf", y="y0"), "zs", "0")):
-        out.append(box(0.07, 0.05, 2 * GAUGE + 0.24, ["x", "y - 0.045", z + (" - 0.12" if "r" in z else " + 0.12")], "metal", MID, count=many, let=let, turn=[0, 0, lean], hide="front back"))
-    out.append(box(0.07, 0.05, 2 * GAUGE + 0.24, ["(i < nb ? xr : xl) + w_ * (r + 0.12) * sin(a_)", "(i < nb ? y0 + rise : y0) - 0.045", "zm + (r + 0.12) * cos(a_)"], "metal", MID, count="2 * nb", let=dict(w_="(i < nb ? 1 : -1)", a_="(i % nb + 0.5) * 180 / nb"), turn=[0, "w_ * a_", 0], hide="front back"))
+        out.append(box(0.07, 0.05, 2 * GAUGE + 0.34, ["x", "y - 0.045", z + (" - 0.17" if "r" in z else " + 0.17")], "metal", MID, count=many, let=let, turn=[0, 0, lean], hide="front back"))
+    out.append(box(0.07, 0.05, 2 * GAUGE + 0.34, ["(i < nb ? xr : xl) + w_ * (r + 0.17) * sin(a_)", "(i < nb ? y0 + rise : y0) - 0.045", "zm + (r + 0.17) * cos(a_)"], "metal", MID, count="2 * nb", let=dict(w_="(i < nb ? 1 : -1)", a_="(i % nb + 0.5) * 180 / nb"), turn=[0, "w_ * a_", 0], hide="front back"))
     # raking legs: a trestle across the track, its feet apart, with a web and a foot plate; two more lean along the track where it is high
     legs = lambda many, let, z: [rod(0.034, [[0, "0.05 - y", 0.756], [0, -0.06, 0.36], [0, -0.06, -0.36], [0, "0.05 - y", -0.756]], ["x", "y", z], "metal", MID, count=many, let=let), rod(0.02, [[0, "0.05 - y + (y - 0.1) * 0.2", 0.666], [0, -0.1, -0.378]], ["x", "y", z], "metal", NEAR, count=many, let=let, when="y > 0.95"), box(0.24, 0.03, 0.24, ["x", 0.04, f"{z} + {side.replace('i', '(i % 2)')} * 0.756"], "metal", NEAR, count=f"2 * ({many})", let={k: v.replace("(i +", "(floor(i / 2) +") for k, v in let.items()}), box(0.42, 0.04, 1.9, ["x", 0, z], "planks", MID, count=many, let=let)]
     out += legs("ns_", rear("ns_"), "zs - 2 * r") + legs("3", lift("3", "0.62"), "zs")
@@ -63,15 +63,16 @@ def track():
     # for afar, one post under each place
     out += [box(0.12, "y", 0.12, ["x", 0, "zs - 2 * r"], "metal", FAR, count="min(ns_, 9)", let=rear("min(ns_, 9)"), hide="top bottom"), box(0.12, "i < 5 ? y0 + rise : y0", 0.12, ["i < 5 ? xr + r * sin((i + 0.5) * 36) : xl - r * sin((i - 4.5) * 36)", 0, "zm + r * cos((i % 5 + 0.5) * 36)"], "metal", FAR, count=10, hide="top bottom")]
     # the lift: two tyres that push the train up, on arms with their motors
-    out += [across([[round(0.21 * co(q * 30), 3), round(0.21 * si(q * 30), 3)] for q in range(12)], 0.13, ["xr - ramp * (0.86 - 0.36 * i)", "y0 + rise * (1 - cos(180 * (0.14 + 0.36 * i))) / 2 - 0.12", "zs"], "rubber", MID, count=2), box(0.62, 0.12, 0.2, ["xr - ramp * (0.86 - 0.36 * i) + 0.2", "y0 + rise * (1 - cos(180 * (0.14 + 0.36 * i))) / 2 - 0.34", "zs + 0.17"], "iron", NEAR, count=2, turn=[0, 0, 24]), cyl(0.1, 0.26, ["xr - ramp * (0.86 - 0.36 * i) + 0.42", "y0 + rise * (1 - cos(180 * (0.14 + 0.36 * i))) / 2 - 0.36", "zs + 0.3"], "motor", NEAR, count=2, turn=[90, 0, 0])]
+    out += [across([[round(0.21 * co(q * 30), 3), round(0.21 * si(q * 30), 3)] for q in range(12)], 0.13, ["xr - ramp * (0.86 - 0.36 * i)", "y0 + rise * (1 - cos(180 * (0.14 + 0.36 * i))) / 2 - 0.05", "zs"], "rubber", MID, count=2), box(0.62, 0.12, 0.2, ["xr - ramp * (0.86 - 0.36 * i) + 0.2", "y0 + rise * (1 - cos(180 * (0.14 + 0.36 * i))) / 2 - 0.27", "zs + 0.17"], "iron", NEAR, count=2, turn=[0, 0, 24]), cyl(0.1, 0.26, ["xr - ramp * (0.86 - 0.36 * i) + 0.42", "y0 + rise * (1 - cos(180 * (0.14 + 0.36 * i))) / 2 - 0.29", "zs + 0.3"], "motor", NEAR, count=2, turn=[90, 0, 0])]
     # tall lamps shaped like flowers that stand inside the oval and bow inwards, clear of the dragon's head
     lamp = dict(lx="(i % 3 - 1) * ls * 0.42", up="(i % 2 == 0 ? 0.35 : 0)")
     return out + [rod(0.032, [["lx", 0, "zs - 2 * r + 1.2"], ["lx", "3.3 + up", "zs - 2 * r + 1.2"], ["lx", "3.9 + up", "zs - 2 * r + 1.4"], ["lx", "4.0 + up", "zs - 2 * r + 1.75"], ["lx", "3.75 + up", "zs - 2 * r + 1.95"]], [0, 0, 0], "stalk", MID, count=3, let=lamp), lathe([[0.3, -0.4], [0.2, -0.3], [0.15, -0.12], [0.07, 0.02], [0, 0.05]], ["lx", "3.72 + up", "zs - 2 * r + 1.95"], ["bell_a", "bell_b", "trim"], MID, count=3, let=lamp, pick="i"), cyl(0.14, 0.05, ["lx", "3.4 + up", "zs - 2 * r + 1.95"], "bulb_warm", NEAR, count=3, let=lamp, when="lit")]
 
 
 # ------------------------------------------------------------------ the dragon: head car first (it is number 0), then the cars, the last with the tail
+RIDE = 0.2  # how high the cars stand over the middle of the rails: enough for their overhang where the track turns up
 PITCH, LEAD = 1.13, 0.98  # from car to car, and from the head car to the first
-SPINE = [(0.34, 0.41, 0.36), (0.58, 0.47, 0.4), (0.72, 0.62, 0.385), (0.71, 0.81, 0.35), (0.6, 0.99, 0.305), (0.47, 1.16, 0.265), (0.4, 1.32, 0.235), (0.41, 1.48, 0.215), (0.48, 1.62, 0.2)]  # chest and neck: ahead, up, radius
+SPINE = [(0.34, 0.45, 0.36), (0.56, 0.58, 0.38), (0.68, 0.7, 0.375), (0.71, 0.81, 0.35), (0.6, 0.99, 0.305), (0.47, 1.16, 0.265), (0.4, 1.32, 0.235), (0.41, 1.48, 0.215), (0.48, 1.62, 0.2)]  # chest and neck: ahead, up, radius
 stand = lambda x, y: (round(0.56 + (x - 0.34) * 0.92, 3), round(0.1 + (y - 0.1) * 0.8, 3))  # before the tub, and no taller than the photographs show beside a child
 SPINE = [(*stand(x, y), round(r * 0.93, 3)) for x, y, r in SPINE]
 LOOK = [-40, -28, -8, 18, 30, 22, 2, -22, -40]  # which way their front looks
@@ -92,7 +93,7 @@ def tub(front_high=0.62):
     return [across(flank, 0.07, [0, 0, f"{side} * 0.43"], "scales", MID, count=2, round=0.02), across(low, 0.94, [0, 0, 0], "belly", MID, round=0.03), *[box(0.035, 0.2, 0.965, [x, 0.05, 0], "rib", NEAR, round=0.006) for x in (-0.36, -0.18, 0.0, 0.18, 0.36)], across([[0.4, 0.24], [0.53, 0.24], [0.54, front_high - 0.04], [0.48, front_high], [0.4, front_high - 0.05]], 0.84, [0, 0, 0], "scales", MID, round=0.02),
             across([[-0.54, 0.24], [-0.44, 0.24], [-0.4, 0.6], [-0.44, 0.84], [-0.5, 0.88], [-0.55, 0.82]], 0.84, [0, 0, 0], "cowl", MID, round=0.03), across([[-0.44, 0.24], [0.06, 0.24], [0.08, 0.38], [-0.24, 0.4], [-0.32, 0.72], [-0.4, 0.74]], 0.78, [0, 0, 0], "pad", MID, round=0.03),
             *[rod(0.018, [[a, b + 0.01, 0] for a, b in rim], [0, 0, s * 0.43], "iron", NEAR, sides_=3) for s in (1, -1)], rod(0.018, [[0.42, front_high - 0.05, -0.28], [0.3, front_high + 0.13, -0.26], [0.3, front_high + 0.13, 0.26], [0.42, front_high - 0.05, 0.28]], [0, 0, 0], "iron", NEAR), box(1.0, 1.0, 0.9, [0, 0.05, 0], "scales", FAR, hide="bottom", taper=0.86),
-            box(0.9, 0.06, 0.5, [0, 0.0, 0], "iron", MID), across(ngon(0.07, 8), 0.07, ["(i % 2 == 0 ? -1 : 1) * 0.32", 0.0, "(i < 2 ? -1 : 1) * 0.36"], "iron", NEAR, count=4), box(0.1, 0.16, 0.05, ["(i % 2 == 0 ? -1 : 1) * 0.32", -0.12, "(i < 2 ? -1 : 1) * 0.45"], "iron", NEAR, count=4)]
+            box(0.9, 0.06, 0.5, [0, 0.0, 0], "iron", MID), across(ngon(0.07, 8), 0.07, ["(i % 2 == 0 ? -1 : 1) * 0.32", 0.12 - RIDE, "(i < 2 ? -1 : 1) * 0.36"], "iron", NEAR, count=4), box(0.1, 0.26, 0.03, ["(i % 2 == 0 ? -1 : 1) * 0.32", 0.0 - RIDE, "(i < 2 ? -1 : 1) * 0.44"], "iron", NEAR, count=4)]
 
 
 def head():
@@ -146,7 +147,7 @@ def train():
             q, m, own = dict(p), p.get("count", 1), {l["id"]: l["is"] for l in p.get("let", [])}
             q["moves"] = "train"
             back = "x0" if one == "0" else f"x0 - {LEAD - PITCH:.2f} - {PITCH} * floor(k_)"
-            q["at"] = [plus(back, str(p["at"][0]).replace("i ", "j_ ")), plus("y0 + 0.12", p["at"][1]), plus("zs", str(p["at"][2]).replace("i ", "j_ "))]
+            q["at"] = [plus(back, str(p["at"][0]).replace("i ", "j_ ")), plus(f"y0 + {RIDE}", p["at"][1]), plus("zs", str(p["at"][2]).replace("i ", "j_ "))]
             if (one, m) != ("0", 1):  # the parts belong to the cars by turns: a part of number k is a share of all of them
                 q["let"] = lets(k_=f"i / {m}" if m != 1 else "i", j_=f"i % {m}", **own)
                 q["count"], q["when"] = f"nt * {m}", {"0": "k_ < 1", "c": "k_ >= 1", "t": "i == nt - 1"}[one]
@@ -215,8 +216,8 @@ def board():
 def station():
     """The deck behind the front, a canopy over it and the train, a picket rail in the arch with a way in and a way out, steps, the operator's desk."""
     X = lambda dx: plus("xm", dx)
-    deep, mid = "(zc - zs - 0.6)", "((zc + zs + 0.6) / 2)"
-    out = [box("cw", 0.08, deep, [X(0), "dk - 0.08", mid], "plate", ALL), box("cw", "dk - 0.08", 0.05, [X(0), 0, "zc + 0.1"], "skirt", ALL, hide="top bottom"), box(0.05, "dk - 0.08", deep, [X(f"{side} * (cw / 2 - 0.03)"), 0, mid], "skirt", MID, count=2), box("cw", 0.03, 0.08, [X(0), "dk", "zs + 0.64"], "yellow", MID),
+    deep, mid = "(zc - zs - 0.7)", "((zc + zs + 0.7) / 2)"
+    out = [box("cw", 0.08, deep, [X(0), "dk - 0.08", mid], "plate", ALL), box("cw", "dk - 0.08", 0.05, [X(0), 0, "zc + 0.1"], "skirt", ALL, hide="top bottom"), box(0.05, "dk - 0.08", deep, [X(f"{side} * (cw / 2 - 0.03)"), 0, mid], "skirt", MID, count=2), box("cw", 0.03, 0.08, [X(0), "dk", "zs + 0.74"], "yellow", MID),
            # a frill along the top of the skirt, and painted diamonds
            prism(0.03, [["0 - fr / 2", 0], [0, -0.16], ["fr / 2", 0], ["fr / 2", 0.09], ["0 - fr / 2", 0.09]], [X("(i + 0.5 - nr) * fr"), "dk - 0.1", "zc + 0.14"], "yellow", MID, count="2 * nr"), prism(0.02, [[0, -0.2], [0.17, 0], [0, 0.2], [-0.17, 0]], [X("(i + 1 - nr) * fr"), "dk * 0.38", "zc + 0.135"], ["bell_a", "yellow", "cone_a"], NEAR, count="2 * nr - 1", pick="i")]
     # the trailer the station stands on: beam, wheels, jacks
@@ -257,7 +258,7 @@ def yard():
 
 # ------------------------------------------------------------------ the whole
 FIXED = dict(iron="iron_black", motor="machine_green", planks="pine", stalk="enamel_green", pad="leather_black", belly="enamel_yellow", rib="enamel_red", mane="enamel_orange", spine="enamel_cream", white_="ivory", eye="lacquer_black", face="flank_", gold="sign_gold", stone_="enamel_cream", plate="galvanised", frame="painted_white", bell_a="enamel_pink", bell_b="enamel_turquoise", trim="enamel_yellow", cone_b="enamel_yellow", yellow="enamel_yellow")
-SUMS = dict(dk="1.0", y0="0.8", rise="top_ - y0", zc="d / 2 - 1.45", zs="zc - 2.4", r="min((zs + d / 2 - 1.35) / 2, (w - 16.2) / 2)", zm="zs - r", ls="w - 2 * r - 2.5", xl="0 - ls / 2", xr="ls / 2", ramp="clamp(rise * 3, 4, 6.4)", nt=f"min(cars + 1, floor((ls - ramp - 1.5) / {PITCH}))", xm="(xl + xr - ramp) / 2", whole="2 * ls + 6.2832 * r", x0=f"xm + ({LEAD} + {PITCH} * (nt - 2)) / 2 - 0.1",
+SUMS = dict(dk="1.0", y0="0.8", rise="top_ - y0", zc="d / 2 - 1.45", zs="zc - 2.4", r="min((zs + d / 2 - 1.35) / 2, (w - 16.2) / 2)", zm="zs - r", ls="w - 2 * r - 2.5", xl="0 - ls / 2", xr="ls / 2", ramp="clamp(rise * 3, 4, 6.4)", nt=f"min(cars + 1, floor((ls - ramp - 1.5) / {PITCH}))", xm="(xl + xr - ramp) / 2", whole="2 * ls + 6.2832 * r + 0.6 * rise * rise * (1 / ramp + 6.7 / ls)", x0=f"xm + ({LEAD} + {PITCH} * (nt - 2)) / 2 - 0.1",
             cw="clamp(ls - ramp - 1.8, 7.4, 8.8)", ow="cw * 0.42", wh="(h - dk) * 0.645", ah="min(wh - 1.32, 3.5)", nk="round(cw / 0.32)", nh="round(cw / 1.7)", nr="round(cw / 1.1)", fr="cw / (2 * nr)", np="round((ow - 1.35) / 0.075)",
             ne="round(ls / 0.95)", nl="round(ramp / 0.8)", nf="round((ls - ramp) / 1.1)", nb="round(3.1416 * r / 0.95)", ns_="round(ls / 2.1)", nz="round(d / 2.4)", nx="round(w / 2.4)", slow_="1.7", trip="(xr - xm + 3.1416 * r) / slow_ + (whole - (xr - xm) - 3.1416 * r) / 4")
 
@@ -271,7 +272,7 @@ def ride():
         if "faces" in p:
             p["faces"] = {k: swap(m) for k, m in p["faces"].items()}
     way = line()
-    start = f"(x0 - (i == 0 ? 0 : {LEAD - PITCH:.2f} + {PITCH} * i) - xm + whole) % whole"
+    start = f"(x0 - (i == 0 ? 0 : {LEAD - PITCH:.2f} + {PITCH} * i) - xm)"  # behind the middle it is below nought: the ring goes round
     path = [["xm", "y0", "zs"], *way[1:], ["xm", "y0", "zs"]]  # it begins in the middle of the train, which so is what climbs and falls
     return recipe("dragon_coaster", "Dragon coaster", "Market sizes: travelling dragon coasters for children stand on 18 x 7 m to about 24 x 12 m, with 2.4 to 4 m of height, one train of 14 to 18 seats in pairs, an oval with a lift by tyres and low hills", ["w", "h", "d"],
         [length("w", "Comprimento", "Length", 24, 22, 32, "x"), length("h", "Altura do castelo", "Height of the castle", 7.4, 7, 8.6, "y"), length("d", "Largura", "Width", 12, 11, 15, "z"), length("top_", "Altura dos trilhos", "Height of the track", 2.4, 2.2, 3), count("cars", "Vagões", "Cars", 6, 4, 10), switch("lit", "Luzes", "Lights", True), stuff("scales", "Escamas", "Scales", "dragon_scales", "paint"), PAINT("flank_", "Cara do dragão", "Dragon's face", "dragon_lime"), PAINT("cowl", "Encosto dos vagões", "Backs of the cars", "enamel_purple"), PAINT("metal", "Trilhos", "Track", "enamel_purple"), stuff("castle", "Pedra do castelo", "Stone of the castle", "castle_pink", "paint masonry"), stuff("tower", "Torres", "Towers", "castle_blue", "paint masonry"), PAINT("cone_a", "Cones e letras", "Cones and letters", "enamel_red"), PAINT("skirt", "Saia da plataforma", "Skirt of the deck", "enamel_turquoise")],

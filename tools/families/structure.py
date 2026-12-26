@@ -2,6 +2,7 @@
 import math
 
 from lib import *
+from limits import held
 
 M, C = "Market sizes: ", "ABNT NBR 6118: "
 X = lambda d, lo, hi, pt="Largura", en="Width", id="w", **k: length(id, pt, en, d, lo, hi, "x", **k)
@@ -131,6 +132,14 @@ classic = recipe("classical_column", "Classical column", "Classical proportions:
      lathe([["dm * 0.2", 0], ["dm * 0.44", 0], ["dm * 0.47", "dm * 0.04"], ["dm * 0.52", "dm * 0.12"], ["dm * 0.5", "ch - dm * 0.13"], ["dm * 0.2", "ch - dm * 0.13"]], [0, "y0 + sh", 0], "body", MID, when="order == 2"), box("dm * 0.84", "ch", "dm * 0.84", [0, "y0 + sh", 0], "body", FAR, hide="top bottom"), box("dm * 1.0", "dm * 0.3", "dm * 1.0", [0, "dm * 0.18", 0], "body", FAR, when="order != 1", hide="bottom"), box("dm * 1.12", "dm * 0.12", "dm * 0.98", [0, "h - dm * 0.26", 0], "body", ALL, when="order == 2", round=0.004), cyl("dm * 0.2", "dm * 1.0", [f"{sgn()} * dm * 0.52", "h - dm * 0.36 - dm * 0.5", 0], "body", ALL, count="order == 2 ? 2 : 0", turn=[90, 0, 0]), bar("dm * 0.02", [[f"dm * {0.17 * (1 - k / 17):.4f} * cos({k * 45})", f"dm * {0.17 * (1 - k / 17):.4f} * sin({k * 45})", 0] for k in range(15)], [f"{sx} * dm * 0.52", "h - dm * 0.36", f"{sz} * dm * 0.5"], "body", NEAR, count="order == 2 ? 4 : 0"),
      lathe([["dm * 0.2", 0], ["dm * 0.42", 0], ["dm * 0.42", "ch * 0.55"], ["dm * 0.56", "ch - dm * 0.14"], ["dm * 0.2", "ch - dm * 0.14"]], [0, "y0 + sh", 0], "body", MID, when="order == 3"), *[sheet(0.012, [[f"-dm * {wd}", 0, "dm * 0.42"], [f"dm * {wd}", 0, "dm * 0.42"], [f"dm * {wd * 0.8}", f"ch * {hh}", f"dm * {zz}"], [f"-dm * {wd * 0.8}", f"ch * {hh}", f"dm * {zz}"]], [0, "y0 + sh", 0], "body", MID, turn=[0, f"i * 45 + {off}", 0], count="order == 3 ? 8 : 0") for wd, hh, zz, off in ((0.13, 0.36, 0.56, 0), (0.12, 0.66, 0.6, 22.5))], ball("dm * 0.055", ["dm * 0.58 * sin(i * 22.5)", "y0 + sh + ch * (i % 2 == 0 ? 0.36 : 0.66)", "dm * 0.58 * cos(i * 22.5)"], "body", NEAR, count="order == 3 ? 16 : 0"), cyl("dm * 0.1", "dm * 0.1", [f"{sx} * dm * 0.5", "h - dm * 0.26 - dm * 0.02", f"{sz} * dm * 0.5"], "body", MID, count="order == 3 ? 4 : 0")],
     dict(dm="clamp(w, h / 12, h / 4)", y0="order == 1 ? 0 : dm * 0.48", nfl="order < 2 ? 20 : 24", ch="order < 2 ? dm * 0.5 : order == 2 ? dm * 0.56 : dm * 1.1", sh="h - y0 - ch"), loose=True, over="dm * 0.04", facts=[fact("ratio", "Altura em diâmetros", "Height in diameters", "h / dm", "count")])
+
+# no thinner than the code allows for its height
+held(column, "w", "max(w, h / 22)")
+held(pier, "w", "max(w, h / 26)")
+held(pier, "d", "max(d, h / 26)")
+held(raking, "size", "max(size, h / 22)")
+held(vcol, "size", "max(size, h / 22)")
+held(ycol, "size", "max(size, h / 22)")
 
 if __name__ == "__main__":
     sys.modules["structure"] = sys.modules["__main__"]

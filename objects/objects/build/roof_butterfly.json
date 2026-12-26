@@ -4,7 +4,7 @@
  "group": "build.roofs",
  "place": "roof",
  "source": "ABNT NBR 15310 (ceramic) and NBR 14513 (metal): pan and cover tile with a 25 to 40% slope, slate and shingle with 35% or more, metal from 5% up; eaves of 50 cm to 1.00 m; central gutter of 30 cm or more with two downpipes",
- "box": ["ww", "h", "dd"],
+ "box": ["ww", "h_held", "dd"],
  "below": 0.1,
  "over": 0.09,
  "params": [
@@ -18,9 +18,10 @@
   {"id": "body", "name": {"pt": "Paredes altas", "en": "Upper walls"}, "type": "material", "kinds": ["wall", "masonry", "stone", "wood"], "default": "wall_render"}
  ],
  "let": [
+  {"id": "h_held", "is": "min(h, (w + 2 * eave) * 0.3)"},
   {"id": "ww", "is": "w + 2 * eave"},
   {"id": "dd", "is": "d + 2 * eave"},
-  {"id": "hh", "is": "h - 0.09"},
+  {"id": "hh", "is": "h_held - 0.09"},
   {"id": "vx", "is": "(valley - 0.5) * w"},
   {"id": "pa", "is": "atan2(hh, vx - 0.14 + ww / 2)"},
   {"id": "pb", "is": "atan2(hh, ww / 2 - vx - 0.14)"},
@@ -35,7 +36,7 @@
   {"shape": "cyl", "size": [0.05, 0.12, 0.05], "at": ["vx", -0.1, "(i == 0 ? -1 : 1) * (dd / 2 - 0.1)"], "count": 2, "material": "galvanised", "levels": [0, 1]},
   {"shape": "box", "let": [{"id": "rn", "is": "vx - 0.14 + ww / 2"}, {"id": "sl_", "is": "sa"}], "size": ["sl_", 0.17, 0.03], "at": ["vx - (0.14 + rn / 2)", "0.07 + hh / 2 - 0.13", "(i == 0 ? -1 : 1) * (dd / 2 - 0.015)"], "count": 2, "turn": [0, 0, "-pa"], "round": 0.003, "grain": "x", "material": "wood", "levels": [0, 2]},
   {"shape": "box", "let": [{"id": "rn", "is": "ww / 2 - vx - 0.14"}, {"id": "sl_", "is": "sb"}], "size": ["sl_", 0.17, 0.03], "at": ["vx + (0.14 + rn / 2)", "0.07 + hh / 2 - 0.13", "(i == 0 ? -1 : 1) * (dd / 2 - 0.015)"], "count": 2, "turn": [0, 0, "pb"], "round": 0.003, "grain": "x", "material": "wood", "levels": [0, 2]},
-  {"shape": "box", "size": [0.025, 0.17, "dd"], "at": ["(i == 0 ? -1 : 1) * (ww / 2 - 0.015)", "h - 0.18", 0], "count": 2, "round": 0.003, "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": [0.025, 0.17, "dd"], "at": ["(i == 0 ? -1 : 1) * (ww / 2 - 0.015)", "h_held - 0.18", 0], "count": 2, "round": 0.003, "material": "wood", "levels": [0, 2]},
   {"shape": "prism", "size": [0.16], "points": [["-w / 2", 0], ["w / 2", 0], ["w / 2", "max(0.01, (w / 2 - vx - 0.14) * tan(pb))"], ["vx", 0.004], ["-w / 2", "max(0.01, (vx - 0.14 + w / 2) * tan(pa))"]], "at": [0, 0, "(i == 0 ? -1 : 1) * (d / 2 - 0.08)"], "count": 2, "joined": true, "material": "body", "levels": [0, 2]}
  ],
  "facts": [

@@ -132,7 +132,7 @@ shown = lambda make: around(make, (0, 1, 3))
 W_ = WALK
 ground = [
     box("fw", 0.05, "fd", [0, FL - 0.05, 0], "rink_steel", ALL, fit=True, hide="bottom"), box("2 * ax - 0.1", FL - 0.06, "2 * bz - 0.1", [0, 0, 0], "graphite", ALL, hide="top bottom"),
-    around(lambda L: [box(f"2 * {L}" if L == "ax" else f"2 * {L} - {2 * W_}", WK - 0.05, W_, [0, 0.05, -W_ / 2], "tread_bright", ALL, round=0.006), box(f"2 * {L} + 0.76" if L == "ax" else f"2 * {L}", 0.17, 0.38, [0, 0.05, 0.19], "tread_bright", ALL), box(f"2 * {L}", 0.012, 0.05, [0, WK - 0.004, -0.04], "safety_yellow", NEAR, hide="bottom"),
+    around(lambda L: [box(f"2 * {L}" if L == "ax" else f"2 * {L} - {2 * W_}", WK - 0.05, W_, [0, 0.05, -W_ / 2], "tread_bright", ALL, round=0.006), box(f"2 * {L} + 1.7" if L == "ax" else f"2 * {L}", 0.17, 0.85, [0, 0.05, 0.425], "tread_bright", ALL), box(f"2 * {L}", 0.012, 0.05, [0, WK - 0.004, -0.04], "safety_yellow", NEAR, hide="bottom"),
                       # the rubber kerb between the floor and the walk
                       box(f"2 * {L} - {2 * W_}", 0.2, 0.17, [0, FL - 0.01, -W_ - 0.085], "rubber", ALL, round=0.05), box(f"2 * {L} - {2 * W_} - 0.3", 0.05, 0.02, [0, FL + 0.06, -W_ - 0.178], "enamel_yellow", MID)]),
     shown(lambda L: bulbs([[f"0 - {L} + 0.05", WK - 0.075, 0.015], [f"{L} - 0.05", WK - 0.075, 0.015]], "right", "bulbs_red"))]

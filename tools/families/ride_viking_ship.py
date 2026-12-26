@@ -307,7 +307,7 @@ def hangers():
     def point(g, q, ex, ez):
         """A point on a chord: g 0 the inner, 1 the outer; q from the hub (0) to the ship (1)."""
         spread = f"({foot[g]} * 0.6 + {g * 62})"
-        return [f"{ex} * (0.42 * sin{spread} * {1 - q:.4f} + (rf - 0.02) * sin({foot[g]}) * {q:.4f})", f"0 - 0.42 * cos{spread} * {1 - q:.4f} - (rf - 0.02) * cos({foot[g]}) * {q:.4f}", f"{ez} * ({0.53 * (1 - q):.4f} + {ZF[g]} * {q:.4f})"]
+        return [f"{ex} * (0.38 * sin{spread} * {1 - q:.4f} + (rf - 0.02) * sin({foot[g]}) * {q:.4f})", f"0 - 0.38 * cos{spread} * {1 - q:.4f} - (rf - 0.02) * cos({foot[g]}) * {q:.4f}", f"{ez} * ({0.53 * (1 - q):.4f} + {ZF[g]} * {q:.4f})"]
 
     webs, at0 = 9, [0, "ya", 0]
     level = lambda q: 0.12 + 0.82 * q / webs
@@ -323,13 +323,13 @@ def hangers():
         for g in (0, 1):
             out += [rod(0.028, [point(g, 0.16 + 0.22 * (q // 2), ex, 1 if q % 4 in (1, 2) else -1) for q in range(8)], at0, "arms", MID, moves="swing"), rod(0.022, [point(g, 0.16 + 0.22 * q, ex, 1 if q % 2 else -1) for q in range(4)], at0, "arms", NEAR, moves="swing")]
     turned_ = dict(turn=[90, 0, 0], moves="swing")  # the hub: a sleeve on the axle with flanged discs that hold the chords
-    return out + [cyl(0.3, 1.32, [0, "ya - 0.66", 0], "arms", MID, **turned_), *[prism(0.05, ngon(0.62, 24), [0, "ya", z], "arms", MID, moves="swing") for z in (0.42, 0.64, -0.42, -0.64)], box(0.045, 0.045, 0.34, ["0.53 * cos(i * 90 + 45)", "ya + 0.53 * sin(i * 90 + 45) - 0.022", "i < 4 ? 0.53 : -0.53"], "steel_brushed", NEAR, count=8, moves="swing")]
+    return out + [cyl(0.3, 1.32, [0, "ya - 0.66", 0], "arms", MID, **turned_), *[prism(0.05, ngon(0.48, 24), [0, "ya", z], "arms", MID, moves="swing") for z in (0.42, 0.64, -0.42, -0.64)], box(0.045, 0.045, 0.3, ["0.4 * cos(i * 90 + 45)", "ya + 0.4 * sin(i * 90 + 45) - 0.022", "i < 4 ? 0.53 : -0.53"], "steel_brushed", NEAR, count=8, moves="swing")]
 
 
 # ------------------------------------------------------------------ the A-frames
 def frames():
     """Two leaning A-frames: box legs in three lengths with bolted flanges, a head with the bearing, the lit board on every leg, a ladder on one."""
-    out = [cyl(0.17, "2 * zt + 0.5", [0, "ya - zt - 0.25", 0], "steel_brushed", MID, turn=[90, 0, 0]), box(0.3, 0.3, "2 * zt - 0.2", [0, "ya + 0.5", 0], "metal", ALL, round=0.01)]
+    out = [cyl(0.17, "2 * zt + 0.5", [0, "ya - zt - 0.25", 0], "steel_brushed", MID, turn=[90, 0, 0]), box(0.3, 0.26, "2 * zt - 0.2", [0, "ya + 0.56", 0], "metal", ALL, round=0.01)]
     top = "0 - 0.75"  # where the board begins, below the head
     out += framed([box(0.36, "leg_l", 0.3, [0, "0 - leg_l", 0], "metal", ALL, hide="top bottom", round=0.02), box(0.5, 0.05, 0.36, [0, "0 - leg_l * 0.34 * (j + 1)", 0], "metal", NEAR, count=2),
                    # the board: cream, a row of bulbs down either edge, a wave between them
@@ -337,7 +337,7 @@ def frames():
                    strip(0.3, "board_l - 0.2", [0, f"{top} - board_l + 0.1", 0.22], "bulb_warm", FAR), strip(0.12, "zz * 1.08", [0, f"{top} - zz * (j + 0.6) - zz * 0.54", "0.21 + 0.004 * (j % 2)"], ["bulbs_red", "bulbs_blue"], NEAR, count="zn", pick="floor(j / 2)", turn=[0, 0, "j % 2 == 0 ? 21 : -21"])], 4, base=("(k < 2 ? 1 : -1) * 0.34", "-0.3"), lean="(k < 2 ? 1 : -1) * leg_a")
     rungs = [["-0.2" if q % 4 in (1, 2) else "0.2", f"0 - {q // 2 / 24:.4f} * ladder_l", 0] for q in range(48)]
     out += framed([rod(0.013, rungs, [0, -1.6, -0.36], "steel", sides_=3), *[bar(0.02, [[x, 0.3, 0], [x, "0 - ladder_l - 0.2", 0]], [0, -1.6, -0.36], "metal", MID) for x in (-0.22, 0.22)], box(0.04, 0.04, 0.24, ["(j % 2 == 0 ? -1 : 1) * 0.2", "0 - 1.9 - floor(j / 2) * ladder_l / 2.1", -0.24], "metal", NEAR, count=6)], 2, base=("0 - 0.34", "-0.3"), lean="0 - leg_a")
-    return out + framed([prism(0.36, [[-0.62, -0.95, 0.05], [0.62, -0.95, 0.05], [0.72, -0.7, 0.05], [0.4, 0.5, 0.08], [-0.4, 0.5, 0.08], [-0.72, -0.7, 0.05]], [0, 0, 0], "metal", ALL, round=0.02), disc([[0.17, -0.34], [0.34, -0.34], [0.36, -0.1]], [0, 0, 0], "steel", NEAR), box(0.05, 0.05, 0.05, ["0.27 * cos(j * 72)", "0.27 * sin(j * 72) - 0.025", -0.35], "steel_brushed", NEAR, count=5)]) + feet()
+    return out + framed([prism(0.36, [[-0.62, -0.95, 0.05], [0.62, -0.95, 0.05], [0.72, -0.7, 0.05], [0.4, 0.76, 0.08], [-0.4, 0.76, 0.08], [-0.72, -0.7, 0.05]], [0, 0, 0], "metal", ALL, round=0.02), disc([[0.17, -0.34], [0.34, -0.34], [0.36, -0.1]], [0, 0, 0], "steel", NEAR), box(0.05, 0.05, 0.05, ["0.27 * cos(j * 72)", "0.27 * sin(j * 72) - 0.025", -0.35], "steel_brushed", NEAR, count=5)]) + feet()
 
 
 def feet():

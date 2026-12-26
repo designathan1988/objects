@@ -3,20 +3,20 @@
   "log_flume": [
    [
     {
-     "d": 43,
-     "h": 9.5
+     "d": 45,
+     "h": 10.5
     },
-    "43 m, chute of 9.5 m"
+    "45 m, chute of 10.5 m"
    ],
    [
     {
-     "d": 45,
-     "h": 10,
+     "d": 46,
+     "h": 11,
      "flume": "enamel_blue",
      "rail": "enamel_cream",
      "stripe": "enamel_red"
     },
-    "45 m, blue trough"
+    "46 m, blue trough"
    ],
    [
     {},
@@ -25,7 +25,7 @@
    [
     {
      "d": 49,
-     "h": 11,
+     "h": 12.5,
      "sign": false,
      "lit": false
     },

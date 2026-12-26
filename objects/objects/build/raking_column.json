@@ -4,9 +4,9 @@
  "group": "build.structure",
  "place": "structure",
  "source": "Market sizes: tilt of 5 to 30 degrees from the vertical, pinned or fixed base",
- "box": ["run + size + 0.18", "h", "size + 0.18"],
+ "box": ["run + size_held + 0.18", "h", "size_held + 0.18"],
  "fixed": "z",
- "over": "size * 0.7",
+ "over": "size_held * 0.7",
  "loose": true,
  "params": [
   {"id": "lean", "name": {"pt": "Inclinação", "en": "Lean"}, "type": "angle", "unit": "deg", "min": 0, "max": 40, "step": 1, "default": 15},
@@ -16,15 +16,16 @@
   {"id": "body", "name": {"pt": "Material", "en": "Material"}, "type": "material", "kinds": ["stone", "wall", "metal", "wood"], "default": "concrete_fair"}
  ],
  "let": [
+  {"id": "size_held", "is": "max(size, h / 22)"},
   {"id": "run", "is": "h * tan(lean)"}
  ],
  "parts": [
-  {"shape": "tube", "path": [["-run / 2", 0.02, 0], ["-run / 2", "(0.02) + (0.015 + (size / 2) * 0.6 * sqrt(((run / 2) - (-run / 2)) * ((run / 2) - (-run / 2)) + ((0) - (0)) * ((0) - (0))) / ((h - 0.012) - (0.02)))", 0], ["run / 2", "(h - 0.012) - (0.015 + (size / 2) * 0.6 * sqrt(((run / 2) - (-run / 2)) * ((run / 2) - (-run / 2)) + ((0) - (0)) * ((0) - (0))) / ((h - 0.012) - (0.02)))", 0], ["run / 2", "h - 0.012", 0]], "at": [0, 0, 0], "radius": "size / 2", "when": "kind == 0", "material": "body", "levels": [0, 2]},
-  {"shape": "tube", "path": [["-run / 2", 0.02, 0], ["-run / 2", "(0.02) + (0.015 + (size / 2) * 0.6 * sqrt(((run / 2) - (-run / 2)) * ((run / 2) - (-run / 2)) + ((0) - (0)) * ((0) - (0))) / ((h - 0.012) - (0.02)))", 0], ["run / 2", "(h - 0.012) - (0.015 + (size / 2) * 0.6 * sqrt(((run / 2) - (-run / 2)) * ((run / 2) - (-run / 2)) + ((0) - (0)) * ((0) - (0))) / ((h - 0.012) - (0.02)))", 0], ["run / 2", "h - 0.012", 0]], "at": [0, 0, 0], "radius": "size / 2", "when": "kind == 1", "section": "square", "material": "body", "levels": [0, 2]},
-  {"shape": "tube", "path": [["(-run / 2) + ((run / 2) - (-run / 2)) * 0.1", "(0.02) + ((h - 0.012) - (0.02)) * 0.1", "(0) + ((0) - (0)) * 0.1"], ["(-run / 2) + ((run / 2) - (-run / 2)) * 0.9", "(0.02) + ((h - 0.012) - (0.02)) * 0.9", "(0) + ((0) - (0)) * 0.9"]], "at": [0, 0, 0], "radius": "(size / 2) * 0.8", "when": "kind == 2", "material": "body", "levels": [0, 2]},
-  {"shape": "tube", "path": [["-run / 2", 0.02, 0], ["-run / 2", "(0.02) + (0.015 + (size / 2) * 0.6 * sqrt(((run / 2) - (-run / 2)) * ((run / 2) - (-run / 2)) + ((0) - (0)) * ((0) - (0))) / ((h - 0.012) - (0.02)))", 0], ["run / 2", "(h - 0.012) - (0.015 + (size / 2) * 0.6 * sqrt(((run / 2) - (-run / 2)) * ((run / 2) - (-run / 2)) + ((0) - (0)) * ((0) - (0))) / ((h - 0.012) - (0.02)))", 0], ["run / 2", "h - 0.012", 0]], "at": [0, 0, 0], "radius": "(size / 2) * 0.35", "when": "kind == 2", "material": "body", "levels": [0, 2]},
-  {"shape": "cyl", "size": ["size / 2 + 0.09", 0.03, "size / 2 + 0.09"], "at": ["-run / 2", 0, "0"], "round": 0.006, "material": "steel", "levels": [0, 2]},
-  {"shape": "box", "size": ["size + 0.14", 0.024, "size + 0.14"], "at": ["run / 2", "h - 0.024", 0], "round": 0.004, "material": "steel", "levels": [0, 2]}
+  {"shape": "tube", "path": [["-run / 2", 0.02, 0], ["-run / 2", "(0.02) + (0.015 + (size_held / 2) * 0.6 * sqrt(((run / 2) - (-run / 2)) * ((run / 2) - (-run / 2)) + ((0) - (0)) * ((0) - (0))) / ((h - 0.012) - (0.02)))", 0], ["run / 2", "(h - 0.012) - (0.015 + (size_held / 2) * 0.6 * sqrt(((run / 2) - (-run / 2)) * ((run / 2) - (-run / 2)) + ((0) - (0)) * ((0) - (0))) / ((h - 0.012) - (0.02)))", 0], ["run / 2", "h - 0.012", 0]], "at": [0, 0, 0], "radius": "size_held / 2", "when": "kind == 0", "material": "body", "levels": [0, 2]},
+  {"shape": "tube", "path": [["-run / 2", 0.02, 0], ["-run / 2", "(0.02) + (0.015 + (size_held / 2) * 0.6 * sqrt(((run / 2) - (-run / 2)) * ((run / 2) - (-run / 2)) + ((0) - (0)) * ((0) - (0))) / ((h - 0.012) - (0.02)))", 0], ["run / 2", "(h - 0.012) - (0.015 + (size_held / 2) * 0.6 * sqrt(((run / 2) - (-run / 2)) * ((run / 2) - (-run / 2)) + ((0) - (0)) * ((0) - (0))) / ((h - 0.012) - (0.02)))", 0], ["run / 2", "h - 0.012", 0]], "at": [0, 0, 0], "radius": "size_held / 2", "when": "kind == 1", "section": "square", "material": "body", "levels": [0, 2]},
+  {"shape": "tube", "path": [["(-run / 2) + ((run / 2) - (-run / 2)) * 0.1", "(0.02) + ((h - 0.012) - (0.02)) * 0.1", "(0) + ((0) - (0)) * 0.1"], ["(-run / 2) + ((run / 2) - (-run / 2)) * 0.9", "(0.02) + ((h - 0.012) - (0.02)) * 0.9", "(0) + ((0) - (0)) * 0.9"]], "at": [0, 0, 0], "radius": "(size_held / 2) * 0.8", "when": "kind == 2", "material": "body", "levels": [0, 2]},
+  {"shape": "tube", "path": [["-run / 2", 0.02, 0], ["-run / 2", "(0.02) + (0.015 + (size_held / 2) * 0.6 * sqrt(((run / 2) - (-run / 2)) * ((run / 2) - (-run / 2)) + ((0) - (0)) * ((0) - (0))) / ((h - 0.012) - (0.02)))", 0], ["run / 2", "(h - 0.012) - (0.015 + (size_held / 2) * 0.6 * sqrt(((run / 2) - (-run / 2)) * ((run / 2) - (-run / 2)) + ((0) - (0)) * ((0) - (0))) / ((h - 0.012) - (0.02)))", 0], ["run / 2", "h - 0.012", 0]], "at": [0, 0, 0], "radius": "(size_held / 2) * 0.35", "when": "kind == 2", "material": "body", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["size_held / 2 + 0.09", 0.03, "size_held / 2 + 0.09"], "at": ["-run / 2", 0, "0"], "round": 0.006, "material": "steel", "levels": [0, 2]},
+  {"shape": "box", "size": ["size_held + 0.14", 0.024, "size_held + 0.14"], "at": ["run / 2", "h - 0.024", 0], "round": 0.004, "material": "steel", "levels": [0, 2]}
  ],
  "facts": [
   {"id": "shift", "name": {"pt": "Deslocamento no topo", "en": "Shift at the top"}, "is": "run", "unit": "m"}

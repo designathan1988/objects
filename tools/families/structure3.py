@@ -1,5 +1,6 @@
 """build.structure: trusses, arches, membranes and the rest. Written by structure.py."""
 from structure2 import *
+from limits import held
 
 WALLP = dict(against="outside")
 
@@ -125,4 +126,7 @@ buttress = recipe("buttress", "Buttress", "Classical reference: masonry buttress
 core = recipe("core", "Core", C + "lift and stair core with walls of 15 to 30 cm, door opening of 90 cm by 2.10 m on each floor", ["w", "h * floors", "d"], [X(4.5, 2, 12), Z(3, 2, 12), Y(3, 2.5, 5, "Altura de cada andar", "Storey height"), count("floors", "Andares", "Storeys", 2, 1, 12), length("t", "Espessura das paredes", "Wall thickness", 0.2, 0.12, 0.5), count("cells", "Poços lado a lado", "Shafts side by side", 2, 1, 4), length("dw", "Largura das portas", "Door width", 1.0, 0.7, 2, step=0.05), BODY(k="stone wall masonry")],
     [box("w", "ht", "t", [0, 0, "-d / 2 + t / 2"], "body", ALL, joined=True), box("t", "ht", "d - t", ["-w / 2 + t / 2 + (w - t) * i / nc", 0, "t / 2"], "body", ALL, count="nc + 1", joined=True, hide="back"), box("(cw - ow) / 2", "ht", "t", ["-w / 2 + t + (cw + t) * floor(i / 2) + (i % 2 == 0 ? (cw - ow) / 4 : cw - (cw - ow) / 4)", 0, "d / 2 - t / 2"], "body", ALL, count="nc * 2", joined=True, hide="left right"), box("ow", "h - 2.14", "t", ["-w / 2 + t + (cw + t) * (i % nc) + cw / 2", "h * floor(i / nc) + 2.14", "d / 2 - t / 2"], "body", ALL, count="nc * floors", joined=True, hide="left right")],
     dict(ht="h * floors", nc="min(cells, floor((w - t) / (0.6 + t)))", cw="(w - t * (nc + 1)) / nc", ow="min(dw, cw - 0.1)"), facts=[fact("shaft", "Largura livre do poço", "Clear shaft width", "cw", "m"), vol("ht * t * (2 * w + (nc + 1) * d)")])
+held(space, "h", "max(h, min(w, d) / 20)")
+held(roof_t, "h", "max(h, w / 9)")
+held(arch, "t", "max(t, w / 45)")
 MORE = [space, roof_t, portal, arch, tubes, tens, tie, knee, corbel, fb, tiers, bearing, buttress, core]

@@ -2,6 +2,7 @@
 import math
 
 from lib import *
+from limits import held
 
 M = "Market sizes: "
 TILE = "ABNT NBR 15310 (ceramic) and NBR 14513 (metal): pan and cover tile with a 25 to 40% slope, slate and shingle with 35% or more, metal from 5% up; eaves of 50 cm to 1.00 m"
@@ -102,6 +103,12 @@ butter = recipe("roof_butterfly", "Butterfly roof", TILE + "; central gutter of 
     [slope(pan("dd", "sa"), ["vx - 0.14", Y0, 0], "pa", "90"), slope(pan("dd", "sb"), ["vx + 0.14", Y0, 0], "pb", "-90"), box(0.3, 0.02, "dd - 0.02", ["vx", 0, 0], "galvanised", ALL), box(0.015, 0.09, "dd - 0.02", [f"vx + {sg} * 0.145", 0, 0], "galvanised", ALL, count=2), cyl(0.05, 0.12, ["vx", -0.1, f"{sg} * (dd / 2 - 0.1)"], "galvanised", MID, count=2),
      *[box("sl_", 0.17, 0.03, [f"vx {'-' if s < 0 else '+'} (0.14 + rn / 2)", "0.07 + hh / 2 - 0.13", f"{sg} * (dd / 2 - 0.015)"], "wood", ALL, let=dict(rn="vx - 0.14 + ww / 2" if s < 0 else "ww / 2 - vx - 0.14", sl_="sa" if s < 0 else "sb"), count=2, turn=[0, 0, "-pa" if s < 0 else "pb"], round=0.003, grain="x") for s in (-1, 1)], box(0.025, 0.17, "dd", [f"{sg} * (ww / 2 - 0.015)", "h - 0.18", 0], "wood", ALL, count=2, round=0.003), prism(0.16, [["-w / 2", 0], ["w / 2", 0], ["w / 2", "max(0.01, (w / 2 - vx - 0.14) * tan(pb))"], ["vx", 0.004], ["-w / 2", "max(0.01, (vx - 0.14 + w / 2) * tan(pa))"]], [0, 0, f"{sg} * (d / 2 - 0.08)"], "body", ALL, count=2, joined=True)],
     dict(ww="w + 2 * eave", dd="d + 2 * eave", hh="h - 0.09", vx="(valley - 0.5) * w", pa="atan2(hh, vx - 0.14 + ww / 2)", pb="atan2(hh, ww / 2 - vx - 0.14)", sa="hh / sin(pa)", sb="hh / sin(pb)"), below=0.1, over=0.09, facts=[slope_f("tan(pa)")])
+
+# the steepest that is built: 65 degrees on two and four slopes, 45 on one
+held(gable, "h", "min(h, (d + 2 * eave) * 1.07)")
+held(hip, "h", "min(h, (min(w, d) + 2 * eave) * 1.07)")
+held(shed, "h", "min(h, d + 2 * eave)")
+held(butter, "h", "min(h, (w + 2 * eave) * 0.3)")
 
 if __name__ == "__main__":
     sys.modules["roofs"] = sys.modules["__main__"]

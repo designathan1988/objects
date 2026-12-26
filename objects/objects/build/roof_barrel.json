@@ -4,7 +4,7 @@
  "group": "build.roofs",
  "place": "roof",
  "source": "Market sizes: barrel vault or metal arched roof: rise of 1/5 to 1/2 of the span, arches every 3 to 6 m, continuous standing-seam sheet",
- "box": ["w", "h", "d"],
+ "box": ["w", "h_held", "d"],
  "below": "0.14 + t",
  "over": 0.06,
  "loose": true,
@@ -20,9 +20,10 @@
   {"id": "body", "name": {"pt": "Parede das pontas", "en": "End wall"}, "type": "material", "kinds": ["stone", "wall", "metal", "wood", "paint", "masonry"], "default": "concrete_fair", "when": "ends == 2"}
  ],
  "let": [
-  {"id": "rise", "is": "min(h - 0.02, w / 2 - 0.001)"},
+  {"id": "h_held", "is": "min(h, w / 2 + 0.02)"},
+  {"id": "rise", "is": "min(h_held - 0.02, w / 2 - 0.001)"},
   {"id": "ro", "is": "(w * w / 4 + rise * rise) / (2 * rise)"},
-  {"id": "yc", "is": "h - ro"},
+  {"id": "yc", "is": "h_held - ro"},
   {"id": "half", "is": "atan2(w / 2, ro - rise)"},
   {"id": "nr", "is": "max(2, round(d / bay) + 1)"},
   {"id": "nm", "is": "max(2, round((w - 2 * t) / 1.2))"}
@@ -31,11 +32,11 @@
   {"shape": "lathe", "points": [["ro - t", "-d / 2"], ["ro", "-d / 2"], ["ro", "d / 2"], ["ro - t", "d / 2"], ["ro - t", "-d / 2"]], "at": [0, "yc", 0], "sweep": "2 * half", "turn": [90, 0, "90 - half"], "material": "tile", "levels": [0, 2]},
   {"shape": "lathe", "points": [["ro - t - 0.12", -0.05], ["ro - t + 0.01", -0.05], ["ro - t + 0.01", 0.05], ["ro - t - 0.12", 0.05], ["ro - t - 0.12", -0.05]], "at": [0, "yc", "-d / 2 + 0.12 + (d - 0.24) * i / (nr - 1)"], "sweep": "2 * half", "turn": [90, 0, "90 - half"], "count": "nr", "material": "metal", "levels": [0, 1]},
   {"shape": "lathe", "points": [["ro - 0.01", -0.03], ["ro + 0.018", -0.03], ["ro + 0.018", 0.03], ["ro - 0.01", 0.03], ["ro - 0.01", -0.03]], "at": [0, "yc", "-d / 2 + 0.05 + (d - 0.1) * i / (nr - 1)"], "sweep": "2 * half", "turn": [90, 0, "90 - half"], "count": "nr", "material": "metal", "levels": [0, 1]},
-  {"shape": "prism", "size": [0.012], "points": [["-(w / 2 - t) + 0.02", 0.02], ["w / 2 - t - 0.02", 0.02, 0, "rise - t - 0.05"]], "at": [0, "h - rise - 0.02", "(i == 0 ? -1 : 1) * (d / 2 - 0.16)"], "when": "ends == 1", "count": 2, "material": "glass", "levels": [0, 2]},
-  {"shape": "prism", "size": [0.12], "points": [["-(w / 2 - t) + 0.02", 0.02], ["w / 2 - t - 0.02", 0.02, 0, "rise - t - 0.05"]], "at": [0, "h - rise - 0.02", "(i == 0 ? -1 : 1) * (d / 2 - 0.16)"], "when": "ends == 2", "count": 2, "material": "body", "levels": [0, 2]},
-  {"shape": "box", "let": [{"id": "xk", "is": "-w / 2 + t + (w - 2 * t) * (floor(i / 2) + 1) / nm"}], "size": [0.05, "max(0.05, sqrt(max(0.0001, (ro - t) * (ro - t) - xk * xk)) - ro + rise)", 0.06], "at": ["xk", "h - rise", "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.16)"], "count": "ends == 1 ? (nm - 1) * 2 : 0", "grain": "y", "material": "metal", "levels": [0, 1]},
-  {"shape": "box", "size": ["w", 0.09, "0.12"], "at": [0, "h - rise - 0.02", "(i == 0 ? -1 : 1) * (d / 2 - 0.16)"], "count": "ends > 0 ? 2 : 0", "material": "metal", "levels": [0, 1]},
-  {"shape": "box", "size": [0.18, 0.14, "d + 0.05"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.065)", "h - rise - 0.02", 0], "count": 2, "round": 0.004, "material": "metal", "levels": [0, 2]}
+  {"shape": "prism", "size": [0.012], "points": [["-(w / 2 - t) + 0.02", 0.02], ["w / 2 - t - 0.02", 0.02, 0, "rise - t - 0.05"]], "at": [0, "h_held - rise - 0.02", "(i == 0 ? -1 : 1) * (d / 2 - 0.16)"], "when": "ends == 1", "count": 2, "material": "glass", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.12], "points": [["-(w / 2 - t) + 0.02", 0.02], ["w / 2 - t - 0.02", 0.02, 0, "rise - t - 0.05"]], "at": [0, "h_held - rise - 0.02", "(i == 0 ? -1 : 1) * (d / 2 - 0.16)"], "when": "ends == 2", "count": 2, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "xk", "is": "-w / 2 + t + (w - 2 * t) * (floor(i / 2) + 1) / nm"}], "size": [0.05, "max(0.05, sqrt(max(0.0001, (ro - t) * (ro - t) - xk * xk)) - ro + rise)", 0.06], "at": ["xk", "h_held - rise", "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.16)"], "count": "ends == 1 ? (nm - 1) * 2 : 0", "grain": "y", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.09, "0.12"], "at": [0, "h_held - rise - 0.02", "(i == 0 ? -1 : 1) * (d / 2 - 0.16)"], "count": "ends > 0 ? 2 : 0", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.18, 0.14, "d + 0.05"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.065)", "h_held - rise - 0.02", 0], "count": 2, "round": 0.004, "material": "metal", "levels": [0, 2]}
  ],
  "facts": [
   {"id": "rise", "name": {"pt": "Flecha sobre vão", "en": "Rise over span"}, "is": "rise / w * 100", "unit": "%"},

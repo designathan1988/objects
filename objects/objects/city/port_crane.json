@@ -18,7 +18,7 @@
   {"id": "box_", "name": {"pt": "Contêiner", "en": "Container"}, "type": "material", "kinds": ["sheet"], "default": "sheet_orange", "when": "load"}
  ],
  "let": [
-  {"id": "bk", "is": "clamp(gauge * 0.62, 9, 16)"},
+  {"id": "bk", "is": "clamp(gauge * 0.9, 13, 20)"},
   {"id": "d", "is": "bk + gauge + reach"},
   {"id": "z0", "is": "-d / 2 + bk"},
   {"id": "z1", "is": "z0 + gauge"},

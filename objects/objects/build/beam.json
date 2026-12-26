@@ -4,7 +4,7 @@
  "group": "build.structure",
  "place": "structure",
  "source": "ABNT NBR 6118: width of 12 cm or more, height of 1/10 to 1/12 of the span, haunch of up to 1/10 of the span",
- "box": ["w", "h", "bw"],
+ "box": ["w", "h_held", "bw"],
  "below": "hh",
  "loose": true,
  "params": [
@@ -17,20 +17,21 @@
   {"id": "body", "name": {"pt": "Material", "en": "Material"}, "type": "material", "kinds": ["stone", "wall", "wood"], "default": "concrete_fair"}
  ],
  "let": [
-  {"id": "tf", "is": "clamp(h * 0.25, 0.08, 0.2)"},
-  {"id": "bw", "is": "kind == 0 ? d : d + min(0.8, h * 1.2)"},
+  {"id": "h_held", "is": "max(h, w / 20)"},
+  {"id": "tf", "is": "clamp(h_held * 0.25, 0.08, 0.2)"},
+  {"id": "bw", "is": "kind == 0 ? d : d + min(0.8, h_held * 1.2)"},
   {"id": "hl", "is": "min(haunch, w * 0.3)"},
   {"id": "hh", "is": "hl * 0.33"}
  ],
  "parts": [
-  {"shape": "box", "size": ["w", "h", "d"], "at": [0, 0, 0], "round": "min(ease, d * 0.4)", "joined": true, "material": "body", "levels": [0, 2]},
-  {"shape": "box", "size": ["w - 0.004", "tf", "bw"], "at": [0, "kind == 2 ? 0 : h - tf", 0], "when": "kind == 1 || kind == 2", "round": "min(ease, tf * 0.4)", "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", "h_held", "d"], "at": [0, 0, 0], "round": "min(ease, d * 0.4)", "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.004", "tf", "bw"], "at": [0, "kind == 2 ? 0 : h_held - tf", 0], "when": "kind == 1 || kind == 2", "round": "min(ease, tf * 0.4)", "joined": true, "material": "body", "levels": [0, 2]},
   {"shape": "box", "size": ["w - 0.004", "tf", "(bw - d) / 2 + 0.01"], "at": [0, 0, "bw / 2 - (bw - d) / 4 - 0.005"], "when": "kind == 3", "round": "min(ease, tf * 0.4)", "joined": true, "material": "body", "levels": [0, 2]},
   {"shape": "prism", "size": ["d - 0.002"], "points": [[0, 0], ["hl", "hh"], [0, "hh"]], "at": ["-w / 2", "-hh", 0], "when": "hl > 0.05", "joined": true, "material": "body", "levels": [0, 2]},
   {"shape": "prism", "size": ["d - 0.002"], "points": [[0, 0], [0, "hh"], ["-hl", "hh"]], "at": ["w / 2", "-hh", 0], "when": "hl > 0.05", "joined": true, "material": "body", "levels": [0, 2]}
  ],
  "facts": [
-  {"id": "ratio", "name": {"pt": "Vão dividido pela altura", "en": "Span over depth"}, "is": "w / h", "unit": "count"},
-  {"id": "volume", "name": {"pt": "Volume de concreto", "en": "Concrete volume"}, "is": "w * h * d", "unit": "m3"}
+  {"id": "ratio", "name": {"pt": "Vão dividido pela altura", "en": "Span over depth"}, "is": "w / h_held", "unit": "count"},
+  {"id": "volume", "name": {"pt": "Volume de concreto", "en": "Concrete volume"}, "is": "w * h_held * d", "unit": "m3"}
  ]
 }
