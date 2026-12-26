@@ -13,8 +13,8 @@
   {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 4.4, "max": 28, "step": 0.001, "default": 9, "handle": {"axis": "y", "still": "floor"}, "when": "stand < 2"},
   {"id": "bay", "name": {"pt": "Distância entre apoios", "en": "Distance between supports"}, "type": "length", "unit": "m", "min": 2.6, "max": 8, "step": 0.05, "default": 4.4},
   {"id": "tall", "name": {"pt": "Altura dos leques", "en": "Rise of the fans"}, "type": "ratio", "unit": "ratio", "min": 0.5, "max": 1.2, "step": 0.05, "default": 0.78},
-  {"id": "ribs", "name": {"pt": "Nervuras em cada quarto de leque", "en": "Ribs in each quarter of a fan"}, "type": "count", "unit": "count", "min": 3, "max": 10, "step": 1, "default": 7},
-  {"id": "rib", "name": {"pt": "Largura dos arcos", "en": "Width of the arches"}, "type": "length", "unit": "m", "min": 0.26, "max": 0.9, "step": 0.01, "default": 0.4},
+  {"id": "ribs", "name": {"pt": "Nervuras em cada quarto de leque", "en": "Ribs in each quarter of a fan"}, "type": "count", "unit": "count", "min": 3, "max": 9, "step": 1, "default": 7},
+  {"id": "rib", "name": {"pt": "Largura dos arcos", "en": "Width of the arches"}, "type": "length", "unit": "m", "min": 0.26, "max": 0.9, "step": 0.01, "default": 0.46},
   {"id": "stand", "name": {"pt": "Apoio", "en": "Stands on"}, "type": "choice", "default": "shafts", "options": [{"id": "shafts", "name": {"pt": "Feixes de colunas", "en": "Clusters of shafts"}}, {"id": "corbels", "name": {"pt": "Mísulas na parede", "en": "Corbels on the wall"}}, {"id": "none", "name": {"pt": "Nada: para as suas paredes", "en": "Nothing: for your own walls"}}]},
   {"id": "lamp", "name": {"pt": "Luzes sobre os capitéis", "en": "Lights on the capitals"}, "type": "switch", "default": false},
   {"id": "web", "name": {"pt": "Painéis", "en": "Panels"}, "type": "material", "kinds": ["plaster", "wall", "masonry", "stone"], "default": "fan_stone"},
@@ -275,7 +275,7 @@
   {"shape": "cyl", "size": [0.056, 0.006, 0.056], "at": ["(i % 2 == 0 ? 1 : -1) * (gx - 0.82 * bt)", "spring + 0.088", "-gz + 2 * gz * floor(i / 2) / ns"], "count": "2 * (ns + 1)", "when": "lamp", "material": "bulb_warm", "levels": [0, 0]}
  ],
  "lights": [
-  {"at": ["(i % 2 == 0 ? 1 : -1) * (gx - 1.7 * bt)", "spring + 0.35", "-gz + 2 * gz * floor(i / 2) / ns"], "lumens": "2000 * max(1, gx * lz / 7)", "kelvin": 4200, "count": "2 * (ns + 1)", "when": "lamp"}
+  {"at": ["(i % 2 == 0 ? 1 : -1) * (gx - 1.7 * bt)", "spring + 0.35", "-gz + 2 * gz * floor(i / 2) / ns"], "lumens": "1500 * max(1, gx * lz / 7)", "kelvin": 5400, "count": "2 * (ns + 1)", "when": "lamp"}
  ],
  "facts": [
   {"id": "bays", "name": {"pt": "Tramos", "en": "Bays"}, "is": "nv", "unit": "count"},

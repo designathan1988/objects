@@ -107,7 +107,7 @@ licences += [dict(what="textures/washed_marble_*.jpg, weathered_marble_*.jpg", s
 licences += [dict(what="textures/bass_back_*.jpg, bass_belly_*.jpg, cello_back_*.jpg, cello_belly_*.jpg, pit_floor_*.jpg", source="made by tools/make_pit_textures.py", licence="CC0-1.0", holder="this project")]
 licences += [dict(what="textures/spotted_*.jpg, coral_brain_*.jpg, coral_polyp_*.jpg", source="made by tools/make_sea_textures.py", licence="CC0-1.0", holder="this project")]
 licences += [dict(what="textures/card_gilt_*.png", source="made by tools/make_gilt_cards.py from this project's own bodies", licence="CC0-1.0", holder="this project")]
-licences += [dict(what="textures/tile_joints_*.jpg, reed_face_*.jpg, reed_ends_*.jpg, palm_fibre_*.jpg, gilt_scroll_*.jpg", source="made by tools/make_roof_textures.py", licence="CC0-1.0", holder="this project")]
+licences += [dict(what="textures/tile_joints_*.jpg, reed_face_*.jpg, reed_ends_*.jpg, palm_fibre_*.jpg, palm_moss_*.jpg, house_panels_*.jpg, gilt_scroll_*.jpg", source="made by tools/make_roof_textures.py", licence="CC0-1.0", holder="this project")]
 licences += [dict(what="textures/wicker_weave_*.jpg", source="made by tools/make_wicker_textures.py", licence="CC0-1.0", holder="this project"), dict(what="textures/card_lawn.png", source="made by tools/make_lawn_card.py", licence="CC0-1.0", holder="this project"), dict(what="textures/wind_ripples_*.jpg", source="made by tools/make_sand_texture.py", licence="CC0-1.0", holder="this project")]
 extra = os.path.join(ROOT, "tools", "materials")  # what a family needs besides: one file each, {"materials": [[name, finish, rgb, set, rough, metal, family, [pt, en], {more}]]}
 for f in sorted(os.listdir(extra)) if os.path.isdir(extra) else []:

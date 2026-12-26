@@ -65,19 +65,19 @@
  },
  "vault_fan": {
   "values": {
-   "d": 14,
+   "d": 18,
    "lamp": true
   },
   "shot": {
-   "azimuth": -24,
-   "raise": -40,
-   "fov": 66,
+   "azimuth": 2,
+   "raise": -33,
+   "fov": 64,
    "look": [
-    -1.4,
-    7.2,
-    0.4
+    0.1,
+    7.0,
+    1.4
    ],
-   "distance": 7.2,
+   "distance": 8.2,
    "on": true
   }
  }
