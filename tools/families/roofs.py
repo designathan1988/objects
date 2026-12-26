@@ -27,6 +27,9 @@ def slope(outline, at, lean, yaw="0", m="tile", t=T, lv=ALL, **k):
     return prism(t, outline, [f"({x}) - sin({yaw}) * {back} * sin({lean})", f"({y}) - {back} * cos({lean})", f"({z}) - cos({yaw}) * {back} * sin({lean})"], m, lv, turn=[f"({lean}) - 90", yaw, 0], fit=True, **k)
 
 
+SHADE = 0.32  # how much of a barrel roof lies in the shade of its rows
+
+
 def rows_of_tiles(wide, long, at, lean, yaw="0", when="cover == 0", lv=NEAR, whole=False, hip=None):
     """The barrel tiles that show their round ends along the eaves; uphill they sink into the slope, unless they go all the way (`whole`). `hip`: half the
     width of the slope at its foot and the run of its hips: each row then ends at the hip."""
@@ -37,7 +40,13 @@ def rows_of_tiles(wide, long, at, lean, yaw="0", when="cover == 0", lv=NEAR, who
         long, whole = f"min({long}, ({hip[0]} - abs({u})) * {long} / {hip[1]})", True
     cy, sy = f"cos({yaw})", f"sin({yaw})"
     p = lambda s, sunk=0: [f"-{sy} * (({s}) * cos({lean}) + {sunk} * sin({lean}))", f"({s}) * sin({lean}) - {sunk} * cos({lean})", f"-{cy} * (({s}) * cos({lean}) + {sunk} * sin({lean}))"]
-    return tube(0.07, [p(-0.05), p(f"({long}) - 0.01") if whole else p(f"min(0.6, ({long}) * 0.85)", 0.085)], [f"({x}) + {u} * {cy}", f"({y}) + 0.012", f"({z}) - {u} * {sy}"], "tile", lv, count=n, when=when)
+    rows = tube(0.07, [p(-0.05), p(f"({long}) - 0.01") if whole else p(f"min(0.6, ({long}) * 0.85)", 0.085)], [f"({x}) + {u} * {cy}", f"({y}) + 0.012", f"({z}) - {u} * {sy}"], "tile", lv, count=n, when=when)
+    if not whole:
+        return rows
+    # from afar the rows are flat, but the shade between them stays: a dark strip a row, so that the roof keeps its tone whatever its colour
+    few = f"min({n}, 40)"
+    u, mid, off = u.replace(n, few), f"({long.replace(n, few)}) / 2", 0.004
+    return [rows, box(f"({wide}) / {few} * {SHADE}", 0.002, f"2 * {mid}", [f"({x}) + {u} * {cy} - {sy} * ({mid} * cos({lean}) - {off} * sin({lean}))", f"({y}) + {mid} * sin({lean}) + {off} * cos({lean}) - 0.001", f"({z}) - {u} * {sy} - {cy} * ({mid} * cos({lean}) - {off} * sin({lean}))"], "shadow_gap", FROM_MID, count=few, turn=[lean, yaw, 0], when=when, hide="bottom left right front back", grain="z")]
 
 
 CHANNEL = [[-0.06, 0], [0.06, 0], [0.06, 0.085], [0.05, 0.085], [0.05, 0.01], [-0.05, 0.01], [-0.05, 0.095], [-0.06, 0.095]]
