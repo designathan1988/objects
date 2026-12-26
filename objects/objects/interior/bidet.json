@@ -60,7 +60,7 @@
   {"shape": "cyl", "size": [0.009, 0.012, 0.009], "at": ["((i == 0 ? -1 : 1) * (hw + fo - 0.004))", 0.02, "d / 2 - 0.33"], "count": 2, "turn": [0, 0, 90], "material": "plastic_white", "levels": [0, 0], "when": "foot != 2"},
   {"shape": "cyl", "size": [0.023, 0.008, 0.023], "at": [0, "rim", "zt"], "round": 0.002, "when": "mix == 0", "material": "metal", "levels": [0, 0]},
   {"shape": "tube", "path": [[0, 0, 0], [0, 0.11, 0], [0, 0.125, "(0.13) * 0.5"], [0, 0.1, "(0.13) * 0.8"]], "at": [0, "rim", "zt"], "radius": 0.014, "bend": 0.03, "when": "mix == 0", "material": "metal", "levels": [0, 1]},
-  {"shape": "tube", "path": [[0, 0.12, -0.005], [0, 0.165, -0.03]], "at": [0, "rim", "zt"], "radius": 0.006, "when": "mix == 0", "material": "metal", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, 0.106, -0.003], [0, 0.165, -0.03]], "at": [0, "rim", "zt"], "radius": 0.006, "when": "mix == 0", "material": "metal", "levels": [0, 0]},
   {"shape": "cyl", "size": [0.02, 0.008, 0.02], "at": ["(i - 1) * 0.075", "rim", "zt"], "count": 3, "round": 0.002, "material": "metal", "levels": [0, 0], "when": "mix == 1"},
   {"shape": "cyl", "size": [0.013, 0.03, 0.013], "at": ["(i == 0 ? -1 : 1) * 0.075", "rim + 0.006", "zt"], "count": 2, "material": "metal", "levels": [0, 1], "when": "mix == 1"},
   {"shape": "box", "size": [0.05, 0.012, 0.012], "at": ["(i == 0 ? -1 : 1) * 0.075", "rim + 0.036", "zt"], "count": 2, "round": 0.003, "material": "metal", "levels": [0, 0], "when": "mix == 1"},

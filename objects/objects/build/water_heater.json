@@ -57,7 +57,7 @@
   {"shape": "cyl", "size": [0.019, 0.02, 0.016], "at": ["(i == 0 ? -1 : 1) * w * 0.34", "(h * 0.19) + (-(0.02) / 2)", "(zf - 0.0005) + ((0.02) / 2)"], "turn": [90, 0, 0], "count": 2, "round": 0.002, "moves": "knob", "material": "metal", "levels": [0, 1], "when": "form == 0"},
   {"shape": "box", "size": [0.003, 0.014, 0.002], "at": ["(i == 0 ? -1 : 1) * w * 0.34", "h * 0.19 + 0.003", "zf + 0.0205"], "count": 2, "moves": "knob", "material": "rubber", "levels": [0, 0], "when": "form == 0"},
   {"shape": "box", "size": ["w * 0.24", 0.032, 0.002], "at": [0, "(h * 0.36) + (-(0.032) / 2)", "(zf - 0.0005) + ((0.002) / 2)"], "round": 0.001, "material": "screen_dark", "levels": [0, 1], "when": "form == 0"},
-  {"shape": "prism", "size": [0.001], "points": [[-0.006, 0], [0.006, 0], [0, 0.017]], "at": ["(i - 2) * w * 0.045", "h * 0.36 - 0.01", "zf + 0.0022"], "count": 5, "material": "flame_gas", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "prism", "size": [0.001], "points": [[-0.006, 0], [0.006, 0], [0, 0.017]], "at": ["(i - 2) * w * 0.045", "h * 0.36 - 0.01", "zf + 0.0022"], "count": 5, "material": "lacquer_blue", "levels": [0, 0], "when": "form == 0"},
   {"shape": "box", "size": ["w * 0.5", 0.005, 0.0015], "at": [0, "h - 0.05 - 0.013 * i", "zf - 0.0004"], "count": 4, "material": "shadow_gap", "levels": [0, 0], "when": "form == 0"},
   {"shape": "cyl", "size": ["rf", 0.03, "rf * 0.98"], "at": [0, "h - 0.001", "zp"], "round": 0.002, "material": "alu_natural", "levels": [0, 1], "when": "form == 0"},
   {"shape": "tube", "path": [[0, "h", "zp"], [0, "h + flue", "zp"], [0, "h + flue", "-dz / 2 + 0.002"]], "at": [0, 0, 0], "radius": "rf * 0.92", "bend": 0.055, "material": "alu_natural", "levels": [0, 2], "when": "form == 0"},

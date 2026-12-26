@@ -53,6 +53,11 @@
   "far": "beyond"
  },
  "triangles_most": {
+  "city.rides": [
+   60000,
+   15000,
+   2000
+  ],
   "interior.kitchen": [
    12000,
    3500,
@@ -121,5 +126,8 @@
   "#CBD0CC",
   "#7C7F7E",
   "#373F43"
- ]
+ ],
+ "parts_most_of": {
+  "city.rides": 1400
+ }
 }

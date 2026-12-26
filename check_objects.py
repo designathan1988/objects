@@ -113,8 +113,9 @@ def check(recipe, path, materials, say):
         first = first or parts
         if not parts:
             return say(f"{path}: {title}: nothing is left of it")
-        if len(parts) > RULES["parts_most"]:
-            return say(f"{path}: {title}: {len(parts)} parts ({RULES['parts_most']} at most)")
+        room = RULES["parts_most_of"].get(recipe["group"], RULES["parts_most"])
+        if len(parts) > room:
+            return say(f"{path}: {title}: {len(parts)} parts ({room} at most)")
         for p in parts:
             if p["material"] not in materials:
                 return say(f"{path}: part {p['part']}: no material {p['material']!r}")

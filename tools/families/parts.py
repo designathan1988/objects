@@ -114,8 +114,8 @@ def counter_with_sink(w, d, y, sw, sd, m="top", sink="steel_brushed", t="0.03", 
     bx = v(x, f"-{span} / 2 + (({sw}) + ({gap})) * k + ({sw}) / 2")
     zz = v(z, sz_)
     front, back = f"(({d}) / 2 - ({sz_}) - ({sd}) / 2)", f"(({d}) / 2 + ({sz_}) - ({sd}) / 2)"
-    out = [box(w, t, front, [x, y, v(z, f"({d}) / 2 - {front} / 2")], m, ALL, round=0.002, joined=True), box(w, t, back, [x, y, v(z, f"-({d}) / 2 + {back} / 2")], m, ALL, round=0.002, joined=True), box(f"(({w}) - {span}) / 2", t, sd, [v(x, f"{sg} * (({w}) + {span}) / 4"), y, zz], m, ALL, count=2, hide="front back", joined=True), box(gap, t, sd, [v(x, f"-{span} / 2 + (({sw}) + ({gap})) * (i + 1) - ({gap}) / 2"), y, zz], m, ALL, count=f"({bowls}) - 1", hide="front back", joined=True)]
-    out += [box(f"q < 2 ? ({sw}) + 0.006 : 0.004", f"{deep}", f"q < 2 ? 0.004 : ({sd})", [v(bx, f"q < 2 ? 0 : (q == 2 ? -1 : 1) * (({sw}) / 2 + 0.001)"), v(y, t, f"-({deep}) + 0.001"), v(zz, f"q < 2 ? (q == 0 ? -1 : 1) * (({sd}) / 2 + 0.001) : 0")], sink, MID, let=dict(k="floor(i / 4)", q="i % 4"), count=f"({bowls}) * 4"), box(sw, 0.004, sd, [bx, v(y, t, f"-({deep})"), zz], sink, ALL, let=dict(k="i"), count=bowls, hide="bottom left right front back"), cyl(0.04, 0.003, [bx, v(y, t, f"-({deep}) + 0.004"), v(zz, f"-({sd}) * 0.18")], "steel", NEAR, let=dict(k="i"), count=bowls, hide="bottom"), cyl(0.026, 0.0035, [bx, v(y, t, f"-({deep}) + 0.004"), v(zz, f"-({sd}) * 0.18")], "shadow_gap", NEAR, let=dict(k="i"), count=bowls, hide="bottom")]
+    out = [box(w, t, front, [x, y, v(z, f"({d}) / 2 - {front} / 2")], m, ALL, joined=True), box(w, t, back, [x, y, v(z, f"-({d}) / 2 + {back} / 2")], m, ALL, joined=True), box(f"(({w}) - {span}) / 2", t, sd, [v(x, f"{sg} * (({w}) + {span}) / 4"), y, zz], m, ALL, count=2, hide="front back", joined=True), box(gap, t, sd, [v(x, f"-{span} / 2 + (({sw}) + ({gap})) * (i + 1) - ({gap}) / 2"), y, zz], m, ALL, count=f"({bowls}) - 1", hide="front back", joined=True)]
+    out += [box(f"q < 2 ? ({sw}) + 0.006 : 0.004", f"{deep}", f"q < 2 ? 0.004 : ({sd})", [v(bx, f"q < 2 ? 0 : (q == 2 ? -1 : 1) * (({sw}) / 2 + 0.001)"), v(y, t, f"-({deep}) + 0.001"), v(zz, f"q < 2 ? (q == 0 ? -1 : 1) * (({sd}) / 2 + 0.001) : 0")], sink, MID, let=dict(k="floor(i / 4)", q="i % 4"), count=f"({bowls}) * 4"), box(sw, 0.004, sd, [bx, v(y, t, f"-({deep})"), zz], sink, ALL, let=dict(k="i"), count=bowls, hide="left right front back"), cyl(0.04, 0.003, [bx, v(y, t, f"-({deep}) + 0.004"), v(zz, f"-({sd}) * 0.18")], "steel", NEAR, let=dict(k="i"), count=bowls, hide="bottom"), cyl(0.026, 0.0035, [bx, v(y, t, f"-({deep}) + 0.004"), v(zz, f"-({sd}) * 0.18")], "shadow_gap", NEAR, let=dict(k="i"), count=bowls, hide="bottom")]
     return out
 
 
@@ -125,7 +125,7 @@ def tap(at, m="metal", kind="high", count=None, let=None, when=None, reach="0.17
     if kind == "high":
         return [cyl(0.024, 0.01, at, m, NEAR, round=0.002, **kw), tube(0.012, [[0, 0, 0], [0, 0.3, 0], [0, 0.36, f"({reach}) * 0.35"], [0, 0.3, reach], [0, 0.24, reach]], at, m, MID, bend=0.06, **kw), tube(0.007, [[0.02, 0.06, 0], [0.085, 0.085, 0]], at, m, NEAR, **kw)]
     if kind == "low":
-        return [cyl(0.023, 0.008, at, m, NEAR, round=0.002, **kw), tube(0.014, [[0, 0, 0], [0, 0.11, 0], [0, 0.125, f"({reach}) * 0.5"], [0, 0.1, f"({reach}) * 0.8"]], at, m, MID, bend=0.03, **kw), tube(0.006, [[0, 0.12, -0.005], [0, 0.165, -0.03]], at, m, NEAR, **kw)]
+        return [cyl(0.023, 0.008, at, m, NEAR, round=0.002, **kw), tube(0.014, [[0, 0, 0], [0, 0.11, 0], [0, 0.125, f"({reach}) * 0.5"], [0, 0.1, f"({reach}) * 0.8"]], at, m, MID, bend=0.03, **kw), tube(0.006, [[0, 0.106, -0.003], [0, 0.165, -0.03]], at, m, NEAR, **kw)]
     return [cyl(0.03, 0.01, [at[0], v(at[1], -0.005), v(at[2], 0.005)], m, NEAR, turn=[90, 0, 0], **kw), tube(0.012, [[0, 0, 0], [0, 0, reach], [0, -0.03, reach]], at, m, MID, bend=0.02, **kw), tube(0.006, [[0.045, 0, 0.02], [0.1, 0.0, 0.035]], at, m, NEAR, **kw)]
 
 
