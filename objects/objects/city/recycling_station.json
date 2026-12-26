@@ -27,7 +27,7 @@
   {"id": "bw", "is": "(w - 0.28) / nb"},
   {"id": "nsl", "is": "round((yr - 0.36) / 0.17)"},
   {"id": "sh", "is": "(yr - 0.3) / nsl"},
-  {"id": "cap_", "is": "min(0.085, (bw - 0.12) / 7.6)"}
+  {"id": "cap_", "is": "min(0.075, (bw - 0.12) / 7.6)"}
  ],
  "parts": [
   {"shape": "box", "size": ["w", 0.1, "d"], "at": [0, 0, 0], "round": 0.01, "joined": true, "material": "concrete_fair", "levels": [0, 2]},

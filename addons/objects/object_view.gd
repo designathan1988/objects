@@ -121,6 +121,9 @@ func swing(part: StringName, share: float) -> void:
 		_running[part] = tween
 		if m.loop and share > 0.0:
 			var _run: MethodTweener = tween.set_loops().tween_method(func(x: float) -> void: open(part, x), 0.0, 1.0, m.seconds)
+		elif m.loop: # it runs down to where it began, and never hangs in the air
+			var _rest: MethodTweener = tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT).tween_method(func(x: float) -> void: open(part, x), from, 1.0, clampf((1.0 - from) * m.seconds, 0.5, 4.0))
+			var _done: CallbackTweener = tween.tween_callback(open.bind(part, 0.0))
 		else:
 			var _run: MethodTweener = tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT).tween_method(func(x: float) -> void: open(part, x), from, share, maxf(m.seconds * absf(share - from), 0.01))
 		return

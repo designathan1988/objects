@@ -233,7 +233,7 @@ def city_map(P, wide, tall, many, ink=INK):
     return [tile(P, 0, 0, wide, tall, ink["cream"], 0.0012, "yaw", ALL, let=dict(yaw="180 * i"), count=many),
             box(f"({wide}) / {nx} * 0.8", f"({tall}) / {ny} * 0.76", 0.001, P(of(wide, "bu"), f"({tall}) * br - ({tall}) / {ny} * 0.38", 0.0024), [ink["sand"], ink["sand"], ink["sand"], ink["fruit"]], MID, let=block, count=f"({many}) * {nx} * {ny}", when="rand(i * 3 + 9) > 0.06", pick="floor(rand(i + 50) * 3.35)", turn=[0, "yaw", 0], hide="back left right top bottom"),
             G(0, 0, band(-0.045, 0.045), "sea", 3, ALL), G(0, 0, [[of(wide, a), of(tall, b)] for a, b in ((-0.5, 0.81), (0.5, 0.42), (0.5, 0.47), (-0.5, 0.86))], "sun", 4, ALL), G(0, 0, [[of(wide, a), of(tall, b)] for a, b in ((-0.02, 0.0), (0.03, 0.0), (0.2, 1.0), (0.15, 1.0))], "sun", 4, ALL),
-            G(-0.27, 0.53, [[f"({wide}) * {0.15 * a:.4f}", f"({tall}) * {0.1 * b:.4f}"] for a, b in cuts(9)], "leaf", 5, ALL), G(0.33, 0.72, [[f"({wide}) * {0.12 * a:.4f}", f"({tall}) * {0.12 * b:.4f}"] for a, b in cuts(6)], "leaf", 5), G(-0.24, 0.52, [[f"({wide}) * {0.05 * a:.4f}", f"({tall}) * {0.025 * b:.4f}"] for a, b in cuts(10)], "sea", 6),
+            G(-0.27, 0.53, [[f"({wide}) * {0.15 * a:.4f}", f"({tall}) * {0.1 * b:.4f}"] for a, b in cuts(9)], "leaf", 5, ALL), G(0.33, 0.72, [[f"({wide}) * {0.12 * a:.4f}", f"({tall}) * {0.12 * b:.4f}"] for a, b in cuts(6)], "leaf", 5), G(-0.24, 0.52, [[f"({wide}) * {0.05 * a:.4f}", f"({tall}) * {0.025 * b:.4f}"] for a, b in cuts(7)], "sea", 6),
             pin(0.06, 0.55, 0.055, "coral"), pin(-0.3, 0.68, 0.036, "night"), pin(0.32, 0.18, 0.036, "night"), pin(0.27, 0.86, 0.036, "night"), pin(-0.34, 0.08, 0.036, "night")]
 
 

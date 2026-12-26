@@ -107,7 +107,7 @@ tower = still(
     [box(0.05, 0.16, 0.05, [f"(i - 2) * {edge('tall * 0.5')} * 0.45", "dk + tall * 0.5 - 0.03", g * (FACE + 0.02)], "steel", NEAR, count=5) for g in (1, -1)],
     # ladder with hoops up the right side
     [rod(0.02, [[f"{edge(0.2)} + 0.17", "dk + 0.2", 0], [f"{edge('tall')} + 0.17", "yc + 0.15", 0]], [0, 0, z], "steel_brushed", MID) for z in (-0.21, 0.21)],
-    box(0.024, 0.024, 0.42, [f"{edge('0.4 + 0.38 * i')} + 0.17", "dk + 0.4 + 0.38 * i", 0], "steel_brushed", NEAR, count="floor((tall - 0.4) / 0.38)", hide="front back"), box(0.18, 0.03, 0.03, [f"{edge('0.6 + 2.4 * floor(i / 2)')} + 0.09", "dk + 0.6 + 2.4 * floor(i / 2)", "i % 2 == 0 ? -0.21 : 0.21"], "steel_brushed", NEAR, count="2 * floor((tall - 0.6) / 2.4)"),
+    box(0.024, 0.024, 0.42, [f"{edge('0.4 + 0.42 * i')} + 0.17", "dk + 0.4 + 0.42 * i", 0], "steel_brushed", NEAR, count="floor((tall - 0.4) / 0.42)", hide="front back"), box(0.18, 0.03, 0.03, [f"{edge('0.6 + 2.4 * floor(i / 2)')} + 0.09", "dk + 0.6 + 2.4 * floor(i / 2)", "i % 2 == 0 ? -0.21 : 0.21"], "steel_brushed", NEAR, count="2 * floor((tall - 0.6) / 2.4)"),
     rod(0.011, [[0, 0, -0.21], [0.3, 0, -0.33], [0.62, 0, -0.2], [0.62, 0, 0.2], [0.3, 0, 0.33], [0, 0, 0.21]], [HOOP, "dk + 2.6 + 0.9 * i", 0], "steel_brushed", NEAR, count="floor((tall - 2.6) / 0.9)"),
     [rod(0.009, [[f"{edge(2.6)} + 0.79", "dk + 2.6", z], [f"{edge('tall')} + 0.79", "dk + tall - 0.3", z]], [0, 0, 0], "steel_brushed", NEAR) for z in (-0.2, 0.2)],
     # the head: a drum, a slewing ring on each face, motors with their brakes, a pump
@@ -257,12 +257,24 @@ def steps(x):
             [[prism(0.05, [[0, 0], [1.24, 0], [1.24, 0.08], [0.1, "dk"], [0, "dk"]], [f"{x} + {g * 0.72}", 0, f"{zf} + 0.03"], "pa", ALL, turn=[0, -90, 0]), tube(0.02, [[0, "dk", -0.05], [0, "dk + 1.0", -0.05], [0, "dk + 1.0", 0.12], [0, 0.98, 1.16], [0, 0.03, 1.2]], [f"{x} + {g * 0.72}", 0, zf], "metal", MID, bend=0.08), rod(0.014, [[0, "dk + 0.5", -0.05], [0, "dk + 0.5", 0.1], [0, 0.5, 1.17]], [f"{x} + {g * 0.72}", 0, zf], "metal", NEAR)] for g in (-1, 1)]]
 
 
+PLATE = {"E": (0.54, [[[0.54, 1], [0, 1], [0, 0], [0.54, 0]], [[0, 0.5], [0.44, 0.5]]]), "N": (0.62, [[[0, 0], [0, 1], [0.62, 0], [0.62, 1]]]), "T": (0.6, [[[0, 1], [0.6, 1]], [[0.3, 1], [0.3, 0]]]), "R": (0.58, [[[0, 0], [0, 1], [0.44, 1], [0.58, 0.86], [0.58, 0.64], [0.44, 0.5], [0, 0.5]], [[0.3, 0.5], [0.6, 0]]]), "X": (0.6, [[[0, 0], [0.6, 1]], [[0, 1], [0.6, 0]]]), "I": (0, [[[0, 0], [0, 1]]])}  # letters of the plates, one high
+
+
+def plate(text, leaf, at, cap=0.12):
+    """A word on the plate of one leaf of the gates."""
+    out, x = [], -(sum(PLATE[c][0] for c in text) + 0.3 * (len(text) - 1)) / 2
+    for c in text:
+        out += [{**rod(0.0075, [[round((x + a) * cap, 4), round(b * cap, 4), 0] for a, b in line], at, "enamel_cream", NEAR), "count": 4, "moves": "gate", "when": f"fence && i == {leaf}"} for line in PLATE[c][1]]
+        x += PLATE[c][0] + 0.3
+    return out
+
+
 def gates():
-    """Two leaves at the head of each stair, hinged at the posts; they open towards the deck."""
+    """Two leaves at the head of each stair, hinged at the posts; they open towards the deck. A plate on each pair says which way."""
     hung, way = "(i < 2 ? {0} : {1}) + (i % 2 == 0 ? -0.68 : 0.68)".format(WAY_IN, WAY_OUT), "(i % 2 == 0 ? 1 : -1)"
     leaf = [[0.03, 0.14], [0.64, 0.14], [0.64, 1.0], [0.03, 1.0], [0.03, 0.14]]
     comb = [[0.03 + 0.1 * (q // 2 + 1), 1.0 if (q // 2 + q) % 2 else 0.14] for q in range(10)]
-    return [{**q, "count": 4, "moves": "gate", "when": "fence"} for q in (*[rod(r, [[f"{way} * {round(x, 3)}", y, 0] for x, y in line], [hung, "dk", f"{zf} - 0.07"], "bars" if r > 0.01 else "metal", lv) for r, line, lv in ((0.018, leaf, MID), (0.008, comb, NEAR))], box(0.4, 0.26, 0.02, [f"{hung} + {way} * 0.33", "dk + 0.46", f"{zf} - 0.045"], "pa", MID, round=0.004))]
+    return [{**q, "count": 4, "moves": "gate", "when": "fence"} for q in (*[rod(r, [[f"{way} * {round(x, 3)}", y, 0] for x, y in line], [hung, "dk", f"{zf} - 0.07"], "bars" if r > 0.01 else "metal", lv) for r, line, lv in ((0.018, leaf, MID), (0.008, comb, NEAR))], box(0.4, 0.26, 0.02, [f"{hung} + {way} * 0.33", "dk + 0.46", f"{zf} - 0.045"], "pa", MID, round=0.004))] + [q for text, leaf in (("ENTER", 1), ("EXIT", 3)) for q in plate(text, leaf, [f"{hung} + {way} * 0.33", "dk + 0.53", f"{zf} - 0.032"])]
 
 
 def pole(x, z, yaw):
@@ -277,7 +289,7 @@ wheel = lambda x, z: [lathe([[0.25, -0.13], [0.42, -0.13], [0.45, -0.09], [0.45,
 base = still(
     # wells under the gondolas with their walls, the spine of the trailer between them, cross beams
     box("2 * xh", 0.04, 2 * WELL, [0, 0.05, 0], "steel_tread", MID, round=0.004), box("2 * xh", "dk - 0.1", 2 * IN, [0, 0.09, 0], "galvanised", ALL, hide="bottom"), box("2 * xh", 0.03, 2 * IN + 0.02, [0, "dk - 0.03", 0], "steel_tread", NEAR), [box("2 * xh", "dk - 0.1", 0.04, [0, 0.05, g * WELL], "galvanised", MID) for g in (-1, 1)], [box(0.04, "dk - 0.1", WELL - IN, [f"{g} * xh", 0.05, q * (WELL + IN) / 2], "galvanised", MID) for g in (-1, 1) for q in (-1, 1)],
-    box(0.1, 0.012, 1.86, ["(floor(i / 2) - 1) * xh * 0.62", 0.092, f"(i % 2 == 0 ? -1 : 1) * {(WELL + IN) / 2}"], "safety_yellow", NEAR, count=6, hide="bottom"),
+    box(0.1, 0.012, 1.86, ["(floor(i / 2) - 0.5) * xh", 0.092, f"(i % 2 == 0 ? -1 : 1) * {(WELL + IN) / 2}"], "safety_yellow", NEAR, count=4, hide="bottom"),
     [beam("0 - wd / 2 - 0.9", "0 - xh", g * 0.5) for g in (-1, 1)], [beam("xh", "wd / 2 + 0.75", g * 0.5) for g in (-1, 1)],
     # its wheels and lamps at one end, its coupling and legs at the other
     [wheel("0 - wd / 2 - 0.5", g * z) for g in (-1, 1) for z in (0.82, 1.12)], drum(0.07, 2.0, "0 - wd / 2 - 0.5", 0.45, 0, "graphite", NEAR), [lathe([[0.49, -0.33], [0.505, -0.33], [0.505, 0.33], [0.49, 0.33]], ["0 - wd / 2 - 0.5", 0.45, g * 0.97], "graphite", NEAR, sweep=160, turn=[90, 0, 10]) for g in (-1, 1)],

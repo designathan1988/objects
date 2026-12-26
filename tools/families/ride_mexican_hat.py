@@ -274,8 +274,8 @@ deck = pairs([
     pipe(0.024, [[0, 0, 0], [0, 0.95, 0], [0, DK + 0.95, -0.70], [0, DK, -0.70]], [f"{SIDE} * 1.28", 0, "rd + 0.62"], "metal", MID, d=0.12, count=2), pipe(0.016, [[0, 0.5, 0], [0, DK + 0.5, -0.70]], [f"{SIDE} * 1.28", 0, "rd + 0.62"], "metal", NEAR, count=2),
     # the way out: a landing on the left and a long ramp along the deck
     box(1.24, 0.05, 1.3, ["0 - rd - 0.58", DK - 0.052, 0], "tread_bright", MID), box(0.06, DK - 0.05, 0.06, ["0 - rd - 1.14", 0, f"{SIDE} * 0.59"], "metal", NEAR, count=2),
-    prism(1.1, [[0.65, DK - 0.054], ["rl + 0.55", 0], ["rl + 0.65", 0.006], [0.65, DK - 0.004]], ["0 - rd - 0.65", 0, 0], "tread_bright", MID, turn=[0, -90, 0]),
-    prism(0.05, [[0.65, 0], ["rl + 0.65", 0], ["rl + 0.65", 0.05], [0.65, DK + 0.03]], ["0 - rd - 0.65 + " + SIDE + " * 0.57", 0, 0], "pa", MID, count=2, turn=[0, -90, 0]),
+    prism(1.1, [[0.65, DK - 0.054], ["rl + 0.55", 0], ["rl + 0.65", 0.006], [0.65, DK - 0.004]], ["0 - rd - 0.65", 0, 0], "tread_bright", ALL, turn=[0, -90, 0]),
+    prism(0.05, [[0.65, 0], ["rl + 0.65", 0], ["rl + 0.65", 0.05], [0.65, DK + 0.03]], ["0 - rd - 0.65 + " + SIDE + " * 0.57", 0, 0], "pa", ALL, count=2, turn=[0, -90, 0]),
     pipe(0.024, [[0, 0, "rl + 0.6"], [0, 0.86, "rl + 0.6"], [0, 0.94, "rl + 0.55"], [0, 0.97, "rl + 0.45"], [0, DK + 0.94, 0.80], [0, DK + 0.93, 0.70], [0, DK + 0.85, 0.66], [0, DK, 0.66]], ["0 - rd - 0.65 + " + SIDE + " * 0.57", 0, 0], "metal", MID, d=0, count=2), pipe(0.016, [[0, 0.5, "rl + 0.6"], [0, DK + 0.5, 0.66]], ["0 - rd - 0.65 + " + SIDE + " * 0.57", 0, 0], "metal", NEAR, count=2),
     box(0.035, 0.93, 0.035, ["0 - rd - 0.65 + (i < 3 ? -0.57 : 0.57)", f"{DK} * (0.75 - (i % 3) / 4)", "0.66 + rl * (i % 3 + 1) / 4"], "metal", NEAR, count=6),
     pipe(0.024, [[0, 0, 0.66], [0, 0.95, 0.66], [0, 0.95, -0.62], [1.14, 0.95, -0.62], [1.14, 0, -0.62]], ["0 - rd - 1.22", DK, 0], "metal", MID, d=0.12), pipe(0.016, [[0, 0.5, 0.66], [0, 0.5, -0.62], [1.14, 0.5, -0.62]], ["0 - rd - 1.22", DK, 0], "metal", NEAR),
@@ -297,7 +297,7 @@ for first, span, bays, stretches in (("gin", "(270 - gout - gin)", "n1", "m1"), 
 masts = [{**p, "when": f"({p['when']}) && arches" if "when" in p else "arches"} for p in flat_list(masts)]
 
 LEAF = [[0.04, 0.10], [1.2, 0.10], [1.2, 0.92], [0.62, 1.12], [0.04, 0.92]]
-leaf = lambda text: [prism(0.03, LEAF, [0, 0, 0], "pa", MID), prism(0.04, LEAF, [0, 0, 0], "pd", NEAR, holes=[[[0.09, 0.15], [1.15, 0.15], [1.15, 0.89], [0.62, 1.06], [0.09, 0.89]]]),
+leaf = lambda text: [prism(0.03, LEAF, [0, 0, 0], "pa", ALL), prism(0.04, LEAF, [0, 0, 0], "pd", NEAR, holes=[[[0.09, 0.15], [1.15, 0.15], [1.15, 0.89], [0.62, 1.06], [0.09, 0.89]]]),
                      [part("tube", "pb", NEAR, [round(0.62 + mx, 4), round(0.48 + my, 4), 0.022 + 0.0008 * (q % 4)], points=SECTION(0.022, 4), path=[[round(-long / 2 * co(a), 4), round(-long / 2 * si(a), 4), 0], [round(long / 2 * co(a), 4), round(long / 2 * si(a), 4), 0]]) for q, (mx, my, long, a) in enumerate(word(text, 0.2))] if text else [prism(0.05, star(0.24, 0.13, 10), [0.62, 0.56, 0], "pb", NEAR), prism(0.06, star(0.1, 0.1, 9), [0.62, 0.56, 0], "pc", NEAR)],
                      cyl(0.02, 0.09, [0.03, "0.2 + 0.56 * j", 0], "steel", NEAR, count=2), box(0.05, 0.1, 0.07, [1.17, 0.6, 0], "steel", NEAR)]
 GATES = [("0 - 1.25", "rf * cos(gin)", "0", "ENTER", 92, ("Entrada, folha esquerda", "Way in, left leaf")), ("1.25", "rf * cos(gin)", "180", None, -92, ("Entrada, folha direita", "Way in, right leaf")), ("0 - rf * cos(gout)", "0 - 0.62", "-90", "EXIT", -92, ("Saída", "Way out"))]
@@ -314,7 +314,7 @@ EMBLEM = [[-0.86, 0.10, 0.05], [-0.62, 0.0], [0.62, 0.0], [0.86, 0.10, 0.05], [0
 back, top = "rf * cos(gin)", SL + 0.4
 strokes = lambda text, cap, y: [lettered(text, cap, 0, y, f"{ZS} + 0.12", 0.17, 0.17, "pa", MID), lamps(lettered(text, cap, 0, y, f"{ZS} + 0.17", 0.12, 0.12, "hat_bulbs_gold", MID, True), "pb")]
 sign = [
-    prism(0.2, BOARD, [0, SL, ZS], "enamel_night", ALL), prism(0.24, [[-1.92, 0.12], [1.92, 0.12], [2.22, ST - 0.17, 0, -0.14], [-2.22, ST - 0.17]], [0, SL, ZS], "pc", MID), lamps([bulb_bar(HEAD, [0, SL, f"{ZS} + 0.08"]), box(4.2, 0.12, 0.12, [0, SL - 0.06, f"{ZS} + 0.081"], "hat_bulbs_gold", MID), box(2.04, 0.12, 0.12, [f"{SIDE} * 2.235", SL + ST / 2 - 0.06, f"{ZS} + 0.082"], "hat_bulbs_gold", MID, count=2, let=dict(j="i"), turn=[0, 0, f"{SIDE} * {SLANT:.2f}"])], "pb"),
+    prism(0.2, BOARD, [0, SL, ZS], "enamel_night", ALL), prism(0.24, [[-1.92, 0.12], [1.92, 0.12], [2.22, ST - 0.17, 0, -0.14], [-2.22, ST - 0.17]], [0, SL, ZS], "pc", ALL), box("i == 0 ? 3.4 : 1.3", 0.42, 0.05, [0, f"{SL} + (i == 0 ? 1.06 : 0.28)", f"{ZS} + 0.15"], "pb", FAR, count=2, hide="back left right top bottom"), lamps([bulb_bar(HEAD, [0, SL, f"{ZS} + 0.08"]), box(4.2, 0.12, 0.12, [0, SL - 0.06, f"{ZS} + 0.081"], "hat_bulbs_gold", MID), box(2.04, 0.12, 0.12, [f"{SIDE} * 2.235", SL + ST / 2 - 0.06, f"{ZS} + 0.082"], "hat_bulbs_gold", MID, count=2, let=dict(j="i"), turn=[0, 0, f"{SIDE} * {SLANT:.2f}"])], "pb"),
     strokes("MEXICAN", 0.57, SL + 0.98), strokes("HAT", 0.5, SL + 0.24), prism(0.06, star(0.17, 0.08, 8), [f"{SIDE} * 1.25", SL + 0.50, f"{ZS} + 0.14"], "pb", MID, count=2, let=dict(j="i")),
     *[p for s in (-1, 1) for p in (lamps([bulb_bar(horn(s), [0, SL, ZS], "hat_bulbs_party", ALL), bulb_bar(leg(s), [0, 0, ZS], "hat_bulbs_party", ALL)]), sun([s * 2.5, SL + ST + 0.61, ZS]), box(0.34, 0.025, 0.34, [s * 1.62, 0, ZS], "steel", NEAR),
                                    bar(0.03, [[s * 1.3, DK, back], [s * 1.3, top, back], [s * 1.85, top, f"{ZS} - 0.08"]], [0, 0, 0], "pd", MID), bar(0.022, [[s * 1.3, 1.7, back], [s * 1.85, SL + 0.3, f"{ZS} - 0.08"]], [0, 0, 0], "pd", NEAR), bar(0.018, [[s * 1.3, top, back], [s * -1.85, top, f"{ZS} - 0.08"]], [0, 0, 0], "pd", NEAR))],
@@ -349,7 +349,7 @@ def cactus(x, z, s):
     ribs = lambda r: [[round((r if q % 2 == 0 else r * 0.8) * co(q * 18), 4), round((r if q % 2 == 0 else r * 0.8) * si(q * 18), 4)] for q in range(20)]
     dome = lambda r, dx, y: [lathe([[r * 0.95, 0], [r * 0.72, r * 0.62], [0, r * 0.95]], [f"{x} + {round(dx, 3)}", y, z], "enamel_green", NEAR), box(0.09, 0.07, 0.09, [f"{x} + {round(dx, 3)}", y + r * 0.85, z], "enamel_pink", NEAR, turn=[0, 45, 0], hide="bottom")]
     limb = lambda out_, y, up: [part("tube", "enamel_green", MID, [x, 0, z], points=ribs(0.105), path=[[0, y * s, 0], [out_ * s, (y + 0.03) * s, 0], [out_ * 1.25 * s, (y + 0.14) * s, 0], [out_ * 1.25 * s, (y + up) * s, 0]]), dome(0.1, out_ * 1.25 * s, (y + up) * s)]
-    return [cyl(0.27, 0.46, [x, 0, z], "terracotta", MID, top=0.40), cyl(0.45, 0.09, [x, 0.45, z], "terracotta", MID), part("tube", "enamel_green", ALL, [x, 0, z], points=ribs(0.17), path=[[0, 0.5, 0], [0, 2.1 * s, 0]]), dome(0.165, 0, 2.1 * s), limb(0.34, 1.05, 0.62), limb(-0.30, 1.3, 0.5)]
+    return [cyl(0.27, 0.46, [x, 0, z], "terracotta", ALL, top=0.40), cyl(0.45, 0.09, [x, 0.45, z], "terracotta", MID), part("tube", "enamel_green", ALL, [x, 0, z], points=ribs(0.17), path=[[0, 0.5, 0], [0, 2.1 * s, 0]]), dome(0.165, 0, 2.1 * s), limb(0.34, 1.05, 0.62), limb(-0.30, 1.3, 0.5)]
 
 
 garden = [cactus("0 - w / 2 + 1.35", "w / 2 - 0.62", 1.15), cactus("w / 2 - 1.1", "1.0 - w / 2", 1.3)]

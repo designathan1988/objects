@@ -7,6 +7,7 @@ What is written on it is in English. Usage: python tools/families/ride_viking_sh
 import math
 
 from lib import *
+from facade import S, wide_of
 
 M = "Medidas de mercado: "
 PAINT = lambda id, pt, en, d, when=None: stuff(id, pt, en, d, "paint metal", when)
@@ -412,7 +413,14 @@ def decks():
     mast = dict(count=2, let=dict(mx="(j - 0.5) * lb * 1.5"))
     out += [box(0.07, 2.1, 0.07, ["mx", "dk + 0.2", "zo - 0.24"], "arms", MID, hide="top bottom", **mast), box(0.34, 0.26, 0.16, ["mx", "dk + 2.3", "zo - 0.3"], "graphite", MID, turn=[24, 180, 0], **mast), box(0.28, 0.2, 0.012, ["mx", "dk + 2.29", "zo - 0.388"], "bulb_warm", NEAR, turn=[24, 180, 0], when="lit", **mast),
             prism(0.05, ngon(0.34, 12), ["mx", "dk + 1.86", "zo - 0.18"], "shield_a", NEAR, holes=[ngon(0.18, 12)], **mast), strip(0.12, 0.12, ["(floor(j / 8) - 0.5) * lb * 1.5 + 0.26 * cos(j * 45)", "dk + 1.8 + 0.26 * sin(j * 45)", "zo - 0.135"], "bulbs_warm", NEAR, count=16, turn=[0, 0, "j * 45"])]
-    out = sided(out) + surf
+    # over the foot of the front stairs, which is the way in and which the way out
+    front = [box(0.07, 2.42, 0.07, ["(j % 2 == 0 ? -1 : 1) * (ld - 1.3) + (j < 2 ? -1 : 1) * 0.6", 0, f"{end} + 0.05"], "arms", MID, count=4), box(1.34, 0.4, 0.06, [f"{end_} * (ld - 1.3)", 2.4, f"{end} + 0.05"], "letters", MID, count=2), strip(1.32, 0.12, [f"{end_} * (ld - 1.3)", 2.8, f"{end} + 0.066"], "bulbs_warm", MID, count=2)]
+    for text, s in (("ENTER", 1), ("EXIT", -1)):
+        cap, x = 0.22, -wide_of(text) / 2
+        for c in text:
+            front += [rod(0.018, [[round((x + a) * cap, 4), round(b * cap, 4), 0] for a, b in stroke], [f"{s} * (ld - 1.3)", 2.49, f"{end} + 0.085"], "enamel_cream") for stroke in S[c][1]]
+            x += S[c][0] + 0.3
+    out = sided(out) + surf + sided(front, 1)
     leaf = dict(count=2, let=dict(eg="(j == 0 ? 1 : -1)", ex="0 - eg * (ld - 0.79)"))  # hung on the side of the deck's end
     out += [{**p, "moves": "gate"} for p in sided([box(0.86, 0.62, 0.025, ["ex + eg * 0.51", "dk + 0.24", "zo - 0.1"], "panel", MID, **leaf), rod(0.02, [["ex + eg * 0.05", 0.12, 0], ["ex + eg * 0.98", 0.12, 0], ["ex + eg * 0.98", 1.0, 0], ["ex + eg * 0.05", 1.0, 0], ["ex + eg * 0.05", 0.12, 0]], [0, "dk", "zo - 0.1"], "arms", MID, **leaf)])]
     side = "(i < 2 ? 1 : -1)"
