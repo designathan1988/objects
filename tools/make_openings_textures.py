@@ -1,5 +1,5 @@
 """Pictures for the doors and windows of other lands, drawn here from nothing: tile painted with stems, flowers and leaves, its borders, and the small panes of old glass.
-Usage: python3 tools/make_openings_textures.py      writes cable, arabesque, arabesque_band, glass_flowers, glass_scroll, glass_beads and the pictures card_glass_*.png into objects/textures
+Usage: python3 tools/make_openings_textures.py      writes rock_limed, rock_limed_2 to 5, cable, arabesque, arabesque_band, glass_flowers, glass_scroll, glass_beads and the pictures card_glass_*.png into objects/textures
 Every one closes on itself on all four sides. They carry their own colours: a material that uses one is #ffffff."""
 import math, os, sys
 import numpy as np
@@ -542,6 +542,22 @@ def quatre():
     g.save("glass_quatre", True)
 
 
+def limed():
+    """The rock of a cave front under old lime: the same rock (rock_*.jpg), white where the lime has held. Five pictures, from much to little of it, from one field: laid side by side they go over into one another."""
+    read = lambda tag: np.asarray(Image.open(os.path.join(OUT, f"rock_{tag}.jpg")).convert("RGB").resize((1024, 1024), Image.LANCZOS), float) / 255
+    rng, rock, normal, orm = np.random.default_rng(12), lin(read("colour")), read("normal"), read("orm")
+    field = sum(w * np.asarray(Image.fromarray(np.float32(np.tile(rng.random((n, n)), (3, 3)))).resize((3072, 3072), Image.BICUBIC))[1024:2048, 1024:2048] for n, w in ((4, 0.42), (9, 0.3), (24, 0.18), (90, 0.10)))
+    grey = rock.mean(2)
+    field = (field - field.min()) / (field.max() - field.min()) + 0.0875 * (grey - grey.mean()) / grey.std()  # it holds on what stands out and has gone from the hollows
+    earth, white = np.array([lin(np.array(int(c, 16) / 255)) for c in ("ad", "95", "72")]), np.array([lin(np.array(int(c, 16) / 255)) for c in ("ee", "e6", "d2")])
+    for name, limit in (("rock_limed", 0.26), ("rock_limed_2", 0.42), ("rock_limed_3", 0.57), ("rock_limed_4", 0.72), ("rock_limed_5", 0.88)):
+        k = np.clip((field - limit) / 0.05, 0, 1)[..., None]
+        light = 0.82 + 0.18 * np.clip(grey / np.percentile(grey, 80), 0, 1)
+        c = earth * rock * (1 - k) + 0.5 * white * light[..., None] * k
+        for tag, a in (("colour", srgb(c)), ("normal", 0.5 + (normal - 0.5) * (1 - 0.45 * k)), ("orm", orm)):
+            Image.fromarray(np.uint8(np.clip(a, 0, 1) * 255 + 0.5)).save(os.path.join(OUT, f"{name}_{tag}.jpg"), quality=88, optimize=True)
+
+
 def cable():
     """The lie of a twisted cable of glazed tile: ridges that lean, close to one another; one picture is two strands. A colour of the palette tints it."""
     y, x = np.mgrid[0:S, 0:S] / S
@@ -552,6 +568,6 @@ def cable():
 
 
 if __name__ == "__main__":
-    for f in (lancet, lights, rays, medallion, wheel, medals, petal, moon, quatre, cable, arabesque, band, flowers, scroll, beads):
+    for f in (limed, lancet, lights, rays, medallion, wheel, medals, petal, moon, quatre, cable, arabesque, band, flowers, scroll, beads):
         f()
         print(f.__name__)

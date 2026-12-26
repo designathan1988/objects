@@ -8,7 +8,7 @@ import functools
 import math
 import re
 
-SHAPES = {"box": 3, "cyl": 3, "ball": 1, "puff": 3, "prism": 1, "lathe": 0, "tube": 0, "sheet": 1, "card": 2, "skin": 0}
+SHAPES = {"box": 3, "cyl": 3, "ball": 1, "puff": 3, "prism": 1, "lathe": 0, "tube": 0, "sheet": 1, "card": 2, "skin": 0, "shell": 1}
 TODAY = ("box", "cyl", "ball", "puff")  # what the game draws already
 TOKEN = re.compile(r"\s*(?:(\d+\.?\d*(?:[eE][-+]?\d+)?|\.\d+)|([A-Za-z_]\w*)|(<=|>=|==|!=|&&|\|\||[-+*/%()<>!?:,]))")
 MOST_COPIES = 512
@@ -216,7 +216,7 @@ def build(recipe, chosen=None, seed=0, extra=None, which="parts", today=False):
             for k in ("points", "path"):
                 if k in p:
                     made[k] = [[f(v) for v in point] for point in p[k]]
-            for k in ("radius", "bend", "sag", "thick", "sweep", "taper", "bow", "crown", "seam", "oval", "folds", "square", "cup", "steps", "around", "twist"):
+            for k in ("radius", "bend", "sag", "thick", "sweep", "taper", "bow", "crown", "seam", "oval", "folds", "square", "cup", "steps", "around", "twist", "across"):
                 if k in p:
                     made[k] = f(p[k])
             for k in ("moves", "today", "picture", "section", "grain", "hide", "joined", "fit", "flat"):
@@ -457,6 +457,88 @@ def on_skin(p, row, turn):
     return tuple(o + a * x + f * z for o, a, f in zip(row[0], row[1], row[2]))
 
 
+def eased_line(line, steps, closed):
+    """A smooth line through points: `steps` stretches from each to the next. It bends as an arc would at its two ends; one that ends where
+    it began goes round without a corner."""
+    m, h = len(line), [max(1e-6, math.sqrt(math.sqrt(sum((b[k] - a[k]) ** 2 for k in range(3))))) for a, b in zip(line, line[1:])]
+    way = [[(b[k] - a[k]) / w for k in range(3)] for a, b, w in zip(line, line[1:], h)]
+    slope = [None] * m
+    for i in range(m):
+        j = i - 1 if i else m - 2  # the stretch before it, and the one after
+        l = i if i < m - 1 else 0
+        if 0 < i < m - 1 or closed:
+            slope[i] = [(way[j][k] * h[l] + way[l][k] * h[j]) / (h[j] + h[l]) for k in range(3)]
+    if not closed:
+        slope[0] = [2 * a - b for a, b in zip(way[0], slope[1])] if m > 2 else way[0]
+        slope[m - 1] = [2 * a - b for a, b in zip(way[m - 2], slope[m - 2])] if m > 2 else way[0]
+    out = []
+    for i in range(m - 1):
+        for j in range(steps):
+            u = j / steps
+            a, b, c, e = 2 * u ** 3 - 3 * u * u + 1, (u ** 3 - 2 * u * u + u) * h[i], 3 * u * u - 2 * u ** 3, (u ** 3 - u * u) * h[i]
+            out.append([a * line[i][k] + b * slope[i][k] + c * line[i + 1][k] + e * slope[i + 1][k] for k in range(3)])
+    return out + [list(line[m - 1])]
+
+
+def shelled(p, level=0):
+    """A shell: a smooth surface of a certain thickness through a net of points. `path` holds them row after row, `across` in each row.
+    Seen from the front, a row goes from left to right and the next row lies above it; the points lie on the front, the thickness behind.
+    A row that ends where it began goes round, and so do rows that end with the first one. `flat`: straight from point to point, with edges.
+    Gives (rows, points in a row, round across, round up, points, normals, ways across, ways up), all row after row. Lower levels take fewer
+    of the same points."""
+    path, n = p["path"], rounded(p.get("across", 0))
+    if n < 2 or len(path) < 2 * n or len(path) % n:
+        raise RecipeError(f"part {p['part']}: a shell has `across` points in each row, two at least, and two rows at least")
+    m, steps = len(path) // n, 1 if p.get("flat") else max(1, min(8, rounded(p.get("steps", 4))))
+    same = lambda a, b: all(abs(x - y) < 1e-6 for x, y in zip(a, b))
+    around, along = all(same(path[r * n], path[r * n + n - 1]) for r in range(m)), all(same(path[c], path[(m - 1) * n + c]) for c in range(n))
+    rows = [eased_line(path[r * n:r * n + n], steps, around) for r in range(m)]
+    columns = [eased_line([row[c] for row in rows], steps, along) for c in range(len(rows[0]))]
+    stride = (1, (steps + 1) >> 1, steps)[level]
+    keep = lambda count: [k for k in range(count) if k % steps % stride == 0]
+    at = [[columns[c][r] for c in keep(len(columns))] for r in keep(len(columns[0]))]
+    R, C = len(at), len(at[0])
+    less = lambda a, b: [x - y for x, y in zip(a, b)]
+    size = lambda v: math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2])
+
+    def way(get, k, many, closed):  # along a line of points; at its ends as an arc would go on
+        if 0 < k < many - 1:
+            return less(get(k + 1), get(k - 1))
+        if closed:
+            return less(get(1), get(many - 2))
+        a, b, c = (0, 1, 2) if k == 0 else (many - 1, many - 2, many - 3)
+        d = [4 * y - 3 * x - z for x, y, z in zip(get(a), get(b), get(c))] if many > 2 else less(get(b), get(a))
+        return d if k == 0 else [-x for x in d]
+
+    P, N, T, S = [], [], [], []
+    whole = _cross(less(at[-1][-1], at[0][0]), less(at[-1][0], at[0][-1]))
+    for r in range(R):
+        for c in range(C):
+            t, s = way(lambda k: at[r][k], c, C, around), way(lambda k: at[k][c], r, R, along)
+            if size(t) < 1e-9:  # a row drawn together in one point: as the next one goes
+                q = r + 1 if r < R - 1 else r - 1
+                t = way(lambda k: at[q][k], c, C, around)
+            if size(s) < 1e-9:
+                q = c + 1 if c < C - 1 else c - 1
+                s = way(lambda k: at[k][q], r, R, along)
+            v = _cross(t, s)
+            if size(v) < 1e-14:
+                v = whole if size(whole) > 1e-14 else [0.0, 0.0, 1.0]
+            l = size(v)
+            P.append(at[r][c]), N.append([x / l for x in v]), T.append(t), S.append(s)
+    for rim in ([c for c in range(C)], [(R - 1) * C + c for c in range(C)], [r * C for r in range(R)], [r * C + C - 1 for r in range(R)]):
+        if all(size(less(P[k], P[rim[0]])) < 1e-9 for k in rim):  # a rim drawn together in one point looks one way
+            v = [sum(N[k][i] for k in rim) for i in range(3)]
+            l = size(v)
+            for k in rim if l > 1e-9 else ():
+                N[k] = [x / l for x in v]
+    return R, C, around, along, P, N, T, S
+
+
+def _cross(a, b):
+    return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+
+
 def corners(p):
     """The points a part reaches, in the object's axes: enough for its box."""
     s, at, kind = p["size"], p["at"], p["shape"]
@@ -480,6 +562,9 @@ def corners(p):
     elif kind == "skin":  # its outer line, without the folds
         whole = {**p, "folds": 0}
         middle, local = at, [on_skin(whole, row, a * math.pi / 8) for row in skinned(whole)[1] for a in range(16)]
+    elif kind == "shell":
+        _, _, _, _, P, N, _, _ = shelled(p)
+        middle, local = at, [tuple(q[k] - n[k] * back for k in range(3)) for back in (0, s[0]) for q, n in zip(P, N)]
     elif kind == "sheet" and p.get("flat"):  # a plain panel between four corners: its own thickness counts
         a, b, c, d = p["points"]
         middle, local = at, []
@@ -546,6 +631,12 @@ def triangles(p, level=0):
     if kind == "skin":
         n, rows = skinned(p, level)
         return 2 * n * (len(rows) - 1) + n * (2 - len({"bottom", "top"} & set(p.get("hide", []))))
+    if kind == "shell":
+        R, C, around, along = shelled(p, level)[:4]
+        hide = p.get("hide", [])
+        faces = sum(k not in hide for k in ("front", "back"))
+        rims = 0 if along else 2 * (C - 1) * sum(k not in hide for k in ("bottom", "top"))
+        return 2 * (R - 1) * (C - 1) * faces + rims + (0 if around else 2 * (R - 1) * sum(k not in hide for k in ("left", "right")))
     return ((12, 4, 2) if p.get("flat") else (192, 16, 2))[level] if kind == "sheet" else 2
 
 

@@ -9,7 +9,7 @@ RULES = json.load(open(os.path.join(HERE, "reference", "rules.json"), encoding="
 TODAY = json.load(open(os.path.join(HERE, "reference", "today_furniture.json"), encoding="utf8"))
 LIST = {row["id"]: row for row in csv.DictReader(open(os.path.join(HERE, "reference", "objects.csv"), encoding="utf-8-sig"), delimiter=";")}
 TRIES = 40
-PART_FIELDS = {"shape", "let", "size", "at", "turn", "round", "material", "levels", "count", "when", "points", "path", "holes", "radius", "bend", "sag", "thick", "sweep", "taper", "bow", "crown", "seam", "oval", "folds", "square", "cup", "steps", "around", "twist", "moves", "today", "picture", "section", "grain", "hide", "faces", "pick", "label", "joined", "fit", "flat"}
+PART_FIELDS = {"shape", "let", "size", "at", "turn", "round", "material", "levels", "count", "when", "points", "path", "holes", "radius", "bend", "sag", "thick", "sweep", "taper", "bow", "crown", "seam", "oval", "folds", "square", "cup", "steps", "around", "twist", "across", "moves", "today", "picture", "section", "grain", "hide", "faces", "pick", "label", "joined", "fit", "flat"}
 SIDES = {"left", "right", "bottom", "top", "back", "front"}
 KINDS = {"length", "angle", "count", "ratio", "number", "choice", "switch", "material"}
 
@@ -19,9 +19,10 @@ def second_list(id):
 
 
 def limits(group, id=None):
-    """Triangles near, medium and far. The second list (phase 5 and on) is carved work, monuments and whole rooms: it has the room of a tree."""
+    """Triangles near, medium and far. The second list (phase 5 and on) is carved work, monuments and whole rooms: it has the room of a tree, and a few
+    that are a whole room have their own."""
     most = next(v for k, v in RULES["triangles_most"].items() if group.startswith(k))
-    return [max(a, b) for a, b in zip(most, RULES["triangles_most_carved"])] if second_list(id) else most
+    return [max(a, b) for a, b in zip(most, RULES["triangles_most_room"].get(id, RULES["triangles_most_carved"]))] if second_list(id) else most
 
 
 def sets(recipe):

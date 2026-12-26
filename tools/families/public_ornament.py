@@ -1,33 +1,132 @@
-"""Gilt ornament of theatres and halls as flat outlines, in millimetres: running acanthus scroll (its right half; the left is its mirror), cartouche with a shell, lyre, great leaf of a lamp, drop of husks
-for a post, running vine for a frieze. Each stands twice: as seen near and, `_m`, from the middle distance. Drawn from Parma and Venice (sheets/work/refs/theatre_box). Writes no object. Used by public_stage.py."""
-import re
+"""Carved and gilt ornament of theatres and halls, as bodies: tapering stalks that roll into volutes, cupped leaves with their rib in front, flowers, a shell, drops of leaves, the great leaf behind a lamp;
+and, for the middle distance, the same as flat outlines (RAW, in millimetres). Told on a flat wall at z = 0 that looks to +z, in plain metres. Drawn from Parma and Venice
+(sheets/work/refs/theatre_box). Writes no object. Used by public_stage.py."""
+from public_kit import *
 
 RAW = {
-    "leaf0": "241,-58 250,-54 242,-40 250,-34 280,-49 290,-40 312,-44 312,-28 339,-36 339,-21 366,-10 394,-21 394,8 412,31 384,39 376,61 361,61 352,40 324,32 341,9 337,-19 302,-10 310,9 304,18 267,-10 257,18 242,-17 228,-24 213,-12 212,-53",
-    "leaf1": "473,50 481,54 475,70 492,80 533,68 534,80 517,97 559,102 569,111 544,126 561,155 560,176 546,172 537,142 522,159 509,131 491,134 483,98 470,94 460,110 441,69",
-    "leaf2": "104,-73 129,-82 131,-98 170,-102 161,-125 203,-133 216,-98 210,-92 195,-100 185,-87 189,-46 177,-46 164,-66 155,-28 143,-19 133,-47 106,-35 84,-40 90,-52 115,-60",
-    "leaf3": "428,-89 458,-81 464,-106 490,-65 511,-86 512,-48 525,-35 543,-38 536,-6 497,-8 506,-24 499,-34 470,-30 460,-38 465,-50 437,-50 447,-69 408,-80",
-    "leaf4": "650,-90 637,-83 632,-92 646,-125 678,-114 665,-101 673,-76 703,-55 685,-47 681,-34 694,-15 673,-8 661,10 647,-8 626,-14 658,-74",
-    "leaf5": "125,-167 139,-186 139,-221 157,-202 185,-221 202,-220 199,-209 170,-197 186,-188 183,-178 150,-175 142,-160 154,-147 124,-135 108,-171",
-    "leaf6": "724,100 742,100 742,119 724,119",
     "scroll_m": "142,-222 203,-219 170,-158 258,-47 672,-118 779,22 768,120 692,121 754,93 745,-9 669,46 603,18 601,-33 650,-65 620,-106 551,-60 513,50 568,109 556,178 443,92 343,124 270,105 218,43 201,-44 84,-41 156,-132 70,-109 | 442,-18 511,0 490,47 449,47 | 235,32 278,6 423,53 326,105",
-    "cart": "-127,30 -92,36 -95,-42 -52,-116 -73,-122 -67,-133 -76,-143 -102,-139 -96,-155 -123,-167 -88,-162 -77,-179 -69,-152 -56,-142 -43,-147 -42,-124 -15,-132 -25,-149 -11,-155 -31,-175 -28,-203 -9,-205 0,-227 9,-205 28,-203 31,-175 11,-155 25,-149 15,-132 42,-124 43,-147 56,-142 69,-152 77,-179 88,-162 124,-166 96,-155 102,-139 76,-143 67,-133 73,-122 52,-116 95,-42 92,36 127,30 146,64 137,86 110,106 58,90 87,116 68,128 78,159 51,160 47,195 20,181 0,216 -20,181 -47,195 -51,160 -78,159 -68,128 -87,116 -58,90 -110,106 -138,84 -146,62 | 85,51 114,71 122,60 105,62 100,48 122,39 133,68 101,93 73,74 | 59,50 21,84 -22,84 -59,50 -72,16 -72,-36 -59,-70 -28,-101 19,-106 59,-70 74,-10 | -121,66 -100,69 -88,50 -73,74 -105,94 -128,78 -133,50 -112,38 -100,55",
     "cart_m": "-96,20 -63,-110 -123,-166 -31,-145 0,-227 31,-145 123,-166 63,-110 146,64 47,195 -47,195 -146,62 | -17,82 -73,-24 9,-108 73,4 38,75",
-    "drop": "-14,892 -6,789 -46,739 -64,691 -62,666 -13,710 -6,606 -44,557 -64,509 -62,484 -13,530 -6,424 -63,327 -62,302 -13,350 -6,241 -42,192 -62,121 -14,171 0,44 14,171 62,121 42,192 6,241 13,350 62,302 63,327 6,424 13,530 62,484 64,509 44,557 6,606 13,710 62,666 64,691 46,739 6,789 13,891 62,848 65,874 16,966 10,997 -17,990 -16,966 -65,874 -62,848",
-    "drop_m": "-20,876 -6,848 -64,690 -6,666 -64,508 -6,488 -63,326 -13,328 -6,246 -62,122 -13,147 0,44 13,147 62,122 6,246 13,328 63,326 6,429 13,510 64,508 6,612 13,690 64,690 6,794 12,871 65,873 9,998 -62,849",
-    "run": "0,-6 78,33 144,48 191,15 193,-29 169,-50 136,-46 123,-22 133,-1 151,1 148,-16 159,-27 180,-13 173,2 144,11 119,-2 114,-30 131,-56 165,-63 191,-50 207,-24 206,10 184,42 193,43 324,-21 319,-40 333,-37 339,-46 334,-74 354,-62 364,-95 374,-76 406,-82 389,-68 395,-53 465,-61 537,-41 553,-59 559,-45 569,-44 591,-64 590,-41 600,-44 600,6 485,-44 506,-10 507,23 491,50 463,63 438,60 420,44 413,23 419,3 444,-11 477,3 479,18 467,27 450,19 450,-1 425,12 428,38 455,53 488,37 497,3 479,-30 443,-48 392,-38 311,1 314,12 335,5 313,30 325,47 291,40 292,64 269,44 259,45 253,59 237,41 165,61 95,53 89,68 106,82 74,76 65,95 54,62 34,74 39,45 33,37 20,41 25,22 0,8",
-    "run_m": "161,41 195,6 188,-36 131,-42 136,0 158,-26 179,-16 149,11 123,2 113,-23 130,-55 164,-63 206,-24 202,40 320,-19 333,-74 364,-95 406,-82 400,-55 537,-41 591,-64 600,-43 599,6 497,-40 506,25 463,63 420,44 419,3 444,-11 476,2 467,27 445,-2 424,12 456,53 488,37 497,3 441,-48 330,-10 325,47 292,63 237,41 100,55 106,82 65,95 0,7",
+    "drop_m": "-13,860 -7,751 -78,626 -76,597 -13,636 -6,527 -77,400 -76,372 -13,414 -6,305 -76,148 -13,191 0,44 13,191 76,148 6,305 13,414 76,372 77,400 8,520 6,612 25,643 76,597 78,626 8,745 6,834 20,866 76,822 79,851 9,998 -76,822",
+    "bracket_m": "-75,-147 -15,-157 5,-260 15,-157 75,-147 21,-56 126,14 22,55 80,146 16,155 6,252 -16,155 -80,146 -22,55 -124,17 -21,-56",
     "lyre": "-49,45 -36,48 -29,34 -33,29 -26,22 -40,-19 -38,-45 -20,-67 -28,-69 -29,-74 28,-75 29,-70 20,-67 24,-58 36,-49 40,-24 39,-10 26,22 33,29 29,34 36,48 49,45 50,50 35,54 21,34 -21,34 -34,54 -48,51 | -31,-12 -28,-45 -23,-49 15,-50 27,-47 32,-15 19,13 19,26 -19,26 -19,13",
-    "lyre_m": "-26,22 -40,-20 -29,-74 28,-75 40,-25 26,22 51,49 37,55 20,34 -18,34 -34,54 -49,51 | -17,25 -24,-48 26,-48 17,25",
-    "bracket": "-126,15 -88,-4 -97,-33 -75,-30 -54,-9 -44,-33 -17,-47 -62,-89 -55,-107 -14,-102 -13,-118 -47,-143 -56,-169 -40,-179 -11,-166 -16,-231 5,-252 17,-220 11,-166 40,-179 56,-169 47,-143 13,-118 14,-98 48,-108 63,-96 50,-71 17,-47 44,-33 54,-9 93,-35 88,-4 126,15 90,17 85,44 53,15 20,45 54,69 68,96 51,109 15,97 14,112 51,138 60,167 43,177 12,163 18,210 5,245 -10,240 -17,221 -12,163 -43,177 -60,167 -15,98 -59,107 -66,88 -20,45 -54,15 -89,43 -93,17",
-    "bracket_m": "-56,-168 -11,-179 4,-253 11,-179 56,-168 26,-41 94,-35 126,14 32,39 60,166 17,174 4,245 -17,174 -60,166 -31,43 -122,19 -26,-41",
-    "stems": "70,-95 125,-145 173,-141 194,-124 219,-44 226,38 274,96 341,115 402,94 436,46 437,-8 409,-49 366,-64 327,-53 305,-24 304,7 320,30 342,37 360,31 368,17 | 389,103 464,71 509,40 535,-50 589,-106 646,-114 694,-92 720,-50 717,-5 693,28 657,40 624,31 604,8 602,-20 614,-40 632,-49 650,-45 659,-34 660,-26 | 703,-83 749,-15 776,47 762,89 759,126 733,145 706,138 696,116 706,98 723,95 733,104 733,110",
 }
 read = lambda name: [[[int(a) / 1000, int(b) / 1000] for a, b in re.findall(r"(-?\d+),(-?\d+)", ring)] for ring in RAW[name].split("|")]
 
 
 def outline(name, mirror=False, grow=1.0, dx=0.0):
-    """(outline, holes) of an ornament; `mirror` turns it over from left to right, after it was moved by `dx`."""
-    rings = [[[round((-(x + dx) if mirror else x + dx) * grow, 4), round(y * grow, 4)] for x, y in ring] for ring in read(name)]
+    """(outline, holes) of a flat ornament; `mirror` turns it over from left to right, after it was moved by `dx`."""
+    rings = [[[R4((-(x + dx) if mirror else x + dx) * grow), R4(y * grow)] for x, y in ring] for ring in read(name)]
     rings = [ring[::-1] if mirror else ring for ring in rings]
     return rings[0], rings[1:]
+
+
+def flat_relief(name, x, y, z, m="gilt", thick=0.022, mirror=False, lv=(1, 1), grow=1.0, dx=0.0):
+    a, h = outline(name, mirror, grow, dx)
+    return prism(thick, a, [x, y, z], m, list(lv), **(dict(holes=h) if h else {}))
+
+
+def volute(cx, cy, r, start, turns, way, end=0.14, fine=60):
+    """A scroll that rolls inwards round (cx, cy) from the angle `start`; way 1 turns to the left."""
+    return [(cx + r * (1 - (1 - end) * (q / fine) ** 0.85) * co(start + way * 360 * turns * q / fine), cy + r * (1 - (1 - end) * (q / fine) ** 0.85) * si(start + way * 360 * turns * q / fine)) for q in range(fine + 1)]
+
+
+def thinned(path, off=0.0024, most=0.12):
+    """The fewest points of a fine path from which no stretch leaves the curve by more than `off`."""
+    keep, at = [path[0]], 0
+    while at < len(path) - 1:
+        to = at + 1
+        for far in range(at + 2, len(path)):
+            a, b = path[at], path[far]
+            long = math.dist(a, b)
+            if long > most or long < 1e-6 or max(abs((b[0] - a[0]) * (q[1] - a[1]) - (b[1] - a[1]) * (q[0] - a[0])) / long for q in path[at + 1:far]) > off:
+                break
+            to = far
+        keep.append(path[to])
+        at = to
+    return keep
+
+
+def on_wall(x, z, bent):
+    """How far something stands out at x: with `bent`, a wall that curves towards the front with the radius r0 of the recipe."""
+    return f"{R4(z)} + {round(x * x, 5)} / (2 * r0)" if bent else R4(z)
+
+
+def stalk(path, r0, r1, m="gilt", z=0.008, at=(0, 0, 0), flip=False, off=0.0024, dx=0.0, bent=False, **k):
+    """A round stem along a flat path, half sunk in its wall, that thins from r0 to r1."""
+    line = thinned([tuple(q[:2]) for q in path], off)
+    run = [0.0]
+    for a, b in zip(line, line[1:]):
+        run.append(run[-1] + math.dist(a, b))
+    size = [r0 + (r1 - r0) * (q / run[-1]) ** 0.8 for q in run]
+    return skin([[R4((-(x + dx) if flip else x + dx)), R4(y), on_wall(x + dx, z, bent)] for x, y in line], [[R4(r), R4(r), R4(r * 0.7)] for r in size], list(at), m, NEAR, around=8, steps=1, hide=["bottom"], **k)
+
+
+def leaf(x, y, way, long, wide, curl=40, m="gilt", z=0.006, out=0.03, flip=False, dx=0.0, at=(0, 0, 0), rows=4, lift=0.0, cup=-0.35, lobes=0, bent=False, **k):
+    """A carved leaf from (x, y) in the direction `way`: narrow at its foot, widest at a third, cupped so that its rib stands in front, its tip curling away from the wall by `lift` more. `lobes`: how many times its edge runs in and out again, as an acanthus."""
+    rows = max(rows, 2 * lobes + 2)
+    path, a, px, py = [], way, x, y
+    for q in range(rows):
+        path.append((px, py))
+        a += curl / rows * (0.5 + q / rows)
+        px, py = px + long / (rows - 1) * co(a), py + long / (rows - 1) * si(a)
+    share = [q / (rows - 1) for q in range(rows)]
+    half = [wide / 2 * max(0.07, (0.42 + 2.6 * s) if s < 0.22 else (1 - ((s - 0.36) / 0.66) ** 2 if s > 0.36 else 1)) for s in share]
+    half = [h * (0.62 if lobes and q % 2 == 0 and 0 < q < rows - 1 else 1) for q, h in enumerate(half)]
+    return skin([[R4((-(q[0] + dx) if flip else q[0] + dx)), R4(q[1]), on_wall(q[0] + dx, z + out * math.sin(math.pi * min(1, s * 0.9)) + lift * s * s, bent)] for q, s in zip(path, share)], [[R4(h), R4(0.005 + 0.012 * (1 - s)), 0.004] for h, s in zip(half, share)], list(at), m, NEAR, around=8, steps=1, cup=cup, hide=["bottom"], **k)
+
+
+def flower(x, y, r, m="gilt", z=0.012, petals=4, flip=False, dx=0.0, at=(0, 0, 0), bent=False):
+    """An open flower on the wall, with its button."""
+    x = -(x + dx) if flip else x + dx
+    return [skin([[R4(x), R4(y), on_wall(x, z, bent)], [R4(x), R4(y), on_wall(x, z + r * 0.5, bent)]], [[R4(r), R4(r), R4(r), 0.5], [R4(r * 0.5), R4(r * 0.5), R4(r * 0.5), 0.45]], list(at), m, NEAR, around=4 * petals, folds=petals, steps=1, hide=["bottom"])]
+
+
+def shell(x, y, wide, high, m="gilt", z=0.01, ribs=5, at=(0, 0, 0)):
+    """A scallop shell that opens upwards: rounded ribs that spread from its foot."""
+    out = []
+    for q in range(ribs):
+        a = (q - (ribs - 1) / 2) * 124 / (ribs - 1)
+        long = high * (1 - 0.12 * abs(a) / 62)
+        dx, dy = si(a), co(a)
+        out.append(skin([[R4(x + dx * long * s), R4(y + dy * long * s), R4(z + b)] for s, b in ((0.05, 0.0), (0.5, 0.014), (0.86, 0.02), (1.0, 0.012))], [[R4(wide * w), R4(b), 0.004] for w, b in ((0.03, 0.006), (0.11, 0.016), (0.15, 0.018), (0.07, 0.006))], list(at), m, NEAR, around=8, steps=1, hide=["bottom"]))
+    return out
+
+
+def leaf_drop(x, y, z, many, pitch, wide, m="gilt", at=(0, 0, 0)):
+    """What hangs down the face of a post: from each knot a leaf between two that spread to the sides, one knot under the other."""
+    out = []
+    for q in range(many):
+        top, w = y - q * pitch, wide * (1 - 0.1 * q)
+        out += [leaf(x, top, -90 + s * 34, pitch * 0.72, w * 0.42, -s * 34, m, z=z, out=0.016, rows=3, at=at) for s in (1, -1)] + [leaf(x, R4(top + pitch * 0.06), -90, pitch * 1.06, w * 0.46, 0, m, z=z + 0.008, out=0.016, rows=3, at=at)]
+    return out
+
+
+def great_leaf(x, y, z, high, m="gilt", at=(0, 0, 0)):
+    """The acanthus behind a lamp: a tall lobed leaf over two pairs that curl out to the sides, their tips bending forward."""
+    side = lambda s, a, long, wide, curl, lobes, q: leaf(R4(x + s * 0.012), y, 90 - s * a, R4(high * long), R4(high * wide), -s * curl, m, z=R4(z + 0.003 * q), out=0.03, lift=0.03, at=at, rows=4, lobes=lobes)
+    return [side(1, 72, 0.5, 0.34, 75, 1, 0), side(-1, 72, 0.5, 0.34, 75, 1, 0), side(1, 20, 0.74, 0.34, 62, 2, 2), side(-1, 20, 0.74, 0.34, 62, 2, 2), leaf(x, y, 90, high, R4(high * 0.42), 0, m, z=R4(z + 0.014), out=0.035, lift=0.045, at=at, lobes=3)]
+
+
+# the running scroll of a parapet, its right half: it grows out of the foot of the medallion at x = 0
+_a = [tuple(q) for q in spline([(0.0, -0.168), (0.06, -0.182), (0.135, -0.166), (0.198, -0.115), (0.2186, -0.0436)], 8)[:-1]] + volute(0.352, 0.005, 0.142, 200, 1.45, -1)
+_s = _a[next(q for q in range(33, len(_a)) if _a[q][0] > 0.385)]
+_b = [_s] + [tuple(q) for q in spline([_s, (_s[0] + 0.055, _s[1] - 0.022), (0.505, 0.045), (0.533, -0.035), (0.538, -0.059)], 8)[1:-1]] + volute(0.645, -0.02, 0.114, 200, 1.4, 1)
+SCROLL = (_a, _b)
+on_path = lambda path, share: (path[int(share * (len(path) - 2))], math.degrees(math.atan2(path[int(share * (len(path) - 2)) + 1][1] - path[int(share * (len(path) - 2))][1], path[int(share * (len(path) - 2)) + 1][0] - path[int(share * (len(path) - 2))][0])))
+
+
+def scroll(y, flip=False, dx=0.0, m="gilt", bent=False):
+    at, k = (0, y, 0), dict(flip=flip, dx=dx, m=m, bent=bent)
+    out = [stalk(_a, 0.0175, 0.0085, at=at, **k), stalk(_b, 0.0145, 0.0075, at=at, **k), flower(*_a[-1], 0.042, at=at, **k), flower(*_b[-1], 0.034, at=at, **k)]
+    for path, share, side, long, wide, curl in ((_a, 0.2, 50, 0.13, 0.075, 60), (_a, 0.33, -46, 0.12, 0.066, -75), (_b, 0.02, 34, 0.15, 0.08, 62), (_b, 0.2, -44, 0.135, 0.07, -62), (_b, 0.62, -30, 0.135, 0.062, 70)):
+        (x, h), way = on_path(path, share)
+        out.append(leaf(x, h, way + side, long, wide, curl, at=at, **k))
+    return out
+
+
+def cartouche(y, m="gilt", field="medal"):
+    """A framed medallion with a lyre, a shell over it, and the leaves at its foot from which the scroll grows."""
+    ring_path = [[R4(0.094 * si(q * 22.5)), R4(y - 0.012 + 0.118 * co(q * 22.5)), 0.012] for q in range(17)]
+    return [part("tube", m, NEAR, [0, 0, 0], points=[[0.017, 0, 0.012], [-0.012, 0.018], [-0.012, -0.018]], path=ring_path),
+            skin([[0, R4(y - 0.012), 0.002], [0, R4(y - 0.012), 0.02]], [[0.088, 0.112], [0.066, 0.086]], [0, 0, 0], field, NEAR, around=16, steps=1, hide=["bottom"]), flat_relief("lyre", 0, R4(y - 0.012), 0.026, m, 0.016, lv=NEAR),
+            shell(0, R4(y + 0.096), 0.2, 0.125, m), leaf(0, R4(y - 0.13), -90, 0.1, 0.075, 0, m, z=0.012, rows=3), leaf(0, R4(y - 0.13), -38, 0.115, 0.06, 42, m, rows=3), leaf(0, R4(y - 0.13), -142, 0.115, 0.06, -42, m, rows=3)]

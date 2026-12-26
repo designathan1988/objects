@@ -1,5 +1,5 @@
 // recipe.py in JavaScript: the same recipe, the same numbers (reference/golden.json; run `node recipe.js` to compare). No library.
-export const SHAPES = { box: 3, cyl: 3, ball: 1, puff: 3, prism: 1, lathe: 0, tube: 0, sheet: 1, card: 2, skin: 0 };
+export const SHAPES = { box: 3, cyl: 3, ball: 1, puff: 3, prism: 1, lathe: 0, tube: 0, sheet: 1, card: 2, skin: 0, shell: 1 };
 const TOKEN = /\s*(?:(\d+\.?\d*(?:[eE][-+]?\d+)?|\.\d+)|([A-Za-z_]\w*)|(<=|>=|==|!=|&&|\|\||[-+*/%()<>!?:,]))/y, RAD = Math.PI / 180, MOST_COPIES = 512;
 
 export function hashed(seed, k) {
@@ -50,7 +50,7 @@ const sound = (v, text) => { if (!Number.isFinite(v)) throw Error(`${text}: no n
 export function value(text, names, seed = 0) { if (typeof text === 'number') return text; if (typeof text !== 'string') throw Error(`not a formula: ${text}`); turnOf++; return sound(read(text, NONE)(names, seed), text) }
 /** A field of a part, read once: a number, or a list of them, gives back a function of the names. */
 const field = (x, moving) => { if (typeof x === 'number') return () => x; if (typeof x !== 'string') throw Error(`not a formula: ${x}`); const f = read(x, moving); return (n, s) => sound(f(n, s), x) }, row = (list, moving) => { const fs = list.map(x => field(x, moving)), k = fs.length; return (n, s) => { const out = new Array(k); for (let i = 0; i < k; i++) out[i] = fs[i](n, s); return out } }, rows = (list, moving) => { const fs = list.map(x => row(x, moving)); return (n, s) => fs.map(f => f(n, s)) };
-const plans = new WeakMap(), NUMBERS = ['radius', 'bend', 'sag', 'thick', 'sweep', 'taper', 'bow', 'crown', 'seam', 'oval', 'folds', 'square', 'cup', 'steps', 'around', 'twist'], WORDS = ['moves', 'today', 'picture', 'section', 'grain', 'hide', 'joined', 'fit', 'flat'];
+const plans = new WeakMap(), NUMBERS = ['radius', 'bend', 'sag', 'thick', 'sweep', 'taper', 'bow', 'crown', 'seam', 'oval', 'folds', 'square', 'cup', 'steps', 'around', 'twist', 'across'], WORDS = ['moves', 'today', 'picture', 'section', 'grain', 'hide', 'joined', 'fit', 'flat'];
 function planned(p) {
   let plan = plans.get(p); if (plan) return plan; const own = p.let ?? [], moving = own.length ? [...COPY, ...own.map(l => l.id)] : COPY, F = x => field(x, moving); plan = { let: own.map(l => [l.id, F(l.is)]), when: F(p.when ?? 1), size: row(p.size ?? [], moving), at: row(p.at ?? [0, 0, 0], moving), turn: row(p.turn ?? [0, 0, 0], moving), round: F(p.round ?? 0), levels: p.levels ?? [0, 0], lists: [], numbers: [], words: WORDS.filter(k => k in p), pick: Array.isArray(p.material) ? F(p.pick ?? 'i') : null };
   for (const k of ['points', 'path']) if (p[k]) plan.lists.push([k, rows(p[k], moving)]); for (const k of NUMBERS) if (k in p) plan.numbers.push([k, F(p[k])]); if (p.holes) plan.holes = p.holes.map(h => rows(h, moving)); if (p.label) plan.label = { at: row(p.label.at, moving), pick: Array.isArray(p.label.material) ? F(p.label.pick ?? 'i') : null }; plans.set(p, plan); return plan;
@@ -170,6 +170,31 @@ export function skinned(p, level = 0) {
   if (level === 2) n = Math.max(4, n >> 2); else if (folds) { const each = folds * (level === 0 ? 4 : 2); n = each * Math.max(1, Math.ceil((level === 0 ? n : n / 2) / each - 1e-9)) } else if (level === 1) n = Math.max(6, n >> 1);
   const stride = [1, (steps + 1) >> 1, steps][level]; return { n, rows: all.filter(w => w.at % steps % stride === 0) };
 }
+/** recipe.py `eased_line`: a smooth line through points. */
+function easedLine(line, steps, closed) {
+  const m = line.length, h = [], way = [], slope = Array(m), out = [], D = [0, 1, 2]; for (let i = 0; i + 1 < m; i++) { const a = line[i], b = line[i + 1]; h.push(Math.max(1e-6, Math.sqrt(Math.sqrt((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2 + (b[2] - a[2]) ** 2)))); way.push(D.map(k => (b[k] - a[k]) / h[i])) }
+  for (let i = 0; i < m; i++) { const j = i ? i - 1 : m - 2, l = i < m - 1 ? i : 0; if ((i > 0 && i < m - 1) || closed) slope[i] = D.map(k => (way[j][k] * h[l] + way[l][k] * h[j]) / (h[j] + h[l])) }
+  if (!closed) { slope[0] = m > 2 ? D.map(k => 2 * way[0][k] - slope[1][k]) : way[0]; slope[m - 1] = m > 2 ? D.map(k => 2 * way[m - 2][k] - slope[m - 2][k]) : way[0] }
+  for (let i = 0; i + 1 < m; i++) for (let j = 0; j < steps; j++) { const u = j / steps, a = 2 * u ** 3 - 3 * u * u + 1, b = (u ** 3 - 2 * u * u + u) * h[i], c = 3 * u * u - 2 * u ** 3, e = (u ** 3 - u * u) * h[i], p = line[i], q = line[i + 1], f = slope[i], g = slope[i + 1]; out.push([a * p[0] + b * f[0] + c * q[0] + e * g[0], a * p[1] + b * f[1] + c * q[1] + e * g[1], a * p[2] + b * f[2] + c * q[2] + e * g[2]]) }
+  out.push(line[m - 1]); return out;
+}
+/** recipe.py `shelled`: a smooth surface through a net of points. { R rows, C in a row, around, along, P points, N normals, T ways across, S ways up }, row after row. */
+export function shelled(p, level = 0) {
+  const path = p.path, n = rounded(p.across ?? 0); if (n < 2 || path.length < 2 * n || path.length % n) throw Error(`part ${p.part}: a shell has "across" points in each row, two at least, and two rows at least`);
+  const m = path.length / n, steps = p.flat ? 1 : Math.max(1, Math.min(8, rounded(p.steps ?? 4))), same = (a, b) => a.every((x, k) => Math.abs(x - b[k]) < 1e-6); let around = true, along = true; for (let r = 0; r < m; r++) around &&= same(path[r * n], path[r * n + n - 1]); for (let c = 0; c < n; c++) along &&= same(path[c], path[(m - 1) * n + c]);
+  const rows = []; for (let r = 0; r < m; r++) rows.push(easedLine(path.slice(r * n, r * n + n), steps, around)); const columns = rows[0].map((_, c) => easedLine(rows.map(row => row[c]), steps, along)), stride = [1, (steps + 1) >> 1, steps][level], keep = count => Array.from({ length: count }, (_, k) => k).filter(k => k % steps % stride === 0), over = keep(columns.length), P = [];
+  const up = keep(columns[0].length); for (const r of up) for (const c of over) P.push(columns[c][r]); const R = up.length, C = over.length, N = [], T = [], S = [], less = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], size = v => Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+  const way = (from, step, k, many, closed) => { const get = i => P[from + step * i]; if (k > 0 && k < many - 1) return less(get(k + 1), get(k - 1)); if (closed) return less(get(1), get(many - 2)); const [x, y, z] = k === 0 ? [0, 1, 2] : [many - 1, many - 2, many - 3], a = get(x), b = get(y), c = get(z), d = many > 2 ? [4 * b[0] - 3 * a[0] - c[0], 4 * b[1] - 3 * a[1] - c[1], 4 * b[2] - 3 * a[2] - c[2]] : less(b, a); return k === 0 ? d : d.map(v => -v) };
+  const whole = cross(less(P[R * C - 1], P[0]), less(P[(R - 1) * C], P[C - 1]));
+  for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+    let t = way(r * C, 1, c, C, around), s = way(c, C, r, R, along); if (size(t) < 1e-9) t = way((r < R - 1 ? r + 1 : r - 1) * C, 1, c, C, around); if (size(s) < 1e-9) s = way(c < C - 1 ? c + 1 : c - 1, C, r, R, along);
+    let v = cross(t, s); if (size(v) < 1e-14) v = size(whole) > 1e-14 ? whole : [0, 0, 1]; const l = size(v); N.push([v[0] / l, v[1] / l, v[2] / l]); T.push(t); S.push(s);
+  }
+  for (const [from, step, many] of [[0, 1, C], [(R - 1) * C, 1, C], [0, C, R], [C - 1, C, R]]) { // a rim drawn together in one point looks one way
+    let one = true; const v = [0, 0, 0]; for (let j = 0; j < many; j++) { const k = from + step * j; if (!(size(less(P[k], P[from])) < 1e-9)) one = false; for (let i = 0; i < 3; i++) v[i] += N[k][i] } const l = size(v); if (one && l > 1e-9) for (let j = 0; j < many; j++) N[from + step * j] = [v[0] / l, v[1] / l, v[2] / l];
+  }
+  return { R, C, around, along, P, N, T, S };
+}
 /** recipe.py `on_skin`: the point of a skin's row at `turn` (radians): 0 across, a quarter in front. */
 export function onSkin(p, row, turn) {
   let c = Math.cos(turn), s = Math.sin(turn), deep = 1; if (Math.abs(c) < 1e-9) c = 0; if (Math.abs(s) < 1e-9) s = 0; const square = Math.max(0, Math.min(1, p.square ?? 0)), folds = Math.max(0, rounded(p.folds ?? 0)); if (folds) deep = 1 - row.fold * (0.5 - 0.5 * Math.cos(folds * turn));
@@ -185,6 +210,7 @@ export function corners(p) {
   else if (kind === 'lathe') { const sweep = p.sweep ?? 360; for (const [r, y] of flat(p.points, 0, false)) for (let a = 0; a < 17; a++) local.push([r * (p.oval ?? 1) * Math.cos(a * sweep / 16 * RAD), y, -r * Math.sin(a * sweep / 16 * RAD)]) }
   else if (kind === 'tube') { const r = Math.max(p.radius ?? 0, ...[...(p.points ?? []), ...flat(p.points ?? [])].flatMap(q => [Math.abs(q[0]), Math.abs(q[1])])); for (const [x, y, z] of p.path) for (const a of both) for (const b of both) for (const c of both) local.push([x + a * r, y + b * r, z + c * r]) }
   else if (kind === 'skin') { const whole = { ...p, folds: 0 }; for (const row of skinned(whole).rows) for (let a = 0; a < 16; a++) local.push(onSkin(whole, row, a * Math.PI / 8)) }
+  else if (kind === 'shell') { const { P, N } = shelled(p); for (const back of [0, s[0]]) P.forEach((q, k) => local.push([q[0] - N[k][0] * back, q[1] - N[k][1] * back, q[2] - N[k][2] * back])) }
   else if (kind === 'sheet' && p.flat) { const [a, b, c, d] = p.points, less = (q, o) => q.map((x, k) => x - o[k]); for (const [corner, u, w] of [[a, less(b, a), less(d, a)], [b, less(b, a), less(c, b)], [c, less(c, d), less(c, b)], [d, less(c, d), less(d, a)]]) { const across = [w[1] * u[2] - w[2] * u[1], w[2] * u[0] - w[0] * u[2], w[0] * u[1] - w[1] * u[0]], long = Math.sqrt(across[0] * across[0] + across[1] * across[1] + across[2] * across[2]) || 1; for (const way of both) local.push(corner.map((q, k) => q + across[k] / long * way * (p.thick ?? s[0]) / 2)) } }
   else if (kind === 'sheet') { const [a, b, c, d] = p.points; for (let i = 0; i < 7; i++) for (let l = 0; l < 7; l++) { const s = i / 6, t = l / 6; local.push([0, 1, 2].map(k => (a[k] * (1 - s) + b[k] * s) * (1 - t) + (d[k] * (1 - s) + c[k] * s) * t - (k === 1 ? (p.sag ?? 0) * 16 * s * (1 - s) * t * (1 - t) : 0))) } } else for (const x of both) for (const y of [0, 1]) local.push([x * s[0] / 2, y * s[1], 0]);
   return local.map(q => turned(q, p.turn).map((v, k) => v + middle[k]));
@@ -210,6 +236,7 @@ export function triangles(p, level = 0) {
   if (kind === 'lathe') { const points = flat(p.points, level, false); return 2 * (points.length - 1) * latheSides(p, points, level) + ((p.sweep ?? 360) >= 360 ? 0 : 2 * (points.length - 2)) }
   if (kind === 'skin') { const { n, rows } = skinned(p, level); return 2 * n * (rows.length - 1) + n * (2 - ['bottom', 'top'].filter(k => p.hide?.includes(k)).length) }
   if (kind === 'tube') { const path = bent(p.path, p.bend ?? 0, level), n = tubeSides(p, level); return 2 * n * (path.length - 1) + (ring(path) ? 0 : 2 * (n - 2)) }
+  if (kind === 'shell') { const { R, C, around, along } = shelled(p, level), shown = (...k) => k.filter(v => !p.hide?.includes(v)).length; return 2 * (R - 1) * (C - 1) * shown('front', 'back') + (along ? 0 : 2 * (C - 1) * shown('bottom', 'top')) + (around ? 0 : 2 * (R - 1) * shown('left', 'right')) }
   return kind === 'sheet' ? (p.flat ? [12, 4, 2] : [192, 16, 2])[level] : 2;
 }
 
