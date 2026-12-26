@@ -1,5 +1,5 @@
-"""Stone for the columns and statues, drawn here from nothing: old marble without any direction in it, and the same with the brown wash that rain
-leaves low down and in the hollows. Usage: python3 tools/make_columns_textures.py      writes weathered_marble and washed_marble into objects/textures
+"""Stone for the columns and statues, drawn here from nothing: old marble without any direction in it, and the same with the brown grey wash that
+rain leaves low down: it stands at the foot of the picture and fades upwards. Usage: python3 tools/make_columns_textures.py      writes weathered_marble and washed_marble into objects/textures
 Both close on themselves on all four sides. The maps hold half the light: a material that uses one keeps its own colour."""
 import os
 import numpy as np
@@ -30,11 +30,13 @@ grain, patch, cloud = field(rng, 2), field(rng, 9), field(rng, 60)
 pits = np.clip(field(rng, 3) - 0.8, 0, 1) * 1.0 + np.clip(field(rng, 9) - 1.0, 0, 1) * 0.7  # where the surface has gone
 height = 0.14 * grain + 0.2 * patch - pits
 tone = 1 + 0.03 * grain + 0.05 * patch + 0.07 * cloud - 0.1 * np.clip(pits, 0, 1)
-warm = 0.05 * field(rng, 90)
+warm = 0.025 * field(rng, 90)
 marble = np.dstack([tone * (1 + warm), tone, tone * (1 - 1.3 * warm)])
 save("weathered_marble", marble, height, 0.55, 0.5)
 
-runs = np.clip(0.42 + 0.75 * field(rng, 150, 9) + 0.4 * field(rng, 60, 26) + 0.3 * patch, 0, 1) ** 1.5  # what the rain has carried down
-stain = np.array([0.7, 0.55, 0.4])
-washed = marble * (1 - runs[:, :, None] * 0.8 * (1 - stain))
-save("washed_marble", washed / washed.mean((0, 1)).max(), height - 0.15 * runs, 0.6, 0.5)
+up = 1 - np.arange(N)[:, None] / N  # how high in the picture, from its foot
+fade = np.clip(1 - up / 0.34, 0, 1) ** 0.8  # the wash stands at the foot and is gone at a third of the height; there the two marbles are one
+fade = np.maximum(fade, np.clip((up - 0.97) / 0.03, 0, 1))  # and the picture closes on itself
+runs = np.clip(0.5 + 0.8 * field(rng, 150, 9) + 0.45 * field(rng, 60, 26) + 0.3 * patch, 0, 1) * fade  # what the rain has carried down
+washed = marble * (1 - runs[:, :, None] * (1 - np.array([0.66, 0.57, 0.47])))
+save("washed_marble", washed, height, 0.55, 0.5)

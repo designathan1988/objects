@@ -17,12 +17,12 @@ null,
 0,
 "tile",
 [
-"Azulejo branco de arabescos",
-"White arabesque tile"
+"Azulejo miúdo azul-noite",
+"Fine midnight tile"
 ],
 {
-"tile_m": 0.9,
-"normal": 0.6
+"tile_m": 0.8,
+"normal": 0.5
 }
 ],
 [
@@ -38,8 +38,8 @@ null,
 "Rayed tile"
 ],
 {
-"tile_m": 0.36,
-"normal": 0.6
+"tile_m": 0.2,
+"normal": 0.5
 }
 ],
 [
@@ -79,8 +79,8 @@ null,
 "Arabesque tile"
 ],
 {
-"tile_m": 1.5,
-"normal": 0.6
+"tile_m": 1.0,
+"normal": 0.5
 }
 ],
 [

@@ -20,10 +20,20 @@ let to = null, m = null, ax = 0, ay = 0, az = 0, ou = 0, ov = 0;
 function vertex(x, y, z, nx, ny, nz, u, v) {
   const at = to.vertices++, p = at * 3, q = at * 2;
   if (m) { const X = x, Y = y, Z = z, a = nx, b = ny, c = nz; x = m[0] * X + m[1] * Y + m[2] * Z; y = m[3] * X + m[4] * Y + m[5] * Z; z = m[6] * X + m[7] * Y + m[8] * Z; nx = m[0] * a + m[1] * b + m[2] * c; ny = m[3] * a + m[4] * b + m[5] * c; nz = m[6] * a + m[7] * b + m[8] * c }
-  to.position[p] = x + ax; to.position[p + 1] = y + ay; to.position[p + 2] = z + az; to.normal[p] = nx; to.normal[p + 1] = ny; to.normal[p + 2] = nz; if (joined) { const X = x + ax, Y = y + ay, Z = z + az, a = Math.abs(nx), b = Math.abs(ny), c = Math.abs(nz); if (a >= b && a >= c) { u = along === 1 ? Y : Z; v = along === 1 ? Z : Y } else if (b >= c) { u = along === 2 ? Z : X; v = along === 2 ? X : Z } else { u = along === 1 ? Y : X; v = along === 1 ? X : Y } }
+  to.position[p] = x + ax; to.position[p + 1] = y + ay; to.position[p + 2] = z + az; to.normal[p] = nx; to.normal[p + 1] = ny; to.normal[p + 2] = nz; if (joined) [u, v] = laid(looks(nx, ny, nz), x + ax, y + ay, z + az);
   to.uv[q] = u + ou; to.uv[q + 1] = v + ov; return at;
 }
-function tri(a, b, c) { to.index[to.indices++] = a; to.index[to.indices++] = b; to.index[to.indices++] = c }
+/** Which way a face looks most: along x, y or z. `even`: how much it may look another way and still count as the first of them. */
+function looks(x, y, z, even = 0) { const a = Math.abs(x) + even, b = Math.abs(y) + even, c = Math.abs(z); return a >= b && a >= c ? 0 : b >= c ? 1 : 2 }
+/** Where a joined texture lies on a point of a face that looks along `side`. */
+const laid = (side, x, y, z) => side === 0 ? (along === 1 ? [y, z] : [z, y]) : side === 1 ? (along === 2 ? [z, x] : [x, z]) : along === 1 ? [y, x] : [x, y];
+/** A joined texture is laid on from one side for the whole of a triangle: where its corners look different ways, it gets corners of its own. */
+function settled(corners) {
+  const P = to.position, N = to.normal, sides = corners.map(k => looks(N[k * 3], N[k * 3 + 1], N[k * 3 + 2])); if (sides[0] === sides[1] && sides[1] === sides[2]) return corners;
+  const [a, b, c] = corners.map(k => k * 3), u = [0, 1, 2].map(k => P[b + k] - P[a + k]), w = [0, 1, 2].map(k => P[c + k] - P[a + k]), n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], l = Math.hypot(...n), side = l > 1e-12 ? looks(n[0] / l, n[1] / l, n[2] / l, 1e-3) : sides[0];
+  return corners.map((k, i) => { if (sides[i] === side) return k; const at = to.vertices++, p = k * 3; for (let j = 0; j < 3; j++) { P[at * 3 + j] = P[p + j]; N[at * 3 + j] = N[p + j] } to.uv.set(laid(side, P[p], P[p + 1], P[p + 2]), at * 2); return at });
+}
+function tri(a, b, c) { if (joined) [a, b, c] = settled([a, b, c]); to.index[to.indices++] = a; to.index[to.indices++] = b; to.index[to.indices++] = c }
 function quad(a, b, c, d) { tri(a, b, c); tri(a, c, d) }
 function turning(t) { // about x, then y, then z
   if (!t[0] && !t[1] && !t[2]) return null; const [cx, cy, cz] = t.map(d => Math.cos(d * RAD)), [sx, sy, sz] = t.map(d => Math.sin(d * RAD));
@@ -269,7 +279,7 @@ export function mesh(parts, level = 0, each = {}, kept = new Map()) {
   for (const p of parts) {
     if (level < p.levels[0] || level > p.levels[1]) continue;
     const which = p.moves ? Math.floor(p.copy * (each[p.moves] ?? 1) / p.of) : 0, tail = `|${p.picture ?? ''}|${p.shape === 'card' || (p.shape === 'sheet' && level === 2) ? 1 : 0}|${p.moves ?? ''}|${which}`;
-    const room = triangles(p, level), open = material => { const key = material + tail; to = kept.get(key); if (!to) kept.set(key, to = new Bucket()); to.roomFor(room * 3 + 64, room * 3) };
+    const room = triangles(p, level), open = material => { const key = material + tail; to = kept.get(key); if (!to) kept.set(key, to = new Bucket()); to.roomFor(room * (p.joined ? 6 : 3) + 64, room * 3) };
     open(p.material); const lift = p.shape === 'box' || p.shape === 'puff' ? p.size[1] / 2 : p.shape === 'cyl' ? p.size[1] / 2 : 0; m = turning(p.turn);
     [ax, ay, az] = p.at; if (m && lift) { ax -= m[1] * lift; ay += lift - m[4] * lift; az -= m[7] * lift } // boxes and rounds turn about their middle
     joined = !!p.joined; along = p.grain ? 'xyz'.indexOf(p.grain) : 0; ou = joined || p.fit ? 0 : hashed(p.part * 131 + p.copy, 1) * 3; ov = joined || p.fit ? 0 : hashed(p.part * 131 + p.copy, 2) * 3;

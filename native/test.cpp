@@ -79,6 +79,11 @@ double spare(const Part& p, int level) {
     }
     if (!told) out = ((p.given & kThick) ? p.thick : p.size[0]) / 2;
   }
+  if (p.shape == Shape::skin) {  // sixteen points of each of its rings
+    double wide = 0;
+    for (const Row& q : p.points) wide = std::max({wide, q[0], q[1], q[2]});
+    out = wide * (1 - std::cos(std::acos(-1.0) / 16));
+  }
   if (p.shape == Shape::prism) crests(p.points);
   if (p.shape == Shape::cyl) out = std::max(p.size[0], p.size[2]) * (1 - std::cos(std::acos(-1.0) / 16));  // sixteen points of each rim
   if (p.shape == Shape::lathe) {  // looked at in seventeen places of its turn

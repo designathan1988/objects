@@ -324,6 +324,8 @@ class Mesh::Maker {
       b.index.clear();
     }
     to_ = &buckets[k];
+    open_joined_ = joined_;
+    open_along_ = along_;
     first_ = next_ = static_cast<Id>(to_->position.size() / 3);
     position_ = to_->position.room(vertices * 3);
     normal_ = to_->normal.room(vertices * 3);
@@ -338,7 +340,57 @@ class Mesh::Maker {
     to_->normal.grew(vertices * 3);
     to_->uv.grew(vertices * 2);
     to_->index.grew(static_cast<std::size_t>(index_ - index_from_));
+    if (open_joined_) settle(*to_, static_cast<std::size_t>(index_ - index_from_));
     to_ = nullptr;
+  }
+
+  /// Which way a face looks most: along x, y or z. `even`: how much it may look another way and still count as the first of them.
+  static int looks(double x, double y, double z, double even) {
+    const double a = std::fabs(x) + even, b = std::fabs(y) + even, c = std::fabs(z);
+    return a >= b && a >= c ? 0 : b >= c ? 1 : 2;
+  }
+  /// Where a joined texture lies on a point of a face that looks along `side`.
+  static Flat2 laid(int side, int along, double x, double y, double z) {
+    if (side == 0) return along == 1 ? Flat2{y, z} : Flat2{z, y};
+    if (side == 1) return along == 2 ? Flat2{z, x} : Flat2{x, z};
+    return along == 1 ? Flat2{y, x} : Flat2{x, y};
+  }
+  /// A joined texture is laid on from one side for the whole of a triangle: where its corners look different ways, it gets corners of its own.
+  void settle(Bucket& b, std::size_t indices) {
+    Id* const index = b.index.room(0) - indices;  // the triangles of the part just drawn
+    for (std::size_t k = 0; k < indices; k += 3) {
+      int sides[3];
+      for (std::size_t i = 0; i < 3; ++i) {
+        const float* const n = b.normal.data() + index[k + i] * std::size_t{3};
+        sides[i] = looks(n[0], n[1], n[2], 0);
+      }
+      if (sides[0] == sides[1] && sides[1] == sides[2]) continue;
+      double p[3][3];
+      for (std::size_t i = 0; i < 3; ++i)
+        for (std::size_t j = 0; j < 3; ++j) p[i][j] = b.position.data()[index[k + i] * std::size_t{3} + j];
+      const Vec n = across({p[1][0] - p[0][0], p[1][1] - p[0][1], p[1][2] - p[0][2]}, {p[2][0] - p[0][0], p[2][1] - p[0][1], p[2][2] - p[0][2]});
+      const double l = length(n[0], n[1], n[2]);
+      const int side = l > 1e-12 ? looks(n[0] / l, n[1] / l, n[2] / l, 1e-3) : sides[0];
+      for (std::size_t i = 0; i < 3; ++i) {
+        if (sides[i] == side) continue;
+        const std::size_t old = index[k + i] * std::size_t{3};
+        const Id made = static_cast<Id>(b.position.size() / 3);
+        float* const at = b.position.room(3);
+        float* const way = b.normal.room(3);
+        float* const uv = b.uv.room(2);
+        for (std::size_t j = 0; j < 3; ++j) {
+          at[j] = b.position.data()[old + j];
+          way[j] = b.normal.data()[old + j];
+        }
+        const Flat2 lies = laid(side, open_along_, p[i][0], p[i][1], p[i][2]);
+        uv[0] = static_cast<float>(lies.x);
+        uv[1] = static_cast<float>(lies.y);
+        b.position.grew(3);
+        b.normal.grew(3);
+        b.uv.grew(2);
+        index[k + i] = made;
+      }
+    }
   }
 
   Id vertex(double x, double y, double z, double nx, double ny, double nz, double u, double v) {
@@ -362,10 +414,9 @@ class Mesh::Maker {
     y += at_[1];
     z += at_[2];
     if (joined_) {  // its texture comes from where it stands, so that its neighbours carry it on
-      const double a = std::fabs(nx), b = std::fabs(ny), c = std::fabs(nz);
-      if (a >= b && a >= c) { u = along_ == 1 ? y : z; v = along_ == 1 ? z : y; }
-      else if (b >= c) { u = along_ == 2 ? z : x; v = along_ == 2 ? x : z; }
-      else { u = along_ == 1 ? y : x; v = along_ == 1 ? x : y; }
+      const Flat2 lies = laid(looks(nx, ny, nz, 0), along_, x, y, z);
+      u = lies.x;
+      v = lies.y;
     }
     position_[0] = static_cast<float>(x);
     position_[1] = static_cast<float>(y);
@@ -1375,7 +1426,8 @@ class Mesh::Maker {
   Buffer<Id> raw_index_;
   double* raw_at_ = nullptr;
 
-  bool turns_ = false, joined_ = false;
+  bool turns_ = false, joined_ = false, open_joined_ = false;  // `open_`: of the part whose bucket is open
+  int open_along_ = 0;
   int along_ = 0;
   std::array<double, 9> m_{};
   Vec at_{};

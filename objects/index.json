@@ -2891,6 +2891,17 @@
    "picture": "objects/pictures/roof_turf.png"
   },
   {
+   "id": "shell_hypar",
+   "name": {
+    "pt": "Casca em paraboloide hiperbólico",
+    "en": "Hyperbolic paraboloid shell"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/shell_hypar.json",
+   "picture": "objects/pictures/shell_hypar.png"
+  },
+  {
    "id": "vault_groin",
    "name": {
     "pt": "Abóbada de aresta",

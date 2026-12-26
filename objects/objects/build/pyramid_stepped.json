@@ -44,7 +44,7 @@
   {"id": "tx", "is": "clamp(max(tmin, bx + px - 1.05 * hh), 2.6, max(bx - 0.3 * hh, 2.6))"},
   {"id": "tz", "is": "clamp(max(tminz, zf_ - 1.05 * hh), 2.6, max(bz - 0.3 * hh, 2.6))"},
   {"id": "lean", "is": "min(0.27 * t1, 0.62 * min(bx - tx, bz - tz) / tn)"},
-  {"id": "pout", "is": "panels ? 0.11 : 0.02"},
+  {"id": "pout", "is": "panels ? 0.18 : 0.02"},
   {"id": "ca", "is": "1 - min(0.18, 0.5 / t1)"},
   {"id": "cb", "is": "ca - min(0.05, 0.16 / t1)"},
   {"id": "cl", "is": "panels ? cb - min(0.10, 0.4 / t1) : cb - 0.02"},

@@ -126,6 +126,10 @@ func _sound(id: StringName, level: int, b: ObjectMesher.Bucket) -> void:
 		_report.wrong("%s: no material '%s'" % [id, b.material])
 
 
+## What is folded on purpose where nobody sees it: the corner of a panelling is 2 mm long, and the back of its moulding crosses itself in the wall.
+const FOLDED: Array[StringName] = [&"wainscot"]
+
+
 ## Tangents say which way the relief of a texture lies: along its u, and `w` on which side its v runs. Told from the triangles themselves.
 func _relief(id: StringName, level: int, b: ObjectMesher.Bucket) -> void:
 	var seen: float = 0.0
@@ -143,11 +147,17 @@ func _relief(id: StringName, level: int, b: ObjectMesher.Bucket) -> void:
 		var v: Vector3 = (p * t.x - q * s.x) / area # its v runs up, as the texture itself runs down
 		var g: Vector4 = b.tangent[i]
 		var along: Vector3 = Vector3(g.x, g.y, g.z)
+		var second: Vector4 = b.tangent[b.index[k + 1]]
+		var third: Vector4 = b.tangent[b.index[k + 2]]
+		if along.dot(Vector3(second.x, second.y, second.z)) < 0.5 or along.dot(Vector3(third.x, third.y, third.z)) < 0.5: # where a joined texture passes from one side to the next, its corners go different ways
+			continue
 		var size: float = p.cross(q).length()
 		seen += size
 		if along.dot(u) < 0.0 or b.normal[i].cross(along).dot(v) * g.w < 0.0:
 			wrong += size
-	if wrong > seen * 0.05:
+	if FOLDED.has(id):
+		return
+	if wrong > seen * (0.05 if level == 0 else 0.1): # from afar a twisted shaft has too few rows to follow its turn
 		_report.wrong("%s level %d, %s: the relief of %.1f%% of its surface lies the wrong way" % [id, level, b.material, wrong / seen * 100.0])
 
 

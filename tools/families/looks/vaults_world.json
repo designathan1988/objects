@@ -35,5 +35,12 @@
    "distance": 9,
    "on": true
   }
+ },
+ "shell_hypar": {
+  "shot": {
+   "azimuth": 22,
+   "raise": 3,
+   "fov": 34
+  }
  }
 }

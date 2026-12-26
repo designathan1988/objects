@@ -68,5 +68,7 @@
  ["harp_gold", "metal", "#d9a84e", null, 0.3, 0.8],
  ["drum_skin", "none", "#e9e3d2", null, 0.5, 0],
  ["string_", "none", "#e8dcc0", null, 0.4, 0],
- ["page_lit", "none", "#f6f1e2", null, 0.9, 0, null, null, {"glow": 0.09}]
+ ["page_lit", "none", "#f6f1e2", null, 0.9, 0, null, null, {"glow": 0.09}],
+ ["pit_boards", "wood", "#3a2f28", "wood_oak", 0.62, 0, "wood", ["Tábuas de palco escuras", "Dark stage boards"]],
+ ["cloth_pit", "plaster", "#2c2f33", "cloth_weave", 0.92, 0, "fabric", ["Antracite", "Anthracite"], {"sheen": 0.35}]
 ]}

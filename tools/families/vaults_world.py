@@ -311,16 +311,16 @@ def supports():
     low = "(stand == 1 ? spring - 0.28 * bt - hk - 1.1 * bt : 0.62 * bt)"
     out = [slab_(0.1, "spring - 0.16 * bt", "0.16 * bt", ALL, round=0.012), slab_(0.0, "spring - 0.28 * bt", "0.13 * bt", MID, round=0.02)]
     for dx, dz, r in SHAFTS:
-        R = f"{num(r)} * bt"
-        ring = lambda y, a, h: ([[0, f"{y}", 0], [0, f"{y} + 0.5 * {h}", 0], [0, f"{y} + {h}", 0]], [[f"{num(q)} * {R}"] * 2 for q in (1.0, a, 1.0)])
-        k = dict(let=c, count=n, when="stand < 2")
-        out += [
-            skin([[0, low, 0], [0, "spring - 0.28 * bt - hk", 0]], [[R, R], [R, R]], at(dx, "0", dz), "stone", MID, steps=1, around=14 if r > 0.3 else 10, hide="top bottom", **k),
-            skin([[0, "0", 0], [0, "0.45 * hk", 0], [0, "0.85 * hk", 0], [0, "hk", 0]], [[f"{num(q)} * {R}"] * 2 for q in (1.0, 1.1, 1.36, 1.6)], at(dx, "spring - 0.28 * bt - hk", dz), "carving", NEAR, steps=1, around=14 if r > 0.3 else 10, hide="top bottom", **k),
-            skin(*ring("spring - 0.28 * bt - hk - 0.06 * bt", 1.2, "0.09 * bt"), at(dx, "0", dz), "stone", NEAR, steps=1, around=12 if r > 0.3 else 8, hide="top bottom", **k)]
-        shown = {**k, "when": "stand == 0"}
-        out += [skin([[0, "0", 0], [0, "0.1 * bt", 0], [0, "0.18 * bt", 0], [0, "0.27 * bt", 0], [0, "0.34 * bt", 0]], [[f"{R} + {num(q)} * bt"] * 2 for q in (0.1, 0.11, 0.03, 0.07, 0.0)], at(dx, "0.3 * bt", dz), "stone", NEAR, steps=1, around=14 if r > 0.3 else 10, hide="top bottom", **shown),
-                skin(*ring("0.42 * spring", 1.28, "0.24 * bt"), at(dx, "0", dz), "stone", NEAR, steps=1, around=12 if r > 0.3 else 8, hide="top bottom", **{**k, "when": "stand == 0 && spring > 3.6"})]
+        R, n_ = f"{num(r)} * bt", 14 if r > 0.3 else 10
+        k = dict(let=c, count=n, steps=1, hide="top bottom")
+        neck = "(spring - 0.28 * bt - hk)"
+        # one turned body: base in two rolls, shaft, ring half way up, neck; on a corbel the shaft and its neck alone
+        line = [("0.3 * bt", 0.1), ("0.4 * bt", 0.11), ("0.48 * bt", 0.03), ("0.57 * bt", 0.07), ("0.64 * bt", 0), ("0.42 * spring", 0), ("0.42 * spring + 0.1 * bt", 0.07 if r > 0.3 else 0.045), ("0.42 * spring + 0.2 * bt", 0)]
+        top_ = [(f"{neck} - 0.07 * bt", 0), (f"{neck} - 0.02 * bt", 0.05 if r > 0.3 else 0.035), (f"{neck} + 0.03 * bt", 0)]
+        body = lambda q: ([[0, y, 0] for y, _ in q], [[f"{R} + {num(o)} * bt" if o else R] * 2 for _, o in q])
+        out += [skin(*body(line + top_), at(dx, "0", dz), "stone", NEAR, around=n_, when="stand == 0", **k), skin(*body([(low, 0)] + top_), at(dx, "0", dz), "stone", NEAR, around=n_, when="stand == 1", **k),
+                skin(*body([(low, 0), (f"{neck} + 0.03 * bt", 0)]), at(dx, "0", dz), "stone", [1, 1], around=n_, when="stand < 2", **k),
+                skin([[0, "0", 0], [0, "0.45 * hk", 0], [0, "0.85 * hk", 0], [0, "hk", 0]], [[f"{num(q)} * {R}"] * 2 for q in (1.0, 1.1, 1.36, 1.6)], at(dx, "spring - 0.28 * bt - hk", dz), "carving", MID, around=n_, when="stand < 2", **k)]
         turns = (-66, -22, 22, 66) if r > 0.3 else (-38, 38) if dx < 0 else (-52 if dz < 0 else 52,)
         many = len(turns)
         pick = turns[0] if many == 1 else f"{num(turns[0])} + {num(turns[1] - turns[0])} * (i % {many})"
@@ -383,27 +383,114 @@ def rib_backs():
 
 
 def bosses():
-    """Where ribs cross: a moulded ring round a bud, among eight broad leaves."""
+    """Where the diagonals cross: a moulded ring round a hollow eye, in a collar of eight curling leaves."""
     x, y, z = "0", "spring + (form == 1 ? min(under, hc - bd * mf) : under)", "-gz + 2 * lz * (i + 0.5)"
-    leaf = dict(o="floor(i / 8)")
-    body = [[0, -0.34], [0.2, -0.32], [0.33, -0.2], [0.42, -0.13], [0.56, -0.24], [0.74, -0.22], [0.86, -0.06], [0.84, 0.5]]
-    return [skin([[0, f"{num(b)} * bd", 0] for _, b in body], [[f"{num(max(a, 0.03))} * bd"] * 2 for a, _ in body], [x, y, z], "stone", NEAR, steps=1, around=18, count="nv"),
-            skin([[0, "0.12 * bd", "0.6 * bd"], [0, "-0.14 * bd", "0.86 * bd"], [0, "-0.2 * bd", "1.2 * bd"], [0, "-0.04 * bd", "1.52 * bd"]], [["0.26 * bd", "0.1 * bd"], ["0.36 * bd", "0.12 * bd"], ["0.38 * bd", "0.12 * bd"], ["0.1 * bd", "0.06 * bd"]], [x, y, "-gz + 2 * lz * (o + 0.5)"], "stone", NEAR, let=leaf, count="8 * nv", turn=[0, "45 * i + 22.5", 0], steps=2, around=8, hide="bottom"),
+    ring_ = ((0.84, 0.6), (0.96, 0.02), (0.86, -0.26), (0.66, -0.38), (0.48, -0.28), (0.4, 0.1), (0, 0.14))
+    net = [[f"{num(r * cos(k * 22.5))} * bd" if r and abs(cos(k * 22.5)) > 1e-9 else "0", f"{num(h)} * bd", f"{num(r * sin(k * 22.5))} * bd" if r and abs(sin(k * 22.5)) > 1e-9 else "0"] for r, h in ring_ for k in range(17)]
+    leaf = [(0.2, 0.7, 0.24, 0.1), (-0.12, 0.98, 0.36, 0.13), (-0.2, 1.26, 0.34, 0.15), (-0.06, 1.44, 0.26, 0.14), (0.1, 1.42, 0.12, 0.08)]
+    return [shell(17, net, 0.02, [x, y, z], "stone", NEAR, steps=1, hide="back bottom", count="nv"),
+            skin([[0, f"{num(h)} * bd", f"{num(r)} * bd"] for h, r, _, _ in leaf], [[f"{num(w)} * bd", f"{num(t)} * bd"] for _, _, w, t in leaf], [x, y, "-gz + 2 * lz * (floor(i / 8) + 0.5)"], "stone", NEAR, count="8 * nv", turn=[0, "45 * i + 22.5", 0], steps=1, around=8, hide="bottom"),
             cyl("0.6 * bd", "0.8 * bd", [x, f"{y} - 0.3 * bd", z], "stone", [1, 1], top="1.1 * bd", count="nv")]
 
 
 rib_let = dict(
     bt="stand < 2 ? max(rib, 0.022 * h) : rib", bd="0.62 * bt", bw="0.5 * bt", bs="0.44 * bt", tw="clamp(0.02 * w, 0.12, 0.25)", wt="max(0.42 * bt, 1.35 * tw)", gx="w / 2 - wt", gz="d / 2 - 1.12 * bt",
-    nv="max(1, round(2 * gz / (form == 1 ? 2 * bay : bay)))", lz="gz / nv", zw="form == 1 ? lz / 2 : 0",
-    hc="tall * sqrt(gx * gx + pow(lz - 0.4 * bt, 2))", ha="max(0.955 * hc, max(gx, lz) * 1.002)", low="hc + 1.4 * tw + 0.02", spring="stand == 2 ? 0.28 * bt : max(h - low, 1.5 + bt)",
-    ns="form == 1 ? 2 * nv : nv", hk="1.05 * bt", **AR.let, **DI.let, under="hc - bd * df", **WA.let, **MI.let, **WB.let, **QA.let, **QW.let, **QM.let)
+    big="max(bay, 2 * gz / (form == 2 ? 6 : 8))", nv="max(1, round(2 * gz / (form == 1 ? 2 * big : big)))", lz="gz / nv", zw="form == 1 ? lz / 2 : 0",
+    hc="tall * sqrt(gx * gx + pow(lz - 0.4 * bt, 2))", ha="max(0.955 * hc, max(gx, lz) * 1.002)", 
+    ns="form == 1 ? 2 * nv : nv", hk="1.05 * bt", **AR.let, **DI.let, under="hc - bd * df", **WA.let, **MI.let, **WB.let, **QA.let, **QW.let, **QM.let,
+    low="max(hc + 1.4 * tw, ha + 1.3 * tw * max(af, max(wf, vf))) + 0.02", spring="stand == 2 ? 0.28 * bt : max(h - low, stand == 1 ? 3.6 * bt : 1.5 + bt)")
 
 vault_rib = recipe("vault_rib", "Rib vault", M + "naves of 6 to 15 m between the walls, aisles of 4 to 7 m, bays of 4 to 8 m; ribs across of 30 to 80 cm, diagonal ones a third thinner, webs of 12 to 30 cm; springing 4 to 25 m above the floor",
     ["w", "spring + low", "d"],
-    [length("w", "Vão da nave", "Span of the nave", 7, 4, 16, "x"), length("d", "Comprimento", "Length", 9, 4, 60, "z"), length("h", "Altura", "Height", 9, 5, 36, "y", when="stand < 2"), length("bay", "Distância entre apoios", "Distance between supports", 4, 2.6, 9, step=0.05), ratio("tall", "Ponta dos arcos", "Point of the arches", 1.3, 1, 1.5),
+    [length("w", "Vão da nave", "Span of the nave", 7, 4, 16, "x"), length("d", "Comprimento", "Length", 9, 4, 48, "z"), length("h", "Altura", "Height", 9, 5, 36, "y", when="stand < 2"), length("bay", "Distância entre apoios", "Distance between supports", 4, 2.6, 9, step=0.05), ratio("tall", "Ponta dos arcos", "Point of the arches", 1.3, 1, 1.5),
      length("rib", "Largura dos arcos", "Width of the arches", 0.42, 0.26, 0.9), choice("form", "Desenho", "Pattern", "four", ("four", "Quatro panos", "Four parts"), ("six", "Seis panos", "Six parts"), ("star", "Estrela", "Star")),
      choice("stand", "Apoio", "Stands on", "shafts", ("shafts", "Feixes de colunas", "Clusters of shafts"), ("corbels", "Mísulas na parede", "Corbels on the wall"), ("none", "Nada: para as suas paredes", "Nothing: for your own walls")), switch("lamp", "Luzes sobre os capitéis", "Lights on the capitals", False),
      WEB("vault_stone_grey"), STONE("rib_stone_grey", "Nervuras e colunas", "Ribs and shafts"), stuff("carving", "Pedra entalhada", "Carved stone", "carved_grey", "carved stone", "stand < 2")],
-    [rib_parts(), supports(), rib_backs(), bosses(), spots()], rib_let, over=0.05, loose=True, lights=[dict(at=["(i % 2 == 0 ? 1 : -1) * (gx - 1.7 * bt)", "spring + 0.35", LIT["at"][2]], lumens="2900 * max(1, gx * lz / 7)", kelvin=5000, count=LIT["count"], when="lamp")], facts=[fact("bays", "Tramos", "Bays", "nv"), fact("spring", "Altura do nascimento", "Height of the springing", "spring", "m")])
+    [rib_parts(), supports(), rib_backs(), bosses(), spots()], rib_let, over="form == 2 ? 0.05 + 0.4 * bs : 0.05", loose=True, lights=[dict(at=["(i % 2 == 0 ? 1 : -1) * (gx - 1.7 * bt)", "spring + 0.35", LIT["at"][2]], lumens="2200 * max(1, gx * lz / 7)", kelvin=5800, count=LIT["count"], when="lamp")], facts=[fact("bays", "Tramos", "Bays", "nv"), fact("spring", "Altura do nascimento", "Height of the springing", "spring", "m")])
 
-save(vault_groin, vault_rib)
+# ------------------------------------------------------------------ hyperbolic paraboloids of thin concrete: a flower of lobes, umbrellas on columns, a saddle on two points
+# The flower, in each lobe (r along its axis, s across it): y = y0 + a r^2 - b s^2. With s = c r tan(half) that is y0 + q(c) r^2, and the free edge lies in a plane that leans
+# out, r = r0 + m y, which gives r(c) in one step. The glass stands under it on a circle round the middle and takes its height from the same surface.
+FLOWER, UMBRELLA, SADDLE, GLAZED = "form == 0", "form == 1", "form == 2", "form == 0 && glazed"
+ROUND = (-1, -0.72, -0.38, 0, 0.38, 0.72, 1)
+steep = lambda c: f"(fa - {num(c * c)} * fb)" if c else "fa"
+reach = lambda c: f"reach{ROUND.index(abs(c)) - 3}"
+# the glass: `t` from -1 to 1 along its line, which begins and ends in the valleys where the shell is a hand high, and bulges a little outwards between them
+glass_r = lambda t: f"(re + bu * (1 - {t} * {t}))"
+over_glass = lambda t: f"y0 + fa * {glass_r(t)} * {glass_r(t)} - fk * sw * sw * {t} * {t}"
+glass_at = lambda t, o="o": (f"sw * {t} * cos({o}) + {glass_r(t)} * sin({o})", f"{glass_r(t)} * cos({o}) - sw * {t} * sin({o})")
+
+
+def pane(k):
+    """Which pane copy `k` is, and its four corners: `t` where its two uprights stand, `h` how high the shell is there."""
+    return dict(l=f"floor({k} / np)", f=f"{k} % np", o="360 * l / lobes", t0="2 * f / np - 1", t1="2 * (f + 1) / np - 1", h0=over_glass("t0"), h1=over_glass("t1"), way="f == (np - 1) / 2 && (l * dn) % lobes < dn ? 1 : 0", x0=glass_at("t0")[0], z0=glass_at("t0")[1], x1=glass_at("t1")[0], z1=glass_at("t1")[1])
+
+
+def flower():
+    net = [[f"{num(c * t)} * ft * {reach(c)}" if c * t else "0", f"y0 + {num(t * t)} * {steep(c)} * {reach(c)} * {reach(c)}" if t else "y0", f"{num(t)} * {reach(c)}" if t else "0"] for t in (0, 0.3, 0.6, 0.84, 1) for c in ROUND]
+    whole = dict(count="lobes", turn=[0, "360 * i / lobes", 0])
+    return [shell(7, net, "thick", [0, 0, 0], "concrete", ALL, steps=3, grain="y", hide="left right bottom", **whole),
+            box("0.8 * fs", 0.4, "1.15 * fs", ["ff * sin(o)", -0.02, "ff * cos(o)"], "concrete", ALL, let=dict(o="360 * (i + 0.5) / lobes"), count="lobes", turn=[0, "o", 0], taper=0.62, round=0.02)]
+
+
+def glass_front():
+    """Flat panes between uprights under every lobe, level bars from upright to upright or as far as the shell lets them, two leaves of a door in the middle pane."""
+    bars = dict(j="floor(i / nl)", e="i % nl", **pane("j"), yl="e == 0 ? 0.03 : e * rows_", ta="h0 >= yl ? 0 : (yl - h0) / max(h1 - h0, 0.0001)", tb="h1 >= yl ? 1 : (h0 - yl) / max(h0 - h1, 0.0001)",
+                xa="x0 + (x1 - x0) * ta", za="z0 + (z1 - z0) * ta", xb="x0 + (x1 - x0) * tb", zb="z0 + (z1 - z0) * tb")
+    parts = [
+        sheet(0.012, [["x0", "low", "z0"], ["x1", "low", "z1"], ["x1", "max(h1, low) + 0.05", "z1"], ["x0", "max(h0, low) + 0.05", "z0"]], [0, 0, 0], "glass", MID, let={**pane("i"), "low": "way ? dh + 0.06 : 0.05"}, count="np * lobes", when="max(h0, h1) > low + 0.05"),
+        box(0.055, "tall_ + 0.05", 0.13, [glass_at("t")[0], 0, glass_at("t")[1]], "frame", MID, let=dict(t="2 * (i % (np + 1)) / np - 1", o="360 * floor(i / (np + 1)) / lobes", tall_=over_glass("t")), count="(np + 1) * lobes", turn=[0, "o + atan2(2 * bu * t, sw)", 0], hide="top bottom", when="i % (np + 1) > 0"),
+        box("max(0.001, sqrt((xb - xa) * (xb - xa) + (zb - za) * (zb - za)))", 0.05, 0.1, ["(xa + xb) / 2", "yl - 0.025", "(za + zb) / 2"], "frame", MID, let=bars, count="np * lobes * nl", turn=[0, "atan2(xb - xa, zb - za) - 90", 0], hide="left right", when="max(h0, h1) > yl + 0.03 && tb - ta > 0.02 && !(e == 0 && way)"),
+        shell(5, [[f"{num(k)} * sw" if k else "0", over_glass(num(k)) if up else "0", glass_r(num(k))] for up in (0, 1) for k in (-1, -0.5, 0, 0.5, 1)], 0.05, [0, 0, 0], "glass", FAR, count="lobes", turn=[0, "360 * i / lobes", 0], flat=True, hide="back left right top bottom")]
+    side = "(i % 2 == 0 ? -1 : 1)"
+
+    def bit(u, y, w_, h_, deep, m="frame", n=1, v="0", lv=MID, **k):
+        """A piece of a door: `u` along the pane, `v` out of it; `n` of them to each door."""
+        o = f"(360 * ceil(floor(i / {n}) * lobes / max(dn, 1)) / lobes)"
+        return box(w_, h_, deep, [f"(rd + {v}) * sin{o} + ({u}) * cos{o}", y, f"(rd + {v}) * cos{o} - ({u}) * sin{o}"], m, lv, count=f"dn * {n}", turn=[0, o, 0], **k)
+    leaf = dict(moves="door", n=2)
+    parts += [bit(f"{side} * (dw / 2 + 0.03)", "0", 0.06, "dh + 0.06", 0.15, n=2, round=0.003), bit("0", "dh", "dw + 0.12", 0.07, 0.15, round=0.003),
+              bit(f"{side} * dw / 4", 0.09, "dw / 2 - 0.09", "dh - 0.17", 0.012, "glass", **leaf), bit(f"{side} * dw / 4", 0.012, "dw / 2 - 0.008", 0.1, 0.045, **leaf), bit(f"{side} * dw / 4", "dh - 0.1", "dw / 2 - 0.008", 0.09, 0.045, **leaf),
+              bit("(i % 4 < 2 ? -1 : 1) * dw / 4 + (i % 2 == 0 ? -1 : 1) * (dw / 4 - 0.034)", 0.012, 0.06, "dh - 0.022", 0.045, n=4, moves="door"), bit(f"{side} * 0.09", 0.75, 0.024, 0.6, 0.024, "steel_satin", v="0.055", lv=NEAR, **leaf)]
+    return parts
+
+
+def umbrellas():
+    """Four saddles each, low over the column and level all round; the rain runs down inside the column."""
+    n, at = "nux * nuz", ["-w / 2 + ux * (2 * (i % nux) + 1)", 0, "-d / 2 + uz * (2 * floor(i / nux) + 1)"]
+    twice = [a.replace("i % nux", "floor(i / 2) % nux").replace("floor(i / nux)", "floor(floor(i / 2) / nux)") if isinstance(a, str) else a for a in at]
+    a, b = "(ux - 0.01)", "(uz - 0.01)"
+    k = dict(count=f"2 * {n}", turn=[0, "180 * (i % 2)", 0], grain="x")
+    return [shell(2, [[0, "yu", 0], [a, "yh", 0], [0, "yh", b], [a, "yh", b]], "thick", twice, "concrete", ALL, steps=5, hide="left bottom", **k), shell(2, [[0, "yh", f"-1 * {b}"], [a, "yh", f"-1 * {b}"], [0, "yu", 0], [a, "yh", 0]], "thick", twice, "concrete", ALL, steps=5, hide="left top", **k),
+            # the edge turned up all round
+            box(f"2 * {a}", "0.16 + thick", 0.12, [twice[0], "yh - 0.01", f"{twice[2]} + (i % 2 == 0 ? 1 : -1) * ({b} - 0.06)"], "concrete", MID, count=f"2 * {n}", round=0.012), box(0.12, "0.16 + thick", f"2 * {b} - 0.24", [f"{twice[0]} + (i % 2 == 0 ? 1 : -1) * ({a} - 0.06)", "yh - 0.01", twice[2]], "concrete", MID, count=f"2 * {n}", round=0.012),
+            skin([[0, 0, 0], [0, "0.6 * yu", 0], [0, "yu - 1.1 * cw", 0], [0, "yu + 0.02", 0]], [["0.62 * cw", "0.62 * cw"], ["0.5 * cw", "0.5 * cw"], ["0.52 * cw", "0.52 * cw"], ["1.05 * cw", "1.05 * cw"]], at, "concrete", ALL, count=n, square=0.92, around=16, steps=4, hide="top bottom"),
+            box("1.9 * cw", 0.12, "1.9 * cw", at, "concrete", MID, count=n, round=0.02)]
+
+
+def saddle():
+    """One sheet of straight lines between four corners, two on the ground and two in the air, its edges stiffened."""
+    x, z, hi = "(w / 2 - 0.5 * eb)", "(d / 2 - 0.5 * eb)", "(h - thick - 0.25 * eb)"
+    low, a = "0.55", lambda sx, y, sz: [f"{sx} * {x}", y, f"{sz} * {z}"]
+    corners = [a(-1, hi, -1), a(1, low, -1), a(-1, low, 1), a(1, hi, 1)]
+    edge = lambda p, q: tube("0.5 * eb", [corners[p], corners[q]], [0, "0.5 * thick", 0], "concrete", ALL, section="flat", thick="thick + 0.24 * eb")
+    return [shell(2, corners, "thick", [0, 0, 0], "concrete", ALL, steps=8, grain="x", hide="left right top bottom"), [edge(*q) for q in ((0, 1), (1, 3), (3, 2), (2, 0))],
+            box("2.4 * eb", 1.0, "2.4 * eb", [f"(i == 0 ? 1 : -1) * ({x} - 0.7 * eb)", -0.05, f"(i == 0 ? -1 : 1) * ({z} - 0.7 * eb)"], "concrete", ALL, count=2, round=0.025, taper=1.0)]
+
+
+shell_hypar = recipe("shell_hypar", "Hyperbolic paraboloid shell", M + "flowers of eight lobes of 20 to 45 m across and 6 to 13 m high in concrete of 4 to 12 cm; umbrellas of 6 to 14 m a side on one column of 4 to 8 m; saddles of 10 to 30 m on two points",
+    ["w", "h", "form == 0 ? w : d"],
+    [choice("form", "Forma", "Form", "flower", ("flower", "Flor de lóbulos", "Flower of lobes"), ("umbrella", "Guarda-chuvas", "Umbrellas"), ("saddle", "Sela sobre dois pontos", "Saddle on two points")),
+     length("w", "Largura", "Width", 20, 7, 48, "x"), length("d", "Comprimento", "Length", 16, 6, 48, "z", when="form > 0"), length("h", "Altura", "Height", 7.5, 3.6, 18, "y"), count("lobes", "Lóbulos", "Lobes", 8, 4, 12, FLOWER), angle("lean", "Quanto as bordas se inclinam para fora", "How far the edges lean out", 22, 0, 40, FLOWER),
+     ratio("waist", "Altura do meio", "Height of the middle", 0.45, 0.3, 0.8, "form < 2"), length("module", "Lado de cada guarda-chuva", "Side of each umbrella", 8, 5, 16, step=0.1, when=UMBRELLA), length("thick", "Espessura da casca", "Thickness of the shell", 0.12, 0.06, 0.25),
+     switch("glazed", "Vidro sob os lóbulos", "Glass under the lobes", True, FLOWER), count("doors", "Portas", "Doors", 2, 0, 12, GLAZED), stuff("concrete", "Concreto", "Concrete", "concrete_boarded_white", "stone wall plaster"), stuff("glass", "Vidro", "Glass", "glass_deep", "glass", GLAZED), stuff("frame", "Caixilhos", "Frames", "graphite", "metal paint", GLAZED)],
+    [on(FLOWER, flower()), on(GLAZED, glass_front()), on(UMBRELLA, umbrellas()), on(SADDLE, saddle())],
+    dict(ht="h - thick", rt="w / 2 - 0.02", half="180 / lobes", ft="tan(half)", fm="min(tan(lean), 0.42 * rt / ht)", r0="rt - fm * ht", y0="waist * ht", sk="0.04 * ht + 0.25", rf="r0 - fm * sk", fa="(ht - y0) / (rt * rt)", fb="fa + (y0 + sk) / (rf * rf)", fk="fb / (ft * ft)", fc="r0 + fm * y0",
+         **{f"reach{k}": f"2 * fc / (1 + sqrt(1 - 4 * fm * {steep(c)} * fc))" for k, c in enumerate(ROUND[3:])}, ff="rf / cos(half)", fs="clamp(0.075 * w, 0.5, 1.7)",
+         re="rf * sqrt((y0 - 0.06) / (y0 + sk))", sw="re * ft", bu="min(re * (1 / cos(half) - 1), 0.4 * (rt - re))", np="2 * max(1, floor(sw / 1.45)) + 1", ym="y0 + fa * (re + bu) * (re + bu)",
+         dn="glazed ? min(doors, lobes) : 0", dh="min(2.3, 0.72 * ym)", rows_="max(dh + 0.085, ym / 5)", nl="1 + min(4, floor((ym - 0.25) / rows_))", rd="re + bu * (1 - 1 / (np * np))", dw="min(1.8, 2 * sw / np - 0.2)",
+         nux="max(1, round(w / module))", nuz="max(1, round(d / module))", ux="w / nux / 2", uz="d / nuz / 2", yh="h - thick - 0.17", yu="yh - max(0.25, min((1 - waist) * 0.55 * yh, 0.42 * min(ux, uz)))", cw="clamp(0.07 * min(ux, uz) + 0.2, 0.32, 0.8)", eb="clamp(0.022 * max(w, d), 0.22, 0.6)"),
+    moving=[dict(id="door", name=two("Portas", "Doors"), kind="hinge", axis=[0, 1, 0], at=[f"rd * {f}(360 * ceil(floor(i / 2) * lobes / max(dn, 1)) / lobes) {s} (i % 2 == 0 ? -1 : 1) * dw / 2 * {g}(360 * ceil(floor(i / 2) * lobes / max(dn, 1)) / lobes)" if f else 0 for f, s, g in (("sin", "+", "cos"), (None, "", ""), ("cos", "-", "sin"))], each="2 * dn", open="i % 2 == 0 ? -88 : 88", seconds=1.2, when=FLOWER)],
+    below="form == 0 ? sk + 0.1 : 0.06", over=0.06, loose=True, facts=[fact("area", "Área coberta", "Area covered", "form == 0 ? 3.1416 * ff * ff : w * d", "m2")])
+
+save(vault_groin, vault_rib, shell_hypar)

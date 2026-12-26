@@ -356,30 +356,35 @@ def border(g, x0, y0, x1, y1, wide, ground, flowers, leaves, stem):
 
 
 def panels():
-    """A whole panel, 0.7 x 1.4 m: two borders, a field that ends in a cusped arch, a pointed medallion in its middle with a finial above and below, corners."""
-    w, h, k = 0.7, 1.4, 2200
-    g = field(w, h, 21, "#2a5fc4", 5, 9, 0.066, k, True)
+    panel("tile_panel", 0.7, 1.4, 1.0, (1024, 2048))
+    panel("tile_panel_low", 1.0, 1.32, 1.12, (1280, 1690))
+
+
+def panel(name, w, h, big, size):
+    """A whole panel: two borders, a field that ends in a cusped arch, a pointed medallion in its middle with a finial above and below, corners."""
+    k, mid = 2200, h * 0.57
+    g = field(w, h, 21, "#2a5fc4", round(w / 0.14), round(h / 0.155), 0.066, k, True)
     g.im = mirrored(g.im)
     g.d = ImageDraw.Draw(g.im)
-    top = field(w, h, 22, "#4a9f95", 6, 11, 0.056, k, True)
+    top = field(w, h, 22, "#4a9f95", round(w / 0.117), round(h / 0.127), 0.056, k, True)
     top.im = mirrored(top.im)
     a, b = 0.105, w - 0.105  # the field between the borders
     m, half = w / 2, (b - a) / 2
     arch = [(a, 0.60), (a, 0.40)] + [(m - half * (1 - s) + (0.016 * abs(math.sin(5 * math.pi * s)) * (1 - s)), 0.40 - 0.25 * math.sin(math.pi / 2 * s ** 0.8) - 0.012 * abs(math.sin(5 * math.pi * s))) for s in np.linspace(0, 1, 60)]
     arch += [(2 * m - x, y) for x, y in arch[::-1]]
     paste(g, top, [(a, 0.105), (b, 0.105)] + arch[::-1], w=0.0036)
-    inner = field(w, h, 23, "#c99a3c", 7, 13, 0.046, k, True)
+    inner = field(w, h, 23, "#c99a3c", round(w / 0.100), round(h / 0.108), 0.046, k, True)
     inner.im = mirrored(inner.im)
-    navy = field(w, h, 24, "#173a86", 6, 11, 0.055, k, True)
+    navy = field(w, h, 24, "#173a86", round(w / 0.117), round(h / 0.127), 0.055, k, True)
     navy.im = mirrored(navy.im)
-    drop = lambda f, cy: [(m + 0.125 * f * math.sin(v) * (1 - 0.10 * abs(math.cos(4 * v))), cy - 0.215 * f * math.cos(v) * (1 + 0.16 * math.cos(v) ** 8) * (1 - 0.06 * abs(math.sin(4 * v)))) for v in np.linspace(0, 2 * math.pi, 181)[:-1]]
-    for cy, f in ((0.80 - 0.275, 0.24), (0.80 + 0.275, 0.24)):
+    drop = lambda f, cy: [(m + 0.125 * big * f * math.sin(v) * (1 - 0.10 * abs(math.cos(4 * v))), cy - 0.215 * big * f * math.cos(v) * (1 + 0.16 * math.cos(v) ** 8) * (1 - 0.06 * abs(math.sin(4 * v)))) for v in np.linspace(0, 2 * math.pi, 181)[:-1]]
+    for cy, f in ((mid - 0.275 * big, 0.24), (mid + 0.275 * big, 0.24)):
         paste(g, inner, drop(f, cy), w=0.0026)
-    sky = field(w, h, 25, "#3fa3a6", 7, 13, 0.046, k, True)
+    sky = field(w, h, 25, "#3fa3a6", round(w / 0.100), round(h / 0.108), 0.046, k, True)
     sky.im = mirrored(sky.im)
-    paste(g, sky, drop(1.0, 0.80), w=0.0036)
-    paste(g, navy, drop(0.66, 0.80), w=0.003)
-    paste(g, inner, drop(0.32, 0.80), w=0.0026)
+    paste(g, sky, drop(1.0, mid), w=0.0036)
+    paste(g, navy, drop(0.66, mid), w=0.003)
+    paste(g, inner, drop(0.32, mid), w=0.0026)
     for x in (a, b):
         paste(g, inner, [(min(max(px, a), b), py) for px, py in scallop(x, h - 0.105, 0.12, 0.12, 8)], w=0.003)
     border(g, 0.012, 0.012, w - 0.012, h - 0.012, 0.062, "#ddd2a8", [("6", ["#2a5fc4"], OCHRE), ("5", ROSE, MILK), ("lotus", ["#2a5fc4"], OCHRE)], LEAFY, "#3a6a8a")
@@ -387,7 +392,7 @@ def panels():
     g.im = mirrored(g.im)
     g.d = ImageDraw.Draw(g.im)
     g.d.rectangle((0, 0, g.w - 1, g.h_ - 1), outline="#e9e3cf", width=round(0.009 * k))
-    keep_card(g.tiles(0.175, 0.045).im, "tile_panel", (1024, 2048), 220)
+    keep_card(g.tiles(0.175, 0.045).im, name, size, 220)
 
 
 def frieze():
@@ -420,18 +425,18 @@ def rays():
     """What the half shell is lined with: one gore, 0.2 m wide at its foot; a net of pointed ovals, a flower in each, ochre and brown on night blue."""
     n, k = 0.2, 10000
     g = Web(n, n, k, "#14204a", 41)
-    rows = 6
+    rows = 4
     for j in range(rows):
-        for i in range(2):
-            x, y = (i + (0.5 if j % 2 else 0.0)) * n / 2, (j + 0.5) * n / rows
-            rx, ry = n / 4 * 0.94, n / rows * 0.94
+        for i in range(4):
+            x, y = (i + (0.5 if j % 2 else 0.0)) * n / 4, (j + 0.5) * n / rows
+            rx, ry = n / 8 * 0.94, n / rows * 0.94
             oval = lambda f: [(x + rx * f * math.sin(v) * abs(math.sin(v)) ** 0.25, y - ry * f * math.cos(v)) for v in np.linspace(0, 2 * math.pi, 49)[:-1]]
             g.poly(oval(1.0), OCHRE, INK, 0.0008)
             g.poly(oval(0.86), ["#7a4a24", "#1f3f8a"][(i + j) % 2], INK, 0.0006)
             for s in (-1, 1):
-                g.leaf(x, y + ry * 0.55, ry * 0.8, ry * 0.3, -math.pi / 2 + s * 0.75, SKY, -0.3 * s)
-            g.round_(x, y - ry * 0.05, ry * 0.42, 6, MILK, ROSE)
-            g.disc(x, y - ry * 0.68, ry * 0.12, OCHRE)
+                g.leaf(x, y + ry * 0.62, ry * 0.52, ry * 0.2, -math.pi / 2 + s * 0.6, SKY, -0.3 * s)
+            g.round_(x, y - ry * 0.05, rx * 0.62, 6, MILK, ROSE)
+            g.disc(x, y - ry * 0.68, rx * 0.16, OCHRE)
     tilework("arabesque_rays", g.im, size=(1024, 1024))
 
 

@@ -124,7 +124,31 @@ def save(name, c, n, rough, ao):
     print(name, np.round(c.mean((0, 1)), 3))
 
 
+def inlay():
+    """Bands of small stones let into white marble: lozenges of green with a rose heart, little crosses between them. Two by two to a picture, a lozenge at its corner."""
+    if ONLY and "monument_inlay" not in ONLY:
+        return
+    from PIL import ImageDraw
+    rng, white, green, rose = np.random.default_rng(61), "#d8cfbd", "#33483b", "#9a6256"
+    im = Image.new("RGB", (S, S), white)
+    d, q = ImageDraw.Draw(im), S / 2
+    for i in range(-1, 3):
+        for j in range(-1, 3):
+            x, y = i * q, j * q
+            z = lambda r, c: d.polygon([(x + r, y), (x, y + r), (x - r, y), (x, y - r)], fill=c)
+            z(q * 0.47, green), z(q * 0.36, white), z(q * 0.30, green if (i + j) % 2 else rose), z(q * 0.13, white)
+            u, v, a, b = x + q / 2, y + q / 2, q * 0.17, q * 0.05
+            d.rectangle((u - a, v - b, u + a, v + b), fill=rose), d.rectangle((u - b, v - a, u + b, v + a), fill=rose)
+    c = lin(np.asarray(im, np.float32) / 255) * 0.5 * np.clip(1 + 0.07 * band(rng, 5, 40) + 0.05 * band(rng, 40, 300), 0.6, 1.4)[..., None]
+    small = lambda a: a.reshape(S // 4, 4, S // 4, 4, 3).mean((1, 3))
+    flat = np.ones((S, S, 1)) * np.array([[[0.5, 0.5, 1.0]]])
+    for tag, a in (("colour", srgb(small(c))), ("normal", small(flat)), ("orm", small(np.dstack([np.ones((S, S)), 0.5 + 0.03 * band(rng, 5, 60), np.ones((S, S))])))):
+        Image.fromarray(np.uint8(np.clip(a, 0, 1) * 255 + 0.5)).save(os.path.join(OUT, f"monument_inlay_{tag}.jpg"), quality=90, optimize=True)
+    print("monument_inlay")
+
+
 if __name__ == "__main__":
+    inlay()
     masonry("monument_ashlar", 3.6, (0.27, 0.42), (0.42, 0.95), 0.005, 0.020, 5, even=0.75)        # Bodiam: squared stone, no two courses alike
     masonry("monument_blocks", 4.0, (0.30, 0.37), (0.42, 0.78), 0.005, 0.024, 11, tone=0.12, hue=0.022, stain=0.16, pits=0.007, wander=0.003, even=0.0, broad=(150, 900), small=0.45, streak=2.0, runs=1.15)  # Chichen Itza: level courses, and streaks that run down from the cornice at the upper edge
     masonry("monument_cornice", 2.0, (0.5, 0.5), (0.20, 0.42), 0.006, 0.026, 23, tone=0.12, hue=0.022, stain=0.72, pits=0.007, wander=0.003, even=0.3, equal=4, top=2.6, small=0.6, streak=3.0)  # upright stones of half a metre, black where the rain stands on them

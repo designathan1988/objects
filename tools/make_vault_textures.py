@@ -3,6 +3,7 @@ vault_courses   the web of a vault: small stones laid in courses, no two alike i
 vault_stones    a rib or an arch: stones one after another. u runs along the arch (tile_m 2.0: five stones of about 40 cm).
 vault_plaster   old lime plaster (tile_m 4.8): clouds, repairs, stains, hair cracks; darkest along v = 0, where a web laid with `fit` has its crease.
 worn_stone      dressed stone worn by hands and damp (tile_m 2.4): so uneven in tone that no two stones cut from it are alike.
+board_marks     concrete with the marks of its boards (tile_m 2.4: twenty boards), which run along u.
 Neutral: mean 0.5 in linear light; seamless both ways."""
 import os
 import sys
@@ -152,7 +153,24 @@ def worn_stone():
     write("worn_stone", tinted(tone * (1 - 0.85 * np.clip(pits, 0, 1)), warm), 0.5 + 0.22 * mid + 0.16 * fine + 0.06 * grit + 0.14 * marks - 0.9 * pits, metres, 0.011, 1 - 0.5 * np.clip(pits, 0, 1), 0.5 + 0.03 * fine)
 
 
+def board_marks():
+    """Concrete as it came from between boards of 10 to 14 cm: a hair of a fin between two boards, the grain of the wood pressed into it, each board a little lighter or darker,
+    a few pin holes. The boards run along u."""
+    rng, metres, many = np.random.default_rng(8), 2.4, 20
+    wide = rng.uniform(0.82, 1.18, many)
+    cut = np.concatenate([[0], np.cumsum(wide) / wide.sum()])
+    v = (V + 0.0006 * noise(rng, 6, 9)) % 1
+    board = np.clip(np.searchsorted(cut, v, side="right") - 1, 0, many - 1)
+    far = np.minimum(v - cut[board], cut[board + 1] - v) * metres
+    grain = noise(rng, 200, 5) * 0.6 + noise(rng, 340, 9) * 0.4
+    fine, grit, big = noise(rng, 90, 90), noise(rng, 330, 330), layered(rng, 3, 0.5, 5)
+    fin = np.exp(-(far / 0.0028) ** 2) * (0.6 + 0.4 * noise(rng, 30, 12))
+    pins = np.clip(noise(rng, 190, 190) * noise(rng, 40, 40) - 0.46, 0, 1)
+    tone = 1 + 0.035 * rng.normal(0, 1, many)[board] + 0.06 * big + 0.025 * grain + 0.02 * fine + 0.018 * grit - 0.07 * np.exp(-(far / 0.006) ** 2)
+    write("board_marks", tone * (1 - 0.8 * pins), 0.4 + 0.5 * fin + 0.09 * rng.uniform(-1, 1, many)[board] + 0.1 * grain + 0.03 * grit - 0.6 * pins, metres, 0.006, 1 - 0.4 * pins, 0.5 + 0.03 * fine)
+
+
 if __name__ == "__main__":
-    every = dict(vault_courses=vault_courses, vault_stones=vault_stones, vault_plaster=vault_plaster, worn_stone=worn_stone)
+    every = dict(vault_courses=vault_courses, vault_stones=vault_stones, vault_plaster=vault_plaster, worn_stone=worn_stone, board_marks=board_marks)
     for name in sys.argv[1:] or every:
         every[name]()

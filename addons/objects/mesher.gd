@@ -173,8 +173,9 @@ func _lay(s: _Skin, b: Bucket, place: Transform3D, is_turned: bool, p: ObjectRec
 	b.position.append_array(positions)
 	var normals: PackedVector3Array = Transform3D(place.basis, Vector3.ZERO) * s.normal if is_turned else s.normal
 	b.normal.append_array(normals)
+	var own: PackedInt32Array = s.index
 	if c.joined: # its texture is taken from where it stands, so that its neighbours carry it on
-		_join(b, positions, normals, c.grain)
+		own = _join(b, positions, normals, c.grain, s.index, first)
 	else:
 		if c.fit or c.shape == &"card":
 			b.uv.append_array(s.uv)
@@ -191,38 +192,69 @@ func _lay(s: _Skin, b: Bucket, place: Transform3D, is_turned: bool, p: ObjectRec
 		else:
 			b.tangent.append_array(s.tangent)
 	if first == 0:
-		b.index = s.index.duplicate()
+		b.index = own.duplicate()
 		return
-	var indices: PackedInt32Array = s.index.duplicate()
+	var indices: PackedInt32Array = own.duplicate()
 	for k: int in indices.size():
 		indices[k] += first
 	b.index.append_array(indices)
 
 
-func _join(b: Bucket, positions: PackedVector3Array, normals: PackedVector3Array, grain: StringName) -> void:
-	var first: int = b.uv.size()
-	var _error: int = b.uv.resize(first + positions.size())
-	_error = b.tangent.resize(first + positions.size())
+## Lays a joined texture on, and gives the triangles, whose corners may be new: a joined texture is laid on from one side for the whole of a
+## triangle, so where its corners look different ways it gets corners of its own.
+func _join(b: Bucket, positions: PackedVector3Array, normals: PackedVector3Array, grain: StringName, index: PackedInt32Array, first: int) -> PackedInt32Array:
+	var sides: PackedByteArray = PackedByteArray()
+	var _error: int = sides.resize(positions.size())
+	for k: int in positions.size():
+		sides[k] = _looks(normals[k], 0.0)
+	var out: PackedInt32Array = index.duplicate()
+	var laid: PackedByteArray = sides.duplicate()
+	for k: int in range(0, index.size() - 2, 3):
+		var x: int = index[k]
+		var y: int = index[k + 1]
+		var z: int = index[k + 2]
+		if sides[x] == sides[y] and sides[y] == sides[z]:
+			continue
+		var n: Vector3 = (positions[y] - positions[x]).cross(positions[z] - positions[x])
+		var side: int = _looks(n.normalized(), 1e-3) if n.length_squared() > 1e-20 else sides[x]
+		for i: int in 3:
+			var old: int = index[k + i]
+			if sides[old] != side:
+				out[k + i] = b.position.size() - first
+				var _full: bool = b.position.append(positions[old])
+				_full = b.normal.append(normals[old])
+				_full = laid.append(side)
+	var from: int = b.uv.size()
+	_error = b.uv.resize(from + laid.size())
+	_error = b.tangent.resize(from + laid.size())
 	var uvs: PackedVector2Array = b.uv
 	var tangents: PackedVector4Array = b.tangent
-	for k: int in positions.size():
-		var q: Vector3 = positions[k]
-		var n: Vector3 = normals[k]
-		var a: Vector3 = n.abs()
+	for k: int in laid.size():
+		var q: Vector3 = b.position[first + k]
+		var n: Vector3 = b.normal[first + k]
 		var u: Vector3 = Vector3.RIGHT
 		var v: Vector3 = Vector3.UP
-		if a.x >= a.y and a.x >= a.z:
+		if laid[k] == 0:
 			u = Vector3.UP if grain == &"y" else Vector3.BACK
 			v = Vector3.BACK if grain == &"y" else Vector3.UP
-		elif a.y >= a.z:
+		elif laid[k] == 1:
 			u = Vector3.BACK if grain == &"z" else Vector3.RIGHT
 			v = Vector3.RIGHT if grain == &"z" else Vector3.BACK
 		elif grain == &"y":
 			u = Vector3.UP
 			v = Vector3.RIGHT
-		uvs[first + k] = Vector2(q.dot(u), -q.dot(v))
+		uvs[from + k] = Vector2(q.dot(u), -q.dot(v))
 		var t: Vector3 = _along(u, n)
-		tangents[first + k] = Vector4(t.x, t.y, t.z, 1.0 if n.cross(u).dot(v) >= 0.0 else -1.0)
+		tangents[from + k] = Vector4(t.x, t.y, t.z, 1.0 if n.cross(u).dot(v) >= 0.0 else -1.0)
+	return out
+
+
+## Which way a face looks most: along x (0), y or z. `even`: how much it may look another way and still count as the first of them.
+static func _looks(n: Vector3, even: float) -> int:
+	var a: Vector3 = n.abs()
+	if a.x + even >= a.y + even and a.x + even >= a.z:
+		return 0
+	return 1 if a.y + even >= a.z else 2
 
 
 # ---------------------------------------------------------------- drawing
