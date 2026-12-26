@@ -71,12 +71,12 @@ enum class List : std::uint8_t { parts, corner, end };  // a run has its own par
 
 // ---------------------------------------------------------------- what is given back
 
-enum class Shape : std::uint8_t { box, cyl, ball, puff, prism, lathe, tube, sheet, card, skin };
+enum class Shape : std::uint8_t { box, cyl, ball, puff, prism, lathe, tube, sheet, card, skin, shell };
 enum class Side : std::uint8_t { left, right, bottom, top, back, front, none };
 enum class Grain : std::uint8_t { none, x, y, z, other };
 enum class Section : std::uint8_t { round, square, flat };
 enum class Today : std::uint8_t { always, skip, only };
-enum Given : std::uint16_t { kRadius = 1, kBend = 2, kSag = 4, kThick = 8, kSweep = 16, kTaper = 32, kBow = 64, kCrown = 128, kSeam = 256, kOval = 512, kFolds = 1024, kSquare = 2048, kCup = 4096, kSteps = 8192, kAround = 16384, kTwist = 32768 };
+enum Given : std::uint32_t { kRadius = 1, kBend = 2, kSag = 4, kThick = 8, kSweep = 16, kTaper = 32, kBow = 64, kCrown = 128, kSeam = 256, kOval = 512, kFolds = 1024, kSquare = 2048, kCup = 4096, kSteps = 8192, kAround = 16384, kTwist = 32768, kAcross = 65536 };
 
 /// A colour laid on a box's front, between four shares of its width and height: x0, y0, x1, y1.
 struct Label {
@@ -94,6 +94,7 @@ struct Part {
   double round = 0;
   double radius = 0, bend = 0, sag = 0, thick = 0, sweep = 360, taper = 1, bow = 0, crown = 0, seam = 0, oval = 1;
   double folds = 0, square = 0, cup = 0, steps = 4, around = 0, twist = 0;  // of a skin
+  double across = 0;  // of a shell: how many points of its path make a row
   std::span<const Row> points;
   std::span<const Vec> path;
   std::span<const std::span<const Row>> holes;
@@ -101,7 +102,7 @@ struct Part {
   const Label* label = nullptr;
   const std::array<int, 6>* faces = nullptr;  // a material for each Side, or -1
   std::string_view moves, picture;  // empty when it has none
-  std::uint16_t given = 0;  // which of radius ... twist the recipe says (enum Given); the others hold what stands for "not said"
+  std::uint32_t given = 0;  // which of radius ... across the recipe says (enum Given); the others hold what stands for "not said"
   Shape shape = Shape::box;
   Grain grain = Grain::none;
   Section section = Section::round;
@@ -291,6 +292,14 @@ struct SkinRow {
 int skinned(const Part& p, int level, std::vector<SkinRow>& rows);
 Vec on_skin(const Part& p, const SkinRow& row, double turn, int folds);  // the point at `turn` radians: 0 across, a quarter in front
 int skin_folds(const Part& p);
+
+/// A smooth surface through a net of points (recipe.py `shelled`), row after row: its points, normals, ways across and ways up.
+struct Net {
+  std::size_t rows = 0, wide = 0;
+  bool around = false, along = false;  // whether a row goes round, and whether the rows do
+  std::vector<Vec> at, normal, over, up;
+};
+bool shelled(const Part& p, int level, Net& out);  // false when its path is no net of `across` points a row
 
 bool ring(std::span<const Vec> path);  // whether it ends where it begins
 /// A tube's path with its corners bent. False when a bend stands between two points in one place.

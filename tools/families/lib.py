@@ -92,6 +92,7 @@ lathe = lambda points, at, material, levels=MID, **k: part("lathe", material, le
 tube = lambda r, path, at, material, levels=MID, **k: part("tube", material, levels, at, radius=r, path=path, **k)
 sheet = lambda thick, points, at, material, levels=MID, **k: part("sheet", material, levels, at, size=[thick], points=points, flat=True if "sag" not in k else None, **k)
 skin = lambda path, rings, at, material, levels=MID, **k: part("skin", material, levels, at, path=path, points=rings, **k)  # a body through rings: limbs, leaves, cloth (docs/HOW_TO_ADD.md, section 4)
+shell = lambda across, path, thick, at, material, levels=MID, **k: part("shell", material, levels, at, size=[thick], across=across, path=path, **k)  # a curved surface through a net of points, row after row (docs/HOW_TO_ADD.md, section 4)
 bar = lambda r, path, at, material, levels=MID, **k: tube(r, path, at, material, levels, section="square", **k)
 
 

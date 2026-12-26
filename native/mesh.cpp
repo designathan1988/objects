@@ -276,7 +276,7 @@ class Mesh::Maker {
   /// they were before they were turned and moved, so that not a decimal changes.
   static bool alike(const Part& a, const Part& b) {
     return a.part == b.part && a.size == b.size && a.round == b.round && a.radius == b.radius && a.bend == b.bend && a.sag == b.sag && a.thick == b.thick && a.sweep == b.sweep && a.oval == b.oval &&
-           a.taper == b.taper && a.bow == b.bow && a.crown == b.crown && a.seam == b.seam && a.folds == b.folds && a.square == b.square && a.cup == b.cup && a.steps == b.steps && a.around == b.around && a.twist == b.twist && a.points.data() == b.points.data() && a.path.data() == b.path.data() && a.holes.data() == b.holes.data();
+           a.taper == b.taper && a.bow == b.bow && a.crown == b.crown && a.seam == b.seam && a.folds == b.folds && a.square == b.square && a.cup == b.cup && a.steps == b.steps && a.around == b.around && a.twist == b.twist && a.across == b.across && a.points.data() == b.points.data() && a.path.data() == b.path.data() && a.holes.data() == b.holes.data();
   }
   /// Whether a part is drawn in one piece, all of one material, and has more to it than a plain box or a card.
   static bool one_piece(const Part& p, int level) {
@@ -432,6 +432,7 @@ class Mesh::Maker {
       case Shape::lathe: lathe(p, level); return true;
       case Shape::tube: return p.points.empty() ? tube(p, level) : sweep(p, level);
       case Shape::skin: skin(p, level); return true;
+      case Shape::shell: shell(p, level); return true;
       case Shape::sheet: sheet(p, level); return true;
       case Shape::card: card(p); return true;
     }
@@ -1014,6 +1015,80 @@ class Mesh::Maker {
   }
   std::vector<SkinRow> skin_rows_;
   std::vector<Vec> skin_at_;
+
+  // ---------------------------------------------------------------- shell
+  /// A surface through a net of points: its front, its back a thickness behind it, and the rims between them. The texture is measured from the
+  /// middle of each row, and up each column.
+  void shell(const Part& p, int level) {
+    if (!shelled(p, level, net_)) return;
+    const std::size_t R = net_.rows, C = net_.wide, all = R * C, middle = C >> 1;
+    const double thick = p.size[0];
+    const bool turned = p.grain == Grain::y;
+    const std::vector<Vec>&P = net_.at, &N = net_.normal;
+    const auto far = [&](std::size_t a, std::size_t b) { return length(P[a][0] - P[b][0], P[a][1] - P[b][1], P[a][2] - P[b][2]); };
+    net_u_.assign(all, 0);
+    net_v_.assign(all, 0);
+    for (std::size_t r = 0; r < R; ++r) {
+      const std::size_t o = r * C;
+      for (std::size_t c = middle + 1; c < C; ++c) net_u_[o + c] = net_u_[o + c - 1] + far(o + c, o + c - 1);
+      for (std::size_t c = middle; c-- > 0;) net_u_[o + c] = net_u_[o + c + 1] - far(o + c, o + c + 1);
+      for (std::size_t c = 0; r && c < C; ++c) net_v_[o + c] = net_v_[o - C + c] + far(o + c, o - C + c);
+    }
+    open(p.material, 2 * (p.flat ? 4 * (R - 1) * (C - 1) : all) + 4 * (R + C), 12 * (R - 1) * (C - 1) + 12 * (R + C));
+    const auto put = [&](std::size_t k, double back, const Vec& n, double way, double u, double v) {
+      vertex(Vec{P[k][0] - N[k][0] * back, P[k][1] - N[k][1] * back, P[k][2] - N[k][2] * back}, Vec{n[0] * way, n[1] * way, n[2] * way}, turned ? v : u, turned ? u : v);
+    };
+    for (const bool front : {true, false}) {
+      if (hides(p, static_cast<std::size_t>(front ? Side::front : Side::back))) continue;
+      const double back = front ? 0 : thick, way = front ? 1 : -1;
+      const Id first = next_, wide = static_cast<Id>(C);
+      if (!p.flat)
+        for (std::size_t k = 0; k < all; ++k) put(k, back, N[k], way, net_u_[k], net_v_[k]);
+      for (std::size_t r = 0; r + 1 < R; ++r)
+        for (std::size_t c = 0; c + 1 < C; ++c) {
+          const std::size_t k = r * C + c;
+          if (!p.flat) {
+            const Id i = first + static_cast<Id>(k);
+            if (front) quad(i, i + 1, i + wide + 1, i + wide);
+            else quad(i, i + wide, i + wide + 1, i + 1);
+            continue;
+          }
+          const std::size_t q[4] = {k, k + 1, k + C + 1, k + C};
+          Vec at[4], n{};
+          for (std::size_t i = 0; i < 4; ++i)
+            for (std::size_t w = 0; w < 3; ++w) at[i][w] = P[q[i]][w] - N[q[i]][w] * back;
+          n = across({at[2][0] - at[0][0], at[2][1] - at[0][1], at[2][2] - at[0][2]}, {at[3][0] - at[1][0], at[3][1] - at[1][1], at[3][2] - at[1][2]});
+          n = length(n[0], n[1], n[2]) > 1e-14 ? unit(n) : N[k];
+          const Id i = next_;
+          for (const std::size_t j : q) put(j, back, n, way, net_u_[j], net_v_[j]);
+          if (front) quad(i, i + 1, i + 2, i + 3);
+          else quad(i, i + 3, i + 2, i + 1);
+        }
+    }
+    struct Rim { Side side; std::size_t from, step, many; const std::vector<Vec>* way; double out; bool shut; };
+    for (const Rim& rim : {Rim{Side::bottom, 0, 1, C, &net_.up, -1, net_.along}, Rim{Side::right, C - 1, C, R, &net_.over, 1, net_.around},
+                           Rim{Side::top, (R - 1) * C, 1, C, &net_.up, 1, net_.along}, Rim{Side::left, 0, C, R, &net_.over, -1, net_.around}}) {
+      if (rim.shut || hides(p, static_cast<std::size_t>(rim.side))) continue;
+      const Id first = next_;
+      const bool on = rim.side == Side::bottom || rim.side == Side::right;
+      const std::vector<double>& along = rim.step == 1 ? net_u_ : net_v_;
+      for (std::size_t j = 0; j < rim.many; ++j) {
+        const std::size_t k = rim.from + rim.step * j;
+        const Vec &n = N[k], &w = (*rim.way)[k];
+        const double d = w[0] * n[0] + w[1] * n[1] + w[2] * n[2];
+        const Vec f = unit({w[0] - n[0] * d, w[1] - n[1] * d, w[2] - n[2] * d});
+        put(k, 0, f, rim.out, along[k], 0);
+        put(k, thick, f, rim.out, along[k], -thick);
+      }
+      for (std::size_t j = 0; j + 1 < rim.many; ++j) {
+        const Id i = first + static_cast<Id>(2 * j);
+        if (on) quad(i, i + 1, i + 3, i + 2);
+        else quad(i, i + 2, i + 3, i + 1);
+      }
+    }
+  }
+  Net net_;
+  std::vector<double> net_u_, net_v_;
 
   // ---------------------------------------------------------------- tube
   struct Way { Vec d; double l; };  // a straight of a path: its way and its length

@@ -6,10 +6,10 @@ extends RefCounted
 ## GDScript has no exceptions: a call that cannot be answered gives an empty list and says why in `fault`.
 
 const MOST_COPIES: int = 512
-const SHAPES: Array[StringName] = [&"box", &"cyl", &"ball", &"puff", &"prism", &"lathe", &"tube", &"sheet", &"card", &"skin"]
+const SHAPES: Array[StringName] = [&"box", &"cyl", &"ball", &"puff", &"prism", &"lathe", &"tube", &"sheet", &"card", &"skin", &"shell"]
 ## A straight longer than this is built in stretches.
 const LONGEST_STRAIGHT: float = 10.0
-const _NUMBERS: Array[StringName] = [&"radius", &"bend", &"sag", &"thick", &"sweep", &"taper", &"bow", &"crown", &"seam", &"oval", &"folds", &"square", &"cup", &"steps", &"around", &"twist"]
+const _NUMBERS: Array[StringName] = [&"radius", &"bend", &"sag", &"thick", &"sweep", &"taper", &"bow", &"crown", &"seam", &"oval", &"folds", &"square", &"cup", &"steps", &"around", &"twist", &"across"]
 const _PLACED: int = 6 # a row of numbers begins with a part's place and turn; what follows is its form
 
 
@@ -76,6 +76,7 @@ class Form extends RefCounted:
 	var steps: float = 4.0
 	var around: float = NAN
 	var twist: float = 0.0
+	var across: float = 0.0 # of a shell: how many points of its path make a row
 
 	func labelled() -> bool:
 		return label_at.size() == 4 and label_at[2] > label_at[0] and label_at[3] > label_at[1]
@@ -553,6 +554,7 @@ static func _formed(plan: _Plan, row: PackedFloat64Array, form: PackedFloat64Arr
 			&"steps": f.steps = x
 			&"around": f.around = x
 			&"twist": f.twist = x
+			&"across": f.across = x
 	return f
 
 
@@ -1178,6 +1180,11 @@ static func corners(p: Part) -> PackedFloat64Array:
 			for row: int in range(0, body.rows.size(), SKIN_ROW):
 				for a: int in 16:
 					local.append_array(on_skin(f, body.rows, row, a * PI / 8.0, 0))
+		&"shell":
+			var net: Net = shelled(p)
+			for back: float in PackedFloat64Array([0.0, f.size[0]]):
+				for k: int in net.at.size():
+					local.append(net.at[k] - net.normal[k] * back)
 		&"sheet":
 			if p.common.flat:
 				_panel_corners(f, local)
@@ -1290,6 +1297,17 @@ static func triangles(p: Part, level: int = 0) -> int:
 			var body: Skinned = skinned(f, level)
 			var hide: PackedStringArray = p.common.hide
 			return 2 * body.sides * (int(body.rows.size() / float(SKIN_ROW)) - 1) + body.sides * (int(not hide.has("bottom")) + int(not hide.has("top")))
+		&"shell":
+			var net: Net = shelled(p, level)
+			var hide: PackedStringArray = p.common.hide
+			var up: int = net.rows - 1
+			var over: int = net.wide - 1
+			var out: int = 2 * up * over * (int(not hide.has("front")) + int(not hide.has("back")))
+			if not net.along:
+				out += 2 * over * (int(not hide.has("bottom")) + int(not hide.has("top")))
+			if not net.around:
+				out += 2 * up * (int(not hide.has("left")) + int(not hide.has("right")))
+			return out
 		&"sheet":
 			return ([12, 4, 2] if p.common.flat else [192, 16, 2])[level]
 	return 2

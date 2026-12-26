@@ -124,7 +124,7 @@ def shell_(m, drop, lv, cols, bands, count, tier_=None, thick=0.03, from_="0", *
     cut_t = whole if bands < 2 else lambda j: f"cut_ ? ({j} < h_ + 0.5 ? {from_} + (g - {from_}) * ({j}) / h_ : g + (tt - g) * ({j} - h_) / ({bands} - h_)) : {whole(j)}"
     let = {**one, "sd": f"floor(i_ / {per})", "c": f"i_ % {cols}", "j": f"floor(i_ / {cols}) % {bands}", **SIDED, "run": "sd < 2 ? tt : g", "cut_": "sd < 2 && g > 0.05 && g < tt - 0.05 ? 1 : 0", "h_": f"max(1, floor({bands} / 2))", "t1": cut_t("j"), "t2": cut_t("(j + 1)"),
            "p1": "P - min(t1, g)", "p2": "P - min(t2, g)", "f1": fr(f"(c / {cols} * 2 - 1)"), "f2": fr(f"((c + 1) / {cols} * 2 - 1)")}
-    q = lambda f, p, t: [f"{f} * {p}", surf(t, f"P - abs({f} * {p})") + f" - {drop}", f"Q - {t}"]
+    q = lambda f, p, t: [f"{f} * {p}", surf(t, f"P - abs({f} * {p})") + f" - {drop(f) if callable(drop) else drop}", f"Q - {t}"]
     return sheet(thick, [q("f1", "p1", "t1"), q("f1", "p2", "t2"), q("f2", "p2", "t2"), q("f2", "p1", "t1")], [0, 0, 0], m, lv, let=let, count=count, turn=[0, "yaw", 0], **k)
 
 
@@ -361,7 +361,7 @@ def rafters_(tiers):
     lean = {"lean": f"atan2({surf('t9', 'ac')} - {surf('0.08', 'ac')}, t9 - 0.08)", "lg": "(t9 - 0.08) / cos(lean)", "tm": "(t9 + 0.08) / 2"}
     let = {**sides_of("nraf", "nraf", tier), "xc": "(P - 0.14) * (2 * (k + 0.5) / nraf - 1)", "ac": "P - abs(xc)", "t9": "min(e + 0.1, ac - 0.03)", **lean}
     beam = box(0.095, 0.13, "lg", ["xc * cos(yaw) + (Q - tm) * sin(yaw)", f"({surf('t9', 'ac')} + {surf('0.08', 'ac')}) / 2 - 0.255 - sag_", "(Q - tm) * cos(yaw) - xc * sin(yaw)"], "wood", NEAR, let=let, count=f"({tiers}) * 4 * nraf", turn=["lean", "yaw", 0], hide="top back", faces=dict(front="tips"), grain="z")
-    q = lambda f, u: [f"{f} * (P - {u})", surf(u, f"P - abs({f}) * (P - {u})") + " - 0.118 - sag_", f"Q - {u}"]  # noqa: E731
+    q = lambda f, u: [f"{f} * (P - {u})", surf(u, f"P - abs({f}) * (P - {u})") + f" - 0.118 - sag_ - (abs({f}) > 0.99 ? 0.2 * up : 0)", f"Q - {u}"]  # noqa: E731
     boards = {**sides_of("3", "3", tier), "f1": "k == 0 ? -1 : k == 1 ? -0.55 : 0.55", "f2": "k == 0 ? -0.55 : k == 1 ? 0.55 : 1", "u1": "0.04", "u2": "(e + 0.1)"}
     return [beam, sheet(0.012, [q("f1", "u1"), q("f1", "u2"), q("f2", "u2"), q("f2", "u1")], [0, 0, 0], "wood", MID, let=boards, count=f"({tiers}) * 12", turn=[0, "yaw", 0])]
 
@@ -384,7 +384,7 @@ tiers_ = recipe("roof_tier", "Tiered pagoda roof", M + "3 to 7 storeys in East A
      only("style < 2", stuff("tile", "Telhas", "Tiles", "asia_grey", "asia roofing")), stuff("fibre", "Fibra", "Fibre", "straw_black", "straw", "style == 2"), WOOD("beam_old", "Vigas, caibros e mísulas", "Beams, rafters and brackets"), WOOD("beam_red", "Guarda-corpo, janelas e painéis", "Railing, windows and panels", "second"), stuff("tips", "Pontas pintadas", "Painted ends", "bronze_old", "paint wood metal", "style < 2"), only("style < 2", WALL("wall_white", "Paredes", "Walls")), METAL("bronze_old", "Mastro e sinos", "Mast and bells")],
     [# tiles: the skirts of the lower storeys, then the closed roof on top
      rows_(tier, "tiled_ * (tiers - 1)", "nm", "nh"), rows_(only_last, "tiled_", "0", "(nrow / 2)", 2)[1:], rows_(tier, "tiled_ * (tiers - 1)", "nm", "nh", lv=[1, 1]), rows_(only_last, "tiled_", "0", "(nrow / 2)", 2, lv=[1, 1])[1:],
-     shell_("tile", 0.08, FROM_MID, 3, 1, "tiled_ * tiers * 12", tier, fit=True),
+     shell_("tile", lambda f: f"(0.08 + (abs({f}) > 0.99 ? 0.22 * up : 0))", FROM_MID, 3, 1, "tiled_ * tiers * 12", tier, fit=True),
      *[sweep(shape_, [[f"sx * (aa - {t})", surf(t, f"max(0, {t})") + " + 0.07", f"sz * (bb - {t})"] for t in ts], "tile", lv_, let=T_CORNER(), count="tiled_ * tiers * 4") for shape_, lv_, ts in ((CAP_T, NEAR, ("(tt - 0.03)", "(tt * 0.62)", "(tt * 0.32)", "(tt * 0.12)", "(-0.02)")), (rect(0.2, 0.26), [1, 1], ("(tt - 0.03)", "(tt * 0.35)", "(-0.02)")))],
      sweep(CAP_T, ring_path("aa - tt + 0.03", "bb - tt + 0.03"), "tile", NEAR, [0, "ye + rise + 0.05", 0], let=tier("i"), count="style < 2 ? tiers - 1 : 0"), sweep(CAP_T, [["-(aa - bb) - 0.1", "ye + rise + 0.08", 0], ["aa - bb + 0.1", "ye + rise + 0.08", 0]], "tile", MID, let=tier("tiers - 1"), when="style < 2 && aa - bb > 0.15"),
      # under them: a board at the edge, rafters and boards, the corner beam, the purlin, and a bronze bell at every corner
@@ -421,8 +421,8 @@ tiers_ = recipe("roof_tier", "Tiered pagoda roof", M + "3 to 7 storeys in East A
      *[lathe([[0, 0], ["0.055 * sc", "0.03 * sc"], ["0.06 * sc", "0.07 * sc"], ["0.03 * sc", "0.12 * sc"], [0, f"{top_} * sc"]], [0, f"yt + hs * {y_}", 0], "metal", NEAR if y_ < 0.95 else MID, when=w_) for y_, top_, w_ in ((0.91, 0.14, "style == 0"), (0.965, 0.2, None))],
      lathe([[0, 0], ["0.3 * sc", 0], ["0.3 * sc", "0.08 * sc"], ["0.24 * sc", "0.12 * sc"], ["0.25 * sc", "0.22 * sc"], ["0.18 * sc", "0.34 * sc"], ["0.05 * sc", "0.4 * sc"]], [0, "yt - 0.08 * sc", 0], "metal", MID, when="style > 0")],
     dict(tiled_="style < 2 ? 1 : 0", ev="min(eave, w * 0.62)", bal="style == 0 ? 0.26 : 0", hs="h * (style == 0 ? 0.24 : 0.1)", qs="clamp(ev / 1.9, 0.5, 1.15)", jumps="style == 0 ? 1 : 0", reach="style == 0 ? min(ev * 0.45, 1.2) : 0.0001", bk="style == 0 ? 0.6 * qs : 0.05", y00="0.36 + bk * 0.7", tl_="min(w, d) / 2 * (1 - thin) + ev * 0.82", sl1="min(style == 0 ? 0.42 : style == 1 ? 0.72 : 0.8, 0.5 * (h - hs - y00) / (tiers * (ev + 0.2)))", st="(h - hs - y00 - tl_ * sl1 * 1.15 - 0.05) / (tiers - 1)", yt="h - hs", th_="min(0.32, st * 0.3)", sc="clamp(h / 11, 0.62, 2)", rh_="clamp(st * 0.2, 0.15, 0.42)",
-         ns="w > 5.5 && tiers < 5 ? 4 : 2", sp="2 / (ns + 0.78)", nrow="2 * max(4, min(round((w + 2 * ev) / 0.75), floor(50 / tiers)))", nraf="max(6, min(round((w + 2 * ev) / 0.36), floor((tiers < 6 ? 96 : tiers < 8 ? 72 : 63) / tiers)))",
-         rr="clamp((w + 2 * ev) / nrow * 0.17, 0.078, 0.16)", hip0="(ev + w / 2 * thin / (tiers - 1) - bal) / (d + 2 * ev)", hip1="(ev * (1 - 0.18 * (tiers - 2) / tiers) + w / 2 * thin / (tiers - 1) - bal) / (d * (1 - thin * (tiers - 2) / (tiers - 1)) + 2 * ev * (1 - 0.18 * (tiers - 2) / tiers))", nm="max(0, floor((nrow - 2 * ceil(nrow * max(hip0, hip1))) / 4))", nh="(nrow - 4 * nm) / 2"),
+         ns="w > 5.5 && tiers < 5 ? 4 : 2", sp="2 / (ns + 0.78)", nrow="2 * max(4, min(round((w + 2 * ev) / 0.75), floor(50 / tiers)))",
+         rr="clamp((w + 2 * ev) / nrow * 0.17, 0.078, 0.16)", hip0="(ev + w / 2 * thin / (tiers - 1) - bal) / (d + 2 * ev)", hip1="(ev * (1 - 0.18 * (tiers - 2) / tiers) + w / 2 * thin / (tiers - 1) - bal) / (d * (1 - thin * (tiers - 2) / (tiers - 1)) + 2 * ev * (1 - 0.18 * (tiers - 2) / tiers))", nm="max(0, floor((nrow - 2 * ceil(nrow * max(hip0, hip1))) / 4))", nh="(nrow - 4 * nm) / 2", nraf="max(4, min(40, min(round((w + 2 * ev) / 0.36), floor(229 / tiers - 6.8 - 3 * nh - nm))))"),
     over="style == 2 ? ev + w : max(2.6, 2 * (w + 2 * ev) / nrow + 1.2)", loose=True, facts=[fact("tiers_n", "Andares", "Storeys", "tiers"), fact("mast", "Altura do mastro", "Height of the mast", "hs", "m")])
 held(tiers_, "d", "clamp(d, w * 0.6, w)")
 held(tiers_, "h", "clamp(h, tiers * 1.35 + 1.6, tiers * 3.4 + 4.5)")
