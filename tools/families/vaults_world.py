@@ -635,13 +635,13 @@ vault_barrel = recipe("vault_barrel", "Barrel vault", M + "naves of 5 to 12 m an
      choice("stand", "Os arcos descem em", "The arches stand on", "columns", ("columns", "Meias colunas", "Half columns"), ("corbels", "Mísulas", "Corbels"), ("none", "Nada: para as suas paredes", "Nothing: for your own walls")),
      choice("walls", "Paredes dos lados", "Side walls", "arcade", ("arcade", "Com arcos abertos", "With open arches"), ("solid", "Fechadas", "Closed"), ("none", "Sem paredes", "None"), when=COLUMN), choice("cap", "Capitel", "Capital", "leaves", ("leaves", "Folhas entalhadas", "Carved leaves"), ("cube", "Cubo liso", "Plain cube"), when=COLUMN),
      switch("lamp", "Luzes sobre os capitéis", "Lights on the capitals", False, COLUMN),
-     only("webs == 0", WEB("vault_plaster_even", "Reboco", "Plaster")), stuff("courses", "Pedra da abóbada", "Stone of the vault", "vault_stone_gold", "masonry stone", "webs == 1"), STONE("worn_stone_brown", "Arcos e colunas", "Arches and columns"), stuff("wall_", "Paredes", "Walls", "ashlar_bodiam", "masonry stone wall plaster"), stuff("carving", "Pedra entalhada", "Carved stone", "carved_brown", "carved stone", f"{COLUMN} && cap == 0")],
+     only("webs == 0", WEB("vault_plaster_light", "Reboco", "Plaster")), stuff("courses", "Pedra da abóbada", "Stone of the vault", "vault_stone_pale", "masonry stone", "webs == 1"), STONE("worn_stone_pale", "Arcos e colunas", "Arches and columns"), stuff("wall_", "Paredes", "Walls", "ashlar_bodiam", "masonry stone wall plaster"), stuff("carving", "Pedra entalhada", "Carved stone", "carved_warm", "carved stone", f"{COLUMN} && cap == 0")],
     [barrel(), side_walls(), half_columns(), on("stand < 2", lamps_up(["(i % 2 == 0 ? 1 : -1) * (gx - 0.46 * aw)", "spring", "-gz + bz * floor(i / 2)"], "2 * (nb + 1)"))],
     dict(aw="min(stand < 2 ? max(band, 0.03 * h) : band, 0.19 * w)", ad="0.34 * aw", tw="clamp(0.025 * w, 0.14, 0.3)", wt="max(clamp(0.07 * w + 0.2, 0.42, 1.2), 0.66 * aw)", gx="w / 2 - wt", gz="d / 2 - aw / 2", big="max(bay, 2 * gz / 9)", nb="max(1, round(2 * gz / big))", bz="2 * gz / nb",
          hc="gx * (form == 0 ? tall : 1.0005)", **BA.let, low="hc + tw * bf + 0.04", spring="stand == 2 ? 0.24 : max(h - low, 2.7)", yf="0.6 * hc", ns_="clamp(round(br * be * 0.01745 / 0.42), 3, floor(500 / (2 * nb + 2)))",
          rc="0.4 * aw", ca="0.56 * aw", ch="0.95 * aw", ab="0.62 * aw", sl="0.16 * aw", si="0.24 * aw", yn="spring - sl - si - ch", cc="gx + 0.02 * aw",
          ow="min(bz / 2 - max(0.62 * aw + 0.36, 0.15 * bz), (spring - 2.2) / 1.25)", oh="ow * (form == 0 ? 1.2 : 1.0005)", os_="min(spring - 0.8 - oh, 0.6 * spring)", **OA.let, no_="clamp(round(gr * ge * 0.01745 / 0.36), 2, floor(300 / (4 * nb)))"),
-    over="0.26 * aw + 0.02", loose=True, lights=[dict(at=["(i % 2 == 0 ? 1 : -1) * (gx - 1.2 * aw)", "spring + 0.3", "-gz + bz * floor(i / 2)"], lumens="1000 * max(1, gx * bz / 14)", kelvin=4400, count="2 * (nb + 1)", when="lamp && stand < 2")], facts=[fact("bays", "Tramos", "Bays", "nb"), fact("spring", "Altura do nascimento", "Height of the springing", "spring", "m")])
+    over="0.26 * aw + 0.02", loose=True, lights=[dict(at=["(i % 2 == 0 ? 1 : -1) * (gx - 1.2 * aw)", "spring + 0.3", "-gz + bz * floor(i / 2)"], lumens="1150 * max(1, gx * bz / 14)", kelvin=4400, count="2 * (nb + 1)", when="lamp && stand < 2")], facts=[fact("bays", "Tramos", "Bays", "nb"), fact("spring", "Altura do nascimento", "Height of the springing", "spring", "m")])
 
 # ------------------------------------------------------------------ fan vault: half trumpets that open from every shaft, all their ribs alike, crossed by rings of small arches
 class FanLine(Arc):
@@ -697,7 +697,7 @@ def fan_ribs():
     out += [tube(0.01, [on_fan(f"(e * {num(s)})", "t") for s in shares], [0, 0, 0], "stone", lv, points=line, let=stick, count="4 * nv * (nr - 1)") for shares, line, lv in (((1, 0.86, 0.7, 0.53, 0.35, 0.17, 0), wedge("br"), NEAR), ((1, 0.66, 0.33, 0), thin("br"), [1, 1]))]
     # and those that begin between them at the second ring
     half = dict(**quarter("floor(i / nr)"), t="90 * (i % nr + 0.5) / nr", far_="min(gx / cos(t), lz / sin(t))", e=reach_, f0=f"{RINGS[1]} * de")
-    out.append(tube(0.01, [on_fan(f"(e + (f0 - e) * {num(s)})", "t") for s in (0, 0.33, 0.67, 1)], [0, 0, 0], "stone", NEAR, points=thin("0.85 * br"), let=half, count="4 * nv * nr", when="e > f0 + 3"))
+    out.append(tube(0.01, [on_fan(f"(e + (f0 - e) * {num(s)})", "t") for s in (0, 0.18, 0.37, 0.57, 0.78, 1)], [0, 0, 0], "stone", NEAR, points=thin("0.85 * br"), let=half, count="4 * nv * nr", when="e > f0 + 3"))
     # the rings, cut where the next trumpet begins
     for n, r in enumerate(RINGS):
         cut_ = dict(**quarter("i"), f=f"{r} * de", ro="fa * (1 - cos(f))", ta="ro > gx ? atan2(sqrt(ro * ro - gx * gx), gx) : 0", tb="ro > lz ? atan2(lz, sqrt(ro * ro - lz * lz)) : 90")

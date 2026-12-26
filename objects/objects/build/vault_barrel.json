@@ -20,11 +20,11 @@
   {"id": "walls", "name": {"pt": "Paredes dos lados", "en": "Side walls"}, "type": "choice", "default": "arcade", "options": [{"id": "arcade", "name": {"pt": "Com arcos abertos", "en": "With open arches"}}, {"id": "solid", "name": {"pt": "Fechadas", "en": "Closed"}}, {"id": "none", "name": {"pt": "Sem paredes", "en": "None"}}], "when": "stand < 2"},
   {"id": "cap", "name": {"pt": "Capitel", "en": "Capital"}, "type": "choice", "default": "leaves", "options": [{"id": "leaves", "name": {"pt": "Folhas entalhadas", "en": "Carved leaves"}}, {"id": "cube", "name": {"pt": "Cubo liso", "en": "Plain cube"}}], "when": "stand < 2"},
   {"id": "lamp", "name": {"pt": "Luzes sobre os capitéis", "en": "Lights on the capitals"}, "type": "switch", "default": false, "when": "stand < 2"},
-  {"id": "web", "name": {"pt": "Reboco", "en": "Plaster"}, "type": "material", "kinds": ["plaster", "wall", "masonry", "stone"], "default": "vault_plaster_even", "when": "webs == 0"},
-  {"id": "courses", "name": {"pt": "Pedra da abóbada", "en": "Stone of the vault"}, "type": "material", "kinds": ["masonry", "stone"], "default": "vault_stone_gold", "when": "webs == 1"},
-  {"id": "stone", "name": {"pt": "Arcos e colunas", "en": "Arches and columns"}, "type": "material", "kinds": ["stone", "masonry", "wall"], "default": "worn_stone_brown"},
+  {"id": "web", "name": {"pt": "Reboco", "en": "Plaster"}, "type": "material", "kinds": ["plaster", "wall", "masonry", "stone"], "default": "vault_plaster_light", "when": "webs == 0"},
+  {"id": "courses", "name": {"pt": "Pedra da abóbada", "en": "Stone of the vault"}, "type": "material", "kinds": ["masonry", "stone"], "default": "vault_stone_pale", "when": "webs == 1"},
+  {"id": "stone", "name": {"pt": "Arcos e colunas", "en": "Arches and columns"}, "type": "material", "kinds": ["stone", "masonry", "wall"], "default": "worn_stone_pale"},
   {"id": "wall_", "name": {"pt": "Paredes", "en": "Walls"}, "type": "material", "kinds": ["masonry", "stone", "wall", "plaster"], "default": "ashlar_bodiam"},
-  {"id": "carving", "name": {"pt": "Pedra entalhada", "en": "Carved stone"}, "type": "material", "kinds": ["carved", "stone"], "default": "carved_brown", "when": "stand < 2 && cap == 0"}
+  {"id": "carving", "name": {"pt": "Pedra entalhada", "en": "Carved stone"}, "type": "material", "kinds": ["carved", "stone"], "default": "carved_warm", "when": "stand < 2 && cap == 0"}
  ],
  "let": [
   {"id": "aw", "is": "min(stand < 2 ? max(band, 0.03 * h) : band, 0.19 * w)"},
@@ -123,7 +123,7 @@
   {"shape": "cyl", "size": [0.056, 0.006, 0.056], "at": ["(i % 2 == 0 ? 1 : -1) * (gx - 0.46 * aw)", "spring + 0.088", "-gz + bz * floor(i / 2)"], "count": "2 * (nb + 1)", "when": "(lamp) && (stand < 2)", "material": "bulb_warm", "levels": [0, 0]}
  ],
  "lights": [
-  {"at": ["(i % 2 == 0 ? 1 : -1) * (gx - 1.2 * aw)", "spring + 0.3", "-gz + bz * floor(i / 2)"], "lumens": "1000 * max(1, gx * bz / 14)", "kelvin": 4400, "count": "2 * (nb + 1)", "when": "lamp && stand < 2"}
+  {"at": ["(i % 2 == 0 ? 1 : -1) * (gx - 1.2 * aw)", "spring + 0.3", "-gz + bz * floor(i / 2)"], "lumens": "1150 * max(1, gx * bz / 14)", "kelvin": 4400, "count": "2 * (nb + 1)", "when": "lamp && stand < 2"}
  ],
  "facts": [
   {"id": "bays", "name": {"pt": "Tramos", "en": "Bays"}, "is": "nb", "unit": "count"},

@@ -267,6 +267,7 @@ def florentine():
     for i in range(4):
         x = (i + 0.5) / 4
         m.ogive(x, 0.20, 0.10, 0.40, GREEN), m.ogive(x, 0.20, 0.072, 0.40, ROSE if i % 2 else WHITE), m.foil(x, 0.60, 0.05, 4, WHITE if i % 2 else GREEN), m.star(x - 0.125, 0.86, 0.045, 4, ROSE, 0.4)
+    m.im = Image.fromarray(np.roll(np.array(m.im), m.k // 2, 0))  # the texture is measured from the middle of a strip
     m.save("monument_arcade", 8, tile=True)
     m = Marble(1.0, WHITE)
     for y0, y1, c in ((0.0, 0.16, GREEN), (0.30, 0.42, ROSE), (0.46, 0.50, GREEN), (0.64, 0.80, GREEN), (0.80, 0.84, WHITE), (0.90, 0.94, ROSE)):
@@ -289,7 +290,7 @@ def florentine():
     for i in range(5):
         x = (i + 0.5) / 5
         m.r(x - 0.1, 0.36, x + 0.1, 0.66, WHITE), m.ogive(x, 0.42, 0.066, 0.02, "#3a342a"), m.foil(x, 0.44, 0.05, 3, "#3a342a", np.pi)
-        m.p([(i / 5 - 0.03, 0.40), (i / 5 - 0.02, 0.10), (i / 5 + 0.02, 0.10), (i / 5 + 0.03, 0.40)], PALE), m.p([((i + 1) / 5 - 0.03, 0.40), ((i + 1) / 5 - 0.02, 0.10), ((i + 1) / 5 + 0.02, 0.10), ((i + 1) / 5 + 0.03, 0.40)], PALE)
+        m.p([(i / 5 - 0.035, 0.42), (i / 5 - 0.03, 0.0), (i / 5 + 0.03, 0.0), (i / 5 + 0.035, 0.42)], PALE), m.p([((i + 1) / 5 - 0.035, 0.42), ((i + 1) / 5 - 0.03, 0.0), ((i + 1) / 5 + 0.03, 0.0), ((i + 1) / 5 + 0.035, 0.42)], PALE)
         m.foil(x, 0.86, 0.075, 4, "#5a5446")
     m.r(0, 0.66, 1, 0.70, GREEN), m.r(0, 0.97, 1, 1.0, PALE)
     m.save("inlay_cornice", 12, holes="#ff00ff")
