@@ -152,3 +152,34 @@ Chosen by the coordinator, one by one: `sheets/work/refs/<id>/1.jpg`, `2.jpg`...
 - **bunker**: Thick raw concrete with the marks of the boards, chamfered roof edges, a stepped gun opening, a small side door behind a wall; partly in the ground, moss and stains.
 - **sentry_box**: San Juan: a small round stone turret on the tip of a bastion, on a moulded corbel that comes to a point, narrow slits, a ribbed cap with a ball. Offer the timber sentry box with a pointed roof standing on the ground.
 - **megalith**: Stonehenge: rough standing stones, each another shape, taller than broad, with a lintel laid across two; pitted grey stone with lichen. Not boxes: each stone a `skin` or a closed `shell` with uneven rings. Options: single stone, dolmen, trilithon, circle with a count.
+
+## Trees and gardens: what to see in each photograph (sheets/work/refs/<id>/)
+- **tree_maple**: Low, wide crown in flat layers from several thin, crooked stems; hand-shaped leaves with seven points; autumn from yellow at the foot to red at the top; a carpet of fallen leaves. Green as an option.
+- **tree_cherry**: Vase of dark branches that shows through; blossom in thick clusters along every twig, white or pink, almost no leaves. Dark bark with bands.
+- **tree_beech**: Smooth grey trunk that forks low, a great round crown down to the ground, leaves in level sprays; bare in winter as an option (3 shows the branching).
+- **tree_spruce**: A narrow spire: whorls of boughs that hang and turn up at the tip, dark green, side twigs hanging like curtains; snow on them as an option.
+- **tree_redwood**: Giant cinnamon trunk, deeply furrowed and flared at the foot, black fire scars; no bough for the first third, then short thick ones with clumps of green.
+- **tree_baobab**: A smooth grey-pink column, hardly thinner above, with faint rings; all branches at the very top, level, forking many times, small tufts of leaves.
+- **tree_acacia**: Trunk that forks into a few slanting limbs, a wide flat umbrella in layers, fine feathery green with sky between, clean underside.
+- **tree_date_palm**: Trunk covered with the stubs of old fronds; some forty stiff grey-green feathers, the upper ones upright, the lower ones hanging, a skirt of dry ones; bunches of dates on orange stalks.
+- **tree_olive**: Old: a twisted, hollow trunk of cords with holes, thick at the foot; small silver-green narrow leaves, light crown. Young: several leaning stems.
+- **tree_stone_pine**: Tall bare trunk, reddish plates of bark, limbs that rise like the ribs of an umbrella, a flat domed crown of dense needles, clean below.
+- **tree_poplar**: A narrow column: all branches rise close along the trunk, leaves down almost to the ground; yellow in autumn.
+- **tree_banyan**: Wide crown on many trunks: roots that hang from the limbs, thin ones like cords, old ones as thick as pillars; a main trunk of cords grown together.
+- **tree_mangrove**: Dense low crown of shining leaves above a cage of arching stilt roots that go into the water, pale, with a dark band at the water line.
+- **tree_joshua**: Shaggy trunk that forks into thick arms, each ending in a ball of stiff dagger leaves; dead leaves hang down below the ball.
+- **garden_zen**: Ryoanji: pale gravel raked in straight lines, rings raked round each island, islands of moss with two or three dark rocks of real shape; a low earth wall and a stone edge.
+- **parterre**: Villandry: clipped box in broad geometric figures with crisp edges, filled with red and white flowers or lavender, topiary in tiers at the corners, sand paths, a basin in the middle.
+- **hedge_maze**: Yew walls higher than a man, flat top and slightly leaning sides, soft but clipped, narrow paths between, curved or straight; one can really walk to the middle.
+- **rice_paddy**: Terraces that follow the slope: a mud bank with grass on it, still water that mirrors, young rice in rows; full green or gold as other seasons.
+- **vineyard_row**: Rows with stakes and wires, gnarled short trunks, leaves in a hedge above; bare earth between; grapes seen near. The object is one row that is laid along a path.
+- **crop_wheat**: A dense field, level like a cloth, ears with awns bending one way, stalks seen at the edge; green to gold.
+- **lavender_row**: Round cushions grown into a row, grey-green below, thousands of violet spikes above, stony earth between.
+- **tulip_row**: Stripes of one colour each, cups on straight stalks close together, broad blue-green leaves below.
+- **ice_sheet**: Clear dark ice with white cracks that go down into it, bubbles, a dusting of snow at the edge. Depth seen in the cracks.
+- **cave_mouth**: Seen from inside; ours is seen from outside as well: an uneven arch of rock with overhang, fallen blocks in it, moss at the lip, dark behind.
+- **lava_rock**: Pahoehoe: black, slightly silver ropes and pillows folded over one another, cracks; a few green ferns.
+- **oasis_pool**: A green pool in sand with a soft shore, reeds and palms at its edge, dunes behind.
+- **tree_birch**: Slender white trunk, black diamonds and fine level dashes on papery bark, black and cracked at the foot; thin branches whose twigs hang; light, small green leaves, gold in autumn; often two or three stems together.
+- **tree_ginkgo**: A narrow cone with short level branches packed with leaves; fan-shaped leaves in tufts; pure yellow in autumn, fresh green before; grey, deeply furrowed trunk.
+- **snow_cover**: A thick soft blanket that rounds every edge and hangs a little over the eave; on the ground a drift with a wind-cut lip. The object is a cover one lays on roofs, walls and ground.
