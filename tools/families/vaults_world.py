@@ -703,7 +703,7 @@ SLIM = both([(0.5, 0.12), (0.42, -0.42), (0.18, -0.95), (0, -1.05)])
 # a quarter trumpet by number: `k` counts them, two to a side; (sx, sz) say which way it opens
 quarter = lambda k: dict(sx=f"{k} % 2 == 0 ? 1 : -1", sz=f"floor({k} / 2) % 2 == 0 ? 1 : -1", zc=f"-gz + 2 * lz * (floor({k} / 4) + 0.5)")
 on_fan = lambda f, t: [f"sx * (gx - fa * (1 - cos({f})) * cos({t}))", f"spring + fh * sin({f})", f"zc + sz * (lz - fa * (1 - cos({f})) * sin({t}))"]
-PICTURE = False
+
 
 
 def fan_webs():
@@ -722,7 +722,7 @@ def fan_webs():
                         z = f"lz - {far} * sq{j}"
                         net.append([f"gx - {far} * cq{j}", f"fh * sin({f})" if r or lo else "0", f"-1 * ({z})" if mirrored else z])
                         lay.append([f"{across} * {'' if mirrored else '-1 * '}tq{j} / 90", f"({f} / de - {lo}) * {num(up / (hi - lo))}"])
-                out.append(shell(len(ways), net, "tw", bay["at"], "web", levels, count=bay["count"], turn=bay["turn"], steps=1, hide="back top bottom left right", **(dict(points=lay) if PICTURE else dict(fit=True))))
+                out.append(shell(len(ways), net, "tw", bay["at"], "web", levels, count=bay["count"], turn=bay["turn"], steps=1, hide="back top bottom left right", points=lay))
     whole = lambda levels, lines, **k: [between(*(q.mirror() if m else q for q in part_), levels=levels, above=True, skin_=0.004, **{**bay, "at": [0, 0, bay["at"][2]]}, **k) for part_ in lines for m in (False, True)]
     return [out, whole(NEAR, (FAN[:4], FAN[3:]), steps=2), whole([1, 1], (FAN[:4], FAN[3:]), steps=1), whole(FAR, ((FAN[0], FAN[3]), (FAN[3], FAN[6])), steps=1, rows=(4, 2, 0))]
 
