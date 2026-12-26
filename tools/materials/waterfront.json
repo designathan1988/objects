@@ -5,6 +5,7 @@
  ["sheet_teal", "roofing", "#2f7a78", "corrugated", 0.5, 0.1, "sheet", ["Chapa ondulada verde-água", "Teal corrugated sheet"]],
  ["sheet_grey", "roofing", "#8c9296", "corrugated", 0.5, 0.1, "sheet", ["Chapa ondulada cinza", "Grey corrugated sheet"]],
  ["rope_marine", "fibre", "#d8cfb6", "cloth_linen", 0.9, 0, null, null],
+ ["rope_laid", "fibre", "#d2c29c", "twist", 0.92, 0, null, null, {"tile_m": 0.0963}],
  ["pile_tar", "wood", "#4a4038", "wood_figured", 0.9, 0, "wood", ["Madeira tratada escura", "Dark treated timber"]],
  ["box_blue", "paint", "#2f5f8c", null, 0.5, 0.05, null, null],
  ["box_rust", "paint", "#7e3b2b", null, 0.5, 0.05, null, null],

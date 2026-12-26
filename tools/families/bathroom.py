@@ -144,7 +144,7 @@ def hose(x, y, z, top, tx, tz, **k):
             tube(0.006, [[x, y, v(z, 0.05)], [x, v(y, "0.05"), v(z, 0.055)], [tx, f"({top}) - 0.05", tz], [tx, top, tz]], [0, 0, 0], "metal", NEAR, bend=0.03, **k)]
 
 
-SEAT = stuff("seat", "Assento e tampa", "Seat and lid", "lacquer_white", "paint wood plastic")
+SEAT = stuff("seat", "Assento e tampa", "Seat and lid", "plastic_china", "paint wood plastic")
 SIT = lambda d, lo, hi: length("sit", "Altura do assento", "Seat height", d, lo, hi, step=0.005)
 FOOT = choice("foot", "Pé", "Foot", "curved", ("curved", "Curvo", "Curved"), ("closed", "Fechado até o piso", "Closed to the floor"))
 FLUSH = lambda d: choice("flush", "Descarga", "Flush", d, ("cistern", "Caixa acoplada", "Close-coupled cistern"), ("valve", "Válvula na parede", "Wall valve"))

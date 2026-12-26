@@ -15,7 +15,7 @@
   {"id": "flush", "name": {"pt": "Descarga", "en": "Flush"}, "type": "choice", "default": "cistern", "options": [{"id": "cistern", "name": {"pt": "Caixa acoplada", "en": "Close-coupled cistern"}}, {"id": "valve", "name": {"pt": "Válvula na parede", "en": "Wall valve"}}]},
   {"id": "foot", "name": {"pt": "Pé", "en": "Foot"}, "type": "choice", "default": "curved", "options": [{"id": "curved", "name": {"pt": "Curvo", "en": "Curved"}}, {"id": "closed", "name": {"pt": "Fechado até o piso", "en": "Closed to the floor"}}]},
   {"id": "ware", "name": {"pt": "Louça", "en": "Ware"}, "type": "material", "kinds": ["ceramic"], "default": "porcelain"},
-  {"id": "seat", "name": {"pt": "Assento e tampa", "en": "Seat and lid"}, "type": "material", "kinds": ["paint", "wood", "plastic"], "default": "lacquer_white"},
+  {"id": "seat", "name": {"pt": "Assento e tampa", "en": "Seat and lid"}, "type": "material", "kinds": ["paint", "wood", "plastic"], "default": "plastic_china"},
   {"id": "metal", "name": {"pt": "Botão e metais", "en": "Button and fittings"}, "type": "material", "kinds": ["metal", "paint"], "default": "chrome"}
  ],
  "let": [

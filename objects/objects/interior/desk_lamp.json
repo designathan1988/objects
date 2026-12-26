@@ -5,7 +5,7 @@
  "place": "surface",
  "source": "Market sizes: two arms of 30 to 45 cm with springs, base of 15 to 20 cm and 2 kg or a clamp, shade of 12 to 18 cm at 40-50 cm above the desk; 500 lx on the paper call for 450 to 800 lm at 4,000 K",
  "box": ["max(hd, 0.17)", "h", "d"],
- "over": 0.12,
+ "over": 0.17,
  "loose": true,
  "params": [
   {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.35, "max": 0.8, "step": 0.001, "default": 0.52, "handle": {"axis": "y", "still": "top"}},
@@ -44,7 +44,10 @@
   {"shape": "box", "size": ["max(0.3, hd * 2)", 0.014, 0.036], "at": [0, "y2 - 0.032", "z2 + 0.008"], "round": 0.004, "moves": "aim", "material": "metal", "levels": [0, 2], "when": "form == 1"},
   {"shape": "box", "size": ["max(0.3, hd * 2) - 0.03", 0.003, 0.022], "at": [0, "y2 - 0.0335", "z2 + 0.008"], "moves": "aim", "material": "lamp_strip", "levels": [0, 1], "when": "form == 1"},
   {"shape": "box", "size": [0.02, 0.022, 0.02], "at": [0, "y2 - 0.022", "z2 + 0.004"], "moves": "aim", "material": "accent_m", "levels": [0, 0], "when": "form == 1"},
-  {"shape": "cyl", "size": [0.008, 0.005, 0.008], "at": [0.045, 0.0175, "z0 + 0.03"], "round": 0.001, "material": "accent_m", "levels": [0, 0]}
+  {"shape": "cyl", "size": [0.008, 0.005, 0.008], "at": [0.045, 0.0175, "z0 + 0.03"], "round": 0.001, "material": "accent_m", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, 0.008, 0.006], [0.004, 0.008, -0.014], [0.012, 0.003, -0.04], [0.03, 0.003, -0.08], [0.03, 0.013, -0.12]], "at": ["0", 0, "-d / 2 + 0.003"], "radius": 0.0028, "bend": 0.016, "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.013, 0.032, 0.015], "at": ["(0.03)", -0.003, "(-d / 2 + 0.003) + (-0.132)"], "turn": [-90, 0, 0], "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.0024, 0.018, 0.0024], "at": ["(0.03 + 0.019 * (i - 0.5))", 0.004, "(-d / 2 + 0.003) + (-0.157)"], "turn": [90, 0, 0], "count": 2, "material": "steel", "levels": [0, 0]}
  ],
  "moving": [
   {"id": "turn_", "name": {"pt": "Girar a base", "en": "Turn the base"}, "kind": "hinge", "axis": [0, 1, 0], "at": [0, 0, "z0"], "open": 70, "seconds": 1},

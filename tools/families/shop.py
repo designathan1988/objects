@@ -99,7 +99,9 @@ def garment(points, m, kind, plain):
     """A garment's outline on its hanger, seen from the front, both halves; from afar the `plain` outline, one for two of them."""
     whole = lambda pts: [[f"-{a} * gz", b] for a, b in pts] + [[f"{a} * gz", b] for a, b in reversed(pts)]
     kw = lambda i: dict(when=f"kd == {kind}", pick=f"floor(rand(floor({i} / 2) + 90) * 9.99)", turn=[0, "-90 + yaw", 0])
-    return [prism(0.03, whole(points), ["px", "py - 0.075", "pz"], m, MID, let=RAIL, count="total", round=0.009, **kw("i")), prism("form == 0 ? min(0.066, (w - 0.14) / per * 1.2) : 0.06", whole(plain), ["px", "py - 0.075", "pz"], m, FAR, let=PAIRS, count="ceil(total / 2)", **kw("g"))]
+    fall = [[f"{a} * gz", b, 0] for a, b in ((0.045, -0.06), (0.075, "-ll * 0.4"), (0.06, "-ll * 0.68"))]  # a fold that hangs from the shoulder, left and right, seen on both faces
+    folds = [part("tube", m, NEAR, ["px", "py - 0.075", "pz"], path=[[f"{way} * ({x})", y, z] for x, y, z in fall], points=[[0.026, 0.0], [0.0, 0.034], [-0.026, 0.0], [0.0, -0.034]], let=RAIL, count="total", **kw("i")) for way in (1, -1)]
+    return [prism(0.044, whole(points), ["px", "py - 0.075", "pz"], m, MID, let=RAIL, count="total", round=0.019, **kw("i")), *folds, prism("form == 0 ? min(0.066, (w - 0.14) / per * 1.2) : 0.06", whole(plain), ["px", "py - 0.075", "pz"], m, FAR, let=PAIRS, count="ceil(total / 2)", **kw("g"))]
 
 
 SLEEVE = [(0.07, 0.016), (0.225, -0.035), (0.31, -0.27), (0.262, -0.3), (0.2, -0.17)]

@@ -18,7 +18,7 @@
   {"id": "flush", "name": {"pt": "Descarga", "en": "Flush"}, "type": "choice", "default": "valve", "options": [{"id": "cistern", "name": {"pt": "Caixa acoplada", "en": "Close-coupled cistern"}}, {"id": "valve", "name": {"pt": "Válvula na parede", "en": "Wall valve"}}]},
   {"id": "post", "name": {"pt": "Barra vertical", "en": "Vertical bar"}, "type": "switch", "default": true},
   {"id": "ware", "name": {"pt": "Louça", "en": "Ware"}, "type": "material", "kinds": ["ceramic"], "default": "porcelain"},
-  {"id": "seat", "name": {"pt": "Assento e tampa", "en": "Seat and lid"}, "type": "material", "kinds": ["paint", "wood", "plastic"], "default": "lacquer_white"},
+  {"id": "seat", "name": {"pt": "Assento e tampa", "en": "Seat and lid"}, "type": "material", "kinds": ["paint", "wood", "plastic"], "default": "plastic_china"},
   {"id": "metal", "name": {"pt": "Barras e metais", "en": "Bars and fittings"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed"}
  ],
  "let": [

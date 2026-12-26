@@ -11265,6 +11265,17 @@
    "picture": "objects/pictures/round_up.png"
   },
   {
+   "id": "shooting_gallery",
+   "name": {
+    "pt": "Barraca de tiro ao alvo",
+    "en": "Shooting gallery"
+   },
+   "group": "city.rides",
+   "place": "ground",
+   "path": "objects/objects/city/shooting_gallery.json",
+   "picture": "objects/pictures/shooting_gallery.png"
+  },
+  {
    "id": "star_flyer",
    "name": {
     "pt": "Torre de cadeiras voadoras",

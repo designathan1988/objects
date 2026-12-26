@@ -1,4 +1,7 @@
 """The bedroom: beds with their bedding, bedside table, wardrobe, closet, vanity, mirror, coat rack and chest. Usage: python tools/families/bedroom.py"""
+import math
+import random
+
 from parts import *
 
 M = "Market sizes: "
@@ -6,8 +9,8 @@ W = lambda d, lo, hi, pt="Largura", en="Width": length("w", pt, en, d, lo, hi, "
 D = lambda d, lo, hi, pt="Profundidade", en="Depth": length("d", pt, en, d, lo, hi, "z")
 H = lambda d, lo, hi, pt="Altura", en="Height": length("h", pt, en, d, lo, hi, "y")
 FRAME = lambda d="walnut_warm", pt="Estrutura", en="Frame", kinds="wood paint metal": stuff("frame", pt, en, d, kinds)
-DUVET = lambda d="cloth_petrol", pt="Edredom", en="Duvet", id="duvet_m": stuff(id, pt, en, d, "fabric")
-LINEN = lambda d="cloth_cream": stuff("linen_m", "Lençol e fronhas", "Sheets and pillowcases", d, "fabric")
+DUVET = lambda d="cotton_petrol", pt="Edredom", en="Duvet", id="duvet_m": stuff(id, pt, en, d, "fabric")
+LINEN = lambda d="cotton_white": stuff("linen_m", "Lençol e fronhas", "Sheets and pillowcases", d, "fabric")
 ACCENT = lambda d="cloth_mustard", when=None: stuff("accent", "Manta e almofadas", "Throw and cushions", d, "fabric", when)
 CLOTHES = ["cloth_navy", "cloth_cream", "cloth_terracotta", "cloth_petrol", "cloth_graphite", "cloth_blush", "cloth_sand", "cloth_olive"]
 
@@ -28,7 +31,9 @@ def across(parts, way=1):
             q["hide"] = [side.get(s, s) for s in p["hide"]]
         if "grain" in p:
             q["grain"] = {"x": "z", "z": "x"}.get(p["grain"], p["grain"])
-        if p["shape"] == "prism":  # an outline drawn along x stands across it now
+        if p["shape"] == "prism" and p.get("turn", [0])[0] == -90:  # an outline seen from above
+            q["turn"] = [-90, 90 * way, 0]
+        elif p["shape"] == "prism":  # an outline drawn along x stands across it now
             q["turn"] = [0, 0 if way > 0 else 180, 0]
         elif p["shape"] == "cyl" and "turn" in p:  # a rod that lay along x lies along z
             q["turn"] = [90, 0, 0]
@@ -45,16 +50,34 @@ def mattress(w, l, t, y, z):
     return [box(w, t, l, [0, y, z], "linen_m", ALL, round=0.032), bar(0.0045, ring + ring[:1], [0, v(y, t, -0.011), z], "linen_m", NEAR)]
 
 
-def duvet(w, top, low, z0, z1, m="duvet_m", channel=0.46):
-    """A quilted duvet from z0 (near the pillows) to z1, over the mattress and down its sides: soft channels, its upper edge turned back. top: the top of the mattress, low: the hem."""
-    many = f"max(2, round((({z1}) - ({z0})) / {channel}))"
-    return [puff(f"({w}) - 0.012 * rand(i + 60)", f"({top}) + 0.052 + 0.006 * rand(i + 3) - ({low})", "dq + 0.024", [0, f"({low}) + 0.008 * rand(i + 70)", f"({z0}) + dq * (i + 0.5)"], m, ALL, let=dict(dq=f"(({z1}) - ({z0})) / {many}"), count=many, round=0.05, crown=0.02),
-            puff(v(w, 0.012), f"({top}) + 0.06 - ({low})", 0.3, [0, v(low, 0.02), v(z0, 0.1)], "linen_m", ALL, round=0.04, crown=0.018)]
+def hem():
+    """A loose duvet seen from above, half its width and half its length being 1: how far each point of its edge stands off that rectangle, in metres. It ripples more the
+    farther it hangs from the pillows; its two foot corners are round."""
+    chance, out = random.Random(5), []
+    swell = lambda k, most: most * (math.sin(k * 1.75) * (0.55 + 0.45 * chance.random()) + 0.25 * chance.random())
+    side = [(1 - 2 * k / 25, swell(k, 0.004 + 0.009 * k / 25)) for k in range(24)]
+    out += [(-1, u, -off, 0) for u, off in side]
+    out += [(-1, -1, 0.1 - 0.1 * math.sin(math.radians(a)), 0.1 - 0.1 * math.cos(math.radians(a))) for a in (90, 67, 45, 22, 0)]
+    out += [(2 * k / 18 - 1, -1, 0, -swell(k + 7, 0.012)) for k in range(2, 17)]
+    out += [(1, -1, -0.1 + 0.1 * math.sin(math.radians(a)), 0.1 - 0.1 * math.cos(math.radians(a))) for a in (0, 22, 45, 67, 90)]
+    return out + [(1, u, off, 0) for u, off in ((1 - 2 * k / 25, swell(k + 3, 0.004 + 0.009 * k / 25)) for k in range(23, -1, -1))]
 
 
-def pillow(w, d, t, at, m, lean, yaw, full=0.25, **k):
+HEM = hem()
+hem_points = lambda ripple: [[f"{x:g} * hw_ + {dx * ripple if y > -1 else dx:.4f}", f"{y:.4f} * hl_ + {dy * ripple if abs(x) < 1 else dy:.4f}"] for x, y, dx, dy in HEM]
+
+
+def duvet(w, top, low, z0, z1, m="duvet_m", ripple=1.0):
+    """A duvet from z0 (near the pillows) to z1, loose over the mattress and down its sides, full in its middle; the sheet is turned back over its upper edge. top: the top of the
+    mattress, low: the hem; `ripple`: less where a frame holds it in."""
+    middle, size = f"(({z0}) + ({z1})) / 2", dict(hw_=f"({w}) / 2", hl_=f"(({z1}) - ({z0})) / 2")
+    return [upright(hem_points(ripple), f"({top}) + 0.045 - ({low})", [0, low, middle], m, MID, let=size, round=0.06), puff(f"({w}) - 0.2", 0.11, f"({z1}) - ({z0}) - 0.2", [0, v(top, -0.026), middle], m, NEAR, round=0.04, crown=0.048), box(w, f"({top}) + 0.05 - ({low})", f"({z1}) - ({z0})", [0, low, middle], m, FAR),
+            puff(v(w, 0.02 if ripple == 1 else 0.012), f"({top}) + 0.072 - ({low})", 0.27, [0, v(low, 0.012), v(z0, 0.085)], "linen_m", ALL, round=0.05, crown=0.014)]
+
+
+def pillow(w, d, t, at, m, lean, yaw, full=0.37, **k):
     """A loose pillow, its back edge `lean` degrees up; at: its very middle."""
-    return puff(w, t, d, [at[0], v(at[1], f"-({t}) / 2"), at[2]], m, MID, turn=[lean, yaw, 0], round=0.04 if full < 0.4 else 0.01, crown=f"({t}) * {full}", **k)
+    return puff(w, t, d, [at[0], v(at[1], f"-({t}) / 2"), at[2]], m, MID, turn=[lean, yaw, 0], round=0.03 if full < 0.4 else 0.01, crown=f"({t}) * {full}", **k)
 
 
 def pillows(w, y, z0, rows=2):
@@ -69,7 +92,7 @@ def dressing(w, top, z0, z1, most=3):
     """What a bed is dressed with: loose cushions before the pillows and a throw over its foot."""
     many, small = f"({w}) > 1.2 ? {most} : 1", "(nc == 3 && i == 1)"  # a long one lies between two square ones
     return [pillow(f"{small} ? 0.5 : 0.42", f"{small} ? 0.3 : 0.42", 0.15, ["(i - (nc - 1) / 2) * (nc == 2 ? 0.52 : 0.43)", v(top, f"{small} ? 0.215 : 0.255"), v(z0, f"{small} ? 0.63 : 0.5")], "accent", f"{small} ? 58 : 62", "(i - (nc - 1) / 2) * -5 + 3 * rand(i + 50)", full=0.43, let=dict(nc=many), count=many),
-            puff(v(w, 0.022), 0.23, 0.52, [0, v(top, 0.073, -0.23), v(z1, -0.4)], "accent", ALL, turn=[0, 1.2, 0], round=0.045, crown=0.014)]
+            puff(v(w, 0.042), 0.25, 0.52, [0, v(top, 0.104, -0.25), v(z1, -0.42)], "accent", ALL, turn=[0, 1.2, 0], round=0.055, crown=0.018)]
 
 
 # ------------------------------------------------------------------ beds on the floor
@@ -122,8 +145,8 @@ def bed_like(id, en, source, w, h, wide, third, slide, today, duvet_c, accent_c,
         anchors=[anchor("sleep", "lie", ["(i - 0.5) * mw / 2" if double else 0, "h + 0.03", "z0 + 1"], 0, count=2 if double else 1), anchor("side", "sit", [f"{sg} * (w / 2 - 0.2)", "h + 0.05", "z0 + 1.1"], "i == 0 ? -90 : 90", count=2)], facts=[fact("places", "Lugares", "Sleeps", "2" if double else "1 + (base == 2)")])
 
 
-bed = bed_like("bed", "Double bed", M + "double mattress 1.38 x 1.88 m, queen 1.58 x 1.98 m, king 1.93 x 2.03 m, 45 to 60 cm from floor to top; headboard of 1.00 to 1.40 m; pillow of 50 x 70 cm", 1.6, 0.55, (1.38, 2.2), ("drawers", "Com gavetas", "With drawers"), side_drawers(), "bed", "cloth_petrol", "cloth_mustard", "soft")
-single = bed_like("single_bed", "Single bed", M + "single mattress 0.88 x 1.88 m, large single 1.08 x 2.03 m, 45 to 55 cm from floor to top; trundle bed with a mattress of 12 cm", 0.9, 0.5, (0.8, 1.28), ("trundle", "Cama auxiliar", "Trundle bed"), trundle(), "singlebed", "cloth_blush", "cloth_terracotta", "slats")
+bed = bed_like("bed", "Double bed", M + "double mattress 1.38 x 1.88 m, queen 1.58 x 1.98 m, king 1.93 x 2.03 m, 45 to 60 cm from floor to top; headboard of 1.00 to 1.40 m; pillow of 50 x 70 cm", 1.6, 0.55, (1.38, 2.2), ("drawers", "Com gavetas", "With drawers"), side_drawers(), "bed", "cotton_petrol", "cloth_mustard", "soft")
+single = bed_like("single_bed", "Single bed", M + "single mattress 0.88 x 1.88 m, large single 1.08 x 2.03 m, 45 to 55 cm from floor to top; trundle bed with a mattress of 12 cm", 0.9, 0.5, (0.8, 1.28), ("trundle", "Cama auxiliar", "Trundle bed"), trundle(), "singlebed", "cotton_rose", "cloth_terracotta", "slats")
 
 # ------------------------------------------------------------------ canopy bed
 FOLDS = 3  # a gathered curtain seen from above: its front in waves, its back in the same waves
@@ -137,11 +160,11 @@ def curtain(u, h, at, count):
     return [upright(folds, h, at, "drape", NEAR, **k), box(u, h, 0.02, at, "drape", FROM_MID, hide="top bottom", **k)]
 
 
-canopy = recipe("canopy_bed", "Canopy bed", M + "queen mattress 1.58 x 1.98 m, posts of 5 to 7 cm and 2.00 to 2.30 m high, curtain with twice the width in pleats", ["w", "h", "l"], [W(1.72, 1.45, 2.3), length("l", "Comprimento", "Length", 2.12, 1.95, 2.4, "z"), H(2.1, 1.85, 2.5), length("sleep_h", "Altura do colchão", "Mattress height", 0.58, 0.45, 0.75, step=0.01), choice("sides", "Cortinas", "Curtains", "corners", ("corners", "Nos quatro cantos", "At the four corners"), ("head", "Só na cabeceira", "At the head only"), ("none", "Sem", "None")), switch("roof", "Tecido por cima", "Cloth overhead", True), switch("dressed", "Almofadas e manta", "Cushions and throw", True), FRAME("walnut_warm"), stuff("drape", "Tecido das cortinas", "Curtain cloth", "linen", "fabric", "sides < 2 || roof"), DUVET("cloth_sand"), LINEN(), ACCENT("cloth_wine", "dressed")],
+canopy = recipe("canopy_bed", "Canopy bed", M + "queen mattress 1.58 x 1.98 m, posts of 5 to 7 cm and 2.00 to 2.30 m high, curtain with twice the width in pleats", ["w", "h", "l"], [W(1.72, 1.45, 2.3), length("l", "Comprimento", "Length", 2.12, 1.95, 2.4, "z"), H(2.1, 1.85, 2.5), length("sleep_h", "Altura do colchão", "Mattress height", 0.58, 0.45, 0.75, step=0.01), choice("sides", "Cortinas", "Curtains", "corners", ("corners", "Nos quatro cantos", "At the four corners"), ("head", "Só na cabeceira", "At the head only"), ("none", "Sem", "None")), switch("roof", "Tecido por cima", "Cloth overhead", True), switch("dressed", "Almofadas e manta", "Cushions and throw", True), FRAME("walnut_warm"), stuff("drape", "Tecido das cortinas", "Curtain cloth", "linen", "fabric", "sides < 2 || roof"), DUVET("cotton_sand"), LINEN(), ACCENT("cloth_wine", "dressed")],
     [box("ps", "h", "ps", [f"{sx} * (w - ps) / 2", 0, f"{sz} * (l - ps) / 2"], "frame", ALL, count=4, round=0.006, grain="y"), box("w - 2 * ps", 0.05, 0.036, [0, "h - 0.06", f"{sg} * (l - ps) / 2"], "frame", ALL, count=2, round=0.004, hide="left right", grain="x"), box(0.036, 0.05, "l - 2 * ps", [f"{sg} * (w - ps) / 2", "h - 0.06", 0], "frame", ALL, count=2, round=0.004, hide="front back", grain="z"),
      box("w - 2 * ps", 0.2, 0.03, [0, "under - 0.15", "l / 2 - ps / 2"], "frame", ALL, round=0.004, hide="left right", grain="x"), box(0.03, 0.2, "l - 2 * ps", [f"{sg} * (w - ps) / 2", "under - 0.15", 0], "frame", ALL, count=2, round=0.004, hide="front back", grain="z"),
      box("w - 2 * ps", "min(1.25, h - 0.5) - under + 0.15", 0.024, [0, "under - 0.15", "-l / 2 + ps / 2"], "frame", ALL, round=0.003, hide="left right", grain="x"), box("w - 2 * ps", 0.05, 0.045, [0, "min(1.25, h - 0.5)", "-l / 2 + ps / 2"], "frame", MID, round=0.005, hide="left right", grain="x"),
-     mattress("mw", "l - 2 * ps + 0.01", "sleep_h - under", "under", 0), duvet("mw + 0.02", "sleep_h", "under + 0.055", "z0 + 0.5", "l / 2 - ps + 0.012", channel=0.65), pillows("mw", "sleep_h", "z0"), on("dressed", dressing("mw + 0.022", "sleep_h", "z0", "l / 2 - ps", 2)),
+     mattress("mw", "l - 2 * ps + 0.01", "sleep_h - under", "under", 0), duvet("mw + 0.02", "sleep_h", "under + 0.055", "z0 + 0.5", "l / 2 - ps + 0.006", ripple=0.4), pillows("mw", "sleep_h", "z0"), on("dressed", dressing("mw + 0.022", "sleep_h", "z0", "l / 2 - ps", 2)),
      curtain(0.36, "h - 0.075", [f"{sx} * (w / 2 - ps - 0.19)", 0.015, "i < 2 ? -l / 2 + ps / 2 + 0.045 : l / 2 - 0.004"], "sides == 0 ? 4 : sides == 1 ? 2 : 0"),
      sheet(0.004, [["-(w - ps) / 2 + 0.02", 0, "z1"], ["(w - ps) / 2 - 0.02", 0, "z1"], ["(w - ps) / 2 - 0.02", 0, "z2"], ["-(w - ps) / 2 + 0.02", 0, "z2"]], [0, "h - 0.004", 0], "drape", ALL, sag=0.09, let=dict(z1="-(l - ps) / 2 + (l - ps) * i / 2", z2="-(l - ps) / 2 + (l - ps) * (i + 1) / 2"), count="roof ? 2 : 0")],
     dict(ps="0.06", under="sleep_h - 0.22", z0="-l / 2 + ps * 0.7", mw="w - 2 * ps - 0.012"), clear=dict(left=0.6, right=0.6), over=0.04, anchors=[anchor("sleep", "lie", ["(i - 0.5) * mw / 2", "sleep_h + 0.03", "z0 + 1"], 0, count=2), anchor("side", "sit", [f"{sg} * (mw / 2 - 0.2)", "sleep_h + 0.05", "z0 + 1.1"], "i == 0 ? -90 : 90", count=2)], facts=[fact("places", "Lugares", "Sleeps", "2")])
@@ -152,7 +175,7 @@ def berth(y, guard=None, m="duvet_m"):
     """One bed between the posts of a tall one, its head at -x. y: the underside of its mattress; `guard`: how many boards stop a fall."""
     inner = "w - 2 * ps"
     bed_ = [box(inner, 0.13, 0.026, [0, v(y, -0.09), "i == 0 ? zm + db / 2 - ps / 2 : zm - db / 2 + ps / 2"], "frame", ALL, count=2, round=0.003, hide="left right", grain="x"), box(0.026, 0.13, "db - 2 * ps", [f"{sg} * (w - ps) / 2", v(y, -0.09), "zm"], "frame", ALL, count=2, round=0.003, hide="front back", grain="z"), box(inner, 0.018, "db - ps - 0.026", [0, v(y, -0.019), "zm"], "pine", ALL, hide="left right", grain="x")]
-    soft = across(mattress("md", f"{inner} + 0.02", 0.14, y, 0) + duvet("md + 0.012", v(y, 0.14), v(y, 0.045), "-w / 2 + ps + 0.48", "w / 2 - ps", m, 0.55) + pillows("md", v(y, 0.14), "-w / 2 + ps - 0.02", 1))
+    soft = across(mattress("md", f"{inner} - 0.02", 0.14, y, 0) + duvet("md + 0.012", v(y, 0.14), v(y, 0.045), "-w / 2 + ps + 0.48", "w / 2 - ps + 0.005", m, 0.4) + pillows("md", v(y, 0.14), "-w / 2 + ps - 0.02", 1))
     for p in soft:
         p["at"] = [p["at"][0], p["at"][1], v(p["at"][2], "zm")]
     boards = []
@@ -171,12 +194,12 @@ def ladder(top):
 
 
 POSTS = box("ps", "h", "ps", [f"{sx} * (w - ps) / 2", 0, f"zm + {sz} * (db - ps) / 2"], "frame", ALL, count=4, round=0.006, grain="y")
-HIGH = dict(ps="0.06", db="d - 0.047", zm="-0.0235", md="db - 0.07", gate="0.42", side_="side == 0 ? -1 : 1")
+HIGH = dict(ps="0.06", db="d - 0.047", zm="-0.0235", md="db - 0.12", gate="0.42", side_="side == 0 ? -1 : 1")
 SIDE = choice("side", "Escada", "Ladder", "right", ("left", "À esquerda", "On the left"), ("right", "À direita", "On the right"))
 LONG = length("w", "Comprimento", "Length", 2.04, 1.85, 2.3, "x")
 
 drawer_x, front_z = "-side_ * gate / 2 + dw * (i - 0.5)", "zm + db / 2 - ps / 2 + 0.004"  # the drawers keep clear of the ladder
-bunk = recipe("bunk_bed", "Bunk bed", M + "single mattress 0.88 x 1.88 m up to 14 cm high, 85 to 95 cm between the beds, rail 16 cm or more above the mattress, gaps of up to 7.5 cm, a step every 25 cm", ["w", "h", "d"], [LONG, D(1.0, 0.85, 1.5), H(1.82, 1.65, 2.1), SIDE, switch("lower", "Gavetões embaixo", "Drawers below", False), FRAME("oak_natural"), DUVET("cloth_petrol", "Edredom de cima", "Upper duvet"), DUVET("cloth_mustard", "Edredom de baixo", "Lower duvet", "second"), LINEN()],
+bunk = recipe("bunk_bed", "Bunk bed", M + "single mattress 0.88 x 1.88 m up to 14 cm high, 85 to 95 cm between the beds, rail 16 cm or more above the mattress, gaps of up to 7.5 cm, a step every 25 cm", ["w", "h", "d"], [LONG, D(1.0, 0.85, 1.5), H(1.82, 1.65, 2.1), SIDE, switch("lower", "Gavetões embaixo", "Drawers below", False), FRAME("oak_natural"), DUVET("cotton_petrol", "Edredom de cima", "Upper duvet"), DUVET("cotton_mustard", "Edredom de baixo", "Lower duvet", "second"), LINEN()],
     [POSTS, berth("up", guard=3), berth("0.3", m="second"), ladder("up + 0.4"),
      on("lower", [box("gate - 0.006", 0.17, 0.018, ["side_ * (w / 2 - ps - gate / 2)", 0.03, front_z], "frame", ALL, round=0.002, grain="x"), box("dw - 0.006", 0.17, 0.018, [drawer_x, 0.03, front_z], "frame", ALL, count=2, round=0.002, grain="x", moves="drawer"), box("dw - 0.085", 0.01, "db - 0.174", [drawer_x, 0.038, "zm + 0.005"], "pine", NEAR, count=2, moves="drawer"),
         box(0.012, 0.12, "db - 0.16", [f"-side_ * gate / 2 + dw * (floor(i / 2) - 0.5) + {sx} * (dw / 2 - 0.036)", 0.036, "zm"], "pine", NEAR, count=4, moves="drawer", grain="z"), box("dw - 0.0845", 0.12, 0.012, [drawer_x, 0.036, "zm - (db - 0.16) / 2 + 0.007"], "pine", NEAR, count=2, moves="drawer"), box(0.16, 0.018, 0.001, [drawer_x, 0.15, "zm + db / 2 - ps / 2 + 0.0134"], "shadow_gap", NEAR, count=2, moves="drawer")])],
@@ -184,7 +207,7 @@ bunk = recipe("bunk_bed", "Bunk bed", M + "single mattress 0.88 x 1.88 m up to 1
     anchors=[anchor("sleep", "lie", [0, "(i == 0 ? 0.3 : up) + 0.17", "zm"], 90, count=2), anchor("climb", "stand", ["side_ * (w / 2 - ps - gate / 2)", 0, "d / 2 + 0.3"], 180)], facts=[fact("places", "Lugares", "Sleeps", "2"), fact("between", "Altura livre embaixo", "Headroom below", "up - 0.09 - 0.44", "m")])
 
 book_n = "max(4, round((w - 0.7) / 0.05))"
-loft = recipe("loft_bed", "Loft bed", M + "single mattress 0.88 x 1.88 m at 1.60 m above the floor, clearance of 1.45 to 1.70 m underneath, desk at 74 cm and 50 to 55 cm deep, a step every 25 cm", ["w", "h", "d"], [LONG, D(1.05, 0.9, 1.5), H(2.02, 1.8, 2.4), SIDE, choice("under_", "Embaixo", "Below", "desk", ("desk", "Escrivaninha", "Desk"), ("shelves", "Estante", "Shelves"), ("free", "Livre", "Open")), FRAME("painted_white"), stuff("top", "Tampo e prateleiras", "Top and shelves", "oak_natural", "wood stone", "under_ < 2"), DUVET("cloth_navy"), LINEN()],
+loft = recipe("loft_bed", "Loft bed", M + "single mattress 0.88 x 1.88 m at 1.60 m above the floor, clearance of 1.45 to 1.70 m underneath, desk at 74 cm and 50 to 55 cm deep, a step every 25 cm", ["w", "h", "d"], [LONG, D(1.05, 0.9, 1.5), H(2.02, 1.8, 2.4), SIDE, choice("under_", "Embaixo", "Below", "desk", ("desk", "Escrivaninha", "Desk"), ("shelves", "Estante", "Shelves"), ("free", "Livre", "Open")), FRAME("painted_white"), stuff("top", "Tampo e prateleiras", "Top and shelves", "oak_natural", "wood stone", "under_ < 2"), DUVET("cotton_navy"), LINEN()],
     [POSTS, berth("up", guard=3), ladder("up + 0.4"), box("w - 2 * ps", 0.07, 0.026, [0, 0.12, "zm - db / 2 + ps / 2"], "frame", ALL, round=0.003, hide="left right", grain="x"),
      on("under_ == 0", [box("w - 2 * ps", 0.026, "dd", [0, 0.714, "zm - db / 2 + 0.02 + dd / 2"], "top", ALL, round=0.003, grain="x"), box("w - 2 * ps", 0.07, 0.02, [0, 0.644, "zm - db / 2 + dd - 0.05"], "frame", MID, grain="x"), box("w - 2 * ps", 0.022, 0.2, [0, "up - 0.42", "zm - db / 2 + 0.118"], "top", ALL, round=0.002, grain="x"), box("w - 2 * ps", 0.16, 0.016, [0, "up - 0.398", "zm - db / 2 + 0.022"], "frame", ALL, round=0.002, hide="left right", grain="x"), box(0.022, 0.7135, "dd - 0.1", ["side_ * (w / 2 - ps - 0.012)", 0, "zm - db / 2 + dd / 2 - 0.02"], "frame", ALL, round=0.002, grain="y"), box(0.3, 0.7135, "dd - 0.06", ["-side_ * (w / 2 - ps - 0.16)", 0, "zm - db / 2 + dd / 2 - 0.02"], "frame", ALL, round=0.002), box(0.29, 0.216, 0.018, ["-side_ * (w / 2 - ps - 0.16)", "0.05 + 0.22 * i", "zm - db / 2 + dd - 0.041"], "top", MID, count=3, round=0.002, moves="drawer", grain="x"), box(0.1, 0.012, 0.014, ["-side_ * (w / 2 - ps - 0.16)", "0.22 + 0.22 * i", "zm - db / 2 + dd - 0.025"], "steel_brushed", NEAR, count=3, moves="drawer"), box(0.24, 0.12, "dd - 0.12", ["-side_ * (w / 2 - ps - 0.16)", "0.065 + 0.22 * i", "zm - db / 2 + dd / 2 - 0.02"], "pine", NEAR, count=3, moves="drawer"),
         box("0.024 + 0.022 * rand(i)", "0.2 + 0.07 * rand(i + 30)", 0.15, [f"-(w - 0.5) / 2 + (w - 0.5) * (i + 0.5) / {book_n}", "up - 0.3975", "zm - db / 2 + 0.115"], ["book_teal", "book_navy", "book_rust", "book_bone", "book_ochre", "book_wine"], NEAR, count=book_n, pick="floor(rand(i + 90) * 5.99)", when="rand(i + 12) > 0.22", bow=0.004),

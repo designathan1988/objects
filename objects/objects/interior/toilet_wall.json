@@ -16,7 +16,7 @@
   {"id": "panel", "name": {"pt": "Painel com caixa embutida", "en": "Panel with hidden cistern"}, "type": "switch", "default": true},
   {"id": "wide", "name": {"pt": "Largura do painel", "en": "Panel width"}, "type": "length", "unit": "m", "min": 0.5, "max": 1.6, "step": 0.01, "default": 0.8, "when": "panel"},
   {"id": "ware", "name": {"pt": "Louça", "en": "Ware"}, "type": "material", "kinds": ["ceramic"], "default": "porcelain"},
-  {"id": "seat", "name": {"pt": "Assento e tampa", "en": "Seat and lid"}, "type": "material", "kinds": ["paint", "wood", "plastic"], "default": "lacquer_white"},
+  {"id": "seat", "name": {"pt": "Assento e tampa", "en": "Seat and lid"}, "type": "material", "kinds": ["paint", "wood", "plastic"], "default": "plastic_china"},
   {"id": "face", "name": {"pt": "Painel", "en": "Panel"}, "type": "material", "kinds": ["paint", "wood", "stone"], "default": "lacquer_sage", "when": "panel"},
   {"id": "metal", "name": {"pt": "Placa de descarga", "en": "Flush plate"}, "type": "material", "kinds": ["metal", "paint"], "default": "chrome"}
  ],

@@ -3,7 +3,7 @@
  "name": {"pt": "Rampa de barcos", "en": "Boat ramp"},
  "group": "city.waterfront",
  "place": "ground",
- "source": "Market sizes: concrete ramp 4.00 to 12.00 m wide, slope of 12 to 15%, grooves every 10 to 20 cm for the tyres, side kerb of 20 cm, flat stretch at the top, boarding walkway of 1.20 m beside it, winch to pull the boat",
+ "source": "Market sizes: concrete ramp 4.00 to 12.00 m wide, slope of 12 to 15%, grooves every 10 to 20 cm for the tyres, side kerb of 20 cm, flat stretch at the top, boarding walkway of 1.20 m beside it, winch beside the way to pull the boat",
  "box": ["w + (jetty ? 1.6 : 0)", "h + 1.0", "d"],
  "below": 0.5,
  "over": 0.16,
@@ -21,6 +21,7 @@
  ],
  "let": [
   {"id": "xr", "is": "jetty ? -0.8 : 0"},
+  {"id": "xw", "is": "xr - w / 2 + 0.72"},
   {"id": "xj", "is": "xr + w / 2 + 0.75"},
   {"id": "z0_", "is": "-d / 2 + min(2.2, d * 0.2)"},
   {"id": "tan_", "is": "(h - 0.05) / (d / 2 - z0_)"},
@@ -42,15 +43,15 @@
   {"shape": "box", "let": [{"id": "pz", "is": "z0_ + (d / 2 - z0_) * (i + 0.5) / np_"}], "size": [0.106, 0.08, 0.106], "at": ["xr + -1 * (w / 2 - 0.11)", "h - (pz - z0_) * tan_ + 0.72", "pz"], "count": "np_", "material": "sign_black", "levels": [0, 0]},
   {"shape": "box", "size": [0.1, "h + 0.9", 0.05], "at": ["xr - w / 2 + 0.05", 0, "d / 2 - 0.1"], "material": "sign_white", "levels": [0, 2]},
   {"shape": "box", "size": [0.104, 0.05, 0.054], "at": ["xr - w / 2 + 0.05", "0.2 * i + 0.1", "d / 2 - 0.1"], "count": "floor((h + 0.7) / 0.2)", "pick": "i % 5 == 0 ? 0 : 1", "material": ["sign_red", "sign_black"], "levels": [0, 0]},
-  {"shape": "box", "size": [0.9, 0.12, 0.9], "at": ["xr", "h - 0.02", "-d / 2 + 0.6"], "round": 0.02, "material": "concrete_dark", "levels": [0, 2], "when": "winch"},
-  {"shape": "box", "size": [0.12, 0.95, 0.5], "at": ["xr + (i == 0 ? -1 : 1) * 0.24", "h + 0.1", "-d / 2 + 0.55"], "count": 2, "round": 0.012, "taper": 1, "material": "paint", "levels": [0, 2], "when": "winch"},
-  {"shape": "cyl", "size": [0.13, 0.36, 0.13], "at": ["xr", "(h + 0.72) + (-(0.36) / 2)", "-d / 2 + 0.55"], "turn": [0, 0, 90], "material": "rope_marine", "levels": [0, 2], "moves": "drum", "when": "winch"},
-  {"shape": "cyl", "size": [0.2, 0.02, 0.2], "at": ["xr + (i == 0 ? -1 : 1) * 0.17", "(h + 0.72) + (-(0.02) / 2)", "-d / 2 + 0.55"], "turn": [0, 0, 90], "count": 2, "material": "steel", "levels": [0, 1], "moves": "drum", "when": "winch"},
-  {"shape": "cyl", "size": [0.03, 0.72, 0.03], "at": ["xr + 0.08", "(h + 0.72) + (-(0.72) / 2)", "-d / 2 + 0.55"], "turn": [0, 0, 90], "material": "steel", "levels": [0, 0], "moves": "drum", "when": "winch"},
-  {"shape": "tube", "path": [[0, 0, 0], [0, 0.32, 0], [0.14, 0.32, 0]], "at": ["xr + 0.44", "h + 0.72", "-d / 2 + 0.55"], "radius": 0.014, "section": "square", "material": "iron_black", "levels": [0, 1], "moves": "drum", "when": "winch"},
-  {"shape": "cyl", "size": [0.02, 0.1, 0.02], "at": ["xr + 0.55", "(h + 1.04) + (-(0.1) / 2)", "-d / 2 + 0.55"], "turn": [0, 0, 90], "material": "rubber", "levels": [0, 0], "moves": "drum", "when": "winch"},
-  {"shape": "tube", "path": [[0, "h + 0.6", "-d / 2 + 0.6"], [0, "h + 0.32", "z0_ - 0.1"], [0, "h - (d * 0.18) * tan_ + 0.03", "z0_ + d * 0.18"]], "at": ["xr", 0, 0], "radius": 0.009, "material": "steel", "levels": [0, 1], "when": "winch"},
-  {"shape": "tube", "path": [[0, 0, 0], [0.03, 0, 0.05], [0, 0, 0.1], [-0.03, 0, 0.05], [0, 0, 0]], "at": ["xr", "h - (d * 0.18) * tan_ + 0.02", "z0_ + d * 0.18"], "radius": 0.014, "material": "steel", "levels": [0, 0], "when": "winch"},
+  {"shape": "box", "size": [0.86, 0.12, 0.9], "at": ["xw", "h - 0.02", "-d / 2 + 0.6"], "round": 0.02, "material": "concrete_dark", "levels": [0, 2], "when": "winch"},
+  {"shape": "box", "size": [0.12, 0.95, 0.5], "at": ["xw + (i == 0 ? -1 : 1) * 0.24", "h + 0.1", "-d / 2 + 0.55"], "count": 2, "round": 0.012, "taper": 1, "material": "paint", "levels": [0, 2], "when": "winch"},
+  {"shape": "cyl", "size": [0.13, 0.36, 0.13], "at": ["xw", "(h + 0.72) + (-(0.36) / 2)", "-d / 2 + 0.55"], "turn": [0, 0, 90], "material": "rope_marine", "levels": [0, 2], "moves": "drum", "when": "winch"},
+  {"shape": "cyl", "size": [0.2, 0.02, 0.2], "at": ["xw + (i == 0 ? -1 : 1) * 0.17", "(h + 0.72) + (-(0.02) / 2)", "-d / 2 + 0.55"], "turn": [0, 0, 90], "count": 2, "material": "steel", "levels": [0, 1], "moves": "drum", "when": "winch"},
+  {"shape": "cyl", "size": [0.03, 0.72, 0.03], "at": ["xw + 0.08", "(h + 0.72) + (-(0.72) / 2)", "-d / 2 + 0.55"], "turn": [0, 0, 90], "material": "steel", "levels": [0, 0], "moves": "drum", "when": "winch"},
+  {"shape": "tube", "path": [[0, 0, 0], [0, 0.32, 0], [0.14, 0.32, 0]], "at": ["xw + 0.44", "h + 0.72", "-d / 2 + 0.55"], "radius": 0.014, "section": "square", "material": "iron_black", "levels": [0, 1], "moves": "drum", "when": "winch"},
+  {"shape": "cyl", "size": [0.02, 0.1, 0.02], "at": ["xw + 0.55", "(h + 1.04) + (-(0.1) / 2)", "-d / 2 + 0.55"], "turn": [0, 0, 90], "material": "rubber", "levels": [0, 0], "moves": "drum", "when": "winch"},
+  {"shape": "tube", "path": [[0, "h + 0.6", "-d / 2 + 0.6"], [0, "h + 0.32", "z0_ - 0.1"], [0, "h - (d * 0.18) * tan_ + 0.03", "z0_ + d * 0.18"]], "at": ["xw", 0, 0], "radius": 0.009, "material": "steel", "levels": [0, 1], "when": "winch"},
+  {"shape": "tube", "path": [[0, 0, 0], [0.03, 0, 0.05], [0, 0, 0.1], [-0.03, 0, 0.05], [0, 0, 0]], "at": ["xw", "h - (d * 0.18) * tan_ + 0.02", "z0_ + d * 0.18"], "radius": 0.014, "material": "steel", "levels": [0, 0], "when": "winch"},
   {"shape": "box", "size": [1.3, 0.045, "jl / nj - 0.01"], "at": ["xj", "h - 0.045", "-d / 2 + 1 + jl * (i + 0.5) / nj"], "count": "nj", "grain": "x", "round": "nj > 70 ? 0 : 0.004", "material": "wood", "levels": [0, 1], "when": "jetty"},
   {"shape": "box", "size": [1.3, 0.045, "jl"], "at": ["xj", "h - 0.045", "-d / 2 + 1 + jl / 2"], "material": "wood", "levels": [2, 2], "when": "jetty"},
   {"shape": "box", "size": [0.06, 0.18, "jl"], "at": ["xj + (i == 0 ? -1 : 1) * 0.55", "h - 0.22", "-d / 2 + 1 + jl / 2"], "count": 2, "grain": "z", "material": "wood", "levels": [0, 2], "when": "jetty"},
@@ -63,7 +64,7 @@
   {"shape": "box", "size": [0.184, 0.12, 0.184], "at": ["xr + w / 2 - 0.11", "h + 0.82", "-d / 2 + 0.3"], "pick": "lit ? 0 : 1", "material": ["lamp_strip", "glass_frosted"], "levels": [0, 1]}
  ],
  "moving": [
-  {"id": "drum", "name": {"pt": "Manivela do guincho", "en": "Winch crank"}, "kind": "hinge", "axis": [1, 0, 0], "each": 1, "at": ["xr", "h + 0.72", "-d / 2 + 0.55"], "open": 360, "seconds": 3, "loop": true, "when": "winch"}
+  {"id": "drum", "name": {"pt": "Manivela do guincho", "en": "Winch crank"}, "kind": "hinge", "axis": [1, 0, 0], "each": 1, "at": ["xw", "h + 0.72", "-d / 2 + 0.55"], "open": 360, "seconds": 3, "loop": true, "when": "winch"}
  ],
  "lights": [
   {"at": ["xr + w / 2 - 0.11", "h + 0.9", "-d / 2 + 0.3"], "lumens": 600, "kelvin": 4000, "when": "lit"}

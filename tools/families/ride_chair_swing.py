@@ -221,7 +221,7 @@ def tier(r, y, tall, colours, bore=None):
     wide, top = R4(r * 0.4142 - 0.15), f"({tall}) - 0.24"
     arch_ = [[-wide, 0.1], [wide, 0.1], [wide, top, 0, 0.1], [-wide, top]]
     zig = lambda way: [[way * wide * (1 if q % 2 == 0 else -1), f"0.1 + ({top} - 0.1) * {q / 4:.4f}", 0] for q in range(5)]
-    return [drum(r, y, tall, "pa", ALL, bore), E8([prism(0.02, arch_, [0, 0, 0.006], colours, MID, pick="k"), rod(0.018, [[-wide, 0.1, 0], [wide, 0.1, 0], [wide, top, 0], [wide * 0.6, f"{top} + 0.075", 0], [0, f"{top} + 0.105", 0], [-wide * 0.6, f"{top} + 0.075", 0], [-wide, top, 0], [-wide, 0.1, 0]], "fair_gold", [0, 0, 0.018], NEAR), rod(0.01, zig(1) + zig(-1)[::-1], "fair_gold", [0, 0, 0.022], NEAR, 3)], r, y),
+    return [*([drum(r, y, tall, "pa", MID, bore), drum(r, y, tall, "pa", FAR)] if bore else [drum(r, y, tall, "pa", ALL)]), E8([prism(0.02, arch_, [0, 0, 0.006], colours, MID, pick="k"), rod(0.018, [[-wide, 0.1, 0], [wide, 0.1, 0], [wide, top, 0], [wide * 0.6, f"{top} + 0.075", 0], [0, f"{top} + 0.105", 0], [-wide * 0.6, f"{top} + 0.075", 0], [-wide, top, 0], [-wide, 0.1, 0]], "fair_gold", [0, 0, 0.018], NEAR), rod(0.01, zig(1) + zig(-1)[::-1], "fair_gold", [0, 0, 0.022], NEAR, 3)], r, y),
             E8([bulbs([[0, 0.04, 0], [0, f"({tall}) - 0.02", 0]], "up")], r * C8, y, True)]
 
 

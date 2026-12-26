@@ -1,0 +1,9 @@
+{"materials": [
+["cotton_white", "plaster", "#efebe2", "creases", 0.95, 0, "fabric", ["Algodão branco", "White cotton"], {"tile_m": 1.4}],
+["cotton_petrol", "plaster", "#2f7284", "creases", 0.95, 0, "fabric", ["Algodão petróleo", "Petrol cotton"], {"tile_m": 1.4}],
+["cotton_navy", "plaster", "#2f4468", "creases", 0.95, 0, "fabric", ["Algodão marinho", "Navy cotton"], {"tile_m": 1.4}],
+["cotton_sand", "plaster", "#cdbb9c", "creases", 0.95, 0, "fabric", ["Algodão areia", "Sand cotton"], {"tile_m": 1.4}],
+["cotton_rose", "plaster", "#d3a08f", "creases", 0.95, 0, "fabric", ["Algodão rosado", "Rose cotton"], {"tile_m": 1.4}],
+["cotton_mustard", "plaster", "#d59a3c", "creases", 0.95, 0, "fabric", ["Algodão mostarda", "Mustard cotton"], {"tile_m": 1.4}],
+["cotton_grey", "plaster", "#8f979c", "creases", 0.95, 0, "fabric", ["Algodão cinza", "Grey cotton"], {"tile_m": 1.4}]
+]}

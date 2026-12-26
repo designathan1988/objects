@@ -31,7 +31,7 @@ def tower():
         return path + [[f"-1 * {half}", 0, half]]
 
     storey = lambda make, r, half, m, lv, **k: make(r, lap(half), [0, "yl + bay * i", 0], m, lv, count="storeys", **k)
-    out += [storey(bar, 0.05, "tw", "brace", MID), storey(rod, 0.02, "(tw + 0.08)", "lamp_strip", NEAR, when="lit"), box("2 * tw", 0.14, "2 * tw", [0, "yl + (ht - yl) * i / 9 - 0.07", 0], "brace", FAR, count=10, hide="top bottom")]
+    out += [storey(bar, 0.05, "tw", "brace", MID), storey(rod, 0.018, "(tw + 0.062)", "lamp_strip", NEAR, when="lit"), box("2 * tw", 0.14, "2 * tw", [0, "yl + (ht - yl) * i / 9 - 0.07", 0], "brace", FAR, count=10, hide="top bottom")]
     knot = dict(a="(i % 2 * 2 + floor(i / 2) % 2) * 90", y="yl + bay * floor(i / 2)")
     out.append(prism(0.03, [[-0.02, -0.3], [0.3, 0], [-0.02, 0.3]], ["(0.06 - tw) * cos(a) + (tw + 0.03) * sin(a)", "y", "(tw + 0.03) * cos(a) - (0.06 - tw) * sin(a)"], "brace", NEAR, turn=[0, "a", 0], count="2 * storeys + 2", let=knot))
     # lamps in lengths of changing colour, on both outer sides of each tube

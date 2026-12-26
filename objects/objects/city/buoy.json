@@ -3,9 +3,9 @@
  "name": {"pt": "Boia", "en": "Navigation buoy"},
  "group": "city.waterfront",
  "place": "ground",
- "source": "IALA region B buoyage, used in Brazil: green cylindrical to port and red conical to starboard for those entering, red and white stripes in safe water, yellow for special use; market sizes: float 1.20 to 3.00 m in diameter, light 2 to 5 m above the water",
+ "source": "IALA region B buoyage, used in Brazil: green cylindrical to port and red conical to starboard for those entering, red and white stripes in safe water, yellow for special use; market sizes: float 1.20 to 3.00 m in diameter, light 2 to 5 m above the water, open link chain to a concrete sinker",
  "box": ["w", "h", "w"],
- "below": 1.75,
+ "below": "moored ? sea : 1.75",
  "over": 0.06,
  "loose": true,
  "params": [
@@ -13,9 +13,12 @@
   {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 2.4, "max": 6, "step": 0.001, "default": 3.4, "handle": {"axis": "y", "still": "floor"}},
   {"id": "mark", "name": {"pt": "Sinal", "en": "Mark"}, "type": "choice", "default": "right", "options": [{"id": "left", "name": {"pt": "Bombordo (verde)", "en": "Port (green)"}}, {"id": "right", "name": {"pt": "Boreste (vermelha)", "en": "Starboard (red)"}}, {"id": "safe", "name": {"pt": "Águas seguras", "en": "Safe water"}}, {"id": "special", "name": {"pt": "Uso especial", "en": "Special"}}]},
   {"id": "lit", "name": {"pt": "Luzes acesas", "en": "Lights on"}, "type": "switch", "default": true},
+  {"id": "moored", "name": {"pt": "Corrente e poita", "en": "Chain and sinker"}, "type": "switch", "default": true},
+  {"id": "sea", "name": {"pt": "Profundidade da água", "en": "Depth of water"}, "type": "length", "unit": "m", "min": 2.5, "max": 14, "step": 0.1, "default": 4, "when": "moored"},
   {"id": "metal", "name": {"pt": "Torre", "en": "Tower"}, "type": "material", "kinds": ["metal", "paint"], "default": "galvanised"}
  ],
  "let": [
+  {"id": "nk_", "is": "min(90, round((sea - 2.31) / 0.108) + 1)"},
   {"id": "tm", "is": "clamp(h * 0.13, 0.3, 0.6)"},
   {"id": "yt", "is": "h - tm"},
   {"id": "yl", "is": "yt - 0.5"}
@@ -46,10 +49,15 @@
   {"shape": "cyl", "size": ["tm * 0.56", "tm", 0.012], "at": [0, "yt", 0], "when": "mark == 1", "material": "sign_red", "levels": [0, 2], "moves": "sway"},
   {"shape": "ball", "size": ["tm * 0.5"], "at": [0, "yt + tm * 0.5", 0], "when": "mark == 2", "material": "sign_red", "levels": [0, 1], "moves": "sway"},
   {"shape": "box", "size": ["tm * 0.8", "tm * 0.8", "tm * 0.8"], "at": [0, "yt + tm * 0.1", 0], "when": "mark == 2", "material": "sign_red", "levels": [2, 2], "moves": "sway"},
-  {"shape": "box", "size": ["tm * 0.2", "tm * 1.24", 0.03], "at": [0, "yt + tm * 0.5 - tm * 0.62", "(i == 0 ? -1 : 1) * 0.004"], "count": 2, "when": "mark == 3", "turn": [0, 0, "(i == 0 ? -1 : 1) * 45"], "material": "sign_yellow", "levels": [0, 2], "moves": "sway"}
+  {"shape": "box", "size": ["tm * 0.2", "tm * 1.24", 0.03], "at": [0, "yt + tm * 0.5 - tm * 0.62", "(i == 0 ? -1 : 1) * 0.004"], "count": 2, "when": "mark == 3", "turn": [0, 0, "(i == 0 ? -1 : 1) * 45"], "material": "sign_yellow", "levels": [0, 2], "moves": "sway"},
+  {"shape": "tube", "path": [["(-0.03) * (i % 2)", 0.045, "(-0.03) * (1 - i % 2)"], ["(-0.03) * (i % 2)", -0.045, "(-0.03) * (1 - i % 2)"], ["(-0.015) * (i % 2)", -0.068, "(-0.015) * (1 - i % 2)"], ["(0.015) * (i % 2)", -0.068, "(0.015) * (1 - i % 2)"], ["(0.03) * (i % 2)", -0.045, "(0.03) * (1 - i % 2)"], ["(0.03) * (i % 2)", 0.045, "(0.03) * (1 - i % 2)"], ["(0.015) * (i % 2)", 0.068, "(0.015) * (1 - i % 2)"], ["(-0.015) * (i % 2)", 0.068, "(-0.015) * (1 - i % 2)"], ["(-0.03) * (i % 2)", 0.045, "(-0.03) * (1 - i % 2)"]], "at": [0, "-1.77 - (sea - 2.31) * i / max(1, nk_ - 1)", 0], "radius": 0.013, "count": "nk_", "material": "iron_black", "levels": [0, 1], "moves": "chain", "when": "moored"},
+  {"shape": "cyl", "size": [0.03, "sea - 2.2", 0.03], "at": [0, "-sea + 0.5", 0], "material": "iron_black", "levels": [2, 2], "moves": "chain", "when": "moored"},
+  {"shape": "box", "size": [1.0, 0.42, 1.0], "at": [0, "-sea", 0], "round": 0.03, "taper": 0.82, "turn": [180, 0, 0], "material": "concrete_dark", "levels": [0, 2], "when": "moored"},
+  {"shape": "tube", "path": [[-0.07, 0, 0], [-0.07, 0.09, 0], [0.07, 0.09, 0], [0.07, 0, 0]], "at": [0, "-sea + 0.4", 0], "radius": 0.02, "bend": 0.04, "material": "iron_black", "levels": [0, 1], "when": "moored"}
  ],
  "moving": [
-  {"id": "sway", "name": {"pt": "Balanço das ondas", "en": "Sway of the waves"}, "kind": "hinge", "axis": [0.35, 0, 1], "at": [0, 0, 0], "open": 11, "seconds": 2.4, "say": {"pt": ["Inclinar", "Voltar"], "en": ["Lean", "Return"]}}
+  {"id": "sway", "name": {"pt": "Balanço das ondas", "en": "Sway of the waves"}, "kind": "hinge", "axis": [0.35, 0, 1], "at": [0, 0, 0], "open": 11, "seconds": 2.4, "say": {"pt": ["Inclinar", "Voltar"], "en": ["Lean", "Return"]}},
+  {"id": "chain", "with": "sway", "name": {"pt": "Corrente", "en": "Chain"}, "kind": "hinge", "axis": [0.35, 0, 1], "at": [0, "-sea + 0.45", 0], "open": "-11 * 1.72 / (sea - 2.17)", "seconds": 2.4, "each": "moored ? 1 : 0"}
  ],
  "lights": [
   {"moves": "sway", "at": [0, "yl + 0.22", 0], "lumens": 350, "kelvin": "mark == 1 ? 1500 : mark == 3 ? 2400 : 6500", "when": "lit"}

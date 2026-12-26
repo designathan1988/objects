@@ -3,6 +3,7 @@ The heaps and the small things are in works2.py. Usage: python3 tools/families/w
 import sys
 
 from waste import *
+from ground import heap
 
 STEEL = lambda d="galvanised", pt="Aço", en="Steel", when=None: stuff("steel", pt, en, d, "metal paint", when)
 NET = lambda d="veil_green", when=None: stuff("net", "Tela", "Net", d, "net tarp", when)
@@ -234,7 +235,7 @@ concrete_mixer = recipe("concrete_mixer", "Concrete mixer", M + "concrete mixer 
      box(0.16, 0.36, 0.4, ["bx_ + 0.1", "yc - 0.3", "0 - 0.1 * d"], "body", ALL, round=0.03), box(0.004, 0.012, 0.22, ["bx_ + 0.182", "yc - 0.22 + 0.04 * i", "0 - 0.1 * d"], "shadow_gap", NEAR, count=5), cyl(0.02, 0.012, ["bx_ + 0.182", "yc", "0 - 0.1 * d + 0.1 - 0.06 * i"], ["safety_red", "safety_green"], NEAR, count=2, turn=[0, 0, 90], pick="i"), tube(0.008, [["bx_ + 0.12", "yc - 0.3", "0 - 0.1 * d - 0.1"], ["bx_ + 0.12", 0.1, "0 - 0.2 * d"], ["bx_ + 0.05", 0.01, "0 - 0.4 * d"], ["bx_ - 0.15", 0.01, "0 - 0.48 * d"]], [0, 0, 0], "rubber", MID, bend=0.08),
      tube(0.014, round_ring("0.22 * rs_ + 0.03", "x", 16), ["0 - bx_ - 0.13", "yc", 0], "safety_red", ALL, moves="tip"), bar(0.01, [[0, "0 - (0.22 * rs_ + 0.03) * cos(60 * i)", "0 - (0.22 * rs_ + 0.03) * sin(60 * i)"], [0, "(0.22 * rs_ + 0.03) * cos(60 * i)", "(0.22 * rs_ + 0.03) * sin(60 * i)"]], ["0 - bx_ - 0.13", "yc", 0], "safety_red", MID, count=3, moves="tip"), lying_x(0.022, 0.2, ["0 - bx_ - 0.06", "yc", 0], "steel_brushed"), lathe([["0.10", 0], ["0.13 * rs_ + 0.03", 0], ["0.13 * rs_ + 0.03", 0.012], ["0.10", 0.012]], ["0 - bx_ - 0.045", "yc", 0], "frame", MID, turn=[0, 0, 90]),
      # splashes of dried mix on it and under it
-     on("spill", [flagstone(12, "0.04 + 0.11 * rand(i + 31)", "0.04 + 0.1 * rand(i + 32)", "0.003 + 0.004 * rand(i + 33)", ["w * 0.45 * (rand(i + 34) - 0.5)", 0.002, "d * (0.12 + 0.36 * rand(i + 35))"], "cement_dust", MID, 9, dict(sd="50 * i + 3"), uneven=0.4, soft=0.4, tilt="0")])],
+     *heap([(1, 0), (0.86, 0.16), (0.6, 0.6), (0.3, 0.92), (0, 1)], 16, "cement_dust", MID, dict(ox="k == 0 ? 0 : k == 1 ? 0.2 : -0.24", oz="d * (k == 0 ? 0.36 : k == 1 ? 0.3 : 0.27)", sx_="k == 0 ? 0.26 : 0.13", sz_="k == 0 ? 0.19 : 0.11", sy_="k == 0 ? 0.035 : 0.018", sd="1000 * k + 5"), "3", 0.16, "0.05", when="spill")],
     dict(rs_="min((w - 0.34) / 0.74, (h - 0.5) / 0.95)", yc="h - 0.44 * rs_ - 0.06", bx_="0.375 * rs_ + 0.09", tilt_="lean"),
     moving=[dict(id="tip", name=two("Bascular", "Tip"), kind="hinge", axis=[1, 0, 0], at=[0, "yc", 0], open="112 - lean", seconds=2.4, say=dict(pt=["Virar", "Levantar"], en=["Tip", "Raise"])), dict(id="spin", name=two("Tambor", "Drum"), kind="hinge", axis=[0, "cos(lean)", "sin(lean)"], at=[0, "yc", 0], open=360, seconds=2.2, loop=True, on="tip", say=dict(pt=["Ligar", "Desligar"], en=["Start", "Stop"]))],
     clear=dict(front=0.8), over=0.32, below=0.01, loose=True, facts=[fact("litres", "Tambor", "Drum", "round(300 * rs_ * rs_ * rs_ / 10) * 10", "L")], anchors=[anchor("work", "stand", [0, 0, "d / 2 + 0.4"], 180), anchor("power", "power", ["bx_ - 0.15", 0.05, "0 - 0.48 * d"], 0)])

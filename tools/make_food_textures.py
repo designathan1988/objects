@@ -105,6 +105,13 @@ def marbled():
     save("food_marbled", shade(linear("a52a2c"), (0.75 + 0.35 * n[1] + 0.2 * n[4]) * (1 - veins)) + shade(linear("efd9cc"), veins), 3 * n[3] + 2 * n[4] + 1.5 * veins, 0.35, 0.32 + 0.2 * n[3], np.ones((N, N)))
 
 
+def apple_skin():
+    """The skin of one apple, stalk at the top: red over yellow in fine streaks."""
+    along = np.repeat(small(90)[:1], N, 0) * 0.6 + np.repeat(small(34)[:1], N, 0) * 0.4
+    k = np.clip(0.35 * (along - 0.4) + 1.9 * (small(3, 2) - 0.6) + 0.5 * (small(24) - 0.5), 0, 0.7)
+    save("food_apple_skin", shade(linear("a51d1c"), (1 - k) * (0.85 + 0.3 * small(6))) + shade(linear("dba94c"), k), np.zeros((N, N)), 0.1, np.full((N, N), 0.3), np.ones((N, N)))
+
+
 def sausage():
     """Coarse mince seen through the skin: red with crumbs of fat."""
     p, crumbs = Pile(linear("a8443a")), [linear(q) for q in ("e6b9a6", "c4685a", "8f2f2a", "b5503f")]
@@ -136,7 +143,7 @@ DRAW = dict(
     carrots=lambda: lumps("food_carrots", "3c1804", 80, (0.085, 0.014), ("dd6a14", "e27a20", "d25c0e"), paint=carrot, turn=(0.0, 0.2), square=1.7, strength=0.4, rough=0.5),
     mince=lambda: lumps("food_mince", "6e1a1a", 1500, (0.012, 0.0032), ("a83232", "b84a44", "8f2426", "c86a60", "dba090"), square=2.6, strength=0.45, rough=0.35, folds=0.5, light=0.8),
     cubes=lambda: lumps("food_cubes", "4a1012", 170, (0.018, 0.016), ("8f2528", "a03032", "7f1d22", "b5605a"), square=5, strength=0.35, rough=0.33, ragged=0.12),
-    rice=lambda: lumps("food_rice_heap", "f0eadb", 2600, (0.0052, 0.0019), ("f4f0e4", "ece6d6", "faf7ee"), strength=0.5, rough=0.6, folds=0.2, light=0.85),
+    rice=lambda: lumps("food_rice_heap", "f0eadb", 1900, (0.0064, 0.0024), ("f4f0e4", "ece6d6", "faf7ee"), strength=0.5, rough=0.6, folds=0.2, light=0.6),
     beans=lambda: lumps("food_beans_heap", "2c1610", 1100, (0.0068, 0.0045), ("5a2c1e", "6a3626", "4a2218"), paint=bean, strength=0.4, rough=0.22, sauce="3a1c12", light=1.0),
     stew=lambda: lumps("food_stew", "5a2410", 130, (0.021, 0.017), ("7a3a1c", "8c4a26", "6a2e16", "c9772a", "7f8f3a"), square=3.4, ragged=0.16, strength=0.35, rough=0.3, sauce="8a3412"),
     pasta=lambda: lumps("food_pasta", "a8481c", 420, (0.02, 0.0062), ("ecc46a", "e6b656", "f0cf80", "dd8a3c"), square=4, strength=0.4, rough=0.4, sauce="b8401a"),
@@ -144,6 +151,6 @@ DRAW = dict(
     greens=lambda: lumps("food_greens", "1c300c", 260, (0.034, 0.021), ("5f8f2e", "7aa83c", "4c7a26", "93bb54"), paint=leafy, square=1.9, ragged=0.3, strength=0.4, rough=0.45, folds=9),
     tomatoes=lambda: lumps("food_tomatoes", "4a0c08", 150, (0.02, 0.0175), ("c4281c", "d23a24", "b81f18"), strength=0.4, rough=0.2),
     corn=lambda: lumps("food_corn", "7a5a10", 1100, (0.0058, 0.0048), ("ecc030", "f2cc48", "e0ae20"), square=3, strength=0.45, rough=0.35, light=0.9),
-    marbled=marbled, sausage=sausage, cabbage=cabbage)
+    apple_skin=apple_skin, marbled=marbled, sausage=sausage, cabbage=cabbage)
 for name in asked or DRAW:
     DRAW[name]()

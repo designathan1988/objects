@@ -47,7 +47,7 @@ THICK = lambda d, a, b: length("d", "Diâmetro do tronco", "Trunk diameter", d, 
 FRONDS = lambda d, a, b: count("fronds", "Folhas", "Leaves", d, a, b)
 
 coconut = grown("tree_coconut", "Coconut palm", "Usual sizes: tall coconut palm 6 to 20 m high, leaning trunk of 25 to 35 cm with rings, leaves of 4 to 5.50 m, coconut of 20 to 30 cm",
-                [H(12, 3, 20), W(8.4, 4, 11), THICK(0.28, 0.16, 0.45), FRONDS(26, 10, 34), count("nuts", "Cocos", "Coconuts", 9, 0, 20), LEAN(9, 25), LEAF("crown_fresh"), BARK("bark_grey")],
+                [H(16, 3, 20), W(8, 4, 11), THICK(0.28, 0.16, 0.45), FRONDS(26, 10, 34), count("nuts", "Cocos", "Coconuts", 9, 0, 20), LEAN(9, 25), LEAF("crown_fresh"), BARK("bark_grey")],
                 palm(trunk="d / 2", foot=1.7, slim=0.72, many="fronds", first=82, last=-55, sag=(16, 19), rings=0.15),
                 parts=[ball("0.105 + 0.02 * rand(i + 71)", ["off + sin(i * 137.5 + a0) * (r0 + 0.13 + 0.10 * (i % 3))", "yt - 0.30 - 0.14 * (i % 3) - 0.08 * rand(i + 72)", "cos(i * 137.5 + a0) * (r0 + 0.13 + 0.10 * (i % 3))"], "grove_coconut", MID, count="nuts")])
 royal = grown("tree_royal_palm", "Royal palm", "Usual sizes: royal palm 10 to 30 m high, grey column 40 to 60 cm in diameter, green crownshaft of 1.50 to 2 m, leaves of 3 to 5 m",
