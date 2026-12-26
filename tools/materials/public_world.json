@@ -50,5 +50,6 @@
  ["medal", "paint", "#5f7f86", null, 0.4, 0],
  ["leaf_paint", "paint", "#efe3c6", "wood_fine", 0.5, 0],
  ["glass_lens_clear", "glass", "#f4efe0", null, 0.03, 0, null, null, {"alpha": 0.55}],
- ["gilt_thread", "none", "#d9a441", null, 0.45, 0.2]
+ ["gilt_thread", "none", "#d9a441", null, 0.45, 0.2],
+ ["gilt_fringe", "metal", "#d9a441", "strands", 0.4, 0.25, null, null, {"tile_m": 0.12}]
 ]}

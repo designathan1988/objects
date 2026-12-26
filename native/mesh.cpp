@@ -1301,13 +1301,13 @@ class Mesh::Maker {
         grid[many++] = {q, unit(length(own[0], own[1], own[2]) > 1e-14 ? own : sheet_wide), s * lu, t * lv};
       }
     open(p.material, 2 * many + 16 * n, 12 * n * n + 24 * n);
-    const auto put = [&](const Knot& k, double way, const Vec& normal, double v) {
-      vertex(k.q[0] + k.n[0] * way * thick / 2, k.q[1] + k.n[1] * way * thick / 2, k.q[2] + k.n[2] * way * thick / 2, normal[0], normal[1], normal[2], k.u, v);
+    const auto put = [&](const Knot& k, double way, const Vec& normal, double u, double v) {
+      vertex(k.q[0] + k.n[0] * way * thick / 2, k.q[1] + k.n[1] * way * thick / 2, k.q[2] + k.n[2] * way * thick / 2, normal[0], normal[1], normal[2], u, v);
     };
     for (const int way : {1, -1}) {
       if (way < 0 && level == 2) break;
       const Id first = next_;
-      for (std::size_t k = 0; k < many; ++k) put(grid[k], way, {grid[k].n[0] * way, grid[k].n[1] * way, grid[k].n[2] * way}, grid[k].v);
+      for (std::size_t k = 0; k < many; ++k) put(grid[k], way, {grid[k].n[0] * way, grid[k].n[1] * way, grid[k].n[2] * way}, grid[k].u, grid[k].v);
       for (Id j = 0; j < n; ++j)
         for (Id i = 0; i < n; ++i) {
           const Id k = first + j * (n + 1) + i;
@@ -1324,10 +1324,11 @@ class Mesh::Maker {
         if (!(length(along[0], along[1], along[2]) > kNowhere)) along = {g.n[1] == 0 ? 1e-3 : -g.n[1], g.n[0], 0};  // an edge of no length: any way within the sheet
         const Vec o = unit(across(along, g.n)), out = {-o[0], -o[1], -o[2]};
         const Id i = next_;
-        put(g, 1, out, g.v + thick / 2);
-        put(g, -1, out, g.v - thick / 2);
-        put(h, -1, out, h.v - thick / 2);
-        put(h, 1, out, h.v + thick / 2);
+        const double du = step == 1 || step == -1 ? 0 : thick / 2, dv = thick / 2 - du;  // the texture goes across the edge as well as along it
+        put(g, 1, out, g.u + du, g.v + dv);
+        put(g, -1, out, g.u - du, g.v - dv);
+        put(h, -1, out, h.u - du, h.v - dv);
+        put(h, 1, out, h.u + du, h.v + dv);
         quad(i, i + 3, i + 2, i + 1);
       }
   }

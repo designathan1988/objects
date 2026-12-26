@@ -153,6 +153,7 @@ func _drawn(p: ObjectRecipe.Part, level: int) -> Array[_Skin]:
 		&"lathe": _lathe(p, level)
 		&"tube": _tube(p, level)
 		&"skin": _body(p, level)
+		&"shell": _shell(p, level)
 		&"sheet": _sheet(p, level)
 		_: _card(p)
 	_close()
@@ -1139,9 +1140,9 @@ func _body(p: ObjectRecipe.Part, level: int) -> void:
 			var v: float = i / float(n) * TAU * about
 			var along: Vector3 = _along(way, out)
 			if level_grain:
-				_put(Vector3(at[q], at[q + 1], at[q + 2]), out, v, u, out.cross(along) * -1.0, 1.0)
+				_put(Vector3(at[q], at[q + 1], at[q + 2]), out, v, u, out.cross(along), -1.0)
 			else:
-				_put(Vector3(at[q], at[q + 1], at[q + 2]), out, u, v, along, -1.0)
+				_put(Vector3(at[q], at[q + 1], at[q + 2]), out, u, v, along, 1.0)
 	for r: int in many - 1:
 		for i: int in n:
 			var k: int = first + r * (n + 1) + i
@@ -1165,6 +1166,107 @@ func _body(p: ObjectRecipe.Part, level: int) -> void:
 				_tri(c + n, c + (i + 1) % n, c + i)
 			else:
 				_tri(c + n, c + i, c + (i + 1) % n)
+
+
+# ---------------------------------------------------------------- shell
+
+## A surface through a net of points: its front, its back a thickness behind it, and the rims between them. The texture is measured from the
+## middle of each row, and up each column.
+func _shell(p: ObjectRecipe.Part, level: int) -> void:
+	var net: ObjectRecipe.Net = ObjectRecipe.shelled(p, level)
+	var high: int = net.rows
+	var wide: int = net.wide
+	if high == 0:
+		return
+	var all: int = high * wide
+	var hide: PackedStringArray = p.common.hide
+	var turned: bool = p.common.grain == &"y"
+	var at: PackedVector3Array = PackedVector3Array()
+	var look: PackedVector3Array = PackedVector3Array()
+	var over: PackedVector3Array = PackedVector3Array()
+	var u: PackedFloat64Array = PackedFloat64Array()
+	var v: PackedFloat64Array = PackedFloat64Array()
+	var _error: int = u.resize(all) + v.resize(all)
+	for k: int in all:
+		var _full: bool = at.append(Vector3(net.at[k * 3], net.at[k * 3 + 1], net.at[k * 3 + 2]))
+		_full = look.append(Vector3(net.normal[k * 3], net.normal[k * 3 + 1], net.normal[k * 3 + 2]))
+		_full = over.append(Vector3(net.over[k * 3], net.over[k * 3 + 1], net.over[k * 3 + 2]))
+	for r: int in high:
+		var o: int = r * wide
+		for c: int in range((wide >> 1) + 1, wide):
+			u[o + c] = u[o + c - 1] + at[o + c].distance_to(at[o + c - 1])
+		for c: int in range((wide >> 1) - 1, -1, -1):
+			u[o + c] = u[o + c + 1] - at[o + c].distance_to(at[o + c + 1])
+		for c: int in wide:
+			v[o + c] = v[o - wide + c] + at[o + c].distance_to(at[o - wide + c]) if r > 0 else 0.0
+	_room(2 * (4 * (high - 1) * (wide - 1) if p.common.flat else all) + 4 * (high + wide), 4 * (high - 1) * (wide - 1) + 4 * (high + wide))
+	for side: int in 2:
+		if hide.has("back" if side == 1 else "front"):
+			continue
+		var back: float = p.form.size[0] * side
+		var way: float = 1.0 - 2.0 * side
+		var first: int = _n
+		if not p.common.flat:
+			for k: int in all:
+				_net_put(at[k] - look[k] * back, look[k] * way, u[k], v[k], over[k], way, turned)
+		for r: int in high - 1:
+			for c: int in wide - 1:
+				var k: int = r * wide + c
+				var i: int = first + k
+				var next: int = wide
+				if p.common.flat:
+					var a: Vector3 = at[k] - look[k] * back
+					var b: Vector3 = at[k + 1] - look[k + 1] * back
+					var d: Vector3 = at[k + wide + 1] - look[k + wide + 1] * back
+					var e: Vector3 = at[k + wide] - look[k + wide] * back
+					var n: Vector3 = (d - a).cross(e - b)
+					n = n.normalized() if n.length_squared() > 1e-28 else look[k]
+					i = _n
+					_net_put(a, n * way, u[k], v[k], b - a if a != b else d - e, way, turned)
+					_net_put(b, n * way, u[k + 1], v[k + 1], b - a if a != b else d - e, way, turned)
+					_net_put(e, n * way, u[k + wide], v[k + wide], d - e if d != e else b - a, way, turned)
+					_net_put(d, n * way, u[k + wide + 1], v[k + wide + 1], d - e if d != e else b - a, way, turned)
+					next = 2
+				if side == 0:
+					_quad(i, i + 1, i + next + 1, i + next)
+				else:
+					_quad(i, i + next, i + next + 1, i + 1)
+	var rims: PackedStringArray = PackedStringArray(["bottom", "right", "top", "left"])
+	var starts: PackedInt32Array = PackedInt32Array([0, wide - 1, (high - 1) * wide, 0])
+	for rim: int in 4:
+		if hide.has(rims[rim]) or (net.along if rim % 2 == 0 else net.around):
+			continue
+		var from: int = starts[rim]
+		var step: int = 1 if rim % 2 == 0 else wide
+		var first: int = _n
+		var many: int = wide if rim % 2 == 0 else high
+		for j: int in many:
+			var k: int = from + step * j
+			var w: Vector3 = Vector3(net.up[k * 3], net.up[k * 3 + 1], net.up[k * 3 + 2]) if rim % 2 == 0 else over[k]
+			var out: Vector3 = (w - look[k] * w.dot(look[k])).normalized() * (1.0 if rim == 1 or rim == 2 else -1.0)
+			var run: float = u[k] if rim % 2 == 0 else v[k]
+			var along: Vector3 = _along(at[mini(j + 1, many - 1) * step + from] - at[maxi(j - 1, 0) * step + from], out)
+			var hand: float = 1.0 if out.cross(along).dot(look[k]) >= 0.0 else -1.0
+			for down: float in PackedFloat64Array([0.0, p.form.size[0]]):
+				if turned:
+					_put(at[k] - look[k] * down, out, -down, run, look[k], -hand)
+				else:
+					_put(at[k] - look[k] * down, out, run, -down, along, hand)
+		for j: int in many - 1:
+			var i: int = first + 2 * j
+			if rim < 2:
+				_quad(i, i + 1, i + 3, i + 2)
+			else:
+				_quad(i, i + 2, i + 3, i + 1)
+
+
+## A point of a shell's face: `across` the way its row goes, `way` 1 on the front and -1 on the back.
+func _net_put(at: Vector3, n: Vector3, u: float, v: float, across: Vector3, way: float, turned: bool) -> void:
+	var t: Vector3 = _along(across, n)
+	if turned:
+		_put(at, n, v, u, n.cross(t) * way, -way)
+	else:
+		_put(at, n, u, v, t, way)
 
 
 # ---------------------------------------------------------------- tube
@@ -1400,7 +1502,14 @@ func _hem(first: int, from: int, step: int, count: int, lifts: PackedVector3Arra
 			var o: int = a if q < 2 else b
 			var up: float = 1.0 if q == 0 or q == 3 else -1.0
 			var uv: Vector2 = _t[first + o]
-			_put(_p[first + o] - lifts[o] * (1.0 - up), out, uv.x, -uv.y + up * half, _along(way, out), 1.0)
+			var face: Vector3 = _q[first + o]
+			var on: Vector3 = way if step > 0 else -way # along the cloth, as its texture grows
+			if absi(step) == 1:
+				var t: Vector3 = _along(on, out)
+				_put(_p[first + o] - lifts[o] * (1.0 - up), out, uv.x, -uv.y + up * half, t, 1.0 if out.cross(t).dot(face) >= 0.0 else -1.0)
+			else: # the texture goes across the edge as well as along it
+				var t: Vector3 = _along(face, out)
+				_put(_p[first + o] - lifts[o] * (1.0 - up), out, uv.x + up * half, -uv.y, t, 1.0 if out.cross(t).dot(on) >= 0.0 else -1.0)
 		_quad(next, next + 3, next + 2, next + 1)
 
 

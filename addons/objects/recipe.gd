@@ -1184,7 +1184,7 @@ static func corners(p: Part) -> PackedFloat64Array:
 			var net: Net = shelled(p)
 			for back: float in PackedFloat64Array([0.0, f.size[0]]):
 				for k: int in net.at.size():
-					local.append(net.at[k] - net.normal[k] * back)
+					var _full: bool = local.append(net.at[k] - net.normal[k] * back)
 		&"sheet":
 			if p.common.flat:
 				_panel_corners(f, local)
@@ -1449,6 +1449,156 @@ static func on_skin(f: Form, rows: PackedFloat64Array, row: int, turn: float, fo
 	var x: float = rows[row + 12] * c * deep
 	var z: float = (rows[row + 13] if s >= 0.0 else rows[row + 14]) * s * deep + f.cup * rows[row + 12] * c * c
 	return PackedFloat64Array([rows[row] + rows[row + 3] * x + rows[row + 6] * z, rows[row + 1] + rows[row + 4] * x + rows[row + 7] * z, rows[row + 2] + rows[row + 5] * x + rows[row + 8] * z])
+
+
+## A smooth surface through a net of points, row after row, three numbers a point: where it is, where it looks, the way across, the way up.
+class Net extends RefCounted:
+	var rows: int = 0
+	var wide: int = 0
+	var around: bool = true # each row ends where it began
+	var along: bool = true # the last row lies on the first
+	var at: PackedFloat64Array = PackedFloat64Array()
+	var normal: PackedFloat64Array = PackedFloat64Array()
+	var over: PackedFloat64Array = PackedFloat64Array()
+	var up: PackedFloat64Array = PackedFloat64Array()
+
+
+## recipe.py `eased_line`: a smooth line through the `m` points of `line` that begin at `from` and lie `step` apart.
+static func _eased_line(line: PackedFloat64Array, from: int, step: int, m: int, steps: int, closed: bool, out: PackedFloat64Array) -> void:
+	var h: PackedFloat64Array = PackedFloat64Array()
+	var way: PackedFloat64Array = PackedFloat64Array()
+	var slope: PackedFloat64Array = PackedFloat64Array()
+	var _error: int = slope.resize(m * 3)
+	for i: int in m - 1:
+		var a: int = (from + step * i) * 3
+		var b: int = a + step * 3
+		var x: float = line[b] - line[a]
+		var y: float = line[b + 1] - line[a + 1]
+		var z: float = line[b + 2] - line[a + 2]
+		var l: float = maxf(1e-6, sqrt(sqrt(x * x + y * y + z * z)))
+		var _full: bool = h.append(l)
+		way.append_array([x / l, y / l, z / l])
+	for i: int in m:
+		var j: int = i - 1 if i > 0 else m - 2
+		var l: int = i if i < m - 1 else 0
+		if (i > 0 and i < m - 1) or closed:
+			for k: int in 3:
+				slope[i * 3 + k] = (way[j * 3 + k] * h[l] + way[l * 3 + k] * h[j]) / (h[j] + h[l])
+	if not closed:
+		var last: int = (m - 1) * 3
+		for k: int in 3:
+			slope[k] = 2.0 * way[k] - slope[3 + k] if m > 2 else way[k]
+			slope[last + k] = 2.0 * way[last - 3 + k] - slope[last - 3 + k] if m > 2 else way[k]
+	for i: int in m - 1:
+		var p: int = (from + step * i) * 3
+		for j: int in steps:
+			var u: float = j / float(steps)
+			var a: float = 2.0 * u * u * u - 3.0 * u * u + 1.0
+			var b: float = (u * u * u - 2.0 * u * u + u) * h[i]
+			var c: float = 3.0 * u * u - 2.0 * u * u * u
+			var e: float = (u * u * u - u * u) * h[i]
+			for k: int in 3:
+				var _full: bool = out.append(a * line[p + k] + b * slope[i * 3 + k] + c * line[p + step * 3 + k] + e * slope[i * 3 + 3 + k])
+	var end: int = (from + step * (m - 1)) * 3
+	out.append_array([line[end], line[end + 1], line[end + 2]])
+
+
+static func shelled(p: Part, level: int = 0) -> Net:
+	var out: Net = Net.new()
+	var f: Form = p.form
+	var n: int = int(_rounded(f.across))
+	if n < 2 or f.path.size() < 2 * n or f.path.size() % n != 0:
+		return out
+	var m: int = int(f.path.size() / float(n))
+	var steps: int = 1 if p.common.flat else clampi(int(_rounded(f.steps)), 1, 8)
+	var net: PackedFloat64Array = PackedFloat64Array()
+	for q: PackedFloat64Array in f.path:
+		net.append_array(q)
+	for r: int in m:
+		out.around = out.around and _same(net, r * n, r * n + n - 1)
+	for c: int in n:
+		out.along = out.along and _same(net, c, (m - 1) * n + c)
+	var wide: int = (n - 1) * steps + 1
+	var high: int = (m - 1) * steps + 1
+	var rows: PackedFloat64Array = PackedFloat64Array()
+	var columns: PackedFloat64Array = PackedFloat64Array()
+	for r: int in m:
+		_eased_line(net, r * n, 1, n, steps, out.around, rows)
+	for c: int in wide:
+		_eased_line(rows, c, wide, m, steps, out.along, columns)
+	var stride: int = 1 if level == 0 else (steps + 1) >> 1 if level == 1 else steps
+	for r: int in high:
+		if r % steps % stride != 0:
+			continue
+		out.rows += 1
+		for c: int in wide:
+			if c % steps % stride == 0:
+				var k: int = (c * high + r) * 3
+				out.at.append_array([columns[k], columns[k + 1], columns[k + 2]])
+	out.wide = int(out.at.size() / 3.0 / out.rows)
+	var R: int = out.rows
+	var C: int = out.wide
+	var whole: PackedFloat64Array = _crossed(_apart(out.at, R * C - 1, 0), _apart(out.at, (R - 1) * C, C - 1))
+	for r: int in R:
+		for c: int in C:
+			var t: PackedFloat64Array = _way(out.at, r * C, 1, c, C, out.around)
+			var s: PackedFloat64Array = _way(out.at, c, C, r, R, out.along)
+			if _dot(t, t) < 1e-18: # a row drawn together in one point: as the next one goes
+				t = _way(out.at, (r + 1 if r < R - 1 else r - 1) * C, 1, c, C, out.around)
+			if _dot(s, s) < 1e-18:
+				s = _way(out.at, c + 1 if c < C - 1 else c - 1, C, r, R, out.along)
+			var v: PackedFloat64Array = _crossed(t, s)
+			if _dot(v, v) < 1e-28:
+				v = whole.duplicate() if _dot(whole, whole) > 1e-28 else PackedFloat64Array([0.0, 0.0, 1.0])
+			var _long: bool = _over(v, 0.0)
+			out.normal.append_array(v)
+			out.over.append_array(t)
+			out.up.append_array(s)
+	for rim: Array[int] in [[0, 1, C] as Array[int], [(R - 1) * C, 1, C] as Array[int], [0, C, R] as Array[int], [C - 1, C, R] as Array[int]] as Array[Array]: # a rim drawn together in one point looks one way
+		var one: bool = true
+		var v: PackedFloat64Array = PackedFloat64Array([0.0, 0.0, 0.0])
+		for j: int in rim[2]:
+			var k: int = rim[0] + rim[1] * j
+			var d: PackedFloat64Array = _apart(out.at, k, rim[0])
+			one = one and _dot(d, d) < 1e-18
+			for i: int in 3:
+				v[i] += out.normal[k * 3 + i]
+		if one and _over(v, 1e-9):
+			for j: int in rim[2]:
+				for i: int in 3:
+					out.normal[(rim[0] + rim[1] * j) * 3 + i] = v[i]
+	return out
+
+
+static func _same(list: PackedFloat64Array, a: int, b: int) -> bool:
+	return absf(list[a * 3] - list[b * 3]) < 1e-6 and absf(list[a * 3 + 1] - list[b * 3 + 1]) < 1e-6 and absf(list[a * 3 + 2] - list[b * 3 + 2]) < 1e-6
+
+
+static func _apart(list: PackedFloat64Array, a: int, b: int) -> PackedFloat64Array:
+	return PackedFloat64Array([list[a * 3] - list[b * 3], list[a * 3 + 1] - list[b * 3 + 1], list[a * 3 + 2] - list[b * 3 + 2]])
+
+
+static func _crossed(a: PackedFloat64Array, b: PackedFloat64Array) -> PackedFloat64Array:
+	return PackedFloat64Array([a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]])
+
+
+## Which way a line of points goes at its point `k`: at its ends as an arc would go on.
+static func _way(list: PackedFloat64Array, from: int, step: int, k: int, many: int, closed: bool) -> PackedFloat64Array:
+	if k > 0 and k < many - 1:
+		return _apart(list, from + step * (k + 1), from + step * (k - 1))
+	if closed:
+		return _apart(list, from + step, from + step * (many - 2))
+	var a: int = from + step * (0 if k == 0 else many - 1)
+	var b: int = from + step * (1 if k == 0 else many - 2)
+	var d: PackedFloat64Array = _apart(list, b, a)
+	if many > 2:
+		var c: int = from + step * (2 if k == 0 else many - 3)
+		for i: int in 3:
+			d[i] = 4.0 * list[b * 3 + i] - 3.0 * list[a * 3 + i] - list[c * 3 + i]
+	if k > 0:
+		for i: int in 3:
+			d[i] = -d[i]
+	return d
 
 
 static func _count(line: PackedFloat64Array) -> int:

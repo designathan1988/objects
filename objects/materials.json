@@ -630,6 +630,7 @@
   {"name": "leaf_paint", "finish": "paint", "rgb": "#efe3c6", "tile_m": 1.0, "rough": 0.5, "metal": 0, "maps": {"color": "textures/wood_fine_colour.jpg", "normal": "textures/wood_fine_normal.jpg", "orm": "textures/wood_fine_orm.jpg"}},
   {"name": "glass_lens_clear", "finish": "glass", "rgb": "#f4efe0", "tile_m": 1.0, "rough": 0.03, "metal": 0, "maps": null, "alpha": 0.55},
   {"name": "gilt_thread", "finish": "none", "rgb": "#d9a441", "tile_m": 1.0, "rough": 0.45, "metal": 0.2, "maps": null},
+  {"name": "gilt_fringe", "finish": "metal", "rgb": "#d9a441", "tile_m": 0.12, "rough": 0.4, "metal": 0.25, "maps": {"color": "textures/strands_colour.jpg", "normal": "textures/strands_normal.jpg", "orm": "textures/strands_orm.jpg"}},
   {"name": "rail_rust", "finish": "metal", "rgb": "#55433a", "tile_m": 0.35, "rough": 0.8, "metal": 0.15, "maps": {"color": "textures/metal_brushed_colour.jpg", "normal": "textures/metal_brushed_normal.jpg", "orm": "textures/metal_brushed_orm.jpg"}},
   {"name": "rail_head", "finish": "metal", "rgb": "#c3c7c9", "tile_m": 0.35, "rough": 0.3, "metal": 0.6, "maps": {"color": "textures/metal_brushed_colour.jpg", "normal": "textures/metal_brushed_normal.jpg", "orm": "textures/metal_brushed_orm.jpg"}},
   {"name": "ballast", "finish": "stone", "rgb": "#8d8a84", "tile_m": 1.5, "rough": 0.95, "metal": 0, "maps": {"color": "textures/gravel_colour.jpg", "normal": "textures/gravel_normal.jpg", "orm": "textures/gravel_orm.jpg"}, "vary": 0.12},

@@ -217,7 +217,7 @@ iwan = recipe("portal_iwan", "Iwan portal", M + "arches of 3 to 12 m by 5 to 20 
      box(0.05, 1.0, "dv - 0.002", [f"{side} * (aa - 0.0)", 0, "zb + dv / 2"], "stone", MID, count=2, joined=True, hide="bottom"), box("aa - dw / 2 - 0.2", 1.0, 0.05, [f"{side} * (aa + dw / 2 + 0.2) / 2", 0, "zb + 0.025"], "stone", MID, count=2, joined=True, hide="bottom"), box(0.075, 0.12, "dv - 0.004", [f"{side} * (aa - 0.012)", 0, "zb + dv / 2"], "stone", NEAR, count=2, hide="bottom"), box("aa - dw / 2 - 0.2", 0.12, 0.075, [f"{side} * (aa + dw / 2 + 0.2) / 2", 0, "zb + 0.0375"], "stone", NEAR, count=2, hide="bottom"),
      # the door: a pointed arch of tile edged in turquoise, a wooden frame, two panelled leaves
      B.band(0.0, 0.15, 0.06, "dh", "zb + 0.045", "tile_medallion", NEAR, "dh", 2), B.sweep([[f"0.022 * {num(math.cos(math.radians(a)))}", f"0.022 * {num(math.sin(math.radians(a)))}"] for a in range(45, 405, 90)], "dh", "glaze_turquoise", NEAR, 0.16, "dh", 2, z="zb + 0.07"), B.sweep(line3, "dh", "glaze_cream", NEAR, 0.004, "dh", 2, z="zb + 0.07"), B.fill(-0.0, 0.05, "dh", "zb - 0.03", "tile", MID, 0.0, 1),
-     box(0.09, "dh", 0.16, [f"{side} * (dw / 2 + 0.005)", 0, "zb - 0.06"], "leaf", MID, count=2, hide="top bottom", round=0.006, grain="y"), box("dw + 0.1", 0.1, 0.17, [0, "dh - 0.06", "zb - 0.06"], "leaf", MID, grain="x"),
+     box(0.09, "dh", 0.16, [f"{side} * (dw / 2 + 0.005)", 0, "zb - 0.06"], "leaf", MID, count=2, hide="top bottom", round=0.006, grain="y"), box("dw + 0.1", 0.1, 0.17, [0, "dh - 0.06", "zb - 0.06"], "leaf", MID, grain="x"), box("dw - 0.085", 0.034, 0.024, [0, "dh - 0.088", "zb - 0.031"], "leaf", MID, grain="x"),
      panelled("(i == 0 ? -1 : 1) * (dw / 4 - 0.02)", 0.01, "zb - 0.075", "dw / 2 - 0.043", "dl", [(0.16, "dl * 0.36 - 0.055"), ("dl * 0.36 + 0.055", "dl * 0.76 - 0.055"), ("dl * 0.76 + 0.055", "dl - 0.11")], "leaves ? 2 : 0", stile="0.105", moves="leaf"),
      stud(0.019, "(i < 12 ? -1 : 1) * (0.055 + (dw / 2 - 0.15) * (i % 3) / 2)", "0.01 + (r_ == 0 ? 0.08 : r_ == 1 ? dl * 0.36 : r_ == 2 ? dl * 0.76 : dl - 0.055)", "zb - 0.046", "brass", "leaves ? 24 : 0", let=dict(r_="floor((i % 12) / 3)"), moves="leaf"),
      box(0.042, "dh - 0.09", 0.034, [0.002, 0.02, "zb - 0.028"], "leaf", NEAR, count="leaves ? 2 : 0", when="i == 1", moves="leaf", grain="y"), skin([[0, 0, 0], [0, 0, 0.012], [0, 0, 0.022]], [[0.046, 0.046], [0.038, 0.038], [0.008, 0.008]], ["(i == 0 ? -1 : 1) * 0.072", "0.01 + dl * 0.56", "zb - 0.045"], "brass", NEAR, count="leaves ? 2 : 0", steps=1, around=18, hide="bottom", moves="leaf"),
@@ -332,43 +332,57 @@ round_ = recipe("door_round", "Round door", M + "circles of 1.20 to 2.10 m, leaf
 
 # ------------------------------------------------------------------ the door in the cliff, from the cave houses of Guadix: the rock is the wall. It hides all that is cut, and the door stands deep in it
 V, Y_ = Head("a", "2 * ma", ("elliptical",), form="0", rise="ma * 0.62", limits=dict(elliptical=(0.2, 0.6, 1))), Head("b", "dw", ("elliptical",), form="0", rise="dw * 0.34", limits=dict(elliptical=(0.2, 0.6, 1)))
-JN, KN = 36, 11  # pieces of the rock's face: along the mouth, and from the mouth outwards
+rock_z = ("(1 - pow(1 - clamp(min(min({x} + ox, ox - {x}), oy - {y}) / 0.45, 0, 1), 2)) * lip * (0.7 + 0.09 * sin(150 * {x} + 70 * {y} + 360 * rand(1)) + 0.09 * sin(230 * {y} - 110 * {x} + 360 * rand(2)) + 0.05 * sin(420 * {x} + 260 * {y} + 360 * rand(3))"
+          " + 0.34 * max(0, 1 - pow(abs({y} - oy + 0.42 + 0.1 * sin(170 * {x} + 360 * rand(4))) / 0.36, 2)) + 0.3 * max(0, 1 - pow(abs(abs({x}) - ox + 0.42 + 0.12 * sin(140 * {y} + 360 * rand(6))) / 0.4, 2)) + 0.2 * max(0, 1 - pow({y} / 0.5, 2)))")  # how far the rock stands out at a place: gentle waves, a brow over all, a mass at each side, a swelling foot
+
+
+def net(cols, rows, faces, when):
+    """The face of the rock round a hole, smooth both ways. cols: for every column the point on the hole's edge and the one at the outer edge. rows: (how far
+    from the hole, "m" in metres or "s" in shares of the way, z of its own or None for the rock's). faces: (first row, last row, materials, which one)."""
+    out = []
+    for a, b, mats, which in faces:
+        let, path = {}, []
+        for c, (px, py, qx, qy) in enumerate(cols):
+            let.update({f"p{c}": px, f"q{c}": py, f"u{c}": f"{qx} - p{c}", f"v{c}": f"{qy} - q{c}", f"l{c}": f"max(0.05, sqrt(u{c} * u{c} + v{c} * v{c}))"})
+        for r in range(a, b + 1):
+            d, how, z = rows[r]
+            for c in range(len(cols)):
+                c_ = c % (len(cols) - 1) if cols[0] == cols[-1] else c  # a ring ends in the very point where it began
+                k = f"({d}) / l{c}" if how == "m" else str(d)
+                wob = "0" if how == "m" and z is not None else "0.06"
+                foot = 1 if cols[0] != cols[-1] and c in (0, len(cols) - 1) or how == "s" and float(d) >= 1 else 0
+                let[f"x{r}_{c}"] = f"p{c} + u{c} * {k}" + ("" if wob == "0" else f" + {wob} * (rand({r * 41 + c_ + 7}) - 0.5)" if not foot else "")
+                let[f"y{r}_{c}"] = f"q{c} + v{c} * {k}" + ("" if wob == "0" or foot else f" + {wob} * (rand({r * 41 + c_ + 907}) - 0.5)")
+                own = rock_z.format(x=f"x{r}_{c}", y=f"y{r}_{c}")
+                rough_ = f" + 0.05 * lip * (rand({r * 41 + c_ + 1807}) - 0.5)" if not foot else ""
+                path.append([f"x{r}_{c}", f"y{r}_{c}", z if z is not None else f"wall / 2 - 0.02 + {own}{rough_}"])
+        out.append(shell(len(cols), path, 0.012, [0, 0, 0], mats, ALL, let=let, pick=which, when=when, steps=3, hide="back", joined=True))
+    return out
+
+
+def outer(n1, n2, left):
+    """The outer edge of a net that stands on the ground: up at the left, along the top, down at the right."""
+    up = [k / n1 for k in range(n1 + 1)]
+    wav = lambda k, a: f" + {a} * sin({k * 77} + 360 * rand(5))"
+    return [(left, f"oy * {num(v)}") for v in up] + [(f"lerp({left}, ox, {num(k / n2)})", "oy" + wav(k, 0.05)) for k in range(1, n2)] + [("ox" + wav(k, 0.04), f"oy * {num(v)}") for k, v in enumerate(up[::-1])]
+
+
+def hole_edge(H, legs_, n1, n2, x="0", every=1):
+    """As many points along a head and its two legs, from the left foot to the right one."""
+    top_ = [q for q in H.line(0, 0, every)[::-1]]
+    return [(f"{x} - ({H.at(0)[0]}) + 0.02 * (rand({k + 300}) - 0.5)", f"({legs_}) * {num(k / n1)}") for k in range(n1)] + [(f"{x} + {a}", f"({legs_}) + {b}") for a, b in top_] + [(f"{x} + ({H.at(0)[0]}) + 0.02 * (rand({k + 340}) - 0.5)", f"({legs_}) * {num(k / n1)}") for k in range(n1 - 1, -1, -1)]
+
+
+DOOR_NET = [(a, b, c, d) for (a, b), (c, d) in zip(hole_edge(Y_, "bs_", 4, 0, "dx", 2), outer(5, 10, "xm"))]
+MOUTH_NET = [(a, b, c, d) for (a, b), (c, d) in zip(hole_edge(V, "ms_", 4, 0, "0", 2), outer(5, 10, "-ox"))]
+RING_ = [(-1, -1), (-0.5, -1), (0, -1), (0.5, -1), (1, -1), (1, -0.5), (1, 0), (1, 0.5), (1, 1), (0.5, 1), (0, 1), (-0.5, 1), (-1, 1), (-1, 0.5), (-1, 0), (-1, -0.5), (-1, -1)][::-1]  # from the left foot clockwise, so that a row goes from left to right where it is above
+WINDOW_NET = [(f"wx + ws * {num(1.06 * a / math.hypot(a, b) ** 0.82)}", f"wy + ws * {num((1.1 if b > 0 else 0.98) * b / math.hypot(a, b) ** 0.82)}", f"lerp(-ox, xm, {num((a + 1) / 2)})", f"oy * {num((b + 1) / 2)}" + (f" + 0.05 * sin({int(a * 4) * 77} + 360 * rand(5))" if b == 1 and abs(a) < 1 else "")) for a, b in RING_]
+reveal = lambda front: [("0", "m", "-wall / 2 - 0.012"), ("0.004", "m", f"{front} - 0.2"), ("0.014", "m", f"{front} - 0.1"), ("0.05", "m", f"{front} - 0.02"), ("0.12", "m", f"{front} + 0.004"), ("0.26", "m", None), ("0.3", "s", None), ("0.5", "s", None), ("0.7", "s", None), ("0.86", "s", None), ("0.95", "s", None), ("1", "s", None)]
+LIMED = [(0, 5, ["rock_", "limewash"], "lime"), (5, 6, ["rock_", "cliff_limed"], "lime"), (6, 7, ["rock_", "cliff_limed_3"], "lime"), (7, 8, ["rock_", "cliff_limed_5"], "lime"), (8, 11, "rock_", None)]
 
 
 def rock_face():
-    """The face of the rock: a net of small faces from the edge of the mouth to beyond the edge of the cut, every corner shared by its neighbours."""
-    let = {"j_": f"i % {JN}", "k_": f"floor(i / {JN})"}
-    for e in (0, 1):
-        u = f"((j_ + {e}) / {JN})"
-        let[f"v{e}"] = f"clamp(({u} - lg_) / (1 - 2 * lg_), 0, 1) * 180"
-        let[f"px{e}"] = f"mx_ + ma2 * cos(v{e})"
-        let[f"py{e}"] = f"{u} < lg_ ? ms_ * {u} / lg_ : {u} > 1 - lg_ ? ms_ * (1 - {u}) / lg_ : ms_ + mr_ * sin(v{e})"
-        let[f"qx{e}"] = f"{u} < 0.3 ? ox : {u} > 0.7 ? -ox : ox - 2 * ox * ({u} - 0.3) / 0.4"
-        let[f"qy{e}"] = f"{u} < 0.3 ? oy * {u} / 0.3 : {u} > 0.7 ? oy * (1 - {u}) / 0.3 : oy + 0.1 * sin(700 * {u} + 360 * rand(5))"
-    for n, e, s in (("a", 0, 0), ("b", 1, 0), ("c", 1, 1), ("d", 0, 1)):
-        t, id_ = f"((k_ + {s}) / {KN})", f"((j_ + {e}) * 40 + k_ + {s})"
-        inside = f"(j_ + {e} > 0 && j_ + {e} < {JN} && k_ + {s} > 0)"
-        let[f"t{n}"] = t
-        let[f"X{n}"] = f"px{e} + (qx{e} - px{e}) * t{n} + 0.05 * (rand({id_} + 7) - 0.5) * (k_ + {s} > 0)"
-        let[f"Y{n}"] = f"py{e} + (qy{e} - py{e}) * t{n} + 0.05 * (rand({id_} + 2011) - 0.5) * {inside}"
-        let[f"s{n}"] = f"lit_ ? max(1, (ws + 0.09) / max(0.02, max(abs(X{n} - wx), abs(Y{n} - wy)))) : 1"  # what falls into the window is drawn aside to its edge
-        let[f"x{n}"] = f"s{n} > 1 ? wx + (X{n} - wx) * s{n} : X{n}"
-        let[f"y{n}"] = f"s{n} > 1 ? wy + (Y{n} - wy) * s{n} : Y{n}"
-        let[f"z{n}"] = f"-0.03 + (1 - pow(t{n}, 1.7)) * lip * lerp(0.62, 0.8 + 0.13 * sin(150 * x{n} + 70 * y{n} + 360 * rand(1)) + 0.12 * sin(230 * y{n} - 110 * x{n} + 360 * rand(2)) + 0.07 * sin(420 * x{n} + 260 * y{n} + 360 * rand(3)) + 0.07 * (rand({id_} + 900) - 0.5), min(1, t{n} * 5.5))"
-    let["far_"] = "sqrt((xa - px0) * (xa - px0) + (ya - py0) * (ya - py0)) + 0.12 * sin(ya * 300 + xa * 170)"
-    pts = [[f"x{n}", f"y{n}", f"z{n}"] for n in "abcd"]
-    return sheet(0.004, pts, [0, 0, "wall / 2"], ["rock_", "cliff_limed", "cliff_limed_2", "cliff_limed_3", "cliff_limed_4", "cliff_limed_5"], ALL, let=let, count=JN * KN, when="!(lit_ && abs((Xa + Xb + Xc + Xd) / 4 - wx) < ws + 0.03 && abs((Ya + Yb + Yc + Yd) / 4 - wy) < ws + 0.03)", pick="shut != 0 ? 0 : far_ < 0.25 ? 1 : far_ < 0.5 ? 2 : far_ < 0.75 ? 3 : far_ < 1.0 ? 4 : far_ < 1.35 ? 5 : 0", joined=True)
-
-
-def swell(x0, y0, x1, y1, r, salt, m="rock_", when=None, rows=7, out="0.9"):
-    """A mass of rock that stands out of the face, along a line from (x0, y0) to (x1, y1): r its half width, `out` how far it stands out in shares of the lip."""
-    path, rings, r = [], [], f"{r} * grow_"
-    for k in range(rows):
-        t_, e = k / (rows - 1), 0.4 + 0.6 * max(math.sin(math.pi * k / (rows - 1)), 0) ** 0.7
-        rd = lambda q: f"rand({salt * 31 + k * 7 + q})"  # noqa: B023
-        path.append([f"{x0} + ({x1} - ({x0})) * {num(t_)} + {r} * 0.5 * ({rd(1)} - 0.5)", f"{y0} + ({y1} - ({y0})) * {num(t_)}", f"-lip * {num(1.5 * (1 - e))}"])
-        rings.append([f"{r} * {num(e)} * (0.75 + 0.5 * {rd(2)})", f"lip * {out} * {num(e)} * (0.75 + 0.45 * {rd(3)})", 0.05, f"0.10 + 0.22 * {rd(4)}"])
-    return skin(path, rings, [0, 0, "wall / 2"], m, MID, folds=5, twist=f"90 * (rand({salt}) - 0.5)", when=when, steps=3, around=18)
+    return [net(DOOR_NET, reveal("zr_"), LIMED, "shut == 0"), net(DOOR_NET, reveal("zr_"), [(0, 11, "rock_", None)], "shut == 2"), net(MOUTH_NET, reveal("zr_"), [(0, 11, "rock_", None)], "shut == 1"), net(WINDOW_NET, reveal("zw_"), [(0, 8, "rock_", None), (8, 11, "rock_", None)], "shut == 0 && lit_")]
 
 
 def bitten(q, deep, z, m, lv, when, holes=None, top="h", half="w / 2 + 0.01"):
@@ -377,28 +391,21 @@ def bitten(q, deep, z, m, lv, when, holes=None, top="h", half="w / 2 + 0.01"):
 
 
 door_line = lambda d, every=1: [[f"dx + {x}", f"bs_ + {y}"] for x, y in Y_.line(d, 0, every)]
-wobble = lambda q, a, salt: [[f"{x} + {a} * (rand({salt} + {k}) - 0.5)", f"{y} + {a} * (rand({salt} + {k} + 50) - 0.5)", 0] for k, (x, y) in enumerate(q)]
-WINDOW = [(1.0, -0.12), (1.0, 0.12)] + [(round(1.03 * abs(math.cos(math.radians(a))) ** 0.75 * (1 if math.cos(math.radians(a)) > 0 else -1) * (1 + 0.035 * math.sin(a * 0.11)), 4), round((1.08 if a < 180 else 1.0) * abs(math.sin(math.radians(a))) ** 0.75 * (1 if a < 180 else -1) * (1 + 0.035 * math.cos(a * 0.09)), 4)) for a in range(20, 350, 16)]  # a hole cut with a pick
 square = lambda x, y, w_, h_: [[f"{x} - {w_}", f"{y} - {h_}"], [f"{x} + {w_}", f"{y} - {h_}"], [f"{x} + {w_}", f"{y} + {h_}"], [f"{x} - {w_}", f"{y} + {h_}"]]
 niche = lambda e: [[f"wx - ws - {e}", f"wy - ws - {e}"], [f"wx + ws + {e}", f"wy - ws - {e}"], [f"wx + ws + {e}", f"wy + ws * 0.6 + {e}"], [f"wx + ws * 0.6 + {e} * 0.7", f"wy + ws + {e}"], [f"wx - ws * 0.6 - {e} * 0.7", f"wy + ws + {e}"], [f"wx - ws - {e}", f"wy + ws * 0.6 + {e}"]]
 half_pipe = lambda r, t_: [[f"{r} * {num(math.cos(math.radians(v)))}", f"{r} * {num(math.sin(math.radians(v)))}"] for v in range(0, 181, 30)] + [[f"({r} - {t_}) * {num(math.cos(math.radians(v)))}", f"({r} - {t_}) * {num(math.sin(math.radians(v)))}"] for v in range(180, -1, -30)]
 cave = recipe("door_cave", "Cave door", M + "cave houses: doors of 80 cm to 1.10 m by 1.80 to 2.10 m set 40 to 90 cm deep in soft rock, windows of 30 to 50 cm with bars, walls of cut stone of 30 to 50 cm across wider mouths; rolling stones of 1.20 to 1.80 m across and 25 to 45 cm thick",
     ["w + 1", "h + 0.6", "wall + 2 * lip + 0.6"],
     [W(3.7, 2.4, 7, "Largura cortada na parede", "Width cut in the wall"), H(3.0, 2.5, 6, "Altura cortada", "Height cut"), WALL(0.5), choice("shut", "Fechamento", "Closing", "cliff", ("cliff", "Porta na própria rocha", "Door in the rock itself"), ("wall_", "Boca fechada com parede de pedra", "Mouth closed by a stone wall"), ("disc", "Pedra de rolar", "Rolling stone")), length("lip", "Quanto a rocha avança", "How far the rock stands out", 0.38, 0.2, 0.9), switch("lit", "Janela com grade", "Barred window", True, "shut < 2"), switch("porch", "Beiral de telhas", "Porch of tiles", True, "shut == 0"),
-     stuff("rock_", "Rocha", "Rock", "cliff_ochre", "rock stone earth"), stuff("wash", "Caiação", "Limewash", "limewash", "wall plaster earth", "shut == 0"), STONE("stone_ashlar", "Pedra da parede", "Stone of the wall", when="shut == 1"), TIMBER("oak_smoked", "shut < 2", "Porta", "Door"), INNER()],
-    [rock_face(), swell("-w / 2 - 0.1", 0.02, "-w / 2 + 0.06", "h * 0.92", 0.34, 1, out="1.05"), swell("w / 2 + 0.12", 0.02, "w / 2 + 0.02", "h * 0.8", 0.26, 2, out="1.1"), swell("-w / 2 - 0.45", "h - 0.02", "w / 2 + 0.45", "h - 0.04", 0.25, 3, out="1.05", rows=11),
-     swell("-w / 2 + 0.25", 0.12, "mx_ - ma2 - 0.42", 0.2, 0.3, 5, out="0.95", when="shut != 1"), swell("wx - 0.42", "wy + 0.62", "wx + 0.75", "wy + 0.7", 0.22, 6, out="0.85", when="shut == 0"), swell("-w / 2 + 0.2", 0.5, "-w / 2 + 0.34", "h * 0.62", 0.2, 7, out="0.8", when="shut != 1"),
+     stuff("rock_", "Rocha", "Rock", "cliff_ochre", "rock stone earth"), switch("lime", "Caiado em volta da porta", "Limewash round the door", True, "shut == 0"), STONE("stone_ashlar", "Pedra da parede", "Stone of the wall", when="shut == 1"), TIMBER("oak_smoked", "shut < 2", "Porta", "Door"), INNER()],
+    [rock_face(),
      # behind the rock: the wall that fills the cut, finished to the room
      *[bitten(door_line(0.03, 2), "wall + 0.002", 0, "inner", MID, f"shut != 1 && {c}", h_) for c, h_ in (("lit_", [square("wx", "wy", "ws", "ws")]), ("!lit_", None))], *[bitten([[x if x == "0" else x, f"ms_ + {y}"] for x, y in V.line(0.05, 0, 2)], "wall + 0.002", 0, "inner", MID, "shut == 1")],
-     # the door's own hollow in the rock: a deep reveal under many coats of lime, soft at its edge
-     part("tube", "wash", MID, [0, 0, 0], points=[[0.004, "-wall / 2 - 0.012"], [0.12, "-wall / 2 - 0.012"], [0.2, "zr_ - 0.24"], [0.32, "zr_ - 0.16"], [0.24, "zr_ - 0.06"], [0.15, "zr_ - 0.015"], [0.08, "zr_ - 0.02"], [0.03, "zr_ - 0.06"], [0.006, "zr_ - 0.14"], [0.0, "zr_ - 0.27"]], path=[["dx + dw / 2 + 0.012", -0.01, 0], ["dx + dw / 2 - 0.006", "bs_ * 0.35", 0], ["dx + dw / 2 + 0.01", "bs_ * 0.7", 0]] + wobble(door_line(0.0), 0.022, 31) + [["-dw / 2 + dx - 0.008", "bs_ * 0.66", 0], ["-dw / 2 + dx + 0.01", "bs_ * 0.33", 0], ["-dw / 2 + dx - 0.012", -0.01, 0]], when="shut == 0"),
-     part("tube", "rock_", MID, [0, 0, 0], points=[[0.004, "-wall / 2 - 0.012"], [0.14, "-wall / 2 - 0.012"], [0.24, "zr_ - 0.2"], [0.34, "zr_ - 0.1"], [0.2, "zr_ + 0.02"], [0.08, "zr_ - 0.0"], [0.0, "zr_ - 0.12"]], path=[["dx + dw / 2 + 0.02", -0.01, 0], ["dx + dw / 2 - 0.02", "bs_ * 0.5", 0]] + wobble(door_line(0.0, 2), 0.035, 131) + [["-dw / 2 + dx + 0.02", "bs_ * 0.5", 0], ["-dw / 2 + dx - 0.02", -0.01, 0]], when="shut == 2"),
-     part("tube", "rock_", MID, [0, 0, 0], points=[[0.0, "-wall / 2 - 0.012"], [0.16, "-wall / 2 - 0.012"], [0.24, "zr_ - 0.16"], [0.36, "zr_ - 0.1"], [0.22, "zr_ + 0.04"], [0.1, "zr_ + 0.02"], [0.02, "zr_ - 0.08"], [0.0, "zr_ - 0.2"]], path=[["ma + 0.03", -0.01, 0], ["ma - 0.03", "ms_ * 0.5", 0]] + wobble([[x, f"ms_ + {y}"] for x, y in V.line(0, 0, 2)], 0.09, 231) + [["-ma + 0.04", "ms_ * 0.5", 0], ["-ma - 0.02", -0.01, 0]], when="shut == 1"),
      # a wall of cut stone across a wide mouth
      when_("shut == 1", [*[prism("wt", [[door_line(0.0)[0][0], 0], ["ma + 0.06", 0]] + [[x, f"ms_ + {y}"] for x, y in V.line(0.06, 0, 2)] + [["-ma - 0.06", 0], [door_line(0.0)[-1][0], 0]] + door_line(0.0)[::-1], [0, 0, "zs"], "stone", MID, holes=h_, when=c, joined=True) for c, h_ in (("lit_", [square("wx", "wy", "ws", "ws")]), ("!lit_", None))],
          Y_.stones(0.0, 0.17, 0.05, "bs_", "zs + wt / 2 + 0.008", "limestone", NEAR, each=3, joint=0.008, x="dx", round=0.008), box(0.17, "bs_ / 5 - 0.008", 0.05, [f"dx + {side} * (dw / 2 + 0.085)", "bs_ * floor(i / 2) / 5 + 0.004", "zs + wt / 2 + 0.008"], "limestone", MID, count=10, round=0.008)]),
      # the window: a rounded niche, bars, shutters of dark glass
-     when_("lit_", [part("tube", "rock_", MID, ["wx", "wy", 0], points=[[0.0, "-wall / 2 - 0.01"], [0.12, "-wall / 2 - 0.01"], [0.2, "zw_ - 0.2"], [0.2, "zw_ - 0.09"], [0.12, "zw_ - 0.02"], [0.06, "zw_ - 0.02"], [0.02, "zw_ - 0.07"], [0.0, "zw_ - 0.16"]], path=[[f"ws * {num(x)}", f"ws * {num(y)}", 0] for x, y in WINDOW + WINDOW[:1]], when="shut == 0"), prism(0.06, niche(0.09), [0, 0, "zs + wt / 2 + 0.012"], "limestone", MID, holes=[niche(0.0)], round=0.01, when="shut == 1"), part("tube", "iron_black", NEAR, [0, "wy - ws", "zw_ - 0.14"], radius=0.0085, path=[["wx + (i - 2) * ws * 0.4", 0, 0], ["wx + (i - 2) * ws * 0.4 + 0.01 * (rand(i) - 0.5)", "ws * 1.96", 0]], count=5), *[box("2 * ws", 0.02, 0.01, ["wx", f"wy + {f} * ws", "zw_ - 0.14"], "iron_black", NEAR) for f in (-0.35, 0.35)],
+     when_("lit_", [prism(0.06, niche(0.09), [0, 0, "zs + wt / 2 + 0.012"], "limestone", MID, holes=[niche(0.0)], round=0.01, when="shut == 1"), part("tube", "iron_black", NEAR, [0, "wy - ws", "zw_ - 0.14"], radius=0.0085, path=[["wx + (i - 2) * ws * 0.4", 0, 0], ["wx + (i - 2) * ws * 0.4 + 0.01 * (rand(i) - 0.5)", "ws * 1.96", 0]], count=5), *[box("2 * ws", 0.02, 0.01, ["wx", f"wy + {f} * ws", "zw_ - 0.14"], "iron_black", NEAR) for f in (-0.35, 0.35)],
          box("2 * ws", "2 * ws", 0.008, ["wx", "wy - ws", "-wall / 2 + 0.06"], "glass_smoke", MID, hide="left right top bottom"), box("i < 2 ? 0.045 : 2 * ws + 0.09", "i < 2 ? 2 * ws : 0.045", 0.05, ["wx + (i < 2 ? (i == 0 ? -1 : 1) * (ws + 0.0225) : 0)", "i < 2 ? wy - ws : i == 2 ? wy - ws - 0.045 : wy + ws", "-wall / 2 - 0.005"], "leaf", MID, count=4), box(0.03, "2 * ws", 0.03, ["wx", "wy - ws", "-wall / 2 + 0.06"], "leaf", NEAR)]),
      # the door: planks on ledges, strap hinges, a latch
      when_("shut < 2", [boards(Y_, "dw / 2 - 0.012", 0.03, "bs_ - 0.012", "zd", 0.045, 5, x0="dx", moves="leaf"), Y_.fill(-0.03, 0.014, "bs_", "zd - 0.01", "leaf", MID, "bs_ - 0.04", 2, x="dx", moves="leaf", grain="y"), box("2 * (dw / 2 - 0.02)", "dh - 0.2", 0.03, ["dx", 0.03, "zd"], "leaf", FAR, moves="leaf"),
@@ -414,8 +421,8 @@ cave = recipe("door_cave", "Cave door", M + "cave houses: doors of 80 cm to 1.10
      # the stone that rolls before a low passage, and the channel it runs in
      when_("shut == 2", [prism("rt", [[f"({x}) * (0.985 + 0.03 * rand({k}))", f"({y}) * (0.985 + 0.03 * rand({k}))"] for k, (x, y) in enumerate(circle("rr", 40))], ["dx", "rr + 0.02", "zc_"], "rock_", ALL, holes=[circle("rr * 0.13", 16)], round=0.03, moves="roll"), cyl("rr * 0.16", "rt * 0.6", ["dx", "rr + 0.02 - rt * 0.3", "zc_ - 0.02"], "rock_", NEAR, turn=[90, 0, 0], moves="roll"),
          prism("rt + 0.34", [["-rr * 0.9", -0.02], ["dw * 1.05 + rr * 0.95", -0.02], ["dw * 1.05 + rr * 1.0", 0.24], ["dw * 1.05 + rr * 0.72", 0.1], ["dw * 1.05", 0.015], [0, 0.015], ["-rr * 0.5", 0.05], ["-rr * 0.98", 0.2]], ["dx", 0, "zc_ + 0.02"], "rock_", MID, round=0.03), prism(0.14, [["-rr * 0.95", -0.02], ["dw * 1.05 + rr * 0.95", -0.02], ["dw * 1.05 + rr * 0.8", 0.2], ["dw * 0.6", 0.15], ["-rr * 0.3", 0.17], ["-rr * 0.9", 0.24]], ["dx", 0, "zc_ + rt / 2 + 0.12"], "rock_", NEAR, round=0.045)])],
-    {"dw": "clamp(w * 0.26, 0.85, 1.15)", **Y_.let, "dh": "shut == 2 ? 1.6 : min(2.05, h - 0.45)", "bs_": "dh - br", "ma": "min(w * 0.4, h * 0.62)", **V.let, "dx": "shut == 0 ? min(w * 0.14, w / 2 - dw / 2 - 0.5) : shut == 1 ? ma * 0.22 : -w * 0.12", "ms_": "shut == 1 ? min(h * 0.86, h - 0.3) - ar : bs_", "mr_": "shut == 1 ? ar + 0.12 : br + 0.12", "ma2": "(shut == 1 ? ma : dw / 2) + 0.12", "mx_": "shut == 1 ? 0 : dx", "lg_": "0.27", "grow_": "clamp(h / 3, 1, 1.7)", "ox": "w / 2 + 0.3", "oy": "h + 0.24",
-     "zr_": "wall / 2 + lip * 0.68", "zd": "-wall / 2 + 0.06 + (shut == 1 ? wall / 2 + 0.05 - 0.12 : 0)", "wt": "0.34", "zs": "shut == 1 ? zd + 0.12 : 0", "lit_": "lit && shut < 2 && w > 2.9 ? 1 : 0", "ws": "0.2", "wx": "shut == 1 ? (dx - dw / 2 - ma) / 2 - 0.02 : (dx - dw / 2 - w / 2) / 2 - 0.05", "wy": "shut == 1 ? 1.45 : 1.72", "zw_": "shut == 1 ? zs + wt / 2 + 0.03 : wall / 2 + lip * 0.68", "nt_": "round((dw + 0.75) / 0.17)", "yp_": "dh + 0.3", "rr": "dh * 0.54", "rt": "0.28", "zc_": "wall / 2 + lip + 0.16"},
+    {"dw": "clamp(w * 0.26, 0.85, 1.15)", **Y_.let, "dh": "shut == 2 ? 1.6 : min(2.05, h - 0.45)", "bs_": "dh - br", "ma": "min(w * 0.4, h * 0.62)", **V.let, "dx": "shut == 0 ? min(w * 0.14, w / 2 - dw / 2 - 0.5) : shut == 1 ? ma * 0.22 : -w * 0.12", "ms_": "shut == 1 ? min(h * 0.86, h - 0.3) - ar : bs_", "ox": "w / 2 + 0.3", "oy": "h + 0.24",
+     "zr_": "wall / 2 + lip * 0.66", "zd": "-wall / 2 + 0.06 + (shut == 1 ? wall / 2 + 0.05 - 0.12 : 0)", "wt": "0.34", "zs": "shut == 1 ? zd + 0.12 : 0", "lit_": "lit && shut < 2 && w > 2.9 ? 1 : 0", "ws": "0.2", "wx": "shut == 1 ? (dx - dw / 2 - ma) / 2 - 0.02 : (dx - dw / 2 - w / 2) / 2 - 0.05", "wy": "shut == 1 ? 1.45 : 1.72", "xm": "shut == 0 && lit_ ? (wx + ws + dx - dw / 2) / 2 : -ox", "zw_": "shut == 1 ? zs + wt / 2 + 0.03 : wall / 2 + lip * 0.68", "nt_": "round((dw + 0.75) / 0.17)", "yp_": "dh + 0.3", "rr": "dh * 0.54", "rt": "0.28", "zc_": "wall / 2 + lip + 0.16"},
     cut=dict(w="w", h="h"), clear=dict(front=1.2, back=1), over="1 + lip", loose=True,
     moving=[dict(id="leaf", name=two("Porta", "Door"), kind="hinge", axis=[0, 1, 0], each="shut < 2 ? 1 : 0", at=["dx - dw / 2", 0, "zd - 0.022"], open=86, seconds=1.1),
             dict(id="push", name=two("Pedra", "Stone"), kind="slide", axis=[1, 0, 0], each="shut == 2 ? 1 : 0", open="dw * 1.05", seconds=3), dict(id="roll", name=two("Giro da pedra", "Turn of the stone"), kind="hinge", axis=[0, 0, 1], each="shut == 2 ? 1 : 0", at=["dx", "rr + 0.02", 0], open="-dw * 1.05 / rr * 180 / pi", seconds=3, on="push", **{"with": "push"})],
