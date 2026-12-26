@@ -235,12 +235,12 @@ def panicles(name, many=14, size=0.24, wide=0.050, r=0.0165, flowers=62, seed=4,
     p.save()
 
 
-def fronds(names, seed=6, leaflets=46):
+def fronds(names, seed=6, leaflets=27):
     """A long feather leaf in three lengths, foot, middle and tip, so that three cards can carry its arch: narrow leaflets with the sky between them."""
     for part, name in enumerate(names):
         p = Picture(name, 256, 512, seed + part)
-        for f, off in ((0.5, 0.5), (1.2, 0.0)):
-            for k in range(-9, leaflets + 1):
+        for f, off, share in ((0.45, 0.5, 0.80), (1.2, 0.0, 1.0)):
+            for k in range(-6, leaflets + 1):
                 q = (part + (k + off) / leaflets) / 3  # along the whole leaf
                 y = (k + off) / leaflets * 2
                 if not 0.05 < q < 0.995 or (part == 0 and y < 0.30) or (part > 0 and y < -0.4):
@@ -248,7 +248,7 @@ def fronds(names, seed=6, leaflets=46):
                 grow = min(1, 0.35 + (q - 0.05) * 5.0) * min(1, 0.34 + (1 - q) * 2.4)
                 for sg in (-1, 1):
                     a = (1.02 - 0.62 * q) + p.some(-0.16, 0.16)
-                    p.leaf((0.5, y), sg * a, 0.60 * grow * p.some(0.62, 1.08), 0.030, f * p.some(0.65, 1.35), lance, sg * p.some(-0.16, 0.10), shade=0.4)
+                    p.leaf((0.5, y), sg * a, 0.62 * share * grow * p.some(0.70, 1.08), 0.034, f * p.some(0.65, 1.35), lance, sg * p.some(-0.16, 0.10), shade=0.4)
         thick = (0.050, 0.030, 0.016)
         top = 1.98 if part < 2 else 1.7
         p.d.polygon([p.at(q) for q in ((0.5 - thick[part] / 2, 0), (0.5 + thick[part] / 2, 0), (0.5 + (thick + (0.004,))[part + 1] / 2, top), (0.5 - (thick + (0.004,))[part + 1] / 2, top))], fill=p.tone(1.5))
@@ -352,7 +352,7 @@ DRAWN = {
     "crown_needle": lambda n: needles(n, 7, 0.62, 0.085, 0.0075),
     "crown_monkey": lambda n: needles(n, 11, 0.70, 0.058, 0.017, seed=10, fanned=1.5, stout=0.012),
     "crown_plume": plume,
-    "crown_willow": lambda n: strands(n, 0.36, 0.055, 5, 0.12),
+    "crown_willow": lambda n: strands(n, 0.25, 0.034, 6, 0.075),
     "crown_gum": lambda n: spray(n, 0.150, 0.024, lance, arms=10, twigs=4, every=0.060, angle=0.7, ahead=0.35, hook=0.30, seed=14),
     "crown_twig": twigs,
 }

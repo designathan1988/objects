@@ -16,6 +16,7 @@ spins = lambda *parts: [{**p, "moves": "spin"} for p in flat_list(list(parts))]
 
 # ------------------------------------------------------------------ the horse
 COATS, HAIR = ["horse_cream", "horse_black", "horse_grey", "horse_cream", "horse_bay"], ["hair_gilt", "hair_gilt", "hair_cream", "hair_gilt", "hair_cream"]
+SKINS = ["coat_cream", "coat_black", "coat_grey", "coat_cream", "coat_bay"]  # the same, unpainted
 CLOTHS = ["saddle_blue", "saddle_red", "saddle_green", "saddle_red", "saddle_blue", "saddle_green", "saddle_red"]
 
 # Every section holds three abreast; where a chariot goes it takes the place of the inner two. The horses that ride outside a chariot are told first.
@@ -26,33 +27,40 @@ AT = lambda sec: f"(({sec}) + 0.5) * 360 / ns"
 HORSE = dict(row=ROW("i"), sec=SEC("i"), ph=PHASE("row", "sec"), a_=AT("sec"), sa="sin(a_)", ca="cos(a_)", rr="r0 - 0.92 * row", px="rr * sa + rc_ * cos(ph) * ca", pz="rr * ca - rc_ * cos(ph) * sa", py="hb + rc_ * sin(ph)")
 
 
-def horse(*parts, outer=False):
-    """What each horse has, set in its place; `outer`: only those of the outer ring, which everybody sees from near."""
+def horse(*parts, when=None):
+    """What each horse has, set in its place; `when`: only those for whom it holds."""
     out = []
     for p in flat_list(parts):
         q, (x, y, z) = dict(p), p["at"]
         q["at"] = ["px" + (f" + {z} * sa" if z != 0 else "") + (f" + {x} * ca" if x != 0 else ""), f"py + {y}" if y != 0 else "py", "pz" + (f" + {z} * ca" if z != 0 else "") + (f" - {x} * sa" if x != 0 else "")]
-        yaw = p.get("turn", [0, 0, 0])[1]
-        q["turn"], q["let"], q["count"], q["moves"] = [0, f"a_ + {yaw}" if yaw else "a_", 0], lets(**HORSE), "nh", "horse"
-        if outer:
-            q["when"] = "row < 1"
+        tilt, yaw, _ = p.get("turn", [0, 0, 0])
+        q["turn"], q["let"], q["count"], q["moves"] = [tilt, f"a_ + {yaw}" if yaw else "a_", 0], lets(**HORSE), "nh", "horse"
+        if when:
+            q["when"] = when
         out.append(q)
     return out
 
 
+eight = lambda x, y, r, n=8, first=0: [[R4(x + r * co(first + q * 360 / n)), R4(y + r * si(first + q * 360 / n))] for q in range(n)]
 DX, DY = H.SHIFT
 through = lambda thick, points, m, lv=NEAR, z=0, **k: prism(thick, points, [0, 0, z], m, lv, **k)
 painted = lambda thick, points, lv=NEAR, z=0, **k: prism(thick, [[R4(x + DX), R4(y + DY)] for x, y in points], [-DX, -DY, z], COATS, lv, fit=True, grain="x", pick="i", **k)
 covered = lambda thick, points, lv=NEAR, **k: prism(thick, [[R4(x + 0.35), R4(y + 0.5)] for x, y in points], [-0.35, -0.5, 0], CLOTHS, lv, fit=True, grain="x", pick="i + row", **k)
-hair = lambda thick, points, z=0, yaw=0, grain="y": prism(thick, points, [0, 0, z], HAIR, NEAR, round=0.024, grain=grain, pick="i", **({"turn": [0, yaw, 0]} if yaw else {}))
-torso, cloth = H.evened(H.TORSO, 15), H.evened(H.CLOTH, 11)
+hair = lambda thick, points, z=0, grain="y": prism(thick, points, [0, 0, z], HAIR, NEAR, round=0.045, grain=grain, pick="i")
+GAIT = (0.13, -0.13) * 2  # how far each leg stands from the middle
+
+
+def galloper(n, locks, streams):
+    """What all the horses have, their curves told by `n` points a side or fewer; the inner rows, half hidden, by fewer than the outer."""
+    return [painted(0.17, H.evened(H.NECK, n + 5), round=0.065), painted(0.13, H.HEAD, round=0.028), *[painted(0.125, leg, z=z, round=0.045) for leg, z in zip(H.legs(n), GAIT)], *[through(0.09, hoof, "hoof_dark", z=z, round=0.014 if n > 6 else None) for hoof, z in zip(H.HOOVES, GAIT)], *[painted(0.034, H.EAR, z=z, round=0.012 if n > 6 else None) for z in (0.05, -0.05)],
+            *[hair(0.2 + 0.03 * (q % 2), lock) for q, lock in enumerate(H.locks(n)) if q in locks], *[hair(0.1 - 0.01 * q, stream, 0.02 * (q % 2)) for q, stream in enumerate(H.tail(n)) if q in streams], covered(0.415, H.evened(H.CLOTH, n + 4), round=0.085), through(0.44, H.evened(H.SADDLE, n + 4) if n > 6 else H.SADDLE, "saddle_leather", round=0.09)]
+
+
 animals = [
-    horse(painted(0.31, torso, round=0.07), painted(0.17, H.evened(H.NECK, 10), round=0.06), painted(0.135, H.HEAD, round=0.028), *[painted(0.105, leg, z=z, round=0.04) for leg, z in zip(H.FORE + H.HIND, (0.142, -0.142) * 2)], *[painted(0.032, H.EAR, z=z, round=0.011) for z in (0.05, -0.05)],
-          *[hair(t, H.MANE[q]) for q, t in ((0, 0.2), (2, 0.215), (4, 0.2))], hair(0.09, H.TAIL[0]), hair(0.085, H.TAIL[1], 0.02),
-          covered(0.415, cloth, MID, round=0.05), through(0.44, H.SADDLE, "saddle_leather", round=0.09), rod(0.02, H.STRAP, "saddle_leather", lv=NEAR)),
-    horse(painted(0.385, H.grown(H.evened(H.TORSO, 12), -0.045), round=0.075), painted(0.165, H.CHEEK, round=0.03), painted(0.155, H.LID, round=0.008), *[hair(t, H.MANE[q]) for q, t in ((1, 0.23), (3, 0.23))], hair(0.12, H.FORELOCK, grain="x"), hair(0.08, H.TAIL[2], -0.02, grain="x"), through(0.36, H.ROLL, "saddle_leather", round=0.02), outer=True),
+    horse(galloper(7, range(5), range(3)), lathe(H.TRUNK, [0, 0.015, 0], SKINS, NEAR, turn=[90, 90, 0], pick="i"), painted(0.15, H.LID, round=0.008), hair(0.12, H.FORELOCK, grain="x"), through(0.36, H.ROLL, "saddle_leather", round=0.02), rod(0.018, H.STRAP, "saddle_leather", lv=NEAR), when="row < 1"),
+    horse(galloper(5, (0, 2, 3), (0,)), painted(0.35, H.evened(H.TORSO, 12), round=0.09), when="row > 0"), horse(covered(0.4, H.CLOTH, [1, 1])),
     # its pole up to the crank, the rod below into the slot of the deck, the plank for the feet
-    horse(part("cyl", "twist_brass", MID, (0, 0.14, 0), size=[0.028, "yk - hb - 0.14", 0.028], fit=True), rod(0.02, [[0, "0 - (hb - dk) - 0.22", 0], [0, -0.15, 0]], "graphite", lv=NEAR, sides=3), box(0.3, 0.022, 0.62, [0, -0.27, 0], "enamel_red", NEAR), painted(0.26, H.SHAPE, [1, 1]), painted(0.3, H.SHADE, FAR))]
+    horse(part("tube", "twist_brass", MID, (0, 0, 0), points=eight(0, 0, 0.02847, 10), path=[[0, 0.14, 0], [0, "yk - hb", 0]], fit=True), rod(0.02, [[0, "0 - (hb - dk) - 0.22", 0], [0, -0.15, 0]], "graphite", lv=NEAR, sides=3), box(0.3, 0.022, 0.62, [0, -0.27, 0], "enamel_red", NEAR), painted(0.26, H.SHAPE, [1, 1]), painted(0.3, H.SHADE, FAR))]
 
 # ------------------------------------------------------------------ round the ride, one thing to a section
 bays = lambda parts, r, y, off=0.0, many=1, id="spin": ring(f"{many} * ns", f"(k + {off}) * 360 / ({many} * ns)", r, y, parts, id)
@@ -148,7 +156,7 @@ deck = [
     bays([prism(0.006, [["rc * tan(180 / ns)", "0 - rc"], [0, "0 - rd + 0.08"], ["0 - rc * tan(180 / ns)", "0 - rc"]][::-1], [0, 0.003, 0], "pa", MID, turn=[-90, 0, 0])], 0, "dk"),
     *[spins(lathe([[f"{r} + 0.03", "dk + 0.004"], [f"{r} - 0.03", "dk + 0.004"]], [0, 0, 0], "graphite", NEAR)) for r in ("r0", "(r0 - 0.92)", "(r0 - 1.84)")],  # the slots the rods run in
     lathe([["rs", 0.012], ["rs", 0.282]], [0, 0, 0], "steps", ALL, fit=True), lathe([["rs + 0.03", 0.262], ["rs + 0.03", 0.284], ["rd - 0.1", 0.286]], [0, 0, 0], "enamel_red", ALL), cyl("rs - 0.06", 0.05, [0, 0, 0], "graphite", NEAR),
-    bays([part("cyl", "twist_brass_wide", MID, (0, 0, 0), size=[0.036, "yb - dk + 0.06", 0.036], fit=True), box(0.17, 0.045, 0.17, [0, 0, 0], "fair_gold", NEAR, taper=0.8), rod(0.03, [[0, 0, 0], [0, "yb - dk", 0]], "fair_gold", lv=FAR, sides=3)], "rd - 0.13", "dk")]
+    bays([part("tube", "twist_brass_wide", MID, (0, 0, 0), points=eight(0, 0, 0.0366, 10), path=[[0, 0, 0], [0, "yb - dk + 0.06", 0]], fit=True), box(0.17, 0.045, 0.17, [0, 0, 0], "fair_gold", NEAR, taper=0.8), rod(0.03, [[0, 0, 0], [0, "yb - dk", 0]], "fair_gold", lv=FAR, sides=3)], "rd - 0.13", "dk")]
 
 # ------------------------------------------------------------------ the pay box in the corner beside it
 BR = 0.78

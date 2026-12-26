@@ -17,7 +17,7 @@
   {"id": "solar", "name": {"pt": "Luz solar", "en": "Solar light"}, "type": "switch", "default": true},
   {"id": "seat", "name": {"pt": "Banco", "en": "Bench"}, "type": "switch", "default": true},
   {"id": "bl", "name": {"pt": "Comprimento do banco", "en": "Bench length"}, "type": "length", "unit": "m", "min": 0.9, "max": 3, "step": 0.1, "default": 1.4, "when": "seat"},
-  {"id": "sign", "name": {"pt": "Cor da sinalização", "en": "Sign colour"}, "type": "material", "kinds": ["paint"], "default": "lacquer_blue"},
+  {"id": "sign", "name": {"pt": "Cor da sinalização", "en": "Sign colour"}, "type": "material", "kinds": ["sign", "paint"], "default": "sign_blue"},
   {"id": "metal", "name": {"pt": "Poste e metal", "en": "Post and metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "graphite"},
   {"id": "wood", "name": {"pt": "Assento", "en": "Seat"}, "type": "material", "kinds": ["wood", "metal", "plastic"], "default": "teak", "when": "seat"}
  ],

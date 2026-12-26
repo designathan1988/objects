@@ -242,15 +242,13 @@ def boats():
 
 # ------------------------------------------------------------------ splashes
 def spray():
-    """Where a chute runs out: broken water that lies in the trough. A swell of low round domes that run into one another, close and
-    white at the chute's foot, lower, thinner and further apart downstream."""
-    dome = [["r_", -0.01], ["0.68 * r_", "0.72 * hy"], [0, "hy"]]
+    """Where a chute runs out: foam that lies on the water, a picture of torn lace, close and white at the chute's foot and thin downstream; a second
+    sheet of it a little higher and the other way round, and patches that have drifted on. Farther off a plain pale film."""
     out = []
-    for x, z in ((A, "(zl + c1)"), (B, "(zb + c2)")):
-        for far, power, wide, high, many, m, lv, seed in ((1.75, 1.25, 0.21, 0.13, 39, "water_white", NEAR, 0), (2.3, 0.9, 0.27, 0.07, 23, "water_foam", NEAR, 300), (2.75, 0.75, 0.34, 0.02, 16, "film_milky", NEAR, 600), (1.7, 1.2, 0.42, 0.12, 5, "water_white", [1, 1], 0)):
-            # t: how far downstream, 0 to 1; a dome is lower and smaller the further it has drifted
-            own = dict(t=f"pow((i + rand(i + {seed})) / n, {power})", r_=f"{wide} * (0.55 + 0.7 * rand(i + {seed + 60})) * (1.1 - 0.45 * t)", hy=f"{high} * (0.45 + 0.7 * rand(i + {seed + 120})) * (1.08 - 0.75 * t)")
-            out.append(lathe(dome, [f"{r4(X0 + x)} + (0.9 - r_) * (2 * rand(i + {seed + 180}) - 1)", 1.5, f"{z} - 0.6 + {far} * t"], m, lv, count=many, let=own))
+    for q, (x, z) in enumerate(((A, "(zl + c1)"), (B, "(zb + c2)"))):
+        flat_ = lambda picture, wide, long_, dx, dz, y, m, yaw, lv: part("card", m, lv, [r4(X0 + x + dx + long_ / 2 * math.sin(math.radians(yaw))), y, f"{z} + {r4(dz + long_ / 2 * math.cos(math.radians(yaw)))}"], size=[wide, long_], picture=picture, turn=[-90, yaw, 0])
+        out += [flat_("foam_run", 1.84, 2.9, 0, 0.75, 1.512, "foam_white", 0, MID), flat_("foam_run", 1.76, 1.9, 0, 0.3, 1.535, "foam_white", 0, NEAR), flat_("foam_patch", 1.2, 1.3, -0.12 + 0.24 * q, 2.6, 1.508, "foam_white", 14 - 28 * q, NEAR),
+                flat_("foam_patch", 0.85, 1.0, 0.3 - 0.6 * q, 3.9, 1.507, "foam_white", 180, NEAR), box(1.7, 0.01, 1.6, [r4(X0 + x), 1.5, f"{z} + 0.2"], "water_foam", [2, 2], hide="bottom left right front back")]
     return out
 
 

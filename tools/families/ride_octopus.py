@@ -108,9 +108,10 @@ round_the = lambda way, line, m, lv, half: lathe([[R4(bow(way)[0] + d), y] for d
 THICK_ = 0.13  # of the padded shell; its top is rolled over
 
 
-def shell(way, end):
-    """Nose or tail with the piece of side wall up to the doorway: one shell, soft at every edge."""
-    return flat_on(0.67, acw([(x, -z) for x, z in around(way, 0, 4, 2, end) + around(way, -THICK_, 1, 1, end)[::-1]]), 0.27, "car_c", NEAR, round=0.055)
+def shell(ahead, behind):
+    """Nose, inner side and tail in one piece, soft at every edge; only the side that looks outwards is open, from `ahead` to `behind` the middle."""
+    line = lambda d, corner, front: around(1, d, corner, front, ahead)[:-1] + around(-1, d, corner, front, behind)[-2::-1]
+    return flat_on(0.67, acw([(x, -z) for x, z in line(0, 3, 2) + line(-THICK_, 1, 1)[::-1]]), 0.27, "car_c", NEAR, round=0.055)
 
 
 def rail(way, end, low, high):
@@ -142,7 +143,7 @@ def frame(half, low, high):
 CREAM = "enamel_cream"
 car = [
     flat_on(0.27, plan(0.02, 3, 2), 0.05, "silver_lacquer", MID), flat_on(0.012, plan(-0.05, 1, 1), 0.045, "graphite", MID),
-    shell(1, 0.16), shell(-1, 0.18),
+    shell(0.16, 0.18), box(0.31, 0.42, 0.05, [-0.01, 0.32, CZ_ - 0.055], "fin_c", NEAR),
     # the nose: a dark field with fishes, two lamps in the bumper
     round_the(1, [(0.006, 0.4), (0.006, 0.86)], "sea_deep", NEAR, 15.6), *[box(0.012, 0.35, 0.07, [R4(bow(1)[1] + bow(1)[0] * math.cos(rad(16.5))), 0.455, R4(g * bow(1)[0] * math.sin(rad(16.5)))], "sea_deep", NEAR, turn=[0, -g * 16.5, 0], hide="top bottom left") for g in (1, -1)], frame(17.5, 0.4, 0.86), *fish(0.02, 0.625, 1.0),
     *[q for g in (1, -1) for q in (prism(0.03, acw([(-0.17, -0.055), (-0.14, -0.08), (0.14, -0.08), (0.17, -0.055), (0.17, 0.055), (0.14, 0.08), (-0.14, 0.08), (-0.17, 0.055)]), [0.777, 0.19, g * 0.36], "plastic_black", NEAR, turn=[0, 90 - g * 11, 0]), box(0.25, 0.09, 0.02, [0.797, 0.145, g * 0.363], "lamp_cool", NEAR, turn=[0, 90 - g * 11, 0], hide="back"))],

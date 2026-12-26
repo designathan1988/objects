@@ -52,7 +52,7 @@ What keeps an object right when it is dragged:
 | `lathe` | none | `points` (radius, y), going up outside and back down inside; `sweep` in degrees; `oval`: how wide along x for 1 along z (an egg, a bath tub, a boat) |
 | `tube` | none | `path`, `radius`, `bend`, `section`: `round`, `square` or `flat` (then `thick`). A path that ends where it began is a ring. With `points` (x, y) in place of `radius`, that outline is swept along the path and mitred at its corners: mouldings, gutters, handrails. A path never holds the same point twice |
 | `sheet` | thickness | four `points`, `sag`, `thick`; `flat: true` for a plain panel that does not bend (12 triangles in place of 192) |
-| `card` | width, height from its foot | `picture` |
+| `card` | width, height from its foot | `picture`. Foam on water: `foam_run` (where a jet or chute runs out) and `foam_patch`, material `foam_white`, turned [-90, yaw, 0] and laid a centimetre over the water |
 
 `at` is the foot of a `box`, `cyl` or `puff`. `turn` is in degrees about X, then Y, then Z; those three turn about their middle, the others about their origin.
 

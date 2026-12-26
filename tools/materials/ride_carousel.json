@@ -20,5 +20,10 @@
 ["hair_gilt", "metal", "#ffc23a", "strands", 0.28, 0.2, null, null, {"tile_m": 0.16}],
 ["hair_cream", "paint", "#ffeec4", "strands", 0.3, 0, null, null, {"tile_m": 0.16}],
 ["hair_dark", "paint", "#5a3a26", "strands", 0.3, 0, null, null, {"tile_m": 0.16}],
+["coat_cream", "paint", "#f0dcae", null, 0.44, 0, null, null, {"coat": 0.35}],
+["coat_grey", "paint", "#e9e7e3", null, 0.44, 0, null, null, {"coat": 0.35}],
+["coat_black", "paint", "#24232b", null, 0.44, 0, null, null, {"coat": 0.35}],
+["coat_bay", "paint", "#a3582a", null, 0.44, 0, null, null, {"coat": 0.35}],
+["hoof_dark", "paint", "#231c1c", null, 0.3, 0, null, null],
 ["saddle_leather", "paint", "#b3161e", null, 0.26, 0, null, null, {"coat": 0.3}]
 ]}
