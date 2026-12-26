@@ -102,7 +102,7 @@ Run on the final recipes, on a Linux cloud machine without a graphics card.
 
 ## Pages the owner uses
 
-- The catalogue, by category, with a picture of every object: https://claude.ai/artifact/BAiajWYKKwjzjezwJpQDF7. `python tools/build_index.py`, `python tools/make_gallery.py`, update that artifact with the files of `dist/gallery_new.json`, then `python tools/make_gallery.py --sent`.
+- The catalogue of the game, whose name is Urbs, by category, with a picture of every object (what is ready of the second list is named in `gallery/state.json`, `approved`, once it was looked at): https://claude.ai/artifact/BAiajWYKKwjzjezwJpQDF7. `python tools/build_index.py`, `python tools/make_gallery.py`, update that artifact with the files of `dist/gallery_new.json`, then `python tools/make_gallery.py --sent`.
 - The page to try the objects: https://claude.ai/artifact/PiAepSntwMTN8FUhxtC5Yo. `python tools/pack_page.py`, test with `PAGE=/dist/page/index.html node tools/test_page.mjs`, then update it with the files of `dist/page` (256 files and 64 MB at most in one call).
 
 Both are private to the owner. If you cannot reach them, make new ones and give the owner the links.

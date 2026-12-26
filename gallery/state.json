@@ -1,4 +1,14 @@
 {
  "redo": {},
- "review": []
+ "review": [],
+ "approved": [
+  "wall_timber_frame",
+  "wall_log",
+  "wall_siding",
+  "wall_rammed",
+  "wall_adobe",
+  "wall_polygonal",
+  "wall_paper",
+  "wall_bamboo"
+ ]
 }
