@@ -759,6 +759,22 @@ null,
 "tile_m": 0.5,
 "normal": 0.5
 }
+],
+[
+"iron_forged",
+"metal",
+"#4a4440",
+null,
+0.55,
+0.75,
+"metal",
+[
+"Ferro forjado escuro",
+"Dark forged iron"
+],
+{
+"vary": 0.08
+}
 ]
 ]
 }

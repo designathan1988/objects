@@ -21,12 +21,13 @@ if __name__ == "__main__":
         a = np.asarray(im, float)
         a[..., :3] *= a[..., 3:] / 255
         a = a.reshape(high, FINE, wide, FINE, 4).mean((1, 3))
+        a = np.pad(a, ((4, 4), (4, 4), (0, 0)))  # room at the edges: what is moved over one must not come back at the other
         rgb, alpha = a[..., :3] / np.maximum(a[..., 3:] / 255, 1e-3), a[..., 3]
         for _ in range(3):  # each arm a point or so fuller, in its own colour, so that it holds when it is small
             for s in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                 near, tone = np.roll(alpha, s, (0, 1)), np.roll(rgb, s, (0, 1))
                 rgb, alpha = np.where((near > alpha)[..., None], tone, rgb), np.maximum(alpha, near)
-        Image.fromarray(np.uint8(np.clip(np.dstack([rgb, alpha]), 0, 255))).save(os.path.join(OUT, f"card_reef_{k + 1}.png"), optimize=True)
+        Image.fromarray(np.uint8(np.clip(np.dstack([rgb, alpha])[4:-4, 4:-4], 0, 255))).save(os.path.join(OUT, f"card_reef_{k + 1}.png"), optimize=True)
     from make_sea_textures import GIRTH
     for kind, (_, rings, sheet) in S.KINDS.items():
         z0, z1, y0, y1 = S.CARD_FISH

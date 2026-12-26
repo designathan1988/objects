@@ -840,17 +840,15 @@ def skylights():
         out += [line(circle), line([(q, 0) for q in (-1, -0.5, 0, 0.5, 1)]), line([(0, q) for q in (-1, -0.66, -0.33, 0, 0.33, 0.66, 1)])]
         out += [line([(p * (0.98 - 0.9 * math.sin(math.radians(x))), q * (0.98 - 0.565 * (1 - math.cos(math.radians(x))))) for x in (0, 22, 45, 68, 90)]) for p in (-1, 1) for q in (-1, 1)]
         out += [line([(p * 0.985, 0.98 * q) for q in (-1, -0.6, -0.2, 0.2, 0.6, 1)], 0.028, MID) for p in (-1, 1)]
-        # the curb round the glass, up to the back of the vault
-        for t, way in ((a, 1), (b, -1)):
-            rows = [on_tile(t, s) + back_of(t, s) for s in side][::way]
-            out.append(shell(2, [p for r in rows for p in (r[:3], r[3:])], 0.03, at, "mortar_rough", MID, steps=1, hide="back left right top bottom", **k))
-        for s, way in ((-0.995, 1), (0.995, -1)):
-            rows = [on_tile(t, s) + back_of(t, s) for t in ts][::way]
-            out.append(shell(2, [p for r in rows for p in (r[:3], r[3:])], 0.03, at, "mortar_rough", MID, steps=1, hide="back left right top bottom", **k))
+        # the curb round the glass, up to the back of the vault: along both sides, then towards both arches
+        curb = lambda rows, lv: shell(2, [p for r in rows for p in r], 0.03, at, "mortar_rough", lv, steps=1, hide="back left right top bottom", **k)
+        for lv, s_, t_ in ((MID, side, ts), (FAR, (-1, 0, 1), (a, b))):
+            out += [curb([(on_tile(t, s), back_of(t, s)) for s in s_][::way], lv) for t, way in ((a, 1), (b, -1))]
+            out += [curb([(on_tile(t, 0.995 * s), back_of(t, s)) for t in t_][::way], lv) for s, way in ((-1, 1), (1, -1))]
     for a, b in POSTS:  # the tiled strips between them
         out += [shell(2, [on_tile(t, s, 0.03) for s in s_ for t in (b, a)], 0.09, at, "band", lv, steps=1, hide="top bottom", points=[[f"{q} * pw", times("lw", s) if s else "0"] for s in s_ for q in (-0.5, 0.5)], **k) for lv, s_ in ((MID, side), (FAR, (-1, 0, 1)))]
         out += [shell(2, [back_of(t, s) for s in s_ for t in (a, b)], 0.06, at, "mortar_rough", lv, steps=1, hide="back top bottom", **k) for lv, s_ in ((MID, side), (FAR, (-1, 0, 1)))]
-        out += [shell(2, [p for s in side[::-w] for p in (on_tile(t, s, -0.02), back_of(t, s))], 0.03, at, "mortar_rough", MID, steps=1, hide="back left right top bottom", **k) for t, w in ((a, -1), (b, 1))]
+        out += [shell(2, [p for s in s_[::-w] for p in (on_tile(t, s, -0.02), back_of(t, s))], 0.03, at, "mortar_rough", lv, steps=1, hide="back left right top bottom", **k) for t, w in ((a, -1), (b, 1)) for lv, s_ in ((MID, side), (FAR, (-1, 0, 1)))]
     return out
 
 
@@ -868,7 +866,8 @@ def tile_backs():
         k = dict(steps=1, hide="back left right top bottom")
         out.append(shell(len(ss), net(ts), 0.03, [0, "spring", "zc"], "mortar_rough", lv, count="nb - ns", let=PLAIN_BAY, **k))
         low = [t for t in ts if t < 31 and (lv is MID or t == 0)] + [31]
-        out += [shell(len(ss), net(part_), 0.03, [0, "spring", "zc"], "mortar_rough", lv, count="ns", let=SKY_BAY, **k) for part_ in (low, [180 - t for t in low[::-1]])]
+        edge = (1, 0.75, 0.4, 0, -0.4, -0.75, -1) if lv is MID else ss  # as the curb that meets it
+        out += [shell(len(edge), [back_of(t, s) for t in part_ for s in edge], 0.03, [0, "spring", "zc"], "mortar_rough", lv, count="ns", let=SKY_BAY, **k) for part_ in (low, [180 - t for t in low[::-1]])]
     # over the first and the last arch it runs on to the end
     out += [shell(2, [[*back_of(t, 1)[:2], z] for t in ts for z in ("0.5 * bw", "-0.03")], 0.03, [0, "spring", "side * gz"], "mortar_rough", lv, steps=1, count=2, let=of_side, turn=[0, "90 - 90 * side", 0], hide="back left right top bottom") for ts, lv in ((T_NEAR, MID), (T_FAR, FAR))]
     # the shoulders: a flat bed of mortar out to the walls

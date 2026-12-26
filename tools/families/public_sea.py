@@ -283,7 +283,7 @@ def planted(rock, seed, plan, fill, greens):
         if all(math.dist(at, q) > 0.5 * (r + s) for q, s in taken):
             fill = (0, fill[1] - 1)
             pick = c.random()
-            put(*((tuft(r * 1.2, c.choice(("tuft_green", "tuft_olive"))), r, phi, t, 0.6) if pick < 0.86 else (fingers(r, k, c.choice(greens), 5), r, phi, t, 0.6) if pick < 0.94 else (sponge(r, k, c.choice(("coral_sponge", "coral_mauve"))), r, phi, t, 0.5)))
+            put(*((tuft(r * 1.2, c.choice(("tuft_green", "tuft_olive"))), r, phi, t, 0.6) if pick < 0.91 else (fingers(r, k, c.choice(greens), 5), r, phi, t, 0.6) if pick < 0.95 else (sponge(r, k, c.choice(("coral_sponge", "coral_mauve"))), r, phi, t, 0.5)))
     return out
 
 

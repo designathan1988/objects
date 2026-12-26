@@ -312,7 +312,7 @@ def cells_(when):
     mid = "(c_ + o_ + 0.5)"
     great = f"(t_ < 2 && {near_(mid)} < 0.6)"
     carried = f"t_ > 0 && ({there('(t_ - 1)', mid + ' - 0.5')} || {there('(t_ - 1)', mid + ' + 0.5')})"
-    one = {**base, **spot("a", foot("c_"), 0), **spot("b", foot("(c_ + 1)"), 0), **spot("c", crown("c_"), 1), **back("a", "b", 0.52), "hw": "min(rb_, 0.12 * le)", "nx": "(xa - xb) / le", "nq": "(qa - qb) / le", "fx": "-exe / (0.52 * le)", "fq": "-eqe / (0.52 * le)"}
+    one = {**base, **spot("a", foot("c_"), 0), **spot("b", foot("(c_ + 1)"), 0), **spot("c", crown("c_"), 1), **back("a", "b", 0.52), "hw": "min(rb_, 0.12 * le)", "nx": "(xa - xb) / le", "nq": "(qa - qb) / le", "hx": "hw * nx", "hq": "hw * nq"}
     kite = {**base, **spot("a", foot("c_"), 0), **spot("c", crown("(c_ - 1)"), 1), **spot("d", crown("c_"), 1), **back("c", "d", 0.52)}
     in_tier = f"({when}) && c_ < {n} + (1 - ev) && !{great}"
     many = f"tiers * {many_}"
@@ -346,12 +346,12 @@ def cells_(when):
 
         def rib(places, half, off, before, m, kw, hide="back left right" if fine else "back left right top bottom", thick=0.016):
             """A flat band along an arch, before its edge: off, half: where its middle lies and half its width, in shares of hw."""
-            return shell(len(places), [[f"{mix(xa=(1 - ARC[e][0]) * (sd > 0), xb=(1 - ARC[e][0]) * (sd < 0), xc=ARC[e][0])} + hw * {num((off + s * half) * THIN[e] * out_(e)[0] * sd)} * nx + {before} * fx", f"ts_ * {num(ARC[e][1])} + hw * {num((off + s * half) * THIN[e] * out_(e)[1])}",
-                                           f"-({mix(qa=(1 - ARC[e][0]) * (sd > 0), qb=(1 - ARC[e][0]) * (sd < 0), qc=ARC[e][0])} + hw * {num((off + s * half) * THIN[e] * out_(e)[0] * sd)} * nq + {before} * fq)"] for s in (-1, 1) for sd, e in places], thick, at, m, lv, steps=1, hide=hide, **kw)
+            return shell(len(places), [[f"{mix(xa=(1 - ARC[e][0]) * (sd > 0), xb=(1 - ARC[e][0]) * (sd < 0), xc=ARC[e][0])} + {num((off + s * half) * THIN[e] * out_(e)[0] * sd)} * hx + {before} * nq", f"ts_ * {num(ARC[e][1])} + hw * {num((off + s * half) * THIN[e] * out_(e)[1])}",
+                                           f"-({mix(qa=(1 - ARC[e][0]) * (sd > 0), qb=(1 - ARC[e][0]) * (sd < 0), qc=ARC[e][0])} + {num((off + s * half) * THIN[e] * out_(e)[0] * sd)} * hq - {before} * nx)"] for s in (-1, 1) for sd, e in places], thick, at, m, lv, steps=1, hide=hide, **kw)
         out += [rib(cols, 1.0, 0.0, 0.014, "glaze_straw", edged)] + ([rib(cols, 0.16, -0.42, 0.018, "glaze_turquoise", edged, "back " + inner)] if fine else [])
         # the light line along the round base of a cell
         if fine:
-            out.append(shell(7, [[f"{mix(xa=(1 + c) / 2, xb=(1 - c) / 2, exe=math.sqrt(max(0, 1 - c * c)))} + 0.012 * fx", f"{s} * hw * 0.5 - sg * {num(1 - c * c)}", f"-({mix(qa=(1 + c) / 2, qb=(1 - c) / 2, eqe=math.sqrt(max(0, 1 - c * c)))} + 0.012 * fq)"] for s in (-1, 1) for c in [-math.cos(math.pi * j / 6) for j in range(7)]], 0.012, at, "glaze_straw", lv, steps=1, hide="back left right", **mine))
+            out.append(shell(7, [[f"{mix(xa=(1 + c) / 2, xb=(1 - c) / 2, exe=math.sqrt(max(0, 1 - c * c)))} + 0.012 * nq", f"{s} * hw * 0.5 - sg * {num(1 - c * c)}", f"-({mix(qa=(1 + c) / 2, qb=(1 - c) / 2, eqe=math.sqrt(max(0, 1 - c * c)))} - 0.012 * nx)"] for s in (-1, 1) for c in [-math.cos(math.pi * j / 6) for j in range(7)]], 0.012, at, "glaze_straw", lv, steps=1, hide="back left right", **mine))
         # the hoods of the lowest cells, half by half: an open cell has both; where a tier stops, the half arch of the kite that is there has one
         for hs in (0, 1):
             f_, next_ = ("c_", mid + " - 1") if hs == 0 else ("(c_ + 1)", mid + " + 1")
@@ -369,14 +369,14 @@ def cells_(when):
         free = {**base, **spot("a", foot("c_"), 0, True), "ux": f"pa < cb - 0.01 || pa > {n} - cb + 0.01 ? 0 : 1", "uq": f"pa < cb - 0.01 ? -1 : pa > {n} - cb + 0.01 ? 1 : 0"}  # u: along the wall behind it, to the right as one looks at it
         out.append(shell(3, [[f"{mix(Xa=1 - F, xa=F)} + {u} * rb_ * {num(0.10 + 0.75 * F ** 0.8)} * ux", f"-0.85 * ts_ * {num(down)} - {num(0.010 + (0.016 if u == 0 else 0))}", f"-({mix(Qa=1 - F, qa=F)} + {u} * rb_ * {num(0.10 + 0.75 * F ** 0.8)} * uq) + {num(0.008 * (1 - F))}"] for F, down in hood for u in (-1, 0, 1)], 0.012, at, "glaze_straw", lv, steps=1, hide="back bottom", let=free, count=f"3 * {many_}", when=f"({when}) && (ev || c_ > 0) && !(t_ == 0 && {near_("c_")} < 0.5) && ({there('t_', fk + ' - 0.5')} || {there('t_', fk + ' + 0.5')}) && (t_ == 0 || !({there('(t_ - 1)', fk)}))"))
         # the great ones: their edge is that of the three small ones they take the place of, their hood goes to the two walls and into the corner
-        big = {"m_": f"i == 0 ? cb : {n} - cb", **plan(0, "0"), **plan(1, "1"), **plan(2, "2"), **spot("a", "m_ - 1", 0, True), **spot("b", "m_ + 1", 0, True), **spot("g", "m_ - 0.5", 1, True), **spot("h", "m_ + 0.5", 1, True), **spot("c", "m_", 2, True), **back("a", "b", 0.52), "hw": "rb_", "nx": "(xa - xb) / le", "nq": "(qa - qb) / le", "fx": "-exe / (0.52 * le)", "fq": "-eqe / (0.52 * le)"}
+        big = {"m_": f"i == 0 ? cb : {n} - cb", **plan(0, "0"), **plan(1, "1"), **plan(2, "2"), **spot("a", "m_ - 1", 0, True), **spot("b", "m_ + 1", 0, True), **spot("g", "m_ - 0.5", 1, True), **spot("h", "m_ + 0.5", 1, True), **spot("c", "m_", 2, True), **back("a", "b", 0.52), "hw": "rb_", "nx": "(xa - xb) / le", "nq": "(qa - qb) / le", "hx": "hw * nx", "hq": "hw * nq"}
         edge = [(dict(b=1 - ARC[e][0], h=ARC[e][0]), ARC[e][1], -1, e) for e in arc] + [(dict(h=1 - ARC[e][0], c=ARC[e][0]), 1 + ARC[e][1], -1, e) for e in arc[1:]]
         edge += [({dict(b="a", h="g", c="c")[q]: v for q, v in k.items()}, b, 1, e) for k, b, _, e in edge[-2::-1]]
         kw = dict(let=big, count=2, when=when)
         pick_ = lambda k, small, large, F: mix(**{small + a: v * F for a, v in k.items()}, **{large + a: v * (1 - F) for a, v in k.items()})
         out.append(shell(len(edge), [[pick_(k, "x", "X", F), f"ts_ * {num(b - 0.85 * down)}", f"-({pick_(k, 'q', 'Q', F)})"] for F, down in hood for k, b, _, _ in edge], 0.01, at, "tile_arabesque_pale", lv, steps=1, hide="back " + inner, **kw))
         for m, half, off, before in (("glaze_straw", 1.0, 0.0, 0.016), ("glaze_turquoise", 0.16, -0.42, 0.02))[:2 if fine else 1]:
-            out.append(shell(len(edge), [[f"{pick_(k, 'x', 'X', 1)} + hw * {num((off + s * half) * THIN[e] * out_(e)[0] * sd)} * nx + {before} * fx", f"ts_ * {num(b)} + hw * {num((off + s * half) * THIN[e] * out_(e)[1])}", f"-({pick_(k, 'q', 'Q', 1)} + hw * {num((off + s * half) * THIN[e] * out_(e)[0] * sd)} * nq + {before} * fq)"] for s in (-1, 1) for k, b, sd, e in edge], 0.016, at, m, lv, steps=1, hide="back left right", **kw))
+            out.append(shell(len(edge), [[f"{pick_(k, 'x', 'X', 1)} + {num((off + s * half) * THIN[e] * out_(e)[0] * sd)} * hx + {before} * nq", f"ts_ * {num(b)} + hw * {num((off + s * half) * THIN[e] * out_(e)[1])}", f"-({pick_(k, 'q', 'Q', 1)} + {num((off + s * half) * THIN[e] * out_(e)[0] * sd)} * hq - {before} * nx)"] for s in (-1, 1) for k, b, sd, e in edge], 0.016, at, m, lv, steps=1, hide="back left right", **kw))
     # a plate round the foot of the half shell, cut along the last line: a piece to every stretch of it
     ring = {**plan(0, "tiers"), **spot("a", "i + (tiers % 2) * 0.5", 0), **spot("b", "i + 1 + (tiers % 2) * 0.5", 0)}
     out.append(upright([["xa", "0.002 + qa"], ["xb", "0.002 + qb"], ["xb * 1.45", "0.002 + qb * 1.45"], ["xa * 1.45", "0.002 + qa * 1.45"]][::-1], 0.045, [0, "spring + y0 - 0.006", "zv - 0.002"], "glaze_turquoise", MID, let=ring, count="nn_ - tiers % 2", when=when, joined=True))
@@ -499,9 +499,9 @@ IN_WICKET = lambda x, y, more="0": f"(has && {x} < 0 && abs({x} - wx) < ww / 2 +
 
 
 def nail_(x, y, n, let, when=None, m="iron", mv="leaf"):
-    """A large nail: its head a low dome with six soft lobes; from farther off a small pyramid."""
+    """A large nail: its head a low dome with eight soft facets; from farther off a small pyramid."""
     ring = lambda f, g: [f"nr_ * {f}", f"nr_ * {f}", f"nr_ * {f}", g]
-    return [skin([[0, 0, 0], [0, 0, "nr_ * 0.42"], [0, 0, "nr_ * 0.74"]], [ring(1, 0.16), ring(0.8, 0.16), ring(0.12, 0.0)], [x, y, "zb"], m, NEAR, steps=1, folds=6, around=12, hide="bottom top", let=let, when=when, count=n, moves=mv),
+    return [skin([[0, 0, 0], [0, 0, "nr_ * 0.42"], [0, 0, "nr_ * 0.74"]], [ring(1, 0.10), ring(0.8, 0.13), ring(0.12, 0.0)], [x, y, "zb"], m, NEAR, steps=1, folds=8, around=16, hide="bottom top", let=let, when=when, count=n, moves=mv),
             skin([[0, 0, 0], [0, 0, "nr_ * 0.7"]], [["nr_", "nr_"], ["nr_ * 0.2", "nr_ * 0.2"]], [x, y, "zb"], m, [1, 1], steps=1, around=4, hide="bottom top", let=let, when=when, count=n, moves=mv)]
 
 
@@ -519,7 +519,8 @@ def lobed(few=False):
         else:
             shape = [(-0.10, -0.55), (-0.11, -0.2), (0, -0.04), (0.11, -0.2), (0.10, -0.55)]
         if k == G.n:
-            shape = [q for q in shape if q[0] <= 0.001] + ([(0, 0.7)] if few else [(0, 0.84)])
+            shape = [(1.16 * x_, 1.16 * y_ if y_ > 0 else y_) for x_, y_ in shape]
+            shape = [q for q in shape if q[0] <= 0.001] + ([(0, 0.8)] if few else [(0, 0.97)])
         out += [["0" if k == G.n and abs(s) < 0.001 else f"{px} - {num(s)} * lp_ * {uy} + {num(r)} * lp_ * {ux}", f"{py} + {num(s)} * lp_ * {ux} + {num(r)} * lp_ * {uy}"] for s, r in shape]
     return out
 
@@ -538,18 +539,18 @@ def voussoirs(lv):
     for k in range(0, G.n - 1, 2):
         inner, outer = [G.at(j, -0.004) for j in (k, k + 1, k + 2)], [G.at(j, "sw") for j in (k, k + 1, k + 2)]
         inner, outer = [lean(inner[0], inner[1]), inner[1], lean(inner[2], inner[1])], [lean(outer[0], outer[1]), outer[1], lean(outer[2], outer[1])]
-        out.append(prism(deep, outer + inner[::-1], [0, "spring", z], "stone", lv, count=2, turn=[0, "i * 180", 0], round=0.007))
+        out.append(prism(deep, outer + inner[::-1], [0, "spring", z], "aged", lv, count=2, turn=[0, "i * 180", 0], round=0.007))
     n = G.n
     a0, b0 = lean(G.at(n - 1, -0.004), G.at(n, -0.004)), lean(G.at(n - 1, "sw + 0.05"), G.at(n, "sw + 0.05"))
-    return out + [prism("fd + 0.075", [b0, G.at(n, "sw + 0.05"), [f"-({b0[0]})", b0[1]], [f"-({a0[0]})", a0[1]], G.at(n, -0.004), a0], [0, "spring", "zs + (fd + 0.075) / 2"], "stone", lv, round=0.007)]
+    return out + [prism("fd + 0.075", [b0, G.at(n, "sw + 0.05"), [f"-({b0[0]})", b0[1]], [f"-({a0[0]})", a0[1]], G.at(n, -0.004), a0], [0, "spring", "zs + (fd + 0.075) / 2"], "aged", lv, round=0.007)]
 
 
-moulding = [["-0.5 * os_", "-sd_ - 0.004"], ["0.5 * os_ + 0.003", "-sd_ - 0.004"], ["0.5 * os_ + 0.003", 0], ["0.36 * os_", 0], ["0.29 * os_", "-0.13 * os_"], ["0.15 * os_", "-0.21 * os_"], ["0.0", "-0.15 * os_"]] + [[f"-0.25 * os_ + 0.2 * os_ * {num(math.cos(math.radians(v)))}", f"-0.08 * os_ + 0.2 * os_ * {num(math.sin(math.radians(v)))}"] for v in (20, 60, 100, 140, 180, 225)] + [["-0.5 * os_", "-0.36 * os_"]]
+moulding = [["-0.5 * os_", "-0.5 * sd_ - 0.004"], ["0.5 * os_ + 0.003", "-0.5 * sd_ - 0.004"], ["0.5 * os_ + 0.003", "0.5 * sd_"], ["0.36 * os_", "0.5 * sd_"], ["0.29 * os_", "0.5 * sd_ - 0.13 * os_"], ["0.15 * os_", "0.5 * sd_ - 0.21 * os_"], ["0.0", "0.5 * sd_ - 0.15 * os_"]] + [[f"-0.25 * os_ + 0.2 * os_ * {num(math.cos(math.radians(v)))}", f"0.5 * sd_ - 0.08 * os_ + 0.2 * os_ * {num(math.sin(math.radians(v)))}"] for v in (20, 60, 100, 140, 180, 225)] + [["-0.5 * os_", "0.5 * sd_ - 0.36 * os_"]]
 
 # a hinge that branches: every stem is a flat bar that thins out, drawn in shares of the scroll's radius about its middle; +a: towards the lock, +b: away from the strap
-SCROLL = [(1.0 * (1 - 0.60 * ((v + 100) / 440) ** 1.35) * math.cos(math.radians(v)), 1.02 + 1.0 * (1 - 0.60 * ((v + 100) / 440) ** 1.35) * math.sin(math.radians(v))) for v in range(-100, 341, 32)]
-hook = lambda x, y, way, r, turn, start=0.0, n=8: [(x + r * ((1 - 0.55 * k / n) * math.cos(math.radians(start + turn * k / n)) - math.cos(math.radians(start))) * 1.0, y + r * way * ((1 - 0.55 * k / n) * math.sin(math.radians(start + turn * k / n)) - math.sin(math.radians(start)))) for k in range(n + 1)]
-HINGE = dict(l_="floor(i / (2 * nh_))", h_="floor((i % (2 * nh_)) / 2)", v_="i % 2 == 0 ? 1 : -1", yh="yh0 + h_ * yhp", rh="yh <= spring + ao ? aa : " + G.reach("yh - spring"), lh="rh - 0.09", sr="min(0.255 * lh, 0.27 * yhp, 0.34 * yh0 + 0.1)", way_="l_ == 0 ? 1 : -1", x0_="l_ == 0 ? 0.03 - rh : rh - 0.03", bw_="clamp(sr * 0.052, 0.009, 0.02)")
+SCROLL = [(1.0 * (1 - 0.60 * ((v + 100) / 440) ** 1.35) * math.cos(math.radians(v)), 1.02 + 1.0 * (1 - 0.60 * ((v + 100) / 440) ** 1.35) * math.sin(math.radians(v))) for v in range(-100, 341, 20)]
+hook = lambda x, y, way, r, turn, start=0.0, n=11: [(x + r * ((1 - 0.55 * k / n) * math.cos(math.radians(start + turn * k / n)) - math.cos(math.radians(start))) * 1.0, y + r * way * ((1 - 0.55 * k / n) * math.sin(math.radians(start + turn * k / n)) - math.sin(math.radians(start)))) for k in range(n + 1)]
+HINGE = dict(l_="floor(i / (2 * nh_))", h_="floor((i % (2 * nh_)) / 2)", v_="i % 2 == 0 ? 1 : -1", yh="yh0 + h_ * yhp", rh="yh <= spring + ao ? aa : " + G.reach("yh - spring"), lh="rh - 0.09", sr="min(0.315 * lh, 0.30 * yhp, 0.36 * yh0 + 0.1)", way_="l_ == 0 ? 1 : -1", x0_="l_ == 0 ? 0.03 - rh : rh - 0.03", bw_="clamp(sr * 0.078, 0.011, 0.03)")
 
 
 def stem(pts, thick=1.0, lv=NEAR, tip=0.45):
@@ -562,12 +563,24 @@ def leaf_(a, b, way, r, folds=3):
     return skin([[0, 0, 0.001], [0, 0, "bw_ * 0.6"], [0, 0, "bw_ * 0.95"]], [[f"sr * {r}", f"sr * {r}", f"sr * {r}", 0.52], [f"sr * {num(r * 0.8)}", f"sr * {num(r * 0.8)}", f"sr * {num(r * 0.8)}", 0.5], [f"sr * {num(r * 0.2)}", f"sr * {num(r * 0.2)}", f"sr * {num(r * 0.2)}", 0.0]], [f"x0_ + way_ * (0.52 * lh + sr * {num(a)})", f"yh + v_ * sr * {num(b)}", "zb"], "iron", NEAR, steps=1, folds=folds, around=15, hide="bottom top", let=HINGE, count="4 * nh_", moves="leaf", turn=[0, 0, f"atan2(v_ * {num(math.sin(math.radians(way)))}, way_ * {num(math.cos(math.radians(way)))})"])
 
 
+def smooth_(p, k=3):
+    """A curve through these points."""
+    out = []
+    for a in range(len(p) - 1):
+        q = [p[max(a - 1, 0)], p[a], p[a + 1], p[min(a + 2, len(p) - 1)]]
+        for j in range(k):
+            u = j / k
+            out.append(tuple(0.5 * (2 * q[1][c] + (q[2][c] - q[0][c]) * u + (2 * q[0][c] - 5 * q[1][c] + 4 * q[2][c] - q[3][c]) * u * u + (3 * q[1][c] - q[0][c] - 3 * q[2][c] + q[3][c]) * u ** 3) for c in (0, 1)))
+    return out + [p[-1]]
+
+
 def scrolls():
     inner = [(0.10, 2.0), (0.34, 1.72), (0.38, 1.42), (0.22, 1.2), (0.02, 1.24), (-0.06, 1.42)]
-    out = [stem(SCROLL, 1.1, MID), stem(inner, 0.75), leaf_(SCROLL[-1][0] + 0.02, SCROLL[-1][1] + 0.10, 80, 0.17), leaf_(-0.10, 1.52, 110, 0.15)]
+    inner = smooth_(inner)
+    out = [stem(SCROLL, 1.15), stem(SCROLL[::2] + SCROLL[-1:] if len(SCROLL) % 2 == 0 else SCROLL[::2], 1.15, [1, 1]), stem(inner, 0.8), leaf_(SCROLL[-1][0] + 0.02, SCROLL[-1][1] + 0.12, 80, 0.21), leaf_(-0.10, 1.54, 110, 0.19)]
     for (x, y), way, r, start, turn, w_, end in (((0.80, 1.66), 1, 0.24, 180, -250, 0.7, 30), ((-0.42, 1.90), 1, 0.24, 270, 250, 0.7, 200), ((0.97, 0.66), 1, 0.20, 90, -230, 0.65, -20), ((1.35, 0.0), 1, 0.30, 270, 260, 0.8, 160), ((-1.15, 0.0), 1, 0.26, 270, -250, 0.7, 20)):
         q = hook(x, y, way, r, turn, start)
-        out += [stem(q, w_), leaf_(*q[-1], end, 0.12)]
+        out += [stem(q, w_), leaf_(*q[-1], end, 0.16)]
     return out
 
 
@@ -587,7 +600,7 @@ monumental = recipe("door_monumental", "Monumental door", M + "openings of 1.80 
     ["2 * ew_", "eh_", "wall + 0.34"],
     [W(2.4, 1.6, 6), H(3.9, 2.6, 9), WALL(0.45), G.choice("horseshoe"), G.height(0.5), choice("frame", "Moldura", "Surround", "lobed_", ("lobed_", "Recorte de lóbulos no reboco", "Lobed outline in plaster"), ("mouldings", "Arquivoltas de pedra", "Stepped stone mouldings"), ("stones", "Aduelas", "Dressed stones")),
      choice("iron_", "Ferragens das folhas", "Iron on the leaves", "nails", ("nails", "Cravos em fiadas e ferrolho", "Nails in rows, a bolt"), ("scrolls", "Dobradiças de volutas", "Hinges with scrolls"), ("bands", "Cintas cravejadas e argolas", "Studded bands, ring knockers")), switch("door", "Porta pequena na folha", "Small door in the leaf", False, "iron_ != 1"),
-     TIMBER("walnut_warm"), IRON(), stuff("trim", "Reboco da moldura", "Plaster of the surround", "stucco_warm", "wall stone masonry plaster earth rock paint", "frame == 0"), STONE("worn_sandstone", "Pedra da moldura", "Stone of the surround", when="frame > 0"), FACE(when="frame > 0"), INNER()],
+     TIMBER("walnut_warm"), stuff("iron", "Ferragens", "Ironwork", "iron_forged", "metal paint"), stuff("trim", "Reboco da moldura", "Plaster of the surround", "stucco_warm", "wall stone masonry plaster earth rock paint", "frame == 0"), choice("hue", "Pedra da moldura", "Stone of the surround", "sandstone", ("limestone", "Calcário", "Limestone"), ("sandstone", "Arenito", "Sandstone"), ("grey", "Calcário cinza", "Grey limestone"), ("red", "Arenito vermelho", "Red sandstone"), when="frame > 0"), FACE(when="frame > 0"), INNER()],
     [# the wall: before the leaves it follows the arch, behind them it is wider, so that they shut against it
      when_("frame == 0", [G.wall("w", "topd", "fd", "spring", "trim", NEAR, z="zfm"), G.wall("w", "topd", "fd", "spring", "trim", [1, 1], every=3, z="zfm"), G.wall("w", "topd", "fd", "spring", "trim", FAR, every=5, z="zfm"), box(0.037, "spring", "fd", [f"{side} * (aa + 0.0175)", 0, "zfm"], "trim", ALL, count=2, hide="top bottom back", joined=True)]),
      when_("frame > 0", [G.wall("w", "topd", "fd", "spring", "face", NEAR, z="zfm", d="fw_"), G.wall("w", "topd", "fd", "spring", "face", [1, 1], every=3, z="zfm", d="fw_"), G.wall("w", "topd", "fd", "spring", "face", FAR, every=5, z="zfm", d="fw_"), box("0.037", "spring", "fd", [f"{side} * (aa + fw_ + 0.0175)", 0, "zfm"], "face", ALL, count=2, hide="top bottom back", joined=True)]),
@@ -597,21 +610,23 @@ monumental = recipe("door_monumental", "Monumental door", M + "openings of 1.80 
      # the plaster: a flat field round the arch, and the raised one with the lobes cut out of it
      when_("frame == 0", [*[prism(0.016, [["pw_ - 0.03", "-spring"], ["pw_ - 0.03", "pt_ - 0.03"], ["0.03 - pw_", "pt_ - 0.03"], ["0.03 - pw_", "-spring"], ["-aa", "-spring"], ["-aa", "-0.41 * aa"]] + G.line(0, 0, e)[::-1] + [["aa", "-0.41 * aa"], ["aa", "-spring"]], [0, "spring", "zf_ + 0.006"], "trim", lv) for lv, e in ((NEAR, 1), ([1, 1], 3), (FAR, 5))]]), alfiz(lobed(), NEAR), alfiz(lobed(True), MID[1:] * 2), alfiz([["jb_", "-spring"], ["jb_", 0]] + [[x, y] for x, y in G.right("dl_ + 0.2 * lp_", 5)], FAR),
      # three orders of stone, each a roll and a hollow, on plinths; a hood over them that ends in two bosses
-     when_("frame == 1", [*[G.sweep(moulding, "spring", "stone", NEAR, f"({j} + 0.5) * os_", "spring - 0.3", z=f"zs + {j + 1} * sd_") for j in range(3)], *[G.band(f"{j} * os_", f"({j} + 1) * os_", "sd_ + 0.004", "spring", f"zs + ({j} + 0.5) * sd_", "stone", [1, 1], "spring - 0.002", 3) for j in range(3)], G.band("0", "3 * os_", "fd - 0.05", "spring", "zfm - 0.02", "stone", FAR, "spring - 0.002", 5),
+     when_("frame == 1", [*[G.sweep(moulding, "spring", "stone", NEAR, f"({j} + 0.5) * os_", "spring - 0.3", z=f"zs + {j + 0.5} * sd_") for j in range(3)], *[G.band(f"{j} * os_", f"({j} + 1) * os_", "sd_ + 0.004", "spring", f"zs + ({j} + 0.5) * sd_", "stone", [1, 1], "spring - 0.002", 3) for j in range(3)], G.band("0", "3 * os_", "fd - 0.05", "spring", "zfm - 0.02", "stone", FAR, "spring - 0.002", 5),
          box("os_ + 0.022", 0.34, "sd_ + 0.03", [f"{side} * (aa + (floor(i / 2) + 0.5) * os_ + 0.006)", 0, "zs + (floor(i / 2) + 0.5) * sd_ + 0.012"], "stone", MID, count=6, round=0.012, hide="bottom back"), G.sweep([[-0.045, -0.02], [0.05, -0.02], [0.056, 0.03], [0.03, 0.072], [0.0, 0.085], [-0.022, 0.066], [-0.03, 0.028]], "spring", "stone", NEAR, "fw_ + 0.045", 0.04, z="zf_"), G.sweep([[-0.045, -0.02], [0.054, -0.02], [0.02, 0.085], [-0.026, 0.06]], "spring", "stone", [1, 1], "fw_ + 0.045", 0.04, 3, z="zf_"),
          skin([[0, 0.03, 0], [0, -0.02, 0.012], [0, -0.085, 0.01], [0, -0.14, -0.01], [0, -0.165, -0.02]], [[0.05, 0.05, 0.05, 0.0], [0.085, 0.078, 0.06, 0.22], [0.09, 0.084, 0.06, 0.26], [0.055, 0.05, 0.04, 0.2], [0.012, 0.012, 0.012, 0.0]], [f"{side} * (ax0 + fw_ + 0.05)", "spring - 0.03", "zf_ + 0.02"], "stone", MID, folds=7, around=20, steps=2, count=2)]),
      # dressed stones round the arch and up the jambs, mortar between them
-     when_("frame == 2", [voussoirs(NEAR), G.band(0, "sw - 0.012", "fd + 0.036", "spring", "zs + (fd + 0.036) / 2", "mortar_rough", NEAR, "0", 1), G.band(-0.004, "sw", "fd + 0.05", "spring", "zs + (fd + 0.05) / 2", "stone", [1, 1], "0", 3), G.band(-0.004, "sw", "fd + 0.05", "spring", "zs + (fd + 0.05) / 2", "stone", FAR, "0", 5),
-         box("sw * (r_ % 2 == 0 ? 0.74 : 1.12) + 0.004", "spring / nq - 0.009", "fd + 0.05", [f"{side} * (jx_ + (sw * (r_ % 2 == 0 ? 0.74 : 1.12) - 0.004) / 2)", "spring * r_ / nq + 0.0045", "zs + (fd + 0.05) / 2"], "stone", MID, let=dict(r_="floor(i / 2)", jx_="form == 0 && spring * (r_ + 0.6) / nq < spring - 0.41 * aa ? aa : form == 0 ? aa : ax0"), count="2 * nq", round=0.007), box("sw * 0.7", "spring", "fd + 0.036", [f"{side} * (aa + sw * 0.35)", 0, "zs + (fd + 0.036) / 2"], "mortar_rough", NEAR, count=2, hide="bottom top"), box("sw * 0.93", "spring", "fd + 0.05", [f"{side} * (aa + sw * 0.465)", 0, "zs + (fd + 0.05) / 2"], "stone", FAR, count=2, hide="bottom top")]),
+     when_("frame == 2", [voussoirs(NEAR), G.band(0, "sw - 0.012", "fd + 0.036", "spring", "zs + (fd + 0.036) / 2", "mortar_rough", NEAR, "0", 1), G.band(-0.004, "sw", "fd + 0.05", "spring", "zs + (fd + 0.05) / 2", "aged", [1, 1], "0", 3), G.band(-0.004, "sw", "fd + 0.05", "spring", "zs + (fd + 0.05) / 2", "aged", FAR, "0", 5),
+         box("sw * (r_ % 2 == 0 ? 0.74 : 1.12) + 0.004", "spring / nq - 0.009", "fd + 0.05", [f"{side} * (jx_ + (sw * (r_ % 2 == 0 ? 0.74 : 1.12) - 0.004) / 2)", "spring * r_ / nq + 0.0045", "zs + (fd + 0.05) / 2"], "aged", MID, let=dict(r_="floor(i / 2)", jx_="form == 0 && spring * (r_ + 0.6) / nq < spring - 0.41 * aa ? aa : form == 0 ? aa : ax0"), count="2 * nq", round=0.007), box("sw * 0.7", "spring", "fd + 0.036", [f"{side} * (aa + sw * 0.35)", 0, "zs + (fd + 0.036) / 2"], "mortar_rough", NEAR, count=2, hide="bottom top"), box("sw * 0.93", "spring", "fd + 0.05", [f"{side} * (aa + sw * 0.465)", 0, "zs + (fd + 0.05) / 2"], "aged", FAR, count=2, hide="bottom top")]),
      box("2 * (aa + fw_) + (frame == 0 ? 0.3 : 0.1)", 0.05, "wall + 0.2", [0, -0.012, 0.12], "worn_grey", MID, round=0.014, hide="bottom"),
      # the leaves: a close layer of planks behind, boards before it; those over the small door stop above it
      prism(0.032, leaf_half(), [0, "spring", "zl - 0.022"], "leaf", MID, moves="leaf", count=2, when="i == 1 || !has", turn=[0, "i == 0 ? 180 : 0", 0], grain="y"), prism(0.032, flip(leaf_half()), [0, "spring", "zl - 0.022"], "leaf", MID, holes=[[["wx - ww / 2", "wy - spring"], ["wx + ww / 2", "wy - spring"], ["wx + ww / 2", "wy + wh - spring"], ["wx - ww / 2", "wy + wh - spring"]]], when="has", moves="leaf", grain="y"), prism(0.078, leaf_half(5), [0, "spring", "zl"], "leaf", FAR, moves="leaf", count=2, turn=[0, "i == 0 ? 180 : 0", 0], grain="y"),
      prism("0.045 * (0.95 + 0.10 * rand(i * 3 + 1))", [["xl_", "ft_"], ["xr_", "ft_"], ["xr_", "spring + tr_"], ["xm_", "spring + tm_"], ["xl_", "spring + tl_"]], [0, 0, "zl + 0.016"], "leaf", MID, moves="leaf", grain="y", round=0.007, count="2 * nb",
            let=dict(l_="floor(i / nb)", b_="i % nb", u0="0.003 + bw * b_ + 0.0035", u1="0.003 + bw * (b_ + 1) - 0.0035", xl_="l_ == 0 ? -u1 : u0", xr_="l_ == 0 ? -u0 : u1", xm_="(xl_ + xr_) / 2", tl_=leaf_top("abs(xl_)"), tr_=leaf_top("abs(xr_)"), tm_=leaf_top("abs(xm_)"), ft_="has && l_ == 0 && b_ >= 1 && b_ < 1 + wn ? wy + wh + 0.004 : 0.02")),
      when_("has", [box("bw - 0.007", "wh - 0.008", 0.045, ["-(0.003 + bw * (i + 1.5))", "wy + 0.004", "zl + 0.016"], "leaf", MID, count="wn", grain="y", round=0.007, moves="wicket"), box("ww - 0.01", "wh - 0.01", 0.032, ["wx", "wy + 0.005", "zl - 0.022"], "leaf", MID, grain="y", moves="wicket"), box("ww", "wy - 0.024", 0.045, ["wx", 0.02, "zl + 0.016"], "leaf", MID, grain="x", round=0.007, moves="leaf"),
-         box("ww - 0.12", 0.12, 0.035, ["wx", "wy + 0.14 + i * (wh - 0.4)", "zl - 0.054"], "leaf", NEAR, count=2, round=0.008, grain="x", moves="wicket"), box(0.05, 0.11, 0.012, ["wx - ww / 2 + 0.045", "wy + 0.2 + i * (wh - 0.5)", "zb + 0.004"], "iron", NEAR, count=2, round=0.004, moves="wicket")]),
+         box("ww - 0.15", 0.12, 0.035, ["wx", "wy + 0.14 + i * (wh - 0.4)", "zl - 0.054"], "leaf", NEAR, count=2, round=0.008, grain="x", moves="wicket"), box(0.05, 0.11, 0.012, ["wx - ww / 2 + 0.045", "wy + 0.2 + i * (wh - 0.5)", "zb + 0.004"], "iron", NEAR, count=2, round=0.004, moves="wicket")]),
+     # where they meet, a strip behind, on the leaf that opens first; round the small door a frame that laps over the back of the leaf
+     box(0.07, "spring + tk_ - 0.024", 0.026, [0.0, 0.024, "zl - 0.0505"], "leaf", MID, let=dict(tk_=leaf_top("0.036")), count=2, when="i == 1", moves="leaf", grain="y"), prism(0.022, [["wx - ww / 2 - 0.022", "wy - 0.022"], ["wx + ww / 2 + 0.022", "wy - 0.022"], ["wx + ww / 2 + 0.022", "wy + wh + 0.022"], ["wx - ww / 2 - 0.022", "wy + wh + 0.022"]], [0, 0, "zl - 0.049"], "leaf", MID, holes=[[["wx - ww / 2 + 0.07", "wy + 0.07"], ["wx + ww / 2 - 0.07", "wy + 0.07"], ["wx + ww / 2 - 0.07", "wy + wh - 0.07"], ["wx - ww / 2 + 0.07", "wy + wh - 0.07"]]], when="has", moves="wicket", grain="y"),
      # behind: ledges, and a brace on each leaf
-     box("aa - 0.14", "clamp(aa * 0.13, 0.12, 0.22)", 0.04, ["(l_ == 0 ? -1 : 1) * (aa + 0.02) / 2", "r_ == 0 ? 0.16 : r_ == 1 ? spring * 0.52 : max(spring - 0.22, wy + wh + 0.05)", "zl - 0.057"], "leaf", MID, let=dict(l_="floor(i / 3)", r_="i % 3"), count=6, when="!has || l_ == 1 || r_ == 2", round=0.008, grain="x", moves="leaf"), box("sqrt(pow(aa - 0.3, 2) + pow(spring * 0.36, 2))", 0.12, 0.036, ["(i == 0 ? -1 : 1) * (aa + 0.02) / 2", "0.16 + spring * 0.18 + 0.04", "zl - 0.056"], "leaf", NEAR, count=2, when="!has || i == 1", grain="x", moves="leaf", turn=[0, 0, "(i == 0 ? 1 : -1) * atan2(spring * 0.36, aa - 0.3)"]),
+     box("aa - 0.16", "clamp(aa * 0.13, 0.12, 0.22)", 0.04, ["(l_ == 0 ? -1 : 1) * (aa + 0.06) / 2", "r_ == 0 ? 0.16 : r_ == 1 ? spring * 0.52 : max(spring - 0.22, wy + wh + 0.05)", "zl - 0.057"], "leaf", MID, let=dict(l_="floor(i / 3)", r_="i % 3"), count=6, when="!has || l_ == 1 || r_ == 2", round=0.008, grain="x", moves="leaf"), box("sqrt(pow(aa - 0.3, 2) + pow(spring * 0.36, 2))", 0.12, 0.036, ["(i == 0 ? -1 : 1) * (aa + 0.02) / 2", "0.16 + spring * 0.18 + 0.04", "zl - 0.056"], "leaf", NEAR, count=2, when="!has || i == 1", grain="x", moves="leaf", turn=[0, 0, "(i == 0 ? 1 : -1) * atan2(spring * 0.36, aa - 0.3)"]),
      # nails: full rows across both leaves, and two close columns where they meet
      when_("iron_ != 1", [nail_("x_", "y_", "2 * rows_ * (cols_ + 1)", GRID, f"y_ < spring + tp_ - 1.7 * nr_ && !{IN_WICKET('x_', 'y_', 'nr_')}"), nail_("x_", "y_", "2 * rows_ * (cols_ + 1)", GRID, f"{IN_WICKET('x_', 'y_', '(-1.1 * nr_)')}", mv="wicket"), nail_("x_", "y_", "2 * (rows_ * sm_ + 4)", MEET, "k_ % sm_ > 0 && y_ < spring + ar - 2.4 * nr_ && !(iron_ == 0 && !has && k_ == kb_)")]),
      # a bolt that slides across, the shoes the leaves turn on
@@ -633,6 +648,9 @@ monumental = recipe("door_monumental", "Monumental door", M + "openings of 1.80 
     cut=dict(w="w", h="hi"), clear=dict(front=1.5, back="w / 2"), over=0.2, loose=True,
     moving=[dict(id="leaf", name=two("Folhas", "Leaves"), kind="hinge", axis=[0, 1, 0], each=2, at=[f"i == 0 ? -(aa + {LEAF_}) : aa + {LEAF_}", 0, "zl - 0.038"], open="(i == 0 ? 1 : -1) * 86", seconds=1.8), dict(id="wicket", name=two("Porta pequena", "Small door"), kind="hinge", axis=[0, 1, 0], each="has ? 1 : 0", at=["wx - ww / 2", 0, "zl - 0.038"], open=88, seconds=0.9, on="leaf"), dict(id="bolt", name=two("Ferrolho", "Bolt"), kind="slide", axis=[1, 0, 0], each="iron_ == 0 && !has ? 1 : 0", open="-0.125", seconds=0.5, on="leaf")],
     anchors=STAND(), facts=[fact("clear", "Vão livre", "Clear opening", "2 * (form == 0 ? ax0 : aa)", "m"), fact("height", "Altura do vão", "Clear height", "spring + ar", "m")])
+for p_ in monumental["parts"]:
+    if p_["material"] in ("stone", "aged"):
+        p_.update(material=[f"{'worn' if p_['material'] == 'stone' else 'aged'}_{h_}" for h_ in HUES], pick="hue")
 
 # ------------------------------------------------------------------ the moon gate: a circle whose foot is cut by the floor
 N = Head("a", "w", ("horseshoe",), form="0", rise="w - sink", n=24, limits=dict(horseshoe=(1.2, 1.9, 1.985)), legs=False)
