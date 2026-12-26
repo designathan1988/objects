@@ -1,0 +1,311 @@
+﻿id;name_pt;group;priority;what_it_opens
+arch;"Arco: ogival, ferradura, conopial, trilobado, abatido, parabólico; até 12 m";extend;1;"only a round or segmental head today; pointed exists in arcade_bay alone"
+arched_window;Janela em arco: as mesmas formas de arco;extend;1;gothic, Moorish, Venetian, Tudor
+door, double_door, window, casement;Vão redondo, trapezoidal, inclinado e poligonal;extend;1;every leaf is a rectangle today
+wall_solid;Parede até 12 m, até 2 m de espessura, com talude e topo inclinado ou em oitão;extend;1;h 6 m, t 0.50 m, vertical and level only
+crenelled_wall, wall_stone, wall_masonry;Seguir curva e altura de castelo;extend;1;crenelled wall is one straight piece of 10 m
+roof_gable, roof_hip, roof_shed;"Palha grossa, ardósia de pedra, madeira, telha vidrada; beiral curvo; até 60 m";extend;1;24 m at most, straight eaves, thatch only as a flat colour
+roof_dome, roof_onion;"Costelas, caixotões e óculo por dentro; base quadrada ou poligonal";extend;1;seen from outside only
+classical_column;Até 20 m, fuste torcido, base e pedestal, colunas em par;extend;1;10 m at most
+plate, plate_opening, ribbed_slab;Laje de contorno livre: curva, polígono, L, furo de qualquer forma;extend;1;rectangles of 20 m only
+stair_straight, stair_helical;Degraus de pedra maciça, em leque, largura até 12 m;extend;1;3 m wide at most
+materials;Cerâmica vidrada, azulejo e zellige, laca, folha de ouro, terra batida, taipa, turfa, madeira queimada, papel de arroz, feltro, gelo, policarbonato, ETFE, aço corten em chapa;extend;1;842 materials, few of them of old or foreign building
+slab_free;Laje de contorno livre;build.free_form;1;any plan: curve, star, courtyard
+roof_free;Telhado sobre qualquer planta (L, T, U, pátio), com rincões;build.free_form;1;no roof has a valley today
+wall_gable;Parede com topo que segue o telhado;build.free_form;1;gables and split levels
+wall_leaning;Parede inclinada ou em talude;build.free_form;1;Egypt, Andes, forts, deconstructivism
+wall_double_curve;Parede de dupla curvatura;build.free_form;1;organic and parametric building
+shell_free;Casca de concreto livre;build.free_form;1;Niemeyer, Candela, Saarinen
+gridshell;Malha estrutural curva (madeira ou aço);build.free_form;1;large free roofs
+diagrid;Estrutura em losangos;build.free_form;1;towers without corner columns
+panel_facade;Fachada de painéis facetados, repetidos por regra;build.free_form;1;contemporary towers and museums
+tower_shape;Corpo de torre torcido, afunilado ou escalonado;build.free_form;1;skyscrapers of any outline
+vault_barrel;Abóbada de berço vista por dentro;build.vaults;1;Roman, Romanesque
+vault_groin;Abóbada de aresta;build.vaults;1;Roman, Romanesque
+vault_rib;Abóbada nervurada quadripartida e sexpartida em série;build.vaults;1;Gothic naves
+vault_fan;Abóbada em leque;build.vaults;1;English Gothic
+vault_catalan;Abóbada catalã de tijolo;build.vaults;1;Gaudí, Dieste
+dome_pendentive;Cúpula sobre pendentes ou trompas;build.vaults;1;Byzantine, Ottoman, Baroque
+muqarnas;Muqarnas (favos);build.vaults;1;Islamic
+dome_geodesic;Cúpula geodésica;build.vaults;1;20th century
+shell_hypar;Casca em paraboloide hiperbólico;build.vaults;1;modernism
+folded_plate;Cobertura de placas dobradas;build.vaults;1;modernism
+air_dome;Cúpula inflada ou coxins de ETFE;build.vaults;1;sports, botany
+wall_timber_frame;Parede enxaimel;build.walls_world;1;German, Tudor, Alsatian, Blumenau
+wall_log;Parede de toras;build.walls_world;1;Nordic, Russian, pioneer
+wall_siding;Parede de tábua sobreposta, escama ou mata-junta;build.walls_world;1;North America, New England, Paraná
+wall_rammed;Taipa de pilão;build.walls_world;1;colonial São Paulo, Maghreb, China
+wall_adobe;Parede de adobe espessa com vigas à mostra;build.walls_world;1;Pueblo, Sahel, colonial
+wall_wattle;Pau a pique;build.walls_world;1;rural Brazil, Africa, medieval Europe
+wall_bamboo;Parede de bambu e esteira;build.walls_world;1;South-East Asia, indigenous
+wall_polygonal;Pedra poligonal encaixada;build.walls_world;1;Inca, Mycenaean
+wall_drystone;Pedra seca;build.walls_world;1;rural Europe, Zimbabwe
+wall_paper;Parede e painel deslizante de papel (shoji, fusuma);build.walls_world;1;Japan
+wall_lattice;Treliça vazada (muxarabi, jali);build.walls_world;1;Islamic, Mughal, colonial Brazil
+wall_relief;Parede com relevo, friso ou hieróglifos;build.walls_world;1;Egypt, Maya, Khmer, Assyria
+wall_azulejo;Painel de azulejo pintado ou zellige;build.walls_world;1;Portugal, Brazil, Morocco, Iran
+wall_brick_pattern;Tijolo em desenho, saliente e vazado;build.walls_world;1;Seljuk, Amsterdam School, today
+wall_precast;Painel pré-moldado de concreto;build.walls_world;1;housing blocks, brutalism
+wall_metal;Painel metálico liso, perfurado ou em cassete;build.walls_world;1;contemporary, industrial
+wall_etfe;Fachada de membrana ou coxim;build.walls_world;1;contemporary
+portal_carved;Portal com arquivoltas e tímpano;build.openings_world;1;Romanesque, Gothic, Manueline
+portal_iwan;Pórtico em nicho monumental (iwan);build.openings_world;1;Persia, Central Asia, Mughal
+door_monumental;Porta monumental com cravos e postigo;build.openings_world;1;cathedrals, palaces, medinas
+door_moon;Portal circular (porta da lua);build.openings_world;1;China
+door_paper;Porta de correr de papel;build.openings_world;1;Japan
+door_round;Porta redonda;build.openings_world;1;earth houses, fantasy
+door_cave;Fechamento de caverna ou casa enterrada;build.openings_world;1;Cappadocia, Matera
+door_industrial;Porta de hangar dobrável e gigante;build.openings_world;1;hangars, shipyards
+window_tracery;Janela com rendilhado;build.openings_world;1;Gothic
+window_rose;Rosácea;build.openings_world;1;Gothic
+window_palladian;Janela serliana;build.openings_world;1;Renaissance, Georgian
+window_oriel;Janela em balanço de um ou mais andares;build.openings_world;1;Tudor, Hanseatic, Malta
+window_mashrabiya;Muxarabi em balanço;build.openings_world;1;Cairo, Lima, Ouro Preto
+window_lattice;Janela de treliça de madeira;build.openings_world;1;China, Korea, Japan
+window_leaded;Janela de vidros em chumbo;build.openings_world;1;Tudor, Dutch
+window_loop;Seteira;build.openings_world;1;castles
+window_porthole;Escotilha;build.openings_world;1;naval, streamline
+window_jalousie;Janela de lâminas de vidro;build.openings_world;1;tropical modern
+window_lunette;Janela em meia-lua;build.openings_world;1;Roman, Palladian
+column_egyptian;Coluna egípcia (lótus, papiro);build.columns_world;1;Egypt
+column_persian;Coluna persa com touros;build.columns_world;1;Persia
+column_indian;Coluna de templo indiano;build.columns_world;1;Hindu, Jain
+column_asian;Coluna de madeira com base de pedra;build.columns_world;1;China, Korea, Japan
+column_moorish;Coluna esguia, simples ou em par;build.columns_world;1;Al-Andalus, Maghreb
+column_twisted;Coluna salomônica;build.columns_world;1;Baroque
+column_romanesque;Coluna com capitel cúbico ou figurado;build.columns_world;1;Romanesque
+column_clustered;Pilar fasciculado;build.columns_world;1;Gothic
+column_branching;Pilar em árvore;build.columns_world;1;Art Nouveau, contemporary
+column_figure;Cariátide e atlante;build.columns_world;1;Greek, Baroque
+column_log;Esteio de madeira roliça;build.columns_world;1;vernacular
+column_megalith;Pilar e verga megalíticos;build.columns_world;1;prehistory
+bracket_dougong;Consolo em camadas (dougong);build.columns_world;1;China, Korea, Japan
+entablature;Entablamento completo: arquitrave, friso e cornija;build.columns_world;1;classical temples
+roof_asian;Telhado de beiral curvo (quatro águas com oitão);build.roofs_world;1;China, Korea, Japan, Vietnam
+roof_tier;Telhado em camadas de pagode;build.roofs_world;1;East Asia, Nepal, Bali
+roof_gambrel;Telhado holandês de duas quebras;build.roofs_world;1;barns, Dutch colonial
+roof_half_hip;Telhado com oitão cortado;build.roofs_world;1;Germany, France, England
+roof_thatch;Telhado de palha espessa;build.roofs_world;1;England, Africa, oca, Shirakawa
+roof_polygon;Telhado de base poligonal;build.roofs_world;1;pavilions, chapters, bandstands
+roof_monitor;Telhado com lanternim corrido;build.roofs_world;1;factories, stations
+roof_horn;Telhado de pontas altas (Minangkabau, Toraja);build.roofs_world;1;Indonesia
+roof_thai;Telhado em lâminas sobrepostas;build.roofs_world;1;Thailand, Laos
+roof_tented;Telhado em tenda de pedra ou madeira;build.roofs_world;1;Russia
+roof_trullo;Cobertura cônica de pedra seca;build.roofs_world;1;Puglia, Syria
+roof_tent;Cobertura de tenda (tipi, iurta, beduína);build.roofs_world;1;nomads
+roof_ice;Iglu;build.roofs_world;1;Arctic
+roof_turf;Telhado de turfa;build.roofs_world;1;Iceland, Norway
+roof_shikhara;Torre de templo (shikhara, vimana);build.roofs_world;1;India
+roof_stadium;Cobertura de estádio em balanço, fixa ou móvel;build.roofs_world;1;arenas
+roof_shell_sail;Cobertura em velas;build.roofs_world;1;expressionism
+cupola;Lanternim ou cúpula pequena de telhado;build.roofs_world;1;Georgian, barns, stables
+flying_buttress;Arcobotante;build.gothic_and_classical;2;Gothic
+pinnacle;Pináculo;build.gothic_and_classical;2;Gothic
+gargoyle;Gárgula;build.gothic_and_classical;2;Gothic
+parapet_tracery;Guarda rendilhada;build.gothic_and_classical;2;Gothic, Manueline
+gable_stepped;Empena em degraus ou volutas;build.gothic_and_classical;2;Netherlands, Hanse, Baroque
+portico;Pórtico de templo com frontão, até 20 m;build.gothic_and_classical;2;Greek, Roman, Neoclassical
+frieze;Friso em relevo;build.gothic_and_classical;2;all classical periods
+niche_statue;Nicho com estátua;build.gothic_and_classical;2;Baroque, Renaissance
+medallion;Medalhão, cartela e brasão;build.gothic_and_classical;2;Baroque, eclectic
+acroterion;Acrotério e antefixa;build.gothic_and_classical;2;Greek
+volute_scroll;Voluta de fachada de igreja;build.gothic_and_classical;2;Baroque, Minas
+truss_hammerbeam;Tesoura de madeira aparente (hammerbeam);build.gothic_and_classical;2;medieval halls
+pyramid;Pirâmide lisa;build.monuments_ancient;2;Egypt, Nubia
+pyramid_stepped;Pirâmide em degraus;build.monuments_ancient;2;Maya, Aztec, Saqqara
+ziggurat;Zigurate com rampas;build.monuments_ancient;2;Mesopotamia
+platform_tablero;Base talude-tablero;build.monuments_ancient;2;Teotihuacan
+pylon_gate;Pilono de templo;build.monuments_ancient;2;Egypt
+stupa;Estupa;build.monuments_ancient;2;India, Sri Lanka, Burma
+pagoda_tower;Torre de pagode;build.monuments_ancient;2;East Asia
+minaret;Minarete;build.monuments_ancient;2;Islamic
+bell_tower;Campanário;build.monuments_ancient;2;Christian
+triumphal_arch;Arco do triunfo;build.monuments_ancient;2;Roman, Neoclassical
+aqueduct;Aqueduto;build.monuments_ancient;2;Roman, Arcos da Lapa
+arena_bay;Vão de anfiteatro romano;build.monuments_ancient;2;Roman
+megalith;Dólmen, menir e círculo;build.monuments_ancient;2;prehistory
+torii;Torii;build.monuments_ancient;2;Japan
+paifang;Portal chinês;build.monuments_ancient;2;China
+torana;Portal indiano;build.monuments_ancient;2;India
+totem_pole;Totem;build.monuments_ancient;2;Pacific Northwest
+colossus;Estátua colossal de desenho próprio;build.monuments_ancient;2;all periods
+tower_round;Torre redonda ou quadrada com ameias;build.fortress;2;castles
+machicolation;Mata-cães;build.fortress;2;castles
+portcullis;Grade levadiça;build.fortress;2;castles
+drawbridge;Ponte levadiça;build.fortress;2;castles
+moat;Fosso;build.fortress;2;castles
+palisade;Paliçada;build.fortress;2;Vikings, colonial, indigenous
+gatehouse;Casa da porta;build.fortress;2;castles, walled cities
+bastion;Baluarte em ângulo;build.fortress;2;Vauban, Brazilian forts
+watchtower;Torre de vigia;build.fortress;2;camps, borders, prisons
+bunker;Casamata;build.fortress;2;20th century
+sentry_box;Guarita de pedra;build.fortress;2;Portuguese forts
+verandah;Varanda corrida ou alpendre;build.facade_more;1;colonial Brazil, Australia, India
+gallery_iron;Galeria de ferro com vários andares;build.facade_more;1;New Orleans, Singapore
+fire_escape;Escada de incêndio de fachada;build.facade_more;1;New York
+balcony_iron;Balcão de ferro trabalhado;build.facade_more;1;Paris, Lisbon, Buenos Aires
+balcony_wood;Balcão de madeira entalhada;build.facade_more;1;Alps, Canary Islands, Cusco
+porte_cochere;Entrada coberta para veículos;build.facade_more;1;hotels, mansions
+media_facade;Fachada de LED;build.facade_more;1;Times Square, Tokyo
+neon_sign;Letreiro de neon;build.facade_more;1;mid-century
+kinetic_skin;Pele de fachada que abre e fecha;build.facade_more;1;contemporary
+mast_tower;Mastro de topo de arranha-céu;build.facade_more;1;towers
+sky_bridge;Passarela entre torres;build.facade_more;1;towers
+capsule;Módulo habitacional encaixado;build.facade_more;1;Metabolism
+wind_catcher;Torre de vento (badgir);build.facade_more;1;Persia, Gulf
+stair_imperial;Escadaria imperial que se divide;build.stairs_more;1;palaces, theatres
+stair_fan;Escada em leque;build.stairs_more;1;villas, theatres
+stair_stone_spiral;Caracol de pedra em torre;build.stairs_more;1;castles
+stair_pyramid;Escadaria íngreme de templo;build.stairs_more;1;Maya, Khmer
+stair_terrain;Escadaria que acompanha o morro;build.stairs_more;1;favelas, Lisbon, Mediterranean
+ramp_curved;Rampa curva;build.stairs_more;1;Niemeyer, museums
+ramp_garage;Rampa helicoidal de garagem;build.stairs_more;1;car parks
+lift_inclined;Elevador inclinado e funicular;build.stairs_more;1;Salvador, Valparaíso
+ladder_wood;Escada de mão de madeira;build.stairs_more;1;Pueblo, barns
+ceiling_coffered;Teto em caixotões;build.finishes_more;1;Roman, Renaissance, Neoclassical
+ceiling_plaster;Forro de gesso ornamentado com rosácea;build.finishes_more;1;19th century
+ceiling_painted;Teto pintado ou dourado;build.finishes_more;1;Baroque
+ceiling_stretch;Teto tensionado, espelhado ou luminoso;build.finishes_more;1;contemporary
+ceiling_open;Teto aberto com instalações;build.finishes_more;1;lofts, shops
+floor_hydraulic;Ladrilho hidráulico;build.finishes_more;1;Brazil, Spain, Cuba
+floor_mosaic;Mosaico romano;build.finishes_more;1;Roman, Byzantine
+floor_inlay;Pavimento de mármores embutidos;build.finishes_more;1;Italy, Mughal
+floor_brick;Piso de tijolo;build.finishes_more;1;rural, medieval
+floor_earth;Piso de terra batida;build.finishes_more;1;vernacular
+floor_concrete;Piso de concreto polido ou resina;build.finishes_more;1;industrial, contemporary
+floor_glass;Piso de vidro;build.finishes_more;1;towers, museums
+floor_grate;Piso de grade metálica;build.finishes_more;1;industry
+floor_tatami;Piso de tatame;build.finishes_more;1;Japan
+wallpaper;Papel de parede e tecido;build.finishes_more;1;18th century to today
+tapestry;Tapeçaria;build.finishes_more;1;medieval, Baroque
+fresco;Afresco;build.finishes_more;1;Roman, Renaissance
+house_stilts;Base sobre palafitas na água;build.site;1;Amazon, Venice, South-East Asia
+cave_wall;Parede e teto de caverna;build.site;1;troglodyte houses
+earth_cover;Cobertura de terra para casa enterrada;build.site;1;contemporary, Vikings
+terrace_wall;Terraços de encosta;build.site;1;Andes, rice fields, favelas
+treehouse_base;Plataforma em árvore;build.site;1;fantasy, tropics
+float_base;Base flutuante;build.site;1;Netherlands, Makoko
+kerb;Meio-fio com curva e rampa;build.site;1;streets, if the game does not already make them
+road_mark;Faixas e marcas de rua;build.site;1;streets, if the game does not already make them
+roundabout;Rotatória;build.site;1;streets, if the game does not already make them
+wood_stove;Fogão a lenha;interior.hearths;2;rural Brazil
+stove_tiled;Fogão-estufa de cerâmica;interior.hearths;2;Central Europe, Russia
+stove_iron;Estufa de ferro;interior.hearths;2;19th century
+irori;Lareira de chão;interior.hearths;2;Japan
+tandoor;Forno de barro;interior.hearths;2;India, Central Asia
+hearth_kitchen;Cozinha medieval com caldeirão;interior.hearths;2;medieval
+futon;Futon no chão;interior.living_world;2;Japan
+low_table;Mesa baixa (chabudai, kotatsu);interior.living_world;2;Japan, Korea
+divan;Assento corrido com almofadas (majlis);interior.living_world;2;Arab world
+folding_screen;Biombo;interior.living_world;2;East Asia
+tokonoma;Nicho de honra;interior.living_world;2;Japan
+throne;Trono;interior.living_world;2;palaces
+sleigh_bed;Cama de época;interior.living_world;2;19th century
+hammock_indoor;Rede de parede a parede;interior.living_world;2;Amazon, north-east Brazil
+trunk_bench;Banco e baú rústicos;interior.living_world;2;medieval, colonial
+grandfather_clock;Relógio de pêndulo;interior.living_world;2;18th and 19th century
+fresco_panel;Boiserie rococó dourada;interior.living_world;2;18th century
+torch;Tocha;interior.lights_period;2;ancient, medieval
+candle_wheel;Roda de velas;interior.lights_period;2;medieval
+oil_lamp;Lamparina;interior.lights_period;2;ancient to 19th century
+gas_lamp;Lampião a gás de rua e parede;interior.lights_period;2;19th century
+paper_lantern;Lanterna de papel;interior.lights_period;2;China, Japan
+stone_lantern;Lanterna de pedra;interior.lights_period;2;Japan
+mosque_lamp;Luminária de mesquita;interior.lights_period;2;Islamic
+brazier;Braseiro;interior.lights_period;2;ancient
+mihrab;Mihrab;interior.worship_world;2;mosque
+minbar;Minbar;interior.worship_world;2;mosque
+ablution_fountain;Fonte de abluções;interior.worship_world;2;mosque
+prayer_rug;Tapete de oração;interior.worship_world;2;mosque
+torah_ark;Arca da Torá;interior.worship_world;2;synagogue
+bimah;Bimá;interior.worship_world;2;synagogue
+iconostasis;Iconóstase;interior.worship_world;2;Orthodox church
+shrine_hindu;Altar hindu;interior.worship_world;2;temple
+shrine_buddhist;Altar budista;interior.worship_world;2;temple
+prayer_wheel;Roda de oração;interior.worship_world;2;Tibet
+incense_burner;Incensário;interior.worship_world;2;East Asia
+home_shrine;Altar doméstico e congá;interior.worship_world;2;Brazil, Asia
+retable;Retábulo entalhado e dourado;interior.worship_world;2;Brazilian Baroque
+choir_stall;Cadeiral de coro;interior.worship_world;2;cathedrals
+forge;Forja e bigorna;interior.crafts_period;3;smithy
+loom;Tear;interior.crafts_period;3;all periods
+spinning_wheel;Roca;interior.crafts_period;3;pre-industrial
+potter_kiln;Forno e torno de oleiro;interior.crafts_period;3;all periods
+water_wheel;Roda-d'água;interior.crafts_period;3;mills
+millstone;Moinho de pedra;interior.crafts_period;3;mills
+sugar_mill;Moenda e tachos de engenho;interior.crafts_period;3;colonial Brazil
+wine_press;Prensa de vinho ou azeite;interior.crafts_period;3;Mediterranean
+wine_barrels;Adega de barris;interior.crafts_period;3;wineries
+brew_tanks;Tanques de cervejaria;interior.crafts_period;3;breweries
+steam_engine;Máquina a vapor;interior.crafts_period;3;Industrial Revolution
+printing_press;Prensa tipográfica;interior.crafts_period;3;1450 onwards
+theatre_box;Camarote e balcão de teatro;interior.public_more;2;opera houses
+orchestra_pit;Fosso de orquestra;interior.public_more;2;opera houses
+cinema_projector;Cabine de projeção;interior.public_more;2;cinemas
+planetarium;Projetor de planetário;interior.public_more;2;science museums
+telescope;Telescópio e cúpula de observatório;interior.public_more;2;observatories
+aquarium_tank;Tanque gigante e túnel de aquário;interior.public_more;2;oceanariums
+zoo_enclosure;Recinto de zoológico;interior.public_more;2;zoos
+parliament_bench;Bancada de plenário;interior.public_more;2;parliaments
+casino_table;Mesa de cassino;interior.public_more;2;casinos
+morgue_unit;Câmara mortuária;interior.public_more;2;hospitals
+clean_room;Sala limpa;interior.public_more;2;laboratories
+control_room;Sala de controle;interior.public_more;2;power, traffic
+ice_rink;Pista de gelo;interior.public_more;2;sports
+pool_olympic;Piscina olímpica;interior.public_more;2;sports
+grandstand;Arquibancada de estádio em anel;interior.public_more;2;arenas
+velodrome;Velódromo;interior.public_more;2;sports
+sauna;Sauna e banho turco;interior.public_more;2;Finland, hammam, onsen
+bridge_covered;Ponte coberta de madeira;city.bridges_world;2;New England, Switzerland
+bridge_rope;Ponte de corda;city.bridges_world;2;Andes, Himalaya
+bridge_bascule;Ponte móvel;city.bridges_world;2;ports, London, Netherlands
+bridge_moon;Ponte em meia-lua;city.bridges_world;2;China, Japan
+bridge_houses;Ponte habitada;city.bridges_world;2;Florence, medieval
+canal_lock;Eclusa;city.bridges_world;2;canals, dams
+canal_wall;Margem de canal com escada e argola;city.bridges_world;2;Venice, Amsterdam, Recife
+refinery_column;Torre de refinaria com tubulação;city.heavy_works;3;petrochemical
+flare_stack;Tocha de refinaria;city.heavy_works;3;petrochemical
+reactor_dome;Edifício de reator;city.heavy_works;3;nuclear power
+blast_furnace;Alto-forno;city.heavy_works;3;steelworks
+mine_headframe;Torre de poço de mina;city.heavy_works;3;mining
+oil_pumpjack;Cavalo de pau;city.heavy_works;3;oil fields
+oil_platform;Módulo de plataforma;city.heavy_works;3;offshore
+dry_dock;Dique seco;city.heavy_works;3;shipyards
+cement_kiln;Forno de cimento;city.heavy_works;3;cement works
+dam_wall;Barragem de gravidade ou arco;city.heavy_works;3;hydro power
+launch_pad;Plataforma de lançamento;city.heavy_works;3;space
+habitat_dome;Cúpula de habitat;build.future;3;Mars, Moon, sea floor
+airlock;Eclusa de ar;build.future;3;space, laboratories
+module_space;Módulo cilíndrico;build.future;3;space
+printed_wall;Parede impressa em 3D;build.future;3;today and tomorrow
+vertical_farm;Fazenda vertical;build.future;3;today and tomorrow
+drone_pad;Pouso de drone;build.future;3;today and tomorrow
+tree_maple;Bordo;nature.trees_world;2;Canada, Japan
+tree_cherry;Cerejeira;nature.trees_world;2;Japan
+tree_birch;Bétula;nature.trees_world;2;Nordic
+tree_beech;Faia;nature.trees_world;2;Europe
+tree_spruce;Abeto, com ou sem neve;nature.trees_world;2;Alps, Nordic
+tree_redwood;Sequoia;nature.trees_world;2;California
+tree_baobab;Baobá;nature.trees_world;2;Africa
+tree_acacia;Acácia de savana;nature.trees_world;2;Africa
+tree_date_palm;Tamareira;nature.trees_world;2;desert
+tree_olive;Oliveira;nature.trees_world;2;Mediterranean
+tree_stone_pine;Pinheiro-manso;nature.trees_world;2;Rome
+tree_poplar;Álamo;nature.trees_world;2;Lombardy
+tree_ginkgo;Ginkgo;nature.trees_world;2;China, streets
+tree_banyan;Figueira-de-bengala;nature.trees_world;2;India
+tree_mangrove;Mangue;nature.trees_world;2;tropical coast
+tree_joshua;Iúca do deserto;nature.trees_world;2;deserts
+garden_zen;Jardim de areia e pedra;nature.gardens_world;2;Japan
+parterre;Canteiro francês;nature.gardens_world;2;France
+hedge_maze;Labirinto;nature.gardens_world;2;England
+rice_paddy;Arrozal;nature.gardens_world;2;Asia
+vineyard_row;Vinhedo;nature.gardens_world;2;Mediterranean, Serra Gaúcha
+crop_wheat;Trigo;nature.gardens_world;2;temperate farms
+lavender_row;Lavanda;nature.gardens_world;2;Provence
+tulip_row;Tulipas;nature.gardens_world;2;Netherlands
+snow_cover;Camada de neve em chão e telhado;nature.gardens_world;2;cold climates
+ice_sheet;Gelo e pingentes;nature.gardens_world;2;cold climates
+cave_mouth;Boca de caverna;nature.gardens_world;2;karst
+lava_rock;Rocha vulcânica;nature.gardens_world;2;Iceland, Hawaii
+oasis_pool;Oásis;nature.gardens_world;2;desert
