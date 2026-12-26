@@ -25,7 +25,7 @@
   {"id": "r0", "is": "0.05 * w + 0.004 * h"},
   {"id": "off", "is": "tan(lean) * h"},
   {"id": "a0", "is": "360 * rand(3)"},
-  {"id": "cs", "is": "min(0.32 * tall, 0.10 + 0.42 * cr + 0.022 * tall)"}
+  {"id": "cs", "is": "min(min(0.32 * tall, 2.2 * cr), 0.10 + 0.42 * cr + 0.022 * tall)"}
  ],
  "parts": [
   {"shape": "cyl", "let": [{"id": "x0_", "is": "0"}, {"id": "y0_", "is": "-0.05"}, {"id": "z0_", "is": "0"}, {"id": "dx_", "is": "0.1 * off - x0_"}, {"id": "dy_", "is": "0.12 * h - y0_"}, {"id": "dz_", "is": "0 - z0_"}, {"id": "ra_", "is": "r0 * 1.2"}, {"id": "rb_", "is": "r0 * 0.9"}, {"id": "flat_", "is": "sqrt(dx_ * dx_ + dz_ * dz_)"}, {"id": "dl_", "is": "max(0.002, sqrt(flat_ * flat_ + dy_ * dy_)) + 0.25 * (ra_ + rb_)"}], "size": ["ra_", "dl_", "rb_"], "at": ["x0_ + dx_ / 2", "y0_ + dy_ / 2 - dl_ / 2", "z0_ + dz_ / 2"], "count": 1, "turn": ["atan2(flat_, dy_)", "atan2(dx_, dz_)", 0], "grain": "y", "material": "bark", "levels": [0, 2]},

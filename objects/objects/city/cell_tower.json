@@ -3,7 +3,7 @@
  "name": {"pt": "Torre de celular", "en": "Lattice cell tower"},
  "group": "city.telecom",
  "place": "ground",
- "source": "Market sizes: self-supporting lattice tower of 30 to 80 m, base of 3.50 to 9.00 m and top of 1.00 to 1.40 m, three sectors with 2 to 4 panel antennas of 1.40 to 2.60 m, dishes of 60 cm to 1.20 m; NR 35: ladder with cage; orange and white paint and obstruction light for air navigation; feeders that come down a cable ladder and cross to the cabinets on a bridge 2.20 m high, copper strip from every leg to the earth ring",
+ "source": "Market sizes: self-supporting lattice tower of 30 to 80 m, base of 3.50 to 9.00 m and top of 1.00 to 1.40 m, three sectors with 2 to 4 panel antennas of 1.40 to 2.60 m, dishes of 60 cm to 1.20 m; ladder with cage; orange and white paint and obstruction light for air navigation; feeders that come down a cable ladder and cross to the cabinets on a bridge 2.20 m high, copper strip from every leg to the earth ring",
  "box": ["max(w + (site ? 3.2 : 0.9), 5.4)", "h + 2.1", "max(w + (site ? 3.2 : 0.9), 5.4)"],
  "clear": {"front": 1},
  "over": 0.5,

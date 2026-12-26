@@ -3,7 +3,7 @@
  "name": {"pt": "Quadra de areia", "en": "Sand court"},
  "group": "city.sport",
  "place": "ground",
- "source": "FIVB, beach volleyball: 16 x 8 m, bands of 5 to 8 cm, 3 m clear around, net of 8.50 x 1.00 m at 2.43 m (men) or 2.24 m (women), posts 70-100 cm from the line, 40 cm of sand. Beach tennis: same court, net at 1.70 m. Beach soccer: 35 to 37 x 26 to 28 m, goal of 5.50 x 2.20 m",
+ "source": "FIVB, beach volleyball: 16 x 8 m, bands of 5 to 8 cm, 3 m clear around, net of 8.50 x 1.00 m at 2.43 m (men) or 2.24 m (women), posts 70-100 cm from the line, 40 cm of sand. Beach tennis: same court, net at 1.70 m. Beach soccer, usual: 35 to 37 x 26 to 28 m, goal of 5.50 x 2.20 m",
  "box": ["lx + 2 * run", "game == 2 ? 2.42 : h + 0.15", "lz + 2 * run"],
  "fixed": "x",
  "over": "game == 0 ? 1 : 0.2",
