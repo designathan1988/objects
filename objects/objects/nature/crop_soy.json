@@ -26,7 +26,7 @@
   {"id": "pod", "is": "min(gap * 1.2, w * 0.6)"},
   {"id": "room", "is": "min(1, 1.4 * pod / h)"},
   {"id": "many", "is": "clamp(round(min(w * d, 6.66) * (13 + 14 * dense)), 12, 180)"},
-  {"id": "size_", "is": "clamp(sqrt(w * d / many) * 1.6, 0.2, min(0.7, h * 0.75))"},
+  {"id": "size_", "is": "clamp(sqrt(w * d / many) * 1.25, 0.2, min(0.6, h * 0.65))"},
   {"id": "hw", "is": "min(gap * 0.46, 0.3) * clamp(1.3 - size_, 0.5, 1)"},
   {"id": "stalks", "is": "max(1, min(floor(90 / rows), round(w / 0.2)))"}
  ],

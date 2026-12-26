@@ -3,7 +3,7 @@
  "name": {"pt": "Deck", "en": "Deck"},
  "group": "build.lot_leisure",
  "place": "ground",
- "source": "Market sizes: boards of 9 to 14 cm by 2 to 3 cm with gaps of 4 to 8 mm, joists every 40 to 50 cm; ABNT NBR 9050: step of 16 to 18 cm by 28 to 32 cm; NBR 14718: guardrail of 1.10 m wherever the fall is over 1 m",
+ "source": "Market sizes: boards of 9 to 14 cm by 2 to 3 cm with gaps of 4 to 8 mm, joists every 40 to 50 cm; ABNT NBR 9050: step of 16 to 18 cm by 28 to 32 cm; NBR 14718: guardrail of 1.10 m",
  "box": ["w", "h + (rail || h > 1 ? 1.1 : 0)", "deep"],
  "below": 0.02,
  "params": [

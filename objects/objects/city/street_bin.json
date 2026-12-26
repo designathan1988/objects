@@ -3,7 +3,7 @@
  "name": {"pt": "Lixeira de rua", "en": "Litter bin"},
  "group": "city.street",
  "place": "ground",
- "source": "ABNT NBR 9283 (street furniture); measured on the 50-litre plastic bins of Brazilian city halls: 43 cm wide, 35 cm deep, 75 cm high with its hood, hung on a steel post with its mouth at 1 to 1.10 m; cylindrical basket of 45 cm; NBR 9050: opening between 40 cm and 1.20 m above the floor",
+ "source": "Street furniture; measured on the 50-litre plastic bins of Brazilian city halls: 43 cm wide, 35 cm deep, 75 cm high with its hood, hung on a steel post with its mouth at 1 to 1.10 m; cylindrical basket of 45 cm; NBR 9050: opening within reach of a wheelchair user, here between 40 cm and 1.20 m above the floor",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.5},
  "over": 0.05,

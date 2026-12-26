@@ -3,7 +3,7 @@
  "name": {"pt": "Casa de máquinas", "en": "Lift machine room"},
  "group": "build.roof_gear",
  "place": "roof",
- "source": "ABNT NBR NM 207 (electric lifts): enclosed, ventilated and lit machine room, lockable door that opens outwards; Market sizes: 3 x 3 m to 5 x 6 m, ceiling height of 2.30 to 2.80 m, door of 90 x 210 cm, slab of 13 cm with a drip edge",
+ "source": "ABNT NBR 16858 (lifts); usual: enclosed, ventilated and lit machine room, lockable door that opens outwards; Market sizes: 3 x 3 m to 5 x 6 m, ceiling height of 2.30 to 2.80 m, door of 90 x 210 cm, slab of 13 cm with a drip edge",
  "box": ["w", "h", "d"],
  "clear": {"front": 1.2},
  "over": 0.8,

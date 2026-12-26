@@ -3,7 +3,7 @@
  "name": {"pt": "Piso externo", "en": "Outdoor paving"},
  "group": "build.lot_leisure",
  "place": "ground",
- "source": "ABNT NBR 9781 (interlocking paving block 6 to 8 cm thick) and NBR 9050 (clear path of 1.20 m); paving brick of 11 x 22 cm, slab of 40 to 60 cm, edging of 10 cm",
+ "source": "ABNT NBR 9781-1 (interlocking paving blocks) and NBR 9050 (clear path of 1.20 m); market sizes: block 6 to 8 cm thick, paving brick of 11 x 22 cm, slab of 40 to 60 cm, edging of 10 cm",
  "box": ["w", "h", "d"],
  "params": [
   {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.6, "max": 12, "step": 0.001, "default": 4, "handle": {"axis": "x", "still": "middle"}},

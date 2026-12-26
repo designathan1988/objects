@@ -3,7 +3,7 @@
  "name": {"pt": "Trepa-trepa", "en": "Climbing frame"},
  "group": "city.park",
  "place": "ground",
- "source": "ABNT NBR 16071 (children's playgrounds), in general terms: guard from 60 cm of height up, openings that do not trap the head (less than 8.9 cm or more than 23 cm). Climbing frame: tubes of 33 mm, grid of 45 to 60 cm, height of up to 2.50 to 3.00 m with impact-absorbing ground",
+ "source": "ABNT NBR 16071 (children's playgrounds) and EN 1176: openings that do not trap the head (less than 8.9 cm or more than 23 cm); usual: guard from 60 cm of height up. Climbing frame: tubes of 33 mm, grid of 45 to 60 cm, height of up to 2.50 to 3.00 m with impact-absorbing ground",
  "box": ["w", "h", "form == 1 ? w : d"],
  "clear": {"front": 1.8, "back": 1.8, "left": 1.8, "right": 1.8},
  "over": 0.03,

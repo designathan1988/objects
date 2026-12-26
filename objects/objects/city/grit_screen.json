@@ -3,7 +3,7 @@
  "name": {"pt": "Gradeamento", "en": "Mechanical bar screen"},
  "group": "city.water",
  "place": "ground",
- "source": "NBR 12209 (sewage treatment plants): screening with bars spaced 1 to 10 cm; Usual sizes: the sewage comes in by its pipe, passes a gate and the bars and leaves by the next pipe; channel of 60 cm to 2 m, screen at 65 to 80 degrees from the floor, rakes on a chain every 1 to 1.50 m that go up the upstream face and drop what they bring behind the screen, gear motor of 0.75 to 2.2 kW at the top, debris skip of 1 to 3 m³",
+ "source": "NBR 12209 (sewage treatment plants); usual spacing of the bars: 1 to 10 cm; Usual sizes: the sewage comes in by its pipe, passes a gate and the bars and leaves by the next pipe; channel of 60 cm to 2 m, screen at 65 to 80 degrees from the floor, rakes on a chain every 1 to 1.50 m that go up the upstream face and drop what they bring behind the screen, gear motor of 0.75 to 2.2 kW at the top, debris skip of 1 to 3 m³",
  "box": ["w", "h", "d"],
  "over": 0.3,
  "loose": true,

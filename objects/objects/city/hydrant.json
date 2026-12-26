@@ -3,7 +3,7 @@
  "name": {"pt": "Hidrante", "en": "Fire hydrant"},
  "group": "city.street",
  "place": "ground",
- "source": "ABNT NBR 5667 (pillar street hydrants of ductile cast iron, DN 100: two outlets of 60 mm and one of 100 mm); proportions measured on photographs of the hydrants of Brazilian cities: a straight column of 22 cm on a broad foot, a low domed cap that overhangs it, flat round caps; 65 to 90 cm above the floor, with no obstacle within 50 cm",
+ "source": "ABNT NBR 5667-1 (pillar street hydrants of ductile cast iron, DN 100: two outlets of 60 mm and one of 100 mm); proportions measured on photographs of the hydrants of Brazilian cities: a straight column of 22 cm on a broad foot, a low domed cap that overhangs it, flat round caps; 65 to 90 cm above the floor, with no obstacle within 50 cm",
  "box": ["pad ? w + 0.44 : w", "h", "pad ? w + 0.44 : d"],
  "clear": {"front": 0.5},
  "loose": true,

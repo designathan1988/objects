@@ -3,7 +3,7 @@
  "name": {"pt": "Biodigestor", "en": "Biogas digester"},
  "group": "city.water",
  "place": "ground",
- "source": "Usual sizes: cylindrical digester of insulated concrete 10 to 30 m in diameter by 5 to 8 m with a double membrane dome of 1/4 to 1/2 sphere; egg digester 15 to 35 m high; mixers of 11 to 18 kW in the wall, sight glasses of 30 cm, gas taken above the sludge in a yellow pipe (NBR 6493) to the flare with a flame shield; raw sludge in and digested sludge out in brown pipes, hot water of the heating in red and blue",
+ "source": "Usual sizes: cylindrical digester of insulated concrete 10 to 30 m in diameter by 5 to 8 m with a double membrane dome of 1/4 to 1/2 sphere; egg digester 15 to 35 m high; mixers of 11 to 18 kW in the wall, sight glasses of 30 cm, gas taken above the sludge in a yellow pipe to the flare with a flame shield; raw sludge in and digested sludge out in brown pipes, hot water of the heating in red and blue",
  "box": ["w + 5", "hh", "w + 2.6"],
  "over": 0.75,
  "loose": true,

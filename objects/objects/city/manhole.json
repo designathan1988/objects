@@ -3,7 +3,7 @@
  "name": {"pt": "Tampa de bueiro", "en": "Manhole cover"},
  "group": "city.street",
  "place": "ground",
- "source": "ABNT NBR 10160 (covers and gratings of ductile cast iron: class B125 on the pavement, D400 on the road, opening of 60 cm for one person); Market sizes: cover of 60 cm, 4 cm thick, hinged to a slotted frame, short raised bars set crosswise, steps every 30 cm",
+ "source": "ABNT NBR 10160 (covers and gratings of ductile cast iron: class B125 on the pavement, D400 on the road); usual opening of 60 cm for one person; Market sizes: cover of 60 cm, 4 cm thick, hinged to a slotted frame, short raised bars set crosswise, steps every 30 cm",
  "box": ["w + 0.36", 0.0155, "w + 0.36"],
  "cut": {"w": "w + 0.32", "d": "w + 0.32"},
  "below": "deep + 0.06",

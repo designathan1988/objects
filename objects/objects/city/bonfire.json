@@ -6,7 +6,7 @@
  "source": "Market sizes: square Saint John's bonfire of 1.00 to 2.00 m a side by 1.50 to 3.50 m, logs of 12 to 18 cm stacked crosswise like a box, thin firewood and straw in the middle, sand and stones around, public at 5 m or more",
  "box": ["w", "h", "w"],
  "clear": {"front": 3, "back": 3, "left": 3, "right": 3},
- "over": "0.36 * h",
+ "over": "h * 0.95",
  "params": [
   {"id": "w", "name": {"pt": "Lado da roda de pedras", "en": "Side of the stone ring"}, "type": "length", "unit": "m", "min": 1.4, "max": 4, "step": 0.001, "default": 2.2, "handle": {"axis": "r", "still": "middle"}},
   {"id": "h", "name": {"pt": "Altura da lenha", "en": "Height of the wood"}, "type": "length", "unit": "m", "min": 1.5, "max": 5, "step": 0.001, "default": 2.7, "handle": {"axis": "y", "still": "floor"}},
@@ -34,10 +34,10 @@
   {"shape": "card", "size": ["a0 * 0.3", 0.24], "at": ["a0 * 0.36 * cos(i * 26)", 0.05, "a0 * 0.36 * sin(i * 26)"], "count": 14, "turn": ["-22 - 20 * rand(i)", "90 - i * 26", 0], "picture": "tuft", "material": "hay", "levels": [0, 0]},
   {"shape": "box", "size": ["0.06 + 0.05 * rand(i * 5)", 0.05, 0.07], "at": ["a0 * 0.4 * (rand(i * 5 + 1) - 0.5) * 2", 0.06, "a0 * 0.4 * (rand(i * 5 + 2) - 0.5) * 2"], "count": 26, "pick": "lit && rand(i * 5 + 3) < 0.7 ? 0 : 1", "turn": ["60 * rand(i)", "360 * rand(i + 40)", 0], "material": ["ember", "charcoal"], "levels": [0, 0]},
   {"shape": "cyl", "size": ["a0 * 0.34", 0.02, "a0 * 0.34"], "at": [0, 0.082, 0], "when": "lit", "material": "ember", "levels": [0, 2]},
-  {"shape": "card", "let": [{"id": "q", "is": "floor(i / 3)"}], "size": ["a0 * 1.15", "h * 1.22"], "at": [0, 0.1, 0], "picture": "flame", "count": "3 * (1)", "turn": [0, "60 * (i % 3) + 60 * rand(q + 11)", 0], "when": "lit", "material": "fire_large", "levels": [0, 2]},
-  {"shape": "card", "let": [{"id": "q", "is": "floor(i / 3)"}], "size": ["a0 * 0.75", "h * (0.72 + 0.2 * rand(q + 3))"], "at": ["a0 * 0.24 * cos(q * 90 + 20)", 0.09, "a0 * 0.24 * sin(q * 90 + 20)"], "picture": "flame", "count": "3 * (4)", "turn": [0, "60 * (i % 3) + 60 * rand(q + 31)", 0], "when": "lit", "material": "fire_large", "levels": [0, 2]},
+  {"shape": "card", "let": [{"id": "q", "is": "floor(i / 3)"}], "size": ["a0 * 1.5", "h * 1.85"], "at": [0, 0.1, 0], "picture": "flame", "count": "3 * (1)", "turn": [0, "60 * (i % 3) + 60 * rand(q + 11)", 0], "when": "lit", "material": "fire_large", "levels": [0, 2]},
+  {"shape": "card", "let": [{"id": "q", "is": "floor(i / 3)"}], "size": ["a0 * 0.85", "h * (1.0 + 0.3 * rand(q + 3))"], "at": ["a0 * 0.24 * cos(q * 90 + 20)", 0.09, "a0 * 0.24 * sin(q * 90 + 20)"], "picture": "flame", "count": "3 * (4)", "turn": [0, "60 * (i % 3) + 60 * rand(q + 31)", 0], "when": "lit", "material": "fire_large", "levels": [0, 2]},
   {"shape": "card", "let": [{"id": "q", "is": "floor(i / 3)"}], "size": ["a0 * 0.4", "h * 0.42"], "at": ["a0 * 0.44 * cos(q * 45 + 10)", "h * 0.12 * (q % 3)", "a0 * 0.44 * sin(q * 45 + 10)"], "picture": "flame", "count": "3 * (8)", "turn": [0, "60 * (i % 3) + 60 * rand(q + 71)", 0], "when": "lit", "material": "fire", "levels": [0, 0]},
-  {"shape": "box", "size": ["0.005 + 0.004 * rand(i)", "0.005 + 0.005 * rand(i + 3)", 0.005], "at": ["a0 * 0.7 * (rand(i * 5 + 1) - 0.5)", "h * (0.98 + 0.42 * rand(i * 5 + 2))", "a0 * 0.7 * (rand(i * 5 + 3) - 0.5)"], "count": "lit ? 16 : 0", "material": "quartz_hot", "levels": [0, 0]}
+  {"shape": "box", "size": ["0.005 + 0.004 * rand(i)", "0.005 + 0.005 * rand(i + 3)", 0.005], "at": ["a0 * 0.7 * (rand(i * 5 + 1) - 0.5)", "h * (1.2 + 0.7 * rand(i * 5 + 2))", "a0 * 0.7 * (rand(i * 5 + 3) - 0.5)"], "count": "lit ? 16 : 0", "material": "quartz_hot", "levels": [0, 0]}
  ],
  "lights": [
   {"at": [0, "h * 0.35", 0], "lumens": "1500 * w", "kelvin": 2000, "when": "lit"},

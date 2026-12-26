@@ -3,7 +3,7 @@
  "name": {"pt": "Plataforma de terminal", "en": "Bus terminal platform"},
  "group": "city.transit",
  "place": "ground",
- "source": "Market sizes: island of 2.50 to 5.00 m with a kerb of 18 to 28 cm, bay of 12 to 15 m for each bus, columns every 6 to 8 m, roof between 3.50 and 4.50 m; ABNT NBR 9050: tactile warning strip of 25 to 50 cm at 50 cm from the edge, benches with space for a wheelchair",
+ "source": "Market sizes: island of 2.50 to 5.00 m with a kerb of 18 to 28 cm, bay of 12 to 15 m for each bus, columns every 6 to 8 m, roof between 3.50 and 4.50 m; ABNT NBR 9050: tactile warning strip of 25 to 60 cm at 50 cm from the edge (NBR 16537), benches with space for a wheelchair",
  "box": ["w", "cover ? h : 2.75 + hp", "d"],
  "clear": {"front": 1, "back": 1},
  "over": 0.03,

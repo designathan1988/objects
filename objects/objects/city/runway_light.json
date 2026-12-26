@@ -3,7 +3,7 @@
  "name": {"pt": "Luz de pista", "en": "Runway edge light"},
  "group": "city.airport",
  "place": "ground",
- "source": "RBAC 154 (ANAC): elevated edge light up to 36 cm high, every 60 m at most, white on the runway, blue on the taxiway, green at the threshold and red at the end; base with a joint that breaks on impact; inset light up to 13 mm above the pavement",
+ "source": "RBAC 154 (ANAC) and ICAO Annex 14: elevated edge light every 60 m at most, white on the runway, blue on the taxiway, green at the threshold and red at the end; base with a joint that breaks on impact; usual sizes: edge light up to 36 cm high, inset light up to 13 mm above the pavement",
  "box": ["w", "kind == 0 ? h : 0.028", "w"],
  "over": 0.02,
  "loose": true,

@@ -3,7 +3,7 @@
  "name": {"pt": "Banco de rua", "en": "Street bench"},
  "group": "city.street",
  "place": "ground",
- "source": "ABNT NBR 9283 (street furniture); market sizes: seat 45 cm above the floor and 45 cm deep, 60 cm per person, back tilted 12 degrees up to 87 cm, slats of 6 to 9 cm by 3 cm, supports every 1.50 m; NBR 9050: clear space beside it for a wheelchair (80 x 120 cm)",
+ "source": "Street furniture; market sizes: seat 45 cm above the floor and 45 cm deep, 60 cm per person, back tilted 12 degrees up to 87 cm, slats of 6 to 9 cm by 3 cm, supports every 1.50 m; NBR 9050: clear space beside it for a wheelchair (80 x 120 cm)",
  "box": ["w", "back ? h + 0.42 : h", "d"],
  "clear": {"front": 0.6},
  "over": 0.03,

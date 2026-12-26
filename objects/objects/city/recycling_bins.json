@@ -3,7 +3,7 @@
  "name": {"pt": "Lixeiras seletivas", "en": "Recycling bins"},
  "group": "city.street",
  "place": "ground",
- "source": "CONAMA Resolution 275/2001: blue paper, red plastic, green glass, yellow metal, brown organic, grey general; Market sizes: basket of 50 to 80 litres 40 to 50 cm wide; NBR 9050: opening between 40 cm and 1.20 m above the floor",
+ "source": "CONAMA Resolution 275/2001: blue paper, red plastic, green glass, yellow metal, brown organic, grey general; Market sizes: basket of 50 to 80 litres 40 to 50 cm wide; NBR 9050: opening within reach of a wheelchair user, here between 40 cm and 1.20 m above the floor",
  "box": ["w", "h", "d"],
  "clear": {"front": 0.7},
  "over": 0.045,

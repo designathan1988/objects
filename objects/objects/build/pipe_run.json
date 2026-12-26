@@ -3,7 +3,7 @@
  "name": {"pt": "Tubulação aparente", "en": "Exposed pipes"},
  "group": "build.systems",
  "place": "wall",
- "source": "Market sizes: pipes of 20 to 114 mm (3/4 to 4 inches), channel clamp every 1.50 to 2.00 m, 5 cm or more clear to the wall; colours of ABNT NBR 6493: water green, fire red, gas yellow, compressed air blue, steam white",
+ "source": "Market sizes: pipes of 20 to 114 mm (3/4 to 4 inches), channel clamp every 1.50 to 2.00 m, 5 cm or more clear to the wall; pipes told apart by colour, which ABNT NBR 6493 rules; here: water green, fire red, gas yellow, compressed air blue, steam white",
  "box": ["w", "ph + dn", "d"],
  "mount": "end_ == 1 ? 0 : 1.2",
  "over": 0.32,

@@ -3,7 +3,7 @@
  "name": {"pt": "Brinquedo de mola", "en": "Spring rider"},
  "group": "city.park",
  "place": "ground",
- "source": "ABNT NBR 16071 (children's playgrounds), in general terms: guard from 60 cm of height up, openings that do not trap the head (less than 8.9 cm or more than 23 cm). Spring rider: seat at 45 to 55 cm, steel spring of 17 to 20 cm in diameter, handle and footrests of 30 to 45 cm from end to end",
+ "source": "ABNT NBR 16071 (children's playgrounds) and EN 1176: openings that do not trap the head (less than 8.9 cm or more than 23 cm); usual: guard from 60 cm of height up. Spring rider: seat at 45 to 55 cm, steel spring of 17 to 20 cm in diameter, handle and footrests of 30 to 45 cm from end to end",
  "box": ["w", "h", 0.46],
  "clear": {"front": 0.8, "back": 0.8, "left": 0.8, "right": 0.8},
  "fixed": "z",

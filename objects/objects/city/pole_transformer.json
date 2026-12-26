@@ -3,7 +3,7 @@
  "name": {"pt": "Transformador de poste", "en": "Pole-mounted transformer"},
  "group": "city.lamps",
  "place": "ground",
- "source": "ABNT NBR 8451 (concrete poles); market sizes: distribution transformer of 15 to 150 kVA measuring 60 cm to 1.10 m, three high-voltage bushings and four low-voltage ones, fuse cutouts and surge arresters on a 2.00 m crossarm",
+ "source": "ABNT NBR 8451-1 (concrete poles); market sizes: distribution transformer of 15 to 150 kVA measuring 60 cm to 1.10 m, three high-voltage bushings and four low-voltage ones, fuse cutouts and surge arresters on a 2.00 m crossarm",
  "box": ["wide", "h + 0.1", "w + 0.1"],
  "fixed": "x",
  "over": 0.2,

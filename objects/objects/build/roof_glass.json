@@ -3,7 +3,7 @@
  "name": {"pt": "Cobertura de vidro", "en": "Glass roof"},
  "group": "build.roofs",
  "place": "roof",
- "source": "ABNT NBR 7199: laminated glass in roofs, slope of 5% or more, aluminium rafter every 80 cm to 1.20 m",
+ "source": "ABNT NBR 7199: laminated glass in roofs; usual sizes: slope of 5% or more, aluminium rafter every 80 cm to 1.20 m",
  "box": ["w", "high", "d"],
  "over": 0.04,
  "params": [

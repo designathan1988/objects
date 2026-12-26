@@ -3,7 +3,7 @@
  "name": {"pt": "Quatro águas", "en": "Hip roof"},
  "group": "build.roofs",
  "place": "roof",
- "source": "ABNT NBR 15310 (ceramic) and NBR 14513 (metal): pan and cover tile with a 25 to 40% slope, slate and shingle with 35% or more, metal from 5% up; eaves of 50 cm to 1.00 m",
+ "source": "ABNT NBR 15310-1 (ceramic) and NBR 14513 (metal); usual slopes: pan and cover tile with a 25 to 40% slope, slate and shingle with 35% or more, metal from 5% up; eaves of 50 cm to 1.00 m",
  "box": ["ww", "h_held", "dd"],
  "below": 0.1,
  "over": 0.16,

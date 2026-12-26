@@ -3,7 +3,7 @@
  "name": {"pt": "Contêiner", "en": "Shipping container"},
  "group": "build.lot_special",
  "place": "ground",
- "source": "ISO 668 (ABNT NBR ISO 668): 2.438 m wide, 2.591 m high or 2.896 m for the high type, lengths of 6.058 m and 12.192 m; market sizes: corrugated sheet of 1.6 to 2 mm with a 36 mm wave, corner castings of 17.8 x 16.2 x 11.8 cm, two doors with four locking bars",
+ "source": "ISO 668: 2.438 m wide, 2.591 m high or 2.896 m for the high type, lengths of 6.058 m and 12.192 m; market sizes: corrugated sheet of 1.6 to 2 mm with a 36 mm wave, corner castings of 17.8 x 16.2 x 11.8 cm, two doors with four locking bars",
  "box": ["w", "h", "d"],
  "over": 0.06,
  "params": [

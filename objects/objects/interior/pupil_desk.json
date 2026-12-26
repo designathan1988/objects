@@ -3,7 +3,7 @@
  "name": {"pt": "Carteira", "en": "Pupil desk"},
  "group": "interior.school",
  "place": "floor",
- "source": "ABNT NBR 14006 (school furniture): top of 60 x 45 cm per pupil, 71 cm above the floor in size 5 (1.46 to 1.76 m of stature) and 76 cm in size 6. Market sizes: tube of 29 mm, book rack with a 12 cm opening",
+ "source": "ABNT NBR 14006 (school furniture): top of 60 x 45 cm per pupil, 76 cm above the floor in size 6 (1.59 to 1.88 m of stature); usual in size 5 (1.46 to 1.76 m): 71 cm. Market sizes: tube of 29 mm, book rack with a 12 cm opening",
  "box": ["w", "h", "d"],
  "clear": {"back": 0.55},
  "over": 0.03,

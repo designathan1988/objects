@@ -3,7 +3,7 @@
  "name": {"pt": "Torre de brinquedo", "en": "Play tower"},
  "group": "city.park",
  "place": "ground",
- "source": "ABNT NBR 16071 (children's playgrounds), in general terms: guard from 60 cm of height up, openings that do not trap the head (less than 8.9 cm or more than 23 cm). Tower: platform of 1.00 to 1.10 m per side at 90 cm to 2.10 m, guard of 70 cm, bars every 8.8 cm, slide of up to 40 degrees, net with a 30 cm mesh",
+ "source": "ABNT NBR 16071 (children's playgrounds) and EN 1176: openings that do not trap the head (less than 8.9 cm or more than 23 cm); usual: guard from 60 cm of height up. Tower: platform of 1.00 to 1.10 m per side at 90 cm to 2.10 m, guard of 70 cm, bars every 8.8 cm, slide of up to 40 degrees, net with a 30 cm mesh",
  "box": ["ww", "roof_y", "dd"],
  "clear": {"front": 1.8, "back": 1.2, "left": 1.2, "right": 1.2},
  "over": 0.26,

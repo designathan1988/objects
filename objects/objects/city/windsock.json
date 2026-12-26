@@ -3,7 +3,7 @@
  "name": {"pt": "Biruta", "en": "Wind cone"},
  "group": "city.airport",
  "place": "ground",
- "source": "RBAC 154 (ANAC): windsock in the shape of a truncated cone, at least 3.60 m long and 90 cm in diameter at the mouth, five alternating bands with the first and the last in the dark colour, white circle 15 m in diameter and 1.20 m wide on the ground; mast of 5 to 8 m that tips down for replacement",
+ "source": "RBAC 154 (ANAC) and ICAO Annex 14: windsock in the shape of a truncated cone, at least 3.60 m long and 90 cm in diameter at the mouth, five alternating bands with the first and the last in the dark colour, white circle 15 m in diameter and 1.20 m wide on the ground; mast of 5 to 8 m that tips down for replacement",
  "box": ["ring ? 15 : 2 * (0.65 + w)", "h", "ring ? 15 : 1.1"],
  "fixed": "z",
  "over": 0.12,

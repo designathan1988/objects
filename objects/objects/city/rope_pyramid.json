@@ -3,7 +3,7 @@
  "name": {"pt": "Pirâmide de cordas", "en": "Rope pyramid"},
  "group": "city.park",
  "place": "ground",
- "source": "ABNT NBR 16071 (children's playgrounds), in general terms: guard from 60 cm of height up, openings that do not trap the head (less than 8.9 cm or more than 23 cm). Rope pyramid: covered steel rope of 16 to 18 mm, mesh of 40 to 60 cm, mast of 11 to 14 cm, height of 2.50 to 6.00 m",
+ "source": "ABNT NBR 16071 (children's playgrounds) and EN 1176: openings that do not trap the head (less than 8.9 cm or more than 23 cm); usual: guard from 60 cm of height up. Rope pyramid: covered steel rope of 16 to 18 mm, mesh of 40 to 60 cm, mast of 11 to 14 cm, height of 2.50 to 6.00 m",
  "box": ["w", "h", "w"],
  "clear": {"front": 1.5, "back": 1.5, "left": 1.5, "right": 1.5},
  "over": 0.03,

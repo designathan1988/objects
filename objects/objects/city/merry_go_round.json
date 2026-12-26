@@ -3,7 +3,7 @@
  "name": {"pt": "Gira-gira", "en": "Merry-go-round"},
  "group": "city.park",
  "place": "ground",
- "source": "ABNT NBR 16071 (children's playgrounds), in general terms: guard from 60 cm of height up, openings that do not trap the head (less than 8.9 cm or more than 23 cm). Merry-go-round: platform of 1.50 to 3.00 m in diameter at 15 cm above the ground, seat at 42 cm, central wheel at 75 cm, non-slip floor",
+ "source": "ABNT NBR 16071 (children's playgrounds) and EN 1176: openings that do not trap the head (less than 8.9 cm or more than 23 cm); usual: guard from 60 cm of height up. Merry-go-round: platform of 1.50 to 3.00 m in diameter at 15 cm above the ground, seat at 42 cm, central wheel at 75 cm, non-slip floor",
  "box": ["w", "h", "w"],
  "clear": {"front": 1.5, "back": 1.5, "left": 1.5, "right": 1.5},
  "params": [

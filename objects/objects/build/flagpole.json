@@ -3,7 +3,7 @@
  "name": {"pt": "Mastro com bandeira", "en": "Flagpole"},
  "group": "build.roof_gear",
  "place": "roof",
- "source": "Market sizes: tapered steel or aluminium pole of 4 to 12 m, flag in the proportion of 7 by 10 with a width of 1/7 to 1/5 of the height of the pole (as Law 5.700 requires), pulley at the top and halyard",
+ "source": "Market sizes: tapered steel or aluminium pole of 4 to 12 m, flag in the proportion of 7 by 10 (Law 5.700/1971), usually with a width of 1/7 to 1/5 of the height of the pole, pulley at the top and halyard",
  "box": ["2 * fw + 0.16", "h", "max(0.5, fw * 0.4)"],
  "fixed": "z",
  "over": 0.12,

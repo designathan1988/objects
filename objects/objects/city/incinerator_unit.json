@@ -3,7 +3,7 @@
  "name": {"pt": "Forno de incineração", "en": "Waste incinerator"},
  "group": "city.waste",
  "place": "ground",
- "source": "Market sizes: two-chamber furnace for 50 to 200 kg per hour: primary at 800 °C, secondary at 1,000 °C or more, where the gas stays a second or more, firebrick of 11 to 23 cm (CONAMA 316/2002; Indian guideline for medical waste incinerators). The gas goes from the secondary chamber through a venturi, where water chills and washes it, a scrubber tower with a mist catcher, an exhaust fan and the chimney, 30 to 50 cm in diameter and 6 to 12 m high",
+ "source": "Market sizes: two-chamber furnace for 50 to 200 kg per hour: primary at 800 °C, secondary at 1,000 °C or more, where the gas stays a second or more, firebrick of 11 to 23 cm (CONAMA 316/2002 asks for 800 °C and one second at the least). The gas goes from the secondary chamber through a venturi, where water chills and washes it, a scrubber tower with a mist catcher, an exhaust fan and the chimney, 30 to 50 cm in diameter and 6 to 12 m high",
  "box": ["w", "h", "d"],
  "clear": {"front": 1.6},
  "below": 0.02,

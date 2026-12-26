@@ -3,7 +3,7 @@
  "name": {"pt": "Porta corta-fogo", "en": "Fire door"},
  "group": "build.doors",
  "place": "opening",
- "source": "ABNT NBR 11742: P-60 or P-90 fire door for an emergency exit, opens in the direction of escape and closes by itself; panic bar at 90 cm-1.10 m (NBR 11785); clear opening of 80 cm or more (NBR 9077)",
+ "source": "ABNT NBR 11742: P-60 or P-90 fire door for an emergency exit, opens in the direction of escape and closes by itself; panic bar (NBR 11785), usually at 90 cm-1.10 m; clear opening of 80 cm or more (NBR 9050)",
  "box": ["w + 0.03", "h + 0.02", "wall + 0.16"],
  "cut": {"w": "w", "h": "h"},
  "clear": {"front": "lw", "back": 0.9},

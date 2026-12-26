@@ -3,7 +3,7 @@
  "name": {"pt": "Conjunto escolar", "en": "School desk set"},
  "group": "interior.school",
  "place": "floor",
- "source": "ABNT NBR 14006 (school furniture): pupil set by stature: size 1 (93 cm to 1.16 m) with the seat at 26 and the table at 46 cm; 3 (1.19 to 1.42 m) with 35 and 59; 4 (1.33 to 1.59 m) with 38 and 64; 5 (1.46 to 1.76 m) with 43 and 71; 6 (1.59 to 1.88 m) with 46 and 76 cm. Market sizes: top of 60 x 45 cm",
+ "source": "ABNT NBR 14006 (school furniture): pupil set by stature: size 3 (1.19 to 1.42 m) with the seat at 35 and the table at 59 cm; 4 (1.33 to 1.59 m) with 38 and 64; 6 (1.59 to 1.88 m) with 46 and 76; usual: size 1 (93 cm to 1.16 m) with 26 and 46, size 5 (1.46 to 1.76 m) with 43 and 71 cm. Market sizes: top of 60 x 45 cm",
  "box": ["w", "max(ht, hb)", "d"],
  "fixed": "y",
  "loose": true,

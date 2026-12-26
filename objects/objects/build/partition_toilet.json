@@ -3,7 +3,7 @@
  "name": {"pt": "Divisória de banheiro", "en": "Toilet partition"},
  "group": "build.walls",
  "place": "run",
- "source": "Market sizes: cubicle of 80 to 90 cm by 1.20 to 1.60 m, door of 60 cm, panel of 10 to 18 mm, 15 to 20 cm above the floor, 1.80 to 2.10 m high; accessible cubicle to NBR 9050 is 1.50 x 1.70 m",
+ "source": "Market sizes: cubicle of 80 to 90 cm by 1.20 to 1.60 m, door of 60 cm, panel of 10 to 18 mm, 15 to 20 cm above the floor, 1.80 to 2.10 m high; accessible cubicle usually 1.50 x 1.70 m, with the turning space of 1.50 m that NBR 9050 asks for",
  "box": ["len", "h", "2 * deep + 0.1"],
  "loose": true,
  "params": [

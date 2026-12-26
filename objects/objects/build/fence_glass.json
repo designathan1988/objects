@@ -3,7 +3,7 @@
  "name": {"pt": "Fechamento de vidro", "en": "Glass fence"},
  "group": "build.fences",
  "place": "run",
- "source": "ABNT NBR 7199: laminated safety glass of 8+8 or 10+10 mm; height of 1.20 m at a pool to 2.40 m at the boundary",
+ "source": "ABNT NBR 7199 (glass in buildings); usual sizes: laminated safety glass of 8+8 or 10+10 mm, height of 1.20 m at a pool to 2.40 m at the boundary",
  "box": ["len", "h", "post + 0.06"],
  "over": 0.03,
  "loose": true,

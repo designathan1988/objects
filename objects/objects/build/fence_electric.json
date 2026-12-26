@@ -3,7 +3,7 @@
  "name": {"pt": "Cerca elétrica", "en": "Electric fence"},
  "group": "build.fences",
  "place": "run",
- "source": "ABNT NBR IEC 60335-2-76 and municipal laws: first wire 2.10 m above the floor or more, 4 to 8 wires every 10 to 20 cm, rod every 2.50 to 3.00 m, warning sign every 4 to 10 m",
+ "source": "Law 13.477/2017 and municipal laws: first wire high enough that nobody touches it by accident, warning signs on both sides; usual sizes: first wire 2.10 m above the floor or more, 4 to 8 wires every 10 to 20 cm, rod every 2.50 to 3.00 m, sign every 4 to 10 m",
  "box": ["len", "h", "0.2 + 2 * hw * sin(lean)"],
  "over": 0.03,
  "loose": true,

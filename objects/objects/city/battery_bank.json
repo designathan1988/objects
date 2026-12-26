@@ -3,7 +3,7 @@
  "name": {"pt": "Banco de baterias", "en": "Battery bank"},
  "group": "city.power",
  "place": "ground",
- "source": "Usual sizes: 20-foot battery container: 6.06 x 2.44 x 2.90 m, 2 to 5 MWh of lithium-ion, doors on both sides or on one only, aisle of 1.80 to 3 m between rows, two air conditioners, explosion relief panels in the roof, concrete base of 30 cm; at the end the isolator with its cables down to the trench, the dry pipe for the fire brigade (NFPA 855), stop button and earth wire",
+ "source": "Usual sizes: 20-foot battery container: 6.06 x 2.44 x 2.90 m, 2 to 5 MWh of lithium-ion, doors on both sides or on one only, aisle of 1.80 to 3 m between rows, two air conditioners, explosion relief panels in the roof, concrete base of 30 cm; at the end the isolator with its cables down to the trench, the dry pipe for the fire brigade, stop button and earth wire",
  "box": ["w", "h", "d"],
  "over": 0.3,
  "loose": true,

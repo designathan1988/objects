@@ -3,7 +3,7 @@
  "name": {"pt": "Escorregador", "en": "Slide"},
  "group": "city.park",
  "place": "ground",
- "source": "ABNT NBR 16071 (children's playgrounds), in general terms: guard from 60 cm of height up, openings that do not trap the head (less than 8.9 cm or more than 23 cm). Slide: average slope of up to 40 degrees, sides of 15 to 20 cm, flat exit 25 to 35 cm above the ground, chute of 45 to 55 cm, steps every 24 cm",
+ "source": "ABNT NBR 16071 (children's playgrounds) and EN 1176: openings that do not trap the head (less than 8.9 cm or more than 23 cm); usual: guard from 60 cm of height up. Slide: average slope of up to 40 degrees, sides of 15 to 20 cm, flat exit 25 to 35 cm above the ground, chute of 45 to 55 cm, steps every 24 cm",
  "box": ["w", "h + 0.86", "dd"],
  "clear": {"front": 2, "back": 1},
  "over": "lane / 2 + 0.01",

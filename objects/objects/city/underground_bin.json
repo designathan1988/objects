@@ -35,7 +35,7 @@
   {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["pit - 0.17", 0.012, "d - 0.28"], "at": ["-w / 2 + pit * (k + 0.5)", 0.005, 0], "count": "np", "moves": "lift", "joined": true, "material": "floor_m", "levels": [0, 2]},
   {"shape": "box", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": ["pit - 0.13", 0.012, 0.02], "at": ["-w / 2 + pit * (k + 0.5)", 0.0075, "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.13)"], "count": "np * 2", "moves": "lift", "material": "steel", "levels": [0, 1]},
   {"shape": "box", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": [0.02, 0.012, "d - 0.24"], "at": ["(-w / 2 + pit * (k + 0.5)) + ((i % 2 == 0 ? -1 : 1) * (pit / 2 - 0.075))", 0.0075, 0], "count": "np * 2", "moves": "lift", "material": "steel", "levels": [0, 1]},
-  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["pit - 0.34", "deep - 0.55", "d - 0.46"], "at": ["-w / 2 + pit * (k + 0.5)", "-deep + 0.42", 0], "count": "np", "moves": "lift", "material": "galvanised", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["pit - 0.34", "deep - 0.55", "d - 0.46"], "at": ["-w / 2 + pit * (k + 0.5)", "-deep + 0.42", 0], "count": "np", "moves": "lift", "faces": {"bottom": "shadow_gap"}, "material": "galvanised", "levels": [0, 2]},
   {"shape": "box", "let": [{"id": "k", "is": "floor(i / 5)"}], "size": ["pit - 0.31", 0.05, "d - 0.43"], "at": ["-w / 2 + pit * (k + 0.5)", "-deep + 0.44 + (deep - 0.65) * (i % 5) / 4", 0], "count": "np * 5", "moves": "lift", "round": 0.01, "material": "galvanised", "levels": [0, 0]},
   {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["(pit - 0.36) / 2 - 0.01", 0.03, "d - 0.48"], "at": ["(-w / 2 + pit * (k + 0.5)) + (-1 * (pit - 0.36) / 4)", "-deep + 0.385", 0], "count": "np", "moves": "drop_a", "material": "galvanised", "levels": [0, 1]},
   {"shape": "box", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": ["(pit - 0.36) / 2 - 0.05", 0.03, 0.05], "at": ["(-w / 2 + pit * (k + 0.5)) + (-1 * (pit - 0.36) / 4)", "-deep + 0.356", "(i % 2 == 0 ? -1 : 1) * d * 0.25"], "count": "np * 2", "moves": "drop_a", "material": "steel", "levels": [0, 0]},
@@ -61,7 +61,7 @@
  ],
  "moving": [
   {"id": "flap", "name": {"pt": "Bocas", "en": "Inlets"}, "kind": "hinge", "axis": ["form", "1 - form", 0], "each": "np", "at": ["-w / 2 + pit * (i + 0.5)", "form ? h - 0.07 : 0", "(-d / 2 + 0.62) + (form ? 0.083 : 0)"], "open": "form ? -48 : -80", "seconds": 0.7, "on": "lift"},
-  {"id": "lift", "name": {"pt": "Contêineres", "en": "Containers"}, "kind": "slide", "axis": [0, 1, 0], "each": "np", "open": "deep - 0.3", "seconds": 5, "say": {"pt": ["Erguer", "Baixar"], "en": ["Raise", "Lower"]}},
+  {"id": "lift", "name": {"pt": "Contêineres", "en": "Containers"}, "kind": "slide", "axis": [0, 1, 0], "each": "np", "open": "deep + 0.75", "seconds": 7, "say": {"pt": ["Erguer", "Baixar"], "en": ["Raise", "Lower"]}},
   {"id": "drop_a", "name": {"pt": "Fundo que abre", "en": "Bottom flaps"}, "kind": "hinge", "axis": [0, 0, 1], "each": "np", "at": ["(-w / 2 + pit * (i + 0.5)) + (-1 * (pit / 2 - 0.185))", "-deep + 0.4", 0], "open": -80, "seconds": 1.2, "on": "lift", "say": {"pt": ["Esvaziar", "Fechar"], "en": ["Empty", "Shut"]}},
   {"id": "drop_b", "name": {"pt": "Outra aba do fundo", "en": "Other bottom flap"}, "kind": "hinge", "axis": [0, 0, 1], "each": "np", "at": ["(-w / 2 + pit * (i + 0.5)) + (1 * (pit / 2 - 0.185))", "-deep + 0.4", 0], "open": 80, "seconds": 1.2, "on": "lift", "say": {"pt": ["Esvaziar", "Fechar"], "en": ["Empty", "Shut"]}, "with": "drop_a"}
  ],

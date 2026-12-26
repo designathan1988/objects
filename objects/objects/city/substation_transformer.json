@@ -3,7 +3,7 @@
  "name": {"pt": "Transformador de subestação", "en": "Power transformer"},
  "group": "city.power",
  "place": "ground",
- "source": "Usual sizes: power transformer of 15 to 60 MVA, 138/13.8 kV: 5 to 9 m by 4 to 6 m by 4.50 to 6.50 m; radiators with fins every 5 to 10 cm on both long sides and fans of 60 cm; oil conservator above the highest point of the oil, joined to the tank by a pipe that rises to it through the gas relay, silica gel breather at a man's height; on-load tap changer with its drive box at the end; high-voltage bushings of 1.50 to 2.20 m, low-voltage ones of 40 to 50 cm. NBR 13231 (protection of substations against fire): basin with crushed stone under the whole machine, fire wall 25 cm thick or more, higher than the conservator",
+ "source": "Usual sizes: power transformer of 15 to 60 MVA, 138/13.8 kV: 5 to 9 m by 4 to 6 m by 4.50 to 6.50 m; radiators with fins every 5 to 10 cm on both long sides and fans of 60 cm; oil conservator above the highest point of the oil, joined to the tank by a pipe that rises to it through the gas relay, silica gel breather at a man's height; on-load tap changer with its drive box at the end; high-voltage bushings of 1.50 to 2.20 m, low-voltage ones of 40 to 50 cm. NBR 13231 (protection of substations against fire): basin with crushed stone under the whole machine, fire wall 30 cm higher than the conservator and 60 cm longer than the oil-filled parts at each end",
  "box": ["w", "h", "d"],
  "over": 0.05,
  "loose": true,

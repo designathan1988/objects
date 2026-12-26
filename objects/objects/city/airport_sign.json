@@ -3,7 +3,7 @@
  "name": {"pt": "Placa de pista", "en": "Taxiway sign"},
  "group": "city.airport",
  "place": "ground",
- "source": "RBAC 154 (ANAC): mandatory instruction sign in red with a white inscription, location sign in black with yellow inscription and border, direction sign in yellow with a black inscription; inscription of 20 to 40 cm, sign of 40 to 80 cm, total height of up to 1.10 m; lit from inside, with legs that break on impact",
+ "source": "RBAC 154 (ANAC) and ICAO Annex 14: mandatory instruction sign in red with a white inscription, location sign in black with yellow inscription and border, direction sign in yellow with a black inscription; inscription of 20 to 40 cm on a face of 30 to 60 cm or more, total height of up to 1.10 m; lit from inside, with legs that break on impact",
  "box": ["w + 0.2", "h", 0.62],
  "fixed": "z",
  "over": 0.03,
