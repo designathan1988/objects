@@ -119,8 +119,9 @@ def spreading(leaf, *, thick=0.012, flare=1.4, belly=0, roots=4, sprawl=1, wande
                 own_ = {**own, "to_": f"aj + 130 * ({rnd(2)} - 0.5)", "up_": f"{'62' if pads else '6 + 42 * v'} + 70 * ({rnd(5)} - 0.5)", "ro_": ring_, **sums}
                 at_ = [f"{out(end)[0]} + ro_ * sin(360 * {rnd(7)}) - s / 2 * yx", f"max({out(end)[1]} + {0.35 if pads else 0.6} * ro_ * cos(360 * {rnd(7)}) - s / 2 * yy, 0.05)", f"{out(end)[2]} + ro_ * cos(500 * {rnd(7)}) - s / 2 * yz"]
                 if held:
-                    own_ = {"j": "i % nt", **where, "s": f"{1.12 if levels == FAR else 1} * ({own['s']})", "u": "0.5" if levels == FAR else f"i < nt ? 1 : {chance(f'i * 7 + {salt + 3}', 0.45, 1)}"}  # from afar no branch is drawn: there their feet stand among the inner ones
-                    parts.append(leaves(picture, "leaf", "s", "s", f"round(dense * 0.55 * {many})", own_, [out("u")[0], f"max({out('u')[1]}, 0.1)", out("u")[2]], f"aj + 150 * ({rnd(2)} - 0.5)", f"-12 + 46 * v + 60 * ({rnd(5)} - 0.5)", f"150 * ({rnd(4)} - 0.5)", levels, tests or None))
+                    lift = f"(-12 + 46 * v + 60 * ({rnd(5)} - 0.5))"  # from afar no branch is drawn: there their feet stand among the inner ones
+                    own_ = {"j": "i % nt", **where, "u": "0.5" if levels == FAR else f"i < nt ? 1 : {chance(f'i * 7 + {salt + 3}', 0.45, 1)}", "s": f"min({1.12 if levels == FAR else 1} * ({own['s']}), max(0.2 * cs, ht + 0.3 * cs - {out('u')[1]}) / max(0.3, sin({lift}) + 0.5 * cos({lift})))"}
+                    parts.append(leaves(picture, "leaf", "s", "s", f"round(dense * 0.55 * {many})", own_, [out("u")[0], f"max({out('u')[1]}, 0.1)", out("u")[2]], f"aj + 150 * ({rnd(2)} - 0.5)", lift, f"150 * ({rnd(4)} - 0.5)", levels, tests or None))
                 else:
                     parts.append(part("card", "leaf", levels, at_, size=["s", "s"], let=own_, count=f"round(dense * 0.58 * {many})", when=tests or None, picture=f"crown_{picture}", turn=turn))
                 if shoots and levels != NEAR:
