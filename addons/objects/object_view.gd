@@ -222,9 +222,9 @@ func _pose() -> void:
 		var body: ObjectLibrary.Body = model.bodies[k]
 		if body.moves.is_empty():
 			continue
-		for m: ObjectRecipe.Moving in model.details.moving:
+		for m: ObjectRecipe.Moving in body.moving:
 			if m.id == body.moves and m.index == body.which:
-				var now: Transform3D = _moved(m)
+				var now: Transform3D = _moved(m, body.moving)
 				_shown[k].visible = not is_zero_approx(now.basis.determinant())
 				if _shown[k].visible:
 					_shown[k].transform = body.place * now
@@ -236,7 +236,7 @@ func _share(m: ObjectRecipe.Moving) -> float:
 
 
 ## Where a moving thing is now; of no size where it is rolled up. What rides on another one goes with it.
-func _moved(m: ObjectRecipe.Moving) -> Transform3D:
+func _moved(m: ObjectRecipe.Moving, all: Array[ObjectRecipe.Moving]) -> Transform3D:
 	var share: float = _share(m)
 	var axis: Vector3 = _vector(m.axis).normalized()
 	var at: Vector3 = _vector(m.at)
@@ -267,11 +267,11 @@ func _moved(m: ObjectRecipe.Moving) -> Transform3D:
 			out.origin = at - out.basis * at
 	if not m.on.is_empty():
 		var under: Array[ObjectRecipe.Moving] = []
-		for x: ObjectRecipe.Moving in model.details.moving:
+		for x: ObjectRecipe.Moving in all:
 			if x.id == m.on:
 				under.append(x)
 		if not under.is_empty():
-			return _moved(under[floori(m.index * under.size() / float(m.of))]) * out
+			return _moved(under[floori(m.index * under.size() / float(m.of))], all) * out
 	return out
 
 

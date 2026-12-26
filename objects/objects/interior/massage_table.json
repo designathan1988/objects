@@ -1,0 +1,57 @@
+{
+ "id": "massage_table",
+ "name": {"pt": "Maca de massagem", "en": "Massage table"},
+ "group": "interior.beauty_pets",
+ "place": "floor",
+ "source": "Medidas de mercado: maca de 1,80 a 1,95 m por 60 a 80 cm e 60 a 85 cm de altura, espuma de 7 a 10 cm, apoio de rosto com furo de 15 cm em suporte que avança 28 cm, madeira de faia com cabos de aço ou base fixa com prateleira; suporta 200 a 250 kg",
+ "box": ["w", "h + 0.13", "d"],
+ "clear": {"front": 0.7, "back": 0.7},
+ "over": 0.05,
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento com o apoio de rosto", "en": "Length with the face rest"}, "type": "length", "unit": "m", "min": 2.05, "max": 2.35, "step": 0.001, "default": 2.18, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.6, "max": 0.85, "step": 0.001, "default": 0.7, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do colchão", "en": "Pad height"}, "type": "length", "unit": "m", "min": 0.58, "max": 0.88, "step": 0.001, "default": 0.72, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "base", "name": {"pt": "Base", "en": "Base"}, "type": "choice", "default": "shelf", "options": [{"id": "folding", "name": {"pt": "Pernas dobráveis com cabos", "en": "Folding legs with cables"}}, {"id": "shelf", "name": {"pt": "Fixa com prateleira", "en": "Fixed with a shelf"}}]},
+  {"id": "made", "name": {"pt": "Toalhas e rolo", "en": "Towels and roll"}, "type": "switch", "default": true},
+  {"id": "cloth", "name": {"pt": "Estofado", "en": "Upholstery"}, "type": "material", "kinds": ["leather", "fabric"], "default": "leather_tan"},
+  {"id": "wood", "name": {"pt": "Madeira", "en": "Wood"}, "type": "material", "kinds": ["wood", "paint"], "default": "beech"},
+  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed"}
+ ],
+ "let": [
+  {"id": "lb_", "is": "w - 0.3"},
+  {"id": "xb", "is": "0.15"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["lb_", 0.07, 0.03], "at": ["xb", "h - 0.155", "(i == 0 ? -1 : 1) * (d / 2 - 0.03)"], "count": 2, "round": 0.005, "grain": "x", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": [0.03, 0.07, "d - 0.09"], "at": ["xb + (i - 1) * (lb_ / 2 - 0.015)", "h - 0.155", 0], "count": 3, "grain": "z", "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "size": ["lb_ * 0.62 - 0.004", 0.012, "d - 0.02"], "at": ["xb + lb_ * 0.19", "h - 0.085", 0], "material": "wood", "levels": [0, 1]},
+  {"shape": "puff", "size": ["lb_ * 0.62 - 0.006", 0.082, "d"], "at": ["xb + lb_ * 0.19", "h - 0.08", 0], "round": 0.03, "crown": 0.004, "seam": 0.005, "material": "cloth", "levels": [0, 2]},
+  {"shape": "box", "size": ["lb_ * 0.38 - 0.004", 0.012, "d - 0.02"], "at": ["xb - lb_ * 0.31", "h - 0.085", 0], "material": "wood", "levels": [0, 1], "moves": "back"},
+  {"shape": "puff", "size": ["lb_ * 0.38 - 0.006", 0.082, "d"], "at": ["xb - lb_ * 0.31", "h - 0.08", 0], "round": 0.03, "crown": 0.004, "seam": 0.005, "material": "cloth", "levels": [0, 2], "moves": "back"},
+  {"shape": "tube", "path": [["xb - lb_ / 2 + 0.03", "h - 0.09", "(i == 0 ? -1 : 1) * 0.1"], ["-w / 2 + 0.13", "h - 0.09", "(i == 0 ? -1 : 1) * 0.1"]], "at": [0, 0, 0], "radius": 0.007, "section": "square", "count": 2, "material": "metal", "levels": [0, 1], "moves": "back"},
+  {"shape": "lathe", "points": [["0.105 + 0.043 * 1.000", "0.03 * 0.000"], ["0.105 + 0.043 * 0.707", "0.03 * 0.707"], ["0.105 + 0.043 * 0.000", "0.03 * 1.000"], ["0.105 + 0.043 * -0.707", "0.03 * 0.707"], ["0.105 + 0.043 * -1.000", "0.03 * 0.000"], ["0.105 + 0.043 * -0.707", "0.03 * -0.707"], ["0.105 + 0.043 * -0.000", "0.03 * -1.000"], ["0.105 + 0.043 * 0.707", "0.03 * -0.707"], ["0.105 + 0.043 * 1.000", "0.03 * -0.000"]], "at": ["-w / 2 + 0.15", "h - 0.035", 0], "sweep": 290, "turn": [0, 35, 0], "material": "cloth", "levels": [0, 1], "moves": "back"},
+  {"shape": "box", "size": [0.28, 0.06, 0.28], "at": ["-w / 2 + 0.15", "h - 0.065", 0], "material": "cloth", "levels": [2, 2], "moves": "back"},
+  {"shape": "lathe", "points": [[0.07, 0], [0.14, 0], [0.14, 0.01], [0.07, 0.01], [0.07, 0]], "at": ["-w / 2 + 0.15", "h - 0.08", 0], "sweep": 290, "turn": [0, 35, 0], "material": "wood", "levels": [0, 0], "moves": "back"},
+  {"shape": "box", "size": [0.07, "h - 0.155", 0.07], "at": ["xb + (i % 2 == 0 ? -1 : 1) * (lb_ / 2 - 0.2)", 0, "(i < 2 ? -1 : 1) * (d / 2 - 0.08)"], "count": 4, "round": 0.005, "grain": "y", "material": "wood", "levels": [0, 2], "when": "base == 1"},
+  {"shape": "box", "size": ["lb_ - 0.36", 0.022, "d - 0.14"], "at": ["xb", 0.2, 0], "round": 0.003, "grain": "x", "material": "wood", "levels": [0, 2], "when": "base == 1"},
+  {"shape": "box", "size": ["lb_ - 0.47", 0.06, 0.022], "at": ["xb", 0.14, "(i == 0 ? -1 : 1) * (d / 2 - 0.08)"], "count": 2, "grain": "x", "material": "wood", "levels": [0, 1], "when": "base == 1"},
+  {"shape": "cyl", "size": [0.022, 0.012, 0.022], "at": ["xb + (i % 2 == 0 ? -1 : 1) * (lb_ / 2 - 0.2)", 0, "(i < 2 ? -1 : 1) * (d / 2 - 0.08)"], "count": 4, "material": "rubber", "levels": [0, 0], "when": "base == 1"},
+  {"shape": "tube", "path": [["xb + (i % 2 == 0 ? -1 : 1) * (lb_ / 2 - 0.32)", "h - 0.15", "(i < 2 ? -1 : 1) * (d / 2 - 0.07)"], ["xb + (i % 2 == 0 ? -1 : 1) * (lb_ / 2 - 0.14)", 0.012, "(i < 2 ? -1 : 1) * (d / 2 - 0.05)"]], "at": [0, 0, 0], "radius": 0.02, "section": "square", "count": 4, "grain": "y", "material": "wood", "levels": [0, 2], "when": "base == 0"},
+  {"shape": "box", "size": [0.03, 0.05, "d - 0.13"], "at": ["xb + (i == 0 ? -1 : 1) * (lb_ / 2 - 0.19)", "h * 0.27", 0], "count": 2, "grain": "z", "material": "wood", "levels": [0, 1], "when": "base == 0"},
+  {"shape": "tube", "path": [["xb + (i % 2 == 0 ? -1 : 1) * (lb_ / 2 - 0.19)", "h * 0.3", "(i < 2 ? -1 : 1) * (d / 2 - 0.085)"], ["xb - (i % 2 == 0 ? -1 : 1) * 0.04", "h - 0.15", "(i < 2 ? -1 : 1) * (d / 2 - 0.085)"]], "at": [0, 0, 0], "radius": 0.003, "section": "square", "count": 4, "material": "metal", "levels": [0, 0], "when": "base == 0"},
+  {"shape": "cyl", "size": [0.02, 0.014, 0.02], "at": ["xb + (i % 2 == 0 ? -1 : 1) * (lb_ / 2 - 0.14)", 0, "(i < 2 ? -1 : 1) * (d / 2 - 0.05)"], "count": 4, "material": "rubber", "levels": [0, 0], "when": "base == 0"},
+  {"shape": "cyl", "size": [0.022, 0.018, 0.022], "at": ["xb + (i % 2 == 0 ? -1 : 1) * (lb_ / 2 - 0.26)", "(h * 0.6) - (0.018) / 2", "(i < 2 ? -1 : 1) * (d / 2 - 0.035)"], "turn": [90, 0, 0], "count": 4, "round": 0.003, "material": "brass", "levels": [0, 0], "when": "base == 0"},
+  {"shape": "cyl", "size": [0.075, "d * 0.8", 0.075], "at": ["w / 2 - 0.45", "h + 0.055 - d * 0.4", 0], "turn": [90, 0, 0], "round": 0.02, "material": "cloth_cream", "levels": [0, 2], "when": "made"},
+  {"shape": "box", "size": [0.46, 0.012, "d + 0.024"], "at": ["w / 2 - 0.2", "h + 0.004", 0], "round": 0.005, "material": "linen", "levels": [0, 1], "when": "made"},
+  {"shape": "box", "size": [0.46, 0.1, 0.01], "at": ["w / 2 - 0.2", "h - 0.09", "(i == 0 ? -1 : 1) * (d / 2 + 0.008)"], "count": 2, "material": "linen", "levels": [0, 1], "when": "made"},
+  {"shape": "box", "size": [0.38, 0.045, 0.28], "at": ["xb - 0.15", "0.222 + 0.047 * i", 0.02], "count": 3, "pick": "i", "when": "(base == 1) && (made)", "round": 0.018, "material": ["linen", "cloth_sage_light", "linen"], "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.032, 0.17, 0.032], "at": ["xb + 0.3 + 0.09 * i", 0.222, 0.08], "count": 2, "pick": "i", "when": "(base == 1) && (made)", "round": 0.006, "material": ["glass_amber", "pack_cream"], "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "back", "name": {"pt": "Encosto", "en": "Back"}, "kind": "hinge", "axis": [0, 0, 1], "at": ["xb - lb_ * 0.12", "h - 0.08", 0], "open": -38, "seconds": 1.5, "say": {"pt": ["Levantar", "Baixar"], "en": ["Raise", "Lower"]}}
+ ],
+ "anchors": [
+  {"id": "lie", "kind": "lie", "at": ["xb", "h + 0.01", 0], "face": 270},
+  {"id": "therapist", "kind": "stand", "at": ["xb - 0.3", 0, "d / 2 + 0.35"], "face": 180}
+ ]
+}

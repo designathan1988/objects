@@ -94,7 +94,7 @@ Each part may also have:
 
 ## 7. Runs
 
-A fence, a wall or a guard has `len` (the straight between two corners). `parts` draws what lies between the two ends, never the posts at the ends themselves. `corner` stands on the corner, with X along the straight that arrives and `turn` positive to the left; `turn` is 0 where a straight over 10 m is broken. `end` has X pointing out of the run.
+A fence, a wall or a guard has `len` (the straight between two corners). `parts` draws what lies between the two ends, never the posts at the ends themselves. `corner` stands on the corner, with X along the straight that arrives and `turn` positive to the left; `turn` is 0 where a straight over 10 m is broken. `end` has X pointing out of the run. There `turn` is 180 at the start of the run and 0 at its finish: what has a face and a back is led the other way at the start (see `strip` in `walls.py`).
 
 ## 8. Colours and textures
 

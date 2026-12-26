@@ -177,7 +177,8 @@ function lathe(p, level) {
     for (let k = 0; k <= n; k++) { const t = k / n * sweep * RAD, c = Math.cos(t), s = -Math.sin(t), round = k / n * sweep * RAD * wide; vertex(a[0] * c, a[1], a[0] * s, a[4] * c, a[5], a[4] * s, along ? run : round, along ? round : run); vertex(b[0] * c, b[1], b[0] * s, b[2] * c, b[3], b[2] * s, along ? run + l : round, along ? round : run + l) }
     for (let k = 0; k < n; k++) { const i = first + k * 2; if (a[0] > 1e-7) tri(i, i + 2, i + 1); if (b[0] > 1e-7) tri(i + 1, i + 2, i + 3) } run += l;
   }
-  if (sweep < 360) { const same = Math.hypot(points[0][0] - points[points.length - 1][0], points[0][1] - points[points.length - 1][1]) < 1e-7, outline = same ? points.slice(0, -1) : points, faces = cut(outline); for (const [t, way] of [[0, 1], [sweep * RAD, -1]]) { const c = Math.cos(t), s = -Math.sin(t), first = to.vertices, N = [-s * way, 0, c * way]; for (const q of outline) vertex(q[0] * c, q[1], q[0] * s, N[0], 0, N[2], q[0], q[1]); for (const [i, j, k] of faces) way > 0 ? tri(first + i, first + j, first + k) : tri(first + i, first + k, first + j) } }
+  if (sweep < 360) { const same = Math.hypot(points[0][0] - points[points.length - 1][0], points[0][1] - points[points.length - 1][1]) < 1e-7, outline = same ? points.slice(0, -1) : points, faces = outline.length > 2 ? cut(outline) : []; // a sheet without thickness has no cut face
+    for (const [t, way] of [[0, 1], [sweep * RAD, -1]]) { const c = Math.cos(t), s = -Math.sin(t), first = to.vertices, N = [-s * way, 0, c * way]; for (const q of outline) vertex(q[0] * c, q[1], q[0] * s, N[0], 0, N[2], q[0], q[1]); for (const [i, j, k] of faces) way > 0 ? tri(first + i, first + j, first + k) : tri(first + i, first + k, first + j) } }
 }
 
 // ---------------------------------------------------------------- tube

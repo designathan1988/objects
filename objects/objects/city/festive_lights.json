@@ -1,0 +1,58 @@
+{
+ "id": "festive_lights",
+ "name": {"pt": "Luzes festivas", "en": "Festive lights"},
+ "group": "city.events",
+ "place": "ground",
+ "source": "Medidas de mercado: varal de festa em zigue-zague com lâmpadas a cada 40 a 60 cm, fios a cada 80 cm a 1,20 m, altura de 2,60 m ou mais, postes de 3 a 4,50 m em tambores com lastro, lâmpada de LED de 1 a 2 W",
+ "box": ["w", "h", "d"],
+ "over": 0.12,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 3.5, "max": 20, "step": 0.001, "default": 7.5, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 3, "max": 12, "step": 0.001, "default": 5, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura dos postes", "en": "Post height"}, "type": "length", "unit": "m", "min": 3, "max": 5.5, "step": 0.001, "default": 3.7, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "gap", "name": {"pt": "Distância entre lâmpadas", "en": "Lamp spacing"}, "type": "length", "unit": "m", "min": 0.35, "max": 1, "step": 0.01, "default": 0.55},
+  {"id": "lane", "name": {"pt": "Distância entre os fios", "en": "Line spacing"}, "type": "length", "unit": "m", "min": 0.6, "max": 2, "step": 0.01, "default": 0.95},
+  {"id": "glow_", "name": {"pt": "Lâmpadas", "en": "Lamps"}, "type": "choice", "default": "warm", "options": [{"id": "warm", "name": {"pt": "Brancas quentes", "en": "Warm white"}}, {"id": "mixed", "name": {"pt": "Coloridas", "en": "Coloured"}}]},
+  {"id": "base", "name": {"pt": "Base dos postes", "en": "Post base"}, "type": "choice", "default": "barrel", "options": [{"id": "barrel", "name": {"pt": "Barril com flores", "en": "Barrel with flowers"}}, {"id": "disc", "name": {"pt": "Disco de concreto", "en": "Concrete disc"}}]},
+  {"id": "wood", "name": {"pt": "Postes", "en": "Posts"}, "type": "material", "kinds": ["wood", "paint"], "default": "oak_smoked"},
+  {"id": "flower", "name": {"pt": "Flores", "en": "Flowers"}, "type": "material", "kinds": ["flower"], "default": "flower_magenta", "when": "base == 0"}
+ ],
+ "let": [
+  {"id": "nx", "is": "max(1, round((w - 0.6) / 4.2))"},
+  {"id": "ye", "is": "h - 0.18"},
+  {"id": "sag_", "is": "clamp((d - 0.6) * 0.07, 0.12, max(0.12, h - 0.18 - 2.5))"},
+  {"id": "strands", "is": "clamp(round((w - 0.6) / lane), 2, 24)"},
+  {"id": "per", "is": "min(max(3, round(sqrt(pow(d - 0.6, 2) + pow((w - 0.6) / strands, 2)) / gap)), floor((570 - 24 * (2 * nx + 2)) / 3 / strands))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": [0.1, "h - 0.06", 0.1], "at": ["-w / 2 + 0.3 + (w - 0.6) * floor(i / 2) / nx", 0.02, "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.3)"], "count": "2 * nx + 2", "round": 0.006, "grain": "y", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": [0.125, 0.04, 0.125], "at": ["-w / 2 + 0.3 + (w - 0.6) * floor(i / 2) / nx", "h - 0.04", "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.3)"], "count": "2 * nx + 2", "round": 0.006, "material": "iron_black", "levels": [0, 1]},
+  {"shape": "tube", "path": [[0, 0, 0], [0, 0, 0.07], [0, 0.04, 0.085]], "at": ["-w / 2 + 0.3 + (w - 0.6) * floor(i / 2) / nx", "ye", "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.3) + (i % 2 == 0 ? 0.05 : -0.05)"], "radius": 0.007, "count": "2 * nx + 2", "turn": [0, "i % 2 * 180", 0], "material": "iron_black", "levels": [0, 0]},
+  {"shape": "lathe", "points": [[0.24, 0], [0.285, 0.2], [0.285, 0.34], [0.25, 0.54], [0.23, 0.48]], "at": ["-w / 2 + 0.3 + (w - 0.6) * floor(i / 2) / nx", 0, "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.3)"], "count": "2 * nx + 2", "grain": "y", "material": "oak_natural", "levels": [0, 1], "when": "base == 0"},
+  {"shape": "box", "size": [0.5, 0.52, 0.5], "at": ["-w / 2 + 0.3 + (w - 0.6) * floor(i / 2) / nx", 0, "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.3)"], "count": "2 * nx + 2", "material": "oak_natural", "levels": [2, 2], "when": "base == 0"},
+  {"shape": "lathe", "points": [[0.262, -0.022], [0.271, 0.022]], "at": ["-w / 2 + 0.3 + (w - 0.6) * floor(i / 2) / nx", 0.1, "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.3)"], "count": "2 * nx + 2", "material": "iron_black", "levels": [0, 0], "when": "base == 0"},
+  {"shape": "lathe", "points": [[0.276, -0.022], [0.268, 0.022]], "at": ["-w / 2 + 0.3 + (w - 0.6) * floor(i / 2) / nx", 0.44, "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.3)"], "count": "2 * nx + 2", "material": "iron_black", "levels": [0, 0], "when": "base == 0"},
+  {"shape": "cyl", "size": [0.24, 0.01, 0.24], "at": ["-w / 2 + 0.3 + (w - 0.6) * floor(i / 2) / nx", 0.485, "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.3)"], "count": "2 * nx + 2", "material": "soil", "levels": [0, 1], "when": "base == 0"},
+  {"shape": "card", "let": [{"id": "k_", "is": "floor(i / 6)"}], "size": [0.34, 0.34], "at": ["-w / 2 + 0.3 + (w - 0.6) * floor(k_ / 2) / nx + 0.11 * sin(i * 60)", 0.48, "(k_ % 2 == 0 ? -1 : 1) * (d / 2 - 0.3) + 0.11 * cos(i * 60)"], "count": "(2 * nx + 2) * 6", "turn": ["-(30 + 14 * rand(i))", "(i * 60) + 180", 0], "picture": "bush_fine", "material": "leaf_fresh", "levels": [0, 2], "when": "base == 0"},
+  {"shape": "card", "let": [{"id": "k_", "is": "floor(i / 5)"}], "size": [0.24, 0.28], "at": ["-w / 2 + 0.3 + (w - 0.6) * floor(k_ / 2) / nx + 0.1 * sin(i * 72 + 30)", 0.55, "(k_ % 2 == 0 ? -1 : 1) * (d / 2 - 0.3) + 0.1 * cos(i * 72 + 30)"], "count": "(2 * nx + 2) * 5", "turn": ["-(36 + 16 * rand(i + 9))", "(i * 72 + 30) + 180", 0], "picture": "posy", "material": "flower", "levels": [0, 1], "when": "base == 0"},
+  {"shape": "cyl", "size": [0.29, 0.14, 0.29], "at": ["-w / 2 + 0.3 + (w - 0.6) * floor(i / 2) / nx", 0, "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.3)"], "count": "2 * nx + 2", "round": 0.02, "material": "concrete_fair", "levels": [0, 2], "when": "base == 1"},
+  {"shape": "box", "size": [0.2, 0.012, 0.2], "at": ["-w / 2 + 0.3 + (w - 0.6) * floor(i / 2) / nx", 0.139, "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.3)"], "count": "2 * nx + 2", "round": 0.003, "material": "iron_black", "levels": [0, 1], "when": "base == 1"},
+  {"shape": "tube", "path": [["0.3 - w / 2", 0, 0], ["w / 2 - 0.3", 0, 0]], "at": [0, "ye", "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.3)"], "radius": 0.005, "section": "square", "count": 2, "material": "plastic_black", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "r_", "is": "i"}, {"id": "xa", "is": "-w / 2 + 0.3 + (w - 0.6) * r_ / strands"}, {"id": "xb", "is": "-w / 2 + 0.3 + (w - 0.6) * (r_ + 1) / strands"}], "path": [["(xb - xa) * (r_ % 2 == 0 ? 1 : -1) * -0.5", "-sag_ * 0.0000", "(r_ % 2 == 0 ? 1 : -1) * (d - 0.6) * -0.5"], ["(xb - xa) * (r_ % 2 == 0 ? 1 : -1) * -0.375", "-sag_ * 0.4375", "(r_ % 2 == 0 ? 1 : -1) * (d - 0.6) * -0.375"], ["(xb - xa) * (r_ % 2 == 0 ? 1 : -1) * -0.25", "-sag_ * 0.7500", "(r_ % 2 == 0 ? 1 : -1) * (d - 0.6) * -0.25"], ["(xb - xa) * (r_ % 2 == 0 ? 1 : -1) * -0.125", "-sag_ * 0.9375", "(r_ % 2 == 0 ? 1 : -1) * (d - 0.6) * -0.125"], ["(xb - xa) * (r_ % 2 == 0 ? 1 : -1) * 0.0", "-sag_ * 1.0000", "(r_ % 2 == 0 ? 1 : -1) * (d - 0.6) * 0.0"], ["(xb - xa) * (r_ % 2 == 0 ? 1 : -1) * 0.125", "-sag_ * 0.9375", "(r_ % 2 == 0 ? 1 : -1) * (d - 0.6) * 0.125"], ["(xb - xa) * (r_ % 2 == 0 ? 1 : -1) * 0.25", "-sag_ * 0.7500", "(r_ % 2 == 0 ? 1 : -1) * (d - 0.6) * 0.25"], ["(xb - xa) * (r_ % 2 == 0 ? 1 : -1) * 0.375", "-sag_ * 0.4375", "(r_ % 2 == 0 ? 1 : -1) * (d - 0.6) * 0.375"], ["(xb - xa) * (r_ % 2 == 0 ? 1 : -1) * 0.5", "-sag_ * 0.0000", "(r_ % 2 == 0 ? 1 : -1) * (d - 0.6) * 0.5"]], "at": ["(xa + xb) / 2", "ye", 0], "radius": 0.0045, "section": "square", "count": "strands", "material": "plastic_black", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "r_", "is": "i"}, {"id": "xa", "is": "-w / 2 + 0.3 + (w - 0.6) * r_ / strands"}, {"id": "xb", "is": "-w / 2 + 0.3 + (w - 0.6) * (r_ + 1) / strands"}], "path": [["(xb - xa) * (r_ % 2 == 0 ? 1 : -1) * -0.5", "-sag_ * 0.0000", "(r_ % 2 == 0 ? 1 : -1) * (d - 0.6) * -0.5"], ["(xb - xa) * (r_ % 2 == 0 ? 1 : -1) * 0.0", "-sag_ * 1.0000", "(r_ % 2 == 0 ? 1 : -1) * (d - 0.6) * 0.0"], ["(xb - xa) * (r_ % 2 == 0 ? 1 : -1) * 0.5", "-sag_ * 0.0000", "(r_ % 2 == 0 ? 1 : -1) * (d - 0.6) * 0.5"]], "at": ["(xa + xb) / 2", "ye - 0.05", 0], "radius": 0.012, "section": "square", "count": "strands", "material": "bulb_amber", "levels": [2, 2]},
+  {"shape": "box", "let": [{"id": "r_", "is": "i % strands"}, {"id": "c_", "is": "floor(i / strands)"}, {"id": "t_", "is": "(c_ + 0.5) / per"}, {"id": "xa", "is": "-w / 2 + 0.3 + (w - 0.6) * r_ / strands"}, {"id": "xb", "is": "-w / 2 + 0.3 + (w - 0.6) * (r_ + 1) / strands"}, {"id": "lx", "is": "r_ % 2 == 0 ? xa + (xb - xa) * t_ : xb + (xa - xb) * t_"}, {"id": "lz", "is": "(r_ % 2 == 0 ? 1 : -1) * (t_ - 0.5) * (d - 0.6)"}, {"id": "ly", "is": "ye - sag_ * 4 * t_ * (1 - t_)"}], "size": [0.026, 0.045, 0.026], "at": ["lx", "ly - 0.045", "lz"], "count": "strands * per", "hide": ["top", "bottom"], "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "lathe", "let": [{"id": "r_", "is": "i % strands"}, {"id": "c_", "is": "floor(i / strands)"}, {"id": "t_", "is": "(c_ + 0.5) / per"}, {"id": "xa", "is": "-w / 2 + 0.3 + (w - 0.6) * r_ / strands"}, {"id": "xb", "is": "-w / 2 + 0.3 + (w - 0.6) * (r_ + 1) / strands"}, {"id": "lx", "is": "r_ % 2 == 0 ? xa + (xb - xa) * t_ : xb + (xa - xb) * t_"}, {"id": "lz", "is": "(r_ % 2 == 0 ? 1 : -1) * (t_ - 0.5) * (d - 0.6)"}, {"id": "ly", "is": "ye - sag_ * 4 * t_ * (1 - t_)"}], "points": [[0, -0.125], [0.034, -0.09], [0.014, -0.044]], "at": ["lx", "ly", "lz"], "count": "strands * per", "pick": "glow_ == 0 ? 0 : 1 + (c_ + r_ * 2) % 5", "material": ["bulb_warm", "bulb_amber", "led_red", "led_green", "led_blue", "bulb_rose"], "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "r_", "is": "i % strands"}, {"id": "c_", "is": "floor(i / strands)"}, {"id": "t_", "is": "(c_ + 0.5) / per"}, {"id": "xa", "is": "-w / 2 + 0.3 + (w - 0.6) * r_ / strands"}, {"id": "xb", "is": "-w / 2 + 0.3 + (w - 0.6) * (r_ + 1) / strands"}, {"id": "lx", "is": "r_ % 2 == 0 ? xa + (xb - xa) * t_ : xb + (xa - xb) * t_"}, {"id": "lz", "is": "(r_ % 2 == 0 ? 1 : -1) * (t_ - 0.5) * (d - 0.6)"}, {"id": "ly", "is": "ye - sag_ * 4 * t_ * (1 - t_)"}], "size": [0.052, 0.08, 0.052], "at": ["lx", "ly - 0.125", "lz"], "count": "strands * per", "pick": "glow_ == 0 ? 0 : 1 + (c_ + r_ * 2) % 5", "material": ["bulb_warm", "bulb_amber", "led_red", "led_green", "led_blue", "bulb_rose"], "levels": [1, 1]}
+ ],
+ "lights": [
+  {"at": ["-w / 2 + w * (i % 3 + 0.5) / 3", "ye - sag_ - 0.2", "(floor(i / 3) - 0.5) * d * 0.45"], "count": 6, "lumens": "strands * per * 100 / 6", "kelvin": "glow_ == 0 ? 2300 : 3000"}
+ ],
+ "anchors": [
+  {"id": "under", "kind": "stand", "at": [0, 0, 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "lamps", "name": {"pt": "Lâmpadas", "en": "Lamps"}, "is": "strands * per", "unit": "count"},
+  {"id": "clear", "name": {"pt": "Altura livre no meio", "en": "Clear height at the middle"}, "is": "ye - sag_ - 0.13", "unit": "m"}
+ ]
+}

@@ -1,1 +1,138 @@
-{}
+{
+ "city.telecom": {
+  "cell_tower": [
+   [
+    {
+     "h": 20,
+     "w": 3,
+     "plats": 1,
+     "per": 2,
+     "dishes": 0
+    },
+    "20 m, uma plataforma"
+   ],
+   [
+    {
+     "h": 28,
+     "w": 4,
+     "paint_on": false
+    },
+    "28 m, sem pintura"
+   ],
+   [
+    {},
+    "36 m, como vem"
+   ],
+   [
+    {
+     "h": 50,
+     "w": 6.5,
+     "dishes": 4
+    },
+    "50 m, quatro parabólicas"
+   ],
+   [
+    {
+     "h": 65,
+     "w": 8,
+     "plats": 3
+    },
+    "65 m, três plataformas"
+   ],
+   [
+    {
+     "h": 80,
+     "w": 10,
+     "plats": 3,
+     "per": 4
+    },
+    "80 m"
+   ]
+  ],
+  "satellite_dish": [
+   [
+    {
+     "w": 2.4,
+     "hh": 2
+    },
+    "2,40 m"
+   ],
+   [
+    {
+     "w": 3.6,
+     "tilt": 25
+    },
+    "3,60 m, baixa no horizonte"
+   ],
+   [
+    {},
+    "4,60 m, como vem"
+   ],
+   [
+    {
+     "w": 7,
+     "tilt": 60
+    },
+    "7,00 m"
+   ],
+   [
+    {
+     "w": 9,
+     "tilt": 35,
+     "fence": false
+    },
+    "9,00 m"
+   ],
+   [
+    {
+     "w": 13,
+     "tilt": 48
+    },
+    "13,00 m"
+   ]
+  ],
+  "radar_dome": [
+   [
+    {
+     "w": 4,
+     "h": 6
+    },
+    "domo de 4 m"
+   ],
+   [
+    {},
+    "domo de 7 m, como vem"
+   ],
+   [
+    {
+     "w": 5,
+     "h": 15,
+     "kind": "bare"
+    },
+    "antena à vista, 15 m"
+   ],
+   [
+    {
+     "w": 9,
+     "h": 18
+    },
+    "domo de 9 m a 18 m"
+   ],
+   [
+    {
+     "w": 12,
+     "h": 25,
+     "room": false
+    },
+    "domo de 12 m a 25 m"
+   ],
+   [
+    {
+     "w": 14,
+     "h": 30
+    },
+    "domo de 14 m a 30 m"
+   ]
+  ]
+ }
+}

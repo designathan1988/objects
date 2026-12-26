@@ -1,0 +1,54 @@
+{
+ "festive_flags": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 8
+  }
+ },
+ "bonfire": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 10,
+   "on": true,
+   "mood": "night"
+  }
+ },
+ "christmas_tree": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 6
+  }
+ },
+ "festive_lights": {
+  "shot": {
+   "azimuth": 32,
+   "raise": 10,
+   "on": true,
+   "mood": "night"
+  }
+ },
+ "fireworks_stand": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 20
+  }
+ },
+ "party_table": {
+  "shot": {
+   "azimuth": 22,
+   "raise": 12
+  }
+ },
+ "balloon_arch": {
+  "shot": {
+   "azimuth": 22,
+   "raise": 6
+  }
+ },
+ "giant_screen": {
+  "shot": {
+   "azimuth": 24,
+   "raise": 7
+  }
+ }
+}

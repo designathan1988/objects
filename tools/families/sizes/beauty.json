@@ -1,0 +1,135 @@
+{
+ "interior.beauty_pets": {
+  "salon_mirror": [
+   [
+    {
+     "w": 0.8,
+     "d": 0.32,
+     "h": 1.8
+    },
+    "80 cm"
+   ],
+   [
+    {},
+    "1,10 m, como vem"
+   ],
+   [
+    {
+     "w": 1.4,
+     "glow": "strip",
+     "body": "lacquer_graphite"
+    },
+    "1,40 m, faixas de luz"
+   ],
+   [
+    {
+     "w": 2.2
+    },
+    "dois postos"
+   ],
+   [
+    {
+     "w": 3.3,
+     "glow": "strip",
+     "top": "marble_white"
+    },
+    "três postos"
+   ],
+   [
+    {
+     "w": 4.8,
+     "h": 2.4,
+     "d": 0.5
+    },
+    "cinco postos"
+   ]
+  ],
+  "pet_cage": [
+   [
+    {
+     "w": 0.6,
+     "h": 0.75
+    },
+    "uma gaiola"
+   ],
+   [
+    {
+     "w": 0.75,
+     "h": 1.5
+    },
+    "duas, uma sobre a outra"
+   ],
+   [
+    {},
+    "1,50 m, como vem"
+   ],
+   [
+    {
+     "w": 2.2,
+     "h": 1.5
+    },
+    "2,20 m"
+   ],
+   [
+    {
+     "w": 2.4,
+     "h": 2.1,
+     "cell": 0.6
+    },
+    "quatro por três"
+   ],
+   [
+    {
+     "w": 2.9,
+     "h": 2.1,
+     "cell": 0.95,
+     "d": 0.85
+    },
+    "três por três, largas"
+   ]
+  ],
+  "scratching_post": [
+   [
+    {
+     "h": 0.6,
+     "w": 0.48
+    },
+    "60 cm, um poste e meio"
+   ],
+   [
+    {
+     "h": 0.95
+    },
+    "95 cm"
+   ],
+   [
+    {
+     "h": 1.15,
+     "cloth": "carpet_graphite"
+    },
+    "1,15 m, com casinha"
+   ],
+   [
+    {},
+    "1,40 m, como vem"
+   ],
+   [
+    {
+     "h": 1.65,
+     "w": 0.75,
+     "d": 0.55
+    },
+    "1,65 m"
+   ],
+   [
+    {
+     "h": 1.95,
+     "w": 0.85,
+     "d": 0.6,
+     "cloth": "carpet_blush"
+    },
+    "1,95 m"
+   ]
+  ]
+ }
+}

@@ -25,6 +25,8 @@ class Body extends RefCounted:
 	var place: Transform3D
 	## The moving thing it is, or nothing, and which one of them.
 	var moves: StringName
+	## All that moves in its stretch of a run, or in the whole object.
+	var moving: Array[ObjectRecipe.Moving] = []
 	var which: int
 	## By surface.
 	var materials: Array[StringName] = []
@@ -176,12 +178,12 @@ func _made(recipe_now: ObjectRecipe, values: Dictionary, object_seed: int, path:
 	var details: ObjectRecipe.Details = recipe_now.details(values, object_seed, places[0].extra)
 	if details == null:
 		return null
-	var each: Dictionary[StringName, int] = {}
-	for m: ObjectRecipe.Moving in details.moving:
-		each[m.id] = m.of
 	var all: Array[Array] = [] # everything is worked out before the old meshes are touched
-	for place: ObjectRecipe.Place in places:
-		all.append(recipe_now.build(values, object_seed, place.extra, place.which))
+	var hung: Array[ObjectRecipe.Details] = [details] # each stretch of a run has its own doors, hung where its own length puts them
+	for k: int in places.size():
+		all.append(recipe_now.build(values, object_seed, places[k].extra, places[k].which))
+		if k > 0:
+			hung.append(details if details.moving.is_empty() else recipe_now.details(values, object_seed, places[k].extra))
 		if not recipe_now.fault.is_empty():
 			return null
 	var built: int = Time.get_ticks_usec()
@@ -201,10 +203,13 @@ func _made(recipe_now: ObjectRecipe, values: Dictionary, object_seed: int, path:
 		last = places[k].which
 		var parts: Array[ObjectRecipe.Part] = []
 		parts.assign(all[k])
+		var each: Dictionary[StringName, int] = {}
+		for m: ObjectRecipe.Moving in hung[k].moving:
+			each[m.id] = m.of
 		var buckets: Array[ObjectMesher.Bucket] = meshers[k].fill(parts, level, each)
 		var from: int = Time.get_ticks_usec()
 		var place: Transform3D = Transform3D(Basis(Vector3.UP, deg_to_rad(places[k].turn)), places[k].at)
-		_hand_over(buckets, place, model, spare)
+		_hand_over(buckets, place, hung[k].moving, model, spare)
 		handing += Time.get_ticks_usec() - from
 	model.box = AABB()
 	for b: Body in model.bodies:
@@ -217,7 +222,7 @@ func _made(recipe_now: ObjectRecipe, values: Dictionary, object_seed: int, path:
 
 
 ## Makes meshes of the triangles, over the old ones while there are any.
-func _hand_over(buckets: Array[ObjectMesher.Bucket], place: Transform3D, model: Model, spare: Array[Body]) -> void:
+func _hand_over(buckets: Array[ObjectMesher.Bucket], place: Transform3D, moving: Array[ObjectRecipe.Moving], model: Model, spare: Array[Body]) -> void:
 	var bodies: Dictionary[String, Body] = {}
 	for bucket: ObjectMesher.Bucket in buckets:
 		var name: String = "%s|%d" % [bucket.moves, bucket.which]
@@ -230,6 +235,7 @@ func _hand_over(buckets: Array[ObjectMesher.Bucket], place: Transform3D, model: 
 				body.mesh.clear_surfaces()
 			body.place = place
 			body.moves = bucket.moves
+			body.moving = moving
 			body.which = bucket.which
 			bodies[name] = body
 			model.bodies.append(body)

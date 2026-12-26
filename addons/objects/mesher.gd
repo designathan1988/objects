@@ -1054,6 +1054,8 @@ func _lathe_ends(q: PackedFloat64Array, count: int, whole: float) -> void:
 	var line: PackedFloat64Array = PackedFloat64Array()
 	for k: int in n:
 		line.append_array(q.slice(k * 6, k * 6 + 2))
+	if n < 3: # a sheet without thickness has no cut face
+		return
 	var faces: PackedInt32Array = cut(line, [0, n])
 	for way: float in [1.0, -1.0]:
 		var t: float = 0.0 if way > 0.0 else whole

@@ -1,0 +1,63 @@
+{
+ "event_stage": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 8
+  }
+ },
+ "tent": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 12
+  }
+ },
+ "circus_tent": {
+  "shot": {
+   "azimuth": 24,
+   "raise": 12,
+   "open": {
+    "curtain": 0.6
+   }
+  }
+ },
+ "ferris_wheel": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 6,
+   "open": {
+    "wheel": 0.03,
+    "cabins": 0.03
+   }
+  }
+ },
+ "carousel": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 10,
+   "open": {
+    "horse": 0.2
+   }
+  }
+ },
+ "roller_coaster_track": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 12
+  }
+ },
+ "bumper_car_rink": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 10,
+   "open": {
+    "cars": 0.04
+   }
+  }
+ },
+ "ticket_stand": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 9
+  }
+ }
+}

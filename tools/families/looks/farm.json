@@ -1,0 +1,109 @@
+{
+ "barn": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 14,
+   "open": {
+    "door": 0.55,
+    "hatch": 0.5
+   }
+  }
+ },
+ "farm_silo": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 10
+  }
+ },
+ "chicken_coop": {
+  "shot": {
+   "azimuth": 36,
+   "raise": 18,
+   "open": {
+    "pop": 1
+   }
+  }
+ },
+ "pigsty": {
+  "shot": {
+   "azimuth": 32,
+   "raise": 24
+  }
+ },
+ "stable": {
+  "shot": {
+   "azimuth": 28,
+   "raise": 13,
+   "open": {
+    "upper": 0.75,
+    "lower:2": 0.6
+   }
+  }
+ },
+ "feeder": {
+  "shot": {
+   "azimuth": 34,
+   "raise": 16
+  }
+ },
+ "hay_bale": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 14
+  }
+ },
+ "windmill": {
+  "shot": {
+   "azimuth": 36,
+   "raise": 8
+  }
+ },
+ "irrigation_pivot": {
+  "shot": {
+   "azimuth": 38,
+   "raise": 12
+  }
+ },
+ "farm_gate": {
+  "shot": {
+   "azimuth": 26,
+   "raise": 9,
+   "open": {
+    "leaf": 0.25
+   }
+  }
+ },
+ "crop_rows": {
+  "shot": {
+   "azimuth": 36,
+   "raise": 24
+  }
+ },
+ "scarecrow": {
+  "shot": {
+   "azimuth": 24,
+   "raise": 7
+  }
+ },
+ "beehive": {
+  "shot": {
+   "azimuth": 30,
+   "raise": 14,
+   "open": {
+    "lid:1": 0.8
+   }
+  }
+ },
+ "water_trough": {
+  "shot": {
+   "azimuth": 32,
+   "raise": 18
+  }
+ },
+ "tobacco_barn": {
+  "shot": {
+   "azimuth": 36,
+   "raise": 5
+  }
+ }
+}

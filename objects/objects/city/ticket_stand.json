@@ -1,0 +1,91 @@
+{
+ "id": "ticket_stand",
+ "name": {"pt": "Barraca de ingressos", "en": "Ticket stand"},
+ "group": "city.events",
+ "place": "ground",
+ "source": "Medidas de mercado: guichê de 1,20 a 1,60 m por atendente, balcão a 1,00 m com 30 cm, vidro com passa-dinheiro e furo de voz, porta de 80 cm atrás, fila com postes a cada 1,50 m",
+ "box": ["w", "h", "d + (queue ? 2.15 : 0.84)"],
+ "clear": {"front": 0.8, "back": 0.9},
+ "over": 0.12,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1.7, "max": 6, "step": 0.001, "default": 2.4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 1.4, "max": 2.6, "step": 0.001, "default": 1.7, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 3.1, "max": 4.4, "step": 0.001, "default": 3.5, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "queue", "name": {"pt": "Fila com cordas", "en": "Queue ropes"}, "type": "switch", "default": true},
+  {"id": "bulbs", "name": {"pt": "Lâmpadas em volta da placa", "en": "Lamps round the sign"}, "type": "switch", "default": true},
+  {"id": "cloth", "name": {"pt": "Toldo", "en": "Awning"}, "type": "material", "kinds": ["tarp", "fabric"], "default": "tarp_red"},
+  {"id": "second", "name": {"pt": "Listras do toldo", "en": "Awning stripes"}, "type": "material", "kinds": ["tarp", "fabric"], "default": "tarp_white"},
+  {"id": "board", "name": {"pt": "Cabine", "en": "Booth"}, "type": "material", "kinds": ["paint", "metal"], "default": "lacquer_white"},
+  {"id": "trim", "name": {"pt": "Molduras", "en": "Trim"}, "type": "material", "kinds": ["paint", "metal"], "default": "safety_red"}
+ ],
+ "let": [
+  {"id": "wb", "is": "w - 0.3"},
+  {"id": "zb", "is": "queue ? -0.93 : -0.27"},
+  {"id": "zf", "is": "zb + d / 2"},
+  {"id": "yr", "is": "h - 0.98"},
+  {"id": "wins", "is": "max(1, round(wb / 1.35))"},
+  {"id": "ww", "is": "min(0.95, wb / wins * 0.68)"},
+  {"id": "slats", "is": "max(8, round(wb / 0.15))"},
+  {"id": "ns", "is": "max(5, 2 * round(wb / 0.7) + 1)"},
+  {"id": "aw", "is": "(wb + 0.1) / ns"},
+  {"id": "tk", "is": "min(1.4, wb * 0.42)"},
+  {"id": "th", "is": "0.8"},
+  {"id": "nl_", "is": "max(5, round(tk * 2 / 0.2))"},
+  {"id": "np", "is": "max(1, floor((wb - 0.1) / 1.05))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["wb + 0.1", 0.1, "d + 0.1"], "at": [0, 0, "zb"], "round": 0.012, "material": "concrete_fair", "levels": [0, 2]},
+  {"shape": "box", "size": ["wb - 0.1", 0.01, "d - 0.1"], "at": [0, 0.1, "zb"], "hide": ["bottom"], "material": "floor_planks", "levels": [0, 0]},
+  {"shape": "prism", "size": [0.05], "points": [["-wb / wins / 2", 0.1], ["wb / wins / 2", 0.1], ["wb / wins / 2", "yr"], ["-wb / wins / 2", "yr"]], "at": ["(-wb / 2 + wb * ((i) + 0.5) / wins)", 0, "zf - 0.025"], "count": "wins", "holes": [[["-ww / 2", 1.04], ["ww / 2", 1.04], ["ww / 2", 1.85], ["ww * 0.3", 2.03], [0, 2.08], ["-ww * 0.3", 2.03], ["-ww / 2", 1.85]]], "joined": true, "material": "board", "levels": [0, 2]},
+  {"shape": "box", "size": [0.05, "yr - 0.1", "d - 0.1"], "at": ["(i % 2 == 0 ? -1 : 1) * (wb / 2 - 0.025)", 0.1, "zb"], "count": 2, "hide": ["front", "back"], "joined": true, "material": "board", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.05], "points": [["-wb / 2", 0.1], ["-0.42", 0.1], [-0.42, 2.1], [0.42, 2.1], [0.42, 0.1], ["wb / 2", 0.1], ["wb / 2", "yr"], ["-wb / 2", "yr"]], "at": [0, 0, "zb - d / 2 + 0.025"], "joined": true, "material": "board", "levels": [0, 2]},
+  {"shape": "box", "size": [0.82, 1.98, 0.04], "at": [0, 0.11, "zb - d / 2 + 0.02"], "round": 0.004, "moves": "door", "material": "trim", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.022, 0.05, 0.022], "at": [0.32, 1.07, "zb - d / 2 - 0.025"], "turn": [90, 0, 0], "round": 0.004, "moves": "door", "material": "steel_brushed", "levels": [0, 0]},
+  {"shape": "box", "size": [0.62, 0.7, 0.006], "at": [0, "0.3 + 0.95 * i", "zb - d / 2 - 0.002"], "count": 2, "moves": "door", "round": 0.002, "material": "board", "levels": [0, 0]},
+  {"shape": "box", "size": [0.1, "yr - 0.1", 0.1], "at": ["(i % 2 == 0 ? -1 : 1) * (wb / 2 - 0.02)", 0.1, "zb + (i < 2 ? 1 : -1) * (d / 2 - 0.02)"], "count": 4, "round": 0.006, "material": "trim", "levels": [0, 1]},
+  {"shape": "box", "size": ["wb + 0.06", 0.14, 0.02], "at": [0, 0.1, "zf + 0.012"], "round": 0.003, "material": "trim", "levels": [0, 1]},
+  {"shape": "box", "size": ["wb / slats - 0.012", 0.72, 0.014], "at": ["-wb / 2 + wb * (i + 0.5) / slats", 0.25, "zf + 0.006"], "count": "slats", "pick": "i % 2", "round": 0.003, "material": ["trim", "board"], "levels": [0, 0]},
+  {"shape": "prism", "size": [0.008], "points": [["-ww / 2 + 0.003", 1.05], ["ww / 2 - 0.003", 1.05], ["ww / 2 - 0.003", 1.85], ["ww * 0.3", 2.025], [0, 2.075], ["-ww * 0.3", 2.025], ["0.003 - ww / 2", 1.85]], "at": ["(-wb / 2 + wb * ((i) + 0.5) / wins)", 0, "zf - 0.03"], "count": "wins", "holes": [[["-0.15", 1.07], [0.15, 1.07], [0.15, 1.17], [0.1, 1.21], [-0.1, 1.21], [-0.15, 1.17]]], "material": "glass", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["(0.07) - (0.008)", "-(0.008)"], ["(0.07) + (0.008)", "-(0.008)"], ["(0.07) + (0.008)", 0.008], ["(0.07) - (0.008)", 0.008], ["(0.07) - (0.008)", "-(0.008)"]], "at": ["(-wb / 2 + wb * ((i) + 0.5) / wins)", 1.5, "zf - 0.024"], "count": "wins", "turn": [90, 0, 0], "material": "steel_brushed", "levels": [0, 0]},
+  {"shape": "box", "size": ["wb + 0.02", 0.045, 0.34], "at": [0, 1.0, "zf + 0.1"], "round": 0.008, "material": "trim", "levels": [0, 2]},
+  {"shape": "box", "size": [0.3, 0.006, 0.2], "at": ["(-wb / 2 + wb * ((i) + 0.5) / wins)", 1.043, "zf - 0.01"], "count": "wins", "round": 0.002, "material": "steel_brushed", "levels": [0, 0]},
+  {"shape": "prism", "size": [0.04], "points": [[0, 0], [0, -0.24], [0.22, 0]], "at": ["-wb / 2 + 0.1 + (wb - 0.2) * i / wins", 1.0, "zf + 0.01"], "count": "wins + 1", "turn": [0, -90, 0], "material": "trim", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.022], "points": [["-ww / 2 - 0.07", 1.0], ["ww / 2 + 0.07", 1.0], ["ww / 2 + 0.07", 1.88], ["ww * 0.33", 2.09], [0, 2.15], ["-ww * 0.33", 2.09], ["-ww / 2 - 0.07", 1.88]], "at": ["(-wb / 2 + wb * ((i) + 0.5) / wins)", 0, "zf + 0.012"], "count": "wins", "holes": [[["-ww / 2", 1.04], ["ww / 2", 1.04], ["ww / 2", 1.85], ["ww * 0.3", 2.03], [0, 2.08], ["-ww * 0.3", 2.03], ["-ww / 2", 1.85]]], "material": "trim", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.17, 0.05, 0.17], "at": ["(-wb / 2 + wb * ((i) + 0.5) / wins)", 0.68, "zb - 0.05"], "count": "wins", "round": 0.012, "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.025, 0.58, 0.025], "at": ["(-wb / 2 + wb * ((i) + 0.5) / wins)", 0.11, "zb - 0.05"], "count": "wins", "material": "steel_brushed", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.19, 0.02, 0.19], "at": ["(-wb / 2 + wb * ((i) + 0.5) / wins)", 0.11, "zb - 0.05"], "count": "wins", "material": "steel_brushed", "levels": [0, 0]},
+  {"shape": "box", "size": ["wb - 0.12", 0.03, 0.4], "at": [0, 0.98, "zf - 0.27"], "material": "oak_natural", "levels": [0, 1]},
+  {"shape": "box", "size": [0.3, 0.12, 0.26], "at": ["(-wb / 2 + wb * ((i) + 0.5) / wins) - 0.22", 1.01, "zf - 0.28"], "count": "wins", "round": 0.01, "material": "graphite", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.07, 0.05, 0.07], "at": ["(-wb / 2 + wb * ((i) + 0.5) / wins) + 0.24", 1.01, "zf - 0.26"], "count": "wins", "material": "pack_rose", "levels": [0, 0]},
+  {"shape": "sheet", "size": [0.006], "points": [["-aw / 2", 0, 0], ["aw / 2", 0, 0], ["aw / 2", 0.34, -0.62], ["-aw / 2", 0.34, -0.62]], "at": ["-wb / 2 - 0.05 + aw * (i + 0.5)", 2.16, "zf + 0.64"], "flat": true, "count": "ns", "pick": "i % 2", "material": ["cloth", "second"], "levels": [0, 2]},
+  {"shape": "prism", "size": [0.006], "points": [["aw * -0.5000", "-0.1 + 0.08 * 0.0000"], ["aw * -0.4330", "-0.1 + 0.08 * -0.5000"], ["aw * -0.2500", "-0.1 + 0.08 * -0.8660"], ["aw * -0.0000", "-0.1 + 0.08 * -1.0000"], ["aw * 0.2500", "-0.1 + 0.08 * -0.8660"], ["aw * 0.4330", "-0.1 + 0.08 * -0.5000"], ["aw * 0.5000", "-0.1 + 0.08 * -0.0000"], ["aw * 0.5", 0.004], ["-aw * 0.5", 0.004]], "at": ["-wb / 2 - 0.05 + aw * (i + 0.5)", 2.16, "zf + 0.643"], "count": "ns", "pick": "i % 2", "material": ["cloth", "second"], "levels": [0, 1]},
+  {"shape": "tube", "path": [[0, -0.42, "-0.6"], [0, -0.005, 0.0]], "at": ["(i % 2 == 0 ? -1 : 1) * (wb / 2 + 0.03)", 2.16, "zf + 0.62"], "radius": 0.012, "section": "square", "count": 2, "material": "steel_brushed", "levels": [0, 1]},
+  {"shape": "box", "size": ["wb + 0.24", 0.1, "d + 0.24"], "at": [0, "yr", "zb"], "round": 0.01, "material": "trim", "levels": [0, 2]},
+  {"shape": "box", "size": ["wb + 0.1", 0.05, "d + 0.1"], "at": [0, "yr + 0.1", "zb"], "round": 0.006, "material": "board", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.07], "points": [["-tk", 0], ["-0.12", 0], ["-0.08", 0.05], [0.08, 0.05], [0.12, 0], ["tk", 0], ["tk", "th * 0.34"], ["tk - 0.07", "th * 0.4"], ["tk - 0.07", "th * 0.6"], ["tk", "th * 0.66"], ["tk", "th"], ["-tk", "th"], ["-tk", "th * 0.66"], ["0.07 - tk", "th * 0.6"], ["0.07 - tk", "th * 0.4"], ["-tk", "th * 0.34"]], "at": [0, "yr + 0.15", "zf - 0.05"], "material": "safety_yellow", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.012], "points": [["0.16 - tk", 0.09], ["tk - 0.16", 0.09], ["tk - 0.16", "th - 0.09"], ["0.16 - tk", "th - 0.09"]], "at": [0, "yr + 0.15", "zf - 0.012"], "material": "trim", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.02], "points": [["th * 0.27 * 0.00000", "th * 0.27 * 1.00000"], ["th * 0.112 * -0.58779", "th * 0.112 * 0.80902"], ["th * 0.27 * -0.95106", "th * 0.27 * 0.30902"], ["th * 0.112 * -0.95106", "th * 0.112 * -0.30902"], ["th * 0.27 * -0.58779", "th * 0.27 * -0.80902"], ["th * 0.112 * -0.00000", "th * 0.112 * -1.00000"], ["th * 0.27 * 0.58779", "th * 0.27 * -0.80902"], ["th * 0.112 * 0.95106", "th * 0.112 * -0.30902"], ["th * 0.27 * 0.95106", "th * 0.27 * 0.30902"], ["th * 0.112 * 0.58779", "th * 0.112 * 0.80902"]], "at": ["(i - 1) * tk * 0.52", "yr + 0.15 + th * 0.48", "zf + 0.002"], "count": 3, "material": "safety_yellow", "levels": [0, 1]},
+  {"shape": "box", "size": [0.05, "th - 0.05", 0.3], "at": ["(i % 2 == 0 ? -1 : 1) * tk * 0.6", "yr + 0.15", "zf - 0.23"], "count": 2, "material": "trim", "levels": [0, 0]},
+  {"shape": "box", "size": [0.045, 0.045, 0.045], "at": ["(0.09 - tk) + (2 * tk - 0.18) * (i % nl_) / (nl_ - 1)", "yr + 0.15 + (i < nl_ ? 0.035 : th - 0.075)", "zf - 0.003"], "count": "2 * nl_", "when": "(abs(i % nl_ - (nl_ - 1) / 2) > 0.6 || i >= nl_) && (bulbs)", "material": "bulb_amber", "levels": [0, 0]},
+  {"shape": "box", "size": ["wb * 0.5", 0.03, 0.08], "at": [0, "yr - 0.032", "zb"], "material": "lamp_strip", "levels": [0, 0], "when": "bulbs"},
+  {"shape": "cyl", "size": [0.15, 0.03, 0.15], "at": ["(floor(i / 2) - np / 2) * 1.05", 0, "zf + 0.85 + 0.95 * (i % 2)"], "count": "2 * np + 2", "round": 0.008, "material": "brass", "levels": [0, 1], "when": "queue"},
+  {"shape": "cyl", "size": [0.024, 0.92, 0.024], "at": ["(floor(i / 2) - np / 2) * 1.05", 0.02, "zf + 0.85 + 0.95 * (i % 2)"], "count": "2 * np + 2", "material": "brass", "levels": [0, 1], "when": "queue"},
+  {"shape": "ball", "size": [0.045], "at": ["(floor(i / 2) - np / 2) * 1.05", 0.96, "zf + 0.85 + 0.95 * (i % 2)"], "count": "2 * np + 2", "material": "brass", "levels": [0, 0], "when": "queue"},
+  {"shape": "tube", "path": [[-0.525, 0, 0], [-0.3, -0.16, 0], [0, -0.22, 0], [0.3, -0.16, 0], [0.525, 0, 0]], "at": ["(floor(i / 2) - np / 2 + 0.5) * 1.05", 0.88, "zf + 0.85 + 0.95 * (i % 2)"], "radius": 0.02, "count": "2 * np", "bend": 0.2, "material": "cloth_wine", "levels": [0, 1], "when": "queue"}
+ ],
+ "moving": [
+  {"id": "door", "name": {"pt": "Porta", "en": "Door"}, "kind": "hinge", "axis": [0, 1, 0], "at": [-0.41, 0, "zb - d / 2 + 0.002"], "open": 100, "seconds": 1}
+ ],
+ "lights": [
+  {"at": [0, "yr - 0.1", "zb"], "lumens": 900, "kelvin": 3500},
+  {"at": [0, "yr + 0.5", "zf + 0.4"], "lumens": 600, "kelvin": 2700, "when": "bulbs"}
+ ],
+ "anchors": [
+  {"id": "seller", "kind": "sit", "at": ["(-wb / 2 + wb * ((i) + 0.5) / wins)", 0.73, "zb - 0.05"], "face": 0, "count": "wins"},
+  {"id": "buyer", "kind": "stand", "at": ["(-wb / 2 + wb * ((i) + 0.5) / wins)", 0, "zf + 0.45"], "face": 180, "count": "wins"}
+ ],
+ "facts": [
+  {"id": "windows", "name": {"pt": "Guichês", "en": "Windows"}, "is": "wins", "unit": "count"}
+ ]
+}

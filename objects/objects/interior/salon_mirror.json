@@ -1,0 +1,71 @@
+{
+ "id": "salon_mirror",
+ "name": {"pt": "Bancada de salão", "en": "Styling station"},
+ "group": "interior.beauty_pets",
+ "place": "floor",
+ "source": "Medidas de mercado: bancada de 90 cm a 1,20 m por profissional e 35 a 45 cm de fundo, tampo a 78 a 85 cm, espelho até 1,90 a 2,20 m do piso com luz dos lados a 90+ de reprodução de cor, porta-secador e tomadas, uma gaveta e um nicho por posto",
+ "box": ["w", "h", "d + 0.01"],
+ "clear": {"front": 1.1},
+ "against": "inside",
+ "over": 0.07,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.8, "max": 4.8, "step": 0.001, "default": 1.1, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.7, "max": 2.4, "step": 0.001, "default": 2.05, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.32, "max": 0.55, "step": 0.001, "default": 0.42, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "glow", "name": {"pt": "Luz do espelho", "en": "Mirror light"}, "type": "choice", "default": "bulbs", "options": [{"id": "bulbs", "name": {"pt": "Lâmpadas em volta", "en": "Bulbs around"}}, {"id": "strip", "name": {"pt": "Faixas de luz", "en": "Light strips"}}]},
+  {"id": "tools_", "name": {"pt": "Secador e produtos", "en": "Dryer and products"}, "type": "switch", "default": true},
+  {"id": "lit", "name": {"pt": "Luz acesa", "en": "Light on"}, "type": "switch", "default": true},
+  {"id": "body", "name": {"pt": "Corpo", "en": "Body"}, "type": "material", "kinds": ["wood", "paint"], "default": "walnut_warm"},
+  {"id": "front", "name": {"pt": "Frentes", "en": "Fronts"}, "type": "material", "kinds": ["wood", "paint", "metal"], "default": "lacquer_white"},
+  {"id": "top", "name": {"pt": "Tampo", "en": "Top"}, "type": "material", "kinds": ["stone", "wood", "metal"], "default": "granite_black"},
+  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass"}
+ ],
+ "let": [
+  {"id": "nm_", "is": "max(1, round(w / 1.05))"},
+  {"id": "mw_", "is": "w / nm_"},
+  {"id": "yt", "is": "0.82"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", "h - 0.12", 0.022], "at": [0, 0.12, "-d / 2 + 0.011"], "grain": "y", "round": 0.002, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["mw_ * 0.86", "h - yt - 0.17", 0.012], "at": ["-w / 2 + mw_ * (i + 0.5)", "yt + 0.11", "-d / 2 + 0.03"], "count": "nm_", "round": 0.004, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["mw_ * 0.86 - 0.05", "h - yt - 0.22", 0.005], "at": ["-w / 2 + mw_ * (i + 0.5)", "yt + 0.135", "-d / 2 + 0.0365"], "count": "nm_", "material": "mirror_clean", "levels": [0, 2]},
+  {"shape": "ball", "size": [0.024], "at": ["-w / 2 + mw_ * (floor(i / 12) + 0.5) + (i % 2 == 0 ? -1 : 1) * (mw_ * 0.43 - 0.045)", "yt + 0.2 + (h - yt - 0.35) * (floor(i % 12 / 2)) / 5", "-d / 2 + 0.058"], "count": "12 * nm_", "pick": "lit ? 0 : 1", "material": ["bulb_warm", "opal_glass"], "levels": [0, 0], "when": "glow == 0"},
+  {"shape": "box", "size": [0.04, 0.04, 0.03], "at": ["-w / 2 + mw_ * (floor(i / 12) + 0.5) + (i % 2 == 0 ? -1 : 1) * (mw_ * 0.43 - 0.045)", "yt + 0.18 + (h - yt - 0.35) * (floor(i % 12 / 2)) / 5", "-d / 2 + 0.053"], "count": "12 * nm_", "pick": "lit ? 0 : 1", "hide": ["back"], "material": ["bulb_warm", "opal_glass"], "levels": [1, 1], "when": "glow == 0"},
+  {"shape": "box", "size": [0.03, "h - yt - 0.35", 0.02], "at": ["-w / 2 + mw_ * (floor(i / 2) + 0.5) + (i % 2 == 0 ? -1 : 1) * (mw_ * 0.43 - 0.045)", "yt + 0.2", "-d / 2 + 0.05"], "count": "2 * nm_", "pick": "lit ? 0 : 1", "material": ["bulb_warm", "opal_glass"], "levels": [2, 2], "when": "glow == 0"},
+  {"shape": "box", "size": [0.035, "h - yt - 0.3", 0.024], "at": ["-w / 2 + mw_ * (floor(i / 2) + 0.5) + (i % 2 == 0 ? -1 : 1) * (mw_ * 0.43 - 0.05)", "yt + 0.175", "-d / 2 + 0.05"], "count": "2 * nm_", "pick": "lit ? 0 : 1", "round": 0.008, "material": ["lamp_strip", "opal_glass"], "levels": [0, 2], "when": "glow == 1"},
+  {"shape": "box", "size": ["w", 0.03, "d - 0.022"], "at": [0, "yt - 0.03", 0.011], "round": 0.004, "grain": "x", "material": "top", "levels": [0, 2]},
+  {"shape": "box", "size": [0.018, 0.27, "d - 0.05"], "at": ["-w / 2 + 0.009 + (w - 0.018) * i / nm_", "yt - 0.3", 0], "count": "nm_ + 1", "grain": "z", "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.04", 0.018, "d - 0.05"], "at": [0, "i == 0 ? yt - 0.3 : yt - 0.17", 0], "count": 2, "hide": ["left", "right"], "grain": "x", "material": "body", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["((w - 0.02) / (nm_)) - 0.003", "((0.118) / (1)) - 0.003", "0.018"], "at": ["(-(w - 0.02) / 2 + ((w - 0.02) / (nm_)) * (k % (nm_) + 0.5))", "((yt - 0.15) + (((0.118) / (1)) * floor(k / (nm_)))) + (0.0015)", "(d / 2 - 0.02) + (0.018 / 2)"], "count": "(nm_) * (1)", "round": 0.0015, "grain": "x", "moves": "drawer", "material": "front", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": ["0.012", "((0.118) / (1)) * 0.62", "(d - 0.1) - 0.02"], "at": ["((-(w - 0.02) / 2 + ((w - 0.02) / (nm_)) * (k % (nm_) + 0.5))) + ((i % 2 == 0 ? -1 : 1) * (((w - 0.02) / (nm_)) / 2 - 0.03))", "((yt - 0.15) + (((0.118) / (1)) * floor(k / (nm_)))) + (((0.118) / (1)) * 0.12)", "(d / 2 - 0.02) + (-(d - 0.1) / 2)"], "count": "(nm_) * (1) * 2", "hide": ["bottom"], "grain": "z", "moves": "drawer", "material": "body", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["((w - 0.02) / (nm_)) - 0.06", "0.008", "(d - 0.1) - 0.026"], "at": ["(-(w - 0.02) / 2 + ((w - 0.02) / (nm_)) * (k % (nm_) + 0.5))", "((yt - 0.15) + (((0.118) / (1)) * floor(k / (nm_)))) + (((0.118) / (1)) * 0.12)", "(d / 2 - 0.02) + (-(d - 0.1) / 2)"], "count": "(nm_) * (1)", "hide": ["left", "right"], "moves": "drawer", "material": "body", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["((w - 0.02) / (nm_)) - 0.06", "((0.118) / (1)) * 0.62", "0.012"], "at": ["(-(w - 0.02) / 2 + ((w - 0.02) / (nm_)) * (k % (nm_) + 0.5))", "((yt - 0.15) + (((0.118) / (1)) * floor(k / (nm_)))) + (((0.118) / (1)) * 0.12)", "(d / 2 - 0.02) + (-(d - 0.1) + 0.0175)"], "count": "(nm_) * (1)", "hide": ["bottom", "left", "right"], "moves": "drawer", "material": "body", "levels": [0, 0]},
+  {"shape": "tube", "path": [[-0.09, 0, 0], [-0.09, 0, 0.024], [0.09, 0, 0.024], [0.09, 0, 0]], "at": ["-w / 2 + mw_ * (i + 0.5)", "yt - 0.09", "d / 2 - 0.002"], "radius": 0.005, "section": "square", "count": "nm_", "moves": "drawer", "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": [0.16, 0.05, 0.16], "at": ["-w / 2 + mw_ * (i + 0.5) + -mw_ * 0.22", "yt - 0.282", -0.02], "count": "nm_", "round": 0.006, "material": "linen", "levels": [0, 0]},
+  {"shape": "box", "size": [0.14, 0.05, 0.16], "at": ["-w / 2 + mw_ * (i + 0.5) + mw_ * 0.2", "yt - 0.282", -0.02], "count": "nm_", "round": 0.006, "material": "linen", "levels": [0, 0]},
+  {"shape": "box", "size": [0.08, 0.08, 0.008], "at": ["-w / 2 + mw_ * (i + 0.5) - mw_ * 0.3", "yt + 0.02", "-d / 2 + 0.027"], "count": "nm_", "round": 0.003, "material": "white", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, 0, 0], [0, 0, 0.13]], "at": ["-w / 2 + mw_ * (i + 0.5) + mw_ * 0.27", "yt + 0.05", "d * 0.02"], "radius": 0.036, "count": "nm_", "material": "lacquer_black", "levels": [0, 1], "when": "tools_"},
+  {"shape": "tube", "path": [[0, 0, 0.13], [0, 0, 0.2]], "at": ["-w / 2 + mw_ * (i + 0.5) + mw_ * 0.27", "yt + 0.05", "d * 0.02"], "radius": 0.025, "count": "nm_", "material": "metal", "levels": [0, 0], "when": "tools_"},
+  {"shape": "tube", "path": [[0, 0, 0.03], [0.12, -0.026, 0.06]], "at": ["-w / 2 + mw_ * (i + 0.5) + mw_ * 0.27", "yt + 0.045", "d * 0.02"], "radius": 0.016, "count": "nm_", "material": "lacquer_black", "levels": [0, 1], "when": "tools_"},
+  {"shape": "tube", "path": [[0.12, -0.03, 0.06], [0.16, -0.045, 0.02], [0.08, -0.045, -0.06], ["-mw_ * 0.4", -0.045, "-d * 0.42"]], "at": ["-w / 2 + mw_ * (i + 0.5) + mw_ * 0.27", "yt + 0.05", "d * 0.02"], "radius": 0.0035, "count": "nm_", "bend": 0.03, "material": "rubber", "levels": [0, 0], "when": "tools_"},
+  {"shape": "lathe", "points": [[0, 0], [0.024, 0], [0.024, 0.11], [0.01, 0.13], [0.01, 0.16], [0, 0.16]], "at": ["-w / 2 + mw_ * (floor(i / 3) + 0.5) - mw_ * 0.34 + 0.065 * (i % 3)", "yt", "-d * 0.25"], "count": "3 * nm_", "pick": "i % 3", "material": ["pack_cream", "pack_teal", "glass_amber"], "levels": [0, 0], "when": "tools_"},
+  {"shape": "cyl", "size": [0.035, 0.09, 0.035], "at": ["-w / 2 + mw_ * (i + 0.5) - mw_ * 0.12", "yt", "-d * 0.18"], "count": "nm_", "material": "glass_smoke", "levels": [0, 0], "when": "tools_"},
+  {"shape": "tube", "path": [[0, 0.01, 0], [-0.03, 0.19, 0.01]], "at": ["-w / 2 + mw_ * (i + 0.5) - mw_ * 0.12", "yt", "-d * 0.18"], "radius": 0.006, "section": "square", "count": "nm_", "material": "plastic_black", "levels": [0, 0], "when": "tools_"},
+  {"shape": "tube", "path": [[0, 0.01, 0], [0.02, 0.19, 0.02]], "at": ["-w / 2 + mw_ * (i + 0.5) - mw_ * 0.12", "yt", "-d * 0.18"], "radius": 0.006, "section": "square", "count": "nm_", "material": "oak", "levels": [0, 0], "when": "tools_"},
+  {"shape": "tube", "path": [[0, 0.01, 0], [0.01, 0.19, -0.03]], "at": ["-w / 2 + mw_ * (i + 0.5) - mw_ * 0.12", "yt", "-d * 0.18"], "radius": 0.006, "section": "square", "count": "nm_", "material": "metal", "levels": [0, 0], "when": "tools_"}
+ ],
+ "moving": [
+  {"id": "drawer", "name": {"pt": "Gavetas", "en": "Drawers"}, "kind": "slide", "axis": [0, 0, 1], "each": "nm_", "open": "(d - 0.1) * 0.8", "seconds": 0.6}
+ ],
+ "lights": [
+  {"at": ["-w / 2 + mw_ * (i + 0.5)", "h * 0.7", "-d / 2 + 0.2"], "lumens": 1400, "kelvin": 4000, "count": "nm_", "when": "lit"}
+ ],
+ "anchors": [
+  {"id": "client", "kind": "sit_at", "at": ["-w / 2 + mw_ * (i + 0.5)", 0, "d / 2 + 0.55"], "face": 180, "count": "nm_"},
+  {"id": "top_", "kind": "surface", "at": [0, "yt", 0], "face": 0},
+  {"id": "power", "kind": "power", "at": ["-w / 2 + mw_ * (0 + 0.5) - mw_ * 0.3", "yt + 0.06", "-d / 2 + 0.03"], "face": 0}
+ ],
+ "facts": [
+  {"id": "posts", "name": {"pt": "Postos", "en": "Stations"}, "is": "nm_", "unit": "count"}
+ ]
+}

@@ -49,7 +49,7 @@ def main(args):
         code, lines = run(sys.executable, path)
         if code:
             return tell(f, lines[-6:])
-        ids += re.findall(r'recipe\(\s*"(\w+)"', open(path, encoding="utf-8").read())
+        ids += re.findall(r'\w\(\s*"(\w+)"', open(path, encoding="utf-8").read())
     index = os.path.join(ROOT, "objects", "index.json")
     with held(os.path.join(ROOT, "tools", "families", ".lock")):
         run(sys.executable, "tools/build_index.py")

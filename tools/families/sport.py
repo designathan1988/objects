@@ -12,7 +12,6 @@ D = lambda d, lo, hi, pt="Largura", en="Width", **k: length("d", pt, en, d, lo, 
 FLOOR = lambda d, pt="Piso", en="Surface", id="floor_m", when=None: stuff(id, pt, en, d, "court", when)
 METAL = lambda d="alu_white", pt="Metal", en="Metal", when=None: stuff("metal", pt, en, d, "metal paint", when)
 TOP = "bottom left right front back"  # paint shows its top alone
-turned_z = lambda r, long, x, y, z, m, lv=NEAR, **k: cyl(r, long, [x, f"({y}) - ({long}) / 2", z], m, lv, turn=[90, 0, 0], **k)
 
 
 def numeral(digit, cap, at, m, back=False, **k):

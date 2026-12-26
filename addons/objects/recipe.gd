@@ -826,7 +826,7 @@ func pieces(path: PackedVector2Array) -> Array[Place]:
 	if closed:
 		out.append(_place(&"corner", 1.0, _bend(way[n - 1], way[0]), p[0], way[n - 1]))
 	else:
-		out.append(_place(&"end", 1.0, 0.0, p[0], way[0] + 180.0))
+		out.append(_place(&"end", 1.0, 180.0, p[0], way[0] + 180.0))
 		out.append(_place(&"end", 1.0, 0.0, p[n], way[n - 1]))
 	return out
 

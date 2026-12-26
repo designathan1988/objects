@@ -231,15 +231,17 @@ niche = recipe("wall_niche", "Wall niche", "Medidas de mercado: nicho de 30 a 60
 # ------------------------------------------------------------------ the lines along floor and ceiling
 def strip(id, en, src, choices, shapes, h, d, pt_extra=(), rest=None, light=None):
     params = [length("h", "Altura", "Height", *h, "y"), length("t", "Espessura", "Depth", *d, step=0.001), choice("form", "Perfil", "Profile", choices[0][0], *choices), *pt_extra, stuff("wood", "Material", "Material", "painted_white", "wood paint stone wall")]
-    parts, corners_ = [], []
+    parts, corners_, ends_ = [], [], []
     for k, pts in enumerate(shapes):
-        parts.append(profile(pts, "len", [0, 0, 0], "wood", ALL, when=f"form == {k}", grain="z"))
-        corners_.append({**mitre(pts, 0, "wood"), "when": f"form == {k} && abs(turn) > 0.5"})
+        # a straight stops half its thickness short: the corner's mitre, or the end, makes up for it, so that nothing sticks out past an outer corner
+        parts.append(profile(pts, "max(0.001, len - t)", [0, 0, 0], "wood", ALL, when=f"form == {k}", grain="z"))
+        corners_.append(part("tube", "wood", ALL, [0, 0, 0], points=pts, path=[["-t / 2", 0, 0], [0, 0, 0], ["t / 2 * cos(turn)", 0, "-t / 2 * sin(turn)"]], when=f"form == {k}"))
+        ends_.append(part("tube", "wood", ALL, [0, 0, 0], points=pts, path=[["turn > 90 ? 0 : -t / 2", 0, 0], ["turn > 90 ? -t / 2 : 0", 0, 0]], when=f"form == {k}"))  # led the other way at the start, so that its face stays on the same side
     extra = {}
     if light:
         parts += light[0]
         extra["lights"] = light[1]
-    return recipe(id, en, src, ["len", "h", "t"], params, parts, corner=corners_, against="wall", **({"rest": rest} if rest else {}), **extra)
+    return recipe(id, en, src, ["len", "h", "t"], params, parts, corner=corners_, end=ends_, against="wall", **({"rest": rest} if rest else {}), **extra)
 
 
 z0, z1 = "-t / 2", "t / 2"

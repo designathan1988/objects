@@ -1,6 +1,6 @@
 """city.bridges: what carries a road over something, and what takes it under. A bridge lies along x and its road along x too; `d` is its whole width.
 Usage: python tools/families/bridges.py"""
-from rail import GAUGE_LET, about, rail_line, swept, together
+from rail import about, rail_line, swept, together
 from parts import *
 from signals import GLYPH, outline, scaled
 
@@ -137,7 +137,6 @@ pier = recipe("bridge_pier", "Bridge pier", M + "pilar em T, pórtico de colunas
      on("gauge", [box(0.2, "yg", 0.02, ["xg", 0.85, "zg"], "sign_white", MID, round=0.002), box("i % 5 == 0 ? 0.2 : 0.1", 0.02, 0.022, ["xg - (i % 5 == 0 ? 0 : 0.05)", "0.9 + 0.1 * i", "zg"], ["sign_red", "sign_black", "sign_black", "sign_black", "sign_black"], NEAR, count="min(40, floor((yg - 0.1) / 0.1))", pick="i % 5")])],
     dict(hc="clamp(0.13 * w, 0.9, h * 0.38)", yc="h - 0.25 - hc", cw="w * 0.42", cr="clamp(d * 0.36, 0.3, 0.7)", nc="max(2, round(w / 5) + 1)", nb="max(2, round((w - 1.3) / beam) + 1)", xg="form == 1 ? (0.5 - (nc > 2 ? 1 / (nc - 1) : 0)) * (w - 2 * cr - 0.5) : 0", zg="(form == 1 ? cr : d / 2) + 0.012", yg="max(0.4, min(4, yc - 1.2))"), place="ground", over=0.3, facts=[fact("bearings", "Aparelhos de apoio", "Bearings", "nb"), fact("columns", "Colunas", "Columns", "nc", when="form == 1")])
 
-CONE = "hw_ * 1.25"
 abutment = recipe("bridge_abutment", "Bridge abutment", M + "parede de frente de 90 cm, berço de apoio de 80 cm, espelho de 35 cm, muros de ala de 35 cm, laje de aproximação de 4,00 m, barbacãs de 75 mm a cada 1,50 m, saia de aterro com pedra rejuntada na inclinação de 1:1,25", ["w + 2 * cone_r", "h + 0.82", "d + cone_r"],
     [W(9, 4, 22, "Largura da pista", "Width of the road", at=["w / 2", "h * 0.6", 0]), H(5, 2.6, 12), length("d", "Comprimento das alas", "Length of the wing walls", 6, 4, 14, "z", step=0.05), length("beam", "Distância entre vigas", "Beam spacing", 2.2, 1.6, 4, step=0.05), length("deep", "Altura das vigas que apoia", "Depth of the beams it carries", 1.3, 0.8, 2, step=0.05), switch("skirt", "Saia de pedra", "Stone skirt", True), STONE(), stuff("pitch", "Pedra da saia", "Skirt stone", "stone_ashlar", "masonry stone", "skirt")],
     [box("w", "hs", 0.9, [0, 0, "zf - 0.45"], "stone", ALL, round=0.02, joined=True), box("w - 0.7", "h - 0.3 - hs + 0.05", 0.35, [0, "hs - 0.05", "zf - 0.9 + 0.175"], "stone", ALL, joined=True), box("w + 0.6", 0.4, 1.8, [0, 0, "zf - 0.4"], "stone", ALL, round=0.02, joined=True), box("w - 0.7", 0.3, 0.5, [0, "h - 0.3", "zf - 0.9 + 0.1"], "stone", ALL, joined=True),

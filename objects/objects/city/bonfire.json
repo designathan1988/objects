@@ -1,0 +1,55 @@
+{
+ "id": "bonfire",
+ "name": {"pt": "Fogueira de São João", "en": "São João bonfire"},
+ "group": "city.events",
+ "place": "ground",
+ "source": "Medidas de mercado: fogueira quadrada de São João de 1,00 a 2,00 m de lado por 1,50 a 3,50 m, toras de 12 a 18 cm empilhadas em cruz como caixa, lenha fina e palha no meio, areia e pedras em volta, público a 5 m ou mais",
+ "box": ["w", "h", "w"],
+ "clear": {"front": 3, "back": 3, "left": 3, "right": 3},
+ "over": "0.3 * h",
+ "params": [
+  {"id": "w", "name": {"pt": "Lado da roda de pedras", "en": "Side of the stone ring"}, "type": "length", "unit": "m", "min": 1.4, "max": 4, "step": 0.001, "default": 2.2, "handle": {"axis": "r", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura da lenha", "en": "Height of the wood"}, "type": "length", "unit": "m", "min": 1.5, "max": 5, "step": 0.001, "default": 2.7, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "slim", "name": {"pt": "Afina para cima", "en": "Tapers upwards"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 0.6, "step": 0.05, "default": 0.25},
+  {"id": "lit", "name": {"pt": "Acesa", "en": "Lit"}, "type": "switch", "default": true},
+  {"id": "logs", "name": {"pt": "Toras", "en": "Logs"}, "type": "material", "kinds": ["bark", "wood"], "default": "bark_brown"},
+  {"id": "ring", "name": {"pt": "Pedras em volta", "en": "Ring of stones"}, "type": "switch", "default": true}
+ ],
+ "let": [
+  {"id": "a0", "is": "w * 0.6"},
+  {"id": "rl", "is": "clamp(a0 * 0.062, 0.055, 0.12)"},
+  {"id": "layers", "is": "clamp(floor((h * 0.86 - 0.05 - 2 * rl) / (rl * 1.86)) + 1, 3, 26)"},
+  {"id": "pitch_", "is": "rl * 1.86"},
+  {"id": "stones", "is": "max(9, round(3.1416 * (w - 0.32) / 0.25))"}
+ ],
+ "parts": [
+  {"shape": "cyl", "size": ["w / 2 - 0.04", 0.05, "w / 2 - 0.12"], "at": [0, 0, 0], "material": "sand_loose", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["a0 * 0.62", 0.03, "a0 * 0.62"], "at": [0, 0.05, 0], "round": 0.01, "material": "charcoal", "levels": [0, 1]},
+  {"shape": "box", "size": ["0.17 + 0.08 * rand(i * 3)", "0.12 + 0.07 * rand(i * 3 + 4)", 0.18], "at": ["(w / 2 - 0.16) * cos(i * 360 / stones)", 0.0, "(w / 2 - 0.16) * sin(i * 360 / stones)"], "count": "ring ? stones : 0", "pick": "floor(rand(i * 3 + 1) * 2.99)", "turn": [0, "90 - i * 360 / stones + 40 * (rand(i * 3 + 2) - 0.5)", 0], "taper": 0.72, "round": 0.02, "material": ["rock_grey", "rock_brown", "rock_pale"], "levels": [0, 1]},
+  {"shape": "lathe", "points": [["w / 2 - 0.05", 0], ["w / 2 - 0.12", 0.15], ["w / 2 - 0.26", 0]], "at": [0, 0, 0], "when": "ring", "material": "rock_grey", "levels": [2, 2]},
+  {"shape": "cyl", "let": [{"id": "lay_", "is": "floor(i / 2)"}, {"id": "s_", "is": "i % 2 == 0 ? -1 : 1"}, {"id": "off_", "is": "(a0 / 2 - rl * 1.6) * (1 - slim * lay_ / layers)"}, {"id": "long_", "is": "2 * off_ + rl * (3.6 + 1.2 * rand(i * 5 + 1))"}], "size": ["rl * (0.92 + 0.16 * rand(i * 5))", "long_", "rl * (0.92 + 0.16 * rand(i * 5))"], "at": ["lay_ % 2 == 0 ? 0 : s_ * off_", "0.05 + rl + pitch_ * lay_ - long_ / 2", "lay_ % 2 == 0 ? s_ * off_ : 0"], "count": "2 * layers", "turn": ["lay_ % 2 == 0 ? 0 : 90", 0, "lay_ % 2 == 0 ? 90 : 0"], "grain": "y", "material": "logs", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "lay_", "is": "floor(i / 2)"}, {"id": "s_", "is": "i % 2 == 0 ? -1 : 1"}, {"id": "off_", "is": "(a0 / 2 - rl * 1.6) * (1 - slim * lay_ / layers)"}, {"id": "long_", "is": "2 * off_ + rl * (3.6 + 1.2 * rand(i * 5 + 1))"}], "size": ["lay_ % 2 == 0 ? long_ : rl * 1.8", "rl * 1.7", "lay_ % 2 == 0 ? rl * 1.8 : long_"], "at": ["lay_ % 2 == 0 ? 0 : s_ * off_", "0.05 + pitch_ * lay_ + rl * 0.1", "lay_ % 2 == 0 ? s_ * off_ : 0"], "count": "2 * layers", "material": "logs", "levels": [2, 2]},
+  {"shape": "prism", "let": [{"id": "lay_", "is": "floor(i / 2)"}, {"id": "s_", "is": "i % 2 == 0 ? -1 : 1"}, {"id": "off_", "is": "(a0 / 2 - rl * 1.6) * (1 - slim * lay_ / layers)"}, {"id": "long_", "is": "2 * off_ + rl * (3.6 + 1.2 * rand(i * 5 + 1))"}], "size": [0.008], "points": [["rl * 0.85 * 1.00000", "rl * 0.85 * 0.00000"], ["rl * 0.85 * 0.86603", "rl * 0.85 * 0.50000"], ["rl * 0.85 * 0.50000", "rl * 0.85 * 0.86603"], ["rl * 0.85 * 0.00000", "rl * 0.85 * 1.00000"], ["rl * 0.85 * -0.50000", "rl * 0.85 * 0.86603"], ["rl * 0.85 * -0.86603", "rl * 0.85 * 0.50000"], ["rl * 0.85 * -1.00000", "rl * 0.85 * 0.00000"], ["rl * 0.85 * -0.86603", "rl * 0.85 * -0.50000"], ["rl * 0.85 * -0.50000", "rl * 0.85 * -0.86603"], ["rl * 0.85 * -0.00000", "rl * 0.85 * -1.00000"], ["rl * 0.85 * 0.50000", "rl * 0.85 * -0.86603"], ["rl * 0.85 * 0.86603", "rl * 0.85 * -0.50000"]], "at": ["lay_ % 2 == 0 ? long_ / 2 : s_ * off_", "0.05 + rl + pitch_ * lay_", "lay_ % 2 == 0 ? s_ * off_ : long_ / 2"], "count": "2 * layers", "turn": [0, "lay_ % 2 == 0 ? 90 : 0", 0], "material": "wood_ring", "levels": [0, 0]},
+  {"shape": "tube", "let": [{"id": "ri_", "is": "(a0 / 2 - 3 * rl) * (0.5 + 0.45 * rand(i + 9))"}], "path": [["ri_ * cos(i * 137)", 0.07, "ri_ * sin(i * 137)"], ["ri_ * 0.3 * cos(i * 137 + 40)", "h * (0.62 + 0.3 * rand(i + 5))", "ri_ * 0.3 * sin(i * 137 + 40)"]], "at": [0, 0, 0], "radius": "0.022 + 0.014 * rand(i)", "section": "square", "count": 11, "material": "bark_dry", "levels": [0, 1]},
+  {"shape": "card", "size": ["a0 * 0.3", 0.24], "at": ["a0 * 0.36 * cos(i * 26)", 0.05, "a0 * 0.36 * sin(i * 26)"], "count": 14, "turn": ["-22 - 20 * rand(i)", "90 - i * 26", 0], "picture": "tuft", "material": "hay", "levels": [0, 0]},
+  {"shape": "box", "size": ["0.06 + 0.05 * rand(i * 5)", 0.05, 0.07], "at": ["a0 * 0.4 * (rand(i * 5 + 1) - 0.5) * 2", 0.06, "a0 * 0.4 * (rand(i * 5 + 2) - 0.5) * 2"], "count": 26, "pick": "lit && rand(i * 5 + 3) < 0.7 ? 0 : 1", "turn": ["60 * rand(i)", "360 * rand(i + 40)", 0], "material": ["ember", "charcoal"], "levels": [0, 0]},
+  {"shape": "cyl", "size": ["a0 * 0.34", 0.02, "a0 * 0.34"], "at": [0, 0.082, 0], "when": "lit", "material": "ember", "levels": [0, 2]},
+  {"shape": "prism", "let": [{"id": "wf_", "is": "(a0 * 1.0) * (0.8 + 0.4 * rand(i * 7 + 11))"}, {"id": "tf_", "is": "(h * 0.62) * (0.7 + 0.5 * rand(i * 7 + 12))"}], "size": [0.012], "points": [["-0.2 * wf_", "0 * tf_"], ["0.2 * wf_", "0 * tf_"], ["0.26 * wf_", "0.2 * tf_"], ["0.17 * wf_", "0.42 * tf_"], ["0.2 * wf_", "0.58 * tf_"], ["0.07 * wf_", "0.74 * tf_"], ["0.03 * wf_", "1 * tf_"], ["-0.06 * wf_", "0.76 * tf_"], ["-0.17 * wf_", "0.6 * tf_"], ["-0.12 * wf_", "0.44 * tf_"], ["-0.26 * wf_", "0.22 * tf_"]], "at": [0, "h * 0.46", 0], "count": "lit ? 5 : 0", "turn": ["8 * (rand(i * 7 + 3) - 0.5)", "i * 62 + 11", "10 * (rand(i * 7 + 4) - 0.5)"], "material": "flame_deep", "levels": [0, 2]},
+  {"shape": "prism", "let": [{"id": "wf_", "is": "(a0 * 0.66) * (0.8 + 0.4 * rand(i * 7 + 31))"}, {"id": "tf_", "is": "(h * 0.46) * (0.7 + 0.5 * rand(i * 7 + 32))"}], "size": [0.012], "points": [["-0.2 * wf_", "0 * tf_"], ["0.2 * wf_", "0 * tf_"], ["0.26 * wf_", "0.2 * tf_"], ["0.17 * wf_", "0.42 * tf_"], ["0.2 * wf_", "0.58 * tf_"], ["0.07 * wf_", "0.74 * tf_"], ["0.03 * wf_", "1 * tf_"], ["-0.06 * wf_", "0.76 * tf_"], ["-0.17 * wf_", "0.6 * tf_"], ["-0.12 * wf_", "0.44 * tf_"], ["-0.26 * wf_", "0.22 * tf_"]], "at": [0, "h * 0.5", 0], "count": "lit ? 5 : 0", "turn": ["8 * (rand(i * 7 + 3) - 0.5)", "i * 62 + 31", "10 * (rand(i * 7 + 4) - 0.5)"], "material": "flame_bright", "levels": [0, 1]},
+  {"shape": "prism", "let": [{"id": "wf_", "is": "(a0 * 0.38) * (0.8 + 0.4 * rand(i * 7 + 51))"}, {"id": "tf_", "is": "(h * 0.3) * (0.7 + 0.5 * rand(i * 7 + 52))"}], "size": [0.012], "points": [["-0.2 * wf_", "0 * tf_"], ["0.2 * wf_", "0 * tf_"], ["0.26 * wf_", "0.2 * tf_"], ["0.17 * wf_", "0.42 * tf_"], ["0.2 * wf_", "0.58 * tf_"], ["0.07 * wf_", "0.74 * tf_"], ["0.03 * wf_", "1 * tf_"], ["-0.06 * wf_", "0.76 * tf_"], ["-0.17 * wf_", "0.6 * tf_"], ["-0.12 * wf_", "0.44 * tf_"], ["-0.26 * wf_", "0.22 * tf_"]], "at": [0, "h * 0.55", 0], "count": "lit ? 3 : 0", "turn": ["8 * (rand(i * 7 + 3) - 0.5)", "i * 62 + 51", "10 * (rand(i * 7 + 4) - 0.5)"], "material": "flame_core", "levels": [0, 0]},
+  {"shape": "prism", "let": [{"id": "wf_", "is": "(a0 * 0.4) * (0.8 + 0.4 * rand(i * 7 + 71))"}, {"id": "tf_", "is": "(h * 0.42) * (0.7 + 0.5 * rand(i * 7 + 72))"}], "size": [0.012], "points": [["-0.2 * wf_", "0 * tf_"], ["0.2 * wf_", "0 * tf_"], ["0.26 * wf_", "0.2 * tf_"], ["0.17 * wf_", "0.42 * tf_"], ["0.2 * wf_", "0.58 * tf_"], ["0.07 * wf_", "0.74 * tf_"], ["0.03 * wf_", "1 * tf_"], ["-0.06 * wf_", "0.76 * tf_"], ["-0.17 * wf_", "0.6 * tf_"], ["-0.12 * wf_", "0.44 * tf_"], ["-0.26 * wf_", "0.22 * tf_"]], "at": ["a0 * 0.2 * cos(i * 45)", "h * 0.1 + h * 0.07 * (i % 4)", "a0 * 0.2 * sin(i * 45)"], "count": "lit ? 8 : 0", "turn": ["8 * (rand(i * 7 + 3) - 0.5)", "i * 62 + 71", "10 * (rand(i * 7 + 4) - 0.5)"], "material": "flame_deep", "levels": [0, 1]},
+  {"shape": "prism", "let": [{"id": "wf_", "is": "(a0 * 0.24) * (0.8 + 0.4 * rand(i * 7 + 91))"}, {"id": "tf_", "is": "(h * 0.3) * (0.7 + 0.5 * rand(i * 7 + 92))"}], "size": [0.012], "points": [["-0.2 * wf_", "0 * tf_"], ["0.2 * wf_", "0 * tf_"], ["0.26 * wf_", "0.2 * tf_"], ["0.17 * wf_", "0.42 * tf_"], ["0.2 * wf_", "0.58 * tf_"], ["0.07 * wf_", "0.74 * tf_"], ["0.03 * wf_", "1 * tf_"], ["-0.06 * wf_", "0.76 * tf_"], ["-0.17 * wf_", "0.6 * tf_"], ["-0.12 * wf_", "0.44 * tf_"], ["-0.26 * wf_", "0.22 * tf_"]], "at": ["a0 * 0.22 * cos(i * 45 + 20)", "h * 0.1 + h * 0.07 * (i % 4)", "a0 * 0.22 * sin(i * 45 + 20)"], "count": "lit ? 8 : 0", "turn": ["8 * (rand(i * 7 + 3) - 0.5)", "i * 62 + 91", "10 * (rand(i * 7 + 4) - 0.5)"], "material": "flame_bright", "levels": [0, 0]},
+  {"shape": "box", "size": ["0.012 + 0.012 * rand(i)", 0.014, 0.014], "at": ["a0 * 0.5 * (rand(i * 5 + 1) - 0.5)", "h * (0.95 + 0.3 * rand(i * 5 + 2))", "a0 * 0.5 * (rand(i * 5 + 3) - 0.5)"], "count": "lit ? 9 : 0", "material": "flame_core", "levels": [0, 0]}
+ ],
+ "lights": [
+  {"at": [0, "h * 0.75", 0], "lumens": "6000 * w", "kelvin": 1900, "when": "lit"},
+  {"at": [0, "h * 1.25", 0], "lumens": "3000 * w", "kelvin": 2000, "when": "lit"}
+ ],
+ "anchors": [
+  {"id": "round", "kind": "stand", "at": ["(w / 2 + 2.5) * sin(i * 60)", 0, "(w / 2 + 2.5) * cos(i * 60)"], "face": "i * 60 + 180", "count": 6}
+ ],
+ "facts": [
+  {"id": "logs", "name": {"pt": "Toras", "en": "Logs"}, "is": "2 * layers", "unit": "count"},
+  {"id": "distance", "name": {"pt": "Distância segura", "en": "Safe distance"}, "is": "max(5, 2 * h)", "unit": "m"}
+ ]
+}

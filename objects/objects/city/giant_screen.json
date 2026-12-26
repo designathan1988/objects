@@ -1,0 +1,79 @@
+{
+ "id": "giant_screen",
+ "name": {"pt": "Telão", "en": "Giant screen"},
+ "group": "city.events",
+ "place": "ground",
+ "source": "Medidas de mercado: telão de LED de 4 a 16 m em módulos de 50 x 50 cm, proporção 16:9, borda de baixo a 2,00 m ou mais do chão, treliça de 30 cm com lastro de concreto de 1 t por torre, escoras atrás",
+ "box": ["w", "h", "dd"],
+ "clear": {"front": 4},
+ "fixed": "z",
+ "over": 0.06,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 5, "max": 18, "step": 0.001, "default": 9.6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 4.6, "max": 12.5, "step": 0.001, "default": 7.4, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "picture", "name": {"pt": "Imagem", "en": "Picture"}, "type": "choice", "default": "hills", "options": [{"id": "hills", "name": {"pt": "Paisagem", "en": "Landscape"}}, {"id": "bars", "name": {"pt": "Barras de teste", "en": "Test bars"}}, {"id": "off", "name": {"pt": "Desligado", "en": "Off"}}]},
+  {"id": "sound", "name": {"pt": "Caixas de som", "en": "Loudspeakers"}, "type": "switch", "default": true},
+  {"id": "fence", "name": {"pt": "Grade na frente", "en": "Barrier in front"}, "type": "switch", "default": true},
+  {"id": "metal", "name": {"pt": "Treliça", "en": "Truss"}, "type": "material", "kinds": ["metal", "paint"], "default": "alu_natural"}
+ ],
+ "let": [
+  {"id": "sw_", "is": "min(w - 1.3, (h - 2.1) * 1.78)"},
+  {"id": "sh_", "is": "sw_ / 1.78"},
+  {"id": "y0", "is": "h - 0.55 - sh_"},
+  {"id": "cols", "is": "max(6, 2 * round(sw_ * 0.75))"},
+  {"id": "rows", "is": "max(3, round(sh_ / (sw_ / cols)))"},
+  {"id": "nf", "is": "max(2, round(w / 2.4))"},
+  {"id": "fw_", "is": "w / nf"},
+  {"id": "zs", "is": "fence ? -0.15 : 0.6"},
+  {"id": "dd", "is": "fence ? 3.9 : 2.8"}
+ ],
+ "parts": [
+  {"shape": "box", "size": [1.1, 0.09, 1.9], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.55)", 0, "zs - 0.55"], "count": 2, "round": 0.006, "material": "steel", "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "kk", "is": "floor(i / 4)"}], "path": [["((i) % 2 == 0 ? -1 : 1) * (0.3) / 2", 0, "(i % 4 < 2 ? -1 : 1) * (0.3) / 2"], ["((i) % 2 == 0 ? -1 : 1) * (0.3) / 2", "h - 0.1", "(i % 4 < 2 ? -1 : 1) * (0.3) / 2"]], "at": ["(kk == 0 ? -1 : 1) * (w / 2 - 0.4)", 0.09, "zs - 0.25"], "radius": 0.024, "section": "square", "count": "(2) * 4", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "kk", "is": "floor(i / (2 * max(1, round((h - 0.1) / 2.5))))"}, {"id": "j_", "is": "i % (2 * max(1, round((h - 0.1) / 2.5)))"}, {"id": "f_", "is": "j_ < max(1, round((h - 0.1) / 2.5)) ? 1 : -1"}, {"id": "pl_", "is": "(h - 0.1) / max(1, round((h - 0.1) / 2.5))"}, {"id": "o_", "is": "j_ % max(1, round((h - 0.1) / 2.5)) * pl_"}], "path": [["-1 * (0.3) / 2", "o_ + pl_ * 0", "f_ * (0.3) / 2"], ["1 * (0.3) / 2", "o_ + pl_ * 0.25", "f_ * (0.3) / 2"], ["-1 * (0.3) / 2", "o_ + pl_ * 0.5", "f_ * (0.3) / 2"], ["1 * (0.3) / 2", "o_ + pl_ * 0.75", "f_ * (0.3) / 2"], ["-1 * (0.3) / 2", "o_ + pl_ * 1", "f_ * (0.3) / 2"]], "at": ["(kk == 0 ? -1 : 1) * (w / 2 - 0.4)", 0.09, "zs - 0.25"], "radius": 0.011, "section": "square", "count": "(2) * 2 * max(1, round((h - 0.1) / 2.5))", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "kk", "is": "floor(i / 4)"}], "path": [[0, "((i) % 2 == 0 ? -1 : 1) * (0.3) / 2", "(i % 4 < 2 ? -1 : 1) * (0.3) / 2"], ["w - 1.1", "((i) % 2 == 0 ? -1 : 1) * (0.3) / 2", "(i % 4 < 2 ? -1 : 1) * (0.3) / 2"]], "at": ["0.55 - w / 2", "h - 0.22", "zs - 0.25"], "radius": 0.024, "section": "square", "count": "(1) * 4", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "kk", "is": "floor(i / (2 * max(1, round((w - 1.1) / 2.5))))"}, {"id": "j_", "is": "i % (2 * max(1, round((w - 1.1) / 2.5)))"}, {"id": "f_", "is": "j_ < max(1, round((w - 1.1) / 2.5)) ? 1 : -1"}, {"id": "pl_", "is": "(w - 1.1) / max(1, round((w - 1.1) / 2.5))"}, {"id": "o_", "is": "j_ % max(1, round((w - 1.1) / 2.5)) * pl_"}], "path": [["o_ + pl_ * 0", "-1 * (0.3) / 2", "f_ * (0.3) / 2"], ["o_ + pl_ * 0.25", "1 * (0.3) / 2", "f_ * (0.3) / 2"], ["o_ + pl_ * 0.5", "-1 * (0.3) / 2", "f_ * (0.3) / 2"], ["o_ + pl_ * 0.75", "1 * (0.3) / 2", "f_ * (0.3) / 2"], ["o_ + pl_ * 1", "-1 * (0.3) / 2", "f_ * (0.3) / 2"]], "at": ["0.55 - w / 2", "h - 0.22", "zs - 0.25"], "radius": 0.011, "section": "square", "count": "(1) * 2 * max(1, round((w - 1.1) / 2.5))", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.95, 0.42, 0.62], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.55)", "0.091 + 0.43 * floor(i / 2)", "zs - 1.12"], "count": 4, "round": 0.02, "material": "concrete_fair", "levels": [0, 2]},
+  {"shape": "tube", "path": [[0, 0.95, -1.05], [0, "h * 0.72", -0.42]], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.4)", 0, "zs"], "radius": 0.03, "section": "square", "count": 2, "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "path": [[-0.16, 0, 0], [-0.16, 0.07, 0], [0.16, 0.07, 0], [0.16, 0, 0]], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.55)", 0.95, "zs - 1.12"], "radius": 0.02, "count": 2, "bend": 0.03, "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "size": ["sw_", "sh_", 0.12], "at": [0, "y0", "zs - 0.06"], "round": 0.004, "material": "plastic_black", "levels": [0, 2], "when": "picture == 0"},
+  {"shape": "box", "size": ["sw_ - 0.02", "sh_ - 0.02", 0.004], "at": [0, "y0 + 0.01", "zs + 0.0015"], "hide": ["back"], "material": "screen_deep", "levels": [0, 2], "when": "picture == 0"},
+  {"shape": "prism", "size": [0.003], "points": [["(sw_) * -0.49", "(sh_) * 0.02"], ["(sw_) * 0.49", "(sh_) * 0.02"], ["(sw_) * 0.49", "(sh_) * 0.3"], ["(sw_) * 0.2", "(sh_) * 0.52"], ["(sw_) * -0.12", "(sh_) * 0.22"], ["(sw_) * -0.49", "(sh_) * 0.46"]], "at": [0, "y0", "zs + 0.0045"], "material": "screen_blue", "levels": [0, 2], "when": "picture == 0"},
+  {"shape": "prism", "size": [0.003], "points": [["(sw_) * -0.49", "(sh_) * 0.02"], ["(sw_) * 0.3", "(sh_) * 0.02"], ["(sw_) * -0.05", "(sh_) * 0.3"], ["(sw_) * -0.3", "(sh_) * 0.12"], ["(sw_) * -0.49", "(sh_) * 0.22"]], "at": [0, "y0", "zs + 0.0057"], "material": "screen_orange", "levels": [0, 2], "when": "picture == 0"},
+  {"shape": "prism", "size": [0.003], "points": [["(sw_) * 0.1", "(sh_) * 0.62"], ["(sw_) * 0.2", "(sh_) * 0.58"], ["(sw_) * 0.3", "(sh_) * 0.62"], ["(sw_) * 0.34", "(sh_) * 0.74"], ["(sw_) * 0.3", "(sh_) * 0.86"], ["(sw_) * 0.2", "(sh_) * 0.9"], ["(sw_) * 0.1", "(sh_) * 0.86"], ["(sw_) * 0.06", "(sh_) * 0.74"]], "at": [0, "y0", "zs + 0.0069"], "material": "screen_sun", "levels": [0, 2], "when": "picture == 0"},
+  {"shape": "box", "size": [0.003, "sh_ - 0.02", 0.001], "at": ["-(sw_) / 2 + (sw_) * (i + 1) / (cols)", "y0 + 0.01", "zs + 0.0095"], "count": "(cols) - 1", "hide": ["back"], "material": "shadow_gap", "levels": [0, 0], "when": "picture == 0"},
+  {"shape": "box", "size": ["sw_ - 0.02", 0.003, 0.001], "at": [0, "y0 + (sh_) * (i + 1) / (rows)", "zs + 0.0095"], "count": "(rows) - 1", "hide": ["back"], "material": "shadow_gap", "levels": [0, 0], "when": "picture == 0"},
+  {"shape": "box", "size": ["sw_", "sh_", 0.12], "at": [0, "y0", "zs - 0.06"], "round": 0.004, "material": "plastic_black", "levels": [0, 2], "when": "picture > 0"},
+  {"shape": "box", "size": ["sw_ - 0.02", "sh_ - 0.02", 0.004], "at": [0, "y0 + 0.01", "zs + 0.0015"], "hide": ["back"], "material": "screen_dark", "levels": [0, 2], "when": "picture > 0"},
+  {"shape": "box", "size": [0.003, "sh_ - 0.02", 0.001], "at": ["-sw_ / 2 + sw_ * (i + 1) / cols", "y0 + 0.01", "zs + 0.0095"], "count": "cols - 1", "hide": ["back"], "material": "shadow_gap", "levels": [0, 0], "when": "picture > 0"},
+  {"shape": "box", "size": ["sw_ - 0.02", 0.003, 0.001], "at": [0, "y0 + sh_ * (i + 1) / rows", "zs + 0.0095"], "count": "rows - 1", "hide": ["back"], "material": "shadow_gap", "levels": [0, 0], "when": "picture > 0"},
+  {"shape": "box", "size": ["(sw_ - 0.02) / 7", "sh_ * 0.72", 0.003], "at": ["-sw_ / 2 + 0.01 + (sw_ - 0.02) * (i + 0.5) / 7", "y0 + sh_ * 0.27", "zs + 0.005"], "count": 7, "pick": "i", "hide": ["back"], "material": ["screen_white", "screen_sun", "screen_sky", "screen_green", "screen_hill", "screen_red", "screen_blue"], "levels": [0, 2], "when": "picture == 1"},
+  {"shape": "box", "size": ["(sw_ - 0.02) / 7", "sh_ * 0.2", 0.003], "at": ["-sw_ / 2 + 0.01 + (sw_ - 0.02) * (i + 0.5) / 7", "y0 + 0.02", "zs + 0.005"], "count": 7, "pick": "i % 2", "hide": ["back"], "material": ["screen_deep", "screen_mist"], "levels": [0, 2], "when": "picture == 1"},
+  {"shape": "tube", "path": [[0, 0, -0.16], [0, "h - 0.4 - y0 - sh_", -0.16]], "at": ["-sw_ / 2 + 0.4 + (sw_ - 0.8) * i / 4", "y0 + sh_ - 0.02", "zs"], "radius": 0.022, "section": "square", "count": 5, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["sw_", 0.06, 0.1], "at": [0, "y0 + sh_ + 0.001", "zs - 0.1"], "round": 0.004, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["sw_ / cols - 0.03", "sh_ / rows - 0.03", 0.03], "at": ["-sw_ / 2 + sw_ * (i % cols + 0.5) / cols", "y0 + sh_ * floor(i / cols) / rows + 0.015", "zs - 0.135"], "count": "min(300, cols * rows)", "material": "graphite", "levels": [0, 0]},
+  {"shape": "tube", "path": [["-sw_ / 2 + 0.1", 0.0, 0], ["0", -0.12, 0], ["sw_ / 2 - 0.1", 0.0, 0]], "at": [0, "y0 + sh_ * (i + 1) / 3", "zs - 0.17"], "radius": 0.018, "count": 2, "bend": 1, "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "box", "size": [0.6, 0.9, 0.5], "at": ["w / 2 - 1.6", 0, "zs - 0.9"], "round": 0.01, "material": "plastic_black", "levels": [0, 1]},
+  {"shape": "tube", "path": [["w / 2 - 1.6", 0.6, 0], ["w / 2 - 1.6", "y0 - 0.1", 0.3], ["w / 2 - 1.9", "y0 + 0.1", 0.7]], "at": [0, 0, "zs - 0.9"], "radius": 0.02, "bend": 0.3, "material": "plastic_black", "levels": [0, 1]},
+  {"shape": "box", "size": [0.62, 0.95, 0.6], "at": ["(floor(i / 2) == 0 ? -1 : 1) * (w / 2 - 1.55 - 0.66 * (i % 2))", 0, "zs + 0.15"], "count": 4, "round": 0.012, "material": "plastic_black", "levels": [0, 2], "when": "sound"},
+  {"shape": "cyl", "size": [0.21, 0.012, 0.21], "at": ["(floor(i / 2) == 0 ? -1 : 1) * (w / 2 - 1.55 - 0.66 * (i % 2))", 0.284, "zs + 0.452"], "count": 4, "turn": [90, 0, 0], "material": "graphite", "levels": [0, 1], "when": "sound"},
+  {"shape": "cyl", "size": [0.11, 0.014, 0.11], "at": ["(floor(i / 2) == 0 ? -1 : 1) * (w / 2 - 1.55 - 0.66 * (i % 2))", 0.713, "zs + 0.452"], "count": 4, "turn": [90, 0, 0], "material": "graphite", "levels": [0, 0], "when": "sound"},
+  {"shape": "tube", "path": [["-fw_ / 2 + 0.03", 0.12, 0], ["-fw_ / 2 + 0.03", 1.08, 0], ["fw_ / 2 - 0.03", 1.08, 0], ["fw_ / 2 - 0.03", 0.12, 0], ["-fw_ / 2 + 0.03", 0.12, 0]], "at": ["-w / 2 + fw_ * (i + 0.5)", 0, "zs + 1.5"], "radius": 0.019, "section": "square", "count": "nf", "material": "galvanised", "levels": [0, 1], "when": "fence"},
+  {"shape": "tube", "path": [[0, 0.12, 0], [0, 1.08, 0]], "at": ["-w / 2 + fw_ * (floor(i / 9) + (i % 9 + 1) / 10)", 0, "zs + 1.5"], "radius": 0.007, "section": "square", "count": "9 * nf", "material": "galvanised", "levels": [0, 0], "when": "fence"},
+  {"shape": "box", "size": [0.05, 0.02, 0.6], "at": ["-w / 2 + fw_ * (floor(i / 2) + (i % 2 == 0 ? 0.14 : 0.86))", 0, "zs + 1.5"], "count": "2 * nf", "round": 0.004, "material": "galvanised", "levels": [0, 1], "when": "fence"},
+  {"shape": "tube", "path": [[0, 0.02, 0], [0, 0.14, 0]], "at": ["-w / 2 + fw_ * (floor(i / 2) + (i % 2 == 0 ? 0.14 : 0.86))", 0, "zs + 1.5"], "radius": 0.016, "section": "square", "count": "2 * nf", "material": "galvanised", "levels": [0, 0], "when": "fence"}
+ ],
+ "lights": [
+  {"at": [0, "y0 + sh_ / 2", "zs + 1"], "lumens": "sw_ * sh_ * 250", "kelvin": 7500, "cone": 160, "turn": [-80, 0, 0], "when": "picture < 2"}
+ ],
+ "anchors": [
+  {"id": "watch", "kind": "stand", "at": ["(i - 1) * w * 0.3", 0, "zs + sw_ * 1.2"], "face": 180, "count": 3},
+  {"id": "power", "kind": "power", "at": ["w / 2 - 1.6", 0.5, "zs - 1.2"], "face": 0}
+ ],
+ "facts": [
+  {"id": "picture", "name": {"pt": "Imagem", "en": "Picture"}, "is": "sw_ * sh_", "unit": "m2"},
+  {"id": "modules", "name": {"pt": "Módulos", "en": "Panels"}, "is": "cols * rows", "unit": "count"},
+  {"id": "far", "name": {"pt": "Boa distância para ver", "en": "Good viewing distance"}, "is": "round(sw_ * 1.5)", "unit": "m"}
+ ]
+}

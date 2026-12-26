@@ -1,0 +1,153 @@
+{
+ "city.farm": {
+  "barn": [
+   [
+    {
+     "w": 5,
+     "d": 6,
+     "h": 5,
+     "cupola": false
+    },
+    "5,00 x 6,00 m, sem lanternim"
+   ],
+   [
+    {
+     "w": 7,
+     "d": 9,
+     "h": 6.5,
+     "roof": "gable",
+     "body": "weathered"
+    },
+    "7,00 x 9,00 m, duas águas"
+   ],
+   [
+    {},
+    "9,00 x 14,00 m, como vem"
+   ],
+   [
+    {
+     "w": 10,
+     "d": 20,
+     "h": 7,
+     "roof": "gable",
+     "body": "painted_white",
+     "trim": "walnut_warm",
+     "tile": "roof_clay"
+    },
+    "10,00 x 20,00 m, branco e barro"
+   ],
+   [
+    {
+     "w": 12,
+     "d": 26,
+     "h": 9.5
+    },
+    "12,00 x 26,00 m"
+   ],
+   [
+    {
+     "w": 18,
+     "d": 36,
+     "h": 12
+    },
+    "18,00 x 36,00 x 12,00 m"
+   ]
+  ],
+  "farm_silo": [
+   [
+    {
+     "w": 3,
+     "h": 7,
+     "lift": false
+    },
+    "3,00 m, sem elevador"
+   ],
+   [
+    {
+     "w": 5,
+     "h": 9,
+     "base": "flat",
+     "lift": false
+    },
+    "5,00 m, fundo plano"
+   ],
+   [
+    {},
+    "5,40 x 11,00 m, como vem"
+   ],
+   [
+    {
+     "w": 4,
+     "h": 13,
+     "units": 3
+    },
+    "três de 4,00 m"
+   ],
+   [
+    {
+     "w": 8,
+     "h": 16,
+     "units": 2,
+     "base": "flat"
+    },
+    "dois de 8,00 m, fundo plano"
+   ],
+   [
+    {
+     "w": 10,
+     "h": 26,
+     "units": 4
+    },
+    "quatro de 10,00 x 26,00 m"
+   ]
+  ],
+  "stable": [
+   [
+    {
+     "w": 4,
+     "d": 4.8,
+     "h": 3.7
+    },
+    "uma baia"
+   ],
+   [
+    {
+     "w": 7.6,
+     "h": 4
+    },
+    "duas baias"
+   ],
+   [
+    {},
+    "três baias, como vem"
+   ],
+   [
+    {
+     "w": 14.5,
+     "d": 7,
+     "h": 5,
+     "pitch": 30,
+     "body": "brick_red",
+     "trim": "painted_white"
+    },
+    "quatro, tijolo"
+   ],
+   [
+    {
+     "w": 21,
+     "d": 6.5,
+     "porch": 2.2
+    },
+    "seis, varanda larga"
+   ],
+   [
+    {
+     "w": 32,
+     "d": 9,
+     "h": 6.5
+    },
+    "nove, 32,00 x 9,00 m"
+   ]
+  ]
+ }
+}

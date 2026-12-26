@@ -1,0 +1,77 @@
+{
+ "id": "scratching_post",
+ "name": {"pt": "Arranhador", "en": "Cat tree"},
+ "group": "interior.beauty_pets",
+ "place": "floor",
+ "source": "Medidas de mercado: arranhador de 60 cm a 1,90 m com postes de 8 a 10 cm enrolados em corda de sisal de 6 mm, base de 45 a 60 cm, plataformas de 30 x 30 cm a cada 35 a 45 cm, casinha de 35 a 40 cm com entrada de 18 cm, rede e bolinha pendurada",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 0.4},
+ "over": 0.09,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.48, "max": 0.85, "step": 0.001, "default": 0.6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.4, "max": 0.6, "step": 0.001, "default": 0.46, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.55, "max": 1.95, "step": 0.001, "default": 1.4, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "house", "name": {"pt": "Casinha", "en": "House"}, "type": "switch", "default": true, "when": "h > 0.95"},
+  {"id": "hammock", "name": {"pt": "Rede", "en": "Hammock"}, "type": "switch", "default": true, "when": "h > 1.25"},
+  {"id": "wood", "name": {"pt": "Madeira", "en": "Wood"}, "type": "material", "kinds": ["wood", "paint"], "default": "oak_pale"},
+  {"id": "cloth", "name": {"pt": "Pelúcia", "en": "Plush"}, "type": "material", "kinds": ["leather", "fabric"], "default": "carpet_cream"},
+  {"id": "sisal", "name": {"pt": "Sisal", "en": "Sisal"}, "type": "material", "kinds": ["carpet", "fabric"], "default": "coir"}
+ ],
+ "let": [
+  {"id": "hs_", "is": "house && h > 0.95"},
+  {"id": "hy_", "is": "hs_ ? 0.36 : 0.036"},
+  {"id": "y1_", "is": "h * 0.4"},
+  {"id": "y2_", "is": "hs_ ? h * 0.52 : h * 0.44"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", 0.03, "d"], "at": [0, 0, 0], "round": 0.008, "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.03", 0.012, "d - 0.03"], "at": [0, 0.028, 0], "round": 0.004, "material": "cloth", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.045, "h - 0.18 - 0.036", 0.045], "at": ["-w * 0.27", "0.036", "-0.06"], "grain": "x", "material": "sisal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.0485, 0.012, 0.0485], "at": ["-w * 0.27", "(0.036) + (h - 0.18 - 0.036) * (0.14 + 0.72 * i / 3)", "-0.06"], "count": 4, "hide": ["top", "bottom"], "material": "rope_sisal", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.05, 0.02, 0.05], "at": ["-w * 0.27", "0.036", "-0.06"], "material": "wood", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.05, 0.02, 0.05], "at": ["-w * 0.27", "(0.036) + (h - 0.18 - 0.036) - 0.02", "-0.06"], "material": "wood", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.045, "y1_ - 0.036", 0.045], "at": ["w * 0.27", "0.036", "-0.04"], "when": "!hs_", "grain": "x", "material": "sisal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.0485, 0.012, 0.0485], "at": ["w * 0.27", "(0.036) + (y1_ - 0.036) * (0.14 + 0.72 * i / 3)", "-0.04"], "count": 4, "when": "!hs_", "hide": ["top", "bottom"], "material": "rope_sisal", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.05, 0.02, 0.05], "at": ["w * 0.27", "0.036", "-0.04"], "when": "!hs_", "material": "wood", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.05, 0.02, 0.05], "at": ["w * 0.27", "(0.036) + (y1_ - 0.036) - 0.02", "-0.04"], "when": "!hs_", "material": "wood", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.045, "y2_ - hy_ - 0.02", 0.045], "at": ["w * 0.27", "hy_ + 0.02", "-0.04"], "when": "h > 0.95", "grain": "x", "material": "sisal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.0485, 0.012, 0.0485], "at": ["w * 0.27", "(hy_ + 0.02) + (y2_ - hy_ - 0.02) * (0.14 + 0.72 * i / 3)", "-0.04"], "count": 4, "when": "h > 0.95", "hide": ["top", "bottom"], "material": "rope_sisal", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.05, 0.02, 0.05], "at": ["w * 0.27", "hy_ + 0.02", "-0.04"], "when": "h > 0.95", "material": "wood", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.05, 0.02, 0.05], "at": ["w * 0.27", "(hy_ + 0.02) + (y2_ - hy_ - 0.02) - 0.02", "-0.04"], "when": "h > 0.95", "material": "wood", "levels": [0, 0]},
+  {"shape": "prism", "size": [0.018], "points": [["-0.17", 0], [0.17, 0], [0.17, "hy_ - 0.036", 0.01], [-0.17, "hy_ - 0.036", 0.01]], "at": ["w * 0.27 - 0.03", 0.036, "0.115"], "holes": [[["0.09 * 0.9239", "(hy_ - 0.036) * 0.52 + 0.09 * -0.3827"], ["0.09 * 0.7071", "(hy_ - 0.036) * 0.52 + 0.09 * -0.7071"], ["0.09 * 0.3827", "(hy_ - 0.036) * 0.52 + 0.09 * -0.9239"], ["0.09 * -0.0000", "(hy_ - 0.036) * 0.52 + 0.09 * -1.0000"], ["0.09 * -0.3827", "(hy_ - 0.036) * 0.52 + 0.09 * -0.9239"], ["0.09 * -0.7071", "(hy_ - 0.036) * 0.52 + 0.09 * -0.7071"], ["0.09 * -0.9239", "(hy_ - 0.036) * 0.52 + 0.09 * -0.3827"], ["0.09 * -1.0000", "(hy_ - 0.036) * 0.52 + 0.09 * 0.0000"], ["0.09 * -0.9239", "(hy_ - 0.036) * 0.52 + 0.09 * 0.3827"], ["0.09 * -0.7071", "(hy_ - 0.036) * 0.52 + 0.09 * 0.7071"], ["0.09 * -0.3827", "(hy_ - 0.036) * 0.52 + 0.09 * 0.9239"], ["0.09 * 0.0000", "(hy_ - 0.036) * 0.52 + 0.09 * 1.0000"], ["0.09 * 0.3827", "(hy_ - 0.036) * 0.52 + 0.09 * 0.9239"], ["0.09 * 0.7071", "(hy_ - 0.036) * 0.52 + 0.09 * 0.7071"], ["0.09 * 0.9239", "(hy_ - 0.036) * 0.52 + 0.09 * 0.3827"], ["0.09 * 1.0000", "(hy_ - 0.036) * 0.52 + 0.09 * 0.0000"]]], "material": "wood", "levels": [0, 2], "when": "hs_"},
+  {"shape": "box", "size": [0.018, "hy_ - 0.036", 0.26], "at": ["w * 0.27 - 0.03 + (i == 0 ? -1 : 1) * 0.161", 0.036, -0.024], "count": 2, "grain": "y", "material": "wood", "levels": [0, 2], "when": "hs_"},
+  {"shape": "box", "size": [0.304, "hy_ - 0.036", 0.016], "at": ["w * 0.27 - 0.03", 0.036, -0.146], "material": "wood", "levels": [0, 2], "when": "hs_"},
+  {"shape": "box", "size": [0.38, 0.02, 0.32], "at": ["w * 0.27 - 0.03", "hy_", "-0.02"], "round": 0.007, "material": "wood", "levels": [0, 2], "when": "hs_"},
+  {"shape": "box", "size": [0.35, 0.02, 0.29], "at": ["w * 0.27 - 0.03", "hy_ + 0.018", "-0.02"], "round": 0.008, "material": "cloth", "levels": [0, 2], "when": "hs_"},
+  {"shape": "lathe", "points": [[0.09, -0.006], [0.1, -0.006], [0.1, 0.006], [0.09, 0.006], [0.09, -0.006]], "at": ["w * 0.27 - 0.03", "0.036 + (hy_ - 0.036) * 0.52", 0.126], "turn": [90, 0, 0], "material": "cloth", "levels": [0, 0], "when": "hs_"},
+  {"shape": "box", "size": [0.3, 0.03, 0.24], "at": ["w * 0.27 - 0.03", 0.038, -0.02], "round": 0.01, "material": "cloth", "levels": [0, 0], "when": "hs_"},
+  {"shape": "box", "size": ["0.3", 0.022, "0.3"], "at": ["-w * 0.27 + 0.02", "h * 0.36", "0.03"], "round": 0.008, "when": "h > 1.25", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["(0.3) - 0.03", 0.02, "(0.3) - 0.03"], "at": ["-w * 0.27 + 0.02", "(h * 0.36) + 0.021", "0.03"], "round": 0.008, "when": "h > 1.25", "material": "cloth", "levels": [0, 2]},
+  {"shape": "box", "size": ["0.34", 0.022, "0.34"], "at": ["w * 0.27", "y2_", "-0.02"], "round": 0.008, "when": "h > 0.95", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["(0.34) - 0.03", 0.02, "(0.34) - 0.03"], "at": ["w * 0.27", "(y2_) + 0.021", "-0.02"], "round": 0.008, "when": "h > 0.95", "material": "cloth", "levels": [0, 2]},
+  {"shape": "box", "size": ["0.34", 0.022, "0.34"], "at": ["w * 0.27", "y1_", "-0.02"], "round": 0.008, "when": "!hs_ && h <= 0.95", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["(0.34) - 0.03", 0.02, "(0.34) - 0.03"], "at": ["w * 0.27", "(y1_) + 0.021", "-0.02"], "round": 0.008, "when": "!hs_ && h <= 0.95", "material": "cloth", "levels": [0, 2]},
+  {"shape": "box", "size": [0.36, 0.022, 0.36], "at": ["-w * 0.27 + 0.03", "h - 0.18", "-0.01"], "round": 0.008, "material": "wood", "levels": [0, 2]},
+  {"shape": "puff", "size": [0.3, 0.05, 0.3], "at": ["-w * 0.27 + 0.03", "h - 0.16", "-0.01"], "round": 0.022, "crown": 0.01, "material": "cloth", "levels": [0, 2]},
+  {"shape": "puff", "size": [0.36, 0.075, 0.07], "at": ["-w * 0.27 + 0.03", "h - 0.14 - 0.02", "-0.155"], "round": 0.03, "crown": 0.006, "material": "cloth", "levels": [0, 1]},
+  {"shape": "puff", "size": [0.07, 0.075, 0.24], "at": ["-w * 0.27 + -0.11499999999999999", "h - 0.14 - 0.02", "-0.01"], "round": 0.03, "crown": 0.006, "material": "cloth", "levels": [0, 1]},
+  {"shape": "puff", "size": [0.07, 0.075, 0.24], "at": ["-w * 0.27 + 0.175", "h - 0.14 - 0.02", "-0.01"], "round": 0.03, "crown": 0.006, "material": "cloth", "levels": [0, 1]},
+  {"shape": "tube", "path": [["0.145 * 1.0000", 0, "0.145 * 0.0000"], ["0.145 * 0.9511", 0, "0.145 * 0.3090"], ["0.145 * 0.8090", 0, "0.145 * 0.5878"], ["0.145 * 0.5878", 0, "0.145 * 0.8090"], ["0.145 * 0.3090", 0, "0.145 * 0.9511"], ["0.145 * 0.0000", 0, "0.145 * 1.0000"], ["0.145 * -0.3090", 0, "0.145 * 0.9511"], ["0.145 * -0.5878", 0, "0.145 * 0.8090"], ["0.145 * -0.8090", 0, "0.145 * 0.5878"], ["0.145 * -0.9511", 0, "0.145 * 0.3090"], ["0.145 * -1.0000", 0, "0.145 * 0.0000"], ["0.145 * -0.9511", 0, "0.145 * -0.3090"], ["0.145 * -0.8090", 0, "0.145 * -0.5878"], ["0.145 * -0.5878", 0, "0.145 * -0.8090"], ["0.145 * -0.3090", 0, "0.145 * -0.9511"], ["0.145 * -0.0000", 0, "0.145 * -1.0000"], ["0.145 * 0.3090", 0, "0.145 * -0.9511"], ["0.145 * 0.5878", 0, "0.145 * -0.8090"], ["0.145 * 0.8090", 0, "0.145 * -0.5878"], ["0.145 * 0.9511", 0, "0.145 * -0.3090"], ["0.145 * 1.0000", 0, "0.145 * 0.0000"]], "at": ["w * 0.27", "y2_ + 0.27", "0.0"], "radius": 0.0055, "material": "steel_brushed", "levels": [0, 1], "when": "hammock && h > 1.25"},
+  {"shape": "lathe", "points": [[0.143, 0.008], [0.12, -0.07, 0, -0.012], [0, -0.115], [0, -0.121], [0.126, -0.078], [0.151, 0.008], [0.143, 0.008]], "at": ["w * 0.27", "y2_ + 0.27", 0], "material": "cloth", "levels": [0, 1], "when": "hammock && h > 1.25"},
+  {"shape": "box", "size": [0.21, 0.11, 0.21], "at": ["w * 0.27", "y2_ + 0.16", 0], "material": "cloth", "levels": [2, 2], "when": "hammock && h > 1.25"},
+  {"shape": "tube", "path": [["-w * 0.27 + 0.044", "y2_ + 0.27", -0.055], ["w * 0.27 - 0.13", "y2_ + 0.27", -0.05]], "at": [0, 0, 0], "radius": 0.006, "section": "square", "material": "steel_brushed", "levels": [0, 1], "when": "hammock && h > 1.25"},
+  {"shape": "tube", "path": [[0, "h - 0.18", 0], [0, "h - 0.4", 0]], "at": ["-w * 0.27 + 0.17", 0, 0.13], "radius": 0.0018, "material": "rope_sisal", "levels": [0, 0], "moves": "ball_"},
+  {"shape": "ball", "size": [0.024], "at": ["-w * 0.27 + 0.17", "h - 0.42", 0.13], "material": "pack_coral", "levels": [0, 1], "moves": "ball_"},
+  {"shape": "tube", "path": [[0, "h * 0.36", 0.12], [0.012, "h * 0.36 - 0.1", 0.13], [-0.008, "h * 0.36 - 0.2", 0.125]], "at": ["-w * 0.27 - 0.09", 0, 0], "radius": 0.013, "when": "h > 1.25", "bend": 0.05, "material": "rope_sisal", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "ball_", "name": {"pt": "Bolinha", "en": "Ball"}, "kind": "hinge", "axis": [0, 0, 1], "at": ["-w * 0.27 + 0.17", "h - 0.18", 0], "open": 38, "seconds": 0.7, "say": {"pt": ["Balançar", "Soltar"], "en": ["Swing", "Let go"]}}
+ ],
+ "anchors": [
+  {"id": "top_", "kind": "lie", "at": ["-w * 0.27 + 0.03", "h - 0.12", 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "decks", "name": {"pt": "Lugares para o gato", "en": "Places for the cat"}, "is": "1 + (h > 0.95) + (h > 1.25) + (hs_ ? 2 : 0) + (hammock && h > 1.25 ? 1 : 0)", "unit": "count"}
+ ]
+}

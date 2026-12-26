@@ -1,0 +1,60 @@
+{
+ "id": "pet_bed",
+ "name": {"pt": "Cama de animal", "en": "Pet bed"},
+ "group": "interior.beauty_pets",
+ "place": "floor",
+ "source": "Medidas de mercado: cama de 45 cm a 1,20 m, borda de 12 a 22 cm de altura com entrada rebaixada, almofada removível de 8 a 12 cm; toca de 40 a 50 cm de altura para gatos",
+ "box": ["w", "form == 2 ? h2_ : max(h, toy ? 0.225 : 0)", "form == 2 ? w : d"],
+ "over": 0.05,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.45, "max": 1.25, "step": 0.001, "default": 0.8, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.42, "max": 1.0, "step": 0.001, "default": 0.62, "handle": {"axis": "z", "still": "middle"}, "when": "form < 2"},
+  {"id": "h", "name": {"pt": "Altura da borda", "en": "Rim height"}, "type": "length", "unit": "m", "min": 0.17, "max": 0.32, "step": 0.001, "default": 0.22, "handle": {"axis": "y", "still": "floor"}, "when": "form < 2"},
+  {"id": "form", "name": {"pt": "Formato", "en": "Shape"}, "type": "choice", "default": "sofa", "options": [{"id": "sofa", "name": {"pt": "Sofá com entrada", "en": "Bolster with entry"}}, {"id": "nest", "name": {"pt": "Ninho redondo", "en": "Round nest"}}, {"id": "cave", "name": {"pt": "Toca", "en": "Cave"}}]},
+  {"id": "toy", "name": {"pt": "Osso e bolinha", "en": "Bone and ball"}, "type": "switch", "default": true},
+  {"id": "cloth", "name": {"pt": "Tecido", "en": "Fabric"}, "type": "material", "kinds": ["leather", "fabric"], "default": "cloth_graphite"},
+  {"id": "inner", "name": {"pt": "Almofada", "en": "Cushion"}, "type": "material", "kinds": ["fabric"], "default": "cloth_cream"}
+ ],
+ "let": [
+  {"id": "bt_", "is": "clamp(min(w, d) * 0.22, 0.1, 0.17)"},
+  {"id": "h2_", "is": "clamp(w * 0.72, 0.38, 0.6)"},
+  {"id": "yt_", "is": "form == 2 ? 0.115 : 0.158"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w - 0.05", 0.05, "d - 0.05"], "at": [0, 0.004, 0], "round": 0.02, "material": "cloth", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "puff", "size": ["w", "h", "bt_"], "at": [0, 0.002, "-d / 2 + bt_ / 2"], "round": "bt_ * 0.42", "crown": 0.012, "seam": 0.005, "material": "cloth", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "puff", "size": ["bt_", "h * 0.94", "d - bt_ * 0.7"], "at": ["(i == 0 ? -1 : 1) * (w - bt_) / 2", 0.002, "bt_ * 0.3"], "count": 2, "round": "bt_ * 0.42", "crown": 0.012, "seam": 0.005, "material": "cloth", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "puff", "size": ["(w - 1.5 * bt_) * 0.28", "h * 0.8", "bt_ * 0.9"], "at": ["(i == 0 ? -1 : 1) * (w - 1.5 * bt_) * 0.34", 0.002, "d / 2 - bt_ * 0.47"], "count": 2, "round": "bt_ * 0.38", "crown": 0.01, "seam": 0.005, "material": "cloth", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "puff", "size": ["(w - 1.5 * bt_) * 0.46", "h * 0.42", "bt_ * 0.8"], "at": [0, 0.002, "d / 2 - bt_ * 0.42"], "round": "h * 0.17", "crown": 0.006, "material": "cloth", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "puff", "size": ["w - 1.75 * bt_", 0.1, "d - 1.75 * bt_"], "at": [0, 0.045, 0], "round": 0.04, "crown": 0.018, "seam": 0.005, "material": "inner", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "prism", "size": [0.05], "points": [["(w / 2 - 0.03) * 1.0000", "(d / 2 - 0.03) * 0.0000"], ["(w / 2 - 0.03) * 0.9511", "(d / 2 - 0.03) * 0.3090"], ["(w / 2 - 0.03) * 0.8090", "(d / 2 - 0.03) * 0.5878"], ["(w / 2 - 0.03) * 0.5878", "(d / 2 - 0.03) * 0.8090"], ["(w / 2 - 0.03) * 0.3090", "(d / 2 - 0.03) * 0.9511"], ["(w / 2 - 0.03) * 0.0000", "(d / 2 - 0.03) * 1.0000"], ["(w / 2 - 0.03) * -0.3090", "(d / 2 - 0.03) * 0.9511"], ["(w / 2 - 0.03) * -0.5878", "(d / 2 - 0.03) * 0.8090"], ["(w / 2 - 0.03) * -0.8090", "(d / 2 - 0.03) * 0.5878"], ["(w / 2 - 0.03) * -0.9511", "(d / 2 - 0.03) * 0.3090"], ["(w / 2 - 0.03) * -1.0000", "(d / 2 - 0.03) * 0.0000"], ["(w / 2 - 0.03) * -0.9511", "(d / 2 - 0.03) * -0.3090"], ["(w / 2 - 0.03) * -0.8090", "(d / 2 - 0.03) * -0.5878"], ["(w / 2 - 0.03) * -0.5878", "(d / 2 - 0.03) * -0.8090"], ["(w / 2 - 0.03) * -0.3090", "(d / 2 - 0.03) * -0.9511"], ["(w / 2 - 0.03) * -0.0000", "(d / 2 - 0.03) * -1.0000"], ["(w / 2 - 0.03) * 0.3090", "(d / 2 - 0.03) * -0.9511"], ["(w / 2 - 0.03) * 0.5878", "(d / 2 - 0.03) * -0.8090"], ["(w / 2 - 0.03) * 0.8090", "(d / 2 - 0.03) * -0.5878"], ["(w / 2 - 0.03) * 0.9511", "(d / 2 - 0.03) * -0.3090"]], "at": [0, "0.002 + (0.05) / 2", 0], "turn": [-90, 0, 0], "round": 0.012, "material": "cloth", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "puff", "size": ["min(w, d) * 0.31 + abs(w - d) * 0.000", "h", "bt_"], "at": ["(w / 2 - bt_ * 0.5) * 0.0000", 0.003, "(d / 2 - bt_ * 0.5) * 1.0000"], "turn": [0, "atan2(0.0000 * d, 1.0000 * w)", 0], "round": "bt_ * 0.42", "crown": 0.016, "material": "cloth", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "puff", "size": ["min(w, d) * 0.31 + abs(w - d) * 0.085", "h", "bt_"], "at": ["(w / 2 - bt_ * 0.5) * 0.7071", 0.003, "(d / 2 - bt_ * 0.5) * 0.7071"], "turn": [0, "atan2(0.7071 * d, 0.7071 * w)", 0], "round": "bt_ * 0.42", "crown": 0.016, "material": "cloth", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "puff", "size": ["min(w, d) * 0.31 + abs(w - d) * 0.120", "h", "bt_"], "at": ["(w / 2 - bt_ * 0.5) * 1.0000", 0.003, "(d / 2 - bt_ * 0.5) * 0.0000"], "turn": [0, "atan2(1.0000 * d, 0.0000 * w)", 0], "round": "bt_ * 0.42", "crown": 0.016, "material": "cloth", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "puff", "size": ["min(w, d) * 0.31 + abs(w - d) * 0.085", "h", "bt_"], "at": ["(w / 2 - bt_ * 0.5) * 0.7071", 0.003, "(d / 2 - bt_ * 0.5) * -0.7071"], "turn": [0, "atan2(0.7071 * d, -0.7071 * w)", 0], "round": "bt_ * 0.42", "crown": 0.016, "material": "cloth", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "puff", "size": ["min(w, d) * 0.31 + abs(w - d) * 0.000", "h", "bt_"], "at": ["(w / 2 - bt_ * 0.5) * 0.0000", 0.003, "(d / 2 - bt_ * 0.5) * -1.0000"], "turn": [0, "atan2(0.0000 * d, -1.0000 * w)", 0], "round": "bt_ * 0.42", "crown": 0.016, "material": "cloth", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "puff", "size": ["min(w, d) * 0.31 + abs(w - d) * 0.085", "h", "bt_"], "at": ["(w / 2 - bt_ * 0.5) * -0.7071", 0.003, "(d / 2 - bt_ * 0.5) * -0.7071"], "turn": [0, "atan2(-0.7071 * d, -0.7071 * w)", 0], "round": "bt_ * 0.42", "crown": 0.016, "material": "cloth", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "puff", "size": ["min(w, d) * 0.31 + abs(w - d) * 0.120", "h", "bt_"], "at": ["(w / 2 - bt_ * 0.5) * -1.0000", 0.003, "(d / 2 - bt_ * 0.5) * -0.0000"], "turn": [0, "atan2(-1.0000 * d, -0.0000 * w)", 0], "round": "bt_ * 0.42", "crown": 0.016, "material": "cloth", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "puff", "size": ["min(w, d) * 0.31 + abs(w - d) * 0.085", "h", "bt_"], "at": ["(w / 2 - bt_ * 0.5) * -0.7071", 0.003, "(d / 2 - bt_ * 0.5) * 0.7071"], "turn": [0, "atan2(-0.7071 * d, 0.7071 * w)", 0], "round": "bt_ * 0.42", "crown": 0.016, "material": "cloth", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "puff", "size": ["w - 1.7 * bt_", 0.1, "d - 1.7 * bt_"], "at": [0, 0.045, 0], "round": 0.045, "crown": 0.024, "material": "inner", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "lathe", "points": [["w / 2 - 0.035", 0], ["w / 2 - 0.006", 0.01], ["w / 2", "h2_ * 0.3", 0, "h2_ * 0.13"], [0.04, "h2_ - 0.012"], [0.035, "h2_ - 0.03", 0, "-h2_ * 0.13"], ["w / 2 - 0.025", "h2_ * 0.3"], ["w / 2 - 0.035", 0]], "at": [0, 0, 0], "sweep": 292, "turn": [0, -56, 0], "material": "cloth", "levels": [0, 2], "when": "form == 2"},
+  {"shape": "tube", "path": [["(w / 2 - 0.012) * -0.5590", 0.01, "(w / 2 - 0.012) * 0.829"], ["(w / 2 - 0.004) * -0.5590", "h2_ * 0.3", "(w / 2 - 0.004) * 0.829"], ["w * -0.2360", "h2_ * 0.62", "w * 0.35"], ["w * -0.1300", "h2_ * 0.88", "w * 0.192"], [0, "h2_ - 0.018", 0.02]], "at": [0, 0, 0], "radius": 0.012, "bend": 0.1, "material": "inner", "levels": [0, 1], "when": "form == 2"},
+  {"shape": "tube", "path": [["(w / 2 - 0.012) * 0.5590", 0.01, "(w / 2 - 0.012) * 0.829"], ["(w / 2 - 0.004) * 0.5590", "h2_ * 0.3", "(w / 2 - 0.004) * 0.829"], ["w * 0.2360", "h2_ * 0.62", "w * 0.35"], ["w * 0.1300", "h2_ * 0.88", "w * 0.192"], [0, "h2_ - 0.018", 0.02]], "at": [0, 0, 0], "radius": 0.012, "bend": 0.1, "material": "inner", "levels": [0, 1], "when": "form == 2"},
+  {"shape": "ball", "size": [0.03], "at": [0, "h2_ - 0.022", 0], "material": "inner", "levels": [0, 0], "when": "form == 2"},
+  {"shape": "puff", "size": ["w * 0.72", 0.09, "w * 0.72"], "at": [0, 0.01, 0], "round": 0.04, "crown": 0.022, "material": "inner", "levels": [0, 1], "when": "form == 2"},
+  {"shape": "cyl", "size": ["w * 0.36", 0.08, "w * 0.36"], "at": [0, 0.01, 0], "material": "inner", "levels": [2, 2], "when": "form == 2"},
+  {"shape": "cyl", "size": [0.014, 0.1, 0.014], "at": [0.03, "yt_ - 0.036", 0.04], "turn": [90, 40, 0], "material": "ivory", "levels": [0, 0], "when": "toy"},
+  {"shape": "ball", "size": [0.019], "at": ["0.03 + -0.0494", "yt_ + 0.017", "0.04 + -0.0204"], "material": "ivory", "levels": [0, 0], "when": "toy"},
+  {"shape": "ball", "size": [0.019], "at": ["0.03 + -0.0280", "yt_ + 0.017", "0.04 + -0.0384"], "material": "ivory", "levels": [0, 0], "when": "toy"},
+  {"shape": "ball", "size": [0.019], "at": ["0.03 + 0.0280", "yt_ + 0.017", "0.04 + 0.0384"], "material": "ivory", "levels": [0, 0], "when": "toy"},
+  {"shape": "ball", "size": [0.019], "at": ["0.03 + 0.0494", "yt_ + 0.017", "0.04 + 0.0204"], "material": "ivory", "levels": [0, 0], "when": "toy"},
+  {"shape": "ball", "size": [0.032], "at": ["-w * 0.16", "yt_ + 0.028", 0.05], "material": "pack_coral", "levels": [0, 0], "when": "toy"}
+ ],
+ "anchors": [
+  {"id": "pet", "kind": "lie", "at": [0, "yt_", 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "inside", "name": {"pt": "Comprimento livre", "en": "Clear length"}, "is": "w - 1.75 * bt_", "unit": "m"}
+ ]
+}

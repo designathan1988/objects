@@ -1,1 +1,155 @@
-{}
+{
+ "city.waterfront": {
+  "lighthouse": [
+   [
+    {
+     "h": 9,
+     "w": 3.6,
+     "bands": 1
+    },
+    "9 m, uma cor"
+   ],
+   [
+    {
+     "h": 14,
+     "w": 4.2,
+     "bands": 3,
+     "band": "safety_yellow",
+     "house": false
+    },
+    "14 m, três faixas"
+   ],
+   [
+    {},
+    "20 m, como vem"
+   ],
+   [
+    {
+     "h": 28,
+     "w": 6,
+     "bands": 7,
+     "band": "lacquer_black"
+    },
+    "28 m, preto e branco"
+   ],
+   [
+    {
+     "h": 38,
+     "w": 7.5,
+     "bands": 5,
+     "band": "sign_blue"
+    },
+    "38 m"
+   ],
+   [
+    {
+     "h": 45,
+     "w": 9,
+     "bands": 9
+    },
+    "45 m, nove faixas"
+   ]
+  ],
+  "container_stack": [
+   [
+    {
+     "w": 6,
+     "h": 2.6,
+     "d": 2.4
+    },
+    "um contêiner de 20 pés"
+   ],
+   [
+    {},
+    "2 x 3 x 3, como vem"
+   ],
+   [
+    {
+     "w": 13,
+     "d": 5,
+     "h": 5.2,
+     "long": "ft40"
+    },
+    "dois de 40 pés, 2 de altura"
+   ],
+   [
+    {
+     "w": 26,
+     "d": 10,
+     "h": 7.8
+    },
+    "26 x 10 m"
+   ],
+   [
+    {
+     "w": 38,
+     "d": 7.6,
+     "h": 10.4,
+     "long": "ft40"
+    },
+    "38 m de 40 pés"
+   ],
+   [
+    {
+     "w": 50,
+     "d": 15,
+     "h": 13
+    },
+    "50 x 15 m"
+   ]
+  ],
+  "port_crane": [
+   [
+    {
+     "h": 18,
+     "reach": 25,
+     "gauge": 14,
+     "w": 16
+    },
+    "25 m de lança"
+   ],
+   [
+    {},
+    "36 m, como vem"
+   ],
+   [
+    {
+     "h": 32,
+     "reach": 45,
+     "gauge": 22,
+     "paint": "signal_orange"
+    },
+    "45 m"
+   ],
+   [
+    {
+     "h": 38,
+     "reach": 50,
+     "gauge": 30.5,
+     "w": 20,
+     "load": false
+    },
+    "50 m, vazio"
+   ],
+   [
+    {
+     "h": 45,
+     "reach": 60,
+     "gauge": 30.5,
+     "w": 26
+    },
+    "60 m"
+   ],
+   [
+    {
+     "h": 45,
+     "reach": 65,
+     "gauge": 31,
+     "w": 27,
+     "paint": "safety_red"
+    },
+    "65 m"
+   ]
+  ]
+ }
+}

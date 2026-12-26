@@ -7806,6 +7806,116 @@
    "picture": "objects/pictures/xray_belt.png"
   },
   {
+   "id": "barber_chair",
+   "name": {
+    "pt": "Cadeira de barbeiro",
+    "en": "Barber chair"
+   },
+   "group": "interior.beauty_pets",
+   "place": "floor",
+   "path": "objects/objects/interior/barber_chair.json",
+   "picture": "objects/pictures/barber_chair.png"
+  },
+  {
+   "id": "grooming_table",
+   "name": {
+    "pt": "Mesa de banho e tosa",
+    "en": "Grooming table"
+   },
+   "group": "interior.beauty_pets",
+   "place": "floor",
+   "path": "objects/objects/interior/grooming_table.json",
+   "picture": "objects/pictures/grooming_table.png"
+  },
+  {
+   "id": "hair_dryer_hood",
+   "name": {
+    "pt": "Secador de coluna",
+    "en": "Hood hair dryer"
+   },
+   "group": "interior.beauty_pets",
+   "place": "floor",
+   "path": "objects/objects/interior/hair_dryer_hood.json",
+   "picture": "objects/pictures/hair_dryer_hood.png"
+  },
+  {
+   "id": "hair_wash",
+   "name": {
+    "pt": "Lavatório de salão",
+    "en": "Hair wash unit"
+   },
+   "group": "interior.beauty_pets",
+   "place": "floor",
+   "path": "objects/objects/interior/hair_wash.json",
+   "picture": "objects/pictures/hair_wash.png"
+  },
+  {
+   "id": "manicure_table",
+   "name": {
+    "pt": "Mesa de manicure",
+    "en": "Manicure table"
+   },
+   "group": "interior.beauty_pets",
+   "place": "floor",
+   "path": "objects/objects/interior/manicure_table.json",
+   "picture": "objects/pictures/manicure_table.png"
+  },
+  {
+   "id": "massage_table",
+   "name": {
+    "pt": "Maca de massagem",
+    "en": "Massage table"
+   },
+   "group": "interior.beauty_pets",
+   "place": "floor",
+   "path": "objects/objects/interior/massage_table.json",
+   "picture": "objects/pictures/massage_table.png"
+  },
+  {
+   "id": "pet_bed",
+   "name": {
+    "pt": "Cama de animal",
+    "en": "Pet bed"
+   },
+   "group": "interior.beauty_pets",
+   "place": "floor",
+   "path": "objects/objects/interior/pet_bed.json",
+   "picture": "objects/pictures/pet_bed.png"
+  },
+  {
+   "id": "pet_cage",
+   "name": {
+    "pt": "Gaiola de animais",
+    "en": "Pet cages"
+   },
+   "group": "interior.beauty_pets",
+   "place": "floor",
+   "path": "objects/objects/interior/pet_cage.json",
+   "picture": "objects/pictures/pet_cage.png"
+  },
+  {
+   "id": "salon_mirror",
+   "name": {
+    "pt": "Bancada de salão",
+    "en": "Styling station"
+   },
+   "group": "interior.beauty_pets",
+   "place": "floor",
+   "path": "objects/objects/interior/salon_mirror.json",
+   "picture": "objects/pictures/salon_mirror.png"
+  },
+  {
+   "id": "scratching_post",
+   "name": {
+    "pt": "Arranhador",
+    "en": "Cat tree"
+   },
+   "group": "interior.beauty_pets",
+   "place": "floor",
+   "path": "objects/objects/interior/scratching_post.json",
+   "picture": "objects/pictures/scratching_post.png"
+  },
+  {
    "id": "ad_column",
    "name": {
     "pt": "Coluna de anúncios",
@@ -10809,6 +10919,39 @@
    "picture": "objects/pictures/windmill.png"
   },
   {
+   "id": "balloon_arch",
+   "name": {
+    "pt": "Arco de balões",
+    "en": "Balloon arch"
+   },
+   "group": "city.events",
+   "place": "ground",
+   "path": "objects/objects/city/balloon_arch.json",
+   "picture": "objects/pictures/balloon_arch.png"
+  },
+  {
+   "id": "bonfire",
+   "name": {
+    "pt": "Fogueira de São João",
+    "en": "São João bonfire"
+   },
+   "group": "city.events",
+   "place": "ground",
+   "path": "objects/objects/city/bonfire.json",
+   "picture": "objects/pictures/bonfire.png"
+  },
+  {
+   "id": "bumper_car_rink",
+   "name": {
+    "pt": "Pista de bate-bate",
+    "en": "Bumper car rink"
+   },
+   "group": "city.events",
+   "place": "ground",
+   "path": "objects/objects/city/bumper_car_rink.json",
+   "picture": "objects/pictures/bumper_car_rink.png"
+  },
+  {
    "id": "carousel",
    "name": {
     "pt": "Carrossel",
@@ -10818,6 +10961,17 @@
    "place": "ground",
    "path": "objects/objects/city/carousel.json",
    "picture": "objects/pictures/carousel.png"
+  },
+  {
+   "id": "christmas_tree",
+   "name": {
+    "pt": "Árvore de Natal",
+    "en": "Christmas tree"
+   },
+   "group": "city.events",
+   "place": "ground",
+   "path": "objects/objects/city/christmas_tree.json",
+   "picture": "objects/pictures/christmas_tree.png"
   },
   {
    "id": "circus_tent",
@@ -10853,6 +11007,61 @@
    "picture": "objects/pictures/ferris_wheel.png"
   },
   {
+   "id": "festive_flags",
+   "name": {
+    "pt": "Bandeirinhas",
+    "en": "Festa junina bunting"
+   },
+   "group": "city.events",
+   "place": "ground",
+   "path": "objects/objects/city/festive_flags.json",
+   "picture": "objects/pictures/festive_flags.png"
+  },
+  {
+   "id": "festive_lights",
+   "name": {
+    "pt": "Luzes festivas",
+    "en": "Festive lights"
+   },
+   "group": "city.events",
+   "place": "ground",
+   "path": "objects/objects/city/festive_lights.json",
+   "picture": "objects/pictures/festive_lights.png"
+  },
+  {
+   "id": "fireworks_stand",
+   "name": {
+    "pt": "Base de fogos",
+    "en": "Fireworks base"
+   },
+   "group": "city.events",
+   "place": "ground",
+   "path": "objects/objects/city/fireworks_stand.json",
+   "picture": "objects/pictures/fireworks_stand.png"
+  },
+  {
+   "id": "giant_screen",
+   "name": {
+    "pt": "Telão",
+    "en": "Giant screen"
+   },
+   "group": "city.events",
+   "place": "ground",
+   "path": "objects/objects/city/giant_screen.json",
+   "picture": "objects/pictures/giant_screen.png"
+  },
+  {
+   "id": "party_table",
+   "name": {
+    "pt": "Mesa de festa",
+    "en": "Party table"
+   },
+   "group": "city.events",
+   "place": "ground",
+   "path": "objects/objects/city/party_table.json",
+   "picture": "objects/pictures/party_table.png"
+  },
+  {
    "id": "roller_coaster_track",
    "name": {
     "pt": "Trilho de montanha-russa",
@@ -10873,6 +11082,17 @@
    "place": "ground",
    "path": "objects/objects/city/tent.json",
    "picture": "objects/pictures/tent.png"
+  },
+  {
+   "id": "ticket_stand",
+   "name": {
+    "pt": "Barraca de ingressos",
+    "en": "Ticket stand"
+   },
+   "group": "city.events",
+   "place": "ground",
+   "path": "objects/objects/city/ticket_stand.json",
+   "picture": "objects/pictures/ticket_stand.png"
   },
   {
    "id": "bonsai",

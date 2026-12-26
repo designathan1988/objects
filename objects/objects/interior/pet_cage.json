@@ -1,0 +1,62 @@
+{
+ "id": "pet_cage",
+ "name": {"pt": "Gaiola de animais", "en": "Pet cages"},
+ "group": "interior.beauty_pets",
+ "place": "floor",
+ "source": "Medidas de mercado: módulos de aço inox de 60 a 90 cm de largura, 60 a 75 cm de fundo e 55 a 75 cm de altura, grade com vãos de até 4 cm, porta com trinco, bandeja de limpeza que corre, comedouro preso à porta, conjunto sobre rodízios",
+ "box": ["w", "h", "d"],
+ "clear": {"front": 0.8},
+ "over": 0.04,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.6, "max": 2.9, "step": 0.001, "default": 1.5, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.75, "max": 2.1, "step": 0.001, "default": 1.5, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.55, "max": 0.85, "step": 0.001, "default": 0.7, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "cell", "name": {"pt": "Largura de cada gaiola", "en": "Width of each cage"}, "type": "length", "unit": "m", "min": 0.5, "max": 1.3, "step": 0.05, "default": 0.72},
+  {"id": "used", "name": {"pt": "Mantas e tigelas", "en": "Blankets and bowls"}, "type": "switch", "default": true},
+  {"id": "metal", "name": {"pt": "Chapa", "en": "Sheet"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed"},
+  {"id": "bars_", "name": {"pt": "Grades", "en": "Bars"}, "type": "material", "kinds": ["metal", "paint"], "default": "chrome"},
+  {"id": "cloth", "name": {"pt": "Mantas", "en": "Blankets"}, "type": "material", "kinds": ["leather", "fabric"], "default": "cloth_sage_light", "when": "used"}
+ ],
+ "let": [
+  {"id": "yb_", "is": "0.12"},
+  {"id": "nc_", "is": "clamp(round((w - 0.04) / cell), 1, 5)"},
+  {"id": "nr_", "is": "clamp(round((h - 0.14) / 0.66), 1, 3)"},
+  {"id": "cw_", "is": "(w - 0.04) / nc_"},
+  {"id": "ch_", "is": "(h - yb_ - 0.02) / nr_"},
+  {"id": "dh_", "is": "ch_ - 0.065"},
+  {"id": "nb_", "is": "min(floor(200 / (nc_ * nr_)), round((cw_ - 0.04) / 0.042))"}
+ ],
+ "parts": [
+  {"shape": "cyl", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": ["0.04", 0.016, "0.04"], "at": ["((k % 2 == 0 ? -1 : 1) * (w / 2 - 0.07)) + ((i % 2 == 0 ? -1 : 1) * 0.013)", "((0.04) - 0.008)", "(k < 2 ? -1 : 1) * (d / 2 - 0.07)"], "count": "(4) * 2", "turn": [0, 0, 90], "round": 0.003, "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}], "size": [0.008, "0.03", 0.008], "at": ["(k % 2 == 0 ? -1 : 1) * (w / 2 - 0.07)", "((0.04) * 1.6)", "(k < 2 ? -1 : 1) * (d / 2 - 0.07)"], "count": 4, "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["0.05", "(0.04) * 2", "0.05"], "at": ["(k % 2 == 0 ? -1 : 1) * (w / 2 - 0.07)", "0", "(k < 2 ? -1 : 1) * (d / 2 - 0.07)"], "count": 4, "material": "plastic_black", "levels": [1, 2]},
+  {"shape": "box", "size": ["w", 0.03, "d"], "at": [0, "yb_ - 0.03", 0], "round": 0.004, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.02, "d"], "at": [0, "h - 0.02", 0], "round": 0.004, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.004", "h - yb_ - 0.02", 0.01], "at": [0, "yb_", "-d / 2 + 0.005"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.016, "h - yb_ - 0.02", "d - 0.012"], "at": ["-w / 2 + 0.02 + cw_ * i + (i == 0 ? -0.012 : i == nc_ ? 0.012 : 0)", "yb_", 0.004], "count": "nc_ + 1", "hide": ["top", "bottom"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.04", 0.014, "d - 0.02"], "at": [0, "yb_ + ch_ * (i + 1) - 0.014", 0], "count": "nr_ - 1", "hide": ["left", "right"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}, {"id": "q", "is": "0"}, {"id": "c_", "is": "k % nc_"}, {"id": "r_", "is": "floor(k / nc_)"}], "size": ["cw_ - 0.03", 0.03, "d - 0.05"], "at": ["(-w / 2 + 0.02 + cw_ * (c_ + 0.5))", "(yb_ + ch_ * r_) + 0.006", 0.018], "count": "nc_ * nr_", "moves": "tray", "round": 0.003, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}, {"id": "q", "is": "0"}, {"id": "c_", "is": "k % nc_"}, {"id": "r_", "is": "floor(k / nc_)"}], "size": [0.12, 0.012, 0.016], "at": ["(-w / 2 + 0.02 + cw_ * (c_ + 0.5))", "(yb_ + ch_ * r_) + 0.018", "d / 2 - 0.0"], "count": "nc_ * nr_", "moves": "tray", "round": 0.003, "material": "bars_", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 4)"}, {"id": "q", "is": "i % 4"}, {"id": "c_", "is": "k % nc_"}, {"id": "r_", "is": "floor(k / nc_)"}], "size": ["q < 2 ? cw_ - 0.03 : 0.013", "q < 2 ? 0.013 : dh_", 0.013], "at": ["(-w / 2 + 0.02 + cw_ * (c_ + 0.5)) + (q < 2 ? 0 : q == 2 ? -1 : 1) * (cw_ / 2 - 0.0215)", "(yb_ + ch_ * r_) + 0.045 + (q == 1 ? dh_ - 0.013 : 0)", "d / 2 - 0.0065"], "count": "4 * nc_ * nr_", "material": "bars_", "levels": [0, 2], "moves": "door"},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / nb_)"}, {"id": "q", "is": "i % nb_"}, {"id": "c_", "is": "k % nc_"}, {"id": "r_", "is": "floor(k / nc_)"}], "size": [0.0065, "dh_ - 0.02", 0.0065], "at": ["(-w / 2 + 0.02 + cw_ * (c_ + 0.5)) + (cw_ - 0.043) * ((q + 1) / (nb_ + 1) - 0.5)", "(yb_ + ch_ * r_) + 0.055", "d / 2 - 0.0065"], "count": "nb_ * nc_ * nr_", "hide": ["top", "bottom"], "material": "bars_", "levels": [0, 1], "moves": "door"},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 2)"}, {"id": "q", "is": "i % 2"}, {"id": "c_", "is": "k % nc_"}, {"id": "r_", "is": "floor(k / nc_)"}], "size": ["cw_ - 0.05", 0.0065, 0.0065], "at": ["(-w / 2 + 0.02 + cw_ * (c_ + 0.5))", "(yb_ + ch_ * r_) + 0.045 + dh_ * (q + 1) / 3", "d / 2 - 0.0135"], "count": "2 * nc_ * nr_", "hide": ["left", "right"], "material": "bars_", "levels": [0, 1], "moves": "door"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}, {"id": "q", "is": "0"}, {"id": "c_", "is": "k % nc_"}, {"id": "r_", "is": "floor(k / nc_)"}], "size": [0.028, 0.07, 0.022], "at": ["(-w / 2 + 0.02 + cw_ * (c_ + 0.5)) + cw_ / 2 - 0.035", "(yb_ + ch_ * r_) + 0.045 + dh_ * 0.45", "d / 2 + 0.004"], "count": "nc_ * nr_", "round": 0.004, "material": "metal", "levels": [0, 1], "moves": "door"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}, {"id": "q", "is": "0"}, {"id": "c_", "is": "k % nc_"}, {"id": "r_", "is": "floor(k / nc_)"}], "size": [0.05, 0.012, 0.012], "at": ["(-w / 2 + 0.02 + cw_ * (c_ + 0.5)) + cw_ / 2 - 0.045", "(yb_ + ch_ * r_) + 0.045 + dh_ * 0.45 + 0.03", "d / 2 + 0.02"], "count": "nc_ * nr_", "round": 0.003, "material": "plastic_black", "levels": [0, 0], "moves": "door"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}, {"id": "q", "is": "0"}, {"id": "c_", "is": "k % nc_"}, {"id": "r_", "is": "floor(k / nc_)"}], "size": [0.09, 0.06, 0.002], "at": ["(-w / 2 + 0.02 + cw_ * (c_ + 0.5)) - cw_ * 0.18", "(yb_ + ch_ * r_) + dh_ * 0.75", "d / 2 + 0.0015"], "count": "nc_ * nr_", "material": "paper_white", "levels": [0, 0], "moves": "door"},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / 2)"}, {"id": "q", "is": "i % 2"}, {"id": "c_", "is": "k % nc_"}, {"id": "r_", "is": "floor(k / nc_)"}], "size": ["0.06 - 0.02 * q", 0.006, 0.001], "at": ["(-w / 2 + 0.02 + cw_ * (c_ + 0.5)) - cw_ * 0.18", "(yb_ + ch_ * r_) + dh_ * 0.75 + 0.04 - 0.016 * q", "d / 2 + 0.003"], "count": "2 * nc_ * nr_", "material": "screen_dark", "levels": [0, 0], "moves": "door"},
+  {"shape": "puff", "let": [{"id": "k", "is": "i"}, {"id": "q", "is": "0"}, {"id": "c_", "is": "k % nc_"}, {"id": "r_", "is": "floor(k / nc_)"}], "size": ["cw_ * 0.62", 0.06, "d * 0.6"], "at": ["(-w / 2 + 0.02 + cw_ * (c_ + 0.5)) - cw_ * 0.1", "(yb_ + ch_ * r_) + 0.036", "-d * 0.1"], "count": "nc_ * nr_", "round": 0.025, "crown": 0.012, "material": "cloth", "levels": [0, 0], "when": "used"},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}, {"id": "q", "is": "0"}, {"id": "c_", "is": "k % nc_"}, {"id": "r_", "is": "floor(k / nc_)"}], "size": ["cw_ * 0.62", 0.06, "d * 0.6"], "at": ["(-w / 2 + 0.02 + cw_ * (c_ + 0.5)) - cw_ * 0.1", "(yb_ + ch_ * r_) + 0.036", "-d * 0.1"], "count": "nc_ * nr_", "material": "cloth", "levels": [1, 1], "when": "used"},
+  {"shape": "lathe", "let": [{"id": "k", "is": "i"}, {"id": "q", "is": "0"}, {"id": "c_", "is": "k % nc_"}, {"id": "r_", "is": "floor(k / nc_)"}], "points": [[0, 0.004], [0.045, 0.004], [0.062, 0.045], [0.068, 0.045], [0.052, 0], [0, 0]], "at": ["(-w / 2 + 0.02 + cw_ * (c_ + 0.5)) + cw_ * 0.34", "(yb_ + ch_ * r_) + 0.036", "d / 2 - 0.12"], "count": "nc_ * nr_", "material": "steel", "levels": [0, 0], "when": "used"}
+ ],
+ "moving": [
+  {"id": "door", "name": {"pt": "Portas", "en": "Doors"}, "kind": "hinge", "axis": [0, 1, 0], "each": "nc_ * nr_", "at": ["-w / 2 + 0.02 + cw_ * (i % nc_) + 0.015", 0, "d / 2 - 0.0065"], "open": -105, "seconds": 0.9},
+  {"id": "tray", "name": {"pt": "Bandejas", "en": "Trays"}, "kind": "slide", "axis": [0, 0, 1], "each": "nc_ * nr_", "open": "d * 0.55", "seconds": 0.9}
+ ],
+ "anchors": [
+  {"id": "pet", "kind": "lie", "at": ["-w / 2 + 0.02 + cw_ * (i % nc_ + 0.5)", "yb_ + ch_ * floor(i / nc_) + 0.1", 0], "face": 0, "count": "nc_ * nr_"},
+  {"id": "keeper", "kind": "stand", "at": [0, 0, "d / 2 + 0.6"], "face": 180}
+ ],
+ "facts": [
+  {"id": "cages", "name": {"pt": "Gaiolas", "en": "Cages"}, "is": "nc_ * nr_", "unit": "count"}
+ ]
+}

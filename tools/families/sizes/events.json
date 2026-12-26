@@ -1,0 +1,141 @@
+{
+ "city.events": {
+  "ferris_wheel": [
+   [
+    {
+     "w": 11,
+     "fence": false
+    },
+    "11 m, sem grade"
+   ],
+   [
+    {
+     "w": 14,
+     "paint": "one"
+    },
+    "14 m, uma cor"
+   ],
+   [
+    {},
+    "18 m, como vem"
+   ],
+   [
+    {
+     "w": 24,
+     "low": 1.4,
+     "cars": 12
+    },
+    "24 m, 12 cabines"
+   ],
+   [
+    {
+     "w": 30,
+     "metal": "lacquer_blue"
+    },
+    "30 m, azul"
+   ],
+   [
+    {
+     "w": 40,
+     "low": 2.4
+    },
+    "40 m"
+   ]
+  ],
+  "circus_tent": [
+   [
+    {
+     "w": 14,
+     "d": 11,
+     "h": 7
+    },
+    "14 x 11 m"
+   ],
+   [
+    {
+     "w": 19,
+     "d": 13,
+     "h": 9,
+     "cloth": "tarp_blue",
+     "second": "tarp_yellow"
+    },
+    "19 x 13 m, azul e amarelo"
+   ],
+   [
+    {},
+    "25 x 17 m, como vem"
+   ],
+   [
+    {
+     "w": 34,
+     "d": 17,
+     "h": 11
+    },
+    "34 x 17 m"
+   ],
+   [
+    {
+     "w": 34,
+     "d": 28,
+     "h": 14,
+     "cloth": "tarp_green"
+    },
+    "34 x 28 m, verde"
+   ],
+   [
+    {
+     "w": 44,
+     "d": 30,
+     "h": 16
+    },
+    "44 x 30 x 16 m"
+   ]
+  ],
+  "tent": [
+   [
+    {
+     "w": 4.2,
+     "d": 4.2,
+     "h": 3.6,
+     "walls": "none"
+    },
+    "4,20 m, aberta"
+   ],
+   [
+    {
+     "walls": "all"
+    },
+    "7,40 m, fechada"
+   ],
+   [
+    {},
+    "7,40 m, como vem"
+   ],
+   [
+    {
+     "w": 13,
+     "d": 7.4
+    },
+    "dois módulos"
+   ],
+   [
+    {
+     "w": 16,
+     "d": 9,
+     "h": 5,
+     "form": "gable",
+     "edge": "tarp_blue"
+    },
+    "16 x 9 m, duas águas"
+   ],
+   [
+    {
+     "w": 22,
+     "d": 16,
+     "h": 6.5
+    },
+    "22 x 16 m"
+   ]
+  ]
+ }
+}

@@ -76,7 +76,7 @@ export function bench(recipe) {
   if (recipe.place === 'opening' && recipe.cut?.d) s.items[0].y = 0.7;
   else if (recipe.place === 'opening') { s.items = [{ id: recipe.id, wall: 0, s: 0 }]; s.follow = true; s.walls = [wall([0, 0, 0], 0, 3, 3, 0.15, 'wall_render', 'wall_paint')] }
   if (recipe.place === 'flight') s.arrive = true;
-  if (recipe.place === 'run') s.items = [{ id: recipe.id, y: recipe.rest === 'ceiling' ? 0.7 : 0, path: /fences|guards/.test(recipe.group) ? [[-3.4, 0], [1.4, 0], [1.4, -2.6]] : [[-1.7, 0], [1.3, 0], [1.3, -1.7]] }];
+  if (recipe.place === 'run') s.items = [{ id: recipe.id, y: recipe.rest === 'ceiling' ? 0.7 : 0, path: /rail|bridges/.test(recipe.group) ? [[-4.6, 0], [0, 0], [4.2, -1.6]] : /fences|guards/.test(recipe.group) ? [[-3.4, 0], [1.4, 0], [1.4, -2.6]] : [[-1.7, 0], [1.3, 0], [1.3, -1.7]] }];
   s.against = recipe.against ?? { facade: 'outside', wall: 'inside' }[recipe.place]; s.deep = typeof recipe.mount === 'undefined'; if (typeof recipe.mount === 'number') s.items[0].y = recipe.mount;
   return s;
 }
