@@ -6,7 +6,6 @@ import math
 from facade import S, wide_of
 from lib import *
 
-M = "Medidas de mercado: "
 PAINT = lambda id, pt, en, d, when=None: stuff(id, pt, en, d, "paint metal", when)
 rad, deg = math.radians, math.degrees
 co, si = (lambda a: math.cos(rad(a))), (lambda a: math.sin(rad(a)))
@@ -167,8 +166,8 @@ def catch_car():
 def crown():
     """At the top: a gallery with its rail, FREE FALL on two sides and a star on the others, ribs of bulbs that close in a ball under a flag, floodlights."""
     out = [lathe([[0.4, -0.14], [1.66, -0.1], [1.7, 0.0], [1.7, 0.06], [0.3, 0.06]], [0, "ht", 0], "trim", MID), box("tw + 0.1", 0.9, "tw + 0.1", [0, "ht + 0.06", 0], "metal", FAR)]
-    out += ringed(10, "k * 36", "1.62", [bar(0.02, [[0, 0.05, 0], [0, 0.6, 0]], [0, 0, 0], "metal", NEAR), strip(0.6, 0.12, [0, -0.08, 0.085], ["bulbs_warm", "bulbs_red"], MID, pick="k")], y="ht")
-    out += [lathe([[1.6, 0.58], [1.64, 0.58], [1.64, 0.62], [1.6, 0.62]], [0, "ht", 0], "metal", MID), prism(0.16, ngon(1.7, 8, 22.5), [0, "ht", 0], "trim", FAR, turn=[90, 0, 0])]
+    out += ringed(10, "k * 36", "1.62", [bar(0.02, [[0, 0.05, 0], [0, 0.32, 0]], [0, 0, 0], "metal", NEAR), strip(0.6, 0.12, [0, -0.08, 0.085], ["bulbs_warm", "bulbs_red"], MID, pick="k")], y="ht")
+    out += [lathe([[1.6, 0.3], [1.64, 0.3], [1.64, 0.34], [1.6, 0.34]], [0, "ht", 0], "metal", MID), prism(0.16, ngon(1.7, 8, 22.5), [0, "ht", 0], "trim", FAR, turn=[90, 0, 0])]
     # the name, on boards that lean out a little
     lines = ringed(2, "k * 180", "1.24", [prism(0.08, [[-1.32, 0], [1.32, 0], [1.32, 2.12, 0, 0.16], [-1.32, 2.12]], [0, 0.35, 0], "letters", ALL), prism(0.05, [[-1.4, -0.08], [1.4, -0.08], [1.4, 2.18, 0, 0.16], [-1.4, 2.18]], [0, 0.35, -0.05], "trim", MID), strip(2.52, 0.12, [0, 0.38, 0.055], "bulbs_red", MID), box(0.44, 0.76, 0.03, ["(j % 4 - 1.5) * 0.59", "j < 4 ? 1.58 : 0.6", 0.06], "enamel_cream", FAR, count=8, hide="back top bottom"), *lamps("FREE", 1.56, 0.065, "seat"), *lamps("FALL", 0.58, 0.065, "seat")], y="ht")
     star = [[round((0.62 if q % 2 == 0 else 0.26) * co(90 + q * 36), 4), round((0.62 if q % 2 == 0 else 0.26) * si(90 + q * 36), 4)] for q in range(10)]
@@ -238,7 +237,7 @@ def booth():
 # ------------------------------------------------------------------ the whole
 FIXED = dict(rail="steel_brushed", board="enamel_cream", letters="enamel_night", pad="plastic_black", plate="galvanised", tubes="galvanised")  # the colours that are no parameter, under their working names
 SUMS = dict(tw="clamp(h * 0.036, 1.4, 2)", ri="tw * 0.7071 + 0.28", n_="n_seats", tn="360 / n_", rg="max(ri + 0.42, n_ * 0.72 / 6.2832)", rd="max(w / 2 - 2.05, rg + 2)", dk="1.05", y0="dk + 0.75", ys="dk + 0.97", ht="h - 6.05", ns="round((ht - y0) / 6.2)", sh="(ht - y0) / ns", travel="ht - 0.75 - 0.3 - (ys + 1.62)", nf="max(2, round(travel * 0.38 / 2.6))", fh="travel * 0.38 / nf",
-            nb="2 * round(3.1416 * rd / 2)", tb="360 / nb", nt="round(dk / 0.17) - 1", rim="floor(2 * (rg + 1) * tan(tn / 2) / 0.12 - 0.3) * 0.12", vmax="sqrt(4.84 + 8.167 * travel)", down="(vmax - 2.2) / 9.8 + (vmax - 2.2) / 7", beat="travel / 2.2 + down")
+            nb="2 * round(3.1416 * rd / 2)", tb="360 / nb", nt="round(dk / 0.17) - 1", rim="floor(2 * (rg + 1) * tan(tn / 2) / 0.12 - 0.3) * 0.12", rise="3", rest_="2.5", vmax="sqrt(rise * rise + 19.6 * travel * 0.6)", stop_="(vmax * vmax - rise * rise) / (2 * travel * 0.4)", beat="travel / rise + rest_ + (vmax - rise) * (1 / 9.8 + 1 / stop_)")
 
 
 def ride():
@@ -246,11 +245,11 @@ def ride():
     a = "(i * tn)"
     parts = flat_list([tower(), gondola(), ringed("n_", "k * tn", "rg", harness(), y="ys", id="hold"), catch_car(), crown(), deck_, booth()])
     swap = lambda m: [swap(q) for q in m] if isinstance(m, list) else FIXED.get(m, m)
-    return recipe("drop_tower", "Drop tower", M + "torres de parque itinerante têm cerca de 40 m e 12 lugares; as fixas vão de 25 a mais de 100 m, com 12 a 40 lugares; sobem por cabo a 2 ou 3 m/s, caem livres e são freadas por ímãs no terço de baixo", ["2 * rd + 4.1", "h", "2 * rd + 4.1"],
+    return recipe("drop_tower", "Drop tower", "Market sizes: travelling towers are about 40 m high with 12 seats; fixed ones run from 25 to over 100 m with 12 to 40 seats; they rise by cable at 2 to 4 m/s, rest, fall free over some 60 % of the way and are braked by magnets", ["2 * rd + 4.1", "h", "2 * rd + 4.1"],
         [length("w", "Diâmetro da área", "Diameter of the ground", 13.6, 12.5, 19, "r"), length("h", "Altura", "Height", 40, 25, 60, "y"), count("n_seats", "Lugares na gôndola", "Seats in the ring", 12, 12, 24), switch("lit", "Luzes", "Lights", True),
          PAINT("metal", "Torre", "Tower", "enamel_purple"), PAINT("seat", "Gôndola", "Gondola", "enamel_orange"), PAINT("trim", "Segunda cor", "Second colour", "enamel_yellow"), PAINT("guard", "Travas de ombro", "Shoulder harness", "enamel_red"), PAINT("panel", "Saia do tablado", "Deck skirt", "enamel_purple")],
         [{**p, "material": swap(p["material"])} for p in parts], SUMS, over=0.12, loose=True, clear=dict(front=2),
-        moving=[dict(id="drop", name=two("Subir e cair", "Rise and drop"), kind="track", axis=[1, 0, 0], at=[0, 0, 0], start=0, span=0.02, path=[[0, 0, 0], [0, "travel", 0], [0, 0, 0]], open="2 * travel", seconds="beat", loop=True, fall=True, level=True),
+        moving=[dict(id="drop", name=two("Subir e cair", "Rise and drop"), kind="track", axis=[1, 0, 0], at=[0, 0, 0], start=0, span=0.02, path=[[0, 0, 0], [0, "travel", 0], [0, 0, 0]], open="2 * travel", seconds="beat", loop=True, fall=True, level=True, slow="rise", hold="rest_", brake="stop_"),
                 dict(id="hold", name=two("Travas", "Harnesses"), kind="hinge", each="n_", axis=[f"cos{a}", 0, f"0 - sin{a}"], on="drop", at=[f"(rg + 0.04) * sin{a}", "ys + 0.92", f"(rg + 0.04) * cos{a}"], open=-78, seconds=1.4, say=dict(pt=["Abrir travas", "Travar"], en=["Release", "Lock"])), opening],
         lights=[dict(at=["(rd - 0.5) * sin(i * 90 + 11)", "dk + 2.8", "(rd - 0.5) * cos(i * 90 + 11)"], count=4, lumens=3600, kelvin=3000, when="lit"), dict(at=[0, "ht + 0.4", "4.2 * cos(i * 180)"], count=2, lumens=3500, kelvin=3000, when="lit"), dict(at=["(rg + 1.6) * sin(i * 180 + 30)", "ys + 0.6", "(rg + 1.6) * cos(i * 180 + 30)"], moves="drop", count=2, lumens=1800, kelvin=4200, when="lit")],
         anchors=[anchor("ride", "sit", [f"(rg + 0.26) * sin{a}", "ys", f"(rg + 0.26) * cos{a}"], a, count="n_"), anchor("way_in", "stand", [0, "dk", "rd - 0.7"], 180), anchor("operator", "hand", [f"(rd + 0.5) * sin({CAB} * tb)", "dk + 1", f"(rd + 0.5) * cos({CAB} * tb)"], f"{CAB} * tb + 180")],

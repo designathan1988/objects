@@ -1,1 +1,1 @@
-{"chair_swing": {"shot": {"azimuth": 20, "raise": 8, "margin": 1.0, "open": {"spin": 0.12, "fly": 1}}}}
+{"chair_swing": {"shot": {"azimuth": 20, "raise": 5, "margin": 1.0, "open": {"spin": 0.12, "fly": 1, "lift": 1, "lift_a": 1, "lean": 1, "wander": 0.62}}}}

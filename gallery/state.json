@@ -1,6 +1,10 @@
 {
  "redo": {
-  "chair_swing": "cadeiras em toda a volta e coroa que sobe"
+  "chair_swing": "cadeiras em toda a volta e coroa que sobe",
+  "round_up": "braço que levanta a roda inteira",
+  "carousel": "refeito a partir de fotos",
+  "ferris_wheel": "refeita a partir de fotos",
+  "bumper_car_rink": "refeita a partir de fotos"
  },
  "review": []
 }

@@ -3,7 +3,7 @@
  "name": {"pt": "Torre de queda livre", "en": "Drop tower"},
  "group": "city.rides",
  "place": "ground",
- "source": "Medidas de mercado: torres de parque itinerante têm cerca de 40 m e 12 lugares; as fixas vão de 25 a mais de 100 m, com 12 a 40 lugares; sobem por cabo a 2 ou 3 m/s, caem livres e são freadas por ímãs no terço de baixo",
+ "source": "Market sizes: travelling towers are about 40 m high with 12 seats; fixed ones run from 25 to over 100 m with 12 to 40 seats; they rise by cable at 2 to 4 m/s, rest, fall free over some 60 % of the way and are braked by magnets",
  "box": ["2 * rd + 4.1", "h", "2 * rd + 4.1"],
  "clear": {"front": 2},
  "over": 0.12,
@@ -39,9 +39,11 @@
   {"id": "tb", "is": "360 / nb"},
   {"id": "nt", "is": "round(dk / 0.17) - 1"},
   {"id": "rim", "is": "floor(2 * (rg + 1) * tan(tn / 2) / 0.12 - 0.3) * 0.12"},
-  {"id": "vmax", "is": "sqrt(4.84 + 8.167 * travel)"},
-  {"id": "down", "is": "(vmax - 2.2) / 9.8 + (vmax - 2.2) / 7"},
-  {"id": "beat", "is": "travel / 2.2 + down"}
+  {"id": "rise", "is": "3"},
+  {"id": "rest_", "is": "2.5"},
+  {"id": "vmax", "is": "sqrt(rise * rise + 19.6 * travel * 0.6)"},
+  {"id": "stop_", "is": "(vmax * vmax - rise * rise) / (2 * travel * 0.4)"},
+  {"id": "beat", "is": "travel / rise + rest_ + (vmax - rise) * (1 / 9.8 + 1 / stop_)"}
  ],
  "parts": [
   {"shape": "box", "size": [0.2, "ht - 0.3", 0.2], "at": ["(i % 2 == 0 ? -1 : 1) * (tw / 2)", 0.3, "(i < 2 ? -1 : 1) * (tw / 2)"], "count": 4, "hide": ["top", "bottom"], "material": "metal", "levels": [0, 2]},
@@ -105,9 +107,9 @@
   {"shape": "box", "let": [{"id": "k", "is": "i"}, {"id": "a_", "is": "k * 90"}, {"id": "sa", "is": "sin(a_)"}, {"id": "ca", "is": "cos(a_)"}], "size": [0.3, 0.24, 0.22], "at": ["(tw / 2 + 0.36) * sa", "ht - 0.75 + (0.1)", "(tw / 2 + 0.36) * ca"], "material": "steel", "levels": [0, 0], "turn": [0, "a_", 0], "count": 4},
   {"shape": "lathe", "points": [[0.4, -0.14], [1.66, -0.1], [1.7, 0.0], [1.7, 0.06], [0.3, 0.06]], "at": [0, "ht", 0], "material": "trim", "levels": [0, 1]},
   {"shape": "box", "size": ["tw + 0.1", 0.9, "tw + 0.1"], "at": [0, "ht + 0.06", 0], "material": "metal", "levels": [2, 2]},
-  {"shape": "tube", "let": [{"id": "k", "is": "i"}, {"id": "a_", "is": "k * 36"}, {"id": "sa", "is": "sin(a_)"}, {"id": "ca", "is": "cos(a_)"}], "path": [[0, 0.05, 0], [0, 0.6, 0]], "at": ["(1.62) * sa", "ht + (0)", "(1.62) * ca"], "radius": 0.02, "section": "square", "material": "metal", "levels": [0, 0], "turn": [0, "a_", 0], "count": 10},
+  {"shape": "tube", "let": [{"id": "k", "is": "i"}, {"id": "a_", "is": "k * 36"}, {"id": "sa", "is": "sin(a_)"}, {"id": "ca", "is": "cos(a_)"}], "path": [[0, 0.05, 0], [0, 0.32, 0]], "at": ["(1.62) * sa", "ht + (0)", "(1.62) * ca"], "radius": 0.02, "section": "square", "material": "metal", "levels": [0, 0], "turn": [0, "a_", 0], "count": 10},
   {"shape": "prism", "let": [{"id": "k", "is": "i"}, {"id": "a_", "is": "k * 36"}, {"id": "sa", "is": "sin(a_)"}, {"id": "ca", "is": "cos(a_)"}], "size": [0.03], "points": [[-0.06, -0.06], [0.54, -0.06], [0.54, 0.06], [-0.06, 0.06]], "at": ["(1.62 + 0.085) * sa + (-0.24) * ca", "ht + (-0.02)", "(1.62 + 0.085) * ca - (-0.24) * sa"], "fit": true, "when": "lit", "pick": "k", "material": ["bulbs_warm", "bulbs_red"], "levels": [0, 1], "turn": [0, "a_", 0], "count": 10},
-  {"shape": "lathe", "points": [[1.6, 0.58], [1.64, 0.58], [1.64, 0.62], [1.6, 0.62]], "at": [0, "ht", 0], "material": "metal", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[1.6, 0.3], [1.64, 0.3], [1.64, 0.34], [1.6, 0.34]], "at": [0, "ht", 0], "material": "metal", "levels": [0, 1]},
   {"shape": "prism", "size": [0.16], "points": [[1.5706, 0.6506], [0.6506, 1.5706], [-0.6506, 1.5706], [-1.5706, 0.6506], [-1.5706, -0.6506], [-0.6506, -1.5706], [0.6506, -1.5706], [1.5706, -0.6506]], "at": [0, "ht", 0], "turn": [90, 0, 0], "material": "trim", "levels": [2, 2]},
   {"shape": "prism", "let": [{"id": "k", "is": "i"}, {"id": "a_", "is": "k * 180"}, {"id": "sa", "is": "sin(a_)"}, {"id": "ca", "is": "cos(a_)"}], "size": [0.08], "points": [[-1.32, 0], [1.32, 0], [1.32, 2.12, 0, 0.16], [-1.32, 2.12]], "at": ["(1.24) * sa", "ht + (0.35)", "(1.24) * ca"], "material": "enamel_night", "levels": [0, 2], "turn": [0, "a_", 0], "count": 2},
   {"shape": "prism", "let": [{"id": "k", "is": "i"}, {"id": "a_", "is": "k * 180"}, {"id": "sa", "is": "sin(a_)"}, {"id": "ca", "is": "cos(a_)"}], "size": [0.05], "points": [[-1.4, -0.08], [1.4, -0.08], [1.4, 2.18, 0, 0.16], [-1.4, 2.18]], "at": ["(1.24 + -0.05) * sa", "ht + (0.35)", "(1.24 + -0.05) * ca"], "material": "trim", "levels": [0, 1], "turn": [0, "a_", 0], "count": 2},
@@ -252,7 +254,7 @@
   {"shape": "box", "let": [{"id": "k", "is": "i"}, {"id": "a_", "is": "(nb - 2) * tb"}, {"id": "sa", "is": "sin(a_)"}, {"id": "ca", "is": "cos(a_)"}], "size": [1.5, 1.2, 1.3], "at": ["(rd + 0.72) * sa", "dk + (0.9)", "(rd + 0.72) * ca"], "material": "glass_smoke", "levels": [2, 2], "turn": [0, "a_", 0], "count": 1}
  ],
  "moving": [
-  {"id": "drop", "name": {"pt": "Subir e cair", "en": "Rise and drop"}, "kind": "track", "axis": [1, 0, 0], "at": [0, 0, 0], "start": 0, "span": 0.02, "path": [[0, 0, 0], [0, "travel", 0], [0, 0, 0]], "open": "2 * travel", "seconds": "beat", "loop": true, "fall": true, "level": true},
+  {"id": "drop", "name": {"pt": "Subir e cair", "en": "Rise and drop"}, "kind": "track", "axis": [1, 0, 0], "at": [0, 0, 0], "start": 0, "span": 0.02, "path": [[0, 0, 0], [0, "travel", 0], [0, 0, 0]], "open": "2 * travel", "seconds": "beat", "loop": true, "fall": true, "level": true, "slow": "rise", "hold": "rest_", "brake": "stop_"},
   {"id": "hold", "name": {"pt": "Travas", "en": "Harnesses"}, "kind": "hinge", "each": "n_", "axis": ["cos(i * tn)", 0, "0 - sin(i * tn)"], "on": "drop", "at": ["(rg + 0.04) * sin(i * tn)", "ys + 0.92", "(rg + 0.04) * cos(i * tn)"], "open": -78, "seconds": 1.4, "say": {"pt": ["Abrir travas", "Travar"], "en": ["Release", "Lock"]}},
   {"id": "gate", "name": {"pt": "Portões", "en": "Gates"}, "kind": "hinge", "each": 2, "axis": [0, 1, 0], "at": ["((rd - 0.1) * cos(tb / 2)) * sin((i == 0 ? 0 : 2) * tb) - ((2 * rd * sin(tb / 2)) - 0.32) / 2 * cos((i == 0 ? 0 : 2) * tb)", 0, "((rd - 0.1) * cos(tb / 2)) * cos((i == 0 ? 0 : 2) * tb) + ((2 * rd * sin(tb / 2)) - 0.32) / 2 * sin((i == 0 ? 0 : 2) * tb)"], "open": 86, "seconds": 1.4}
  ],

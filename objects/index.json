@@ -11166,6 +11166,17 @@
    "picture": "objects/pictures/mexican_hat.png"
   },
   {
+   "id": "music_express",
+   "name": {
+    "pt": "Expresso musical",
+    "en": "Music express"
+   },
+   "group": "city.rides",
+   "place": "ground",
+   "path": "objects/objects/city/music_express.json",
+   "picture": "objects/pictures/music_express.png"
+  },
+  {
    "id": "roller_coaster_track",
    "name": {
     "pt": "Montanha-russa",

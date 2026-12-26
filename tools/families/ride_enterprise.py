@@ -168,10 +168,10 @@ deck = [
     box(2.7, "dk / 2", 0.4, [4.4, 0, "zf + 0.32"], "tread_bright", MID, hide="bottom"), box(2.7, 0.012, 0.05, [4.4, "dk / 2 - 0.004", "zf + 0.49"], "enamel_yellow", NEAR), side_view(1.3, [["zf + 0.1", 0], ["zf + 0.55 + dk * 4", 0], ["zf + 0.55 + dk * 4", 0.008], ["zf + 0.1", "dk - 0.004"]], -1.2, "tread_bright", MID)]
 BAR = lambda bars, top=0.98, low=0.14: [[f"sl * {R4((q // 2 + 0.5) / bars - 0.5)}", low if (q + 1) // 2 % 2 == 0 else top, 0] for q in range(2 * bars)]
 fence_bay = [
-    rod(0.012, BAR(9), "metal", lv=NEAR), rod(0.014, BAR(5), "metal", lv=[1, 1], sides=3), rod(0.026, [["0 - sl / 2", 1.04, 0], ["sl / 2", 1.04, 0]], "pb", lv=MID), rod(0.016, [["0 - sl / 2", 0.12, 0], ["sl / 2", 0.12, 0]], "metal", lv=NEAR), box("sl", 0.5, 0.02, [0, 0.45, 0], "pb", FAR, hide="top bottom left right"),
+    rod(0.012, BAR(8), "metal", lv=NEAR), rod(0.014, BAR(5), "metal", lv=[1, 1], sides=3), rod(0.026, [["0 - sl / 2", 1.04, 0], ["sl / 2", 1.04, 0]], "pb", lv=MID), rod(0.016, [["0 - sl / 2", 0.12, 0], ["sl / 2", 0.12, 0]], "metal", lv=NEAR), box("sl", 0.5, 0.02, [0, 0.45, 0], "pb", FAR, hide="top bottom left right"),
     box(0.09, 1.12, 0.09, ["0 - sl / 2", 0, 0], "metal", MID, hide="bottom"), box(0.12, 0.48, 0.02, ["0 - sl / 2", 0.5, 0.056], "bulbs_red", MID, fit=True, when="lit", hide="back left right top bottom"), box(0.15, 0.03, 0.15, ["0 - sl / 2", 1.12, 0], "pa", NEAR)]
 runs = [("0 - rf + 1", "zf", -1.9, "zf", 3), (-0.5, "zf", 3.1, "zf", 2), (5.7, "zf", "rf - 1", "zf", 1), ("rf - 1", "zf", "rf", "zf - 1", 1), ("rf", "zf - 1", "rf", 0, 6), ("0 - rf", 0, "0 - rf", "zf - 1", 6), ("0 - rf", "zf - 1", "1 - rf", "zf", 1)]
-leaf = lambda way, long: [rod(0.012, [[way * (0.06 + (long - 0.12) * (q // 2) / 7), 0.14 if (q + 1) // 2 % 2 == 0 else 0.98, 0] for q in range(16)], "enamel_yellow", lv=NEAR), rod(0.022, [[way * 0.03, 0.1, 0], [way * long, 0.1, 0], [way * long, 1.02, 0], [way * 0.03, 1.02, 0], [way * 0.03, 0.1, 0]], "enamel_yellow"), box(0.5, 0.24, 0.05, [way * long / 2, 0.5, 0], "pa", MID)]
+leaf = lambda way, long, text: [rod(0.012, [[way * (0.06 + (long - 0.12) * (q // 2) / 7), 0.14 if (q + 1) // 2 % 2 == 0 else 0.98, 0] for q in range(16)], "enamel_yellow", lv=NEAR), rod(0.022, [[way * 0.03, 0.1, 0], [way * long, 0.1, 0], [way * long, 1.02, 0], [way * 0.03, 1.02, 0], [way * 0.03, 0.1, 0]], "enamel_yellow"), box(0.5, 0.24, 0.05, [way * long / 2, 0.5, 0], "pa", MID), word(text, 0.092, [way * long / 2, 0.575, 0.028], "enamel_cream", r=0.09, lv=NEAR, sides=3)]
 GATES = [(3.12, 1, 1.24, "Entrada, folha esquerda", "Way in, left leaf"), (5.68, -1, 1.24, "Entrada, folha direita", "Way in, right leaf"), (-1.88, 1, 1.32, "Saída", "Way out")]
 
 
@@ -183,7 +183,7 @@ def lintel(text, x, wide):
 
 fences = on("fence", [
     ring(10, "99 + k * 18", f"rf * {co(9)}", "dk", [{**p, "let": lets(sl=f"2 * rf * {si(9)}") + p.get("let", [])} for p in fence_bay]), *[row(many, x0, z0, x1, z1, "dk", fence_bay) for x0, z0, x1, z1, many in runs],
-    *[{**p, "moves": f"gate{q}"} for q, (x, way, long, _, _) in enumerate(GATES) for p in flat_list([{**p, "at": [f"{x} + {p['at'][0]}", f"dk + {p['at'][1]}", "zf"]} for p in leaf(way, long)])],
+    *[{**p, "moves": f"gate{q}"} for q, (x, way, long, _, _) in enumerate(GATES) for p in flat_list([{**p, "at": [f"{x} + {p['at'][0]}", f"dk + {p['at'][1]}", f"zf + {p['at'][2]}" if p["at"][2] else "zf"]} for p in flat_list(leaf(way, long, "EXIT" if q == 2 else "ENTER"))])],
     lintel("ENTER", 4.4, 2.6), lintel("EXIT", -1.2, 1.4)])
 
 # the operator's cabin: eight sides, glass above, a domed roof
@@ -213,7 +213,7 @@ sign = [
         prism(0.14, [[-2.4, -0.36], [2.3, -0.36], [2.55, 0.0], [2.3, 0.44], [-2.4, 0.44], [-2.2, 0.04]], [0, 0, 0.14], "pa", ALL, round=0.014), prism(0.02, [[-2.18, -0.26], [2.24, -0.26], [2.42, 0.0], [2.24, 0.34], [-2.18, 0.34], [-2.04, 0.04]], [0, 0, 0.22], "enamel_cream", MID), word("ENTERPRISE", 0.42, [0.06, -0.17, 0.245], "enamel_blue", r=0.095),
         bulbs([[-2.26, -0.31, 0.2], [2.2, -0.31, 0.2]], "right"), bulbs([[-2.26, 0.39, 0.2], [2.2, 0.39, 0.2]], "right")])]]
 
-ride = recipe("enterprise", "Enterprise", "Medidas de mercado: roda de 15 m com 20 gôndolas para 2 pessoas, 18,4 m de altura com a lança erguida, terreno de 21,7 x 18,4 m, lança que gira até 90 graus, cerca de 13 voltas por minuto", ["w", "h", "dd"],
+ride = recipe("enterprise", "Enterprise", "Market sizes: wheel of 15 m with 20 gondolas for 2 people, 18.4 m high with the boom raised, plot of 21.7 x 18.4 m, boom that turns up to 90 degrees, about 13 turns per minute", ["w", "h", "dd"],
     [length("w", "Largura com a grade", "Width with its fence", 19, 16.5, 20.6, "r"), length("h", "Altura da placa", "Height of the sign", 6.4, 5.9, 8, "y"), choice("paint", "Cores das gôndolas", "Gondola colours", "many", ("many", "Várias", "Several"), ("one", "Uma só", "One")), PAINT("one_", "Gôndolas", "Gondolas", "enamel_turquoise", "paint == 1"), PAINT("hull", "Corpo das gôndolas", "Gondola bodies", "silver_lacquer"), PAINT("metal", "Roda e grade", "Wheel and rails", "lacquer_white"), PAINT("boom", "Lança", "Boom", "enamel_blue"), PAINT("pa", "Placas", "Signs", "enamel_red"), PAINT("pb", "Placas, segunda cor", "Signs, second colour", "enamel_blue"), switch("lit", "Lâmpadas", "Bulbs", True), switch("fence", "Grade em volta", "Fence round it", True)],
     [shift(pit, deck, fences, cabin, [mast(x, z) for x, z in MASTS], sign), turned("boom", shift(girder, board)), turned("ram", shift(barrel)), turned("rod_", shift(plunger)),
      turned("spin", shift(hub, tie(0.45, 0.03), tie(0.75, 0.03), circle_("0.95 + (rc - 0.95) * 0.69", f"{chord(0.69, False)[1]} + 0.05", "up", "bulbs_white", n=60), circle_("0.95 + (rc - 0.95) * 0.37", f"{chord(0.37, False)[1]} + 0.05", "up", "bulbs_pink", n=48))),

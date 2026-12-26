@@ -1,0 +1,49 @@
+{
+ "city.rides": {
+  "star_flyer": [
+   [
+    {
+     "h": 40,
+     "pairs": 12
+    },
+    "40 m, 12 pairs"
+   ],
+   [
+    {
+     "h": 45,
+     "pairs": 14,
+     "pa": "enamel_red",
+     "pb": "enamel_cream",
+     "low": "enamel_red",
+     "seat": "enamel_red"
+    },
+    "45 m, red and cream"
+   ],
+   [
+    {},
+    "50 m, 16 pairs, as it comes"
+   ],
+   [
+    {
+     "h": 55,
+     "metal": "enamel_purple",
+     "brace": "enamel_yellow"
+    },
+    "55 m, purple"
+   ],
+   [
+    {
+     "h": 62,
+     "lit": false
+    },
+    "62 m, without its bulbs"
+   ],
+   [
+    {
+     "h": 70
+    },
+    "70 m"
+   ]
+  ]
+ }
+}

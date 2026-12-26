@@ -30,14 +30,14 @@ def bulbs(path, face, m="bulbs_warm", rows=1, lv=MID, **k):
     return part("tube", m, lv, (0, 0, 0), points=grown, path=path, fit=True, when="lit", **k)
 
 
-def word(text, cap, at, m, r=0.075, lv=MID, **k):
+def word(text, cap, at, m, r=0.075, lv=MID, sides=4, **k):
     """A word in raised letters, its middle at `at`."""
     out, x = [], -(wide_of(text.replace(" ", "")) + 0.55 * text.count(" ")) / 2
     for c in text:
         if c == " ":
             x += 0.55
             continue
-        out += [rod(cap * r, [[R4(cap * (x + a)), R4(cap * b), 0] for a, b in line], m, at, lv, **k) for line in S[c][1]]
+        out += [rod(cap * r, [[R4(cap * (x + a)), R4(cap * b), 0] for a, b in line], m, at, lv, sides, **k) for line in S[c][1]]
         x += S[c][0] + 0.3
     return out
 
@@ -195,17 +195,17 @@ posts = leaning("bt", [
 # ------------------------------------------------------------------ the painted ceiling and its ribs of lamps
 fan = lambda r0, r1, long, less, grow=0.0: [[f"0 - ({r0} * tn - {less})", grow], [f"{r0} * tn - {less}", grow], [f"{r1} * tn - {less}", f"{long} - {grow}"], [f"0 - ({r1} * tn - {less})", f"{long} - {grow}"]]
 line = lambda pts, z, r=0.013: rod(r, [[*q, 0] for q in pts + pts[:1]], "fair_gold", [0, 0, z], NEAR, 3)
-OY, SY = "(lb - 1.26)", "(la * 0.6)"
+OY, SY = "(lb - 1.12)", "(la * 0.6)"
 
 
 def field(r0, r1, long, mid, sx, sy, n, lv):
     """One field of the ceiling: its scrolls are printed on it, one ornament to the metre, with the middle of one under the picture at height `mid`."""
-    return prism(0.03, [[f"0.5 - {r0} * tn", f"0.5 - {mid}"], [f"0.5 + {r0} * tn", f"0.5 - {mid}"], [f"0.5 + {r1} * tn", f"0.5 + {long} - {mid}"], [f"0.5 - {r1} * tn", f"0.5 + {long} - {mid}"]], [-0.5, f"{mid} - 0.5", 0], "pc", lv, fit=True, holes=[hole(n, sx, sy, 0.5, 0.5)])
+    return prism(0.03, [[f"0.5 - {r0} * tn", f"0.5 - {mid}"], [f"0.5 + {r0} * tn", f"0.5 - {mid}"], [f"0.5 + {r1} * tn", f"0.5 + {long} - {mid}"], [f"0.5 - {r1} * tn", f"0.5 + {long} - {mid}"]], [-0.5, f"{mid} - 0.5", 0], "pa", lv, fit=True, holes=[hole(n, sx, sy, 0.5, 0.5)])
 
 
 line = lambda pts, z, r=0.013: rod(r, [[*q, 0] for q in pts + pts[:1]], "fair_gold", [0, 0, z], NEAR, 3)
 short = leaning("ta", [field("rh", "rm", "la", SY, 0.33, 0.25, 16, NEAR), field("rh", "rm", "la", SY, 0.33, 0.25, 8, [1, 1]), picture(0.33, 0.25, SY, 0.004, "k + 1"), framed(0.34, 0.26, SY, 0.02, r=0.024, n=16, lv=NEAR)])
-long_ = leaning("tb", [field("rm", "rb", "lb", OY, 0.62, 0.37, 20, NEAR), field("rm", "rb", "lb", OY, 0.62, 0.37, 8, [1, 1]), picture(0.62, 0.37, OY, 0.004, "k + 2"), framed(0.635, 0.385, OY, 0.02, r=0.034, n=18, lv=NEAR)])
+long_ = leaning("tb", [field("rm", "rb", "lb", OY, 0.94, 0.56, 24, NEAR), field("rm", "rb", "lb", OY, 0.94, 0.56, 10, [1, 1]), picture(0.94, 0.56, OY, 0.004, "k + 2"), framed(0.96, 0.58, OY, 0.02, r=0.045, n=22, lv=NEAR)])
 WAVE = [("rh", "rm", "yh", "ym", u, o) for u, o in ((0, 0.05), (0.35, 0.13), (0.7, 0.13))] + [("rm", "rb", "ym", "yb", u, o) for u, o in ((0.04, 0.08), (0.24, 0.13), (0.45, 0.2), (0.72, 0.13), (0.985, 0.07))]
 RIB = [[0, f"{y0} + ({y1} - {y0}) * {u} - {o}", f"({r0} + ({r1} - {r0}) * {u}) * cf"] for r0, r1, y0, y1, u, o in WAVE]
 ribs = [part("tube", "pb", MID, (0, 0, 0), points=[[-0.11, -0.03], [0.11, -0.03], [0.11, 0.2], [-0.11, 0.2]], path=RIB), bulbs(RIB, "down")]
@@ -326,10 +326,10 @@ gate_sign = ring(1, "0", "rf * cos(gin)", "dk", [
     prism(0.1, [[-1.75, -0.12], [1.75, -0.12], *[[x, y] for x, y in HEAD[::-1]]], [0, 2.72, 0], "fair_gold", MID), prism(0.05, [[-1.69, -0.06], [1.69, -0.06], *[[x * 0.965, y - 0.055] for x, y in HEAD[::-1]]], [0, 2.72, 0.05], "pc", ALL), prism(0.05, [[-1.69, -0.06], [1.69, -0.06], *[[x * 0.965, y - 0.055] for x, y in HEAD[::-1]]], [0, 2.72, -0.05], "pc", MID),
     bulbs([[R4(x * 0.93), R4(2.72 + y - 0.13), 0.04] for x, y in HEAD], "right"), bulbs([[-1.62, 2.74, 0.04], [1.62, 2.74, 0.04]], "right"), word("FLYING", 0.31, [0, 3.22, 0.085], "opal_lit"), word("CHAIRS", 0.31, [0, 2.8, 0.085], "opal_lit")])
 
-LEAN = 12  # how far the crown leans while it runs
+LEAN = 17  # how far the crown leans while it runs
 
-swing = recipe("chair_swing", "Flying chairs", "Market sizes: rotating chain swing for 40 to 56 people, 18 to 20 m in diameter at rest and 21 to 22 m with the chairs in the air, 9 to 10 m high, crown of 11 to 13 m that rises 2.5 to 3.5 m and leans while it turns, chair of 50 cm at 55 cm above the floor on four chains, one turn in 6 to 7 s", ["w", "top_", "w"],
-    [length("w", "Diâmetro com a grade", "Diameter with its fence", 22.4, 19.5, 26, "r"), length("h", "Altura parado", "Height standing", 9.8, 9, 12, "y", at=["0", "h", "0"]), length("rise", "Subida da coroa", "Rise of the crown", 3, 2, 3.5), count("rows", "Fileiras de cadeiras", "Rings of chairs", 3, 1, 3), PAINT("pa", "Painéis e coluna", "Boards and column", "scroll_ivory"), PAINT("pb", "Nervuras e colar", "Ribs and collar", "enamel_red"), PAINT("pc", "Fundo das pinturas", "Ground of the paintings", "panel_scroll_blue"), stuff("seat", "Assentos", "Seats", "enamel_orange", "paint plastic"), PAINT("metal", "Grade", "Fence rails", "lacquer_white"), switch("lit", "Lâmpadas", "Bulbs", True), switch("fence", "Grade em volta", "Fence round it", True)],
+swing = recipe("chair_swing", "Flying chairs", "Market sizes: rotating chain swing for 40 to 56 people, 18 to 20 m in diameter at rest and 21 to 22 m with the chairs in the air, 9 to 10 m high, crown of 11 to 13 m that rises 2.5 to 4 m and leans while it turns, chair of 50 cm at 55 cm above the floor on four chains, one turn in 6 to 7 s", ["w", "top_", "w"],
+    [length("w", "Diâmetro com a grade", "Diameter with its fence", 22.4, 19.5, 26, "r"), length("h", "Altura parado", "Height standing", 9.8, 9, 12, "y", at=["0", "h", "0"]), length("rise", "Subida da coroa", "Rise of the crown", 3.5, 2.5, 4), count("rows", "Fileiras de cadeiras", "Rings of chairs", 3, 1, 3), PAINT("pa", "Painéis e coluna", "Boards and column", "scroll_ivory"), PAINT("pb", "Nervuras e colar", "Ribs and collar", "enamel_red"), PAINT("pc", "Fundo das pinturas", "Ground of the paintings", "panel_scroll_blue"), stuff("seat", "Assentos", "Seats", "enamel_orange", "paint plastic"), PAINT("metal", "Grade", "Fence rails", "lacquer_white"), switch("lit", "Lâmpadas", "Bulbs", True), switch("fence", "Grade em volta", "Fence round it", True)],
     [deck, fences(), gate_sign, cabin, ring(8, "k * 45", 1.77, "dk + 2.2", skirt), E8([bulbs([[0, 0.13, -0.05], [0, 0.93, -0.444]], "up")], 1.77 * C8, "dk + 2.2", True), E8([bulbs([[-0.75, 0.0, 0.0], [0.75, 0.0, 0.0]], "right", rows=2)], 1.76, "dk + 2.2"),
      tier(1.26, "y1", "tc", ["enamel_pink", "enamel_turquoise"]), tier(1.16, "y1 + tc", "tc", ["enamel_turquoise", "enamel_pink"]), drum(1.31, "y1 + tc - 0.05", 0.1, "pb", ALL), drum(1.36, "y1 - 0.05", 0.12, "fair_gold", MID), telescope,
      rides_on("spin", collar, roof), bay(boards, "rb", "yb"), bay(posts, "rb * cf", "yb", True), bay(short, "rh", "yh"), bay(long_, "rm", "ym"), bay(ribs, 0, 0, True), bay([box("2 * rm * tn", 0.12, 0.1, [0, -0.07, 0], "pb", MID, hide="top left right")], "rm", "ym"), chairs],

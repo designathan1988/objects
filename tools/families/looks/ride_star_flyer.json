@@ -1,0 +1,16 @@
+{
+ "star_flyer": {
+  "shot": {
+   "azimuth": 14,
+   "raise": 4,
+   "width": 1050,
+   "height": 1400,
+   "open": {
+    "spin": 0.1,
+    "rise": 0.7,
+    "fly": 1,
+    "weight": 0.7
+   }
+  }
+ }
+}

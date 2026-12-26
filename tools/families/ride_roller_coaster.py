@@ -11,7 +11,7 @@ from parts import on
 M = "Market sizes: "
 PAINT = lambda id, pt, en, d, when=None: stuff(id, pt, en, d, "paint metal", when)
 co, si = (lambda a: math.cos(math.radians(a))), (lambda a: math.sin(math.radians(a)))
-S = {**LETTERS_, "M": (0.86, [[[0, 0], [0, 1]], [[0.86, 0], [0.86, 1]], [[0.07, 0.93], [0.43, 0.24], [0.79, 0.93]]]), "X": (0.66, [[[0, 0], [0.66, 1]], [[0, 1], [0.66, 0]]])}
+S = {**LETTERS_, "N": (0.68, [[[0, 0], [0, 1]], [[0.05, 0.96], [0.63, 0.04]], [[0.68, 0], [0.68, 1]]]), "M": (0.86, [[[0, 0], [0, 1]], [[0.86, 0], [0.86, 1]], [[0.07, 0.93], [0.43, 0.24], [0.79, 0.93]]]), "X": (0.66, [[[0, 0], [0.66, 1]], [[0, 1], [0.66, 0]]])}
 two_ = "(i % 2 == 0 ? -1 : 1)"  # the first copy of a pair, then the second
 r4 = lambda x: f"{x:.4f}".rstrip("0").rstrip(".") if abs(x) > 5e-5 else "0"
 swept = lambda outline, path, at, m, lv=NEAR, **k: part("tube", m, lv, at, points=outline, path=path, **k)  # an outline (side, up) led along a path
