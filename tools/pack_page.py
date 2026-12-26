@@ -1,5 +1,5 @@
 """Gathers what the studio page loads into dist/page, with its index at the root, ready for any plain web host.
-Recipes go in one file for each group and the pictures of the list on one sheet for each group; only the textures some recipe can use go along.
+Recipes go in some files for each kind and the pictures of the list on one sheet for each group; only the textures some recipe can use go along.
 Usage: python tools/pack_page.py"""
 import json, os, shutil
 from PIL import Image
@@ -21,7 +21,7 @@ os.remove(out("studio", "js", "shots.js"))  # the photographer stays at home
 shutil.copy(at("studio/style.css"), out("studio/style.css"))
 shutil.copy(at("objects/materials.json"), out("objects/materials.json"))
 
-index, groups, cards = json.load(open(at("objects/index.json"), encoding="utf8")), {}, set()
+index, groups, cards, bundles = json.load(open(at("objects/index.json"), encoding="utf8")), {}, set(), {}
 for o in index["objects"]:
     groups.setdefault(o["group"], []).append(o)
 for group, objects in groups.items():
@@ -31,9 +31,19 @@ for group, objects in groups.items():
         texts[o["id"]] = open(at(o["path"]), encoding="utf8").read()
         cards |= {p["picture"] for part in ("parts", "corner", "end") for p in json.loads(texts[o["id"]]).get(part) or [] if "picture" in p}
         sheet.paste(Image.open(at(o["picture"])).convert("RGBA").resize((SIDE, SIDE), Image.LANCZOS), (k % COLUMNS * SIDE, k // COLUMNS * SIDE))
-        o["path"], o["picture"] = f"objects/recipes/{group}.json#{o['id']}", f"objects/sheets/{group}.webp#{k},{COLUMNS},{rows}"
-    json.dump(texts, open(out("objects", "recipes", f"{group}.json"), "w", encoding="utf8"), ensure_ascii=False, indent=0)
+        o["picture"] = f"objects/sheets/{group}.webp#{k},{COLUMNS},{rows}"
+    kind, weight = group.split(".")[0], sum(map(len, texts.values()))  # small groups of a kind share a file: a host may take 512 files at most
+    bins = bundles.setdefault(kind, []); home = next((b for b in bins if b[0] + weight < 900_000), None)
+    if home is None:
+        bins.append(home := [0, {}])
+    home[0] += weight; home[1].update(texts)
     sheet.save(out("objects", "sheets", f"{group}.webp"), quality=86, method=4)
+for kind, bins in bundles.items():
+    for k, (_, texts) in enumerate(bins):
+        json.dump(texts, open(out("objects", "recipes", f"{kind}_{k}.json"), "w", encoding="utf8"), ensure_ascii=False, indent=0)
+        for o in index["objects"]:
+            if o["id"] in texts:
+                o["path"] = f"objects/recipes/{kind}_{k}.json#{o['id']}"
 json.dump(index, open(out("objects/index.json"), "w", encoding="utf8"), ensure_ascii=False, indent=0)
 
 book = open(at("objects/materials.json"), encoding="utf8").read()
@@ -44,3 +54,4 @@ for name in sorted(os.listdir(at("objects/textures"))):
             Image.open(at("objects/textures", name)).save(out("objects/textures", name), quality=80, optimize=True, progressive=False)
 files = [os.path.join(p, f) for p, _, fs in os.walk(OUT) for f in fs]
 print(len(files), "files,", round(sum(os.path.getsize(f) for f in files) / 1e6, 1), "MB in dist/page")
+assert len(files) <= 512, "more files than the host takes in one page"
