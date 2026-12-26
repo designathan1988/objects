@@ -872,7 +872,8 @@ static func _clipped(all: PackedFloat64Array, loop: Array[int]) -> PackedInt32Ar
 	while loop.size() > 3: # what is left is flat
 		out.append_array([loop[0], loop[1], loop[2]])
 		loop.remove_at(1)
-	out.append_array([loop[0], loop[1], loop[2]])
+	if loop.size() == 3: # an outline drawn together to a line has no face
+		out.append_array([loop[0], loop[1], loop[2]])
 	return PackedInt32Array(out)
 
 
