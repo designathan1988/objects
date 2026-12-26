@@ -136,7 +136,7 @@ static func as_dictionary(p: ObjectRecipe.Part) -> Dictionary:
 	return {
 		"part": c.part, "copy": p.copy, "shape": c.shape, "size": f.size, "at": p.at, "turn": p.turn, "round": f.rounding,
 		"material": p.material, "levels": c.levels, "points": f.points, "path": f.path, "holes": f.holes, "radius": f.radius, "bend": f.bend,
-		"sag": f.sag, "thick": f.thick, "sweep": f.sweep, "taper": f.taper, "bow": f.bow, "crown": f.crown, "seam": f.seam, "oval": f.oval, "moves": c.moves,
+		"sag": f.sag, "thick": f.thick, "sweep": f.sweep, "taper": f.taper, "bow": f.bow, "crown": f.crown, "seam": f.seam, "oval": f.oval, "folds": f.folds, "square": f.square, "cup": f.cup, "steps": f.steps, "around": f.around, "twist": f.twist, "moves": c.moves,
 		"of": c.of, "picture": c.picture, "section": c.section, "grain": c.grain, "hide": c.hide, "joined": c.joined, "fit": c.fit,
 		"flat": c.flat, "faces": c.faces, "today": c.today, "label": {"material": p.label_material, "at": f.label_at},
 	}

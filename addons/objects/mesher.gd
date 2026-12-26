@@ -152,6 +152,7 @@ func _drawn(p: ObjectRecipe.Part, level: int) -> Array[_Skin]:
 		&"prism": _prism(p, level)
 		&"lathe": _lathe(p, level)
 		&"tube": _tube(p, level)
+		&"skin": _body(p, level)
 		&"sheet": _sheet(p, level)
 		_: _card(p)
 	_close()
@@ -1089,6 +1090,81 @@ func _flat_face(faces: PackedInt32Array, onwards: bool) -> void:
 			_tri(_n + faces[k], _n + faces[k + 1], _n + faces[k + 2])
 		else:
 			_tri(_n + faces[k], _n + faces[k + 2], _n + faces[k + 1])
+
+
+# ---------------------------------------------------------------- skin
+
+## A smooth body through rings: every point looks out along the cross of the two ways over the surface.
+func _body(p: ObjectRecipe.Part, level: int) -> void:
+	var f: ObjectRecipe.Form = p.form
+	var body: ObjectRecipe.Skinned = ObjectRecipe.skinned(f, level)
+	var n: int = body.sides
+	if n == 0:
+		return
+	var many: int = int(body.rows.size() / float(ObjectRecipe.SKIN_ROW))
+	var folds: int = ObjectRecipe.skin_folds(f)
+	var at: PackedFloat64Array = PackedFloat64Array()
+	var about: float = 0.0
+	for r: int in many:
+		var row: int = r * ObjectRecipe.SKIN_ROW
+		about = maxf(about, (body.rows[row + 12] + (body.rows[row + 13] + body.rows[row + 14]) / 2.0) / 2.0)
+		for i: int in n:
+			at.append_array(ObjectRecipe.on_skin(f, body.rows, row, i / float(n) * TAU, folds))
+	var level_grain: bool = p.common.grain == &"x"
+	_room(many * (n + 1) + 2 * (n + 1), 2 * (many - 1) * n + 2 * n)
+	var first: int = _n
+	for r: int in many:
+		var row: int = r * ObjectRecipe.SKIN_ROW
+		var way: Vector3 = Vector3(body.rows[row + 9], body.rows[row + 10], body.rows[row + 11])
+		for i: int in n + 1:
+			var k: int = i % n
+			var a: int = (mini(many - 1, r + 1) * n + k) * 3
+			var b: int = (maxi(0, r - 1) * n + k) * 3
+			var c: int = (r * n + (k + 1) % n) * 3
+			var d: int = (r * n + (k + n - 1) % n) * 3
+			var s0: float = at[a] - at[b]
+			var s1: float = at[a + 1] - at[b + 1]
+			var s2: float = at[a + 2] - at[b + 2]
+			var t0: float = at[c] - at[d]
+			var t1: float = at[c + 1] - at[d + 1]
+			var t2: float = at[c + 2] - at[d + 2]
+			var x: float = s1 * t2 - s2 * t1
+			var y: float = s2 * t0 - s0 * t2
+			var z: float = s0 * t1 - s1 * t0
+			var l: float = sqrt(x * x + y * y + z * z)
+			var turn: float = k / float(n) * TAU
+			var out: Vector3 = Vector3(x / l, y / l, z / l) if l > 1e-14 else Vector3(body.rows[row + 3], body.rows[row + 4], body.rows[row + 5]) * cos(turn) + Vector3(body.rows[row + 6], body.rows[row + 7], body.rows[row + 8]) * sin(turn)
+			var q: int = (r * n + k) * 3
+			var u: float = body.rows[row + 16]
+			var v: float = i / float(n) * TAU * about
+			var along: Vector3 = _along(way, out)
+			if level_grain:
+				_put(Vector3(at[q], at[q + 1], at[q + 2]), out, v, u, out.cross(along) * -1.0, 1.0)
+			else:
+				_put(Vector3(at[q], at[q + 1], at[q + 2]), out, u, v, along, -1.0)
+	for r: int in many - 1:
+		for i: int in n:
+			var k: int = first + r * (n + 1) + i
+			_quad(k, k + n + 1, k + n + 2, k + 1)
+	for top: int in 2: # round their middle: a line with folds is no plain polygon
+		if p.common.hide.has("top" if top == 1 else "bottom"):
+			continue
+		var r: int = (many - 1) * top
+		var row: int = r * ObjectRecipe.SKIN_ROW
+		var way: Vector3 = Vector3(body.rows[row + 9], body.rows[row + 10], body.rows[row + 11]) * (1.0 if top == 1 else -1.0)
+		var t: Vector3 = Vector3(body.rows[row + 3], body.rows[row + 4], body.rows[row + 5])
+		var on: float = 1.0 if way.cross(t).dot(Vector3(body.rows[row + 6], body.rows[row + 7], body.rows[row + 8])) >= 0.0 else -1.0
+		var c: int = _n
+		for i: int in n:
+			var turn: float = i / float(n) * TAU
+			var q: int = (r * n + i) * 3
+			_put(Vector3(at[q], at[q + 1], at[q + 2]), way, body.rows[row + 12] * cos(turn), body.rows[row + 13] * sin(turn), t, on)
+		_put(Vector3(body.rows[row], body.rows[row + 1], body.rows[row + 2]), way, 0.0, 0.0, t, on)
+		for i: int in n:
+			if top == 1:
+				_tri(c + n, c + (i + 1) % n, c + i)
+			else:
+				_tri(c + n, c + i, c + (i + 1) % n)
 
 
 # ---------------------------------------------------------------- tube

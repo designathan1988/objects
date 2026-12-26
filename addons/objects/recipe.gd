@@ -6,10 +6,10 @@ extends RefCounted
 ## GDScript has no exceptions: a call that cannot be answered gives an empty list and says why in `fault`.
 
 const MOST_COPIES: int = 512
-const SHAPES: Array[StringName] = [&"box", &"cyl", &"ball", &"puff", &"prism", &"lathe", &"tube", &"sheet", &"card"]
+const SHAPES: Array[StringName] = [&"box", &"cyl", &"ball", &"puff", &"prism", &"lathe", &"tube", &"sheet", &"card", &"skin"]
 ## A straight longer than this is built in stretches.
 const LONGEST_STRAIGHT: float = 10.0
-const _NUMBERS: Array[StringName] = [&"radius", &"bend", &"sag", &"thick", &"sweep", &"taper", &"bow", &"crown", &"seam", &"oval"]
+const _NUMBERS: Array[StringName] = [&"radius", &"bend", &"sag", &"thick", &"sweep", &"taper", &"bow", &"crown", &"seam", &"oval", &"folds", &"square", &"cup", &"steps", &"around", &"twist"]
 const _PLACED: int = 6 # a row of numbers begins with a part's place and turn; what follows is its form
 
 
@@ -69,6 +69,13 @@ class Form extends RefCounted:
 	var bow: float = 0.0
 	var seam: float = 0.0
 	var oval: float = 1.0 # a lathe drawn wider or narrower along x
+	# Of a skin: its folds, how square it is, how far its sides bend forward, its rows from ring to ring, its sides and its twist.
+	var folds: float = 0.0
+	var square: float = 0.0
+	var cup: float = 0.0
+	var steps: float = 4.0
+	var around: float = NAN
+	var twist: float = 0.0
 
 	func labelled() -> bool:
 		return label_at.size() == 4 and label_at[2] > label_at[0] and label_at[3] > label_at[1]
@@ -540,6 +547,12 @@ static func _formed(plan: _Plan, row: PackedFloat64Array, form: PackedFloat64Arr
 			&"bow": f.bow = x
 			&"seam": f.seam = x
 			&"oval": f.oval = x
+			&"folds": f.folds = x
+			&"square": f.square = x
+			&"cup": f.cup = x
+			&"steps": f.steps = x
+			&"around": f.around = x
+			&"twist": f.twist = x
 	return f
 
 
@@ -1160,6 +1173,11 @@ static func corners(p: Part) -> PackedFloat64Array:
 					for y: float in [-r, r]:
 						for z: float in [-r, r]:
 							local.append_array([q[0] + x, q[1] + y, q[2] + z])
+		&"skin": # its outer line, without the folds
+			var body: Skinned = skinned(f)
+			for row: int in range(0, body.rows.size(), SKIN_ROW):
+				for a: int in 16:
+					local.append_array(on_skin(f, body.rows, row, a * PI / 8.0, 0))
 		&"sheet":
 			if p.common.flat:
 				_panel_corners(f, local)
@@ -1268,9 +1286,151 @@ static func triangles(p: Part, level: int = 0) -> int:
 			var path: PackedFloat64Array = bent(f.path, f.bend, level)
 			var n: int = tube_sides(p, level)
 			return 2 * n * (int(path.size() / 3.0) - 1) + (0 if ring(path) else 2 * (n - 2))
+		&"skin":
+			var body: Skinned = skinned(f, level)
+			var hide: PackedStringArray = p.common.hide
+			return 2 * body.sides * (int(body.rows.size() / float(SKIN_ROW)) - 1) + body.sides * (int(not hide.has("bottom")) + int(not hide.has("top")))
 		&"sheet":
 			return ([12, 4, 2] if p.common.flat else [192, 16, 2])[level]
 	return 2
+
+
+## The numbers of a row of a skin: its middle, the way across, the way to the front and the way on, half its width, how far it stands out
+## in front and behind, how deep its folds go, and how far along it lies.
+const SKIN_ROW: int = 17
+
+
+class Skinned extends RefCounted:
+	var sides: int = 0
+	var rows: PackedFloat64Array = PackedFloat64Array()
+
+
+static func skin_folds(f: Form) -> int:
+	return maxi(0, int(_rounded(f.folds)))
+
+
+## A smooth closed body through rings: recipe.py `skinned`.
+static func skinned(f: Form, level: int = 0) -> Skinned:
+	var out: Skinned = Skinned.new()
+	var m: int = f.path.size()
+	if m < 2 or f.points.size() != m:
+		return out
+	var steps: int = clampi(int(_rounded(f.steps)), 1, 8)
+	var v: Array[PackedFloat64Array] = []
+	var wide: float = -INF
+	for i: int in m:
+		var o: PackedFloat64Array = f.points[i].duplicate()
+		var _error: int = o.resize(4)
+		var q: PackedFloat64Array = f.path[i]
+		v.append(PackedFloat64Array([q[0], q[1], q[2], o[0], o[1], o[2] if o[2] > 0.0 else o[1], o[3]]))
+		wide = maxf(wide, maxf(v[i][3], maxf(v[i][4], v[i][5])))
+	var h: PackedFloat64Array = PackedFloat64Array()
+	for i: int in m - 1:
+		var sum: float = 0.0
+		for k: int in 6:
+			sum += (v[i + 1][k] - v[i][k]) * (v[i + 1][k] - v[i][k])
+		var _full: bool = h.append(maxf(1e-6, sqrt(sqrt(sum))))
+	var slope: Array[PackedFloat64Array] = []
+	for i: int in m:
+		var s: PackedFloat64Array = PackedFloat64Array()
+		var j: int = 0 if i == 0 else m - 2
+		for k: int in 7:
+			var x: float = (v[j + 1][k] - v[j][k]) / h[j]
+			if i > 0 and i < m - 1:
+				x = ((v[i][k] - v[i - 1][k]) / h[i - 1] * h[i] + (v[i + 1][k] - v[i][k]) / h[i] * h[i - 1]) / (h[i - 1] + h[i])
+			var _full: bool = s.append(x)
+		slope.append(s)
+	var way: PackedFloat64Array = PackedFloat64Array([0.0, 1.0, 0.0])
+	for i: int in m - 1:
+		var d: PackedFloat64Array = PackedFloat64Array([v[i + 1][0] - v[i][0], v[i + 1][1] - v[i][1], v[i + 1][2] - v[i][2]])
+		if _over(d, 1e-9):
+			way = d
+			break
+	var front: PackedFloat64Array = PackedFloat64Array()
+	var last: PackedFloat64Array = PackedFloat64Array()
+	var run: float = 0.0
+	var at: int = 0
+	var stride: int = 1 if level == 0 else (steps + 1) >> 1 if level == 1 else steps
+	for i: int in m - 1:
+		for j: int in steps + (1 if i == m - 2 else 0):
+			var u: float = j / float(steps)
+			var a: float = 2.0 * u * u * u - 3.0 * u * u + 1.0
+			var b: float = (u * u * u - 2.0 * u * u + u) * h[i]
+			var c: float = 3.0 * u * u - 2.0 * u * u * u
+			var e: float = (u * u * u - u * u) * h[i]
+			var q: PackedFloat64Array = PackedFloat64Array()
+			for k: int in 7:
+				var _full: bool = q.append(a * v[i][k] + b * slope[i][k] + c * v[i + 1][k] + e * slope[i + 1][k])
+			a = 6.0 * u * u - 6.0 * u
+			b = (3.0 * u * u - 4.0 * u + 1.0) * h[i]
+			e = (3.0 * u * u - 2.0 * u) * h[i]
+			var d: PackedFloat64Array = PackedFloat64Array()
+			for k: int in 3:
+				var _full: bool = d.append(a * v[i][k] + b * slope[i][k] - a * v[i + 1][k] + e * slope[i + 1][k])
+			if _over(d, 1e-9):
+				way = d
+			if front.is_empty():
+				front = PackedFloat64Array([0.0, 1.0, 0.0]) if absf(way[2]) > 0.9 else PackedFloat64Array([0.0, 0.0, 1.0])
+			var on: float = _dot(front, way)
+			var lies: PackedFloat64Array = PackedFloat64Array([front[0] - way[0] * on, front[1] - way[1] * on, front[2] - way[2] * on])
+			if _over(lies, 1e-6):
+				front = lies
+			if not last.is_empty():
+				run += sqrt((q[0] - last[0]) * (q[0] - last[0]) + (q[1] - last[1]) * (q[1] - last[1]) + (q[2] - last[2]) * (q[2] - last[2]))
+			last = q
+			if at % steps % stride == 0:
+				out.rows.append_array([q[0], q[1], q[2], way[1] * front[2] - way[2] * front[1], way[2] * front[0] - way[0] * front[2], way[0] * front[1] - way[1] * front[0],
+					front[0], front[1], front[2], way[0], way[1], way[2], maxf(0.0004, q[3]), maxf(0.0004, q[4]), maxf(0.0004, q[5]), clampf(q[6], 0.0, 0.95), run])
+			at += 1
+	var twist: float = deg_to_rad(f.twist)
+	if twist != 0.0 and run > 0.0:
+		for row: int in range(0, out.rows.size(), SKIN_ROW):
+			var c: float = cos(twist * out.rows[row + 16] / run)
+			var e: float = sin(twist * out.rows[row + 16] / run)
+			for k: int in range(row + 3, row + 6):
+				var a: float = out.rows[k]
+				out.rows[k] = a * c + out.rows[k + 3] * e
+				out.rows[k + 3] = out.rows[k + 3] * c - a * e
+	var n: int = clampi(int(_rounded(f.around)), 4, 64) if not is_nan(f.around) else clampi(ceili(70.0 * sqrt(maxf(wide, 0.0)) - 1e-9), 8, 32)
+	var folds: int = skin_folds(f)
+	if level == 2:
+		n = maxi(4, n >> 2)
+	elif folds > 0:
+		var each: int = folds * (4 if level == 0 else 2)
+		n = each * maxi(1, ceili((float(n) if level == 0 else n / 2.0) / each - 1e-9))
+	elif level == 1:
+		n = maxi(6, n >> 1)
+	out.sides = n
+	return out
+
+
+## Whether three numbers are longer than `least`; if so they are made one long.
+static func _over(d: PackedFloat64Array, least: float) -> bool:
+	var l: float = sqrt(_dot(d, d))
+	if l <= least:
+		return false
+	for k: int in 3:
+		d[k] /= l
+	return true
+
+
+## The point of a skin's row at `turn` (radians): 0 across, a quarter in front.
+static func on_skin(f: Form, rows: PackedFloat64Array, row: int, turn: float, folds: int) -> PackedFloat64Array:
+	var c: float = cos(turn)
+	var s: float = sin(turn)
+	if absf(c) < 1e-9:
+		c = 0.0
+	if absf(s) < 1e-9:
+		s = 0.0
+	var deep: float = 1.0 - rows[row + 15] * (0.5 - 0.5 * cos(folds * turn)) if folds > 0 else 1.0
+	var square: float = clampf(f.square, 0.0, 1.0)
+	if square > 0.0:
+		var e: float = 1.0 - 0.75 * square
+		c = signf(c) * pow(absf(c), e)
+		s = signf(s) * pow(absf(s), e)
+	var x: float = rows[row + 12] * c * deep
+	var z: float = (rows[row + 13] if s >= 0.0 else rows[row + 14]) * s * deep + f.cup * rows[row + 12] * c * c
+	return PackedFloat64Array([rows[row] + rows[row + 3] * x + rows[row + 6] * z, rows[row + 1] + rows[row + 4] * x + rows[row + 7] * z, rows[row + 2] + rows[row + 5] * x + rows[row + 8] * z])
 
 
 static func _count(line: PackedFloat64Array) -> int:
