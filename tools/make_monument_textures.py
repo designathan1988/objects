@@ -33,7 +33,7 @@ def cut(rng, low, high, whole=S):
     return np.array(out) * whole / sum(out)
 
 
-def masonry(name, tile, tall, wide, joint, wear, seed, tone=0.12, hue=0.05, stain=0.45, pits=0.004, wander=0.0045, mortar=0.5, rock="rock", courses=True, streak=2.5, face=0.55, lean=0.010, even=0.0, big=0.035, equal=0, shade=0.0, rust=(1.0, 1.0, 1.0), broad=(60, 420), small=1.0, top=0.0):
+def masonry(name, tile, tall, wide, joint, wear, seed, tone=0.12, hue=0.05, stain=0.45, pits=0.004, wander=0.0045, mortar=0.5, rock="rock", courses=True, streak=2.5, face=0.55, lean=0.010, even=0.0, big=0.035, equal=0, shade=0.0, rust=(1.0, 1.0, 1.0), broad=(60, 420), small=1.0, top=0.0, runs=0.0):
     """`tile`: metres of the picture; `tall`, `wide`: the blocks, least and most; `joint`, `wear`: half the joint and the worn edge beside it, in metres; `mortar`: how light the joint is beside the stone."""
     if ONLY and name not in ONLY:
         return
@@ -77,7 +77,19 @@ def masonry(name, tile, tall, wide, joint, wear, seed, tone=0.12, hue=0.05, stai
     old = 0.55 * band(rng, *broad, streak) / max(small, 0.6) + 0.3 * small * band(rng, 20, 120, streak) + 0.22 * rough + 0.14 * fine + 0.3 * (grey - 1)
     if top:  # rain stands on the upper edge of a course and runs down from it
         old += top * np.exp(-(y - edges[r]) / rows[r] / (0.35 + 0.16 * band(rng, 30, 140, 3)).clip(0.08, 1)) - 0.25 * top
-    dark = (stain * soft(old, 0.25, 1.5))[..., None]
+    dark = stain * soft(old, 0.25, 1.5)
+    if runs:  # what the rain has carried down from the cornice, which stands on the upper edge of the picture: streaks of many widths, dark above and thinning
+        g, f1 = np.zeros((S, S)), np.fft.fftfreq(S)
+        noise = lambda wide: (lambda a: (a - a.mean()) / a.std())(np.fft.ifft(np.fft.fft(rng.standard_normal(S)) * np.exp(-2 * (np.pi * wide * P) ** 2 * f1 ** 2)).real)
+        yy, col = np.mgrid[0:S, 0:S]
+        col = np.int64(col + 0.012 * P * band(rng, 40, 200, 3)) % S
+        for wide, share, low, high in ((0.022, 0.5, 0.3, 1.5), (0.05, 0.6, 0.3, 2.4), (0.12, 0.6, 0.4, 2.9), (0.30, 0.55, 0.3, 2.2)):
+            n1, n2 = noise(wide), noise(wide * 1.4)
+            long = low + (high - low) * soft(n2, -1.2, 1.6)
+            v = np.clip(1 - yy / P / long[col], 0, 1)
+            g = np.maximum(g, share * soft(n1[col] + 0.16 * rough + 0.12 * fine, 0.35, 1.1) * v ** 0.8)
+        dark = np.maximum(dark, runs * g * (1 + 0.10 * rough))
+    dark = np.clip(dark, 0, 0.9)[..., None]
     c *= (1 - dark * (2 - np.array(rust))) * (1 + 0.12 * soft(-old, 0.6, 1.6))[..., None]
     spots = soft(band(rng, 6, 26) + 0.4 * band(rng, 60, 300), 1.9, 2.5) * 0.5
     c = c * (1 - 0.35 * spots)[..., None] + np.array([1.35, 1.32, 1.12]) * (0.35 * spots)[..., None]
@@ -114,7 +126,7 @@ def save(name, c, n, rough, ao):
 
 if __name__ == "__main__":
     masonry("monument_ashlar", 3.6, (0.27, 0.42), (0.42, 0.95), 0.005, 0.020, 5, even=0.75)        # Bodiam: squared stone, no two courses alike
-    masonry("monument_blocks", 4.0, (0.30, 0.37), (0.42, 0.78), 0.005, 0.024, 11, tone=0.12, hue=0.022, stain=0.40, pits=0.007, wander=0.003, even=0.45, broad=(150, 900), small=0.45, streak=3.2)  # Chichen Itza: level courses, broad stains that run down over several of them
+    masonry("monument_blocks", 4.0, (0.30, 0.37), (0.42, 0.78), 0.005, 0.024, 11, tone=0.12, hue=0.022, stain=0.16, pits=0.007, wander=0.003, even=0.0, broad=(150, 900), small=0.45, streak=2.0, runs=1.15)  # Chichen Itza: level courses, and streaks that run down from the cornice at the upper edge
     masonry("monument_cornice", 2.0, (0.5, 0.5), (0.20, 0.42), 0.006, 0.026, 23, tone=0.12, hue=0.022, stain=0.72, pits=0.007, wander=0.003, even=0.3, equal=4, top=2.6, small=0.6, streak=3.0)  # upright stones of half a metre, black where the rain stands on them
     masonry("monument_long", 4.0, (4, 4), (0.75, 1.6), 0.004, 0.018, 29, tone=0.07, hue=0.015, stain=0.35, pits=0.006, courses=False, streak=1.0, even=0.6)  # long plain stones, no level joint: steps, sills, smooth walls
     masonry("monument_brick", 1.3, (0.064, 0.066), (0.20, 0.29), 0.0045, 0.006, 31, tone=0.20, hue=0.05, stain=0.30, pits=0.002, wander=0.0016, mortar=1.2, face=0.4, lean=0.012, even=0.7, big=0.007)  # thin old bricks in pale lime

@@ -123,7 +123,8 @@ def verge(side):
 LOBE = [(t / 4, round(math.sqrt(max(0, 1 - (t / 4) ** 2)), 3)) for t in range(-4, 5)]
 RIDGE_ROWS = (("ue_", "rt_"), ("ue_ + 0.5 * (ut_ - ue_)", "rt_ * 1.04"), ("ut_", "rt_ * 0.96"))  # its edge, half way, where the round back begins
 PEAK = lambda s: f"pk_ * pow(abs({s}), 3)"
-TOPS = "hs + rt_ / cos(sl) - round_"
+BACK = (0.7, 0.4, 0.15)  # the round back: how far from the middle, in shares of its half width; the slope runs on into it and lies level on top
+back_y = lambda r, peak: f"Y2 + (B2 * tan(sl) / 2 + {peak}) * {1 - r * r:.4f}"
 LIES = "(form == 0 ? A{j} - R{j} : aa + (form == 4 ? 0.12 : 0.02))"
 
 
@@ -134,11 +135,15 @@ def lobes(m, lv, points=LOBE, **k):
         let[f"L{j}"] = LIES.format(j=j)
     let["L3"] = "form == 0 ? rl : aa + (form == 4 ? 0.12 : 0.02)"
     down = lambda j, hang: f"lobe_ * {hang}" if j == 0 and hang else "0"  # noqa: E731
+    rows = [(side, j, None) for side, j in ((1, 0), (1, 1), (1, 2))] + [(1, None, r) for r in BACK] + [(0, None, 0)] + [(-1, None, r) for r in reversed(BACK)] + [(-1, 2, None), (-1, 1, None), (-1, 0, None)]
     path = []
-    for side, j in SIDES_(RIDGE_ROWS):
+    for side, j, r in rows:
         for t, hang in points:
             s_ = f"(mid + {t} / nl)"
-            path.append([f"{s_} * L3", f"{TOPS} + {PEAK(s_)}", 0] if side == 0 else [f"{s_} * L{j}", f"Y{j} - {down(j, hang)} * sin(sl)" + (f" + 0.6 * {PEAK(s_)}" if j == 2 else ""), f"{side} * (B{j} + {down(j, hang)} * cos(sl))"])
+            if j is None:
+                path.append([f"{s_} * (L2 + (L3 - L2) * {1 - r:.4f})", back_y(r, PEAK(s_)), f"{side * r} * B2" if side else 0])
+            else:
+                path.append([f"{s_} * L{j}", f"Y{j} - {down(j, hang)} * sin(sl)", f"{side} * (B{j} + {down(j, hang)} * cos(sl))"])
     return shell(len(points), path, "rt_ + 0.02", [0, 0, 0], m, lv, let=let, **k)
 
 
@@ -148,17 +153,20 @@ def fan(m, lv, turns, **k):
     for j, (u, lift) in enumerate(RIDGE_ROWS):
         let |= ring(j, u, lift)
     path = []
-    for j in range(4):
+    for j in range(3):
         for a, hang in turns:
             down = f"lobe_ * {hang} * cos(sl)" if j == 0 and hang else "0"
-            path.append(["rl", f"{TOPS} + pk_", 0] if j == 3 else [f"A{j} - R{j} + {S_(a)} * (R{j} + {down})", f"Y{j} - {down} * tan(sl)" + (" + 0.6 * pk_" if j == 2 else ""), f"{C_(a)} * (B{j} + {down})"])
+            path.append([f"A{j} - R{j} + {S_(a)} * (R{j} + {down})", f"Y{j} - {down} * tan(sl)", f"{C_(a)} * (B{j} + {down})"])
+    for r in (*BACK, 0):
+        path += [[f"A2 - R2 + (rl - A2 + R2) * {1 - r:.4f}" + (f" + {S_(a) * r:.4f} * R2" if r else ""), back_y(r, "pk_"), f"{C_(a) * r:.4f} * B2" if r else 0] for a, _ in turns]
     return shell(len(turns), path, "rt_ + 0.02", [0, 0, 0], m, lv, let=let, turn=[0, "i * 180", 0], count="form == 0 ? 2 : 0", hide=["back", "left", "right", "top"], **k)
 
 
 FAN = [(60 * q + 30 * (t + 1), h) for q in range(3) for t, h in LOBE[0 if q == 0 else 1:]]
 # split hazel, a little crooked, close on the straw; every crossing pinned
 hazel = lambda points, **k: tube(None, points, [0, 0, 0], "hazel", NEAR, points=circle("0.0095 * gs", 5), **k)  # noqa: E731
-U_A, U_B = "(ue_ + 0.24 * (ut_ - ue_))", "(ue_ + 0.86 * (ut_ - ue_))"
+U_A, U_M, U_B = "(ue_ + 0.17 * (ut_ - ue_))", "(ue_ + 0.4 * (ut_ - ue_))", "(ue_ + 0.9 * (ut_ - ue_))"
+U_C = "(ue_ + 0.65 * (ut_ - ue_))"
 STICK = {"mid": "(2 * (i % nl) + 1) / nl - 1", "sd": "i < nl ? 1 : -1", "ra": "rand(i * 5 + 1) - 0.5", "rb": "rand(i * 5 + 2) - 0.5", "rc": "rand(i * 5 + 3) - 0.5"}
 
 
@@ -169,17 +177,21 @@ def on_ridge(s, u, lift="rt_ + 0.012"):
 
 
 def sticks():
-    out = [hazel([on_ridge(f"mid - {1.12} / nl", f"{u} + 0.008 * {r}"), on_ridge("mid", f"{u} - 0.014 * {r}", "rt_ + 0.018"), on_ridge(f"mid + {1.12} / nl", f"{u} + 0.008 * {r}")], let=STICK, count="form < 2 ? 2 * nl : 0") for u, r in ((U_A, "ra"), (U_B, "rb"))]
-    out += [hazel([on_ridge(f"mid - {q} * (0.98 + 0.1 * rc) / nl", U_A, "rt_ + 0.022"), on_ridge("mid + 0.05 * ra / nl", f"({U_A} + {U_B}) / 2 + 0.012 * rb", "rt_ + 0.03"), on_ridge(f"mid + {q} * (0.98 + 0.1 * ra) / nl", U_B, "rt_ + 0.022")], let=STICK, count="form < 2 ? 2 * nl : 0") for q in (1, -1)]
-    pin = lambda s, u: tube(None, [on_ridge(s, u, "rt_ - 0.02"), on_ridge(s, u, "rt_ + 0.045 * gs")], [0, 0, 0], "hazel", NEAR, points=circle("0.012 * gs", 5), let=STICK, count="form < 2 ? 2 * nl : 0")  # noqa: E731
-    return out + [pin("mid", f"({U_A} + {U_B}) / 2"), pin("mid + 0.98 / nl", U_A), pin("mid + 0.98 / nl", U_B)]
+    many = "form < 2 ? 2 * nl : 0"
+    out = [hazel([on_ridge("mid - 1 / nl", u), on_ridge(f"mid + 0.3 * {r} / nl", f"{u} + 0.006 * {r}", "rt_ + 0.013"), on_ridge("mid + 1 / nl", u)], let=STICK, count=many) for u, r in ((U_A, "ra"), (U_M, "rb"), (U_B, "rc"))]
+    out += [hazel([on_ridge(f"mid - {q} / nl", U_M, "rt_ + 0.022"), on_ridge("mid + 0.05 * ra / nl", f"{U_C} + 0.006 * rb", "rt_ + 0.02"), on_ridge(f"mid + {q} / nl", U_B, "rt_ + 0.022")], let=STICK, count=many) for q in (1, -1)]
+    pin = lambda s, u: tube(None, [on_ridge(s, u, "rt_ - 0.02"), on_ridge(s, u, "rt_ + 0.036 * gs")], [0, 0, 0], "hazel", NEAR, points=circle("0.012 * gs", 5), let=STICK, count=many)  # noqa: E731
+    return out + [pin("mid", U_C), pin("mid + 1 / nl", U_M), pin("mid + 1 / nl", U_B)]
 
 
 def fan_sticks():
-    let = {**ring(0, U_A, "rt_ + 0.014"), **ring(1, U_B, "rt_ + 0.014")}
+    let = {}
+    for j, u in enumerate((U_A, U_M, U_B, U_C)):
+        let |= ring(j, u, "rt_ + 0.013")
     at = lambda a, j: [f"A{j} - R{j} + {S_(a)} * R{j}", f"Y{j}", f"{C_(a)} * B{j}"]  # noqa: E731
-    turn = [0, "i * 180", 0]
-    return [hazel([at(a, j) for a in range(0, 181, 20)], let=let, turn=turn, count="form == 0 ? 2 : 0") for j in (0, 1)] + [hazel([at(a, (q + first) % 2) for q, a in enumerate((0, 45, 90, 135, 180))], let=let, turn=turn, count="form == 0 ? 2 : 0") for first in (0, 1)]
+    more = dict(let=let, turn=[0, "i * 180", 0], count="form == 0 ? 2 : 0")
+    level_ = [hazel([at(a, j) for a in range(0, 181, 15)], **more) for j in (0, 1, 2)]
+    return level_ + [hazel([at(22.5 * q, 3 if q % 2 else 1 + (q // 2 + first) % 2) for q in range(9)], **more) for first in (0, 1)]
 
 
 # an oca: open in front of its door below, closed above it
@@ -228,7 +240,7 @@ thatch = recipe("roof_thatch", "Thick thatched roof", M + "water reed or straw 2
      shell(len(ACROSS_) + 2, [[x, f"{SLOPE_Y(u)} + {l} * cos(sl)" + (f" + amp * front * pow(max(0, 1 - ({u}) / ur_), 1.7) * {h}" if h else ""), f"bb * (1 - ({u})) + {l} * sin(sl)"] for u, l in (("(c / 7 - (c > 0 ? 0.015 : 0))", 0.11), ("((c + 1) / 7 + 0.02)", 0.02)) for x, h, _ in [("mid * ff - ff / nb - (k_ == 0 ? 0.43 : 0)", 0, 0)] + ACROSS_ + [("mid * ff + ff / nb + (k_ == nb - 1 ? 0.43 : 0)", 0, 0)]], 0.05, [0, 0, 0], "straw", MID, let={"k_": "i % nb", "mid": "(2 * k_ + 1) / nb - 1", "front": "i % (2 * nb) < nb ? 1 : 0", "c": "floor(i / (2 * nb))"}, turn=[0, "front ? 0 : 180", 0], count=f"coat == 1 && {GABLED} ? 12 * nb : 0", steps=1, hide=["left", "right"]),
      oca_coat([("c * ud / 2", "0.11"), ("(c + 1) * ud / 2 + 0.02", "0.02")], "straw", 0.05, MID, True, dict(c="i"), when="form == 3", count="coat == 1 ? 2 : 0", steps=2), oca_coat([("ud + (1 - ud) * c / 5 - 0.012", "0.11"), ("ud + (1 - ud) * (c + 1) / 5 + 0.02", "0.02")], "straw", 0.05, MID, False, dict(c="i"), when="form == 3", count="coat == 1 ? 4 : 0", steps=2),
      # the ridge: a second coat with a scalloped edge, held by rods in a pattern
-     lobes("ridge", NEAR, count="form == 0 || form == 1 || form == 4 ? nl : 0", steps=2), fan("ridge", NEAR, FAN, steps=2), lobes("ridge", [1, 1], [(-1, 0.5), (0, 0.7), (1, 0.5)], count="form == 0 || form == 1 || form == 4 ? nl : 0", steps=1), fan("ridge", [1, 1], [(a, 0.6) for a in range(0, 181, 30)], steps=1), *sticks(), *fan_sticks(),
+     lobes("ridge", NEAR, count="form == 0 || form == 1 || form == 4 ? nl : 0", steps=1), fan("ridge", NEAR, FAN, steps=1), lobes("ridge", [1, 1], [(-1, 0.5), (0, 0.7), (1, 0.5)], count="form == 0 || form == 1 || form == 4 ? nl : 0", steps=1, hide=["back"]), fan("ridge", [1, 1], [(a, 0.6) for a in range(0, 181, 30)], steps=1), *sticks(), *fan_sticks(),
      shell(65, [[f"{S_(360 / 64 * q)} * R{j}" + (f" + {S_(360 / 64 * q) * hang:.4f} * 0.09 * cos(sl)" if hang else ""), f"Y{j}" + (f" - {hang:.4f} * 0.09 * sin(sl)" if hang else "") + (" + 0.14" if j == 3 else ""), f"{C_(360 / 64 * q)} * R{j}" + (f" + {C_(360 / 64 * q) * hang:.4f} * 0.09 * cos(sl)" if hang else "")] for j in range(4) for q in range(65) for hang in [LOBE[q % 8][1] if j == 0 else 0]], 0.1, [0, 0, 0], "ridge", MID, let={**ring(0, "0.8", "0.1"), **ring(1, "0.9", "0.1"), **ring(2, "0.97", "0.12"), **ring(3, "1", "0")}, when="form == 2", steps=1, hide=["back", "top"]), lathe([[0.3, -0.1], [0.2, 0.05], [0.13, 0.2], [0.19, 0.3], [0.17, 0.42], [0.05, 0.5], [0, 0.5]], [0, "hs - 0.02", 0], "ridge", ALL, when="form == 2"), lathe([[0.15, 0], [0.165, 0.02], [0.165, 0.05], [0.15, 0.07]], [0, "hs + 0.16", 0], "wood", NEAR, when="form == 2"),
      # Japan: poles along the ridge, bamboo bent over it; the oca's ridge under crossed poles
      *[tube(0.05, [["-aa - 0.2", y, z], ["aa + 0.2", y, z]], [0, 0, 0], "wood", MID, when="form == 4") for y, z in (("hs + 0.17", 0), ("hs + (rt_ + 0.02) / cos(sl) - 0.3 * tan(sl)", 0.3), ("hs + (rt_ + 0.02) / cos(sl) - 0.3 * tan(sl)", -0.3))],

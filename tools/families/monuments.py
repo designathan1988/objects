@@ -31,10 +31,10 @@ half = lambda axis, i: f"(b{axis} - ({i}) * s{axis})"
 
 
 def terrace(levels, bend):
-    """One terrace: a leaning wall, a band that stands out over it with a fillet, a cornice of upright stones. The panels hang from the band, in one plane with it."""
+    """One terrace: a leaning wall, a band that stands out over it with a fillet, a cornice of upright stones. The panels lie in one plane with the band.
+    The texture is measured along the outline: the hidden point `deep_` lies so far inside that the picture's upper edge, where its streaks begin, falls under the cornice."""
     go = lambda material, y, pts: part("tube", material, levels, [0, f"(i + {y}) * t1", 0], points=[[a, f"({b} - {y}) * t1"] for a, b in pts], path=ring(half("x", "i"), half("z", "i"), 0, "cz"), count="tn", bend=bend, fit=True)
-    return go("stone", 0.4, [["0", 0], ["-cb * lean", "cb"], ["-lean - 0.4", 0]]), \
-        go("stone", 0.8, [["-cl * lean + pout", "cl"], ["-cb * lean + pout", "cb"], ["-cb * lean + pout + 0.07", "cb"], ["-ca * lean + pout + 0.07", "ca"], ["-lean - 0.4", "ca"], ["-lean - 0.4", "cl"]]), \
+    return go("stone", 0.4, [["-deep_", 0], ["0", 0], ["-cl * lean", "cl"], ["-cl * lean + pout", "cl"], ["-cb * lean + pout", "cb"], ["-cb * lean + pout + 0.07", "cb"], ["-ca * lean + pout + 0.07", "ca"], ["-lean - 0.4", "ca"]]), \
         go("trim", 0.9, [["-ca * lean + pout + 0.15", "ca"], ["-lean + pout + 0.13", 1], ["-lean - 0.6", 1]])
 
 
@@ -44,9 +44,9 @@ def stairs(k, yaw, n_, cx, e, foot, when, cz_):
     out = [box("ws", "hs - 0.05", "tr_ + 0.05", on_face(cx, "k * hs", "zf - 0.045 - tr_ / 2 + out_", "yaw", cz_), "risers", NEAR, let=f, count=f"ns * ({n_})", turn=[0, "yaw", 0], hide="left right top bottom back", grain="x", when=when),
            box("ws", "0.075", "tr_ + 0.06", on_face(cx, "(k + 1) * hs - 0.075 + low", "zf - tr_ / 2 - 0.03 + out_", "yaw", cz_), "steps", MID, let=f, count=f"ns * ({n_})", turn=[0, "yaw", 0], hide="left right back", grain="x", when=when)]
     wall_ = [[f"{foot}", 0], [f"{foot}", "1.0"], [f"({e}) + 0.15", "hh + 0.62"], [f"({e}) - 0.9", "hh + 0.62"], [f"({e}) - 0.9", 0]]
-    out += [prism("bal", wall_, on_face(f"{cx} + (i % 2 == 0 ? -1 : 1) * (ws + bal) / 2", 0, 0, "yaw", cz_), "stone", ALL, let=dict(s="floor(i / 2)", yaw=yaw), count=f"2 * ({n_})", turn=[0, "yaw - 90", 0], when=when, grain="x")]
+    out += [prism("bal", wall_, on_face(f"{cx} + (i % 2 == 0 ? -1 : 1) * (ws + bal) / 2", 0, 0, "yaw", cz_), "side", ALL, let=dict(s="floor(i / 2)", yaw=yaw), count=f"2 * ({n_})", turn=[0, "yaw - 90", 0], when=when, grain="x")]
     lie = dict(s="floor(i / 2)", yaw=yaw, xo_=f"{cx} + (i % 2 == 0 ? -1 : 1) * (ws + bal) / 2", rz=f"{foot} - ({e}) - 0.15", ry="hh - 0.38", up_="atan2(ry, rz)", long_="sqrt(rz * rz + ry * ry)")
-    cap = lambda h, d, at, turn, hide: box("bal + 0.07", h, d, at, "stone", MID, let=lie, count=f"2 * ({n_})", turn=turn, when=when, grain="x", round=0.02, hide=hide)
+    cap = lambda h, d, at, turn, hide: box("bal + 0.07", h, d, at, "side", MID, let=lie, count=f"2 * ({n_})", turn=turn, when=when, grain="x", round=0.02, hide=hide)
     out += [cap(0.16, "long_ + 0.05", on_face("xo_", "1.0 + ry / 2 - 0.05", f"{foot} - rz / 2", "yaw", cz_), ["up_", "yaw", 0], "bottom"), cap(1.06, 0.12, on_face("xo_", 0, f"{foot} - 0.05", "yaw", cz_), [0, "yaw", 0], "back bottom"), cap(0.16, 1.05, on_face("xo_", "hh + 0.56", f"({e}) - 0.375", "yaw", cz_), [0, "yaw", 0], "bottom")]
     out += [prism("ws", [[f"{foot} - 0.55", 0], [f"({e}) - 0.18", "hh"], [f"({e}) - 0.9", "hh"], [f"({e}) - 0.9", 0]], on_face(cx, 0, 0, "yaw", cz_), "risers", [1, 1], let=dict(s="i", yaw=yaw), count=n_, turn=[0, "yaw - 90", 0], when=when, grain="z")]
     out += [prism("ws", [[f"{foot} - 0.42", 0], [f"({e}) - 0.05", "hh"], [f"({e}) - 0.9", "hh"], [f"({e}) - 0.9", 0]], on_face(cx, 0, 0, "yaw", cz_), "steps", FAR, let=dict(s="i", yaw=yaw), count=n_, turn=[0, "yaw - 90", 0], when=when, grain="z")]
@@ -91,20 +91,22 @@ pyramid_stepped = recipe("pyramid_stepped", "Stepped pyramid", M + "bases of 15 
     [W_(62, 22, 70), H_(30, 9, 36), D_(62, 22, 70), count("terraces", "Terraços", "Terraces", 9, 3, 13),
      choice("stairs", "Escadarias", "Stairs", "four", ("four", "Nos quatro lados", "On all four sides"), ("front", "Só na frente", "At the front only"), ("twin", "Duas na frente", "Two at the front"), ("none", "Nenhuma", "None")),
      length("sw", "Largura da escadaria", "Width of the stairs", 9, 2.5, 14, step=0.1, when="stairs < 3"), switch("temple", "Templo no topo", "Temple on top", True), length("tw", "Largura do templo", "Width of the temple", 15.5, 6, 22, step=0.1, when="temple"),
-     switch("panels", "Painéis nos terraços", "Panels on the terraces", True), STONE("blocks_maya"), STONE("cornice_maya", "Pedra das cornijas", "Stone of the cornices", "trim"), STONE("long_pale", "Pedra lisa: pisos dos degraus e templo", "Smooth stone: treads and temple", "steps"), STONE("long_brown", "Espelhos dos degraus", "Risers of the steps", "risers", "stairs < 3")],
+     switch("panels", "Painéis nos terraços", "Panels on the terraces", True), STONE("blocks_maya"), STONE("cornice_maya", "Pedra das cornijas", "Stone of the cornices", "trim"), STONE("long_pale", "Pedra lisa: pisos dos degraus e templo", "Smooth stone: treads and temple", "steps"), STONE("long_brown", "Espelhos dos degraus", "Risers of the steps", "risers", "stairs < 3"), STONE("ashlar_lime", "Muros das escadas", "Side walls of the stairs", "side", "stairs < 3")],
     [*terrace(NEAR, 2.2), *terrace([1, 1], 0),
      box(f"2 * ({half('x', 'i')} - lean - 0.45)", 0.3, f"2 * ({half('z', 'i')} - lean - 0.45)", [0, "(i + 1) * t1 - 0.306", "cz"], "stone", MID, count="tn", hide="left right front back bottom", joined=True),
      # far away: one block a terrace
      box(f"2 * {half('x', 'i')}", "t1", f"2 * {half('z', 'i')}", [0, "i * t1", "cz"], "stone", FAR, count="tn", taper=f"({half('x', 'i')} - lean + pout + 0.1) / {half('x', 'i')}", hide="bottom", joined=True),
      box("2 * (tx - 0.3)", 0.3, "2 * (tz - 0.3)", [0, "hh - 0.292", "cz"], "steps", ALL, hide="bottom left right front back", joined=True),
-     # the panels that hang from the band, one plane with it, their backs in the wall; between them the wall lies deeper
-     prism(0.5, [["-pw_ / 2 + pu", "0"], ["pw_ / 2 + pu", "0"], ["pw_ / 2 + pu", "ph_ + 0.02"], ["-pw_ / 2 + pu", "ph_ + 0.02"]], on_face("uc - pu", "(tt + cp_) * t1", "o_ - cp_ * lean + pout - 0.25 * cos(tip)", "yaw", "cz"), "stone", MID,
-         let=dict(f="i % 8", yaw="floor(f / 2) * 90", sd="f % 2 == 0 ? -1 : 1", j="floor(i / 8) % 4", tt="floor(i / 32)", ax="yaw % 180", l_=f"ax == 0 ? {half('x', 'tt')} : {half('z', 'tt')}", o_=f"ax == 0 ? {half('z', 'tt')} : {half('x', 'tt')}", open_="stairs == 0 || (stairs == 1 && yaw == 0)", u0="stairs == 2 && yaw == 0 ? xo + ws / 2 + bal : open_ ? ws / 2 + bal : 0",
-                  room="l_ - u0 - 2.0", m_="clamp(round(room / 4.4), 1, 4)", pw_="0.56 * room / m_", uc="sd * (l_ - 1.9 - pw_ / 2 - room * j / m_)", pu="uc", tip="atan2(lean, t1)", ph_="(cl - cp_) * t1 / cos(tip)"),
-         count="panels ? 32 * tn : 0", when="j < m_ && room > 1.6", turn=["-atan2(lean, t1)", "yaw", 0], fit=True, grain="x"),
-     stairs(0, "s * 180", "stairs == 0 ? 2 : 1", "0", "tz", "zf_", "stairs < 2", "cz"),
-     stairs(1, "90 + s * 180", "2", "0", "tx", "w / 2", "stairs == 0", "cz"),
-     stairs(2, "0", "1", "-xo", "tz", "zf_", "stairs == 2", "cz"), stairs(3, "0", "1", "xo", "tz", "zf_", "stairs == 2", "cz"),
+     # two rows of raised panels that answer each other: the upper hang from the band, the lower stand on the foot in the gaps between, and between both the wall lies deeper. Their texture goes on from the band.
+     *[prism(0.5, [["pu - pw_ / 2", f"4 - (cb - {lo}) * tl"], ["pu + pw_ / 2", f"4 - (cb - {lo}) * tl"], ["pu + pw_ / 2", f"4 - (cb - {hi}) * tl"], ["pu - pw_ / 2", f"4 - (cb - {hi}) * tl"]],
+              on_face("uc - pu", f"(tt + {lo}) * t1 - (4 - (cb - {lo}) * tl) * cos(tip)", f"o_ - {lo} * lean + pout - 0.25 * cos(tip) + (4 - (cb - {lo}) * tl) * sin(tip)", "yaw", "cz"), "stone", NEAR if lo == "0.01" else MID,
+              let=dict(f="i % 8", yaw="floor(f / 2) * 90", sd="f % 2 == 0 ? -1 : 1", j="floor(i / 8) % 4", tt="floor(i / 32)", ax="yaw % 180", hx_=half("x", "tt"), hz_=half("z", "tt"), l_="ax == 0 ? hx_ : hz_", o_="ax == 0 ? hz_ : hx_", open_="stairs == 0 || (stairs == 1 && yaw == 0)", u0="stairs == 2 && yaw == 0 ? xo + ws / 2 + bal : open_ ? ws / 2 + bal : 0",
+                       room="l_ - u0 - 2.0", m_="clamp(round(room / (tn > 10 ? 6.5 : 4.6)), 1, tn > 10 ? 2 : 4)", pw_=wide, uc=f"sd * (l_ - 1.9 - 0.27 * room / m_ - room * (j + {shift}) / m_)",
+                       q_="yaw / 90", pu="(q_ + 1) * 3.4531 + (q_ > 2 ? 4 * (hx_ - 2.2) + 2 * (hz_ - 2.2) : q_ > 1 ? 2 * (hx_ - 2.2) + 2 * (hz_ - 2.2) : q_ > 0 ? 2 * (hx_ - 2.2) : 0) + l_ - 2.2 + uc"),
+              count="panels ? 32 * tn : 0", when="j < m_ && room > 1.6", turn=["-tip", "yaw", 0], fit=True, grain="x") for lo, hi, wide, shift in (("0.34", "(cl + 0.01)", "0.54 * room / m_", "0"), ("0.01", "0.28", "0.38 * room / m_", "0.5"))],
+     stairs(0, "s * 180", "stairs == 0 ? 2 : 1", "0", "tz + 0.38", "zf_", "stairs < 2", "cz"),
+     stairs(1, "90 + s * 180", "2", "0", "tx + 0.38", "w / 2", "stairs == 0", "cz"),
+     stairs(2, "0", "1", "-xo", "tz + 0.38", "zf_", "stairs == 2", "cz"), stairs(3, "0", "1", "xo", "tz + 0.38", "zf_", "stairs == 2", "cz"),
      temple("0", "temple && stairs != 2"), temple("-xo", "temple && stairs == 2"), temple("xo", "temple && stairs == 2")],
     dict(th="temple ? clamp(h * 0.235, 3.8, 7.4) : 0", hh="h - th", tn="clamp(terraces, 2, max(2, floor(hh / 1.5)))", t1="hh / tn", nz="stairs == 0 ? 2 : stairs == 3 ? 0 : 1", nx="stairs == 0 ? 2 : 0", twin="stairs == 2",
          tt_="min(tw, 0.4 * w, 0.4 * d)", tmin="temple ? (twin ? min(tw, sw * 1.3) + 0.8 : tt_ / 2 + 1.5) : max(3, 0.11 * w)", tminz="temple ? tt_ * 0.42 + 1.5 : max(3, 0.11 * d)",
@@ -113,12 +115,12 @@ pyramid_stepped = recipe("pyramid_stepped", "Stepped pyramid", M + "bases of 15 
          dz_="nz == 1 ? d / 2 + 2 : d / 2", pz="nz > 0 ? max(min(4.4, 0.17 * min(hh, d / 2)), (1.0 * (tn - 1) + dz_ - max(min(tminz, dz_ - 0.3 * hh - 3), dz_ - 1.05 * hh, 2.6)) / tn) : 0",
          bx="(w - nx * px) / 2", bz="(d - nz * pz) / 2", cz="nz == 1 ? -pz / 2 : 0", zf_="bz + pz",
          tx="clamp(max(tmin, bx + px - 1.05 * hh), 2.6, max(bx - 0.3 * hh, 2.6))", tz="clamp(max(tminz, zf_ - 1.05 * hh), 2.6, max(bz - 0.3 * hh, 2.6))",
-         lean="min(0.27 * t1, 0.62 * min(bx - tx, bz - tz) / tn)", pout="panels ? 0.24 : 0.02", ca="1 - min(0.18, 0.5 / t1)", cb="ca - min(0.05, 0.16 / t1)", cl="panels ? cb - min(0.10, 0.4 / t1) : cb - 0.02", cp_="0.22", sx="(bx - tx - lean) / (tn - 1)", sz="(bz - tz - lean) / (tn - 1)",
+         lean="min(0.27 * t1, 0.62 * min(bx - tx, bz - tz) / tn)", pout="panels ? 0.24 : 0.02", ca="1 - min(0.18, 0.5 / t1)", cb="ca - min(0.05, 0.16 / t1)", cl="panels ? cb - min(0.10, 0.4 / t1) : cb - 0.02", tip="atan2(lean, t1)", tl="t1 / cos(tip)", deep_="4 * ceil((cb * tl + pout + 0.4) / 4) - cb * tl - pout", sx="(bx - tx - lean) / (tn - 1)", sz="(bz - tz - lean) / (tn - 1)",
          bal="clamp(sw * 0.14, 0.45, 1.3)", ws="min(sw, (twin ? tx - 0.5 : 2 * min(tx, nx > 0 ? tz : tx) - 0.4) - 2 * bal)", ns="clamp(round(hh / 0.262), 6, 118)", hs="hh / ns",
          tw_="min(tt_, twin ? min(tx - 0.6, ws + 2 * bal - 0.5) : 2 * (tx - 0.7))", td_="min(tt_ * 0.84, 2 * (tz - 0.7))", xo="ws / 2 + bal + 0.01", wl="min(0.85, 0.13 * min(tw_, td_))", cols="tw_ > 6.2 ? 2 : 0", dw_="clamp(tw_ * 0.12, 0.8, 1.6)", side_="cols > 0 ? tw_ / 2 - 1.5 * dw_ - 1.24 : (tw_ - dw_) / 2"),
     anchors=[anchor("top", "stand", [0, "hh", "cz + tz - 0.6"], 0), anchor("foot", "stand", [0, 0, "d / 2 - 0.2"], 180, when="stairs < 2")],
     facts=[fact("steps", "Degraus em cada escadaria", "Steps in each flight", "stairs < 3 ? ns : 0"), fact("top", "Altura da plataforma", "Height of the platform", "hh", "m")],
-    over="max(lean, 0.6 * t1 - 0.4) + 0.75", loose=True)  # the checker counts a swept outline on every side of its path; the stone itself stays in the box
+    over="max(deep_, 0.6 * t1) + 0.3", loose=True)  # the checker counts a swept outline on every side of its path; the stone itself stays in the box
 
 
 # ------------------------------------------------------------------ pieces of buildings that several monuments share

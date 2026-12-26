@@ -125,25 +125,22 @@ def cracks(rng, many, steps, metres, wide):
 
 def vault_plaster():
     rng, metres = np.random.default_rng(31), 4.8
-    big, mid, fine, grit = layered(rng, 3), layered(rng, 8), layered(rng, 40, 0.6, 4), noise(rng, 330, 330)
-    tone, warm = 1 + 0.24 * big + 0.13 * mid + 0.06 * fine + 0.03 * grit, 0.7 * layered(rng, 4) + 0.3 * mid
-    height = 0.5 + 0.35 * mid + 0.16 * fine + 0.04 * grit
-    edge = 0.016 * layered(rng, 12) + 0.004 * layered(rng, 60)
+    big, mid, fine, grit = layered(rng, 2, 0.5, 5), layered(rng, 6, 0.5, 5), layered(rng, 40, 0.6, 4), noise(rng, 330, 330)
+    tone, warm = 1 + 0.24 * big + 0.1 * mid + 0.055 * fine + 0.03 * grit, 0.8 * layered(rng, 3, 0.45, 4) + 0.2 * mid
+    height = 0.5 + 0.3 * mid + 0.18 * fine + 0.05 * grit
+    edge = 0.05 * layered(rng, 7, 0.6, 5)
     near = lambda x, c: np.abs((x - c + 0.5) % 1 - 0.5)
-    for k in range(9):  # repairs, each with its own tone and a soft rim; and old damp with a darker border
-        cu, cv, ru, rv = rng.uniform(), rng.uniform(0.12, 0.92), rng.uniform(0.04, 0.12), rng.uniform(0.03, 0.09)
-        d = np.sqrt((near(U, cu) / ru) ** 2 + (near(V, cv) / rv) ** 2) - 1 + edge / min(ru, rv) * 1.6
-        inside, rim = 1 - smooth(-0.05, 0.05, d), np.exp(-(d / 0.09) ** 2)
-        if k < 5:
-            tone, warm, height = tone * (1 + rng.choice([-0.12, 0.13]) * inside - 0.09 * rim), warm + rng.uniform(-0.8, 0.8) * inside, height + 0.25 * inside - 0.2 * rim
-        else:
-            tone, warm = tone * (1 - 0.07 * inside - 0.12 * rim), warm + 0.8 * inside
-    hair = cracks(rng, 16, 420, metres, 0.75)
-    tone, height = tone * (1 - 0.34 * hair), height - 0.5 * hair
+    for k in range(7):  # repairs and old damp: broad, each with its own tone, melting into what is round it
+        cu, cv, ru, rv = rng.uniform(), rng.uniform(0.15, 0.9), rng.uniform(0.09, 0.2), rng.uniform(0.07, 0.15)
+        d = np.sqrt((near(U, cu) / ru) ** 2 + (near(V, cv) / rv) ** 2) - 1 + edge / min(ru, rv) * 1.4
+        inside = 1 - smooth(-0.35, 0.3, d)
+        tone, warm, height = tone * (1 + (0.1 if k % 3 == 0 else -0.11) * inside), warm + (0.6 if k % 2 else -0.5) * inside, height + 0.12 * inside
+    hair = cracks(rng, 4, 330, metres, 0.55)  # few, thin and dark; they are colour alone, so that no light catches on a rim
+    tone = tone * (1 - 0.42 * hair)
     far = np.minimum(V, 1 - V) * metres * np.where(V < 0.5, 1, 4)  # metres from the crease
     soot = np.exp(-far / np.clip(0.2 + 0.12 * layered(rng, 7), 0.04, 0.4))
     tone, warm = tone * (1 - 0.5 * soot), warm - 0.4 * soot
-    write("vault_plaster", tinted(tone, warm), height, metres, 0.012, 1 - 0.3 * hair, 0.5 + 0.03 * fine)
+    write("vault_plaster", tinted(tone, warm), height, metres, 0.012, 1 - 0.2 * hair, 0.5 + 0.03 * fine)
 
 
 def worn_stone():

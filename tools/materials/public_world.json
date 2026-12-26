@@ -60,5 +60,13 @@
  ["sky_", "none", "#101a3f", null, 0.9, 0],
  ["milky_", "none", "#6a7088", null, 0.9, 0],
  ["cable_black", "none", "#16171a", null, 0.5, 0],
- ["lens_glint", "none", "#e0281c", null, 0.08, 0, null, null, {"glow": 0.12}]
+ ["lens_glint", "none", "#e0281c", null, 0.08, 0, null, null, {"glow": 0.12}],
+ ["varnish_", "wood", "#7a3517", "wood_fine", 0.24, 0, "wood", ["Verniz de violino", "Violin varnish"], {"coat": 0.6, "detail": 0.35}],
+ ["varnish_red", "wood", "#6d2712", "wood_fine", 0.22, 0, null, null, {"coat": 0.6, "detail": 0.35}],
+ ["varnish_top", "wood", "#a35a22", "wood_fine", 0.26, 0, null, null, {"coat": 0.55, "detail": 0.4}],
+ ["ebony_", "wood", "#1d1816", null, 0.3, 0, null, null, {"coat": 0.3}],
+ ["harp_gold", "metal", "#d9a84e", null, 0.3, 0.8],
+ ["drum_skin", "none", "#e9e3d2", null, 0.5, 0],
+ ["string_", "none", "#e8dcc0", null, 0.4, 0],
+ ["page_lit", "none", "#f6f1e2", null, 0.9, 0, null, null, {"glow": 0.09}]
 ]}

@@ -1,11 +1,4 @@
 {
- "orchestra_pit": {
-  "shot": {
-   "azimuth": 24,
-   "raise": 42,
-   "on": true
-  }
- },
  "aquarium_tank": {
   "shot": {
    "azimuth": 18,

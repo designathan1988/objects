@@ -375,74 +375,6 @@ null,
 }
 ],
 [
-"carved_limestone",
-"stone",
-"#cfc3a8",
-"carved_foliage",
-0.9,
-0,
-"carved",
-[
-"Calcário entalhado",
-"Carved limestone"
-],
-{
-"tile_m": 1.15,
-"normal": 1.0
-}
-],
-[
-"carved_sandstone",
-"stone",
-"#c4a279",
-"carved_foliage",
-0.9,
-0,
-"carved",
-[
-"Arenito entalhado",
-"Carved sandstone"
-],
-{
-"tile_m": 1.15,
-"normal": 1.0
-}
-],
-[
-"carved_grey",
-"stone",
-"#a7a294",
-"carved_foliage",
-0.9,
-0,
-"carved",
-[
-"Calcário cinza entalhado",
-"Carved grey limestone"
-],
-{
-"tile_m": 1.15,
-"normal": 1.0
-}
-],
-[
-"carved_red",
-"stone",
-"#a5694c",
-"carved_foliage",
-0.9,
-0,
-"carved",
-[
-"Arenito vermelho entalhado",
-"Carved red sandstone"
-],
-{
-"tile_m": 1.15,
-"normal": 1.0
-}
-],
-[
 "worn_limestone",
 "stone",
 "#cfc3a8",
@@ -512,6 +444,186 @@ null,
 "tile_m": 1.7,
 "normal": 1.0,
 "vary": 0.12
+}
+],
+[
+"carved_limestone",
+"stone",
+"#cfc3a8",
+"carved_foliage",
+0.9,
+0,
+"carved",
+[
+"Calcário entalhado",
+"Carved limestone"
+],
+{
+"tile_m": 1.15,
+"normal": 1.0
+}
+],
+[
+"carved_limestone_2",
+"stone",
+"#cfc3a8",
+"carved_foliage",
+0.9,
+0,
+null,
+null,
+{
+"tile_m": 2.0,
+"normal": 1.0
+}
+],
+[
+"carved_limestone_3",
+"stone",
+"#cfc3a8",
+"carved_foliage",
+0.9,
+0,
+null,
+null,
+{
+"tile_m": 3.4,
+"normal": 1.0
+}
+],
+[
+"carved_sandstone",
+"stone",
+"#c4a279",
+"carved_foliage",
+0.9,
+0,
+"carved",
+[
+"Arenito entalhado",
+"Carved sandstone"
+],
+{
+"tile_m": 1.15,
+"normal": 1.0
+}
+],
+[
+"carved_sandstone_2",
+"stone",
+"#c4a279",
+"carved_foliage",
+0.9,
+0,
+null,
+null,
+{
+"tile_m": 2.0,
+"normal": 1.0
+}
+],
+[
+"carved_sandstone_3",
+"stone",
+"#c4a279",
+"carved_foliage",
+0.9,
+0,
+null,
+null,
+{
+"tile_m": 3.4,
+"normal": 1.0
+}
+],
+[
+"carved_grey",
+"stone",
+"#a7a294",
+"carved_foliage",
+0.9,
+0,
+"carved",
+[
+"Calcário cinza entalhado",
+"Carved grey limestone"
+],
+{
+"tile_m": 1.15,
+"normal": 1.0
+}
+],
+[
+"carved_grey_2",
+"stone",
+"#a7a294",
+"carved_foliage",
+0.9,
+0,
+null,
+null,
+{
+"tile_m": 2.0,
+"normal": 1.0
+}
+],
+[
+"carved_grey_3",
+"stone",
+"#a7a294",
+"carved_foliage",
+0.9,
+0,
+null,
+null,
+{
+"tile_m": 3.4,
+"normal": 1.0
+}
+],
+[
+"carved_red",
+"stone",
+"#a5694c",
+"carved_foliage",
+0.9,
+0,
+"carved",
+[
+"Arenito vermelho entalhado",
+"Carved red sandstone"
+],
+{
+"tile_m": 1.15,
+"normal": 1.0
+}
+],
+[
+"carved_red_2",
+"stone",
+"#a5694c",
+"carved_foliage",
+0.9,
+0,
+null,
+null,
+{
+"tile_m": 2.0,
+"normal": 1.0
+}
+],
+[
+"carved_red_3",
+"stone",
+"#a5694c",
+"carved_foliage",
+0.9,
+0,
+null,
+null,
+{
+"tile_m": 3.4,
+"normal": 1.0
 }
 ]
 ]

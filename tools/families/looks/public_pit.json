@@ -1,0 +1,9 @@
+{
+ "orchestra_pit": {
+  "shot": {
+   "azimuth": 24,
+   "raise": 40,
+   "on": true
+  }
+ }
+}

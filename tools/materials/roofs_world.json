@@ -20,9 +20,9 @@
  ["straw_brown", "roofing", "#968c82", "reed_face", 0.95, 0, "straw", ["Palha curada", "Seasoned thatch"], {"tile_m": 1.2, "normal": 1.3}],
  ["straw_grey", "roofing", "#8d8577", "reed_face", 0.95, 0, "straw", ["Palha velha", "Old grey thatch"], {"tile_m": 1.2, "normal": 1.3}],
  ["straw_black", "roofing", "#35322f", "thatch", 0.98, 0, "straw", ["Fibra de palmeira preta", "Black palm fibre"], {"tile_m": 1.4, "normal": 1.6}],
- ["straw_ends", "none", "#a8977f", "reed_ends", 0.95, 0, null, null, {"tile_m": 0.4, "normal": 1.4}],
+ ["straw_ends", "none", "#c8b6a8", "reed_ends", 0.95, 0, null, null, {"tile_m": 0.4, "normal": 1.4}],
  ["hazel", "none", "#a58a66", "wood_fine", 0.8, 0, null, null, {"tile_m": 0.6}],
- ["fibre_grey", "roofing", "#6f675c", "palm_fibre", 0.98, 0, "straw", ["Fibra de palmeira cinzenta", "Grey palm fibre"], {"tile_m": 1.6, "normal": 1.4}]
+ ["fibre_grey", "roofing", "#6b6664", "palm_fibre", 0.98, 0, "straw", ["Fibra de palmeira cinzenta", "Grey palm fibre"], {"tile_m": 1.6, "normal": 1.4}]
 ,
  ["beam_red", "paint", "#7b3024", "wood_fine", 0.6, 0, "wood", ["Madeira vermelha de templo", "Temple red timber"], {"detail": 0.5}],
  ["beam_green", "paint", "#3e6657", "wood_fine", 0.6, 0, "wood", ["Madeira verde de templo", "Temple green timber"], {"detail": 0.5}],

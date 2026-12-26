@@ -34,11 +34,12 @@ A5 = [0, 22.5, 45, 67.5, 90]
 GRID = dict(x=("wx", "nx", "nz", 0), z=("wz", "nz", "nx", 90))  # the arches that span x or z: half their span, how many in a row, how many rows less one, how they are turned
 
 
-def web(levels, stones, **k):
+def web(levels, kind, **k):
     """The eight half webs of every bay, each from the crown line to the springing, written for the side +z and turned for the others. The ridge of a barrel sinks in a straight line
-    towards the middle of the bay, so that the crease is sharp up to the very middle. `stones`: rows from the arch inwards, so that courses lie as they are built;
-    otherwise from the crease outwards, where old plaster is darkest."""
-    out = []
+    towards the middle of the bay, so that the crease is sharp up to the very middle. "stones": rows from the arch inwards, so that courses lie as they are built;
+    "plaster": from the crease outwards, where old plaster is darkest. "back": what is seen from above, in rough mortar, a web's thickness higher."""
+    out, stones, more = [], kind == "stones", " + tw - 0.02" if kind == "back" else ""
+    wide = lambda a: f"({a}{more})" if more else a
     for a, b, grid, w in (("wx", "wz", "hz", 0), ("wz", "wx", "hx", 90)):
         for half in (1, -1):
             net = []
@@ -46,11 +47,23 @@ def web(levels, stones, **k):
                 line = []
                 for d in A5:
                     s = sin(d)
-                    z = f"{num(1 - t)} * ({grid} + lap) + {num(t * s)} * {b}" if t * s else times(f"({grid} + lap)", 1 - t)  # past the middle of the arch, so that no gap opens on the back
-                    line.append([times(a, half * s) if s or t == 1 else num(-0.004 * half), f"spring + {times('ri', cos(d))} + sag * (({z}) / {b} - 1)", z])  # at the crown the two halves lap by a hair
+                    z = f"{num(1 - t)} * ({grid} + lap) + {num(t * s)} * {wide(b)}" if t * s else times(f"({grid} + lap)", 1 - t)  # past the middle of the arch, so that no gap opens on the back
+                    line.append([times(wide(a), half * s) if s or t == 1 else num(-0.004 * half), f"spring + {times(wide('ri'), cos(d))} + sag * (({z}) / {b} - 1)", z])  # at the crown the two halves lap by a hair
                 net += line[::-1] if (half > 0) == stones else line
-            out.append(shell(5, net, "tw", ["-gx + px * (b % nx + 0.5)", 0, "-gz + pz * (floor(b / nx) + 0.5)"], "courses" if stones else "web", levels, let=dict(b="floor(i / 2)"), count="2 * nx * nz", turn=[0, f"{w} + 180 * (i % 2)", 0],
-                grain="y" if stones else "x", fit=None if stones else True, hide=("top" if stones else "bottom") + " left right", when="webs == 1" if stones else "webs == 0", **k))
+            out.append(shell(5, net, 0.02 if more else "tw", ["-gx + px * (b % nx + 0.5)", 0, "-gz + pz * (floor(b / nx) + 0.5)"], dict(stones="courses", plaster="web", back="mortar_rough")[kind], levels, let=dict(b="floor(i / 2)"), count="2 * nx * nz", turn=[0, f"{w} + 180 * (i % 2)", 0],
+                grain="y" if stones else "x", fit=True if kind == "plaster" else None, hide="front left right top bottom" if more else "back left right " + ("top" if stones else "bottom"), when=dict(stones="webs == 1", plaster="webs == 0", back=None)[kind], **k))
+    return out
+
+
+def sheets(levels, shares):
+    """The webs from farther off: each one bent sheet between the arch and the middle, its rows at these shares of the way out; one seen from below, one from above."""
+    out = []
+    for h, m, more in (("back", None, ""), ("front", "mortar_rough", " + tw - 0.02")):
+        for f, (a, b) in enumerate((("wx", "wz"), ("wz", "wx"))):
+            a_, b_, r_ = (f"({q}{more})" if more else q for q in (a, b, "ri"))
+            net = [[times(a_, -s * v), f"spring + {times(r_, math.sqrt(max(0, 1 - (s * v) ** 2)))} - {times('sag', 1 - v)}", f"{num(v)} * {b_}" + (" + off + lap" if v == 1 and not more else " + lap" if v == 1 else "")] for v in shares for s in (-1, -0.72, 0, 0.72, 1)]
+            for mat, c in ((m, None),) if m else (("web", "webs == 0"), ("courses", "webs == 1")):
+                out.append(shell(5, net, "tw" if not more else 0.02, ["-gx + px * (b % nx + 0.5)", 0, "-gz + pz * (floor(b / nx) + 0.5)"], mat, levels, let=dict(b="floor(i / 2)"), count="2 * nx * nz", turn=[0, f"{90 * f} + 180 * (i % 2)", 0], hide=h + " left right top" + ("" if h == "back" else " bottom"), steps=1, when=c))
     return out
 
 
@@ -158,9 +171,9 @@ groin_let = dict(
     gx="w / 2 - edge", gz="d / 2 - edge", big="max(bay, sqrt(4 * gx * gz / 18))", nx="max(1, round(2 * gx / big))", nz="max(1, round(2 * gz / big))", px="2 * gx / nx", pz="2 * gz / nz", hx="px / 2", hz="pz / 2",
     # an arch stands out from the web by `ad`; the webs spring from beside the middle of the column, by `off`
     ad="clamp(0.3 * aw, 0.09, 0.24)", off="arches < 2 ? aw / 2 - ad : 0", wx="hx - off", wz="hz - off",
-    ri="tall * max(wx, wz)", sag="0.12 * ri", tw=0.14, lap="tw * sag / min(wx, wz) + 0.004", low="ri + tw + 0.03 + sag * off / min(wx, wz)", spring="stand == 3 ? 0 : max(h - low, 1.3 + aw)", rc="0.42 * aw", ca="0.66 * aw", ch="1.05 * aw", si="stand < 2 && cap == 0 ? 0.32 * aw : 0.15 * aw", yn="spring - 0.4 * ab0 - si - ch",
-    sx_="2 * round(min(9, 0.785 * (wx + ri) / 0.35)) + 1", sz_="2 * round(min(9, 0.785 * (wz + ri) / 0.35)) + 1", gap="0.24 / ri", many="nx * (nz + 1) * sx_ + nz * (nx + 1) * sz_ > 450 ? 1 : 0", as_="aw - 0.012",
-    thin="arches < 2 ? 0 : 0.062", ft="1 - sqrt(1 - pow(0.72 - 0.06 / ri, 2))", fx="off + wx * ft - 0.35 * tw", fz="off + wz * ft - 0.35 * tw",
+    ri="tall * max(wx, wz)", sag="0.12 * ri", tw=0.14, lap="tw * sag / min(wx, wz) + 0.004", low="ri + tw + 0.03 + sag * (off + lap) / min(wx, wz)", spring="stand == 3 ? 0 : max(h - low, 1.3 + aw)", rc="0.42 * aw", ca="0.66 * aw", ch="1.05 * aw", si="stand < 2 && cap == 0 ? 0.32 * aw : 0.15 * aw", yn="spring - 0.4 * ab0 - si - ch",
+    sx_="2 * round(min(9, 0.785 * (wx + ri) / 0.35)) + 1", sz_="2 * round(min(9, 0.785 * (wz + ri) / 0.35)) + 1", gap="0.24 / ri", many="nx * (nz + 1) * (sx_ + 4) + nz * (nx + 1) * (sz_ + 4) + 32 * nx * nz + 18 * (nx + 1) * (nz + 1) > 1310 ? 1 : 0", as_="aw - 0.012",
+    thin="arches < 2 ? 0 : 0.062", yf="0.788 * (ri + (arches < 2 ? 0.008 : 0.55 * tw))", ft="1 - sqrt(1 - pow((yf - 0.11) / ri, 2))", fx="off + wx * ft - 0.012", fz="off + wz * ft - 0.012", rim="arches < 2 ? as_ / 2 - 0.035 : -0.01",
     # lamps hang under the arches between one bay and the next, so that light comes from the side and shows the creases
     lz_="max(1, nz - 1)", top_="spring + ri - (nz > 1 && arches < 2 ? ad : nz > 1 ? 0 : sag)", ly="max(spring + 0.02, top_ - 1.1)")
 LAMP = ["-gx + px * (i % nx + 0.5)", "ly", "nz > 1 ? -gz + pz * (floor(i / nx) + 1) : 0"]
@@ -173,9 +186,8 @@ vault_groin = recipe("vault_groin", "Groin vault", M + "crypts and aisles with b
      choice("stand", "Apoio", "Stands on", "mixed", ("mixed", "Colunas torcidas e lisas", "Twisted and plain columns"), ("columns", "Colunas lisas", "Plain columns"), ("piers", "Pilares", "Piers"), ("none", "Nada: para as suas paredes", "Nothing: for your own walls")),
      choice("cap", "Capitel", "Capital", "leaves", ("leaves", "Folhas entalhadas", "Carved leaves"), ("cube", "Cubo liso", "Plain cube"), when=COLUMN), switch("lamp", "Luminárias pendentes", "Hanging lamps", False),
      WEB("vault_plaster_old", "Reboco", "Plaster"), stuff("courses", "Pedra dos panos", "Stone of the webs", "vault_stone_gold", "masonry stone", "webs == 1"), STONE("worn_stone_brown", "Arcos e colunas", "Arches and columns"), STONE("worn_stone_red", "Segunda pedra", "Second stone", "second", "arches == 1"), stuff("carving", "Pedra entalhada", "Carved stone", "carved_brown", "carved stone", f"{COLUMN} && cap == 0")],
-    [[web(NEAR, s, steps=2) + web([1, 1], s, steps=1) for s in (False, True)],
-     # from afar: each web one bent sheet
-     [shell(5, [q for v in (1, 0.02) for q in [[times("wx" if f == 0 else "wz", -s * v), f"spring + {times('ri', math.sqrt(max(0, 1 - (s * v) ** 2)))} - {times('sag', 1 - v)}", times("hz" if f == 0 else "hx", v)] for s in (-1, -0.72, 0, 0.72, 1)]], "tw", ["-gx + px * (b % nx + 0.5)", 0, "-gz + pz * (floor(b / nx) + 0.5)"], "web", FAR, let=dict(b="floor(i / 2)"), count="2 * nx * nz", turn=[0, f"{90 * f} + 180 * (i % 2)", 0], hide="left right top bottom", flat=True) for f in (0, 1)],
+    [[web(NEAR, s, steps=2) for s in ("plaster", "stones", "back")],
+     [sheets([1, 1], (1, 0.92, 0.7, 0.36, 0.01)), sheets(FAR, (1, 0.02))],
      on(ARCHES, [[arch(a, lv, "as_ - 0.02", "0.03", "(ad - 0.012)", "stone", st, o, when=c.replace("LAST", dict(x="nz", z="nx")[a]) if c else None) for a in "xz"
           for lv, st, o, c in ((NEAR, 8, 1 / cos(11.25), None), ([1, 1], 12, 1, "!many"), ([1, 1], 7, 1, "many"), (FAR, 3, 1, "l == 0 || l == LAST"))],
          [voussoirs(a, ["stone", "second"], NEAR, "as_", "0", 1, pick="arches == 1 ? s % 2 : 0", count=f"many ? 0 : {c}", round=0.01) for a, c in (("x", "nx * (nz + 1) * sx_"), ("z", "nz * (nx + 1) * sz_"))],
@@ -185,8 +197,9 @@ vault_groin = recipe("vault_groin", "Groin vault", M + "crypts and aisles with b
      [[spandrel("wx", "nx", 0, ["-gx + px * k", "spring", "(i % 2 == 0 ? 1 : -1) * (gz - thin)"], 0.03, lv, an), spandrel("wz", "nz", 90, ["(i % 2 == 0 ? 1 : -1) * (gx - thin)", "spring", "gz - pz * k"], 0.038, lv, an)] for lv, an in ((MID, (52, 44, 36, 28, 20)), (FAR, (52, 28)))],
      # where no arch is, the webs grow out of one block over each support
      box("0.96 * aw", "0.55 * ri", "0.96 * aw", ["-gx + px * (i % (nx + 1))", "spring", "-gz + pz * floor(i / (nx + 1))"], "stone", ALL, count="(nx + 1) * (nz + 1)", round=0.01, when="arches == 2"),
-     # rubble over the haunches: seen from above, the pockets are closed
-     box("x1 - x0", 0.12, "z1 - z0", ["(x0 + x1) / 2", "spring + 0.72 * ri - 0.06", "(z0 + z1) / 2"], "web", MID, let=dict(cx="-gx + px * (i % (nx + 1))", cz="-gz + pz * floor(i / (nx + 1))", x0="max(-gx, cx - fx)", x1="min(gx, cx + fx)", z0="max(-gz, cz - fz)", z1="min(gz, cz + fz)"), count="(nx + 1) * (nz + 1)"),
+     # seen from above: rubble and mortar fill the pockets level with the wall strips, and the outer arches are covered up to the backs of the webs
+     box("x1 - x0", 0.12, "z1 - z0", ["(x0 + x1) / 2", "spring + yf - 0.108", "(z0 + z1) / 2"], "mortar_rough", MID, joined=True, let=dict(cx="-gx + px * (i % (nx + 1))", cz="-gz + pz * floor(i / (nx + 1))", x0="max(-gx - rim, cx - fx)", x1="min(gx + rim, cx + fx)", z0="max(-gz - rim, cz - fz)", z1="min(gz + rim, cz + fz)"), count="(nx + 1) * (nz + 1)"),
+     [arch(a, MID, "2 * rim + 0.02", "tw + 0.022", "-0.01", "mortar_rough", 12, when=f"arches < 2 && (l == 0 || l == {last})") for a, last in (("x", "nz"), ("z", "nx"))],
      on(STANDS, column_grid()), lamps(LAMP, "top_", "nx * lz_", "lamp")],
     groin_let, over=0.05, loose=True, lights=[dict(at=[LAMP[0], "ly - 0.07", LAMP[2]], lumens="2600 * max(1, hx * hz / 2.4)", kelvin=3300, count="nx * lz_", when="lamp")], facts=[fact("bays", "Tramos", "Bays", "nx * nz"), fact("spring", "Altura do nascimento", "Height of the springing", "spring", "m")])
 
@@ -238,10 +251,11 @@ ROLL = both([(0.44, 0.1), (0.42, -0.2), (0.24, -0.42), (0.36, -0.74), (0, -1.0)]
 PLAIN = both([(0.45, 0.1), (0.42, -0.45), (0, -0.92)])
 
 
-def between(*arcs, levels, count, at, turn, rows=(4, 3, 2, 1, 0), **k):
-    """A web that hangs from arc to arc: rows from the ridge down to the springing, the stones in courses from rib to rib. The arcs are named so that its front looks down."""
+def between(*arcs, levels, count, at, turn, rows=(4, 3, 2, 1, 0), above=False, **k):
+    """A web that hangs from arc to arc: rows from the ridge down to the springing, the stones in courses from rib to rib. The arcs are named so that its front looks down.
+    `above`: its back, in rough mortar, a web's thickness farther out: there two webs meet on the ridge without a gap."""
     arcs = arcs[::-1] if arcs[0].flipped else arcs
-    return shell(len(arcs), [q.at(r) for r in rows for q in arcs], "tw", at, "web", levels, count=count, turn=turn, **k)
+    return shell(len(arcs), [q.at(r, "0", "(tw - 0.02)" if above else "0") for r in rows for q in arcs], 0.02 if above else "tw", at, "mortar_rough" if above else "web", levels, count=count, turn=turn, hide="front top bottom left right" if above else "back top left right", **k)
 
 
 def crocket(m, levels, h, r, out, wide, at, yaw, count, let, **k):
@@ -256,8 +270,8 @@ AR = Arc("a", "gx", "lz", "0", "lz", "ha")  # the arch across, between two bays
 DI = Arc("d", "gx", "(lz - 0.4 * bt)", "0", "0", "hc", True)  # the diagonal
 WA = Arc("w", "gx", "(lz - 0.66 * bt)", "gx", "zw", "ha")  # along the wall
 MI = Arc("m", "gx", "0", "0", "0", "hc")  # six parts: the rib in the middle
-WB = Arc("v", "gx", "(0.5 * bt)", "gx", "zw", "ha")
-QA, QW, QM = (Arc(p, "gx", z, x1, z1, "((ha + hc) / 2 + 0.02 * lz)", p != "o") for p, z, x1, z1 in (("p", "(lz - 0.2 * bt)", "0", "(lz / 2)"), ("q", "(lz - 0.53 * bt)", "(gx / 2)", "(zw / 2)"), ("o", "(0.25 * bt)", "(gx / 2)", "(zw / 2)")))
+WB = Arc("v", "gx", "(0.66 * bt)", "gx", "zw", "ha")
+QA, QW, QM = (Arc(p, "gx", z, x1, z1, "((ha + hc) / 2 + 0.02 * lz)", p != "o") for p, z, x1, z1 in (("p", "(lz - 0.2 * bt)", "0", "(lz / 2)"), ("q", "(lz - 0.53 * bt)", "(gx / 2)", "(zw / 2)"), ("o", "(0.33 * bt)", "(gx / 2)", "(zw / 2)")))
 A0 = copy.copy(AR)
 A0.z = "0"
 # the shafts of a pier, in widths of the arch across: how far out of the wall, how far to the side, how thick
@@ -269,9 +283,9 @@ knob = ((-1.16, 0.12), (-1.1, 0.42), (-0.92, 0.66), (-0.72, 0.6), (-0.6, 0.72), 
 
 def rib_parts():
     bay = dict(count="2 * nv", at=[0, 0, "-gz + 2 * lz * (floor(i / 2) + 0.5)"], turn=[0, "180 * (i % 2)", 0])
-    webs = lambda levels, **k: [
-        [between(*q, levels=levels, hide="top left right", **bay, **k) for q in ((AR, QA, DI), (AR.mirror(), QA.mirror(), DI.mirror()), (DI, QW, WA), (DI.mirror(), QW.mirror(), WA.mirror()))],
-        on(SEXT, [between(*q, levels=levels, hide="top left right", **bay, **k) for q in ((WB, QM, MI), (WB.mirror(), QM.mirror(), MI.mirror()))])]
+    webs = lambda levels, thin=False, **k: [[
+        [between(*(q[0], q[2]) if thin else q, levels=levels, above=up, **bay, **k) for q in ((AR, QA, DI), (AR.mirror(), QA.mirror(), DI.mirror()), (DI, QW, WA), (DI.mirror(), QW.mirror(), WA.mirror()))],
+        on(SEXT, [between(*(q[0], q[2]) if thin else q, levels=levels, above=up, **bay, **k) for q in ((WB, QM, MI), (WB.mirror(), QM.mirror(), MI.mirror()))])] for up in (False, True)]
     ribs = lambda section, levels, pick, **k: [
         A0.rib(section[0], "bt", ["0", 0, "-gz + 2 * lz * floor(i / 2)"], "stone", levels, count="2 * (nv + 1)", turn=[0, "180 * (i % 2)", 0], **k),
         [q.rib(section[1], "bd", m=pick, levels=levels, **bay, **k) for q in (DI, DI.mirror())], [q.rib(section[2], "bw", m=pick, levels=levels, **bay, **k) for q in (WA, WA.mirror())],
@@ -283,7 +297,7 @@ def rib_parts():
             [tube(0.01, path, material="stone", levels=MID, points=line, **bay) for path in ([DI.at(4), QA.at(4), AR.at(4)], [DI.at(4), QW.at(4), WA.at(4)])],
             [tube(0.01, [q.at(4), middle(q, d), d.at(3)], material="stone", levels=NEAR, points=line, bend="0.35 * lz", **bay) for q, d in ((QA, DI), (QA.mirror(), DI.mirror()), (QW, DI), (QW.mirror(), DI.mirror()))],
             [skin([[0, f"{num(b)} * bs", 0] for b, _ in knob], [[f"{num(r)} * bs"] * 2 for _, r in knob], [f"(i % 2 == 0 ? 1 : -1) * ({x})", y, f"-gz + 2 * lz * (floor(i / 2) + 0.5) + (i % 2 == 0 ? 1 : -1) * ({z})"], "stone", NEAR, steps=1, around=10, count="2 * nv") for x, y, z in (QA.at(4), QW.at(4), DI.at(3), DI.mirror().at(3))]]
-    return [on(STAR, star), webs(NEAR, steps=2), webs([1, 1], steps=1),
+    return [on(STAR, star), webs(NEAR, steps=2), webs([1, 1], steps=1), webs(FAR, True, steps=1, rows=(4, 2, 0)),
             ribs((ROLLS, ROLL, PLAIN), NEAR, "stone"), ribs((PLAIN, PLAIN, PLAIN), [1, 1], "stone", steps=1)]
 
 
@@ -330,7 +344,7 @@ def spots():
 
 
 def rib_backs():
-    """What closes it from outside: the wall between two windows and beside the end arches, rubble in the pockets, a ridge of mortar where two webs meet."""
+    """What closes it from outside: the wall between two windows and beside the end arches, and rubble in the pockets."""
     hs = [0.82, 0.64, 0.46, 0.26]
     zs = lambda q: f"(0.66 * bt + {WA.back(f'{q} * ha')})"
     n = "2 * (ns + 1)"
@@ -353,17 +367,17 @@ def rib_backs():
     out.append(ring_(AR, "-0.12 * bt", "1.3 * tw", "0.9 * bt", ["(i < 2 ? -1 : 1) * gx", "spring", "(i % 3 == 0 ? 1 : -1) * gz"], [0, "i < 2 ? 0 : 180", 0], 4, None))
     four = dict(sd="i % 4 < 2 ? 1 : -1", up="i % 2 == 0 ? 1 : -1", zc="-gz + 2 * lz * (floor(i / 4) + 0.5)")
     out.append(ring_(WA, "-0.02", "1.2 * tw", "wt", ["sd * (gx + wt / 2 - 0.004)", "spring", "zc + up * (lz - 0.66 * bt)"], [0, "90 * up", 0], "4 * nv", four))
-    out.append(ring_(WB, "-0.02", "1.2 * tw", "wt", ["sd * (gx + wt / 2 - 0.004)", "spring", "zc + up * 0.5 * bt"], [0, "-90 * up", 0], "4 * nv", four, when=SEXT))
-    q = "0.72 * ha"
-    corner_ = f"{DI.back(q)}"
-    pts = [["0", f"-1 * bk * {zs('0.72')}"], ["0", f"fw * {zs('0.72')}"], [f"du * {corner_}", f"fw * (0.4 * bt + dv * {corner_})"], [AR.back(q), "0"], [f"du * {corner_}", f"-1 * bk * (0.4 * bt + dv * {corner_})"]]
-    lid = dict(side="i % 2 == 0 ? 1 : -1", k="floor(i / 2)", mid="form == 1 && k % 2 == 1", up="side > 0 ? k < ns : k > 0", dn="side > 0 ? k > 0 : k < ns", fw="dn ? 1 : 0.02", bk="up ? 1 : 0.02", du="gx / dc", dv="(lz - 0.4 * bt) / dc")
-    out.append(prism(0.16, [[f"-0.9 * ({x})" if x != "0" else "0", y] for x, y in pts], ["side * gx", "spring + 0.72 * ha", "-gz + 2 * gz * k / ns"], "web", MID, let=lid, count=n, turn=[-90, "side > 0 ? 0 : 180", 0], when="!mid"))
-    # ridges
-    bay = dict(at=[0, "0.72 * tw", "-gz + 2 * lz * (floor(i / 2) + 0.5)"], turn=[0, "180 * (i % 2)", 0])
-    out.append(tube("0.62 * tw", [AR.at(4), QA.at(4), DI.at(4)], material="web", levels=MID, count="2 * nv", **bay))
-    out.append(tube("0.62 * tw", [WA.at(4), QW.at(4), DI.at(4)], material="web", levels=MID, count="2 * nv", **bay))
-    out.append(tube("0.62 * tw", [WA.mirror().at(4), QW.mirror().at(4), DI.at(4)], material="web", levels=MID, count="2 * nv", when=SEXT, **bay))
+    out.append(ring_(WB, "-0.02", "1.2 * tw", "wt", ["sd * (gx + wt / 2 - 0.004)", "spring", "zc + up * 0.66 * bt"], [0, "-90 * up", 0], "4 * nv", four, when=SEXT))
+    # rubble and mortar fill the pockets over each support, level with the wall strips
+    top, low = f"{hs[0]} * ha", f"({hs[0]} * ha - 0.1)"
+    dg, ac, edge_ = f"0.95 * {DI.back(low)}", f"({AR.back(low)} - 0.02)", "0.33 * bt"
+    zc = f"(0.66 * bt + {WA.back(low)} - 0.02)"
+    side_ = lambda on_, way: [[f"{on_} ? gx / dc * {dg} : {ac}", f"{way} * ({on_} ? 0.4 * bt + (lz - 0.4 * bt) / dc * {dg} : {edge_})"]]
+    wall_ = [["0.02 - wt", f"-1 * (bk ? {zc} : {edge_})"], ["0.02 - wt", f"fw ? {zc} : {edge_}"]]
+    lid = dict(side="i % 2 == 0 ? 1 : -1", k="floor(i / 2)", mid="form == 1 && k % 2 == 1 ? 1 : 0", fw="side > 0 ? k > 0 : k < ns", bk="side > 0 ? k < ns : k > 0")
+    where = ["side * gx", f"spring + {top} + 0.012 - 0.06", "-gz + 2 * gz * k / ns"]
+    for pts, c in ((wall_ + side_("fw", 1) + [[ac, "0"]] + side_("bk", -1), "!mid"), (wall_ + [[f"0.97 * {MI.back(low)}", "0"]], "mid")):
+        out.append(prism(0.12, [[f"-1 * ({x})", y] for x, y in pts], where, "mortar_rough", MID, let=lid, count=n, turn=[-90, "side > 0 ? 0 : 180", 0], when=c))
     return out
 
 
@@ -378,9 +392,9 @@ def bosses():
 
 
 rib_let = dict(
-    bt="rib", bd="0.62 * rib", bw="0.5 * rib", bs="0.44 * rib", tw="clamp(0.02 * w, 0.12, 0.25)", wt="max(0.2, 0.42 * bt)", gx="w / 2 - wt", gz="d / 2 - bt",
+    bt="rib", bd="0.62 * rib", bw="0.5 * rib", bs="0.44 * rib", tw="clamp(0.02 * w, 0.12, 0.25)", wt="max(0.2, 0.42 * bt)", gx="w / 2 - wt", gz="d / 2 - 1.12 * bt",
     nv="max(1, round(2 * gz / (form == 1 ? 2 * bay : bay)))", lz="gz / nv", zw="form == 1 ? lz / 2 : 0",
-    hc="tall * sqrt(gx * gx + pow(lz - 0.4 * bt, 2))", ha="max(0.955 * hc, max(gx, lz) * 1.002)", low="hc + 1.9 * tw", spring="stand == 2 ? 0.28 * bt : max(h - low, 1.5 + bt)",
+    hc="tall * sqrt(gx * gx + pow(lz - 0.4 * bt, 2))", ha="max(0.955 * hc, max(gx, lz) * 1.002)", low="hc + 1.4 * tw + 0.02", spring="stand == 2 ? 0.28 * bt : max(h - low, 1.5 + bt)",
     ns="form == 1 ? 2 * nv : nv", hk="1.05 * bt", **AR.let, **DI.let, under="sqrt((dr - bd) * (dr - bd) - (dr - dc) * (dr - dc))", **WA.let, **MI.let, **WB.let, **QA.let, **QW.let, **QM.let)
 
 vault_rib = recipe("vault_rib", "Rib vault", M + "naves of 6 to 15 m between the walls, aisles of 4 to 7 m, bays of 4 to 8 m; ribs across of 30 to 80 cm, diagonal ones a third thinner, webs of 12 to 30 cm; springing 4 to 25 m above the floor",
