@@ -45,7 +45,8 @@
   {"shape": "box", "size": [0.46, 0.012, "d + 0.024"], "at": ["w / 2 - 0.2", "h + 0.004", 0], "round": 0.005, "material": "linen", "levels": [0, 1], "when": "made"},
   {"shape": "box", "size": [0.46, 0.1, 0.01], "at": ["w / 2 - 0.2", "h - 0.09", "(i == 0 ? -1 : 1) * (d / 2 + 0.008)"], "count": 2, "material": "linen", "levels": [0, 1], "when": "made"},
   {"shape": "box", "size": [0.38, 0.045, 0.28], "at": ["xb - 0.15", "0.222 + 0.047 * i", 0.02], "count": 3, "pick": "i", "when": "(base == 1) && (made)", "round": 0.018, "material": ["linen", "cloth_sage_light", "linen"], "levels": [0, 0]},
-  {"shape": "cyl", "size": [0.032, 0.17, 0.032], "at": ["xb + 0.3 + 0.09 * i", 0.222, 0.08], "count": 2, "pick": "i", "when": "(base == 1) && (made)", "round": 0.006, "material": ["glass_amber", "pack_cream"], "levels": [0, 0]}
+  {"shape": "cyl", "size": [0.032, 0.17, 0.032], "at": ["xb + 0.3 + 0.09 * i", 0.222, 0.08], "count": 2, "pick": "i", "when": "(base == 1) && (made)", "round": 0.006, "material": ["glass_amber", "pack_cream"], "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.016, 0.035, 0.016], "at": ["xb + 0.3 + 0.09 * i", 0.392, 0.08], "count": 2, "when": "(base == 1) && (made)", "round": 0.003, "material": "plastic_black", "levels": [0, 0]}
  ],
  "moving": [
   {"id": "back", "name": {"pt": "Encosto", "en": "Back"}, "kind": "hinge", "axis": [0, 0, 1], "at": ["xb - lb_ * 0.12", "h - 0.08", 0], "open": -38, "seconds": 1.5, "say": {"pt": ["Levantar", "Baixar"], "en": ["Raise", "Lower"]}}
