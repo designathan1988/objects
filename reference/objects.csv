@@ -1056,7 +1056,7 @@ round_up;Round up;city.rides;4;ground;width, length, height, modules, colours;;;
 drop_tower;Torre de queda livre;city.rides;4;ground;width, length, height, modules, colours;;;;;
 mexican_hat;Chapéu mexicano;city.rides;4;ground;width, length, height, modules, colours;;;;;
 chair_swing;Balança que gira (cadeiras voadoras);city.rides;4;ground;width, length, height, modules, colours;;;;;
-wave_swinger;Balança gigante que se inclina;city.rides;4;ground;width, length, height, modules, colours;;;;;
+star_flyer;Torre de cadeiras voadoras;city.rides;4;ground;width, length, height, modules, colours;;;;;
 tea_cups;Xícara maluca;city.rides;4;ground;width, length, height, modules, colours;;;;;
 tagada;Samba (disco que pula);city.rides;4;ground;width, length, height, modules, colours;;;;;
 twister_ride;Twister;city.rides;4;ground;width, length, height, modules, colours;;;;;

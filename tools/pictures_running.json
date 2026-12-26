@@ -1,0 +1,10 @@
+{
+ "enterprise": {"spin": 0.1, "fly": 1, "boom": 1, "ram": 1, "rod_": 1},
+ "viking_ship": {"swing": 0.25, "tyre": 0.25},
+ "chair_swing": {"spin": 0.1, "fly": 1},
+ "mexican_hat": {"spin": 0.1, "table": 0.05, "lean": 0.8, "barrel": 0.8, "stage": 0.8, "rod": 0.8},
+ "kamikaze": {"run": 0.2, "beat1": 0.2, "beat2": 0.8, "beat3": 0.6},
+ "roller_coaster_track": {"train": 0.5},
+ "evolution": {"boom": 0.28, "ease": 0.28, "wheel": 0.8},
+ "giant_pendulum": {"swing": 0.2, "spin": 0.2, "floor": 1}
+}

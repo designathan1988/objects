@@ -25,7 +25,7 @@ def ringed(many, a, r, parts, y="0", more=None, id=None):
         assert zero(tz), "a part that rolls about z cannot be set round a circle"
         far = r if zero(z) else f"{r} + {z}"
         q["let"] = lets(**(dict(k="i") if m == 1 else dict(k=f"floor(i / ({m}))", j=f"i % ({m})")), **(more or {}), a_=a, sa="sin(a_)", ca="cos(a_)", **own)
-        q["at"] = [f"({far}) * sa" + ("" if zero(x) else f" + ({x}) * ca"), h if zero(y) else f"{y} + {h}", f"({far}) * ca" + ("" if zero(x) else f" - ({x}) * sa")]
+        q["at"] = [f"({far}) * sa" + ("" if zero(x) else f" + ({x}) * ca"), h if zero(y) else f"{y} + ({h})", f"({far}) * ca" + ("" if zero(x) else f" - ({x}) * sa")]
         q["turn"] = [tx, "a_" if zero(ty) else f"a_ + ({ty})", 0]
         q["count"] = many if m == 1 else f"({many}) * ({m})"
         if id:
@@ -153,7 +153,7 @@ def gondola():
     out += ringed("n_", "k * tn", "0 + rg", [prism(0.03, pan, lean(0, 0), ["seat", "trim"], MID, pick="k", **flare), *[prism(0.02, arrow(0.21 - 0.03 * q, 0.2 - 0.03 * q, 0.1), lean(0.42 + 0.26 * q, 0.026), ["board", "metal"], NEAR if q else MID, pick="k", **flare, **({"when": "n_ < 17"} if q == 2 else {})) for q in range(3)], strip("rim", 0.12, [0, 1.875, 1.03], ["bulbs_warm", "bulbs_red"], MID, pick="k"), box("rim + 0.06", 0.17, 0.03, [0, 1.85, 1.0], "board", NEAR)], **place)
     out += ringed("n_", "(k + 0.5) * tn", "rg / cos(tn / 2)", [bar(0.02, [[0, 1.17, 0.05], [0, 1.95, "0.98 / cos(tn / 2)"]], [0, 0, 0], "metal", NEAR), bar(0.018, [[0, 1.2, "0.1 - rg + ri"], [0, 1.86, "0.9 / cos(tn / 2)"]], [0, 0, 0], "steel", NEAR, when="n_ < 17")], **place)
     # what runs on the rails, and the eye the catch car takes hold of
-    out += ringed(4, "k * 90", "tw / 2", [box(0.42, 0.34, 0.12, [0, f"j == 0 ? -0.74 : 0.95", 0.3], "steel", NEAR, count=2), across([*ngon(0.09, 10)], 0.05, ["(j % 2 == 0 ? -1 : 1) * 0.13", "j < 2 ? -0.57 : 1.12", 0.235], "rubber", NEAR, count=4), across([[-0.14, 0], [0.14, 0], [0.1, 0.34], [0, 0.42], [-0.1, 0.34]], 0.06, [0, 1.2, 0.4], "guard", MID)], **place)
+    out += ringed(4, "k * 90", "tw / 2", [box(0.42, 0.34, 0.1, [0, "j == 0 ? -0.74 : 0.8", 0.34], "steel", NEAR, count=2), box(0.03, 0.2, 0.14, ["(j % 2 == 0 ? -1 : 1) * 0.075", "j < 2 ? -0.67 : 0.87", 0.26], "steel", NEAR, count=4), across(ngon(0.09, 10), 0.1, [0, "j == 0 ? -0.57 : 0.97", 0.235], "rubber", NEAR, count=2), across([[-0.14, 0], [0.14, 0], [0.1, 0.34], [0, 0.42], [-0.1, 0.34]], 0.06, [0, 1.2, 0.4], "guard", MID)], **place)
     return out
 
 
@@ -252,7 +252,7 @@ def ride():
         [{**p, "material": swap(p["material"])} for p in parts], SUMS, over=0.12, loose=True, clear=dict(front=2),
         moving=[dict(id="drop", name=two("Subir e cair", "Rise and drop"), kind="track", axis=[1, 0, 0], at=[0, 0, 0], start=0, span=0.02, path=[[0, 0, 0], [0, "travel", 0], [0, 0, 0]], open="2 * travel", seconds="beat", loop=True, fall=True, level=True),
                 dict(id="hold", name=two("Travas", "Harnesses"), kind="hinge", each="n_", axis=[f"cos{a}", 0, f"0 - sin{a}"], on="drop", at=[f"(rg + 0.04) * sin{a}", "ys + 0.92", f"(rg + 0.04) * cos{a}"], open=-78, seconds=1.4, say=dict(pt=["Abrir travas", "Travar"], en=["Release", "Lock"])), opening],
-        lights=[dict(at=["(rd - 0.5) * sin(i * 90 + 11)", "dk + 2.8", "(rd - 0.5) * cos(i * 90 + 11)"], count=4, lumens=3600, kelvin=3000, when="lit"), dict(at=["1.9 * sin(i * 180)", "ht + 0.9", "1.9 * cos(i * 180) * 1.3"], count=2, lumens=3000, kelvin=3000, when="lit"), dict(at=["(rg + 1.6) * sin(i * 180 + 30)", "ys + 0.6", "(rg + 1.6) * cos(i * 180 + 30)"], moves="drop", count=2, lumens=1800, kelvin=4200, when="lit")],
+        lights=[dict(at=["(rd - 0.5) * sin(i * 90 + 11)", "dk + 2.8", "(rd - 0.5) * cos(i * 90 + 11)"], count=4, lumens=3600, kelvin=3000, when="lit"), dict(at=[0, "ht + 0.4", "4.2 * cos(i * 180)"], count=2, lumens=3500, kelvin=3000, when="lit"), dict(at=["(rg + 1.6) * sin(i * 180 + 30)", "ys + 0.6", "(rg + 1.6) * cos(i * 180 + 30)"], moves="drop", count=2, lumens=1800, kelvin=4200, when="lit")],
         anchors=[anchor("ride", "sit", [f"(rg + 0.26) * sin{a}", "ys", f"(rg + 0.26) * cos{a}"], a, count="n_"), anchor("way_in", "stand", [0, "dk", "rd - 0.7"], 180), anchor("operator", "hand", [f"(rd + 0.5) * sin({CAB} * tb)", "dk + 1", f"(rd + 0.5) * cos({CAB} * tb)"], f"{CAB} * tb + 180")],
         facts=[fact("seats", "Lugares", "Seats", "n_"), fact("fall", "Altura da queda", "Drop", "travel", "m"), fact("speed", "Velocidade máxima", "Top speed", "vmax * 3.6", "km/h"), fact("height", "Altura", "Height", "h", "m")])
 

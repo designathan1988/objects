@@ -3,7 +3,7 @@
  "name": {"pt": "Evolution", "en": "Evolution"},
  "group": "city.rides",
  "place": "ground",
- "source": "Medidas de mercado: evolution de 40 lugares em 10 gôndolas (32 a 40 aqui), 20 a 21 m no ponto mais alto, braço a cerca de 3 voltas por minuto e roda a 10, montagem de 20 x 24 m; medidas dos membros tiradas de fotografias, com pessoas e grades por escala",
+ "source": "Market sizes: evolution with 40 seats in 10 gondolas (32 to 40 here), 20 to 21 m at its highest point, boom at about 3 turns a minute and wheel at 10, set up on 20 x 24 m; sizes of the members taken from photographs, with people and fences for scale",
  "box": ["w", "h", "deep"],
  "clear": {"left": "max(0, reach - w / 2)", "right": "max(0, reach - w / 2)", "front": 2},
  "over": 0.16,

@@ -13,6 +13,7 @@ extends Node3D
 
 const _LAMP_REACH: float = 14.0 # and further for what hangs high
 const _HIGH: float = 4.0 # above this a lamp lights a street: the eye opens at night, and it counts for more
+const SOFT: float = 3.0 # seconds until what runs in a loop is at its full speed
 
 ## The meshes, the points of use, the opening it cuts and the facts, all shared and only to be read; null before `setup` and after `release`.
 var model: ObjectLibrary.Model = null
@@ -120,13 +121,22 @@ func swing(part: StringName, share: float) -> void:
 		var tween: Tween = create_tween()
 		_running[part] = tween
 		if m.loop and share > 0.0:
-			var _run: MethodTweener = tween.set_loops().tween_method(func(x: float) -> void: open(part, x), 0.0, 1.0, m.seconds)
+			var at_speed: float = from + SOFT * 0.5 / m.seconds
+			var _start: MethodTweener = tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN).tween_method(func(x: float) -> void: open(part, fposmod(x, 1.0)), from, at_speed, SOFT)
+			var _then: CallbackTweener = tween.tween_callback(_run_on.bind(part, at_speed, m.seconds))
 		elif m.loop: # it runs down to where it began, and never hangs in the air
 			var _rest: MethodTweener = tween.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT).tween_method(func(x: float) -> void: open(part, x), from, 1.0, clampf((1.0 - from) * m.seconds, 0.5, 4.0))
 			var _done: CallbackTweener = tween.tween_callback(open.bind(part, 0.0))
 		else:
 			var _run: MethodTweener = tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT).tween_method(func(x: float) -> void: open(part, x), from, share, maxf(m.seconds * absf(share - from), 0.01))
 		return
+
+
+## What runs in a loop goes on at its full speed.
+func _run_on(part: StringName, from: float, seconds: float) -> void:
+	var tween: Tween = create_tween()
+	_running[part] = tween
+	var _run: MethodTweener = tween.set_loops().tween_method(func(x: float) -> void: open(part, fposmod(x, 1.0)), from, from + 1.0, seconds)
 
 
 ## The ids of what moves, each once; what only runs along with another is left out.

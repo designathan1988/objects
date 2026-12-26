@@ -8,7 +8,7 @@ import math
 from lib import *
 from ride_kamikaze import PLATE, add, booth, bulbs, co, drum, odd, pole, rod, si, star, times
 
-M = "Medidas de mercado: "
+M = "Market sizes: "
 PAINT = lambda id, pt, en, d: stuff(id, pt, en, d, "paint metal")
 on_fence = lambda p: {**p, "when": "fence"}
 flat_ = lambda *p: flat_list(list(p))
@@ -326,7 +326,7 @@ moving = [dict(id="boom", name=two("Girar", "Ride"), kind="hinge", axis=[0, 0, 1
           dict(id="harness", name=two("Travas de ombro", "Shoulder bars"), kind="hinge", each="ng", axis=[f"cos(i * {STEP_})", 0, f"0 - sin(i * {STEP_})"], at=[f"(rs - 0.2) * sin(i * {STEP_})", "yg + 1.44", f"(rs - 0.2) * cos(i * {STEP_})"], open=-50, seconds=1.6, on="wheel"),
           dict(id="gate", name=two("Portões", "Gates"), kind="hinge", axis=[0, 1, 0], each=4, at=[HUNG, 0, "hz - 0.07"], open="(i % 2 == 0 ? 1 : -1) * 92", seconds=1.2, when="fence")]
 
-evolution = recipe("evolution", "Evolution", M + "evolution de 40 lugares em 10 gôndolas (32 a 40 aqui), 20 a 21 m no ponto mais alto, braço a cerca de 3 voltas por minuto e roda a 10, montagem de 20 x 24 m; medidas dos membros tiradas de fotografias, com pessoas e grades por escala",
+evolution = recipe("evolution", "Evolution", M + "evolution with 40 seats in 10 gondolas (32 to 40 here), 20 to 21 m at its highest point, boom at about 3 turns a minute and wheel at 10, set up on 20 x 24 m; sizes of the members taken from photographs, with people and fences for scale",
     ["w", "h", "deep"],
     [length("w", "Comprimento do estrado", "Length of the deck", 17, 15.4, 21, "x"), length("d", "Profundidade entre as sapatas", "Depth between the feet", 21, 19, 25, "z"), length("h", "Altura parado", "Height at rest", 19, 17.5, 21, "y"), count("ng", "Gôndolas", "Gondolas", 10, 8, 10),
      PAINT("pa", "Pintura, primeira cor", "Paint, first colour", "enamel_red"), PAINT("pb", "Pintura, segunda cor", "Paint, second colour", "enamel_yellow"), PAINT("metal", "Aço claro, roda e grades", "Light steel, wheel and rails", "lacquer_white"), PAINT("car", "Gôndolas", "Gondolas", "enamel_red"), stuff("seat", "Assentos", "Seats", "enamel_yellow", "paint plastic"), stuff("bars", "Travas de ombro", "Shoulder bars", "plastic_black", "paint plastic metal"), switch("lit", "Lâmpadas", "Bulbs", True), switch("fence", "Grade em volta", "Fence round it", True)],
