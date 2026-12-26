@@ -171,14 +171,15 @@ function prism(p, level) {
 
 // ---------------------------------------------------------------- lathe
 function lathe(p, level) {
-  const points = flat(p.points, level, false), sweep = p.sweep ?? 360, n = latheSides(p, points, level), wide = Math.max(...points.map(q => q[0])), tall = Math.max(...points.map(q => q[1])) - Math.min(...points.map(q => q[1])), along = p.grain ? p.grain === 'y' : sweep >= 360 && tall > 2 * wide; let run = 0;
+  const points = flat(p.points, level, false), sweep = p.sweep ?? 360, n = latheSides(p, points, level), wide = Math.max(...points.map(q => q[0])), tall = Math.max(...points.map(q => q[1])) - Math.min(...points.map(q => q[1])), along = p.grain ? p.grain === 'y' : sweep >= 360 && tall > 2 * wide, o = p.oval ?? 1; let run = 0;
+  const put = (x, y, z, nx, ny, nz, u, v) => { if (o === 1) return vertex(x, y, z, nx, ny, nz, u, v); const l = Math.hypot(nx / o, ny, nz) || 1; vertex(x * o, y, z, nx / o / l, ny / l, nz / l, u, v) }; // drawn wider or narrower across: an egg, a bath tub
   for (let q = 0; q + 1 < points.length; q++) {
     const a = points[q], b = points[q + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), first = to.vertices;
-    for (let k = 0; k <= n; k++) { const t = k / n * sweep * RAD, c = Math.cos(t), s = -Math.sin(t), round = k / n * sweep * RAD * wide; vertex(a[0] * c, a[1], a[0] * s, a[4] * c, a[5], a[4] * s, along ? run : round, along ? round : run); vertex(b[0] * c, b[1], b[0] * s, b[2] * c, b[3], b[2] * s, along ? run + l : round, along ? round : run + l) }
+    for (let k = 0; k <= n; k++) { const t = k / n * sweep * RAD, c = Math.cos(t), s = -Math.sin(t), round = k / n * sweep * RAD * wide; put(a[0] * c, a[1], a[0] * s, a[4] * c, a[5], a[4] * s, along ? run : round, along ? round : run); put(b[0] * c, b[1], b[0] * s, b[2] * c, b[3], b[2] * s, along ? run + l : round, along ? round : run + l) }
     for (let k = 0; k < n; k++) { const i = first + k * 2; if (a[0] > 1e-7) tri(i, i + 2, i + 1); if (b[0] > 1e-7) tri(i + 1, i + 2, i + 3) } run += l;
   }
   if (sweep < 360) { const same = Math.hypot(points[0][0] - points[points.length - 1][0], points[0][1] - points[points.length - 1][1]) < 1e-7, outline = same ? points.slice(0, -1) : points, faces = outline.length > 2 ? cut(outline) : []; // a sheet without thickness has no cut face
-    for (const [t, way] of [[0, 1], [sweep * RAD, -1]]) { const c = Math.cos(t), s = -Math.sin(t), first = to.vertices, N = [-s * way, 0, c * way]; for (const q of outline) vertex(q[0] * c, q[1], q[0] * s, N[0], 0, N[2], q[0], q[1]); for (const [i, j, k] of faces) way > 0 ? tri(first + i, first + j, first + k) : tri(first + i, first + k, first + j) } }
+    for (const [t, way] of [[0, 1], [sweep * RAD, -1]]) { const c = Math.cos(t), s = -Math.sin(t), first = to.vertices, N = [-s * way, 0, c * way]; for (const q of outline) put(q[0] * c, q[1], q[0] * s, N[0], 0, N[2], q[0], q[1]); for (const [i, j, k] of faces) way > 0 ? tri(first + i, first + j, first + k) : tri(first + i, first + k, first + j) } }
 }
 
 // ---------------------------------------------------------------- tube

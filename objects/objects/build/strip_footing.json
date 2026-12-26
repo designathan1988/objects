@@ -15,7 +15,7 @@
   {"id": "t", "name": {"pt": "Espessura da parede", "en": "Wall thickness"}, "type": "length", "unit": "m", "min": 0.1, "max": 0.5, "step": 0.005, "default": 0.2},
   {"id": "bars", "name": {"pt": "Ferros na ponta", "en": "Bars at the ends"}, "type": "switch", "default": true},
   {"id": "body", "name": {"pt": "Sapata", "en": "Footing"}, "type": "material", "kinds": ["stone", "wall", "masonry"], "default": "concrete_fair"},
-  {"id": "wall_m", "name": {"pt": "Embasamento", "en": "Stem wall"}, "type": "material", "kinds": ["masonry", "wall", "stone"], "default": "block_grey"}
+  {"id": "wall_m", "name": {"pt": "Embasamento", "en": "Stem wall"}, "type": "material", "kinds": ["masonry", "wall", "stone"], "default": "block_39x19"}
  ],
  "let": [
   {"id": "hp", "is": "min(pad, h - 0.25)"}

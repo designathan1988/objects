@@ -9,7 +9,7 @@ const MOST_COPIES: int = 512
 const SHAPES: Array[StringName] = [&"box", &"cyl", &"ball", &"puff", &"prism", &"lathe", &"tube", &"sheet", &"card"]
 ## A straight longer than this is built in stretches.
 const LONGEST_STRAIGHT: float = 10.0
-const _NUMBERS: Array[StringName] = [&"radius", &"bend", &"sag", &"thick", &"sweep", &"taper", &"bow", &"crown", &"seam"]
+const _NUMBERS: Array[StringName] = [&"radius", &"bend", &"sag", &"thick", &"sweep", &"taper", &"bow", &"crown", &"seam", &"oval"]
 const _PLACED: int = 6 # a row of numbers begins with a part's place and turn; what follows is its form
 
 
@@ -68,6 +68,7 @@ class Form extends RefCounted:
 	var taper: float = 1.0
 	var bow: float = 0.0
 	var seam: float = 0.0
+	var oval: float = 1.0 # a lathe drawn wider or narrower along x
 
 	func labelled() -> bool:
 		return label_at.size() == 4 and label_at[2] > label_at[0] and label_at[3] > label_at[1]
@@ -538,6 +539,7 @@ static func _formed(plan: _Plan, row: PackedFloat64Array, form: PackedFloat64Arr
 			&"taper": f.taper = x
 			&"bow": f.bow = x
 			&"seam": f.seam = x
+			&"oval": f.oval = x
 	return f
 
 
@@ -1144,7 +1146,7 @@ static func corners(p: Part) -> PackedFloat64Array:
 			for k: int in range(0, line.size(), 6):
 				for a: int in 17:
 					var t: float = deg_to_rad(a * f.sweep / 16.0)
-					local.append_array([line[k] * cos(t), line[k + 1], -line[k] * sin(t)])
+					local.append_array([line[k] * f.oval * cos(t), line[k + 1], -line[k] * sin(t)])
 		&"tube": # a round, square or flat bar along a path
 			var r: float = 0.0 if is_nan(f.radius) else f.radius
 			for q: PackedFloat64Array in f.points:

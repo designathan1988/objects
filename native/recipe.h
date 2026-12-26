@@ -76,7 +76,7 @@ enum class Side : std::uint8_t { left, right, bottom, top, back, front, none };
 enum class Grain : std::uint8_t { none, x, y, z, other };
 enum class Section : std::uint8_t { round, square, flat };
 enum class Today : std::uint8_t { always, skip, only };
-enum Given : std::uint16_t { kRadius = 1, kBend = 2, kSag = 4, kThick = 8, kSweep = 16, kTaper = 32, kBow = 64, kCrown = 128, kSeam = 256 };
+enum Given : std::uint16_t { kRadius = 1, kBend = 2, kSag = 4, kThick = 8, kSweep = 16, kTaper = 32, kBow = 64, kCrown = 128, kSeam = 256, kOval = 512 };
 
 /// A colour laid on a box's front, between four shares of its width and height: x0, y0, x1, y1.
 struct Label {
@@ -92,7 +92,7 @@ struct Part {
   std::array<int, 2> levels{};
   Vec size{}, at{}, turn{};
   double round = 0;
-  double radius = 0, bend = 0, sag = 0, thick = 0, sweep = 360, taper = 1, bow = 0, crown = 0, seam = 0;
+  double radius = 0, bend = 0, sag = 0, thick = 0, sweep = 360, taper = 1, bow = 0, crown = 0, seam = 0, oval = 1;
   std::span<const Row> points;
   std::span<const Vec> path;
   std::span<const std::span<const Row>> holes;

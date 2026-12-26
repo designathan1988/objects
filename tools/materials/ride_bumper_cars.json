@@ -1,4 +1,10 @@
 {"materials": [
-["rink_steel", "metal", "#8f969c", "rink_floor", 0.36, 0.55, null, null, {"tile_m": 2.0}],
-["dodgem_mesh", "glass", "#c9cfd0", null, 0.6, 0, null, null, {"alpha": 0.3}]
+["rink_steel", "metal", "#7f8387", "rink_floor", 0.4, 0.15, null, null, {"tile_m": 2.0}],
+["dodgem_mesh", "glass", "#c9cfd0", null, 0.6, 0, null, null, {"alpha": 0.3}],
+["sheer_yellow", "glass", "#f2b52a", null, 0.7, 0, "tarp", ["Lona translúcida amarela", "Translucent yellow canvas"], {"alpha": 0.93}],
+["sheer_red", "glass", "#cf2f28", null, 0.7, 0, "tarp", ["Lona translúcida vermelha", "Translucent red canvas"], {"alpha": 0.93}],
+["board_navy", "paint", "#101a4c", null, 0.8, 0, "paint", ["Azul-marinho fosco", "Matt navy"]],
+["board_red", "paint", "#c3141c", null, 0.75, 0, null, null],
+["board_orange", "paint", "#ef6a12", null, 0.75, 0, null, null],
+["board_yellow", "paint", "#f6bd10", null, 0.75, 0, null, null]
 ]}

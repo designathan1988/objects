@@ -17,18 +17,22 @@
   {"id": "rafters_on", "name": {"pt": "Caibros por baixo", "en": "Rafters underneath"}, "type": "switch", "default": true},
   {"id": "tile", "name": {"pt": "Cobertura", "en": "Covering"}, "type": "material", "kinds": ["roofing", "sheet", "metal", "stone", "wall", "tile"], "default": "roof_slate"},
   {"id": "wood", "name": {"pt": "Madeira", "en": "Timber"}, "type": "material", "kinds": ["wood", "paint"], "default": "oak_smoked", "when": "rafters_on"},
-  {"id": "metal", "name": {"pt": "Remate", "en": "Finial"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass", "when": "top != 0"}
+  {"id": "metal", "name": {"pt": "Remate", "en": "Finial"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass", "when": "top != 0"},
+  {"id": "body", "name": {"pt": "Parede da torre", "en": "Tower wall"}, "type": "material", "kinds": ["wall", "stone", "masonry"], "default": "wall_render", "when": "h > 2.5 * (w + 2 * eave)"}
  ],
  "let": [
   {"id": "ww", "is": "w + 2 * eave"},
+  {"id": "hr", "is": "min(h, 2.5 * ww)"},
+  {"id": "yb", "is": "h - hr"},
   {"id": "nr", "is": "clamp(round(ww * 3.14 / 0.9), 8, 40)"}
  ],
  "parts": [
-  {"shape": "lathe", "points": [["ww / 2 - 0.04", 0], ["ww / 2", 0], ["ww / 2", 0.05], ["ww * (0.5 - 0.10) - flare * ww * 0.03", "h * 0.2 - flare * h * 0.075"], ["ww * 0.3 - flare * ww * 0.035", "h * 0.4 - flare * h * 0.05"], ["ww * 0.15 - flare * ww * 0.02", "h * 0.7"], [0.012, "h"], [0, "h"], [0, "h - 0.1"], ["ww * 0.15 - flare * ww * 0.02 - 0.03", "h * 0.7 - 0.1"], ["ww * 0.3 - flare * ww * 0.035 - 0.04", "h * 0.4 - flare * h * 0.05 - 0.09"], ["ww * 0.4 - flare * ww * 0.03 - 0.03", "h * 0.2 - flare * h * 0.075 - 0.07"], ["ww / 2 - 0.04", 0]], "at": [0, 0, 0], "material": "tile", "levels": [0, 2]},
-  {"shape": "tube", "path": [["ww / 2 - 0.1", -0.01, 0], ["ww * 0.4 - flare * ww * 0.03 - 0.06", "h * 0.2 - flare * h * 0.075 - 0.12", 0], ["ww * 0.3 - flare * ww * 0.035 - 0.08", "h * 0.4 - flare * h * 0.05 - 0.15", 0], [0.03, "h - 0.3", 0]], "at": [0, 0, 0], "radius": 0.03, "section": "square", "turn": [0, "i * 360 / nr", 0], "count": "rafters_on && h > 1 ? nr : 0", "material": "wood", "levels": [0, 1]},
-  {"shape": "lathe", "points": [[0, 0], ["clamp(w * 0.03, 0.06, 0.5) * 1.1", 0], ["clamp(w * 0.03, 0.06, 0.5) * 0.5", "clamp(w * 0.03, 0.06, 0.5) * 0.5"], ["clamp(w * 0.03, 0.06, 0.5) * 0.45", "clamp(w * 0.03, 0.06, 0.5) * 0.8"], ["clamp(w * 0.03, 0.06, 0.5) * 0.9", "clamp(w * 0.03, 0.06, 0.5) * 1.4"], ["clamp(w * 0.03, 0.06, 0.5) * 0.9", "clamp(w * 0.03, 0.06, 0.5) * 1.9"], ["clamp(w * 0.03, 0.06, 0.5) * 0.3", "clamp(w * 0.03, 0.06, 0.5) * 2.6"], ["clamp(w * 0.03, 0.06, 0.5) * 0.08", "clamp(w * 0.03, 0.06, 0.5) * 5"], [0, "clamp(w * 0.03, 0.06, 0.5) * 5"]], "at": [0, "h - clamp(w * 0.03, 0.06, 0.5) * h / ww", 0], "when": "top == 1", "material": "metal", "levels": [0, 1]}
+  {"shape": "lathe", "points": [["ww / 2 - 0.04", 0], ["ww / 2", 0], ["ww / 2", 0.05], ["ww * (0.5 - 0.10) - flare * ww * 0.03", "hr * 0.2 - flare * hr * 0.075"], ["ww * 0.3 - flare * ww * 0.035", "hr * 0.4 - flare * hr * 0.05"], ["ww * 0.15 - flare * ww * 0.02", "hr * 0.7"], [0.012, "hr"], [0, "hr"], [0, "hr - 0.1"], ["ww * 0.15 - flare * ww * 0.02 - 0.03", "hr * 0.7 - 0.1"], ["ww * 0.3 - flare * ww * 0.035 - 0.04", "hr * 0.4 - flare * hr * 0.05 - 0.09"], ["ww * 0.4 - flare * ww * 0.03 - 0.03", "hr * 0.2 - flare * hr * 0.075 - 0.07"], ["ww / 2 - 0.04", 0]], "at": [0, "yb", 0], "material": "tile", "levels": [0, 2]},
+  {"shape": "tube", "path": [["ww / 2 - 0.1", -0.01, 0], ["ww * 0.4 - flare * ww * 0.03 - 0.06", "hr * 0.2 - flare * hr * 0.075 - 0.12", 0], ["ww * 0.3 - flare * ww * 0.035 - 0.08", "hr * 0.4 - flare * hr * 0.05 - 0.15", 0], [0.03, "hr - 0.3", 0]], "at": [0, "yb", 0], "radius": 0.03, "section": "square", "turn": [0, "i * 360 / nr", 0], "count": "rafters_on && hr > 1 ? nr : 0", "material": "wood", "levels": [0, 1]},
+  {"shape": "cyl", "size": ["w / 2", "yb + 0.12", "w / 2"], "at": [0, 0, 0], "when": "yb > 0.02", "hide": ["top", "bottom"], "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "lathe", "points": [[0, 0], ["clamp(w * 0.03, 0.06, 0.5) * 1.1", 0], ["clamp(w * 0.03, 0.06, 0.5) * 0.5", "clamp(w * 0.03, 0.06, 0.5) * 0.5"], ["clamp(w * 0.03, 0.06, 0.5) * 0.45", "clamp(w * 0.03, 0.06, 0.5) * 0.8"], ["clamp(w * 0.03, 0.06, 0.5) * 0.9", "clamp(w * 0.03, 0.06, 0.5) * 1.4"], ["clamp(w * 0.03, 0.06, 0.5) * 0.9", "clamp(w * 0.03, 0.06, 0.5) * 1.9"], ["clamp(w * 0.03, 0.06, 0.5) * 0.3", "clamp(w * 0.03, 0.06, 0.5) * 2.6"], ["clamp(w * 0.03, 0.06, 0.5) * 0.08", "clamp(w * 0.03, 0.06, 0.5) * 5"], [0, "clamp(w * 0.03, 0.06, 0.5) * 5"]], "at": [0, "h - clamp(w * 0.03, 0.06, 0.5) * hr / ww", 0], "when": "top == 1", "material": "metal", "levels": [0, 1]}
  ],
  "facts": [
-  {"id": "pitch", "name": {"pt": "Inclinação média", "en": "Mean pitch"}, "is": "atan2(h, ww / 2)", "unit": "deg"}
+  {"id": "pitch", "name": {"pt": "Inclinação média", "en": "Mean pitch"}, "is": "atan2(hr, ww / 2)", "unit": "deg"}
  ]
 }

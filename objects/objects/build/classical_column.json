@@ -15,8 +15,9 @@
   {"id": "body", "name": {"pt": "Pedra", "en": "Stone"}, "type": "material", "kinds": ["stone", "wall", "wood"], "default": "marble_white"}
  ],
  "let": [
-  {"id": "dm", "is": "min(w, h / 2.4)"},
+  {"id": "dm", "is": "clamp(w, h / 12, h / 4)"},
   {"id": "y0", "is": "order == 1 ? 0 : dm * 0.48"},
+  {"id": "nfl", "is": "order < 2 ? 20 : 24"},
   {"id": "ch", "is": "order < 2 ? dm * 0.5 : order == 2 ? dm * 0.56 : dm * 1.1"},
   {"id": "sh", "is": "h - y0 - ch"}
  ],
@@ -24,7 +25,9 @@
   {"shape": "box", "size": ["dm * 1.4", "dm * 0.18", "dm * 1.4"], "at": [0, 0, 0], "round": 0.004, "when": "order != 1", "material": "body", "levels": [0, 2]},
   {"shape": "lathe", "points": [["dm * 0.45", 0], ["dm * 0.68", 0], ["dm * 0.7", "dm * 0.05"], ["dm * 0.68", "dm * 0.1"], ["dm * 0.58", "dm * 0.13"], ["dm * 0.56", "dm * 0.18"], ["dm * 0.62", "dm * 0.21"], ["dm * 0.62", "dm * 0.26"], ["dm * 0.52", "dm * 0.3"], ["dm * 0.45", "dm * 0.3"]], "at": [0, "dm * 0.18", 0], "when": "order != 1", "material": "body", "levels": [0, 1]},
   {"shape": "lathe", "points": [["0.01", 0], ["dm / 2", 0], ["dm * 0.505", "sh * 0.3"], ["dm * 0.47", "sh * 0.7"], ["dm * 0.42", "sh"], ["0.01", "sh"]], "at": [0, "y0", 0], "material": "body", "levels": [0, 2]},
-  {"shape": "tube", "path": [["dm * 0.494", 0, 0], ["dm * 0.501", "sh * 0.3", 0], ["dm * 0.466", "sh * 0.7", 0], ["dm * 0.42", "sh * 0.97", 0]], "at": [0, "y0 + 0.01", 0], "radius": "dm * 0.026", "section": "square", "turn": [0, "i * 360 / 14", 0], "count": "flutes ? 14 : 0", "material": "body", "levels": [0, 0]},
+  {"shape": "box", "size": ["dm * 0.02", "sh * 0.30", "dm * 0.03"], "at": ["dm * 0.4995 * sin(i * 360 / nfl)", "y0 + sh * 0.0", "dm * 0.4995 * cos(i * 360 / nfl)"], "turn": ["atan2(dm * 0.0050, sh * 0.30)", "i * 360 / nfl", 0], "count": "flutes ? nfl : 0", "hide": ["top", "bottom", "back"], "material": "body", "levels": [0, 0]},
+  {"shape": "box", "size": ["dm * 0.02", "sh * 0.40", "dm * 0.03"], "at": ["dm * 0.4845 * sin(i * 360 / nfl)", "y0 + sh * 0.3", "dm * 0.4845 * cos(i * 360 / nfl)"], "turn": ["atan2(dm * -0.0350, sh * 0.40)", "i * 360 / nfl", 0], "count": "flutes ? nfl : 0", "hide": ["top", "bottom", "back"], "material": "body", "levels": [0, 0]},
+  {"shape": "box", "size": ["dm * 0.02", "sh * 0.28", "dm * 0.03"], "at": ["dm * 0.4436 * sin(i * 360 / nfl)", "y0 + sh * 0.7", "dm * 0.4436 * cos(i * 360 / nfl)"], "turn": ["atan2(dm * -0.0467, sh * 0.28)", "i * 360 / nfl", 0], "count": "flutes ? nfl : 0", "hide": ["top", "bottom", "back"], "material": "body", "levels": [0, 0]},
   {"shape": "lathe", "points": [["dm * 0.4", 0], ["dm * 0.42", 0], ["dm * 0.46", "dm * 0.04"], ["dm * 0.42", "dm * 0.08"], ["dm * 0.42", "dm * 0.14"], ["dm * 0.6", "ch - dm * 0.16"], ["dm * 0.6", "ch - dm * 0.13"], ["dm * 0.4", "ch - dm * 0.13"]], "at": [0, "y0 + sh", 0], "when": "order < 2", "material": "body", "levels": [0, 1]},
   {"shape": "box", "size": ["dm * 1.3", "dm * 0.14", "dm * 1.3"], "at": [0, "h - dm * 0.14", 0], "round": 0.004, "material": "body", "levels": [0, 2]},
   {"shape": "lathe", "points": [["dm * 0.2", 0], ["dm * 0.44", 0], ["dm * 0.47", "dm * 0.04"], ["dm * 0.52", "dm * 0.12"], ["dm * 0.5", "ch - dm * 0.13"], ["dm * 0.2", "ch - dm * 0.13"]], "at": [0, "y0 + sh", 0], "when": "order == 2", "material": "body", "levels": [0, 1]},

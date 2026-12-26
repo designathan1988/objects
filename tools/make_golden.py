@@ -17,7 +17,7 @@ shapes = dict(id="golden_shapes", box=["w", "h", "w"], params=[num("w", 1.2, 0.2
     dict(shape="puff", size=["w / 2", 0.16, 0.6], round=0.04, crown=0.02, sag=0.01, seam=0.004, material="skin", levels=[0, 2]),
     dict(shape="prism", size=[0.05], points=[["-w / 2", 0], ["w / 2", 0, 0.05], ["w / 2", "h", 0, "w * 0.2"], ["-w / 2", "h"]], holes=[[[-0.1, 0.1, 0.02], [0.1, 0.1, 0.02], [0.1, 0.3, 0.02], [-0.1, 0.3, 0.02]]], round=0.003, turn=[0, 30, 10], material="skin", levels=[0, 2]),
     dict(shape="lathe", points=[[0, 0], [0.2, 0, 0.02], [0.15, "h"], [0, "h"]], material="skin", levels=[0, 2]),
-    dict(shape="lathe", points=[[0.4, 0], [0.45, 0], [0.45, 0.05], [0.4, 0.05]], sweep="90 + w * 10", turn=[90, 0, 0], material="skin", levels=[0, 2]),
+    dict(shape="lathe", points=[[0.4, 0], [0.45, 0], [0.45, 0.05], [0.4, 0.05]], sweep="90 + w * 10", oval="0.5 + w / 10", turn=[90, 0, 0], material="skin", levels=[0, 2]),
     dict(shape="tube", radius=0.02, bend=0.08, path=[[0, 0, 0], ["w", 0, 0], ["w", "h", 0]], material="skin", levels=[0, 2]),
     dict(shape="tube", radius=0.015, thick=0.006, section="flat", bend=0.05, path=[[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0], [0, 0, 0]], material="skin", levels=[0, 1]),
     dict(shape="tube", points=[[-0.05, 0], [0.05, 0], [0.05, 0.04, 0.01], [-0.05, 0.08]], path=[[-0.5, 0, 0], [0, 0, 0], [0.3, 0, -0.4]], material="skin", levels=[0, 2]),

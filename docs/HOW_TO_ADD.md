@@ -49,7 +49,7 @@ What keeps an object right when it is dragged:
 | `ball` | radius; `at` is its middle | |
 | `puff` | width, height, depth | a cushion: `round`, `crown` (how much the broad faces swell), `sag`, `seam` (radius of the cord) |
 | `prism` | depth | `points` (x, y) anticlockwise, `holes`, `round`. A point may be `[x, y, round, bow]`: a corner eased by an arc, an edge swollen by so many metres |
-| `lathe` | none | `points` (radius, y), going up outside and back down inside; `sweep` in degrees |
+| `lathe` | none | `points` (radius, y), going up outside and back down inside; `sweep` in degrees; `oval`: how wide along x for 1 along z (an egg, a bath tub, a boat) |
 | `tube` | none | `path`, `radius`, `bend`, `section`: `round`, `square` or `flat` (then `thick`). A path that ends where it began is a ring. With `points` (x, y) in place of `radius`, that outline is swept along the path and mitred at its corners: mouldings, gutters, handrails. A path never holds the same point twice |
 | `sheet` | thickness | four `points`, `sag`, `thick`; `flat: true` for a plain panel that does not bend (12 triangles in place of 192) |
 | `card` | width, height from its foot | `picture` |

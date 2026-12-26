@@ -89,7 +89,7 @@ arm = [
 arm_lamps = lamps([box(0.03, 0.12, "lb", at_arm(0, "lb / 2 + 0.62", 0.165, 0.06), ["bulbs_warm", "bulbs_red", "bulbs_white", "bulbs_blue"], MID, turn=["th", 0, 0], pick="k", hide="front back bottom")])
 rods = [part("tube", ["pc", "pb"], NEAR, [f"{SIDE} * 0.155", 0, 0], points=SECTION(0.018, 5), path=[[0, "yh - 0.20", "zh"], [0, f"{YP} - 0.30", "zt"]], count=2, pick="k"), bar(0.02, [[0, "yh - 0.20", "zh"], [0, f"{YP} - 0.30", "zt"]], [0, 0, 0], ["pc", "pb"], [1, 1], pick="k")]
 barrel = [tube(0.095, chord(-0.04, 0.95), [0, ay, ax], "pa", MID), tube(0.108, chord(0.0, 0.07), [0, ay, ax], "steel_brushed", NEAR), tube(0.108, chord(0.89, 0.97), [0, ay, ax], "steel_brushed", NEAR)]
-piston = [tube(0.035, chord(-0.97, 0.02), [0, by, bx], "chrome", NEAR), prism(0.12, SECTION(0.055, 8), [0, by, bx], "steel", NEAR, turn=[0, 90, 0])]
+piston = [tube(0.035, chord(-0.99, 0.02), [0, by, bx], "chrome", NEAR), prism(0.12, SECTION(0.055, 8), [0, by, bx], "steel", NEAR, turn=[0, 90, 0])]
 
 # ------------------------------------------------------------------ the hub that turns, with its basket and umbrella
 umbrella = lambda lv, many: lathe([[0.71, "h - 0.45"], [0.66, "h - 0.29"], [0.51, "h - 0.135"], [0.28, "h - 0.04"], [0, "h"]], [0, 0, 0], COLOURS, lv, count=many, pick="i", sweep=360 / many, turn=[0, f"i * {360 / many}", 0])
@@ -173,7 +173,7 @@ MOVES = [dict(id="spin", name=two("Voar", "Fly"), kind="hinge", axis=[0, 1, 0], 
 
 ride = recipe("flying_planes", "Little aeroplanes", "Market sizes: children's plane ride (Mini Jet type) with 6 planes on 11 m or 8 planes on 12.5 m, 5.2 turns per minute, 4.2 m high at work. From photographs: biplanes for two, 2.9 m long and 2.2 m across the wings, umbrella 3.2 to 3.4 m up",
     ["w", "max(h + 0.12, 3.64)", "w"],
-    [length("w", "Largura com a grade", "Width with the fence", 11.0, 10.4, 15, "r"), length("h", "Altura do guarda-sol", "Height of the umbrella", 3.4, 3.35, 3.9, "y"), angle("fly", "Quanto os aviões sobem", "How far the planes rise", 40, 26, 44),
+    [length("w", "Largura com a grade", "Width with the fence", 11.0, 10.4, 15, "r"), length("h", "Altura do guarda-sol", "Height of the umbrella", 3.4, 3.35, 3.9, "y"), angle("fly", "Quanto os aviões sobem", "How far the planes rise", 40, 26, 42),
      PAINT("pa", "Primeira cor", "First colour", "enamel_red"), PAINT("pb", "Segunda cor", "Second colour", "enamel_yellow"), PAINT("pc", "Terceira cor", "Third colour", "enamel_green"), PAINT("pe", "Quarta cor", "Fourth colour", "enamel_purple"), PAINT("pd", "Cor clara", "Light colour", "enamel_cream"),
      stuff("seat", "Assentos", "Seats", "leather_black", "leather plastic fabric"), PAINT("metal", "Braços", "Arms", "enamel_purple"), PAINT("metal2", "Braços, segunda cor", "Arms, second colour", "enamel_red"), PAINT("bars", "Grade", "Fence", "galvanised"), switch("lit", "Luzes", "Lights", True)],
     [base, rides_on("spin", [hub, hub_lamps]), arms(arm, "arm"), arms(arm_lamps, "arm"), arms(rods, "rod"), arms(barrel, "barrel"), arms(piston, "piston"), flock(plane), flock(screw, "screw"), fence, gates, sign, tower, sock],

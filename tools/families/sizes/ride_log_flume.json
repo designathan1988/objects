@@ -4,9 +4,9 @@
    [
     {
      "d": 43,
-     "h": 9
+     "h": 9.5
     },
-    "43 m, chute of 9 m"
+    "43 m, chute of 9.5 m"
    ],
    [
     {
@@ -20,12 +20,12 @@
    ],
    [
     {},
-    "47 m, chute of 11 m, as it comes"
+    "47 m, chute of 12 m, as it comes"
    ],
    [
     {
      "d": 49,
-     "h": 12,
+     "h": 11,
      "sign": false,
      "lit": false
     },

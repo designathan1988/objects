@@ -1026,6 +1026,7 @@ func _lathe(p: ObjectRecipe.Part, level: int) -> void:
 		high = maxf(high, q[k * 6 + 1])
 	var along: bool = p.common.grain == &"y" if p.common.grain else f.sweep >= 360.0 and high - low > 2.0 * wide
 	var whole: float = deg_to_rad(f.sweep)
+	var o_x: float = f.oval # drawn wider or narrower across: an egg, a bath tub
 	var run: float = 0.0
 	_room((count - 1) * (n + 1) * 2 + 2 * count, 2 * (count - 1) * n + 2 * count)
 	for k: int in count - 1:
@@ -1038,14 +1039,14 @@ func _lathe(p: ObjectRecipe.Part, level: int) -> void:
 			var c: float = cos(t)
 			var s: float = -sin(t)
 			var about: float = t * wide
-			var na: Vector3 = Vector3(q[a + 4] * c, q[a + 5], q[a + 4] * s)
-			var nb: Vector3 = Vector3(q[b + 2] * c, q[b + 3], q[b + 2] * s)
+			var na: Vector3 = _across(Vector3(q[a + 4] * c, q[a + 5], q[a + 4] * s), o_x)
+			var nb: Vector3 = _across(Vector3(q[b + 2] * c, q[b + 3], q[b + 2] * s), o_x)
 			if along:
-				_put(Vector3(q[a] * c, q[a + 1], q[a] * s), na, run, about, Vector3(-q[a + 5] * c, q[a + 4], -q[a + 5] * s), -1.0)
-				_put(Vector3(q[b] * c, q[b + 1], q[b] * s), nb, run + l, about, Vector3(-q[b + 3] * c, q[b + 2], -q[b + 3] * s), -1.0)
+				_put(Vector3(q[a] * c * o_x, q[a + 1], q[a] * s), na, run, about, Vector3(-q[a + 5] * c, q[a + 4], -q[a + 5] * s), -1.0)
+				_put(Vector3(q[b] * c * o_x, q[b + 1], q[b] * s), nb, run + l, about, Vector3(-q[b + 3] * c, q[b + 2], -q[b + 3] * s), -1.0)
 			else:
-				_put(Vector3(q[a] * c, q[a + 1], q[a] * s), na, about, run, Vector3(s, 0.0, -c), 1.0)
-				_put(Vector3(q[b] * c, q[b + 1], q[b] * s), nb, about, run + l, Vector3(s, 0.0, -c), 1.0)
+				_put(Vector3(q[a] * c * o_x, q[a + 1], q[a] * s), na, about, run, Vector3(s, 0.0, -c), 1.0)
+				_put(Vector3(q[b] * c * o_x, q[b + 1], q[b] * s), nb, about, run + l, Vector3(s, 0.0, -c), 1.0)
 		for i: int in n:
 			var o: int = first + i * 2
 			if q[a] > 1e-7:
@@ -1054,11 +1055,16 @@ func _lathe(p: ObjectRecipe.Part, level: int) -> void:
 				_tri(o + 1, o + 2, o + 3)
 		run += l
 	if f.sweep < 360.0:
-		_lathe_ends(q, count, whole)
+		_lathe_ends(q, count, whole, o_x)
+
+
+## The outward way of a face once it is drawn wider or narrower along x.
+static func _across(out: Vector3, o_x: float) -> Vector3:
+	return out if o_x == 1.0 else Vector3(out.x / o_x, out.y, out.z).normalized()
 
 
 ## The two cut faces of a lathe that does not go all the way round.
-func _lathe_ends(q: PackedFloat64Array, count: int, whole: float) -> void:
+func _lathe_ends(q: PackedFloat64Array, count: int, whole: float, o_x: float) -> void:
 	var last: int = (count - 1) * 6
 	var n: int = count - 1 if Vector2(q[0] - q[last], q[1] - q[last + 1]).length() < 1e-7 else count
 	var line: PackedFloat64Array = PackedFloat64Array()
@@ -1073,7 +1079,7 @@ func _lathe_ends(q: PackedFloat64Array, count: int, whole: float) -> void:
 		var s: float = -sin(t)
 		_flat_face(faces, way > 0.0)
 		for k: int in n:
-			_put(Vector3(line[k * 2] * c, line[k * 2 + 1], line[k * 2] * s), Vector3(-s * way, 0.0, c * way), line[k * 2], line[k * 2 + 1], Vector3(c, 0.0, s), way)
+			_put(Vector3(line[k * 2] * c * o_x, line[k * 2 + 1], line[k * 2] * s), _across(Vector3(-s * way, 0.0, c * way), o_x), line[k * 2], line[k * 2 + 1], Vector3(c, 0.0, s), way)
 
 
 ## The triangles of a cut outline, its points to come next; the other way round where it is seen from behind.

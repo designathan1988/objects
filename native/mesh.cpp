@@ -275,7 +275,7 @@ class Mesh::Maker {
   /// Copies of a part that differ in their place, their turn and their material alone are drawn once: the others take its vertices, as
   /// they were before they were turned and moved, so that not a decimal changes.
   static bool alike(const Part& a, const Part& b) {
-    return a.part == b.part && a.size == b.size && a.round == b.round && a.radius == b.radius && a.bend == b.bend && a.sag == b.sag && a.thick == b.thick && a.sweep == b.sweep &&
+    return a.part == b.part && a.size == b.size && a.round == b.round && a.radius == b.radius && a.bend == b.bend && a.sag == b.sag && a.thick == b.thick && a.sweep == b.sweep && a.oval == b.oval &&
            a.taper == b.taper && a.bow == b.bow && a.crown == b.crown && a.seam == b.seam && a.points.data() == b.points.data() && a.path.data() == b.path.data() && a.holes.data() == b.holes.data();
   }
   /// Whether a part is drawn in one piece, all of one material, and has more to it than a plain box or a card.
@@ -913,13 +913,22 @@ class Mesh::Maker {
     }
     open(p.material, 2 * (many - 1) * (N + 1) + 2 * many, 6 * (many - 1) * N + 6 * many);
     double run = 0;
+    const double o = p.oval;  // drawn wider or narrower across: an egg, a bath tub
+    const auto put = [&](double x, double y, double z, double nx, double ny, double nz, double u, double v) -> void {
+      if (o == 1) {
+        vertex(x, y, z, nx, ny, nz, u, v);
+        return;
+      }
+      const double l = std::max(length(nx / o, ny, nz), 1e-12);
+      vertex(x * o, y, z, nx / o / l, ny / l, nz / l, u, v);
+    };
     for (std::size_t q = 0; q + 1 < many; ++q) {
       const Lined &a = line_[q], &b = line_[q + 1];
       const double to = run + length(b.x - a.x, b.y - a.y);
       const Id first = next_;
       for (const auto& [round, c, s] : arc_) {
-        vertex(a.x * c, a.y, a.x * s, a.out_x * c, a.out_y, a.out_x * s, along ? run : round, along ? round : run);
-        vertex(b.x * c, b.y, b.x * s, b.in_x * c, b.in_y, b.in_x * s, along ? to : round, along ? round : to);
+        put(a.x * c, a.y, a.x * s, a.out_x * c, a.out_y, a.out_x * s, along ? run : round, along ? round : run);
+        put(b.x * c, b.y, b.x * s, b.in_x * c, b.in_y, b.in_x * s, along ? to : round, along ? round : to);
       }
       for (Id k = 0; k < N; ++k) {  // on the axis a face has but three corners
         const Id i = first + k * 2;
@@ -936,7 +945,7 @@ class Mesh::Maker {
       for (const int way : {1, -1}) {
         const double t = way > 0 ? 0 : turn * kRad, c = std::cos(t), s = -std::sin(t);
         const Id first = next_;
-        for (const Flat2& q : section_.all) vertex(q.x * c, q.y, q.x * s, -s * way, 0, c * way, q.x, q.y);
+        for (const Flat2& q : section_.all) put(q.x * c, q.y, q.x * s, -s * way, 0, c * way, q.x, q.y);
         for (const auto& [i, j, k] : section_.out) {
           if (way > 0) tri(first + i, first + j, first + k);
           else tri(first + i, first + k, first + j);

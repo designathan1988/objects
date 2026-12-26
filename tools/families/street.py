@@ -208,26 +208,43 @@ post = recipe("postbox", "Letter box", M + "column 40 to 50 cm in diameter and 1
 
 
 # ------------------------------------------------------------------ telephone hood
-EGG = [(0.402, 0), (0.428, 0.07), (0.444, 0.16), (0.446, 0.26), (0.43, 0.36), (0.395, 0.46), (0.335, 0.55), (0.25, 0.625), (0.14, 0.675), (0, 0.695)]
-hood_line = [[f"{a} * q", f"{b} * q"] for a, b in EGG] + [[f"max(0, {a} * q - 0.014)", f"{b} * q - {0.014 if b > 0.5 else 0.0:.3f}"] for a, b in EGG[::-1]] + [["0.402 * q", 0]]
+# Measured on photographs of the Brazilian "orelhao" from the side: the shell is an egg cut aslant (some 50 degrees), 1.12 m along the cut and 0.69 m deep,
+# a quarter narrower across than along; its peak stands over the caller, its tip hangs low before the post, and the telephone is INSIDE, on its back wall.
+CUT, LONG, DEEP, OVAL = 52, 0.56, 0.69, 0.75
+EGG = [(1.000, 0.000), (0.998, 0.099), (0.987, 0.218), (0.957, 0.360), (0.905, 0.503), (0.822, 0.643), (0.705, 0.772), (0.547, 0.882), (0.360, 0.957), (0.180, 0.992), (0, 1)]
+HOOD_IN = 0.014
+_seen = lambda r, y: (y * math.cos(math.radians(CUT)) + r * math.sin(math.radians(CUT)), r * math.cos(math.radians(CUT)) - y * math.sin(math.radians(CUT)))  # height and reach of a point of the outline
+_side = [_seen(w * r * LONG, y * DEEP) for r, y in EGG for w in (1, -1)]
+TOP_, TIP_, FRONT_, BACK_ = max(q[0] for q in _side) + 0.004, min(q[0] for q in _side), max(q[1] for q in _side), min(q[1] for q in _side)
+
+
+def _wall(y, x=0):
+    """How far back the inside of the shell is at this height over the middle of its mouth, x to the side of it."""
+    ring = [(math.sqrt((r * LONG - HOOD_IN) ** 2 - (x / OVAL) ** 2), k * DEEP) for r, k in EGG if r * LONG - HOOD_IN >= x / OVAL]
+    line = [_seen(-r, k) for r, k in ring] + [_seen(r, k) for r, k in ring[::-1]]
+    return min(a[1] + (b[1] - a[1]) * (y - a[0]) / (b[0] - a[0]) for a, b in zip(line, line[1:]) if min(a[0], b[0]) <= y <= max(a[0], b[0]) and a[0] != b[0]) + HOOD_IN
+
+
+CALL = 0.6  # the middle of the telephone hangs so far under the top of the shell
+hood_line = [[f"{r * LONG:.4f} * q", f"{y * DEEP:.4f} * q"] for r, y in EGG] + [[f"max(0, {r * LONG:.4f} * q - {HOOD_IN})", f"{y * DEEP:.4f} * q - {HOOD_IN if y > 0.6 else 0.0}"] for r, y in EGG[::-1]] + [[f"{LONG} * q", 0]]
 hx = "-w / 2 + pitch * (i + 0.5)"
 kx = hx.replace("(i ", "(k ")
-phone = recipe("phone", "Telephone hood", NBR + "NBR 9050: controls between 80 cm and 1.20 m above the floor; " + M + "fibreglass dome 90 cm in diameter with the top at 2.10 m, post of 76 mm", ["w", "h", "0.92 * q"],
-    [W(0.9, 0.75, 4.2), H(2.1, 1.75, 2.3), choice("stand", "Poste", "Post", "one", ("one", "Um para cada cúpula", "One for each hood"), ("shared", "Um para cada duas", "One for every two"), when="w >= 1.5 && round(w) % 2 == 0"), switch("tray", "Prateleira", "Shelf", True), PAINT("plastic_orange", "Cúpula", "Hood"), METAL("lacquer_blue", "Poste", "Post"), PAINT("graphite", "Aparelho", "Telephone", id="set")],
-    [# the hood: an egg cut across, its mouth looking down and forward; a lip runs round the cut
-     lathe(hood_line, [hx, "yc", "zc"], "body", ALL, count="nh", turn=[-50, 0, 0]), tube(0.011, [[f"0.395 * q * {a:.4f}", f"0.395 * q * {b:.4f} * cos(40)", f"0.395 * q * {b:.4f} * sin(40)"] for a, b in (lambda c: c + c[:1])(cuts(28))], [hx, "yc", "zc"], "body", MID, count="nh"),
-     cyl(0.038, "yc + 0.2 * q", ["share ? (i * 2 + 1) * pitch - w / 2 : " + hx, 0, "zp"], "metal", ALL, count="posts"), cyl(0.04, 0.02, ["share ? (i * 2 + 1) * pitch - w / 2 : " + hx, "yc + 0.2 * q", "zp"], "metal", NEAR, count="share ? posts : 0", round=0.008), foot("share ? (k * 2 + 1) * pitch - w / 2 : " + kx, "zp", 0.22, many="posts"),
-     # arms: from the post back to the hood's shell, and along to the next telephone when a post is shared
-     box(0.05, 0.05, "0.42 * q", [hx, "yc + 0.14 * q", "zp - 0.21 * q"], "metal", MID, count="nh", hide="front"), box(0.16, 0.16, 0.012, [hx, "yp - 0.08", "zp + 0.043"], "metal", MID, count="nh", round=0.003), box("pitch + 0.05", 0.05, 0.05, ["(i * 2 + 1) * pitch - w / 2", "yp - 0.085", "zp"], "metal", ALL, count="share ? posts : 0", round=0.003),
-     box(0.05, "yc + 0.2 * q - yp + 0.084", 0.05, [hx, "yp - 0.084", "zp"], "metal", MID, count="share ? nh : 0", round=0.003),
-     # the telephone: a case, a hood over the screen, twelve keys, a slot for cards, and the receiver on its hook with a coiled cord
-     box(0.26, 0.4, 0.1, [hx, "yp - 0.2", "zp + 0.099"], "set", ALL, count="nh", round=0.012), box(0.11, 0.035, 0.003, [f"{hx} + 0.045", "yp + 0.12", "zp + 0.1505"], "screen_green", MID, count="nh"), box(0.12, 0.17, 0.003, [f"{hx} + 0.045", "yp - 0.07", "zp + 0.1498"], "steel_brushed", MID, count="nh", round=0.001), box(0.026, 0.022, 0.006, ["-w / 2 + pitch * (floor(i / 12) + 0.5) + 0.045 + (i % 3 - 1) * 0.036", "yp - 0.052 + 0.037 * floor((i % 12) / 3)", "zp + 0.1535"], "plastic_white", NEAR, count="nh * 12", round=0.0015, hide="back"), box(0.09, 0.012, 0.006, [f"{hx} + 0.045", "yp - 0.12", "zp + 0.151"], "steel_brushed", NEAR, count="nh", round=0.001), box(0.07, 0.003, 0.0014, [f"{hx} + 0.045", "yp - 0.1155", "zp + 0.1545"], "shadow_gap", NEAR, count="nh", hide="back"),
-     tube(0.014, [[0, -0.095, 0], [0, -0.06, 0.018], [0, 0.06, 0.018], [0, 0.095, 0]], [f"{hx} - 0.082", "yp + 0.04", "zp + 0.18"], "plastic_black", MID, count="nh", bend=0.03, moves="receiver"), cyl(0.026, 0.024, [f"-w / 2 + pitch * (floor(i / 2) + 0.5) - 0.082", f"yp + 0.04 - 0.012 + {sx} * 0.095", "zp + 0.17"], "plastic_black", MID, count="nh * 2", turn=[90, 0, 0], round=0.005, moves="receiver"), box(0.03, 0.03, 0.022, [f"{hx} - 0.082", "yp + 0.025", "zp + 0.158"], "steel_brushed", NEAR, count="nh", round=0.003),
-     tube(0.0045, [[-0.082, -0.075, 0.17], [-0.088, -0.17, 0.175], [-0.05, -0.27, 0.15], [0.01, -0.255, 0.12], [0.03, -0.195, 0.1]], [hx, "yp", "zp"], "rubber", NEAR, count="nh", bend=0.06),
-     box(0.34, 0.02, 0.2, [hx, "yp - 0.36", "zp + 0.13"], "metal", MID, count="tray ? nh : 0", round=0.006), box(0.04, 0.02, 0.08, [hx, "yp - 0.379", "zp + 0.07"], "metal", MID, count="tray ? nh : 0"), box(0.05, 0.3, 0.062, [hx, "yp - 0.38", "zp"], "metal", NEAR, count="tray && share ? nh : 0"), box(0.24, 0.022, 0.16, [hx, "yp - 0.3395", "zp + 0.13"], ["paper_white", "label_cream"], NEAR, count="tray ? nh : 0", when="rand(i + 5) > 0.5", turn=[0, "8 * rand(i) - 4", 0], round=0.002)],
-    dict(nh="max(1, round(w / 1))", pitch="w / nh", q="min(1, nh > 1 ? (pitch - 0.1) / 0.89 : pitch / 0.89)", share="nh > 1 && stand == 1 && nh % 2 == 0", posts="share ? nh / 2 : nh", yc="h - 0.615 * q", zc="0.188 * q", zp="zc - 0.2 * q", yp="min(1.2, yc - 0.28 * q)"),
-    clear=dict(front=0.8), fixed="z", loose=True, over=0.03, moving=[dict(id="receiver", name=two("Fone", "Receiver"), kind="slide", axis=[-0.2, 0.4, 0.9], each="nh", open=0.28, seconds=0.6, say=dict(pt=["Atender", "Desligar"], en=["Pick up", "Hang up"]))],
-    anchors=[anchor("call", "stand", [hx, 0, "zp + 0.62"], 180, count="nh"), anchor("keys", "hand", [hx, "yp", "zp + 0.16"], 180, count="nh")], facts=[fact("phones", "Aparelhos", "Telephones", "nh")])
+phone = recipe("phone", "Telephone hood", "Measured on photographs of the Brazilian telephone hood (Chu Ming Silveira, 1971): fibreglass egg 84 cm wide, 1.12 m along its slanting mouth, top at about 2.10 m, telephone on its back wall, post behind it", ["w", "h", "deep_"],
+    [W(0.86, 0.72, 4), H(2.1, 1.75, 2.3), choice("stand", "Poste", "Post", "one", ("one", "Um para cada cúpula", "One for each hood"), ("shared", "Um para cada duas", "One for every two"), when="w >= 1.5 && round(w) % 2 == 0"), PAINT("plastic_orange", "Cúpula", "Hood"), METAL("lacquer_blue", "Poste", "Post"), PAINT("graphite", "Aparelho", "Telephone", id="set")],
+    [lathe(hood_line, [hx, "yc", "zc"], "body", ALL, count="nh", turn=[-CUT, 0, 0], oval=OVAL),
+     tube(0.013, [[f"{(LONG - 0.007) * OVAL:.4f} * q * {a:.4f}", f"{(LONG - 0.007) * math.sin(math.radians(CUT)):.4f} * q * {b:.4f}", f"{(LONG - 0.007) * math.cos(math.radians(CUT)):.4f} * q * {b:.4f}"] for a, b in (lambda c: c + c[:1])(cuts(28))], [hx, "yc", "zc"], "body", MID, count="nh"),
+     # the post behind it, and the steel box that carries the shell
+     cyl(0.05, "yp + 0.2", ["share ? (i * 2 + 1) * pitch - w / 2 : " + hx, 0, "zp"], "metal", ALL, count="posts"), cyl(0.053, 0.022, ["share ? (i * 2 + 1) * pitch - w / 2 : " + hx, "yp + 0.2", "zp"], "metal", NEAR, count="posts", round=0.009), foot("share ? (k * 2 + 1) * pitch - w / 2 : " + kx, "zp", 0.24, many="posts"),
+     box(0.17, 0.34, "zs - zp + 0.05", [hx, "yp - 0.17", "(zs + 0.05 + zp) / 2"], "metal", MID, count="nh", round=0.006), box("pitch + 0.17", 0.09, 0.07, ["(i * 2 + 1) * pitch - w / 2", "yp - 0.045", "zp"], "metal", ALL, count="share ? posts : 0", round=0.004),
+     # the telephone on the back wall: its plate, a case, the screen, twelve keys, a slot for cards, and the receiver on its hook with an armoured cord
+     box(0.2, 0.34, "zt - zs - 0.02", [hx, "yp - 0.17", "(zt + zs + 0.02) / 2"], "steel_brushed", MID, count="nh"), box(0.27, 0.4, 0.13, [hx, "yp - 0.2", "zt + 0.065"], "set", ALL, count="nh", round=0.014), box(0.12, 0.05, 0.003, [f"{hx} + 0.045", "yp + 0.115", "zt + 0.1305"], "steel_brushed", MID, count="nh", round=0.001), box(0.085, 0.028, 0.003, [f"{hx} + 0.045", "yp + 0.126", "zt + 0.1325"], "screen_green", MID, count="nh"),
+     box(0.12, 0.15, 0.003, [f"{hx} + 0.045", "yp - 0.05", "zt + 0.1298"], "plastic_black", MID, count="nh", round=0.001), box(0.026, 0.022, 0.006, ["-w / 2 + pitch * (floor(i / 12) + 0.5) + 0.045 + (i % 3 - 1) * 0.036", "yp - 0.042 + 0.035 * floor((i % 12) / 3)", "zt + 0.1335"], "steel_brushed", NEAR, count="nh * 12", round=0.0015, hide="back"), box(0.12, 0.085, 0.004, [f"{hx} + 0.045", "yp - 0.155", "zt + 0.1305"], "plastic_black", NEAR, count="nh", round=0.002), box(0.075, 0.003, 0.0014, [f"{hx} + 0.045", "yp - 0.1", "zt + 0.133"], "shadow_gap", NEAR, count="nh", hide="back"),
+     tube(0.014, [[0, -0.095, 0], [0, -0.06, 0.018], [0, 0.06, 0.018], [0, 0.095, 0]], [f"{hx} - 0.082", "yp + 0.04", "zt + 0.16"], "enamel_blue", MID, count="nh", bend=0.03, moves="receiver"), cyl(0.027, 0.024, [f"-w / 2 + pitch * (floor(i / 2) + 0.5) - 0.082", f"yp + 0.04 - 0.012 + {sx} * 0.095", "zt + 0.15"], "enamel_blue", MID, count="nh * 2", turn=[90, 0, 0], round=0.005, moves="receiver"), box(0.03, 0.03, 0.022, [f"{hx} - 0.082", "yp + 0.025", "zt + 0.138"], "steel_brushed", NEAR, count="nh", round=0.003),
+     tube(0.0055, [[-0.082, -0.075, 0.15], [-0.088, -0.2, 0.16], [-0.1, -0.29, 0.13], [-0.14, -0.27, 0.09], [-0.13, -0.14, 0.06]], [hx, "yp", "zt"], "steel_brushed", NEAR, count="nh", bend=0.06)],
+    dict(nh="max(1, round(w / 1))", pitch="w / nh", q="min(1, pitch / 0.86)", share="nh > 1 && stand == 1 && nh % 2 == 0", posts="share ? nh / 2 : nh", yc=f"h - {TOP_:.4f} * q", yp=f"h - {CALL} * q",
+         deep_=f"{FRONT_ - BACK_:.4f} * q + 0.24", zc=f"deep_ / 2 - {FRONT_:.4f} * q", zs=f"zc + ({_wall(TOP_ - CALL):.4f}) * q", zt=f"zc + ({max(_wall(TOP_ - CALL + y, x) for y in (-0.2, -0.1, 0, 0.1, 0.2) for x in (0, 0.135)):.4f}) * q + 0.012", zp="0 - deep_ / 2 + 0.12"),
+    clear=dict(front=0.8), fixed="z", loose=True, over=0.03, moving=[dict(id="receiver", name=two("Fone", "Receiver"), kind="slide", axis=[-0.2, 0.2, 0.9], each="nh", open=0.24, seconds=0.6, say=dict(pt=["Atender", "Desligar"], en=["Pick up", "Hang up"]))],
+    anchors=[anchor("call", "stand", [hx, 0, "zt + 0.55"], 180, count="nh"), anchor("keys", "hand", [hx, "yp", "zt + 0.14"], 180, count="nh")], facts=[fact("phones", "Aparelhos", "Telephones", "nh")])
 
 # ------------------------------------------------------------------ hydrant
 barrel = lambda points, at, m, lv=ALL, **k: lathe([[0, points[0][1]], *points, [0, points[-1][1]]], at, m, lv, **k)

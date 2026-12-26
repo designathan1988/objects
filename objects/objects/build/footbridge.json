@@ -3,7 +3,7 @@
  "name": {"pt": "Passarela", "en": "Footbridge"},
  "group": "build.structure",
  "place": "structure",
- "source": "ABNT NBR 9050 and NBR 7188: clear width of 1.20 m or more, crowd load of 5 kN/m2, clear height of 5.50 m over a highway, guard rail of 1.10 m",
+ "source": "ABNT NBR 9050 and NBR 7188: clear width of 1.20 m or more, a pier every 18 m or less, crowd load of 5 kN/m2, clear height of 5.50 m over a highway, guard rail of 1.10 m",
  "box": ["w", "h + 1.14", "d"],
  "below": "kind == 2 ? 0.1 : 0",
  "over": 0.1,
@@ -20,6 +20,7 @@
   {"id": "body", "name": {"pt": "Pilares", "en": "Piers"}, "type": "material", "kinds": ["stone", "wall"], "default": "concrete_fair", "when": "ends != 1"}
  ],
  "let": [
+  {"id": "ns", "is": "kind == 2 ? 1 : max(1, ceil(w / 18))"},
   {"id": "nb", "is": "min(160, round(w / 0.15))"},
   {"id": "nj", "is": "max(2, 2 * round(w / 2.6))"},
   {"id": "bh", "is": "kind == 0 ? 0.16 : min(clamp(w / 22, 0.2, 1), h - 0.2)"},
@@ -39,7 +40,7 @@
   {"shape": "box", "size": ["w - 0.1", 0.008, 0.016], "at": [0, "h + 1.062", "(i == 0 ? -1 : 1) * (d / 2 - 0.07)"], "count": "lit ? 2 : 0", "material": "lamp_strip", "levels": [0, 0]},
   {"shape": "lathe", "points": [["ra - 0.2", -0.08], ["ra", -0.08], ["ra", 0.08], ["ra - 0.2", 0.08], ["ra - 0.2", -0.08]], "at": [0, "h - 0.04 - bh - ra", "(i == 0 ? -1 : 1) * (d / 2 - 0.15)"], "count": "kind == 2 ? 2 : 0", "sweep": "2 * aa", "turn": [90, 0, "90 - aa"], "material": "metal", "levels": [0, 2]},
   {"shape": "box", "let": [{"id": "xk", "is": "-w / 2 + w * (floor(i / 2) + 0.5) / 8"}], "size": [0.08, "max(0.02, ra - sqrt(max(0, ra * ra - xk * xk)))", 0.08], "at": ["xk", "h - 0.04 - bh - max(0.02, ra - sqrt(max(0, ra * ra - xk * xk)))", "(i % 2 == 0 ? -1 : 1) * (d / 2 - 0.15)"], "count": "kind == 2 ? 16 : 0", "material": "metal", "levels": [0, 1]},
-  {"shape": "box", "size": [0.35, "h - 0.05 - (kind == 0 ? 0.08 : bh)", "d - 0.3"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.35)", 0, 0], "count": "ends == 0 ? 2 : 0", "round": 0.012, "joined": true, "material": "body", "levels": [0, 2]}
+  {"shape": "box", "size": [0.35, "h - 0.05 - (kind == 0 ? 0.08 : bh)", "d - 0.3"], "at": ["-w / 2 + 0.35 + (w - 0.7) * i / ns", 0, 0], "count": "ends == 0 ? ns + 1 : 0", "round": 0.012, "joined": true, "material": "body", "levels": [0, 2]}
  ],
  "lights": [
   {"at": ["-w / 2 + w * (i + 0.5) / 4", "h + 1", 0], "lumens": 300, "kelvin": 3000, "count": "lit ? 4 : 0"}

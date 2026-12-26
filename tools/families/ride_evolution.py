@@ -1,6 +1,6 @@
 """city.rides: the Evolution, a boom that goes over between two leaning A-frames with a wheel of gondolas at its end, made from photographs.
 Usage: python tools/families/ride_evolution.py
-The wheel hangs just over a round boarding floor. When the ride starts that floor goes down and the gondolas are tilted on their pins until the riders face the sky; then the boom
+The wheel hangs just over a round boarding platform with a railing. When the ride starts it goes down and the gondolas are tilted on their pins until the riders face the sky; then the boom
 swings. Everything stays in a ball about the axle (its radius is `reach`), a metre or more over all that lies beneath it.
 The drawing has its own frames: `boom` for what goes over (y from the axle, for both faces), `round_` for places on the wheel (x along the rim, y up, z outwards),
 `leg` along the four legs (x across, y up the leg from the head, z out of the frame), `trestle` in the plane of the two frames (y up from the head)."""
@@ -256,16 +256,15 @@ gondola = round_(f"k * {STEP_}", "rs",
 pins = [round_(f"k * {STEP_}", "rs", rod(0.045, [[f"{g} * {HALF - 0.03}", PIN[1], PIN[0]], [f"{g} * (tip * sw - 0.02)", PIN[1], f"tip * cw - rs + {PIN[0] - 0.12}"]], [0, 0, 0], "graphite", MID), y="yg") for g in (1, -1)] + round_(SPOKE, "tip", prism(0.14, [[-0.16, -0.1], [0.16, -0.1], [0.1, PIN[1] - 0.66], [-0.1, PIN[1] - 0.66]], [0, 0, 0], "metal", MID, turn=[0, 90, 0]))
 harness = round_(f"k * {STEP_}", "rs", part("tube", "bars", NEAR, [seat_x, 0, 0], points=[[round(0.036 * co(60 * q), 4), round(0.036 * si(60 * q), 4)] for q in range(6)], path=[*[[x, y, z] for x, z, y in OVER], *[[-x, y, z] for x, z, y in OVER[::-1]]], count=4), box(2.1, 0.05, 0.05, [0, 1.42, -0.2], "steel_brushed", NEAR), y="yg", moves="harness")
 
-# ------------------------------------------------------------------ the base: pit, deck, fence, steps
+# ------------------------------------------------------------------ the base: the platform that goes down, fence, steps
 STAIR = 1.55  # half the width of the steps
 SIDES_ = ("front", "back", "left", "right", "top", "bottom")
 ring_ = lambda r, many=40: [[f"({r}) * {co(q * 360 / many)}", f"({r}) * {si(q * 360 / many)}"] for q in range(many)]
-DECK = [["0 - w / 2 + 0.02", "0 - hz + 0.02"], ["w / 2 - 0.02", "0 - hz + 0.02"], ["w / 2 - 0.02", "hz - 0.02"], ["0 - w / 2 + 0.02", "hz - 0.02"]]
 PATTERN = [[-0.5, 0], [0, -0.42], [0.5, 0], [0, 0.42]]
 
 
 def straight(face, x0, z0, x1, z1, bays, boxes=True):
-    """One straight of the deck's edge, its outside at `face`: fence, posts with lit boxes, painted panels with a diamond and a star, a row of bulbs, legs."""
+    """One straight of the fence on the ground, its outside at `face`: posts with lit boxes, bars, painted boards with a diamond and a star under a row of bulbs."""
     level = face in ("front", "back")
     L = dict(b0=x0 if level else z0, b1=x1 if level else z1, bay=f"(b1 - b0) / ({bays})")
     fixed, way = z0 if level else x0, 1 if face in ("front", "right") else -1
@@ -275,11 +274,11 @@ def straight(face, x0, z0, x1, z1, bays, boxes=True):
     yaw = [0, {"front": 0, "back": 180, "left": -90, "right": 90}[face], 0]
     post, mid_, posts, shown = "b0 + bay * i", "b0 + bay * (i + 0.5)", f"({bays}) + 1", [s for s in SIDES_ if s != face]
     comb = [point(f"bay * {round((q // 2 + 1) / 13, 4)}", 1.02 if (q // 2 + q) % 2 else 0.12) for q in range(24)]
-    rails = [rod(0.009, comb, at(post, "dk", -0.06), "metal", NEAR, let=L, count=bays), *[rod(0.02, [point("b0", y), point("b1", y)], at(0, "dk", -0.06), "metal", MID, let=L) for y in (0.12, 1.02)], rod(0.03, [point("b0", 0.57), point("b1", 0.57)], at(0, "dk", -0.06), "metal", [1, 1], let=L), rod(0.02, [point("b0", 1.12), point("b1", 1.12)], at(0, "dk", -0.06), "pa", ALL, let=L), box(0.06, 1.14, 0.06, at(post, "dk", -0.06), "metal", MID, let=L, count=posts, hide="bottom")]
-    lit_ = [on_fence(box(*size(0.2, 0.66, 0.13), at(post, "dk + 0.36", 0.03), "pb", MID, let=L, count=posts, round=0.012)), {**box(*size(0.12, 0.6, 0.012), at(post, "dk + 0.38", 0.101), "bulbs_red", MID, let=L, count=posts, fit=True, grain="y", hide=shown), "when": "fence && lit"}] if boxes else []
-    return [[on_fence(p) for p in rails], lit_, box(*size("bay - 0.05", "dk - 0.36", 0.04), at(mid_, 0.16, -0.03), "pa", MID, let=L, count=bays), prism(0.012, [[f"bay * {x * 0.84}", f"(dk - 0.36) * {y}"] for x, y in PATTERN], at(mid_, "dk / 2 - 0.02", -0.004), "pb", MID, let=L, count=bays, turn=yaw), prism(0.012, star(0.3, 0.45, 5), at(mid_, "dk / 2 - 0.03", 0.008), "enamel_cream", NEAR, let=L, count=bays if boxes else 0, turn=yaw),
-            box(*size("b1 - b0", "dk - 0.36", 0.04), at("(b0 + b1) / 2", 0.16, -0.03), "pa", FAR, let=L), box(*size("b1 - b0", 0.14, 0.05), at("(b0 + b1) / 2", "dk - 0.15", 0), "metal", MID, let=L), {**box(*size("bay - 0.06", 0.12, 0.012), at(mid_, "dk - 0.14", 0.032), "bulbs_warm", ALL, let=L, count=bays, fit=True, grain="x" if level else "z", hide=shown), "when": "lit"},
-            prism(0.14, [[-0.14, 0], [0.14, 0], [0.14, 0.03], [0.045, 0.07], [0.045, "dk - 0.15"], [-0.045, "dk - 0.15"], [-0.045, 0.07], [-0.14, 0.03]], at(post, 0, -0.14), "graphite", NEAR, let=L, count=posts)]
+    rails = [rod(0.009, comb, at(post, 0, -0.06), "metal", NEAR, let=L, count=bays), *[rod(0.02, [point("b0", y), point("b1", y)], at(0, 0, -0.06), "metal", MID, let=L) for y in (0.12, 1.02)], rod(0.03, [point("b0", 0.57), point("b1", 0.57)], at(0, 0, -0.06), "metal", [1, 1], let=L), rod(0.02, [point("b0", 1.12), point("b1", 1.12)], at(0, 0, -0.06), "pa", ALL, let=L), box(0.06, 1.14, 0.06, at(post, 0, -0.06), "metal", MID, let=L, count=posts, hide="bottom")]
+    lit_ = [on_fence(box(*size(0.2, 0.66, 0.13), at(post, 0.36, 0.03), "pb", MID, let=L, count=posts, round=0.012)), {**box(*size(0.12, 0.6, 0.012), at(post, 0.38, 0.101), "bulbs_red", MID, let=L, count=posts, fit=True, grain="y", hide=shown), "when": "fence && lit"}] if boxes else []
+    return [[on_fence(p) for p in [*rails, box(*size("bay - 0.26", 0.5, 0.03), at(mid_, 0.12, 0), "pa", MID, let=L, count=bays), prism(0.012, [[f"(bay - 0.3) * {x}", 0.5 * y] for x, y in PATTERN], at(mid_, 0.37, 0.022), "pb", MID, let=L, count=bays, turn=yaw), prism(0.012, star(0.16, 0.45, 5), at(mid_, 0.36, 0.034), "enamel_cream", NEAR, let=L, count=bays if boxes else 0, turn=yaw),
+            box(*size("b1 - b0", 0.5, 0.03), at("(b0 + b1) / 2", 0.12, 0), "pa", FAR, let=L), box(*size("bay - 0.26", 0.14, 0.05), at(mid_, 0.63, 0), "metal", MID, let=L, count=bays), box(*size(0.26, 0.03, 0.26), at(post, 0, -0.06), "graphite", NEAR, let=L, count=posts)]], lit_,
+            {**box(*size("bay - 0.27", 0.12, 0.012), at(mid_, 0.64, 0.032), "bulbs_warm", ALL, let=L, count=bays, fit=True, grain="x" if level else "z", hide=shown), "when": "fence && lit"}]
 
 
 GO = "hz + going * (risers - 1)"  # where the steps begin on the ground
@@ -309,14 +308,20 @@ def gates():
 PX, PZ = STAIR + 0.5, f"{GO} + 0.1"
 pillars = [[box(0.7, 0.08, 0.5, [g * PX, 0, PZ], "graphite", MID, round=0.01), box(0.46, 3.2, 0.22, [g * PX, 0.08, PZ], "pa", ALL, round=0.012), box(0.36, 3.12, 0.012, [g * PX, 0.12, f"{PZ} + 0.118"], "bulbs_red", MID, hide="back left right top bottom", fit=True, grain="y", when="lit"), bulbs(3.0, [g * PX, 0.18, f"{PZ} + 0.127"], "bulbs_warm", ALL),
             drum(0.62, 0.14, g * PX, 3.75, PZ, "pb", MID, round=0.02), prism(0.012, star(0.56, 0.5, 8), [g * PX, 3.75, f"{PZ} + 0.078"], "bulbs_red", MID, fit=True, when="lit"), prism(0.012, star(0.3, 0.5, 8), [g * PX, 3.75, f"{PZ} + 0.085"], "bulbs_white", NEAR, fit=True, when="lit")] for g in (-1, 1)]
+OPEN = "atan2(1.62, sqrt(rd * rd - 2.62))"  # half the gap in the platform's railing, before the steps
+EDGE = f"270 + {OPEN} + (360 - 2 * {OPEN}) * i / 15"
+round_rail = lambda y, m, lv=MID, h=0.045: lathe([["rd - 0.1", f"dk + {y}"], ["rd - 0.05", f"dk + {y}"], ["rd - 0.05", f"dk + {y + h}"], ["rd - 0.1", f"dk + {y + h}"], ["rd - 0.1", f"dk + {y}"]], [0, 0, 0], m, lv, sweep=f"360 - 2 * {OPEN}", turn=[0, f"270 + {OPEN}", 0])
+platform = [{**p, "moves": "floor"} for p in flat_(  # where people board, with its railing: all of it goes down before the boom swings
+    upright(ring_("rd"), 0.07, [0, "dk - 0.07", 0], "steel_tread", MID), upright(ring_("rd", 12), 0.07, [0, "dk - 0.07", 0], "steel_tread", FAR), lathe([["rd - 0.02", "dk - 0.27"], ["rd + 0.01", "dk - 0.27"], ["rd + 0.01", "dk + 0.004"], ["rd - 0.14", "dk + 0.005"]], [0, 0, 0], "pa", MID), lathe([["rd + 0.01", "dk - 0.27"], ["rd + 0.01", "dk"]], [0, 0, 0], "pa", FAR), lathe([["rd - 0.038", "dk - 0.21"], ["rd + 0.022", "dk - 0.21"], ["rd + 0.022", "dk - 0.09"]], [0, 0, 0], "bulbs_warm", MID, fit=True, when="lit"), lathe([["rp - 0.02", "dk + 0.004"], ["rp - 0.12", "dk + 0.005"]], [0, 0, 0], "safety_yellow", MID),
+    upright(star(3.2, 0.5, 10), 0.006, [0, "dk", 0], "pa", MID), upright(star(3.2, 0.5, 4), 0.006, [0, "dk", 0], "pa", FAR), upright(star(1.8, 0.5, 10), 0.006, [0, "dk + 0.006", 0], "pb", MID), box("1.7 * rd", 0.13, 0.14, [0, "dk - 0.2", "(i - 1) * rd * 0.4"], "graphite", NEAR, count=3), cyl(0.075, "dk - 0.27", ["rd * 0.78 * cos(i * 45 + 22.5)", 0.2, "rd * 0.78 * sin(i * 45 + 22.5)"], "chrome", MID, count=8),
+    [on_fence(p) for p in (box(0.045, 1.05, 0.045, [f"(rd - 0.075) * cos({EDGE})", "dk", f"0 - (rd - 0.075) * sin({EDGE})"], "metal", MID, count=16, turn=[0, EDGE, 0], hide="bottom"), round_rail(0.12, "metal", NEAR, 0.03), round_rail(0.42, "metal", NEAR, 0.03), round_rail(0.72, "metal", MID, 0.03), round_rail(1.02, "pb", MID), lathe([["rd - 0.05", "dk + 1.0"], ["rd - 0.05", "dk + 1.08"]], [0, 0, 0], "pb", FAR, sweep=f"360 - 2 * {OPEN}", turn=[0, f"270 + {OPEN}", 0]))])]
+ARC = "sqrt(pow(rd + 0.03, 2) - {0})"
 base = [
-    # the round floor that goes down before the boom swings, along eight racks on the wall of its well
-    [{**p, "moves": "floor"} for p in flat_(upright(ring_("rp - 0.03"), 0.07, [0, "dk - 0.07", 0], "steel_tread", MID), upright(ring_("rp - 0.03", 12), 0.07, [0, "dk - 0.07", 0], "steel_tread", FAR), lathe([["rp - 0.05", "dk - 0.2"], ["rp - 0.05", "dk - 0.07"]], [0, 0, 0], "pb", MID), lathe([["rp - 0.03", "dk + 0.004"], ["rp - 0.16", "dk + 0.005"]], [0, 0, 0], "safety_yellow", MID), lathe([["ro + 0.1", "dk + 0.004"], ["ro + 0.02", "dk + 0.005"]], [0, 0, 0], "enamel_cream", NEAR),
-        upright(star(3.2, 0.5, 10), 0.006, [0, "dk", 0], "pa", MID), upright(star(3.2, 0.5, 4), 0.006, [0, "dk", 0], "pa", FAR), upright(star(1.8, 0.5, 10), 0.006, [0, "dk + 0.006", 0], "pb", MID), box("1.5 * rp", 0.14, 0.14, [0, "dk - 0.21", "(i == 0 ? -1 : 1) * rp * 0.45"], "graphite", NEAR, count=2))],
-    box(0.05, "dk - 0.14", 0.16, ["(rp - 0.005) * cos(i * 45 + 22.5)", 0.04, "(rp - 0.005) * sin(i * 45 + 22.5)"], "graphite", NEAR, count=8, turn=[0, "0 - i * 45 - 22.5", 0]), upright(ring_("rp + 0.1"), 0.03, [0, 0.01, 0], "graphite", MID), lathe([["rp + 0.04", 0.04], ["rp + 0.04", "dk - 0.03"], ["rp", "dk - 0.03"], ["rp", 0.04], ["rp + 0.04", 0.04]], [0, 0, 0], "galvanised", MID), lathe([["rp + 0.14", "dk"], ["rp + 0.14", "dk + 0.006"], ["rp - 0.01", "dk + 0.006"], ["rp - 0.01", "dk - 0.05"]], [0, 0, 0], "safety_yellow", MID),
-    upright(DECK, 0.06, [0, "dk - 0.06", 0], "steel_tread", MID, holes=[ring_("rp + 0.02")]), upright(DECK, 0.06, [0, "dk - 0.06", 0], "steel_tread", FAR, holes=[ring_("rp + 0.02", 12)]), [box("w - 0.4", 0.16, 0.1, [0, "dk - 0.22", f"{g} * (rp + 0.35)"], "graphite", MID) for g in (-1, 1)],
+    platform, cyl(0.13, 0.17, ["rd * 0.78 * cos(i * 45 + 22.5)", 0.03, "rd * 0.78 * sin(i * 45 + 22.5)"], "machine_grey", NEAR, count=8), upright(ring_("rd + 0.12"), 0.03, [0, 0, 0], "graphite", MID),
+    # the landing between the steps and the platform
+    upright([[-STAIR, "0 - hz"], [STAIR, "0 - hz"], [STAIR, "0 - " + ARC.format(round(STAIR ** 2, 3))], [STAIR / 2, "0 - " + ARC.format(round(STAIR ** 2 / 4, 3))], [0, "0 - rd - 0.03"], [-STAIR / 2, "0 - " + ARC.format(round(STAIR ** 2 / 4, 3))], [-STAIR, "0 - " + ARC.format(round(STAIR ** 2, 3))]], 0.06, [0, "dk - 0.06", 0], "steel_tread", MID),
     straight("front", "0 - w / 2", "hz", str(-STAIR - 0.02), "hz", "nf"), straight("front", str(STAIR + 0.02), "hz", "w / 2", "hz", "nf"), straight("back", "0 - w / 2", "0 - hz", "w / 2", "0 - hz", "nx", False), straight("left", "0 - w / 2", "0 - hz", "0 - w / 2", "hz", "nz"), straight("right", "w / 2", "0 - hz", "w / 2", "hz", "nz"),
-    [pole(*q) for q in (("0 - w / 2 + 0.24", "hz - 0.3", 135), ("w / 2 - 0.24", "hz - 0.3", 225), ("0 - w / 2 + 0.24", "0.3 - hz", 45), ("w / 2 - 0.24", "0.3 - hz", -45))]]
+    [{**p, "at": [p["at"][0], str(p["at"][1]).replace("dk", "0"), p["at"][2]]} for p in flat_(*[pole(*q) for q in (("0 - w / 2 + 0.24", "hz - 0.3", 135), ("w / 2 - 0.24", "hz - 0.3", 225), ("0 - w / 2 + 0.24", "0.3 - hz", 45), ("w / 2 - 0.24", "0.3 - hz", -45))])]]
 SWAP = {"arm": "pb", "pb": "pa"}  # the cabin takes the colours of this ride
 CX, CZ = "(w / 2 - 1.3)", "(hz + 0.97)"  # it stands before the deck, at its height: nearer in, the wheel would reach it
 cabin = [[{**p, "at": [p["at"][0], add(p["at"][1], "dk"), p["at"][2]], "material": SWAP.get(p["material"], p["material"]) if isinstance(p["material"], str) else p["material"]} for p in flat_(booth(CX, CZ))],
@@ -328,7 +333,7 @@ ROUND = 60
 moving = [dict(id="boom", name=two("Girar", "Ride"), kind="hinge", axis=[0, 0, 1], at=[0, "yc", 0], open=720, seconds=ROUND, loop=True), dict(id="ease", **{"with": "boom"}, name=two("Embalo do braço", "The boom's pace"), kind="hinge", axis=[0, 0, 1], at=[0, "yc", 0], open=-100, seconds=ROUND, loop=True, sway=True, on="boom"),
           dict(id="wheel", **{"with": "boom"}, name=two("Roda", "Wheel"), kind="hinge", axis=[0, 1, 0], at=[0, 0, 0], open=-360, seconds=ROUND / 10, loop=True, on="ease"),
           dict(id="tilt", **{"with": "boom"}, name=two("Inclinação das gôndolas", "Gondolas tilted back"), kind="hinge", each="ng", axis=[f"cos(i * {STEP_})", 0, f"0 - sin(i * {STEP_})"], at=[f"(rs + {PIN[0]}) * sin(i * {STEP_})", f"yg + {PIN[1]}", f"(rs + {PIN[0]}) * cos(i * {STEP_})"], open=-90, seconds=3, on="wheel"),
-          dict(id="floor", **{"with": "boom"}, name=two("Piso que desce", "Floor going down"), kind="slide", axis=[0, 1, 0], open="0.3 - dk", seconds=2.5),
+          dict(id="floor", **{"with": "boom"}, name=two("Plataforma que desce", "Platform going down"), kind="slide", axis=[0, 1, 0], open="0.3 - dk", seconds=2.5),
           dict(id="harness", name=two("Travas de ombro", "Shoulder bars"), kind="hinge", each="ng", axis=[f"cos(i * {STEP_})", 0, f"0 - sin(i * {STEP_})"], at=[f"(rs - 0.2) * sin(i * {STEP_})", "yg + 1.44", f"(rs - 0.2) * cos(i * {STEP_})"], open=-50, seconds=1.6, on="tilt"),
           dict(id="gate", name=two("Portões", "Gates"), kind="hinge", axis=[0, 1, 0], each=4, at=[HUNG, 0, "hz - 0.07"], open="(i % 2 == 0 ? 1 : -1) * 92", seconds=1.2, when="fence")]
 
@@ -340,11 +345,11 @@ evolution = recipe("evolution", "Evolution", M + "evolution with 40 seats in 10 
     dict(sw="sin(180 / ng)", cw="cos(180 / ng)", rs="1.22 / (sw / cw)", tip="(rs + 0.12) / cw", rq="tip * 0.74", ro="sqrt(pow(rs + 1.12, 2) + 1.4)", rp="ro + 0.25",
          dk="1.6", dw="(h - dk - 0.8) / 2.09", up="1.09 * dw", yc="dk + dw + 0.8", yw="yc - dw", yg="yw - 0.75",
          reach="0.05 + max(max(sqrt(pow(dw - 0.6, 2) + pow(rs + 1.37, 2) + 1.4), sqrt(dw * dw + tip * tip)), sqrt(pow(up - 0.28, 2) + 8.4))",
-         xh="0.5", zh="1.45", yh="yc - 0.2", xf="yh * 0.45", s1="(dw - 1.35) / sqrt(xf * xf + yh * yh)", s2="(yh - dk - 1.3) / yh", deep="max(d, 1.7 + 2 * max(zh + (ro + 0.95 - zh) / s1, zh + (rp + 1.4 - zh) / s2))", zf="deep / 2 - 0.85", hz="zh + (zf - zh) * s2 - 0.45", risers="max(7, round(dk / 0.175))", going="0.27",
+         xh="0.5", zh="1.45", yh="yc - 0.2", xf="yh * 0.45", s1="(dw - 1.35) / sqrt(xf * xf + yh * yh)", s2="(yh - dk - 1.3) / yh", deep="max(d, 1.7 + 2 * max(zh + (ro + 0.95 - zh) / s1, zh + (rp + 1.62 - zh) / s2))", zf="deep / 2 - 0.85", hz="zh + (zf - zh) * s2 - 0.45", rd="min(hz - 0.14, rp + 1.1)", risers="max(7, round(dk / 0.175))", going="0.27",
          span="sqrt(yh * yh + pow(zf - zh, 2))", long="sqrt(span * span + pow(xf - xh, 2))", sf="(zf - zh) / span", cf="yh / span", sn="(xf - xh) / long", cs="span / long", phi="atan2(sf, cf)", lx="atan2(0 - sf * cs, cf)", ly="atan2(sf * sn, sqrt(cs * cs + cf * cf * sn * sn))", lz="atan2(cf * sn, cs)",
-         nf="max(2, round((w / 2 - 1.6) / 2.6))", nx="round(w / 2.6)", nz="round(2 * hz / 2.6)"),
+         nf="max(2, round((w / 2 - 1.6) / 3.6))", nx="round(w / 3.3)", nz="round(2 * hz / 3.4)"),
     over=0.16, loose=True, clear=dict(left="max(0, reach - w / 2)", right="max(0, reach - w / 2)", front=2), moving=moving,
-    lights=[dict(moves="ease", at=[0, "yc + up * 0.55", "(i == 0 ? 1 : -1) * 2.2"], count=2, lumens=900, kelvin=2700, when="lit"), dict(moves="ease", at=[0, "yw + 1.8", 0], lumens=1600, kelvin=2800, when="lit"), dict(at=["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.5)", "dk + 4.4", "(i < 2 ? -1 : 1) * (hz - 0.6)"], count=4, lumens=5200, kelvin=4300, when="lit"), dict(at=[0, "yh * 0.4 + 0.5", "(i == 0 ? 1 : -1) * (zh + (zf - zh) * 0.6)"], count=2, lumens=3500, kelvin=4300, when="lit"), dict(at=[0, "dk + 2.4", "hz + 1.4"], lumens=900, kelvin=2700, when="lit")],
+    lights=[dict(moves="ease", at=[0, "yc + up * 0.55", "(i == 0 ? 1 : -1) * 2.2"], count=2, lumens=900, kelvin=2700, when="lit"), dict(moves="ease", at=[0, "yw + 1.8", 0], lumens=1600, kelvin=2800, when="lit"), dict(at=["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.5)", 4.4, "(i < 2 ? -1 : 1) * (hz - 0.6)"], count=4, lumens=5200, kelvin=4300, when="lit"), dict(at=[0, "yh * 0.4 + 0.5", "(i == 0 ? 1 : -1) * (zh + (zf - zh) * 0.6)"], count=2, lumens=3500, kelvin=4300, when="lit"), dict(at=[0, "dk + 2.4", "hz + 1.4"], lumens=900, kelvin=2700, when="lit")],
     anchors=[anchor("ride", "sit", [f"(rs + 0.25) * sin(floor(i / 4) * {STEP_}) + (i % 4 - 1.5) * 0.53 * cos(floor(i / 4) * {STEP_})", "yg + 0.53", f"(rs + 0.25) * cos(floor(i / 4) * {STEP_}) - (i % 4 - 1.5) * 0.53 * sin(floor(i / 4) * {STEP_})"], f"floor(i / 4) * {STEP_}", count="4 * ng"), anchor("way_in", "stand", [-0.8, "dk", "hz - 0.5"], 180), anchor("operator", "hand", ["w / 2 - 1.4", "dk + 1.0", "hz + 0.97"], 270)],
     facts=[fact("seats", "Lugares", "Seats", "4 * ng"), fact("top", "Altura no ponto mais alto", "Height at its highest", "yc + reach", "m"), fact("across", "Largura do giro", "Width of the swing", "2 * reach", "m")])
 

@@ -899,7 +899,7 @@ constexpr Form kForms[] = {{"box", Shape::box, 3}, {"cyl", Shape::cyl, 3}, {"bal
 constexpr std::string_view kSides[] = {"left", "right", "bottom", "top", "back", "front"};
 struct Number { std::string_view name; double Part::*to; std::uint16_t bit; };
 constexpr Number kNumbers[] = {{"radius", &Part::radius, kRadius}, {"bend", &Part::bend, kBend}, {"sag", &Part::sag, kSag}, {"thick", &Part::thick, kThick}, {"sweep", &Part::sweep, kSweep},
-                               {"taper", &Part::taper, kTaper}, {"bow", &Part::bow, kBow}, {"crown", &Part::crown, kCrown}, {"seam", &Part::seam, kSeam}};
+                               {"taper", &Part::taper, kTaper}, {"bow", &Part::bow, kBow}, {"crown", &Part::crown, kCrown}, {"seam", &Part::seam, kSeam}, {"oval", &Part::oval, kOval}};
 
 class Planner {
  public:
@@ -1912,7 +1912,7 @@ Fault reach(const Part& p, std::vector<Lined>& line, Put put) {
       flat(p.points, 0, false, line, false);
       for (int a = 0; a < 17; ++a) {
         const double c = std::cos(a * p.sweep / 16 * kRad), n = -std::sin(a * p.sweep / 16 * kRad);
-        for (const Lined& q : line) local(q.x * c, q.y, q.x * n);
+        for (const Lined& q : line) local(q.x * p.oval * c, q.y, q.x * n);
       }
       break;
     case Shape::tube: {

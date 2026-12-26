@@ -187,7 +187,7 @@ def name_board():
         at += (w + gap) * cap
     lo, hi = r4(x0 - whole / 2 - 0.3), r4(x0 + whole / 2 + 0.3)
     out += [bar(0.03, [[lo, f"{y0} + {r4(q)}", 0], [hi, f"{y0} + {r4(q)}", 0]], [0, 0, f"{z} - 0.1"], "metal", MID) for q in (-0.12, 0.42, cap + 0.12)]
-    out += [bar(0.05, [[r4(x0 + s * 4), "hh - 0.1", 0], [r4(x0 + s * 3.75), f"{y0} + {cap + 0.12}", 0]], [0, 0, f"{z} - 0.1"], "metal", MID) for s in (-1.24, 1.24)]
+    out += [bar(0.05, [[r4(x0 + s * 4), "hh - 0.1", 0], [r4(x0 + s * 3.75), f"{y0} + {cap + 0.12}", 0]], [0, 0, f"{z} - 0.1"], "metal", ALL) for s in (-1.24, 1.24)]
     out += [rod(0.025, [[r4(x0 + whole * (q / 8 - 0.5)), f"{y0} + {-0.12 if q % 2 == 0 else cap + 0.12}", 0] for q in range(9)], [0, 0, f"{z} - 0.1"], "metal", NEAR), rod(0.04, [[r4(x0 + 4.96), f"{y0} + 0.9", 0], [r4(x0 + 4.96), "hh + 0.1", -1.9]], [0, 0, f"{z} - 0.1"], "metal", NEAR), rod(0.04, [[r4(x0 - 4.96), f"{y0} + 0.9", 0], [r4(x0 - 4.96), "hh + 0.1", -1.9]], [0, 0, f"{z} - 0.1"], "metal", NEAR), box(r4(whole), cap, 0.1, [r4(x0), y0, z], "pb", FAR)]
     return [{**p, "when": f"({p['when']}) && sign" if "when" in p else "sign"} for p in out]
 
@@ -238,9 +238,9 @@ def spray():
     for x, z in ((A, "(zl + c1)"), (B, "(zb + c2)")):
         own = dict(s=two_, q="rand(i)", p="rand(i + 70)", e="rand(i + 140)", up="1.6 + 2.6 * q", aside="(0.35 + 1.5 * p) * s", ahead="0.4 + 2.4 * e", fly="(up + sqrt(up * up + 3)) / 9.8")
         fall = [[f"aside * fly * {t}", f"up * fly * {t} - 4.9 * fly * fly * {r4(t * t)}", f"ahead * fly * {t}"] for t in (0, 0.22, 0.45, 0.7, 1)]
-        out += [swept(polygon(0.034, 3), fall, [f"{r4(X0 + x)} + s * (0.25 + 0.5 * p)", 1.46, f"{z} - 0.5 + 2.2 * rand(i + 30)"], "water_white", NEAR, count=64, let=own), swept(polygon(0.09, 4), fall, [f"{r4(X0 + x)} + s * 0.5", 1.44, f"{z} + 1.4 * rand(i + 30)"], "water_foam", MID, count=12, let={**own, "q": "0.3 * rand(i)", "p": "0.5 * rand(i + 70)"})]
+        out += [swept(polygon(0.018, 3), fall, [f"{r4(X0 + x)} + s * (0.25 + 0.5 * p)", 1.46, f"{z} - 0.5 + 2.2 * rand(i + 30)"], "water_white", NEAR, count=90, let=own), swept(polygon(0.05, 3), fall, [f"{r4(X0 + x)} + s * 0.5", 1.44, f"{z} + 1.4 * rand(i + 30)"], "water_white", [1, 1], count=12, let=own), box("0.03 + 0.05 * rand(i + 4)", "0.03 + 0.05 * rand(i + 4)", "0.03 + 0.05 * rand(i + 4)", [f"{r4(X0 + x)} + {two_} * (0.3 + 1.1 * rand(i))", "1.6 + 1.3 * rand(i + 50) * (1.15 - 0.7 * rand(i))", f"{z} - 0.6 + 3.4 * rand(i + 90)"], "water_white", NEAR, count=70, turn=["90 * rand(i + 2)", "90 * rand(i + 6)", 0])]
         out += [puff("0.5 + 0.5 * rand(i)", "0.2 + 0.16 * rand(i + 9)", "0.7 + 0.6 * rand(i + 5)", [f"{r4(X0 + x)} + (i % 3 - 1) * 0.46", 1.42, f"{z} - 0.3 + 0.5 * floor(i / 3) + 0.3 * rand(i + 3)"], "water_white", NEAR, count=15), box(1.7, 0.02, 2.8, [xs(x), 1.5, f"{z} + 0.9"], "water_white", MID)]
-        out += [prism(0.02, [[-0.32, 0.93], [-0.36, 0.35], [-0.24, -0.1], [-0.3, -0.78], [0.26, -0.78], [0.2, -0.2], [0.34, 0.3], [0.3, 0.93]], [f"{r4(X0 + x)} + {two_} * 1.2", 1.1, f"{z} + 1.4 + 0.86 * floor(i / 2) + 0.3 * rand(i)"], "water_fall", NEAR, count=8, turn=[0, 90, 0]), prism(0.012, polygon(0.42, 9), [f"{r4(X0 + x)} + {two_} * 1.3", 0.316, f"{z} + 1.4 + 0.86 * floor(i / 2) + 0.3 * rand(i)"], "water_foam", NEAR, count=8, **UP)]
+        out += [prism(0.02, [[-0.32, 0.93], [-0.36, 0.35], [-0.24, -0.1], [-0.3, -0.78], [0.26, -0.78], [0.2, -0.2], [0.34, 0.3], [0.3, 0.93]], [f"{r4(X0 + x)} + {two_} * 1.2", 1.1, f"{z} + 1.4 + 0.86 * floor(i / 2) + 0.3 * rand(i)"], "water_fall", NEAR, count=8, turn=[0, 90, 0])]
     return out
 
 
@@ -303,7 +303,7 @@ flume = recipe("log_flume", "Log flume", "Market sizes: transportable flume of 4
     fixed="x", over=0.6, loose=True, clear=dict(front=2),
     moving=[dict(id="boat", name=two("Barcos", "Boats"), kind="track", axis=[0, 0, 1], each=N, at=[0, 0, 0], path=[p["at"] for p in line], start="0", span=2.4, open="g12", seconds="g12 / 2.7", loop=True, fall=True, apart=True, slow=SPEED, drag=0.012, wet=0.16, pool=1.05),
             *[dict(id=f"gate_{way}", name=two(pt, en), kind="hinge", axis=[0, 1, 0], at=[f"{x} - 0.9", 0, "d / 2 - 0.12"], open=88, seconds=1.2) for way, pt, en, x in (("in", "Entrada", "Entrance", -9.3), ("out", "Saída", "Exit", -7.05))]],
-    lights=[dict(at=[-8.0, "dk + 2.5", "ae + (aw - ae) * (i + 0.5) / 2"], count=2, lumens=900, kelvin=2900, when="lit"), dict(at=[r4(X0 + B - 1.2), 3.4, "zb + c2 + 3"], lumens=1600, kelvin=4000, when="lit"), dict(at=[r4(X0 + (A + B) / 2), "hh * 0.75", "zb + c2 + 1"], lumens=2200, kelvin=4000, when="lit"), dict(at=[r4(X0 + 2.0), "hh + 2.6", "zb - 1.5"], lumens=1200, kelvin=3000, when="lit && sign")],
+    lights=[dict(at=[-8.0, "dk + 2.5", "ae + (aw - ae) * (i + 0.5) / 2"], count=2, lumens=900, kelvin=2900, when="lit"), dict(at=[r4(X0 + B - 1.2), 3.4, "zb + c2 + 3"], lumens=1600, kelvin=4000, when="lit"), dict(at=[r4(X0 + (A + B) / 2), "hh * (i == 0 ? 0.95 : 0.6)", "zb + c2 * (i == 0 ? 0.4 : 0.95)"], count=2, lumens=2400, kelvin=4000, when="lit"), dict(at=[r4(X0 + 2.0), "hh + 2.6", "zb - 1.5"], lumens=1200, kelvin=3000, when="lit && sign")],
     anchors=[anchor("way_in", "stand", [-9.4, "dk", "zs - 1"], 180), anchor("operator", "stand", [-9.7, "dk", "ze + 1.5"], 180), anchor("boarding", "stand", [-6.4, "dk", "(zs + ze) / 2"], 90)],
     facts=[fact("boats", "Barcos", "Boats", str(N)), fact("seats", "Lugares", "Seats", str(4 * N)), fact("channel", "Comprimento da calha", "Length of the channel", "g12", "m"), fact("drop", "Queda grande", "Great drop", "hh - 1", "m")])
 flume["moving"][0]["start"] = None

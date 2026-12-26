@@ -216,7 +216,7 @@ def build(recipe, chosen=None, seed=0, extra=None, which="parts", today=False):
             for k in ("points", "path"):
                 if k in p:
                     made[k] = [[f(v) for v in point] for point in p[k]]
-            for k in ("radius", "bend", "sag", "thick", "sweep", "taper", "bow", "crown", "seam"):
+            for k in ("radius", "bend", "sag", "thick", "sweep", "taper", "bow", "crown", "seam", "oval"):
                 if k in p:
                     made[k] = f(p[k])
             for k in ("moves", "today", "picture", "section", "grain", "hide", "joined", "fit", "flat"):
@@ -387,7 +387,7 @@ def corners(p):
         middle, local = at, [(x, y, z * s[0] / 2) for x, y in flat(p["points"]) for z in (-1, 1)]
     elif kind == "lathe":  # an outline (radius, y) turned about y, `sweep` degrees from +x towards -z (a whole turn unless it says)
         sweep = p.get("sweep", 360)
-        middle, local = at, [(r * math.cos(math.radians(a * sweep / 16)), y, -r * math.sin(math.radians(a * sweep / 16))) for r, y in flat(p["points"], 0, False) for a in range(17)]
+        middle, local = at, [(r * p.get("oval", 1) * math.cos(math.radians(a * sweep / 16)), y, -r * math.sin(math.radians(a * sweep / 16))) for r, y in flat(p["points"], 0, False) for a in range(17)]
     elif kind == "tube":  # a round, square or flat bar along a path
         r = max([p.get("radius", 0)] + [abs(v) for line in (p.get("points", []), flat(p.get("points", []))) for q in line for v in q[:2]])  # an arc may rise beyond its points
         middle, local = at, [(x + dx * r, y + dy * r, z + dz * r) for x, y, z in p["path"] for dx in (-1, 1) for dy in (-1, 1) for dz in (-1, 1)]

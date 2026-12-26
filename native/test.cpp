@@ -211,6 +211,7 @@ void same_part(const Built& built, const Part& p, const Json& gold, const std::s
     else if (key == "bow") same(p.bow, g.number, at);
     else if (key == "crown") same(p.crown, g.number, at);
     else if (key == "seam") same(p.seam, g.number, at);
+    else if (key == "oval") same(p.oval, g.number, at);
     else if (key == "material") same(material(p.material), g.text, at);
     else if (key == "moves") same(p.moves, g.text, at);
     else if (key == "picture") same(p.picture, g.text, at);
