@@ -141,9 +141,9 @@ def mass(name, long, wide, shape=oval, *, clumps=13, each=22, size=0.105, fan=2.
     a crown is drawn dark."""
     p = Picture(name, seed=seed)
     r, ends = p.chance, []
-    for _ in range(9000):  # a ragged field: three overlapping rounds, none in the middle
-        k = r.integers(3)
-        c = np.array([(0.33, 0.60), (0.68, 0.66), (0.52, 0.31)][k]) + way(p.some(0, 6.283)) * np.sqrt(r.random()) * (0.30, 0.27, 0.27)[k]
+    for _ in range(9000):  # a ragged field: four overlapping rounds, none in the middle
+        k = r.integers(4)
+        c = np.array([(0.24, 0.68), (0.74, 0.76), (0.58, 0.40), (0.38, 0.20)][k]) + way(p.some(0, 6.283)) * np.sqrt(r.random()) * (0.21, 0.20, 0.27, 0.17)[k]
         if 0.06 < c[0] < 0.94 and 0.06 < c[1] < 0.94 and all(np.hypot(*(c - o)) > size * p.some(1.05, 1.7) for o in ends):
             ends.append(c)
         if len(ends) == clumps:
@@ -377,10 +377,11 @@ DRAWN = {
     "crown_bough": lambda n: spray(n, 0.072, 0.040),
     "crown_leafy": lambda n: mass(n, 0.070, 0.036, clumps=20, each=24, size=0.076, seed=5),
     "crown_leafy_in": lambda n: mass(n, 0.070, 0.036, clumps=20, each=24, size=0.076, seed=55, mean=0.23),
+    "crown_shoots": lambda n: mass(n, 0.095, 0.022, lance, clumps=9, each=13, size=0.055, fan=2.8, seed=77),
     "crown_oakleaf": lambda n: mass(n, 0.080, 0.046, lobed, clumps=20, each=22, size=0.075, seed=21),
     "crown_oakleaf_in": lambda n: mass(n, 0.080, 0.046, lobed, clumps=20, each=22, size=0.075, seed=71, mean=0.23),
-    "crown_mango": lambda n: mass(n, 0.115, 0.027, lance, clumps=30, each=20, size=0.072, hang=0.3, seed=17),
-    "crown_mango_in": lambda n: mass(n, 0.115, 0.027, lance, clumps=30, each=20, size=0.072, hang=0.3, seed=67, mean=0.23),
+    "crown_mango": lambda n: mass(n, 0.140, 0.032, lance, clumps=26, each=17, size=0.080, hang=0.35, seed=17),
+    "crown_mango_in": lambda n: mass(n, 0.140, 0.032, lance, clumps=26, each=17, size=0.080, hang=0.35, seed=67, mean=0.23),
     "crown_smallleaf": lambda n: spray(n, 0.058, 0.032, arms=12, twigs=5, every=0.026, seed=31),
     "crown_tiny": lambda n: mass(n, 0.066, 0.036, clumps=20, each=24, size=0.074, seed=31),
     "crown_tiny_in": lambda n: mass(n, 0.066, 0.036, clumps=20, each=24, size=0.074, seed=81, mean=0.23),
