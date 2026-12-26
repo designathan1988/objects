@@ -84,7 +84,7 @@ With Godot 4.7.2 on Linux, without a graphics card:
 
 - In a new, empty project with only the two folders copied in: the import, the editor, the example above and the tests, without an error or a
   warning. Every script also with every GDScript warning turned into an error, those of `res://addons` included.
-- All values of `golden.json`; 614 recipes at three levels, 3,038 more builds at the ends of their values.
+- All values of `golden.json`; 1,071 recipes at three levels, 5,208 more builds at the ends of their values.
 - Mesh for mesh against the studio's `mesh.js`, by sums over each mesh: as many triangles, the same area, places and normals. Texture
   coordinates differ only where two directions tie, on rounded edges and equal sides.
 - The shaders in the Forward+ renderer, drawn by a processor (SwiftShader), in the demo's places by day and by night.

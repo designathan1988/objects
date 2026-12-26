@@ -44,7 +44,18 @@ Run on the final recipes, on a Linux cloud machine without a graphics card.
 
 | What | Result |
 |---|---|
-@@PROVED@@
+| The contract, whole (`check_objects.py --phase 4`) | 1,071 objects, no fault |
+| `extremes.py`: several measures at their ends at once | 1,071 objects, no fault |
+| `idle.py`: controls that change nothing | none |
+| `golden.json` in JavaScript, Python, GDScript and C++ | all the same |
+| The mesher on every recipe | about 845,000 meshes, no fault |
+| C++ on every recipe | no fault |
+| Godot 4.7.2, a project with only the two folders | 1,071 objects shown, 7,177 handles, 2,700 moving things opened and closed: no fault, nothing left in memory; the demo runs |
+| The page, driven as a person would, plain and packed | 17 tests, no fault |
+| What a ride touches while it runs (`graze.mjs`) | wheels, bearings, cords in their pulleys; nothing else that was found |
+| `negative_powers.py` | two, both in the half of a condition that is not used |
+| The sheets of six sizes | every row looked at; 43 objects mended for what they showed |
+| The 73 pieces of today's game | all baked from recipes |
 
 ## What is not proved: say so whenever it matters
 
@@ -67,6 +78,7 @@ Run on the final recipes, on a Linux cloud machine without a graphics card.
 - `pantry`, `tool_cabinet`: with everything open, a single leaf shut by a double click goes through what is out.
 - `awning`, about 1 m wide and 2 m deep: a folded elbow sticks out past the side.
 - `library_shelf`, `book_cart`: the books stand in blocks of one colour.
+- `coal_conveyor` over 30 m: checked by eye at five lengths only.
 - `bridge_truss` as a railway over 90 m: the sleepers lie too far apart, because of the 600-part limit.
 - `edging` 40 cm high: one brick stands out at the corner. `surface` at 0.5 m overflows its edging.
 - `globe` grows in eight steps, one print for each ball: a `fit` that lays a picture once over a whole lathe would free it.
