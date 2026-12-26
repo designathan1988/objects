@@ -1,0 +1,56 @@
+{
+ "id": "column_asian",
+ "name": {"pt": "Coluna de madeira com base de pedra", "en": "Timber column on a stone base"},
+ "group": "build.structure",
+ "place": "structure",
+ "source": "Usual sizes: round timber of 0.24 to 1.06 m across, 7 to 12 diameters high and rounded in at the head, on a stone of about twice its diameter that keeps the wood 15 to 40 cm off the ground",
+ "box": ["dm * bw", "h", "dm * bw"],
+ "over": "dm * 0.05",
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Diâmetro", "en": "Diameter"}, "type": "length", "unit": "m", "min": 0.14, "max": 1.1, "step": 0.001, "default": 0.36, "handle": {"axis": "r", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.4, "max": 13, "step": 0.001, "default": 3.4, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "foot", "name": {"pt": "Pedra da base", "en": "Base stone"}, "type": "choice", "default": "drum", "options": [{"id": "drum", "name": {"pt": "Tambor", "en": "Drum"}}, {"id": "lotus", "name": {"pt": "Lótus", "en": "Lotus"}}, {"id": "flat_", "name": {"pt": "Laje quadrada", "en": "Square slab"}}]},
+  {"id": "head", "name": {"pt": "Topo", "en": "Head"}, "type": "choice", "default": "plain", "options": [{"id": "plain", "name": {"pt": "Simples", "en": "Plain"}}, {"id": "block", "name": {"pt": "Com bloco", "en": "With a block"}}, {"id": "arms", "name": {"pt": "Com braços entalhados", "en": "With carved arms"}}]},
+  {"id": "band", "name": {"pt": "Faixa pintada", "en": "Painted band"}, "type": "switch", "default": true},
+  {"id": "wood", "name": {"pt": "Madeira", "en": "Wood"}, "type": "material", "kinds": ["wood", "paint", "bark"], "default": "lacquer_vermilion"},
+  {"id": "base", "name": {"pt": "Pedra", "en": "Stone"}, "type": "material", "kinds": ["stone", "rock"], "default": "granite_grey"},
+  {"id": "second", "name": {"pt": "Faixa e braços", "en": "Band and arms"}, "type": "material", "kinds": ["wood", "paint", "bark"], "default": "painted_jade", "when": "band || head == 2"},
+  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass"}
+ ],
+ "let": [
+  {"id": "dm", "is": "clamp(w, h / 13, h / 6)"},
+  {"id": "bw", "is": "head == 2 ? 2.9 : 1.9"},
+  {"id": "yt", "is": "h - dm * (head == 2 ? 1.02 : head == 1 ? 0.62 : 0)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["dm * 1.8", "dm * 0.1", "dm * 1.8"], "at": [0, "0", 0], "when": "foot < 2", "round": "dm * 0.01", "material": "base", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["dm * 0.62", "dm * 0.09"], ["dm * 0.64", "dm * 0.12"], ["dm * 0.76", "dm * 0.2"], ["dm * 0.78", "dm * 0.27"], ["dm * 0.75", "dm * 0.34"], ["dm * 0.66", "dm * 0.4"], ["dm * 0.62", "dm * 0.42"], ["dm * 0.3", "dm * 0.42"]], "at": [0, "0", 0], "material": "base", "levels": [0, 2], "when": "foot == 0"},
+  {"shape": "ball", "size": ["dm * 0.03"], "at": ["dm * 0.68 * sin(i * 360 / n + 0)", "i % 2 == 0 ? dm * 0.15 : dm * 0.39", "dm * 0.68 * cos(i * 360 / n + 0)"], "turn": [0, "i * 360 / n + 0", 0], "count": 24, "material": "base", "levels": [0, 0], "when": "foot == 0"},
+  {"shape": "lathe", "points": [["dm * 0.86", "dm * 0.09"], ["dm * 0.88", "dm * 0.13"], ["dm * 0.8", "dm * 0.24"], ["dm * 0.66", "dm * 0.32"], ["dm * 0.66", "dm * 0.36"], ["dm * 0.62", "dm * 0.4"], ["dm * 0.3", "dm * 0.4"]], "at": [0, "0", 0], "material": "base", "levels": [0, 2], "when": "foot == 1"},
+  {"shape": "lathe", "points": [["dm * 0.8", "dm * 0.1"], ["dm * 0.9", "dm * 0.11"], ["dm * 0.915", "dm * 0.15"], ["dm * 0.84", "dm * 0.25"], ["dm * 0.7", "dm * 0.32"], ["dm * 0.62", "dm * 0.32"]], "at": [0, "0", 0], "sweep": 24, "count": 12, "turn": [0, "i * 360 / n + -102", 0], "material": "base", "levels": [0, 1], "when": "foot == 1"},
+  {"shape": "lathe", "points": [["dm * 0.8", "dm * 0.1"], ["dm * 0.88", "dm * 0.11"], ["dm * 0.9", "dm * 0.14"], ["dm * 0.82", "dm * 0.25"], ["dm * 0.68", "dm * 0.335"], ["dm * 0.62", "dm * 0.33"]], "at": [0, "0", 0], "sweep": 8, "count": 12, "turn": [0, "i * 360 / n + -79", 0], "material": "base", "levels": [0, 0], "when": "foot == 1"},
+  {"shape": "box", "size": ["dm * 1.8", "dm * 0.12", "dm * 1.8"], "at": [0, "0", 0], "round": "dm * 0.03", "material": "base", "levels": [0, 2], "when": "foot == 2"},
+  {"shape": "lathe", "points": [["dm * 0.68", "dm * 0.11"], ["dm * 0.68", "dm * 0.15"], ["dm * 0.62", "dm * 0.2"], ["dm * 0.3", "dm * 0.2"]], "at": [0, "0", 0], "material": "base", "levels": [0, 2], "when": "foot == 2"},
+  {"shape": "lathe", "points": [["dm * 0.47", "(foot == 0 ? dm * 0.42 : foot == 1 ? dm * 0.4 : dm * 0.2)"], ["dm * 0.5", "(foot == 0 ? dm * 0.42 : foot == 1 ? dm * 0.4 : dm * 0.2) + dm * 0.1"], ["dm * 0.5", "yt * 0.62"], ["dm * 0.485", "yt * 0.82"], ["dm * 0.455", "yt - dm * 0.22"], ["dm * 0.42", "yt - dm * 0.06"], ["dm * 0.38", "yt"], [0, "yt"]], "at": [0, 0, 0], "grain": "y", "material": "wood", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["dm * 0.48", "dm * 0.02"], ["dm * 0.515", "dm * 0.02"], ["dm * 0.515", "dm * 0.2"], ["dm * 0.48", "dm * 0.2"]], "at": [0, "(foot == 0 ? dm * 0.42 : foot == 1 ? dm * 0.4 : dm * 0.2)", 0], "material": "metal", "levels": [0, 1]},
+  {"shape": "ball", "size": ["dm * 0.022"], "at": ["dm * 0.512 * sin(i * 360 / n + 0)", "(foot == 0 ? dm * 0.42 : foot == 1 ? dm * 0.4 : dm * 0.2) + dm * 0.11", "dm * 0.512 * cos(i * 360 / n + 0)"], "turn": [0, "i * 360 / n + 0", 0], "count": 12, "material": "metal", "levels": [0, 0]},
+  {"shape": "lathe", "points": [["dm * 0.455", 0], ["dm * 0.489", 0], ["dm * 0.462", "dm * 0.72"], ["dm * 0.44", "dm * 0.72"]], "at": [0, "yt - dm * 1.0", 0], "grain": "y", "material": "second", "levels": [0, 2], "when": "band"},
+  {"shape": "lathe", "points": [["dm * 0.459", 0], ["dm * 0.499", 0], ["dm * 0.497", "dm * 0.05"], ["dm * 0.459", "dm * 0.05"]], "at": [0, "yt - dm * 0.98", 0], "material": "metal", "levels": [0, 1], "when": "band"},
+  {"shape": "lathe", "points": [["dm * 0.434", 0], ["dm * 0.474", 0], ["dm * 0.472", "dm * 0.05"], ["dm * 0.434", "dm * 0.05"]], "at": [0, "yt - dm * 0.33999999999999997", 0], "material": "metal", "levels": [0, 1], "when": "band"},
+  {"shape": "prism", "size": ["dm * 0.03"], "points": [["dm * -0.085", 0], ["dm * 0.085", 0], ["dm * 0.085", "dm * 0.24"], [0, "dm * 0.4"], ["dm * -0.085", "dm * 0.24"]], "at": ["dm * 0.475 * sin(i * 360 / n + 0)", "yt - dm * 0.93", "dm * 0.475 * cos(i * 360 / n + 0)"], "turn": [-2, "i * 360 / n + 0", 0], "count": 8, "material": "metal", "levels": [0, 0], "when": "band"},
+  {"shape": "prism", "size": ["dm * 0.03"], "points": [["dm * -0.055", "dm * 0.03"], ["dm * 0.055", "dm * 0.03"], ["dm * 0.055", "dm * 0.22"], [0, "dm * 0.33"], ["dm * -0.055", "dm * 0.22"]], "at": ["dm * 0.482 * sin(i * 360 / n + 0)", "yt - dm * 0.93", "dm * 0.482 * cos(i * 360 / n + 0)"], "turn": [-2, "i * 360 / n + 0", 0], "count": 8, "material": "wood", "levels": [0, 0], "when": "band"},
+  {"shape": "box", "size": ["dm * 1.06", "dm * 0.26", "dm * 1.06"], "at": [0, "h - dm * (head == 2 ? 1.02 : head == 1 ? 0.62 : 0)", 0], "taper": 0.72, "material": "wood", "levels": [0, 2], "when": "head > 0"},
+  {"shape": "box", "size": ["dm * 1.06", "dm * 0.36", "dm * 1.06"], "at": [0, "h - dm * (head == 2 ? 1.02 : head == 1 ? 0.62 : 0) + dm * 0.258", 0], "round": "dm * 0.008", "material": "wood", "levels": [0, 2], "when": "head > 0"},
+  {"shape": "prism", "size": ["dm * 0.3"], "points": [[0, "dm * 1.02"], [0, "dm * 0.6"], ["dm * 0.62", "dm * 0.6"], ["dm * 0.66", "dm * 0.5", 0, "dm * 0.03"], ["dm * 0.86", "dm * 0.58"], ["dm * 0.98", "dm * 0.68", 0, "dm * 0.03"], ["dm * 1.16", "dm * 0.76"], ["dm * 1.36", "dm * 0.86"], ["dm * 1.42", "dm * 1.02"]], "at": [0, "h - dm * (head == 2 ? 1.02 : head == 1 ? 0.62 : 0)", 0], "turn": [0, "i * 90", 0], "count": 4, "round": "dm * 0.012", "material": "second", "levels": [0, 2], "when": "head == 2"},
+  {"shape": "prism", "size": ["dm * 0.32"], "points": [[0, "dm * 0.94"], ["dm * 1.36", "dm * 0.94"], ["dm * 1.36", "dm * 0.995"], [0, "dm * 0.995"]], "at": [0, "h - dm * (head == 2 ? 1.02 : head == 1 ? 0.62 : 0)", 0], "turn": [0, "i * 90", 0], "count": 4, "material": "metal", "levels": [0, 0], "when": "head == 2"},
+  {"shape": "box", "size": ["dm * 0.34", "dm * 0.44", "dm * 0.34"], "at": [0, "h - dm * (head == 2 ? 1.02 : head == 1 ? 0.62 : 0) + dm * 0.58", 0], "material": "second", "levels": [0, 2], "when": "head == 2"}
+ ],
+ "facts": [
+  {"id": "ratio", "name": {"pt": "Altura em diâmetros", "en": "Height in diameters"}, "is": "h / dm", "unit": "count"},
+  {"id": "clear", "name": {"pt": "Madeira acima do chão", "en": "Timber above the ground"}, "is": "(foot == 0 ? dm * 0.42 : foot == 1 ? dm * 0.4 : dm * 0.2)", "unit": "m"}
+ ],
+ "anchors": [
+  {"id": "under", "kind": "hand", "at": [0, 1.1, "dm * 1.7 / 2 + 0.1"], "face": 180}
+ ]
+}

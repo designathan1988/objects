@@ -1,0 +1,19 @@
+{"materials": [
+ ["asia_grey", "roofing", "#5d6163", "concrete", 0.8, 0, "asia", ["Telha oriental cinza", "Grey half-round tile"], {"tile_m": 0.9, "vary": 0.2}],
+ ["asia_yellow", "roofing", "#c98f2c", "concrete", 0.35, 0, "asia", ["Telha esmaltada amarela", "Yellow glazed tile"], {"tile_m": 0.9, "vary": 0.12, "coat": 0.3, "detail": 0.4}],
+ ["asia_green", "roofing", "#3f7058", "concrete", 0.35, 0, "asia", ["Telha esmaltada verde", "Green glazed tile"], {"tile_m": 0.9, "vary": 0.12, "coat": 0.3, "detail": 0.4}],
+ ["asia_blue", "roofing", "#35558a", "concrete", 0.35, 0, "asia", ["Telha esmaltada azul", "Blue glazed tile"], {"tile_m": 0.9, "vary": 0.12, "coat": 0.3, "detail": 0.4}],
+ ["asia_red", "roofing", "#94563d", "concrete", 0.85, 0, "asia", ["Telha oriental de barro", "Clay half-round tile"], {"tile_m": 0.9, "vary": 0.2}],
+ ["tile_plain_red", "roofing", "#94503a", "slate", 0.85, 0, "roofing", ["Telha plana de barro", "Plain clay tile"], {"tile_m": 2.0}],
+ ["tile_plain_brown", "roofing", "#6a4636", "slate", 0.85, 0, "roofing", ["Telha plana marrom", "Plain brown tile"], {"tile_m": 2.0}],
+ ["scales_orange", "roofing", "#c96a26", "scales", 0.4, 0, "roofing", ["Escamas esmaltadas laranja", "Orange glazed scales"], {"tile_m": 1.3, "coat": 0.25}],
+ ["scales_green", "roofing", "#2f6b4a", "scales", 0.4, 0, "roofing", ["Escamas esmaltadas verdes", "Green glazed scales"], {"tile_m": 1.3, "coat": 0.25}],
+ ["scales_wine", "roofing", "#7a3026", "scales", 0.45, 0, "roofing", ["Escamas vinho", "Wine red scales"], {"tile_m": 1.3, "coat": 0.2}],
+ ["shake_grey", "roofing", "#857c70", "slate", 0.95, 0, "roofing", ["Lascas de madeira envelhecidas", "Weathered wood shakes"], {"tile_m": 2.4}],
+ ["shake_brown", "roofing", "#6b4c33", "slate", 0.95, 0, "roofing", ["Lascas de madeira", "Wood shakes"], {"tile_m": 2.4}],
+ ["straw_gold", "roofing", "#b8955a", "thatch", 0.98, 0, "straw", ["Palha nova", "New thatch"], {"tile_m": 1.4, "normal": 1.6}],
+ ["straw_brown", "roofing", "#7d6748", "thatch", 0.98, 0, "straw", ["Palha curada", "Seasoned thatch"], {"tile_m": 1.4, "normal": 1.6}],
+ ["straw_grey", "roofing", "#77706a", "thatch", 0.98, 0, "straw", ["Palha velha", "Old grey thatch"], {"tile_m": 1.4, "normal": 1.6}],
+ ["straw_black", "roofing", "#2f2b28", "thatch", 0.98, 0, "straw", ["Fibra de palmeira preta", "Black palm fibre"], {"tile_m": 1.4, "normal": 1.6}],
+ ["straw_ends", "none", "#8c7047", "granite", 0.98, 0, null, null, {"tile_m": 0.22, "normal": 1.6}]
+]}

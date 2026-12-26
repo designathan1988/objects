@@ -658,6 +658,28 @@
    "picture": "objects/pictures/door.png"
   },
   {
+   "id": "door_monumental",
+   "name": {
+    "pt": "Porta monumental com cravos e postigo",
+    "en": "Monumental door"
+   },
+   "group": "build.doors",
+   "place": "opening",
+   "path": "objects/objects/build/door_monumental.json",
+   "picture": "objects/pictures/door_monumental.png"
+  },
+  {
+   "id": "door_moon",
+   "name": {
+    "pt": "Portal circular",
+    "en": "Moon gate"
+   },
+   "group": "build.doors",
+   "place": "opening",
+   "path": "objects/objects/build/door_moon.json",
+   "picture": "objects/pictures/door_moon.png"
+  },
+  {
    "id": "doorway",
    "name": {
     "pt": "Portal sem porta",
@@ -788,6 +810,28 @@
    "place": "opening",
    "path": "objects/objects/build/pivot_door.json",
    "picture": "objects/pictures/pivot_door.png"
+  },
+  {
+   "id": "portal_carved",
+   "name": {
+    "pt": "Portal com arquivoltas e tímpano",
+    "en": "Carved portal"
+   },
+   "group": "build.doors",
+   "place": "opening",
+   "path": "objects/objects/build/portal_carved.json",
+   "picture": "objects/pictures/portal_carved.png"
+  },
+  {
+   "id": "portal_iwan",
+   "name": {
+    "pt": "Pórtico em nicho monumental",
+    "en": "Iwan portal"
+   },
+   "group": "build.doors",
+   "place": "opening",
+   "path": "objects/objects/build/portal_iwan.json",
+   "picture": "objects/pictures/portal_iwan.png"
   },
   {
    "id": "rail_door",
@@ -1549,6 +1593,50 @@
    "picture": "objects/pictures/column.png"
   },
   {
+   "id": "column_asian",
+   "name": {
+    "pt": "Coluna de madeira com base de pedra",
+    "en": "Timber column on a stone base"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/column_asian.json",
+   "picture": "objects/pictures/column_asian.png"
+  },
+  {
+   "id": "column_egyptian",
+   "name": {
+    "pt": "Coluna egípcia",
+    "en": "Egyptian column"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/column_egyptian.json",
+   "picture": "objects/pictures/column_egyptian.png"
+  },
+  {
+   "id": "column_indian",
+   "name": {
+    "pt": "Coluna de templo indiano",
+    "en": "Indian temple column"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/column_indian.json",
+   "picture": "objects/pictures/column_indian.png"
+  },
+  {
+   "id": "column_persian",
+   "name": {
+    "pt": "Coluna persa com touros",
+    "en": "Persian column with bulls"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/column_persian.json",
+   "picture": "objects/pictures/column_persian.png"
+  },
+  {
    "id": "compound_pier",
    "name": {
     "pt": "Pilar composto",
@@ -2264,6 +2352,17 @@
    "picture": "objects/pictures/ridge.png"
   },
   {
+   "id": "roof_asian",
+   "name": {
+    "pt": "Telhado de beiral curvo",
+    "en": "Curved-eaves roof"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/roof_asian.json",
+   "picture": "objects/pictures/roof_asian.png"
+  },
+  {
    "id": "roof_barrel",
    "name": {
     "pt": "Abóbada de berço",
@@ -2330,6 +2429,17 @@
    "picture": "objects/pictures/roof_gable.png"
   },
   {
+   "id": "roof_gambrel",
+   "name": {
+    "pt": "Telhado holandês de duas quebras",
+    "en": "Gambrel roof"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/roof_gambrel.json",
+   "picture": "objects/pictures/roof_gambrel.png"
+  },
+  {
    "id": "roof_glass",
    "name": {
     "pt": "Cobertura de vidro",
@@ -2350,6 +2460,17 @@
    "place": "roof",
    "path": "objects/objects/build/roof_green.json",
    "picture": "objects/pictures/roof_green.png"
+  },
+  {
+   "id": "roof_half_hip",
+   "name": {
+    "pt": "Telhado com oitão cortado",
+    "en": "Half-hipped roof"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/roof_half_hip.json",
+   "picture": "objects/pictures/roof_half_hip.png"
   },
   {
    "id": "roof_hip",
@@ -2383,6 +2504,17 @@
    "place": "roof",
    "path": "objects/objects/build/roof_onion.json",
    "picture": "objects/pictures/roof_onion.png"
+  },
+  {
+   "id": "roof_polygon",
+   "name": {
+    "pt": "Telhado de base poligonal",
+    "en": "Polygonal roof"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/roof_polygon.json",
+   "picture": "objects/pictures/roof_polygon.png"
   },
   {
    "id": "roof_ribbed",
@@ -2427,6 +2559,17 @@
    "place": "roof",
    "path": "objects/objects/build/roof_terrace.json",
    "picture": "objects/pictures/roof_terrace.png"
+  },
+  {
+   "id": "roof_tier",
+   "name": {
+    "pt": "Telhado em camadas de pagode",
+    "en": "Tiered pagoda roof"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/roof_tier.json",
+   "picture": "objects/pictures/roof_tier.png"
   },
   {
    "id": "antenna",
@@ -11370,6 +11513,17 @@
    "place": "ground",
    "path": "objects/objects/city/octopus_ride.json",
    "picture": "objects/pictures/octopus_ride.png"
+  },
+  {
+   "id": "paratrooper",
+   "name": {
+    "pt": "Paratrooper",
+    "en": "Paratrooper"
+   },
+   "group": "city.rides",
+   "place": "ground",
+   "path": "objects/objects/city/paratrooper.json",
+   "picture": "objects/pictures/paratrooper.png"
   },
   {
    "id": "roller_coaster_track",

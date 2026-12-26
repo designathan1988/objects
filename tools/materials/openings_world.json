@@ -1,0 +1,7 @@
+{"materials": [
+ ["tile_lapis", "wall_tile", "#33508c", "tile_small", 0.2, 0, "tile", ["Azulejo lápis-lazúli", "Lapis tile"], {"tile_m": 0.6}],
+ ["tile_turquoise", "wall_tile", "#3d8f95", "tile_small", 0.2, 0, "tile", ["Azulejo turquesa", "Turquoise tile"], {"tile_m": 0.6}],
+ ["tile_night", "wall_tile", "#26365f", "tile_small", 0.2, 0, "tile", ["Azulejo azul-noite", "Midnight tile"], {"tile_m": 0.6}],
+ ["tile_gilt", "wall_tile", "#b9924e", "tile_small", 0.25, 0, "tile", ["Azulejo ocre", "Ochre tile"], {"tile_m": 0.6}],
+ ["tile_cream", "wall_tile", "#ddd5bf", "tile_small", 0.25, 0, "tile", ["Azulejo creme", "Cream tile"], {"tile_m": 0.6}]
+]}
