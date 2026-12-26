@@ -215,7 +215,7 @@ def ends():
         out += here([prism(0.17, outline(l, w), [0, LIFT, 0], "beast", NEAR, round=0.03), *[prism(0.17, outline([*l[:-1:q], l[-1]], [*w[:-1:q], w[-1]]), [0, LIFT, 0], "beast", lv) for q, lv in ((3, [1, 1]), (6, FAR))]], s)
         for z in (1, -1):  # carving: two strands that cross and cross again, between two edges, on both cheeks of the stem
             line = lambda off, first, step: [[*(round(v, 4) for v in beside(l, q, off(q) * w[q])), 0] for q in range(first, last, step)]
-            out += here([*[rod(0.017, line(lambda q: e * math.sin(q * 0.9), 5, 1)[:last - (12 if s > 0 else 0)], [0, LIFT, z * (0.087 + 0.004 * e)], "gild", sides_=3) for e in (0.25, -0.25)], *[rod(0.014, line(lambda q: e, 4, 2), [0, LIFT, z * 0.087], "gild", sides_=3) for e in (0.42, -0.42)]], s)
+            out += here([*[rod(0.017, line(lambda q: e * math.sin(q * 0.9), 5, 1)[:24 if s > 0 else last], [0, LIFT, z * (0.087 + 0.004 * e)], "gild", sides_=3) for e in (0.25, -0.25)], *[rod(0.014, [*line(lambda q: e, 4, 2), *([[round(v, 4) for v in beside(l, len(l) - 2, e * w[-2])] + [0]] if s > 0 else [])], [0, LIFT, z * 0.087], "gild", sides_=3) for e in (0.42, -0.42)]], s)
     out += here(prism(0.24, outline(front[-13:], [0.62 * w for w in wide[-13:]]), [0, LIFT, 0], "beast", NEAR, round=0.06), 1)
     out += here(prism(0.2, [[round(back[-1][0] + x, 4), round(back[-1][1] + y, 4)] for x, y in ngon(0.1, 12)], [0, LIFT, 0], "gild", MID, round=0.04), -1)
     return out + here(dragon(front, neck(NECK) - 14), 1)
@@ -230,20 +230,26 @@ def dragon(line, a):
     soft = lambda pts: [((1 - k) * x0 + k * x1, (1 - k) * y0 + k * y1) for (x0, y0), (x1, y1) in zip(pts, pts[1:] + pts[:1]) for k in (0.25, 0.75)]  # its corners cut once
     body = lambda x, y, lean, pts, lv=NEAR: lathe([[r, u] for u, r in pts], spot(x, y, 0), "beast", lv, turn=[0, 0, round(a + lean - 90, 3)])
     upper = [(-0.4, -0.12), (-0.12, -0.18), (0.12, -0.06), (0.3, 0.01), (0.55, 0.03), (0.8, 0.02), (1.0, 0.03), (1.06, 0.12), (1.04, 0.24), (0.96, 0.34), (0.86, 0.35), (0.74, 0.28), (0.55, 0.29), (0.4, 0.36), (0.26, 0.48), (0.1, 0.53), (-0.1, 0.52), (-0.3, 0.42), (-0.42, 0.24)]
-    lower = [(-0.32, -0.08), (-0.26, -0.28), (-0.04, -0.4), (0.24, -0.44), (0.52, -0.48), (0.76, -0.48), (0.9, -0.4), (0.88, -0.3), (0.72, -0.32), (0.48, -0.32), (0.24, -0.26), (0.1, -0.12), (-0.06, -0.02)]
+    lower, far_jaw = [(-0.32, -0.08), (-0.26, -0.28), (-0.06, -0.38), (0.16, -0.39), (0.4, -0.4), (0.4, -0.31), (0.24, -0.26), (0.1, -0.12), (-0.06, -0.02)], [(-0.32, -0.08), (-0.04, -0.4), (0.52, -0.48), (0.86, -0.45), (0.86, -0.3), (0.24, -0.26), (-0.06, -0.02)]
+    throat = [(-0.1, -0.1), (0.06, -0.3), (0.5, -0.36), (0.36, -0.22), (0.3, -0.12), (0.34, -0.03), (0.52, 0.08), (0.1, 0.1)]
     tongue = [(0.02, -0.18), (0.3, -0.26), (0.56, -0.26), (0.8, -0.2), (1.02, -0.06), (1.0, -0.02), (0.78, -0.12), (0.56, -0.18), (0.3, -0.17), (0.1, -0.08)]
     brow, lip = [(0.0, 0.33), (0.14, 0.38), (0.32, 0.31), (0.44, 0.33), (0.32, 0.46), (0.12, 0.56), (-0.14, 0.58), (-0.06, 0.46)], [(-0.04, -0.06), (0.12, -0.22), (0.22, -0.18), (0.42, 0.0), (0.7, 0.02), (1.0, 0.05), (1.0, 0.09), (0.68, 0.07), (0.4, 0.06), (0.2, -0.06), (0.08, 0.0)]
-    ear, horn = [(-0.12, 0.14), (-0.06, 0.28), (-0.26, 0.42), (-0.6, 0.46), (-0.4, 0.3)], [(-0.1, 0.4, 0.12), (-0.32, 0.62, 0.24), (-0.6, 0.72, 0.31), (-0.88, 0.76, 0.33), (-1.12, 0.92, 0.3)]
-    out = [P(0.24, soft(upper), 0, "beast", NEAR, 0.05), P(0.24, upper[::2], 0, "beast", FROM_MID, 0), P(0.19, soft(lower), 0, "beast", NEAR, 0.05), P(0.19, lower[::2], 0, "beast", FROM_MID, 0), P(0.12, soft(tongue), 0, "enamel_red", NEAR, 0.02),
-           body(-0.36, 0.15, 6, [(0, 0), (0.06, 0.15), (0.2, 0.245), (0.4, 0.265), (0.58, 0.225), (0.76, 0.16), (0.98, 0.145), (1.2, 0.16), (1.34, 0.11), (1.38, 0)]), body(-0.16, -0.24, -10, [(0, 0), (0.05, 0.13), (0.24, 0.16), (0.5, 0.115), (0.8, 0.1), (0.96, 0.095), (1.03, 0)])]
+    ear = [(-0.12, 0.14), (-0.06, 0.28), (-0.26, 0.42), (-0.6, 0.46), (-0.4, 0.3)]
+    horn = lambda t: tuple(sum(c * b for c, b in zip(p, ((1 - t) ** 3, 3 * t * (1 - t) ** 2, 3 * t * t * (1 - t), t ** 3))) for p in ((-0.08, -0.36, -0.8, -1.16), (0.36, 0.84, 0.66, 0.98), (0.1, 0.3, 0.36, 0.3)))
+    out = [P(0.24, soft(upper), 0, "beast", NEAR, 0.05), P(0.24, upper[::2], 0, "beast", FROM_MID, 0), P(0.19, soft(lower), 0, "beast", NEAR, 0.05), P(0.19, far_jaw, 0, "beast", FROM_MID, 0), P(0.19, throat, 0, "cloth_wine", NEAR, 0), P(0.12, soft(tongue), 0, "enamel_red", NEAR, 0.02),
+           body(-0.36, 0.15, 6, [(0, 0), (0.06, 0.15), (0.2, 0.245), (0.4, 0.265), (0.58, 0.225), (0.76, 0.16), (0.98, 0.145), (1.2, 0.16), (1.34, 0.11), (1.38, 0)]), body(-0.16, -0.24, -10, [(0, 0), (0.05, 0.13), (0.24, 0.16), (0.5, 0.115), (0.8, 0.1), (0.92, 0.095), (1.0, 0.07), (1.03, 0.035), (1.04, 0)])]
     for s in (1, -1):
         out += [P(0.1, soft(brow), s * 0.18, "gild", NEAR, 0.03), ball(0.085, spot(0.2, 0.3, s * 0.165), "bulb_gold"), ball(0.04, spot(0.24, 0.295, s * 0.217), "lacquer_black"), P(0.04, soft(lip), s * 0.15, "gild", NEAR, 0.012), P(0.04, soft(ear), s * 0.24, "gild", NEAR, 0.012)]
-        out += [tube(0.06, [spot(x, y, s * z) for x, y, z in horn[:-1]], [0, 0, 0], "horn", MID, bend=0.4), cyl(0.06, 0.34, [v - w for v, w in zip(spot(-0.98, 0.835, s * 0.33), (0, 0.17, 0))], "horn", NEAR, top=0.006, turn=[0, 0, round(a + 63, 3)])]
+        for q in range(5):  # the horn sweeps back and up in one taper
+            (x0, y0, z0), (x1, y1, z1), r0, r1 = horn(q / 5), horn((q + 1) / 5), 0.068 * (1 - q / 5) ** 0.7 + 0.004, 0.068 * (1 - (q + 1) / 5) ** 0.7 + 0.004
+            (ax, ay, _), (bx, by, _) = spot(x0, y0, 0), spot(x1, y1, 0)
+            long = math.dist((ax, ay, z0), (bx, by, z1))
+            out.append(cyl(round(r0, 4), round(long + 0.012, 4), [round((ax + bx) / 2, 4), round((ay + by) / 2 - long / 2 - 0.006, 4), round(s * (z0 + z1) / 2, 4)], "horn", MID, top=round(r1, 4), turn=[round(deg(math.asin(s * (z1 - z0) / long)), 3), 0, round(deg(math.atan2(ax - bx, by - ay)), 3)]))
         for row, h in (((0.34, 0.03), (0.44, 0.035), (0.54, 0.04), (0.64, 0.04), (0.74, 0.03)), -0.08), (((0.86, 0.06), (0.95, 0.06)), -0.17), (((0.4, -0.31), (0.5, -0.32), (0.6, -0.325), (0.7, -0.325)), 0.09), (((0.76, -0.33), (0.85, -0.33)), 0.16):  # a comb of teeth: straight at the gum, points between
             gum, points = [row[-1], row[0]] if h < 0 else [row[0], row[-1]], [q for (x0, y0), (x1, y1) in zip(row, row[1:]) for q in ((x0, y0), ((x0 + x1) / 2, (y0 + y1) / 2 + h))][1:]
             out.append(P(0.035, [*gum, *(points if h < 0 else points[::-1])], s * 0.095, "ivory", NEAR, 0))
     fin = lambda b, x, y, pts, r: prism(0.05, [list(spin(u, w, b)) for u, w in pts], [round(x, 4), round(y + LIFT, 4), 0], "gild", MID, round=r)
-    for q in range(len(line) - 2, len(line) - 18, -2):  # a crest down the back of the neck
+    for q in range(len(line) - 2, len(line) - 12, -2):  # a crest down the back of the neck
         tall = 0.26 - 0.006 * (len(line) - q)
         out.append(fin(deg(math.atan2(line[q][1] - line[q - 1][1], line[q][0] - line[q - 1][0])), *beside(line, q, neck_wide(q * NECK / (len(line) - 1)) / 2 - 0.03), [(-0.13, 0), (0.13, 0), (0.0, tall * 0.6), (-0.14, tall)], 0.012))
     return out + [P(0.05, [(-0.34 + d, 0.42), (-0.18 + d, 0.46), (-0.3 + d, 0.62), (-0.44 + d, 0.66)], 0, "gild", MID, 0.012) for d in (0, 0.17, 0.34)]
@@ -314,7 +320,7 @@ def hangers():
         for g in (0, 1):
             out += [rod(0.028, [point(g, 0.16 + 0.22 * (q // 2), ex, 1 if q % 4 in (1, 2) else -1) for q in range(8)], at0, "arms", MID, moves="swing"), rod(0.022, [point(g, 0.16 + 0.22 * q, ex, 1 if q % 2 else -1) for q in range(4)], at0, "arms", NEAR, moves="swing")]
     turned_ = dict(turn=[90, 0, 0], moves="swing")  # the hub: a sleeve on the axle with flanged discs that hold the chords
-    return out + [cyl(0.3, 1.5, [0, "ya - 0.75", 0], "arms", MID, **turned_), *[prism(0.05, ngon(0.62, 24), [0, "ya", z], "arms", MID, moves="swing") for z in (0.5, 0.74, -0.5, -0.74)], box(0.045, 0.045, 0.34, ["0.53 * cos(i * 60 + 15)", "ya + 0.53 * sin(i * 60 + 15) - 0.022", "i < 6 ? 0.62 : -0.62"], "steel_brushed", NEAR, count=12, moves="swing")]
+    return out + [cyl(0.3, 1.5, [0, "ya - 0.75", 0], "arms", MID, **turned_), *[prism(0.05, ngon(0.62, 24), [0, "ya", z], "arms", MID, moves="swing") for z in (0.5, 0.74, -0.5, -0.74)], box(0.045, 0.045, 0.34, ["0.53 * cos(i * 90 + 45)", "ya + 0.53 * sin(i * 90 + 45) - 0.022", "i < 4 ? 0.62 : -0.62"], "steel_brushed", NEAR, count=8, moves="swing")]
 
 
 # ------------------------------------------------------------------ the A-frames

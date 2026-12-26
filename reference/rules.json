@@ -1,17 +1,17 @@
 {
  "places": {
-  "run": "segue um tra\u00e7ado",
-  "opening": "abre um v\u00e3o na parede",
-  "facade": "na fachada",
-  "structure": "ponto, v\u00e3o ou laje",
-  "flight": "entre dois n\u00edveis",
-  "roof": "no telhado",
-  "area": "cobre uma \u00e1rea",
-  "wall": "na parede",
-  "ground": "no ch\u00e3o do lote ou da rua",
-  "floor": "no piso do c\u00f4modo",
-  "ceiling": "no teto",
-  "surface": "sobre m\u00f3vel, piso ou parede"
+  "run": "follows a line drawn",
+  "opening": "opens a gap in the wall",
+  "facade": "on the facade",
+  "structure": "point, span or slab",
+  "flight": "between two levels",
+  "roof": "on the roof",
+  "area": "covers an area",
+  "wall": "on the wall",
+  "ground": "on the ground of the lot or the street",
+  "floor": "on the floor of the room",
+  "ceiling": "on the ceiling",
+  "surface": "on furniture, floor or wall"
  },
  "finishes": [
   "plaster",
