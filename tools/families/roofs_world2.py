@@ -74,7 +74,7 @@ def saddle(shares, m, thick, lv, lift="0", across=ACROSS, scallop=None, over="0"
 
 
 STEPS_UP = [0.0, 0.14, 0.34, 0.56, 0.78, 0.93]
-BARE = dict(steps=2, hide=["back", "left", "right", "top", "bottom"])
+BARE = dict(steps=3, hide=["back", "left", "right", "top", "bottom"])
 
 
 def verge(side):
@@ -136,8 +136,8 @@ thatch = recipe("roof_thatch", "Thick thatched roof", M + "water reed or straw 2
     [W(7.6, 3, 30), only("form != 2", D(4.6, 3, 16)), H(3.8, 2, 13, "Altura", "Height"), choice("form", "Forma", "Form", "cottage", *FORMS), length("eave", "Beiral", "Eaves", 0.5, 0.2, 1.4, step=0.05, when="form != 3"), length("thick", "Espessura da palha", "Thickness of the straw", 0.35, 0.25, 0.6), count("waves", "Janelas sob ondas da palha", "Windows under waves of the straw", 2, 0, 3, when="form < 2"),
      choice("coat", "Palha", "Thatch", "combed", ("combed", "Junco ou palha, penteada e aparada", "Reed or straw, combed and trimmed"), ("palm", "Palmeira, em fiadas", "Palm, in courses")), stuff("straw", "Cor da palha", "Colour of the straw", "straw_brown", "straw"), stuff("ridge", "Palha da cumeeira", "Ridge straw", "straw_brown", "straw"), WALL("wall_white", when="form == 1 || (form == 0 && waves > 0)"), only("form == 4", WOOD("beam_old", "Tábuas do oitão", "Boards of the gable", "planks")), WOOD("weathered")],
     [# the coat, on its four plans
-     coat(SOFT, [(u, "0") for u in CLIMB], "straw", "th", MID, when="form == 0", steps=2, hide=["top"]), coat(CIRCLE, [(u, "0") for u in CLIMB], "straw", "th", MID, when="form == 2", steps=2, hide=["top"]), saddle(CLIMB, "straw", "th", MID, when=GABLED, steps=2),
-     oca_coat([("0", "0"), ("ud * 0.5", "0"), ("ud", "0")], "straw", "th", MID, True, when="form == 3", steps=2), oca_coat([("ud", "0"), ("ud + (1 - ud) * 0.3", "0"), ("ud + (1 - ud) * 0.6", "0"), ("ud + (1 - ud) * 0.85", "0"), ("ud + (1 - ud) * 0.97", "0")], "straw", "th", MID, False, when="form == 3", steps=2, hide=["top"]),
+     coat(SOFT, [(u, "0") for u in CLIMB], "straw", "th", MID, when="form == 0", steps=3, hide=["top"]), coat(CIRCLE, [(u, "0") for u in CLIMB], "straw", "th", MID, when="form == 2", steps=3, hide=["top"]), saddle(CLIMB, "straw", "th", MID, when=GABLED, steps=3),
+     oca_coat([("0", "0"), ("ud * 0.5", "0"), ("ud", "0")], "straw", "th", MID, True, when="form == 3", steps=3), oca_coat([("ud", "0"), ("ud + (1 - ud) * 0.3", "0"), ("ud + (1 - ud) * 0.6", "0"), ("ud + (1 - ud) * 0.85", "0"), ("ud + (1 - ud) * 0.97", "0")], "straw", "th", MID, False, when="form == 3", steps=3, hide=["top"]),
      # what is left of it from afar
      coat([SOFT[q] for q in (0, 12, 13, 14, 15, 19, 20, 21, 22, 34, 35, 36, 37, 41, 42, 43)], [("0", "-th"), ("0", "0"), ("0.5", "0"), TOP], "straw", 0.02, FAR, when="form == 0", **FAR_), coat(CIRCLE[::2], [("0", "-th"), ("0", "0"), ("0.5", "0"), TOP], "straw", 0.02, FAR, when="form == 2", **FAR_),
      saddle(("0", "0.96"), "straw", "th", FAR, when=GABLED, across=[ACROSS[0], ACROSS[-1]], steps=1, flat=True), oca_coat([("0", "0"), ("0.3", "0"), ("0.65", "0"), TOP], "straw", 0.02, FAR, False, when="form == 3", **FAR_),
@@ -165,12 +165,12 @@ thatch = recipe("roof_thatch", "Thick thatched roof", M + "water reed or straw 2
      *[prism(0.1, [["-d / 2", 0], ["d / 2", 0], ["d / 2", "yb"], [0, "hs - th / cos(sl) - 0.02"], ["-d / 2", "yb"]], [f"{ends} * (w / 2 - 0.05)", 0, 0], "planks", ALL, turn=[0, 90, 0], joined=True, grain="y", count="form == 4 && gh > 0.3 ? 2 : 0", let=dict(yb="max(0.01, hs - (d / 2) * tan(sl) - th / cos(sl) - 0.02)"), holes=[[["-gw / 2", "gy"], ["gw / 2", "gy"], ["gw / 2", "gy + gh"], ["-gw / 2", "gy + gh"]]])],
      *[box(a, b, c, [f"{ends} * (w / 2 - {o})", y, z], m, MID, count=f"{GABLED} && gh > 0.3 ? 2 : 0") for a, b, c, y, z, m, o in ((0.02, "gh", "gw", "gy", 0, "paper_shoji", "0.06"), (0.14, 0.06, "gw + 0.12", "gy - 0.06", 0, "wood", "0.04"), (0.14, 0.06, "gw + 0.12", "gy + gh", 0, "wood", "0.04"), (0.12, "gh", 0.05, "gy", "gw / 2 + 0.025", "wood", "0.04"), (0.12, "gh", 0.05, "gy", "-gw / 2 - 0.025", "wood", "0.04"), (0.06, 0.025, "gw", "gy + gh * 0.5", 0, "wood", "0.045"))],
      box(0.06, "gh", 0.025, ["(i < 5 ? -1 : 1) * (w / 2 - 0.045)", "gy", "gw * ((i % 5 + 1) / 6 - 0.5)"], "wood", NEAR, count=f"{GABLED} && gh > 0.3 ? 10 : 0"),
-     box(0.05, 0.12, "2 * max(0.1, (hs - th / cos(sl) - yy - 0.12) / tan(sl)) - 0.05", ["(i % 2 == 0 ? -1 : 1) * (w / 2 + 0.02)", "yy", 0], "wood", MID, let=dict(yy="i < 2 ? 0 : i < 4 ? gy - 0.18 : gy + gh + 0.06"), count="form == 4 && gh > 0.3 ? 6 : 0", grain="z"),
+     box(0.05, 0.12, "max(0.2, 2 * (hs - th / cos(sl) - yy - 0.12 - 0.05 * (hs - ye)) / tan(sl) - 0.12)", ["(i % 2 == 0 ? -1 : 1) * (w / 2 + 0.02)", "yy", 0], "wood", MID, let=dict(yy="i < 2 ? 0 : i < 4 ? gy - 0.18 : gy + gh + 0.06"), count="form == 4 && gh > 0.3 ? 6 : 0", grain="z"),
      # under each wave a piece of wall with its casement
-     when_("form < 2 && amp > 0.1", [prism(0.12, [["-wv", 0], ["wv", 0], ["wv * 0.95", "vb"], ["wv * 0.5", "vb + (vh - vb) * 0.7"], ["wv * 0.22", "vh"], ["-wv * 0.22", "vh"], ["-wv * 0.5", "vb + (vh - vb) * 0.7"], ["-wv * 0.95", "vb"]], ["xv", 0, "d / 2 - 0.06"], "body", MID, let=WHERE, count="nw_", holes=[[["-ww / 2", "0.16"], ["ww / 2", "0.16"], ["ww / 2", "0.16 + wh"], ["-ww / 2", "0.16 + wh"]]]),
-         box("ww", "wh", 0.012, ["xv", "0.16", "d / 2 - 0.07"], "glass_smoke", MID, let=WHERE, count="nw_", hide="top bottom left right"),
-         prism(0.06, [["-ww / 2 - 0.03", "0.13"], ["ww / 2 + 0.03", "0.13"], ["ww / 2 + 0.03", "0.19 + wh"], ["-ww / 2 - 0.03", "0.19 + wh"]], ["xv", 0, "d / 2 - 0.02"], "wood", MID, let=WHERE, count="nw_", holes=[[[f"ww * {a} + {b}", f"0.16 + wh * {c} + 0.02"], [f"ww * {a_} - {b}", f"0.16 + wh * {c} + 0.02"], [f"ww * {a_} - {b}", f"0.16 + wh * {c + 0.5} - 0.015"], [f"ww * {a} + {b}", f"0.16 + wh * {c + 0.5} - 0.015"]] for a, a_, b in ((-0.5, -0.17, 0.02), (-0.17, 0.17, 0.014), (0.17, 0.5, 0.02)) for c in (0, 0.5)]),
-         box("ww + 0.2", 0.05, 0.16, ["xv", 0.09, "d / 2 + 0.02"], "wood", MID, let=WHERE, count="nw_")]),
+     when_("form < 2 && amp > 0.1", [prism(0.12, [["-wv", 0], ["wv", 0], ["wv * 0.95", "vb"], ["wv * 0.5", "vb + (vh - vb) * 0.7"], ["wv * 0.22", "vh"], ["-wv * 0.22", "vh"], ["-wv * 0.5", "vb + (vh - vb) * 0.7"], ["-wv * 0.95", "vb"]], ["xv", 0, "d / 2 - 0.06"], "body", MID, let=WHERE, count="nw_"),
+         box("ww", "wh", 0.012, ["xv", "0.16", "d / 2 + 0.002"], "glass_smoke", MID, let=WHERE, count="nw_", hide="top bottom left right"),
+         prism(0.06, [["-ww / 2 - 0.03", "0.13"], ["ww / 2 + 0.03", "0.13"], ["ww / 2 + 0.03", "0.19 + wh"], ["-ww / 2 - 0.03", "0.19 + wh"]], ["xv", 0, "d / 2 + 0.02"], "wood", MID, let=WHERE, count="nw_", holes=[[[f"ww * {a} + {b}", f"0.16 + wh * {c} + 0.02"], [f"ww * {a_} - {b}", f"0.16 + wh * {c} + 0.02"], [f"ww * {a_} - {b}", f"0.16 + wh * {c + 0.5} - 0.015"], [f"ww * {a} + {b}", f"0.16 + wh * {c + 0.5} - 0.015"]] for a, a_, b in ((-0.5, -0.17, 0.02), (-0.17, 0.17, 0.014), (0.17, 0.5, 0.02)) for c in (0, 0.5)]),
+         box("ww + 0.2", 0.05, 0.16, ["xv", 0.09, "d / 2 + 0.05"], "wood", MID, let=WHERE, count="nw_")]),
      *[tube(0.06, [[f"{s} * (dw / 2 - 0.02)", 0, "bb + 0.02"], [f"{s} * (dw / 2 - 0.02)", "hs * sin(44 * ud)", "bb - tb * (1 - cos(44 * ud)) + 0.03"], [f"{s} * (dw / 2 - 0.02)", "yd + 0.1", "bb - tb * (1 - cos(88 * ud)) + 0.03"]], [0, 0, 0], "wood", MID, when="form == 3") for s in (1, -1)],
      tube(0.07, [["-dw / 2 - 0.2", "yd - 0.03", "bb - tb * (1 - cos(88 * ud)) + 0.05"], ["dw / 2 + 0.2", "yd - 0.03", "bb - tb * (1 - cos(88 * ud)) + 0.05"]], [0, 0, 0], "wood", MID, when="form == 3")],
     dict(e_="form == 3 ? 0 : eave", hd="form == 2 ? w / 2 : d / 2", bb="hd + e_", aa="form == 2 ? bb : w / 2 + e_", th="min(thick, hd * 0.2)", tb="bb - 0.03", hs="h - (form == 2 ? 0.48 : form == 4 ? 0.36 : form == 3 ? 0.44 : 0.12)", sl0="atan2(hs - 0.35, bb)", ye="form == 3 ? 0 : max(th * cos(sl0) + 0.03, th / cos(sl0) + 0.16 - e_ * tan(sl0))", sl="form == 3 ? 20 : atan2(hs - ye, bb)", rl="form == 1 || form == 4 ? aa : form == 2 ? 0 : form == 3 ? aa - bb : max(0.05, aa - bb * 0.8)",
@@ -179,7 +179,7 @@ thatch = recipe("roof_thatch", "Thick thatched roof", M + "water reed or straw 2
          vb="max(0.05, ye + e_ * tan(sl) - th / cos(sl) + 0.1)", vh="vb + amp * 0.8", wh="max(0.12, vh - 0.42)", ww="min(1.1, aa / max(1, nw_) * 0.7)", wv="ww / 2 + 0.3"),
     over=1.2, below=0.05, loose=True, facts=[fact("slope", "Inclinação", "Slope", "sl", "deg"), fact("straw_t", "Espessura da palha", "Thickness of the straw", "th", "m")])
 IN = lambda u: f"(form == 3 ? 1 - cos(88 * ({u})) : ({u}))"  # noqa: E731
-UNDER = lambda u: f"(form == 3 ? hs * sin(88 * ({u})) - th * 1.05 * sin(88 * ({u})) : ye + (hs - ye) * (({u}) - 0.05 * sin(180 * ({u}))) - th * 1.05 * cos(sl) - 0.03)"  # noqa: E731
+UNDER = lambda u: f"(form == 3 ? hs * sin(88 * ({u})) - th * 1.05 * sin(88 * ({u})) : ye + (hs - ye) * (({u}) - 0.05 * sin(180 * ({u}))) - th * 1.05 * cos(sl) - 0.08)"  # noqa: E731
 thatch = eval(re.sub(r"\bue\(((?:[^()]|\([^()]*\))*)\)", lambda m: UNDER(m[1]), re.sub(r"\bie\(((?:[^()]|\([^()]*\))*)\)", lambda m: IN(m[1]), repr(thatch))))
 held(thatch, "h", "min(h, (form == 2 ? w : d) * 1.25 + 1.2)")
 held(thatch, "d", "form == 3 ? min(d, w - 1.6) : d")

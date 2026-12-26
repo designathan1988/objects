@@ -2902,6 +2902,17 @@
    "picture": "objects/pictures/vault_groin.png"
   },
   {
+   "id": "vault_rib",
+   "name": {
+    "pt": "Abóbada nervurada quadripartida e sexpartida em série",
+    "en": "Rib vault"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/vault_rib.json",
+   "picture": "objects/pictures/vault_rib.png"
+  },
+  {
    "id": "antenna",
    "name": {
     "pt": "Antena de TV",
@@ -12767,6 +12778,17 @@
    "place": "ground",
    "path": "objects/objects/nature/waterfall.json",
    "picture": "objects/pictures/waterfall.png"
+  },
+  {
+   "id": "bell_tower",
+   "name": {
+    "pt": "Campanário",
+    "en": "Bell tower"
+   },
+   "group": "build.monuments",
+   "place": "ground",
+   "path": "objects/objects/build/bell_tower.json",
+   "picture": "objects/pictures/bell_tower.png"
   },
   {
    "id": "pyramid_stepped",

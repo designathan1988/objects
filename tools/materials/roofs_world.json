@@ -18,7 +18,7 @@
  ["shake_brown", "roofing", "#6b4c33", "slate", 0.95, 0, "roofing", ["Lascas de madeira", "Wood shakes"], {"tile_m": 2.4}],
  ["straw_gold", "roofing", "#ab9368", "thatch", 0.98, 0, "straw", ["Palha nova", "New thatch"], {"tile_m": 1.4, "normal": 1.6}],
  ["straw_brown", "roofing", "#8b7e69", "thatch", 0.98, 0, "straw", ["Palha curada", "Seasoned thatch"], {"tile_m": 1.4, "normal": 1.6}],
- ["straw_grey", "roofing", "#77706a", "thatch", 0.98, 0, "straw", ["Palha velha", "Old grey thatch"], {"tile_m": 1.4, "normal": 1.6}],
+ ["straw_grey", "roofing", "#7f7564", "thatch", 0.98, 0, "straw", ["Palha velha", "Old grey thatch"], {"tile_m": 1.4, "normal": 1.6}],
  ["straw_black", "roofing", "#35322f", "thatch", 0.98, 0, "straw", ["Fibra de palmeira preta", "Black palm fibre"], {"tile_m": 1.4, "normal": 1.6}],
  ["straw_ends", "none", "#6c5f4d", "granite", 0.98, 0, null, null, {"tile_m": 0.22, "normal": 1.6}]
 ,

@@ -387,7 +387,7 @@ null,
 "Carved limestone"
 ],
 {
-"tile_m": 0.8,
+"tile_m": 1.15,
 "normal": 1.0
 }
 ],
@@ -404,7 +404,7 @@ null,
 "Carved sandstone"
 ],
 {
-"tile_m": 0.8,
+"tile_m": 1.15,
 "normal": 1.0
 }
 ],
@@ -421,7 +421,7 @@ null,
 "Carved grey limestone"
 ],
 {
-"tile_m": 0.8,
+"tile_m": 1.15,
 "normal": 1.0
 }
 ],
@@ -438,7 +438,7 @@ null,
 "Carved red sandstone"
 ],
 {
-"tile_m": 0.8,
+"tile_m": 1.15,
 "normal": 1.0
 }
 ]

@@ -222,27 +222,26 @@ class Relief:
 
 
 def carved():
-    """Foliage without a gap, as on the arches of a cathedral: stems that wind right and left, lobed leaves over them, a flower in every eye."""
-    rng = np.random.default_rng(5)
-    r = Relief()
-    for _ in range(170):  # leaves lying deep, wherever
-        r.leaf(rng.random(), rng.random(), 0.15, 0.085, rng.random() * 6.28, 0.30, 2)
-    n, eyes = 4, []
-    for j in range(n):
-        for i in range(n):
-            x, y, way = (i + (0.5 if j % 2 else 0.0) + 0.25) / n, (j + 0.5) / n, 1 if (i + j) % 2 else -1
-            a0 = 1.3 * i + 2.1 * j
-            arm = [(x + 0.118 * (1 - 0.74 * k / 40) * math.cos(a0 + way * 7.6 * k / 40), y + 0.118 * (1 - 0.74 * k / 40) * math.sin(a0 + way * 7.6 * k / 40)) for k in range(41)]
-            r.stem(arm, 0.017, 0.62)
-            for k in (1, 7, 13, 19, 26):
-                t_ = math.atan2(arm[k + 1][1] - arm[k][1], arm[k + 1][0] - arm[k][0])
-                r.leaf(*arm[k], 0.125 - 0.0012 * k, 0.082, t_ - way * (0.75 + 0.35 * rng.random()), 0.66, 3, -0.3 * way)
-                if k in (7, 19):
-                    r.leaf(*arm[k], 0.085, 0.055, t_ + way * 1.1, 0.62, 2, 0.3 * way)
-            eyes.append((x, y, 6 if (i + j) % 2 else 5))
+    """Foliage as on the arches of a cathedral: stout stems that wind right and left, great lobed leaves upon them, a flower in every eye, the ground between cut deep."""
+    rng, r, eyes, cols, rows = np.random.default_rng(5), Relief(), [], 3, 4
+    arms = []
+    for j in range(rows):
+        for i in range(cols):
+            x, y, way = (i + (0.5 if j % 2 else 0.0) + 0.25) / cols, (j + 0.5) / rows, 1 if (i + j) % 2 else -1
+            a0 = 1.9 * i + 2.1 * j
+            arms.append((way, [(x + 0.142 * (1 - 0.70 * k / 40) * math.cos(a0 + way * 7.4 * k / 40), y + 0.142 * (1 - 0.70 * k / 40) * math.sin(a0 + way * 7.4 * k / 40)) for k in range(41)]))
+            eyes.append((x, y, 8 if (i + j) % 2 else 5))
+    for way, arm in arms:
+        r.stem(arm, 0.026, 0.7)
+    for way, arm in arms:
+        for k in (0, 6, 12, 19, 27):
+            t_ = math.atan2(arm[k + 1][1] - arm[k][1], arm[k + 1][0] - arm[k][0])
+            r.leaf(*arm[k], 0.155 - 0.0016 * k, 0.105, t_ - way * (0.8 + 0.3 * rng.random()), 0.72, 2, -0.35 * way, 0.2)
+            if k in (6, 19):
+                r.leaf(*arm[k], 0.10, 0.07, t_ + way * 1.15, 0.66, 1, 0.3 * way, 0.2)
     for x, y, k in eyes:
-        r.flower(x, y, 0.05, k, 0.7, rng.random(), 0.5)
-    r.save("carved_foliage", 5)
+        r.flower(x, y, 0.066, k, 0.8, rng.random(), 0.2)
+    r.save("carved_foliage", 5, 90.0)
 
 
 def rays():

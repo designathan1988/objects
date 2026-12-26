@@ -33,7 +33,7 @@ def cut(rng, low, high, whole=S):
     return np.array(out) * whole / sum(out)
 
 
-def masonry(name, tile, tall, wide, joint, wear, seed, tone=0.12, hue=0.05, stain=0.45, pits=0.004, wander=0.0045, mortar=0.5, rock="rock", courses=True, streak=2.5, face=0.55, lean=0.010, even=0.0, big=0.035, equal=0, shade=0.0):
+def masonry(name, tile, tall, wide, joint, wear, seed, tone=0.12, hue=0.05, stain=0.45, pits=0.004, wander=0.0045, mortar=0.5, rock="rock", courses=True, streak=2.5, face=0.55, lean=0.010, even=0.0, big=0.035, equal=0, shade=0.0, rust=(1.0, 1.0, 1.0)):
     """`tile`: metres of the picture; `tall`, `wide`: the blocks, least and most; `joint`, `wear`: half the joint and the worn edge beside it, in metres; `mortar`: how light the joint is beside the stone."""
     if ONLY and name not in ONLY:
         return
@@ -75,7 +75,8 @@ def masonry(name, tile, tall, wide, joint, wear, seed, tone=0.12, hue=0.05, stai
     c = c * stone[..., None] + (lime * (1 - stone))[..., None] * np.array([1.0, 0.97, 0.9])
     # what a few hundred years leave: dark lichen that runs down, pale spots, and pits
     old = 0.55 * band(rng, 60, 420, streak) + 0.3 * band(rng, 20, 120, streak) + 0.22 * rough + 0.12 * fine + 0.25 * (grey - 1)
-    c *= (1 - stain * soft(old, 0.25, 1.5))[..., None] * (1 + 0.12 * soft(-old, 0.6, 1.6))[..., None]
+    dark = (stain * soft(old, 0.25, 1.5))[..., None]
+    c *= (1 - dark * (2 - np.array(rust))) * (1 + 0.12 * soft(-old, 0.6, 1.6))[..., None]
     spots = soft(band(rng, 6, 26) + 0.4 * band(rng, 60, 300), 1.9, 2.5) * 0.5
     c = c * (1 - 0.35 * spots)[..., None] + np.array([1.35, 1.32, 1.12]) * (0.35 * spots)[..., None]
     hole = soft(band(rng, 3, 12) + 0.5 * band(rng, 30, 140), 1.7, 2.6) * stone
@@ -115,3 +116,4 @@ if __name__ == "__main__":
     masonry("monument_row", 3.0, (3, 3), (0.24, 0.62), 0.006, 0.026, 23, tone=0.17, hue=0.03, stain=0.40, pits=0.007, courses=False, streak=1.0, even=0.6)  # stones side by side, no level joint: the steps of a stair
     masonry("monument_steps", 2.1, (0.26, 0.27), (0.24, 0.66), 0.005, 0.022, 41, tone=0.20, hue=0.018, stain=0.5, pits=0.007, wander=0.004, streak=1.0, even=0.6, equal=8, shade=0.62)  # eight steps, each with the dirt at its foot
     masonry("monument_brick", 1.3, (0.064, 0.066), (0.20, 0.29), 0.0045, 0.006, 31, tone=0.20, hue=0.05, stain=0.30, pits=0.002, wander=0.0016, mortar=1.2, face=0.4, lean=0.012, even=0.7, big=0.007)  # thin old bricks in pale lime
+    masonry("monument_copper", 2.4, (0.78, 0.82), (0.55, 0.62), 0.004, 0.014, 53, tone=0.10, hue=0.02, stain=0.5, pits=0.0, wander=0.0006, mortar=0.5, face=0.12, lean=0.012, streak=6.0, even=0.7, big=0.0, rust=(1.55, 0.85, 0.75))  # sheets of old copper, rain in long streaks
