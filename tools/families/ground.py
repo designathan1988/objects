@@ -84,6 +84,26 @@ def on_stone(picture, m, many, own, each, size, up, levels, seed=0, sharp="0.24"
     return part("card", m, levels, [f"wx + ({lift}) * cos(te) * sin(ta) + cs_ / 2 * sin(te) * sin(ta)", f"oy + qy + ({lift}) * sin(te) - cs_ / 2 * cos(te)", f"wz + ({lift}) * cos(te) * cos(ta) + cs_ / 2 * sin(te) * cos(ta)"], size=["cs_", "cs_"], let=let, count=f"({many}) * ({each})", when=when, turn=["0 - te", "ta", 0], picture=picture)
 
 
+def on_face(picture, m, many, own, each, size, levels, around, rings, low=-42, sharp="0.24", rough="0.05", lean="6", lift="0.006"):
+    """Cards laid flat on the topmost faces of coarse stones, in groups of three, the first on a face that looks to the front: where a stone has few faces they lie well inside its round shape, and `on_stone` would leave its cards in the air.
+    The rest is what `stone` was given."""
+    N, R = around, rings
+    r = lambda q: f"rand(sd + 700 + 7 * (i % ({each})) + {q})"
+    let = dict(k=f"floor(i / max(1, {each}))", **own, **planes(sharp), pt=f"floor((i % max(1, {each})) / 3)", qb=f"(pt * 2 + {N - 1} + floor(2 * rand(sd + 740))) % {N}")
+    for c, (da, db) in enumerate(((0, 1), (0, 0), (1, 0), (1, 1))):  # the corners of the face, as in `stone`
+        a = R - 1 + da
+        let |= {f"b{c}": f"(qb + {db}) % {N}", f"n{c}": f"sd + 60 + {a * N} + b{c}", f"e{c}": "89.7" if da else f"{low + (90 - low) * a / R:.2f} + {60 / R:.1f} * (rand(n{c}) - 0.5)", f"z{c}": f"360 * (b{c} + 0.5 * (rand(n{c} + 300) - 0.5) + {0.25 * (a % 2)}) / {N}",
+                f"ux{c}": f"cos(e{c}) * sin(z{c})", f"uy{c}": f"sin(e{c})", f"uz{c}": f"cos(e{c}) * cos(z{c})", f"r{c}": f"({reach_of(f'ux{c}', f'uy{c}', f'uz{c}')}) * (1 + {0 if da else rough} * (rand(n{c} + 600) - 0.5))"}
+        let |= {f"q{q}{c}": f"u{q}{c} * r{c} * s{q}_" for q in "xyz"}
+    let |= {"wa": f"0.42 + 0.3 * ({r(0)} - 0.5)", "wb": f"0.5 + 0.4 * ({r(1)} - 0.5)"}  # where in it: up, and across
+    let |= {f"m{q}": f"(1 - wa) * ((1 - wb) * q{q}0 + wb * q{q}1) + wa * q{q}2" for q in "xyz"} | {f"{e}{q}": f"q{q}{a} - q{q}{b}" for q in "xyz" for e, a, b in (("f", 1, 0), ("g", 2, 0))}
+    let |= dict(hx="fy * gz - fz * gy", hy="fz * gx - fx * gz", hz="fx * gy - fy * gx", way="hy < 0 ? -1 : 1", broad="sqrt(sqrt(hx * hx + hy * hy + hz * hz))", ax_=f"{lean} * (rand(sd + 41) - 0.5)", az_=f"{lean} * (rand(sd + 42) - 0.5)")
+    for v_ in "mh":  # turned as the stone is
+        let |= {f"{v_}1": f"{v_}y * cos(ax_) - {v_}z * sin(ax_)", f"{v_}2": f"{v_}y * sin(ax_) + {v_}z * cos(ax_)", f"{v_}3": f"{v_}x * cos(yaw_) + {v_}2 * sin(yaw_)", f"{v_}4": f"{v_}2 * cos(yaw_) - {v_}x * sin(yaw_)", f"{v_}5": f"{v_}3 * cos(az_) - {v_}1 * sin(az_)", f"{v_}6": f"{v_}3 * sin(az_) + {v_}1 * cos(az_)"}
+    let |= dict(ta="atan2(way * h5, way * h4)", te="atan2(way * h6, sqrt(h5 * h5 + h4 * h4))", cs_=f"min(({size}) * (0.6 + 0.8 * {r(2)}), 0.6 * broad)", up_=f"({lift}) + 0.002 * (i % 3)")
+    return part("card", m, levels, ["ox + m5 + up_ * cos(te) * sin(ta) + cs_ / 2 * sin(te) * sin(ta)", "oy + m6 + up_ * sin(te) - cs_ / 2 * cos(te)", "oz + m4 + up_ * cos(te) * cos(ta) + cs_ / 2 * sin(te) * cos(ta)"], size=["cs_", "cs_"], let=let, count=f"({many}) * ({each})", turn=["0 - te", "ta", 0], picture=picture)
+
+
 def fringe(many, own, rx, rz, long, levels, m="leaf", seed=0, picture="arching", spread="0.5", when=None):
     """Tufts of grass round the foot of something, three cards to each: rx, rz how far out, `long` the length of the blades."""
     r = lambda q: f"rand(t_ * 7 + {seed + q})"
@@ -342,7 +362,7 @@ waterfall = recipe("waterfall", "Waterfall", M + "garden cascade of 1 to 4 m and
      prism(0.004, [[0, "0 - sl_ * 0.96"], ["sw_ * 0.5", "0 - sl_ * 0.6"], ["sw_ * 0.4", "0 - sl_ * 0.2"], [0, 0], ["0 - sw_ * 0.4", "0 - sl_ * 0.3"], ["0 - sw_ * 0.5", "0 - sl_ * 0.7"]], ["xs", "yt_", "zs"], "water_white", NEAR, let=STREAK, count="tiers * rows_ * 5", turn=[-2, 0, 0], moves="flow"),
      card_("foam_run", "foam_white", "fw * (i + 1 < tiers ? 0.9 : 1.2)", "run_", "tiers", {}, [0, "yn + (i + 1 < tiers ? 0.02 : 0.012)", "zl + 0.1 + run_"], [-90, 0, 0], ALL, more={**JET, "tj": "i", "run_": "i + 1 < tiers ? min(0.45, 0.24 * d / tiers) : 0.62 * (d / 2 - zp)"}),
      card_("foam_patch", "foam_white", "ps", "ps", 4, {}, ["(i % 2 ? 1 : -1) * fw * (0.25 + 0.25 * rand(i + 71)) + ps / 2 * sin(ya)", "wl + 0.016 + 0.002 * i", "zp + (d / 2 - zp) * (0.42 + 0.1 * i) + ps / 2 * cos(ya)"], [-90, "ya", 0], MID, more=dict(ps="fw * (0.45 + 0.25 * rand(i + 72))", ya="360 * rand(i + 73)")),
-     *[grown(p, "leaf_fresh", "2 * tiers", SIDE, f"round(ferns * {each})", long, (52, 86), lv, seed=q, sharp="0.34", wide=wide) for p, each, long, lv, q, wide in (("arching", 4, "0.3 * clamp(0.6 + 0.15 * h, 0.7, 1.8)", ALL, 0, 1.2), ("fern_3", 3, "0.3 * clamp(0.6 + 0.15 * h, 0.7, 1.8)", MID, 40, 0.42))], on_stone("clump", "moss_rock", "2 * tiers", SIDE, "round(6 * moss)", "min(0.6, 0.1 * min(w, 1.6 * h))", (50, 90), MID, sharp="0.34", tilt=10),
+     *[grown(p, "leaf_fresh", "2 * tiers", SIDE, f"round(ferns * {each})", long, (52, 86), lv, seed=q, sharp="0.34", wide=wide) for p, each, long, lv, q, wide in (("arching", 4, "0.3 * clamp(0.6 + 0.15 * h, 0.7, 1.8)", ALL, 0, 1.2), ("fern_3", 3, "0.3 * clamp(0.6 + 0.15 * h, 0.7, 1.8)", MID, 40, 0.42))], on_face("clump", "moss_rock", "2 * tiers", SIDE, "round(6 * moss)", "min(0.6, 0.1 * min(w, 1.6 * h))", MID, 6, 4, sharp="0.34", rough="0.06"),
      fringe("3 * round(ferns * 5)", {}, "w * 0.5", "d * 0.5", "0.22", MID, m="leaf_hedge", spread="0.12")],
     dict(fw="w * (0.22 + 0.26 * flow)", wl="0.09 + 0.02 * min(w, d)", bs="min(w, d) * 0.07", zp="-d / 2 + d * (0.24 + 0.42 * (tiers - 1) / tiers)", rows_="clamp(round(h / tiers / 0.45), 2, tiers == 1 ? 8 : tiers == 2 ? 5 : 2)"),
     moving=[dict(id="flow", name=two("Água", "Water"), kind="slide", axis=[0, -1, 0], at=[0, 0, 0], each="tiers", open="(i + 1 < tiers ? 0.62 * h / tiers : h * (0.86 - 0.62 * i / tiers) - wl) / rows_", seconds=0.35, loop=True, say=dict(pt=["Correr", "Parar"], en=["Run", "Stop"]))], over="0.3 + 0.21 * max(w, max(d, h)) + 0.1 * tiers * h", loose=True, below="0.2 * h + 0.1", facts=[fact("falls", "Quedas", "Falls", "tiers"), fact("drop", "Altura da maior queda", "Highest fall", "0.62 * h / tiers + (tiers == 1 ? 0.24 * h : 0)", "m")], anchors=[anchor("basin", "water", [0, "wl", "d * 0.3"], 180)])
