@@ -268,12 +268,13 @@ def between(*arcs, levels, count, at, turn, rows=(4, 3, 2, 1, 0), above=False, *
     return shell(len(arcs), [(crown(q) if r == 4 else q.at(r, "0", "(tw - 0.02)")) if above else q.at(r) for r in rows for q in arcs], 0.02 if above else "tw", at, "mortar_rough" if above else "web", levels, count=count, turn=turn, hide="front top bottom left right" if above else "back top left right", **k)
 
 
-def arc_ring(arc, inner, outer, deep, at, turn, count, let, **k):
-    """Half an arch as one piece between two distances from its curve: near and medium with its arcs, far with straight pieces."""
+def arc_ring(arc, inner, outer, deep, at, turn, count, let, beyond=(0, 2, 4), **k):
+    """Half an arch as one piece between two distances from its curve: near and medium with its arcs, far with straight pieces
+    between the points `beyond` (all five, where a web of five rows lies on it)."""
     r, e = f"{arc.p}r", f"{arc.p}e"
     bow = lambda b, way: f"{way} * ({r} + {b}) * (1 - cos({e} / 8))"
     pts = [[*arc.out(j, inner), 0, bow(inner, -1) if j < 4 else 0] for j in range(5)] + [[*arc.out(j, outer), 0, bow(outer, 1) if j else 0] for j in range(4, -1, -1)]
-    far = [arc.out(j, inner) for j in (0, 2, 4)] + [arc.out(j, outer) for j in (4, 2, 0)]
+    far = [arc.out(j, inner) for j in beyond] + [arc.out(j, outer) for j in beyond[::-1]]
     return [prism(deep, q, at, "stone", lv, turn=turn, count=count, let=let, **k) for q, lv in ((pts, MID), (far, FAR))]
 
 
@@ -560,7 +561,7 @@ def barrel():
     out = [half_("0", "web", "back bottom top", when="webs == 0"), half_("0", "courses", "back bottom top", when="webs == 1"), half_("(tw - 0.02)", "mortar_rough", "front left right bottom top")]
     # the arches: a mortar bed with its stones before it
     across = dict(at=["side * gx", "spring", "zl"], turn=[0, "90 + 90 * side", 0], count="2 * (nb + 1)")
-    out += [arc_ring(BA, "0.012 - ad", "0.03", "aw - 0.03", let=on_line, **across),
+    out += [arc_ring(BA, "0.012 - ad", "0.03", "aw - 0.03", let=on_line, beyond=(0, 1, 2, 3, 4), **across),
             arc_stones(BA, "ns_", "-1 * ad", "0.03", "aw", **{**across, "count": "2 * (nb + 1)"}, let=dict(side="q % 2 == 0 ? 1 : -1", zl="-gz + bz * floor(q / 2)"))]
     # the shoulders: wall outside, rubble up to the back of the vault
     back = lambda b, y: f"(sqrt((br + {b}) * (br + {b}) - {y} * {y}) - br)"
@@ -568,7 +569,7 @@ def barrel():
     out += [prism("d - 0.06", line, ["side * gx", "spring", 0], "wall_", ALL, let=of_side, count=2, turn=[0, "90 - 90 * side", 0], joined=True, grain="z"),
             box(f"wt - {back('0.7 * tw', 'yf')} - 0.03", 0.05, "d - 0.08", [f"side * (gx + (wt + {back('0.7 * tw', 'yf')}) / 2)", "spring + yf - 0.03", 0], "mortar_rough", ALL, let=of_side, count=2)]
     # the moulding on which it springs
-    out.append(prism("d - 0.1", [["0.03", -0.22], ["0.03", 0], [-0.13, 0], [-0.13, -0.05], [-0.1, -0.062], [-0.055, -0.15], [-0.035, -0.17], [-0.035, -0.22]], ["side * gx", "spring", 0], "stone", ALL, let=of_side, count=2, turn=[0, "90 - 90 * side", 0], grain="z"))
+    out.append(prism("d - 0.1", [["0.03", -0.22], ["0.03", 0], [-0.13, 0], [-0.13, -0.05], [-0.1, -0.062], [-0.055, -0.15], [-0.035, -0.17], [-0.035, -0.22]], ["side * gx", "spring", 0], "stone", MID, let=of_side, count=2, turn=[0, "90 - 90 * side", 0], grain="z"))
     return out
 
 
@@ -626,11 +627,11 @@ vault_barrel = recipe("vault_barrel", "Barrel vault", M + "naves of 5 to 12 m an
      switch("lamp", "Luzes sobre os capitéis", "Lights on the capitals", False, COLUMN),
      only("webs == 0", WEB("vault_plaster_even", "Reboco", "Plaster")), stuff("courses", "Pedra da abóbada", "Stone of the vault", "vault_stone_gold", "masonry stone", "webs == 1"), STONE("worn_stone_brown", "Arcos e colunas", "Arches and columns"), stuff("wall_", "Paredes", "Walls", "ashlar_bodiam", "masonry stone wall plaster"), stuff("carving", "Pedra entalhada", "Carved stone", "carved_brown", "carved stone", f"{COLUMN} && cap == 0")],
     [barrel(), side_walls(), half_columns(), on("stand < 2", lamps_up(["(i % 2 == 0 ? 1 : -1) * (gx - 0.46 * aw)", "spring", "-gz + bz * floor(i / 2)"], "2 * (nb + 1)"))],
-    dict(aw="stand < 2 ? max(band, 0.03 * h) : band", ad="0.34 * aw", tw="clamp(0.025 * w, 0.14, 0.3)", wt="clamp(0.07 * w + 0.2, 0.42, 1.2)", gx="w / 2 - wt", gz="d / 2 - aw / 2", big="max(bay, 2 * gz / 9)", nb="max(1, round(2 * gz / big))", bz="2 * gz / nb",
-         hc="gx * (form == 0 ? tall : 1.0005)", **BA.let, low="hc + tw * bf + 0.04", spring="stand == 2 ? 0.24 : max(h - low, 2.7)", yf="0.6 * hc", ns_="max(3, round(br * be * 0.01745 / 0.42))",
+    dict(aw="min(stand < 2 ? max(band, 0.03 * h) : band, 0.19 * w)", ad="0.34 * aw", tw="clamp(0.025 * w, 0.14, 0.3)", wt="max(clamp(0.07 * w + 0.2, 0.42, 1.2), 0.66 * aw)", gx="w / 2 - wt", gz="d / 2 - aw / 2", big="max(bay, 2 * gz / 9)", nb="max(1, round(2 * gz / big))", bz="2 * gz / nb",
+         hc="gx * (form == 0 ? tall : 1.0005)", **BA.let, low="hc + tw * bf + 0.04", spring="stand == 2 ? 0.24 : max(h - low, 2.7)", yf="0.6 * hc", ns_="clamp(round(br * be * 0.01745 / 0.42), 3, floor(500 / (2 * nb + 2)))",
          rc="0.4 * aw", ca="0.56 * aw", ch="0.95 * aw", ab="0.62 * aw", sl="0.16 * aw", si="0.24 * aw", yn="spring - sl - si - ch", cc="gx + 0.02 * aw",
-         ow="min(bz / 2 - max(0.62 * aw + 0.36, 0.15 * bz), (spring - 2.2) / 1.25)", oh="ow * (form == 0 ? 1.2 : 1.0005)", os_="min(spring - 0.8 - oh, 0.6 * spring)", **OA.let, no_="max(2, round(gr * ge * 0.01745 / 0.36))"),
-    over=0.05, loose=True, lights=[dict(at=["(i % 2 == 0 ? 1 : -1) * (gx - 1.2 * aw)", "spring + 0.3", "-gz + bz * floor(i / 2)"], lumens="1500 * max(1, gx * bz / 14)", kelvin=3400, count="2 * (nb + 1)", when="lamp && stand < 2")], facts=[fact("bays", "Tramos", "Bays", "nb"), fact("spring", "Altura do nascimento", "Height of the springing", "spring", "m")])
+         ow="min(bz / 2 - max(0.62 * aw + 0.36, 0.15 * bz), (spring - 2.2) / 1.25)", oh="ow * (form == 0 ? 1.2 : 1.0005)", os_="min(spring - 0.8 - oh, 0.6 * spring)", **OA.let, no_="clamp(round(gr * ge * 0.01745 / 0.36), 2, floor(300 / (4 * nb)))"),
+    over="0.26 * aw + 0.02", loose=True, lights=[dict(at=["(i % 2 == 0 ? 1 : -1) * (gx - 1.2 * aw)", "spring + 0.3", "-gz + bz * floor(i / 2)"], lumens="1500 * max(1, gx * bz / 14)", kelvin=3400, count="2 * (nb + 1)", when="lamp && stand < 2")], facts=[fact("bays", "Tramos", "Bays", "nb"), fact("spring", "Altura do nascimento", "Height of the springing", "spring", "m")])
 
 
 save(vault_groin, vault_rib, shell_hypar, vault_barrel)

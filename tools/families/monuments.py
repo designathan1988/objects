@@ -127,9 +127,9 @@ def shaft():
         box(0.025, "wr * 3.05", 0.025, on_face(f"{wx} + (floor(i / (2 * nst)) - 0.5) * 0.7 * wr", "pl + s * st + 0.42 * st", "wo / 2 - 0.16", "yaw"), "iron_black", NEAR, let=dict(yaw="(i % 2) * 180", s="floor(i / 2) % nst"), count="4 * nst", when="s > 0", turn=[0, "yaw", 0], hide="top bottom"),
         # strips that stand out, the corners first
         box("sw", "hs_", "sw", ["(i % 2 == 0 ? -1 : 1) * (w / 2 - sw / 2)", "pl", "(i < 2 ? 1 : -1) * (w / 2 - sw / 2)"], "brick", MID, count=4, joined=True, grain="x", hide="bottom top", round=0.02),
-        box("0.8 * sw", "hs_", 0.2, on_face("(i % 2 == 0 ? -1 : 1) * (bb / 2 + 0.4 * sw)", "pl", "w / 2 - 0.105", "floor(i / 2) * 90"), "brick", MID, count="nb > 1 ? 8 : 0", turn=[0, "floor(i / 2) * 90", 0], joined=True, grain="x", hide="bottom top back"),
+        box("0.8 * sw", "hs_", 0.3, on_face("(i % 2 == 0 ? -1 : 1) * (bb / 2 + 0.4 * sw)", "pl", "w / 2 - 0.155", "floor(i / 2) * 90"), "brick", MID, count="nb > 1 ? 8 : 0", turn=[0, "floor(i / 2) * 90", 0], joined=True, grain="x", hide="bottom top back"),
         # the arches that close the bays under the white work
-        arch_piece("bb + 0.02", "0.42 * bb", "0.62 * bb", 0.14, on_face("(i % nb - (nb - 1) / 2) * (bb + 0.8 * sw)", "ys - 0.62 * bb", "wo / 2 + 0.005", "floor(i / nb) * 90"), "brick", NEAR, count="4 * nb", turn=[0, "floor(i / nb) * 90", 0], joined=True, grain="x"),
+        arch_piece("bb + 0.02", "0.42 * bb", "0.62 * bb", 0.28, on_face("(i % nb - (nb - 1) / 2) * (bb + 0.8 * sw)", "ys - 0.62 * bb", "w / 2 - 0.15", "floor(i / nb) * 90"), "brick", NEAR, count="4 * nb", turn=[0, "floor(i / nb) * 90", 0], joined=True, grain="x"),
         moulding([[0.13, 0], [0.13, 0.08], [0.03, 0.16], [-0.05, 0.16], [-0.05, 0]], "w / 2", "w / 2", "trim", MID, "pl - 0.16"),
         # the door: a leaf of boards with its straps
         arch_ring("dr", "dh", 0.2, 0.34, [0, "pl", "wo / 2 + 0.05"], "trim", MID, foot=False, n=10),
@@ -194,7 +194,10 @@ def belfry():
     g = dict(yaw="floor(i / (arches + 1)) * 90", j="i % (arches + 1)", u="(j - arches / 2) * ab")
     H = "(0.45 * w)"
     return [
-        moulding([[0.03, 0], [0.03, "0.03 * v"], [0.0, "0.035 * v"], [0.0, "0.2 * v"], [-0.5, "0.2 * v"], [-0.5, 0]], "w / 2", "w / 2", "trim", MID, "ys"),
+        box("w + 0.02", "0.2 * v", "w + 0.02", [0, "ys", 0], "white", MID, joined=True, grain="x", hide="bottom top"),
+        moulding([[0.0, 0], [0.09, "0.004 * v"], [0.12, "0.018 * v"], [0.09, "0.032 * v"], [0.03, "0.038 * v"], [0.0, "0.046 * v"], [-0.2, "0.046 * v"], [-0.2, 0]], "w / 2", "w / 2", "trim", MID, "ys"),
+        moulding([[0.0, 0], [0.05, "0.006 * v"], [0.07, "0.02 * v"], [0.07, "0.034 * v"], [-0.2, "0.034 * v"], [-0.2, 0]], "w / 2", "w / 2", "trim", MID, "ys + 0.166 * v"),
+        arch_piece("w / 6", "min(w / 17, 0.095 * v)", "0.115 * v", 0.12, on_face("(i % 6 - 2.5) * w / 6", "ys + 0.056 * v", "w / 2 + 0.05", "floor(i / 6) * 90"), "trim", NEAR, count="style == 1 ? 24 : 0", turn=[0, "floor(i / 6) * 90", 0]),
         cornice("ys + 0.2 * v", "0.12 * v", "0.085 * w", "w / 2", "w / 2", "trim"),
         moulding([["0.058 * w", 0], ["0.052 * w", "0.018 * v"], ["0.024 * w", "0.03 * v"], ["0.004 * w", "0.062 * v"], ["0.004 * w", "0.075 * v"], [-0.3, "0.075 * v"], [-0.3, 0]], H, H, "trim", MID, "ys + 0.32 * v"),
         # piers at the corners, with a flat strip on each face
@@ -388,8 +391,8 @@ bell_tower = recipe("bell_tower", "Bell tower", M + "shafts of 5 to 12 m a side 
      count("arches", "Arcos de cada lado", "Arches on each side", 3, 2, 5, IT), count("bells", "Sinos", "Bells", 2, 1, 4),
      STONE("brick_venice", "Fuste", "Shaft", "brick", IT), STONE("istrian_white", "Pedra branca", "White stone", "white"), STONE("istrian_plain", "Pedra lisa das molduras", "Plain stone of the mouldings", "trim"), STONE("marble_verde", "Mármore verde", "Green marble", "green", MB), STONE("marble_rose", "Mármore rosa", "Rose marble", "rose", MB), stuff("roof", "Cobertura", "Roof", "copper_green", "roofing", IT), STONE("long_grey", "Pisos e escada", "Floors and stair", "steps"), stuff("wood", "Porta e vigas", "Door and beams", "oak_smoked", "wood")],
     [when_(IT, [shaft(), foot_of_wall(), belfry()]), inner_stair(), bells("yh", "yb"), when_("style == 0", cone_crown()), when_("style == 1", pyramid_crown()), when_(IT, finial("yd + 1.3 * v", "0.33 * v", "0.06 * w")), when_(MB, marble_tower())],
-    dict(v="min(w, h * 0.165)", pl="style == 2 ? 0.02 * h : clamp(0.12 * w, 0.5, 1.2)", nstep="max(2, round(pl / 0.2) - 1)", t="clamp(0.12 * w, 0.5, 1.2)", bu="0.115 * w", wo="style == 2 ? 0.92 * w : w - 0.18", wm="w / 2 - 2 * bu", tx="0.42 * wm", tw="0.275 * wm", cv="0.06 * w", e_="min(w, 0.2 * h)", ys="h - 3.45 * v", hs_="ys - pl", nst="max(1, round(hs_ / clamp(0.5 * w, 3.4, 5)))", st="hs_ / nst",
-         sw="0.13 * w", nb="w < 5 ? 1 : 3", bb="(wo - 2 * sw - (nb - 1) * 0.8 * sw) / nb", wr="clamp(0.045 * w, 0.2, 0.42)", dr="clamp(0.09 * w, 0.5, 0.8)", dh="min(clamp(0.24 * w, 1.6, 2.4), style == 2 ? 0.1 * h - 2.6 * dr : st - dr - 0.2)",
+    dict(v="min(w, h * 0.165)", pl="style == 2 ? 0.02 * h : clamp(0.12 * w, 0.5, 1.2)", nstep="max(2, round(pl / 0.2) - 1)", t="clamp(0.12 * w, 0.5, 1.2)", bu="0.115 * w", wo="style == 2 ? 0.92 * w : w - 0.34", wm="w / 2 - 2 * bu", tx="0.42 * wm", tw="0.275 * wm", cv="0.06 * w", e_="min(w, 0.2 * h)", ys="h - 3.45 * v", hs_="ys - pl", nst="max(1, round(hs_ / clamp(0.5 * w, 3.4, 5)))", st="hs_ / nst",
+         sw="clamp(0.11 * w, 0.5, 1.1)", nb="w < 5 ? 1 : 3", bb="(wo - 2 * sw - (nb - 1) * 0.8 * sw) / nb", wr="clamp(0.045 * w, 0.2, 0.42)", dr="clamp(0.09 * w, 0.5, 0.8)", dh="min(clamp(0.24 * w, 1.6, 2.4), style == 2 ? 0.1 * h - 2.6 * dr : st - dr - 0.2)",
          yb="style == 2 ? 0.695 * h + 0.02 : ys + 0.395 * v", ye="yb + 0.94 * v", yd="ye + 0.5 * v", cp="0.17 * w", tb="style == 2 ? t : clamp(0.1 * w, 0.35, 1)", ab="(0.9 * w - 2 * cp) / arches", rc="clamp(0.09 * ab, 0.06, 0.24)", ar="min(ab / 2 - 0.9 * rc, 0.34 * v)", osp="0.57 * v - ar",
          lb="0.9 * w - 2 * tb", bsp="(lb - 0.2) / max(bells, 1.6)", br="min(0.41 * bsp, 0.135 * v, 1.1)", yh="style == 2 ? yb + 0.03 * h + 2.6 * br : yb + min(0.62 * v, 0.1 * v + 2.7 * br)",
          ln="wo - 2 * t", fw="clamp(0.24 * ln, 0.65, 1.2)", run="ln - 2 * fw", nq="clamp(round((yb - pl) / ((round(run / 0.27) + 1) * 0.18)), 4, 36)", nf="max(3, round((yb - pl) / nq / 0.185) - 1)", rise="(yb - pl) / (nq * (nf + 1))"),

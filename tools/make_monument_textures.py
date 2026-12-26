@@ -154,8 +154,143 @@ def inlay():
     print("monument_inlay")
 
 
+WHITE, GREEN, ROSE, PALE, DARK = "#dcd3c2", "#34493c", "#a06a5c", "#e6dece", "#17140f"
+
+
+class Marble:
+    """A panel of inlaid marble as a picture of its own (card_inlay_*.png), stretched over the panel it is made for. Coordinates in shares of its width; y runs up."""
+    def __init__(self, tall, ground=WHITE, wide=512):
+        from PIL import ImageDraw
+        self.k, self.tall, self.w = 4 * wide, tall, wide
+        self.im = Image.new("RGB", (self.k, int(self.k * tall)), ground)
+        self.d = ImageDraw.Draw(self.im)
+
+    def p(self, pts, fill):
+        self.d.polygon([(x * self.k, (self.tall - y) * self.k) for x, y in pts], fill=fill)
+
+    def r(self, x0, y0, x1, y1, fill):
+        self.p([(x0, y0), (x1, y0), (x1, y1), (x0, y1)], fill)
+
+    def frame(self, at, wide, fill, inside):
+        self.r(at, at, 1 - at, self.tall - at, fill), self.r(at + wide, at + wide, 1 - at - wide, self.tall - at - wide, inside)
+
+    def star(self, x, y, r, n, fill, inner=0.45, turn=0.0):
+        self.p([(x + r * (1 if k % 2 == 0 else inner) * np.sin(np.pi * k / n + turn), y + r * (1 if k % 2 == 0 else inner) * np.cos(np.pi * k / n + turn)) for k in range(2 * n)], fill)
+
+    def ogive(self, x, y, hw, hs, fill, sharp=2.0):
+        """A pointed arch; `sharp`: the radius of its arcs in half widths."""
+        R, a = sharp * hw, np.arccos((sharp - 1) / sharp)
+        right = [(x + hw - R + R * np.cos(t), y + hs + R * np.sin(t)) for t in np.linspace(0, a, 24)]
+        self.p([(x - hw, y), (x + hw, y), *right, *[(2 * x - u, v) for u, v in right[::-1]]], fill)
+
+    def foil(self, x, y, r, n, fill, turn=0.0):
+        for k in range(n):
+            a = 2 * np.pi * k / n + turn
+            u, v, q = (x + 0.55 * r * np.sin(a)) * self.k, (self.tall - y - 0.55 * r * np.cos(a)) * self.k, 0.5 * r * self.k
+            self.d.ellipse((u - q, v - q, u + q, v + q), fill=fill)
+
+    def save(self, name, seed, folder=None, tile=False):
+        rng, size = np.random.default_rng(seed), (self.w, int(self.w * self.tall))
+        a = lin(np.asarray(self.im.resize(size, Image.LANCZOS), np.float32) / 255)
+        cloud = lambda lo, hi: band(rng, lo * 2, hi * 2)[: size[1], : size[0]] if size[1] <= S else 0
+        a = np.clip(a * (1 + 0.05 * cloud(4, 30) + 0.07 * cloud(40, 240))[..., None], 0, 1)
+        if tile:
+            for tag, q in (("colour", srgb(a * 0.5)), ("normal", np.ones_like(a) * [0.5, 0.5, 1.0]), ("orm", np.ones_like(a) * [1.0, 0.5, 1.0])):
+                Image.fromarray(np.uint8(np.clip(q, 0, 1) * 255 + 0.5)).save(os.path.join(OUT, f"{name}_{tag}.jpg"), quality=92, optimize=True)
+        else:
+            Image.fromarray(np.uint8(np.dstack([srgb(a), np.ones(a.shape[:2])]) * 255 + 0.5)).save(os.path.join(OUT, f"card_{name}.png"), optimize=True)
+        print(name, size)
+
+
+def florentine():
+    """The inlaid work of the marble tower: panels, bands, and its windows as they are seen from farther away."""
+    if ONLY and "florentine" not in ONLY:
+        return
+    # a tall narrow panel: green, white, green, and a rose field with a small lozenge at its middle
+    m = Marble(3.4, GREEN)
+    m.frame(0.09, 0.0, WHITE, WHITE), m.frame(0.24, 0.05, GREEN, ROSE)
+    m.star(0.5, 1.7, 0.17, 2, WHITE, 0.72), m.star(0.5, 1.7, 0.10, 2, GREEN, 0.72)
+    for y in (0.52, 2.88):
+        m.star(0.5, y, 0.10, 4, WHITE, 0.4)
+    m.save("inlay_tall", 1)
+    # a panel with a lozenge
+    m = Marble(1.5, GREEN)
+    m.frame(0.05, 0.0, WHITE, WHITE), m.frame(0.14, 0.03, GREEN, ROSE)
+    for r, c in ((0.31, WHITE), (0.265, GREEN), (0.225, WHITE), (0.19, GREEN)):
+        m.p([(0.5, 0.75 - r * 1.5), (0.5 + r, 0.75), (0.5, 0.75 + r * 1.5), (0.5 - r, 0.75)], c)
+    m.star(0.5, 0.75, 0.10, 4, WHITE, 0.4)
+    for x in (0.24, 0.76):
+        for y in (0.27, 1.23):
+            m.star(x, y, 0.045, 4, WHITE, 0.4)
+    m.save("inlay_lozenge", 2)
+    # the same with a six-sided field
+    m = Marble(1.5, GREEN)
+    m.frame(0.05, 0.0, WHITE, WHITE), m.frame(0.14, 0.03, GREEN, WHITE)
+    six = lambda r: [(0.5 + r * np.sin(np.pi * k / 3), 0.75 + r * 1.35 * np.cos(np.pi * k / 3)) for k in range(6)]
+    m.p(six(0.33), GREEN), m.p(six(0.295), WHITE), m.p(six(0.255), ROSE), m.star(0.5, 0.75, 0.15, 6, WHITE, 0.5), m.star(0.5, 0.75, 0.09, 6, GREEN, 0.5)
+    m.save("inlay_six", 3)
+    # a niche under a pointed arch
+    for name, field, seed in (("inlay_niche", ROSE, 4), ("inlay_niche_green", GREEN, 5)):
+        m = Marble(2.0, GREEN)
+        m.frame(0.045, 0.0, WHITE, WHITE), m.frame(0.12, 0.028, GREEN, WHITE)
+        m.ogive(0.5, 0.24, 0.27, 0.98, GREEN), m.ogive(0.5, 0.275, 0.235, 0.945, WHITE), m.ogive(0.5, 0.31, 0.185, 0.90, field)
+        m.foil(0.5, 1.24, 0.12, 4, WHITE), m.foil(0.5, 1.24, 0.085, 4, field if field == GREEN else ROSE)
+        for x in (0.235, 0.765):
+            m.star(x, 1.69, 0.06, 4, ROSE, 0.45)
+        m.save(name, seed)
+    # the field behind a gable: white under it, rose over it, stars in the corners
+    m = Marble(0.62, ROSE)
+    m.p([(0.0, 0.0), (0.5, 0.60), (1.0, 0.0)], GREEN), m.p([(0.05, 0.0), (0.5, 0.54), (0.95, 0.0)], WHITE), m.p([(0.17, 0.0), (0.5, 0.40), (0.83, 0.0)], GREEN), m.p([(0.205, 0.0), (0.5, 0.36), (0.795, 0.0)], WHITE)
+    m.foil(0.5, 0.215, 0.085, 4, GREEN), m.foil(0.5, 0.215, 0.058, 4, ROSE)
+    for x in (0.10, 0.90):
+        m.star(x, 0.47, 0.085, 4, WHITE, 0.42), m.star(x, 0.47, 0.045, 4, GREEN, 0.42)
+    m.r(0, 0.60, 1, 0.62, GREEN), m.r(0, 0, 0.012, 0.62, GREEN), m.r(0.988, 0, 1, 0.62, GREEN)
+    m.save("inlay_gable", 6)
+    # bands: lozenges are monument_inlay; eight-pointed stars, a row of small arches, stripes for the foot
+    m = Marble(1.0, WHITE)
+    for i in range(3):
+        for j in range(3):
+            x, y = i / 2, j / 2
+            m.star(x, y, 0.21, 4, GREEN, 0.54), m.star(x, y, 0.21, 4, GREEN, 0.54, np.pi / 4), m.star(x, y, 0.13, 4, WHITE, 0.5), m.star(x, y, 0.07, 4, ROSE, 0.6)
+            m.star(x + 0.25, y + 0.25, 0.075, 2, ROSE, 0.7)
+    m.save("monument_stars", 7, tile=True)
+    m = Marble(1.0, WHITE)
+    m.r(0, 0.0, 1, 0.05, GREEN), m.r(0, 0.95, 1, 1.0, GREEN), m.r(0, 0.10, 1, 0.14, ROSE)
+    for i in range(4):
+        x = (i + 0.5) / 4
+        m.ogive(x, 0.20, 0.10, 0.40, GREEN), m.ogive(x, 0.20, 0.072, 0.40, ROSE if i % 2 else WHITE), m.foil(x, 0.60, 0.05, 4, WHITE if i % 2 else GREEN), m.star(x - 0.125, 0.86, 0.045, 4, ROSE, 0.4)
+    m.save("monument_arcade", 8, tile=True)
+    m = Marble(1.0, WHITE)
+    for y0, y1, c in ((0.0, 0.16, GREEN), (0.30, 0.42, ROSE), (0.46, 0.50, GREEN), (0.64, 0.80, GREEN), (0.80, 0.84, WHITE), (0.90, 0.94, ROSE)):
+        m.r(0, y0, 1, y1, c)
+    m.save("monument_stripes", 9, tile=True)
+    # windows as they are seen from farther away
+    m = Marble(2.55, WHITE)
+    m.ogive(0.5, 0.42, 0.44, 1.02, ROSE), m.ogive(0.5, 0.42, 0.41, 1.02, WHITE), m.ogive(0.5, 0.42, 0.36, 1.02, DARK)
+    m.ogive(0.5, 1.22, 0.36, 0.22, WHITE), [m.ogive(x, 0.42, 0.15, 0.80, DARK) for x in (0.325, 0.675)], m.foil(0.5, 1.74, 0.15, 4, DARK)
+    m.r(0.475, 0.42, 0.525, 1.25, WHITE), m.r(0.04, 0.06, 0.96, 0.38, WHITE), [m.foil(0.2 + 0.2 * k, 0.22, 0.085, 4, DARK) for k in range(4)]
+    m.p([(0.0, 1.5), (0.06, 1.5), (0.5, 2.42), (0.94, 1.5), (1.0, 1.5), (0.5, 2.55)], GREEN)
+    m.save("window_twin", 10)
+    m = Marble(2.75, WHITE)
+    m.ogive(0.5, 0.36, 0.44, 1.05, ROSE), m.ogive(0.5, 0.36, 0.41, 1.05, WHITE), m.ogive(0.5, 0.36, 0.37, 1.05, DARK), m.ogive(0.5, 1.10, 0.37, 0.31, WHITE)
+    [m.ogive(x, 0.36, 0.105, 0.80, DARK) for x in (0.26, 0.5, 0.74)], [m.foil(x, y, 0.09, 4, DARK) for x, y in ((0.375, 1.48), (0.625, 1.48), (0.5, 1.72))]
+    m.r(0.04, 0.05, 0.96, 0.32, WHITE), [m.foil(0.14 + 0.144 * k, 0.185, 0.065, 4, DARK) for k in range(6)]
+    m.p([(0.0, 1.5), (0.05, 1.5), (0.5, 2.62), (0.95, 1.5), (1.0, 1.5), (0.5, 2.75)], GREEN)
+    m.save("window_triple", 11)
+    m = Marble(1.0, WHITE, 1024)  # the cornice on its corbels, one stretch of it
+    m.r(0, 0, 1, 0.62, "#6a6152")
+    for i in range(5):
+        x = (i + 0.5) / 5
+        m.r(x - 0.1, 0.36, x + 0.1, 0.66, WHITE), m.ogive(x, 0.30, 0.066, 0.12, "#3a342a"), m.foil(x, 0.44, 0.05, 3, "#3a342a", np.pi)
+        m.p([(i / 5 - 0.03, 0.40), (i / 5 - 0.02, 0.10), (i / 5 + 0.02, 0.10), (i / 5 + 0.03, 0.40)], PALE), m.p([((i + 1) / 5 - 0.03, 0.40), ((i + 1) / 5 - 0.02, 0.10), ((i + 1) / 5 + 0.02, 0.10), ((i + 1) / 5 + 0.03, 0.40)], PALE)
+        m.foil(x, 0.86, 0.075, 4, "#5a5446")
+    m.r(0, 0.66, 1, 0.70, GREEN), m.r(0, 0.97, 1, 1.0, PALE)
+    m.save("inlay_cornice", 12)
+
+
 if __name__ == "__main__":
     inlay()
+    florentine()
     masonry("monument_ashlar", 3.6, (0.27, 0.42), (0.42, 0.95), 0.005, 0.020, 5, even=0.75)        # Bodiam: squared stone, no two courses alike
     masonry("monument_blocks", 4.0, (0.30, 0.37), (0.42, 0.78), 0.005, 0.024, 11, tone=0.12, hue=0.022, stain=0.16, pits=0.007, wander=0.003, even=0.0, broad=(150, 900), small=0.45, streak=2.0, runs=1.15)  # Chichen Itza: level courses, and streaks that run down from the cornice at the upper edge
     masonry("monument_cornice", 2.0, (0.5, 0.5), (0.20, 0.42), 0.006, 0.026, 23, tone=0.12, hue=0.022, stain=0.72, pits=0.007, wander=0.003, even=0.3, equal=4, top=2.6, small=0.6, streak=3.0)  # upright stones of half a metre, black where the rain stands on them
@@ -163,3 +298,4 @@ if __name__ == "__main__":
     masonry("monument_castle", 4.0, (0.24, 0.37), (0.34, 0.82), 0.005, 0.022, 71, tone=0.14, hue=0.03, stain=0.42, pits=0.006, wander=0.0035, even=0.4, broad=(130, 800), small=0.6, streak=2.0, tints=(((0.86, 0.98, 0.74), 150, 700, 0.8), ((1.22, 1.0, 0.68), 90, 500, 0.7), ((0.62, 0.60, 0.58), 100, 600, 0.6)))  # Bodiam: squared stone under green and ochre lichen
     masonry("monument_brick", 1.3, (0.064, 0.066), (0.20, 0.29), 0.0055, 0.005, 31, tone=0.22, hue=0.05, stain=0.30, pits=0.002, wander=0.0016, mortar=1.0, face=0.4, lean=0.012, even=0.7, big=0.007, lime_rgb=(1.05, 1.75, 2.0))  # thin old bricks in pale lime
     masonry("monument_copper", 2.4, (0.78, 0.82), (0.55, 0.62), 0.004, 0.014, 53, tone=0.05, hue=0.02, stain=0.62, pits=0.0, wander=0.0006, mortar=0.65, face=0.12, lean=0.012, streak=6.0, even=0.7, big=0.0, rust=(1.55, 0.85, 0.75))  # sheets of old copper, rain in long streaks
+    masonry("monument_slabs", 4.0, (0.55, 0.75), (0.9, 1.7), 0.0012, 0.003, 83, tone=0.045, hue=0.012, stain=0.14, pits=0.0, wander=0.0004, mortar=0.72, face=0.12, lean=0.002, even=0.6, big=0.0)  # smooth slabs of white marble, nearly without joints
