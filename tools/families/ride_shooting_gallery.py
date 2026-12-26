@@ -64,7 +64,7 @@ duck = [prism(0.016, [[-0.085, 0.030], [-0.035, 0.012], [0.045, 0.014], [0.078, 
         prism(0.026, [[-0.060, 0.040], [-0.010, 0.030], [0.034, 0.046], [0.030, 0.066], [-0.020, 0.072], [-0.066, 0.070]], [0, 0, 0], "enamel_orange", NEAR), prism(0.018, [[0.084, 0.124], [0.122, 0.128], [0.120, 0.138], [0.085, 0.146]], [0, 0, 0], "enamel_red", MID), prism(0.024, star(0.009, 0.009, 4), [0.056, 0.142, 0], "plastic_black", NEAR)]
 hare = [prism(0.016, [[-0.098, 0.030], [-0.070, 0.010], [-0.030, 0.026], [0.030, 0.024], [0.080, 0.004], [0.096, 0.014], [0.062, 0.050], [0.082, 0.086], [0.112, 0.094], [0.108, 0.118], [0.080, 0.132], [0.040, 0.190], [0.026, 0.186], [0.044, 0.130], [0.012, 0.184], [-0.002, 0.178], [0.030, 0.112], [-0.020, 0.104], [-0.076, 0.088], [-0.108, 0.066]], [0, 0, 0], "enamel_cream", MID),
         prism(0.020, star(0.020, 0.020, 5), [-0.104, 0.060, 0], "plush_white", NEAR), prism(0.024, star(0.008, 0.008, 4), [0.084, 0.108, 0], "plastic_black", NEAR), prism(0.022, star(0.021, 0.021, 7), [-0.005, 0.064, 0], "enamel_red", NEAR)]
-Z1, Z2, Z3 = f"({BZ} + 0.90)", f"({BZ} + 0.54)", f"({BZ} + 0.26)"
+Z1, Z2, Z3 = f"({BZ} + 1.02)", f"({BZ} + 0.66)", f"({BZ} + 0.26)"
 Y1, Y2, HALF = 1.20, 1.50, "(w / 2 - 0.80)"
 ducks, DUCKS, chain1 = figures("ducks", "n1", HALF, Y1, Z1, 0.11, 1, 0.37, duck, ("Alvos", "Targets"), 24, 84)
 hares, HARES, chain2 = figures("hares", "n2", HALF, Y2, Z2, 0.11, -1, 0.53, hare, ("Coelhos", "Rabbits"), 18, 84)
@@ -72,16 +72,16 @@ hares, HARES, chain2 = figures("hares", "n2", HALF, Y2, Z2, 0.11, -1, 0.53, hare
 # ------------------------------------------------------------------ the scenery before and behind them
 waves = lambda n, foot, crest, dip: [["0 - hs", foot], ["hs", foot]] + [[f"hs - 2 * hs * {round((q + e) / n, 4)}", round(crest - dip * v, 4)] for q in range(n) for e, v in ((0, 1), (0.25, 0.3), (0.5, 0), (0.75, 0.3))] + [["0 - hs", crest - dip]]
 grass = [["0 - hs", 0.9], ["hs", 0.9]] + [[f"hs - 2 * hs * {round((q + e) / 26, 4)}", 1.46 + v] for q in range(26) for e, v in ((0, 0), (0.5, 0.055 if q % 3 else 0.085))] + [["0 - hs", 1.46]]
-WY, WR = 1.88, 0.17
+WY, WR = 1.89, 0.155
 wheel_ = [prism(0.03, star(WR, WR, 12), [0, WY, Z3], "pd", MID), *[prism(0.012, star(r, r, 12), [0, WY, f"{Z3} + {0.018 + 0.004 * q:.3f}"], m, NEAR if q else MID) for q, (r, m) in enumerate(((0.135, "pa"), (0.095, "pd"), (0.055, "pc"), (0.022, "pb")))],
-          *[prism(0.02, star(0.036, 0.036, 5), [round(0.205 * si(q * 45), 4), round(WY + 0.205 * co(q * 45), 4), Z3], ["pb", "pa"][q % 2], NEAR) for q in range(8)]]
+          *[prism(0.02, star(0.036, 0.036, 5), [round(0.19 * si(q * 45), 4), round(WY + 0.19 * co(q * 45), 4), Z3], ["pb", "pa"][q % 2], NEAR) for q in range(8)]]
 AT = f"{TWO} * (0.66 + 0.52 * floor(i / 2))"
 stage = [
     prism(0.03, waves(11, 0.62, 1.205, 0.05), [0, 0, f"{Z1} + 0.14"], "pc", ALL), prism(0.024, waves(9, 0.62, 1.13, 0.06), [0, 0, f"{Z1} + 0.18"], "enamel_blue", MID), prism(0.02, waves(13, 0.62, 1.05, 0.05), [0, 0, f"{Z1} + 0.215"], "sky_mat", NEAR), prism(0.03, grass, [0, 0, f"{Z2} + 0.14"], "enamel_green", ALL),
     box("2 * hs", 0.04, 0.34, [0, 1.60, f"{BZ} + 0.24"], "oak_smoked", MID), box("2 * hs", 0.10, 0.02, [0, 1.55, f"{BZ} + 0.42"], "pa", MID), box("2 * hs", 0.66, 0.02, [0, 0.96, f"{BZ} + 0.20"], "enamel_night", MID),
     chain1, chain2, *[cyl(0.036, 0.105, [f"{AT} + {round((c - (2 - r) / 2) * 0.082, 4)}", round(1.64 + 0.107 * r, 3), f"{BZ} + 0.27"], ["steel_brushed", "pb"], NEAR, count="nt", pick=f"i + {c + r}") for r in range(3) for c in range(3 - r)], box(0.20, 0.32, 0.07, [AT, 1.64, f"{BZ} + 0.27"], "steel_brushed", [1, 1], count="nt"),
     # bulbs along the shelf over it, and its two ends
-    lamps([box("0.24 * floor(hs / 0.12)", 0.12, 0.03, [0, 2.06, f"{BZ} + 0.435"], "bulbs_warm", MID, hide="back left right")], "pb"), both(box(0.05, 1.52, 1.06, [f"{SIDE} * (hs + 0.03)", 0.62, f"{BZ} + 0.60"], "pa", MID)),
+    lamps([box("0.24 * floor(hs / 0.12)", 0.12, 0.03, [0, 2.06, f"{BZ} + 0.435"], "bulbs_warm", MID, hide="back left right")], "pb"), both(box(0.05, 1.52, 1.18, [f"{SIDE} * (hs + 0.03)", 0.62, f"{BZ} + 0.66"], "pa", MID)),
 ]
 
 # ------------------------------------------------------------------ the booth on its trailer
@@ -149,12 +149,12 @@ rail = lambda path: part("tube", "alu_white", MID, [0, 0, 0], points=SECTION(0.0
 stool = lambda x, z, yaw: at_(x, 0, z, [*[rail(path) for s in (-1, 1) for path in ([[s * 0.22, 0, 0.24], [s * 0.20, 0.50, 0.02], [s * 0.19, 0.86, -0.06], [s * 0.12, 0.90, -0.07], [0, 0.90, -0.07]], [[s * 0.22, 0, -0.26], [s * 0.19, 0.50, -0.02]])], box(0.40, 0.03, 0.22, [0, 0.47, -0.02], "rubber", MID, round=0.006), box(0.41, 0.03, 0.16, [0, 0.23, 0.15], "rubber", MID, round=0.006)], yaw)
 card = lambda x, text, yaw: at_(x, YC, f"{FZ} + 0.02", [prism(0.012, [[-0.19, 0], [0.19, 0], [0.19, 0.20], [0, 0.25], [-0.19, 0.20]], [0, 0, 0], "pb", MID), strokes(text, 0.10, 0, 0.06, 0.012, "pa", 0.010, NEAR)], yaw)
 
-ride = recipe("shooting_gallery", "Shooting gallery", "Market sizes: fairground shooting gallery on a trailer, 4 to 8 m long and 2.2 to 2.6 m deep. From photographs: 5.3 m long, counter at 0.96 m, opening up to 2.6 m, board up to 3.6 m, awning of about 0.5 m at 2.76 m",
+ride = recipe("shooting_gallery", "Shooting gallery", "Market sizes: fairground shooting gallery on a trailer, 4 to 8 m long and 2.2 to 2.6 m deep. From photographs: 5.3 m long, counter at 0.96 m, opening up to 2.6 m, board up to 3.6 m, awning of about 0.5 m at 2.76 m. The ducks and rabbits on chains have no photograph behind them: they are made as such machines are known to work",
     ["w", "h", "d"],
-    [length("w", "Comprimento", "Length", 5.3, 5.0, 6.4, "x"), length("h", "Altura do letreiro", "Height of the board", 3.6, 3.5, 4.0, "y"), length("d", "Profundidade com o toldo", "Depth with the awning", 3.3, 3.1, 3.8, "z"),
+    [length("w", "Comprimento", "Length", 5.3, 5.0, 6.4, "x"), length("h", "Altura do letreiro", "Height of the board", 3.6, 3.5, 4.0, "y"), length("d", "Profundidade com o toldo", "Depth with the awning", 3.3, 3.2, 3.8, "z"),
      PAINT("pa", "Primeira cor", "First colour", "enamel_red"), PAINT("pb", "Segunda cor", "Second colour", "enamel_yellow"), PAINT("pc", "Terceira cor", "Third colour", "enamel_turquoise"), PAINT("pd", "Cor clara", "Light colour", "enamel_cream"), PAINT("metal", "Estrutura", "Structure", "galvanised"), switch("lit", "Luzes", "Lights", True)],
     [booth, stage, ducks, hares, rides_on("wheel", wheel_), board, awning, toys_, rifle, basket, stool("0 - w * 0.33", f"{FZ} + 0.48", "160"), stool("w * 0.40", f"{FZ} + 0.46", "200"), card("0 - w / 2 + 0.34", "WIN", "12"), card("w / 2 - 0.34", "AIM", "-12")],
-    dict(hs="w / 2 - 0.42", zs=f"{DEPTH} - 1.72", zm=f"{BZ} + 1.16 + zs / 2", n1=f"round((4 * {HALF} + 0.69) / 0.42)", n2=f"round((4 * {HALF} + 0.69) / 0.50)", nt="2 * floor((w / 2 - 0.82) / 0.52)", nb="min(14, floor((2 * hs - 0.05) / 0.32))", nh="min(15, floor((w - 0.62) / 0.32))", ns="max(2, floor(zs / 0.36))", nr="floor((w - 1.15) / 0.68)", nv="2 * round(w / 0.76)", nl="round(w / 0.46)", rake="atan2(0.10, w / 2)"),
+    dict(hs="w / 2 - 0.42", zs=f"{DEPTH} - 1.84", zm=f"{BZ} + 1.28 + zs / 2", n1=f"round((4 * {HALF} + 0.69) / 0.42)", n2=f"round((4 * {HALF} + 0.69) / 0.50)", nt="2 * floor((w / 2 - 0.82) / 0.52)", nb="min(14, floor((2 * hs - 0.05) / 0.32))", nh="min(15, floor((w - 0.62) / 0.32))", ns="max(2, floor(zs / 0.36))", nr="floor((w - 1.15) / 0.68)", nv="2 * round(w / 0.76)", nl="round(w / 0.46)", rake="atan2(0.10, w / 2)"),
     over=0.12, loose=True, clear=dict(front=1.5),
     moving=[*DUCKS, *HARES, dict(id="wheel", **{"with": "ducks"}, name=two("Roda de alvos", "Wheel of targets"), kind="hinge", axis=[0, 0, 1], at=[0, WY, Z3], open=-360, seconds=8, loop=True)],
     lights=[dict(at=["(i - 0.5) * w * 0.44", 2.45, f"{FZ} - 0.45"], count=2, lumens=1900, kelvin=3100, when="lit"), dict(at=[0, 1.95, f"{BZ} + 1.25"], lumens=1200, kelvin=2900, when="lit"), dict(at=["(i - 0.5) * w * 0.6", 2.5, f"{FZ} + 0.7"], count=2, lumens=900, kelvin=2900, when="lit")],

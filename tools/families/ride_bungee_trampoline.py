@@ -98,8 +98,9 @@ kiosk = at_(KX, 0, KZ, [
 AP, AC = "(i * 360 / np)", "(floor(i / 2) * 360 / np)"  # the place of a harness, of a cord
 S_ = "(i % 2 == 0 ? -1 : 1)"
 PART = lambda w: dict(lift="0.55", jump=f"0.45 * ({w})", hop=f"0.45 * (1 - ({w}))")
-W1, W2 = "(0.5 + 0.5 * cos(i * 137))", "(0.5 + 0.5 * cos(floor(i / 2) * 137))"
-TIMES = dict(lift=dict(seconds=2), jump=dict(seconds=2.6, loop=True, sway=True), hop=dict(seconds=3.3, loop=True, sway=True))
+# the quick swing has at most a third of the jump and the slow one takes 4.6 s: so no harness dips into its trampoline even when it is stopped as soon as it is started
+W1, W2 = "0.35 * (0.5 + 0.5 * cos(i * 137))", "0.35 * (0.5 + 0.5 * cos(floor(i / 2) * 137))"
+TIMES = dict(lift=dict(seconds=2), jump=dict(seconds=2.6, loop=True, sway=True), hop=dict(seconds=4.6, loop=True, sway=True))
 WITH = {"with": "jump"}
 MOVES = []
 for under, key in ((None, "jump"), ("jump", "lift"), ("lift", "hop")):

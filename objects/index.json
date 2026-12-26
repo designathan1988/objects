@@ -11166,6 +11166,17 @@
    "picture": "objects/pictures/flying_planes.png"
   },
   {
+   "id": "fun_house",
+   "name": {
+    "pt": "Casa maluca",
+    "en": "Fun house"
+   },
+   "group": "city.rides",
+   "place": "ground",
+   "path": "objects/objects/city/fun_house.json",
+   "picture": "objects/pictures/fun_house.png"
+  },
+  {
    "id": "ghost_train",
    "name": {
     "pt": "Trem fantasma",

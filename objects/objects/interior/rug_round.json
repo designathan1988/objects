@@ -19,12 +19,14 @@
   {"id": "re", "is": "w / 2 - (weave == 0 ? 0 : fringe)"},
   {"id": "turns", "is": "clamp(round((re - 0.03) / 0.062), 3, 28)"},
   {"id": "bw_", "is": "(re - 0.03) / turns"},
+  {"id": "more_", "is": "clamp(floor(1020 / (turns * (turns + 1))), 1, 5)"},
   {"id": "nf", "is": "clamp(round(re * 6.28 / 0.028), 24, 260)"},
   {"id": "petals", "is": "2 * round(clamp(re * 7, 4, 8))"}
  ],
  "parts": [
   {"shape": "lathe", "let": [{"id": "r1", "is": "bw_ * (i + 1) + 0.03"}], "points": [["r1", "pile * 0.2"], ["r1 - bw_ * 0.28", "pile + 0.003"], ["r1 - bw_ * 0.72", "pile + 0.003"], ["r1 - bw_", "pile * 0.2"]], "at": [0, 0, 0], "count": "weave == 0 ? turns : 0", "pick": "i % 5", "material": ["ground", "ground", "second", "ground", "third"], "levels": [0, 0]},
   {"shape": "lathe", "let": [{"id": "r1", "is": "bw_ * (i + 1) + 0.03"}], "points": [["r1", "pile * 0.2"], ["r1 - bw_ / 2", "pile + 0.003"], ["r1 - bw_", "pile * 0.2"]], "at": [0, 0, 0], "count": "weave == 0 ? turns : 0", "pick": "i % 5", "material": ["ground", "ground", "second", "ground", "third"], "levels": [1, 1]},
+  {"shape": "box", "let": [{"id": "k_", "is": "floor((sqrt(1 + 8 * i / more_ + 0.001) - 1) / 2)"}, {"id": "rm", "is": "bw_ * (k_ + 0.5) + 0.03"}, {"id": "a_", "is": "(i - more_ / 2 * k_ * (k_ + 1)) * 360 / (more_ * (k_ + 1)) + 40 * k_"}], "size": ["bw_ * 0.34", 0.001, "bw_ * 0.86"], "at": ["rm * sin(a_)", "pile + 0.0024", "rm * cos(a_)"], "count": "weave == 0 ? more_ / 2 * turns * (turns + 1) : 0", "pick": "k_ % 5", "turn": [0, "a_ + 52", 0], "hide": ["bottom", "left", "right", "front", "back"], "material": ["second", "third", "ground", "third", "ground"], "levels": [0, 0]},
   {"shape": "lathe", "let": [{"id": "bg", "is": "(re - 0.03) / 4"}, {"id": "r1", "is": "bg * (i + 1) + 0.03"}], "points": [["r1", 0], ["r1", "pile"], ["r1 - bg", "pile"]], "at": [0, 0, 0], "count": "weave == 0 ? 4 : 0", "pick": "i", "material": ["second", "ground", "third", "ground"], "levels": [2, 2]},
   {"shape": "cyl", "size": [0.031, "pile + 0.001", 0.031], "at": [0, 0, 0], "when": "weave == 0", "material": "third", "levels": [0, 2]},
   {"shape": "cyl", "size": ["re", "pile", "re"], "at": [0, 0, 0], "round": 0.005, "material": "ground", "levels": [0, 2], "when": "weave != 0"},
