@@ -25,7 +25,7 @@
  ["beam_red", "paint", "#7b3024", "wood_fine", 0.6, 0, "wood", ["Madeira vermelha de templo", "Temple red timber"], {"detail": 0.5}],
  ["beam_green", "paint", "#3e6657", "wood_fine", 0.6, 0, "wood", ["Madeira verde de templo", "Temple green timber"], {"detail": 0.5}],
  ["beam_blue", "paint", "#38557a", "wood_fine", 0.6, 0, "wood", ["Madeira azul de templo", "Temple blue timber"], {"detail": 0.5}],
- ["beam_old", "wood", "#7d6048", "wood_fine", 0.85, 0, "wood", ["Madeira antiga", "Old dark timber"], {"detail": 0.9}],
+ ["beam_old", "wood", "#62554b", "wood_fine", 0.85, 0, "wood", ["Madeira antiga", "Old dark timber"], {"detail": 0.9}],
  ["bronze_old", "metal", "#5f7468", "render", 0.6, 0.5, "metal", ["Bronze esverdeado", "Aged bronze"], {"detail": 0.5}],
  ["edge_ochre", "paint", "#b7a27c", null, 0.7, 0, "paint", ["Filete ocre claro", "Pale ochre line"], {}]
 ]}

@@ -81,7 +81,7 @@ def flower(x, y, r, m="gilt", z=0.012, petals=4, flip=False, dx=0.0, at=(0, 0, 0
     return [skin([[R4(x), R4(y), on_wall(x, z, bent)], [R4(x), R4(y), on_wall(x, z + r * 0.5, bent)]], [[R4(r), R4(r), R4(r), 0.5], [R4(r * 0.5), R4(r * 0.5), R4(r * 0.5), 0.45]], list(at), m, NEAR, around=4 * petals, folds=petals, steps=1, hide=["bottom"])]
 
 
-def scallop(x, y, wide, high, m="gilt", z=0.01, ribs=7, at=(0, 0, 0)):
+def scallop(x, y, wide, high, m="gilt", z=0.01, ribs=5, at=(0, 0, 0)):
     """A scallop shell that opens upwards: one surface with rounded ribs that spread from its foot, each ending in its own arc."""
     net, many = [], 4 * ribs + 1
     for s, out in ((0.06, 0.004), (0.5, 0.02), (0.86, 0.026), (1.0, 0.008)):
@@ -92,9 +92,16 @@ def scallop(x, y, wide, high, m="gilt", z=0.01, ribs=7, at=(0, 0, 0)):
     return shell(many, net, 0.006, list(at), m, NEAR, steps=1, hide=["back"])
 
 
-def leaf_drop(x, y, z, many, pitch, wide, m="gilt", at=(0, 0, 0)):
-    """What hangs down the face of a post: lobed leaves, the tip of one over the head of the next."""
-    return [leaf(x, R4(y - q * pitch), -90, R4(pitch * 1.16), R4(wide * (1 - 0.09 * q)), 0, m, z=z, out=0.02, lift=0.008, lobes=1, rows=5, at=at) for q in range(many)]
+def spread(x, y, wide, fall, m="gilt", z=0.004, at=(0, 0, 0), body=0.2):
+    """Two leaves that spread to the sides from one knot and droop, in one body: `wide` from tip to tip, the tips `fall` lower, each leaf `body` of that wide to each side of its rib."""
+    w = wide / 2
+    line = ((-1, -1.0, 0.005), (-0.62, -0.42, 0.016), (0, -0.06, 0.012), (0.62, -0.42, 0.016), (1, -1.0, 0.005))
+    return skin([[R4(x + w * a), R4(y + fall * b), R4(z + c)] for a, b, c in line], [[R4(wide * h), R4(f), 0.004] for h, f in ((0.012, 0.003), (body, 0.012), (body * 0.6, 0.012), (body, 0.012), (0.012, 0.003))], list(at), m, NEAR, around=8, steps=1, hide=["bottom", "top"])
+
+
+def leaf_knot(x, y, z, pitch, wide, m="gilt", at=(0, 0, 0)):
+    """One knot of what hangs down the face of a post: two leaves to the sides and a long one over them that reaches the next knot."""
+    return [spread(x, y, wide, pitch * 0.62, m, z, at), leaf(x, R4(y + pitch * 0.05), -90, R4(pitch * 1.08), R4(wide * 0.475), 0, m, z=z + 0.01, out=0.02, rows=4, at=at)]
 
 
 def great_leaf(x, y, z, high, m="gilt", at=(0, 0, 0)):
@@ -123,6 +130,6 @@ def scroll(y, flip=False, dx=0.0, m="gilt", bent=False):
 def cartouche(y, m="gilt", field="medal"):
     """A framed medallion with a lyre, a shell over it, and the leaves at its foot from which the scroll grows."""
     ring_path = [[R4(0.094 * si(q * 22.5)), R4(y - 0.012 + 0.118 * co(q * 22.5)), 0.012] for q in range(17)]
-    return [part("tube", m, NEAR, [0, 0, 0], points=[[0.017, 0, 0.012], [-0.012, 0.018], [-0.012, -0.018]], path=ring_path),
+    return [part("tube", m, NEAR, [0, 0, 0], points=[[0.014, -0.007], [0.014, 0.007], [-0.012, 0.018], [-0.012, -0.018]], path=ring_path),
             skin([[0, R4(y - 0.012), 0.002], [0, R4(y - 0.012), 0.02]], [[0.088, 0.112], [0.066, 0.086]], [0, 0, 0], field, NEAR, around=16, steps=1, hide=["bottom"]), flat_relief("lyre", 0, R4(y - 0.012), 0.026, m, 0.016, lv=NEAR),
             scallop(0, R4(y + 0.094), 0.2, 0.13, m), leaf(0, R4(y - 0.13), -90, 0.1, 0.075, 0, m, z=0.012, rows=3), leaf(0, R4(y - 0.13), -38, 0.115, 0.06, 42, m, rows=3), leaf(0, R4(y - 0.13), -142, 0.115, 0.06, -42, m, rows=3)]

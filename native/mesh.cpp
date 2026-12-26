@@ -1034,6 +1034,22 @@ class Mesh::Maker {
       for (std::size_t c = middle; c-- > 0;) net_u_[o + c] = net_u_[o + c + 1] - far(o + c, o + c + 1);
       for (std::size_t c = 0; r && c < C; ++c) net_v_[o + c] = net_v_[o - C + c] + far(o + c, o - C + c);
     }
+    if (net_.around) {  // rings of any size carry the picture as often: it is drawn together, never askew
+      double sum = 0;
+      for (std::size_t r = 0; r < R; ++r) sum += net_u_[r * C + C - 1] - net_u_[r * C];
+      sum /= static_cast<double>(R);
+      for (std::size_t r = 0; r < R; ++r) {
+        const std::size_t o = r * C;
+        const double run = net_u_[o + C - 1] - net_u_[o];
+        for (std::size_t c = 0; c < C; ++c)
+          net_u_[o + c] = run > 1e-9 ? net_u_[o + c] / run * sum : (static_cast<double>(c) - static_cast<double>(middle)) / static_cast<double>(C - 1) * sum;
+      }
+    }
+    if (p.grain == Grain::z)  // laid on from in front: rock, earth, snow
+      for (std::size_t k = 0; k < all; ++k) {
+        net_u_[k] = P[k][0];
+        net_v_[k] = P[k][1];
+      }
     open(p.material, 2 * (p.flat ? 4 * (R - 1) * (C - 1) : all) + 4 * (R + C), 12 * (R - 1) * (C - 1) + 12 * (R + C));
     const auto put = [&](std::size_t k, double back, const Vec& n, double way, double u, double v) {
       vertex(Vec{P[k][0] - N[k][0] * back, P[k][1] - N[k][1] * back, P[k][2] - N[k][2] * back}, Vec{n[0] * way, n[1] * way, n[2] * way}, turned ? v : u, turned ? u : v);

@@ -2891,6 +2891,17 @@
    "picture": "objects/pictures/roof_turf.png"
   },
   {
+   "id": "vault_groin",
+   "name": {
+    "pt": "Abóbada de aresta",
+    "en": "Groin vault"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/vault_groin.json",
+   "picture": "objects/pictures/vault_groin.png"
+  },
+  {
    "id": "antenna",
    "name": {
     "pt": "Antena de TV",
@@ -12756,6 +12767,17 @@
    "place": "ground",
    "path": "objects/objects/nature/waterfall.json",
    "picture": "objects/pictures/waterfall.png"
+  },
+  {
+   "id": "pyramid_stepped",
+   "name": {
+    "pt": "Pirâmide em degraus",
+    "en": "Stepped pyramid"
+   },
+   "group": "build.monuments",
+   "place": "ground",
+   "path": "objects/objects/build/pyramid_stepped.json",
+   "picture": "objects/pictures/pyramid_stepped.png"
   }
  ]
 }

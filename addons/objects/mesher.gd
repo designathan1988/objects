@@ -1138,7 +1138,8 @@ func _body(p: ObjectRecipe.Part, level: int) -> void:
 			var q: int = (r * n + k) * 3
 			var u: float = body.rows[row + 16]
 			var v: float = i / float(n) * TAU * about
-			var along: Vector3 = _along(way, out)
+			var on: Vector3 = Vector3(s0, s1, s2) # along a row of its points: with a twist that winds round it
+			var along: Vector3 = _along(on if on.length_squared() > 1e-12 else way, out)
 			if level_grain:
 				_put(Vector3(at[q], at[q + 1], at[q + 2]), out, v, u, out.cross(along), -1.0)
 			else:
@@ -1199,6 +1200,21 @@ func _shell(p: ObjectRecipe.Part, level: int) -> void:
 			u[o + c] = u[o + c + 1] - at[o + c].distance_to(at[o + c + 1])
 		for c: int in wide:
 			v[o + c] = v[o - wide + c] + at[o + c].distance_to(at[o - wide + c]) if r > 0 else 0.0
+	if net.around: # rings of any size carry the picture as often: it is drawn together, never askew
+		var sum: float = 0.0
+		for r: int in high:
+			sum += (u[r * wide + wide - 1] - u[r * wide]) / high
+		for r: int in high:
+			var o: int = r * wide
+			var run: float = u[o + wide - 1] - u[o]
+			for c: int in wide:
+				u[o + c] = u[o + c] / run * sum if run > 1e-6 else (c - (wide >> 1)) / float(wide - 1) * sum
+	var flat_on: bool = p.common.grain == &"z"
+	if flat_on: # laid on from in front: rock, earth, snow
+		for k: int in all:
+			u[k] = at[k].x
+			v[k] = at[k].y
+			over[k] = Vector3.RIGHT
 	_room(2 * (4 * (high - 1) * (wide - 1) if p.common.flat else all) + 4 * (high + wide), 4 * (high - 1) * (wide - 1) + 4 * (high + wide))
 	for side: int in 2:
 		if hide.has("back" if side == 1 else "front"):
@@ -1222,10 +1238,12 @@ func _shell(p: ObjectRecipe.Part, level: int) -> void:
 					var n: Vector3 = (d - a).cross(e - b)
 					n = n.normalized() if n.length_squared() > 1e-28 else look[k]
 					i = _n
-					_net_put(a, n * way, u[k], v[k], b - a if a != b else d - e, way, turned)
-					_net_put(b, n * way, u[k + 1], v[k + 1], b - a if a != b else d - e, way, turned)
-					_net_put(e, n * way, u[k + wide], v[k + wide], d - e if d != e else b - a, way, turned)
-					_net_put(d, n * way, u[k + wide + 1], v[k + wide + 1], d - e if d != e else b - a, way, turned)
+					var foot: Vector3 = Vector3.RIGHT if flat_on else b - a if a != b else d - e
+					var head: Vector3 = Vector3.RIGHT if flat_on else d - e if d != e else b - a
+					_net_put(a, n * way, u[k], v[k], foot, way, turned)
+					_net_put(b, n * way, u[k + 1], v[k + 1], foot, way, turned)
+					_net_put(e, n * way, u[k + wide], v[k + wide], head, way, turned)
+					_net_put(d, n * way, u[k + wide + 1], v[k + wide + 1], head, way, turned)
 					next = 2
 				if side == 0:
 					_quad(i, i + 1, i + next + 1, i + next)
@@ -1242,7 +1260,7 @@ func _shell(p: ObjectRecipe.Part, level: int) -> void:
 		var many: int = wide if rim % 2 == 0 else high
 		for j: int in many:
 			var k: int = from + step * j
-			var w: Vector3 = Vector3(net.up[k * 3], net.up[k * 3 + 1], net.up[k * 3 + 2]) if rim % 2 == 0 else over[k]
+			var w: Vector3 = Vector3(net.up[k * 3], net.up[k * 3 + 1], net.up[k * 3 + 2]) if rim % 2 == 0 else Vector3(net.over[k * 3], net.over[k * 3 + 1], net.over[k * 3 + 2])
 			var out: Vector3 = (w - look[k] * w.dot(look[k])).normalized() * (1.0 if rim == 1 or rim == 2 else -1.0)
 			var run: float = u[k] if rim % 2 == 0 else v[k]
 			var along: Vector3 = _along(at[mini(j + 1, many - 1) * step + from] - at[maxi(j - 1, 0) * step + from], out)

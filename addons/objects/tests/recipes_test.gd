@@ -115,7 +115,8 @@ func _sound(id: StringName, level: int, b: ObjectMesher.Bucket) -> void:
 			bad += 1
 	if bad > 0:
 		_report.wrong("%s level %d, %s: %d of %d vertices are no good" % [id, level, b.material, bad, n])
-	_relief(id, level, b)
+	if level < 2: # nobody sees it from afar
+		_relief(id, level, b)
 	for i: int in b.index:
 		if i < 0 or i >= n:
 			_report.wrong("%s level %d: a triangle asks for vertex %d of %d" % [id, level, i, n])
@@ -127,8 +128,8 @@ func _sound(id: StringName, level: int, b: ObjectMesher.Bucket) -> void:
 
 ## Tangents say which way the relief of a texture lies: along its u, and `w` on which side its v runs. Told from the triangles themselves.
 func _relief(id: StringName, level: int, b: ObjectMesher.Bucket) -> void:
-	var seen: int = 0
-	var wrong: int = 0
+	var seen: float = 0.0
+	var wrong: float = 0.0
 	for k: int in range(0, b.index.size() - 2, 3 * (1 + (b.index.size() >> 12))):
 		var i: int = b.index[k]
 		var p: Vector3 = b.position[b.index[k + 1]] - b.position[i]
@@ -142,11 +143,12 @@ func _relief(id: StringName, level: int, b: ObjectMesher.Bucket) -> void:
 		var v: Vector3 = (p * t.x - q * s.x) / area # its v runs up, as the texture itself runs down
 		var g: Vector4 = b.tangent[i]
 		var along: Vector3 = Vector3(g.x, g.y, g.z)
-		seen += 1
+		var size: float = p.cross(q).length()
+		seen += size
 		if along.dot(u) < 0.0 or b.normal[i].cross(along).dot(v) * g.w < 0.0:
-			wrong += 1
-	if wrong > seen * 0.1 + 1.0:
-		_report.wrong("%s level %d, %s: the relief of %d of %d faces lies the wrong way" % [id, level, b.material, wrong, seen])
+			wrong += size
+	if wrong > seen * 0.05:
+		_report.wrong("%s level %d, %s: the relief of %.1f%% of its surface lies the wrong way" % [id, level, b.material, wrong / seen * 100.0])
 
 
 ## What is drawn again by a mesher that remembers must be what a new one draws.

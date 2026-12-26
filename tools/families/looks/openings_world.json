@@ -4,5 +4,17 @@
    "azimuth": 18,
    "raise": 2
   }
+ },
+ "door_cave": {
+  "shot": {
+   "azimuth": -20,
+   "raise": 8
+  }
+ },
+ "portal_carved": {
+  "shot": {
+   "azimuth": 16,
+   "raise": 4
+  }
  }
 }

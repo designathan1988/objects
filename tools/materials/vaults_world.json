@@ -1,0 +1,8 @@
+{"materials": [
+ ["vault_stone_grey", "stone", "#a8a08e", "vault_courses", 0.92, 0, "masonry", ["Pedra miúda cinza", "Small grey stones"], {"tile_m": 1.6, "vary": 0.2}],
+ ["vault_stone_pale", "stone", "#d3c6a8", "vault_courses", 0.92, 0, "masonry", ["Pedra miúda clara", "Small pale stones"], {"tile_m": 1.6, "vary": 0.18}],
+ ["vault_stone_gold", "stone", "#bd9d73", "vault_courses", 0.92, 0, "masonry", ["Pedra miúda dourada", "Small golden stones"], {"tile_m": 1.6, "vary": 0.2}],
+ ["rib_stone_grey", "stone", "#b0a894", "vault_stones", 0.9, 0, "stone", ["Pedra de nervura cinza", "Grey rib stone"], {"tile_m": 2.0, "vary": 0.18}],
+ ["rib_stone_pale", "stone", "#d9cdb2", "vault_stones", 0.9, 0, "stone", ["Pedra de nervura clara", "Pale rib stone"], {"tile_m": 2.0, "vary": 0.15}],
+ ["rib_stone_gold", "stone", "#c0a071", "vault_stones", 0.9, 0, "stone", ["Pedra de nervura dourada", "Golden rib stone"], {"tile_m": 2.0, "vary": 0.18}]
+]}
