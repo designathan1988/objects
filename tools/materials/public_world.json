@@ -94,7 +94,7 @@
  ["varnish_top", "wood", "#7d421a", "wood_fine", 0.25, 0, null, null, {"coat": 0.5, "detail": 0.8}],
  ["varnish_back", "wood", "#542010", null, 0.3, 0, null, null, {"coat": 0.4}],
  ["pit_floor", "wood", "#bcbcbc", "pit_floor", 0.8, 0, "wood", ["Tábuas pretas gastas", "Worn black boards"], {"tile_m": 3.6}],
- ["stand_red", "paint", "#a8141a", null, 0.4, 0],
+ ["stand_red", "paint", "#85101a", null, 0.4, 0],
  ["page_", "none", "#cfc9b8", null, 0.9, 0],
  ["page_lit", "none", "#f6f1e2", "paper_edge", 0.9, 0, null, null, {"glow": 0.6}]
 ]}

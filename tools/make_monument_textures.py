@@ -33,7 +33,7 @@ def cut(rng, low, high, whole=S):
     return np.array(out) * whole / sum(out)
 
 
-def masonry(name, tile, tall, wide, joint, wear, seed, tone=0.12, hue=0.05, stain=0.45, pits=0.004, wander=0.0045, mortar=0.5, rock="rock", courses=True, streak=2.5, face=0.55, lean=0.010, even=0.0, big=0.035, equal=0, shade=0.0, rust=(1.0, 1.0, 1.0), broad=(60, 420), small=1.0, top=0.0, runs=0.0):
+def masonry(name, tile, tall, wide, joint, wear, seed, tone=0.12, hue=0.05, stain=0.45, pits=0.004, wander=0.0045, mortar=0.5, rock="rock", courses=True, streak=2.5, face=0.55, lean=0.010, even=0.0, big=0.035, equal=0, shade=0.0, rust=(1.0, 1.0, 1.0), broad=(60, 420), small=1.0, top=0.0, runs=0.0, lime_rgb=(1.0, 0.97, 0.9)):
     """`tile`: metres of the picture; `tall`, `wide`: the blocks, least and most; `joint`, `wear`: half the joint and the worn edge beside it, in metres; `mortar`: how light the joint is beside the stone."""
     if ONLY and name not in ONLY:
         return
@@ -72,7 +72,7 @@ def masonry(name, tile, tall, wide, joint, wear, seed, tone=0.12, hue=0.05, stai
     c *= np.dstack([1 + warm, 1 + 0.25 * warm, 1 - warm])
     c *= (0.72 + 0.28 * fall)[..., None] if mortar < 1 else 1
     lime = mortar * (1 + 0.10 * fine + 0.12 * rough)
-    c = c * stone[..., None] + (lime * (1 - stone))[..., None] * np.array([1.0, 0.97, 0.9])
+    c = c * stone[..., None] + (lime * (1 - stone))[..., None] * np.array(lime_rgb)
     # what a few hundred years leave: dark lichen that runs down, pale spots, and pits
     old = 0.55 * band(rng, *broad, streak) / max(small, 0.6) + 0.3 * small * band(rng, 20, 120, streak) + 0.22 * rough + 0.14 * fine + 0.3 * (grey - 1)
     if top:  # rain stands on the upper edge of a course and runs down from it
@@ -112,12 +112,17 @@ def masonry(name, tile, tall, wide, joint, wear, seed, tone=0.12, hue=0.05, stai
     ao = np.clip(0.45 + 0.55 * soft(d, 0, joint + wear), 0, 1) * (1 - 0.4 * hole)
     if equal and shade:  # the middle of a row lies where the texture begins
         c, n, rough, grey, ao = (np.roll(a, S // equal // 2, 0) for a in (c, n, rough, grey, ao))
-    save(name, c, n, np.clip(0.5 + 0.04 * rough - 0.05 * (grey - 1), 0.35, 0.62), ao)
+    if lime_rgb[2] > 1:  # pale lime between red bricks: the colour of the brick tints the whole picture, so the lime is bluer here than it will be seen
+        c = c / (c * stone[..., None]).sum((0, 1)) * stone.sum()
+    save(name, c, n, np.clip(0.5 + 0.04 * rough - 0.05 * (grey - 1), 0.35, 0.62), ao, lime_rgb[2] > 1)
 
 
-def save(name, c, n, rough, ao):
-    c = np.clip(c / c.mean((0, 1)) * 0.5, 0, 1)
-    c = np.clip(c / c.mean((0, 1)) * 0.5, 0, 1)
+def save(name, c, n, rough, ao, lime=False):
+    if lime:
+        c = np.clip(c * 0.5, 0, 1)
+    else:
+        c = np.clip(c / c.mean((0, 1)) * 0.5, 0, 1)
+        c = np.clip(c / c.mean((0, 1)) * 0.5, 0, 1)
     for tag, a, q in (("colour", c, 88), ("normal", n, 90), ("orm", np.dstack([ao, rough / rough.mean() * 0.5, np.ones_like(ao)]), 86)):
         small = np.clip(a.reshape(S // 2, 2, S // 2, 2, 3).mean((1, 3)), 0, 1)
         Image.fromarray(np.uint8((srgb(small) if tag == "colour" else small) * 255 + 0.5)).save(os.path.join(OUT, f"{name}_{tag}.jpg"), quality=q, optimize=True)
@@ -153,5 +158,5 @@ if __name__ == "__main__":
     masonry("monument_blocks", 4.0, (0.30, 0.37), (0.42, 0.78), 0.005, 0.024, 11, tone=0.12, hue=0.022, stain=0.16, pits=0.007, wander=0.003, even=0.0, broad=(150, 900), small=0.45, streak=2.0, runs=1.15)  # Chichen Itza: level courses, and streaks that run down from the cornice at the upper edge
     masonry("monument_cornice", 2.0, (0.5, 0.5), (0.20, 0.42), 0.006, 0.026, 23, tone=0.12, hue=0.022, stain=0.72, pits=0.007, wander=0.003, even=0.3, equal=4, top=2.6, small=0.6, streak=3.0)  # upright stones of half a metre, black where the rain stands on them
     masonry("monument_long", 4.0, (4, 4), (0.75, 1.6), 0.004, 0.018, 29, tone=0.07, hue=0.015, stain=0.35, pits=0.006, courses=False, streak=1.0, even=0.6)  # long plain stones, no level joint: steps, sills, smooth walls
-    masonry("monument_brick", 1.3, (0.064, 0.066), (0.20, 0.29), 0.0045, 0.006, 31, tone=0.20, hue=0.05, stain=0.30, pits=0.002, wander=0.0016, mortar=1.2, face=0.4, lean=0.012, even=0.7, big=0.007)  # thin old bricks in pale lime
+    masonry("monument_brick", 1.3, (0.064, 0.066), (0.20, 0.29), 0.0055, 0.005, 31, tone=0.22, hue=0.05, stain=0.30, pits=0.002, wander=0.0016, mortar=1.0, face=0.4, lean=0.012, even=0.7, big=0.007, lime_rgb=(1.05, 1.75, 2.0))  # thin old bricks in pale lime
     masonry("monument_copper", 2.4, (0.78, 0.82), (0.55, 0.62), 0.004, 0.014, 53, tone=0.05, hue=0.02, stain=0.62, pits=0.0, wander=0.0006, mortar=0.65, face=0.12, lean=0.012, streak=6.0, even=0.7, big=0.0, rust=(1.55, 0.85, 0.75))  # sheets of old copper, rain in long streaks

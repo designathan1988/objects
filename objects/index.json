@@ -2902,6 +2902,17 @@
    "picture": "objects/pictures/shell_hypar.png"
   },
   {
+   "id": "vault_barrel",
+   "name": {
+    "pt": "Abóbada de berço vista por dentro",
+    "en": "Barrel vault"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/vault_barrel.json",
+   "picture": "objects/pictures/vault_barrel.png"
+  },
+  {
    "id": "vault_groin",
    "name": {
     "pt": "Abóbada de aresta",

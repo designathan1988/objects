@@ -35,8 +35,8 @@ marble = np.dstack([tone * (1 + warm), tone, tone * (1 - 1.3 * warm)])
 save("weathered_marble", marble, height, 0.55, 0.5)
 
 up = 1 - np.arange(N)[:, None] / N  # how high in the picture, from its foot
-fade = np.clip(1 - up / 0.34, 0, 1) ** 0.8  # the wash stands at the foot and is gone at a third of the height; there the two marbles are one
+fade = np.clip(1 - up / 0.18, 0, 1) ** 0.8  # the wash stands at the foot and is gone at a fifth of the height; above it the two marbles are one
 fade = np.maximum(fade, np.clip((up - 0.97) / 0.03, 0, 1))  # and the picture closes on itself
-runs = np.clip(0.5 + 0.8 * field(rng, 150, 9) + 0.45 * field(rng, 60, 26) + 0.3 * patch, 0, 1) * fade  # what the rain has carried down
+runs = np.clip(0.5 + 0.8 * field(rng, 80, 6) + 0.45 * field(rng, 36, 15) + 0.3 * patch, 0, 1) * fade  # what the rain has carried down
 washed = marble * (1 - runs[:, :, None] * (1 - np.array([0.66, 0.57, 0.47])))
 save("washed_marble", washed, height, 0.55, 0.5)

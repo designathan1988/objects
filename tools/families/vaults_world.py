@@ -104,7 +104,7 @@ def comb(along, m, levels, width, stones, **k):
     return prism(f"{width} + 0.005", pts, spot(along, "g", "l"), m, levels, let=dict(g=f"i % {a}", l=f"floor(i / {a})"), turn=[0, turn, 0], **k)
 
 
-def capital(at, a, rn, h, count, let):
+def capital(at, a, rn, h, count, let, few="nx * nz < 13"):
     """A capital between the round of the neck and the square of the slab. Leaves: a basket carved all over, with a leaf curling out under every corner and one at the middle of
     each face. Plain: a cube whose lower part is rounded off, a half disc in relief on each face."""
     def body(m, rows, **k):
@@ -121,7 +121,7 @@ def capital(at, a, rn, h, count, let):
         [[f"{q} * {wide}", f"{w} * {wide}"] for q, w in ((0.3, 0.12), (0.56, 0.15), (0.56, 0.19), (0.46, 0.2), (0.3, 0.14))], at, "carving", NEAR, let={**let, "o": f"i % 4 * 90 + {turn}"}, count=f"4 * ({count})", turn=[0, "o", 0], steps=1, around=10, hide="bottom", when=f"{COLUMN} && cap == 0")
     return [body("carving", ((0, 0), (0.3, 0.17), (0.66, 0.45), (1, 0.86)), when=f"{COLUMN} && cap == 0"), leaf(f"({a} * 1.3)", h, f"({a} * 0.62)", 45),
             body("stone", ((0, 0), (0.24, 0.65), (0.5, 0.866), (1, 1)), when=f"{COLUMN} && cap == 1"),
-            prism(0.05, arc, [f"{at[0]} + ({a} - 0.005) * sin(o)", at[1], f"{at[2]} + ({a} - 0.005) * cos(o)"], "stone", NEAR, let={**let, "o": "i % 4 * 90"}, count=f"4 * ({count})", turn=[0, "o", 0], round=0.006, when=f"{COLUMN} && cap == 1 && nx * nz < 13")]
+            prism(0.05, arc, [f"{at[0]} + ({a} - 0.005) * sin(o)", at[1], f"{at[2]} + ({a} - 0.005) * cos(o)"], "stone", NEAR, let={**let, "o": "i % 4 * 90"}, count=f"4 * ({count})", turn=[0, "o", 0], round=0.006, when=f"{COLUMN} && cap == 1 && {few}")]
 
 
 COLUMN, PIER, STANDS = "stand < 2", "stand == 2", "stand < 3"
@@ -198,7 +198,7 @@ vault_groin = recipe("vault_groin", "Groin vault", M + "crypts and aisles with b
      # farther off: the same points with straight pieces between them, seen from below; larger sheets from above, and for both beyond
      [[web([1, 1], s, steps=1) for s in ("plaster", "stones")], sheets([1, 1], (1, 0.8, 0.45, 0), MORE, [ABOVE]), sheets(FAR, (1, 0.62, 0), FEW, [ABOVE], ("hx", "hz"), flat=True),
       on("nx * nz < 11", sheets(FAR, (1, 0.62, 0), FEW, [BELOW], ("hx", "hz"), flat=True)), on("nx * nz > 10", sheets(FAR, (1, 0), FEW, [BELOW], ("hx", "hz"), flat=True))],
-     on(ARCHES, [[arch(a, lv, "as_ - 0.02", "0.03" if lv != FAR else "(off + 0.1)", "(ad - 0.012)", "stone", st, o, when=c.replace("LAST", dict(x="nz", z="nx")[a]) if c else None) for a in "xz"
+     on(ARCHES, [[arch(a, lv, "as_ - 0.02", "0.03" if lv != FAR else "0.12", "(ad - 0.012)", "stone", st, o, when=c.replace("LAST", dict(x="nz", z="nx")[a]) if c else None) for a in "xz"
           for lv, st, o, c in ((MID, 10, 1 / cos(9), "!many"), (MID, 8, 1, "many"), (FAR, 4, 1, "l == 0 || l == LAST"))],
          [voussoirs(a, ["stone", "second"], NEAR, "as_", pick="arches == 1 ? s % 2 : 0", count=f"many ? 0 : {c}", round=0.01) for a, c in (("x", "nx * (nz + 1) * sx_"), ("z", "nz * (nx + 1) * sz_"))],
          [comb(a, "second", lv, "as_", n_, count=f"{c} ? {q} : 0") for a, q in (("x", "nx * (nz + 1)"), ("z", "nz * (nx + 1)")) for lv, n_, c in ((NEAR, 17, "arches == 1 && many"), ([1, 1], 11, "arches == 1"))]]),
@@ -208,7 +208,7 @@ vault_groin = recipe("vault_groin", "Groin vault", M + "crypts and aisles with b
      box("0.96 * aw", "0.55 * ri", "0.96 * aw", ["-gx + px * (i % (nx + 1))", "spring", "-gz + pz * floor(i / (nx + 1))"], "stone", ALL, count="(nx + 1) * (nz + 1)", round=0.01, when="arches == 2"),
      # seen from above: rubble and mortar fill the pockets level with the wall strips, and the outer arches are covered up to the backs of the webs
      box("x1 - x0", 0.12, "z1 - z0", ["(x0 + x1) / 2", "spring + yf - 0.108", "(z0 + z1) / 2"], "mortar_rough", MID, joined=True, let=dict(cx="-gx + px * (i % (nx + 1))", cz="-gz + pz * floor(i / (nx + 1))", x0="max(-gx - rim, cx - fx)", x1="min(gx + rim, cx + fx)", z0="max(-gz - rim, cz - fz)", z1="min(gz + rim, cz + fz)"), count="(nx + 1) * (nz + 1)"),
-     [arch(a, MID, "2 * rim + 0.02", "tw + 0.022", "-0.01", "mortar_rough", 12, when=f"arches < 2 && (l == 0 || l == {last})") for a, last in (("x", "nz"), ("z", "nx"))],
+     [arch(a, MID, "2 * rim + 0.02", "tw + 0.024", "-0.01", "mortar_rough", 10, when=f"arches < 2 && (l == 0 || l == {last})") for a, last in (("x", "nz"), ("z", "nx"))],
      on(STANDS, column_grid()), lamps(LAMP, "top_", "nx * lz_", "lamp")],
     groin_let, over=0.05, loose=True, lights=[dict(at=[LAMP[0], "ly - 0.07", LAMP[2]], lumens="2600 * max(1, hx * hz / 2.4)", kelvin=3300, count="nx * lz_", when="lamp")], facts=[fact("bays", "Tramos", "Bays", "nx * nz"), fact("spring", "Altura do nascimento", "Height of the springing", "spring", "m")])
 
@@ -266,6 +266,15 @@ def between(*arcs, levels, count, at, turn, rows=(4, 3, 2, 1, 0), above=False, *
     arcs = arcs[::-1] if arcs[0].flipped else arcs
     crown = lambda q: [x if n != 1 else f"{x} + 1.12 * (tw - 0.02)" for n, x in enumerate(q.at(4))]  # one height for all, or a crack opens where they meet
     return shell(len(arcs), [(crown(q) if r == 4 else q.at(r, "0", "(tw - 0.02)")) if above else q.at(r) for r in rows for q in arcs], 0.02 if above else "tw", at, "mortar_rough" if above else "web", levels, count=count, turn=turn, hide="front top bottom left right" if above else "back top left right", **k)
+
+
+def arc_ring(arc, inner, outer, deep, at, turn, count, let, **k):
+    """Half an arch as one piece between two distances from its curve: near and medium with its arcs, far with straight pieces."""
+    r, e = f"{arc.p}r", f"{arc.p}e"
+    bow = lambda b, way: f"{way} * ({r} + {b}) * (1 - cos({e} / 8))"
+    pts = [[*arc.out(j, inner), 0, bow(inner, -1) if j < 4 else 0] for j in range(5)] + [[*arc.out(j, outer), 0, bow(outer, 1) if j else 0] for j in range(4, -1, -1)]
+    far = [arc.out(j, inner) for j in (0, 2, 4)] + [arc.out(j, outer) for j in (4, 2, 0)]
+    return [prism(deep, q, at, "stone", lv, turn=turn, count=count, let=let, **k) for q, lv in ((pts, MID), (far, FAR))]
 
 
 def crocket(m, levels, h, r, out, wide, at, yaw, count, let, **k):
@@ -358,14 +367,14 @@ def supports():
     return out
 
 
-LIT = dict(at=["(i % 2 == 0 ? 1 : -1) * (gx - 0.82 * bt)", "spring + 0.02", "-gz + 2 * gz * floor(i / 2) / ns"], count="2 * (ns + 1)", when="lamp")
+LIT = dict(at=["(i % 2 == 0 ? 1 : -1) * (gx - 0.82 * bt)", "spring", "-gz + 2 * gz * floor(i / 2) / ns"], count="2 * (ns + 1)")
 
 
-def spots():
+def lamps_up(at, count):
     """A small lamp on the slab of each capital, that throws its light up into the vault."""
-    x, y, z = LIT["at"]
-    k = dict(count=LIT["count"], when="lamp")
-    return [cyl(0.05, 0.09, [x, "spring", z], "iron_black", NEAR, top=0.065, **k), cyl(0.056, 0.006, [x, "spring + 0.088", z], "bulb_warm", NEAR, **k)]
+    x, y, z = at
+    k = dict(count=count, when="lamp")
+    return [cyl(0.05, 0.09, [x, y, z], "iron_black", NEAR, top=0.065, **k), cyl(0.056, 0.006, [x, f"{y} + 0.088", z], "bulb_warm", NEAR, **k)]
 
 
 def rib_backs():
@@ -382,17 +391,10 @@ def rib_backs():
     pick = lambda line: [line[j] for j in (0, 2, 4)]
     out.append(prism("wt - 0.02", pick(left) + right[:1] + pick(right[::-1])[:2][::-1], ["side * (gx + wt / 2)", "spring", "-gz + 2 * gz * k / ns"], "web", FAR, let=side, count=n, turn=[0, "90 * side + 180", 0]))
     # over the arch along the wall, and over the first and the last one, a ring of stone closes the vault
-    def ring_(arc, inner, outer, deep, at, turn, count, let, **k):
-        """Near and medium with its arcs, far with straight pieces."""
-        r, e = f"{arc.p}r", f"{arc.p}e"
-        bow = lambda b, way: f"{way} * ({r} + {b}) * (1 - cos({e} / 8))"
-        pts = [[*arc.out(j, inner), 0, bow(inner, -1) if j < 4 else 0] for j in range(5)] + [[*arc.out(j, outer), 0, bow(outer, 1) if j else 0] for j in range(4, -1, -1)]
-        far = [arc.out(j, inner) for j in (0, 2, 4)] + [arc.out(j, outer) for j in (4, 2, 0)]
-        return [prism(deep, q, at, "stone", lv, turn=turn, count=count, let=let, **k) for q, lv in ((pts, MID), (far, FAR))]
-    out.append(ring_(AR, "-0.12 * bt", "1.3 * tw", "0.9 * bt", ["(i < 2 ? -1 : 1) * gx", "spring", "(i % 3 == 0 ? 1 : -1) * gz"], [0, "i < 2 ? 0 : 180", 0], 4, None))
+    out.append(arc_ring(AR, "-0.12 * bt", "1.3 * tw", "0.9 * bt", ["(i < 2 ? -1 : 1) * gx", "spring", "(i % 3 == 0 ? 1 : -1) * gz"], [0, "i < 2 ? 0 : 180", 0], 4, None))
     four = dict(sd="i % 4 < 2 ? 1 : -1", up="i % 2 == 0 ? 1 : -1", zc="-gz + 2 * lz * (floor(i / 4) + 0.5)")
-    out.append(ring_(WA, "-0.02", "1.2 * tw", "wt", ["sd * (gx + wt / 2 - 0.004)", "spring", "zc + up * (lz - 0.66 * bt)"], [0, "90 * up", 0], "4 * nv", four))
-    out.append(ring_(WB, "-0.02", "1.2 * tw", "wt", ["sd * (gx + wt / 2 - 0.004)", "spring", "zc + up * 0.66 * bt"], [0, "-90 * up", 0], "4 * nv", four, when=SEXT))
+    out.append(arc_ring(WA, "-0.02", "1.2 * tw", "wt", ["sd * (gx + wt / 2 - 0.004)", "spring", "zc + up * (lz - 0.66 * bt)"], [0, "90 * up", 0], "4 * nv", four))
+    out.append(arc_ring(WB, "-0.02", "1.2 * tw", "wt", ["sd * (gx + wt / 2 - 0.004)", "spring", "zc + up * 0.66 * bt"], [0, "-90 * up", 0], "4 * nv", four, when=SEXT))
     # rubble and mortar fill the pockets over each support, level with the wall strips
     top, low = f"{hs[0]} * ha", f"({hs[0]} * ha - 0.1)"
     dg, ac, edge_ = f"0.95 * {DI.back(low)}", f"({AR.back(low)} - 0.02)", "0.33 * bt"
@@ -430,20 +432,20 @@ vault_rib = recipe("vault_rib", "Rib vault", M + "naves of 6 to 15 m between the
      length("rib", "Largura dos arcos", "Width of the arches", 0.42, 0.26, 0.9), choice("form", "Desenho", "Pattern", "four", ("four", "Quatro panos", "Four parts"), ("six", "Seis panos", "Six parts"), ("star", "Estrela", "Star")),
      choice("stand", "Apoio", "Stands on", "shafts", ("shafts", "Feixes de colunas", "Clusters of shafts"), ("corbels", "Mísulas na parede", "Corbels on the wall"), ("none", "Nada: para as suas paredes", "Nothing: for your own walls")), switch("lamp", "Luzes sobre os capitéis", "Lights on the capitals", False),
      WEB("vault_stone_grey"), STONE("rib_stone_grey", "Nervuras e colunas", "Ribs and shafts"), stuff("carving", "Pedra entalhada", "Carved stone", "carved_warm", "carved stone", "stand < 2")],
-    [rib_parts(), supports(), rib_backs(), bosses(), spots()], rib_let, over="form == 2 ? 0.05 + 0.4 * bs : 0.05", loose=True, lights=[dict(at=["(i % 2 == 0 ? 1 : -1) * (gx - 1.7 * bt)", "spring + 0.35", LIT["at"][2]], lumens="2200 * max(1, gx * lz / 7)", kelvin=5800, count=LIT["count"], when="lamp")], facts=[fact("bays", "Tramos", "Bays", "nv"), fact("spring", "Altura do nascimento", "Height of the springing", "spring", "m")])
+    [rib_parts(), supports(), rib_backs(), bosses(), lamps_up(LIT["at"], LIT["count"])], rib_let, over="form == 2 ? 0.05 + 0.4 * bs : 0.05", loose=True, lights=[dict(at=["(i % 2 == 0 ? 1 : -1) * (gx - 1.7 * bt)", "spring + 0.35", LIT["at"][2]], lumens="2200 * max(1, gx * lz / 7)", kelvin=5800, count=LIT["count"], when="lamp")], facts=[fact("bays", "Tramos", "Bays", "nv"), fact("spring", "Altura do nascimento", "Height of the springing", "spring", "m")])
 
 # ------------------------------------------------------------------ hyperbolic paraboloids of thin concrete: a flower of lobes, umbrellas on columns, a saddle on two points
 # The flower, in each lobe (r along its axis, s across it): y = y0 + a r^2 - b s^2. With s = c r tan(half) that is y0 + q(c) r^2, and the free edge lies in a plane that leans
-# out, r = r0 + m y, which gives r(c) in one step. c^2 is bent to 1 - (1 - c^2)^1.35, which is level in
+# out, r = r0 + m y, which gives r(c) in one step. c^2 is bent to 1 - (1 - c^2)^1.65, which is level in
 # the valleys: one lobe goes over into the next without a fold.
 # The glass stands under it and takes its height from the same surface.
 FLOWER, UMBRELLA, SADDLE, GLAZED = "form == 0", "form == 1", "form == 2", "form == 0 && glazed"
-ROUND = (-1.05, -0.74, -0.42, -0.17, 0, 0.17, 0.42, 0.74, 1.05)  # a lobe goes a hand beyond its valleys: there it lies in its neighbour, and no seam shows
-steep = lambda c: f"(fa - {num(1 - max(0, 1 - c * c) ** 1.35)} * fb)" if c else "fa"
+ROUND = (-1.06, -0.8, -0.46, -0.18, 0, 0.18, 0.46, 0.8, 1.06)  # a lobe goes a hand beyond its valleys: there it lies in its neighbour, and no seam shows
+steep = lambda c: f"(fa - {num(1 - max(0, 1 - c * c) ** 1.65)} * fb)" if c else "fa"
 reach = lambda c: f"reach{ROUND.index(abs(c)) - 4}"
 # the glass: `t` from -1 to 1 along its line, which begins and ends in the valleys where the shell is a hand high, and bulges a little outwards between them
 glass_r = lambda t: f"(re + bu * (1 - {t} * {t}))"
-under_shell = lambda r, s_: f"y0 + {r} * {r} * (fa - fb * (1 - pow(1 - {s_} * {s_} / ({r} * {r} * ft * ft), 1.35)))"
+under_shell = lambda r, s_: f"y0 + {r} * {r} * (fa - fb * (1 - pow(1 - {s_} * {s_} / ({r} * {r} * ft * ft), 1.65)))"
 over_glass = lambda t: under_shell(glass_r(t), f"(sw * {t})")
 glass_at = lambda t, o="o": (f"sw * {t} * cos({o}) + {glass_r(t)} * sin({o})", f"{glass_r(t)} * cos({o}) - sw * {t} * sin({o})")
 
@@ -457,7 +459,7 @@ def flower():
     net = lambda shares, across: [[f"{num(c * t)} * ft * {reach(c)}" if c * t else "0", f"y0 + {num(t * t)} * {steep(c)} * {reach(c)} * {reach(c)}" if t else "y0", f"{num(t)} * {reach(c)}" if t else "0"] for t in shares for c in across]
     whole = dict(count="lobes", turn=[0, "360 * i / lobes", 0])
     return [[shell(len(across), net(shares, across), "thick", [0, 0, 0], m, lv, steps=st, grain=g, hide=h + " left right bottom", **whole) for m, h, g in (("under", "back top", "y"), ("concrete", "front", None))]
-            for lv, st, shares, across in ((MID, 4, (0, 0.3, 0.6, 0.84, 1), ROUND), (FAR, 1, (0, 0.5, 1), ROUND))]
+            for lv, st, shares, across in ((MID, 4, (0, 0.36, 0.7, 1), ROUND), (FAR, 1, (0, 0.5, 1), ROUND))]
 
 
 def glass_front():
@@ -523,9 +525,105 @@ shell_hypar = recipe("shell_hypar", "Hyperbolic paraboloid shell", M + "flowers 
          y0="waist * ht", sk="0.04 * ht + 0.25", rf="r0 - fm * sk", fa="(ht - y0) / (rt * rt)", fb="fa + (y0 + sk) / (rf * rf)", fc="r0 + fm * y0",
          **{f"reach{k}": f"2 * fc / (1 + sqrt(1 - 4 * fm * {steep(c)} * fc))" for k, c in enumerate(ROUND[4:])}, ff="rf / cos(half)",
          re="rf * sqrt((y0 - 0.06) / (y0 + sk))", sw="re * ft", bu="min(re * (1 / cos(half) - 1), 0.4 * (rt - re))", np="2 * max(1, floor(sw / 1.25 + 0.2)) + 1", ym="y0 + fa * (re + bu) * (re + bu)",
-         dn="glazed ? min(doors, lobes) : 0", dh="min(2.3, 0.72 * ym)", rows_="max(dh + 0.085, ym / 5)", nl="1 + min(min(4, floor(500 / (np * lobes)) - 1), floor((ym - 0.25) / rows_))", rd="re + bu * (1 - 1 / (np * np))", dw="min(1.8, 2 * sw / np - 0.2)",
+         dn="glazed ? min(doors, lobes) : 0", dh="min(2.3, 0.72 * ym)", rows_="max(dh + 0.085, ym / 5)", nl="1 + min(min(4, floor(500 / (np * lobes)) - 1), floor((ym - 0.6) / rows_))", rd="re + bu * (1 - 1 / (np * np))", dw="min(1.8, 2 * sw / np - 0.2)",
          nux="max(1, round(w / module))", nuz="max(1, round(d / module))", ux="w / nux / 2", uz="d / nuz / 2", yh="h - thick - 0.17", yu="yh - max(0.25, min((1 - waist) * 0.55 * yh, 0.42 * min(ux, uz)))", cw="clamp(0.07 * min(ux, uz) + 0.2, 0.32, 0.8)", eb="clamp(0.022 * max(w, d), 0.22, 0.6)"),
     moving=[dict(id="door", name=two("Portas", "Doors"), kind="hinge", axis=[0, 1, 0], at=[f"rd * {f}(360 * ceil(floor(i / 2) * lobes / max(dn, 1)) / lobes) {s} (i % 2 == 0 ? -1 : 1) * dw / 2 * {g}(360 * ceil(floor(i / 2) * lobes / max(dn, 1)) / lobes)" if f else 0 for f, s, g in (("sin", "+", "cos"), (None, "", ""), ("cos", "-", "sin"))], each="2 * dn", open="i % 2 == 0 ? -88 : 88", seconds=1.2, when=FLOWER)],
     below="form == 0 ? sk + 0.1 : 0.06", over="form == 2 ? 1.6 * eb : 0.06", loose=True, facts=[fact("area", "Área coberta", "Area covered", "form == 0 ? 3.1416 * ff * ff : w * d", "m2")])
+# ------------------------------------------------------------------ barrel vault: one curve all along the nave, a square arch of cut stone at every bay, on half columns before the wall
+BA = Arc("b", "gx", "0", "0", "0", "hc")
+OA = Arc("g", "-1 * ow", "0", "0", "0", "oh")  # the openings in the side walls: x runs along the wall there
+WALLED = "stand < 2 && walls < 2"
+of_side = dict(side="i % 2 == 0 ? 1 : -1")
+on_line = dict(**of_side, zl="-gz + bz * floor(i / 2)")
 
-save(vault_groin, vault_rib, shell_hypar)
+
+def arc_stones(arc, ns, inner, outer, deep, at, turn, count, let, **k):
+    """Half an arch stone by stone, `ns` of them, from its springing to the joint at its crown; each a hair higher or lower than its neighbours."""
+    r, e = f"{arc.p}r", f"{arc.p}e"
+    own = dict(s=f"i % {ns}", q=f"floor(i / {ns})", t0=f"{e} * s / {ns} + 0.24 / {r}", t1=f"{e} * (s + 1) / {ns} - 0.24 / {r}", last=f"s > {ns} - 1.5", own="0.008 * (rand(i * 7 + 3) - 0.5)")
+    foot = lambda b: [f"{r} - ({r} + {b}) * cos(t0)", f"({r} + {b}) * sin(t0)"]
+    head = lambda b: [f"last ? {arc.p}c - 0.003 : {r} - ({r} + {b}) * cos(t1)", f"last ? {arc.p}h + ({b}) * {arc.p}f : ({r} + {b}) * sin(t1)"]
+    low = f"({inner} + own)"
+    return prism(f"{deep} - 0.006 * rand(i * 5 + 1)", [[*foot(low), 0, f"-1 * ({r} + {low}) * (1 - cos((t1 - t0) / 2))"], head(low), head(outer), foot(outer)], at, "stone", NEAR, let={**own, **let}, turn=turn, count=f"{ns} * {count}", round=0.01, **k)
+
+
+def barrel():
+    whole = dict(count=2, turn=[0, "180 * i", 0])  # the two halves, each one sheet from end to end
+    def half_(b, m, hide, **k):
+        return shell(2, [[x, y, z] for r in (0, 1, 2, 3, 4) for x, y, _ in [BA.at(r, "0", b)] for z in ("0.012 - d / 2", "d / 2 - 0.012")], "tw" if b == "0" else 0.02, [0, 0, 0], m, ALL, steps=3, hide=hide, **whole, **k)
+    out = [half_("0", "web", "back left bottom top", fit=True, when="webs == 0"), half_("0", "courses", "back left bottom top", when="webs == 1"), half_("(tw - 0.02)", "mortar_rough", "front left right bottom top")]
+    # the arches: a mortar bed with its stones before it
+    across = dict(at=["side * gx", "spring", "zl"], turn=[0, "90 + 90 * side", 0], count="2 * (nb + 1)")
+    out += [arc_ring(BA, "0.012 - ad", "0.03", "aw - 0.03", let=on_line, **across),
+            arc_stones(BA, "ns_", "-1 * ad", "0.03", "aw", **{**across, "count": "2 * (nb + 1)"}, let=dict(side="q % 2 == 0 ? 1 : -1", zl="-gz + bz * floor(q / 2)"))]
+    # the shoulders: wall outside, rubble up to the back of the vault
+    back = lambda b, y: f"(sqrt((br + {b}) * (br + {b}) - {y} * {y}) - br)"
+    line = [["0", "0"], ["wt", "0"], ["wt", "yf"], [back("0.8 * tw", "yf"), "yf"], *[[back("0.5 * tw", f"({num(q)} * yf)"), f"{num(q)} * yf"] for q in (0.78, 0.54, 0.28)]]
+    out += [prism("d - 0.06", line, ["side * gx", "spring", 0], "wall_", ALL, let=of_side, count=2, turn=[0, "90 - 90 * side", 0], joined=True, grain="z"),
+            box(f"wt - {back('0.7 * tw', 'yf')} - 0.03", 0.05, "d - 0.08", [f"side * (gx + (wt + {back('0.7 * tw', 'yf')}) / 2)", "spring + yf - 0.03", 0], "mortar_rough", ALL, let=of_side, count=2)]
+    # the moulding on which it springs
+    out.append(prism("d - 0.1", [["0.03", -0.22], ["0.03", 0], [-0.13, 0], [-0.13, -0.05], [-0.1, -0.062], [-0.055, -0.15], [-0.035, -0.17], [-0.035, -0.22]], ["side * gx", "spring", 0], "stone", ALL, let=of_side, count=2, turn=[0, "90 - 90 * side", 0], grain="z"))
+    return out
+
+
+def side_walls():
+    bay_ = dict(side="i % 2 == 0 ? 1 : -1", zc="-gz + bz * (floor(i / 2) + 0.5)")
+    at, turn = ["side * (gx + wt / 2)", 0, "zc"], [0, 90, 0]
+    top = "(spring + 0.02)"
+    bow = "-1 * gr * (1 - cos(ge / 8))"
+    rise = [[f"({x}) - ow", f"os_ + {y}"] for x, y in (OA.out(k) for k in range(5))]
+    arch_ = [[x, y, 0, bow] for x, y in rise[:4]] + [[*rise[4], 0, bow]] + [[f"-1 * ({x})", y, 0, bow] for x, y in rise[3:0:-1]] + [["ow", "os_"]]
+    wall = [["-0.5 * bz", 0], ["-1 * ow", 0], *arch_, ["ow", 0], ["0.5 * bz", 0], ["0.5 * bz", top], ["-0.5 * bz", top]]
+    k = dict(joined=True, grain="z")
+    return on(WALLED, [
+        prism("wt - 0.03", wall, at, "wall_", ALL, let=bay_, count="walls == 0 ? 2 * nb : 0", turn=turn, **k),
+        box("wt - 0.03", top, "bz", at, "wall_", ALL, let=bay_, count="walls == 1 ? 2 * nb : 0", hide="top bottom", **k),
+        box("wt - 0.03", top, "aw / 2 - 0.03", ["(i % 2 == 0 ? 1 : -1) * (gx + wt / 2)", 0, "(i < 2 ? 1 : -1) * (gz + aw / 4 - 0.015)"], "wall_", ALL, count=4, hide="top bottom", **k),
+        # the openings: a ring of stones, an impost at its springing
+        on("walls == 0", [arc_stones(OA, "no_", "-0.03", "0.32", "wt", ["side * (gx + wt / 2)", "os_", "zc + up * ow"], [0, "90 * up", 0], "4 * nb", dict(up="q % 2 == 0 ? 1 : -1", side="floor(q / 2) % 2 == 0 ? 1 : -1", zc="-gz + bz * (floor(q / 4) + 0.5)")),
+            arc_ring(OA, "-0.02", "0.31", "wt - 0.01", ["side * (gx + wt / 2)", "os_", "zc + up * ow"], [0, "90 * up", 0], "4 * nb", dict(up="i % 2 == 0 ? 1 : -1", side="floor(i / 2) % 2 == 0 ? 1 : -1", zc="-gz + bz * (floor(i / 4) + 0.5)")),
+            box("wt + 0.1", 0.16, 0.2, ["side * (gx + wt / 2)", "os_ - 0.16", "zc + up * (ow + 0.03)"], "stone", MID, round=0.015, count="4 * nb", let=dict(up="i % 2 == 0 ? 1 : -1", side="floor(i / 2) % 2 == 0 ? 1 : -1", zc="-gz + bz * (floor(i / 4) + 0.5)"))])])
+
+
+def half_columns():
+    """At every arch a half column before a flat pier, from the floor or from a corbel."""
+    n, at = "2 * (nb + 1)", lambda y: ["side * cc", y, "zl"]
+    k = dict(let=on_line, count=n)
+    rings = lambda y0, some: ([[0, f"{y0} + {y} * rc" if y0 else f"{y} * rc", 0] for y, _ in some], [[f"{r} * rc", f"{r} * rc"] for _, r in some])
+    drop = ((0, 0.1), (0.1, 0.24), (0.2, 0.15), (0.32, 0.36), (0.44, 0.4), (0.7, 0.66), (0.95, 0.98), (1.1, 1.08), (1.22, 1.0))
+    four = dict(side="floor(i / 4) % 2 == 0 ? 1 : -1", zl="-gz + bz * floor(i / 8)")
+    return on(COLUMN, [
+        box("2 * ab", "sl", "2 * ab", at("spring - sl"), "stone", MID, round=0.012, **k),
+        box("2 * ab - 0.12 * aw", "si", "2 * ab - 0.12 * aw", at("spring - sl - si"), "carving", MID, taper=0.92, hide="top", when="cap == 0", **k), box("2 * ab - 0.12 * aw", "si", "2 * ab - 0.12 * aw", at("spring - sl - si"), "stone", MID, round=0.02, hide="top", when="cap == 1", **k),
+        capital(at("yn"), "ca", "rc * 1.04", "ch", n, four, few="nb < 9"),
+        [box("2 * ca", "ch + 0.01", "2 * ca", at("yn"), m, [1, 1], taper=0.7, when=f"cap == {q}", **k) for q, m in enumerate(("carving", "stone"))],
+        skin(*rings("yn - 0.34 * rc", ((0, 1.03), (0.2, 1.2), (0.4, 1.03))), at("0"), "stone", NEAR, steps=2, around=18, hide="top bottom", **k),
+        on("stand == 0", [
+            skin([[0, "1.3 * rc", 0], [0, "yn", 0]], [["1.03 * rc", "1.03 * rc"], ["rc", "rc"]], at("0"), "stone", NEAR, steps=1, around=22, hide="top bottom", **k),
+            skin([[0, 0, 0], [0, "yn", 0], [0, "spring", 0]], [["1.08 * rc", "1.08 * rc"], ["rc", "rc"], ["ab", "ab"]], at("0"), "stone", FROM_MID, steps=1, around=20, hide="top bottom", **k),
+            skin(*rings("", ((0.62, 1.36), (0.84, 1.5), (1.06, 1.2), (1.27, 1.26), (1.42, 1.02))), at("0"), "stone", MID, steps=2, around=16, hide="top bottom", **k),
+            box("3.1 * rc", "0.34 * rc", "3.1 * rc", at("0.32 * rc"), "stone", MID, **k), box("3.7 * rc", "0.34 * rc", "3.7 * rc", at("0"), "stone", MID, round=0.012, **k),
+            # the flat pier behind it
+            box("0.24", "spring - 0.2", "1.16 * aw", ["side * (gx + 0.03)", 0, "zl"], "stone", ALL, round=0.01, hide="top bottom", **k)]),
+        on("stand == 1", [skin([[0, f"yn - 0.3 * rc - {num(1.8 * (1.22 - y))} * rc", 0] for y, _ in drop], [[f"{num(r)} * rc"] * 2 for _, r in drop], at("0"), "stone", ALL, steps=2, around=18, hide="top", **k),
+            crocket("carving", NEAR, "1.1 * rc", "0.42 * rc", "0.45 * rc", "0.75 * rc", at("yn - 1.75 * rc"), "90 * side + 180 - 50 + 50 * (i % 3)", f"3 * {n}", dict(side="floor(i / 3) % 2 == 0 ? 1 : -1", zl="-gz + bz * floor(i / 6)"), around=8)])])
+
+
+vault_barrel = recipe("vault_barrel", "Barrel vault", M + "naves of 5 to 12 m and passages of 2.5 to 4 m; square arches of 40 to 90 cm every 3 to 7 m, vaults of 15 to 30 cm; springing 3 to 14 m above the floor on walls of 60 cm to 1.50 m",
+    ["w", "spring + low", "d"],
+    [length("w", "Largura", "Width", 8.4, 3.2, 16, "x"), length("d", "Comprimento", "Length", 9, 3, 48, "z"), length("h", "Altura", "Height", 9, 3.6, 26, "y", when="stand < 2"), length("bay", "Distância entre arcos", "Distance between arches", 4.2, 2, 9, step=0.05),
+     choice("form", "Curva", "Curve", "pointed", ("pointed", "Apontada", "Pointed"), ("round", "Meio círculo", "Half circle")), ratio("tall", "Ponta da curva", "Point of the curve", 1.15, 1.02, 1.6, "form == 0"), length("band", "Largura dos arcos", "Width of the arches", 0.6, 0.3, 1.1),
+     choice("webs", "Superfície da abóbada", "Face of the vault", "plaster", ("plaster", "Rebocada", "Plastered"), ("stones", "Pedra à vista", "Bare stone")),
+     choice("stand", "Os arcos descem em", "The arches stand on", "columns", ("columns", "Meias colunas", "Half columns"), ("corbels", "Mísulas", "Corbels"), ("none", "Nada: para as suas paredes", "Nothing: for your own walls")),
+     choice("walls", "Paredes dos lados", "Side walls", "arcade", ("arcade", "Com arcos abertos", "With open arches"), ("solid", "Fechadas", "Closed"), ("none", "Sem paredes", "None"), when=COLUMN), choice("cap", "Capitel", "Capital", "leaves", ("leaves", "Folhas entalhadas", "Carved leaves"), ("cube", "Cubo liso", "Plain cube"), when=COLUMN),
+     switch("lamp", "Luzes sobre os capitéis", "Lights on the capitals", False, COLUMN),
+     only("webs == 0", WEB("vault_plaster_old", "Reboco", "Plaster")), stuff("courses", "Pedra da abóbada", "Stone of the vault", "vault_stone_gold", "masonry stone", "webs == 1"), STONE("worn_stone_brown", "Arcos e colunas", "Arches and columns"), stuff("wall_", "Paredes", "Walls", "ashlar_bodiam", "masonry stone wall plaster"), stuff("carving", "Pedra entalhada", "Carved stone", "carved_brown", "carved stone", f"{COLUMN} && cap == 0")],
+    [barrel(), side_walls(), half_columns(), on("stand < 2", lamps_up(["(i % 2 == 0 ? 1 : -1) * (gx - 0.46 * aw)", "spring", "-gz + bz * floor(i / 2)"], "2 * (nb + 1)"))],
+    dict(aw="stand < 2 ? max(band, 0.03 * h) : band", ad="0.34 * aw", tw="clamp(0.025 * w, 0.14, 0.3)", wt="clamp(0.07 * w + 0.2, 0.42, 1.2)", gx="w / 2 - wt", gz="d / 2 - aw / 2", big="max(bay, 2 * gz / 9)", nb="max(1, round(2 * gz / big))", bz="2 * gz / nb",
+         hc="gx * (form == 0 ? tall : 1.0005)", **BA.let, low="hc + tw * bf + 0.04", spring="stand == 2 ? 0.24 : max(h - low, 2.7)", yf="0.6 * hc", ns_="max(3, round(br * be * 0.01745 / 0.42))",
+         rc="0.4 * aw", ca="0.56 * aw", ch="0.95 * aw", ab="0.62 * aw", sl="0.16 * aw", si="0.24 * aw", yn="spring - sl - si - ch", cc="gx + 0.02 * aw",
+         ow="min(bz / 2 - max(0.62 * aw + 0.36, 0.15 * bz), (spring - 2.2) / 1.25)", oh="ow * (form == 0 ? 1.2 : 1.0005)", os_="min(spring - 0.8 - oh, 0.6 * spring)", **OA.let, no_="max(2, round(gr * ge * 0.01745 / 0.36))"),
+    over=0.05, loose=True, lights=[dict(at=["(i % 2 == 0 ? 1 : -1) * (gx - 1.2 * aw)", "spring + 0.3", "-gz + bz * floor(i / 2)"], lumens="1500 * max(1, gx * bz / 14)", kelvin=3400, count="2 * (nb + 1)", when="lamp && stand < 2")], facts=[fact("bays", "Tramos", "Bays", "nb"), fact("spring", "Altura do nascimento", "Height of the springing", "spring", "m")])
+
+
+save(vault_groin, vault_rib, shell_hypar, vault_barrel)

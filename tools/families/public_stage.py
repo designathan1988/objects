@@ -2,11 +2,14 @@
 sheets/work/refs/theatre_box: 1 the boxes of Parma, 2 those of Venice, 3 the ring as a whole, 4 a box from inside. The hall is in front (+z): the curve opens towards it; r0 is
 how far the face of the parapets stands from the middle of the hall, and everything else is told from there. Usage: python3 tools/make.py public_stage.py"""
 from public_kit import *
-from public_ornament import cartouche, flat_relief, great_leaf, leaf, leaf_knot, scallop, scroll, spread
+from public_ornament import cartouche, great_leaf, leaf, leaf_knot, scallop, scroll, spread
 
 Y_ = "(lift + rise * tt)"  # the floor of a storey
 HEAD = "(rise - 0.16)"  # from its floor to the soffit over it
 MIDONLY = [1, 1]
+# From the middle distance the carving is a picture of itself, drawn from these same bodies by tools/make_gilt_cards.py: what each card covers (left, right, foot, head), in metres
+CARD_SCROLL, CARD_MEDAL, CARD_LAMP, CARD_POST, CARD_STAR = (-0.02, 0.8, -0.25, 0.23), (-0.16, 0.16, -0.27, 0.25), (-0.24, 0.24, 0.0, 0.68), (-0.11, 0.11), (-0.34, 0.34, 0.2, 0.82)
+carved = lambda name, x0, x1, y, high, z, s=1, m="gilt": part("card", m, MIDONLY, [R4(s * (x0 + x1) / 2), y, z], size=[R4(x1 - x0), high], picture=name, turn=[0, 0 if s > 0 else 180, 0])  # `s` -1: seen from behind, the other way round
 FEW = "nn * ts_ + 3 * ry_ <= 8"  # a large house leaves out what is hardly seen: the second armchair, the last leaf of a post, the handle in the corridor
 sag_ = lambda x: f"({x}) * ({x}) / (2 * r0)"  # how far the curve has come forward, x from the middle of a flat piece
 # Where things stand on the ring, in widths of a box from its middle. The royal box takes the room of ROYAL of them; what is over it is one wide box.
@@ -49,15 +52,15 @@ def ribs(where, many, y, high, z, deep=0.02):
     return flat_at(where, [shell(len(pts), [[f"bq * {R4(c)}", h, f"{R4(b)} + qs_ * {round(c * c, 5)}"] for h in (y, R4(y + high)) for c, b in pts], 0.004, [0, 0, 0], "gilt", NEAR, flat=True, hide=["back", "left", "right", "top", "bottom"])], qs_="bq * bq / (2 * r0)")
 
 
-half_scroll = lambda where, s: flat_at(where, [scroll(SCROLL_Y, s < 0, -HALF_AT, bent=True), flat_relief("scroll_m", 0, SCROLL_Y, 0.017, mirror=s < 0, dx=-HALF_AT)], turn=f"{s} * hx_", hx_=f"atan2({HALF_AT}, r0)")
+half_scroll = lambda where, s: flat_at(where, [scroll(SCROLL_Y, s < 0, -HALF_AT, bent=True), carved("gilt_scroll", CARD_SCROLL[0] - HALF_AT, CARD_SCROLL[1] - HALF_AT, R4(SCROLL_Y + CARD_SCROLL[2]), R4(CARD_SCROLL[3] - CARD_SCROLL[2]), 0.06, s)], turn=f"{s} * hx_", hx_=f"atan2({HALF_AT}, r0)")
 WIDE_X = "(bq / 2 - 0.36)"  # in a wide box a palmette fills what the scroll leaves free at each side
 palmettes = lambda where: on("bq > 2.35", [flat_at(where, [scallop(0, SCROLL_Y - 0.01, 0.16, 0.12), spread(0, SCROLL_Y, 0.38, 0.05, body=0.075)], turn=f"{s} * atan2({WIDE_X}, r0)") for s in (1, -1)])
 parapet = lambda where, medallion=True: [
     round_at(where, PARAPET, "front", MID), round_at(where, REST, "velvet", MID), round_at({**where, "wide": f"(0.98 * {where['wide']})"}, closed([0.08, -0.13], [0.1, -0.13], [0.1, 0.82], [0.08, 0.82]), "lining", MID),
-    round_at(where, closed([0.004, 0.115], [-0.02, 0.112], [-0.034, 0.098], [-0.03, 0.082], [0.004, 0.08]), "gilt", NEAR), round_at(where, closed([0.004, 0.725], [-0.012, 0.722], [-0.02, 0.712], [-0.012, 0.702], [0.004, 0.698]), "gilt", NEAR),
-    ribs(where, 24, 0.733, 0.07, 0.014, 0.03), flat_at(where, [cartouche(SCROLL_Y), flat_relief("cart_m", 0, SCROLL_Y, 0.018)]) if medallion else [], half_scroll(where, 1), half_scroll(where, -1), palmettes(where),
+    round_at(where, closed([0.004, 0.115], [-0.02, 0.112], [-0.034, 0.098], [-0.03, 0.082], [0.004, 0.08]), "gilt", MID), round_at(where, closed([0.004, 0.725], [-0.012, 0.722], [-0.02, 0.712], [-0.012, 0.702], [0.004, 0.698]), "gilt", NEAR),
+    ribs(where, 24, 0.733, 0.07, 0.014, 0.03), round_at(where, closed([0.004, 0.795], [-0.032, 0.795], [-0.026, 0.742], [0.004, 0.742]), "gilt", [1, 2]), flat_at(where, [[{**q, "levels": MID} if q["material"] == "medal" else q for q in flat_list(cartouche(SCROLL_Y))], carved("gilt_medal", *CARD_MEDAL[:2], R4(SCROLL_Y + CARD_MEDAL[2]), R4(CARD_MEDAL[3] - CARD_MEDAL[2]), 0.065)]) if medallion else [], half_scroll(where, 1), half_scroll(where, -1), palmettes(where),
     # seen from afar
-    round_at(where, closed([0.1, -0.14], [0.1, 0.89], [-0.03, 0.89], [-0.03, -0.14]), "front", FAR), flat_at(where, [box("bq * 0.8", 0.12, 0.02, [0, 0.36, 0.04], "gilt", FAR, hide="back left right top bottom")])]
+    round_at(where, closed([0.1, -0.14], [0.1, 0.84], [-0.02, 0.84], [-0.02, -0.14]), "front", FAR), round_at(where, closed([0.1, 0.89], [-0.045, 0.89], [-0.045, 0.8]), "velvet", FAR), round_at(where, closed([0.0, 0.49], [-0.05, 0.47], [-0.05, 0.37], [0.0, 0.35]), "gilt", FAR)]
 
 # ------------------------------------------------------------------ the lamp over each post: an acanthus, five arms that swing down and up again, candles with their flames of glass
 ARMS = (-84, -42, 0, 42, 84)
@@ -73,9 +76,9 @@ def lamp_(arms, x=0.0):
             *[skin([arm_pt(a, 0.17, y, x) for y in (0.155, 0.228, 0.234, 0.268, 0.326)], [[q, q] for q in (0.0125, 0.0125, 0.009, 0.0215, 0.002)], [0, 0, 0], "bulb_flame", NEAR, around=8, steps=1, hide=["bottom", "top"]) for a in arms]]
 
 
-lamp = [great_leaf(0, 0.29, 0.006, 0.33), flat_relief("bracket_m", 0, 0.38, 0.014), *lamp_(ARMS), box(0.36, 0.08, 0.12, [0, 0.22, 0.18], "bulb_flame", MIDONLY, hide="back bottom"), box(0.3, 0.07, 0.05, [0, 0.12, 0.12], "gilt", MIDONLY, hide="back bottom")]
+lamp = [great_leaf(0, 0.29, 0.006, 0.33), *lamp_(ARMS), carved("gilt_lamp", *CARD_LAMP, 0.08), carved("gilt_flames", *CARD_LAMP, 0.2, m="bulb_flame")]
 half_lamp = lambda s: [leaf(R4(s * 0.048), 0.29, 90 - s * 76, 0.165, 0.11, -s * 75, z=0.006, out=0.03, lift=0.03, lobes=1), leaf(R4(s * 0.05), 0.29, 90 - s * 24, 0.24, 0.11, -s * 58, z=0.012, out=0.03, lift=0.03, lobes=2), leaf(R4(s * 0.047), 0.29, 90, 0.33, 0.09, 0, z=0.018, out=0.035, lift=0.045, lobes=3),
-                       *lamp_((s * 14, s * 49, s * 84), R4(s * 0.04)), box(0.18, 0.08, 0.12, [s * 0.12, 0.22, 0.18], "bulb_flame", MIDONLY, hide="back bottom"), box(0.11, 0.36, 0.03, [s * 0.06, 0.16, 0.03], "gilt", MIDONLY, hide="back bottom")]
+                       *lamp_((s * 14, s * 49, s * 84), R4(s * 0.04)), carved("gilt_lamp_half", 0, *CARD_LAMP[1:], 0.08, s), carved("gilt_flames_half", 0, *CARD_LAMP[1:], 0.2, s, "bulb_flame")]
 
 # ------------------------------------------------------------------ the posts, what hangs between them, the soffit
 foot_ = curved([(-0.05, 0), (0.075, 0), (0.085, 0.05, 0.02), (0.03, 0.1, 0.03), (0.015, 0.2), (-0.05, 0.2)], 2)
@@ -88,10 +91,10 @@ def capital(y, half, high, s=0):
 
 
 post = [box(0.1, f"{HEAD} - 0.88", 0.1, [0, 0.88, -0.1], "front", MID, hide="top bottom"), box(0.1, f"{HEAD} - 0.88", 0.1, [0, 0.88, -0.1], "front", FAR, hide="top bottom back"),
-        prism(0.108, foot_, [0, 0.885, -0.08], "gilt", NEAR, turn=[0, -90, 0]), capital(f"{HEAD} - 0.15", 0.053, 0.15), *[leaf_knot(0, R4(1.95 - 0.2 * q), -0.054, 0.2, R4(0.115 - 0.009 * q)) for q in range(3)], on(FEW, leaf_knot(0, 1.35, -0.054, 0.2, 0.088)), flat_relief("drop_m", 0, 1.06, -0.042)]
+        prism(0.108, foot_, [0, 0.885, -0.08], "gilt", NEAR, turn=[0, -90, 0]), capital(f"{HEAD} - 0.15", 0.053, 0.15), *[leaf_knot(0, R4(1.95 - 0.2 * q), -0.054, 0.2, R4(0.115 - 0.009 * q)) for q in range(3)], on(FEW, leaf_knot(0, 1.35, -0.054, 0.2, 0.088)), carved("gilt_post", *CARD_POST, 0.88, f"{HEAD} - 0.88", -0.03)]
 half_knot = lambda s, y, wide: [leaf(R4(s * 0.023), y, -90 + s * 34, 0.144, R4(wide * 0.42), -s * 34, z=-0.054, out=0.016, rows=3), leaf(R4(s * 0.024), R4(y + 0.01), -90, 0.216, R4(wide * 0.4), 0, z=-0.046, out=0.02, rows=4)]
 half_post = lambda s: [box(0.05, f"{HEAD} - 0.88", 0.1, [s * 0.025, 0.88, -0.1], "front", ALL, hide="top bottom"), prism(0.05, foot_, [s * 0.029, 0.885, -0.08], "gilt", NEAR, turn=[0, -90, 0]), capital(f"{HEAD} - 0.15", 0.053, 0.15, s),
-                       *[half_knot(s, R4(1.95 - 0.2 * q), R4(0.115 - 0.009 * q)) for q in range(3)], on(FEW, half_knot(s, 1.35, 0.088)), box(0.03, 0.9, 0.02, [s * 0.025, 1.15, -0.045], "gilt", MIDONLY, hide="back")]
+                       *[half_knot(s, R4(1.95 - 0.2 * q), R4(0.115 - 0.009 * q)) for q in range(3)], on(FEW, half_knot(s, 1.35, 0.088)), carved("gilt_post_half", 0, CARD_POST[1], 0.88, f"{HEAD} - 0.88", -0.03, s)]
 LOBES = 5
 LW, FALL, BOW = f"((bq - 0.12) / {LOBES})", 0.165, 0.09  # how wide a swag is; how far it hangs at its sides; how much deeper in its middle
 FOLDS_AT = (0, 0.02, 0.08, 0.2, 0.295, 0.333, 0.371, 0.5, 0.629, 0.667, 0.705, 0.8, 0.92, 0.98, 1)  # across a swag: closer at its sides, where the edge is steep, and beside its creases at every third
@@ -102,8 +105,8 @@ fold_ = lambda u, low: R4(0.024 + low * (0.03 * si(180 * u) + 0.05 * abs(math.si
 net_ = lambda rows_: [[swag_x(q, u), f"{HEAD} - {R4(hang(u) * share + more)}", R4(fold_(u, low) + z)] for share, more, low, z in rows_ for q, u in SWAG_AT]
 valance = [shell(len(SWAG_AT), net_(((1, 0, 1, 0), (0.55, 0, 0.8, 0), (0, 0, 0.35, 0))), 0.006, [0, 0, -0.165], "velvet", NEAR, steps=1, hide=["top", "left", "right", "bottom"]), shell(len(SWAG_AT), net_(((1, 0.012, 1, 0.007), (1, -0.012, 1, 0.007))), 0.006, [0, 0, -0.165], "gilt_thread", NEAR, steps=1, hide=["left", "right", "back"]),
            shell(len(SWAG_AT), net_(((1, 0.07, 1, 0.002), (1, 0, 1, 0))), 0.006, [0, 0, -0.164], "gilt_fringe", NEAR, steps=1, grain="y", hide=["top", "bottom", "left", "right"]),
-           prism(0.02, [[f"0 - {LW} * {LOBES / 2}", HEAD], *[[f"{LW} * {R4(q + 0.5 - 0.5 * co(t) - LOBES / 2)}", f"{HEAD} - {R4(hang(t / 180) + 0.02)}"] for q in range(LOBES) for t in (0, 90)], [f"{LW} * {LOBES / 2}", f"{HEAD} - {FALL}"], [f"{LW} * {LOBES / 2}", HEAD]], [0, 0, -0.16], "velvet", MIDONLY),
-           box("bq - 0.1", 0.24, 0.02, [0, f"{HEAD} - 0.24", -0.16], "velvet", FAR, hide="left right top bottom")]
+           box("bq - 0.1", 0.17, 0.02, [0, f"{HEAD} - 0.17", -0.15], "velvet", MIDONLY, hide="left right top bottom"), box("bq - 0.1", 0.085, 0.02, [0, f"{HEAD} - 0.255", -0.148], "gilt_fringe", [1, 2], hide="left right top bottom"),
+           box("bq - 0.1", 0.17, 0.02, [0, f"{HEAD} - 0.17", -0.16], "velvet", FAR, hide="left right top bottom")]
 soffit = lambda where: [round_at(where, closed([0.0, -0.16], [0.24, -0.16], [0.24, -0.13], [0.0, -0.13]), "front", MID, y="rise")]
 
 # ------------------------------------------------------------------ inside a box
@@ -126,9 +129,9 @@ def room(where, half, door, top=TOP_):
     """Floor, back wall with its door cased on both sides, the ceiling of what is below."""
     a, b = DOOR - 0.015, DOOR + 0.1
     casing = lambda z, lv: prism(0.035, [[b, 0], [b, 2.05], [-b, 2.05], [-b, 0], [-a, 0], [-a, 1.955], [a, 1.955], [a, 0]], [0, 0, z], "front", lv)
-    return [floor_(where, -0.02, 0.02, 0.05, 0.08, "carpet_wine"), floor_(where, -0.16, 0.14, 0.05, 0.06, "front"), floor_(where, -0.16, 0.16, 0.0, 0.05, "velvet", FAR),
+    return [floor_(where, -0.02, 0.02, 0.05, 0.08, "carpet_wine"), floor_(where, -0.16, 0.14, 0.05, 0.06, "front"), floor_(where, -0.16, 0.16, 0.07, 0.05, "carpet_wine", FAR),
             flat_at(where, [WALLS(f"({half} - 0.08 * tan(({where['wide']}) / 2))", 0.08, 0.04, "front", top=top), WALLS(f"({half} - 0.03 - 0.1 * tan(({where['wide']}) / 2))", 0.02, 0.09, "lining", MID, top=top), casing(0.115, MID), casing(-0.012, NEAR), box(1.12, 0.05, 0.06, [0, 2.05, 0.125], "front", NEAR, hide="back"),
-                            box(0.86, 1.96, 0.02, [0, 0.02, 0.09], "leaf_paint", FAR, hide="back left right top bottom")], r=OUT(where)),
+                            box(f"2 * ({half} - 0.08)", f"{top} + 0.14", 0.01, [0, -0.14, 0.098], "lining", FAR, hide="back left right top bottom"), box(1.0, 2.0, 0.01, [0, 0.02, 0.112], "leaf_paint", FAR, hide="back left right top bottom")], r=OUT(where)),
             moves_(door, flat_at(where, leaf_, r=OUT(where)))]
 
 
@@ -140,7 +143,7 @@ def armchair(x, z):
     back = curved([(-0.2, 0.42), (0.2, 0.42), (0.25, 0.965, 0.03), (0.14, 0.94), (0.0, 0.93), (-0.14, 0.94), (-0.25, 0.965, 0.03)], 2)
     side = acw_([(-0.27, 0), (-0.235, 0), (-0.19, 0.36), (0.165, 0.36), (0.18, 0), (0.21, 0), (0.205, 0.4), (0.17, 0.55), (0.2, 0.63), (0.235, 0.655), (0.22, 0.7), (0.17, 0.705), (0.0, 0.7), (-0.235, 0.73), (-0.225, 0.69), (0.0, 0.665), (0.14, 0.655), (0.13, 0.56), (0.165, 0.41), (-0.22, 0.42)])
     out = [box(0.46, 0.09, 0.42, [0, 0.4, 0.0], "velvet", NEAR), prism(0.03, back, [0, 0, -0.17], "front", NEAR, holes=[[[-0.165, 0.52], [0.165, 0.52], [0.2, 0.885], [-0.2, 0.885]]], turn=[-7, 0, 0]), prism(0.045, [[-0.17, 0.515], [0.17, 0.515], [0.205, 0.89], [-0.205, 0.89]], [0, 0, -0.17], "velvet", NEAR, turn=[-7, 0, 0]),
-           *[prism(0.032, side, [s * 0.236, 0, 0], "front", NEAR, turn=[0, -90, 0]) for s in (1, -1)], box(0.46, 0.5, 0.42, [0, 0.4, -0.02], "velvet", MIDONLY, hide="bottom")]
+           *[prism(0.032, side, [s * 0.236, 0, 0], "front", NEAR, turn=[0, -90, 0]) for s in (1, -1)], prism(0.46, [[-0.22, 0.37], [0.2, 0.37], [0.2, 0.49], [-0.13, 0.49], [-0.19, 0.9], [-0.25, 0.9]], [0, 0, 0], "velvet", MIDONLY, turn=[0, -90, 0]), box(0.5, 0.06, 0.05, [0, 0.89, -0.215], "front", MIDONLY, hide="bottom")]
     return shifted_(x, 0, z, out)
 
 
@@ -148,14 +151,14 @@ CHAIRS = [armchair(-0.42, -0.62), on(FEW, armchair(0.42, -0.62))]
 
 # ------------------------------------------------------------------ the cornice over the last storey, the ends, the wall under the first
 crown = lambda where: [round_at(where, closed([-0.05, -0.02], ["d", -0.02], ["d", 0.3], [-0.12, 0.3], [-0.12, 0.25], [-0.09, 0.22], [-0.03, 0.2], [-0.02, 0.06], [-0.05, 0.04]), "front", ALL, y="-0.14"),
-                       round_at(where, closed([-0.012, 0.075], [-0.034, 0.07], [-0.04, 0.056], [-0.012, 0.05]), "gilt", NEAR, y="-0.14"), round_at(where, closed([-0.11, 0.29], [-0.135, 0.285], [-0.14, 0.27], [-0.11, 0.26]), "gilt", NEAR, y="-0.14"), ribs(where, 20, -0.05, 0.095, 0.03, 0.04)]
+                       round_at(where, closed([-0.012, 0.075], [-0.034, 0.07], [-0.04, 0.056], [-0.012, 0.05]), "gilt", NEAR, y="-0.14"), round_at(where, closed([-0.11, 0.29], [-0.135, 0.285], [-0.14, 0.27], [-0.11, 0.26]), "gilt", NEAR, y="-0.14"), ribs(where, 20, -0.05, 0.095, 0.03, 0.04), round_at(where, closed([-0.015, 0.035], [-0.05, 0.035], [-0.045, -0.04], [-0.015, -0.04]), "gilt", [1, 2])]
 ends = [q for s in (1, -1) for q in (fan("1", "r0", f"{-s} * arc_ / 2", [box(0.03, "h_ - 0.012", "d - 0.145", [s * 0.015, 0, "0 - (d - 0.145) / 2 - 0.14"], "front", ALL, hide="bottom")], y="0"),
                                      fan("ts_", "r0", f"{-s} * arc_ / 2", [box(0.05, 0.945, 0.06, [s * 0.025, -0.14, -0.115], "front", MID, hide="bottom"), box(0.018, HEAD, "d - 0.24", [s * 0.036, 0, "0 - (d - 0.24) / 2 - 0.145"], "lining", ALL, hide="top bottom")], y=Y_, tt="k"))]
 EDGE = "(bq / 2 - 0.16)"
 frame_pt = lambda c, y: [f"{EDGE} * {R4(c)}", y, f"{sag_(EDGE)} * {R4(c * c)}"]
 FRAME = [frame_pt(c, "0.2 - lift") for c in (-1, -0.5, 0, 0.5, 1)] + [frame_pt(c, "-0.24") for c in (1, 0.5, 0, -0.5, -1)] + [frame_pt(-1, "0.2 - lift")]
 base = lambda where: [round_at(where, closed([0.03, "0 - lift"], ["d", "0 - lift"], ["d", -0.14], [0.03, -0.14]), "front", ALL), round_at(where, closed([0.0, "0 - lift"], [0.05, "0 - lift"], [0.05, "0.12 - lift"], [0.018, "0.12 - lift"], [0.0, "0.1 - lift"]), "front", NEAR),
-                      on("lift > 0.5", flat_at(where, [rod(0.012, FRAME, "gilt", (0, 0, -0.018), NEAR)]))]
+                      on("lift > 0.5", flat_at(where, [rod(0.012, FRAME, "gilt", (0, 0, -0.018), NEAR), rod(0.016, [FRAME[q] for q in (0, 2, 4, 5, 7, 9, 10)], "gilt", (0, 0, 0.02), MIDONLY)]))]
 
 # ------------------------------------------------------------------ balconies: rows of seats on steps in place of the boxes
 seat_line = curved([(-0.09, 0.36), (0.38, 0.38, 0.03), (0.4, 0.47, 0.04), (0.02, 0.45, 0.03), (-0.035, 0.6), (-0.1, 0.96, 0.03), (-0.165, 0.94, 0.02), (-0.14, 0.7)], 3)
@@ -182,11 +185,11 @@ up_cy, in_cz = (lambda y: f"{CY} + {R4(y)}"), (lambda z: f"{CZ} + {R4(z)}")
 regalia = [lathe(closed([0.27, 0], [0.3, 0.02], [0.285, 0.05], [0.3, 0.11], [0.27, 0.12]), [0, CY, CZ], "gilt", NEAR), lathe([[0.265, 0.02], [0.265, 0.1], [0.2, 0.2], [0, 0.22]], [0, CY, CZ], "velvet", NEAR),
            *[skin([[R4(r * si(a)), up_cy(y), in_cz(r * co(a))] for r, y in ((0.28, 0.1), (0.335, 0.2), (0.32, 0.31), (0.2, 0.395), (0.02, 0.385))], [[0.028, 0.012], [0.024, 0.012], [0.022, 0.012], [0.02, 0.012], [0.016, 0.01]], [0, 0, 0], "gilt", NEAR, around=8, steps=1) for a in range(0, 360, 45)],
            *[skin([[R4(0.295 * si(a)), up_cy(0.1), in_cz(0.295 * co(a))], [R4(0.305 * si(a)), up_cy(0.17), in_cz(0.305 * co(a))], [R4(0.3 * si(a)), up_cy(0.25), in_cz(0.3 * co(a))]], [[0.03, 0.01], [0.05, 0.014], [0.004, 0.004]], [0, 0, 0], "gilt", NEAR, around=8, steps=1) for a in range(22, 360, 45)],
-           ball(0.045, [0, up_cy(0.425), CZ], "gilt", NEAR), box(0.5, 0.42, 0.4, [0, CY, CZ], "gilt", [1, 2], hide="bottom")]
+           ball(0.045, [0, up_cy(0.425), CZ], "gilt", NEAR), skin([[0, up_cy(y), CZ] for y in (0.0, 0.11, 0.2, 0.31, 0.4)], [[q, q] for q in (0.29, 0.29, 0.34, 0.31, 0.1)], [0, 0, 0], "gilt", [1, 2], around=16, steps=1, hide=["bottom"])]
 LUSTRE = f"({TOP2} - 1.0)"
 lustre = [rod(0.008, [[0, 0.3, 0], [0, 0.98, 0]], "gilt", at=(0, LUSTRE, -0.9), lv=NEAR), lathe([[0, 0], [0.05, 0.02], [0.03, 0.08], [0.06, 0.14], [0.02, 0.24], [0, 0.32]], [0, LUSTRE, -0.9], "glass_lens_clear", NEAR),
           *[rod(0.007, [[R4(0.03 * si(a)), 0.1, R4(0.03 * co(a))], [R4(0.14 * si(a)), 0.04, R4(0.14 * co(a))], [R4(0.23 * si(a)), 0.12, R4(0.23 * co(a))]], "gilt", at=(0, LUSTRE, -0.9), lv=NEAR) for a in range(0, 360, 45)],
-          *[skin([[R4(0.23 * si(a)), f"{LUSTRE} + {y}", R4(-0.9 + 0.23 * co(a))] for y in (0.12, 0.2, 0.225, 0.28)], [[0.012, 0.012], [0.012, 0.012], [0.021, 0.021], [0.002, 0.002]], [0, 0, 0], "bulb_flame", NEAR, around=8, steps=1) for a in range(0, 360, 45)], box(0.4, 0.1, 0.4, [0, f"{LUSTRE} + 0.1", -0.9], "bulb_flame", MIDONLY)]
+          *[skin([[R4(0.23 * si(a)), f"{LUSTRE} + {y}", R4(-0.9 + 0.23 * co(a))] for y in (0.12, 0.2, 0.225, 0.28)], [[0.012, 0.012], [0.012, 0.012], [0.021, 0.021], [0.002, 0.002]], [0, 0, 0], "bulb_flame", NEAR, around=8, steps=1) for a in range(0, 360, 45)], skin([[0, f"{LUSTRE} + {y}", -0.9] for y in (0.02, 0.12)], [[0.06, 0.06], [0.23, 0.23]], [0, 0, 0], "gilt", MIDONLY, around=16, steps=1), *[box(0.02, 0.12, 0.02, [R4(0.21 * si(a)), f"{LUSTRE} + 0.14", R4(-0.9 + 0.21 * co(a))], "bulb_flame", MIDONLY, hide="bottom") for a in range(30, 390, 60)]]
 KL = 7
 KLW = f"((2 * {KX} - 0.36) / {KL})"
 GATE, GH = 0.8, 2.25
@@ -194,6 +197,7 @@ GATED = "(lift >= 2.7 && fw_ > 2.8)"
 BACK_Z = "(r0 - (r0 + d) * cos(0.85 * st))"
 WAY = f"({FZ} - {BACK_Z} - 0.04)"  # the passage under it, from front to back
 gate_wall = lambda z, half: prism(0.2, [[f"0 - {half}", 0], [half, 0], [half, "lift - 0.14"], [f"0 - {half}", "lift - 0.14"]], [0, "0 - lift", z], "front", ALL, holes=[[[-GATE, 0.004], [GATE, 0.004], [GATE, GH], [-GATE, GH]]])
+STAR = [scallop(0, 0.5, 0.42, 0.27, z=0.0, at=(0, 0, f"{FZ} + 0.06")), *[leaf(0, 0.52, a, 0.3, 0.11, c, at=(0, 0, f"{FZ} + 0.055")) for a, c in ((-8, 50), (188, -50), (-50, 40), (230, -40))]]  # on the hanging of the royal box
 gate_leaf = lambda s: [box(GATE - 0.004, GH - 0.02, 0.05, [f"{s} * {GATE / 2}", "0.01 - lift", f"{FZ} - 0.16"], "leaf_paint", ALL), rod(0.012, [[0, 0, 0], [0, 0, 0.05], [0, 0.3, 0.05], [0, 0.3, 0]], "gilt", at=(f"{s} * 0.09", "0.9 - lift", f"{FZ} - 0.135"), lv=NEAR),
                        *[box(R4(GATE - 0.24 - less), R4(high - less), 0.014, [f"{s} * {GATE / 2}", f"{R4(y + less / 2)} - lift", f"{FZ} - {z}"], m, NEAR, hide="back") for y, high in ((0.2, 0.55), (0.9, 1.15)) for less, z, m in ((0, 0.128, "front"), (0.12, 0.116, "leaf_paint"))]]
 gate = flat_at(KING, [gate_wall(f"{FZ} - 0.1", "(fw_ / 2)"), gate_wall(f"{BACK_Z} + 0.1", "(wb2 - 0.03)"), *[box(0.12, GH, WAY, [f"{s} * {GATE + 0.06}", "0 - lift", f"{FZ} - {WAY} / 2 - 0.02"], "front", MID, hide="bottom") for s in (1, -1)], box(2 * GATE + 0.24, 0.1, WAY, [0, f"{GH} - lift", f"{FZ} - {WAY} / 2 - 0.02"], "front", MID),
@@ -207,7 +211,8 @@ royal = [on(f"!({GATED})", base(KING)), on(GATED, gate), room(KING, "wb2", "rdoo
              skin([[f"{KLW} * (j + 0.5 - {KL / 2})", y, f"{FZ} + 0.012"] for y in (0.88, 0.8, 0.45, 0.24, 0.16, 0.11)], [[f"{KLW} * 0.5", 0.03, 0.01, 0.15], [f"{KLW} * 0.5", 0.035, 0.01, 0.3], [f"{KLW} * 0.51", 0.045, 0.01, 0.45], [f"{KLW} * 0.51", 0.05, 0.01, 0.45], [f"{KLW} * 0.36", 0.045, 0.01, 0.4], [f"{KLW} * 0.08", 0.03, 0.01, 0.2]], [0, 0, 0], "velvet", NEAR, count=KL, folds=8, around=24, steps=1),
              box(f"2 * {KX} - 0.36", 0.7, 0.03, [0, 0.16, f"{FZ} + 0.02"], "velvet", [1, 2], hide="back"),
              shell(8 * KL + 1, [[f"{KLW} * {R4(q + 0.5 - 0.5 * co(22.5 * s) - KL / 2)}", R4(0.235 - 0.12 * si(22.5 * s) - low), f"{FZ} + {R4(0.03 + 0.02 * si(22.5 * s) + low * 0.1)}"] for low in (0.075, 0) for q, s in [(q, s) for q in range(KL) for s in range(8)] + [(KL - 1, 8)]], 0.006, [0, 0, 0], "gilt_fringe", NEAR, steps=1, grain="y", hide=["top", "bottom", "left", "right"]),
-             scallop(0, 0.5, 0.42, 0.27, z=0.0, at=(0, 0, f"{FZ} + 0.06")), *[leaf(0, 0.52, a, 0.3, 0.11, c, at=(0, 0, f"{FZ} + 0.055")) for a, c in ((-8, 50), (188, -50), (-50, 40), (230, -40))],
+             box(f"2 * {KX} - 0.36", 0.08, 0.01, [0, 0.12, f"{FZ} + 0.045"], "gilt_fringe", [1, 2], hide="back left right top bottom"), {**carved("gilt_star", *CARD_STAR[:2], CARD_STAR[2], R4(CARD_STAR[3] - CARD_STAR[2]), f"{FZ} + 0.06"), "levels": [1, 2]},
+             *STAR,
              *[box(f"0.1 + {SIDE}", f"{TOP2} + 0.7", 0.1, [f"{s} * (fw_ / 2 - 0.05 + {SIDE} / 2)", -0.14, f"{FZ} - 0.09"], "front", MID, hide="bottom") for s in (1, -1)],
              # pilasters, their drops and capitals, the beam with its frieze
              *[q for s in (1, -1) for q in (box(0.34, f"{TOP2} + 0.14", 0.2, [f"{s} * {KX}", -0.14, f"{FZ} - 0.02"], "front", ALL, hide="top bottom"), box(0.42, 0.14, 0.28, [f"{s} * {KX}", 0.8, f"{FZ} - 0.02"], "gilt", MID), box(0.44, 0.2, 0.3, [f"{s} * {KX}", f"{TOP2} - 0.2", f"{FZ} - 0.02"], "gilt", [1, 2], hide="top"),
