@@ -365,7 +365,7 @@ def marble_windows(k, hw, n):
            picture("inlay_gable" if n == 2 else "inlay_gable_top", zone, head, at(up, 0.02), 4 * n, g),
            picture("window_twin" if n == 2 else "window_triple", f"2 * {hw}", f"{hs} + {hw}", at(foot, 0.03), 4 * n, g, levels=FROM_MID, colours="d"),
            prism(0.18, round_("0", "0", f"{hw} + 0.01"), at(foot, -0.24), "trim", NEAR, holes=[light(x) for x in xs] + [foil(f"{x} * {hw}", f"{hs} + {y} * {hw}", f"{q} * {hw}") for x, y, q in eyes], **many),
-           carved_arch(hw, f"1.17 * {hw} + 0.03", hs, 0.14, at(foot, 0.03), "trim", 9 if n == 2 else 13, **many),
+           carved_arch(hw, f"1.17 * {hw} + 0.03", hs, 0.14, at(foot, 0.03), "trim", 7 if n == 2 else 11, **many),
            arch_ring(f"1.16 * {hw} + 0.03", hs, f"0.055 * {hw} + 0.01", 0.05, at(foot, 0.015), "green", NEAR, foot=False, n=6, **many),
            # the breast of pierced stone at the foot
            prism(0.12, [[f"-1.02 * {hw}", 0], [f"1.02 * {hw}", 0], [f"1.02 * {hw}", rail], [f"-1.02 * {hw}", rail]], at(foot, 0.10), "trim", NEAR, holes=[eye(f"{q} * {hw}", f"0.5 * {rail}", f"min(0.38 * {rail}, 0.27 * {hw})") for q in (-0.66, 0, 0.66)], **many),
@@ -421,7 +421,7 @@ def marble_tower():
     n, y, C, ov = 14, lev(5), "(0.036 * h)", "cv"
     cw = f"((w + 2 * {ov}) / {n})"
     three = [(-0.40, 0.0), (-0.43, 0.18), (-0.36, 0.32), (-0.23, 0.33), (-0.17, 0.52), (0.0, 0.68)]
-    outline = lambda inner, foot, k, end: [[inner, f"-0.40 * {C}"], [foot, f"-0.40 * {C}"], [f"{0.28 * k:.3f} * {ov}", f"-0.26 * {C}"], [f"{0.55 * k:.3f} * {ov}", f"-0.12 * {C}"], [f"{0.64 * k:.3f} * {ov}", f"0.08 * {C}"], [end, f"0.30 * {C}"], [end, f"0.42 * {C}"], [inner, f"0.42 * {C}"]]
+    outline = lambda inner, foot, k, end: [[inner, f"-0.40 * {C}"], [foot, f"-0.40 * {C}"], [f"{0.28 * k:.3f} * {ov}", f"-0.26 * {C}"], [f"{0.62 * k:.3f} * {ov}", f"-0.02 * {C}"], [end, f"0.30 * {C}"], [end, f"0.42 * {C}"], [inner, f"0.42 * {C}"]]
     lean = f"atan2({ov}, 1.36 * {C})"
     row_ = [[f"({j - (n - 1) / 2} + {x}) * {cw}", f"{z} * {cw}"] for j in range(n) for x, z in three + [(-c, d) for c, d in three[-2::-1]]]
     out += [prism(0.34, [[f"-{n / 2} * {cw}", 0], *row_, [f"{n / 2} * {cw}", 0], [f"{n / 2} * {cw}", f"0.62 * {C}"], [f"-{n / 2} * {cw}", f"0.62 * {C}"]], on_face(0, f"{y} + 0.40 * {C}", f"w / 2 + {ov} - 0.17", "i * 90"), "trim", NEAR, count=4, turn=[0, "i * 90", 0]),

@@ -299,10 +299,42 @@ def arabesque():
     cool = dict(small=[("5", MILK, ROSE), ("6", MILK, SKY), ("5", SKY, MILK), ("5", ["#2f55a8"], MILK), ("bud", MILK, ROSE)], big=[("lotus", MILK, SKY), ("lotus", ["#2f55a8"], MILK), ("8", MILK, ROSE)], leaves=[["#2f55a8"], SKY, LEAFY, MILK])
     tilework("arabesque_rust", field(0.8, 0.8, 12, "#b57a38", 5, 6, 0.074, 4400, dense=2.0, loose=0.4, **cool).tiles(0.16, 0.09).im, size=(1024, 1024))
     honeycomb()
+    cell()
 
 
 RUST = ["#c27a38", "#ad6830", "#d08c42"]
 WARM = dict(small=[("5", MILK, ROSE), ("5", MILK, OCHRE), ("6", MILK, OCHRE), ("5", OCHRE, ROSE), ("5", OCHRE, MILK), ("bud", RUST, OCHRE), ("5", RUST, MILK), ("5", SKY, MILK)], big=[("lotus", OCHRE, RUST), ("lotus", RUST, OCHRE), ("8", MILK, OCHRE), ("8", OCHRE, ROSE), ("lotus", SKY, OCHRE)], leaves=[RUST, OCHRE, LEAFY, RUST, SKY])
+
+
+def cell():
+    """What one hollow cell of the half vault is painted with: a pointed arch, a line of straw and one of turquoise within its edge, a lobed medallion with a
+    flower in its middle, leaves and small flowers round it, the left half as the right one. The cell's net is laid on it from edge to edge (`points`)."""
+    n, k = 0.5, 4000
+    g, gold, deep = field(n, n, 71, "#34529a", 4, 4, 0.062, k, True, 2.6, 0.3, **WARM), field(n, n, 72, "#b9792f", 5, 5, 0.05, k, True), field(n, n, 73, "#23407f", 6, 6, 0.042, k, True)
+    c, low = n / 2, n * 0.56
+    drop = lambda f: [(c + 0.098 * f * math.sin(v) * (1 - 0.10 * abs(math.cos(4 * v))), low - 0.125 * f * math.cos(v) * (1 + 0.22 * max(0, math.cos(v)) ** 8) * (1 - 0.06 * abs(math.sin(4 * v)))) for v in np.linspace(0, 2 * math.pi, 121)[:-1]]
+    paste(g, gold, drop(1.0), w=0.0045)
+    paste(g, deep, drop(0.66), w=0.0035)
+    g.round_(c, low, 0.036, 10, OCHRE, ROSE)
+    g.round_(c, low, 0.022, 8, MILK, OCHRE)
+    for s in (-1, 1):
+        for q in (0.35, 0.95, 1.5):
+            g.leaf(c + s * 0.005, low - 0.036, 0.046, 0.016, -math.pi / 2 + s * q, SKY, 0.3 * s)
+        g.leaf(c, low - 0.150, 0.042, 0.018, -math.pi / 2 + s * 0.7, MILK, 0.4 * s)
+        g.leaf(c, low + 0.134, 0.042, 0.018, math.pi / 2 + s * 0.9, MILK, -0.4 * s)
+    g.im = mirrored(g.im)
+    arc = [((1 - (-0.945 + 1.945 * math.cos(math.radians(60.9 * u)))) ** 1.4, math.sin(math.radians(60.9 * u)) / math.sin(math.radians(60.9))) for u in (0, 0.3, 0.55, 0.78, 1)]
+    line = [(a / 2 * n, n * (1 - b)) for a, b in arc] + [(n - a / 2 * n, n * (1 - b)) for a, b in arc[-2::-1]]
+    y, x = (np.mgrid[0:g.h_, 0:g.w] + 0.5) / k
+    far = np.full(x.shape, 9.0)
+    for (x0, y0), (x1, y1) in zip(line, line[1:] + line[:1]):
+        u = np.clip(((x - x0) * (x1 - x0) + (y - y0) * (y1 - y0)) / ((x1 - x0) ** 2 + (y1 - y0) ** 2), 0, 1)
+        far = np.minimum(far, np.hypot(x - x0 - u * (x1 - x0), y - y0 - u * (y1 - y0)))
+    a = np.asarray(g.im, np.float32)
+    for middle, half, colour in ((0.036, 0.0035, (228, 218, 180)), (0.026, 0.0045, (72, 160, 160)), (0.010, 0.012, (214, 199, 142)), (0.0225, 0.0012, (16, 33, 79)), (0.0315, 0.0012, (16, 33, 79))):
+        m = np.clip((half - np.abs(far - middle)) * k + 0.5, 0, 1)[..., None]
+        a = a * (1 - m) + np.array(colour, np.float32) * m
+    tilework("arabesque_cell", Image.fromarray(np.uint8(np.clip(a, 0, 255))), size=(1024, 512))
 
 
 def honeycomb():

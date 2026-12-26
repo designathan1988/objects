@@ -742,6 +742,23 @@ null,
 "tile_m": 0.8,
 "normal": 0.5
 }
+],
+[
+"tile_cell",
+"wall_tile",
+"#ffffff",
+"arabesque_cell",
+0.24,
+0,
+"tile",
+[
+"Azulejo com medalhão, uma peça por célula",
+"Tile with a medallion, one piece to a cell"
+],
+{
+"tile_m": 0.5,
+"normal": 0.5
+}
 ]
 ]
 }

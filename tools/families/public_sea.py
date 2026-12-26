@@ -44,7 +44,7 @@ shark_ = lambda rows, m, lv=NEAR, n=8: fin([(x + sx(z), y, z, a, b, c) for x, y,
 
 def ridge(s, up):
     """One of the ridges that run along its flanks, half sunk in the body."""
-    rows = [flank(s, z, between(SPINE, z, 2) * up, 0.985) for z in (0.34, 0.24, 0.12, 0.0, -0.12, -0.22, -0.31)]
+    rows = [flank(s, z, between(SPINE, z, 2) * up, 1.004) for z in (0.34, 0.24, 0.12, 0.0, -0.12, -0.22, -0.31)]
     return body([(*q, 0.0045 * k, 0.0045 * k, 0.0045 * k) for q, k in zip(rows, (0.3, 1, 1.1, 1.1, 1, 0.8, 0.3))], "shark_skin", NEAR, 6, 2, hide=["bottom", "top"])
 
 
@@ -56,7 +56,7 @@ shark = [body([(sx(z), y, z, a, b, c * k) for (z, a, b, c, y), k in zip(SPINE, (
          *[shark_([(s * 0.03, -0.028, -0.155, 0.005, 0.02, 0.022), (s * 0.052, -0.052, -0.178, 0.002, 0.006, 0.008)], "shark_skin") for s in (1, -1)],
          *[rod(0.001, [flank(s, z, 0.044, 1.004), flank(s, z + 0.004, 0.018, 1.008), flank(s, z + 0.002, -0.016, 1.004)], "shark_gill", lv=NEAR, sides=3) for s in (1, -1) for z in (0.302, 0.286, 0.27, 0.254, 0.24)],
          rod(0.0016, [[R4(sx(z) + x), -0.003, z] for x, z in ((-0.123, 0.462), (-0.109, 0.494), (-0.083, 0.5035), (-0.04, 0.5055), (0.04, 0.5055), (0.083, 0.5035), (0.109, 0.494), (0.123, 0.462))], "shark_dark", lv=NEAR, sides=4),
-         *[body([(*q, 0.0048, 0.0048, 0.0048) for q in (flank(s, 0.438, 0.014, 0.985), flank(s, 0.4435, 0.014, 0.985))], "shark_dark", NEAR, 12, 1) for s in (1, -1)], *[ridge(s, up) for s in (1, -1) for up in (0.42, 0.76)]]
+         *[body([(*q, 0.0056, 0.0056, 0.0056) for q in (flank(s, 0.4365, 0.012, 1.012), flank(s, 0.4435, 0.012, 1.012))], "shark_dark", NEAR, 12, 1) for s in (1, -1)], *[ridge(s, up) for s in (1, -1) for up in (0.42, 0.76)]]
 
 
 # ------------------------------------------------------------------ a manta ray, one metre from wing to wing: wings that sweep back and curl up, two horns, a whip of a tail

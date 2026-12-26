@@ -36,10 +36,10 @@ def loops(at, turn, count, let):
     """The dressed block of an opening: a lancet window, or a slit with a cross; it fills the gap left in the wall. `at(out)`: its foot, so far before the wall."""
     block = [["-ow / 2 - 0.02", 0], ["ow / 2 + 0.02", 0], ["ow / 2 + 0.02", "oh"], ["-ow / 2 - 0.02", "oh"]]
     k = dict(let=let, count=count, turn=turn)
-    return [prism(0.22, block, at("-0.05"), "trim", MID, holes=[lifted(lancet(0.15, "oh - 0.60"), 0.22)], when="opening == 0", **k), prism(0.22, block, at("-0.05"), "trim", MID, holes=[lifted(cross(0.055, 0.24, "oh - 0.4"), 0.2)], when="opening == 1", **k),
-            prism(0.07, [["-0.27", 0.12], ["0.27", 0.12], *lifted(lancet(0.27, "oh - 0.60")[2:], 0.16)], at("0.09"), "trim", NEAR, holes=[lifted(lancet(0.20, "oh - 0.60"), 0.20)], when="opening == 0", **k),
+    return [prism(0.22, block, at("-0.095"), "trim", MID, holes=[lifted(lancet(0.15, "oh - 0.60"), 0.22)], when="opening == 0", **k), prism(0.22, block, at("-0.095"), "trim", MID, holes=[lifted(cross(0.055, 0.24, "oh - 0.4"), 0.2)], when="opening == 1", **k),
+            prism(0.07, [["-0.27", 0.12], ["0.27", 0.12], *lifted(lancet(0.27, "oh - 0.60")[2:], 0.16)], at("0.03"), "trim", NEAR, holes=[lifted(lancet(0.20, "oh - 0.60"), 0.20)], when="opening == 0", **k),
             box("ow + 0.4", "oh + 0.4", 0.03, lift_at(at("-0.5"), -0.2), "ebonised", MID, hide="left right top bottom back", **k),
-            box("ow + 0.02", 0.10, 0.34, lift_at(at("-0.08"), 0.1), "trim", NEAR, let=let, count=count, turn=turn, round=0.012)]
+            box("ow - 0.1", 0.08, 0.30, lift_at(at("-0.09"), 0.12), "trim", NEAR, let=let, count=count, turn=turn, round=0.012)]
 
 
 lift_at = lambda at, dy: [at[0], f"{at[1]} + {dy}", at[2]]
@@ -49,9 +49,9 @@ def spiral(cx, cz, top, turns):
     """A stair about its newel, `spt` steps to a storey, with a rail at its outer edge."""
     a = "360 / spt"
     wedge = [["0.03", "-0.09"], [f"rs * cos(0.56 * {a})", f"-rs * sin(0.56 * {a})"], ["rs", "0"], [f"rs * cos(0.56 * {a})", f"rs * sin(0.56 * {a})"], ["0.03", "0.09"]]
-    ang = f"(i + 0.5) * {a} + sa"
+    ang, ang2 = f"(i + 0.5) * {a} + sa", f"(2 * i + 0.5) * {a} + sa"
     return [prism(0.17, wedge, [cx, "fl + (i + 1) * rise - 0.085", cz], "trim", NEAR, count=f"spt * ({turns})", turn=[-90, ang, 0]), cyl(0.12, f"{top} - fl", [cx, "fl", cz], "trim", NEAR),
-            box(0.03, 0.92, 0.03, [f"({cx}) + (rs - 0.04) * cos({ang})", "fl + (i + 1) * rise", f"({cz}) - (rs - 0.04) * sin({ang})"], "iron_black", NEAR, count=f"spt * ({turns})", hide="top bottom"),
+            box(0.03, 0.92, 0.03, [f"({cx}) + (rs - 0.04) * cos({ang2})", "fl + (2 * i + 1) * rise", f"({cz}) - (rs - 0.04) * sin({ang2})"], "iron_black", NEAR, count=f"floor(spt * ({turns}) / 2)", hide="top bottom"),
             tube(0.02, [[f"(rs - 0.04) * cos({ang})", "0", f"-(rs - 0.04) * sin({ang})"], [f"(rs - 0.04) * cos({ang} + {a})", "rise", f"-(rs - 0.04) * sin({ang} + {a})"]], [cx, "fl + (i + 1) * rise + 0.92", cz], "iron_black", NEAR, count=f"spt * ({turns}) - 1", section="square")]
 
 
@@ -73,20 +73,20 @@ def round_tower():
     openings, half_ = "slits * (ns - 1)", "atan2(ow / 2, rb)"
     return [
         # the foot, open at the door; the wall with the door in it; over it one piece from opening to opening, and strips between the openings that stand above one another
-        sector([["w / 2", 0], ["w / 2", 0.5], [f"{Ry(1.05)} + 0.004", 1.05], ["rb - 0.4", 1.05], ["rb - 0.4", 0], ["w / 2", 0]], "180", "360 - 2 * da", "foot", MID, grain="x", fit=True),
+        sector([["rb + 0.2", 0], ["rb + 0.17", 0.8], [f"{Ry(1.0)} + 0.004", 0.97], ["rb - 0.4", 0.97], ["rb - 0.4", 0], ["rb + 0.2", 0]], "180", "360 - 2 * da", "foot", MID, grain="x", fit=True),
         sector(coursed(Ry(0), Ry("yd"), "ri", "0", "yd"), "180", "360 - 2 * da", "stone", MID, grain="x", fit=True),
         sector(coursed(Ry("yd"), Ry("yw"), "ri", "yd", "yw"), "(i + 0.5) * 360 / slits", f"360 / slits - 2 * {half_}", "stone", MID, count="slits", grain="x", fit=True),
         sector(coursed(Ry("y0"), Ry("y1"), "ri", "y0", "y1"), "a", f"2 * {half_}", "stone", MID, let=strip, count="slits * ns", grain="x", fit=True),
         loops(lambda out: polar(f"r + {out}", "a", "yo"), [0, "a", 0], openings, hole),
         prism(0.62, DOOR, [0, 0, "rb - 0.24"], "trim", MID, holes=[arch_line("0", "fl - 0.02", "dr", "dh", 12)]), arch_ring("dr + 0.02", "dh", 0.13, 0.09, [0, "fl", "rb + 0.10"], "trim", NEAR, foot=False, n=12),
-        cyl("rb", "yw", [0, 0, 0], "stone", FAR, top=Ry("yw"), grain="x"), cyl("w / 2", 0.9, [0, 0, 0], "foot", FAR, top="rb", grain="x"),
-        box(0.4, "oh * 0.66", 0.1, polar("r", "a", "yo + 0.2"), "ebonised", FAR, let=hole, count=openings, turn=[0, "a", 0], hide=flat_), box("2 * dr", "dh + 0.7 * dr", 0.1, [0, "fl", "w / 2 - 0.02"], "wood", FAR, hide=flat_)]
+        cyl("rb", "yw", [0, 0, 0], "stone", FAR, top=Ry("yw"), grain="x"), cyl("rb + 0.2", 0.9, [0, 0, 0], "foot", FAR, top="rb + 0.1", grain="x"),
+        box(0.4, "oh * 0.66", 0.1, polar("r", "a", "yo + 0.2"), "ebonised", FAR, let=hole, count=openings, turn=[0, "a", 0], hide=flat_), box("2 * dr", "dh + 0.7 * dr", 0.1, [0, "fl", "rb + 0.2"], "wood", FAR, hide=flat_)]
 
 
 def round_top():
     """String course, parapet and merlons on the round tower; corbels under them when they are asked for."""
     a, s = "i * 360 / nm", f"mw / rp * {RAD}"
-    return [lathe([["rt - 0.05", "yw - 0.52"], ["rt + 0.03", "yw - 0.52"], ["rp + 0.10", "yw - 0.36"], ["rp + 0.12", "yw - 0.29"], ["rp + 0.09", "yw - 0.22"], ["rp", "yw - 0.18"]], [0, 0, 0], "trim", MID, when="!corbels"),
+    return [lathe([["rt - 0.05", "yw - 0.44"], ["rt + 0.02", "yw - 0.44"], ["rp + 0.05", "yw - 0.32"], ["rp + 0.10", "yw - 0.29"], ["rp + 0.10", "yw - 0.24"], ["rp", "yw - 0.16"]], [0, 0, 0], "trim", MID, when="!corbels"),
             lathe(ring_wall("rp", "rp", f"rp - {PT}", "yw - 0.2", f"yw + {PH}"), [0, 0, 0], "stone", ALL, grain="x"), lathe(round_cap("rp - 0.02"), [0, f"yw + {PH} - 0.05", 0], "trim", MID),
             sector(ring_wall("rp", "rp", f"rp - {PT}", 0, worn()), a, s, "stone", ALL, y=f"yw + {PH} + 0.06", count="nm", grain="x"), sector(round_cap("rp"), a, f"(mw + 0.1) / rp * {RAD}", "trim", MID, y=f"yw + {PH} + 0.05 + {worn()}", count="nm"),
             prism(0.26, CORBEL, polar("rt", "i * 360 / nc", 0), "trim", MID, count="corbels ? nc : 0", turn=[0, "i * 360 / nc - 90", 0]), lathe(ring_wall("rp + 0.02", "rp + 0.02", "rt - 0.1", "yw - 0.5", "yw - 0.18"), [0, 0, 0], "trim", MID, when="corbels")]
@@ -96,10 +96,10 @@ def square_tower():
     band = dict(q="i % 4", k="floor(i / 4)", y0="k == 0 ? yd : k * fs + 0.34 * fs + oh", y1="k == ns - 1 ? yw : (k + 1) * fs + 0.34 * fs", lw="q % 2 == 0 ? 2 * rb : 2 * ri")
     slot = dict(e="ks + 1", f="floor(i / (4 * e)) + 1", q="floor(i / e) % 4", j="i % e", yo="f * fs + 0.34 * fs", lw="q % 2 == 0 ? 2 * rb : 2 * ri", sp="2 * rb / (ks + 1)", x0="j == 0 ? -lw / 2 : -rb + j * sp + ow / 2", x1="j == ks ? lw / 2 : -rb + (j + 1) * sp - ow / 2")
     hole = dict(f="floor(i / (4 * ks)) + 1", q="floor(i / ks) % 4", yo="f * fs + 0.34 * fs", u="-rb + (i % ks + 1) * 2 * rb / (ks + 1)")
-    e, W, wall_ = "(dr + 0.3)", "w / 2", dict(joined=True, grain="x")
+    e, W, wall_ = "(dr + 0.3)", "(rb + 0.2)", dict(joined=True, grain="x")
     openings = "4 * ks * (ns - 1)"
     return [
-        part("tube", "foot", MID, [0, 0, 0], points=[[0, 0], ["0", 0.5], ["-mar + 0.004", 1.05], ["-0.75", 1.05], ["-0.75", 0]], path=[[e, 0, W], [W, 0, W], [W, 0, f"-{W}"], [f"-{W}", 0, f"-{W}"], [f"-{W}", 0, W], [f"-{e}", 0, W]]),
+        part("tube", "foot", MID, [0, 0, 0], points=[[0, 0], ["-0.03", 0.8], ["-0.196", 0.97], ["-0.75", 0.97], ["-0.75", 0]], path=[[e, 0, W], [W, 0, W], [W, 0, f"-{W}"], [f"-{W}", 0, f"-{W}"], [f"-{W}", 0, W], [f"-{e}", 0, W]]),
         box("rb - dr - 0.3", "yd", "t_", ["(i == 0 ? -1 : 1) * (rb + dr + 0.3) / 2", 0, "rb - t_ / 2"], "stone", MID, count=2, hide="bottom", **wall_),
         box("i == 1 ? 2 * rb : 2 * ri", "yd", "t_", on_face(0, 0, "rb - t_ / 2", "(i + 1) * 90"), "stone", MID, count=3, turn=[0, "(i + 1) * 90", 0], hide="bottom", **wall_),
         box("lw", "y1 - y0", "t_", on_face(0, "y0", "rb - t_ / 2", "q * 90"), "stone", MID, let=band, count="4 * ns", turn=[0, "q * 90", 0], **wall_),
@@ -108,8 +108,8 @@ def square_tower():
         prism(0.62, DOOR, [0, 0, "rb - 0.24"], "trim", MID, holes=[arch_line("0", "fl - 0.02", "dr", "dh", 12)]), arch_ring("dr + 0.02", "dh", 0.13, 0.09, [0, "fl", "rb + 0.10"], "trim", NEAR, foot=False, n=12),
         # corner stones, long and short by turns
         box("j % 2 == 0 ? 0.62 : 0.40", "ch - 0.012", "j % 2 == 0 ? 0.40 : 0.62", ["(q % 2 == 0 ? -1 : 1) * (rb + 0.015 - (j % 2 == 0 ? 0.31 : 0.20))", "1.06 + j * ch", "(q < 2 ? 1 : -1) * (rb + 0.015 - (j % 2 == 0 ? 0.20 : 0.31))"], "trim", NEAR, let=dict(q="i % 4", j="floor(i / 4)", ch="(yw - 1.6) / nq"), count="4 * nq", hide="top bottom"),
-        box("2 * rb", "yw", "2 * rb", [0, 0, 0], "stone", FAR, hide="bottom", **wall_), box("w", 0.8, "w", [0, 0, 0], "foot", FAR, hide="bottom", **wall_),
-        box(0.4, "oh * 0.66", 0.1, on_face("u", "yo + 0.2", "rb", "q * 90"), "ebonised", FAR, let=hole, count=openings, turn=[0, "q * 90", 0], hide=flat_), box("2 * dr", "dh + 0.7 * dr", 0.1, [0, "fl", "w / 2 - 0.02"], "wood", FAR, hide=flat_)]
+        box("2 * rb", "yw", "2 * rb", [0, 0, 0], "stone", FAR, hide="bottom", **wall_), box("2 * rb + 0.4", 0.85, "2 * rb + 0.4", [0, 0, 0], "foot", FAR, hide="bottom", **wall_),
+        box(0.4, "oh * 0.66", 0.1, on_face("u", "yo + 0.2", "rb", "q * 90"), "ebonised", FAR, let=hole, count=openings, turn=[0, "q * 90", 0], hide=flat_), box("2 * dr", "dh + 0.7 * dr", 0.1, [0, "fl", "rb + 0.2"], "wood", FAR, hide=flat_)]
 
 
 def square_top():
@@ -136,15 +136,16 @@ def insides():
         prism(0.08, arch_line("0", "0.0", "dr - 0.012", "dh", 12), [0, "fl", "rb - 0.46"], "wood", MID, moves="door", grain="y"),
         box(0.01, "dh + 0.86 * sqrt(max(0.01, dr * dr - pow(abs(i - 2) * 0.33 * dr, 2))) - 0.04", 0.004, ["(i - 2) * 0.33 * dr", "fl + 0.02", "rb - 0.4185"], "ebonised", NEAR, count=5, moves="door", hide="back top bottom"),
         box("1.55 * dr", 0.075, 0.014, ["-0.2 * dr", "fl + (i == 0 ? 0.25 : 0.9) * dh", "rb - 0.412"], "iron_black", NEAR, count=2, moves="door", round=0.003), cyl(0.05, 0.03, ["0.66 * dr", "fl + 1.0", "rb - 0.405"], "iron_black", NEAR, moves="door", turn=[90, 0, 0]),
-        box("2 * dr + 0.9", "fl * 0.55", 0.45, [0, 0, "w / 2 + 0.2"], "trim", MID, round=0.02, hide="bottom")]
+        box("2 * dr + 0.9", "fl * 0.55", 0.45, [0, 0, "rb + 0.4"], "trim", MID, round=0.02, hide="bottom")]
 
 
 def turret():
     """The head of the stair: a small round house on the wall walk, open towards the middle, with a stone cap."""
     r, at = "(rs + 0.30)", dict(cx="xs", cz="zs")
     return [sector(ring_wall(r, r, "rs + 0.04", 0, 2.0), "ta", "280", "stone", MID, y="yw", grain="x", **at), lathe(ring_wall(r, r, "rs + 0.04", 2.0, 2.98), ["xs", "yw", "zs"], "stone", MID, grain="x"),
-            lathe([[f"{r} - 0.02", 2.84], [f"{r} + 0.10", 2.94], [f"{r} + 0.12", 3.02], [f"{r} + 0.09", 3.10], [f"{r} * 0.62", 3.34], ["0.12", 3.48], [0, 3.5]], ["xs", "yw", "zs"], "trim", MID),
-            cyl(r, 2.98, ["xs", "yw", "zs"], "stone", FAR), cyl(f"{r} + 0.1", 0.5, ["xs", "yw + 2.95", "zs"], "trim", FAR, top=0.1)]
+            lathe([[f"{r} - 0.02", 2.88], [f"{r} + 0.07", 2.96], [f"{r} + 0.07", 3.02], [f"{r} - 0.02", 3.07], [0.10, 3.46], [0, 3.5]], ["xs", "yw", "zs"], "trim", MID),
+            lathe([[0.34, 0], [0.34, 0.2], [0.27, 0.32], [0.27, 2.3], [0.36, 2.42], [0.36, 2.52], [0.29, 2.6], [0.29, 2.86], [0.34, 2.92], [0.34, 3.0], [0.18, 3.0], [0.18, 2.4], [0, 2.4]], polar("rp - 0.95", "ta - 70", "yw"), "trim", MID), cyl(0.3, 3.0, polar("rp - 0.95", "ta - 70", "yw"), "trim", FAR),
+            cyl(r, 2.98, ["xs", "yw", "zs"], "stone", FAR), cyl(f"{r} + 0.05", 0.5, ["xs", "yw + 2.95", "zs"], "trim", FAR, top=0.1)]
 
 
 def cone(y, re, square):
@@ -164,16 +165,16 @@ tower_round = recipe("tower_round", "Castle tower", M + "towers of 6 to 14 m acr
     [length("w", "Largura", "Width", 9.4, 4.6, 16, "r"), H_(19.5, 9, 40), choice("form", "Planta", "Plan", "round", ("round", "Redonda", "Round"), ("square", "Quadrada", "Square")),
      choice("top", "Topo", "Top", "battlements", ("battlements", "Ameias", "Battlements"), ("roof", "Telhado cônico", "Pointed roof"), ("both", "Ameias e telhado", "Battlements and roof")),
      choice("opening", "Aberturas", "Openings", "lancet", ("lancet", "Janelas estreitas", "Narrow windows"), ("cross", "Seteiras em cruz", "Slits with a cross")), count("slits", "Aberturas por andar", "Openings on each storey", 5, 3, 8, RO),
-     THICK(), SPACING(2.4, "top != 1"), switch("corbels", "Parapeito sobre mísulas", "Parapet on corbels", False, "top != 1"), switch("turret", "Torrinha da escada", "Stair turret", True, "top == 0"),
+     THICK(), SPACING(2.4, "top != 1"), switch("corbels", "Parapeito sobre mísulas", "Parapet on corbels", False, "top != 1"), switch("turret", "Torrinha da escada e chaminé", "Stair turret and chimney", True, "top == 0"),
      STONE("castle_green"), STONE("dressed_green", "Cantaria", "Dressed stone", "trim"), STONE("castle_wet", "Pedra do pé", "Stone of the foot", "foot"), stuff("tiles", "Telhas", "Tiles", "tile_plain_red", "roofing clay", "top > 0"), stuff("wood", "Porta e pisos", "Door and floors", "oak_smoked", "wood")],
     [when_(RO, round_tower()), when_(RO + " && top != 1", round_top()), when_(SQ, square_tower()), when_(SQ + " && top != 1", square_top()), insides(), when_("top == 0 && turret", turret()),
      when_("top == 1 && form == 0", [lathe([["rt - 0.05", "yw - 0.42"], ["rt + 0.02", "yw - 0.42"], ["rt + 0.12", "yw - 0.26"], ["rt + 0.24", "yw - 0.16"], ["rt + 0.24", "yw"], ["rt - 0.3", "yw"]], [0, 0, 0], "trim", MID), cone("yw", "rt + 0.42", False)]),
      when_("top == 1 && form == 1", [cornice("yw - 0.42", 0.42, 0.24, "rt", "rt", "trim"), cone("yw", "rt + 0.42", True)]),
      when_("top == 2 && form == 0", [lathe(ring_wall("rd", "rd", "rd - 0.4", "yw", "yw + 1.75"), [0, 0, 0], "stone", ALL, grain="x"), cone("yw + 1.7", "rd + 0.32", False)]),
      when_("top == 2 && form == 1", [box("2 * rd", 1.75, "2 * rd", [0, "yw", 0], "stone", ALL, joined=True, grain="x", hide="bottom top"), cone("yw + 1.7", "rd + 0.32", True)])],
-    dict(mar="corbels && top != 1 ? 0.52 : 0.3", rb="w / 2 - mar", fl="0.2", hr="top == 0 ? 1 : min(0.70 * w, 0.40 * h, h - 6.95)", above=f"top == 0 ? (turret ? 3.5 : {PH + MH * 1.03 + 0.24}) : top == 1 ? hr + 0.85 : hr + 2.55", yw="h - above",
+    dict(mar="corbels && top != 1 ? 0.5 : 0.2", rb="w / 2 - mar", fl="0.2", hr="top == 0 ? 1 : min(0.70 * w, 0.40 * h, h - 6.95)", above=f"top == 0 ? (turret ? 3.5 : {PH + MH * 1.03 + 0.24}) : top == 1 ? hr + 0.85 : hr + 2.55", yw="h - above",
          rt="form == 0 ? rb - 0.012 * yw : rb", rp="rt + (corbels ? 0.42 : 0.15)", t_="min(t, 0.36 * rb)", ri="rt - t_", ns="max(1, round(yw / 4.1))", fs="yw / ns", nfl="top == 1 ? ns - 1 : ns", dr="clamp(0.075 * w, 0.5, 0.75)", dh="1.55", yd="fl + dh + dr + 0.42", da="atan2(dr + 0.3, rb)",
-         ow="0.66", oh="clamp(0.42 * fs, 1.4, 1.95)", ks="w < 7.5 ? 1 : 2", nq="max(2, round((yw - 1.6) / 0.36))", nk="max(1, round(2 * rp / mp - 0.68))", nm="max(5, round(6.2832 * rp / mp))", mw="form == 0 ? 6.2832 * rp / nm * 0.68 : 2 * rp / (nk + 0.68) * 0.68", nc="max(12, round(6.2832 * rt / 0.72))", nd="ceil(nc / 4)",
+         ow="0.60", oh="clamp(0.42 * fs, 1.4, 1.95)", ks="w < 7.5 ? 1 : 2", nq="clamp(round((yw - 1.6) / 0.36), 2, 52)", nk="max(1, round(2 * rp / mp - 0.68))", nm="max(5, round(6.2832 * rp / mp))", mw="form == 0 ? 6.2832 * rp / nm * 0.68 : 2 * rp / (nk + 0.68) * 0.68", nc="max(12, round(6.2832 * rt / 0.72))", nd="ceil(nc / 4)",
          rs="clamp(0.36 * ri, 0.62, 1.05)", spt="max(12, round(fs / 0.2))", rise="(fs * nfl - fl) / max(1, spt * nfl)", ta="form == 1 ? 135 : 360 / slits * (floor(130 * slits / 360) + 0.5)", ds="form == 1 ? 1.4142 * (ri - rs - 0.03) : ri - rs - 0.03", xs="ds * sin(ta)", zs="ds * cos(ta)", sa="270 - ta", rd=f"max(ri + 0.05, rp - {PT} - 0.95)"),
     moving=[dict(id="door", name=two("Porta", "Door"), kind="hinge", axis=[0, 1, 0], at=["-dr", 0, "rb - 0.46"], open=95, seconds=1.6)],
     anchors=[anchor("door", "stand", [0, 0, "w / 2 + 0.6"], 180), anchor("walk", "stand", [0, "yw", "rt - 0.9"], 0, when="top != 1")],

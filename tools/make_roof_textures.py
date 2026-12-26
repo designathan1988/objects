@@ -260,6 +260,130 @@ def gilt_scroll():
     print(f"gilt_scroll: {mask.mean():.2f} of it gilt")
 
 
+GOLD, BROWN, RED = np.array([0.72, 0.4, 0.075]), np.array([0.13, 0.05, 0.012]), np.array([0.105, 0.011, 0.009])
+
+
+def gilding():
+    """Leaf gold on carved wood: shallow dents and strokes of the tool, brown where it lies deep."""
+    rng = np.random.default_rng(41)
+    height = 0.5 * noise(rng, 9, 9) + 0.35 * noise(rng, 23, 17) + 0.16 * noise(rng, 70, 40)
+    hollow = np.clip((-height - 0.35) / 0.8, 0, 1)
+    worn = np.clip((noise(rng, 14, 14) + 0.6 * noise(rng, 90, 90) - 1.15) / 0.4, 0, 1)
+    tone = np.ones((SIZE, SIZE, 3)) * (1 + 0.08 * noise(rng, 6, 6))[:, :, None]
+    tone = tone * (1 - hollow[:, :, None] * np.array([0.42, 0.56, 0.72])) * (1 - worn[:, :, None] * np.array([0.5, 0.66, 0.75]))
+    save("gilt_dents", tone, height, 9, 1 - 0.35 * hollow, 0.5 + 0.1 * noise(rng, 30, 30) + 0.25 * worn, 0.5)
+
+
+def carved(name, wide, high, middle, free, cap, seed, extra=None):
+    """One carved panel, mirrored about its middle: scrolls that grow out of a round thing at `middle` (x, y, radius) and get smaller towards the edges.
+    `free(x, y)`: how far a place is from the edge; `cap(d)`: how large a scroll may be at a distance from the middle. Metres."""
+    rng, big = np.random.default_rng(seed), SIZE * 2
+    paint = Image.new("L", (big, big), 0)
+    pen = ImageDraw.Draw(paint)
+    at = lambda pts: [((x / wide + 0.5) * big, (1 - y / high) * big) for x, y in pts]  # noqa: E731
+
+    def ribbon(line, wide_, both=True):
+        """A band with a round back and a dark line on either side."""
+        line = np.asarray(line, float)
+        way = np.gradient(line, axis=0)
+        way /= np.linalg.norm(way, axis=1, keepdims=True) + 1e-9
+        side = np.stack([-way[:, 1], way[:, 0]], 1) * np.asarray(wide_)[:, None] / 2
+        for hand in ((1, -1) if both else (1,)):
+            for share, value in ((1.0, 90), (0.8, 160), (0.58, 205), (0.36, 235), (0.16, 255)):
+                q = [(hand * x, y) for x, y in [*(line + side * share), *(line - side * share)[::-1]]]
+                pen.polygon(at(q), fill=value)
+
+    def leaf(foot, way, bend, long, wide_, both=True):
+        k = np.linspace(0, 1, 14)
+        ribbon(np.stack([foot[0] + long * np.cumsum(np.cos(way + bend * k)) / 14, foot[1] + long * np.cumsum(np.sin(way + bend * k)) / 14], 1), wide_ * np.sin(np.pi * np.clip(0.2 + 0.8 * k, 0, 1)) ** 0.75 + 0.002, both)
+
+    def knob(x, y, r, both=True):
+        for hand in ((1, -1) if both else (1,)):
+            for share, value in ((1.0, 90), (0.86, 170), (0.65, 215), (0.4, 245), (0.2, 255)):
+                pen.polygon(at([(hand * x + r * share * np.cos(a), y + r * share * np.sin(a)) for a in np.linspace(0, 6.283, 26)[:-1]]), fill=value)
+    x, y = np.meshgrid(np.linspace(0, wide / 2, 220), np.linspace(0, high, 200))
+    room = np.minimum(free(x, y), np.hypot(x - middle[0], y - middle[1]) - middle[2])
+    room = np.minimum(room, x + 0.0)
+    far, placed = np.hypot(x - middle[0], y - middle[1]) - middle[2], []
+    while len(placed) < 170:
+        r = np.minimum(room, cap(far))
+        k = np.unravel_index(np.argmax(r - 0.05 * far * (r > 0.08)), r.shape)
+        if r[k] < 0.032:
+            break
+        placed.append((x[k], y[k], r[k]))
+        room = np.minimum(room, np.hypot(x - x[k], y - y[k]) - r[k])
+    hands = []
+    for n, (cx, cy, r) in enumerate(placed):
+        near = min(range(n), key=lambda o: np.hypot(cx - placed[o][0], cy - placed[o][1]) - placed[o][2] - r, default=None)
+        mother = placed[near] if near is not None and np.hypot(cx - placed[near][0], cy - placed[near][1]) - placed[near][2] < np.hypot(cx - middle[0], cy - middle[1]) - middle[2] else (*middle[:2], middle[2])
+        hand = -hands[near] if near is not None and mother is placed[near] else (1 if cy > middle[1] else -1)
+        hands.append(hand)
+        a0 = np.arctan2(mother[1] - cy, mother[0] - cx)
+        if r < 0.075:  # what is left between the scrolls is filled with leaves that point away from where they grow
+            for turn, long in ((0, 2.3), (0.75, 1.7), (-0.75, 1.7)):
+                leaf((cx + r * np.cos(a0), cy + r * np.sin(a0)), a0 + np.pi + turn, -turn * 0.8, r * long, r * 0.85)
+            continue
+        t = np.linspace(0, 1, 60)
+        ang, out = a0 + hand * 9.6 * t, r * (0.94 - 0.7 * t ** 0.85)
+        for k in range(9):  # flames on the outer side, laid along the scroll
+            s = 0.03 + 0.072 * k
+            a, d = a0 + hand * 9.6 * s, r * (0.94 - 0.7 * s ** 0.85)
+            leaf((cx + d * np.cos(a), cy + d * np.sin(a)), a + hand * 0.55, hand * 1.25, r * (0.62 - 0.03 * k) * rng.uniform(0.9, 1.1), r * 0.24)
+        ribbon(np.stack([cx + out * np.cos(ang), cy + out * np.sin(ang)], 1), r * (0.27 - 0.1 * t))
+        for k in range(5):
+            s = 0.16 + 0.12 * k
+            a, d = a0 + hand * 9.6 * s, r * (0.94 - 0.7 * s ** 0.85)
+            leaf((cx + d * np.cos(a), cy + d * np.sin(a)), a + np.pi - hand * 0.9, hand * 0.9, r * 0.3, r * 0.14)
+        knob(cx, cy, r * 0.2)
+    if extra:
+        extra(ribbon, leaf, knob)
+    height = np.asarray(paint.resize((SIZE, SIZE), Image.LANCZOS)) / 255.0
+    f = np.fft.fftfreq(SIZE)
+    soft = lambda a, w: np.real(np.fft.ifft2(np.fft.fft2(a) * np.exp(-2 * (np.pi * w) ** 2 * (f[:, None] ** 2 + f[None, :] ** 2))))  # noqa: E731
+    gilt = np.clip((height - 0.2) / 0.12, 0, 1)
+    lit = np.clip((height - 0.36) / 0.42, 0, 1) ** 1.2
+    shade = np.clip(0.3 + 1.1 * (soft(height, 2) - 0.75 * soft(height, 9) + 0.2), 0.25, 1)
+    tone = (1 - gilt)[:, :, None] * RED * shade[:, :, None] + gilt[:, :, None] * (BROWN + (GOLD - BROWN) * lit[:, :, None]) * (1 + 0.06 * noise(rng, 30, 30))[:, :, None]
+    relief = soft(height, 1.2)
+    dx, dy = (np.roll(relief, -1, 1) - np.roll(relief, 1, 1)) * 4.5, (np.roll(relief, -1, 0) - np.roll(relief, 1, 0)) * 4.5
+    n = np.dstack([-dx, dy, np.ones_like(height)])
+    n = n / np.linalg.norm(n, axis=2, keepdims=True) * 0.5 + 0.5
+    for tag, a in (("colour", srgb(np.clip(tone, 0, 1))), ("normal", n), ("orm", np.dstack([shade, np.where(gilt > 0.5, 0.5, 1.0), gilt]))):
+        Image.fromarray(np.uint8(np.clip(a, 0, 1) * 255 + 0.5)).save(os.path.join(OUT, f"{name}_{tag}.jpg"), quality=92)
+    print(f"{name}: {len(placed)} scrolls and leaves a side, {(height > 0.3).mean():.2f} of the picture gilt")
+
+
+def gables():
+    # above: a triangle 4.5 m wide and 3 m high; the wheel stands at 0.36 of the height (tools/families/roofs_world.py)
+    slope = np.hypot(4.5 / 2, 3.0)
+    ring = lambda r, w: lambda ribbon: ribbon([(r * np.cos(a), 1.08 + r * np.sin(a)) for a in np.linspace(0, 6.3, 90)], np.full(90, w), False)  # noqa: E731
+
+    def round_wheel(ribbon, leaf, knob):
+        ring(0.6, 0.075)(ribbon)
+        ring(0.5, 0.05)(ribbon)
+        for a in np.linspace(0, 2 * np.pi, 37)[:-1]:
+            knob(0.55 * np.cos(a), 1.08 + 0.55 * np.sin(a), 0.022, False)
+        for a in np.linspace(0, 2 * np.pi, 21)[:-1]:  # small flames round the ring
+            leaf((0.63 * np.cos(a), 1.08 + 0.63 * np.sin(a)), a, 0.5, 0.13, 0.07, False)
+        for r, y in ((0.11, 1.9), (0.08, 2.12), (0.055, 2.28)):  # and a bud above it on the axis
+            for turn in (-0.9, -0.45, 0, 0.45, 0.9):
+                leaf((0, y - r), np.pi / 2 + turn, -turn, r * 2.4, r * 0.8, False)
+    carved("gable_upper", 4.5, 3.0, (0, 1.08, 0.66), lambda x, y: np.minimum(y - 0.05, ((4.5 / 2 - x) * 3.0 - y * 4.5 / 2) / slope - 0.05), lambda d: np.clip(0.4 - 0.13 * d, 0.06, 0.4), 42, round_wheel)
+
+    def lower(ribbon, leaf, knob):
+        for k in range(10, 0, -1):  # a flower in the middle: three rounds of petals
+            for r, n, w in ((0.5, 16, 0.15), (0.34, 12, 0.13), (0.2, 8, 0.12)):
+                if k == {0.5: 10, 0.34: 6, 0.2: 2}[r]:
+                    for a in np.linspace(0, 2 * np.pi, n + 1)[:-1]:
+                        leaf((0.05 * np.cos(a), 1.2 + 0.05 * np.sin(a)), a, 0.25, r, w, False)
+        knob(0, 1.2, 0.09, False)
+        for x in np.arange(0.11, 3.4, 0.22):  # leaves that hang in a row under the string
+            leaf((x, 2.7), -np.pi / 2, 0, 0.34, 0.17)
+            leaf((x + 0.11, 2.7), -np.pi / 2, 0, 0.2, 0.1)
+        ribbon([(x, 0.04) for x in np.linspace(-3.4, 3.4, 40)], np.full(40, 0.06), False)
+    carved("gable_lower", 6.8, 2.7, (0, 1.2, 0.54), lambda x, y: np.minimum(np.minimum(y - 0.1, 2.36 - y), 3.36 - x), lambda d: np.clip(0.52 - 0.115 * d, 0.07, 0.52), 43, lower)
+
+
 def main():
     rng = np.random.default_rng(27)
     v, u = np.meshgrid(np.arange(SIZE) / SIZE, np.arange(SIZE) / SIZE, indexing="ij")
@@ -299,3 +423,5 @@ if __name__ == "__main__":
     palm_fringe()
     reed_ends()
     gilt_scroll()
+    gilding()
+    gables()
