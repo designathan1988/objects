@@ -56,7 +56,9 @@ def fiddle(L, deep, neck, curves, arch, wood="varnish_", face="varnish_top", fin
         s, y, z = 1 if q % 2 else -1, N + (0.035 + 0.026 * q) * k, deep / 2 - (0.002 + 0.006 * q) * k
         out.append(along_([(s * 0.01 * k, y, z), (s * 0.05 * k, y, z), (s * 0.075 * k, y, z)], [[0.005 * k, 0.005 * k], [0.006 * k, 0.006 * k], [0.013 * k, 0.005 * k]], "ebony_"))
     out.append(rod(R4(0.006 * k ** 0.5), [[0, R4(-0.11 * k ** 0.5), 0], [0, 0.01, 0]], "steel_brushed", lv=NEAR))
-    out.append(prism(R4(deep + 0.02), acw_([(R4(x * L), R4(y * L)) for x, y in ((-0.12, 0), (0.12, 0), (0.29, 0.2), (0.17, 0.48), (0.23, 0.7), (0.04, 1), (-0.04, 1), (-0.23, 0.7), (-0.17, 0.48), (-0.29, 0.2))]), [0, 0, 0], wood, MIDONLY))
+    half = [(half_width(curves, y), y) for y in (0.012, 0.075, 0.19, 0.345, 0.5, 0.62, 0.76, 0.9)] + [(0.04, 1.0)]
+    seen = acw_([(R4(s * x * L), R4(y * L)) for s, side in ((1, half), (-1, half[::-1])) for x, y in side])
+    out += [prism(R4(deep + 0.02), seen, [0, 0, 0], wood, MIDONLY), prism(0.012, seen, [0, 0, R4(deep / 2 + 0.012)], face, MIDONLY)]
     out.append(rod(R4(0.02 * k), [[0, R4(L * 0.98), 0], [0, R4(N + 0.18 * k), R4(deep / 2)]], "ebony_", lv=MIDONLY))
     return out
 

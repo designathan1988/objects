@@ -447,7 +447,7 @@ def flower():
     net = lambda shares, across: [[f"{num(c * t)} * ft * {reach(c)}" if c * t else "0", f"y0 + {num(t * t)} * {steep(c)} * {reach(c)} * {reach(c)}" if t else "y0", f"{num(t)} * {reach(c)}" if t else "0"] for t in shares for c in across]
     whole = dict(count="lobes", turn=[0, "360 * i / lobes", 0])
     return [[shell(len(across), net(shares, across), "thick", [0, 0, 0], m, lv, steps=st, grain=g, hide=h + " left right bottom", **whole) for m, h, g in (("under", "back top", "y"), ("concrete", "front", None))]
-            for lv, st, shares, across in ((MID, 4, (0, 0.3, 0.6, 0.84, 1), ROUND), (FAR, 1, (0, 0.5, 1), ROUND[::2]))] + [
+            for lv, st, shares, across in ((MID, 4, (0, 0.3, 0.6, 0.84, 1), ROUND), (FAR, 1, (0, 0.5, 1), ROUND))] + [
             box("0.8 * fs", 0.13, "0.95 * fs", ["ff * sin(o)", -0.03, "ff * cos(o)"], "concrete", ALL, let=dict(o="360 * (i + 0.5) / lobes"), count="lobes", turn=[0, "o", 0], round=0.02)]
 
 

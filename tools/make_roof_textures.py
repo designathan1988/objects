@@ -123,8 +123,8 @@ def palm_fringe():
     solid = top > -8
     beside = np.maximum.reduce([np.roll(top, k, 1) for k in (-2, -1, 1, 2)])
     tone = tone * (1 - 0.6 * np.clip((beside - top - 0.15) / 0.7, 0, 1))
-    tone = np.where(solid, tone * 0.43 / tone[solid].mean(), 0.25)
-    rgba = np.dstack([srgb(np.clip(tone[:, :, None] * (1.1, 1.0, 0.86), 0.01, 0.99)), solid * 1.0])
+    tone = np.where(solid, tone * 0.47 / tone[solid].mean(), 0.25)
+    rgba = np.dstack([srgb(np.clip(tone[:, :, None] * (1.05, 1.0, 0.92), 0.01, 0.99)), solid * 1.0])
     Image.fromarray(np.uint8(rgba * 255 + 0.5), "RGBA").save(os.path.join(OUT, "card_palm_fringe.png"), optimize=True)
     print(f"card_palm_fringe: {solid.mean():.2f} of it covered")
 
