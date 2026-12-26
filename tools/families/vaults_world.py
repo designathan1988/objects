@@ -55,16 +55,23 @@ def web(levels, kind, **k):
     return out
 
 
-def sheets(levels, shares):
-    """The webs from farther off: each one bent sheet between the arch and the middle, its rows at these shares of the way out; one seen from below, one from above."""
+def sheets(levels, shares, across, sides, half=("wx", "wz"), **k):
+    """The webs from farther off: each one bent sheet from the arch to the middle of the bay, its rows at these shares of the way out. Two that meet have the same points along their
+    crease and end in the same point in the middle, so nothing gapes. `sides`: seen from below ("back" is hidden), from above, or both. `half`: half a bay each way; without
+    arches between them (far) the webs reach the middle of the column."""
     out = []
-    for h, m, more in (("back", None, ""), ("front", "mortar_rough", " + tw - 0.02")):
-        for f, (a, b) in enumerate((("wx", "wz"), ("wz", "wx"))):
+    for h, m, more in sides:
+        for f, (a, b) in enumerate((half, half[::-1])):
             a_, b_, r_ = (f"({q}{more})" if more else q for q in (a, b, "ri"))
-            net = [[times(a_, -s * v), f"spring + {times(r_, math.sqrt(max(0, 1 - (s * v) ** 2)))} - {times('sag', 1 - v)}", f"{num(v)} * {b_}" + (" + off + lap" if v == 1 and not more else " + lap" if v == 1 else "")] for v in shares for s in (-1, -0.72, 0, 0.72, 1)]
+            z = lambda v, s: "0" if not v else times(b_, v) + (" + off + lap" if v == 1 and abs(s) < 1 and half[0] == "wx" else "")
+            net = [[times(a_, -s * v), f"spring + {times(r_, math.sqrt(max(0, 1 - (s * v) ** 2)))} - {times('sag', 1 - v)}", z(v, s)] for v in shares for s in across]
             for mat, c in ((m, None),) if m else (("web", "webs == 0"), ("courses", "webs == 1")):
-                out.append(shell(5, net, "tw" if not more else 0.02, ["-gx + px * (b % nx + 0.5)", 0, "-gz + pz * (floor(b / nx) + 0.5)"], mat, levels, let=dict(b="floor(i / 2)"), count="2 * nx * nz", turn=[0, f"{90 * f} + 180 * (i % 2)", 0], hide=h + " left right top" + ("" if h == "back" and levels != FAR else " bottom"), steps=1, when=c))
+                out.append(shell(len(across), net, 0.02, ["-gx + px * (b % nx + 0.5)", 0, "-gz + pz * (floor(b / nx) + 0.5)"], mat, levels, let=dict(b="floor(i / 2)"), count="2 * nx * nz", turn=[0, f"{90 * f} + 180 * (i % 2)", 0], hide=h + " left right top bottom", steps=1, when=c, **k))
     return out
+
+
+BELOW, ABOVE = ("back", None, ""), ("front", "mortar_rough", " + tw - 0.02")
+FEW, MORE = (-1, -0.72, 0, 0.72, 1), tuple(num_ * way for way, many in ((-1, (1, 0.86603, 0.5)), (1, (0, 0.5, 0.86603, 1))) for num_ in many)
 
 
 def spot(along, g, l):
@@ -78,22 +85,22 @@ def arch(along, levels, width, d_out, d_in, m, steps, out=1, **k):
     return prism(width, ring(f"({h} + {d_out})", f"(ri + {d_out})", f"{num(out)} * ({h} - {d_in})", f"{num(out)} * (ri - {d_in})", "0", "180", steps), spot(along, "g", "l"), m, levels, let=dict(g=f"i % {a}", l=f"floor(i / {a})"), count=f"{a} * ({b} + 1)", turn=[0, turn, 0], **k)
 
 
-def voussoirs(along, m, levels, width, proud, share, **k):
+def voussoirs(along, m, levels, width, **k):
     """The same arches stone by stone, an odd number of them, all of one width; each lies a hair higher or lower than its neighbours."""
     h, a, b, turn = GRID[along]
     ns = "s" + along + "_"
-    let = dict(s=f"i % {ns}" if share == 1 else f"2 * (i % {share}) + 1", q=f"floor(i / {ns if share == 1 else share})", g=f"q % {a}", l=f"floor(q / {a})", a0=f"180 * s / {ns} + gap", a1=f"180 * (s + 1) / {ns} - gap", am="(a0 + a1) / 2", e="1 - cos((a1 - a0) / 2)", own="0.007 * (rand(i * 7 + 3) - 0.5)")
-    ox, oy, ix, iy = f"({h} + 0.03)", "(ri + 0.03)", f"({h} - ad - {proud} + own)", f"(ri - ad - {proud} + own)"
-    bow = lambda x, y: f"e * sqrt(pow({x} * abs(cos(am)), 2) + pow({y} * sin(am), 2))"
-    pts = [[f"{ox} * cos(a0)", f"{oy} * sin(a0)"], [f"{ox} * cos(a1)", f"{oy} * sin(a1)"], [f"{ix} * cos(a1)", f"{iy} * sin(a1)", 0, f"-({bow(ix, iy)})"], [f"{ix} * cos(a0)", f"{iy} * sin(a0)"]]
-    return prism(f"{width} + 2 * {proud} - 0.006 * rand(i * 5 + 1)", pts, spot(along, "g", "l"), m, levels, let=let, turn=[0, turn, 0], **k)
+    let = dict(s=f"i % {ns}", q=f"floor(i / {ns})", g=f"q % {a}", l=f"floor(q / {a})", a0=f"180 * s / {ns} + gap", a1=f"180 * (s + 1) / {ns} - gap", am="(a0 + a1) / 2", e="1 - cos((a1 - a0) / 2)", own="0.007 * (rand(i * 7 + 3) - 0.5)")
+    ox, oy, ix, iy = f"({h} + 0.03)", "(ri + 0.03)", f"({h} - ad + own)", "(ri - ad + own)"
+    bow = f"e * sqrt(pow({ix} * abs(cos(am)), 2) + pow({iy} * sin(am), 2))"
+    pts = [[f"{ox} * cos(a0)", f"{oy} * sin(a0)"], [f"{ox} * cos(a1)", f"{oy} * sin(a1)"], [f"{ix} * cos(a1)", f"{iy} * sin(a1)", 0, f"-({bow})"], [f"{ix} * cos(a0)", f"{iy} * sin(a0)"]]
+    return prism(f"{width} - 0.006 * rand(i * 5 + 1)", pts, spot(along, "g", "l"), m, levels, let=let, turn=[0, turn, 0], **k)
 
 
-def comb(along, m, levels, width, **k):
-    """The stones of the second kind of a whole arch in one part, eight of them, joined by a hair along its back: for halls with very many arches."""
+def comb(along, m, levels, width, stones, **k):
+    """The stones of the second kind of a whole arch in one part, every other one of `stones`, joined by a hair along its back: for halls with very many arches, and from farther off."""
     h, a, b, turn = GRID[along]
-    p = lambda j, q: [f"({h} {q}) * {num(cos(180 * j / 17))}", f"(ri {q}) * {num(sin(180 * j / 17))}"]
-    pts = [p(j * 17 / 10, "+ 0.05") for j in range(11)] + [p(j, "- ad - 0.003" if s % 2 else "+ 0.02") for s in range(16, -1, -1) for j in (s + 1, s)]
+    p = lambda j, q: [f"({h} {q}) * {num(cos(180 * j / stones))}", f"(ri {q}) * {num(sin(180 * j / stones))}"]
+    pts = [p(j * stones / 8, "+ 0.1") for j in range(9)] + [p(j, "- ad - 0.003" if s % 2 else "+ 0.02") for s in range(stones - 1, -1, -1) for j in (s + 1, s)]
     return prism(f"{width} + 0.005", pts, spot(along, "g", "l"), m, levels, let=dict(g=f"i % {a}", l=f"floor(i / {a})"), turn=[0, turn, 0], **k)
 
 
@@ -133,12 +140,13 @@ def column_grid():
         box("2 * ab - 0.3 * ab0", "si", "2 * ab - 0.3 * ab0", at("spring - 0.4 * ab0 - si"), "carving", MID, taper=0.9, hide="top", when=f"{COLUMN} && cap == 0", **k),
         box("2 * ab - 0.36 * ab0", "si", "2 * ab - 0.36 * ab0", at("spring - 0.4 * ab0 - si"), "stone", MID, round=0.02, hide="top", when=f"{PIER} || {COLUMN} && cap == 1", **k),
         capital(at("yn"), "ca", "rc * 1.04", "ch", n, let(4)),
-        box("2 * ca", "ch + 0.01", "2 * ca", at("yn"), "stone", FROM_MID, taper=0.66, when=COLUMN, **k),
+        [box("2 * ca", "ch + 0.01", "2 * ca", at("yn"), m, [1, 1], taper=0.68, when=f"{COLUMN} && cap == {q}", **k) for q, m in enumerate(("carving", "stone"))],
+        # from farther off a plain round shaft from the ground right into the springing
+        skin([[0, 0, 0], [0, "yn", 0], [0, "spring + 0.1 * ri", 0]], [["1.1 * rc", "1.1 * rc"], ["1.02 * rc", "1.02 * rc"], ["0.62 * aw", "0.62 * aw"]], at("0"), "stone", FROM_MID, steps=1, around=19, hide="top bottom", when=COLUMN, **k),
         skin(*rings("yn - 0.34 * rc", ((0, 1.03), (0.2, 1.2), (0.4, 1.03))), at("0"), "stone", NEAR, steps=2, around=16, hide="top bottom", when=COLUMN, **k),
-        skin([[0, "1.3 * rc", 0], [0, "yn", 0]], [["1.04 * rc", "1.04 * rc"], ["rc", "rc"]], at("0"), "stone", ALL, steps=1, around=20, hide="top bottom", when=f"{COLUMN} && !({twisted})", **k),
-        skin([[0, "1.3 * rc", 0], [0, "0.5 * (yn + 1.3 * rc)", 0], [0, "yn", 0]], [["1.12 * rc", "1.12 * rc", 0, 0.24], ["1.1 * rc", "1.1 * rc", 0, 0.24], ["1.08 * rc", "1.08 * rc", 0, 0.24]], at("0"), "stone", ALL, steps=8, folds=6, twist="min(380, 36 * (yn - 1.3 * rc) / rc)", around=24, hide="top bottom", when=twisted, **k),
-        skin(*rings("0", ((0.62, 1.36), (0.84, 1.5), (1.06, 1.2), (1.27, 1.26), (1.42, 1.02))), at("0"), "stone", NEAR, steps=2, around=16, hide="top bottom", when=COLUMN, **k),
-        skin(*rings("0", ((0.62, 1.5), (1.42, 1.05))), at("0"), "stone", [1, 1], steps=1, around=12, hide="top bottom", when=COLUMN, **k),
+        skin([[0, "1.3 * rc", 0], [0, "yn", 0]], [["1.04 * rc", "1.04 * rc"], ["rc", "rc"]], at("0"), "stone", NEAR, steps=1, around=20, hide="top bottom", when=f"{COLUMN} && !({twisted})", **k),
+        skin([[0, "1.3 * rc", 0], [0, "0.5 * (yn + 1.3 * rc)", 0], [0, "yn", 0]], [["1.12 * rc", "1.12 * rc", 0, 0.24], ["1.1 * rc", "1.1 * rc", 0, 0.24], ["1.08 * rc", "1.08 * rc", 0, 0.24]], at("0"), "stone", NEAR, steps=8, folds=6, twist="min(380, 36 * (yn - 1.3 * rc) / rc)", around=24, hide="top bottom", when=twisted, **k),
+        skin(*rings("0", ((0.62, 1.36), (0.84, 1.5), (1.06, 1.2), (1.27, 1.26), (1.42, 1.02))), at("0"), "stone", MID, steps=2, around=16, hide="top bottom", when=COLUMN, **k),
         box("3.1 * rc", "0.34 * rc", "3.1 * rc", at("0.32 * rc"), "stone", MID, when=COLUMN, **k), box("3.7 * rc", "0.34 * rc", "3.7 * rc", at("0"), "stone", MID, round=0.012, when=COLUMN, **k),
         # pier
         box("aw", "spring - 0.4 * ab0", "aw", at("0"), "stone", ALL, round=0.012, hide="top bottom", when=PIER, **k), box("aw + 0.16", 0.34, "aw + 0.16", at("0"), "stone", MID, round=0.02, when=PIER, **k), box("aw + 0.07", 0.42, "aw + 0.07", at("0"), "stone", NEAR, round=0.02, when=PIER, **k)]
@@ -149,7 +157,7 @@ def spandrel(w, many, turn, at, less, levels, angles):
     side = [(num(1 - cos(a)), num(sin(a))) for a in angles]
     end, o = f"(arches < 2 ? (as_ - {less}) / 2 : 0.02)", "(arches < 2 ? 0.008 : 0.55 * tw)"
     x, y = lambda c: f"off + {w} * {c} - {o} * (1 - {c})", lambda q: f"(ri + {o}) * {q}"
-    last = len(side) - 1
+    last = max(1, len(side) - 1)
     left = [[f"k > 0 ? -1 * ({x(c)}) : -({end})", y(q) if n < last else f"k > 0 ? {y(q)} : 0.003"] for n, (c, q) in enumerate(side)]
     right = [[f"k < {many} ? {x(c)} : {end}", y(q) if n < last else f"k < {many} ? {y(q)} : 0.003"] for n, (c, q) in enumerate(side)]
     return prism(f"arches < 2 ? as_ - {less} : 0.12", left + [[f"k > 0 ? -1 * off - 0.004 : -0.9 * ({end})", 0.002], [f"k < {many} ? off + 0.004 : 0.9 * ({end})", 0.002]] + right[::-1], at, "web", levels, let=dict(k="floor(i / 2)"), count=f"2 * ({many} + 1)", turn=[0, turn, 0])
@@ -187,14 +195,15 @@ vault_groin = recipe("vault_groin", "Groin vault", M + "crypts and aisles with b
      choice("cap", "Capitel", "Capital", "leaves", ("leaves", "Folhas entalhadas", "Carved leaves"), ("cube", "Cubo liso", "Plain cube"), when=COLUMN), switch("lamp", "Luminárias pendentes", "Hanging lamps", False),
      WEB("vault_plaster_old", "Reboco", "Plaster"), stuff("courses", "Pedra dos panos", "Stone of the webs", "vault_stone_gold", "masonry stone", "webs == 1"), STONE("worn_stone_brown", "Arcos e colunas", "Arches and columns"), STONE("worn_stone_red", "Segunda pedra", "Second stone", "second", "arches == 1"), stuff("carving", "Pedra entalhada", "Carved stone", "carved_brown", "carved stone", f"{COLUMN} && cap == 0")],
     [[web(NEAR, s, steps=2) for s in ("plaster", "stones", "back")],
-     [sheets([1, 1], (1, 0.92, 0.7, 0.36, 0.01)), sheets(FAR, (1, 0.02))],
+     # farther off: the same points with straight pieces between them, seen from below; larger sheets from above, and for both beyond
+     [[web([1, 1], s, steps=1) for s in ("plaster", "stones")], sheets([1, 1], (1, 0.8, 0.45, 0), MORE, [ABOVE]), sheets(FAR, (1, 0.62, 0), FEW, [ABOVE], ("hx", "hz"), flat=True),
+      on("nx * nz < 11", sheets(FAR, (1, 0.62, 0), FEW, [BELOW], ("hx", "hz"), flat=True)), on("nx * nz > 10", sheets(FAR, (1, 0), FEW, [BELOW], ("hx", "hz"), flat=True))],
      on(ARCHES, [[arch(a, lv, "as_ - 0.02", "0.03", "(ad - 0.012)", "stone", st, o, when=c.replace("LAST", dict(x="nz", z="nx")[a]) if c else None) for a in "xz"
-          for lv, st, o, c in ((NEAR, 8, 1 / cos(11.25), None), ([1, 1], 12, 1, "!many"), ([1, 1], 7, 1, "many"), (FAR, 3, 1, "l == 0 || l == LAST"))],
-         [voussoirs(a, ["stone", "second"], NEAR, "as_", "0", 1, pick="arches == 1 ? s % 2 : 0", count=f"many ? 0 : {c}", round=0.01) for a, c in (("x", "nx * (nz + 1) * sx_"), ("z", "nz * (nx + 1) * sz_"))],
-         [voussoirs(a, "second", [1, 1], "as_", "0.004", f"(({s} - 1) / 2)", count=f"arches == 1 && !many ? {c} * ({s} - 1) / 2 : 0") for a, s, c in (("x", "sx_", "nx * (nz + 1)"), ("z", "sz_", "nz * (nx + 1)"))],
-         [comb(a, "second", MID, "as_", count=f"arches == 1 && many ? {c} : 0") for a, c in (("x", "nx * (nz + 1)"), ("z", "nz * (nx + 1)"))]]),
+          for lv, st, o, c in ((MID, 10, 1 / cos(9), "!many"), (MID, 8, 1, "many"), (FAR, 3, 1, "l == 0 || l == LAST"))],
+         [voussoirs(a, ["stone", "second"], NEAR, "as_", pick="arches == 1 ? s % 2 : 0", count=f"many ? 0 : {c}", round=0.01) for a, c in (("x", "nx * (nz + 1) * sx_"), ("z", "nz * (nx + 1) * sz_"))],
+         [comb(a, "second", lv, "as_", n_, count=f"{c} ? {q} : 0") for a, q in (("x", "nx * (nz + 1)"), ("z", "nz * (nx + 1)")) for lv, n_, c in ((NEAR, 17, "arches == 1 && many"), ([1, 1], 11, "arches == 1"))]]),
      # outside, the wall between two arches
-     [[spandrel("wx", "nx", 0, ["-gx + px * k", "spring", "(i % 2 == 0 ? 1 : -1) * (gz - thin)"], 0.03, lv, an), spandrel("wz", "nz", 90, ["(i % 2 == 0 ? 1 : -1) * (gx - thin)", "spring", "gz - pz * k"], 0.038, lv, an)] for lv, an in ((MID, (52, 44, 36, 28, 20)), (FAR, (52, 28)))],
+     [[spandrel("wx", "nx", 0, ["-gx + px * k", "spring", "(i % 2 == 0 ? 1 : -1) * (gz - thin)"], 0.03, lv, an), spandrel("wz", "nz", 90, ["(i % 2 == 0 ? 1 : -1) * (gx - thin)", "spring", "gz - pz * k"], 0.038, lv, an)] for lv, an in ((MID, (52, 44, 36, 28, 20)), (FAR, (50,)))],
      # where no arch is, the webs grow out of one block over each support
      box("0.96 * aw", "0.55 * ri", "0.96 * aw", ["-gx + px * (i % (nx + 1))", "spring", "-gz + pz * floor(i / (nx + 1))"], "stone", ALL, count="(nx + 1) * (nz + 1)", round=0.01, when="arches == 2"),
      # seen from above: rubble and mortar fill the pockets level with the wall strips, and the outer arches are covered up to the backs of the webs
@@ -425,15 +434,15 @@ vault_rib = recipe("vault_rib", "Rib vault", M + "naves of 6 to 15 m between the
 
 # ------------------------------------------------------------------ hyperbolic paraboloids of thin concrete: a flower of lobes, umbrellas on columns, a saddle on two points
 # The flower, in each lobe (r along its axis, s across it): y = y0 + a r^2 - b s^2. With s = c r tan(half) that is y0 + q(c) r^2, and the free edge lies in a plane that leans
-# out, r = r0 + m y, which gives r(c) in one step. Towards the valleys c^2 is bent to c^2 (1.6 - 0.6 c^2), so that one lobe goes over into the next without a sharp fold.
+# out, r = r0 + m y, which gives r(c) in one step. Towards the valleys c^2 is bent to c^2 (2 - c^2), which is level there: one lobe goes over into the next without a fold.
 # The glass stands under it and takes its height from the same surface.
 FLOWER, UMBRELLA, SADDLE, GLAZED = "form == 0", "form == 1", "form == 2", "form == 0 && glazed"
-ROUND = (-1, -0.72, -0.42, -0.17, 0, 0.17, 0.42, 0.72, 1)
-steep = lambda c: f"(fa - {num(c * c * (1.6 - 0.6 * c * c))} * fb)" if c else "fa"
+ROUND = (-1.05, -0.74, -0.42, -0.17, 0, 0.17, 0.42, 0.74, 1.05)  # a lobe goes a hand beyond its valleys: there it lies in its neighbour, and no seam shows
+steep = lambda c: f"(fa - {num(c * c * (2 - c * c))} * fb)" if c else "fa"
 reach = lambda c: f"reach{ROUND.index(abs(c)) - 4}"
 # the glass: `t` from -1 to 1 along its line, which begins and ends in the valleys where the shell is a hand high, and bulges a little outwards between them
 glass_r = lambda t: f"(re + bu * (1 - {t} * {t}))"
-under_shell = lambda r, s_: f"y0 + fa * {r} * {r} - fk * {s_} * {s_} * (1.6 - 0.6 * {s_} * {s_} / ({r} * {r} * ft * ft))"
+under_shell = lambda r, s_: f"y0 + fa * {r} * {r} - fk * {s_} * {s_} * (2 - {s_} * {s_} / ({r} * {r} * ft * ft))"
 over_glass = lambda t: under_shell(glass_r(t), f"(sw * {t})")
 glass_at = lambda t, o="o": (f"sw * {t} * cos({o}) + {glass_r(t)} * sin({o})", f"{glass_r(t)} * cos({o}) - sw * {t} * sin({o})")
 
@@ -447,8 +456,7 @@ def flower():
     net = lambda shares, across: [[f"{num(c * t)} * ft * {reach(c)}" if c * t else "0", f"y0 + {num(t * t)} * {steep(c)} * {reach(c)} * {reach(c)}" if t else "y0", f"{num(t)} * {reach(c)}" if t else "0"] for t in shares for c in across]
     whole = dict(count="lobes", turn=[0, "360 * i / lobes", 0])
     return [[shell(len(across), net(shares, across), "thick", [0, 0, 0], m, lv, steps=st, grain=g, hide=h + " left right bottom", **whole) for m, h, g in (("under", "back top", "y"), ("concrete", "front", None))]
-            for lv, st, shares, across in ((MID, 4, (0, 0.3, 0.6, 0.84, 1), ROUND), (FAR, 1, (0, 0.5, 1), ROUND))] + [
-            box("0.8 * fs", 0.13, "0.95 * fs", ["ff * sin(o)", -0.03, "ff * cos(o)"], "concrete", ALL, let=dict(o="360 * (i + 0.5) / lobes"), count="lobes", turn=[0, "o", 0], round=0.02)]
+            for lv, st, shares, across in ((MID, 4, (0, 0.3, 0.6, 0.84, 1), ROUND), (FAR, 1, (0, 0.5, 1), ROUND))]
 
 
 def glass_front():
@@ -505,12 +513,12 @@ def saddle():
 shell_hypar = recipe("shell_hypar", "Hyperbolic paraboloid shell", M + "flowers of eight lobes of 20 to 45 m across and 6 to 13 m high in concrete of 4 to 12 cm; umbrellas of 6 to 14 m a side on one column of 4 to 8 m; saddles of 10 to 30 m on two points",
     ["w", "h", "form == 0 ? w : d"],
     [choice("form", "Forma", "Form", "flower", ("flower", "Flor de lóbulos", "Flower of lobes"), ("umbrella", "Guarda-chuvas", "Umbrellas"), ("saddle", "Sela sobre dois pontos", "Saddle on two points")),
-     length("w", "Largura", "Width", 20, 7, 48, "x"), length("d", "Comprimento", "Length", 16, 6, 48, "z", when="form > 0"), length("h", "Altura", "Height", 6.2, 3.6, 18, "y"), count("lobes", "Lóbulos", "Lobes", 8, 4, 12, FLOWER), angle("lean", "Quanto as bordas se inclinam para fora", "How far the edges lean out", 20, 0, 40, FLOWER),
-     ratio("waist", "Altura do meio", "Height of the middle", 0.5, 0.3, 0.8, "form < 2"), length("module", "Lado de cada guarda-chuva", "Side of each umbrella", 8, 5, 16, step=0.1, when=UMBRELLA), length("thick", "Espessura da casca", "Thickness of the shell", 0.12, 0.06, 0.25),
+     length("w", "Largura", "Width", 20, 7, 48, "x"), length("d", "Comprimento", "Length", 16, 6, 48, "z", when="form > 0"), length("h", "Altura", "Height", 8.6, 3.6, 18, "y"), count("lobes", "Lóbulos", "Lobes", 8, 4, 12, FLOWER), angle("lean", "Quanto as bordas se inclinam para fora", "How far the edges lean out", 20, 0, 40, FLOWER),
+     ratio("waist", "Altura do meio", "Height of the middle", 0.45, 0.3, 0.8, "form < 2"), length("module", "Lado de cada guarda-chuva", "Side of each umbrella", 8, 5, 16, step=0.1, when=UMBRELLA), length("thick", "Espessura da casca", "Thickness of the shell", 0.12, 0.06, 0.25),
      switch("glazed", "Vidro sob os lóbulos", "Glass under the lobes", True, FLOWER), count("doors", "Portas", "Doors", 2, 0, 12, GLAZED), stuff("concrete", "Concreto por cima", "Concrete above", "concrete_white_smooth", "stone wall plaster"), stuff("under", "Concreto por baixo", "Concrete below", "concrete_boarded_white", "stone wall plaster"), stuff("glass", "Vidro", "Glass", "glass_deep", "glass", GLAZED), stuff("frame", "Caixilhos", "Frames", "graphite", "metal paint", GLAZED)],
     [on(FLOWER, flower()), on(GLAZED, glass_front()), on(UMBRELLA, umbrellas()), on(SADDLE, saddle())],
-    dict(ht="h - thick", half="180 / lobes", ft="tan(half)", fs="clamp(0.075 * w, 0.5, 1.7)", fm="min(tan(lean), 0.36 * w / 2 * cos(half) / ht)",
-         rt="min(w / 2 - 0.02, (w / 2 - 0.5 * fs) * cos(half) + fm * ht)", r0="rt - fm * ht",  # the tips or the feet, whichever stand farther out, fill the width
+    dict(ht="h - thick", half="180 / lobes", ft="tan(half)", fm="min(tan(lean), 0.36 * w / 2 * cos(half) / ht)",
+         rt="min(w / 2 - 0.02, (w / 2 - 0.05) * cos(half) * 0.96 + fm * ht)", r0="rt - fm * ht",  # the tips or the feet, whichever stand farther out, fill the width
          y0="waist * ht", sk="0.04 * ht + 0.25", rf="r0 - fm * sk", fa="(ht - y0) / (rt * rt)", fb="fa + (y0 + sk) / (rf * rf)", fk="fb / (ft * ft)", fc="r0 + fm * y0",
          **{f"reach{k}": f"2 * fc / (1 + sqrt(1 - 4 * fm * {steep(c)} * fc))" for k, c in enumerate(ROUND[4:])}, ff="rf / cos(half)",
          re="rf * sqrt((y0 - 0.06) / (y0 + sk))", sw="re * ft", bu="min(re * (1 / cos(half) - 1), 0.4 * (rt - re))", np="2 * max(1, floor(sw / 1.25 + 0.2)) + 1", ym="y0 + fa * (re + bu) * (re + bu)",

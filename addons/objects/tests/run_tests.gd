@@ -31,6 +31,7 @@ func _initialize() -> void:
 	recipes.run(ids)
 	_materials(report, library)
 	_plates(report)
+	_reach(report)
 	var views: ViewsTest = ViewsTest.new(report, library, self)
 	await views.run(ids)
 	print("no fault" if report.faults == 0 else "%d faults" % report.faults)
@@ -48,6 +49,14 @@ func _process(_delta: float) -> bool:
 
 
 ## Plates with holes in straight rows: nothing is lost and nothing is covered twice.
+## The level for a distance: as the README says up to 3 m, and as many times further as an object is larger.
+func _reach(report: Report) -> void:
+	var asked: Array[Vector3] = [Vector3(11, 1, 0), Vector3(13, 1, 1), Vector3(41, 3, 2), Vector3(13, 6, 0), Vector3(25, 6, 1), Vector3(200, 60, 0), Vector3(900, 60, 2), Vector3(41, 0, 2)]
+	for q: Vector3 in asked: # how far, how large, which level
+		if ObjectLibrary.level_at(q.x, q.y) != int(q.z):
+			report.wrong("level_at(%s, %s) is %d, not %d" % [q.x, q.y, ObjectLibrary.level_at(q.x, q.y), int(q.z)])
+
+
 func _plates(report: Report) -> void:
 	for columns: int in range(1, 7):
 		for rows: int in range(1, 7):

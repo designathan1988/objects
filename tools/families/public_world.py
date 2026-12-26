@@ -1,65 +1,8 @@
-"""interior.culture and the chamber of a parliament: oceanarium, benches. Usage: python3 tools/make.py public_world.py"""
+"""The chamber of a parliament: benches. Usage: python3 tools/make.py public_world.py"""
 from public_kit import *
 
-# ================================================================== oceanarium: a wall of water, or a tunnel under it
-SWIM = [f"fish_{c}" for c in ("silver", "gold", "blue", "coral", "grey", "pale")]
-FISH = [[0.5, 0.0], [0.36, 0.1], [0.12, 0.17], [-0.14, 0.12], [-0.3, 0.035], [-0.5, 0.16], [-0.44, 0.0], [-0.5, -0.16], [-0.3, -0.035], [-0.12, -0.13], [0.12, -0.16], [0.36, -0.09]]
-
-
-def school(id, many, cx, cz, r, y, size, seconds, name, mats=None, when=None, pick="floor(rand(k * 7 + 3) * 5.9)"):
-    """Fish that go round one after another on a round path, each a little to one side of it: (parts, moving)."""
-    let = dict(k="i", q_=f"360 * k / ({many})", s_=f"({size}) * (0.75 + 0.5 * rand(k * 5 + 1))", rr_=f"({r}) + 0.5 * (rand(k * 3 + 2) - 0.5) * min(1, ({r}) * 0.5)")
-    at = [f"{cx} + rr_ * cos(q_)", f"{y} + 0.9 * (rand(k * 11 + 5) - 0.5) * hk", f"{cz} + rr_ * sin(q_)"]
-    kw = dict(let=let, count=many, moves=id, turn=[0, "0 - q_ - 90", 0], when=when)
-    parts = [prism("0.13 * s_", [[f"s_ * {a}", f"s_ * {b}"] for a, b in FISH], at, mats or SWIM, NEAR, pick=pick, **kw), box("s_ * 0.8", "s_ * 0.2", "0.1 * s_", [at[0], f"{at[1]} - 0.1 * s_", at[2]], mats or SWIM, [1, 1], pick=pick, **kw)]
-    return parts, dict(id=id, name=two(*name), kind="hinge", axis=[0, 1, 0], each=1, at=[cx, 0, cz], open=-360, seconds=seconds, loop=True, **({"when": when} if when else {}))
-
-
-def shark(x, y, z, s, yaw, id):
-    """One great spotted fish: a body turned out, flat underneath by its fins, a tail."""
-    line = [[0, -1.75], [0.05, -1.7], [0.14, -1.2], [0.27, -0.5], [0.34, 0.2], [0.33, 0.8], [0.27, 1.12], [0.15, 1.25], [0, 1.28]]
-    body = [lathe(line, [x, y, z], m, NEAR, oval=0.86, sweep=s_, turn=[90, yaw, 0] if a == 0 else ["90", yaw, 0], moves=id) for m, s_, a in (("fish_grey", 180, 0),)] + [box(0.5, 0.5, 2.4, [x, f"{y} - 0.25", z], "fish_grey", [1, 1], turn=[0, yaw, 0], moves=id)]
-    fin = lambda pts, at, turn, m="fish_grey": prism(0.05, acw_(pts), [f"{x} + ({at[0]}) * cos({yaw}) + ({at[2]}) * sin({yaw})", f"{y} + {at[1]}", f"{z} - ({at[0]}) * sin({yaw}) + ({at[2]}) * cos({yaw})"], m, NEAR, turn=turn, moves=id)
-    upright_ = [0, f"{yaw} - 90", 0]
-    return [*body, fin([(-0.05, 0.25), (0.35, 0.25), (-0.12, 0.72), (-0.22, 0.7)], (0, 0, -0.1), upright_), fin([(-0.25, 0), (0.1, 0), (0.1, 0.04), (-0.35, 0.62), (-0.5, 0.6), (-0.2, 0.0), (-0.42, -0.4), (-0.3, -0.38)], (0, 0, -1.65), upright_), *[fin([(0.24, 0.25), (0.24, -0.25), (0.95, 0.2), (0.9, 0.38)] if g > 0 else [(-0.24, 0.25), (-0.24, -0.25), (-0.95, 0.2), (-0.9, 0.38)], (0, -0.16, 0.35), [90 + 0, yaw, 0]) for g in (1, -1)],
-            box(0.34, 0.03, 2.0, [x, f"{y} - 0.315", z], "fish_pale", NEAR, turn=[0, yaw, 0], moves=id)]
-
-
-acw_ = lambda pts: [list(q) for q in (pts if sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(pts, pts[1:] + pts[:1])) > 0 else pts[::-1])]
-rock_ = lambda many, x, z, wide, high, m, seed=0, lv=MID, when=None: prism(f"({wide}) * (0.7 + 0.6 * rand(i * 3 + {seed}))", [[f"{R4(co(q * 45))} * ({wide}) * (0.42 + 0.22 * rand(i * 9 + {q + seed}))", f"{R4(si(q * 45))} * ({high}) * (0.42 + 0.22 * rand(i * 9 + {q + seed}))" if q < 5 else f"-0.3 * ({high})"] for q in range(8)], [x, f"0.24 + ({high}) * 0.3", z], m, lv, count=many, turn=[0, f"360 * rand(i * 7 + {seed + 1})", 0], round=f"0.12 * ({wide})", pick=f"floor(rand(i + {seed}) * 1.99)", when=when)
-SEA_FAN = [[0.03, 0], [0.05, 0.2], [0.2, 0.32], [0.36, 0.62], [0.27, 0.6], [0.22, 0.48], [0.2, 0.8], [0.1, 0.84], [0.08, 0.5], [-0.02, 0.95], [-0.1, 0.92], [-0.08, 0.5], [-0.22, 0.78], [-0.3, 0.72], [-0.18, 0.42], [-0.36, 0.5], [-0.38, 0.4], [-0.12, 0.24], [-0.03, 0]]
-corals = lambda many, x, z, s="1": [prism(0.03, [[f"{a} * {s}", f"{b} * {s}"] for a, b in SEA_FAN], [x, 0.28, z], ["fish_coral", "pack_coral", "fish_gold", "pack_rose"], NEAR, count=many, pick="floor(rand(i * 3) * 3.9)", turn=[0, "180 * rand(i * 7) - 90", 0])]
-kelp = lambda many, x, z, high: [sheet(0.01, [[-0.04, 0, 0], [0.04, 0, 0], [0.07, high, 0.1], [0.01, high, 0.1]], [x, 0.28, z], ["leaf_deep", "leaf_fresh"], NEAR, count=many, turn=[0, "360 * rand(i * 5)", 0], pick="i % 2")]
-AQ = [f"aqua_{q}" for q in range(1, 15)]  # the light that fails with the depth
-s1, m1 = school("fish_a", "na", "0", -0.12, "ra", "h * 0.52", 0.34, 34, ("Peixes", "Fish"), when="form == 0")
-s2, m2 = school("fish_b", "nb_", "0 - w * 0.2", "0 - d * 0.1", "min(d * 0.3, w * 0.24)", "h * 0.36", 0.22, 22, ("Cardume", "Shoal"), ["fish_gold", "fish_silver"], "form == 0", "floor(rand(1) * 1.9)")
-s3, m3 = school("fish_c", "na", "0", "0", "min(w, d) * 0.36", "(ht + h) / 2 + 0.1", 0.34, 34, ("Peixes", "Fish"), when="form == 1")
-ARCH = [[f"0 - tw * {co(180 * q / 12)}", f"th + tw * {si(180 * q / 12)}"] for q in range(13)]  # the tunnel's outline, from its left foot over to the right
-tank = recipe("aquarium_tank", "Aquarium wall and tunnel", M + "acrylic panels 3 to 8 m high and up to 35 m long, 20 to 60 cm thick, tunnels 2 to 3 m wide with an arch 2.20 to 2.60 m high of acrylic 7 to 12 cm thick, tanks 4 to 10 m deep, moving walkway beside a fixed one", ["w + 0.4", "h + 0.3", "d + 0.35"],
-    [W(7, 4, 20), H(4.0, 3.2, 9), D(4.5, 3, 16), choice("form", "Montagem", "Layout", "wall", ("wall", "Parede de água", "Wall of water"), ("tunnel", "Túnel", "Tunnel")), length("sill", "Altura da mureta", "Height of the sill", 0.5, 0.1, 1.2, step=0.05, when="form == 0"), length("tw", "Meia largura do túnel", "Half the tunnel's width", 1.25, 0.9, 1.7, step=0.05, when="form == 1"), count("many", "Peixes", "Fish", 34, 0, 80), switch("big", "Tubarão-baleia", "Whale shark", True), switch("ledge", "Degrau para sentar", "Step to sit on", True, when="form == 0"), stuff("frame", "Moldura e paredes", "Surround and walls", "lacquer_graphite", "paint wall concrete stone metal"), stuff("rock", "Rochas", "Rocks", "rock_ochre", "rock stone")],
-    [  # the tank: back and sides light above and dark below, sand, water
-     box("w", "h / 14", 0.05, [0, "h - h / 14 * (i + 1)", "0 - d / 2 + 0.025"], AQ, ALL, count=14, pick="i", hide="back left right top bottom"), box(0.05, "h / 14", "d", ["(i < 14 ? -1 : 1) * (w / 2 - 0.025)", "h - h / 14 * (i % 14 + 1)", 0], AQ, ALL, count="form == 0 ? 28 : 14", pick="i % 14", hide="front back top bottom"),
-     box("w + 0.3", "h + 0.1", 0.12, [0, 0, "0 - d / 2 - 0.06"], "frame", ALL), box(0.15, "h + 0.1", "d + 0.12", [f"{sg} * (w / 2 + 0.075)", 0, "0 - 0.0"], "frame", ALL, count="form == 0 ? 2 : 1"), box("w", 0.3, "d", [0, 0, 0], "sand_loose", ALL, hide="bottom", when="form == 0"),
-     # the wall of water
-     on("form == 0", [prism(0.3, [["0 - w / 2 - 0.2", 0], ["w / 2 + 0.2", 0], ["w / 2 + 0.2", "h + 0.3"], ["0 - w / 2 - 0.2", "h + 0.3"]], [0, 0, "d / 2 - 0.1"], "frame", ALL, holes=[[["0 - w / 2 + 0.3", "sill"], ["w / 2 - 0.3", "sill"], ["w / 2 - 0.3", "h - 0.25"], ["0 - w / 2 + 0.3", "h - 0.25"]]], round=0.02), box("w - 0.58", "h - sill - 0.23", 0.16, [0, "sill - 0.01", "d / 2 - 0.14"], "glass_tint", ALL), box("w", 0.02, "d - 0.3", [0, "h - 0.14", 0], "water_clear", MID), box("w + 0.3", 0.1, "d", [0, "h + 0.1", -0.05], "frame", ALL),
-                       box(0.5, 0.05, 0.3, ["0 - w / 2 + (i + 0.5) * w / nl", "h + 0.05", "d * 0.1"], "lamp_cool", NEAR, count="nl", hide="top left right front back"), s1, s2, on("big", shark("w * 0.12", "h * 0.62", "0 - d * 0.08", 1, "78", "cruise")),
-                       rock_("nr", "0 - w / 2 + 0.6 + (w - 1.2) * (i + 0.5) / nr + 0.4 * (rand(i) - 0.5)", "0 - d / 2 + 0.7 + (d - 1.9) * 0.5 * rand(i * 3 + 1)", "0.6 + 0.5 * rand(i + 2)", "h * (0.2 + 0.26 * rand(i * 5 + 4))", ["rock", "rock_dark"]), corals("nr + 2", "(w - 1) * (rand(i * 3 + 7) - 0.5)", "(d - 1.6) * (rand(i * 5 + 8) - 0.5)", "(0.7 + 0.8 * rand(i))"), kelp("nr", "(w - 1) * (rand(i * 3 + 17) - 0.5)", "0 - d * 0.3 + d * 0.3 * rand(i)", "h * (0.3 + 0.2 * rand(i * 9))"),
-                       box("w", 0.18, 0.5, [0, 0, "d / 2 + 0.3"], "frame", MID, when="ledge", round=0.01), box("w", "0.36", 0.05, [0, 0, "d / 2 + 0.07"], "frame", NEAR, when="ledge && sill > 0.4")]),
-     # the tunnel: an arch of acrylic through the tank, ribs, a path with a moving belt, portals
-     on("form == 1", [
-         *[prism(0.2, [["0 - w / 2 - 0.2", 0], ["0 - tw", 0], *ARCH, ["tw", 0], ["w / 2 + 0.2", 0], ["w / 2 + 0.2", "h + 0.2"], ["0 - w / 2 - 0.2", "h + 0.2"]], [0, 0, f"{s} * (d / 2 - 0.0)"], "frame", ALL) for s in (1, -1)], *[part("tube", "steel_brushed", MID, [0, 0, f"{s} * (d / 2 + 0.11)"], points=[[0, -0.02], [0.1, -0.02], [0.1, 0.02], [0, 0.02]][::s], path=[["0 - tw", 0, 0]] + [[a, b, 0] for a, b in ARCH] + [["tw", 0.0, 0]]) for s in (1, -1)],
-         lathe(closed(["tw + 0.08", "0 - d / 2 + 0.1"], ["tw + 0.08", "d / 2 - 0.1"], ["tw", "d / 2 - 0.1"], ["tw", "0 - d / 2 + 0.1"]), [0, "th", 0], "glass_tint", ALL, sweep=180, turn=[90, 0, 0]), *[box(0.08, "th - 0.6", "d - 0.2", [f"{s} * (tw + 0.04)", 0.6, 0], "glass_tint", ALL) for s in (1, -1)], *[box(0.2, 0.6, "d - 0.2", [f"{s} * (tw + 0.02)", 0, 0], "frame", ALL, round=0.01) for s in (1, -1)],
-         lathe([["tw + 0.0", -0.035], ["tw - 0.045", -0.035], ["tw - 0.045", 0.035], ["tw", 0.035]][::-1], [0, "th", "0 - d / 2 + d * (i + 1) / (nb + 1)"], "graphite", MID, sweep=180, turn=[90, 0, 0], count="nb"), box(0.045, "th - 0.6", 0.07, [f"(i % 2 == 0 ? -1 : 1) * (tw - 0.0225)", 0.6, "0 - d / 2 + d * (floor(i / 2) + 1) / (nb + 1)"], "graphite", MID, count="nb * 2"),
-         box("tw * 2", 0.06, "d", [0, 0, 0], "carpet_graphite", ALL), box("tw * 0.8", 0.03, "d", ["tw * 0.4", 0.06, 0], "rubber", MID), box(0.05, 0.04, "d", [f"tw * 0.4 + {sg} * tw * 0.42", 0.06, 0], "steel_brushed", NEAR, count=2), *[tube(0.02, [[f"{s} * (tw - 0.12)", 0.95, "0 - d / 2 + 0.2"], [f"{s} * (tw - 0.12)", 0.95, "d / 2 - 0.2"]], [0, 0, 0], "steel_brushed", MID) for s in (1, -1)],
-         *[box(f"w / 2 - tw - 0.1", 0.3, "d - 0.2", [f"{s} * (w / 2 + tw + 0.1) / 2", 0, 0], "sand_loose", ALL, hide="bottom") for s in (1, -1)], box("w", 0.02, "d - 0.2", [0, "h - 0.1", 0], "water_clear", MID), box(0.1, "h - 0.7", "d - 0.8", ["w / 2 + 0.05", 0.45, 0], "glass_tint", ALL), prism(0.2, [["0 - d / 2 - 0.1", 0], ["d / 2 + 0.1", 0], ["d / 2 + 0.1", "h + 0.2"], ["0 - d / 2 - 0.1", "h + 0.2"]], ["w / 2 + 0.1", 0, 0], "frame", ALL, turn=[0, 90, 0], holes=[[["0 - d / 2 + 0.4", 0.45], ["d / 2 - 0.4", 0.45], ["d / 2 - 0.4", "h - 0.25"], ["0 - d / 2 + 0.4", "h - 0.25"]]]),
-         s3, on("big", shark("tw * 0.3", "min(h - 0.65, (ht + h) / 2)", "0", 1, "20", "cruise")), rock_("2 * max(2, round(d / 1.4))", "(i % 2 == 0 ? -1 : 1) * (tw + 0.1 + (w / 2 - tw) * 0.55)", "0 - d / 2 + 0.6 + (d - 1.2) * (floor(i / 2) + 0.5) / max(2, round(d / 1.4))", "min(0.9, (w / 2 - tw) * 0.62) * (0.7 + 0.3 * rand(i))", "h * (0.18 + 0.24 * rand(i * 5 + 4))", ["rock", "rock_dark"]), corals("6", "(i % 2 == 0 ? -1 : 1) * (tw + 0.35 + (w / 2 - tw - 0.7) * rand(i * 7))", "(d - 1) * (rand(i * 5 + 8) - 0.5)", "0.8")])],
-    dict(th="1.2", ht="th + tw + 0.08", hk="h * 0.3", ra="min(d * 0.36, w * 0.36)", na="ceil(many * 0.6)", nb_="many - na", nb="max(1, round(d / 1.5) - 1)", nr="clamp(round(w * 0.9), 4, 14)", nl="max(2, round(w / 1.6))"),
-    over=0.5, loose=True, clear=dict(front=2),
-    moving=[m1, {**m2, "with": "fish_a"}, m3, dict(id="cruise", name=two("Tubarão-baleia", "Whale shark"), kind="slide", axis=["form == 0 ? 1 : 0", 0, "form == 0 ? 0 : 1"], open="form == 0 ? w * 0.16 : d * 0.18", seconds=26, loop=True, sway=True, when="big")],
-    lights=[dict(at=["0 - w / 2 + (i + 0.5) * w / 3", "h - 0.4", "d * 0.12"], count=3, lumens=1800, kelvin=9000)],
-    anchors=[anchor("look", "stand", ["form == 0 ? (i - 1) * w / 4 : 0 - tw * 0.4", 0, "form == 0 ? d / 2 + 1.4 : (i - 1) * d / 4"], "form == 0 ? 180 : 90", count=3)], facts=[fact("water", "Água", "Water", "w * d * (h - 0.4) * (form == 0 ? 1 : 0.7)", "m3")])
-
 # ================================================================== parliament: rows that curve round the rostrum, desks or leather benches
+star_ = lambda r, s, n: [[R4((r if q % 2 == 0 else s) * co(90 + q * 180 / n)), R4((r if q % 2 == 0 else s) * si(90 + q * 180 / n))] for q in range(2 * n)]
 seat_a = [box(0.5, 0.09, 0.46, [0, 0.4, 0.0], "seat_", MID, round=0.012), prism(0.09, [[-0.24, 0.46], [0.24, 0.46], [0.24, 0.98], [0.18, 1.06], [-0.18, 1.06], [-0.24, 0.98]], [0, 0, -0.25], "seat_", MID, turn=[-6, 0, 0]), rod(0.03, [[0, 0.04, 0], [0, 0.41, 0]], "metal", lv=NEAR), prism(0.03, star_(0.26, 0.06, 5), [0, 0.025, 0], "metal", NEAR, turn=[-90, 0, 0]), box(0.05, 0.04, 0.3, [f"{sg.replace('i', 'j')} * 0.28", 0.62, 0], "metal", NEAR, count=2)]
 house = recipe("parliament_bench", "Parliament benches", M + "rn_ 1 to 1.20 m apart rising 15 to 25 cm each, 65 to 75 cm of desk for each member, desk of 72 to 75 cm by 45 to 50 cm, seats of 44 cm, rostrum 60 cm to 1.20 m above the floor", ["w", "tall_", "dd"],
     [W(8, 4, 24), count("rows", "Fileiras", "Rows", 3, 1, 8), angle("arc", "Curva do plenário", "Curve of the chamber", 90, 1, 180), length("rise", "Degrau de cada fileira", "Step of each row", 0.18, 0, 0.35, step=0.01), length("pitch", "Distância entre fileiras", "Distance between rows", 1.15, 1, 1.5, step=0.05), choice("form", "Montagem", "Layout", "desk", ("desk", "Mesas e poltronas", "Desks and chairs"), ("bench", "Bancos de couro", "Leather benches")), switch("aisle", "Corredor no meio", "Middle aisle", True), switch("chair", "Mesa da presidência", "Presiding table", True),
@@ -87,4 +30,4 @@ house = recipe("parliament_bench", "Parliament benches", M + "rn_ 1 to 1.20 m ap
     anchors=[anchor("member", "sit", ["ri * sin(0 - arc / 2 + part_ * (i + 0.5) / max(1, c0 / sides_))", 0.52, "zc - ri * cos(0 - arc / 2 + part_ * (i + 0.5) / max(1, c0 / sides_))"], "arc / 2 - part_ * (i + 0.5) / max(1, c0 / sides_)", count="c0 / sides_"), anchor("chair", "sit", [0, 0.9, "zp + 0.55"], 180)], facts=[fact("seats", "Lugares", "Seats", "total")])
 
 if __name__ == "__main__":
-    save(tank, house)
+    save(house)

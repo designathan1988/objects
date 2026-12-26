@@ -1,1 +1,1 @@
-{"pyramid_stepped": {"shot": {"azimuth": -24, "raise": 2, "fov": 38, "margin": 1.03}}, "bell_tower": {"shot": {"azimuth": 24, "raise": 2}}}
+{"pyramid_stepped": {"shot": {"azimuth": -24, "raise": 2, "fov": 38, "margin": 1.03}}, "bell_tower": {"shot": {"azimuth": 16, "raise": -2, "fov": 24, "margin": 1.0}}}

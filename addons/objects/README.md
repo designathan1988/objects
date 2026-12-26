@@ -43,7 +43,7 @@ func _ready() -> void:
 | `handles()` | an `ObjectHandle` for each handle: where, along what, limits; `dragged(by)` gives the new values; `stay(before, after)` how far to move the object so that the side across from the handle stays where it is |
 | `open(part, share)`, `swing(part, share)`, `moving_parts()` | doors, drawers, windows, escalators |
 | `light(on)` | its lamps, and what glows |
-| `set_level(level)` | 0 near, 1 medium, 2 far; `ObjectLibrary.level_at(distance)` says which |
+| `set_level(level)` | 0 near, 1 medium, 2 far; `ObjectLibrary.level_at(distance, size)` says which: up to 3 m of `size` (`model.box`, longest side) near reaches 12 m and medium 40 m, larger objects keep their levels as many times further |
 | `model.details` | points of use, the opening to cut, free space, facts for the player |
 | `release()` | gives the meshes back; a view that is freed does so by itself |
 

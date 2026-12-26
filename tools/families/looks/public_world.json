@@ -1,11 +1,4 @@
 {
- "aquarium_tank": {
-  "shot": {
-   "azimuth": 18,
-   "raise": 6,
-   "on": true
-  }
- },
  "parliament_bench": {
   "shot": {
    "azimuth": 200,

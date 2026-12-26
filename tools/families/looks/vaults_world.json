@@ -41,7 +41,7 @@
    "azimuth": -20,
    "raise": 2,
    "fov": 34,
-   "margin": 0.9,
+   "margin": 1.0,
    "samples": 12
   }
  }

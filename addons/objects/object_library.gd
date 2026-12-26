@@ -8,6 +8,9 @@ extends RefCounted
 const SHADERS: String = "res://addons/objects/shaders/%s.gdshader"
 ## How far each level reaches, in metres: near, then medium; the far one goes on.
 const REACH: Array[float] = [12.0, 40.0]
+## Up to this size (metres, the longest side) REACH holds as it stands. A larger object fills more of the picture, so its levels reach as many
+## times further as it is larger: a level is changed where the object looks as small as this one does at REACH.
+const REACH_FOR: float = 3.0
 ## The shader each finish takes; what glows, shines like cloth, is a metal or carries a picture goes before it.
 const _SHADER_OF: Dictionary[String, String] = {
 	"wood": "wood", "laminate": "wood", "fibre": "cloth", "porcelain": "porcelain", "ceramic": "porcelain", "epoxy": "porcelain",
@@ -105,8 +108,9 @@ func add(own: ObjectRecipe) -> void:
 	_paths[own.id] = ""
 
 
-## Which level to draw at a distance from the eye, in metres.
-static func level_at(distance: float) -> int:
+## Which level to draw at a distance from the eye, in metres. `size`: the longest side of the object, as it stands in the world.
+static func level_at(distance: float, size: float = 0.0) -> int:
+	distance *= REACH_FOR / maxf(size, REACH_FOR)
 	return 0 if distance < REACH[0] else 1 if distance < REACH[1] else 2
 
 

@@ -103,22 +103,24 @@ def looks():
     return out
 
 
-def tone(path):
-    from PIL import Image
-    raw = Image.open(path).convert("RGBA").tobytes()
-    px = [raw[k:k + 4] for k in range(0, len(raw), 4)]
-    solid = [p for p in px if p[3] > 127]
-    return [p[3] > 127 for p in px], [sum(p[k] for p in solid) / max(len(solid), 1) for k in range(3)]
+# Where one level gives way to the next an object is as large as 3 m look at 12 m, and at 40 m: on a screen 1080 high that is this many points.
+GIVES_WAY = {"medium": (1, 200), "far": (2, 60)}
 
 
 def far_enough(id):
-    """Near, medium and far: the same outline and the same tone (the limits of finish.py)."""
-    (near, a), *others = [tone(os.path.join(OUT, "levels", f"{id}_{k}.png")) for k in range(3)]
+    """Near against medium and far, each at the size at which it takes over: the same outline, the same tone, and nothing that jumps to the eye."""
+    import numpy as np
+    from PIL import Image
     out = []
-    for name, (seen, b), most, share in zip(("medium", "far"), others, (18, 30), (0.2, 0.42)):
-        apart, moved = 1 - sum(p and q for p, q in zip(near, seen)) / max(sum(p or q for p, q in zip(near, seen)), 1), sum((p - q) ** 2 for p, q in zip(a, b)) ** 0.5
-        if apart > share or moved > most:
-            out.append(f"{name}: outline {apart:.2f} apart ({share} at most), tone {moved:.0f} ({most} at most)")
+    for (name, (level, _)), share, most, jumps in zip(GIVES_WAY.items(), (0.2, 0.42), (18, 30), (0.2, 0.45)):
+        (a, A), (b, B) = [(p[:, :, 3] > 127, p[:, :, :3] * (p[:, :, 3:] / 255) + 128 * (1 - p[:, :, 3:] / 255)) for p in
+                          (np.asarray(Image.open(os.path.join(OUT, "levels", f"{id}_{name}_{k}.png")).convert("RGBA"), float) for k in (0, level))]
+        either = max((a | b).sum(), 1)
+        apart, moved = 1 - (a & b).sum() / either, float(np.linalg.norm(A[a].mean(0) - B[b].mean(0))) if a.any() and b.any() else 0
+        soft = lambda c: sum(np.roll(c, (i, j), (0, 1)) for i in (-1, 0, 1) for j in (-1, 0, 1)) / 9
+        jump = float((np.linalg.norm(soft(A) - soft(B), axis=2) > 45)[a | b].sum() / either)
+        if apart > share or moved > most or jump > jumps:
+            out.append(f"{name}: outline {apart:.2f} apart ({share} at most), tone {moved:.0f} ({most} at most), {jump:.2f} of it another colour ({jumps} at most)")
     return out
 
 
@@ -195,7 +197,7 @@ def main(args):
     recipes = {i: json.load(open(paths[i], encoding="utf-8")) for i in ids}
     base = lambda i: {**(RUN if recipes[i]["place"] == "run" else {}), "azimuth": 34, "raise": 18, "margin": 1.06, "seed": 3, **look.get(i, {}).get("shot", {})}
     jobs = [dict(id=i, values=look.get(i, {}).get("values", {}), o={**base(i), "width": 1400, "height": 1050, "samples": 6}, out=os.path.join(OUT, i + ".png")) for i in ids]
-    jobs += [dict(id=i, o={**(RUN if recipes[i]["place"] == "run" else {}), "width": 112, "height": 112, "clear": True, "samples": 6, "azimuth": 36, "raise": 20, "margin": 1.05, "level": k}, out=os.path.join(OUT, "levels", f"{i}_{k}.png")) for i in ids for k in range(3)]
+    jobs += [dict(id=i, o={**(RUN if recipes[i]["place"] == "run" else {}), "width": side, "height": side, "clear": True, "samples": 6, "azimuth": 36, "raise": 20, "margin": 1.05, "level": k}, out=os.path.join(OUT, "levels", f"{i}_{name}_{k}.png")) for i in ids for name, (level, side) in GIVES_WAY.items() for k in (0, level)]
     others = {i: list(ways(recipes[i], look.get(i, {})))[:14] for i in ids} if "--ways" in args else {}
     jobs += [dict(id=i, values={**look.get(i, {}).get("values", {}), **v}, o={**base(i), "width": 800, "height": 600, "samples": 4, **o}, out=os.path.join(OUT, "ways", f"{i}_{k}.png")) for i, ws in others.items() for k, (_, v, o) in enumerate(ws)]
     if "--done" in args:

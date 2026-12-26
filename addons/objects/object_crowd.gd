@@ -13,6 +13,7 @@ var _values: Dictionary[StringName, Variant] = {}
 var _seed: int = 0
 var _places: Array[Transform3D] = []
 var _level_of: PackedInt32Array = PackedInt32Array()
+var _size: float = 0.0 # its longest side
 var _levels: Array[_Level] = [null, null, null]
 
 
@@ -36,6 +37,8 @@ func setup(with_library: ObjectLibrary, id: StringName, values: Dictionary[Strin
 	var _error: int = _level_of.resize(places.size())
 	_level_of.fill(2)
 	_show(2)
+	if _levels[2] != null and _levels[2].model != null:
+		_size = _levels[2].model.box.get_longest_axis_size()
 
 
 ## Draws each object as its distance from the eye asks. Gives how many changed; when none does it costs next to nothing.
@@ -46,7 +49,7 @@ func look_from(eye: Vector3) -> int:
 	var changed: int = 0
 	var touched: Array[bool] = [false, false, false]
 	for k: int in _places.size():
-		var level: int = ObjectLibrary.level_at(_places[k].origin.distance_to(from))
+		var level: int = ObjectLibrary.level_at(_places[k].origin.distance_to(from), _size * _places[k].basis.x.length())
 		if level != _level_of[k]:
 			touched[_level_of[k]] = true
 			touched[level] = true

@@ -124,7 +124,7 @@ def sown(sh, tries, need, make, rng):
             make(x, y)
 
 
-INK, MILK, OCHRE, SKY, LEAFY, ROSE = "#10214f", ["#f2eddc", "#e9e3cf", "#f7f3e6"], ["#e3b04a", "#d99f38", "#eec468"], ["#4fb3b8", "#3f9fa8", "#74c6c4"], ["#5fa07a", "#4c8f86", "#86b58a"], ["#b5563a", "#a4472f"]
+INK, MILK, OCHRE, SKY, LEAFY, ROSE = "#10214f", ["#e6e4d6", "#dcdcd0", "#ecebe0"], ["#e3b04a", "#d99f38", "#eec468"], ["#4fb3b8", "#3f9fa8", "#74c6c4"], ["#5fa07a", "#4c8f86", "#86b58a"], ["#b5563a", "#a4472f"]
 
 
 class Web:
@@ -230,10 +230,10 @@ class Web:
                 self.leaf(*arm[k], l, l * 0.45, t_ - s * (0.7 + 0.5 * self.rng.random()), self.one(leaves), -0.35 * s)
             for k in range(4, 50, 9):
                 t_ = math.atan2(arm[k + 1][1] - arm[k][1], arm[k + 1][0] - arm[k][0]) - way * math.pi / 2 * (1 if k % 2 else -1)
-                q = r * (0.12 + 0.05 * self.rng.random())
+                q = r * (0.092 + 0.045 * self.rng.random())
                 self.flower(arm[k][0] + q * 0.7 * math.cos(t_), arm[k][1] + q * 0.7 * math.sin(t_), q, flowers, t_)
-            self.flower(*reach[0], r * 0.2, big, self.rng.random() * 6.28)
-            self.flower(x, y, r * 0.27, big, self.rng.random() * 6.28)
+            self.flower(*reach[0], r * 0.17, big, self.rng.random() * 6.28)
+            self.flower(x, y, r * 0.24, big, self.rng.random() * 6.28)
 
     def flower(self, x, y, r, kinds, turn):
         kind, petal, heart = kinds[self.rng.integers(len(kinds))]
@@ -285,9 +285,9 @@ def tilework(name, im, rough=0.2, size=(2048, 1024)):
 
 def field(wide, high, seed, ground="#2759bb", cols=5, rows=5, r=0.098, scale=3600, open_=False, dense=1.0):
     g = Web(wide, high, scale, ground, seed, open_)
-    g.web(cols, rows, r * 1.02, "#d8a844", 0.0016, SMALL, LARGE, [LEAFY, SKY, LEAFY], (0.31, 0.2), 1.3)
-    g.web(cols, rows, r, "#e6e2d0", 0.0024, SMALL, LARGE, [SKY, LEAFY, MILK, OCHRE])
-    g.sow(round(5200 * wide * high * dense), 0.011, 0.0085, SMALL)
+    g.web(cols, rows, r * 1.02, "#d8a844", 0.0026, SMALL, LARGE, [LEAFY, SKY, LEAFY], (0.31, 0.2), 1.3)
+    g.web(cols, rows, r, "#dfe0d2", 0.0036, SMALL, LARGE, [SKY, LEAFY, SKY, OCHRE])
+    g.sow(round(2600 * wide * high * dense), 0.013, 0.0065, SMALL)
     return g
 
 
@@ -358,6 +358,7 @@ def border(g, x0, y0, x1, y1, wide, ground, flowers, leaves, stem):
 def panels():
     panel("tile_panel", 0.7, 1.4, 1.0, (1024, 2048))
     panel("tile_panel_low", 1.0, 1.32, 1.12, (1280, 1690))
+    square()
 
 
 def panel(name, w, h, big, size):
@@ -393,6 +394,27 @@ def panel(name, w, h, big, size):
     g.d = ImageDraw.Draw(g.im)
     g.d.rectangle((0, 0, g.w - 1, g.h_ - 1), outline="#e9e3cf", width=round(0.009 * k))
     keep_card(g.tiles(0.175, 0.045).im, name, size, 220)
+
+
+def square():
+    """The square panel at the top of the frame: ochre flowers on blue round a cross of gold, corners of turquoise, the same two borders."""
+    n, k = 0.7, 3000
+    c = n / 2
+    g, gold, sky = field(n, n, 61, "#2f63c2", 6, 6, 0.056, k, True), field(n, n, 62, "#c7a247", 7, 7, 0.046, k, True), field(n, n, 63, "#3fa3a6", 7, 7, 0.046, k, True)
+    for x in (0.105, n - 0.105):
+        for y in (0.105, n - 0.105):
+            paste(g, sky, [(min(max(px, 0.105), n - 0.105), min(max(py, 0.105), n - 0.105)) for px, py in scallop(x, y, 0.105, 0.105, 8)], w=0.003)
+    for x, y in ((c - 0.135, c), (c + 0.135, c), (c, c - 0.135), (c, c + 0.135)):
+        paste(g, sky, scallop(x, y, 0.036, 0.036, 6), w=0.0024)
+    paste(g, gold, scallop(c, c, 0.122, 0.122, 8, 0.2), w=0.0034)
+    paste(g, field(n, n, 64, "#173a86", 7, 7, 0.046, k, True), scallop(c, c, 0.062, 0.062, 8, 0.14), w=0.0028)
+    g.round_(c, c, 0.030, 10, MILK, OCHRE)
+    border(g, 0.012, 0.012, n - 0.012, n - 0.012, 0.062, "#ddd2a8", [("6", ["#2a5fc4"], OCHRE), ("5", ROSE, MILK), ("lotus", ["#2a5fc4"], OCHRE)], LEAFY, "#3a6a8a")
+    border(g, 0.077, 0.077, n - 0.077, n - 0.077, 0.026, "#1c3f8c", [("5", MILK, OCHRE)], SKY, "#e3b04a")
+    g.im = mirrored(g.im)
+    g.d = ImageDraw.Draw(g.im)
+    g.d.rectangle((0, 0, g.w - 1, g.h_ - 1), outline="#e9e3cf", width=round(0.009 * k))
+    keep_card(g.tiles(0.175, 0.045).im, "tile_panel_square", (1024, 1024), 220)
 
 
 def frieze():

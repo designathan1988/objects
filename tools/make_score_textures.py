@@ -1,10 +1,10 @@
-"""Draws an open score into objects/textures for `card`: card_score.png, two pages with staves, bars and notes that are no known music. The ink is cut out by the alpha, so that the
+"""Draws an open score into objects/textures for `card`: card_score.png and card_score_lit.png (the same under a small lamp: bright below it, dim at the corners), two pages with staves, bars and notes that are no known music. The ink is cut out by the alpha, so that the
 paper may glow under a lamp and the dark desk behind it shows as ink. From nothing but numbers. Usage: python3 tools/make_score_textures.py"""
 import os
 import numpy as np
 from PIL import Image, ImageDraw
 
-OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "objects", "textures", "card_score.png")
+OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "objects", "textures")
 W, H, FINE = 1024, 640, 3
 
 if __name__ == "__main__":
@@ -42,4 +42,8 @@ if __name__ == "__main__":
                     d.line(s(heads[0][0] - up * 4, end, heads[-1][0] - up * 4, end), fill=0, width=int(4.4 * FINE))
                 x += float(chance.uniform(6, 16))
     a = np.array(ink.resize((W, H), Image.LANCZOS))
-    Image.fromarray(np.dstack([np.full((H, W), 188, np.uint8)] * 3 + [a])).save(OUT, optimize=True)
+    Image.fromarray(np.dstack([np.full((H, W), 188, np.uint8)] * 3 + [a])).save(os.path.join(OUT, "card_score.png"), optimize=True)
+    v, u = (np.mgrid[0:H, 0:W] + 0.5) / [[[H]], [[W]]]
+    pool = 0.2 + 0.8 * np.exp(-((u - 0.52) / 0.36) ** 2 - ((v - 0.24) / 0.5) ** 2)  # how much of the lamp's light falls there
+    tone = np.dstack([188 * pool ** (g / 2.2) for g in (0.9, 1.0, 1.25)])
+    Image.fromarray(np.dstack([np.uint8(tone), a])).save(os.path.join(OUT, "card_score_lit.png"), optimize=True)

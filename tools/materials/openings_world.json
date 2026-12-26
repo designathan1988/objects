@@ -685,6 +685,19 @@ null,
 "normal": 1.0,
 "vary": 0.12
 }
+],
+[
+"glaze_pale_turquoise",
+"ceramic",
+"#6fc3bd",
+null,
+0.16,
+0,
+null,
+null,
+{
+"coat": 0.3
+}
 ]
 ]
 }

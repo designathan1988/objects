@@ -1,0 +1,9 @@
+{
+ "aquarium_tank": {
+  "shot": {
+   "azimuth": 14,
+   "raise": 6,
+   "on": true
+  }
+ }
+}
