@@ -260,13 +260,9 @@
    }
   }
  },
- "sliding_window": {
-  "values": {
-   "blind": 0.3
-  },
-  "shot": {
+ "sliding_window": {"shot": {
    "open": {
-    "leaf:0": 0.4
+    "pane:1": 0.4
    }
   }
  },

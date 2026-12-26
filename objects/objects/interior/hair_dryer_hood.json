@@ -4,7 +4,7 @@
  "group": "interior.beauty_pets",
  "place": "floor",
  "source": "Market sizes: hood 38 to 44 cm in diameter and 30 to 36 cm high with a transparent visor, adjustable column of 1.40 to 1.70 m, five-foot base of 58 to 64 cm with castors, 900 to 1,300 W, temperature and time panel",
- "box": ["0.62", "h", "0.72"],
+ "box": ["0.62", "h", "0.82"],
  "fixed": "xz",
  "over": 0.07,
  "loose": true,
@@ -16,41 +16,42 @@
   {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "chrome"}
  ],
  "parts": [
-  {"shape": "box", "size": [0.045, 0.028, 0.27], "at": ["0.135 * sin(i * 72)", 0.052, "-0.03 + 0.135 * cos(i * 72)"], "count": 5, "turn": [0, "i * 72", 0], "round": 0.008, "material": "metal", "levels": [0, 2]},
-  {"shape": "cyl", "size": [0.05, 0.05, 0.05], "at": [0, 0.045, -0.03], "round": 0.006, "material": "metal", "levels": [0, 1]},
-  {"shape": "cyl", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": ["0.024", 0.016, "0.024"], "at": ["(0.262 * sin(k * 72)) + ((i % 2 == 0 ? -1 : 1) * 0.013)", "((0.024) - 0.008)", "-0.03 + 0.262 * cos(k * 72)"], "count": "(5) * 2", "turn": [0, 0, 90], "round": 0.003, "material": "plastic_black", "levels": [0, 0]},
-  {"shape": "cyl", "let": [{"id": "k", "is": "i"}], "size": [0.008, "0.03", 0.008], "at": ["0.262 * sin(k * 72)", "((0.024) * 1.6)", "-0.03 + 0.262 * cos(k * 72)"], "count": 5, "material": "steel", "levels": [0, 0]},
-  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["0.05", "(0.024) * 2", "0.05"], "at": ["0.262 * sin(k * 72)", "0", "-0.03 + 0.262 * cos(k * 72)"], "count": 5, "material": "plastic_black", "levels": [1, 2]},
-  {"shape": "cyl", "size": [0.02, "h - 0.6", 0.02], "at": [0, 0.09, -0.03], "material": "metal", "levels": [0, 2]},
-  {"shape": "cyl", "size": [0.0145, 0.24, 0.0145], "at": [0, "h - 0.52", -0.03], "material": "steel", "levels": [0, 2]},
-  {"shape": "cyl", "size": [0.032, 0.05, 0.032], "at": [0, "h - 0.55", -0.03], "round": 0.005, "material": "plastic_black", "levels": [0, 1]},
-  {"shape": "cyl", "size": [0.016, 0.05, 0.016], "at": [0.04, "(h - 0.525) - (0.05) / 2", -0.03], "turn": [0, 0, 90], "round": 0.004, "material": "plastic_black", "levels": [0, 0]},
-  {"shape": "tube", "path": [[0, 0.3, -0.055], [0.03, 0.12, -0.12], [0.05, 0.02, -0.2], [-0.12, 0.006, -0.26], [-0.2, 0.006, -0.18]], "at": [0, 0, 0], "radius": 0.0045, "bend": 0.06, "material": "rubber", "levels": [0, 0]},
-  {"moves": "tilt_", "shape": "box", "size": [0.13, 0.13, 0.12], "at": [0, "h - 0.31", -0.05], "round": 0.03, "material": "shell", "levels": [0, 2]},
-  {"moves": "tilt_", "shape": "box", "size": [0.1, 0.075, 0.004], "at": [0, "h - 0.27", -0.111], "material": "graphite", "levels": [0, 0]},
-  {"moves": "tilt_", "shape": "cyl", "size": [0.0145, 0.02, 0.0145], "at": ["(i == 0 ? -1 : 1) * 0.026", "h - 0.243", -0.118], "count": 2, "turn": [90, 0, 0], "round": 0.002, "material": "metal", "levels": [0, 0]},
-  {"moves": "tilt_", "shape": "box", "size": [0.03, 0.01, 0.003], "at": [0, "h - 0.262", -0.1125], "pick": "lit ? 0 : 1", "material": ["led_red", "lens_red"], "levels": [0, 0]},
-  {"moves": "tilt_", "shape": "lathe", "points": [[0.205, 0], [0.21, 0.008], [0.21, 0.12, 0, 0.055], [0.05, 0.325], [0.0, 0.33], [0.0, 0.31], [0.16, 0.2], [0.195, 0.1], [0.195, 0.0]], "at": [0, "h - 0.33", 0.13], "material": "shell", "levels": [0, 1], "when": "look == 0"},
-  {"moves": "tilt_", "shape": "cyl", "size": [0.21, 0.32, 0.13], "at": [0, "h - 0.33", 0.13], "material": "shell", "levels": [2, 2], "when": "look == 0"},
-  {"moves": "tilt_", "shape": "lathe", "points": [[0.17, 0.05], [0.17, 0.13], [0.13, 0.2], [0.02, 0.24]], "at": [0, "h - 0.33", 0.13], "material": "graphite", "levels": [0, 0], "when": "look == 0"},
-  {"moves": "tilt_", "shape": "cyl", "size": [0.0065, 0.004, 0.0065], "at": ["0.1 * sin(i * 45)", "h - 0.085 - 0.022 * (i % 2)", "0.13 + 0.1 * cos(i * 45)"], "count": 6, "material": "graphite", "levels": [0, 0], "when": "look == 0"},
-  {"moves": "tilt_", "shape": "lathe", "points": [[0.212, 0], [0.216, 0], [0.216, 0.13], [0.212, 0.13], [0.212, 0]], "at": [0, "h - 0.45", 0.13], "sweep": 200, "turn": [0, 170, 0], "material": "glass_smoke", "levels": [0, 1], "when": "look == 0"},
-  {"moves": "tilt_", "shape": "box", "size": [0.018, 0.05, 0.03], "at": ["(i == 0 ? -1 : 1) * 0.216", "h - 0.33", 0.12], "count": 2, "round": 0.004, "material": "metal", "levels": [0, 0], "when": "look == 0"},
-  {"moves": "tilt_", "shape": "tube", "path": [["-0.055", "h - 0.24", -0.02], ["-0.14300000000000002", "h - 0.13", 0.03], ["-0.187", "h - 0.16", 0.22], ["-0.165", "h - 0.27", 0.31]], "at": [0, 0, 0], "radius": 0.022, "bend": 0.09, "material": "shell", "levels": [0, 2], "when": "look == 1"},
-  {"moves": "tilt_", "shape": "tube", "path": [["0.055", "h - 0.24", -0.02], ["0.14300000000000002", "h - 0.13", 0.03], ["0.187", "h - 0.16", 0.22], ["0.165", "h - 0.27", 0.31]], "at": [0, 0, 0], "radius": 0.022, "bend": 0.09, "material": "shell", "levels": [0, 2], "when": "look == 1"},
-  {"moves": "tilt_", "shape": "tube", "path": [[0, "h - 0.22", -0.02], [0, "h - 0.03", 0.03], [0, "h - 0.03", 0.2], [0, "h - 0.12", 0.29]], "at": [0, 0, 0], "radius": 0.022, "bend": 0.09, "material": "shell", "levels": [0, 2], "when": "look == 1"},
-  {"moves": "tilt_", "shape": "box", "size": [0.012, 0.02, 0.17], "at": [-0.144, "h - 0.178", 0.125], "pick": "lit ? 0 : 1", "turn": [9, -13, 0], "round": 0.004, "material": ["quartz_hot", "graphite"], "levels": [0, 1], "when": "look == 1"},
-  {"moves": "tilt_", "shape": "box", "size": [0.012, 0.02, 0.17], "at": [0.144, "h - 0.178", 0.125], "pick": "lit ? 0 : 1", "turn": [9, 13, 0], "round": 0.004, "material": ["quartz_hot", "graphite"], "levels": [0, 1], "when": "look == 1"},
-  {"moves": "tilt_", "shape": "box", "size": [0.03, 0.012, 0.16], "at": [0, "h - 0.064", 0.12], "pick": "lit ? 0 : 1", "round": 0.004, "material": ["quartz_hot", "graphite"], "levels": [0, 1], "when": "look == 1"}
+  {"shape": "box", "size": [0.045, 0.028, 0.27], "at": ["0.135 * sin(i * 72)", 0.052, "0.055 - 0.17 + 0.135 * cos(i * 72)"], "count": 5, "turn": [0, "i * 72", 0], "round": 0.008, "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.05, 0.05, 0.05], "at": [0, 0.045, -0.115], "round": 0.006, "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "floor(i / 2)"}], "size": ["0.024", 0.016, "0.024"], "at": ["(0.262 * sin(k * 72)) + ((i % 2 == 0 ? -1 : 1) * 0.013)", "((0.024) - 0.008)", "0.055 - 0.17 + 0.262 * cos(k * 72)"], "count": "(5) * 2", "turn": [0, 0, 90], "round": 0.003, "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}], "size": [0.008, "0.03", 0.008], "at": ["0.262 * sin(k * 72)", "((0.024) * 1.6)", "0.055 - 0.17 + 0.262 * cos(k * 72)"], "count": 5, "material": "steel", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}], "size": ["0.05", "(0.024) * 2", "0.05"], "at": ["0.262 * sin(k * 72)", "0", "0.055 - 0.17 + 0.262 * cos(k * 72)"], "count": 5, "material": "plastic_black", "levels": [1, 2]},
+  {"shape": "cyl", "size": [0.02, "h - 0.6", 0.02], "at": [0, 0.09, -0.115], "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.0145, 0.24, 0.0145], "at": [0, "h - 0.52", -0.115], "material": "steel", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.032, 0.05, 0.032], "at": [0, "h - 0.55", -0.115], "round": 0.005, "material": "plastic_black", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.016, 0.05, 0.016], "at": [0.04, "(h - 0.525) - (0.05) / 2", -0.115], "turn": [0, 0, 90], "round": 0.004, "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, 0.3, -0.14], [0.03, 0.12, -0.2], [0.05, 0.02, -0.27], [-0.12, 0.006, -0.34], [-0.2, 0.006, -0.26]], "at": [0, 0, 0], "radius": 0.0045, "bend": 0.06, "material": "rubber", "levels": [0, 0]},
+  {"shape": "box", "size": [0.06, 0.055, 0.2], "at": [0, "h - 0.302", -0.045], "hide": ["front", "back"], "material": "metal", "levels": [0, 2]},
+  {"moves": "tilt_", "shape": "box", "size": [0.13, 0.13, 0.12], "at": [0, "h - 0.31", 0.005], "round": 0.03, "material": "shell", "levels": [0, 2]},
+  {"moves": "tilt_", "shape": "box", "size": [0.1, 0.075, 0.004], "at": [0, "h - 0.27", -0.056], "material": "graphite", "levels": [0, 0]},
+  {"moves": "tilt_", "shape": "cyl", "size": [0.0145, 0.02, 0.0145], "at": ["(i == 0 ? -1 : 1) * 0.026", "h - 0.243", -0.063], "count": 2, "turn": [90, 0, 0], "round": 0.002, "material": "metal", "levels": [0, 0]},
+  {"moves": "tilt_", "shape": "box", "size": [0.03, 0.01, 0.003], "at": [0, "h - 0.262", -0.0575], "pick": "lit ? 0 : 1", "material": ["led_red", "lens_red"], "levels": [0, 0]},
+  {"moves": "tilt_", "shape": "lathe", "points": [[0.205, 0], [0.21, 0.008], [0.21, 0.12, 0, 0.055], [0.05, 0.325], [0.0, 0.33], [0.0, 0.31], [0.16, 0.2], [0.195, 0.1], [0.195, 0.0]], "at": [0, "h - 0.33", 0.185], "material": "shell", "levels": [0, 1], "when": "look == 0"},
+  {"moves": "tilt_", "shape": "cyl", "size": [0.21, 0.32, 0.13], "at": [0, "h - 0.33", 0.185], "material": "shell", "levels": [2, 2], "when": "look == 0"},
+  {"moves": "tilt_", "shape": "lathe", "points": [[0.17, 0.05], [0.17, 0.13], [0.13, 0.2], [0.02, 0.24]], "at": [0, "h - 0.33", 0.185], "material": "graphite", "levels": [0, 0], "when": "look == 0"},
+  {"moves": "tilt_", "shape": "cyl", "size": [0.0065, 0.004, 0.0065], "at": ["0.1 * sin(i * 45)", "h - 0.085 - 0.022 * (i % 2)", "0.13 + 0.1 * cos(i * 45) + 0.055"], "count": 6, "material": "graphite", "levels": [0, 0], "when": "look == 0"},
+  {"moves": "tilt_", "shape": "lathe", "points": [[0.212, 0], [0.216, 0], [0.216, 0.13], [0.212, 0.13], [0.212, 0]], "at": [0, "h - 0.45", 0.185], "sweep": 200, "turn": [0, 170, 0], "material": "glass_smoke", "levels": [0, 1], "when": "look == 0"},
+  {"moves": "tilt_", "shape": "box", "size": [0.018, 0.05, 0.03], "at": ["(i == 0 ? -1 : 1) * 0.216", "h - 0.33", 0.175], "count": 2, "round": 0.004, "material": "metal", "levels": [0, 0], "when": "look == 0"},
+  {"moves": "tilt_", "shape": "tube", "path": [["-0.055", "h - 0.24", -0.02], ["-0.14300000000000002", "h - 0.13", 0.03], ["-0.187", "h - 0.16", 0.22], ["-0.165", "h - 0.27", 0.31]], "at": [0, 0, 0.055], "radius": 0.022, "bend": 0.09, "material": "shell", "levels": [0, 2], "when": "look == 1"},
+  {"moves": "tilt_", "shape": "tube", "path": [["0.055", "h - 0.24", -0.02], ["0.14300000000000002", "h - 0.13", 0.03], ["0.187", "h - 0.16", 0.22], ["0.165", "h - 0.27", 0.31]], "at": [0, 0, 0.055], "radius": 0.022, "bend": 0.09, "material": "shell", "levels": [0, 2], "when": "look == 1"},
+  {"moves": "tilt_", "shape": "tube", "path": [[0, "h - 0.22", -0.02], [0, "h - 0.03", 0.03], [0, "h - 0.03", 0.2], [0, "h - 0.12", 0.29]], "at": [0, 0, 0.055], "radius": 0.022, "bend": 0.09, "material": "shell", "levels": [0, 2], "when": "look == 1"},
+  {"moves": "tilt_", "shape": "box", "size": [0.012, 0.02, 0.17], "at": [-0.144, "h - 0.178", 0.18], "pick": "lit ? 0 : 1", "turn": [9, -13, 0], "round": 0.004, "material": ["quartz_hot", "graphite"], "levels": [0, 1], "when": "look == 1"},
+  {"moves": "tilt_", "shape": "box", "size": [0.012, 0.02, 0.17], "at": [0.144, "h - 0.178", 0.18], "pick": "lit ? 0 : 1", "turn": [9, 13, 0], "round": 0.004, "material": ["quartz_hot", "graphite"], "levels": [0, 1], "when": "look == 1"},
+  {"moves": "tilt_", "shape": "box", "size": [0.03, 0.012, 0.16], "at": [0, "h - 0.064", 0.175], "pick": "lit ? 0 : 1", "round": 0.004, "material": ["quartz_hot", "graphite"], "levels": [0, 1], "when": "look == 1"}
  ],
  "moving": [
-  {"id": "tilt_", "name": {"pt": "Inclinar", "en": "Tilt"}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, "h - 0.27", -0.05], "open": -32, "seconds": 1, "say": {"pt": ["Levantar", "Baixar"], "en": ["Lift", "Lower"]}}
+  {"id": "tilt_", "name": {"pt": "Inclinar", "en": "Tilt"}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, "h - 0.27", 0.005], "open": -32, "seconds": 1, "say": {"pt": ["Levantar", "Baixar"], "en": ["Lift", "Lower"]}}
  ],
  "lights": [
-  {"moves": "tilt_", "at": [0, "h - 0.2", 0.1], "lumens": 60, "kelvin": 2200, "when": "lit && look == 1"}
+  {"moves": "tilt_", "at": [0, "h - 0.2", 0.155], "lumens": 60, "kelvin": 2200, "when": "lit && look == 1"}
  ],
  "anchors": [
-  {"id": "under", "kind": "sit_at", "at": [0, 0, 0.15], "face": 0},
+  {"id": "under", "kind": "sit_at", "at": [0, 0, 0.185], "face": 0},
   {"id": "power", "kind": "power", "at": [-0.2, 0, -0.2], "face": 0}
  ]
 }

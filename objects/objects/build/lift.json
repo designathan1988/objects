@@ -21,9 +21,9 @@
   {"id": "metal", "name": {"pt": "Batentes", "en": "Frames"}, "type": "material", "kinds": ["metal", "paint", "wood"], "default": "steel_brushed"}
  ],
  "let": [
-  {"id": "sw", "is": "w + 0.7"},
-  {"id": "sd", "is": "d + 0.65"},
   {"id": "dwo", "is": "min(dw, w - 0.12)"},
+  {"id": "sw", "is": "max(w + 0.7, 2 * dwo + 0.32)"},
+  {"id": "sd", "is": "d + 0.65"},
   {"id": "tall", "is": "stops * h + 0.75"},
   {"id": "zc", "is": "sd / 2 - 0.24 - d / 2"}
  ],

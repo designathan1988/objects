@@ -236,14 +236,26 @@ art_easel = recipe("art_easel", "Art easel", M + "studio easel 60 cm wide by 65 
 
 # ------------------------------------------------------------------ globe
 TILT = 23.4
-LANDS = [  # colatitude, longitude, how wide (all degrees), colour: seven invented lands drawn as patches of the ball
-    *[(a, b, r, "lacquer_sage") for a, b, r in ((48, 10, 17), (55, 28, 14), (42, 35, 13), (60, 44, 10), (39, -8, 10))], *[(a, b, r, "book_ochre") for a, b, r in ((105, 60, 15), (120, 68, 12), (93, 49, 9), (133, 76, 7))], *[(a, b, r, "lacquer_terracotta") for a, b, r in ((60, -80, 13), (72, -68, 12), (50, -95, 11), (85, -61, 8))],
-    *[(a, b, r, "book_rust") for a, b, r in ((112, -76, 12), (126, -68, 9), (100, -88, 8))], *[(a, b, r, "book_wine") for a, b, r in ((70, 140, 15), (60, 160, 13), (80, 122, 10), (52, 130, 9))], *[(a, b, r, "book_teal") for a, b, r in ((86, -150, 13), (78, -168, 11), (98, -135, 9), (124, 176, 10), (40, -150, 6), (99, 100, 4))], (0, 0, 15, "signal_white"), (180, 0, 18, "signal_white")]
-patch = lambda a, b, r, m: lathe([[f"rg * {round(1.007 * math.sin(math.radians(r * q)), 5)}", f"rg * {round(1.007 * math.cos(math.radians(r * q)), 5)}"] for q in (1, 0.5, 0)], [0, "cy", 0], m, ALL if r > 14 else MID if r > 11 else NEAR, turn=[a, b, -TILT], moves="spin")
+LANDS = {  # the Earth's lands as patches of the ball: latitude, longitude, how wide (all degrees)
+    "lacquer_sage": [(64, -151, 8), (62, -126, 11), (63, -102, 12), (53, -114, 11), (52, -90, 10), (54, -70, 9), (42, -108, 12), (39, -90, 12), (45, -75, 7), (30, -100, 9), (15, -89, 3)],
+    "signal_white": [(74, -40, 9), (66, -46, 6), (90, 0, 9), (-90, 0, 20)],
+    "book_ochre": [(5, -68, 7), (-3, -60, 11), (-6, -44, 9), (-10, -69, 9), (-18, -54, 11), (-29, -60, 8), (-37, -66, 6), (-46, -70, 4)],
+    "lacquer_terracotta": [(24, 0, 12), (24, 20, 12), (12, -5, 9), (12, 14, 11), (11, 34, 11), (7, 45, 5), (-3, 23, 11), (-14, 27, 11), (-26, 23, 8)],
+    "book_wine": [(48, 10, 8), (40, -4, 5), (53, 28, 10), (62, 14, 5), (65, 27, 6), (54, -2, 3), (42, 22, 4)],
+    "book_rust": [(60, 48, 11), (62, 70, 12), (64, 95, 12), (64, 122, 12), (65, 150, 10), (47, 68, 11), (46, 94, 12), (50, 118, 10), (34, 48, 8), (22, 46, 8), (34, 68, 7), (33, 88, 9), (30, 109, 11), (24, 80, 8), (15, 77, 4), (17, 101, 6), (37, 138, 3), (0, 114, 5), (-1, 102, 3), (-5, 141, 4)],
+    "book_teal": [(-24, 123, 8), (-23, 138, 9), (-31, 146, 6), (-42, 172, 3)]}
+
+
+def patch(lat, lon, r, m):
+    """A round piece of land, flat enough to lie on the ball: large ones in two steps."""
+    steps = (1, 0.5, 0) if r > 13 else (1, 0)
+    return lathe([[f"rg * {round(1.007 * math.sin(math.radians(r * q)), 5)}", f"rg * {round(1.007 * math.cos(math.radians(r * q)), 5)}"] for q in steps], [0, "cy", 0], m, ALL if r > 11 else MID if r > 7 else NEAR, turn=[90 - lat, lon, -TILT], moves="spin")
+
+
 band = [[round(math.sin(math.radians(TILT + a)), 4), round(math.cos(math.radians(TILT + a)), 4)] for a in range(0, 181, 12)]
-globe = recipe("globe", "Globe", M + "desk globe of 25 to 30 cm in diameter and library globe of 40 to 60 cm on a pedestal of 90 cm to 1.10 m; axis tilted 23.4 degrees; invented lands", ["w", "tall_", "w"],
+globe = recipe("globe", "Globe", M + "desk globe of 25 to 30 cm in diameter and library globe of 40 to 60 cm on a pedestal of 90 cm to 1.10 m; axis tilted 23.4 degrees; the outlines of the continents simplified", ["w", "tall_", "w"],
     [number("w", "Largura", "Width", "length", "m", 0.6, 0.3, 0.95, 0.001, "r", "middle"), H(1.05, 0.85, 1.4, when="stand == 0"), choice("stand", "Suporte", "Stand", "floor", ("floor", "Pedestal com aro", "Floor stand with a ring"), ("table", "De mesa", "Table")), stuff("sea", "Mares", "Seas", "lacquer_blue", "paint"), stuff("wood", "Suporte", "Stand", "walnut_warm", "wood paint metal"), METAL("brass", "Meridiano", "Meridian")],
-    [ball("rg", [0, "cy", 0], "sea", ALL, moves="spin"), [patch(*q) for q in LANDS], tube("0.0011", [[f"rg * {round(1.008 * c, 4)}", 0, f"rg * {round(1.008 * q, 4)}"] for c, q in cuts(18) + cuts(18)[:1]], [0, "cy", 0], "metal", NEAR, turn=[0, 0, -TILT], moves="spin"),
+    [ball("rg", [0, "cy", 0], "sea", ALL, moves="spin"), [patch(*q, m) for m, q_ in LANDS.items() for q in q_], tube("0.0011", [[f"rg * {round(1.008 * c, 4)}", 0, f"rg * {round(1.008 * q, 4)}"] for c, q in cuts(18) + cuts(18)[:1]], [0, "cy", 0], "metal", NEAR, turn=[0, 0, -TILT], moves="spin"),
      tube(0.012, [[f"rm * {a}", f"rm * {b}", 0] for a, b in band], [0, "cy", 0], "metal", MID, section="flat", thick=0.005), cyl(0.0055, "rm - rg + 0.012", [f"(i == 0 ? 1 : -1) * sin({TILT}) * (rm + rg) / 2", f"cy + (i == 0 ? 1 : -1) * cos({TILT}) * (rm + rg) / 2 - (rm - rg + 0.012) / 2", 0], "metal", NEAR, count=2, turn=[0, 0, -TILT], round=0.001),
      # the reading globe stands in a wooden ring on four legs
      on("stand == 0", [lathe([["ri", 0], ["w / 2 - 0.004", 0], ["w / 2", 0.006], ["w / 2 - 0.006", 0.022], ["ri", 0.022], ["ri", 0]], [0, "cy - 0.022", 0], "wood", ALL), lathe([["w / 2 - 0.014", 0.0012], ["ri + 0.005", 0.0012]], [0, "cy", 0], "label_cream", NEAR), box(0.0012, 0.0006, "(i % 3 == 0 ? 0.016 : 0.009)", ["(w / 2 - 0.024) * sin(i * 10)", "cy + 0.0014", "(w / 2 - 0.024) * cos(i * 10)"], "plastic_black", NEAR, count=36, turn=[0, "i * 10", 0], hide="bottom left right front back"),

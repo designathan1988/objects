@@ -22,7 +22,7 @@
  ],
  "let": [
   {"id": "sg", "is": "side == 0 ? 1 : -1"},
-  {"id": "steps", "is": "max(4, round(h / 0.175))"},
+  {"id": "steps", "is": "max(4, ceil(h / 0.18 - 0.001))"},
   {"id": "e", "is": "h / steps"},
   {"id": "tt", "is": "0.04"},
   {"id": "hr", "is": "0.92"},

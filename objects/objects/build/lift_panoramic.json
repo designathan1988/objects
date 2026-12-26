@@ -21,7 +21,7 @@
  ],
  "let": [
   {"id": "dwo", "is": "min(dw, w - 0.12)"},
-  {"id": "sw", "is": "w + 0.5"},
+  {"id": "sw", "is": "max(w + 0.5, 2 * dwo + 0.24)"},
   {"id": "sd", "is": "d + 0.5"},
   {"id": "tall", "is": "stops * h + 0.6"},
   {"id": "zc", "is": "sd / 2 - 0.16 - d / 2"}

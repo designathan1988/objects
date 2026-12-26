@@ -10,7 +10,7 @@
  "loose": true,
  "params": [
   {"id": "w", "name": {"pt": "Largura do lance", "en": "Flight width"}, "type": "length", "unit": "m", "min": 0.8, "max": 2, "step": 0.05, "default": 1.1},
-  {"id": "h", "name": {"pt": "Altura a vencer", "en": "Rise"}, "type": "length", "unit": "m", "min": 1.2, "max": 4.5, "step": 0.001, "default": 2.88, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "h", "name": {"pt": "Altura a vencer", "en": "Rise"}, "type": "length", "unit": "m", "min": 1.2, "max": 3.7, "step": 0.001, "default": 2.88, "handle": {"axis": "y", "still": "floor"}},
   {"id": "ri", "name": {"pt": "Raio do vão central", "en": "Inner radius"}, "type": "length", "unit": "m", "min": 0.3, "max": 3, "step": 0.001, "default": 0.8, "handle": {"axis": "r", "still": "middle"}},
   {"id": "sweep_a", "name": {"pt": "Quanto gira", "en": "Turn"}, "type": "angle", "unit": "deg", "min": 90, "max": 360, "step": 5, "default": 200},
   {"id": "side", "name": {"pt": "Sobe para", "en": "Climbs"}, "type": "choice", "default": "left", "options": [{"id": "left", "name": {"pt": "A esquerda", "en": "Anticlockwise"}}, {"id": "right", "name": {"pt": "A direita", "en": "Clockwise"}}]},
@@ -20,7 +20,7 @@
   {"id": "metal", "name": {"pt": "Corrimão e barras", "en": "Handrail and bars"}, "type": "material", "kinds": ["metal", "paint", "wood"], "default": "brass"}
  ],
  "let": [
-  {"id": "steps", "is": "max(5, round(h / 0.175))"},
+  {"id": "steps", "is": "max(5, ceil(h / 0.18 - 0.001))"},
   {"id": "e", "is": "h / steps"},
   {"id": "dirn", "is": "side == 0 ? 1 : -1"},
   {"id": "ro", "is": "ri + w"},

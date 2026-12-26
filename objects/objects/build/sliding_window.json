@@ -3,7 +3,7 @@
  "name": {"pt": "Janela de correr", "en": "Sliding window"},
  "group": "build.windows",
  "place": "opening",
- "source": "Market sizes: leaf of 50 cm to 1.00 m on two tracks, window of 1.20 to 2.00 m by 1.00 to 1.20 m; built-in roller shutter with a box of 15 to 20 cm; a sill below 1.10 m on a high floor needs protection (NBR 14718)",
+ "source": "Market sizes: leaf of 50 cm to 1.00 m on two tracks, window of 1.20 to 2.00 m by 1.00 to 1.20 m; louvred type of three leaves (one fixed louvre, one sliding louvre, one of glass) up to 1.20 m and of six leaves above that, on three tracks; built-in roller shutter with a box of 15 to 20 cm; a sill below 1.10 m on a high floor needs protection (NBR 14718)",
  "box": ["w + 0.1", "h + 0.05", "wall + 0.1 + 2 * (0)"],
  "cut": {"w": "w", "h": "h"},
  "params": [
@@ -12,8 +12,9 @@
   {"id": "sill", "name": {"pt": "Peitoril (altura do piso)", "en": "Sill height"}, "type": "length", "unit": "m", "min": 0, "max": 2.0, "step": 0.001, "default": 1.0, "handle": {"axis": "y", "still": "floor", "at": [0, 0, 0], "moves": "place"}},
   {"id": "wall", "name": {"pt": "Espessura da parede", "en": "Wall thickness"}, "type": "length", "unit": "m", "min": 0.09, "max": 0.5, "step": 0.01, "default": 0.15, "from": "host"},
   {"id": "setback", "name": {"pt": "Recuo do caixilho", "en": "Frame setback"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.4},
-  {"id": "leaf", "name": {"pt": "Largura de cada folha", "en": "Leaf width"}, "type": "length", "unit": "m", "min": 0.4, "max": 1.2, "step": 0.05, "default": 0.75},
-  {"id": "blind", "name": {"pt": "Persiana de enrolar", "en": "Roller shutter"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0},
+  {"id": "dark", "name": {"pt": "Escurecimento", "en": "Darkening"}, "type": "choice", "default": "louvre", "options": [{"id": "none", "name": {"pt": "Nenhum, só vidro", "en": "None, glass only"}}, {"id": "roller", "name": {"pt": "Persiana de enrolar", "en": "Roller shutter"}}, {"id": "louvre", "name": {"pt": "Folhas de veneziana", "en": "Louvred leaves"}}]},
+  {"id": "leaf", "name": {"pt": "Largura de cada folha", "en": "Leaf width"}, "type": "length", "unit": "m", "min": 0.4, "max": 1.2, "step": 0.05, "default": 0.75, "when": "dark != 2"},
+  {"id": "blind", "name": {"pt": "Persiana baixada", "en": "Roller shutter lowered"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.4, "when": "dark == 1"},
   {"id": "rows", "name": {"pt": "Divisões na altura", "en": "Panes upwards"}, "type": "count", "unit": "count", "min": 1, "max": 4, "step": 1, "default": 1},
   {"id": "frame", "name": {"pt": "Largura do perfil", "en": "Frame width"}, "type": "length", "unit": "m", "min": 0.025, "max": 0.08, "step": 0.005, "default": 0.045},
   {"id": "metal", "name": {"pt": "Caixilho", "en": "Frame material"}, "type": "material", "kinds": ["metal", "wood", "paint"], "default": "alu_white"},
@@ -22,16 +23,22 @@
  ],
  "let": [
   {"id": "y0", "is": "0.022"},
-  {"id": "fd", "is": "0.07"},
+  {"id": "fd", "is": "dark == 2 ? 0.082 : 0.07"},
   {"id": "zf", "is": "wall / 2 - fd / 2 - 0.004 - setback * (wall - fd - 0.008)"},
   {"id": "s", "is": "clamp(frame * 0.9, 0.024, 0.06)"},
   {"id": "iw", "is": "w - 2 * frame"},
   {"id": "yb", "is": "y0 + frame"},
   {"id": "ih", "is": "h - frame - yb"},
-  {"id": "nl", "is": "2 * max(1, round(iw / (2 * leaf)))"},
-  {"id": "lw", "is": "iw / nl + s / 2"},
-  {"id": "step_l", "is": "iw / nl"},
-  {"id": "wh", "is": "ih - (blind > 0 ? 0.15 : 0)"}
+  {"id": "nk", "is": "2 * max(1, round(iw / (2 * leaf)))"},
+  {"id": "nl", "is": "dark == 2 ? 0 : nk"},
+  {"id": "lw", "is": "iw / nk + s / 2"},
+  {"id": "step_l", "is": "iw / nk"},
+  {"id": "wh", "is": "ih - (dark == 1 ? 0.15 : 0)"},
+  {"id": "m2", "is": "iw > 1.15 ? 2 : 1"},
+  {"id": "nv", "is": "dark == 2 ? m2 : 0"},
+  {"id": "qs", "is": "iw / (2 * m2) + 0.019"},
+  {"id": "shift", "is": "iw / m2 - qs"},
+  {"id": "ns", "is": "clamp(round((wh - 0.098) / 0.042), 5, 48)"}
  ],
  "parts": [
   {"shape": "box", "size": ["w", "y0", "wall"], "at": [0, 0, 0], "hide": ["left", "right"], "joined": true, "material": "stone", "levels": [0, 1]},
@@ -42,7 +49,7 @@
   {"shape": "box", "size": ["frame", "h - y0", "fd"], "at": ["(i == 0 ? -1 : 1) * (w - frame) / 2", "y0", "zf"], "count": 2, "round": 0.0022, "hide": ["bottom"], "grain": "y", "material": "metal", "levels": [0, 2]},
   {"shape": "box", "size": ["iw", "frame", "fd"], "at": [0, "y0", "zf"], "round": 0.0022, "hide": ["left", "right"], "material": "metal", "levels": [0, 2]},
   {"shape": "box", "size": ["iw", "frame", "fd"], "at": [0, "h - frame", "zf"], "round": 0.0022, "hide": ["left", "right"], "material": "metal", "levels": [0, 2]},
-  {"shape": "box", "size": ["iw", 0.006, 0.006], "at": [0, "yb", "zf + (i == 0 ? -0.018 : 0.018)"], "count": 2, "hide": ["left", "right"], "material": "alu_natural", "levels": [0, 0]},
+  {"shape": "box", "size": ["iw", 0.006, 0.006], "at": [0, "yb", "zf + (dark == 2 ? (i - 1) * 0.026 : i == 0 ? -0.018 : 0.018)"], "count": "dark == 2 ? 3 : 2", "hide": ["left", "right"], "material": "alu_natural", "levels": [0, 0]},
   {"shape": "box", "let": [{"id": "k", "is": "floor(i / (2))"}, {"id": "q", "is": "i % (2)"}, {"id": "x0", "is": "-iw / 2 + step_l * k - (k % 2 == 0 ? 0 : s / 2)"}, {"id": "y1", "is": "yb + 0.004"}, {"id": "sw", "is": "lw"}, {"id": "sh", "is": "wh - 0.008"}], "size": ["s", "sh", "0.03"], "at": ["x0 + (q == 0 ? s / 2 : sw - s / 2)", "y1", "zf + (k % 2 == 0 ? 0.018 : -0.018)"], "count": "(nl) * 2", "round": 0.0018, "grain": "y", "moves": "leaf", "material": "metal", "levels": [0, 1]},
   {"shape": "box", "let": [{"id": "k", "is": "floor(i / (2))"}, {"id": "q", "is": "i % (2)"}, {"id": "x0", "is": "-iw / 2 + step_l * k - (k % 2 == 0 ? 0 : s / 2)"}, {"id": "y1", "is": "yb + 0.004"}, {"id": "sw", "is": "lw"}, {"id": "sh", "is": "wh - 0.008"}], "size": ["(sw - 2 * s)", "q == 0 ? s : s", "0.03"], "at": ["x0 + sw / 2", "y1 + q * (sh - s)", "zf + (k % 2 == 0 ? 0.018 : -0.018)"], "count": "(nl) * 2", "round": 0.0018, "hide": ["left", "right"], "moves": "leaf", "material": "metal", "levels": [0, 1]},
   {"shape": "box", "let": [{"id": "k", "is": "floor(i / (1))"}, {"id": "q", "is": "i % (1)"}, {"id": "x0", "is": "-iw / 2 + step_l * k - (k % 2 == 0 ? 0 : s / 2)"}, {"id": "y1", "is": "yb + 0.004"}, {"id": "sw", "is": "lw"}, {"id": "sh", "is": "wh - 0.008"}], "size": ["(sw - 2 * s) + 0.004", "(sh - s - s) + 0.004", 0.006], "at": ["x0 + sw / 2", "y1 + s - 0.002", "zf + (k % 2 == 0 ? 0.018 : -0.018)"], "count": "nl", "hide": ["left", "right", "top", "bottom"], "moves": "leaf", "material": "glass", "levels": [0, 2]},
@@ -51,17 +58,39 @@
   {"shape": "box", "let": [{"id": "k", "is": "floor(i / (4))"}, {"id": "q", "is": "i % (4)"}, {"id": "x0", "is": "-iw / 2 + step_l * k - (k % 2 == 0 ? 0 : s / 2)"}, {"id": "y1", "is": "yb + 0.004"}, {"id": "sw", "is": "lw"}, {"id": "sh", "is": "wh - 0.008"}], "size": ["q < 2 ? s : (sw - 2 * s)", "q < 2 ? sh : q == 2 ? s : s", "0.03"], "at": ["x0 + (q == 0 ? s / 2 : q == 1 ? sw - s / 2 : sw / 2)", "y1 + (q == 3 ? sh - s : 0)", "zf + (k % 2 == 0 ? 0.018 : -0.018)"], "count": "(nl) * 4", "hide": ["left", "right", "top", "bottom"], "moves": "leaf", "material": "metal", "levels": [2, 2]},
   {"shape": "box", "let": [{"id": "k", "is": "floor(i / (max(1, rows - 1)))"}, {"id": "q", "is": "i % (max(1, rows - 1))"}, {"id": "x0", "is": "-iw / 2 + step_l * k - (k % 2 == 0 ? 0 : s / 2)"}, {"id": "y1", "is": "yb + 0.004"}, {"id": "sw", "is": "lw"}, {"id": "sh", "is": "wh - 0.008"}], "size": ["(sw - 2 * s)", "0.02", 0.03], "at": ["x0 + sw / 2", "y1 + s + (sh - s - s) * (q + 1) / (rows) - 0.02 / 2", "zf + (k % 2 == 0 ? 0.018 : -0.018)"], "count": "rows > 1 ? (nl) * (rows - 1) : 0", "hide": ["left", "right", "top", "bottom"], "moves": "leaf", "material": "metal", "levels": [2, 2]},
   {"shape": "box", "size": [0.02, 0.16, 0.006], "at": ["-iw / 2 + step_l * i + (i % 2 == 0 ? 0.02 : step_l - 0.02)", "yb + wh * 0.42", "zf + (i % 2 == 0 ? 0.018 : -0.018) - 0.018"], "count": "nl", "round": 0.002, "moves": "leaf", "material": "gasket", "levels": [0, 0]},
-  {"shape": "box", "size": ["iw", 0.15, "fd + 0.02"], "at": [0, "h - frame - 0.15", "zf"], "when": "blind > 0", "round": 0.004, "hide": ["left", "right"], "material": "metal", "levels": [0, 2]},
-  {"shape": "box", "size": ["iw - 0.01", 0.036, 0.01], "at": [0, "h - frame - 0.15 - 0.04 * (i + 1)", "zf + 0.04"], "count": "blind > 0 ? max(1, round((ih - 0.15) * blind / 0.04)) : 0", "bow": 0.004, "hide": ["left", "right"], "material": "metal", "levels": [0, 1]}
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (2))"}, {"id": "q", "is": "i % (2)"}, {"id": "x0", "is": "(k == 0 ? -iw / 2 : iw / 2 - qs)"}], "size": [0.038, "(wh - 0.008)", 0.024], "at": ["x0 + (q == 0 ? 0.019 : qs - 0.019)", "yb + 0.004", "zf + 0.026"], "count": "(nv) * 2", "round": 0.0018, "grain": "y", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (2))"}, {"id": "q", "is": "i % (2)"}, {"id": "x0", "is": "(k == 0 ? -iw / 2 : iw / 2 - qs)"}], "size": ["qs - 0.076", 0.045, 0.024], "at": ["x0 + qs / 2", "yb + 0.004 + q * ((wh - 0.008) - 0.045)", "zf + 0.026"], "count": "(nv) * 2", "round": 0.0018, "hide": ["left", "right"], "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (ns))"}, {"id": "q", "is": "i % (ns)"}, {"id": "x0", "is": "(k == 0 ? -iw / 2 : iw / 2 - qs)"}], "size": ["qs - 0.074", 0.003, "sqrt(((wh - 0.098) / ns) * ((wh - 0.098) / ns) + 0.0004)"], "at": ["x0 + qs / 2", "yb + 0.004 + 0.0435 + ((wh - 0.098) / ns) * (q + 0.5)", "zf + 0.026"], "count": "(nv) * ns", "turn": ["atan2(((wh - 0.098) / ns), 0.02)", 0, 0], "hide": ["left", "right"], "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (1))"}, {"id": "q", "is": "i % (1)"}, {"id": "x0", "is": "(k == 0 ? -iw / 2 : iw / 2 - qs)"}], "size": ["qs - 0.076", "(wh - 0.008) - 0.09", 0.012], "at": ["x0 + qs / 2", "yb + 0.004 + 0.045", "zf + 0.026"], "count": "nv", "hide": ["left", "right", "top", "bottom"], "material": "metal", "levels": [1, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (1))"}, {"id": "q", "is": "i % (1)"}, {"id": "x0", "is": "(k == 0 ? -iw / 2 : iw / 2 - qs)"}], "size": ["qs", "(wh - 0.008)", 0.022], "at": ["x0 + qs / 2", "yb + 0.004", "zf + 0.026"], "count": "nv", "material": "metal", "levels": [2, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (1))"}, {"id": "q", "is": "i % (1)"}, {"id": "x0", "is": "(k == 0 ? -iw / 2 : iw / 2 - qs)"}], "size": [0.016, 0.13, 0.005], "at": ["x0 + ((k == 0) == (m2 == 2) ? qs - 0.019 : 0.019)", "yb + wh * 0.42", "zf + 0.026 - 0.0125"], "count": 0, "round": 0.002, "material": "gasket", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (2))"}, {"id": "q", "is": "i % (2)"}, {"id": "x0", "is": "(k == 0 ? -iw / 2 : iw / 2 - qs)"}], "size": [0.038, "(wh - 0.008)", 0.024], "at": ["x0 + (q == 0 ? 0.019 : qs - 0.019)", "yb + 0.004", "zf"], "count": "(nv) * 2", "round": 0.0018, "grain": "y", "moves": "louvre", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (2))"}, {"id": "q", "is": "i % (2)"}, {"id": "x0", "is": "(k == 0 ? -iw / 2 : iw / 2 - qs)"}], "size": ["qs - 0.076", 0.045, 0.024], "at": ["x0 + qs / 2", "yb + 0.004 + q * ((wh - 0.008) - 0.045)", "zf"], "count": "(nv) * 2", "round": 0.0018, "hide": ["left", "right"], "moves": "louvre", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (ns))"}, {"id": "q", "is": "i % (ns)"}, {"id": "x0", "is": "(k == 0 ? -iw / 2 : iw / 2 - qs)"}], "size": ["qs - 0.074", 0.003, "sqrt(((wh - 0.098) / ns) * ((wh - 0.098) / ns) + 0.0004)"], "at": ["x0 + qs / 2", "yb + 0.004 + 0.0435 + ((wh - 0.098) / ns) * (q + 0.5)", "zf"], "count": "(nv) * ns", "turn": ["atan2(((wh - 0.098) / ns), 0.02)", 0, 0], "hide": ["left", "right"], "moves": "louvre", "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (1))"}, {"id": "q", "is": "i % (1)"}, {"id": "x0", "is": "(k == 0 ? -iw / 2 : iw / 2 - qs)"}], "size": ["qs - 0.076", "(wh - 0.008) - 0.09", 0.012], "at": ["x0 + qs / 2", "yb + 0.004 + 0.045", "zf"], "count": "nv", "hide": ["left", "right", "top", "bottom"], "moves": "louvre", "material": "metal", "levels": [1, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (1))"}, {"id": "q", "is": "i % (1)"}, {"id": "x0", "is": "(k == 0 ? -iw / 2 : iw / 2 - qs)"}], "size": ["qs", "(wh - 0.008)", 0.022], "at": ["x0 + qs / 2", "yb + 0.004", "zf"], "count": "nv", "moves": "louvre", "material": "metal", "levels": [2, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (1))"}, {"id": "q", "is": "i % (1)"}, {"id": "x0", "is": "(k == 0 ? -iw / 2 : iw / 2 - qs)"}], "size": [0.016, 0.13, 0.005], "at": ["x0 + ((k == 0) == (m2 == 2) ? qs - 0.019 : 0.019)", "yb + wh * 0.42", "zf - 0.0125"], "count": "nv", "round": 0.002, "moves": "louvre", "material": "gasket", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (2))"}, {"id": "q", "is": "i % (2)"}, {"id": "x0", "is": "(m2 == 1 ? iw / 2 - qs : k == 0 ? -qs : 0)"}, {"id": "y1", "is": "yb + 0.004"}, {"id": "sw", "is": "qs"}, {"id": "sh", "is": "wh - 0.008"}], "size": ["s", "sh", "0.022"], "at": ["x0 + (q == 0 ? s / 2 : sw - s / 2)", "y1", "zf - 0.026"], "count": "(nv) * 2", "round": 0.0018, "grain": "y", "moves": "pane", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (2))"}, {"id": "q", "is": "i % (2)"}, {"id": "x0", "is": "(m2 == 1 ? iw / 2 - qs : k == 0 ? -qs : 0)"}, {"id": "y1", "is": "yb + 0.004"}, {"id": "sw", "is": "qs"}, {"id": "sh", "is": "wh - 0.008"}], "size": ["(sw - 2 * s)", "q == 0 ? s : s", "0.022"], "at": ["x0 + sw / 2", "y1 + q * (sh - s)", "zf - 0.026"], "count": "(nv) * 2", "round": 0.0018, "hide": ["left", "right"], "moves": "pane", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (1))"}, {"id": "q", "is": "i % (1)"}, {"id": "x0", "is": "(m2 == 1 ? iw / 2 - qs : k == 0 ? -qs : 0)"}, {"id": "y1", "is": "yb + 0.004"}, {"id": "sw", "is": "qs"}, {"id": "sh", "is": "wh - 0.008"}], "size": ["(sw - 2 * s) + 0.004", "(sh - s - s) + 0.004", 0.006], "at": ["x0 + sw / 2", "y1 + s - 0.002", "zf - 0.026"], "count": "nv", "hide": ["left", "right", "top", "bottom"], "moves": "pane", "material": "glass", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (max(1, rows - 1)))"}, {"id": "q", "is": "i % (max(1, rows - 1))"}, {"id": "x0", "is": "(m2 == 1 ? iw / 2 - qs : k == 0 ? -qs : 0)"}, {"id": "y1", "is": "yb + 0.004"}, {"id": "sw", "is": "qs"}, {"id": "sh", "is": "wh - 0.008"}], "size": ["(sw - 2 * s)", "0.02", 0.03], "at": ["x0 + sw / 2", "y1 + s + (sh - s - s) * (q + 1) / (rows) - 0.02 / 2", "zf - 0.026"], "count": "rows > 1 ? (nv) * (rows - 1) : 0", "round": 0.0018, "hide": ["left", "right"], "moves": "pane", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (4))"}, {"id": "q", "is": "i % (4)"}, {"id": "x0", "is": "(m2 == 1 ? iw / 2 - qs : k == 0 ? -qs : 0)"}, {"id": "y1", "is": "yb + 0.004"}, {"id": "sw", "is": "qs"}, {"id": "sh", "is": "wh - 0.008"}], "size": ["q < 2 ? s : (sw - 2 * s)", "q < 2 ? sh : q == 2 ? s : s", "0.022"], "at": ["x0 + (q == 0 ? s / 2 : q == 1 ? sw - s / 2 : sw / 2)", "y1 + (q == 3 ? sh - s : 0)", "zf - 0.026"], "count": "(nv) * 4", "hide": ["left", "right", "top", "bottom"], "moves": "pane", "material": "metal", "levels": [2, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (max(1, rows - 1)))"}, {"id": "q", "is": "i % (max(1, rows - 1))"}, {"id": "x0", "is": "(m2 == 1 ? iw / 2 - qs : k == 0 ? -qs : 0)"}, {"id": "y1", "is": "yb + 0.004"}, {"id": "sw", "is": "qs"}, {"id": "sh", "is": "wh - 0.008"}], "size": ["(sw - 2 * s)", "0.02", 0.03], "at": ["x0 + sw / 2", "y1 + s + (sh - s - s) * (q + 1) / (rows) - 0.02 / 2", "zf - 0.026"], "count": "rows > 1 ? (nv) * (rows - 1) : 0", "hide": ["left", "right", "top", "bottom"], "moves": "pane", "material": "metal", "levels": [2, 2]},
+  {"shape": "box", "size": [0.016, 0.13, 0.005], "at": ["-qs * (m2 == 2) + (m2 == 1 ? iw / 2 - qs + 0.02 : i == 0 ? qs - 0.02 : qs + 0.02)", "yb + wh * 0.42", "zf - 0.0395"], "count": "nv", "round": 0.002, "moves": "pane", "material": "gasket", "levels": [0, 0]},
+  {"shape": "box", "size": ["iw", 0.15, "fd + 0.02"], "at": [0, "h - frame - 0.15", "zf"], "when": "dark == 1", "round": 0.004, "hide": ["left", "right"], "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["iw - 0.01", 0.036, 0.01], "at": [0, "h - frame - 0.15 - 0.04 * (i + 1)", "zf + 0.04"], "count": "dark == 1 && blind > 0 ? max(1, round((ih - 0.15) * blind / 0.04)) : 0", "bow": 0.004, "hide": ["left", "right"], "material": "metal", "levels": [0, 1]}
  ],
  "moving": [
-  {"id": "leaf", "name": {"pt": "Folhas", "en": "Leaves"}, "kind": "slide", "axis": ["i % 2 == 0 ? 1 : -1", 0, 0], "each": "nl", "open": "floor(i / 2) * 2 == i ? step_l - s : 0", "seconds": 0.9}
+  {"id": "leaf", "name": {"pt": "Folhas", "en": "Leaves"}, "kind": "slide", "axis": ["i % 2 == 0 ? 1 : -1", 0, 0], "each": "nl", "open": "floor(i / 2) * 2 == i ? step_l - s : 0", "seconds": 0.9},
+  {"id": "louvre", "name": {"pt": "Venezianas", "en": "Louvres"}, "kind": "slide", "axis": ["i == 0 ? 1 : -1", 0, 0], "each": "nv", "open": "shift", "seconds": 0.9, "say": {"pt": ["Fechar", "Abrir"], "en": ["Close", "Open"]}},
+  {"id": "pane", "name": {"pt": "Vidros", "en": "Glass leaves"}, "kind": "slide", "axis": ["m2 == 2 && i == 1 ? 1 : -1", 0, 0], "each": "nv", "open": "shift", "seconds": 0.9}
  ],
  "anchors": [
-  {"id": "handle", "kind": "hand", "at": ["-iw / 2 + step_l * i + (i % 2 == 0 ? 0.02 : step_l - 0.02)", "yb + ih * 0.45", "-wall / 2 - 0.05"], "face": 0, "count": "nl"}
+  {"id": "handle", "kind": "hand", "at": ["-iw / 2 + step_l * i + (i % 2 == 0 ? 0.02 : step_l - 0.02)", "yb + ih * 0.45", "-wall / 2 - 0.05"], "face": 0, "count": "nl"},
+  {"id": "handle", "kind": "hand", "at": ["m2 == 1 ? iw / 2 - qs + 0.02 : i == 0 ? -0.02 : 0.02", "yb + ih * 0.45", "-wall / 2 - 0.05"], "face": 0, "count": "nv"}
  ],
  "facts": [
-  {"id": "leaves", "name": {"pt": "Folhas", "en": "Leaves"}, "is": "nl", "unit": "count"},
-  {"id": "glass_m2", "name": {"pt": "Área de vidro", "en": "Glass area"}, "is": "iw * wh", "unit": "m2"}
+  {"id": "leaves", "name": {"pt": "Folhas", "en": "Leaves"}, "is": "dark == 2 ? 3 * m2 : nl", "unit": "count"},
+  {"id": "glass_m2", "name": {"pt": "Área de vidro", "en": "Glass area"}, "is": "dark == 2 ? iw * wh / 2 : iw * wh", "unit": "m2"}
  ]
 }

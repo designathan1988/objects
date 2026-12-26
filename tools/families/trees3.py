@@ -33,10 +33,10 @@ def whorled(leaf, *, thick, rings, each, reach, rise, bend, cards, size, tilt, w
 pine = tree("tree_pine", "Pine", "Usual sizes: pine 10 to 25 m high, conical crown of 4 to 8 m, straight trunk of 30 to 60 cm, one tier of branches per year",
             [H(11, 1.5, 28), W(5.6, 0.8, 12), BOLE(2, 0.2, 14), AGE(0.4), DENSE(0.9), LEAN(0, 8), LEAF("crown_deep"), BARK("bark_red")],
             whorled("needle", thick=0.011, rings="clamp(round(tall / (0.36 + 0.030 * tall)), 4, 15)", each=5, reach="0.14 + 0.86 * pow(1 - t, 1.15 - 0.65 * age)", rise="lerp(-0.12, 0.75, t * t)", bend="lerp(-0.4, 0.4, t)",
-                    cards=(1.0, 0.72, 0.46, 0.9), size="clamp(0.26 + 0.42 * lb, 0.16, min(1.7, 0.35 * ht))", tilt=(8, 50)))
+                    cards=(1.0, 0.72, 0.46, 0.9), size="clamp(0.26 + 0.42 * lb, 0.16, min(1.7, 0.35 * ht))", tilt=(2, 60), near=1.35))
 araucaria = tree("tree_araucaria", "Paraná pine", "Usual sizes: mature araucaria 15 to 35 m high, straight bare trunk of 50 to 120 cm, goblet crown of 8 to 14 m with branches in tiers; the young one is a cone",
                  [H(16, 2, 36), W(10, 1.2, 16), BOLE(10.5, 0.2, 26), AGE(0.65), DENSE(0.9), LEAN(0, 6), LEAF("crown_deep"), BARK("bark_dark")],
-                 whorled("monkey", thick=0.0125, rings="clamp(round(tall / (0.3 + 0.045 * tall)), 3, 8)", each=7, reach="(age < 0.35 ? 0.15 + 0.85 * (1 - t) : 1 - 0.45 * t * t)", rise="(age < 0.35 ? 0.1 : lerp(0.52, 0.18, t))", bend="-0.12", cards=(1.0, *(f"(age < 0.35 ? {a} : {b})" for a, b in ((0.62, 0.93), (0.34, 1.0), (0.82, 0.82), (0.48, 0.97)))), size="clamp(0.20 + 0.22 * lb, 0.16, min(1.5, 0.35 * ht))", tilt=(52, 90), wide=1.05, near=0.98, pieces=3, top=5, roots=4))
+                 whorled("monkey", thick=0.0125, rings="clamp(round(tall / (0.3 + 0.045 * tall)), 3, 8)", each=7, reach="(age < 0.35 ? 0.15 + 0.85 * (1 - t) : 1 - 0.45 * t * t)", rise="(age < 0.35 ? 0.1 : lerp(0.52, 0.18, t))", bend="-0.12", cards=(1.0, *(f"(age < 0.35 ? {a} : {b})" for a, b in ((0.62, 0.93), (0.34, 1.0), (0.82, 0.82), (0.48, 0.97)))), size="clamp(0.20 + 0.22 * lb, 0.16, min(1.5, 0.35 * ht))", tilt=(52, 90), wide=1.05, near=0.98, pieces=4, top=5, roots=4))
 
 # ------------------------------------------------------------------ clipped or close-grown: a dark body with leaves all over it
 flame = lambda t: f"cr * min(1, 1.84 * pow({t} + 0.03, 0.30 - 0.12 * age) * pow(1 - {t}, 0.98 - 0.3 * age) * (1 - 0.06 * age))"

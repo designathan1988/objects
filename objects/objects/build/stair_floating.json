@@ -10,7 +10,7 @@
  "over": 0.05,
  "params": [
   {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.7, "max": 1.6, "step": 0.001, "default": 1.0, "handle": {"axis": "x", "still": "middle"}},
-  {"id": "h", "name": {"pt": "Altura a vencer", "en": "Rise"}, "type": "length", "unit": "m", "min": 1.2, "max": 4.5, "step": 0.001, "default": 2.88, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "h", "name": {"pt": "Altura a vencer", "en": "Rise"}, "type": "length", "unit": "m", "min": 1.2, "max": 3.7, "step": 0.001, "default": 2.88, "handle": {"axis": "y", "still": "floor"}},
   {"id": "l", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 1.5, "max": 9, "step": 0.001, "default": 4.4, "handle": {"axis": "z", "still": "left"}},
   {"id": "thick", "name": {"pt": "Espessura do degrau", "en": "Tread thickness"}, "type": "length", "unit": "m", "min": 0.04, "max": 0.16, "step": 0.005, "default": 0.08},
   {"id": "side", "name": {"pt": "Parede", "en": "Wall side"}, "type": "choice", "default": "left", "options": [{"id": "left", "name": {"pt": "À esquerda", "en": "Left"}}, {"id": "right", "name": {"pt": "À direita", "en": "Right"}}]},
@@ -20,7 +20,7 @@
  ],
  "let": [
   {"id": "sg", "is": "side == 0 ? 1 : -1"},
-  {"id": "steps", "is": "max(4, round(h / 0.175))"},
+  {"id": "steps", "is": "max(4, ceil(h / 0.18 - 0.001))"},
   {"id": "e", "is": "h / steps"},
   {"id": "p", "is": "clamp((l) / max(1, (steps - 1)), clamp(0.63 - 2 * e, 0.28, 0.32), clamp(0.65 - 2 * e, 0.28, 0.32))"},
   {"id": "td", "is": "(steps - 1) * p"},

@@ -349,7 +349,7 @@ DRAWN = {
     "crown_spike": lambda n: panicles(n, 16, 0.21, 0.044, 0.0155, 66, 6, True),
     "crown_frond_a": lambda n: fronds(("crown_frond_a", "crown_frond_b", "crown_frond_c")),
     "crown_fan": fan,
-    "crown_needle": lambda n: needles(n, 7, 0.62, 0.085, 0.0075),
+    "crown_needle": lambda n: needles(n, 13, 0.70, 0.075, 0.0065, fanned=1.45),
     "crown_monkey": lambda n: needles(n, 11, 0.70, 0.058, 0.017, seed=10, fanned=1.5, stout=0.012),
     "crown_plume": plume,
     "crown_willow": lambda n: strands(n, 0.25, 0.034, 6, 0.075),
