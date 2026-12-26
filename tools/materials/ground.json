@@ -27,6 +27,7 @@
  ["clay_dark", "none", "#4b3a2d", "soil", 0.98, 0, "earth", ["Terra preta", "Dark earth"], {"vary": 0.16}],
  ["water_deep", "glass", "#3f7480", "ripple", 0.05, 0, "water", ["Água verde-azulada", "Blue-green water"], {"alpha": 0.72}],
  ["water_clear", "glass", "#8cc0c2", "ripple", 0.05, 0, "water", ["Água clara", "Clear water"], {"alpha": 0.4}],
+ ["leaf_litter", "none", "#8f6230", "foliage", 0.8, 0, null, null, {"vary": 0.2}],
  ["water_brown", "glass", "#75613a", "ripple", 0.05, 0, "water", ["Água barrenta", "Muddy water"], {"alpha": 0.8}],
  ["water_fall", "glass", "#cfe4e8", "ripple", 0.2, 0, null, null, {"alpha": 0.72}]
 ]}

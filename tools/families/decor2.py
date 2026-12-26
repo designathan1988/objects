@@ -163,7 +163,13 @@ books = recipe("books", "Books", M + "livros de 14 x 21, 16 x 23 e 21 x 28 cm co
     dict(tb="max(tk, w / 70)", x0="-w / 2 + (ends ? 0.016 : 0)", lean_="9", shown="max(1, floor((w - (ends ? 0.032 + tb * 0.72 + h * 0.88 * sin(9) + 0.02 : 0)) / tb))", piled="layout == 0 ? 0 : max(1, floor((h - (layout == 2 ? 0.026 : 0)) / tb))"), over=0.07, loose=True, facts=[fact("books", "Livros", "Books", "layout == 0 ? shown + ends : piled + (layout == 2)")])
 
 # ------------------------------------------------------------------ candles
-WICK = lambda x, y, z, own, count_, when, k="1": [cyl(0.0009, 0.012, [x, y, z], "charcoal", NEAR, let=own, count=count_, when=when), afar(lathe([[0, 0], [f"0.0052 * {k}", 0.007, 0.005], [f"0.0034 * {k}", 0.018, 0.012], [0, 0.034]], [x, v(y, 0.006), z], "flame", ALL, **{q: w_ for q, w_ in (("let", own), ("count", count_)) if w_}, when=f"({when}) && lit"), 0.004, 0.03)]
+def candle_flame(x, y, z, own, count_, when, k):
+    """The flame on a wick: three cards that cross, so the `i` of the candle is a third of the card's."""
+    of = lambda t: re.sub(r"\bi\b", "floor(i / 3)", str(t))
+    return part("card", "fire_candle", ALL, [of(x), of(v(y, 0.003)), of(z)], size=[f"0.026 * {k}", 0.052], picture="flame", count=f"3 * ({count_ or 1})", let={q: of(t) for q, t in (own or {}).items()} or None, turn=[0, "60 * (i % 3)", 0], when=of(f"({when}) && lit"))
+
+
+WICK = lambda x, y, z, own, count_, when, k="1": [cyl(0.0009, 0.012, [x, y, z], "charcoal", NEAR, let=own, count=count_, when=when), candle_flame(x, y, z, own, count_, when, k)]
 WAX = lambda r_, tall, x, y, z, own, count_, when, soft="0.004": afar(lathe([[0, 0], [r_, 0], [r_, tall, soft], [f"({r_}) * 0.8", v(tall, 0.0), 0.003], [f"({r_}) * 0.55", v(tall, "-0.004")], [0, v(tall, "-0.005")]], [x, y, z], "wax", ALL, **{q: w_ for q, w_ in (("let", own), ("count", count_)) if w_}, when=when), r_, tall)
 FAT = dict(rc="min(0.04, min(w, d) * 0.2) * (i % 2 == 0 ? 1 : 0.8)", tc="(h - 0.06) * (i == 0 ? 1 : i == 1 ? 0.62 : i == 2 ? 0.8 : 0.4 + 0.3 * rand(i))", xc="np == 1 ? 0 : (w - 0.03 - 2 * rc) * ((i + 0.5) / np - 0.5) * np / max(np - 1, 1)", zc="np < 3 ? 0 : (i % 2 == 0 ? -1 : 1) * (d / 2 - 0.02 - rc) * 0.62")
 ARM_ = dict(s_="(i - (arms - 1) / 2) / max((arms - 1) / 2, 1)", xc="s_ * (w / 2 - 0.024)", yc="h * 0.42 + h * 0.12 * (1 - s_ * s_)")

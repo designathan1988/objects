@@ -3,6 +3,7 @@ Usage: python3 tools/families/leisure_a.py"""
 import math
 
 from lib import *
+from parts import fire
 
 M = "Medidas de mercado: "
 W = lambda d, lo, hi, pt="Largura", en="Width": length("w", pt, en, d, lo, hi, "x")
@@ -415,7 +416,7 @@ oven = recipe("pizza_oven", "Pizza oven", M + "forno a lenha com 80 cm a 1,20 m 
 
 CURVE = "360 * (i + 0.5) / nb_"  # three benches, or stumps, round the fire
 pit = recipe("fire_pit", "Fire pit", M + "80 cm a 1,20 m de diâmetro e 25 a 40 cm de altura, pedras de 15 a 25 cm ou blocos de 30 cm, bacia de aço de 3 a 6 mm; bancos a 60 cm ou mais do fogo com assento a 42 cm", ["ww", "hh", "ww"],
-    [length("w", "Diâmetro da fogueira", "Diameter of the fire", 1.05, 0.7, 1.8, "r"), H(0.32, 0.2, 0.55, "Altura da borda", "Rim height"), choice("kind", "Tipo", "Kind", "stones", ("stones", "Pedras", "Stones"), ("blocks", "Blocos com tampa", "Blocks with a cap"), ("bowl", "Bacia de aço", "Steel bowl")), choice("seats", "Assentos em volta", "Seats round it", "none", ("none", "Sem assentos", "None"), ("benches", "Bancos curvos", "Curved benches"), ("stumps", "Tocos de tronco", "Tree stumps")), count("wood_n", "Toras no fogo", "Logs on the fire", 5, 0, 8), switch("grate", "Grelha giratória", "Swinging grate", False),
+    [length("w", "Diâmetro da fogueira", "Diameter of the fire", 1.05, 0.7, 1.8, "r"), H(0.32, 0.2, 0.55, "Altura da borda", "Rim height"), choice("kind", "Tipo", "Kind", "stones", ("stones", "Pedras", "Stones"), ("blocks", "Blocos com tampa", "Blocks with a cap"), ("bowl", "Bacia de aço", "Steel bowl")), switch("burning", "Fogo aceso", "Fire burning", True), choice("seats", "Assentos em volta", "Seats round it", "none", ("none", "Sem assentos", "None"), ("benches", "Bancos curvos", "Curved benches"), ("stumps", "Tocos de tronco", "Tree stumps")), count("wood_n", "Toras no fogo", "Logs on the fire", 5, 0, 8), switch("grate", "Grelha giratória", "Swinging grate", False),
      stuff("stone", "Pedra ou bloco", "Stone or block", "granite_grey", "stone clay masonry", "kind < 2 || seats == 1"), stuff("steel", "Aço", "Steel", "iron_black", "metal paint", "kind == 2 || grate"), stuff("timber", "Assento", "Seat", "teak", "wood stone", "seats == 1")],
     [# stones laid as they come, one course over the other
      box("2 * pi * rs / nk * (0.9 + 0.22 * rand(i * 5))", "h / nl_ * (0.92 + 0.14 * rand(i * 5 + 1))", "0.19 + 0.05 * rand(i * 5 + 2)", ["rs * cos(ta)", "h / nl_ * floor(i / nk) * 0.97", "rs * sin(ta)"], ["stone", "granite_beige"], ALL, pick="(i * 3) % 8 < 3 ? 1 : 0", let=dict(ta="360 * (i + 0.5 * floor(i / nk) + 0.12 * rand(i * 5 + 4)) / nk"), count="kind == 0 ? nk * nl_ : 0", turn=["(rand(i * 5 + 1) - 0.5) * 8", "90 - ta + (rand(i * 5 + 2) - 0.5) * 12", "(rand(i * 5 + 3) - 0.5) * 7"], round=0.03),
@@ -425,6 +426,7 @@ pit = recipe("fire_pit", "Fire pit", M + "80 cm a 1,20 m de diâmetro e 25 a 40 
      lathe([[0.05, 0], [0.064, 0.0], [0.064, 0.02], [0.05, 0.02], [0.05, 0]], [f"{sg} * (w / 2 + 0.036)", "h - 0.026", 0], "steel", NEAR, count="kind == 2 ? 2 : 0"),
      # the bed of embers and the logs that lean on one another over it
      cyl("rf", 0.03, [0, "yf", 0], "charcoal", ALL), lumps(54, 0, 0, "1", "1", "yf + 0.026", 0.055, round_="rf * 0.92"), cyl("rf * 0.62", 0.012, [0, "yf + 0.026", 0], "ember", ALL),
+     fire([0, "yf + 0.02", 0], "rf * 1.25", "0.34 + w * 0.32", seed=5, when="burning"), fire(["rf * 0.4 * cos(q * 120 + 30)", "yf + 0.02", "rf * 0.4 * sin(q * 120 + 30)"], "rf * 0.85", "0.2 + w * 0.22 + 0.08 * rand(q)", 3, seed=9, when="burning"),
      cyl("0.036 + 0.01 * rand(i * 3 + 7)", "ll", ["ll * 0.36 * sin(ta)", "yf + 0.034 + ll / 2 * (cos(lean_) - 1) + 0.026", "ll * 0.36 * cos(ta)"], ["bark", "bark", "charcoal"], ALL, pick="i % 3", let=dict(ta="360 * i / max(1, wood_n) + 24 * rand(i + 60)", lean_="47"), count="wood_n", turn=["-lean_", "ta", 0]),
      # a grate on an arm that swings away
      wired([cyl(0.017, 0.86, ["w / 2 + 0.05", 0, 0], "steel", ALL, grain="y"), cyl(0.05, 0.012, ["w / 2 + 0.05", 0, 0], "steel", NEAR), cyl(0.024, 0.07, ["w / 2 + 0.05", "yg - 0.035", 0], "steel", MID, moves="arm"), bar(0.009, [["w / 2 + 0.05", "yg", 0], ["rg - 0.005", "yg", 0]], [0, 0, 0], "steel", MID, moves="arm"), lathe([["rg - 0.012", 0], ["rg", 0], ["rg", 0.012], ["rg - 0.012", 0.012], ["rg - 0.012", 0]], [0, "yg - 0.006", 0], "steel", MID, moves="arm"),

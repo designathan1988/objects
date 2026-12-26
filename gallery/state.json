@@ -1,0 +1,41 @@
+{
+ "redo": {
+  "roller_coaster_track": "circuito completo e fechado",
+  "bonfire": "fogo novo"
+ },
+ "review": [
+  "bench",
+  "bird_bath",
+  "clothes_line",
+  "doghouse",
+  "edging",
+  "fence_bars",
+  "fence_electric",
+  "fence_glass",
+  "fence_mesh",
+  "fence_picket",
+  "fence_pier",
+  "fence_wire",
+  "fence_wood",
+  "garden_fountain",
+  "garden_swing",
+  "greenhouse",
+  "hedge",
+  "path_paving",
+  "planter",
+  "shed",
+  "statue",
+  "tool_shed",
+  "vegetable_bed",
+  "wall_masonry",
+  "wall_screen",
+  "wall_stone"
+ ],
+ "show": [
+  "historic_lamp",
+  "tree_ipe_yellow",
+  "sofa",
+  "play_tower",
+  "newsstand"
+ ]
+}

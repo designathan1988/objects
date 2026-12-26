@@ -1,0 +1,7 @@
+{"materials": [
+ ["fire", "none", "#ff7414", null, 0.9, 0, null, null, {"flame": true, "tile_m": 0.3}],
+ ["fire_large", "none", "#ff7010", null, 0.9, 0, null, null, {"flame": true, "tile_m": 1.0}],
+ ["fire_flare", "none", "#ff8a24", null, 0.9, 0, null, null, {"flame": true, "tile_m": 0.7}],
+ ["fire_candle", "none", "#ffa030", null, 0.9, 0, null, null, {"flame": true, "tile_m": 0.09}],
+ ["fire_gas", "none", "#2f7ff0", null, 0.9, 0, null, null, {"flame": true, "tile_m": 0.06}]
+]}

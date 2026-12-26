@@ -293,7 +293,7 @@ func material(name: StringName, double: bool = false, lit: bool = false, picture
 	made.set_shader_parameter(&"rough", e.get("rough", 0.6))
 	made.set_shader_parameter(&"metal", e.get("metal", 0.0))
 	made.set_shader_parameter(&"tile_m", e.get("tile_m", 1.0))
-	if not picture.is_empty():
+	if not picture.is_empty() and not e.has("flame"):
 		made.set_shader_parameter(&"colour_map", _texture("textures/card_%s.png" % picture))
 	elif e.get("maps") is Dictionary:
 		var maps: Dictionary = e["maps"]
@@ -308,13 +308,13 @@ func material(name: StringName, double: bool = false, lit: bool = false, picture
 			made.set_shader_parameter(StringName(extra), e[extra])
 	if e.has("glow"):
 		made.set_shader_parameter(&"glow", e["glow"] if lit else 0.0)
-		if e.has("fire") and lit:
-			made.set_shader_parameter(&"takes", 0.0)
 	_materials[key] = made
 	return made
 
 
 static func _shader_of(e: Dictionary, picture: StringName) -> String:
+	if e.has("flame"):
+		return "flame"
 	if not picture.is_empty():
 		return "leaf"
 	if e.has("glow"):

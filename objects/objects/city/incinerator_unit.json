@@ -47,7 +47,7 @@
   {"shape": "box", "size": [0.8, 0.9, 0.1], "at": ["xf", 0.64, "fd / 2 - 0.8"], "joined": true, "material": "brick_fire", "levels": [0, 2]},
   {"shape": "box", "size": [0.6, 0.12, 0.6], "at": ["xf", 0.74, "fd / 2 - 0.42"], "material": "charcoal", "levels": [0, 1]},
   {"shape": "box", "size": ["0.06 + 0.1 * rand(i * 3 + 1)", "0.05 + 0.06 * rand(i * 3 + 2)", 0.09], "at": ["xf + 0.5 * (rand(i * 3 + 3) - 0.5)", 0.84, "fd / 2 - 0.42 + 0.45 * (rand(i + 60) - 0.5)"], "count": 16, "turn": ["60 * rand(i + 61)", "180 * rand(i + 62)", 0], "pick": "lit ? i : 1", "material": ["ember", "charcoal", "ember"], "levels": [0, 0]},
-  {"shape": "lathe", "points": [[0.02, 0], [0.09, 0.05], [0.07, 0.16], [0.001, 0.34]], "at": ["xf + 0.17 * (i - 1)", 0.84, "fd / 2 - 0.45 + 0.1 * (i % 2)"], "count": "lit ? 3 : 0", "material": "gas_flame", "levels": [0, 1]},
+  {"shape": "card", "let": [{"id": "q", "is": "floor(i / 3)"}], "size": [0.3, 0.42], "at": ["xf + 0.17 * (q - 1)", 0.84, "fd / 2 - 0.45 + 0.1 * (q % 2)"], "picture": "flame", "count": "3 * (3)", "turn": [0, "60 * (i % 3) + 60 * rand(q + 0)", 0], "when": "lit", "material": "fire", "levels": [0, 2]},
   {"shape": "box", "size": [0.9, 0.82, 0.05], "at": ["xf", 0.69, "fd / 2 + 0.03"], "round": 0.01, "moves": "door", "material": "body", "levels": [0, 2]},
   {"shape": "box", "size": [0.66, 0.6, 0.07], "at": ["xf", 0.8, "fd / 2 - 0.035"], "moves": "door", "material": "brick_fire", "levels": [0, 1]},
   {"shape": "box", "size": [0.9, 0.06, 0.03], "at": ["xf", "0.86 + 0.42 * i", "fd / 2 + 0.07"], "count": 2, "round": 0.004, "moves": "door", "material": "accent", "levels": [0, 1]},

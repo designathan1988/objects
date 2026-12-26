@@ -1,5 +1,5 @@
 {"materials": [
- ["ember", "none", "#862e08", "gravel", 0.95, 0, null, null, {"glow": 2.7}],
+ ["ember", "none", "#8a2904", "gravel", 0.95, 0, null, null, {"glow": 1.6}],
  ["charcoal", "none", "#232120", "rock", 0.95, 0],
  ["sand_loose", "none", "#cdb78c", "asphalt", 0.95, 0, null, null, {"vary": 0.1, "detail": 0.55}],
  ["mulch", "wood", "#75513a", "bark", 0.95, 0],

@@ -11824,6 +11824,17 @@
    "place": "ground",
    "path": "objects/objects/nature/waterfall.json",
    "picture": "objects/pictures/waterfall.png"
+  },
+  {
+   "id": "mexican_hat",
+   "name": {
+    "pt": "Chapéu mexicano",
+    "en": "Flying chairs"
+   },
+   "group": "city.rides",
+   "place": "ground",
+   "path": "objects/objects/city/mexican_hat.json",
+   "picture": "objects/pictures/mexican_hat.png"
   }
  ]
 }

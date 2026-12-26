@@ -1,0 +1,18 @@
+{"materials": [
+["enamel_red", "paint", "#c3141c", null, 0.3, 0, "paint", ["Esmalte vermelho", "Red enamel"]],
+["enamel_blue", "paint", "#17479e", null, 0.3, 0, "paint", ["Esmalte azul", "Blue enamel"]],
+["enamel_yellow", "paint", "#f4b80a", null, 0.3, 0, "paint", ["Esmalte amarelo", "Yellow enamel"]],
+["enamel_turquoise", "paint", "#109a9e", null, 0.3, 0, "paint", ["Esmalte turquesa", "Turquoise enamel"]],
+["enamel_pink", "paint", "#dc3c86", null, 0.3, 0, "paint", ["Esmalte rosa", "Pink enamel"]],
+["enamel_purple", "paint", "#5a349a", null, 0.3, 0, "paint", ["Esmalte roxo", "Purple enamel"]],
+["enamel_green", "paint", "#1f9141", null, 0.3, 0, "paint", ["Esmalte verde", "Green enamel"]],
+["enamel_orange", "paint", "#ea6512", null, 0.3, 0, "paint", ["Esmalte laranja", "Orange enamel"]],
+["enamel_cream", "paint", "#f6e9c9", null, 0.32, 0, "paint", ["Esmalte creme", "Cream enamel"]],
+["enamel_night", "paint", "#171a3c", null, 0.32, 0, "paint", ["Esmalte azul-noite", "Night blue enamel"]],
+["bulb_sky", "none", "#5cc8ff", null, 0.35, 0, null, null, {"glow": 0.5}],
+["bulb_lime", "none", "#7dff6a", null, 0.35, 0, null, null, {"glow": 0.4}],
+["neon_pink", "none", "#ff3f9e", null, 0.35, 0, null, null, {"glow": 0.3}],
+["neon_blue", "none", "#2f7bff", null, 0.35, 0, null, null, {"glow": 0.3}],
+["neon_green", "none", "#1fe07a", null, 0.35, 0, null, null, {"glow": 0.22}],
+["neon_violet", "none", "#9a4dff", null, 0.35, 0, null, null, {"glow": 0.32}]
+]}

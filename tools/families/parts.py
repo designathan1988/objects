@@ -184,3 +184,8 @@ def bottles(n, x, y, z, w, mats=("glass_green", "glass_amber", "glass_smoke"), h
 
 
 GOODS = ["plastic_red", "plastic_blue", "plastic_yellow", "plastic_green", "plastic_white", "plastic_orange", "cardboard"]
+
+
+def fire(at, wide, tall, many=1, m="fire", seed=0, levels=ALL, let=None, **k):
+    """Flames: each is three cards that cross, of a material whose finish is a flame. `q` is the flame's number, for `at`, `wide`, `tall` and `let`."""
+    return part("card", m, levels, at, size=[wide, tall], picture="flame", count=f"3 * ({many})", let={"q": "floor(i / 3)", **(let or {})}, turn=[0, f"60 * (i % 3) + 60 * rand(q + {seed})", 0], **k)

@@ -5,7 +5,6 @@ render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_sc
 #include "res://addons/objects/shaders/common.gdshaderinc"
 
 uniform float glow = 0.0; // nought while the lamps are off
-uniform float takes = 1.0; // nought for a flame that burns: it gives light and takes none, or its own lamp would bleach it
 
 void fragment() {
 	if (IN_SHADOW_PASS && glow > 0.0) {
@@ -19,5 +18,4 @@ void fragment() {
 	METALLIC = wear.b;
 	NORMAL_MAP = raised(uv);
 	EMISSION = ALBEDO * glow * (neutral > 1.5 ? 1.5 : 9.0);
-	ALBEDO *= takes;
 }

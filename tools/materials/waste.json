@@ -7,7 +7,6 @@
  ["geomembrane_white", "none", "#d8dad6", null, 0.4, 0, "membrane", ["Geomembrana branca", "White geomembrane"], {"vary": 0.12}],
  ["bag_black", "none", "#1d1f21", null, 0.28, 0],
  ["bag_blue", "none", "#335f8f", null, 0.3, 0],
- ["gas_flame", "none", "#ff9a3c", null, 0.6, 0, null, null, {"glow": 1.2}],
  ["compost_mat", "none", "#4a3626", "soil", 0.98, 0, "compost", ["Composto maduro", "Ripe compost"], {"vary": 0.25}],
  ["compost_fresh", "none", "#6d5532", "foliage", 0.98, 0, "compost", ["Composto novo", "Fresh compost"], {"vary": 0.25, "tile_m": 0.7}],
  ["bale_card", "none", "#a98a63", "bark", 0.95, 0, null, null, {"vary": 0.15, "tile_m": 0.8, "detail": 0.8}],

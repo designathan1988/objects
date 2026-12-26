@@ -1,9 +1,7 @@
 // objects/materials.json as three.js materials. A name may carry a colour of its own: "oak#7a5230" is oak in another colour, same textures.
 import * as THREE from 'three';
+import { fire } from './fire.js';
 
-const burning = []; let film = 1;
-/** Flames keep their colour when the film is made more sensitive for the night: it would turn orange into pink. */
-export function burn(exposure = film) { film = exposure; for (const [m, glow] of burning) m.emissiveIntensity = glow * Math.min(1, 1 / film) }
 export const shared = { uStill: { value: 0 }, uGround: { value: new THREE.Color(0, 0, 0) }, uFill: { value: new THREE.Color(0, 0, 0) }, uSeed: { value: 0 } }; // every material reads the same light settings
 
 // Two directional lights at most: the sun, and one ray of the sky at a time. While the picture settles (uStill = 1), many sky rays, each with its own shadow, are
@@ -50,7 +48,7 @@ export function dig(material, blades = false) {
     shader.vertexShader = shader.vertexShader.replace('void main() {', 'varying vec3 vPitAt;\nvoid main() {').replace('#include <project_vertex>', '#include <project_vertex>\nvec4 pitAt = vec4( transformed, 1.0 );\n#ifdef USE_INSTANCING\npitAt = instanceMatrix * pitAt;\n#endif\nvPitAt = ( modelMatrix * pitAt ).xyz;');
     shader.fragmentShader = shader.fragmentShader.replace('void main() {', `varying vec3 vPitAt; uniform vec4 uPits[ ${PITS} ]; uniform vec3 uPitTurns[ ${PITS} ]; uniform int uPitCount; uniform highp sampler2D uPitLine; uniform int uPitPoints[ ${PITS} ];\n${blades ? `uniform vec4 uBare[ ${BARE} ]; uniform vec2 uBareTurns[ ${BARE} ]; uniform int uBareCount;` : ''}\nbool inPit( int i, vec2 q ) { int n = uPitPoints[ i ]; if ( n == 0 ) return true; bool inside = false; vec2 a = texelFetch( uPitLine, ivec2( n - 1, i ), 0 ).xy; for ( int k = 0; k < ${LINE}; k ++ ) { if ( k >= n ) break; vec2 b = texelFetch( uPitLine, ivec2( k, i ), 0 ).xy; if ( ( b.y > q.y ) != ( a.y > q.y ) && q.x < ( a.x - b.x ) * ( q.y - b.y ) / ( a.y - b.y ) + b.x ) inside = ! inside; a = b; } return inside; }\nvoid main() {\n${blades ? `for ( int i = 0; i < ${BARE}; i ++ ) { if ( i >= uBareCount ) break; vec2 q = vPitAt.xz - uBare[ i ].xy, t = uBareTurns[ i ]; q = vec2( q.x * t.x - q.y * t.y, q.x * t.y + q.y * t.x ); if ( abs( q.x ) < uBare[ i ].z && abs( q.y ) < uBare[ i ].w ) discard; }` : ''}\nfor ( int i = 0; i < ${PITS}; i ++ ) { if ( i >= uPitCount ) break; vec2 q = vPitAt.xz - uPits[ i ].xy; vec3 t = uPitTurns[ i ]; q = vec2( q.x * t.x - q.y * t.y, q.x * t.y + q.y * t.x ); if ( abs( q.x ) < uPits[ i ].z && abs( q.y ) < uPits[ i ].w && vPitAt.y < t.z + 0.05 && inPit( i, q ) ) discard; }`);
   };
-  material.customProgramCacheKey = () => `${key ? key() : ''} dug${blades ? ' blades' : ''}`; return material;
+  material.userData.pits = true; material.customProgramCacheKey = () => `${key ? key() : ''} dug${blades ? ' blades' : ''}`; return material;
 }
 function patch(material, glass, vary, detail) {
   material.onBeforeCompile = shader => {
@@ -89,6 +87,7 @@ export class Materials {
   three(name, { double = false, lit = false, picture = '', ground = false, blades = false } = {}) {
     const key = `${name}|${double}|${lit}|${picture}|${ground}|${blades}`; let m = this.made.get(key); if (m) return m;
     const e = this.get(name) ?? { rgb: '#ff00ff', rough: 0.8, metal: 0, maps: null, tile_m: 1 }, glass = e.finish === 'glass', k = e.maps ? 2 : 1;
+    if (e.flame) { const c = parseInt(e.rgb.slice(1), 16); m = fire(e, [c >> 16, (c >> 8) & 255, c & 255].map(v => v / 255)); this.made.set(key, m); return m }
     m = new THREE.MeshPhysicalMaterial({ roughness: (e.rough ?? 0.6) * k, metalness: e.metal ?? 0, side: double ? THREE.DoubleSide : THREE.FrontSide }); m.name = name; m.shadowSide = double ? THREE.DoubleSide : THREE.FrontSide;
     m.color.set(this.rgb(name)).multiplyScalar(k);
     if (e.maps) { m.map = this.texture(e.maps.color, true, e.tile_m); m.normalMap = this.texture(e.maps.normal, false, e.tile_m); m.roughnessMap = m.metalnessMap = m.aoMap = this.texture(e.maps.orm, false, e.tile_m); m.normalScale.setScalar(e.normal ?? 1) }
@@ -96,7 +95,7 @@ export class Materials {
     if (e.sheen) { m.sheen = e.sheen; m.sheenRoughness = 0.45; m.sheenColor.set(this.rgb(name)).lerp(new THREE.Color(1, 1, 1), 0.35).multiplyScalar(0.6) }
     if (e.coat) { m.clearcoat = e.coat; m.clearcoatRoughness = 0.28 }
     if (glass) { m.transparent = true; m.opacity = e.alpha ?? 0.3; m.premultipliedAlpha = true; m.depthWrite = false; m.ior = 1.85; m.color.multiplyScalar(e.alpha > 0.5 ? 0.8 : 0.22) } // two faces shine: a pane throws back twice what one surface does
-    if (e.glow) { m.emissive.set(this.rgb(name)); m.emissiveIntensity = lit ? e.glow * (e.maps ? 1.5 : 9) : 0; if (e.maps) m.emissiveMap = m.map; if (e.fire && lit) { m.color.setScalar(0); burning.push([m, e.glow * 9]); burn() } } // a flame gives light and takes none: its own lamp would bleach it
+    if (e.glow) { m.emissive.set(this.rgb(name)); m.emissiveIntensity = lit ? e.glow * (e.maps ? 1.5 : 9) : 0; if (e.maps) m.emissiveMap = m.map }
     patch(m, glass, e.vary ?? 0, e.maps && !picture ? e.detail ?? 1 : 1); if (ground) dig(m, blades); this.made.set(key, m); return m;
   }
   ready() { return Promise.all(this.loading) }

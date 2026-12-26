@@ -12,11 +12,11 @@ def laminated(w, d, x, y, z, top="top", edge="edge", r=0.04, t=0.02, **k):
 
 
 def shell(w, sit, zf, zs, rise, lean, m="shell", x="0", slot=True, **k):
-    """Seat and back of moulded plastic or plywood on a tube frame: the seat from zf (front) to zs, the back `rise` tall leaning by `lean`, with a slot to carry it by."""
+    """Seat and back of moulded plastic or plywood on a tube frame: the seat from zf (front) to zs, the back `rise` tall leaning by `lean`, with a slot to carry it by. Its posts stand 0.03 behind zs."""
     seat = [[f"-({w}) / 2 + 0.012", f"-({zf})", 0.055], [f"({w}) / 2 - 0.012", f"-({zf})", 0.055], [f"({w}) / 2 - 0.02", f"-({zs})", 0.07], [f"-({w}) / 2 + 0.02", f"-({zs})", 0.07]]
     hole = [[-0.05, f"({rise}) - 0.052", 0.011], [0.05, f"({rise}) - 0.052", 0.011], [0.05, f"({rise}) - 0.028", 0.011], [-0.05, f"({rise}) - 0.028", 0.011]]
-    return [upright(seat, 0.013, [x, f"{sit} - 0.013", 0], m, ALL, round=0.004, grain="x", **k),
-            prism(0.012, [[f"-({w}) / 2 + 0.02", 0, 0.06], [f"({w}) / 2 - 0.02", 0, 0.06], [f"({w}) / 2 - 0.028", rise, 0.06], [f"-({w}) / 2 + 0.028", rise, 0.06]], [x, f"{sit} + back_y", f"{zs} - (back_y + 0.02) * tan({lean}) + 0.0175"], m, ALL, turn=[neg(lean), 0, 0], round=0.004, grain="x", **({"holes": [hole]} if slot else {}), **k)]
+    return [upright(seat, 0.0155, [x, f"{sit} - 0.0155", 0], m, ALL, round=0.004, grain="x", **k),
+            prism(0.012, [[f"-({w}) / 2 + 0.02", 0, 0.06], [f"({w}) / 2 - 0.02", 0, 0.06], [f"({w}) / 2 - 0.028", rise, 0.06], [f"-({w}) / 2 + 0.028", rise, 0.06]], [x, f"{sit} + back_y", f"{zs} - 0.03 - (back_y + 0.026) * tan({lean}) + 0.0165"], m, ALL, turn=[neg(lean), 0, 0], round=0.004, grain="x", **({"holes": [hole]} if slot else {}), **k)]
 
 
 def open_book(x, y, z, count, let=None, when=None, cover="book_teal"):

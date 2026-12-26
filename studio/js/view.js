@@ -1,6 +1,7 @@
 // An object of the studio: a recipe, its values and its triangles. Equal objects share one Model.
 import * as THREE from 'three';
 import { build, details, bounds, triangles, settle, turned } from '../../recipe.js';
+import { FIRE } from './fire.js';
 import { mesh } from './mesh.js';
 
 const RAD = Math.PI / 180, HEAD = 2.1, UP = new THREE.Vector3(0, 1, 0);
@@ -97,7 +98,7 @@ export class ObjectView {
     while (this.meshes.length > want.length) { const x = this.meshes.pop(); x.removeFromParent() }
     want.forEach(({ key, geometry, place }, k) => {
       let x = this.meshes[k]; if (!x) { x = new THREE.Mesh(); this.meshes.push(x); this.group.add(x) } const [material, picture, double, moves, which] = key.split('|');
-      x.geometry = geometry; x.material = book.three(material, { double: double === '1', lit: this.on, picture }); const glass = x.material.transparent; x.customDepthMaterial = double === '1' && !picture ? THIN : undefined; x.castShadow = !glass && !(this.on && book.get(material)?.glow); x.receiveShadow = !glass; x.renderOrder = glass ? 2 : 0; x.userData.view = this; x.userData.moves = moves; x.userData.which = +which; x.userData.place = place;
+      x.geometry = geometry; x.material = book.three(material, { double: double === '1', lit: this.on, picture }); const glass = x.material.transparent; x.layers.set(x.material.userData.fire ? FIRE : 0); x.customDepthMaterial = double === '1' && !picture ? THIN : undefined; x.castShadow = !glass && !(this.on && book.get(material)?.glow); x.receiveShadow = !glass; x.renderOrder = glass ? 2 : 0; x.userData.view = this; x.userData.moves = moves; x.userData.which = +which; x.userData.place = place;
       x.position.set(place.at[0], 0, place.at[1]); x.rotation.set(0, place.turn * RAD, 0); x.matrixAutoUpdate = true;
     }); this.pose(); this.shine();
   }

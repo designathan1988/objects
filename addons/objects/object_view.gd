@@ -270,7 +270,7 @@ func _moved(m: ObjectRecipe.Moving, all: Array[ObjectRecipe.Moving]) -> Transfor
 		&"slide":
 			out.origin = axis * (m.open * share)
 		&"track":
-			var way: _Way = _way(m)
+			var way: _Way = _route(m)
 			var s: float = m.start + (way.fallen(share) if m.fall else m.open * share)
 			if m.level: # carried along, always upright: the steps of an escalator
 				out.origin = way.point(s) - way.point(m.start)
@@ -373,7 +373,7 @@ class _Way extends RefCounted:
 		return fposmod(distance, far[-1]) if is_round else distance
 
 
-func _way(m: ObjectRecipe.Moving) -> _Way:
+func _route(m: ObjectRecipe.Moving) -> _Way:
 	if not _ways.has(m):
 		_ways[m] = _Way.new(m.path)
 	return _ways[m]

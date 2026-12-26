@@ -43,7 +43,8 @@
   {"shape": "box", "size": ["dia + 0.12", 0.05, "dia + 0.12"], "at": ["0", 0, 0], "turn": [0, "abs(turn) % 90 < 1 ? 0 : turn / 2", 0], "round": 0.01, "when": "kerb < 0.05", "material": "stone", "levels": [0, 1]},
   {"shape": "prism", "size": ["low"], "points": [[0, 0], [0, "-(0.075)"], ["(0.075) * tan(min(abs(turn), 150) / 2)", "-(0.075)"], ["(0.075) * sin(min(abs(turn), 150))", "-(0.075) * cos(min(abs(turn), 150))"]], "at": [0, "(low) / 2", 0], "turn": [-90, 0, 0], "when": "(turn > 0.5) && (low > 0)", "joined": true, "material": "stone", "levels": [0, 2]},
   {"shape": "prism", "size": ["low"], "points": [[0, 0], ["(0.075) * sin(min(abs(turn), 150))", "(0.075) * cos(min(abs(turn), 150))"], ["(0.075) * tan(min(abs(turn), 150) / 2)", 0.075], [0, 0.075]], "at": [0, "(low) / 2", 0], "turn": [-90, 0, 0], "when": "(turn < -0.5) && (low > 0)", "joined": true, "material": "stone", "levels": [0, 2]},
-  {"shape": "tube", "path": [[0, 0, 0], [0, 0.28, 0.28]], "at": [0, "h", 0], "radius": 0.014, "turn": [0, "turn / 2", 0], "when": "arms", "material": "metal", "levels": [0, 1]}
+  {"shape": "tube", "path": [[0, 0, 0], ["0.28 * tan(turn / 2)", 0.28, 0.28]], "at": [0, "h", 0], "radius": 0.014, "when": "arms", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "wz", "is": "0.09 * (i + 1)"}], "path": [[0, 0, "wz"], ["wz * tan(turn / 2)", 0, "wz"], ["wz * sin(turn)", 0, "wz * cos(turn)"]], "at": [0, "h + wz", 0], "radius": 0.0018, "count": 3, "when": "arms && turn > 1", "material": "wire", "levels": [0, 1]}
  ],
  "end": [
   {"shape": "cyl", "size": ["dia / 2", "h", "dia / 2"], "at": ["-(dia / 2)", 0, 0], "hide": ["bottom"], "material": "metal", "levels": [0, 2]},

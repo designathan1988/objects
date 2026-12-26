@@ -11,6 +11,5 @@
  ["wax_ivory", "none", "#efe3c8", null, 0.45, 0, "wax", ["Cera marfim", "Ivory wax"]],
  ["wax_rust", "none", "#a84f35", null, 0.45, 0, "wax", ["Cera terracota", "Terracotta wax"]],
  ["wax_green", "none", "#5f7a63", null, 0.45, 0, "wax", ["Cera verde", "Green wax"]],
- ["wax_plum", "none", "#5b3148", null, 0.45, 0, "wax", ["Cera ameixa", "Plum wax"]],
- ["flame", "none", "#ffd07a", null, 0.5, 0, null, null, {"glow": 1.0}]
+ ["wax_plum", "none", "#5b3148", null, 0.45, 0, "wax", ["Cera ameixa", "Plum wax"]]
 ]}

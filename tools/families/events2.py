@@ -5,7 +5,7 @@ from lib import *
 from events import BULBS, PAINT, cs, pleats, sn, truss, wall_of_light
 from farm import hoop, lean
 from leisure_b import D, H, M, METAL, W, WOOD, side
-from parts import on
+from parts import fire, on
 from plants import rising
 from tree_kit import leaves
 
@@ -33,17 +33,6 @@ flags = recipe("festive_flags", "Festa junina bunting", M + "bandeirinha de pape
     over=0.45, loose=True, facts=[fact("flags", "Bandeirinhas", "Flags", "rows * per"), fact("clear", "Altura livre no meio", "Clear height at the middle", "ye - sag_ - 0.25", "m")])
 
 # ------------------------------------------------------------------ bonfire
-lick = [(q / 9, 0.17 * math.sin(math.radians(300 * q / 9)) * (q / 9) ** 0.6, 0.5 * (1 - q / 9) ** 1.2 * (0.6 + 1.5 * q / 9)) for q in range(9)]  # up a tongue of fire: share of its height, how far it sways, half its width
-TONGUE = [[x - half, y] for y, x, half in lick[:1]] + [[x + half, y] for y, x, half in lick] + [[-0.14, 1]] + [[x - half, y] for y, x, half in lick[:0:-1]]
-FIRE = (("flame_deep", 1, 1, 0.022, MID), ("flame_bright", 0.66, 0.74, 0.042, MID), ("flame_core", 0.36, 0.46, 0.062, NEAR))  # colour, share of the width and of the height, thickness: each one stands out of the one before
-
-
-def fire(many, wide, tall, x, y, z, seed, lean="0", planes=3, inner=MID):
-    """Tongues of fire with body: three blades crossed on one stem, and on every blade a brighter, smaller flame inside the darker one."""
-    own = dict(f_=f"floor(i / {planes})", b_=f"i % {planes}", wf_=f"({wide}) * (0.85 + 0.3 * rand(f_ * 7 + {seed}))", tf_=f"({tall}) * (0.82 + 0.3 * rand(f_ * 7 + {seed + 1}))")
-    return [prism(thick, [[f"{a * u:.4f} * wf_", f"{b * v:.4f} * tf_"] for a, b in TONGUE], [x, f"({y}) + {n} * 0.004", z], m, NEAR if NEAR in (lv, inner) else MID, let=own, count=f"lit ? {planes} * ({many}) : 0", turn=[lean, f"b_ * {180 // planes} + f_ * 77 + {seed} + 180 * (b_ == 1)", 0]) for n, (m, u, v, thick, lv) in enumerate(FIRE)]
-
-
 LOG = dict(lay_="floor(i / 2)", s_="i % 2 == 0 ? -1 : 1", off_="(a0 / 2 - rl * 1.6) * (1 - slim * lay_ / layers)", long_="2 * off_ + rl * (3.6 + 1.2 * rand(i * 5 + 1))")  # a log: its layer, its side, how far out it lies, its length
 bonfire = recipe("bonfire", "São João bonfire", M + "fogueira quadrada de São João de 1,00 a 2,00 m de lado por 1,50 a 3,50 m, toras de 12 a 18 cm empilhadas em cruz como caixa, lenha fina e palha no meio, areia e pedras em volta, público a 5 m ou mais", ["w", "h", "w"],
     [W(2.2, 1.4, 4, "Lado da roda de pedras", "Side of the stone ring") | {"handle": dict(axis="r", still="middle")}, H(2.7, 1.5, 5, "Altura da lenha", "Height of the wood"), ratio("slim", "Afina para cima", "Tapers upwards", 0.25, 0, 0.6), switch("lit", "Acesa", "Lit", True), stuff("logs", "Toras", "Logs", "bark_brown", "bark wood"), switch("ring", "Pedras em volta", "Ring of stones", True)],
@@ -58,9 +47,10 @@ bonfire = recipe("bonfire", "São João bonfire", M + "fogueira quadrada de São
      bar("0.022 + 0.014 * rand(i)", [["ri_ * cos(i * 137)", 0.07, "ri_ * sin(i * 137)"], ["ri_ * 0.3 * cos(i * 137 + 40)", "h * (0.62 + 0.3 * rand(i + 5))", "ri_ * 0.3 * sin(i * 137 + 40)"]], [0, 0, 0], "bark_dry", NEAR, let=dict(ri_="(a0 / 2 - 3 * rl) * (0.5 + 0.45 * rand(i + 9))"), count=11), card_("tuft", "hay", "a0 * 0.3", 0.24, 14, {}, ["a0 * 0.36 * cos(i * 26)", 0.05, "a0 * 0.36 * sin(i * 26)"], ["-22 - 20 * rand(i)", "90 - i * 26", 0], NEAR),
      # fire: embers at its foot, tongues between the logs and over the top
      box("0.06 + 0.05 * rand(i * 5)", 0.05, 0.07, ["a0 * 0.4 * (rand(i * 5 + 1) - 0.5) * 2", 0.06, "a0 * 0.4 * (rand(i * 5 + 2) - 0.5) * 2"], ["ember", "charcoal"], NEAR, count=26, pick="lit && rand(i * 5 + 3) < 0.7 ? 0 : 1", turn=["60 * rand(i)", "360 * rand(i + 40)", 0]), cyl("a0 * 0.34", 0.02, [0, 0.082, 0], "ember", ALL, when="lit"),
-     fire(1, "a0 * 0.62", "h * 1.1", 0, 0.1, 0, 11), box("a0 * 0.42", "h * 1.05", "a0 * 0.42", [0, 0.1, 0], "flame_deep", FAR, when="lit", turn=[180, 30, 0], taper=0.2),
-     fire(3, "a0 * 0.38", "h * 0.84", "a0 * 0.2 * cos(f_ * 120 + 20)", 0.09, "a0 * 0.2 * sin(f_ * 120 + 20)", 31, planes=2), fire(3, "a0 * 0.24", "h * 0.64", "a0 * 0.26 * cos(f_ * 120 + 80)", 0.09, "a0 * 0.26 * sin(f_ * 120 + 80)", 71, planes=2, inner=NEAR),
-     box("0.005 + 0.004 * rand(i)", "0.005 + 0.005 * rand(i + 3)", 0.005, ["a0 * 0.7 * (rand(i * 5 + 1) - 0.5)", "h * (0.98 + 0.42 * rand(i * 5 + 2))", "a0 * 0.7 * (rand(i * 5 + 3) - 0.5)"], "flame_core", NEAR, count="lit ? 16 : 0")],
+     fire([0, 0.1, 0], "a0 * 1.15", "h * 1.22", m="fire_large", seed=11, when="lit"),
+     fire(["a0 * 0.24 * cos(q * 90 + 20)", 0.09, "a0 * 0.24 * sin(q * 90 + 20)"], "a0 * 0.75", "h * (0.72 + 0.2 * rand(q + 3))", 4, "fire_large", 31, when="lit"),
+     fire(["a0 * 0.44 * cos(q * 45 + 10)", "h * 0.12 * (q % 3)", "a0 * 0.44 * sin(q * 45 + 10)"], "a0 * 0.4", "h * 0.42", 8, "fire", 71, NEAR, when="lit"),
+     box("0.005 + 0.004 * rand(i)", "0.005 + 0.005 * rand(i + 3)", 0.005, ["a0 * 0.7 * (rand(i * 5 + 1) - 0.5)", "h * (0.98 + 0.42 * rand(i * 5 + 2))", "a0 * 0.7 * (rand(i * 5 + 3) - 0.5)"], "quartz_hot", NEAR, count="lit ? 16 : 0")],
     dict(a0="w * 0.6", rl="clamp(a0 * 0.062, 0.055, 0.12)", layers="clamp(floor((h * 0.86 - 0.05 - 2 * rl) / (rl * 1.86)) + 1, 3, 26)", pitch_="rl * 1.86", stones="max(9, round(3.1416 * (w - 0.32) / 0.25))"),
     over="0.36 * h", clear=dict(front=3, back=3, left=3, right=3), lights=[dict(at=[0, "h * 0.35", 0], lumens="1500 * w", kelvin=2000, when="lit"), dict(at=[0, "h * 1.4", 0], lumens="5000 * w", kelvin=2100, when="lit")], anchors=[anchor("round", "stand", ["(w / 2 + 2.5) * sin(i * 60)", 0, "(w / 2 + 2.5) * cos(i * 60)"], "i * 60 + 180", count=6)], facts=[fact("logs", "Toras", "Logs", "2 * layers"), fact("distance", "Distância segura", "Safe distance", "max(5, 2 * h)", "m")])
 

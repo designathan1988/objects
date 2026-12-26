@@ -1,6 +1,7 @@
 // Light, shadow and the picture. Two ways to draw the same scene: at once while something moves, and settled when nothing does (many sky rays averaged).
 import * as THREE from 'three';
-import { burn, shared } from './materials.js';
+import { FIRE, clock } from './fire.js';
+import { shared } from './materials.js';
 
 const SPOTS = 3, POINTS = 2; // lamps with a shadow of their own: a shader reads sixteen pictures at most
 const SKIES = new URL('../skies/', import.meta.url);
@@ -30,7 +31,7 @@ const BLEND = { vertexShader: OUTPUT.vertexShader, fragmentShader: 'varying vec2
 
 export class Stage {
   constructor(canvas, { headless = false } = {}) {
-    this.headless = headless; const r = this.renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: false, powerPreference: 'high-performance', preserveDrawingBuffer: headless }); r.shadowMap.enabled = true; r.shadowMap.type = headless ? THREE.BasicShadowMap : THREE.PCFSoftShadowMap; r.shadowMap.autoUpdate = false; r.toneMapping = THREE.NoToneMapping; r.outputColorSpace = THREE.LinearSRGBColorSpace; r.autoClear = true; r.info.autoReset = false;
+    this.headless = headless; const r = this.renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: headless }); r.shadowMap.enabled = true; r.shadowMap.type = headless ? THREE.BasicShadowMap : THREE.PCFSoftShadowMap; r.shadowMap.autoUpdate = false; r.toneMapping = THREE.NoToneMapping; r.outputColorSpace = THREE.LinearSRGBColorSpace; r.autoClear = true; r.info.autoReset = false;
     this.scene = new THREE.Scene(); this.overlay = new THREE.Scene(); this.camera = new THREE.PerspectiveCamera(28, 1, 0.05, 400);
     const size = headless ? 1536 : 2048; this.sun = new THREE.DirectionalLight(0xffffff, 1); this.dome = new THREE.DirectionalLight(0xffffff, 1); for (const l of [this.sun, this.dome]) { l.castShadow = true; l.shadow.mapSize.set(size, size); this.scene.add(l, l.target) }
     this.quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ ...OUTPUT, uniforms: { tNow: { value: null }, tStill: { value: null }, uMix: { value: 0 }, uClear: { value: 0 }, toneMappingExposure: { value: 1 } }, depthTest: false, depthWrite: false, toneMapped: false, blending: THREE.NoBlending })); this.quad.frustumCulled = false; this.blend = new THREE.ShaderMaterial({ ...BLEND, uniforms: { tOld: { value: null }, tNew: { value: null }, uShare: { value: 1 } }, depthTest: false, depthWrite: false, blending: THREE.NoBlending }); this.output = this.quad.material; this.flat = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
@@ -39,7 +40,7 @@ export class Stage {
   }
   async load() { this.skies.studio = studioSky(); for (const name of ['day', 'night']) this.skies[name] = await pictureSky(name, name === 'day' ? 6 : 0.3, name === 'day' ? [0.34, 0.33, 0.30] : [0.018, 0.018, 0.02]); const pm = new THREE.PMREMGenerator(this.renderer); for (const s of Object.values(this.skies)) { const t = new THREE.DataTexture(s.data, s.wide, s.high, THREE.RGBAFormat, THREE.FloatType); t.mapping = THREE.EquirectangularReflectionMapping; t.minFilter = t.magFilter = THREE.LinearFilter; t.wrapS = THREE.RepeatWrapping; t.needsUpdate = true; s.env = pm.fromEquirectangular(t).texture; t.dispose() } pm.dispose(); this.mood('studio') }
   mood(name, change = {}) {
-    const m = this.now = { ...MOODS[name], ...change, name }, sky = this.skies[name]; burn(m.exposure); if (this.plain && name !== 'studio') m.back = name === 'night' ? [0.010, 0.012, 0.018] : [0.80, 0.80, 0.77]; this.scene.environment = sky.env; this.scene.environmentIntensity = m.sky; this.toSun = new THREE.Vector3(...m.sun).normalize(); this.sun.color.setRGB(...m.sunColour); this.sun.intensity = m.sunPower; this.output.uniforms.toneMappingExposure.value = m.exposure;
+    const m = this.now = { ...MOODS[name], ...change, name }, sky = this.skies[name]; if (this.plain && name !== 'studio') m.back = name === 'night' ? [0.010, 0.012, 0.018] : [0.80, 0.80, 0.77]; this.scene.environment = sky.env; this.scene.environmentIntensity = m.sky; this.toSun = new THREE.Vector3(...m.sun).normalize(); this.sun.color.setRGB(...m.sunColour); this.sun.intensity = m.sunPower; this.output.uniforms.toneMappingExposure.value = m.exposure;
     shared.uGround.value.setRGB(...sky.ground.map(v => v * m.sky)); shared.uFill.value.setRGB(...m.fill.map((v, k) => v + this.extraFill[k])); this.skyMesh.removeFromParent(); this.scene.background = null; if (m.back) this.scene.background = new THREE.Color().setRGB(...m.back); else { this.scene.add(this.skyMesh); this.skyMesh.material.uniforms.uSun.value.copy(this.toSun); this.skyMesh.material.uniforms.uNight.value = name === 'night' ? 1 : 0; this.skyMesh.material.uniforms.uGround.value.setRGB(...sky.ground) } this.touch();
   }
   fill(colour) { this.extraFill = colour; shared.uFill.value.setRGB(...this.now.fill.map((v, k) => v + colour[k])); this.touch() }
@@ -77,11 +78,18 @@ export class Stage {
     const jx = ((0.5 + k * g) % 1 + (0.3 + k * 0.618034) % 1 - 1) * 0.85, jy = ((0.5 + k * q) % 1 + (0.7 + k * 0.4142136) % 1 - 1) * 0.85; this.camera.setViewOffset(this.wide, this.high, jx, jy, this.wide, this.high); this.draw(this.one); this.camera.clearViewOffset();
     this.blend.uniforms.tOld.value = this.sumA.texture; this.blend.uniforms.tNew.value = this.one.texture; this.blend.uniforms.uShare.value = 1 / (k + 1); this.quad.material = this.blend; this.renderer.setRenderTarget(this.sumB); this.renderer.render(this.quad, this.flat); [this.sumA, this.sumB] = [this.sumB, this.sumA]; this.count++;
   }
-  show(mix) { this.quad.material = this.output; this.output.uniforms.tStill.value = this.sumA.texture; this.output.uniforms.uMix.value = mix; this.output.uniforms.uClear.value = this.clear ? 1 : 0; this.renderer.setRenderTarget(null); this.renderer.setClearColor(0, 0); this.renderer.clear(); this.renderer.render(this.quad, this.flat); if (this.overlay.visible && this.overlay.children.length) { this.renderer.autoClear = false; this.renderer.render(this.overlay, this.camera); this.renderer.autoClear = true } }
+  show(mix) { this.quad.material = this.output; this.output.uniforms.tStill.value = this.sumA.texture; this.output.uniforms.uMix.value = mix; this.output.uniforms.uClear.value = this.clear ? 1 : 0; this.renderer.setRenderTarget(null); this.renderer.setClearColor(0, 0); this.renderer.clear(); this.renderer.render(this.quad, this.flat); this.burn(); if (this.overlay.visible && this.overlay.children.length) { this.renderer.autoClear = false; this.renderer.render(this.overlay, this.camera); this.renderer.autoClear = true } }
+  /** Fire goes over the developed film: first how far away all solid things are, without a colour, then the flames before them. */
+  burn() {
+    const fires = [], out = []; this.scene.traverseVisible(o => { if (!o.isMesh) return; if (o.material.userData.fire) fires.push(o); else if (o.material.transparent || o.material.alphaTest > 0 || o.material.userData.pits || o === this.skyMesh) out.push(o) }); this.burning = fires.length > 0; if (!this.burning) return;
+    const { scene, camera, renderer } = this, back = scene.background, hide = (list, way) => { for (const o of list) o.visible = way }; this.solid ??= new THREE.MeshBasicMaterial({ colorWrite: false, side: THREE.DoubleSide }); renderer.autoClear = false; scene.background = null;
+    hide(out, false); scene.overrideMaterial = this.solid; hide(fires, false); renderer.render(scene, camera); scene.overrideMaterial = null; hide(out, true); hide(fires, true); camera.layers.set(FIRE); renderer.render(scene, camera); camera.layers.set(0); scene.background = back; renderer.autoClear = true;
+  }
   /** Called for every frame of the screen. */
   frame(time) {
+    clock.value = time / 1000 % 600;
     if (this.dirty) { const t = performance.now(); this.atOnce(); this.show(0); this.dirty = false; this.quiet = time; this.stats.ms = performance.now() - t; return true }
-    if (this.count >= this.goal || time - this.quiet < 350) { if (this.overlayDirty) { this.overlayDirty = false; this.show(Math.min(1, this.count / 24)); return true } return false }
+    if (this.count >= this.goal || time - this.quiet < 350) { if (this.overlayDirty) { this.overlayDirty = false; this.show(Math.min(1, this.count / 24)); return true } if (this.burning && time - (this.flicker ?? 0) > (this.slow ??= this.byHand() ? 160 : 30)) { this.flicker = time; this.show(Math.min(1, Math.max(0, this.count - 4) / 24)); return true } return false }
     this.settle(); this.show(Math.min(1, Math.max(0, this.count - 4) / 24)); this.overlayDirty = false; return true;
   }
   /** A settled picture, all at once, for the photographs. */

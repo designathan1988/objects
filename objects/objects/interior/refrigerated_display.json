@@ -62,7 +62,7 @@
   {"shape": "tube", "path": [[0, 0, 0], [0, 0, 0.035], [0, 0.5, 0.035], [0, 0.5, 0]], "at": ["-w / 2 + 0.045 + dw * (i + 0.5) + (i % 2 == 0 ? 1 : -1) * (dw / 2 - 0.02)", 0.85, "d / 2 - 0.006"], "radius": 0.009, "count": "nd", "bend": 0.02, "moves": "door", "material": "alu_natural", "levels": [0, 0], "when": "shut == 1"}
  ],
  "moving": [
-  {"id": "door", "name": {"pt": "Portas", "en": "Doors"}, "kind": "hinge", "axis": [0, 1, 0], "each": "nd", "at": ["-w / 2 + 0.045 + dw * (i % 2 == 0 ? i : i + 1)", 0, "d / 2 - 0.02"], "open": "i % 2 == 0 ? -100 : 100", "seconds": 0.8}
+  {"id": "door", "name": {"pt": "Portas", "en": "Doors"}, "kind": "hinge", "axis": [0, 1, 0], "each": "nd", "at": ["-w / 2 + 0.045 + dw * (i % 2 == 0 ? i : i + 1)", 0, "d / 2 - 0.02"], "open": "(nd > 2 ? 84 : 100) * (i % 2 == 0 ? -1 : 1)", "seconds": 0.8}
  ],
  "lights": [
   {"at": ["-w / 2 + 0.045 + bw * (i + 0.5)", "h - 0.24", "d / 2 - 0.13"], "lumens": 900, "kelvin": 5000, "cone": 140, "count": "bays"}
