@@ -6,7 +6,7 @@
  "source": "Market sizes: 2-slice toaster: 27 to 32 cm by 16 to 19 cm and 17 to 20 cm high, 700 to 900 W; 4 slices in line, 40 to 46 cm; slot of 13 x 3 cm",
  "box": ["w", "h", "d"],
  "mount": 0.9,
- "over": 0.17,
+ "over": "flex ? 0.105 : bread ? 0.06 : 0.025",
  "params": [
   {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.25, "max": 0.48, "step": 0.001, "default": 0.3, "handle": {"axis": "x", "still": "middle"}},
   {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.165, "max": 0.22, "step": 0.001, "default": 0.19, "handle": {"axis": "y", "still": "floor"}},
@@ -15,7 +15,8 @@
   {"id": "bread", "name": {"pt": "Fatias de pão", "en": "Slices of bread"}, "type": "switch", "default": true},
   {"id": "lit", "name": {"pt": "Ligado", "en": "Switched on"}, "type": "switch", "default": true},
   {"id": "shell", "name": {"pt": "Corpo", "en": "Body"}, "type": "material", "kinds": ["metal", "paint", "plastic"], "default": "chrome"},
-  {"id": "trim", "name": {"pt": "Pontas e base", "en": "Ends and base"}, "type": "material", "kinds": ["plastic", "paint", "metal"], "default": "plastic_black"}
+  {"id": "trim", "name": {"pt": "Pontas e base", "en": "Ends and base"}, "type": "material", "kinds": ["plastic", "paint", "metal"], "default": "plastic_black"},
+  {"id": "flex", "name": {"pt": "Fio na tomada", "en": "Plugged in"}, "type": "switch", "default": false}
  ],
  "let": [
   {"id": "pairs", "is": "w > 0.385 ? 2 : 1"},
@@ -42,9 +43,10 @@
   {"shape": "cyl", "size": [0.0065, 0.004, 0.0065], "at": ["w / 2 - 0.0005", "(h * 0.5 + 0.02 * (i - 1)) + (-(0.004) / 2)", "-d * 0.3"], "turn": [0, 0, 90], "count": 3, "round": 0.001, "material": ["led_red", "plastic_grey", "plastic_grey"], "levels": [0, 0]},
   {"shape": "box", "size": ["w * 0.5", 0.006, 0.01], "at": [0, 0.0065, "d / 2 - 0.004"], "round": 0.002, "moves": "crumbs", "material": "shell", "levels": [0, 0]},
   {"shape": "box", "size": ["w * 0.48", 0.002, "d * 0.7"], "at": [0, 0.0072, "d * 0.13"], "moves": "crumbs", "material": "steel", "levels": [0, 0]},
-  {"shape": "tube", "path": [[0, 0.011, 0.006], [0.004, 0.011, -0.014], [0.012, 0.003, -0.04], [0.03, 0.003, -0.08], [0.03, 0.013, -0.12]], "at": ["0", 0, "-d / 2 + 0.004"], "radius": 0.0028, "bend": 0.016, "material": "plastic_black", "levels": [0, 0]},
-  {"shape": "cyl", "size": [0.013, 0.032, 0.015], "at": ["(0.03)", -0.003, "(-d / 2 + 0.004) + (-0.132)"], "turn": [-90, 0, 0], "material": "plastic_black", "levels": [0, 0]},
-  {"shape": "cyl", "size": [0.0024, 0.018, 0.0024], "at": ["(0.03 + 0.019 * (i - 0.5))", 0.004, "(-d / 2 + 0.004) + (-0.157)"], "turn": [90, 0, 0], "count": 2, "material": "steel", "levels": [0, 0]}
+  {"shape": "cyl", "size": [0.0055, 0.014, 0.004], "at": ["0", "(0.0095) + (-0.007)", "(-d / 2 + 0.005) + (-0.004)"], "turn": [-90, 0, 0], "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "tube", "path": [["0", 0.0095, "(-d / 2 + 0.005) + (0.004)"], ["0", 0.0095, "(-d / 2 + 0.005) + (-0.016)"], ["(0.01)", 0.003, "(-d / 2 + 0.005) + (-0.034)"], ["(0.07)", 0.003, "(-d / 2) - 0.09 + 0.05"], ["(0.07)", 0.15, "(-d / 2) - 0.09 + 0.05"], ["(0.07)", 0.15, "(-d / 2) - 0.09 + 0.026"]], "at": [0, 0, 0], "radius": 0.0028, "bend": 0.024, "when": "flex", "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.017, 0.03, 0.012], "at": ["(0.07)", 0.135, "(-d / 2) - 0.09 + 0.015"], "turn": [-90, 0, 0], "when": "flex", "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.0024, 0.012, 0.0024], "at": ["(0.07) + 0.019 * (i - 0.5)", 0.144, "(-d / 2) - 0.09 - 0.005"], "turn": [90, 0, 0], "count": 2, "when": "flex", "material": "steel", "levels": [0, 0]}
  ],
  "moving": [
   {"id": "lift", "name": {"pt": "Alavanca", "en": "Lever"}, "kind": "slide", "axis": [0, -1, 0], "open": "h * 0.36", "seconds": 0.35, "say": {"pt": ["Baixar", "Levantar"], "en": ["Push down", "Pop up"]}},

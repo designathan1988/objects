@@ -5,7 +5,7 @@
  "place": "surface",
  "source": "Market sizes: two arms of 30 to 45 cm with springs, base of 15 to 20 cm and 2 kg or a clamp, shade of 12 to 18 cm at 40-50 cm above the desk; 500 lx on the paper call for 450 to 800 lm at 4,000 K",
  "box": ["max(hd, 0.17)", "h", "d"],
- "over": 0.17,
+ "over": 0.12,
  "loose": true,
  "params": [
   {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.35, "max": 0.8, "step": 0.001, "default": 0.52, "handle": {"axis": "y", "still": "top"}},
@@ -15,7 +15,8 @@
   {"id": "lumens", "name": {"pt": "Força da luz", "en": "Brightness"}, "type": "number", "unit": "lm", "min": 200, "max": 1500, "step": 50, "default": 600},
   {"id": "kelvin", "name": {"pt": "Temperatura da luz", "en": "Colour temperature"}, "type": "number", "unit": "K", "min": 2200, "max": 6500, "step": 100, "default": 4000},
   {"id": "metal", "name": {"pt": "Corpo", "en": "Body"}, "type": "material", "kinds": ["metal", "paint"], "default": "lacquer_terracotta"},
-  {"id": "accent_m", "name": {"pt": "Juntas", "en": "Joints"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed"}
+  {"id": "accent_m", "name": {"pt": "Juntas", "en": "Joints"}, "type": "material", "kinds": ["metal", "paint"], "default": "steel_brushed"},
+  {"id": "flex", "name": {"pt": "Fio na tomada", "en": "Plugged in"}, "type": "switch", "default": false}
  ],
  "let": [
   {"id": "rb", "is": "0.085"},
@@ -45,9 +46,10 @@
   {"shape": "box", "size": ["max(0.3, hd * 2) - 0.03", 0.003, 0.022], "at": [0, "y2 - 0.0335", "z2 + 0.008"], "moves": "aim", "material": "lamp_strip", "levels": [0, 1], "when": "form == 1"},
   {"shape": "box", "size": [0.02, 0.022, 0.02], "at": [0, "y2 - 0.022", "z2 + 0.004"], "moves": "aim", "material": "accent_m", "levels": [0, 0], "when": "form == 1"},
   {"shape": "cyl", "size": [0.008, 0.005, 0.008], "at": [0.045, 0.0175, "z0 + 0.03"], "round": 0.001, "material": "accent_m", "levels": [0, 0]},
-  {"shape": "tube", "path": [[0, 0.008, 0.006], [0.004, 0.008, -0.014], [0.012, 0.003, -0.04], [0.03, 0.003, -0.08], [0.03, 0.013, -0.12]], "at": ["0", 0, "-d / 2 + 0.003"], "radius": 0.0028, "bend": 0.016, "material": "plastic_black", "levels": [0, 0]},
-  {"shape": "cyl", "size": [0.013, 0.032, 0.015], "at": ["(0.03)", -0.003, "(-d / 2 + 0.003) + (-0.132)"], "turn": [-90, 0, 0], "material": "plastic_black", "levels": [0, 0]},
-  {"shape": "cyl", "size": [0.0024, 0.018, 0.0024], "at": ["(0.03 + 0.019 * (i - 0.5))", 0.004, "(-d / 2 + 0.003) + (-0.157)"], "turn": [90, 0, 0], "count": 2, "material": "steel", "levels": [0, 0]}
+  {"shape": "cyl", "size": [0.0055, 0.014, 0.004], "at": ["0", "(0.008) + (-0.007)", "(-d / 2) + (-0.004)"], "turn": [-90, 0, 0], "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "tube", "path": [["0", 0.008, "(-d / 2) + (0.004)"], ["0", 0.008, "(-d / 2) + (-0.016)"], ["(0.01)", 0.003, "(-d / 2) + (-0.034)"], ["(0.07)", 0.003, "(-d / 2) - 0.09 + 0.05"], ["(0.07)", 0.15, "(-d / 2) - 0.09 + 0.05"], ["(0.07)", 0.15, "(-d / 2) - 0.09 + 0.026"]], "at": [0, 0, 0], "radius": 0.0028, "bend": 0.024, "when": "flex", "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.017, 0.03, 0.012], "at": ["(0.07)", 0.135, "(-d / 2) - 0.09 + 0.015"], "turn": [-90, 0, 0], "when": "flex", "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.0024, 0.012, 0.0024], "at": ["(0.07) + 0.019 * (i - 0.5)", 0.144, "(-d / 2) - 0.09 - 0.005"], "turn": [90, 0, 0], "count": 2, "when": "flex", "material": "steel", "levels": [0, 0]}
  ],
  "moving": [
   {"id": "turn_", "name": {"pt": "Girar a base", "en": "Turn the base"}, "kind": "hinge", "axis": [0, 1, 0], "at": [0, 0, "z0"], "open": 70, "seconds": 1},

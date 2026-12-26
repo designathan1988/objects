@@ -5,7 +5,7 @@
  "place": "surface",
  "source": "Market sizes: table lamp of 40 to 65 cm, shade of 25 to 40 cm with its edge at the reader's eye level, base of 12 to 18 cm; 400 to 800 lm at 2,700 K",
  "box": ["max(w, bw)", "h", "max(w, bw)"],
- "over": 0.17,
+ "over": "flex ? 0.105 : 0.015",
  "loose": true,
  "params": [
   {"id": "w", "name": {"pt": "Largura da cúpula", "en": "Shade width"}, "type": "length", "unit": "m", "min": 0.18, "max": 0.55, "step": 0.001, "default": 0.35, "handle": {"axis": "r", "still": "middle"}},
@@ -16,7 +16,8 @@
   {"id": "kelvin", "name": {"pt": "Temperatura da luz", "en": "Colour temperature"}, "type": "number", "unit": "K", "min": 2200, "max": 6500, "step": 100, "default": 2700},
   {"id": "shade", "name": {"pt": "Cúpula", "en": "Shade"}, "type": "material", "kinds": ["fabric", "metal", "paint", "glass"], "default": "shade_cloth"},
   {"id": "body", "name": {"pt": "Base", "en": "Base"}, "type": "material", "kinds": ["ceramic", "wood", "metal", "stone", "paint"], "default": "porcelain", "when": "base != 2"},
-  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass"}
+  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass"},
+  {"id": "flex", "name": {"pt": "Fio na tomada", "en": "Plugged in"}, "type": "switch", "default": false}
  ],
  "let": [
   {"id": "r1", "is": "w / 2"},
@@ -40,9 +41,10 @@
   {"shape": "tube", "path": [[0.006, 0, 0], ["r2 - 0.002", "sh * 0.42 - 0.005", 0]], "at": [0, "h - sh * 0.42", 0], "radius": 0.0016, "count": "form < 2 ? 3 : 0", "turn": [0, "i * 120", 0], "material": "metal", "levels": [0, 0], "today": "skip"},
   {"shape": "cyl", "size": [0.014, 0.045, 0.014], "at": [0, "h - sh * 0.95", 0], "material": "metal", "levels": [0, 0], "today": "skip"},
   {"shape": "ball", "size": [0.028], "at": [0, "h - sh * 0.56", 0], "material": "bulb_warm", "levels": [0, 0], "today": "skip"},
-  {"shape": "tube", "path": [[0, 0.007, 0.006], [0.004, 0.007, -0.014], [0.012, 0.003, -0.04], [0.03, 0.003, -0.08], [0.03, 0.013, -0.12]], "at": ["base == 3 ? (bw / 2 - 0.008) * cos(210) : 0", 0, "base == 3 ? (bw / 2 - 0.008) * sin(210) : 0.006 - bw / 2"], "radius": 0.0028, "bend": 0.016, "material": "plastic_black", "levels": [0, 0], "today": "skip"},
-  {"shape": "cyl", "size": [0.013, 0.032, 0.015], "at": ["(base == 3 ? (bw / 2 - 0.008) * cos(210) : 0) + (0.03)", -0.003, "(base == 3 ? (bw / 2 - 0.008) * sin(210) : 0.006 - bw / 2) + (-0.132)"], "turn": [-90, 0, 0], "material": "plastic_black", "levels": [0, 0], "today": "skip"},
-  {"shape": "cyl", "size": [0.0024, 0.018, 0.0024], "at": ["(base == 3 ? (bw / 2 - 0.008) * cos(210) : 0) + (0.03 + 0.019 * (i - 0.5))", 0.004, "(base == 3 ? (bw / 2 - 0.008) * sin(210) : 0.006 - bw / 2) + (-0.157)"], "turn": [90, 0, 0], "count": 2, "material": "steel", "levels": [0, 0], "today": "skip"},
+  {"shape": "cyl", "size": [0.0055, 0.014, 0.004], "at": ["(base == 3 ? (bw / 2 - 0.008) * cos(210) : 0)", "(0.007) + (-0.007)", "(base == 3 ? (bw / 2 - 0.008) * sin(210) : 0.002 - bw / 2) + (-0.004)"], "turn": [-90, 0, 0], "material": "plastic_black", "levels": [0, 0], "today": "skip"},
+  {"shape": "tube", "path": [["(base == 3 ? (bw / 2 - 0.008) * cos(210) : 0)", 0.007, "(base == 3 ? (bw / 2 - 0.008) * sin(210) : 0.002 - bw / 2) + (0.004)"], ["(base == 3 ? (bw / 2 - 0.008) * cos(210) : 0)", 0.007, "(base == 3 ? (bw / 2 - 0.008) * sin(210) : 0.002 - bw / 2) + (-0.016)"], ["((base == 3 ? (bw / 2 - 0.008) * cos(210) : 0)) + (0.01)", 0.003, "(base == 3 ? (bw / 2 - 0.008) * sin(210) : 0.002 - bw / 2) + (-0.034)"], ["((base == 3 ? (bw / 2 - 0.008) * cos(210) : 0)) + (0.07)", 0.003, "(-max(w, bw) / 2) - 0.09 + 0.05"], ["((base == 3 ? (bw / 2 - 0.008) * cos(210) : 0)) + (0.07)", 0.15, "(-max(w, bw) / 2) - 0.09 + 0.05"], ["((base == 3 ? (bw / 2 - 0.008) * cos(210) : 0)) + (0.07)", 0.15, "(-max(w, bw) / 2) - 0.09 + 0.026"]], "at": [0, 0, 0], "radius": 0.0028, "bend": 0.024, "when": "flex", "material": "plastic_black", "levels": [0, 0], "today": "skip"},
+  {"shape": "cyl", "size": [0.017, 0.03, 0.012], "at": ["((base == 3 ? (bw / 2 - 0.008) * cos(210) : 0)) + (0.07)", 0.135, "(-max(w, bw) / 2) - 0.09 + 0.015"], "turn": [-90, 0, 0], "when": "flex", "material": "plastic_black", "levels": [0, 0], "today": "skip"},
+  {"shape": "cyl", "size": [0.0024, 0.012, 0.0024], "at": ["((base == 3 ? (bw / 2 - 0.008) * cos(210) : 0)) + (0.07) + 0.019 * (i - 0.5)", 0.144, "(-max(w, bw) / 2) - 0.09 - 0.005"], "turn": [90, 0, 0], "count": 2, "when": "flex", "material": "steel", "levels": [0, 0], "today": "skip"},
   {"shape": "cyl", "size": ["bw / 2", 0.015, "bw / 2"], "at": [0, 0, 0], "material": "metal", "today": "only"},
   {"shape": "ball", "size": ["0.075"], "at": [0, 0.085, 0], "material": "body", "today": "only"},
   {"shape": "cyl", "size": [0.012, "h - sh * 0.5 - 0.15", 0.012], "at": [0, 0.15, 0], "material": "metal", "today": "only"},

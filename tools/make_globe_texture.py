@@ -96,6 +96,8 @@ def main():
     lon = (lon + 180) % 360 - 180
     LA, LO = lat[:, None], lon[None, :]
     n1, n2 = noise(3, 12, 30, 70), noise(9, 40, 110, 260)
+    even = np.clip((np.cos(np.radians(LA)) - 0.25) / 0.45, 0, 1)  # near a pole the picture is drawn together: spots would become rays
+    n1, n2 = n1 * even, n2 * even
     spot = lambda la, lo, a, b, turn=0: np.exp(-(((LA - la) * np.cos(np.radians(turn)) - (LO - lo) * np.sin(np.radians(turn))) / a) ** 2 - (((LO - lo) * np.cos(np.radians(turn)) + (LA - la) * np.sin(np.radians(turn))) / b) ** 2)
     # the sea: deep blue, lighter towards the poles, pale along the coasts
     c = colour("3f7fa6") + (colour("6aa3bd") - colour("3f7fa6")) * (np.abs(LA) / 90)[..., None] ** 2 + n1[..., None] * 2.0

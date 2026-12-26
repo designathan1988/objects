@@ -6,7 +6,7 @@
  "source": "Market sizes: 1.45 to 1.75 m high, shade of 35 to 50 cm, base of 25 to 30 cm; an 806 lm LED bulb at 2,700 K is equivalent to a 60 W incandescent one",
  "box": ["stem == 1 ? reach + (shade + base) / 2 : max(shade, base)", "h", "max(shade, base)"],
  "loose": true,
- "over": 0.2,
+ "over": "flex ? 0.105 : 0.02",
  "params": [
   {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.1, "max": 2.2, "step": 0.001, "default": 1.6, "handle": {"axis": "y", "still": "floor"}},
   {"id": "shade", "name": {"pt": "Largura da cúpula", "en": "Shade width"}, "type": "length", "unit": "m", "min": 0.2, "max": 0.7, "step": 0.001, "default": 0.42, "handle": {"axis": "r", "still": "middle"}},
@@ -15,7 +15,8 @@
   {"id": "lumens", "name": {"pt": "Força da luz", "en": "Brightness"}, "type": "number", "unit": "lm", "min": 100, "max": 3000, "step": 50, "default": 800},
   {"id": "kelvin", "name": {"pt": "Temperatura da luz", "en": "Colour temperature"}, "type": "number", "unit": "K", "min": 2200, "max": 6500, "step": 100, "default": 2700},
   {"id": "cloth", "name": {"pt": "Cúpula", "en": "Shade"}, "type": "material", "kinds": ["fabric", "metal", "paint"], "default": "shade_cloth"},
-  {"id": "metal", "name": {"pt": "Haste e base", "en": "Stem and base"}, "type": "material", "kinds": ["metal", "wood", "paint"], "default": "brass"}
+  {"id": "metal", "name": {"pt": "Haste e base", "en": "Stem and base"}, "type": "material", "kinds": ["metal", "wood", "paint"], "default": "brass"},
+  {"id": "flex", "name": {"pt": "Fio na tomada", "en": "Plugged in"}, "type": "switch", "default": false}
  ],
  "let": [
   {"id": "base", "is": "stem == 2 ? 0.52 : 0.28"},
@@ -27,8 +28,9 @@
   {"id": "bulb_y", "is": "h - sh * 0.55"},
   {"id": "bx", "is": "stem == 1 ? (base / 2 - reach - r1) / 2 : 0"},
   {"id": "lx", "is": "stem == 1 ? bx + reach : 0"},
-  {"id": "zf", "is": "stem == 2 ? (base / 2 - 0.012) * sin(210) : -base / 2 + 0.006"},
-  {"id": "xf", "is": "stem == 2 ? (base / 2 - 0.012) * cos(210) : bx"}
+  {"id": "zf", "is": "stem == 2 ? (base / 2 - 0.012) * sin(210) : 0.002 - base / 2"},
+  {"id": "xf", "is": "stem == 2 ? (base / 2 - 0.012) * cos(210) : bx"},
+  {"id": "wall", "is": "-max(shade, base) / 2 - 0.09"}
  ],
  "parts": [
   {"shape": "lathe", "points": [[0, 0], ["base / 2", 0], ["base / 2", 0.01, 0.004], ["base / 2 - 0.012", 0.02], [0.03, 0.026], [0.014, 0.05, 0.02], [0.0105, 0.075], [0, 0.075]], "at": ["bx", 0, 0], "when": "stem < 2", "material": "metal", "levels": [0, 1], "today": "skip"},
@@ -46,9 +48,10 @@
   {"shape": "tube", "radius": 0.0018, "path": [["0.01 * cos(i * 120)", 0, "0.01 * sin(i * 120)"], ["(r2 - 0.002) * cos(i * 120)", "sh * 0.35 - 0.006", "(r2 - 0.002) * sin(i * 120)"]], "at": ["lx", "h - sh * 0.35", 0], "count": "form < 2 ? 3 : 0", "material": "metal", "levels": [0, 0], "today": "skip"},
   {"shape": "cyl", "size": [0.016, 0.045, 0.016], "at": ["lx", "bulb_y - 0.07", 0], "material": "metal", "levels": [0, 0], "today": "skip"},
   {"shape": "ball", "size": [0.03], "at": ["lx", "bulb_y", 0], "material": "bulb_warm", "levels": [0, 0], "today": "skip"},
-  {"shape": "tube", "radius": 0.0028, "bend": 0.016, "path": [[0, 0.007, 0.006], [0.004, 0.007, -0.014], [0.012, 0.003, -0.04], [0.03, 0.003, -0.1], [0.03, 0.013, -0.15]], "at": ["xf", 0, "zf"], "material": "plastic_black", "levels": [0, 0], "today": "skip"},
-  {"shape": "cyl", "size": [0.013, 0.032, 0.015], "at": ["xf + 0.03", -0.003, "zf - 0.162"], "turn": [-90, 0, 0], "material": "plastic_black", "levels": [0, 0], "today": "skip"},
-  {"shape": "cyl", "size": [0.0024, 0.018, 0.0024], "at": ["xf + 0.03 + 0.019 * (i - 0.5)", 0.004, "zf - 0.187"], "turn": [90, 0, 0], "count": 2, "material": "steel", "levels": [0, 0], "today": "skip"}
+  {"shape": "cyl", "size": [0.0055, 0.014, 0.004], "at": ["xf", 0, "zf - 0.004"], "turn": [-90, 0, 0], "material": "plastic_black", "levels": [0, 0], "today": "skip"},
+  {"shape": "tube", "radius": 0.0028, "bend": 0.024, "path": [["xf", 0.007, "zf + 0.004"], ["xf", 0.007, "zf - 0.016"], ["xf + 0.01", 0.003, "zf - 0.034"], ["xf + 0.07", 0.003, "wall + 0.05"], ["xf + 0.07", 0.3, "wall + 0.05"], ["xf + 0.07", 0.3, "wall + 0.026"]], "at": [0, 0, 0], "when": "flex", "material": "plastic_black", "levels": [0, 0], "today": "skip"},
+  {"shape": "cyl", "size": [0.017, 0.03, 0.012], "at": ["xf + 0.07", 0.285, "wall + 0.015"], "turn": [-90, 0, 0], "when": "flex", "material": "plastic_black", "levels": [0, 0], "today": "skip"},
+  {"shape": "cyl", "size": [0.0024, 0.012, 0.0024], "at": ["xf + 0.07 + 0.019 * (i - 0.5)", 0.294, "wall - 0.005"], "turn": [90, 0, 0], "count": 2, "when": "flex", "material": "steel", "levels": [0, 0], "today": "skip"}
  ],
  "lights": [
   {"at": ["lx", "bulb_y", 0], "lumens": "lumens", "kelvin": "kelvin", "cone": 360}

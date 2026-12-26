@@ -6,7 +6,7 @@
  "source": "Market sizes: blender with a base of 17 to 21 cm by 36 to 44 cm high, jar of 1.5 to 3 L with a mouth of 14 to 17 cm, 500 to 1,200 W, 3 to 12 speeds",
  "box": ["w", "h", "w"],
  "mount": 0.9,
- "over": 0.17,
+ "over": "flex ? 0.105 : 0.035",
  "params": [
   {"id": "w", "name": {"pt": "Largura da base", "en": "Base width"}, "type": "length", "unit": "m", "min": 0.16, "max": 0.24, "step": 0.001, "default": 0.19, "handle": {"axis": "r", "still": "middle"}},
   {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.34, "max": 0.5, "step": 0.001, "default": 0.41, "handle": {"axis": "y", "still": "floor"}},
@@ -16,7 +16,8 @@
   {"id": "lit", "name": {"pt": "Ligado", "en": "Switched on"}, "type": "switch", "default": true},
   {"id": "shell", "name": {"pt": "Corpo", "en": "Body"}, "type": "material", "kinds": ["plastic", "paint", "metal"], "default": "lacquer_terracotta"},
   {"id": "cup", "name": {"pt": "Copo", "en": "Jug"}, "type": "material", "kinds": ["glass"], "default": "glass"},
-  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "chrome"}
+  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "chrome"},
+  {"id": "flex", "name": {"pt": "Fio na tomada", "en": "Plugged in"}, "type": "switch", "default": false}
  ],
  "let": [
   {"id": "bh", "is": "clamp(h * 0.34, 0.12, 0.16)"},
@@ -53,9 +54,10 @@
   {"shape": "tube", "path": [["jt - 0.002", "jh * 0.92", 0], ["jt + 0.036", "jh * 0.9", 0], ["jt + 0.026", "jh * 0.24", 0], ["(jb + (jt - jb) * (jh * 0.2) / jh) - 0.001", "jh * 0.2", 0]], "at": [0, "jy", 0], "radius": 0.011, "bend": 0.022, "section": "flat", "thick": 0.013, "turn": [0, 28, 0], "material": ["cup"], "levels": [0, 2], "moves": "jug"},
   {"shape": "cyl", "size": [0.009, 0.014, 0.009], "at": [0, "jy + 0.0068", 0], "moves": "blades", "material": "metal", "levels": [0, 0]},
   {"shape": "prism", "size": [0.0014], "points": [[0.004, -0.006], ["jb * 0.72", -0.002], ["jb * 0.72", 0.001], [0.004, 0.006]], "at": [0, "jy + 0.017 + 0.004 * (i % 2)", 0], "count": 4, "turn": ["-90 + (i % 2 == 0 ? 22 : -14)", "90 * i", 0], "moves": "blades", "material": "metal", "levels": [0, 0]},
-  {"shape": "tube", "path": [[0, 0.011, 0.006], [0.004, 0.011, -0.014], [0.012, 0.003, -0.04], [0.03, 0.003, -0.08], [0.03, 0.013, -0.12]], "at": ["0", 0, "-w / 2 + 0.006"], "radius": 0.0028, "bend": 0.016, "material": "plastic_black", "levels": [0, 0]},
-  {"shape": "cyl", "size": [0.013, 0.032, 0.015], "at": ["(0.03)", -0.003, "(-w / 2 + 0.006) + (-0.132)"], "turn": [-90, 0, 0], "material": "plastic_black", "levels": [0, 0]},
-  {"shape": "cyl", "size": [0.0024, 0.018, 0.0024], "at": ["(0.03 + 0.019 * (i - 0.5))", 0.004, "(-w / 2 + 0.006) + (-0.157)"], "turn": [90, 0, 0], "count": 2, "material": "steel", "levels": [0, 0]}
+  {"shape": "cyl", "size": [0.0055, 0.014, 0.004], "at": ["0", "(0.011) + (-0.007)", "(-w / 2 + 0.004) + (-0.004)"], "turn": [-90, 0, 0], "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "tube", "path": [["0", 0.011, "(-w / 2 + 0.004) + (0.004)"], ["0", 0.011, "(-w / 2 + 0.004) + (-0.016)"], ["(0.01)", 0.003, "(-w / 2 + 0.004) + (-0.034)"], ["(0.07)", 0.003, "(-w / 2) - 0.09 + 0.05"], ["(0.07)", 0.15, "(-w / 2) - 0.09 + 0.05"], ["(0.07)", 0.15, "(-w / 2) - 0.09 + 0.026"]], "at": [0, 0, 0], "radius": 0.0028, "bend": 0.024, "when": "flex", "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.017, 0.03, 0.012], "at": ["(0.07)", 0.135, "(-w / 2) - 0.09 + 0.015"], "turn": [-90, 0, 0], "when": "flex", "material": "plastic_black", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.0024, 0.012, 0.0024], "at": ["(0.07) + 0.019 * (i - 0.5)", 0.144, "(-w / 2) - 0.09 - 0.005"], "turn": [90, 0, 0], "count": 2, "when": "flex", "material": "steel", "levels": [0, 0]}
  ],
  "moving": [
   {"id": "blades", "name": {"pt": "Lâminas", "en": "Blades"}, "kind": "hinge", "axis": [0, 1, 0], "at": [0, 0, 0], "open": 360, "seconds": 0.25, "loop": true, "on": "jug"},
