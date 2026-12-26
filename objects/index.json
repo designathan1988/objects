@@ -11133,6 +11133,17 @@
    "picture": "objects/pictures/evolution.png"
   },
   {
+   "id": "ghost_train",
+   "name": {
+    "pt": "Trem fantasma",
+    "en": "Ghost train"
+   },
+   "group": "city.rides",
+   "place": "ground",
+   "path": "objects/objects/city/ghost_train.json",
+   "picture": "objects/pictures/ghost_train.png"
+  },
+  {
    "id": "giant_pendulum",
    "name": {
     "pt": "Pêndulo gigante giratório",
@@ -11210,6 +11221,17 @@
    "picture": "objects/pictures/star_flyer.png"
   },
   {
+   "id": "tagada",
+   "name": {
+    "pt": "Samba (disco que pula)",
+    "en": "Tagada"
+   },
+   "group": "city.rides",
+   "place": "ground",
+   "path": "objects/objects/city/tagada.json",
+   "picture": "objects/pictures/tagada.png"
+  },
+  {
    "id": "top_spin",
    "name": {
     "pt": "Top spin",
@@ -11219,6 +11241,17 @@
    "place": "ground",
    "path": "objects/objects/city/top_spin.json",
    "picture": "objects/pictures/top_spin.png"
+  },
+  {
+   "id": "twister_ride",
+   "name": {
+    "pt": "Twister",
+    "en": "Twister"
+   },
+   "group": "city.rides",
+   "place": "ground",
+   "path": "objects/objects/city/twister_ride.json",
+   "picture": "objects/pictures/twister_ride.png"
   },
   {
    "id": "viking_ship",

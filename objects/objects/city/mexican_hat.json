@@ -11,7 +11,7 @@
  "params": [
   {"id": "w", "name": {"pt": "Largura com piso e escadas", "en": "Width with deck and steps"}, "type": "length", "unit": "m", "min": 14, "max": 18, "step": 0.001, "default": 16.5, "handle": {"axis": "r", "still": "middle"}},
   {"id": "h", "name": {"pt": "Altura do chapéu", "en": "Height of the hat"}, "type": "length", "unit": "m", "min": 5.2, "max": 6.6, "step": 0.001, "default": 5.4, "handle": {"axis": "y", "still": "floor"}},
-  {"id": "lean", "name": {"pt": "Inclinação máxima", "en": "Most it leans"}, "type": "angle", "unit": "deg", "min": 25, "max": 45, "step": 1, "default": 42},
+  {"id": "lean", "name": {"pt": "Inclinação máxima", "en": "Most it leans"}, "type": "angle", "unit": "deg", "min": 20, "max": 40, "step": 1, "default": 32},
   {"id": "pa", "name": {"pt": "Primeira cor (copa, aro, carros)", "en": "First colour (crown, rim, cars)"}, "type": "material", "kinds": ["paint", "metal"], "default": "enamel_red"},
   {"id": "pb", "name": {"pt": "Segunda cor (aba, carros)", "en": "Second colour (brim, cars)"}, "type": "material", "kinds": ["paint", "metal"], "default": "enamel_yellow"},
   {"id": "pc", "name": {"pt": "Terceira cor (borda, carros)", "en": "Third colour (edge, cars)"}, "type": "material", "kinds": ["paint", "metal"], "default": "enamel_turquoise"},
@@ -39,7 +39,7 @@
   {"id": "na", "is": "nc / 2"},
   {"id": "nd", "is": "clamp(round(2 * pi * rc * 0.72 / 0.88), 6, 10)"},
   {"id": "dw_", "is": "0.23 * rc / 1.55"},
-  {"id": "bl", "is": "clamp(rr - (0.62 + 0.15 * cos(lean) - 0.23) / sin(lean), rr * 0.62, rr - 0.7)"},
+  {"id": "bl", "is": "rr - 0.30"},
   {"id": "gin", "is": "atan2(1.25, sqrt(rf * rf - 1.5625))"},
   {"id": "gout", "is": "atan2(0.65, sqrt(rf * rf - 0.4225))"},
   {"id": "nb", "is": "round(2 * pi * rd / 2.4)"},

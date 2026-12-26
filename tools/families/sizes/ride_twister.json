@@ -1,0 +1,51 @@
+{
+ "city.rides": {
+  "twister_ride": [
+   [
+    {
+     "w": 17.8,
+     "arms": 3
+    },
+    "18 m, three arms"
+   ],
+   [
+    {
+     "w": 18.5,
+     "pa": "enamel_blue",
+     "low": "enamel_red",
+     "seat": "enamel_red",
+     "seat_b": "enamel_yellow"
+    },
+    "18.5 m, blue and red"
+   ],
+   [
+    {},
+    "20 m, four arms, as it comes"
+   ],
+   [
+    {
+     "w": 21,
+     "arms": 5,
+     "lit": false
+    },
+    "21 m, five arms, without bulbs"
+   ],
+   [
+    {
+     "w": 23,
+     "arms": 4,
+     "seat": "enamel_turquoise",
+     "seat_b": "enamel_pink"
+    },
+    "23 m, long arms"
+   ],
+   [
+    {
+     "w": 25,
+     "arms": 6
+    },
+    "25 m, six arms"
+   ]
+  ]
+ }
+}

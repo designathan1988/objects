@@ -1,0 +1,12 @@
+{
+ "twister_ride": {
+  "shot": {
+   "azimuth": 16,
+   "raise": 13,
+   "open": {
+    "spin": 0.05,
+    "cross": 0.1
+   }
+  }
+ }
+}

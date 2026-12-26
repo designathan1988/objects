@@ -185,7 +185,7 @@ def board(grow, m, lift, lv, plain=False, open_=0):
 UX = "bw / 2.35"
 boards = leaning("bt", [
     board(0.035, "fair_gold", 0, NEAR), board(0.0, "pa", 0.022, NEAR, open_=24), board(0.02, "pa", 0.01, [1, 1], open_=10), board(0.02, "pa", 0.01, FAR, True), picture("bw * 0.335", 0.42, 0.65, 0.032, "k"), box("bw * 0.69", 0.88, 0.01, [0, 0.21, 0.02], "fair_gold", [1, 1], hide="front left right top bottom"), prism(0.03, scaled(oval(6), "bw * 0.33", 0.45, 0, 0.65), [0, 0, 0.04], ["paint_lake", "paint_dusk", "paint_meadow"], FAR, pick="k"),
-    framed("bw * 0.34", 0.43, 0.65, 0.055, r=0.042, n=28, lv=NEAR), framed("bw * 0.34", 0.43, 0.65, 0.05, r=0.042, n=10, lv=[1, 1]), *[prism(0.035, scaled([(way * x, y) for x, y in line_[::way]], UX, 1), [0, 0, 0.062], "fair_gold", NEAR) for line_ in SCROLL for way in (1, -1)],
+    framed("bw * 0.34", 0.43, 0.65, 0.055, r=0.042, n=26, lv=NEAR), framed("bw * 0.34", 0.43, 0.65, 0.05, r=0.042, n=10, lv=[1, 1]), *[prism(0.035, scaled([(way * x, y) for x, y in line_[::way]], UX, 1), [0, 0, 0.062], "fair_gold", NEAR) for line_ in SCROLL for way in (1, -1)],
     prism(0.04, scaled([(0, 0)] + [(q_ * co(a), q_ * si(a)) for a, q_ in [(10 + 160 * q / 12, 0.24 if q % 2 == 0 else 0.17) for q in range(13)]], UX, 1, 0, 1.28), [0, 0, 0.07], "fair_gold", NEAR),
     prism(0.08, [["-0.5 * bw", -0.12], ["0.5 * bw", -0.12], ["0.5 * bw", 0.03], ["-0.5 * bw", 0.03]], [0, 0, 0.03], "pb", ALL), bulbs([["-0.5 * bw", -0.045, 0.06], ["0.5 * bw", -0.045, 0.06]], "right")])
 posts = leaning("bt", [
@@ -205,7 +205,7 @@ def field(r0, r1, long, mid, sx, sy, n, lv):
 
 line = lambda pts, z, r=0.013: rod(r, [[*q, 0] for q in pts + pts[:1]], "fair_gold", [0, 0, z], NEAR, 3)
 short = leaning("ta", [field("rh", "rm", "la", SY, 0.33, 0.25, 16, NEAR), field("rh", "rm", "la", SY, 0.33, 0.25, 8, [1, 1]), picture(0.33, 0.25, SY, 0.004, "k + 1", of="ceiling"), framed(0.34, 0.26, SY, 0.02, r=0.024, n=16, lv=NEAR)])
-long_ = leaning("tb", [field("rm", "rb", "lb", OY, 0.94, 0.56, 20, NEAR), field("rm", "rb", "lb", OY, 0.94, 0.56, 8, [1, 1]), picture(0.94, 0.56, OY, 0.004, "k + 2", of="ceiling"), framed(0.96, 0.58, OY, 0.02, r=0.045, n=20, lv=NEAR)])
+long_ = leaning("tb", [field("rm", "rb", "lb", OY, 0.94, 0.56, 20, NEAR), field("rm", "rb", "lb", OY, 0.94, 0.56, 8, [1, 1]), picture(0.94, 0.56, OY, 0.004, "k + 2", of="ceiling"), framed(0.96, 0.58, OY, 0.02, r=0.045, n=18, lv=NEAR)])
 WAVE = [("rh", "rm", "yh", "ym", u, o) for u, o in ((0, 0.05), (0.35, 0.13), (0.7, 0.13))] + [("rm", "rb", "ym", "yb", u, o) for u, o in ((0.04, 0.08), (0.24, 0.13), (0.45, 0.2), (0.72, 0.13), (0.985, 0.07))]
 RIB = [[0, f"{y0} + ({y1} - {y0}) * {u} - {o}", f"({r0} + ({r1} - {r0}) * {u}) * cf"] for r0, r1, y0, y1, u, o in WAVE]
 ribs = [part("tube", "pb", MID, (0, 0, 0), points=[[-0.11, -0.03], [0.11, -0.03], [0.11, 0.2], [-0.11, 0.2]], path=RIB), bulbs(RIB, "down")]

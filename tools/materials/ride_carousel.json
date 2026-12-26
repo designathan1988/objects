@@ -1,0 +1,16 @@
+{"materials": [
+["twist_brass", "metal", "#ffce62", "twist", 0.3, 0.3, null, null, {"tile_m": 0.17593}],
+["twist_brass_wide", "metal", "#ffce62", "twist", 0.3, 0.3, null, null, {"tile_m": 0.22619}],
+["checks_red", "paint", "#ffffff", "checks_red", 0.4, 0, "paint", ["Quadriculado vermelho", "Red checks"], {"tile_m": 0.27}],
+["checks_blue", "paint", "#ffffff", "checks_blue", 0.4, 0, "paint", ["Quadriculado azul", "Blue checks"], {"tile_m": 0.27}],
+["cloth_red", "paint", "#b5202a", "fair_scroll", 0.35, 0, null, null, {"tile_m": 0.42}],
+["cloth_blue", "paint", "#2a63b8", "fair_scroll", 0.35, 0, null, null, {"tile_m": 0.42}],
+["cloth_green", "paint", "#1d8a5c", "fair_scroll", 0.35, 0, null, null, {"tile_m": 0.42}],
+["cloth_purple", "paint", "#7a3a9c", "fair_scroll", 0.35, 0, null, null, {"tile_m": 0.42}],
+["horse_cream", "paint", "#f0dcb4", null, 0.32, 0, null, null],
+["horse_white", "paint", "#f4efe4", null, 0.3, 0, null, null],
+["horse_gold", "paint", "#dba45a", null, 0.32, 0, null, null],
+["horse_bay", "paint", "#8a4a26", null, 0.32, 0, null, null],
+["horse_black", "paint", "#2b2524", null, 0.3, 0, null, null],
+["hoof_dark", "paint", "#1d1a1a", null, 0.35, 0, null, null]
+]}

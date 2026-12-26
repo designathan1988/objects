@@ -11,7 +11,7 @@ WALL = 2.10  # how high the cage is
 
 # ------------------------------------------------------------------ the cage: panels of three places, each bulging outwards between its posts
 RP = "(rr - 0.24)"  # the posts stand on this radius
-BULGE = ((0, 0), (0.16, 0.62), (0.34, 0.95), (0.5, 1.0), (0.66, 0.95), (0.84, 0.62))
+BULGE = ((0, 0), (0.15, 0.60), (0.36, 0.97), (0.64, 0.97), (0.85, 0.60))
 BROAD = ((0, 0), (0.28, 0.88), (0.72, 0.88))  # the same for the middle distance
 
 
@@ -32,7 +32,7 @@ def scallop(more=0.0, y=0.0, cut=(0, 1), deep=0.19, sag=0.0, form=BULGE):
 
 
 
-def grid(low, high, wires=6):
+def grid(low, high, wires=5):
     """One wire that goes up and down along the wall of a panel: with the hoops across it, the wire mesh."""
     out, line = [], [(s + t, f) for s in range(3) for t, f in BULGE] + [(3, 0)]
     for q in range(3 * wires):
@@ -50,14 +50,14 @@ SLOT = dict(q_="j - 1")
 panel = [
     swept(slab(0.02, 0.40), scallop(form=BROAD), 0.02, ["pa", "pb"], [1, 1], pick="k"),
     swept(SECTION(0.005, 3), grid(0.44, 2.07), 0, ["pa", "pb"], NEAR, pick="k"), swept(slab(0.02, 0.40), scallop(), 0.02, ["pa", "pb"], NEAR, pick="k"),
-    swept(SECTION(0.021, 4), scallop(0.012), "j == 0 ? 0.43 : j == 1 ? 0.98 : j == 2 ? 1.52 : 2.08", ["pa", "pb"], NEAR, count=4, pick="k"), swept(SECTION(0.008, 3), scallop(0.004), "0.70 + 0.55 * floor(j / 2) + 0.14 * j", ["pa", "pb"], NEAR, count=4, pick="k"),
+    swept(SECTION(0.021, 4), scallop(0.012), "j == 0 ? 0.43 : j == 1 ? 0.98 : j == 2 ? 1.52 : 2.08", ["pa", "pb"], NEAR, count=4, pick="k"), swept(SECTION(0.008, 3), scallop(0.004), "0.76 + 0.54 * j", ["pa", "pb"], NEAR, count=2, pick="k"),
     box(0.055, WALL, 0.055, at_post(0, 0), ["pa", "pb"], MID, count=4, pick="k", turn=[0, "da * (j - 1.5)", 0], hide="top bottom"),
     # the board one leans on: painted outside, padded inside
     swept(slab(0.03, 1.28), scallop(-0.03, 0, (0.16, 0.84)), 0.58, ["pc", "pa"], NEAR, count=3, pick="k", let=SLOT), swept(slab(0.05, 1.28), scallop(-0.03, 0, (0.2, 0.8), form=BROAD), 0.58, ["pc", "pa"], [1, 1], count=3, pick="k", let=SLOT), swept(slab(0.06, 1.24), scallop(-0.075, 0, (0.16, 0.84)), 0.60, "seat", NEAR, count=3, let=SLOT),
     # an ornament on the low sheet
     prism(0.02, star(0.155, 0.065, 5), [f"({RP} + 0.202) * sin(da * q_)", 0.22, f"({RP} + 0.202) * cos(da * q_)"], ["pd", "pc"], NEAR, count=3, pick="k", let=SLOT, turn=[0, "da * (j - 1)", 0]),
     # what one holds, and the strap across each place
-    pipe(0.014, [[0, 0.92, 0], [0, 0.92, -0.10], [0, 1.36, -0.10], [0, 1.36, 0]], at_post(-0.06, 0), "chrome", count=4, d=0, turn=[0, "da * (j - 1.5)", 0]),
+    part("tube", "chrome", NEAR, at_post(-0.06, 0), points=SECTION(0.016, 3), path=[[0, 0.92, 0], [0, 0.92, -0.10], [0, 1.36, -0.10], [0, 1.36, 0]], count=4, turn=[0, "da * (j - 1.5)", 0]),
     swept(slab(0.008, 0.05), scallop(-0.10, 0.98, (0, 1), -0.05, 0.20), 0, "safety_yellow", NEAR),
 ]
 panel_lamps = lamps([box(0.12, 1.56, 0.12, at_post(0, 0.48), ["bulbs_red", "bulbs_warm", "bulbs_warm", "bulbs_red"], MID, count=4, pick="j", turn=[0, "da * (j - 1.5)", 0], hide="top bottom")], "pd")
@@ -215,7 +215,7 @@ GATES = [(f"{XL} - 0.62", hw, 0, "ENTER", ("Entrada", "Way in")), (f"{XL} + 0.62
 gates = [rides_on(f"gate{q}", at_(x, 0.04, z, leaf(text), str(yaw))) for q, (x, z, yaw, text, _) in enumerate(GATES)]
 
 # ------------------------------------------------------------------ the sign: a lit board low in front of the wheel, its frame full of bulbs
-ZS, SW, SH, SY = "(bl + 0.80)", 3.2, 1.56, 0.52  # its plane; how wide and tall it is; its foot
+ZS, SW, SH, SY = "(bl + 0.80)", 3.2, 1.56, 0.60  # its plane; how wide and tall it is; its foot
 
 
 def strokes(text, cap, x, y, z, m, r, lv):
