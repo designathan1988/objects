@@ -1,0 +1,69 @@
+{
+ "id": "roof_ice",
+ "name": {"pt": "Iglu", "en": "Igloo"},
+ "group": "build.roofs",
+ "place": "roof",
+ "source": "Usual sizes: 3 to 5 m across, blocks of 60 to 90 cm by 40 to 50 cm and 15 to 25 cm thick, laid in a spiral that leans inwards, sleeping bench 40 to 60 cm above the entrance, tunnel 1.50 to 3 m long (Arctic)",
+ "box": ["2 * rs", "rs * sq + 0.1", "2 * rs + tun"],
+ "over": 0.42,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Diâmetro", "en": "Diameter"}, "type": "length", "unit": "m", "min": 2.4, "max": 7, "step": 0.001, "default": 3.4, "handle": {"axis": "r", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.4, "max": 4, "step": 0.001, "default": 2.0, "handle": {"axis": "y", "still": "floor"}, "when": "1"},
+  {"id": "tunnel", "name": {"pt": "Comprimento do túnel", "en": "Length of the tunnel"}, "type": "length", "unit": "m", "min": 0.6, "max": 3, "step": 0.05, "default": 1.5, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "block", "name": {"pt": "Largura dos blocos", "en": "Width of the blocks"}, "type": "length", "unit": "m", "min": 0.5, "max": 1.1, "step": 0.01, "default": 0.72},
+  {"id": "pane", "name": {"pt": "Janela de gelo", "en": "Ice window"}, "type": "switch", "default": true},
+  {"id": "bench", "name": {"pt": "Banco de dormir e lamparina", "en": "Sleeping bench and lamp"}, "type": "switch", "default": true},
+  {"id": "drift", "name": {"pt": "Neve acumulada em volta", "en": "Snow banked up around"}, "type": "switch", "default": true}
+ ],
+ "let": [
+  {"id": "rs", "is": "w / 2"},
+  {"id": "sq", "is": "clamp((h - 0.1) / (w / 2), 0.7, 1.12)"},
+  {"id": "tl", "is": "tunnel"},
+  {"id": "tun", "is": "tl - 0.15"},
+  {"id": "zc", "is": "-tun / 2"},
+  {"id": "zt", "is": "zc + rs * 0.94"},
+  {"id": "tb", "is": "0.2"},
+  {"id": "cw", "is": "block"},
+  {"id": "ch", "is": "block * 0.62"},
+  {"id": "ns", "is": "max(20, round(2 * pi * rs * rs / (cw * ch)))"},
+  {"id": "dg", "is": "atan2(0.66, rs)"},
+  {"id": "na", "is": "max(1, round(tl / 0.45))"},
+  {"id": "pe", "is": "46"},
+  {"id": "pw_", "is": "min(0.6, rs * 0.4)"}
+ ],
+ "parts": [
+  {"shape": "prism", "let": [{"id": "q0", "is": "i / ns"}, {"id": "q1", "is": "(i + 1) / ns"}, {"id": "el", "is": "atan2(q0 + 0.5 / ns, sqrt(max(0, 1 - pow(q0 + 0.5 / ns, 2))))"}, {"id": "an", "is": "cw * ns * atan2(q0 + 0.5 / ns, sqrt(max(0.000001, 1 - pow(q0 + 0.5 / ns, 2)))) * pi / 180 / rs * 180 / pi - 60"}, {"id": "first", "is": "an + 60 < 360 ? 1 : 0"}, {"id": "bh", "is": "ch * 0.985"}, {"id": "lo", "is": "first ? max(-bh / 2, -(rs - tb / 2) * sin(el)) : -bh / 2"}, {"id": "hi", "is": "bh / 2"}, {"id": "wl", "is": "(cw - 0.012) * (first ? 1 : 1)"}, {"id": "wh_", "is": "(cw - 0.012) * max(0.3, cos(min(89, el + ch * 28.6 / rs)) / max(0.05, cos(max(0, el - ch * 28.6 / rs))))"}, {"id": "away", "is": "abs((an % 360) - 180)"}], "size": ["tb"], "points": [["-0.5 * wl", "lo"], ["0.5 * wl", "lo"], ["0.5 * wh_", "hi"], ["-0.5 * wh_", "hi"]], "at": ["(rs - tb / 2) * cos(el) * sin(an)", "(rs - tb / 2) * sin(el) * sq", "zc + (rs - tb / 2) * cos(el) * cos(an)"], "pick": "floor(rand(i * 3 + 1) * 2.4)", "turn": ["-el", "an", 0], "count": "ns", "round": 0.035, "when": "q0 + 0.5 / ns < 0.955 && !(away > 180 - atan2(0.62, rs) - 7 && rs * sin(el) * sq < 0.85) && !(pane && abs(an % 360 - 60) < 200 * cw / rs / 7 && el > 34 && el < 34 + 57.3 * ch / rs)", "material": ["snow_block", "snow_block", "snow_packed"], "levels": [0, 1]},
+  {"shape": "lathe", "points": [["(rs - 0.05) * 0.9511", "(rs - 0.05) * 0.3090 * sq"], ["(rs - 0.05) * 0.8480", "(rs - 0.05) * 0.5299 * sq"], ["(rs - 0.05) * 0.6947", "(rs - 0.05) * 0.7193 * sq"], ["(rs - 0.05) * 0.5000", "(rs - 0.05) * 0.8660 * sq"], ["(rs - 0.05) * 0.2756", "(rs - 0.05) * 0.9613 * sq"], ["(rs - 0.05) * 0.0000", "(rs - 0.05) * 1.0000 * sq"]], "at": [0, 0, "zc"], "material": "snow_packed", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["(rs - 0.05) * 1.0000", "(rs - 0.05) * 0.0000 * sq"], ["(rs - 0.05) * 0.9877", "(rs - 0.05) * 0.1564 * sq"], ["(rs - 0.05) * 0.9511", "(rs - 0.05) * 0.3090 * sq"]], "at": [0, 0, "zc"], "sweep": "360 - 2 * dg", "turn": [0, "-90 + dg + 0", 0], "material": "snow_packed", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["(rs - tb - 0.01) * 0.0000", "(rs - tb - 0.01) * 1.0000 * sq"], ["(rs - tb - 0.01) * 0.2756", "(rs - tb - 0.01) * 0.9613 * sq"], ["(rs - tb - 0.01) * 0.5000", "(rs - tb - 0.01) * 0.8660 * sq"], ["(rs - tb - 0.01) * 0.6947", "(rs - tb - 0.01) * 0.7193 * sq"], ["(rs - tb - 0.01) * 0.8480", "(rs - tb - 0.01) * 0.5299 * sq"], ["(rs - tb - 0.01) * 0.9511", "(rs - tb - 0.01) * 0.3090 * sq"]], "at": [0, 0, "zc"], "material": "snow_block", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["(rs - tb - 0.01) * 0.9511", "(rs - tb - 0.01) * 0.3090 * sq"], ["(rs - tb - 0.01) * 0.9877", "(rs - tb - 0.01) * 0.1564 * sq"], ["(rs - tb - 0.01) * 1.0000", "(rs - tb - 0.01) * 0.0000 * sq"]], "at": [0, 0, "zc"], "sweep": "360 - 2 * dg", "turn": [0, "-90 + dg", 0], "material": "snow_block", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["rs * 1.0", 0], ["rs * 0.906", "rs * 0.423 * sq"], ["rs * 0.643", "rs * 0.766 * sq"], ["rs * 0.309", "rs * 0.951 * sq"], [0, "rs * sq"]], "at": [0, 0, "zc"], "material": "snow_block", "levels": [2, 2]},
+  {"shape": "prism", "size": [0.2], "points": [["0 + (rs * 0.3 + 0.03) * 1.0000", "0 + (rs * 0.3 + 0.03) * 0.0000"], ["0 + (rs * 0.3 + 0.03) * 0.6235", "0 + (rs * 0.3 + 0.03) * 0.7818"], ["0 + (rs * 0.3 + 0.03) * -0.2225", "0 + (rs * 0.3 + 0.03) * 0.9749"], ["0 + (rs * 0.3 + 0.03) * -0.9010", "0 + (rs * 0.3 + 0.03) * 0.4339"], ["0 + (rs * 0.3 + 0.03) * -0.9010", "0 + (rs * 0.3 + 0.03) * -0.4339"], ["0 + (rs * 0.3 + 0.03) * -0.2225", "0 + (rs * 0.3 + 0.03) * -0.9749"], ["0 + (rs * 0.3 + 0.03) * 0.6235", "0 + (rs * 0.3 + 0.03) * -0.7818"]], "at": [0, "rs * sq - 0.12 + (0.2) / 2", "zc"], "turn": [-90, 0, 0], "round": 0.05, "material": "snow_block", "levels": [0, 1]},
+  {"shape": "prism", "let": [{"id": "re", "is": "0.52 + 0.03 * (floor(i / 5) % 2)"}], "size": ["tl / na - 0.012"], "points": [["(re + 0.2) * 0.9998", "(re + 0.2) * 0.0175 * 1.12"], ["(re + 0.2) * 0.9781", "(re + 0.2) * 0.2079 * 1.12"], ["(re + 0.2) * 0.9135", "(re + 0.2) * 0.4067 * 1.12"], ["(re + 0.2) * 0.8192", "(re + 0.2) * 0.5736 * 1.12"], ["re * 0.8192", "re * 0.5736 * 1.12"], ["re * 0.9135", "re * 0.4067 * 1.12"], ["re * 0.9781", "re * 0.2079 * 1.12"], ["re * 0.9998", "re * 0.0175 * 1.12"]], "at": [0, 0, "zt + tl * (floor(i / 5) + 0.5) / na"], "pick": "floor(rand(i * 3 + 2) * 3)", "turn": [0, 0, "i % 5 * 36"], "count": "5 * na", "round": 0.03, "material": ["snow_block", "snow_packed", "snow_block"], "levels": [0, 1]},
+  {"shape": "lathe", "points": [["0.53", 0], ["0.7", 0], ["0.7", "tl - 0.02"], ["0.53", "tl - 0.02"], ["0.53", 0]], "at": [0, 0, "zt + tl - 0.01"], "sweep": 180, "turn": [-90, 0, 0], "material": "snow_packed", "levels": [0, 1]},
+  {"shape": "box", "size": [1.05, 0.02, "tl + 0.4"], "at": [0, 0.002, "zt + tl / 2 - 0.2"], "material": "snow_packed", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["rs - 0.12", 0], ["rs + 0.24", 0.012], ["rs + 0.14", 0.11], ["rs + 0.02", 0.24], ["rs - 0.08", 0.3]], "at": [0, 0, "zc"], "sweep": "360 - 2 * dg - 6", "turn": [0, "-90 + dg + 3", 0], "when": "drift", "material": "snow_packed", "levels": [0, 1]},
+  {"shape": "prism", "size": ["tl"], "points": [["1 * 0.66", 0.005], ["1 * 0.98", 0.005], ["1 * 0.84", 0.1], ["1 * 0.7", 0.24]], "at": [0, 0, "zt + tl / 2"], "when": "drift", "material": "snow_packed", "levels": [0, 1]},
+  {"shape": "prism", "size": ["tl"], "points": [["-1 * 0.7", 0.24], ["-1 * 0.84", 0.1], ["-1 * 0.98", 0.005], ["-1 * 0.66", 0.005]], "at": [0, 0, "zt + tl / 2"], "when": "drift", "material": "snow_packed", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.07], "points": [["-pw_ / 2", "-ch * 0.42"], ["pw_ / 2", "-ch * 0.42"], ["pw_ * 0.44", "ch * 0.42"], ["-pw_ * 0.44", "ch * 0.42"]], "at": ["0", "(rs + 0.0) * sin(pe) * sq", "zc + (rs - 0.0) * cos(pe)"], "turn": ["-pe", 0, 0], "when": "pane", "round": 0.015, "material": "ice_clear", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.1], "points": [["-pw_ / 2 - 0.08", "-ch * 0.5"], ["pw_ / 2 + 0.08", "-ch * 0.5"], ["pw_ * 0.44 + 0.08", "ch * 0.5"], ["-pw_ * 0.44 - 0.08", "ch * 0.5"]], "at": ["0", "(rs - 0.0) * sin(pe) * sq", "zc + (rs - 0.0) * cos(pe)"], "turn": ["-pe", 0, 0], "when": "pane", "holes": [[["-pw_ / 2", "-ch * 0.42"], ["pw_ / 2", "-ch * 0.42"], ["pw_ * 0.44", "ch * 0.42"], ["-pw_ * 0.44", "ch * 0.42"]]], "material": "snow_block", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.02], "points": [["0 + (rs - tb) * 1.0000", "0 + (rs - tb) * 0.0000"], ["0 + (rs - tb) * 0.9511", "0 + (rs - tb) * 0.3090"], ["0 + (rs - tb) * 0.8090", "0 + (rs - tb) * 0.5878"], ["0 + (rs - tb) * 0.5878", "0 + (rs - tb) * 0.8090"], ["0 + (rs - tb) * 0.3090", "0 + (rs - tb) * 0.9511"], ["0 + (rs - tb) * 0.0000", "0 + (rs - tb) * 1.0000"], ["0 + (rs - tb) * -0.3090", "0 + (rs - tb) * 0.9511"], ["0 + (rs - tb) * -0.5878", "0 + (rs - tb) * 0.8090"], ["0 + (rs - tb) * -0.8090", "0 + (rs - tb) * 0.5878"], ["0 + (rs - tb) * -0.9511", "0 + (rs - tb) * 0.3090"], ["0 + (rs - tb) * -1.0000", "0 + (rs - tb) * 0.0000"], ["0 + (rs - tb) * -0.9511", "0 + (rs - tb) * -0.3090"], ["0 + (rs - tb) * -0.8090", "0 + (rs - tb) * -0.5878"], ["0 + (rs - tb) * -0.5878", "0 + (rs - tb) * -0.8090"], ["0 + (rs - tb) * -0.3090", "0 + (rs - tb) * -0.9511"], ["0 + (rs - tb) * -0.0000", "0 + (rs - tb) * -1.0000"], ["0 + (rs - tb) * 0.3090", "0 + (rs - tb) * -0.9511"], ["0 + (rs - tb) * 0.5878", "0 + (rs - tb) * -0.8090"], ["0 + (rs - tb) * 0.8090", "0 + (rs - tb) * -0.5878"], ["0 + (rs - tb) * 0.9511", "0 + (rs - tb) * -0.3090"]], "at": [0, "0.002 + (0.02) / 2", "zc"], "turn": [-90, 0, 0], "material": "snow_packed", "levels": [0, 2]},
+  {"shape": "prism", "size": ["0.45"], "points": [["-(rs - tb) * 0.98", 0.02], ["(rs - tb) * 0.98", 0.02], ["(rs - tb - 0.02) * 0.9511", "(rs - tb - 0.02) * 0.3090"], ["(rs - tb - 0.02) * 0.8090", "(rs - tb - 0.02) * 0.5878"], ["(rs - tb - 0.02) * 0.5878", "(rs - tb - 0.02) * 0.8090"], ["(rs - tb - 0.02) * 0.3090", "(rs - tb - 0.02) * 0.9511"], ["(rs - tb - 0.02) * 0.0000", "(rs - tb - 0.02) * 1.0000"], ["(rs - tb - 0.02) * -0.3090", "(rs - tb - 0.02) * 0.9511"], ["(rs - tb - 0.02) * -0.5878", "(rs - tb - 0.02) * 0.8090"], ["(rs - tb - 0.02) * -0.8090", "(rs - tb - 0.02) * 0.5878"], ["(rs - tb - 0.02) * -0.9511", "(rs - tb - 0.02) * 0.3090"]], "at": [0, 0.235, "zc - 0.1"], "turn": [-90, 0, 0], "when": "bench", "round": 0.03, "material": "snow_block", "levels": [0, 1]},
+  {"shape": "prism", "size": ["0.06"], "points": [["-(rs - tb) * 0.8", 0.1], ["(rs - tb) * 0.8", 0.1], ["(rs - tb - 0.2) * 0.9397", "(rs - tb - 0.2) * 0.3420"], ["(rs - tb - 0.2) * 0.7071", "(rs - tb - 0.2) * 0.7071"], ["(rs - tb - 0.2) * 0.3420", "(rs - tb - 0.2) * 0.9397"], ["(rs - tb - 0.2) * 0.0000", "(rs - tb - 0.2) * 1.0000"], ["(rs - tb - 0.2) * -0.3420", "(rs - tb - 0.2) * 0.9397"], ["(rs - tb - 0.2) * -0.7071", "(rs - tb - 0.2) * 0.7071"], ["(rs - tb - 0.2) * -0.9397", "(rs - tb - 0.2) * 0.3420"]], "at": [0, 0.49, "zc - 0.1"], "turn": [-90, 0, 0], "when": "bench", "round": 0.02, "material": "hair_cream", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.05], "points": [["-0.2", 0], [0.2, 0], [0.16, 0.12], [0, 0.16], [-0.16, 0.12]], "at": ["-(rs - tb) * 0.55", 0.52, "zc + 0.18"], "turn": [-90, 0, 0], "round": 0.01, "material": "cut_andesite", "levels": [0, 0], "when": "bench"},
+  {"shape": "box", "size": [0.36, 0.5, 0.3], "at": ["-(rs - tb) * 0.55", 0, "zc + 0.1"], "round": 0.03, "material": "snow_block", "levels": [0, 0], "when": "bench"},
+  {"shape": "box", "size": [0.28, 0.035, 0.012], "at": ["-(rs - tb) * 0.55", 0.545, "zc + 0.17"], "material": "bulb_amber", "levels": [0, 0], "when": "bench"}
+ ],
+ "lights": [
+  {"at": ["-(rs - tb) * 0.55", 0.62, "zc + 0.2"], "lumens": 240, "kelvin": 2000, "when": "bench"}
+ ],
+ "anchors": [
+  {"id": "bed", "kind": "lie", "at": ["(rs - tb) * 0.2", 0.55, "zc - rs * 0.35"], "face": 90, "when": "bench"},
+  {"id": "seat", "kind": "sit", "at": [0, 0.55, "zc - 0.2"], "face": 0, "when": "bench"},
+  {"id": "door", "kind": "walk", "at": [0, 0.02, "zt + tl * 0.5"], "face": 180}
+ ],
+ "facts": [
+  {"id": "blocks", "name": {"pt": "Blocos", "en": "Blocks"}, "is": "ns", "unit": "count"}
+ ]
+}

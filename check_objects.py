@@ -14,8 +14,10 @@ SIDES = {"left", "right", "bottom", "top", "back", "front"}
 KINDS = {"length", "angle", "count", "ratio", "number", "choice", "switch", "material"}
 
 
-def limits(group):
-    return next(v for k, v in RULES["triangles_most"].items() if group.startswith(k))
+def limits(group, id=None):
+    """Triangles near, medium and far. The second list (phase 5 and on) is carved work, monuments and whole rooms: it has the room of a tree."""
+    most = next(v for k, v in RULES["triangles_most"].items() if group.startswith(k))
+    return [max(a, b) for a, b in zip(most, RULES["triangles_most_carved"])] if int(LIST.get(id, {}).get("phase") or 0) >= 5 else most
 
 
 def sets(recipe):
@@ -94,7 +96,7 @@ def check(recipe, path, materials, say):
     wanted = {"run": {"y"}, "area": {"x", "z"}, "opening": {"x", "y"}}.get(recipe["place"], {"x", "y", "z"})
     if not recipe.get("plain") and not wanted <= dragged | set(recipe.get("fixed", "")):
         say(f"{path}: nothing is dragged along {sorted(wanted - dragged)}: a handle for each, or \"fixed\": the axes a real one never changes")
-    extra, most, first = ({"len": 3.0, "turn": 90.0} if recipe["place"] == "run" else {}), limits(recipe["group"]), None
+    extra, most, first = ({"len": 3.0, "turn": 90.0} if recipe["place"] == "run" else {}), limits(recipe["group"], recipe["id"]), None
     for title, chosen in sets(recipe):
         try:
             parts, names = R.build(recipe, chosen, 7, extra), names_of(recipe, chosen, extra)

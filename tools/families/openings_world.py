@@ -84,28 +84,62 @@ carved = recipe("portal_carved", "Carved portal", M + "doorways of 1.20 to 5 m b
 I, B = Head("a", "w", ("pointed", "tudor"), limits=dict(pointed=(1.02, 1.25, 1.7), tudor=(0.75, 0.95, 1.15))), Head("b", "dw", ("pointed",), form="0", rise="dw * 0.62", n=6)
 TILE = lambda id, d, pt, en: stuff(id, pt, en, d, "tile ceramic masonry stone wall clay plaster")
 
-
-def star(cells):
-    """The inner edge of a tier seen from above: teeth and hollows round half an oval, moved by half a tooth from tier to tier."""
-    out = []
-    for k in range(2 * cells, -1, -1):
-        a = math.radians(90 * k / cells)
-        tip = f"((i + {k}) % 2 == 0 ? 0.84 : 1)" if 0 < k < 2 * cells else "1"
-        out.append([f"at_ * {num(math.cos(a))} * {tip}", f"0.002 + dt_ * {num(math.sin(a))} * {tip}"])
-    return out
-
-
-tier = lambda t: {"y0": f"ar * 0.96 * ({t}) / tiers", "ht": "ar * 0.96 / tiers", "at_": "max(0.06, " + I.reach("y0 + ht * 0.4") + ")", "dt_": "max(0.05, (depth - 0.03) * pow(at_ / aa, 0.8))"}
-cell = [["cw", 0], ["cw", "ht"], ["-cw", "ht"], ["-cw", 0], ["-0.74 * cw", 0], ["-0.66 * cw", "0.42 * ht"], [0, "0.84 * ht"], ["0.66 * cw", "0.42 * ht"], ["0.74 * cw", 0]]
+OCT_ = [[f"0.066 * {num(math.cos(math.radians(a)))}", f"0.066 * {num(math.sin(math.radians(a)))}"] for a in range(22, 382, 45)]
 BOXED = [["aa", 0], ["aa", "depth"], ["-aa", "depth"], ["-aa", 0]]
+BOW = [(-0.945 + 1.945 * math.cos(math.radians(60.9 * k / 4)), 1.945 * math.sin(math.radians(60.9 * k / 4)) / 1.7) for k in range(5)]  # a pointed arch, half its width and its height being 1
 
 
 def cells_(n, when):
-    """The half vault with n teeth to a tier: the stepped rings, and before every hollow a small pointed niche from tooth to tooth."""
-    at = lambda s: f"(90 * ({s}) / {n})"
-    let = {"t_": f"floor(i / {n})", "c_": f"i % {n}", **tier("t_"), "ka": "2 * c_ + (t_ % 2 == 0 ? 0 : 1)", "xa": f"at_ * 0.85 * cos({at('ka')})", "qa": f"dt_ * 0.85 * sin({at('ka')})", "xb": f"at_ * 0.85 * cos({at('ka + 2')})", "qb": f"dt_ * 0.85 * sin({at('ka + 2')})", "cw": "0.5 * sqrt((xa - xb) * (xa - xb) + (qa - qb) * (qa - qb))"}
-    ring_ = lambda lv, pts: upright(BOXED + pts, "ht", [0, "spring + y0", "zw - 0.001"], ["tile", "second"], lv, let=tier("i"), count="tiers", joined=True, when=when)
-    return [ring_(NEAR, star(n)), prism(0.03, cell, ["(xa + xb) / 2", "spring + y0", "zw - (qa + qb) / 2"], ["tile", "second", "tile_cream", "tile", "second", "tile", "tile_gilt"], NEAR, let=let, count=f"tiers * {n}", when=f"({when}) && ka + 2 < {2 * n} + 0.5", turn=[0, "atan2(qa - qb, xa - xb)", 0], pick="t_ * 3 + c_")]
+    """The half vault in tiers of niches. The corners of every tier stand over the crowns of the tier under it and farther in, so that each niche leans
+    out over the last one; between two of them a leaf hangs down to a point. n: niches of a tier across the half oval."""
+    lev = lambda t: f"(ar * 0.84 * pow(({t}) / tiers, 0.9))"
+    wide = lambda t: f"(max(0.05, {I.reach(lev(t))} - 0.012))"
+    level = lambda t, k: {f"ya{k}": lev(t), f"wa{k}": wide(t), f"da{k}": f"(depth - 0.03 - {num(1.2 * math.sin(math.radians(90 / n)))} * aa) * pow(wa{k} / aa, 0.85)"}
+    pt = lambda name, ang, k: {f"x{name}": f"wa{k} * cos({ang})", f"q{name}": f"da{k} * sin({ang})"}
+    st = 180 / n
+    base = {"t_": f"floor(i / {n + 1})", "c_": f"i % {n + 1}", "o_": "t_ % 2 == 0 ? 0 : -0.5", **level("t_", 0), **level("t_ + 1", 1)}
+    ok = f"({when}) && c_ < {n} + (t_ % 2)"
+    # the niche: from the corner A to the corner B, its crown under the corner C of the next tier
+    f = f"(c_ + o_) * {num(st)}"
+    niche = {**base, **pt("a", f, 0), **pt("b", f"{f} + {num(st)}", 0), **pt("c", f"{f} + {num(st / 2)}", 1), "wd": "sqrt((xa - xb) * (xa - xb) + (qa - qb) * (qa - qb)) / 2", "yaw": "atan2(qa - qb, xa - xb)", "in_": "(xc - (xa + xb) / 2) * sin(yaw) - (qc - (qa + qb) / 2) * cos(yaw)", "hc": "ya1 - ya0", "lc": "sqrt(in_ * in_ + hc * hc)"}
+    leaf = {**base, **pt("b", f"{f} + {num(st)}", 0), **pt("c", f"{f} + {num(st / 2)}", 1), **pt("d", f"{f} + {num(st * 1.5)}", 1), **pt("a", f, 0), "w0": "sqrt((xa - xb) * (xa - xb) + (qa - qb) * (qa - qb)) / 2", "wd": "sqrt((xc - xd) * (xc - xd) + (qc - qd) * (qc - qd)) / 2", "yaw": "atan2(qc - qd, xc - xd)", "in_": "((xc + xd) / 2 - xb) * sin(yaw) - ((qc + qd) / 2 - qb) * cos(yaw)", "hc": "ya1 - ya0", "lc": "sqrt(in_ * in_ + hc * hc)"}
+    edge_ = lambda s: [[f"{s} * (w0 + (wd - w0) * {num(y)} - w0 * {num(x)} + 0.012)", f"{num(y)} * lc"] for x, y in BOW]
+    lathe_ = lambda pts, lv, m, pick: part("lathe", m, lv, ["(xa + xb) / 2", "spring + ya0", "zw - (qa + qb) / 2"], points=[[f"{num(max(x, 0) * 0.78)} * wd", f"{num(y * 1.03)} * lc"] for x, y in pts], let=niche, count=f"tiers * {n + 1}", when=ok, sweep=180, oval=1.35, turn=["atan2(in_, hc)", "yaw", 0], pick=pick)
+    return [lathe_(BOW[::-1] + [(0, 0)], NEAR, ["tile", "second"], "t_ + c_"),
+            prism(0.03, edge_(1) + edge_(-1)[::-1], ["xb", "spring + ya0", "zw - qb"], ["tile_cream", "tile_cream", "tile_pale"], MID, let=leaf, count=f"tiers * {n + 1}", when=f"({when}) && c_ < {n} - 1 + (t_ % 2)", turn=["atan2(in_, hc)", "yaw", 0], round=0.009, pick="t_"),
+            prism(0.034, [[f"{x_} * 0.62", f"lc * (0.42 + 0.5 * {y_})"] for x_, y_ in (("0", 0), ("wd * 0.62", 0.62), ("wd * 0.8", 1), ("0", 0.86), ("-wd * 0.8", 1), ("-wd * 0.62", 0.62))], ["xb", "spring + ya0", "zw - qb"], ["tile", "second"], NEAR, let=leaf, count=f"tiers * {n + 1}", when=f"({when}) && c_ < {n} - 1 + (t_ % 2)", turn=["atan2(in_, hc)", "yaw", 0], pick="t_ + c_"),
+            upright(BOXED + [[f"(aa - 0.012) * {num(math.cos(math.radians(180 - st * k)))}", f"0.002 + (depth - 0.03 - {num(1.2 * math.sin(math.radians(90 / n)))} * aa) * {num(math.sin(math.radians(180 - st * k)))}"] for k in range(n + 1)], 0.09, [0, "spring - 0.08", "zw"], "second", MID, when=when)]
+
+
+def shell_(when):
+    """What closes the vault: a fluted shell over the last tier."""
+    a = f"(max(0.05, {I.reach('ar * 0.84')} - 0.012))"
+    d = f"((depth - 0.03 - aa * (w < 5 ? {num(1.2 * math.sin(math.radians(90 / 8)))} : {num(1.2 * math.sin(math.radians(90 / 12)))})) * pow({a} / aa, 0.85))"
+    return [part("lathe", "tile", MID, [0, "spring + ar * 0.838", "zw"], points=[[f"{num(max(x, 0))} * {d}", f"{num(y)} * ar * 0.155"] for x, y in BOW[::-1]], sweep=180, oval=f"{a} / {d}", when=when),
+            part("tube", "tile_cream", NEAR, [0, "spring + ar * 0.838", "zw"], points=[[0.014, -0.014], [0.014, 0.014], [-0.014, 0.014], [-0.014, -0.014]], path=[[f"{num(max(x, 0.03))} * {a} * 0.99 * cos(b)", f"{num(y)} * ar * 0.155 - 0.006", f"-{num(max(x, 0.03))} * {d} * 0.99 * sin(b)"] for x, y in BOW], let=dict(b="180 * (i + 0.5) / 9"), count=9, when=when)]
+
+
+def khatam(x, y, z, s, n, let=None, lv=NEAR, when=None, m=("tile_cream", "tile_cream", "second", "tile_gilt"), **k):
+    """The eight-pointed star of two squares, each a strap that passes over and under the other, round a small rosette. s: half its width, tip to tip."""
+    sq = lambda r, a: [[f"({r}) * {num(math.cos(math.radians(a + 90 * j)))}", f"({r}) * {num(math.sin(math.radians(a + 90 * j)))}"] for j in range(4)]
+    kw = dict(let=let, count=n, when=when, **k)
+    w = f"({s}) * 0.17"
+    return [prism(0.014, sq(s, 0), [x, y, f"{z} + 0.007"], m[0], lv, holes=[sq(f"({s}) - {w}", 0)], **kw), prism(0.018, sq(s, 45), [x, y, f"{z} + 0.009"], m[1], lv, holes=[sq(f"({s}) - {w}", 45)], **kw),
+            prism(0.008, circle(f"({s}) * 0.6", 8, start=22.5), [x, y, f"{z} + 0.004"], m[2], lv, **kw), prism(0.02, foils(8, f"({s}) * 0.36", 2), [x, y, f"{z} + 0.01"], m[3], NEAR, **kw)]
+
+
+def scroll(x, y, z, r, a0, way, m, n=1, let=None, lv=NEAR, turns=1.6, thick="0.016", bud=True, **k):
+    """A stem in relief that winds in on itself, with leaves on its back. (x, y): where its eye is; a0: where it starts, in degrees; way: 1 or -1."""
+    pts = [(1 - 0.8 * j / 34, 360 * turns * j / 34) for j in range(35)]
+    path = [[f"({r}) * {num(q)} * cos(({a0}) + ({way}) * {num(b)})", f"({r}) * {num(q)} * sin(({a0}) + ({way}) * {num(b)})", 0] for q, b in pts]
+    out = [part("tube", m, lv, [x, y, z], points=[[f"{thick}", f"-{thick}"], [f"{thick} * 0.9", f"{thick} * 0.5"], [0, f"{thick}"], [f"-{thick} * 0.9", f"{thick} * 0.5"], [f"-{thick}", f"-{thick}"]], path=path, count=n, let=let, **k)]
+    if bud:
+        leaf = [[0, -0.05], [0.16, 0.05, 0, 0.03], [0.4, 0.34], [0.12, 0.26, 0, 0.02], [-0.04, 0.1]]
+        for q, b in (pts[3], pts[8], pts[13], pts[19]):
+            ang = f"(({a0}) + ({way}) * {num(b)})"
+            out.append(part("prism", m, lv, [f"{x} + ({r}) * {num(q)} * cos({ang})", f"{y} + ({r}) * {num(q)} * sin({ang})", z], size=[f"{thick} * 1.4"], points=[[f"({r}) * {num(u[0])}", f"({r}) * {num(u[1])}", 0, f"({r}) * {num(u[3])}"] if len(u) == 4 else [f"({r}) * {num(u[0])}", f"({r}) * {num(u[1])}"] for u in leaf], turn=[0, f"({way}) > 0 ? 0 : 180", f"({way}) > 0 ? {ang} : {ang} + 180"], count=n, let=let, round=f"{thick} * 0.4", **k))
+        out.append(part("prism", m, lv, [x, y, z], size=[f"{thick} * 2"], points=foils(5, f"({r}) * 0.2", 3), count=n, let=let, round=f"{thick} * 0.5", **k))
+    return out
 
 
 band_ = lambda off, wide, thick, m, lv: [box(wide, f"hh - ({off})", thick, [f"{side} * (hw - ({off}) - ({wide}) / 2)", 0, "zf"], m, lv, count=2, hide="bottom back", joined=True), box(f"2 * hw - 2 * ({off}) - 2 * ({wide})", wide, thick, [0, f"hh - ({off}) - ({wide})", "zf"], m, lv, hide="back left right", joined=True)]
@@ -117,27 +151,32 @@ iwan = recipe("portal_iwan", "Iwan portal", M + "arches of 3 to 12 m by 5 to 20 
      TILE("tile", "tile_lapis", "Azulejo principal", "Main tile"), TILE("second", "tile_turquoise", "Azulejo das faixas", "Tile of the bands"), TILE("body", "brick_fire", "Corpo e avesso", "Body and back"), STONE("travertine", "Rodapé de pedra", "Stone dado"), TIMBER("walnut_warm", "leaves")],
     [frame_half(1, 0, [0, 1], "tile", "zw + fd / 2", "fd", 0), frame_half(3, 0, FAR, "tile", "zw + fd / 2", "fd", 0), frame_half(1, 0.11, NEAR, "tile", "zf + 0.012", 0.024, "0.16 + fb + 0.06"), frame_half(2, 0.11, [1, 1], "tile", "zf + 0.012", 0.024, "0.16 + fb + 0.06"),
      band_("0.04", 0.12, 0.05, "second", MID), band_("0.16", "fb", 0.02, "tile_night", MID), band_("0.16 + fb", 0.06, 0.05, "second", MID),
-     # the band in the middle carries stars, never words
-     spike("fb * 0.46", 0.02, f"{side} * (hw - 0.16 - fb / 2)", "1.1 + (hh - 1.36 - fb) * (floor(i / 4) + 0.5) / nv", "zf + 0.019", "45 * floor((i % 4) / 2)", ["tile_cream"] * 4 + ["tile_gilt"] * 4, count="4 * nv"), spike("fb * 0.46", 0.02, "(floor(i / 2) - (nh - 1) / 2) * (2 * hw - 0.4) / nh", "hh - 0.16 - fb / 2", "zf + 0.019", "45 * (i % 2)", ["tile_cream", "tile_cream", "tile_gilt", "tile_gilt"], count="2 * nh"),
-     spike("fb * 0.16", 0.015, f"{side} * (hw - 0.16 - fb / 2) + ((floor(i / 2) % 2) - 0.5) * fb * 0.62", "1.1 + (hh - 1.36 - fb) * (floor(i / 4) + 1) / nv", "zf + 0.019", 45, "second", count="4 * (nv - 1)"),
-     # a roundel in each spandrel
-     prism(0.03, circle("rs", 16), [f"{side} * xs", "ys", "zf + 0.036"], "second", NEAR, holes=[foils(8, "rs * 0.86", 2)], count=2), spike("rs * 0.9", 0.03, f"{side} * xs", "ys", "zf + 0.022", "45 * floor(i / 2)", ["tile_gilt", "tile_gilt", "tile_cream", "tile_cream"], count=4),
-     I.sweep([[0.06, -0.02], [0.06, 0.03], [0.02, 0.07], [-0.04, 0.05], [-0.05, 0], [-0.04, -0.03]], "spring", "second", NEAR, 0.045, "spring - 1.1", z="zf"), I.band(-0.004, 0.1, 0.05, "spring", "zf + 0.02", "second", [1, 1], "spring - 1.1", 2),
+     # the band in the middle carries an interlace of stars, never words; the spandrels carry stems that wind out of a medallion
+     khatam(f"{side} * (hw - 0.16 - fb / 2)", "0.94 + (hh - 1.1 - fb) * (floor(i / 2) + 0.5) / nv", "zf + 0.019", "min(fb / 2, (hh - 1.1 - fb) / nv / 2) * 0.99", "2 * nv", lv=MID), khatam("(i - (nh - 1) / 2) * (2 * hw - 0.32) / nh", "hh - 0.16 - fb / 2", "zf + 0.019", "min(fb / 2, (hw - 0.16) / nh) * 0.99", "nh", lv=MID),
+     box("fb * 0.6", "fb * 0.6", 0.01, ["i < 2 * nv ? (i % 2 == 0 ? -1 : 1) * (hw - 0.16 - fb / 2) : (i - 2 * nv - (nh - 1) / 2) * (2 * hw - 0.32) / nh", "(i < 2 * nv ? 0.94 + (hh - 1.1 - fb) * (floor(i / 2) + 0.5) / nv : hh - 0.16 - fb / 2) - fb * 0.3", "zf + 0.022"], "tile_pale", FAR, count="2 * nv + nh", hide="left right top bottom back"),
+     prism(0.014, [["-0.17 * fb", 0], [0, "-0.09 * fb"], ["0.17 * fb", 0], [0, "0.09 * fb"]], ["(i % 2 == 0 ? -1 : 1) * (hw - 0.16 - fb / 2) + (floor(i / 2) % 2 - 0.5) * fb * 0.64", "0.94 + (hh - 1.1 - fb) * (floor(i / 4) + 1) / nv", "zf + 0.025"], "second", NEAR, count="4 * (nv - 1)"), prism(0.014, [["-0.09 * fb", 0], [0, "-0.17 * fb"], ["0.09 * fb", 0], [0, "0.17 * fb"]], ["(floor(i / 2) - (nh - 2) / 2) * (2 * hw - 0.32) / nh", "hh - 0.16 - fb / 2 + (i % 2 - 0.5) * fb * 0.64", "zf + 0.025"], "second", NEAR, count="2 * (nh - 1)"),
+     khatam(f"{side} * xs", "ys", "zf + 0.023", "rs", 2, lv=MID),
+     *[scroll(f"{side} * ({cx})", cy, "zf + 0.026", r, a0, w_, m, 2, thick="0.011", when=f"{r} > 0.09") for cx, cy, r, a0, w_, m in (("xs - rs * 2.0", "yi - r1 * 1.12", "r1", "i == 0 ? 0 : 180", "(i == 0 ? 1 : -1)", "tile_cream"), ("xs - rs * 2.0 - r1 * 2.1", "yi - r2 * 1.12", "r2", "i == 0 ? 0 : 180", "(i == 0 ? 1 : -1)", "second"), ("xi - r3 * 1.12", "ys - rs * 2.0", "r3", "90", "(i == 0 ? -1 : 1)", "tile_cream"), ("xi - r4 * 1.12", "ys - rs * 2.0 - r3 * 2.1", "r4", "90", "(i == 0 ? -1 : 1)", "second"))],
+     # the great cable round the arch: turned rings of turquoise, close to one another
+     I.sweep([[f"0.05 * {num(math.cos(math.radians(a)))}", f"0.012 + 0.05 * {num(math.sin(math.radians(a)))}"] for a in range(0, 360, 60)], "spring", "tile_night", NEAR, 0.045, "spring - 1.1", z="zf"), I.band(-0.004, 0.1, 0.05, "spring", "zf + 0.02", "second", [1, 1], "spring - 1.1", 2),
+     *[part("tube", "second", NEAR, [f"s * ({p0[0]} + ({p1[0]} - ({p0[0]})) * u)", f"spring + {p0[1]} + ({p1[1]} - ({p0[1]})) * u", "zf + 0.012"], points=OCT_, path=[["-ux * 0.36", "-uy * 0.36", 0], ["ux * 0.36", "uy * 0.36", 0]], let=dict(s=side, u=f"(floor(i / 2) + 0.5) / max(1, round({sg} / 0.062))", ux=f"s * ({p1[0]} - ({p0[0]})) / max(1, round({sg} / 0.062))", uy=f"({p1[1]} - ({p0[1]})) / max(1, round({sg} / 0.062))"), count=f"2 * max(1, round({sg} / 0.062))") for p0, p1, sg in [(I.at(k, 0.045), I.at(k + 1, 0.045), f"(1.05 * sqrt(pow(abs(ax{k} - ax{k + 1}), 2) + pow(abs(ay{k} - ay{k + 1}), 2)))") for k in range(12)]],
+     part("tube", "second", NEAR, [f"{side} * (ax0 + 0.045)", "1.1 + (spring - 1.1) * (floor(i / 2) + 0.5) / nl_", "zf + 0.012"], points=OCT_, path=[[0, "-(spring - 1.1) / nl_ * 0.36", 0], [0, "(spring - 1.1) / nl_ * 0.36", 0]], count="2 * nl_"),
      box(0.22, 0.16, 0.2, [f"{side} * (ax0 + 0.05)", 0.94, "zf"], "stone", NEAR, count=2, turn=[180, 0, 0], taper=0.5), box(0.24, 0.94, 0.12, [f"{side} * (ax0 + 0.06)", 0, "zf + 0.02"], "stone", MID, count=2, hide="bottom"), box("2 * hw + 0.08", 0.16, "fd + 0.1", [0, "hh", "zw + fd / 2 + 0.01"], "second", MID, round=0.02), box("2 * hw", 0.16, "fd", [0, "hh", "zw + fd / 2"], "second", FAR),
      box("hw - ax0 - 0.17", 0.92, 0.05, [f"{side} * (hw + ax0 + 0.17) / 2", 0, "zf + 0.02"], "stone", MID, count=2, hide="bottom back", joined=True),
      # the niche: a box of masonry whose inside is lined
      box(0.2, "hi + 0.25", "depth", [f"{side} * (aa + 0.1)", 0, "zb + depth / 2"], "body", ALL, count=2, hide="bottom", joined=True), box("2 * aa + 0.4", 0.2, "depth + 0.2", [0, "hi + 0.05", "zb + depth / 2 - 0.1"], "body", ALL, joined=True), box("aa - dw / 2 + 0.2", "hi + 0.05", 0.2, [f"{side} * (aa + 0.2 + dw / 2) / 2", 0, "zb - 0.1"], "body", ALL, count=2, hide="bottom", joined=True), box("dw", "hi + 0.05 - dh", 0.2, [0, "dh", "zb - 0.1"], "body", ALL, joined=True, hide="left right"),
      B.wall("dw", "bp", 0.2, "dh - bp", "stone", MID, z="zb - 0.1"),
      box(0.03, "spring - 1.05", "depth - 0.04", [f"{side} * (aa - 0.015)", 1.05, "zb + depth / 2"], "tile", MID, count=2, joined=True, hide="top bottom"), box(0.05, 1.0, "depth - 0.02", [f"{side} * (aa - 0.025)", 0, "zb + depth / 2"], "stone", MID, count=2, joined=True, hide="bottom"), box(0.045, 0.06, "depth - 0.03", [f"{side} * (aa - 0.0225)", "i < 2 ? 1.0 : spring - 0.1", "zb + depth / 2"], "second", NEAR, count=4),
+     box("2 * aa - 0.02", "ar + 0.02", 0.02, [0, "spring", "zb + 0.012"], "tile", MID, hide="left right top bottom"), box(0.02, "ar + 0.02", "depth - 0.04", [f"{side} * (aa - 0.012)", "spring", "zb + depth / 2"], "tile", MID, count=2, hide="top bottom front back"),
+     box(0.05, "dh - 0.06", 0.024, [0, 0.01, "zb - 0.02"], "leaf", MID, count="leaves ? 2 : 0", when="i == 1", moves="leaf", round=0.004),
      box("aa - dw / 2 - 0.2", "spring - 1.05", 0.03, [f"{side} * (aa + dw / 2 + 0.2) / 2", 1.05, "zb + 0.015"], "tile", MID, count=2, joined=True, hide="top bottom"), box("2 * aa", "max(0.02, spring - dh - 0.2)", 0.024, [0, "dh + 0.2", "zb + 0.012"], "tile", MID, joined=True), box("aa - dw / 2 - 0.2", 1.0, 0.05, [f"{side} * (aa + dw / 2 + 0.2) / 2", 0, "zb + 0.025"], "stone", MID, count=2, joined=True, hide="bottom"), box("aa - dw / 2 - 0.2", 0.06, 0.045, [f"{side} * (aa + dw / 2 + 0.2) / 2", 1.0, "zb + 0.0225"], "second", NEAR, count=2), box("2 * aa", 0.06, 0.045, [0, "spring - 0.1", "zb + 0.0225"], "second", NEAR),
-     box(0.05, "0.6 * (spring - 1.2)", 0.012, ["(i % 2 == 0 ? -1 : 1) * ((aa + dw / 2 + 0.2) / 2 + (i < 2 ? -1 : 1) * (aa - dw / 2 - 0.2) * 0.34)", "1.2 + 0.16 * (spring - 1.2)", "zb + 0.034"], "second", NEAR, count=4), box("(aa - dw / 2 - 0.2) * 0.68 + 0.05", 0.05, 0.012, [f"{side} * (aa + dw / 2 + 0.2) / 2", "1.2 + (i < 2 ? 0.16 : 0.76) * (spring - 1.2)", "zb + 0.034"], "second", NEAR, count=4), spike("(aa - dw / 2 - 0.2) * 0.36", 0.02, f"{side} * (aa + dw / 2 + 0.2) / 2", "1.2 + 0.46 * (spring - 1.2)", "zb + 0.028", "45 * floor(i / 2)", ["tile_white", "tile_white", "tile_gilt", "tile_gilt"], count=4),
+     box(0.05, "0.6 * (spring - 1.2)", 0.012, ["(i % 2 == 0 ? -1 : 1) * ((aa + dw / 2 + 0.2) / 2 + (i < 2 ? -1 : 1) * (aa - dw / 2 - 0.2) * 0.34)", "1.2 + 0.16 * (spring - 1.2)", "zb + 0.034"], "second", NEAR, count=4), box("(aa - dw / 2 - 0.2) * 0.68 + 0.05", 0.05, 0.012, [f"{side} * (aa + dw / 2 + 0.2) / 2", "1.2 + (i < 2 ? 0.16 : 0.76) * (spring - 1.2)", "zb + 0.034"], "second", NEAR, count=4), khatam(f"{side} * (aa + dw / 2 + 0.2) / 2", "1.2 + 0.46 * (spring - 1.2)", "zb + 0.03", "min((aa - dw / 2 - 0.2) * 0.3, 0.26 * (spring - 1.2))", 2),
      box(0.2, "dh + 0.2", 0.09, [f"{side} * (dw / 2 + 0.1)", 0, "zb + 0.045"], "stone", MID, count=2, hide="bottom back"), box("dw", 0.2, 0.09, [0, "dh", "zb + 0.045"], "stone", MID, hide="back left right"),
      # the vault
-     cells_(7, "vault == 0 && w < 5"), cells_(11, "vault == 0 && w >= 5"), upright(BOXED + [[f"at_ * 0.92 * {num(math.cos(math.radians(a)))}", f"0.002 + dt_ * 0.92 * {num(math.sin(math.radians(a)))}"] for a in range(180, -1, -36)], "ht", [0, "spring + y0", "zw - 0.001"], ["tile", "second"], [1, 1], let=tier("i"), count="tiers", joined=True, when="vault == 0"),
-     box("2 * aa - 0.01", 0.04, "depth - 0.02", [0, "spring + ar * 0.96", "zb + depth / 2"], "second", MID, when="vault == 0", joined=True),
+     cells_(8, "vault == 0 && w < 5"), cells_(12, "vault == 0 && w >= 5"), shell_("vault == 0"), part("lathe", "tile", FROM_MID, [0, "spring", "zw"], points=[[f"max(ax{k}, 0) * depth / aa", f"ay{k}"] for k in range(12, -1, -3)], sweep=180, oval="aa / depth", when="vault == 0"),
      when_("vault == 1", [part("lathe", "tile", MID, [0, "spring", "zw"], points=[[f"max(ax{k}, 0) * depth / aa", f"ay{k}"] for k in range(12, -1, -2)], sweep=180, oval="aa / depth"), upright([["aa", 0], ["aa", "depth"], ["-aa", "depth"], ["-aa", 0]] + [[f"aa * 0.995 * {num(math.cos(math.radians(a)))}", f"0.002 + depth * 0.99 * {num(math.sin(math.radians(a)))}"] for a in range(180, -1, -15)], 0.06, [0, "spring - 0.03", "zw"], "second", MID)]),
      box("dw", "dh - 0.1", 0.06, [0, 0, "zb - 0.06"], "leaf", FAR, when="leaves"), B.half(-0.006, 0.06, 0.003, "dh - bp", "zb - 0.06", "leaf", MID, down="dh - bp - 0.006", count="leaves ? 2 : 0", moves="leaf"), box("dw / 2 - 0.2", "0.36 * (dh - bp)", 0.09, ["(i < 2 ? -1 : 1) * dw / 4", "0.1 * dh + (i % 2) * 0.46 * (dh - bp)", "zb - 0.06"], "leaf", NEAR, count="leaves ? 4 : 0", moves="leaf"), box(0.03, 0.2, 0.12, [f"{side} * 0.06", 1.0, "zb - 0.06"], "brass", NEAR, count="leaves ? 2 : 0", moves="leaf")],
-    {"zw": "wall / 2", "fd": "0.35", "zf": "zw + fd", "zb": "zw - depth", "hw": "w / 2 + fw", **I.let, "hi": "max(h, ar + 2.3)", "hh": "hi + fw * 0.95", "spring": "hi - ar", "fb": "clamp(fw - 0.42, 0.1, 0.7)", "nv": "clamp(round((hh - 1.3 - fb) / (fb * 1.1 + 0.1)), 3, 14)", "nh": "clamp(round(2 * hw / (fb * 1.1 + 0.1)), 3, 14)", "xi": "hw - 0.22 - fb", "yi": "hh - 0.22 - fb", "rs": "clamp(0.2 * aa, 0.1, 0.7)", "xs": "xi - rs * 1.35", "ys": "yi - rs * 1.35", "dw": "clamp(w * 0.34, 1, 2.2)", "dh": "min(spring - 0.35, dw * 1.9)", **B.let, "bp": "br"},
+    {"zw": "wall / 2", "fd": "0.35", "zf": "zw + fd", "zb": "zw - depth", "hw": "w / 2 + fw", **I.let, "hi": "max(h, ar + 2.3)", "hh": "hi + fw * 0.95", "spring": "hi - ar", "fb": "clamp(fw - 0.42, 0.1, 0.7)", "nv": "clamp(round((hh - 1.1 - fb) / fb), 3, 22)", "nh": "clamp(round((2 * hw - 0.32) / fb), 3, 24)", "xi": "hw - 0.22 - fb", "yi": "hh - 0.22 - fb", "rs": "clamp(0.2 * aa, 0.1, 0.7)", "xs": "xi - rs * 1.35", "ys": "yi - rs * 1.35", "nl_": "max(1, round((spring - 1.1) / 0.062))", "r1": f"max(0.02, 0.42 * (yi - spring - 0.13 - ({I.top('xs - rs * 2.0', 2)})))", "r2": f"max(0.02, 0.42 * (yi - spring - 0.13 - ({I.top('xs - rs * 2.0 - r1 * 2.1', 2)})))", "r3": f"max(0.02, 0.42 * (xi - 0.13 - ({I.reach('ys - rs * 2.0 - spring', 2)})))", "r4": f"max(0.02, 0.42 * (xi - 0.13 - ({I.reach('ys - rs * 2.0 - r3 * 2.1 - spring', 2)})))", "dw": "clamp(w * 0.34, 1, 2.2)", "dh": "min(spring - 0.35, dw * 1.9)", **B.let, "bp": "br"},
     cut=dict(w="w", h="hi"), clear=dict(front=2, back="depth"), over=0.3, loose=True, moving=[HUNG("dw / 2", "zb - 0.09")], anchors=[anchor("niche", "stand", [0, 0, "zw - depth * 0.45"], 180)], facts=[fact("clear", "Vão da porta", "Door opening", "dw", "m"), fact("height", "Altura do pórtico", "Height of the portal", "hh", "m")])
 
 # ------------------------------------------------------------------ the great door: nails in rows, a small door in the large one

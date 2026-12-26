@@ -126,22 +126,27 @@ def beside(id):
     """The photograph beside the object, at the same height."""
     from PIL import Image
     folder, file = os.path.join(HERE, "sheets", "work", "photos", id), os.path.join(OUT, id + ".png")
-    pick = os.path.join(folder, "pick.txt")
-    photo = os.path.join(folder, (open(pick).read().strip() if os.path.exists(pick) else "1") + ".jpg")
+    pick, given = os.path.join(folder, "pick.txt"), os.path.join(HERE, "sheets", "work", "refs", id)
+    if os.path.isdir(given):  # chosen by the coordinator: these count
+        folder, pick = given, ""
+    elif os.path.isdir(folder) and not os.path.exists(pick):
+        return " (NO PHOTOGRAPH CHOSEN: look at sheets/work/photos/" + id + ".jpg and write the number of one that shows this very thing in pick.txt, or search again)"
+    photo = os.path.join(folder, (open(pick).read().strip() if pick and os.path.exists(pick) else "1") + ".jpg")
     if os.path.exists(photo):
         a, b = Image.open(file).convert("RGB"), Image.open(photo).convert("RGB")
-        b.thumbnail((620, a.height))
+        b = b.resize((min(900, b.width * a.height // b.height), a.height) if b.width * a.height // b.height <= 900 else (900, b.height * 900 // b.width))
         both = Image.new("RGB", (a.width + b.width + 10, a.height), "white")
         both.paste(a, (0, 0))
         both.paste(b, (a.width + 10, 0))
         both.save(file)
         return ""
-    return " (no photograph)"
+    return " (NO PHOTOGRAPH)"
 
 
 def ways(recipe, look):
     """What else has to be seen of it."""
     span = [p for p in recipe["params"] if p["type"] == "length" and "handle" in p and not isinstance(p["min"], str) and not isinstance(p["max"], str)]
+    yield "close", {}, dict(zoom=2.6)
     yield "back", {}, dict(azimuth=(look.get("shot", {}).get("azimuth", 34) + 180))
     yield "smallest", {p["id"]: p["min"] for p in span}, {}
     yield "largest", {p["id"]: p["max"] for p in span}, {}
@@ -187,7 +192,7 @@ def main(args):
     base = lambda i: {**(RUN if recipes[i]["place"] == "run" else {}), "azimuth": 34, "raise": 18, "margin": 1.06, "seed": 3, **look.get(i, {}).get("shot", {})}
     jobs = [dict(id=i, values=look.get(i, {}).get("values", {}), o={**base(i), "width": 1400, "height": 1050, "samples": 6}, out=os.path.join(OUT, i + ".png")) for i in ids]
     jobs += [dict(id=i, o={**(RUN if recipes[i]["place"] == "run" else {}), "width": 112, "height": 112, "clear": True, "samples": 6, "azimuth": 36, "raise": 20, "margin": 1.05, "level": k}, out=os.path.join(OUT, "levels", f"{i}_{k}.png")) for i in ids for k in range(3)]
-    others = {i: list(ways(recipes[i], look.get(i, {})))[:12] for i in ids} if "--ways" in args else {}
+    others = {i: list(ways(recipes[i], look.get(i, {})))[:14] for i in ids} if "--ways" in args else {}
     jobs += [dict(id=i, values={**look.get(i, {}).get("values", {}), **v}, o={**base(i), "width": 800, "height": 600, "samples": 4, **o}, out=os.path.join(OUT, "ways", f"{i}_{k}.png")) for i, ws in others.items() for k, (_, v, o) in enumerate(ws)]
     if "--done" in args:
         done_ = subprocess.Popen(["node", "tools/pictures.mjs", *ids], cwd=HERE, stdout=subprocess.DEVNULL)

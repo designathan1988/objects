@@ -1,0 +1,126 @@
+"""What the public places share: things set round the middle of a hall (`fan`), outlines carried round it (`sweep`), true curves, words in relief.
+It writes no object. Used by public_*.py."""
+from parts import *
+from facade import S as LETTERS, wide_of
+
+M = "Usual sizes: "
+R4 = lambda x: round(x, 4)
+co, si = (lambda a: R4(math.cos(math.radians(a)))), (lambda a: R4(math.sin(math.radians(a))))
+times = lambda r, c: R4(r * c) if not isinstance(r, str) else f"({r}) * {c}"
+FACE = "back left right top bottom"
+W = lambda d, lo, hi, pt="Largura", en="Width", **k: length("w", pt, en, d, lo, hi, "x", **k)
+H = lambda d, lo, hi, pt="Altura", en="Height", **k: length("h", pt, en, d, lo, hi, "y", **k)
+D = lambda d, lo, hi, pt="Profundidade", en="Depth", **k: length("d", pt, en, d, lo, hi, "z", **k)
+WOOD = lambda d, pt="Madeira", en="Wood", id="wood", when=None: stuff(id, pt, en, d, "wood paint", when)
+def rod(r, path, m, at=(0, 0, 0), lv=MID, sides=4, **k):
+    """A bar along a path, with few sides."""
+    big, first = (1.414, 45) if sides == 4 else (1, 0)
+    return part("tube", m, lv, at, points=[[times(r, R4(big * co(first + q * 360 / sides))), times(r, R4(big * si(first + q * 360 / sides)))] for q in range(sides)], path=path, **k)
+
+
+moves_ = lambda id, parts: [{**p, "moves": id} for p in flat_list(parts)]
+shifted_ = lambda dx, dy, dz, parts: [{**p, "at": [v(p["at"][0], dx), v(p["at"][1], dy), v(p["at"][2], dz)]} for p in flat_list(parts)]
+round_ = lambda n, r: [[times(r, co(q * 360 / n)), times(r, si(q * 360 / n))] for q in range(n)]
+
+
+def fan(many, r, phi, parts, y="0", zc="zc", inward=True, **own):
+    """Parts drawn about a point of their own (x to the right, z to the middle of the round) and set at `many` places k round (0, zc): `phi`, the angle from the
+    back (-z) towards +x, and `r` may use k and what `own` adds; j tells the copies of one part."""
+    out = []
+    for p in flat_list(parts):
+        q, m = dict(p), p.get("count", 1)
+        x, h, z = p["at"]
+        tx, ty, tz = p.get("turn", [0, 0, 0])
+        assert tz in (0, "0"), "a part that rolls about z cannot be set round a circle"
+        s = "" if inward else "-"
+        far = v(f"{r}", f"-1 * ({z})" if inward else z) if z not in (0, "0") else f"({r})"
+        side = f"({x})" if inward else f"(-1 * ({x}))"
+        q["at"] = [f"({far}) * sf" + (f" + {side} * cf" if x not in (0, "0") else ""), v(y, h), f"{zc} - ({far}) * cf" + (f" + {side} * sf" if x not in (0, "0") else "")]
+        yaw = "0 - f_" if inward else "180 - f_"
+        q["turn"] = [tx, v(yaw, ty) if ty not in (0, "0") else yaw, 0]
+        q["let"] = lets(**(dict(k="i") if m == 1 else dict(k=f"floor(i / max(1, {m}))", j=f"i % max(1, {m})")), **own, f_=phi, sf="sin(f_)", cf="cos(f_)") + p.get("let", [])
+        q["count"] = many if m == 1 else f"({many}) * ({m})"
+        out.append(q)
+    return out
+
+
+sweep = lambda points, m, lv=MID, y="0", T="arc", zc="zc", mid=90, **k: lathe(points, [0, y, zc], m, lv, sweep=T, turn=[0, f"{mid} - ({T}) / 2", 0], **k)  # an outline (distance from the middle, height) carried round the back
+closed = lambda *pts: [list(q) for q in pts] + [list(pts[0])]
+band_ = lambda a, b, y0, y1: closed([b, y0], [b, y1], [a, y1], [a, y0])  # from a to b away from the middle, y0 to y1 high
+pole = lambda r, h, at, m, lv=NEAR, n=8, **k: prism(h, round_(n, r), [at[0], v(at[1], f"({h}) / 2"), at[2]], m, lv, turn=[-90, 0, 0], **k)
+disc_z = lambda r, h, at, m, lv=NEAR, n=16, **k: prism(h, round_(n, r), at, m, lv, **k)  # one that stands and looks to the front
+disc = lambda r, h, at, m, lv=NEAR, n=16, **k: pole(r, h, at, m, lv, n, **k)
+arch_ = lambda half, foot, rise, n=8: [[f"({half}) * {co(180 * q / n)}", f"({foot}) + ({rise}) * {si(180 * q / n)}"] for q in range(n + 1)]  # from +half over to -half
+
+
+def strokes(text, cap, at, m, r=0.08, lv=NEAR, gap=0.3, sides=3, **k):
+    """A word in raised strokes on a face that looks to +z, its middle at `at`."""
+    out, x = [], -(wide_of(text.replace(" ", "")) + 0.5 * text.count(" ")) / 2
+    for c in text:
+        if c == " ":
+            x += 0.5
+            continue
+        out += [rod(cap * r, [[R4(cap * (x + a)), R4(cap * b), 0] for a, b in line], m, at, lv, sides, **k) for line in LETTERS[c][1]]
+        x += LETTERS[c][0] + gap
+    return out
+
+
+# ------------------------------------------------------------------ true curves
+def curved(points, fine=7):
+    """An outline of plain points (x, y) or (x, y, radius): each corner with a radius becomes an arc of `fine` steps. Comes back anticlockwise."""
+    out, n = [], len(points)
+    for q, p in enumerate(points):
+        x, y, *rad = p
+        if not rad or not rad[0]:
+            out.append((x, y))
+            continue
+        a, b = points[q - 1], points[(q + 1) % n]
+        da, db = math.dist(a[:2], (x, y)), math.dist(b[:2], (x, y))
+        ua, ub = ((a[0] - x) / da, (a[1] - y) / da), ((b[0] - x) / db, (b[1] - y) / db)
+        half = math.acos(max(-1, min(1, ua[0] * ub[0] + ua[1] * ub[1]))) / 2
+        r = min(rad[0], math.tan(half) * min(da, db) * 0.499)
+        reach, mid = r / math.tan(half), r / math.sin(half)
+        ux, uy = ua[0] + ub[0], ua[1] + ub[1]
+        k = mid / math.hypot(ux, uy)
+        cx, cy = x + ux * k, y + uy * k
+        a0, a1 = math.atan2(y + ua[1] * reach - cy, x + ua[0] * reach - cx), math.atan2(y + ub[1] * reach - cy, x + ub[0] * reach - cx)
+        turn = (a1 - a0 + math.pi) % (2 * math.pi) - math.pi
+        out += [(cx + r * math.cos(a0 + turn * s / fine), cy + r * math.sin(a0 + turn * s / fine)) for s in range(fine + 1)]
+    return acw_(out)
+
+
+acw_ = lambda pts: [[R4(q[0]), R4(q[1])] for q in (pts if sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(pts, list(pts[1:]) + [pts[0]])) > 0 else list(pts)[::-1])]
+cw_ = lambda pts: acw_(pts)[::-1]
+ring_ = lambda r, n=40, cx=0.0, cy=0.0: [[R4(cx + r * math.cos(2 * math.pi * q / n)), R4(cy + r * math.sin(2 * math.pi * q / n))] for q in range(n)]
+
+
+def spline(points, steps=6, loop=False):
+    """A soft line through its points (Catmull-Rom), in as many dimensions as they have."""
+    n, out = len(points), []
+    at = lambda q: points[q % n] if loop else points[max(0, min(n - 1, q))]
+    for q in range(n if loop else n - 1):
+        a, b, c, d = at(q - 1), at(q), at(q + 1), at(q + 2)
+        for s in range(steps):
+            t = s / steps
+            out.append([R4(0.5 * (2 * w1 + (w2 - w0) * t + (2 * w0 - 5 * w1 + 4 * w2 - w3) * t * t + (3 * w1 - w0 - 3 * w2 + w3) * t ** 3)) for w0, w1, w2, w3 in zip(a, b, c, d)])
+    return out if loop else out + [[R4(w) for w in points[-1]]]
+
+
+def ribbon(path, thick):
+    """The outline of a thin strip that follows a flat path: a film, a belt."""
+    left, right = [], []
+    for q, p in enumerate(path):
+        a, b = path[max(q - 1, 0)], path[min(q + 1, len(path) - 1)]
+        l = math.hypot(b[0] - a[0], b[1] - a[1]) or 1
+        nx, ny = -(b[1] - a[1]) / l * thick / 2, (b[0] - a[0]) / l * thick / 2
+        left.append((p[0] + nx, p[1] + ny))
+        right.append((p[0] - nx, p[1] - ny))
+    r5 = lambda pts: [[round(x, 5), round(y, 5)] for x, y in pts]
+    out = left + right[::-1]
+    return r5(out if sum(p[0] * q[1] - q[0] * p[1] for p, q in zip(out, out[1:] + out[:1])) > 0 else out[::-1])
+
+
+along_z = lambda r, long, x, y, z, m, lv=NEAR, top=None, **k: cyl(r, long, [x, v(y, R4(-long / 2)), z], m, lv, top=top, turn=[90, 0, 0], **k)  # a round bar whose middle is (x, y, z); its foot looks back
+along_x = lambda r, long, x, y, z, m, lv=NEAR, top=None, **k: cyl(r, long, [x, v(y, R4(-long / 2)), z], m, lv, top=top, turn=[0, 0, -90], **k)  # its foot looks to the left
+turned_x = lambda points, x, y, z, m, lv=NEAR, **k: lathe(points, [x, y, z], m, lv, turn=[0, 0, -90], **k)  # an outline (radius, how far to the right) turned about a line that runs to the right
+turned_z = lambda points, x, y, z, m, lv=NEAR, **k: lathe(points, [x, y, z], m, lv, turn=[90, 0, 0], **k)  # the same towards the front

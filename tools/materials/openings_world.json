@@ -1,8 +1,14 @@
 {"materials": [
- ["tile_lapis", "wall_tile", "#33508c", "tile_small", 0.2, 0, "tile", ["Azulejo lápis-lazúli", "Lapis tile"], {"tile_m": 0.6}],
- ["tile_turquoise", "wall_tile", "#3d8f95", "tile_small", 0.2, 0, "tile", ["Azulejo turquesa", "Turquoise tile"], {"tile_m": 0.6}],
- ["tile_night", "wall_tile", "#26365f", "tile_small", 0.2, 0, "tile", ["Azulejo azul-noite", "Midnight tile"], {"tile_m": 0.6}],
- ["tile_gilt", "wall_tile", "#b9924e", "tile_small", 0.25, 0, "tile", ["Azulejo ocre", "Ochre tile"], {"tile_m": 0.6}],
- ["tile_cream", "wall_tile", "#ddd5bf", "tile_small", 0.25, 0, "tile", ["Azulejo creme", "Cream tile"], {"tile_m": 0.6}],
- ["lead_came", "metal", "#4b4e50", null, 0.6, 0.6, "metal", ["Chumbo", "Lead"]]
+ ["tile_lapis", "wall_tile", "#33508c", "tile_small", 0.2, 0, "tile", ["Azulejo lápis-lazúli", "Lapis tile"], {"tile_m": 0.36, "normal": 0.35}],
+ ["tile_turquoise", "wall_tile", "#3d8f95", "tile_small", 0.2, 0, "tile", ["Azulejo turquesa", "Turquoise tile"], {"tile_m": 0.36, "normal": 0.35}],
+ ["tile_night", "wall_tile", "#26365f", "tile_small", 0.2, 0, "tile", ["Azulejo azul-noite", "Midnight tile"], {"tile_m": 0.36, "normal": 0.35}],
+ ["tile_gilt", "wall_tile", "#b9924e", "tile_small", 0.25, 0, "tile", ["Azulejo ocre", "Ochre tile"], {"tile_m": 0.36, "normal": 0.35}],
+ ["tile_cream", "wall_tile", "#ddd5bf", "tile_small", 0.25, 0, "tile", ["Azulejo creme", "Cream tile"], {"tile_m": 0.36, "normal": 0.35}],
+ ["tile_pale", "wall_tile", "#a9bfc4", "tile_small", 0.25, 0, "tile", ["Azulejo azul-claro", "Pale blue tile"], {"tile_m": 0.36, "normal": 0.35}],
+ ["lead_came", "metal", "#3a3c3e", null, 0.75, 0.1, "metal", ["Chumbo", "Lead"]],
+ ["stain_blue", "glass", "#1f3f8c", null, 0.12, 0, "glass", ["Vitral azul", "Blue stained glass"], {"alpha": 0.9}],
+ ["stain_ruby", "glass", "#8c1f2a", null, 0.12, 0, "glass", ["Vitral rubi", "Ruby stained glass"], {"alpha": 0.9}],
+ ["stain_amber", "glass", "#c98f2e", null, 0.12, 0, "glass", ["Vitral âmbar", "Amber stained glass"], {"alpha": 0.9}],
+ ["stain_green", "glass", "#2f7350", null, 0.12, 0, "glass", ["Vitral verde", "Green stained glass"], {"alpha": 0.9}],
+ ["stain_pearl", "glass", "#cfd6cf", null, 0.2, 0, "glass", ["Vitral pérola", "Pearl stained glass"], {"alpha": 0.85}]
 ]}

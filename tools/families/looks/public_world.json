@@ -1,11 +1,4 @@
 {
- "theatre_box": {
-  "shot": {
-   "azimuth": 16,
-   "raise": 8,
-   "on": true
-  }
- },
  "orchestra_pit": {
   "shot": {
    "azimuth": 24,
@@ -25,12 +18,6 @@
    "raise": 14
   }
  },
- "telescope": {
-  "shot": {
-   "azimuth": -42,
-   "raise": 12
-  }
- },
  "aquarium_tank": {
   "shot": {
    "azimuth": 18,
@@ -48,6 +35,19 @@
   "shot": {
    "azimuth": 200,
    "raise": 26
+  }
+ },
+ "telescope": {
+  "shot": {
+   "azimuth": 215,
+   "raise": 12
+  }
+ },
+ "theatre_box": {
+  "shot": {
+   "azimuth": 16,
+   "raise": 8,
+   "on": true
   }
  }
 }

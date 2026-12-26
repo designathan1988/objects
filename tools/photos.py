@@ -1,10 +1,11 @@
 """Photographs of the real thing, before the first line is written, for a whole family at once. They are only looked at: they stay in sheets/work,
 which git does not keep, and nothing of them goes into the game.
+Search by the name of a real building or make ("Karnak hypostyle column capital"), never by the plain word ("Egyptian column"): the plain word brings anything.
 Usage: python3 tools/photos.py id "what to search for" [id "..."] ...      or a file with one `id: search` a line
 Puts them in sheets/work/photos/<id>/ and lays them side by side in sheets/work/photos/<id>.jpg."""
 import glob, io, os, re, subprocess, sys, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
-from PIL import Image
+from PIL import Image, ImageDraw
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FOLDER, MANY = os.path.join(HERE, "sheets", "work", "photos"), 6
 
@@ -19,12 +20,12 @@ def fetch(job):
     found = list(dict.fromkeys(re.findall(r"live\.staticflickr\.com(?:\\?/)(\d+)(?:\\?/)(\d+)_([0-9a-f]+)", page)))[:MANY]
     folder = os.path.join(FOLDER, id)
     os.makedirs(folder, exist_ok=True)
-    for old in glob.glob(os.path.join(folder, "*.jpg")):
+    for old in glob.glob(os.path.join(folder, "*")):  # the choice too: it was among other pictures
         os.remove(old)
     pictures = []
-    for a, b, c in found:
+    for url in [f"https://live.staticflickr.com/{a}/{b}_{c}_b.jpg" for a, b, c in found]:
         try:
-            im = Image.open(io.BytesIO(get(f"https://live.staticflickr.com/{a}/{b}_{c}_b.jpg"))).convert("RGB")
+            im = Image.open(io.BytesIO(get(url))).convert("RGB")
         except OSError:
             continue
         im.thumbnail((1024, 1024))
@@ -37,6 +38,8 @@ def fetch(job):
             small = im.copy()
             small.thumbnail((wide - 8, high - 8))
             sheet.paste(small, (k % 3 * wide + (wide - small.width) // 2, k // 3 * high + (high - small.height) // 2))
+        for k in range(len(pictures)):
+            ImageDraw.Draw(sheet).text((k % 3 * wide + 12, k // 3 * high + 8), str(k + 1), fill="white", stroke_fill="black", stroke_width=3, font_size=34)
         sheet.save(os.path.join(FOLDER, id + ".jpg"), quality=85)
     return f"{id}: {len(pictures)} photographs of {query!r}"
 

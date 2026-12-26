@@ -1197,6 +1197,61 @@
    "picture": "objects/pictures/window.png"
   },
   {
+   "id": "window_leaded",
+   "name": {
+    "pt": "Janela de vidros em chumbo",
+    "en": "Leaded window"
+   },
+   "group": "build.windows",
+   "place": "opening",
+   "path": "objects/objects/build/window_leaded.json",
+   "picture": "objects/pictures/window_leaded.png"
+  },
+  {
+   "id": "window_loop",
+   "name": {
+    "pt": "Seteira",
+    "en": "Arrow loop"
+   },
+   "group": "build.windows",
+   "place": "opening",
+   "path": "objects/objects/build/window_loop.json",
+   "picture": "objects/pictures/window_loop.png"
+  },
+  {
+   "id": "window_lunette",
+   "name": {
+    "pt": "Janela em meia-lua",
+    "en": "Lunette window"
+   },
+   "group": "build.windows",
+   "place": "opening",
+   "path": "objects/objects/build/window_lunette.json",
+   "picture": "objects/pictures/window_lunette.png"
+  },
+  {
+   "id": "window_palladian",
+   "name": {
+    "pt": "Janela serliana",
+    "en": "Venetian window"
+   },
+   "group": "build.windows",
+   "place": "opening",
+   "path": "objects/objects/build/window_palladian.json",
+   "picture": "objects/pictures/window_palladian.png"
+  },
+  {
+   "id": "window_rose",
+   "name": {
+    "pt": "Rosácea",
+    "en": "Rose window"
+   },
+   "group": "build.windows",
+   "place": "opening",
+   "path": "objects/objects/build/window_rose.json",
+   "picture": "objects/pictures/window_rose.png"
+  },
+  {
    "id": "window_tracery",
    "name": {
     "pt": "Janela com rendilhado",
@@ -2660,6 +2715,17 @@
    "picture": "objects/pictures/roof_horn.png"
   },
   {
+   "id": "roof_ice",
+   "name": {
+    "pt": "Iglu",
+    "en": "Igloo"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/roof_ice.json",
+   "picture": "objects/pictures/roof_ice.png"
+  },
+  {
    "id": "roof_mansard",
    "name": {
     "pt": "Mansarda",
@@ -2737,6 +2803,28 @@
    "picture": "objects/pictures/roof_shed.png"
   },
   {
+   "id": "roof_tent",
+   "name": {
+    "pt": "Cobertura de tenda",
+    "en": "Nomad's tent"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/roof_tent.json",
+   "picture": "objects/pictures/roof_tent.png"
+  },
+  {
+   "id": "roof_tented",
+   "name": {
+    "pt": "Telhado em tenda de pedra ou madeira",
+    "en": "Tented roof"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/roof_tented.json",
+   "picture": "objects/pictures/roof_tented.png"
+  },
+  {
    "id": "roof_terrace",
    "name": {
     "pt": "Terraço",
@@ -2779,6 +2867,28 @@
    "place": "roof",
    "path": "objects/objects/build/roof_tier.json",
    "picture": "objects/pictures/roof_tier.png"
+  },
+  {
+   "id": "roof_trullo",
+   "name": {
+    "pt": "Cobertura cônica de pedra seca",
+    "en": "Trullo cone"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/roof_trullo.json",
+   "picture": "objects/pictures/roof_trullo.png"
+  },
+  {
+   "id": "roof_turf",
+   "name": {
+    "pt": "Telhado de turfa",
+    "en": "Turf roof"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/roof_turf.json",
+   "picture": "objects/pictures/roof_turf.png"
   },
   {
    "id": "antenna",

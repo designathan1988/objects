@@ -52,6 +52,11 @@
   "medium": 40,
   "far": "beyond"
  },
+ "triangles_most_carved": [
+  24000,
+  6000,
+  900
+ ],
  "triangles_most": {
   "city.rides": [
    60000,

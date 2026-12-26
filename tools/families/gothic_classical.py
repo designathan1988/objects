@@ -43,8 +43,7 @@ def finial(K, m, kind="fleuron", lv=MID):
     """What ends a pinnacle, one unit high: a flower of eight leaves, or a ball."""
     if kind == "ball":
         return [K.lathe([[0.1, 0], [0.12, 0.12], [0.22, 0.18], [0.12, 0.26], [0.1, 0.34], [0.27, 0.46], [0.32, 0.64], [0.24, 0.84], [0.0, 0.95]], m, lv)]
-    return [K.lathe([[0.1, 0], [0.09, 0.2], [0.17, 0.25], [0.09, 0.31], [0.08, 0.62], [0.14, 0.76], [0.09, 0.92], [0.0, 1.0]], m, lv), *[K.round(("prism", 0.16, [[s_ * a, s_ * b] for a, b in HOOK]), 4, 0.07, K.high(y), m, lv, phase=ph + 0) if False else
-            K.prism(0.17 * s_ / 0.4, [[s_ * a + 0.05, s_ * b] for a, b in HOOK], m, lv, (0, y, 0), count=4, turn=[0, f"i * 90 + {ph}", 0]) for y, s_, ph in ((0.42, 0.38, 0), (0.68, 0.24, 45))]]
+    return [K.lathe([[0.1, 0], [0.09, 0.2], [0.17, 0.26], [0.08, 0.34], [0.08, 0.62], [0.13, 0.78], [0.0, 1.0]], m, lv), *[K.prism(0.17 * s_ / 0.4, [[s_ * a + 0.05, s_ * b] for a, b in HOOK], m, NEAR, (0, y, 0), count=4, turn=[0, f"i * 90 + {ph}", 0]) for y, s_, ph in ((0.42, 0.38, 0), (0.68, 0.24, 45))]]
 
 
 def lancet(w, foot, spring, top):
@@ -68,14 +67,14 @@ def pinnacle_(K, m, tall, rows, eight=False, gab=True, tip="fleuron", light=Fals
     r_, wide = (0.48, 0.385) if eight else (0.47, 0.9)
     frame = [[f"{K.v(-wide / 2)}", 0], [K.v(wide / 2), 0], [K.v(wide / 2), "sf"], [K.v(-wide / 2), "sf"]]
     hole = lambda c, q: [[K.v(c - q), K.v(0.1)], [K.v(c + q), K.v(0.1)], [K.v(c + q), f"sf - {K.v(0.12 + q * 1.5)}", 0, K.v(q * 0.3)], [K.v(c), f"sf - {K.v(0.1)}", 0, K.v(q * 0.3)], [K.v(c - q), f"sf - {K.v(0.12 + q * 1.5)}"]]
-    out.append(prism(K.v(0.1), frame, [f"{K.v(r_ + 0.02)} * sin(i * 360 / n)", K.high(0.3), f"{K.v(r_ + 0.02)} * cos(i * 360 / n)"], m, MID, let=dict(sf=f"{top_y} - {K.v(0.32)}"), holes=[hole(0, 0.11)] if eight else [hole(-0.2, 0.14), hole(0.2, 0.14)], count=sides_, turn=[0, "i * 360 / n", 0]))
+    out.append(prism(K.v(0.1), frame, [f"{K.v(r_ + 0.02)} * sin(i * 360 / n)", K.high(0.3), f"{K.v(r_ + 0.02)} * cos(i * 360 / n)"], m, NEAR if light else MID, let=dict(sf=f"{top_y} - {K.v(0.32)}"), holes=[hole(0, 0.11)] if eight else [hole(-0.2, 0.14), hole(0.2, 0.14)], count=sides_, turn=[0, "i * 360 / n", 0]))
     corn = [[0, 0], [0.06, 0.02], [0.14, 0.09], [0.14, 0.14], [0, 0.18]]
     out.append(T.ring(corn, C.octa(0.48) if eight else C.square(0.48), m, MID, (0, -0.12, 0)))
     sp = 0.0
     if gab:
         g = [[-0.5, 0], [0.5, 0], [0.5, 0.06], [0.0, 0.86], [-0.5, 0.06]] if not eight else [[-0.24, 0], [0.24, 0], [0.24, 0.05], [0.0, 0.6], [-0.24, 0.05]]
         tre = [[A(90 + 120 * j - 60) * 0.075, 0.27 + B(90 + 120 * j - 60) * 0.075, 0, 0.055] for j in range(3)] if not eight else None
-        out += [T.round(("prism", 0.16, g), sides_, 0.45, T.high(0.04), m, ALL, **({"holes": [T.rows(tre)]} if tre else {})),
+        out += [T.round(("prism", 0.16, g), sides_, 0.45, T.high(0.04), m, MID, **({"holes": [T.rows(tre)]} if tre and not light else {})),
                 *[T.tube(0.035, [[s_ * g[1][0], 0.08, 0], [0, g[3][1] + 0.02, 0]], m, NEAR, [f"{T.v(0.53)} * sin(i * 360 / n)", 0.04, f"{T.v(0.53)} * cos(i * 360 / n)"], count=sides_, turn=[0, "i * 360 / n", 0], section="square") for s_ in (-1, 1)]]
         if not eight:
             out += [T.round(("prism", 0.13, [[0, 0], [0.07, 0.05], [0.05, 0.1], [0.14, 0.2], [0.05, 0.22], [0, 0.32], [-0.05, 0.22], [-0.14, 0.2], [-0.05, 0.1], [-0.07, 0.05]]), 4, 0.49, T.high(0.86), m, NEAR)]
@@ -99,12 +98,10 @@ pinnacle = recipe("pinnacle", "Pinnacle", M + "shafts of 0.30 to 1.20 m wide, 5 
 
 # ------------------------------------------------------------------ flying buttress: from a pier outside, half an arch leans on the wall
 fw, zi, zo = "-d / 2", "(d / 2 - pd)", "(d / 2)"  # the wall, the inner face of the pier, its outer face
-web = lambda drop, th: [[zi + " + 0.05", f"ys - {drop}", 0, "-0.207 * lc"], [fw, f"yw - {drop} - th"], [fw, f"yw - {drop}"], [zi + " + 0.05", f"yp - {drop}"]]
-rib = lambda drop: [[zi + " + 0.05", f"ys - {drop}", 0, "-0.207 * lc"], [fw, f"yw - {drop} - th"], [fw, f"yw - {drop} - th * 0.55", 0, "0.2 * lc"], [zi + " + 0.05", f"ys - {drop} + th * 1.1"]]
+web = lambda drop, th: [[fw, f"yw - {drop} - th", 0, "-0.207 * lc"], [zi + " + 0.05", f"ys - {drop}"], [zi + " + 0.05", f"yp - {drop}"], [fw, f"yw - {drop}"]]
+rib = lambda drop: [[fw, f"yw - {drop} - th", 0, "-0.207 * lc"], [zi + " + 0.05", f"ys - {drop}"], [zi + " + 0.05", f"ys - {drop} + th * 1.1", 0, "0.2 * lc"], [fw, f"yw - {drop} - th * 0.55"]]
 flyer = lambda drop, c: on(c, [profile(web(drop, 0), "wt * 0.62", [0, 0, 0], "body", ALL, grain="x"), profile(rib(drop), "wt", [0, 0, 0], "body", MID, grain="x"),
-    part("tube", "body", ALL, [0, 0, 0], points=[["-wt * 0.56", -0.05], ["wt * 0.56", -0.05], ["wt * 0.56", 0.05], [0, "wt * 0.34"], ["-wt * 0.56", 0.05]], path=[[0, f"yp - {drop}", zi + " + 0.1"], [0, f"yw - {drop}", fw]]),
-    # quatrefoils pierced in the web, near the pier where it is deepest
-    ])
+    part("tube", "body", ALL, [0, 0, 0], points=[["-wt * 0.56", -0.05], ["wt * 0.56", -0.05], ["wt * 0.56", 0.05], [0, "wt * 0.34"], ["-wt * 0.56", 0.05]], path=[[0, f"yp - {drop}", zi + " + 0.1"], [0, f"yw - {drop}", fw]])])
 P = Kit("wt", "ya")
 buttress = recipe("flying_buttress", "Flying buttress", M + "clear spans of 3 to 12 m, half-arches 0.40 to 1.00 m thick rising at 35 to 50 degrees, one or two of them one above the other, piers 1.0 to 3.5 m deep set back at each stage, with a pinnacle for weight", ["wt * 1.36", "h", "d"],
     [length("w", "Espessura", "Thickness", 0.75, 0.4, 1.6, "x"), Z(6, 2.8, 16, "Da parede à face de fora", "From the wall to the outer face"), Y(10.5, 5, 26), count("tiers", "Arcos, um sobre o outro", "Arches, one above the other", 1, 1, 2), switch("top_on", "Pináculo", "Pinnacle", True), switch("spout", "Gárgula na ponta", "Water spout", True), STONE("limestone_grey")],
@@ -117,10 +114,10 @@ buttress = recipe("flying_buttress", "Flying buttress", M + "clear spans of 3 to
      flyer("0", "1"), flyer("gapy", "tiers == 2"),
      # where the thrust comes in: a shaft against the wall, on a corbel
      box("wt * 1.12", "yw + 0.35 - yc", 0.22, [0, "yc", f"{fw} + 0.11"], "body", ALL, joined=True), box("wt * 1.12", 0.4, 0.22, [0, "yc - 0.39", f"{fw} + 0.11"], "body", MID, taper=0.35), box("wt * 1.24", 0.12, 0.3, [0, "yw + 0.34", f"{fw} + 0.15"], "body", MID, round=0.01), profile([["0", 0], [0.22, 0], [0, 0.22]], "wt * 1.12", [0, "yw + 0.455", fw], "body", MID),
-     on("top_on", [{**p, "at": [p["at"][0], p["at"][1], f"{p['at'][2]} + {zi} + pd * 0.43"]} for p in flat_list(pinnacle_(P, "body", "pn", "4", tip="fleuron"))]),
+     on("top_on", [{**p, "at": [p["at"][0], p["at"][1], f"{p['at'][2]} + {zi} + pd * 0.43"]} for p in flat_list(pinnacle_(P, "body", "pn", "3", tip="fleuron", light=True))]),
      on("spout", [profile([[0, 0], ["wt * 1.0", "wt * 0.12"], ["wt * 1.3", "wt * 0.02"], ["wt * 1.34", "wt * 0.16"], ["wt * 1.12", "wt * 0.36"], ["wt * 0.7", "wt * 0.4"], [0, "wt * 0.42"]], "wt * 0.34", [0, "ya - 0.62", f"{zi} + pd * 0.84"], "body", MID, round=0.03)])],
     dict(wt="min(w, h / 9)", pd="clamp(d * 0.26, wt * 1.35, 3.6)", pn="wt * 5.4", ya="top_on ? h - pn : h - wt * 0.75", run="d - pd", th="clamp(run * 0.1, 0.3, 0.9)", yp="ya - 0.5", yw="min(yp + run * 0.62, h - 0.7)", ys="max(yw - th - run * 1.0, ya * 0.3)", lc="sqrt(run * run + (yw - th - ys) * (yw - th - ys))", gapy="min((yw - yp) + th * 1.6, ya * 0.32)", yc="max(ys - (tiers == 2 ? gapy : 0) + (yw - ys) * 0.35, 0.8)"),
-    against="outside", loose=True, over="wt * 1.4", facts=[fact("span", "Vão livre", "Clear span", "run", "m")], anchors=[anchor("pass", "walk", [0, 0, "(zi_) / 2 - d / 4"], 0)] if False else [])
+    against="outside", loose=True, over="wt * 1.4", facts=[fact("span", "Vão livre", "Clear span", "run", "m")], anchors=[anchor("pass", "walk", [0, 0, "-pd / 2"], 90)])
 
 # ------------------------------------------------------------------ gargoyle: an invented creature that carries the rain away from the wall
 gk = Kit("w", "yb")
@@ -144,7 +141,7 @@ gargoyle = recipe("gargoyle", "Gargoyle", M + "0.60 to 2.00 m out from the wall,
      box("w * 1.1", "w * 0.34", "w * 1.5", [0, "yb - w * 0.6", f"{zz(0.75)}"], "body", ALL, round=0.014), box("w * 0.96", "w * 0.24", "w * 1.3", [0, "yb - w * 0.83", f"{zz(0.65)}"], "body", MID, taper=0.7), box("w * 1.24", "w * 0.1", "w * 1.6", [0, "yb - w * 0.27", f"{zz(0.8)}"], "body", MID, round=0.01),
      # body and neck, one long shape from the wall to the head
      lathe(body_, [0, "yb + w * 0.05", fw], "body", ALL, turn=[90, 0, 0], oval=0.92, grain="y"), pair(("puff", 0.26, 0.6, 0.72), 0.36, -0.22, zz(0.46), (12, 0, -6), round=0.12),
-     limb([(0.42, -0.02, zz(0.75)), (0.5, -0.3, zz(1.0)), (0.48, -0.16, zz(1.28)), (0.48, -0.14, zz(1.5))], 0.075), limb([(0.26, 0.0, f"{fw} + bl * 0.5"), (0.44, -0.12, f"{fw} + bl * 0.42"), (0.4, -0.13, zz(1.62))], 0.07) if False else limb([(0.24, 0.02, f"{fw} + bl * 0.56"), (0.42, -0.06, f"{fw} + bl * 0.5"), (0.3, -0.42, zz(1.45))], 0.07),
+     limb([(0.42, -0.02, zz(0.75)), (0.5, -0.3, zz(1.0)), (0.48, -0.16, zz(1.28)), (0.48, -0.14, zz(1.5))], 0.075), limb([(0.24, 0.02, f"{fw} + bl * 0.56"), (0.42, -0.06, f"{fw} + bl * 0.5"), (0.3, -0.42, zz(1.45))], 0.07),
      *[gk.box(0.055, 0.07, 0.2, "body", NEAR, [f"{sx} * w * {x} + (floor(i / 2) - 1) * w * 0.075", f"yb + w * {y}", z], count=6, round="0.006") for x, y, z in ((0.48, -0.26, zz(1.58)), (0.3, -0.52, zz(1.5)))],
      # ridge plates along the spine, and ribs: counted from its length
      prism("w * 0.05", [["-w * 0.09", 0], ["w * 0.11", 0], ["-w * 0.12", "w * (0.2 - 0.07 * i / n)"]], [0, "yb + w * 0.05 + w * (0.37 - 0.17 * t)", f"{fw} + bl * (0.1 + 0.84 * t)"], "body", NEAR, let=dict(t="i / n"), count="max(4, round(bl / (w * 0.26)))", turn=[0, -90, 0]),
@@ -176,18 +173,18 @@ tracery = recipe("parapet_tracery", "Tracery parapet", M + "0.90 to 1.50 m high 
     [X(4.4, 1.2, 18), Y(1.3, 0.8, 2.4), length("d", "Espessura", "Thickness", 0.24, 0.14, 0.5, "z"), choice("form", "Rendilhado", "Tracery", "foil", ("foil", "Quadrifólios", "Quatrefoils"), ("lancet_", "Lancetas", "Lancets"), ("flow", "Flamejante", "Flowing")), choice("crest", "Crista", "Crest", "none", ("none", "Lisa", "Plain"), ("fleur", "Flores de pedra", "Stone flowers"), ("cren", "Ameias", "Battlements")), length("post", "Entre pilares", "Between posts", 2.0, 0.9, 5, step=0.05), switch("spires", "Pináculos nos pilares", "Pinnacles on the posts", True), STONE("limestone")],
     [box("w", "yo * 0.55", "dp * 1.15", [0, 0, 0], "body", ALL, joined=True), profile([["-dp * 0.5", 0], ["dp * 0.5", 0], ["dp * 0.42", "yo * 0.3"], ["dp * 0.3", "yo * 0.46"], ["-dp * 0.3", "yo * 0.46"], ["-dp * 0.42", "yo * 0.3"]], "w - 0.01", [0, "yo * 0.545", 0], "body", MID),
      profile([["-dp * 0.3", 0], ["dp * 0.3", 0], ["dp * 0.58", "yr * 0.4"], ["dp * 0.58", "yr * 0.6"], ["dp * 0.2", "yr"], ["-dp * 0.2", "yr"], ["-dp * 0.58", "yr * 0.6"], ["-dp * 0.58", "yr * 0.4"]], "w - 0.01", [0, "yt", 0], "body", ALL),
-     field([foil(4, "rr", 0.52, 0.42, "0", "ym"), *[corner_(a, b) for a in (-1, 1) for b in (-1, 1)]], "form == 0"),
+     field([foil(4, "rr", 0.52, 0.42, "0", "ym"), *[corner_(a, b) for a in (-1, 1) for b in (-1, 1)]], "form == 0", NEAR), field([[[f"rr * {A(a) * 0.9:.4f}", f"ym + rr * {B(a) * 0.9:.4f}"] for a in range(0, 360, 45)]], "form != 1", [1, 1]),
      field([[[f"bw * {c - 0.2}", "yo + 0.05"], [f"bw * {c + 0.2}", "yo + 0.05"], [f"bw * {c + 0.2}", "yt - bw * 0.36", 0, "bw * 0.03"], [f"bw * {c + 0.1}", "yt - bw * 0.27", 0, "bw * 0.05"], [f"bw * {c}", "yt - 0.05", 0, "bw * 0.05"], [f"bw * {c - 0.1}", "yt - bw * 0.27", 0, "bw * 0.03"], [f"bw * {c - 0.2}", "yt - bw * 0.36"]] for c in (-0.25, 0.25)], "form == 1"),
-     field([*[dagger(t) for t in (10, 100, 190, 280)], *[corner_(a, b) for a in (-1, 1) for b in (-1, 1)]], "form == 2"),
+     field([*[dagger(t) for t in (10, 100, 190, 280)], *[corner_(a, b) for a in (-1, 1) for b in (-1, 1)]], "form == 2", NEAR),
      # the mouldings that stand out of the field, on both faces
      *[part("tube", "body", NEAR, [xb, "ym", f"{q} * dp * 0.25"], points=[["-0.02", "-dp * 0.09"], ["0.02", "-dp * 0.09"], ["0.02", "dp * 0.09"], ["-0.02", "dp * 0.09"]], path=[[f"(rr + 0.012) * {A(a):.4f}", f"(rr + 0.012) * {B(a):.4f}", 0] for a in [*range(0, 360, 24), 0]], count="bays * per", when="form != 1") for q in (-1, 1)],
      *[box("0.03", f"{hz}", "dp * 0.76", [xb + f" + bw * {c}", "yo", 0], "body", NEAR, count="bays * per", when=w_) for c, w_ in ((0.0, "form == 1"), (-0.5, "1"))],
      # posts
-     box("po", "h", "dp * 1.24", ["-w / 2 + po / 2 + (bw * per + po) * i", 0, 0], "body", ALL, count="bays + 1", round=0.008), box("po + 0.07", 0.09, "dp * 1.24 + 0.07", ["-w / 2 + po / 2 + (bw * per + po) * i", "h - 0.09", 0], "body", MID, count="bays + 1", round=0.008, when="i > 0 && i < bays") if False else box("po * 0.6", f"{hz} - 0.12", "dp * 1.24 + 0.04", ["-w / 2 + po / 2 + (bw * per + po) * i", "yo + 0.06", 0], "body", MID, count="bays + 1", round=0.006),
-     on("spires", [box("po * 0.82", "po * 0.26", "po * 0.82", ["-w / 2 + po / 2 + (bw * per + po) * i", "h", 0], "body", MID, count="bays + 1", round=0.006), box("po * 0.66", "po * 2.2", "po * 0.66", ["-w / 2 + po / 2 + (bw * per + po) * i", "h + po * 0.25", 0], "body", ALL, count="bays + 1", turn=[180, 0, 0], taper=0.12), lathe([["po * 0.06", 0], ["po * 0.17", "po * 0.14"], ["po * 0.08", "po * 0.3"], ["po * 0.14", "po * 0.42"], [0, "po * 0.62"]], ["-w / 2 + po / 2 + (bw * per + po) * i", "h + po * 2.38", 0], "body", MID, count="bays + 1"),
+     box("po", "h", "dp * 1.24", ["-w / 2 + po / 2 + (bw * per + po) * i", 0, 0], "body", ALL, count="bays + 1", round=0.008), box("po * 0.6", f"{hz} - 0.12", "dp * 1.24 + 0.04", ["-w / 2 + po / 2 + (bw * per + po) * i", "yo + 0.06", 0], "body", MID, count="bays + 1", round=0.006),
+     on("spires", [box("po * 0.82", "po * 0.26", "po * 0.82", ["-w / 2 + po / 2 + (bw * per + po) * i", "h", 0], "body", MID, count="bays + 1", round=0.006), box("po * 0.66", "po * 2.2", "po * 0.66", ["-w / 2 + po / 2 + (bw * per + po) * i", "h + po * 0.25", 0], "body", ALL, count="bays + 1", turn=[180, 0, 0], taper=0.12), lathe([["po * 0.06", 0], ["po * 0.17", "po * 0.14"], ["po * 0.08", "po * 0.3"], ["po * 0.14", "po * 0.42"], [0, "po * 0.62"]], ["-w / 2 + po / 2 + (bw * per + po) * i", "h + po * 2.38", 0], "body", NEAR, count="bays + 1"),
          prism("po * 0.14", [[f"po * 0.17 * {a}", f"po * 0.17 * {b}"] for a, b in HOOK], ["-w / 2 + po / 2 + (bw * per + po) * floor(i / 12) + po * rad * sin((i % 4) * 90 + 45)", "h + po * (0.5 + 0.62 * floor(i / 4 % 3))", "po * rad * cos((i % 4) * 90 + 45)"], "body", NEAR, let=dict(rad="0.42 - 0.115 * floor(i / 4 % 3)"), count="min((bays + 1) * 12, 240)", turn=[0, "(i % 4) * 90 - 45", 0])]),
      # what stands on the rail
-     on("crest == 1", [prism("dp * 0.4", [["-bw * 0.07", 0], ["bw * 0.07", 0], ["bw * 0.05", "bw * 0.1"], ["bw * 0.2", "bw * 0.13", 0, "bw * 0.03"], ["bw * 0.22", "bw * 0.27"], ["bw * 0.09", "bw * 0.24"], ["bw * 0.13", "bw * 0.4", 0, "bw * 0.03"], [0, "bw * 0.56", 0, "bw * 0.03"], ["-bw * 0.13", "bw * 0.4"], ["-bw * 0.09", "bw * 0.24"], ["-bw * 0.22", "bw * 0.27", 0, "bw * 0.03"], ["-bw * 0.2", "bw * 0.13"], ["-bw * 0.05", "bw * 0.1"]], [f"{xb} + (i < bays * per ? 0 : 0)", "yt + yr - 0.01", 0], "body", ALL, count="bays * per", round="dp * 0.08")]),
+     on("crest == 1", [prism("dp * 0.4", [["-bw * 0.07", 0], ["bw * 0.07", 0], ["bw * 0.05", "bw * 0.1"], ["bw * 0.2", "bw * 0.13", 0, "bw * 0.03"], ["bw * 0.22", "bw * 0.27"], ["bw * 0.09", "bw * 0.24"], ["bw * 0.13", "bw * 0.4", 0, "bw * 0.03"], [0, "bw * 0.56", 0, "bw * 0.03"], ["-bw * 0.13", "bw * 0.4"], ["-bw * 0.09", "bw * 0.24"], ["-bw * 0.22", "bw * 0.27", 0, "bw * 0.03"], ["-bw * 0.2", "bw * 0.13"], ["-bw * 0.05", "bw * 0.1"]], [xb, "yt + yr - 0.01", 0], "body", ALL, count="bays * per", round="dp * 0.08")]),
      on("crest == 2", [box("bw * 0.56", "bw * 0.42", "dp * 0.7", [xb, "yt + yr - 0.01", 0], "body", ALL, count="bays * per"), profile([["-dp * 0.46", 0], ["dp * 0.46", 0], ["dp * 0.46", "bw * 0.05"], [0, "bw * 0.14"], ["-dp * 0.46", "bw * 0.05"]], "bw * 0.64", [xb, "yt + yr - 0.01 + bw * 0.42", 0], "body", MID, count="bays * per")])],
     dict(dp="min(d, h * 0.3)", po="clamp(dp * 1.25, 0.2, 0.42)", bays="max(1, round((w - po) / (post + po)))", per="max(1, round((w - po) / bays / (h * 0.62)))", bw="((w - po) / bays - po) / per", yo="clamp(h * 0.15, 0.12, 0.26)", yr="clamp(h * 0.12, 0.1, 0.2)", yt="h - yr", ym="(yo + yt) / 2", rr="min(bw / 2, (yt - yo) / 2) - 0.045"), mount=6, loose=True, over="max(crest > 0 ? bw * 0.62 : 0, spires ? po * 3.1 : 0) + 0.03", facts=[fact("posts", "Pilares", "Posts", "bays + 1")])
 

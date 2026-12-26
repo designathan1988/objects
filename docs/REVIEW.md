@@ -1,0 +1,100 @@
+# Review of the second list, one object at a time
+
+Every picture was opened alone, large, beside its photograph. **None of these 43 is accepted.** REDO: draw it again from proper photographs. MEND: the idea is right, the faults named are not to be seen again. An object is accepted only by the coordinator, after its picture, its back, its ends and its options were looked at.
+
+What nearly all share, and what must be gone everywhere: circles with 8 to 14 sides that one can count; leaves, scrolls, cusps and flames that are flat plates or folded paper; ornaments that are little pyramids stuck on; plain bodies where the photograph shows work; flat mustard where life has gilt metal; white or black dotted lines where two faces nearly meet.
+
+## Columns (columns_world.py)
+- column_egyptian REDO capital and shaft: petals are loose flat plates with black gaps; the bell is empty above them. Petals in relief that follow the bell, bands of carved registers on the shaft (plants, birds, geometric signs, no text), the shaft drawn in at the foot.
+- column_persian REDO: two horses of blocks. Bulls with chest, folded legs, horns, ears; under them the tall member of upright double scrolls and the drooping bell that the photograph shows; the base is a fluted bell, not steps.
+- column_indian REDO: hexagonal bulges, rosettes that are half circles, bracket arms not in line with the abacus. The photograph has a square shaft carved in blocks with octagon and sixteen-sided stretches between, and curling brackets with a hanging bud.
+- column_asian MEND: only a painted pole. Beam ends and scrolled wing brackets at the head as an option (they are what one sees in the photograph), a finer painted band, the wood's checks.
+- column_moorish REDO capital: reads as a pine cone under a yellow cube. Tiers of small niches as in the photograph, a carved block of the same marble, its bands of interlace.
+- column_twisted REDO: a bent pipe with mirrored stains. A true twist: a stout shaft with deep helical grooves, a vine with leaves in relief winding up it, a pedestal; Corinthian leaves with volume that curl, not torn zigzags.
+- column_romanesque MEND: the engraved arcs are off centre and broken, the corner spurs hover. A second capital with leaves or knotwork in relief.
+- column_clustered MEND: a wrong photograph (choose a Gothic pier); capitals and bases have facets; the rings break between shafts.
+- column_branching REDO: drain pipes in funnels on a ball. Look at the photograph: branches grow out of a carved knot with elliptical facets, taper, turn from polygon to circle and end under a canopy. Every knot gives all its branches.
+- column_figure REDO: a robot of planks. One closed body, weight on one leg, folds that fall, plaits, face without features but with a brow, nose and chin line.
+- column_log MEND: wrong photograph; knots stick out like taps, the check is a drawn line. A trunk that is a little crooked, with flush knots, a crack with depth, adze marks.
+- column_megalith MEND: dark strips along the lower edges and straight seams down the faces.
+- bracket_dougong REDO: toy blocks that carry nothing. Wrong photograph. Arms that cross through one another at right angles, bearing blocks only at their ends and crossing, cantilever arms outwards, and the purlin and wall beam they carry.
+- entablature MEND: flutes are drawn lines; abacus not seen centred on its column; no guttae, mutules, taenia; the top is bare.
+
+## Doors and windows (openings_world.py)
+- portal_carved MEND much: foot of the right jamb breaks into saw teeth; studs are little pyramids; trefoils have corners; crockets and pinnacles are blank. Tympanum with foliage in relief, leaf capitals on the shafts.
+- portal_iwan REDO vault: flat paper arches hung in rows with holes between, stray white and gold. Real tiers of niches that corbel outward and close to a shell at the top; tile bands with interlace, not single stars stuck on.
+- door_monumental MEND: rows of studs not centred on the leaf; no strap hinges or cover strip where the leaves meet; joints of the arch uneven.
+- door_moon MEND: a black sliver in the sill's right joint; the stone has wood grain.
+- door_paper MEND: a white line along the top of the leaves.
+- door_round MEND: scrolls of the hinges are octagons; the frame's lower corners split.
+- door_cave REDO: a brown sausage glued on a plaster wall. Wrong photograph (Cappadocia, Matera, Guadix, Coober Pedy). The rock is the wall: a broad irregular face that covers the filler up to the edge of the cut, the door set deep.
+- door_industrial MEND: wrong photograph (a man on a bicycle). Glass is opaque grey; hinge lines, hoist cables, bottom seal, truss of the leaf inside.
+- window_tracery REDO glass and cusps: random squares with half diamonds; white gaps; cusps are polygons. Lead lines that make a design, edges in the stone's groove.
+- window_rose REDO glass and cusps: pyramids of orange, diagonal white gaps.
+- window_palladian MEND: black slots beside the outer columns; the outer lights have no frame against the wall.
+- window_lunette MEND: wrong photograph; the right end of sill and arch do not meet.
+
+## Roofs (roofs_world.py)
+- roof_asian REDO: gable open to the sky, hips that do not reach it, few wavy rows of tiles, hooks for ornaments, hexagonal tile ends. The eave rises only towards the corners; brackets and two rows of rafters under it, as in the photograph.
+- roof_tier REDO: six giant tiles a side, red patches through the tiles, black slots for windows, a torn white edge at the foot of each storey, no brackets, no rafters, no balcony rails. Take a photograph where the tower is not behind trees.
+- roof_thatch REDO: fish scales of paper. See the photograph: one thick, smooth, combed coat with rounded verges, eaves cut 30 cm thick, a patterned ridge that belongs to it.
+- roof_polygon MEND: one side is lit in flat bands; seams begin in mid air; the valance is cut by black slits.
+- roof_horn MEND: horns are pipes set on the ridge, the curve has corners; the horn is the roof itself drawn out to a point. Shingle courses; carved gable.
+- roof_thai MEND: gable edges are saw blades, finials kinked slats; flames and finials with a curve and thickness; tiles with one even colour each; gable field carved.
+- roof_monitor MEND: gutter ends in the air at the left; a better photograph.
+- roof_gambrel MEND: red strips above and below the loft door, dotted black lines round it.
+- roof_half_hip MEND: the lower right corner of the gable is broken (dark pieces, red tiles sticking through); white bits behind the window.
+
+## Public places (public_world.py)
+- theatre_box REDO: little arches like toy windows, zigzags for ornament, eight-sided medallions, lamps like bottle caps, hexagonal chair backs. See the photographs: hardly anything of them is there.
+- telescope REDO: a pipe on a pole, a cabinet door stuck on a round pier, boxes for a mount, everything that makes it a telescope hidden behind. Show it from the eye end.
+- orchestra_pit REDO: guitars; two thirds of the floor empty; chairs of planks; timpani with twelve corners. Double basses and cellos as in the photograph, a harp, desks for two in arcs round the conductor's rostrum, stands with lamps.
+- cinema_projector MEND: the bench hides the projector; the projector is the subject: lamphouse, film path, lens turret, reels, seen first.
+- planetarium REDO: a slice cut out of the dome, square stars, chairs of planks, a globe instead of the machine in the photograph (two star balls on a lattice waist in a fork).
+- aquarium_tank REDO: paper hands for corals, striped water, a shark of plates with planks under it, rocks like tins.
+- parliament_bench REDO: straight desks in a zigzag, slabs of green carpet with a gap between, chair backs like tombstones. Curved continuous desks and benches as in the photograph, panelled fronts, steps between tiers.
+- casino_table MEND: digits of seven strokes, chips with six sides, stools with countable corners, no words in the outer fields (1st 12, EVEN, RED, ODD, 19 to 36), a point of wood behind the wheel.
+
+## What the photographs are for
+
+Chosen by the coordinator, one by one: `sheets/work/refs/<id>/1.jpg`, `2.jpg`... (not in git). They count, no others. Before drawing, open each one and write down in your notes what carries what, how many, how thick; afterwards hold your picture against number 1 from the same side.
+
+- **column_egyptian**: 1 Edfu court: stout shaft that swells above the foot, reed triangles low on it, bands and carved registers up to five neck rings, capital of stacked leaves. 2 the open papyrus bell, its ribs in fine relief. 3 how shallow and dense the carving is.
+- **column_persian**: 1 the whole column: bell base with leaves, fluted shaft, ring of drooping leaves, upright volutes, twin bulls. 2 the capital from the side: two foreparts back to back, legs folded under, knees forward, curved horns, ears, beam in the saddle between them. 3 the double scrolls below. 4 the bull from the front.
+- **column_indian**: 1 to 3 lathe-turned pillars of Belur: bell, tight rings, a wheel with many teeth, star section, square capital. 4 the other option: square shaft carved in blocks (Hampi) with brackets under the beam.
+- **column_asian**: 1 round shaft that thins upwards on a rough round stone, painted beam ends and scrolled brackets at its head. 2 the square one on a tapered stone. 3 inside, with the long carved bracket.
+- **column_moorish**: 1 the capital: carved neck, tiers of niches that grow outward, a band, a second storey of niches. No writing on ours: interlace. 2 the slim shaft with many thin rings under the capital, single and in clusters.
+- **column_twisted**: 1 the wooden pair: a full body with a rope-like twist, vine carved in the hollows. 2 the grooves that run round the twist, leaves standing at its foot. 3 the whole with pedestal.
+- **column_romanesque**: Silos: twin shafts, one capital for both, deep carved foliage and birds, thick moulded abacus, two-ring bases with spurs.
+- **column_clustered**: Wells nave: twenty-odd slim shafts in groups of three round a cross-shaped core, leaf capitals that run round as one band, moulded square plinth.
+- **column_branching**: Branches that leave an egg-shaped carved knot and rise, thinning, star section turning to round, to a canopy of points. Lamps sit in the ovals of the knot.
+- **column_figure**: 1, 2 front: weight on one leg whose folds fall straight like flutes, the other knee pushing through the cloth; overfold gathered at the hips; arms end above the elbow or are lost in the cloth; basket capital with egg-and-dart, square slab. 3 back: heavy plait.
+- **column_log**: 1 peeled round posts as they stand in a house: pale, slightly bent, knots flush, cope cut over the rail. 2 surface of an old trunk.
+- **bracket_dougong**: 1 one cluster from the side: arm above arm, each longer than the one below, small blocks only at the ends, long beams through it, the eave on top. 2 where it sits: on the column's head and the painted beam. 3 the row of them, from below, with edge lines in lighter paint.
+- **entablature**: Hephaisteion: everything asked for is here: abacus and cushion, architrave, band with pegs under each triglyph, carved metopes (ours: horses, plants, shields; no copied figures), sloped blocks under the cornice, the corner.
+- **portal_carved**: 1 Chartres, three deep porches: arches row behind row, jambs with standing shafts and figures, gables. 2 capitals and archivolts near: carved without a gap. 3 a simpler gabled one.
+- **portal_iwan**: 1, 2 the whole: turquoise twisted rope along the arch, honeycomb of cells that hang and close under a ribbed half shell, tiled wall and door below. 3 the cells near: each a small pointed shell, edges in white. 4 the same without tiles: the geometry of the cells, easiest to read. No writing on ours.
+- **door_monumental**: 1 studs in full rows across both leaves and a strip up the middle; bolt. 2, 4 the church kind: strap hinges with true scrolls. 3 studs are round domes on iron bands.
+- **door_cave**: Guadix: the door is set in the cliff itself, the soft rock whitewashed round it, small barred window, stone step, porch of rough tiles. No frame of rock on a flat wall.
+- **door_industrial**: 1, 2 two leaves folding outward and up, hinge line across the middle, ribbed sheet, dark edges. 3 closed. 4 whatever it shows of the inside; the leaf's frame is square tubes and braces.
+- **window_tracery**: 1 five lights under quatrefoils; lozenge leading; stone moulded on both sides. 2 flowing tracery, the depth of the stone. 3 the coloured kind: many small pieces, borders, medallions; no figures needed: leaves and geometry.
+- **window_rose**: 1 the stone from outside: rolls and hollows, foils truly round. 2, 3 the glass: dozens of small panes, borders of beads, blue ground with red, white in little. Ours in leaves and geometry.
+- **window_palladian**: The arch rests on short entablatures, each on a pair of columns one behind the other; balustrade between; oculi in the spandrels as an option; nothing black beside the piers.
+- **window_lunette**: Only the drum of the dome shows one, small: half circle, two strong mullions, plain. Mend what the review names.
+- **roof_asian**: 1 hip-and-gable from the front: long slope of fine rows, ridge with end ornaments, eave straight in the middle and rising only near the corners. 2 the corner. 3 under it: two rows of rafters, brackets, beam ends. 4 rows of round tiles near, and the gable field.
+- **roof_tier**: 1 the proportions: eaves reach far out, storeys low, each narrower. 2 top: nine rings, railing, brackets, fine tiles. 3 from below: rafters close together, brackets, white wall, latticed windows, railing. 4 the corner beam with its bell.
+- **roof_thatch**: 1 the ridge near: a second thick layer with a cut, scalloped edge, tied with rods in a pattern; below it millions of cut ends, one even surface. 2 the same from farther. 3 the whole, with rounded verge and eyebrow over the window. 4 the steep Japanese one: 60 degrees, thick gable edge, straw ridge.
+- **roof_polygon**: 1 light metal roof in two slopes with a small lantern and vane. 2 rich: fretted valance, brackets. 3 shingles in even courses to the ridges.
+- **roof_horn**: The ridge is one hanging curve; at its end the roof itself, cloth-like, is drawn up to a thin point with small rings on top; fibre surface with a soft thick edge; the second roof slides under the first.
+- **roof_thai**: 1 the gable: gilt flames in a flowing line, each curling, bird-head finials long and thin, carved field. 2 three slopes one under another, white ridge. 3 the tiles: rows of half rounds, leaf-shaped end pieces.
+- **roof_monitor**: 1 lantern with louvres and glass along the ridge, brick gable that follows both roofs. 2 the same in stone.
+- **roof_gambrel**: 1 metal, long. 2 front with white trims. 3 hood over the loft door.
+- **roof_half_hip**: 1 boarded gable under the short hip, verge with rafters seen. 2 tiles in even courses, pale ridge tiles.
+- **theatre_box**: 1 Parma: curved white parapets with gilt scrollwork in relief, swag of fringe over each opening, slim gilt posts, candelabra; royal box as an option. 2 La Fenice: medallions, five-armed lights. 3 the ring as a whole. 4 inside a box: curved armchairs, red rest. Openings are wide and low, not little arches; the outer side is a plain wall.
+- **telescope**: 1 Yerkes: tapered square iron pier with platform and spiral stair, long tube that thins to both ends, polar axis with big spoked wheels, counterweights. 2 the eye end: finders, focuser, large hand wheel. 3 the mount near: clockwork, railing, riveted tube. 4 the dome from outside: slit with its two shutters, curved rails, gallery, brick drum.
+- **orchestra_pit**: 1 basses lying and leaning: shoulders, waist, scroll, varnish; chairs, stands with lamps. 2 the arcs of lit stands. 3 how close and how many.
+- **cinema_projector**: 1 the whole machine from its working side: this is the object, standing free in front. 2 with the extractor and the port in the wall. 3 the film path: sprockets, rollers, gate. 4 the platters, as an option.
+- **planetarium**: 1, 2 the machine: two star balls full of lenses, lattice between, broad middle ring, on a fork of thin legs. 3, 4 the modern single ball, as the other option. Seats in rings, reclined, dome whole with a low lit rim.
+- **aquarium_tank**: 1 the window as seen from the dark hall, one even blue, light from above. 2 whale shark: broad flat head, big side fins on the body, spots; rays; a shoal as a ball. 3, 4 corals: brain, branching with round tips, plates.
+- **parliament_bench**: 1, 3 Canberra: curved desks of polished wood with panelled fronts, leather benches, aisle in the middle, chair and table at its end, carpet throughout. 2 the modern option: long arcs of grey desks, swivel chairs, lectern.
+- **casino_table**: 1 the layout as printed: oval red and black fields, serif numbers, 2 TO 1. 2 a number near. 3 the wheel: turned brass, pockets with numbers, wood.
