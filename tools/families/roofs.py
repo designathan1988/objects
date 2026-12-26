@@ -27,7 +27,7 @@ def slope(outline, at, lean, yaw="0", m="tile", t=T, lv=ALL, **k):
     return prism(t, outline, [f"({x}) - sin({yaw}) * {back} * sin({lean})", f"({y}) - {back} * cos({lean})", f"({z}) - cos({yaw}) * {back} * sin({lean})"], m, lv, turn=[f"({lean}) - 90", yaw, 0], fit=True, **k)
 
 
-SHADE = 0.32  # how much of a barrel roof lies in the shade of its rows
+SHADE = 0.36  # how much of a barrel roof lies in the shade of its rows
 
 
 def rows_of_tiles(wide, long, at, lean, yaw="0", when="cover == 0", lv=NEAR, whole=False, hip=None):
@@ -46,7 +46,7 @@ def rows_of_tiles(wide, long, at, lean, yaw="0", when="cover == 0", lv=NEAR, who
     # from afar the rows are flat, but the shade between them stays: a dark strip a row, so that the roof keeps its tone whatever its colour
     few = f"min({n}, 40)"
     u, mid, off = u.replace(n, few), f"({long.replace(n, few)}) / 2", 0.004
-    return [rows, box(f"({wide}) / {few} * {SHADE}", 0.002, f"2 * {mid}", [f"({x}) + {u} * {cy} - {sy} * ({mid} * cos({lean}) - {off} * sin({lean}))", f"({y}) + {mid} * sin({lean}) + {off} * cos({lean}) - 0.001", f"({z}) - {u} * {sy} - {cy} * ({mid} * cos({lean}) - {off} * sin({lean}))"], "shadow_gap", FROM_MID, count=few, turn=[lean, yaw, 0], when=when, hide="bottom left right front back", grain="z")]
+    return [rows, box(f"({wide}) / {few} * {SHADE}", 0.002, f"2 * {mid}", [f"({x}) + {u} * {cy} - {sy} * ({mid} * cos({lean}) - {off} * sin({lean}))", f"({y}) + {mid} * sin({lean}) + {off} * cos({lean}) - 0.001", f"({z}) - {u} * {sy} - {cy} * ({mid} * cos({lean}) - {off} * sin({lean}))"], "roof_shade", FROM_MID, count=few, turn=[lean, yaw, 0], when=when, hide="bottom left right front back", grain="z")]
 
 
 CHANNEL = [[-0.06, 0], [0.06, 0], [0.06, 0.085], [0.05, 0.085], [0.05, 0.01], [-0.05, 0.01], [-0.05, 0.095], [-0.06, 0.095]]

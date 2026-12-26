@@ -656,6 +656,7 @@
   {"name": "poly_grey", "finish": "paint", "rgb": "#a9b0b2", "tile_m": 1.0, "rough": 0.55, "metal": 0, "maps": null, "family": "polymer", "label": {"pt": "Polietileno cinza", "en": "Grey polyethylene"}},
   {"name": "poly_sand", "finish": "paint", "rgb": "#d8cba9", "tile_m": 1.0, "rough": 0.55, "metal": 0, "maps": null, "family": "polymer", "label": {"pt": "Polietileno areia", "en": "Sand polyethylene"}},
   {"name": "signal_orange", "finish": "paint", "rgb": "#e2641e", "tile_m": 1.0, "rough": 0.6, "metal": 0, "maps": null, "family": "paint", "label": {"pt": "Laranja", "en": "Orange"}},
+  {"name": "roof_shade", "finish": "none", "rgb": "#3f1c09", "tile_m": 1.0, "rough": 0.95, "metal": 0, "maps": null},
   {"name": "pack_coral", "finish": "paint", "rgb": "#cf5638", "tile_m": 1.0, "rough": 0.45, "metal": 0, "maps": null},
   {"name": "pack_teal", "finish": "paint", "rgb": "#26868a", "tile_m": 1.0, "rough": 0.45, "metal": 0, "maps": null},
   {"name": "pack_mustard", "finish": "paint", "rgb": "#dda12f", "tile_m": 1.0, "rough": 0.45, "metal": 0, "maps": null},

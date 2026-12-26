@@ -27,7 +27,7 @@ function frame(low, high, { azimuth = 36, raise = 24, fov = 20, margin = 1.06, l
 }
 const reach = list => { const b = new THREE.Box3(); for (const v of list) { const [low, high] = v.model.bounds; for (const x of [low[0], high[0]]) for (const y of [low[1], high[1]]) for (const z of [low[2], high[2]]) b.expandByPoint(v.group.updateMatrixWorld() ?? new THREE.Vector3(x, y, z).applyMatrix4(v.group.matrixWorld)) } return [b.min.toArray(), b.max.toArray()] };
 /** What the eye finds of one object: a lid as far as it is open, and of a pit only what stands above the ground, where there is one. */
-const seen = (v, recipe, bare) => { v.group.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(v.group, true), [low, high] = reach([v]); if (b.isEmpty()) return [low, high]; if (!bare && ['ground', 'floor', 'run', 'area'].includes(recipe.place)) b.min.y = Math.max(b.min.y, 0); return [b.min.toArray(), b.max.toArray()] };
+const seen = (v, recipe, bare) => { v.group.updateMatrixWorld(true); const b = new THREE.Box3().setFromObject(v.group, true), [low, high] = reach([v]); if (b.isEmpty()) return [low, high]; if (!bare && ['ground', 'floor', 'run', 'area'].includes(recipe.place)) b.min.y = Math.max(b.min.y, 0); if (b.max.y - b.min.y < 0.1 && low[1] < -0.3) b.min.y = low[1]; /* a footing is all below: shown whole */ return [b.min.toArray(), b.max.toArray()] };
 const shoot = (samples, type = 'image/png') => { stage.still(samples); return stage.renderer.domElement.toDataURL(type, 0.95) };
 
 let world = null;

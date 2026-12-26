@@ -10,7 +10,7 @@
   [{"w": 8, "rw": 3.5, "arms": "none", "panel": "timber", "d": 11}, "street of 3.50 m, without barrier"],
   [{"w": 9, "rw": 6, "panel": "concrete"}, "street of 6.00 m, concrete"],
   [{}, "street of 7.00 m, as it comes"],
-  [{"arms": "full", "w": 12, "rw": 8}, "street of 8.00 m, closed right across"],
+  [{"arms": "full", "w": 12, "rw": 8}, "street of 8.00 m, barriers right across"],
   [{"gauge": "broad", "kind": "concrete", "h": 0.7, "d": 18, "w": 14, "rw": 10}, "gauge of 1.60 m, street of 10.00 m"],
   [{"w": 20, "rw": 14, "d": 24, "h": 0.9, "arms": "full"}, "street of 14.00 m"]],
  "cable_car_tower": [
