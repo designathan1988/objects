@@ -13,7 +13,6 @@ co, si = (lambda a: math.cos(math.radians(a))), (lambda a: math.sin(math.radians
 S = {**LETTERS_, "M": (0.86, [[[0, 0], [0, 1]], [[0.86, 0], [0.86, 1]], [[0.07, 0.93], [0.43, 0.24], [0.79, 0.93]]]), "X": (0.66, [[[0, 0], [0.66, 1]], [[0, 1], [0.66, 0]]])}
 two_ = "(i % 2 == 0 ? -1 : 1)"  # the first copy of a pair, then the second
 r4 = lambda x: f"{x:.4f}".rstrip("0").rstrip(".") if abs(x) > 5e-5 else "0"
-BRIGHT = ["bulbs_red", "bulbs_warm", "bulbs_green", "bulbs_blue"]
 swept = lambda outline, path, at, m, lv=NEAR, **k: part("tube", m, lv, at, points=outline, path=path, **k)  # an outline (side, up) led along a path
 polygon = lambda r, sides, first=0: [[r4(r * co(first + q * 360 / sides)), r4(r * si(first + q * 360 / sides))] for q in range(sides)]
 flat = lambda wide, thick: [[-wide / 2, -thick / 2], [wide / 2, -thick / 2], [wide / 2, thick / 2], [-wide / 2, thick / 2]]
@@ -468,7 +467,6 @@ def train():
 
 
 # ------------------------------------------------------------------ the station
-FRONT = "(za + 3.9)"  # the deck's edge towards the public
 GX = "(xs + 1.35 + 2.5 * i)"
 
 

@@ -102,7 +102,7 @@ tower = still(
     [prism(0.012, flames_side(a, b), [g * (0.787 + 0.006 * q), "dk", 0], m, MID, turn=[0, 90 * g, f"{g} * slope"]) for q, (m, a, b) in enumerate(FLAMES) for g in (1, -1)],
     # foot plate with gussets and bolts, site joint half way up
     box(2.3, 0.05, 1.22, [0, "dk", 0], "graphite", MID, round=0.006), [prism(0.03, [[0, 0], [0.34, 0], [0, 0.5]], [g * 0.8, "dk + 0.05", "(i - 1) * 0.45"], "metal", NEAR, count=3, turn=[0, 0 if g > 0 else 180, 0]) for g in (1, -1)],
-    box(0.06, 0.04, 0.06, ["(i % 2 == 0 ? -1 : 1) * 1.07", "dk + 0.05", "(floor(i / 2) - 1.5) * 0.3"], "steel", NEAR, count=8),
+    box(0.06, 0.04, 0.06, ["(i % 2 == 0 ? -1 : 1) * 1.07", "dk + 0.05", "(floor(i / 2) - 1) * 0.42"], "steel", NEAR, count=6),
     [box(f"2 * {edge('tall * 0.5')} + 0.16", 0.05, 1.18, [0, f"dk + tall * 0.5 + {0.052 * q}", 0], "metal", NEAR, round=0.004) for q in (0, 1)],
     [box(0.05, 0.16, 0.05, [f"(i - 2) * {edge('tall * 0.5')} * 0.45", "dk + tall * 0.5 - 0.03", g * (FACE + 0.02)], "steel", NEAR, count=5) for g in (1, -1)],
     # ladder with hoops up the right side

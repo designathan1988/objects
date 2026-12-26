@@ -259,7 +259,13 @@ func _ride() -> void:
 
 
 func _share(m: ObjectRecipe.Moving) -> float:
-	var share: float = _shares.get(StringName("%s:%d" % [m.id, m.index]), _shares.get(m.id, 0.0))
+	var whose: StringName = m.id
+	if not m.loop and not m.with.is_empty(): # a ram that goes with the boom it lifts takes the boom's share
+		for x: ObjectRecipe.Moving in model.details.moving:
+			if x.id == m.with and not x.loop:
+				whose = x.id
+				break
+	var share: float = _shares.get(StringName("%s:%d" % [whose, m.index]), _shares.get(whose, 0.0))
 	return sin(TAU * share) if m.sway else share
 
 
@@ -310,6 +316,7 @@ func _moved(m: ObjectRecipe.Moving, all: Array[ObjectRecipe.Moving]) -> Transfor
 ## as little as can be, so that a train goes over in a loop and comes home the right way up), and when it is where, if it falls.
 class _Way extends RefCounted:
 	const SLOW: float = 2.2 # metres a second, up the hill with the chain
+	const BRAKE: float = 7.0 # metres a second, lost every second before it is home
 	const STEPS: int = 240
 	var at: PackedVector3Array
 	var far: PackedFloat64Array = [0.0]
@@ -350,7 +357,8 @@ class _Way extends RefCounted:
 		var k: int = stretch(s)
 		return at[k] + headings[k] * (s - far[k])
 
-	## How far a train is after a share of its round: slow up to the highest point, then as fast as the drop makes it.
+	## How far a train is after a share of its round: slow up to the highest point, then as fast as the drop makes it, and braked
+	## before it is home.
 	func fallen(share: float) -> float:
 		if _times.is_empty():
 			var top: float = -INF
@@ -363,7 +371,7 @@ class _Way extends RefCounted:
 			var _more: bool = _times.append(0.0)
 			for k: int in STEPS:
 				var s: float = (k + 0.5) / STEPS * far[-1]
-				t += 1.0 / (SLOW if s < far[high] else sqrt(SLOW * SLOW + 2.0 * 9.8 * maxf(0.0, top - point(s).y)))
+				t += 1.0 / (SLOW if s < far[high] else minf(sqrt(SLOW * SLOW + 2.0 * 9.8 * maxf(0.0, top - point(s).y)), sqrt(SLOW * SLOW + 2.0 * BRAKE * (far[-1] - s))))
 				_more = _times.append(t)
 			for k: int in _times.size():
 				_times[k] /= t

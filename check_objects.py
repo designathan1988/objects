@@ -148,8 +148,8 @@ def check(recipe, path, materials, say):
     for m in recipe.get("moving", []):
         if (m.get("sway") or m.get("fall")) and not m.get("loop"):
             say(f"{path}: {m['id']}: sway and fall belong to a loop")
-        if "with" in m and not any(q["id"] == m["with"] and q.get("loop") and "with" not in q for q in recipe["moving"]):
-            say(f"{path}: {m['id']} runs with {m['with']!r}, which is no loop with a button of its own")
+        if "with" in m and not any(q["id"] == m["with"] and (q.get("loop") or not m.get("loop")) and "with" not in q for q in recipe["moving"]):
+            say(f"{path}: {m['id']} goes with {m['with']!r}, which has no button of its own or is no loop")
     for m in {p["moves"] for p in recipe["parts"] + recipe.get("lights", []) if "moves" in p} - {m["id"] for m in recipe.get("moving", [])}:
         say(f"{path}: {m!r} moves and no \"moving\" says how")
     if recipe["place"] == "opening" and "cut" not in recipe:

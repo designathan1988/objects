@@ -1,4 +1,5 @@
 """interior.security_transit: cells, checks, the terminal, the fire station, the court. Usage: python3 tools/families/security.py"""
+from facade import blunt
 from industry import *
 
 STEELS = lambda d="graphite", pt="Aço", en="Steel", id="metal", when=None: stuff(id, pt, en, d, "metal paint", when)
@@ -22,7 +23,7 @@ def letters(t, cap, at, m, r=0.07, **k):
     """A line of square capitals that looks to +z, centred on `at`, its foot at at[1]."""
     x, out = -broad(t) / 2, []
     for c in t:
-        out += [bar(round(cap * r, 5), [[round(cap * (x + a), 5), round(cap * b, 5), 0] for a, b in line], at, m, NEAR, **k) for line in BLOCKS[c][1]]
+        out += [bar(round(cap * r, 5), [[round(cap * (x + a), 5), round(cap * b, 5), 0] for a, b in blunt(line)], at, m, NEAR, **k) for line in BLOCKS[c][1]]
         x += BLOCKS[c][0] + 0.28
     return out
 

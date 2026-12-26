@@ -74,7 +74,7 @@ Each part may also have:
   - `hinge` turns by `open` degrees, `slide` goes `open` metres;
   - `track` follows a path (a sectional door that goes up and under the ceiling), `fold` closes leaves one on the other.
   - `loop: true` runs without end and `open` is one whole turn or one pitch: fans, wheels, escalators, clock hands.
-  - `level: true` keeps what rides a track upright, `on: "<id>"` rides on another moving thing. `with: "<id>"` runs whenever that loop runs and has no button of its own: the cabins of a wheel, the hour hand. What is no loop itself opens while that loop runs and closes when it stops: the chairs that fly outwards.
+  - `level: true` keeps what rides a track upright, `on: "<id>"` rides on another moving thing. `with: "<id>"` runs whenever that loop runs and has no button of its own: the cabins of a wheel, the hour hand. What is no loop itself opens while that loop runs and closes when it stops: the chairs that fly outwards. Of two that are no loops, the one `with` the other opens just as far as that one: the ram and the boom it lifts.
   - `sway: true`, on a loop, goes to and fro: `open` to one side, back, and as far to the other, once in `seconds`: a swing, a pendulum.
   - `fall: true`, on a looping `track` whose `path` ends where it began, is a train on its circuit: slow up to the highest point, then as fast as the drop makes it. On a track a thing is turned from one stretch to the next as little as can be: it goes over in a loop and comes home the right way up.
   - `say`: `{"pt": ["Subir", "Descer"], "en": ["Up", "Down"]}` names the button, when opening and closing are not the words.

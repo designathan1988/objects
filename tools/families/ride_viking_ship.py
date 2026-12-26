@@ -178,7 +178,7 @@ def drawn(section_, path, ex, ez, m, lv, **k):
 def hull():
     """Overlapping strakes on both sides, the rail over them, the keel and a row of bulbs under the rail; for afar, three broad ones."""
     out = []
-    for lv, runs, steps, mids, wide in ((NEAR, RUNS, 11, 6, 0.23), ([1, 1], 3, 5, 3, 0.66), (FAR, 2, 3, 2, 0.95)):
+    for lv, runs, steps, mids, wide in ((NEAR, RUNS, 11, 8, 0.23), ([1, 1], 3, 5, 3, 0.66), (FAR, 2, 3, 2, 0.95)):
         for w in range(runs):
             q = (w + 0.55) / runs
             a, b = section(max(q - 0.05, 0)), section(min(q + 0.05, 1))
@@ -238,7 +238,7 @@ def dragon(line, a):
            body(-0.36, 0.15, 6, [(0, 0), (0.06, 0.15), (0.2, 0.245), (0.4, 0.265), (0.58, 0.225), (0.76, 0.16), (0.98, 0.145), (1.2, 0.16), (1.34, 0.11), (1.38, 0)]), body(-0.16, -0.24, -10, [(0, 0), (0.05, 0.13), (0.24, 0.16), (0.5, 0.115), (0.8, 0.1), (0.96, 0.095), (1.03, 0)])]
     for s in (1, -1):
         out += [P(0.1, soft(brow), s * 0.18, "gild", NEAR, 0.03), ball(0.085, spot(0.2, 0.3, s * 0.165), "bulb_gold"), ball(0.04, spot(0.24, 0.295, s * 0.217), "lacquer_black"), P(0.04, soft(lip), s * 0.15, "gild", NEAR, 0.012), P(0.04, soft(ear), s * 0.24, "gild", NEAR, 0.012)]
-        out += [tube(0.06, [spot(x, y, s * z) for x, y, z in horn[:-1]], [0, 0, 0], "horn", MID, bend=0.4), tube(0.036, [spot(x, y, s * z) for x, y, z in ((-0.8, 0.752, 0.326), *horn[3:])], [0, 0, 0], "horn", NEAR, bend=0.2)]
+        out += [tube(0.06, [spot(x, y, s * z) for x, y, z in horn[:-1]], [0, 0, 0], "horn", MID, bend=0.4), cyl(0.06, 0.34, [v - w for v, w in zip(spot(-0.98, 0.835, s * 0.33), (0, 0.17, 0))], "horn", NEAR, top=0.006, turn=[0, 0, round(a + 63, 3)])]
         for row, h in (((0.34, 0.03), (0.44, 0.035), (0.54, 0.04), (0.64, 0.04), (0.74, 0.03)), -0.08), (((0.86, 0.06), (0.95, 0.06)), -0.17), (((0.4, -0.31), (0.5, -0.32), (0.6, -0.325), (0.7, -0.325)), 0.09), (((0.76, -0.33), (0.85, -0.33)), 0.16):  # a comb of teeth: straight at the gum, points between
             gum, points = [row[-1], row[0]] if h < 0 else [row[0], row[-1]], [q for (x0, y0), (x1, y1) in zip(row, row[1:]) for q in ((x0, y0), ((x0 + x1) / 2, (y0 + y1) / 2 + h))][1:]
             out.append(P(0.035, [*gum, *(points if h < 0 else points[::-1])], s * 0.095, "ivory", NEAR, 0))
@@ -277,7 +277,7 @@ def inside():
     """The floor between the benches, the closed decks and bulkheads at the ends, and shields along the high ends."""
     path = [[f"rf * sin(te * {q} / 6)", f"0 - rf * cos(te * {q} / 6)", 0] for q in range(-6, 7)]
     out = [part("tube", "deckwood", MID, [0, "ya", 0], points=[["0.07 - hb", -0.04], ["hb - 0.07", -0.04], ["hb - 0.07", 0], ["0.07 - hb", 0]], path=path, moves="swing")]
-    share = [(0.0, 1.0), (0.5, 0.93), (1.0, 0.79), (1.5, 0.58), (1.95, 0.33)]
+    share = [(0.0, 0.97), (0.5, 0.9), (1.0, 0.7), (1.4, 0.44), (1.75, 0.2)]
     out += swung(2, "te", "rk", [prism(0.05, [*[[t, f"{-f} * (hb - 0.12)"] for t, f in share], *[[t, f"{f} * (hb - 0.12)"] for t, f in share[::-1]]], [0.05, 0.78, 0], "deckwood", MID, turn=[-90, 0, 14]), box(0.05, 0.42, "2 * hb - 0.16", [0.03, FLOOR - 0.02, 0], "deckwood", MID, round=0.006)])
     top = strake(0.84, 20)  # the shields at the ends follow the sheer: their places are read off the strakes
     for q, r in ((5, 0.36), (10, 0.3)):
@@ -314,7 +314,7 @@ def hangers():
         for g in (0, 1):
             out += [rod(0.028, [point(g, 0.16 + 0.22 * (q // 2), ex, 1 if q % 4 in (1, 2) else -1) for q in range(8)], at0, "arms", MID, moves="swing"), rod(0.022, [point(g, 0.16 + 0.22 * q, ex, 1 if q % 2 else -1) for q in range(4)], at0, "arms", NEAR, moves="swing")]
     turned_ = dict(turn=[90, 0, 0], moves="swing")  # the hub: a sleeve on the axle with flanged discs that hold the chords
-    return out + [cyl(0.3, 1.5, [0, "ya - 0.75", 0], "arms", MID, **turned_), *[prism(0.05, ngon(0.62, 24), [0, "ya", z], "arms", MID, moves="swing") for z in (0.5, 0.74, -0.5, -0.74)], box(0.045, 0.045, 0.34, ["0.53 * cos(i * 45 + 15)", "ya + 0.53 * sin(i * 45 + 15) - 0.022", "i < 8 ? 0.62 : -0.62"], "steel_brushed", NEAR, count=16, moves="swing")]
+    return out + [cyl(0.3, 1.5, [0, "ya - 0.75", 0], "arms", MID, **turned_), *[prism(0.05, ngon(0.62, 24), [0, "ya", z], "arms", MID, moves="swing") for z in (0.5, 0.74, -0.5, -0.74)], box(0.045, 0.045, 0.34, ["0.53 * cos(i * 60 + 15)", "ya + 0.53 * sin(i * 60 + 15) - 0.022", "i < 6 ? 0.62 : -0.62"], "steel_brushed", NEAR, count=12, moves="swing")]
 
 
 # ------------------------------------------------------------------ the A-frames
@@ -322,10 +322,10 @@ def frames():
     """Two leaning A-frames: box legs in three lengths with bolted flanges, a head with the bearing, the lit board on every leg, a ladder on one."""
     out = [cyl(0.17, "2 * zt + 0.5", [0, "ya - zt - 0.25", 0], "steel_brushed", MID, turn=[90, 0, 0]), box(0.3, 0.3, "2 * zt - 0.2", [0, "ya + 0.5", 0], "metal", ALL, round=0.01)]
     top = "0 - 0.75"  # where the board begins, below the head
-    out += framed([box(0.36, "leg_l", 0.3, [0, "0 - leg_l", 0], "metal", ALL, hide="top bottom", round=0.02), box(0.5, 0.05, 0.42, [0, "0 - leg_l * 0.34 * (j + 1)", 0], "metal", NEAR, count=2),
+    out += framed([box(0.36, "leg_l", 0.3, [0, "0 - leg_l", 0], "metal", ALL, hide="top bottom", round=0.02), box(0.5, 0.05, 0.36, [0, "0 - leg_l * 0.34 * (j + 1)", 0], "metal", NEAR, count=2),
                    # the board: cream, a row of bulbs down either edge, a wave between them
                    box(0.62, "board_l", 0.05, [0, f"{top} - board_l", 0.18], "board", ALL), strip(0.12, "floor(board_l / 0.12 - 1) * 0.12", ["(j == 0 ? -1 : 1) * 0.235", f"{top} - board_l + 0.08", 0.22], "bulbs_warm", MID, count=2),
-                   strip(0.12, "zz * 1.1", [0, f"{top} - zz * (j + 0.6) - zz * 0.55", 0.22], ["bulbs_red", "bulbs_blue"], NEAR, count="zn", pick="floor(j / 2)", turn=[0, 0, "j % 2 == 0 ? 25 : -25"])], 4, base=("(k < 2 ? 1 : -1) * 0.34", "-0.3"), lean="(k < 2 ? 1 : -1) * leg_a")
+                   strip(0.12, "zz * 1.08", [0, f"{top} - zz * (j + 0.6) - zz * 0.54", "0.21 + 0.004 * (j % 2)"], ["bulbs_red", "bulbs_blue"], NEAR, count="zn", pick="floor(j / 2)", turn=[0, 0, "j % 2 == 0 ? 21 : -21"])], 4, base=("(k < 2 ? 1 : -1) * 0.34", "-0.3"), lean="(k < 2 ? 1 : -1) * leg_a")
     rungs = [["-0.2" if q % 4 in (1, 2) else "0.2", f"0 - {q // 2 / 24:.4f} * ladder_l", 0] for q in range(48)]
     out += framed([rod(0.013, rungs, [0, -1.6, -0.36], "steel", sides_=3), *[bar(0.02, [[x, 0.3, 0], [x, "0 - ladder_l - 0.2", 0]], [0, -1.6, -0.36], "metal", MID) for x in (-0.22, 0.22)], box(0.04, 0.04, 0.24, ["(j % 2 == 0 ? -1 : 1) * 0.2", "0 - 1.9 - floor(j / 2) * ladder_l / 2.1", -0.24], "metal", NEAR, count=6)], 2, base=("0 - 0.34", "-0.3"), lean="0 - leg_a")
     return out + framed([prism(0.36, [[-0.62, -0.95, 0.05], [0.62, -0.95, 0.05], [0.72, -0.7, 0.05], [0.4, 0.5, 0.08], [-0.4, 0.5, 0.08], [-0.72, -0.7, 0.05]], [0, 0, 0], "metal", ALL, round=0.02), disc([[0.17, -0.34], [0.34, -0.34], [0.36, -0.1]], [0, 0, 0], "steel", NEAR), box(0.05, 0.05, 0.05, ["0.27 * cos(j * 60)", "0.27 * sin(j * 60) - 0.025", -0.35], "steel_brushed", NEAR, count=6)]) + feet()
@@ -352,8 +352,7 @@ def sail():
     low = lambda x: round(-0.26 * (1 - (2 * x / W) ** 2), 4)
     edge = lambda q: round(W * (q / many - 0.5), 4)
     out = [prism(0.05, [[edge(q), low(edge(q))], [edge(q + 0.5), low(edge(q + 0.5)) - 0.05], [edge(q + 1), low(edge(q + 1))], [edge(q + 1), H], [edge(q), H]], [0, 0, 0.36], "shield_a" if q % 2 == 0 else "enamel_cream", ALL) for q in range(many)]
-    out += [cyl(0.075, W + 0.5, [0, H + 0.04 - (W + 0.5) / 2, 0.36], "hull", MID, turn=[0, 0, 90]), *[cyl(0.13, 0.1, [s * (W / 2 + 0.27), H - 0.01, 0.36], "gild", NEAR, top=0.05, turn=[0, 0, -90 * s]) for s in (1, -1)], rod(0.026, [[edge(q * many / 8), low(edge(q * many / 8)) - 0.04, 0] for q in range(9)], [0, 0, 0.36], "gild"),
-            box(0.07, 0.19, 0.19, ["-2.7 + 1.35 * j", H - 0.055, 0.36], "rope_sisal", NEAR, count=5), box(0.16, 0.16, 0.5, ["(j == 0 ? -1 : 1) * ya * 0.465 * tan(leg_a)", 0.7, 0.05], "metal", NEAR, count=2), strip(W - 0.02, 0.12, [0, H - 0.2, 0.4], "bulbs_warm", MID)]
+    out += [cyl(0.075, W + 0.5, [0, H + 0.04 - (W + 0.5) / 2, 0.36], "hull", MID, turn=[0, 0, 90]), *[cyl(0.13, 0.1, [s * (W / 2 + 0.27), H - 0.01, 0.36], "gild", NEAR, top=0.05, turn=[0, 0, -90 * s]) for s in (1, -1)], rod(0.026, [[edge(q * many / 8), low(edge(q * many / 8)) - 0.04, 0] for q in range(9)], [0, 0, 0.36], "gild"), box(0.16, 0.16, 0.5, ["(j == 0 ? -1 : 1) * ya * 0.465 * tan(leg_a)", 0.7, 0.05], "metal", NEAR, count=2), strip(W - 0.02, 0.12, [0, H - 0.2, 0.4], "bulbs_warm", MID)]
     x = -(sum(WORD[c][0] for c in "VIKING") * cap + 5 * 0.42) / 2
     for c in "VIKING":
         for (ax, ay), (bx, by) in WORD[c][1]:
@@ -415,10 +414,11 @@ def decks():
             prism(0.05, ngon(0.34, 12), ["mx", "dk + 1.86", "zo - 0.18"], "shield_a", NEAR, holes=[ngon(0.18, 12)], **mast), strip(0.12, 0.12, ["(floor(j / 8) - 0.5) * lb * 1.5 + 0.26 * cos(j * 45)", "dk + 1.8 + 0.26 * sin(j * 45)", "zo - 0.135"], "bulbs_warm", NEAR, count=16, turn=[0, 0, "j * 45"])]
     # over the foot of the front stairs, which is the way in and which the way out
     front = [box(0.07, 2.42, 0.07, ["(j % 2 == 0 ? -1 : 1) * (ld - 1.3) + (j < 2 ? -1 : 1) * 0.6", 0, f"{end} + 0.05"], "arms", MID, count=4), box(1.34, 0.4, 0.06, [f"{end_} * (ld - 1.3)", 2.4, f"{end} + 0.05"], "letters", MID, count=2), strip(1.32, 0.12, [f"{end_} * (ld - 1.3)", 2.8, f"{end} + 0.066"], "bulbs_warm", MID, count=2)]
+    glyph = {**S, "N": (0.68, [[[0, 0], [0, 1]], [[0, 1], [0.68, 0]], [[0.68, 0], [0.68, 1]]])}
     for text, s in (("ENTER", 1), ("EXIT", -1)):
         cap, x = 0.22, -wide_of(text) / 2
         for c in text:
-            front += [rod(0.018, [[round((x + a) * cap, 4), round(b * cap, 4), 0] for a, b in stroke], [f"{s} * (ld - 1.3)", 2.49, f"{end} + 0.085"], "enamel_cream") for stroke in S[c][1]]
+            front += [rod(0.018, [[round((x + a) * cap, 4), round(b * cap, 4), 0] for a, b in stroke], [f"{s} * (ld - 1.3)", 2.49, f"{end} + 0.085"], "enamel_cream") for stroke in glyph[c][1]]
             x += S[c][0] + 0.3
     out = sided(out) + surf + sided(front, 1)
     leaf = dict(count=2, let=dict(eg="(j == 0 ? 1 : -1)", ex="0 - eg * (ld - 0.79)"))  # hung on the side of the deck's end
