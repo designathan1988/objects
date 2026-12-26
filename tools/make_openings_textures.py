@@ -565,6 +565,11 @@ def carved():
 
 
 def worn():
+    dressed('stone_worn', True)
+    dressed('stone_aged', False)  # the same stone in one piece, for what is carved out of a single block
+
+
+def dressed(name, joints):
     """Old dressed limestone: blocks that meet in thin joints across the grain (along u only, so that an arch shows its voussoirs and a shaft its drums), every
     block a little its own, pits, rain stains and grey lichen. For a colour of the palette to tint."""
     n, rng = 1024, np.random.default_rng(31)
@@ -572,8 +577,9 @@ def worn():
     at = np.array([0.0, 0.23, 0.52, 0.76])  # where the joints lie, in shares of the picture
     d = np.min(np.abs((u[None, :] - at[:, None] + 0.5) % 1 - 0.5), 0) * n
     wav = blur(rng.random((n, n)) - 0.5, 20) * 60
-    joint = np.exp(-((d[None, :] + wav * 0.5) / 2.6) ** 2)
-    block = np.array([0.02, -0.05, 0.05, -0.02])[np.searchsorted(at, u, "right") - 1][None, :] * np.exp(-0.0)
+    joint = np.exp(-((d[None, :] + wav * 0.08) / 2.6) ** 2)
+    joint = joint * joints
+    block = joints * np.array([0.02, -0.05, 0.05, -0.02])[np.searchsorted(at, u, "right") - 1][None, :] * np.exp(-0.0)
     fine, mid, wide = (blur(rng.random((n, n)) - 0.5, r) for r in (1.1, 7, 60))
     fine, mid, wide = (x / x.std() for x in (fine, mid, wide))
     pits = np.clip(blur(rng.random((n, n)) - 0.5, 2.2) / 0.0365 - 1.9, 0, 1.5)
@@ -589,7 +595,7 @@ def worn():
     dx, dy = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * 0.55, (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * 0.55
     v = np.dstack([-dx, dy, np.ones_like(h)])
     for tag, a in (("colour", srgb(c)), ("normal", v / np.linalg.norm(v, axis=2, keepdims=True) * 0.5 + 0.5), ("orm", np.dstack([1 - 0.5 * joint - 0.3 * np.clip(pits, 0, 1), np.full_like(h, 0.5), np.ones_like(h)]))):
-        Image.fromarray(np.uint8(np.clip(a, 0, 1) * 255 + 0.5)).save(os.path.join(OUT, f"stone_worn_{tag}.jpg"), quality=90, optimize=True)
+        Image.fromarray(np.uint8(np.clip(a, 0, 1) * 255 + 0.5)).save(os.path.join(OUT, f"{name}_{tag}.jpg"), quality=90, optimize=True)
 
 
 def band():

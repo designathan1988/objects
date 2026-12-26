@@ -625,6 +625,66 @@ null,
 "tile_m": 3.4,
 "normal": 1.0
 }
+],
+[
+"aged_limestone",
+"stone",
+"#cfc3a8",
+"stone_aged",
+0.95,
+0,
+null,
+null,
+{
+"tile_m": 1.7,
+"normal": 1.0,
+"vary": 0.12
+}
+],
+[
+"aged_sandstone",
+"stone",
+"#c4a279",
+"stone_aged",
+0.95,
+0,
+null,
+null,
+{
+"tile_m": 1.7,
+"normal": 1.0,
+"vary": 0.12
+}
+],
+[
+"aged_grey",
+"stone",
+"#a7a294",
+"stone_aged",
+0.95,
+0,
+null,
+null,
+{
+"tile_m": 1.7,
+"normal": 1.0,
+"vary": 0.12
+}
+],
+[
+"aged_red",
+"stone",
+"#a5694c",
+"stone_aged",
+0.95,
+0,
+null,
+null,
+{
+"tile_m": 1.7,
+"normal": 1.0,
+"vary": 0.12
+}
 ]
 ]
 }

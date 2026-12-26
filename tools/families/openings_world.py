@@ -63,23 +63,24 @@ def rosette_(x, y, z, r, deep, n, m="stone", let=None, when=None, lobes_=6, lv=N
     return [skin([[0, 0, -0.004], [0, 0, f"({deep}) * 0.55"], [0, 0, f"({deep}) * 0.8"], [0, 0, f"({deep}) * 0.55"]], [[f"({r})", f"({r})", f"({r})", 0.34], [f"({r}) * 0.93", f"({r}) * 0.93", f"({r}) * 0.93", 0.34], [f"({r}) * 0.6", f"({r}) * 0.6", f"({r}) * 0.6", 0.3], [f"({r}) * 0.25", f"({r}) * 0.25", f"({r}) * 0.25", 0.0]], [x, y, z], m, lv, folds=lobes_, steps=1, around=around, count=n, let=let, when=when, hide="bottom", **k), stud(f"({r}) * 0.3", x, y, f"{z} + ({deep}) * 0.45", m, n, let=let, when=when, tall=0.9, **k)]
 
 
-def crocket(x, y, z, h, w_, out, turn, n, m="stone", let=None, when=None, lv=NEAR, lobes_=False, around=8, steps=1, small=False, **k):
+def crocket(x, y, z, h, w_, out, turn, n, m="aged", let=None, when=None, lv=NEAR, lobes_=False, around=8, steps=1, small=0, **k):
     """A crocket: a leaf that grows out of the stone, thick at its root, bends away and curls over at its tip into a bud; lobes_: with a smaller leaf at each
-    side; small: fewer rings, for one that is no bigger than a hand. h: how high, w_: half its width, out: how far it stands out. It grows along y and looks to z before it is turned."""
+    side; small=2: fewer rings, for one behind or no bigger than a hand. h: how high, w_: half its width, out: how far it stands out. It grows along y and looks to z before it is turned."""
     kw = dict(let=let, when=when, hide="bottom", **k)
 
     def leaf(f, lean, n):
-        """f: its size beside the great one; lean: how far it goes to its side, in shares of the width."""
-        q = lambda a, b, s: [f"({w_}) * {num(lean * s)}", f"({h}) * {num(a * f)}", f"({out}) * {num(b * (1 if not lean else 0.8))}"]
-        r = lambda a, b: [f"({w_}) * {num(a * f)}", f"({w_}) * {num(b)}", f"({w_}) * {num(b * 0.7)}"]
-        way = [q(-0.12, -0.20, 0), q(0.26, 0.05, 0.25), q(0.60, 0.26, 0.75), q(0.88, 0.62, 1.05), q(0.93, 0.98, 1.15), q(0.74, 1.12, 1.12), q(0.62, 0.92, 1.1)]
-        rings = [r(0.62, 0.46), r(0.55, 0.32), r(0.95, 0.19), r(1.12, 0.15), r(0.80, 0.24), r(0.52, 0.30), r(0.16, 0.14)]
-        keep = (0, 2, 3, 4, 6) if small else (0, 1, 2, 3, 4, 5, 6)
-        return skin([way[e] for e in keep], [rings[e] for e in keep], [x, y, z], m, lv, turn=turn, cup=-0.38, count=n, around=around if not lean else 6, steps=steps if not lean else 1, **kw)
-    return [leaf(1.0, 0.0, n)] + ([leaf(0.70, 0.85, n), leaf(0.70, -0.85, n)] if lobes_ else [])
+        """f: its size beside the great one; lean: how far round it is turned from it, in degrees."""
+        q = lambda a, b: [0, f"({h}) * {num(a * f)}", f"({out}) * {num(b * f)}"]
+        r = lambda a, b: [f"({w_}) * {num(a * f)}", f"({w_}) * {num(b * f)}", f"({w_}) * {num(b * f * 0.7)}"]
+        # it never opens like a funnel: widest where it bends, thick all along, drawn together to a rolled point
+        way = [q(-0.12, -0.20), q(0.30, 0.04), q(0.62, 0.22), q(0.87, 0.55), q(0.94, 0.90), q(0.82, 1.14), q(0.62, 1.12), q(0.55, 0.92)]
+        rings = [r(0.70, 0.50), r(0.62, 0.40), r(0.86, 0.34), r(1.00, 0.32), r(0.90, 0.34), r(0.68, 0.34), r(0.42, 0.28), r(0.08, 0.08)]
+        keep = (0, 2, 3, 5, 7) if small == 2 else (0, 2, 3, 4, 5, 7) if lean else (0, 2, 3, 4, 5, 6, 7)
+        return skin([way[e] for e in keep], [rings[e] for e in keep], [x, y, z], m, lv, turn=[turn[0], f"({turn[1]}) + {lean}", turn[2]] if lean else turn, cup=-0.14, count=n, around=around if not lean else 6, steps=steps, **kw)
+    return [leaf(1.0, 0, n)] + ([leaf(0.80, 74, n), leaf(0.80, -74, n)] if lobes_ else [])
 
 
-def rosace(x, y, z, r, deep, petals=8, m="stone", n=1, let=None, when=None, lv=NEAR):
+def rosace(x, y, z, r, deep, petals=8, m="aged", n=1, let=None, when=None, lv=NEAR):
     """A great flower cut free of its ground: eight broad petals with a rib, their edges turned up and their tips rolled over, eight smaller ones between and
     over them, a bud in a ring of beads. It looks to the front."""
     U = (-1, -0.72, -0.34, -0.09, 0, 0.09, 0.34, 0.72, 1)
@@ -87,7 +88,7 @@ def rosace(x, y, z, r, deep, petals=8, m="stone", n=1, let=None, when=None, lv=N
     out = []
     for f, start, wide, up, shift, us in ((0.80, 0.20, 0.36, 0.78, 0.0, U), (0.46, 0.12, 0.21, 1.0, 0.5, U[::2] if False else (-1, -0.5, 0, 0.5, 1))):
         path = []
-        for v, w_, high in V:
+        for v, w_, high in V if up < 0.9 else V[:1] + V[2:]:
             for u in us:
                 edge = 0.34 * abs(u) ** 2.4 * (1 - 0.5 * v) - (0.0 if abs(u) > 0.05 else -0.13) - (0.10 if 0.05 < abs(u) < 0.2 else 0)
                 path.append([f"({r}) * {num(u * w_ * wide)}", f"({r}) * {num(start + f * v)}", f"({deep}) * {num(up * high + edge * 0.7)}"])
@@ -101,12 +102,12 @@ HUNG = lambda xh, z, open_="86": dict(id="leaf", name=two("Folhas", "Leaves"), k
 from openings_world2 import roll_ring, cusped
 A = Head("a", "w", ("pointed", "round"), n=12)
 zo = lambda o: f"(zw + 0.05 + ({o} + 1) * sd)"
-order = [["-0.5 * st", "-dep"], ["0.5 * st + 0.004", "-dep"], ["0.5 * st + 0.004", 0], ["0.4 * st", "0.05 * st"], ["0.32 * st", "-0.03 * st"], ["0.26 * st", "-hd"], ["-0.06 * st", "-hd"]] + [[f"-0.29 * st + 0.21 * st * {num(math.cos(math.radians(a)))}", f"0.21 * st * {num(math.sin(math.radians(a)))}"] for a in (0, 30, 60, 90, 120, 150, 180, 230)]
+order = [["-0.5 * st", "-dep"], ["0.5 * st + 0.004", "-dep"], ["0.5 * st + 0.004", 0], ["0.4 * st", "0.05 * st"], ["0.32 * st", "-0.03 * st"], ["0.26 * st", "-hd"], ["-0.06 * st", "-hd"]] + [[f"-0.29 * st + 0.21 * st * {num(math.cos(math.radians(a)))}", f"0.21 * st * {num(math.sin(math.radians(a)))}"] for a in (0, 32, 64, 96, 128, 160, 220)]
 garland = [["0.3 * st", "-0.06 * st"], ["0.24 * st", "0.07 * st"], ["0.11 * st", "0.12 * st"], ["-0.02 * st", "0.07 * st"], ["-0.08 * st", "-0.06 * st"]]  # the band of foliage between its two rolls
 order_far = [["-0.5 * st", "-dep"], ["0.5 * st + 0.004", "-dep"], ["0.5 * st + 0.004", 0], ["0.1 * st", "-hd * 0.5"], ["-0.12 * st", "0.15 * st"], ["-0.42 * st", "0.15 * st"], ["-0.5 * st", "-0.1 * st"]]
 nook = dict(o="floor(i / 2)", s=side, x="s * (aa + (o + 0.5) * st)", z=zo("o") + " - cr * 1.25")
 on_shaft = lambda k, ph, r, y, h, w_, out, **q: crocket(f"x + ({r}) * sin({ph})", y, f"z + ({r}) * cos({ph})", h, w_, out, [0, ph, 0], f"{k} * 2 * orders", let={"o": f"floor(i / {2 * k})", "e": f"i % {k}", "s": f"floor(i / {k}) % 2 == 0 ? -1 : 1", "x": nook["x"], "z": nook["z"]}, **q)
-gable = lambda lv, every: prism("zf - zw", [["bb", "-spring"], ["bb", "y1"], [0, "y2"]] + A.right("dd", every)[::-1] + [[A.at(0, "dd")[0], "-spring"]], [0, "spring", "(zf + zw) / 2"], "stone", lv, count=2, turn=[0, "i * 180", 0], when="crown < 2", joined=True)
+gable = lambda lv, every: prism("zf - zw", [["bb", "-spring"], ["bb", "y1"], [0, "y2"]] + A.right("dd", every)[::-1] + [[A.at(0, "dd")[0], "-spring"]], [0, "spring", "(zf + zw) / 2"], "aged", lv, count=2, turn=[0, "i * 180", 0], when="crown < 2", joined=True)
 top_of = "0"
 for k_ in range(0, 13, 2):
     x_, y_ = A.at(k_, "dd")
@@ -129,7 +130,7 @@ carved = recipe("portal_carved", "Carved portal", M + "doorways of 1.20 to 5 m b
      # capitals: a ring, a bell all covered with leaves, and three great buds that carry the corners of the abacus
      skin([[0, a, 0] for a in (0, 0.018, 0.036)], [[f"cr * {a}", f"cr * {a}"] for a in (0.98, 1.24, 1.0)], ["x", "spring - ch", "z"], "stone", NEAR, let=nook, count="2 * orders", steps=1, around=14, hide="bottom top"),
      skin([[0, a, 0] for a in ("0.03", "0.2 * cb", "0.42 * cb", "0.7 * cb", "cb + 0.002")], [[f"cr * {a}", f"cr * {a}"] for a in (1.0, 1.16, 1.12, 1.34, 1.66)], ["x", "spring - ch", "z"], "carved", NEAR, let=nook, count="2 * orders", steps=1, around=14, hide="bottom top"), cyl("cr", "ch", ["x", "spring - ch", "z"], "carved", FROM_MID, top="cr * 1.6", let=nook, count="2 * orders", hide="top bottom"),
-     on_shaft(3, "(e - 1) * 45", "cr * 1.0", "spring - ch + 0.4 * cb", "cb * 0.66", "cr * (e == 1 ? 0.42 : 0.52)", "cr * (e == 1 ? 0.6 : 0.95)", small=True, around=6),
+     on_shaft(3, "(e - 1) * 45", "cr * 1.0", "spring - ch + 0.4 * cb", "cb * 0.66", "cr * (e == 1 ? 0.42 : 0.52)", "cr * (e == 1 ? 0.6 : 0.95)", small=2, around=6),
      *[box(f"st + {a}", h_, f"sd + cr * 1.2 + {a}", ["s * (aa + (o + 0.5) * st)", f"spring - {y_}", zo("o") + " - sd / 2 + cr * 0.16"], "stone", lv, let=nook, count="2 * orders", hide="back", round=0.006, joined=True) for a, h_, y_, lv, r_ in ((0.0, 0.045, 0.09, NEAR, 0.012), (0.03, 0.05, 0.048, MID, 0.014))],
      # a garland of foliage between the rolls of every ring; or a zigzag roll
      A.sweep(garland, "spring", "carved", NEAR, "(i + 0.5) * st", 0.002, z=zo("i"), count="carve == 0 ? orders : 0"), A.sweep([garland[k] for k in (0, 2, 4)], "spring", "carved", [1, 1], "(i + 0.5) * st", 0.002, 2, z=zo("i") + " + 0.02 * st", count="carve == 0 ? orders : 0"),
@@ -137,10 +138,10 @@ carved = recipe("portal_carved", "Carved portal", M + "doorways of 1.20 to 5 m b
      # the mass they are cut in: a gable, its moulded coping with crockets, a finial, pierced circles in its field
      gable(NEAR, 1), gable([1, 1], 2), gable(FAR, 4), A.band("dd", "dd + pier * 0.6", "zf - zw", "spring", "(zf + zw) / 2", "stone", MID, "spring", 1, when="crown == 2", joined=True), A.band("dd", "dd + pier * 0.6", "zf - zw", "spring", "(zf + zw) / 2", "stone", FAR, "spring", 4, when="crown == 2"),
      A.sweep([[-0.05, -0.03], [0.07, -0.03], [0.075, 0.03], [0.045, 0.075], [0.01, 0.09], [-0.03, 0.07], [-0.045, 0.02]], "spring", "stone", NEAR, "crown == 2 ? dd + pier * 0.6 - 0.03 : dd + 0.05", down=0.05, z="zf"), rosette_(f"{side} * (ax0 + (crown == 2 ? dd + pier * 0.6 - 0.03 : dd + 0.05))", "spring - 0.11", "zf", 0.09, 0.09, 2, lobes_=5, around=20),
-     part("tube", "stone", MID, [0, "spring", "(zf + zw) / 2"], points=[["(zw - zf) / 2 - 0.1", 0.0], ["(zf - zw) / 2", -0.01], ["(zf - zw) / 2", 0.13], ["(zw - zf) / 2 + 0.03", 0.15], ["(zw - zf) / 2 - 0.05", 0.12], ["(zw - zf) / 2 - 0.09", 0.07]], path=[["bb + ce", "y1 - slope * ce", 0], [0, "y2", 0], ["-bb - ce", "y1 - slope * ce", 0]], when="crown < 2"),
-     crocket("s * bb * c_", "spring + y2 - slope * bb * c_ + 0.10", "zf - 0.05", 0.27, 0.10, 0.17, [0, "s * 62", "s * (30 - atan2(1, slope))"], "crown == 0 ? 2 * nc : 0", let=dict(c_="0.05 + 0.84 * (floor(i / 2) + 0.5) / nc", s=side), lobes_=True, around=7),
-     when_("crown == 0", [skin([[0, a, 0] for a in (-0.05, 0.1, 0.17, 0.2, 0.23, 0.42, 0.55, 0.6, 0.66)], [[a, a] for a in (0.09, 0.07, 0.06, 0.1, 0.06, 0.045, 0.075, 0.05, 0.004)], [0, "spring + y2 + 0.1", "zf - 0.12"], "stone", NEAR, steps=1, around=14), crocket("0.05 * sin(45 + 90 * i)", "spring + y2 + (i < 4 ? 0.26 : 0.46)", "zf - 0.12 + 0.05 * cos(45 + 90 * i)", "i < 4 ? 0.24 : 0.16", "i < 4 ? 0.085 : 0.062", "i < 4 ? 0.16 : 0.1", [0, "45 + 90 * i", 0], 8)]),
-     part("tube", "stone", NEAR, ["gx", "spring + gy", "zf - 0.003"], points=[[0.05, 0], [0.033, 0.042], [0, 0.06], [-0.033, 0.042], [-0.05, 0]], path=[[f"gr * {num(math.cos(math.radians(a)))}", f"gr * {num(math.sin(math.radians(a)))}", 0] for a in range(0, 361, 15)], count="crown == 0 ? 3 : crown == 1 ? 2 : 0", let=field, when="gr > 0.12"), cusped(4, "gx", "spring + gy", "gr * 0.86", 0.018, "crown == 0 ? 3 : crown == 1 ? 2 : 0", field, "gr > 0.12", z="zf + 0.02", per=7, size=1.12, edge=(-20, 90, 200), disc_=20),
+     part("tube", "stone", MID, [0, "spring", "(zf + zw) / 2"], points=[["(zw - zf) / 2 - 0.1", 0.0], ["(zf - zw) / 2", -0.01], ["(zf - zw) / 2", 0.13], ["(zw - zf) / 2 + 0.03", 0.15], ["(zw - zf) / 2 - 0.05", 0.12], ["(zw - zf) / 2 - 0.09", 0.07]], path=[[f"{g} * (bb + ce)", f"y2 + (y1 - slope * ce - y2) * {abs(g)}", 0] for g in (1, 0.95, 0.07, 0, -0.07, -0.95, -1)], when="crown < 2"),
+     crocket("s * bb * c_", "spring + y2 - slope * bb * c_ + 0.10", "zf - 0.05", 0.28, 0.095, 0.16, [0, "s * 52", "s * (30 - atan2(1, slope))"], "crown == 0 ? 2 * nc : 0", let=dict(c_="0.05 + 0.84 * (floor(i / 2) + 0.5) / nc", s=side), lobes_=True, around=8),
+     when_("crown == 0", [skin([[0, a, 0] for a in (-0.05, 0.1, 0.17, 0.2, 0.23, 0.42, 0.55, 0.6, 0.66)], [[a, a] for a in (0.09, 0.07, 0.06, 0.1, 0.06, 0.045, 0.075, 0.05, 0.004)], [0, "spring + y2 + 0.1", "zf - 0.12"], "aged", NEAR, steps=1, around=14), crocket("0.05 * sin(45 + 90 * i)", "spring + y2 + (i < 4 ? 0.26 : 0.46)", "zf - 0.12 + 0.05 * cos(45 + 90 * i)", "i < 4 ? 0.24 : 0.16", "i < 4 ? 0.085 : 0.062", "i < 4 ? 0.16 : 0.1", [0, "45 + 90 * i", 0], 8)]),
+     part("tube", "aged", NEAR, ["gx", "spring + gy", "zf - 0.003"], points=[[0.05, 0], [0.033, 0.042], [0, 0.06], [-0.033, 0.042], [-0.05, 0]], path=[[f"gr * {num(math.cos(math.radians(a)))}", f"gr * {num(math.sin(math.radians(a)))}", 0] for a in range(0, 361, 15)], count="crown == 0 ? 3 : crown == 1 ? 2 : 0", let=field, when="gr > 0.12"), cusped(4, "gx", "spring + gy", "gr * 0.86", 0.018, "crown == 0 ? 3 : crown == 1 ? 2 : 0", field, "gr > 0.12", z="zf + 0.02", per=7, size=1.12, edge=(-20, 90, 200), disc_=20),
      # under a level cornice: a row of leaves
      curl("-bb + 2 * bb * (i + 0.5) / nd", "spring + y2 - 0.2", "zf - 0.005", 0.2, 0.07, 0.13, [0, 0, 0], "crown == 1 ? nd : 0", tip=0.9),
      # the piers at both sides, a strip of foliage up their fronts, and their pinnacles
@@ -149,18 +150,19 @@ carved = recipe("portal_carved", "Carved portal", M + "doorways of 1.20 to 5 m b
          when_("relief", [box("pw2 * 0.6", f"{TOPS} - 0.32", 0.03, ["pcx", 0.4, "zf + 0.1"], "carved_strip", MID, let=PX, count=2, joined=True, hide="back", round=0.006), *[box(0.022, f"{TOPS} - 0.32", 0.04, [f"pcx + {s_} * (pw2 * 0.3 + 0.016)", 0.4, "zf + 0.1"], "stone", NEAR, let=PX, count=2, hide="back top bottom", round=0.006) for s_ in (1, -1)]]),
          # pinnacles: a square shaft with a small gable to each side, a steep pyramid with three leaves up every edge, a flower on its point
          box("pw2 * 0.86", "pw2 * 1.25", "pw2 * 0.86", ["pcx", f"{TOPS} + 0.32", "pcz"], "stone", ALL, let=PX, count=2, hide="bottom", grain="y"),
-         prism("pw2 * 0.92", [["-pw2 * 0.5", 0], ["pw2 * 0.5", 0], ["pw2 * 0.5", "pw2 * 0.10"], [0, "pw2 * 0.98"], ["-pw2 * 0.5", "pw2 * 0.10"]], ["(i < 2 ? -1 : 1) * (bb - pw2 / 2)", f"{TOPS} + 0.32 + pw2 * 0.80", "pcz"], "stone", MID, count=4, turn=[0, "90 * (i % 2)", 0], round=0.012),
+         prism("pw2 * 1.02", [["-pw2 * 0.5", 0], ["pw2 * 0.5", 0], ["pw2 * 0.5", "pw2 * 0.10"], [0, "pw2 * 0.98"], ["-pw2 * 0.5", "pw2 * 0.10"]], ["(i < 2 ? -1 : 1) * (bb - pw2 / 2)", f"{TOPS} + 0.32 + pw2 * 0.80", "pcz"], "aged", MID, count=4, turn=[0, "90 * (i % 2)", 0], round=0.012),
          prism("pw2 * 0.90", [["-pw2 * 0.24", 0], ["pw2 * 0.24", 0], ["pw2 * 0.24", "pw2 * 0.34"], ["pw2 * 0.13", "pw2 * 0.56"], [0, "pw2 * 0.68"], ["-pw2 * 0.13", "pw2 * 0.56"], ["-pw2 * 0.24", "pw2 * 0.34"]], ["(i < 2 ? -1 : 1) * (bb - pw2 / 2)", f"{TOPS} + 0.32 + pw2 * 0.10", "pcz"], "carved", NEAR, count=4, turn=[0, "90 * (i % 2)", 0]),
-         box("pw2 * 0.80", "pw2 * 2.6", "pw2 * 0.80", ["pcx", f"{TOPS} + 0.32 + pw2 * 1.2", "pcz"], "stone", ALL, let=PX, count=2, turn=[180, 0, 0], taper=0.12),
-         crocket("pcx + rr_ * sin(45 + 90 * (e % 4))", f"{TOPS} + 0.32 + pw2 * (1.2 + 2.6 * t_)", "pcz + rr_ * cos(45 + 90 * (e % 4))", "pw2 * 0.42", "pw2 * 0.13", "pw2 * 0.24", [0, "45 + 90 * (e % 4)", 0], 24, let=dict(e="i % 12", s="i < 12 ? -1 : 1", pcx="s * (bb - pw2 / 2)", t_="0.20 + 0.24 * floor(e / 4)", rr_="pw2 * 0.55 * (1 - 0.88 * t_)"), small=True, around=6),
-         crocket("(i < 8 ? -1 : 1) * (bb - pw2 / 2)", f"{TOPS} + 0.32 + pw2 * (i % 8 < 4 ? 3.62 : 3.9)", "pcz", "pw2 * (i % 8 < 4 ? 0.42 : 0.34)", "pw2 * 0.13", "pw2 * (i % 8 < 4 ? 0.26 : 0.17)", [0, "90 * i + (i % 8 < 4 ? 0 : 45)", 0], 16, small=True, around=6), stud("pw2 * 0.09", f"{side} * (bb - pw2 / 2)", f"{TOPS} + 0.32 + pw2 * 4.2", "pcz - pw2 * 0.03", "stone", 2, tall=1.2)]),
+         box("pw2 * 0.70", "pw2 * 2.6", "pw2 * 0.70", ["pcx", f"{TOPS} + 0.32 + pw2 * 1.2", "pcz"], "stone", ALL, let=PX, count=2, turn=[180, 0, 0], taper=0.12),
+         crocket("pcx + rr_ * sin(e % 2 == 0 ? 45 : -45)", f"{TOPS} + 0.32 + pw2 * (1.2 + 2.6 * t_)", "pcz + rr_ * cos(e % 2 == 0 ? 45 : -45)", "pw2 * 0.42", "pw2 * 0.12", "pw2 * 0.24", [0, "e % 2 == 0 ? 45 : -45", 0], 12, let=dict(e="i % 6", s="i < 6 ? -1 : 1", pcx="s * (bb - pw2 / 2)", t_="0.20 + 0.24 * floor(e / 2)", rr_="pw2 * 0.48 * (1 - 0.88 * t_)"), around=6),
+         crocket("pcx + rr_ * sin(e % 2 == 0 ? 135 : -135)", f"{TOPS} + 0.32 + pw2 * (1.2 + 2.6 * t_)", "pcz + rr_ * cos(e % 2 == 0 ? 135 : -135)", "pw2 * 0.42", "pw2 * 0.12", "pw2 * 0.24", [0, "e % 2 == 0 ? 135 : -135", 0], 12, let=dict(e="i % 6", s="i < 6 ? -1 : 1", pcx="s * (bb - pw2 / 2)", t_="0.20 + 0.24 * floor(e / 2)", rr_="pw2 * 0.48 * (1 - 0.88 * t_)"), small=2, around=6),
+         crocket("(i < 8 ? -1 : 1) * (bb - pw2 / 2)", f"{TOPS} + 0.32 + pw2 * (i % 8 < 4 ? 3.62 : 3.9)", "pcz", "pw2 * (i % 8 < 4 ? 0.42 : 0.34)", "pw2 * 0.13", "pw2 * (i % 8 < 4 ? 0.26 : 0.17)", [0, "90 * i + (i % 8 < 4 ? 0 : 45)", 0], 16, around=6), stud("pw2 * 0.09", f"{side} * (bb - pw2 / 2)", f"{TOPS} + 0.32 + pw2 * 4.2", "pcz - pw2 * 0.03", "aged", 2, tall=1.2)]),
      # a second band of foliage along the outer arch
      A.sweep([[0.055, -0.01], [0.045, 0.03], [0.0, 0.05], [-0.045, 0.03], [-0.055, -0.01]], "spring", "carved", NEAR, "dd + 0.18", 0.0, z="zf", when="carve == 0 && crown < 2"),
      # lintel and tympanum: a frieze of leaves, a vine that winds out from the middle
-     box("2 * aa + 0.06", "lh", 0.16, [0, "h", "zw + 0.085"], "stone", ALL, joined=True, round=0.008), A.fill("0.03", 0.1, "spring", "zw + 0.055", "stone", NEAR, down="0.01", every=1, joined=True), A.fill("0.03", 0.1, "spring", "zw + 0.055", "stone", FROM_MID, down="0.01", every=4, joined=True), box("2 * aa", 0.035, 0.05, [0, "i == 0 ? h + 0.01 : spring - 0.045", "zw + 0.175"], "stone", NEAR, count=2, hide="left right back", round=0.006),
+     box("2 * aa + 0.06", "lh", 0.16, [0, "h", "zw + 0.085"], "stone", ALL, joined=True, round=0.008), A.fill("0.03", 0.1, "spring", "zw + 0.055", "aged", NEAR, down="0.01", every=1, joined=True), A.fill("0.03", 0.1, "spring", "zw + 0.055", "aged", FROM_MID, down="0.01", every=4, joined=True), box("2 * aa", 0.035, 0.05, [0, "i == 0 ? h + 0.01 : spring - 0.045", "zw + 0.175"], "stone", NEAR, count=2, hide="left right back", round=0.006),
      when_("relief", [profile([["zw + 0.16", "h + 0.04"], ["zw + 0.21", "h + 0.052"], ["zw + 0.235", "h + lh / 2"], ["zw + 0.21", "h + lh - 0.052"], ["zw + 0.16", "h + lh - 0.04"]], "2 * aa - 0.01", [0, 0, 0], "carved_lintel", MID, joined=True, hide="left right"), A.fill(-0.045, 0.05, "spring", "zw + 0.095", "carved_field", MID, down="-0.05", every=1, joined=True),
-         *[part("tube", "stone", NEAR, [0, "spring + my", "zw + 0.118"], points=[[f"{k} * 0.034", 0], [f"{k} * 0.022", 0.034], [0, 0.046], [f"-{k} * 0.022", 0.034], [f"-{k} * 0.034", 0]], path=[[f"{f} * mr * {num(math.cos(math.radians(a)))}", f"{f} * mr * {num(math.sin(math.radians(a)))}", 0] for a in range(0, 361, 10)]) for f, k in ((1.1, 1.0),)], cyl("mr * 1.1", 0.03, [0, "spring + my - 0.015", "zw + 0.12"], "stone", MID, turn=[90, 0, 0]), rosace("0", "spring + my", "zw + 0.13", "mr * 0.97", "0.03 + 0.17 * mr"),
-         rosette_("(i == 0 ? -1 : 1) * sx_", "spring + sy_", "zw + 0.118", "mr * 0.42", "0.03 + 0.14 * mr", 2, lobes_=8, around=32), part("tube", "stone", NEAR, ["(i == 0 ? -1 : 1) * sx_", "spring + sy_", "zw + 0.118"], points=[[0.02, 0], [0, 0.03], [-0.02, 0]], path=[[f"mr * 0.46 * {num(math.cos(math.radians(a)))}", f"mr * 0.46 * {num(math.sin(math.radians(a)))}", 0] for a in range(0, 361, 15)], count=2)]),
+         *[part("tube", "aged", NEAR, [0, "spring + my", "zw + 0.118"], points=[[f"{k} * 0.034", 0], [f"{k} * 0.022", 0.034], [0, 0.046], [f"-{k} * 0.022", 0.034], [f"-{k} * 0.034", 0]], path=[[f"{f} * mr * {num(math.cos(math.radians(a)))}", f"{f} * mr * {num(math.sin(math.radians(a)))}", 0] for a in range(0, 361, 10)]) for f, k in ((1.1, 1.0),)], cyl("mr * 1.1", 0.03, [0, "spring + my - 0.015", "zw + 0.12"], "aged", MID, turn=[90, 0, 0]), rosace("0", "spring + my", "zw + 0.13", "mr * 0.97", "0.03 + 0.17 * mr"),
+         rosette_("(i == 0 ? -1 : 1) * sx_", "spring + sy_", "zw + 0.118", "mr * 0.42", "0.03 + 0.14 * mr", 2, "aged", lobes_=8, around=24), part("tube", "aged", NEAR, ["(i == 0 ? -1 : 1) * sx_", "spring + sy_", "zw + 0.118"], points=[[0.02, 0], [0, 0.03], [-0.02, 0]], path=[[f"mr * 0.46 * {num(math.cos(math.radians(a)))}", f"mr * 0.46 * {num(math.sin(math.radians(a)))}", 0] for a in range(0, 361, 15)], count=2)]),
      when_("post", [box("pw", "h", "pw * 1.2", [0, 0, "zw - 0.02"], "stone", ALL, hide="bottom", joined=True, round=0.006), box("pw * 1.35", 0.16, "pw * 1.5", [0, "h - 0.16", "zw - 0.02"], "stone", MID, round=0.006), box("pw * 1.3", 0.28, "pw * 1.45", [0, 0, "zw - 0.02"], "stone", MID, hide="bottom", round=0.006), curl("(i % 3 - 1) * pw * 0.34", "h - 0.5", "zw - 0.02 + pw * 0.6", 0.34, "pw * 0.16", "pw * 0.24", [0, 0, 0], 3, tip=0.9)]),
      # the leaves: true boards, straps that narrow to a spear, domed nails
      box(0.051, "h", "zl + 0.165 + wall / 2", [f"{side} * (aa - 0.0255)", 0, "(zl + 0.165 - wall / 2) / 2"], "leaf", MID, count="leaves ? 2 : 0", hide="top bottom", grain="y"), box(0.03, "h", 0.05, [f"{side} * (aa - 0.066)", 0, "zl + 0.068"], "leaf", MID, count="leaves ? 2 : 0", hide="top bottom", grain="y"), box("w - 0.1", 0.066, "zl + 0.165 + wall / 2", [0, "h - 0.066", "(zl + 0.165 - wall / 2) / 2"], "leaf", MID, when="leaves", hide="left right"), box("w - 0.1", 0.03, 0.05, [0, "h - 0.092", "zl + 0.068"], "leaf", MID, when="leaves", hide="left right"), box(0.12, "h", 0.03, [f"{side} * (aa + 0.055)", 0, "-wall / 2 - 0.0145"], "stone", MID, count=2, hide="bottom"), box("2 * aa + 0.23", 0.12, 0.03, [0, "h - 0.005", "-wall / 2 - 0.0145"], "stone", MID),
@@ -170,14 +172,16 @@ carved = recipe("portal_carved", "Carved portal", M + "doorways of 1.20 to 5 m b
      part("tube", "iron", NEAR, ["(i == 0 ? -1 : 1) * 0.12", 1.1, "zl + 0.06"], points=[[0.009, -0.006], [0, 0.01], [-0.009, -0.006]], path=[[num(0.075 * math.cos(math.radians(a))), num(-0.07 + 0.075 * math.sin(math.radians(a))), num(0.004 - 0.008 * math.sin(math.radians(a)))] for a in range(0, 361, 24)], count="leaves ? 2 : 0", moves="leaf"), skin([[0, 0, 0], [0, 0, 0.012], [0, 0, 0.03]], [[0.055, 0.055], [0.046, 0.046], [0.012, 0.012]], ["(i == 0 ? -1 : 1) * 0.12", 1.1, "zl + 0.036"], "iron", NEAR, count="leaves ? 2 : 0", steps=1, around=16, hide="bottom", moves="leaf")],
     {"zw": "wall / 2", "st": "clamp(w * 0.13, 0.22, 0.46)", "sd": "clamp(w * 0.1, 0.18, 0.38)", "cr": "min(st * 0.3, sd * 0.4)", "ch": "clamp(st * 1.45, 0.3, 0.62)", "cb": "ch - 0.09", "hd": "carve == 1 ? 0.001 : 0.1 * st", "lh": "clamp(w * 0.15, 0.26, 0.6)", "spring": "h + lh", **A.let, "dd": "orders * st", "pier": "clamp(w * 0.22, 0.38, 0.95)", "bb": "aa + dd + pier", "zf": zo("orders - 1"), "pw2": "pier * 0.7", "pcz": "zf + 0.09 - pw2 / 2", "slope": "crown == 0 ? 1.25 : 0", "y2": f"{top_of} + (crown == 0 ? 0.3 : 0.32)", "y1": "y2 - slope * bb",
      "ce": "crown == 0 ? -pw2 / 2 : 0.06", "gm": "ar + dd + (y2 - ar - dd) * 0.48", "gr": "crown == 0 ? min((y2 - ar - dd) * 0.155, 0.6) : min(pier * 0.8 + dd * 0.12, 0.6)",
-     "nc": "max(3, round(bb * 1.6 / 0.58))", "nd": "max(5, round(2 * bb / 0.26))", "mr": "min(0.3 * ar, 0.34 * aa)", "my": "min(1.25 * mr + 0.03, 0.46 * ar)", "sx_": "0.66 * aa", "sy_": "0.46 * mr + 0.07", "pw": "clamp(w * 0.12, 0.2, 0.45)", "zl": "-wall / 2 + 0.07", "lw": "aa - 0.056", "nb": "max(3, min(16, round(lw / 0.2)))"},
+     "nc": "max(3, round(bb * 1.6 / 0.66))", "nd": "max(5, round(2 * bb / 0.26))", "mr": "min(0.3 * ar, 0.34 * aa)", "my": "min(1.25 * mr + 0.03, 0.46 * ar)", "sx_": "0.66 * aa", "sy_": "0.46 * mr + 0.07", "pw": "clamp(w * 0.12, 0.2, 0.45)", "zl": "-wall / 2 + 0.07", "lw": "aa - 0.056", "nb": "max(3, min(16, round(lw / 0.2)))"},
     cut=dict(w="w", h="h"), clear=dict(front=2, back="w / 2"), over="max(0.95, sd * (orders + 0.5))", loose=True, moving=[HUNG("aa - 0.052", "zl - 0.036")], anchors=STAND(), facts=[fact("clear", "Vão livre", "Clear opening", "w - (leaves ? 0.1 : 0) - (post ? pw : 0)", "m"), fact("height", "Altura do portal", "Height of the portal", "spring + (crown == 2 ? ar + dd : y2)", "m")])
 
 
 # ------------------------------------------------------------------ the iwan, from the mosque of Isfahan: a tiled frame, a turquoise cable along the arch, and behind it a half vault of hanging cells under a shell
 HUES = ("limestone", "sandstone", "grey", "red")
 for p_ in carved["parts"]:  # one stone for all of it; the picture of the carving in three sizes, so that a leaf is about a twelfth of the field it fills
-    if p_["material"] == "stone":
+    if p_["material"] == "aged":
+        p_.update(material=[f"aged_{h_}" for h_ in HUES], pick="hue")
+    elif p_["material"] == "stone":
         p_.update(material=[f"worn_{h_}" for h_ in HUES], pick="hue")
     elif p_["material"] == "carved":
         p_.update(material=[f"carved_{h_}" for h_ in HUES], pick="hue")

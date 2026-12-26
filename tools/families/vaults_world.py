@@ -63,7 +63,7 @@ def sheets(levels, shares):
             a_, b_, r_ = (f"({q}{more})" if more else q for q in (a, b, "ri"))
             net = [[times(a_, -s * v), f"spring + {times(r_, math.sqrt(max(0, 1 - (s * v) ** 2)))} - {times('sag', 1 - v)}", f"{num(v)} * {b_}" + (" + off + lap" if v == 1 and not more else " + lap" if v == 1 else "")] for v in shares for s in (-1, -0.72, 0, 0.72, 1)]
             for mat, c in ((m, None),) if m else (("web", "webs == 0"), ("courses", "webs == 1")):
-                out.append(shell(5, net, "tw" if not more else 0.02, ["-gx + px * (b % nx + 0.5)", 0, "-gz + pz * (floor(b / nx) + 0.5)"], mat, levels, let=dict(b="floor(i / 2)"), count="2 * nx * nz", turn=[0, f"{90 * f} + 180 * (i % 2)", 0], hide=h + " left right top" + ("" if h == "back" else " bottom"), steps=1, when=c))
+                out.append(shell(5, net, "tw" if not more else 0.02, ["-gx + px * (b % nx + 0.5)", 0, "-gz + pz * (floor(b / nx) + 0.5)"], mat, levels, let=dict(b="floor(i / 2)"), count="2 * nx * nz", turn=[0, f"{90 * f} + 180 * (i % 2)", 0], hide=h + " left right top" + ("" if h == "back" and levels != FAR else " bottom"), steps=1, when=c))
     return out
 
 
@@ -211,13 +211,13 @@ class Arc:
     def __init__(self, p, x, z, x1, z1, rise, half=False):
         self.p, self.x, self.z, self.flipped = p, x, z, False
         self.let = {f"{p}c": f"sqrt(({x1} - ({x})) * ({x1} - ({x})) + ({z1} - ({z})) * ({z1} - ({z})))", f"{p}u": f"({x1} - ({x})) / {p}c", f"{p}w": f"({z1} - ({z})) / {p}c", f"{p}h": rise,
-                    f"{p}r": f"({p}c * {p}c + {p}h * {p}h) / (2 * {p}c)", f"{p}e": f"atan2({p}h, {p}r - {p}c)", **{f"{p}{f}{str(k).replace('.', '')}": f"{g}({p}e * {k / 4})" for k in ((1, 2, 3, 3.5) if half else (1, 2, 3)) for f, g in (("k", "cos"), ("s", "sin"))}}
+                    f"{p}r": f"({p}c * {p}c + {p}h * {p}h) / (2 * {p}c)", f"{p}e": f"atan2({p}h, {p}r - {p}c)", f"{p}f": f"min({p}r / {p}h, 1.7)", **{f"{p}{f}{str(k).replace('.', '')}": f"{g}({p}e * {k / 4})" for k in ((1, 2, 3, 3.5) if half else (1, 2, 3)) for f, g in (("k", "cos"), ("s", "sin"))}}
 
     def out(self, k, b="0"):
         """How far along, and how high above the springing."""
         r = f"{self.p}r" if b in ("0", 0) else f"({self.p}r + {b})"
         if k == 4:
-            return f"{self.p}c", f"{self.p}h" if b in ("0", 0) else f"sqrt(pow({r}, 2) - pow({self.p}r - {self.p}c, 2))"
+            return f"{self.p}c", f"{self.p}h" if b in ("0", 0) else f"{self.p}h + ({b}) * {self.p}f"
         if k == 0:
             return ("0", "0") if b in ("0", 0) else (f"-1 * ({b})", "0")
         n = str(k).replace(".", "")
@@ -255,7 +255,8 @@ def between(*arcs, levels, count, at, turn, rows=(4, 3, 2, 1, 0), above=False, *
     """A web that hangs from arc to arc: rows from the ridge down to the springing, the stones in courses from rib to rib. The arcs are named so that its front looks down.
     `above`: its back, in rough mortar, a web's thickness farther out: there two webs meet on the ridge without a gap."""
     arcs = arcs[::-1] if arcs[0].flipped else arcs
-    return shell(len(arcs), [q.at(r, "0", "(tw - 0.02)" if above else "0") for r in rows for q in arcs], 0.02 if above else "tw", at, "mortar_rough" if above else "web", levels, count=count, turn=turn, hide="front top bottom left right" if above else "back top left right", **k)
+    crown = lambda q: [x if n != 1 else f"{x} + 1.12 * (tw - 0.02)" for n, x in enumerate(q.at(4))]  # one height for all, or a crack opens where they meet
+    return shell(len(arcs), [(crown(q) if r == 4 else q.at(r, "0", "(tw - 0.02)")) if above else q.at(r) for r in rows for q in arcs], 0.02 if above else "tw", at, "mortar_rough" if above else "web", levels, count=count, turn=turn, hide="front top bottom left right" if above else "back top left right", **k)
 
 
 def crocket(m, levels, h, r, out, wide, at, yaw, count, let, **k):
@@ -383,7 +384,7 @@ def rib_backs():
 
 def bosses():
     """Where ribs cross: a moulded ring round a bud, among eight broad leaves."""
-    x, y, z = "0", "spring + (form == 1 ? min(under, sqrt((mr - bd) * (mr - bd) - (mr - mc) * (mr - mc))) : under)", "-gz + 2 * lz * (i + 0.5)"
+    x, y, z = "0", "spring + (form == 1 ? min(under, hc - bd * mf) : under)", "-gz + 2 * lz * (i + 0.5)"
     leaf = dict(o="floor(i / 8)")
     body = [[0, -0.34], [0.2, -0.32], [0.33, -0.2], [0.42, -0.13], [0.56, -0.24], [0.74, -0.22], [0.86, -0.06], [0.84, 0.5]]
     return [skin([[0, f"{num(b)} * bd", 0] for _, b in body], [[f"{num(max(a, 0.03))} * bd"] * 2 for a, _ in body], [x, y, z], "stone", NEAR, steps=1, around=18, count="nv"),
@@ -392,17 +393,17 @@ def bosses():
 
 
 rib_let = dict(
-    bt="rib", bd="0.62 * rib", bw="0.5 * rib", bs="0.44 * rib", tw="clamp(0.02 * w, 0.12, 0.25)", wt="max(0.2, 0.42 * bt)", gx="w / 2 - wt", gz="d / 2 - 1.12 * bt",
+    bt="stand < 2 ? max(rib, 0.022 * h) : rib", bd="0.62 * bt", bw="0.5 * bt", bs="0.44 * bt", tw="clamp(0.02 * w, 0.12, 0.25)", wt="max(0.42 * bt, 1.35 * tw)", gx="w / 2 - wt", gz="d / 2 - 1.12 * bt",
     nv="max(1, round(2 * gz / (form == 1 ? 2 * bay : bay)))", lz="gz / nv", zw="form == 1 ? lz / 2 : 0",
     hc="tall * sqrt(gx * gx + pow(lz - 0.4 * bt, 2))", ha="max(0.955 * hc, max(gx, lz) * 1.002)", low="hc + 1.4 * tw + 0.02", spring="stand == 2 ? 0.28 * bt : max(h - low, 1.5 + bt)",
-    ns="form == 1 ? 2 * nv : nv", hk="1.05 * bt", **AR.let, **DI.let, under="sqrt((dr - bd) * (dr - bd) - (dr - dc) * (dr - dc))", **WA.let, **MI.let, **WB.let, **QA.let, **QW.let, **QM.let)
+    ns="form == 1 ? 2 * nv : nv", hk="1.05 * bt", **AR.let, **DI.let, under="hc - bd * df", **WA.let, **MI.let, **WB.let, **QA.let, **QW.let, **QM.let)
 
 vault_rib = recipe("vault_rib", "Rib vault", M + "naves of 6 to 15 m between the walls, aisles of 4 to 7 m, bays of 4 to 8 m; ribs across of 30 to 80 cm, diagonal ones a third thinner, webs of 12 to 30 cm; springing 4 to 25 m above the floor",
     ["w", "spring + low", "d"],
-    [length("w", "Vão da nave", "Span of the nave", 7, 4, 16, "x"), length("d", "Comprimento", "Length", 9, 4, 60, "z"), length("h", "Altura", "Height", 9, 5, 36, "y", when="stand < 2"), length("bay", "Distância entre apoios", "Distance between supports", 4, 2.6, 9, step=0.05), ratio("tall", "Ponta dos arcos", "Point of the arches", 1.2, 1, 1.5),
+    [length("w", "Vão da nave", "Span of the nave", 7, 4, 16, "x"), length("d", "Comprimento", "Length", 9, 4, 60, "z"), length("h", "Altura", "Height", 9, 5, 36, "y", when="stand < 2"), length("bay", "Distância entre apoios", "Distance between supports", 4, 2.6, 9, step=0.05), ratio("tall", "Ponta dos arcos", "Point of the arches", 1.3, 1, 1.5),
      length("rib", "Largura dos arcos", "Width of the arches", 0.42, 0.26, 0.9), choice("form", "Desenho", "Pattern", "four", ("four", "Quatro panos", "Four parts"), ("six", "Seis panos", "Six parts"), ("star", "Estrela", "Star")),
      choice("stand", "Apoio", "Stands on", "shafts", ("shafts", "Feixes de colunas", "Clusters of shafts"), ("corbels", "Mísulas na parede", "Corbels on the wall"), ("none", "Nada: para as suas paredes", "Nothing: for your own walls")), switch("lamp", "Luzes sobre os capitéis", "Lights on the capitals", False),
      WEB("vault_stone_grey"), STONE("rib_stone_grey", "Nervuras e colunas", "Ribs and shafts"), stuff("carving", "Pedra entalhada", "Carved stone", "carved_grey", "carved stone", "stand < 2")],
-    [rib_parts(), supports(), rib_backs(), bosses(), spots()], rib_let, over=0.05, loose=True, lights=[dict(at=["(i % 2 == 0 ? 1 : -1) * (gx - 1.25 * bt)", "spring + 0.3", LIT["at"][2]], lumens="2400 * max(1, gx * lz / 7)", kelvin=4300, count=LIT["count"], when="lamp")], facts=[fact("bays", "Tramos", "Bays", "nv"), fact("spring", "Altura do nascimento", "Height of the springing", "spring", "m")])
+    [rib_parts(), supports(), rib_backs(), bosses(), spots()], rib_let, over=0.05, loose=True, lights=[dict(at=["(i % 2 == 0 ? 1 : -1) * (gx - 1.7 * bt)", "spring + 0.35", LIT["at"][2]], lumens="2900 * max(1, gx * lz / 7)", kelvin=5000, count=LIT["count"], when="lamp")], facts=[fact("bays", "Tramos", "Bays", "nv"), fact("spring", "Altura do nascimento", "Height of the springing", "spring", "m")])
 
 save(vault_groin, vault_rib)
