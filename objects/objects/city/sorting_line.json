@@ -35,7 +35,7 @@
   {"id": "nr_", "is": "round((xe - xk) / 0.9)"},
   {"id": "pb_", "is": "(xe - xk + 0.02) / nr_"},
   {"id": "nu", "is": "floor((ls - 0.4) / pb_)"},
-  {"id": "nl", "is": "ns > 4 ? 2 : 14"},
+  {"id": "nl", "is": "ns > 4 ? 1 : 14"},
   {"id": "per_", "is": "ns > 4 ? 3 : 8"},
   {"id": "fl", "is": "ns > 4 ? 1 : 5"}
  ],

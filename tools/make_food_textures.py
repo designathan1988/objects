@@ -142,7 +142,7 @@ DRAW = dict(
     cucumbers=lambda: lumps("food_cucumbers", "0f1c0a", 62, (0.08, 0.021), ("2f5a22", "274d1e", "3a6a28"), paint=cucumber, turn=(0.0, 0.3), square=2.7, strength=0.4, rough=0.32),
     carrots=lambda: lumps("food_carrots", "3c1804", 80, (0.085, 0.014), ("dd6a14", "e27a20", "d25c0e"), paint=carrot, turn=(0.0, 0.2), square=1.7, strength=0.4, rough=0.5),
     potatoes=lambda: lumps("food_potatoes", "3a2a16", 80, (0.042, 0.03), ("c09a60", "b18a50", "cba872", "a67e48"), ragged=0.1, square=2.3, strength=0.4, rough=0.85, folds=4),
-    popcorn=lambda: lumps("food_popcorn", "e6dbb8", 330, (0.0135, 0.0115), ("fffbef", "faf4e2", "fffdf5", "f6ebc6"), ragged=0.8, square=1.8, strength=0.3, rough=0.85, folds=5, light=0.8),
+    popcorn=lambda: lumps("food_popcorn", "e9dcb4", 1000, (0.0074, 0.0066), ("fffbef", "fbf5e4", "fffdf6", "fdf8ea", "fff9e8", "f7efd8", "eccf86"), ragged=0.28, square=2.0, strength=0.5, rough=0.85, folds=3, layers=3, light=0.74),
     mince=lambda: lumps("food_mince", "6e1a1a", 1500, (0.012, 0.0032), ("a83232", "b84a44", "8f2426", "c86a60", "dba090"), square=2.6, strength=0.45, rough=0.35, folds=0.5, light=0.8),
     cubes=lambda: lumps("food_cubes", "4a1012", 170, (0.018, 0.016), ("8f2528", "a03032", "7f1d22", "b5605a"), square=5, strength=0.35, rough=0.33, ragged=0.12),
     rice=lambda: lumps("food_rice_heap", "f0eadb", 1900, (0.0064, 0.0024), ("f4f0e4", "ece6d6", "faf7ee"), strength=0.5, rough=0.6, folds=0.2, light=0.6),

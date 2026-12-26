@@ -26,7 +26,7 @@
   {"id": "ht", "is": "0.55"},
   {"id": "np", "is": "clamp(round(h / 3.6), 5, 8)"},
   {"id": "rp", "is": "1.55"},
-  {"id": "nr", "is": "min(plats > 2 ? 22 : 52, floor((h - 2) / 0.36))"},
+  {"id": "nr", "is": "min(plats > 2 ? 16 : 52, floor((h - 2) / 0.36))"},
   {"id": "nc", "is": "min(12, max(2, round((h - 3.8) / 1.5)))"}
  ],
  "parts": [
