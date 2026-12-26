@@ -101,5 +101,14 @@
  ["sea_sand_2", "none", "#5cb9de", "sea_ground", 0.95, 0, null, null, {"tile_m": 2.4, "glow": 0.26}],
  ["sea_sand_3", "none", "#47a7e0", "sea_ground", 0.95, 0, null, null, {"tile_m": 2.4, "glow": 0.34}],
  ["rock_deep", "none", "#2a5c92", "rock", 0.95, 0, null, null, {"tile_m": 2.0, "glow": 0.3}],
- ["reef_far", "none", "#5f93c8", "coral_polyp", 0.9, 0, null, null, {"tile_m": 1.0, "glow": 0.26}]
+ ["reef_far", "none", "#5f93c8", "coral_polyp", 0.9, 0, null, null, {"tile_m": 1.0, "glow": 0.26}],
+ ["mahogany_polish", "wood", "#5a2915", "wood_walnut", 0.16, 0, "wood", ["Mogno polido", "Polished mahogany"], {"tile_m": 1.8, "coat": 0.7, "detail": 0.75}],
+ ["leather_oxblood", "fibre", "#651d1c", "paint_rolled", 0.42, 0, "leather", ["Couro bordô", "Oxblood leather"], {"tile_m": 0.45}],
+ ["leather_seam", "none", "#3a0f0f", null, 0.7, 0],
+ ["carpet_crimson", "fibre", "#96121f", "carpet", 0.98, 0, "carpet", ["Lã carmesim", "Crimson wool"], {"tile_m": 0.8}],
+ ["rug_red", "fibre", "#6d0f1b", "carpet", 0.98, 0, null, null, {"tile_m": 0.8}],
+ ["rug_gold", "fibre", "#b98d45", "carpet", 0.98, 0, null, null, {"tile_m": 0.8}],
+ ["cloth_violet", "plaster", "#4a469c", "cloth_weave", 0.92, 0, "fabric", ["Azul-violeta", "Violet blue"], {"tile_m": 0.3, "sheen": 0.5}],
+ ["glass_green_", "glass", "#2f7d4f", null, 0.08, 0, null, null, {"alpha": 0.75}],
+ ["paper_plain_", "none", "#e9e5d8", null, 0.9, 0]
 ]}

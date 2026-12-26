@@ -417,8 +417,8 @@ def rib_backs(ar, wa, wb, mi, di, ow, od, rise, base, round_=False, plain="web")
     for pts, c in ((whole, "!mid"), (wall_ + [[f"0.97 * {mi.back(low)}", "0"]], "mid")) if mi else ((whole, None),):
         out.append(prism(0.12, [[f"-1 * ({x})", y] for x, y in pts], where, "mortar_rough", MID, let=lid, count=n, turn=[-90, "side > 0 ? 0 : 180", 0], when=c))
     if round_:  # and from far a plain one, as wide as the coarse trumpets are at that height
-        r_ = lambda q: f"({low} < fh * {q.p}s2 ? {low} / (fh * {q.p}s2) * fa * (1 - {q.p}k2) : fa * (1 - {q.p}k2) + ({low} - fh * {q.p}s2) / max({q.p}h - fh * {q.p}s2, 0.001) * ({q.p}c - fa * (1 - {q.p}k2)))"
-        far_ = lambda on_, way: [f"{on_} ? 0.9 * {r_(di)} * gx / {di.p}c : {r_(ar)}", f"{way} * ({on_} ? 0.9 * {r_(di)} * lz / {di.p}c : 0.25 * bt)"]
+        r_ = lambda q: f"({low} < 0.57 * fh ? 1.12 : 0.97) * {ar.back(low)}"
+        far_ = lambda on_, way: [f"{on_} ? {r_(di)} * gx / {di.p}c : {r_(ar)}", f"{way} * ({on_} ? {r_(di)} * lz / {di.p}c : 0.25 * bt)"]
         side_ = lambda on_, way: ["0.02 - wt", f"{way} * ({on_} ? {r_(wa)} : {edge_})"]
         out.append(prism(0.12, [[f"-1 * ({x})", y] for x, y in [side_("bk", -1), side_("fw", 1), far_("fw", 1), [r_(ar), "0"], far_("bk", -1)]], where, "mortar_rough", FAR, let=lid, count=n, turn=[-90, "side > 0 ? 0 : 180", 0]))
     return out
@@ -724,7 +724,18 @@ def fan_webs():
                         lay.append([f"{across} * {'' if mirrored else '-1 * '}tq{j} / 90", f"({f} / de - {lo}) * {num(up / (hi - lo))}"])
                 out.append(shell(len(ways), net, "tw", bay["at"], "web", levels, count=bay["count"], turn=bay["turn"], steps=1, hide="back top bottom left right", points=lay))
     whole = lambda levels, lines, **k: [between(*(q.mirror() if m else q for q in part_), levels=levels, above=True, skin_=0.004, **{**bay, "at": [0, 0, bay["at"][2]]}, **k) for part_ in lines for m in (False, True)]
-    return [out, whole(NEAR, (FAN[:4], FAN[3:]), steps=2), whole([1, 1], (FAN[:4], FAN[3:]), steps=1), whole(FAR, ((FAN[0], FAN[3]), (FAN[3], FAN[6])), steps=1, rows=(4, 2, 0))]
+    # from far the back follows the coarse trumpets, a web's thickness behind them
+    low = lambda r, j: f"min({r} * de, eq{j})"
+    for mirrored in (False, True):
+        ways, net = (WAYS, 6, 0) if mirrored else (0, 6, WAYS), []
+        for r in range(5):
+            for j in ways:
+                f = ("0", low(0.4, j), low(0.6, j), f"(0.5 * {low(0.6, j)} + 0.5 * eq{j})", f"eq{j}")[r]
+                far, y = ("-1 * tw", "0") if r == 0 else (f"gq{j}", f"fh * sin({f}) + tw * min(1 / sin({f}), 1.7)") if r == 4 else (f"(fa * (1 - cos({f})) - tw * cos({f}))", f"fh * sin({f}) + tw * sin({f})")
+                z = f"lz - {far} * sq{j}"
+                net.append([f"gx - {far} * cq{j}", y, f"-1 * ({z})" if mirrored else z])
+        out.append(shell(3, net, 0.004, bay["at"], "mortar_rough", FAR, count=bay["count"], turn=bay["turn"], steps=1, hide="back top bottom left right"))
+    return [out, whole(NEAR, (FAN[:4], FAN[3:]), steps=2), whole([1, 1], (FAN[:4], FAN[3:]), steps=1)]
 
 
 def fan_ribs():
@@ -779,7 +790,7 @@ vault_fan = recipe("vault_fan", "Fan vault", M + "chapels and cloisters of 4 to 
      stuff("web", "Painéis", "Panels", "fan_panel", "tracery"), stuff("ribs_", "Nervuras", "Ribs", "fan_stone_fine", "stone"), STONE("fan_stone_light", "Arcos e colunas", "Arches and shafts"), stuff("carving", "Pedra entalhada", "Carved stone", "carved_fan", "carved stone", "stand < 2")],
     [fan_webs(), fan_ribs(), supports(), rib_backs(FAN[0], FAN[6], None, None, FAN[3], "0", "0", "wh", "0.02 * bt", True, "stone"), great_boss(), lamps_up(LIT["at"], LIT["count"])],
     dict(form="0", bt="stand < 2 ? max(rib, 0.02 * h) : rib", bw="0.62 * bt", tw="clamp(0.018 * w, 0.12, 0.22)", wt="max(0.42 * bt, 1.35 * tw)", gx="w / 2 - wt", gz="d / 2 - 1.12 * bt", big="max(bay, 2 * gz / 3.4)", nv="max(1, round(2 * gz / big))", ns="nv", lz="gz / nv", hk="1.05 * bt", nr="ribs", br="clamp(0.0075 * w + 0.014, 0.045, 0.12)", bb="0.035 * w + 0.12",
-         fa="1.05 * sqrt(gx * gx + lz * lz)", fh="tall * fa / 1.05", **TILES, **{k: v for q in FAN for k, v in q.let.items()}, na_="clamp(round(1.06 * sqrt(ac * ac + ah * ah) / 0.36), 7, 18)", nw_="clamp(round(1.06 * sqrt(wc * wc + wh * wh) / 0.36), 5, 14)", low="dh + 1.4 * tw + 0.02", spring="stand == 2 ? 0.28 * bt : max(h - low, stand == 1 ? 3.6 * bt : 1.5 + bt)"),
+         fa="1.05 * sqrt(gx * gx + lz * lz)", fh="tall * fa / 1.05", **TILES, **{k: v for q in FAN for k, v in q.let.items()}, na_="clamp(round(1.06 * sqrt(ac * ac + ah * ah) / 0.36), 7, 18)", nw_="clamp(round(1.06 * sqrt(wc * wc + wh * wh) / 0.36), 5, 14)", low="dh + 1.4 * tw + 0.02", spring="stand == 2 ? max(0.28 * bt, 1.1 * br) : max(h - low, stand == 1 ? 3.6 * bt : 1.5 + bt)"),
     over=0.05, loose=True, lights=[dict(at=["(i % 2 == 0 ? 1 : -1) * (gx - 1.7 * bt)", "spring + 0.35", LIT["at"][2]], lumens="1250 * max(1, gx * lz / 7)", kelvin=5700, count=LIT["count"], when="lamp")], facts=[fact("bays", "Tramos", "Bays", "nv"), fact("spring", "Altura do nascimento", "Height of the springing", "spring", "m")])
 
 

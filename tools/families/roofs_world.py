@@ -841,11 +841,13 @@ def thai_rows(which):
 
 
 # the board of a gable: straight above, then it winds like a serpent; below each slope it rears up in flames
-# A serpent of even width, in shares of `fl`: (along the slope, up from its line, half the width). On the upper slope it runs straight, lets its tail hang, and goes on beside it in a wave.
-TAIL = [(0, -0.1, 0.1), (1.42, -0.1, 0.1), (1.66, -0.13, 0.1), (1.81, -0.24, 0.095), (1.86, -0.4, 0.085), (1.9, -0.54, 0.075), (2.0, -0.62, 0.06), (2.1, -0.6, 0.03)]
-WAVE = [(1.97, -0.27, 0.05), (2.04, -0.15, 0.08), (2.17, -0.1, 0.095), (2.3, -0.18, 0.1), (2.37, -0.33, 0.1), (2.49, -0.44, 0.1), (2.64, -0.4, 0.1), (2.73, -0.27, 0.095), (2.86, -0.18, 0.095), (2.99, -0.26, 0.1), (3.07, -0.4, 0.1), (3.2, -0.48, 0.1), (3.36, -0.43, 0.095), (3.45, -0.32, 0.09)]
-SHORT = [(0, -0.1, 0.095), (0.2, -0.1, 0.095), (0.35, -0.18, 0.095), (0.41, -0.33, 0.095), (0.52, -0.43, 0.095), (0.66, -0.38, 0.095), (0.74, -0.25, 0.09), (0.86, -0.17, 0.09), (0.99, -0.24, 0.095), (1.07, -0.37, 0.095), (1.19, -0.42, 0.09), (1.3, -0.32, 0.085)]
-UPPER, LOWER = 3.45, 1.3  # how long those slopes are
+# The gilded board, in shares of `fl`: (along the slope, up from its line, half the width). A flat band, broad on the flanks of each wave and narrow at the turns: on the upper slope it runs
+# straight and lets its tail hang in a round hook, then two waves follow, each from a block of its own; on the lower slopes a short tail and one wave.
+TAIL = [(0, -0.12, 0.1), (1.15, -0.12, 0.11), (1.38, -0.15, 0.12), (1.56, -0.26, 0.13), (1.69, -0.4, 0.12), (1.8, -0.52, 0.1), (1.92, -0.585, 0.085), (2.03, -0.57, 0.065), (2.09, -0.5, 0.035)]
+SHORT = [(0, -0.12, 0.1), (0.2, -0.12, 0.105), (0.34, -0.2, 0.115), (0.42, -0.33, 0.11), (0.5, -0.44, 0.09), (0.6, -0.47, 0.065), (0.66, -0.41, 0.035)]
+WAVE = [(0, -0.33, 0.085), (0.07, -0.2, 0.09), (0.16, -0.07, 0.1), (0.29, -0.05, 0.11), (0.4, -0.16, 0.13), (0.49, -0.32, 0.135), (0.6, -0.43, 0.12), (0.72, -0.43, 0.105), (0.8, -0.35, 0.095)]
+UPPER, LOWER, FINS_TO = 3.45, 1.3, 0.2  # how long those slopes are, and the straight line up to which the fins reach
+UPPER_WAVES, LOWER_WAVES, FIN = (1.8, 2.6), (0.5,), 0.086  # where the waves begin; how far apart the fins stand
 
 
 def rounded(line, many):
@@ -866,13 +868,15 @@ def rounded(line, many):
     return [fine[k] for k in kept]
 
 
-WINDS = {**EACH, "wd_": "kl == 0 ? fl : clamp((stepy * cos(lean) - 0.04) / 0.6, 0.35, fl)"}  # the inner ones wind only as deep as the step down to the roof under them allows
+wave_at = lambda u0: [(u0 + u, v, half) for u, v, half in WAVE]
+# The inner boards are as deep as the outer one: they are lifted (`dv_`) until their hooks hang just over the tiles of the next roof. `a0_`: where the two boards of a gable meet at the ridge.
+WINDS = {**EACH, "dv_": "kl == 0 ? 0 : max(0, 0.63 * fl - stepy * cos(lean) + 0.03)", "a0_": "j == 0 ? (0.12 * fl - dv_) * sin(lean) / cos(lean) : 0"}
 either = lambda a, b: str(a) if a == b else f"(e_ > 0 ? {b} : {a})"  # noqa: E731  seen from outside the points run down the slope at one end of the roof and up it at the other
 
 
 def from_outside(rows, long):
-    """Rows of (along, up, out) in shares of `fl`, each with whether it stands above the roof, as points of a surface whose front looks outwards at both ends."""
-    return [on_gable(f"0.02 + {either(round(p[2], 3), round(o[2], 3))}", f"lg * {either(round(p[0] / long, 4), round(o[0] / long, 4))}", f"{either(round(p[1], 3), round(o[1], 3))} * {'fl' if upright else 'wd_'}") for row, upright in rows for p, o in zip(row, row[::-1])]
+    """Rows of (along, up, out) in shares of `fl`, as points of a surface whose front looks outwards at both ends."""
+    return [on_gable(f"0.02 + {either(round(p[2], 3), round(o[2], 3))}", f"a0_ + (lg - a0_) * {either(round(p[0] / long, 4), round(o[0] / long, 4))}", f"dv_ + {either(round(p[1], 3), round(o[1], 3))} * fl") for row in rows for p, o in zip(row, row[::-1])]
 
 
 def serpent(line, long, when):
@@ -881,29 +885,41 @@ def serpent(line, long, when):
         (u0, v0, _), (u1, v1, _) = line[max(n_ - 1, 0)], line[min(n_ + 1, len(line) - 1)]
         far = math.hypot(u1 - u0, v1 - v0)
         side.append((-(v1 - v0) / far * half, (u1 - u0) / far * half))
-    rows = [([(u + k * a, v + k * b, out) for (u, v, _), (a, b) in zip(line, side)], False) for k, out in ((-1, 0.03), (-0.45, 0.075), (0.45, 0.075), (1, 0.03))]
-    return shell(len(line), from_outside(rows, long), 0.06, [0, 0, 0], "gold", NEAR, let=WINDS, turn=TURNED, count=PIECES, when=when, steps=1, hide=["back"])
+    rows = [[(u + k * a, v + k * b, out) for (u, v, _), (a, b) in zip(line, side)] for k, out in ((-1, 0.04), (-0.88, 0.105), (-0.62, 0.062), (0.62, 0.062), (0.88, 0.105), (1, 0.04))]  # flat, with a raised edge
+    return shell(len(line), from_outside(rows, long), 0.07, [0, 0, 0], "gold", NEAR, let=WINDS, turn=TURNED, count=PIECES, when=when, steps=1, hide=["back"])
 
 
-def comb_of(lines, long, first, last, many, when):
-    """Slats that stand close, from the serpent up to one straight line, and lean up the slope; `many` of them between `first` and `last`."""
-    def deep(u):
-        at = [v0 + (v1 - v0) * (u - u0) / (u1 - u0) for line in lines for (u0, v0, _), (u1, v1, _) in zip(line, line[1:]) if u1 > u0 and u0 <= u <= u1]
-        return max(at) if at else -0.12
-    step, foot, tips = (last - first) / many, [], []
+def under(lines, u):
+    """How high the serpent lies at `u`: its middle, the higher one where two lie over one another."""
+    at = [v0 + (v1 - v0) * (u - u0) / (u1 - u0) for line in lines for (u0, v0, _), (u1, v1, _) in zip(line, line[1:]) if u1 > u0 and u0 <= u <= u1]
+    return max(at) if at else -0.12
+
+
+def comb_of(lines, long, first, last, when, fin=((0.0, 0.8, 0.0), (0.3, 0.97, 0.026), (0.66, 1.0, 0.04), (0.95, 0.87, 0.046))):
+    """Fins that lie over one another like feathers, from the serpent up to one straight line, their round tips leaning up the slope."""
+    many, foot, tips = round((last - first) / FIN), [], []
     for n_ in range(many):
-        for share, high, out in ((0.0, 0.8, -0.005), (0.14, 0.94, 0.03), (0.84, 1.0, 0.03)):
-            u = first + (n_ + share) * step
-            foot.append((u, deep(min(max(u, 0), long)), out))
-            tips.append((max(u - 0.17 * high, -0.02), 0.21 * high, out))
-    for row in (foot, tips):  # the next piece begins where this one ends
-        row.append((min(row[-1][0] + 0.18 * step, long), row[-1][1], -0.005))
-    return shell(len(foot), from_outside([(foot, False), (tips, True)], long), 0.04, [0, 0, 0], "gold", NEAR, let=WINDS, turn=TURNED, count=PIECES, when=when, steps=1, flat=True, hide=["left", "right", "bottom"])
+        for share, high, out in (*fin, *(((1.02, 0.8, 0.0),) if n_ == many - 1 else ())):
+            u = v = None
+            top = first + (n_ + share) * (last - first) / many
+            for k in range(200):  # down along the fin until it meets the serpent
+                u, v = top + 0.42 * k * 0.005, FINS_TO - k * 0.005
+                if v <= under(lines, min(max(u, 0), long)):
+                    break
+            foot.append((min(u, long), v, out))
+            tips.append((top + 0.042 * (1 - high), FINS_TO - 0.12 * (1 - high), out))
+    return shell(len(foot), from_outside([foot, tips], long), 0.022, [0, 0, 0], "gold", NEAR, let=WINDS, turn=TURNED, count=PIECES, when=when, steps=1, flat=True, hide=["left", "right", "bottom"])
+
+
+# from farther off the whole board is one picture, cut out along its edge (tools/make_roof_textures.py draws it from the lines above); it is seen from both sides
+BOARD_LOW, BOARD_HIGH = -0.7, 0.24
+far_board = lambda picture, long, when: part("card", "gilt_card", FROM_MID, ["e_ * (ln_ + 0.07)", f"yi - (a0_ + lg) / 2 * sin(lean) + (dv_ + {BOARD_LOW} * fl) * cos(lean)", f"sd_ * (zi + (a0_ + lg) / 2 * cos(lean) + (dv_ + {BOARD_LOW} * fl) * sin(lean))"], size=["lg - a0_", f"{BOARD_HIGH - BOARD_LOW:.2f} * fl"],  # noqa: E731
+                                             let={**WINDS, "sd_": "floor(i / 2) % 2 == 0 ? 1 : -1"}, turn=["sd_ * 90", "sd_ * (90 - lean)", 90], picture=picture, count=PIECES, when=when)
 
 
 def flame_(points, dz=0.0, dy=0.0, lv=NEAR, when="flames", **k):
     """A flame that rises from the end of a board: points (outwards, up, half its breadth, half its thickness), in shares of `fl`."""
-    return skin([["e_ * (ln_ + 0.02)", f"yo + {dy + y:.3f} * fl", f"zo + {dz + z:.3f} * fl"] for z, y, _, _ in points], [[f"{t} * fl", f"{b} * fl"] for _, _, b, t in points], [0, 0, 0], "gold", lv, let=EACH, turn=TURNED, count=PIECES, when=when, steps=1, **k)
+    return skin([["e_ * (ln_ + 0.02)", f"yo + dv_ * cos(lean) + {dy + y:.3f} * fl", f"zo + dv_ * sin(lean) + {dz + z:.3f} * fl"] for z, y, _, _ in points], [[f"{t} * fl", f"{b} * fl"] for _, _, b, t in points], [0, 0, 0], "gold", lv, let=WINDS, turn=TURNED, count=PIECES, when=when, steps=1, **k)
 
 
 TALL_FLAME = [(-0.1, -0.15, 0.06, 0.04), (0.07, -0.15, 0.115, 0.06), (0.2, 0.0, 0.1, 0.055), (0.15, 0.2, 0.075, 0.042), (0.18, 0.39, 0.052, 0.032), (0.27, 0.55, 0.026, 0.02), (0.29, 0.7, 0.003, 0.003)]
@@ -911,13 +927,15 @@ LOW_FLAME = [(0, -0.02, 0.075, 0.045), (0.085, 0.1, 0.07, 0.042), (0.05, 0.24, 0
 # the finial: a bulb, a slender neck that leans out, a beak, and a long blade that turns back at the tip: (outwards, up, half its breadth, half its thickness)
 FINIAL = [(-0.04, -0.42, 0.075, 0.06), (0, -0.06, 0.085, 0.07), (0.0, 0.08, 0.115, 0.095), (0.0, 0.19, 0.09, 0.075), (0.03, 0.33, 0.052, 0.046), (0.1, 0.48, 0.05, 0.043), (0.16, 0.6, 0.055, 0.04), (0.18, 0.74, 0.04, 0.032), (0.185, 0.95, 0.032, 0.026), (0.165, 1.14, 0.025, 0.02), (0.11, 1.3, 0.016, 0.013), (0.03, 1.4, 0.003, 0.003)]
 LAYER_END = {**lay("floor(i / 2)", "0"), "e_": "i % 2 == 0 ? -1 : 1"}
-finial_ = lambda points, lv, **k: skin([[f"e_ * (ln_ + 0.02 + {o} * fs)", f"yp + ridge_ + {y} * fs", 0] for o, y, _, _ in points], [[f"{b} * fs", f"{t} * fs"] for _, _, b, t in points], [0, 0, 0], "gold", lv, let=LAYER_END, count="flames ? layers * 2 : 0", **k)
+finial_ = lambda points, lv, **k: skin([[f"e_ * (ln_ + 0.02 + {o} * fs)", f"yp + ridge_ + (kl > 0 ? lift_ : 0) + {y} * fs", 0] for o, y, _, _ in points], [[f"{b} * fs", f"{t} * fs"] for _, _, b, t in points], [0, 0, 0], "gold", lv, let=LAYER_END, count="flames ? layers * 2 : 0", **k)
 GABLE_AT = {"xg": "w / 2 - 0.3", **lay("0", "0"), "ys_": "yo - 0.13"}  # the wall of the outermost gable; `ys_`: where the straight lines of its field end
-WHEEL = {**GABLE_AT, "wh_": "(yp - ys_) * 0.36", "yw_": "ys_ + (yp - ys_) * 0.36"}
-FIELD = [["-(b1_ * bo - 0.22)", "ys_ + 0.12"], ["b1_ * bo - 0.22", "ys_ + 0.12"], [0, "yp - 0.36"]]
+WHEEL = {**GABLE_AT, "bw_": "b1_ * bo - 0.22", "ylo_": "ys_ + 0.12", "yhi_": "yp - 0.36", "yw_": "ylo_ + 0.36 * (yhi_ - ylo_)", "wh_": "min((yhi_ - ylo_) * 0.157, bw_ * 0.209) / 0.53"}  # the carved panel, and the wheel that stands in its ring
+LOWER_LET = {**GABLE_AT, "dw_": "d / 2 - 0.12"}
+LOWER_FIELD = [["-dw_", 0.27], ["-zc_", 0.27], ["zc_", 0.27], ["dw_", 0.27], ["-dw_", "yb_"], ["-zc_", "ys_ - 0.06"], ["zc_", "ys_ - 0.06"], ["dw_", "yb_"]]
 OUT2 = "(i == 0 ? -1 : 1)"
 under_ = lambda z: f"(({z}) < b1_ * bo ? yp - ({z}) * s0 : ({z}) < b2_ * bo ? yp - d1_ - st_ - (({z}) - b1_ * bo) * s0 * 0.82 : yp - d1_ - d2_ - 2 * st_ - (({z}) - b2_ * bo) * s0 * 0.68)"
-thai = recipe("roof_thai", "Overlapping Thai roof", M + "2 to 4 layers stepping down 20 to 60 cm towards the ends, each slope broken 2 or 3 times, 50 to 60 degrees at the ridge and 30 to 40 at the eaves, half-round glazed tiles every 20 to 28 cm, finials of 1 to 2 m (Thailand, Laos)", ["ww", "h", "2 * bo"],
+LOWER_LET.update({"yb_": "min(" + under_("d / 2") + " - 0.25, ys_ - 0.08)", "zc_": "min(b1_ * bo - 0.05, d / 2 - 0.16)"})
+thai = recipe("roof_thai", "Overlapping Thai roof", M + "2 to 4 layers stepping down 30 to 80 cm towards the ends, each slope broken 2 or 3 times, 50 to 60 degrees at the ridge and 30 to 40 at the eaves, half-round glazed tiles every 20 to 28 cm, finials of 1 to 2 m (Thailand, Laos)", ["ww", "h", "2 * bo"],
     [W(8, 4, 40, "Comprimento", "Length"), D(5, 3, 18, "Largura (sem o beiral)", "Width (without eaves)"), H(5.6, 3.6, 18), count("layers", "Camadas", "Layers", 2, 1, 4), count("slopes", "Quebras de cada água", "Breaks in each slope", 3, 2, 3), EAVE(0.8, 0.4, 1.5), switch("flames", "Pontas e chamas", "Finials and flames", True), TILES("asia_orange", kinds="asia"), stuff("tile_end", "Folhas do beiral", "Leaves at the eaves", "asia_orange_plain", "asia_plain"), stuff("trim", "Cumeeiras e bordas", "Ridges and borders", "wall_white", "wall plaster"), stuff("gold", "Douração", "Gilding", "gilt_pale", "metal paint"), WOOD("painted_red", "Vigas e testeiras", "Beams and fascias")],
     [thai_rows("middle"), thai_rows("ends"),
      # white cement: the ridges, that sweep up to their finials, and a border along every gable
@@ -925,14 +943,13 @@ thai = recipe("roof_thai", "Overlapping Thai roof", M + "2 to 4 layers stepping 
      sweep(rect(0.2, 0.36), [[f"{f} * (ln_ - 0.02)", f"yp + 0.05 + {abs(f) ** 5:.4f} * (ridge_ - 0.16)", 0] for f in (-1, -0.8, 0.8, 1)], "trim", FAR, let=lay("i", "0"), count="layers"),
      sweep(rect(0.2, 0.09, 0, 0.03), [["e_ * (ln_ - 0.1)", y, z] for y, z in (("yo + 0.02", "zo + 0.03"), ("yi + 0.02", "zi"))], "trim", MID, let=EACH, turn=TURNED, count=PIECES),
      # the gilded edge of every gable
-     serpent([TAIL[0], *rounded(TAIL[1:], 10)], UPPER, "flames && j == 0"), serpent(rounded(WAVE, 19), UPPER, "flames && j == 0"), serpent(rounded(SHORT, 14), LOWER, "flames && j > 0"),
+     serpent([TAIL[0], *rounded(TAIL[1:], 13)], UPPER, "flames && j == 0"), *[serpent(rounded(wave_at(u), 15), UPPER, "flames && j == 0") for u in UPPER_WAVES], serpent(rounded(SHORT, 10), LOWER, "flames && j > 0"), *[serpent(rounded(wave_at(u), 13), LOWER, "flames && j > 0") for u in LOWER_WAVES],
      tube(None, [on_gable(0.03, "0", "-0.03 * fl"), on_gable(0.03, "lg", "-0.03 * fl")], [0, 0, 0], "gold", MID, points=[[-0.05, "-0.16 * fl"], [0.03, "-0.16 * fl"], [0.045, "-0.1 * fl"], [0.02, "-0.07 * fl"], [0.02, "0.06 * fl"], [0.05, "0.09 * fl"], [0.05, "0.15 * fl"], [-0.05, "0.15 * fl"]], let=EACH, turn=TURNED, count=PIECES, when="!flames"),
-     # from farther off serpent and slats are one board with a waving lower edge
-     *[shell(len(line), from_outside([([(u, v, 0.03) for u, v in line], False), ([(u, 0.2, 0.03) for u, _ in line], True)], long), 0.07, [0, 0, 0], "gold", [1, 1], let=WINDS, turn=TURNED, count=PIECES, when=w_, steps=1, flat=True, hide=["left", "right", "bottom"])
-       for line, long, w_ in ((((0, -0.2), (1.66, -0.24), (1.86, -0.58), (2.06, -0.6), (2.16, -0.22), (2.46, -0.53), (2.86, -0.28), (3.2, -0.57), (3.45, -0.42)), UPPER, "flames && j == 0"), (((0, -0.19), (0.25, -0.2), (0.52, -0.52), (0.86, -0.27), (1.15, -0.5), (1.3, -0.41)), LOWER, "flames && j > 0"))],
-     shell(2, [on_gable(0.06, a, b) for b in ("-0.2 * fl", "0.08 * fl") for a in (0, "lg")], 0.09, [0, 0, 0], "gold", FAR, let=EACH, turn=TURNED, count=PIECES, steps=1, hide=["left", "bottom"]),
-     prism(0.07, [[f"zo + {z} * fl", f"yo + {y} * fl"] for z, y in ((-0.1, -0.18), (0.16, -0.16), (0.25, 0.62))], ["e_ * (ln_ + 0.02)", 0, 0], "gold", FAR, let={**EACH, "j": "0", **{k: v for k, v in lay("floor(i / 4)", "0").items()}}, turn=[0, "floor(i / 2) % 2 * 180 - 90", 0], count="flames ? layers * 4 : 0"),
-     *[comb_of((TAIL, WAVE), UPPER, a, b, 10, "flames && j == 0") for a, b in ((0.12, 1.74), (1.74, 3.36))], comb_of((SHORT,), LOWER, 0.12, 1.16, 6, "flames && j > 0"),
+     shell(2, [on_gable(-0.02, a, b) for b in ("-0.3 * fl", "dv_") for a in (either("a0_", "lg"), either("lg", "a0_"))], 0.03, [0, 0, 0], "wood", ALL, let=WINDS, turn=TURNED, count=PIECES, when="flames && kl > 0", steps=1, flat=True, hide=["back", "left", "right", "bottom"]),
+     far_board("gilt_board_upper", UPPER, "flames && j == 0"), far_board("gilt_board_lower", LOWER, "flames && j > 0"),
+     shell(2, [on_gable(0.06, a, b) for b in ("-0.2 * fl", "0.08 * fl") for a in (0, "lg")], 0.09, [0, 0, 0], "gold", FAR, let=EACH, turn=TURNED, count=PIECES, steps=1, hide=["left", "bottom"], when="!flames"),
+     prism(0.07, [[f"zo + dv_ * sin(lean) + {z} * fl", f"yo + dv_ * cos(lean) + {y} * fl"] for z, y in ((-0.1, -0.18), (0.16, -0.16), (0.25, 0.62))], ["e_ * (ln_ + 0.02)", 0, 0], "gold", FAR, let={**WINDS, **lay("floor(i / 4)", "0")}, turn=[0, "floor(i / 2) % 2 * 180 - 90", 0], count="flames ? layers * 4 : 0"),
+     *[comb_of((TAIL, *map(wave_at, UPPER_WAVES)), UPPER, a, b, "flames && j == 0") for a, b in ((-0.3, 1.42), (1.42, 3.2))], comb_of((SHORT, *map(wave_at, LOWER_WAVES)), LOWER, 0.02, 1.12, "flames && j > 0", ((0.0, 0.8, 0.0), (0.42, 1.0, 0.03), (0.93, 0.88, 0.046))),
      flame_(TALL_FLAME, around=5), *[flame_([(z * big, y * big, b, t) for z, y, b, t in LOW_FLAME], dz, dy, around=5) for dz, dy, big in ((0.03, 0.02, 1.15), (-0.12, 0.05, 0.85))],
      flame_([TALL_FLAME[1], TALL_FLAME[3], TALL_FLAME[6]], 0, 0, [1, 1], around=4),
      finial_(FINIAL, NEAR, steps=2, around=8), finial_([(0.14, 0.61, 0.03, 0.022), (0.25, 0.575, 0.02, 0.016), (0.32, 0.61, 0.003, 0.003)], NEAR, steps=1, around=5), finial_([FINIAL[k] for k in (0, 2, 4, 6, 9, 11)], [1, 1], steps=1, around=8), finial_([FINIAL[k] for k in (0, 6, 11)], FAR, steps=1, around=8),
@@ -940,17 +957,18 @@ thai = recipe("roof_thai", "Overlapping Thai roof", M + "2 to 4 layers stepping 
      prism(0.05, [["zi", "yi - 0.1"], ["zi", "yi - 0.12 - stepy - 0.1"], ["zo - 0.06", "yo - 0.12 - stepy - 0.1"], ["zo - 0.06", "yo - 0.1"]], ["e_ * (ln_ - 0.3)", 0, 0], "wood", MID, let={**EACH, **lay("1 + floor(i / (4 * slopes))", "floor(i / 4) % slopes")}, turn=[0, "floor(i / 2) % 2 * 180 - 90", 0], count="(layers - 1) * 4 * slopes"),
      shell(2, [["e_ * (ln_ - 0.28)", y, z] for y, z in (("yo - 0.12 - stepy - 0.1", "e_ > 0 ? zo - 0.06 : zi"), ("yo - 0.12 - stepy - 0.1", "e_ > 0 ? zi : zo - 0.06"), ("e_ > 0 ? yo - 0.1 : yi - 0.1", "e_ > 0 ? zo - 0.06 : zi"), ("e_ > 0 ? yi - 0.1 : yo - 0.1", "e_ > 0 ? zi : zo - 0.06"))], 0.03, [0, 0, 0], "wood", FAR, let={**EACH, **lay("1 + floor(i / (4 * slopes))", "floor(i / 4) % slopes")}, turn=TURNED, count="(layers - 1) * 4 * slopes", steps=1, flat=True, hide=["back", "left", "right", "top", "bottom"]),
      shell(2, [[f"e_ > 0 ? ln_ - {0.0 if right else 0.2} : -(ln_ - {0.2 if right else 0.0})", y, z] for y, z in (("yo + 0.06", "zo + 0.04"), ("yi + 0.06", "zi")) for right in (0, 1)], 0.03, [0, 0, 0], "trim", FAR, let=EACH, turn=TURNED, count=PIECES, steps=1, flat=True, hide=["back", "left", "right", "top", "bottom"]),
+     box(0.2, "st_ + 0.3", 0.16, ["e_ * (ln_ - 0.09)", "yo - st_ - 0.18", "zo - 0.1"], "wood", ALL, let={**lay("floor(i / (4 * (slopes - 1)))", "floor(i / 4) % (slopes - 1)"), "e_": "i % 2 == 0 ? -1 : 1"}, turn=TURNED, count="layers * 4 * (slopes - 1)", hide="top"),
      # the outermost gables: a wall, over it a field of gilded scrolls in mouldings, a wheel in its middle
      prism(0.12, [["-d / 2", 0], ["d / 2", 0], ["d / 2", under_("d / 2") + " - 0.13"], ["min(b1_ * bo, d / 2 - 0.02)", "yo - st_ - 0.13"], ["min(b1_ * bo, d / 2 - 0.02) - 0.1", "yo - 0.1"], [0, "yp - 0.13"], ["0.1 - min(b1_ * bo, d / 2 - 0.02)", "yo - 0.1"], ["-min(b1_ * bo, d / 2 - 0.02)", "yo - st_ - 0.13"], ["-d / 2", under_("d / 2") + " - 0.13"]], [f"{OUT2} * xg", 0, 0], "wood", ALL, let=GABLE_AT, count=2, turn=[0, 90, 0]),
-     prism(0.03, FIELD, [f"{OUT2} * (xg + 0.07)", 0, 0], "gilt_scroll", ALL, let=GABLE_AT, count=2, turn=[0, "i == 0 ? -90 : 90", 0]),
-     prism(0.03, [["-(d / 2 - 0.12)", 0.3], ["d / 2 - 0.12", 0.3], ["d / 2 - 0.12", "yb_"], ["zc_", "yc_"], ["zc_ - 0.05", "ys_ - 0.06"], ["0.05 - zc_", "ys_ - 0.06"], ["-zc_", "yc_"], ["-(d / 2 - 0.12)", "yb_"]], [f"{OUT2} * (xg + 0.07)", 0, 0], "gilt_scroll", ALL, let={**GABLE_AT, "yb_": "min(" + under_("d / 2") + " - 0.25, ys_ - 0.08)", "zc_": "min(b1_ * bo, d / 2 - 0.16)", "yc_": "max(yb_ + 0.005, min(ys_ - 0.07, yo - st_ - 0.25))"}, count=2, turn=[0, "i == 0 ? -90 : 90", 0], when="yb_ > 0.42"),
+     shell(2, [["-bw_", "ylo_", "xg + 0.1"], ["bw_", "ylo_", "xg + 0.1"], [0, "yhi_", "xg + 0.1"], [0, "yhi_", "xg + 0.1"]], 0.03, [0, 0, 0], "gable_upper", ALL, points=[[0, 0], [1, 0], [0.5, 1], [0.5, 1]], let=WHEEL, count=2, turn=[0, "i == 0 ? -90 : 90", 0], steps=1, flat=True, hide=["back"]),
+     shell(4, [[x, y, "xg + 0.1"] for x, y in LOWER_FIELD], 0.03, [0, 0, 0], "gable_lower", ALL, points=[[f"0.5 + ({x}) / (2 * dw_)", f"(({y}) - 0.27) / (ys_ - 0.33)"] for x, y in LOWER_FIELD], let=LOWER_LET, count=2, turn=[0, "i == 0 ? -90 : 90", 0], steps=1, flat=True, hide=["back"], when="yb_ > 0.42"),
      *[box(dx, dy, f"2 * ({hz})", [f"{OUT2} * (xg + 0.09)", y, 0], "gold", lv, let=GABLE_AT, count=2, grain="z") for y, dy, dx, hz, lv in (("ys_ + 0.02", 0.05, 0.12, "b1_ * bo - 0.1", ALL), ("ys_ + 0.09", 0.03, 0.08, "b1_ * bo - 0.16", NEAR), ("ys_ - 0.04", 0.03, 0.08, "b1_ * bo - 0.14", NEAR), (0.2, 0.06, 0.12, "d / 2 - 0.02", MID), (0.28, 0.025, 0.08, "d / 2 - 0.05", NEAR))],
      tube(None, [["(i % 2 == 0 ? -1 : 1) * (xg + 0.085)", "ys_ + 0.1", "(i < 2 ? -1 : 1) * (b1_ * bo - 0.2)"], ["(i % 2 == 0 ? -1 : 1) * (xg + 0.085)", "yp - 0.33", 0]], [0, 0, 0], "gold", MID, points=[[-0.04, -0.03], [0.04, -0.03], [0.05, 0.0], [0.03, 0.035], [-0.03, 0.035], [-0.05, 0]], let=GABLE_AT, count=4),
      lathe([["0.53 * wh_", 0], ["0.51 * wh_", 0.035], ["0.46 * wh_", 0.05], ["0.42 * wh_", 0.03], ["0.4 * wh_", 0]], [f"{OUT2} * (xg + 0.08)", "yw_", 0], "gold", MID, let=WHEEL, count=2, turn=[0, 0, "i == 0 ? 90 : -90"]), lathe([["0.13 * wh_", 0], ["0.1 * wh_", 0.06], [0, 0.08]], [f"{OUT2} * (xg + 0.08)", "yw_", 0], "gold", MID, let=WHEEL, count=2, turn=[0, 0, "i == 0 ? 90 : -90"]),
      skin([["ex * (xg + 0.09)", f"yw_ + {r} * wh_ * sin(an)", f"{r} * wh_ * cos(an)"] for r in (0.09, 0.2, 0.32, 0.38, 0.4)], [[f"{b} * wh_", f"{b} * wh_ * 0.5"] for b in (0.02, 0.046, 0.068, 0.045, 0.006)], [0, 0, 0], "gold", NEAR, let={**WHEEL, "ex": "i < 12 ? -1 : 1", "an": "i * 30"}, count=24, steps=1, around=4),
      # timbers seen from below
      box("w - 0.7", 0.16, 0.16, [0, 0, f"{sg} * (d / 2 - 0.08)"], "wood", MID, count=2, grain="x"), box(0.14, 0.18, "d - 0.1", ["(w - 1.1) * (i / nt - 0.5)", 0.02, 0], "wood", NEAR, count="nt + 1", grain="z"), box(0.14, "ytop - (layers - 1) * stepy - 0.55", 0.14, ["(w - 1.1) * (i / nt - 0.5)", 0.2, 0], "wood", NEAR, count="nt + 1", grain="y"), box("w - 0.8", 0.18, 0.12, [0, "ytop - (layers - 1) * stepy - 0.42", 0], "wood", NEAR, grain="x")],
-    dict(ww="w + 0.9", bo="d / 2 + eave", fs="clamp(h / 5.2, 0.75, 2)", fl="clamp((d / 2 + eave) / 3.3, 0.65, 1.5)", ridge_="0.34 * (0.6 + 0.4 * fl)", ytop="h - (flames ? ridge_ + 1.41 * fs : 0.3)", stepx="clamp(w * 0.11, 0.7, 2.6)", stepy="clamp(h * 0.066, 0.25, 0.6)", st_="0.2 * (0.5 + 0.5 * fl)", b1_="slopes == 3 ? 0.58 : 0.66", b2_="slopes == 3 ? 0.8 : 1",
+    dict(ww="w + 0.9", bo="d / 2 + eave", fs="clamp(h / 5.2, 0.75, 2)", fl="clamp((d / 2 + eave) / 3.3, 0.65, 1.5)", ridge_="0.34 * (0.6 + 0.4 * fl)", stepx="clamp(w * 0.11, 0.7, 2.6)", stepy="clamp(h * 0.08, 0.3, 0.8)", lift_="layers > 1 ? max(0, 0.63 * fl - stepy * 0.6) * 1.15 : 0", ytop="h - (flames ? ridge_ + lift_ + 1.41 * fs : 0.3)", st_="0.2 * (0.5 + 0.5 * fl)", b1_="slopes == 3 ? 0.58 : 0.66", b2_="slopes == 3 ? 0.8 : 1",
          s0="(ytop - (layers - 1) * stepy - 0.3 - st_ * (slopes - 1)) / (bo * (b1_ + 0.82 * (b2_ - b1_) + 0.68 * (1 - b2_)))", d1_="b1_ * bo * s0", d2_="(b2_ - b1_) * bo * s0 * 0.82", nc_="max(1, min(23, round((ww - 2 * (layers - 1) * stepx - 0.2) / 1.5)))", nw_="max(1, round((stepx + 0.02) / 0.75))", rr="0.06", lh_="0.2", nt="max(1, min(12, round((w - 1.1) / 2.6)))"),
     over=0.75, below=0.05, loose=True, facts=[fact("slope", "Inclinação na cumeeira", "Slope at the ridge", "atan2(s0, 1)", "deg"), fact("leaves", "Lâminas de telhado", "Roof leaves", "(2 * layers - 1) * slopes * 2")])
 ALL_OF = [asian, tiers_, gambrel, hh, polygon, monitor, horn, thai]

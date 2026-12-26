@@ -9,6 +9,7 @@ palm_moss_1 to _4: the very same strands, 85, 60, 35 and 14 of a hundred of them
 house_panels: a painted and carved house front (tile_m 1.4): upright panels of small flowers on dark red between dark posts, with thin white and pale blue lines; an own drawing.
 card_palm_fringe.png: the same strands where a layer ends, for a `card`: their torn ends at the top, their upper ends lost among each other at its foot; it repeats sideways.
 gilt_scroll: carved scrolls with flame-shaped leaves, gold on a dark red ground (tile_m 0.8 to 1.1); an own drawing. Its colours are its own; metal where it is gilt."""
+import ast
 import os
 
 import numpy as np
@@ -328,13 +329,13 @@ def carved(name, wide, high, middle, free, cap, seed, extra=None):
         for k in range(9):  # flames on the outer side, laid along the scroll
             s = 0.03 + 0.072 * k
             a, d = a0 + hand * 9.6 * s, r * (0.94 - 0.7 * s ** 0.85)
-            leaf((cx + d * np.cos(a), cy + d * np.sin(a)), a + hand * 0.55, hand * 1.25, r * (0.62 - 0.03 * k) * rng.uniform(0.9, 1.1), r * 0.24)
-        ribbon(np.stack([cx + out * np.cos(ang), cy + out * np.sin(ang)], 1), r * (0.27 - 0.1 * t))
+            leaf((cx + d * np.cos(a), cy + d * np.sin(a)), a + hand * 0.55, hand * 1.25, r * (0.62 - 0.03 * k) * rng.uniform(0.9, 1.1), r * 0.29)
+        ribbon(np.stack([cx + out * np.cos(ang), cy + out * np.sin(ang)], 1), r * (0.33 - 0.12 * t))
         for k in range(5):
             s = 0.16 + 0.12 * k
             a, d = a0 + hand * 9.6 * s, r * (0.94 - 0.7 * s ** 0.85)
-            leaf((cx + d * np.cos(a), cy + d * np.sin(a)), a + np.pi - hand * 0.9, hand * 0.9, r * 0.3, r * 0.14)
-        knob(cx, cy, r * 0.2)
+            leaf((cx + d * np.cos(a), cy + d * np.sin(a)), a + np.pi - hand * 0.9, hand * 0.9, r * 0.34, r * 0.18)
+        knob(cx, cy, r * 0.22)
     if extra:
         extra(ribbon, leaf, knob)
     height = np.asarray(paint.resize((SIZE, SIZE), Image.LANCZOS)) / 255.0
@@ -384,6 +385,61 @@ def gables():
     carved("gable_lower", 6.8, 2.7, (0, 1.2, 0.54), lambda x, y: np.minimum(np.minimum(y - 0.1, 2.36 - y), 3.36 - x), lambda d: np.clip(0.52 - 0.115 * d, 0.07, 0.52), 43, lower)
 
 
+def gilt_boards():
+    """The gilded boards of a Thai gable as pictures for farther off, from the very lines tools/families/roofs_world.py builds them of."""
+    lines = {}
+    for node in ast.parse(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "families", "roofs_world.py"), encoding="utf-8").read()).body:
+        if isinstance(node, ast.Assign):
+            try:
+                names, values = node.targets[0], ast.literal_eval(node.value)
+            except ValueError:
+                continue
+            lines.update(zip([n.id for n in names.elts], values) if isinstance(names, ast.Tuple) else [(names.id, values)])
+    low, high = lines["BOARD_LOW"], lines["BOARD_HIGH"]
+    for name, long, tail, waves in (("upper", lines["UPPER"], lines["TAIL"], lines["UPPER_WAVES"]), ("lower", lines["LOWER"], lines["SHORT"], lines["LOWER_WAVES"])):
+        wide = 1024 if name == "upper" else 512
+        tall, k = round(wide * (high - low) / long), 4
+        paint, solid = Image.new("RGB", (wide * k, tall * k), (0, 0, 0)), Image.new("L", (wide * k, tall * k), 0)
+        pens = ImageDraw.Draw(paint), ImageDraw.Draw(solid)
+        put = lambda pts: [((1 - u / long) * wide * k, (high - v) / (high - low) * tall * k) for u, v in pts]  # the slope runs up to the right  # noqa: E731
+        colour = lambda t: tuple(int(255 * c) for c in srgb(np.clip(BROWN + (GOLD - BROWN) * t, 0, 1)))  # noqa: E731
+        strands_ = [tail, *[[(u0 + u, v, w) for u, v, w in lines["WAVE"]] for u0 in waves]]
+        smooth = []
+        for line in strands_:
+            a = np.array(line)
+            t = np.concatenate([[0], np.cumsum(np.hypot(*np.diff(a[:, :2], axis=0).T))])
+            fine = np.stack([np.interp(np.linspace(0, t[-1], 160), t, a[:, c]) for c in range(3)], 1)
+            for _ in range(3):
+                fine[4:-4] = sum(np.roll(fine, o, 0) for o in range(-4, 5))[4:-4] / 9
+            smooth.append(fine)
+        under = lambda u: max([np.interp(u, f[:, 0], f[:, 1]) for f in smooth if f[0, 0] <= u <= f[:, 0].max()], default=-0.12)  # noqa: E731
+        step = lines["FIN"]
+        for n in range(int((long + 0.1) / step)):  # the fins
+            for share, light in ((1.0, 0.02), (0.72, 0.4), (0.4, 0.72)):
+                top, foot = [], []
+                for a in np.linspace(-0.5, 0.5, 7):
+                    u, v = 0.06 + (n + 0.5 + a * share) * step - 0.3, lines["FINS_TO"] - 0.1 * (2 * abs(a)) ** 2.5
+                    top.append((u, v - (1 - share) * 0.02))
+                    while v > under(min(max(u, 0), long)):
+                        u, v = u + 0.0042, v - 0.01
+                    foot.append((u, v))
+                for pen, value in zip(pens, (colour(light), 255)):
+                    pen.polygon(put(top + foot[::-1]), fill=value)
+        for f in smooth:  # the serpents over them: brown at the edge, bright on the raised rims
+            way = np.gradient(f[:, :2], axis=0)
+            way /= np.linalg.norm(way, axis=1, keepdims=True)
+            side = np.stack([-way[:, 1], way[:, 0]], 1) * f[:, 2:]
+            for share, light in ((1.12, 0.0), (1.0, 0.8), (0.9, 1.35), (0.72, 0.62), (0.6, 1.0)):
+                q = [tuple(p) for p in f[:, :2] + side * share] + [tuple(p) for p in (f[:, :2] - side * share)[::-1]]
+                for pen, value in zip(pens, (colour(light), 255)):
+                    pen.polygon(put(q), fill=value)
+        a = np.asarray(solid.resize((wide, tall), Image.BOX)) / 255.0
+        c = np.asarray(paint.resize((wide, tall), Image.BOX)) / 255.0 / np.maximum(a, 1e-3)[:, :, None]
+        c = np.where(a[:, :, None] > 0.02, c, np.array(colour(0.6)) / 255.0)
+        Image.fromarray(np.uint8(np.clip(np.dstack([c, a]), 0, 1) * 255 + 0.5), "RGBA").save(os.path.join(OUT, f"card_gilt_board_{name}.png"), optimize=True)
+        print(f"card_gilt_board_{name}: {wide} x {tall}, {(a > 0.5).mean():.2f} of it covered")
+
+
 def main():
     rng = np.random.default_rng(27)
     v, u = np.meshgrid(np.arange(SIZE) / SIZE, np.arange(SIZE) / SIZE, indexing="ij")
@@ -425,3 +481,4 @@ if __name__ == "__main__":
     gilt_scroll()
     gilding()
     gables()
+    gilt_boards()
