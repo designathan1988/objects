@@ -25,7 +25,7 @@ set_ = lambda parts, at, turn, **k: [{**p, "at": list(at), "turn": list(turn), *
 
 # ------------------------------------------------------------------ a whale shark, one metre from the nose (+z) to the tips of its tail: the broad flat head, a mouth straight across it, the body in a slow S
 BEND = spline([(0.52, 0.016), (0.4, 0.006), (0.25, -0.006), (0.1, -0.014), (-0.05, -0.008), (-0.18, 0.016), (-0.29, 0.046), (-0.37, 0.078), (-0.5, 0.125)], 6)  # (z, how far to its left)
-SPINE = [(0.504, 0.055, 0.005, 0.004, -0.002), (0.502, 0.09, 0.014, 0.012, 0.0), (0.492, 0.113, 0.026, 0.022, 0.002), (0.466, 0.125, 0.036, 0.031, 0.003), (0.42, 0.129, 0.043, 0.039, 0.003), (0.35, 0.124, 0.052, 0.047, 0.002), (0.24, 0.112, 0.07, 0.058, 0.0), (0.1, 0.096, 0.08, 0.06, 0.0),
+SPINE = [(0.504, 0.055, 0.005, 0.004, 0.003), (0.502, 0.09, 0.014, 0.012, 0.003), (0.492, 0.113, 0.026, 0.022, 0.003), (0.466, 0.125, 0.036, 0.031, 0.003), (0.42, 0.129, 0.043, 0.039, 0.003), (0.35, 0.124, 0.052, 0.047, 0.002), (0.24, 0.112, 0.07, 0.058, 0.0), (0.1, 0.096, 0.08, 0.06, 0.0),
          (-0.05, 0.078, 0.073, 0.052, 0.0), (-0.18, 0.054, 0.054, 0.038, 0.004), (-0.29, 0.031, 0.033, 0.023, 0.01), (-0.37, 0.015, 0.02, 0.016, 0.016)]  # z, half width, up, down, middle
 
 
@@ -37,7 +37,7 @@ def between(line, z, k):
     return line[0][k] if z > line[0][0] else line[-1][k]
 
 
-sx = lambda z: between(BEND, z, 1)
+sx = lambda z: between(BEND, min(z, 0.44), 1)  # (its head is straight: a body whose first steps go sideways would roll about itself)
 flank = lambda s, z, y, out=1.0: [R4(sx(z) + s * out * between(SPINE, z, 1) * math.sqrt(max(0, 1 - (y / between(SPINE, z, 2 if y > 0 else 3)) ** 2))), R4(between(SPINE, z, 4) + y * out), R4(z)]  # a point of its skin, y over its middle
 shark_ = lambda rows, m, lv=NEAR, n=8: fin([(x + sx(z), y, z, a, b, c) for x, y, z, a, b, c in rows], m, lv, n)
 
