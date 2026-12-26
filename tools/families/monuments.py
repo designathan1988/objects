@@ -109,8 +109,8 @@ pyramid_stepped = recipe("pyramid_stepped", "Stepped pyramid", M + "bases of 15 
     dict(th="temple ? clamp(h * 0.235, 3.8, 7.4) : 0", hh="h - th", tn="clamp(terraces, 2, max(2, floor(hh / 1.5)))", t1="hh / tn", nz="stairs == 0 ? 2 : stairs == 3 ? 0 : 1", nx="stairs == 0 ? 2 : 0", twin="stairs == 2",
          tt_="min(tw, 0.4 * w, 0.4 * d)", tmin="temple ? (twin ? min(tw, sw * 1.3) + 0.8 : tt_ / 2 + 1.5) : max(3, 0.11 * w)", tminz="temple ? tt_ * 0.42 + 1.5 : max(3, 0.11 * d)",
          # how far the stairs stand out before the foot: so much that no terrace comes through the steps
-         px="nx > 0 ? max(min(4.4, 0.17 * min(hh, w / 2)), (0.6 * (tn - 1) + w / 2 - max(min(tmin, w / 2 - 0.3 * hh - 3), w / 2 - 1.05 * hh, 2.6)) / tn) : 0",
-         dz_="nz == 1 ? d / 2 + 2 : d / 2", pz="nz > 0 ? max(min(4.4, 0.17 * min(hh, d / 2)), (0.6 * (tn - 1) + dz_ - max(min(tminz, dz_ - 0.3 * hh - 3), dz_ - 1.05 * hh, 2.6)) / tn) : 0",
+         px="nx > 0 ? max(min(4.4, 0.17 * min(hh, w / 2)), (1.0 * (tn - 1) + w / 2 - max(min(tmin, w / 2 - 0.3 * hh - 3), w / 2 - 1.05 * hh, 2.6)) / tn) : 0",
+         dz_="nz == 1 ? d / 2 + 2 : d / 2", pz="nz > 0 ? max(min(4.4, 0.17 * min(hh, d / 2)), (1.0 * (tn - 1) + dz_ - max(min(tminz, dz_ - 0.3 * hh - 3), dz_ - 1.05 * hh, 2.6)) / tn) : 0",
          bx="(w - nx * px) / 2", bz="(d - nz * pz) / 2", cz="nz == 1 ? -pz / 2 : 0", zf_="bz + pz",
          tx="clamp(max(tmin, bx + px - 1.05 * hh), 2.6, max(bx - 0.3 * hh, 2.6))", tz="clamp(max(tminz, zf_ - 1.05 * hh), 2.6, max(bz - 0.3 * hh, 2.6))",
          lean="min(0.27 * t1, 0.62 * min(bx - tx, bz - tz) / tn)", pout="panels ? 0.24 : 0.02", ca="1 - min(0.18, 0.5 / t1)", cb="ca - min(0.05, 0.16 / t1)", cl="panels ? cb - min(0.10, 0.4 / t1) : cb - 0.02", cp_="0.22", sx="(bx - tx - lean) / (tn - 1)", sz="(bz - tz - lean) / (tn - 1)",

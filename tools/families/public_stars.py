@@ -23,7 +23,7 @@ plate_ = lambda r, y0, y1, m="body", n=12: skin([[0, R4(y0), 0], [0, R4(y1), 0]]
 
 def lens(r, high=0.044, m="body", ring_m="star_dark"):
     """The mount of a lens: a flat flange, a collar on it, the glass in the collar."""
-    n = 22 if r > 0.06 else 14
+    n = 20 if r > 0.06 else 12
     return [plate_(r, -0.025, high * 0.36, m, n), plate_(r * 0.66, high * 0.3, high, ring_m, n), plate_(r * 0.5, high * 0.9, high + 0.003, "lens_dark", n)]
 
 
@@ -37,7 +37,7 @@ BALL, BR = 1.24, 0.36  # how far the middle of a star ball is from the pivot; it
 
 
 def star_ball(first):
-    out = [wheel_([(BR * si(a), BALL - BR * co(a)) for a in range(4, 180, 19)] + [(BR * si(178), BALL + BR * co(2))], "body", n=24)]
+    out = [wheel_([(BR * si(a), BALL - BR * co(a)) for a in range(4, 180, 21)] + [(BR * si(178), BALL + BR * co(2))], "body", n=24)]
     at_ = lambda th, ph, parts, spin=0: posed(on_dir(on_ball(th, ph), BR, parts, spin), about(1, 0), [0, BALL, 0])
     for q in range(5):
         out.append(at_(40, 72 * q + first, lens(0.088)))
@@ -140,13 +140,13 @@ cases = [box(1.04, 0.99, 0.62, [1.31, 0, 0], "star_dark", MID), box(1.08, 0.04, 
 
 def cable(path, r=0.013, times_=3, **k):
     """A black cable that hangs softly along its points."""
-    return skin([[q if isinstance(q, str) else R4(q) for q in w] for w in path], [[r, r]] * len(path), [0, 0, 0], "cable_black", NEAR, around=8, steps=times_, **k)
+    return skin([[q if isinstance(q, str) else R4(q) for q in w] for w in path], [[r, r]] * len(path), [0, 0, 0], "cable_black", NEAR, around=8, steps=times_, hide=["bottom", "top"], **k)
 
 
 # from the trunnions down the legs, thick and tied to them; loops at the drum, that let the machine turn
-down_leg = lambda s, f, off: cable([[R4(BIG * s * (0.8 + 0.06 * off)), f"{PY} - {R4(0.16 + 0.05 * off)}", R4(BIG * f * 0.05)], [R4(BIG * s * (0.94 + 0.04 * off)), f"{PY} - {R4(0.42 + 0.12 * off)}", R4(BIG * f * (0.03 + 0.04 * off))], *[[R4(leg_at(s, f, u)[0] - s * 0.05), leg_at(s, f, u)[1], R4(leg_at(s, f, u)[2] - f * 0.03 * (1 + off))] for u in (0.4, 0.7, 0.93)], [R4(BIG * s * 1.3), 0.018, R4(BIG * f * 0.86)], [R4(BIG * s * (1.38 - 0.1 * off)), 0.018, R4(BIG * f * 1.0)]], 0.02 - 0.006 * off, 2)
+down_leg = lambda s, f, off: cable([[R4(BIG * s * (0.8 + 0.06 * off)), f"{PY} - {R4(0.16 + 0.05 * off)}", R4(BIG * f * 0.05)], [R4(BIG * s * (0.94 + 0.04 * off)), f"{PY} - {R4(0.42 + 0.12 * off)}", R4(BIG * f * (0.03 + 0.04 * off))], *[[R4(leg_at(s, f, u)[0] - s * 0.05), leg_at(s, f, u)[1], R4(leg_at(s, f, u)[2] - f * 0.03 * (1 + off))] for u in (0.4, 0.7, 0.93)], [R4(BIG * s * 1.3), 0.018, R4(BIG * f * 0.86)], [R4(BIG * s * (1.38 - 0.1 * off)), 0.018, R4(BIG * f * 1.0)]], 0.02 - 0.006 * off, 1)
 ties = lambda s, f: [rod(0.05, [[R4(leg_at(s, f, u)[0] - s * 0.025), leg_at(s, f, u)[1], leg_at(s, f, u)[2]], [R4(leg_at(s, f, u + 0.015)[0] - s * 0.025), leg_at(s, f, u + 0.015)[1], leg_at(s, f, u + 0.015)[2]]], "cable_black", lv=NEAR, sides=6) for u in (0.42, 0.7)]
-loops = [cable([[R4(r0_ * si(a)), y0, R4(r0_ * co(a))], [R4(0.62 * si(a + 12)), R4(y0 * 0.75), R4(0.62 * co(a + 12))], [R4(0.63 * si(a + 28)), R4(y0 * 0.2), R4(0.63 * co(a + 28))], [R4(0.6 * si(a + 42)), R4(-y0 * 0.4), R4(0.6 * co(a + 42))], [R4(0.5 * si(a + 50)), R4(-y0 * 0.95), R4(0.5 * co(a + 50))]], 0.011) for a, y0, r0_ in ((-52, 0.22, 0.46), (-47, 0.24, 0.42), (150, 0.23, 0.45), (232, -0.23, 0.45))]
+loops = [cable([[R4(r0_ * si(a)), y0, R4(r0_ * co(a))], [R4(0.62 * si(a + 12)), R4(y0 * 0.75), R4(0.62 * co(a + 12))], [R4(0.63 * si(a + 28)), R4(y0 * 0.2), R4(0.63 * co(a + 28))], [R4(0.6 * si(a + 42)), R4(-y0 * 0.4), R4(0.6 * co(a + 42))], [R4(0.5 * si(a + 50)), R4(-y0 * 0.95), R4(0.5 * co(a + 50))]], 0.011, 2) for a, y0, r0_ in ((-52, 0.22, 0.46), (-47, 0.24, 0.42), (150, 0.23, 0.45), (232, -0.23, 0.45))]
 YAW, TILT = -50, 36
 STAND, LEAN = about(1, YAW), after_(about(1, YAW), about(0, TILT))
 SPIN = dict(moves="spin")
@@ -157,9 +157,9 @@ machine = [on("form == 0", [posed(scaled([twin, loops], BIG), LEAN, (0, PY, 0), 
 DESK, ROW1 = 2.02, 2.98
 desk = [lathe(closed([DESK - 0.12, 0], [DESK, 0], [DESK, 0.5], [DESK - 0.12, 0.5]), [0, 0, 0], "star_dark", MID), lathe(closed([DESK - 0.16, 0.5], [DESK + 0.03, 0.5], [DESK + 0.04, 0.52], [DESK + 0.03, 0.54], [DESK - 0.16, 0.54]), [0, 0, 0], "walnut_warm", MID), lathe([[DESK + 0.002, 0.04], [DESK + 0.012, 0.05], [DESK + 0.012, 0.075], [DESK + 0.002, 0.085]], [0, 0, 0], "glow_blue", NEAR)]
 lean_ = lambda t: (R4(0.44 + 0.62 * t), R4(-0.19 - 0.5 * t))  # up the back of a reclined seat
-seat = [skin([[0, 0.43, 0.31], [0, 0.455, 0.25], [0, 0.45, 0.08], [0, 0.43, -0.12], *[[0, *lean_(q)] for q in (0.16, 0.44, 0.74, 0.83, 1.02)]], [[0.22, 0.02, 0.02], [0.245, 0.055, 0.055], [0.25, 0.065, 0.06], [0.245, 0.055, 0.06], [0.24, 0.055, 0.055], [0.245, 0.06, 0.05], [0.225, 0.042, 0.045], [0.195, 0.065, 0.045], [0.16, 0.03, 0.03]], [0, 0, 0], "seat_", NEAR, square=0.55, around=10, steps=1),
+seat = [skin([[0, 0.43, 0.31], [0, 0.455, 0.25], [0, 0.45, 0.08], [0, 0.43, -0.12], *[[0, *lean_(q)] for q in (0.16, 0.44, 0.74, 0.83, 1.02)]], [[0.22, 0.02, 0.02], [0.245, 0.055, 0.055], [0.25, 0.065, 0.06], [0.245, 0.055, 0.06], [0.24, 0.055, 0.055], [0.245, 0.06, 0.05], [0.225, 0.042, 0.045], [0.195, 0.065, 0.045], [0.16, 0.03, 0.03]], [0, 0, 0], "seat_", NEAR, square=0.55, around=8, steps=1),
         {**box(0.3, 0.36, 0.2, [0, 0, -0.06], "star_dark", NEAR, hide="top bottom"), "when": "nr_ < 4"}, prism(0.48, [[-0.26, 0.34], [0.3, 0.38], [0.3, 0.5], [-0.12, 0.47], [-0.62, 1.12], [-0.74, 1.05]], [0, 0, 0], "seat_", MIDONLY, turn=[0, -90, 0])]
-arm = [prism(0.055, curved([(-0.2, 0.0), (0.08, 0.0), (0.06, 0.42), (0.24, 0.58, 0.05), (0.22, 0.65, 0.03), (-0.34, 0.66, 0.03), (-0.34, 0.6), (-0.14, 0.56)], 2), [0, 0, 0], "star_grey", NEAR, turn=[0, -90, 0])]
+arm = [prism(0.055, curved([(-0.2, 0.0), (0.08, 0.0), (0.06, 0.42), (0.24, 0.58, 0.05), (0.22, 0.65, 0.03), (-0.34, 0.66), (-0.34, 0.6), (-0.14, 0.56)], 2), [0, 0, 0], "star_grey", NEAR, turn=[0, -90, 0])]
 rows_ = [on(f"nr_ > {q}", [
     fan(f"ns{q}", R4(ROW1 + 1.08 * q), f"gap_ / 2 + 180 + (k + 0.5) * (360 - gap_) / ns{q}", seat, zc="0", y=f"{R4(0.12 * q)}"), fan(f"ns{q} + 1", R4(ROW1 + 1.08 * q), f"gap_ / 2 + 180 + k * (360 - gap_) / ns{q}", arm, zc="0", y=f"{R4(0.12 * q)}"),
     lathe(closed([R4(ROW1 + 1.08 * q - 0.26), 0.4], [R4(ROW1 + 1.08 * q + 0.7), 1.1], [R4(ROW1 + 1.08 * q + 0.76), 1.02], [R4(ROW1 + 1.08 * q + 0.1), 0.3]), [0, R4(0.12 * q), 0], "seat_", FAR, sweep="360 - gap_", turn=[0, "gap_ / 2 - 90", 0])]) for q in range(5)]
@@ -179,12 +179,12 @@ EDGE = [[f"({R_} * {co(CUT)} + 0.06) * {co(a)}", f"({R_} * {co(CUT)} + 0.06) * {
 WALL_SWEEP = 180 + 2 * CUT
 ring_wall = lambda pts, m, lv, y="0": [on("dome == 0", [lathe(pts, [0, y, 0], m, lv, sweep=WALL_SWEEP, turn=[0, -CUT, 0])]), on("dome == 1", [lathe(pts, [0, y, 0], m, lv, sweep="360 - 2 * da_", turn=[0, "da_ - 90", 0])])]
 near_cut = f"(dome == 0 ? {si(CUT)} : 2)"
-BRIGHT = 64
+BRIGHT = 52
 stars = [prism(0.004, [[f"sr_ * {co(45 * q)}", f"sr_ * {si(45 * q)}"] for q in range(8)], [f"({R_} * 0.996 - 0.012) * sin(ph_) * cos(el_)", f"hs + ({R_} * 0.996 - 0.012) * sin(el_)", f"({R_} * 0.996 - 0.012) * cos(ph_) * cos(el_)"], "star_lit", NEAR, count=BRIGHT, turn=["el_", "ph_ + 180", 0],
                let=dict(el_="5 + 83 * (1 - pow(1 - rand(i), 0.62))", ph_="360 * rand(i + 500)", sr_=f"{R_} * (0.0016 + 0.0007 * floor(4 * pow(rand(i + 1000), 2)))"), when=f"cos(ph_) * cos(el_) < {near_cut} - 0.03")]
 
 
-def on_sky(a, e, roll, wide, high, picture, m, far=0.975, reach=0.2, lv=NEAR):
+def on_sky(a, e, roll, wide, high, picture, m, far=0.972, reach=0.27, lv=NEAR):
     """A picture on the sky, `wide` and `high` in radii of the dome: its middle at the azimuth `a` (from the back towards the left) and the height `e`, turned by `roll`."""
     d = (-si(a) * co(e), si(e), -co(a) * co(e))
     turn = after_(about(1, a), after_(about(0, e), about(2, roll)))
@@ -194,26 +194,29 @@ def on_sky(a, e, roll, wide, high, picture, m, far=0.975, reach=0.2, lv=NEAR):
 
 
 field = [on_sky(360 / n * q + 7 * e, e, 90 * (q % 4), 0.42, 0.42, f"stars_{1 + (q + int(e)) % 2}", "star_lit") for e, n in ((13, 15), (36, 13), (59, 9), (80, 4)) for q in range(n)]  # the faint ones, two and a half thousand
-# the Milky Way: pieces of one band along a great circle that leans to the right
+# the Milky Way: pieces of one band along a great circle, from the horizon at the left up over the back to the right
+sky_dir = lambda a, e: (-si(a) * co(e), si(e), -co(a) * co(e))
+RISE, HIGH = sky_dir(52, 13.5), sky_dir(-34, 58)
+AXIS = [RISE[1] * HIGH[2] - RISE[2] * HIGH[1], RISE[2] * HIGH[0] - RISE[0] * HIGH[2], RISE[0] * HIGH[1] - RISE[1] * HIGH[0]]
+AXIS = [q / math.sqrt(sum(w * w for w in AXIS)) for q in AXIS]
 milky = []
-for q in range(8):
-    b = 22.5 * q + 11.25  # along the band, from the horizon on the right over the back to the left
-    d = moved_by(after_(about(1, -24), about(0, 34)), [co(b), si(b), 0.0])
-    ahead = moved_by(after_(about(1, -24), about(0, 34)), [-si(b), co(b), 0.0])
+for q in range(7):
+    b = 22.5 * q
+    side = [AXIS[1] * RISE[2] - AXIS[2] * RISE[1], AXIS[2] * RISE[0] - AXIS[0] * RISE[2], AXIS[0] * RISE[1] - AXIS[1] * RISE[0]]
+    d, ahead = [x * co(b) + y * si(b) for x, y in zip(RISE, side)], [y * co(b) - x * si(b) for x, y in zip(RISE, side)]
     e, a = math.degrees(math.asin(d[1])), math.degrees(math.atan2(-d[0], -d[2]))
-    if e < 6:
+    if e < 12:
         continue
-    flat_up = after_(about(1, a), about(0, e))
-    right, up = moved_by(flat_up, [1, 0, 0]), moved_by(flat_up, [0, 1, 0])
-    roll = math.degrees(math.atan2(sum(x * y for x, y in zip(ahead, up)), sum(x * y for x, y in zip(ahead, right))))
-    milky.append(on_sky(a, e, roll, 0.392, 0.62, f"milky_{1 + q % 3}", "milky_", far=0.979, reach=0.14))
+    flat_ = after_(about(1, a), about(0, e))
+    right, up = moved_by(flat_, [1, 0, 0]), moved_by(flat_, [0, 1, 0])
+    milky.append(on_sky(a, e, math.degrees(math.atan2(sum(x * y for x, y in zip(ahead, up)), sum(x * y for x, y in zip(ahead, right)))), 0.392, 0.62, f"milky_{1 + q % 3}", "milky_", far=0.978, reach=0.3))
 # a few figures everybody knows: (azimuth from the back, height) of their stars, and how bright
 FIGURES = {"plough": ((-62, 48, 3), (-55, 50, 3), (-49, 47, 2.6), (-43, 44, 2.4), (-42, 37, 2.8), (-33, 36, 2.8), (-31, 44, 3)), "hunter": ((22, 42, 3.6), (31, 41, 3), (24, 34, 2.8), (26.5, 33, 2.8), (29, 32, 2.8), (22, 24, 2.8), (32, 23, 3.8)), "chair": ((-8, 62, 2.8), (0, 65, 3), (8, 61, 3), (17, 64, 2.6), (24, 59, 2.4)), "cross": ((58, 30, 3.2), (58, 20, 3.4), (54, 26, 3), (63, 25, 2.6))}
 figures = [prism(0.004, [[f"{R_} * {R4(0.0013 * b * co(45 * q))}", f"{R_} * {R4(0.0013 * b * si(45 * q))}"] for q in range(8)], [f"({R_} * 0.996 - 0.014) * {R4(-si(a) * co(e))}", f"hs + ({R_} * 0.996 - 0.014) * {si(e)}", f"({R_} * 0.996 - 0.014) * {R4(-co(a) * co(e))}"], "star_lit", NEAR, turn=[e, a, 0]) for f in FIGURES.values() for a, e, b in f]
 AT_PANEL = f"dome == 0 ? (k + 0.5 - npl_ / 2) * {WALL_SWEEP} / npl_ : da_ + 180 + (k + 0.5) * (360 - 2 * da_) / npl_"  # the middle of a panel of the wall
 DOOR_H = "min(2.1, hs - 0.12)"
 hall = on("dome < 2", [
-    on("dome == 0", [face_(f"{R_} + {THICK}", "skin", NEAR, 12, 26), face_(R_, "sky_", NEAR, 12, 26, True), face_(f"{R_} + {THICK}", "skin", MIDONLY, 7, 14), face_(R_, "sky_", MIDONLY, 7, 14, True), face_(f"{R_} + {THICK}", "skin", FAR, 4, 8), face_(R_, "sky_", FAR, 4, 8, True),
+    on("dome == 0", [face_(f"{R_} + {THICK}", "skin", NEAR, 11, 24), face_(R_, "sky_", NEAR, 11, 24, True), face_(f"{R_} + {THICK}", "skin", MIDONLY, 7, 14), face_(R_, "sky_", MIDONLY, 7, 14, True), face_(f"{R_} + {THICK}", "skin", FAR, 4, 8), face_(R_, "sky_", FAR, 4, 8, True),
                      part("tube", "lacquer_white", MID, [0, "hs", f"{R_} * {si(CUT)}"], points=[[-0.09, -0.1], [0.1, -0.1], [0.12, -0.06], [0.12, 0.0], [0.09, 0.03], [0.09, 0.07], [-0.09, 0.09]], path=EDGE), *[box(0.24, "hs + 0.02", 0.2, [f"{s} * ({R_} * {co(CUT)} + 0.06)", 0, f"{R_} * {si(CUT)}"], "lacquer_white", ALL) for s in (1, -1)]]),
     on("dome == 1", [whole_(R_, f"{R_} + {THICK}", "skin", MID, 9), whole_(f"{R_} - 0.012", f"{R_} - 0.002", "sky_", NEAR, 9), whole_(f"{R_} - 0.01", f"{R_} + {THICK}", "skin", FAR, 4), lathe([[0.16, 0], [0.16, 0.06], [0.06, 0.1], [0.05, 0.26], [0, 0.28]], [0, f"hs + {R_} + {THICK - 0.01}", 0], "lacquer_white", NEAR)]),
     on("dome == 1", [part("tube", "skin", NEAR, [0, "hs", 0], points=[[-0.03, -0.01], [0.03, -0.01], [0.02, 0.022], [-0.02, 0.022]], path=[[f"({R_} + {THICK}) * {co(86 - 8.4 * q)} * sin(360 * (i + 0.5) / 16)", f"({R_} + {THICK}) * {si(86 - 8.4 * q)}", f"({R_} + {THICK}) * {co(86 - 8.4 * q)} * cos(360 * (i + 0.5) / 16)"] for q in range(11)], count=16)]),
@@ -223,8 +226,8 @@ hall = on("dome < 2", [
     lathe([[f"{R_} - 0.02", "hs + 0.055"], [f"{R_} - 0.05", "hs + 0.002"]], [0, 0, 0], "glow_blue", MID, sweep=f"dome == 0 ? {WALL_SWEEP} : 360", turn=[0, f"dome == 0 ? {-CUT} : 0", 0]),
     fan("npl_", f"{R_} - 0.03", f"dome == 0 ? (k + 1 - npl_ / 2) * {WALL_SWEEP} / npl_ : da_ + 180 + (k + 1) * (360 - 2 * da_) / npl_", [box(0.05, "hs - 0.25", 0.03, [0, 0.12, 0.012], "walnut_warm", NEAR, hide="back top bottom")], y="0", zc="0"),
     ring_wall([[f"{R_} - 0.034", 0.1], [f"{R_} - 0.05", 0.1], [f"{R_} - 0.05", 0]][::1], "walnut_warm", NEAR), field, milky, stars, figures,
-    fan("npl_", f"{R_} - 0.03", AT_PANEL, [box(0.3, 0.17, 0.1, [0, "hs - 0.36", 0.07], "star_dark", NEAR, hide="back", when="k % 2 == 0"), prism(0.012, ring_(0.062, 14), [-0.07, "hs - 0.275", 0.124], "star_grey", NEAR, when="k % 2 == 0"), prism(0.012, ring_(0.035, 10), [0.075, "hs - 0.275", 0.124], "star_grey", NEAR, when="k % 2 == 0"),
-                                           along_z(0.045, 0.12, 0, "hs - 0.2", 0.11, "star_dark", when="k % 2 == 1"), prism(0.006, ring_(0.036, 10), [0, "hs - 0.2", 0.174], "lamp_warm_", NEAR, when="k % 2 == 1"), box(0.03, 0.03, 0.06, [0, "hs - 0.17", 0.03], "star_dark", NEAR, when="k % 2 == 1")], y="0", zc="0"),
+    fan("npl_", f"{R_} - 0.03", AT_PANEL, [box(0.3, 0.17, 0.1, [0, "hs - 0.36", 0.07], "star_dark", NEAR, hide="back", when="k % 2 == 0"), prism(0.012, ring_(0.062, 10), [-0.07, "hs - 0.275", 0.124], "star_grey", NEAR, when="k % 2 == 0"), prism(0.012, ring_(0.035, 8), [0.075, "hs - 0.275", 0.124], "star_grey", NEAR, when="k % 2 == 0"),
+                                           prism(0.12, ring_(0.045, 10), [0, "hs - 0.2", 0.11], "star_dark", NEAR, when="k % 2 == 1"), prism(0.006, ring_(0.036, 8), [0, "hs - 0.2", 0.174], "lamp_warm_", NEAR, when="k % 2 == 1"), box(0.03, 0.03, 0.06, [0, "hs - 0.17", 0.03], "star_dark", NEAR, when="k % 2 == 1")], y="0", zc="0"),
     # outside: plinth and the moulding on which the dome rests
     ring_wall([[f"{R_} + {THICK}", 0], [f"{R_} + {THICK + 0.06}", 0], [f"{R_} + {THICK + 0.06}", 0.3], [f"{R_} + {THICK}", 0.34]][1:], "lacquer_white", NEAR), ring_wall(closed([f"{R_} + {THICK - 0.02}", "hs - 0.1"], [f"{R_} + {THICK + 0.05}", "hs - 0.08"], [f"{R_} + {THICK + 0.09}", "hs - 0.02"], [f"{R_} + {THICK + 0.09}", "hs + 0.03"], [f"{R_} + {THICK - 0.03}", "hs + 0.08"]), "lacquer_white", MID),
     # the way in, in front, when the dome is whole

@@ -72,7 +72,7 @@ def voussoirs(along, m, levels, width, proud, share, **k):
     let = dict(s=f"i % {ns}" if share == 1 else f"2 * (i % {share}) + 1", q=f"floor(i / {ns if share == 1 else share})", g=f"q % {a}", l=f"floor(q / {a})", a0=f"180 * s / {ns} + gap", a1=f"180 * (s + 1) / {ns} - gap", am="(a0 + a1) / 2", e="1 - cos((a1 - a0) / 2)", own="0.007 * (rand(i * 7 + 3) - 0.5)")
     ox, oy, ix, iy = f"({h} + 0.03)", "(ri + 0.03)", f"({h} - ad - {proud} + own)", f"(ri - ad - {proud} + own)"
     bow = lambda x, y: f"e * sqrt(pow({x} * abs(cos(am)), 2) + pow({y} * sin(am), 2))"
-    pts = [[f"{ox} * cos(a0)", f"{oy} * sin(a0)", 0, bow(ox, oy)], [f"{ox} * cos(a1)", f"{oy} * sin(a1)"], [f"{ix} * cos(a1)", f"{iy} * sin(a1)", 0, f"-({bow(ix, iy)})"], [f"{ix} * cos(a0)", f"{iy} * sin(a0)"]]
+    pts = [[f"{ox} * cos(a0)", f"{oy} * sin(a0)"], [f"{ox} * cos(a1)", f"{oy} * sin(a1)"], [f"{ix} * cos(a1)", f"{iy} * sin(a1)", 0, f"-({bow(ix, iy)})"], [f"{ix} * cos(a0)", f"{iy} * sin(a0)"]]
     return prism(f"{width} + 2 * {proud} - 0.006 * rand(i * 5 + 1)", pts, spot(along, "g", "l"), m, levels, let=let, turn=[0, turn, 0], **k)
 
 
@@ -97,8 +97,8 @@ def capital(at, a, rn, h, count, let):
         return shell(5, net, 0.02, at, m, NEAR, let={**let, "o": "i % 4 * 90"}, count=f"4 * ({count})", turn=[0, "o", 0], steps=2, hide="back left right top bottom", **k)
     r, up = f"({a} * 0.9)", f"({h} - {a} * 0.05)"
     arc = [[f"-1 * {r}", up], *[[f"{r} * {num(-cos(k * 20))}", f"{up} - {r} * {num(sin(k * 20))}"] for k in range(1, 9)], [r, up]]
-    leaf = lambda dist, high, wide, turn: skin([[0, 0, f"{dist} * 0.62"], [0, f"0.5 * {high}", f"{dist} * 0.8"], [0, f"0.9 * {high}", f"{dist} * 1.0"], [0, f"1.0 * {high}", f"{dist} * 1.13"], [0, f"0.8 * {high}", f"{dist} * 1.19"]],
-        [[f"{q} * {wide}", f"{w} * {wide}"] for q, w in ((0.3, 0.1), (0.52, 0.12), (0.46, 0.14), (0.4, 0.16), (0.16, 0.1))], at, "carving", NEAR, let={**let, "o": f"i % 4 * 90 + {turn}"}, count=f"4 * ({count})", turn=[0, "o", 0], steps=2, around=8, hide="bottom", when=f"{COLUMN} && cap == 0")
+    leaf = lambda dist, high, wide, turn: skin([[0, f"0.04 * {high}", f"{dist} * 0.47"], [0, f"0.5 * {high}", f"{dist} * 0.68"], [0, f"0.86 * {high}", f"{dist} * 0.93"], [0, f"0.985 * {high}", f"{dist} * 1.04"], [0, f"0.9 * {high}", f"{dist} * 1.09"]],
+        [[f"{q} * {wide}", f"{w} * {wide}"] for q, w in ((0.3, 0.12), (0.56, 0.15), (0.56, 0.19), (0.46, 0.2), (0.3, 0.14))], at, "carving", NEAR, let={**let, "o": f"i % 4 * 90 + {turn}"}, count=f"4 * ({count})", turn=[0, "o", 0], steps=1, around=10, hide="bottom", when=f"{COLUMN} && cap == 0")
     return [body("carving", ((0, 0), (0.3, 0.17), (0.66, 0.45), (1, 0.86)), when=f"{COLUMN} && cap == 0"), leaf(f"({a} * 1.3)", h, f"({a} * 0.62)", 45),
             body("stone", ((0, 0), (0.24, 0.65), (0.5, 0.866), (1, 1)), when=f"{COLUMN} && cap == 1"),
             prism(0.05, arc, [f"{at[0]} + ({a} - 0.005) * sin(o)", at[1], f"{at[2]} + ({a} - 0.005) * cos(o)"], "stone", NEAR, let={**let, "o": "i % 4 * 90"}, count=f"4 * ({count})", turn=[0, "o", 0], round=0.006, when=f"{COLUMN} && cap == 1 && nx * nz < 13")]
@@ -158,16 +158,16 @@ groin_let = dict(
     gx="w / 2 - edge", gz="d / 2 - edge", big="max(bay, sqrt(4 * gx * gz / 18))", nx="max(1, round(2 * gx / big))", nz="max(1, round(2 * gz / big))", px="2 * gx / nx", pz="2 * gz / nz", hx="px / 2", hz="pz / 2",
     # an arch stands out from the web by `ad`; the webs spring from beside the middle of the column, by `off`
     ad="clamp(0.3 * aw, 0.09, 0.24)", off="arches < 2 ? aw / 2 - ad : 0", wx="hx - off", wz="hz - off",
-    ri="tall * max(wx, wz)", sag="0.12 * ri", tw=0.14, low="ri + tw + 0.03", spring="stand == 3 ? 0 : max(h - low, 1.3 + aw)", rc="0.42 * aw", ca="0.66 * aw", ch="1.05 * aw", si="stand < 2 && cap == 0 ? 0.32 * aw : 0.15 * aw", yn="spring - 0.4 * ab0 - si - ch",
+    ri="tall * max(wx, wz)", sag="0.12 * ri", tw=0.14, low="ri + tw + 0.03 + sag * off / min(wx, wz)", spring="stand == 3 ? 0 : max(h - low, 1.3 + aw)", rc="0.42 * aw", ca="0.66 * aw", ch="1.05 * aw", si="stand < 2 && cap == 0 ? 0.32 * aw : 0.15 * aw", yn="spring - 0.4 * ab0 - si - ch",
     sx_="2 * round(min(9, 0.785 * (wx + ri) / 0.35)) + 1", sz_="2 * round(min(9, 0.785 * (wz + ri) / 0.35)) + 1", gap="0.24 / ri", many="nx * (nz + 1) * sx_ + nz * (nx + 1) * sz_ > 450 ? 1 : 0", as_="aw - 0.012",
     thin="arches < 2 ? 0 : 0.062", ft="1 - sqrt(1 - pow(0.72 - 0.06 / ri, 2))", fx="off + wx * ft - 0.35 * tw", fz="off + wz * ft - 0.35 * tw",
     # lamps hang under the arches between one bay and the next, so that light comes from the side and shows the creases
-    lz_="max(1, nz - 1)", top_="spring + ri - (nz > 1 && arches < 2 ? ad : nz > 1 ? 0 : sag)", ly="max(spring - 0.1 * ri, top_ - 1.1)")
+    lz_="max(1, nz - 1)", top_="spring + ri - (nz > 1 && arches < 2 ? ad : nz > 1 ? 0 : sag)", ly="max(spring + 0.02, top_ - 1.1)")
 LAMP = ["-gx + px * (i % nx + 0.5)", "ly", "nz > 1 ? -gz + pz * (floor(i / nx) + 1) : 0"]
 ARCHES = "arches < 2"
 vault_groin = recipe("vault_groin", "Groin vault", M + "crypts and aisles with bays of 2.5 to 5 m, halls and churches of 6 to 12 m; arches of 35 to 80 cm between the bays, webs of 12 to 30 cm; columns of 2 to 3 m in a crypt",
     ["w", "stand == 3 ? low : spring + low", "d"],
-    [length("w", "Largura", "Width", 7, 3, 24, "x"), length("d", "Comprimento", "Length", 7, 3, 36, "z"), length("h", "Altura", "Height", 4.3, 3, 14, "y", when=STANDS), length("bay", "Tamanho de cada tramo", "Size of each bay", 3.1, 2.4, 7.5, step=0.05), ratio("tall", "Curva (1 = meio círculo)", "Curve (1 = half circle)", 1, 0.55, 1.3),
+    [length("w", "Largura", "Width", 3.9, 3, 24, "x"), length("d", "Comprimento", "Length", 7, 3, 36, "z"), length("h", "Altura", "Height", 4.3, 3, 14, "y", when=STANDS), length("bay", "Tamanho de cada tramo", "Size of each bay", 3.1, 2.4, 7.5, step=0.05), ratio("tall", "Curva (1 = meio círculo)", "Curve (1 = half circle)", 1, 0.55, 1.3),
      length("band", "Largura dos arcos", "Width of the arches", 0.42, 0.28, 0.9), choice("arches", "Arcos entre os tramos", "Arches between the bays", "one", ("one", "Uma pedra", "One stone"), ("two", "Duas pedras alternadas", "Two stones by turns"), ("none", "Sem arcos", "None")),
      choice("webs", "Panos da abóbada", "Webs of the vault", "plaster", ("plaster", "Rebocados", "Plastered"), ("stones", "Pedra à vista", "Bare stone")),
      choice("stand", "Apoio", "Stands on", "mixed", ("mixed", "Colunas torcidas e lisas", "Twisted and plain columns"), ("columns", "Colunas lisas", "Plain columns"), ("piers", "Pilares", "Piers"), ("none", "Nada: para as suas paredes", "Nothing: for your own walls")),
@@ -188,7 +188,7 @@ vault_groin = recipe("vault_groin", "Groin vault", M + "crypts and aisles with b
      # rubble over the haunches: seen from above, the pockets are closed
      box("x1 - x0", 0.12, "z1 - z0", ["(x0 + x1) / 2", "spring + 0.72 * ri - 0.06", "(z0 + z1) / 2"], "web", MID, let=dict(cx="-gx + px * (i % (nx + 1))", cz="-gz + pz * floor(i / (nx + 1))", x0="max(-gx, cx - fx)", x1="min(gx, cx + fx)", z0="max(-gz, cz - fz)", z1="min(gz, cz + fz)"), count="(nx + 1) * (nz + 1)"),
      on(STANDS, column_grid()), lamps(LAMP, "top_", "nx * lz_", "lamp")],
-    groin_let, over=0.05, loose=True, lights=[dict(at=[LAMP[0], "ly - 0.07", LAMP[2]], lumens="2600 * max(1, hx * hz / 2.4)", kelvin=2900, count="nx * lz_", when="lamp")], facts=[fact("bays", "Tramos", "Bays", "nx * nz"), fact("spring", "Altura do nascimento", "Height of the springing", "spring", "m")])
+    groin_let, over=0.05, loose=True, lights=[dict(at=[LAMP[0], "ly - 0.07", LAMP[2]], lumens="2600 * max(1, hx * hz / 2.4)", kelvin=3300, count="nx * lz_", when="lamp")], facts=[fact("bays", "Tramos", "Bays", "nx * nz"), fact("spring", "Altura do nascimento", "Height of the springing", "spring", "m")])
 
 # ------------------------------------------------------------------ rib vault: arcs that spring together from every support, webs from rib to rib
 class Arc:
