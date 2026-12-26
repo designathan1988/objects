@@ -1,5 +1,6 @@
 """interior.decor, first half: what hangs on a wall or a window, and what is made of cloth. Usage: python3 tools/families/decor.py
 decor2.py has what stands on a table or on the floor."""
+from facade import S, outlines, whole_
 from parts import *
 from plants import lying
 
@@ -213,20 +214,17 @@ rug_round = recipe("rug_round", "Round rug", M + "tapetes redondos de 1,00 a 2,5
     dict(re="w / 2 - (weave == 0 ? 0 : fringe)", turns="clamp(round((re - 0.03) / 0.062), 3, 28)", bw_="(re - 0.03) / turns", nf="clamp(round(re * 6.28 / 0.028), 24, 260)", petals="2 * round(clamp(re * 7, 4, 8))"),
     over=0.012, anchors=[anchor("stand", "stand", [0, "pile", 0], 0)], facts=[fact("area", "Área", "Area", "3.1416 * re * re", "m2")])
 
-INK = lambda points, x, holes=None: upright([[v(x, a), b, *c] for a, b, *c in points], 0.004, [0, "h - 0.0025", 0], "ink", ALL, when="kind == 0", **(dict(holes=[[[v(x, a), b, *c] for a, b, *c in q] for q in holes]) if holes else {}))
+HELLO = [upright([[f"tl_ * {x + a:.4f}", f"tl_ * {b - 0.5:.4f}"] for a, b in q], 0.004, [0, "h - 0.0025", 0], "ink", ALL, when="kind == 0") for x, c in zip((-2.26, -1.2, -0.28, 0.6, 1.48), "HELLO") for q in outlines(S[c][1], 0.1, whole_(c))]
 doormat = recipe("doormat", "Doormat", M + "capachos de 40 x 60, 50 x 80 e 60 x 90 cm, fibra de coco de 15 a 20 mm sobre borracha, borracha vazada de 10 a 16 mm", ["w", "h", "d"],
     [W(0.7, 0.4, 1.6), D(0.45, 0.3, 1), H(0.017, 0.01, 0.03, "Espessura", "Thickness"), choice("kind", "Tipo", "Kind", "word", ("word", "Coco com palavra", "Coir with a word"), ("chevron", "Coco em zigue-zague", "Zigzag coir"), ("strips", "Escovas em trilhos", "Brushes in rails"), ("holes", "Borracha vazada", "Open rubber")), stuff("mat_", "Fibra", "Fibre", "coir", "carpet", "kind != 3"), stuff("ink", "Cor do desenho", "Pattern colour", "carpet_graphite", "carpet", "kind < 3")],
     [on("kind < 2", [box("w", 0.004, "d", [0, 0, 0], "rubber", ALL, round=0.001), box("w - 0.012", "h - 0.004", "d - 0.012", [0, 0.0035, 0], "mat_", ALL, round=0.003, hide="bottom")]),
      # a word in thick letters, and a line round it
      on("kind == 0", [box("i < 2 ? w - 0.07 : 0.01", 0.003, "i < 2 ? 0.01 : d - 0.09", ["i < 2 ? 0 : (i == 2 ? -1 : 1) * (w / 2 - 0.04)", "h - 0.0015", "i < 2 ? (i == 0 ? -1 : 1) * (d / 2 - 0.04) : 0"], "ink", MID, count=4, hide="bottom")]),
-     INK([["-tl_ * 0.36", "-tl_ / 2", "tl_ * 0.35"], ["tl_ * 0.36", "-tl_ / 2", "tl_ * 0.35"], ["tl_ * 0.36", "tl_ / 2", "tl_ * 0.35"], ["-tl_ * 0.36", "tl_ / 2", "tl_ * 0.35"]], "-tl_ * 0.92", [[["-tl_ * 0.17", "-tl_ * 0.31", "tl_ * 0.16"], ["tl_ * 0.17", "-tl_ * 0.31", "tl_ * 0.16"], ["tl_ * 0.17", "tl_ * 0.31", "tl_ * 0.16"], ["-tl_ * 0.17", "tl_ * 0.31", "tl_ * 0.16"]]]),
-     INK([["-tl_ * 0.26", "-tl_ / 2"], ["tl_ * 0.28", "-tl_ / 2"], ["tl_ * 0.28", "-tl_ * 0.31"], ["-tl_ * 0.07", "-tl_ * 0.31"], ["-tl_ * 0.07", "tl_ / 2"], ["-tl_ * 0.26", "tl_ / 2"]], "tl_ * 0.02"),
-     INK([["-tl_ * 0.4", "-tl_ / 2"], ["-tl_ * 0.2", "-tl_ / 2"], ["-tl_ * 0.14", "-tl_ * 0.3"], ["tl_ * 0.14", "-tl_ * 0.3"], ["tl_ * 0.2", "-tl_ / 2"], ["tl_ * 0.4", "-tl_ / 2"], ["tl_ * 0.1", "tl_ / 2"], ["-tl_ * 0.1", "tl_ / 2"]], "tl_ * 0.85", [[["-tl_ * 0.09", "-tl_ * 0.13"], ["tl_ * 0.09", "-tl_ * 0.13"], [0, "tl_ * 0.22"]]]),
-     INK([["-tl_ * 0.09", "tl_ * 0.56"], ["tl_ * 0.0", "tl_ * 0.56"], ["tl_ * 0.16", "tl_ * 0.74"], ["tl_ * 0.02", "tl_ * 0.74"]], "tl_ * 0.87"),
+     HELLO,
      on("kind == 1", [upright([["xs", "-zz"], ["xs + zp / 2", "-zz - zh"], ["xs + zp", "-zz"], ["xs + zp", "-zz + zt_"], ["xs + zp / 2", "-zz - zh + zt_"], ["xs", "-zz + zt_"]], 0.0035, [0, "h - 0.0022", 0], "ink", MID, let=dict(zp="(w - 0.05) / za", zh="zp * 0.42", zt_="(d - 0.06) / zr * 0.36", xs="-w / 2 + 0.025 + zp * (i % za)", zz="-d / 2 + 0.03 + zt_ + (d - 0.06 - zt_ - zh) * floor(i / za) / (zr - 1)"), count="za * zr"), box("w - 0.05", 0.0035, "(d - 0.06) / zr * 0.4", [0, "h - 0.004", "-d / 2 + 0.03 + (d - 0.06) * (i + 0.5) / zr"], "ink", FAR, count="zr", hide="bottom left right front back")]),
      on("kind == 2", [box("w - 0.012", "h - 0.0065", "d / nb * 0.6", [0, 0.004, "-d / 2 + d / nb * (i + 0.5)"], ["mat_", "ink"], ALL, count="nb", pick="i % 4 == 2 ? 1 : 0", round=0.002, hide="bottom left right"), box("w - 0.004", "h", 0.005, [0, 0, "-d / 2 + 0.0025 + (d - 0.005) * i / nb"], "alu_natural", ALL, count="nb + 1", round=0.001, hide="bottom", grain="x"), box("w - 0.006", 0.004, "d - 0.006", [0, 0.0005, 0], "rubber", MID), box(0.005, "h", "d", [f"{sg} * (w / 2 - 0.0025)", 0, 0], "alu_natural", MID, count=2, round=0.001, hide="bottom", grain="z")]),
      on("kind == 3", [box("w", "h", 0.02, [0, 0, f"{sg} * (d / 2 - 0.01)"], "rubber", ALL, count=2, round=0.003, hide="bottom"), box(0.02, "h", "d - 0.04", [f"{sg} * (w / 2 - 0.01)", 0, 0], "rubber", ALL, count=2, round=0.003, hide="bottom front back"), prism("h - 0.002", [["-xr / 2", "-zr_ / 2"], ["xr / 2", "-zr_ / 2"], ["xr / 2", "zr_ / 2"], ["-xr / 2", "zr_ / 2"]], ["-w / 2 + 0.02 + xr * (i % nx + 0.5)", "h / 2 - 0.0005", "-d / 2 + 0.02 + zr_ * (floor(i / nx) + 0.5)"], "rubber", NEAR, holes=[[["-ho", 0, 0, "ho"], ["ho", 0, 0, "ho"]]], count="nx * nz", turn=[-90, 0, 0], let=dict(ho="min(xr, zr_) * 0.36")), box("w - 0.04", "h * 0.8", "d - 0.04", [0, 0, 0], "rubber", FROM_MID, hide="bottom left right front back")])],
-    dict(tl_="min((w - 0.14) / 2.75, (d - 0.13) / 1.3)", za="clamp(round(w / 0.1), 4, 14)", zr="clamp(round(d / 0.085), 3, 10)", nb="max(6, round(d / 0.032))", hole="max(0.062, sqrt(w * d / 220))", nx="max(4, round((w - 0.04) / hole))", nz="max(3, round((d - 0.04) / hole))", xr="(w - 0.04) / nx", zr_="(d - 0.04) / nz"),
+    dict(tl_="min((w - 0.15) / 4.75, (d - 0.13) / 1.3)", za="clamp(round(w / 0.1), 4, 14)", zr="clamp(round(d / 0.085), 3, 10)", nb="max(6, round(d / 0.032))", hole="max(0.062, sqrt(w * d / 220))", nx="max(4, round((w - 0.04) / hole))", nz="max(3, round((d - 0.04) / hole))", xr="(w - 0.04) / nx", zr_="(d - 0.04) / nz"),
     over=0.006, anchors=[anchor("stand", "stand", [0, "h", 0], 180)])
 
 # ------------------------------------------------------------------ clock

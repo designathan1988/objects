@@ -8,12 +8,12 @@
   [{"w": 8, "frame": "steel", "arms": "ends", "board": 0.05}, "8,00 m, ripas emendadas nos apoios"]
  ],
  "kiosk": [
-  [{"w": 2.2, "d": 2.2, "h": 2.9, "text": "flores"}, "2,20 x 2,20 m"],
+  [{"w": 2.2, "d": 2.2, "h": 2.9, "text": "flowers"}, "2,20 x 2,20 m"],
   [{}, "2,80 x 2,40 m, como vem"],
   [{"text": "cafe", "roof": "roof_clay", "stools": false, "frame": "iron_black"}, "sem banquetas, telha de barro"],
   [{}, "fechado", {"open": {}}],
-  [{"w": 4.2, "d": 2.8, "text": "lanches", "roof": "sheet_graphite"}, "4,20 x 2,80 m"],
-  [{"w": 6, "d": 4, "h": 3.8, "text": "sucos"}, "6,00 x 4,00 m"]
+  [{"w": 4.2, "d": 2.8, "text": "snacks", "roof": "sheet_graphite"}, "4,20 x 2,80 m"],
+  [{"w": 6, "d": 4, "h": 3.8, "text": "juice"}, "6,00 x 4,00 m"]
  ],
  "bike_station": [
   [{"w": 2.5, "bikes": 1}, "2,50 m, duas vagas"],

@@ -112,7 +112,7 @@ def scoreboard(s):
     red, amber = "signal_red", "signal_amber"
     face = lambda t, cap, u, y, m: text(t, cap, s.at(u, y, 0.086), m, {0: "f", 1: "r", 2: "b", 3: "l"}[s.way], lv=MID, r=0.08)
     return [s.box(0.12, 3.2, 0.12, [f"{sg} * 1.1", 0, 0], "metal", ALL, count=2, round=0.004), s.box(0.4, 0.02, 0.4, [f"{sg} * 1.1", 0, 0], "metal", MID, count=2), s.box(3.0, 1.5, 0.16, [0, 2.3, 0], "sign_black", ALL, round=0.011), s.box(3.06, 0.06, 0.2, [0, "i == 0 ? 2.27 : 3.77", 0], "metal", MID, count=2), s.box("i < 2 ? 0.42 : 1.0", "i < 2 ? 0.55 : 0.3", 0.004, ["i < 2 ? (i * 2 - 1) * 0.95 : 0", "i < 2 ? 2.78 : 3.13", 0.0815], [red, red, amber], FAR, count=3, hide="back left right top bottom"),
-            face("CASA", 0.13, -0.95, 3.5, "signal_white"), face("FORA", 0.13, 0.95, 3.5, "signal_white"), face("3", 0.6, -0.95, 2.75, red), face("2", 0.6, 0.95, 2.75, red), face("17", 0.32, -0.3, 3.12, amber), face("45", 0.32, 0.33, 3.12, amber), s.box(0.045, 0.045, 0.006, ["-0.02", "i == 0 ? 3.18 : 3.32", 0.083], amber, MID, count=2), face("2", 0.2, 0, 2.62, "signal_green"), s.box(0.05, 0.05, 0.006, ["(i - 3.5) * 0.12", 2.45, 0.083], ["signal_green", "lens_green"], NEAR, count=8, pick="i < 5 ? 0 : 1")]
+            face("HOME", 0.13, -0.95, 3.5, "signal_white"), face("AWAY", 0.13, 0.95, 3.5, "signal_white"), face("3", 0.6, -0.95, 2.75, red), face("2", 0.6, 0.95, 2.75, red), face("17", 0.32, -0.3, 3.12, amber), face("45", 0.32, 0.33, 3.12, amber), s.box(0.045, 0.045, 0.006, ["-0.02", "i == 0 ? 3.18 : 3.32", 0.083], amber, MID, count=2), face("2", 0.2, 0, 2.62, "signal_green"), s.box(0.05, 0.05, 0.006, ["(i - 3.5) * 0.12", 2.45, 0.083], ["signal_green", "lens_green"], NEAR, count=8, pick="i < 5 ? 0 : 1")]
 
 
 L3 = math.degrees(math.asin(6.6 / 6.75))

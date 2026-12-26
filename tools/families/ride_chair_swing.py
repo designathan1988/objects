@@ -106,7 +106,7 @@ def held(points, sides=20):
 
 oval = lambda n=20, r=1.0: [(r * math.cos(2 * math.pi * q / n), r * math.sin(2 * math.pi * q / n)) for q in range(n)]
 blob = lambda x, y, r, n=9, seed=0, flat_=1.0: [(x + r * (1 + 0.16 * math.sin(q * 2.4 + seed)) * math.cos(2 * math.pi * q / n), y + flat_ * r * (1 + 0.16 * math.sin(q * 2.4 + seed)) * math.sin(2 * math.pi * q / n)) for q in range(n)]
-wave = lambda y, high, bumps, seed, low=-1.2: [(-1.1, low), (1.1, low)] + [(1.1 - 2.2 * q / 12, y + high * math.sin(bumps * (1 - q / 6) + seed)) for q in range(13)]
+wave = lambda y, high, bumps, seed, low=-1.2: [(-1.1, low), (1.1, low)] + [(1.1 - 2.2 * q / many, y + high * math.sin(bumps * (1 - 2 * q / many) + seed)) for many in [8 if high else 1] for q in range(many + 1)]
 tree = lambda x, y, r, tall: [(x - 0.04, y), (x + 0.04, y), (x + 0.03, y + tall - 1.4 * r)] + [(x + r * (1 + 0.17 * math.sin(q * 2.6)) * math.cos(math.radians(-75 + 330 * q / 10)), y + tall - r * 0.6 + r * (1 + 0.17 * math.sin(q * 2.6)) * math.sin(math.radians(-75 + 330 * q / 10))) for q in range(11)] + [(x - 0.03, y + tall - 1.4 * r)]
 SCENES = [  # painted from the back to the front: (colour, outline); each fills the oval -1..1
     [("paint_sky", oval()), ("paint_peak", [(-1.1, -0.2), (1.1, -0.2), (1.1, 0.2), (0.72, 0.42), (0.4, 0.12), (0.12, 0.62), (-0.2, 0.2), (-0.62, 0.5), (-1.1, 0.0)]), ("paint_snow", [(0.12, 0.62), (-0.02, 0.43), (0.08, 0.46), (0.14, 0.38), (0.25, 0.44)]), ("paint_lake", wave(-0.14, 0.0, 0, 0)), ("paint_meadow", wave(-0.48, 0.12, 2.2, 1.0)), ("paint_wood", tree(0.54, -0.6, 0.3, 0.9)), ("paint_meadow", blob(0.47, 0.2, 0.14, 8, 1, 0.7)), ("paint_wood", tree(-0.66, -0.55, 0.2, 0.55))],
@@ -116,9 +116,9 @@ SCENES = [  # painted from the back to the front: (colour, outline); each fills 
 ]
 
 
-def picture(scene, sx, sy, oy, lift, when, lv=NEAR):
-    """A scene in relief: each colour a thin plate over the one behind."""
-    return [prism(0.008, scaled(held(list(line)), sx, sy, 0, oy), [0, 0, R4(lift + 0.004 * q)], m, MID if q in (0, len(scene) // 2) else lv, when=when) for q, (m, line) in enumerate(scene)]
+def picture(scene, sx, sy, oy, lift, when, kept):
+    """A scene in relief: each colour a thin plate over the one behind; `kept` are those still told apart from farther off."""
+    return [prism(0.008, scaled(held(list(line)), sx, sy, 0, oy), [0, 0, R4(lift + 0.004 * q)], m, MID if q in kept else NEAR, when=when) for q, (m, line) in enumerate(scene)]
 
 
 def curl(x, y, heading, way, size, turns=0.9, steps=5):
@@ -136,7 +136,7 @@ def leafwork(way, start, stem, end, size, wide=0.055):
     for k, (x, y) in enumerate(path):
         (ax, ay), (bx, by) = path[max(k - 1, 0)], path[min(k + 1, n - 1)]
         l, u = math.hypot(bx - ax, by - ay) or 1, k / (n - 1)
-        half = wide / 2 * (0.42 + 0.58 * math.sin(math.pi * u)) * (1.45 if 5 < k < n - 6 and k % 3 == 1 else 0.9)
+        half = wide / 2 * (0.42 + 0.58 * math.sin(math.pi * u))
         nx, ny = (ay - by) / l * half, (bx - ax) / l * half
         left.append((x + nx, y + ny))
         right.append((x - nx, y - ny))
@@ -148,7 +148,7 @@ def flowers(x, y, size, sx, sy, oy, lift, lv=NEAR, seed="k"):
     """A bunch: leaves behind, a round of blooms, their hearts."""
     round_ = lambda shape, many, turn_: [(x + size * q_ * co(turn_ + 360 * (n_ + u) / many), y + size * q_ * si(turn_ + 360 * (n_ + u) / many)) for n_ in range(many) for u, q_ in shape]
     out = [prism(0.008, scaled(round_(((0, 0.35), (0.3, 0.86), (0.5, 1.18)), 4, 10), sx, sy, 0, oy), [0, 0, lift], "paint_wood", lv)]
-    out += [prism(0.01, scaled(round_(((0, 0.4), (0.25, 0.72), (0.5, 0.8), (0.75, 0.72)), 5, 0), sx, sy, 0, oy), [0, 0, R4(lift + 0.006)], ["paint_petal", "enamel_yellow", "paint_ivory"], lv, pick=seed), prism(0.012, scaled(round_(((0, 0.24),), 8, 0), sx, sy, 0, oy), [0, 0, R4(lift + 0.012)], ["enamel_yellow", "enamel_red", "enamel_orange"], lv, pick=seed)]
+    out += [prism(0.01, scaled(round_(((0, 0.4), (0.25, 0.72), (0.5, 0.8), (0.75, 0.72)), 5, 0), sx, sy, 0, oy), [0, 0, R4(lift + 0.006)], ["paint_petal", "paint_ivory", "enamel_red", "enamel_yellow"], lv, pick=seed), prism(0.012, scaled(round_(((0, 0.24),), 8, 0), sx, sy, 0, oy), [0, 0, R4(lift + 0.012)], ["enamel_yellow", "enamel_orange"], lv, pick=seed)]
     return out
 
 
@@ -169,23 +169,31 @@ drum = lambda r, y, tall, m, lv=MID: prism(tall, eight(f"({r}) * {C8}"), [0, f"{
 bay = lambda parts, r, y, half=False, id="spin": ring("ns", f"(k + {0.5 if half else 0}) * 360 / ns", r, y, parts, id)
 
 # ------------------------------------------------------------------ the rounding boards
-LOBES = [(0.455, 0.98), (0.44, 1.05), (0.4, 1.08), (0.345, 1.06), (0.31, 1.14), (0.22, 1.12), (0.18, 1.2), (0.115, 1.18), (0.095, 1.28), (0.055, 1.35)]
-LOBES = [(x, R4(y * 1.17)) for x, y in LOBES]
-LOBES += [(0.0, 1.62)] + [(-x, y) for x, y in LOBES[::-1]]
+def crest():
+    """The head of a board from its right shoulder to its left: lobes that rise towards the crown in the middle; x in widths of the board, y in metres."""
+    out = [(0.455, 1.12)]
+    for (ax, ay), (bx, by), high, steps in (((0.455, 1.16), (0.325, 1.2), 0.075, 4), ((0.325, 1.2), (0.205, 1.26), 0.075, 4), ((0.205, 1.26), (0.115, 1.36), 0.06, 3), ((0.115, 1.36), (0.0, 1.62), 0.055, 4)):
+        for q in range(0, steps):
+            u = q / steps
+            out.append((R4(ax + (bx - ax) * u), R4(ay + (by - ay) * u + high * math.sin(math.pi * u))))
+    return out + [(0.0, 1.62)] + [(-x, y) for x, y in out[::-1]]
+
+
+LOBES = crest()
 SCROLL = [leafwork(1, (0.42, 1.2), [(0.55, 1.19), (0.68, 1.16), (0.8, 1.08), (0.9, 0.97), (0.97, 0.84), (1.0, 0.7), (1.005, 0.56), (0.98, 0.42), (0.92, 0.29), (0.82, 0.18), (0.7, 0.12)], (0.57, 0.1), 0.085, 0.062)]
 
 
 def board(grow, m, lift, lv, plain=False):
     """One board with its crest cut in lobes; `grow`: how far it stands out behind the one before it."""
-    line_ = [q for k, q in enumerate(LOBES) if (k in (0, 9, 18) if plain else k % 2 == 0 or lv == NEAR)]
+    line_ = [q for k, q in enumerate(LOBES) if (k in (0, len(LOBES) // 2, len(LOBES) - 1) if plain else k % 4 == 0 or lv == NEAR)]
     rows = [[f"{x} * bw + {R4(grow * (1 if x > 0 else -1 if x < 0 else 0))}", R4(y + grow)] for x, y in line_]
-    return prism(0.05, [[f"-0.455 * bw - {grow}", -grow], [f"0.455 * bw + {grow}", -grow], *rows], [0, 0, lift], m, lv)
+    return prism(0.05, [[f"-0.455 * bw - {grow}", -grow], [f"0.455 * bw + {grow}", -grow], *rows], [0, 0, lift], m, lv, fit=True)
 
 
 UX = "bw / 2.35"
 boards = leaning("bt", [
-    board(0.035, "fair_gold", 0, NEAR), board(0.0, "pa", 0.022, NEAR), board(0.02, "pa", 0.01, [1, 1]), board(0.02, "pa", 0.01, FAR, True), *[picture(s, "bw * 0.315", 0.43, 0.65, 0.05, f"k % 3 == {q}") for q, s in enumerate(SCENES)],
-    framed("bw * 0.325", 0.445, 0.65, 0.075, r=0.036, n=24, lv=NEAR), prism(0.03, scaled(oval(16), "bw * 0.345", 0.475, 0, 0.65), [0, 0, 0.035], "fair_gold", [1, 1]), *[prism(0.035, scaled([(way * x, y) for x, y in line_[::way]], UX, 1), [0, 0, 0.062], "fair_gold", NEAR) for line_ in SCROLL for way in (1, -1)],
+    board(0.035, "fair_gold", 0, NEAR), board(0.0, "pa", 0.022, NEAR), board(0.02, "pa", 0.01, [1, 1]), board(0.02, "pa", 0.01, FAR, True), *[picture(s, "bw * 0.315", 0.43, 0.65, 0.05, f"k % 3 == {q}", ((0, 1, 4), (0, 2, 4), (0, 2, 3))[q]) for q, s in enumerate(SCENES)], prism(0.03, scaled(oval(6), "bw * 0.33", 0.45, 0, 0.65), [0, 0, 0.04], ["paint_lake", "paint_dusk", "paint_meadow"], FAR, pick="k"),
+    framed("bw * 0.325", 0.445, 0.65, 0.075, r=0.036, n=24, lv=NEAR), prism(0.03, scaled(oval(10), "bw * 0.35", 0.475, 0, 0.65), [0, 0, 0.035], "fair_gold", [1, 1]), *[prism(0.035, scaled([(way * x, y) for x, y in line_[::way]], UX, 1), [0, 0, 0.062], "fair_gold", NEAR) for line_ in SCROLL for way in (1, -1)],
     prism(0.04, scaled([(0, 0)] + [(q_ * co(a), q_ * si(a)) for a, q_ in [(10 + 160 * q / 12, 0.24 if q % 2 == 0 else 0.17) for q in range(13)]], UX, 1, 0, 1.28), [0, 0, 0.07], "fair_gold", NEAR),
     prism(0.08, [["-0.5 * bw", -0.12], ["0.5 * bw", -0.12], ["0.5 * bw", 0.03], ["-0.5 * bw", 0.03]], [0, 0, 0.03], "pb", ALL), bulbs([["-0.5 * bw", -0.045, 0.06], ["0.5 * bw", -0.045, 0.06]], "right")])
 posts = leaning("bt", [
@@ -200,12 +208,12 @@ OY, SY = "(lb - 1.26)", "(la * 0.6)"
 
 def field(r0, r1, long, mid):
     """One field of the ceiling: its scrolls are printed on it, one ornament to the metre, with the middle of one under the picture at height `mid`."""
-    return prism(0.03, [[f"0.5 - {r0} * tn", f"0.5 - {mid}"], [f"0.5 + {r0} * tn", f"0.5 - {mid}"], [f"0.5 + {r1} * tn", f"0.5 + {long} - {mid}"], [f"0.5 - {r1} * tn", f"0.5 + {long} - {mid}"]], [-0.5, f"{mid} - 0.5", 0], "pc", ALL, fit=True)
+    return prism(0.03, [[f"0.5 - {r0} * tn", f"0.5 - {mid}"], [f"0.5 + {r0} * tn", f"0.5 - {mid}"], [f"0.5 + {r1} * tn", f"0.5 + {long} - {mid}"], [f"0.5 - {r1} * tn", f"0.5 + {long} - {mid}"]], [-0.5, f"{mid} - 0.5", 0], "pc", MID, fit=True)
 
 
 line = lambda pts, z, r=0.013: rod(r, [[*q, 0] for q in pts + pts[:1]], "fair_gold", [0, 0, z], NEAR, 3)
-short = leaning("ta", [field("rh", "rm", "la", SY), prism(0.02, scaled(oval(16), 0.27, 0.32, 0, SY), [0, 0, 0.012], "fair_gold", NEAR), prism(0.012, scaled(oval(14), 0.23, 0.28, 0, SY), [0, 0, 0.022], ["paint_ivory", "paint_sky"], NEAR, pick="k"), flowers(0, 0, 0.74, 0.24, 0.29, SY, 0.03, seed="k + 1")[:2]])
-long_ = leaning("tb", [field("rm", "rb", "lb", OY), prism(0.012, scaled(oval(16), 0.5, 0.4, 0, OY), [0, 0, 0.02], ["paint_ivory", "paint_sky"], MID, pick="k"), framed(0.51, 0.41, OY, 0.035, r=0.03, lv=NEAR), flowers(0, 0, 0.82, 0.42, 0.36, OY, 0.03)])
+short = leaning("ta", [field("rh", "rm", "la", SY), prism(0.02, scaled(oval(16), 0.27, 0.32, 0, SY), [0, 0, 0.012], "fair_gold", NEAR), prism(0.012, scaled(oval(14), 0.23, 0.28, 0, SY), [0, 0, 0.022], ["paint_ivory", "paint_sky"], NEAR, pick="k"), flowers(0, 0, 0.74, 0.24, 0.29, SY, 0.03, seed="k + 2")[:2]])
+long_ = leaning("tb", [field("rm", "rb", "lb", OY), prism(0.012, scaled(oval(10), 0.5, 0.4, 0, OY), [0, 0, 0.02], ["paint_ivory", "paint_sky"], MID, pick="k"), framed(0.51, 0.41, OY, 0.035, r=0.03, lv=NEAR), flowers(0, 0, 0.82, 0.42, 0.36, OY, 0.03)])
 WAVE = [("rh", "rm", "yh", "ym", u, o) for u, o in ((0, 0.05), (0.35, 0.13), (0.7, 0.13))] + [("rm", "rb", "ym", "yb", u, o) for u, o in ((0.04, 0.08), (0.24, 0.13), (0.45, 0.2), (0.72, 0.13), (0.985, 0.07))]
 RIB = [[0, f"{y0} + ({y1} - {y0}) * {u} - {o}", f"({r0} + ({r1} - {r0}) * {u}) * cf"] for r0, r1, y0, y1, u, o in WAVE]
 ribs = [part("tube", "pb", MID, (0, 0, 0), points=[[-0.11, -0.03], [0.11, -0.03], [0.11, 0.2], [-0.11, 0.2]], path=RIB), bulbs(RIB, "down")]
@@ -224,30 +232,32 @@ def tier(r, y, tall, colours):
             E8([bulbs([[0, 0.04, 0], [0, f"({tall}) - 0.02", 0]], "up")], r * C8, y, True)]
 
 
-skirt = leaning("bs", [prism(0.04, [[-0.75, 0.02], [0.75, 0.02], [0.555, 1.06], [-0.555, 1.06]], [0, 0, 0], "pa", ALL), prism(0.016, [[-0.1, 0.09], [1.1, 0.09], [0.95, 0.91], [0.05, 0.91]], [-0.5, 0.04, 0.022], "pc", MID, fit=True), line([[-0.6, 0.13], [0.6, 0.13], [0.45, 0.95], [-0.45, 0.95]], 0.035, 0.018),
-                         prism(0.012, scaled(oval(), 0.29, 0.29, 0, 0.54), [0, 0, 0.036], ["paint_ivory", "paint_sky"], NEAR, pick="k"), prism(0.02, scaled(oval(16), 0.33, 0.33, 0, 0.54), [0, 0, 0.028], "fair_gold", NEAR), flowers(0, 0, 0.8, 0.28, 0.28, 0.54, 0.045)[:2]])
+skirt = leaning("bs", [prism(0.04, [[-0.715, 0.02], [0.715, 0.02], [0.555, 1.0], [-0.555, 1.0]], [0, 0, 0], "pa", ALL), prism(0.016, [[-0.08, 0.11], [1.08, 0.11], [0.95, 0.9], [0.05, 0.9]], [-0.5, 0.01, 0.022], "pc", MID, fit=True), line([[-0.58, 0.12], [0.58, 0.12], [0.45, 0.91], [-0.45, 0.91]], 0.035, 0.018),
+                         prism(0.012, scaled(oval(), 0.29, 0.29, 0, 0.51), [0, 0, 0.036], ["paint_ivory", "paint_sky"], NEAR, pick="k"), prism(0.02, scaled(oval(16), 0.33, 0.33, 0, 0.51), [0, 0, 0.028], "fair_gold", NEAR), flowers(0, 0, 0.8, 0.28, 0.28, 0.51, 0.045)[:2]])
 
 
 # ------------------------------------------------------------------ the cabin at its foot, with whoever runs it
 cabin = [
-    drum(1.72, "dk", 0.12, "pb", ALL), drum(0.5, "dk", 2.2, "pa"), E8([box(0.16, 2.16, 0.16, [0, 0, 0], "pb", ALL, hide="top bottom")], 1.62 * C8, "dk", True),
-    E8([box(1.24, 0.86, 0.05, [0, 0.1, 0], "pa", MID, when="k != 4"), prism(0.02, [[0, 0.15], [1, 0.15], [1, 0.85], [0, 0.85]], [-0.5, 0.03, 0.032], "pc", NEAR, when="k != 4", fit=True), box(1.3, 0.05, 0.2, [0, 0.96, 0], "fair_gold", NEAR, when="k != 4"), box(1.24, 0.86, 0.012, [0, 1.0, 0], "glass", MID, when="k != 4", hide="top bottom left right"), box(1.34, 0.34, 0.08, [0, 1.86, 0], "pb", ALL)], 1.66, "dk"),
+    drum(1.58, "dk", 1.0, "pc", FAR), drum(1.5, "dk + 1.0", 0.86, "glass_smoke", FAR),
+    drum(1.62, "dk", 0.12, "pb", ALL), drum(0.5, "dk", 2.2, "pa"), E8([box(0.16, 2.16, 0.16, [0, 0, 0], "pb", MID, hide="top bottom")], 1.52 * C8, "dk", True),
+    E8([box(1.16, 0.86, 0.05, [0, 0.1, 0], "pa", MID, when="k != 4"), prism(0.02, [[0, 0.15], [1, 0.15], [1, 0.85], [0, 0.85]], [-0.5, 0.03, 0.032], "pc", MID, when="k != 4", fit=True), box(1.16, 0.86, 0.012, [0, 1.0, 0], "glass", MID, when="k != 4", hide="top bottom left right"), box(1.26, 0.34, 0.08, [0, 1.86, 0], "pb", ALL)], 1.56, "dk"),
     # the door at the back, the desk with its lever and buttons behind the front window
-    ring(1, "180", 1.66, "dk", [box(0.2, 1.8, 0.05, [-0.54, 0.08, 0], "pa", MID), box(0.2, 1.8, 0.05, [0.54, 0.08, 0], "pa", MID), box(0.84, 1.76, 0.05, [0, 0.1, 0], "metal", MID, round=0.006), box(0.56, 0.7, 0.012, [0, 1.02, 0.026], "glass_smoke", NEAR), box(0.03, 0.16, 0.05, [0.32, 0.95, 0.045], "chrome", NEAR)]),
-    box(1.2, 0.04, 0.42, [0, "dk + 0.88", 1.36], "oak_natural", NEAR), box(0.62, 0.12, 0.3, [0, "dk + 0.92", 1.36], "graphite", NEAR, taper=0.8), *[cyl(0.024, 0.02, [R4(-0.21 + 0.14 * q), "dk + 1.035", 1.38], m, NEAR) for q, m in enumerate(("signal_green", "signal_amber", "signal_red"))], rod(0.012, [[0.24, "dk + 1.0", 1.34], [0.24, "dk + 1.22", 1.4]], "chrome", lv=NEAR), ball(0.03, [0.24, "dk + 1.23", 1.4], "enamel_red", NEAR),
-    E8([bulbs([[-0.68, 2.12, 0.04], [0.68, 2.12, 0.04]], "right")], 1.7, "dk"), word("FLYING CHAIRS", 0.105, [0, "dk + 1.95", 1.715], "paint_ivory", r=0.085, lv=NEAR)]
+    ring(1, "180", 1.56, "dk", [box(0.17, 1.8, 0.05, [-0.51, 0.08, 0], "pa", MID), box(0.17, 1.8, 0.05, [0.51, 0.08, 0], "pa", MID), box(0.84, 1.76, 0.05, [0, 0.1, 0], "metal", MID, round=0.006), box(0.56, 0.7, 0.012, [0, 1.02, 0.026], "glass_smoke", NEAR), box(0.03, 0.16, 0.05, [0.32, 0.95, 0.045], "chrome", NEAR)]),
+    part("tube", "oak_natural", MID, (0, 0, 0), points=[[-0.16, 0], [0.16, 0], [0.16, 0.05], [-0.16, 0.05]], path=[[R4(1.48 * C8 * si(22.5 + 45 * q)), "dk + 0.96", R4(1.48 * C8 * co(22.5 + 45 * q))] for q in list(range(8)) + [0]]), box(0.62, 0.1, 0.3, [0, "dk + 1.0", 1.26], "graphite", NEAR, taper=0.8), *[cyl(0.024, 0.02, [R4(-0.21 + 0.14 * q), "dk + 1.095", 1.28], m, NEAR) for q, m in enumerate(("signal_green", "signal_amber", "signal_red"))], rod(0.012, [[0.24, "dk + 1.08", 1.24], [0.24, "dk + 1.28", 1.3]], "chrome", lv=NEAR), ball(0.03, [0.24, "dk + 1.29", 1.3], "enamel_red", NEAR),
+    E8([bulbs([[-0.64, 2.12, 0.04], [0.64, 2.12, 0.04]], "right")], 1.58, "dk"), word("FLYING CHAIRS", 0.105, [0, "dk + 1.9", 1.615], "opal_lit", r=0.085, lv=NEAR)]
 
 # ------------------------------------------------------------------ the roof
 roof = [
-    *[lathe([["rb + 0.12", "yb + 0.78"], [0.95, "yb + 1.36"]], [0, 0, 0], ["pa", "pb"], lv, count=many, pick="i", sweep=f"360 / ({many})", turn=[0, f"i * 360 / ({many})", 0]) for lv, many in ((ALL, "ns"),)], lathe([[0.3, "yb + 0.6"], ["rb", "yb + 0.72"]], [0, 0, 0], "pa", NEAR),
-    drum(0.86, "yb + 1.28", 0.5, "pb", ALL), *[p for p in ring(8, "k * 45", 0.87, "yb + 1.28", [prism(0.02, scaled(oval(14), 0.22, 0.15, 0, 0.28), [0, 0, 0], "fair_gold", NEAR)])], circle(0.93, "yb + 1.82", n=24), lathe([[0.98, "yb + 1.74"], [1.0, "yb + 1.88"], [0.7, "yb + 1.98"], [0.42, "yb + 2.12"], [0.2, "yb + 2.3"], [0.08, "yb + 2.36"], [0, "yb + 2.37"]], [0, 0, 0], "pc", ALL),
+    *[lathe([["rb + 0.12", "yb + 0.78"], [0.95, "yb + 1.36"]], [0, 0, 0], ["paint_ivory", "pb"], lv, count=many, pick="i", sweep=f"360 / ({many})", turn=[0, f"i * 360 / ({many})", 0]) for lv, many in ((ALL, "ns"),)], lathe([[0.3, "yb + 0.6"], ["rb", "yb + 0.72"]], [0, 0, 0], "pa", NEAR),
+    drum(0.86, "yb + 1.28", 0.5, "pb", ALL), *[p for p in ring(8, "k * 45", 0.87, "yb + 1.28", [prism(0.02, scaled(oval(14), 0.22, 0.15, 0, 0.28), [0, 0, 0], "fair_gold", NEAR)])], circle(0.93, "yb + 1.82", n=24), lathe([[0.98, "yb + 1.74"], [1.0, "yb + 1.88"], [0.42, "yb + 2.1"], [0.08, "yb + 2.36"], [0, "yb + 2.37"]], [0, 0, 0], "pc", ALL),
     lathe([[0.1, "yb + 2.34"], [0.05, "yb + 2.4"], [0.11, "yb + 2.47"], [0.13, "yb + 2.53"], [0.1, "yb + 2.6"], [0.03, "yb + 2.65"], [0.02, "yb + 2.86"], [0, "yb + 2.88"]], [0, 0, 0], "fair_gold", MID)]
 collar = [
+    drum(1.45, "yh - 0.52", 0.5, "pb", FAR), lathe([["rh", "yh"], ["rb", "yb"]], [0, 0, 0], "pc", FAR),
     lathe([[1.24, "yh - 0.52"], [1.5, "yh - 0.42"], [1.65, "yh - 0.18"], ["rh + 0.05", "yh + 0.05"]], [0, 0, 0], "pb", MID), lathe([[1.2, "yh - 0.56"], [1.3, "yh - 0.58"], [1.31, "yh - 0.5"], [1.22, "yh - 0.48"]], [0, 0, 0], "fair_gold", NEAR), circle("rh + 0.13", "yh + 0.0", n=32),
     ring(8, "k * 45", 1.62, "yh - 0.24", flowers(0, 0, 0.19, 1, 1, 0, 0.02)[1:2])]
 
 # ------------------------------------------------------------------ the chairs on their chains
-CA, CR = (lambda k: f"({k} < 2 * ns ? {k} * 360 / ns : ({k} - 2 * ns) * 720 / ns)"), (lambda k: f"({k} < ns ? r1 : {k} < 2 * ns ? r1 - 1.3 : r1 - 2.6)")
+CA, CR = (lambda k: f"({k} < 2 * ns ? {k} * 360 / ns : ({k} - 2 * ns) * 720 / ns)"), (lambda k: f"({k} < ns ? r1 : {k} < 2 * ns ? r1 - 1.25 : r1 - 2.5)")
 CEIL = lambda r: f"({r} > rm ? ym + (yb - ym) * ({r} - rm) / (rb - rm) : yh + (ym - yh) * ({r} - rh) / (rm - rh)) - 0.04"
 LOOP = [(-0.32, 0.4), (-0.25, 0.03), (-0.19, -0.02), (0.22, -0.02), (0.29, 0.03), (0.305, 0.27), (0.25, 0.33)]
 UP = "(hg - 0.94)"  # from the arm rail to the spreader bar
@@ -255,8 +265,8 @@ UP = "(hg - 0.94)"  # from the arm rail to the spreader bar
 
 def slotted(wide, tall, rows, at, tilt, m):
     """A strap seat or back: a rounded panel with open slots, its face to the front."""
-    a, step_ = wide / 2, (tall - 0.05) / rows
-    slots = [[[0.035 - a, R4(0.04 + step_ * q)], [a - 0.035, R4(0.04 + step_ * q)], [a - 0.035, R4(0.02 + step_ * (q + 1))], [0.035 - a, R4(0.02 + step_ * (q + 1))]] for q in range(1, rows)]
+    a = wide / 2
+    slots = [[[0.04 - a, R4(tall * q / (rows + 1) - 0.014)], [a - 0.04, R4(tall * q / (rows + 1) - 0.014)], [a - 0.04, R4(tall * q / (rows + 1) + 0.014)], [0.04 - a, R4(tall * q / (rows + 1) + 0.014)]] for q in range(1, rows + 1)]
     return prism(0.016, [[0.03 - a, 0], [a - 0.03, 0], [a, 0.03], [a, tall - 0.05], [a - 0.05, tall], [0.05 - a, tall], [-a, tall - 0.05], [-a, 0.03]], at, m, NEAR, turn=[tilt, 90, 0], holes=slots)
 
 
@@ -264,8 +274,8 @@ SIDE = lambda z: [[x, y, z] for x, y in LOOP + LOOP[:1]]
 hoses = [[f"0.27 * (1 - 1.15 / {UP})", 1.49], [0.27, 0.36]]
 chair = [
     rod(0.018, [[0, "hg", 0], [0, "hg - 0.56", 0]], "steel", lv=NEAR, sides=3), *[rod(0.0095, [[x, y, -0.275], [0, "hg - 0.6", -0.275], [0, "hg - 0.56", -0.25], [0, "hg - 0.56", 0.25], [0, "hg - 0.6", 0.275], [x, y, 0.275]], "steel", lv=lv, sides=3) for x, y, lv in ((0.27, 0.34, MID), (-0.27, 0.41, NEAR))],
-    rod(0.02, [[*hoses[0], -0.275], [*hoses[1], -0.275], [*hoses[1], 0.275], [*hoses[0], 0.275]], "enamel_yellow", sides=3), rod(0.014, SIDE(-0.262) + [[-0.36, 0.58, -0.2], [-0.37, 0.61, -0.15], [-0.37, 0.61, 0.15], [-0.36, 0.58, 0.2]] + SIDE(0.262), "chrome", lv=NEAR, sides=3),
-    slotted(0.47, 0.46, 2, [-0.215, 0.012, 0], 90, "seat"), slotted(0.44, 0.52, 3, [-0.235, 0.03, 0], -14.5, "seat"), prism(0.48, [[-0.26, -0.02], [0.26, -0.02], [-0.2, 0.05], [-0.36, 0.56]], [0, 0, 0], "seat", [1, 1]), prism(0.5, [[-0.3, 0], [0.3, 0], [-0.36, 0.56]], [0, 0, 0], "seat", FAR), rod(0.03, [[0, "hg", 0], [0, 0.4, 0]], "steel", lv=FAR, sides=3), rod(0.008, [[0.272, 0.35, 0], [0.285, 0.15, 0], [0.25, -0.01, 0]], "steel", lv=NEAR, sides=3)]
+    rod(0.02, [[*hoses[0], -0.275], [*hoses[1], -0.275], [*hoses[1], 0.275], [*hoses[0], 0.275]], "enamel_yellow", sides=3), rod(0.014, SIDE(-0.262) + [[-0.36, 0.58, -0.2], [-0.37, 0.61, -0.15], [-0.37, 0.61, 0.15], [-0.36, 0.58, 0.2]] + SIDE(0.262), "chrome", lv=NEAR),
+    slotted(0.47, 0.46, 2, [-0.215, 0.012, 0], 90, "seat"), slotted(0.44, 0.52, 2, [-0.235, 0.03, 0], -14.5, "seat"), prism(0.48, [[-0.26, -0.02], [0.26, -0.02], [-0.2, 0.05], [-0.36, 0.56]], [0, 0, 0], "seat", [1, 1]), prism(0.5, [[-0.3, 0], [0.3, 0], [-0.36, 0.56]], [0, 0, 0], "seat", FAR), rod(0.03, [[0, "hg", 0], [0, 0.4, 0]], "steel", lv=FAR, sides=3, when="k < 2 * ns && ns < 16"), rod(0.008, [[0.272, 0.35, 0], [0.285, 0.15, 0], [0.25, -0.01, 0]], "steel", lv=NEAR, sides=3)]
 chairs = ring("nc", CA("k"), "rk", "seat_y", chair, "fly", rk=CR("k"), hg=f"{CEIL('rk')} - seat_y")
 
 # ------------------------------------------------------------------ deck, fence, gates, the way in
@@ -274,9 +284,9 @@ WAY_OUT = -45
 
 def rails(wide, bars, lv, m="pb"):
     """A fence panel cut out of one plate: a frame and upright bars with air between them."""
-    gap = [[(q + 0.17) / bars, (q + 0.83) / bars] for q in range(bars)]
+    gap = [[(q + 0.13) / bars, (q + 0.87) / bars] for q in range(bars)]
     x = lambda u: f"{wide} * {R4(u - 0.5)}"
-    return prism(0.03, [[x(0), 0.1], [x(1), 0.1], [x(1), 0.98], [x(0), 0.98]], [0, 0, 0], m, lv, holes=[[[x(a), 0.17], [x(b), 0.17], [x(b), 0.84], [x(a), 0.84]] for a, b in gap])
+    return prism(0.03, [[x(0), 0.1], [x(1), 0.1], [x(1), 0.98], [x(0), 0.98]], [0, 0, 0], m, lv, holes=[[[x(a), 0.16], [x(b), 0.16], [x(b), 0.9], [x(a), 0.9]] for a, b in gap])
 
 
 def fences():
@@ -284,9 +294,9 @@ def fences():
     for first, span, many in (("gin", f"(360 + ({WAY_OUT}) - gout - gin)", 17), (f"({WAY_OUT} + gout)", f"(0 - gin - ({WAY_OUT}) - gout)", 2)):
         node, half = (lambda q: f"{first} + {span} * ({q}) / {many}"), f"{span} / {2 * many}"
         out += [ring(many + 1, node("k"), "rf", "dk", [rod(0.035, [[0, 0, 0], [0, 1.08, 0]], "metal", lv=NEAR, sides=6)]),
-                ring(many, node("(k + 0.5)"), f"rf * cos({half})", "dk", [rails(f"(2 * rf * sin({half}) - 0.1)", 6, NEAR), rails(f"(2 * rf * sin({half}) - 0.1)", 3, [1, 1]), rod(0.028, [[f"0 - rf * sin({half}) + 0.03", 1.0, 0], [f"rf * sin({half}) - 0.03", 1.0, 0]], "metal", lv=NEAR)]),
-                lathe([["rf + 0.02", "dk + 0.1"], ["rf + 0.02", "dk + 1.0"]], [0, 0, 0], "pb", FAR, sweep=span, turn=[0, f"{first} - 90", 0]) if many > 3 else []]
-    leaf = [rails("1.12", 7, MID, "pa"), rod(0.026, [[-0.56, 1.0, 0], [0.56, 1.0, 0]], "metal")]
+                ring(many, node("(k + 0.5)"), f"rf * cos({half})", "dk", [rails(f"(2 * rf * sin({half}) - 0.1)", 6, NEAR), rails(f"(2 * rf * sin({half}) - 0.1)", 2, [1, 1]), rod(0.028, [[f"0 - rf * sin({half}) + 0.03", 1.0, 0], [f"rf * sin({half}) - 0.03", 1.0, 0]], "metal", lv=NEAR)]),
+                lathe([["rf + 0.02", "dk + 0.1"], ["rf + 0.02", "dk + 1.0"], ["rf - 0.02", "dk + 1.0"], ["rf - 0.02", "dk + 0.1"]], [0, 0, 0], "pb", FAR, sweep=span, turn=[0, f"{first} - 90", 0])]
+    leaf = [rails("1.12", 7, MID, "paint_ivory"), rod(0.026, [[-0.56, 1.0, 0], [0.56, 1.0, 0]], "metal")]
     for k, (x, z, yaw, way) in enumerate(GATES):
         out += rides_on(f"gate{k}", ring(1, yaw, 0, "dk", [{**p, "at": [f"{way} * 0.6", p["at"][1], p["at"][2]]} for p in leaf], mid=(x, z)))
     return on("fence", out)
@@ -294,24 +304,24 @@ def fences():
 
 GATES = [("0 - 1.25", "rf * cos(gin)", "0", 1), ("1.25", "rf * cos(gin)", "0", -1), (f"rf * sin({WAY_OUT} - gout)", f"rf * cos({WAY_OUT} - gout)", str(WAY_OUT), 1)]
 deck = [
-    lathe([["rf + 0.16", 0], ["rf + 0.16", "dk - 0.03"], ["rf + 0.13", "dk"], ["rf + 0.02", "dk"]], [0, 0, 0], "pb", NEAR), cyl("rf + 0.15", "dk - 0.002", [0, 0, 0], "tread_bright", ALL), circle("rf + 0.17", "dk - 0.11", n=40, lv=NEAR),
-    ring("ns / 2", "(k + 0.5) * 720 / ns", 0, "dk - 0.002", [box(0.02, 0.006, "rf - 1.75", [0, 0, "(rf + 1.75) / 2"], "graphite", NEAR, hide="bottom")]), lathe([["rf * 0.58 + 0.012", "dk + 0.003"], ["rf * 0.58 - 0.012", "dk + 0.003"]], [0, 0, 0], "graphite", NEAR),
+    lathe([["rf + 0.16", 0], ["rf + 0.16", "dk - 0.03"], ["rf + 0.13", "dk"], ["rf + 0.02", "dk"]], [0, 0, 0], "pb", MID), cyl("rf + 0.15", "dk - 0.002", [0, 0, 0], "tread_bright", ALL), circle("rf + 0.17", "dk - 0.11", n=40, lv=NEAR),
+    ring(6, "(k + 0.5) * 60", 0, "dk - 0.002", [box(0.02, 0.006, "rf - 1.75", [0, 0, "(rf + 1.75) / 2"], "graphite", NEAR, hide="bottom")]), lathe([["rf * 0.58 + 0.012", "dk + 0.003"], ["rf * 0.58 - 0.012", "dk + 0.003"]], [0, 0, 0], "graphite", NEAR),
     box(2.7, "dk / 2", 0.62, [0, 0, "rf + 0.15"], "tread_bright", MID, hide="bottom", round=0.006), box(2.7, 0.012, 0.05, [0, "i == 0 ? dk / 2 - 0.004 : dk - 0.006", "i == 0 ? rf + 0.43 : rf + 0.1"], "safety_yellow", NEAR, count=2, hide="bottom"),
     ring(1, WAY_OUT, "rf + 0.1", 0, [prism(1.36, [[0, 0], ["dk * 8", 0], ["dk * 8", 0.01], [0, "dk - 0.004"]], [0, 0, 0], "tread_bright", MID, turn=[0, -90, 0]), *[prism(0.05, [[0, 0], ["dk * 8", 0], ["dk * 8", 0.05], [0, "dk + 0.04"]], [x, 0, 0], "pb", MID, turn=[0, -90, 0]) for x in (-0.7, 0.7)],
                                    *[rod(0.022, [[x, "dk", 0.05], [x, "dk + 0.95", 0.05], [x, 0.96, "dk * 8 - 0.05"], [x, 0.02, "dk * 8 - 0.05"]], "metal") for x in (-0.7, 0.7)]])]
 HEAD = [(-1.75, 0.3), (-1.45, 0.55), (-1.05, 0.7), (-0.75, 0.96), (-0.38, 1.12), (0, 1.17), (0.38, 1.12), (0.75, 0.96), (1.05, 0.7), (1.45, 0.55), (1.75, 0.3)]
 gate_sign = ring(1, "0", "rf * cos(gin)", "dk", [
     *[q for x in (-1.42, 1.42) for q in (cyl(0.17, 0.3, [x, 0, 0], "pb", MID), cyl(0.085, 2.5, [x, 0.3, 0], "pa", MID), lathe([[0.085, 0], [0.14, 0.05], [0.16, 0.14], [0.1, 0.18]], [x, 2.6, 0], "fair_gold", NEAR), lathe([[0.13, 0.05], [0.14, 0.15], [0.08, 0.24], [0, 0.26]], [x, 2.76, 0], "opal_glass", NEAR))],
-    prism(0.1, [[-1.75, -0.12], [1.75, -0.12], *[[x, y] for x, y in HEAD[::-1]]], [0, 2.72, 0], "fair_gold", ALL), prism(0.05, [[-1.69, -0.06], [1.69, -0.06], *[[x * 0.965, y - 0.055] for x, y in HEAD[::-1]]], [0, 2.72, 0.05], "pc", MID), prism(0.05, [[-1.69, -0.06], [1.69, -0.06], *[[x * 0.965, y - 0.055] for x, y in HEAD[::-1]]], [0, 2.72, -0.05], "pc", MID),
-    bulbs([[R4(x * 0.93), R4(2.72 + y - 0.13), 0.04] for x, y in HEAD], "right"), bulbs([[-1.62, 2.74, 0.04], [1.62, 2.74, 0.04]], "right"), word("FLYING", 0.31, [0, 3.22, 0.085], "paint_ivory"), word("CHAIRS", 0.31, [0, 2.8, 0.085], "paint_ivory")])
+    prism(0.1, [[-1.75, -0.12], [1.75, -0.12], *[[x, y] for x, y in HEAD[::-1]]], [0, 2.72, 0], "fair_gold", MID), prism(0.05, [[-1.69, -0.06], [1.69, -0.06], *[[x * 0.965, y - 0.055] for x, y in HEAD[::-1]]], [0, 2.72, 0.05], "pc", ALL), prism(0.05, [[-1.69, -0.06], [1.69, -0.06], *[[x * 0.965, y - 0.055] for x, y in HEAD[::-1]]], [0, 2.72, -0.05], "pc", MID),
+    bulbs([[R4(x * 0.93), R4(2.72 + y - 0.13), 0.04] for x, y in HEAD], "right"), bulbs([[-1.62, 2.74, 0.04], [1.62, 2.74, 0.04]], "right"), word("FLYING", 0.31, [0, 3.22, 0.085], "opal_lit"), word("CHAIRS", 0.31, [0, 2.8, 0.085], "opal_lit")])
 
 swing = recipe("chair_swing", "Flying chairs", "Medidas de mercado: balanço giratório de correntes para 40 a 56 pessoas, 18 a 20 m de diâmetro parado e 21 a 22 m com as cadeiras no ar, 9 a 10 m de altura, coroa de 11 a 13 m, cadeira de 50 cm a 55 cm do piso em quatro correntes, uma volta em 6 a 7 s", ["w", "h", "w"],
-    [length("w", "Diâmetro com a grade", "Diameter with its fence", 21, 17, 26, "r"), length("h", "Altura", "Height", 9.8, 8.8, 12, "y"), count("rows", "Fileiras de cadeiras", "Rings of chairs", 3, 1, 3), PAINT("pa", "Painéis e coluna", "Boards and column", "enamel_cream"), PAINT("pb", "Nervuras e colar", "Ribs and collar", "enamel_red"), PAINT("pc", "Fundo das pinturas", "Ground of the paintings", "panel_scroll_blue"), stuff("seat", "Assentos", "Seats", "enamel_orange", "paint plastic"), PAINT("metal", "Grade", "Fence rails", "lacquer_white"), switch("lit", "Lâmpadas", "Bulbs", True), switch("fence", "Grade em volta", "Fence round it", True)],
-    [deck, fences(), gate_sign, cabin, ring(8, "k * 45", 1.87, "dk + 2.2", skirt), E8([bulbs([[0, 0.02, 0.0], [0, 0.93, -0.535]], "up")], 1.87 * C8, "dk + 2.2", True), E8([bulbs([[-0.77, 0.0, 0.0], [0.77, 0.0, 0.0]], "right", rows=2)], 1.86, "dk + 2.2"),
+    [length("w", "Diâmetro com a grade", "Diameter with its fence", 22, 17, 26, "r"), length("h", "Altura", "Height", 9.8, 8.8, 12, "y"), count("rows", "Fileiras de cadeiras", "Rings of chairs", 3, 1, 3), PAINT("pa", "Painéis e coluna", "Boards and column", "scroll_ivory"), PAINT("pb", "Nervuras e colar", "Ribs and collar", "enamel_red"), PAINT("pc", "Fundo das pinturas", "Ground of the paintings", "panel_scroll_blue"), stuff("seat", "Assentos", "Seats", "enamel_orange", "paint plastic"), PAINT("metal", "Grade", "Fence rails", "lacquer_white"), switch("lit", "Lâmpadas", "Bulbs", True), switch("fence", "Grade em volta", "Fence round it", True)],
+    [deck, fences(), gate_sign, cabin, ring(8, "k * 45", 1.77, "dk + 2.2", skirt), E8([bulbs([[0, 0.13, -0.05], [0, 0.93, -0.444]], "up")], 1.77 * C8, "dk + 2.2", True), E8([bulbs([[-0.75, 0.0, 0.0], [0.75, 0.0, 0.0]], "right", rows=2)], 1.76, "dk + 2.2"),
      tier(1.26, "y1", "tc", ["enamel_pink", "enamel_turquoise"]), tier(1.16, "y1 + tc", "tc", ["enamel_turquoise", "enamel_pink"]), drum(1.31, "y1 + tc - 0.05", 0.1, "pb", ALL), drum(1.36, "y1 - 0.05", 0.12, "fair_gold", MID),
      rides_on("spin", collar, roof), bay(boards, "rb", "yb"), bay(posts, "rb * cf", "yb", True), bay(short, "rh", "yh"), bay(long_, "rm", "ym"), bay(ribs, 0, 0, True), bay([box("2 * rm * tn", 0.12, 0.1, [0, -0.07, 0], "pb", MID, hide="top left right")], "rm", "ym"), chairs],
-    dict(rf="w / 2 - 0.8", dk="0.3", rb="rf * 0.6", ns="clamp(2 * round(rb * 1.2), 12, 16)", cf="1 / cos(180 / ns)", tn="tan(180 / ns)", bw="2 * rb * tn", yb="h - 2.88", yh="yb - 0.8", rh="1.55", rm="rh + (rb - rh) * 0.33", ym="yb - 0.36", la="sqrt((ym - yh) * (ym - yh) + (rm - rh) * (rm - rh))", lb="sqrt((yb - ym) * (yb - ym) + (rb - rm) * (rb - rm))",
-         ta="90 - atan2(ym - yh, rm - rh)", sta="sin(ta)", cta="cos(ta)", tb="90 - atan2(yb - ym, rb - rm)", stb="sin(tb)", ctb="cos(tb)", bt="13", sbt="sin(bt)", cbt="cos(bt)", bs="-29.9", sbs="sin(bs)", cbs="cos(bs)",
+    dict(rf="w / 2 - 0.8", dk="0.3", rb="rf * 0.585", ns="clamp(2 * round(rb * 1.2), 12, 16)", cf="1 / cos(180 / ns)", tn="tan(180 / ns)", bw="2 * rb * tn", yb="h - 2.88", yh="yb - 0.8", rh="1.55", rm="rh + (rb - rh) * 0.33", ym="yb - 0.36", la="sqrt((ym - yh) * (ym - yh) + (rm - rh) * (rm - rh))", lb="sqrt((yb - ym) * (yb - ym) + (rb - rm) * (rb - rm))",
+         ta="90 - atan2(ym - yh, rm - rh)", sta="sin(ta)", cta="cos(ta)", tb="90 - atan2(yb - ym, rb - rm)", stb="sin(tb)", ctb="cos(tb)", bt="13", sbt="sin(bt)", cbt="cos(bt)", bs="-23.8", sbs="sin(bs)", cbs="cos(bs)",
          y1="dk + 2.2 + 0.93", tc="(yh - 0.5 - y1) / 2", seat_y="dk + 0.52", r1="rb - 0.62", rows_="min(rows, r1 > 5 ? 3 : 2)", nc="rows_ == 3 ? 2.5 * ns : rows_ * ns", long_="yb - 0.1 - seat_y", away="rf - 1.45 - r1", tilt_="clamp(atan2(away, sqrt(max(long_ * long_ - away * away, 0.5))), 15, 44)", gin="atan2(1.25, sqrt(rf * rf - 1.5625))", gout="2 * atan2(0.325, rf)"),
     over=0.12, loose=True, clear=dict(front=2),
     moving=[dict(id="spin", name=two("Girar", "Turn"), kind="hinge", axis=[0, 1, 0], at=[0, 0, 0], open=360, seconds=6.5, loop=True), dict(id="fly", **{"with": "spin"}, name=two("Cadeiras voando", "Chairs flying out"), kind="hinge", each="nc", axis=[f"cos({CA('i')})", 0, f"0 - sin({CA('i')})"], at=[f"{CR('i')} * sin({CA('i')})", CEIL(CR("i")), f"{CR('i')} * cos({CA('i')})"], open="0 - tilt_", seconds=6, on="spin"),

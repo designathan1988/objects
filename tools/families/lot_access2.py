@@ -1,5 +1,5 @@
 """build.lot_access, what lies on the ground or covers it: stalls, canopies, bumps, docks, drains. Written by lot_access.py."""
-from facade import DIGIT, S, wide_of
+from facade import DIGIT, S, outlines, whole_
 from lot_access import *
 
 LINE = choice("line", "Cor das faixas", "Line colour", "white", ("white", "Branca", "White"), ("yellow", "Amarela", "Yellow"))
@@ -18,11 +18,14 @@ def strokes(lines, wide, tall, r, at, m, lv=MID, **k):
     return [tube(r, [[round((x - 0.5) * wide, 4), 0, round((0.5 - y) * tall, 4)] for x, y in line], at, m, lv, section="flat", thick=0.0014, **k) for line in lines]
 
 
-def ground_word(text, wide, tall, r, at, m, **k):
+def ground_word(text, wide, tall, r, at, m, lv=MID, turn=0, gap=0.5, **k):
+    """A word of paint on the ground, `wide` x `tall` in all, its strokes 2 r broad; it turns about y with its stall."""
     x, out = 0, []
+    unit = (wide - 2 * r) / (sum(S[c][0] for c in text) + gap * (len(text) - 1))
     for c in text:
-        out += strokes([[((x + a) / wide_of(text), b) for a, b in line] for line in S[c][1]], wide, tall, r, at, m, **k)
-        x += S[c][0] + 0.3
+        lines = [[((x + a) * unit - wide / 2 + r, (b - 0.5) * (tall - 2 * r)) for a, b in line] for line in S[c][1]]
+        out += [prism(0.0014, [[round(a, 4), round(b, 4)] for a, b in q], at, m, lv, turn=[-90, turn, 0], **k) for q in outlines(lines, r, whole_(c))]
+        x += S[c][0] + gap
     return out
 
 
@@ -69,7 +72,7 @@ stall = recipe("stall", "Parking stall", "ABNT NBR 9050: vaga acessível com fai
      slanted("uc - w / 2 + 0.16", "uc + w / 2 - 0.16", "-dz / 2 + 0.06", "dz / 2 - 0.16", 0.0012, "gy", "safety_green", when="kind == 2"),
      upright([["(ua - 0.56) / co + yy * ta", "yy"], ["(ua + 0.56) / co + (yy + 0.8) * ta", "yy + 0.8"], ["(ua + 0.56) / co + (yy + 0.95) * ta", "yy + 0.95"], ["(ua - 0.56) / co + (yy + 0.15) * ta", "yy + 0.15"]], 0.002, [0, "gy", 0], PAINT, ALL, let=dict(yy="-dz / 2 + 0.05 + (dz - 1.15) * i / (nh - 1)"), count="kind == 1 ? nh : 0", pick="line"),
      chair(1.3, sx0, "gy", sz0, "kind == 1", "-slant"), on("kind == 2", [prism(0.0014, outline([((a - 0.5) * 1.1, (b - 0.5) * 1.5) for a, b in BOLT]), [sx0, "gy + 0.0022", sz0], "road_paint", MID, turn=[-90, "-slant", 0]), lathe([[0.86, 0], [0.94, 0], [0.94, 0.0014], [0.86, 0.0014], [0.86, 0]], [sx0, "gy + 0.0015", sz0], "road_paint", MID)]),
-     ground_word("IDOSO", 1.75, 1.1, 0.055, [sx0, "gy + 0.001", sz0], "road_paint", when="kind == 3", turn=[0, "-slant", 0]),
+     ground_word("SENIOR", 1.75, 1.0, 0.038, [sx0, "gy + 0.0022", sz0], "road_paint", when="kind == 3", turn="-slant"),
      digits("number", 3, 0.5, lambda line, x, when: tube(0.032, [[f"{x} + {(a - 0.28) * 0.5:.3f}", 0, round((0.5 - b) * 0.8, 3)] for a, b in line], [at_stall("0.85 - dz / 2")[0], "gy + 0.001", at_stall("0.85 - dz / 2")[1]], "road_paint", MID, section="flat", thick=0.0014, turn=[0, "-slant", 0], when=f"kind == 0 && number > 0 && {when}")),
      on("stop", stopper(1.7, at_stall("dz / 2 - 0.62 * co - 0.95 * abs(sin(slant))")[0], "gy", at_stall("dz / 2 - 0.62 * co - 0.95 * abs(sin(slant))")[1], "-slant"))],
     dict(co="cos(slant)", ta="tan(slant)", dz="d * co", hz="kind == 1 ? 1.2 : 0", sd="side == 0 ? -1 : 1", uc="-sd * hz / 2", ua="sd * w / 2", gy=GY, nh="max(4, round((dz - 1.1) / 0.5) + 1)"), fixed="y", over=0.07, loose=True, clear=dict(front=2), anchors=[anchor("park", "stand", ["uc / co", 0, 0], "-slant"), anchor("charge", "power", [at_stall("dz / 2 - 0.2")[0], 0, at_stall("dz / 2 - 0.2")[1]], when="kind == 2")], facts=[fact("wide", "Largura no corredor", "Width along the aisle", "(w + hz) / co", "m")])

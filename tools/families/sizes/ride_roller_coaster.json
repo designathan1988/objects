@@ -1,0 +1,53 @@
+{
+ "city.rides": {
+  "roller_coaster_track": [
+   [
+    {
+     "w": 84,
+     "h": 17,
+     "d": 32,
+     "cars": 3
+    },
+    "84 m, 17 m de altura, 3 carros"
+   ],
+   [
+    {
+     "loop": false,
+     "rail": "enamel_red",
+     "beam": "enamel_turquoise"
+    },
+    "88 m, sem volta"
+   ],
+   [
+    {},
+    "88 m, como vem"
+   ],
+   [
+    {
+     "h": 19,
+     "ring": "enamel_green",
+     "beam": "enamel_red",
+     "shell": "enamel_purple"
+    },
+    "88 m, baixa, outras cores"
+   ],
+   [
+    {
+     "w": 96,
+     "h": 28,
+     "cars": 4
+    },
+    "96 m"
+   ],
+   [
+    {
+     "w": 104,
+     "h": 32,
+     "d": 40,
+     "cars": 6
+    },
+    "104 m, 6 carros"
+   ]
+  ]
+ }
+}

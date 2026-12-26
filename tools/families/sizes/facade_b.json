@@ -5,7 +5,7 @@
     {
      "w": 1.4,
      "h": 0.4,
-     "text": "moda",
+     "text": "fashion",
      "light": "none"
     },
     "1,40 x 0,40 m, sem luz"
@@ -39,7 +39,7 @@
     {
      "base": "case",
      "light": "glow",
-     "text": "flores",
+     "text": "flowers",
      "letter": "lacquer_sage",
      "w": 4,
      "h": 0.9
@@ -54,7 +54,7 @@
     {
      "w": 8,
      "h": 1.4,
-     "text": "mercado",
+     "text": "market",
      "light": "bulbs",
      "front": "lacquer_terracotta",
      "letter": "lacquer_white"

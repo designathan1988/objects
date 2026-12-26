@@ -1,13 +1,16 @@
 {"materials": [
- ["bulbs_warm", "none", "#ffcf7a", "bulbs", 0.5, 0, null, null, {"tile_m": 0.12, "glow": 2.4}],
- ["bulbs_white", "none", "#fff2dc", "bulbs", 0.5, 0, null, null, {"tile_m": 0.12, "glow": 2.2}],
- ["bulbs_red", "none", "#ff3a20", "bulbs", 0.5, 0, null, null, {"tile_m": 0.12, "glow": 2.6}],
- ["bulbs_blue", "none", "#3d7dff", "bulbs", 0.5, 0, null, null, {"tile_m": 0.12, "glow": 2.6}],
- ["bulbs_green", "none", "#35e070", "bulbs", 0.5, 0, null, null, {"tile_m": 0.12, "glow": 2.4}],
- ["bulbs_pink", "none", "#ff4fa8", "bulbs", 0.5, 0, null, null, {"tile_m": 0.12, "glow": 2.5}],
- ["bulbs_party", "none", "#ffffff", "bulbs_mixed", 0.5, 0, null, null, {"tile_m": 0.48, "glow": 2.4}],
+ ["bulbs_warm", "none", "#ffcf7a", "bulbs", 0.5, 0, null, null, {"tile_m": 0.12, "glow": 0.6}],
+ ["bulbs_white", "none", "#fff2dc", "bulbs", 0.5, 0, null, null, {"tile_m": 0.12, "glow": 0.6}],
+ ["bulbs_red", "none", "#ff3a20", "bulbs", 0.5, 0, null, null, {"tile_m": 0.12, "glow": 0.6}],
+ ["bulbs_blue", "none", "#3d7dff", "bulbs", 0.5, 0, null, null, {"tile_m": 0.12, "glow": 0.6}],
+ ["bulbs_green", "none", "#35e070", "bulbs", 0.5, 0, null, null, {"tile_m": 0.12, "glow": 0.6}],
+ ["bulbs_pink", "none", "#ff4fa8", "bulbs", 0.5, 0, null, null, {"tile_m": 0.12, "glow": 0.6}],
+ ["bulbs_party", "none", "#ffffff", "bulbs_mixed", 0.5, 0, null, null, {"tile_m": 0.48, "glow": 0.6}],
  ["panel_scroll_red", "paint", "#b01822", "fair_scroll", 0.35, 0, "paint", ["Painel ornado vermelho", "Red scrolled panel"], {"tile_m": 1.0}],
  ["panel_scroll_blue", "paint", "#1d4fa0", "fair_scroll", 0.35, 0, "paint", ["Painel ornado azul", "Blue scrolled panel"], {"tile_m": 1.0}],
  ["panel_scroll_cream", "paint", "#d9c49a", "fair_scroll", 0.35, 0, "paint", ["Painel ornado creme", "Cream scrolled panel"], {"tile_m": 1.0}],
- ["panel_scroll_green", "paint", "#17704a", "fair_scroll", 0.35, 0, "paint", ["Painel ornado verde", "Green scrolled panel"], {"tile_m": 1.0}]
+ ["panel_scroll_green", "paint", "#17704a", "fair_scroll", 0.35, 0, "paint", ["Painel ornado verde", "Green scrolled panel"], {"tile_m": 1.0}],
+ ["painting_lake", "paint", "#808080", "fair_painting_1", 0.5, 0, null, null, {"tile_m": 1.0}],
+ ["painting_sunset", "paint", "#808080", "fair_painting_2", 0.5, 0, null, null, {"tile_m": 1.0}],
+ ["painting_meadow", "paint", "#808080", "fair_painting_3", 0.5, 0, null, null, {"tile_m": 1.0}]
 ]}

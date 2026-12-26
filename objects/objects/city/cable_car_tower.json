@@ -69,7 +69,7 @@
   {"shape": "tube", "path": [["-0.2 + 0.4 * i", 2.7, "-0.68 - lerp(lz0, lz1, 2 / (hh + 0.5))"], ["-0.2 + 0.4 * i", "hh + 0.2", "-0.68 - lerp(lz0, lz1, (hh - 0.5) / (hh + 0.5))"]], "at": [0, 0, 0], "radius": 0.012, "section": "square", "count": 2, "material": "galvanised", "levels": [0, 1]},
   {"shape": "tube", "let": [{"id": "yy", "is": "1.6 + (hh - 2.2) * floor(i / 2) / 4"}], "path": [[0, "yy", "-lerp(lz0, lz1, (yy - 0.7) / (hh + 0.5))"], [0, "yy", 0]], "at": ["(i % 2 == 0 ? -1 : 1) * 0.2", 0, 0], "radius": 0.018, "section": "square", "count": "form == 0 ? 10 : 0", "material": "galvanised", "levels": [0, 0]},
   {"shape": "box", "size": [0.6, 0.5, 0.012], "at": [0, 2.7, "zn"], "round": 0.002, "material": "sign_white", "levels": [0, 1]},
-  {"shape": "tube", "path": [[-0.084, 0.3, -0.0], [0.084, 0.3, 0.0], [-0.024, 0.0, -0.0]], "at": [0, 2.8, "zn + 0.0065"], "radius": 0.0195, "section": "square", "material": "sign_black", "levels": [0, 0]}
+  {"shape": "prism", "size": [0.039], "points": [[-0.084, 0.2805], [0.05625, 0.2805], [-0.04235, 0.00661], [-0.00565, -0.00661], [0.11112, 0.31906], [-0.084, 0.3195]], "at": [0, 2.8, "zn + 0.0065"], "material": "sign_black", "levels": [0, 0]}
  ],
  "moving": [
   {"id": "sheaves_", "name": {"pt": "Polias", "en": "Sheaves"}, "kind": "hinge", "axis": [1, 0, 0], "at": [0, "yc - 0.233", "0.46 * (i % sheaves - (sheaves - 1) / 2)"], "open": "i < sheaves ? 360 : -360", "seconds": 0.5, "loop": true, "each": "2 * sheaves"}
