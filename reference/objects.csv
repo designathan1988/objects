@@ -1070,3 +1070,11 @@ log_flume;Splash (descida na água);city.rides;4;ground;width, length, height, m
 fun_house;Casa maluca;city.rides;4;ground;width, length, height, modules, colours;;;;;
 bungee_trampoline;Cama elástica com elásticos;city.rides;4;ground;width, length, height, modules, colours;;;;;
 shooting_gallery;Barraca de tiro ao alvo;city.rides;4;ground;width, length, height, modules, colours;;;;;
+wall_timber_frame;Parede enxaimel;build.walls;5;run;length, height, thickness, module, finishes;;;;;
+wall_log;Parede de toras;build.walls;5;run;length, height, thickness, module, finishes;;;;;
+wall_siding;Parede de tábuas ou escamas de madeira;build.walls;5;run;length, height, thickness, module, finishes;;;;;
+wall_rammed;Parede de taipa de pilão;build.walls;5;run;length, height, thickness, module, finishes;;;;;
+wall_adobe;Parede de adobe;build.walls;5;run;length, height, thickness, module, finishes;;;;;
+wall_polygonal;Parede de pedra poligonal encaixada;build.walls;5;run;length, height, thickness, module, finishes;;;;;
+wall_paper;Parede de papel deslizante;build.walls;5;run;length, height, thickness, module, finishes;;;;;
+wall_bamboo;Parede de bambu;build.walls;5;run;length, height, thickness, module, finishes;;;;;

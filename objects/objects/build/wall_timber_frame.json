@@ -1,0 +1,48 @@
+{
+ "id": "wall_timber_frame",
+ "name": {"pt": "Parede enxaimel", "en": "Half-timbered wall"},
+ "group": "build.walls",
+ "place": "run",
+ "source": "Usual sizes: oak posts of 14 to 20 cm every 80 cm to 1.20 m, rails at sill and lintel height, panels of daub or brick 1 to 2 cm behind the timber, on a stone base of 30 to 60 cm",
+ "box": ["len", "h", "t + 0.06"],
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.8, "max": 6, "step": 0.001, "default": 2.8, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "t", "name": {"pt": "Espessura", "en": "Thickness"}, "type": "length", "unit": "m", "min": 0.12, "max": 0.35, "step": 0.005, "default": 0.18},
+  {"id": "bay", "name": {"pt": "Distância entre esteios", "en": "Distance between posts"}, "type": "length", "unit": "m", "min": 0.6, "max": 2, "step": 0.05, "default": 1.0},
+  {"id": "pw", "name": {"pt": "Largura das peças", "en": "Width of the timbers"}, "type": "length", "unit": "m", "min": 0.1, "max": 0.26, "step": 0.005, "default": 0.16},
+  {"id": "rails", "name": {"pt": "Travessas", "en": "Rails"}, "type": "count", "unit": "count", "min": 0, "max": 4, "step": 1, "default": 2},
+  {"id": "brace", "name": {"pt": "Escoras", "en": "Braces"}, "type": "choice", "default": "slant", "options": [{"id": "slant", "name": {"pt": "Inclinadas", "en": "Slanting"}}, {"id": "cross", "name": {"pt": "Em cruz", "en": "Crossed"}}, {"id": "curved", "name": {"pt": "Curvas", "en": "Curved"}}, {"id": "none", "name": {"pt": "Nenhuma", "en": "None"}}]},
+  {"id": "plinth", "name": {"pt": "Altura da base de pedra (0 = sem)", "en": "Height of the stone base (0 = none)"}, "type": "length", "unit": "m", "min": 0, "max": 1.2, "step": 0.05, "default": 0.4},
+  {"id": "wood", "name": {"pt": "Madeira", "en": "Timber"}, "type": "material", "kinds": ["wood", "paint"], "default": "oak_smoked"},
+  {"id": "infill", "name": {"pt": "Entre as madeiras", "en": "Between the timbers"}, "type": "material", "kinds": ["wall", "masonry", "plaster", "stone", "earth"], "default": "wall_white"},
+  {"id": "base", "name": {"pt": "Base", "en": "Base"}, "type": "material", "kinds": ["masonry", "stone"], "default": "stone_rubble", "when": "plinth > 0"}
+ ],
+ "let": [
+  {"id": "y0", "is": "plinth"},
+  {"id": "bays", "is": "max(1, round((len - pw) / bay))"},
+  {"id": "tall", "is": "h - y0 - 2 * pw"},
+  {"id": "bt", "is": "pw * 0.75"},
+  {"id": "nr", "is": "min(rails, max(0, floor(tall / (pw * 2.4)) - 1))"},
+  {"id": "ytop", "is": "y0 + pw + tall / (nr + 1) - (nr > 0 ? pw * 0.4 : 0)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["len", "plinth", "t + 0.06"], "at": [0, 0, 0], "joined": true, "hide": ["bottom"], "when": "plinth > 0", "material": "base", "levels": [0, 2]},
+  {"shape": "box", "size": ["len - 0.03", "h - y0 - 0.02", "t - 0.035"], "at": [0, "y0", 0], "joined": true, "hide": ["bottom"], "material": "infill", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", "pw", "t"], "at": [0, "i == 0 ? y0 : h - pw", 0], "count": 2, "round": 0.006, "grain": "x", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["pw * (0.94 + 0.12 * rand(i))", "tall", "t - 0.004"], "at": ["-len / 2 + pw / 2 + (len - pw) * i / bays", "y0 + pw", 0], "count": "bays + 1", "round": 0.006, "grain": "y", "hide": ["top", "bottom"], "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["(len - pw) / bays - pw + 0.02", "pw * 0.8", "t - 0.008"], "at": ["-len / 2 + pw / 2 + (len - pw) * (i % bays + 0.5) / bays", "y0 + pw + tall * (floor(i / bays) + 1) / (nr + 1) - pw * 0.4", 0], "count": "nr * bays", "round": 0.006, "grain": "x", "hide": ["left", "right"], "material": "wood", "levels": [0, 2]},
+  {"shape": "prism", "let": [{"id": "b", "is": "i"}, {"id": "l", "is": "-len / 2 + pw + (len - pw) * i / bays"}, {"id": "r", "is": "l + (len - pw) / bays - pw"}, {"id": "s", "is": "b < bays / 2 ? 1 : 0"}, {"id": "xa", "is": "s ? l + bt * 0.6 : r - bt * 0.6"}, {"id": "xb", "is": "s ? r - bt * 0.6 : l + bt * 0.6"}, {"id": "e", "is": "0.5 * bt * min(1.9, sqrt(1 + pow(abs((xb) - (xa)) / max((h - pw) - (y0 + pw * 0.8), 0.05), 2)))"}], "size": ["t - 0.012"], "points": [["xa - e", "y0 + pw * 0.8"], ["xa + e", "y0 + pw * 0.8", 0, "0"], ["xb + e", "h - pw"], ["xb - e", "h - pw", 0, "-(0)"]], "at": [0, 0, 0], "count": "bays", "when": "brace == 0 && (b == 0 || b == bays - 1 || b % 4 == 2)", "grain": "y", "material": "wood", "levels": [0, 2]},
+  {"shape": "prism", "let": [{"id": "l", "is": "-len / 2 + pw + (len - pw) * floor(i / 2) / bays"}, {"id": "r", "is": "l + (len - pw) / bays - pw"}, {"id": "s", "is": "i % 2"}, {"id": "xa", "is": "s ? l + bt * 0.55 : r - bt * 0.55"}, {"id": "xb", "is": "s ? r - bt * 0.55 : l + bt * 0.55"}, {"id": "e", "is": "0.5 * bt * min(1.9, sqrt(1 + pow(abs((xb) - (xa)) / max((ytop) - (y0 + pw), 0.05), 2)))"}], "size": ["t - 0.012"], "points": [["xa - e", "y0 + pw"], ["xa + e", "y0 + pw", 0, "brace == 2 ? (s ? -1 : 1) * min(0.16 * (ytop - y0), 0.22 * (r - l)) : 0"], ["xb + e", "ytop"], ["xb - e", "ytop", 0, "-(brace == 2 ? (s ? -1 : 1) * min(0.16 * (ytop - y0), 0.22 * (r - l)) : 0)"]], "at": [0, 0, 0], "count": "brace == 1 || brace == 2 ? bays * 2 : 0", "grain": "y", "material": "wood", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.012, "t + 0.008", 0.012], "at": ["-len / 2 + pw / 2 + (len - pw) * (floor(i / 2) % (bays + 1)) / bays + (i % 2 == 0 ? -1 : 1) * pw * 0.22", "(i < 2 * (bays + 1) ? y0 + pw * 0.5 : h - pw * 0.5) - t / 2 - 0.004", 0], "count": "4 * (bays + 1)", "turn": [90, 0, 0], "material": "oak_natural", "levels": [0, 0]}
+ ],
+ "corner": [
+  {"shape": "prism", "size": ["plinth"], "points": [[0, 0], [0, "-((t + 0.06) / 2)"], ["((t + 0.06) / 2) * tan(min(abs(turn), 150) / 2)", "-((t + 0.06) / 2)"], ["((t + 0.06) / 2) * sin(min(abs(turn), 150))", "-((t + 0.06) / 2) * cos(min(abs(turn), 150))"]], "at": [0, "(plinth) / 2", 0], "turn": [-90, 0, 0], "when": "(turn > 0.5) && (plinth > 0)", "joined": true, "material": "base", "levels": [0, 2]},
+  {"shape": "prism", "size": ["plinth"], "points": [[0, 0], ["((t + 0.06) / 2) * sin(min(abs(turn), 150))", "((t + 0.06) / 2) * cos(min(abs(turn), 150))"], ["((t + 0.06) / 2) * tan(min(abs(turn), 150) / 2)", "(t + 0.06) / 2"], [0, "(t + 0.06) / 2"]], "at": [0, "(plinth) / 2", 0], "turn": [-90, 0, 0], "when": "(turn < -0.5) && (plinth > 0)", "joined": true, "material": "base", "levels": [0, 2]},
+  {"shape": "prism", "size": ["h - plinth"], "points": [[0, 0], [0, "-((t) / 2)"], ["((t) / 2) * tan(min(abs(turn), 150) / 2)", "-((t) / 2)"], ["((t) / 2) * sin(min(abs(turn), 150))", "-((t) / 2) * cos(min(abs(turn), 150))"]], "at": [0, "plinth + (h - plinth) / 2", 0], "turn": [-90, 0, 0], "when": "turn > 0.5", "joined": true, "material": "wood", "levels": [0, 2]},
+  {"shape": "prism", "size": ["h - plinth"], "points": [[0, 0], ["((t) / 2) * sin(min(abs(turn), 150))", "((t) / 2) * cos(min(abs(turn), 150))"], ["((t) / 2) * tan(min(abs(turn), 150) / 2)", "(t) / 2"], [0, "(t) / 2"]], "at": [0, "plinth + (h - plinth) / 2", 0], "turn": [-90, 0, 0], "when": "turn < -0.5", "joined": true, "material": "wood", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área de cada face", "en": "Area of each face"}, "is": "len * h", "unit": "m2"},
+  {"id": "posts", "name": {"pt": "Esteios", "en": "Posts"}, "is": "bays + 1", "unit": "count"}
+ ]
+}

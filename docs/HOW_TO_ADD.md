@@ -106,6 +106,17 @@ A new texture is a line in `tools/make_textures.py`. Take only CC0, MIT, BSD, Ap
 
 ## 9. Look, then check
 
+One command does the round, in seconds: `tools/make.py` writes the family, checks what changed and draws it large beside its photograph.
+
+```
+python tools/photos.py wall_log "log cabin wall"       photographs of the real thing, before the first line is written
+python tools/make.py walls_world.py                    writes, checks and draws the objects whose recipe changed
+python tools/make.py walls_world.py --ways             also the back, both ends of the sizes, the corners, opened, and each option
+python tools/make.py walls_world.py --done             also the picture of the catalogue
+```
+
+Look at `sheets/work/make/<id>.png` one by one. What the command is made of, and what it does not cover:
+
 ```
 python studio/serve.py                                 the studio, with the recipe beside the object
 python tools/build_index.py                            puts it in the list

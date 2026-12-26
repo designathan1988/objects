@@ -3,7 +3,7 @@
   {
    "id": "build.walls",
    "name": "Paredes",
-   "total": 18
+   "total": 26
   },
   {
    "id": "build.doors",
@@ -463,6 +463,28 @@
    "picture": "objects/pictures/wainscot.png"
   },
   {
+   "id": "wall_adobe",
+   "name": {
+    "pt": "Parede de adobe",
+    "en": "Adobe wall"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/wall_adobe.json",
+   "picture": "objects/pictures/wall_adobe.png"
+  },
+  {
+   "id": "wall_bamboo",
+   "name": {
+    "pt": "Parede de bambu",
+    "en": "Bamboo wall"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/wall_bamboo.json",
+   "picture": "objects/pictures/wall_bamboo.png"
+  },
+  {
    "id": "wall_curved",
    "name": {
     "pt": "Parede curva",
@@ -472,6 +494,17 @@
    "place": "run",
    "path": "objects/objects/build/wall_curved.json",
    "picture": "objects/pictures/wall_curved.png"
+  },
+  {
+   "id": "wall_log",
+   "name": {
+    "pt": "Parede de toras",
+    "en": "Log wall"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/wall_log.json",
+   "picture": "objects/pictures/wall_log.png"
   },
   {
    "id": "wall_niche",
@@ -485,6 +518,50 @@
    "picture": "objects/pictures/wall_niche.png"
   },
   {
+   "id": "wall_paper",
+   "name": {
+    "pt": "Parede de papel deslizante",
+    "en": "Sliding paper wall"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/wall_paper.json",
+   "picture": "objects/pictures/wall_paper.png"
+  },
+  {
+   "id": "wall_polygonal",
+   "name": {
+    "pt": "Parede de pedra poligonal encaixada",
+    "en": "Polygonal stone wall"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/wall_polygonal.json",
+   "picture": "objects/pictures/wall_polygonal.png"
+  },
+  {
+   "id": "wall_rammed",
+   "name": {
+    "pt": "Parede de taipa de pilão",
+    "en": "Rammed-earth wall"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/wall_rammed.json",
+   "picture": "objects/pictures/wall_rammed.png"
+  },
+  {
+   "id": "wall_siding",
+   "name": {
+    "pt": "Parede de tábuas ou escamas de madeira",
+    "en": "Clapboard wall"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/wall_siding.json",
+   "picture": "objects/pictures/wall_siding.png"
+  },
+  {
    "id": "wall_solid",
    "name": {
     "pt": "Parede reta",
@@ -494,6 +571,17 @@
    "place": "run",
    "path": "objects/objects/build/wall_solid.json",
    "picture": "objects/pictures/wall_solid.png"
+  },
+  {
+   "id": "wall_timber_frame",
+   "name": {
+    "pt": "Parede enxaimel",
+    "en": "Half-timbered wall"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/wall_timber_frame.json",
+   "picture": "objects/pictures/wall_timber_frame.png"
   },
   {
    "id": "arch",

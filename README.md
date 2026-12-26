@@ -1,6 +1,6 @@
 # City objects
 
-Parametric objects for a city-building game. Every object is a text recipe. The same recipe is drawn by the studio page, by the Godot add-on and by the C++ core. All three phases are whole, and the fairground rides too: 1,071 objects in 59 groups.
+Parametric objects for a city-building game. Every object is a text recipe. The same recipe is drawn by the studio page, by the Godot add-on and by the C++ core. All three phases are whole, and the fairground rides too: 1,079 objects in 59 groups, the first eight of a second list (`reference/proposed_objects.csv`) included.
 
 ```
 python studio/serve.py        opens the studio at http://localhost:8000
@@ -31,7 +31,7 @@ python studio/serve.py        opens the studio at http://localhost:8000
 ## Tests
 
 ```
-python check_objects.py objects --phase 4          the contract, on all 1,071, some minutes
+python check_objects.py objects --phase 4          the contract, on all of them, some minutes
 python tools/extremes.py 0 4                       the same questions where several measures are at their ends, on a quarter of the objects
 node recipe.js                                     the numbers of golden.json
 node tools/test_mesh.mjs                           the mesher, on the shapes of golden.json

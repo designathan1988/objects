@@ -1,6 +1,6 @@
 # Continue the city objects
 
-You are taking over the parametric objects of a commercial city-building game (Godot 4.7.2, Forward+, Direct3D 12, C++ core). The whole project is at https://github.com/designathan1988/objects (public, by the owner's choice). **All 1,048 objects of the list are made, and 23 fairground rides besides: 1,071 objects, 59 groups.** What is left is what stands under "What to do next".
+You are taking over the parametric objects of a commercial city-building game (Godot 4.7.2, Forward+, Direct3D 12, C++ core). The whole project is at https://github.com/designathan1988/objects (public, by the owner's choice). **All 1,048 objects of the list are made, and 23 fairground rides besides (1,071 objects, 59 groups).** A second list has begun, `reference/proposed_objects.csv`: what is missing to build in any style, time and culture. 8 of its 299 are made (`walls_world.py`), so 1,079 in all. What is left is what stands under "What to do next".
 
 ## Read first, in this order
 
@@ -24,6 +24,10 @@ Do not ask what the brief already answers.
 - When the checker complains, repair the recipe, never the checker.
 - **The list of rides is closed**: repair them, add nothing.
 
+## Fast, without letting go of anything
+
+The owner's word: no more slowness, and not by adding agents. What made the first 1,071 slow was measured: queues for the browser and plain waiting took two thirds of the time inside commands. So: photographs for the whole family first, one file for the family, `tools/make.py` for the round (seconds), faults mended all at once, the whole battery once a delivery. `docs/FAMILIES.md`, "Order of work", says it step by step. The first eight made that way took 14 minutes, looked at from every side.
+
 ## Set up
 
 - Python 3.11 or later; `numpy` and `Pillow` for the textures and the pictures. Node 20 or later with Playwright and its Chromium (`PLAYWRIGHT` may point at the folder that holds `node_modules`). ImageMagick for the sheets. Godot 4.7.2. A C++20 compiler and CMake.
@@ -32,7 +36,7 @@ Do not ask what the brief already answers.
 Prove that what you have is whole before you change anything:
 
 ```
-python check_objects.py objects --phase 4        "1071 objects, no fault"
+python check_objects.py objects --phase 4        "1079 objects, no fault"
 node recipe.js                                   "12184 values, all the same"
 node tools/test_mesh.mjs                         "124 meshes, no fault"
 node tools/test_page.mjs                         "17 tests, no fault"
@@ -66,6 +70,7 @@ Run on the final recipes, on a Linux cloud machine without a graphics card.
 
 ## What to do next
 
+0. **The second list**, priority 1 first: free forms and larger ranges of the pieces there are, then `build.walls_world` to its end, openings, columns, vaults, roofs. A slab or a roof over any plan needs an outline drawn by the player: recipes take only measures and a path today, so all four interpreters need that first.
 1. **What the owner decides**: `sign_no_parking` shows a P, because everything written is in English. In Brazil the sign always shows an E.
 2. **Handles that stop having effect near an end**: 43 handles do nothing on 30 % or more of their way at the usual sizes, because one measure limits another inside the recipe. `recipe.py` already takes a sum as `min` or `max`; `check_objects.py` (`sets`), `extremes.py`, `idle.py`, `studio/js/panel.js` and `studio/js/app.js` take them as plain numbers. Teach those, then write the limits in the recipes.
 3. **Speed on a real machine**, near, medium and far, with a city of thousands.

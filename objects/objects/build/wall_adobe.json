@@ -1,0 +1,38 @@
+{
+ "id": "wall_adobe",
+ "name": {"pt": "Parede de adobe", "en": "Adobe wall"},
+ "group": "build.walls",
+ "place": "run",
+ "source": "Usual sizes: walls of 35 to 80 cm that thin out upwards, bricks of 25 x 35 x 10 cm under mud plaster renewed every few years, beams of 15 to 25 cm every 60 to 90 cm",
+ "box": ["len", "h", "t + (beams ? 2 * out : 0)"],
+ "over": 0.03,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1, "max": 6, "step": 0.001, "default": 3, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "t", "name": {"pt": "Espessura", "en": "Thickness"}, "type": "length", "unit": "m", "min": 0.3, "max": 1.2, "step": 0.01, "default": 0.5},
+  {"id": "batter", "name": {"pt": "Quanto afina para cima", "en": "How much it thins out"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.4},
+  {"id": "beams", "name": {"pt": "Vigas aparentes", "en": "Beams coming through"}, "type": "switch", "default": true},
+  {"id": "out", "name": {"pt": "Quanto as vigas saem", "en": "How far the beams come out"}, "type": "length", "unit": "m", "min": 0.1, "max": 0.9, "step": 0.01, "default": 0.35, "when": "beams"},
+  {"id": "bay", "name": {"pt": "Distância entre vigas", "en": "Distance between beams"}, "type": "length", "unit": "m", "min": 0.5, "max": 1.6, "step": 0.05, "default": 0.8, "when": "beams"},
+  {"id": "drop", "name": {"pt": "Do topo às vigas", "en": "From the top to the beams"}, "type": "length", "unit": "m", "min": 0.35, "max": 1.2, "step": 0.05, "default": 0.6, "when": "beams"},
+  {"id": "front", "name": {"pt": "Reboco de barro", "en": "Mud plaster"}, "type": "material", "kinds": ["wall", "earth", "plaster"], "default": "mud_plaster"},
+  {"id": "wood", "name": {"pt": "Vigas", "en": "Beams"}, "type": "material", "kinds": ["wood", "paint"], "default": "weathered", "when": "beams"}
+ ],
+ "let": [
+  {"id": "lean", "is": "batter * min(t * 0.25, h * 0.05)"},
+  {"id": "nb", "is": "max(1, round(len / bay))"},
+  {"id": "yb", "is": "h - min(drop, h - 0.5)"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": ["len"], "points": [["-t / 2", 0], ["t / 2", 0], ["t / 2 - lean", "h", "0.42 * t"], ["-t / 2 + lean", "h", "0.42 * t"]], "at": [0, 0, 0], "turn": [0, -90, 0], "joined": true, "grain": "x", "material": "front", "levels": [0, 2]},
+  {"shape": "cyl", "let": [{"id": "z1", "is": "t / 2 + out * (0.88 + 0.12 * rand(i * 3 + 1))"}], "size": ["0.085 + 0.02 * rand(i)", "2 * z1", "0.08 + 0.015 * rand(i)"], "at": ["-len / 2 + len * (i + 0.5) / nb", "yb - z1", 0], "count": "beams ? nb : 0", "turn": [90, 0, 0], "round": 0.012, "material": "wood", "levels": [0, 2]}
+ ],
+ "corner": [
+  {"shape": "lathe", "points": [[0, 0], ["t / 2", 0], ["t / 2 - lean", "h", "0.42 * t"], [0, "h"]], "at": [0, 0, 0], "when": "abs(turn) > 0.5", "material": "front", "levels": [0, 2]}
+ ],
+ "end": [
+  {"shape": "lathe", "points": [[0, 0], ["t / 2", 0], ["t / 2 - lean", "h", "0.42 * t"], [0, "h"]], "at": [0, 0, 0], "material": "front", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área de cada face", "en": "Area of each face"}, "is": "len * h", "unit": "m2"}
+ ]
+}

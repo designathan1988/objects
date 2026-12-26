@@ -54,20 +54,17 @@ The pieces with a `today` name in `reference/objects.csv` also need `today=dict(
 
 ## Order of work: quick and right the first time
 
-1. Read the list for your groups: `python3 tools/list_group.py interior.decor` prints id, name, place, what can be changed, and the size the game has today.
-2. Settle the common core first (a frame, a body, a leg, a set of controls), then write ten to fifteen objects at a time in one file, not one by one.
-3. `python3 tools/finish.py <file>.py` after every few objects: it writes them and asks everything that needs no picture (the contract, several measures at their ends at once, controls that do nothing, the mesher). Seconds.
-4. `python3 tools/finish.py <file>.py --look`: near against medium and far, and the sheet of all. Open the sheet and look at every object as a buyer of the game would. Repair, and look again at those only (`--only id,id --look`).
-5. Three objects of each group in six sizes: `sizes/<file>.json`, then `env SHEET=work/<file> node tools/sheets.mjs six <group> 8 id,id,id`. Look.
-6. What moves: look at it open (`looks` with `open`), and from behind and below where the player can get.
+Measured on the first 1,071 objects: of the time spent inside commands, about a third went to pictures and the queue for them, a third to plain waiting and a quarter to checks. The work itself was the small part. Hence this order.
 
-What cost most in phase 1, and is cheap when done at once:
+1. **Photographs first, for the whole family at once**: `python3 tools/photos.py id "words" id "words" ...` (or a file of `id: words`). Look at `sheets/work/photos/<id>.jpg`; ask again where the pictures show something else; write the number of the best one in `sheets/work/photos/<id>/pick.txt`.
+2. **Settle the common core**, then write the family, 8 to 15 objects, in one file. Read `python3 tools/list_group.py <group>` for names, places and sizes.
+3. **`python3 tools/make.py <file>.py`**: writes, asks the contract, the corners of the range, the idle controls and the mesher, compares near, medium and far, and draws each object large beside its photograph. Only what changed is done again.
+4. Look at `sheets/work/make/<id>.png` **one at a time**, write down every fault of every object, and mend them all in **one** go. Then `--ways`: the back, the ends, the corners of a run, opened, each option.
+5. `--done` once, when nothing is left to mend. The whole battery (`README.md`) runs once for each delivery, not for each object.
 
-- **The far view is part of the object.** Write it together with the near one: a few blocks of the same colours in the same places. What was filled stays filled, what was open stays open, a dial stays a dial. No tall white block in place of plates.
-- **Think of the ends.** A count is held with `min(...)` so that the parts of all levels together stay under 600 when everything is at its largest; a size is never `a - b` without a `max`; a leaf, a bolt, a moulding shrinks with a small object; `box` follows what is drawn.
-- **A control that does nothing in one form carries a `when`**: `only("form != 2", METAL(...))`. That holds for materials too.
-- **A limit cannot be a sum** (`"max": "h - 1"` is refused by the checker): hold the value in a `let`.
-- **Two objects that look alike are one object too few.** Each has its own silhouette and its own use.
+Never: a script that starts its own browser, a `sleep` that waits for somebody else, more than two or three workers on a machine of four cores (they only queue), a picture asked for before the checks are read.
+
+`tools/desk.mjs` is the browser that stays warm; `make.py` starts it, and it leaves by itself after half an hour. `tools/fast.py` is the interpreter with its formulas compiled: `python3 tools/fast.py` proves that it gives the same as `recipe.py`, to the last bit.
 
 ## Commands
 

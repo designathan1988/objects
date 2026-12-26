@@ -1,0 +1,44 @@
+{
+ "id": "wall_log",
+ "name": {"pt": "Parede de toras", "en": "Log wall"},
+ "group": "build.walls",
+ "place": "run",
+ "source": "Usual sizes: logs of 20 to 35 cm across, or hewn to 15 to 20 cm, heads 20 to 30 cm past the corner, lime or clay between them",
+ "box": ["len", "h", "t * 1.1"],
+ "over": "0.02",
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1, "max": 6, "step": 0.001, "default": 2.7, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "t", "name": {"pt": "Grossura das toras", "en": "Thickness of the logs"}, "type": "length", "unit": "m", "min": 0.16, "max": 0.42, "step": 0.005, "default": 0.26},
+  {"id": "form", "name": {"pt": "Toras", "en": "Logs"}, "type": "choice", "default": "round_", "options": [{"id": "round_", "name": {"pt": "Roliças", "en": "Round"}}, {"id": "hewn", "name": {"pt": "Lavradas", "en": "Hewn"}}]},
+  {"id": "over_", "name": {"pt": "Quanto passam da esquina", "en": "How far past the corner"}, "type": "length", "unit": "m", "min": 0.1, "max": 0.5, "step": 0.005, "default": 0.28},
+  {"id": "chink", "name": {"pt": "Barro entre as toras", "en": "Clay between the logs"}, "type": "switch", "default": true},
+  {"id": "wood", "name": {"pt": "Toras", "en": "Logs"}, "type": "material", "kinds": ["wood", "paint"], "default": "weathered"},
+  {"id": "clay", "name": {"pt": "Barro", "en": "Clay"}, "type": "material", "kinds": ["plaster", "wall", "earth"], "default": "plaster_old", "when": "chink"}
+ ],
+ "let": [
+  {"id": "rows", "is": "max(3, round(h / (t * 0.98)))"}
+ ],
+ "parts": [
+  {"shape": "cyl", "size": ["0.5 * h / rows * (1.02 + 0.07 * rand(i * 7 + 3))", "len", "0.5 * h / rows * (1.02 + 0.07 * rand(i * 7 + 3))"], "at": [0, "(i + 0.5) * h / rows - len / 2", 0], "count": "form == 0 ? rows : 0", "turn": [0, 0, 90], "hide": ["top", "bottom"], "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", "h / rows * (chink ? 0.76 : 0.97)", "t * (0.92 + 0.1 * rand(i * 7 + 3))"], "at": [0, "(i + 0.5) * h / rows - h / rows * (chink ? 0.38 : 0.485)", 0], "count": "form == 1 ? rows : 0", "round": 0.018, "grain": "x", "hide": ["left", "right"], "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", "h - 0.03 - 0.3 * h / rows", "t * (form == 0 ? 0.62 : 0.8)"], "at": [0, "0.03", 0], "joined": true, "hide": ["bottom"], "when": "chink", "material": "clay", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", "h - 0.03 - 0.3 * h / rows", "t * 0.3"], "at": [0, "0.03", 0], "joined": true, "hide": ["bottom"], "when": "!chink", "material": "ebonised", "levels": [0, 2]}
+ ],
+ "corner": [
+  {"shape": "cyl", "size": ["0.5 * h / rows * (1.02 + 0.07 * rand(i * 7 + 3))", "over_ + t / 2", "0.5 * h / rows * (1.02 + 0.07 * rand(i * 7 + 3))"], "at": ["1 * (over_ + t / 2) / 2", "(i + 0.5) * h / rows - (over_ + t / 2) / 2", "0 * (over_ + t / 2) / 2"], "count": "rows", "turn": [0, 0, -90], "when": "abs(turn) > 0.5 && form == 0", "material": "wood", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["0.5 * h / rows * (1.02 + 0.07 * rand(i * 7 + 3))", "over_ + t / 2", "0.5 * h / rows * (1.02 + 0.07 * rand(i * 7 + 3))"], "at": ["-cos(turn) * (over_ + t / 2) / 2", "(i + 0.5) * h / rows - (over_ + t / 2) / 2", "sin(turn) * (over_ + t / 2) / 2"], "count": "rows", "turn": [0, "turn", -90], "when": "abs(turn) > 0.5 && form == 0", "material": "wood", "levels": [0, 2]},
+  {"shape": "prism", "size": ["h"], "points": [[0, 0], [0, "-((t * 0.9) / 2)"], ["((t * 0.9) / 2) * tan(min(abs(turn), 150) / 2)", "-((t * 0.9) / 2)"], ["((t * 0.9) / 2) * sin(min(abs(turn), 150))", "-((t * 0.9) / 2) * cos(min(abs(turn), 150))"]], "at": [0, "(h) / 2", 0], "turn": [-90, 0, 0], "when": "(turn > 0.5) && (form == 1)", "joined": true, "material": "wood", "levels": [0, 2]},
+  {"shape": "prism", "size": ["h"], "points": [[0, 0], ["((t * 0.9) / 2) * sin(min(abs(turn), 150))", "((t * 0.9) / 2) * cos(min(abs(turn), 150))"], ["((t * 0.9) / 2) * tan(min(abs(turn), 150) / 2)", "(t * 0.9) / 2"], [0, "(t * 0.9) / 2"]], "at": [0, "(h) / 2", 0], "turn": [-90, 0, 0], "when": "(turn < -0.5) && (form == 1)", "joined": true, "material": "wood", "levels": [0, 2]}
+ ],
+ "end": [
+  {"shape": "cyl", "size": ["0.5 * h / rows * (1.02 + 0.07 * rand(i * 7 + 3))", "over_", "0.5 * h / rows * (1.02 + 0.07 * rand(i * 7 + 3))"], "at": ["over_ / 2", "(i + 0.5) * h / rows - over_ / 2", 0], "count": "form == 0 ? rows : 0", "turn": [0, 0, 90], "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["over_ - 0.05", "h - 0.03 - 0.3 * h / rows", "t * (form == 0 ? 0.62 : 0.8)"], "at": ["over_ / 2 - 0.025", 0.03, 0], "when": "chink", "material": "clay", "levels": [0, 2]},
+  {"shape": "box", "size": ["over_ - 0.05", "h - 0.03 - 0.3 * h / rows", "t * 0.3"], "at": ["over_ / 2 - 0.025", 0.03, 0], "when": "!chink", "material": "ebonised", "levels": [0, 2]},
+  {"shape": "box", "size": ["over_ + 0.05", "h / rows * (chink ? 0.76 : 0.97) + 0.002", "t * (0.92 + 0.1 * rand(i * 7 + 3)) + 0.002"], "at": ["over_ / 2 - 0.025", "(i + 0.5) * h / rows - h / rows * (chink ? 0.38 : 0.485) - 0.001", 0], "count": "form == 1 ? rows : 0", "round": 0.018, "grain": "x", "material": "wood", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área de cada face", "en": "Area of each face"}, "is": "len * h", "unit": "m2"},
+  {"id": "logs", "name": {"pt": "Toras", "en": "Logs"}, "is": "rows", "unit": "count"}
+ ]
+}

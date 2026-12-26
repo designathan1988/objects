@@ -1,0 +1,47 @@
+{
+ "id": "wall_siding",
+ "name": {"pt": "Parede de tábuas ou escamas de madeira", "en": "Clapboard wall"},
+ "group": "build.walls",
+ "place": "run",
+ "source": "Usual sizes: boards showing 10 to 20 cm, 12 to 20 mm thick at the butt, corner boards of 9 to 12 cm; battens of 4 to 6 cm over vertical boards; shingles showing 12 to 20 cm",
+ "box": ["len", "h", "t + 0.07"],
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1, "max": 6, "step": 0.001, "default": 2.7, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "t", "name": {"pt": "Espessura", "en": "Thickness"}, "type": "length", "unit": "m", "min": 0.1, "max": 0.35, "step": 0.005, "default": 0.14},
+  {"id": "form", "name": {"pt": "Revestimento", "en": "Cladding"}, "type": "choice", "default": "lap", "options": [{"id": "lap", "name": {"pt": "Tábuas sobrepostas", "en": "Lapped boards"}}, {"id": "batten", "name": {"pt": "Mata-juntas", "en": "Board and batten"}}, {"id": "shingle", "name": {"pt": "Escamas", "en": "Shingles"}}]},
+  {"id": "show", "name": {"pt": "Largura à vista", "en": "Width showing"}, "type": "length", "unit": "m", "min": 0.08, "max": 0.35, "step": 0.005, "default": 0.15},
+  {"id": "both", "name": {"pt": "Também do outro lado", "en": "On the other side too"}, "type": "switch", "default": false},
+  {"id": "wood", "name": {"pt": "Tábuas", "en": "Boards"}, "type": "material", "kinds": ["wood", "paint"], "default": "painted_sage"},
+  {"id": "trim", "name": {"pt": "Cantos e arremates", "en": "Trim"}, "type": "material", "kinds": ["wood", "paint"], "default": "painted_white"},
+  {"id": "back", "name": {"pt": "Outro lado", "en": "Other side"}, "type": "material", "kinds": ["wall", "masonry", "plaster", "stone", "earth"], "default": "wall_paint", "when": "!both"}
+ ],
+ "let": [
+  {"id": "rows", "is": "max(3, round(h / show))"},
+  {"id": "tilt", "is": "atan2(0.012, h / rows)"},
+  {"id": "sides", "is": "both ? 2 : 1"},
+  {"id": "slats", "is": "max(2, round(len / (show * 2)))"},
+  {"id": "cols", "is": "max(1, min(floor(500 / (rows * sides)), round(len / 0.14)))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["len", "h - 0.01", "t"], "at": [0, "0", 0], "joined": true, "hide": ["bottom"], "when": "!both", "material": "back", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", "h - 0.01", "t"], "at": [0, "0", 0], "joined": true, "hide": ["bottom"], "when": "both", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "r", "is": "i % rows"}, {"id": "f", "is": "i < rows ? 1 : -1"}], "size": ["len", "min(h / rows * 1.12, h - h / rows * r - 0.02)", 0.012], "at": [0, "h / rows * r - 0.004", "f * (t / 2 + 0.011)"], "count": "form == 1 ? 0 : rows * sides", "turn": ["-f * tilt", 0, 0], "hide": ["left", "right", "top"], "grain": "x", "when": "r < rows - 0.5", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "i % (rows * cols)"}, {"id": "f", "is": "i < rows * cols ? 1 : -1"}, {"id": "r", "is": "floor(k / cols)"}, {"id": "c", "is": "k % cols"}], "size": [0.004, "h / rows - 0.006", 0.003], "at": ["-len / 2 + len * (c + 0.5 + (r % 2) * 0.5 + 0.3 * (rand(i) - 0.5)) / cols", "h / rows * r", "f * (t / 2 + 0.0165)"], "count": "form == 2 ? min(500, rows * cols * sides) : 0", "turn": ["-f * tilt", 0, 0], "when": "c + 0.5 + (r % 2) * 0.5 < cols - 0.2", "hide": ["left", "right", "top", "bottom", "back"], "material": "ebonised", "levels": [0, 0]},
+  {"shape": "box", "size": ["len", "h - 0.02", 0.014], "at": [0, 0.01, "(i == 0 ? 1 : -1) * (t / 2 + 0.007)"], "count": "form == 1 ? sides : 0", "hide": ["left", "right"], "grain": "y", "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": [0.045, "h - 0.28", 0.018], "at": ["-len / 2 + len * (i % slats + 0.5) / slats", 0.16, "(i < slats ? 1 : -1) * (t / 2 + 0.022)"], "count": "form == 1 ? slats * sides : 0", "grain": "y", "hide": ["top", "bottom", "back"], "round": 0.002, "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", 0.16, "t + 0.055"], "at": [0, 0, 0], "round": 0.003, "grain": "x", "hide": ["bottom", "left", "right"], "material": "trim", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", 0.12, "t + 0.055"], "at": [0, "h - 0.12", 0], "round": 0.003, "grain": "x", "hide": ["left", "right"], "material": "trim", "levels": [0, 2]}
+ ],
+ "corner": [
+  {"shape": "prism", "size": ["h"], "points": [[0, 0], [0, "-((t + 0.066) / 2)"], ["((t + 0.066) / 2) * tan(min(abs(turn), 150) / 2)", "-((t + 0.066) / 2)"], ["((t + 0.066) / 2) * sin(min(abs(turn), 150))", "-((t + 0.066) / 2) * cos(min(abs(turn), 150))"]], "at": [0, "(h) / 2", 0], "turn": [-90, 0, 0], "when": "turn > 0.5", "joined": true, "material": "trim", "levels": [0, 2]},
+  {"shape": "prism", "size": ["h"], "points": [[0, 0], ["((t + 0.066) / 2) * sin(min(abs(turn), 150))", "((t + 0.066) / 2) * cos(min(abs(turn), 150))"], ["((t + 0.066) / 2) * tan(min(abs(turn), 150) / 2)", "(t + 0.066) / 2"], [0, "(t + 0.066) / 2"]], "at": [0, "(h) / 2", 0], "turn": [-90, 0, 0], "when": "turn < -0.5", "joined": true, "material": "trim", "levels": [0, 2]},
+  {"shape": "box", "size": [0.1, "h", 0.03], "at": [-0.05, 0, "t / 2 + 0.018"], "grain": "y", "material": "trim", "levels": [0, 2], "when": "turn > 0.5"},
+  {"shape": "box", "size": [0.1, "h", 0.03], "at": ["0.05 * cos(turn) + (t / 2 + 0.018) * sin(turn)", 0, "-0.05 * sin(turn) + (t / 2 + 0.018) * cos(turn)"], "turn": [0, "turn", 0], "grain": "y", "material": "trim", "levels": [0, 2], "when": "turn > 0.5"}
+ ],
+ "end": [
+  {"shape": "box", "size": [0.1, "h", "t + 0.07"], "at": [-0.045, 0, 0], "round": 0.003, "grain": "y", "hide": ["bottom"], "material": "trim", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área de cada face", "en": "Area of each face"}, "is": "len * h", "unit": "m2"}
+ ]
+}

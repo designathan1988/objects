@@ -1,0 +1,51 @@
+{
+ "id": "wall_paper",
+ "name": {"pt": "Parede de papel deslizante", "en": "Sliding paper wall"},
+ "group": "build.walls",
+ "place": "run",
+ "source": "Usual sizes: leaves of 90 cm by 1.80 m, 30 mm thick, on two grooves of 21 mm; posts of 10 to 12 cm every 1.80 m; bars of 6 to 9 mm; transom of 30 to 60 cm above the beam",
+ "box": ["len", "h", "t"],
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.9, "max": 4, "step": 0.001, "default": 2.5, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "t", "name": {"pt": "Largura dos esteios", "en": "Width of the posts"}, "type": "length", "unit": "m", "min": 0.09, "max": 0.2, "step": 0.005, "default": 0.115},
+  {"id": "form", "name": {"pt": "Folhas", "en": "Leaves"}, "type": "choice", "default": "bars", "options": [{"id": "bars", "name": {"pt": "Papel e varetas", "en": "Paper and bars"}}, {"id": "solid", "name": {"pt": "Papel cego", "en": "Solid paper"}}, {"id": "low", "name": {"pt": "Varetas e tábua embaixo", "en": "Bars, board below"}}]},
+  {"id": "beam", "name": {"pt": "Altura da passagem", "en": "Height under the beam"}, "type": "length", "unit": "m", "min": 1.7, "max": 2.6, "step": 0.05, "default": 1.85},
+  {"id": "cols", "name": {"pt": "Varetas em pé", "en": "Upright bars"}, "type": "count", "unit": "count", "min": 1, "max": 8, "step": 1, "default": 3, "when": "form != 1"},
+  {"id": "rows", "name": {"pt": "Varetas deitadas", "en": "Level bars"}, "type": "count", "unit": "count", "min": 1, "max": 14, "step": 1, "default": 7, "when": "form != 1"},
+  {"id": "wood", "name": {"pt": "Madeira", "en": "Wood"}, "type": "material", "kinds": ["wood", "paint"], "default": "oak_natural"},
+  {"id": "paper", "name": {"pt": "Papel", "en": "Paper"}, "type": "material", "kinds": ["paper", "fabric", "glass"], "default": "paper_shoji"},
+  {"id": "upper", "name": {"pt": "Acima da viga", "en": "Above the beam"}, "type": "material", "kinds": ["wall", "masonry", "plaster", "stone", "earth"], "default": "wall_white"}
+ ],
+ "let": [
+  {"id": "pw", "is": "min(t, len * 0.3)"},
+  {"id": "bays", "is": "max(1, round((len - pw) / 1.84))"},
+  {"id": "leaves", "is": "bays * 2"},
+  {"id": "lw", "is": "((len - pw) / bays - pw) / 2 + 0.018"},
+  {"id": "door", "is": "min(beam, h - 0.14) - 0.04"},
+  {"id": "low", "is": "form == 2 ? 0.42 : 0.02"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["pw", "h", "pw"], "at": ["-len / 2 + pw / 2 + (len - pw) * i / bays", 0, 0], "count": "bays + 1", "round": 0.003, "grain": "y", "hide": ["bottom"], "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", 0.04, "t * 0.92"], "at": [0, 0, 0], "grain": "x", "round": 0.002, "hide": ["left", "right", "bottom"], "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", 0.05, "t * 0.92"], "at": [0, "door + 0.04", 0], "grain": "x", "round": 0.002, "hide": ["left", "right"], "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["len", 0.09, "t * 0.8"], "at": [0, "h - 0.09", 0], "grain": "x", "round": 0.002, "hide": ["left", "right"], "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "size": ["len - pw", "h - door - 0.18", "t * 0.45"], "at": [0, "door + 0.09", 0], "joined": true, "hide": ["bottom"], "when": "h - door > 0.25", "material": "upper", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}, {"id": "z", "is": "(i % 2 == 0 ? 1 : -1) * 0.018"}, {"id": "x", "is": "-len / 2 + pw + (len - pw) * floor(k / 2) / bays + (k % 2 == 0 ? lw / 2 : (len - pw) / bays - pw - lw / 2)"}], "size": ["lw - 0.03", "door - 0.03", 0.004], "at": ["x", 0.035, "z"], "count": "leaves", "hide": ["left", "right", "top", "bottom"], "moves": "leaf", "material": "paper", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (2))"}, {"id": "j", "is": "i % (2)"}, {"id": "z", "is": "(k % 2 == 0 ? 1 : -1) * 0.018"}, {"id": "x", "is": "-len / 2 + pw + (len - pw) * floor(k / 2) / bays + (k % 2 == 0 ? lw / 2 : (len - pw) / bays - pw - lw / 2)"}], "size": ["lw", 0.035, 0.028], "at": ["x", "j == 0 ? 0.03 : door + 0.005", "z"], "count": "leaves * 2", "moves": "leaf", "grain": "x", "round": 0.002, "hide": ["left", "right"], "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (2))"}, {"id": "j", "is": "i % (2)"}, {"id": "z", "is": "(k % 2 == 0 ? 1 : -1) * 0.018"}, {"id": "x", "is": "-len / 2 + pw + (len - pw) * floor(k / 2) / bays + (k % 2 == 0 ? lw / 2 : (len - pw) / bays - pw - lw / 2)"}], "size": [0.032, "door - 0.02", 0.028], "at": ["x + (j == 0 ? -1 : 1) * (lw / 2 - 0.016)", 0.035, "z"], "count": "leaves * 2", "moves": "leaf", "grain": "y", "round": 0.002, "hide": ["top", "bottom"], "material": "wood", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (cols))"}, {"id": "j", "is": "i % (cols)"}, {"id": "z", "is": "(k % 2 == 0 ? 1 : -1) * 0.018"}, {"id": "x", "is": "-len / 2 + pw + (len - pw) * floor(k / 2) / bays + (k % 2 == 0 ? lw / 2 : (len - pw) / bays - pw - lw / 2)"}], "size": [0.009, "door - low - 0.02", 0.014], "at": ["x - lw / 2 + lw * (j + 1) / (cols + 1)", "0.035 + low", "z"], "count": "form == 1 ? 0 : min(500, leaves * cols)", "moves": "leaf", "grain": "y", "hide": ["top", "bottom"], "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / (rows))"}, {"id": "j", "is": "i % (rows)"}, {"id": "z", "is": "(k % 2 == 0 ? 1 : -1) * 0.018"}, {"id": "x", "is": "-len / 2 + pw + (len - pw) * floor(k / 2) / bays + (k % 2 == 0 ? lw / 2 : (len - pw) / bays - pw - lw / 2)"}], "size": ["lw - 0.05", 0.009, 0.014], "at": ["x", "0.035 + low + (door - low) * (j + 1) / (rows + 1)", "z"], "count": "form == 1 ? 0 : min(500, leaves * rows)", "moves": "leaf", "grain": "x", "hide": ["left", "right"], "material": "wood", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "k", "is": "i"}, {"id": "z", "is": "(i % 2 == 0 ? 1 : -1) * 0.018"}, {"id": "x", "is": "-len / 2 + pw + (len - pw) * floor(k / 2) / bays + (k % 2 == 0 ? lw / 2 : (len - pw) / bays - pw - lw / 2)"}], "size": ["lw - 0.05", "low", 0.012], "at": ["x", 0.05, "z"], "count": "form == 2 ? leaves : 0", "moves": "leaf", "grain": "x", "hide": ["left", "right", "top", "bottom"], "material": "wood", "levels": [0, 2]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "i"}, {"id": "z", "is": "(i % 2 == 0 ? 1 : -1) * 0.018"}, {"id": "x", "is": "-len / 2 + pw + (len - pw) * floor(k / 2) / bays + (k % 2 == 0 ? lw / 2 : (len - pw) / bays - pw - lw / 2)"}], "size": [0.024, 0.0315, 0.024], "at": ["x + (k % 2 == 0 ? -1 : 1) * (lw / 2 - 0.09)", "min(0.95, door * 0.5) - 0.016", "z"], "count": "form == 1 ? leaves : 0", "turn": [90, 0, 0], "moves": "leaf", "material": "iron_black", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "leaf", "name": {"pt": "Folhas", "en": "Leaves"}, "kind": "slide", "axis": [1, 0, 0], "each": "leaves", "open": "(i % 2 == 0 ? 1 : 0) * (lw - 0.05)", "seconds": 0.9}
+ ],
+ "corner": [
+  {"shape": "box", "size": ["t", "h", "t"], "at": [0, 0, 0], "turn": [0, "turn / 2", 0], "when": "abs(turn) > 0.5", "grain": "y", "round": 0.003, "material": "wood", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área de cada face", "en": "Area of each face"}, "is": "len * h", "unit": "m2"},
+  {"id": "leaves", "name": {"pt": "Folhas", "en": "Leaves"}, "is": "leaves", "unit": "count"}
+ ]
+}

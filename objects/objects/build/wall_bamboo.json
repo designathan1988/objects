@@ -1,0 +1,45 @@
+{
+ "id": "wall_bamboo",
+ "name": {"pt": "Parede de bambu", "en": "Bamboo wall"},
+ "group": "build.walls",
+ "place": "run",
+ "source": "Usual sizes: culms of 6 to 12 cm set side by side, tied to rails every 80 cm to 1.20 m; split culms laid flat, or a mat of strips in a frame",
+ "box": ["len", "h", "t"],
+ "over": 0.09,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1, "max": 5, "step": 0.001, "default": 2.5, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "t", "name": {"pt": "Espessura", "en": "Thickness"}, "type": "length", "unit": "m", "min": 0.09, "max": 0.25, "step": 0.005, "default": 0.12},
+  {"id": "form", "name": {"pt": "Montagem", "en": "Making"}, "type": "choice", "default": "whole", "options": [{"id": "whole", "name": {"pt": "Varas inteiras", "en": "Whole culms"}}, {"id": "mat", "name": {"pt": "Esteira trançada", "en": "Woven mat"}}]},
+  {"id": "size", "name": {"pt": "Grossura das varas", "en": "Thickness of the culms"}, "type": "length", "unit": "m", "min": 0.06, "max": 0.14, "step": 0.005, "default": 0.11},
+  {"id": "bay", "name": {"pt": "Distância entre esteios", "en": "Distance between posts"}, "type": "length", "unit": "m", "min": 0.8, "max": 3, "step": 0.1, "default": 1.6, "when": "form == 1"},
+  {"id": "cane", "name": {"pt": "Bambu", "en": "Bamboo"}, "type": "material", "kinds": ["cane", "wood"], "default": "cane_aged"},
+  {"id": "mat", "name": {"pt": "Esteira", "en": "Mat"}, "type": "material", "kinds": ["wicker", "cane", "fabric"], "default": "mat_straw", "when": "form == 1"},
+  {"id": "rope", "name": {"pt": "Amarração", "en": "Lashing"}, "type": "material", "kinds": ["rope", "fabric", "wood"], "default": "rope_sisal"}
+ ],
+ "let": [
+  {"id": "n_", "is": "max(3, min(110, round(len / size)))"},
+  {"id": "bays", "is": "max(1, round(len / bay))"},
+  {"id": "pr", "is": "t * 0.36"},
+  {"id": "rr", "is": "clamp((t - size * 1.05) / 4 + 0.012, 0.016, 0.03)"},
+  {"id": "levels_", "is": "max(2, round(h / 1.0) + 1)"},
+  {"id": "knots", "is": "max(1, min(3, round(h / 0.7)))"},
+  {"id": "ties", "is": "max(2, round(len / 0.8))"}
+ ],
+ "parts": [
+  {"shape": "tube", "let": [{"id": "d", "is": "(len / n_) * (0.86 + 0.24 * rand(i * 5 + 1))"}, {"id": "tall", "is": "h - 0.05 * rand(i * 3 + 2)"}], "path": [[0, 0.001, 0], [0, "tall", 0]], "at": ["-len / 2 + len * (i + 0.5) / n_", 0, 0], "radius": "0.5 * d", "count": "form == 0 ? n_ : 0", "material": "cane", "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "c", "is": "i % n_"}], "path": [[0, 0, 0], [0, 0.012, 0]], "at": ["-len / 2 + len * (c + 0.5) / n_", "h * (floor(i / n_) + 0.25 + 0.5 * rand(c * 9 + floor(i / n_))) / knots", 0], "radius": "0.5 * len / n_ * (0.875 + 0.24 * rand(c * 5 + 1))", "count": "form == 0 ? min(300, n_ * knots) : 0", "material": "cane_node", "levels": [0, 0]},
+  {"shape": "box", "size": ["len", "h - 0.12", 0.014], "at": [0, 0.06, 0], "when": "form == 1", "hide": ["left", "right"], "joined": true, "material": "mat", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["pr", "h", "pr"], "at": ["-len / 2 + pr + (len - 2 * pr) * i / bays", 0, "form == 0 ? -t / 2 + pr : 0"], "count": "form == 0 ? 0 : bays + 1", "material": "cane", "levels": [0, 2]},
+  {"shape": "cyl", "let": [{"id": "ry", "is": "0.12 + (h - 0.24) * floor(i / 2) / (levels_ - 1)"}], "size": ["rr", "len", "rr"], "at": [0, "ry - len / 2", "i % 2 == 0 ? t / 2 - rr : -t / 2 + rr"], "count": "levels_ * 2", "turn": [0, 0, 90], "material": "cane", "levels": [0, 1]},
+  {"shape": "box", "size": [0.045, "2.5 * rr", "t * 0.98"], "at": ["-len / 2 + len * (i % ties + 0.5) / ties", "0.12 + (h - 0.24) * floor(i / ties) / (levels_ - 1) - 1.25 * rr", 0], "count": "ties * levels_", "round": 0.006, "material": "rope", "levels": [0, 1]}
+ ],
+ "corner": [
+  {"shape": "cyl", "size": ["t * 0.5", "h", "t * 0.5"], "at": [0, 0, 0], "when": "abs(turn) > 0.5", "material": "cane", "levels": [0, 2]}
+ ],
+ "end": [
+  {"shape": "cyl", "size": ["t * 0.5", "h", "t * 0.5"], "at": [0, 0, 0], "material": "cane", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área de cada face", "en": "Area of each face"}, "is": "len * h", "unit": "m2"}
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "id": "wall_rammed",
+ "name": {"pt": "Parede de taipa de pilão", "en": "Rammed-earth wall"},
+ "group": "build.walls",
+ "place": "run",
+ "source": "Usual sizes: walls of 30 to 60 cm, lifts of 8 to 15 cm of rammed earth, forms of 60 to 90 cm held by ties whose holes stay, on a stone base and under a coping that keeps the rain off",
+ "box": ["len", "h", "t + (cap == 1 ? 0.28 : cap == 0 ? 0.12 : pb > 0 ? 0.05 : 0)"],
+ "over": 0.03,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1, "max": 6, "step": 0.001, "default": 2.7, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "t", "name": {"pt": "Espessura", "en": "Thickness"}, "type": "length", "unit": "m", "min": 0.25, "max": 0.9, "step": 0.01, "default": 0.4},
+  {"id": "lift", "name": {"pt": "Altura de cada camada", "en": "Height of each lift"}, "type": "length", "unit": "m", "min": 0.07, "max": 0.3, "step": 0.005, "default": 0.13},
+  {"id": "holes", "name": {"pt": "Furos das fôrmas", "en": "Holes of the forms"}, "type": "switch", "default": true},
+  {"id": "cap", "name": {"pt": "Topo", "en": "Top"}, "type": "choice", "default": "slab", "options": [{"id": "slab", "name": {"pt": "Laje", "en": "Slab"}}, {"id": "tiles", "name": {"pt": "Telhas", "en": "Tiles"}}, {"id": "none", "name": {"pt": "Nu", "en": "Bare"}}]},
+  {"id": "plinth", "name": {"pt": "Altura da base de pedra (0 = sem)", "en": "Height of the stone base (0 = none)"}, "type": "length", "unit": "m", "min": 0, "max": 1.2, "step": 0.05, "default": 0.3},
+  {"id": "earth", "name": {"pt": "Terra", "en": "Earth"}, "type": "material", "kinds": ["earth", "wall"], "default": "rammed_ochre"},
+  {"id": "second", "name": {"pt": "Terra das outras camadas", "en": "Earth of the other lifts"}, "type": "material", "kinds": ["earth", "wall"], "default": "rammed_sand"},
+  {"id": "base", "name": {"pt": "Base", "en": "Base"}, "type": "material", "kinds": ["masonry", "stone"], "default": "stone_rubble", "when": "plinth > 0"},
+  {"id": "coping", "name": {"pt": "Material do topo", "en": "Material of the top"}, "type": "material", "kinds": ["stone", "clay", "roofing", "wood"], "default": "terracotta", "when": "cap != 2"}
+ ],
+ "let": [
+  {"id": "pb", "is": "min(plinth, h - 0.55 - t * 0.22)"},
+  {"id": "top", "is": "cap == 0 ? 0.07 : cap == 1 ? 0.14 + t * 0.22 : 0"},
+  {"id": "room", "is": "h - pb - top"},
+  {"id": "lifts", "is": "max(2, round(room / lift))"},
+  {"id": "hc", "is": "max(1, round(len / 0.9))"},
+  {"id": "hr", "is": "max(1, round(room / 0.8))"},
+  {"id": "tiles", "is": "max(2, round(len / 0.17))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["len", "pb", "t + 0.05"], "at": [0, 0, 0], "joined": true, "hide": ["bottom"], "when": "pb > 0", "material": "base", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "ly", "is": "pb + room * ((i) <= 0 ? 0 : (i) >= lifts ? 1 : ((i) + 0.5 * (rand((i) * 13 + 5) - 0.5)) / lifts)"}, {"id": "hy", "is": "pb + room * ((i + 1) <= 0 ? 0 : (i + 1) >= lifts ? 1 : ((i + 1) + 0.5 * (rand((i + 1) * 13 + 5) - 0.5)) / lifts)"}], "size": ["len", "hy - ly", "t - 0.012 * rand(i * 5 + 2)"], "at": [0, "ly", 0], "pick": "floor(rand(i * 3 + 1) * 5)", "count": "lifts", "joined": true, "grain": "x", "material": ["earth", "second", "earth", "earth", "second"], "levels": [0, 2]},
+  {"shape": "cyl", "let": [{"id": "c", "is": "i % hc"}], "size": [0.014, "t + 0.002", 0.014], "at": ["-len / 2 + len * (c + 0.5) / hc", "pb + room * (floor(i / hc) + 0.5) / hr - t / 2 - 0.001", 0], "count": "holes ? hc * hr : 0", "turn": [90, 0, 0], "material": "ebonised", "levels": [0, 0]},
+  {"shape": "box", "size": ["len", "top", "t + 0.12"], "at": [0, "h - top", 0], "joined": true, "hide": ["bottom"], "when": "cap == 0", "round": 0.01, "material": "coping", "levels": [0, 2]},
+  {"shape": "prism", "size": ["len"], "points": [["-t / 2 - 0.05", "h - top"], ["t / 2 + 0.05", "h - top"], [0, "h - 0.03"]], "at": [0, 0, 0], "turn": [0, -90, 0], "hide": ["left", "right"], "material": "earth", "levels": [0, 2], "when": "cap == 1"},
+  {"shape": "tube", "let": [{"id": "x", "is": "-len / 2 + 0.09 + (len - 0.18) * i / max(tiles - 1, 1)"}], "path": [["x", "h - top + 0.03", "1 * (t / 2 + 0.058)"], ["x", "h - 0.085", "1 * 0.03"]], "at": [0, 0, 0], "radius": 0.075, "count": "tiles", "section": "flat", "thick": 0.02, "material": "coping", "levels": [0, 2], "when": "cap == 1"},
+  {"shape": "tube", "let": [{"id": "x", "is": "-len / 2 + 0.09 + (len - 0.18) * i / max(tiles - 1, 1)"}], "path": [["x", "h - top + 0.03", "-1 * (t / 2 + 0.058)"], ["x", "h - 0.085", "-1 * 0.03"]], "at": [0, 0, 0], "radius": 0.075, "count": "tiles", "section": "flat", "thick": 0.02, "material": "coping", "levels": [0, 2], "when": "cap == 1"},
+  {"shape": "cyl", "size": [0.07, "len", 0.07], "at": [0, "h - 0.072 - len / 2", 0], "turn": [0, 0, 90], "material": "coping", "levels": [0, 2], "when": "cap == 1"}
+ ],
+ "corner": [
+  {"shape": "prism", "size": ["pb"], "points": [[0, 0], [0, "-((t + 0.05) / 2)"], ["((t + 0.05) / 2) * tan(min(abs(turn), 150) / 2)", "-((t + 0.05) / 2)"], ["((t + 0.05) / 2) * sin(min(abs(turn), 150))", "-((t + 0.05) / 2) * cos(min(abs(turn), 150))"]], "at": [0, "(pb) / 2", 0], "turn": [-90, 0, 0], "when": "(turn > 0.5) && (pb > 0)", "joined": true, "material": "base", "levels": [0, 2]},
+  {"shape": "prism", "size": ["pb"], "points": [[0, 0], ["((t + 0.05) / 2) * sin(min(abs(turn), 150))", "((t + 0.05) / 2) * cos(min(abs(turn), 150))"], ["((t + 0.05) / 2) * tan(min(abs(turn), 150) / 2)", "(t + 0.05) / 2"], [0, "(t + 0.05) / 2"]], "at": [0, "(pb) / 2", 0], "turn": [-90, 0, 0], "when": "(turn < -0.5) && (pb > 0)", "joined": true, "material": "base", "levels": [0, 2]},
+  {"shape": "prism", "let": [{"id": "ly", "is": "pb + room * ((i) <= 0 ? 0 : (i) >= lifts ? 1 : ((i) + 0.5 * (rand((i) * 13 + 5) - 0.5)) / lifts)"}, {"id": "hy", "is": "pb + room * ((i + 1) <= 0 ? 0 : (i + 1) >= lifts ? 1 : ((i + 1) + 0.5 * (rand((i + 1) * 13 + 5) - 0.5)) / lifts)"}], "size": ["hy - ly"], "points": [[0, 0], [0, "-(t / 2 - 0.002)"], ["(t / 2 - 0.002) * tan(min(abs(turn), 150) / 2)", "-(t / 2 - 0.002)"], ["(t / 2 - 0.002) * sin(min(abs(turn), 150))", "-(t / 2 - 0.002) * cos(min(abs(turn), 150))"]], "at": [0, "ly + (hy - ly) / 2", 0], "turn": [-90, 0, 0], "when": "turn > 0.5", "joined": true, "pick": "floor(rand(i * 3 + 1) * 5)", "count": "lifts", "material": ["earth", "second", "earth", "earth", "second"], "levels": [0, 2]},
+  {"shape": "prism", "let": [{"id": "ly", "is": "pb + room * ((i) <= 0 ? 0 : (i) >= lifts ? 1 : ((i) + 0.5 * (rand((i) * 13 + 5) - 0.5)) / lifts)"}, {"id": "hy", "is": "pb + room * ((i + 1) <= 0 ? 0 : (i + 1) >= lifts ? 1 : ((i + 1) + 0.5 * (rand((i + 1) * 13 + 5) - 0.5)) / lifts)"}], "size": ["hy - ly"], "points": [[0, 0], ["(t / 2 - 0.002) * sin(min(abs(turn), 150))", "(t / 2 - 0.002) * cos(min(abs(turn), 150))"], ["(t / 2 - 0.002) * tan(min(abs(turn), 150) / 2)", "t / 2 - 0.002"], [0, "t / 2 - 0.002"]], "at": [0, "ly + (hy - ly) / 2", 0], "turn": [-90, 0, 0], "when": "turn < -0.5", "joined": true, "pick": "floor(rand(i * 3 + 1) * 5)", "count": "lifts", "material": ["earth", "second", "earth", "earth", "second"], "levels": [0, 2]},
+  {"shape": "prism", "size": ["top"], "points": [[0, 0], [0, "-((t + 0.12) / 2)"], ["((t + 0.12) / 2) * tan(min(abs(turn), 150) / 2)", "-((t + 0.12) / 2)"], ["((t + 0.12) / 2) * sin(min(abs(turn), 150))", "-((t + 0.12) / 2) * cos(min(abs(turn), 150))"]], "at": [0, "h - top + (top) / 2", 0], "turn": [-90, 0, 0], "when": "(turn > 0.5) && (cap == 0)", "joined": true, "material": "coping", "levels": [0, 2]},
+  {"shape": "prism", "size": ["top"], "points": [[0, 0], ["((t + 0.12) / 2) * sin(min(abs(turn), 150))", "((t + 0.12) / 2) * cos(min(abs(turn), 150))"], ["((t + 0.12) / 2) * tan(min(abs(turn), 150) / 2)", "(t + 0.12) / 2"], [0, "(t + 0.12) / 2"]], "at": [0, "h - top + (top) / 2", 0], "turn": [-90, 0, 0], "when": "(turn < -0.5) && (cap == 0)", "joined": true, "material": "coping", "levels": [0, 2]},
+  {"shape": "prism", "size": ["top * 0.75"], "points": [[0, 0], [0, "-((t * 0.6) / 2)"], ["((t * 0.6) / 2) * tan(min(abs(turn), 150) / 2)", "-((t * 0.6) / 2)"], ["((t * 0.6) / 2) * sin(min(abs(turn), 150))", "-((t * 0.6) / 2) * cos(min(abs(turn), 150))"]], "at": [0, "h - top + (top * 0.75) / 2", 0], "turn": [-90, 0, 0], "when": "(turn > 0.5) && (cap == 1)", "joined": true, "material": "coping", "levels": [0, 2]},
+  {"shape": "prism", "size": ["top * 0.75"], "points": [[0, 0], ["((t * 0.6) / 2) * sin(min(abs(turn), 150))", "((t * 0.6) / 2) * cos(min(abs(turn), 150))"], ["((t * 0.6) / 2) * tan(min(abs(turn), 150) / 2)", "(t * 0.6) / 2"], [0, "(t * 0.6) / 2"]], "at": [0, "h - top + (top * 0.75) / 2", 0], "turn": [-90, 0, 0], "when": "(turn < -0.5) && (cap == 1)", "joined": true, "material": "coping", "levels": [0, 2]}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área de cada face", "en": "Area of each face"}, "is": "len * h", "unit": "m2"},
+  {"id": "lifts", "name": {"pt": "Camadas", "en": "Lifts"}, "is": "lifts", "unit": "count"}
+ ]
+}
