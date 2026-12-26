@@ -56,14 +56,14 @@ def galloper(n, curls, locks, streams, soft=2):
     """What all the horses have, their curves told by `n` points a side, those of the hair by `curls`. The outer ring has soft edges all over (2), the one behind it
     where they show (1), the inner one, half hidden, none."""
     edge = lambda r, least=1: r if soft >= least else None
-    return [painted(0.17, H.evened(H.NECK, n + 3), round=edge(0.065, 2)), painted(0.105, H.HEAD, round=edge(0.017, 2)), *[painted(0.145, H.SKULL, round=edge(0.013, 2))] * (soft > 0), *[painted(0.12, leg, z=z, round=edge(0.04, 2 if z > 0 else 3)) for leg, z in zip(near_far(H.legs(n), H.legs(min(n, 5))), GAIT)], *[through(0.09, hoof, "hoof_dark", z=z, round=edge(0.02, 2 if z > 0 else 3)) for hoof, z in zip(H.HOOVES, GAIT)],
+    return [painted(0.17, H.evened(H.NECK, n + 3), round=edge(0.065, 2)), painted(0.105, H.HEAD, round=edge(0.017, 2)), *[painted(0.126, H.SKULL, round=edge(0.013, 2))] * (soft > 0), *[painted(0.12, leg, z=z, round=edge(0.04, 2 if z > 0 else 3)) for leg, z in zip(near_far(H.legs(n), H.legs(min(n, 5))), GAIT)], *[through(0.09, hoof, "hoof_dark", z=z, round=edge(0.02, 2 if z > 0 else 3)) for hoof, z in zip(H.HOOVES, GAIT)],
             *[hair(0.2 + 0.03 * (q % 2), lock, soft) for q, lock in enumerate(H.locks(curls)) if q in locks], *[hair(0.1 - 0.01 * q, stream, soft, 0.02 * (q % 2)) for q, stream in enumerate(H.tail(5)) if q in streams],
             part("tube", "saddle_leather", NEAR, (0, 0, 0), points=H.FLAPS, path=[[0.03, 0, 0], [0.29, 0, 0]]), through(0.24, H.SEAT, "saddle_leather", round=edge(0.055, 2))]
 
 
 animals = [
-    horse(galloper(7, 6, range(5), range(3)), part("tube", "fair_gold", NEAR, (0, -0.002, 0), points=H.arc(0.21, 1, 179, 6) + H.arc(0.18, 170, 10, 3), path=[[0.012, 0, 0], [0.308, 0, 0]]), lathe(H.TRUNK, [0, 0, 0], SKINS, NEAR, turn=[90, 90, 0], pick="i"), *[lathe([[0.027, 0], [0.0, 0.13]], [-0.175, 0.57, z], SKINS, NEAR, turn=[-14, 90, 0], pick="i") for z in (0.048, -0.048)],
-          painted(0.157, H.LID, round=0.008), hair(0.12, H.FORELOCK, 2, grain="x"), through(0.35, H.ROLL, "saddle_leather", round=0.025), rod(0.018, H.STRAP, "saddle_leather", lv=NEAR), when="row < 1"),
+    horse(galloper(7, 6, range(5), range(3)), part("tube", "fair_gold", NEAR, (0, -0.002, 0), points=H.arc(0.21, 1, 179, 6) + H.arc(0.18, 170, 10, 3), path=[[0.012, 0, 0], [0.308, 0, 0]]), lathe(H.TRUNK, [0, 0, 0], SKINS, NEAR, turn=[90, 90, 0], pick="i"), *[lathe([[0.029, 0], [0.0, 0.125]], [-0.172, 0.575, z], SKINS, NEAR, oval=1.4, turn=[-14, 90, 0], pick="i") for z in (0.048, -0.048)],
+          painted(0.139, H.LID, round=0.008), hair(0.12, H.FORELOCK, 2, grain="x"), through(0.35, H.ROLL, "saddle_leather", round=0.025), rod(0.018, H.STRAP, "saddle_leather", lv=NEAR), when="row < 1"),
     horse(galloper(6, 5, (0, 2, 3), (0,), 1), when="row == 1"), horse(galloper(4, 5, (1, 3), (0,), 0), when="row > 1"),
     horse(prism(0.33, H.evened(H.TORSO, 11), [0, 0, 0], SKINS, NEAR, round=0.1, pick="i"), prism(0.12, [[-0.026, 0], [0.026, 0], [0.0, 0.13]], [-0.175, 0.47, 0], SKINS, NEAR, pick="i"), when="row > 0"),
     horse(part("tube", CLOTHS, MID, (0, 0, 0), points=H.BARREL, path=[[x, 0, 0] for x in H.CLOTHED], fit=True, pick="i")),

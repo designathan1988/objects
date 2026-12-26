@@ -4,7 +4,7 @@
  "group": "build.lot_leisure",
  "place": "ground",
  "source": "Market sizes: basin of 1.20 to 3.00 m with the rim at 35-45 cm (serves as a bench), bowls of decreasing radius, water depth of 15 to 25 cm; submersible pump of 1,000 to 3,000 l/h",
- "box": ["w", "h", "form == 0 ? w : deep"],
+ "box": ["w_held", "h", "form == 0 ? w_held : deep"],
  "clear": {"front": 0.6},
  "over": 0.03,
  "params": [
@@ -19,26 +19,27 @@
   {"id": "lining", "name": {"pt": "Revestimento", "en": "Lining"}, "type": "material", "kinds": ["tile", "stone", "ceramic"], "default": "tile_sea"}
  ],
  "let": [
-  {"id": "deep", "is": "clamp(w * 0.5, 0.6, 1.1)"},
+  {"id": "w_held", "is": "form == 0 ? max(w, h / 1.6) : w"},
+  {"id": "deep", "is": "clamp(w_held * 0.5, 0.6, 1.1)"},
   {"id": "tip", "is": "0.12"},
   {"id": "top_y", "is": "h - tip - 0.13"},
   {"id": "jet", "is": "h - top_y - tip + 0.012"},
   {"id": "drop", "is": "(top_y - curb) / tiers * (tiers > 1 ? 0.92 : 0)"},
   {"id": "grow", "is": "tiers > 1 ? pow(2.7, 1 / max(1, tiers - 1)) : 1"},
-  {"id": "r_top", "is": "tiers > 1 ? w * 0.11 : w * 0.25"},
+  {"id": "r_top", "is": "tiers > 1 ? w_held * 0.11 : w_held * 0.25"},
   {"id": "threads", "is": "round(5 + 6 * flow)"},
   {"id": "drip", "is": "0.18"},
   {"id": "beads", "is": "clamp(floor((drop > 0 ? drop : top_y - curb) / drip) - 1, 1, 6)"},
-  {"id": "spouts", "is": "max(1, round((w - 0.5) / 0.6))"},
-  {"id": "w_s", "is": "(w - 0.44) / spouts"},
+  {"id": "spouts", "is": "max(1, round((w_held - 0.5) / 0.6))"},
+  {"id": "w_s", "is": "(w_held - 0.44) / spouts"},
   {"id": "spout_y", "is": "curb + (h - curb - 0.24) * 0.62"}
  ],
  "parts": [
-  {"shape": "lathe", "points": [[0, 0], ["w / 2 - 0.03", 0], ["w / 2 - 0.03", 0.05], ["w / 2 - 0.05", 0.062], ["w / 2 - 0.05", "curb - 0.075"], ["w / 2", "curb - 0.05"], ["w / 2", "curb - 0.012"], ["w / 2 - 0.012", "curb"], ["w / 2 - 0.138", "curb"], ["w / 2 - 0.15", "curb - 0.012"], ["w / 2 - 0.15", "curb - 0.05"], ["w / 2 - 0.13", "curb - 0.05"]], "at": [0, 0, 0], "material": "stone", "levels": [0, 2], "when": "form == 0"},
-  {"shape": "lathe", "points": [["w / 2 - 0.13", "curb - 0.05"], ["w / 2 - 0.13", 0.06], [0, 0.055]], "at": [0, 0, 0], "material": "lining", "levels": [0, 1], "when": "form == 0"},
-  {"shape": "cyl", "size": ["w / 2 - 0.131", 0.003, "w / 2 - 0.131"], "at": [0, "curb - 0.08", 0], "material": "water", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "lathe", "points": [[0, 0], ["w_held / 2 - 0.03", 0], ["w_held / 2 - 0.03", 0.05], ["w_held / 2 - 0.05", 0.062], ["w_held / 2 - 0.05", "curb - 0.075"], ["w_held / 2", "curb - 0.05"], ["w_held / 2", "curb - 0.012"], ["w_held / 2 - 0.012", "curb"], ["w_held / 2 - 0.138", "curb"], ["w_held / 2 - 0.15", "curb - 0.012"], ["w_held / 2 - 0.15", "curb - 0.05"], ["w_held / 2 - 0.13", "curb - 0.05"]], "at": [0, 0, 0], "material": "stone", "levels": [0, 2], "when": "form == 0"},
+  {"shape": "lathe", "points": [["w_held / 2 - 0.13", "curb - 0.05"], ["w_held / 2 - 0.13", 0.06], [0, 0.055]], "at": [0, 0, 0], "material": "lining", "levels": [0, 1], "when": "form == 0"},
+  {"shape": "cyl", "size": ["w_held / 2 - 0.131", 0.003, "w_held / 2 - 0.131"], "at": [0, "curb - 0.08", 0], "material": "water", "levels": [0, 2], "when": "form == 0"},
   {"shape": "lathe", "let": [{"id": "yk", "is": "top_y - drop * i"}, {"id": "rk", "is": "r_top * pow(grow, i)"}, {"id": "db_", "is": "0.035 + rk * 0.24"}, {"id": "foot_y", "is": "i == tiers - 1 ? 0.05 : yk - drop - 0.02"}, {"id": "seg", "is": "yk - db_ - foot_y + 0.012"}, {"id": "rs", "is": "0.05 + rk * 0.2"}], "points": [["rs", 0], ["rs", "seg * 0.05"], ["rs * 0.56", "seg * 0.16"], ["rs * 0.52", "seg * 0.24"], ["rs * 0.74", "seg * 0.44"], ["rs * 0.7", "seg * 0.58"], ["rs * 0.5", "seg * 0.8"], ["rs * 0.66", "seg * 0.88"], ["rs * 0.9", "seg"]], "at": [0, "foot_y", 0], "count": "tiers", "material": "stone", "levels": [0, 0], "when": "form == 0"},
-  {"shape": "cyl", "size": ["0.04 + w * 0.04", "top_y - 0.05", "0.03 + r_top * 0.1"], "at": [0, 0.05, 0], "material": "stone", "levels": [1, 2], "when": "form == 0"},
+  {"shape": "cyl", "size": ["0.04 + w_held * 0.04", "top_y - 0.05", "0.03 + r_top * 0.1"], "at": [0, 0.05, 0], "material": "stone", "levels": [1, 2], "when": "form == 0"},
   {"shape": "lathe", "let": [{"id": "yk", "is": "top_y - drop * i"}, {"id": "rk", "is": "r_top * pow(grow, i)"}, {"id": "db_", "is": "0.035 + rk * 0.24"}], "points": [["rk * 0.3", 0], ["rk", "db_ - 0.02"], ["rk", "db_"], [0, "db_ - 0.06"]], "at": [0, "yk - db_", 0], "count": "tiers", "material": "stone", "levels": [1, 2], "when": "form == 0"},
   {"shape": "lathe", "let": [{"id": "yk", "is": "top_y - drop * i"}, {"id": "rk", "is": "r_top * pow(grow, i)"}, {"id": "db_", "is": "0.035 + rk * 0.24"}], "points": [["rk * 0.24", 0], ["rk * 0.3", "db_ * 0.1"], ["rk * 0.72", "db_ * 0.32"], ["rk - 0.008", "db_ - 0.026"], ["rk", "db_ - 0.022"], ["rk", "db_"], ["rk - 0.026", "db_ - 0.002"], ["rk * 0.6", "db_ * 0.6"], [0, "db_ * 0.5"]], "at": [0, "yk - db_", 0], "count": "tiers", "material": "stone", "levels": [0, 0], "when": "form == 0"},
   {"shape": "cyl", "let": [{"id": "yk", "is": "top_y - drop * i"}, {"id": "rk", "is": "r_top * pow(grow, i)"}, {"id": "db_", "is": "0.035 + rk * 0.24"}], "size": ["rk - 0.042", 0.003, "rk - 0.042"], "at": [0, "yk - 0.014", 0], "count": "tiers", "material": "water", "levels": [0, 1], "when": "form == 0"},
@@ -47,35 +48,35 @@
   {"shape": "box", "let": [{"id": "p", "is": "floor(i / beads)"}, {"id": "f", "is": "i % beads"}, {"id": "k", "is": "floor(p / threads)"}, {"id": "a", "is": "360 * (p % threads + 0.5 * (k % 2)) / threads"}, {"id": "yk", "is": "top_y - drop * k"}, {"id": "rk", "is": "r_top * pow(grow, k)"}, {"id": "out", "is": "min(0.05, rk * 0.22)"}], "size": ["0.009 + 0.004 * rand(i * 5)", "drip * 0.42", "0.009 + 0.004 * rand(i * 5)"], "at": ["(rk + out) * cos(a)", "yk - 0.06 - drip * (f + 1)", "-(rk + out) * sin(a)"], "taper": 0.35, "turn": [180, 0, 0], "hide": ["top", "bottom"], "count": "flow > 0 ? min(300, tiers * threads * beads) : 0", "moves": "water", "material": "water_foam", "levels": [0, 0], "when": "form == 0"},
   {"shape": "lathe", "let": [{"id": "k", "is": "floor(i / threads)"}, {"id": "a", "is": "360 * (i % threads + 0.5 * (k % 2)) / threads"}, {"id": "yk", "is": "top_y - drop * k"}, {"id": "low_", "is": "k == tiers - 1 ? curb - 0.077 : yk - drop - 0.012"}, {"id": "rk", "is": "r_top * pow(grow, k)"}, {"id": "out", "is": "min(0.05, rk * 0.22)"}], "points": [["0.016 + 0.008 * rand(i * 3 + 1)", 0], [0, 0.006]], "at": ["(rk + out) * cos(a)", "low_", "-(rk + out) * sin(a)"], "count": "flow > 0 ? tiers * threads : 0", "material": "water_foam", "levels": [0, 1], "when": "form == 0"},
   {"shape": "tube", "path": [[0, 0, 0], [0.012, "jet * 0.7", 0], ["r_top * 0.15", "jet * 0.96", 0], ["r_top * 0.29", "jet", 0], ["r_top * 0.43", "jet * 0.8", 0], ["r_top * 0.52", "jet * 0.3", 0], ["r_top * 0.56", "-tip", 0]], "at": [0, "top_y - 0.02 + tip", 0], "radius": "0.002 + 0.0015 * flow", "section": "square", "count": "flow > 0 ? 6 : 0", "turn": [0, "60 * i", 0], "material": "water_foam", "levels": [0, 1], "when": "form == 0"},
-  {"shape": "box", "size": ["w - 0.1", "h - 0.1", 0.12], "at": [0, 0, "-deep / 2 + 0.1"], "round": 0.006, "material": "stone", "levels": [0, 2], "when": "form == 1"},
-  {"shape": "box", "size": ["w - 0.44", "h - curb - 0.32", 0.012], "at": [0, "curb + 0.08", "-deep / 2 + 0.165"], "hide": ["back"], "material": "lining", "levels": [0, 2], "when": "form == 1"},
-  {"shape": "box", "size": [0.16, "h - 0.101", 0.17], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.12)", 0, "-deep / 2 + 0.11"], "count": 2, "round": 0.008, "grain": "y", "material": "stone", "levels": [0, 2], "when": "form == 1"},
-  {"shape": "box", "size": ["w - 0.02", 0.05, 0.22], "at": [0, "h - 0.12", "-deep / 2 + 0.12"], "round": 0.008, "material": "stone", "levels": [0, 2], "when": "form == 1"},
-  {"shape": "box", "size": ["w", 0.072, 0.24], "at": [0, "h - 0.072", "-deep / 2 + 0.12"], "round": 0.012, "material": "stone", "levels": [0, 2], "when": "form == 1"},
-  {"shape": "box", "size": ["w - 0.02", "curb - 0.05", 0.1], "at": [0, 0, "deep / 2 - 0.07"], "round": 0.008, "material": "stone", "levels": [0, 2], "when": "form == 1"},
-  {"shape": "box", "size": [0.1, "curb - 0.051", "deep - 0.32"], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.0608)", 0, 0.045], "count": 2, "hide": ["front", "back"], "material": "stone", "levels": [0, 2], "when": "form == 1"},
-  {"shape": "box", "size": ["w", 0.05, 0.16], "at": [0, "curb - 0.05", "deep / 2 - 0.08"], "round": 0.012, "material": "stone", "levels": [0, 2], "when": "form == 1"},
-  {"shape": "box", "size": [0.16, 0.0495, "deep - 0.36"], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.08)", "curb - 0.05", 0.02], "count": 2, "round": 0.01, "hide": ["front", "back"], "material": "stone", "levels": [0, 2], "when": "form == 1"},
-  {"shape": "box", "size": ["w - 0.2", 0.02, "deep - 0.3"], "at": [0, 0.04, 0.02], "hide": ["left", "right", "front", "back", "bottom"], "material": "lining", "levels": [0, 1], "when": "form == 1"},
-  {"shape": "box", "size": ["w - 0.215", 0.003, "deep - 0.27"], "at": [0, "curb - 0.085", 0.01], "hide": ["left", "right", "front", "back"], "material": "water", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["w_held - 0.1", "h - 0.1", 0.12], "at": [0, 0, "-deep / 2 + 0.1"], "round": 0.006, "material": "stone", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["w_held - 0.44", "h - curb - 0.32", 0.012], "at": [0, "curb + 0.08", "-deep / 2 + 0.165"], "hide": ["back"], "material": "lining", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": [0.16, "h - 0.101", 0.17], "at": ["(i % 2 == 0 ? -1 : 1) * (w_held / 2 - 0.12)", 0, "-deep / 2 + 0.11"], "count": 2, "round": 0.008, "grain": "y", "material": "stone", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["w_held - 0.02", 0.05, 0.22], "at": [0, "h - 0.12", "-deep / 2 + 0.12"], "round": 0.008, "material": "stone", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["w_held", 0.072, 0.24], "at": [0, "h - 0.072", "-deep / 2 + 0.12"], "round": 0.012, "material": "stone", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["w_held - 0.02", "curb - 0.05", 0.1], "at": [0, 0, "deep / 2 - 0.07"], "round": 0.008, "material": "stone", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": [0.1, "curb - 0.051", "deep - 0.32"], "at": ["(i % 2 == 0 ? -1 : 1) * (w_held / 2 - 0.0608)", 0, 0.045], "count": 2, "hide": ["front", "back"], "material": "stone", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["w_held", 0.05, 0.16], "at": [0, "curb - 0.05", "deep / 2 - 0.08"], "round": 0.012, "material": "stone", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": [0.16, 0.0495, "deep - 0.36"], "at": ["(i % 2 == 0 ? -1 : 1) * (w_held / 2 - 0.08)", "curb - 0.05", 0.02], "count": 2, "round": 0.01, "hide": ["front", "back"], "material": "stone", "levels": [0, 2], "when": "form == 1"},
+  {"shape": "box", "size": ["w_held - 0.2", 0.02, "deep - 0.3"], "at": [0, 0.04, 0.02], "hide": ["left", "right", "front", "back", "bottom"], "material": "lining", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "box", "size": ["w_held - 0.215", 0.003, "deep - 0.27"], "at": [0, "curb - 0.085", 0.01], "hide": ["left", "right", "front", "back"], "material": "water", "levels": [0, 2], "when": "form == 1"},
   {"shape": "lathe", "let": [{"id": "sx_", "is": "(i - (spouts - 1) / 2) * w_s"}, {"id": "sy_", "is": "spout_y"}], "points": [[0.075, 0], [0.08, 0.008, 0.003], [0.055, 0.014], [0.05, 0.022, 0, 0.004], [0.02, 0.03], [0, 0.03]], "at": ["sx_", "sy_", "-deep / 2 + 0.17"], "count": "spouts", "turn": [90, 0, 0], "material": "brass", "levels": [0, 1], "when": "form == 1"},
   {"shape": "tube", "path": [[0, 0, 0], [0, 0.006, 0.09], [0, -0.02, 0.125]], "at": ["(i - (spouts - 1) / 2) * w_s", "spout_y", "-deep / 2 + 0.18"], "radius": 0.014, "count": "spouts", "bend": 0.05, "material": "brass", "levels": [0, 1], "when": "form == 1"},
   {"shape": "tube", "path": [[0, 0, 0], [0, -0.06, 0.028], [0, "(curb - 0.09 - spout_y) * 0.5", 0.065], [0, "curb - 0.09 - spout_y + 0.02", 0.085]], "at": ["(i - (spouts - 1) / 2) * w_s", "spout_y - 0.018", "-deep / 2 + 0.305"], "radius": "0.004 + 0.007 * flow", "count": "flow > 0 ? spouts : 0", "bend": 0.2, "material": "water_foam", "levels": [0, 1], "when": "form == 1"},
   {"shape": "lathe", "points": [[0.012, 0], ["0.035 + 0.05 * flow", 0], [0.016, 0.012]], "at": ["(i - (spouts - 1) / 2) * w_s", "curb - 0.0825", "-deep / 2 + 0.39"], "count": "flow > 0 ? spouts : 0", "material": "water_foam", "levels": [0, 1], "when": "form == 1"},
-  {"shape": "cyl", "size": [0.045, 0.03, 0.045], "at": ["form == 0 ? (w / 2 - 0.2) * cos(i * 120 + 30) : (i - 1) * (w - 0.6) / 2", 0.06, "form == 0 ? (w / 2 - 0.2) * sin(i * 120 + 30) : 0.02"], "count": "lamps ? 3 : 0", "material": "steel_brushed", "levels": [0, 0]},
-  {"shape": "cyl", "size": [0.034, 0.004, 0.034], "at": ["form == 0 ? (w / 2 - 0.2) * cos(i * 120 + 30) : (i - 1) * (w - 0.6) / 2", 0.09, "form == 0 ? (w / 2 - 0.2) * sin(i * 120 + 30) : 0.02"], "count": "lamps ? 3 : 0", "material": "bulb_warm", "levels": [0, 0]}
+  {"shape": "cyl", "size": [0.045, 0.03, 0.045], "at": ["form == 0 ? (w_held / 2 - 0.2) * cos(i * 120 + 30) : (i - 1) * (w_held - 0.6) / 2", 0.06, "form == 0 ? (w_held / 2 - 0.2) * sin(i * 120 + 30) : 0.02"], "count": "lamps ? 3 : 0", "material": "steel_brushed", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.034, 0.004, 0.034], "at": ["form == 0 ? (w_held / 2 - 0.2) * cos(i * 120 + 30) : (i - 1) * (w_held - 0.6) / 2", 0.09, "form == 0 ? (w_held / 2 - 0.2) * sin(i * 120 + 30) : 0.02"], "count": "lamps ? 3 : 0", "material": "bulb_warm", "levels": [0, 0]}
  ],
  "moving": [
   {"id": "water", "name": {"pt": "Água", "en": "Water"}, "kind": "slide", "axis": [0, -1, 0], "each": "form == 0 && flow > 0 ? 1 : 0", "open": "drip", "seconds": 0.22, "loop": true}
  ],
  "lights": [
-  {"at": ["form == 0 ? (w / 2 - 0.2) * cos(i * 120 + 30) : (i - 1) * (w - 0.6) / 2", 0.16, "form == 0 ? (w / 2 - 0.2) * sin(i * 120 + 30) : 0.02"], "count": 3, "lumens": 300, "kelvin": 3000, "when": "lamps"}
+  {"at": ["form == 0 ? (w_held / 2 - 0.2) * cos(i * 120 + 30) : (i - 1) * (w_held - 0.6) / 2", 0.16, "form == 0 ? (w_held / 2 - 0.2) * sin(i * 120 + 30) : 0.02"], "count": 3, "lumens": 300, "kelvin": 3000, "when": "lamps"}
  ],
  "anchors": [
-  {"id": "curb", "kind": "sit", "at": ["form == 0 ? (w / 2 - 0.1) * sin(i * 90 + 45) : (i - 1.5) * w / 4.6", "curb", "form == 0 ? (w / 2 - 0.1) * cos(i * 90 + 45) : deep / 2 - 0.08"], "face": "form == 0 ? i * 90 + 45 : 0", "count": 4},
-  {"id": "water", "kind": "water", "at": [0, "curb - 0.08", "form == 0 ? w / 2 - 0.2 : 0.1"], "face": 0}
+  {"id": "curb", "kind": "sit", "at": ["form == 0 ? (w_held / 2 - 0.1) * sin(i * 90 + 45) : (i - 1.5) * w_held / 4.6", "curb", "form == 0 ? (w_held / 2 - 0.1) * cos(i * 90 + 45) : deep / 2 - 0.08"], "face": "form == 0 ? i * 90 + 45 : 0", "count": 4},
+  {"id": "water", "kind": "water", "at": [0, "curb - 0.08", "form == 0 ? w_held / 2 - 0.2 : 0.1"], "face": 0}
  ],
  "facts": [
-  {"id": "litres", "name": {"pt": "Litros de água", "en": "Litres of water"}, "is": "form == 0 ? 3.1416 * (w / 2 - 0.13) * (w / 2 - 0.13) * (curb - 0.14) * 1000 : (w - 0.2) * (deep - 0.3) * (curb - 0.14) * 1000", "unit": "count"}
+  {"id": "litres", "name": {"pt": "Litros de água", "en": "Litres of water"}, "is": "form == 0 ? 3.1416 * (w_held / 2 - 0.13) * (w_held / 2 - 0.13) * (curb - 0.14) * 1000 : (w_held - 0.2) * (deep - 0.3) * (curb - 0.14) * 1000", "unit": "count"}
  ]
 }

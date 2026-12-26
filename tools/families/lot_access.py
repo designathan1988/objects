@@ -2,6 +2,7 @@
 import re
 
 from parts import *
+from limits import held
 
 M = "Market sizes: "
 W = lambda d, lo, hi, pt="Largura", en="Width", **k: length("w", pt, en, d, lo, hi, "x", **k)
@@ -70,7 +71,7 @@ pins = lambda x, count_: [cyl("g / 2 - 0.0005", 0.11, [x, "y0 + (i % 2 == 0 ? 0.
 swing = lambda n_, open_="92", **k: dict(id="leaf", name=two("Portão", "Gate"), kind="hinge", axis=[0, 1, 0], each=n_, at=[HINGED.replace("i == 0", "i == 0 && side0 > 0"), 0, "-st / 2 - 0.007"], open=f"(i == 0 && side0 > 0 ? 1 : -1) * {open_}", seconds=1.4, **k)
 
 gate = recipe("gate", "Pedestrian gate", M + "clear opening of 80 cm or more (NBR 9050), leaf up to 1.20 m, bar of 16 to 20 mm with gaps of up to 11 cm, post of 8 to 10 cm or pillar of 30 cm, intercom at 1.20 m", ["w", "h", "posts == 0 ? 0.12 : pw + 0.07"],
-    [W(1.4, 1.15, 3.2), H(1.4, 0.9, 3), count("nl", "Folhas", "Leaves", 1, 1, 2), FILL("bars"), TIPS("spear"), POSTS, {**SIDE("Dobradiça", "Hinge side"), "when": "nl == 1"}, switch("phone", "Interfone", "Intercom", True), *GATE_STUFF],
+    [W(1.4, 1.15, 3.2), H(1.4, 0.9, 3), count("nl", "Folhas", "Leaves", 1, 1, 2, when="w <= 1.9"), FILL("bars"), TIPS("spear"), POSTS, {**SIDE("Dobradiça", "Hinge side"), "when": "nl == 1 && w <= 1.9"}, switch("phone", "Interfone", "Intercom", True), *GATE_STUFF],
     [gate_posts(), leaf("nl", "-w / 2 + pw + g + (lw + g) * k", "0", "style == 0 ? 0.08 : 0"), lock("0"), pins("(i < 2 ? -side0 : 1) * (w / 2 - pw - g / 2)", "nl"),
      cyl(0.007, 0.34, ["g / 2 + 0.02", "y0 - 0.035", "-st / 2 - 0.009"], "steel", NEAR, count="nl", when="i == 1", moves="leaf"), box(0.03, 0.03, 0.02, ["g / 2 + 0.02", "y0 + 0.06 + 0.14 * (i % 2)", "-st / 2 - 0.0095"], "metal", NEAR, count="nl == 2 ? 4 : 0", when="i > 1", round=0.002, moves="leaf"),
      on("phone", [box(0.082, 0.18, 0.022, ["xp", "yp", "zp + 0.011"], "graphite", ALL, round=0.004), box(0.05, 0.003, 0.002, ["xp", "yp + 0.085 + 0.009 * i", "zp + 0.0225"], "rubber", NEAR, count=5), cyl(0.011, 0.004, ["xp", "yp + 0.15 - 0.002", "zp + 0.023"], "glass_smoke", NEAR, turn=[90, 0, 0]), lathe([[0.009, 0], [0.013, 0], [0.013, 0.003], [0.009, 0.003]], ["xp", "yp + 0.045", "zp + 0.021"], "lamp_strip", NEAR, turn=[90, 0, 0]), cyl(0.0088, 0.004, ["xp", "yp + 0.045 - 0.002", "zp + 0.023"], "steel_brushed", NEAR, turn=[90, 0, 0])])],
@@ -207,6 +208,8 @@ garden = recipe("garden_light", "Garden light", M + "spike of 15 to 20 cm, low l
      on("kind == 2", [cyl(0.03, 0.008, [0, 0, 0], "metal", MID, round=0.002), cyl(0.009, 0.15, [0, 0.008, 0], "metal", ALL), ball(0.016, [0, 0.165, 0], "metal", NEAR), box(0.012, 0.05, 0.03, [0, 0.16, "-0.01 * ce"], "metal", NEAR, round=0.003, turn=["90 - tilt", 0, 0]), lathe([[0, -0.045], [0.028, -0.045, 0.006], [0.036, -0.03, 0.006], [0.036, 0.08], [0.033, 0.08], [0.033, 0.066]], [0, "0.165 + 0.052 * ce", "0.03 * se + 0.012"], "metal", ALL, turn=["90 - tilt", 0, 0]), cyl(0.0332, 0.006, [0, "0.165 + 0.052 * ce + 0.066 * se - 0.003", "0.03 * se + 0.012 + 0.066 * ce"], "lamp_strip", ALL, turn=["90 - tilt", 0, 0]), lathe([[0.0362, 0], [0.039, 0], [0.039, 0.004], [0.0362, 0.004], [0.0362, 0]], [0, "0.165 + 0.052 * ce + (0.02 - 0.012 * i) * se", "0.03 * se + 0.012 + (0.02 - 0.012 * i) * ce"], "metal", NEAR, count=4, turn=["90 - tilt", 0, 0])]),
      on("kind == 3", [cyl("w * 0.42", 0.11, [0, -0.11, 0], "metal", MID), lathe([["w * 0.36", 0.002], ["w / 2", 0.002], ["w / 2", 0.008, 0.004], ["w * 0.47", 0.014, 0.003], ["w * 0.38", 0.014], ["w * 0.36", 0.01]], [0, 0, 0], "steel_brushed", ALL), cyl("w * 0.362", 0.003, [0, 0.002, 0], "well", MID), cyl("w * 0.22", 0.003, [0, 0.0045, 0], "lamp_strip", ALL), cyl("w * 0.36", 0.002, [0, 0.0095, 0], "glass", MID), cyl(0.005, 0.002, ["w * 0.43 * cos(i * 90 + 45)", 0.0135, "w * 0.43 * sin(i * 90 + 45)"], "steel", NEAR, count=4)])],
     dict(ce="cos(tilt)", se="sin(tilt)"), below=0.17, over=0.1, loose=True, lights=[dict(at=[0, "kind == 0 ? h - 0.09 : kind == 1 ? h - 0.09 : kind == 2 ? 0.165 + 0.14 * se : 0.06", "kind == 1 ? w * 0.7 : kind == 2 ? 0.05 + 0.12 * ce : kind == 0 ? 0.05 : 0"], lumens="kind == 2 ? 500 : 250", kelvin="tone == 0 ? 2700 : 4000", cone="kind == 2 ? 38 : kind == 3 ? 60 : 360", turn=["kind == 2 ? -90 - tilt : kind == 3 ? 180 : 0", 0, 0])])
+
+held(gate, "nl", "w > 1.9 ? 2 : nl")  # one leaf of more than 1.70 m sags on its hinges
 
 if __name__ == "__main__":
     sys.modules["lot_access"] = sys.modules["__main__"]

@@ -14,5 +14,8 @@
  "flying_planes": {"spin": 0.12, "screw": 0.4, "arm_a": 1, "arm_b": 0.25, "arm": 0.75, "plane": 1, "plane_b": 0.25, "plane_a": 0.75, "rod_a": 1, "rod_b": 0.25, "rod": 0.75, "barrel_a": 1, "barrel_b": 0.25, "barrel": 0.75, "piston": 1, "piston_b": 0.25, "piston_a": 0.75},
  "log_flume": {"boat": 0.022},
  "ghost_train": {"cars": 0.03, "bat": 0.1, "wave": 0.3, "beat_r": 0.2, "beat_l": 0.2},
- "bungee_trampoline": {"lift": 1, "jump": 0.2, "hop": 0.6, "rope_lift": 1, "rope_jump": 0.2, "rope_hop": 0.6, "bundle_lift": 1, "bundle_jump": 0.2, "bundle_hop": 0.6}
+ "bungee_trampoline": {"lift": 1, "jump": 0.2, "hop": 0.6, "rope_lift": 1, "rope_jump": 0.2, "rope_hop": 0.6, "bundle_lift": 1, "bundle_jump": 0.2, "bundle_hop": 0.6},
+ "tea_cups": {"spin": 0.12, "disc": 0.24, "cup": 0.36},
+ "octopus_ride": {"spin": 0.15, "eccentric": 0.15, "arm_up": 1, "arm_back": 0.15, "rock": 0.15, "strut_up": 1, "strut_back": 0.15, "barrel": 0.15, "rod_up": 1, "rod_back": 0.15, "plunger": 0.15, "cross": 0.15},
+ "tagada": {"run": 0.12, "lean": 1, "jolt1": 0.12, "jolt2": 0.12, "roll": 0.12}
 }

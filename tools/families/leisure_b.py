@@ -2,6 +2,7 @@
 import math
 
 from lib import *
+from limits import held
 
 M = "Market sizes: "
 W = lambda d, lo, hi, pt="Largura", en="Width", **k: length("w", pt, en, d, lo, hi, "x", **k)
@@ -522,6 +523,9 @@ greenhouse = recipe("greenhouse", "Greenhouse", M + "modules of 1.50 to 3.00 m, 
     dict(x0="w / 2 - 0.09", skin_="0.036", hr="h - 0.066", he="min(eave, hr - 0.5)", foot="0.28", bays="max(2, round(d / bay))", step_="(d - 0.1) / bays", dw="min(1.6, w * 0.4)", dh="min(2.1, he - 0.06)", lw="dw / 2", posts_="max(3, 2 * round(x0 / 1.1) - 1)", deck="min(0.95, x0 - 0.75)", path_="w > 7.2 ? 0.9 : min(1.5, 2 * (x0 - 0.12 - deck) - 0.1)", benches_="w > 7.2 ? 3 : 2", legs="clamp(1 + round((d - 1.3) / 2), 2, 14)", pots="min(108, benches_ * round((d - 1.4) / 0.3))"),
     clear=dict(front=1), over=0.04, moving=[dict(id="door", name=two("Portas", "Doors"), kind="hinge", axis=[0, 1, 0], each=2, at=["(i == 0 ? -1 : 1) * dw / 2", 0, "d / 2 - 0.006"], open="i == 0 ? -100 : 100", seconds=1), dict(id="light", name=two("Ventilação do teto", "Roof lights"), kind="hinge", axis=[0, 0, 1], each="bays", at=[0, "hr + skin_", 0], open="i % 2 == 0 ? 32 : -32", seconds=2)],
     anchors=[anchor("in", "walk", [0, 0.04, "d / 2 + 0.6"], 180), anchor("work", "stand", ["(i % 2 == 0 ? -1 : 1) * path_ * 0.25", 0.04, "-d / 2 + d * (i + 0.5) / 4"], "i % 2 == 0 ? -90 : 90", count=4, when="tables")], facts=[fact("area", "Área interna", "Inside area", "(w - 0.3) * (d - 0.3)", "m2"), fact("bays", "Módulos", "Bays", "bays"), fact("bench", "Metros de bancada", "Metres of bench", "tables ? benches_ * (d - 0.9) : 0", "m")])
+
+held(statue, "pw", "max(pw, (h - ph) * 0.32)")  # a plinth that carries what stands on it
+held(garden_fountain, "w", "form == 0 ? max(w, h / 1.6) : w")
 
 if __name__ == "__main__":
     save(bench, planter, doghouse, bird_bath, statue, garden_fountain, garden_swing, porch_swing, hammock, clothes_line, vegetable_bed, shed, tool_shed, greenhouse)
