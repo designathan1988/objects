@@ -24,7 +24,7 @@
   {"id": "sw", "is": "max(w + 0.5, 2 * dwo + 0.24)"},
   {"id": "sd", "is": "d + 0.5"},
   {"id": "tall", "is": "stops * h + 0.6"},
-  {"id": "zc", "is": "sd / 2 - 0.16 - d / 2"}
+  {"id": "zc", "is": "sd / 2 - 0.17 - d / 2"}
  ],
  "parts": [
   {"shape": "box", "size": [0.1, "tall", 0.1], "at": ["(i % 2 == 0 ? -1 : 1) * (sw / 2 - 0.05)", 0, "(i < 2 ? -1 : 1) * (sd / 2 - 0.05)"], "count": 4, "round": 0.003, "grain": "y", "material": "metal", "levels": [0, 2]},
@@ -35,8 +35,8 @@
   {"shape": "box", "size": ["dwo + 0.12", "h - 2.3", 0.01], "at": [0, "i * h + 2.18", "sd / 2 - 0.05"], "count": "stops", "hide": ["top", "bottom", "left", "right"], "material": "glass", "levels": [0, 2]},
   {"shape": "box", "size": ["sw - 0.2", 0.62, 0.01], "at": [0, "stops * h - 0.12", "sd / 2 - 0.05"], "hide": ["top", "bottom", "left", "right"], "material": "glass", "levels": [0, 2]},
   {"shape": "box", "size": ["i % 3 < 2 ? 0.06 : dwo + 0.12", "i % 3 < 2 ? 2.14 : 0.06", 0.1], "at": ["i % 3 == 2 ? 0 : (i % 3 == 0 ? -1 : 1) * (dwo / 2 + 0.03)", "floor(i / 3) * h + (i % 3 == 2 ? 2.12 : 0)", "sd / 2 - 0.05"], "count": "stops * 3", "round": 0.003, "material": "door", "levels": [0, 2]},
-  {"shape": "box", "size": ["dwo / 2 - 0.002", 2.1, 0.012], "at": ["(i % 2 == 0 ? -1 : 1) * dwo / 4", "floor(i / 2) * h + 0.012", "sd / 2 - 0.1"], "count": "stops * 2", "hide": ["top", "bottom"], "moves": "doors", "material": "glass", "levels": [0, 2]},
-  {"shape": "box", "size": ["dwo / 2 - 0.002", 0.06, 0.03], "at": ["(floor(i / 2) % 2 == 0 ? -1 : 1) * dwo / 4", "floor(i / 4) * h + (i % 2 == 0 ? 0.012 : 2.06)", "sd / 2 - 0.1"], "count": "stops * 4", "round": 0.002, "moves": "doors", "material": "door", "levels": [0, 1]},
+  {"shape": "box", "size": ["dwo / 2 - 0.002", 2.1, 0.012], "at": ["(i % 2 == 0 ? -1 : 1) * dwo / 4", "floor(i / 2) * h + 0.012", "sd / 2 - 0.117"], "count": "stops * 2", "hide": ["top", "bottom"], "moves": "doors", "material": "glass", "levels": [0, 2]},
+  {"shape": "box", "size": ["dwo / 2 - 0.002", 0.06, 0.03], "at": ["(floor(i / 2) % 2 == 0 ? -1 : 1) * dwo / 4", "floor(i / 4) * h + (i % 2 == 0 ? 0.012 : 2.06)", "sd / 2 - 0.117"], "count": "stops * 4", "round": 0.002, "moves": "doors", "material": "door", "levels": [0, 1]},
   {"shape": "box", "size": ["sw", 0.05, "sd"], "at": [0, "tall", 0], "round": 0.006, "material": "metal", "levels": [0, 2]},
   {"shape": "box", "size": ["w + 0.04", 0.12, "d + 0.04"], "at": [0, -0.12, "zc"], "moves": "car", "round": 0.004, "material": "metal", "levels": [0, 2]},
   {"shape": "box", "size": ["w", 0.005, "d"], "at": [0, 0, "zc"], "moves": "car", "material": "granite_grey", "levels": [0, 1]},
@@ -45,6 +45,7 @@
   {"shape": "box", "size": ["w - 0.2", 0.008, "d - 0.2"], "at": [0, 2.243, "zc"], "moves": "car", "material": "lamp_strip", "levels": [0, 1]},
   {"shape": "tube", "path": [["-w / 2 + 0.06", 0.9, "d / 2 - 0.1"], ["-w / 2 + 0.06", 0.9, "-d / 2 + 0.06"], ["w / 2 - 0.06", 0.9, "-d / 2 + 0.06"], ["w / 2 - 0.06", 0.9, "d / 2 - 0.1"]], "at": [0, 0, "zc"], "radius": 0.018, "bend": 0.05, "moves": "car", "material": "door", "levels": [0, 1]},
   {"shape": "box", "size": [0.05, "tall - 0.1", 0.05], "at": ["(i == 0 ? -1 : 1) * (sw / 2 - 0.16)", 0, "zc"], "count": 2, "grain": "y", "material": "steel", "levels": [0, 1]},
+  {"shape": "box", "size": [0.06, 0.06, 0.09], "at": ["(i % 2 == 0 ? -1 : 1) * (sw / 2 - 0.115)", "floor(i / 2) == 0 ? 0.02 : floor(i / 2) * h - 0.08", "zc"], "count": "stops * 2", "material": "steel", "levels": [0, 0]},
   {"shape": "box", "size": [0.09, 0.2, 0.05], "at": ["dwo / 2 + 0.03", "i * h + 1.0", "sd / 2 + 0.02"], "count": "stops", "round": 0.004, "material": "lacquer_black", "levels": [0, 0]},
   {"shape": "cyl", "size": [0.014, 0.006, 0.014], "at": ["dwo / 2 + 0.03", "i * h + 1.11", "sd / 2 + 0.047"], "count": "stops", "turn": [90, 0, 0], "material": "led_red", "levels": [0, 0]}
  ],

@@ -249,7 +249,7 @@ LANDS = {  # the Earth's lands as patches of the ball: latitude, longitude, how 
 def patch(lat, lon, r, m):
     """A round piece of land, flat enough to lie on the ball: large ones in two steps."""
     steps = (1, 0.5, 0) if r > 13 else (1, 0)
-    return lathe([[f"rg * {round(1.007 * math.sin(math.radians(r * q)), 5)}", f"rg * {round(1.007 * math.cos(math.radians(r * q)), 5)}"] for q in steps], [0, "cy", 0], m, ALL if r > 11 else MID if r > 7 else NEAR, turn=[90 - lat, lon, -TILT], moves="spin")
+    return lathe([[f"rg * {round(1.007 * math.sin(math.radians(r * q)), 5)}", f"rg * {round(1.007 * math.cos(math.radians(r * q)), 5)}"] for q in steps], [0, "cy", 0], m, ALL if r > 11 else MID if r > 8 else NEAR, turn=[90 - lat, lon, -TILT], moves="spin")
 
 
 band = [[round(math.sin(math.radians(TILT + a)), 4), round(math.cos(math.radians(TILT + a)), 4)] for a in range(0, 181, 12)]

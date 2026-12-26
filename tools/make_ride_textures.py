@@ -1,5 +1,5 @@
 """Pictures for the rides, drawn here from nothing: the twist of a brass pole, the painted checks of a step, sheets of a rink's floor.
-Usage: python3 tools/make_ride_textures.py      writes twist, checks_red, checks_blue, rink_floor the sides and cloths of the carousel's horses and the picture card_mesh.png into objects/textures
+Usage: python3 tools/make_ride_textures.py      writes twist, checks_red, checks_blue, rink_floor the sides and trunks of the carousel's horses and the picture card_mesh.png into objects/textures
 A twisted pole is a `cyl` with `fit`, its radius tile_m / (2 pi): the twist then closes round it. Checks go on a riser as tall as tile_m."""
 import math
 import os
@@ -212,31 +212,47 @@ def horse_relief(high):
             Image.fromarray(np.uint8(np.clip(a, 0, 1) * 255 + 0.5)).save(os.path.join(OUT, f"horse_{name}_{tag}.jpg"), quality=88, subsampling=0, optimize=True)
 
 
-def saddle_cloth(name, ground, stripe, size=2304, kept=768):
-    """A saddle cloth, one metre wide, moved 35 cm to the right and 50 cm up: stripes in a scrolled border. Its edge shows the lowest 21 cm."""
-    b = Brush(ground, 1.0, (0.35, 0.5), size)
-    edge = horse.evened(horse.CLOTH, 11)
-    for q in range(-14, 30):
-        x = q * 0.036
-        b.fill([(x, -0.3), (x + 0.018, -0.3), (x + 0.018, 0.4), (x, 0.4)], stripe)
-    ringed = lambda by, wide, colour: b.stroke([(*p, wide) for p in horse.grown(edge, by) + horse.grown(edge, by)[:1]], colour)
-    ringed(-0.07, 0.056, ground)
-    ringed(-0.098, 0.01, GILT)
-    ringed(-0.042, 0.01, GILT)
-    around = horse.evened(horse.grown(edge, -0.07), 24)
-    for q, (x, y) in enumerate(around):
-        b.scroll(curl(x, y, 0.017, 90 * (q % 4), 1.1 if q % 2 else -1.1, 0.0075, 7), GILT, SEAM, GLOW)
-    k = b.k
-    strip = lambda y0, y1, colour: [b.d.rectangle([0, size - v1 * k, size, size - v0 * k], fill=colour) for v0, v1 in ((y0, y1), (1 - y1, 1 - y0))]
-    strip(0, 0.24, ground)  # the rounded edge: cloth, a gilt cord, and a short fringe along the hem
-    strip(0.165, 0.178, GILT)
-    strip(0, 0.142, "#8a5a14")
-    for q in range(80):
-        for v0, v1 in ((0, 0.139), (0.861, 1)):
-            b.d.rectangle([(q / 80 + 0.0025) * size, size - v1 * k, ((q + 1) / 80 - 0.0025) * size, size - v0 * k], fill="#e3a72c" if q % 2 else "#f1c04a")
+CLOTHS = {"blue": ("#1d4fa0", "#dce6f2"), "red": ("#a81c26", "#f2dfb4"), "green": ("#17704a", "#ecdca6"), "purple": ("#5b2a86", "#f0d9a0")}
+
+
+def trunk(coat, cloth, size=2100, kept=1050):
+    """What lies round the trunk of a horse, unrolled: along the body to the right, round it upwards, from the off flank over the back to the near flank and the
+    belly. A striped cloth in a scrolled border with gilt cords and a fringe, a girth under the belly, and the coat before and behind it."""
+    (ground, stripe), hide = CLOTHS[cloth], COATS[coat][0]
+    b = Brush(hide, horse.WIDE, (0, 0), size)
+    x0, x1, once = horse.RUNS[3], horse.RUNS[5], horse.GIRTH
+    if coat == "grey":
+        rng = np.random.default_rng(6)
+        for _ in range(330):
+            b.dot(rng.uniform(0, 1.3), rng.uniform(0, once), rng.uniform(0.006, 0.014), "#f8f7f4")
+            b.dot(rng.uniform(0, 1.3), rng.uniform(0, once), rng.uniform(0.004, 0.009), "#d2d3d6")
+    box = lambda xa, ya, xb, yb, colour: b.fill([(xa, ya), (xb, ya), (xb, yb), (xa, yb)], colour)
+    for y0, y1, hem, up in ((0, once * 210 / 360, once * 210 / 360, -1), (once * 330 / 360, once, once * 330 / 360, 1)):  # over the back; and what is left of it below the off flank
+        box(x0 - 0.016, y0, x1 + 0.014, y1, ground)
+        many = round((x1 - x0 - 0.2) / 0.028) | 1
+        for q in range(0, many, 2):
+            box(x0 + 0.1 + (x1 - x0 - 0.2) * q / many, y0, x0 + 0.1 + (x1 - x0 - 0.2) * (q + 1) / many, y1, stripe)
+        for x in (x0 + 0.005, x0 + 0.09, x1 - 0.1, x1 - 0.015):
+            box(x, y0, x + 0.01, y1, GILT)
+        box(x0, hem, x1, hem + up * 0.1, ground)
+        for off in (0.03, 0.094):
+            box(x0 + 0.005, hem + up * off, x1 - 0.005, hem + up * (off + 0.01), GILT)
+        for q in range(int((x1 - x0) / 0.013) + 1):
+            box(x0 + q * 0.013 + 0.0015, hem - up * 0.022, x0 + q * 0.013 + 0.0115, hem + up * 0.028, "#e3a72c" if q % 2 else "#f1c04a")
+        for q in range(round((x1 - x0 - 0.1) / 0.055)):
+            b.scroll(curl(x0 + 0.055 + q * 0.055, hem + up * 0.067, 0.018, 90 * (q % 4), 1.1 if q % 2 else -1.1, 0.008, 7), GILT, SEAM, GLOW)
+    for q in range(round(once * 235 / 360 / 0.055)):
+        y = (once * 340 / 360 + 0.055 * q) % once
+        if not once * 205 / 360 < y < once * 335 / 360:
+            for x in (x0 + 0.05, x1 - 0.053):
+                b.scroll(curl(x, y, 0.018, 90 * (q % 4), 1.1 if q % 2 else -1.1, 0.008, 7), GILT, SEAM, GLOW)
+    box(x0 + 0.21, once * 209 / 360, x0 + 0.29, once * 331 / 360, "#8f1219")  # the girth
+    for x in (x0 + 0.215, x0 + 0.279):
+        box(x, once * 209 / 360, x + 0.006, once * 331 / 360, GILT)
     pic = np.asarray(b.im.resize((kept, kept), Image.LANCZOS), np.float32) / 255
+    high = pic.mean(2)
     pic = np.where(pic <= 0.04045, pic / 12.92, ((pic + 0.055) / 1.055) ** 2.4)
-    save(name, pic * 0.5, pic.mean(2), 0.9, np.full((kept, kept), 0.5), np.ones((kept, kept)))
+    save(f"trunk_{coat}", pic * 0.5, high, 0.9, np.full((kept, kept), 0.5), np.ones((kept, kept)))
 
 
 def strands(size=512):
@@ -256,5 +272,5 @@ strands()
 for coat in COATS:
     relief = painted_horse(coat)
 horse_relief(relief)
-for cloth in (("saddle_blue", "#1d4fa0", "#d9e4f2"), ("saddle_red", "#a81c26", "#f2dfb4"), ("saddle_green", "#17704a", "#ecdca6")):
-    saddle_cloth(*cloth)
+for coat, cloth in zip(COATS, ("red", "blue", "green", "purple")):
+    trunk(coat, cloth)

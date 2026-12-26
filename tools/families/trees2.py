@@ -55,7 +55,7 @@ royal = grown("tree_royal_palm", "Royal palm", "Usual sizes: royal palm 10 to 30
               palm(trunk="d / 2", foot=1.35, belly=0.12, slim=0.72, shaft="clamp(0.11 * h, 0.4, 2)", many="fronds", first=78, last=-28, sag=(16, 20), rings=0.26, relief=1.018))
 KIND = choice("kind", "Tipo de folha", "Leaf type", "feather", ("feather", "Pluma (jerivá)", "Feather (queen palm)"), ("fan", "Leque (carnaúba)", "Fan (carnauba)"))
 palm_ = grown("tree_palm", "Palm", "Usual sizes: jerivá and carnauba palms 6 to 15 m high, trunk of 20 to 35 cm, leaves of 2 to 4 m; clumps of up to five stems",
-              [H(7.5, 2, 16), W(5.5, 2, 9), KIND, count("stems", "Troncos", "Stems", 1, 1, 5), THICK(0.24, 0.08, 0.4), FRONDS(20, 8, 24), LEAN(3, 20), LEAF("crown_mid"), BARK("bark_grey")],
+              [H(7.5, 2, 16), W(5.5, 2, 9), KIND, count("stems", "Troncos", "Stems", 1, 1, 5), THICK(0.3, 0.08, 0.4), FRONDS(20, 8, 24), LEAN(3, 20), LEAF("crown_mid"), BARK("bark_grey")],
               palm(stems="stems", trunk="d / 2 / (stems > 1 ? 1.6 : 1)", foot=1.25, belly=0.05, slim=0.85, many="stems > 1 ? min(fronds, 14) : fronds", first=80, last=-45, sag=(18, 20), rings=0.2, relief=1.03, fan="kind == 1"))
 
 if __name__ == "__main__":

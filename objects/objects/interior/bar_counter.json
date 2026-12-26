@@ -35,7 +35,7 @@
  "parts": [
   {"shape": "box", "size": ["w - 0.06", 0.1, "zf - zb - 0.1"], "at": [0, 0, "(zf + zb) / 2 - 0.02"], "hide": ["top", "bottom"], "material": "plastic_black", "levels": [0, 2]},
   {"shape": "box", "size": ["w - 0.02", "h - 0.145", 0.03], "at": [0, 0.1, "zf - 0.015"], "grain": "x", "material": "body", "levels": [0, 2]},
-  {"shape": "box", "size": [0.03, "h - 0.045", "zf - zb - 0.03"], "at": ["-w / 2 + 0.025 + (w - 0.05) / bays * i", 0, "(zf + zb) / 2 - 0.015"], "count": "bays + 1", "grain": "y", "material": "body", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.03], "points": [["zb", 0], ["zf - 0.03", 0], ["zf - 0.03", "h - 0.045"], ["-d / 2 + 0.255", "h - 0.045"], ["-d / 2 + 0.255", 0.883], ["zb", 0.883]], "at": ["-w / 2 + 0.025 + (w - 0.05) / bays * i", 0, 0], "turn": [0, -90, 0], "count": "bays + 1", "grain": "y", "material": "body", "levels": [0, 2], "today": "skip"},
   {"shape": "box", "size": ["w", 0.045, "d - 0.24"], "at": [0, "h - 0.045", 0.12], "round": 0.01, "grain": "x", "material": "top", "levels": [0, 2]},
   {"shape": "box", "size": ["i == 0 ? sx_ - by_ / 2 + w / 2 - 0.012 : w / 2 - 0.012 - sx_ - by_ / 2", 0.03, 0.36], "at": ["i == 0 ? (sx_ - by_ / 2 - w / 2 + 0.012) / 2 : (sx_ + by_ / 2 + w / 2 - 0.012) / 2", 0.855, "zb + 0.15"], "count": 2, "when": "i == 0 ? sx_ - by_ / 2 + w / 2 > 0.03 : w / 2 - sx_ - by_ / 2 > 0.03", "round": 0.002, "joined": true, "material": "steel_brushed", "levels": [0, 2]},
   {"shape": "box", "size": ["by_", "0.03", "((0.36) / 2 - (0) - (0.24) / 2)"], "at": ["sx_", "0.855", "(zb + 0.18 - 0.03) + ((0.36) / 2 - ((0.36) / 2 - (0) - (0.24) / 2) / 2)"], "joined": true, "material": "steel_brushed", "levels": [0, 2]},

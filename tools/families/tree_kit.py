@@ -26,7 +26,7 @@ def leaves(picture, m, long, wide, count, let, foot, az, el, roll, levels=NEAR, 
 
 
 def spreading(leaf, *, thick=0.012, flare=1.4, belly=0, roots=4, sprawl=1, wander=0.02, into=0.45, limbs=(3, 0.55, 8), rise=(0.05, 0.6), arch=0.7, inner=0.62, crook=0.10, share=0.62,
-              crown=0.42, low=-0.5, full=1.0, tips=(22, 5, 56), card=(0.27, 0.17, 0.035, 1.6), wide=1.0, high="h", first=None, lean="lean", more=None, near=(370, 90, 110), hanging=None, swing=8, cap=None, airy=0.55, others=0, bare=None, bloom=None, blossom=None, fruit=None):
+              crown=0.42, low=-0.5, full=1.0, tips=(22, 5, 56), card=(0.27, 0.17, 0.035, 1.6), wide=1.0, high="h", first=None, lean="lean", more=None, near=(370, 90, 110), hanging=None, swing=8, cap=None, airy=0.55, others=0, pads=0, bare=None, bloom=None, blossom=None, fruit=None):
     """A tree that spreads. Gives (let, parts). The recipe has h, w, bole, age, dense, lean and the materials leaf, bark (and flower).
     trunk: `thick` radius for each metre of height and crown, `flare` of its foot, `belly` of a swollen one, `roots` and how far they `sprawl`, `wander`
     how much it bends, `into` how far up the crown it still runs;
@@ -39,7 +39,7 @@ def spreading(leaf, *, thick=0.012, flare=1.4, belly=0, roots=4, sprawl=1, wande
     `airy` the share of the sprays that reach out (the others close the crown like a coat), `cap` (picture, how many) the leaves that close the top over them;
     season: `bare` and `bloom`, tests (bare "1": a dead tree, whose `dense` counts its twigs); `blossom` (picture, the share of the leaves it takes, a
     formula of v, the height in the crown, and "stands" for spikes that stand upright); `fruit` (material, radius, how many);
-    `others`: how many parts `more`, `cap` and `fruit` add; `high` and `first`: the tree's own height, and what must be worked out before it; `lean`, its lean; `more`: a function that is given the formulas of
+    `pads`: the leaves lie in flat clouds on the ends of the limbs, of this share of the crown's radius (a bonsai); `others`: how many parts `more`, `cap` and `fruit` add; `high` and `first`: the tree's own height, and what must be worked out before it; `lean`, its lean; `more`: a function that is given the formulas of
     the trunk (tx, tz, tr at a height) and of a limb, and gives what else grows on them."""
     let = dict(**(first or {}), ht=high, bo="min(bole, 0.6 * ht)", cr="w / 2", tall="ht - bo", cs=f"min({card[3]}, 0.36 * tall, 0.6 * cr, {card[0]} * min(1, cr / 0.9) + {card[1]} * cr + {card[2]} * tall)", r0=f"min({thick} * (ht + 0.8 * w) * (0.5 + age), 0.15 * w)", off=f"tan({lean}) * ht",
                yt=f"bo + {into} * tall", p1="360 * rand(1)", p2="360 * rand(2)", wa=f"min({wander} * (0.5 + age) * ht, 0.06 * w)", yb=f"bo + tall * {crown}", up_="ht - yb - 0.68 * cs", under="yb - bo + 0.2 * cs", cx="off * 0.75", slant="off * clamp(1.4 - 2 * w / tall, 0, 1)", rin="cr - 0.66 * cs",
@@ -66,6 +66,8 @@ def spreading(leaf, *, thick=0.012, flare=1.4, belly=0, roots=4, sprawl=1, wande
     where = dict(v=f"0.96 - {0.96 - low} * (j + 0.5) / nt", aj="a0 + j * 137.508 + 16 * (rand(j * 3 + 201) - 0.5)", rho="0.78 + 0.28 * rand(j * 3 + 202)", ring=f"pow(1 - pow(abs(v), {2 * full}), {0.5 / full})", py="yb + rho * v * (v > 0 ? up_ : under)", px="cx + slant * (py / ht - 0.75) + rho * rin * ring * sin(aj)", pz="rho * rin * ring * cos(aj)",
                  m="v > 0.80 ? mm : floor(((aj - a0 + 180 / mm) % 360) / (360 / mm))", **limb, ts=chance("j * 3 + 203", 0.34, 0.95), sx=on("ts")[0], sy=on("ts")[1], sz=on("ts")[2],
                  kx="(sx + px) / 2 + 0.16 * cs * (rand(j * 3 + 204) - 0.5)", ky="(sy + py) / 2 + 0.10 * abs(px - sx) + 0.10 * abs(pz - sz)", kz="(sz + pz) / 2 + 0.16 * cs * (rand(j * 3 + 205) - 0.5)", rs="rl * (1 - 0.68 * ts) * 0.5")
+    if pads:
+        where = dict(m="j % (mm + 1)", v="0.7", **limb, aj="a0 + j * 137.508", pq="sqrt(rand(j * 3 + 201))", pd=f"rin * {pads} * (0.8 + 0.35 * rand(m + 211))", px="ex + pd * pq * sin(aj)", py="ey + 0.42 * pd * (1 - pq * pq)", pz="ez + pd * pq * cos(aj)", ts="0.94", sx="ex", sy="ey - 0.02 * ht", sz="ez", kx="(ex + px) / 2", ky="ey - 0.01 * ht", kz="(ez + pz) / 2", rs="rl * 0.3")
     out = lambda t: [bow("sx", "kx", "px", t), bow("sy", "ky", "py", t), bow("sz", "kz", "pz", t)]
     if bare != "1":
         parts.append(tube("max(fine, rs * 0.55)", [["sx", "sy", "sz"], out(0.35), out(0.7), ["px", "py", "pz"]], [0, 0, 0], "bark", MID, let={"j": "i", **where}, count="nt", when=bare and f"!({bare})"))
@@ -101,7 +103,7 @@ def spreading(leaf, *, thick=0.012, flare=1.4, belly=0, roots=4, sprawl=1, wande
     for picture, m, taken, stands in [(leaf, "leaf", blossom and f"!({bloom} && LOT < {blossom[1]})", False)] + ([(blossom[0], "flower", f"{bloom} && LOT < {blossom[1]}", blossom[2:] == ("stands",))] if blossom else []):
         parts += [cards(picture, m, "lots", MID, 1001, 1, 0.45, 0.97, taken, stands=stands), cards(picture, m, near[1], NEAR, 5001, 0.75, 0.2, 1, taken, stands=stands), cards(picture, m, near[2], FAR, 9001, 1.5, 0.3, 0.82, taken, stands=stands)]
     if cap:
-        parts.append(cards(cap[0], "leaf", cap[1], ALL, 7001, 1.4, 0.3, 0.95, "v > 0.05", "1.9 * cs", 0.28, swing=58))
+        parts.append(cards(cap[0], "leaf", cap[1], ALL, 7001, 1.4, 0.3, 0.95, "v > 0.05", "1.35 * cs", 0.32, swing=52))
     if fruit:
         material, size, many = fruit
         for share, levels, salt in ((0.4, MID, 301), (0.6, NEAR, 601)):

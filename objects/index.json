@@ -11067,6 +11067,17 @@
    "picture": "objects/pictures/bumper_car_rink.png"
   },
   {
+   "id": "bungee_trampoline",
+   "name": {
+    "pt": "Cama elástica com elásticos",
+    "en": "Bungee trampoline"
+   },
+   "group": "city.rides",
+   "place": "ground",
+   "path": "objects/objects/city/bungee_trampoline.json",
+   "picture": "objects/pictures/bungee_trampoline.png"
+  },
+  {
    "id": "carousel",
    "name": {
     "pt": "Carrossel",

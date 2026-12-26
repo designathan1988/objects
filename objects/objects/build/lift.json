@@ -23,18 +23,18 @@
  "let": [
   {"id": "dwo", "is": "min(dw, w - 0.12)"},
   {"id": "sw", "is": "max(w + 0.7, 2 * dwo + 0.32)"},
-  {"id": "sd", "is": "d + 0.65"},
+  {"id": "sd", "is": "d + 0.68"},
   {"id": "tall", "is": "stops * h + 0.75"},
-  {"id": "zc", "is": "sd / 2 - 0.24 - d / 2"}
+  {"id": "zc", "is": "sd / 2 - 0.27 - d / 2"}
  ],
  "parts": [
   {"shape": "box", "size": ["i < 2 ? 0.15 : sw - 0.3", "tall", "i < 2 ? sd : 0.15"], "at": ["i == 0 ? -sw / 2 + 0.075 : i == 1 ? sw / 2 - 0.075 : 0", 0, "i < 2 ? 0 : -sd / 2 + 0.075"], "count": 3, "joined": true, "material": "body", "levels": [0, 2]},
   {"shape": "box", "size": ["sw", 0.15, "sd"], "at": [0, "tall", 0], "joined": true, "material": "body", "levels": [0, 2]},
   {"shape": "box", "size": ["(sw - 0.3 - dwo) / 2", "tall", 0.15], "at": ["(i == 0 ? -1 : 1) * (dwo / 2 + (sw - 0.3 - dwo) / 4)", 0, "sd / 2 - 0.075"], "count": 2, "hide": ["left", "right"], "joined": true, "material": "body", "levels": [0, 2]},
   {"shape": "box", "size": ["dwo", "i == stops - 1 ? tall - i * h - 2.14 : h - 2.14", 0.15], "at": [0, "i * h + 2.14", "sd / 2 - 0.075"], "count": "stops", "hide": ["left", "right"], "joined": true, "material": "body", "levels": [0, 2]},
-  {"shape": "box", "size": ["i % 3 < 2 ? 0.06 : dwo + 0.12", "i % 3 < 2 ? 2.14 : 0.06", 0.18], "at": ["i % 3 == 2 ? 0 : (i % 3 == 0 ? -1 : 1) * (dwo / 2 + 0.03)", "floor(i / 3) * h + (i % 3 == 2 ? 2.09 : 0)", "sd / 2 - 0.07"], "count": "stops * 3", "round": 0.003, "material": "metal", "levels": [0, 2]},
-  {"shape": "box", "size": ["dwo + 0.1", 0.012, 0.18], "at": [0, "i * h", "sd / 2 - 0.09"], "count": "stops", "material": "steel_tread", "levels": [0, 1]},
-  {"shape": "box", "size": ["dwo / 2 - 0.002", 2.08, 0.035], "at": ["(i % 2 == 0 ? -1 : 1) * dwo / 4", "(floor(i / 2)) * h + 0.012", "sd / 2 - 0.11"], "count": "stops * 2", "round": 0.002, "grain": "y", "moves": "doors", "material": "door", "levels": [0, 2]},
+  {"shape": "box", "size": ["i % 3 < 2 ? 0.06 : dwo + 0.12", "i % 3 < 2 ? 2.14 : 0.06", 0.16], "at": ["i % 3 == 2 ? 0 : (i % 3 == 0 ? -1 : 1) * (dwo / 2 + 0.03)", "floor(i / 3) * h + (i % 3 == 2 ? 2.09 : 0)", "sd / 2 - 0.065"], "count": "stops * 3", "round": 0.003, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["dwo + 0.1", 0.012, 0.215], "at": [0, "i * h", "sd / 2 - 0.1075"], "count": "stops", "material": "steel_tread", "levels": [0, 1]},
+  {"shape": "box", "size": ["dwo / 2 - 0.002", 2.08, 0.035], "at": ["(i % 2 == 0 ? -1 : 1) * dwo / 4", "(floor(i / 2)) * h + 0.012", "sd / 2 - 0.172"], "count": "stops * 2", "round": 0.002, "grain": "y", "moves": "doors", "material": "door", "levels": [0, 2]},
   {"shape": "box", "size": [0.09, 0.22, 0.014], "at": ["dwo / 2 + 0.17", "i * h + 1.0", "sd / 2 + 0.007"], "count": "stops", "round": 0.002, "material": "steel_brushed", "levels": [0, 0]},
   {"shape": "cyl", "size": [0.017, 0.006, 0.017], "at": ["dwo / 2 + 0.17", "floor(i / 2) * h + (i % 2 == 0 ? 1.075 : 1.14)", "sd / 2 + 0.014"], "count": "stops * 2", "turn": [90, 0, 0], "material": "led_red", "levels": [0, 0]},
   {"shape": "box", "size": [0.2, 0.09, 0.012], "at": [0, "i * h + 2.24", "sd / 2 + 0.006"], "count": "stops", "round": 0.002, "material": "lacquer_black", "levels": [0, 0]},
@@ -49,7 +49,7 @@
   {"shape": "tube", "path": [["-w / 2 + 0.1", 0.9, 0], ["w / 2 - 0.1", 0.9, 0]], "at": [0, 0, "zc - d / 2 + 0.06"], "radius": 0.016, "moves": "car", "material": "metal", "levels": [0, 1]},
   {"shape": "box", "size": [0.012, 0.55, 0.16], "at": ["w / 2 - 0.008", 0.9, "zc + d / 4"], "moves": "car", "round": 0.002, "material": "steel_brushed", "levels": [0, 0]},
   {"shape": "cyl", "size": [0.014, 0.008, 0.014], "at": ["w / 2 - 0.02", "0.98 + 0.05 * i", "zc + d / 4"], "count": "stops", "turn": [0, 0, 90], "moves": "car", "material": "lamp_strip", "levels": [0, 0]},
-  {"shape": "box", "size": ["dwo / 2 - 0.002", 2.08, 0.035], "at": ["(i % 2 == 0 ? -1 : 1) * dwo / 4", "0 + 0.012", "sd / 2 - 0.2"], "count": "2", "round": 0.002, "grain": "y", "moves": "car_doors", "material": "door", "levels": [0, 2]}
+  {"shape": "box", "size": ["dwo / 2 - 0.002", 2.08, 0.035], "at": ["(i % 2 == 0 ? -1 : 1) * dwo / 4", "0 + 0.012", "sd / 2 - 0.235"], "count": "2", "round": 0.002, "grain": "y", "moves": "car_doors", "material": "door", "levels": [0, 2]}
  ],
  "moving": [
   {"id": "car", "name": {"pt": "Cabina", "en": "Car"}, "say": {"pt": ["Subir", "Descer"], "en": ["Up", "Down"]}, "kind": "slide", "axis": [0, 1, 0], "each": 1, "open": "(stops - 1) * h", "seconds": "1.5 + (stops - 1) * h"},

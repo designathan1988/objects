@@ -34,7 +34,7 @@
   {"id": "zs", "is": "zt - sqrt(max(0.01, rg * rg - (yw - yt) * (yw - yt)))"},
   {"id": "nrib", "is": "clamp(round(bw / 1), 3, 6)"},
   {"id": "wb", "is": "3"},
-  {"id": "dip", "is": "atan2(hg * 0.36, d * 0.39)"},
+  {"id": "dip", "is": "atan2(hg * 0.315, d * 0.39)"},
   {"id": "zb", "is": "max(zt - rg - wb / 2 - 0.15, -d / 2 + 2)"},
   {"id": "nq", "is": "clamp(round(w / 1.8), 3, 24)"}
  ],
