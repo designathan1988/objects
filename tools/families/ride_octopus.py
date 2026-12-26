@@ -74,7 +74,7 @@ CROSS = f"yp - {-CONE}"
 quarter = lambda parts, r=0: ring("4 * na", f"{A('floor(k / 4)')} + (k % 4) * 90 + 45", r, CROSS, parts, "cross", mid=MIDDLE)
 GIRDER = [[0.09, -0.08], [0.09, 0.08], [-0.09, 0.08], [-0.09, -0.08]]
 girders = quarter([
-    part("tube", "pa", MID, (0, 0, 0), points=GIRDER, path=[[0, 0.02, 0.5], [0, 0.02, "rc + 0.3"]]), bulbs([[0.06, 0.02, 0.74], [0.06, 0.02, "rc + 0.26"]], "right"), bulbs([[-0.06, 0.02, 0.74], [-0.06, 0.02, "rc + 0.26"]], "left"),
+    part("tube", "pa", MID, (0, 0, 0), points=GIRDER, path=[[0, 0.02, 0.5], [0, 0.02, "rc + 0.3"]]), bulbs([[-0.06, 0.02, 0.74], [-0.06, 0.02, "rc + 0.26"]], "right"), bulbs([[0.06, 0.02, 0.74], [0.06, 0.02, "rc + 0.26"]], "left"),
     rod(0.014, [[0.09, 0.03, 0.72], [0.24, 0.03, 0.82], [0.24, 0.03, "rc - 0.86"], [0.09, 0.03, "rc - 0.78"], [-0.09, 0.03, "rc - 0.78"], [-0.24, 0.03, "rc - 0.86"], [-0.24, 0.03, 0.82], [-0.09, 0.03, 0.72], [0.09, 0.03, 0.72]], "chrome", lv=NEAR, sides=3), prism(0.012, acw([(-0.05, 0.8), (0.05, 0.8), (0.05, 1.9), (0.08, 1.9), (0.0, 2.15), (-0.08, 1.9), (-0.05, 1.9)]), [0, -0.066, 0], "enamel_yellow", NEAR, turn=[90, 0, 0])])
 one = lambda parts: ring("na", A("k"), "ra", CROSS, parts, "cross")
 hubs = one([
@@ -258,9 +258,9 @@ def rocking(id, base, y, z, part_, carrier, pt, en):
     late = "(i / na)"
     common = {"with": "spin", "each": "na"}
     return [
-        dict(id=base + "_up", **common, name=two(pt + " subindo", en + " rising"), kind="hinge", axis=[f"cos({a})", 0, f"0 - sin({a})"], at=[x0, y0, z0], open=f"0 - ({R4(part_)} * {MEAN} + {sign_} * atan2({slope:.5f} * cos(360 * {late}), 1))", seconds=5, on=carrier),
-        dict(id=base + "_back", **common, name=two(pt + " na came", en + " on its cam"), kind="slide", axis=[f"sin({a})", 0, f"cos({a})"], open=-WAVE_, seconds=6, loop=True, on=base + "_up"),
-        dict(id=id, **common, name=two(pt + " subindo e descendo", en + " rising and falling"), kind="track", axis=[0, 1, 0], at=[0, 0, 0], path=[[f"({r_} + {d:.6f}) * sin({a})", f"{y0} + {h:.8f}", f"({r_} + {d:.6f}) * cos({a})"] for d, h in cam], start=f"{0.02 * long:.7f} + {long:.7f} * {late}", span=round(long / 16, 7), open=round(long, 7), seconds=6, loop=True, on=base + "_back")]
+        dict(id=base + "_up", **common, name=two(pt + " subindo", en + " rising"), kind="hinge", axis=[f"cos({a})", 0, f"0 - sin({a})"], at=[x0, y0, z0], open=f"0 - ({R4(part_)} * {MEAN} + {sign_} * atan2({slope:.5f} * cos(360 * {late}), 1))", seconds=4, on=carrier),
+        dict(id=base + "_back", **common, name=two(pt + " na came", en + " on its cam"), kind="slide", axis=[f"sin({a})", 0, f"cos({a})"], open=-WAVE_, seconds=7.5, loop=True, on=base + "_up"),
+        dict(id=id, **common, name=two(pt + " subindo e descendo", en + " rising and falling"), kind="track", axis=[0, 1, 0], at=[0, 0, 0], path=[[f"({r_} + {d:.6f}) * sin({a})", f"{y0} + {h:.8f}", f"({r_} + {d:.6f}) * cos({a})"] for d, h in cam], start=f"{0.02 * long:.7f} + {long:.7f} * {late}", span=round(long / 16, 7), open=round(long, 7), seconds=7.5, loop=True, on=base + "_back")]
 
 
 ride = recipe("octopus_ride", "Octopus", "Market sizes: five arms with a turning cross of four cars for 2 people each, circle of flight 18 m, plot of 22 x 22 m, 6 to 7.4 m high; sizes and motion taken from photographs", ["w", "h", "w"],
@@ -268,7 +268,7 @@ ride = recipe("octopus_ride", "Octopus", "Market sizes: five arms with a turning
     [deck, wall, fences, gates, ways_in, back, masts, cabin_, turned("spin", column, octopus), tentacles, turned("eccentric", eccentric), arms, lugs, barrels, plungers, girders, hubs, cars],
     dict(rf="w / 2 - 0.95", dk="0.35", rc="2.3", ra="rf - 1.4 - rc - 0.95", rp="1.75", yp="dk + 1.3", al=f"(ra - rp) / {AL}", na="5", yo=YE, oz="(h - yo) / 3.05", gin="atan2(1.3, sqrt(rf * rf - 1.69))", gout="2 * atan2(0.35, rf)", bl="sqrt((rf + 1.3) * (rf + 1.3) - (rf - 1.45) * (rf - 1.45)) + 0.9"),
     over=0.2, loose=True, clear=dict(front=2),
-    moving=[dict(id="spin", name=two("Girar", "Turn"), kind="hinge", axis=[0, 1, 0], at=[0, 0, 0], open=360, seconds=8, loop=True), dict(id="eccentric", **{"with": "spin"}, name=two("Excêntrico", "Eccentric"), kind="hinge", axis=[0, 1, 0], at=[0, 0, 0], open=-360, seconds=6, loop=True, on="spin"),
+    moving=[dict(id="spin", name=two("Girar", "Turn"), kind="hinge", axis=[0, 1, 0], at=[0, 0, 0], open=360, seconds=8, loop=True), dict(id="eccentric", **{"with": "spin"}, name=two("Excêntrico", "Eccentric"), kind="hinge", axis=[0, 1, 0], at=[0, 0, 0], open=-360, seconds=7.5, loop=True, on="spin"),
             *rocking("rock", "arm", 0, 0, 1, "spin", "Braço", "Arm"), *rocking("barrel", "strut", PIN[1], PIN[0], 0.5, "spin", "Cilindro", "Strut"), *rocking("plunger", "rod", LUG[1], LUG[0], -0.5, "rock", "Haste", "Strut rod"),
             dict(id="cross", **{"with": "spin"}, name=two("Cruz girando", "Cross turning"), kind="hinge", each="na", axis=[0, 1, 0], at=[f"ra * sin({A('i')})", 0, f"ra * cos({A('i')})"], open=-360, seconds=4.6, loop=True, on="rock"),
             *[dict(id=f"gate{q}", name=two(pt, en), kind="hinge", axis=[0, 1, 0], at=[x, 0, z], open=-88 * way, seconds=1.2, when="fence") for q, (x, z, _, way, _, _, pt, en) in enumerate(GATES)]],

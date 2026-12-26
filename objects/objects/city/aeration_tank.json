@@ -28,7 +28,7 @@
   {"id": "zr_", "is": "rr * 0.65 + 0.26"},
   {"id": "np", "is": "clamp(round(wt / 1.8), 5, 32)"},
   {"id": "ks", "is": "max(1, round((hw + 0.2) / 0.21) - 1)"},
-  {"id": "ds_", "is": "min(32, floor(144 / na))"},
+  {"id": "ds_", "is": "min(32, floor(120 / na))"},
   {"id": "rp", "is": "clamp(d * 0.026, 0.16, 0.4)"},
   {"id": "zo_", "is": "min(2.2, d / 2 - 0.5)"},
   {"id": "zr2_", "is": "-min(d * 0.3, 2.4)"},

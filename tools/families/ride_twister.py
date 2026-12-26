@@ -13,6 +13,8 @@ ARM = "k * tn + tn / 2"  # the angle of an arm
 SIDE = "(j * 2 - 1)"
 FLASH = [(-0.02, -0.12), (-0.1, -0.5), (0.5, 0.1), (0.02, 0.14), (0.08, 0.5), (-0.5, 0.12)]  # a bolt of lightning, one long and one high
 
+MAST = "2.5 + round((nb - 5) * {} / 5)"  # the fence's posts that carry a mast, counted from the booth
+
 
 def crossed(per, r, parts, first="0"):
     """Parts set `per` times round each spindle: c tells which one, k which place of all."""
@@ -93,8 +95,8 @@ def deck():
            swept(polygon(0.014, 3), [[f"(wb - 0.3) * {r4((q + 0.5) / many - 0.5)}", y, 0] for q in range(many) for y in ((0.36, 1.06) if q % 2 == 0 else (1.06, 0.36))], [0, "dk", -0.05], "metal", NEAR), box("wb - 0.26", 0.05, 0.08, [0, "dk + 1.05", -0.03], "metal", MID)]
     out += on(f"!({nook})", around("nb", "k * tb", p_, bay))
     out += around("nb", "(k + 0.5) * tb", f"({p_} / cos(tb / 2))", [box(0.26, 1.24, 0.14, [0, "dk", 0], "low", MID), prism(0.02, [[a * 0.2, b * 0.6] for a, b in FLASH], [0, "dk + 0.68", 0.08], "pb", NEAR), box(0.12, 0.24, 0.03, [0, "dk + 0.96", 0.08], "bulbs_red", MID, fit=True, when="lit")])
-    # masts lean out, then stand up; two floodlights look in
-    out += around("floor(nb / 2)", "(2 * k + 1.5) * tb", f"({p_} / cos(tb / 2))", [pipe(0.045, [[0, "dk + 0.3", 0.1], [0, "dk + 2.4", 0.1], [0, "dk + 3.6", 0.5], [0, "dk + 4.7", 0.36]], [0, 0, 0], "graphite", MID, 7), box(0.28, 0.24, 0.1, [f"{SIDE} * 0.17", "dk + 4.62", 0.3], "graphite", MID, count=2, turn=[28, 0, 0]), box(0.24, 0.2, 0.02, [f"{SIDE} * 0.17", "dk + 4.61", 0.24], "bulbs_white", NEAR, count=2, turn=[28, 0, 0], when="lit")])
+    # six plumb masts behind the fence's posts, each on its own foot, none beside the ways in and out; two floodlights look in
+    out += around(6, f"({MAST.format('k')}) * tb", f"({p_} / cos(tb / 2) - 0.15)", [prism(4.5, polygon(0.05, 10), [0, "dk + 2.25", 0], "graphite", MID, **UP), box(0.18, 0.03, 0.16, [0, "dk", 0], "steel", NEAR), box(0.18, 0.05, 0.14, [0, "dk + 1.0", 0.03], "graphite", NEAR), box(0.7, 0.06, 0.06, [0, "dk + 4.5", 0], "graphite", MID), box(0.28, 0.24, 0.1, [f"{SIDE} * 0.19", "dk + 4.5", -0.06], "graphite", MID, count=2, turn=[28, 0, 0]), box(0.24, 0.2, 0.02, [f"{SIDE} * 0.19", "dk + 4.49", -0.12], "bulbs_white", NEAR, count=2, turn=[28, 0, 0], when="lit")])
     # the two ways: wide steps of plate, a gate of two leaves, a board on two posts
     for text, k, hue in (("ENTER", "1", "enamel_green"), ("EXIT", "(nb - 1)", "enamel_red")):
         ways = [box("wb * 0.86", "dk / 3", 0.34, [0, "dk * (1 - j) / 3", "ri + 0.19 + 0.34 * j"], "steel_tread", MID, count=2, hide="back"), box("wb * 0.86 + 0.01", 0.03, 0.03, [0, "dk * (2 - j) / 3 - 0.028", "ri + 0.352 + 0.34 * j"], "safety_yellow", NEAR, count=2), box(0.04, "dk * 0.62", 0.7, [f"{SIDE} * wb * 0.44", 0, "ri + 0.37"], "graphite", NEAR, count=2),
@@ -150,7 +152,7 @@ twister = recipe("twister_ride", "Twister", "Market sizes: twist and scrambler r
     moving=[dict(id="spin", name=two("Girar", "Turn"), kind="hinge", axis=[0, 1, 0], at=[0, 0, 0], open=-360, seconds=7, loop=True), dict(id="cross", **{"with": "spin"}, name=two("Cruzes de carros", "Crosses of cars"), kind="hinge", each="na", axis=[0, 1, 0], at=[f"ra * sin(i * tn + tn / 2)", 0, "ra * cos(i * tn + tn / 2)"], open=360, seconds=2.8, loop=True, on="spin"),
             dict(id="bars", name=two("Barras", "Lap bars"), kind="hinge", each="4 * na", axis=["sin(i % 4 * 90)", 0, "cos(i % 4 * 90)"], at=["ra * sin(floor(i / 4) * tn + tn / 2) + rc * sin(i % 4 * 90) + 0.16 * cos(i % 4 * 90)", "dk + 0.92", "ra * cos(floor(i / 4) * tn + tn / 2) + rc * cos(i % 4 * 90) - 0.16 * sin(i % 4 * 90)"], open=-75, seconds=1.2, on="cross", say=dict(pt=["Abrir as barras", "Fechar as barras"], en=["Open the bars", "Close the bars"])),
             *[dict(id=f"gate_{way}_{half}", name=two(f"{pt}, folha {lado}", f"{en}, {half} leaf"), kind="hinge", axis=[0, 1, 0], at=[f"(ri - 0.16) * sin({k} * tb) + {s * 0.41} * wb * cos({k} * tb)", 0, f"(ri - 0.16) * cos({k} * tb) - {s * 0.41} * wb * sin({k} * tb)"], open=88 * s, seconds=1.2) for way, pt, en, k in (("in", "Entrada", "Entrance", "1"), ("out", "Saída", "Exit", "(nb - 1)")) for half, lado, s in (("left", "esquerda", -1), ("right", "direita", 1))]],
-    lights=[dict(moves="spin", at=["ra * 0.6 * sin(i * tn + tn / 2)", "ya - 1.2", "ra * 0.6 * cos(i * tn + tn / 2)"], count="na", lumens=700, kelvin=3000, when="lit"), dict(at=["(rd - 0.6) * sin((i * 4 + 1.5) * tb)", "dk + 4.3", "(rd - 0.6) * cos((i * 4 + 1.5) * tb)"], count="floor(nb / 4)", lumens=1300, kelvin=4000, when="lit")],
+    lights=[dict(moves="spin", at=["ra * 0.6 * sin(i * tn + tn / 2)", "ya - 1.2", "ra * 0.6 * cos(i * tn + tn / 2)"], count="na", lumens=700, kelvin=3000, when="lit"), dict(at=[f"(rd - 0.6) * sin(({MAST.format('floor(i * 2.5)')}) * tb)", "dk + 4.3", f"(rd - 0.6) * cos(({MAST.format('floor(i * 2.5)')}) * tb)"], count=3, lumens=1300, kelvin=4000, when="lit")],
     anchors=[anchor("seat", "sit", ["ra * sin(floor(i / 8) * tn + tn / 2) + (rc + (i % 2 == 0 ? -0.3 : 0.3)) * sin(floor(i / 2) % 4 * 90)", "dk + 0.94", "ra * cos(floor(i / 8) * tn + tn / 2) + (rc + (i % 2 == 0 ? -0.3 : 0.3)) * cos(floor(i / 2) % 4 * 90)"], "floor(i / 2) % 4 * 90 + 90", count="8 * na"), anchor("way_in", "stand", ["(ri - 1) * sin(tb)", "dk", "(ri - 1) * cos(tb)"], 180), anchor("operator", "hand", [0, "dk + 1.1", "ri + 0.5"], 180)],
     facts=[fact("arms", "Braços", "Arms", "na"), fact("cars", "Carros", "Cars", "4 * na"), fact("seats", "Lugares", "Seats", "8 * na"), fact("sweep", "Diâmetro da roda dos carros", "Diameter the cars sweep", "2 * (ra + re)", "m")])
 

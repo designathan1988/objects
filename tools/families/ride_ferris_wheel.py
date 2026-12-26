@@ -171,7 +171,7 @@ for s in (1, -1):
 SX, SY, SZ = 2.35, 2.35, FRONT - 0.05
 BROW = [(-2.75, 0.0), (2.75, 0.0), (2.75, 0.5), (2.2, 0.62), (1.5, 0.8), (0.75, 0.93), (0, 0.98), (-0.75, 0.93), (-1.5, 0.8), (-2.2, 0.62), (-2.75, 0.5)]
 sign = [
-    *[q for x in (-SX, SX) for q in (box(0.4, 0.12, 0.4, [x, 0, SZ], "graphite", MID), cyl(0.09, SY + 0.1, [x, 0.12, SZ], "metal", MID), bulbs([[x, 0.4, SZ + 0.1], [x, SY - 0.08, SZ + 0.1]], "up", "bulbs_party", lv=NEAR))],
+    *[q for x in (-SX, SX) for q in (box(0.4, 0.12, 0.4, [x, 0, SZ], "graphite", MID), cyl(0.09, SY - 0.08, [x, 0.12, SZ], "metal", MID), bulbs([[x, 0.4, SZ + 0.1], [x, SY - 0.08, SZ + 0.1]], "up", "bulbs_party", lv=NEAR))],
     prism(0.12, [[R4(x * 1.02), R4(y * 1.05 - 0.04)] for x, y in BROW], [0, SY, SZ], "fair_gold", MID), prism(0.15, [list(q) for q in BROW], [0, SY, SZ], "pb", ALL), bulbs([[R4(x * 0.965), R4(SY + (y - 0.45) * 0.84 + 0.445), SZ + 0.09] for x, y in BROW[1:] + BROW[:1]][::-1], "right", "bulbs_warm"), bulbs([[-2.64, SY + 0.07, SZ + 0.09], [2.64, SY + 0.07, SZ + 0.09]], "right", "bulbs_warm"), plate("GIANT WHEEL", 0.46, [0, SY + 0.2, SZ + 0.09], "opal_lit", MID)]
 HX = "(fx + 2.15)"  # half the width of the fenced ground
 grid = lambda long, m="metal": [rails(long, 9, NEAR, m), rails(long, 3, [1, 1], m)]

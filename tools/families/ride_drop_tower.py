@@ -111,7 +111,7 @@ def tower():
     rungs = [["-0.18" if q % 4 in (1, 2) else "0.18", f"sh * {q // 2 / 16}", 0] for q in range(33)]
     out += [rod(0.012, rungs, ["-0.2", "y0 + sh * i", "0.12 - tw / 2"], "steel", sides_=3, count="ns"), bar(0.02, [[0, 0, 0], [0, "ht - y0", 0]], ["(i == 0 ? -0.4 : 0)", "y0", "0.12 - tw / 2"], "galvanised", NEAR, count=2), rod(0.012, [[0, 0, 0], [0, "ht - y0 + 0.4", 0]], ["0.12 * (i - 1.5)", "y0", 0.05], "graphite", sides_=3, count=4)]
     # the socket it stands in, the winch, and what spreads its weight
-    out += [box("tw + 0.62", 0.12, "tw + 0.62", [0, "dk", 0], "trim", MID), box("tw + 0.22", 0.12, "tw + 0.22", [0, "y0 - 0.12", 0], "trim", MID)]
+    out += [box("tw + 0.62", 0.08, "tw + 0.62", [0, "dk", 0], "trim", MID), box("tw + 0.22", 0.12, "tw + 0.22", [0, "y0 - 0.12", 0], "trim", MID)]
     out += ringed(4, "k * 90", "tw / 2", [bar(0.05, [[f"{s} * tw / 2", 0, 0], [0, "y0 - dk - 0.2", 0]], [0, "dk + 0.1", 0], "trim", MID) for s in (-1, 1)])
     out += ringed(4, "k * 90 + 22.5", "0", [box(0.2, 0.24, "rd + 0.75", [0, 0.14, "(rd + 0.75) / 2"], "metal", MID, hide="back"), box(0.6, 0.05, 0.6, [0, 0.1, "rd + 0.6"], "steel", MID), box(0.8, 0.1, 0.26, [0, 0, f"rd + 0.6 + {side} * 0.17"], "pine", MID, count=2), box(0.12, 0.42, 0.12, [0, 0.15, "rd + 0.62"], "trim", NEAR), box(0.24, 0.04, 0.24, [0, 0.57, "rd + 0.62"], "steel", NEAR)])
     return out
