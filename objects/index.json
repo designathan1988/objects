@@ -2322,6 +2322,23 @@
    "aloft": true
   },
   {
+   "id": "niche_statue",
+   "name": {
+    "pt": "Nicho com estátua",
+    "en": "Niche with a figure"
+   },
+   "group": "build.facade",
+   "place": "facade",
+   "path": "objects/objects/build/niche_statue.json",
+   "picture": "objects/pictures/niche_statue.png",
+   "most": [
+    66000,
+    12500,
+    2300
+   ],
+   "aloft": true
+  },
+  {
    "id": "parapet",
    "name": {
     "pt": "Platibanda",
@@ -2386,6 +2403,40 @@
     8000,
     2400,
     500
+   ],
+   "aloft": true
+  },
+  {
+   "id": "porte_cochere",
+   "name": {
+    "pt": "Entrada coberta para veículos",
+    "en": "Porte-cochere"
+   },
+   "group": "build.facade",
+   "place": "facade",
+   "path": "objects/objects/build/porte_cochere.json",
+   "picture": "objects/pictures/porte_cochere.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "aloft": true
+  },
+  {
+   "id": "portico",
+   "name": {
+    "pt": "Pórtico de templo com frontão, até 20 m",
+    "en": "Temple portico"
+   },
+   "group": "build.facade",
+   "place": "facade",
+   "path": "objects/objects/build/portico.json",
+   "picture": "objects/pictures/portico.png",
+   "most": [
+    48000,
+    12000,
+    2000
    ],
    "aloft": true
   },
@@ -2505,6 +2556,23 @@
     8000,
     2400,
     500
+   ],
+   "aloft": true
+  },
+  {
+   "id": "verandah",
+   "name": {
+    "pt": "Varanda corrida ou alpendre",
+    "en": "Verandah"
+   },
+   "group": "build.facade",
+   "place": "facade",
+   "path": "objects/objects/build/verandah.json",
+   "picture": "objects/pictures/verandah.png",
+   "most": [
+    24000,
+    6000,
+    900
    ],
    "aloft": true
   },
