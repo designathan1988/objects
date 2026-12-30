@@ -2,15 +2,15 @@
 import * as THREE from 'three';
 import { Stage } from './stage.js';
 import { Materials } from './materials.js';
-import { Library, ObjectView, defaults } from './view.js';
+import { Library, ObjectView, defaults, pierce } from './view.js';
 import { World } from './world.js';
 
 const ROOT = new URL('../../', import.meta.url), json = async path => (await fetch(new URL(path, ROOT))).json();
 const stage = new Stage(document.getElementById('view'), { headless: true }); await stage.load();
 const materials = new Materials(await json('objects/materials.json'), new URL('objects/', ROOT)); await materials.first; const library = new Library(materials, await json('objects/index.json'), ROOT), used = [];
 const clear = () => { while (used.length) { const v = used.pop(); if (v.release) v.release(); else v.removeFromParent() } };
-async function place(id, values = {}, { seed = 1, x = 0, z = 0, turn = 0, open = {}, on = false, path = null, level = 0 } = {}) {
-  const recipe = await library.recipe(id), v = new ObjectView(library); v.level = level; v.shares = { ...open }; v.on = on; v.setup(recipe, { ...defaults(recipe), ...values }, seed, path); v.group.position.set(x, 0, z); v.group.rotation.y = turn * Math.PI / 180; stage.scene.add(v.group); used.push(v); return v;
+async function place(id, values = {}, { seed = 1, x = 0, y = 0, z = 0, turn = 0, open = {}, on = false, path = null, level = 0, bites = [] } = {}) {
+  const recipe = await library.recipe(id), v = new ObjectView(library); v.level = level; v.shares = { ...open }; v.on = on; v.bites = bites; v.setup(recipe, { ...defaults(recipe), ...values }, seed, path); v.group.position.set(x, y, z); v.group.rotation.y = turn * Math.PI / 180; stage.scene.add(v.group); used.push(v); return v;
 }
 /** A floor that fades into the backdrop. */
 function floor(colour = 0xb5b8b7, radius = 14) {
@@ -48,7 +48,7 @@ window.photographer = {
   },
   /** Many in one picture: [{ id, values, x, z, turn, ... }]. */
   async group(list, o = {}) {
-    clear(); stage.size(o.width ?? 1920, o.height ?? 1080); stage.mood(o.mood ?? 'studio'); stage.clear = false; const views = []; for (const q of list) views.push(await place(q.id, q.values, q)); floor(undefined, o.floor ?? 30); await materials.ready(); const [low, high] = reach(views); frame(low, high, o);
+    clear(); stage.size(o.width ?? 1920, o.height ?? 1080); stage.mood(o.mood ?? 'studio'); stage.clear = false; const views = []; for (const q of list) views.push(await place(q.id, q.values, q)); list.forEach((q, k) => { const mine = list.map((o, n) => ({ ...o, view: views[n] })).filter(o => o.into === k); if (mine.length) pierce(views[k], mine) }); floor(undefined, o.floor ?? 30); await materials.ready(); const [low, high] = reach(views); frame(low, high, o);
     stage.focus.center.set((low[0] + high[0]) / 2, (low[1] + high[1]) / 2, (low[2] + high[2]) / 2); stage.focus.radius = Math.hypot(high[0] - low[0], high[1] - low[1], high[2] - low[2]) / 2 * 1.1; return { url: shoot(o.samples ?? 64, 'image/png'), triangles: views.map(v => v.model.triangles) };
   },
   /** One of the four places, as the page opens it. */

@@ -3,7 +3,7 @@
   {
    "id": "build.walls",
    "name": "Paredes",
-   "total": 40
+   "total": 41
   },
   {
    "id": "build.doors",
@@ -13,7 +13,7 @@
   {
    "id": "build.windows",
    "name": "Janelas",
-   "total": 33
+   "total": 34
   },
   {
    "id": "build.facade",
@@ -33,7 +33,7 @@
   {
    "id": "build.guards",
    "name": "Guarda-corpos",
-   "total": 8
+   "total": 9
   },
   {
    "id": "build.roofs",
@@ -593,6 +593,22 @@
    "place": "run",
    "path": "objects/objects/build/wall_bamboo.json",
    "picture": "objects/pictures/wall_bamboo.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
+   "id": "wall_battered",
+   "name": {
+    "pt": "Muro inclinado",
+    "en": "Leaning wall"
+   },
+   "group": "build.walls",
+   "place": "run",
+   "path": "objects/objects/build/wall_battered.json",
+   "picture": "objects/pictures/wall_battered.png",
    "most": [
     24000,
     6000,
@@ -1445,6 +1461,22 @@
     4000,
     1000,
     200
+   ]
+  },
+  {
+   "id": "gun_embrasure",
+   "name": {
+    "pt": "Canhoneira",
+    "en": "Gun embrasure"
+   },
+   "group": "build.windows",
+   "place": "opening",
+   "path": "objects/objects/build/gun_embrasure.json",
+   "picture": "objects/pictures/gun_embrasure.png",
+   "most": [
+    24000,
+    6000,
+    900
    ]
   },
   {
@@ -3445,6 +3477,22 @@
     8000,
     2400,
     500
+   ]
+  },
+  {
+   "id": "battlements",
+   "name": {
+    "pt": "Ameias",
+    "en": "Battlements"
+   },
+   "group": "build.guards",
+   "place": "run",
+   "path": "objects/objects/build/battlements.json",
+   "picture": "objects/pictures/battlements.png",
+   "most": [
+    24000,
+    6000,
+    900
    ]
   },
   {

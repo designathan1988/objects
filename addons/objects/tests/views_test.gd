@@ -18,6 +18,7 @@ func run(ids: Array[StringName]) -> void:
 	_shared()
 	_crowded()
 	_run()
+	_pierced()
 	var handles: int = 0
 	var opened: int = 0
 	var count: PackedInt64Array = PackedInt64Array([0, 0, 0])
@@ -39,7 +40,7 @@ func run(ids: Array[StringName]) -> void:
 			if _library.model_count() != 0:
 				_report.wrong("%s: %d models left after release" % [id, _library.model_count()])
 			view.queue_free()
-		await _tree.process_frame
+		await _tree.create_timer(_library.rest_s + 0.2).timeout # what waits for a hand to rest has given up by then
 		await _tree.process_frame
 		count[turn] = int(Performance.get_monitor(Performance.OBJECT_COUNT))
 	if count[2] > count[1]:
@@ -172,3 +173,25 @@ func _run() -> void:
 	for k: int in 3:
 		if told[k] != want[k]:
 			_report.wrong("a run is cut into %s, not %s" % [told[k], want[k]])
+
+
+## An opening in a wall that was drawn: the wall gives way, tells how thick it is there, and the opening stands in the hole.
+func _pierced() -> void:
+	if _library.recipe(&"wall_battered") == null or _library.recipe(&"gun_embrasure") == null:
+		return
+	var wall: ObjectView = ObjectView.new()
+	var gun: ObjectView = ObjectView.new()
+	_tree.root.add_child(wall)
+	_tree.root.add_child(gun)
+	wall.path = PackedVector2Array([Vector2(-4.0, 3.0), Vector2(4.0, 3.0), Vector2(4.0, -3.0)])
+	wall.setup(_library, &"wall_battered", {&"h": 5.0, &"t": 1.0, &"front_lean": 0.1, &"cordon": 0.0}, 1)
+	gun.setup(_library, &"gun_embrasure", {&"w": 1.2, &"h": 0.8, &"sill": 1.0}, 1)
+	ObjectRun.pierce(wall, [ObjectRun.Opening.new(gun, 11.0)])
+	var deep: float = gun.chosen()[&"wall"]
+	if absf(deep - 1.32) > 0.002: # a metre at the head, and a tenth of the 3.20 m between that and the top of the hole
+		_report.wrong("a leaning wall is %.3f m thick over the hole, not 1.32" % deep)
+	if gun.position.distance_to(Vector3(4.16, 1.0, 0.0)) > 0.002 or absf(angle_difference(gun.rotation.y, PI / 2.0)) > 0.001:
+		_report.wrong("the opening stands at %s, turned %.1f degrees, not in the middle of its wall" % [gun.position, rad_to_deg(gun.rotation.y)])
+	for view: ObjectView in [wall, gun]:
+		view.release()
+		view.free()

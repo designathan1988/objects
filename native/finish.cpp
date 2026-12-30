@@ -341,6 +341,7 @@ class Finisher::Work {
     std::vector<Span> spans;
     Wear wear;
     double size = 0;
+    V3 lo{}, hi{};
     bool as_is = false, many = false;
     Body body;
   };
@@ -438,6 +439,8 @@ class Finisher::Work {
           }
       }
       j.size = j.as_is ? 0 : length({hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]});
+      j.lo = lo;
+      j.hi = hi;
     }
     // open pieces of old materials that move together are one body: wall and roof break together, whatever each is made of
     std::vector<std::pair<std::string, std::size_t>> bodies;
@@ -461,6 +464,10 @@ class Finisher::Work {
       all.wear.uneven = std::max(all.wear.uneven, j.wear.uneven);
       all.spans.push_back(j.spans[0]);
       all.size = std::max(all.size, j.size);
+      for (std::size_t k = 0; k < 3; ++k) {
+        all.lo[k] = std::min(all.lo[k], j.lo[k]);
+        all.hi[k] = std::max(all.hi[k], j.hi[k]);
+      }
       all.many = true;
       gone[n] = 1;
     }
@@ -1067,7 +1074,8 @@ class Finisher::Work {
           g.least = thin;
         }
         const double great = std::clamp(j.size / 4.5, 1.0, 3.2);  // what breaks off a great body is greater: here a third of its edges is gone, there they stand
-        round_off(g, {g.wide, j.wear.chip * great, 1.1 / great, old});
+        const double across = std::min({j.hi[0] - j.lo[0], j.hi[1] - j.lo[1], j.hi[2] - j.lo[2]}), slight = std::clamp(across / 0.8, 0.25, 1.0);  // a thin body loses little pieces
+        round_off(g, {g.wide, j.wear.chip * great * slight, 1.1 / great, old});
         if (static_cast<double>(g.T.size()) - before <= room) break;
         static_cast<Shape_&>(g) = whole;  // too much: coarser, and at last as it was
         g.on_edge.clear();

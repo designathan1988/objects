@@ -4,6 +4,7 @@ import { build, details, bounds, settle, turned } from '../../recipe.js';
 import { FIRE } from './fire.js';
 import { mesh, Bucket } from './mesh.js';
 import { finish } from './wear.js';
+import { assemble } from './run.js';
 
 const RAD = Math.PI / 180, HEAD = 2.1, UP = new THREE.Vector3(0, 1, 0);
 /** The pieces of a run along `path` ([x, z] in metres): one per straight, one per corner, one per end. Anything else is one piece. */
@@ -24,6 +25,8 @@ class Piece {
   fill(parts, level, each, how = null) { // `how`: the finish of wear.js: what a material is, how many triangles there may be
     const spans = how ? [] : null; mesh(parts, level, each, this.kept, spans); const done = how ? finish(this.kept, spans, { ...how, Bucket, level }) : this.kept; this.show(done);
   }
+  /** A run whose straights, corners and ends are one body, with what is bitten out of it. */
+  whole(places, level, each, how, bites) { const spans = []; assemble(places, level, each, this.kept, spans, bites); this.show(how ? finish(this.kept, spans, { ...how, Bucket, level }) : this.kept) }
   /** Puts triangles on: those of the mesh, or later the finished ones. */
   show(done) {
     const live = new Set(); this.triangles = 0; for (const b of done.values()) this.triangles += b.indices / 3;
@@ -41,14 +44,16 @@ class Piece {
 /** Triangles for one set of values. Kept by `Models` and shared. */
 class Model {
   constructor() { this.pieces = []; this.uses = 0; this.turn = 0; this.seenBy = new Set() }
-  make(recipe, values, seed, path, level, how = null, later = null) {
+  make(recipe, values, seed, path, level, how = null, later = null, bites = []) {
     this.turn++; this.rough = [];
     const list = pieces(recipe, values, seed, path); while (this.pieces.length > list.length) this.pieces.pop().dispose(); while (this.pieces.length < list.length) this.pieces.push(new Piece());
     this.places = list; this.details = details(recipe, values, seed, list[0].extra); const all = m => Object.fromEntries(m.map(q => [q.id, q.of])); this.each = all(this.details.moving); this.triangles = 0; this.partCount = 0; const low = [Infinity, Infinity, Infinity], high = [-Infinity, -Infinity, -Infinity];
-    list.forEach((place, k) => { const parts = build(recipe, values, seed, place.extra, place.which); this.pieces[k].parts = parts; this.partCount += parts.length; place.moving = k && this.details.moving.length ? details(recipe, values, seed, place.extra).moving : this.details.moving; this.pieces[k].fill(parts, level, all(place.moving), how && { ...how, seed, most: k ? Math.max(0, (how.most - this.triangles) / (list.length - k)) : how.most * (list.length > 1 ? 0.7 : 1) }); // each stretch of a run has its own doors, hung where its own length puts them
-      if (later) this.rough.push({ parts, level, each: all(place.moving), seed, grounded: later.grounded, most: k ? later.most * 0.3 / (list.length - 1) : later.most * (list.length > 1 ? 0.7 : 1) });
+    const one = recipe.place === 'run' && !this.details.moving.length, share = one ? Math.min(4, Math.max(1, list.reduce((n, q) => n + (q.which === 'parts' ? q.extra.len : 0), 0) / 10)) : 1; // a run is one body; a long one may have more triangles
+    list.forEach((place, k) => { const parts = build(recipe, values, seed, place.extra, place.which); place.parts = this.pieces[k].parts = parts; this.partCount += parts.length; place.moving = k && this.details.moving.length ? details(recipe, values, seed, place.extra).moving : this.details.moving; if (one) { if (k) this.pieces[k].show(new Map()) } else this.pieces[k].fill(parts, level, all(place.moving), how && { ...how, seed, most: k ? Math.max(0, (how.most - this.triangles) / (list.length - k)) : how.most * (list.length > 1 ? 0.7 : 1) }); // each stretch of a run has its own doors, hung where its own length puts them
+      if (later && !one) this.rough.push({ parts, level, each: all(place.moving), seed, grounded: later.grounded, most: k ? later.most * 0.3 / (list.length - 1) : later.most * (list.length > 1 ? 0.7 : 1) });
       this.triangles += this.pieces[k].triangles;
       if (parts.length) { const [a, b] = bounds(parts), c = Math.cos(place.turn * RAD), s = Math.sin(place.turn * RAD); for (const x of [a[0], b[0]]) for (const z of [a[2], b[2]]) { const X = place.at[0] + x * c + z * s, Z = place.at[1] - x * s + z * c; low[0] = Math.min(low[0], X); high[0] = Math.max(high[0], X); low[2] = Math.min(low[2], Z); high[2] = Math.max(high[2], Z) } low[1] = Math.min(low[1], a[1]); high[1] = Math.max(high[1], b[1]) } });
+    if (one) { const own = bites.map(b => ({ ...b })); this.pieces[0].whole(list, level, {}, how && { ...how, seed, most: how.most * share }, own); this.depths = own; this.triangles = this.pieces[0].triangles; if (later) this.rough.push({ places: list.map(({ which, extra, at, turn, parts }) => ({ which, extra, at, turn, parts })), bites, level, each: {}, seed, grounded: later.grounded, most: later.most * share }) }
     this.bounds = [low, high]; this.halves = this.flat = null;
   }
   /** Whether one part of it lies over nearly all of its ground: a paving, a bed, the rim of a pool. */
@@ -63,12 +68,12 @@ class Model {
 }
 export class Models {
   constructor() { this.made = new Map(); this.how = this.later = () => null; this.rest = () => {} }
-  key(recipe, values, seed, path, level) { return `${recipe.id}|${recipe.version ?? 0}|${JSON.stringify(values)}|${seed}|${path ? JSON.stringify(path) : ''}|${level}` }
-  take(recipe, values, seed, path, level, old) {
-    const key = this.key(recipe, values, seed, path, level); let m = this.made.get(key); if (m && m === old) return m;
+  key(recipe, values, seed, path, level, bites) { return `${bites?.length ? JSON.stringify(bites) : ''}${recipe.id}|${recipe.version ?? 0}|${JSON.stringify(values)}|${seed}|${path ? JSON.stringify(path) : ''}|${level}` }
+  take(recipe, values, seed, path, level, old, bites = []) {
+    const key = this.key(recipe, values, seed, path, level, bites); let m = this.made.get(key); if (m && m === old) return m;
     if (m) { m.uses++; this.drop(old); return m }
     if (old && old.uses === 1) { m = old; this.made.delete(m.key) } else { m = new Model(); m.uses = 1; if (old) this.drop(old) }
-    const later = this.later(recipe, level); try { m.make(recipe, values, seed, path, level, this.how(recipe, level), later) } catch (e) { if (m === old) this.made.set(m.key, m); throw e } m.key = key; this.made.set(key, m); if (later) this.rest(m); return m;
+    const later = this.later(recipe, level); try { m.make(recipe, values, seed, path, level, this.how(recipe, level), later, bites) } catch (e) { if (m === old) this.made.set(m.key, m); throw e } m.key = key; this.made.set(key, m); if (later) this.rest(m); return m;
   }
   drop(m) { if (m && --m.uses === 0) { this.made.delete(m.key); m.dispose() } }
 }
@@ -101,15 +106,30 @@ function fallen(w, share, m) {
   return share >= 1 && !m.apart ? w.whole : t < w.top.time ? find(t) : t < w.top.time + rest ? w.top.far : find(t - rest);
 }
 
+/** What an opening takes out of a wall: its outline, [x, y] from the middle of its foot, anticlockwise. */
+export function hole(cut, y = 0) {
+  const w = cut.w / 2, rise = cut.rise ?? 0, foot = cut.foot ?? 0, bow = (a, b, high, up) => { if (high < 0.002) return []; const half = Math.abs(b - a) / 2, r = (half * half + high * high) / 2 / high, far = Math.asin(Math.min(1, half / r)), wide = high > half ? Math.PI - far : far, out = []; for (let k = 1; k < 12; k++) { const t = -wide + 2 * wide * k / 12; out.push([Math.sign(b - a) * r * Math.sin(t), up * (r * Math.cos(t) - r + high)]) } return out };
+  return [[-w, y + foot], ...bow(-w, w, foot, -1).map(([x, v]) => [x, y + foot + v]), [w, y + foot], [w, y + cut.h - rise], ...bow(w, -w, rise, 1).map(([x, v]) => [x, y + cut.h - rise + v]), [-w, y + cut.h - rise]].filter(([x, v], k, all) => { const q = all[(k + 1) % all.length]; return Math.hypot(q[0] - x, q[1] - v) > 1e-5 });
+}
+/** Openings in a wall that was drawn. `list`: { view, along: how far from the start of the path, y }. The wall gives way to them, each hears how thick the wall is there and stands in its place, turned as the wall is. */
+export function pierce(host, list) {
+  const straights = host.model.places.map((p, k) => ({ p, k })).filter(q => q.p.which === 'parts'); let s = 0; const lie = straights.map(({ p, k }) => { const from = s; s += p.extra.len; return { p, k, from } }), bites = [], whose = [];
+  for (const o of list) { const recipe = o.view.recipe, sill = o.view.host.sill ?? o.view.values.sill ?? recipe.params.find(q => q.id === 'sill')?.default ?? 0, outline = hole(o.view.model.details.cut, (o.y ?? 0) + sill), half = o.view.model.details.cut.w / 2; o.home = lie.find(q => o.along >= q.from - 1e-6 && o.along <= q.from + q.p.extra.len + 1e-6) ?? lie.at(-1);
+    for (const q of lie) { const at = o.along - q.from - q.p.extra.len / 2; if (Math.abs(q.p.turn - o.home.p.turn) > 0.01 || Math.abs(at) - half > q.p.extra.len / 2) continue; bites.push({ straight: q.k, outline: outline.map(([x, y]) => [x + at, y < 0.003 ? -0.5 : y]) }); whose.push(o) } } // down to the ground it is a bite out of the foot
+  host.bites = bites; host.refresh();
+  for (const o of list) { const mine = host.model.depths.filter((_, k) => whose[k] === o), front = Math.min(...mine.map(b => b.front)), back = Math.max(...mine.map(b => b.back)); if (!(front > back)) continue;
+    if (o.view.recipe.params.some(p => p.from === 'host')) { o.view.host = { ...o.view.host, wall: front - back }; o.view.refresh() } const { p, from } = o.home, x = o.along - from - p.extra.len / 2, z = (front + back) / 2, t = p.turn * RAD, c = Math.cos(t), e = Math.sin(t), v = new THREE.Vector3(p.at[0] + x * c + z * e, (o.y ?? 0) + (o.view.host.sill ?? o.view.values.sill ?? 0), p.at[1] - x * e + z * c); host.group.updateMatrixWorld(); o.view.group.position.copy(v.applyMatrix4(host.group.matrixWorld)); o.view.group.rotation.y = host.group.rotation.y + t }
+}
+
 export class ObjectView {
-  constructor(library) { this.library = library; this.group = new THREE.Group(); this.meshes = []; this.shares = {}; this.on = false; this.level = 0; this.path = null; this.host = {}; this.time = 0 }
+  constructor(library) { this.library = library; this.group = new THREE.Group(); this.meshes = []; this.shares = {}; this.on = false; this.level = 0; this.path = null; this.host = {}; this.bites = []; this.time = 0 }
   setup(recipe, values, seed, path = null) { this.recipe = recipe; this.values = { ...values }; this.seed = seed; this.path = path; this.refresh(); return this }
   change(id, value) { this.values[id] = value; this.refresh() }
   /** Values as the recipe takes them: only what differs from its own, plus what the host (a wall) imposes. */
   chosen() { const out = {}; for (const p of this.recipe.params) { const v = this.host[p.id] ?? this.values[p.id]; if (v !== undefined && v !== p.default) out[p.id] = v } return out }
   names() { return settle(this.recipe, this.chosen()).names }
   refresh() {
-    const start = performance.now(); this.model?.seenBy.delete(this); this.model = this.library.models.take(this.recipe, this.chosen(), this.seed, this.path, this.level, this.model); this.model.seenBy.add(this); this.dress(); this.time = performance.now() - start; this.recipe.stamp ??= 0;
+    const start = performance.now(); this.model?.seenBy.delete(this); this.model = this.library.models.take(this.recipe, this.chosen(), this.seed, this.path, this.level, this.model, this.bites); this.model.seenBy.add(this); this.dress(); this.time = performance.now() - start; this.recipe.stamp ??= 0;
   }
   dress() {
     const book = this.library.materials, m = this.model, want = []; this.pivots = {};
@@ -172,7 +192,7 @@ export class Library {
   /** Finishes a model once it has rested, beside the page's own work. */
   refine(m) {
     clearTimeout(m.timer); const turn = m.turn; m.timer = setTimeout(() => {
-      if (m.turn !== turn || !m.uses) return; const book = {}; for (const r of m.rough) for (const p of r.parts) for (const n of [p.material, p.label?.material, ...Object.values(p.faces ?? {})]) if (n) { const e = this.materials.get(n); if (e) book[n.split('#')[0]] = { finish: e.finish, wear: e.wear, weather: !!e.weather, soft: e.soft } }
+      if (m.turn !== turn || !m.uses) return; const book = {}; for (const r of m.rough) for (const p of r.parts ?? r.places.flatMap(q => q.parts)) for (const n of [p.material, p.label?.material, ...Object.values(p.faces ?? {})]) if (n) { const e = this.materials.get(n); if (e) book[n.split('#')[0]] = { finish: e.finish, wear: e.wear, weather: !!e.weather, soft: e.soft } }
       const pieces = m.rough.map(r => ({ ...r, book })), done = list => { if (m.turn !== turn || !m.uses) return; m.triangles = 0; list.forEach((p, k) => { m.pieces[k].show(new Map(p)); m.triangles += m.pieces[k].triangles }); for (const v of m.seenBy) v.dress(); this.refreshed() };
       try { this.worker ??= Object.assign(new Worker(new URL('./refine.js', import.meta.url), { type: 'module' }), { onmessage: ({ data }) => { const back = this.asked.get(data.ask); this.asked.delete(data.ask); if (data.fault) console.error(data.fault); else back?.(data.done) }, onerror: () => { this.worker = null; this.alone = true } }) } catch { this.alone = true }
       if (this.alone) return void import('./refine.js').then(({ refined }) => done(pieces.map(refined))); const ask = this.count = (this.count ?? 0) + 1; this.asked.set(ask, done); this.worker.postMessage({ ask, pieces });

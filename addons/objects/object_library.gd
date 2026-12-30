@@ -52,6 +52,8 @@ class Model extends RefCounted:
 	var hand_ms: float
 	## Counts how often it was made over: a finish that comes too late for it is thrown away.
 	var turn: int = 0
+	## What was taken out of a run for openings, and how thick the wall is round each.
+	var bites: Array[ObjectRun.Bite] = []
 	## Whether its edges, breaks and masks are there.
 	var finished: bool = false
 
@@ -150,7 +152,7 @@ static func level_at(distance: float, size: float = 0.0) -> int:
 ## The meshes for these values, made now or shared with whoever has them. `path`: a run's way, x and z in metres. `old`: what the caller
 ## had until now; it is given back, or made over where nobody else uses it. `meshers`: kept by a caller who will ask again and again.
 ## Null, and an error, where the recipe cannot be worked out: then `old` stays.
-func take(recipe_now: ObjectRecipe, values: Dictionary, object_seed: int, path: PackedVector2Array, level: int, old: Model = null, meshers: Array[ObjectMesher] = []) -> Model:
+func take(recipe_now: ObjectRecipe, values: Dictionary, object_seed: int, path: PackedVector2Array, level: int, old: Model = null, meshers: Array[ObjectMesher] = [], bites: Array[ObjectRun.Bite] = []) -> Model:
 	var settled: ObjectRecipe.Settled = recipe_now.settle(values)
 	if not recipe_now.fault.is_empty():
 		push_error("%s: %s" % [recipe_now.id, recipe_now.fault])
@@ -158,6 +160,8 @@ func take(recipe_now: ObjectRecipe, values: Dictionary, object_seed: int, path: 
 	var key: String = "%s|%d|%s|%s|%s|%d" % [recipe_now.id, recipe_now.get_instance_id(), settled.numbers, settled.materials.values(), path, level]
 	if recipe_now.has_chance: # only then does the seed change anything
 		key += "|%d" % object_seed
+	for b: ObjectRun.Bite in bites:
+		key += "|%d %s" % [b.straight, b.outline]
 	var model: Model = _models.get(key)
 	if model != null:
 		if model != old:
@@ -165,7 +169,7 @@ func take(recipe_now: ObjectRecipe, values: Dictionary, object_seed: int, path: 
 			drop(old)
 		return model
 	var was: bool = old != null and old.uses == 1
-	model = _made(recipe_now, values, object_seed, path, level, old if was else null, meshers)
+	model = _made(recipe_now, values, object_seed, path, level, old if was else null, meshers, bites)
 	if model == null:
 		push_error("%s: %s" % [recipe_now.id, recipe_now.fault])
 		return null
@@ -207,7 +211,7 @@ func uses() -> Dictionary[String, int]:
 	return out
 
 
-func _made(recipe_now: ObjectRecipe, values: Dictionary, object_seed: int, path: PackedVector2Array, level: int, over: Model, meshers: Array[ObjectMesher]) -> Model:
+func _made(recipe_now: ObjectRecipe, values: Dictionary, object_seed: int, path: PackedVector2Array, level: int, over: Model, meshers: Array[ObjectMesher], bites: Array[ObjectRun.Bite]) -> Model:
 	var start: int = Time.get_ticks_usec()
 	var places: Array[ObjectRecipe.Place] = recipe_now.pieces(path)
 	var details: ObjectRecipe.Details = recipe_now.details(values, object_seed, places[0].extra)
@@ -233,7 +237,15 @@ func _made(recipe_now: ObjectRecipe, values: Dictionary, object_seed: int, path:
 	var rough: Array[_Rough] = []
 	var handing: int = 0
 	var last: StringName = &""
-	for k: int in places.size():
+	var one: bool = recipe_now.place == &"run" and details.moving.is_empty() # a run is one body
+	var share: float = 1.0 # and a long one may have more triangles
+	if one:
+		handing = _run_together(places, all, level, meshers, bites, model, spare, rough)
+		var long: float = 0.0
+		for p: ObjectRecipe.Place in places:
+			long += p.extra[&"len"] if p.which == &"parts" else 0.0
+		share = clampf(long / 10.0, 1.0, 4.0)
+	for k: int in 0 if one else places.size():
 		if meshers.size() <= k:
 			meshers.append(ObjectMesher.new())
 		elif places[k].which != last and k > 0:
@@ -264,6 +276,7 @@ func _made(recipe_now: ObjectRecipe, values: Dictionary, object_seed: int, path:
 	if finishing:
 		var most: Array = _most.get(recipe_now.id, [24000, 6000, 900])
 		_share_out(rough, most, level)
+		rough[0].most = int(rough[0].most * share)
 		var grounded: bool = recipe_now.place in [&"ground", &"run", &"area", &"floor"]
 		if at_once:
 			var done: Array[Array] = []
@@ -280,6 +293,24 @@ func _made(recipe_now: ObjectRecipe, values: Dictionary, object_seed: int, path:
 	model.hand_ms = handing / 1000.0
 	model.mesh_ms = (Time.get_ticks_usec() - built) / 1000.0 - model.hand_ms
 	return model
+
+
+## The straights, corners and ends of a run put together, with what is bitten out of them. Gives how long the hand-over took.
+func _run_together(places: Array[ObjectRecipe.Place], parts: Array[Array], level: int, meshers: Array[ObjectMesher], bites: Array[ObjectRun.Bite], model: Model, spare: Array[Body], rough: Array[_Rough]) -> int:
+	while meshers.size() < places.size():
+		meshers.append(ObjectMesher.new())
+	for k: int in places.size():
+		meshers[k].forget() # a corner may stand where a straight was
+	var r: _Rough = _Rough.new()
+	r.buckets = ObjectRun.new().join(places, parts, level, meshers, bites, r.spans)
+	r.place = Transform3D(Basis(Vector3.UP, deg_to_rad(places[0].turn)), places[0].at)
+	model.bites = bites
+	var from: int = Time.get_ticks_usec()
+	if finishing:
+		rough.append(r)
+	if not (finishing and at_once):
+		_hand_over(r.buckets, r.place, r.moving, model, spare)
+	return Time.get_ticks_usec() - from
 
 
 ## A run is made of many pieces: its straight takes most of what it may have, its corners and ends the rest.

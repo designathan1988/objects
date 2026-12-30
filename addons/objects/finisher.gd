@@ -95,6 +95,8 @@ class _Job extends RefCounted:
 	var spans: Array[ObjectMesher.Span] = []
 	var wear: Wear
 	var size: float = 0.0
+	var lo: Vector3 = Vector3.ZERO
+	var hi: Vector3 = Vector3.ZERO
 	var as_is: bool = false
 	var many: bool = false
 	var body: _Body = null
@@ -296,6 +298,8 @@ func _sorted_out(buckets: Array[ObjectMesher.Bucket], spans: Array[ObjectMesher.
 				lo = lo.min(p)
 				hi = hi.max(p)
 		j.size = (hi - lo).length()
+		j.lo = lo
+		j.hi = hi
 		# open pieces of old materials that move together are one body: wall and roof break together, whatever each is made of
 		if j.wear.masks and j.spans.size() == 1 and _counted(_gathered(buckets, j.spans)).values().has(1):
 			var b: ObjectMesher.Bucket = buckets[j.spans[0].bucket]
@@ -310,6 +314,8 @@ func _sorted_out(buckets: Array[ObjectMesher.Bucket], spans: Array[ObjectMesher.
 				all.wear = w
 				all.spans.append(j.spans[0])
 				all.size = maxf(all.size, j.size)
+				all.lo = all.lo.min(j.lo)
+				all.hi = all.hi.max(j.hi)
 				all.many = true
 				continue
 			bodies[key] = j
@@ -920,7 +926,9 @@ func _take_edges(by: Array[_Job], buckets: Array[ObjectMesher.Bucket], room: flo
 				_creases(g)
 			g.least = thin
 			var great: float = clampf(j.size / 4.5, 1.0, 3.2) # what breaks off a great body is greater: here a third of its edges is gone, there they stand
-			_round_off(g, j.wear.chip * great, 1.1 / great, old)
+			var across: Vector3 = j.hi - j.lo
+			var slight: float = clampf(minf(across.x, minf(across.y, across.z)) / 0.8, 0.25, 1.0) # a thin body loses little pieces
+			_round_off(g, j.wear.chip * great * slight, 1.1 / great, old)
 			if g.triangles() - before <= room:
 				break
 			g = whole.copy_of() # too much: coarser, and at last as it was

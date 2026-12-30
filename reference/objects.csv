@@ -1370,3 +1370,6 @@ cave_mouth;Boca de caverna;nature.ground;6;ground;measures, count, options, fini
 lava_rock;Rocha vulcânica;nature.ground;6;ground;measures, count, options, finishes;;;;;
 oasis_pool;Oásis;nature.ground;6;ground;measures, count, options, finishes;;;;;
 paratrooper;Paratrooper;city.rides;5;ground;width, length, height, modules, colours;;;;;
+wall_battered;Muro inclinado;build.walls;5;run;height, thickness, lean of each face, plinth, cordon, materials;;;;;
+battlements;Ameias;build.guards;5;run;merlons, gaps, heads, corbels, slits, materials;;;;;
+gun_embrasure;Canhoneira;build.windows;5;opening;measures, steps, splay, hood, shutter, materials;;;;;

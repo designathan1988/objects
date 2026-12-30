@@ -26,6 +26,7 @@ var path: PackedVector2Array = PackedVector2Array()
 var is_lit: bool = false
 
 var _wall: float = 0.0
+var _bites: Array[ObjectRun.Bite] = []
 var _shares: Dictionary[StringName, float] = {}
 var _shown: Array[MeshInstance3D] = []
 var _lamps: Array[Light3D] = []
@@ -67,6 +68,12 @@ func change(param: StringName, value: Variant) -> void:
 ## The way of a run, such as a fence or a gutter: x and z in metres, in the object's own axes. A path that ends where it begins closes.
 func set_path(way: PackedVector2Array) -> void:
 	path = way
+	var _shown_now: bool = _refresh()
+
+
+## What is taken out of a run for openings: see [ObjectRun].
+func set_bites(bites: Array[ObjectRun.Bite]) -> void:
+	_bites = bites
 	var _shown_now: bool = _refresh()
 
 
@@ -253,7 +260,7 @@ func _refresh() -> bool:
 	var kept: Array[ObjectMesher] = _meshers
 	if model == null: # most objects are built once: only one that is changed keeps its forms
 		kept = []
-	var got: ObjectLibrary.Model = library.take(recipe, chosen(), object_seed, path, level, model, kept)
+	var got: ObjectLibrary.Model = library.take(recipe, chosen(), object_seed, path, level, model, kept, _bites)
 	if got == null:
 		return false
 	model = got
