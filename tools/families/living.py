@@ -80,7 +80,7 @@ def vase(at, h=0.2, r=0.055, m="lacquer_terracotta", blooms=("flower_white", "fl
 
 
 def bowl(at, r=0.13, h=0.07, m="ceramic_white", when=None, lv=NEAR):
-    return plainer(lv, lathe([[0, 0], [f"{r} * 0.45", 0], [f"{r} * 0.8", f"{h} * 0.42"], [r, h], [f"{r} - 0.006", h], [f"{r} * 0.76", f"{h} * 0.5"], [0, f"{h} * 0.16"]], at, m, when=when), cyl(f"{r} * 0.55", h, at, m, top=r, when=when))
+    return plainer(lv, lathe([[f"{r} * 0.45", 0], [f"{r} * 0.8", f"{h} * 0.42"], [r, h], [f"{r} - 0.006", h], [f"{r} * 0.76", f"{h} * 0.5"], [0, f"{h} * 0.16"]], at, m, when=when), cyl(f"{r} * 0.55", h, at, m, top=r, when=when))
 
 
 def basket(at, w, d, h, m="wicker_honey", lv=NEAR, count=1, when=None, let=None):

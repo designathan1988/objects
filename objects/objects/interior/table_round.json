@@ -42,7 +42,7 @@
   {"shape": "cyl", "size": ["w * 0.24", "under", "w * 0.24"], "at": [0, 0, 0], "material": "frame", "levels": [2, 2], "when": "base == 3"},
   {"shape": "cyl", "size": [0.09, 0.014, 0.09], "at": [0, "h + 0.0003", 0], "material": "steel", "levels": [0, 0], "when": "centre && w >= 1.1"},
   {"shape": "cyl", "size": ["w * 0.24", 0.018, "w * 0.24"], "at": [0, "h + 0.0145", 0], "round": 0.005, "grain": "z", "moves": "turntable", "material": "top", "levels": [0, 2], "when": "centre && w >= 1.1"},
-  {"shape": "lathe", "points": [[0, 0], ["0.13 * 0.45", 0], ["0.13 * 0.8", "0.06 * 0.42"], [0.13, 0.06], ["0.13 - 0.006", 0.06], ["0.13 * 0.76", "0.06 * 0.5"], [0, "0.06 * 0.16"]], "at": [0.0, "h + 0.033", 0.0], "material": "ceramic_white", "levels": [0, 0], "moves": "turntable", "when": "centre && w >= 1.1"},
+  {"shape": "lathe", "points": [["0.13 * 0.45", 0], ["0.13 * 0.8", "0.06 * 0.42"], [0.13, 0.06], ["0.13 - 0.006", 0.06], ["0.13 * 0.76", "0.06 * 0.5"], [0, "0.06 * 0.16"]], "at": [0.0, "h + 0.033", 0.0], "material": "ceramic_white", "levels": [0, 0], "moves": "turntable", "when": "centre && w >= 1.1"},
   {"shape": "ball", "size": [0.036], "at": ["0.05 * cos(i * 90 + 20)", "h + 0.085", "0.05 * sin(i * 90 + 20)"], "count": 4, "pick": "i", "material": ["safety_green", "plastic_orange", "plastic_red", "plastic_yellow"], "levels": [0, 0], "moves": "turntable", "when": "centre && w >= 1.1"},
   {"shape": "cyl", "size": [0.02, 0.075, 0.016], "at": ["w * 0.19 * cos(i * 24 + 200)", "h + 0.033", "w * 0.19 * sin(i * 24 + 200)"], "count": 2, "pick": "i", "material": ["steel_brushed", "ebony"], "levels": [0, 0], "moves": "turntable", "when": "centre && w >= 1.1"}
  ],
