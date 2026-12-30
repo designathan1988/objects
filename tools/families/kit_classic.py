@@ -3,7 +3,7 @@ import math
 
 from lib import *
 from facade import M, METAL, STONE, X, Y, Z, on, sg
-from columns_world import Kit, figure, order_column, times
+from columns_world import Kit, arms, body, feet, head, order_column, skirt, times
 
 num = lambda v: f"{v:.4f}".rstrip("0").rstrip(".") or "0"
 WOOD = lambda id, pt, en, d, when=None: stuff(id, pt, en, d, "wood paint", when)
@@ -50,6 +50,7 @@ portico["parts"] = flat_list([p for p in portico["parts"] if p != []])
 # ------------------------------------------------------------------ a niche and the figure that stands in it
 arc = lambda r, n, a0=0, a1=180, y="ys": [[f"{r} * {num(math.cos(math.radians(a0 + (a1 - a0) * k / n)))}", f"{y} + {r} * {num(math.sin(math.radians(a0 + (a1 - a0) * k / n)))}"] for k in range(n + 1)]
 fk = Kit("u", "yf", whole=100)
+figure = lambda K, m: [q for level in range(3) for q in skirt(K, m, level, None)] + feet(K, m) + body(K, m) + arms(K, m) + head(K, m)  # at rest, her weight on the right leg
 niche = recipe("niche_statue", "Niche with a figure", M + "niches 0.7 to 1.4 m wide, 2 to 2.6 widths high and half a width deep, figures of 1.2 to 2.4 m on a plinth of 15 to 40 cm, a frame of thin columns under a gable or a small pediment", ["w", "h", "d"],
     [X(1.5, 0.8, 3), Y(3.6, 1.8, 7), Z(0.75, 0.4, 1.5), choice("frame", "Moldura", "Frame", "gable", ("gable", "Gablete gótico", "Gothic gable"), ("pediment", "Frontão clássico", "Classical pediment"), ("plain", "Só a moldura do arco", "Arch moulding alone")), switch("figure", "Figura", "Figure", True), switch("ribs", "Concha na cabeça do nicho", "Shell in the head of the niche", True), STONE("limestone", "Pedra", "Stone", "body"), STONE("marble_aged", "Pedra da figura", "Stone of the figure", "statue", "figure"), stuff("ground", "Fundo do nicho", "Inside of the niche", "limestone_grey", "stone wall paint tile")],
     [# the wall of the niche: a half round, its head a quarter of a ball in ribs
