@@ -154,11 +154,11 @@ def whole(path, text):
 
 
 def rounded_rings(r):
-    """A ring drawn as a tube through eight or twelve points shows its corners from near: it gets the points of the circle between them, two or four times as many. Only a closed path whose turns are all alike is one."""
+    """A ring drawn as a tube through eight or twelve points shows its corners from near: there it gets the points of the circle between them, two or four times as many. Only a closed path of eight sides and more whose turns are all alike is one, and no wider than a metre: a frame may be meant to have eight sides."""
     import math
     sys.path.insert(0, ROOT) if ROOT not in sys.path else None
     import recipe as R
-    rings = [(k, p) for k, p in enumerate(r["parts"]) if p.get("shape") == "tube" and "bend" not in p and 5 <= len(p.get("path") or []) <= 13 and all(len(q) == 3 for q in p["path"])]
+    rings = [(k, p) for k, p in enumerate(r["parts"]) if p.get("shape") == "tube" and "bend" not in p and p.get("levels", [0])[0] == 0 and 9 <= len(p.get("path") or []) <= 13 and all(len(q) == 3 for q in p["path"])]
     if not rings:
         return
     room = {"len": 3, "turn": 0} if r["place"] == "run" else {}
@@ -177,7 +177,7 @@ def rounded_rings(r):
             long_ = [math.hypot(*x) for x in v]
             if math.dist(q[0], q[-1]) > 1e-5 or min(long_) < 1e-6:
                 return False
-            return all(abs(math.degrees(math.acos(max(-1, min(1, sum(x * y for x, y in zip(v[j], v[(j + 1) % n])) / long_[j] / long_[(j + 1) % n])))) - 360 / n) < 1.5 for j in range(n)) and max(long_) < 1.02 * min(long_)
+            return all(abs(math.degrees(math.acos(max(-1, min(1, sum(x * y for x, y in zip(v[j], v[(j + 1) % n])) / long_[j] / long_[(j + 1) % n])))) - 360 / n) < 1.5 for j in range(n)) and max(long_) < 1.02 * min(long_) and 0.2 < sum(long_) < 3.2
         if not paths or n % 2 or not all(regular(q) for q in paths):
             continue
         still = lambda axis, j=n // 2: all(abs(q[0][axis] + q[j][axis]) < 1e-6 for q in paths)  # its middle lies at nought there
@@ -193,7 +193,22 @@ def rounded_rings(r):
                 return f"(({a}) + ({b})) * {far:.5f}" + ("" if still(axis) else f" + (({heart[0]}) + ({heart[1]})) * {near:.5f}")
             path = [q for j in range(n) for q in (path[j], [between(path[j][c], path[j + 1][c], c) for c in range(3)])] + [path[-1]]
             n *= 2
-        p["path"] = path
+        low, high = p["levels"] if "levels" in p else (0, 2)
+        near = {**p, "path": path, "levels": [0, 0]}
+        if not isinstance(near.get("radius", 0), str) and not isinstance(near.get("thick", 0), str) and "points" not in near:  # fewer corners across, twice the points round it: no more triangles than before
+            kind, half = near.get("section", "round"), near.get("radius", 0.01)
+            if kind in ("square", "flat"):
+                other = near.get("thick", half) / 2 if kind == "flat" else half
+                near["points"] = [[-half, -other], [half, -other], [half, other], [-half, other]]
+            elif half < 0.012:
+                near["points"] = [[round(half * math.cos(math.radians(60 * a)), 5), round(half * math.sin(math.radians(60 * a)), 5)] for a in range(6)]
+            if "points" in near:
+                near = {a: b for a, b in near.items() if a not in ("section", "radius", "thick")}
+        if high > 0:
+            r["parts"].append(near)
+            p["levels"] = [1, high]
+        else:
+            r["parts"][k] = near
 
 
 def save(*recipes):
