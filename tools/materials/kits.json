@@ -1,0 +1,4 @@
+{"materials": [
+ ["glaze_leaf", "ceramic", "#3d6b3c", null, 0.22, 0, "tile", ["Esmalte verde", "Green glaze"], {"coat": 0.3}],
+ ["glaze_lemon_deep", "ceramic", "#d6a336", null, 0.22, 0, "tile", ["Esmalte amarelo", "Yellow glaze"], {"coat": 0.3}]
+]}

@@ -2101,6 +2101,57 @@
    "aloft": true
   },
   {
+   "id": "frieze",
+   "name": {
+    "pt": "Friso em relevo",
+    "en": "Carved frieze"
+   },
+   "group": "build.facade",
+   "place": "facade",
+   "path": "objects/objects/build/frieze.json",
+   "picture": "objects/pictures/frieze.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "aloft": true
+  },
+  {
+   "id": "gable_stepped",
+   "name": {
+    "pt": "Empena em degraus ou volutas",
+    "en": "Stepped gable"
+   },
+   "group": "build.facade",
+   "place": "facade",
+   "path": "objects/objects/build/gable_stepped.json",
+   "picture": "objects/pictures/gable_stepped.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "aloft": true
+  },
+  {
+   "id": "gargoyle",
+   "name": {
+    "pt": "Gárgula",
+    "en": "Gargoyle"
+   },
+   "group": "build.facade",
+   "place": "facade",
+   "path": "objects/objects/build/gargoyle.json",
+   "picture": "objects/pictures/gargoyle.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "aloft": true
+  },
+  {
    "id": "glass_skin",
    "name": {
     "pt": "Pele de vidro",
@@ -2186,6 +2237,23 @@
    "aloft": true
   },
   {
+   "id": "medallion",
+   "name": {
+    "pt": "Medalhão, cartela e brasão",
+    "en": "Medallion"
+   },
+   "group": "build.facade",
+   "place": "facade",
+   "path": "objects/objects/build/medallion.json",
+   "picture": "objects/pictures/medallion.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "aloft": true
+  },
+  {
    "id": "parapet",
    "name": {
     "pt": "Platibanda",
@@ -2199,6 +2267,23 @@
     8000,
     2400,
     500
+   ],
+   "aloft": true
+  },
+  {
+   "id": "parapet_tracery",
+   "name": {
+    "pt": "Guarda rendilhada",
+    "en": "Tracery parapet"
+   },
+   "group": "build.facade",
+   "place": "facade",
+   "path": "objects/objects/build/parapet_tracery.json",
+   "picture": "objects/pictures/parapet_tracery.png",
+   "most": [
+    24000,
+    6000,
+    900
    ],
    "aloft": true
   },
@@ -2352,6 +2437,23 @@
     8000,
     2400,
     500
+   ],
+   "aloft": true
+  },
+  {
+   "id": "volute_scroll",
+   "name": {
+    "pt": "Voluta de fachada de igreja",
+    "en": "Church scroll"
+   },
+   "group": "build.facade",
+   "place": "facade",
+   "path": "objects/objects/build/volute_scroll.json",
+   "picture": "objects/pictures/volute_scroll.png",
+   "most": [
+    24000,
+    6000,
+    900
    ],
    "aloft": true
   },
@@ -2750,6 +2852,22 @@
    "place": "structure",
    "path": "objects/objects/build/entablature.json",
    "picture": "objects/pictures/entablature.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
+   "id": "flying_buttress",
+   "name": {
+    "pt": "Arcobotante",
+    "en": "Flying buttress"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/flying_buttress.json",
+   "picture": "objects/pictures/flying_buttress.png",
    "most": [
     24000,
     6000,
@@ -4618,6 +4736,23 @@
     8000,
     2400,
     500
+   ],
+   "aloft": true
+  },
+  {
+   "id": "pinnacle",
+   "name": {
+    "pt": "Pináculo",
+    "en": "Pinnacle"
+   },
+   "group": "build.roof_gear",
+   "place": "roof",
+   "path": "objects/objects/build/pinnacle.json",
+   "picture": "objects/pictures/pinnacle.png",
+   "most": [
+    24000,
+    6000,
+    900
    ],
    "aloft": true
   },

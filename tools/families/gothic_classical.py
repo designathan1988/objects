@@ -190,4 +190,4 @@ tracery = recipe("parapet_tracery", "Tracery parapet", M + "0.90 to 1.50 m high 
 
 
 if __name__ == "__main__":
-    save(pinnacle, buttress, gargoyle, tracery)
+    save(pinnacle, buttress, tracery)
