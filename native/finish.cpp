@@ -1114,7 +1114,30 @@ class Finisher::Work {
   }
 
   // ---- and everything into its bucket
+  /// The room all leaves of the object fill together.
+  void find_crown() {
+    V3 low = {1e9, 1e9, 1e9}, high = {-1e9, -1e9, -1e9};
+    for (const Job& j : jobs_) {
+      if (!j.as_is) continue;
+      for (const Span& s : j.spans) {
+        if (!wears_[s.bucket].crown) continue;
+        const Bucket& a = from_[s.bucket];
+        for (std::size_t i = s.from; i < s.to; ++i)
+          for (std::size_t k = 0; k < 3; ++k) {
+            const double v = a.position.data()[a.index[i] * std::size_t{3} + k];
+            low[k] = std::min(low[k], v);
+            high[k] = std::max(high[k], v);
+          }
+      }
+    }
+    if (high[0] < low[0]) return;
+    for (std::size_t k = 0; k < 3; ++k) {
+      middle_[k] = (low[k] + high[k]) / 2;
+      half_[k] = std::max(0.02, (high[k] - low[k]) / 2);
+    }
+  }
   void set_down() {
+    find_crown();
     const Job* lead = nullptr;
     for (const Job* const j : by_)
       if (j->wear.uneven > 0 && (j->many || j->size > 2)) {
@@ -1297,7 +1320,7 @@ class Finisher::Work {
     for (const Span& s : j.spans) {
       const Bucket& a = from_[s.bucket];
       Bucket& b = made[s.bucket];
-      const bool soft = wears_[s.bucket].soft;
+      const bool soft = wears_[s.bucket].soft, crown = wears_[s.bucket].crown;
       std::uint32_t low = ~0U, high = 0;
       for (std::size_t i = s.from; i < s.to; ++i) {
         low = std::min(low, a.index[i]);
@@ -1310,7 +1333,14 @@ class Finisher::Work {
       float* const n = b.normal.room(many * 3);
       for (std::size_t k = 0; k < many; ++k) {
         const float* const from = a.normal.data() + (low + k) * 3;
-        if (soft) {
+        if (crown) {
+          const float* const p = a.position.data() + (low + k) * 3;
+          const V3 q = {(p[0] - middle_[0]) / half_[0], (p[1] - middle_[1]) / half_[1], (p[2] - middle_[2]) / half_[2]}, out = {q[0] * q[0] * q[0], q[1] * q[1] * q[1], q[2] * q[2] * q[2]};
+          const double side = from[0] * out[0] + from[1] * out[1] + from[2] * out[2] < 0 ? -0.3 : 0.3;
+          const V3 to = {out[0] + from[0] * side, out[1] + 0.3 + from[1] * side, out[2] + from[2] * side};
+          const double l = std::max(1e-9, std::sqrt(to[0] * to[0] + to[1] * to[1] + to[2] * to[2]));
+          for (std::size_t c = 0; c < 3; ++c) n[k * 3 + c] = static_cast<float>(to[c] / l);
+        } else if (soft) {
           const double x = from[0] * 0.3, z = from[2] * 0.3, l = std::sqrt(x * x + 1 + z * z);
           n[k * 3] = static_cast<float>(x / l);
           n[k * 3 + 1] = static_cast<float>(1 / l);
@@ -1325,6 +1355,11 @@ class Finisher::Work {
       std::uint8_t* const m = b.colour.room(many * 4);
       for (std::size_t k = 0; k < many; ++k) {
         m[k * 4] = m[k * 4 + 2] = 255;
+        if (crown) {
+          const float* const p = a.position.data() + (low + k) * 3;
+          const double y = (p[1] - middle_[1]) / half_[1], far = std::max({std::abs((p[0] - middle_[0]) / half_[0]), y > 0 ? y : -0.35 * y, std::abs((p[2] - middle_[2]) / half_[2])}), t = std::clamp((far - 0.3) / 0.65, 0.0, 1.0);
+          m[k * 4] = static_cast<std::uint8_t>(255 * t * t * (3 - 2 * t) * (0.8 + 0.1 * (y + 1)) + 0.5);
+        }
         m[k * 4 + 1] = 0;
         m[k * 4 + 3] = 128;
       }
@@ -1337,6 +1372,7 @@ class Finisher::Work {
 
   std::span<const Bucket> from_;
   std::vector<Wear> wears_;
+  V3 middle_{}, half_{1, 1, 1};  // of the room all leaves of the object fill
   Want want_;
   Rays rays_;
   std::vector<Job> jobs_;

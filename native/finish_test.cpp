@@ -43,6 +43,7 @@ int main(int count, char** words) {
     w.uneven = number(own, "uneven");
     w.masks = m.find("weather") != nullptr;
     w.soft = m.find("soft") != nullptr;
+    w.crown = w.soft && m.find("soft")->text == "crown";
     wears.emplace(m.find("name")->text, w);
   }
   const auto of = [&](std::string_view name) {

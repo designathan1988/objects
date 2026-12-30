@@ -4,6 +4,7 @@ three from foot to tip (name_1, name_2, name_3), so that three cards end to end 
 import os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
+import leaf_photos
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "objects", "textures")
 ONLY = set(sys.argv[1:])
@@ -44,6 +45,7 @@ class Board:
         self.k, self.tall, self.chance = SIZE * K, tall, np.random.default_rng(seed)
         self.tone, self.mask = Image.new("L", (self.k, self.k * tall), 128), Image.new("L", (self.k, self.k * tall), 0)
         self.t, self.m = ImageDraw.Draw(self.tone), ImageDraw.Draw(self.mask)
+        self.which = np.random.default_rng(seed + 900)  # which photograph a leaf is taken from
 
     def px(self, p):
         p = np.asarray(p, float)
@@ -86,6 +88,11 @@ class Board:
 
     def leaf(self, foot, way, long, wide, f=1.0, shape=OVATE, curl=0.0, veins=6, fold=0.2, rib=0.3, steps=14, across=8, shadow=0.45, teeth=0.0):
         """One leaf from `foot`, `way` degrees from upright (right is above 0). `curl` bends it, `fold` is how much its halves differ in light."""
+        kind = {id(OVATE): "ovate" if long > 0.2 or teeth else "small", id(ROUND): "ovate", id(LANCE): "lance", id(PETAL): "petal"}.get(id(shape))
+        if kind and long * self.k > 10:
+            self.photo(kind, foot, way + curl * 0.5, long, wide, f, np.radians(curl) * 0.35, shadow)
+            a = np.radians(way + curl * np.linspace(0, 1, 9))
+            return np.asarray(foot, float) + np.concatenate([[[0, 0]], np.cumsum(np.stack([np.sin(a), np.cos(a)], 1)[1:] * long / 8, 0)])
         s = np.linspace(0, 1, steps + 1) if teeth or steps > 16 else (1 - np.cos(np.pi * np.linspace(0, 1, steps + 1))) / 2  # finer where it rounds
         a = np.radians(way + curl * s)
         step = np.stack([np.sin(a), np.cos(a)], 1)
@@ -98,6 +105,33 @@ class Board:
             return f * (1 - fold * np.sign(t) * (0.35 + side) + vein * np.abs(t) ** 0.3 + rib * np.exp(-(t * wide * self.k / 9) ** 2) - 0.12 * np.abs(t) ** 3 + 0.12 * (u - 0.5))
         self.blade(p, w, w, tone, across, shadow)
         return p
+
+    def photo(self, kind, at, way, long, wide, f, bend=0.0, shadow=0.45, which=None):
+        """A photographed leaf or flower in place of a drawn one; what lies under it is in its shadow."""
+        got = leaf_photos.one(kind, self.which, long * self.k, wide * self.k * 1.1, way, bend, which)
+        if got is None:
+            return
+        light, cover, (fx, fy) = got
+        x, y = self.px([at])[0]
+        ys, xs = np.nonzero(cover > 0.4)
+        if len(xs) and (x - fx + xs.min() < 2 or x - fx + xs.max() > self.tone.width - 3 or y - fy + ys.min() < 2):
+            return  # no leaf is cut off by the rim of its picture
+        off = int(0.008 * self.k)
+        pad = 2 * off
+        x0, y0 = int(x) - fx - pad, int(y) - fy - pad
+        grown = np.pad(cover, pad)
+        X0, Y0, X1, Y1 = max(0, x0), max(0, y0), min(self.tone.width, x0 + grown.shape[1]), min(self.tone.height, y0 + grown.shape[0])
+        if X1 <= X0 or Y1 <= Y0:
+            return
+        part = np.s_[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0]
+        c = lin(np.asarray(self.tone.crop((X0, Y0, X1, Y1)), np.float32) / 255) * 2
+        if shadow:
+            c = c * (1 - min(0.92, shadow + 0.36) * np.asarray(Image.fromarray(np.uint8(np.roll(grown, (off, -off // 2), (0, 1)) * 255)).filter(ImageFilter.GaussianBlur(off * 0.7)), np.float32)[part] / 255)
+        cover, light = grown[part], np.pad(light, pad, mode="edge")[part]
+        lit = 1 + 0.16 * float(np.array([-np.cos(np.radians(way)), np.sin(np.radians(way))]) @ LIGHT) if kind not in leaf_photos.WHOLE else 1
+        self.tone.paste(Image.fromarray(code(c * (1 - cover) + f * lit * light * cover)), (X0, Y0))
+        solid = np.asarray(self.mask.crop((X0, Y0, X1, Y1)), np.float32) / 255
+        self.mask.paste(Image.fromarray(np.uint8((solid + (1 - solid) * cover) * 255 + 0.5)), (X0, Y0))
 
     def stem(self, path, r0, r1, f=0.8, shadow=0.3):
         p = np.asarray(path, float)
@@ -331,11 +365,31 @@ def paddle(seed=10):
 
 def flower(b, at, r, petals, wide, f=1.0, shape=PETAL, spin=0.0, veins=0, heart=0.16, shadow=0.45):
     """A flower seen from the front."""
+    if shape is PETAL and petals == 5 or petals >= 13:
+        b.photo("five" if petals == 5 else "ray", at, spin, 2 * r, 2 * r / 1.1, f, 0, shadow)
+        return
     for k in range(petals):
         way = spin + 360 * k / petals
         b.leaf(at, way, r, r * wide, f * (0.86 + 0.22 * b.chance.random()), shape, (b.chance.random() - 0.5) * 14, veins, 0.10, 0.10, steps=10, across=6, shadow=shadow)
     if heart:
         b.ball(at, r * heart, f * 0.62, 0.3)
+
+
+def tuft(seed=44, many=52):
+    """Grass that stands on one foot: the blades behind dark, those before them light."""
+    b = Board(1, seed)
+    r = b.chance
+    for k in range(many):
+        t, out = k / many, 2 * r.random() - 1
+        b.photo("blade", (out * 0.10, 0), out * 34 + 10 * (r.random() - 0.5), (0.62 + 0.36 * r.random()) * (1 - 0.22 * abs(out)), 0.05 + 0.03 * r.random(), (0.5 + 0.8 * t) * (0.85 + 0.3 * r.random()), out * 0.28 + 0.2 * (r.random() - 0.5), 0.35)
+    return b
+
+
+def single():
+    """One leaf that fills its picture."""
+    b = Board(1, 45)
+    b.photo("ovate", (0, 0.004), 0, 0.985, 0.78, 1.0, 0, 0, which=2)
+    return b
 
 
 def daisy(seed=11):
@@ -353,7 +407,7 @@ def posy(seed=12, many=26):
         t = i / many
         a, far = i * 137.5, 0.37 * np.sqrt(1 - t)  # the middle ones last, on top
         r = 0.12 * (0.85 + 0.3 * b.chance.random())
-        flower(b, (far * np.sin(np.radians(a)), 0.5 + far * np.cos(np.radians(a))), r, 5, 0.95, 0.78 + 0.4 * t, PETAL, b.chance.random() * 72, 0, 0.13)
+        flower(b, (far * np.sin(np.radians(a)), 0.5 + far * np.cos(np.radians(a))), r, 5, 0.95, 0.45 + 0.85 * t * b.chance.random() ** 0.4, PETAL, b.chance.random() * 72, 0, 0.13)
     return b
 
 
@@ -678,6 +732,8 @@ PICTURES = {
     "fern": fern, "tree_fern": tree_fern,
     "bamboo": lambda: twigs(4, 5, 50, 9, 0.30, 0.054, 56, LANCE, 36, 0.84, 0.16),
     "turf": lambda: fan(6, 85, 0.020, 26, 45, 0.94, foot=0.30),
+    "clump": lambda: cushion(41, 360, 0.12, 0.066, low=0.22, high=1.7, reach=0.46), "spray": lambda: twigs(42, 9, 42, 10, 0.145, 0.085, 48, OVATE, high=0.9, f0=0.5, f1=1.35), "vine": lambda: twigs(43, 7, 42, 7, 0.21, 0.17, 48, OVATE, high=0.88, f0=0.5, f1=1.35, teeth=0.01),
+    "tuft": tuft, "leaf": single,
     "arching": lambda: fan(7, 110, 0.013, 38, 105, 1.15, foot=0.07),
     "strap": strap, "banana": banana, "paddle": paddle, "daisy": daisy, "posy": posy, "pompom": pompom,
     "clovers": clovers, "ivy": ivy_mat, "ivy_trail": ivy_trail, "plume": plume, "panicle": panicle, "spines": spines, "lily_pad": lily_pad,

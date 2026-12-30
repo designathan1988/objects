@@ -87,7 +87,7 @@ int main(int count, char** words) {
   std::map<std::string, Wear, std::less<>> wears;
   for (const Json& m : book.find("materials")->items) {
     const Json* const own = m.find("wear");
-    wears.emplace(m.find("name")->text, Wear{own && own->find("round") ? number(own, "round") : Wear::usual_round(m.find("finish") ? m.find("finish")->text : ""), number(own, "chip"), number(own, "uneven"), m.find("weather") != nullptr, m.find("soft") != nullptr});
+    wears.emplace(m.find("name")->text, Wear{own && own->find("round") ? number(own, "round") : Wear::usual_round(m.find("finish") ? m.find("finish")->text : ""), number(own, "chip"), number(own, "uneven"), m.find("weather") != nullptr, m.find("soft") != nullptr, m.find("soft") && m.find("soft")->text == "crown"});
   }
   Recipe wall;
   if (Recipe::read(text_of(root / "objects/objects/build/wall_battered.json"), wall)) return 1;

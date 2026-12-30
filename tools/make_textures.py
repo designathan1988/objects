@@ -323,10 +323,6 @@ def foliage(name, size, draws, long, wide):
 
 
 foliage("foliage", 1024, 1500, 0.075, 0.044)
-clump("clump", 512, 430, 0.085, 0.05, (0.45, 1.75))
-sprays("spray", 512, 90, 0.085, 0.15, (0.55, 1.35), 1.9)
-sprays("vine", 512, 46, 0.17, 0.2, (0.6, 1.3), 2.2)
-sprays("tuft", 256, 46, 0.035, 0.98, (0.55, 1.35), 0.9, narrow=True)
 
 S = 256  # the edges of a book's pages
 line = np.repeat(rng.normal(0, 1, (S, 1)), S, 1) * 0.10 + band(S, 2, 6, 6) * 0.02
@@ -366,7 +362,6 @@ def sky(name, out, most, gain):
 
 if ONLY:
     sys.exit()
-leaf("leaf")
 os.makedirs(os.path.join(ROOT, "studio", "skies"), exist_ok=True)
 sky("kloofendal_48d_partly_cloudy_puresky", "day", 6.0, 2.6)
 # the night: deep blue above, a town's glow along the horizon, a dark ground

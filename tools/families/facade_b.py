@@ -89,8 +89,10 @@ PETALS = [[f"fs * {r * math.cos(math.radians(a)):.3f}", f"fs * {r * math.sin(mat
 
 
 def flowers(many, let, at, turn, m="flower"):
-    """Flowers of five petals, each with its heart. `let` gives `fs`, the radius of the flower."""
-    return [prism(0.004, PETALS, at, m, NEAR, count=many, let=let, turn=turn), box("fs * 0.5", "fs * 0.5", 0.012, [at[0], f"{at[1]} - fs * 0.25", at[2]], "label_gold", NEAR, count=many, let=let, turn=turn)]
+    """Heads of many small flowers, as geraniums and verbenas carry them: a picture, and a smaller one that fills its middle. `let` gives `fs`, the radius of a head."""
+    lean = lambda x, y: [f"({turn[0]}) + ({x})", f"({turn[1]}) + ({y})", turn[2]]
+    head = lambda x, y, big: card_("posy", m, f"fs * {big}", f"fs * {big}", many, let, [at[0], f"({at[1]}) - fs * {big / 2}", at[2]], lean(x, y), NEAR)
+    return [head(0, 0, 2.2), head(-9, 8, 1.7)]
 
 
 planted = lambda tufts: {**tufts, "picture": "clump", "size": ["cw * 0.48", "cw * 0.42"], "at": [tufts["at"][0], f"{tufts['at'][1]} - cw * 0.26", f"{tufts['at'][2]} + 0.012"], "turn": [-4, 0, 0], "material": ["leaf1", "leaf2"], "levels": NEAR}  # leaves before the foot of each tuft, which is cut straight
@@ -111,8 +113,8 @@ garden = recipe("green_wall", "Green wall", M + "module of 40 to 60 cm, 8 to 15 
      box(0.02, "h - 0.1", "fz + d / 2", [f"{sg} * (w / 2 - 0.01)", 0.1, "(fz - d / 2) / 2"], "metal", ALL, count=2, round=0.003, grain="y"), box("w - 0.04", 0.02, "fz + d / 2", [0, "h - 0.021", "(fz - d / 2) / 2"], "metal", ALL, round=0.003, hide="left right"),
      profile([["-d / 2", 0], ["fz + 0.02", 0], ["fz + 0.03", 0.09], ["fz + 0.026", 0.09], ["fz + 0.016", 0.006], ["-d / 2 + 0.004", 0.006], ["-d / 2 + 0.004", 0.09], ["-d / 2", 0.09]], "w", [0, 0, 0], "metal", ALL),
      card_("clump", ["leaf2", "leaf1"], "cs * 1.2", "cs * 1.2", "round(many * 0.24)", dict(a="360 * rand(i * 5 + 903)"), ["-w / 2 + cs * 0.55 + (w - cs * 1.1) * rand(i * 5 + 900) + cs * 0.6 * sin(a)", "0.05 + cs * 0.55 + (h - 0.05 - cs * 1.1) * rand(i * 5 + 901) - cs * 0.6 * cos(a)", "fz + 0.03 + 0.03 * rand(i * 5 + 904)"], [-3, 0, "a"], NEAR, pick="rand(i * 5 + 905) < 0.8 ? 0 : 1"),
-     sprig("clump", 0, ["leaf1", "leaf_hedge"], 1.0, 0.85, 0.8, 24, 90, 0.05), sprig("leaf", 1, ["leaf2", "leaf_hedge"], 2.1, 0.4, 0.48, 26, 150, 0.05), tufts := sprig("tuft", 2, ["leaf_lime", "leaf_hedge"], 1.1, 0.95, 0.85, 16, 80, 0.045), planted(tufts), sprig("leaf", 3, ["leaf3", "leaf2"], 2.1, 0.36, 0.42, 26, 150, 0.05),
-     flowers("round(bloom * 24)", dict(fs="0.034 + 0.018 * rand(i + 300)", px="-w / 2 + 0.12 + (w - 0.24) * rand(i * 9 + 304)", py="0.2 + (h - 0.35) * rand(i * 9 + 303)"), ["px", "py", "d / 2 - 0.012"], ["-15 + 20 * rand(i + 340)", "(rand(i + 320) - 0.5) * 60", "360 * rand(i)"]),
+     sprig("clump", 0, ["leaf1", "leaf_hedge"], 1.0, 0.85, 0.8, 24, 90, 0.05), sprig("wild_fern", 1, ["growth", "growth"], 1.3, 1.25, 1.1, 30, 60, 0.03), sprig("wild_bramble_1", 1, ["growth", "growth"], 0.4, 1.1, 0.9, 20, 40, 0.03), tufts := sprig("tuft", 2, ["leaf_lime", "leaf_hedge"], 1.1, 0.95, 0.85, 16, 80, 0.045), planted(tufts), sprig("spray", 3, ["leaf3", "leaf2"], 1.1, 0.62, 0.78, 24, 70, 0.05),
+     flowers("round(bloom * 24)", dict(fs="0.05 + 0.024 * rand(i + 300)", px="-w / 2 + 0.12 + (w - 0.24) * rand(i * 9 + 304)", py="0.2 + (h - 0.35) * rand(i * 9 + 303)"), ["px", "py", "d / 2 - 0.012"], ["-15 + 20 * rand(i + 340)", "(rand(i + 320) - 0.5) * 60", "360 * rand(i)"]),
      tube(0.01, [["-w / 2 + 0.05", "h + 0.012", "fz - 0.02"], ["w / 2 + 0.018", "h + 0.012", "fz - 0.02"], ["w / 2 + 0.018", "h + 0.012", "-d / 2 + 0.02"], ["w / 2 + 0.018", 0.03, "-d / 2 + 0.02"]], [0, 0, 0], "rubber", MID, when="drip", bend=0.03), box(0.03, 0.026, 0.034, ["-w / 2 + 0.05 + (w - 0.15) * (i + 0.5) / nd", "h - 0.0005", "fz - 0.02"], "lacquer_blue", NEAR, count="drip ? nd : 0", round=0.003), box(0.045, 0.07, 0.045, ["w / 2 + 0.022", "h * 0.45", "-d / 2 + 0.023"], "lacquer_blue", NEAR, when="drip", round=0.004)],
     dict(size_m="max(0.5, sqrt(w * h / 24))", cols="max(1, round((w - 0.05) / size_m))", rows="max(1, round((h - 0.15) / size_m))", mw="(w - 0.05) / cols", mh="(h - 0.152) / rows", bc="max(1, round(w / 0.8))", br="max(1, round(h / 0.75))", fz="d / 2 - 0.13", many="round(dense * clamp(w * h * 62, 70, 218))", cs="min(clamp(2.7 * sqrt(w * h / (many + 20)), 0.28, 0.75), w * 0.35)", nd="max(2, min(24, round(w / 0.4)))"),
     mount=0.3, over="0.1 + cs * 0.65", anchors=[anchor("water", "water", ["w / 2", "h * 0.45", "-d / 2 + 0.05"], 90)], facts=[fact("plants", "Mudas", "Plants", "round(w * h * 30)"), fact("area", "Área verde", "Green area", "w * h", "m2")])
@@ -130,12 +132,13 @@ flower_box = recipe("flower_box", "Window box", M + "planter of 60 cm to 1.20 m 
      puff("w - 0.07", "tall * (0.6 - 0.4 * max(0, tall - 0.28))", "d - gap - 0.06", [0, "hb - 0.03", "gap / 2"], "leaf_deep", ALL, round="max(0.06, min(tall * 0.25, (d - gap) * 0.26))", crown=0.02),
      card_("clump", GREENS, "cz", "cz", "min(190, round(w * 105) + 20)", dict(a="-14 + 170 * rand(i * 7 + 1)", cz="grow * (0.085 + 0.075 * rand(i * 7 + 2))", ry="tall * 0.62 * (0.75 + 0.35 * rand(i * 7 + 3))"), [ALONG.format("rand(i * 7 + 4)"), "hb - 0.012 + ry * max(sin(a), -0.05) - cz * 0.5 * abs(cos(a))", "gap / 2 + ((d - gap) / 2 + 0.012) * cos(a) + cz * 0.5 * sin(a)"], ["-a", "(rand(i * 7 + 5) - 0.5) * 60", "(rand(i * 7 + 6) - 0.5) * 100 * cos(a)"], ALL, pick="sin(a) + 0.5 * rand(i * 7 + 7) < 0.5 ? 1 : rand(i + 71) < 0.3 ? 2 : 0"),
      card_("spray", ["leaf_deep", "leaf"], "ch * 0.8", "ch", "min(40, round(w * 24) + 4)", dict(ch="tall * (0.3 + 0.2 * rand(i * 7 + 101))", zz="rand(i * 7 + 102) * 2 - 1"), [ALONG.format("rand(i * 7 + 103)"), "hb + tall * (0.42 - 0.2 * zz * zz)", "gap / 2 + zz * (d - gap) * 0.36"], ["zz * 30 - 12", "(rand(i * 7 + 104) - 0.5) * 110", "(rand(i * 7 + 105) - 0.5) * 50"], MID),
-     card_("leaf", GREENS, "lw", "lw * 1.2", "min(100, round(w * 70) + 10) + min(0, room)", dict(lw="0.032 + 0.022 * rand(i * 7 + 201)", zz="rand(i * 7 + 202) * 2 - 1", up="rand(i * 7 + 203)"), [ALONG.format("rand(i * 7 + 204)"), "hb + tall * (0.3 + 0.52 * up)", "gap / 2 + zz * (d - gap) * 0.55 * (1 - 0.7 * up) + 0.008"], ["-20 - 50 * rand(i * 7 + 205)", "(rand(i * 7 + 206) - 0.5) * 150", "(rand(i * 7 + 207) - 0.5) * 130"], NEAR, pick="floor(rand(i + 171) * 2.99)"),
-     on("trail", [bar(0.0016, [["sx", "hb + 0.012", "d / 2 - 0.004"], ["sx", "hb + 0.008", "d / 2 + 0.012"], ["sx + bend_", "hb - long", "d / 2 + 0.014"]], [0, 0, 0], "leaf_deep", NEAR, count="ns", let=strand("i")), card_("leaf", GREENS, "lw", "lw * 1.15", "ns * 9", {**strand("floor(i / 9)"), "k": "i % 9", "lw": "(0.05 - 0.0022 * k) * (0.75 + 0.5 * rand(i * 3 + 501))"}, ["sx + bend_ * k / 9 + (k % 2 == 0 ? -1 : 1) * 0.004", "hb + 0.01 - 0.034 * k", "d / 2 + 0.018 + 0.01 * rand(i * 3 + 502)"], ["12 - 40 * rand(i * 3 + 503)", "(rand(i * 3 + 504) - 0.5) * 70", "180 + (k % 2 == 0 ? -1 : 1) * (25 + 35 * rand(i * 3 + 505))"], ALL, when="k * 0.034 < long", pick="rand(i + 571) < 0.35 ? 1 : rand(i + 572) < 0.2 ? 2 : 0")]),
-     flowers("round(bloom * min(44, w * 34 + 8))", dict(fs="0.021 + 0.011 * rand(i + 300)", up="rand(i * 7 + 303)"), [ALONG.format("rand(i * 7 + 304)"), "hb + tall * (0.18 + 0.68 * up)", "gap / 2 + (d - gap) * (0.62 - 0.55 * up * up) + 0.012"], ["-10 - 55 * up", "(rand(i + 320) - 0.5) * 70", "360 * rand(i)"]),
-     box("fs * 1.3", "fs * 1.3", 0.004, [ALONG.format("rand(i * 7 + 304)"), "hb + tall * (0.18 + 0.68 * up) - fs * 0.65", "gap / 2 + (d - gap) * (0.62 - 0.55 * up * up) + 0.012"], "flower", FROM_MID, count="few", let=dict(fs="(0.021 + 0.011 * rand(i + 300)) * clamp(sqrt(afar / max(1, few)), 1, 1.6)", up="rand(i * 7 + 303)"), turn=["-10 - 55 * up", "(rand(i + 320) - 0.5) * 70", "360 * rand(i)"], hide="left right top bottom back")],
+     card_("wild_bramble_1", "growth", "bw_", "tall * (0.95 + 0.25 * rand(i * 7 + 403))", "min(14, round(w * 9) + 2)", dict(bw_="min(w * 0.8, tall * 1.5)", bx_="(w - bw_) * ((i + 0.5) / min(14, round(w * 9) + 2) - 0.5)"), ["bx_", "hb - 0.02", "gap / 2 + (d - gap) * (rand(i * 7 + 401) - 0.5) * 0.7"], ["8 * (rand(i * 7 + 402) - 0.5)", "50 * (rand(i * 7 + 404) - 0.5) + (i % 2) * 180", 0], MID),
+     card_("vine", GREENS, "lw", "lw * 1.1", "min(24, round(w * 16) + 3) + min(0, room)", dict(lw="0.085 + 0.05 * rand(i * 7 + 201)", zz="rand(i * 7 + 202) * 2 - 1", up="rand(i * 7 + 203)"), [ALONG.format("rand(i * 7 + 204)"), "hb + tall * (0.12 + 0.5 * up)", "gap / 2 + zz * (d - gap) * 0.55 * (1 - 0.7 * up) + 0.008"], ["-8 - 34 * rand(i * 7 + 205)", "(rand(i * 7 + 206) - 0.5) * 120", "(rand(i * 7 + 207) - 0.5) * 60"], NEAR, pick="floor(rand(i + 171) * 2.99)"),
+     on("trail", [card_("ivy_trail", GREENS, "long * 0.62 + 0.05", "long + 0.07", "ns * 2", {**strand("floor(i / 2)"), "k": "i % 2"}, ["sx + (k - 0.5) * 0.02", "hb + 0.03", "d / 2 + 0.012 + 0.02 * k"], ["-5 + 9 * k", "(rand(i * 3 + 504) - 0.5) * 60", 180], ALL, pick="rand(i + 571) < 0.35 ? 1 : rand(i + 572) < 0.2 ? 2 : 0")]),
+     flowers("round(bloom * min(46, w * 34 + 8))", dict(fs="0.026 + 0.012 * rand(i + 300)", up="rand(i * 7 + 303)"), [ALONG.format("rand(i * 7 + 304)"), "hb + tall * (0.18 + 0.68 * up)", "gap / 2 + (d - gap) * (0.62 - 0.55 * up * up) + 0.012"], ["-10 - 55 * up", "(rand(i + 320) - 0.5) * 70", "360 * rand(i)"]),
+     box("fs * 1.3", "fs * 1.3", 0.004, [ALONG.format("rand(i * 7 + 304)"), "hb + tall * (0.18 + 0.68 * up) - fs * 0.65", "gap / 2 + (d - gap) * (0.62 - 0.55 * up * up) + 0.012"], "flower", FROM_MID, count="few", let=dict(fs="(0.026 + 0.012 * rand(i + 300)) * clamp(sqrt(afar / max(1, few)), 1, 1.6)", up="rand(i * 7 + 303)"), turn=["-10 - 55 * up", "(rand(i + 320) - 0.5) * 70", "360 * rand(i)"], hide="left right top bottom back")],
     dict(gap="0.02", low="clamp(d * 0.9, 0.16, 0.34)", nk="max(2, round(w / 0.8) + 1)", pr="min((d - gap) / 2 - 0.012, hb * 0.56)", np="max(1, floor((w - 0.06) / (2 * pr + 0.012)))", nv="max(3, min(24, round(w / 0.07)))", ns="min(14, round(w * 8) + 1)", grow="clamp(sqrt(w * (d + tall) / 0.6), 1, min(1.8, 1 + tall * 3))",
-         room="floor(577 - min(190, w * 105 + 20) - min(40, w * 24 + 4) - min(100, w * 70 + 10) - (trail ? ns * (1 + min(9, ceil(25 * (hb + low * 0.35)))) : 0) - 2 * bloom * min(44, w * 34 + 8) - (form == 2 ? 2 * (nv + np) - 11 : 0) - 5 * nk)", afar="min(26, bloom * min(44, w * 34 + 8))", few="clamp(room, 0, afar)"),  # 600 parts in all: a long box has fewer small leaves near, and from afar fewer flowers, and larger
+         room="floor(577 - min(190, w * 105 + 20) - min(40, w * 24 + 4) - min(24, w * 16 + 3) - min(14, w * 9 + 2) - (trail ? ns * 2 : 0) - 2 * bloom * min(46, w * 34 + 8) - (form == 2 ? 2 * (nv + np) - 11 : 0) - 5 * nk)", afar="min(26, bloom * min(46, w * 34 + 8))", few="clamp(room, 0, afar)"),  # 600 parts in all: a long box has fewer small leaves near, and from afar fewer flowers, and larger
     below="low + 0.02", mount=0.9, over="0.06 + tall * 0.6", facts=[fact("litres", "Terra", "Soil", "w * hb * d * 800", "L")])
 
 # ------------------------------------------------------------------ signs
@@ -143,9 +146,29 @@ WIDTHS = [wide_of(b) + 0.14 for _, b in WORDS]
 WIDE = " : ".join(f"text == {k} ? {v:.3f}" for k, v in enumerate(WIDTHS[:-1])) + f" : {WIDTHS[-1]:.3f}"
 
 
+def eased(line, reach=0.3):
+    """A stroke that turns little by little is a curve: each such corner is cut in two. A corner of more than 65 degrees stays one."""
+    shut = line[0] == line[-1] and len(line) > 3
+    ring, out = line[:-1] if shut else line, []
+    for k, q in enumerate(ring):
+        if not shut and k in (0, len(ring) - 1):
+            out.append(q)
+            continue
+        a, b = ring[k - 1], ring[(k + 1) % len(ring)]
+        u, v = [q[0] - a[0], q[1] - a[1]], [b[0] - q[0], b[1] - q[1]]
+        lu, lv_ = math.hypot(*u), math.hypot(*v)
+        turn = math.degrees(math.acos(max(-1, min(1, (u[0] * v[0] + u[1] * v[1]) / max(1e-9, lu * lv_)))))
+        if not 12 < turn < 65:
+            out.append(q)
+            continue
+        cu, cv = min(reach, 0.16 / lu), min(reach, 0.16 / lv_)
+        out += [[round(q[0] - u[0] * cu, 4), round(q[1] - u[1] * cu, 4)], [round(q[0] + v[0] * cv, 4), round(q[1] + v[1] * cv, 4)]]
+    return out + [out[0]] if shut else out
+
+
 def strokes(lines, x, cap, at, m, r, lv=MID, **k):
     """Square strokes of one letter or digit whose left edge is `x` caps from `at`."""
-    return [tube(f"{cap} * {r}", [[f"{cap} * {x + p[0]:.4f}", f"{cap} * {p[1]}", 0] for p in line], at, m, lv, section="square", **k) for line in lines]
+    return [tube(f"{cap} * {r}", [[f"{cap} * {x + p[0]:.4f}", f"{cap} * {p[1]}", 0] for p in eased(line)], at, m, lv, section="square", **k) for line in lines]
 
 
 def written(cap, at, m, r=0.058, lv=ALL, when="1"):

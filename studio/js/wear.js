@@ -253,9 +253,9 @@ export function finish(kept, spans, { book, most = Infinity, seed = 1, grounded 
   // then broad old faces, with what room there is: so fine that it just fills it
   const broad = by.filter(j => j.g && (j.f.uneven > 0 || (masks && j.f.masks))); let area = 0; const o = [0, 0, 0]; for (const j of broad) { j.area = 0; for (let t = 0; t < j.g.T.length / 3; t++) j.area += faceNormal(j.g, t, o); area += j.area }
   if (area > 0 && room > 60 && level < 2) { const cell = Math.max(level ? 0.5 : 0.09, Math.sqrt(4.6 * area / room)); for (const j of broad) { const now = j.g.T.length / 3, c = Math.min(Math.max(cell, Math.min(level ? 0.9 : 0.35, j.size / 24)), 1.4), /* no finer than the eye asks of so great a body: the game shows thousands at once */ n = Math.min(6, Math.ceil(Math.log2(Math.max(1, j.size / c))) + 1), share = Math.max(0, room) * Math.max(j.area / area, 0.02) * 1.25; relax(j.g, 5); split(j.g, () => c, n, now + Math.min(share, room)); relax(j.g, 3); room -= j.g.T.length / 3 - now } }
-  const lead = by.find(j => j.g && j.f.uneven > 0 && (j.many || j.size > 2)), made = new Map();
+  const crown = crownOf(jobs, book), lead = by.find(j => j.g && j.f.uneven > 0 && (j.many || j.size > 2)), made = new Map();
   for (const j of jobs) {
-    if (!j.g) { copy(made, j.s, Bucket, !!book(j.s.spans[0]?.key.split('|')[0])?.soft); continue } const { P, T, C, own } = j.g, f = j.f, n = T.length / 3, many = P.length / 3, edge = j.g.onEdge, mine = j.g.carried ? 0.5 : hash3(j.s.part * 7 + 1, j.s.copy + 3, seed);
+    if (!j.g) { copy(made, j.s, Bucket, book(j.s.spans[0]?.key.split('|')[0])?.soft, crown); continue } const { P, T, C, own } = j.g, f = j.f, n = T.length / 3, many = P.length / 3, edge = j.g.onEdge, mine = j.g.carried ? 0.5 : hash3(j.s.part * 7 + 1, j.s.copy + 3, seed);
     const shift = (x, y, z, to) => bend(f.uneven * scale, x, y, z, to), still = f.uneven > 0 && level < 2 ? P.slice() : P;
     if (f.uneven > 0 && level < 2) { const to = [0, 0, 0]; for (let i = 0; i < many; i++) { if (grounded && P[i * 3 + 1] < 0.004) continue; shift(P[i * 3], P[i * 3 + 1], P[i * 3 + 2], to); P[i * 3] += to[0]; P[i * 3 + 1] += to[1]; P[i * 3 + 2] += to[2] } }
     if (!f.uneven && lead && j.size < 4 && level < 2) { const c = [0, 0, 0], to = [0, 0, 0]; for (let i = 0; i < many; i++) for (let k = 0; k < 3; k++) c[k] += P[i * 3 + k] / many; bend(lead.f.uneven * scale, ...c, to); for (let i = 0; i < many; i++) for (let k = 0; k < 3; k++) P[i * 3 + k] += to[k] }
@@ -277,7 +277,17 @@ export function finish(kept, spans, { book, most = Infinity, seed = 1, grounded 
   }
   return made;
 }
-function copy(made, s, Bucket, soft = false) { // leaves, cloth and pictures as they are; `soft`: a tuft is lit as the ground it stands on, or every card of it would show its own side of the sun
+/** All leaves of an object together: the middle and the half sizes of the room they fill. */
+function crownOf(jobs, book) {
+  const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (const j of jobs) if (!j.g) for (const q of j.s.spans) if (book(q.key.split('|')[0])?.soft === 'crown') for (let i = q.i0; i < q.i1; i++) for (let k = 0; k < 3; k++) { const v = q.b.position[q.b.index[i] * 3 + k]; if (v < lo[k]) lo[k] = v; if (v > hi[k]) hi[k] = v }
+  return hi[0] < lo[0] ? null : { c: lo.map((v, k) => (v + hi[k]) / 2), h: lo.map((v, k) => Math.max(0.02, (hi[k] - v) / 2)) };
+}
+/** How a leaf of a crown is lit: as the body all of them make together, darker within. Gives the way it looks and, last, how far out it lies. */
+function asCrown(crown, p, n, v, to) {
+  const q = [0, 1, 2].map(k => (p[v + k] - crown.c[k]) / crown.h[k]), out = q.map(a => a * a * a), side = n[v] * out[0] + n[v + 1] * out[1] + n[v + 2] * out[2] < 0 ? -0.3 : 0.3, x = out[0] + n[v] * side, y = out[1] + 0.3 + n[v + 1] * side, z = out[2] + n[v + 2] * side, l = Math.hypot(x, y, z) || 1, far = Math.max(Math.abs(q[0]), q[1] > 0 ? q[1] : -0.35 * q[1], Math.abs(q[2])), t = Math.min(1, Math.max(0, (far - 0.3) / 0.65));
+  to[0] = x / l; to[1] = y / l; to[2] = z / l; to[3] = t * t * (3 - 2 * t) * (0.8 + 0.1 * (q[1] + 1));
+}
+function copy(made, s, Bucket, soft = false, crown = null) { // leaves, cloth and pictures as they are; `soft`: a tuft is lit as the ground it stands on, a crown as one body, or every card of it would show its own side of the sun
   for (const q of s.spans) { let b = made.get(q.key); if (!b) { made.set(q.key, b = new Bucket()); b.colour = new Uint8Array(4 * b.position.length / 3) } const own = new Map();
-    for (let i = q.i0; i < q.i1; i++) { const v = q.b.index[i]; let at = own.get(v); b.roomFor(1, 1); if (b.colour.length < b.position.length / 3 * 4) { const c = new Uint8Array(b.position.length / 3 * 4); c.set(b.colour); b.colour = c } if (at === undefined) { at = b.vertices++; own.set(v, at); b.position.set(q.b.position.subarray(v * 3, v * 3 + 3), at * 3); if (soft) { const x = q.b.normal[v * 3] * 0.3, z = q.b.normal[v * 3 + 2] * 0.3, l = Math.hypot(x, 1, z); b.normal.set([x / l, 1 / l, z / l], at * 3) } else b.normal.set(q.b.normal.subarray(v * 3, v * 3 + 3), at * 3); b.uv.set(q.b.uv.subarray(v * 2, v * 2 + 2), at * 2); b.colour.set([255, 0, 255, 128], at * 4) } b.index[b.indices++] = at } }
+    for (let i = q.i0; i < q.i1; i++) { const v = q.b.index[i]; let at = own.get(v); b.roomFor(1, 1); if (b.colour.length < b.position.length / 3 * 4) { const c = new Uint8Array(b.position.length / 3 * 4); c.set(b.colour); b.colour = c } if (at === undefined) { at = b.vertices++; own.set(v, at); b.position.set(q.b.position.subarray(v * 3, v * 3 + 3), at * 3); let far = 1; if (soft === 'crown' && crown) { const to = [0, 1, 0, 1]; asCrown(crown, q.b.position, q.b.normal, v * 3, to); b.normal.set(to.slice(0, 3), at * 3); far = to[3] } else if (soft) { const x = q.b.normal[v * 3] * 0.3, z = q.b.normal[v * 3 + 2] * 0.3, l = Math.hypot(x, 1, z); b.normal.set([x / l, 1 / l, z / l], at * 3) } else b.normal.set(q.b.normal.subarray(v * 3, v * 3 + 3), at * 3); b.uv.set(q.b.uv.subarray(v * 2, v * 2 + 2), at * 2); b.colour.set([Math.floor(255 * far + 0.5), 0, 255, 128], at * 4) } b.index[b.indices++] = at } }
 }

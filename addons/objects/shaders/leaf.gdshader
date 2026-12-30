@@ -15,7 +15,7 @@ void fragment() {
 		NORMAL = -NORMAL;
 	}
 	vec4 leaf = texture(colour_map, UV);
-	ALBEDO = tint * leaf.rgb * 2.0;
+	ALBEDO = tint * leaf.rgb * 2.0 * mix(0.42, 1.0, COLOR.r); // within a crown it is dark
 	ALPHA = leaf.a;
 	ALPHA_SCISSOR_THRESHOLD = 0.5;
 	ROUGHNESS = rough;

@@ -109,6 +109,8 @@ licences += [dict(what="textures/spotted_*.jpg, shark_*.jpg, fish_*.jpg, sea_gro
 licences += [dict(what="textures/card_reef_*.png", source="made by tools/make_reef_cards.py from this project's own bodies", licence="CC0-1.0", holder="this project")]
 licences += [dict(what="textures/card_gilt_*.png", source="made by tools/make_gilt_cards.py from this project's own bodies", licence="CC0-1.0", holder="this project")]
 licences += [dict(what=f"textures/{n}_*.jpg", source=f"https://polyhaven.com/a/{l['asset']}", licence="CC0-1.0", holder=l["is"]["holder"]) for n, l in json.load(open(os.path.join(ROOT, "tools", "scans.json"), encoding="utf8")).items()]
+_leaves = json.load(open(os.path.join(ROOT, "tools", "leaves.json"), encoding="utf8"))
+licences += [dict(what="the leaves, petals and flowers in the pictures card_*.png of tools/make_leaves.py and tools/make_plants.py", source="cut out of photographs by tools/leaf_photos.py: " + ", ".join(f"https://polyhaven.com/a/{l['asset']}" for l in _leaves), licence="CC0-1.0", holder=", ".join(dict.fromkeys(h for l in _leaves for h in l["holder"].split(", "))) + ", Poly Haven")]
 licences += [dict(what="textures/card_wild_*.png", source="set together by tools/growth.py from photographed leaves: " + ", ".join(f"https://polyhaven.com/a/{l['asset']}" for l in json.load(open(os.path.join(ROOT, "tools", "growth.json"), encoding="utf8"))), licence="CC0-1.0", holder=", ".join(sorted({l["holder"] for l in json.load(open(os.path.join(ROOT, "tools", "growth.json"), encoding="utf8"))}))),
              dict(what="textures/chance*.png", source="made by tools/make_chance.py", licence="CC0-1.0", holder="this project"),
              dict(what="addons/objects/shaders/surface.gdshaderinc: hex_grid, hex_layer", source="after https://github.com/mmikk/hextile-demo (Practical Real-Time Hex-Tiling, JCGT 11(2), 2022)", licence="MIT", holder="(c) 2022 mmikk")]
@@ -184,6 +186,9 @@ for m in materials:
             m["weather"], m["wear"] = AGES[age][0], m.get("wear") or AGES[age][1]
             m.setdefault("surface", {"kind": laid}), m.setdefault("own", "#bcbcbc")  # its picture is neutral: 0.5 in linear light
             break
+for m in materials:  # leaves and flowers are lit as the body they make together (the finish of the mesh)
+    if m.get("family", "").split(" ")[0] in ("leaf", "flower", "crown", "plume"):
+        m["soft"], m["rough"] = "crown", max(m["rough"], 0.85)
 BOOK = os.path.join(ROOT, "objects", "materials.json")
 with open(BOOK + ".new", "w", encoding="utf8") as f:
     f.write('{\n "materials": [\n' + ",\n".join("  " + json.dumps(m, ensure_ascii=False) for m in materials) + '\n ],\n "licences": [\n' + ",\n".join("  " + json.dumps(l, ensure_ascii=False) for l in licences) + "\n ]\n}\n")

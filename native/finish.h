@@ -19,6 +19,7 @@ struct Wear {
   double round = 0, chip = 0, uneven = 0;
   bool masks = false;  // it has weather: its corners are asked how open they lie
   bool soft = false;   // a tuft: lit as the ground it stands on
+  bool crown = false;  // the leaves of one crown: lit as the body they make together, darker within
   /// What a material is rounded by when it does not say so itself.
   static double usual_round(std::string_view finish);
 };

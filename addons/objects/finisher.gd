@@ -28,6 +28,7 @@ class Wear extends RefCounted:
 	var masks: bool = false
 	## A tuft: lit as the ground it stands on.
 	var soft: bool = false
+	var crown: bool = false
 
 
 class _Edge extends RefCounted:
@@ -139,6 +140,7 @@ static func wear_of(e: Dictionary) -> Wear:
 	w.uneven = said.get("uneven", 0.0)
 	w.masks = e.has("weather")
 	w.soft = e.has("soft")
+	w.crown = str(e.get("soft", "")) == "crown"
 	return w
 
 
@@ -1045,10 +1047,11 @@ func _set_down(jobs: Array[_Job], by: Array[_Job], buckets: Array[ObjectMesher.B
 		return out)
 	for part: PackedVector2Array in seen:
 		asked.told.append_array(part)
+	var crown: AABB = _crown_of(jobs, buckets, wears)
 	for j: _Job in jobs:
 		if j.as_is:
 			for s: ObjectMesher.Span in j.spans:
-				_copied(buckets[s.bucket], made[s.bucket], s, wears[s.bucket].soft)
+				_copied(buckets[s.bucket], made[s.bucket], s, wears[s.bucket], crown)
 			continue
 		var mine: float = 0.5 if j.body.carried else _chance(j.spans[0].part * 7 + 1, j.spans[0].copy + 3, object_seed)
 		_laid_down(j, j.body, asked, made, mine)
@@ -1190,8 +1193,31 @@ func _look(p: Vector3, n: Vector3) -> Vector2:
 	return Vector2(open / 16.0, seen / 6.0)
 
 
-## Leaves, cushions and pictures as they are; a tuft is lit as the ground it stands on, or every card of it would show its own side of the sun.
-static func _copied(a: ObjectMesher.Bucket, b: ObjectMesher.Bucket, s: ObjectMesher.Span, soft: bool) -> void:
+## All leaves of an object together: the room they fill.
+static func _crown_of(jobs: Array[_Job], buckets: Array[ObjectMesher.Bucket], wears: Array[Wear]) -> AABB:
+	var box: AABB = AABB()
+	var first: bool = true
+	for j: _Job in jobs:
+		if not j.as_is:
+			continue
+		for s: ObjectMesher.Span in j.spans:
+			if not wears[s.bucket].crown:
+				continue
+			var a: ObjectMesher.Bucket = buckets[s.bucket]
+			for i: int in range(s.from, s.to):
+				var p: Vector3 = a.position[a.index[i]]
+				if first:
+					box = AABB(p, Vector3.ZERO)
+					first = false
+				else:
+					box = box.expand(p)
+	return box
+
+
+## Leaves, cushions and pictures as they are; a tuft is lit as the ground it stands on, a crown as one body, or every card of it would show its own side of the sun.
+static func _copied(a: ObjectMesher.Bucket, b: ObjectMesher.Bucket, s: ObjectMesher.Span, wear: Wear, crown: AABB) -> void:
+	var half: Vector3 = (crown.size * 0.5).max(Vector3(0.02, 0.02, 0.02))
+	var middle: Vector3 = crown.get_center()
 	var own: Dictionary[int, int] = {}
 	var _grown: bool = false
 	for i: int in range(s.from, s.to):
@@ -1202,8 +1228,17 @@ static func _copied(a: ObjectMesher.Bucket, b: ObjectMesher.Bucket, s: ObjectMes
 			own[v] = at
 			var n: Vector3 = a.normal[v]
 			_grown = b.position.append(a.position[v])
-			_grown = b.normal.append(Vector3(n.x * 0.3, 1.0, n.z * 0.3).normalized() if soft else n)
+			var shade: Color = ObjectMesher.BARE
+			if wear.crown:
+				var q: Vector3 = (a.position[v] - middle) / half
+				var out: Vector3 = q * q * q
+				n = (out + Vector3(0.0, 0.3, 0.0) + n * (-0.3 if n.dot(out) < 0.0 else 0.3)).normalized()
+				var t: float = clampf((maxf(absf(q.x), maxf(q.y if q.y > 0.0 else -0.35 * q.y, absf(q.z))) - 0.3) / 0.65, 0.0, 1.0)
+				shade.r = t * t * (3.0 - 2.0 * t) * (0.8 + 0.1 * (q.y + 1.0))
+			elif wear.soft:
+				n = Vector3(n.x * 0.3, 1.0, n.z * 0.3).normalized()
+			_grown = b.normal.append(n)
 			_grown = b.uv.append(a.uv[v])
 			_grown = b.tangent.append(a.tangent[v])
-			_grown = b.colour.append(ObjectMesher.BARE)
+			_grown = b.colour.append(shade)
 		_grown = b.index.append(at)

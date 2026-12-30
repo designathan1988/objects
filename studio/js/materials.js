@@ -82,7 +82,7 @@ ${vary ? `varying vec3 vWorldAt;${NOISE}` : ''}\nvoid main() {`);
     if (glass) f = f.replace('#include <opaque_fragment>', /* glsl */`
 float glassEdge = pow( 1.0 - saturate( abs( dot( geometryNormal, geometryViewDir ) ) ), 5.0 ), glassSolid = clamp( opacity + ( 1.0 - opacity ) * ( 0.04 + 0.96 * glassEdge ), 0.0, 1.0 );
 gl_FragColor = vec4( ( totalDiffuse * opacity + totalSpecular ) / glassSolid, glassSolid );`);
-    shader.fragmentShader = f; if (own) layered(shader, own); if (soft) shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal = normalize( vNormal );'); // a tuft looks upwards on both its sides
+    shader.fragmentShader = f; if (own) layered(shader, own); if (soft) shader.fragmentShader = shader.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal = normalize( vNormal );').replace('void main() {', 'varying float vDeep;\nvoid main() {').replace('#include <map_fragment>', '#include <map_fragment>\ndiffuseColor.rgb *= mix( 0.42, 1.0, vDeep );'), shader.vertexShader = shader.vertexShader.replace('void main() {', 'attribute vec4 wear; varying float vDeep;\nvoid main() { vDeep = wear == vec4( 0.0, 0.0, 0.0, 1.0 ) ? 1.0 : wear.r;'); // a tuft looks upwards on both its sides; within a crown it is dark
   };
   material.customProgramCacheKey = () => `studio ${glass ? 1 : 0} ${vary} ${detail} ${own ? `${own.kind} ${own.coat ? 1 : 0}${own.weather ? 1 : 0}` : ''}${soft ? ' soft' : ''}`; return material;
 }

@@ -5,7 +5,8 @@ As every card: neutral grey whose mean is 0.5 in linear light, the outline in th
 drawn wide on purpose: they must outlive the small pictures that a tree is drawn with from afar."""
 import os, sys
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
+import leaf_photos
 
 OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "objects", "textures")
 FINE = 3  # drawn so many times larger, then made smaller
@@ -25,6 +26,7 @@ class Picture:
         self.name, self.w, self.h, self.chance = name, w, h, np.random.default_rng(seed)
         self.im = Image.new("RGBA", (w * FINE, h * FINE), (150, 150, 150, 0))
         self.d = ImageDraw.Draw(self.im)
+        self.which = np.random.default_rng(seed + 900)  # which photograph a leaf is taken from
 
     def at(self, p):
         k = self.w * FINE
@@ -47,6 +49,9 @@ class Picture:
 
     def leaf(self, foot, a, long, wide, f, shape=oval, hook=0.0, steps=ALONG, shade=0.4, rib=True):
         """One leaf from its foot along `a`: its shadow, two halves that the light takes differently, and its rib. `hook` bends it."""
+        kind = {id(oval): "small", id(lance): "lance", id(lobed): "lobed"}.get(id(shape))
+        if kind and long * self.w * FINE > 10:
+            return self.photo(kind, foot, a, long, wide, f, hook, shade)
         axis, side = way(a), way(a + np.pi / 2)
         spine = [np.asarray(foot) + axis * long * q + side * hook * long * q * q for q in steps]
         edge = lambda g, grow=1.0: [c + side * wide * grow * shape(q) * g / 2 for c, q in zip(spine, steps)]
@@ -58,6 +63,33 @@ class Picture:
         self.d.polygon([self.at(p) for p in edge(-1) + spine[::-1]], fill=self.tone(f * (2 - lit)))
         if rib:
             self.d.line([self.at(p) for p in spine[:-1]], fill=self.tone(f * 1.25), width=max(1, int(self.w * FINE * 0.0022)))
+
+    def photo(self, kind, foot, a, long, wide, f, hook, shade):
+        """A photographed leaf in place of a drawn one; what lies under it is in its shadow."""
+        k = self.w * FINE
+        got = leaf_photos.one(kind, self.which, long * k, wide * k * 1.12, np.degrees(a), hook)
+        if got is None:
+            return
+        light, cover, (fx, fy) = got
+        x, y = self.at(foot)
+        off = int(0.007 * k)
+        pad = 2 * off
+        x0, y0 = int(x) - fx - pad, int(y) - fy - pad
+        grown = np.pad(cover, pad)
+        X0, Y0, X1, Y1 = max(0, x0), max(0, y0), min(self.im.width, x0 + grown.shape[1]), min(self.im.height, y0 + grown.shape[0])
+        if X1 <= X0 or Y1 <= Y0:
+            return
+        part = np.s_[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0]
+        under = np.asarray(self.im.crop((X0, Y0, X1, Y1)), np.float32) / 255
+        c, solid = lin(under[..., 0]), under[..., 3]
+        if shade:
+            dark = np.asarray(Image.fromarray(np.uint8(np.roll(grown, (off, -off // 2), (0, 1)) * 255)).filter(ImageFilter.GaussianBlur(off * 0.6)), np.float32)[part] / 255
+            c = c * (1 - min(0.9, 1.2 - shade) * dark)
+        cover, light = grown[part], np.pad(light, pad, mode="edge")[part]
+        lit = 1 + 0.16 * float(way(a + np.pi / 2) @ np.array([-0.5, 0.86]))
+        c = c * (1 - cover) + np.clip(0.5 * f * lit * light, 0, 1) * cover
+        out = np.dstack([srgb(c)] * 3 + [solid + (1 - solid) * cover])
+        self.im.paste(Image.fromarray(np.uint8(np.clip(out, 0, 1) * 255 + 0.5), "RGBA"), (X0, Y0))
 
     def save(self, mean=0.5):
         a = np.asarray(self.im.resize((self.w, self.h), Image.LANCZOS), np.float64) / 255
