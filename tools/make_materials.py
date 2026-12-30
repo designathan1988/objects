@@ -147,7 +147,7 @@ EARTHEN = r"terracotta$|clay_white$|tile_old$|rammed_|cut_andesite|cut_granite|t
 RULES_ = [  # the first that fits: names, which age, how its picture is laid
     (r"rammed_|terracotta$|clay_white$|tile_old$", "city", "hex"), (r"cut_andesite|cut_granite|trullo_|reef_rock$", "rock", "hex"), (r"brick_(fire|buff|umber)$", "brick", "plain"),
     (r"(worn|aged)_|blocks_|long_|schist|ashlar_|castle_(green|wet|ochre|grey)$|dressed_g|recess_shade|sandstone|limestone|istrian|stone_(rubble|ashlar|worn|aged)|adobe|mud_|plaster_old|vault_|brick_(venice|sand)|mortar_rough|limewash", "old", "plain"), (r"carved_|cornice_|marble_(combed|aged|washed|weathered)", "carved", "plain"),
-    (r"rock|cliff_|pebble|crushed", "rock", "hex"), (r"gravel|asphalt$", "ground", "hex"), (r"cobble|paving|paver|kerb", "ground", "plain"), (r"granite|marble|travertine", "polished", "plain"),
+    (r"rock|cliff_|pebble|crushed", "rock", "hex"), (r"gravel|asphalt$", "ground", "hex"), (r"cobble|paving|paver|kerb", "ground", "plain"), (r"granite|marble_(white|warm|ivory|rose|black|verde)", "polished", "hex"), (r"marble|travertine", "polished", "plain"),
     (r"concrete_(fair|dark|formed|white_smooth)$|shaft$", "city", "hex"), (r"concrete_|block_", "city", "plain"), (r"brick_(red|white|dark)", "brick", "plain"), (r"wall_render|plaster_(blue|rose)|stucco_", "render", "hex"), (r"roof_|tile_plain|shake_|straw_|fibre_grey|asia_|scales_", "roof", "plain"),
 ]
 SCANNED = [  # photographs in true colours (tools/scans.json) in place of drawn or bleached pictures; each material keeps its own colour
