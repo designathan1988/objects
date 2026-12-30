@@ -96,7 +96,7 @@ function knit(g) {
 }
 /** Tests ask here whether a mesh that was closed stays closed. */
 export const debug = { on: false, told: [], bodies: [] };
-const STRIP = 1000; // added to the number of a triangle's span where it belongs to a taken-off edge
+const STRIP = 1048576; // added to the number of a triangle's span where it belongs to a taken-off edge
 const edgeKey = (a, b) => a < b ? a * 1048576 + b : b * 1048576 + a;
 function faceNormal(g, t, out) { const { P, T } = g, a = T[t * 3] * 3, b = T[t * 3 + 1] * 3, c = T[t * 3 + 2] * 3, x = P[b] - P[a], y = P[b + 1] - P[a + 1], z = P[b + 2] - P[a + 2], u = P[c] - P[a], v = P[c + 1] - P[a + 1], w = P[c + 2] - P[a + 2]; let nx = y * w - z * v, ny = z * u - x * w, nz = x * v - y * u; const l = Math.hypot(nx, ny, nz) || 1; out[0] = nx / l; out[1] = ny / l; out[2] = nz / l; return l / 2 }
 
@@ -120,11 +120,11 @@ function creases(g, rays, grounded) {
 
 /** Cuts every edge that is too long in two, over and over, never leaving a gap. `most(a, b, key)`: how long it may be. */
 function split(g, most, rounds, room) {
-  const { P, T, C, own } = g;
+  const { P, T, C, own } = g; let slack = 1, tries = 0;
   for (let round = 0; round < rounds; round++) {
     const middle = new Map(), n = T.length / 3; let added = 0;
-    for (let t = 0; t < n; t++) for (let k = 0; k < 3; k++) { const a = T[t * 3 + k], b = T[t * 3 + (k + 1) % 3], key = edgeKey(a, b); if (middle.has(key)) { if (middle.get(key) !== -1) added++; continue } const l = Math.hypot(P[a * 3] - P[b * 3], P[a * 3 + 1] - P[b * 3 + 1], P[a * 3 + 2] - P[b * 3 + 2]); if (l > most(a, b, key)) { middle.set(key, -2); added++ } else middle.set(key, -1) }
-    if (!added || n + added > room) return;
+    for (let t = 0; t < n; t++) for (let k = 0; k < 3; k++) { const a = T[t * 3 + k], b = T[t * 3 + (k + 1) % 3], key = edgeKey(a, b); if (middle.has(key)) { if (middle.get(key) !== -1) added++; continue } const l = Math.hypot(P[a * 3] - P[b * 3], P[a * 3 + 1] - P[b * 3 + 1], P[a * 3 + 2] - P[b * 3 + 2]); if (l > most(a, b, key) * slack) { middle.set(key, -2); added++ } else middle.set(key, -1) }
+    if (!added) return; if (n + added > room) { if (tries++ > 7) return; slack *= 1.3; round--; continue } // what fits: the longest ones alone
     const inStrip = g.broken ? new Set() : null; if (inStrip) for (let t = 0; t < n; t++) if (own[t] >= STRIP) for (let k = 0; k < 3; k++) inStrip.add(edgeKey(T[t * 3 + k], T[t * 3 + (k + 1) % 3]));
     for (const [key, v] of middle) if (v === -2) { const a = Math.floor(key / 1048576), b = key % 1048576, at = P.length / 3; P.push((P[a * 3] + P[b * 3]) / 2, (P[a * 3 + 1] + P[b * 3 + 1]) / 2, (P[a * 3 + 2] + P[b * 3 + 2]) / 2); middle.set(key, at); g.halved?.(a, b, at); if (inStrip?.has(key)) { g.onEdge.set(at, 1); g.broken.set(at, ((g.broken.get(a) ?? 0) + (g.broken.get(b) ?? 0)) / 2) } }
     for (let t = 0; t < n; t++) {
@@ -235,7 +235,7 @@ export function finish(kept, spans, { book, most = Infinity, seed = 1, grounded 
   let room = most - count; const by = jobs.filter(j => j.f).sort((a, b) => b.size - a.size);
   // first the edges: the greatest parts first, as long as there is room
   for (const j of by) {
-    const g0 = gather(j.s.spans); if (j.many) knit(g0); const g = creases(g0, rays, grounded); if (j.many) g.carried = true; const before = g.T.length / 3; room -= before - j.s.spans.reduce((a, q) => a + (q.i1 - q.i0) / 3, 0); const old = j.f.chip > 0, wide = j.f.round * scale, own = j.s.own ?? 0; let free = 0, run = 0; for (const e of g.edges.values()) if (e.free) { free++; run += dist(g.P, e.a, e.b) }
+    const bare = j.s.spans.reduce((a, q) => a + (q.i1 - q.i0) / 3, 0); let g0 = gather(j.s.spans); if (j.many) { knit(g0); if (g0.T.length / 3 - bare > Math.max(0, room)) g0 = gather(j.s.spans) } const g = creases(g0, rays, grounded); if (j.many) g.carried = true; const before = g.T.length / 3; room -= before - bare; const old = j.f.chip > 0, wide = j.f.round * scale, own = j.s.own ?? 0; let free = 0, run = 0; for (const e of g.edges.values()) if (e.free) { free++; run += dist(g.P, e.a, e.b) }
     j.g = g; g.wide = wide; if (!free || wide <= 0 || level === 2 || (level === 1 && !(old && j.size > 4))) continue; if (room < free * (old ? 6 : 4)) continue; const whole = { P: g.P.slice(), T: g.T.slice(), C: g.C.slice(), own: g.own.slice() }, limit = room; let coarse = 1;
     for (let go = 0; go < 3; go++, coarse *= 2.2) {
     // thin things keep their body: never more than two fifths of the thinnest side
@@ -246,7 +246,7 @@ export function finish(kept, spans, { book, most = Infinity, seed = 1, grounded 
     const great = Math.min(3.2, Math.max(1, j.size / 4.5)), chip = j.f.chip * scale * great, slow = 1.1 / great, width = !old ? () => wide : (x, y, z) => { const where = noise3(x * slow * 0.6 + 8.3, y * slow * 0.6, z * slow * 0.6 + 3.9), a = noise3(x * 1.9 + 3.1, y * 1.9, z * 1.9), b = noise3(x * 5.7, y * 5.7 + 7.7, z * 5.7), c = noise3(x * 17 + 5.5, y * 17, z * 17), k = Math.max(0, where * 0.95 + a * 0.42 + b * 0.38 + c * 0.16 - 0.10); return wide * (1 + 0.35 * c) + chip * Math.min(1.15, 1.5 * k * k + 0.45 * k) };
     if (debug.on) { g.wasOpen = [...borders(g).values()].filter(n => n % 2 === 1).length }
     round_(g, width, old ? (x, y, z) => 0.42 - 0.5 * Math.max(0, noise3(x * 9 + 2.2, y * 9, z * 9)) - 0.18 * noise3(x * 23, y * 23 + 1.3, z * 23) : null); if (g.T.length / 3 - before <= limit) break; Object.assign(g, { P: whole.P.slice(), T: whole.T.slice(), C: whole.C.slice(), own: whole.own.slice(), onEdge: null, broken: null, stood: null, mids: null }); creases(g, rays, grounded); if (!old) break; } // too much: coarser, and at last as it was
-    room -= g.T.length / 3 - before;
+    room -= g.T.length / 3 - before; if (debug.on) debug.told.push(`${j.s.part}.${j.s.copy} ${before} ${g.T.length / 3}`);
     if (debug.on) { const Q = new Points(), P = g.P, same = P.map ? Array.from({ length: P.length / 3 }, (_, v) => Q.at(P[v * 3], P[v * 3 + 1], P[v * 3 + 2])) : [], T = []; for (let t = 0; t < g.T.length; t += 3) { const [a, b, c] = [same[g.T[t]], same[g.T[t + 1]], same[g.T[t + 2]]]; if (a !== b && b !== c && a !== c) T.push(a, b, c) } const now = [...borders({ T })].filter(([, n]) => n % 2 === 1).map(([k]) => [Math.floor(k / 1048576), k % 1048576].map(v => [0, 1, 2].map(i => Q.P[v * 3 + i].toFixed(3)).join(' ')).join(' to ')); if (now.length > g.wasOpen) debug.told.push(`${j.s.spans[0].key} parts ${j.s.spans.length}: open edges ${g.wasOpen} -> ${now.length}; ${now.slice(0, 5).join(' | ')}`) }
   }
   if (debug.on) debug.told.push(`room after the edges ${room}`);

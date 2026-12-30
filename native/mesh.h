@@ -49,6 +49,16 @@ struct Bucket {
   int which = 0;            // and which of those that share the id
   Buffer<float> position, normal, uv;  // three, three and two for each vertex
   Buffer<std::uint32_t> index;         // three for each triangle, anticlockwise seen from outside
+  Buffer<std::uint8_t> colour;         // four masks a vertex, once it is finished (finish.h)
+};
+
+/// Which triangles are whose part: indices `from` to `to` of a bucket.
+struct Span {
+  int part = 0, copy = 0;
+  bool as_is = false;  // leaves and cushions: the finish leaves them alone
+  bool more = false;   // it goes on from the span before: one part of several materials
+  std::uint32_t bucket = 0;
+  std::size_t from = 0, to = 0;
 };
 
 /// The triangles of one object. Keep it and make it again: its memory is used again. It holds nothing of the Built it was made from.
@@ -65,6 +75,7 @@ class Mesh {
   Fault make(const Built& built, std::span<const Part> parts, int level = 0, std::span<const Each> each = {});
 
   std::span<const Bucket> buckets() const;
+  std::span<const Span> spans() const;
   std::size_t triangles() const;
   std::size_t vertices() const;
 

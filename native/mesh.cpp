@@ -206,6 +206,7 @@ class Mesh::Maker {
 
   std::vector<Bucket> buckets;
   std::size_t used = 0;
+  std::vector<Span> spans;
 
   Fault make(const Built& built, std::span<const Part> parts, int level, std::span<const Each> each) {
     clear();
@@ -226,6 +227,8 @@ class Mesh::Maker {
       key_.moving = p.moves;
       key_.both_sides = p.shape == Shape::card || (p.shape == Shape::sheet && level == 2);
       stand(p);
+      leave();
+      now_ = {p.part, p.copy, p.shape == Shape::card || p.shape == Shape::puff, false, 0, 0, 0};
       if (recorded_ && alike(p, *recorded_)) {
         replay(p);
         continue;
@@ -244,11 +247,15 @@ class Mesh::Maker {
     leave();
     // A bucket that got nothing is not one: a box whose every face has another material than its own.
     std::size_t kept = 0;
+    std::vector<std::uint32_t>& to = moved_;
+    to.assign(used, 0);
     for (std::size_t k = 0; k < used; ++k)
       if (!buckets[k].index.empty()) {
+        to[k] = static_cast<std::uint32_t>(kept);
         if (k != kept) std::swap(buckets[k], buckets[kept]);
         ++kept;
       }
+    for (Span& s : spans) s.bucket = to[s.bucket];
     used = kept;
     return {};
   }
@@ -264,6 +271,7 @@ class Mesh::Maker {
   void clear() {
     to_ = nullptr;
     used = 0;
+    spans.clear();
     keys_.clear();
     last_points_ = {};  // the outline remembered belongs to the last call, whose numbers may be gone
     last_holes_ = {};
@@ -322,8 +330,11 @@ class Mesh::Maker {
       b.normal.clear();
       b.uv.clear();
       b.index.clear();
+      b.colour.clear();
     }
     to_ = &buckets[k];
+    now_.bucket = static_cast<std::uint32_t>(k);
+    now_.from = to_->index.size();
     open_joined_ = joined_;
     open_along_ = along_;
     first_ = next_ = static_cast<Id>(to_->position.size() / 3);
@@ -341,6 +352,11 @@ class Mesh::Maker {
     to_->uv.grew(vertices * 2);
     to_->index.grew(static_cast<std::size_t>(index_ - index_from_));
     if (open_joined_) settle(*to_, static_cast<std::size_t>(index_ - index_from_));
+    if (to_->index.size() > now_.from) {
+      now_.to = to_->index.size();
+      spans.push_back(now_);
+      now_.more = true;
+    }
     to_ = nullptr;
   }
 
@@ -1429,6 +1445,8 @@ class Mesh::Maker {
   Buffer<double> raw_;
   Buffer<Id> raw_index_;
   double* raw_at_ = nullptr;
+  Span now_;
+  std::vector<std::uint32_t> moved_;
 
   bool turns_ = false, joined_ = false, open_joined_ = false;  // `open_`: of the part whose bucket is open
   int open_along_ = 0;
@@ -1475,6 +1493,10 @@ Fault Mesh::make(const Built& built, std::span<const Part> parts, int level, std
 std::span<const Bucket> Mesh::buckets() const {
   if (!maker_) return {};
   return {maker_->buckets.data(), maker_->used};
+}
+std::span<const Span> Mesh::spans() const {
+  if (!maker_) return {};
+  return maker_->spans;
 }
 std::size_t Mesh::triangles() const {
   std::size_t n = 0;
