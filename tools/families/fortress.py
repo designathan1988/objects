@@ -365,19 +365,25 @@ save(bastion)
 
 # ------------------------------------------------------------------ sentry box: a stone turret on the tip of a bastion, or one of boards on the ground
 def stone_sentry():
-    q0 = dict(k="0")
+    """Every height and width as the photograph gives them, in shares of the body's radius (reference/sheets/sentry_box.json)."""
     F_ = FACE("_dark")
-    ha, step = "ha_", "(360 - 2 * hd) / (ns_ + 1)"
-    prof = [["r + 0.02", "-0.06"], ["r + 0.14", "-0.02"], ["r + 0.20", "-0.12"], ["r + 0.20", "-0.24"], ["r + 0.10", "-0.36"], ["r + 0.02", "-0.42"], ["0.96 * r", "-0.62"], ["0.80 * r", "-0.88"], ["0.72 * r", "-0.94"], ["0.72 * r", "-1.02"], ["0.52 * r", "-1.28"], ["0.44 * r", "-1.32"], ["0.44 * r", "-1.38"], ["0.20 * r", "-1.60"], [0, "-1.66"]]
-    dome = [["r + 0.02", "hb - 0.10"], ["r + 0.10", "hb - 0.06"], ["r + 0.20", "hb + 0.02"], ["r + 0.22", "hb + 0.09"], ["r + 0.12", "hb + 0.13"], ["1.02 * r", "hb + 0.17"], ["0.98 * r", "hb + 0.34 * hd_"], ["0.84 * r", "hb + 0.60 * hd_"], ["0.60 * r", "hb + 0.81 * hd_"], ["0.34 * r", "hb + 0.95 * hd_"], ["0.21 * r", "hb + 1.04 * hd_"], ["0.12 * r", "hb + 1.17 * hd_"], ["0.09 * r", "hb + 1.27 * hd_"], [0, "hb + 1.28 * hd_"]]
-    rib = [[f"{a} * r + 0.012", f"hb + {b} * hd_"] for a, b in ((1.02, 0.22), (0.98, 0.36), (0.84, 0.61), (0.60, 0.82), (0.32, 0.955), (0.17, 1.0))]
-    seg = dict(k="0", a=f"180 + hd + (i + 0.5) * {step}")
-    hole = dict(k="0", a=f"180 + hd + (i + 1) * {step}")
-    W = lambda a, hw, y0, y1, segs, **k: bent_wall("r", "r", 0.26, a, hw, y0, y1, segs, s=F_, hide=k.pop("hide", "top bottom"), **k)
-    return [stone_(lambda m, lv, **q: lathe(prof[::-1], [0, 0, 0], m, lv, **q), s=F_, levels=ALL), W("a", f"{step} / 2 - {ha}", "0", "hb", 4, let=seg, count="ns_ + 1"), W("a", ha, "0", "1.12", 1, let=hole, count="ns_", hide="bottom left right"), W("a", ha, "1.12 + sl", "hb", 1, let=hole, count="ns_", hide="top left right"), W("180", "hd", "dr_", "hb", 3, let=q0, hide="top left right"), bent_wall("r", "r", 0.26, 0, 180, "0", "hb", 14, s=F_, levels=FAR, let=q0, hide="top bottom back"),
-            box("0.2", "sl", 0.02, polar("r + 0.006", "a", 1.12), "ebonised", FAR, let=hole, count="ns_", turn=[0, "a", 0], hide="back left right top bottom"), box("2 * r * sin(hd)", "dr_", 0.02, [0, 0, "-r * cos(hd) - 0.13"], "ebonised", FAR, turn=[0, 180, 0], hide="back left right top bottom"),
-            stone_(lambda m, lv, **q: lathe([["r - 0.02", 0.0], ["r + 0.07", 0.02], ["r + 0.07", 0.14], ["r - 0.02", 0.20]], [0, 0, 0], m, lv, sweep="360 - 2 * hd", turn=[0, "90 + hd", 0], **q), s=F_), stone_(lambda m, lv, **q: lathe(dome, [0, 0, 0], m, lv, **q), s=F_, levels=ALL), stone_(lambda m, lv, **q: shell(3, [[f"({a}) * cos({c * 7}) * cos(0)" if c == 0 else f"({a}) * {math.cos(math.radians(7 * c)):.4f} - 0.03", y, f"({a}) * {math.sin(math.radians(-7 * c)):.4f}"] for a, y in [(p_[0], p_[1]) for p_ in rib] for c in (-1, 0, 1)], 0.05, [0, 0, 0], m, lv, count=8, turn=[0, "i * 45 + 22.5", 0], steps=1, hide="back", **q), s=F_, levels=NEAR),
-            stone_(lambda m, lv, **q: ball("0.12 * r", [0, "hb + 1.27 * hd_ + 0.09 * r", 0], m, lv, **q), s=F_, levels=ALL), stone_(lambda m, lv, **q: cyl("r - 0.05", 0.12, [0, "-0.12", 0], m, lv, **q), s=F_), stone_(lambda m, lv, **q: cyl("r - 0.02", 0.06, [0, "hb - 0.06", 0], m, lv, **q), s=F_)]
+    step = "(360 - 2 * hd) / (ns_ + 1)"
+    R = lambda *pairs, base="0": [[f"{a} * r" if a else 0, f"{base} + ({b} * r)"] for a, b in pairs]
+    # the roll at its foot and the corbel in rings below it
+    low = R((0, -2.62), (0.10, -2.50), (0.16, -2.22), (0.24, -2.08), (0.42, -1.98), (0.62, -1.62), (0.66, -1.50), (0.80, -1.46), (0.84, -1.36), (0.98, -1.30), (1.14, -1.04), (1.22, -0.98), (1.22, -0.84), (1.28, -0.70), (1.42, -0.56), (1.47, -0.38), (1.44, -0.20), (1.30, -0.05), (1.12, 0.0), (1.12, 0.06), (0.9, 0.06))
+    # cornice, dome, finial
+    head = [["r - 0.05", "hb - 0.62 * r"], *R((1.0, -0.62), (1.05, -0.58), (1.05, -0.50), (1.12, -0.46), (1.12, -0.40), (1.20, -0.35), (1.26, -0.24), (1.27, -0.12), (1.20, -0.04), (1.08, 0.0), (1.03, 0.03), (1.03, 0.10), (1.02, 0.26), (0.94, 0.50), (0.80, 0.70), (0.60, 0.86), (0.38, 0.95), (0.30, 0.97), (0.30, 1.05), (0.22, 1.09), (0.20, 1.20), (0.13, 1.25), (0.11, 1.37), (0.0, 1.38), base="hb")]
+    seg, hole = dict(k="0", a=f"180 + hd + (i + 0.5) * {step}"), dict(k="0", a=f"180 + hd + (i + 1) * {step}")
+    W = lambda a, hw, y0, y1, segs, **k: bent_wall("r", "r", "0.24 * r", a, hw, y0, y1, segs, s=F_, hide=k.pop("hide", "top bottom left right"), **k)
+    top = "(hb - 0.55 * r)"
+    far_low, far_head = R((0, -2.62), (0.62, -1.62), (1.22, -0.92), (1.45, -0.35), (1.12, 0.0)), [["r - 0.05", "hb - 0.62 * r"], *R((1.05, -0.55), (1.27, -0.18), (1.03, 0.05), (0.94, 0.50), (0.60, 0.86), (0.28, 1.0), (0.12, 1.3), (0.14, 1.5), (0.0, 1.62), base="hb")]
+    return [*[stone_(lambda m, lv, **q: lathe(line, [0, 0, 0], m, lv, **q), s=F_, levels=lv_) for line, lv_ in ((low, MID), (head, MID), (far_low, FAR), (far_head, FAR))], stone_(lambda m, lv, **q: ball("0.125 * r", [0, "hb + 1.50 * r", 0], m, lv, **q), s=F_, levels=MID),
+            W("a", f"{step} / 2 - ha_", "0", top, 6, let=seg, count="ns_ + 1"), W("a", "ha_", "0", "wy", 1, let=hole, count="ns_", hide="bottom left right"), W("a", "ha_", "wy + sl", top, 1, let=hole, count="ns_", hide="top left right"), W("180", "hd", "dr_", top, 3, let=dict(k="0"), hide="top left right"), bent_wall("r", "r", "0.24 * r", 0, 180, "0", "hb", 14, s=F_, levels=FAR, let=dict(k="0"), hide="top bottom back"),
+            # a stone frame, a finger proud, round each opening and the door; two weathered courses at its foot
+            *[stone_(lambda m, lv, **q: box("2 * r * sin(ha_) + 0.16", 0.07, "0.10", polar("r - 0.02", "a", y), m, lv, turn=[0, "a", 0], **q), s=F_, levels=NEAR, let=hole, count="ns_") for y in ("wy - 0.07", "wy + sl")],
+            stone_(lambda m, lv, **q: lathe([["r - 0.05", 0.0], ["1.09 * r", 0.0], ["1.085 * r", "0.40 * r"], ["1.04 * r", "0.44 * r"], ["1.035 * r", "1.42 * r"], ["r - 0.004", "1.50 * r"], ["r - 0.05", "1.50 * r"]], [0, 0, 0], m, lv, sweep="360 - 2 * hd", turn=[0, "90 + hd", 0], **q), s=F_),
+            box("0.24 * r", "sl", 0.02, polar("r + 0.006", "a", "wy"), "ebonised", FAR, let=hole, count="ns_", turn=[0, "a", 0], hide="back left right top bottom"), box("2 * r * sin(hd)", "dr_", 0.02, [0, 0, "-r * cos(hd) - 0.13"], "ebonised", FAR, turn=[0, 180, 0], hide="back left right top bottom"),
+            stone_(lambda m, lv, **q: cyl("r - 0.05", 0.12, [0, "-0.12", 0], m, lv, **q), s=F_)]
 
 
 def wall_corner():
@@ -389,9 +395,9 @@ def wall_corner():
         path = [tip_b, far_b, tip_t, far_t] if sg == 1 else [far_b, tip_b, far_t, tip_t]
         u = ["0 - bt_", L, "0", L] if sg == 1 else [f"3 - {L}", "3 + bt_", f"3 - {L}", "3"]
         out += [stone_(lambda m, lv, **q: shell(2, path, 0.9, [0, 0, 0], m, lv, **q), s=F_, levels=ALL, points=[[u[0], 0], [u[1], 0], [u[2], "up"], [u[3], "up"]], steps=1, flat=True, hide="top bottom left right back"),
-                stone_(lambda m, lv, **q: prism(f"{L} - 0.8 * r", [["-0.5", "-0.1"], ["0", "-0.1"], ["0", "1.02"], ["-0.5", "1.16"]], [f"{sg} * {c} * ({L} + 0.8 * r) / 2 - {sg} * 0.03", "up", f"0 - {c} * ({L} + 0.8 * r) / 2 - 0.03"], m, lv, turn=[0, f"{yaw} - 90", 0], grain="x", **q), s=FACE("_dark"), levels=ALL)]
-    out.append(stone_(lambda m, lv, **q: part("tube", m, lv, [0, "up - 0.12", 0], points=arc("0.0", "0", "0.13", -90, 90, 5) + [["-0.1", "0.13"], ["-0.1", "-0.13"]], path=[[f"{c} * {L}", 0, f"0 - {c} * {L}"], [0, 0, 0], [f"0 - {c} * {L}", 0, f"0 - {c} * {L}"]], **q), s=FACE("_dark"), levels=MID))
-    out += [stone_(lambda m, lv, **q: upright([[0, 0], [f"{c} * {L}", f"{c} * {L}"], [f"0 - {c} * {L}", f"{c} * {L}"]], 0.12, [0, "up - 0.12", 0], m, lv, **q), s=FACE("_dark"), levels=ALL), flat_wall(f"0 - {c} * {L}", f"{c} * {L}", 0, "up - 0.06", f"{c} * {L}", 0.3, "180", s=dict(material=["castle_rubble"], pick="0"), levels=ALL, let=dict(k="0"), hide="back top bottom")]
+                stone_(lambda m, lv, **q: prism(f"{L} - 0.8 * r", [["-0.55", "-0.1"], ["0", "-0.1"], ["0", "1.21 * r"], ["-0.55", "1.32 * r"]], [f"{sg} * {c} * ({L} + 0.8 * r) / 2 - {sg} * 0.03", "up", f"0 - {c} * ({L} + 0.8 * r) / 2 - 0.03"], m, lv, turn=[0, f"{yaw} - 90", 0], grain="x", **q), s=FACE("_dark"), levels=ALL)]
+    out.append(stone_(lambda m, lv, **q: part("tube", m, lv, [0, "up - 0.36 * r", 0], points=arc("0.02", "0", "0.27 * r", -90, 90, 8) + [["-0.1", "0.27 * r"], ["-0.1", "-0.27 * r"]], path=[[f"{c} * {L}", 0, f"0 - {c} * {L}"], [0, 0, 0], [f"0 - {c} * {L}", 0, f"0 - {c} * {L}"]], **q), s=FACE("_dark"), levels=MID))
+    out += [stone_(lambda m, lv, **q: upright([[0, 0], [f"{c} * {L}", f"{c} * {L}"], [f"0 - {c} * {L}", f"{c} * {L}"]], 0.12, [0, "up - 0.12", 0], m, lv, **q), s=FACE("_dark"), levels=ALL), flat_wall(f"0.1 - {c} * {L}", f"{c} * {L} - 0.1", 0, "up - 0.06", f"{c} * {L} - 0.10", 0.3, "180", s=dict(material=["castle_rubble"], pick="0"), levels=ALL, let=dict(k="0"), hide="back top bottom")]
     return [when_("up > 0.3", out)]
 
 
@@ -410,8 +416,8 @@ def board_sentry():
 
 
 sentry_box = recipe("sentry_box", "Sentry box", M + "stone turrets 1.60 to 2.20 m across and 3 to 4 m high on a corbel of 1.50 m, walls of 20 to 30 cm, slits of 10 to 20 cm; boxes of boards of 90 cm to 1.20 m square and 2.40 to 3 m high", ["form == 0 && up > 0.3 ? max(w, 1.42 * (wl_ + bt_)) : w", "h + (form == 0 ? up : 0)", "form == 0 && up > 0.3 ? max(w, 1.42 * (wl_ + bt_)) : w"],
-    [length("w", "Largura", "Width", 2.3, 1.3, 3.2, "r"), length("h", "Altura da guarita", "Height of the box", 3.75, 2.9, 5, "y"), length("up", "Canto do muro embaixo dela", "Corner of the wall under it", 4, 0, 9, step=0.1, when="form == 0"), choice("form", "Tipo", "Kind", "stone", ("stone", "Guarita de pedra", "Stone turret"), ("boards", "De tábuas", "Of boards")), count("ns_", "Seteiras", "Slits", 5, 3, 7, "form == 0"), choice("face", "Pedra", "Stone", "render", ("render", "Alvenaria com limo", "Mossy masonry"), ("brick", "Tijolo", "Brick"), ("stone", "Pedra esquadrejada", "Squared stone"), when="form == 0"), WOOD(when="form == 1"), stuff("shingles", "Telhado", "Roof", "shingles_old", "roofing slate", "form == 1")],
-    [when_("form == 0", [lifted_by(stone_sentry(), "up"), wall_corner()]), when_("form == 1", board_sentry())], dict(r="w / 2 - 0.23", hd_="clamp(0.52 * r + 0.42, 0.7, 1.4)", hb="h - 1.30 * hd_ - 0.20 * r", bt_="up / 6.5", wl_="r + 1.5", hd="atan2(0.36, r)", dr_="min(1.95, hb - 0.2)", sl="clamp(hb - 1.35, 0.2, 0.75)", ha_="atan2(0.075, r)", uk="6.2832 * r / 360", fs="4.8", ns="1", bw="min(w - 0.36, 1.25)", bh="h - 0.12 - 0.55 * bw - 0.22"), below="form == 0 && up < 1.68 ? 1.68 : 0", over=0.4, loose=True,
+    [length("w", "Largura", "Width", 2.9, 1.3, 4, "r"), length("h", "Altura da guarita", "Height of the box", 5.1, 2.9, 6.5, "y"), length("up", "Canto do muro embaixo dela", "Corner of the wall under it", 6, 0, 10, step=0.1, when="form == 0"), choice("form", "Tipo", "Kind", "stone", ("stone", "Guarita de pedra", "Stone turret"), ("boards", "De tábuas", "Of boards")), count("ns_", "Seteiras", "Slits", 5, 3, 7, "form == 0"), choice("face", "Pedra", "Stone", "render", ("render", "Alvenaria com limo", "Mossy masonry"), ("brick", "Tijolo", "Brick"), ("stone", "Pedra esquadrejada", "Squared stone"), when="form == 0"), WOOD(when="form == 1"), stuff("shingles", "Telhado", "Roof", "shingles_old", "roofing slate", "form == 1")],
+    [when_("form == 0", [lifted_by(stone_sentry(), "up"), wall_corner()]), when_("form == 1", board_sentry())], dict(r="w / 2.94", hb="h - 1.63 * r", wy="max(1.1, 1.7 * r)", bt_="up / 6.5", wl_="1.5 * r + 3.4", hd="atan2(0.36, r)", dr_="min(1.95, hb - 0.75 * r)", sl="clamp(0.70 * r, 0.25, hb - 0.6 * r - wy - 0.1)", ha_="atan2(0.12 * r, r)", uk="6.2832 * r / 360", fs="4.8", ns="1", bw="min(w - 0.36, 1.25)", bh="h - 0.12 - 0.55 * bw - 0.22"), below="form == 0 && up < 2.64 * r ? 2.64 * r - up : 0", over=0.9, loose=True,
     anchors=[anchor("guard", "stand", [0, "form == 0 ? up : 0.12", 0], 0)], facts=[fact("slits", "Seteiras", "Slits", "ns_", when="form == 0")])
 
 save(sentry_box)

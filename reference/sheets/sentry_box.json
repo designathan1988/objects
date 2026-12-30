@@ -1,0 +1,166 @@
+{
+ "must": [
+  "slender round turret, its body almost one and a half times as high as it is wide",
+  "dome as wide as the body, without ribs, a stepped finial with a small ball",
+  "a cornice of several fillets under the dome",
+  "small oblong openings, high up",
+  "a broad roll at its foot that runs on as the cordon of the wall, then a corbel in rings that comes to a point on the corner",
+  "leaning walls, pale render left in patches near the corner, dark weathered stone elsewhere",
+  "the parapet meets it at a fifth of its height"
+ ],
+ "views": [
+  {
+   "photo": "1.jpg",
+   "form": {},
+   "known": {
+    "r": 0.986,
+    "up": 6
+   },
+   "free": {
+    "h": 5.1,
+    "p": 1.25,
+    "s": 8,
+    "t": 5,
+    "q": 3,
+    "b": 1.5,
+    "c": 0.35
+   },
+   "points": {
+    "ball": [
+     [
+      "0",
+      "up + h",
+      "0"
+     ],
+     [
+      626,
+      113
+     ]
+    ],
+    "roll": [
+     [
+      "0",
+      "up -0.33*r",
+      "0"
+     ],
+     [
+      626,
+      396
+     ]
+    ],
+    "corbel end": [
+     [
+      "0",
+      "up -0.66*r - b",
+      "0"
+     ],
+     [
+      624,
+      490
+     ]
+    ],
+    "dome foot": [
+     [
+      "0",
+      "up + h - 1.63*r",
+      "0"
+     ],
+     [
+      625,
+      198
+     ]
+    ],
+    "parapet right": [
+     [
+      "0.7071*s",
+      "up + p",
+      "-0.7071*s"
+     ],
+     [
+      1000,
+      331
+     ]
+    ],
+    "cordon right": [
+     [
+      "0.7071*s",
+      "up -c",
+      "-0.7071*s"
+     ],
+     [
+      1000,
+      422
+     ]
+    ],
+    "parapet near": [
+     [
+      "0.7071*1.05",
+      "up + p",
+      "-0.7071*1.05"
+     ],
+     [
+      680,
+      313
+     ]
+    ],
+    "cordon left": [
+     [
+      "-0.7071*t",
+      "up -c",
+      "-0.7071*t"
+     ],
+     [
+      525,
+      548
+     ]
+    ],
+    "edge": [
+     [
+      "0",
+      "up -q",
+      "q*0.2175"
+     ],
+     [
+      575,
+      640
+     ]
+    ]
+   },
+   "camera": {
+    "at": [
+     64.8862,
+     -20.225,
+     86.8555
+    ],
+    "to": [
+     58.9003,
+     -18.0905,
+     79.1345
+    ],
+    "up": [
+     0.11077,
+     0.97664,
+     0.18412
+    ],
+    "fov": 9.527,
+    "size": [
+     1024,
+     1024
+    ]
+   },
+   "sizes": {
+    "h": 4.99,
+    "p": 1.276,
+    "s": 6.985,
+    "t": 13.135,
+    "q": 5.048,
+    "b": 1.432,
+    "c": 0.434
+   },
+   "error": {
+    "mean": 0.19,
+    "most": 0.46
+   }
+  }
+ ]
+}
