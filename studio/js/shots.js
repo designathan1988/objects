@@ -7,7 +7,7 @@ import { World } from './world.js';
 
 const ROOT = new URL('../../', import.meta.url), json = async path => (await fetch(new URL(path, ROOT))).json();
 const stage = new Stage(document.getElementById('view'), { headless: true }); await stage.load();
-const materials = new Materials(await json('objects/materials.json'), new URL('objects/', ROOT)), library = new Library(materials, await json('objects/index.json'), ROOT), used = [];
+const materials = new Materials(await json('objects/materials.json'), new URL('objects/', ROOT)); await materials.first; const library = new Library(materials, await json('objects/index.json'), ROOT), used = [];
 const clear = () => { while (used.length) { const v = used.pop(); if (v.release) v.release(); else v.removeFromParent() } };
 async function place(id, values = {}, { seed = 1, x = 0, z = 0, turn = 0, open = {}, on = false, path = null, level = 0 } = {}) {
   const recipe = await library.recipe(id), v = new ObjectView(library); v.level = level; v.shares = { ...open }; v.on = on; v.setup(recipe, { ...defaults(recipe), ...values }, seed, path); v.group.position.set(x, 0, z); v.group.rotation.y = turn * Math.PI / 180; stage.scene.add(v.group); used.push(v); return v;
@@ -17,7 +17,8 @@ function floor(colour = 0xb5b8b7, radius = 14) {
   const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), r = g.createRadialGradient(128, 128, 20, 128, 128, 127); r.addColorStop(0, '#fff'); r.addColorStop(0.55, '#fff'); r.addColorStop(1, '#000'); g.fillStyle = r; g.fillRect(0, 0, 256, 256);
   const m = new THREE.Mesh(new THREE.CircleGeometry(radius, 64), materials.three('person').clone()); m.material.onBeforeCompile = materials.three('person').onBeforeCompile; m.material.customProgramCacheKey = () => 'floor'; m.material.color.set(colour); m.material.alphaMap = new THREE.CanvasTexture(c); m.material.transparent = true; m.material.roughness = 1; m.material.specularIntensity = 0; m.rotation.x = -Math.PI / 2; m.position.y = -0.001; m.receiveShadow = true; m.renderOrder = -5; stage.scene.add(m); used.push(m); return m;
 }
-function frame(low, high, { azimuth = 36, raise = 24, fov = 20, margin = 1.06, look = null, distance = null } = {}) {
+function frame(low, high, { azimuth = 36, raise = 24, fov = 20, margin = 1.06, look = null, distance = null, camera = null } = {}) {
+  if (camera) { const cam = stage.camera, at = new THREE.Vector3(...camera.at), d = at.distanceTo(new THREE.Vector3((low[0] + high[0]) / 2, (low[1] + high[1]) / 2, (low[2] + high[2]) / 2)); cam.up.set(...(camera.up ?? [0, 1, 0])); cam.fov = camera.fov; cam.near = 0.1; cam.far = d * 6 + 60; cam.position.copy(at); cam.lookAt(...camera.to); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); cam.up.set(0, 1, 0); return } // from where a photographer stood (tools/measure.py)
   const cam = stage.camera, a = azimuth * Math.PI / 180, e = raise * Math.PI / 180, way = new THREE.Vector3(Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)), c = look ? new THREE.Vector3(...look) : new THREE.Vector3((low[0] + high[0]) / 2, (low[1] + high[1]) / 2, (low[2] + high[2]) / 2);
   cam.fov = fov; cam.near = 0.05; cam.far = 4000; cam.updateProjectionMatrix(); let d = distance ?? 1; if (!distance) for (let k = 0; k < 24; k++) { // step back, and slide, until the box just fits
     cam.position.copy(c).addScaledVector(way, d); cam.lookAt(c); cam.updateMatrixWorld(); let l = 9, r = -9, b = 9, t = -9; for (const x of [low[0], high[0]]) for (const y of [low[1], high[1]]) for (const z of [low[2], high[2]]) { const q = new THREE.Vector3(x, y, z).project(cam); if (q.z > 1) { r = 9; continue } l = Math.min(l, q.x); r = Math.max(r, q.x); b = Math.min(b, q.y); t = Math.max(t, q.y) }

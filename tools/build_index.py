@@ -1,6 +1,6 @@
 """Writes objects/index.json, the studio's list of what exists, and studio/catalogue.json, the whole list with what is still to come.
 Usage: python tools/build_index.py"""
-import csv, json, os
+import csv, json, os, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GROUPS = {"build.monuments": "Monumentos", "build.fortress": "Castelos e fortes", "build.future": "Futuro", "interior.period": "Épocas e culturas", "interior.crafts": "Ofícios antigos", "city.industry": "Indústria pesada",
@@ -11,12 +11,14 @@ GROUPS = {"build.monuments": "Monumentos", "build.fortress": "Castelos e fortes"
 
 
 def main():
+    sys.path.insert(0, ROOT)
+    from check_objects import limits  # how many triangles each may have near, medium and far: the finish of the mesh fills what a recipe leaves
     rows, objects = list(csv.DictReader(open(os.path.join(ROOT, "reference", "objects.csv"), encoding="utf-8-sig"), delimiter=";")), []
     for place, _, files in sorted(os.walk(os.path.join(ROOT, "objects", "objects"))):
         for name in sorted(files):
             path = os.path.join(place, name)
             r = json.load(open(path, encoding="utf8"))
-            objects.append(dict(id=r["id"], name=r["name"], group=r["group"], place=r["place"], path=os.path.relpath(path, ROOT).replace(os.sep, "/"), picture=f"objects/pictures/{r['id']}.png"))
+            objects.append(dict(id=r["id"], name=r["name"], group=r["group"], place=r["place"], path=os.path.relpath(path, ROOT).replace(os.sep, "/"), picture=f"objects/pictures/{r['id']}.png", most=list(limits(r["group"], r["id"]))))
     order, INDEX = list(dict.fromkeys(r["group"] for r in rows)), os.path.join(ROOT, "objects", "index.json")
     objects.sort(key=lambda o: order.index(o["group"]))
     json.dump(dict(groups=[dict(id=g, name=GROUPS[g], total=sum(r["group"] == g for r in rows)) for g in order], objects=objects), open(INDEX + ".new", "w", encoding="utf8"), ensure_ascii=False, indent=1)

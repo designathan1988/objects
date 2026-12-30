@@ -273,18 +273,19 @@ function card(p) { const [w, h] = p.size, c = [[-1, 0], [1, 0], [1, 1], [-1, 1]]
 /**
  * Every triangle of `parts` at `level`, by material and by what moves together.
  * `each`: how many of each moving thing there are. `kept`: buckets of the last call, used again so that dragging makes no rubbish.
- * Gives Map "material|picture|both sides|moving|which" -> Bucket.
+ * Gives Map "material|picture|both sides|moving|which" -> Bucket. `spans`, if given, is told which triangles are whose part (wear.js).
  */
-export function mesh(parts, level = 0, each = {}, kept = new Map()) {
+export function mesh(parts, level = 0, each = {}, kept = new Map(), spans = null) {
   for (const b of kept.values()) b.clear(); const near = level === 0;
   for (const p of parts) {
     if (level < p.levels[0] || level > p.levels[1]) continue;
     const which = p.moves ? Math.floor(p.copy * (each[p.moves] ?? 1) / p.of) : 0, tail = `|${p.picture ?? ''}|${p.shape === 'card' || (p.shape === 'sheet' && level === 2) ? 1 : 0}|${p.moves ?? ''}|${which}`;
-    const room = triangles(p, level), open = material => { const key = material + tail; to = kept.get(key); if (!to) kept.set(key, to = new Bucket()); to.roomFor(room * (p.joined ? 6 : 3) + 64, room * 3) };
+    const mine = spans && { part: p.part ?? 0, copy: p.copy ?? 0, card: p.shape === 'card' || p.shape === 'puff', spans: [] }, shut = () => { const q = mine.spans[mine.spans.length - 1]; if (q) q.i1 = q.b.indices; if (q && q.i1 === q.i0) mine.spans.pop() }; if (mine) spans.push(mine);
+    const room = triangles(p, level), open = material => { const key = material + tail; if (mine) shut(); to = kept.get(key); if (!to) kept.set(key, to = new Bucket()); if (mine) mine.spans.push({ key, b: to, i0: to.indices, i1: to.indices }); to.roomFor(room * (p.joined ? 6 : 3) + 64, room * 3) };
     open(p.material); const lift = p.shape === 'box' || p.shape === 'puff' ? p.size[1] / 2 : p.shape === 'cyl' ? p.size[1] / 2 : 0; m = turning(p.turn);
     [ax, ay, az] = p.at; if (m && lift) { ax -= m[1] * lift; ay += lift - m[4] * lift; az -= m[7] * lift } // boxes and rounds turn about their middle
     joined = !!p.joined; along = p.grain ? 'xyz'.indexOf(p.grain) : 0; const own = !(joined || p.fit || (p.shape === 'shell' && p.points)); ou = !own ? 0 : hashed(p.part * 131 + p.copy, 1) * 3; ov = !own ? 0 : hashed(p.part * 131 + p.copy, 2) * 3;
-    if (p.shape === 'box') box(p, near, open); else if (p.shape === 'cyl') cyl(p, level); else if (p.shape === 'ball') ball(p, level); else if (p.shape === 'puff') puff(p, level); else if (p.shape === 'prism') prism(p, level); else if (p.shape === 'lathe') lathe(p, level); else if (p.shape === 'tube') tube(p, level); else if (p.shape === 'skin') skin(p, level); else if (p.shape === 'shell') shell(p, level); else if (p.shape === 'sheet') sheet(p, level); else card(p);
+    if (p.shape === 'box') box(p, near, open); else if (p.shape === 'cyl') cyl(p, level); else if (p.shape === 'ball') ball(p, level); else if (p.shape === 'puff') puff(p, level); else if (p.shape === 'prism') prism(p, level); else if (p.shape === 'lathe') lathe(p, level); else if (p.shape === 'tube') tube(p, level); else if (p.shape === 'skin') skin(p, level); else if (p.shape === 'shell') shell(p, level); else if (p.shape === 'sheet') sheet(p, level); else card(p); if (mine) shut();
   }
   for (const [key, b] of kept) if (!b.indices) kept.delete(key); return kept;
 }

@@ -1,0 +1,200 @@
+{
+ "must": [
+  "plan with cut corners: a narrow face between the long and the short side",
+  "walls about two thirds of the height, then a roof cut back all round to a flat top",
+  "the edge of the roof broken in flakes over a third of its length, pale limewash and rust runs under it",
+  "door near the corner of the long side: deep dark reveal, rusted steel beams bared over it",
+  "two upright slots in the long wall",
+  "gun opening in the short side: a wide recess with steps, a sill and a hood",
+  "rank grass, brambles and nettles as high as the knee all round"
+ ],
+ "views": [
+  {
+   "photo": "1.jpg",
+   "form": {},
+   "eye": 1.6,
+   "free": {
+    "w": 9,
+    "d": 6,
+    "hw": 2.1,
+    "h": 2.9,
+    "c": 0.7,
+    "b": 1.2,
+    "dx": 1.6,
+    "dw": 0.9,
+    "dh": 2.1
+   },
+   "points": {
+    "eave front right": [
+     [
+      "w/2 - c",
+      "hw",
+      "d/2"
+     ],
+     [
+      485,
+      224
+     ]
+    ],
+    "eave corner right": [
+     [
+      "w/2",
+      "hw",
+      "d/2 - c"
+     ],
+     [
+      541,
+      221
+     ]
+    ],
+    "eave far left": [
+     [
+      "-w/2 + c",
+      "hw",
+      "d/2"
+     ],
+     [
+      172,
+      311
+     ]
+    ],
+    "eave far right": [
+     [
+      "w/2",
+      "hw",
+      "-d/2 + c"
+     ],
+     [
+      868,
+      280
+     ]
+    ],
+    "top front right": [
+     [
+      "w/2 - b - c",
+      "h",
+      "d/2 - b"
+     ],
+     [
+      491,
+      187
+     ]
+    ],
+    "top corner right": [
+     [
+      "w/2 - b",
+      "h",
+      "d/2 - b - c"
+     ],
+     [
+      549,
+      182
+     ]
+    ],
+    "top far left": [
+     [
+      "-w/2 + b + c",
+      "h",
+      "d/2 - b"
+     ],
+     [
+      215,
+      270
+     ]
+    ],
+    "top far right": [
+     [
+      "w/2 - b",
+      "h",
+      "-d/2 + b + c"
+     ],
+     [
+      795,
+      235
+     ]
+    ],
+    "door left": [
+     [
+      "w/2 - dx - dw",
+      "dh",
+      "d/2"
+     ],
+     [
+      366,
+      349
+     ]
+    ],
+    "door right": [
+     [
+      "w/2 - dx",
+      "dh",
+      "d/2"
+     ],
+     [
+      438,
+      348
+     ]
+    ],
+    "foot front right": [
+     [
+      "w/2 - c",
+      "0",
+      "d/2"
+     ],
+     [
+      484,
+      494
+     ]
+    ],
+    "foot corner right": [
+     [
+      "w/2",
+      "0",
+      "d/2 - c"
+     ],
+     [
+      541,
+      498
+     ]
+    ]
+   },
+   "camera": {
+    "at": [
+     16.6162,
+     1.5919,
+     12.0899
+    ],
+    "to": [
+     8.8637,
+     1.5978,
+     5.7734
+    ],
+    "up": [
+     0.0018,
+     1.0,
+     -0.00128
+    ],
+    "fov": 52.088,
+    "size": [
+     1024,
+     768
+    ]
+   },
+   "sizes": {
+    "w": 16.46,
+    "d": 10.617,
+    "hw": 3.882,
+    "h": 4.841,
+    "c": 0.599,
+    "b": 1.047,
+    "dx": 1.751,
+    "dw": 2.264,
+    "dh": 2.187
+   },
+   "error": {
+    "mean": 0.26,
+    "most": 0.5
+   }
+  }
+ ]
+}

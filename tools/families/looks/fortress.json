@@ -1,1 +1,90 @@
-{"tower_round": {"shot": {"azimuth": 14, "raise": 1, "fov": 26, "margin": 1.0}}}
+{
+"tower_round": {
+"shot": {
+"azimuth": 14,
+"raise": 1,
+"fov": 26,
+"margin": 1.0
+}
+},
+"gatehouse": {
+"shot": {
+"azimuth": -14,
+"raise": 7,
+"fov": 32,
+"margin": 1.0
+}
+},
+"machicolation": {
+"shot": {
+"azimuth": -24,
+"raise": -14,
+"fov": 30,
+"margin": 1.02
+}
+},
+"portcullis": {
+"shot": {
+"azimuth": -10,
+"raise": 2,
+"fov": 30,
+"margin": 1.05
+}
+},
+"drawbridge": {
+"shot": {
+"azimuth": 38,
+"raise": 4,
+"fov": 34,
+"margin": 1.0
+}
+},
+"palisade": {
+"shot": {
+"azimuth": -32,
+"raise": 2,
+"fov": 34,
+"margin": 1.0
+}
+},
+"moat": {
+"shot": {
+"azimuth": 28,
+"raise": 24,
+"fov": 36,
+"margin": 0.95
+}
+},
+"bunker": {
+"shot": {
+"azimuth": 48,
+"raise": 6,
+"fov": 36,
+"margin": 1.0
+}
+},
+"bastion": {
+"shot": {
+"azimuth": -16,
+"raise": 30,
+"fov": 36,
+"margin": 0.95
+}
+},
+"watchtower": {
+"shot": {
+"azimuth": -28,
+"raise": -2,
+"fov": 34,
+"margin": 1.0
+}
+},
+"sentry_box": {
+"shot": {
+"azimuth": -34,
+"raise": -6,
+"fov": 32,
+"margin": 1.0
+}
+}
+}

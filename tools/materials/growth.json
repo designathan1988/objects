@@ -1,0 +1,5 @@
+{"materials": [
+ ["growth", "none", "#bcbcbc", null, 0.85, 0, null, null, {"soft": true}],
+ ["growth_dark", "none", "#949a8c", null, 0.85, 0, null, null, {"soft": true}],
+ ["growth_pale", "none", "#cfcab6", null, 0.85, 0, null, null, {"soft": true}]
+]}

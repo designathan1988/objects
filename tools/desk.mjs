@@ -10,7 +10,7 @@ import { serve, browser } from './shoot.mjs';
 const NOTE = join(tmpdir(), 'city_desk.json'), HOME = 30 * 60e3, PAGES = +(process.env.PAGES ?? 2), [files, url] = await serve(), b = await browser(), pages = [], waiting = []; let last = Date.now(), round = 0;
 const open = async () => { const p = await b.newPage(); p.faults = []; p.on('pageerror', e => p.faults.push(e.message)); p.on('console', m => { if (m.type() === 'error') p.faults.push(m.text().slice(0, 400)) }); await p.goto(`${url}/studio/shots.html`); await p.waitForFunction('window.ready', null, { timeout: 60000 }); p.round = 0; p.stamp = await stamp(); return p };
 /** When the page itself or the materials change, the page is opened again. */
-const stamp = async () => Math.max(...await Promise.all(['objects/materials.json', 'recipe.js', ...['shots', 'stage', 'materials', 'view', 'mesh', 'world', 'scenes'].map(n => `studio/js/${n}.js`)].map(async f => (await stat(new URL(`../${f}`, import.meta.url))).mtimeMs)));
+const stamp = async () => Math.max(...await Promise.all(['objects/materials.json', 'recipe.js', ...['shots', 'stage', 'materials', 'view', 'mesh', 'wear', 'world', 'scenes'].map(n => `studio/js/${n}.js`), 'addons/objects/shaders/surface.gdshaderinc'].map(async f => (await stat(new URL(`../${f}`, import.meta.url))).mtimeMs)));
 for (let k = 0; k < PAGES; k++) pages.push(await open());
 /** The page takes work until there is none. */
 async function work(k) {

@@ -1,0 +1,71 @@
+{
+ "id": "palisade",
+ "name": {"pt": "Paliçada", "en": "Palisade"},
+ "group": "build.fences",
+ "place": "run",
+ "source": "Usual sizes: trunks of 18 to 35 cm split in two and sharpened, 2.50 to 4 m high above the ground, set close together; walk of 80 cm to 1.20 m about 1.30 m below the points; gate of 2.40 to 3.50 m",
+ "box": ["len", "h", "walk ? 2 * (ww + sw * 0.5 + 0.16) : sw + 0.34"],
+ "over": 0.62,
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.6, "max": 4.5, "step": 0.001, "default": 3, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "sw", "name": {"pt": "Largura dos troncos", "en": "Width of the trunks"}, "type": "length", "unit": "m", "min": 0.16, "max": 0.4, "step": 0.01, "default": 0.27},
+  {"id": "walk", "name": {"pt": "Passadiço atrás", "en": "Walk behind"}, "type": "switch", "default": false},
+  {"id": "ww", "name": {"pt": "Largura do passadiço", "en": "Width of the walk"}, "type": "length", "unit": "m", "min": 0.7, "max": 1.6, "step": 0.05, "default": 1, "when": "walk"},
+  {"id": "gate", "name": {"pt": "Portão", "en": "Gate"}, "type": "switch", "default": false},
+  {"id": "gw_", "name": {"pt": "Largura do portão", "en": "Width of the gate"}, "type": "length", "unit": "m", "min": 2, "max": 3.6, "step": 0.1, "default": 2.8, "when": "gate"},
+  {"id": "weeds", "name": {"pt": "Mato no pé", "en": "Weeds at the foot"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.5},
+  {"id": "planks", "name": {"pt": "Tábuas", "en": "Boards"}, "type": "material", "kinds": ["wood"], "default": "planks_grey"}
+ ],
+ "let": [
+  {"id": "ns_", "is": "max(1, round(len / (sw * 0.97)))"},
+  {"id": "nb", "is": "max(2, round(len / 0.24))"},
+  {"id": "wy", "is": "max(0.5, h - 1.3)"},
+  {"id": "gw", "is": "min(gw_, len - 0.9)"},
+  {"id": "gated", "is": "gate && len > 2.9"}
+ ],
+ "parts": [
+  {"shape": "skin", "let": [{"id": "x_", "is": "-len / 2 + (i + 0.5) * len / ns_"}, {"id": "r_", "is": "i * 7.3 + 1"}, {"id": "wd", "is": "sw * (0.94 + 0.16 * rand(r_))"}, {"id": "hh", "is": "h - 0.42 * rand(r_ + 1)"}, {"id": "cut_", "is": "0.34 + 0.2 * rand(r_ + 2)"}, {"id": "lx", "is": "0.13 * (rand(r_ + 3) - 0.5)"}, {"id": "lz", "is": "0.05 * (rand(r_ + 4) - 0.5)"}, {"id": "tx", "is": "0.3 * wd * (rand(r_ + 5) - 0.5)"}, {"id": "th", "is": "0.74 + 0.2 * rand(r_ + 6)"}], "points": [["wd / 2 * 1.04", "wd / 2 * th * 1.03"], ["wd / 2 * (0.95 + 0.07 * rand(r_ + 11))", "wd / 2 * th"], ["wd / 2", "wd / 2 * th * 0.97"], ["wd * 0.27", "wd * 0.24 * th"], ["0.012", "0.010"]], "path": [[0, 0, 0], ["0.4 * lx + 0.012 * (rand(r_ + 10) - 0.5)", "0.45 * hh", "0.4 * lz"], ["lx", "hh - cut_", "lz"], ["lx + 0.45 * tx", "hh - 0.42 * cut_", "lz"], ["lx + tx", "hh", "lz - 0.02"]], "at": ["x_", 0, "0.0"], "around": 9, "steps": 1, "grain": "y", "count": "ns_", "turn": [0, "(rand(r_ + 8) < 0.5 ? 0 : 180) + 16 * (rand(r_ + 9) - 0.5)", 0], "pick": "rand(r_ + 7) < 0.62 ? 0 : 1", "when": "!gated || abs(x_) > gw / 2 + 0.17", "material": ["trunk_grey", "planks_grey"], "levels": [0, 0]},
+  {"shape": "skin", "let": [{"id": "x_", "is": "-len / 2 + (i + 0.5) * len / ns_"}, {"id": "r_", "is": "i * 7.3 + 1"}, {"id": "wd", "is": "sw * (0.94 + 0.16 * rand(r_))"}, {"id": "hh", "is": "h - 0.42 * rand(r_ + 1)"}, {"id": "cut_", "is": "0.34 + 0.2 * rand(r_ + 2)"}, {"id": "lx", "is": "0.13 * (rand(r_ + 3) - 0.5)"}, {"id": "lz", "is": "0.05 * (rand(r_ + 4) - 0.5)"}, {"id": "tx", "is": "0.3 * wd * (rand(r_ + 5) - 0.5)"}, {"id": "th", "is": "0.74 + 0.2 * rand(r_ + 6)"}], "points": [["wd / 2 * 1.04", "wd / 2 * th * 1.03"], ["wd / 2", "wd / 2 * th * 0.97"], ["0.012", "0.010"]], "path": [[0, 0, 0], ["lx", "hh - cut_", "lz"], ["lx + tx", "hh", "lz - 0.02"]], "at": ["x_", 0, "0.0"], "around": 6, "steps": 1, "grain": "y", "count": "ns_", "turn": [0, "(rand(r_ + 8) < 0.5 ? 0 : 180) + 16 * (rand(r_ + 9) - 0.5)", 0], "pick": "rand(r_ + 7) < 0.62 ? 0 : 1", "when": "!gated || abs(x_) > gw / 2 + 0.17", "material": ["trunk_grey", "planks_grey"], "levels": [1, 1]},
+  {"shape": "skin", "let": [{"id": "x_", "is": "-len / 2 + (i + 0.5) * len / ns_"}, {"id": "r_", "is": "i * 7.3 + 1"}, {"id": "wd", "is": "sw * (0.94 + 0.16 * rand(r_))"}, {"id": "hh", "is": "h - 0.42 * rand(r_ + 1)"}, {"id": "cut_", "is": "0.34 + 0.2 * rand(r_ + 2)"}, {"id": "lx", "is": "0.13 * (rand(r_ + 3) - 0.5)"}, {"id": "lz", "is": "0.05 * (rand(r_ + 4) - 0.5)"}, {"id": "tx", "is": "0.3 * wd * (rand(r_ + 5) - 0.5)"}, {"id": "th", "is": "0.74 + 0.2 * rand(r_ + 6)"}], "points": [["wd / 2 * 1.04", "wd / 2 * th * 1.03"], ["wd / 2", "wd / 2 * th * 0.97"], ["0.012", "0.010"]], "path": [[0, 0, 0], ["lx", "hh - cut_", "lz"], ["lx + tx", "hh", "lz - 0.02"]], "at": ["x_", 0, "0.0"], "around": 4, "steps": 1, "square": 0.2, "grain": "y", "count": "ns_", "turn": [0, "(rand(r_ + 8) < 0.5 ? 0 : 180) + 16 * (rand(r_ + 9) - 0.5)", 0], "pick": "rand(r_ + 7) < 0.62 ? 0 : 1", "when": "!gated || abs(x_) > gw / 2 + 0.17", "material": ["trunk_grey", "planks_grey"], "levels": [2, 2]},
+  {"shape": "box", "let": [{"id": "sd", "is": "i % 2 == 0 ? -1 : 1"}, {"id": "ln", "is": "gated ? len / 2 - gw / 2 : len / 2"}], "size": ["ln", 0.17, 0.075], "at": ["sd * (len / 2 - ln / 2)", "0.30 * h", "-sw * 0.5 - 0.02"], "count": 2, "grain": "x", "round": 0.008, "material": "planks", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "sd", "is": "i % 2 == 0 ? -1 : 1"}, {"id": "ln", "is": "gated ? len / 2 - gw / 2 : len / 2"}], "size": ["ln", 0.17, 0.075], "at": ["sd * (len / 2 - ln / 2)", "0.72 * h", "-sw * 0.5 - 0.02"], "count": 2, "grain": "x", "round": 0.008, "material": "planks", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.014, 0.05, 0.014], "at": ["-len / 2 + (floor(i / 2) + 0.5) * len / ns_", "(i % 2 == 0 ? 0.30 : 0.72) * h + 0.085", "-sw * 0.5 - 0.09"], "count": "2 * ns_", "turn": [90, 0, 0], "when": "!gated || abs(-len / 2 + (floor(i / 2) + 0.5) * len / ns_) > gw / 2 + 0.17", "material": "iron_wrought", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.1, "wy - 0.2", 0.09], "at": ["-len / 2 + (i + 0.5) * len / max(2, round(len / 2.2))", 0, "(-sw * 0.5 - 0.08) - ww + 0.12"], "count": "max(2, round(len / 2.2))", "grain": "y", "material": "trunk_grey", "levels": [0, 2], "when": "walk"},
+  {"shape": "box", "size": [0.13, 0.16, "ww + 0.05"], "at": ["-len / 2 + (i + 0.5) * len / max(2, round(len / 2.2))", "wy - 0.22", "(-sw * 0.5 - 0.08) - ww / 2"], "count": "max(2, round(len / 2.2))", "grain": "z", "round": 0.01, "material": "planks", "levels": [0, 1], "when": "walk"},
+  {"shape": "tube", "path": [[0, "wy - 0.95", 0], [0, "wy - 0.20", 0.62]], "at": ["-len / 2 + (i + 0.5) * len / max(2, round(len / 2.2))", 0, "(-sw * 0.5 - 0.08) - ww + 0.14"], "radius": 0.045, "section": "square", "count": "max(2, round(len / 2.2))", "material": "planks", "levels": [0, 1], "when": "walk"},
+  {"shape": "box", "size": ["len / nb - 0.012", 0.05, "ww + 0.08 * (rand(i) - 0.5)"], "at": ["-len / 2 + (i + 0.5) * len / nb", "wy - 0.06 + 0.006 * rand(i + 3)", "(-sw * 0.5 - 0.08) - ww / 2"], "count": "nb", "grain": "z", "material": "planks", "levels": [0, 0], "when": "walk"},
+  {"shape": "box", "size": ["len", 0.05, "ww"], "at": [0, "wy - 0.06", "(-sw * 0.5 - 0.08) - ww / 2"], "grain": "z", "material": "planks", "levels": [1, 2], "when": "walk"},
+  {"shape": "skin", "points": [[0.17, 0.17], [0.16, 0.165], [0.155, 0.155], [0.02, 0.02]], "path": [[0, 0, 0], [0, "0.5 * h", 0], [0, "h + 0.42", 0], [0, "h + 0.60", 0]], "at": ["(i == 0 ? -1 : 1) * (gw / 2 + 0.02)", 0, 0], "around": 10, "steps": 1, "count": 2, "grain": "y", "material": "trunk_grey", "levels": [0, 2], "when": "gated"},
+  {"shape": "box", "size": ["gw + 0.9", 0.2, 0.2], "at": [0, "h + 0.10", -0.2], "grain": "x", "round": 0.02, "material": "planks", "levels": [0, 2], "when": "gated"},
+  {"shape": "box", "size": ["(gw / 2 - 0.19) / 5 - 0.008", "(h - 0.12) - 0.05 - 0.10 * rand(i + 2)", "0.055"], "at": ["-1 * (gw / 2 - 0.17) + 1 * ((i + 0.5) * (gw / 2 - 0.19) / 5)", 0.07, 0], "count": 5, "grain": "y", "round": 0.006, "moves": "leaf_a", "when": "gated", "material": "planks", "levels": [0, 1]},
+  {"shape": "box", "size": ["(gw / 2 - 0.19)", "(h - 0.12) - 0.12", 0.05], "at": ["-1 * (gw / 2 - 0.17) + 1 * ((gw / 2 - 0.19) / 2)", 0.07, 0], "grain": "y", "moves": "leaf_a", "when": "gated", "material": "planks", "levels": [2, 2]},
+  {"shape": "box", "size": ["(gw / 2 - 0.19) - 0.03", 0.15, 0.06], "at": ["-1 * (gw / 2 - 0.17) + 1 * ((gw / 2 - 0.19) / 2)", "(i == 0 ? 0.16 : 0.74) * (h - 0.12)", -0.055], "count": 2, "grain": "x", "moves": "leaf_a", "when": "gated", "material": "planks", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.05], "points": [["-1 * (gw / 2 - 0.17) + 1 * (0.05)", "0.16 * (h - 0.12) + 0.15"], ["-1 * (gw / 2 - 0.17) + 1 * (0.22)", "0.16 * (h - 0.12) + 0.15"], ["-1 * (gw / 2 - 0.17) + 1 * ((gw / 2 - 0.19) - 0.05)", "0.74 * (h - 0.12)"], ["-1 * (gw / 2 - 0.17) + 1 * ((gw / 2 - 0.19) - 0.22)", "0.74 * (h - 0.12)"]], "at": [0, 0, -0.055], "grain": "x", "moves": "leaf_a", "when": "gated", "material": "planks", "levels": [0, 1]},
+  {"shape": "box", "size": ["0.8 * (gw / 2 - 0.19)", 0.05, 0.012], "at": ["-1 * (gw / 2 - 0.17) + 1 * (0.4 * (gw / 2 - 0.19) - 0.03)", "(i == 0 ? 0.16 : 0.74) * (h - 0.12) + 0.05", 0.033], "count": 2, "moves": "leaf_a", "when": "gated", "material": "iron_wrought", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.025, 0.14, 0.025], "at": ["-1 * (gw / 2 - 0.17) + 1 * (-0.03)", "(i == 0 ? 0.16 : 0.74) * (h - 0.12) + 0.005", 0.02], "count": 2, "moves": "leaf_a", "when": "gated", "material": "iron_wrought", "levels": [0, 0]},
+  {"shape": "box", "size": ["(gw / 2 - 0.19) / 5 - 0.008", "(h - 0.12) - 0.05 - 0.10 * rand(i + 4)", "0.055"], "at": ["1 * (gw / 2 - 0.17) + -1 * ((i + 0.5) * (gw / 2 - 0.19) / 5)", 0.07, 0], "count": 5, "grain": "y", "round": 0.006, "moves": "leaf_b", "when": "gated", "material": "planks", "levels": [0, 1]},
+  {"shape": "box", "size": ["(gw / 2 - 0.19)", "(h - 0.12) - 0.12", 0.05], "at": ["1 * (gw / 2 - 0.17) + -1 * ((gw / 2 - 0.19) / 2)", 0.07, 0], "grain": "y", "moves": "leaf_b", "when": "gated", "material": "planks", "levels": [2, 2]},
+  {"shape": "box", "size": ["(gw / 2 - 0.19) - 0.03", 0.15, 0.06], "at": ["1 * (gw / 2 - 0.17) + -1 * ((gw / 2 - 0.19) / 2)", "(i == 0 ? 0.16 : 0.74) * (h - 0.12)", -0.055], "count": 2, "grain": "x", "moves": "leaf_b", "when": "gated", "material": "planks", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.05], "points": [["1 * (gw / 2 - 0.17) + -1 * ((gw / 2 - 0.19) - 0.22)", "0.74 * (h - 0.12)"], ["1 * (gw / 2 - 0.17) + -1 * ((gw / 2 - 0.19) - 0.05)", "0.74 * (h - 0.12)"], ["1 * (gw / 2 - 0.17) + -1 * (0.22)", "0.16 * (h - 0.12) + 0.15"], ["1 * (gw / 2 - 0.17) + -1 * (0.05)", "0.16 * (h - 0.12) + 0.15"]], "at": [0, 0, -0.055], "grain": "x", "moves": "leaf_b", "when": "gated", "material": "planks", "levels": [0, 1]},
+  {"shape": "box", "size": ["0.8 * (gw / 2 - 0.19)", 0.05, 0.012], "at": ["1 * (gw / 2 - 0.17) + -1 * (0.4 * (gw / 2 - 0.19) - 0.03)", "(i == 0 ? 0.16 : 0.74) * (h - 0.12) + 0.05", 0.033], "count": 2, "moves": "leaf_b", "when": "gated", "material": "iron_wrought", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.025, 0.14, 0.025], "at": ["1 * (gw / 2 - 0.17) + -1 * (-0.03)", "(i == 0 ? 0.16 : 0.74) * (h - 0.12) + 0.005", 0.02], "count": 2, "moves": "leaf_b", "when": "gated", "material": "iron_wrought", "levels": [0, 0]},
+  {"shape": "box", "size": ["gw - 0.5", 0.12, 0.1], "at": [0, "0.45 * h", -0.14], "grain": "x", "round": 0.01, "when": "gated", "moves": "bolt", "material": "planks", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "i_", "is": "i"}], "path": [[0, 0.16, 0.0], [0, 0.16, -0.06], [0, -0.02, -0.06], [0, -0.02, -0.19], [0, 0.1, -0.19]], "at": ["(i == 0 ? -1 : 1) * 0.3 * gw", "0.45 * h", -0.03], "radius": 0.012, "count": 2, "when": "gated", "moves": "bolt", "material": "iron_wrought", "levels": [0, 0]},
+  {"shape": "card", "let": [{"id": "x", "is": "(rand(i * 3 + 1) - 0.5) * len"}], "size": ["0.4 + 0.3 * rand(i + 5)", "0.16 + 0.22 * rand(i + 9)"], "at": ["x", 0, "(i % 3 == 0 ? -1 : 1) * (sw * 0.5 + 0.06 + 0.1 * rand(i * 5))"], "count": "round(len * 14 * weeds)", "turn": [0, "360 * rand(i * 7)", 0], "picture": "tuft", "pick": "rand(i + 12) < 0.25 ? 1 : 0", "when": "!gated || abs(x) > gw / 2 + 0.2", "material": ["leaf_hedge", "leaf_straw"], "levels": [0, 1]}
+ ],
+ "corner": [
+  {"shape": "skin", "points": [["sw * 0.53", "sw * 0.53"], ["sw * 0.52", "sw * 0.52"], ["sw * 0.5", "sw * 0.5"], [0.015, 0.015]], "path": [[0, 0, 0], [0, "0.5 * h", 0], [0, "h - 0.52", 0], [0.02, "h - 0.12", 0]], "at": [0, 0, 0], "around": 9, "steps": 1, "grain": "y", "material": "trunk_grey", "levels": [0, 2]}
+ ],
+ "end": [
+  {"shape": "skin", "points": [["sw * 0.53", "sw * 0.53"], ["sw * 0.52", "sw * 0.52"], ["sw * 0.5", "sw * 0.5"], [0.015, 0.015]], "path": [[0, 0, 0], [0, "0.5 * h", 0], [0, "h - 0.52", 0], [0.02, "h - 0.12", 0]], "at": ["-sw * 0.3", 0, 0], "around": 9, "steps": 1, "grain": "y", "material": "trunk_grey", "levels": [0, 2]}
+ ],
+ "moving": [
+  {"id": "bolt", "name": {"pt": "Tranca", "en": "Bar"}, "kind": "slide", "axis": [0, 1, 0], "at": [0, 0, 0], "open": 0.16, "seconds": 0.8, "when": "gated"},
+  {"id": "leaf_a", "name": {"pt": "Portão", "en": "Gate"}, "kind": "hinge", "axis": [0, 1, 0], "at": ["-gw / 2 + 0.14", 0, 0], "open": 95, "seconds": 2.4, "when": "gated"},
+  {"id": "leaf_b", "with": "leaf_a", "name": {"pt": "Portão", "en": "Gate"}, "kind": "hinge", "axis": [0, 1, 0], "at": ["gw / 2 - 0.14", 0, 0], "open": -95, "seconds": 2.4, "when": "gated"}
+ ],
+ "facts": [
+  {"id": "trunks", "name": {"pt": "Troncos no trecho", "en": "Trunks in the run"}, "is": "ns_", "unit": "count"}
+ ]
+}

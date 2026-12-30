@@ -1,8 +1,9 @@
 // An object of the studio: a recipe, its values and its triangles. Equal objects share one Model.
 import * as THREE from 'three';
-import { build, details, bounds, triangles, settle, turned } from '../../recipe.js';
+import { build, details, bounds, settle, turned } from '../../recipe.js';
 import { FIRE } from './fire.js';
-import { mesh } from './mesh.js';
+import { mesh, Bucket } from './mesh.js';
+import { finish } from './wear.js';
 
 const RAD = Math.PI / 180, HEAD = 2.1, UP = new THREE.Vector3(0, 1, 0);
 /** The pieces of a run along `path` ([x, z] in metres): one per straight, one per corner, one per end. Anything else is one piece. */
@@ -18,12 +19,12 @@ function pieces(recipe, values, seed, path) {
 
 class Piece {
   constructor() { this.kept = new Map(); this.geometry = new Map() }
-  fill(parts, level, each) {
-    mesh(parts, level, each, this.kept); const live = new Set();
-    for (const [key, b] of this.kept) {
+  fill(parts, level, each, how = null) { // `how`: the finish of wear.js: what a material is, how many triangles there may be
+    const spans = how ? [] : null; mesh(parts, level, each, this.kept, spans); const live = new Set(), done = how ? finish(this.kept, spans, { ...how, Bucket, level }) : this.kept; this.triangles = 0; for (const b of done.values()) this.triangles += b.indices / 3;
+    for (const [key, b] of done) {
       live.add(key); let g = this.geometry.get(key);
-      if (!g || g.userData.room !== b.position) { g?.dispose(); g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(b.position, 3)); g.setAttribute('normal', new THREE.BufferAttribute(b.normal, 3)); g.setAttribute('uv', new THREE.BufferAttribute(b.uv, 2)); g.setIndex(new THREE.BufferAttribute(b.index, 1)); g.userData.room = b.position; if (b.index !== g.index.array) throw Error('room'); this.geometry.set(key, g) }
-      else { if (g.index.array !== b.index) g.setIndex(new THREE.BufferAttribute(b.index, 1)); for (const [a, n] of [[g.attributes.position, b.vertices * 3], [g.attributes.normal, b.vertices * 3], [g.attributes.uv, b.vertices * 2], [g.index, b.indices]]) { a.clearUpdateRanges(); a.addUpdateRange(0, n); a.needsUpdate = true } }
+      if (!g || g.userData.room !== b.position) { g?.dispose(); g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(b.position, 3)); g.setAttribute('normal', new THREE.BufferAttribute(b.normal, 3)); g.setAttribute('uv', new THREE.BufferAttribute(b.uv, 2)); if (b.colour) g.setAttribute('wear', new THREE.BufferAttribute(b.colour, 4, true)); g.setIndex(new THREE.BufferAttribute(b.index, 1)); g.userData.room = b.position; if (b.index !== g.index.array) throw Error('room'); this.geometry.set(key, g) }
+      else { if (g.index.array !== b.index) g.setIndex(new THREE.BufferAttribute(b.index, 1)); for (const [a, n] of [[g.attributes.position, b.vertices * 3], [g.attributes.normal, b.vertices * 3], [g.attributes.uv, b.vertices * 2], ...(b.colour ? [[g.attributes.wear, b.vertices * 4]] : []), [g.index, b.indices]]) { a.clearUpdateRanges(); a.addUpdateRange(0, n); a.needsUpdate = true } }
       g.setDrawRange(0, b.indices); g.boundingSphere ??= new THREE.Sphere(); const s = g.boundingSphere, low = [Infinity, Infinity, Infinity], high = [-Infinity, -Infinity, -Infinity]; for (let k = 0; k < b.vertices * 3; k++) { const v = b.position[k], a = k % 3; if (v < low[a]) low[a] = v; if (v > high[a]) high[a] = v } s.center.set((low[0] + high[0]) / 2, (low[1] + high[1]) / 2, (low[2] + high[2]) / 2); s.radius = Math.hypot(high[0] - low[0], high[1] - low[1], high[2] - low[2]) / 2;
     }
     for (const [key, g] of this.geometry) if (!live.has(key)) { g.dispose(); this.geometry.delete(key) }
@@ -34,11 +35,11 @@ class Piece {
 /** Triangles for one set of values. Kept by `Models` and shared. */
 class Model {
   constructor() { this.pieces = []; this.uses = 0 }
-  make(recipe, values, seed, path, level) {
+  make(recipe, values, seed, path, level, how = null) {
     const list = pieces(recipe, values, seed, path); while (this.pieces.length > list.length) this.pieces.pop().dispose(); while (this.pieces.length < list.length) this.pieces.push(new Piece());
     this.places = list; this.details = details(recipe, values, seed, list[0].extra); const all = m => Object.fromEntries(m.map(q => [q.id, q.of])); this.each = all(this.details.moving); this.triangles = 0; this.partCount = 0; const low = [Infinity, Infinity, Infinity], high = [-Infinity, -Infinity, -Infinity];
-    list.forEach((place, k) => { const parts = build(recipe, values, seed, place.extra, place.which); this.pieces[k].parts = parts; this.partCount += parts.length; place.moving = k && this.details.moving.length ? details(recipe, values, seed, place.extra).moving : this.details.moving; this.pieces[k].fill(parts, level, all(place.moving)); // each stretch of a run has its own doors, hung where its own length puts them
-      for (const p of parts) if (p.levels[0] <= level && level <= p.levels[1]) this.triangles += triangles(p, level);
+    list.forEach((place, k) => { const parts = build(recipe, values, seed, place.extra, place.which); this.pieces[k].parts = parts; this.partCount += parts.length; place.moving = k && this.details.moving.length ? details(recipe, values, seed, place.extra).moving : this.details.moving; this.pieces[k].fill(parts, level, all(place.moving), how && { ...how, seed }); // each stretch of a run has its own doors, hung where its own length puts them
+      this.triangles += this.pieces[k].triangles;
       if (parts.length) { const [a, b] = bounds(parts), c = Math.cos(place.turn * RAD), s = Math.sin(place.turn * RAD); for (const x of [a[0], b[0]]) for (const z of [a[2], b[2]]) { const X = place.at[0] + x * c + z * s, Z = place.at[1] - x * s + z * c; low[0] = Math.min(low[0], X); high[0] = Math.max(high[0], X); low[2] = Math.min(low[2], Z); high[2] = Math.max(high[2], Z) } low[1] = Math.min(low[1], a[1]); high[1] = Math.max(high[1], b[1]) } });
     this.bounds = [low, high]; this.halves = this.flat = null;
   }
@@ -53,13 +54,13 @@ class Model {
   dispose() { for (const p of this.pieces) p.dispose() }
 }
 export class Models {
-  constructor() { this.made = new Map() }
+  constructor() { this.made = new Map(); this.how = () => null }
   key(recipe, values, seed, path, level) { return `${recipe.id}|${recipe.version ?? 0}|${JSON.stringify(values)}|${seed}|${path ? JSON.stringify(path) : ''}|${level}` }
   take(recipe, values, seed, path, level, old) {
     const key = this.key(recipe, values, seed, path, level); let m = this.made.get(key); if (m && m === old) return m;
     if (m) { m.uses++; this.drop(old); return m }
     if (old && old.uses === 1) { m = old; this.made.delete(m.key) } else { m = new Model(); m.uses = 1; if (old) this.drop(old) }
-    try { m.make(recipe, values, seed, path, level) } catch (e) { if (m === old) this.made.set(m.key, m); throw e } m.key = key; this.made.set(key, m); return m;
+    try { m.make(recipe, values, seed, path, level, this.how(recipe, level)) } catch (e) { if (m === old) this.made.set(m.key, m); throw e } m.key = key; this.made.set(key, m); return m;
   }
   drop(m) { if (m && --m.uses === 0) { this.made.delete(m.key); m.dispose() } }
 }
@@ -156,7 +157,7 @@ export function kelvin(k) { const t = k / 100, c = x => Math.max(0, Math.min(255
 /** A sheet seen from afar has one face, drawn from both sides: it casts its shadow from a little behind, or it would lie in its own shade. */
 const THIN = new THREE.MeshDepthMaterial({ side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 6 });
 export class Library {
-  constructor(materials, index, root) { this.materials = materials; this.index = index; this.root = root; this.recipes = new Map(); this.files = new Map(); this.models = new Models(); this.lumen = 0.016; this.dark = true }
+  constructor(materials, index, root) { this.materials = materials; this.index = index; this.root = root; this.recipes = new Map(); this.files = new Map(); this.models = new Models(); this.finishing = true; this.models.how = (recipe, level) => this.finishing ? { book: name => materials.get(name), most: this.index.objects.find(o => o.id === recipe.id)?.most?.[level] ?? Infinity, grounded: ["ground", "run", "area", "floor"].includes(recipe.place) } : null; this.lumen = 0.016; this.dark = true }
   /** A recipe as it is written: a file of its own, or, in the packed page, one entry (`file#id`) of its group's file. */
   async text(id) { const [file, key] = this.index.objects.find(o => o.id === id).path.split('#'); if (!this.files.has(file)) this.files.set(file, fetch(new URL(file, this.root)).then(r => { if (!r.ok) throw new Error(`${file}: ${r.status}`); return key ? r.json() : r.text() })); try { const t = await this.files.get(file); return key ? t[key] : t } catch (e) { this.files.delete(file); throw e } }
   async recipe(id) { if (!this.recipes.has(id)) this.recipes.set(id, JSON.parse(await this.text(id))); return this.recipes.get(id) }
