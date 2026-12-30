@@ -40,9 +40,19 @@ cone = recipe("roof_cone", "Conical roof", "Reference: tower and kiosk; slope of
     dict(ww="w + 2 * eave", hr="min(h, 2.5 * ww)", yb="h - hr", nr="clamp(round(ww * 3.14 / 0.9), 8, 40)"), below=0.05, over="max(0.33, w * 0.16)", loose=True, facts=[fact("pitch", "Inclinação média", "Mean pitch", "atan2(hr, ww / 2)", "deg")])
 
 ONION = [[0.36, 0.0], [0.40, 0.03], [0.46, 0.09], [0.498, 0.18], [0.49, 0.28], [0.44, 0.38], [0.36, 0.47], [0.26, 0.56], [0.17, 0.65], [0.10, 0.75], [0.05, 0.86], [0.02, 0.96], [0.012, 1.0]]
+def smoother(points, many=3):
+    """The same line with more points, bent evenly (Catmull and Rom)."""
+    out = []
+    for k in range(len(points) - 1):
+        p = [points[max(0, min(len(points) - 1, k + d))] for d in (-1, 0, 1, 2)]
+        out += [[round(0.5 * (2 * p[1][i] + (p[2][i] - p[0][i]) * f + (2 * p[0][i] - 5 * p[1][i] + 4 * p[2][i] - p[3][i]) * f * f + (3 * p[1][i] - p[0][i] - 3 * p[2][i] + p[3][i]) * f ** 3), 4) for i in (0, 1)] for f in (n / many for n in range(many))]
+    return out + [points[-1]]
+
+
+FINE = smoother(ONION)
 onion = recipe("roof_onion", "Onion dome", "Reference: onion dome with a height of 1.1 to 1.5 times the diameter, drum with 70% of the width", ["w", "h", "w"], [R(3, 0.8, 12), H(4.2, 1, 18), length("drum", "Altura do tambor", "Drum height", 0.7, 0.1, 5, step=0.05), count("ribs", "Gomos", "Ribs", 16, 0, 32), switch("twist", "Gomos torcidos", "Twisted ribs", False), switch("top", "Ponta", "Finial", True), SKIN("gold"), TRIM("painted_white"), only("top", METAL())],
-    [cyl("w * 0.36", "dm", [0, 0, 0], "body", ALL, hide="top bottom"), cyl("w * 0.4", 0.06, [0, "dm - 0.05", 0], "body", ALL, round=0.012), cyl("w * 0.38", 0.08, [0, 0, 0], "body", ALL, round=0.012), box("w * 0.07", "wh", 0.03, ["w * 0.36 * sin(i * 45)", "dm - wh - min(dm * 0.25, w * 0.1)", "w * 0.36 * cos(i * 45)"], "glass_smoke", MID, count="dm > 0.45 ? 8 : 0", turn=[0, "i * 45", 0]), lathe([*[[f"w * {a}", f"hd * {b}"] for a, b in ONION], [0, "hd"]], [0, "dm", 0], "tile", ALL),
-     bar("w * 0.008", [[f"w * {a + 0.002:.4f} * cos(tw * {b * 60:.1f})", f"hd * {b}", f"-w * {a + 0.002:.4f} * sin(tw * {b * 60:.1f})"] for a, b in ONION], [0, "dm", 0], "tile", NEAR, turn=[0, "i * 360 / ribs", 0], count="ribs"), lathe([[0, 0], ["w * 0.03", 0], ["w * 0.012", "w * 0.05"], ["w * 0.012", "w * 0.08"], ["w * 0.035", "w * 0.11"], ["w * 0.012", "w * 0.15"], [0.004, "w * 0.32"], [0, "w * 0.32"]], [0, "h - 0.02", 0], "metal", MID, when="top")],
+    [cyl("w * 0.36", "dm", [0, 0, 0], "body", ALL, hide="top bottom"), cyl("w * 0.4", 0.06, [0, "dm - 0.05", 0], "body", ALL, round=0.012), cyl("w * 0.38", 0.08, [0, 0, 0], "body", ALL, round=0.012), box("w * 0.07", "wh", 0.03, ["w * 0.36 * sin(i * 45)", "dm - wh - min(dm * 0.25, w * 0.1)", "w * 0.36 * cos(i * 45)"], "glass_smoke", MID, count="dm > 0.45 ? 8 : 0", turn=[0, "i * 45", 0]), lathe([*[[f"w * {a}", f"hd * {b}"] for a, b in FINE], [0, "hd"]], [0, "dm", 0], "tile", NEAR, around=48), lathe([*[[f"w * {a}", f"hd * {b}"] for a, b in ONION], [0, "hd"]], [0, "dm", 0], "tile", [1, 2]),
+     bar("w * 0.008", [[f"w * {a + 0.002:.4f} * cos(tw * {b * 60:.1f})", f"hd * {b}", f"-w * {a + 0.002:.4f} * sin(tw * {b * 60:.1f})"] for a, b in FINE], [0, "dm", 0], "tile", NEAR, turn=[0, "i * 360 / ribs", 0], count="ribs"), lathe([[0, 0], ["w * 0.03", 0], ["w * 0.012", "w * 0.05"], ["w * 0.012", "w * 0.08"], ["w * 0.035", "w * 0.11"], ["w * 0.012", "w * 0.15"], [0.004, "w * 0.32"], [0, "w * 0.32"]], [0, "h - 0.02", 0], "metal", MID, when="top")],
     dict(dm="max(min(drum, h * 0.45), h - 1.25 * w)", hd="h - dm", tw="twist", wh="min(dm * 0.55, w * 0.24)"), over="w * 0.32", loose=True, facts=[fact("ratio", "Altura sobre diâmetro", "Height over diameter", "hd / w", "count")])
 
 NS, FEW = 14, 10  # straight pieces of an arch, near and far

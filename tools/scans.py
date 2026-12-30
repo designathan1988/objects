@@ -6,6 +6,7 @@ One line of tools/scans.json:  "scan_ashlar": {"asset": "sandstone_blocks_05", "
              each course is moved by itself; where the joints lie is found here), "bond" (the picture is one kind of stone; the shader cuts and sets the stones), "plain" (as it is)
   turn       true: a quarter turn, for grain that must run along u
   even       0 to 1: how much its large light and dark places are taken out
+  crop       [left, top, side] in shares: only this square of it
   joints     [wide, high]: false joints scratched into plaster, in running bond
   materials  [name, finish, colour or null for the scan's own, roughness, family, [pt, en], more]
 Nothing old or dirty is painted into a picture: that is the shader's work, from what the mesh knows of itself. `own` is the mean colour of the picture: the shader divides by it where a player wants another colour."""
@@ -63,7 +64,10 @@ def make(name, line):
     if line.get("turn"):  # x of the normal becomes y
         c, arm, n = np.rot90(c), np.rot90(arm), np.rot90(n)
         n = np.dstack([-n[..., 1], n[..., 0], n[..., 2]])
-    metres, own = info["metres"], c.mean((0, 1))
+    metres = info["metres"]
+    if line.get("crop"):  # a square of it, where the rest shows something else
+        x0, y0, side = (round(v * c.shape[0]) for v in line["crop"])
+        c, n, arm, metres = c[y0:y0 + side, x0:x0 + side], n[y0:y0 + side, x0:x0 + side], arm[y0:y0 + side, x0:x0 + side], metres * line["crop"][2]
     if line.get("even"):
         c = c * np.dstack([(c[..., k].mean() / nd.gaussian_filter(c[..., k], c.shape[0] / 8, mode="wrap")) ** line["even"] for k in range(3)])
     if line.get("joints"):
