@@ -95,7 +95,7 @@ def grass(rng, wide, many, tall, dry, green=(1, 1, 1)):
         kind = "dry" if rng.random() < dry else "sprig" if rng.random() < 0.12 else "blade"
         big = tall * (0.45 + 0.6 * rng.random()) * (1 - 0.35 * out * out) / (0.5 if kind != "sprig" else 0.21)
         tone = 0.85 + 0.35 * rng.random()
-        tint = tuple(np.array(green) * tone * (np.array([1.12, 1.0, 0.72]) if rng.random() < dry * 0.8 else 1)) if kind != "dry" else (tone * 1.75, tone * 1.28, tone * 1.05)
+        tint = tuple(np.array(green) * tone * (np.array([1.05, 1.0, 0.78]) if rng.random() < dry * 0.8 else 1)) if kind != "dry" else (tone * 1.34, tone * 1.22, tone * 1.02)
         lay(s, rng, kind, (x, -0.01), big * 0.9, -out * 24 + 22 * (rng.random() - 0.5), out * 0.30 + 0.5 * (rng.random() - 0.5), 0.6 + 0.62 * d, wide, tint, 0.8 if kind != "sprig" else 1.0)
     return s
 

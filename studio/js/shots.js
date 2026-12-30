@@ -1,8 +1,8 @@
 // Photographs for tools/shoot.mjs: the same recipes, materials and light as the page, with nobody at the screen.
 import * as THREE from 'three';
 import { Stage } from './stage.js';
-import { Materials } from './materials.js';
-import { Library, ObjectView, defaults, pierce } from './view.js';
+import { dig, Materials, pits, PITS } from './materials.js';
+import { Library, ObjectView, defaults, ditches, pierce } from './view.js';
 import { World } from './world.js';
 
 const ROOT = new URL('../../', import.meta.url), json = async path => (await fetch(new URL(path, ROOT))).json();
@@ -15,7 +15,7 @@ async function place(id, values = {}, { seed = 1, x = 0, y = 0, z = 0, turn = 0,
 /** A floor that fades into the backdrop. */
 function floor(colour = 0xb5b8b7, radius = 14) {
   const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d'), r = g.createRadialGradient(128, 128, 20, 128, 128, 127); r.addColorStop(0, '#fff'); r.addColorStop(0.55, '#fff'); r.addColorStop(1, '#000'); g.fillStyle = r; g.fillRect(0, 0, 256, 256);
-  const m = new THREE.Mesh(new THREE.CircleGeometry(radius, 64), materials.three('person').clone()); m.material.onBeforeCompile = materials.three('person').onBeforeCompile; m.material.customProgramCacheKey = () => 'floor'; m.material.color.set(colour); m.material.alphaMap = new THREE.CanvasTexture(c); m.material.transparent = true; m.material.roughness = 1; m.material.specularIntensity = 0; m.rotation.x = -Math.PI / 2; m.position.y = -0.001; m.receiveShadow = true; m.renderOrder = -5; stage.scene.add(m); used.push(m); return m;
+  const m = new THREE.Mesh(new THREE.CircleGeometry(radius, 64), materials.three('person').clone()); m.material.onBeforeCompile = materials.three('person').onBeforeCompile; m.material.customProgramCacheKey = () => 'floor'; dig(m.material); m.material.color.set(colour); m.material.alphaMap = new THREE.CanvasTexture(c); m.material.transparent = true; m.material.roughness = 1; m.material.specularIntensity = 0; m.rotation.x = -Math.PI / 2; m.position.y = -0.001; m.receiveShadow = true; m.renderOrder = -5; stage.scene.add(m); used.push(m); return m;
 }
 function frame(low, high, { azimuth = 36, raise = 24, fov = 20, margin = 1.06, look = null, distance = null, camera = null } = {}) {
   if (camera) { const cam = stage.camera, at = new THREE.Vector3(...camera.at), d = at.distanceTo(new THREE.Vector3((low[0] + high[0]) / 2, (low[1] + high[1]) / 2, (low[2] + high[2]) / 2)); cam.up.set(...(camera.up ?? [0, 1, 0])); cam.fov = camera.fov; cam.near = 0.1; cam.far = d * 6 + 60; cam.position.copy(at); cam.lookAt(...camera.to); cam.updateProjectionMatrix(); cam.updateMatrixWorld(); cam.up.set(0, 1, 0); return } // from where a photographer stood (tools/measure.py)
@@ -48,7 +48,7 @@ window.photographer = {
   },
   /** Many in one picture: [{ id, values, x, z, turn, ... }]. */
   async group(list, o = {}) {
-    clear(); stage.size(o.width ?? 1920, o.height ?? 1080); stage.mood(o.mood ?? 'studio'); stage.clear = false; const views = []; for (const q of list) views.push(await place(q.id, q.values, q)); list.forEach((q, k) => { const mine = list.map((o, n) => ({ ...o, view: views[n] })).filter(o => o.into === k); if (mine.length) pierce(views[k], mine) }); floor(undefined, o.floor ?? 30); await materials.ready(); const [low, high] = reach(views); frame(low, high, o);
+    clear(); stage.size(o.width ?? 1920, o.height ?? 1080); stage.mood(o.mood ?? 'studio'); stage.clear = false; const views = []; for (const q of list) views.push(await place(q.id, q.values, q)); list.forEach((q, k) => { const mine = list.map((o, n) => ({ ...o, view: views[n] })).filter(o => o.into === k); if (mine.length) pierce(views[k], mine) }); let k = 0; for (const v of views) if (v.path) for (const q of ditches(v)) { if (k >= PITS) break; const t = q.turn * Math.PI / 180; pits.uPits.value[k].set(q.at[0], q.at[1], q.w / 2, q.d / 2); pits.uPitTurns.value[k].set(Math.cos(t), Math.sin(t), v.group.position.y); pits.uPitPoints.value[k++] = 0 } pits.uPitCount.value = k; floor(undefined, o.floor ?? 30); await materials.ready(); const [low, high] = reach(views); frame(low, high, o);
     stage.focus.center.set((low[0] + high[0]) / 2, (low[1] + high[1]) / 2, (low[2] + high[2]) / 2); stage.focus.radius = Math.hypot(high[0] - low[0], high[1] - low[1], high[2] - low[2]) / 2 * 1.1; return { url: shoot(o.samples ?? 64, 'image/png'), triangles: views.map(v => v.model.triangles) };
   },
   /** One of the four places, as the page opens it. */

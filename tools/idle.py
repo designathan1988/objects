@@ -46,7 +46,7 @@ def reason(recipe, still, alive):
 
 
 def idle(recipe):
-    chance, extra, out = random.Random("idle" + recipe["id"]), ({"len": 3.0, "turn": 90.0} if recipe["place"] == "run" else {}), []
+    chance, extra, out = random.Random("idle" + recipe["id"]), ({"len": 3.0, "turn": 60.0} if recipe["place"] == "run" else {}), []
     for p in recipe["params"]:
         if p.get("from") or recipe["place"] == "opening" and p["id"] == "sill":  # what the wall gives, and where the opening sits in it
             continue

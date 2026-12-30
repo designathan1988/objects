@@ -10,12 +10,12 @@
  "over": 0.5,
  "loose": true,
  "params": [
-  {"id": "w", "name": {"pt": "Largura do vão", "en": "Opening width"}, "type": "length", "unit": "m", "min": 1.4, "max": 4.6, "step": 0.001, "default": 2.8, "handle": {"axis": "x", "still": "middle"}},
-  {"id": "h", "name": {"pt": "Altura do vão", "en": "Opening height"}, "type": "length", "unit": "m", "min": 2.2, "max": 6, "step": 0.001, "default": 3.7, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "w", "name": {"pt": "Largura do vão", "en": "Opening width"}, "type": "length", "unit": "m", "min": 1.4, "max": 4.2, "step": 0.001, "default": 2.8, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do vão", "en": "Opening height"}, "type": "length", "unit": "m", "min": 2.65, "max": 6, "step": 0.001, "default": 3.7, "handle": {"axis": "y", "still": "floor"}},
   {"id": "wall", "name": {"pt": "Espessura da parede", "en": "Wall thickness"}, "type": "length", "unit": "m", "min": 0.35, "max": 3, "step": 0.05, "default": 0.9, "from": "host"},
   {"id": "style", "name": {"pt": "Grade", "en": "Grid"}, "type": "choice", "default": "iron", "options": [{"id": "iron", "name": {"pt": "Barras de ferro", "en": "Iron bars"}}, {"id": "oak", "name": {"pt": "Vigas de carvalho", "en": "Oak beams"}}]},
   {"id": "head", "name": {"pt": "Verga", "en": "Head"}, "type": "choice", "default": "arch", "options": [{"id": "arch", "name": {"pt": "Em arco", "en": "Arch"}}, {"id": "flat", "name": {"pt": "Reta", "en": "Flat"}}]},
-  {"id": "gap", "name": {"pt": "Vão entre barras", "en": "Gap between the bars"}, "type": "length", "unit": "m", "min": 0.24, "max": 0.55, "step": 0.01, "default": 0.32},
+  {"id": "gap", "name": {"pt": "Vão entre barras", "en": "Gap between the bars"}, "type": "length", "unit": "m", "min": 0.27, "max": 0.55, "step": 0.01, "default": 0.32},
   {"id": "stone", "name": {"pt": "Pedra", "en": "Stone"}, "type": "choice", "default": "gold", "options": [{"id": "squared", "name": {"pt": "Esquadrejada cinza", "en": "Squared, grey"}}, {"id": "gold", "name": {"pt": "Esquadrejada dourada", "en": "Squared, golden"}}, {"id": "rubble", "name": {"pt": "Bruta de campo", "en": "Field stone"}}, {"id": "rough", "name": {"pt": "Pequena e áspera", "en": "Small and rough"}}, {"id": "pale", "name": {"pt": "Clara lavrada", "en": "Pale, dressed"}}]},
   {"id": "iron", "name": {"pt": "Ferro", "en": "Iron"}, "type": "material", "kinds": ["metal", "rust"], "default": "iron_wrought"},
   {"id": "wood", "name": {"pt": "Madeira", "en": "Timber"}, "type": "material", "kinds": ["wood"], "default": "planks_brown", "when": "style == 1"}

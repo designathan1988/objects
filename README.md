@@ -23,6 +23,7 @@ python studio/serve.py        opens the studio at http://localhost:8000
 | `docs/HOW_TO_ADD.md` | how to make a new object |
 | `docs/STANDARDS.md` | every standard named in a recipe: what it says, where that was read, whether the shape agrees |
 | `docs/BRIEF.md` | what the owner asked for, in the owner's words |
+| `docs/GAME.md` | how all of it fits the game (urbs), what is new since the game's copy, and what holds it |
 | `CONTINUE.md` | where the work stands and how to go on with it |
 | `gallery/` | the catalogue page of all objects: `tools/make_gallery.py` |
 | `sheets/phase1/` to `phase4/` | every object as it comes, and three of each group in six sizes (4: the rides) |

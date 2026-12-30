@@ -118,12 +118,12 @@ def gate_arch(hw, hs, z, deep, W, Hh, yaw="0", cx="0", cz="0", stones=11, ring_=
             stone_(lambda m, lv, **q: box("lg", f"({hs}) / {nj} - 0.012", 0.26, at(f"sd * (({hw}) + lg / 2)", f"({y0}) + floor(i / 2) * ({hs}) / {nj}", "-0.095"), m, lv, **q), s=Q(), levels=NEAR, let=dict(sd="i % 2 == 0 ? -1 : 1", lg=f"{ring_} * (floor(i / 2) % 2 == 0 ? 1.25 : 0.8) + 0.08 * rand(i)"), count=2 * nj, turn=[0, yaw, 0], round=0.016, **k)]
 
 
-def rank(count, let, at, high=0.5, dry=0.3, thorns=0.35, when=None, levels=MID, wide=0.8):
+def rank(count, let, at, high=0.5, dry=0.3, thorns=0.35, when=None, levels=MID, wide=0.8, green="growth"):
     """Rank growth at the foot of old walls, out of photographed leaves: long and dry grass, brambles, weeds; `let` names where the i-th plant stands."""
     k = dict(levels=levels, **(dict(when=when) if when else {}))
     pic = lambda name, m, share, w, h, seed: card_(name, m, f"{w} * (0.75 + 0.5 * rand(i * 5 + {seed}))", f"{h} * (0.7 + 0.6 * rand(i * 5 + {seed + 1}))", f"round(({count}) * {share:.3f})", {kk: (v.replace("i *", f"(i + {seed * 100}) *") if isinstance(v, str) else v) for kk, v in let.items()}, at, ["6 * (rand(i * 3 + 2) - 0.5)", "360 * rand(i * 7 + 1)", 0], **k)
     g = 1 - thorns
-    return [pic("wild_grass_1", "growth", g * (1 - dry) * 0.6, wide, high, 1), pic("wild_grass_2", "growth", g * (1 - dry) * 0.4, wide, high * 0.85, 2), pic("wild_grass_dry", "growth", g * dry * 0.8, wide, high * 0.95, 3), pic("wild_weeds", "growth", g * dry * 0.2 + 0.05, wide * 1.1, high * 1.5, 4),
+    return [pic("wild_grass_1", green, g * (1 - dry) * 0.6, wide, high, 1), pic("wild_grass_2", green, g * (1 - dry) * 0.4, wide, high * 0.85, 2), pic("wild_grass_dry", "growth", g * dry * 0.8, wide, high * 0.95, 3), pic("wild_weeds", "growth", g * dry * 0.2 + 0.05, wide * 1.1, high * 1.5, 4),
             pic("wild_bramble_1", "growth", thorns * 0.55, wide * 1.15, high * 1.25, 5), pic("wild_bramble_2", "growth", thorns * 0.45, wide * 1.15, high * 1.2, 6)]
 
 
@@ -234,3 +234,44 @@ def chain(x, y0, y1, z, count=1, let=None, moves=None, r=0.016, link=0.13, level
     k = dict(moves=moves) if moves else {}
     ring_ = [[f"{a:.4f}", f"{b:.4f}", 0] for a, b in [(0.034 * math.cos(math.radians(t)), (0.034 * math.sin(math.radians(t)) + (0.031 if 0 < t < 180 else -0.031 if 180 < t < 360 else 0))) for t in (0, 50, 90, 130, 180, 230, 270, 310, 360)]]
     return [tube(r / 1.6, ring_, [x, f"({y0}) + (floor(i / {count}) + 0.5) * (({y1}) - ({y0})) / ({n})", z], "iron_wrought", levels, count=f"{count} * ({n})", let=let, turn=[0, f"floor(i / {count}) % 2 * 90", 0], **k), box(0.035, f"({y1}) - ({y0})", 0.035, [x, y0, z], "iron_wrought", FROM_MID, count=count, let=let, hide="top bottom", **k)]
+
+
+# ------------------------------------------------------------------ what every run needs at its corners
+TH = "min(abs(turn), 150)"
+T_ = f"min(tan({TH} / 2), 2.4)"  # how far the mitre of a corner runs on, for each metre from the line
+UP = ("turn > 0.5", 1), ("turn < -0.5", -1)  # which side is the outer one: the front where the line turns to the left
+
+
+def mitre(z, side, k):
+    """A point of an outer corner, `z` from the line on the outer side. k: 0 where the straight ends, 1 on the mitre, 2 where the next one begins. Gives x, z."""
+    return [("0", f"{side} * ({z})"), (f"({z}) * {T_}", f"{side} * ({z})"), (f"({z}) * sin({TH})", f"{side} * ({z}) * cos({TH})")][k]
+
+
+def face(path, m, uv, levels=ALL, **k):
+    """A flat piece of a wall's skin: four points, seen from its front left to right, below first."""
+    return shell(2, path, 0.05, [0, 0, 0], m, levels, points=uv, steps=1, flat=True, hide="back left right top bottom", **k)
+
+
+def wedge(z0, z1, y0, high, m, side=1, levels=ALL, when=None, **k):
+    """What a band between z0 and z1 beside the line needs on the outside of a corner."""
+    p = [mitre(z0, side, 0), mitre(z1, side, 0), mitre(z1, side, 1), mitre(z1, side, 2), mitre(z0, side, 2), mitre(z0, side, 1)]
+    p = [[x, f"0 - ({z})"] for x, z in p]
+    w = f"({UP[0][0] if side > 0 else UP[1][0]})" + (f" && ({when})" if when else "")
+    return prism(high, p if side > 0 else p[::-1], [0, f"({y0}) + ({high}) / 2", 0], m, levels, turn=[-90, 0, 0], when=w, joined=True, **k)
+
+
+def strips(line, m, side=1, inward=False, levels=ALL, when=None):
+    """A skin all along a run, through points (height, distance from the line) from below up: its straights, and on the outside of the corners on to the mitre and back. Gives parts, corner."""
+    parts, corner = [], []
+    for (y0, z0), (y1, z1) in zip(line, line[1:]):
+        far = f"sqrt(pow(({y1}) - ({y0}), 2) + pow(({z1}) - ({z0}), 2))"
+        a, b = ("-len / 2", "len / 2") if (side > 0) != inward else ("len / 2", "-len / 2")
+        w = dict(when=when) if when else {}
+        parts.append(face([[a, y0, f"{side} * ({z0})"], [b, y0, f"{side} * ({z0})"], [a, y1, f"{side} * ({z1})"], [b, y1, f"{side} * ({z1})"]], m, [[a, y0], [b, y0], [a, f"({y0}) + {far}"], [b, f"({y0}) + {far}"]], levels, **w))
+        turned = UP[0] if side > 0 else UP[1]
+        for q in (0, 1):
+            i, j = (q, q + 1) if (side > 0) != inward else (q + 1, q)
+            P = lambda z, y, n: [mitre(z, side, n)[0], y, mitre(z, side, n)[1]]
+            along = lambda z, n: {0: "0", 1: f"({z}) * {T_}" if q == 0 else f"0 - ({z}) * {T_}", 2: "0"}[n]
+            corner.append(face([P(z0, y0, i), P(z0, y0, j), P(z1, y1, i), P(z1, y1, j)], m, [[along(z0, i), y0], [along(z0, j), y0], [along(z1, i), f"({y0}) + {far}"], [along(z1, j), f"({y0}) + {far}"]], levels, when=f"({turned[0]})" + (f" && ({when})" if when else "")))
+    return parts, corner

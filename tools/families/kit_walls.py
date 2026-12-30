@@ -1,21 +1,6 @@
 """Pieces to build with, not buildings: a wall that leans, battlements for the top of any wall, a gun embrasure for any wall. A bastion, a casemate, a tower or a castle is what a player draws with them.
 Usage: python3 tools/make.py kit_walls.py --only id --ways"""
-from monument_kit import *
-
-TH = "min(abs(turn), 150)"
-T_ = f"min(tan({TH} / 2), 2.4)"  # how far the mitre of a corner runs on, for each metre from the line
-UP = ("turn > 0.5", 1), ("turn < -0.5", -1)  # which side is the outer one: the front where the line turns to the left
-
-
-def mitre(z, side, k):
-    """A point of an outer corner, `z` from the line on the outer side. k: 0 where the straight ends, 1 on the mitre, 2 where the next one begins. Gives x, z."""
-    return [("0", f"{side} * ({z})"), (f"({z}) * {T_}", f"{side} * ({z})"), (f"({z}) * sin({TH})", f"{side} * ({z}) * cos({TH})")][k]
-
-
-def face(path, m, uv, levels=ALL, **k):
-    """A flat piece of a wall's skin: four points, seen from its front left to right, below first."""
-    return shell(2, path, 0.05, [0, 0, 0], m, levels, points=uv, steps=1, flat=True, hide="back left right top bottom", **k)
-
+from castle_kit import *
 
 # ------------------------------------------------------------------ a wall that leans
 def rows(lean, pd="pd"):
@@ -70,14 +55,6 @@ wall_battered = recipe("wall_battered", "Leaning wall", M + "ramparts 3 to 12 m 
 
 
 # ------------------------------------------------------------------ battlements for the top of any wall
-def wedge(z0, z1, y0, high, m, side=1, levels=ALL, when=None, **k):
-    """What a band between z0 and z1 beside the line needs on the outside of a corner."""
-    p = [mitre(z0, side, 0), mitre(z1, side, 0), mitre(z1, side, 1), mitre(z1, side, 2), mitre(z0, side, 2), mitre(z0, side, 1)]
-    p = [[x, f"0 - ({z})"] for x, z in p]
-    w = f"({UP[0][0] if side > 0 else UP[1][0]})" + (f" && ({when})" if when else "")
-    return prism(high, p if side > 0 else p[::-1], [0, f"({y0}) + ({high}) / 2", 0], m, levels, turn=[-90, 0, 0], when=w, joined=True, **k)
-
-
 def merlon_outline():
     """Four heads: square, swallow tail, stepped, round. x across, y from the sill of the gaps."""
     a, m = "(mr / 2)", "mh"

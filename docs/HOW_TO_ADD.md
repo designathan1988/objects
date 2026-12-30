@@ -102,6 +102,10 @@ Each part may also have:
 
 A fence, a wall or a guard has `len` (the straight between two corners). `parts` draws what lies between the two ends, never the posts at the ends themselves. `corner` stands on the corner, with X along the straight that arrives and `turn` positive to the left; `turn` is 0 where a straight over 10 m is broken. `end` has X pointing out of the run. There `turn` is 180 at the start of the run and 0 at its finish: what has a face and a back is led the other way at the start (see `strip` in `walls.py`).
 
+A run in which nothing moves is made one body: its straights are cut where two of them would stand in each other at an inner corner, the texture of `joined` parts and of shells with their own `points` goes on along the whole path, and doors and windows open holes in it. So a straight is drawn from end to end as if it stood alone, and a corner draws what lies outside, between the two straights: `strips`, `wedge` and `mitre` in `tools/families/castle_kit.py` do both at once for any outline. `rest: "top"` sets a run on the head of a wall drawn along the same line; `cut` with `w` and `d` makes it a ditch `d` wide.
+
+The pieces of a castle are pieces: the player builds the tower. No whole building is a recipe.
+
 ## 8. Colours and textures
 
 A material is a line in `tools/make_materials.py`, or in a file of its own in `tools/materials/` (then run `python tools/make_materials.py`; `python tools/list_materials.py` shows the ones there are). Textures are neutral: their mean is 0.5 in linear light, so `albedo = rgb x map x 2` and a new colour needs no new picture. The same holds for roughness. A player's own colour is written after the name: `"oak#7a5230"`.

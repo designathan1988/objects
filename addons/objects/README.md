@@ -47,6 +47,16 @@ func _ready() -> void:
 | `model.details` | points of use, the opening to cut, free space, facts for the player |
 | `release()` | gives the meshes back; a view that is freed does so by itself |
 
+A wall drawn along a path takes doors and windows: it gives way to them, each hears how thick the wall is there and stands in its place, also in a wall that leans.
+
+```gdscript
+	var wall: ObjectView = ObjectView.new()
+	add_child(wall)
+	wall.set_path(PackedVector2Array([Vector2(-4, 3), Vector2(4, 3), Vector2(4, -3)])) # going round so that the outside lies on the right hand: the front looks there
+	wall.setup(library, &"wall_battered", {&"h": 5.0}, 1)
+	ObjectRun.pierce(wall, [ObjectRun.Opening.new(window, 4.0)]) # its middle, metres along the path; call it again after the wall has changed
+```
+
 Objects with the same values share their meshes. Many equal ones are best drawn in one go, each at the level its distance asks:
 
 ```gdscript

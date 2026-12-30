@@ -111,6 +111,11 @@ export function hole(cut, y = 0) {
   const w = cut.w / 2, rise = cut.rise ?? 0, foot = cut.foot ?? 0, bow = (a, b, high, up) => { if (high < 0.002) return []; const half = Math.abs(b - a) / 2, r = (half * half + high * high) / 2 / high, far = Math.asin(Math.min(1, half / r)), wide = high > half ? Math.PI - far : far, out = []; for (let k = 1; k < 12; k++) { const t = -wide + 2 * wide * k / 12; out.push([Math.sign(b - a) * r * Math.sin(t), up * (r * Math.cos(t) - r + high)]) } return out };
   return [[-w, y + foot], ...bow(-w, w, foot, -1).map(([x, v]) => [x, y + foot + v]), [w, y + foot], [w, y + cut.h - rise], ...bow(w, -w, rise, 1).map(([x, v]) => [x, y + cut.h - rise + v]), [-w, y + cut.h - rise]].filter(([x, v], k, all) => { const q = all[(k + 1) % all.length]; return Math.hypot(q[0] - x, q[1] - v) > 1e-5 });
 }
+/** What a run digs out of the ground, a ditch along its path: a rectangle for each straight, as much longer as its corners need. Together they are the ditch. */
+export function ditches(view) {
+  const cut = view.model.details.cut; if (!cut?.d || !view.recipe.below) return []; const all = view.model.places, at = (p, way) => { const t = p.turn * RAD, l = way * p.extra.len / 2; return [p.at[0] + Math.cos(t) * l, p.at[1] - Math.sin(t) * l] };
+  return all.filter(p => p.which === 'parts').map(p => { const more = [-1, 1].map(way => { const [x, z] = at(p, way), c = all.find(q => q.which === 'corner' && Math.hypot(q.at[0] - x, q.at[1] - z) < 0.004); return c ? cut.d / 2 * Math.tan(Math.min(Math.abs(c.extra.turn), 150) / 2 * RAD) : 0 }), t = p.turn * RAD, off = (more[1] - more[0]) / 2; return { at: [p.at[0] + Math.cos(t) * off, p.at[1] - Math.sin(t) * off], turn: p.turn, w: p.extra.len + more[0] + more[1], d: cut.d } });
+}
 /** Openings in a wall that was drawn. `list`: { view, along: how far from the start of the path, y }. The wall gives way to them, each hears how thick the wall is there and stands in its place, turned as the wall is. */
 export function pierce(host, list) {
   const straights = host.model.places.map((p, k) => ({ p, k })).filter(q => q.p.which === 'parts'); let s = 0; const lie = straights.map(({ p, k }) => { const from = s; s += p.extra.len; return { p, k, from } }), bites = [], whose = [];

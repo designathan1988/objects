@@ -39,7 +39,7 @@ float vNoise( vec2 p ) { vec2 i = floor( p ), f = fract( p ); f = f * f * ( 3.0 
 `;
 /** The ground opens where a pool or a pit goes down into it: `uPits` holds (x, z, half width, half depth), `uPitTurns` (cos, sin, height of the ground), and a row of `uPitLine` the outline of one that is not a rectangle.
  * Blades of grass also stop at whatever covers the ground, such as a paving: `uBare` and `uBareTurns`. */
-export const PITS = 6, LINE = 64, BARE = 16, line = new THREE.DataTexture(new Float32Array(LINE * PITS * 4), LINE, PITS, THREE.RGBAFormat, THREE.FloatType);
+export const PITS = 12, LINE = 64, BARE = 16, line = new THREE.DataTexture(new Float32Array(LINE * PITS * 4), LINE, PITS, THREE.RGBAFormat, THREE.FloatType);
 export const pits = { uPitLine: { value: line }, uPitPoints: { value: new Array(PITS).fill(0) }, uBare: { value: Array.from({ length: BARE }, () => new THREE.Vector4()) }, uBareTurns: { value: Array.from({ length: BARE }, () => new THREE.Vector2(1, 0)) }, uBareCount: { value: 0 }, uPits: { value: Array.from({ length: PITS }, () => new THREE.Vector4()) }, uPitTurns: { value: Array.from({ length: PITS }, () => new THREE.Vector3()) }, uPitCount: { value: 0 } };
 export function dig(material, blades = false) {
   const before = material.onBeforeCompile, key = material.customProgramCacheKey?.bind(material);

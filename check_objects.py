@@ -225,6 +225,20 @@ def check_today(folder, recipes, materials, say):
                 say(f"{path}: {m['kind']}: {fault}")
 
 
+def picture_size(path):
+    """Width and height out of the head of a PNG or a JPEG; nought where it is neither."""
+    data = open(path, "rb").read()
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return struct.unpack(">II", data[16:24])
+    at = 2
+    while data[:2] == b"\xff\xd8" and at + 9 < len(data):
+        kind, long = data[at + 1], struct.unpack(">H", data[at + 2:at + 4])[0]
+        if 0xC0 <= kind <= 0xCF and kind not in (0xC4, 0xC8, 0xCC):
+            return struct.unpack(">HH", data[at + 5:at + 9])[::-1]
+        at += 2 + long
+    return 0, 0
+
+
 def check_one(job):
     """One recipe, in a process of its own: the same checks, on as many objects at a time as there are cores to spare."""
     recipe, path, materials = job
@@ -244,6 +258,10 @@ def main(folder, phase, only=None):
         for picture in (m.get("maps") or {}).values():
             if not os.path.exists(os.path.join(folder, picture)):
                 say(f"materials.json: {m['name']}: {picture} does not exist")
+    for name in sorted(os.listdir(os.path.join(folder, "textures"))) if os.path.isdir(os.path.join(folder, "textures")) else []:
+        wide, high = picture_size(os.path.join(folder, "textures", name))
+        if max(wide, high) > 1024:
+            say(f"textures/{name} is {wide} x {high}: 1024 at most")
     for place, _, files in os.walk(os.path.join(folder, "objects")):
         for name in sorted(f for f in files if f.endswith(".json")):
             path = os.path.join(place, name)

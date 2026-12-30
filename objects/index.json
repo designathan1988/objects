@@ -8,7 +8,7 @@
   {
    "id": "build.doors",
    "name": "Portas",
-   "total": 32
+   "total": 33
   },
   {
    "id": "build.windows",
@@ -303,7 +303,7 @@
   {
    "id": "build.fortress",
    "name": "Castelos e fortes",
-   "total": 9
+   "total": 4
   },
   {
    "id": "interior.period",
@@ -949,6 +949,22 @@
     4000,
     1000,
     200
+   ]
+  },
+  {
+   "id": "drawbridge",
+   "name": {
+    "pt": "Ponte levadiça",
+    "en": "Drawbridge"
+   },
+   "group": "build.doors",
+   "place": "opening",
+   "path": "objects/objects/build/drawbridge.json",
+   "picture": "objects/pictures/drawbridge.png",
+   "most": [
+    24000,
+    6000,
+    900
    ]
   },
   {
@@ -18616,15 +18632,15 @@
    ]
   },
   {
-   "id": "bastion",
+   "id": "corner_turret",
    "name": {
-    "pt": "Baluarte em ângulo",
-    "en": "Bastion"
+    "pt": "Guaritas de canto",
+    "en": "Corner turrets"
    },
    "group": "build.fortress",
-   "place": "ground",
-   "path": "objects/objects/build/bastion.json",
-   "picture": "objects/pictures/bastion.png",
+   "place": "run",
+   "path": "objects/objects/build/corner_turret.json",
+   "picture": "objects/pictures/corner_turret.png",
    "most": [
     24000,
     6000,
@@ -18632,63 +18648,15 @@
    ]
   },
   {
-   "id": "bunker",
+   "id": "earth_bank",
    "name": {
-    "pt": "Casamata",
-    "en": "Bunker"
+    "pt": "Talude de terra",
+    "en": "Earth bank"
    },
    "group": "build.fortress",
-   "place": "ground",
-   "path": "objects/objects/build/bunker.json",
-   "picture": "objects/pictures/bunker.png",
-   "most": [
-    24000,
-    6000,
-    900
-   ]
-  },
-  {
-   "id": "drawbridge",
-   "name": {
-    "pt": "Ponte levadiça",
-    "en": "Drawbridge"
-   },
-   "group": "build.fortress",
-   "place": "ground",
-   "path": "objects/objects/build/drawbridge.json",
-   "picture": "objects/pictures/drawbridge.png",
-   "most": [
-    24000,
-    6000,
-    900
-   ]
-  },
-  {
-   "id": "gatehouse",
-   "name": {
-    "pt": "Casa da porta",
-    "en": "Gatehouse"
-   },
-   "group": "build.fortress",
-   "place": "ground",
-   "path": "objects/objects/build/gatehouse.json",
-   "picture": "objects/pictures/gatehouse.png",
-   "most": [
-    24000,
-    6000,
-    900
-   ]
-  },
-  {
-   "id": "machicolation",
-   "name": {
-    "pt": "Mata-cães",
-    "en": "Machicolation"
-   },
-   "group": "build.fortress",
-   "place": "facade",
-   "path": "objects/objects/build/machicolation.json",
-   "picture": "objects/pictures/machicolation.png",
+   "place": "run",
+   "path": "objects/objects/build/earth_bank.json",
+   "picture": "objects/pictures/earth_bank.png",
    "most": [
     24000,
     6000,
@@ -18702,7 +18670,7 @@
     "en": "Moat"
    },
    "group": "build.fortress",
-   "place": "ground",
+   "place": "run",
    "path": "objects/objects/build/moat.json",
    "picture": "objects/pictures/moat.png",
    "most": [
@@ -18714,45 +18682,13 @@
   {
    "id": "sentry_box",
    "name": {
-    "pt": "Guarita de pedra",
+    "pt": "Guarita de madeira",
     "en": "Sentry box"
    },
    "group": "build.fortress",
    "place": "ground",
    "path": "objects/objects/build/sentry_box.json",
    "picture": "objects/pictures/sentry_box.png",
-   "most": [
-    24000,
-    6000,
-    900
-   ]
-  },
-  {
-   "id": "tower_round",
-   "name": {
-    "pt": "Torre redonda ou quadrada com ameias",
-    "en": "Castle tower"
-   },
-   "group": "build.fortress",
-   "place": "ground",
-   "path": "objects/objects/build/tower_round.json",
-   "picture": "objects/pictures/tower_round.png",
-   "most": [
-    24000,
-    6000,
-    900
-   ]
-  },
-  {
-   "id": "watchtower",
-   "name": {
-    "pt": "Torre de vigia",
-    "en": "Watchtower"
-   },
-   "group": "build.fortress",
-   "place": "ground",
-   "path": "objects/objects/build/watchtower.json",
-   "picture": "objects/pictures/watchtower.png",
    "most": [
     24000,
     6000,

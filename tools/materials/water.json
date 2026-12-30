@@ -1,5 +1,5 @@
 {"materials": [
- ["water_green", "glass", "#5c7a45", "ripple", 0.08, 0, null, null, {"alpha": 0.88}],
+ ["water_green", "glass", "#5c7a45", "ripple", 0.08, 0, null, null, {"alpha": 0.88, "tile_m": 3.4}],
  ["liner_black", "vinyl_sheet", "#24282a", null, 0.42, 0],
  ["pipe_raw", "paint", "#6f7a45", null, 0.4, 0, "paint", ["Verde-oliva (água bruta)", "Olive green (raw water)"], {"coat": 0.15}],
  ["pipe_settled", "paint", "#4a9c94", null, 0.4, 0, "paint", ["Verde-água (água decantada)", "Aqua (settled water)"], {"coat": 0.15}],
