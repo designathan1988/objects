@@ -152,7 +152,7 @@ RULES_ = [  # the first that fits: names, which age, how its picture is laid
 ]
 SCANNED = [  # photographs in true colours (tools/scans.json) in place of drawn or bleached pictures; each material keeps its own colour
     (r"terracotta$|clay_white$|tile_old$|rammed_|cut_andesite$", "scan_stone_fine", .5),
-    (r"concrete_formed$", "scan_concrete_fair", .02), (r"concrete_(fair|dark)$|shaft$", "scan_render", .3), (r"kerb$", "scan_grain", .5), (r"sandstone(_light|_red)?$|limestone(_grey)?$", "scan_stone_fine", .3), (r"wall_render|limewash$|plaster_(old|blue|rose)$|vault_plaster", "scan_render", .3), (r"aged_", "scan_dressed", .2),
+    (r"concrete_formed$", "scan_concrete_fair", .02), (r"concrete_(fair|dark)$|shaft$", "scan_cement", .3), (r"kerb$", "scan_grain", .5), (r"sandstone(_light|_red)?$|limestone(_grey)?$", "scan_stone_fine", .3), (r"wall_render|limewash$|plaster_(old|blue|rose)$|vault_plaster", "scan_render", .3), (r"aged_", "scan_dressed", .2),
     (r"brick_red$", "scan_brick_red", 0), (r"brick_dark$", "scan_brick_dark", 0), (r"brick_white$", "scan_brick_white", 0), (r"rock(_grey|_dark|_ochre|_red|_pale|_brown)?$", "scan_rock", .4), (r"stone_rubble$", "scan_rubble", .08), (r"stone_ashlar$", "scan_ashlar", 0), (r"cobble$", "scan_cobble", .3), (r"gravel$", "scan_gravel", .6),
 ]
 import re as _re
@@ -186,6 +186,9 @@ for m in materials:
             m["weather"], m["wear"] = AGES[age][0], m.get("wear") or AGES[age][1]
             m.setdefault("surface", {"kind": laid}), m.setdefault("own", "#bcbcbc")  # its picture is neutral: 0.5 in linear light
             break
+for m in materials:  # board-marked concrete keeps its edges
+    if m["name"] == "concrete_formed":
+        m["wear"] = dict(round=.005, chip=.004)
 for m in materials:  # leaves and flowers are lit as the body they make together (the finish of the mesh)
     if m.get("family", "").split(" ")[0] in ("leaf", "flower", "crown", "plume"):
         m["soft"], m["rough"] = "crown", max(m["rough"], 0.85)

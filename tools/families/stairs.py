@@ -136,8 +136,10 @@ spiral = recipe("stair_spiral", "Spiral stair", "Market sizes: diameter of 1.20 
 
 
 def wall_strip(r, y_low, y_high, m, lv=ALL, thick=0.03):
-    """A curved band, two flat pieces to a step; it is cut by the floor."""
-    return sheet(thick, [pt(r, "dirn * (i * da / 2 + a0)", f"max(0, i * e / 2 + {y_low})"), pt(r, "dirn * ((i + 1) * da / 2 + a0)", f"max(0, (i + 1) * e / 2 + {y_low})"), pt(r, "dirn * ((i + 1) * da / 2 + a0)", f"(i + 1) * e / 2 + {y_high}"), pt(r, "dirn * (i * da / 2 + a0)", f"i * e / 2 + {y_high}")], [0, 0, 0], m, lv, count="(steps - 1) * 2")
+    """A strip that climbs round the middle, one piece from foot to head: `y_low` and `y_high` from the line of the treads."""
+    n = 24
+    at = lambda q, y: [f"({r}) * cos(dirn * ((steps - 1) * da * {q:.4f} + a0))", f"max(0, (steps - 1) * e * {q:.4f} + ({y}))", f"-({r}) * sin(dirn * ((steps - 1) * da * {q:.4f} + a0))"]
+    return shell(n + 1, [at(k / n, y) for y in (y_low, y_high) for k in range(n + 1)], thick, [0, 0, 0], m, lv, steps=2, grain="x")
 
 
 RL = lambda r, m="metal": tube(0.021, [pt(r, "dirn * (i * da + a0)", "(i + 1) * e + hr"), pt(r, "dirn * (i * da + a0 + da / 2)", "(i + 1.5) * e + hr"), pt(r, "dirn * (i * da + a0 + da)", "(i + 2) * e + hr")], [0, 0, 0], m, MID, count="steps - 1")

@@ -22,6 +22,7 @@
  "scan_concrete_fair": {"asset": "concrete_wall_008", "kind": "hex", "materials": [], "is": {"tile_m": 2.71, "own": "#8d8670", "holder": "Dario Barresi, Charlotte Baglioni"}},
  "scan_grain": {"asset": "granular_concrete", "kind": "hex", "materials": [], "is": {"tile_m": 2.4, "own": "#6e675a", "holder": "Dario Barresi, Michael Jenkins"}},
  "scan_stone_fine": {"asset": "rock_surface", "kind": "hex", "even": 0.4, "materials": [], "is": {"tile_m": 2.0, "own": "#6f6152", "holder": "Amal Kumar"}},
+ "scan_cement": {"asset": "scuffed_cement", "kind": "hex", "even": 0.6, "materials": [], "is": {"tile_m": 1.62, "own": "#796954", "holder": "Dario Barresi, Dimitrios Savva"}},
  "scan_render": {"asset": "plastered_wall", "kind": "hex", "materials": [], "is": {"tile_m": 2.0, "own": "#b0a89c", "holder": "Amal Kumar"}},
  "scan_brick_red": {"asset": "factory_brick", "kind": "courses", "least": 0.03, "materials": [], "is": {"tile_m": 1.5, "own": "#8a705a", "holder": "Rob Tuytel", "courses": [0.0015, 0.064, 0.1245, 0.1851, 0.2476, 0.311, 0.3726, 0.436, 0.4995, 0.564, 0.6265, 0.689, 0.7515, 0.8149, 0.8765, 0.939]}},
  "scan_brick_dark": {"asset": "brick_wall_10", "kind": "courses", "least": 0.03, "materials": [], "is": {"tile_m": 1.9, "own": "#4a3931", "holder": "Dimitrios Savva", "courses": [0.0015, 0.0942, 0.1851, 0.2749, 0.3657, 0.4565, 0.5464, 0.6401, 0.73, 0.8188, 0.9087]}},

@@ -4,6 +4,7 @@ and what repeats along it is counted. Usage: python3 tools/make.py columns_world
 import math
 import re
 
+from columns_fine import shaft as fine_shaft  # it measures in `dm`: the recipe says what that is
 from lib import *
 
 M = "Usual sizes: "
@@ -209,49 +210,10 @@ def cluster(circles, seg=0):
     return out
 
 
-def corinthian(K, m="body", rib=0.0, rows=8, lv=MID, high=1.1):
-    """A bell with two rows of leaves, four scrolls and a hollow-sided plate; 1.1 high on a shaft of 0.42."""
-    abacus = [q for j in range(4) for q in (lambda c, s_: [[0.7 * c - 0.54 * s_, 0.7 * s_ + 0.54 * c, 0, 0], [0.54 * c - 0.7 * s_, 0.54 * s_ + 0.7 * c, 0, -0.09]])(math.cos(math.radians(90 * j)), math.sin(math.radians(90 * j)))]
-    return [K.lathe([[0.43, 0], [0.44, 0.45], [0.5, 0.8], [0.58, 0.96], [0.3, 0.97]], m), K.leaf([(0.43, 0.0, 0.15), (0.48, 0.24, 0.17), (0.54, 0.38, 0.12), (0.62, 0.42, 0.06), (0.65, 0.36, 0.03)], rows, m, lv, rib=rib, thick=0.035),
-            K.leaf([(0.44, 0.25, 0.12), (0.5, 0.56, 0.14), (0.57, 0.71, 0.1), (0.66, 0.75, 0.05), (0.68, 0.69, 0.025)], rows, m, lv, phase=f"{180 / rows}", rib=rib, thick=0.035),
-            K.round(("tube", 0.05, [[0, -0.42, -0.24], [0, -0.16, -0.16], [0, 0.03, 0.0], [0, 0.05, 0.08]]), 4, 0.72, K.high(0.9), m, NEAR, phase=45, section="flat", thick=0.05), K.round(("cyl", 0.085, 0.13), 4, 0.74, K.high(0.78), m, lv, phase=45, tilt=0, let=dict(a0="i * 90 + 45")) and
-            K.cyl(0.085, 0.14, m, lv, [f"{K.v(0.74)} * sin(i * 90 + 45)", 0.8, f"{K.v(0.74)} * cos(i * 90 + 45)"], count=4, turn=[0, "i * 90 + 45", 90]), K.plan(abacus, 0.13, m, ALL, (0, 0.97, 0)), K.round(("box", 0.14, 0.13, 0.06), 4, 0.6, K.high(0.97), m, NEAR)]
-
-
-def order_column(K, tall, order, m="body", rich=True):
-    """A classical column whose foot is at K.y: order 0 plain, 1 Doric, 2 Ionic, 3 Corinthian. `tall` is a formula, the unit its diameter."""
-    base = 0 if order == 1 else 0.5
-    head = {0: 0.5, 1: 0.52, 2: 0.52, 3: 1.1}[order]
-    top_y = f"{K.y} + {tall} - {K.v(head)}"
-    T = Kit(K.u, top_y)
-    shaft = f"({tall}) - {K.v(base + head)}"
-    out = [K.lathe([["%s * 0.5" % K.u, K.v(base)], [K.v(0.495), f"{K.v(base)} + ({shaft}) * 0.35"], [K.v(0.42), f"{K.v(base)} + {shaft}"]], m, ALL)]
-    if base:
-        out += [K.box(1.32, 0.15, 1.32, m, ALL, round=0.008), K.lathe([[0.6, 0.15], [0.655, 0.2], [0.655, 0.27], [0.6, 0.32], [0.55, 0.36], [0.59, 0.4], [0.59, 0.45], [0.5, 0.5]] if order else [[0.6, 0.15], [0.66, 0.22], [0.66, 0.31], [0.6, 0.38], [0.55, 0.42], [0.5, 0.5]], m, MID)]
-    if order and rich:
-        flutes = 20 if order == 1 else 24
-        for lo, hi, a, b in ((0.0, 0.35, 0.5, 0.495), (0.35, 0.985, 0.495, 0.4215)):
-            out.append(K.box(0.03, f"({shaft}) * {hi - lo:.3f}", 0.03, m, NEAR, [f"{K.v((a + b) / 2 - 0.001)} * sin(i * 360 / n)", f"{K.high(base)} + ({shaft}) * {lo}", f"{K.v((a + b) / 2 - 0.001)} * cos(i * 360 / n)"], count=flutes, turn=[f"-atan2({K.v(a - b)}, ({shaft}) * {hi - lo:.3f})", "i * 360 / n", 0], hide="top bottom back"))
-    if order < 2:
-        out += [T.lathe([[0.42, 0.0], [0.46, 0.03], [0.46, 0.09], [0.43, 0.11], [0.44, 0.16], [0.6, 0.27], [0.62, 0.32], [0.4, 0.33]] if order == 0 else [[0.42, 0.0], [0.44, 0.02], [0.44, 0.06], [0.52, 0.17], [0.62, 0.27], [0.635, 0.32], [0.4, 0.33]], m, MID), T.box(1.32, head - 0.32, 1.32, m, ALL, (0, 0.32, 0), round=0.006)]
-    if order == 2:
-        curl = [[0.2 * (1 - k / 15) * math.cos(math.radians(90 - 50 * k)), 0.2 * (1 - k / 15) * math.sin(math.radians(90 - 50 * k)), 0] for k in range(13)]
-        out += [T.lathe([[0.42, 0.0], [0.45, 0.02], [0.45, 0.07], [0.43, 0.1], [0.53, 0.22], [0.54, 0.3]], m, MID), T.box(1.08, 0.16, 0.94, m, ALL, (0, 0.27, 0), round=0.006), T.cyl(0.2, 0.96, m, ALL, [f"{sx} * {K.v(0.52)}", -0.25, 0], count=2, turn=[90, 0, 0]),
-                *[T.tube(0.022, [[q * a, b, 0] for a, b, _ in curl], m, NEAR, [f"{q} * {K.v(0.52)}", 0.23, f"{sx} * {K.v(0.485)}"], count=2, section="square") for q in (-1, 1)], T.box(1.2, head - 0.42, 1.12, m, ALL, (0, 0.42, 0), round=0.006)]
-    if order == 3:
-        out += corinthian(T, m)
-    return out
-
-
 # ------------------------------------------------------------------ what several of them share
 
 
-def corinthian(K, m="body", rib=0.0, rows=8, lv=MID, high=1.1):
-    """A bell with two rows of leaves, four scrolls and a hollow-sided plate; 1.1 high on a shaft of 0.42."""
-    abacus = [q for j in range(4) for q in (lambda c, s_: [[0.7 * c - 0.54 * s_, 0.7 * s_ + 0.54 * c, 0, 0], [0.54 * c - 0.7 * s_, 0.54 * s_ + 0.7 * c, 0, -0.09]])(math.cos(math.radians(90 * j)), math.sin(math.radians(90 * j)))]
-    return [K.lathe([[0.43, 0], [0.44, 0.45], [0.5, 0.8], [0.58, 0.96], [0.3, 0.97]], m), K.leaf([(0.43, 0.0, 0.15), (0.48, 0.24, 0.17), (0.54, 0.38, 0.12), (0.62, 0.42, 0.06), (0.65, 0.36, 0.03)], rows, m, lv, rib=rib, thick=0.035),
-            K.leaf([(0.44, 0.25, 0.12), (0.5, 0.56, 0.14), (0.57, 0.71, 0.1), (0.66, 0.75, 0.05), (0.68, 0.69, 0.025)], rows, m, lv, phase=f"{180 / rows}", rib=rib, thick=0.035),
-            K.round(("tube", 0.05, [[0, -0.42, -0.24], [0, -0.16, -0.16], [0, 0.03, 0.0], [0, 0.05, 0.08]]), 4, 0.72, K.high(0.9), m, NEAR, phase=45, section="flat", thick=0.05), K.cyl(0.085, 0.14, m, lv, [f"{K.v(0.74)} * sin(i * 90 + 45)", 0.8, f"{K.v(0.74)} * cos(i * 90 + 45)"], count=4, turn=[0, "i * 90 + 45", 90]), K.plan(abacus, 0.13, m, ALL, (0, 0.97, 0)), K.round(("box", 0.14, 0.13, 0.06), 4, 0.6, K.high(0.97), m, NEAR)]
+# ------------------------------------------------------------------ what several of them share
 
 
 # ------------------------------------------------------------------ what several of them share
@@ -260,68 +222,7 @@ def corinthian(K, m="body", rib=0.0, rows=8, lv=MID, high=1.1):
 # ------------------------------------------------------------------ what several of them share
 
 
-def corinthian(K, m="body", rib=0.0, rows=8, lv=MID, high=1.1):
-    """A bell with two rows of leaves, four scrolls and a hollow-sided plate; 1.1 high on a shaft of 0.42."""
-    abacus = [q for j in range(4) for q in (lambda c, s_: [[0.7 * c - 0.54 * s_, 0.7 * s_ + 0.54 * c, 0, 0], [0.54 * c - 0.7 * s_, 0.54 * s_ + 0.7 * c, 0, -0.09]])(math.cos(math.radians(90 * j)), math.sin(math.radians(90 * j)))]
-    return [K.lathe([[0.43, 0], [0.45, 0.6], [0.58, 0.97]], m), K.leaf([(0.43, 0.0, 0.15), (0.49, 0.28, 0.17), (0.6, 0.42, 0.09), (0.65, 0.35, 0.03)], rows, m, lv, rib=rib, thick=0.035),
-            K.leaf([(0.44, 0.25, 0.12), (0.51, 0.6, 0.14), (0.63, 0.75, 0.08), (0.68, 0.68, 0.025)], rows, m, lv, phase=f"{180 / rows}", rib=rib, thick=0.035),
-            K.round(("tube", 0.05, [[0, -0.42, -0.24], [0, -0.1, -0.12], [0, 0.04, 0.03]]), 4, 0.72, K.high(0.9), m, NEAR, phase=45, section="flat", thick=0.05), K.cyl(0.085, 0.14, m, NEAR, [f"{K.v(0.74)} * sin(i * 90 + 45)", 0.8, f"{K.v(0.74)} * cos(i * 90 + 45)"], count=4, turn=[0, "i * 90 + 45", 90]), K.plan(abacus, 0.13, m, ALL, (0, 0.97, 0)), K.round(("box", 0.14, 0.13, 0.06), 4, 0.6, K.high(0.97), m, NEAR)]
-
-
-def order_column(K, tall, order, m="body", rich=True):
-    """A classical column whose foot is at K.y: order 0 plain, 1 Doric, 2 Ionic, 3 Corinthian. `tall` is a formula, the unit its diameter."""
-    base = 0 if order == 1 else 0.5
-    head = {0: 0.5, 1: 0.52, 2: 0.52, 3: 1.1}[order]
-    top_y = f"{K.y} + {tall} - {K.v(head)}"
-    T = Kit(K.u, top_y)
-    shaft = f"({tall}) - {K.v(base + head)}"
-    out = [K.lathe([["%s * 0.5" % K.u, K.v(base)], [K.v(0.495), f"{K.v(base)} + ({shaft}) * 0.35"], [K.v(0.42), f"{K.v(base)} + {shaft}"]], m, MID), K.cyl(0.49, shaft, m, FAR, (0, base, 0), top=0.42)]
-    if base:
-        out += [K.box(1.32, 0.15, 1.32, m, ALL, round=0.008), K.lathe([[0.61, 0.15], [0.655, 0.23], [0.61, 0.31], [0.55, 0.36], [0.59, 0.43], [0.5, 0.5]] if order else [[0.6, 0.15], [0.66, 0.22], [0.66, 0.31], [0.57, 0.4], [0.5, 0.5]], m, MID)]
-    if order and rich:
-        flutes = 20 if order == 1 else 24
-        for lo, hi, a, b in ((0.0, 0.35, 0.5, 0.495), (0.35, 0.985, 0.495, 0.4215)):
-            out.append(K.box(0.03, f"({shaft}) * {hi - lo:.3f}", 0.03, m, NEAR, [f"{K.v((a + b) / 2 - 0.001)} * sin(i * 360 / n)", f"{K.high(base)} + ({shaft}) * {lo}", f"{K.v((a + b) / 2 - 0.001)} * cos(i * 360 / n)"], count=flutes, turn=[f"-atan2({K.v(a - b)}, ({shaft}) * {hi - lo:.3f})", "i * 360 / n", 0], hide="top bottom back"))
-    if order < 2:
-        out += [T.lathe([[0.42, 0.0], [0.46, 0.03], [0.46, 0.09], [0.43, 0.11], [0.44, 0.16], [0.6, 0.27], [0.62, 0.32], [0.4, 0.33]] if order == 0 else [[0.42, 0.0], [0.445, 0.05], [0.53, 0.17], [0.63, 0.3], [0.5, 0.33]], m, NEAR), T.cyl(0.42, 0.33, m, [1, 1], top=0.62), T.box(1.32, head - 0.32, 1.32, m, ALL, (0, 0.32, 0), round=0.006)]
-    if order == 2:
-        curl = [[0.2 * (1 - k / 15) * math.cos(math.radians(90 - 50 * k)), 0.2 * (1 - k / 15) * math.sin(math.radians(90 - 50 * k)), 0] for k in range(13)]
-        out += [T.lathe([[0.42, 0.0], [0.45, 0.05], [0.43, 0.1], [0.53, 0.22], [0.54, 0.3]], m, MID), T.box(1.08, 0.16, 0.94, m, ALL, (0, 0.27, 0), round=0.006), T.cyl(0.2, 0.96, m, ALL, [f"{sx} * {K.v(0.52)}", -0.25, 0], count=2, turn=[90, 0, 0]),
-                *[T.tube(0.022, [[q * a, b, 0] for a, b, _ in curl], m, NEAR, [f"{q} * {K.v(0.52)}", 0.23, f"{sx} * {K.v(0.485)}"], count=2, section="square") for q in (-1, 1)], T.box(1.2, head - 0.42, 1.12, m, ALL, (0, 0.42, 0), round=0.006)]
-    if order == 3:
-        out += corinthian(T, m)
-    return out
-
-
 # ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-def order_column(K, tall, order, m="body", rich="1"):
-    """A classical column whose foot is at K.y: order 0 plain, 1 Doric, 2 Ionic, 3 Corinthian. `tall` is a formula, the unit its diameter."""
-    base = 0 if order == 1 else 0.5
-    head = {0: 0.5, 1: 0.52, 2: 0.52, 3: 1.1}[order]
-    top_y = f"{K.y} + {tall} - {K.v(head)}"
-    T = Kit(K.u, top_y)
-    shaft = f"({tall}) - {K.v(base + head)}"
-    out = [K.lathe([["%s * 0.5" % K.u, K.v(base)], [K.v(0.495), f"{K.v(base)} + ({shaft}) * 0.35"], [K.v(0.42), f"{K.v(base)} + {shaft}"]], m, MID), K.cyl(0.49, shaft, m, FAR, (0, base, 0), top=0.42)]
-    if base:
-        out += [K.box(1.32, 0.15, 1.32, m, ALL, round=0.008), K.lathe([[0.61, 0.15], [0.655, 0.23], [0.61, 0.31], [0.55, 0.36], [0.59, 0.43], [0.5, 0.5]] if order else [[0.6, 0.15], [0.66, 0.22], [0.66, 0.31], [0.57, 0.4], [0.5, 0.5]], m, MID)]
-    if order and rich:
-        flutes = f"({rich}) ? {20 if order == 1 else 24} : 0"
-        for lo, hi, a, b in ((0.0, 0.35, 0.5, 0.495), (0.35, 0.985, 0.495, 0.4215)):
-            out.append(K.box(0.03, f"({shaft}) * {hi - lo:.3f}", 0.03, m, NEAR, [f"{K.v((a + b) / 2 - 0.001)} * sin(i * 360 / n)", f"{K.high(base)} + ({shaft}) * {lo}", f"{K.v((a + b) / 2 - 0.001)} * cos(i * 360 / n)"], count=flutes, turn=[f"-atan2({K.v(a - b)}, ({shaft}) * {hi - lo:.3f})", "i * 360 / n", 0], hide="top bottom back"))
-    if order < 2:
-        out += [T.lathe([[0.42, 0.0], [0.46, 0.03], [0.46, 0.09], [0.43, 0.11], [0.44, 0.16], [0.6, 0.27], [0.62, 0.32], [0.4, 0.33]] if order == 0 else [[0.42, 0.0], [0.445, 0.05], [0.53, 0.17], [0.63, 0.3], [0.5, 0.33]], m, NEAR), T.cyl(0.42, 0.33, m, [1, 1], top=0.62), T.box(1.32, head - 0.32, 1.32, m, ALL, (0, 0.32, 0), round=0.006)]
-    if order == 2:
-        curl = [[0.2 * (1 - k / 15) * math.cos(math.radians(90 - 50 * k)), 0.2 * (1 - k / 15) * math.sin(math.radians(90 - 50 * k)), 0] for k in range(13)]
-        out += [T.lathe([[0.42, 0.0], [0.45, 0.05], [0.43, 0.1], [0.53, 0.22], [0.54, 0.3]], m, MID), T.box(1.08, 0.16, 0.94, m, ALL, (0, 0.27, 0), round=0.006), T.cyl(0.2, 0.96, m, ALL, [f"{sx} * {K.v(0.52)}", -0.25, 0], count=2, turn=[90, 0, 0]),
-                *[T.tube(0.022, [[q * a, b, 0] for a, b, _ in curl], m, NEAR, [f"{q} * {K.v(0.52)}", 0.23, f"{sx} * {K.v(0.485)}"], count=2, section="square") for q in (-1, 1)], T.box(1.2, head - 0.42, 1.12, m, ALL, (0, 0.42, 0), round=0.006)]
-    if order == 3:
-        out += corinthian(T, m)
-    return out
 
 
 # ------------------------------------------------------------------ what several of them share
@@ -335,31 +236,6 @@ def corinthian(K, m="body", rib=0.0, rows=8, lv=MID, high=1.1):
             K.round(("tube", 0.05, [[0, -0.42, -0.24], [0, -0.1, -0.12], [0, 0.04, 0.03]]), 4, 0.72, K.high(0.9), m, NEAR, phase=45, section="flat", thick=0.05), K.cyl(0.085, 0.14, m, NEAR, [f"{K.v(0.74)} * sin(i * 90 + 45)", 0.8, f"{K.v(0.74)} * cos(i * 90 + 45)"], count=4, turn=[0, "i * 90 + 45", 90]), K.plan(abacus, 0.13, m, ALL, (0, 0.97, 0)), K.round(("box", 0.14, 0.13, 0.06), 4, 0.6, K.high(0.97), m, NEAR)]
 
 
-def order_column(K, tall, order, m="body", rich="1"):
-    """A classical column whose foot is at K.y: order 0 plain, 1 Doric, 2 Ionic, 3 Corinthian. `tall` is a formula, the unit its diameter."""
-    base = 0 if order == 1 else 0.5
-    head = {0: 0.5, 1: 0.52, 2: 0.52, 3: 1.1}[order]
-    top_y = f"{K.y} + {tall} - {K.v(head)}"
-    T = Kit(K.u, top_y)
-    shaft = f"({tall}) - {K.v(base + head)}"
-    out = [K.lathe([["%s * 0.5" % K.u, K.v(base)], [K.v(0.495), f"{K.v(base)} + ({shaft}) * 0.35"], [K.v(0.42), f"{K.v(base)} + {shaft}"]], m, MID), K.cyl(0.49, shaft, m, FAR, (0, base, 0), top=0.42)]
-    if base:
-        out += [K.box(1.32, 0.15, 1.32, m, ALL, round=0.008), K.lathe([[0.61, 0.15], [0.655, 0.23], [0.61, 0.31], [0.55, 0.36], [0.59, 0.43], [0.5, 0.5]] if order else [[0.6, 0.15], [0.66, 0.22], [0.66, 0.31], [0.57, 0.4], [0.5, 0.5]], m, MID)]
-    if order and rich:
-        flutes = f"({rich}) ? {20 if order == 1 else 24} : 0"
-        for lo, hi, a, b in ((0.0, 0.35, 0.5, 0.495), (0.35, 0.985, 0.495, 0.4215)):
-            out.append(K.box(0.055, f"({shaft}) * {hi - lo:.3f}", 0.03, m, NEAR, [f"{K.v((a + b) / 2 - 0.001)} * sin(i * 360 / n)", f"{K.high(base)} + ({shaft}) * {lo}", f"{K.v((a + b) / 2 - 0.001)} * cos(i * 360 / n)"], count=flutes, turn=[f"-atan2({K.v(a - b)}, ({shaft}) * {hi - lo:.3f})", "i * 360 / n", 0], hide="top bottom back"))
-    if order < 2:
-        out += [T.lathe([[0.42, 0.0], [0.46, 0.03], [0.46, 0.09], [0.43, 0.11], [0.44, 0.16], [0.6, 0.27], [0.62, 0.32], [0.4, 0.33]] if order == 0 else [[0.42, 0.0], [0.445, 0.05], [0.53, 0.17], [0.63, 0.3], [0.5, 0.33]], m, NEAR), T.cyl(0.42, 0.33, m, [1, 1], top=0.62), T.box(1.32, head - 0.32, 1.32, m, ALL, (0, 0.32, 0), round=0.006)]
-    if order == 2:
-        curl = [[0.2 * (1 - k / 15) * math.cos(math.radians(90 - 50 * k)), 0.2 * (1 - k / 15) * math.sin(math.radians(90 - 50 * k)), 0] for k in range(13)]
-        out += [T.lathe([[0.42, 0.0], [0.45, 0.05], [0.43, 0.1], [0.53, 0.22], [0.54, 0.3]], m, MID), T.box(1.08, 0.16, 0.94, m, ALL, (0, 0.27, 0), round=0.006), T.cyl(0.2, 0.96, m, ALL, [f"{sx} * {K.v(0.52)}", -0.25, 0], count=2, turn=[90, 0, 0]),
-                *[T.tube(0.022, [[q * a, b, 0] for a, b, _ in curl], m, NEAR, [f"{q} * {K.v(0.52)}", 0.23, f"{sx} * {K.v(0.485)}"], count=2, section="square") for q in (-1, 1)], T.box(1.2, head - 0.42, 1.12, m, ALL, (0, 0.42, 0), round=0.006)]
-    if order == 3:
-        out += corinthian(T, m)
-    return out
-
-
 # ------------------------------------------------------------------ what several of them share
 
 
@@ -370,32 +246,6 @@ def order_column(K, tall, order, m="body", rich="1"):
 
 
 # ------------------------------------------------------------------ what several of them share
-
-
-def order_column(K, tall, order, m="body", rich="1"):
-    """A classical column whose foot is at K.y: order 0 plain, 1 Doric, 2 Ionic, 3 Corinthian. `tall` is a formula, the unit its diameter."""
-    base = 0 if order == 1 else 0.5
-    head = {0: 0.5, 1: 0.52, 2: 0.52, 3: 1.1}[order]
-    top_y = f"{K.y} + {tall} - {K.v(head)}"
-    T = Kit(K.u, top_y)
-    shaft = f"({tall}) - {K.v(base + head)}"
-    body = lambda cut: [["%s * %s" % (K.u, 0.5 - cut), K.v(base)], [K.v(0.495 - cut), f"{K.v(base)} + ({shaft}) * 0.35"], [K.v(0.42 - cut), f"{K.v(base)} + {shaft}"]]
-    out = [K.lathe(body(0), m, NEAR if order else MID, when=f"!({rich})" if order else None), *([K.lathe(body(0.032), m, NEAR, when=rich), K.lathe(body(0), m, [1, 1])] if order else []), K.cyl(0.49, shaft, m, FAR, (0, base, 0), top=0.42)]
-    if base:
-        out += [K.box(1.32, 0.15, 1.32, m, ALL, round=0.008), K.lathe([[0.61, 0.15], [0.655, 0.23], [0.61, 0.31], [0.55, 0.36], [0.59, 0.43], [0.5, 0.5]] if order else [[0.6, 0.15], [0.66, 0.22], [0.66, 0.31], [0.57, 0.4], [0.5, 0.5]], m, MID)]
-    if order and rich:
-        flutes = f"({rich}) ? {20 if order == 1 else 24} : 0"
-        for lo, hi, a, b in ((0.0, 0.35, 0.5, 0.495), (0.35, 0.985, 0.495, 0.4215)):
-            out.append(K.box(0.05, f"({shaft}) * {hi - lo:.3f}", 0.07, m, NEAR, [f"{K.v((a + b) / 2 - 0.034)} * sin(i * 360 / n)", f"{K.high(base)} + ({shaft}) * {lo}", f"{K.v((a + b) / 2 - 0.034)} * cos(i * 360 / n)"], count=flutes, turn=[f"-atan2({K.v(a - b)}, ({shaft}) * {hi - lo:.3f})", "i * 360 / n", 0], hide="top bottom back"))
-    if order < 2:
-        out += [T.lathe([[0.42, 0.0], [0.46, 0.03], [0.46, 0.09], [0.43, 0.11], [0.44, 0.16], [0.6, 0.27], [0.62, 0.32], [0.4, 0.33]] if order == 0 else [[0.42, 0.0], [0.445, 0.05], [0.53, 0.17], [0.63, 0.3], [0.5, 0.33]], m, NEAR), T.cyl(0.42, 0.33, m, [1, 1], top=0.62), T.box(1.32, head - 0.32, 1.32, m, ALL, (0, 0.32, 0), round=0.006)]
-    if order == 2:
-        curl = [[0.2 * (1 - k / 15) * math.cos(math.radians(90 - 50 * k)), 0.2 * (1 - k / 15) * math.sin(math.radians(90 - 50 * k)), 0] for k in range(13)]
-        out += [T.lathe([[0.42, 0.0], [0.45, 0.05], [0.43, 0.1], [0.53, 0.22], [0.54, 0.3]], m, MID), T.box(1.08, 0.16, 0.94, m, ALL, (0, 0.27, 0), round=0.006), T.cyl(0.2, 0.96, m, ALL, [f"{sx} * {K.v(0.52)}", -0.25, 0], count=2, turn=[90, 0, 0]),
-                *[T.tube(0.022, [[q * a, b, 0] for a, b, _ in curl], m, NEAR, [f"{q} * {K.v(0.52)}", 0.23, f"{sx} * {K.v(0.485)}"], count=2, section="square") for q in (-1, 1)], T.box(1.2, head - 0.42, 1.12, m, ALL, (0, 0.42, 0), round=0.006)]
-    if order == 3:
-        out += corinthian(T, m)
-    return out
 
 
 # ------------------------------------------------------------------ what several of them share
@@ -592,13 +442,11 @@ def order_column(K, tall, order, m="body", rich="1"):
     T = Kit(K.u, top_y)
     shaft = f"({tall}) - {K.v(base + head)}"
     body = lambda cut: [["%s * %s" % (K.u, 0.5 - cut), K.v(base)], [K.v(0.495 - cut), f"{K.v(base)} + ({shaft}) * 0.35"], [K.v(0.42 - cut), f"{K.v(base)} + {shaft}"]]
-    out = [K.lathe(body(0), m, NEAR if order else MID, when=f"!({rich})" if order else None), *([K.lathe(body(0.032), m, NEAR, when=rich), K.lathe(body(0), m, [1, 1])] if order else []), K.cyl(0.49, shaft, m, FAR, (0, base, 0), top=0.42)]
+    out = [K.lathe(body(0), m, NEAR, when=f"!({rich})") if order else K.lathe(body(0), m, NEAR), K.lathe(body(0), m, [1, 1], around=16), K.cyl(0.49, shaft, m, FAR, (0, base, 0), top=0.42)]
     if base:
         out += [K.box(1.32, 0.15, 1.32, m, ALL, round=0.008), K.lathe([[0.61, 0.15], [0.655, 0.23], [0.61, 0.31], [0.55, 0.36], [0.59, 0.43], [0.5, 0.5]] if order else [[0.6, 0.15], [0.66, 0.22], [0.66, 0.31], [0.57, 0.4], [0.5, 0.5]], m, MID)]
     if order and rich:
-        flutes = f"({rich}) ? {20 if order == 1 else 24} : 0"
-        for lo, hi, a, b in ((0.0, 0.35, 0.5, 0.495), (0.35, 0.985, 0.495, 0.4215)):
-            out.append(K.box(0.05, f"({shaft}) * {hi - lo:.3f}", 0.07, m, NEAR, [f"{K.v((a + b) / 2 - 0.034)} * sin(i * 360 / n)", f"{K.high(base)} + ({shaft}) * {lo}", f"{K.v((a + b) / 2 - 0.034)} * cos(i * 360 / n)"], count=flutes, turn=[f"-atan2({K.v(a - b)}, ({shaft}) * {hi - lo:.3f})", "i * 360 / n", 0], hide="top bottom back"))
+        out += [q for q in fine_shaft(m, f"{K.y} + {K.v(base)}", top_y, flutes=20 if order == 1 else 24, deep=0.034 if order == 1 else 0.03, fillet=0.05 if order == 1 else 0.24, when=rich) if q["levels"] == NEAR]
     if order < 2:
         out += [T.lathe([[0.42, 0.0], [0.46, 0.03], [0.46, 0.09], [0.43, 0.11], [0.44, 0.16], [0.6, 0.27], [0.62, 0.32], [0.4, 0.33]] if order == 0 else [[0.42, 0.0], [0.445, 0.05], [0.53, 0.17], [0.63, 0.3], [0.5, 0.33]], m, NEAR), T.cyl(0.42, 0.33, m, [1, 1], top=0.62), T.box(1.32, head - 0.32, 1.32, m, ALL, (0, 0.32, 0), round=0.006)]
     if order == 2:
@@ -1839,7 +1687,7 @@ entablature = recipe("entablature", "Entablature", M + "height a quarter to a fi
      on("form == 0", [round_it(triglyph, "h * 0.15", 0, "hc + h * 0.35", "h * 0.01", "body", "2 * bays + 1", "nz", NEAR), round_it(block_(0.3, 0.33, 0.09), "h * 0.15", 0, "hc + h * 0.35", "h * 0.01", "body", "2 * bays + 1", "nz", [1, 1], hide="back top bottom"), round_it(block_(0.3, 0.035, 0.05), "h * 0.15", 0, "hc + h * 0.265", "h * 0.022", "body", "2 * bays + 1", "nz", NEAR), round_it(block_(0.29, 0.028, 0.15), "h * 0.15", 0, "hc + h * 0.735", "h * 0.13", "body", "4 * bays + 1", "2 * nz - 1", NEAR)]),
      on("form == 2", [round_it(block_(0.055, 0.08, 0.06), "h * 0.05", 0, "hc + h * 0.665", "h * 0.07", "body", "ndx", "ndz", NEAR, hide="top back"), band([[0.03, 0.675], [0.085, 0.675], [0.085, 0.745], [0.03, 0.745]], lv=[1, 1])]),
      on("form == 0", cols(1)), on("form == 1", cols(0)), on("form == 2", cols(2))],
-    dict(pr="min(h * 0.3, min(d, w) * 0.22)", bays=f"max(1, min(12, round((w - 2 * pr - h * 0.6) / clamp(bay, h * 1.1, h * 4))))", cmax="min(d - 2 * pr, min(h * 0.95, (w - 2 * pr - h * 0.3) / bays * 0.45))", hc="cols ? min(under_, cmax * 10.5) : 0", cd="max(0.02, min(cmax, hc / 5.4))", ins="max(h * 0.15, cd * 0.62)", nz=f"max(2, 1 + round((d - 2 * pr - h * 0.3) / (h * 0.9)))", ndx=f"max(2, min(90, round((w - 2 * pr) / (h * 0.11))))", ndz=f"max(2, min(30, round((d - 2 * pr) / (h * 0.11))))"), mount="cols ? 0 : 4", loose=True, over="0.04 + h * 0.15", facts=[fact("columns", "Colunas", "Columns", "cols ? bays + 1 : 0"), fact("bays", "Vãos", "Bays", "bays")])
+    dict(pr="min(h * 0.3, min(d, w) * 0.22)", bays=f"max(1, min(12, round((w - 2 * pr - h * 0.6) / clamp(bay, h * 1.1, h * 4))))", cmax="min(d - 2 * pr, min(h * 0.95, (w - 2 * pr - h * 0.3) / bays * 0.45))", hc="cols ? min(under_, cmax * 10.5) : 0", cd="max(0.02, min(cmax, hc / 5.4))", dm="cd", ins="max(h * 0.15, cd * 0.62)", nz=f"max(2, 1 + round((d - 2 * pr - h * 0.3) / (h * 0.9)))", ndx=f"max(2, min(90, round((w - 2 * pr) / (h * 0.11))))", ndz=f"max(2, min(30, round((d - 2 * pr) / (h * 0.11))))"), mount="cols ? 0 : 4", loose=True, over="0.04 + h * 0.15", facts=[fact("columns", "Colunas", "Columns", "cols ? bays + 1 : 0"), fact("bays", "Vãos", "Bays", "bays")])
 
 
 if __name__ == "__main__":
