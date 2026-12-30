@@ -1315,7 +1315,8 @@
     4000,
     1000,
     200
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "awning_window",
@@ -1331,7 +1332,8 @@
     4000,
     1000,
     200
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "barred_window",
@@ -1347,7 +1349,8 @@
     4000,
     1000,
     200
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "bay_window",
@@ -1363,7 +1366,8 @@
     4000,
     1000,
     200
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "brise_window",
@@ -1379,7 +1383,8 @@
     4000,
     1000,
     200
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "casement",
@@ -1395,7 +1400,8 @@
     4000,
     1000,
     200
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "clerestory",
@@ -1411,7 +1417,8 @@
     4000,
     1000,
     200
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "colonial_window",
@@ -1427,7 +1434,8 @@
     4000,
     1000,
     200
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "corner_window",
@@ -1443,7 +1451,8 @@
     4000,
     1000,
     200
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "factory_sash",
@@ -1459,7 +1468,8 @@
     4000,
     1000,
     200
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "french",
@@ -1475,7 +1485,8 @@
     4000,
     1000,
     200
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "glass_block",
@@ -1491,7 +1502,8 @@
     4000,
     1000,
     200
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "gun_embrasure",
@@ -1507,7 +1519,8 @@
     24000,
     6000,
     900
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "hopper",
@@ -1523,7 +1536,8 @@
     4000,
     1000,
     200
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "oculus",
@@ -1539,7 +1553,8 @@
     4000,
     1000,
     200
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "ribbon",
@@ -1555,7 +1570,8 @@
     4000,
     1000,
     200
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "sash",
@@ -1571,7 +1587,8 @@
     4000,
     1000,
     200
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "shuttered",
@@ -1587,7 +1604,8 @@
     4000,
     1000,
     200
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "sliding_shutter",
@@ -1603,7 +1621,8 @@
     4000,
     1000,
     200
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "sliding_window",
@@ -1619,7 +1638,8 @@
     4000,
     1000,
     200
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "stained_glass",
@@ -1635,7 +1655,8 @@
     4000,
     1000,
     200
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "wide",
@@ -1651,7 +1672,8 @@
     4000,
     1000,
     200
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "window",
@@ -1667,7 +1689,8 @@
     4000,
     1000,
     200
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "window_leaded",
@@ -1683,7 +1706,8 @@
     24000,
     6000,
     900
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "window_loop",
@@ -1699,7 +1723,8 @@
     24000,
     6000,
     900
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "window_lunette",
@@ -1715,7 +1740,8 @@
     24000,
     6000,
     900
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "window_palladian",
@@ -1731,7 +1757,8 @@
     24000,
     6000,
     900
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "window_rose",
@@ -1747,7 +1774,8 @@
     24000,
     6000,
     900
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "window_tracery",
@@ -1763,7 +1791,8 @@
     24000,
     6000,
     900
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "ac_ledge",
@@ -1779,7 +1808,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "arcade_bay",
@@ -1795,7 +1825,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "attic",
@@ -1811,7 +1842,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "awning",
@@ -1827,7 +1859,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "balcony",
@@ -1843,7 +1876,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "balustrade_crown",
@@ -1859,7 +1893,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "blade_sign",
@@ -1875,7 +1910,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "brise",
@@ -1891,7 +1927,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "brise_vertical",
@@ -1907,7 +1944,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "canopy",
@@ -1923,7 +1961,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "clock",
@@ -1939,7 +1978,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "cobogo_panel",
@@ -1955,7 +1995,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "cornice",
@@ -1971,7 +2012,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "deco_crown",
@@ -1987,7 +2029,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "downpipe",
@@ -2003,7 +2046,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "entrance_porch",
@@ -2019,7 +2063,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "facade_lamp",
@@ -2035,7 +2080,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "flower_box",
@@ -2051,7 +2097,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "glass_skin",
@@ -2067,7 +2114,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "gourmet_balcony",
@@ -2083,7 +2131,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "green_wall",
@@ -2099,7 +2148,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "house_number",
@@ -2115,7 +2165,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "loggia",
@@ -2131,7 +2182,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "parapet",
@@ -2147,7 +2199,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "pediment",
@@ -2163,7 +2216,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "pilaster",
@@ -2179,7 +2233,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "quoin",
@@ -2195,7 +2250,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "roof_slab",
@@ -2211,7 +2267,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "shop_sign",
@@ -2227,7 +2284,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "shopfront",
@@ -2243,7 +2301,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "sill",
@@ -2259,7 +2318,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "string_course",
@@ -2275,7 +2335,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "ventilated_skin",
@@ -2291,7 +2352,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "window_frame",
@@ -2307,7 +2369,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "beam",
@@ -3428,7 +3491,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "stair_spiral",
@@ -3524,7 +3588,8 @@
     24000,
     6000,
     900
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "masonry_guard",
@@ -3652,7 +3717,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "fascia",
@@ -3668,7 +3734,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "ridge",
@@ -3684,7 +3751,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "roof_asian",
@@ -3700,7 +3768,8 @@
     24000,
     6000,
     900
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "roof_barrel",
@@ -3716,7 +3785,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "roof_butterfly",
@@ -3732,7 +3802,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "roof_cone",
@@ -3748,7 +3819,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "roof_dome",
@@ -3764,7 +3836,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "roof_flat",
@@ -3780,7 +3853,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "roof_gable",
@@ -3796,7 +3870,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "roof_gambrel",
@@ -3812,7 +3887,8 @@
     24000,
     6000,
     900
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "roof_glass",
@@ -3828,7 +3904,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "roof_green",
@@ -3844,7 +3921,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "roof_half_hip",
@@ -3860,7 +3938,8 @@
     24000,
     6000,
     900
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "roof_hip",
@@ -3876,7 +3955,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "roof_horn",
@@ -3892,7 +3972,8 @@
     24000,
     6000,
     900
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "roof_ice",
@@ -3908,7 +3989,8 @@
     24000,
     6000,
     900
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "roof_mansard",
@@ -3924,7 +4006,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "roof_monitor",
@@ -3940,7 +4023,8 @@
     24000,
     6000,
     900
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "roof_onion",
@@ -3956,7 +4040,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "roof_polygon",
@@ -3972,7 +4057,8 @@
     24000,
     6000,
     900
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "roof_ribbed",
@@ -3988,7 +4074,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "roof_sawtooth",
@@ -4004,7 +4091,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "roof_shed",
@@ -4020,7 +4108,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "roof_tent",
@@ -4036,7 +4125,8 @@
     24000,
     6000,
     900
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "roof_tented",
@@ -4052,7 +4142,8 @@
     24000,
     6000,
     900
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "roof_terrace",
@@ -4068,7 +4159,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "roof_thai",
@@ -4084,7 +4176,8 @@
     36000,
     6000,
     900
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "roof_thatch",
@@ -4100,7 +4193,8 @@
     24000,
     6000,
     900
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "roof_tier",
@@ -4116,7 +4210,8 @@
     24000,
     6000,
     900
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "roof_trullo",
@@ -4132,7 +4227,8 @@
     24000,
     6000,
     900
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "roof_turf",
@@ -4148,7 +4244,8 @@
     24000,
     6000,
     900
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "shell_hypar",
@@ -4164,7 +4261,8 @@
     24000,
     6000,
     900
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "vault_barrel",
@@ -4180,7 +4278,8 @@
     24000,
     6000,
     900
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "vault_catalan",
@@ -4196,7 +4295,8 @@
     24000,
     6000,
     900
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "vault_fan",
@@ -4212,7 +4312,8 @@
     24000,
     6000,
     900
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "vault_groin",
@@ -4228,7 +4329,8 @@
     24000,
     6000,
     900
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "vault_rib",
@@ -4244,7 +4346,8 @@
     24000,
     6000,
     900
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "antenna",
@@ -4260,7 +4363,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "cell_antenna",
@@ -4276,7 +4380,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "chiller",
@@ -4292,7 +4397,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "chimney",
@@ -4308,7 +4414,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "cooling_tower",
@@ -4324,7 +4431,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "curved_duct",
@@ -4340,7 +4448,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "dish",
@@ -4356,7 +4465,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "dormer",
@@ -4372,7 +4482,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "exhaust_rotor",
@@ -4388,7 +4499,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "flagpole",
@@ -4404,7 +4516,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "gutter",
@@ -4420,7 +4533,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "helipad",
@@ -4436,7 +4550,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "lantern",
@@ -4452,7 +4567,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "lift_house",
@@ -4468,7 +4584,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "lightning_rod",
@@ -4484,7 +4601,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "pergola_roof",
@@ -4500,7 +4618,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "roof_hatch",
@@ -4516,7 +4635,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "roof_walkway",
@@ -4532,7 +4652,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "skylight",
@@ -4548,7 +4669,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "solar",
@@ -4564,7 +4686,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "solar_heater",
@@ -4580,7 +4703,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "spire",
@@ -4596,7 +4720,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "tank",
@@ -4612,7 +4737,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "vent",
@@ -4628,7 +4754,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "ceiling_beams",
@@ -4917,7 +5044,8 @@
     2400,
     500
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "ac_condenser",
@@ -4933,7 +5061,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "ac_double",
@@ -4950,7 +5079,8 @@
     2400,
     500
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "ac_split",
@@ -4967,7 +5097,8 @@
     2400,
     500
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "ac_window",
@@ -4983,7 +5114,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "air_grille",
@@ -5000,7 +5132,8 @@
     2400,
     500
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "alarm",
@@ -5017,7 +5150,8 @@
     2400,
     500
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "cable_tray",
@@ -5034,7 +5168,8 @@
     2400,
     500
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "camera",
@@ -5050,7 +5185,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "ceiling_fan",
@@ -5067,7 +5203,8 @@
     2400,
     500
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "conduit_run",
@@ -5084,7 +5221,8 @@
     2400,
     500
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "duct_round",
@@ -5101,7 +5239,8 @@
     2400,
     500
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "duct_square",
@@ -5118,7 +5257,8 @@
     2400,
     500
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "electric_panel",
@@ -5135,7 +5275,8 @@
     2400,
     500
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "emergency_light",
@@ -5152,7 +5293,8 @@
     2400,
     500
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "exit_sign",
@@ -5169,7 +5311,8 @@
     2400,
     500
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "extinguisher",
@@ -5186,7 +5329,8 @@
     2400,
     500
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "extractor_fan",
@@ -5203,7 +5347,8 @@
     2400,
     500
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "fireplace",
@@ -5220,7 +5365,8 @@
     2400,
     500
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "gas_cage",
@@ -5236,7 +5382,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "generator",
@@ -5252,7 +5399,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "hose_reel",
@@ -5269,7 +5417,8 @@
     2400,
     500
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "intercom",
@@ -5285,7 +5434,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "meter_panel",
@@ -5301,7 +5451,8 @@
     8000,
     2400,
     500
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "pipe_run",
@@ -5318,7 +5469,8 @@
     2400,
     500
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "radiator",
@@ -5335,7 +5487,8 @@
     2400,
     500
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "server_rack",
@@ -5352,7 +5505,8 @@
     2400,
     500
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "smoke_detector",
@@ -5369,7 +5523,8 @@
     2400,
     500
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "socket",
@@ -5386,7 +5541,8 @@
     2400,
     500
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "sprinkler",
@@ -5403,7 +5559,8 @@
     2400,
     500
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "switch",
@@ -5420,7 +5577,8 @@
     2400,
     500
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "water_heater",
@@ -5437,7 +5595,8 @@
     2400,
     500
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "bike_hoop",
@@ -8429,7 +8588,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "chandelier",
@@ -8446,7 +8606,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "desk_lamp",
@@ -8463,7 +8624,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "downlight",
@@ -8480,7 +8642,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "floor_lamp",
@@ -8514,7 +8677,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "led_strip",
@@ -8531,7 +8695,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "linear_light",
@@ -8548,7 +8713,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "pendant",
@@ -8565,7 +8731,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "string_lights",
@@ -8582,7 +8749,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "table_lamp",
@@ -8599,7 +8767,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "track_light",
@@ -8616,7 +8785,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "tube_light",
@@ -8633,7 +8803,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "wall_lamp",
@@ -8650,7 +8821,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "aquarium",
@@ -8667,7 +8839,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "blind_roller",
@@ -8684,7 +8857,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "blind_venetian",
@@ -8701,7 +8875,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "blind_vertical",
@@ -8718,7 +8893,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "books",
@@ -8735,7 +8911,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "bottles",
@@ -8752,7 +8929,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "candle",
@@ -8769,7 +8947,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "curtain",
@@ -8786,7 +8965,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "cushion",
@@ -8803,7 +8983,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "doormat",
@@ -8820,7 +9001,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "flower_arrangement",
@@ -8837,7 +9019,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "fruit_bowl",
@@ -8854,7 +9037,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "mirror",
@@ -8871,7 +9055,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "picture",
@@ -8888,7 +9073,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "picture_set",
@@ -8905,7 +9091,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "plant",
@@ -8922,7 +9109,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "plant_hanging",
@@ -8939,7 +9127,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "rug",
@@ -8956,7 +9145,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "rug_round",
@@ -8973,7 +9163,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "sculpture",
@@ -8990,7 +9181,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "tableware",
@@ -9007,7 +9199,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "throw",
@@ -9024,7 +9217,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "umbrella_stand",
@@ -9041,7 +9235,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "vase",
@@ -9058,7 +9253,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "wall_art_panel",
@@ -9075,7 +9271,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "wall_clock",
@@ -9092,7 +9289,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "air_purifier",
@@ -9126,7 +9324,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "coffee_machine",
@@ -9143,7 +9342,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "computer",
@@ -9160,7 +9360,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "copier",
@@ -9211,7 +9412,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "kettle",
@@ -9228,7 +9430,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "laptop",
@@ -9245,7 +9448,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "monitor",
@@ -9262,7 +9466,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "phone_desk",
@@ -9279,7 +9484,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "printer",
@@ -9296,7 +9502,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "projector",
@@ -9313,7 +9520,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "router",
@@ -9330,7 +9538,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "speaker",
@@ -9347,7 +9556,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "toaster",
@@ -9364,7 +9574,8 @@
     1800,
     350
    ],
-   "sheltered": true
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "vacuum",
@@ -19063,7 +19274,8 @@
     24000,
     6000,
     900
-   ]
+   ],
+   "aloft": true
   },
   {
    "id": "earth_bank",

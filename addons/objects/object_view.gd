@@ -26,6 +26,8 @@ var path: PackedVector2Array = PackedVector2Array()
 var is_lit: bool = false
 ## How far the weather reaches it: 1 in the open, 0 under a roof; below nought it is as such a thing usually stands.
 var exposure: float = -1.0
+## Metres from the ground to its foot; below nought it is as such a thing usually stands.
+var height: float = -1.0
 
 var _wall: float = 0.0
 var _bites: Array[ObjectRun.Bite] = []
@@ -286,6 +288,7 @@ func _dress() -> void:
 		_shown[k].mesh = body.mesh
 		_shown[k].transform = body.place
 		_shown[k].visible = true
+		_shown[k].set_instance_shader_parameter(&"aloft", height if height >= 0.0 else 40.0 if library.is_aloft(recipe.id) else 0.0)
 		_shown[k].set_instance_shader_parameter(&"lot", float(posmod(object_seed, 8)))
 		_shown[k].set_instance_shader_parameter(&"exposed", exposure if exposure >= 0.0 else 0.0 if library.is_sheltered(recipe.id) else 1.0)
 		for s: int in body.materials.size(): # the mesh is shared, so a lamp that is on shines on this object alone

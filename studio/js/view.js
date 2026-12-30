@@ -142,7 +142,7 @@ export class ObjectView {
     while (this.meshes.length > want.length) { const x = this.meshes.pop(); x.removeFromParent() }
     want.forEach(({ key, geometry, place }, k) => {
       let x = this.meshes[k]; if (!x) { x = new THREE.Mesh(); this.meshes.push(x); this.group.add(x) } const [material, picture, double, moves, which] = key.split('|');
-      x.geometry = geometry; x.material = book.three(material, { double: double === '1', lit: this.on, picture, sheltered: this.sheltered ?? this.library.sheltered(this.recipe), lot: this.seed }); const glass = x.material.transparent; x.layers.set(x.material.userData.fire ? FIRE : 0); x.customDepthMaterial = double === '1' && !picture ? THIN : undefined; x.castShadow = !glass && !(this.on && book.get(material)?.glow); x.receiveShadow = !glass; x.renderOrder = glass ? 2 : 0; x.userData.view = this; x.userData.moves = moves; x.userData.which = +which; x.userData.place = place;
+      x.geometry = geometry; x.material = book.three(material, { double: double === '1', lit: this.on, picture, sheltered: this.sheltered ?? this.library.sheltered(this.recipe), lot: this.seed, aloft: this.library.aloft(this.recipe) }); const glass = x.material.transparent; x.layers.set(x.material.userData.fire ? FIRE : 0); x.customDepthMaterial = double === '1' && !picture ? THIN : undefined; x.castShadow = !glass && !(this.on && book.get(material)?.glow); x.receiveShadow = !glass; x.renderOrder = glass ? 2 : 0; x.userData.view = this; x.userData.moves = moves; x.userData.which = +which; x.userData.place = place;
       x.position.set(place.at[0], 0, place.at[1]); x.rotation.set(0, place.turn * RAD, 0); x.matrixAutoUpdate = true;
     }); this.pose(); this.shine();
   }
@@ -196,6 +196,8 @@ export class Library {
   async text(id) { const [file, key] = this.index.objects.find(o => o.id === id).path.split('#'); if (!this.files.has(file)) this.files.set(file, fetch(new URL(file, this.root)).then(r => { if (!r.ok) throw new Error(`${file}: ${r.status}`); return key ? r.json() : r.text() })); try { const t = await this.files.get(file); return key ? t[key] : t } catch (e) { this.files.delete(file); throw e } }
   /** Under a roof as it comes. */
   sheltered(recipe) { return !!this.index.objects.find(o => o.id === recipe.id)?.sheltered }
+  /** Its foot stands off the ground. */
+  aloft(recipe) { return !!this.index.objects.find(o => o.id === recipe.id)?.aloft }
   /** Finishes a model once it has rested, beside the page's own work. */
   refine(m) {
     clearTimeout(m.timer); const turn = m.turn; m.timer = setTimeout(() => {

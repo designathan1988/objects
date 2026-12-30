@@ -19,6 +19,11 @@ def sheltered(r):
     return r["id"] not in OPEN and (r["group"].startswith("interior.") or r["place"] in ("floor", "surface", "wall", "ceiling") or r.get("against") == "inside" or r.get("rest") == "ceiling" or r["group"] == "build.finishes" or r["id"] in INSIDE)
 
 
+def aloft(r):
+    """Whether its foot stands off the ground: no water rises in it."""
+    return r["place"] in ("facade", "roof", "wall", "ceiling", "surface") or r["group"] == "build.windows" or r.get("rest") == "top"
+
+
 def main():
     sys.path.insert(0, ROOT)
     from check_objects import limits  # how many triangles each may have near, medium and far: the finish of the mesh fills what a recipe leaves
@@ -27,7 +32,7 @@ def main():
         for name in sorted(files):
             path = os.path.join(place, name)
             r = json.load(open(path, encoding="utf8"))
-            objects.append(dict(id=r["id"], name=r["name"], group=r["group"], place=r["place"], path=os.path.relpath(path, ROOT).replace(os.sep, "/"), picture=f"objects/pictures/{r['id']}.png", most=list(limits(r["group"], r["id"])), **({"sheltered": True} if sheltered(r) else {})))
+            objects.append(dict(id=r["id"], name=r["name"], group=r["group"], place=r["place"], path=os.path.relpath(path, ROOT).replace(os.sep, "/"), picture=f"objects/pictures/{r['id']}.png", most=list(limits(r["group"], r["id"])), **({"sheltered": True} if sheltered(r) else {}), **({"aloft": True} if aloft(r) else {})))
     order, INDEX = list(dict.fromkeys(r["group"] for r in rows)), os.path.join(ROOT, "objects", "index.json")
     objects.sort(key=lambda o: order.index(o["group"]))
     json.dump(dict(groups=[dict(id=g, name=GROUPS[g], total=sum(r["group"] == g for r in rows)) for g in order], objects=objects), open(INDEX + ".new", "w", encoding="utf8"), ensure_ascii=False, indent=1)

@@ -92,6 +92,7 @@ var _wears: Dictionary[StringName, ObjectFinisher.Wear] = {}
 ## How many triangles each object may have near, medium and far: index.json.
 var _most: Dictionary[StringName, Array] = {}
 var _sheltered: Dictionary[StringName, bool] = {}
+var _aloft: Dictionary[StringName, bool] = {}
 
 
 ## `objects_folder`: where materials.json, textures/ and objects/<group>/<id>.json are.
@@ -114,6 +115,8 @@ func _init(objects_folder: String = "res://objects") -> void:
 				_most[StringName(str(o["id"]))] = o["most"]
 			if o.get("sheltered", false):
 				_sheltered[StringName(str(o["id"]))] = true
+			if o.get("aloft", false):
+				_aloft[StringName(str(o["id"]))] = true
 	var root: String = folder.path_join("objects")
 	for group: String in DirAccess.get_directories_at(root):
 		for file: String in DirAccess.get_files_at(root.path_join(group)):
@@ -413,6 +416,11 @@ func entry(name: StringName) -> Dictionary:
 ## Whether an object stands under a roof as it comes: rain and moss do not reach it.
 func is_sheltered(id: StringName) -> bool:
 	return _sheltered.has(id)
+
+
+## Whether its foot stands off the ground as it comes: no water rises in it.
+func is_aloft(id: StringName) -> bool:
+	return _aloft.has(id)
 
 
 func has_material(name: StringName) -> bool:

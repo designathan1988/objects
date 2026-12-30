@@ -35,6 +35,7 @@ uniform sampler2D under_orm_map : hint_default_white, filter_linear_mipmap_aniso
 
 uniform bool weathered = true;
 instance uniform float lot = 0.0; // two alike side by side do not carry the same stains
+instance uniform float aloft = 0.0; // metres from the ground to the foot of the object: water rises in the lowest metre only
 instance uniform float exposed : hint_range(0.0, 1.0) = 1.0; // 0 where the object stands under a roof
 uniform vec4 weather_a = vec4(0.0); // grime, runs, damp, moss
 uniform vec4 weather_b = vec4(0.0); // lichen, bare edges, washed, unevenness of tone
@@ -46,7 +47,7 @@ varying vec3 spot;
 varying vec3 looks;
 
 void vertex() {
-	spot = VERTEX + vec3(lot * 3.7, 0.0, lot * 5.3);
+	spot = VERTEX + vec3(lot * 3.7, aloft, lot * 5.3);
 	looks = NORMAL;
 }
 

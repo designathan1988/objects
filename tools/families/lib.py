@@ -153,6 +153,49 @@ def whole(path, text):
     os.replace(path + ".new", path)
 
 
+def rounded_rings(r):
+    """A ring drawn as a tube through eight or twelve points shows its corners from near: it gets the points of the circle between them, two or four times as many. Only a closed path whose turns are all alike is one."""
+    import math
+    sys.path.insert(0, ROOT) if ROOT not in sys.path else None
+    import recipe as R
+    rings = [(k, p) for k, p in enumerate(r["parts"]) if p.get("shape") == "tube" and "bend" not in p and 5 <= len(p.get("path") or []) <= 13 and all(len(q) == 3 for q in p["path"])]
+    if not rings:
+        return
+    room = {"len": 3, "turn": 0} if r["place"] == "run" else {}
+    span = lambda q, w: q[w] if w in q and not isinstance(q[w], str) else q["default"]
+    looks = []
+    for w in ("default", "max", "min"):
+        try:
+            looks.append(R.build(r, {q["id"]: span(q, w) for q in r["params"]}, 7, room))
+        except Exception:
+            pass
+    for k, p in rings:
+        paths = [q["path"] for look in looks for q in look if q["part"] == k and q["shape"] == "tube"]
+        n = len(p["path"]) - 1
+        def regular(q):
+            v = [[b - a for a, b in zip(q[j], q[j + 1])] for j in range(n)]
+            long_ = [math.hypot(*x) for x in v]
+            if math.dist(q[0], q[-1]) > 1e-5 or min(long_) < 1e-6:
+                return False
+            return all(abs(math.degrees(math.acos(max(-1, min(1, sum(x * y for x, y in zip(v[j], v[(j + 1) % n])) / long_[j] / long_[(j + 1) % n])))) - 360 / n) < 1.5 for j in range(n)) and max(long_) < 1.02 * min(long_)
+        if not paths or n % 2 or not all(regular(q) for q in paths):
+            continue
+        still = lambda axis, j=n // 2: all(abs(q[0][axis] + q[j][axis]) < 1e-6 for q in paths)  # its middle lies at nought there
+        path = p["path"]
+        while n < 16:
+            far, near = 0.5 / math.cos(math.pi / n), 0.5 - 0.5 / math.cos(math.pi / n)
+            def between(a, b, axis):
+                heart = (path[0][axis], path[n // 2][axis])
+                if all(not isinstance(x, str) for x in (a, b, *heart)):
+                    return round((a + b) * far + sum(heart) * near, 5)
+                if a == b == heart[0] == heart[1]:
+                    return a
+                return f"(({a}) + ({b})) * {far:.5f}" + ("" if still(axis) else f" + (({heart[0]}) + ({heart[1]})) * {near:.5f}")
+            path = [q for j in range(n) for q in (path[j], [between(path[j][c], path[j + 1][c], c) for c in range(3)])] + [path[-1]]
+            n *= 2
+        p["path"] = path
+
+
 def save(*recipes):
     lock = open(os.path.join(HERE, ".lock"), "w")
     if fcntl:
@@ -161,6 +204,7 @@ def save(*recipes):
     mark = lambda t: hashlib.sha1(t.encode()).hexdigest()[:16]
     done, kept = 0, []
     for r in recipes:
+        rounded_rings(r)
         folder = os.path.join(ROOT, "objects", "objects", r["group"].split(".")[0])
         os.makedirs(folder, exist_ok=True)
         path, text = os.path.join(folder, r["id"] + ".json"), dump(r)
