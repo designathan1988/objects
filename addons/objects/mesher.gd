@@ -8,6 +8,8 @@ extends RefCounted
 
 const _SIDES: Array[StringName] = [&"left", &"right", &"bottom", &"top", &"back", &"front"]
 const _LABEL: StringName = &"label"
+## The masks of a corner that has not been finished: open, no edge, under the sky.
+const BARE: Color = Color(1.0, 0.0, 1.0, 0.5)
 
 
 ## Triangles that share one material and move together. Its number arrays are what [ArrayMesh] takes.
@@ -24,6 +26,18 @@ class Bucket extends RefCounted:
 	## x, y, z along u, and the way of the binormal: a normal map needs it.
 	var tangent: PackedVector4Array = PackedVector4Array()
 	var index: PackedInt32Array = PackedInt32Array()
+	## Openness, edge, sky and a number of its own, for the layered shader; empty until [ObjectFinisher] has been at it.
+	var colour: PackedColorArray = PackedColorArray()
+
+	## One that is empty, of the same material.
+	func like() -> Bucket:
+		var b: Bucket = Bucket.new()
+		b.material = material
+		b.picture = picture
+		b.double = double
+		b.moves = moves
+		b.which = which
+		return b
 
 	func triangles() -> int:
 		return int(index.size() / 3.0)
@@ -37,7 +51,27 @@ class Bucket extends RefCounted:
 		out[Mesh.ARRAY_INDEX] = index
 		if with_tangents:
 			out[Mesh.ARRAY_TANGENT] = tangent.to_byte_array().to_float32_array()
+		if colour.is_empty():
+			var bare: PackedColorArray = PackedColorArray()
+			var _sized: int = bare.resize(position.size())
+			bare.fill(BARE)
+			out[Mesh.ARRAY_COLOR] = bare
+		else:
+			out[Mesh.ARRAY_COLOR] = colour
 		return out
+
+
+## Which triangles are whose part: indices `from` to `to` of a bucket.
+class Span extends RefCounted:
+	var part: int
+	var copy: int
+	## Leaves and cushions: the finish leaves them alone.
+	var as_is: bool
+	## It goes on from the span before: one part of several materials.
+	var more: bool
+	var bucket: int
+	var from: int
+	var to: int
 
 
 ## A form's triangles about its own origin, for one of its materials. `role`: nothing for the part's own, else a side or "label".
@@ -82,8 +116,11 @@ var _cut_made: PackedInt32Array = PackedInt32Array()
 
 
 ## Every triangle of `parts` at `level`, by material and by what moves together. `each`: how many of each moving thing there are.
-func fill(parts: Array[ObjectRecipe.Part], level: int, each: Dictionary[StringName, int] = {}) -> Array[Bucket]:
+## `spans`, where given, is told which triangles are whose part ([ObjectFinisher] asks for that).
+func fill(parts: Array[ObjectRecipe.Part], level: int, each: Dictionary[StringName, int] = {}, spans: Variant = null) -> Array[Bucket]:
 	var out: Array[Bucket] = []
+	var told: Array[Span] = []
+	var number: Dictionary[Bucket, int] = {}
 	var groups: Dictionary[String, Dictionary] = {}
 	var group: Dictionary = {}
 	var last: ObjectRecipe.Common = null
@@ -113,6 +150,7 @@ func fill(parts: Array[ObjectRecipe.Part], level: int, each: Dictionary[StringNa
 			if c.shape == &"box" or c.shape == &"puff" or c.shape == &"cyl": # those turn about their middle
 				var lift: Vector3 = Vector3(0.0, p.form.size[1] / 2.0, 0.0)
 				at += lift - basis * lift
+		var span: Span = null
 		for s: _Skin in _drawn(p, level):
 			var material: StringName = p.material if s.role.is_empty() else p.label_material if s.role == _LABEL else c.faces.get(s.role, p.material)
 			var b: Bucket = group.get(material)
@@ -124,8 +162,26 @@ func fill(parts: Array[ObjectRecipe.Part], level: int, each: Dictionary[StringNa
 				b.moves = c.moves
 				b.which = which
 				group[material] = b
+				number[b] = out.size()
 				out.append(b)
+			var from: int = b.index.size()
 			_lay(s, b, Transform3D(basis, at), is_turned, p)
+			if spans == null or b.index.size() == from:
+				continue
+			if span == null or span.bucket != number[b]:
+				var next: Span = Span.new()
+				next.part = c.part
+				next.copy = p.copy
+				next.as_is = c.shape == &"card" or c.shape == &"puff"
+				next.more = span != null
+				next.bucket = number[b]
+				next.from = from
+				told.append(next)
+				span = next
+			span.to = b.index.size()
+	if spans != null:
+		var list: Array[Span] = spans
+		list.assign(told)
 	return out
 
 
@@ -326,6 +382,12 @@ static func _along(t: Vector3, n: Vector3) -> Vector3:
 	if on.length_squared() < 1e-8:
 		on = n.cross(Vector3.RIGHT if absf(n.x) < 0.7 else Vector3.UP)
 	return on.normalized()
+
+
+## A tangent laid on the surface whose normal is n; its fourth number stays.
+static func square_to(t: Vector4, n: Vector3) -> Vector4:
+	var on: Vector3 = _along(Vector3(t.x, t.y, t.z), n)
+	return Vector4(on.x, on.y, on.z, t.w)
 
 
 static func _axis(k: int) -> Vector3:

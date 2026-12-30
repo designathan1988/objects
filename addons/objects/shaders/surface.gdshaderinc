@@ -4,10 +4,21 @@
 // `chance_map`: textures/chance.png. Each of its channels is spread evenly from 0 to 1, so that "more than 0.8" is a fifth of the surface:
 //   r clouds, g clouds with fine detail, b spots (0 in their middle), a threads that run upwards
 
+// A picture's rows run downwards in the game and upwards in the studio, which names S_ROW itself.
+#ifndef S_ROW
+#define S_ROW(q) vec2((q).x, -(q).y)
+#endif
+
 vec2 s_hash2(vec2 p) {
 	vec3 q = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
 	q += dot(q, q.yzx + 33.33);
 	return fract((q.xx + q.yz) * q.zy);
+}
+
+// A normal map's x and y, 0 to 1, as a direction: the game packs them so, the third number is worked out.
+vec3 s_relief(vec2 q) {
+	q = q * 2.0 - 1.0;
+	return vec3(q, sqrt(max(0.04, 1.0 - dot(q, q))));
 }
 
 float s_hash(vec2 p) {
@@ -56,19 +67,19 @@ void hex_layer(sampler2D colour_map_, sampler2D normal_map_, sampler2D orm_map_,
 	vec2 u1 = r1 * uv + h1 * 7.3;
 	vec2 u2 = r2 * uv + h2 * 7.3;
 	vec2 u3 = r3 * uv + h3 * 7.3;
-	vec3 c1 = textureGrad(colour_map_, u1, r1 * dx, r1 * dy).rgb;
-	vec3 c2 = textureGrad(colour_map_, u2, r2 * dx, r2 * dy).rgb;
-	vec3 c3 = textureGrad(colour_map_, u3, r3 * dx, r3 * dy).rgb;
+	vec3 c1 = textureGrad(colour_map_, S_ROW(u1), S_ROW(r1 * dx), S_ROW(r1 * dy)).rgb;
+	vec3 c2 = textureGrad(colour_map_, S_ROW(u2), S_ROW(r2 * dx), S_ROW(r2 * dy)).rgb;
+	vec3 c3 = textureGrad(colour_map_, S_ROW(u3), S_ROW(r3 * dx), S_ROW(r3 * dy)).rgb;
 	vec3 lum = vec3(0.299, 0.587, 0.114);
 	vec3 weight = w * mix(vec3(1.0), 2.0 * vec3(dot(c1, lum), dot(c2, lum), dot(c3, lum)), 0.6);
 	weight = pow(max(weight, vec3(0.0001)), vec3(grain));
 	weight /= weight.x + weight.y + weight.z;
 	colour = c1 * weight.x + c2 * weight.y + c3 * weight.z;
-	vec3 n1 = textureGrad(normal_map_, u1, r1 * dx, r1 * dy).xyz * 2.0 - 1.0;
-	vec3 n2 = textureGrad(normal_map_, u2, r2 * dx, r2 * dy).xyz * 2.0 - 1.0;
-	vec3 n3 = textureGrad(normal_map_, u3, r3 * dx, r3 * dy).xyz * 2.0 - 1.0;
+	vec3 n1 = s_relief(textureGrad(normal_map_, S_ROW(u1), S_ROW(r1 * dx), S_ROW(r1 * dy)).xy);
+	vec3 n2 = s_relief(textureGrad(normal_map_, S_ROW(u2), S_ROW(r2 * dx), S_ROW(r2 * dy)).xy);
+	vec3 n3 = s_relief(textureGrad(normal_map_, S_ROW(u3), S_ROW(r3 * dx), S_ROW(r3 * dy)).xy);
 	slope = (n1.xy / max(n1.z, 0.2)) * r1 * weight.x + (n2.xy / max(n2.z, 0.2)) * r2 * weight.y + (n3.xy / max(n3.z, 0.2)) * r3 * weight.z;
-	orm = textureGrad(orm_map_, u1, r1 * dx, r1 * dy).rgb * weight.x + textureGrad(orm_map_, u2, r2 * dx, r2 * dy).rgb * weight.y + textureGrad(orm_map_, u3, r3 * dx, r3 * dy).rgb * weight.z;
+	orm = textureGrad(orm_map_, S_ROW(u1), S_ROW(r1 * dx), S_ROW(r1 * dy)).rgb * weight.x + textureGrad(orm_map_, S_ROW(u2), S_ROW(r2 * dx), S_ROW(r2 * dy)).rgb * weight.y + textureGrad(orm_map_, S_ROW(u3), S_ROW(r3 * dx), S_ROW(r3 * dy)).rgb * weight.z;
 }
 
 // Stones in courses, each one of its own length, height, tone and piece of the picture. at: metres.
@@ -91,7 +102,7 @@ void bond_layer(sampler2D colour_map_, sampler2D normal_map_, sampler2D orm_map_
 	vec2 id = vec2(duo * 2.0 + right, row);
 	vec2 chance = s_hash2(id + 0.5);
 	stone = s_hash(id * 1.7 + 5.0);
-	vec2 ragged = texture(chance_map_, at * 1.3).rg - 0.5;
+	vec2 ragged = texture(chance_map_, S_ROW(at * 1.3)).rg - 0.5;
 	vec2 near = min(vec2(x, y), vec2(wide - x, high - y)) + ragged * 0.35 * shape.y;
 	vec2 side = sign(vec2(wide, high) * 0.5 - vec2(x, y));
 	float edge = min(near.x, near.y) - 0.5 * size.z;
@@ -103,10 +114,10 @@ void bond_layer(sampler2D colour_map_, sampler2D normal_map_, sampler2D orm_map_
 	vec2 dy = dFdy(at) / tile_m_;
 	vec2 flip = vec2(chance.x > 0.5 ? 1.0 : -1.0, 1.0);
 	vec2 u = (at * flip) / tile_m_ + chance * 9.7;
-	colour = textureGrad(colour_map_, u, dx * flip, dy * flip).rgb;
-	vec3 n = textureGrad(normal_map_, u, dx * flip, dy * flip).xyz * 2.0 - 1.0;
+	colour = textureGrad(colour_map_, S_ROW(u), S_ROW(dx * flip), S_ROW(dy * flip)).rgb;
+	vec3 n = s_relief(textureGrad(normal_map_, S_ROW(u), S_ROW(dx * flip), S_ROW(dy * flip)).xy);
 	slope = n.xy / max(n.z, 0.2) * flip;
-	orm = textureGrad(orm_map_, u, dx * flip, dy * flip).rgb;
+	orm = textureGrad(orm_map_, S_ROW(u), S_ROW(dx * flip), S_ROW(dy * flip)).rgb;
 	float arris = 1.0 - s_ramp(0.0, shape.y, edge);
 	vec2 to_side = near.x < near.y ? vec2(-side.x, 0.0) : vec2(0.0, -side.y);
 	float fade = clamp(shape.y / width * 0.5, 0.0, 1.0);
@@ -129,13 +140,13 @@ vec4 s_chance(sampler2D chance_map_, vec3 p, vec3 n, float scale, float tall, ve
 	vec3 py = dFdy(p) * scale;
 	vec4 c = vec4(0.0);
 	if (a.x > 0.02) {
-		c += a.x * textureGrad(chance_map_, side_x, vec2(px.z, px.y * tall), vec2(py.z, py.y * tall));
+		c += a.x * textureGrad(chance_map_, S_ROW(side_x), S_ROW(vec2(px.z, px.y * tall)), S_ROW(vec2(py.z, py.y * tall)));
 	}
 	if (a.z > 0.02) {
-		c += a.z * textureGrad(chance_map_, side_z, vec2(px.x, px.y * tall), vec2(py.x, py.y * tall));
+		c += a.z * textureGrad(chance_map_, S_ROW(side_z), S_ROW(vec2(px.x, px.y * tall)), S_ROW(vec2(py.x, py.y * tall)));
 	}
 	if (a.y > 0.02) {
-		c += a.y * textureGrad(chance_map_, top, px.xz, py.xz);
+		c += a.y * textureGrad(chance_map_, S_ROW(top), S_ROW(px.xz), S_ROW(py.xz));
 	}
 	return c;
 }
@@ -230,10 +241,10 @@ void course_layer(sampler2D colour_map_, sampler2D normal_map_, sampler2D orm_ma
 	vec2 u = vec2(uv.x * way + chance.x * 13.7, bed + rest - from);
 	vec2 dx = dFdx(uv) * vec2(way, 1.0);
 	vec2 dy = dFdy(uv) * vec2(way, 1.0);
-	colour = textureGrad(colour_map_, u, dx, dy).rgb;
-	vec3 n_ = textureGrad(normal_map_, u, dx, dy).xyz * 2.0 - 1.0;
+	colour = textureGrad(colour_map_, S_ROW(u), S_ROW(dx), S_ROW(dy)).rgb;
+	vec3 n_ = s_relief(textureGrad(normal_map_, S_ROW(u), S_ROW(dx), S_ROW(dy)).xy);
 	slope = n_.xy / max(n_.z, 0.2) * vec2(way, 1.0);
-	orm = textureGrad(orm_map_, u, dx, dy).rgb;
+	orm = textureGrad(orm_map_, S_ROW(u), S_ROW(dx), S_ROW(dy)).rgb;
 }
 
 // Another colour for a photographed stone: near the photograph's own it only shifts, far from it the hues of the photograph give way, or brown made grey would show blue.

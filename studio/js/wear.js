@@ -272,7 +272,7 @@ export function finish(kept, spans, { book, most = Infinity, seed = 1, grounded 
     const corners = new Map();
     for (let t = 0; t < n; t++) { const s = j.s.spans[own[t] % STRIP]; let b = made.get(s.key); if (!b) { made.set(s.key, b = new Bucket()); b.colour = new Uint8Array(4 * b.position.length / 3) } b.roomFor(3, 3); if (b.colour.length < b.position.length / 3 * 4) { const c = new Uint8Array(b.position.length / 3 * 4); c.set(b.colour); b.colour = c }
       const strip = own[t] >= STRIP; for (let k = 0; k < 3; k++) { const v = T[t * 3 + k], c = (t * 3 + k) * 5, key = `${s.key}|${strip ? 1 : 0}|${v},${C[c].toFixed(3)},${C[c + 1].toFixed(3)},${C[c + 2].toFixed(3)},${C[c + 3].toFixed(4)},${C[c + 4].toFixed(4)}`; let at = corners.get(key);
-        if (at === undefined) { at = b.vertices++; corners.set(key, at); for (let i = 0; i < 3; i++) { b.position[at * 3 + i] = P[v * 3 + i]; b.normal[at * 3 + i] = C[c + i] } b.uv[at * 2] = C[c + 3]; b.uv[at * 2 + 1] = C[c + 4]; const [open, sky] = look(v, c); b.colour[at * 4] = open * 255; b.colour[at * 4 + 1] = strip && edge?.get(v) ? 255 : 0; b.colour[at * 4 + 2] = sky * 255; b.colour[at * 4 + 3] = mine * 255 }
+        if (at === undefined) { at = b.vertices++; corners.set(key, at); for (let i = 0; i < 3; i++) { b.position[at * 3 + i] = P[v * 3 + i]; b.normal[at * 3 + i] = C[c + i] } b.uv[at * 2] = C[c + 3]; b.uv[at * 2 + 1] = C[c + 4]; const [open, sky] = look(v, c); b.colour[at * 4] = open * 255; b.colour[at * 4 + 1] = strip && edge?.get(v) ? 255 * (0.35 + 0.65 * (j.g.broken?.get(v) ?? 0)) : 0; b.colour[at * 4 + 2] = sky * 255; b.colour[at * 4 + 3] = mine * 255 }
         b.index[b.indices++] = at } }
   }
   return made;

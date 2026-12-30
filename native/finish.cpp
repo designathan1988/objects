@@ -3,8 +3,6 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
-#include <cstdio>
-#include <cstdlib>
 #include <limits>
 #include <string>
 #include <utility>
@@ -1080,7 +1078,6 @@ class Finisher::Work {
         if (!old) break;
       }
       room -= static_cast<double>(g.T.size()) - before;
-      if (std::getenv("FDBG")) std::printf("%d.%d %.0f %.0f\n", j.spans[0].part, j.spans[0].copy, before, static_cast<double>(g.T.size()));
     }
     return room;
   }
@@ -1253,7 +1250,7 @@ class Finisher::Work {
           b.uv.grew(2);
           std::uint8_t* const m = b.colour.room(4);
           m[0] = static_cast<std::uint8_t>(l.open * 255);
-          m[1] = strip && !g.on_edge.empty() && g.on_edge[v] ? 255 : 0;
+          m[1] = strip && !g.on_edge.empty() && g.on_edge[v] ? static_cast<std::uint8_t>(255 * (0.35 + 0.65 * g.broken[v])) : 0;  // a break is bare, a rounded edge only rubbed
           m[2] = static_cast<std::uint8_t>(l.sky * 255);
           m[3] = static_cast<std::uint8_t>(mine * 255);
           b.colour.grew(4);

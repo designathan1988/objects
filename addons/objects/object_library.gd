@@ -50,13 +50,34 @@ class Model extends RefCounted:
 	var sums_ms: float
 	var mesh_ms: float
 	var hand_ms: float
+	## Counts how often it was made over: a finish that comes too late for it is thrown away.
+	var turn: int = 0
+	## Whether its edges, breaks and masks are there.
+	var finished: bool = false
 
+
+## What a finish needs, kept until its thread is done.
+class _Rough extends RefCounted:
+	var buckets: Array[ObjectMesher.Bucket] = []
+	var spans: Array[ObjectMesher.Span] = []
+	var place: Transform3D
+	var moving: Array[ObjectRecipe.Moving] = []
+	var most: int
+
+
+## A model has got its finish: whoever draws copies of its meshes looks again.
+signal refined(model: Model)
 
 var folder: String
 ## How strong one lumen of an object's lamps shines, beside the sun of the scene. Of no account where the project uses physical light units.
 var lumen: float = 0.012
 ## Whether the lamps of objects cast shadows.
 var lamp_shadows: bool = true
+## Whether meshes are finished: edges rounded and broken, masks for the weather. It is done on a thread, once the values have rested for `rest_s`.
+var finishing: bool = true
+var rest_s: float = 0.25
+## Whether to wait for the finish: for pictures and tests.
+var at_once: bool = false
 
 var _paths: Dictionary[StringName, String] = {}
 var _recipes: Dictionary[StringName, ObjectRecipe] = {}
@@ -65,6 +86,9 @@ var _models: Dictionary[String, Model] = {}
 var _materials: Dictionary[String, ShaderMaterial] = {}
 var _shaders: Dictionary[String, Shader] = {}
 var _textures: Dictionary[String, Texture2D] = {}
+var _wears: Dictionary[StringName, ObjectFinisher.Wear] = {}
+## How many triangles each object may have near, medium and far: index.json.
+var _most: Dictionary[StringName, Array] = {}
 
 
 ## `objects_folder`: where materials.json, textures/ and objects/<group>/<id>.json are.
@@ -78,6 +102,13 @@ func _init(objects_folder: String = "res://objects") -> void:
 			_entries[StringName(str(e["name"]))] = e
 	else:
 		push_error("ObjectLibrary: no materials.json in %s" % folder)
+	var index: Variant = JSON.parse_string(FileAccess.get_file_as_string(folder.path_join("index.json"))) if FileAccess.file_exists(folder.path_join("index.json")) else null
+	if index is Dictionary:
+		var told: Dictionary = index
+		var all: Array = told.get("objects", [])
+		for o: Dictionary in all:
+			if o.has("most"):
+				_most[StringName(str(o["id"]))] = o["most"]
 	var root: String = folder.path_join("objects")
 	for group: String in DirAccess.get_directories_at(root):
 		for file: String in DirAccess.get_files_at(root.path_join(group)):
@@ -197,6 +228,9 @@ func _made(recipe_now: ObjectRecipe, values: Dictionary, object_seed: int, path:
 	model.level = level
 	model.details = details
 	model.triangles = 0
+	model.turn += 1
+	model.finished = false
+	var rough: Array[_Rough] = []
 	var handing: int = 0
 	var last: StringName = &""
 	for k: int in places.size():
@@ -210,11 +244,34 @@ func _made(recipe_now: ObjectRecipe, values: Dictionary, object_seed: int, path:
 		var each: Dictionary[StringName, int] = {}
 		for m: ObjectRecipe.Moving in hung[k].moving:
 			each[m.id] = m.of
-		var buckets: Array[ObjectMesher.Bucket] = meshers[k].fill(parts, level, each)
+		var spans: Array[ObjectMesher.Span] = []
+		var ask: Variant = null
+		if finishing:
+			ask = spans
+		var buckets: Array[ObjectMesher.Bucket] = meshers[k].fill(parts, level, each, ask)
 		var from: int = Time.get_ticks_usec()
 		var place: Transform3D = Transform3D(Basis(Vector3.UP, deg_to_rad(places[k].turn)), places[k].at)
-		_hand_over(buckets, place, hung[k].moving, model, spare)
+		if finishing:
+			var r: _Rough = _Rough.new()
+			r.buckets = buckets
+			r.spans = spans
+			r.place = place
+			r.moving = hung[k].moving
+			rough.append(r)
+		if not (finishing and at_once):
+			_hand_over(buckets, place, hung[k].moving, model, spare)
 		handing += Time.get_ticks_usec() - from
+	if finishing:
+		var most: Array = _most.get(recipe_now.id, [24000, 6000, 900])
+		_share_out(rough, most, level)
+		var grounded: bool = recipe_now.place in [&"ground", &"run", &"area", &"floor"]
+		if at_once:
+			var done: Array[Array] = []
+			for r: _Rough in rough:
+				done.append(_finish_one(r, level, object_seed, grounded))
+			_put_on(model, rough, done, spare)
+		else:
+			_finish_later.call_deferred(model, rough, level, object_seed, grounded)
 	model.box = AABB()
 	for b: Body in model.bodies:
 		var box: AABB = b.place * b.mesh.get_aabb()
@@ -223,6 +280,66 @@ func _made(recipe_now: ObjectRecipe, values: Dictionary, object_seed: int, path:
 	model.hand_ms = handing / 1000.0
 	model.mesh_ms = (Time.get_ticks_usec() - built) / 1000.0 - model.hand_ms
 	return model
+
+
+## A run is made of many pieces: its straight takes most of what it may have, its corners and ends the rest.
+static func _share_out(rough: Array[_Rough], most: Array, level: int) -> void:
+	var all: float = most[level]
+	for k: int in rough.size():
+		var has: int = 0
+		for b: ObjectMesher.Bucket in rough[k].buckets:
+			has += b.triangles()
+		rough[k].most = maxi(has, int(all if rough.size() == 1 else all * 0.7 if k == 0 else all * 0.3 / (rough.size() - 1)))
+
+
+func _finish_one(r: _Rough, level: int, object_seed: int, grounded: bool) -> Array[ObjectMesher.Bucket]:
+	var wears: Array[ObjectFinisher.Wear] = []
+	for b: ObjectMesher.Bucket in r.buckets:
+		wears.append(wear(b.material))
+	return ObjectFinisher.new().finish(r.buckets, r.spans, wears, r.most, level, object_seed, grounded)
+
+
+## Waits until the hand rests, finishes on a thread, and puts the result on if the model is still the same.
+func _finish_later(model: Model, rough: Array[_Rough], level: int, object_seed: int, grounded: bool) -> void:
+	var tree: SceneTree = Engine.get_main_loop() as SceneTree
+	if tree == null:
+		return
+	var turn: int = model.turn
+	for r: _Rough in rough: # what the thread will ask for is made here: a dictionary is not written from two sides
+		for b: ObjectMesher.Bucket in r.buckets:
+			var _known: ObjectFinisher.Wear = wear(b.material)
+	await tree.create_timer(rest_s).timeout
+	if model.turn != turn or model.uses == 0:
+		return
+	var done: Array[Array] = []
+	var work: Callable = func() -> void:
+		for r: _Rough in rough:
+			done.append(_finish_one(r, level, object_seed, grounded))
+	var task: int = WorkerThreadPool.add_task(work, false, "finish of an object")
+	while not WorkerThreadPool.is_task_completed(task):
+		await tree.process_frame
+	var _waited: int = WorkerThreadPool.wait_for_task_completion(task)
+	if model.turn == turn and model.uses > 0:
+		_put_on(model, rough, done, model.bodies)
+		refined.emit(model)
+
+
+func _put_on(model: Model, rough: Array[_Rough], done: Array[Array], spare: Array[Body]) -> void:
+	model.bodies = []
+	model.triangles = 0
+	model.finished = true
+	for k: int in rough.size():
+		var buckets: Array[ObjectMesher.Bucket] = []
+		buckets.assign(done[k])
+		_hand_over(buckets, rough[k].place, rough[k].moving, model, spare)
+
+
+## How a material is finished.
+func wear(name: StringName) -> ObjectFinisher.Wear:
+	var base: StringName = StringName(String(name).get_slice("#", 0))
+	if not _wears.has(base):
+		_wears[base] = ObjectFinisher.wear_of(entry(base))
+	return _wears[base]
 
 
 ## Makes meshes of the triangles, over the old ones while there are any.
@@ -299,6 +416,10 @@ func material(name: StringName, double: bool = false, lit: bool = false, picture
 	made.set_shader_parameter(&"tile_m", e.get("tile_m", 1.0))
 	if not picture.is_empty() and not e.has("flame"):
 		made.set_shader_parameter(&"colour_map", _texture("textures/card_%s.png" % picture))
+		if e.has("soft"):
+			made.set_shader_parameter(&"soft", true)
+	elif e.has("surface") and e.get("maps") is Dictionary:
+		_layered(made, e, name)
 	elif e.get("maps") is Dictionary:
 		var maps: Dictionary = e["maps"]
 		made.set_shader_parameter(&"neutral", 2.0)
@@ -316,11 +437,71 @@ func material(name: StringName, double: bool = false, lit: bool = false, picture
 	return made
 
 
+## What the layered shader is told of a material.
+func _layered(made: ShaderMaterial, e: Dictionary, name: StringName) -> void:
+	var laid: Dictionary = e["surface"]
+	var maps: Dictionary = e["maps"]
+	made.set_shader_parameter(&"own", Color.html(str(e.get("own", "bcbcbc"))))
+	made.set_shader_parameter(&"detail", e.get("detail", 1.0))
+	made.set_shader_parameter(&"relief", e.get("normal", 1.0))
+	made.set_shader_parameter(&"coat", e.get("coat", 0.0))
+	made.set_shader_parameter(&"colour_map", _texture(str(maps["color"])))
+	made.set_shader_parameter(&"normal_map", _texture(str(maps["normal"]), true))
+	made.set_shader_parameter(&"orm_map", _texture(str(maps["orm"])))
+	made.set_shader_parameter(&"chance_map", _texture("textures/chance.png"))
+	made.set_shader_parameter(&"laid", ["plain", "hex", "courses", "bond"].find(str(laid.get("kind", "plain"))))
+	made.set_shader_parameter(&"spin", laid.get("spin", 0.15))
+	var beds: Array = laid.get("courses", [])
+	var sixteen: PackedFloat32Array = PackedFloat32Array()
+	var _sized: int = sixteen.resize(16)
+	for k: int in mini(16, beds.size()):
+		sixteen[k] = beds[k]
+	made.set_shader_parameter(&"beds", Projection(_four(sixteen, 0), _four(sixteen, 4), _four(sixteen, 8), _four(sixteen, 12)))
+	made.set_shader_parameter(&"many", float(mini(16, beds.size())))
+	for part: String in ["size", "shape"]:
+		if laid.has(part):
+			var numbers: Array = laid[part]
+			made.set_shader_parameter(StringName("bond_" + part), _four(PackedFloat32Array(numbers), 0))
+	made.set_shader_parameter(&"weathered", e.has("weather"))
+	if e.has("weather"):
+		var w: Dictionary = e["weather"]
+		var said: Array = w["how"]
+		var how: PackedFloat32Array = PackedFloat32Array(said)
+		made.set_shader_parameter(&"weather_a", _four(how, 0))
+		made.set_shader_parameter(&"weather_b", _four(how, 4))
+		made.set_shader_parameter(&"damp_m", w.get("damp_m", 0.8))
+		made.set_shader_parameter(&"moss_colour", Color.html(str(w.get("moss_rgb", "55602f"))))
+		var inside: Color = colour(name).srgb_to_linear() * 1.35
+		made.set_shader_parameter(&"bare_colour", Color.html(str(w["bare_rgb"])) if w.has("bare_rgb") else inside.lerp(Color(0.5, 0.48, 0.44), 0.25).linear_to_srgb())
+	if e.has("coat_over"):
+		var c: Dictionary = e["coat_over"]
+		var under: Dictionary = entry(StringName(str(c["under"])))
+		var its: Dictionary = under["maps"]
+		made.set_shader_parameter(&"coated", true)
+		made.set_shader_parameter(&"under_tint", Color.html(str(c.get("rgb", under["rgb"]))))
+		made.set_shader_parameter(&"under_own", Color.html(str(under.get("own", "bcbcbc"))))
+		made.set_shader_parameter(&"under_colour_map", _texture(str(its["color"])))
+		made.set_shader_parameter(&"under_normal_map", _texture(str(its["normal"]), true))
+		made.set_shader_parameter(&"under_orm_map", _texture(str(its["orm"])))
+		var here: float = e.get("tile_m", 1.0)
+		var there: float = under.get("tile_m", 1.0)
+		var keep: float = c.get("keep", 1.0)
+		var patch: float = c.get("patch_m", 2.0)
+		var rim: float = c.get("rim", 1.0)
+		made.set_shader_parameter(&"coat_how", Vector4(keep, patch, here / there, rim))
+
+
+static func _four(n: PackedFloat32Array, from: int) -> Vector4:
+	return Vector4(n[from], n[from + 1], n[from + 2], n[from + 3])
+
+
 static func _shader_of(e: Dictionary, picture: StringName) -> String:
 	if e.has("flame"):
 		return "flame"
 	if not picture.is_empty():
 		return "leaf"
+	if e.has("surface") and e.get("maps") is Dictionary:
+		return "surface"
 	if e.has("glow"):
 		return "lamp" if e.get("finish") != "glass" else "glass"
 	if e.has("sheen"):
