@@ -703,6 +703,9 @@ func _ball(p: ObjectRecipe.Part, level: int) -> void:
 
 
 # ---------------------------------------------------------------- puff: a cushion
+## A corner eased by more than this shows its sides: it gets twice as many.
+const PLUMP: float = 0.035
+
 
 ## How a cushion swells, from its eased box to its full shape.
 class _Swell extends RefCounted:
@@ -779,12 +782,15 @@ func _puff(p: ObjectRecipe.Part, level: int) -> void:
 
 
 ## The stops along one side of a cushion's face: which way they lean out, and where they stand.
-static func _stops(i: float, near: bool, across: bool) -> PackedVector2Array:
+static func _stops(i: float, near: bool, across: bool, plump: bool) -> PackedVector2Array:
 	if not near:
 		return PackedVector2Array([Vector2(-1.0, -i), Vector2(0.0, -i), Vector2(0.0, i), Vector2(1.0, i)])
-	if across:
-		return PackedVector2Array([Vector2(-1.0, -i), Vector2(0.0, -i), Vector2(0.0, 0.0), Vector2(0.0, i), Vector2(1.0, i)])
-	return PackedVector2Array([Vector2(-1.0, -i), Vector2(0.0, -i), Vector2(0.0, -i * 0.55), Vector2(0.0, 0.0), Vector2(0.0, i * 0.55), Vector2(0.0, i), Vector2(1.0, i)])
+	var line: PackedVector2Array = PackedVector2Array([Vector2(-1.0, -i), Vector2(0.0, -i), Vector2(0.0, 0.0), Vector2(0.0, i), Vector2(1.0, i)]) if across \
+			else PackedVector2Array([Vector2(-1.0, -i), Vector2(0.0, -i), Vector2(0.0, -i * 0.55), Vector2(0.0, 0.0), Vector2(0.0, i * 0.55), Vector2(0.0, i), Vector2(1.0, i)])
+	if plump:
+		var _made: int = line.insert(1, Vector2(-0.4142, -i))
+		_made = line.insert(line.size() - 1, Vector2(0.4142, i))
+	return line
 
 
 ## One of a cushion's six faces. Gives the points and normals of its rim, in turn, where a cord is sewn on.
@@ -794,8 +800,8 @@ func _swollen(side: int, w: _Swell, r: float, near: bool, sewn: bool) -> PackedV
 	var way: float = 1.0 if side & 1 else -1.0
 	var a: int = (k + 1) % 3 if side & 1 else (k + 2) % 3
 	var b: int = (k + 2) % 3 if side & 1 else (k + 1) % 3
-	var la: PackedVector2Array = _stops(h[a] - r, near, a == w.thin)
-	var lb: PackedVector2Array = _stops(h[b] - r, near, b == w.thin)
+	var la: PackedVector2Array = _stops(h[a] - r, near, a == w.thin, r > PLUMP)
+	var lb: PackedVector2Array = _stops(h[b] - r, near, b == w.thin, r > PLUMP)
 	var wide: int = la.size()
 	var high: int = lb.size()
 	var up: Vector3 = Vector3(0.0, h.y, 0.0)

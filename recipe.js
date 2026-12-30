@@ -233,7 +233,7 @@ export function triangles(p, level = 0) {
   if (kind === 'box') { if (near && p.bow > 0) return 20 - (p.hide ?? []).reduce((n, h) => n + (h === 'top' || h === 'bottom' ? 4 : 2), 0); const e = near && p.round > 0 ? eased(p.round) : 0; return 12 + 24 * e + 8 * e * e - 2 * hidden }
   if (kind === 'cyl') return (near && p.round > 0 ? 8 : 4) * sides(Math.max(s[0], s[2]), level) - 4;
   if (kind === 'ball') { const n = ballSides(s[0], level); return 2 * n * (n / 2 - 1) }
-  if (kind === 'puff') return [336 + (p.seam > 0 ? 192 : 0), 108, 12][level];
+  if (kind === 'puff') { const least = Math.min(...s) / 2, plump = Math.min(p.round > 0 ? p.round : least * 0.6, least * 0.98) > 0.035; return [(plump ? 640 : 336) + (p.seam > 0 ? plump ? 256 : 192 : 0), 108, 12][level] }
   if (kind === 'prism') { const holes = p.holes ?? [], n = flat(p.points, level).length + holes.reduce((m, h) => m + flat(h, level).length, 0); return 2 * n + 2 * (n - 2 + 2 * holes.length) + (near && p.round > 0 ? 4 * n : 0) }
   if (kind === 'lathe') { const points = flat(p.points, level, false); return 2 * (points.length - 1) * latheSides(p, points, level) + ((p.sweep ?? 360) >= 360 ? 0 : 2 * (points.length - 2)) }
   if (kind === 'skin') { const { n, rows } = skinned(p, level); return 2 * n * (rows.length - 1) + n * (2 - ['bottom', 'top'].filter(k => p.hide?.includes(k)).length) }

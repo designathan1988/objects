@@ -751,10 +751,10 @@ class Mesh::Maker {
     const double aA = 1 / h[A], aB = 1 / h[B], aT = 1 / h[thin], sideA = side * aA, sideB = side * aB, flatter = crown * aT;
     powers_.of(power);
     // From the eased box to the swollen cushion: a whole face at a time, sum by sum, so that the compiler can do several points at once.
-    using Points = std::array<std::array<double, 3 * 49>, 3>;  // x, y and z apart; three points for each vertex
+    using Points = std::array<std::array<double, 3 * 81>, 3>;  // x, y and z apart; three points for each vertex
     const auto swell = [&](const Points& from, Points& to, std::size_t many) {
       const double *const qa = from[A].data(), *const qb = from[B].data(), *const qt = from[thin].data();
-      std::array<double, 3 * 49> as, bs, ts, full;
+      std::array<double, 3 * 81> as, bs, ts, full;
       for (std::size_t m = 0; m < many; ++m) {
         as[m] = qa[m] * aA;
         bs[m] = qb[m] * aB;
@@ -769,27 +769,32 @@ class Mesh::Maker {
           if (ts[m] > 0) to[thin][m] -= sag * ts[m] * std::exp(-2.6 * (as[m] * as[m] + bs[m] * bs[m]));
     };
     const bool near = level == 0, cord = near && p.seam > 0;
-    struct Line { std::array<Flat2, 7> at; std::size_t many; };  // x: which way it bulges, y: where it stands
+    struct Line { std::array<Flat2, 9> at; std::size_t many; };  // x: which way it bulges, y: where it stands
+    const bool fine = r > 0.035;  // a corner eased by more than this shows its sides: it gets twice as many
+    constexpr double half = 0.4142;
     const auto line = [&](std::size_t k) {
       const double i = h[k] - r;
+      if (near && fine && k == thin) return Line{{{{-1, -i}, {-half, -i}, {0, -i}, {0, 0}, {0, i}, {half, i}, {1, i}}}, 7};
+      if (near && fine) return Line{{{{-1, -i}, {-half, -i}, {0, -i}, {0, -i * 0.55}, {0, 0}, {0, i * 0.55}, {0, i}, {half, i}, {1, i}}}, 9};
       if (!near) return Line{{{{-1, -i}, {0, -i}, {0, i}, {1, i}}}, 4};
       if (k == thin) return Line{{{{-1, -i}, {0, -i}, {0, 0}, {0, i}, {1, i}}}, 5};
       return Line{{{{-1, -i}, {0, -i}, {0, -i * 0.55}, {0, 0}, {0, i * 0.55}, {0, i}, {1, i}}}, 7};
     };
     struct Rim { Vec at, n; };
-    std::array<std::array<Rim, 24>, 2> seams;
+    std::array<std::array<Rim, 32>, 2> seams;
+    const std::size_t round_it = fine ? 32 : 24;
     std::size_t rims = 0;
     const double e = small * 0.002 + 1e-5;
-    open(p.material, 6 * 49 + 2 * 25 * 3, 6 * 36 * 6 + 2 * 24 * 12);
+    open(p.material, 6 * 81 + 2 * 33 * 3, 6 * 64 * 6 + 2 * 32 * 12);
     for (const auto& [k, way, a, b] : kFaces) {
       const Line la = line(a), lb = line(b);
       const std::size_t w = la.many, v = lb.many;
       const bool rim = cord && k == thin;
-      std::array<Rim, 49> edge;
+      std::array<Rim, 81> edge;
       const Id first = next_;
       Vec d{}, q{};
       Points eased_box, cushion;
-      std::array<Flat2, 49> lies;
+      std::array<Flat2, 81> lies;
       std::size_t many = 0;
       for (std::size_t j = 0; j < v; ++j)
         for (std::size_t i = 0; i < w; ++i) {
@@ -828,7 +833,7 @@ class Mesh::Maker {
           quad(c, c + 1, c + W + 1, c + W);
         }
       if (rim) {  // once round the face
-        std::array<Rim, 24>& loop = seams[rims++];
+        std::array<Rim, 32>& loop = seams[rims++];
         std::size_t at = 0;
         for (std::size_t i = 0; i + 1 < w; ++i) loop[at++] = edge[i];
         for (std::size_t j = 0; j + 1 < v; ++j) loop[at++] = edge[j * w + w - 1];
@@ -837,8 +842,8 @@ class Mesh::Maker {
       }
     }
     for (std::size_t f = 0; f < rims; ++f) {  // the cord sewn round the edge
-      const std::array<Rim, 24>& loop = seams[f];
-      const std::size_t n = loop.size();
+      const std::array<Rim, 32>& loop = seams[f];
+      const std::size_t n = round_it;
       const double c = p.seam;
       const Id first = next_;
       double run = 0;

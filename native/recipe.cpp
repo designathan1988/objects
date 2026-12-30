@@ -2027,7 +2027,11 @@ int triangles(const Part& p, int level) {
       const int n = ball_sides(s[0], level);
       return 2 * n * (n / 2 - 1);
     }
-    case Shape::puff: return near ? 336 + (p.seam > 0 ? 192 : 0) : level == 1 ? 108 : 12;
+    case Shape::puff: {
+      const double least = std::min({p.size[0], p.size[1], p.size[2]}) / 2;
+      const bool plump = std::min(p.round > 0 ? p.round : least * 0.6, least * 0.98) > 0.035;
+      return near ? (plump ? 640 : 336) + (p.seam > 0 ? (plump ? 256 : 192) : 0) : level == 1 ? 108 : 12;
+    }
     case Shape::prism: {
       const int holes = static_cast<int>(p.holes.size());
       int n = many(p.points, true);

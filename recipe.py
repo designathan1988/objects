@@ -617,7 +617,9 @@ def triangles(p, level=0):
         n = (max(12, min(28, math.floor(sides(s[0]) * 0.36) * 2)), 10, 6)[level]
         return 2 * n * (n // 2 - 1)
     if kind == "puff":
-        return (336 + (192 if p.get("seam", 0) > 0 else 0), 108, 12)[level]
+        least = min(s) / 2
+        plump = min(p["round"] if p.get("round", 0) > 0 else least * 0.6, least * 0.98) > 0.035
+        return ((640 if plump else 336) + ((256 if plump else 192) if p.get("seam", 0) > 0 else 0), 108, 12)[level]
     if kind == "prism":
         holes = p.get("holes", [])
         n = len(flat(p["points"], level)) + sum(len(flat(h, level)) for h in holes)

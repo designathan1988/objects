@@ -236,10 +236,6 @@ def folded(count, x, y, z, let, when, seed="0", lv=NEAR):
     return box("0.27 - 0.03 * rand(i + 5)", 0.034, "0.33 - 0.04 * rand(i + 9)", [x, f"{y} + 0.0355 * (i % 4)", z], CLOTHES, lv, let=dict(k="floor(i / 4)", **let), count=f"({count}) * 4", when=f"({when}) && i % 4 < 2 + rand(k * 7 + {seed}) * 3", pick=f"floor(rand(i * 5 + {seed}) * {len(CLOTHES) - 0.01})", round=0.006, turn=[0, "7 * rand(i * 3 + 2) - 3.5", 0])
 
 
-SHOE = [[-0.128, 0], [0.128, 0], [0.138, 0.022], [0.108, 0.046], [0.045, 0.06], [0.0, 0.092], [-0.045, 0.082], [-0.118, 0.094], [-0.134, 0.04]]  # from the side, its toe to +x: toe cap, instep, tongue, collar, heel
-SOLE = [[-0.03, 0.128], [-0.039, 0.06], [-0.034, -0.03], [-0.043, -0.085], [-0.026, -0.132], [0.026, -0.132], [0.043, -0.085], [0.034, -0.03], [0.039, 0.06], [0.03, 0.128]]  # from above, its toe to the front
-
-
 LEATHER = ["leather_black", "leather_brown", "leather_white", "leather_tan", "leather_red"]
 
 
@@ -247,7 +243,8 @@ def shoes(pairs, x, y, z, let, when, seed, lv=NEAR, few="0"):
     """Pairs of shoes, their toes out: x, y and `let` speak of k, the number of the pair. `few`: where that holds they have
     no sole of their own."""
     own = dict(let={"k": "floor(i / 2)", **let}, count=f"({pairs}) * 2", when=when)
-    return [upright(SOLE, 0.018, [f"{x} + {sx} * 0.05", y, z], "graphite", NEAR, **{**own, "when": f"({when}) && !({few})"}), profile(SHOE, 0.084, [f"{x} + {sx} * 0.05", f"{y} + (({few}) ? 0 : 0.012)", z], LEATHER, lv, round=0.03, pick=f"floor(rand(k * 3 + {seed}) * 4.99)", **own)]
+    sole, *upper = shoe([f"{x} + {sx} * 0.05", y, z], LEATHER, "graphite", f"floor(rand(k * 3 + {seed}) * 4.99)", None, lv, **own)
+    return [{**sole, "when": f"({when}) && !({few})"}, *upper]
 
 
 # ------------------------------------------------------------------ bedside table

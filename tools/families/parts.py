@@ -203,7 +203,21 @@ def boxes_on(n, x, y, z, w, d, h, mats, seed="0", lv=NEAR, moves=None, let=None)
 def bottles(n, x, y, z, w, mats=("glass_green", "glass_amber", "glass_smoke"), h="0.29", r="0.036", lv=NEAR, let=None, moves=None):
     """n bottles in a row over a width w."""
     l = dict(k="i", **(let or {}), hb=f"({h}) * (0.85 + 0.2 * rand(k * 3 + 1))")
-    return [lathe([[0, 0], [r, 0], [r, "hb * 0.6"], [f"({r}) * 0.38", "hb * 0.78"], [f"({r}) * 0.38", "hb"], [0, "hb"]], [v(x, f"-({w}) / 2 + ({w}) / ({n}) * (k + 0.5)"), y, z], list(mats), lv, let=l, count=n, pick=f"floor(rand(k * 3 + 2) * {len(mats) - 0.01})", moves=moves)]
+    return [lathe([[0, 0], [f"({r}) * 0.94", 0], [r, 0.004], [r, "hb * 0.56"], [f"({r}) * 0.95", "hb * 0.62"], [f"({r}) * 0.78", "hb * 0.685"], [f"({r}) * 0.54", "hb * 0.735"], [f"({r}) * 0.41", "hb * 0.785"], [f"({r}) * 0.36", "hb * 0.94"], [f"({r}) * 0.43", "hb * 0.95"], [f"({r}) * 0.43", "hb"], [0, "hb"]], [v(x, f"-({w}) / 2 + ({w}) / ({n}) * (k + 0.5)"), y, z], list(mats), lv, let=l, count=n, pick=f"floor(rand(k * 3 + 2) * {len(mats) - 0.01})", moves=moves)]
+
+
+SOLE = [[-0.020, 0.140], [-0.036, 0.118], [-0.044, 0.075], [-0.039, 0.02], [-0.034, -0.03], [-0.038, -0.085], [-0.032, -0.120], [-0.014, -0.136], [0.014, -0.136], [0.032, -0.120], [0.038, -0.085], [0.034, -0.03], [0.039, 0.02], [0.044, 0.075], [0.036, 0.118], [0.020, 0.140]]  # from above, its toe to the front
+
+
+LAST = [(-0.128, 0.020, 0.030, 0.034), (-0.112, 0.031, 0.040, 0.056), (-0.075, 0.034, 0.043, 0.059), (-0.035, 0.034, 0.039, 0.053), (0.005, 0.035, 0.032, 0.042), (0.045, 0.040, 0.026, 0.031), (0.085, 0.041, 0.022, 0.026), (0.115, 0.032, 0.019, 0.021), (0.134, 0.015, 0.016, 0.011)]  # along the foot: half width, middle height, how far up from it
+
+
+def shoe(at, mats, soles, pick, pick_sole, lv=NEAR, **own):
+    """One shoe, its toe to the front: `at` is the ground under its middle."""
+    x, y, z = at
+    return [upright(SOLE, 0.018, at, soles, NEAR, pick=pick_sole, **own), skin([[0, h_, z_] for z_, _, h_, _ in LAST], [[w_, h_ - 0.012, up] for _, w_, h_, up in LAST], at, mats, lv, pick=pick, steps=2, around=12, square=0.25, **own),
+            lathe([[0, 0], [0.024, 0], [0.026, 0.006], [0.022, 0.009], [0.0205, 0.004], [0, 0.004]], [x, f"{y} + 0.094", f"({z}) - 0.077"], "shadow_gap", NEAR, oval=0.72, around=14, **own),
+            skin([[0, 0.098, -0.048], [0, 0.088, -0.022], [0, 0.071, 0.012], [0, 0.058, 0.034]], [[0.014, 0.006], [0.016, 0.006], [0.015, 0.005], [0.008, 0.003]], at, mats, NEAR, pick=pick, steps=2, around=8, **own)]
 
 
 GOODS = ["plastic_red", "plastic_blue", "plastic_yellow", "plastic_green", "plastic_white", "plastic_orange", "cardboard"]

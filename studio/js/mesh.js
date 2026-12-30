@@ -99,6 +99,7 @@ function ball(p, level) {
 }
 
 // ---------------------------------------------------------------- puff: a cushion
+const PLUMP = 0.035; // a corner eased by more than this shows its sides: it gets twice as many
 let px = 0, py = 0, pz = 0; // where `swell` puts a point
 function puff(p, level) {
   const s = p.size, thin = longest([-s[0], -s[1], -s[2]]), h = [s[0] / 2, s[1] / 2, s[2] / 2], least = Math.min(h[0], h[1], h[2]), r = Math.min(p.round > 0 ? p.round : least * 0.6, least * 0.98), crown = Math.min(p.crown ?? s[thin] * 0.12, s[thin] * 0.46), sag = Math.min(p.sag ?? 0, s[thin] * 0.4), A = (thin + 1) % 3, B = (thin + 2) % 3;
@@ -109,7 +110,7 @@ function puff(p, level) {
     const oa = qa * (1 - side / hA * t * t) * (1 - pull * (1 - b * b)), ob = qb * (1 - side / hB * t * t) * (1 - pull * (1 - a * a)); let ot = qt * (1 - crown / hT * (1 - full)); if (t > 0 && sag) ot -= sag * t * Math.exp(-2.6 * (a * a + b * b));
     if (thin === 1) { px = ob; py = ot; pz = oa } else if (thin === 2) { px = oa; py = ob; pz = ot } else { px = ot; py = oa; pz = ob }
   };
-  const near = level === 0, list = k => { const i = h[k] - r; return near ? k === thin ? [[-1, -i], [0, -i], [0, 0], [0, i], [1, i]] : [[-1, -i], [0, -i], [0, -i * 0.55], [0, 0], [0, i * 0.55], [0, i], [1, i]] : [[-1, -i], [0, -i], [0, i], [1, i]] };
+  const near = level === 0, list = k => { const i = h[k] - r, line = near ? k === thin ? [[-1, -i], [0, -i], [0, 0], [0, i], [1, i]] : [[-1, -i], [0, -i], [0, -i * 0.55], [0, 0], [0, i * 0.55], [0, i], [1, i]] : [[-1, -i], [0, -i], [0, i], [1, i]]; if (near && r > PLUMP) { line.splice(1, 0, [-0.4142, -i]); line.splice(-1, 0, [0.4142, i]) } return line };
   const seams = [], e = least * 0.002 + 1e-5, d = [0, 0, 0], q = [0, 0, 0];
   for (let f = 0; f < 6; f++) {
     const [k, way, a, b] = FACES[f], la = list(a), lb = list(b), first = to.vertices, rim = k === thin && near && p.seam > 0 ? [] : null, w = la.length;

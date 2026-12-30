@@ -1289,7 +1289,9 @@ static func triangles(p: Part, level: int = 0) -> int:
 			var n: int = ball_sides(s[0], level)
 			return 2 * n * ((n >> 1) - 1)
 		&"puff":
-			return 336 + (192 if f.seam > 0.0 else 0) if near else 108 if level == 1 else 12
+			var least: float = minf(f.size[0], minf(f.size[1], f.size[2])) / 2.0
+			var plump: bool = minf(f.rounding if f.rounding > 0.0 else least * 0.6, least * 0.98) > 0.035
+			return (640 if plump else 336) + ((256 if plump else 192) if f.seam > 0.0 else 0) if near else 108 if level == 1 else 12
 		&"prism":
 			var n: int = _count(flat(f.points, level))
 			for hole: Array[PackedFloat64Array] in f.holes:

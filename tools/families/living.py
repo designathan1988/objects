@@ -66,14 +66,13 @@ def pile(at, books=3, w=0.24, d=0.17, seed=0, lv=NEAR, when=None):
 def vase(at, h=0.2, r=0.055, m="lacquer_terracotta", blooms=("flower_white", "flower_yellow"), when=None, lv=NEAR, many=7):
     """A vase with a loose bunch of tulips: each stem leans out its own way and carries its flower, long leaves stand between them. Without `blooms`, empty."""
     x, y, z = at
-    out = plainer(lv, lathe([[0, 0], [f"{r} * 0.62", 0], [f"{r} * 0.9", f"{h} * 0.18"], [r, f"{h} * 0.4"], [f"{r} * 0.93", f"{h} * 0.58"], [f"{r} * 0.62", f"{h} * 0.78"], [f"{r} * 0.42", f"{h} * 0.88"], [f"{r} * 0.5", h], [f"{r} * 0.36", h], [0, f"{h} * 0.84"]], at, m, when=when), lathe([[f"{r} * 0.7", 0], [r, f"{h} * 0.45"], [f"{r} * 0.45", h]], at, m, when=when))
+    out = plainer(lv, lathe([[0, 0], *[[f"{r} * {q}", f"{h} * {y_}"] for q, y_ in ((0.62, 0), (0.70, 0.03), (0.81, 0.10), (0.91, 0.19), (0.975, 0.29), (1.0, 0.39), (0.985, 0.49), (0.92, 0.59), (0.80, 0.68), (0.65, 0.765), (0.51, 0.83), (0.435, 0.885), (0.425, 0.93), (0.455, 0.97), (0.51, 1.0), (0.37, 1.0))], [0, f"{h} * 0.84"]], at, m, when=when), lathe([[f"{r} * 0.7", 0], [r, f"{h} * 0.45"], [f"{r} * 0.45", h]], at, m, when=when))
     if blooms:
         foot = v(y, f"{h} * 0.9")
         own = dict(let=dict(yaw="i * 137 + 30 * rand(i + 3)", out="i == 0 ? 4 : 9 + 15 * rand(i + 9)", tall=f"{h} * (0.86 + 0.3 * rand(i + 5))"), count=many, when=when, turn=["out", "yaw", 0])
         tip = [v(x, "tall * sin(out) * sin(yaw)"), v(foot, "tall * cos(out)"), v(z, "tall * sin(out) * cos(yaw)")]
-        tulip = [[0, -0.002], [0.017, 0.007], [0.021, 0.026], [0.012, 0.047], [0, 0.034]]
         near = MID if lv == ALL else lv
-        out += [part("tube", "leaf_fresh", near, [x, foot, z], points=[[0.003, 0], [-0.0015, 0.0026], [-0.0015, -0.0026]], path=[[0, f"0 - {h} * 0.1", 0], [0, "tall", 0]], **own), lathe(tulip, tip, list(blooms), near, pick="i", **own),
+        out += [part("tube", "leaf_fresh", near, [x, foot, z], points=[[0.003, 0], [-0.0015, 0.0026], [-0.0015, -0.0026]], path=[[0, f"0 - {h} * 0.1", 0], [0, "tall", 0]], **own), skin([[0, y_, 0] for y_ in (-0.002, 0.004, 0.015, 0.030, 0.044, 0.051)], [[q, q, q, fold] for q, fold in ((0.004, 0), (0.0135, 0.04), (0.0205, 0.10), (0.0205, 0.18), (0.0150, 0.30), (0.0085, 0.45))], tip, list(blooms), near, pick="i", folds=3, steps=2, around=12, **own),
                 card_("leaf", "leaf_fresh", f"{h} * 0.17", f"{h} * 1.0", 6, {}, [x, v(y, f"{h} * 0.88"), z], ["-12 - 16 * rand(i + 3)", "i * 60 + 24 * rand(i + 9)", 0], near, when=when),
                 box(f"{h} * 0.5", f"{h} * 0.22", f"{h} * 0.5", [x, v(y, f"{h} * 1.8"), z], blooms[0], FAR, when=when, hide="bottom"), box(f"{h} * 0.3", f"{h} * 0.85", f"{h} * 0.3", [x, v(y, f"{h} * 0.97"), z], "leaf_fresh", FAR, when=when, hide="bottom top", taper=0.4)]
         out[-2:] = out[-2:] if lv == ALL else []
@@ -226,10 +225,6 @@ rocking_chair = recipe("rocking_chair", "Rocking chair", M + "60 to 68 cm wide, 
 
 # ------------------------------------------------------------------ long bench
 # a shoe on its sole, seen from above with its toe to +z (-z here): the low front with a round toe, the cup of the heel; and from the side the instep that rises between them
-vamp = [[-0.034, -0.04], [-0.037, -0.085], [-0.026, -0.115], [0, -0.127], [0.026, -0.115], [0.037, -0.085], [0.034, -0.04], [0.031, 0.02], [-0.031, 0.02]]
-heel = [[-0.03, 0.0], [0.03, 0.0], [0.034, 0.075], [0.026, 0.11], [0, 0.124], [-0.026, 0.11], [-0.034, 0.075]]
-instep = [[-0.04, 0.02], [0.08, 0.02], [0.075, 0.042], [0.03, 0.064], [-0.012, 0.092], [-0.04, 0.094]]
-sole = [[-0.031, -0.128, 0.026], [0.031, -0.128, 0.026], [0.041, 0.05, 0.05], [0.028, 0.132, 0.026], [-0.028, 0.132, 0.026], [-0.041, 0.05, 0.05]]
 shoe_x = "-x0 + span_w * floor(pair / pp) + 0.03 + (span_w - 0.06) / pp * (pair % pp + 0.5) + (i % 2 == 0 ? -0.047 : 0.047)"
 SHOES = ["leather_brown", "cloth_navy", "leather_black"]
 pairs = dict(let=dict(pair="floor(i / 2)"), count="pairs * 2", pick="pair")
@@ -240,7 +235,7 @@ bench_indoor = recipe("bench_indoor", "Long bench", M + "seat at 44-46 cm, 35 to
      on("legs == 1", [bar(0.0125, [[0, 0.0125, "-d / 2 + 0.03"], [0, "h - pad - 0.013", "-d / 2 + 0.03"], [0, "h - pad - 0.013", "d / 2 - 0.03"], [0, 0.0125, "d / 2 - 0.03"], [0, 0.0125, "-d / 2 + 0.03"]], ["-x0 + 2 * x0 * i / spans", 0, 0], "metal", ALL, count="spans + 1")]), box(0.032, "h - pad - 0.001", "d - 0.03", ["-x0 + 2 * x0 * i / spans", 0, 0], "wood", ALL, count="legs == 2 ? spans + 1 : 0", round=0.003, grain="y"),
      # what stands below: a rack of rods with shoes on it, or a board with baskets
      on("below_ == 1", [cyl(0.006, "2 * x0", middle(0, 0.13, "-d / 2 + 0.075 + (d - 0.15) * i / 4", "2 * x0"), "metal", ALL, count=5, turn=[0, 0, 90]), cyl(0.008, "d - 0.09", middle(f"{sg} * x0", 0.13, 0, "d - 0.09"), "metal", MID, count="legs == 2 ? 0 : 2", turn=[90, 0, 0]),
-        upright(sole, 0.014, [shoe_x, 0.1365, 0], ["rubber", "label_cream", "book_wine"], MID, **pairs), upright(vamp, 0.046, [shoe_x, 0.1507, 0], SHOES, MID, round=0.02, **pairs), upright(heel, 0.08, [shoe_x, 0.1507, 0], SHOES, MID, round=0.013, **pairs), profile(instep, 0.052, [shoe_x, 0.1507, 0], SHOES, NEAR, round=0.014, **pairs), box(0.07, 0.08, 0.25, [shoe_x, 0.1365, 0], SHOES, FAR, hide="bottom", **pairs), upright([[-0.018, 0.035], [0.018, 0.035], [0.02, 0.08], [0, 0.105], [-0.02, 0.08]], 0.002, [shoe_x, 0.2302, 0], "shadow_gap", NEAR, let=dict(pair="floor(i / 2)"), count="pairs * 2")]),
+        shoe([shoe_x, 0.1365, 0], SHOES, ["rubber", "label_cream", "book_wine"], "pair", "pair", MID, let=dict(pair="floor(i / 2)"), count="pairs * 2"), box(0.07, 0.08, 0.25, [shoe_x, 0.1365, 0], SHOES, FAR, hide="bottom", **pairs)]),
      on("below_ == 2", [box("2 * x0", 0.02, "d - 0.07", [0, 0.09, 0], "wood", ALL, round=0.002), basket(["-x0 + span_w * floor(k / bp) + 0.03 + (span_w - 0.06) / bp * (k % bp + 0.5)", 0.111, 0], "bw", "d - 0.1", "min(0.2, h - pad - 0.17)", "basket", ALL, count="baskets")])],
     dict(pad="seat_ == 0 ? 0.08 : seat_ == 1 ? 0.086 : 0.032", spans="max(1, ceil((w - 0.2) / 1.5))", x0="w / 2 - 0.06", nx="max(4, round(w / 0.145))", nz="max(3, round(d / 0.14))", places="max(1, round(w / 0.55))", span_w="2 * x0 / spans", pp="max(1, floor((span_w - 0.06) / 0.3))", pairs="pp * spans", bp="max(1, round((span_w - 0.06) / 0.4))", baskets="bp * spans", bw="(span_w - 0.06) / bp - 0.02"),
     anchors=[anchor("seat", "sit", ["-w / 2 + w / places * (i + 0.5)", "h", 0], 0, count="places")], facts=[fact("seats", "Lugares", "Seats", "places")])

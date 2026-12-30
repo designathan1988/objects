@@ -152,7 +152,7 @@ def check(recipe, path, materials, say):
         first = first or parts
         if not parts:
             return say(f"{path}: {title}: nothing is left of it")
-        room = RULES["parts_most_carved"] if second_list(recipe["id"]) else RULES["parts_most_of"].get(recipe["group"], RULES["parts_most"])
+        room = RULES["parts_most_carved"] if second_list(recipe["id"]) or recipe["id"] in RULES["triangles_most_room"] else RULES["parts_most_of"].get(recipe["group"], RULES["parts_most"])
         if len(parts) > room:
             return say(f"{path}: {title}: {len(parts)} parts ({room} at most)")
         for p in parts:
