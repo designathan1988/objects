@@ -1,8 +1,8 @@
 """interior.kids: cot, changing table, toys, small furniture and small ceramics. Usage: python3 tools/families/kids.py"""
 import re
 
-from bathroom import BOTH, FEET, SEAT, SIT, SOFT, WARE, basin, column, floor_pan, hose, plate, skin, soft_in
 from parts import *
+from bathroom import BOTH, FEET, SEAT, SIT, SOFT, WARE, basin, column, floor_pan, hose, plate, skin, soft_in
 
 M = "Market sizes: "
 W = lambda d, lo, hi, pt="Largura", en="Width", **k: length("w", pt, en, d, lo, hi, "x", **k)
@@ -149,7 +149,7 @@ kids_table = recipe("kids_table", "Children's table", M + "children's table with
 
 BW = "(w - 0.02)"
 BACKS = {  # outlines of the back from the seat up; the last points are its ears
-    0: [[f"-{BW} / 2", 0], [f"{BW} / 2", 0], [f"{BW} / 2", "bk_ * 0.5", 0.03], [f"{BW} * 0.4", "bk_ * 0.62", 0.02], [f"{BW} * 0.36", "bk_", f"{BW} * 0.09"], [f"{BW} * 0.14", "bk_", f"{BW} * 0.09"], [f"{BW} * 0.1", "bk_ * 0.64", 0.015], [f"-{BW} * 0.1", "bk_ * 0.64", 0.015], [f"-{BW} * 0.14", "bk_", f"{BW} * 0.09"], [f"-{BW} * 0.36", "bk_", f"{BW} * 0.09"], [f"-{BW} * 0.4", "bk_ * 0.62", 0.02], [f"-{BW} / 2", "bk_ * 0.5", 0.03]],
+    0: [[f"-{BW} / 2", 0], [f"{BW} / 2", 0], [f"{BW} / 2", "bk_ * 0.56", 0.06], [f"{BW} * 0.4", "bk_ * 0.64", 0.025], [f"{BW} * 0.36", "bk_", f"{BW} * 0.09"], [f"{BW} * 0.14", "bk_", f"{BW} * 0.09"], [f"{BW} * 0.1", "bk_ * 0.64", 0.015], [f"-{BW} * 0.1", "bk_ * 0.64", 0.015], [f"-{BW} * 0.14", "bk_", f"{BW} * 0.09"], [f"-{BW} * 0.36", "bk_", f"{BW} * 0.09"], [f"-{BW} * 0.4", "bk_ * 0.64", 0.025], [f"-{BW} / 2", "bk_ * 0.56", 0.06]],
     1: [[f"-{BW} / 2", 0], [f"{BW} / 2", 0], [f"{BW} / 2", "bk_ * 0.72", 0, f"{BW} * 0.13"], [f"{BW} * 0.24", "bk_ * 0.9", 0, f"{BW} * 0.03"], [f"-{BW} * 0.24", "bk_ * 0.9", 0, f"{BW} * 0.13"], [f"-{BW} / 2", "bk_ * 0.72"]],
     2: [[f"-{BW} / 2", 0], [f"{BW} / 2", 0], [f"{BW} / 2", "bk_", f"{BW} * 0.3"], [f"-{BW} / 2", "bk_", f"{BW} * 0.3"]]}
 kids_chair = recipe("kids_chair", "Children's chair", M + "children's chair with the seat at 26-30 cm (2 to 6 years), 28 to 32 cm wide and deep, back up to 52-60 cm, table top 20-22 cm from the seat, wood of 15 to 18 mm", ["w", "h", "d"],
@@ -248,7 +248,7 @@ child_toilet = recipe("child_toilet", "Children's toilet", M + "children's toile
 DUCK = "(-d / 2 + 0.052)"  # where the tap stands; under so small a basin the belly is a little fuller, to hold its bowl
 child_washbasin = recipe("child_washbasin", "Children's washbasin", M + "children's washbasin with the rim at 50-65 cm (2 to 6 years), 38 to 50 cm by 30 to 40 cm, push tap that closes by itself, step of 12 to 15 cm", ["w", "h + 0.13", "d + (form == 1 ? 0.012 : 0)"],
     [W(0.45, 0.38, 0.6), D(0.35, 0.34, 0.46), H(0.6, 0.45, 0.72, "Altura da borda", "Rim height"), choice("form", "Embaixo", "Below", "whale", ("whale", "Coluna", "Pedestal"), ("house", "Gabinete com degrau", "Cabinet with a step")), choice("spout", "Torneira", "Tap", "duck", ("push", "De apertar", "Push tap"), ("duck", "Patinho", "Little duck")), WARE(), ACCENT("lacquer_blue", "Coluna ou gabinete", "Pedestal or cabinet"), METAL("chrome", "Metais", "Fittings", when="spout == 0")],
-    plain_today([json.loads(json.dumps(basin(SOFT, soft_in, "1")).replace("-0.05 - bd", "-0.032 - bd").replace("-0.07 - bd", "-0.06 - bd")), cyl(0.02, 0.003, [0, "h - 0.1325", 0.02], "chrome", NEAR, hide="bottom"), cyl(0.01, 0.0035, [0, "h - 0.1325", 0.02], "shadow_gap", NEAR, hide="bottom"),
+    plain_today([basin(SOFT, soft_in, "1"), cyl(0.02, 0.003, [0, "h - 0.1325", 0.02], "chrome", NEAR, hide="bottom"), cyl(0.01, 0.0035, [0, "h - 0.1325", 0.02], "shadow_gap", NEAR, hide="bottom"),
      on("spout == 0", [cyl(0.021, 0.006, [0, "h", DUCK], "metal", NEAR, round=0.002), tube(0.013, [[0, "h", DUCK], [0, "h + 0.08", DUCK], [0, "h + 0.085", f"{DUCK} + 0.09"], [0, "h + 0.066", f"{DUCK} + 0.092"]], [0, 0, 0], "metal", MID, bend=0.02), cyl(0.018, 0.024, [0, "h + 0.094", DUCK], "pack_coral", MID, round=0.005)]),
      on("spout == 1", [tube(0.021, [[0, "h - 0.004", DUCK], [0, "h + 0.07", f"{DUCK} + 0.004"]], [0, 0, 0], "pack_mustard", MID), ball(0.034, [0, "h + 0.092", f"{DUCK} + 0.01"], "pack_mustard", ALL), prism(0.036, [[0.0, -0.012], [0.062, -0.022, 0.006], [0.062, -0.012, 0.006], [0.0, 0.004]], [0, "h + 0.088", f"{DUCK} + 0.036"], "print_coral", MID, turn=[0, -90, 0], round=0.003), ball(0.006, [f"{sg} * 0.018", "h + 0.104", f"{DUCK} + 0.036"], "ebony", NEAR, count=2)]),
      # a column, or a small house with its door and a step that slides out

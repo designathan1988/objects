@@ -2,8 +2,8 @@
 import math
 import re
 
-from bathroom import Rect, hose, plate, skin
 from parts import *
+from bathroom import Rect, hose, plate, skin
 
 M = "Market sizes: "
 W = lambda d, lo, hi, pt="Largura", en="Width", **k: length("w", pt, en, d, lo, hi, "x", **k)

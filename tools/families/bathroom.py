@@ -2,6 +2,7 @@
 Porcelain is drawn as one skin: a wall's outline (how far out from the plan, height) carried round a plan of arcs and straights that meet
 without a corner, by lathes and prisms. bathroom2.py uses the same helpers for what is metal, glass and paper."""
 from parts import *
+import parts as shared
 
 M = "Market sizes: "
 W = lambda d, lo, hi, pt="Largura", en="Width", **k: length("w", pt, en, d, lo, hi, "x", **k)
@@ -98,8 +99,8 @@ def pan(tip, back, x="0", hung="0", water=True):
     zo = f"{tip} - 0.3"
     body = Dee("p", "hw", 0.3, "hw * 1.4", 55, back, None, (x, zo))
     hole = Dee("q", "hw * 0.74", "hw * 0.95", "hw * 1.11", 50, at=(x, f"{tip} - 0.048 - hw * 0.95"))
-    foot_wall = [["fo", 0], ["fo", 0.028, 0.02], ["nk", 0.07, 0.03], ["nk", "rim * 0.4", 0.07], [0, "rim - 0.1", 0.07], [0, "rim - 0.024"], [-0.105, "rim * 0.6"], [-0.105, 0]]
-    hung_wall = [[-0.1, "rim - 0.29"], [-0.06, "rim - 0.285", 0.05], [0, "rim - 0.12", 0.2], [0, "rim - 0.024"], [-0.102, "rim - 0.12"]]
+    foot_wall = [["fo", 0], ["fo", 0.02, 0.012], *[[f"nk + (fo - nk) * {round((1 - t) ** 2, 3)}", f"0.032 + (rim * 0.3 - 0.032) * {t}"] for t in (0, 0.4, 1)], *[[f"nk * {round(1 - t * t * (3 - 2 * t), 3)}", f"rim * 0.3 + (rim * 0.7 - 0.07) * {t}"] for t in (0.2, 0.42, 0.62, 0.82)], [0, "rim - 0.07"], [0, "rim - 0.024"], [-0.105, "rim * 0.6"], [-0.105, 0]]
+    hung_wall = [[-0.1, "rim - 0.29"], *[[f"-0.1 * {round(1 - (1 - (1 - t) ** 2) ** 0.5, 3)}", f"rim - 0.29 + 0.19 * {t}"] for t in (0.05, 0.16, 0.34, 0.6)], [0, "rim - 0.1"], [0, "rim - 0.024"], [-0.102, "rim - 0.12"]]
     parts = []
     if hung != "1":
         k = {} if hung == "0" else dict(when=f"!({hung})")
@@ -224,7 +225,7 @@ soft_in, hard_in = Dee("q", "wi", "(d - 0.145) / 2", "ri", 30, at=("0", "0.0375"
 def basin(outer, inner, when):
     """The deck with its hole, the bowl inside and the belly under it."""
     k, io = dict(when=when), "ri * 0.92" if inner is soft_in else "0.048"
-    return [plate(outer, 0.042, "h - 0.042", "ware", hole=inner, round=0.009, **k), skin(outer.like("d / 2 - 0.001") if isinstance(outer, Dee) else outer, [["-0.075 - bd", "h - 0.17"], ["-0.05 - bd", "h - 0.17", 0.03], [-0.004, "h - 0.09", 0.06], [-0.004, "h - 0.028"], ["-0.076 - bd", "h - 0.1"]] if isinstance(outer, Dee) else [[-0.027, "h - 0.17"], [-0.012, "h - 0.165", 0.015], [-0.004, "h - 0.09", 0.1], [-0.004, "h - 0.028"], [-0.0275, "h - 0.1"]], "ware", **k),
+    return [plate(outer, 0.042, "h - 0.042", "ware", hole=inner, round=0.009, **k), skin(outer.like("d / 2 - 0.001") if isinstance(outer, Dee) else outer, [["-0.075 - bd", "h - 0.17"], *[[f"-0.004 - (0.066 + bd) * {round(1 - (1 - (1 - t) ** 2) ** 0.5, 3)}", f"h - 0.17 + 0.1 * {t}"] for t in (0, 0.06, 0.2, 0.42, 0.7, 1)], [-0.004, "h - 0.028"], ["-0.076 - bd", "h - 0.1"]] if isinstance(outer, Dee) else [[-0.027, "h - 0.17"], [-0.012, "h - 0.165", 0.015], [-0.004, "h - 0.09", 0.1], [-0.004, "h - 0.028"], [-0.0275, "h - 0.1"]], "ware", **k),
             plate(outer, 0.01, "h - 0.17", "ware", NEAR, o="-0.07 - bd" if isinstance(outer, Dee) else "-0.026", **k), skin(inner, [[0.001, "h - 0.016"], [0.001, "h - 0.06", 0.03], [f"-{io} * 0.4", "h - 0.125", 0.03], [f"-{io}", "h - 0.133"], [0, "h - 0.136"], [0.006, "h - 0.08"]], "ware", **k), plate(inner, 0.008, "h - 0.1405", "ware", o=f"0.002 - {io}", **k)]
 
 
@@ -246,7 +247,7 @@ washbasin = recipe("washbasin", "Washbasin", M + "washbasin of 40 to 60 cm by 32
 bowl = Dee("p", "w / 2 - 0.002", "d / 2", 0.13, 40, "d / 2")
 urinal = recipe("urinal", "Urinal", M + "urinal of 34 to 45 cm by 30 to 38 cm, rim at 60-65 cm above the floor for adults and 40-50 cm for children; NBR 9050: rim at 60-65 cm and two vertical bars of 70 cm, 60 cm apart and 75 cm above the floor", ["bars ? 0.64 : w", "max(h, bars * (1.45 - hang))", "d"],
     [W(0.4, 0.34, 0.46), D(0.35, 0.3, 0.4), H(0.72, 0.62, 0.9, "Altura do conjunto", "Height of the set"), length("lip", "Altura da borda até o piso", "Lip height from the floor", 0.62, 0.4, 0.65), choice("flush", "Descarga", "Flush", "push", ("push", "Válvula de pressão", "Push valve"), ("sensor", "Sensor na parede", "Wall sensor")), switch("bars", "Barras de apoio (NBR 9050)", "Grab bars", False), WARE(), CHROME()],
-    plain_today([skin(bowl, [[-0.085, 0], [-0.045, 0.004, 0.04], [0, 0.16, 0.12], [0, 0.29, 0.013], [-0.03, 0.29, 0.013], [-0.036, 0.22, 0.05], [-0.07, 0.1, 0.05], [-0.098, 0.075]], "ware"), plate(bowl, 0.012, 0, "ware", NEAR, o="-0.084"), plate(bowl, 0.01, 0.0655, "ware", o="-0.096"),
+    plain_today([skin(bowl, [*[[round(-0.085 * (1 - (1 - (1 - t) ** 2) ** 0.5), 4), round(0.19 * t, 4)] for t in (0, 0.05, 0.16, 0.34, 0.6, 1)], [0, 0.29, 0.013], [-0.03, 0.29, 0.013], [-0.036, 0.22, 0.05], [-0.07, 0.1, 0.05], [-0.098, 0.075]], "ware"), plate(bowl, 0.012, 0, "ware", NEAR, o="-0.084"), plate(bowl, 0.01, 0.0655, "ware", o="-0.096"),
      profile([["-d / 2", 0.21], ["-d / 2 + 0.2", 0.21], ["-d / 2 + 0.2", 0.284], ["-d / 2 + 0.14", 0.33, 0.12], ["-d / 2 + 0.105", "hb - 0.06", 0.2], ["-d / 2 + 0.085", "hb", 0.04], ["-d / 2", "hb"]], 0.03, [f"{sg} * (w / 2 - 0.018)", 0, 0], "ware", count=2, round=0.012),
      upright([["-w / 2 + 0.03", "d / 2 - 0.055", 0, -0.01], ["w / 2 - 0.03", "d / 2 - 0.055"], ["w / 2 - 0.03", "d / 2 - 0.001"], ["-w / 2 + 0.03", "d / 2 - 0.001"]], "hb - 0.09", [0, 0.07, 0], "ware"),
      profile([["-d / 2", "hb - 0.05"], ["-d / 2 + 0.07", "hb - 0.045", 0.02], ["-d / 2 + 0.084", "hb - 0.0015", 0.02], ["-d / 2", "hb - 0.0015"]], "w - 0.043", [0, 0, 0], "ware"),
@@ -300,7 +301,8 @@ bath_freestanding = recipe("bath_freestanding", "Freestanding bathtub", M + "fre
      skin(oval, [[0, "h - 0.034"], [0, "h", 0.01], [-0.038, "h", 0.01], [-0.044, "h - 0.05"], [-0.11, "yb + 0.12", 0.06], [-0.2, "yb + 0.06"], [-0.11, "yb + 0.055"], [-0.03, "h - 0.034"]], "ware"), plate(oval, 0.01, "yb + 0.0505", "ware", o="-0.196"),
      plate(oval, 0.004, "level - 0.004", "water", o="-0.044 - 0.066 * (h - 0.05 - level) / (h - 0.17 - yb) + 0.002", when="water > 0.04"),
      cyl(0.03, 0.003, [0, "yb + 0.0603", "off - d * 0.24"], "metal", NEAR, hide="bottom"), cyl(0.018, 0.0036, [0, "yb + 0.0603", "off - d * 0.24"], "shadow_gap", NEAR, hide="bottom"), cyl(0.03, 0.012, [0, "h - 0.13", "off - d / 2 + 0.057"], "metal", NEAR, turn=[81, 0, 0]),
-     on("base == 0", [ball(0.028, [f"{sx} * (w * 0.33 + 0.012)", 0.028, f"off + {sz} * (d * 0.3 + 0.02)"], "metal", NEAR, count=4), tube(0.023, [[0, "yb + 0.09", 0], [f"{sx} * 0.03", "yb + 0.03", f"{sz} * 0.036"], [f"{sx} * 0.034", "yb - 0.01", f"{sz} * 0.044"], [f"{sx} * 0.024", "yb - 0.045", f"{sz} * 0.034"], [f"{sx} * 0.012", 0.05, f"{sz} * 0.02"]], [f"{sx} * w * 0.33", 0, f"off + {sz} * d * 0.3"], "metal", MID, count=4), box(0.045, "yb + 0.03", 0.045, [f"{sx} * w * 0.33", 0, f"off + {sz} * d * 0.3"], "metal", FAR, count=4)]),
+     on("base == 0", [ball(0.026, [f"{sx} * (w * 0.33 + 0.03)", 0.026, f"off + {sz} * (d * 0.3 + 0.038)"], "metal", NEAR, count=4),
+                      shared.skin([[f"{sx} * {a}", b, f"{sz} * {c}"] for a, b, c in ((-0.012, "yb + 0.09", -0.016), (0.022, "yb + 0.045", 0.026), (0.036, "yb + 0.005", 0.044), (0.018, "yb * 0.5", 0.024), (0.022, 0.05, 0.029), (0.032, 0.034, 0.041), (0.044, 0.022, 0.056), (0.049, 0.012, 0.062))], [[0.05, 0.012], [0.046, 0.017], [0.036, 0.021], [0.018, 0.017], [0.023, 0.017], [0.029, 0.013], [0.024, 0.009], [0.008, 0.004]], [f"{sx} * w * 0.33", 0, f"off + {sz} * d * 0.3"], "metal", NEAR, count=4, steps=1, around=9), box(0.045, "yb + 0.03", 0.045, [f"{sx} * (w * 0.33 + 0.02)", 0, f"off + {sz} * (d * 0.3 + 0.026)"], "metal", FROM_MID, count=4)]),
      plate(oval, 0.026, 0, "shadow_gap", ALL, o="-0.14", when="base == 1"),
      on("mix", [cyl(0.045, 0.01, [0, 0, tz], "metal", NEAR), tube(0.016, [[0, 0, tz], [0, 0.93, tz], [0, 0.95, f"{tz} + 0.2"], [0, 0.9, f"{tz} + 0.225"]], [0, 0, 0], "metal", ALL, bend=0.022), box(0.075, 0.04, 0.05, [0, 0.78, tz], "metal", MID, round=0.008), cyl(0.014, 0.05, [f"{sg} * 0.06", 0.775, tz], "metal", NEAR, count=2, turn=[0, 0, 90]),
                 tube(0.011, [[0.075, 0.74, f"{tz} + 0.035"], [0.075, 0.9, f"{tz} + 0.035"], [0.075, 0.94, f"{tz} + 0.07"]], [0, 0, 0], "metal", NEAR, bend=0.03), cyl(0.03, 0.014, [0.075, 0.931, f"{tz} + 0.078"], "metal", NEAR, turn=[50, 0, 0], round=0.004), box(0.03, 0.014, 0.05, [0.06, 0.8, f"{tz} + 0.025"], "metal", NEAR, round=0.003), tube(0.0065, [[0.075, 0.74, f"{tz} + 0.035"], [0.09, 0.42, f"{tz} + 0.03"], [0.055, 0.36, f"{tz} + 0.012"], [0.02, 0.45, tz], [0.012, 0.76, tz]], [0, 0, 0], "metal", NEAR, bend=0.02)]),

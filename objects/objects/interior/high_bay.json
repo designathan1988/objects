@@ -39,7 +39,7 @@
   {"shape": "cyl", "size": ["0.06", 0.004, "0.06"], "at": [0, "bt - 0.032", 0], "material": "lamp_cool", "levels": [0, 1], "when": "form == 1"},
   {"shape": "cyl", "size": [0.012, 0.016, 0.012], "at": [0, "bt + 0.136", 0], "material": "steel", "levels": [0, 0], "when": "form == 1"},
   {"shape": "tube", "path": [[0, 0, 0], [0, 0.025, 0], [0.02, 0.045, 0], [0, 0.065, 0], [-0.016, 0.05, 0]], "at": [0, "ht", 0], "radius": 0.005, "bend": 0.014, "material": "steel", "levels": [0, 2]},
-  {"shape": "tube", "path": [[-0.0075, -0.019, 0], [0.0075, -0.019, 0], [0.0075, 0.019, 0], [-0.0075, 0.019, 0], [-0.0075, -0.019, 0]], "at": [0, "ht + 0.06 + ((h - ht - 0.08) / max(1, round((h - ht - 0.08) / 0.033))) * (i + 0.5)", 0], "radius": 0.002, "section": "square", "count": "max(1, round((h - ht - 0.08) / 0.033))", "turn": [0, "i % 2 * 90 + 20", 0], "material": "steel", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, -0.019, 0], [0.0075, -0.0135, 0], [0.0075, 0.0135, 0], [0, 0.019, 0], [-0.0075, 0.0135, 0], [-0.0075, -0.0135, 0], [0, -0.019, 0]], "at": [0, "ht + 0.06 + ((h - ht - 0.08) / max(1, round((h - ht - 0.08) / 0.033))) * (i + 0.5)", 0], "radius": 0.002, "section": "square", "count": "max(1, round((h - ht - 0.08) / 0.033))", "turn": [0, "i % 2 * 90 + 20", 0], "material": "steel", "levels": [0, 0]},
   {"shape": "cyl", "size": [0.0045, "h - ht - 0.07", 0.0045], "at": [0, "ht + 0.065", 0], "material": "steel", "levels": [1, 2]},
   {"shape": "box", "size": [0.08, 0.006, 0.05], "at": [0, "h - 0.006", 0], "round": 0.001, "material": "steel", "levels": [0, 2]},
   {"shape": "tube", "path": [[0, 0, 0], [0, -0.018, 0]], "at": [0, "h - 0.004", 0], "radius": 0.005, "material": "steel", "levels": [0, 0]},
