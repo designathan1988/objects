@@ -1880,6 +1880,40 @@
    "aloft": true
   },
   {
+   "id": "balcony_iron",
+   "name": {
+    "pt": "Balcão de ferro trabalhado",
+    "en": "Wrought-iron balcony"
+   },
+   "group": "build.facade",
+   "place": "facade",
+   "path": "objects/objects/build/balcony_iron.json",
+   "picture": "objects/pictures/balcony_iron.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "aloft": true
+  },
+  {
+   "id": "balcony_wood",
+   "name": {
+    "pt": "Balcão de madeira entalhada",
+    "en": "Timber balcony"
+   },
+   "group": "build.facade",
+   "place": "facade",
+   "path": "objects/objects/build/balcony_wood.json",
+   "picture": "objects/pictures/balcony_wood.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "aloft": true
+  },
+  {
    "id": "balustrade_crown",
    "name": {
     "pt": "Balaustrada de coroamento",
@@ -2084,6 +2118,23 @@
    "aloft": true
   },
   {
+   "id": "fire_escape",
+   "name": {
+    "pt": "Escada de incêndio de fachada",
+    "en": "Fire escape"
+   },
+   "group": "build.facade",
+   "place": "facade",
+   "path": "objects/objects/build/fire_escape.json",
+   "picture": "objects/pictures/fire_escape.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "aloft": true
+  },
+  {
    "id": "flower_box",
    "name": {
     "pt": "Floreira de janela",
@@ -2131,6 +2182,23 @@
     24000,
     6000,
     900
+   ],
+   "aloft": true
+  },
+  {
+   "id": "gallery_iron",
+   "name": {
+    "pt": "Galeria de ferro com vários andares",
+    "en": "Cast-iron gallery"
+   },
+   "group": "build.facade",
+   "place": "facade",
+   "path": "objects/objects/build/gallery_iron.json",
+   "picture": "objects/pictures/gallery_iron.png",
+   "most": [
+    56000,
+    14000,
+    1500
    ],
    "aloft": true
   },

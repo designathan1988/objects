@@ -1,0 +1,68 @@
+{
+ "id": "fire_escape",
+ "name": {"pt": "Escada de incêndio de fachada", "en": "Fire escape"},
+ "group": "build.facade",
+ "place": "facade",
+ "source": "Market sizes: platforms 0.75 to 1.10 m deep at every floor on brackets let into the wall, floors of flat bars with 2 to 3 cm between them, railings 0.90 to 1.10 m high, steps of 45 to 60 degrees and 50 to 60 cm wide, a ladder that slides down to the pavement",
+ "box": ["w", "h", "d"],
+ "mount": 2.6,
+ "fixed": "y",
+ "over": 0.12,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 3.2, "max": 7, "step": 0.001, "default": 4.2, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "floors", "name": {"pt": "Andares", "en": "Floors"}, "type": "count", "unit": "count", "min": 1, "max": 8, "step": 1, "default": 3},
+  {"id": "fh", "name": {"pt": "Altura do andar", "en": "Floor height"}, "type": "length", "unit": "m", "min": 2.5, "max": 4, "step": 0.05, "default": 3.1},
+  {"id": "d", "name": {"pt": "Avanço", "en": "Projection"}, "type": "length", "unit": "m", "min": 0.8, "max": 1.6, "step": 0.001, "default": 1.0, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "rail_h", "name": {"pt": "Altura do guarda-corpo", "en": "Height of the railing"}, "type": "length", "unit": "m", "min": 0.85, "max": 1.3, "step": 0.05, "default": 1.0},
+  {"id": "metal", "name": {"pt": "Metal", "en": "Metal"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_black"},
+  {"id": "rust", "name": {"pt": "Ferrugem nas juntas", "en": "Rust at the joints"}, "type": "material", "kinds": ["metal", "paint"], "default": "rust_dark"}
+ ],
+ "let": [
+  {"id": "yk", "is": "0.22 + 0.72 * d"},
+  {"id": "lad", "is": "min(fh * 0.95, 2.6)"},
+  {"id": "h", "is": "max(yk + fh * (floors - 1) + rail_h + 0.02, yk - 0.05 + lad)"},
+  {"id": "nb", "is": "clamp(round((d - 0.06) / 0.05) + 1, 8, 30)"},
+  {"id": "nu", "is": "round((w - 0.04) / 0.125)"},
+  {"id": "ns", "is": "max(3, round(d / 0.14))"},
+  {"id": "nt", "is": "round(fh / 0.215) - 1"},
+  {"id": "sw", "is": "min(0.56, d * 0.55)"},
+  {"id": "zs", "is": "-d / 2 + sw / 2 + 0.09"},
+  {"id": "run", "is": "min(w - 0.9, fh * 0.86)"},
+  {"id": "xl", "is": "-w / 2 + 0.45"},
+  {"id": "yl", "is": "yk - 0.05"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w - 0.04", 0.035, 0.008], "at": [0, "yk + fh * floor(i / nb) - 0.035", "-d / 2 + 0.03 + (d - 0.06) * (i % nb) / (nb - 1)"], "count": "nb * floors", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.02, "d"], "at": [0, "yk + fh * i - 0.03", 0], "count": "floors", "material": "metal", "levels": [2, 2]},
+  {"shape": "box", "size": [0.05, 0.05, "d"], "at": ["-w / 2 + 0.025 + (w - 0.05) * (i % 4) / 3", "yk + fh * floor(i / 4) - 0.085", 0], "count": "4 * floors", "round": 0.004, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.07, 0.012], "at": [0, "yk + fh * i - 0.07", "d / 2 - 0.006"], "count": "floors", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "points": [[-0.018, -0.018], [0.018, -0.018], [0.018, 0.018], [-0.018, 0.018]], "path": [["-w / 2 + 0.05 + (w - 0.1) * (i % 3) / 2", "yk + fh * floor(i / 3) - 0.09", "d / 2 - 0.05"], ["-w / 2 + 0.05 + (w - 0.1) * (i % 3) / 2", "yk + fh * floor(i / 3) - 0.09 - d * 0.72", "-d / 2 + 0.02"]], "at": [0, 0, 0], "count": "3 * floors", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.14, 0.2, 0.012], "at": ["-w / 2 + 0.05 + (w - 0.1) * (i % 3) / 2", "yk + fh * floor(i / 3) - 0.19 - d * 0.72", "-d / 2 + 0.006"], "count": "3 * floors", "material": "metal", "levels": [0, 0]},
+  {"shape": "cyl", "size": [0.013, 0.02, 0.013], "at": ["-w / 2 + 0.05 + (w - 0.1) * (floor(i / 2) % 3) / 2 + (i % 2 == 0 ? -0.045 : 0.045)", "yk + fh * floor(i / 6) - 0.1 - d * 0.72", "-d / 2 + 0.018"], "count": "6 * floors", "turn": [90, 0, 0], "material": "rust", "levels": [0, 0]},
+  {"shape": "tube", "points": [[-0.019, -0.019], [0.019, -0.019], [0.019, 0.019], [-0.019, 0.019]], "path": [["-w / 2 + 0.02", "yk + fh * i + rail_h", "-d / 2 + 0.01"], ["-w / 2 + 0.02", "yk + fh * i + rail_h", "d / 2 - 0.02"], ["w / 2 - 0.02", "yk + fh * i + rail_h", "d / 2 - 0.02"], ["w / 2 - 0.02", "yk + fh * i + rail_h", "-d / 2 + 0.01"]], "at": [0, 0, 0], "count": "floors", "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "points": [[-0.012, -0.012], [0.012, -0.012], [0.012, 0.012], [-0.012, 0.012]], "path": [["-w / 2 + 0.02", "yk + fh * i + 0.09", "-d / 2 + 0.01"], ["-w / 2 + 0.02", "yk + fh * i + 0.09", "d / 2 - 0.02"], ["w / 2 - 0.02", "yk + fh * i + 0.09", "d / 2 - 0.02"], ["w / 2 - 0.02", "yk + fh * i + 0.09", "-d / 2 + 0.01"]], "at": [0, 0, 0], "count": "floors", "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.012, "rail_h - 0.09", 0.012], "at": ["-w / 2 + 0.02 + (w - 0.04) * (i % (nu + 1)) / nu", "yk + fh * floor(i / (nu + 1)) + 0.09", "d / 2 - 0.02"], "count": "(nu + 1) * floors", "hide": ["top", "bottom"], "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.012, "rail_h - 0.09", 0.012], "at": ["(floor(i / ns) % 2 == 0 ? -1 : 1) * (w / 2 - 0.02)", "yk + fh * floor(i / (2 * ns)) + 0.09", "-d / 2 + 0.05 + (d - 0.09) * (i % ns + 0.5) / ns"], "count": "2 * ns * floors", "hide": ["top", "bottom"], "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.035, "rail_h + 0.02", 0.035], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.02)", "yk + fh * floor(i / 2)", "d / 2 - 0.02"], "count": "2 * floors", "round": 0.004, "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "s_", "is": "i % 2 == 0 ? 1 : -1"}], "path": [["s_ * -run / 2", "yk + fh * i", "zs + -sw / 2"], ["s_ * run / 2", "yk + fh * (i + 1)", "zs + -sw / 2"]], "at": [0, 0, 0], "radius": 0.028, "count": "floors - 1", "section": "flat", "thick": 0.012, "material": "metal", "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "s_", "is": "i % 2 == 0 ? 1 : -1"}], "path": [["s_ * -run / 2", "yk + fh * i", "zs + sw / 2"], ["s_ * run / 2", "yk + fh * (i + 1)", "zs + sw / 2"]], "at": [0, 0, 0], "radius": 0.028, "count": "floors - 1", "section": "flat", "thick": 0.012, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "k", "is": "floor(i / nt)"}, {"id": "t", "is": "(i % nt + 1) / (nt + 1)"}, {"id": "s_", "is": "k % 2 == 0 ? 1 : -1"}, {"id": "x", "is": "s_ * (-run / 2 + run * t)"}, {"id": "y", "is": "k * fh + fh * t"}], "size": [0.2, 0.022, "sw"], "at": ["x", "yk + y - 0.011", "zs"], "count": "(floors - 1) * nt", "round": 0.003, "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "s_", "is": "i % 2 == 0 ? 1 : -1"}], "path": [["s_ * -run / 2", "yk + fh * i + 0.82", "zs + -sw / 2"], ["s_ * run / 2", "yk + fh * (i + 1) + 0.82", "zs + -sw / 2"]], "at": [0, 0, 0], "radius": 0.014, "count": "floors - 1", "material": "metal", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "s_", "is": "i % 2 == 0 ? 1 : -1"}], "path": [["s_ * -run / 2", "yk + fh * i + 0.82", "zs + sw / 2"], ["s_ * run / 2", "yk + fh * (i + 1) + 0.82", "zs + sw / 2"]], "at": [0, 0, 0], "radius": 0.014, "count": "floors - 1", "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "k", "is": "floor(i / nt)"}, {"id": "t", "is": "(i % nt + 1) / (nt + 1)"}, {"id": "s_", "is": "k % 2 == 0 ? 1 : -1"}, {"id": "x", "is": "s_ * (-run / 2 + run * t)"}, {"id": "y", "is": "k * fh + fh * t"}], "size": [0.01, 0.82, 0.01], "at": ["x", "yk + y", "zs + (i % 2 == 0 ? -1 : 1) * sw / 2"], "count": "(floors - 1) * nt", "material": "metal", "levels": [0, 0]},
+  {"shape": "box", "size": [0.05, "lad", 0.02], "at": ["xl + -0.2", "yl", "d / 2 + 0.03"], "moves": "ladder", "round": 0.004, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": [0.05, "lad", 0.02], "at": ["xl + 0.2", "yl", "d / 2 + 0.03"], "moves": "ladder", "round": 0.004, "material": "metal", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.012, 0.4, 0.012], "at": ["xl", "yl + 0.15 + 0.3 * i - 0.2", "d / 2 + 0.03"], "turn": [0, 0, 90], "count": "floor((lad - 0.2) / 0.3) + 1", "moves": "ladder", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.07, 0.05, 0.06], "at": ["xl + (i % 2 == 0 ? -0.2 : 0.2)", "i < 2 ? yk - 0.04 : yk + rail_h - 0.05", "d / 2 + 0.02"], "count": 4, "material": "rust", "levels": [0, 0]}
+ ],
+ "moving": [
+  {"id": "ladder", "name": {"pt": "Escada do pé", "en": "Foot ladder"}, "kind": "slide", "axis": [0, 1, 0], "open": "-0.78 * lad", "seconds": 1.6}
+ ],
+ "anchors": [
+  {"id": "exit", "kind": "stand", "at": [0, "yk + fh * i", "-d / 2"], "face": 0, "count": "floors"}
+ ],
+ "facts": [
+  {"id": "storeys", "name": {"pt": "Andares servidos", "en": "Floors served"}, "is": "floors", "unit": "count"},
+  {"id": "steps", "name": {"pt": "Degraus", "en": "Steps"}, "is": "(floors - 1) * nt", "unit": "count"}
+ ]
+}
