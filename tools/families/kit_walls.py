@@ -80,7 +80,7 @@ def wedge(z0, z1, y0, high, m, side=1, levels=ALL, when=None, **k):
 
 def merlon_outline():
     """Four heads: square, swallow tail, stepped, round. x across, y from the sill of the gaps."""
-    a, m = "(mw / 2)", "mh"
+    a, m = "(mr / 2)", "mh"
     return [[[f"-{a}", 0], [a, 0], [a, m], [f"-{a}", m]],
             [[f"-{a}", 0], [a, 0], [a, f"0.62 * {m}"], [f"1.12 * {a}", m], [f"0.55 * {a}", f"0.93 * {m}"], [0, f"0.56 * {m}"], [f"-0.55 * {a}", f"0.93 * {m}"], [f"-1.12 * {a}", m], [f"-{a}", f"0.62 * {m}"]],
             [[f"-{a}", 0], [a, 0], [a, f"0.34 * {m}"], [f"0.66 * {a}", f"0.34 * {m}"], [f"0.66 * {a}", f"0.67 * {m}"], [f"0.32 * {a}", f"0.67 * {m}"], [f"0.32 * {a}", m], [f"-0.32 * {a}", m], [f"-0.32 * {a}", f"0.67 * {m}"], [f"-0.66 * {a}", f"0.67 * {m}"], [f"-0.66 * {a}", f"0.34 * {m}"], [f"-{a}", f"0.34 * {m}"]],
@@ -96,9 +96,9 @@ def battlement():
     for k, line in enumerate(merlon_outline()):
         w = f"form == {k}"
         parts += [prism("t", line, [X, "sill - 0.004", mid], "stone", MID, count="mn", when=f"{w} && !slits", joined=True, grain="x"), prism("t", line, [X, "sill - 0.004", mid], "stone", MID, count="mn", when=f"{w} && slits", holes=[slit], joined=True, grain="x")]
-    parts += [box("mw", "mh * (form == 1 ? 0.85 : form == 2 ? 0.8 : 1)", "t", [X, "sill - 0.004", mid], "stone", FAR, count="mn", joined=True, grain="x", hide="bottom")]
+    parts += [box("mr", "mh * (form == 1 ? 0.85 : form == 2 ? 0.8 : 1)", "t", [X, "sill - 0.004", mid], "stone", FAR, count="mn", joined=True, grain="x", hide="bottom")]
     cap = [["-0.05", 0], ["t + 0.05", 0], ["t + 0.05", 0.05], ["t / 2", 0.16], ["-0.05", 0.05]]
-    parts += [prism("mw + 0.1", cap, [X, "sill + mh - 0.004", zi], "cap", MID, count="mn", when="coping && form == 0", turn=[0, -90, 0]), prism("max(0.05, pw - mw - 0.10)", [["-0.04", 0], ["t + 0.04", 0], ["t + 0.04", 0.03], ["-0.04", 0.07]], ["-len / 2 + i * len / mn", "sill - 0.004", zi], "cap", MID, count="mn + 1", let=dict(at_="i"), when="coping && i > 0 && i < mn", turn=[0, -90, 0])]
+    parts += [prism("mr + 0.1", cap, [X, "sill + mh - 0.004", zi], "cap", MID, count="mn", when="coping && form == 0", turn=[0, -90, 0]), prism("max(0.05, pw - mr - 0.10)", [["-0.04", 0], ["t + 0.04", 0], ["t + 0.04", 0.03], ["-0.04", 0.07]], ["-len / 2 + i * len / mn", "sill - 0.004", zi], "cap", MID, count="mn + 1", let=dict(at_="i"), when="coping && i > 0 && i < mn", turn=[0, -90, 0])]
     # carried on corbels over the wall's face, gaps between them through which one looks down
     nc, s = "max(1, round(len / 0.72))", "len / max(1, round(len / 0.72))"
     out = "jut"
@@ -119,16 +119,21 @@ def battlement():
     half = f"max(0.03, {wide} / 2 - 0.13)"
     corner += [prism(0.26, steps, [f"(zo - jut) * {T_}", "0 - ch", "zo - jut"], "cap", MID, turn=[0, f"0 - 90 + {TH} / 2", 0], when=w), prism(0.26, steps, [0, "0 - ch", "zo - jut"], "cap", MID, turn=[0, -90, 0], when=w),
                prism(0.22, vault(half), [f"{wide} / 2", f"0 - {r} - 0.09", "zo - 0.12"], "cap", MID, when=f"{w} && {wide} > 0.4"), prism(0.22, vault(half), [f"(zo - 0.12) * sin({TH}) - {wide} / 2 * cos({TH})", f"0 - {r} - 0.09", f"(zo - 0.12) * cos({TH}) + {wide} / 2 * sin({TH})"], "cap", MID, turn=[0, TH, 0], when=f"{w} && {wide} > 0.4")]
+    parts.append(box("len", 0.22, 0.2, [0, "-0.32", "zo - 0.12"], "cap", FAR, joined=True, when="corbels", hide="left right top"))
+    corner += [wedge("max(0, zo - 0.22)", "max(0.02, zo - 0.02)", "-0.32", "0.22", "cap", 1, levels=FAR, when="corbels && zo > 0.25"), prism(0.26, far, [f"(zo - jut) * {T_}", "0 - ch", "zo - jut"], "cap", FAR, turn=[0, f"0 - 90 + {TH} / 2", 0], when=w), prism(0.26, far, [0, "0 - ch", "zo - jut"], "cap", FAR, turn=[0, -90, 0], when=w)]
     end = [prism(0.26, steps, ["0 - 0.13", "0 - ch", "zo - jut"], "cap", MID, turn=[0, -90, 0], when="corbels && turn < 90")]  # the last one
+    for z0, z1, y0, y1, m, w in (("zo", "(zo - t)", "0", "sill", "stone", None), ("(zo - 0.23)", "0", "-0.106", "-0.006", "cap", "corbels && zo > 0.35")):  # its cut ends; at the start of the run front and back have changed places
+        L, R_ = f"(turn > 90 ? 0 - {z1} : {z0})", f"(turn > 90 ? 0 - {z0} : {z1})"
+        end.append(face([[0, y0, L], [0, y0, R_], [0, y1, L], [0, y1, R_]], m, [[f"0 - {L}", y0], [f"0 - {R_}", y0], [f"0 - {L}", y1], [f"0 - {R_}", y1]], **(dict(when=w) if w else {})))
     return parts, corner, end
 
 
 parts, corner, end = battlement()
 battlements = recipe("battlements", "Battlements", M + "parapets 35 to 60 cm thick and 0.80 to 1.10 m high under gaps of 40 to 90 cm, merlons of 0.80 to 2 m by 0.70 to 1.20 m high; carried on corbels every 60 to 80 cm that stand out 30 to 80 cm", ["len", "sill + mh", "2 * max(abs(zo), abs(zo - t))"],
     [length("sill", "Altura do peitoril", "Height of the sill", 0.95, 0.3, 1.4, step=0.05), length("mh", "Altura da ameia", "Height of the merlons", 0.9, 0.3, 1.6, "y", step=0.05), length("mw", "Largura da ameia", "Width of the merlons", 1.1, 0.35, 2.4, step=0.05), length("gap", "Vão entre ameias", "Gap between them", 0.6, 0.25, 1.4, step=0.05), length("t", "Espessura", "Thickness", 0.45, 0.2, 1, "z", step=0.05),
-     choice("form", "Desenho da ameia", "Head of the merlons", "square", ("square", "Reta", "Square"), ("swallow", "Rabo de andorinha", "Swallow tail"), ("stepped", "Em degraus", "Stepped"), ("round", "Redonda", "Round")), length("zo", "Face de fora até a linha", "Outer face from the line", 0.6, 0, 3, step=0.05), switch("slits", "Seteira em cada ameia", "A slit in each merlon", False), switch("corbels", "Sobre mísulas", "On corbels", False), switch("coping", "Capa de pedra", "Stone coping", True),
-     stuff("stone", "Alvenaria", "Masonry", "castle_squared_gold_dark", "masonry concrete"), stuff("cap", "Capas e mísulas", "Copings and corbels", "castle_trim_gold_dark", "masonry concrete")],
-    parts, dict(mn="max(1, floor(len / (mw + gap) + 0.35))", pw="len / max(1, floor(len / (mw + gap) + 0.35))", jut="clamp(1.1 * t, 0.3, 0.7)", ch="0.95"), corner=corner, rest="top", below="corbels ? ch : 0", over=1.0, loose=True, place="run", facts=[fact("merlons", "Ameias no trecho", "Merlons in the run", "mn"), fact("gaps", "Vão real", "Actual gap", "pw - mw", "m")])
+     choice("form", "Desenho da ameia", "Head of the merlons", "square", ("square", "Reta", "Square"), ("swallow", "Rabo de andorinha", "Swallow tail"), ("stepped", "Em degraus", "Stepped"), ("round", "Redonda", "Round")), length("zo", "Face de fora até a linha", "Outer face from the line", 0.6, 0, 3, step=0.05), switch("slits", "Seteira em cada ameia", "A slit in each merlon", False), switch("corbels", "Sobre mísulas", "On corbels", False), switch("coping", "Capa de pedra", "Stone coping", True, "form == 0"),
+     stuff("stone", "Alvenaria", "Masonry", "castle_squared_gold_dark", "masonry concrete"), stuff("cap", "Capas e mísulas", "Copings and corbels", "castle_trim_gold_dark", "masonry concrete", "corbels || coping && form == 0")],
+    parts, dict(mn="max(1, floor(len / (mw + gap) + 0.35))", pw="len / max(1, floor(len / (mw + gap) + 0.35))", mr="mw * len / max(1, floor(len / (mw + gap) + 0.35)) / (mw + gap)", jut="clamp(1.1 * t, 0.3, 0.7)", ch="0.95"), corner=corner, end=end, rest="top", below="corbels ? ch : 0", over=1.0, loose=True, place="run", facts=[fact("merlons", "Ameias no trecho", "Merlons in the run", "mn"), fact("gaps", "Vão real", "Actual gap", "pw - mr", "m")])
 
 
 # ------------------------------------------------------------------ a gun embrasure for any wall
