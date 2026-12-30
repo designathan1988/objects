@@ -6,7 +6,7 @@
  ["paper_indigo", "none", "#3d5068", "render", 0.95, 0, "paper", ["Papel índigo", "Indigo paper"], {"tile_m": 0.8}],
  ["paper_gilt", "none", "#c2a05a", "render", 0.7, 0, "paper", ["Papel dourado", "Gilt paper"], {"tile_m": 0.8}],
  ["paper_moss", "none", "#8b9270", "render", 0.95, 0, "paper", ["Papel musgo", "Moss paper"], {"tile_m": 0.8}],
- ["rammed_sand", "none", "#c4a479", "concrete", 0.97, 0, "earth", ["Taipa areia", "Sandy rammed earth"], {"tile_m": 0.7, "vary": 0.1}],
+ ["rammed_sand", "none", "#bb9a6e", "concrete", 0.97, 0, "earth", ["Taipa areia", "Sandy rammed earth"], {"tile_m": 0.7, "vary": 0.1}],
  ["rammed_ochre", "none", "#b48a5c", "concrete", 0.97, 0, "earth", ["Taipa ocre", "Ochre rammed earth"], {"tile_m": 0.7, "vary": 0.1}],
  ["rammed_rose", "none", "#a8765a", "concrete", 0.97, 0, "earth", ["Taipa rosada", "Rose rammed earth"], {"tile_m": 0.7, "vary": 0.1}],
  ["rammed_grey", "none", "#8f8069", "concrete", 0.97, 0, "earth", ["Taipa cinza", "Grey rammed earth"], {"tile_m": 0.7, "vary": 0.1}],

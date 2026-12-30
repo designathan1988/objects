@@ -34,6 +34,8 @@ uniform sampler2D under_normal_map : hint_normal, filter_linear_mipmap_anisotrop
 uniform sampler2D under_orm_map : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
 
 uniform bool weathered = true;
+instance uniform float lot = 0.0; // two alike side by side do not carry the same stains
+instance uniform float exposed : hint_range(0.0, 1.0) = 1.0; // 0 where the object stands under a roof
 uniform vec4 weather_a = vec4(0.0); // grime, runs, damp, moss
 uniform vec4 weather_b = vec4(0.0); // lichen, bare edges, washed, unevenness of tone
 uniform float damp_m = 0.8;
@@ -44,7 +46,7 @@ varying vec3 spot;
 varying vec3 looks;
 
 void vertex() {
-	spot = VERTEX;
+	spot = VERTEX + vec3(lot * 3.7, 0.0, lot * 5.3);
 	looks = NORMAL;
 }
 
@@ -86,7 +88,10 @@ void fragment() {
 	float shade = orm.r;
 	slope *= relief;
 	if (weathered) {
-		weather_layer(chance_map, spot, way, COLOR, weather_a, weather_b, damp_m, moss_colour, bare_colour, colour, roughness_, slope, shade);
+		vec4 how_a = weather_a;
+		vec4 how_b = weather_b;
+		s_shelter(exposed, how_a, how_b);
+		weather_layer(chance_map, spot, way, COLOR, how_a, how_b, damp_m, moss_colour, bare_colour, colour, roughness_, slope, shade);
 	}
 	ALBEDO = max(colour, vec3(0.0));
 	AO = shade;

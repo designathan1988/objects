@@ -515,7 +515,7 @@ def lobed(few=False):
         if few:
             shape = [(-0.85, -0.5), (-0.5, 0.7), (0.5, 0.7), (0.85, -0.5)]
         elif big:
-            shape = [(-0.70, -0.55), (-0.74, 0.1)] + [(-0.74 * math.cos(math.pi * j / 7), 0.1 + 0.74 * math.sin(math.pi * j / 7)) for j in range(1, 7)] + [(0.74, 0.1), (0.70, -0.55)]
+            shape = [(-0.60, -0.55), (-0.66, 0.1)] + [(-0.66 * math.cos(math.pi * j / 8), 0.1 + 0.70 * math.sin(math.pi * j / 8)) for j in range(1, 8)] + [(0.66, 0.1), (0.60, -0.55)]
         else:
             shape = [(-0.10, -0.55), (-0.11, -0.2), (0, -0.04), (0.11, -0.2), (0.10, -0.55)]
         if k == G.n:
@@ -527,7 +527,7 @@ def lobed(few=False):
 
 def alfiz(right, lv):
     """The raised field of plaster with that outline cut out of it."""
-    return prism(0.09, [["pw_", "-spring"], ["pw_", "pt_"], ["-pw_", "pt_"], ["-pw_", "-spring"]] + [[f"-({x})", y] for x, y in right[:-1]] + right[::-1], [0, "spring", "zf_ + 0.032"], "trim", lv, when="frame == 0", round=0.009)
+    return prism(0.09, [["pw_", "-spring"], ["pw_", "pt_"], ["-pw_", "pt_"], ["-pw_", "-spring"]] + [[f"-({x})", y] for x, y in right[:-1]] + right[::-1], [0, "spring", "zf_ + 0.032"], "trim", lv, when="frame == 0", round=0.006)
 
 
 def voussoirs(lv):

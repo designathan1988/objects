@@ -10,6 +10,15 @@ GROUPS = {"build.monuments": "Monumentos", "build.fortress": "Castelos e fortes"
           "nature.trees": "Árvores", "nature.plants": "Plantas", "nature.ground": "Terreno"}
 
 
+INSIDE = {"partition_drywall", "partition_folding", "partition_glass", "partition_office", "partition_toilet", "half_wall", "skirting", "slat_panel", "boiserie", "wainscot", "crown_moulding", "acoustic_panel", "wall_paper", "door_paper", "accordion_door", "mezzanine", "spiral_stair"}
+OPEN = {"ac_condenser", "ac_window", "gas_cage", "generator", "meter_panel", "camera", "intercom"}
+
+
+def sheltered(r):
+    """Whether a thing stands under a roof as it comes: rain, moss and runs do not reach it there. The game says so for each thing it places; this is only how it is shown by itself."""
+    return r["id"] not in OPEN and (r["group"].startswith("interior.") or r["place"] in ("floor", "surface", "wall", "ceiling") or r.get("against") == "inside" or r.get("rest") == "ceiling" or r["group"] == "build.finishes" or r["id"] in INSIDE)
+
+
 def main():
     sys.path.insert(0, ROOT)
     from check_objects import limits  # how many triangles each may have near, medium and far: the finish of the mesh fills what a recipe leaves
@@ -18,7 +27,7 @@ def main():
         for name in sorted(files):
             path = os.path.join(place, name)
             r = json.load(open(path, encoding="utf8"))
-            objects.append(dict(id=r["id"], name=r["name"], group=r["group"], place=r["place"], path=os.path.relpath(path, ROOT).replace(os.sep, "/"), picture=f"objects/pictures/{r['id']}.png", most=list(limits(r["group"], r["id"]))))
+            objects.append(dict(id=r["id"], name=r["name"], group=r["group"], place=r["place"], path=os.path.relpath(path, ROOT).replace(os.sep, "/"), picture=f"objects/pictures/{r['id']}.png", most=list(limits(r["group"], r["id"])), **({"sheltered": True} if sheltered(r) else {})))
     order, INDEX = list(dict.fromkeys(r["group"] for r in rows)), os.path.join(ROOT, "objects", "index.json")
     objects.sort(key=lambda o: order.index(o["group"]))
     json.dump(dict(groups=[dict(id=g, name=GROUPS[g], total=sum(r["group"] == g for r in rows)) for g in order], objects=objects), open(INDEX + ".new", "w", encoding="utf8"), ensure_ascii=False, indent=1)

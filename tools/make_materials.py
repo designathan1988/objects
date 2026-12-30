@@ -48,8 +48,8 @@ materials += [
     wood("oak_natural", "#b98f60", "wood_oak", "Carvalho natural", "Natural oak"), wood("oak_pale", "#d3b58c", "wood_oak", "Carvalho claro", "Pale oak"), wood("oak_smoked", "#6d5139", "wood_oak", "Carvalho defumado", "Smoked oak"),
     wood("walnut_warm", "#6f472b", "wood_walnut", "Nogueira", "Walnut"), wood("cherry", "#96532f", "wood_fine", "Cerejeira", "Cherry"), wood("teak", "#a9743f", "wood_figured", "Teca", "Teak"), wood("pine", "#d6ae78", "wood_figured", "Pinus", "Pine"),
     wood("maple", "#dcc39c", "wood_fine", "Bordo", "Maple"), wood("ebonised", "#2c2623", "wood_oak", "Preto ebanizado", "Ebonised"), wood("weathered", "#93887a", "wood_figured", "Madeira cinza do tempo", "Weathered wood", 0.8),
-    entry("painted_white", "paint", "#e9e7e0", "wood_fine", 0.5, 0, "wood", ("Madeira pintada de branco", "White painted wood"), coat=0.1, detail=0.22), entry("painted_sage", "paint", "#8b9c86", "wood_fine", 0.5, 0, "wood", ("Madeira pintada de sálvia", "Sage painted wood"), coat=0.1, detail=0.3),
-    entry("painted_navy", "paint", "#33475c", "wood_fine", 0.5, 0, "wood", ("Madeira pintada de azul", "Navy painted wood"), coat=0.1, detail=0.3),
+    entry("painted_white", "paint", "#e9e7e0", "wood_fine", 0.5, 0, "wood", ("Madeira pintada de branco", "White painted wood"), coat=0.1, detail=0.12, normal=0.3), entry("painted_sage", "paint", "#8b9c86", "wood_fine", 0.5, 0, "wood", ("Madeira pintada de sálvia", "Sage painted wood"), coat=0.1, detail=0.2, normal=0.35),
+    entry("painted_navy", "paint", "#33475c", "wood_fine", 0.5, 0, "wood", ("Madeira pintada de azul", "Navy painted wood"), coat=0.1, detail=0.2, normal=0.35),
     paint("lacquer_white", "#ecebe6", "Laca branca", "White lacquer"), paint("lacquer_graphite", "#3b4043", "Laca grafite", "Graphite lacquer"), paint("lacquer_sage", "#93a58f", "Laca sálvia", "Sage lacquer"), paint("lacquer_terracotta", "#a9593d", "Laca terracota", "Terracotta lacquer"),
     cloth("cloth_petrol", "#2f7284", "Azul petróleo", "Petrol blue"), cloth("cloth_navy", "#2b3b56", "Azul-marinho", "Navy"), cloth("cloth_mustard", "#d99b3c", "Mostarda", "Mustard"), cloth("cloth_sand", "#cbbba0", "Areia", "Sand"), cloth("cloth_graphite", "#4c5257", "Grafite", "Graphite"),
     cloth("cloth_terracotta", "#b35d3f", "Terracota", "Terracotta"), cloth("cloth_olive", "#77794f", "Oliva", "Olive"), cloth("cloth_cream", "#e6ddcb", "Creme", "Cream"), cloth("cloth_wine", "#782537", "Vinho", "Wine"), cloth("cloth_blush", "#cf9d8d", "Rosa seco", "Blush"),
@@ -58,7 +58,7 @@ materials += [
     entry("glass", "glass", "#dfeae8", None, 0.02, 0, "glass", ("Vidro incolor", "Clear glass"), alpha=0.16), entry("glass_blue", "glass", "#31566b", None, 0.02, 0, "glass", ("Vidro azulado", "Blue glass"), alpha=0.55), entry("glass_smoke", "glass", "#3d4142", None, 0.02, 0, "glass", ("Vidro fumê", "Smoked glass"), alpha=0.6),
     entry("glass_frosted", "glass", "#e7efee", None, 0.55, 0, "glass", ("Vidro jateado", "Frosted glass"), alpha=0.72), entry("glass_edge", "glass", "#6fa598", None, 0.08, 0, alpha=0.8), entry("gasket", "none", "#17191a", None, 0.85, 0),
     stone("granite_grey", "stone", "#a9a8a4", "granite", "Granito cinza", "Grey granite", 0.35), stone("granite_beige", "stone", "#c4b096", "granite", "Granito bege", "Beige granite", 0.35), stone("granite_black", "stone", "#3a3a3b", "granite", "Granito preto", "Black granite", 0.3),
-    stone("concrete_fair", "concrete", "#b3b0a8", "concrete", "Concreto aparente", "Fair-faced concrete", 0.8), stone("concrete_dark", "concrete", "#7f7e7a", "concrete", "Concreto escuro", "Dark concrete", 0.8), entry("stone", "stone", "#c2b9a8", "concrete", 0.6, 0),
+    stone("concrete_fair", "concrete", "#b3b0a8", "concrete", "Concreto aparente", "Fair-faced concrete", 0.8), stone("concrete_formed", "concrete", "#aeaaa0", "concrete", "Concreto com marcas da fôrma", "Board-marked concrete", 0.8), stone("concrete_dark", "concrete", "#7f7e7a", "concrete", "Concreto escuro", "Dark concrete", 0.8), entry("stone", "stone", "#c2b9a8", "concrete", 0.6, 0),
     entry("book", "plaster", "#6b4a3a", "cloth_linen", 0.7, 0), entry("book_teal", "plaster", "#2f8f8a", "cloth_linen", 0.62, 0), entry("book_navy", "plaster", "#24405a", "cloth_linen", 0.62, 0), entry("book_slate", "plaster", "#43505c", "cloth_linen", 0.62, 0),
     entry("book_rust", "plaster", "#c0562f", "cloth_linen", 0.62, 0), entry("book_ochre", "plaster", "#d99a35", "cloth_linen", 0.62, 0), entry("book_bone", "plaster", "#d9d2c3", "cloth_linen", 0.62, 0), entry("book_wine", "plaster", "#75283a", "cloth_linen", 0.62, 0),
     entry("label_cream", "paint", "#efe6cf", None, 0.7, 0), entry("label_gold", "foil", "#e0bb62", None, 0.5, 0.35), entry("felt", "plaster", "#2d2b29", None, 0.98, 0),
@@ -141,13 +141,16 @@ AGES = {
     "used": (_how(.26, .10, .14, 0, .02, .16, .08, .10, damp_m=.2), {}),
     "ground": (_how(.34, 0, 0, .10, .06, .15, .15, .30), dict(round=.010, chip=.006)),
 }
+EARTHEN = r"terracotta$|clay_white$|tile_old$|rammed_|cut_andesite|cut_granite|trullo_|reef_rock$"  # burnt and beaten earth and cut rock stand in the open like stone, whatever their finish is called
 RULES_ = [  # the first that fits: names, which age, how its picture is laid
+    (r"rammed_|terracotta$|clay_white$|tile_old$", "city", "hex"), (r"cut_andesite|cut_granite|trullo_|reef_rock$", "rock", "hex"), (r"brick_(fire|buff|umber)$", "brick", "plain"),
     (r"(worn|aged)_|blocks_|long_|schist|ashlar_|castle_(green|wet|ochre|grey)$|dressed_g|recess_shade|sandstone|limestone|istrian|stone_(rubble|ashlar|worn|aged)|adobe|mud_|plaster_old|vault_|brick_(venice|sand)|mortar_rough|limewash", "old", "plain"), (r"carved_|cornice_|marble_(combed|aged|washed|weathered)", "carved", "plain"),
     (r"rock|cliff_|pebble|crushed", "rock", "hex"), (r"gravel|asphalt$", "ground", "hex"), (r"cobble|paving|paver|kerb", "ground", "plain"), (r"granite|marble|travertine", "polished", "plain"),
-    (r"concrete_(fair|dark|white_smooth)$|shaft$", "city", "hex"), (r"concrete_|block_", "city", "plain"), (r"brick_(red|white|dark)", "brick", "plain"), (r"wall_render|plaster_(blue|rose)|stucco_", "render", "hex"), (r"roof_|tile_plain|shake_|straw_|fibre_grey|asia_|scales_", "roof", "plain"),
+    (r"concrete_(fair|dark|formed|white_smooth)$|shaft$", "city", "hex"), (r"concrete_|block_", "city", "plain"), (r"brick_(red|white|dark)", "brick", "plain"), (r"wall_render|plaster_(blue|rose)|stucco_", "render", "hex"), (r"roof_|tile_plain|shake_|straw_|fibre_grey|asia_|scales_", "roof", "plain"),
 ]
 SCANNED = [  # photographs in true colours (tools/scans.json) in place of drawn or bleached pictures; each material keeps its own colour
-    (r"concrete_(fair|dark)$|shaft$", "scan_concrete_fair", .02), (r"kerb$", "scan_grain", .5), (r"sandstone(_light|_red)?$|limestone(_grey)?$", "scan_stone_fine", .3), (r"wall_render|limewash$|plaster_(old|blue|rose)$|vault_plaster", "scan_render", .3), (r"aged_", "scan_dressed", .2),
+    (r"terracotta$|clay_white$|tile_old$|rammed_|cut_andesite$", "scan_stone_fine", .5),
+    (r"concrete_formed$", "scan_concrete_fair", .02), (r"concrete_(fair|dark)$|shaft$", "scan_render", .3), (r"kerb$", "scan_grain", .5), (r"sandstone(_light|_red)?$|limestone(_grey)?$", "scan_stone_fine", .3), (r"wall_render|limewash$|plaster_(old|blue|rose)$|vault_plaster", "scan_render", .3), (r"aged_", "scan_dressed", .2),
     (r"brick_red$", "scan_brick_red", 0), (r"brick_dark$", "scan_brick_dark", 0), (r"brick_white$", "scan_brick_white", 0), (r"rock(_grey|_dark|_ochre|_red|_pale|_brown)?$", "scan_rock", .4), (r"stone_rubble$", "scan_rubble", .08), (r"stone_ashlar$", "scan_ashlar", 0), (r"cobble$", "scan_cobble", .3), (r"gravel$", "scan_gravel", .6),
 ]
 import re as _re
@@ -174,7 +177,7 @@ for m in materials:
         m["weather"], m["wear"] = AGES["painted" if m["finish"] == "emulsion" else "used"][0], m.get("wear") or AGES["painted" if m["finish"] == "emulsion" else "used"][1]
         m.setdefault("surface", {"kind": "plain"}), m.setdefault("own", "#bcbcbc")
         continue
-    if m["finish"] not in ("stone", "concrete", "brick", "stucco", "roofing", "slate"):
+    if m["finish"] not in ("stone", "concrete", "brick", "stucco", "roofing", "slate") and not _re.match(EARTHEN, m["name"]):
         continue
     for rule, age, laid in RULES_:
         if _re.match(rule, m["name"]):

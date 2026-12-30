@@ -196,6 +196,12 @@ void weather_layer(sampler2D chance_map_, vec3 p, vec3 n, vec4 wear, vec4 how1, 
 	shade *= mix(1.0, 0.62 + 0.38 * open, 0.85);
 }
 
+// Under a roof no rain falls: runs, damp, moss, lichen and washed tops stay away, soot keeps to the corners, wear stays. exposed: 1 in the open, 0 under a roof.
+void s_shelter(float exposed, inout vec4 how1, inout vec4 how2) {
+	how1 *= vec4(mix(0.12, 1.0, exposed), exposed, exposed, exposed);
+	how2 *= vec4(exposed, mix(0.6, 1.0, exposed), exposed, mix(0.45, 1.0, exposed));
+}
+
 // A coat over what lies beneath (render, limewash, paint): it holds in the lee and comes off at edges, at the foot and in patches. thick: how high its broken rim stands. Gives how much of it is left.
 float coat_left(sampler2D chance_map_, vec3 p, vec3 n, vec4 wear, float keep, float patch_m, out vec2 rim) {
 	float broad = 0.60 * s_chance(chance_map_, p, n, 0.21 / patch_m, 1.0, vec2(0.0)).g + 0.27 * s_chance(chance_map_, p, n, 0.93 / patch_m, 1.0, vec2(0.21)).g;

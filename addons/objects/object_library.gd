@@ -91,6 +91,7 @@ var _textures: Dictionary[String, Texture2D] = {}
 var _wears: Dictionary[StringName, ObjectFinisher.Wear] = {}
 ## How many triangles each object may have near, medium and far: index.json.
 var _most: Dictionary[StringName, Array] = {}
+var _sheltered: Dictionary[StringName, bool] = {}
 
 
 ## `objects_folder`: where materials.json, textures/ and objects/<group>/<id>.json are.
@@ -111,6 +112,8 @@ func _init(objects_folder: String = "res://objects") -> void:
 		for o: Dictionary in all:
 			if o.has("most"):
 				_most[StringName(str(o["id"]))] = o["most"]
+			if o.get("sheltered", false):
+				_sheltered[StringName(str(o["id"]))] = true
 	var root: String = folder.path_join("objects")
 	for group: String in DirAccess.get_directories_at(root):
 		for file: String in DirAccess.get_files_at(root.path_join(group)):
@@ -405,6 +408,11 @@ func _hand_over(buckets: Array[ObjectMesher.Bucket], place: Transform3D, moving:
 ## What materials.json says of a material. A name may carry a colour of its own: "oak#7a5230" is oak in another colour, same textures.
 func entry(name: StringName) -> Dictionary:
 	return _entries.get(StringName(String(name).get_slice("#", 0)), {})
+
+
+## Whether an object stands under a roof as it comes: rain and moss do not reach it.
+func is_sheltered(id: StringName) -> bool:
+	return _sheltered.has(id)
 
 
 func has_material(name: StringName) -> bool:

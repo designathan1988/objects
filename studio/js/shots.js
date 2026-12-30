@@ -7,7 +7,7 @@ import { World } from './world.js';
 
 const ROOT = new URL('../../', import.meta.url), json = async path => (await fetch(new URL(path, ROOT))).json();
 const stage = new Stage(document.getElementById('view'), { headless: true }); await stage.load();
-const materials = new Materials(await json('objects/materials.json'), new URL('objects/', ROOT)); await materials.first; const library = new Library(materials, await json('objects/index.json'), ROOT), used = [];
+const materials = new Materials(await json('objects/materials.json'), new URL('objects/', ROOT)); materials.even = 2; await materials.first; const library = new Library(materials, await json('objects/index.json'), ROOT), used = [];
 const clear = () => { while (used.length) { const v = used.pop(); if (v.release) v.release(); else v.removeFromParent() } };
 async function place(id, values = {}, { seed = 1, x = 0, y = 0, z = 0, turn = 0, open = {}, on = false, path = null, level = 0, bites = [] } = {}) {
   const recipe = await library.recipe(id), v = new ObjectView(library); v.level = level; v.shares = { ...open }; v.on = on; v.bites = bites; v.setup(recipe, { ...defaults(recipe), ...values }, seed, path); v.group.position.set(x, y, z); v.group.rotation.y = turn * Math.PI / 180; stage.scene.add(v.group); used.push(v); return v;

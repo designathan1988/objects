@@ -138,6 +138,7 @@ func _made(level: int) -> _Level:
 		var x: MultiMeshInstance3D = MultiMeshInstance3D.new()
 		x.multimesh = many
 		x.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if level < 2 or far_shadows else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		x.set_instance_shader_parameter(&"exposed", 0.0 if library.is_sheltered(_recipe.id) else 1.0)
 		add_child(x, false, Node.INTERNAL_MODE_BACK)
 		l.shown.append(x)
 	return l

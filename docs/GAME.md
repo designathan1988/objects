@@ -75,6 +75,8 @@ Every key the game already reads is as it was. A material without the new ones i
 
 The shader's functions stand in `addons/objects/shaders/surface.gdshaderinc`, without a uniform of their own, so that they can be called from the game's one material; `textures/chance.png` is the only picture they need besides the material's. They are a hex tiling after Mikkelsen (JCGT 2022; his code is MIT) and noise read from that picture.
 
+Weather belongs to the place, not to the material: `exposed` (an instance uniform, 1 in the open, 0 under a roof) takes rain, damp, moss and lichen away, and leaves wear and a little soot. `sheltered: true` in `objects/index.json` says how a thing usually stands; the game knows better for each one it places.
+
 ## Open
 
 - Nothing here has run on Direct3D 12 or on a graphics card: this machine draws through SwiftShader. The game's own bench is the judge of its cost.
