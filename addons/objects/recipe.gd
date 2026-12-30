@@ -205,6 +205,7 @@ class _Plan extends RefCounted:
 	var slot_n: int
 	var once: Array[_Let] = []
 	var each: Array[_Let] = []
+	var lent: Array[int] = [] # places of the recipe's own names that a part gives another meaning: every copy finds the recipe's again
 	var when: ObjectFormula.Sums = null
 	var row: PackedFloat64Array = PackedFloat64Array()
 	var still: ObjectFormula.Sums = null
@@ -462,8 +463,13 @@ func _copies(plan: _Plan, numbers: Array[float], settled: Settled, chance: Objec
 		_work_let(l, numbers, chance)
 	var row: PackedFloat64Array = PackedFloat64Array()
 	var last: Form = null
+	var kept: Array[float] = []
+	for at: int in plan.lent:
+		kept.append(numbers[at])
 	for i: int in count:
 		numbers[plan.slot_i] = float(i)
+		for k: int in plan.lent.size():
+			numbers[plan.lent[k]] = kept[k]
 		for l: _Let in plan.each:
 			_work_let(l, numbers, chance)
 		if plan.when != null:
@@ -602,8 +608,11 @@ static func _plan(k: int, d: Dictionary, base: Array[String]) -> _Plan:
 	var once: Array = []
 	var each: Array = []
 	for l: Dictionary in _list(d, "let"):
-		if _moves(ObjectFormula.read(l["is"]), moving):
-			moving.append(_word(l, "id"))
+		var name: String = _word(l, "id")
+		if base.has(name) and not plan.lent.has(base.find(name)):
+			plan.lent.append(base.find(name))
+		if base.has(name) or _moves(ObjectFormula.read(l["is"]), moving):
+			moving.append(name)
 			each.append(l)
 		else:
 			once.append(l)

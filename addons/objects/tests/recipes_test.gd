@@ -17,6 +17,7 @@ func _init(report: Report, library: ObjectLibrary) -> void:
 
 
 func run(ids: Array[StringName]) -> void:
+	_lent()
 	var built: int = 0
 	var variants: int = 0
 	for id: StringName in ids:
@@ -49,6 +50,17 @@ static func _extremes(recipe: ObjectRecipe) -> Array[Dictionary]:
 			if option != str(p.fallback):
 				out.append({p.id: option} as Dictionary[StringName, Variant])
 	return out
+
+
+## A part may give a name of the recipe another meaning: every copy starts from the recipe's again.
+func _lent() -> void:
+	var recipe: ObjectRecipe = ObjectRecipe.new({"id": "lent", "name": {"pt": "", "en": ""}, "group": "build.walls", "place": "floor", "box": [1, 1, 1], "params": [], "let": [{"id": "a", "is": "1"}],
+		"parts": [{"shape": "box", "size": [1, 1, 1], "at": ["b", 0, 0], "material": "oak", "levels": [0, 2], "count": 3, "let": [{"id": "b", "is": "a + i"}, {"id": "a", "is": "5 * i"}]}]})
+	var at: PackedFloat64Array = PackedFloat64Array()
+	for p: ObjectRecipe.Part in recipe.build():
+		at = at + PackedFloat64Array([p.at[0]])
+	if at != PackedFloat64Array([1.0, 2.0, 3.0]):
+		_report.wrong("a name of the recipe lent to a part is not given back: %s" % at)
 
 
 func _build(recipe: ObjectRecipe, values: Dictionary[StringName, Variant], whole: bool) -> bool:
