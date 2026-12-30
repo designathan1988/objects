@@ -1072,8 +1072,8 @@ class Finisher::Work {
           creases(g);
           g.least = thin;
         }
-        const double great = std::clamp(j.size / 4.5, 1.0, 3.2);  // what breaks off a great body is greater: here a third of its edges is gone, there they stand
         const double across = std::min({j.hi[0] - j.lo[0], j.hi[1] - j.lo[1], j.hi[2] - j.lo[2]}), slight = std::clamp(across / 0.8, 0.25, 1.0);  // a thin body loses little pieces
+        const double great = std::clamp(std::min(j.size / 4.5, across / 1.5), 1.0, 3.2);  // what breaks off a great body is greater: here a third of its edges is gone, there they stand
         round_off(g, {g.wide, j.wear.chip * great * slight, 1.1 / great, old});
         if (static_cast<double>(g.T.size()) - before <= room) break;
         static_cast<Shape_&>(g) = whole;  // too much: coarser, and at last as it was

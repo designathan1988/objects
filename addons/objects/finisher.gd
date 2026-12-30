@@ -943,9 +943,10 @@ func _take_edges(by: Array[_Job], buckets: Array[ObjectMesher.Bucket], room: flo
 				_split(g, coarse * maxf(maxf(0.45 if _level > 0 else 0.10, minf(0.5, j.size / 40.0)), run * 8.0 / (room * 0.5)), only, 8, before + room * 0.3)
 				_creases(g)
 			g.least = thin
-			var great: float = clampf(j.size / 4.5, 1.0, 3.2) # what breaks off a great body is greater: here a third of its edges is gone, there they stand
-			var across: Vector3 = j.hi - j.lo
-			var slight: float = clampf(minf(across.x, minf(across.y, across.z)) / 0.8, 0.25, 1.0) # a thin body loses little pieces
+			var box: Vector3 = j.hi - j.lo
+			var across: float = minf(box.x, minf(box.y, box.z))
+			var slight: float = clampf(across / 0.8, 0.25, 1.0) # a thin body loses little pieces
+			var great: float = clampf(minf(j.size / 4.5, across / 1.5), 1.0, 3.2) # what breaks off a great body is greater: here a third of its edges is gone, there they stand
 			_round_off(g, j.wear.chip * great * slight, 1.1 / great, old)
 			if g.triangles() - before <= room:
 				break
