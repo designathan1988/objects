@@ -1,0 +1,62 @@
+{
+ "id": "capsule",
+ "name": {"pt": "Módulo habitacional encaixado", "en": "Room capsule"},
+ "group": "build.facade",
+ "place": "facade",
+ "source": "Market sizes: a room of 2.3 by 3.8 by 2.1 m welded in light steel, one round window of 1.30 m, hung by four bolts on a core, 10 to 30 cm from the next",
+ "box": ["w", "h", "d"],
+ "mount": 0.6,
+ "over": 0.12,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 2.2, "max": 3.6, "step": 0.001, "default": 2.5, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 2.3, "max": 3.2, "step": 0.001, "default": 2.5, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Avanço", "en": "Projection"}, "type": "length", "unit": "m", "min": 3.0, "max": 6, "step": 0.001, "default": 4.0, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "rw", "name": {"pt": "Diâmetro da janela", "en": "Diameter of the window"}, "type": "length", "unit": "m", "min": 0.8, "max": 1.8, "step": 0.05, "default": 1.3},
+  {"id": "window", "name": {"pt": "Janela", "en": "Window"}, "type": "choice", "default": "round", "options": [{"id": "round", "name": {"pt": "Redonda", "en": "Round"}}, {"id": "square", "name": {"pt": "Quadrada, cantos redondos", "en": "Square, rounded corners"}}]},
+  {"id": "blind", "name": {"pt": "Persiana em leque", "en": "Fan blind"}, "type": "switch", "default": false},
+  {"id": "shell", "name": {"pt": "Casca", "en": "Shell"}, "type": "material", "kinds": ["metal", "paint", "plastic"], "default": "alu_white"},
+  {"id": "inside", "name": {"pt": "Interior", "en": "Inside"}, "type": "material", "kinds": ["wood", "paint", "plastic", "laminate"], "default": "plastic_white"},
+  {"id": "lit", "name": {"pt": "Luz acesa", "en": "Light on"}, "type": "switch", "default": true}
+ ],
+ "let": [
+  {"id": "r_", "is": "min(rw, min(w - 0.5, h - 0.7)) / 2"},
+  {"id": "yw", "is": "h * 0.52"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": ["d - 0.06"], "points": [["-w / 2 + 0", "0", 0.09], ["w / 2 - 0", "0", 0.09], ["w / 2 - 0", "h - 0", 0.09], ["-w / 2 + 0", "h - 0", 0.09]], "at": [0, 0, -0.03], "holes": [[["-w / 2 + 0.09", "0.09", 0.05], ["w / 2 - 0.09", "0.09", 0.05], ["w / 2 - 0.09", "h - 0.09", 0.05], ["-w / 2 + 0.09", "h - 0.09", 0.05]]], "round": 0.012, "material": "shell", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.07], "points": [["-w / 2 + 0.012", "0.012", 0.08], ["w / 2 - 0.012", "0.012", 0.08], ["w / 2 - 0.012", "h - 0.012", 0.08], ["-w / 2 + 0.012", "h - 0.012", 0.08]], "at": [0, 0, "d / 2 - 0.045"], "holes": [[["r_ * 1", "yw + r_ * 0"], ["r_ * 0.9749", "yw + r_ * 0.2225"], ["r_ * 0.901", "yw + r_ * 0.4339"], ["r_ * 0.7818", "yw + r_ * 0.6235"], ["r_ * 0.6235", "yw + r_ * 0.7818"], ["r_ * 0.4339", "yw + r_ * 0.901"], ["r_ * 0.2225", "yw + r_ * 0.9749"], ["r_ * 0", "yw + r_ * 1"], ["r_ * -0.2225", "yw + r_ * 0.9749"], ["r_ * -0.4339", "yw + r_ * 0.901"], ["r_ * -0.6235", "yw + r_ * 0.7818"], ["r_ * -0.7818", "yw + r_ * 0.6235"], ["r_ * -0.901", "yw + r_ * 0.4339"], ["r_ * -0.9749", "yw + r_ * 0.2225"], ["r_ * -1", "yw + r_ * 0"], ["r_ * -0.9749", "yw + r_ * -0.2225"], ["r_ * -0.901", "yw + r_ * -0.4339"], ["r_ * -0.7818", "yw + r_ * -0.6235"], ["r_ * -0.6235", "yw + r_ * -0.7818"], ["r_ * -0.4339", "yw + r_ * -0.901"], ["r_ * -0.2225", "yw + r_ * -0.9749"], ["r_ * -0", "yw + r_ * -1"], ["r_ * 0.2225", "yw + r_ * -0.9749"], ["r_ * 0.4339", "yw + r_ * -0.901"], ["r_ * 0.6235", "yw + r_ * -0.7818"], ["r_ * 0.7818", "yw + r_ * -0.6235"], ["r_ * 0.901", "yw + r_ * -0.4339"], ["r_ * 0.9749", "yw + r_ * -0.2225"]]], "when": "window == 0", "round": 0.01, "material": "shell", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.07], "points": [["-w / 2 + 0.012", "0.012", 0.08], ["w / 2 - 0.012", "0.012", 0.08], ["w / 2 - 0.012", "h - 0.012", 0.08], ["-w / 2 + 0.012", "h - 0.012", 0.08]], "at": [0, 0, "d / 2 - 0.045"], "holes": [[["-r_", "yw - r_", 0.16], ["r_", "yw - r_", 0.16], ["r_", "yw + r_", 0.16], ["-r_", "yw + r_", 0.16]]], "when": "window == 1", "round": 0.01, "material": "shell", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.16", "h - 0.16", 0.05], "at": [0, 0.08, "-d / 2 + 0.03"], "material": "inside", "levels": [0, 2]},
+  {"shape": "tube", "points": [[-0.004, -0.02], [0.008, -0.012], [0.008, 0.012], [-0.004, 0.02]], "path": [["-w / 2 + 0.09", 0, 0], ["w / 2 - 0.09", 0, 0], ["w / 2", 0.09, 0], ["w / 2", "h - 0.09", 0], ["w / 2 - 0.09", "h", 0], ["-w / 2 + 0.09", "h", 0], ["-w / 2", "h - 0.09", 0], ["-w / 2", 0.09, 0], ["-w / 2 + 0.09", 0, 0]], "at": [0, 0, "-d / 2 + 0.5 + (d - 1.0) * i / 2"], "count": 3, "material": "shell", "levels": [0, 1]},
+  {"shape": "box", "size": [0.22, 0.2, 0.16], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - 0.35)", "i < 2 ? -0.10 : h - 0.10", "-d / 2 + 0.08"], "count": 4, "round": 0.01, "material": "graphite", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["r_ - 0.03", 0], ["r_ + 0.05", 0], ["r_ + 0.06", 0.012], ["r_ + 0.05", 0.03], ["r_ - 0.01", 0.034], ["r_ - 0.03", 0.02], ["r_ - 0.03", 0]], "at": [0, "yw", "d / 2 - 0.02"], "turn": [90, 0, 0], "around": 36, "material": "graphite", "levels": [0, 2], "when": "window == 0"},
+  {"shape": "cyl", "size": ["r_ - 0.02", 0.012, "r_ - 0.02"], "at": [0, "yw - 0.006", "d / 2 - 0.035"], "turn": [90, 0, 0], "material": "glass", "levels": [0, 2], "when": "window == 0"},
+  {"shape": "cyl", "size": [0.009, 0.01, 0.009], "at": ["(r_ + 0.03) * sin(i * 30)", "yw + (r_ + 0.03) * cos(i * 30) - 0.005", "d / 2 + 0.013"], "count": 12, "turn": [90, 0, 0], "material": "steel_satin", "levels": [0, 0], "when": "window == 0"},
+  {"shape": "prism", "size": [0.035], "points": [["-r_ - 0.05", "yw - r_ - 0.05", 0.2], ["r_ + 0.05", "yw - r_ - 0.05", 0.2], ["r_ + 0.05", "yw + r_ + 0.05", 0.2], ["-r_ - 0.05", "yw + r_ + 0.05", 0.2]], "at": [0, 0, "d / 2 - 0.004"], "holes": [[["-r_ + 0.03", "yw - r_ + 0.03", 0.13], ["r_ - 0.03", "yw - r_ + 0.03", 0.13], ["r_ - 0.03", "yw + r_ - 0.03", 0.13], ["-r_ + 0.03", "yw + r_ - 0.03", 0.13]]], "round": 0.004, "material": "graphite", "levels": [0, 2], "when": "window == 1"},
+  {"shape": "prism", "size": [0.012], "points": [["-r_", "yw - r_", 0.15], ["r_", "yw - r_", 0.15], ["r_", "yw + r_", 0.15], ["-r_", "yw + r_", 0.15]], "at": [0, 0, "d / 2 - 0.04"], "material": "glass", "levels": [0, 2], "when": "window == 1"},
+  {"shape": "prism", "size": [0.004], "points": [["0", "0.0"], ["(r_ - 0.05) * 0.1305", "(r_ - 0.05) * 0.9914"], ["(r_ - 0.05) * 0", "(r_ - 0.05) * 1"], ["(r_ - 0.05) * -0.1305", "(r_ - 0.05) * 0.9914"]], "at": [0, "yw", "d / 2 - 0.09"], "count": 24, "turn": ["(i % 2 == 0 ? 5 : -5)", 0, "i * 15"], "material": "paper_white", "levels": [0, 1], "when": "blind"},
+  {"shape": "cyl", "size": [0.05, 0.02, 0.05], "at": [0, "yw - 0.01", "d / 2 - 0.085"], "turn": [90, 0, 0], "material": "graphite", "levels": [0, 1], "when": "blind"},
+  {"shape": "box", "size": ["w - 0.18", 0.03, "d - 0.14"], "at": [0, 0.09, -0.02], "material": "mat_grey", "levels": [0, 2]},
+  {"shape": "box", "size": [0.012, "h - 0.22", "d - 0.2"], "at": ["(i == 0 ? -1 : 1) * (w / 2 - 0.098)", 0.11, -0.03], "count": 2, "material": "inside", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.2", 0.012, "d - 0.2"], "at": [0, "h - 0.105", -0.03], "material": "inside", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.2", 0.38, 0.95], "at": [0, 0.12, "d / 2 - 0.6"], "round": 0.02, "material": "inside", "levels": [0, 1]},
+  {"shape": "box", "size": ["w - 0.22", 0.14, 0.92], "at": [0, 0.5, "d / 2 - 0.6"], "round": 0.05, "material": "cotton_white", "levels": [0, 1]},
+  {"shape": "puff", "size": [0.6, 0.12, 0.38], "at": ["-w / 2 + 0.45", 0.62, "d / 2 - 0.6"], "material": "cotton_white", "levels": [0, 1]},
+  {"shape": "box", "size": ["w * 0.55", 0.05, 0.94], "at": ["w * 0.18", 0.62, "d / 2 - 0.6"], "round": 0.02, "material": "cloth_red", "levels": [0, 1]},
+  {"shape": "box", "size": [0.45, "h - 0.24", "d - 2.3"], "at": ["w / 2 - 0.33", 0.12, "-0.15"], "round": 0.012, "material": "inside", "levels": [0, 1]},
+  {"shape": "box", "size": [0.012, 0.42, "(d - 2.3) / 3 - 0.02"], "at": ["w / 2 - 0.56", "0.2 + 0.47 * floor(i / 3)", "-0.15 + (d - 2.3) * ((i % 3) - 1) / 3"], "count": 12, "round": 0.006, "material": "shell", "levels": [0, 0]},
+  {"shape": "box", "size": [0.5, 0.03, "(d - 2.3) * 0.6"], "at": ["w / 2 - 0.8", 0.84, "-0.15"], "round": 0.006, "material": "graphite", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.09, 0.012, 0.09], "at": ["w / 2 - 0.562", "h - 0.52", "-0.15"], "turn": [0, 0, 90], "material": "screen_mist", "levels": [0, 0]},
+  {"shape": "box", "size": ["1.05", "h - 0.24", 1.05], "at": ["-w / 2 + 0.63", 0.12, "-d / 2 + 0.58"], "round": 0.1, "material": "shell", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.12, 0.01, 0.12], "at": [0, "h - 0.115", 0.1], "when": "lit", "material": "lamp_strip", "levels": [0, 1]}
+ ],
+ "lights": [
+  {"at": [0, "h - 0.25", 0.1], "lumens": 900, "kelvin": 3000, "when": "lit"}
+ ],
+ "anchors": [
+  {"id": "bed", "kind": "lie", "at": [0, 0.66, "d / 2 - 0.6"], "face": 0}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área interna", "en": "Floor inside"}, "is": "(w - 0.2) * (d - 0.2)", "unit": "m2"}
+ ]
+}

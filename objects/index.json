@@ -1999,6 +1999,23 @@
    "aloft": true
   },
   {
+   "id": "capsule",
+   "name": {
+    "pt": "Módulo habitacional encaixado",
+    "en": "Room capsule"
+   },
+   "group": "build.facade",
+   "place": "facade",
+   "path": "objects/objects/build/capsule.json",
+   "picture": "objects/pictures/capsule.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "aloft": true
+  },
+  {
    "id": "clock",
    "name": {
     "pt": "Relógio de fachada",
@@ -2288,6 +2305,23 @@
    "aloft": true
   },
   {
+   "id": "kinetic_skin",
+   "name": {
+    "pt": "Pele de fachada que abre e fecha",
+    "en": "Facade that opens and closes"
+   },
+   "group": "build.facade",
+   "place": "facade",
+   "path": "objects/objects/build/kinetic_skin.json",
+   "picture": "objects/pictures/kinetic_skin.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "aloft": true
+  },
+  {
    "id": "loggia",
    "name": {
     "pt": "Sacada recuada",
@@ -2322,6 +2356,40 @@
    "aloft": true
   },
   {
+   "id": "media_facade",
+   "name": {
+    "pt": "Fachada de LED",
+    "en": "Media facade"
+   },
+   "group": "build.facade",
+   "place": "facade",
+   "path": "objects/objects/build/media_facade.json",
+   "picture": "objects/pictures/media_facade.png",
+   "most": [
+    24000,
+    6000,
+    2400
+   ],
+   "aloft": true
+  },
+  {
+   "id": "neon_sign",
+   "name": {
+    "pt": "Letreiro de neon",
+    "en": "Neon sign"
+   },
+   "group": "build.facade",
+   "place": "facade",
+   "path": "objects/objects/build/neon_sign.json",
+   "picture": "objects/pictures/neon_sign.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "aloft": true
+  },
+  {
    "id": "niche_statue",
    "name": {
     "pt": "Nicho com estátua",
@@ -2335,6 +2403,23 @@
     66000,
     12500,
     2300
+   ],
+   "aloft": true
+  },
+  {
+   "id": "panel_facade",
+   "name": {
+    "pt": "Fachada de painéis facetados, repetidos por regra",
+    "en": "Facade of metal panels"
+   },
+   "group": "build.facade",
+   "place": "facade",
+   "path": "objects/objects/build/panel_facade.json",
+   "picture": "objects/pictures/panel_facade.png",
+   "most": [
+    24000,
+    8000,
+    2400
    ],
    "aloft": true
   },

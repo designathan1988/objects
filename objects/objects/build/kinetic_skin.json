@@ -1,0 +1,61 @@
+{
+ "id": "kinetic_skin",
+ "name": {"pt": "Pele de fachada que abre e fecha", "en": "Facade that opens and closes"},
+ "group": "build.facade",
+ "place": "facade",
+ "source": "Market sizes: units of 1 to 4 m on a frame 0.5 to 2 m before the glass; in the sun they close, in the shade they fold away",
+ "box": ["w", "h", "d"],
+ "mount": 0.2,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1.2, "max": 24, "step": 0.001, "default": 6, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 1.2, "max": 18, "step": 0.001, "default": 4.5, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "d", "name": {"pt": "Avanço", "en": "Projection"}, "type": "length", "unit": "m", "min": 0.35, "max": 1.6, "step": 0.001, "default": 0.6, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "style", "name": {"pt": "Sistema", "en": "System"}, "type": "choice", "default": "star", "options": [{"id": "star", "name": {"pt": "Pirâmides que se abrem", "en": "Pyramids that open"}}, {"id": "iris", "name": {"pt": "Íris de lâminas", "en": "Iris of thin leaves"}}]},
+  {"id": "size", "name": {"pt": "Lado do módulo", "en": "Side of a unit"}, "type": "length", "unit": "m", "min": 0.8, "max": 4, "step": 0.05, "default": 1.5},
+  {"id": "metal", "name": {"pt": "Estrutura", "en": "Frame"}, "type": "material", "kinds": ["metal", "paint"], "default": "alu_white"},
+  {"id": "leaf", "name": {"pt": "Folhas", "en": "Leaves"}, "type": "material", "kinds": ["metal", "paint", "plastic"], "default": "brass"},
+  {"id": "glass", "name": {"pt": "Vidro", "en": "Glass"}, "type": "material", "kinds": ["glass"], "default": "glass_blue"}
+ ],
+ "let": [
+  {"id": "big", "is": "max(1, sqrt(w * h / (size * size * 50)))"},
+  {"id": "nx", "is": "max(1, round(w / (size * big)))"},
+  {"id": "ny", "is": "max(1, round(h / (size * big)))"},
+  {"id": "nu", "is": "nx * ny"},
+  {"id": "sx", "is": "(w) / nx"},
+  {"id": "sy", "is": "h / ny"},
+  {"id": "a_", "is": "sx / 2 - 0.035"},
+  {"id": "b_", "is": "sy / 2 - 0.035"},
+  {"id": "ht", "is": "min(max(a_, b_) * 0.49, d - 0.2)"},
+  {"id": "zf", "is": "d / 2 - 0.08 - (style == 0 ? ht : 0.0)"},
+  {"id": "ri", "is": "min(a_, b_) * 0.76"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", "h", 0.02], "at": [0, 0, "-d / 2 + 0.02"], "material": "glass", "levels": [0, 2]},
+  {"shape": "box", "size": [0.05, "h", 0.06], "at": ["-w / 2 + 0.025 + (w - 0.05) * i / nx", 0, "-d / 2 + 0.03"], "count": "nx + 1", "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.05, 0.06], "at": [0, "(h - 0.05) * i / ny", "-d / 2 + 0.03"], "count": "ny + 1", "material": "metal", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.03, "zf + d / 2 - 0.02", 0.03], "at": ["-w / 2 + 0.05 + (w - 0.1) * (i % (nx + 1)) / nx", "0.05 + (h - 0.1) * floor(i / (nx + 1)) / ny - (zf + d / 2 - 0.02) / 2", "(zf - d / 2 + 0.02) / 2"], "count": "(nx + 1) * (ny + 1)", "turn": [90, 0, 0], "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": [0.07, "h", 0.07], "at": ["-w / 2 + 0.035 + (w - 0.07) * i / nx", 0, "zf"], "count": "nx + 1", "round": 0.008, "material": "metal", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.07, 0.07], "at": [0, "(h - 0.07) * i / ny", "zf - 0.002"], "count": "ny + 1", "round": 0.008, "material": "metal", "levels": [0, 2]},
+  {"shape": "prism", "let": [{"id": "q", "is": "i % 4"}], "size": [0.012], "points": [["1 * ((q % 2 == 0 ? a_ : b_) - 0.012)", 0], ["0", "sqrt((q % 2 == 0 ? b_ * b_ : a_ * a_) + ht * ht) - 0.02"], ["0", 0]], "at": ["-w / 2 + sx * (floor(i / 4) % nx + 0.5) + (q == 1 ? a_ : q == 3 ? -a_ : 0)", "sy * (floor(i / 4 / nx) + 0.5) + (q == 0 ? -b_ : q == 2 ? b_ : 0)", "zf + 0.045"], "count": "4 * nu", "turn": ["atan2(ht, q % 2 == 0 ? b_ : a_)", 0, "q * 90"], "moves": "leaves", "round": 0.002, "material": "leaf", "levels": [0, 2], "when": "style == 0"},
+  {"shape": "prism", "let": [{"id": "q", "is": "i % 4"}], "size": [0.012], "points": [["0", 0], ["0", "sqrt((q % 2 == 0 ? b_ * b_ : a_ * a_) + ht * ht) - 0.02"], ["-1 * ((q % 2 == 0 ? a_ : b_) - 0.012)", 0]], "at": ["-w / 2 + sx * (floor(i / 4) % nx + 0.5) + (q == 1 ? a_ : q == 3 ? -a_ : 0)", "sy * (floor(i / 4 / nx) + 0.5) + (q == 0 ? -b_ : q == 2 ? b_ : 0)", "zf + 0.045"], "count": "4 * nu", "turn": ["atan2(ht, q % 2 == 0 ? b_ : a_)", 0, "q * 90"], "moves": "leaves", "round": 0.002, "material": "leaf", "levels": [0, 2], "when": "style == 0"},
+  {"shape": "tube", "let": [{"id": "q", "is": "i % 4"}], "path": [["-(q % 2 == 0 ? a_ : b_) + 0.02", 0, 0], ["(q % 2 == 0 ? a_ : b_) - 0.02", 0, 0]], "at": ["-w / 2 + sx * (floor(i / 4) % nx + 0.5) + (q == 1 ? a_ : q == 3 ? -a_ : 0)", "sy * (floor(i / 4 / nx) + 0.5) + (q == 0 ? -b_ : q == 2 ? b_ : 0)", "zf + 0.045"], "radius": 0.016, "count": "4 * nu", "turn": [0, 0, "q * 90"], "material": "metal", "levels": [0, 1], "when": "style == 0"},
+  {"shape": "ball", "size": [0.035], "at": ["-w / 2 + sx * (i % nx + 0.5)", "sy * (floor(i / nx) + 0.5)", "zf + 0.045 + ht"], "count": "nu", "material": "metal", "levels": [0, 1], "when": "style == 0"},
+  {"shape": "tube", "path": [[0, 0, "zf + 0.045 + ht"], [0, 0, "-d / 2 + 0.05"]], "at": ["-w / 2 + sx * (i % nx + 0.5)", "sy * (floor(i / nx) + 0.5)", 0], "radius": 0.012, "count": "nu", "material": "steel_satin", "levels": [0, 1], "when": "style == 0"},
+  {"shape": "box", "size": ["w - 0.05", "h - 0.05", 0.02], "at": [0, 0.025, "zf + 0.01"], "material": "leaf", "levels": [2, 2], "when": "style == 1"},
+  {"shape": "prism", "size": [0.03], "points": [["1 * a_", "1 * b_"], [0, "1 * b_"], ["1 * ri * 0", "1 * ri * 1"], ["1 * ri * 0.1736", "1 * ri * 0.9848"], ["1 * ri * 0.342", "1 * ri * 0.9397"], ["1 * ri * 0.5", "1 * ri * 0.866"], ["1 * ri * 0.6428", "1 * ri * 0.766"], ["1 * ri * 0.766", "1 * ri * 0.6428"], ["1 * ri * 0.866", "1 * ri * 0.5"], ["1 * ri * 0.9397", "1 * ri * 0.342"], ["1 * ri * 0.9848", "1 * ri * 0.1736"], ["1 * ri * 1", "1 * ri * 0"], ["1 * a_", 0]], "at": ["-w / 2 + sx * (i % nx + 0.5)", "sy * (floor(i / nx) + 0.5)", "zf + 0.02"], "count": "nu", "material": "metal", "levels": [0, 1], "when": "style == 1"},
+  {"shape": "prism", "size": [0.03], "points": [["1 * a_", 0], ["1 * ri * 1", "-1 * ri * 0"], ["1 * ri * 0.9848", "-1 * ri * 0.1736"], ["1 * ri * 0.9397", "-1 * ri * 0.342"], ["1 * ri * 0.866", "-1 * ri * 0.5"], ["1 * ri * 0.766", "-1 * ri * 0.6428"], ["1 * ri * 0.6428", "-1 * ri * 0.766"], ["1 * ri * 0.5", "-1 * ri * 0.866"], ["1 * ri * 0.342", "-1 * ri * 0.9397"], ["1 * ri * 0.1736", "-1 * ri * 0.9848"], ["1 * ri * 0", "-1 * ri * 1"], [0, "-1 * b_"], ["1 * a_", "-1 * b_"]], "at": ["-w / 2 + sx * (i % nx + 0.5)", "sy * (floor(i / nx) + 0.5)", "zf + 0.02"], "count": "nu", "material": "metal", "levels": [0, 1], "when": "style == 1"},
+  {"shape": "prism", "size": [0.03], "points": [["-1 * a_", 0], ["-1 * ri * 1", "1 * ri * 0"], ["-1 * ri * 0.9848", "1 * ri * 0.1736"], ["-1 * ri * 0.9397", "1 * ri * 0.342"], ["-1 * ri * 0.866", "1 * ri * 0.5"], ["-1 * ri * 0.766", "1 * ri * 0.6428"], ["-1 * ri * 0.6428", "1 * ri * 0.766"], ["-1 * ri * 0.5", "1 * ri * 0.866"], ["-1 * ri * 0.342", "1 * ri * 0.9397"], ["-1 * ri * 0.1736", "1 * ri * 0.9848"], ["-1 * ri * 0", "1 * ri * 1"], [0, "1 * b_"], ["-1 * a_", "1 * b_"]], "at": ["-w / 2 + sx * (i % nx + 0.5)", "sy * (floor(i / nx) + 0.5)", "zf + 0.02"], "count": "nu", "material": "metal", "levels": [0, 1], "when": "style == 1"},
+  {"shape": "prism", "size": [0.03], "points": [["-1 * a_", "-1 * b_"], [0, "-1 * b_"], ["-1 * ri * 0", "-1 * ri * 1"], ["-1 * ri * 0.1736", "-1 * ri * 0.9848"], ["-1 * ri * 0.342", "-1 * ri * 0.9397"], ["-1 * ri * 0.5", "-1 * ri * 0.866"], ["-1 * ri * 0.6428", "-1 * ri * 0.766"], ["-1 * ri * 0.766", "-1 * ri * 0.6428"], ["-1 * ri * 0.866", "-1 * ri * 0.5"], ["-1 * ri * 0.9397", "-1 * ri * 0.342"], ["-1 * ri * 0.9848", "-1 * ri * 0.1736"], ["-1 * ri * 1", "-1 * ri * 0"], ["-1 * a_", 0]], "at": ["-w / 2 + sx * (i % nx + 0.5)", "sy * (floor(i / nx) + 0.5)", "zf + 0.02"], "count": "nu", "material": "metal", "levels": [0, 1], "when": "style == 1"},
+  {"shape": "lathe", "points": [["ri - 0.02", 0], ["ri + 0.05", 0], ["ri + 0.05", 0.03], ["ri - 0.02", 0.03], ["ri - 0.02", 0]], "at": ["-w / 2 + sx * (i % nx + 0.5)", "sy * (floor(i / nx) + 0.5)", "zf + 0.035"], "count": "nu", "turn": [90, 0, 0], "around": 36, "material": "leaf", "levels": [0, 1], "when": "style == 1"},
+  {"shape": "prism", "let": [{"id": "u", "is": "floor(i / 8)"}, {"id": "k", "is": "i % 8"}], "size": [0.004], "points": [["ri * 0", "ri * 0"], ["ri * 0", "ri * -1.02"], ["ri * 0.7762", "ri * -0.3736"], ["ri * 0.6591", "ri * -0.248"], ["ri * 0.522", "ri * -0.1447"], ["ri * 0.369", "ri * -0.0667"], ["ri * 0.2048", "ri * -0.0165"], ["ri * 0.0344", "ri * 0.0044"]], "at": ["-w / 2 + sx * (u % nx + 0.5) + ri * 0.98 * sin(k * 45)", "sy * (floor(u / nx) + 0.5) + ri * 0.98 * cos(k * 45)", "zf - 0.014 + 0.0025 * k"], "count": "8 * nu", "turn": [0, 0, "-k * 45"], "moves": "blades", "material": "leaf", "levels": [0, 1], "when": "style == 1"},
+  {"shape": "cyl", "size": [0.02, 0.05, 0.02], "at": ["-w / 2 + sx * (floor(i / 8) % nx + 0.5) + ri * 0.98 * sin((i % 8) * 45)", "sy * (floor(i / 8 / nx) + 0.5) + ri * 0.98 * cos((i % 8) * 45) - 0.025", "zf + 0.045"], "count": "8 * nu", "turn": [90, 0, 0], "material": "steel_satin", "levels": [0, 0], "when": "style == 1"}
+ ],
+ "moving": [
+  {"id": "leaves", "name": {"pt": "Folhas", "en": "Leaves"}, "kind": "hinge", "axis": ["cos((i % 4) * 90)", "sin((i % 4) * 90)", 0], "at": ["-w / 2 + sx * (floor(i / 4) % nx + 0.5) + (i % 4 == 1 ? a_ : i % 4 == 3 ? -a_ : 0)", "sy * (floor(i / 4 / nx) + 0.5) + (i % 4 == 0 ? -b_ : i % 4 == 2 ? b_ : 0)", "zf + 0.045"], "each": "4 * nu", "open": 58, "seconds": 6, "when": "style == 0"},
+  {"id": "blades", "name": {"pt": "Íris", "en": "Iris"}, "kind": "hinge", "axis": [0, 0, 1], "at": ["-w / 2 + sx * (floor(i / 8) % nx + 0.5) + ri * 0.98 * sin((i % 8) * 45)", "sy * (floor(i / 8 / nx) + 0.5) + ri * 0.98 * cos((i % 8) * 45)", "zf"], "each": "8 * nu", "open": 30, "seconds": 6, "when": "style == 1"}
+ ],
+ "facts": [
+  {"id": "units", "name": {"pt": "Módulos", "en": "Units"}, "is": "nu", "unit": "count"},
+  {"id": "area", "name": {"pt": "Área", "en": "Area"}, "is": "w * h", "unit": "m2"}
+ ]
+}
