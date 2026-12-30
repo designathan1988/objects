@@ -11,7 +11,7 @@
 
 #include "finish.h"
 
-using namespace city;
+using namespace city::objects::recipes;
 
 namespace {
 std::string text_of(const std::filesystem::path& p) {

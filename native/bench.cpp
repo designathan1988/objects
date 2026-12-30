@@ -22,7 +22,7 @@
 
 namespace {
 
-using namespace city;
+using namespace city::objects::recipes;
 using Clock = std::chrono::steady_clock;
 
 struct Line {

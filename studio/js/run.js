@@ -1,6 +1,6 @@
 // A run as one body: the straights, corners and ends of a wall are made one by one, cut where two of them would stand in each other, their textures led on along the whole path, openings bitten out, and put together. The finish (wear.js) then sees one wall without a seam.
 import { mesh, Bucket } from './mesh.js';
-const RAD = Math.PI / 180, NEAR = 1e-6;
+const RAD = Math.PI / 180, NEAR = 2e-5;
 
 /** Where each place lies along the path, and how the path bends at both ends of each straight. */
 export function along(places) {

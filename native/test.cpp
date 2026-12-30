@@ -24,7 +24,7 @@
 
 namespace {
 
-using namespace city;
+using namespace city::objects::recipes;
 using Kind = Json::Kind;
 
 long seen = 0, faults = 0, most_told = 60;

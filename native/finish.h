@@ -12,7 +12,7 @@
 
 #include "mesh.h"
 
-namespace city {
+namespace city::objects::recipes {
 
 /// How a material is finished: `wear`, `weather` and `soft` of objects/materials.json. Metres.
 struct Wear {
@@ -40,6 +40,7 @@ class Finisher {
 
   /// `of`: the wear of a material, by its name without the colour after '#'.
   void make(const Mesh& mesh, const std::function<Wear(std::string_view)>& of, const Want& want = {});
+  void make(std::span<const Bucket> buckets, std::span<const Span> spans, const std::function<Wear(std::string_view)>& of, const Want& want = {});  // of a Run
   std::span<const Bucket> buckets() const;  // with `colour`: openness, edge, sky, own; four bytes a corner
   std::size_t triangles() const;
 
@@ -48,4 +49,4 @@ class Finisher {
   std::unique_ptr<Work> work_;
 };
 
-}  // namespace city
+}  // namespace city::objects::recipes

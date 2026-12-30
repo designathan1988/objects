@@ -8,6 +8,7 @@ const Report: GDScript = preload("report.gd")
 const GoldenTest: GDScript = preload("golden_test.gd")
 const RecipesTest: GDScript = preload("recipes_test.gd")
 const ViewsTest: GDScript = preload("views_test.gd")
+const RunsTest: GDScript = preload("runs_test.gd")
 const HERE: String = "res://addons/objects/tests"
 const MOST_FRAMES: int = 300
 
@@ -29,6 +30,9 @@ func _initialize() -> void:
 			ids.append(id)
 	var recipes: RecipesTest = RecipesTest.new(report, library)
 	recipes.run(ids)
+	var runs: RunsTest = RunsTest.new(report, library)
+	var gold: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(HERE + "/runs.json"))
+	runs.run(ids, gold)
 	_materials(report, library)
 	_plates(report)
 	_reach(report)

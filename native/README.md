@@ -22,23 +22,23 @@ In the game: `add_subdirectory(native)` and link `city_objects`. Tried with g++ 
 ## Use
 
 ```cpp
-city::Recipe recipe;                                                      // read once, kept
-if (city::Fault f = city::Recipe::read(text, recipe)) return log(f.text);
-city::Built built; city::Details details; city::Mesh mesh;                // kept while the object is dragged
-city::Ask ask;
+city::objects::recipes::Recipe recipe;                                                      // read once, kept
+if (city::objects::recipes::Fault f = city::objects::recipes::Recipe::read(text, recipe)) return log(f.text);
+city::objects::recipes::Built built; city::objects::recipes::Details details; city::objects::recipes::Mesh mesh;                // kept while the object is dragged
+city::objects::recipes::Ask ask;
 ask.seed = 7;
 ask.choose("w", 2.4);                                                     // a number, true or false, or a name
 ask.choose("wood", "walnut#804020");
-if (city::Fault f = recipe.build(ask, built)) return log(f.text);
-if (city::Fault f = recipe.details(ask, details)) return log(f.text);
-if (city::Fault f = mesh.make(built, 0, details.each)) return log(f.text);
-for (const city::Bucket& b : mesh.buckets()) draw(b.material, b.position.all(), b.normal.all(), b.uv.all(), b.index.all());
+if (city::objects::recipes::Fault f = recipe.build(ask, built)) return log(f.text);
+if (city::objects::recipes::Fault f = recipe.details(ask, details)) return log(f.text);
+if (city::objects::recipes::Fault f = mesh.make(built, 0, details.each)) return log(f.text);
+for (const city::objects::recipes::Bucket& b : mesh.buckets()) draw(b.material, b.position.all(), b.normal.all(), b.uv.all(), b.index.all());
 ```
 
-- A run also needs `ask.len` and `ask.turn`; its corner and its end are `recipe.build(ask, built, city::List::corner)` and `List::end`.
+- A run also needs `ask.len` and `ask.turn`; its corner and its end are `recipe.build(ask, built, city::objects::recipes::List::corner)` and `List::end`.
 - `settle` gives each parameter's value, with its least, greatest and step. A value beyond its limits is held to them.
 - `Bucket::moving` and `which` say which thing of `details.moving` moves it: the same `id` and `index`.
-- `city::value` reads one formula alone, such as a parameter's `when`.
+- `city::objects::recipes::value` reads one formula alone, such as a parameter's `when`.
 
 ## Faults, threads, memory
 

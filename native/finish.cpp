@@ -7,7 +7,7 @@
 #include <string>
 #include <utility>
 
-namespace city {
+namespace city::objects::recipes {
 namespace {
 
 using V3 = std::array<double, 3>;
@@ -290,8 +290,7 @@ class Finisher::Work {
   std::vector<Bucket> made;
   std::size_t used = 0;
 
-  void make(const Mesh& mesh, const std::function<Wear(std::string_view)>& of, const Want& want) {
-    const std::span<const Bucket> from = mesh.buckets();
+  void make(std::span<const Bucket> from, std::span<const Span> spans, const std::function<Wear(std::string_view)>& of, const Want& want) {
     from_ = from;
     want_ = want;
     used = 0;
@@ -322,7 +321,7 @@ class Finisher::Work {
       b.colour.clear();
     }
     rays_.build();
-    sort_out(mesh);
+    sort_out(spans);
     double room = want.most - count;
     room = take_edges(room);
     cut_faces(room);
@@ -417,9 +416,9 @@ class Finisher::Work {
     return false;
   }
 
-  void sort_out(const Mesh& mesh) {
+  void sort_out(std::span<const Span> spans) {
     jobs_.clear();
-    for (const Span& s : mesh.spans()) {
+    for (const Span& s : spans) {
       if (!s.more || jobs_.empty()) {
         jobs_.emplace_back();
         jobs_.back().as_is = s.as_is;
@@ -1105,9 +1104,10 @@ class Finisher::Work {
     for (Job* const j : by_) {
       if (!(j->wear.uneven > 0 || j->wear.masks)) continue;
       const double now = static_cast<double>(j->body.T.size()), share = std::max(0.0, room) * std::max(j->body.area / area, 0.02) * 1.25;
-      const int rounds = std::min(6, static_cast<int>(std::ceil(std::log2(std::max(1.0, j->size / cell)))) + 1);
+      const double own = std::min(1.4, std::max(cell, std::min(want_.level ? 0.9 : 0.35, j->size / 24)));  // no finer than the eye asks of so great a body: the game shows thousands at once
+      const int rounds = std::min(6, static_cast<int>(std::ceil(std::log2(std::max(1.0, j->size / own)))) + 1);
       relax(j->body, 5);
-      split(j->body, cell, false, rounds, now + std::min(share, room));
+      split(j->body, own, false, rounds, now + std::min(share, room));
       relax(j->body, 3);
       room -= static_cast<double>(j->body.T.size()) - now;
     }
@@ -1353,9 +1353,10 @@ Finisher::~Finisher() = default;
 Finisher::Finisher(Finisher&&) noexcept = default;
 Finisher& Finisher::operator=(Finisher&&) noexcept = default;
 
-void Finisher::make(const Mesh& mesh, const std::function<Wear(std::string_view)>& of, const Want& want) {
+void Finisher::make(const Mesh& mesh, const std::function<Wear(std::string_view)>& of, const Want& want) { make(mesh.buckets(), mesh.spans(), of, want); }
+void Finisher::make(std::span<const Bucket> buckets, std::span<const Span> spans, const std::function<Wear(std::string_view)>& of, const Want& want) {
   if (!work_) work_ = std::make_unique<Work>();
-  work_->make(mesh, of, want);
+  work_->make(buckets, spans, of, want);
 }
 std::span<const Bucket> Finisher::buckets() const {
   if (!work_) return {};
@@ -1367,4 +1368,4 @@ std::size_t Finisher::triangles() const {
   return n;
 }
 
-}  // namespace city
+}  // namespace city::objects::recipes

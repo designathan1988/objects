@@ -11,7 +11,7 @@
 
 #include "recipe.h"
 
-namespace city {
+namespace city::objects::recipes {
 
 /// A growing row of plain numbers. Unlike std::vector it leaves new room unwritten, and it keeps its memory when it is emptied.
 template <class T>
@@ -84,4 +84,4 @@ class Mesh {
   std::unique_ptr<Maker> maker_;
 };
 
-}  // namespace city
+}  // namespace city::objects::recipes

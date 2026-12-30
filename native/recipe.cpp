@@ -12,7 +12,7 @@
 #include <tuple>
 #include <utility>
 
-namespace city {
+namespace city::objects::recipes {
 namespace {
 
 constexpr double kPi = std::numbers::pi, kRad = kPi / 180.0, kDegrees = 180.0 / kPi;
@@ -192,8 +192,9 @@ bool truthy(const Json* j) {
     case Kind::truth: return j->truth;
     case Kind::number: return j->number != 0;
     case Kind::text: return !j->text.empty();
-    default: return !j->items.empty();
+    case Kind::list: case Kind::object: break;
   }
+  return !j->items.empty();
 }
 
 // ---------------------------------------------------------------- a formula compiled
@@ -644,7 +645,9 @@ class Compiler {
         case Op::floor: case Op::ceil: case Op::round: case Op::rand: see(s.a); break;
         case Op::add: case Op::sub: case Op::mul: if (looked_at) { see(s.a); see(s.b); } break;
         case Op::div: case Op::neg: case Op::abs: if (looked_at) see(s.a); break;
-        default: break;
+        case Op::mod: case Op::lt: case Op::gt: case Op::le: case Op::ge: case Op::eq: case Op::ne: case Op::both: case Op::either: case Op::choose: case Op::no:
+        case Op::min: case Op::max: case Op::clamp: case Op::lerp: case Op::step: case Op::sqrt: case Op::pow: case Op::sin: case Op::cos: case Op::tan: case Op::atan2:
+        case Op::given: case Op::sincos: case Op::fault: break;
       }
       kept.push_back(s);
     }
@@ -716,7 +719,8 @@ class Compiler {
       case Op::add: case Op::sub: case Op::mul: case Op::div: case Op::mod: case Op::lerp: case Op::tan: case Op::given: finite = false; break;
       case Op::lt: case Op::gt: case Op::le: case Op::ge: case Op::eq: case Op::ne: case Op::both: case Op::either: case Op::no: case Op::step:
       case Op::floor: case Op::ceil: case Op::round: case Op::rand: finite = true; break;
-      default: break;  // finite when what it is given is
+      case Op::choose: case Op::neg: case Op::min: case Op::max: case Op::abs: case Op::clamp: case Op::sqrt: case Op::pow: case Op::sin: case Op::cos: case Op::atan2:
+      case Op::sincos: case Op::sound: case Op::fault: break;  // finite when what it is given is
     }
     const Reg out = fresh(moves, finite);
     put({op, out, a, b, c, from_}, moves);
@@ -1298,8 +1302,9 @@ class Turn {
       case Wrong::nought: return wrong(text + ": divides by nought");
       case Wrong::missing: return wrong(text + ": the place does not say " + (at->a == plan_.len ? "'len'" : "'turn'"));
       case Wrong::fault: return wrong(text);
-      default: return wrong(text + ": no number");
+      case Wrong::none: case Wrong::number: break;
     }
+    return wrong(text + ": no number");
   }
 
   /// Works through a block's copies and calls `put(copy, how many)` for each that is there.
@@ -2304,4 +2309,4 @@ int tube_sides(const Part& p, int level) {
   return level == 0 ? n : level == 1 ? std::max(4, n >> 1) : 3;
 }
 
-}  // namespace city
+}  // namespace city::objects::recipes

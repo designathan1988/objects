@@ -84,6 +84,7 @@ With Godot 4.7.2 on Linux, without a graphics card:
 
 - In a new, empty project with only the two folders copied in: the import, the editor, the example above and the tests, without an error or a
   warning. Every script also with every GDScript warning turned into an error, those of `res://addons` included.
+- Every run of the list along three paths, put together as one body, one of them with a hole in it, against `tests/runs.json` (a copy of `reference/runs.json`, which `node tools/run_test.mjs --gold` writes).
 - All values of `golden.json`; 1,071 recipes at three levels, 5,208 more builds at the ends of their values.
 - Mesh for mesh against the studio's `mesh.js`, by sums over each mesh: as many triangles, the same area, places and normals. Texture
   coordinates differ only where two directions tie, on rounded edges and equal sides.

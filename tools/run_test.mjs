@@ -1,0 +1,17 @@
+// Runs as one body: every run of the list along three paths, one of them with a hole in it. Whole numbers, no triangle without a part. `--gold` writes what the C++ and the GDScript are held to (reference/runs.json).
+import fs from 'node:fs'; import { build } from '../recipe.js'; import { assemble } from '../studio/js/run.js';
+const HERE = new URL('..', import.meta.url), read = p => JSON.parse(fs.readFileSync(new URL(p, HERE))), RAD = Math.PI / 180, gold = {}; let faults = 0, seen = 0;
+export const PATHS = { left: [[-6, -3], [-6, 4], [3, 4]], right: [[-6, 4], [-6, -3], [3, -3]], ring: [[-4, 4], [5, 4], [5, -4], [-4, -4], [-4, 4]] }, HOLE = [[-1, 0.9], [1, 0.9], [1, 1.7], [-1, 1.7]];
+/** As `pieces` of studio/js/view.js. */
+const cut = p => { const n = p.length - 1, closed = Math.hypot(p[0][0] - p[n][0], p[0][1] - p[n][1]) < 0.01, way = k => Math.atan2(-(p[k + 1][1] - p[k][1]), p[k + 1][0] - p[k][0]) / RAD, bend = (a, b) => ((b - a + 540) % 360) - 180, out = []; for (let k = 0; k < n; k++) out.push({ which: 'parts', extra: { len: Math.hypot(p[k + 1][0] - p[k][0], p[k + 1][1] - p[k][1]), turn: 0 }, at: [(p[k][0] + p[k + 1][0]) / 2, (p[k][1] + p[k + 1][1]) / 2], turn: way(k) }); for (let k = 1; k < n; k++) out.push({ which: 'corner', extra: { len: 1, turn: bend(way(k - 1), way(k)) }, at: p[k], turn: way(k - 1) }); if (closed) out.push({ which: 'corner', extra: { len: 1, turn: bend(way(n - 1), way(0)) }, at: p[0], turn: way(n - 1) }); else out.push({ which: 'end', extra: { len: 1, turn: 180 }, at: p[0], turn: way(0) + 180 }, { which: 'end', extra: { len: 1, turn: 0 }, at: p[n], turn: way(n - 1) }); return out };
+for (const o of read('objects/index.json').objects) {
+  const recipe = read(o.path); if (recipe.place !== 'run' || recipe.moving?.length) continue; gold[o.id] = {};
+  for (const [name, path] of Object.entries(PATHS)) {
+    const list = cut(path), spans = [], bites = name === 'left' ? [{ straight: 1, outline: HOLE }] : []; for (const q of list) q.parts = build(recipe, {}, 1, q.extra, q.which); const kept = assemble(list, 0, {}, new Map(), spans, bites); let triangles = 0, area = 0, laid = 0, whole = true;
+    for (const b of kept.values()) { triangles += b.indices / 3; for (let k = 0; k < b.vertices * 2; k++) if (!Number.isFinite(b.uv[k])) whole = false; for (let k = 0; k < b.indices; k += 3) { const [p, q, r] = [0, 1, 2].map(j => b.index[k + j]), at = v => [0, 1, 2].map(j => b.position[v * 3 + j]), [A, B, C] = [p, q, r].map(at), e = B.map((v, j) => v - A[j]), f = C.map((v, j) => v - A[j]), s = Math.hypot(e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]) / 2; area += s; laid += s * [p, q, r].reduce((a, v) => a + b.uv[v * 2] + b.uv[v * 2 + 1], 0) / 3 } }
+    const told = spans.reduce((n, s) => n + s.spans.reduce((a, x) => a + (x.i1 - x.i0) / 3, 0), 0); seen++; if (!whole || !Number.isFinite(area) || told !== triangles) { faults++; console.log(`${o.id} ${name}: ${whole ? '' : 'not a number; '}${told} of ${triangles} triangles belong to a part`) }
+    gold[o.id][name] = [triangles, +area.toFixed(3), +laid.toFixed(2), ...bites.flatMap(b => Number.isFinite(b.front) ? [+b.front.toFixed(4), +b.back.toFixed(4)] : [])];
+  }
+}
+if (process.argv.includes('--gold')) fs.writeFileSync(new URL('reference/runs.json', HERE), `{\n${Object.entries(gold).map(([id, g]) => `"${id}": ${JSON.stringify(g)}`).join(',\n')}\n}\n`);
+console.log(`${Object.keys(gold).length} runs, ${seen} walls put together, ${faults ? `${faults} faults` : 'no fault'}`); process.exitCode = faults ? 1 : 0;

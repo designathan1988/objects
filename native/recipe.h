@@ -11,7 +11,7 @@
 #include <string_view>
 #include <vector>
 
-namespace city {
+namespace city::objects::recipes {
 
 using Vec = std::array<double, 3>;
 using Row = std::array<double, 4>;  // a point of an outline: x, y, round, bow. A sheet's corner: x, y, z, nought
@@ -318,4 +318,4 @@ Fault bounds(std::span<const Part> parts, Bounds& out);
 /// What a part costs at a level (0 near, 1 medium, 2 far), or -1 when its path has two points in one place.
 int triangles(const Part& p, int level = 0);
 
-}  // namespace city
+}  // namespace city::objects::recipes

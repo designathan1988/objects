@@ -63,7 +63,7 @@ class _Rim extends RefCounted:
 		return lerpf(z0, z1, (t - t0) / (t1 - t0))
 
 
-const _NEAR: float = 1e-6
+const _NEAR: float = 2e-5
 const _FLOOR: float = 0.003
 
 var _out: Array[ObjectMesher.Bucket] = []

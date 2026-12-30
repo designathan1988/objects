@@ -7,7 +7,7 @@
 #include <numbers>
 #include <utility>
 
-namespace city {
+namespace city::objects::recipes {
 namespace {
 
 constexpr double kPi = std::numbers::pi, kRad = kPi / 180.0;
@@ -34,8 +34,9 @@ inline int grain_of(const Part& p, double a, double b, double c) {
     case Grain::x: return 0;
     case Grain::y: return 1;
     case Grain::z: return 2;
-    default: return -1;
+    case Grain::other: break;
   }
+  return -1;
 }
 
 /// A box's faces: the normal's axis, its way, and the two axes that run anticlockwise seen from outside. In the order of Side.
@@ -1509,4 +1510,4 @@ std::size_t Mesh::vertices() const {
   return n;
 }
 
-}  // namespace city
+}  // namespace city::objects::recipes

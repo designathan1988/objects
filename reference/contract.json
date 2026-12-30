@@ -1,0 +1,327 @@
+{
+ "about": "The keys and the closed words of a recipe that the game's strict reader knows (urbs, _refactor/notes/design/port-objects.md, 2): 17 records. A recipe that says anything else is refused there. Taken from the 1,139 recipes the game holds; it grows only when the game agrees.",
+ "keys": {
+  "anchor": [
+   "at",
+   "count",
+   "face",
+   "id",
+   "kind",
+   "when"
+  ],
+  "clear": [
+   "back",
+   "front",
+   "left",
+   "right"
+  ],
+  "cut": [
+   "back",
+   "d",
+   "foot",
+   "h",
+   "rise",
+   "side",
+   "w",
+   "y"
+  ],
+  "faces": [
+   "back",
+   "bottom",
+   "front",
+   "left",
+   "right",
+   "top"
+  ],
+  "fact": [
+   "id",
+   "is",
+   "name",
+   "unit",
+   "when"
+  ],
+  "handle": [
+   "at",
+   "axis",
+   "moves",
+   "still"
+  ],
+  "label": [
+   "at",
+   "material",
+   "pick"
+  ],
+  "lamp": [
+   "at",
+   "cone",
+   "count",
+   "kelvin",
+   "lumens",
+   "moves",
+   "turn",
+   "when"
+  ],
+  "moving": [
+   "apart",
+   "at",
+   "axis",
+   "brake",
+   "drag",
+   "each",
+   "fall",
+   "hold",
+   "id",
+   "kind",
+   "level",
+   "loop",
+   "name",
+   "on",
+   "open",
+   "path",
+   "pool",
+   "say",
+   "seconds",
+   "slow",
+   "span",
+   "start",
+   "sway",
+   "wet",
+   "when",
+   "width",
+   "with"
+  ],
+  "option": [
+   "id",
+   "name"
+  ],
+  "param": [
+   "default",
+   "from",
+   "handle",
+   "id",
+   "kinds",
+   "max",
+   "min",
+   "name",
+   "options",
+   "step",
+   "type",
+   "unit",
+   "when"
+  ],
+  "part": [
+   "across",
+   "around",
+   "at",
+   "bend",
+   "bow",
+   "count",
+   "crown",
+   "cup",
+   "faces",
+   "fit",
+   "flat",
+   "folds",
+   "grain",
+   "hide",
+   "holes",
+   "joined",
+   "label",
+   "let",
+   "levels",
+   "material",
+   "moves",
+   "oval",
+   "path",
+   "pick",
+   "picture",
+   "points",
+   "radius",
+   "round",
+   "sag",
+   "seam",
+   "section",
+   "shape",
+   "size",
+   "square",
+   "steps",
+   "sweep",
+   "taper",
+   "thick",
+   "today",
+   "turn",
+   "twist",
+   "when"
+  ],
+  "recipe": [
+   "against",
+   "anchors",
+   "arrive",
+   "below",
+   "beside",
+   "box",
+   "clear",
+   "corner",
+   "cut",
+   "end",
+   "facts",
+   "fixed",
+   "group",
+   "id",
+   "let",
+   "lights",
+   "loose",
+   "mount",
+   "moving",
+   "name",
+   "over",
+   "params",
+   "parts",
+   "place",
+   "recess",
+   "rest",
+   "source",
+   "today"
+  ],
+  "sum": [
+   "id",
+   "is"
+  ],
+  "today": [
+   "kind",
+   "lift",
+   "set"
+  ]
+ },
+ "words": {
+  "anchor.kind": [
+   "hand",
+   "lie",
+   "power",
+   "sit",
+   "sit_at",
+   "stand",
+   "surface",
+   "walk",
+   "water"
+  ],
+  "fact.unit": [
+   "%",
+   "L",
+   "L/h",
+   "L/min",
+   "W",
+   "cm2",
+   "count",
+   "deg",
+   "ha",
+   "kg",
+   "kg/m2",
+   "km/h",
+   "lm",
+   "m",
+   "m2",
+   "m3",
+   "mm",
+   "pol",
+   "ratio",
+   "s",
+   "t"
+  ],
+  "handle.axis": [
+   "r",
+   "x",
+   "y",
+   "z"
+  ],
+  "handle.still": [
+   "back",
+   "floor",
+   "left",
+   "middle",
+   "top",
+   "wall"
+  ],
+  "moving.kind": [
+   "fold",
+   "hinge",
+   "slide",
+   "track"
+  ],
+  "param.from": [
+   "host"
+  ],
+  "param.type": [
+   "angle",
+   "choice",
+   "count",
+   "length",
+   "material",
+   "number",
+   "ratio",
+   "switch"
+  ],
+  "param.unit": [
+   "K",
+   "count",
+   "deg",
+   "h",
+   "km/h",
+   "lm",
+   "lm/m",
+   "m",
+   "ratio"
+  ],
+  "part.grain": [
+   "x",
+   "y",
+   "z"
+  ],
+  "part.section": [
+   "flat",
+   "round",
+   "square"
+  ],
+  "part.shape": [
+   "ball",
+   "box",
+   "card",
+   "cyl",
+   "lathe",
+   "prism",
+   "puff",
+   "sheet",
+   "shell",
+   "skin",
+   "tube"
+  ],
+  "part.today": [
+   "only",
+   "skip"
+  ],
+  "recipe.against": [
+   "",
+   "inside",
+   "outside",
+   "wall"
+  ],
+  "recipe.place": [
+   "area",
+   "ceiling",
+   "facade",
+   "flight",
+   "floor",
+   "ground",
+   "opening",
+   "roof",
+   "run",
+   "structure",
+   "surface",
+   "wall"
+  ],
+  "recipe.rest": [
+   "ceiling",
+   "top"
+  ]
+ }
+}

@@ -8,6 +8,7 @@ extends RefCounted
 
 ## Points nearer than a third of this are one, in metres.
 const _CELL: float = 1e-4
+const _NONE: int = 1 << 62
 ## Godot's triangles run clockwise, seen from outside; here they run the other way.
 const _TURNED: Array[int] = [0, 2, 1]
 ## What a material is rounded by when it does not say so itself.
@@ -100,6 +101,16 @@ class _Job extends RefCounted:
 	var as_is: bool = false
 	var many: bool = false
 	var body: _Body = null
+	## Where its points stood before the wall went uneven, and which answer each of its corners waits for.
+	var still: PackedVector3Array = PackedVector3Array()
+	var lights: Dictionary[Vector4i, int] = {}
+
+
+## Points that ask how open they lie: all of an object together, so that every thread has its share.
+class _Asked extends RefCounted:
+	var places: PackedVector3Array = PackedVector3Array()
+	var ways: PackedVector3Array = PackedVector3Array()
+	var told: PackedVector2Array = PackedVector2Array()
 
 
 class _Sector extends RefCounted:
@@ -566,32 +577,39 @@ static func _cut_one(g: _Body, t: int, middle: Dictionary[int, int]) -> void:
 static func _relax(g: _Body, passes: int) -> void:
 	for turn: int in passes:
 		var n: int = g.triangles()
-		var pairs: Dictionary[int, PackedInt32Array] = {}
-		for t: int in n:
-			for k: int in 3:
-				var key: int = _key(g.corners[t * 3 + k], g.corners[t * 3 + (k + 1) % 3])
-				if pairs.has(key):
-					var p: PackedInt32Array = pairs[key]
-					p[2] = t
-					p[3] = k
-					p[4] += 1
-					pairs[key] = p
-				else:
-					pairs[key] = PackedInt32Array([t, k, -1, 0, 1])
+		var pairs: Dictionary[int, int] = {} # an edge: the corner it was first met at, or how many pairs there were, below nought
+		var ones: PackedInt32Array = PackedInt32Array()
+		var others: PackedInt32Array = PackedInt32Array()
+		for c: int in n * 3:
+			var key: int = _key(g.corners[c], g.corners[c - 2 if c % 3 == 2 else c + 1])
+			var met: int = pairs.get(key, _NONE)
+			if met == _NONE:
+				pairs[key] = c
+			elif met >= 0:
+				var _grown: bool = ones.append(met)
+				_grown = others.append(c)
+				pairs[key] = -ones.size()
+			else:
+				others[-met - 1] = -1 # three meet there
 		var done: PackedByteArray = PackedByteArray()
 		var _sized: int = done.resize(n)
 		var turned: bool = false
-		for p: PackedInt32Array in pairs.values():
-			var t: int = p[0]
-			var u: int = p[2]
-			if p[4] != 2 or done[t] or done[u] or g.own[t] != g.own[u] or g.strip[t] != g.strip[u]:
+		var met_first: PackedInt64Array = PackedInt64Array() # in the order in which the edges were first met, as the studio takes them
+		for q: int in ones.size():
+			if others[q] >= 0:
+				var _grown: bool = met_first.append(ones[q] << 32 | others[q])
+		met_first.sort()
+		for both: int in met_first:
+			var ia: int = both >> 32
+			var jb: int = both & 0xffffffff
+			var t: int = floori(ia / 3.0)
+			var u: int = floori(jb / 3.0)
+			if done[t] or done[u] or g.own[t] != g.own[u] or g.strip[t] != g.strip[u]:
 				continue
-			var ia: int = t * 3 + p[1]
-			var ib: int = t * 3 + (p[1] + 1) % 3
-			var ic: int = t * 3 + (p[1] + 2) % 3
-			var jd: int = u * 3 + (p[3] + 2) % 3
-			var ja: int = u * 3 + (p[3] + 1) % 3
-			var jb: int = u * 3 + p[3]
+			var ib: int = ia - 2 if ia % 3 == 2 else ia + 1
+			var ic: int = ib - 2 if ib % 3 == 2 else ib + 1
+			var ja: int = jb - 2 if jb % 3 == 2 else jb + 1
+			var jd: int = ja - 2 if ja % 3 == 2 else ja + 1
 			var c: int = g.corners[ic]
 			var d: int = g.corners[jd]
 			if c == d or g.corners[jb] != g.corners[ib]:
@@ -960,7 +978,8 @@ func _cut_faces(by: Array[_Job], room: float) -> void:
 		var now: int = j.body.triangles()
 		var share: float = maxf(0.0, room) * maxf(j.body.area / area, 0.02) * 1.25
 		_relax(j.body, 5)
-		_split(j.body, cell, {}, mini(6, ceili(log(maxf(1.0, j.size / cell)) / log(2.0)) + 1), now + minf(share, room))
+		var own: float = minf(maxf(cell, minf(0.9 if _level > 0 else 0.35, j.size / 24.0)), 1.4) # no finer than the eye asks of so great a body: the game shows thousands at once
+		_split(j.body, own, {}, mini(6, ceili(log(maxf(1.0, j.size / own)) / log(2.0)) + 1), now + minf(share, room))
 		_relax(j.body, 3)
 		room -= j.body.triangles() - now
 
@@ -973,20 +992,39 @@ func _set_down(jobs: Array[_Job], by: Array[_Job], buckets: Array[ObjectMesher.B
 		if j.wear.uneven > 0.0 and (j.many or j.size > 2.0):
 			lead = j.wear.uneven
 			break
+	# how far each point of the old bodies has gone, worked out on all threads at once
+	var places: PackedVector3Array = PackedVector3Array()
+	var stands: Dictionary[_Job, int] = {}
+	for j: _Job in by:
+		if j.wear.uneven > 0.0 and _level < 2:
+			stands[j] = places.size()
+			places.append_array(j.body.points)
+	var far: Array = _spread_out(places.size(), func(from: int, to: int) -> PackedVector3Array:
+		var out: PackedVector3Array = PackedVector3Array()
+		var at: int = 0
+		var amount: float = 0.0
+		var owners: Array[_Job] = stands.keys()
+		for v: int in range(from, to):
+			while at < owners.size() and stands[owners[at]] <= v:
+				amount = owners[at].wear.uneven
+				at += 1
+			var _grown: bool = out.append(Vector3.ZERO if _grounded and places[v].y < 0.004 else _bend(amount, places[v]))
+		return out)
+	var gone: PackedVector3Array = PackedVector3Array()
+	for part: PackedVector3Array in far:
+		gone.append_array(part)
+	var asked: _Asked = _Asked.new()
 	for j: _Job in jobs:
 		if j.as_is:
-			for s: ObjectMesher.Span in j.spans:
-				_copied(buckets[s.bucket], made[s.bucket], s, wears[s.bucket].soft)
 			continue
 		var g: _Body = j.body
-		var mine: float = 0.5 if g.carried else _chance(j.spans[0].part * 7 + 1, j.spans[0].copy + 3, object_seed)
-		var still: PackedVector3Array = g.points
-		if j.wear.uneven > 0.0 and _level < 2:
-			still = g.points.duplicate()
+		j.still = g.points
+		if stands.has(j):
+			j.still = g.points.duplicate()
+			var first: int = stands[j]
 			for v: int in g.points.size():
-				if not (_grounded and still[v].y < 0.004):
-					g.points[v] += _bend(j.wear.uneven, still[v])
-			_lean(g, still)
+				g.points[v] += gone[first + v]
+			_lean(g, j.still)
 		elif j.wear.uneven <= 0.0 and lead > 0.0 and j.size < 4.0 and _level < 2 and not g.points.is_empty(): # light things that hang on an old wall move with it
 			var middle: Vector3 = Vector3.ZERO
 			for p: Vector3 in g.points:
@@ -994,10 +1032,55 @@ func _set_down(jobs: Array[_Job], by: Array[_Job], buckets: Array[ObjectMesher.B
 			var to: Vector3 = _bend(lead, middle)
 			for v: int in g.points.size():
 				g.points[v] += to
-			still = g.points
+			j.still = g.points
 		if j.wear.chip > 0.0 and not g.broken.is_empty():
 			_break_up(g)
-		_laid_down(j, g, still, made, mine)
+		if j.wear.masks:
+			_ask(j, asked)
+	var seen: Array = _spread_out(asked.places.size(), func(from: int, to: int) -> PackedVector2Array:
+		var out: PackedVector2Array = PackedVector2Array()
+		for q: int in range(from, to):
+			var _grown: bool = out.append(_look(asked.places[q], asked.ways[q]))
+		return out)
+	for part: PackedVector2Array in seen:
+		asked.told.append_array(part)
+	for j: _Job in jobs:
+		if j.as_is:
+			for s: ObjectMesher.Span in j.spans:
+				_copied(buckets[s.bucket], made[s.bucket], s, wears[s.bucket].soft)
+			continue
+		var mine: float = 0.5 if j.body.carried else _chance(j.spans[0].part * 7 + 1, j.spans[0].copy + 3, object_seed)
+		_laid_down(j, j.body, asked, made, mine)
+
+
+## What `work` gives for each stretch of 0 to `many`, one after the other, worked out on all threads.
+static func _spread_out(many: int, work: Callable) -> Array:
+	var stretches: int = clampi(ceili(many / 256.0), 1, OS.get_processor_count() * 4)
+	var out: Array = []
+	var _sized: int = out.resize(stretches)
+	var one: Callable = func(k: int) -> void: out[k] = work.call(floori(many * k / float(stretches)), floori(many * (k + 1) / float(stretches)))
+	if stretches == 1:
+		one.call(0)
+	else:
+		WorkerThreadPool.wait_for_group_task_completion(WorkerThreadPool.add_group_task(one, stretches, -1, true, "finish of an object"))
+	return out
+
+
+## Which way a corner looks, coarsely: the light of a point is asked for once for each.
+static func _side(v: int, n: Vector3) -> Vector4i:
+	return Vector4i(v, floori(n.x * 2.0 + 0.5), floori(n.y * 2.0 + 0.5), floori(n.z * 2.0 + 0.5))
+
+
+static func _ask(j: _Job, asked: _Asked) -> void:
+	var g: _Body = j.body
+	for c: int in g.corners.size():
+		var v: int = g.corners[c]
+		var side: Vector4i = _side(v, g.normals[c])
+		if not j.lights.has(side):
+			j.lights[side] = asked.places.size()
+			var stood: Vector3 = g.stood.get(v, j.still[v])
+			var _grown: bool = asked.places.append(stood)
+			_grown = asked.ways.append(g.normals[c])
 
 
 ## Where the surface was moved, the way it looks leans with it: every face adds how far it has turned.
@@ -1038,8 +1121,7 @@ static func _break_up(g: _Body) -> void:
 					g.normals[t * 3 + k] = (g.normals[t * 3 + k] * (1.0 - b) + sum[v].normalized() * b).normalized()
 
 
-func _laid_down(j: _Job, g: _Body, still: PackedVector3Array, made: Array[ObjectMesher.Bucket], mine: float) -> void:
-	var lights: Dictionary[Vector4i, Vector2] = {}
+func _laid_down(j: _Job, g: _Body, asked: _Asked, made: Array[ObjectMesher.Bucket], mine: float) -> void:
 	var laid: Dictionary[Array, int] = {}
 	var _grown: bool = false
 	for t: int in g.triangles():
@@ -1058,13 +1140,7 @@ func _laid_down(j: _Job, g: _Body, still: PackedVector3Array, made: Array[Object
 			if at < 0:
 				at = b.position.size()
 				laid[key] = at
-				var side: Vector4i = Vector4i(v, floori(n.x * 2.0 + 0.5), floori(n.y * 2.0 + 0.5), floori(n.z * 2.0 + 0.5))
-				var light: Vector2 = Vector2.ONE
-				if j.wear.masks:
-					if not lights.has(side):
-						var from: Vector3 = g.stood.get(v, still[v])
-						lights[side] = _look(from, n)
-					light = lights[side]
+				var light: Vector2 = asked.told[j.lights[_side(v, n)]] if j.wear.masks else Vector2.ONE
 				_grown = b.position.append(g.points[v])
 				_grown = b.normal.append(n)
 				_grown = b.uv.append(u)

@@ -57,10 +57,41 @@ def stretched(a, b, axis, grew):
     return all(abs((hb[k] - lb[k]) - (ha[k] - la[k]) * grew) < 1e-4 for k in range(len(a)))
 
 
+CONTRACT = json.load(open(os.path.join(HERE, "reference", "contract.json"), encoding="utf8"))
+
+
+def unknown_to_the_game(recipe):
+    """What the game's strict reader would refuse: keys it does not know, words that are not in its closed sets (reference/contract.json)."""
+    out = []
+
+    def look(kind, o):
+        out.extend(f"{kind}.{k}" for k in o if k not in CONTRACT["keys"][kind])
+        out.extend(f"{kind}.{k} {v!r}" for k, v in o.items() if f"{kind}.{k}" in CONTRACT["words"] and v not in CONTRACT["words"][f"{kind}.{k}"])
+
+    look("recipe", recipe)
+    for p in recipe["params"]:
+        look("param", p)
+        look("handle", p.get("handle", {}))
+        [look("option", o) for o in p.get("options", [])]
+    for p in [p for which in ("parts", "corner", "end") for p in recipe.get(which, [])]:
+        look("part", p)
+        look("label", p.get("label", {}))
+        look("faces", p.get("faces", {}))
+        [look("sum", q) for q in p.get("let", [])]
+    [look("sum", q) for q in recipe.get("let", [])]
+    for key, kind in (("moving", "moving"), ("lights", "lamp"), ("anchors", "anchor"), ("facts", "fact")):
+        [look(kind, o) for o in recipe.get(key, [])]
+    for key in ("clear", "cut", "today"):
+        look(key, recipe.get(key, {}))
+    return sorted(set(out))
+
+
 def check(recipe, path, materials, say):
     for k in ("id", "name", "group", "place", "box", "params", "parts"):
         if k not in recipe:
             return say(f"{path}: lacks {k!r}")
+    if strange := unknown_to_the_game(recipe):
+        say(f"{path}: the game does not know {', '.join(strange[:5])}")
     if os.path.splitext(os.path.basename(path))[0] != recipe["id"]:
         say(f"{path}: the file and the id differ")
     if recipe["id"] in LIST and recipe["group"] != LIST[recipe["id"]]["group"]:
