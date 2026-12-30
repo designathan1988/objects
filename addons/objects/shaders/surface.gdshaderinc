@@ -164,8 +164,9 @@ void weather_layer(sampler2D chance_map_, vec3 p, vec3 n, vec4 wear, vec4 how1, 
 	colour *= mix(vec3(1.0), vec3(0.40, 0.40, 0.385), runs * 0.85);
 	// water that rises out of the ground: its edge wanders, just over it lies a pale line of salts
 	float level = damp_m * (0.45 + 0.75 * far.r + 0.30 * mid.r);
-	float wet = upright * how1.z * (1.0 - s_ramp(level * 0.35, level, p.y + (fine.r - 0.5) * 0.12));
-	float salt = upright * how1.z * s_ramp(level * 0.9, level, p.y) * (1.0 - s_ramp(level, level * 1.25 + 0.02, p.y)) * s_ramp(0.55, 0.9, mid.g);
+	float outside = 0.15 + 0.85 * s_ramp(0.05, 0.45, wear.b); // under a roof nothing of the kind
+	float wet = outside * upright * how1.z * (1.0 - s_ramp(level * 0.35, level, p.y + (fine.r - 0.5) * 0.12));
+	float salt = outside * upright * how1.z * s_ramp(level * 0.9, level, p.y) * (1.0 - s_ramp(level, level * 1.25 + 0.02, p.y)) * s_ramp(0.55, 0.9, mid.g);
 	colour *= mix(vec3(1.0), vec3(0.56, 0.56, 0.50), wet);
 	colour = mix(colour, vec3(0.62, 0.60, 0.55), salt * 0.35);
 	rough_ *= mix(1.0, 0.86, wet);

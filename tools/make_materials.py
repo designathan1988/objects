@@ -125,6 +125,62 @@ import fnmatch, re
 named = [w for l in licences for w in re.sub(r" \([^)]*\)", "", l["what"].replace("textures/", "")).split(", ")]
 orphans = sorted({f.rsplit("_", 1)[0] for f in os.listdir(os.path.join(ROOT, "objects", "textures")) if not any(fnmatch.fnmatch(f, w) for w in named)})
 if orphans: print("WITHOUT A LICENCE:", ", ".join(orphans))
+# ------------------------------------------------------------------ what time does to a material that stands outside (the layered shader and the finish of the mesh)
+# how: grime in hollows, runs, damp foot, moss, lichen, bare edges, washed where it rains, unevenness of tone. wear: metres of rounding, of what breaks off, of unevenness. A material that says it itself (tools/scans.json) is left alone.
+_how = lambda *h, damp_m=0.5, **k: dict(how=list(h), damp_m=damp_m, **k)
+AGES = {
+    "old": (_how(.60, .35, .50, .28, .40, .35, .30, .45, damp_m=.8), dict(round=.010, chip=.030, uneven=.006)),
+    "carved": (_how(.75, .25, .35, .20, .40, .30, .30, .35, damp_m=.6), dict(round=.005, chip=.010)),
+    "rock": (_how(.60, .15, .30, .32, .50, .20, .30, .50, damp_m=.4), dict(round=.02)),
+    "city": (_how(.34, .30, .34, .07, .06, .25, .22, .22, damp_m=.35), dict(round=.012, chip=.010)),
+    "brick": (_how(.34, .22, .36, .07, .06, .20, .20, .20, damp_m=.45), dict(round=.006, chip=.006)),
+    "render": (_how(.30, .34, .40, .05, .03, .15, .18, .16, damp_m=.45), dict(round=.010, chip=.008)),
+    "polished": (_how(.16, .10, .10, 0, 0, .08, .06, .10, damp_m=.2), dict(round=.004)),
+    "roof": (_how(.32, .05, 0, .16, .24, .10, .10, .50), dict(round=.004)),
+    "painted": (_how(.24, .30, .32, .03, .02, .12, .14, .12, damp_m=.35), dict(round=.004, chip=.003)),
+    "used": (_how(.26, .10, .14, 0, .02, .16, .08, .10, damp_m=.2), {}),
+    "ground": (_how(.34, 0, 0, .10, .06, .15, .15, .30), dict(round=.010, chip=.006)),
+}
+RULES_ = [  # the first that fits: names, which age, how its picture is laid
+    (r"(worn|aged)_|blocks_|long_|schist|ashlar_|castle_(green|wet|ochre|grey)$|dressed_g|recess_shade|sandstone|limestone|istrian|stone_(rubble|ashlar|worn|aged)|adobe|mud_|plaster_old|vault_|brick_(venice|sand)|mortar_rough|limewash", "old", "plain"), (r"carved_|cornice_|marble_(combed|aged|washed|weathered)", "carved", "plain"),
+    (r"rock|cliff_|pebble|crushed", "rock", "hex"), (r"gravel|asphalt$", "ground", "hex"), (r"cobble|paving|paver|kerb", "ground", "plain"), (r"granite|marble|travertine", "polished", "plain"),
+    (r"concrete_(fair|dark|white_smooth)$|shaft$", "city", "hex"), (r"concrete_|block_", "city", "plain"), (r"brick_(red|white|dark)", "brick", "plain"), (r"wall_render|plaster_(blue|rose)|stucco_", "render", "hex"), (r"roof_|tile_plain|shake_|straw_|fibre_grey|asia_|scales_", "roof", "plain"),
+]
+SCANNED = [  # photographs in true colours (tools/scans.json) in place of drawn or bleached pictures; each material keeps its own colour
+    (r"concrete_(fair|dark)$|shaft$", "scan_concrete_fair", .02), (r"kerb$", "scan_grain", .5), (r"sandstone(_light|_red)?$|limestone(_grey)?$", "scan_stone_fine", .3), (r"wall_render|limewash$|plaster_(old|blue|rose)$|vault_plaster", "scan_render", .3), (r"aged_", "scan_dressed", .2),
+    (r"brick_red$", "scan_brick_red", 0), (r"brick_dark$", "scan_brick_dark", 0), (r"brick_white$", "scan_brick_white", 0), (r"rock(_grey|_dark|_ochre|_red|_pale|_brown)?$", "scan_rock", .4), (r"stone_rubble$", "scan_rubble", .08), (r"stone_ashlar$", "scan_ashlar", 0), (r"cobble$", "scan_cobble", .3), (r"gravel$", "scan_gravel", .6),
+]
+import re as _re
+_scans = json.load(open(os.path.join(ROOT, "tools", "scans.json"), encoding="utf8"))
+for m in materials:
+    for rule, scan, spin in SCANNED:
+        if _re.match(rule, m["name"]) and "is" in _scans[scan]:
+            told, line = _scans[scan]["is"], _scans[scan]
+            m["maps"] = {k: f"textures/{scan}_{v}.jpg" for k, v in (("color", "colour"), ("normal", "normal"), ("orm", "orm"))}
+            m.update(tile_m=told["tile_m"], own=told["own"], surface={"kind": line["kind"], "spin": spin, **({"courses": told["courses"]} if "courses" in told else {})})
+            m.pop("detail", None), m.pop("normal", None)
+            break
+import glob as _glob
+_out, _in = {}, {}  # in how many objects of the open air, and of rooms, each material is named
+for _f in _glob.glob(os.path.join(ROOT, "objects", "objects", "*", "*.json")):
+    _t = open(_f, encoding="utf8").read()
+    _where = _in if "/interior/" in _f.replace(os.sep, "/") else _out
+    for _n in set(_re.findall(r'"([a-z][a-z0-9_]+)(?:#[0-9a-fA-F]{6})?"', _t)):
+        _where[_n] = _where.get(_n, 0) + 1
+for m in materials:
+    if m.get("weather") or not m.get("maps"):
+        continue
+    if m["finish"] in ("metal", "wood", "paint", "emulsion", "panel") and _out.get(m["name"], 0) > 2 * _in.get(m["name"], 0):
+        m["weather"], m["wear"] = AGES["painted" if m["finish"] == "emulsion" else "used"][0], m.get("wear") or AGES["painted" if m["finish"] == "emulsion" else "used"][1]
+        m.setdefault("surface", {"kind": "plain"}), m.setdefault("own", "#bcbcbc")
+        continue
+    if m["finish"] not in ("stone", "concrete", "brick", "stucco", "roofing", "slate"):
+        continue
+    for rule, age, laid in RULES_:
+        if _re.match(rule, m["name"]):
+            m["weather"], m["wear"] = AGES[age][0], m.get("wear") or AGES[age][1]
+            m.setdefault("surface", {"kind": laid}), m.setdefault("own", "#bcbcbc")  # its picture is neutral: 0.5 in linear light
+            break
 BOOK = os.path.join(ROOT, "objects", "materials.json")
 with open(BOOK + ".new", "w", encoding="utf8") as f:
     f.write('{\n "materials": [\n' + ",\n".join("  " + json.dumps(m, ensure_ascii=False) for m in materials) + '\n ],\n "licences": [\n' + ",\n".join("  " + json.dumps(l, ensure_ascii=False) for l in licences) + "\n ]\n}\n")
