@@ -4,6 +4,7 @@ Usage: python3 tools/families/waterfront.py"""
 from power import *
 from roofs import slope
 from transit import text as text_
+from true_rocks import cobble
 
 M = "Market sizes: "
 W = lambda d, lo, hi, pt="Largura", en="Width", **k: length("w", pt, en, d, lo, hi, "x", **k)
@@ -131,7 +132,9 @@ ROCKS = ["rock_grey", "rock_dark", "rock_brown", "rock_grey"]
 def boulders(where, count, lv=MID, seed=0, most=1.0):
     """Quarry stones thrown on a slope. `where` gives, for the k-th, how far along (px), how far from the middle (pr) and which way it faces (pa)."""
     r = lambda k: f"rand(i * 7 + {k + seed})"
-    return [box(f"st * (0.8 + 0.5 * {r(1)})", f"st * (0.6 + 0.35 * {r(2)})", f"st * (0.7 + 0.5 * {r(3)})", ["px", "py - st * 0.3", "pz"], ROCKS, lv, let=where, count=count, pick="floor(rand(i * 5) * 3.99)", turn=[f"(rand(i * 7 + 4) - 0.5) * 50", f"360 * {r(5)}", f"({r(6)} - 0.5) * 50"], taper=0.72, round=0.02)]
+    k = dict(pick="floor(rand(i * 5) * 3.99)", turn=[f"(rand(i * 7 + 4) - 0.5) * 50", f"360 * {r(5)}", f"({r(6)} - 0.5) * 50"])
+    near = [cobble(form, ROCKS, count, where, (f"st * (0.46 + 0.26 * {r(1)})", f"st * (0.78 + 0.4 * {r(2)})", f"st * (0.42 + 0.26 * {r(3)})"), ["px", "py - st * 0.38", "pz"], levels=(0, 0), when=f"i % 4 == {n}", **k) for n, form in enumerate(("rock_block", "rock_layered", "rock_wedge", "rock_split"))]  # measured on real stones
+    return ([*near] if lv[0] == 0 else []) + [box(f"st * (0.8 + 0.5 * {r(1)})", f"st * (0.6 + 0.35 * {r(2)})", f"st * (0.7 + 0.5 * {r(3)})", ["px", "py - st * 0.3", "pz"], ROCKS, (max(1, lv[0]), lv[1]), let=where, count=count, taper=0.72, **k)]
 
 
 def tetrapods(where, count):
@@ -156,7 +159,7 @@ breakwater = recipe("breakwater", "Breakwater", M + "rubble mound breakwater wit
     [profile([[f"-{WB} + 0.2", 0], [f"{WB} - 0.2", 0], ["cw / 2 - 0.05", "h - 0.25"], ["-cw / 2 + 0.05", "h - 0.25"]], "len", [0, 0, 0], "rock_dark", ALL, joined=True), on("armour == 0", boulders(SLOPE_, "min(320, 2 * nx_ * nr_)")), on("armour == 1", tetrapods(SLOPE_, "min(100, 2 * nx_ * nr_)")),
      boulders(dict(px="-len / 2 + len * (floor(i / 2) + 0.5) / nf_", pz=f"{sx} * (cw / 2 + 1.5 * h * (0.25 + 0.6 * rand(i + 40)))", py="h - 0.15 - (h - 0.1) * (0.25 + 0.6 * rand(i + 40))"), "armour == 0 ? 2 * nf_ : 0", FAR), box("len", 0.42, "cw - 0.3", [0, "h - 0.3", 0], "stone", ALL, when="walk", hide="left right", joined=True, round=0.02), box(0.015, 0.004, "cw - 0.32", ["-len / 2 + len * (i + 0.5) / max(1, round(len / 2.5))", "h + 0.118", 0], "shadow_gap", NEAR, count="walk ? max(1, round(len / 2.5)) : 0"),
      box("st * 0.9", "st * 0.6", "cw / 2 - 0.02", ["-len / 2 + len * (floor(i / 2) + 0.5) / max(1, round(len / (st * 0.95)))", "h - 0.42", f"{sx} * cw / 4"], ROCKS, ALL, count="walk ? 0 : 2 * max(1, round(len / (st * 0.95)))", pick="floor(rand(i * 5) * 3.99)", turn=["(rand(i) - 0.5) * 9", "(rand(i + 9) - 0.5) * 16", "(rand(i + 5) - 0.5) * 9"], taper=0.85, round="st * 0.07")],
-    dict(st=f"max(size_ * (armour == 1 ? 1.35 : 1), sqrt(10 * h * 1.803 * 2 / (armour == 1 ? 70 : 240)))", nr_="max(2, round(h * 1.803 / (st * 0.86)))", lr_="max(0.05, len - cw)", nx_="max(1, round(lr_ / (st * 0.95)))", nc_="max(1, round(cw / 2 / (st * 0.95)))", nq_="max(5, round(2 * pi * (cw / 2 + h * 0.75) / (st * 1.05)))", nh_="ceil(nq_ / 2)", nf_="max(1, round(len / 1.6))"),
+    dict(st=f"max(size_ * (armour == 1 ? 1.35 : 1), sqrt(10 * h * 1.803 * 2 / (armour == 1 ? 70 : 150)))", nr_="max(2, round(h * 1.803 / (st * 0.86)))", lr_="max(0.05, len - cw)", nx_="max(1, round(lr_ / (st * 0.95)))", nc_="max(1, round(cw / 2 / (st * 0.95)))", nq_="max(5, round(2 * pi * (cw / 2 + h * 0.75) / (st * 1.05)))", nh_="ceil(nq_ / 2)", nf_="max(1, round(len / 1.6))"),
     corner=[on("abs(turn) > 0.5", [lathe([[WB + " - 0.2", 0], ["cw / 2 - 0.05", "h - 0.25"], [0, "h - 0.25"]], [0, 0, 0], "rock_dark", ALL), on("armour == 0", on(CLEAR, boulders(RING_, "min(200, nq_ * nr_)", ALL))), on("armour == 1", on(CLEAR, tetrapods(RING_, "min(100, nq_ * nr_)"))), cyl("cw / 2 - 0.15", 0.425, [0, "h - 0.3", 0], "stone", ALL, when="walk", round=0.02)]), *[on("abs(turn) < 0.5", make({"x0_": x0, **SHORT}, "min(100, 2 * nc_ * nr_)")) for x0 in ("0", "cw / 2") for make in (rough, units)]],
     end=[rough({"x0_": "0", **SHORT}, "min(100, 2 * nc_ * nr_)"), units({"x0_": "0", **SHORT}, "min(100, 2 * nc_ * nr_)"), lathe([[WB + " - 0.2", 0], ["cw / 2 - 0.05", "h - 0.25"], [0, "h - 0.25"]], [0, 0, 0], "rock_dark", ALL, sweep=180, turn=[0, -90, 0]), on("armour == 0", boulders(HALF, "min(120, nh_ * nr_)", ALL)), on("armour == 1", tetrapods(HALF, "min(60, nh_ * nr_)")), cyl("cw / 2 - 0.15", 0.425, [0, "h - 0.3", 0], "stone", ALL, when="walk", round=0.02), *[box(0.1, 0.9, 0.1, [0.2, "h + 0.1", 0], "safety_red", ALL, when="walk", round=0.01), cyl(0.09, 0.2, [0.2, "h + 1.0", 0], "led_red", ALL, when="walk", round=0.03)]],
     over="st", loose=True, facts=[fact("volume", "Volume de pedra", "Volume of stone", "len * h * (cw + 1.5 * h)", "m3")])

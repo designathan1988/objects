@@ -1,5 +1,6 @@
 """Stones, cliffs and dead trunks built from measures of real ones (tools/sculpt.py). A form is turned, drawn wider or higher and set down as a recipe asks; moss grows on what looks at the sky; plants stand on its ledges."""
 import json
+import math
 import os
 
 import numpy as np
@@ -148,3 +149,32 @@ def listed(k, values):
     for q in range(len(values) - 2, -1, -1):
         out = f"({k} == {q} ? {values[q]:.3f} : {out})"
     return out
+
+
+def cobble_of(name, across=8, rows=6):
+    """A measured stone felt from its middle: a closed net of `rows` rings of `across` points, light enough for hundreds of them. The points, as (rows, across + 1, 3), in shares of its height."""
+    triangles = []
+    for p, _ in nets(name, 0):
+        a, b, c, d = p[:-1, :-1], p[:-1, 1:], p[1:, 1:], p[1:, :-1]
+        triangles += [np.stack([a, b, c], -2).reshape(-1, 3, 3), np.stack([a, c, d], -2).reshape(-1, 3, 3)]
+    t = np.concatenate(triangles)
+    middle = np.array([0, 0.48, 0])
+    e1, e2, s = t[:, 1] - t[:, 0], t[:, 2] - t[:, 0], middle - t[:, 0]
+    out = np.zeros((rows, across + 1, 3))
+    for r in range(rows):
+        up = math.radians(-90 + 180 * r / (rows - 1))
+        for c in range(across):
+            a = 2 * math.pi * (c + 0.5 * (r % 2)) / across
+            d = np.array([math.cos(up) * math.sin(a), math.sin(up), math.cos(up) * math.cos(a)])
+            h = np.cross(d, e2); f = (e1 * h).sum(-1); ok = np.abs(f) > 1e-12; g = np.where(ok, 1 / np.where(ok, f, 1), 0)
+            u = g * (s * h).sum(-1); q = np.cross(s, e1); v = g * (q @ d); far = g * (e2 * q).sum(-1)
+            hit = ok & (u >= -1e-6) & (v >= -1e-6) & (u + v <= 1 + 1e-6) & (far > 1e-6)
+            out[r, c] = middle + d * (far[hit].max() if hit.any() else 0.4)
+        out[r, across] = out[r, 0]
+    return out
+
+
+def cobble(name, m, many, own, size, at, turn, levels=NEAR, across=8, rows=6, when=None, **k):
+    """One of a great heap of stones: the measured form in its lightest net. `size` as in `rock`."""
+    p = cobble_of(name, across, rows)
+    return shell(across + 1, [spot(q) for q in p.reshape(-1, 3)], 0.002, list(at), m, levels, steps=1, hide="back left right top bottom", let={**own, **scales(name, *size)}, count=many, turn=turn, when=when, **k)

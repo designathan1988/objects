@@ -367,28 +367,31 @@ RIDGE = ((-1, 0), (-0.93, 0.13), (-0.81, 0.34), (-0.65, 0.57), (-0.47, 0.77), (-
 BAY_ = lambda t: f"(0.5 * ({t}) + 0.25 * (1 - cos(180 * ({t}))))"  # where the bay at the share t of their number stands: closer together towards the ends
 
 
-def ridge_at(j, t):
-    """Point j across the windrow at the share t of its bays."""
+def ridge_at(j, t, own=None):
+    """Point j across the windrow at the share t of its bays; `own`: a number of its own for the hap of it, in place of the bay."""
     (v_, y), a = RIDGE[j], BAY_(t)
     end = f"min(1, sqrt(max(0, 1 - pow(max(0, abs(2 * {a} - 1) - 0.72) / 0.28, 2))))"
-    wild = f"(rand(round(({t}) * na) * 17 + {j} + 97 * k) - 0.5)"
+    wild = f"(rand({own if own is not None else f'round(({t}) * na) * 17'} + {j} + 97 * k) - 0.5)"
     swell = f"sin(1000 * {a} + 90 * k + {j * 23})"
     return [f"xo + l_ * ({a} - 0.5) + 0.05 * {wild}", f"h * {y} * {end} * (0.97 + 0.03 * {swell} + 0.06 * {wild})" if 0 < y else "-0.02", f"zr + rw / 2 * {v_} * (0.55 + 0.45 * {end}) * (1 + 0.03 * {swell} + 0.05 * {wild})"]
 
 
-def ridge(m, lv, lift=0, when=None, **k):
+def ridge(m, lv, start, share, bays, lift=0, when=None):
+    """The heap as one smooth surface, from the share `start` of its length over the share `share`; `bays` near, half as many from the middle distance."""
     out_ = []
-    for j in range(len(RIDGE) - 1):
-        pts = [ridge_at(j + 1, "a0"), ridge_at(j + 1, "a1"), ridge_at(j, "a1"), ridge_at(j, "a0")]
+    for level in range(lv[0], lv[1] + 1):
+        n = bays if level == 0 else bays // 2
+        js = list(range(len(RIDGE)))[::1 if level == 0 else 2]
+        points = [ridge_at(j, f"({start} + ({share}) * {c / n:.4f})", 170 * c * (bays // n)) for j in js[::-1] for c in range(n + 1)]
         if lift:
-            pts = [[x, f"max(0.01, {y} + {lift})", z] for x, y, z in pts]
-        out_.append(sheet(0.012, pts[::-1], [0, 0, 0], m, lv, let=dict(k="floor(i / na)", a0="(i % na) / na", a1="(i % na + 1) / na", zr="(k - (rows_ - 1) / 2) * pr_"), count="rows_ * na", joined=True, when=when, **k))
+            points = [[x, f"max(0.012, {y} + {lift})", z] for x, y, z in points]
+        out_.append(shell(n + 1, points, 0.012, [0, 0, 0], m, (level, level), steps=1, let=dict(k="i", zr="(k - (rows_ - 1) / 2) * pr_"), count="rows_", joined=True, when=when, hide="back left right top bottom"))
     return out_
 
 
 compost_row = recipe("compost_row", "Compost windrow", M + "windrow 2.00 to 4.00 m wide and 1.00 to 2.00 m high, free length, aisle of 1.00 to 3.00 m; 55 to 65 degrees in the hot phase, turned every 3 to 7 days, 90 to 120 days until the compost is ready; aerated heap: perforated pipes of 100 to 150 mm in a bed of wood chips 15 cm deep under it, a blower that runs a few minutes each hour, driven by a timer (UMass Extension, FAO)", ["w", "h", "d"],
     [W(7, 2.4, 20, "Comprimento", "Length"), D(2.5, 1.5, 9, "Largura", "Width"), H(1.3, 0.6, 2.2), ratio("fresh", "Palha e folhas por cima", "Straw and leaves on it", 0.55), ratio("cover", "Manta de cobertura", "Breathing cover", 0.3), switch("air", "Ar soprado por baixo", "Air blown in from below", True), switch("plate", "Estaca com termômetro e número", "Thermometer and number stake", True), stuff("mass", "Composto", "Compost", "compost_mat", "compost"), CLOTH("cloth_sand", "Manta", "Cover", when="cover > 0")],
-    [ridge("mass", MID, when="a1 > cover_ + 0.001"), box("l_ * 0.9", "h * 0.9", "rw * 0.84", ["xo", 0, "(i - (rows_ - 1) / 2) * pr_"], "mass", FAR, count="rows_", taper=0.45, turn=[180, 0, 0]), ridge("cloth", MID, 0.03, when="a1 <= cover_ + 0.001"), box("l_ * cov_ * 0.96", "h * 0.94", "rw * 0.88", ["xo - l_ / 2 + l_ * cov_ * 0.5", 0, "(i - (rows_ - 1) / 2) * pr_"], "cloth", FAR, count="cover_ > 0.05 ? rows_ : 0", taper=0.45, turn=[180, 0, 0]),
+    [ridge("mass", MID, "cover_", "1 - cover_", 16), box("l_ * 0.9", "h * 0.9", "rw * 0.84", ["xo", 0, "(i - (rows_ - 1) / 2) * pr_"], "mass", FAR, count="rows_", taper=0.45, turn=[180, 0, 0]), ridge("cloth", MID, "0", "cover_", 8, 0.03, when="cover_ > 0.001"), box("l_ * cov_ * 0.96", "h * 0.94", "rw * 0.88", ["xo - l_ / 2 + l_ * cov_ * 0.5", 0, "(i - (rows_ - 1) / 2) * pr_"], "cloth", FAR, count="cover_ > 0.05 ? rows_ : 0", taper=0.45, turn=[180, 0, 0]),
      # clods, twigs, straw, leaves
      box("0.04 + 0.10 * rand(i * 5 + 1)", 0.05, "0.04 + 0.08 * rand(i * 5 + 2)", [f"xo + l_ * 0.92 * (ua - 0.5)", "h * max(0, 1.02 - pow(abs(uv), 1.7)) * (abs(ua - 0.5) > 0.36 ? 0.5 : 0.98) - 0.02", "zr + rw / 2 * uv * 1.04"], ["mass", "compost_fresh", "mulch"], MID, let=dict(k="i % rows_", zr="(k - (rows_ - 1) / 2) * pr_", ua="cov_ + (1 - cov_) * rand(i * 5 + 3)", uv="2 * rand(i * 5 + 4) - 1"), count="rows_ > 1 ? 40 : 50", turn=["80 * rand(i + 5)", "180 * rand(i + 6)", 0], pick="i"),
      box("0.09 + 0.16 * rand(i * 5 + 17)", 0.007, "0.008 + 0.014 * rand(i * 5 + 18)", ["xo + l_ * 0.92 * (ua - 0.5)", "h * max(0, 1.02 - pow(abs(uv), 1.7)) * (abs(ua - 0.5) > 0.43 ? 0.35 : abs(ua - 0.5) > 0.37 ? 0.62 : 1) - 0.002", "zr + rw / 2 * uv * 1.03"], ["leaf_straw", "bark_brown", "pine", "mulch", "weathered"], NEAR, let=dict(k="i % rows_", zr="(k - (rows_ - 1) / 2) * pr_", ua="cov_ + (1 - cov_) * rand(i * 5 + 13)", uv="1.9 * rand(i * 5 + 14) - 0.95", tt="(uv > 0 ? 1 : -1) * atan2(1.7 * h * pow(abs(uv), 0.7), rw / 2)"), count="round(fresh * (rows_ > 1 ? 90 : 130))", turn=["tt + 24 * (rand(i * 5 + 15) - 0.5)", "180 * rand(i * 5 + 16)", "20 * (rand(i * 5 + 19) - 0.5)"], pick="i"),

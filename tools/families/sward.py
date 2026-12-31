@@ -8,7 +8,7 @@ SLICES = (0.16, 0.38, 0.62, 0.86)
 
 
 def sward(wide, deep, at, tall, leaf="leaf", tip=None, when=None, oval=False, many=(2, 1), tufts=9, bare=False, rims=(28, 16), **k):
-    """Grass over `wide` by `deep` metres about `at` (its foot), `tall` metres high. `many`: how often the four slices are used near and from the middle distance; `oval`: the lawn is an ellipse as large as that; `bare`: the slices alone, for many small pieces (`count`); `rims`: the most blades of the rim, near and middle, along each side."""
+    """Grass over `wide` by `deep` metres about `at` (its foot), `tall` metres high. `many`: how often the four slices are used near and from the middle distance; `oval`: the lawn is an ellipse as large as that; `bare`: the slices alone, for many small pieces (`count`); `rims`: the most strips round the rim of an oval, near and middle."""
     out = []
     x, y, z = at
     ring = [(math.cos(a * math.pi / 8), math.sin(a * math.pi / 8)) for a in range(17)]
@@ -31,11 +31,15 @@ def sward(wide, deep, at, tall, leaf="leaf", tip=None, when=None, oval=False, ma
         if oval:
             edge = dict(a_=f"360 * (i + 0.5) / n", bx=f"{fw} / 2 * cos(a_)", bz=f"{fd} / 2 * sin(a_)", yaw_=f"atan2({fd} * cos(a_), {fw} * sin(a_))")
             out.append(card_("lawn", leaf, f"3.1416 * ({fw} + {fd}) / 2 / n * 1.5", f"({tall}) * (0.95 + 0.3 * rand(i * 3))", rim.replace("2 * (", "1.57 * ("), edge, [f"{x} + bx * 0.985", y, f"{z} + bz * 0.985"], ["10 + 12 * rand(i * 3 + 1)", "yaw_", 0], (lv, lv), plain=True, when=when, **k))
-        else:
+        else:  # along each side two rows of the same strip, out of step
             for long, far, turn in ((fw, fd, 0), (fd, fw, 90)):
-                nn = f"2 * clamp(round({long} / {cw * 0.72:.3f}), 2, {most})"
-                along, out_ = f"({long} * ((floor(i / 2) + 0.5) / (n / 2) - 0.5))", f"(i % 2 == 0 ? 1 : -1) * ({far} / 2 - 0.012)"
-                out.append(card_("lawn", leaf, f"{long} / (n / 2) * 1.25", f"({tall}) * (0.95 + 0.3 * rand(i * 3 + {turn}))", nn, {}, [f"{x} + {along if turn == 0 else out_}", y, f"{z} + {out_ if turn == 0 else along}"], ["10 + 12 * rand(i * 3 + 1)", f"{turn} + (i % 2) * 180", 0], (lv, lv), plain=True, when=when, **k))
+                for s in (1, -1):
+                    for row in range(2 - lv):
+                        lean, up, shift = 0.10 + 0.16 * row, f"({tall}) * {1.12 - 0.12 * row:.2f}", 0.5 * row + 0.23 * (s + 1)
+                        foot, tip = f"{s} * ({far} / 2 - {0.010 + 0.012 * row:.3f})", f"{s} * ({far} / 2 - {0.010 + 0.012 * row:.3f} + ({tall}) * {lean:.2f})"
+                        ends = [f"{e} * {long} / 2" for e in ((1, -1) if (s > 0) == (turn == 0) else (-1, 1))][::-1]
+                        put = (lambda q, y_, o: [q, y_, o]) if turn == 0 else (lambda q, y_, o: [o, y_, q])
+                        out.append(shell(2, [put(ends[0], 0, foot), put(ends[1], 0, foot), put(ends[0], up, tip), put(ends[1], up, tip)], 0.001, [x, y, z], leaf, (lv, lv), steps=1, picture="lawn", points=[[f"{shift:.2f}", 0.02], [f"{long} / 0.36 + {shift:.2f}", 0.02], [f"{shift:.2f}", 0.98], [f"{long} / 0.36 + {shift:.2f}", 0.98]], hide="left right top bottom", when=when, **k))
     if not tufts:
         return out
     round_ = " && ux_ * ux_ + uz_ * uz_ < 0.8" if oval else ""

@@ -3,6 +3,7 @@ Usage: python tools/families/bridges.py"""
 from rail import about, rail_line, swept, together
 from parts import *
 from signals import GLYPH, outline, scaled
+from true_rocks import cobble
 
 M = "Market sizes: "
 W = lambda d, lo, hi, pt="Comprimento", en="Length", **k: length("w", pt, en, d, lo, hi, "x", step=0.1, **k)
@@ -385,7 +386,7 @@ culvert = recipe("culvert", "Culvert", M + "concrete pipes 60 cm to 1.50 m in di
          on("form == 0", [prism(0.25, [["-pit / 2", 0], ["pit / 2", 0], ["pit / 2", "hh"], ["-pit / 2", "hh"]], [-0.125, 0, CELL], "stone", ALL, let=dict(k="i"), turn=[0, 90, 0], count="cells", joined=True, holes=[[[a, f"dia / 2 + t + {b}"] for a, b in round_("(dia / 2)")]])]), on("form == 1", [prism(0.25, [["-pit / 2", 0], ["-dia / 2", 0], ["-dia / 2", "t + dia", 0.1], ["dia / 2", "t + dia", 0.1], ["dia / 2", 0], ["pit / 2", 0], ["pit / 2", "hh"], ["-pit / 2", "hh"]], [-0.125, 0, CELL], "stone", ALL, let=dict(k="i"), turn=[0, 90, 0], count="cells", joined=True), box(0.25, "t", "ow", [-0.125, 0, 0], "stone", ALL, joined=True)]),
          box(0.4, 0.14, "cells * pit + 0.3", [-0.12, "hh", 0], "stone", ALL, round=0.02, joined=True), sheet(0.22, [[-0.12, 0, f"{sg} * z0"], ["wl * 0.87", 0, f"{sg} * (z0 + wl * 0.5)"], ["wl * 0.87", "0.3 + dia * 0.15", f"{sg} * (z0 + wl * 0.5)"], [-0.12, "hh - 0.02", f"{sg} * z0"]], [0, 0, 0], "stone", ALL, count=2, joined=True), upright([[-0.02, "-z0"], ["wl * 0.87", "-z0 - wl * 0.5"], ["wl * 0.87", "z0 + wl * 0.5"], [-0.02, "z0"]], "t * 0.9", [0, 0, 0], "stone", ALL, joined=True), box(0.25, "t * 0.9 + 0.12", "2 * z0 + wl - 0.3", ["wl * 0.87 - 0.13", 0, 0], "stone", ALL, round=0.015, joined=True),
          on("water", [upright([[-0.25, "-z0 + 0.12"], ["wl * 0.87 - 0.26", "-z0 - wl * 0.4 + 0.1"], ["wl * 0.87 - 0.26", "z0 + wl * 0.4 - 0.1"], [-0.25, "z0 - 0.12"]], 0.02, [0, "t * 0.9 + 0.045", 0], "water", ALL), box(0.35, 0.02, "2 * z0 + wl * 0.6", ["wl * 0.87 + 0.17", 0.03, 0], "water", MID)]),
-         on("rocks", [box("sz_", "sz_ * 0.6", "sz_ * 0.8", ["wl * 0.87 + 0.15 + 1.2 * rand(i * 5 + 1)", -0.04, "(2 * z0 + wl) * (rand(i * 5 + 2) - 0.5)"], ["rip", "rock", "rip"], ALL, let=dict(sz_="0.22 + 0.3 * rand(i * 5 + 3)"), count="min(70, round((2 * z0 + wl) * 8))", pick="floor(rand(i) * 3)", turn=["18 * rand(i * 3)", "360 * rand(i * 7)", "18 * rand(i * 9)"], round=0.006)])],
+         on("rocks", [*[cobble(form, ["rip", "rock", "rip"], "min(70, round((2 * z0 + wl) * 8))", dict(sz_="0.24 + 0.3 * rand(i * 5 + 3)"), ("sz_ * 0.55", "sz_ * 0.72", "sz_ * 0.46"), ["wl * 0.87 + 0.15 + 1.2 * rand(i * 5 + 1)", "0 - sz_ * 0.14", "(2 * z0 + wl) * (rand(i * 5 + 2) - 0.5)"], ["18 * rand(i * 3)", "360 * rand(i * 7)", "18 * rand(i * 9)"], when=f"i % 3 == {n}", pick="floor(rand(i) * 3)") for n, form in enumerate(("rock_block", "rock_layered", "rock_wedge"))], box("sz_", "sz_ * 0.6", "sz_ * 0.8", ["wl * 0.87 + 0.15 + 1.2 * rand(i * 5 + 1)", -0.04, "(2 * z0 + wl) * (rand(i * 5 + 2) - 0.5)"], ["rip", "rock", "rip"], FROM_MID, let=dict(sz_="0.22 + 0.3 * rand(i * 5 + 3)"), count="min(70, round((2 * z0 + wl) * 8))", pick="floor(rand(i) * 3)", turn=["18 * rand(i * 3)", "360 * rand(i * 7)", "18 * rand(i * 9)"])])],
     loose=True, over=0.12, facts=[fact("pieces", "Peças de tubo no trecho", "Pipes in the run", "cells * np_", when="form == 0")])
 
 if __name__ == "__main__":

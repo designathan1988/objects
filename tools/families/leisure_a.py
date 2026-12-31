@@ -53,7 +53,7 @@ pavement = recipe("pavement", "Outdoor paving", "ABNT NBR 9781-1 (interlocking p
          nw="max(1, round(a / 0.95))", wl="(a - 0.002) / nw", wa="min(0.13, b * 0.14)", nb="max(1, min(floor(40 / nw) + 1, round((b - 2 * wa) / 0.36)))", ws="(b - 2 * wa) / (nb - 0.5)", wt="ws / 2", kx="max(1, round(w))", kz="max(1, round(d - 0.2))"),
     facts=[area(), fact("pieces", "Peças", "Pieces", "lay < 2 ? round(nx * nz / 2) : nx * nz", when="lay < 4")])
 
-GROUND = ["leaf", "gravel", "sand_loose", "mulch_bed", "soil"]
+GROUND = ["lawn_ground", "gravel", "sand_loose", "mulch_bed", "soil"]
 SPOT = dict(ux="-1 + 2 * (i % gx + 0.1 + 0.8 * rand(i * 7 + 3)) / gx", uz="-1 + 2 * (floor(i / gx) + 0.1 + 0.8 * rand(i * 7 + 4)) / gz")  # each its own cell of a grid, so that nothing bunches
 SPOTS = "form == 0 || ux * ux + uz * uz < 0.93"
 at_spot = lambda y, m=0.03: [f"ux * (rx - {m})", y, f"uz * (rz - {m})"]
