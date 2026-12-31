@@ -752,42 +752,4 @@ def pierced_star():
     Image.fromarray(np.uint8(np.clip(im, 0, 1) * 255 + 0.5), "RGBA").resize((512, 512), Image.LANCZOS).save(os.path.join(OUT, "card_pierced_star.png"), optimize=True); print("card_pierced_star")
 
 
-def icons():
-    """Three small paintings on gold for a wall of icons: robed figures seen from in front, flat, with a round light behind the head. Our own; no picture is copied."""
-    for k, (robe, cloak, fold, hair) in enumerate((("#7a2f2b", "#2f4a6e", "#8fa9c4", "#4a3323"), ("#2f4a6e", "#6d2a3a", "#c98f8a", "#5a4a3c"), ("#b8893f", "#3f5f4a", "#a9c09a", "#b9b1a4"))):
-        b = Beast(1.0, 1.5)
-        b.a[:] = True
-        rng = np.random.default_rng(k)
-        n = gaussian_filter(rng.standard_normal(b.x.shape), 40); n /= n.std()
-        b.c[:] = lin("#c79a45"); b.c *= (1 + 0.06 * n)[..., None]
-        ink = "#3a2a1c"
-        halo = np.hypot(b.x - 0.5, b.y - 1.16)
-        b.c = np.where((halo < 0.215)[..., None], lin("#e0bb62") * (1 + 0.05 * n)[..., None], b.c); b.c = np.where((np.abs(halo - 0.212) < 0.006)[..., None], lin("#8a3a26"), b.c)
-        b.stroke([(0.5, -0.05), (0.5, 0.35), (0.5, 0.80), (0.5, 0.92)], [0.30, 0.27, 0.23, 0.13], robe, 0.18, ink)
-        for q in (-0.16, -0.06, 0.05, 0.15):
-            b.stroke([(0.5 + q * 1.3, 0.0), (0.5 + q * 1.1, 0.4), (0.5 + q * 0.7, 0.78)], [0.006, 0.007, 0.003], ink, 0, ink)
-        for s in (1, -1):  # the cloak falls from both shoulders
-            b.stroke([(0.5 + s * 0.28, -0.05), (0.5 + s * 0.27, 0.40), (0.5 + s * 0.25, 0.78), (0.5 + s * 0.10, 0.93)], [0.12, 0.11, 0.09, 0.05], cloak, 0.22, ink)
-            for q in (-0.04, 0.02, 0.06):
-                b.stroke([(0.5 + s * (0.28 + q), 0.0), (0.5 + s * (0.27 + q * 0.8), 0.42), (0.5 + s * (0.235 + q * 0.5), 0.80)], [0.004, 0.006, 0.002], fold, 0, fold)
-        b.stroke([(0.62, 0.55), (0.56, 0.66), (0.535, 0.74)], [0.055, 0.045, 0.030], robe, 0.2, ink); b.stroke([(0.535, 0.74), (0.525, 0.80), (0.522, 0.84)], [0.028, 0.026, 0.010], "#c08a5c", 0.15, ink)  # a hand raised before the breast
-        b.stroke([(0.34, 0.56), (0.40, 0.60)], [0.05, 0.035], "#c08a5c", 0.15, ink); b.stroke([(0.33, 0.52), (0.33, 0.70)], [0.050, 0.050], ("#8a3a26", "#e4d6ac", "#5d4a86")[k], 0.1, ink)  # a book or a scroll
-        b.stroke([(0.5, 0.92), (0.5, 0.99)], [0.045, 0.042], "#b27e52", 0.1, ink)
-        b.stroke([(0.5, 1.07), (0.5, 1.17), (0.5, 1.27)], [0.105, 0.128, 0.112], hair, 0.15, ink)
-        b.stroke([(0.5, 1.035), (0.5, 1.10), (0.5, 1.19), (0.5, 1.235)], [0.042, 0.070, 0.079, 0.060], "#c99566", 0.10, ink)
-        if k != 1:
-            b.stroke([(0.5, 0.985), (0.5, 1.045), (0.5, 1.072)], [0.030, 0.052, 0.040], hair, 0.15, ink); b.stroke([(0.475, 1.068), (0.5, 1.062), (0.525, 1.068)], [0.004, 0.006, 0.004], "#8a4a36", 0, "#8a4a36")
-        else:
-            b.stroke([(0.478, 1.068), (0.5, 1.062), (0.522, 1.068)], [0.004, 0.007, 0.004], "#8a4a36", 0, "#8a4a36")
-        for s in (1, -1):
-            b.stroke([(0.5 + s * 0.052, 1.158), (0.5 + s * 0.032, 1.165), (0.5 + s * 0.014, 1.156)], [0.003, 0.008, 0.003], "#f0e2c8", 0, ink); b.dot(0.5 + s * 0.032, 1.160, 0.0065, "#241a12"); b.stroke([(0.5 + s * 0.060, 1.182), (0.5 + s * 0.035, 1.192), (0.5 + s * 0.010, 1.184)], [0.003, 0.0045, 0.003], ink, 0, ink)
-        b.stroke([(0.5, 1.175), (0.497, 1.13), (0.503, 1.10)], [0.004, 0.005, 0.009], "#a06d44", 0, "#a06d44")
-        e = np.minimum(np.minimum(b.x, 1 - b.x), np.minimum(b.y, 1.5 - b.y))
-        b.c = np.where((e < 0.030)[..., None], lin("#7a2f2b"), b.c); b.c = np.where((np.abs(e - 0.036) < 0.006)[..., None], lin("#e0bb62"), b.c)
-        crack = np.abs(gaussian_filter(rng.standard_normal(b.x.shape), 22)); crack /= crack.std()
-        b.c = np.where((crack < 0.012)[..., None], b.c * 0.6, b.c)
-        im = Image.fromarray(np.uint8(np.clip(b.c, 0, 0.97) ** (1 / 2.2) * 255 + 0.5)).resize((b.w // 2, b.h // 2), Image.LANCZOS).convert("RGBA")
-        im.save(os.path.join(OUT, f"card_icon_{k + 1}.png"), optimize=True); print(f"card_icon_{k + 1}", im.size)
-
-
-MORE = {n: f for n, f in list(globals().items()) if callable(f) and (n.startswith(("wallpaper_", "woven_", "fresco_", "screen_")) or n in ("millefleurs", "tapestry_border", "painted_garland", "sky_painted", "prayer_rug", "lace", "pierced_star", "icons"))}
+MORE = {n: f for n, f in list(globals().items()) if callable(f) and (n.startswith(("wallpaper_", "woven_", "fresco_", "screen_")) or n in ("millefleurs", "tapestry_border", "painted_garland", "sky_painted", "prayer_rug", "lace", "pierced_star"))}

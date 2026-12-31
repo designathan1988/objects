@@ -939,50 +939,6 @@
   "reach": 0.012,
   "skin": 0.12
  },
- "prow_dragon": {
-  "asset": "drakkar",
-  "turn": -90,
-  "cut": [
-   0.258,
-   0.5
-  ],
-  "without": [
-   [
-    -2,
-    -1,
-    -2,
-    2,
-    2,
-    0.665
-   ],
-   [
-    -1,
-    0.25,
-    0.6,
-    1,
-    0.345,
-    0.6735
-   ]
-  ],
-  "alone": true,
-  "stout": 0.012,
-  "quads": [
-   2200,
-   650,
-   120
-  ],
-  "lid": [
-   [
-    -0.06,
-    -0.01,
-    -0.25,
-    0.06,
-    0.02,
-    -0.06
-   ]
-  ],
-  "ball": 0.03
- },
  "raptor_bones": {
   "asset": "raptor_skeleton",
   "turn": 0,
@@ -1009,16 +965,6 @@
   "reach": 0.004,
   "shade": 0.6
  },
- "octopus": {
-  "asset": "octopus_baby",
-  "turn": 0,
-  "stout": 0.008,
-  "quads": [
-   2600,
-   800,
-   160
-  ]
- },
  "knight": {
   "asset": "armour_erik",
   "turn": -90,
@@ -1029,9 +975,44 @@
   ],
   "stout": 0.008
  },
- "knight_rider": {
-  "asset": "armour_horse",
+ "our_lady": {
+  "asset": "our_lady",
   "turn": 0,
+  "cut": [
+   0.073,
+   2
+  ],
+  "alone": true,
+  "stout": 0.008,
+  "quads": [
+   2200,
+   650,
+   120
+  ]
+ },
+ "pieta": {
+  "asset": "pieta",
+  "turn": 0,
+  "stout": 0.008,
+  "quads": [
+   2800,
+   800,
+   150
+  ]
+ },
+ "aztec_figure": {
+  "asset": "aztec_god",
+  "turn": 0,
+  "stout": 0.008,
+  "quads": [
+   2200,
+   650,
+   120
+  ]
+ },
+ "mounted_knight": {
+  "asset": "armour_horse",
+  "turn": -45,
   "quads": [
    4000,
    1100,

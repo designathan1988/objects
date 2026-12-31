@@ -1,6 +1,6 @@
 """Writes objects/materials.json: the game's own 91 names of today (their colours untouched) and the studio's new ones.
 Usage: python tools/make_materials.py"""
-import json, os, tempfile
+import json, os, re, tempfile
 try:
     import fcntl
     only = open(os.path.join(tempfile.gettempdir(), "city_materials.lock"), "w")
@@ -117,7 +117,14 @@ licences += [dict(what="textures/card_wild_*.png", source="set together by tools
              dict(what="textures/chance*.png", source="made by tools/make_chance.py", licence="CC0-1.0", holder="this project"),
              dict(what="addons/objects/shaders/surface.gdshaderinc: hex_grid, hex_layer", source="after https://github.com/mmikk/hextile-demo (Practical Real-Time Hex-Tiling, JCGT 11(2), 2022)", licence="MIT", holder="(c) 2022 mmikk")]
 licences += [dict(what="textures/tile_joints_*.jpg, reed_face_*.jpg, reed_ends_*.jpg, palm_fibre_*.jpg, palm_moss_*.jpg, house_panels_*.jpg, gilt_scroll_*.jpg, gilt_dents_*.jpg, gable_lower_*.jpg, gable_upper_*.jpg", source="made by tools/make_roof_textures.py", licence="CC0-1.0", holder="this project")]
+licences += [dict(what="textures/printed_ribbons_*.jpg, pebbles_set_*.jpg", source="made by tools/make_wall_skins.py", licence="CC0-1.0", holder="this project")]
 licences += [dict(what="textures/wicker_weave_*.jpg", source="made by tools/make_wicker_textures.py", licence="CC0-1.0", holder="this project"), dict(what="textures/card_lawn.png", source="made by tools/make_lawn_card.py", licence="CC0-1.0", holder="this project"), dict(what="textures/wind_ripples_*.jpg", source="made by tools/make_sand_texture.py", licence="CC0-1.0", holder="this project")]
+_measures = os.path.join(ROOT, "tools", "families", "measures")
+for _f in sorted(os.listdir(_measures)):  # bodies measured by tools/sculpt.py on models of a free licence: the numbers and the pictures
+    _n, _s = _f[:-5], json.load(open(os.path.join(_measures, _f), encoding="utf8"))["source"]
+    _free = re.search(r", (?:Sketchfab|Poly Haven), (CC0|CC BY 4\.0), http", _s).group(1)
+    licences.append(dict(what=f"textures/carved_{_n}.png, {_n}_*.jpg, card_{_n}.png and tools/families/measures/{_f}", source="measured by tools/sculpt.py on: " + _s, licence={"CC0": "CC0-1.0", "CC BY 4.0": "CC-BY-4.0"}.get(_free, _free), holder=_s.split(", ")[-4]))
+licences += [dict(what="textures/carousel_horse_*_colour.jpg", source="the paint of tools/sculpt.py over the measured carousel horse", licence="CC-BY-4.0", holder="see carousel_horse.json"), dict(what="textures/card_icon_*.png", source="cut by tools/make_icons.py from photographs of paintings: Cleveland Museum of Art 1966.237.a, 1966.237.b, 1966.237.c, 1952.111, 2010.154, https://clevelandart.org/art/1966.237.a", licence="CC0-1.0", holder="Cleveland Museum of Art")]
 extra = os.path.join(ROOT, "tools", "materials")  # what a family needs besides: one file each, {"materials": [[name, finish, rgb, set, rough, metal, family, [pt, en], {more}]]}
 for f in sorted(os.listdir(extra)) if os.path.isdir(extra) else []:
     for m in json.load(open(os.path.join(extra, f), encoding="utf8"))["materials"]:
