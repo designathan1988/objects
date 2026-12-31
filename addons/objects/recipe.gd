@@ -1313,7 +1313,15 @@ static func triangles(p: Part, level: int = 0) -> int:
 			var hide: PackedStringArray = p.common.hide
 			var up: int = net.rows - 1
 			var over: int = net.wide - 1
-			var out: int = 2 * up * over * (int(not hide.has("front")) + int(not hide.has("back")))
+			var seen: int = 0
+			for r: int in up:
+				for c: int in over:
+					var k: int = r * net.wide + c
+					if same_point(net.at, k, k + net.wide + 1): # where corners meet in one point there is nothing to see
+						continue
+					seen += int(not (same_point(net.at, k, k + 1) or same_point(net.at, k + 1, k + net.wide + 1)))
+					seen += int(not (same_point(net.at, k, k + net.wide) or same_point(net.at, k + net.wide, k + net.wide + 1)))
+			var out: int = seen * (int(not hide.has("front")) + int(not hide.has("back")))
 			if not net.along:
 				out += 2 * over * (int(not hide.has("bottom")) + int(not hide.has("top")))
 			if not net.around:
@@ -1514,6 +1522,11 @@ static func _eased_line(line: PackedFloat64Array, from: int, step: int, m: int, 
 				var _full: bool = out.append(a * line[p + k] + b * slope[i * 3 + k] + c * line[p + step * 3 + k] + e * slope[i * 3 + 3 + k])
 	var end: int = (from + step * (m - 1)) * 3
 	out.append_array([line[end], line[end + 1], line[end + 2]])
+
+
+## Whether two points of a net are one.
+static func same_point(at: PackedFloat64Array, a: int, b: int) -> bool:
+	return at[a * 3] == at[b * 3] and at[a * 3 + 1] == at[b * 3 + 1] and at[a * 3 + 2] == at[b * 3 + 2]
 
 
 static func shelled(p: Part, level: int = 0) -> Net:

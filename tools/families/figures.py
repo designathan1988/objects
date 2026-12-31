@@ -45,7 +45,7 @@ def statue_of(id, en, sizes, figures, tall, stone="marble_ivory"):
 
 
 statue = statue_of("statue", "Statue", "figures of 1.50 to 3.50 m on pedestals of 60 cm to 4 m; garden pieces of 60 cm to 1.60 m", [("angel", "angel", "Anjo", "Angel"), ("venus", "venus", "Vênus", "Venus"), ("saint", "saint", "Santa", "Saint")], (3.2, 0.8, 9))
-beasts = statue_of("statue_beast", "Animal statue", "lions and eagles of 80 cm to 3 m on pedestals of 50 cm to 3 m, in pairs at gates and stairs", [("lion_shield", "lion", "Leão com escudo", "Lion with a shield"), ("lion_seated", "sitting_lion", "Leão sentado", "Seated lion"), ("eagle", "eagle", "Águia", "Eagle"), ("sphinx", "sphinx", "Esfinge", "Sphinx")], (2.4, 0.6, 7), "limestone")
+beasts = statue_of("statue_beast", "Animal statue", "lions and eagles of 80 cm to 3 m on pedestals of 50 cm to 3 m, in pairs at gates and stairs", [("lion_shield", "lion", "Leão com escudo", "Lion with a shield"), ("lion_seated", "sitting_lion", "Leão sentado", "Seated lion"), ("eagle", "eagle", "Águia", "Eagle"), ("guardian_lion", "guardian", "Leão guardião chinês", "Chinese guardian lion"), ("sphinx", "sphinx", "Esfinge", "Sphinx")], (2.4, 0.6, 7), "limestone")
 riders = statue_of("statue_rider", "Equestrian statue", "riders one and a half times life size, 3 to 5 m high, on pedestals of 2 to 6 m", [("rider", "rider", "Cavaleiro", "Rider"), ("horse_tamer", "tamer", "Domador e cavalo", "Horse and tamer")], (5.4, 1.2, 12), "bronze_rubbed")
 
 # ------------------------------------------------------------------ totem pole

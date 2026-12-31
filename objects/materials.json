@@ -374,6 +374,8 @@
   {"name": "skin_fish_manta", "finish": "paint", "rgb": "#ffffff", "tile_m": 1.0, "rough": 0.42, "metal": 0, "maps": {"color": "textures/fish_manta_colour.jpg", "normal": "textures/fish_manta_normal.jpg", "orm": "textures/fish_manta_orm.jpg"}},
   {"name": "skin_sea_turtle", "finish": "paint", "rgb": "#ffffff", "tile_m": 1.0, "rough": 0.42, "metal": 0, "maps": {"color": "textures/sea_turtle_colour.jpg", "normal": "textures/sea_turtle_normal.jpg", "orm": "textures/sea_turtle_orm.jpg"}},
   {"name": "skin_fish_yellowfin_far", "finish": "paint", "rgb": "#8fb0d8", "tile_m": 1.0, "rough": 0.5, "metal": 0, "maps": {"color": "textures/fish_yellowfin_colour.jpg", "normal": "textures/fish_yellowfin_normal.jpg", "orm": "textures/fish_yellowfin_orm.jpg"}},
+  {"name": "skin_fish_clown", "finish": "paint", "rgb": "#ffffff", "tile_m": 1.0, "rough": 0.5, "metal": 0, "maps": {"color": "textures/fish_clown_colour.jpg", "normal": "textures/fish_clown_normal.jpg", "orm": "textures/fish_clown_orm.jpg"}},
+  {"name": "skin_dove", "finish": "paint", "rgb": "#ffffff", "tile_m": 1.0, "rough": 0.5, "metal": 0, "maps": {"color": "textures/dove_colour.jpg", "normal": "textures/dove_normal.jpg", "orm": "textures/dove_orm.jpg"}},
   {"name": "fire", "finish": "none", "rgb": "#ff7414", "tile_m": 0.3, "rough": 0.9, "metal": 0, "maps": null, "flame": true},
   {"name": "fire_large", "finish": "none", "rgb": "#ff7010", "tile_m": 1.0, "rough": 0.9, "metal": 0, "maps": null, "flame": true},
   {"name": "fire_flare", "finish": "none", "rgb": "#ff8a24", "tile_m": 0.7, "rough": 0.9, "metal": 0, "maps": null, "flame": true},

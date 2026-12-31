@@ -219,6 +219,42 @@
      "orm": "textures/fish_yellowfin_orm.jpg"
     }
    }
+  ],
+  [
+   "skin_fish_clown",
+   "paint",
+   "#ffffff",
+   "fish_clown",
+   0.5,
+   0,
+   null,
+   null,
+   {
+    "tile_m": 1.0,
+    "maps": {
+     "color": "textures/fish_clown_colour.jpg",
+     "normal": "textures/fish_clown_normal.jpg",
+     "orm": "textures/fish_clown_orm.jpg"
+    }
+   }
+  ],
+  [
+   "skin_dove",
+   "paint",
+   "#ffffff",
+   "dove",
+   0.5,
+   0,
+   null,
+   null,
+   {
+    "tile_m": 1.0,
+    "maps": {
+     "color": "textures/dove_colour.jpg",
+     "normal": "textures/dove_normal.jpg",
+     "orm": "textures/dove_orm.jpg"
+    }
+   }
   ]
  ]
 }

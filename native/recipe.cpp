@@ -2066,7 +2066,16 @@ int triangles(const Part& p, int level) {
         return n;
       };
       const int up = static_cast<int>(net.rows) - 1, over = static_cast<int>(net.wide) - 1;
-      return 2 * up * over * shown({Side::front, Side::back}) + (net.along ? 0 : 2 * over * shown({Side::bottom, Side::top})) + (net.around ? 0 : 2 * up * shown({Side::left, Side::right}));
+      const auto same = [&](std::size_t a, std::size_t b) { return net.at[a][0] == net.at[b][0] && net.at[a][1] == net.at[b][1] && net.at[a][2] == net.at[b][2]; };
+      int seen = 0;
+      for (std::size_t r = 0; r + 1 < net.rows; ++r)
+        for (std::size_t c = 0; c + 1 < net.wide; ++c) {
+          const std::size_t k = r * net.wide + c, across = k + net.wide + 1;
+          if (same(k, across)) continue;  // where corners meet in one point there is nothing to see
+          seen += !(same(k, k + 1) || same(k + 1, across));
+          seen += !(same(k, k + net.wide) || same(k + net.wide, across));
+        }
+      return seen * shown({Side::front, Side::back}) + (net.along ? 0 : 2 * over * shown({Side::bottom, Side::top})) + (net.around ? 0 : 2 * up * shown({Side::left, Side::right}));
     }
     case Shape::sheet: return p.flat ? (near ? 12 : level == 1 ? 4 : 2) : near ? 192 : level == 1 ? 16 : 2;
     case Shape::card: return 2;

@@ -747,5 +747,224 @@
    130,
    30
   ]
+ },
+ "dove": {
+  "asset": "dove",
+  "turn": 90,
+  "cut": [
+   0.086,
+   2
+  ],
+  "alone": true,
+  "side": 512,
+  "paint": true,
+  "stout": 0.017,
+  "quads": [
+   520,
+   150,
+   30
+  ],
+  "together": [
+   30,
+   30,
+   60
+  ],
+  "grain": 0.005
+ },
+ "dove_cast": {
+  "asset": "dove",
+  "turn": 90,
+  "cut": [
+   0.086,
+   2
+  ],
+  "alone": true,
+  "side": 512,
+  "stout": 0.017,
+  "quads": [
+   900,
+   240,
+   40
+  ],
+  "grain": 0.005
+ },
+ "guardian_lion": {
+  "asset": "guardian_lion",
+  "turn": -90,
+  "quads": [
+   2800,
+   800,
+   180
+  ],
+  "ball": 0.05,
+  "grain": 0.005,
+  "stout": 0.008,
+  "lid": [
+   [
+    -0.33,
+    -0.01,
+    -0.54,
+    0.33,
+    0.02,
+    0.54
+   ]
+  ]
+ },
+ "fish_clown": {
+  "asset": "clownfish",
+  "turn": 180,
+  "side": 512,
+  "paint": true,
+  "long": true,
+  "only": [
+   0,
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "rings": [
+   [
+    13,
+    12
+   ],
+   [
+    9,
+    7
+   ],
+   [
+    7,
+    5
+   ]
+  ]
+ },
+ "dragon_shaft": {
+  "asset": "dragon_pillar",
+  "turn": 0,
+  "cut": [
+   0.185,
+   0.655
+  ],
+  "alone": true,
+  "quads": [
+   3400,
+   1000,
+   120
+  ],
+  "stout": 0.008,
+  "ball": 0.03,
+  "lid": [
+   [
+    -0.11,
+    0.985,
+    -0.11,
+    0.11,
+    1.0,
+    0.11
+   ],
+   [
+    -0.11,
+    0,
+    -0.11,
+    0.11,
+    0.012,
+    0.11
+   ]
+  ]
+ },
+ "dragon_bust": {
+  "asset": "dragon_quick",
+  "turn": 0,
+  "stout": 0.01,
+  "quads": [
+   3600,
+   1000,
+   200
+  ]
+ },
+ "prow_dragon": {
+  "asset": "drakkar",
+  "turn": -90,
+  "cut": [
+   0.258,
+   0.5
+  ],
+  "without": [
+   [
+    -2,
+    -1,
+    -2,
+    2,
+    2,
+    0.665
+   ],
+   [
+    -1,
+    0.25,
+    0.6,
+    1,
+    0.345,
+    0.6735
+   ]
+  ],
+  "alone": true,
+  "stout": 0.012,
+  "quads": [
+   2200,
+   650,
+   120
+  ],
+  "lid": [
+   [
+    -0.06,
+    -0.01,
+    -0.25,
+    0.06,
+    0.02,
+    -0.06
+   ]
+  ],
+  "ball": 0.03
+ },
+ "raptor_bones": {
+  "asset": "raptor_skeleton",
+  "turn": 0,
+  "long": true,
+  "stout": 0.012,
+  "grain": 0.004,
+  "ball": 0,
+  "soft": 0.7,
+  "quads": [
+   5500,
+   1650,
+   260
+  ],
+  "together": [
+   400,
+   400,
+   400
+  ],
+  "each": [
+   0.00012,
+   0.0012,
+   null
+  ],
+  "reach": 0.004,
+  "shade": 0.6
+ },
+ "octopus": {
+  "asset": "octopus_baby",
+  "turn": 0,
+  "stout": 0.008,
+  "quads": [
+   2600,
+   800,
+   160
+  ]
  }
 }

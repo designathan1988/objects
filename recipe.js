@@ -238,7 +238,7 @@ export function triangles(p, level = 0) {
   if (kind === 'lathe') { const points = flat(p.points, level, false); return 2 * (points.length - 1) * latheSides(p, points, level) + ((p.sweep ?? 360) >= 360 ? 0 : 2 * (points.length - 2)) }
   if (kind === 'skin') { const { n, rows } = skinned(p, level); return 2 * n * (rows.length - 1) + n * (2 - ['bottom', 'top'].filter(k => p.hide?.includes(k)).length) }
   if (kind === 'tube') { const path = bent(p.path, p.bend ?? 0, level), n = tubeSides(p, level); return 2 * n * (path.length - 1) + (ring(path) ? 0 : 2 * (n - 2)) }
-  if (kind === 'shell') { const { R, C, around, along } = shelled(p, level), shown = (...k) => k.filter(v => !p.hide?.includes(v)).length; return 2 * (R - 1) * (C - 1) * shown('front', 'back') + (along ? 0 : 2 * (C - 1) * shown('bottom', 'top')) + (around ? 0 : 2 * (R - 1) * shown('left', 'right')) }
+  if (kind === 'shell') { const { R, C, around, along, P } = shelled(p, level), shown = (...k) => k.filter(v => !p.hide?.includes(v)).length, same = (a, b) => P[a][0] === P[b][0] && P[a][1] === P[b][1] && P[a][2] === P[b][2]; let seen = 0; /* where corners meet in one point there is nothing to see */ for (let r = 0; r + 1 < R; r++) for (let c = 0; c + 1 < C; c++) { const k = r * C + c; if (!same(k, k + C + 1)) seen += (same(k, k + 1) || same(k + 1, k + C + 1) ? 0 : 1) + (same(k, k + C) || same(k + C, k + C + 1) ? 0 : 1) } return seen * shown('front', 'back') + (along ? 0 : 2 * (C - 1) * shown('bottom', 'top')) + (around ? 0 : 2 * (R - 1) * shown('left', 'right')) }
   return kind === 'sheet' ? (p.flat ? [12, 4, 2] : [192, 16, 2])[level] : 2;
 }
 

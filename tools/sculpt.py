@@ -7,6 +7,7 @@ One piece of tools/sculpt.json:
   "axis"     [[share of the height, x, z, tilt] ...]: a line inside the body, from its foot to its crown, and how far the feelers point up (90: straight up) from there
   "front"    how much denser the columns stand in front than behind;  "nets": [[columns, rows] ...] for near, medium and far
   "rings"    [[columns, rows] ...] for a fish: its body in rings, its fins in a picture of its side, card_<name>.png
+  "each"     [share, share, null]: every body by itself (the bones of a skeleton), but for those with less than this share of the surface; null: all as one. "quads" then says how many triangles
   "side"     size of the relief picture
   "stout"    how much stouter (shares of the height) the body is made while its surface is shared out;  "back": true for what stands open behind;  "ball": the widest hole in a hollow cast;  "lid": boards [x0, y0, z0, x1, y1, z1] over larger ones
   "sorts"    [[bodies of the first material], [of the second] ...]: all measured as one, each mesh then of the material of what lies nearest
@@ -246,8 +247,10 @@ def stout(w, plan):
     import trimesh
     more, pitch = plan.get("stout", 0.006), plan.get("grain", 0.0042)
     dots = trimesh.sample.sample_surface(w, int(w.area / pitch ** 2 * 3), seed=5)[0]
-    low = w.vertices.min(0) - more - 5 * pitch
-    size = np.ceil((w.vertices.max(0) + more + 5 * pitch - low) / pitch).astype(int)
+    ball = plan.get("ball", 0.016)  # what a ball of this size cannot reach from outside lies within: a hollow cast with holes for a pole or a bolt
+    room = more + ball + 5 * pitch  # the ball must be able to roll all round it
+    low = w.vertices.min(0) - room
+    size = np.ceil((w.vertices.max(0) + room - low) / pitch).astype(int)
     full = np.zeros(size, bool)
     full[tuple(((dots - low) / pitch).astype(int).T)] = True
     far = nd.distance_transform_edt(~full) * pitch
@@ -256,7 +259,7 @@ def stout(w, plan):
         a, b = (np.clip(((np.array(q) - low) / pitch).astype(int), 0, size) for q in ((x0, y0, z0), (x1, y1, z1)))
         body[a[0]:b[0], a[1]:b[1], a[2]:b[2]] = True
     if plan.get("closed", True):  # hollow scans stand open below, or behind: a board closes them while they are filled
-        k = int(round((more + 5 * pitch) / pitch))
+        k = int(round(room / pitch))
         for axis, end in ((1, 0),) + (((2, 0),) if plan.get("back") else ()):
             board = np.zeros_like(body)
             at = [slice(None)] * 3
@@ -265,7 +268,6 @@ def stout(w, plan):
             board[tuple(at)] = nd.binary_fill_holes(nd.binary_closing(shade, iterations=6))
             body = nd.binary_fill_holes(body | board) & ~(board & ~body)
         body = nd.binary_opening(body, iterations=1) | (far <= more)
-        ball = plan.get("ball", 0.016)  # what a ball of this size cannot reach from outside lies within: a hollow cast with holes for a pole or a bolt
         clear = far > more + ball if ball else np.ones_like(body)
         named, _ = nd.label(clear)
         rim = np.unique(np.concatenate([named[k].ravel() for k in (0, -1)] + [named[:, k].ravel() for k in (0, -1)] + [named[:, :, k].ravel() for k in (0, -1)]))
@@ -336,9 +338,91 @@ def quads_of(w, many, plan, on=None):
     v = np.where((np.linalg.norm(near - v, axis=1) < 0.02 + plan.get("stout", 0.006))[:, None], near, v)
     if f.shape[1] == 3:
         f = np.c_[f, f[:, 2]]
-    if plan.get("open"):
-        f = one_side(v, f, w)
+    f = one_side(v, f, w) if plan.get("open") else mended(v, f)
     return v, f
+
+
+def spare(q, many):
+    """The body `q` in so many triangles, kept where it bends most, and two and two of them joined in one mesh where they lie most alike."""
+    import fast_simplification
+    v, f = np.asarray(q.vertices, np.float32), np.asarray(q.faces, np.int32)
+    if len(f) > many:
+        v, f = fast_simplification.simplify(v, f, target_count=int(many), agg=4)
+    f = f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 2] != f[:, 0])]
+    n = unit(np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]))
+    way = {(int(c[k]), int(c[(k + 1) % 3])): (t, k) for t, c in enumerate(f) for k in range(3)}
+    pairs = sorted((-float(n[t] @ n[way[(b, a)][0]]), t, k, *way[(b, a)]) for (a, b), (t, k) in way.items() if a < b and (b, a) in way)
+    free, out = np.ones(len(f), bool), []
+    for alike, t, k, u, l in pairs:
+        if alike < -0.5 and free[t] and free[u]:
+            free[t] = free[u] = False
+            a, b, c, d = f[t][k], f[u][(l + 2) % 3], f[t][(k + 1) % 3], f[t][(k + 2) % 3]  # the edge they share runs from a to c
+            out.append([a, b, c, d])
+    out += [[*c, c[2]] for c in f[free]]
+    return np.asarray(v, float), np.array(out, int)
+
+
+def bone_by_bone(m, many, least):
+    """What is made of many bodies that lie close (the bones of a skeleton): each by itself, so that the gaps between them stay open, in `many` triangles all together, shared out by the root of their area. Bodies of less than `least` of all the surface are left out."""
+    import trimesh
+    whole = pieces(m)
+    area = np.array([m.area_faces[c].sum() for c in whole]); area /= area.sum()
+    whole = [(c, a) for c, a in zip(whole, area) if a > least]
+    lo, hi = 0.0, 4.0 * many  # none has fewer than eight
+    share = lambda k: [max(8, k * a ** 0.6) for _, a in whole]
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if sum(share(mid)) < many else (lo, mid)
+    v, f, n = [], [], 0
+    for (c, a), t in zip(whole, share(lo)):
+        q = trimesh.Trimesh(m.vertices, m.faces[c], process=False); q.remove_unreferenced_vertices(); q.merge_vertices(merge_tex=True, merge_norm=True)
+        p, g = spare(q, round(t))
+        v.append(p), f.append(g + n); n += len(p)
+    return np.concatenate(v), np.concatenate(f)
+
+
+def mended(v, f):
+    """The tool leaves a few meshes out where its rows end: every hole is closed with a band of meshes laid across it."""
+    for _ in range(3):
+        way = {}
+        for c in f:
+            for a, b in zip(c, np.roll(c, -1)):
+                if a != b:
+                    way.setdefault((int(a), int(b)), 0)
+        rim = {}
+        for a, b in way:
+            if (b, a) not in way:
+                rim.setdefault(b, []).append(a)  # the hole runs the other way round
+        more = []
+        while rim:
+            start = next(iter(rim)); line, at = [start], start
+            while True:
+                to = rim[at].pop()
+                if not rim[at]:
+                    del rim[at]
+                if to in line:  # a round closed: what led to it goes on
+                    k = line.index(to); loop, line = line[k:], line[:k + 1]
+                    at = to
+                    n = len(loop)
+                    if n > 2:
+                        best = min(range(n), key=lambda t: sum(np.linalg.norm(v[loop[(t + j) % n]] - v[loop[(t - 1 - j) % n]]) for j in range(n // 2)))
+                        q = [loop[(best + j) % n] for j in range(n)]
+                        for j in range((n - 1) // 2):
+                            a, b, c, d = q[j], q[j + 1], q[n - 2 - j], q[n - 1 - j]
+                            more.append([a, b, c, d] if b != c else [a, b, d, d])
+                    if at not in rim:
+                        if len(line) > 1 and line[0] in rim:
+                            at = line[0]; line = [at]
+                            continue
+                        break
+                else:
+                    line.append(to); at = to
+                    if at not in rim:
+                        break
+        if not more:
+            break
+        f = np.concatenate([f, np.array(more, int)])
+    return f
 
 
 def patches_of(f):
@@ -512,7 +596,7 @@ def nets_of(m, uv, own_pic, plan, name):
         for q in [q for l in levels for q in l]:
             q["sort"] = 0
     for k, many in enumerate(plan.get("quads", [])):
-        v, f = quads_of(w, many, plan, on)
+        v, f = quads_of(w, many, plan, on) if not plan.get("each", [None] * 3)[k] else bone_by_bone(m, many, plan["each"][k])
         together = plan.get("together", [8, 8, 40])[k]  # fields of fewer meshes than this go as single strips into one chain
         out = []
         kind = np.zeros(len(f), int)

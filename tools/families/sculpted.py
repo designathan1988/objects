@@ -7,24 +7,37 @@ from lib import *
 MEASURES = os.path.join(os.path.dirname(os.path.abspath(__file__)), "measures")
 
 
-def measured(name, size, at=(0, 0, 0), m="stone", levels=(0, 1, 2), **k):
-    """The body measured under `name`, `size` high (a formula), at `at`; one surface a level, each with the same relief. `m`: a material, or a tuple of them for a body of several."""
+def measured(name, size, at=(0, 0, 0), m="stone", levels=(0, 1, 2), pulls=(), **k):
+    """The body measured under `name`, `size` high (a formula), at `at`; one surface a level, each with the same relief. `m`: a material, or a tuple of them for a body of several.
+    `pulls` [(formula from 0 to 1, f)]: how far each point is drawn elsewhere, f(x, y, z) -> (dx, dy, dz) in shares of the height: a neck that rises, a tail that swings."""
     book = json.load(open(os.path.join(MEASURES, name + ".json")))
     let = dict(k.pop("let", None) or {})
     n_ = "v"
     let[n_] = f"({size}) / {book['unit']}"
+    unit_ = book["unit"]
+    for n, (how, _) in enumerate(pulls):
+        let[f"p{n}_"] = f"{n_} * ({how})"
+
+    def point(p):
+        out = [f"{n_}*{v}" if v else 0 for v in p]
+        for n, (_, f) in enumerate(pulls):
+            for a, d in enumerate(f(*[v / unit_ for v in p])):
+                d = round(d * unit_)
+                if d:
+                    out[a] = f"{out[a] if out[a] else ''}{'+' if d > 0 and out[a] else ''}p{n}_*{d}" if d > 0 else f"{out[a] if out[a] else '0'}-p{n}_*{-d}"
+        return out
     out = []
     if "patches" in book:  # many small reliefs
         for lv in levels:
             for q in book["patches"][lv]:
                 skin_ = dict(points=[[u / 1e4, v / 1e4] for u, v in q["laid"]], **({} if book.get("painted") else dict(picture="carved_" + name))) if "laid" in q else {}
-                out.append(shell(q["across"], [[f"{n_}*{v}" if v else 0 for v in p] for p in q["points"]], 0.002, list(at), m[q.get("sort", 0)] if isinstance(m, tuple) else m, (lv, lv), steps=1, hide="back left right top bottom", let=let, **skin_, **k))
+                out.append(shell(q["across"], [point(p) for p in q["points"]], 0.002, list(at), m[q.get("sort", 0)] if isinstance(m, tuple) else m, (lv, lv), steps=1, hide="back left right top bottom", let=let, **skin_, **k))
         return out
     for lv in levels:
         net = book["nets"][lv]
         across, points = net["across"], net["points"]
         rows = len(points) // across
-        out.append(shell(across, [[f"{n_}*{v}" if v else 0 for v in p] for p in points], 0.002, list(at), m, (lv, lv), points=[[round(c / (across - 1), 5), round(r / (rows - 1), 5)] for r in range(rows) for c in range(across)], picture="carved_" + name, steps=1, hide="back left right top bottom", let=let, **k))
+        out.append(shell(across, [point(p) for p in points], 0.002, list(at), m, (lv, lv), points=[[round(c / (across - 1), 5), round(r / (rows - 1), 5)] for r in range(rows) for c in range(across)], picture="carved_" + name, steps=1, hide="back left right top bottom", let=let, **k))
     return out
 
 

@@ -1131,6 +1131,14 @@ class Mesh::Maker {
       if (net_.laid.empty()) put(k, back, n, way, net_u_[k], net_v_[k]);
       else vertex(Vec{P[k][0] - N[k][0] * back, P[k][1] - N[k][1] * back, P[k][2] - N[k][2] * back}, Vec{n[0] * way, n[1] * way, n[2] * way}, net_.laid[k][0], net_.laid[k][1]);
     };
+    const auto same = [&](std::size_t a, std::size_t b) { return P[a][0] == P[b][0] && P[a][1] == P[b][1] && P[a][2] == P[b][2]; };
+    const auto lay = [&](bool front, Id a, Id b, Id c, Id d, std::size_t k) {  // where corners meet in one point there is nothing to see
+      if (same(k, k + C + 1)) return;
+      const bool lower = !(same(k, k + 1) || same(k + 1, k + C + 1)), upper = !(same(k, k + C) || same(k + C, k + C + 1));
+      if (front && lower) tri(a, b, c);
+      if (upper) front ? tri(a, c, d) : tri(a, d, c);
+      if (!front && lower) tri(a, c, b);
+    };
     for (const bool front : {true, false}) {
       if (hides(p, static_cast<std::size_t>(front ? Side::front : Side::back))) continue;
       const double back = front ? 0 : thick, way = front ? 1 : -1;
@@ -1142,8 +1150,7 @@ class Mesh::Maker {
           const std::size_t k = r * C + c;
           if (!p.flat) {
             const Id i = first + static_cast<Id>(k);
-            if (front) quad(i, i + 1, i + wide + 1, i + wide);
-            else quad(i, i + wide, i + wide + 1, i + 1);
+            lay(front, i, i + 1, i + wide + 1, i + wide, k);
             continue;
           }
           const std::size_t q[4] = {k, k + 1, k + C + 1, k + C};
@@ -1154,8 +1161,7 @@ class Mesh::Maker {
           n = length(n[0], n[1], n[2]) > 1e-14 ? unit(n) : N[k];
           const Id i = next_;
           for (const std::size_t j : q) face(j, back, n, way);
-          if (front) quad(i, i + 1, i + 2, i + 3);
-          else quad(i, i + 3, i + 2, i + 1);
+          lay(front, i, i + 1, i + 2, i + 3, k);
         }
     }
     struct Rim { Side side; std::size_t from, step, many; const std::vector<Vec>* way; double out; bool shut; };

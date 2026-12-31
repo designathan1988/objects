@@ -3,7 +3,9 @@ that repeat (leaves, columns, the draped figure) are those of `columns_world.py`
 import math
 
 import columns_world as C
-from columns_world import Kit, anchor, bar, box, choice, count, cyl, fact, FAR, flat_list, FROM_MID, length, lathe, MID, NEAR, ALL, on, only, part, poly, prism, profile, recipe, save, sheet, sg, stuff, switch, sx, sz, times, tube, two, upright, torus, order_column, figure
+from columns_world import Kit, anchor, box, choice, count, fact, flat_list, length, lathe, MID, NEAR, ALL, on, part, poly, prism, profile, recipe, save, sg, stuff, switch, tube, two
+square = lambda a, b=None: [[C.neg(a), C.neg(b or a)], [a, C.neg(b or a)], [a, b or a], [C.neg(a), b or a]]
+octa = lambda r: poly(r / math.cos(math.radians(22.5)), 8, 22.5)
 
 M = "Usual sizes: "
 X = lambda d, lo, hi, pt="Largura", en="Width", **k: length("w", pt, en, d, lo, hi, "x", **k)
@@ -60,7 +62,7 @@ def pinnacle_(K, m, tall, rows, eight=False, gab=True, tip="fleuron", light=Fals
     a = 0.5
     out = [K.box(1.3, 0.16, 1.3, m, ALL, round=0.01), K.box(1.16, 0.14, 1.16, m, MID, (0, 0.15, 0), round=0.01)]
     if eight:
-        out += [K.plan(C.octa(0.48), f"{top_y} - {K.v(0.26)}", m, ALL, (0, 0.27, 0))]
+        out += [K.plan(octa(0.48), f"{top_y} - {K.v(0.26)}", m, ALL, (0, 0.27, 0))]
     else:
         out += [K.box(0.94, f"{top_y} - {K.v(0.26)}", 0.94, m, ALL, (0, 0.27, 0))]
     # blind lights cut in every face: the two mouldings that frame them
@@ -69,7 +71,7 @@ def pinnacle_(K, m, tall, rows, eight=False, gab=True, tip="fleuron", light=Fals
     hole = lambda c, q: [[K.v(c - q), K.v(0.1)], [K.v(c + q), K.v(0.1)], [K.v(c + q), f"sf - {K.v(0.12 + q * 1.5)}", 0, K.v(q * 0.3)], [K.v(c), f"sf - {K.v(0.1)}", 0, K.v(q * 0.3)], [K.v(c - q), f"sf - {K.v(0.12 + q * 1.5)}"]]
     out.append(prism(K.v(0.1), frame, [f"{K.v(r_ + 0.02)} * sin(i * 360 / n)", K.high(0.3), f"{K.v(r_ + 0.02)} * cos(i * 360 / n)"], m, NEAR if light else MID, let=dict(sf=f"{top_y} - {K.v(0.32)}"), holes=[hole(0, 0.11)] if eight else [hole(-0.2, 0.14), hole(0.2, 0.14)], count=sides_, turn=[0, "i * 360 / n", 0]))
     corn = [[0, 0], [0.06, 0.02], [0.14, 0.09], [0.14, 0.14], [0, 0.18]]
-    out.append(T.ring(corn, C.octa(0.48) if eight else C.square(0.48), m, MID, (0, -0.12, 0)))
+    out.append(T.ring(corn, octa(0.48) if eight else square(0.48), m, MID, (0, -0.12, 0)))
     sp = 0.0
     if gab:
         g = [[-0.5, 0], [0.5, 0], [0.5, 0.06], [0.0, 0.86], [-0.5, 0.06]] if not eight else [[-0.24, 0], [0.24, 0], [0.24, 0.05], [0.0, 0.6], [-0.24, 0.05]]
@@ -118,47 +120,6 @@ buttress = recipe("flying_buttress", "Flying buttress", M + "clear spans of 3 to
      on("spout", [profile([[0, 0], ["wt * 1.0", "wt * 0.12"], ["wt * 1.3", "wt * 0.02"], ["wt * 1.34", "wt * 0.16"], ["wt * 1.12", "wt * 0.36"], ["wt * 0.7", "wt * 0.4"], [0, "wt * 0.42"]], "wt * 0.34", [0, "ya - 0.62", f"{zi} + pd * 0.84"], "body", MID, round=0.03)])],
     dict(wt="min(w, h / 9)", pd="clamp(d * 0.26, wt * 1.35, 3.6)", pn="wt * 5.4", ya="top_on ? h - pn : h - wt * 0.75", run="d - pd", th="clamp(run * 0.1, 0.3, 0.9)", yp="ya - 0.5", yw="min(yp + run * 0.62, h - 0.7)", ys="max(yw - th - run * 1.0, ya * 0.3)", lc="sqrt(run * run + (yw - th - ys) * (yw - th - ys))", gapy="min((yw - yp) + th * 1.6, ya * 0.32)", yc="max(ys - (tiers == 2 ? gapy : 0) + (yw - ys) * 0.35, 0.8)"),
     against="outside", loose=True, over="wt * 1.4", facts=[fact("span", "Vão livre", "Clear span", "run", "m")], anchors=[anchor("pass", "walk", [0, 0, "-pd / 2"], 90)])
-
-# ------------------------------------------------------------------ gargoyle: an invented creature that carries the rain away from the wall
-gk = Kit("w", "yb")
-zz = lambda a: f"-d / 2 + w * {a}"  # from the wall
-zh = lambda a: f"d / 2 - w * {a}"  # from the tip of the snout
-
-
-def limb(path, r, lv=MID, **k):
-    """The same limb on both sides. `path`: (x, y, z) with x outwards, in widths; z a formula."""
-    return [tube(f"w * {r}", [[f"{q}w * {x}" if q else f"w * {x}", f"yb + w * {y}", z] for x, y, z in path], [0, 0, 0], "body", lv, **k) for q in ("-", "")]
-
-
-def pair(shape, x, y, z, turn=(0, 0, 0), lv=MID, **k):
-    return getattr(gk, shape[0])(*shape[1:], "body", lv, [f"{sg} * w * {x}", f"yb + w * {y}", z], count=2, turn=[turn[0], f"{sg} * {turn[1]}", f"{sg} * {turn[2]}"], **k)
-
-
-body_ = [[0.0, "0"], ["w * 0.36", "0"], ["w * 0.43", "bl * 0.16"], ["w * 0.4", "bl * 0.34"], ["w * 0.31", "bl * 0.52"], ["w * 0.3", "bl * 0.64"], ["w * 0.25", "bl * 0.82"], ["w * 0.22", "bl"], [0.0, "bl + 0.001"]]
-gargoyle = recipe("gargoyle", "Gargoyle", M + "0.60 to 2.00 m out from the wall, 25 to 50 cm thick, a channel cut along the back and a mouth or a lead pipe that throws the water clear", ["max(w * 1.3, wings ? w * 2.3 : 0)", "w * 1.75", "d"],
-    [length("w", "Grossura do corpo", "Thickness of the body", 0.36, 0.2, 0.7, "x"), Z(1.45, 0.7, 2.8), choice("beast", "Criatura", "Creature", "hound", ("hound", "Cão de orelhas longas", "Long-eared hound"), ("dragon", "Dragão de chifres", "Horned dragon"), ("bird", "Ave de bico", "Beaked bird")), switch("wings", "Asas", "Wings", True), switch("rain", "Jorrando água", "Spouting water", False), STONE("limestone_grey"), stuff("lead", "Bica", "Spout", "graphite", "metal")],
-    [# the stone it grows from, moulded below
-     box("w * 1.1", "w * 0.34", "w * 1.5", [0, "yb - w * 0.6", f"{zz(0.75)}"], "body", ALL, round=0.014), box("w * 0.96", "w * 0.24", "w * 1.3", [0, "yb - w * 0.83", f"{zz(0.65)}"], "body", MID, taper=0.7), box("w * 1.24", "w * 0.1", "w * 1.6", [0, "yb - w * 0.27", f"{zz(0.8)}"], "body", MID, round=0.01),
-     # body and neck, one long shape from the wall to the head
-     lathe(body_, [0, "yb + w * 0.05", fw], "body", ALL, turn=[90, 0, 0], oval=0.92, grain="y"), pair(("puff", 0.26, 0.6, 0.72), 0.36, -0.22, zz(0.46), (12, 0, -6), round=0.12),
-     limb([(0.42, -0.02, zz(0.75)), (0.5, -0.3, zz(1.0)), (0.48, -0.16, zz(1.28)), (0.48, -0.14, zz(1.5))], 0.075), limb([(0.24, 0.02, f"{fw} + bl * 0.56"), (0.42, -0.06, f"{fw} + bl * 0.5"), (0.3, -0.42, zz(1.45))], 0.07),
-     *[gk.box(0.055, 0.07, 0.2, "body", NEAR, [f"{sx} * w * {x} + (floor(i / 2) - 1) * w * 0.075", f"yb + w * {y}", z], count=6, round="0.006") for x, y, z in ((0.48, -0.26, zz(1.58)), (0.3, -0.52, zz(1.5)))],
-     # ridge plates along the spine, and ribs: counted from its length
-     prism("w * 0.05", [["-w * 0.09", 0], ["w * 0.11", 0], ["-w * 0.12", "w * (0.2 - 0.07 * i / n)"]], [0, "yb + w * 0.05 + w * (0.37 - 0.17 * t)", f"{fw} + bl * (0.1 + 0.84 * t)"], "body", NEAR, let=dict(t="i / n"), count="max(4, round(bl / (w * 0.26)))", turn=[0, -90, 0]),
-     tube("w * 0.022", [[f"w * {0.4 * A(a):.3f} * k", f"w * {0.42 * B(a):.3f} * k", 0] for a in (-60, -25, 10, 45)], [0, "yb + w * 0.05", f"{fw} + bl * (0.26 + 0.05 * i)"], "body", NEAR, let=dict(k="0.98 - 0.055 * i"), count=5, section="square"), tube("w * 0.022", [[f"-w * {0.4 * A(a):.3f} * k", f"w * {0.42 * B(a):.3f} * k", 0] for a in (-60, -25, 10, 45)], [0, "yb + w * 0.05", f"{fw} + bl * (0.26 + 0.05 * i)"], "body", NEAR, let=dict(k="0.98 - 0.055 * i"), count=5, section="square"),
-     # the head: skull, brow, cheeks, open jaws
-     box("w * 0.56", "w * 0.5", "w * 0.62", [0, "yb - w * 0.14", zh(0.98)], "body", ALL, round="w * 0.15"), pair(("box", 0.2, 0.1, 0.3), 0.17, 0.3, zh(0.86), (10, 14, -10), round="w * 0.03"), pair(("box", 0.1, 0.1, 0.08), 0.19, 0.2, zh(0.7), (0, 14, 0), lv=NEAR, round="w * 0.035"), pair(("box", 0.14, 0.3, 0.3), 0.25, -0.14, zh(0.84), (0, 0, 8), round="w * 0.05"),
-     on("beast < 2", [box("w * 0.36", "w * 0.2", "w * 0.66", [0, "yb + w * 0.05", zh(0.36)], "body", ALL, round="w * 0.06", turn=[6, 0, 0]), box("w * 0.24", "w * 0.12", "w * 0.12", [0, "yb + w * 0.16", zh(0.09)], "body", MID, round="w * 0.04"), box("w * 0.3", "w * 0.1", "w * 0.6", [0, "yb - w * 0.24", zh(0.44)], "body", ALL, round="w * 0.035", turn=[20, 0, 0]),
-         box("w * 0.05", "w * 0.1", "w * 0.05", [f"{sx} * w * 0.13", "yb - w * 0.02", f"{zh(0.12)} - floor(i / 2) * w * 0.13"], "body", NEAR, count=6, taper=0.4), box("w * 0.045", "w * 0.08", "w * 0.045", [f"{sx} * w * 0.11", "yb - w * 0.2 + floor(i / 2) * w * 0.045", f"{zh(0.24)} - floor(i / 2) * w * 0.13"], "body", NEAR, count=4), box("w * 0.13", "w * 0.03", "w * 0.44", [0, "yb - w * 0.13", zh(0.42)], "body", NEAR, turn=[14, 0, 0])]),
-     on("beast == 2", [prism("w * 0.22", [[0, "-w * 0.02"], ["w * 0.42", "-w * 0.02"], ["w * 0.6", "-w * 0.17"], ["w * 0.67", "-w * 0.14"], ["w * 0.62", "w * 0.08"], ["w * 0.4", "w * 0.22"], [0, "w * 0.28"]], [0, "yb + w * 0.02", zh(0.7)], "body", ALL, turn=[0, -90, 0], round="w * 0.05"), prism("w * 0.18", [[0, "-w * 0.13"], ["w * 0.4", "-w * 0.13"], ["w * 0.5", "-w * 0.04"], ["w * 0.3", 0], [0, 0]], [0, "yb - w * 0.12", zh(0.72)], "body", ALL, turn=[0, -90, 0], round="w * 0.03"), *[prism("w * 0.05", [[0, 0], ["w * 0.14", 0], ["-w * 0.16", f"w * {q}"]], [f"w * {x}", "yb + w * 0.3", zh(0.92)], "body", MID, turn=[0, -90, 0]) for x, q in ((-0.1, 0.26), (0, 0.36), (0.1, 0.26))]]),
-     on("beast == 0", [pair(("box", 0.07, 0.5, 0.24), 0.35, -0.2, zh(1.04), (24, 0, 12), round="w * 0.03")]), on("beast == 1", [limb([(0.17, 0.28, zh(0.95)), (0.26, 0.5, zh(1.1)), (0.24, 0.62, zh(1.38)), (0.18, 0.66, zh(1.5))], 0.045), pair(("box", 0.06, 0.16, 0.2), 0.34, 0.14, zh(1.08), (0, 0, -40), round="w * 0.02")]),
-     # wings folded back along the flanks: three fingers and the skin between them
-     on("wings", [q for s in (-1, 1) for q in (*[tube(f"w * {0.04 - 0.006 * j}", [[f"w * {s * 0.36}", "yb + w * 0.2", f"{fw} + bl * 0.56"], [f"w * {s * 0.74}", "yb + w * 0.72", f"{fw} + bl * 0.42"], [f"w * {s * x}", f"yb + w * {y}", f"{fw} + w * {z}"]], [0, 0, 0], "body", MID) for j, (x, y, z) in enumerate(((1.08, 0.78, 0.5), (1.02, 0.36, 0.36), (0.8, 0.02, 0.5)))],
-         *[sheet("w * 0.03", [[f"w * {s * 0.74}", "yb + w * 0.71", f"{fw} + bl * 0.42"], [f"w * {s * a[0]}", f"yb + w * {a[1]}", f"{fw} + w * {a[2]}"], [f"w * {s * (a[0] + b[0]) / 2 * 0.95}", f"yb + w * {(a[1] + b[1]) / 2:.3f}", f"{fw} + w * {(a[2] + b[2]) / 2 + 0.16:.3f}"], [f"w * {s * b[0]}", f"yb + w * {b[1]}", f"{fw} + w * {b[2]}"]], [0, 0, 0], "body", ALL) for a, b in (((1.08, 0.78, 0.5), (1.02, 0.36, 0.36)), ((1.02, 0.36, 0.36), (0.8, 0.02, 0.5)))],
-         sheet("w * 0.03", [[f"w * {s * 0.36}", "yb + w * 0.2", f"{fw} + bl * 0.56"], [f"w * {s * 0.74}", "yb + w * 0.71", f"{fw} + bl * 0.42"], [f"w * {s * 0.8}", "yb + w * 0.02", f"{fw} + w * 0.5"], [f"w * {s * 0.4}", "yb + w * 0.08", f"{fw} + w * 0.5"]], [0, 0, 0], "body", ALL))]),
-     cyl("w * 0.075", "w * 0.62", [0, "yb - w * 0.08 - w * 0.31", zh(0.46)], "lead", MID, turn=[90, 0, 0]), cyl("w * 0.058", 0.004, [0, "yb - w * 0.08 - 0.002", f"{zh(0.15)} + 0.0015"], "shadow_gap", NEAR, turn=[90, 0, 0]),
-     on("rain", [tube("w * 0.05", [[0, "yb - w * 0.08", zh(0.16)], [0, "yb - w * 0.12", "d / 2 + w * 0.15"], [0, "yb - w * 0.4", "d / 2 + w * 0.6"], [0, "yb - w * 0.95", "d / 2 + w * 1.0"], [0, "yb - w * 1.9", "d / 2 + w * 1.35"], [0, "yb - w * 3.4", "d / 2 + w * 1.6"]], [0, 0, 0], "water_clear", ALL, bend="w * 0.8"), tube("w * 0.028", [[0, "yb - w * 0.05", zh(0.16)], [0, "yb - w * 0.1", "d / 2 + w * 0.2"], [0, "yb - w * 0.5", "d / 2 + w * 0.78"], [0, "yb - w * 1.3", "d / 2 + w * 1.25"], [0, "yb - w * 3.3", "d / 2 + w * 1.75"]], [0, 0, 0], "water_white", NEAR, bend="w * 0.8")])],
-    dict(yb="w * 0.85", bl="d - w * 1.05"), against="outside", mount=6, fixed="y", loose=True, below="rain ? w * 2.7 : 0", over="rain ? w * 1.9 : w * 0.12", facts=[fact("throw", "Distância da parede", "How far from the wall", "d", "m")])
 
 # ------------------------------------------------------------------ parapet of tracery
 hz = "(yt - yo)"  # the height of the pierced field

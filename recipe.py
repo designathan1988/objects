@@ -637,11 +637,16 @@ def triangles(p, level=0):
         n, rows = skinned(p, level)
         return 2 * n * (len(rows) - 1) + n * (2 - len({"bottom", "top"} & set(p.get("hide", []))))
     if kind == "shell":
-        R, C, around, along = shelled(p, level)[:4]
+        R, C, around, along, P = shelled(p, level)[:5]
         hide = p.get("hide", [])
         faces = sum(k not in hide for k in ("front", "back"))
         rims = 0 if along else 2 * (C - 1) * sum(k not in hide for k in ("bottom", "top"))
-        return 2 * (R - 1) * (C - 1) * faces + rims + (0 if around else 2 * (R - 1) * sum(k not in hide for k in ("left", "right")))
+        seen = 0  # where corners meet in one point there is nothing to see
+        for k in ((r * C + c for r in range(R - 1) for c in range(C - 1)) if faces else ()):
+            a, b, c, d = P[k], P[k + 1], P[k + C + 1], P[k + C]
+            if a != c:
+                seen += (a != b and b != c) + (a != d and d != c)
+        return seen * faces + rims + (0 if around else 2 * (R - 1) * sum(k not in hide for k in ("left", "right")))
     return ((12, 4, 2) if p.get("flat") else (192, 16, 2))[level] if kind == "sheet" else 2
 
 

@@ -2,6 +2,7 @@
 import math
 
 from lib import *
+from sculpted import measured, source_of
 from limits import held
 
 M = "Market sizes: "
@@ -148,9 +149,9 @@ doghouse = recipe("doghouse", "Doghouse", M + "from 60 x 70 cm for small dogs to
     clear=dict(front=0.4), anchors=[anchor("in", "lie", [0, "y0 + 0.09", "zh"], 0), anchor("drink", "stand", ["w / 2 - 0.16", 0, "deep / 2 + 0.25"], 180, when="bowl")], facts=[fact("inside", "Área interna", "Inside area", "(wb - 0.04) * (db - 0.04)", "m2")])
 
 # ------------------------------------------------------------------ bird bath
-bird_bath = recipe("bird_bath", "Bird bath", M + "bowl of 40 to 60 cm with 3 to 5 cm of water, pedestal of 60 to 90 cm", ["w", "h + (bird ? 0.1 : 0)", "w"],
+bird_bath = recipe("bird_bath", "Bird bath", M + "bowl of 40 to 60 cm with 3 to 5 cm of water, pedestal of 60 to 90 cm. The dove is measured on: " + source_of("dove"), ["w", "h + (bird ? 0.17 : 0)", "w"],
     [length("w", "Diâmetro da bacia", "Basin diameter", 0.56, 0.36, 0.95, "r"), H(0.8, 0.4, 1.2, "Altura da borda", "Rim height"), choice("form", "Pedestal", "Pedestal", "turned", ("turned", "Torneado", "Turned"), ("fluted", "Coluna canelada", "Fluted column"), ("pebbles", "Pedras empilhadas", "Stacked stones")),
-     switch("bird", "Passarinho", "Bird", True), STONE("concrete_fair", "Pedestal", "Pedestal"), stuff("bowl", "Bacia", "Basin", "concrete_fair", "stone ceramic metal clay"), stuff("plume", "Passarinho", "Bird", "flower_yellow", "flower paint", "bird")],
+     switch("bird", "Pomba", "Dove", True), STONE("concrete_fair", "Pedestal", "Pedestal"), stuff("bowl", "Bacia", "Basin", "concrete_fair", "stone ceramic metal clay")],
     [box("ft * 2", 0.05, "ft * 2", [0, 0, 0], "stone", ALL, when="form < 2", round=0.008),
      lathe([["ft * 0.86", 0], ["ft * 0.92", 0.012, 0, 0.012], ["ft * 0.86", 0.045], ["ft * 0.62", 0.06, 0, -0.014], ["ft * 0.36", "0.06 + (tall - 0.06) * 0.2"], ["ft * 0.42", "0.06 + (tall - 0.06) * 0.23", 0, "ft * 0.12"], ["ft * 0.26", "0.06 + (tall - 0.06) * 0.72"], ["ft * 0.4", "0.06 + (tall - 0.06) * 0.76", 0, 0.008], ["ft * 0.4", "0.06 + (tall - 0.06) * 0.82"], ["ft * 0.3", "0.06 + (tall - 0.06) * 0.86", 0, -0.01], ["ft * 0.62", "tall"]], [0, 0.05, 0], "stone", MID, when="form == 0"),
      lathe([["ft * 0.86", 0], ["ft * 0.9", 0.012, 0, 0.01], ["ft * 0.84", 0.04], ["ft * 0.62", 0.055], ["ft * 0.56", "tall - 0.05"], ["ft * 0.74", "tall - 0.035", 0, 0.006], ["ft * 0.74", "tall - 0.008"], ["ft * 0.6", "tall"]], [0, 0.05, 0], "stone", MID, when="form == 1"),
@@ -159,48 +160,10 @@ bird_bath = recipe("bird_bath", "Bird bath", M + "bowl of 40 to 60 cm with 3 to 
      puff("ft * 2 * (1 - 0.055 * i) * (0.92 + 0.16 * rand(i * 3))", "each * 1.14", "ft * 2 * (1 - 0.055 * i) * (0.86 + 0.14 * rand(i * 3 + 1))", ["(rand(i * 3 + 2) - 0.5) * 0.02", "each * i - (i > 0 ? each * 0.07 : 0)", "(rand(i * 3 + 4) - 0.5) * 0.02"], ["granite_grey", "stone", "granite_beige"], ALL, count="form == 2 ? stones : 0", round="each * 0.44", crown="each * 0.16", turn=[0, "rand(i * 3 + 5) * 180", 0]),
      lathe([[0, 0], [0.07, 0], ["ft * 0.62 + 0.01", 0.004, 0, "w * 0.05"], ["w / 2 - 0.006", "rim - 0.028"], ["w / 2", "rim - 0.022", 0.004], ["w / 2", "rim", 0.007], ["w / 2 - 0.032", "rim", 0.007], ["w / 2 - 0.05", "rim - 0.014", 0, "-w * 0.035"], [0, 0.028]], [0, "h - rim", 0], "bowl", MID),
      cyl("w / 2 - 0.046", 0.002, [0, "h - 0.018", 0], "water", ALL),
-     # a small bird on the rim, leaning over the water: body, head, beak, tail, wings and legs
-     lathe([[0, 0], [0.009, 0.008], [0.021, 0.034, 0, 0.003], [0.02, 0.058, 0, 0.003], [0, 0.08]], ["bx + 0.028", "h + 0.026", "bz"], "plume", MID, when="bird", turn=[0, 0, 52]), ball(0.0165, ["bx - 0.036", "h + 0.079", "bz"], "plume", MID, when="bird"),
-     cyl(0.0048, 0.016, ["bx - 0.057", "h + 0.069", "bz"], "brass", NEAR, top=0.0008, when="bird", turn=[0, 0, 100]), ball(0.0026, ["bx - 0.044", "h + 0.084", "bz + (i == 0 ? -1 : 1) * 0.0135"], "iron_black", NEAR, count=2, when="bird"),
-     box(0.05, 0.004, 0.016, ["bx + 0.045", "h + 0.018", "bz"], "lacquer_graphite", NEAR, when="bird", turn=[0, 0, -32], round=0.001), prism(0.005, [[-0.022, -0.008, 0.006], [0.03, -0.004, 0.001], [-0.018, 0.014, 0.008]], ["bx + 0.002", "h + 0.051", "bz + (i == 0 ? -1 : 1) * 0.0195"], "lacquer_graphite", NEAR, count=2, when="bird", turn=[0, 0, -34]),
-     bar(0.0014, [[0, 0, 0], [0.003, 0.034, 0]], ["bx", "h - 0.001", "bz + (i == 0 ? -1 : 1) * 0.008"], "brass", NEAR, count=2, when="bird")],
+     # a dove on the rim, measured on a real one
+     *measured("dove", "0.17", ["bx", "h - 0.002", "bz"], "skin_dove", when="bird", turn=[0, "-66 - 115", 0])],
     dict(rim="clamp(w * 0.16, 0.07, 0.12)", tall="h - rim - (form < 2 ? 0.05 : 0)", ft="clamp(w * 0.28, 0.12, 0.2)", stones="max(3, round(tall / 0.1))", each="tall / stones", bx="(w / 2 - 0.016) * cos(24)", bz="(w / 2 - 0.016) * sin(24)"),
-    over=0.045, anchors=[anchor("water", "water", [0, "h - 0.02", 0], 0), anchor("look", "stand", [0, 0, "w / 2 + 0.5"], 180)], facts=[fact("litres", "Litros de água", "Litres of water", "3.1416 * (w / 2 - 0.05) * (w / 2 - 0.05) * 0.03 * 1000", "count")])
-
-# ------------------------------------------------------------------ statue
-ring_line = [[f"cos({a}) * rt", f"sin({a}) * rt"] for a in range(0, 361, 36)]  # the section of a ring
-torus = lambda radius: [[f"{radius} + {x}", y] for x, y in ring_line]
-
-
-def band_at(q, way):  # an edge of the twisted ribbon after q of its bands: wide in the middle, narrower at both ends
-    wide = f"{way} * wide * (0.62 + 0.38 * sin(180 * ({q}) / bands))"
-    return [f"{wide} * cos(({q}) * twist / bands)", f"tall * ({q}) / bands", f"{wide} * sin(({q}) * twist / bands)"]
-
-
-statue = recipe("statue", "Statue", M + "garden pieces of 60 cm to 1.60 m on a pedestal of 40 cm to 1.00 m; original shapes, not modelled on any existing work", ["max(pw + 0.1, reach)", "h", "max(pw + 0.1, reach)"],
-    [length("pw", "Largura do pedestal", "Plinth width", 0.5, 0.3, 1.2, "r"), H(1.8, 0.8, 4, "Altura total", "Overall height"), length("ph", "Altura do pedestal", "Plinth height", 0.7, 0.3, 1.6, "y", at=[0, 0, 0]),
-     choice("form", "Peça", "Piece", "rings", ("rings", "Anéis entrelaçados", "Interlocked rings"), ("ribbon", "Fita torcida", "Twisted ribbon"), ("sphere", "Esfera", "Sphere"), ("obelisk", "Obelisco", "Obelisk"), ("urn", "Urna", "Urn"), ("owl", "Coruja", "Owl")),
-     count("hoops", "Anéis", "Rings", 4, 2, 7, "form == 0"), angle("twist", "Torção", "Twist", 270, 0, 720, "form == 1", 15), stuff("art", "Peça", "Piece", "brass", "metal stone wood paint clay"), STONE("granite_grey", "Pedestal", "Plinth")],
-    [box("pw + 0.1", 0.06, "pw + 0.1", [0, 0, 0], "stone", ALL, round=0.008), box("pw + 0.05", 0.035, "pw + 0.05", [0, 0.06, 0], "stone", MID, round=0.01), box("pw", "pe - 0.165", "pw", [0, 0.095, 0], "stone", ALL, round=0.006), box("pw + 0.045", 0.025, "pw + 0.045", [0, "pe - 0.07", 0], "stone", MID, round=0.008), box("pw + 0.08", 0.045, "pw + 0.08", [0, "pe - 0.045", 0], "stone", ALL, round=0.01),
-     # rings that share one leaning axle, each one just inside the last, and one more round their middle
-     on_form(0, cyl("rt * 3.2", 0.02, [0, "pe", 0], "art", MID, round=0.004), cyl("rt * 1.5", "foot - 0.02", [0, "pe + 0.02", 0], "art", ALL, top="rt * 1.1"),
-             part("lathe", "art", MID, [0, "yc", 0], points=torus("(big - 2.04 * rt * i)"), count="hoops - 1", turn=[90, "180 * i / max(1, hoops - 1) + 20", 23]), part("lathe", "art", MID, [0, "yc", 0], points=torus("big"), turn=[0, 0, 23]),
-             tube("rt", [[f"big * cos({a})", 0, f"big * sin({a})"] for a in [*range(0, 360, 30), 0]], [0, "yc", 0], "art", FAR, count=3, turn=["i > 0 ? 90 : 0", "i * 90 + 20", 23]),
-             tube("rt * 0.55", [["(big + 0.05) * sin(23)", "-(big + 0.05) * cos(23)", 0], ["-(big + 0.05) * sin(23)", "(big + 0.05) * cos(23)", 0]], [0, "yc", 0], "art", MID), ball("rt * 2.6", [0, "yc", 0], "art", MID)),
-     on_form(1, sheet("0.03 + 0.012 * tall", [band_at("i", -1), band_at("i", 1), band_at("i + 1", 1), band_at("i + 1", -1)], [0, "pe", 0], "art", ALL, sag=0, count="bands")),
-     on_form(2, cyl("ra * 0.42", 0.05, [0, "pe", 0], "art", ALL, top="ra * 0.34", round=0.006), lathe([[0, "-ra", 0, "ra"], [0, "ra"]], [0, "h - ra", 0], "art", ALL)),
-     on_form(3, box("wide * 2 + 0.05", 0.04, "wide * 2 + 0.05", [0, "pe", 0], "art", ALL, round=0.006), box("wide * 2", "tall - 0.04 - wide * 1.3", "wide * 2", [0, "pe + 0.04", 0], "art", ALL, turn=[180, 0, 0], taper=0.7, round=0.004, grain="y"), box("wide * 1.4", "wide * 1.3", "wide * 1.4", [0, "h - wide * 1.3", 0], "art", ALL, turn=[180, 0, 0], taper=0.02, grain="y")),
-     on_form(4, lathe([["ra * 0.62", 0], ["ra * 0.62", "0.05 * tall"], ["ra * 0.3", "0.09 * tall", 0, "-0.02 * tall"], ["ra * 0.2", "0.17 * tall"], ["ra * 0.28", "0.2 * tall", 0, "0.006 * tall"], ["ra * 0.28", "0.225 * tall"], ["ra * 0.96", "0.55 * tall", 0, "ra * 0.16"], ["ra * 0.92", "0.66 * tall", 0, "ra * 0.05"], ["ra * 0.6", "0.75 * tall", 0, "-ra * 0.06"], ["ra * 0.78", "0.82 * tall", 0, "-ra * 0.05"], ["ra * 0.8", "0.845 * tall"], ["ra * 0.6", "0.86 * tall"], ["ra * 0.16", "0.945 * tall", 0, "ra * 0.1"], ["ra * 0.14", "0.955 * tall"], [0, "tall", 0, "0.022 * tall"]], [0, "pe", 0], "art", MID), lathe([["ra * 0.6", 0], ["ra * 0.24", "0.2 * tall"], ["ra", "0.6 * tall"], ["ra * 0.8", "0.84 * tall"], [0, "tall"]], [0, "pe", 0], "art", FAR),
-             tube("max(0.008, ra * 0.07)", [["ra * 0.88", "0.6 * tall", 0], ["ra * 1.24", "0.66 * tall", 0], ["ra * 1.14", "0.8 * tall", 0], ["ra * 0.72", "0.8 * tall", 0]], [0, "pe", 0], "art", MID, bend="ra * 0.18", count=2, turn=[0, "180 * i", 0])),
-     # an owl of simple volumes: an egg, two wings, eyes in their discs, a beak and two ears, on a short log
-     on_form(5, cyl("ra * 0.72", "0.1 * tall", [0, "pe", 0], "stone", ALL, round=0.008), lathe([["ra * 0.46", 0], ["ra * 0.92", "0.32 * bird_", 0, "ra * 0.1"], ["ra * 0.8", "0.66 * bird_", 0, "ra * 0.05"], ["ra * 0.84", "0.78 * bird_", 0, "ra * 0.05"], [0, "0.97 * bird_", 0, "ra * 0.24"]], [0, "by", 0], "art", MID), lathe([["ra * 0.5", 0], ["ra * 1.05", "0.35 * bird_"], ["ra * 0.95", "0.8 * bird_"], [0, "bird_"]], [0, "by", 0], "art", FAR),
-             puff("ra * 0.34", "0.6 * bird_", "ra * 1.24", [f"{side} * ra * 0.86", "by + 0.1 * bird_", "-ra * 0.12"], "art", MID, count=2, round="ra * 0.15", crown="ra * 0.05", turn=[8, 0, f"{side} * -5"]),
-             cyl("ra * 0.36", "ra * 0.12", [f"{side} * ra * 0.33", "by + 0.755 * bird_ - ra * 0.06", "ra * 0.76"], "art", MID, count=2, turn=[82, f"{side} * 16", 0], round="ra * 0.03"), ball("ra * 0.17", [f"{side} * ra * 0.345", "by + 0.757 * bird_", "ra * 0.79"], "stone", MID, count=2),
-             cyl("ra * 0.13", "ra * 0.34", [0, "by + 0.68 * bird_ - ra * 0.17", "ra * 0.92"], "art", MID, top="ra * 0.012", turn=[158, 0, 0]), cyl("ra * 0.17", "ra * 0.46", [f"{side} * ra * 0.44", "by + 0.88 * bird_ - ra * 0.16", "ra * 0.16"], "art", MID, top="ra * 0.015", count=2, turn=[8, 0, f"{side} * -20"]),
-             lathe([["ra * 0.14", 0], ["ra * 0.2", "ra * 0.06"], [0, "ra * 0.2"]], [f"{side} * ra * 0.26 + (floor(i / 2) - 1) * ra * 0.13", "by - ra * 0.03", "ra * 0.62"], "art", NEAR, count=6))],
-    dict(ra="form == 2 ? min((h - min(ph, h - 0.35)) / 2 - 0.02, pw * 0.7) : min((h - min(ph, h - 0.35)) * 0.36, pw * 0.66)", pe="form == 2 ? h - 2 * ra - 0.03 : max(min(ph, h - 0.35), form > 3 ? h - 3.5 * ra : 0)", tall="h - pe", rt="clamp(tall * 0.016, 0.009, 0.03)", foot="tall * 0.16", big="(tall - foot - 0.05 - rt) / 2", yc="h - big - rt - 0.045", bands="max(4, ceil(twist / 24))", wide="min(pw * 0.42, tall * 0.18)",
-         by="pe + 0.1 * tall - 0.004", bird_="0.9 * tall", reach="form == 0 ? 2 * (big + rt) : form == 2 ? 2 * ra : form == 4 ? 2.7 * ra : form == 5 ? 2.26 * ra : 0"),
-    loose=True, over=0.05, anchors=[anchor("look", "stand", [0, 0, "max(pw / 2 + 0.05, reach / 2) + 0.9"], 180)], facts=[fact("piece", "Altura da peça", "Height of the piece", "tall", "m")])
+    over=0.10, anchors=[anchor("water", "water", [0, "h - 0.02", 0], 0), anchor("look", "stand", [0, 0, "w / 2 + 0.5"], 180)], facts=[fact("litres", "Litros de água", "Litres of water", "3.1416 * (w / 2 - 0.05) * (w / 2 - 0.05) * 0.03 * 1000", "count")])
 
 # ------------------------------------------------------------------ fountain
 lip = dict(k="floor(i / threads)", a="360 * (i % threads + 0.5 * (k % 2)) / threads", yk="top_y - drop * k", low_="k == tiers - 1 ? curb - 0.077 : yk - drop - 0.012", rk="r_top * pow(grow, k)", out="min(0.05, rk * 0.22)")
@@ -524,8 +487,7 @@ greenhouse = recipe("greenhouse", "Greenhouse", M + "modules of 1.50 to 3.00 m, 
     clear=dict(front=1), over=0.04, moving=[dict(id="door", name=two("Portas", "Doors"), kind="hinge", axis=[0, 1, 0], each=2, at=["(i == 0 ? -1 : 1) * dw / 2", 0, "d / 2 - 0.006"], open="i == 0 ? -100 : 100", seconds=1), dict(id="light", name=two("Ventilação do teto", "Roof lights"), kind="hinge", axis=[0, 0, 1], each="bays", at=[0, "hr + skin_", 0], open="i % 2 == 0 ? 32 : -32", seconds=2)],
     anchors=[anchor("in", "walk", [0, 0.04, "d / 2 + 0.6"], 180), anchor("work", "stand", ["(i % 2 == 0 ? -1 : 1) * path_ * 0.25", 0.04, "-d / 2 + d * (i + 0.5) / 4"], "i % 2 == 0 ? -90 : 90", count=4, when="tables")], facts=[fact("area", "Área interna", "Inside area", "(w - 0.3) * (d - 0.3)", "m2"), fact("bays", "Módulos", "Bays", "bays"), fact("bench", "Metros de bancada", "Metres of bench", "tables ? benches_ * (d - 0.9) : 0", "m")])
 
-held(statue, "pw", "max(pw, (h - ph) * 0.32)")  # a plinth that carries what stands on it
 held(garden_fountain, "w", "form == 0 ? max(w, h / 1.6) : w")
 
 if __name__ == "__main__":
-    save(bench, planter, doghouse, bird_bath, statue, garden_fountain, garden_swing, porch_swing, hammock, clothes_line, vegetable_bed, shed, tool_shed, greenhouse)
+    save(bench, planter, doghouse, bird_bath, garden_fountain, garden_swing, porch_swing, hammock, clothes_line, vegetable_bed, shed, tool_shed, greenhouse)

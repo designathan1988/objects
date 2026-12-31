@@ -1375,10 +1375,16 @@ func _shell(p: ObjectRecipe.Part, level: int) -> void:
 					_net_put(e, n * way, iu[k + wide], iv[k + wide], head, hand, turned and not laid)
 					_net_put(d, n * way, iu[k + wide + 1], iv[k + wide + 1], head, hand, turned and not laid)
 					next = 2
-				if side == 0:
-					_quad(i, i + 1, i + next + 1, i + next)
-				else:
-					_quad(i, i + next, i + next + 1, i + 1)
+				if ObjectRecipe.same_point(net.at, k, k + wide + 1): # where corners meet in one point there is nothing to see
+					continue
+				var lower: bool = not (ObjectRecipe.same_point(net.at, k, k + 1) or ObjectRecipe.same_point(net.at, k + 1, k + wide + 1))
+				var upper: bool = not (ObjectRecipe.same_point(net.at, k, k + wide) or ObjectRecipe.same_point(net.at, k + wide, k + wide + 1))
+				if side == 0 and lower:
+					_tri(i, i + 1, i + next + 1)
+				if upper:
+					_tri(i, i + next + 1 if side == 0 else i + next, i + next if side == 0 else i + next + 1)
+				if side == 1 and lower:
+					_tri(i, i + next + 1, i + 1)
 	var rims: PackedStringArray = PackedStringArray(["bottom", "right", "top", "left"])
 	var starts: PackedInt32Array = PackedInt32Array([0, wide - 1, (high - 1) * wide, 0])
 	for rim: int in 4:
@@ -1417,7 +1423,7 @@ static func _laid(t: Vector3, s: Vector3, a: Vector2, b: Vector2) -> Vector4:
 	var turn: float = a.cross(b)
 	if absf(turn) < 1e-12:
 		return Vector4(t.x, t.y, t.z, 1.0)
-	var on: Vector3 = (t * b.y - s * a.y) * signf(turn)
+	var on: Vector3 = ((t * b.y - s * a.y) * signf(turn)).normalized() # of length one: in a net of small meshes it would pass for none
 	return Vector4(on.x, on.y, on.z, signf(turn))
 
 
