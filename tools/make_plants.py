@@ -597,11 +597,13 @@ def plume(seed=18):
     b = Board(1, seed)
     r = b.chance
     b.stem([(0, 0), (0, 0.5), (0.0, 0.9)], 0.012, 0.004, 0.8)
-    for i in range(1500):
-        q = r.random() ** 0.9
-        y, side = 0.06 + 0.74 * q, -1 if i % 2 else 1
-        l = 0.30 * np.interp(q, [0, 0.12, 0.5, 1], [0.35, 0.85, 0.8, 0.55]) * (0.55 + 0.45 * r.random())
-        b.leaf((side * 0.01 * r.random(), y), side * (16 + 32 * r.random() * (1 - 0.6 * q)), l, 0.010, 0.62 + 0.62 * r.random() * (0.6 + 0.4 * i / 1500) + 0.12 * side, BLADE, side * 34 * r.random(), 0, 0, 0, steps=5, across=1, shadow=0.0 if i % 3 else 0.12)
+    tufts = [(r.random() ** 0.85, r.random(), r.random()) for _ in range(46)]  # it hangs together in locks, with gaps between them
+    for i in range(1350):
+        lock = tufts[i % 46]
+        q = np.clip(lock[0] + 0.05 * r.normal(), 0, 1)
+        y, side = 0.05 + 0.72 * q, -1 if (i % 46) % 2 else 1
+        l = 0.36 * np.interp(q, [0, 0.15, 0.5, 1], [0.40, 0.95, 0.85, 0.60]) * (0.45 + 0.35 * lock[1] + 0.35 * r.random())
+        b.leaf((side * 0.01 * r.random(), y), side * (10 + 34 * lock[2] * (1 - 0.5 * q) + 10 * r.normal() * 0.6), l, 0.0075, 0.62 + 0.62 * r.random() * (0.6 + 0.4 * i / 1500) + 0.12 * side, BLADE, side * 34 * r.random(), 0, 0, 0, steps=5, across=1, shadow=0.0 if i % 3 else 0.12)
     return b
 
 
@@ -613,7 +615,7 @@ def panicle(seed=19):
     for k in range(17):
         q = k / 17
         for side in (-1, 1):
-            way, l = side * (62 - 34 * q + 10 * r.random()), 0.42 * (1 - 0.7 * q) * (0.7 + 0.3 * r.random())
+            way, l = side * (58 - 40 * q + 14 * r.random()), 0.40 * (1 - q) ** 0.9 * (0.55 + 0.45 * r.random()) + 0.03
             p = b.leaf((0, 0.12 + 0.72 * q), way, l, 0.008, 0.9, BLADE, side * 26, 0, 0, 0, steps=10, across=1, shadow=0)
             for j in range(3, 11):
                 for z in (-1, 1):
@@ -735,13 +737,13 @@ PICTURES = {
     "clump": lambda: cushion(41, 360, 0.12, 0.066, low=0.22, high=1.7, reach=0.46), "spray": lambda: twigs(42, 9, 42, 10, 0.145, 0.085, 48, OVATE, high=0.9, f0=0.5, f1=1.35), "vine": lambda: twigs(43, 7, 42, 7, 0.21, 0.17, 48, OVATE, high=0.88, f0=0.5, f1=1.35, teeth=0.01),
     "tuft": tuft, "leaf": single,
     "arching": lambda: fan(7, 110, 0.013, 38, 105, 1.15, foot=0.07),
-    "strap": strap, "banana": banana, "paddle": paddle, "daisy": daisy, "posy": posy, "pompom": pompom,
+    "strap": strap, "banana": banana, "posy": posy, "pompom": pompom,
     "clovers": clovers, "ivy": ivy_mat, "ivy_trail": ivy_trail, "plume": plume, "panicle": panicle, "spines": spines, "lily_pad": lily_pad,
     "lettuce": lambda: salad(22, 0.022, 5, 0.6), "cabbage": lambda: salad(23, 0.006, 4, 0.75), "feathers": feathers,
     "tomato": lambda: twigs(25, 3, 38, 8, 0.25, 0.11, 62, OVATE, 14, 0.82, 0.18, 4, teeth=0.22, pairs=True),
     "soy": lambda: cushion(27, 110, 0.120, 0, draw=soy_leaf, low=0.35, high=1.5, knots=17),
     "coffee": lambda: twigs(28, 5, 36, 7, 0.17, 0.062, 60, OVATE, 14, 0.84, 0.16, 5, 0.42, 1.45, pairs=True),
-    "berries": berries, "tomatoes": tomatoes, "daisies": daisies, "daisies_heart": lambda: daisies(True), "hibiscus": hibiscus, "reed": reed, "cactus_pad": cactus_pad, "pad_spines": pad_spines, "pods": pods,
+    "berries": berries, "tomatoes": tomatoes, "daisies": daisies, "daisies_heart": lambda: daisies(True), "reed": reed, "cactus_pad": cactus_pad, "pad_spines": pad_spines, "pods": pods,
     "petal": petal, "corn": lambda: stand(35, 3, 10, 0.42, 0.058, 36, 96, True, True), "corn_one": lambda: stand(39, 1, 12, 0.56, 0.062, 34, 100, True, True), "rosette": rosette, "cane": lambda: stand(36, 6, 8, 0.50, 0.030, 14, 118),
 }
 PIECES = {"fern": 3, "tree_fern": 3, "strap": 3, "banana": 3}

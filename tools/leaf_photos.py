@@ -8,7 +8,7 @@ from scipy import ndimage as nd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEPT = os.path.join(ROOT, "sheets", "work", "scans")
 G2 = "grass_medium_02"
-PE, SE, S1, S2, S4, AN, CA, PA, GA, UR, EM, L10, L14, L19, L23, FIR, PINE = "periwinkle_plant", "searsia_lucida", "shrub_01", "shrub_02", "shrub_04", "anthurium_botany_01", "calathea_orbifolia_01", "pachira_aquatica_01", "flower_gazania", "flower_ursinia", "flower_empodium", "leafset010", "leafset014", "leafset019", "leafset023", "fir_tree_01", "pine_tree_01"
+PE, SE, S1, S2, S4, AN, CA, PA, GA, UR, EM, L10, L14, L19, L23, FIR, PINE, FE = "periwinkle_plant", "searsia_lucida", "shrub_01", "shrub_02", "shrub_04", "anthurium_botany_01", "calathea_orbifolia_01", "pachira_aquatica_01", "flower_gazania", "flower_ursinia", "flower_empodium", "leafset010", "leafset014", "leafset019", "leafset023", "fir_tree_01", "pine_tree_01", "fern_02"
 # where they lie in the pictures (shares: x0, y0, x1, y1) and how far each is turned to stand on its foot (degrees, anticlockwise)
 PIECES = {
     "ovate": [(PE, .31, .78, .62, .98, 62), (PE, .61, .78, .89, .98, 58), (S1, .205, .40, .475, .75, -14), (S1, .71, .435, .925, .735, 12)],
@@ -29,9 +29,10 @@ PIECES = {
     "fir": [(FIR, .649, .037, .94, .372, 0), (FIR, .209, .044, .432, .314, 0), (FIR, .303, .40, .64, .775, 0), (FIR, .632, .449, .96, .833, 0)],
     "firtip": [(FIR, .536, .096, .592, .231, 0)],
     "pinetwig": [(PINE, .03, .035, .245, .445, 0), (PINE, .648, .339, .939, .521, 80)],
+    "frond": [(FE, .085, .10, .235, .955, 0), (FE, .315, .015, .455, .77, 0), (FE, .515, .50, .645, .97, 0), (FE, .705, .10, .84, .90, 0)],
     "six": [(EM, .57, .51, .755, .70, 0), (EM, .57, .745, .75, .94, 0)],
 }
-NEEDLED = {"cedar", "fir", "firtip", "pinetwig", "palmate"}  # too fine to be opened: what touches the largest body belongs to it
+NEEDLED = {"cedar", "fir", "firtip", "pinetwig", "palmate", "frond"}  # too fine to be opened: what touches the largest body belongs to it
 WHOLE = {"five", "ray", "six"}  # flowers: seen from the front, their middle is their place
 kept = {}
 

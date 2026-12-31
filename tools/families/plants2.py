@@ -2,6 +2,8 @@
 import math
 
 from plants import *
+from plant_bodies import bowed, strip
+from crown_kit import grown
 
 SKIN = lambda v: stuff("leaf", "Cor da planta", "Plant colour", v, "succulent")
 
@@ -13,24 +15,20 @@ def pointing(r0, long, r1, foot, lean, az, m, levels, own=None, **k):
 
 
 # ------------------------------------------------------------------ agave
-BLADE_ = dict(t_="(i + 0.5) / each", az_="i * 137.508", ln="5 + 74 * pow(t_, 0.85) + 5 * rand(i * 7 + 1)", lg="(0.86 + 0.13 * rand(i * 7 + 2)) / sqrt(pow(sin(ln) * 2 / w, 2) + pow(cos(ln) / (h * 0.95), 2))", hw="lg * wide * (0.9 + 0.2 * rand(i * 7 + 3))", th="clamp(lg * 0.03, 0.006, 0.03)")
-HALF = [[0, 0], [0.62, 0], [0.80, 0.16], [1, 0.42], [0.88, 0.66], [0.42, 0.90], [0.02, 1]]
-STRIPE = [[0.80, 0.16], [1, 0.42], [0.88, 0.66], [0.42, 0.90], [0.30, 0.90], [0.70, 0.64], [0.79, 0.42], [0.60, 0.17]]
-
-
-def half_leaf(side, points, thick, m, levels, **k):
-    sums, turn = along("ln", "az_", f"{-side} * gutter")
-    line = [[f"{side * x} * hw", f"{y} * lg"] for x, y in points]
-    return prism(thick, line if side > 0 else line[::-1], [0, "0.02 + 0.05 * h * (1 - t_)", 0], m, levels, let=dict(BLADE_, **sums), turn=turn, **k)
-
-
-sums, turn = along("ln", "az_")
-agave = recipe("agave", "Agave", M + "agave 0.60 to 2.00 m high and 0.80 to 3.00 m wide, 20 to 50 thick leaves 10 to 25 cm wide, tip with a spine of 2 to 5 cm", ["w", "h", "w"],
+BLADE_ = dict(t_="(i + 0.5) / each", az_="i * 137.508 + 14 * (rand(i * 7 + 4) - 0.5)", ln="4 + 62 * pow(t_, 0.85) + 6 * rand(i * 7 + 1)", cu="(10 + 26 * t_) * (0.7 + 0.6 * rand(i * 7 + 5))", lm="ln + cu * 0.5", lg="(0.88 + 0.12 * rand(i * 7 + 2)) / sqrt(pow(sin(lm) * 2 / w, 2) + pow(cos(lm) / (h * 0.95), 2))", hw="lg * wide * (0.9 + 0.2 * rand(i * 7 + 3))", th="clamp(lg * 0.034, 0.006, 0.034)", fo="0.02 + 0.05 * h * (1 - t_)")
+RINGS_ = ((0, 0.66, 1.9), (0.12, 0.68, 1.7), (0.35, 0.90, 1.2), (0.55, 1.0, 0.95), (0.80, 0.66, 0.65), (0.97, 0.06, 0.25))
+SLIM = ((0, 0.72), (0.12, 0.74), (0.35, 0.96), (0.55, 1.0), (0.80, 0.74), (0.97, 0.12), (1, 0.06))
+SUMS, _r, _y = {}, "0", "0"  # the line of a leaf: it leaves its foot by `ln` degrees and leans `cu` more by its tip
+for _k in range(1, len(RINGS_)):
+    _q, _d = (RINGS_[_k][0] + RINGS_[_k - 1][0]) / 2, RINGS_[_k][0] - RINGS_[_k - 1][0]
+    SUMS |= {f"v{_k}": f"cu * {_q:.3f}", f"r{_k}": f"{_r} + {_d:.3f} * lg * sin(v{_k})", f"y{_k}": f"{_y} + {_d:.3f} * lg * cos(v{_k})"}
+    _r, _y = f"r{_k}", f"y{_k}"
+agave = recipe("agave", "Agave", M + "agave 0.60 to 2.00 m high and 0.80 to 3.00 m wide, 20 to 50 thick leaves 10 to 25 cm wide, toothed edges, tip with a spine of 2 to 5 cm", ["w", "h", "w"],
     [W(1.5, 0.3, 3, "r"), H(1.05, 0.2, 2), DENSE(), ratio("broad", "Largura das folhas", "Leaf breadth", 0.6), switch("striped", "Borda clara nas folhas", "Pale leaf margins", False), SKIN("succulent_blue"), stuff("margin", "Cor da borda", "Margin colour", "succulent_lime", "succulent leaf", "striped")],
-    [[half_leaf(side, HALF, "th", "leaf", MID, count="each", round=0.004) for side in (1, -1)], [half_leaf(side, STRIPE, "th + 0.003", "margin", MID, count="striped ? each : 0") for side in (1, -1)],
-     pointing("clamp(lg * 0.008, 0.002, 0.007)", "clamp(lg * 0.05, 0.012, 0.05)", 0.0008, ["lg * 0.985 * sin(ln) * sin(az_)", "0.02 + 0.05 * h * (1 - t_) + lg * 0.985 * cos(ln)", "lg * 0.985 * sin(ln) * cos(az_)"], "ln", "az_", "trunk_fern", NEAR, BLADE_, count="each"),
-     card_("petal", "leaf", "hw * 2.9", "lg * 1.02", "each", sums, [0, "0.02 + 0.05 * h * (1 - t_)", 0], turn, FAR, more=BLADE_), cyl("w * 0.07", "h * 0.12", [0, 0, 0], "leaf", ALL, top="w * 0.03")],
-    dict(each="clamp(round((16 + 22 * dense) * (0.75 + 0.2 * w)), 14, 50)", wide="0.055 + 0.075 * broad", gutter="26"), over=0.1, loose=True)
+    [skin([["0", "0", "0"], *([0, f"y{j}", f"r{j}"] for j in range(1, len(RINGS_)))], [[f"hw * {x}", f"th * {t}", f"th * {round(t * 0.45, 3)}"] for _, x, t in RINGS_], [0, "fo", 0], "leaf", ALL, let={**BLADE_, **SUMS}, count="each", turn=["ln", "az_", 0], cup=-0.34, around=10, steps=2, hide="bottom"),
+     bowed("agave_saw", "trunk_fern", "each", BLADE_, [0, "fo", 0], "az_", "hw * 2.24", "lg * 1.03", "ln", "ln + cu", MID, fold=-19, slim=SLIM), bowed("agave_margin", "margin", "each", BLADE_, [0, "fo + th * 0.62", 0], "az_", "hw * 2.04", "lg", "ln", "ln + cu", ALL, fold=-19, slim=SLIM, when="striped"),
+     lathe([["w * 0.075", 0], ["w * 0.07", "h * 0.06"], ["w * 0.03", "h * 0.13"], [0.001, "h * 0.15"]], [0, 0, 0], "leaf", ALL)],
+    dict(each="clamp(round((16 + 22 * dense) * (0.75 + 0.2 * w)), 14, 50)", wide="0.055 + 0.075 * broad"), over=0.14, loose=True)
 
 # ------------------------------------------------------------------ cactus
 ROUND_TOP = [(1, 1.0), (0.92, 0.61), (0.71, 0.29), (0.38, 0.08), (0, 0), (-0.38, 0.08), (-0.71, 0.29), (-0.92, 0.61), (-1, 1.0)]
@@ -61,27 +59,30 @@ PAD = {**STANDS, **PAD_SUMS}
 OVAL = [[0.13, 0], [0.27, 0.12], [0.40, 0.33], [0.45, 0.55], [0.40, 0.78], [0.24, 0.94], [0, 1]]
 OVAL = [[f"size_ * 0.72 * {x}", f"size_ * {y}"] for x, y in OVAL + [[-x, y] for x, y in OVAL[-2::-1]]]
 FACE_N = ("(xy * yz - xz * yy)", "(xz * yx - xx * yz)", "(xx * yy - xy * yx)")
-spine_card = lambda many, own, middle, az, size, **k: lying("spines", "spine_pale", many, own, middle, "8", az, size, NEAR, **k)
+RIBS = 15
 cactus = recipe("cactus", "Cactus", M + "mandacaru and other columnar cacti of 1.00 to 6.00 m, 12 to 40 cm in diameter, ball cactus of 20 to 80 cm, prickly pear of 0.80 to 3.00 m with pads of 20 to 40 cm", ["w", "kind == 1 ? hb : h", "w"],
     [W(1.1, 0.3, 3, "r"), H(1.9, 0.2, 5), choice("kind", "Espécie", "Species", "column", ("column", "Colunar", "Columnar"), ("barrel", "Bola", "Barrel"), ("pear", "Palma", "Prickly pear")), count("arms", "Braços", "Arms", 3, 0, 6, when="kind == 0"), ratio("dense", "Quantidade de raquetes", "Number of pads", 0.6, when="kind == 2"),
      BLOOM(0.5), SKIN("succulent_green"), FLOWER("flower_yellow", "bloom > 0")],
-    [# the trunk and its arms: six plates that cross make twelve ribs, round at the top
-     prism("0.27 * rc", stadium("rc", "h"), [0, 0, 0], "leaf", MID, count="kind == 0 ? 6 : 0", turn=[0, "i * 30", 0], round="rc * 0.07"), cyl("rc * 0.8", "h - rc", [0, 0, 0], "leaf", MID, when="kind == 0"), ball("rc * 0.8", [0, "h - rc", 0], "leaf", NEAR, when="kind == 0"),
-     prism("0.27 * ra", stadium("ra", "ah", 1), ["ox * sin(aa)", "af", "ox * cos(aa)"], "leaf", MID, count="kind == 0 ? arms * 6 : 0", let=ARM, turn=[0, "aa + i * 30", 0]), cyl("ra * 0.8", "ah - ra", ["ox * sin(aa)", "af", "ox * cos(aa)"], "leaf", MID, count="kind == 0 ? arms : 0", let=dict(ARM, a_="i")), ball("ra * 0.8", ["ox * sin(aa)", "af + ah - ra", "ox * cos(aa)"], "leaf", NEAR, count="kind == 0 ? arms : 0", let=dict(ARM, a_="i")),
-     part("tube", "leaf", NEAR, [0, "ay", 0], points=star, path=[["rc * 0.6 * sin(aa)", 0, "rc * 0.6 * cos(aa)"], ["ox * sin(aa)", 0, "ox * cos(aa)"], ["ox * sin(aa)", "af - ay + 0.01", "ox * cos(aa)"]], bend="ra * 1.5", count="kind == 0 ? arms : 0", let=dict(ARM, a_="i")), tube("ra * 0.94", [["rc * 0.6 * sin(aa)", 0, "rc * 0.6 * cos(aa)"], ["ox * sin(aa)", 0, "ox * cos(aa)"], ["ox * sin(aa)", "af - ay + 0.01", "ox * cos(aa)"]], [0, "ay", 0], "leaf", [1, 1], count="kind == 0 ? arms : 0", let=dict(ARM, a_="i"), bend="ra * 1.5"),
-     cyl("rc * 0.96", "h - rc * 0.6", [0, 0, 0], "leaf", FAR, when="kind == 0"), ball("rc * 0.94", [0, "h - rc", 0], "leaf", FAR, when="kind == 0"), cyl("ra * 0.96", "ah - ra * 0.4", ["ox * sin(aa)", "af", "ox * cos(aa)"], "leaf", FAR, top="ra * 0.84", count="kind == 0 ? arms : 0", let=dict(ARM, a_="i")), bar("ra * 0.8", [["rc * 0.6 * sin(aa)", 0, "rc * 0.6 * cos(aa)"], ["ox * sin(aa)", 0, "ox * cos(aa)"]], [0, "ay + ra * 0.4", 0], "leaf", FAR, count="kind == 0 ? arms : 0", let=dict(ARM, a_="i")),
-     spine_card("kind == 0 ? 12 * rows : 0", dict(hy="0.1 + (h - rc - 0.12) * (floor(i / 12) + 0.5 * (i % 2)) / rows"), ["(rc + 0.006) * sin(i * 30)", "hy", "(rc + 0.006) * cos(i * 30)"], "i * 30", "clamp(rc * 0.62, 0.035, 0.07)"),
-     spine_card("kind == 0 ? arms * 12 * rows_a : 0", dict(ARM, a_="floor(i / (12 * rows_a))", j_="i % (12 * rows_a)", hy="af + 0.04 + (ah - ra - 0.05) * (floor(j_ / 12) + 0.5 * (j_ % 2)) / rows_a"), ["ox * sin(aa) + (ra + 0.005) * sin(aa + j_ * 30)", "hy", "ox * cos(aa) + (ra + 0.005) * cos(aa + j_ * 30)"], "aa + j_ * 30", "clamp(ra * 0.7, 0.03, 0.06)"),
-     # a group of three barrels, ten plates each
-     prism("0.17 * br", egg, ["bx", 0, "bz"], "leaf", MID, count="kind == 1 ? 30 : 0", let=BARREL(10), turn=[0, "i * 18 + b_ * 20", 0], round="br * 0.035"), lathe([[0, "bh * 0.05"], ["br * 0.5", "bh * 0.05"], ["br * 0.84", "bh * 0.3"], ["br * 0.84", "bh * 0.66"], ["br * 0.5", "bh * 0.9"], [0, "bh * 0.95"]], ["bx", 0, "bz"], "leaf", ALL, count="kind == 1 ? 3 : 0", let=BARREL(1)),
-     spine_card("kind == 1 ? 260 : 0", dict(BARREL(120), j_="i - 120 * b_", el_b="-20 + 84 * floor(j_ / 20) / 5"), ["bx + (br + 0.004) * pow(cos(el_b), 0.8) * sin(j_ * 18 + 90 + b_ * 20)", "bh * (0.5 + 0.5 * (el_b < 0 ? -1 : 1) * pow(abs(sin(el_b)), 0.8)) + 0.003", "bz + (br + 0.004) * pow(cos(el_b), 0.8) * cos(j_ * 18 + 90 + b_ * 20)"], "j_ * 18 + 90 + b_ * 20", "clamp(br * 0.28, 0.03, 0.08)"),
+    [# the trunk and its arms: one body each, with ribs, round at the top, and a band of thorns along every rib
+     skin([[0, y, 0] for y in ("0", "0.10 * h", "0.5 * h", "h - 1.9 * rc", "h - 0.9 * rc", "h - 0.35 * rc", "h - 0.06 * rc", "h")], [[f"rc * {q}", f"rc * {q}", f"rc * {q}", d] for q, d in ((0.86, 0.16), (0.96, 0.24), (1.02, 0.26), (1.0, 0.26), (0.90, 0.26), (0.62, 0.26), (0.24, 0.3), (0.02, 0))], [0, 0, 0], "leaf", NEAR, folds=RIBS, around=4 * RIBS, steps=2, when="kind == 0", hide="bottom"),
+     skin([[0, y, 0] for y in ("0", "0.10 * h", "0.5 * h", "h - 1.9 * rc", "h - 0.9 * rc", "h - 0.35 * rc", "h - 0.06 * rc", "h")], [[f"rc * {q}", f"rc * {q}", f"rc * {q}", d] for q, d in ((0.86, 0.16), (0.96, 0.24), (1.02, 0.26), (1.0, 0.26), (0.90, 0.26), (0.62, 0.26), (0.24, 0.3), (0.02, 0))], [0, 0, 0], "leaf", (1, 1), folds=RIBS, around=2 * RIBS, steps=1, when="kind == 0", hide="bottom"),
+     skin([["0", "0", "rc * 0.45"], ["0", "0", "0.62 * ox"], ["0", "0.20 * ra", "0.90 * ox"], ["0", "1.3 * ra", "ox"], ["0", "2.6 * ra", "ox"], ["0", "at_ - 0.9 * ra", "ox"], ["0", "at_ - 0.35 * ra", "ox"], ["0", "at_ - 0.06 * ra", "ox"], ["0", "at_", "ox"]], [[f"ra * {q}", f"ra * {q}", f"ra * {q}", d] for q, d in ((0.80, 0.2), (0.86, 0.24), (0.95, 0.24), (1.0, 0.25), (1.0, 0.26), (0.90, 0.26), (0.62, 0.26), (0.24, 0.3), (0.02, 0))], [0, "ay", 0], "leaf", NEAR, let=dict(ARM, a_="i", at_="af - ay + ah"), count="kind == 0 ? arms : 0", folds=11, around=44, steps=2, turn=[0, "aa", 0], hide="bottom"),
+     skin([["0", "0", "rc * 0.45"], ["0", "0", "0.62 * ox"], ["0", "0.20 * ra", "0.90 * ox"], ["0", "1.3 * ra", "ox"], ["0", "2.6 * ra", "ox"], ["0", "at_ - 0.9 * ra", "ox"], ["0", "at_ - 0.35 * ra", "ox"], ["0", "at_ - 0.06 * ra", "ox"], ["0", "at_", "ox"]], [[f"ra * {q}", f"ra * {q}", f"ra * {q}", d] for q, d in ((0.80, 0.2), (0.86, 0.24), (0.95, 0.24), (1.0, 0.25), (1.0, 0.26), (0.90, 0.26), (0.62, 0.26), (0.24, 0.3), (0.02, 0))], [0, "ay", 0], "leaf", (1, 1), let=dict(ARM, a_="i", at_="af - ay + ah"), count="kind == 0 ? arms : 0", folds=11, around=22, steps=1, turn=[0, "aa", 0], hide="bottom"),
+     cyl("rc * 0.96", "h - rc * 0.8", [0, 0, 0], "leaf", FAR, when="kind == 0"), ball("rc * 0.94", [0, "h - rc", 0], "leaf", FAR, when="kind == 0"), cyl("ra * 0.96", "ah - ra * 0.8", ["ox * sin(aa)", "af", "ox * cos(aa)"], "leaf", FAR, top="ra * 0.84", count="kind == 0 ? arms : 0", let=dict(ARM, a_="i")), bar("ra * 0.8", [["rc * 0.6 * sin(aa)", 0, "rc * 0.6 * cos(aa)"], ["ox * sin(aa)", 0, "ox * cos(aa)"]], [0, "ay + ra * 0.4", 0], "leaf", FAR, count="kind == 0 ? arms : 0", let=dict(ARM, a_="i")),
+     ball("br * 0.96", ["bx", "bh * 0.5", "bz"], "leaf", FAR, count="kind == 1 ? 3 : 0", let=BARREL(1)), card_("cactus_pad", "leaf", "size_ * 0.72", "size_", "kind == 2 ? stems * pads : 0", {}, ["px", "py", "pz"], PAD_TURN, FAR, more=PAD),
+     strip("thorn_row", "spine_pale", "thw", [("0", f"lo_ + hi_ * {q}", "rc * 1.035") for q in (0, 0.5, 1)], f"kind == 0 ? {RIBS} * bands : 0", dict(lo_="0.04 + (h - rc * 0.9 - 0.04) * floor(i / %d) / bands" % RIBS, hi_="(h - rc * 0.9 - 0.04) / bands"), [0, 0, 0], NEAR, turn=[0, f"i * {360 / RIBS:.4f} + {90 - 0:.1f}", 0]),
+     strip("thorn_row", "spine_pale", "thw * 0.85", [("0", f"af + ra * 0.8 + (ah - ra * 1.7) * {q}", "ra * 1.02") for q in (0, 0.5, 1)], "kind == 0 ? arms * 11 : 0", dict(ARM, a_="floor(i / 11)"), ["ox * sin(aa)", 0, "ox * cos(aa)"], NEAR, turn=[0, f"aa + (i % 11) * {360 / 11:.4f} + 90", 0]),
+     # a group of three barrels
+     skin([[0, f"bh * {y}", 0] for y in (0.02, 0.14, 0.34, 0.55, 0.76, 0.91, 0.98, 1.0)], [[f"br * {q}", f"br * {q}", f"br * {q}", d] for q, d in ((0.62, 0.10), (0.88, 0.18), (1.0, 0.22), (1.0, 0.22), (0.84, 0.22), (0.54, 0.22), (0.22, 0.2), (0.02, 0))], ["bx", 0, "bz"], "leaf", NEAR, let=BARREL(1), count="kind == 1 ? 3 : 0", folds=20, around=80, steps=2, hide="bottom"),
+     skin([[0, f"bh * {y}", 0] for y in (0.02, 0.14, 0.34, 0.55, 0.76, 0.91, 0.98, 1.0)], [[f"br * {q}", f"br * {q}", f"br * {q}", d] for q, d in ((0.62, 0.10), (0.88, 0.18), (1.0, 0.22), (1.0, 0.22), (0.84, 0.22), (0.54, 0.22), (0.22, 0.2), (0.02, 0))], ["bx", 0, "bz"], "leaf", (1, 1), let=BARREL(1), count="kind == 1 ? 3 : 0", folds=20, around=40, steps=1, hide="bottom"),
+     strip("thorn_row", "spine_pale", "clamp(br * 0.20, 0.02, 0.06)", [("0", f"bh * {y}", f"br * {q}") for y, q in ((0.10, 0.84), (0.34, 1.025), (0.55, 1.03), (0.76, 0.87), (0.91, 0.57), (0.985, 0.22))], "kind == 1 ? 60 : 0", BARREL(20), ["bx", 0, "bz"], NEAR, turn=[0, "i * 18 + 90", 0]),
      # the prickly pear: pads that stand on pads
-     prism("clamp(lp * 0.13, 0.018, 0.045)", OVAL, ["px", "py", "pz"], "leaf", MID, count="kind == 2 ? stems * pads : 0", let=PAD, turn=PAD_TURN, round=0.006), card_("cactus_pad", "leaf", "size_ * 0.72", "size_", "kind == 2 ? stems * pads : 0", {}, ["px", "py", "pz"], PAD_TURN, FAR, more=PAD),
+     skin([[0, f"size_ * {y}", 0] for y in (0, 0.10, 0.28, 0.50, 0.72, 0.89, 0.97, 1.0)], [[f"size_ * {round(0.72 * x, 3)}", f"clamp(lp * 0.13, 0.018, 0.045) * {t}"] for x, t in ((0.11, 0.42), (0.23, 0.46), (0.385, 0.5), (0.45, 0.5), (0.415, 0.47), (0.27, 0.40), (0.13, 0.28), (0.02, 0.05))], ["px", "py", "pz"], "leaf", NEAR, count="kind == 2 ? stems * pads : 0", let=PAD, turn=PAD_TURN, around=14, steps=2, hide="bottom"), skin([[0, f"size_ * {y}", 0] for y in (0, 0.10, 0.28, 0.50, 0.72, 0.89, 0.97, 1.0)], [[f"size_ * {round(0.72 * x, 3)}", f"clamp(lp * 0.13, 0.018, 0.045) * {t}"] for x, t in ((0.11, 0.42), (0.23, 0.46), (0.385, 0.5), (0.45, 0.5), (0.415, 0.47), (0.27, 0.40), (0.13, 0.28), (0.02, 0.05))], ["px", "py", "pz"], "leaf", (1, 1), count="kind == 2 ? stems * pads : 0", let=PAD, turn=PAD_TURN, around=8, steps=1, hide="bottom"),
      [card_("pad_spines", "spine_pale", "size_ * 0.72", "size_", "kind == 2 ? stems * pads : 0", {}, [f"p{a} + {side} * (clamp(lp * 0.13, 0.018, 0.045) / 2 + 0.002) * {f}" for a, f in zip("xyz", FACE_N)], PAD_TURN, NEAR, more=PAD) for side in (1, -1)],
      # flowers: a ring at each top, or along the edges of the last pads
-     lying("daisy", "flower", "kind == 0 ? round(bloom * 7) : 0", {}, ["rc * 0.62 * sin(i * 52)", "h - rc * 0.16", "rc * 0.62 * cos(i * 52)"], "50", "i * 52", "clamp(rc * 0.8, 0.05, 0.1)", MID), lying("daisy", "flower", "kind == 1 ? round(bloom * 8) * 2 : 0", BARREL("(round(bloom * 8) + 0.001)"), ["bx + br * 0.4 * sin(i * 47)", "bh * 0.985", "bz + br * 0.4 * cos(i * 47)"], "66", "i * 47", "clamp(br * 0.42, 0.04, 0.1)", MID),
+     lying("daisy", "flower", "kind == 0 ? round(bloom * 7) : 0", {}, ["rc * 0.62 * sin(i * 52)", "h - rc * 0.16", "rc * 0.62 * cos(i * 52)"], "50", "i * 52", "clamp(rc * 0.8, 0.05, 0.1)", MID), lying("daisy", "flower", "kind == 1 ? round(bloom * 8) * 2 : 0", BARREL("(round(bloom * 8) + 0.001)"), ["bx + br * 0.30 * sin(i * 47)", "bh * 0.965", "bz + br * 0.30 * cos(i * 47)"], "70", "i * 47", "clamp(br * 0.42, 0.04, 0.1)", MID),
      lying("daisy", "flower", "kind == 2 ? round(bloom * stems * max(0, pads - 3)) : 0", pad("i + 3 * stems")[0], ["px + size_ * 1.01 * sin(ln) * sin(az_)", "py + size_ * 1.01 * cos(ln)", "pz + size_ * 1.01 * sin(ln) * cos(az_)"], "70", "az_", "clamp(lp * 0.24, 0.05, 0.09)", MID)],
-    dict(rc="clamp(min(w * 0.17, h * 0.085), 0.035, 0.2)", ra="rc * 0.74", rows="clamp(round(h / 0.13), 3, 14)", rows_a="min(5, floor(260 / 12 / max(1, arms)))", hb="clamp(h, w * 0.5, w * 0.95)", stems="clamp(round(2 + w * 1.2), 2, 5)", pads="round(4 + 10 * dense)", lp="min(h / 3.55, w * 0.42)", spread="clamp(w / h * 0.75, 0.25, 1.1)"),
+    dict(rc="clamp(min(w * 0.17, h * 0.085), 0.035, 0.2)", ra="rc * 0.74", bands="clamp(ceil(h / 0.9), 1, 6)", thw="clamp(rc * 0.42, 0.024, 0.07)", hb="clamp(h, w * 0.45, w * 0.64)", stems="clamp(round(2 + w * 1.2), 2, 5)", pads="round(4 + 10 * dense)", lp="min(h / 3.55, w * 0.42)", spread="clamp(w / h * 0.75, 0.25, 1.1)"),
     over=0.25, loose=True)
 
 # ------------------------------------------------------------------ banana plant
@@ -110,7 +111,7 @@ lance = lambda wide, long: [[0, 0], [wide, f"{long} * 0.35"], [f"({wide}) * 0.7"
 strelitzia = recipe("bird_of_paradise", "Bird of paradise", M + "bird of paradise 0.90 to 1.60 m high, leaves of 25 to 50 cm by 10 to 20 cm on stalks of 50 cm to 1.00 m, flower with a beak of 12 to 20 cm", ["w", "h", "w"],
     [W(1.3, 0.5, 2.6, "r"), H(1.25, 0.6, 2), DENSE(), BLOOM(0.7), LEAF("leaf_blue"), FLOWER("flower_orange", "bloom > 0")],
     [tube("clamp(h * 0.0055, 0.004, 0.01)", [["px", 0, "pz"], ["px + sl * 0.5 * sin(ln * 0.6) * sin(az_)", "sl * 0.5", "pz + sl * 0.5 * sin(ln * 0.6) * cos(az_)"], ["tx", "ty", "tz"]], [0, 0, 0], "cane_green", MID, let=STALK, count="many"),
-     card_("paddle", "leaf", "bl * 0.46", "bl", "many", {}, ["tx", "ty - 0.012", "tz"], ["-(ln * 1.5 + (6 + 16 * t_) * open_)", "az_ + 180", 0], ALL, more=dict(STALK, bl="min(h, w) * (0.30 + 0.07 * rand(i * 7 + 5))")), rising("reed", "cane_green", 6, {}, [0, 0, 0], "9", "i * 60", "w * 0.36", "h * 0.7", FAR),
+     bowed("paddle", "leaf", "many", dict(STALK, bl="min(h, w) * (0.32 + 0.07 * rand(i * 7 + 5))"), ["tx", "ty - 0.012", "tz"], "az_", "bl * 0.52", "bl", "ln * 1.4", "ln * 1.5 + (26 + 30 * t_ + 20 * rand(i * 7 + 6)) * open_", ALL, fold=20), rising("reed", "cane_green", 6, {}, [0, 0, 0], "9", "i * 60", "w * 0.36", "h * 0.7", FAR),
      # the flower: a beak that lies on its stalk, a fan of three sepals and two more, a blue tongue
      tube("clamp(h * 0.006, 0.005, 0.01)", [["fx", 0, "fz"], ["fx + sl * 0.5 * sin(ln * 0.7) * sin(az_)", "sl * 0.5", "fz + sl * 0.5 * sin(ln * 0.7) * cos(az_)"], ["tx", "ty", "tz"]], [0, 0, 0], "cane_green", MID, let=BIRD, count="birds"),
      pointing("bk * 0.1", "bk", "0.0015", ["tx - 0.012 * sin(az_)", "ty", "tz - 0.012 * cos(az_)"], "80", "az_", "cane_purple", MID, BIRD, count="birds"),
@@ -138,7 +139,7 @@ ivy = recipe("ivy", "Ivy", M + "ivy with leaves of 4 to 10 cm, layer of 10 to 25
      lying("ivy_trail", "leaf", "on == 1 ? trails : 0", {**WALL, "ux": "(i + 0.5) / trails - 0.5", "q_": "0.5 + 0.6 * rand(i * 7 + 200)"}, ["x_", "min(top_ * (0.55 + 0.5 * q_) + 0.1, h - 0.16)", "0.02 + 0.03 * rand(i * 7 + 201)"], "8", "0", "0.34 + 0.16 * rand(i * 7 + 202)", ALL, spin="70 * (rand(i * 7 + 203) - 0.5)"),
      rising("ivy_trail", "leaf", "on == 0 ? 2 * trails : 0", dict(a_="i * 137.508 + 30 * rand(i + 210)", r_="1 / max(abs(sin(a_)), abs(cos(a_)))"), ["(w / 2 - 0.3) * clamp(r_ * sin(a_), -1, 1)", 0.03, "(d / 2 - 0.3) * clamp(r_ * cos(a_), -1, 1)"], "78", "a_", "0.4", "0.4", ALL),
      tube("0.005 + 0.004 * rand(i + 220)", [[0, 0, 0], ["0.07 * sin(i * 80)", "top_ * 0.3", 0.004], ["-0.06 * sin(i * 80)", "top_ * 0.6", 0], ["0.09 * sin(i * 50)", "top_ * 0.9", 0.004]], ["x_", 0, "-0.012"], "bark", NEAR, let={**WALL, "ux": "(i + 0.3 + 0.4 * rand(i + 221)) / trails - 0.5"}, count="on == 1 ? trails : 0")],
-    dict(thick_="0.24", wall_h="h * 0.86", cover="on == 1 ? w * h * 0.75 : w * d", many="clamp(round(min(cover, 5) * (18 + 16 * dense)), 14, 170)", mat="sqrt(cover / many) * 1.75", trails="clamp(round(w * 4), 3, 24)"), over="0.1 + 0.4 * mat", loose=True, facts=[area("cover")])
+    dict(thick_="0.24", wall_h="h * 0.86", cover="on == 1 ? w * h * 0.75 : w * d", many="clamp(round(min(cover, 5) * (18 + 16 * dense)), 14, 106)", mat="sqrt(cover / many) * 1.75", trails="clamp(round(w * 4), 3, 24)"), over="0.2 + 0.5 * mat", loose=True, facts=[area("cover")])
 
 # ------------------------------------------------------------------ a climber on its support
 # along the support: `u_` from one foot to the other, on the flat of the trellis or round the arch
@@ -160,8 +161,8 @@ climber = recipe("climbing_plant", "Climbing plant", M + "trellis of 1.00 to 2.4
      bar(0.016, [["-ar", 0, 0], *arc, ["ar", 0, 0]], [0, 0, "(i == 0 ? 1 : -1) * (d / 2 - 0.02)"], "wood", ALL, count="support == 1 ? 2 : 0"), box("0.014", "0.014", "d - 0.07", ["u_ < leg ? -ar : u_ > leg + (run_ - 2 * leg) ? ar : -ar * cos(th)", "(u_ < leg ? u_ : u_ > leg + (run_ - 2 * leg) ? run_ - u_ : leg + av * sin(th)) - 0.007", 0], "wood", MID, count="support == 1 ? rungs : 0", let=dict(u_="0.2 + (run_ - 0.4) * i / (rungs - 1)", th="clamp((u_ - leg) / ((run_ - 2 * leg)) * 180, 0, 180)"), grain="z", hide="front back"),
      tube("0.008 + 0.006 * rand(i + 230)", [[0, 0, 0], [0.03, "h * 0.2", 0.02], [-0.04, "h * 0.42", 0.02], [0.05, "h * 0.62", 0.01]], ["support == 0 ? (i / 3 - 0.5) * (w - 0.5) : (i % 2 == 0 ? 1 : -1) * ar", 0, "support == 0 ? 0.045 : (i < 2 ? 1 : -1) * (d / 2 - 0.1)"], "bark", MID, count=4),
      climbing("bush", "leaf", "many", "size_", 0, ALL), climbing("bush", "leaf", "round(many * 1.3)", "size_ * 0.72", 300, NEAR, "0.07 + 0.09 * "),
-     [[climbing("posy", "flower", "kind == 0 ? heads : 0", 0.2, 600, ALL, "0.13 + 0.06 * "), climbing("posy", "flower", "kind == 0 ? heads : 0", 0.13, 700, NEAR, "0.14 + 0.06 * "), climbing("hibiscus", "flower", "kind == 1 ? heads : 0", 0.13, 600, ALL, "0.14 + 0.05 * ")]]],
-    dict(ar="w / 2 - 0.08", av="min(ar, h - 0.5)", leg="h - 0.1 - av", run_="2 * leg + pi * (ar + av) / 2", rungs="max(4, round(run_ / 0.3))", bars_h="max(3, round((h - 0.22) / 0.24) + 1)", bars_v="max(1, round((w - 0.09) / 0.22) - 1)", cover="support == 0 ? 1.5 * w * h * 0.8 : run_ * (d + 0.5)", many="clamp(round(min(cover, 5) * (18 + 16 * dense)), 24, 170)", size_="clamp(sqrt(cover / many) * 1.5, 0.22, 0.6)", heads="round(bloom * clamp(cover * 9, 10, 70))"),
+     [[climbing("posy", "flower", "kind == 0 ? heads : 0", 0.30, 600, ALL, "0.13 + 0.06 * ", as_="loose"), climbing("posy", "flower", "kind == 0 ? heads : 0", 0.20, 700, NEAR, "0.14 + 0.06 * ", as_="loose"), climbing("hibiscus", "flower", "kind == 1 ? heads : 0", 0.13, 600, ALL, "0.14 + 0.05 * ")]]],
+    dict(ar="w / 2 - 0.08", av="min(ar, h - 0.5)", leg="h - 0.1 - av", run_="2 * leg + pi * (ar + av) / 2", rungs="max(4, round(run_ / 0.3))", bars_h="max(3, round((h - 0.22) / 0.24) + 1)", bars_v="max(1, round((w - 0.09) / 0.22) - 1)", cover="support == 0 ? 1.5 * w * h * 0.8 : run_ * (d + 0.5)", many="clamp(round(min(cover, 5) * (18 + 16 * dense)), 24, 92)", size_="clamp(sqrt(cover / many) * 1.5, 0.22, 0.6)", heads="round(bloom * clamp(cover * 9, 10, 36))"),
     over="0.04 + 0.68 * size_", loose=True, anchors=[anchor("under", "walk", [0, 0, 0], 0, when="support == 1")])
 
 # ------------------------------------------------------------------ clover
@@ -171,8 +172,8 @@ clover = recipe("clover", "Clover", M + "white clover 5 to 20 cm high, leaflets 
     [lying("clovers", "leaf", "many", OVAL_AT("many", less="max(0.1, size_ * 0.4)"), ["px", "h * (0.60 - 0.3 * pow(q_, 6)) + 0.14 * h * rand(i * 11 + 1)", "pz"], "88 - (24 * pow(q_, 6) + 7 * rand(i * 11 + 2)) * tip_", "atan2(px, pz)", "size_ * (0.9 + 0.3 * rand(i * 11 + 3))", ALL),
      lying("clovers", "leaf", "round(many * 1.6)", OVAL_AT("round(many * 1.6)", less="max(0.08, size_ * 0.3)"), ["px", "h * (0.84 - 0.36 * pow(q_, 6)) - 0.14 * h * rand(i * 11 + 4)", "pz"], "87 - (30 * pow(q_, 6) + 14 * rand(i * 11 + 5)) * tip_", "atan2(px, pz) + 200 * (rand(i * 11 + 6) - 0.5)", "size_ * (0.55 + 0.25 * rand(i * 11 + 7))", NEAR),
      tube(0.001, [[0, 0, 0], [0.004, "h * 0.97 - 0.01", 0]], ["px", 0, "pz"], "leaf_fresh", NEAR, let=OVAL_AT("heads"), count="heads"),
-     [lying("pompom", "flower", "heads", OVAL_AT("heads"), ["px + 0.004", f"h * 0.97 - {0.002 + 0.004 * k}", "pz"], f"{84 - 46 * k}", f"i * 77 + {k} * 180", "clamp(h * 0.24, 0.022, 0.034)", lv) for k, lv in ((0, MID), (1, NEAR))]],
-    dict(many="clamp(round(min(w * d, 1.66) * (45 + 45 * dense)), 12, 150)", size_="clamp(sqrt(w * d / many) * 2.1, 0.12, 0.74)", tip_="clamp(h * 1.4 / size_, 0.15, 1)", heads="round(bloom * clamp(w * d * 60, 6, 70))"), over="0.055 + 0.32 * size_", loose=True, facts=[area("pi * w * d / 4")])
+     [lying("pompom", "flower", "heads", OVAL_AT("heads"), ["px + 0.004", f"h * 1.04 - {0.002 + 0.004 * k}", "pz"], f"{84 - 46 * k}", f"i * 77 + {k} * 180", "clamp(h * 0.24, 0.022, 0.034)", lv) for k, lv in ((0, MID), (1, NEAR))]],
+    dict(many="clamp(round(min(w * d, 1.66) * (45 + 45 * dense)), 12, 84)", size_="clamp(sqrt(w * d / many) * 2.1, 0.12, 0.74)", tip_="clamp(h * 1.4 / size_, 0.15, 1)", heads="round(bloom * clamp(w * d * 60, 6, 44))"), over="0.1 + 0.55 * size_", loose=True, facts=[area("pi * w * d / 4")])
 
 # ------------------------------------------------------------------ cattail
 HEAD = dict(SPOT, px="ux * (w - 0.3)", pz="uz * (d - 0.3)", az_="360 * rand(i * 7 + 30)", ln="1 + 6 * rand(i * 7 + 31)", sl="h * (0.70 + 0.12 * rand(i * 7 + 32))", hl="clamp(h * 0.09, 0.09, 0.22)", hr="clamp(h * 0.0075, 0.009, 0.017)", tx="px + sl * sin(ln) * sin(az_)", ty="sl * cos(ln)", tz="pz + sl * sin(ln) * cos(az_)")
@@ -181,7 +182,7 @@ reeds = recipe("reeds", "Cattail", M + "cattail 1.20 to 3.00 m high, leaves 1 to
     [rising("reed", ["leaf", "leaf_straw"], "many", dict(SPOT, s_="h * (0.72 + 0.26 * rand(i * 11 + 1))"), ["ux * (w - min(0.65, w * 0.7))", 0, "uz * (d - min(0.65, d * 0.7))"], "1 + 8 * open_ * rand(i * 11 + 2)", "360 * rand(i * 11 + 3)", "min(s_ * 0.34, min(w, d) * 0.7)", "s_", ALL, pick="rand(i * 11 + 9) < dry ? 1 : 0"),
      rising("reed", ["leaf", "leaf_straw"], "round(many * 1.3)", dict(ux="(i * 0.7548776662 + rand(93)) % 1 - 0.5", uz="(i * 0.5698402910 + rand(94)) % 1 - 0.5", s_="h * (0.5 + 0.4 * rand(i * 11 + 4))"), ["ux * (w - min(0.8, w * 0.6))", 0, "uz * (d - min(0.8, d * 0.6))"], "2 + 12 * open_ * rand(i * 11 + 5)", "360 * rand(i * 11 + 6)", "min(s_ * 0.36, min(w, d) * 0.6)", "s_", NEAR, pick="rand(i * 11 + 10) < dry * 1.4 ? 1 : 0"),
      tube(0.004, [["px", 0, "pz"], ["tx", "ty", "tz"]], [0, 0, 0], "cane_green", ALL, let=HEAD, count="ears"), pointing("hr", "hl", "hr * 0.96", ["tx", "ty", "tz"], "ln", "az_", "ear", ALL, HEAD, count="ears", round=0.006), pointing("hr * 0.3", "hl * 0.7", "0.0012", ["tx + hl * sin(ln) * sin(az_)", "ty + hl * cos(ln) - 0.002", "tz + hl * sin(ln) * cos(az_)"], "ln", "az_", "cane_straw", MID, HEAD, count="ears")],
-    dict(many="clamp(round(min(w * d, 3.95) * (24 + 24 * dense)), 12, 190)", ears="round(heads * (3 + clamp(w * d * 6, 1, 26)))", open_="clamp(min(w, d) / h * 1.4, 0.2, 1)"), over=0.3, loose=True, facts=[area()])
+    dict(many="clamp(round(min(w * d, 3.95) * (24 + 24 * dense)), 12, 104)", ears="round(heads * (3 + clamp(w * d * 6, 1, 26)))", open_="clamp(min(w, d) / h * 1.4, 0.2, 1)"), over="0.3 + 0.1 * h", loose=True, facts=[area()])
 
 # ------------------------------------------------------------------ giant water lily
 PAD_AT = dict(cx="i % gx", cz="floor(i / gx)", rp="cell * (0.36 + 0.11 * rand(i * 7 + 1))", play="cell * 0.49 - rp", px="((cx + 0.5) / gx - 0.5) * w + play * (2 * rand(i * 7 + 2) - 1)", pz="((cz + 0.5) / gz - 0.5) * d + play * (2 * rand(i * 7 + 3) - 1)")
@@ -215,6 +216,6 @@ mushrooms = recipe("mushrooms", "Mushrooms", M + "mushrooms 4 to 25 cm high, cap
      lathe([["cr * st_ * 1.36", "sy * 0.60"], ["cr * st_ * 1.44", "sy * 0.60"], ["cr * st_ * 0.9", "sy * 0.77"]], ["px", 0.008, "pz"], "mushroom_flesh", NEAR, let=CAP, count="kind == 1 ? many : 0"),
      # the pale spots: small discs that lie on the cap
      cyl("cr * (0.07 + 0.05 * rand(i * 3 + 300))", "cr * 0.05", ["px + cr * 0.96 * cos(el_) * sin(a_)", "cy_ + ch * (0.06 + 0.92 * sin(el_)) - cr * 0.025", "pz + cr * 0.96 * cos(el_) * cos(a_)"], "mushroom_flesh", NEAR, let=dict(m_="floor(i / 11)", **DOT, j_="i % 11", el_="j_ < 1 ? 86 : j_ < 5 ? 56 + 10 * rand(i) : 24 + 14 * rand(i)", a_="(j_ < 5 ? 90 : 60) * j_ + 40 * rand(i + 400) + m_ * 30"), count="kind == 1 ? min(22, many) * 11 : 0", when="cr > 0.011", turn=["90 - el_", "a_", 0])],
-    dict(st_="kind == 0 ? 0.36 : kind == 1 ? 0.2 : 0.16"), over="0.01 + 0.05 * w", loose=True, facts=[fact("caps", "Cogumelos", "Mushrooms", "many")])
+    dict(st_="kind == 0 ? 0.36 : kind == 1 ? 0.2 : 0.16"), over="0.03 + 0.08 * w", loose=True, facts=[fact("caps", "Cogumelos", "Mushrooms", "many")])
 
 MORE = [agave, cactus, banana, strelitzia, ivy, climber, clover, reeds, lily_, mushrooms]

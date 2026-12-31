@@ -426,6 +426,125 @@ def tufts(name, kind, long, many, *, field=0.36, fan=2.6, seed=43, mean=0.5):
     p.save(mean)
 
 
+def compound(name, pairs=21, *, w=460, h=1024, wide=0.46, angle=1.12, seed=51, first=0.10):
+    """A frond twice divided: photographed fern leaves as the leaflets of a greater one."""
+    p = Picture(name, w, h, seed)
+    tall = h / w
+    p.line([(0.5, 0), (0.5, tall * 0.5), (0.5, tall * 0.97)], 0.016, 0.9)
+    for f, off in ((0.5, 0.5), (1.2, 0.0)):
+        for k in range(pairs):
+            q = first + (0.95 - first) * (k + off) / pairs
+            grow = min(1, 0.45 + 4.5 * (q - first)) * (1 - max(0, q - 0.28) / 0.72) ** 0.85 + 0.05
+            for sg in (-1, 1):
+                a = angle - 0.42 * q + p.some(-0.05, 0.05)
+                size = min(wide * grow * p.some(0.92, 1.06) / max(0.3, np.sin(a)), 0.485 / max(0.3, np.sin(a)))
+                p.twig("frond", (0.5, q * tall), sg * a, size, f * p.some(0.8, 1.2), bend=-sg * 0.10)
+    p.twig("frond", (0.5, 0.90 * tall), 0, 0.095 * tall, 1.2)
+    p.save()
+
+
+def whole(name, of):
+    """The three pieces of a long leaf put end to end again."""
+    parts = [Image.open(os.path.join(OUT, f"card_{of}_{k}.png")).convert("RGBA") for k in (3, 2, 1)]
+    out = Image.new("RGBA", (parts[0].width, sum(q.height for q in parts)))
+    y = 0
+    for q in parts:
+        out.paste(q, (0, y)); y += q.height
+    out.resize((round(1024 * out.width / out.height), 1024), Image.LANCZOS).save(os.path.join(OUT, f"card_{name}.png"), optimize=True)
+    print(f"card_{name}")
+
+
+def one_leaf(name, kind, which, w=512, h=1024):
+    """One photographed leaf as it is."""
+    p = Picture(name, w, h, 61)
+    light, cover = leaf_photos.piece(kind, which)
+    tall = h / w
+    p.line([(0.5, 0), (0.5, 0.08 * tall)], 0.020, 1.2)
+    got = leaf_photos.one(kind, p.which, 0.965 * tall * p.w * FINE, 0.94 * p.w * FINE, 0, 0, which=which)
+    c, a, (fx, fy) = got
+    x, y = p.at((0.5, 0.02 * tall))
+    im = Image.fromarray(np.uint8(np.dstack([srgb(np.clip(0.5 * c, 0, 1))] * 3 + [a]) * 255 + 0.5), "RGBA")
+    p.im.alpha_composite(im.crop((max(0, fx - int(x)), max(0, fy - int(y)), im.width, im.height)), (max(0, int(x) - fx), max(0, int(y) - fy)))
+    p.save()
+
+
+def open_flower(name, seed=63):
+    """A broad flower of five petals that overlap (a photographed one, drawn large), with the long stamen of a hibiscus."""
+    p = Picture(name, seed=seed)
+    for f, turn, s in ((0.75, 0.63, 0.90), (1.05, 0.0, 0.88)):
+        p.photo("five", (0.5, 0.5), turn, s, s, f, 0, 0.6)
+    for k in range(10):
+        a = 0.45 + p.some(-0.02, 0.02)
+        c = np.array([0.5, 0.5]) + way(a) * 0.026 * k
+        x, y = p.at(c); e = (0.017 - 0.0007 * k) * p.w * FINE
+        p.d.ellipse([x - e, y - e, x + e, y + e], fill=p.tone(1.7))
+    for k in range(34):
+        c = np.array([0.5, 0.5]) + way(0.45 + p.some(-0.22, 0.22)) * p.some(0.15, 0.31)
+        x, y = p.at(c); e = p.some(0.006, 0.011) * p.w * FINE
+        p.d.ellipse([x - e, y - e, x + e, y + e], fill=p.tone(p.some(1.5, 2.0)))
+    p.save()
+
+
+def one_daisy(name, heart=False):
+    """One photographed daisy, or its heart alone, which takes a colour of its own."""
+    p = Picture(name, 256, 256, 65)
+    if not heart:
+        p.photo("ray", (0.5, 0.5), 0.3, 0.94, 0.94, 1.0, 0, 0)
+    else:
+        for k in range(150):
+            q = np.sqrt((150 - k) / 150)
+            c = np.array([0.5, 0.5]) + way(k * 2.39996) * 0.135 * q
+            x, y = p.at(c); e = 0.020 * p.w * FINE
+            p.d.ellipse([x - e, y - e, x + e, y + e], fill=p.tone(p.some(0.7, 1.4) * (1.25 - 0.5 * q)))
+    p.save()
+
+
+def thorns(name, many=12, w=128, h=1024, seed=67):
+    """What stands along the rib of a cactus: a small cushion of wool, and stiff thorns that spread from it to all sides, one over the other."""
+    p = Picture(name, w, h, seed)
+    tall = h / w
+    for k in range(many):
+        c = np.array([0.5, tall * (k + 0.5) / many])
+        for j in range(22):
+            a, long = p.some(0, 6.283), p.some(0.20, 0.47)
+            tip = c + way(a) * long * np.array([1.0, 0.9])
+            p.d.line([p.at(c), p.at(tip)], fill=p.tone(p.some(0.7, 1.5)), width=max(3, int(0.022 * w * FINE)))
+        for j in range(4):
+            a = np.pi * j / 2 + p.some(-0.3, 0.3)
+            p.d.line([p.at(c), p.at(c + way(a) * p.some(0.36, 0.48))], fill=p.tone(1.7), width=max(4, int(0.034 * w * FINE)))
+        x, y = p.at(c); e = 0.075 * w * FINE
+        p.d.ellipse([x - e, y - e, x + e, y + e], fill=p.tone(1.1))
+    p.save()
+
+
+def saw(name, w=512, h=1024, teeth=17, seed=69):
+    """The teeth along both edges of an agave leaf, and the thorn at its tip; between them nothing."""
+    p = Picture(name, w, h, seed)
+    tall = h / w
+    half = lambda q: 0.445 * np.interp(q, [0, 0.12, 0.35, 0.55, 0.80, 0.97, 1], [0.66, 0.68, 0.90, 1.0, 0.66, 0.05, 0.0])
+    for sg in (-1, 1):
+        edge = [(0.5 + sg * half(q), q * tall) for q in np.linspace(0.02, 0.97, 60)]
+        p.d.line([p.at(q) for q in edge], fill=p.tone(0.7), width=int(0.008 * w * FINE))
+        for k in range(teeth):
+            q = 0.10 + 0.82 * k / teeth
+            x, y = 0.5 + sg * half(q), q * tall
+            p.d.polygon([p.at((x - sg * 0.004, y - 0.030)), p.at((x + sg * 0.040, y + 0.034)), p.at((x - sg * 0.004, y + 0.016))], fill=p.tone(p.some(0.8, 1.3)))
+    p.d.polygon([p.at((0.482, 0.955 * tall)), p.at((0.518, 0.955 * tall)), p.at((0.5, 0.999 * tall))], fill=p.tone(1.0))
+    p.save()
+
+
+def margin(name, w=512, h=1024, seed=71):
+    """The pale bands along both edges of a striped agave leaf."""
+    p = Picture(name, w, h, seed)
+    tall = h / w
+    half = lambda q: 0.485 * np.interp(q, [0, 0.12, 0.35, 0.55, 0.80, 0.97, 1], [0.66, 0.68, 0.90, 1.0, 0.66, 0.05, 0.0])
+    q = np.linspace(0.02, 0.97, 60)
+    for sg in (-1, 1):
+        inner = [(0.5 + sg * half(v) * (0.64 + 0.03 * np.sin(v * 31)), v * tall) for v in q]
+        p.d.polygon([p.at((0.5 + sg * half(v), v * tall)) for v in q] + [p.at(v) for v in inner[::-1]], fill=p.tone(1.0))
+    p.save()
+
+
 def snowed(name, of, seed=47):
     """The snow that lies on such a branch: it fills its twigs up to soft ridges, and has slid off here and there. Laid a hair above the green."""
     from scipy import ndimage as nd
@@ -552,6 +671,17 @@ DRAWN = {
     "crown_snow": lambda n: snowed(n, "crown_fir"),
     "crown_yucca": rosette,
     "crown_twig": twigs,
+    "fern_whole": compound,
+    "tree_fern_whole": lambda n: compound(n, 26, w=400, wide=0.44, angle=1.25, seed=53, first=0.07),
+    "banana_whole": lambda n: whole(n, "banana"),
+    "strap_whole": lambda n: whole(n, "strap"),
+    "paddle": lambda n: one_leaf(n, "ovate", 0),
+    "hibiscus": open_flower,
+    "thorn_row": thorns,
+    "agave_saw": saw,
+    "agave_margin": margin,
+    "daisy": one_daisy,
+    "daisy_heart": lambda n: one_daisy(n, True),
 }
 if __name__ == "__main__":
     only = sys.argv[1:]
