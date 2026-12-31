@@ -677,6 +677,8 @@ DRAWN = {
     "strap_whole": lambda n: whole(n, "strap"),
     "paddle": lambda n: one_leaf(n, "ovate", 0),
     "hibiscus": open_flower,
+    "leaf": lambda n: one_leaf(n, "heart", 1, 512, 640),
+    "fig_leaf": lambda n: one_leaf(n, "ovate", 1, 512, 768),
     "thorn_row": thorns,
     "agave_saw": saw,
     "agave_margin": margin,

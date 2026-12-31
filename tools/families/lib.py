@@ -101,7 +101,7 @@ def card_(picture, m, w, h, count, let, at, turn, levels=NEAR, more=None, plain=
     if not plain:
         import plant_bodies
         if picture in plant_bodies.BODY or "as_" in k:
-            return plant_bodies.body(picture, m, w, h, count, let, at, turn, levels, more=more, **k)
+            return plant_bodies.body(picture, m, w, h, count, let, at, turn, levels, more=more, **{"thin": (0.55, 0.45, 0.45), **k})
     return part("card", m, levels, at, size=[w, h], let={**(more or {}), **let} or None, count=count, turn=turn, picture=picture, **k)
 
 

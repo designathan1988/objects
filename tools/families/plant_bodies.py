@@ -2,7 +2,7 @@
 faces in the place where the card would stand: foot at 0, one wide (x) and one high (y), its light side towards +z. A long leaf is one net that bends by the recipe's own formulas."""
 import numpy as np
 from lib import *
-from crown_kit import card, sprays
+from crown_kit import arched, card, sprays
 
 UNIT = 1000
 
@@ -46,16 +46,26 @@ def sheaf(seed, many=3, *, lean=8, bent=True):
     return sprays(faces) + (2,)
 
 
+def blade(bend, rows, fold=22):
+    """One broad leaf that bows and is folded along its rib."""
+    (path, laid), = arched(bend, rows=rows, wide=1.0, fold=fold)
+    return path, laid, 3
+
+
 NETS = {  # near, medium; from afar the flat card serves
     "pad": (pad(3), pad(5, 4, size=0.66)), "head": (dish(0.40, 2.6, n=7, rim=0.16), dish(0.40, 2.6, n=4, rim=0.16)), "mound": (dish(0.16, 2.0, n=5), dish(0.16, 2.0, n=3)), "cup": (dish(-0.26, 1.5, n=7, sink=0.26, rim=0.12), dish(-0.26, 1.5, n=4, sink=0.26, rim=0.12)),
-    "loose": (pad(21, 6, size=0.42, deep=0.26), pad(23, 4, size=0.52, deep=0.24)), "field": (pad(25, 11, size=0.30, deep=0.22), pad(27, 6, size=0.38, deep=0.20)), "ear": (sheaf(15, 3, lean=2), sheaf(17, 2, lean=2, bent=False)),
+    "blade": (blade(46, 6), blade(46, 3)), "thin_pad": (pad(31, 5, size=0.64), pad(33, 3, size=0.74)), "loose": (pad(21, 6, size=0.42, deep=0.26), pad(23, 4, size=0.52, deep=0.24)), "field": (pad(25, 11, size=0.30, deep=0.22), pad(27, 6, size=0.38, deep=0.20)), "ear": (sheaf(15, 3, lean=2), sheaf(17, 2, lean=2, bent=False)),
     "sheaf": (sheaf(7, lean=5), sheaf(9, 2, lean=5, bent=False)), "fan": (sheaf(11, 2, lean=14), sheaf(13, 2, lean=14, bent=False))}
-BODY = {"clovers": "pad", "bush": "pad", "bush_fine": "pad", "bush_long": "pad", "clump": "pad", "ivy": "pad", "vine": "pad", "posy": "head", "pompom": "head", "hibiscus": "cup", "daisies": "mound", "daisies_heart": "mound",
+BODY = {"leaf": "blade", "fig_leaf": "blade", "clovers": "pad", "bush": "pad", "bush_fine": "pad", "bush_long": "pad", "clump": "pad", "ivy": "pad", "vine": "pad", "posy": "head", "pompom": "head", "hibiscus": "cup", "daisies": "mound", "daisies_heart": "mound",
         "arching": "sheaf", "turf": "sheaf", "reed": "sheaf", "tuft": "sheaf", "crown_smallleaf": "fan", "bamboo": "fan", "panicle": "ear", "corn": "fan", "corn_one": "fan", "cane": "fan", "coffee": "fan"}
 
 
-def body(picture, m, wide, long, count, let, at, turn, levels=NEAR, more=None, flat_=None, as_=None, **k):
-    """As `card_`, with the net that belongs to the picture where it is seen from near (`as_`: another one of NETS); `flat_`: the picture that serves from afar."""
+fewer = lambda count, share: count if share == 1 else f"ceil(({count}) * {share})"
+
+
+def body(picture, m, wide, long, count, let, at, turn, levels=NEAR, more=None, flat_=None, as_=None, thin=(1, 1, 1), **k):
+    """As `card_`, with the net that belongs to the picture where it is seen from near (`as_`: another one of NETS); `flat_`: the picture that serves from afar; `thin`: the share of them that stands near, at the medium level and afar
+    (one of these covers more than the card did: where their places are drawn by lot, fewer do)."""
     kind = as_ or BODY.get(picture)
     if not kind or (levels[0] == 2):
         return card_(picture, m, wide, long, count, let, at, turn, levels, more=more, plain=True, **k)
@@ -65,9 +75,9 @@ def body(picture, m, wide, long, count, let, at, turn, levels=NEAR, more=None, f
     say = lambda v, n: f"{n}*{round(float(v) * UNIT)}" if round(float(v) * UNIT) else 0
     for lv, (path, laid, across) in enumerate(NETS[kind]):
         if levels[0] <= lv <= levels[1]:
-            out.append(shell(across, [[say(p[0], "kw"), say(p[1], "kw" if square else "kl"), say(p[2], "kw")] for p in path], 0.0012, at, m, (lv, lv), points=[[round(float(u), 3), round(float(v), 3)] for u, v in laid], picture=picture, steps=1, hide="back left right top bottom", let=own_, count=count, turn=turn, **k))
+            out.append(shell(across, [[say(p[0], "kw"), say(p[1], "kw" if square else "kl"), say(p[2], "kw")] for p in path], 0.0012, at, m, (lv, lv), points=[[round(float(u), 3), round(float(v), 3)] for u, v in laid], picture=picture, steps=1, hide="back left right top bottom", let=own_, count=fewer(count, thin[lv]), turn=turn, **k))
     if levels[1] == 2:
-        out.append(card_(flat_ or picture, m, wide, long, count, let, at, turn, FAR, more=more, plain=True, **k))
+        out.append(card_(flat_ or picture, m, wide, long, fewer(count, thin[2]), let, at, turn, FAR, more=more, plain=True, **k))
     return out
 
 

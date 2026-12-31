@@ -735,7 +735,7 @@ PICTURES = {
     "bamboo": lambda: twigs(4, 5, 50, 9, 0.30, 0.054, 56, LANCE, 36, 0.84, 0.16),
     "turf": lambda: fan(6, 85, 0.020, 26, 45, 0.94, foot=0.30),
     "clump": lambda: cushion(41, 360, 0.12, 0.066, low=0.22, high=1.7, reach=0.46), "spray": lambda: twigs(42, 9, 42, 10, 0.145, 0.085, 48, OVATE, high=0.9, f0=0.5, f1=1.35), "vine": lambda: twigs(43, 7, 42, 7, 0.21, 0.17, 48, OVATE, high=0.88, f0=0.5, f1=1.35, teeth=0.01),
-    "tuft": tuft, "leaf": single,
+    "tuft": tuft,
     "arching": lambda: fan(7, 110, 0.013, 38, 105, 1.15, foot=0.07),
     "strap": strap, "banana": banana, "posy": posy, "pompom": pompom,
     "clovers": clovers, "ivy": ivy_mat, "ivy_trail": ivy_trail, "plume": plume, "panicle": panicle, "spines": spines, "lily_pad": lily_pad,

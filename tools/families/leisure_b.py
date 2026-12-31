@@ -24,11 +24,11 @@ def bush(bushes, cards, at, rx, ry, rz, size, own, seed=0):
     let = lambda each: dict(b=f"floor(i / max(1, {each}))", **own, rise_=f"-0.2 + 1.18 * {r(1)}", el="atan2(rise_, sqrt(1 - rise_ * rise_))", az=f"360 * {r(2)}", s_=f"({size}) * (0.75 + 0.5 * {r(3)})")
     way = f"(({{}}) * cos(el) * {{}} + s_ * {{}})"
     heart = puff(f"({rx}) * 1.6", f"({ry}) * 1.7", f"({rz}) * 1.6", [x, f"{y} + ({ry}) * 0.06", z], "leaf", MID, let=dict(b="i", **own), count=bushes, round=f"min(({rx}), ({ry})) * 0.8", crown=f"({ry}) * 0.12")
-    clumps = part("card", "leaf", MID, [f"{x} + {way.format(rx, 0.98, '0.5 * sin(el)')} * sin(az)", f"{y} + ({ry}) * (1 + sin(el)) - s_ / 2 * cos(el)", f"{z} + {way.format(rz, 0.98, '0.5 * sin(el)')} * cos(az)"],
-                  size=["s_", "s_"], let=let(cards), count=f"({bushes}) * ({cards})", turn=[f"-el * 0.8 - 34 * {r(5)}", f"az + 80 * ({r(4)} - 0.5)", 0], picture="clump")
+    clumps = card_("clump", "leaf", "s_", "s_", f"({bushes}) * ({cards})", {}, [f"{x} + {way.format(rx, 0.98, '0.5 * sin(el)')} * sin(az)", f"{y} + ({ry}) * (1 + sin(el)) - s_ / 2 * cos(el)", f"{z} + {way.format(rz, 0.98, '0.5 * sin(el)')} * cos(az)"],
+                  [f"-el * 0.8 - 34 * {r(5)}", f"az + 80 * ({r(4)} - 0.5)", 0], MID, more=let(cards), thin=(0.8, 0.6, 0.6))
     few, up = f"ceil(({cards}) / 2)", "max(12, el * 0.6 + 35)"
-    sprigs = part("card", "leaf", NEAR, [f"{x} + {way.format(rx, 0.86, 0)} * sin(az)", f"{y} + ({ry}) * (1 + 0.8 * sin(el)) - 0.01", f"{z} + {way.format(rz, 0.86, 0)} * cos(az)"],
-                  size=["s_ * 0.56", "s_ * 0.7"], let=let(few), count=f"({bushes}) * {few}", turn=[f"{up} - 90", f"az + 180 + 50 * ({r(4)} - 0.5)", 0], picture="spray")
+    sprigs = card_("spray", "leaf", "s_ * 0.56", "s_ * 0.7", f"({bushes}) * {few}", {}, [f"{x} + {way.format(rx, 0.86, 0)} * sin(az)", f"{y} + ({ry}) * (1 + 0.8 * sin(el)) - 0.01", f"{z} + {way.format(rz, 0.86, 0)} * cos(az)"],
+                  [f"{up} - 90", f"az + 180 + 50 * ({r(4)} - 0.5)", 0], NEAR, more=let(few))
     far = box(f"({rx}) * 1.9", f"({ry}) * 1.9", f"({rz}) * 1.9", [x, y, z], "leaf", FAR, let=dict(b="i", **own), count=bushes, turn=[180, 0, 0], taper=0.6)
     return [heart, clumps, sprigs, far]
 
@@ -120,8 +120,8 @@ planter = recipe("planter", "Planter", M + "from 40 cm to 2 m by 40 to 60 cm hig
      card_("tuft", "leaf", "min(tall, 0.3 + 0.8 * min(iw, il)) * (0.75 + 0.35 * rand(i * 5 + 1))", "(tall + 0.05) * (0.72 + 0.28 * rand(i * 5 + 2))", "plant == 2 ? blades : 0", dict(b="floor(i / 3)", ang="b * 137.5", rr="sqrt((b + 0.5) / (blades / 3)) * 0.88"),
            ["(form == 1 ? rr * sin(ang) : 2 * rand(b * 5 + 71) - 1) * max(0, iw / 2 - 0.05 - tall * 0.12)", "h - 0.05", "(form == 1 ? rr * cos(ang) : 2 * rand(b * 5 + 72) - 1) * max(0, il / 2 - 0.05 - tall * 0.12)"], ["-4 - 14 * rand(i * 5 + 3)", "i * 120 + 50 * rand(b * 5 + 73)", 0], ALL)],
     dict(tk="form == 2 ? 0.048 : 0.05", dp="form == 1 ? w : d", iw="form == 1 ? w * 0.92 - 2 * tk : w - 2 * tk", il="form == 1 ? iw : d - 2 * tk", apart="max(0.46, sqrt(iw * il / 11))", nx="form == 1 ? 1 : max(1, round(iw / apart))", nz="form == 1 ? 1 : max(1, round(il / apart))", bushes="form == 1 ? (w < 1.1 ? 1 : min(9, 1 + round(w * w * 1.2))) : nx * nz",
-         bw="form == 1 ? (bushes == 1 ? iw : iw * 0.52) : iw / nx * 1.06", bl="form == 1 ? bw : il / nz * 1.06", leaves="floor(min(64, 340 / bushes))", blooms="min(150, round(iw * il * 90 + 12))", blades="3 * min(130, round(iw * il * 26 + 4))", rows="max(2, round((h - 0.07) / 0.12))", bh="(h - 0.07) / rows"),
-    over="max(0.24, plant == 2 ? tall * 0.36 : 0)", loose=True, anchors=[anchor("edge", "hand", [0, "h", "dp / 2 + 0.1"], 180)], facts=[fact("soil", "Terra", "Soil", "iw * il * (h - 0.1) * 1000", "count")])
+         bw="form == 1 ? (bushes == 1 ? iw : iw * 0.52) : iw / nx * 1.06", bl="form == 1 ? bw : il / nz * 1.06", leaves="floor(min(64, 285 / bushes))", blooms="min(150, round(iw * il * 90 + 12))", blades="3 * min(130, round(iw * il * 26 + 4))", rows="max(2, round((h - 0.07) / 0.12))", bh="(h - 0.07) / rows"),
+    over="max(0.32, plant == 2 ? tall * 0.36 : 0)", loose=True, anchors=[anchor("edge", "hand", [0, "h", "dp / 2 + 0.1"], 180)], facts=[fact("soil", "Terra", "Soil", "iw * il * (h - 0.1) * 1000", "count")])
 
 # ------------------------------------------------------------------ doghouse
 board = dict(lo="i < rows ? y0 + i * rise_ : he + (i - rows) * peak_", hi="lo + (i < rows ? rise_ : peak_) - 0.003", whole="lo >= sp + r ? 1 : 0")

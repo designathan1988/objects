@@ -95,7 +95,12 @@ def flowers(many, let, at, turn, m="flower"):
     return [head(0, 0, 2.2), head(-9, 8, 1.7)]
 
 
-planted = lambda tufts: {**tufts, "picture": "clump", "size": ["cw * 0.48", "cw * 0.42"], "at": [tufts["at"][0], f"{tufts['at'][1]} - cw * 0.26", f"{tufts['at'][2]} + 0.012"], "turn": [-4, 0, 0], "material": ["leaf1", "leaf2"], "levels": NEAR}  # leaves before the foot of each tuft, which is cut straight
+def planted(tufts):
+    """Leaves before the foot of each tuft, which is cut straight."""
+    one = next(p for p in flat_list([tufts]) if p["levels"][0] == 0)
+    own = {q["id"]: q["is"] for q in one["let"]} if isinstance(one["let"], list) else dict(one["let"])
+    own = {k: v for k, v in own.items() if k not in ("kw", "kl")}
+    return card_("clump", ["leaf1", "leaf2"], "cw * 0.48", "cw * 0.42", one["count"], {}, [one["at"][0], f"{one['at'][1]} - cw * 0.26", f"{one['at'][2]} + 0.012"], [-4, 0, 0], NEAR, more=own, thin=(1, 1, 1), **{k: one[k] for k in ("when", "pick") if k in one})
 KIND = dict(chance="rand(floor((px + py * 0.45 + 40) / 0.75) * 13 + floor((py - px * 0.3 + 40) / 0.5) * 57)", kind="(chance > 0.36 ? 1 : 0) + (chance > 0.62 ? 1 : 0) + (chance > 0.86 ? 1 : 0)")  # what grows here: drifts of one plant, slanting across the wall
 GREENS = ["leaf", "leaf_deep", "leaf_lime"]
 
@@ -104,7 +109,7 @@ def sprig(picture, k, greens, share, wide, tall, lean, roll, deep):
     """One plant's leaves where it grows. Each card's foot stands out and its top leans back, so that it shades the ones below."""
     r = lambda j: f"rand(i * 9 + {k * 5000 + j})"
     spot = dict(cw=f"cs * {wide} * (0.7 + 0.6 * {r(1)})", ch=f"cs * {tall} * (0.7 + 0.6 * {r(2)})", px=f"-w / 2 + cs * 0.42 + (w - cs * 0.84) * {r(3)}", py=f"0.06 + (h - 0.09) * {r(4)}", **KIND)
-    return card_(picture, greens, "cw", "ch", f"min(500, round(many * {share}))", spot, ["px", "clamp(py - ch * 0.5, 0.05 + cw * 0.3, h - ch * 0.9)", f"fz + {deep} + 0.05 * {r(5)}"], [f"-min({lean} * (0.3 + {r(6)}), atan2(0.14, ch))", f"(2 * {r(7)} - 1) * min(40, atan2(0.12, cw * 0.5))", f"({r(8)} - 0.5) * {roll}"], MID, when=f"kind == {k}", pick=f"{r(9)} < 0.55 ? 0 : 1")
+    return card_(picture, greens, "cw", "ch", f"min(500, round(many * {share}))", spot, ["px", "clamp(py - ch * 0.5, 0.05 + cw * 0.3, h - ch * 0.9)", f"fz + {deep} + 0.05 * {r(5)}"], [f"-min({lean} * (0.3 + {r(6)}), atan2(0.14, ch))", f"(2 * {r(7)} - 1) * min(40, atan2(0.12, cw * 0.5))", f"({r(8)} - 0.5) * {roll}"], MID, when=f"kind == {k}", pick=f"{r(9)} < 0.55 ? 0 : 1", **({"as_": "thin_pad"} if picture == "clump" else {}))
 
 
 garden = recipe("green_wall", "Green wall", M + "module of 40 to 60 cm, 8 to 15 cm deep, 25 to 40 seedlings per square metre, drip irrigation with a tube of 16 to 20 mm and a gutter below", ["w", "h", "d"],
@@ -116,7 +121,7 @@ garden = recipe("green_wall", "Green wall", M + "module of 40 to 60 cm, 8 to 15 
      sprig("clump", 0, ["leaf1", "leaf_hedge"], 1.0, 0.85, 0.8, 24, 90, 0.05), sprig("wild_fern", 1, ["growth", "growth"], 1.3, 1.25, 1.1, 30, 60, 0.03), sprig("wild_bramble_1", 1, ["growth", "growth"], 0.4, 1.1, 0.9, 20, 40, 0.03), tufts := sprig("tuft", 2, ["leaf_lime", "leaf_hedge"], 1.1, 0.95, 0.85, 16, 80, 0.045), planted(tufts), sprig("spray", 3, ["leaf3", "leaf2"], 1.1, 0.62, 0.78, 24, 70, 0.05),
      flowers("round(bloom * 24)", dict(fs="0.05 + 0.024 * rand(i + 300)", px="-w / 2 + 0.12 + (w - 0.24) * rand(i * 9 + 304)", py="0.2 + (h - 0.35) * rand(i * 9 + 303)"), ["px", "py", "d / 2 - 0.012"], ["-15 + 20 * rand(i + 340)", "(rand(i + 320) - 0.5) * 60", "360 * rand(i)"]),
      tube(0.01, [["-w / 2 + 0.05", "h + 0.012", "fz - 0.02"], ["w / 2 + 0.018", "h + 0.012", "fz - 0.02"], ["w / 2 + 0.018", "h + 0.012", "-d / 2 + 0.02"], ["w / 2 + 0.018", 0.03, "-d / 2 + 0.02"]], [0, 0, 0], "rubber", MID, when="drip", bend=0.03), box(0.03, 0.026, 0.034, ["-w / 2 + 0.05 + (w - 0.15) * (i + 0.5) / nd", "h - 0.0005", "fz - 0.02"], "lacquer_blue", NEAR, count="drip ? nd : 0", round=0.003), box(0.045, 0.07, 0.045, ["w / 2 + 0.022", "h * 0.45", "-d / 2 + 0.023"], "lacquer_blue", NEAR, when="drip", round=0.004)],
-    dict(size_m="max(0.5, sqrt(w * h / 24))", cols="max(1, round((w - 0.05) / size_m))", rows="max(1, round((h - 0.15) / size_m))", mw="(w - 0.05) / cols", mh="(h - 0.152) / rows", bc="max(1, round(w / 0.8))", br="max(1, round(h / 0.75))", fz="d / 2 - 0.13", many="round(dense * clamp(w * h * 62, 70, 218))", cs="min(clamp(2.7 * sqrt(w * h / (many + 20)), 0.28, 0.75), w * 0.35)", nd="max(2, min(24, round(w / 0.4)))"),
+    dict(size_m="max(0.5, sqrt(w * h / 24))", cols="max(1, round((w - 0.05) / size_m))", rows="max(1, round((h - 0.15) / size_m))", mw="(w - 0.05) / cols", mh="(h - 0.152) / rows", bc="max(1, round(w / 1.0))", br="max(1, round(h / 0.75))", fz="d / 2 - 0.13", many="round(dense * clamp(w * h * 62, 70, 218))", cs="min(clamp(2.7 * sqrt(w * h / (many + 20)), 0.28, 0.75), w * 0.35)", nd="max(2, min(24, round(w / 0.4)))"),
     mount=0.3, over="0.1 + cs * 0.65", anchors=[anchor("water", "water", ["w / 2", "h * 0.45", "-d / 2 + 0.05"], 90)], facts=[fact("plants", "Mudas", "Plants", "round(w * h * 30)"), fact("area", "Área verde", "Green area", "w * h", "m2")])
 
 ARM = "-w / 2 + 0.1 + (w - 0.2) * i / (nk - 1)"
