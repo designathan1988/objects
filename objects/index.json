@@ -3357,6 +3357,22 @@
    ]
   },
   {
+   "id": "diagrid",
+   "name": {
+    "pt": "Estrutura em losangos",
+    "en": "Diagrid frame"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/diagrid.json",
+   "picture": "objects/pictures/diagrid.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
    "id": "edge_beam",
    "name": {
     "pt": "Viga de borda",
@@ -3450,6 +3466,22 @@
     4000,
     1200,
     300
+   ]
+  },
+  {
+   "id": "gridshell",
+   "name": {
+    "pt": "Malha estrutural curva",
+    "en": "Grid shell"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/gridshell.json",
+   "picture": "objects/pictures/gridshell.png",
+   "most": [
+    24000,
+    6000,
+    900
    ]
   },
   {
@@ -3742,6 +3774,22 @@
    ]
   },
   {
+   "id": "shell_free",
+   "name": {
+    "pt": "Casca de concreto livre",
+    "en": "Free concrete shell"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/shell_free.json",
+   "picture": "objects/pictures/shell_free.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
    "id": "sill_beam",
    "name": {
     "pt": "Contraverga",
@@ -3755,6 +3803,38 @@
     4000,
     1200,
     300
+   ]
+  },
+  {
+   "id": "sky_bridge",
+   "name": {
+    "pt": "Passarela entre torres",
+    "en": "Bridge between towers"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/sky_bridge.json",
+   "picture": "objects/pictures/sky_bridge.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
+   "id": "slab_free",
+   "name": {
+    "pt": "Laje de contorno livre",
+    "en": "Free-form slab"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/slab_free.json",
+   "picture": "objects/pictures/slab_free.png",
+   "most": [
+    24000,
+    6000,
+    900
    ]
   },
   {
@@ -3870,6 +3950,22 @@
    ]
   },
   {
+   "id": "tower_shape",
+   "name": {
+    "pt": "Corpo de torre torcido, afunilado ou escalonado",
+    "en": "Shaped tower body"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/tower_shape.json",
+   "picture": "objects/pictures/tower_shape.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
    "id": "truss_beam",
    "name": {
     "pt": "Viga treliçada",
@@ -3883,6 +3979,22 @@
     4000,
     1200,
     300
+   ]
+  },
+  {
+   "id": "truss_hammerbeam",
+   "name": {
+    "pt": "Tesoura de madeira aparente",
+    "en": "Hammerbeam truss"
+   },
+   "group": "build.structure",
+   "place": "structure",
+   "path": "objects/objects/build/truss_hammerbeam.json",
+   "picture": "objects/pictures/truss_hammerbeam.png",
+   "most": [
+    24000,
+    6000,
+    900
    ]
   },
   {
@@ -4352,6 +4464,57 @@
    ]
   },
   {
+   "id": "air_dome",
+   "name": {
+    "pt": "Cúpula inflada ou coxins de ETFE",
+    "en": "Film dome or air hall"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/air_dome.json",
+   "picture": "objects/pictures/air_dome.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "aloft": true
+  },
+  {
+   "id": "dome_geodesic",
+   "name": {
+    "pt": "Cúpula geodésica",
+    "en": "Geodesic dome"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/dome_geodesic.json",
+   "picture": "objects/pictures/dome_geodesic.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "aloft": true
+  },
+  {
+   "id": "dome_pendentive",
+   "name": {
+    "pt": "Cúpula sobre pendentes ou trompas",
+    "en": "Dome on pendentives"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/dome_pendentive.json",
+   "picture": "objects/pictures/dome_pendentive.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "aloft": true
+  },
+  {
    "id": "eaves",
    "name": {
     "pt": "Beiral",
@@ -4382,6 +4545,40 @@
     8000,
     2400,
     500
+   ],
+   "aloft": true
+  },
+  {
+   "id": "folded_plate",
+   "name": {
+    "pt": "Cobertura de placas dobradas",
+    "en": "Folded plate roof"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/folded_plate.json",
+   "picture": "objects/pictures/folded_plate.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "aloft": true
+  },
+  {
+   "id": "muqarnas",
+   "name": {
+    "pt": "Muqarnas",
+    "en": "Muqarnas vault"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/muqarnas.json",
+   "picture": "objects/pictures/muqarnas.png",
+   "most": [
+    24000,
+    6000,
+    900
    ],
    "aloft": true
   },
@@ -4501,6 +4698,23 @@
     8000,
     2400,
     500
+   ],
+   "aloft": true
+  },
+  {
+   "id": "roof_free",
+   "name": {
+    "pt": "Telhado sobre qualquer planta",
+    "en": "Roof over any plan"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/roof_free.json",
+   "picture": "objects/pictures/roof_free.png",
+   "most": [
+    24000,
+    6000,
+    900
    ],
    "aloft": true
   },
@@ -4756,6 +4970,57 @@
     8000,
     2400,
     500
+   ],
+   "aloft": true
+  },
+  {
+   "id": "roof_shell_sail",
+   "name": {
+    "pt": "Cobertura em velas",
+    "en": "Sail roof"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/roof_shell_sail.json",
+   "picture": "objects/pictures/roof_shell_sail.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "aloft": true
+  },
+  {
+   "id": "roof_shikhara",
+   "name": {
+    "pt": "Torre de templo",
+    "en": "Temple tower roof"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/roof_shikhara.json",
+   "picture": "objects/pictures/roof_shikhara.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "aloft": true
+  },
+  {
+   "id": "roof_stadium",
+   "name": {
+    "pt": "Cobertura de estádio em balanço, fixa ou móvel",
+    "en": "Stadium canopy"
+   },
+   "group": "build.roofs",
+   "place": "roof",
+   "path": "objects/objects/build/roof_stadium.json",
+   "picture": "objects/pictures/roof_stadium.png",
+   "most": [
+    24000,
+    6000,
+    900
    ],
    "aloft": true
   },

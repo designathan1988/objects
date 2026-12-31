@@ -684,7 +684,7 @@
   {"name": "titan_1", "finish": "none", "rgb": "#a59c92", "tile_m": 1.0, "rough": 0.3, "metal": 1, "maps": null},
   {"name": "titan_2", "finish": "none", "rgb": "#938b83", "tile_m": 1.0, "rough": 0.34, "metal": 1, "maps": null, "family": "metal", "label": {"pt": "Titânio", "en": "Titanium"}},
   {"name": "titan_3", "finish": "none", "rgb": "#b3a99c", "tile_m": 1.0, "rough": 0.27, "metal": 1, "maps": null},
-  {"name": "etfe_clear", "finish": "glass", "rgb": "#e6eef2", "tile_m": 1.0, "rough": 0.12, "metal": 0, "maps": null, "family": "film", "label": {"pt": "Película clara", "en": "Clear film"}, "alpha": 0.34},
+  {"name": "etfe_clear", "finish": "glass", "rgb": "#e6eef2", "tile_m": 1.0, "rough": 0.12, "metal": 0, "maps": null, "family": "film", "label": {"pt": "Película clara", "en": "Clear film"}, "alpha": 0.45},
   {"name": "etfe_white", "finish": "glass", "rgb": "#f2f5f7", "tile_m": 1.0, "rough": 0.3, "metal": 0, "maps": null, "family": "film", "label": {"pt": "Película branca", "en": "White film"}, "alpha": 0.72},
   {"name": "etfe_blue", "finish": "none", "rgb": "#3b7bd8", "tile_m": 1.0, "rough": 0.25, "metal": 0, "maps": null, "family": "film", "label": {"pt": "Película azul acesa", "en": "Blue film, lit"}, "glow": 0.5},
   {"name": "etfe_red", "finish": "none", "rgb": "#d2402f", "tile_m": 1.0, "rough": 0.25, "metal": 0, "maps": null, "family": "film", "label": {"pt": "Película vermelha acesa", "en": "Red film, lit"}, "glow": 0.5},

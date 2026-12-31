@@ -8,6 +8,7 @@
  "cut": {"w": "w", "h": "h"},
  "below": 0.03,
  "over": 0.09,
+ "loose": true,
  "params": [
   {"id": "w", "name": {"pt": "Largura do vão", "en": "Opening width"}, "type": "length", "unit": "m", "min": 0.4, "max": 4, "step": 0.001, "default": 1.5, "handle": {"axis": "x", "still": "middle"}},
   {"id": "h", "name": {"pt": "Altura do vão", "en": "Opening height"}, "type": "length", "unit": "m", "min": 0.4, "max": 2.8, "step": 0.001, "default": 1.3, "handle": {"axis": "y", "still": "floor"}},
@@ -34,6 +35,7 @@
   {"shape": "box", "size": ["w", "fr_", 0.07], "at": [0, "h - fr_", "zf_"], "round": 0.003, "joined": true, "material": "metal", "levels": [0, 2]},
   {"shape": "box", "size": ["fr_", "h - 2 * fr_", 0.07], "at": ["-w / 2 + fr_ / 2 + bw_ * i", "fr_", "zf_"], "count": "bays + 1", "round": 0.003, "joined": true, "grain": "y", "material": "metal", "levels": [0, 2]},
   {"shape": "box", "size": ["w + 0.02", 0.02, "blade / 2 + 0.10"], "at": [0, -0.012, "wall / 2 - blade / 4 + 0.01"], "turn": [4, 0, 0], "round": 0.003, "material": "metal", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.012, "wall / 2 + 0.05"], "at": [0, 0, "-wall / 4 - 0.01"], "round": 0.002, "material": "metal", "levels": [0, 1]},
   {"shape": "box", "size": ["w - 2 * fr_", "fr_", 0.06], "at": [0, "y0_ - fr_", "zf_"], "round": 0.003, "material": "metal", "levels": [0, 2], "when": "fixed_"},
   {"shape": "box", "size": ["bw_ - fr_", "y0_ - 2 * fr_", 0.005], "at": ["-w / 2 + fr_ / 2 + bw_ * (i + 0.5)", "fr_", "zf_"], "count": "bays", "hide": ["left", "right", "top", "bottom"], "material": "glass", "levels": [0, 2], "when": "fixed_"},
   {"shape": "box", "let": [{"id": "yb_", "is": "y0_ + pb_ * (i % nb_ + 0.5)"}], "size": ["bw_ - fr_ - 0.012", "blade", 0.005], "at": ["-w / 2 + fr_ / 2 + bw_ * (floor(i / nb_) + 0.5)", "yb_ - blade / 2", "zf_"], "count": "bays * nb_", "turn": ["-tilt - 3", 0, 0], "moves": "blade", "hide": ["left", "right", "top", "bottom"], "material": "glass", "levels": [0, 2]},
