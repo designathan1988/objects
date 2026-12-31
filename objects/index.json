@@ -16671,6 +16671,22 @@
    ]
   },
   {
+   "id": "bridge_bascule",
+   "name": {
+    "pt": "Ponte móvel",
+    "en": "Bascule bridge"
+   },
+   "group": "city.bridges",
+   "place": "ground",
+   "path": "objects/objects/city/bridge_bascule.json",
+   "picture": "objects/pictures/bridge_bascule.png",
+   "most": [
+    30000,
+    8000,
+    1500
+   ]
+  },
+  {
    "id": "bridge_beam",
    "name": {
     "pt": "Ponte em viga",
@@ -16703,6 +16719,22 @@
    ]
   },
   {
+   "id": "bridge_covered",
+   "name": {
+    "pt": "Ponte coberta de madeira",
+    "en": "Covered bridge"
+   },
+   "group": "city.bridges",
+   "place": "ground",
+   "path": "objects/objects/city/bridge_covered.json",
+   "picture": "objects/pictures/bridge_covered.png",
+   "most": [
+    30000,
+    8000,
+    1500
+   ]
+  },
+  {
    "id": "bridge_deck",
    "name": {
     "pt": "Tabuleiro",
@@ -16712,6 +16744,38 @@
    "place": "run",
    "path": "objects/objects/city/bridge_deck.json",
    "picture": "objects/pictures/bridge_deck.png",
+   "most": [
+    30000,
+    8000,
+    1500
+   ]
+  },
+  {
+   "id": "bridge_houses",
+   "name": {
+    "pt": "Ponte habitada",
+    "en": "Inhabited bridge"
+   },
+   "group": "city.bridges",
+   "place": "ground",
+   "path": "objects/objects/city/bridge_houses.json",
+   "picture": "objects/pictures/bridge_houses.png",
+   "most": [
+    30000,
+    8000,
+    1500
+   ]
+  },
+  {
+   "id": "bridge_moon",
+   "name": {
+    "pt": "Ponte em meia-lua",
+    "en": "Moon bridge"
+   },
+   "group": "city.bridges",
+   "place": "ground",
+   "path": "objects/objects/city/bridge_moon.json",
+   "picture": "objects/pictures/bridge_moon.png",
    "most": [
     30000,
     8000,
@@ -16744,6 +16808,22 @@
    "place": "ground",
    "path": "objects/objects/city/bridge_pier.json",
    "picture": "objects/pictures/bridge_pier.png",
+   "most": [
+    30000,
+    8000,
+    1500
+   ]
+  },
+  {
+   "id": "bridge_rope",
+   "name": {
+    "pt": "Ponte de corda",
+    "en": "Rope bridge"
+   },
+   "group": "city.bridges",
+   "place": "ground",
+   "path": "objects/objects/city/bridge_rope.json",
+   "picture": "objects/pictures/bridge_rope.png",
    "most": [
     30000,
     8000,
@@ -17532,6 +17612,22 @@
     12000,
     3500,
     700
+   ]
+  },
+  {
+   "id": "dam_wall",
+   "name": {
+    "pt": "Barragem de gravidade ou arco",
+    "en": "Dam"
+   },
+   "group": "city.water",
+   "place": "ground",
+   "path": "objects/objects/city/dam_wall.json",
+   "picture": "objects/pictures/dam_wall.png",
+   "most": [
+    24000,
+    6000,
+    900
    ]
   },
   {
@@ -18879,6 +18975,38 @@
    ]
   },
   {
+   "id": "canal_lock",
+   "name": {
+    "pt": "Eclusa",
+    "en": "Canal lock"
+   },
+   "group": "city.waterfront",
+   "place": "ground",
+   "path": "objects/objects/city/canal_lock.json",
+   "picture": "objects/pictures/canal_lock.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
+   "id": "canal_wall",
+   "name": {
+    "pt": "Margem de canal com escada e argola",
+    "en": "Canal wall"
+   },
+   "group": "city.waterfront",
+   "place": "ground",
+   "path": "objects/objects/city/canal_wall.json",
+   "picture": "objects/pictures/canal_wall.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
    "id": "container_stack",
    "name": {
     "pt": "Pilha de contêineres",
@@ -18908,6 +19036,22 @@
     12000,
     3500,
     700
+   ]
+  },
+  {
+   "id": "dry_dock",
+   "name": {
+    "pt": "Dique seco",
+    "en": "Dry dock"
+   },
+   "group": "city.waterfront",
+   "place": "ground",
+   "path": "objects/objects/city/dry_dock.json",
+   "picture": "objects/pictures/dry_dock.png",
+   "most": [
+    24000,
+    6000,
+    900
    ]
   },
   {

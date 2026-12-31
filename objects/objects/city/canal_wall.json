@@ -1,0 +1,65 @@
+{
+ "id": "canal_wall",
+ "name": {"pt": "Margem de canal com escada e argola", "en": "Canal wall"},
+ "group": "city.waterfront",
+ "place": "ground",
+ "source": "Usual sizes: quay wall 1 to 4 m above the water with a coping 40 to 60 cm deep, stair of 1 to 2 m let into the wall with steps of 17 cm, mooring rings of 15 to 20 cm every 5 to 8 m, green mark where the water rises and falls",
+ "box": ["w", "0.55", "d"],
+ "cut": {"w": "w", "d": "d"},
+ "below": "deep + 1.0",
+ "fixed": "y",
+ "over": 1.65,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 4, "max": 60, "step": 0.001, "default": 12, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Largura do passeio", "en": "Width of the walk"}, "type": "length", "unit": "m", "min": 1.4, "max": 10, "step": 0.001, "default": 3, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "deep", "name": {"pt": "Altura acima da água", "en": "Height above the water"}, "type": "length", "unit": "m", "min": 0.6, "max": 5, "step": 0.01, "default": 1.8},
+  {"id": "stair", "name": {"pt": "Escada", "en": "Stair"}, "type": "choice", "default": "side", "options": [{"id": "none", "name": {"pt": "Sem", "en": "None"}}, {"id": "side", "name": {"pt": "Ao longo do muro", "en": "Along the wall"}}, {"id": "front", "name": {"pt": "De frente para a água", "en": "Facing the water"}}]},
+  {"id": "sw", "name": {"pt": "Largura da escada", "en": "Width of the stair"}, "type": "length", "unit": "m", "min": 0.8, "max": 5, "step": 0.01, "default": 1.2},
+  {"id": "rings", "name": {"pt": "Argolas de amarração", "en": "Mooring rings"}, "type": "switch", "default": true},
+  {"id": "edge_", "name": {"pt": "Na borda", "en": "On the edge"}, "type": "choice", "default": "bollards", "options": [{"id": "none", "name": {"pt": "Livre", "en": "Open"}}, {"id": "bollards", "name": {"pt": "Cabeços de ferro", "en": "Iron bollards"}}, {"id": "chain", "name": {"pt": "Pilares com corrente", "en": "Posts with a chain"}}]},
+  {"id": "stone", "name": {"pt": "Muro", "en": "Wall"}, "type": "material", "kinds": ["masonry", "stone"], "default": "castle_squared"},
+  {"id": "cope", "name": {"pt": "Borda", "en": "Coping"}, "type": "material", "kinds": ["masonry", "stone"], "default": "istrian_white"},
+  {"id": "pave", "name": {"pt": "Piso", "en": "Paving"}, "type": "material", "kinds": ["paving", "stone"], "default": "cobble"}
+ ],
+ "let": [
+  {"id": "sw_", "is": "min(sw, d * 0.62)"},
+  {"id": "nst_", "is": "max(2, round(deep / 0.17))"},
+  {"id": "rs_", "is": "deep / nst_"},
+  {"id": "tr_", "is": "0.29"},
+  {"id": "run_", "is": "stair == 1 ? min(w * 0.8, tr_ * nst_ + 1.1) : min(sw_ * 1.6, w * 0.6)"},
+  {"id": "cutz_", "is": "stair == 1 ? sw_ : min(d - 0.5, tr_ * nst_)"},
+  {"id": "nc_", "is": "max(3, round(w / 1.2))"},
+  {"id": "nr_", "is": "max(1, round(w / 5))"},
+  {"id": "nb_", "is": "max(2, round(w / 2.6))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", "deep + 1.0", "d"], "at": [0, "0 - deep - 1.0", 0], "joined": true, "when": "stair == 0", "hide": ["bottom"], "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["(w - run_) / 2", "deep + 1.0", "d"], "at": ["0 - (w + run_) / 4", "0 - deep - 1.0", 0], "joined": true, "when": "stair > 0", "hide": ["bottom"], "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["(w - run_) / 2", "deep + 1.0", "d"], "at": ["(w + run_) / 4", "0 - deep - 1.0", 0], "joined": true, "when": "stair > 0", "hide": ["bottom"], "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["run_ + 0.02", "deep + 1.0", "d - cutz_"], "at": [0, "0 - deep - 1.0", "0 - cutz_ / 2"], "when": "stair > 0", "joined": true, "hide": ["bottom"], "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["w", 0.04, "d - 0.5"], "at": [0, "-0.005", "-0.25"], "when": "stair == 0", "hide": ["bottom"], "material": "pave", "levels": [0, 2]},
+  {"shape": "box", "size": ["(w - run_) / 2", 0.04, "d - 0.5"], "at": ["0 - (w + run_) / 4", "-0.005", "-0.25"], "when": "stair > 0", "hide": ["bottom"], "material": "pave", "levels": [0, 2]},
+  {"shape": "box", "size": ["(w - run_) / 2", 0.04, "d - 0.5"], "at": ["(w + run_) / 4", "-0.005", "-0.25"], "when": "stair > 0", "hide": ["bottom"], "material": "pave", "levels": [0, 2]},
+  {"shape": "box", "size": ["run_", 0.04, "d - cutz_ - 0.02"], "at": [0, "-0.005", "0 - cutz_ / 2"], "when": "stair > 0", "hide": ["bottom"], "material": "pave", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "cx_", "is": "-w / 2 + w / nc_ * (i + 0.5)"}], "size": ["w / nc_ - 0.010", 0.26, 0.56], "at": ["cx_", "-0.20", "d / 2 - 0.24"], "count": "nc_", "when": "stair == 0 || abs(cx_) > run_ / 2 + w / nc_ * 0.3", "round": 0.02, "material": "cope", "levels": [0, 1]},
+  {"shape": "box", "size": ["run_ + 0.1", 0.24, 0.34], "at": [0, "-0.19", "d / 2 - cutz_ - 0.16"], "when": "stair > 0", "round": 0.02, "material": "cope", "levels": [0, 2]},
+  {"shape": "box", "size": ["tr_ + 0.01", "deep + 1.0 - rs_ * (i + 1)", "sw_"], "at": ["0 - run_ / 2 + tr_ * (i + 0.5)", "0 - deep - 1.0", "d / 2 - sw_ / 2 - 0.0"], "count": "nst_", "round": 0.012, "joined": true, "material": "cope", "levels": [0, 2], "when": "stair == 1"},
+  {"shape": "box", "size": ["run_ - tr_ * nst_ + 0.01", "1.0 - 0.02", "sw_"], "at": ["run_ / 2 - (run_ - tr_ * nst_) / 2", "0 - deep - 1.0 + 0.10", "d / 2 - sw_ / 2"], "round": 0.012, "joined": true, "material": "cope", "levels": [0, 2], "when": "stair == 1"},
+  {"shape": "box", "size": ["run_", "deep + 1.0 - rs_ * (i + 1)", "tr_ + 0.01"], "at": [0, "0 - deep - 1.0", "d / 2 - cutz_ + tr_ * (i + 0.5)"], "count": "nst_ + 2", "round": 0.012, "joined": true, "material": "cope", "levels": [0, 2], "when": "stair == 2"},
+  {"shape": "box", "size": ["w - 0.01", 0.42, 0.02], "at": [0, "0 - deep - 0.06", "d / 2 + 0.004"], "material": "castle_wet", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.03, 1.6], "at": [0, "0 - deep - 0.08", "d / 2 + 0.8"], "hide": ["bottom", "left", "right", "back"], "material": "water_deep", "levels": [0, 2]},
+  {"shape": "cyl", "let": [{"id": "rx_", "is": "-w / 2 + w * (i + 0.5) / nr_"}, {"id": "rok_", "is": "stair == 0 || abs(rx_) > run_ / 2 + 0.3"}], "size": [0.05, 0.05, 0.05], "at": ["rx_", "0 - deep * 0.42 - 0.025", "d / 2"], "count": "nr_", "when": "(rok_) && (rings)", "turn": [90, 0, 0], "material": "iron_forged", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "rx_", "is": "-w / 2 + w * (i + 0.5) / nr_"}, {"id": "rok_", "is": "stair == 0 || abs(rx_) > run_ / 2 + 0.3"}], "points": [[0.011, 0.0], [0.0055000000000000005, 0.009526279441628824], [-0.005499999999999997, 0.009526279441628826], [-0.011, 1.3471114790620884e-18], [-0.005500000000000005, -0.009526279441628822], [0.0055000000000000005, -0.009526279441628824]], "path": [["0.0000", "0.0000", "0.0000"], ["0.0369", "-0.0084", "0.0012"], ["0.0665", "-0.0320", "0.0045"], ["0.0829", "-0.0661", "0.0093"], ["0.0829", "-0.1039", "0.0147"], ["0.0665", "-0.1380", "0.0195"], ["0.0369", "-0.1616", "0.0228"], ["0.0000", "-0.1700", "0.0240"], ["-0.0369", "-0.1616", "0.0228"], ["-0.0665", "-0.1380", "0.0195"], ["-0.0829", "-0.1039", "0.0147"], ["-0.0829", "-0.0661", "0.0093"], ["-0.0665", "-0.0320", "0.0045"], ["-0.0369", "-0.0084", "0.0012"], ["-0.0000", "0.0000", "0.0000"]], "at": ["rx_", "0 - deep * 0.42", "d / 2 + 0.045"], "count": "nr_", "when": "(rok_) && (rings)", "material": "iron_forged", "levels": [0, 1]},
+  {"shape": "lathe", "let": [{"id": "bx_", "is": "-w / 2 + 0.3 + (w - 0.6) * i / (nb_ - 1)"}], "points": [[0.15, 0], [0.13, 0.05, 0.02], [0.1, 0.12], [0.1, 0.3], [0.17, 0.38, 0.03], [0.16, 0.47, 0.03], [0, 0.5]], "at": ["bx_", 0.055, "d / 2 - 0.55"], "count": "nb_", "when": "(stair == 0 || abs(bx_) > run_ / 2 + 0.2) && (edge_ == 1)", "material": "iron_black", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "bx_", "is": "-w / 2 + 0.3 + (w - 0.6) * i / (nb_ - 1)"}], "size": [0.18, 0.85, 0.18], "at": ["bx_", 0.03, "d / 2 - 0.3"], "count": "nb_", "when": "(stair == 0 || abs(bx_) > run_ / 2 + 0.05) && (edge_ == 2)", "round": 0.02, "material": "cope", "levels": [0, 2]},
+  {"shape": "tube", "let": [{"id": "bx_", "is": "-w / 2 + 0.3 + (w - 0.6) * i / (nb_ - 1)"}, {"id": "gb_", "is": "(w - 0.6) / (nb_ - 1)"}], "path": [["bx_ + 0.09", 0.72, 0], ["bx_ + gb_ * 0.3", 0.6, 0], ["bx_ + gb_ * 0.7", 0.6, 0], ["bx_ + gb_ - 0.09", 0.72, 0]], "at": [0, 0, "d / 2 - 0.3"], "radius": 0.014, "section": "square", "count": "nb_ - 1", "when": "(stair == 0 || abs(bx_ + gb_ / 2) > run_ / 2 + gb_ / 2) && (edge_ == 2)", "material": "iron_forged", "levels": [0, 1]},
+  {"shape": "lathe", "let": [{"id": "bx_", "is": "-w / 2 + 0.3 + (w - 0.6) * i / (nb_ - 1)"}], "points": [[0.15, 0], [0.1, 0.12], [0.1, 0.3], [0.17, 0.38, 0.03], [0.16, 0.47], [0, 0.5]], "at": ["bx_", 0.055, "d / 2 - 0.55"], "count": "nb_", "when": "(stair == 0 || abs(bx_) > run_ / 2 + 0.2) && (edge_ == 1)", "material": "iron_black", "levels": [2, 2]}
+ ],
+ "anchors": [
+  {"id": "boat", "kind": "stand", "at": [0, 0, "0"], "face": 0}
+ ],
+ "facts": [
+  {"id": "steps", "name": {"pt": "Degraus", "en": "Steps"}, "is": "nst_", "unit": "count", "when": "stair > 0"}
+ ]
+}

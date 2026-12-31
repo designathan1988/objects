@@ -1,0 +1,72 @@
+{
+ "id": "bridge_bascule",
+ "name": {"pt": "Ponte móvel", "en": "Bascule bridge"},
+ "group": "city.bridges",
+ "place": "ground",
+ "source": "Usual sizes: opening span of 12 to 80 m, leaves that rise 60 to 80 degrees in one to three minutes, counterweight behind the hinge, trunnions of 40 to 90 cm, plate girders a tenth to a fifteenth of the leaf deep, grid deck of steel, barrier and lights on each side",
+ "box": ["w", "h + 1.1", "d"],
+ "over": "0.5 + (house ? 3 : 1.4) + 2.4",
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 10, "max": 90, "step": 0.001, "default": 26, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Largura do tabuleiro", "en": "Width of the deck"}, "type": "length", "unit": "m", "min": 4, "max": 24, "step": 0.001, "default": 9, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do piso", "en": "Height of the deck"}, "type": "length", "unit": "m", "min": 1.5, "max": 14, "step": 0.001, "default": 4, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "form", "name": {"pt": "Folhas", "en": "Leaves"}, "type": "choice", "default": "double", "options": [{"id": "single", "name": {"pt": "Uma folha", "en": "One leaf"}}, {"id": "double", "name": {"pt": "Duas folhas", "en": "Two leaves"}}]},
+  {"id": "pier", "name": {"pt": "Comprimento do encontro", "en": "Length of each pier"}, "type": "length", "unit": "m", "min": 2.5, "max": 12, "step": 0.01, "default": 5},
+  {"id": "house", "name": {"pt": "Cabine do operador", "en": "Operator's house"}, "type": "switch", "default": true},
+  {"id": "steel", "name": {"pt": "Aço", "en": "Steel"}, "type": "material", "kinds": ["metal", "paint"], "default": "bridge_green"},
+  {"id": "stone", "name": {"pt": "Encontros", "en": "Piers"}, "type": "material", "kinds": ["masonry", "stone"], "default": "ashlar_grey"}
+ ],
+ "let": [
+  {"id": "leaves_", "is": "form + 1"},
+  {"id": "pr_", "is": "min(pier, w * 0.28)"},
+  {"id": "ll_", "is": "(w - 2 * pr_) / leaves_ - 0.03"},
+  {"id": "dg", "is": "clamp(ll_ / 11, 0.7, h * 0.55)"},
+  {"id": "tail", "is": "min(pr_ * 0.62, ll_ * 0.32)"},
+  {"id": "nf", "is": "max(3, round(ll_ / 2.2) + 1)"},
+  {"id": "nr", "is": "max(3, round(ll_ / 1.6) + 1)"},
+  {"id": "nk", "is": "max(6, min(50, round(ll_ / 0.28)))"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["pr_", "h - 0.35", "d + 1.6"], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - pr_ / 2)", 0, 0], "count": 2, "round": 0.03, "joined": true, "hide": ["bottom"], "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["pr_ + 0.3", 0.35, "d + 1.9"], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - pr_ / 2)", "h - 0.35", 0], "count": 2, "round": 0.03, "material": "limestone_grey", "levels": [0, 2]},
+  {"shape": "box", "size": ["pr_ - 0.2", 0.02, "d - 1.6"], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - pr_ / 2)", "h", 0], "count": 2, "hide": ["bottom"], "material": "asphalt", "levels": [0, 2]},
+  {"shape": "box", "size": ["pr_ * 0.7", "h * 0.7", 0.8], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - pr_ / 2)", 0, "(i % 4 < 2 ? -1 : 1) * (d / 2 + 1.1)"], "count": 4, "joined": true, "turn": [180, 0, 0], "taper": 0.8, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["pr_ - 0.3", 0.95, 0.28], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - pr_ / 2 - 0.05)", "h", "(i % 4 < 2 ? -1 : 1) * (d / 2 + 0.55)"], "count": 4, "round": 0.02, "joined": true, "material": "stone", "levels": [0, 2]},
+  {"shape": "box", "size": ["pr_ - 0.2", 0.12, 0.4], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - pr_ / 2 - 0.05)", "h + 0.95", "(i % 4 < 2 ? -1 : 1) * (d / 2 + 0.55)"], "count": 4, "round": 0.015, "material": "limestone_grey", "levels": [0, 2]},
+  {"shape": "prism", "let": [{"id": "k_", "is": "i % leaves_"}], "size": [0.22], "points": [["0 - tail", "0 - dg"], ["0.4", "0 - dg"], ["ll_", "0 - dg * 0.42"], ["ll_", "-0.02"], ["0 - tail", "-0.02"]], "at": ["(k_ == 0 ? -1 : 1) * (w / 2 - pr_)", "h - 0.02", "(floor(i / leaves_) == 0 ? -1 : 1) * (d / 2 - 0.5)"], "count": "2 * leaves_", "when": "k_ == 0", "round": 0.01, "material": "steel", "levels": [0, 2], "moves": "leaves"},
+  {"shape": "prism", "let": [{"id": "k_", "is": "i % leaves_"}], "size": [0.22], "points": [["0 - ll_", "0 - dg * 0.42"], ["0 - 0.4", "0 - dg"], ["tail", "0 - dg"], ["tail", "-0.02"], ["0 - ll_", "-0.02"]], "at": ["(k_ == 0 ? -1 : 1) * (w / 2 - pr_)", "h - 0.02", "(floor(i / leaves_) == 0 ? -1 : 1) * (d / 2 - 0.5)"], "count": "2 * leaves_", "when": "k_ == 1", "round": 0.01, "material": "steel", "levels": [0, 2], "moves": "leaves"},
+  {"shape": "box", "let": [{"id": "k_", "is": "i % leaves_"}], "size": ["max(0.5, ll_ + tail * 0.4)", 0.09, "d - 0.4"], "at": ["(k_ == 0 ? -1 : 1) * (w / 2 - pr_) + (k_ == 0 ? 1 : -1) * (ll_ - tail * 0.4) / 2", "h - 0.09", 0], "count": "leaves_", "round": 0.006, "material": "steel", "levels": [0, 2], "moves": "leaves"},
+  {"shape": "box", "let": [{"id": "k_", "is": "i % leaves_"}], "size": ["ll_ - 0.1", 0.03, "d - 3.2"], "at": ["(k_ == 0 ? -1 : 1) * (w / 2 - pr_) + (k_ == 0 ? 1 : -1) * ll_ / 2", "h + 0.001", 0], "count": "leaves_", "hide": ["bottom"], "material": "deck_grating", "levels": [0, 2], "moves": "leaves"},
+  {"shape": "box", "let": [{"id": "k_", "is": "i % leaves_"}], "size": ["ll_ - 0.1", 0.12, 1.1], "at": ["(k_ == 0 ? -1 : 1) * (w / 2 - pr_) + (k_ == 0 ? 1 : -1) * ll_ / 2", "h + 0.001", "(floor(i / leaves_) == 0 ? -1 : 1) * (d / 2 - 0.85)"], "count": "2 * leaves_", "round": 0.01, "material": "concrete_fair", "levels": [0, 2], "moves": "leaves"},
+  {"shape": "box", "let": [{"id": "k_", "is": "i % leaves_"}], "size": [0.12, "dg * 0.55", "d - 1.2"], "at": ["(k_ == 0 ? -1 : 1) * (w / 2 - pr_) + (k_ == 0 ? 1 : -1) * (0.5 + (ll_ - 0.8) * floor(i / leaves_) / (nf - 1))", "h - 0.09 - dg * 0.55", 0], "count": "nf * leaves_", "material": "steel", "levels": [0, 1], "moves": "leaves"},
+  {"shape": "tube", "let": [{"id": "k_", "is": "i % leaves_"}], "path": [["0", 0, 0], ["(k_ == 0 ? 1 : -1) * (ll_ - 0.2)", 0, 0]], "at": ["(k_ == 0 ? -1 : 1) * (w / 2 - pr_) + (k_ == 0 ? 1 : -1) * 0.1", "h + 1.05", "(floor(i / leaves_) == 0 ? -1 : 1) * (d / 2 - 0.32)"], "radius": 0.035, "section": "square", "count": "2 * leaves_", "material": "steel", "levels": [0, 2], "moves": "leaves"},
+  {"shape": "tube", "let": [{"id": "k_", "is": "i % leaves_"}], "path": [["0", 0, 0], ["(k_ == 0 ? 1 : -1) * (ll_ - 0.2)", 0, 0]], "at": ["(k_ == 0 ? -1 : 1) * (w / 2 - pr_) + (k_ == 0 ? 1 : -1) * 0.1", "h + 0.35", "(floor(i / leaves_) == 0 ? -1 : 1) * (d / 2 - 0.32)"], "radius": 0.02, "section": "square", "count": "2 * leaves_", "material": "steel", "levels": [0, 2], "moves": "leaves"},
+  {"shape": "box", "let": [{"id": "k_", "is": "i % leaves_"}], "size": [0.05, 0.95, 0.05], "at": ["(k_ == 0 ? -1 : 1) * (w / 2 - pr_) + (k_ == 0 ? 1 : -1) * (0.15 + (ll_ - 0.4) * floor(i / (2 * leaves_)) / (nr - 1))", "h + 0.1", "(floor(i / leaves_) % 2 == 0 ? -1 : 1) * (d / 2 - 0.32)"], "count": "2 * leaves_ * nr", "material": "steel", "levels": [0, 1], "moves": "leaves"},
+  {"shape": "box", "let": [{"id": "k_", "is": "i % leaves_"}], "size": [0.018, 0.7, 0.018], "at": ["(k_ == 0 ? -1 : 1) * (w / 2 - pr_) + (k_ == 0 ? 1 : -1) * (0.2 + (ll_ - 0.5) * floor(i / (2 * leaves_)) / (nk - 1))", "h + 0.36", "(floor(i / leaves_) % 2 == 0 ? -1 : 1) * (d / 2 - 0.32)"], "count": "2 * leaves_ * nk", "material": "steel", "levels": [0, 0], "moves": "leaves"},
+  {"shape": "box", "let": [{"id": "k_", "is": "i % leaves_"}], "size": ["tail * 0.55", "dg * 0.95", "d - 1.6"], "at": ["(k_ == 0 ? -1 : 1) * (w / 2 - pr_) - (k_ == 0 ? 1 : -1) * tail * 0.68", "h - 0.12 - dg * 0.95", 0], "count": "leaves_", "round": 0.02, "material": "concrete_dark", "levels": [0, 2], "moves": "leaves"},
+  {"shape": "box", "let": [{"id": "k_", "is": "i % leaves_"}], "size": ["0.12", "dg * 0.42 + 0.08", "d - 0.3"], "at": ["(k_ == 0 ? -1 : 1) * (w / 2 - pr_) + (k_ == 0 ? 1 : -1) * (ll_ - 0.03)", "h - 0.02 - dg * 0.42", 0], "count": "leaves_", "material": "safety_yellow", "levels": [0, 1], "moves": "leaves"},
+  {"shape": "cyl", "let": [{"id": "k_", "is": "i % leaves_"}], "size": ["clamp(dg * 0.28, 0.2, 0.5)", 0.5, "clamp(dg * 0.28, 0.2, 0.5)"], "at": ["(k_ == 0 ? -1 : 1) * (w / 2 - pr_)", "h - dg * 0.5", "(floor(i / leaves_) == 0 ? 0 - d / 2 + 0.05 : d / 2 - 0.55)"], "count": "2 * leaves_", "turn": [90, 0, 0], "material": "steel_brushed", "levels": [0, 1]},
+  {"shape": "box", "size": [0.22, 1.1, 0.22], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - pr_ * 0.35)", "h", "(i % 4 < 2 ? -1 : 1) * (d / 2 - 0.35)"], "count": 4, "round": 0.02, "material": "safety_yellow", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.05, 3.2, 0.05], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - pr_ * 0.35)", "h", "(i % 4 < 2 ? -1 : 1) * (d / 2 + 0.15)"], "count": 4, "material": "steel", "levels": [0, 2]},
+  {"shape": "box", "size": [0.28, 0.62, 0.2], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - pr_ * 0.35)", "h + 2.7", "(i % 4 < 2 ? -1 : 1) * (d / 2 + 0.15)"], "count": 4, "round": 0.02, "material": "iron_black", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.085, 0.03, 0.085], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - pr_ * 0.35 + 0.17)", "h + 3.16", "(i % 4 < 2 ? -1 : 1) * (d / 2 + 0.15)"], "count": 4, "turn": [0, 0, 90], "material": "bulbs_red", "levels": [0, 1]},
+  {"shape": "box", "size": ["min(3, pr_ * 0.7)", 0.25, 2.6], "at": ["0 - w / 2 + pr_ / 2", "h + 0.02", "d / 2 + 1.9"], "round": 0.02, "material": "limestone_grey", "levels": [0, 2], "when": "house"},
+  {"shape": "box", "size": ["min(3, pr_ * 0.7)", "h", 2.4], "at": ["0 - w / 2 + pr_ / 2", 0, "d / 2 + 1.9"], "joined": true, "hide": ["bottom"], "material": "stone", "levels": [0, 2], "when": "house"},
+  {"shape": "box", "size": ["min(3, pr_ * 0.7) - 0.2", 0.95, 2.4], "at": ["0 - w / 2 + pr_ / 2", "h + 0.27", "d / 2 + 1.9"], "round": 0.02, "material": "steel", "levels": [0, 2], "when": "house"},
+  {"shape": "box", "size": ["min(3, pr_ * 0.7) - 0.26", 1.25, 2.34], "at": ["0 - w / 2 + pr_ / 2", "h + 1.22", "d / 2 + 1.9"], "material": "glass", "levels": [0, 2], "when": "house"},
+  {"shape": "box", "size": [0.08, 1.25, 0.08], "at": ["0 - w / 2 + pr_ / 2 + (i % 2 == 0 ? -1 : 1) * (min(3, pr_ * 0.7) / 2 - 0.14)", "h + 1.22", "d / 2 + 1.9 + (i % 4 < 2 ? -1 : 1) * 1.16"], "count": 4, "material": "steel", "levels": [0, 2], "when": "house"},
+  {"shape": "box", "size": ["min(3, pr_ * 0.7) + 0.3", 0.12, 2.9], "at": ["0 - w / 2 + pr_ / 2", "h + 2.47", "d / 2 + 1.9"], "round": 0.02, "material": "lead_sheets", "levels": [0, 2], "when": "house"},
+  {"shape": "box", "size": ["min(3, pr_ * 0.7) - 0.3", 0.45, 2.3], "at": ["0 - w / 2 + pr_ / 2", "h + 2.58", "d / 2 + 1.9"], "turn": [180, 0, 0], "taper": 0.2, "material": "lead_sheets", "levels": [0, 2], "when": "house"}
+ ],
+ "moving": [
+  {"id": "leaves", "name": {"pt": "Abrir a ponte", "en": "Open the bridge"}, "kind": "hinge", "axis": [0, 0, 1], "each": "leaves_", "at": ["(i == 0 ? -1 : 1) * (w / 2 - pr_)", "h - dg * 0.5", 0], "open": "i == 0 ? 72 : -72", "seconds": 12, "say": {"pt": ["Abrir", "Fechar"], "en": ["Open", "Close"]}}
+ ],
+ "anchors": [
+  {"id": "a", "kind": "walk", "at": ["-w / 2", "h", 0], "face": 90},
+  {"id": "b", "kind": "walk", "at": ["w / 2", "h", 0], "face": -90}
+ ],
+ "facts": [
+  {"id": "opening", "name": {"pt": "Vão livre aberto", "en": "Clear opening"}, "is": "w - 2 * pr_", "unit": "m"}
+ ]
+}

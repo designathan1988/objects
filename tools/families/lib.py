@@ -1,7 +1,7 @@
 """What the families of objects share: short names for parameters and parts, and the pieces that many recipes repeat (wall layers, corners,
 door leaves). A family writes plain recipes; the recipe is what the studio and the game read.
 A recipe edited by hand is safe: `save` leaves it alone and says so (its `hand` field, or a content that is not what the family last wrote)."""
-import csv, hashlib, json, os, sys
+import csv, hashlib, json, os, re, sys
 try:
     import fcntl
 except ImportError:  # Windows has none: there, write one family at a time
@@ -59,7 +59,16 @@ def only(cond, p):
 
 
 wall = lambda default=0.15: {**length("wall", "Espessura da parede", "Wall thickness", default, 0.09, 0.5, step=0.01), "from": "host"}
-lets = lambda **k: [dict([("id", a), ("is", str(b))]) for a, b in k.items()]
+def lets(**k):
+    """Names worked out in this order; one that needs another comes after it, whatever order they were written in."""
+    asks = {a: {q for q in re.findall(r"[A-Za-z_]\w*", str(b)) if q in k and q != a} for a, b in k.items()}
+    out, left = [], list(k)
+    while left:
+        a = next((a for a in left if not asks[a] & set(left)), left[0])
+        left.remove(a)
+        out.append(a)
+    return [dict(id=a, **{"is": k[a]}) for a in out]
+
 UNITS = {"l": "L", "l/min": "L/min", "m²": "m2", "m³": "m3", "percent": "%"}  # one way to write each
 fact = lambda id, pt, en, is_, unit="count", **k: dict([("id", id), ("name", two(pt, en)), ("is", str(is_)), ("unit", UNITS.get(unit, unit))], **k)
 anchor = lambda id, kind, at, face=0, **k: dict(id=id, kind=kind, at=at, face=face, **k)
