@@ -4,6 +4,7 @@ shader_type spatial;
 render_mode blend_mix, depth_draw_opaque, cull_back, diffuse_burley, specular_schlick_ggx;
 
 #include "res://addons/objects/shaders/surface.gdshaderinc"
+#include "res://addons/objects/shaders/carved.gdshaderinc"
 
 uniform vec3 tint : source_color = vec3(1.0);
 uniform vec3 own : source_color = vec3(0.5); // the mean colour of the picture
@@ -49,10 +50,19 @@ varying vec3 looks;
 void vertex() {
 	spot = VERTEX + vec3(lot * 3.7, aloft, lot * 5.3);
 	looks = NORMAL;
+	stands = VERTEX;
 }
 
 void fragment() {
 	vec2 uv = vec2(UV.x, -UV.y) / tile_m; // rows upwards, as the include counts them
+	vec4 wear = COLOR;
+#ifdef CARVED
+	vec4 cut = texture(carve_map, UV);
+	uv = stone_at(stands, normalize(looks)) / tile_m;
+	wear.r *= mix(0.25, 1.0, cut.b);
+	ALPHA = cut.a;
+	ALPHA_SCISSOR_THRESHOLD = 0.5;
+#endif
 	vec3 colour;
 	vec3 orm;
 	vec2 slope;
@@ -80,7 +90,7 @@ void fragment() {
 		vec2 rim;
 		hex_layer(under_colour_map, under_normal_map, under_orm_map, uv * coat_how.z, 0.12, 7.0, colour_2, slope_2, orm_2);
 		colour_2 = s_tinted(colour_2, under_own, under_tint);
-		float left = coat_left(chance_map, spot, way, COLOR, coat_how.x, coat_how.y, rim);
+		float left = coat_left(chance_map, spot, way, wear, coat_how.x, coat_how.y, rim);
 		colour = mix(colour_2, colour, left);
 		slope = mix(slope_2, slope, left) + rim * coat_how.w;
 		orm = mix(orm_2 * vec3(0.92, 1.0, 1.0), orm, left);
@@ -88,11 +98,15 @@ void fragment() {
 	float roughness_ = clamp(orm.g * rough * 2.0, 0.04, 1.0);
 	float shade = orm.r;
 	slope *= relief;
+#ifdef CARVED
+	slope = slope * 0.5 + chiselled(cut.rg);
+	shade *= cut.b;
+#endif
 	if (weathered) {
 		vec4 how_a = weather_a;
 		vec4 how_b = weather_b;
 		s_shelter(exposed, how_a, how_b);
-		weather_layer(chance_map, spot, way, COLOR, how_a, how_b, damp_m, moss_colour, bare_colour, colour, roughness_, slope, shade);
+		weather_layer(chance_map, spot, way, wear, how_a, how_b, damp_m, moss_colour, bare_colour, colour, roughness_, slope, shade);
 	}
 	ALBEDO = max(colour, vec3(0.0));
 	AO = shade;

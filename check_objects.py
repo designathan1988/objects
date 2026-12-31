@@ -22,8 +22,7 @@ def limits(group, id=None):
     """Triangles near, medium and far. The second list (phase 5 and on) is carved work, monuments and whole rooms: it has the room of a tree, and a few
     that are a whole room have their own."""
     most = next(v for k, v in RULES["triangles_most"].items() if group.startswith(k))
-    room = RULES["triangles_most_room"].get(id) or (RULES["triangles_most_carved"] if second_list(id) else most)  # what is carved leaf by leaf has its own room
-    return [max(a, b) for a, b in zip(most, room)]
+    return [max(a, b) for a, b in zip(most, RULES["triangles_most_room"].get(id, RULES["triangles_most_carved"]))] if second_list(id) else most
 
 
 def sets(recipe):

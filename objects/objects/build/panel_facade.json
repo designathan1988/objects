@@ -20,7 +20,7 @@
   {"id": "back", "name": {"pt": "Parede atrás", "en": "Wall behind"}, "type": "material", "kinds": ["metal", "paint", "render", "concrete"], "default": "graphite"}
  ],
  "let": [
-  {"id": "big", "is": "max(1, sqrt(w * h / (size * size * tall * 0.86 * 640)))"},
+  {"id": "big", "is": "max(1, sqrt(w * h / (size * size * tall * 0.6 * 440)))"},
   {"id": "nx", "is": "max(2, round(w / (size * big)))"},
   {"id": "sw", "is": "w / nx"},
   {"id": "pn", "is": "sw * tall * (shape == 0 ? 0.866 : shape == 1 ? 0.6 : shape == 2 ? 0.62 : 1)"},

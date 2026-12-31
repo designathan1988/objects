@@ -398,7 +398,7 @@ func _hand_over(buckets: Array[ObjectMesher.Bucket], place: Transform3D, moving:
 			bodies[name] = body
 			model.bodies.append(body)
 		var surface: int = body.mesh.get_surface_count()
-		body.mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, bucket.arrays(has_relief(bucket.material)))
+		body.mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, bucket.arrays(has_relief(bucket.material) or is_carved(bucket.picture)))
 		body.mesh.surface_set_material(surface, material(bucket.material, bucket.double, false, bucket.picture))
 		body.materials.append(bucket.material)
 		body.doubles.append(bucket.double)
@@ -441,6 +441,11 @@ func has_relief(name: StringName) -> bool:
 	return entry(name).get("maps") is Dictionary
 
 
+## Whether a part's picture is carved ornament, laid on its own material, and not the picture of a leaf.
+static func is_carved(picture: StringName) -> bool:
+	return String(picture).begins_with("carved_")
+
+
 func glows(name: StringName) -> bool:
 	return entry(name).has("glow")
 
@@ -455,13 +460,16 @@ func material(name: StringName, double: bool = false, lit: bool = false, picture
 	if e.is_empty():
 		push_error("ObjectLibrary: no material '%s'" % name)
 	made = ShaderMaterial.new()
-	made.shader = _shader(_shader_of(e, picture), double)
+	var carved: bool = is_carved(picture)
+	made.shader = _shader(_shader_of(e, picture), double, carved)
 	made.resource_name = name
 	made.set_shader_parameter(&"tint", colour(name))
 	made.set_shader_parameter(&"rough", e.get("rough", 0.6))
 	made.set_shader_parameter(&"metal", e.get("metal", 0.0))
 	made.set_shader_parameter(&"tile_m", e.get("tile_m", 1.0))
-	if not picture.is_empty() and not e.has("flame"):
+	if carved:
+		made.set_shader_parameter(&"carve_map", _texture("textures/%s.png" % picture, true))
+	if not picture.is_empty() and not carved and not e.has("flame"):
 		made.set_shader_parameter(&"colour_map", _texture("textures/card_%s.png" % picture))
 		if e.has("soft"):
 			made.set_shader_parameter(&"soft", true)
@@ -545,6 +553,8 @@ static func _four(n: PackedFloat32Array, from: int) -> Vector4:
 static func _shader_of(e: Dictionary, picture: StringName) -> String:
 	if e.has("flame"):
 		return "flame"
+	if is_carved(picture):
+		return "surface" if e.has("surface") and e.get("maps") is Dictionary else "carved"
 	if not picture.is_empty():
 		return "leaf"
 	if e.has("surface") and e.get("maps") is Dictionary:
@@ -560,15 +570,20 @@ static func _shader_of(e: Dictionary, picture: StringName) -> String:
 	return _SHADER_OF.get(str(e.get("finish", "")), "plain")
 
 
-## A shader by name. One that is seen from both sides is the same with its culling off: that is no parameter, so it is another shader.
-func _shader(name: String, double: bool) -> Shader:
-	var key: String = "%s|%d" % [name, int(double)]
+## A shader by name. One that is seen from both sides, or carries carved ornament, is the same with another setting: that is no parameter, so it is
+## another shader.
+func _shader(name: String, double: bool, carved: bool = false) -> Shader:
+	var key: String = "%s|%d|%d" % [name, int(double), int(carved)]
 	if not _shaders.has(key):
 		var one: Shader = load(SHADERS % name)
-		if double and one.code.contains("cull_back"):
-			var both: Shader = Shader.new()
-			both.code = one.code.replace("cull_back", "cull_disabled")
-			one = both
+		var code: String = one.code
+		if double:
+			code = code.replace("cull_back", "cull_disabled")
+		if carved:
+			code = code.replace("shader_type spatial;", "shader_type spatial;\n#define CARVED")
+		if code != one.code:
+			one = Shader.new()
+			one.code = code
 		_shaders[key] = one
 	return _shaders[key]
 

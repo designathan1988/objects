@@ -212,6 +212,7 @@ def rounded_rings(r):
 
 
 def save(*recipes):
+    from lighten import lighten, too_heavy
     lock = open(os.path.join(HERE, ".lock"), "w")
     if fcntl:
         fcntl.flock(lock, fcntl.LOCK_EX)  # families may be written side by side
@@ -220,6 +221,8 @@ def save(*recipes):
     done, kept = 0, []
     for r in recipes:
         rounded_rings(r)
+        if not os.environ.get("AS_DRAWN") and too_heavy(r):
+            lighten(r)
         folder = os.path.join(ROOT, "objects", "objects", r["group"].split(".")[0])
         os.makedirs(folder, exist_ok=True)
         path, text = os.path.join(folder, r["id"] + ".json"), dump(r)

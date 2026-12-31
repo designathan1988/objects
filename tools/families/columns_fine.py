@@ -3,12 +3,11 @@ import math
 
 from lib import *
 from facade import M, METAL, STONE, on
-from kit_facade import coil, num
+from kit_facade import coil
+from carving import D, acanthus, band, c_, num, plaque, ribbon, rolled, s_, strap, volutes
 
 BODY = lambda d="limestone", pt="Pedra", en="Stone", id="body": stuff(id, pt, en, d, "stone wall rock wood clay concrete")
-D = lambda v: v if isinstance(v, str) else "0" if v == 0 else f"dm * {num(v)}"
-c_, s_ = lambda a: math.cos(math.radians(a)), lambda a: math.sin(math.radians(a))
-rows = lambda q: [[D(a), D(b)] for a, b in q]
+rows = rows_ = lambda q: [[D(a), D(b)] for a, b in q]
 
 
 # ------------------------------------------------------------------ mouldings: each gives points (radius, height) going up, in diameters
@@ -35,13 +34,13 @@ def turned(points, y, m, lv=MID, **k):
     return lathe(rows(q), [0, y, 0], m, lv, **{"around": 32, **k})
 
 
-attic = lambda f=1.0: [*roll(0.555, 0.16, 0.17), (0.555, 0.35), *hollow(0.575, 0.36, 0.53, 0.44, 0.035), (0.545, 0.45), *roll(0.53, 0.455, 0.10), (0.525, 0.575), *hollow(0.525, 0.575, 0.5, 0.63, 0)]
+attic = lambda f=6: [*roll(0.555, 0.16, 0.17, seg=f), (0.555, 0.35), *hollow(0.575, 0.36, 0.53, 0.44, 0.030, seg=3), (0.545, 0.45), *roll(0.53, 0.455, 0.10, seg=f), (0.525, 0.575), (0.51, 0.60), (0.5, 0.63)]
 
 
-def base_(m, y="0", spurs=False):
-    out = [box(D(1.36), D(0.16), D(1.36), [0, y, 0], m, ALL, round=0.006), turned(attic(), y, m, NEAR), turned([(0.64, 0.16), (0.64, 0.33), (0.55, 0.38), (0.58, 0.55), (0.5, 0.63)], y, m, [1, 1], around=20), cyl(D(0.6), D(0.47), [0, f"{y} + {D(0.16)}", 0], m, FAR, D(0.5))]
+def base_(m, y="0", spurs=False, fine=6):
+    out = [box(D(1.36), D(0.16), D(1.36), [0, y, 0], m, ALL, round=0.006), turned(attic(fine), y, m, NEAR), turned([(0.64, 0.16), (0.64, 0.33), (0.55, 0.38), (0.58, 0.55), (0.5, 0.63)], y, m, [1, 1], around=20), cyl(D(0.6), D(0.47), [0, f"{y} + {D(0.16)}", 0], m, FAR, D(0.5))]
     if spurs:  # a leaf that grips each corner of the plinth
-        out.append(skin([[0, D(0.335), D(0.555)], [0, D(0.285), D(0.665)], [0, D(0.215), D(0.745)], [0, D(0.175), D(0.83)], [0, D(0.17), D(0.885)]], [[D(0.045), D(0.02)], [D(0.095), D(0.035), D(0.03)], [D(0.085), D(0.04), D(0.03)], [D(0.05), D(0.03), D(0.02)], [D(0.008), D(0.008)]], [0, y, 0], m, NEAR, count=4, turn=[0, "i * 90 + 45", 0], steps=3, around=10))
+        out += acanthus([(0.515, 0.36), (0.585, 0.335), (0.655, 0.27), (0.72, 0.21), (0.80, 0.185), (0.90, 0.172)], 0.15, y, m, 4, 45, foot=0.42, rows=5, over=True)
     return out
 
 
@@ -52,13 +51,11 @@ def shaft(m, y0, y1, r0=0.5, r1=0.42, flutes=0, deep=0.028, fillet=0.22, when="1
     plain = [["0", y0], *[[D(r(t)), f"{y0} + {long} * {num(t)}"] for t in (0, 0.25, 0.5, 0.75, 1)], ["0", y1]]
     if not flutes:
         return [lathe(plain, [0, 0, 0], m, NEAR, around=32, when=when), lathe(plain, [0, 0, 0], m, [1, 2], around=16, when=when)]
-    step, net = 360 / flutes, []
-    for t in (0, 0.35, 0.7, 1):
-        for q, d in ((0, 0), (fillet, 0), (fillet + (1 - fillet) * 0.22, 0.72), (fillet + (1 - fillet) * 0.5, 1), (fillet + (1 - fillet) * 0.78, 0.72), (1, 0)):
-            a, R = (q - 0.5) * step, r(t) - deep * d
-            net.append([D(R * s_(a)), f"{y0} + {long} * {num(t)}", D(R * c_(a))])
-    end = lambda y, q, up: cyl(D(q), D(0.03), [0, y if up else f"{y} - {D(0.03)}", 0], m, NEAR, when=when)
-    return [shell(6, net, 0.012, [0, 0, 0], m, NEAR, count=flutes, turn=[0, f"i * {num(step)}", 0], flat=True, hide="back left right", when=when), end(y0, r0 - 0.002, True), end(y1, r1 - 0.002, False), lathe(plain, [0, 0, 0], m, [1, 2], around=16, when=when)]
+    step = 360 / flutes
+    def net(cuts):
+        return [[D((r(t) - deep * d) * s_((q - 0.5) * step)), f"{y0} + {long} * {num(t)}", D((r(t) - deep * d) * c_((q - 0.5) * step))] for t in (0, 0.5, 1) for q, d in cuts]
+    k = dict(count=flutes, turn=[0, f"i * {num(step)}", 0], steps=1, hide="back left right top bottom", when=when)
+    return [shell(5, net([(fillet, 0), (fillet + (1 - fillet) * 0.18, 0.72), (fillet + (1 - fillet) * 0.5, 1.0), (fillet + (1 - fillet) * 0.82, 0.72), (1, 0)]), 0.004, [0, 0, 0], m, NEAR, **k), shell(2, net([(0, 0), (fillet, 0)]), 0.004, [0, 0, 0], m, NEAR, **k), lathe(plain, [0, 0, 0], m, [1, 2], when=when)]
 
 
 # ------------------------------------------------------------------ capitals: y is a formula, the head of the shaft; r the radius there
@@ -80,7 +77,7 @@ def ach(spine, wide, y, m, count_, phase=0.0, lv=NEAR, thick=0.03, lobes=4, **k)
         w = wide * full * (1 - 0.36 * (0.5 + 0.5 * math.cos(2 * math.pi * lobes * t + math.pi)) * (t < 0.93))
         path.append([0, D(b), D(a)])
         rings.append([D(max(0.004, w)), D(thick * (1.1 - 0.8 * t)), D(thick * (0.6 - 0.3 * t)), 0.5 if 0.04 < t < 0.9 else 0.2])
-    return skin(path, rings, [0, y, 0], m, lv, count=count_, turn=[0, f"i * {num(360 / count_)} + {num(phase)}", 0], steps=1, around=16, folds=8, **k)
+    return skin(path, rings, [0, y, 0], m, lv, count=count_, turn=[0, f"i * {num(360 / count_)} + {num(phase)}", 0], **{"steps": 1, "around": 16, "folds": 8, **k})
 
 
 def plate(y, half, high, bow, m, lv=ALL, cut=0.09):
@@ -92,27 +89,34 @@ def plate(y, half, high, bow, m, lv=ALL, cut=0.09):
     return prism(D(high), rows(q), [0, f"{y} + {D(high / 2)}", 0], m, lv, turn=[-90, 0, 0], round=0.004)
 
 
-def corinth(y, m, r=0.42, high=1.1):
-    path = [(0.44, 0.52), (0.50, 0.70), (0.60, 0.84), (0.735, 0.93)] + [(0.735 + 0.085 * (1 - 0.13 * k) * s_(50 * k), 0.845 + 0.085 * (1 - 0.13 * k) * c_(50 * k)) for k in range(1, 7)]
-    small = [(0.45, 0.60), (0.49, 0.74), (0.535, 0.84)] + [(0.535 + 0.05 * (1 - 0.13 * k) * s_(55 * k), 0.79 + 0.05 * (1 - 0.13 * k) * c_(55 * k)) for k in range(1, 6)]
-    ribbon = lambda q, w: [[D(w * (1 - 0.35 * j / len(q))), D(0.018)] for j in range(len(q))]
-    return [turned([*roll(r, 0.0, 0.055), (r - 0.012, 0.06), (r - 0.01, 0.5), (r + 0.04, 0.8), (r + 0.13, 0.93), (r + 0.13, 0.96)], y, m, MID, around=24), ach([(0.435, 0.05), (0.455, 0.24), (0.50, 0.38), (0.585, 0.43), (0.615, 0.36)], 0.205, y, m, 8, lv=MID), ach([(0.435, 0.10), (0.46, 0.42), (0.51, 0.64), (0.62, 0.71), (0.655, 0.62)], 0.20, y, m, 8, 22.5, lv=MID),
-            skin([[0, D(b), D(a)] for a, b in path], ribbon(path, 0.075), [0, y, 0], m, MID, count=4, turn=[0, "i * 90 + 45", 0], steps=1, around=8), skin([[0, D(b), D(a)] for a, b in small], ribbon(small, 0.045), [0, y, 0], m, NEAR, count=8, turn=[0, "floor(i / 2) * 90 + (i % 2 == 0 ? -13 : 13)", 0], steps=1, around=8),
-            ball(D(0.075), [f"{D(0.60)} * sin(i * 90)", f"{y} + {D(1.03)}", f"{D(0.60)} * cos(i * 90)"], m, NEAR, count=4), *[skin([[D(q * s_(72 * k)), D(q * c_(72 * k)), D(z)] for q, z in ((0.02, 0), (0.07, 0.02), (0.10, 0.01))], [[D(0.02), D(0.012)], [D(0.034), D(0.012)], [D(0.01), D(0.008)]], [f"{D(0.655)} * sin(i * 90)", f"{y} + {D(1.03)}", f"{D(0.655)} * cos(i * 90)"], m, NEAR, count=4, turn=[0, "i * 90", 0], steps=2, around=6) for k in range(5)], plate(f"{y} + {D(0.96)}", 0.72, 0.14, 0.13, m)]
+def corinth(y, m, r=0.42, when=None):
+    """Two rings of eight acanthus leaves round a bell, stalks between them whose scrolls carry the corners and meet in the middle of each side, a slab with hollow sides."""
+    first = [(0.440, 0.05), (0.446, 0.17), (0.462, 0.29), (0.505, 0.375), (0.568, 0.405), (0.618, 0.372), (0.620, 0.315)]
+    second = [(0.440, 0.05), (0.450, 0.26), (0.470, 0.45), (0.522, 0.595), (0.600, 0.648), (0.665, 0.612), (0.668, 0.540)]
+    third = [(0.452, 0.42), (0.466, 0.58), (0.500, 0.70), (0.560, 0.762), (0.612, 0.745), (0.618, 0.705)]
+    corner, inner = rolled((0.455, 0.56), [(0.475, 0.66), (0.545, 0.785)], (0.705, 0.845), 0.10, 1.35), rolled((0.455, 0.60), [(0.468, 0.70), (0.488, 0.79)], (0.545, 0.858), 0.062, 1.2)
+    return [turned([*roll(r, 0.0, 0.055, seg=4), (r - 0.008, 0.06), (r, 0.5), (r + 0.03, 0.78), (r + 0.11, 0.915), (r + 0.13, 0.93), (r + 0.13, 0.955)], y, m, MID),
+            *acanthus(first, 0.180, y, m, 8, foot=0.30), *acanthus(second, 0.182, y, m, 8, 22.5), *acanthus(third, 0.120, y, m, 8, 0, foot=0.32, rows=6),
+            strap(corner, 0.062, y, m, 4, 45), strap(corner[::3] + corner[-1:], 0.062, y, m, 4, 45, lv=[1, 1]), strap(inner, 0.042, y, m, 8, 0, thick=0.022, pair=13),
+            plate(f"{y} + {D(0.955)}", 0.695, 0.055, 0.115, m), plate(f"{y} + {D(1.01)}", 0.735, 0.09, 0.125, m),
+            plaque(D(0.21), D(0.21), [f"{D(0.632)} * sin(i * 90)", f"{y} + {D(1.03)}", f"{D(0.632)} * cos(i * 90)"], m, "rosette", [0, "i * 90", 0], MID, 4)]
 
 
 def ionic(y, m, r=0.42):
-    """Two scrolls joined by a sagging channel before and behind, cushions between them, eggs below, a small moulded slab."""
-    spiral = coil(D(0.205), 2.4, 90, way=-1, end=0.16, seg=14)
-    out = [turned([*roll(r, 0.0, 0.05), (r + 0.005, 0.055), *swell(r + 0.005, 0.06, 0.56, 0.20), (0.56, 0.24)], y, m, MID, around=28), skin([[0, D(0.075), D(0.475)], [0, D(0.12), D(0.515)], [0, D(0.17), D(0.545)], [0, D(0.20), D(0.545)]], [[D(0.012), D(0.012)], [D(0.034), D(0.026)], [D(0.042), D(0.030)], [D(0.030), D(0.022)]], [0, y, 0], m, NEAR, count=20, turn=[0, "i * 18 + 9", 0], steps=2, around=8)]
-    for s in (1, -1):
-        out += [lathe([[D(a), D(b)] for a, b in [(0, -0.50), (0.205, -0.50), (0.205, -0.43), *[(0.205 - 0.075 * s_(180 * k / 8), -0.43 + 0.86 * k / 8) for k in range(1, 8)], (0.205, 0.43), (0.205, 0.50), (0, 0.50)]], [f"{s} * {D(0.52)}", f"{y} + {D(0.115)}", 0], m, MID, turn=[90, 0, 0], around=24), cyl(D(0.2), D(1.0), [f"{s} * {D(0.52)}", f"{y} + {D(0.115 - 0.5)}", 0], m, FAR, turn=[90, 0, 0]),
-                lathe(rows([*[(0.13 + 0.018 * s_(180 * k / 4), -0.05 + 0.1 * k / 4) for k in range(5)], (0.12, 0.05), (0.12, -0.05), (0.13, -0.05)]), [f"{s} * {D(0.52)}", f"{y} + {D(0.115)}", 0], m, NEAR, turn=[90, 0, 0], around=20)]
-        for f in (1, -1):  # the spirals, wound the same way on both faces as one looks at them
-            out += [skin([[f"{s} * ({x})", b, 0] for x, b, _ in spiral], [[D(0.017 * (1 - 0.45 * j / len(spiral))), D(0.02)] for j in range(len(spiral))], [f"{s} * {D(0.52)}", f"{y} + {D(0.115)}", f"{f} * {D(0.50)}"], m, NEAR, steps=1, around=6), ball(D(0.03), [f"{s} * {D(0.52)}", f"{y} + {D(0.115)}", f"{f} * {D(0.505)}"], m, NEAR)]
-    for f in (1, -1):
-        out += [prism(D(0.055), rows([(-0.52, 0.32), *[(-0.52 + 1.04 * k / 10, 0.20 - 0.045 * s_(180 * k / 10)) for k in range(11)], (0.52, 0.32)]), [0, y, f"{f} * {D(0.468)}"], m, MID)] + [skin([[D(-0.50 + 1.0 * k / 8), D(b0 - 0.045 * s_(180 * k / 8) * dip), 0] for k in range(9)], [[D(0.016), D(0.018)]] * 9, [0, y, f"{f} * {D(0.498)}"], m, NEAR, steps=1, around=6) for b0, dip in ((0.302, 0.0), (0.205, 1.0))]
-    return out + [box(D(1.10), D(0.05), D(1.0), [0, f"{y} + {D(0.315)}", 0], m, ALL, round=0.004), part("tube", m, MID, [0, f"{y} + {D(0.405)}", 0], points=rows([(-0.05, -0.04), (0.0, -0.04), (0.012, -0.02), (0.035, 0.0), (0.05, 0.02), (0.05, 0.04), (-0.05, 0.04)]), path=[[D(a), 0, D(b)] for a, b in ((-0.56, 0.53), (0.56, 0.53), (0.56, -0.53), (-0.56, -0.53), (-0.56, 0.53))]), box(D(1.12), D(0.08), D(1.06), [0, f"{y} + {D(0.365)}", 0], m, ALL)]
+    """A scroll on each side of both faces, its hollow channel running over from one to the other; eggs and darts below it, cushions at the sides, a moulded slab."""
+    R, X, Y, Z = 0.215, 0.545, 0.105, 0.50  # the scroll: how wide, how far from the middle, how high, how far forward
+    out = [lathe(rows_([(0.34, 0.001), (r + 0.02, 0.001)]), [0, y, 0], m, NEAR), turned([(r, 0.0), (r, 0.05), (0.445, 0.052), (0.462, 0.20), (0.462, 0.26)], y, m, [1, 1]), *band(r + 0.018, 0.0, r + 0.018, 0.052, y, m, "beads", 7, bulge=0.016), *band(0.446, 0.052, 0.478, 0.215, y, m, "egg_dart", 5, bulge=0.020)]
+    for s in (1, -1):  # the cushion between its two scrolls, drawn in at its waist by a strap
+        out.append(lathe([[D(a), D(b)] for a, b in [(R * 0.84, -Z + 0.004), (R * 0.70, -0.26), (R * 0.61, -0.075), (R * 0.73, -0.066), (R * 0.73, 0.066), (R * 0.61, 0.075), (R * 0.70, 0.26), (R * 0.84, Z - 0.004)]], [f"{s} * {D(X + R * 0.07)}", f"{y} + {D(Y + R * 0.10)}", 0], m, MID, turn=[90, 0, 0]))
+        out.append(cyl(D(0.19), D(2 * Z), [f"{s} * {D(X)}", f"{y} + {D(Y - Z)}", 0], m, FAR, turn=[90, 0, 0]))
+    out += volutes(X, Y, Z + 0.004, R, m, y)
+    for f in (0, 1):  # the channel from scroll to scroll, sagging a little over the eggs
+        rows = []
+        for b0, z, sag in ((0.198, 0.016, 1.0), (0.222, 0.019, 1.0), (0.240, 0.002, 0.8), (0.285, 0.002, 0.3), (0.300, 0.019, 0.0), (0.324, 0.017, 0.0)):
+            rows += [[D(x), D(b0 - 0.030 * sag * math.cos(math.pi * x / 1.1)), D(Z + z - 0.021)] for x in (-X, -0.36, -0.18, 0, 0.18, 0.36, X)]
+        out.append(shell(7, rows, D(0.05), [0, y, 0], m, MID, steps=1, turn=[0, 180 * f, 0], hide="back left right"))
+    slab_ = [(-0.05, -0.05), (0.0, -0.05), (0.010, -0.036), *[(0.010 + 0.045 * s_(a), 0.012 - 0.044 * c_(a)) for a in (15, 45, 75)], (0.056, 0.022), (0.056, 0.04), (-0.05, 0.04)]
+    return out + [box(D(1.16), D(0.05), D(0.98), [0, f"{y} + {D(0.275)}", 0], m, ALL), part("tube", m, MID, [0, f"{y} + {D(0.375)}", 0], points=rows_(slab_), path=[[D(a), 0, D(b)] for a, b in ((-0.57, 0.53), (0.57, 0.53), (0.57, -0.53), (-0.57, -0.53), (-0.57, 0.53))]), box(D(1.13), D(0.088), D(1.05), [0, f"{y} + {D(0.326)}", 0], m, ALL)]
 
 
 def doric(y, m, r=0.42, greek=True):
@@ -126,15 +130,16 @@ def doric(y, m, r=0.42, greek=True):
 H = lambda d, lo, hi: length("h", "Altura", "Height", d, lo, hi, "y")
 W = lambda d, lo, hi: length("w", "Diâmetro", "Diameter", d, lo, hi, "r")
 SEEN = dict(place="structure", loose=True, facts=[fact("ratio", "Altura em diâmetros", "Height in diameters", "h / dm")], anchors=[anchor("under", "hand", [0, 1.1, "dm * 0.75 + 0.1"], 180)])
-classic = recipe("classical_column", "Classical column", M + "7 diameters tall for the Tuscan, 5.5 to 8 for the Doric, 9 for the Ionic, 10 for the Corinthian; base half a diameter, 20 or 24 flutes, the shaft a sixth thinner at the top", ["dm * 1.4", "h", "dm * 1.4"],
+classic = recipe("classical_column", "Classical column", M + "7 diameters tall for the Tuscan, 5.5 to 8 for the Doric, 9 for the Ionic, 10 for the Corinthian; base half a diameter, 20 or 24 flutes, the shaft a sixth thinner at the top", ["dm * 1.54", "h", "dm * 1.4"],
     [W(0.42, 0.14, 2.4), H(3.6, 1, 20), choice("order", "Ordem", "Order", "ionic", ("tuscan", "Toscana", "Tuscan"), ("doric", "Dórica", "Doric"), ("ionic", "Jônica", "Ionic"), ("corinthian", "Coríntia", "Corinthian")), switch("flutes", "Caneluras", "Flutes", True), BODY("marble_aged")],
-    [on("order != 1", base_("body")), *[q for k, (foot, top, n_, dp, fl) in enumerate(((0.63, 0.52, 0, 0, 0), (0, 0.52, 20, 0.036, 0.04), (0.63, 0.48, 24, 0.03, 0.24), (0.63, 1.10, 24, 0.03, 0.24)))
+    [on("order != 1", base_("body", fine=5)), *[q for k, (foot, top, n_, dp, fl) in enumerate(((0.63, 0.52, 0, 0, 0), (0, 0.52, 20, 0.040, 0.04), (0.63, 0.445, 24, 0.045, 0.24), (0.63, 1.10, 24, 0.045, 0.24)))
         for q in ([*shaft("body", D(foot), f"h - {D(top)}", flutes=n_, deep=dp, fillet=fl, when=f"order == {k} && flutes"), *shaft("body", D(foot), f"h - {D(top)}", when=f"order == {k} && !flutes")] if n_ else shaft("body", D(foot), f"h - {D(top)}", when=f"order == {k}"))],
      on("order == 0", doric(f"h - {D(0.52)}", "body", greek=False)), on("order == 1", doric(f"h - {D(0.52)}", "body")), on("order == 2", ionic(f"h - {D(0.445)}", "body")), on("order == 3", corinth(f"h - {D(1.10)}", "body"))],
     dict(dm="clamp(w, h / 14, h / 4)"), over="dm * 0.06", **SEEN)
 
 # ------------------------------------------------------------------ round arches: a short stout shaft, a capital cut from a cube, a base with spurs
-LEAFY = lambda y, m: [turned([*roll(0.5, 0, 0.07), (0.485, 0.075), (0.50, 0.40), (0.60, 0.72), (0.66, 0.80)], y, m, MID, around=20), ach([(0.505, 0.07), (0.525, 0.26), (0.585, 0.42), (0.70, 0.47), (0.735, 0.38)], 0.235, y, m, 8, lv=MID), ach([(0.505, 0.12), (0.54, 0.44), (0.63, 0.68), (0.80, 0.74), (0.84, 0.64)], 0.25, y, m, 4, 45, lv=MID), ach([(0.51, 0.12), (0.54, 0.44), (0.60, 0.66), (0.70, 0.71), (0.735, 0.63)], 0.215, y, m, 4, 0, lv=MID)]
+LEAFY = lambda y, m: [turned([*roll(0.5, 0, 0.07, seg=4), (0.49, 0.075), (0.505, 0.40), (0.60, 0.72), (0.66, 0.80)], y, m, MID), *acanthus([(0.512, 0.07), (0.522, 0.20), (0.548, 0.34), (0.602, 0.435), (0.680, 0.462), (0.735, 0.430), (0.738, 0.375)], 0.205, y, m, 8, foot=0.28),
+    *acanthus([(0.512, 0.07), (0.530, 0.30), (0.570, 0.52), (0.650, 0.690), (0.760, 0.755), (0.840, 0.715), (0.842, 0.640)], 0.215, y, m, 8, 22.5), *acanthus([(0.545, 0.40), (0.575, 0.58), (0.640, 0.715), (0.740, 0.765), (0.800, 0.735), (0.800, 0.690)], 0.13, y, m, 4, 45, foot=0.3, rows=6)]
 ABACUS = lambda y, m: [box(D(1.34), D(0.07), D(1.34), [0, f"{y} + {D(0.80)}", 0], m, MID, round=0.004), box(D(1.36), D(0.19), D(1.36), [0, f"{y} + {D(0.80)}", 0], m, FAR), part("tube", m, MID, [0, f"{y} + {D(0.935)}", 0], points=rows([(-0.1, -0.065), (0.0, -0.065), *[(0.09 * s_(90 * k / 5), -0.065 + 0.075 * (1 - c_(90 * k / 5))) for k in range(1, 6)], (0.105, 0.015), (0.105, 0.065), (-0.1, 0.065)]), path=[[D(a), 0, D(b)] for a, b in ((-0.66, 0.66), (0.66, 0.66), (0.66, -0.66), (-0.66, -0.66), (-0.66, 0.66))]), box(D(1.34), D(0.13), D(1.34), [0, f"{y} + {D(0.87)}", 0], m, MID)]
 
 
@@ -197,11 +202,9 @@ twisted = recipe("column_twisted", "Twisted column", M + "shafts of 6 to 10 diam
      on("form == 1", [skin([[0, f"y0 + {SPAN} * {num(j / 8)}", 0] for j in range(9)], [[D(0.47), D(0.47), D(0.47), 0.42] for j in range(9)], [0, 0, 0], "body", MID, folds=3, twist="min(tu * 360, 2600)", steps=8, around=24)]),
      on("form == 2", [skin([[0, f"y0 + {SPAN} * {num(j / 8)}", 0] for j in range(9)], [[D(0.49 - 0.05 * j / 8)] * 3 + [0.2 if 0 < j < 8 else 0.04] for j in range(9)], [0, 0, 0], "body", MID, folds=8, twist="min(tu * 360, 1500)", steps=8, around=32)]),
      cyl(D(0.44), SPAN, [0, "y0", 0], "body", FAR, D(0.40)),
-     # a vine that climbs in the hollow, its leaves and grapes
-     on("vine && form == 0", [skin([[f"vr * sin(tu * 360 * {num(j / 48)} + va)", f"y0 + {SPAN} * {num(j / 48)}", f"vr * cos(tu * 360 * {num(j / 48)} + va)"] for j in range(49)], [[D(0.02), D(0.02)]] * 49, [0, 0, 0], "gilt", NEAR, steps=1, around=6),
-        skin([[0, 0, 0], [0, D(0.06), D(0.03)], [0, D(0.14), D(0.035)], [0, D(0.21), D(0.0)]], [[D(0.02), D(0.012)], [D(0.085), D(0.014), D(0.01), 0.3], [D(0.07), D(0.014), D(0.01), 0.3], [D(0.01), D(0.01)]], ["(vr + dm * 0.02) * sin(lt)", f"y0 + {SPAN} * (i + 0.5) / n", "(vr + dm * 0.02) * cos(lt)"], "gilt", NEAR, count="nl", let=dict(lt="tu * 360 * (i + 0.5) / n + va"), turn=[0, "lt", "i % 2 == 0 ? 70 : -110"], steps=2, around=8),
-        skin([[0, D(b), 0] for b in (-0.028, -0.016, 0.012, 0.028)], [[D(b)] * 2 for b in (0.008, 0.026, 0.028, 0.008)], ["(vr + dm * (0.03 + 0.012 * (q % 2))) * sin(lt + (q < 3 ? q - 1 : q < 5 ? q - 3.5 : 0) * 4)", f"y0 + {SPAN} * (g + 1) / (nl / 2 + 1) - dm * (q < 3 ? 0 : q < 5 ? 0.045 : 0.09)", "(vr + dm * (0.03 + 0.012 * (q % 2))) * cos(lt + (q < 3 ? q - 1 : q < 5 ? q - 3.5 : 0) * 4)"], "gilt", NEAR, steps=1, around=8, count="6 * floor(nl / 2)", let=dict(g="floor(i / 6)", q="i % 6", lt="tu * 360 * (g + 1) / (nl / 2 + 1) + va + 14"))])],
-    dict(dm="clamp(w, h / 16, h / 4.4)", pd="pedestal == 1 ? min(h * 0.22, dm * 1.7) : 0", y0="pd + dm * 0.6", yc="h - dm * 1.1", tu="max(1, min(8, round((yc - y0) / turn_)))", am="dm * 0.11", vr="dm * 0.36", va="180", nl="max(4, min(60, 2 * round(tu * 4)))"), over="dm * 0.12", **SEEN)
+     # a vine that climbs in the hollow
+     on("vine && form == 0", [ribbon([[[f"(vr + {D(o)}) * sin(tu * 360 * {num(j / 48)} + va) + ({D(q)}) * -vs * cos(tu * 360 * {num(j / 48)} + va)", f"y0 + {SPAN} * {num(j / 48)} + ({D(q)}) * vc", f"(vr + {D(o)}) * cos(tu * 360 * {num(j / 48)} + va) + ({D(q)}) * vs * sin(tu * 360 * {num(j / 48)} + va)"] for j in range(49)] for q, o in ((-0.17, 0.075), (0, 0), (0.17, 0.075))], "gilt", "vine", f"max(1, round({SPAN} / (dm * 1.0)))")])],
+    dict(dm="clamp(w, h / 16, h / 4.4)", pd="pedestal == 1 ? min(h * 0.22, dm * 1.7) : 0", y0="pd + dm * 0.6", yc="h - dm * 1.1", tu="max(1, min(8, round((yc - y0) / turn_)))", am="dm * 0.11", vr="dm * 0.335", va="180", vs=f"sin(atan2({SPAN}, tu * 6.2832 * vr))", vc=f"cos(atan2({SPAN}, tu * 6.2832 * vr))"), over="dm * 0.12", **SEEN)
 
 # ------------------------------------------------------------------ India: turned on a great lathe, or cut in blocks
 def lathe_line(*steps):

@@ -106,6 +106,7 @@ licences += [dict(what="textures/vault_courses_*.jpg, vault_stones_*.jpg, vault_
 licences += [dict(what="textures/washed_marble_*.jpg, weathered_marble_*.jpg, combed_marble_*.jpg, nasrid_*.jpg", source="made by tools/make_columns_textures.py", licence="CC0-1.0", holder="this project")]
 licences += [dict(what="textures/bass_back_*.jpg, bass_belly_*.jpg, cello_back_*.jpg, cello_belly_*.jpg, pit_floor_*.jpg", source="made by tools/make_pit_textures.py", licence="CC0-1.0", holder="this project")]
 licences += [dict(what="textures/spotted_*.jpg, shark_*.jpg, fish_*.jpg, sea_ground_*.jpg, coral_polyp_*.jpg, coral_arm_*.jpg, card_sea*.png, card_bubbles.png, card_shoal.png", source="made by tools/make_sea_textures.py", licence="CC0-1.0", holder="this project")]
+licences += [dict(what="textures/carved_*.png", source="made by tools/carve.py from this project's own drawing", licence="CC0-1.0", holder="this project")]
 licences += [dict(what="textures/card_reef_*.png", source="made by tools/make_reef_cards.py from this project's own bodies", licence="CC0-1.0", holder="this project")]
 licences += [dict(what="textures/card_gilt_*.png", source="made by tools/make_gilt_cards.py from this project's own bodies", licence="CC0-1.0", holder="this project")]
 licences += [dict(what=f"textures/{n}_*.jpg", source=f"https://polyhaven.com/a/{l['asset']}", licence="CC0-1.0", holder=l["is"]["holder"]) for n, l in json.load(open(os.path.join(ROOT, "tools", "scans.json"), encoding="utf8")).items()]
