@@ -1535,6 +1535,22 @@ null,
 {
 "alpha": 0.45
 }
+],
+[
+"undercoat_red",
+"none",
+"#a23c2a",
+"render",
+0.95,
+0,
+"paint",
+[
+"Vermelho antigo",
+"Old red"
+],
+{
+"tile_m": 1.0
+}
 ]
 ]
 }
