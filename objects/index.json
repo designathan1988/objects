@@ -8468,6 +8468,22 @@
    ]
   },
   {
+   "id": "earth_cover",
+   "name": {
+    "pt": "Cobertura de terra para casa enterrada",
+    "en": "Earth cover"
+   },
+   "group": "build.lot_special",
+   "place": "ground",
+   "path": "objects/objects/build/earth_cover.json",
+   "picture": "objects/pictures/earth_cover.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
    "id": "factory_chimney",
    "name": {
     "pt": "Chaminé de fábrica",
@@ -8481,6 +8497,22 @@
     8000,
     2400,
     500
+   ]
+  },
+  {
+   "id": "float_base",
+   "name": {
+    "pt": "Base flutuante",
+    "en": "Floating base"
+   },
+   "group": "build.lot_special",
+   "place": "ground",
+   "path": "objects/objects/build/float_base.json",
+   "picture": "objects/pictures/float_base.png",
+   "most": [
+    24000,
+    6000,
+    900
    ]
   },
   {
@@ -8548,6 +8580,22 @@
    ]
   },
   {
+   "id": "house_stilts",
+   "name": {
+    "pt": "Base sobre palafitas na água",
+    "en": "Base on stilts"
+   },
+   "group": "build.lot_special",
+   "place": "structure",
+   "path": "objects/objects/build/house_stilts.json",
+   "picture": "objects/pictures/house_stilts.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
    "id": "loading_ramp",
    "name": {
     "pt": "Rampa de doca",
@@ -8612,6 +8660,22 @@
    ]
   },
   {
+   "id": "terrace_wall",
+   "name": {
+    "pt": "Terraços de encosta",
+    "en": "Terraced slope"
+   },
+   "group": "build.lot_special",
+   "place": "ground",
+   "path": "objects/objects/build/terrace_wall.json",
+   "picture": "objects/pictures/terrace_wall.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
    "id": "tomb",
    "name": {
     "pt": "Jazigo",
@@ -8641,6 +8705,22 @@
     8000,
     2400,
     500
+   ]
+  },
+  {
+   "id": "treehouse_base",
+   "name": {
+    "pt": "Plataforma em árvore",
+    "en": "Treehouse platform"
+   },
+   "group": "build.lot_special",
+   "place": "ground",
+   "path": "objects/objects/build/treehouse_base.json",
+   "picture": "objects/pictures/treehouse_base.png",
+   "most": [
+    24000,
+    6000,
+    900
    ]
   },
   {
@@ -15039,6 +15119,22 @@
    ]
   },
   {
+   "id": "kerb",
+   "name": {
+    "pt": "Meio-fio com curva e rampa",
+    "en": "Kerb"
+   },
+   "group": "city.street",
+   "place": "run",
+   "path": "objects/objects/city/kerb.json",
+   "picture": "objects/pictures/kerb.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
    "id": "kiosk",
    "name": {
     "pt": "Quiosque",
@@ -15212,6 +15308,38 @@
     12000,
     3500,
     700
+   ]
+  },
+  {
+   "id": "road_mark",
+   "name": {
+    "pt": "Faixas e marcas de rua",
+    "en": "Road markings"
+   },
+   "group": "city.street",
+   "place": "run",
+   "path": "objects/objects/city/road_mark.json",
+   "picture": "objects/pictures/road_mark.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
+   "id": "roundabout",
+   "name": {
+    "pt": "Rotatória",
+    "en": "Roundabout"
+   },
+   "group": "city.street",
+   "place": "ground",
+   "path": "objects/objects/city/roundabout.json",
+   "picture": "objects/pictures/roundabout.png",
+   "most": [
+    24000,
+    6000,
+    900
    ]
   },
   {

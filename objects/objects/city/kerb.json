@@ -1,0 +1,54 @@
+{
+ "id": "kerb",
+ "name": {"pt": "Meio-fio com curva e rampa", "en": "Kerb"},
+ "group": "city.street",
+ "place": "run",
+ "source": "Usual sizes: precast kerb 1.00 m long, 12 to 15 cm wide at the top and 30 cm high, 10 to 15 cm above the road; granite kerb 10 to 20 cm wide; gutter of 30 to 45 cm; dropped kerb 1.20 m wide or more for wheelchairs with side slopes of 1:12 to 1:10 (ABNT NBR 9050), 3 m for vehicles",
+ "box": ["len", "h", "wide"],
+ "below": 0.15,
+ "fixed": "y",
+ "over": "0.40 + (drop && ramp ? run_ + wide : 0)",
+ "loose": true,
+ "params": [
+  {"id": "h", "name": {"pt": "Altura sobre a pista", "en": "Height above the road"}, "type": "length", "unit": "m", "min": 0.05, "max": 0.4, "step": 0.001, "default": 0.15, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "wide", "name": {"pt": "Largura do topo", "en": "Width of the top"}, "type": "length", "unit": "m", "min": 0.08, "max": 0.4, "step": 0.005, "default": 0.13},
+  {"id": "form", "name": {"pt": "Tipo", "en": "Kind"}, "type": "choice", "default": "upright", "options": [{"id": "upright", "name": {"pt": "Reto", "en": "Upright"}}, {"id": "slanted", "name": {"pt": "Chanfrado, transponível", "en": "Slanted, one may drive over it"}}, {"id": "gutter", "name": {"pt": "Com sarjeta", "en": "With a gutter"}}]},
+  {"id": "drop", "name": {"pt": "Rebaixado", "en": "Dropped"}, "type": "switch", "default": false},
+  {"id": "gap", "name": {"pt": "Largura do rebaixo", "en": "Width of the drop"}, "type": "length", "unit": "m", "min": 0.8, "max": 8, "step": 0.01, "default": 1.5, "when": "drop"},
+  {"id": "ramp", "name": {"pt": "Rampa com piso tátil", "en": "Ramp with tactile paving"}, "type": "switch", "default": true, "when": "drop"},
+  {"id": "mark", "name": {"pt": "Pintura", "en": "Paint"}, "type": "choice", "default": "none", "options": [{"id": "none", "name": {"pt": "Sem pintura", "en": "None"}}, {"id": "white", "name": {"pt": "Branca", "en": "White"}}, {"id": "yellow", "name": {"pt": "Amarela, proibido parar", "en": "Yellow, no stopping"}}, {"id": "bands", "name": {"pt": "Faixas pretas e amarelas", "en": "Black and yellow bands"}}]},
+  {"id": "stone", "name": {"pt": "Material", "en": "Material"}, "type": "material", "kinds": ["stone", "concrete"], "default": "kerb"}
+ ],
+ "let": [
+  {"id": "low", "is": "min(0.015, h * 0.3)"},
+  {"id": "slope_", "is": "clamp(h * 6, 0.3, 1.2)"},
+  {"id": "run_", "is": "clamp(h * 12, 0.5, 2.4)"},
+  {"id": "kx", "is": "min(70, round((gap - 0.10) / 0.09))"},
+  {"id": "nu_", "is": "max(1, ceil(len / (drop ? 0.5 : 1)))"}
+ ],
+ "parts": [
+  {"shape": "prism", "let": [{"id": "xa", "is": "-len / 2 + len / nu_ * i"}, {"id": "xb", "is": "xa + len / nu_"}, {"id": "ja", "is": "0.004"}, {"id": "ha", "is": "(drop ? lerp(h, low, clamp((gap / 2 + slope_ - abs((xa))) / slope_, 0, 1)) : h)"}, {"id": "hb", "is": "(drop ? lerp(h, low, clamp((gap / 2 + slope_ - abs((xb))) / slope_, 0, 1)) : h)"}], "size": ["wide"], "points": [["xa + ja", -0.15], ["xb - ja", -0.15], ["xb - ja", "hb"], ["xa + ja", "ha"]], "at": [0, 0, "0 - wide / 2"], "count": "nu_", "round": "min(0.014, wide * 0.12)", "material": "stone", "levels": [0, 1]},
+  {"shape": "prism", "let": [{"id": "xa", "is": "-len / 2 + len / nu_ * i"}, {"id": "xb", "is": "xa + len / nu_"}, {"id": "ja", "is": "0.004"}, {"id": "ha", "is": "(drop ? lerp(h, low, clamp((gap / 2 + slope_ - abs((xa))) / slope_, 0, 1)) : h)"}, {"id": "hb", "is": "(drop ? lerp(h, low, clamp((gap / 2 + slope_ - abs((xb))) / slope_, 0, 1)) : h)"}], "size": ["wide * 0.9"], "points": [["xa + ja", -0.02], ["xb - ja", -0.02], ["xb - ja", "hb * 0.34"], ["xa + ja", "ha * 0.34"]], "at": [0, 0, "wide * 0.45"], "count": "nu_", "round": "0.012", "material": "stone", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "sheet", "let": [{"id": "xa", "is": "-len / 2 + len / nu_ * i"}, {"id": "xb", "is": "xa + len / nu_"}, {"id": "ja", "is": "0.004"}, {"id": "ha", "is": "(drop ? lerp(h, low, clamp((gap / 2 + slope_ - abs((xa))) / slope_, 0, 1)) : h)"}, {"id": "hb", "is": "(drop ? lerp(h, low, clamp((gap / 2 + slope_ - abs((xb))) / slope_, 0, 1)) : h)"}], "size": [0.02], "points": [["xa + ja", "ha - 0.012", "-0.004"], ["xa + ja", "ha * 0.34 - 0.006", "wide * 0.86"], ["xb - ja", "hb * 0.34 - 0.006", "wide * 0.86"], ["xb - ja", "hb - 0.012", "-0.004"]], "at": [0, 0, 0], "flat": true, "count": "nu_", "material": "stone", "levels": [0, 1], "when": "form == 1"},
+  {"shape": "prism", "size": ["len / nu_ - 0.008"], "points": [["0 - 0.34", -0.12], ["0", -0.12], ["0", 0.003, 0.004], ["-0.17", 0.004], ["-0.34", 0.022, 0.006]], "at": ["-len / 2 + len / nu_ * (i + 0.5)", 0, 0], "count": "nu_", "turn": [0, 90, 0], "material": "stone", "levels": [0, 1], "when": "form == 2"},
+  {"shape": "box", "size": ["len", "h + 0.15", "wide"], "at": [0, -0.15, "0 - wide / 2"], "hide": ["bottom"], "when": "!drop", "material": "stone", "levels": [2, 2]},
+  {"shape": "box", "size": ["(len - gap) / 2 - slope_", "h + 0.15", "wide"], "at": ["(i % 2 == 0 ? -1 : 1) * (len + gap + 2 * slope_) / 4", -0.15, "0 - wide / 2"], "count": "drop ? 2 : 0", "hide": ["bottom"], "when": "len > gap + 2 * slope_ + 0.1", "material": "stone", "levels": [2, 2]},
+  {"shape": "box", "size": ["min(len, gap + 2 * slope_)", "low + 0.15", "wide"], "at": [0, -0.15, "0 - wide / 2"], "when": "drop", "hide": ["bottom"], "material": "stone", "levels": [2, 2]},
+  {"shape": "prism", "let": [{"id": "xa", "is": "-len / 2 + len / nu_ * i"}, {"id": "xb", "is": "xa + len / nu_"}, {"id": "ja", "is": "0.004"}, {"id": "ha", "is": "(drop ? lerp(h, low, clamp((gap / 2 + slope_ - abs((xa))) / slope_, 0, 1)) : h)"}, {"id": "hb", "is": "(drop ? lerp(h, low, clamp((gap / 2 + slope_ - abs((xb))) / slope_, 0, 1)) : h)"}], "size": [0.004], "points": [["xa + 0.012", "0.02"], ["xb - 0.012", "0.02"], ["xb - 0.012", "hb - 0.012"], ["xa + 0.012", "ha - 0.012"]], "at": [0, 0, "0.0015"], "count": "mark > 0 && form != 1 ? nu_ : 0", "pick": "mark == 1 ? 0 : mark == 2 ? 1 : i % 2 == 0 ? 1 : 2", "when": "ha > 0.05 && hb > 0.05", "material": ["road_paint", "safety_yellow", "rubber"], "levels": [0, 0]},
+  {"shape": "sheet", "let": [{"id": "xa", "is": "-len / 2 + len / nu_ * i"}, {"id": "xb", "is": "xa + len / nu_"}, {"id": "ja", "is": "0.004"}, {"id": "ha", "is": "(drop ? lerp(h, low, clamp((gap / 2 + slope_ - abs((xa))) / slope_, 0, 1)) : h)"}, {"id": "hb", "is": "(drop ? lerp(h, low, clamp((gap / 2 + slope_ - abs((xb))) / slope_, 0, 1)) : h)"}], "size": [0.003], "points": [["xa + 0.012", "ha + 0.001", "0 - wide + 0.012"], ["xa + 0.012", "ha + 0.001", "-0.012"], ["xb - 0.012", "hb + 0.001", "-0.012"], ["xb - 0.012", "hb + 0.001", "0 - wide + 0.012"]], "at": [0, 0, 0], "flat": true, "count": "mark > 0 ? nu_ : 0", "pick": "mark == 1 ? 0 : mark == 2 ? 1 : i % 2 == 0 ? 1 : 2", "material": ["road_paint", "safety_yellow", "rubber"], "levels": [0, 0]},
+  {"shape": "sheet", "size": [0.06], "points": [["-gap / 2", "h", "0 - wide - run_"], ["-gap / 2", "low", "0 - wide"], ["gap / 2", "low", "0 - wide"], ["gap / 2", "h", "0 - wide - run_"]], "at": [0, -0.03, 0], "flat": true, "material": "paving", "levels": [0, 2], "when": "drop && ramp"},
+  {"shape": "sheet", "size": [0.06], "points": [["1 * (gap / 2 + slope_)", "h", "0 - wide"], ["1 * gap / 2", "h", "0 - wide - run_"], ["1 * gap / 2", "low", "0 - wide"], ["1 * gap / 2", "low", "0 - wide"]], "at": [0, -0.03, 0], "flat": true, "material": "paving", "levels": [0, 2], "when": "drop && ramp"},
+  {"shape": "sheet", "size": [0.06], "points": [["-1 * gap / 2", "low", "0 - wide"], ["-1 * gap / 2", "low", "0 - wide"], ["-1 * gap / 2", "h", "0 - wide - run_"], ["-1 * (gap / 2 + slope_)", "h", "0 - wide"]], "at": [0, -0.03, 0], "flat": true, "material": "paving", "levels": [0, 2], "when": "drop && ramp"},
+  {"shape": "sheet", "size": [0.006], "points": [["0.03 - gap / 2", "lerp(low, h, 0.40 / run_)", "0 - wide - 0.40"], ["0.03 - gap / 2", "lerp(low, h, 0.05 / run_)", "0 - wide - 0.05"], ["gap / 2 - 0.03", "lerp(low, h, 0.05 / run_)", "0 - wide - 0.05"], ["gap / 2 - 0.03", "lerp(low, h, 0.40 / run_)", "0 - wide - 0.40"]], "at": [0, 0.004, 0], "flat": true, "material": "tactile_yellow", "levels": [0, 1], "when": "drop && ramp"},
+  {"shape": "cyl", "size": [0.0125, 0.005, 0.009], "at": ["(gap - 0.10) * (((i % kx) + 0.5) / kx - 0.5)", "lerp(low, h, (0.09 + 0.09 * floor(i / kx)) / run_) + 0.0085", "0 - wide - 0.09 - 0.09 * floor(i / kx)"], "count": "4 * kx", "steps": 6, "material": "tactile_yellow", "levels": [0, 0], "when": "drop && ramp"}
+ ],
+ "corner": [
+  {"shape": "cyl", "size": ["wide * 0.98", "h + 0.15", "wide * 0.98"], "at": [0, -0.15, 0], "when": "abs(turn) > 4", "round": 0.012, "material": "stone", "levels": [0, 2]}
+ ],
+ "end": [
+  {"shape": "box", "size": [0.02, "h + 0.14", "wide - 0.004"], "at": [-0.008, -0.15, "0 - wide / 2"], "material": "stone", "levels": [0, 1]}
+ ],
+ "facts": [
+  {"id": "units", "name": {"pt": "Peças no trecho", "en": "Units in the run"}, "is": "nu_", "unit": "count"}
+ ]
+}

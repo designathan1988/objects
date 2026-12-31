@@ -1,0 +1,58 @@
+{
+ "id": "house_stilts",
+ "name": {"pt": "Base sobre palafitas na água", "en": "Base on stilts"},
+ "group": "build.lot_special",
+ "place": "structure",
+ "source": "Usual sizes: platform 60 cm to 4 m above the ground or the high water, timber piles of 20 to 30 cm every 2 to 3 m, beams of 15 x 30 cm, joists every 40 to 60 cm, boards of 14 cm with gaps of 5 mm, cross braces where the piles stand higher than 1.50 m",
+ "box": ["w", "h", "d"],
+ "below": 0.5,
+ "over": "0.05 + (ladder ? 0.70 : 0)",
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 2, "max": 20, "step": 0.001, "default": 7, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 2, "max": 20, "step": 0.001, "default": 5, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura do piso", "en": "Height of the floor"}, "type": "length", "unit": "m", "min": 0.6, "max": 6, "step": 0.001, "default": 2.2, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "span", "name": {"pt": "Distância entre estacas", "en": "Distance between piles"}, "type": "length", "unit": "m", "min": 1.4, "max": 4, "step": 0.01, "default": 2.4},
+  {"id": "pile", "name": {"pt": "Estacas", "en": "Piles"}, "type": "choice", "default": "log", "options": [{"id": "log", "name": {"pt": "Toras de madeira", "en": "Timber logs"}}, {"id": "concrete", "name": {"pt": "Concreto", "en": "Concrete"}}, {"id": "steel", "name": {"pt": "Aço", "en": "Steel"}}]},
+  {"id": "over_", "name": {"pt": "Balanço do piso", "en": "Overhang"}, "type": "length", "unit": "m", "min": 0.15, "max": 1.2, "step": 0.01, "default": 0.5},
+  {"id": "brace", "name": {"pt": "Travamento em X", "en": "Cross braces"}, "type": "switch", "default": true},
+  {"id": "ladder", "name": {"pt": "Escada", "en": "Ladder"}, "type": "switch", "default": true},
+  {"id": "tide", "name": {"pt": "Marca da água nas estacas", "en": "Tide mark on the piles"}, "type": "ratio", "unit": "ratio", "min": 0, "max": 1, "step": 0.05, "default": 0.4},
+  {"id": "deck", "name": {"pt": "Piso", "en": "Deck"}, "type": "material", "kinds": ["wood"], "default": "planks_grey"},
+  {"id": "beam", "name": {"pt": "Vigas", "en": "Beams"}, "type": "material", "kinds": ["wood", "bark", "metal"], "default": "weathered"}
+ ],
+ "let": [
+  {"id": "deep_", "is": "0.5"},
+  {"id": "nx", "is": "max(2, ceil((w - 2 * over_) / span) + 1)"},
+  {"id": "nz", "is": "max(2, ceil((d - 2 * over_) / span) + 1)"},
+  {"id": "nj", "is": "max(3, min(40, round(w / 0.5) + 1))"},
+  {"id": "nb", "is": "max(4, min(110, round(d / 0.145)))"},
+  {"id": "nr", "is": "max(2, round((h - 0.1) / 0.29) + 1)"}
+ ],
+ "parts": [
+  {"shape": "cyl", "let": [{"id": "gx", "is": "i % nx"}, {"id": "gz", "is": "floor(i / nx)"}, {"id": "px", "is": "-w / 2 + over_ + (w - 2 * over_) * gx / (nx - 1)"}, {"id": "pz", "is": "-d / 2 + over_ + (d - 2 * over_) * gz / (nz - 1)"}], "size": ["0.12 + 0.02 * rand(i)", "h - 0.40 + deep_", "0.11 + 0.015 * rand(i)"], "at": ["px", "0 - deep_", "pz"], "count": "nx * nz", "grain": "y", "steps": 10, "material": "beam", "levels": [0, 2], "when": "pile == 0"},
+  {"shape": "cyl", "let": [{"id": "gx", "is": "i % nx"}, {"id": "gz", "is": "floor(i / nx)"}, {"id": "px", "is": "-w / 2 + over_ + (w - 2 * over_) * gx / (nx - 1)"}, {"id": "pz", "is": "-d / 2 + over_ + (d - 2 * over_) * gz / (nz - 1)"}], "size": [0.146, "0.05 + tide * h * 0.5", 0.142], "at": ["px", 0, "pz"], "count": "tide > 0.02 ? nx * nz : 0", "steps": 10, "material": "bark_dark", "levels": [0, 1], "when": "pile == 0"},
+  {"shape": "box", "let": [{"id": "gx", "is": "i % nx"}, {"id": "gz", "is": "floor(i / nx)"}, {"id": "px", "is": "-w / 2 + over_ + (w - 2 * over_) * gx / (nx - 1)"}, {"id": "pz", "is": "-d / 2 + over_ + (d - 2 * over_) * gz / (nz - 1)"}], "size": [0.26, "h - 0.40 + deep_", 0.26], "at": ["px", "0 - deep_", "pz"], "count": "nx * nz", "round": 0.012, "joined": true, "material": "concrete_fair", "levels": [0, 2], "when": "pile == 1"},
+  {"shape": "box", "let": [{"id": "gx", "is": "i % nx"}, {"id": "gz", "is": "floor(i / nx)"}, {"id": "px", "is": "-w / 2 + over_ + (w - 2 * over_) * gx / (nx - 1)"}, {"id": "pz", "is": "-d / 2 + over_ + (d - 2 * over_) * gz / (nz - 1)"}], "size": [0.27, "0.05 + tide * h * 0.5", 0.27], "at": ["px", 0, "pz"], "count": "tide > 0.02 ? nx * nz : 0", "round": 0.012, "joined": true, "material": "castle_wet", "levels": [0, 1], "when": "pile == 1"},
+  {"shape": "cyl", "let": [{"id": "gx", "is": "i % nx"}, {"id": "gz", "is": "floor(i / nx)"}, {"id": "px", "is": "-w / 2 + over_ + (w - 2 * over_) * gx / (nx - 1)"}, {"id": "pz", "is": "-d / 2 + over_ + (d - 2 * over_) * gz / (nz - 1)"}], "size": [0.09, "h - 0.40 + deep_", 0.09], "at": ["px", "0 - deep_", "pz"], "count": "nx * nz", "material": "galvanised", "levels": [0, 2], "when": "pile == 2"},
+  {"shape": "cyl", "let": [{"id": "gx", "is": "i % nx"}, {"id": "gz", "is": "floor(i / nx)"}, {"id": "px", "is": "-w / 2 + over_ + (w - 2 * over_) * gx / (nx - 1)"}, {"id": "pz", "is": "-d / 2 + over_ + (d - 2 * over_) * gz / (nz - 1)"}], "size": [0.17, 0.014, 0.17], "at": ["px", "h - 0.414", "pz"], "count": "nx * nz", "material": "galvanised", "levels": [0, 1], "when": "pile == 2"},
+  {"shape": "cyl", "let": [{"id": "gx", "is": "i % nx"}, {"id": "gz", "is": "floor(i / nx)"}, {"id": "px", "is": "-w / 2 + over_ + (w - 2 * over_) * gx / (nx - 1)"}, {"id": "pz", "is": "-d / 2 + over_ + (d - 2 * over_) * gz / (nz - 1)"}], "size": [0.094, "0.05 + tide * h * 0.5", 0.094], "at": ["px", 0, "pz"], "count": "tide > 0.02 ? nx * nz : 0", "material": "tide_rust", "levels": [0, 1], "when": "pile == 2"},
+  {"shape": "box", "size": ["w - 0.06", 0.22, 0.09], "at": [0, "h - 0.40", "-d / 2 + over_ + (d - 2 * over_) * floor(i / 2) / (nz - 1) + (i % 2 == 0 ? -1 : 1) * 0.10"], "count": "2 * nz", "round": 0.006, "grain": "x", "material": "beam", "levels": [0, 2]},
+  {"shape": "box", "size": [0.07, 0.15, "d - 0.05"], "at": ["-w / 2 + 0.045 + (w - 0.09) * i / (nj - 1)", "h - 0.181", 0], "count": "nj", "round": 0.005, "grain": "z", "material": "beam", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.03, "d / nb - 0.006"], "at": [0, "h - 0.03", "-d / 2 + d / nb * (i + 0.5)"], "count": "nb", "round": 0.004, "grain": "x", "joined": true, "material": "deck", "levels": [0, 1]},
+  {"shape": "box", "size": ["w", 0.18, "d"], "at": [0, "h - 0.18", 0], "hide": ["bottom"], "material": "deck", "levels": [2, 2]},
+  {"shape": "box", "size": ["w + 0.03", 0.2, 0.028], "at": [0, "h - 0.205", "(i % 2 == 0 ? -1 : 1) * (d / 2 + 0.014)"], "count": 2, "round": 0.004, "grain": "x", "material": "beam", "levels": [0, 1]},
+  {"shape": "box", "size": [0.028, 0.2, "d"], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 + 0.0135)", "h - 0.2045", 0], "count": 2, "round": 0.004, "grain": "z", "material": "beam", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "xa_", "is": "-w / 2 + over_ + (w - 2 * over_) * (i % (nx - 1)) / (nx - 1)"}, {"id": "xb_", "is": "xa_ + (w - 2 * over_) / (nx - 1)"}], "path": [["xa_", "0.25", 0], ["xb_", "h - 0.55", 0]], "at": [0, 0, "-d / 2 + over_ + (d - 2 * over_) * floor(i / (nx - 1)) / (nz - 1) + 0.05"], "radius": 0.035, "section": "square", "count": "(nx - 1) * nz", "when": "((i % (nx - 1)) % 2 == 0) && (brace && h > 1.4)", "material": "beam", "levels": [0, 1]},
+  {"shape": "tube", "let": [{"id": "xa_", "is": "-w / 2 + over_ + (w - 2 * over_) * (i % (nx - 1)) / (nx - 1)"}, {"id": "xb_", "is": "xa_ + (w - 2 * over_) / (nx - 1)"}], "path": [["xa_", "h - 0.55", 0], ["xb_", "0.25", 0]], "at": [0, 0, "-d / 2 + over_ + (d - 2 * over_) * floor(i / (nx - 1)) / (nz - 1) + -0.05"], "radius": 0.035, "section": "square", "count": "(nx - 1) * nz", "when": "((i % (nx - 1)) % 2 == 0) && (brace && h > 1.4)", "material": "beam", "levels": [0, 1]},
+  {"shape": "box", "size": [0.05, "h + 0.7", 0.09], "at": ["-w * 0.25 + (i % 2 == 0 ? -1 : 1) * 0.24", "-0.1", "d / 2 + 0.10"], "count": 2, "round": 0.005, "grain": "y", "material": "beam", "levels": [0, 2], "when": "ladder"},
+  {"shape": "cyl", "size": [0.018, 0.44, 0.018], "at": ["-w * 0.25 + 0.22", "0.10 + (h - 0.12) * i / (nr - 1)", "d / 2 + 0.10"], "count": "nr", "turn": [0, 0, 90], "material": "beam", "levels": [0, 1], "when": "ladder"}
+ ],
+ "anchors": [
+  {"id": "house", "kind": "surface", "at": [0, "h", 0], "face": 0}
+ ],
+ "facts": [
+  {"id": "area", "name": {"pt": "Área do piso", "en": "Floor area"}, "is": "w * d", "unit": "m2"},
+  {"id": "piles", "name": {"pt": "Estacas", "en": "Piles"}, "is": "nx * nz", "unit": "count"}
+ ]
+}
