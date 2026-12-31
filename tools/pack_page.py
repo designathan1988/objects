@@ -1,7 +1,9 @@
 """Gathers what the studio page loads into dist/page, with its index at the root, ready for any plain web host.
-Recipes go in some files for each kind and the pictures of the list on one sheet for each group; only the textures some recipe can use go along.
+Recipes go in some files for each kind and the pictures of the list on one sheet for each group; only the textures some recipe can use go along, in bundles.
 Usage: python tools/pack_page.py"""
-import json, os, shutil
+import io, json, os, shutil
+from concurrent.futures import ProcessPoolExecutor
+
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -46,12 +48,40 @@ for kind, bins in bundles.items():
                 o["path"] = f"objects/recipes/{kind}_{k}.json#{o['id']}"
 json.dump(index, open(out("objects/index.json"), "w", encoding="utf8"), ensure_ascii=False, indent=0)
 
-book = open(at("objects/materials.json"), encoding="utf8").read()
-for name in sorted(os.listdir(at("objects/textures"))):
-    if name[5:-4] in cards if name.startswith("card_") else f"textures/{name}" in book:
-        shutil.copy(at("objects/textures", name), out("objects/textures", name))
-        if name.endswith(".jpg") and os.path.getsize(out("objects/textures", name)) > 250_000:  # over a network, half the weight for a loss nobody sees
-            Image.open(at("objects/textures", name)).save(out("objects/textures", name), quality=80, optimize=True, progressive=False)
+# the pictures: lighter ones than the game's, for a network, and many to a bundle; what belongs together (the colour, the relief and the shade of one material) lies side by side
+book, carved, places, bundle, room = open(at("objects/materials.json"), encoding="utf8").read(), {c.replace("~", "") for c in cards if c.startswith("carved_")}, {}, bytearray(), 1_600_000
+
+
+def light(name):
+    """One picture as WebP."""
+    im, out_ = Image.open(at("objects/textures", name)), io.BytesIO()
+    relief = name.endswith("_normal.jpg") or name.startswith("carved_")
+    if name.endswith("_orm.jpg") and im.width > 512:
+        im = im.resize((im.width // 2, im.height // 2), Image.LANCZOS)
+    im.save(out_, "WEBP", quality=90 if relief else 82, method=4, alpha_quality=100, exact=True)
+    return name, out_.getvalue()
+
+
+def close():
+    global bundle
+    if bundle:
+        open(out("objects", "textures", f"{number:03d}.bin"), "wb").write(bundle)
+        bundle = bytearray()
+
+
+used = [n for n in sorted(os.listdir(at("objects/textures"))) if (n[5:-4] in cards if n.startswith("card_") else n[:-4] in carved if n.startswith("carved_") else n == "chance.png" or f"textures/{n}" in book)]
+number = 0
+with ProcessPoolExecutor(4) as pool:
+    for name, data in pool.map(light, used, chunksize=8):
+        if len(bundle) + len(data) > room and not name.endswith(("_normal.jpg", "_orm.jpg")):
+            close()
+            number += 1
+        places[f"textures/{name}"] = [f"textures/{number:03d}.bin", len(bundle), len(data), "image/webp"]
+        bundle += data
+close()
+page = open(out("index.html"), encoding="utf8").read()
+assert "<script" in page
+open(out("index.html"), "w", encoding="utf8").write(page.replace("<script", f"<script>globalThis.TEXTURES = {json.dumps(places, separators=(',', ':'))}</script>\n<script", 1))
 files = [os.path.join(p, f) for p, _, fs in os.walk(OUT) for f in fs]
 print(len(files), "files,", round(sum(os.path.getsize(f) for f in files) / 1e6, 1), "MB in dist/page")
 assert len(files) <= 512, "more files than the host takes in one page"

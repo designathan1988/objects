@@ -124,7 +124,7 @@ planter = recipe("planter", "Planter", M + "from 40 cm to 2 m by 40 to 60 cm hig
            ["(form == 1 ? rr * sin(ang) : 2 * rand(b * 5 + 71) - 1) * max(0, iw / 2 - 0.05 - tall * 0.12)", "h - 0.05", "(form == 1 ? rr * cos(ang) : 2 * rand(b * 5 + 72) - 1) * max(0, il / 2 - 0.05 - tall * 0.12)"], ["-4 - 14 * rand(i * 5 + 3)", "i * 120 + 50 * rand(b * 5 + 73)", 0], ALL)],
     dict(tk="form == 2 ? 0.048 : 0.05", dp="form == 1 ? w : d", iw="form == 1 ? w * 0.92 - 2 * tk : w - 2 * tk", il="form == 1 ? iw : d - 2 * tk", apart="max(0.46, sqrt(iw * il / 11))", nx="form == 1 ? 1 : max(1, round(iw / apart))", nz="form == 1 ? 1 : max(1, round(il / apart))", bushes="form == 1 ? (w < 1.1 ? 1 : min(9, 1 + round(w * w * 1.2))) : nx * nz",
          bw="form == 1 ? (bushes == 1 ? iw : iw * 0.52) : iw / nx * 1.3", bl="form == 1 ? bw : il / nz * 1.3", leaves="floor(min(56, 238 / bushes))", blooms="min(96, round(iw * il * 60 + 12))", blades="3 * min(130, round(iw * il * 26 + 4))", rows="max(2, round((h - 0.07) / 0.12))", bh="(h - 0.07) / rows"),
-    over="max(0.38, plant == 2 ? tall * 0.36 : 0)", loose=True, anchors=[anchor("edge", "hand", [0, "h", "dp / 2 + 0.1"], 180)], facts=[fact("soil", "Terra", "Soil", "iw * il * (h - 0.1) * 1000", "count")])
+    over="max(0.38, plant == 2 ? tall * 0.36 : 0) + 0.06", loose=True, anchors=[anchor("edge", "hand", [0, "h", "dp / 2 + 0.1"], 180)], facts=[fact("soil", "Terra", "Soil", "iw * il * (h - 0.1) * 1000", "count")])
 
 # ------------------------------------------------------------------ doghouse
 board = dict(lo="i < rows ? y0 + i * rise_ : he + (i - rows) * peak_", hi="lo + (i < rows ? rise_ : peak_) - 0.003", whole="lo >= sp + r ? 1 : 0")

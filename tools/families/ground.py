@@ -120,9 +120,9 @@ def grown(picture, m, many, own, each, long, up, levels, seed=0, sharp="0.24", w
 
 
 # ------------------------------------------------------------------ a heap
-def heap(rows, N, m, lv, own=None, many="1", wob=0.1, jag="0.05", furrow="0", when=None, joined=True, pick=None, thick=0.003):
+def heap(rows, N, m, lv, own=None, many="1", wob=0.1, jag="0.05", furrow="0", when=None, joined=True, pick=None, thick=0.003, span=None):
     """A pile: one smooth surface from its foot to its top. `rows`: (how far out, how high), from the outermost to the middle, which must be (0, 1).
-    `own`: ox, oz (and oy) its middle, sx_, sz_, sy_ its sizes, sd its number; `wob` how far its outline wanders, `jag` how rough it is, `furrow` how deep the rain has cut it from top to foot."""
+    `own`: ox, oz (and oy) its middle, sx_, sz_, sy_ its sizes, sd its number; `wob` how far its outline wanders, `jag` how rough it is, `furrow` how deep the rain has cut it from top to foot; `span`: over what share of the round it goes (a formula), for a sheet that covers a part of it."""
     own = own or dict(ox="0", oz="0", sx_="w / 2", sz_="d / 2", sy_="h", sd="0")
     chance = lambda c, j: (math.sin(c * 12.9898 + j * 78.233 + N * 3.71) * 43758.5453) % 1
     let = dict(k="i", **own, wo_=str(wob), ja_=str(jag), fu_=str(furrow), ca_="cos(360 * rand(sd + 901))", sa_="sin(360 * rand(sd + 901))", cb_="cos(360 * rand(sd + 902))", sb_="sin(360 * rand(sd + 902))")
@@ -134,6 +134,12 @@ def heap(rows, N, m, lv, own=None, many="1", wob=0.1, jag="0.05", furrow="0", wh
             grow = f"{t:.4g}*(1+wo_*({math.sin(2 * z) / 2:.3f}*ca_+{math.cos(2 * z) / 2:.3f}*sa_+{math.sin(3 * z) / 2:.3f}*cb_+{math.cos(3 * z) / 2:.3f}*sb_-0.5)+ja_*{chance(q, j) - 0.5:.3f}+fu_*{chance(q, 77) - 0.5:.3f})"
             grow = grow.replace("+-", "-").replace("(-", "(0-")
             up = f"sy_*({y}" + (f"+ja_*{min(y, 0.6, 1.6 * (1 - y)) * (chance(q, j + 31) - 0.5):.3f})".replace("+ja_*-", "-ja_*") if 0 < y < 1 else ")")
+            if span:
+                a = f"({360 * c / N:.4g}*({span}))"
+                swing = f"(0.5*(sin(2*{a}+360*rand(sd+901))+sin(3*{a}+360*rand(sd+902))-1))"
+                grow = f"{t:.4g}*(1+wo_*{swing}+ja_*({chance(q, j) - 0.5:.3f}))".replace("(-", "(0-")
+                points.append([f"sx_*sin({a})*{grow}", up.replace("(-", "(0-"), f"sz_*cos({a})*{grow}"])
+                continue
             points.append([f"sx_*{math.sin(z):.4f}*{grow}" if abs(math.sin(z)) > 1e-9 else 0, up.replace("(-", "(0-"), f"sz_*{math.cos(z):.4f}*{grow}" if abs(math.cos(z)) > 1e-9 else 0])
     points = [[(f"0-{q[1:]}" if isinstance(q, str) and q.startswith("-") else q).replace("*-", "*(0-1)*") if isinstance(q, str) else q for q in p] for p in points]
     return [shell(N + 1, points, thick, ["ox", own.get("oy", 0), "oz"], m, lv, steps=1, let=let, count=many, joined=joined or None, when=when, pick=pick, hide="back left right top bottom")]
