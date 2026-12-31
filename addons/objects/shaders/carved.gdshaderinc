@@ -2,6 +2,7 @@
 // It covers its part once, by the part's own places in the picture; the stone, wood or metal is laid on it by where it stands.
 #ifdef CARVED
 uniform sampler2D carve_map : hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
+uniform float cut_from = 0.5; // 0.82: only what stands proud of the ground
 #endif
 varying vec3 stands;
 

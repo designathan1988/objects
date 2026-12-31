@@ -73,7 +73,7 @@ class Field:
         for size, share in ((0.012, 0.30), (0.03, 0.40), (0.07, 0.30)):
             r = size * max(s.wide, s.high) * s.k
             open_ += share * np.clip((gaussian_filter(z, r, mode=mode) - z) * s.k / r * 1.15 * hollow, 0, 1)
-        out = np.stack([nx / l * 0.5 + 0.5, ny / l * 0.5 + 0.5, 1 - 0.92 * np.clip(open_, 0, 1), (solid if ground is None else np.ones_like(solid)).astype(float)], -1)
+        out = np.stack([nx / l * 0.5 + 0.5, ny / l * 0.5 + 0.5, 1 - 0.92 * np.clip(open_, 0, 1), np.where(solid & (s.z > (ground if ground is not None else NONE) + 0.012), 1.0, 0.0 if ground is None else 0.62)], -1)  # what stands proud can be drawn alone
         im = Image.fromarray((np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8), "RGBA").resize((s.w // 2, s.h // 2), Image.LANCZOS)
         im.save(os.path.join(OUT, f"carved_{name}.png"), optimize=True)
         print(name, im.size, os.path.getsize(os.path.join(OUT, f"carved_{name}.png")) // 1024, "kB")
@@ -490,5 +490,9 @@ def wreath():
 
 ALL = dict(acanthus=acanthus, egg_dart=egg_dart, beads=beads, volute=volute, rosette=rosette, vine=vine, anthemion=anthemion, guilloche=guilloche, lotus=lotus, interlace=interlace, hieroglyphs=hieroglyphs, garlands=garlands, gadroons=gadroons, papyrus=papyrus, palmette=palmette, wreath=wreath)
 if __name__ == "__main__":
+    sys.modules["carve"] = sys.modules["__main__"]
+    from carve_world import MORE
+
+    ALL.update(MORE)
     for name in sys.argv[1:] or ALL:
         ALL[name]()

@@ -61,7 +61,7 @@ void fragment() {
 	uv = stone_at(stands, normalize(looks)) / tile_m;
 	wear.r *= mix(0.25, 1.0, cut.b);
 	ALPHA = cut.a;
-	ALPHA_SCISSOR_THRESHOLD = 0.5;
+	ALPHA_SCISSOR_THRESHOLD = cut_from;
 #endif
 	vec3 colour;
 	vec3 orm;

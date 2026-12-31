@@ -468,7 +468,8 @@ func material(name: StringName, double: bool = false, lit: bool = false, picture
 	made.set_shader_parameter(&"metal", e.get("metal", 0.0))
 	made.set_shader_parameter(&"tile_m", e.get("tile_m", 1.0))
 	if carved:
-		made.set_shader_parameter(&"carve_map", _texture("textures/%s.png" % picture, true))
+		made.set_shader_parameter(&"carve_map", _texture("textures/%s.png" % String(picture).trim_suffix("~"), true))
+		made.set_shader_parameter(&"cut_from", 0.82 if String(picture).ends_with("~") else 0.5) # with a ~ only what stands proud of the ground
 	if not picture.is_empty() and not carved and not e.has("flame"):
 		made.set_shader_parameter(&"colour_map", _texture("textures/card_%s.png" % picture))
 		if e.has("soft"):

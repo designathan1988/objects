@@ -69,21 +69,21 @@ diffuseColor.rgb = max( sColour, vec3( 0.0 ) );`)
 }
 /** Carved ornament (tools/carve.py): a relief picture on a plain form. Red and green say which way the stone looks, blue how open it lies, alpha where there is any. */
 function carved(shader, material, carve) {
-  shader.uniforms.uCarve = { value: carve }; shader.uniforms.uCutTile = { value: material.userData.tile };
+  shader.uniforms.uCarve = { value: carve }; shader.uniforms.uCutFrom = { value: material.userData.cut }; shader.uniforms.uCutTile = { value: material.userData.tile };
   shader.vertexShader = shader.vertexShader.replace('void main() {', 'varying vec2 vCutUv; varying vec3 vCutAt, vCutN;\nvoid main() {').replace('#include <project_vertex>', '#include <project_vertex>\nvCutUv = uv; vCutAt = position; vCutN = normal;');
-  let f = shader.fragmentShader.replace('void main() {', `uniform sampler2D uCarve; uniform float uCutTile; varying vec2 vCutUv; varying vec3 vCutAt, vCutN;
+  let f = shader.fragmentShader.replace('void main() {', `uniform sampler2D uCarve; uniform float uCutTile, uCutFrom; varying vec2 vCutUv; varying vec3 vCutAt, vCutN;
 void main() {
-vec4 cut = texture2D( uCarve, vCutUv ); if ( cut.a < 0.5 ) discard; vec2 cutSlope; { vec2 q = cut.rg * 2.0 - 1.0; cutSlope = q / max( sqrt( max( 0.0, 1.0 - dot( q, q ) ) ), 0.25 ); }
+vec4 cut = texture2D( uCarve, vCutUv ); if ( cut.a < uCutFrom ) discard; vec2 cutSlope; { vec2 q = cut.rg * 2.0 - 1.0; cutSlope = q / max( sqrt( max( 0.0, 1.0 - dot( q, q ) ) ), 0.25 ); }
 vec3 cutN = abs( vCutN ); vec2 cutAt = ( cutN.y > max( cutN.x, cutN.z ) * 1.4 ? vCutAt.xz : vec2( cutN.x > cutN.z ? vCutAt.z : vCutAt.x, vCutAt.y ) ) / uCutTile;`);
   const chunk = THREE.ShaderChunk; f = f.replace('#include <map_fragment>', chunk.map_fragment.replaceAll('vMapUv', 'cutAt')).replace('#include <roughnessmap_fragment>', chunk.roughnessmap_fragment.replaceAll('vRoughnessMapUv', 'cutAt')).replace('#include <metalnessmap_fragment>', chunk.metalnessmap_fragment.replaceAll('vMetalnessMapUv', 'cutAt'))
     .replace('#include <normal_fragment_maps>', 'normal = normalize( tbn * normalize( vec3( cutSlope, 1.0 ) ) );').replace('#include <aomap_fragment>', chunk.aomap_fragment.replace('texture2D( aoMap, vAoMapUv ).r', 'cut.b'));
   shader.fragmentShader = f;
 }
 /** What throws the shadow of a carved piece: its cut-out. The renderer hands its own pictures to a depth material, so this one brings its own. */
-function cutDepth(carve, side) {
+function cutDepth(carve, side, from) {
   const m = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side }); m.onBeforeCompile = shader => {
-    shader.uniforms.uCarve = { value: carve }; shader.vertexShader = shader.vertexShader.replace('void main() {', 'varying vec2 vCutUv;\nvoid main() { vCutUv = uv;');
-    shader.fragmentShader = shader.fragmentShader.replace('void main() {', 'uniform sampler2D uCarve; varying vec2 vCutUv;\nvoid main() { if ( texture2D( uCarve, vCutUv ).a < 0.5 ) discard;');
+    shader.uniforms.uCarve = { value: carve }; shader.uniforms.uCutFrom = { value: from }; shader.vertexShader = shader.vertexShader.replace('void main() {', 'varying vec2 vCutUv;\nvoid main() { vCutUv = uv;');
+    shader.fragmentShader = shader.fragmentShader.replace('void main() {', 'uniform sampler2D uCarve; uniform float uCutFrom; varying vec2 vCutUv;\nvoid main() { if ( texture2D( uCarve, vCutUv ).a < uCutFrom ) discard;');
   }; m.customProgramCacheKey = () => 'studio cut depth'; return m;
 }
 function patch(material, glass, vary, detail, own = null, soft = false, carve = null) {
@@ -127,7 +127,7 @@ export class Materials {
     m = new THREE.MeshPhysicalMaterial({ roughness: (e.rough ?? 0.6) * k, metalness: e.metal ?? 0, side: double ? THREE.DoubleSide : THREE.FrontSide }); m.name = name; m.shadowSide = double ? THREE.DoubleSide : THREE.FrontSide;
     m.color.set(this.rgb(name)).multiplyScalar(k);
     if (e.maps) { m.map = this.texture(e.maps.color, true, e.tile_m); m.normalMap = this.texture(e.maps.normal, false, e.tile_m); m.roughnessMap = m.metalnessMap = m.aoMap = this.texture(e.maps.orm, false, e.tile_m); m.normalScale.setScalar(e.normal ?? 1) }
-    const carve = picture.startsWith('carved_') ? this.texture(`textures/${picture}.png`, false, 1) : null; if (carve) { m.normalMap ??= carve; m.aoMap ??= carve; m.userData.tile = e.tile_m ?? 1; m.userData.depth = cutDepth(carve, m.shadowSide) }
+    const carve = picture.startsWith('carved_') ? this.texture(`textures/${picture.replace('~', '')}.png`, false, 1) : null; if (carve) { m.userData.cut = picture.endsWith('~') ? 0.82 : 0.5; /* with a ~ only what stands proud of the ground */ m.normalMap ??= carve; m.aoMap ??= carve; m.userData.tile = e.tile_m ?? 1; m.userData.depth = cutDepth(carve, m.shadowSide, m.userData.cut) }
     if (picture && !carve) { m.map = this.texture(`textures/card_${picture}.png`, true, 1); m.color.set(this.rgb(name)).multiplyScalar(2); m.normalMap = m.roughnessMap = m.metalnessMap = m.aoMap = null; m.roughness = e.rough ?? 0.6; m.alphaTest = 0.5 } // a card's own picture, cut by its alpha
     if (e.sheen) { m.sheen = e.sheen; m.sheenRoughness = 0.45; m.sheenColor.set(this.rgb(name)).lerp(new THREE.Color(1, 1, 1), 0.35).multiplyScalar(0.6) }
     if (e.coat) { m.clearcoat = e.coat; m.clearcoatRoughness = 0.28 }

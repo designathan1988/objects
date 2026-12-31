@@ -120,3 +120,49 @@ def wrap(profile, y, m, picture, times, sides=32, flip=False, lv=NEAR, out=0.0, 
 def strip(long_, high, at, m, picture, wide=3.2, turn=None, lv=MID, **k):
     """A straight length of running ornament, `long_` by `high` (formulas), looking forward before it is turned; one picture is `wide` times as long as high."""
     return plaque(long_, high, at, m, picture, turn, lv, u=(0, f"max(1, round(({long_}) / (({high}) * {num(wide)})))"), **k)
+
+
+CUT_OUT = ("acanthus", "volute", "rosette", "vine", "palmette", "wreath", "shell_head", "shield")
+
+
+def raised(w, h, at, m, picture, deep, layers=4, u=(0, 1), v=(0, 1), lv=NEAR, **k):
+    """Cut-out ornament that stands `deep` out of the ground at `at` and looks forward: the same picture in layers close behind one another, so that
+    it has sides and throws a shadow. From twelve metres one of them is enough."""
+    x, y, z = at
+    picture += "" if picture in CUT_OUT else "~"
+    out = [plaque(w, h, [x, y, f"({z}) + ({deep}) * (i + 1) / {layers}"], m, picture, lv=NEAR, count=layers, u=u, v=v, **k)]
+    return out + ([plaque(w, h, [x, y, f"({z}) + ({deep}) * 0.5"], m, picture, lv=[1, 1], u=u, v=v, **k)] if lv != NEAR else [])
+
+
+# picture: how many figures it holds, how many times one of them is as wide as the picture is high
+FIGURES = dict(rinceau=(2, 1.0), anthemion=(4, 0.80), swags=(2, 1.25), garlands=(4, 0.667), vine=(2, 2.0), guilloche=(4, 1.0), fret=(4, 0.833), interlace=(1, 3.0), arabesque=(1, 1.0), girih=(2, 0.5), diaper=(4, 0.25), clouds=(3, 1.111), lotus=(4, 0.833), egg_dart=(4, 0.833), beads=(6, 1.0))
+
+
+def running(long_, high, at, m, picture, deep="0", layers=4, each="1", ground=None, lv=MID, when=None):
+    """A band of ornament that runs on: as many whole figures as the length takes, each its own piece. `at` is the middle of its foot, it looks
+    forward. With `deep` it stands that far out of its ground (the material `ground`, or its own) and throws a shadow."""
+    many, wide = FIGURES[picture]
+    n = f"max(1, round(({long_}) / (({high}) * {num(wide)} * ({each}))))"
+    x, y, z = at
+    let = dict(n_=n, k_="floor(i / n_)", j_="i % n_", w_=f"({long_}) / n_")
+    u = (f"(j_ % {many}) / {many}", f"(j_ % {many} + 1) / {many}")
+    piece = lambda pic, z_, lv, times, mat: plaque("w_", high, [f"({x}) - ({long_}) / 2 + w_ * (j_ + 0.5)", f"({y}) + ({high}) / 2", z_], mat, pic, lv=lv, count=f"{times} * ({n})", let=let, u=u, when=when)
+    if deep == "0":
+        return [piece(picture, z, NEAR, 1, m)] + ([piece(picture, z, [1, 1], 1, m)] if lv != NEAR else [])
+    out = [] if picture in CUT_OUT else [piece(picture, z, lv, 1, ground or m)]
+    proud = picture + ("" if picture in CUT_OUT else "~")
+    return out + [piece(proud, f"({z}) + ({deep}) * (k_ + 1) / {layers}", NEAR, layers, m)] + ([piece(proud, f"({z}) + ({deep}) * 0.5", [1, 1], 1, m)] if lv != NEAR else [])
+
+
+def ring(rx, ry, half, bulge, at, m, picture, times, sides=56, lv=MID, a0=0, a1=360, **k):
+    """Running ornament laid round a ring, an oval or an arch that looks forward: `rx`, `ry` its middle line, `half` its half width, `bulge` how far
+    its middle stands out (formulas), the picture `times` times from a0 to a1 degrees, counted from the right, turning left."""
+    def one(sides, lv, rows=((-1, 0.0), (-0.62, 0.72), (0, 1.0), (0.62, 0.72), (1, 0.0))):
+        net, uv = [], []
+        for j, (q, z) in enumerate(rows):
+            for c in range(sides + 1):
+                a = a1 + (a0 - a1) * c / sides
+                net.append([f"(({rx}) + ({half}) * {num(q)}) * {num(c_(a))}", f"(({ry}) + ({half}) * {num(q)}) * {num(s_(a))}", f"({bulge}) * {num(z)}"])
+                uv.append([f"({times}) * {num(c / sides)}", (q + 1) / 2])
+        return shell(sides + 1, net, 0.002, at, m, lv, points=uv, picture="carved_" + picture, steps=1, hide="back left right top bottom", **k)
+    return [one(sides, NEAR)] + ([one(sides // 2, [1, 1], ((-1, 0.0), (0, 1.0), (1, 0.0)))] if lv != NEAR else [])
