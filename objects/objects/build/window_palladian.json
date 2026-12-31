@@ -26,7 +26,7 @@
   {"id": "inner", "name": {"pt": "Parede por dentro", "en": "Wall inside"}, "type": "material", "kinds": ["wall", "stone", "masonry", "plaster", "earth", "rock", "paint"], "default": "wall_paint"}
  ],
  "let": [
-  {"id": "cw", "is": "w * mid"},
+  {"id": "cw", "is": "min(w * mid, 2 * (h - 1.35))"},
   {"id": "eh", "is": "clamp(h * 0.09, 0.18, 0.4)"},
   {"id": "aa", "is": "(cw) / 2"},
   {"id": "ar", "is": "aa * 1"},
