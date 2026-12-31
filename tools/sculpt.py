@@ -10,6 +10,7 @@ One piece of tools/sculpt.json:
   "each"     [share, share, null]: every body by itself (the bones of a skeleton), but for those with less than this share of the surface; null: all as one. "quads" then says how many triangles;  "skin": bodies with more than this share are covered evenly all the same
   "side"     size of the relief picture
   "stout"    how much stouter (shares of the height) the body is made while its surface is shared out;  "back": true for what stands open behind;  "ball": the widest hole in a hollow cast;  "lid": boards [x0, y0, z0, x1, y1, z1] over larger ones
+  "floor"    a shell that stands open below: how high its foot is looked at, to close it with a floor of that shape
   "sorts"    [[bodies of the first material], [of the second] ...]: all measured as one, each mesh then of the material of what lies nearest
   "shade"    how much of the darkness in the hollows is kept (1: all)
   "grow"     what is worn over the body: the same body so much stouter (shares of the height)
@@ -264,6 +265,10 @@ def stout(w, plan):
     for x0, y0, z0, x1, y1, z1 in plan.get("lid", []):  # a board over a large opening
         a, b = (np.clip(((np.array(q) - low) / pitch).astype(int), 0, size) for q in ((x0, y0, z0), (x1, y1, z1)))
         body[a[0]:b[0], a[1]:b[1], a[2]:b[2]] = True
+    if plan.get("floor"):  # a shell that stands open below: closed with a floor of the shape its foot has
+        k, up = int(round(room / pitch)), max(2, int(round(plan["floor"] / pitch)))
+        foot = nd.binary_fill_holes(nd.binary_closing(np.pad(body[:, k:k + up].any(1), 30), iterations=25))[30:-30, 30:-30]
+        body[:, k:k + 3] |= foot[:, None]
     if plan.get("closed", True):  # hollow scans stand open below, or behind: a board closes them while they are filled
         k = int(round(room / pitch))
         for axis, end in ((1, 0),) + (((2, 0),) if plan.get("back") else ()):

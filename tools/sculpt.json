@@ -1020,5 +1020,98 @@
   ],
   "stout": 0.007,
   "ball": 0.03
+ },
+ "ride_horse": {
+  "asset": "carousel_horse",
+  "turn": 180,
+  "cut": [
+   0.225,
+   2
+  ],
+  "without": [
+   [
+    -0.007,
+    -1,
+    -0.026,
+    0.034,
+    0.485,
+    0.016
+   ],
+   [
+    -0.012,
+    0.695,
+    -0.03,
+    0.03,
+    2,
+    0.012
+   ],
+   [
+    -0.06,
+    0.86,
+    -0.03,
+    0.08,
+    2,
+    0.03
+   ]
+  ],
+  "alone": true,
+  "ball": 0.04,
+  "stout": 0.01,
+  "quads": [
+   1900,
+   560,
+   110
+  ]
+ },
+ "ride_duck": {
+  "asset": "duck_decoy",
+  "turn": 90,
+  "cut": [
+   0.1,
+   2
+  ],
+  "alone": true,
+  "stout": 0.012,
+  "quads": [
+   1100,
+   330,
+   70
+  ],
+  "side": 512,
+  "ball": 0.09,
+  "grain": 0.007,
+  "floor": 0.05
+ },
+ "ride_whale": {
+  "asset": "right_whale",
+  "turn": 0,
+  "stout": 0.006,
+  "quads": [
+   1300,
+   380,
+   80
+  ],
+  "side": 512,
+  "long": true,
+  "grain": 0.005
+ },
+ "ride_camel": {
+  "asset": "camel_play",
+  "turn": 180,
+  "stout": 0.012,
+  "quads": [
+   1100,
+   330,
+   70
+  ],
+  "side": 512,
+  "ball": 0.17,
+  "grain": 0.007,
+  "floor": 0.1,
+  "cut": [
+   0.05,
+   2
+  ],
+  "alone": true
  }
 }

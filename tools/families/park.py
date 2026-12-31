@@ -2,6 +2,7 @@
 import math
 
 from lib import *
+from sculpted import by, measured, source_of
 
 M = "Market sizes: "
 NORM = "ABNT NBR 16071 (children's playgrounds) and EN 1176: openings that do not trap the head (less than 8.9 cm or more than 23 cm); usual: guard from 60 cm of height up. "
@@ -159,39 +160,30 @@ sandbox = recipe("sandbox", "Sandbox", M + "sandbox of 1.50 to 6.00 m, rim of 25
     moving=[dict(id="lid", name=two("Tampa", "Lid"), kind="hinge", axis=[0, 0, 1], at=[f"{sg} * w / 2", "h", 0], each=2, open="i == 0 ? 105 : -105", seconds=1, when="cover == 1")],
     anchors=[anchor("edge", "sit", ["i < 2 ? 0 : (i == 2 ? -1 : 1) * (w / 2 - 0.12)", "h", "i < 2 ? (i == 0 ? 1 : -1) * (d / 2 - 0.12) : 0"], "i == 0 ? 180 : i == 1 ? 0 : i == 2 ? 90 : -90", count=4, when="cover != 1"), anchor("sand", "sit", ["w * 0.15", "ys", "d * 0.1"], 180, when="cover != 1")], facts=[fact("sand", "Areia", "Sand", "(w - 0.18) * (d - 0.18) * ys", "m3")])
 
-# ------------------------------------------------------------------ spring rider
-WHALE = [(-0.24, 0.34, 0.1), (0.22, 0.34, 0.14), (0.395, 0.46, 0.1), (0.385, 0.67, 0.12), (0.22, 0.78, 0.13), (0.08, 0.52, 0.12), (-0.2, 0.52, 0.06), (-0.285, 0.6, 0.05), (-0.265, 0.77, 0.03), (-0.33, 0.7, 0.03), (-0.395, 0.75, 0.03), (-0.385, 0.58, 0.05), (-0.36, 0.44, 0.08)]
-BIRD = [(-0.18, 0.34, 0.1), (0.14, 0.34, 0.12), (0.27, 0.5, 0.1), (0.285, 0.62, 0.02), (0.395, 0.635, 0.015), (0.285, 0.7, 0.02), (0.25, 0.795, 0.07), (0.1, 0.795, 0.07), (0.06, 0.52, 0.12), (-0.2, 0.52, 0.08), (-0.33, 0.7, 0.03), (-0.395, 0.66, 0.02), (-0.34, 0.48, 0.08)]
-SNAIL = [(-0.34, 0.34, 0.04), (0.28, 0.34, 0.08), (0.37, 0.5, 0.06), (0.395, 0.72, 0.05), (0.27, 0.74, 0.05), (0.22, 0.52, 0.08), (-0.12, 0.52, 0.04), (-0.24, 0.46, 0.05), (-0.395, 0.38, 0.02)]
-BOAT = [(-0.27, 0.34, 0.1), (0.2, 0.34, 0.12), (0.395, 0.72, 0.02), (0.29, 0.7, 0.03), (0.16, 0.52, 0.08), (-0.22, 0.52, 0.06), (-0.3, 0.72, 0.03), (-0.395, 0.72, 0.02)]
-HORSE = [(-0.2, 0.37, 0.03), (0.16, 0.37, 0.03), (0.27, 0.35, 0.03), (0.37, 0.39, 0.03), (0.39, 0.46, 0.03), (0.33, 0.49, 0.03), (0.23, 0.49, 0.03), (0.25, 0.6, 0.04), (0.31, 0.6, 0.03), (0.375, 0.585, 0.035), (0.395, 0.645, 0.03), (0.31, 0.735, 0.03), (0.265, 0.755, 0.01), (0.245, 0.8, 0.01), (0.215, 0.75, 0.01), (0.12, 0.66, 0.05), (0.06, 0.53, 0.06), (-0.17, 0.53, 0.05), (-0.24, 0.57, 0.03), (-0.3, 0.55, 0.02), (-0.315, 0.63, 0.04), (-0.37, 0.66, 0.02), (-0.395, 0.6, 0.02), (-0.375, 0.5, 0.03), (-0.33, 0.45, 0.03), (-0.39, 0.4, 0.03), (-0.37, 0.345, 0.02), (-0.29, 0.35, 0.03)]
-drawn = lambda pts: [[f"{x} * s_", f"yb + {round(y - 0.34, 4)} * v_", r] for x, y, r in pts]
-spot = lambda x, y: [f"({x}) * s_", f"yb + ({round(y - 0.34, 4)}) * v_"]
-blob = lambda x, y, r: [[f"({x + a * r}) * s_", f"yb + ({round(y + b * r - 0.34, 4)}) * v_", f"{r} * v_"] for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-SIDE = "(i == 0 ? -1 : 1) * 0.1"
-FACE = "(i == 0 ? -1 : 1) * 0.1035"
-inlay = lambda k, pts, m="accent", z=FACE, lv=MID: prism(0.007, pts, [0, 0, z], m, lv, when=f"form == {k}", count=2, round=0.002, moves="ride")
+# ------------------------------------------------------------------ spring rider: cast animals, each measured on a real one, on a coil of steel
+RIDES = ("ride_horse", "ride_duck", "ride_whale", "ride_camel")
+LONG = (1.126, 2.60, 1.0, 1.745)  # how long each is, in shares of its own measure
+UNDER = (0.375, 0.0, -0.088, 0.03)  # where it rests on the spring, over its lowest point
+TOP = (1.0, 1.0, 0.097, 1.0)
+BACK, SEAT_X = (0.665, 0.545, 0.094, 0.665), (-0.01, -0.12, -0.02, -0.165)  # its back, and where one sits
+HOLD_, FEET = ((0.225, 0.83), (0.60, 0.73), (0.20, 0.155), (0.0, 0.80)), ((0.10, 0.38), (0.34, 0.16), (0.12, -0.05), (0.12, 0.20))  # the handles and the footrests: ahead, up
+of_ = lambda values: by("form", values)
+up_of = lambda share: f"(yb + m_ * ({share} - {of_(UNDER)}))"
 COIL = lambda n: [[f"{0.085 * math.cos(math.radians(1620 * k / n)):.5f}", f"0.034 + {0.285 * k / n:.5f}", f"{0.085 * math.sin(math.radians(1620 * k / n)):.5f}"] for k in range(n + 1)]
-HOLD = "(form == 0 ? 0.2 : form == 1 ? 0.13 : form == 2 ? 0.26 : form == 3 ? 0.305 : 0.17)"
-rider = recipe("spring_rider", "Spring rider", NORM + "Spring rider: seat at 45 to 55 cm, steel spring of 17 to 20 cm in diameter, handle and footrests of 30 to 45 cm from end to end", ["w", "h", 0.46],
-    [W(0.85, 0.7, 1.6, "Comprimento", "Length"), H(0.82, 0.72, 1), choice("form", "Forma", "Shape", "horse", ("whale", "Baleia", "Whale"), ("bird", "Pássaro", "Bird"), ("snail", "Caracol", "Snail"), ("boat", "Barco", "Boat"), ("horse", "Cavalo", "Horse")), switch("back", "Encosto", "Backrest", False), COLOUR("plastic_blue", "Corpo", "Body", "body", k="plastic paint wood"), COLOUR("plastic_yellow", "Detalhes", "Details", "accent", k="plastic paint wood"), COLOUR("plastic_red", "Assento", "Seat", k="plastic paint wood"), TUBES("steel_brushed", "Barras", "Bars", k="metal paint")],
-    [*[prism(0.2, drawn(pts), [0, 0, 0], "body", lv, when=f"form == {k}", round=r, moves="ride") for k, pts in enumerate((WHALE, BIRD, SNAIL, BOAT, HORSE)) for lv, r in ((NEAR, 0.028), (FROM_MID, 0))],
-     # the horse: mane, saddle cloth, girth, bridle
-     inlay(4, drawn([(0.075, 0.535, 0.01), (0.12, 0.535, 0.01), (0.19, 0.65, 0.02), (0.255, 0.72, 0.01), (0.235, 0.745, 0.01), (0.14, 0.665, 0.03)])), inlay(4, drawn([(-0.17, 0.42, 0.03), (0.02, 0.42, 0.03), (0.035, 0.52, 0.01), (-0.18, 0.52, 0.01)])), inlay(4, drawn([(-0.09, 0.375, 0.002), (-0.06, 0.375, 0.002), (-0.06, 0.42, 0.002), (-0.09, 0.42, 0.002)]), "colour"), inlay(4, drawn([(0.325, 0.602, 0.002), (0.345, 0.596, 0.002), (0.37, 0.67, 0.002), (0.352, 0.688, 0.002)]), "colour"), inlay(4, drawn([(-0.37, 0.61, 0.01), (-0.345, 0.55, 0.01), (-0.325, 0.6, 0.01), (-0.35, 0.645, 0.01)])),
-     # what tells one from another: belly and fin, wing and beak, shell, planks and porthole
-     inlay(0, drawn([(-0.2, 0.36, 0.08), (0.21, 0.36, 0.11), (0.34, 0.46, 0.03), (0.1, 0.455, 0.1)])), inlay(0, drawn([(-0.02, 0.44, 0.03), (0.09, 0.47, 0.03), (-0.1, 0.56, 0.02)]), "colour", "(i == 0 ? -1 : 1) * 0.1095"), inlay(1, drawn([(-0.22, 0.44, 0.05), (0.06, 0.41, 0.06), (0.12, 0.5, 0.05), (-0.05, 0.505, 0.05), (-0.26, 0.5, 0.02)])), inlay(1, drawn([(0.29, 0.628, 0.004), (0.385, 0.64, 0.006), (0.292, 0.69, 0.004)]), "colour"),
-     prism(0.024, blob(-0.2, 0.58, 0.19), [0, 0, "(i == 0 ? -1 : 1) * 0.112"], "accent", ALL, when="form == 2", count=2, round=0.005, moves="ride"), prism(0.006, blob(-0.2, 0.58, 0.135), [0, 0, "(i == 0 ? -1 : 1) * 0.1265"], "colour", NEAR, when="form == 2", count=2, moves="ride"), prism(0.006, blob(-0.185, 0.575, 0.09), [0, 0, "(i == 0 ? -1 : 1) * 0.132"], "accent", NEAR, when="form == 2", count=2, moves="ride"), prism(0.006, blob(-0.17, 0.57, 0.045), [0, 0, "(i == 0 ? -1 : 1) * 0.1375"], "colour", NEAR, when="form == 2", count=2, moves="ride"), tube(0.008, [[0, 0, 0], ["0.03 * s_", "0.07 * v_", "(i == 0 ? -1 : 1) * 0.03"]], [spot(0.34, 0.735)[0], spot(0.34, 0.735)[1], SIDE], "accent", MID, when="form == 2", count=2, moves="ride"),
-     inlay(3, drawn([(-0.3, 0.42, 0.01), (0.23, 0.42, 0.01), (0.25, 0.46, 0.01), (-0.312, 0.46, 0.01)])), *[cyl("0.03 * v_", 0.006, [spot(x, 0)[0], f"{spot(0, 0.495)[1]} - 0.003 - 0.012", FACE], "colour", NEAR, when="form == 3", count=2, turn=[90, 0, 0], moves="ride") for x in (-0.13, 0.0)],
-     # eyes
-     *[cyl("0.026 * v_", 0.005, [spot(x, 0)[0], f"{spot(0, y)[1]} - 0.0025", FACE], "plastic_white", NEAR, when=f"form == {k}", count=2, turn=[90, 0, 0], moves="ride") for k, x, y in ((0, 0.29, 0.62), (1, 0.2, 0.71), (2, 0.345, 0.685), (4, 0.292, 0.687))], *[cyl("0.013 * v_", 0.004, [spot(x + 0.007, 0)[0], f"{spot(0, y)[1]} - 0.002", "(i == 0 ? -1 : 1) * 0.1075"], "plastic_black", NEAR, when=f"form == {k}", count=2, turn=[90, 0, 0], moves="ride") for k, x, y in ((0, 0.29, 0.62), (1, 0.2, 0.71), (2, 0.345, 0.685), (4, 0.292, 0.687))],
-     # seat, bars, brackets
-     box("0.21 * s_ / seats", 0.03, 0.3, ["(form == 2 ? 0.08 : -0.075) * s_ + (i - (seats - 1) / 2) * 0.225 * s_ / seats", f"{spot(0, 0.52)[1]} + 0.001", 0], "colour", ALL, count="seats", round=0.008, moves="ride"), box(0.022, "0.17 * v_", 0.26, ["(form == 2 ? 0.08 : -0.075) * s_ - 0.105 * s_ - 0.002", f"{spot(0, 0.52)[1]} + 0.02", 0], "colour", ALL, when="back", round=0.008, moves="ride", turn=[0, 0, 8]),
-     tube(0.013, [[0, 0, -0.215], [0, 0, 0.215]], [f"{HOLD} * s_", f"{spot(0, 0.665)[1]}", 0], "metal", ALL, moves="ride"), cyl(0.018, 0.075, [f"{HOLD} * s_", f"{spot(0, 0.665)[1]} - 0.0375", f"{sg} * 0.182"], "plastic_black", MID, count=2, turn=[90, 0, 0], round=0.004, moves="ride"), tube(0.013, [[0, 0, -0.215], [0, 0, 0.215]], ["0.12 * s_", f"{spot(0, 0.39)[1]}", 0], "metal", MID, moves="ride"), cyl(0.018, 0.075, ["0.12 * s_", f"{spot(0, 0.39)[1]} - 0.0375", f"{sg} * 0.182"], "plastic_black", NEAR, count=2, turn=[90, 0, 0], round=0.004, moves="ride"),
-     box("(springs == 2 ? 0.28 : 0) * s_ + 0.22", 0.012, 0.215, [0, "yb - 0.008", 0], "metal", ALL, round=0.002, moves="ride"), box("(springs == 2 ? 0.28 : 0) * s_ + 0.2", 0.06, 0.006, [0, "yb + 0.004", f"{sg} * 0.1065"], "metal", NEAR, count=2, moves="ride"),
-     # spring on its plate
-     *[tube(0.0105, COIL(q), [f"(i - (springs - 1) / 2) * 0.28 * s_", 0, 0], "graphite", lv, count="springs", moves="ride") for q, lv in ((81, NEAR), (45, [1, 1]))], cyl(0.095, 0.29, [f"(i - (springs - 1) / 2) * 0.28 * s_", 0.03, 0], "graphite", FAR, count="springs", moves="ride"), box(0.3, 0.012, 0.3, [f"(i - (springs - 1) / 2) * 0.28 * s_", 0, 0], "galvanised", MID, count="springs", round=0.002), cyl(0.105, 0.016, [f"(i - (springs - 1) / 2) * 0.28 * s_", 0.012, 0], "graphite", NEAR, count="springs"), cyl(0.011, 0.014, [f"(floor(i / 4) - (springs - 1) / 2) * 0.28 * s_ + {sx} * 0.12", 0.012, "(i % 4 < 2 ? -1 : 1) * 0.12"], "steel", NEAR, count="springs * 4")],
-    dict(s_="w / 0.8", yb="0.33", v_="(h - 0.33) / 0.46", springs="w > 1.15 ? 2 : 1", seats="springs"), clear=dict(front=0.8, back=0.8, left=0.8, right=0.8), fixed="z", over=0.05, loose=True, moving=[dict(id="ride", name=two("Balançar", "Rock"), kind="hinge", axis=[0, 0, 1], at=[0, 0.05, 0], each=1, open="springs == 2 ? 3 : 9", seconds=0.8)],
-    anchors=[anchor("seat", "sit", ["(form == 2 ? 0.08 : -0.075) * s_ + (i - (seats - 1) / 2) * 0.225 * s_ / seats", f"{spot(0, 0.52)[1]} + 0.03", 0], 90, count="seats")], facts=[fact("seats", "Lugares", "Seats", "seats")])
+bar_ = lambda at, long: [tube(0.013, [[0, 0, f"0 - ({long})"], [0, 0, long]], [f"m_ * {of_([a for a, _ in at])}", up_of(of_([b for _, b in at])), 0], "metal", ALL, moves="ride"), cyl(0.0185, 0.085, [f"m_ * {of_([a for a, _ in at])}", f"{up_of(of_([b for _, b in at]))} - 0.0425", f"{sg} * ({long} - 0.036)"], "accent", MID, count=2, turn=[90, 0, 0], round=0.005, moves="ride")]
+rider = recipe("spring_rider", "Spring rider", NORM + "Spring rider: seat at 45 to 60 cm, steel spring of 17 to 20 cm in diameter, handle and footrests of 30 to 45 cm from end to end. Measured on: " + source_of(*RIDES), ["w", "top_", "2 * max(0.18, form == 1 ? m_ * 0.545 + 0.07 : m_ * 0.36 + 0.02)"],
+    [W(0.86, 0.7, 1.3, "Comprimento", "Length"), choice("form", "Animal", "Animal", "horse", ("horse", "Cavalo", "Horse"), ("duck", "Pato", "Duck"), ("whale", "Baleia", "Whale"), ("camel", "Camelo", "Camel")), switch("back", "Encosto", "Backrest", False), COLOUR("plastic_blue", "Corpo", "Body", "body", k="plastic paint wood metal"), COLOUR("plastic_yellow", "Pegadores", "Grips", "accent", k="plastic paint wood"), COLOUR("plastic_red", "Assento", "Seat", k="plastic paint wood"), TUBES("steel_brushed", "Barras", "Bars", k="metal paint")],
+    [*[{**p, "moves": "ride"} for k, who in enumerate(RIDES) for p in measured(who, "m_", [0, f"yb - m_ * {UNDER[k]}", 0], "body", turn=[0, 180 if k == 0 else 90, 0], when=f"form == {k}")],
+     # the seat on its back, the backrest, handles, footrests
+     puff(0.26, 0.045, "min(0.24, m_ * 0.5)", [f"m_ * {of_(SEAT_X)}", f"{up_of(of_(BACK))} - 0.010", 0], "colour", ALL, round=0.02, crown=0.008, moves="ride"),
+     box(0.026, 0.20, 0.24, [f"m_ * {of_(SEAT_X)} - 0.142", f"{up_of(of_(BACK))} + 0.0", 0], "colour", ALL, when="back", round=0.012, moves="ride", turn=[0, 0, 9]),
+     bar_(HOLD_, "0.165"), bar_(FEET, "max(0.18, form == 1 ? m_ * 0.545 + 0.07 : m_ * 0.36 + 0.02)"),
+     tube(0.013, [["m_ * 0.20", "yb + m_ * 0.17", 0], ["m_ * 0.20", "yb + m_ * 0.243", 0]], [0, 0, 0], "metal", MID, when="form == 2", moves="ride"),
+     # the plate under it, the spring, its foot
+     box(0.24, 0.012, 0.17, [0, "yb - 0.010", 0], "metal", ALL, round=0.002, moves="ride"), box(0.20, 0.05, 0.006, [0, "yb - 0.004", f"{sg} * 0.075"], "metal", NEAR, count=2, moves="ride"),
+     *[tube(0.0105, COIL(q), [0, 0, 0], "graphite", lv, moves="ride") for q, lv in ((81, NEAR), (45, [1, 1]))], cyl(0.095, 0.29, [0, 0.03, 0], "graphite", FAR, moves="ride"), box(0.3, 0.012, 0.3, [0, 0, 0], "galvanised", MID, round=0.002), cyl(0.105, 0.016, [0, 0.012, 0], "graphite", NEAR), cyl(0.011, 0.014, [f"{sx} * 0.12", 0.012, f"{sz} * 0.12"], "steel", NEAR, count=4)],
+    dict(m_=f"w / {of_(LONG)}", yb="0.33", top_=f"yb + m_ * ({of_(TOP)} - {of_(UNDER)})"), clear=dict(front=0.8, back=0.8, left=0.8, right=0.8), fixed="yz", over=0.24, loose=True, moving=[dict(id="ride", name=two("Balançar", "Rock"), kind="hinge", axis=[0, 0, 1], at=[0, 0.05, 0], each=1, open=9, seconds=0.8)],
+    anchors=[anchor("seat", "sit", [f"m_ * {of_(SEAT_X)}", f"{up_of(of_(BACK))} + 0.03", 0], 90)], facts=[fact("seat_h", "Altura do assento", "Seat height", f"{up_of(of_(BACK))} + 0.03", "m")])
 
 # ------------------------------------------------------------------ play tower
 xt = lambda k="i": f"(x0 + ({k}) * (a + bl))"  # the middle of tower k
