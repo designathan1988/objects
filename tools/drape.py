@@ -1,0 +1,112 @@
+"""Cloth that hangs as cloth does: old clothes are cut from their pattern, sewn, laid over a cross of poles and straw, and left to fall until they rest. What comes out is a body like a scan (sheets/work/sculpt/<name>/model.glb, which git does not keep), and tools/sculpt.py measures it like one.
+Usage: python3 tools/drape.py [steps]        needs numpy, scipy and trimesh, only to measure"""
+import json, math, os, sys
+import numpy as np
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+FINE = 0.0125  # from thread to thread of the net, in metres
+
+
+def garment(inside, left_open, box, puffed):
+    """Two sheets of one pattern, `inside`(u, v), sewn along its edge but where `left_open`(u, v) says. Returns corners, triangles and the pattern's own places."""
+    (u0, u1), (v0, v1) = box
+    us, vs = np.arange(u0, u1 + FINE / 2, FINE), np.arange(v0, v1 + FINE / 2, FINE)
+    U, V = np.meshgrid(us, vs)
+    in_ = inside(U, V)
+    edge = in_ & ~(np.roll(in_, 1, 0) & np.roll(in_, -1, 0) & np.roll(in_, 1, 1) & np.roll(in_, -1, 1))
+    sewn = edge & ~left_open(U, V)
+    n = in_.sum()
+    front = np.full(in_.shape, -1); front[in_] = np.arange(n)
+    back = front.copy(); own = in_ & ~sewn; back[own] = n + np.arange(own.sum())
+    p = np.concatenate([np.stack([U[in_], V[in_], np.where(sewn[in_], 0, puffed)], -1), np.stack([U[own], V[own], np.full(own.sum(), -puffed)], -1)])
+    f = []
+    for g, turn in ((front, 1), (back, -1)):
+        a, b, c, d = g[:-1, :-1], g[:-1, 1:], g[1:, 1:], g[1:, :-1]
+        ok = (a >= 0) & (b >= 0) & (c >= 0) & (d >= 0)
+        for t in ((a, b, c), (a, c, d)):
+            f.append(np.stack([q[ok] for q in t], -1)[:, ::turn])
+    pairs = []
+    for g in (front, back):
+        for dy, dx in ((0, 1), (1, 0), (1, 1), (1, -1), (0, 2), (2, 0)):
+            a = g[:g.shape[0] - dy, max(0, -dx):g.shape[1] - max(0, dx)]; b = g[dy:, max(0, dx):g.shape[1] + min(0, dx)]
+            ok = (a >= 0) & (b >= 0)
+            pairs.append(np.c_[a[ok], b[ok], np.full(ok.sum(), math.hypot(dx, dy) * FINE), np.full(ok.sum(), 0.12 if max(abs(dx), dy) == 2 else 1.0)])
+    e = np.concatenate(pairs); k = np.sort(e[:, :2].astype(int), 1); _, one = np.unique(k, axis=0, return_index=True)
+    return p, np.concatenate(f), e[one]
+
+
+def fall(p, e, stuffing, held=None, steps=420, rounds=26, slip=0.30, weight=3.2):
+    """The cloth falls: every thread keeps its length, nothing enters the `stuffing` [(a, b, ra, rb, flat)], rods from a to b as thick as ra and rb, flattened from front to back. `held`: corners that a cord holds, pulled together round its line."""
+    x, old, h = p.copy(), p.copy(), 1 / 90
+    i, j, rest, stiff = e[:, 0].astype(int), e[:, 1].astype(int), e[:, 2], e[:, 3]
+    many = np.bincount(np.r_[i, j], minlength=len(p)).astype(float)
+    rng = np.random.default_rng(4)
+    for s in range(steps):
+        v = (x - old) * 0.97; old = x.copy()
+        x = x + v; x[:, 1] -= weight * h * h
+        if s < 60:
+            x += rng.normal(size=x.shape) * 0.0006  # so that it does not fall into flat halves
+        for r in range(rounds):
+            d = x[j] - x[i]; l = np.linalg.norm(d, axis=1) + 1e-9
+            c = (0.5 * stiff * (l - rest) / l)[:, None] * d
+            g = np.zeros_like(x)
+            for k in range(3):
+                g[:, k] = np.bincount(i, c[:, k], len(x)) - np.bincount(j, c[:, k], len(x))
+            x += g / many[:, None] * 3.2
+            for a, b, ra, rb, flat in stuffing:
+                a, b = np.array(a, float), np.array(b, float); ab = b - a
+                t = np.clip(((x - a) @ ab) / max(ab @ ab, 1e-9), 0, 1); o = x - (a + t[:, None] * ab); o[:, 2] /= flat
+                l = np.linalg.norm(o, axis=1) + 1e-9; w = ra + (rb - ra) * t; hit = l < w
+                if hit.any():
+                    y = (a + t[:, None] * ab)[hit] + (o[hit] * (w[hit] / l[hit])[:, None]) * [1, 1, flat]
+                    x[hit] = y
+                    old[hit] += (x[hit] - old[hit]) * slip  # it clings to the straw
+            for who, middle, along, wide, push in held or ():  # a cord round the line `along`: the cloth is drawn to it, and pushed so far along it that it bunches
+                o = x[who] - middle; o -= np.outer(o @ along, along); l = np.linalg.norm(o, axis=1) + 1e-9
+                x[who] -= o / l[:, None] * np.maximum(l - wide, 0)[:, None] * 0.6
+                if push is not None:
+                    goal = p[who] @ along + push * min(1, s / 120)
+                    x[who] += np.outer(goal - x[who] @ along, along)
+    return x
+
+
+def scarecrow(steps):
+    """A shirt on a cross pole and a stuffed body, tied at the waist; trousers on two stuffed legs; a sack tied over a ball of straw. One unit is one metre; the pole goes along x at y = 0."""
+    up, out = np.array([0, 1.0, 0]), np.array([1.0, 0, 0])
+    slope = lambda u: -0.10 * np.clip((np.abs(u) - 0.09) / 0.62, 0, 1)
+    shirt = lambda u, v: ((np.abs(u) <= 0.33 + 0.10 * np.clip(-v - 0.35, 0, 1)) & (v <= slope(u) + 1e-6) & (v >= -0.88 - 0.03 * np.cos(u * 11)) | (np.abs(u) <= 0.76) & (v <= slope(u) + 1e-6) & (v >= slope(u) - 0.30 + 0.12 * np.abs(u))) & ~((np.abs(u) < 0.085) & (v > -0.055 + 0.055 * (np.abs(u) / 0.085) ** 2 * 0.9))
+    s_open = lambda u, v: (np.abs(u) > 0.745) | (v < -0.835) & (np.abs(u) < 0.40) | (np.abs(u) < 0.095) & (v > -0.075)
+    p, f, e = garment(shirt, s_open, ((-0.78, 0.78), (-0.94, 0.0)), 0.13)
+    body = [((0, -0.065, 0), (-0.80, -0.185, 0), 0.058, 0.036, 1.0), ((0, -0.065, 0), (0.80, -0.185, 0), 0.058, 0.036, 1.0), ((0, -0.13, 0), (0, -0.46, 0), 0.150, 0.155, 0.72), ((-0.12, -0.10, 0), (0.12, -0.10, 0), 0.085, 0.085, 0.95), ((0, -0.46, 0), (0, -0.80, 0), 0.155, 0.130, 0.74)]
+    waist = np.nonzero((np.abs(p[:, 1] + 0.68) < 0.016) & (np.abs(p[:, 0]) < 0.45))[0]
+    cuffs = [np.nonzero(np.abs(k * p[:, 0] - 0.69) < 0.012)[0] for k in (1, -1)]
+    line = lambda k: np.array([k * 0.80, -0.12, 0]) / math.hypot(0.80, 0.12)
+    x = fall(p, e, body, [(waist, np.zeros(3), up, 0.122, 0.07), *[(c, np.array([0, -0.065, 0]), line(k), 0.044, -0.09) for c, k in zip(cuffs, (1, -1))]], steps)
+    leg = lambda u, v: (np.abs(u) <= 0.27) & (v <= 0) & (v >= -0.27) | (np.abs(np.abs(u) - 0.150) <= 0.142) & (v < -0.2) & (v >= -0.96)
+    l_open = lambda u, v: (v < -0.945) | (v > -0.012)
+    q, g, h = garment(leg, l_open, ((-0.32, 0.32), (-0.98, 0.0)), 0.10)
+    straw = [((0, 0.05, 0), (0, -0.16, 0), 0.120, 0.128, 0.74), ((-0.085, -0.16, 0), (-0.155, -0.86, 0.02), 0.080, 0.046, 1.0), ((0.085, -0.16, 0), (0.150, -0.86, -0.02), 0.080, 0.046, 1.0)]
+    belt = np.nonzero(q[:, 1] > -0.03)[0]
+    ankles = [np.nonzero((np.abs(q[:, 1] + 0.89) < 0.012) & (k * q[:, 0] > 0))[0] for k in (1, -1)]
+    y = fall(q, h, straw, [(belt, np.zeros(3), up, 0.122, 0.0), *[(c, np.array([k * 0.153, 0, 0.0]), up, 0.052, 0.12) for c, k in zip(ankles, (1, -1))]], steps)
+    y[:, 1] -= 0.62
+    sack = lambda u, v: (np.abs(u) <= 0.215) & (v <= 0) & (v >= -0.50) & (np.abs(u) + 0.6 * np.maximum(v + 0.10, 0) <= 0.215)
+    k, m, n = garment(sack, lambda u, v: v < -0.485, ((-0.24, 0.24), (-0.52, 0.0)), 0.09)
+    tie = np.nonzero(np.abs(k[:, 1] + 0.375) < 0.012)[0]
+    z = fall(k, n, [((0, -0.125, 0), (0, -0.205, 0.004), 0.118, 0.124, 0.98), ((0, -0.2, 0), (0, -0.6, 0), 0.040, 0.040, 1.0)], [(tie, np.zeros(3), up, 0.047, 0.05)], steps)
+    z[:, 1] += 0.33
+    return [(x, f), (y, g), (z, m)]
+
+
+if __name__ == "__main__":
+    import trimesh
+    steps = int(sys.argv[1]) if len(sys.argv) > 1 else 420
+    folder = os.path.join(ROOT, "sheets", "work", "sculpt", "scarecrow_clothes"); os.makedirs(folder, exist_ok=True)
+    parts = scarecrow(steps)
+    v = np.concatenate([p for p, _ in parts]); n = 0; f = []
+    for p, t in parts:
+        f.append(t + n); n += len(p)
+    f = np.concatenate(f)
+    trimesh.Trimesh(v, f, process=False).export(os.path.join(folder, "model.glb"))
+    json.dump(dict(source="clothes cut from their pattern, sewn and dropped over a cross of poles and straw by tools/drape.py: this project's own, CC0", license="cc0"), open(os.path.join(folder, "source.json"), "w"))
+    print(f"scarecrow_clothes: {len(v)} corners, {len(f)} triangles, {v.min(0).round(3)} to {v.max(0).round(3)}")

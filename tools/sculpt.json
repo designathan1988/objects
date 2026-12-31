@@ -1113,5 +1113,45 @@
    2
   ],
   "alone": true
+ },
+ "scarecrow_clothes": {
+  "asset": "scarecrow_clothes",
+  "turn": 0,
+  "stout": 0.006,
+  "grain": 0.0045,
+  "ball": 0.02,
+  "quads": [
+   2300,
+   640,
+   120
+  ],
+  "sorts": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ]
+  ],
+  "shade": 0.8,
+  "soft": 1.4
+ },
+ "old_hat": {
+  "asset": "old_hat",
+  "turn": 0,
+  "stout": 0.02,
+  "quads": [
+   900,
+   280,
+   60
+  ],
+  "side": 512,
+  "tip": -90,
+  "long": true,
+  "grain": 0.006,
+  "ball": 0.03
  }
 }

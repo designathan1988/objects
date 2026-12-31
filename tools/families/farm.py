@@ -7,6 +7,7 @@ from lib import *
 from leisure_b import D, H, M, METAL, STONE, W, WOOD, fore, side
 from parts import cuts, on
 from plants import lying, rising
+from sculpted import measured, source_of
 
 TILE = lambda d="roof_clay", pt="Telhado", en="Roof", when=None: stuff("tile", pt, en, d, "roofing sheet metal", when)
 BODY = lambda d, pt="Paredes", en="Walls", k="wood paint masonry wall sheet": stuff("body", pt, en, d, k)
@@ -414,36 +415,38 @@ crops = recipe("crop_rows", "Crop rows", M + "beds of 80 cm to 1.00 m raised 20 
     dict(rows="max(1, round(d / row))", gap="d / rows", bed="min(0.95, gap - 0.5)", lines_="2 * rows * (w - 0.7) / 0.44 > 70 ? 1 : 2", per="clamp(round((w - 0.7) / 0.42), 2, max(2, floor(72 / rows / lines_)))", slots="crop > 0 ? lines_ * rows * per : 0", size_="(crop == 1 ? 0.44 : crop == 2 ? 0.46 : 0.42) * (0.45 + 0.55 * (crop > 0 ? age : 1))", each="clamp(floor((552 - 8 * rows) / max(1, slots)) - 2, 5, 10)", ring_="ceil(each * 0.6)"),
     over=0.2, loose=True, fixed="y", anchors=[anchor("furrow", "walk", [0, 0.03, "-d / 2 + gap * (i + 1)"], 90, count="max(1, rows - 1)")], facts=[fact("beds", "Canteiros", "Beds", "rows"), fact("plants", "Plantas", "Plants", "slots"), fact("area", "Área", "Area", "w * d", "m2")])
 
-# ------------------------------------------------------------------ scarecrow
+# ------------------------------------------------------------------ scarecrow: old clothes stuffed with straw. They were cut, sewn and dropped over a cross by tools/drape.py, so that they hang as cloth hangs, and measured as they came to rest
+def droop(x, y, z):
+    """How far the arms sink when the crossbar gives: only what lies beyond the body, and below the neck."""
+    far = abs(x) - 0.135
+    return (0, -far * math.tan(math.radians(14)), 0) if far > 0 and 0.52 < y < 0.83 else (0, 0, 0)
 
 
-def on_sack(x):
-    """Where the sewn mouth lies on the sack: its height over the neck and how far it stands forward."""
-    y = 0.062 + (x / 0.065) ** 2 * 0.02
-    return y, math.sqrt((0.09 + (y - 0.04) * 0.6) ** 2 - x * x) + 0.002
-
-
-scare = recipe("scarecrow", "Scarecrow", M + "scarecrow of 1.60 to 2.20 m with a pole of 5 cm driven in 40 cm, crossbar of 1.40 to 1.80 m, burlap sack head of 26 cm, old clothes stuffed with straw", ["w", "h", "0.62"],
-    [W(1.6, 1.2, 2.2, "Abertura dos braços", "Arm span"), H(2.0, 1.5, 2.8), choice("face", "Chapéu", "Hat", "straw", ("straw", "De palha", "Straw"), ("felt", "De feltro", "Felt")), switch("cans", "Latas penduradas", "Hanging tins", True), angle("sway", "Queda dos braços", "Arm droop", 8, 0, 24), stuff("shirt", "Camisa", "Shirt", "cloth_wine", "fabric"), stuff("trousers", "Calça", "Trousers", "cloth_navy", "fabric leather"), HAY("hay_pale", "Palha", "Straw"), WOOD("weathered", "Mastro", "Pole")],
-    [lathe([[0.3, 0], [0.24, 0.05], [0.1, 0.1], [0, 0.11]], [0, 0, 0], "clay_brown", ALL), bar(0.026, [[0, 0, 0], [0, "h - 0.24", 0]], [0, 0, -0.03], "wood", ALL),
-     bar(0.022, [["-0.02 * p_", 0, 0], ["p_ * (ha - 0.02)", "0 - (ha - 0.02) * tan(sway)", 0]], [0, "sh", -0.03], "wood", ALL, let=dict(p_=side), count=2),
-     # trousers: two legs of cloth, each ending in straw
-     tube(0.078, [["p_ * 0.07", "hip + 0.05", 0], ["p_ * 0.1", "hip * 0.62", 0.012], ["p_ * 0.13", "hip * 0.32", -0.005]], [0, 0, 0], "trousers", ALL, let=dict(p_=side), count=2), hoop(0.079, 0.008, [f"{side} * 0.13", "hip * 0.32 + 0.012", -0.005], "trousers", NEAR, count=2, turn=[0, 0, 0]), box(0.085, 0.095, 0.006, [-0.105, "hip * 0.56", 0.088], "cloth_mustard", NEAR, round=0.002, turn=[0, -14, 7]), box(0.07, 0.07, 0.006, [0.09, "hip * 0.78", 0.085], "cloth_olive", NEAR, round=0.002, turn=[0, 8, -9]),
-     card_("tuft", "straw", 0.2, "hip * 0.27", 10, {}, [f"{side} * 0.13 + 0.03 * (rand(i) - 0.5)", "hip * 0.34 + 0.02", "-0.005 + 0.03 * (rand(i + 20) - 0.5)"], ["170 + 20 * rand(i + 40)", "i * 36", 0], MID),
-     # shirt: a stuffed body, sleeves, collar, buttons, a rope round the waist
-     puff(0.42, "sh - hip + 0.08", 0.25, [0, "hip - 0.02", 0.01], "shirt", ALL, round=0.122, crown=0.035), tube(0.068, [["p_ * 0.1", "0 - 0.1 * tan(sway) - 0.02", 0.01], ["p_ * (ha * 0.55)", "0 - ha * 0.55 * tan(sway) - 0.035", 0.012], ["p_ * (ha - 0.17)", "0 - (ha - 0.17) * tan(sway) - 0.02", 0]], [0, "sh", 0], "shirt", ALL, let=dict(p_=side), count=2, bend=0.12), box(0.1, 0.11, 0.006, ["ha * 0.5", "sh - ha * 0.5 * tan(sway) - 0.09", 0.081], "cloth_mustard", NEAR, round=0.002, turn=[0, 0, 12]),
-     card_("tuft", "straw", 0.22, 0.2, 12, dict(p_=side), ["p_ * (ha - 0.2)", "sh - (ha - 0.2) * tan(sway) - 0.02", 0], ["i * 30", 0, "0 - p_ * (92 + sway) + 24 * (rand(i) - 0.5)"], MID), card_("tuft", "straw", 0.24, 0.15, 9, {}, ["0.05 * sin(i * 40)", "sh + 0.055", "0.01 + 0.04 * cos(i * 40)"], [-62, "i * 40", 0], MID),
-     cyl(0.012, 0.007, [0, "hip + (sh - hip) * (0.24 + 0.25 * i)", 0.158], "ivory", NEAR, count=3, turn=[90, 0, 0], round=0.001), tube(0.011, [[f"0.2 * {math.cos(math.radians(a)):.3f}", 0, f"0.01 + 0.118 * {math.sin(math.radians(a)):.3f}"] for a in range(0, 360, 24)] + [[0.2, 0, 0.01]], [0, "hip + 0.05", 0], "rope_sisal", MID), tube(0.009, [["0", 0, 0], [0.02, -0.1, 0.02], [0.045, -0.17, 0.012]], [f"0.02 + {side} * 0.01", "hip + 0.045", 0.13], "rope_sisal", NEAR, count=2, turn=[0, 0, "i * -40"]),
-     # a sack for a head, tied at the neck, its face sewn on
-     lathe([[0.07, -0.05], [0.045, 0], [0.09, 0.04], [0.132, 0.11], [0.135, 0.17], [0.1, 0.24], [0.02, 0.27], [0, 0.27]], [0, "neck", 0.0], "bag_kraft", ALL), hoop(0.05, 0.009, [0, "neck + 0.003", 0], "rope_sisal", MID), cyl(0.021, 0.008, [f"{side} * 0.048", "neck + 0.142", 0.121], "ceramic_black", MID, count=2, turn=[82, 0, 0], round=0.002), prism(0.012, [[-0.018, -0.014], [0.018, -0.014], [0, 0.022]], [0, "neck + 0.118", 0.133], "cloth_terracotta", MID, round=0.002),
-     tube(0.0035, [[x, *on_sack(x)] for x in (-0.065, -0.045, -0.02, 0, 0.02, 0.045, 0.065)], [0, "neck", 0], "ceramic_black", MID), *[bar(0.0025, [[x, on_sack(x)[0] - 0.013, on_sack(x)[1] - 0.004], [x, on_sack(x)[0] + 0.013, on_sack(x)[1] + 0.005]], [0, "neck", 0], "ceramic_black", NEAR) for x in (-0.05, -0.025, 0, 0.025, 0.05)],
-     *[lathe([["0.255", 0.004], [0.262, 0.012], [0.2, 0.022], [0.128, 0.035], ["0.115", 0.12, 0.04], [0.05, 0.15, 0.03], [0, 0.152], [0, 0.13], [0.1, 0.1], [0.118, 0.02], [0.255, 0.004]], [0, "neck + 0.2", -0.004], m, ALL, turn=[-7, 0, -6], when=f"face == {k}") for k, m in enumerate(("straw", "cloth_graphite"))], hoop(0.125, 0.004, [0.004, "neck + 0.248", -0.009], "cloth_terracotta", MID, tall=0.017, turn=[-7, 0, -6]), card_("tuft", "straw", 0.17, 0.13, 8, dict(ah="i * 28 + 80"), ["0.1 * sin(ah)", "neck + 0.205", "0.1 * cos(ah)"], [160, "ah", 0], MID),
+ARM = lambda share: f"(yl + m_ * (0.784 - 0.15 * ({share})) - max(0, ({share}) - 0.135) * m_ * 0.2493 * sway)"  # the height of the crossbar at a share of the measure
+ON = lambda x, y, z: [f"m_ * {x}", f"yl + m_ * {y}", f"m_ * {z}"]
+SMILE = [(-0.030, 0.8875, 0.0608), (-0.020, 0.8835, 0.0640), (-0.010, 0.8812, 0.0660), (0.0, 0.8805, 0.0666), (0.010, 0.8812, 0.0660), (0.020, 0.8835, 0.0635), (0.030, 0.8875, 0.0596)]
+scare = recipe("scarecrow", "Scarecrow", M + "scarecrow of 1.60 to 2.20 m with a pole of 5 cm driven in 40 cm, crossbar of 1.40 to 1.80 m, burlap sack head of 26 cm, old clothes stuffed with straw. The hat is measured on: " + source_of("old_hat"), ["max(w, m_ * 1.0)", "h", "m_ * 0.33"],
+    [W(1.6, 1.2, 2.2, "Abertura dos braços", "Arm span"), H(2.0, 1.5, 2.8), choice("face", "Chapéu", "Hat", "straw", ("straw", "De palha", "Straw"), ("felt", "De feltro", "Felt")), switch("cans", "Latas penduradas", "Hanging tins", True), ratio("sway", "Queda dos braços", "Arm droop", 0.2), stuff("shirt", "Camisa", "Shirt", "cloth_wine", "fabric"), stuff("trousers", "Calça", "Trousers", "cloth_navy", "fabric leather"), HAY("hay_pale", "Palha", "Straw"), WOOD("weathered", "Mastro", "Pole")],
+    [lathe([[0.3, 0], [0.24, 0.05], [0.1, 0.1], [0, 0.11]], [0, 0, 0], "clay_brown", ALL), cyl(0.026, "yl + m_ * 0.80", [0, 0, "0 - m_ * 0.012"], "wood", ALL),
+     *[tube(0.022, [["0 - (%d) * 0.03" % p_, ARM("0"), "0 - m_ * 0.006"], [f"({p_}) * m_ * 0.135", ARM("0.135"), "0 - m_ * 0.006"], [f"({p_}) * ha", ARM("ha / m_"), "0 - m_ * 0.006"]], [0, 0, 0], "wood", ALL) for p_ in (1, -1)],
+     measured("scarecrow_clothes", "m_", [0, "yl", 0], ("shirt", "trousers", "bag_kraft"), pulls=[("sway", droop)]),
+     # straw that looks out at the cuffs, the ankles, the neck and between the buttons
+     card_("tuft", "straw", "m_ * 0.13", "m_ * 0.12", 14, dict(p_=side), ["p_ * m_ * 0.355", ARM("0.355") + " - m_ * 0.004", 0], ["i * 26", 0, "0 - p_ * (96 + 12 * sway) + 30 * (rand(i) - 0.5)"], MID),
+     card_("tuft", "straw", "m_ * 0.12", "m_ * 0.13", 12, {}, [f"{side} * m_ * 0.080 + m_ * 0.02 * (rand(i) - 0.5)", "yl + m_ * 0.045", "m_ * 0.02 * (rand(i + 20) - 0.5)"], ["166 + 28 * rand(i + 40)", "i * 33", 0], MID),
+     card_("tuft", "straw", "m_ * 0.11", "m_ * 0.10", 9, {}, ["m_ * 0.035 * sin(i * 40)", "yl + m_ * 0.800", "m_ * 0.03 * cos(i * 40)"], [58, "i * 40", 0], MID),
+     # a rope round the waist, buttons, patches sewn on
+     tube(0.010, [[f"m_ * 0.093 * {math.cos(math.radians(a)):.3f}", 0, f"m_ * 0.072 * {math.sin(math.radians(a)):.3f}"] for a in range(0, 360, 24)] + [["m_ * 0.093", 0, 0]], [0, "yl + m_ * 0.4815", 0], "rope_sisal", MID), tube(0.009, [[0, 0, 0], ["m_ * 0.012", "0 - m_ * 0.05", "m_ * 0.016"], ["m_ * 0.026", "0 - m_ * 0.10", "m_ * 0.014"]], [f"m_ * (0.012 + {side} * 0.006)", "yl + m_ * 0.481", "m_ * 0.074"], "rope_sisal", NEAR, count=2, turn=[0, 0, "i * -40"]),
+     *[cyl("m_ * 0.0075", 0.006, [0, f"yl + m_ * {y} - 0.003", f"m_ * {z}"], "ivory", NEAR, turn=[90, 0, 0], round=0.001) for y, z in ((0.715, 0.0580), (0.655, 0.0608), (0.595, 0.0660), (0.535, 0.0725))],
+     # a face sewn on the sack: two buttons, a nose of red cloth, a mouth in stitches
+     *[cyl("m_ * 0.0125", 0.007, [f"m_ * {x}", f"yl + m_ * 0.925 - 0.0035", f"m_ * {z}"], "ceramic_black", MID, turn=[86, 0, t], round=0.002) for x, z, t in ((0.027, 0.0575, -22), (-0.027, 0.0588, 22))], prism(0.012, [["0 - m_ * 0.011", "0 - m_ * 0.009"], ["m_ * 0.011", "0 - m_ * 0.009"], [0, "m_ * 0.014"]], ON(0, 0.904, 0.0665), "cloth_terracotta", MID, round=0.003),
+     tube(0.0032, [ON(*p) for p in SMILE], [0, 0, 0], "ceramic_black", MID), *[bar(0.0024, [ON(x, y - 0.0065, z + 0.0008), ON(x, y + 0.0065, z + 0.0008)], [0, 0, 0], "ceramic_black", NEAR) for x, y, z in SMILE[1:-1]],
+     # the hat, a little askew
+     *[p for k, m in enumerate(("straw", "cloth_graphite")) for p in measured("old_hat", "m_ * 0.315", [0, "yl + m_ * 1.004", "0 - m_ * 0.006"], m, turn=[-7, -42, 4], when=f"face == {k}")],
      # a neckerchief, tins that rattle in the wind
-     part("tube", "cloth_mustard", MID, [0, "neck - 0.02", 0.0], radius=0.02, path=[[f"0.075 * {math.cos(math.radians(a)):.3f}", f"0.012 * {math.sin(math.radians(a + 180)):.3f}", f"0.075 * {math.sin(math.radians(a)):.3f}"] for a in range(0, 360, 30)] + [[0.075, 0, 0]]), prism(0.008, [[-0.075, 0], [0, -0.13], [0.075, 0]], [0, "neck - 0.02", 0.098], "cloth_mustard", MID, turn=[-24, 0, 0]),
-     on("cans", [tube(0.0025, [[0, 0, 0], [0, "0 - 0.2 - 0.07 * (i % 2)", 0]], ["(i < 2 ? -1 : 1) * (ha - 0.06 - 0.1 * (i % 2))", "sh - (ha - 0.06 - 0.1 * (i % 2)) * tan(sway)", -0.03], "rope_sisal", MID, count=4), cyl(0.033, 0.1, ["(i < 2 ? -1 : 1) * (ha - 0.06 - 0.1 * (i % 2))", "sh - (ha - 0.06 - 0.1 * (i % 2)) * tan(sway) - 0.3 - 0.07 * (i % 2)", -0.03], ["steel_brushed", "rust_light"], MID, count=4, pick="i % 2", round=0.003)])],
-    dict(ha="w / 2", neck="h - 0.36", sh="neck - 0.07", hip="h * 0.44"),
+     part("tube", "cloth_mustard", MID, [0, "yl + m_ * 0.797", "m_ * 0.002"], radius="m_ * 0.013", path=[[f"m_ * 0.042 * {math.cos(math.radians(a)):.3f}", f"m_ * 0.006 * {math.sin(math.radians(a + 180)):.3f}", f"m_ * 0.042 * {math.sin(math.radians(a)):.3f}"] for a in range(0, 360, 30)] + [["m_ * 0.042", 0, 0]]), sheet(0.004, [["0 - m_ * 0.040", "m_ * 0.004", "m_ * 0.020"], ["m_ * 0.040", "m_ * 0.004", "m_ * 0.020"], ["m_ * 0.004", "0 - m_ * 0.070", "m_ * 0.034"], ["0 - m_ * 0.004", "0 - m_ * 0.070", "m_ * 0.034"]], [0, "yl + m_ * 0.795", "m_ * 0.028"], "cloth_mustard", MID),
+     on("cans", [tube(0.0025, [[0, 0, 0], [0, "0 - 0.2 - 0.07 * (i % 2)", 0]], ["(i < 2 ? -1 : 1) * (ha - 0.04 - 0.09 * (i % 2))", ARM("(ha - 0.04 - 0.09 * (i % 2)) / m_"), "0 - m_ * 0.006"], "rope_sisal", MID, count=4), cyl(0.033, 0.1, ["(i < 2 ? -1 : 1) * (ha - 0.04 - 0.09 * (i % 2))", ARM("(ha - 0.04 - 0.09 * (i % 2)) / m_") + " - 0.3 - 0.07 * (i % 2)", "0 - m_ * 0.006"], ["steel_brushed", "rust_light"], MID, count=4, pick="i % 2", round=0.003)])],
+    dict(m_="h * 0.83", yl="h - m_ * 1.076", ha="max(w / 2, m_ * 0.40)"),
     fixed="z", over=0.1, below=0.01, loose=True, facts=[fact("reach", "Área que protege, cerca de", "Area it guards, about", "round(120 * h)", "m2")])
-
 # ------------------------------------------------------------------ beehives
 hx_ = lambda k: f"(-w / 2 + pitch_ * (({k}) + 0.5))"  # the middle of a hive
 HIVE_COLOURS = ["painted_white", "lacquer_sage", "sign_gold", "painted_sage", "pack_sky"]

@@ -122,8 +122,9 @@ licences += [dict(what="textures/wicker_weave_*.jpg", source="made by tools/make
 _measures = os.path.join(ROOT, "tools", "families", "measures")
 for _f in sorted(os.listdir(_measures)):  # bodies measured by tools/sculpt.py on models of a free licence: the numbers and the pictures
     _n, _s = _f[:-5], json.load(open(os.path.join(_measures, _f), encoding="utf8"))["source"]
-    _free = re.search(r", (?:Sketchfab|Poly Haven), (CC0|CC BY 4\.0), http", _s).group(1)
-    licences.append(dict(what=f"textures/carved_{_n}.png, {_n}_*.jpg, card_{_n}.png and tools/families/measures/{_f}", source="measured by tools/sculpt.py on: " + _s, licence={"CC0": "CC0-1.0", "CC BY 4.0": "CC-BY-4.0"}.get(_free, _free), holder=_s.split(", ")[-4]))
+    _ours = "this project's own" in _s
+    _free = "CC0" if _ours else re.search(r", (?:Sketchfab|Poly Haven), (CC0|CC BY 4\.0), http", _s).group(1)
+    licences.append(dict(what=f"textures/carved_{_n}.png, {_n}_*.jpg, card_{_n}.png and tools/families/measures/{_f}", source="measured by tools/sculpt.py on: " + _s, licence={"CC0": "CC0-1.0", "CC BY 4.0": "CC-BY-4.0"}.get(_free, _free), holder="this project" if _ours else _s.split(", ")[-4]))
 licences += [dict(what="textures/carousel_horse_*_colour.jpg", source="the paint of tools/sculpt.py over the measured carousel horse", licence="CC-BY-4.0", holder="see carousel_horse.json"), dict(what="textures/card_icon_*.png", source="cut by tools/make_icons.py from photographs of paintings: Cleveland Museum of Art 1966.237.a, 1966.237.b, 1966.237.c, 1952.111, 2010.154, https://clevelandart.org/art/1966.237.a", licence="CC0-1.0", holder="Cleveland Museum of Art")]
 extra = os.path.join(ROOT, "tools", "materials")  # what a family needs besides: one file each, {"materials": [[name, finish, rgb, set, rough, metal, family, [pt, en], {more}]]}
 for f in sorted(os.listdir(extra)) if os.path.isdir(extra) else []:
