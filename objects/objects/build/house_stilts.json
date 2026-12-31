@@ -46,7 +46,7 @@
   {"shape": "tube", "let": [{"id": "xa_", "is": "-w / 2 + over_ + (w - 2 * over_) * (i % (nx - 1)) / (nx - 1)"}, {"id": "xb_", "is": "xa_ + (w - 2 * over_) / (nx - 1)"}], "path": [["xa_", "0.25", 0], ["xb_", "h - 0.55", 0]], "at": [0, 0, "-d / 2 + over_ + (d - 2 * over_) * floor(i / (nx - 1)) / (nz - 1) + 0.05"], "radius": 0.035, "section": "square", "count": "(nx - 1) * nz", "when": "((i % (nx - 1)) % 2 == 0) && (brace && h > 1.4)", "material": "beam", "levels": [0, 1]},
   {"shape": "tube", "let": [{"id": "xa_", "is": "-w / 2 + over_ + (w - 2 * over_) * (i % (nx - 1)) / (nx - 1)"}, {"id": "xb_", "is": "xa_ + (w - 2 * over_) / (nx - 1)"}], "path": [["xa_", "h - 0.55", 0], ["xb_", "0.25", 0]], "at": [0, 0, "-d / 2 + over_ + (d - 2 * over_) * floor(i / (nx - 1)) / (nz - 1) + -0.05"], "radius": 0.035, "section": "square", "count": "(nx - 1) * nz", "when": "((i % (nx - 1)) % 2 == 0) && (brace && h > 1.4)", "material": "beam", "levels": [0, 1]},
   {"shape": "box", "size": [0.05, "h + 0.7", 0.09], "at": ["-w * 0.25 + (i % 2 == 0 ? -1 : 1) * 0.24", "-0.1", "d / 2 + 0.10"], "count": 2, "round": 0.005, "grain": "y", "material": "beam", "levels": [0, 2], "when": "ladder"},
-  {"shape": "cyl", "size": [0.018, 0.44, 0.018], "at": ["-w * 0.25 + 0.22", "0.10 + (h - 0.12) * i / (nr - 1)", "d / 2 + 0.10"], "count": "nr", "turn": [0, 0, 90], "material": "beam", "levels": [0, 1], "when": "ladder"}
+  {"shape": "cyl", "size": [0.018, 0.48, 0.018], "at": ["-w * 0.25", "(0.10 + (h - 0.12) * i / (nr - 1)) - (0.48) / 2", "d / 2 + 0.10"], "turn": [0, 0, 90], "count": "nr", "material": "beam", "levels": [0, 1], "when": "ladder"}
  ],
  "anchors": [
   {"id": "house", "kind": "surface", "at": [0, "h", 0], "face": 0}

@@ -62,10 +62,10 @@
   {"shape": "box", "size": [0.03, 0.84, 0.03], "at": ["(i < nz_ ? -1 : 1) * (w / 2 - 0.05)", "h + 0.12", "-d / 2 + 0.05 + (d - 0.1) * (i % nz_ + 0.5) / nz_"], "count": "2 * nz_", "round": 0.003, "grain": "y", "material": "deck", "levels": [0, 1], "when": "rail"},
   {"shape": "tube", "path": [["-1 * 0.24", 0, "d / 2 + 0.05 + h * 0.24"], ["-1 * 0.24", "h + 0.9", "d / 2 + 0.05 - 0.9 * 0.24"]], "at": [0, 0, 0], "radius": 0.032, "section": "square", "material": "beam", "levels": [0, 2], "when": "climb == 1"},
   {"shape": "tube", "path": [["1 * 0.24", 0, "d / 2 + 0.05 + h * 0.24"], ["1 * 0.24", "h + 0.9", "d / 2 + 0.05 - 0.9 * 0.24"]], "at": [0, 0, 0], "radius": 0.032, "section": "square", "material": "beam", "levels": [0, 2], "when": "climb == 1"},
-  {"shape": "cyl", "size": [0.02, 0.48, 0.02], "at": [0.24, "h * (i + 1) / (nr + 0.4)", "d / 2 + 0.05 + (h - h * (i + 1) / (nr + 0.4)) * 0.24"], "count": "nr", "turn": [0, 0, 90], "material": "deck", "levels": [0, 1], "when": "climb == 1"},
+  {"shape": "cyl", "size": [0.02, 0.5, 0.02], "at": [0, "(h * (i + 1) / (nr + 0.4)) - (0.5) / 2", "d / 2 + 0.05 + (h - h * (i + 1) / (nr + 0.4)) * 0.24"], "turn": [0, 0, 90], "count": "nr", "material": "deck", "levels": [0, 1], "when": "climb == 1"},
   {"shape": "tube", "path": [["-1 * 0.2", "h - 0.03", "d / 2 - 0.02"], ["-1 * 0.2", "h * 0.6", "d / 2 + 0.03"], ["-1 * 0.2", 0.12, "d / 2 + 0.02"]], "at": [0, 0, 0], "radius": 0.012, "bend": 0.2, "material": "rope_sisal", "levels": [0, 2], "when": "climb == 2"},
   {"shape": "tube", "path": [["1 * 0.2", "h - 0.03", "d / 2 - 0.02"], ["1 * 0.2", "h * 0.6", "d / 2 + 0.03"], ["1 * 0.2", 0.12, "d / 2 + 0.02"]], "at": [0, 0, 0], "radius": 0.012, "bend": 0.2, "material": "rope_sisal", "levels": [0, 2], "when": "climb == 2"},
-  {"shape": "cyl", "size": [0.02, 0.46, 0.02], "at": [0.23, "0.2 + (h - 0.3) * i / nr", "d / 2 + 0.028"], "count": "nr", "turn": [0, 0, 90], "material": "deck", "levels": [0, 1], "when": "climb == 2"}
+  {"shape": "cyl", "size": [0.02, 0.46, 0.02], "at": [0, "(0.2 + (h - 0.3) * i / nr) - (0.46) / 2", "d / 2 + 0.028"], "turn": [0, 0, 90], "count": "nr", "material": "deck", "levels": [0, 1], "when": "climb == 2"}
  ],
  "anchors": [
   {"id": "house", "kind": "surface", "at": [0, "h", 0], "face": 0}

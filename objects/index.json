@@ -22473,6 +22473,150 @@
     900
    ],
    "sheltered": true
+  },
+  {
+   "id": "blast_furnace",
+   "name": {
+    "pt": "Alto-forno",
+    "en": "Blast furnace"
+   },
+   "group": "city.industry",
+   "place": "ground",
+   "path": "objects/objects/city/blast_furnace.json",
+   "picture": "objects/pictures/blast_furnace.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
+   "id": "cement_kiln",
+   "name": {
+    "pt": "Forno de cimento",
+    "en": "Cement kiln"
+   },
+   "group": "city.industry",
+   "place": "ground",
+   "path": "objects/objects/city/cement_kiln.json",
+   "picture": "objects/pictures/cement_kiln.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
+   "id": "flare_stack",
+   "name": {
+    "pt": "Tocha de refinaria",
+    "en": "Flare stack"
+   },
+   "group": "city.industry",
+   "place": "ground",
+   "path": "objects/objects/city/flare_stack.json",
+   "picture": "objects/pictures/flare_stack.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
+   "id": "launch_pad",
+   "name": {
+    "pt": "Plataforma de lançamento",
+    "en": "Launch pad"
+   },
+   "group": "city.industry",
+   "place": "ground",
+   "path": "objects/objects/city/launch_pad.json",
+   "picture": "objects/pictures/launch_pad.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
+   "id": "mine_headframe",
+   "name": {
+    "pt": "Torre de poço de mina",
+    "en": "Mine headframe"
+   },
+   "group": "city.industry",
+   "place": "ground",
+   "path": "objects/objects/city/mine_headframe.json",
+   "picture": "objects/pictures/mine_headframe.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
+   "id": "oil_platform",
+   "name": {
+    "pt": "Módulo de plataforma",
+    "en": "Offshore platform"
+   },
+   "group": "city.industry",
+   "place": "ground",
+   "path": "objects/objects/city/oil_platform.json",
+   "picture": "objects/pictures/oil_platform.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
+   "id": "oil_pumpjack",
+   "name": {
+    "pt": "Cavalo de pau",
+    "en": "Pumpjack"
+   },
+   "group": "city.industry",
+   "place": "ground",
+   "path": "objects/objects/city/oil_pumpjack.json",
+   "picture": "objects/pictures/oil_pumpjack.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
+   "id": "reactor_dome",
+   "name": {
+    "pt": "Edifício de reator",
+    "en": "Reactor building"
+   },
+   "group": "city.industry",
+   "place": "ground",
+   "path": "objects/objects/city/reactor_dome.json",
+   "picture": "objects/pictures/reactor_dome.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
+   "id": "refinery_column",
+   "name": {
+    "pt": "Torre de refinaria com tubulação",
+    "en": "Refinery column"
+   },
+   "group": "city.industry",
+   "place": "ground",
+   "path": "objects/objects/city/refinery_column.json",
+   "picture": "objects/pictures/refinery_column.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
   }
  ]
 }

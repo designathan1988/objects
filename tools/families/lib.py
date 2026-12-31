@@ -97,6 +97,7 @@ def cyl(r, h, at, material, levels=MID, top=None, **k):
 ball = lambda r, at, material, levels=NEAR, **k: part("ball", material, levels, at, size=[r], **k)
 puff = lambda w, h, d, at, material, levels=MID, **k: part("puff", material, levels, at, size=[w, h, d], **k)
 prism = lambda deep, points, at, material, levels=MID, **k: part("prism", material, levels, at, size=[deep], points=points, **k)
+rod = lambda r, long, at, material, levels=MID, way="x", **k: cyl(r, long, [at[0], f"({at[1]}) - ({long}) / 2", at[2]], material, levels, turn=k.pop("turn", [0, 0, 90] if way == "x" else [90, 0, 0]), **k)  # a cylinder that lies along x or z; `at` is its middle: what is turned turns about its own middle
 lathe = lambda points, at, material, levels=MID, **k: part("lathe", material, levels, at, points=points, **k)
 tube = lambda r, path, at, material, levels=MID, **k: part("tube", material, levels, at, radius=r, path=path, **k)
 sheet = lambda thick, points, at, material, levels=MID, **k: part("sheet", material, levels, at, size=[thick], points=points, flat=True if "sag" not in k else None, **k)
