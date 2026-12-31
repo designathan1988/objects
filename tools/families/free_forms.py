@@ -37,7 +37,7 @@ slab = recipe("slab_free", "Free-form slab", M + "slabs of 12 to 30 cm on round 
      # slim columns that follow the outline, a ring inside where the slab is wide
      *[cyl("rp_", "h - t + 0.01", [f"({line_[::-1][3 * k][0]}) * 0.70", 0, f"({line_[::-1][3 * k][1]}) * 0.70"], "posts", ALL) for k in range(8)], *[cyl("rp_ * 1.9", 0.02, [f"({line_[::-1][3 * k][0]}) * 0.70", 0, f"({line_[::-1][3 * k][1]}) * 0.70"], "posts", MID, round=0.004) for k in range(8)],
      tube("t * 0.06", [[f"hx_ + (hr_ + t * 0.05) * {num(B_(a))}", 0, f"-(hz_ + (hr_ + t * 0.05) * {num(A_(a))})"] for a in range(0, 361, 20)], [0, "h", 0], "body", MID, when="hole", around=6)],
-    dict(rp_="clamp(max(w, d) * 0.009, 0.07, 0.25)", hr_="min(w, d) * 0.11", hx_="w * 0.06", hz_="d * 0.05"), mount=0, over="w * 0.05 + 0.1", loose=True, facts=[fact("reach", "Maior alcance", "Longest reach", "max(w, d) / 2", "m")])
+    dict(rp_="clamp(max(w, d) * 0.009, 0.07, 0.25)", qm_="min(1, 1.6 * min(min(min(q0, q1), min(q2, q3)), min(min(q4, q5), min(q6, q7))))", hr_="min(w, d) * 0.11 * qm_", hx_="w * 0.06 * qm_", hz_="d * 0.05 * qm_"), mount=0, over="w * 0.05 + 0.1", loose=True, facts=[fact("reach", "Maior alcance", "Longest reach", "max(w, d) / 2", "m")])
 
 # ------------------------------------------------------------------ a roof over any plan of wings: ridges, hips, valleys
 join = lambda a, b, c, k1, k2: " + ".join(q for q in ([a] if a != "0" else []) + ([f"({b}) * {k1}"] if k1 and b != "0" else []) + ([f"({c}) * {k2}"] if k2 and c != "0" else [])) or "0"
