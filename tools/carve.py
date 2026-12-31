@@ -259,7 +259,7 @@ def anthemion():
             b = math.radians(a)
             f.stroke(bow((d, 0.30), (d + long_ * math.sin(b), 0.30 + long_ * math.cos(b)), -0.14 * np.sign(a)), [wide * v for v in drop], [0.02, 0.05, 0.04], spoon(0.6), "most")
         for s in (1, -1):
-            curl = [(x + s * (0.235 + (0.12 - 0.0080 * q) * math.cos(0.45 * q - 2.6)), 0.20 + (0.12 - 0.0080 * q) * math.sin(0.45 * q - 2.6)) for q in range(14)]
+            curl = [(x + s * (0.235 + (0.12 - 0.0080 * q) * math.cos(0.45 * q - 2.6)), 0.20 + (0.12 - 0.0080 * q) * math.sin(0.45 * q - 2.6)) for q in (0.25 * k for k in range(56))]
             f.stroke([(x + s * 0.03, 0.27)] + curl, [0.030, 0.028, 0.020], [0.02, 0.05], half_round(1.0), "most")
             f.stroke(bow((d - s * 0.03, 0.27), (x + s * (w - 0.24) if s < 0 else d - 0.26, 0.10), 0.0) if False else bow((d + s * 0.02, 0.27), (d + s * 0.25, 0.085), s * 0.20), [0.028, 0.024], [0.03, 0.03], half_round(1.0), "most")
         q = np.hypot((f.x - x) / 0.075, (f.y - 0.29) / 0.085)
@@ -305,7 +305,190 @@ def interlace():
     f.save("interlace", 1.0, ground=-0.08)
 
 
-ALL = dict(acanthus=acanthus, egg_dart=egg_dart, beads=beads, volute=volute, rosette=rosette, vine=vine, anthemion=anthemion, guilloche=guilloche, lotus=lotus, interlace=interlace)
+def hieroglyphs():
+    """Seven columns of signs between upright lines, sunk into the wall as on an Egyptian shaft: each sign is hollowed out and rounded within its hollow. Goes on at both ends and upwards."""
+    f = Field(7.0, 7.0, 1024, tile=True)
+    ground = np.zeros(f.x.shape)
+    f.put(ground, f.y > -1)
+    cut, body = np.zeros(f.x.shape), np.full(f.x.shape, NONE)  # what is cut away, and the round forms left standing in it
+
+    def shape(mask_to_edge):  # distance inside the outline, positive within
+        nonlocal cut, body
+        d = mask_to_edge
+        cut = np.maximum(cut, np.clip((d + 0.030) / 0.030, 0, 1))
+        body = np.maximum(body, np.where(d > 0, -0.085 + np.minimum(0.075, np.sqrt(np.maximum(d, 0) * 0.055)), NONE))
+
+    X, Y = f.x, f.y
+    oval = lambda x, y, a, b: (1 - np.hypot((X - x) / a, (Y - y) / b)) * min(a, b)
+    ring_ = lambda x, y, a, b, t: t / 2 - np.abs(np.hypot((X - x) / a, (Y - y) / b) - 1) * min(a, b)
+
+    def seg(x0, y0, x1, y1, w0, w1=None):
+        ux, uy = x1 - x0, y1 - y0
+        t = np.clip(((X - x0) * ux + (Y - y0) * uy) / (ux * ux + uy * uy), 0, 1)
+        return w0 + ((w1 if w1 is not None else w0) - w0) * t - np.hypot(X - x0 - t * ux, Y - y0 - t * uy)
+
+    def path(points, w):
+        return np.max([seg(*a, *b, w) for a, b in zip(points, points[1:])], 0)
+
+    def ankh(x, y):
+        shape(np.maximum.reduce([ring_(x, y + 0.20, 0.13, 0.19, 0.085), seg(x, y - 0.42, x, y, 0.045, 0.035), seg(x - 0.24, y - 0.02, x, y - 0.02, 0.055, 0.035), seg(x + 0.24, y - 0.02, x, y - 0.02, 0.055, 0.035)]))
+
+    def sun(x, y):
+        shape(np.maximum(ring_(x, y + 0.10, 0.23, 0.23, 0.06), oval(x, y + 0.10, 0.10, 0.10)))
+        shape(seg(x - 0.28, y - 0.30, x + 0.28, y - 0.30, 0.045))
+
+    def water(x, y):
+        for k in (-0.24, 0.0, 0.24):
+            shape(path([(x - 0.36 + 0.09 * q, y + k + (0.055 if q % 2 else -0.055)) for q in range(9)], 0.034))
+
+    def reed(x, y):
+        shape(np.maximum(seg(x, y - 0.44, x, y - 0.05, 0.030), seg(x + 0.02, y - 0.16, x + 0.05, y + 0.36, 0.065, 0.045) + 0.045 * np.clip(1 - np.abs(Y - y - 0.10) / 0.32, 0, 1)))
+
+    def eye(x, y):
+        shape(path([(x - 0.38, y + 0.02), (x - 0.18, y + 0.14), (x + 0.06, y + 0.16), (x + 0.26, y + 0.06), (x + 0.38, y + 0.00)], 0.030))
+        shape(path([(x - 0.38, y + 0.02), (x - 0.16, y - 0.08), (x + 0.08, y - 0.09), (x + 0.38, y + 0.00)], 0.026))
+        shape(oval(x - 0.03, y + 0.035, 0.085, 0.085))
+        shape(path([(x - 0.36, y + 0.20), (x - 0.10, y + 0.31), (x + 0.16, y + 0.29), (x + 0.38, y + 0.17)], 0.030))
+        shape(path([(x - 0.02, y - 0.10), (x + 0.02, y - 0.36)], 0.030))
+        shape(path([(x + 0.10, y - 0.10), (x + 0.24, y - 0.26), (x + 0.34, y - 0.30), (x + 0.36, y - 0.22), (x + 0.29, y - 0.20)], 0.024))
+
+    def djed(x, y):
+        shape(np.maximum(seg(x, y - 0.42, x, y + 0.40, 0.085, 0.060), seg(x - 0.17, y - 0.41, x + 0.17, y - 0.41, 0.045)))
+        for k in (0.06, 0.17, 0.28, 0.39):
+            shape(seg(x - 0.22, y + k, x + 0.22, y + k, 0.036))
+
+    def basket(x, y):
+        shape(np.minimum(oval(x, y + 0.12, 0.38, 0.40), (y + 0.12) - Y))
+        shape(seg(x - 0.40, y + 0.17, x + 0.40, y + 0.17, 0.034))
+
+    def bird(x, y):  # a falcon, standing
+        shape(np.maximum.reduce([oval(x - 0.02, y + 0.04, 0.17, 0.25) + 0, seg(x - 0.06, y + 0.12, x - 0.14, y + 0.30, 0.11, 0.085), oval(x - 0.15, y + 0.33, 0.10, 0.09), seg(x - 0.22, y + 0.33, x - 0.29, y + 0.27, 0.035, 0.010), seg(x + 0.02, y - 0.02, x + 0.26, y - 0.34, 0.11, 0.050)]))
+        shape(np.maximum(seg(x - 0.05, y - 0.18, x - 0.06, y - 0.38, 0.034, 0.026), seg(x + 0.05, y - 0.18, x + 0.04, y - 0.38, 0.034, 0.026)))
+        shape(seg(x - 0.20, y - 0.41, x + 0.12, y - 0.41, 0.032))
+
+    def scarab(x, y):
+        shape(oval(x, y - 0.06, 0.17, 0.22))
+        shape(np.maximum(oval(x, y + 0.19, 0.14, 0.09), oval(x, y + 0.31, 0.10, 0.05)))
+        for s in (1, -1):
+            shape(path([(x + s * 0.13, y + 0.20), (x + s * 0.27, y + 0.30), (x + s * 0.22, y + 0.42)], 0.028))
+            shape(path([(x + s * 0.17, y + 0.02), (x + s * 0.31, y + 0.00), (x + s * 0.33, y - 0.14)], 0.024))
+            shape(path([(x + s * 0.14, y - 0.18), (x + s * 0.28, y - 0.26), (x + s * 0.24, y - 0.42)], 0.026))
+
+    def feather(x, y):
+        shape(seg(x - 0.02, y - 0.38, x + 0.03, y + 0.28, 0.105, 0.085))
+        shape(ring_(x + 0.10, y + 0.30, 0.10, 0.10, 0.05))
+
+    def viper(x, y):
+        shape(path([(x + 0.38, y - 0.12), (x + 0.16, y - 0.12), (x + 0.02, y - 0.04), (x - 0.12, y - 0.12), (x - 0.26, y - 0.06), (x - 0.30, y + 0.12), (x - 0.38, y + 0.16)], 0.050))
+        shape(np.maximum(seg(x - 0.31, y + 0.18, x - 0.24, y + 0.34, 0.020, 0.010), seg(x - 0.37, y + 0.20, x - 0.36, y + 0.36, 0.020, 0.010)))
+
+    def leg(x, y):
+        shape(np.maximum(seg(x - 0.04, y + 0.38, x - 0.02, y - 0.30, 0.085, 0.055), seg(x - 0.05, y - 0.34, x + 0.22, y - 0.36, 0.055, 0.035)))
+
+    signs = [ankh, bird, sun, reed, eye, djed, water, scarab, basket, feather, viper, leg]
+    for c in range(7):
+        order = [signs[(c * 5 + r) % len(signs)] for r in range(6)]
+        for r, sign in enumerate(order):
+            sign(-3.0 + c, 0.80 + r * 1.06)
+        x = -3.5 + c
+        for q in (x, x + 7):
+            line = 0.022 - np.abs(X - q)
+            cut = np.maximum(cut, np.where((Y > 0.22) & (Y < 6.78), np.clip((line + 0.016) / 0.016, 0, 1), 0))
+    for y in (0.10, 6.90):  # the lines that shut each field
+        cut = np.maximum(cut, np.clip((0.030 - np.abs(Y - y) + 0.018) / 0.018, 0, 1))
+    f.z = np.where(body > NONE + 1, body, -0.085 * cut)
+    f.save("hieroglyphs", 1.0, ground=0.0, hollow=1.2)
+
+
+def garlands():
+    """Swags of pearls hung from flowers, a tassel under each: what runs about an Indian column."""
+    f = Field(4.0, 1.5, 1024, tile=True)
+    f.put(np.full(f.x.shape, -0.08), f.y > -1)
+
+    def one(x, w):
+        for rope, (drop_, r) in enumerate(((0.62, 0.052), (0.42, 0.040), (0.24, 0.032))):
+            many = [17, 19, 21][rope]
+            for k in range(many):
+                t = (k + 0.5) / many * 2 - 1
+                gx, gy = x + t * 0.44, 1.18 - drop_ * (1 - t * t)
+                q = np.hypot(f.x - gx, f.y - gy) / r
+                f.put(-0.04 + r * 1.05 * np.sqrt(np.maximum(0, 1 - q ** 2)), q < 1, "most")
+        q = np.hypot((f.x - x) / 0.10, (f.y - 0.46) / 0.075)
+        f.put(-0.03 + 0.10 * np.sqrt(np.maximum(0, 1 - q ** 2)), q < 1, "most")
+        for s in (-0.6, -0.2, 0.2, 0.6):
+            f.stroke([(x + s * 0.09, 0.42), (x + s * 0.17, 0.08)], [0.022, 0.030, 0.024], [0.0, 0.02], half_round(1.0), "most")
+        d = x + w / 2
+        for k in range(8):
+            a = math.radians(45 * k)
+            f.stroke(bow((d + 0.03 * math.sin(a), 1.22 + 0.03 * math.cos(a)), (d + 0.17 * math.sin(a), 1.22 + 0.17 * math.cos(a)), 0.0), [0.02, 0.050, 0.062, 0.045, 0.01], [0.03, 0.06, 0.02], half_round(0.5), "most")
+        q = np.hypot(f.x - d, f.y - 1.22) / 0.055
+        f.put(0.05 + 0.05 * np.sqrt(np.maximum(0, 1 - q ** 2)), q < 1, "most")
+        f.stroke([(d, 1.04), (d, 0.60)], [0.018, 0.022, 0.050, 0.020], [0.0, 0.02], half_round(1.0), "most")
+
+    rows_of(f, one, 4)
+    f.stroke([(-2.2, 1.455), (2.2, 1.455)], [0.040] * 2, [0.0] * 2, half_round(1.0), "most")
+    f.save("garlands", 1.0, ground=-0.08)
+
+
+def gadroons():
+    """Full round lobes side by side, a sharp valley between them: the ribbed cushion."""
+    f = Field(4.0, 1.0, 1024, tile=True)
+    f.put(np.full(f.x.shape, -0.05), f.y > -1)
+    rows_of(f, lambda x, w: f.stroke([(x, -0.35), (x, 0.5), (x, 1.35)], [0.27, 0.27, 0.27], [0.0] * 2, half_round(0.95), "most"), 8)
+    f.save("gadroons", 1.0, ground=-0.05)
+
+
+def papyrus():
+    """The open flower of the papyrus: slender stems close together, broad sheaths over their feet."""
+    f = Field(4.0, 2.0, 1024, tile=True)
+    f.put(np.full(f.x.shape, -0.05), f.y > -1)
+    rows_of(f, lambda x, w: f.stroke([(x, 0.1), (x, 1.2), (x, 1.98)], [0.040, 0.046, 0.060], [0.0] * 2, half_round(1.0), "most"), 32)
+    sheath = lambda x, high, wide, low: f.stroke([(x, -0.2), (x, high * 0.5), (x, high)], [wide, wide * 1.04, wide * 0.96, wide * 0.66, wide * 0.30, 0.01], [low, low + 0.04, low + 0.03], lambda d, t: 0.10 * (1 - d ** 2) + 0.10 * np.exp(-((d - 0.90) / 0.07) ** 2) + 0.05 * np.exp(-((d - 0.45) / 0.05) ** 2) - 0.2 * np.maximum(0, d - 0.95) / 0.05)
+    rows_of(f, lambda x, w: sheath(x + w / 2, 1.05, 0.30, 0.05), 4)
+    rows_of(f, lambda x, w: sheath(x, 1.45, 0.42, 0.09), 4)
+    f.save("papyrus", 1.0, ground=-0.05)
+
+
+def palmette():
+    """One palmette standing free on two scrolls: the leaf at a gable's ridge and corners, on a gravestone, over a mirror."""
+    f = Field(2.0, 2.0, 1024)
+    for a, long_, wide in ((-96, 0.92, 0.082), (96, 0.92, 0.082), (-74, 1.10, 0.090), (74, 1.10, 0.090), (-50, 1.27, 0.098), (50, 1.27, 0.098), (-25, 1.42, 0.106), (25, 1.42, 0.106), (0, 1.50, 0.115)):
+        b = math.radians(a)
+        f.stroke(bow((0.07 * math.sin(b), 0.46), (long_ * 0.80 * math.sin(b), 0.46 + long_ * (0.52 + 0.48 * math.cos(b)) - 0.30 * abs(math.sin(b)) * (abs(a) > 60)), 0.15 * np.sign(a)), [wide * v for v in (0.42, 0.52, 0.70, 0.95, 1.2, 1.3, 1.1, 0.45)], [0.04, 0.09, 0.10], lambda d, t: 0.70 * (0.75 - (d - 0.62) ** 2 * 1.7) - 0.45 * np.maximum(0, d - 0.88) / 0.12, "most")
+    for s in (1, -1):
+        curl = [(s * (0.56 + (0.30 - 0.0145 * q) * math.cos(0.36 * q + 2.7)), 0.30 + (0.30 - 0.0145 * q) * math.sin(0.36 * q + 2.7)) for q in (0.2 * k for k in range(100))]
+        f.stroke([(s * 0.10, 0.50)] + curl[3:], [0.050, 0.060, 0.055, 0.035], [0.05, 0.08, 0.10], lambda d, t: 0.62 * np.sqrt(np.maximum(0, 1 - d ** 4)) - 0.30 * np.exp(-(d / 0.35) ** 2), "most")
+    f.stroke([(-0.95, 0.045), (0.95, 0.045)], [0.044] * 2, [0.03] * 2, half_round(1.0), "most")
+    q = np.hypot(f.x / 0.15, (f.y - 0.46) / 0.13)
+    f.put(0.12 + 0.12 * np.sqrt(np.maximum(0, 1 - q ** 2)), q < 1, "most")
+    f.save("palmette", 1.0)
+
+
+def wreath():
+    """A laurel wreath: leaves in threes with berries between them, tied below."""
+    f = Field(2.0, 2.0, 1024)
+    f.stroke([(0.76 * math.sin(math.radians(a)), 1 + 0.76 * math.cos(math.radians(a))) for a in range(0, 361, 6)], [0.075] * 2, [0.0] * 2, half_round(0.8), "most")
+    for s in (1, -1):
+        for k in range(14):
+            a = 172 - 12.4 * k
+            for off_, lean, long_ in ((-0.075, -26, 0.20), (0.075, 26, 0.20), (0.0, 0, 0.235)):
+                r, b = 0.76 + off_, math.radians(a)
+                x, y = s * r * math.sin(b), 1 + r * math.cos(b)
+                d = math.radians(a - 90 - lean * -1)
+                f.stroke(bow((x, y), (x + s * long_ * math.sin(d), y + long_ * math.cos(d)), 0.0), [0.012, 0.040, 0.052, 0.048, 0.030, 0.004], [0.05 + 0.02 * (off_ == 0), 0.09 + 0.03 * (off_ == 0), 0.05], lambda q, t: 0.55 * (1 - q ** 2) + 0.35 * np.exp(-(q / 0.10) ** 2), "most")
+            b = math.radians(a - 6)
+            for r in (0.70, 0.83):
+                q = np.hypot(f.x - s * r * math.sin(b), f.y - 1 - r * math.cos(b)) / 0.024
+                f.put(0.10 + 0.028 * np.sqrt(np.maximum(0, 1 - q ** 2)), q < 1, "most")
+    for a in (-24, 24):  # the ribbon
+        b = math.radians(a)
+        f.stroke(bow((0, 0.24), (0.42 * math.sin(b) * 1.2, 0.02), 0.12 * np.sign(a)), [0.045, 0.040, 0.050], [0.10, 0.06], lambda q, t: 0.25 * (1 - q ** 4) - 0.18 * np.exp(-((q - 0.5) / 0.2) ** 2), "most")
+    q = np.hypot(f.x / 0.085, (f.y - 0.235) / 0.075)
+    f.put(0.14 + 0.07 * np.sqrt(np.maximum(0, 1 - q ** 2)), q < 1, "most")
+    f.save("wreath", 1.0)
+
+
+ALL = dict(acanthus=acanthus, egg_dart=egg_dart, beads=beads, volute=volute, rosette=rosette, vine=vine, anthemion=anthemion, guilloche=guilloche, lotus=lotus, interlace=interlace, hieroglyphs=hieroglyphs, garlands=garlands, gadroons=gadroons, papyrus=papyrus, palmette=palmette, wreath=wreath)
 if __name__ == "__main__":
     for name in sys.argv[1:] or ALL:
         ALL[name]()

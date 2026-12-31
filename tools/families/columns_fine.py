@@ -4,7 +4,7 @@ import math
 from lib import *
 from facade import M, METAL, STONE, on
 from kit_facade import coil
-from carving import D, acanthus, band, c_, num, plaque, ribbon, rolled, s_, strap, volutes
+from carving import D, through, acanthus, band, c_, num, plaque, ribbon, rolled, s_, strap, volutes, wrap
 
 BODY = lambda d="limestone", pt="Pedra", en="Stone", id="body": stuff(id, pt, en, d, "stone wall rock wood clay concrete")
 rows = rows_ = lambda q: [[D(a), D(b)] for a, b in q]
@@ -89,15 +89,16 @@ def plate(y, half, high, bow, m, lv=ALL, cut=0.09):
     return prism(D(high), rows(q), [0, f"{y} + {D(high / 2)}", 0], m, lv, turn=[-90, 0, 0], round=0.004)
 
 
-def corinth(y, m, r=0.42, when=None):
-    """Two rings of eight acanthus leaves round a bell, stalks between them whose scrolls carry the corners and meet in the middle of each side, a slab with hollow sides."""
+def corinth(y, m, r=0.42, lean=False):
+    """Two rings of eight acanthus leaves round a bell, stalks between them whose scrolls carry the corners and meet in the middle of each side, a slab with hollow sides. `lean`: one of many in a row."""
+    fine = dict(rows=5, cols=2) if lean else {}
     first = [(0.440, 0.05), (0.446, 0.17), (0.462, 0.29), (0.505, 0.375), (0.568, 0.405), (0.618, 0.372), (0.620, 0.315)]
     second = [(0.440, 0.05), (0.450, 0.26), (0.470, 0.45), (0.522, 0.595), (0.600, 0.648), (0.665, 0.612), (0.668, 0.540)]
     third = [(0.452, 0.42), (0.466, 0.58), (0.500, 0.70), (0.560, 0.762), (0.612, 0.745), (0.618, 0.705)]
     corner, inner = rolled((0.455, 0.56), [(0.475, 0.66), (0.545, 0.785)], (0.705, 0.845), 0.10, 1.35), rolled((0.455, 0.60), [(0.468, 0.70), (0.488, 0.79)], (0.545, 0.858), 0.062, 1.2)
     return [turned([*roll(r, 0.0, 0.055, seg=4), (r - 0.008, 0.06), (r, 0.5), (r + 0.03, 0.78), (r + 0.11, 0.915), (r + 0.13, 0.93), (r + 0.13, 0.955)], y, m, MID),
-            *acanthus(first, 0.180, y, m, 8, foot=0.30), *acanthus(second, 0.182, y, m, 8, 22.5), *acanthus(third, 0.120, y, m, 8, 0, foot=0.32, rows=6),
-            strap(corner, 0.062, y, m, 4, 45), strap(corner[::3] + corner[-1:], 0.062, y, m, 4, 45, lv=[1, 1]), strap(inner, 0.042, y, m, 8, 0, thick=0.022, pair=13),
+            *acanthus(first, 0.180, y, m, 8, foot=0.30, **fine), *acanthus(second, 0.182, y, m, 8, 22.5, **fine), *acanthus(third, 0.120, y, m, 8, 0, foot=0.32, **(fine or dict(rows=6))),
+            strap(corner[::2] + corner[-1:] if lean else corner, 0.062, y, m, 4, 45), strap(corner[::3] + corner[-1:], 0.062, y, m, 4, 45, lv=[1, 1]), strap(inner[::2] + inner[-1:] if lean else inner, 0.042, y, m, 8, 0, thick=0.022, pair=13),
             plate(f"{y} + {D(0.955)}", 0.695, 0.055, 0.115, m), plate(f"{y} + {D(1.01)}", 0.735, 0.09, 0.125, m),
             plaque(D(0.21), D(0.21), [f"{D(0.632)} * sin(i * 90)", f"{y} + {D(1.03)}", f"{D(0.632)} * cos(i * 90)"], m, "rosette", [0, "i * 90", 0], MID, 4)]
 
@@ -191,6 +192,48 @@ romanesque = recipe("column_romanesque", "Romanesque column", M + "shafts of 5 t
      on("cap == 0", cushion("yc", "cap_")), on("cap == 1", scalloped("yc", "cap_")), on("cap == 2", LEAFY("yc", "cap_")), on("cap == 3", interlace("yc", "cap_")), ABACUS("yc", "cap_")],
     dict(dm="clamp(w, h / 13, h / 4)", yc="h - dm", zn="max(1, min(36, round((yc - dm * 0.63) / (dm * 0.24))))", zs="(yc - dm * 0.63) / zn", tw_="360 * (yc - dm * 0.63) / (dm * 3.4)"), over="dm * 0.2", **SEEN)
 
+# ------------------------------------------------------------------ the Gothic pier: shafts about a core, each with its own base, rings and capital
+GO = dict(sh_="form == 0 ? 4 : form == 1 ? 8 : 16", a_="360 / sh_ * i", big="form == 0 ? 1 : i % (sh_ / 4) == 0 ? 1 : form == 1 ? 0.74 : i % 2 == 0 ? 0.74 : 0.56", rg="dm * (form == 2 ? 0.105 : 0.128) * big", ax="dm * 0.40 * sin(a_)", az="dm * 0.40 * cos(a_)")
+each = dict(count="form == 0 ? 4 : form == 1 ? 8 : 16", let=GO)
+R_ = lambda q: "0" if q == 0 else f"rg * {num(q)}"
+def on_shaft(points, y, coarse=(), **k):
+    """The same moulding on every shaft; `coarse`: which of its points are enough from twelve metres."""
+    one = lambda q, lv: lathe([[R_(a), b if isinstance(b, str) else D(b)] for a, b in q], ["ax", y, "az"], "body", lv, **{**each, **k})
+    return [one(points, NEAR), one([points[n] for n in coarse], [1, 1])]
+
+
+def laid_leaf(spine, wide, many, phase, foot, rows=5):
+    """Leaves round the head of each shaft: `spine` in radii of the shaft (out) and in diameters of the pier (up)."""
+    net, uv = [], []
+    for j in range(rows + 1):
+        v = j / rows
+        R, h = through(spine, v)
+        for q in (-1, 0, 1):
+            a = f"(b_ + {num(math.degrees(q * wide / max(0.9, R)))})"
+            net.append([f"rg * {num(R + 0.10 * abs(q) * (0.3 + v))} * sin({a})", D(h), f"rg * {num(R + 0.10 * abs(q) * (0.3 + v))} * cos({a})"])
+            uv.append([(q + 1) / 2, round(foot + (1 - foot) * v, 4)])
+    let = {"p": f"floor(i / {many})", "b_": f"(i % {many}) * {num(360 / many)} + {num(phase)} + a_", **{k: v.replace("i ", "p ").replace("* i", "* p") for k, v in GO.items()}}
+    let = {k: let[k] for k in ("p", "sh_", "a_", "b_", "big", "rg", "ax", "az")}
+    return shell(3, net, 0.004, ["ax", "yc", "az"], "body", NEAR, points=uv, picture="carved_acanthus", steps=1, hide="left right top bottom", count=f"(form == 0 ? 4 : form == 1 ? 8 : 16) * {many}", let=let, when="cap == 1")
+
+
+octagon = lambda r, h, y, lv=ALL, **k: prism(h if isinstance(h, str) else D(h), [[D(r * c_(22.5 + 45 * n)), D(r * s_(22.5 + 45 * n))] for n in range(8)], [0, f"{y if isinstance(y, str) else D(y)} + ({h if isinstance(h, str) else D(h)}) / 2", 0], "body", lv, turn=[-90, 0, 0], **k)
+clustered = recipe("column_clustered", "Clustered pier", M + "naves with piers of 0.90 to 2.50 m across and 5 to 20 m high to the springing, 4 to 12 widths, 4 to 24 shafts of 12 to 30 cm, high moulded bases and rings where long shafts are joined", ["dm * 1.3", "h", "dm * 1.3"],
+    [length("w", "Largura do pilar", "Width of the pier", 1.0, 0.35, 3, "r"), H(6.5, 1.8, 22), choice("form", "Feixe", "Bundle", "eight", ("four", "Quatro fustes", "Four shafts"), ("eight", "Oito fustes", "Eight shafts"), ("many", "Dezesseis fustes", "Sixteen shafts")), choice("cap", "Capitel", "Capital", "leaves", ("moulded", "Moldurado", "Moulded"), ("leaves", "Folhas", "Leaves"), ("none", "Contínuo, sem capitel", "Running on, none")), count("rings", "Anéis no fuste", "Rings on the shafts", 1, 0, 6), BODY("limestone")],
+    [octagon(0.62, 0.10, 0, round=0.012), octagon(0.59, 0.24, 0.098, MID, round=0.01), octagon(0.565, 0.24, 0.098, FAR), turned([(0.545, 0), (0.575, 0.012), (0.575, 0.03), (0.54, 0.052)], D(0.336), "body", NEAR),
+     # the core between the shafts, hollowed from one to the next
+     prism(f"h - {D(0.38)}", [[D(0.40 * c_(45 * n + 22.5 * q) * (0.86 if q else 1)), D(0.40 * s_(45 * n + 22.5 * q) * (0.86 if q else 1))] for n in range(8) for q in (0, 1)], [0, f"(h + {D(0.38)}) / 2 - {D(0.01)}", 0], "body", ALL, turn=[-90, 0, 0]),
+     # each shaft with its base: a drum, a hollow between two rolls
+     skin([["ax", v, "az"] for v in ("dm * 0.36", "dm * 0.72", "h * 0.35", "h * 0.65", "h - dm * 0.72", "h - dm * 0.02")], [["rg", "rg"]] * 6, [0, 0, 0], "body", NEAR, steps=1, around=22, hide="bottom top", **each), lathe([["rg", D(0.36)], ["rg", f"h - {D(0.02)}"]], ["ax", 0, "az"], "body", FROM_MID, **each), on_shaft([(1.42, 0.0), (1.46, 0.03), (1.42, 0.06), (1.26, 0.075), (1.20, 0.095), (1.24, 0.115), (1.30, 0.125), (1.32, 0.145), (1.26, 0.165), (1.0, 0.18)], D(0.37), (0, 2, 4, 7, 9)),
+     # rings
+     lathe([[R_(q), D(y)] for q, y in ((1.0, -0.042), (1.16, -0.036), (1.24, -0.018), (1.24, 0.004), (1.14, 0.022), (1.10, 0.030), (1.0, 0.046))], ["ax", "dm * 0.55 + (yc - dm * 0.55) * (floor(j / sh_) + 1) / (rings + 1)", "az"], "body", NEAR, count="rings * (form == 0 ? 4 : form == 1 ? 8 : 16)", let={"j": "i", "sh_": GO["sh_"], **{k: v.replace("% ", "% ").replace("i %", "j %").replace("* i", "* j") for k, v in GO.items() if k != "sh_"}}),
+     # capitals: a bell under a round slab, leaves about it or deep mouldings
+     on_shaft([(1.0, 0.0), (1.20, 0.008), (1.24, 0.026), (1.18, 0.042), (1.0, 0.05), (1.02, 0.20), (1.14, 0.30), (1.36, 0.36)], "yc", (0, 2, 4, 5, 7), when="cap == 1"), laid_leaf([(1.06, 0.055), (1.10, 0.13), (1.22, 0.195), (1.46, 0.225), (1.62, 0.195), (1.60, 0.155)], 0.62, 6, 0, 0.34), laid_leaf([(1.05, 0.055), (1.08, 0.18), (1.20, 0.285), (1.50, 0.335), (1.74, 0.305), (1.74, 0.250)], 0.62, 6, 30, 0.10),
+     on_shaft([(1.0, 0.0), (1.20, 0.008), (1.24, 0.026), (1.18, 0.042), (1.0, 0.05), (1.0, 0.13), (1.05, 0.19), (1.16, 0.235), (1.30, 0.255), (1.36, 0.275), (1.30, 0.293), (1.24, 0.298), (1.30, 0.310), (1.46, 0.322), (1.54, 0.345), (1.48, 0.365)], "yc", (0, 2, 5, 9, 12, 15), when="cap == 0"),
+     on_shaft([(1.40, 0.36), (1.46, 0.362), (1.50, 0.385), (1.46, 0.405), (1.52, 0.415), (1.72, 0.430), (1.78, 0.455), (1.78, 0.485), (1.66, 0.50), (0, 0.50)], "yc", (0, 4, 6, 7, 9), when="cap < 2"), cyl(R_(1.6), D(0.2), ["ax", f"yc + {D(0.3)}", "az"], "body", FAR, when="cap < 2", **each),
+     octagon(0.50, 0.14, f"h - {D(0.14)}", ALL, when="cap < 2")],
+    dict(dm="clamp(w, h / 12, h / 3.6)", yc=f"h - {D(0.50)}"), over="dm * 0.06", **{**SEEN, "facts": [fact("ratio", "Altura em larguras", "Height in widths", "h / dm"), fact("shafts", "Fustes", "Shafts", "form == 0 ? 4 : form == 1 ? 8 : 16")]})
+
 # ------------------------------------------------------------------ twisted
 PEDESTAL = [box(D(1.36), "pd", D(1.36), [0, 0, 0], "body", ALL, when="pd > 0.01", round=0.006), box(D(1.5), D(0.14), D(1.5), [0, 0, 0], "body", MID, when="pd > 0.01", round=0.008), box(D(1.5), D(0.12), D(1.5), [0, f"pd - {D(0.12)}", 0], "body", MID, when="pd > 0.01", round=0.01), *[box(D(0.92), f"pd - {D(0.56)}", D(0.03), [f"{D(0.68)} * sin(i * 90)", D(0.28), f"{D(0.68)} * cos(i * 90)"], "body", NEAR, count=4, turn=[0, "i * 90", 0], when="pd > 0.01", round=0.006)]]
 TW = 24  # rings of the wavy body
@@ -226,6 +269,10 @@ def lathe_line(*steps):
 
 LOW, LOW_Y = lathe_line(("bead", 0.60, 0.07), ("disc", 0.55, 0.035), ("bell", 0.50, 0.44, 0.34, 0.03), ("disc", 0.50, 0.03), ("bead", 0.50, 0.05), ("disc", 0.56, 0.035), ("bead", 0.50, 0.05), ("disc", 0.50, 0.03))
 TOP_, TOP_Y = lathe_line(("disc", 0.50, 0.03), ("bead", 0.51, 0.06), ("disc", 0.57, 0.035), ("bell", 0.42, 0.36, 0.10, 0.02), ("disc", 0.47, 0.03), ("pot", 0.38, 0.62, 0.40), ("disc", 0.46, 0.03), ("bell", 0.40, 0.44, 0.08, 0.02), ("disc", 0.60, 0.04), ("bell", 0.52, 0.80, 0.16, 0.05), ("disc", 0.86, 0.05))
+_at = lathe_line(("disc", 0.50, 0.03), ("bead", 0.51, 0.06), ("disc", 0.57, 0.035), ("bell", 0.42, 0.36, 0.10, 0.02), ("disc", 0.47, 0.03))[1]
+POT = [(0.38 + 0.24 * s_(180 * k / 10) ** 0.8, _at + 0.40 * (1 - c_(180 * k / 10)) / 2) for k in range(1, 10)]
+_at = lathe_line(("disc", 0.50, 0.03), ("bead", 0.51, 0.06), ("disc", 0.57, 0.035), ("bell", 0.42, 0.36, 0.10, 0.02), ("disc", 0.47, 0.03), ("pot", 0.38, 0.62, 0.40), ("disc", 0.46, 0.03), ("bell", 0.40, 0.44, 0.08, 0.02), ("disc", 0.60, 0.04))[1]
+FLARE = hollow(0.52, _at, 0.80, _at + 0.16, 0.05, 4)
 star = lambda r, n, deep: [[D(q * c_(a)), D(q * s_(a))] for j in range(n) for a, q in ((360 * j / n, r), (360 * (j + 0.5) / n, r * (1 - deep)))]
 SCROLL = [(0, 0), (0.44, 0), (0.44, 0.10), (0.64, 0.12), (0.80, 0.18), (0.90, 0.28), (0.98, 0.30), (0.98, 0.50), (0, 0.50)]
 ARM = lambda y, m: [prism(D(0.42), rows(SCROLL), [0, y, 0], m, MID, count=4, turn=[0, "i * 90", 0], round=0.006), box(D(1.96), D(0.5), D(0.42), [0, y, 0], m, FAR), box(D(0.42), D(0.5), D(1.96), [0, y, 0], m, FAR), *[skin([[x, b, 0] for x, b, _ in coil(D(0.095), 1.9, -60, way=1, end=0.2, seg=10)], [[D(0.014), D(0.014)]] * 20, [f"{D(0.80)} * cos(i * 90) + {D(0.215 * f)} * sin(i * 90)", f"{y} + {D(0.35)}", f"-{D(0.80)} * sin(i * 90) + {D(0.215 * f)} * cos(i * 90)"], m, NEAR, count=4, turn=[0, "i * 90", 0], steps=1, around=6) for f in (1, -1)]]
@@ -257,60 +304,34 @@ def blocks():
 indian = recipe("column_indian", "Indian column", M + "turned pillars of 45 to 70 cm at Belur and Halebidu, with sharp rings, a bell and a cushion under a square slab; blocks of 4, 8 and 16 sides one over the other at Hampi; four arms that carry the beams", ["dm * 2.06", "h", "dm * 2.06"],
     [W(0.55, 0.2, 2), H(3.2, 1.4, 12), choice("form", "Forma", "Form", "turned", ("turned", "Torneada", "Turned"), ("blocks", "Em blocos", "In blocks"), ("star", "Em estrela", "Star-shaped")), switch("beads", "Cordões de contas", "Strings of beads", True, when="form == 0"), switch("arms", "Braços sob as vigas", "Arms under the beams", True), BODY("limestone_grey")],
     [# foot
-     box(D(1.36), D(0.10), D(1.36), [0, 0, 0], "body", ALL, round=0.006), box(D(1.24), D(0.40), D(1.24), [0, D(0.10), 0], "body", ALL, round=0.006), box(D(1.30), D(0.05), D(1.30), [0, D(0.45), 0], "body", MID, round=0.005), *lotus("body", D(0.28), 0.14, 0.62),
+     box(D(1.36), D(0.10), D(1.36), [0, 0, 0], "body", ALL, round=0.006), box(D(1.24), D(0.40), D(1.24), [0, D(0.10), 0], "body", ALL, round=0.006), box(D(1.30), D(0.05), D(1.30), [0, D(0.45), 0], "body", MID, round=0.005), plaque(D(0.36), D(0.36), [f"{D(0.625)} * sin(i * 90)", D(0.28), f"{D(0.625)} * cos(i * 90)"], "body", "rosette", [0, "i * 90", 0], count=4),
      on("form == 0", [turned(LOW, D(0.5), "body", NEAR, around=32), turned([(0.60, 0), (0.60, 0.07), (0.50, 0.12), (0.44, 0.42), (0.55, 0.52), (0.50, 0.64)], D(0.5), "body", [1, 1], around=20),
         # the turned shaft: a repeat of bell, wheels and hollow
         lathe([["0", 0], [D(0.45), 0], [D(0.40), "us * 0.45"], [D(0.45), f"us - {D(0.24)}"], [D(0.50), f"us - {D(0.21)}"], [D(0.42), f"us - {D(0.18)}"], [D(0.42), f"us - {D(0.16)}"], [D(0.545), f"us - {D(0.13)}"], [D(0.545), f"us - {D(0.115)}"], [D(0.42), f"us - {D(0.085)}"], [D(0.42), f"us - {D(0.065)}"], [D(0.50), f"us - {D(0.035)}"], [D(0.45), "us"], ["0", "us"]], [0, "y0 + us * i", 0], "body", MID, count="nu", around=32), cyl(D(0.45), "sh", [0, "y0", 0], "body", FAR),
-        # the wheel with teeth, cords of beads
+        # the wheel with teeth, garlands of pearls hung about each length
         box(D(0.05), D(0.035), D(0.05), [f"{D(0.555)} * sin((i % 32) * 11.25)", f"y0 + us * (floor(i / 32) + 1) - {D(0.14)}", f"{D(0.555)} * cos((i % 32) * 11.25)"], "body", NEAR, count="32 * nu", turn=[0, "(i % 32) * 11.25", 0]),
-        skin([[f"{D(0.415)} * sin({num(q * 22.5)})", f"us * 0.40 - {D(0.085)} * {num(1 - (2 * q - 1) ** 2)}", f"{D(0.415)} * cos({num(q * 22.5)})"] for q in (0, 0.2, 0.4, 0.6, 0.8, 1)], [[D(0.010), D(0.012)], *[[D(0.017), D(0.018)]] * 4, [D(0.010), D(0.012)]], [0, "y0 + us * floor(i / 16)", 0], "body", NEAR, count="16 * nu", turn=[0, "(i % 16) * 22.5", 0], steps=1, around=6, when="beads"), skin([[0, D(0.03), 0], [0, 0, D(0.012)], [0, D(-0.05), D(0.004)], [0, D(-0.075), 0]], [[D(0.008), D(0.01)], [D(0.02), D(0.018)], [D(0.024), D(0.02)], [D(0.005), D(0.005)]], [f"{D(0.41)} * sin((i % 16) * 22.5)", "y0 + us * (floor(i / 16) + 0.40)", f"{D(0.41)} * cos((i % 16) * 22.5)"], "body", NEAR, count="16 * nu", turn=[0, "(i % 16) * 22.5", 0], steps=1, around=8, when="beads")]),
+        wrap([("dm * 0.445", f"us * 0.45 - {D(0.36)}"), ("dm * 0.409", "us * 0.45"), ("dm * 0.445", f"us - {D(0.26)}")], "y0 + us * i", "body", "garlands", 3, 32, count="nu", when="beads")]),
      on("form == 1", blocks()),
      on("form == 2", [turned(LOW, D(0.5), "body", NEAR, around=32), turned([(0.60, 0), (0.50, 0.12), (0.44, 0.42), (0.50, 0.64)], D(0.5), "body", [1, 1], around=20), prism("sh", star(0.52, 16, 0.12), [0, "y0 + sh / 2", 0], "body", MID, turn=[-90, 0, 0]), cyl(D(0.49), "sh", [0, "y0", 0], "body", FAR), *[turned([*roll(0.475, -0.05, 0.05), *roll(0.50, 0.0, 0.07), *roll(0.475, 0.07, 0.05)], f"y0 + sh * {t}", "body", MID, around=32) for t in (0.28, 0.72)], prism(D(0.10), star(0.60, 32, 0.07), [0, "y0 + sh * 0.5", 0], "body", MID, turn=[-90, 0, 0])]),
      # head: rings, cushion, slab, arms
-     turned(TOP_, "yt", "body", NEAR, around=36), turned([(0.55, 0), (0.45, 0.16), (0.40, 0.26), (0.62, 0.46), (0.42, 0.68), (0.56, 0.78), (0.86, 0.98)], "yt", "body", [1, 2], around=16), box(D(1.5), D(0.10), D(1.5), [0, f"yt + {D(TOP_Y)}", 0], "body", ALL, round=0.006), on("arms", ARM(f"h - {D(0.5)}", "body")), box(D(1.0), D(0.02), D(1.0), [0, f"yt + {D(TOP_Y + 0.10)}", 0], "body", MID, when="!arms")],
+     turned(TOP_, "yt", "body", NEAR), wrap(POT, "yt", "body", "gadroons", 4, 40, out=0.012), wrap(FLARE, "yt", "body", "lotus", 5, 40, out=0.008), wrap([(0.52, 0.045), (0.52, 0.095)], "yt", "body", "beads", 8, 32), turned([(0.55, 0), (0.45, 0.16), (0.40, 0.26), (0.62, 0.46), (0.42, 0.68), (0.56, 0.78), (0.86, 0.98)], "yt", "body", [1, 2], around=16), box(D(1.5), D(0.10), D(1.5), [0, f"yt + {D(TOP_Y)}", 0], "body", ALL, round=0.006), on("arms", ARM(f"h - {D(0.5)}", "body")), box(D(1.0), D(0.02), D(1.0), [0, f"yt + {D(TOP_Y + 0.10)}", 0], "body", MID, when="!arms")],
     dict(dm="clamp(w, h / 12, h / 4.2)", yt=f"h - (arms ? {D(0.5)} : {D(0.02)}) - {D(TOP_Y + 0.10)}", y0=f"form == 1 ? {D(0.5)} : {D(0.5 + LOW_Y)}", sh="yt - y0", nu="max(1, min(12, round(sh / (dm * 0.95))))", us="sh / nu"), over="dm * 0.12", **SEEN)
 
 # ------------------------------------------------------------------ Egypt: bundles of stems turned to stone, written over from foot to neck
-oval_ = lambda rx, ry, cx=0, cy=0, n=12: [(cx + rx * c_(360 * k / n), cy + ry * s_(360 * k / n)) for k in range(n)]
-ZIG = lambda y, t=0.07: [(-0.42 + 0.84 * k / 8, y + (0.07 if k % 2 else -0.07)) for k in range(9)] + [(0.42 - 0.84 * k / 8, y + t + (0.07 if k % 2 else -0.07)) for k in range(9)]
-bar_ = lambda x0, x1, y0, y1: [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
-SIGNS = [  # outlines in a field of 1 by 1, each with its holes
-    [(oval_(0.20, 0.27, 0, 0.27), [oval_(0.10, 0.16, 0, 0.27)[::-1]]), (bar_(-0.33, 0.33, -0.07, 0.05), None), (bar_(-0.06, 0.06, -0.5, -0.06), None)],  # life
-    [(oval_(0.30, 0.30, 0, 0.12), [oval_(0.20, 0.20, 0, 0.12)[::-1]]), (oval_(0.08, 0.08, 0, 0.12, 8), None), (bar_(-0.34, 0.34, -0.40, -0.30), None)],  # the sun
-    [(ZIG(0.20), None), (ZIG(-0.05), None), (ZIG(-0.30), None)],  # water
-    [([(-0.05, -0.5), (0.05, -0.5), (0.06, -0.22), (0.20, 0.05), (0.16, 0.36), (-0.02, 0.5), (-0.14, 0.2), (-0.10, -0.15)], None)],  # a reed
-    [([(-0.45, 0.02), (-0.2, -0.14), (0.1, -0.16), (0.42, 0.02), (0.1, 0.17), (-0.2, 0.16)], [[(-0.30, 0.02), (-0.18, 0.09), (0.05, 0.10), (0.26, 0.02), (0.05, -0.08), (-0.18, -0.07)]]), (oval_(0.09, 0.09, -0.03, 0.01, 8), None), ([(-0.45, 0.22), (-0.15, 0.32), (0.2, 0.31), (0.46, 0.2), (0.2, 0.39), (-0.15, 0.40)], None), ([(0.02, -0.15), (0.10, -0.15), (0.06, -0.42), (0.0, -0.42)], None)],  # the eye
-    [(bar_(-0.09, 0.09, -0.5, 0.1), None), (bar_(-0.26, 0.26, 0.02, 0.10), None), (bar_(-0.26, 0.26, 0.15, 0.23), None), (bar_(-0.26, 0.26, 0.28, 0.36), None), (bar_(-0.09, 0.09, 0.09, 0.48), None), (bar_(-0.24, 0.24, -0.5, -0.41), None)],  # the pillar
-    [([(-0.40, 0.10), *[(-0.40 * c_(a), 0.10 - 0.34 * s_(a)) for a in range(20, 170, 20)], (0.40, 0.10)], None), (bar_(-0.42, 0.42, 0.14, 0.21), None)],  # a basket
-    [([(-0.44, 0.05), (-0.30, 0.20), (-0.20, 0.36), (-0.10, 0.44), (0.0, 0.40), (0.02, 0.30), (0.14, 0.18), (0.44, -0.08), (0.18, -0.12), (0.06, -0.14), (0.06, -0.38), (0.16, -0.44), (-0.10, -0.44), (-0.02, -0.38), (-0.02, -0.14), (-0.18, -0.08), (-0.26, 0.10)][::-1], None), ],  # a bird
-]
-COLS = 14
-GRID = lambda k: dict(g=f"i * 8 + {k}", row=f"floor(g / {COLS})", col=f"(g + row * 3) % {COLS}", ang=f"(col + 0.5) * {num(360 / COLS)}", yy="y0_ + step_ * floor(row / 3) + dm * 0.17 + sg_ * (2 - row % 3 + 0.5)", rr_="rs_ - thin * (yy - dm * 0.7)")
-
-
-def ccw(q):
-    a = sum(q[k][0] * q[(k + 1) % len(q)][1] - q[(k + 1) % len(q)][0] * q[k][1] for k in range(len(q)))
-    return q if a > 0 else q[::-1]
-
-
-writing = [prism(D(0.03), [[f"sg_ * {num(0.86 * x)}", f"sg_ * {num(0.86 * y)}"] for x, y in ccw(q)], ["(rr_ - dm * 0.001) * sin(ang)", "yy", "(rr_ - dm * 0.001) * cos(ang)"], "paint", NEAR, count=f"floor(({COLS} * 3 * regs - {k} - 1) / 8) + 1", let=GRID(k), turn=[0, "ang", 0], when="carved", hide="back", **({"holes": [[[f"sg_ * {num(0.86 * x)}", f"sg_ * {num(0.86 * y)}"] for x, y in h] for h in holes]} if holes else {})) for k, sign in enumerate(SIGNS) for q, holes in sign]
-ring = lambda y, h_: lathe([["rq - dm * 0.03", 0], ["rq + dm * 0.012", 0], ["rq + dm * 0.012", h_], ["rq - dm * 0.03", h_], ["rq - dm * 0.03", 0]], [0, y, 0], "body", NEAR, count="regs", let=dict(rq=f"rs_ - thin * ({y} - dm * 0.7)"), around=32, when="carved")
+field = lambda y: f"(rs_ - thin * ({y} - dm * 0.7) + dm * 0.004)"
 BELL = [(0.40, 0.0), (0.385, 0.10), (0.40, 0.28), (0.45, 0.48), (0.55, 0.66), (0.70, 0.80), (0.83, 0.88), (0.86, 0.93), (0.83, 0.97), (0.30, 0.985)]
-on_bell = lambda t: next(((a[0] + (b[0] - a[0]) * (t - a[1]) / (b[1] - a[1])) for a, b in zip(BELL, BELL[1:]) if a[1] <= t <= b[1]), 0.83)
-stalk = lambda t0, t1, r, n, out=0.0: skin([[0, D(t0 + (t1 - t0) * k / n), D(on_bell(t0 + (t1 - t0) * k / n) + out)] for k in range(n + 1)], [[D(r), D(r)] for _ in range(n + 1)], [0, "yl", 0], "paint2", NEAR, count=48, turn=[0, "i * 7.5", 0], steps=1, around=6, when="form == 0")
-sepal = lambda count_, phase, high, wide, m, lv=MID: skin([[0, D(high * t), D(on_bell(high * t) + 0.004)] for t in (0.0, 0.35, 0.7, 1.0)], [[D(wide * w), D(0.022), D(0.03)] for w in (0.9, 1.0, 0.62, 0.05)], [0, "yl", 0], m, lv, count=count_, turn=[0, f"i * {num(360 / count_)} + {phase}", 0], steps=2, around=10, when="form == 0")
 egyptian = recipe("column_egyptian", "Egyptian column", M + "halls with shafts of 0.80 to 3.50 m across and 5 to 21 m high, 4.5 to 7 diameters; the shaft is drawn in at its foot, swells and thins out upwards; five ties hold the stems under the flower, the shaft is written over in columns", ["dm * 1.73", "h", "dm * 1.73"],
-    [W(0.95, 0.3, 3.5), H(5.6, 1.8, 21), choice("form", "Capitel", "Capital", "papyrus", ("papyrus", "Papiro aberto", "Open papyrus"), ("bud", "Botão de papiro", "Papyrus bud"), ("palm", "Palmeira", "Palm")), switch("carved", "Escrita gravada", "Carved writing", True), BODY("sandstone"), stuff("paint", "Sinais e folhas", "Signs and leaves", "sandstone_light", "stone wall rock paint"), stuff("paint2", "Hastes finas", "Slender stems", "sandstone_light", "stone wall rock paint", "form == 0")],
+    [W(0.95, 0.3, 3.5), H(5.6, 1.8, 21), choice("form", "Capitel", "Capital", "papyrus", ("papyrus", "Papiro aberto", "Open papyrus"), ("bud", "Botão de papiro", "Papyrus bud"), ("palm", "Palmeira", "Palm")), switch("carved", "Escrita gravada", "Carved writing", True), BODY("sandstone"), stuff("paint", "Folhas", "Leaves", "sandstone_light", "stone wall rock paint"), stuff("paint2", "Flor de papiro", "Papyrus flower", "sandstone_light", "stone wall rock paint", "form == 0")],
     [turned([(0.82, 0), (0.865, 0.03), (0.865, 0.17), (0.84, 0.20)], "0", "body", ALL, around=36),
      lathe([["0", D(0.19)], [D(0.40), D(0.19)], [D(0.455), D(0.30)], [D(0.49), D(0.48)], [D(0.50), D(0.70)], [f"rs_ - thin * (yl - dm * 0.7) / 2", f"(yl + {D(0.70)}) / 2"], ["rs_ - thin * (yl - dm * 0.7)", "yl - dm * 0.38"], ["rs_ - thin * (yl - dm * 0.7)", "yl + dm * 0.02"], ["0", "yl + dm * 0.02"]], [0, 0, 0], "body", MID, around=36), cyl(D(0.48), "yl", [0, 0, 0], "body", FAR, D(0.42)),
      # sheaths round the foot, two rows of them
      *[skin([[0, D(0.19), D(r_ - 0.09)], [0, D(0.30), D(r_ - 0.035)], [0, D(0.45), D(r_)], [0, D(top), D(r_ + 0.002)]], [[D(0.10), D(0.012), D(0.03)], [D(0.115), D(0.016), D(0.03)], [D(0.085), D(0.016), D(0.03)], [D(0.006), D(0.01), D(0.02)]], [0, 0, 0], "paint", NEAR, count=12, turn=[0, f"i * 30 + {ph}", 0], steps=2, around=10) for ph, top, r_ in ((0, 0.80, 0.492), (15, 0.64, 0.496))],
-     # lines above and below each field of writing, uprights between its columns
-     ring("y0_ + step_ * i + dm * 0.07", D(0.022)), ring("y0_ + step_ * i + dm * 0.115", D(0.022)), ring("y0_ + step_ * (i + 1) - dm * 0.02", D(0.022)), box(D(0.012), "step_ - dm * 0.16", D(0.05), ["(rs_ - thin * (y0_ + step_ * (floor(i / COLS) + 0.5) - dm * 0.7) - dm * 0.017) * sin(i * 360 / COLS)".replace("COLS", str(COLS)), f"y0_ + step_ * floor(i / {COLS}) + dm * 0.135", "(rs_ - thin * (y0_ + step_ * (floor(i / COLS) + 0.5) - dm * 0.7) - dm * 0.017) * cos(i * 360 / COLS)".replace("COLS", str(COLS))], "body", NEAR, count=f"{COLS} * regs", turn=[0, f"i * 360 / {COLS}", 0], when="carved", hide="back top bottom"), writing,
+     # fields of writing, one over the other, sunk into the shaft
+     wrap([(field("(y0_ + step_ * i + dm * 0.06)"), "y0_ + step_ * i + dm * 0.06"), (field("(y0_ + step_ * (i + 1) - dm * 0.03)"), "y0_ + step_ * (i + 1) - dm * 0.03")], "0", "body", "hieroglyphs", 2, 36, count="regs", when="carved"),
      # five ties
      *[turned(roll(0.425, 0, 0.066), f"yl - {D(0.36 - 0.07 * k)}", "body", MID, around=32) for k in range(5)],
      # an open flower of papyrus: bell, sheaths, slender stems, small open flowers at the rim
-     on("form == 0", [turned(BELL, "yl", "body", ALL, around=40)]), sepal(8, 0, 0.62, 0.155, "paint"), sepal(8, 22.5, 0.44, 0.10, "paint"), stalk(0.30, 0.86, 0.011, 6),
+     on("form == 0", [turned(BELL, "yl", "body", ALL), wrap(BELL[:8], "yl", "paint2", "papyrus", 2, 40, out=0.006), wrap([BELL[k] for k in (0, 3, 5, 7)], "yl", "paint2", "papyrus", 2, 20, out=0.008, lv=[1, 1])]),
      # a closed bud: eight stems bound together
      on("form == 1", [skin([[0, D(y), 0] for y in (0.0, 0.12, 0.40, 0.75, 0.98)], [[D(r)] * 3 + [f] for r, f in ((0.44, 0.12), (0.54, 0.16), (0.565, 0.14), (0.48, 0.10), (0.40, 0.06))], [0, "yl", 0], "body", ALL, folds=8, steps=4, around=32), *[skin([[0, D(0.02), D(0.475)], [0, D(0.18), D(0.575)], [0, D(top), D(0.565)]], [[D(0.10), D(0.012), D(0.04)], [D(0.085), D(0.014), D(0.04)], [D(0.006), D(0.01), D(0.02)]], [0, "yl", 0], "paint", NEAR, count=8, turn=[0, f"i * 45 + {ph}", 0], steps=2, around=8) for ph, top in ((0, 0.52), (22.5, 0.36))]]),
      # palm: nine fronds that rise and bend over
@@ -384,4 +405,4 @@ megalith = recipe("column_megalith", "Standing stones", M + "uprights of 1.5 to 
     dict(ww="form == 0 ? min(w, 6.5) : w", lh="clamp(h * 0.24, 0.35, 1.1)", sw="form == 3 ? clamp(h * 0.36, 0.5, 2.4) : clamp((ww - (form == 1 ? round(ww / 2.6) : 1) * gap) / (form == 1 ? round(ww / 2.6) + 1 : 2), 0.4, 3)", np="form == 1 ? max(2, floor((ww + gap) / (sw + gap) + 0.001)) : 2", np_="form == 3 ? 1 : np", nl="np - 1", ll="ww / nl", pw="clamp(ww * 0.36, 0.5, 1.8)"), place="structure", over="0.3 + ww * 0.12", loose=True, anchors=[anchor("under", "hand", [0, 1.1, "d / 2 + 0.2"], 180)], facts=[fact("clear", "Altura livre", "Clear height", "form == 3 ? 0 : h - lh", "m")])
 
 if __name__ == "__main__":
-    save(classic, romanesque, twisted, indian, egyptian, branching, log, megalith)
+    save(classic, clustered, romanesque, twisted, indian, egyptian, branching, log, megalith)

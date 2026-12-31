@@ -188,7 +188,7 @@ export function kelvin(k) { const t = k / 100, c = x => Math.max(0, Math.min(255
 
 /** Recipes, materials and models of the studio. */
 /** A sheet seen from afar has one face, drawn from both sides: it casts its shadow from a little behind, or it would lie in its own shade. */
-const THIN = new THREE.MeshDepthMaterial({ side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 6 });
+const THIN = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 6 });
 export class Library {
   constructor(materials, index, root) { this.materials = materials; this.index = index; this.root = root; this.recipes = new Map(); this.files = new Map(); this.models = new Models(); const told = (recipe, level) => ({ book: name => materials.get(name), most: index.objects.find(o => o.id === recipe.id)?.most?.[level] ?? Infinity, grounded: ["ground", "run", "area", "floor"].includes(recipe.place) }); this.finishing = 'now'; // 'now': before the picture is taken; 'later': when the hand rests, in a worker; false: never
     this.models.how = (recipe, level) => this.finishing === 'now' ? told(recipe, level) : null; this.models.later = (recipe, level) => this.finishing === 'later' ? told(recipe, level) : null; this.models.rest = m => this.refine(m); this.asked = new Map(); this.refreshed = () => {}; this.lumen = 0.016; this.dark = true }

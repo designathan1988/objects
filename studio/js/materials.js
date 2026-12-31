@@ -79,6 +79,13 @@ vec3 cutN = abs( vCutN ); vec2 cutAt = ( cutN.y > max( cutN.x, cutN.z ) * 1.4 ? 
     .replace('#include <normal_fragment_maps>', 'normal = normalize( tbn * normalize( vec3( cutSlope, 1.0 ) ) );').replace('#include <aomap_fragment>', chunk.aomap_fragment.replace('texture2D( aoMap, vAoMapUv ).r', 'cut.b'));
   shader.fragmentShader = f;
 }
+/** What throws the shadow of a carved piece: its cut-out. The renderer hands its own pictures to a depth material, so this one brings its own. */
+function cutDepth(carve, side) {
+  const m = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side }); m.onBeforeCompile = shader => {
+    shader.uniforms.uCarve = { value: carve }; shader.vertexShader = shader.vertexShader.replace('void main() {', 'varying vec2 vCutUv;\nvoid main() { vCutUv = uv;');
+    shader.fragmentShader = shader.fragmentShader.replace('void main() {', 'uniform sampler2D uCarve; varying vec2 vCutUv;\nvoid main() { if ( texture2D( uCarve, vCutUv ).a < 0.5 ) discard;');
+  }; m.customProgramCacheKey = () => 'studio cut depth'; return m;
+}
 function patch(material, glass, vary, detail, own = null, soft = false, carve = null) {
   material.onBeforeCompile = shader => {
     Object.assign(shader.uniforms, shared); let f = shader.fragmentShader, begin = THREE.ShaderChunk.lights_fragment_begin; const from = begin.indexOf('#if ( NUM_DIR_LIGHTS > 0 ) && defined( RE_Direct )'), to = begin.indexOf('#pragma unroll_loop_end', from); begin = begin.slice(0, from) + DIRECT + begin.slice(begin.indexOf('#endif', to) + 6);
@@ -120,7 +127,7 @@ export class Materials {
     m = new THREE.MeshPhysicalMaterial({ roughness: (e.rough ?? 0.6) * k, metalness: e.metal ?? 0, side: double ? THREE.DoubleSide : THREE.FrontSide }); m.name = name; m.shadowSide = double ? THREE.DoubleSide : THREE.FrontSide;
     m.color.set(this.rgb(name)).multiplyScalar(k);
     if (e.maps) { m.map = this.texture(e.maps.color, true, e.tile_m); m.normalMap = this.texture(e.maps.normal, false, e.tile_m); m.roughnessMap = m.metalnessMap = m.aoMap = this.texture(e.maps.orm, false, e.tile_m); m.normalScale.setScalar(e.normal ?? 1) }
-    const carve = picture.startsWith('carved_') ? this.texture(`textures/${picture}.png`, false, 1) : null; if (carve) { m.normalMap ??= carve; m.aoMap ??= carve; m.userData.tile = e.tile_m ?? 1; m.userData.depth = new THREE.MeshDepthMaterial({ map: carve, alphaTest: 0.5, side: m.shadowSide }) }
+    const carve = picture.startsWith('carved_') ? this.texture(`textures/${picture}.png`, false, 1) : null; if (carve) { m.normalMap ??= carve; m.aoMap ??= carve; m.userData.tile = e.tile_m ?? 1; m.userData.depth = cutDepth(carve, m.shadowSide) }
     if (picture && !carve) { m.map = this.texture(`textures/card_${picture}.png`, true, 1); m.color.set(this.rgb(name)).multiplyScalar(2); m.normalMap = m.roughnessMap = m.metalnessMap = m.aoMap = null; m.roughness = e.rough ?? 0.6; m.alphaTest = 0.5 } // a card's own picture, cut by its alpha
     if (e.sheen) { m.sheen = e.sheen; m.sheenRoughness = 0.45; m.sheenColor.set(this.rgb(name)).lerp(new THREE.Color(1, 1, 1), 0.35).multiplyScalar(0.6) }
     if (e.coat) { m.clearcoat = e.coat; m.clearcoatRoughness = 0.28 }

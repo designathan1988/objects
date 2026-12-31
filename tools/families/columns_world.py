@@ -4,6 +4,8 @@ and what repeats along it is counted. Usage: python3 tools/make.py columns_world
 import math
 import re
 
+from carving import plaque, wrap
+import columns_fine as fine
 from columns_fine import shaft as fine_shaft  # it measures in `dm`: the recipe says what that is
 from lib import *
 
@@ -213,21 +215,6 @@ def cluster(circles, seg=0):
 # ------------------------------------------------------------------ what several of them share
 
 
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
 def corinthian(K, m="body", rib=0.0, rows=8, lv=MID, high=1.1):
     """A bell with two rows of leaves, four scrolls and a hollow-sided plate; 1.1 high on a shaft of 0.42."""
     abacus = [q for j in range(4) for q in (lambda c, s_: [[0.7 * c - 0.54 * s_, 0.7 * s_ + 0.54 * c, 0, 0], [0.54 * c - 0.7 * s_, 0.54 * s_ + 0.7 * c, 0, -0.09]])(math.cos(math.radians(90 * j)), math.sin(math.radians(90 * j)))]
@@ -239,376 +226,17 @@ def corinthian(K, m="body", rib=0.0, rows=8, lv=MID, high=1.1):
 # ------------------------------------------------------------------ what several of them share
 
 
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
 def order_column(K, tall, order, m="body", rich="1"):
-    """A classical column whose foot is at K.y: order 0 plain, 1 Doric, 2 Ionic, 3 Corinthian. `tall` is a formula, the unit its diameter."""
-    base = 0 if order == 1 else 0.5
-    head = {0: 0.5, 1: 0.52, 2: 0.52, 3: 1.1}[order]
-    top_y = f"{K.y} + {tall} - {K.v(head)}"
-    T = Kit(K.u, top_y)
-    shaft = f"({tall}) - {K.v(base + head)}"
-    body = lambda cut: [["%s * %s" % (K.u, 0.5 - cut), K.v(base)], [K.v(0.495 - cut), f"{K.v(base)} + ({shaft}) * 0.35"], [K.v(0.42 - cut), f"{K.v(base)} + {shaft}"]]
-    out = [K.lathe(body(0), m, NEAR, when=f"!({rich})") if order else K.lathe(body(0), m, NEAR), K.lathe(body(0), m, [1, 1], around=16), K.cyl(0.49, shaft, m, FAR, (0, base, 0), top=0.42)]
-    if base:
-        out += [K.box(1.32, 0.15, 1.32, m, ALL, round=0.008), K.lathe([[0.61, 0.15], [0.655, 0.23], [0.61, 0.31], [0.55, 0.36], [0.59, 0.43], [0.5, 0.5]] if order else [[0.6, 0.15], [0.66, 0.22], [0.66, 0.31], [0.57, 0.4], [0.5, 0.5]], m, MID)]
-    if order and rich:
-        out += [q for q in fine_shaft(m, f"{K.y} + {K.v(base)}", top_y, flutes=20 if order == 1 else 24, deep=0.034 if order == 1 else 0.03, fillet=0.05 if order == 1 else 0.24, when=rich) if q["levels"] == NEAR]
-    if order < 2:
-        out += [T.lathe([[0.42, 0.0], [0.46, 0.03], [0.46, 0.09], [0.43, 0.11], [0.44, 0.16], [0.6, 0.27], [0.62, 0.32], [0.4, 0.33]] if order == 0 else [[0.42, 0.0], [0.445, 0.05], [0.53, 0.17], [0.63, 0.3], [0.5, 0.33]], m, NEAR), T.cyl(0.42, 0.33, m, [1, 1], top=0.62), T.box(1.32, head - 0.32, 1.32, m, ALL, (0, 0.32, 0), round=0.006)]
-    if order == 2:
-        curl = [[0.2 * (1 - k / 14) * math.cos(math.radians(90 - 50 * k)), 0.2 * (1 - k / 14) * math.sin(math.radians(90 - 50 * k)), 0] for k in range(13)]
-        out += [T.lathe([[0.42, 0.0], [0.45, 0.05], [0.43, 0.1], [0.53, 0.22], [0.54, 0.3]], m, MID), T.box(1.08, 0.16, 0.94, m, ALL, (0, 0.27, 0), round=0.006), T.cyl(0.2, 0.96, m, ALL, [f"{sx} * {K.v(0.52)}", -0.25, 0], count=2, turn=[90, 0, 0]),
-                *[T.tube(0.022, [[q * a, b, 0] for a, b, _ in curl], m, NEAR, [f"{q} * {K.v(0.52)}", 0.23, f"{sx} * {K.v(0.485)}"], count=2, section="square") for q in (-1, 1)], T.box(1.2, head - 0.42, 1.12, m, ALL, (0, 0.42, 0), round=0.006)]
-    if order == 3:
-        out += corinthian(T, m)
-    return out
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
-
-
-# ------------------------------------------------------------------ what several of them share
+    """A classical column whose foot is at K.y: order 0 plain, 1 Doric, 2 Ionic, 3 Corinthian. `tall` is a formula, the unit its diameter, which the recipe calls `dm`."""
+    head = {0: 0.52, 1: 0.52, 2: 0.445, 3: 1.10}[order]
+    foot, top_y = "0" if order == 1 else "dm * 0.63", f"{K.y} + {tall} - dm * {head}"
+    y0 = K.y if order == 1 else f"{K.y} + {foot}"
+    out = [] if order == 1 else fine.base_(m, K.y, fine=5)
+    if order:
+        out += [*[{**q, "levels": NEAR} for q in fine_shaft(m, y0, top_y, flutes=20 if order == 1 else 24, deep=0.04 if order == 1 else 0.045, fillet=0.04 if order == 1 else 0.24, when=rich) if q["levels"] == NEAR], *[{**q, "levels": NEAR} for q in fine_shaft(m, y0, top_y, when=f"!({rich})") if q["levels"] == NEAR], *[q for q in fine_shaft(m, y0, top_y) if q["levels"] != NEAR]]
+    else:
+        out += fine_shaft(m, y0, top_y)
+    return out + {0: lambda: fine.doric(top_y, m, greek=False), 1: lambda: fine.doric(top_y, m), 2: lambda: fine.ionic(top_y, m), 3: lambda: fine.corinth(top_y, m, lean=True)}[order]()
 
 
 # ------------------------------------------------------------------ what several of them share
@@ -756,26 +384,26 @@ def scroll_roll(K, y, r, wide, m):
     """The scrolls of the four-sided member at one height: the reeds of the panel run round them, a flower of eight petals fills their ends."""
     z, low = 0.248 + r, r - 0.02
     roll = [[[x, y + (low + d) * B_(t), z + (low + d) * A_(t)] for x, d in reeds(wide, 0.02)] for t in range(-180, 181, 30)]
-    flower = [[[low * (share if k % 3 else less) * A_(15 * k), low * (share if k % 3 else less) * B_(15 * k), high if k % 3 else 0.0] for k in range(25)] for share, less, high in ((1.0, 1.0, 0.0), (0.9, 0.74, 0.024), (0.36, 0.3, 0.012), (0.0, 0.0, 0.01))]
     side_, turn_ = "(i % 2 == 0 ? 1 : -1)", "floor(i / 2) * 90"
     place = [f"{side_} * {K.v(wide / 2)} * cos({turn_}) + {K.v(z)} * sin({turn_})", K.high(y), f"{K.v(z)} * cos({turn_}) - {side_} * {K.v(wide / 2)} * sin({turn_})"]
-    return [net(K, roll, m, thick=0.02, count=4, turn=[0, "i * 90", 0]), {**net(K, flower, m, thick=0.02, count=8, turn=[0, f"{turn_} + {side_} * 90", 0]), "at": place}, K.skin([(0, 0, 0), (0, 0, 0.03), (0, 0, 0.04)], [[0.045, 0.045], [0.04, 0.04], [0.012, 0.012]], m, NEAR, place, around=8, steps=1, hide="bottom", count=8, turn=[0, f"{turn_} + {side_} * 90", 0]), *[K.cyl(r * 0.97, wide, m, [1, 1], (B_(90 * f) * z, y - wide / 2, A_(90 * f) * z), turn=[90, 90 * f + 90, 0]) for f in range(4)]]
+    return [net(K, roll, m, thick=0.02, count=4, turn=[0, "i * 90", 0]), K.cyl(r - 0.012, wide - 0.012, m, NEAR, (0, y - (wide - 0.012) / 2, z), turn=[0, 0, 90], count=1), *[K.cyl(r - 0.012, wide - 0.012, m, NEAR, (B_(90 * f) * z, y - (wide - 0.012) / 2, A_(90 * f) * z), turn=[90, 90 * f + 90, 0]) for f in range(1, 4)],
+            plaque(K.v(2.06 * r), K.v(2.06 * r), place, m, "rosette", [0, f"{turn_} + {side_} * 90", 0], count=8), *[K.cyl(r * 0.97, wide, m, [1, 1], (B_(90 * f) * z, y - wide / 2, A_(90 * f) * z), turn=[90, 90 * f + 90, 0]) for f in range(4)]]
 
 
 vol, cup, ram = Kit("dm", "h - dm * (1.4 + tall_)"), Kit("dm", "h - dm * (2.5 + tall_)"), Kit("dm", "h - dm * 1.4")
 persian = recipe("column_persian", "Persian column with bulls", M + "shafts of 0.70 to 1.60 m across and 6 to 20 m high, 9 to 13 diameters, 24 to 48 flutes; above them a ring of drooping leaves, a cup, scrolls on four sides and two bulls back to back, together three to four diameters high; the beam lies between their necks", ["dm * 2.5", "h", "dm * 1.6"],
     [W(0.53, 0.25, 1.7), H(6, 2.4, 20), choice("cap", "Capitel", "Capital", "full", ("full", "Completo, uma voluta em cima e uma embaixo", "Full, a scroll above and one below"), ("double", "Completo, volutas duplas", "Full, double scrolls"), ("short", "Folhas e touros", "Leaves and bulls")), choice("foot", "Base", "Base", "bell", ("bell", "Sino de folhas", "Bell of leaves"), ("steps", "Quadrada em degraus", "Square and stepped")), switch("beam", "Viga entre os touros", "Beam between the bulls", True), STONE("limestone"), WOOD("oak_smoked", "Viga", "Beam", when="beam")],
-    [on("foot == 0", [turned(D, [[0.752, 0.0], [0.772, 0.06], [0.745, 0.2], [0.66, 0.42], [0.59, 0.57]], "body"), D.cyl(0.8, 0.56, "body", FAR, top=0.6), leaf_ring(D, [(0.588, 0.565), (0.655, 0.43), (0.735, 0.25), (0.772, 0.1), (0.768, 0.025)], (0.09, 0.128, 0.156, 0.15, 0.09), "body", 14), turned(D, [[0.52, 0.55], [0.6, 0.562], [0.622, 0.6], [0.618, 0.65], [0.57, 0.683], [0.46, 0.69]], "body")]),
+    [on("foot == 0", [turned(D, [[0.752, 0.0], [0.772, 0.06], [0.745, 0.2], [0.66, 0.42], [0.59, 0.57]], "body"), D.cyl(0.8, 0.56, "body", FAR, top=0.6), wrap([(0.752, 0.0), (0.772, 0.06), (0.766, 0.13), (0.745, 0.2), (0.70, 0.32), (0.66, 0.42), (0.59, 0.57)], "0", "body", "lotus", 4, 48, flip=True, out=0.012), turned(D, [[0.52, 0.55], [0.6, 0.562], [0.622, 0.6], [0.618, 0.65], [0.57, 0.683], [0.46, 0.69]], "body")]),
      on("foot == 1", [D.box(1.6, 0.22, 1.6, "body", ALL, round=0.012), D.box(1.34, 0.24, 1.34, "body", ALL, (0, 0.215, 0), round=0.012), D.lathe(smooth([[0.52, 0.45], [0.64, 0.47], [0.64, 0.66], [0.54, 0.69], [0.4, 0.69]], 3), "body", MID), D.cyl(0.6, 0.24, "body", FAR, (0, 0.45, 0))]),
      # the shaft: round flutes between narrow fillets, in drums each a hair thinner than the one below
      Kit("dm", "dm * 0.68 + sh * i / n").plan([[f"dm * {a:.5f} * k", f"dm * {b:.5f} * k", 0, f"dm * {w_:.4f}"] for a, b, _, w_ in scallop(0.49, 24, 0.022)], "sh / n", "body", NEAR, let=dict(k="1 - 0.014 * i"), count="max(1, min(5, round(sh / (dm * 5))))"), D.lathe([["dm * 0.482", 0], ["dm * 0.45", "sh"]], "body", FROM_MID, [0, "dm * 0.68", 0]),
      turned(D, [[0.46, 0.68], [0.512, 0.69], [0.518, 0.712], [0.512, 0.735], [0.46, 0.75]], "body", NEAR),
-     on("cap < 2", [turned(cup, [[0.36, 0.03], [0.585, 0.045], [0.6, 0.11], [0.58, 0.28], [0.525, 0.46], [0.45, 0.61]], "body"), leaf_ring(cup, [(0.462, 0.605), (0.54, 0.46), (0.592, 0.28), (0.612, 0.11), (0.604, 0.03)], (0.078, 0.104, 0.122, 0.116, 0.07), "body", 15), cup.cyl(0.6, 0.55, "body", FAR, top=0.45),
-         turned(cup, [[0.44, 0.6], [0.448, 0.78], [0.485, 0.95], [0.525, 1.05], [0.52, 1.1], [0.3, 1.105]], "body", hide="bottom"), cup.cyl(0.42, 0.55, "body", FAR, (0, 0.56, 0), top=0.52), leaf_ring(cup, [(0.443, 0.61), (0.449, 0.77), (0.484, 0.93), (0.52, 1.03), (0.527, 1.075)], (0.062, 0.088, 0.1, 0.075, 0.02), "body", 14, thick=0.032), turned(cup, [[0.42, 0.565], [0.474, 0.575], [0.486, 0.595], [0.474, 0.615], [0.42, 0.625]], "body", NEAR),
+     on("cap < 2", [turned(cup, [[0.36, 0.03], [0.585, 0.045], [0.6, 0.11], [0.58, 0.28], [0.525, 0.46], [0.45, 0.61]], "body"), wrap([(0.585, 0.045), (0.6, 0.11), (0.595, 0.20), (0.58, 0.28), (0.525, 0.46), (0.45, 0.61)], cup.y, "body", "lotus", 4, 48, flip=True, out=0.012), cup.cyl(0.6, 0.55, "body", FAR, top=0.45),
+         turned(cup, [[0.44, 0.6], [0.448, 0.78], [0.485, 0.95], [0.525, 1.05], [0.52, 1.1], [0.3, 1.105]], "body", hide="bottom"), cup.cyl(0.42, 0.55, "body", FAR, (0, 0.56, 0), top=0.52), wrap([(0.44, 0.62), (0.448, 0.78), (0.485, 0.95), (0.525, 1.05), (0.52, 1.09)], cup.y, "body", "lotus", 4, 44, out=0.010), turned(cup, [[0.42, 0.565], [0.474, 0.575], [0.486, 0.595], [0.474, 0.615], [0.42, 0.625]], "body", NEAR),
          # the tall member: reeds run up each side and roll over, once or twice above and below
          vol.box(0.5, "dm * tall_", 0.5, "body", ALL), net(vol, [[[x, yy, 0.249 + d] for x, d in reeds(0.48, 0.02)] for yy in ("dm * 0.02", "dm * (tall_ - 0.02)")], "body", thick=0.02, count=4, turn=[0, "i * 90", 0]), ram.box(0.68, 0.06, 0.68, "body", MID, (0, -0.052, 0), round=0.008)]),
      on("cap == 0", [scroll_roll(vol, y, 0.158, 0.48, "body") for y in (0.17, 0.96)]), on("cap == 1", [scroll_roll(vol, y, 0.15, 0.48, "body") for y in (0.155, 0.455, 0.965, 1.265)]),
-     on("cap == 2", [turned(Kit("dm", "h - dm * 2.02"), [[0.36, 0.03], [0.585, 0.045], [0.6, 0.11], [0.58, 0.28], [0.525, 0.46], [0.45, 0.61]], "body"), leaf_ring(Kit("dm", "h - dm * 2.02"), [(0.462, 0.605), (0.54, 0.46), (0.592, 0.28), (0.612, 0.11), (0.604, 0.03)], (0.078, 0.104, 0.122, 0.116, 0.07), "body", 15), ram.box(0.9, 0.05, 0.9, "body", ALL, (0, -0.045, 0), round=0.01)]),
+     on("cap == 2", [turned(Kit("dm", "h - dm * 2.02"), [[0.36, 0.03], [0.585, 0.045], [0.6, 0.11], [0.58, 0.28], [0.525, 0.46], [0.45, 0.61]], "body"), wrap([(0.585, 0.045), (0.6, 0.11), (0.595, 0.20), (0.58, 0.28), (0.525, 0.46), (0.45, 0.61)], "h - dm * 2.02", "body", "lotus", 4, 48, flip=True, out=0.012), ram.box(0.9, 0.05, 0.9, "body", ALL, (0, -0.045, 0), round=0.01)]),
      # the bulls share one body
      bulls(ram), ram.box(1.5, 0.1, 0.42, "body", MID, (0, 0.0, 0), round=0.02),
      on("beam", [ram.box(0.23, 0.52, 1.5, "wood", ALL, [f"{sg} * dm * 0.117", 0.655, 0], count=2, round=0.006, grain="z")]), ram.box(0.5, 0.06, 0.56, "body", MID, (0, 0.62, 0), round=0.012)],
@@ -1033,11 +661,6 @@ def pier_():
             on("cap == 1", [[sheet("dm * 0.02", [[f"dm * {-w0}", f"dm * {y0}", f"dm * {r0}"], [f"dm * {w0}", f"dm * {y0}", f"dm * {r0}"], [f"dm * {w1}", f"dm * {y1}", f"dm * {r1}"], [f"dm * {-w1}", f"dm * {y1}", f"dm * {r1}"]], gt.at([x, 0, -y]), "body", MID, count=3, turn=[0, f"{math.degrees(math.atan2(y, x)) + 90:.3f} + (i - 1) * 62", 0]) for (r0, y0, w0), (r1, y1, w1) in zip(*(lambda q: (q, q[1:]))([(r + 0.005, 0.06, r * 0.42), (r + 0.03, 0.22, r * 0.55), (r + 0.085, 0.31, r * 0.35), (r + 0.1, 0.27, r * 0.12)]))] for x, y, r in shafts])]))
     return out
 
-
-clustered = recipe("column_clustered", "Clustered pier", M + "naves with piers of 0.90 to 2.50 m across and 5 to 20 m high to the springing, 4 to 12 widths, 4 to 24 shafts of 12 to 30 cm, high moulded bases and rings where long shafts are joined", ["dm * 1.12", "h", "dm * 1.12"],
-    [W(1.0, 0.35, 3, "Largura do pilar", "Width of the pier"), H(6.5, 1.8, 22), choice("form", "Feixe", "Bundle", "eight", ("four", "Quatro fustes", "Four shafts"), ("eight", "Oito fustes", "Eight shafts"), ("many", "Dezesseis fustes", "Sixteen shafts")), choice("cap", "Capitel", "Capital", "moulded", ("moulded", "Moldurado", "Moulded"), ("leaves", "Folhas", "Leaves"), ("none", "Contínuo, sem capitel", "Running on, none")), count("rings", "Anéis no fuste", "Rings on the shafts", 1, 0, 6), STONE("limestone")],
-    [D.plan(poly(0.6, 8, 22.5), 0.18, "body", ALL, round=0.01), D.plan(poly(0.56, 8, 22.5), 0.06, "body", MID, (0, 0.17, 0)), D.plan(poly(0.53, 8, 22.5), 0.3, "body", FAR, (0, 0.17, 0)), gt.plan(poly(0.56, 8, 22.5), 0.2, "body", FAR, (0, 0.33, 0), when="cap < 2"), pier_()],
-    dict(dm="clamp(w, h / 12, h / 3.6)", ch="cap == 2 ? 0.1 : 0.53"), loose=True, over="dm * 0.05", facts=[fact("ratio", "Altura em larguras", "Height in widths", "h / dm"), fact("shafts", "Fustes", "Shafts", "form == 0 ? 4 : form == 1 ? 8 : 16")], anchors=[under("dm * 1.1")])
 
 # ------------------------------------------------------------------ columns that branch
 # ------------------------------------------------------------------ a draped woman, drawn by measure after the maidens of the Erechtheion; the face is nobody's
@@ -1691,4 +1314,4 @@ entablature = recipe("entablature", "Entablature", M + "height a quarter to a fi
 
 
 if __name__ == "__main__":
-    save(persian, asian, moorish, clustered, figured, dougong, entablature)
+    save(persian, asian, moorish, figured, dougong, entablature)

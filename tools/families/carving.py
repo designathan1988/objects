@@ -24,7 +24,7 @@ def laid(net, uv, across, y, m, picture, lv=NEAR, thick=0.012, hide="left right 
     return shell(across, [[D(a), D(b), D(c)] for row in net for a, b, c in row], thick, [0, y, 0], m, lv, points=[[round(u, 4), round(v, 4)] for row in uv for u, v in row], picture="carved_" + picture, hide=hide, **{"steps": 1, **k})
 
 
-def acanthus(spine, wide, y, m, count, phase=0.0, foot=0.0, when=None, rows=8, lv=NEAR, over=False):
+def acanthus(spine, wide, y, m, count, phase=0.0, foot=0.0, when=None, rows=8, lv=NEAR, over=False, cols=4):
     """A ring of acanthus leaves. `spine`: how far out and how high, from the foot over the bend to the tip that hangs over; `wide`: half its width;
     `foot`: how much of the leaf's own foot is hidden behind what stands before it, 0 to 1. `over`: it lies over something and is looked at from above."""
     def net(rows, cols):
@@ -43,7 +43,7 @@ def acanthus(spine, wide, y, m, count, phase=0.0, foot=0.0, when=None, rows=8, l
             uv.append(at[::-1] if over else at)
         return out, uv
     k = dict(count=count, turn=[0, f"i * {num(360 / count)} + {num(phase)}", 0], **({"when": when} if when else {}))
-    return [laid(*net(rows, 4), 5, y, m, "acanthus", lv, **k), *([laid(*net(4, 2), 3, y, m, "acanthus", [1, 1], **k)] if lv == NEAR else [])]
+    return [laid(*net(rows, cols), cols + 1, y, m, "acanthus", lv, **k), *([laid(*net(4, 2), 3, y, m, "acanthus", [1, 1], **k)] if lv == NEAR else [])]
 
 
 def volutes(x, y, z, r, m, at_y, when=None):
@@ -103,3 +103,20 @@ def ribbon(lines, m, picture, every, at=(0, 0, 0), lv=NEAR, **k):
     (numbers or formulas); `every`: how often the picture comes along the whole of it, a formula."""
     n = len(lines[0])
     return shell(n, [p for line in lines for p in line], 0.002, at, m, lv, points=[[f"({every}) * {num(j / (n - 1))}", round(r / (len(lines) - 1), 4)] for r in range(len(lines)) for j in range(n)], picture="carved_" + picture, steps=1, hide="back left right top bottom", **k)
+
+
+def wrap(profile, y, m, picture, times, sides=32, flip=False, lv=NEAR, out=0.0, **k):
+    """A running ornament all round a turned body: `profile`, two or more places (radius, height) from its lower edge to its upper one, in diameters or
+    as formulas; the picture comes `times` times about it. `flip`: its foot is above."""
+    f = lambda v: f"({v})" if isinstance(v, str) else D(v)
+    runs = [0.0]
+    for a, b in zip(profile, profile[1:]):
+        runs.append(runs[-1] + (math.dist(a, b) if not any(isinstance(v, str) for v in (*a, *b)) else 1.0))
+    net = [[f"({f(r)}{' + ' + D(out) if out else ''}) * {num(s_(360 * c / sides))}", f(h), f"({f(r)}{' + ' + D(out) if out else ''}) * {num(c_(360 * c / sides))}"] for r, h in profile for c in range(sides + 1)]
+    uv = [[round((-1 if flip else 1) * times * c / sides, 4), round(1 - q / runs[-1] if flip else q / runs[-1], 4)] for q in runs for c in range(sides + 1)]
+    return shell(sides + 1, net, 0.002, [0, y, 0], m, lv, points=uv, picture="carved_" + picture, steps=1, hide="back left right top bottom", **k)
+
+
+def strip(long_, high, at, m, picture, wide=3.2, turn=None, lv=MID, **k):
+    """A straight length of running ornament, `long_` by `high` (formulas), looking forward before it is turned; one picture is `wide` times as long as high."""
+    return plaque(long_, high, at, m, picture, turn, lv, u=(0, f"max(1, round(({long_}) / (({high}) * {num(wide)})))"), **k)
