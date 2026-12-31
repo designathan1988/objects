@@ -151,13 +151,19 @@ A face, a body, an animal, a stone, a leaf or a cloth is never built by hand fro
 | Rocks, cliffs, dead trunks | The same, from measured stones: `rock(name, material, many, own, size, at, turn)`; six forms, mirrored and turned so that no two look alike. A cliff is a height field (`"face"` in `sculpt.json`) | `tools/families/true_rocks.py`, `ground.py` |
 | Moss | Strips laid on the faces that look at the sky, frayed at their rim: `mossed(...)`, `moss_over(...)` | `true_rocks.py` |
 | Trees | Trunk, limbs and twigs grown by age, then crowns hung on the twigs, so that branches show through the leaves: `limbed`, `tiers` | `tree_growth.py`, `crown_kit.py` |
-| Leaves, tufts, ferns, crops | A picture on a net that bends (`body`), never a flat card: `rising`, `arch`, `card_` choose it by the picture's name. `thin` says what share stands at each level | `plant_bodies.py`, `plants.py` |
+| Leaves, tufts, ferns, crops | A picture on a net that bends (`body`), never a flat card: `rising`, `arch`, `card_` choose it by the picture's name. `thin` says what share stands at each level: every so many are left out all over, never the last ones | `plant_bodies.py`, `plants.py` |
 | Cloth that hangs or lies | A cloth let fall over its bed, table or rail and frozen | `tools/drape.py` |
+| Clothes on a line, a hanger or a hook | Cut from their pattern, sewn, hung and let fall; what comes to rest is read along the pattern itself, so that a T-shirt takes 170 to 510 triangles: `measured("washed_shirt", ...)`, `"rack_shirt"`, `"rack_dress"`, `"rack_coat"`, `"hook_coat"` | `python3 tools/drape.py washing` or `wardrobe`: a new garment is a pattern and its pegs |
+| Shoes and boots | One surface through the sections of a last: `shoe(TRAINER, ...)`, `LOAFER`, `BOOT` | `tools/families/footwear.py` |
+| A lawn | Four slices of the same fifteen thousand blades, one above the other, and a rim of blades: `sward(wide, deep, at, tall)`; two triangles a slice, whatever its size | `tools/families/sward.py`, `tools/make_sward.py` |
+| A heap of stones, clods, popcorn | The heap is one smooth surface with a picture of what it is made of (`heap`, `low_heap`), and on it loose ones, each a measured stone in its lightest net: `cobble(form, material, many, ...)`, 50 to 80 triangles | `ground.py`, `true_rocks.py` |
 | Pictures in frames, icons, prints | Paintings out of copyright, or drawn by the tools with their own marks | `make_museum_prints.py`, `make_icons.py` |
 
 A shell that carries `points` and a picture `carved_...` is measured: `lighten.py` never cuts it, for that opens cracks between its fields.
 
 **Links that move.** One motion turns, slides or sways; a crank with its rod needs several, one riding on another. A straight stroke is two circles of half its length that turn against each other, each carried level by its own counter-turn (`steam_engine` in `crafts.py`): four hinges with `on`, all `with` the wheel. Where no such chain says it truly (a beam with its pitman), the thing stands still; it never comes apart.
+
+**Far views.** A `shell` with `steps` swings a little beyond its own points. From the middle distance on give it `steps=1`: `native/test.cpp` measures every mesh against its box.
 
 **Lying cylinders.** `rod(r, long, middle, material, way="x")` lies along x or z about its middle. A `cyl` that is turned turns about its own middle, not its foot.
 

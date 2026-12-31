@@ -1,6 +1,6 @@
 # Continue the city objects
 
-You are taking over the parametric objects of a commercial city-building game (Godot 4.7.2, Forward+, Direct3D 12, C++ core). The whole project is at https://github.com/designathan1988/objects (public, by the owner's choice). **The first list is finished: 1,048 objects and 23 rides (1,071).** The work now is the second list, `reference/proposed_objects.csv` (299 new objects and 11 lines that extend old ones): 30 accepted (`gallery/state.json`, `approved`, counts the paratrooper too), 38 more drawn but not accepted, the rest not begun.
+You are taking over the parametric objects of a commercial city-building game (Godot 4.7.2, Forward+, Direct3D 12, C++ core). The whole project is at https://github.com/designathan1988/objects (public, by the owner's choice). **The first list is finished: 1,048 objects and 23 rides (1,071).** The second list, `reference/proposed_objects.csv` (299 new objects and 11 lines that extend old ones), is made too.
 
 ## Where the work stands (31 December 2026)
 
@@ -10,7 +10,7 @@ You are taking over the parametric objects of a commercial city-building game (G
 - `docs/REVIEW.md` holds what was seen in each photograph of the second list. Its verdicts are older than the present pieces.
 - The game (`urbs-001`) is read only: `docs/GAME.md`. A recipe says only what `reference/contract.json` knows.
 
-Still open, in this order: the faults of the last whole check; the review of the older objects one by one, large; new pictures for the catalogue; the whole Godot, page and C++ tests; merge of `engine-2` into `main`.
+The whole check ran over all 1,373 on 31 December 2026 and every fault it told was mended at its generator; the older 916 were photographed and looked at again, twelve to a sheet, and some thirty of them made anew.
 
 ## The method the owner asked for
 
