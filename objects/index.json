@@ -1917,6 +1917,40 @@
    "aloft": true
   },
   {
+   "id": "window_jalousie",
+   "name": {
+    "pt": "Janela de lâminas de vidro",
+    "en": "Glass louvre window"
+   },
+   "group": "build.windows",
+   "place": "opening",
+   "path": "objects/objects/build/window_jalousie.json",
+   "picture": "objects/pictures/window_jalousie.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "aloft": true
+  },
+  {
+   "id": "window_lattice",
+   "name": {
+    "pt": "Janela de treliça de madeira",
+    "en": "Lattice window"
+   },
+   "group": "build.windows",
+   "place": "opening",
+   "path": "objects/objects/build/window_lattice.json",
+   "picture": "objects/pictures/window_lattice.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "aloft": true
+  },
+  {
    "id": "window_leaded",
    "name": {
     "pt": "Janela de vidros em chumbo",
@@ -1968,6 +2002,40 @@
    "aloft": true
   },
   {
+   "id": "window_mashrabiya",
+   "name": {
+    "pt": "Muxarabi em balanço",
+    "en": "Mashrabiya"
+   },
+   "group": "build.windows",
+   "place": "opening",
+   "path": "objects/objects/build/window_mashrabiya.json",
+   "picture": "objects/pictures/window_mashrabiya.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "aloft": true
+  },
+  {
+   "id": "window_oriel",
+   "name": {
+    "pt": "Janela em balanço de um ou mais andares",
+    "en": "Oriel window"
+   },
+   "group": "build.windows",
+   "place": "opening",
+   "path": "objects/objects/build/window_oriel.json",
+   "picture": "objects/pictures/window_oriel.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "aloft": true
+  },
+  {
    "id": "window_palladian",
    "name": {
     "pt": "Janela serliana",
@@ -1977,6 +2045,23 @@
    "place": "opening",
    "path": "objects/objects/build/window_palladian.json",
    "picture": "objects/pictures/window_palladian.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "aloft": true
+  },
+  {
+   "id": "window_porthole",
+   "name": {
+    "pt": "Escotilha",
+    "en": "Porthole"
+   },
+   "group": "build.windows",
+   "place": "opening",
+   "path": "objects/objects/build/window_porthole.json",
+   "picture": "objects/pictures/window_porthole.png",
    "most": [
     24000,
     6000,
@@ -4913,6 +4998,23 @@
    "aloft": true
   },
   {
+   "id": "acroterion",
+   "name": {
+    "pt": "Acrotério e antefixa",
+    "en": "Acroteria and antefixes"
+   },
+   "group": "build.roof_gear",
+   "place": "roof",
+   "path": "objects/objects/build/acroterion.json",
+   "picture": "objects/pictures/acroterion.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "aloft": true
+  },
+  {
    "id": "antenna",
    "name": {
     "pt": "Antena de TV",
@@ -4994,6 +5096,23 @@
     8000,
     2400,
     500
+   ],
+   "aloft": true
+  },
+  {
+   "id": "cupola",
+   "name": {
+    "pt": "Lanternim ou cúpula pequena de telhado",
+    "en": "Cupola"
+   },
+   "group": "build.roof_gear",
+   "place": "roof",
+   "path": "objects/objects/build/cupola.json",
+   "picture": "objects/pictures/cupola.png",
+   "most": [
+    24000,
+    6000,
+    900
    ],
    "aloft": true
   },
@@ -5168,6 +5287,23 @@
    "aloft": true
   },
   {
+   "id": "mast_tower",
+   "name": {
+    "pt": "Mastro de topo de arranha-céu",
+    "en": "Tower mast"
+   },
+   "group": "build.roof_gear",
+   "place": "roof",
+   "path": "objects/objects/build/mast_tower.json",
+   "picture": "objects/pictures/mast_tower.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "aloft": true
+  },
+  {
    "id": "pergola_roof",
    "name": {
     "pt": "Pergolado de cobertura",
@@ -5334,6 +5470,23 @@
     8000,
     2400,
     500
+   ],
+   "aloft": true
+  },
+  {
+   "id": "wind_catcher",
+   "name": {
+    "pt": "Torre de vento",
+    "en": "Wind catcher"
+   },
+   "group": "build.roof_gear",
+   "place": "roof",
+   "path": "objects/objects/build/wind_catcher.json",
+   "picture": "objects/pictures/wind_catcher.png",
+   "most": [
+    24000,
+    6000,
+    900
    ],
    "aloft": true
   },

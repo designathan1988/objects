@@ -1,0 +1,58 @@
+{
+ "id": "wind_catcher",
+ "name": {"pt": "Torre de vento", "en": "Wind catcher"},
+ "group": "build.roof_gear",
+ "place": "roof",
+ "source": "Usual sizes: shafts of 2 to 5 m by 3 to 12 m above the roof, open in the top third in 4 to 8 slots of 20 to 35 cm on each side, parted inside by crossing walls; bundles of poplar poles 8 to 12 cm thick",
+ "box": ["w + 2 * po_", "h", "d + 2 * po_"],
+ "mount": 0,
+ "over": 0.12,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1.4, "max": 6, "step": 0.001, "default": 2.8, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 1.2, "max": 6, "step": 0.001, "default": 2.8, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 3, "max": 15, "step": 0.001, "default": 6.5, "handle": {"axis": "y", "still": "floor"}},
+  {"id": "slots", "name": {"pt": "Vãos em cada lado", "en": "Slots on each side"}, "type": "count", "unit": "count", "min": 2, "max": 9, "step": 1, "default": 5},
+  {"id": "open_", "name": {"pt": "Altura dos vãos", "en": "Height of the slots"}, "type": "length", "unit": "m", "min": 0.8, "max": 5, "step": 0.01, "default": 2.0},
+  {"id": "poles", "name": {"pt": "Paus que saem", "en": "Poles that stand out"}, "type": "switch", "default": true},
+  {"id": "body", "name": {"pt": "Barro", "en": "Clay"}, "type": "material", "kinds": ["wall", "earth", "plaster", "stone", "masonry"], "default": "mud_plaster"},
+  {"id": "inner", "name": {"pt": "Fundo dos vãos", "en": "Inside"}, "type": "material", "kinds": ["wall", "earth", "plaster", "paint"], "default": "mud_dark"}
+ ],
+ "let": [
+  {"id": "op_", "is": "min(open_, h * 0.42)"},
+  {"id": "po_", "is": "poles ? 0.42 : 0.14"},
+  {"id": "yo_", "is": "max(0.9, h - op_ - 0.40)"},
+  {"id": "pw_", "is": "0.30"},
+  {"id": "bw_", "is": "(w - 2 * pw_ + (w - 2 * pw_) / slots * 0.34) / slots"},
+  {"id": "bd_", "is": "(d - 2 * pw_ + (d - 2 * pw_) / slots * 0.34) / slots"},
+  {"id": "hn_", "is": "min(1.2, (yo_ - 0.8) * 0.45)"},
+  {"id": "nt_", "is": "max(4, round(w / 0.24))"},
+  {"id": "np_", "is": "max(2, round(w / 1.1))"},
+  {"id": "nr_", "is": "yo_ > 3 ? 2 : 1"},
+  {"id": "ypole_", "is": "yo_ > 3 ? yo_ * 0.42 : yo_ - 0.45"},
+  {"id": "dy_", "is": "yo_ * 0.42"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["w", "yo_", "d"], "at": [0, 0, 0], "round": 0.03, "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w + 0.10", 0.1, "d + 0.10"], "at": [0, "yo_ - 0.14", 0], "round": 0.03, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w + 0.06", 0.35, "d + 0.06"], "at": [0, 0, 0], "round": 0.03, "material": "body", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.05], "points": [["-bw_ * 0.34", 0], ["bw_ * 0.34", 0], ["bw_ * 0.34", "hn_ * 0.8"], [0, "hn_"], ["-bw_ * 0.34", "hn_ * 0.8"]], "at": ["-bw_ * slots / 2 + bw_ * (i + 0.5)", "yo_ - 0.32 - hn_", "d / 2 - 0.018"], "count": "slots", "when": "yo_ > 1.7", "material": "inner", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.05], "points": [["-bw_ * 0.34", 0], ["bw_ * 0.34", 0], ["bw_ * 0.34", "hn_ * 0.8"], [0, "hn_"], ["-bw_ * 0.34", "hn_ * 0.8"]], "at": ["-bw_ * slots / 2 + bw_ * (i + 0.5)", "yo_ - 0.32 - hn_", "-d / 2 + 0.018"], "count": "slots", "when": "yo_ > 1.7", "material": "inner", "levels": [0, 1]},
+  {"shape": "box", "size": ["pw_", "op_ + 0.02", "pw_"], "at": ["(i % 2 == 0 ? -1 : 1) * (w / 2 - pw_ / 2)", "yo_ - 0.01", "(i < 2 ? 1 : -1) * (d / 2 - pw_ / 2)"], "count": 4, "round": 0.02, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["bw_ * 0.34", "op_ + 0.02", 0.22], "at": ["-bw_ * slots / 2 + bw_ * (i % (slots - 1) + 1)", "yo_ - 0.01", "(i < slots - 1 ? 1 : -1) * (d / 2 - 0.11)"], "count": "2 * (slots - 1)", "round": 0.015, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": [0.22, "op_ + 0.02", "bd_ * 0.34"], "at": ["(i < slots - 1 ? 1 : -1) * (w / 2 - 0.11)", "yo_ - 0.01", "-bd_ * slots / 2 + bd_ * (i % (slots - 1) + 1)"], "count": "2 * (slots - 1)", "round": 0.015, "material": "body", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.22], "points": [["-bw_ * 0.5", 0], ["-bw_ * 0.33", 0], ["-bw_ * 0.28", "bw_ * 0.18", 0, 0.01], [0, "bw_ * 0.36"], ["bw_ * 0.28", "bw_ * 0.18", 0, 0.01], ["bw_ * 0.33", 0], ["bw_ * 0.5", 0], ["bw_ * 0.5", "bw_ * 0.45"], ["-bw_ * 0.5", "bw_ * 0.45"]], "at": ["-bw_ * slots / 2 + bw_ * (i % slots + 0.5)", "yo_ + op_ - bw_ * 0.42", "(i < slots ? 1 : -1) * (d / 2 - 0.11)"], "count": "2 * slots", "joined": true, "material": "body", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.22], "points": [["-bd_ * 0.5", 0], ["-bd_ * 0.33", 0], ["-bd_ * 0.28", "bw_ * 0.18", 0, 0.01], [0, "bw_ * 0.36"], ["bd_ * 0.28", "bw_ * 0.18", 0, 0.01], ["bd_ * 0.33", 0], ["bd_ * 0.5", 0], ["bd_ * 0.5", "bw_ * 0.45"], ["-bd_ * 0.5", "bw_ * 0.45"]], "at": ["(i < slots ? 1 : -1) * (w / 2 - 0.11)", "yo_ + op_ - bw_ * 0.42", "-bd_ * slots / 2 + bd_ * (i % slots + 0.5)"], "count": "2 * slots", "turn": [0, 90, 0], "joined": true, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["sqrt((w - 0.3) * (w - 0.3) + (d - 0.3) * (d - 0.3))", "op_", 0.1], "at": [0, "yo_", 0], "count": 2, "turn": [0, "(i == 0 ? 1 : -1) * atan2(d - 0.3, w - 0.3)", 0], "material": "inner", "levels": [0, 2]},
+  {"shape": "box", "size": ["w - 0.3", 0.02, "d - 0.3"], "at": [0, "yo_", 0], "material": "steel_gap", "levels": [0, 1]},
+  {"shape": "box", "size": ["w + 0.06", 0.09, "d + 0.06"], "at": [0, "yo_ + op_ + 0.0", 0], "round": 0.02, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w + 0.16", 0.09, "d + 0.16"], "at": [0, "yo_ + op_ + 0.09", 0], "round": 0.02, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["w + 0.28", 0.09, "d + 0.28"], "at": [0, "yo_ + op_ + 0.18", 0], "round": 0.02, "material": "body", "levels": [0, 2]},
+  {"shape": "box", "size": ["0.10", 0.075, 0.14], "at": ["-w / 2 + w * (i % nt_ + 0.5) / nt_", "yo_ + op_ + 0.012", "(i < nt_ ? 1 : -1) * (d / 2 + 0.04)"], "count": "2 * nt_", "round": 0.012, "material": "body", "levels": [0, 0]},
+  {"shape": "box", "size": ["w + 0.10", 0.13, "d + 0.10"], "at": [0, "h - 0.13", 0], "round": 0.04, "material": "body", "levels": [0, 2]},
+  {"shape": "cyl", "size": [0.045, "d + 2 * po_ + 0.10 * (rand(i) - 0.5)", 0.038], "at": ["-w / 2 + w * (floor(i / 3) % np_ + 0.7) / (np_ + 0.4) + 0.07 * (i % 3 - 1)", "ypole_ + dy_ * floor(i / (3 * np_)) + (i % 3 == 1 ? 0.06 : 0) - (d + 2 * po_) / 2", 0], "count": "3 * np_ * nr_", "turn": [90, 0, 0], "material": "weathered", "levels": [0, 1], "when": "poles"},
+  {"shape": "cyl", "size": [0.045, "w + 2 * po_ + 0.10 * (rand(i) - 0.5)", 0.038], "at": ["0", "ypole_ + 0.14 + dy_ * floor(i / (3 * np_)) + (i % 3 == 1 ? 0.06 : 0) - (w + 2 * po_) / 2", "-d / 2 + d * (floor(i / 3) % np_ + 0.7) / (np_ + 0.4) + 0.07 * (i % 3 - 1)"], "count": "3 * np_ * nr_", "turn": [0, 0, 90], "material": "weathered", "levels": [0, 1], "when": "poles"}
+ ],
+ "facts": [
+  {"id": "mouth", "name": {"pt": "Área dos vãos", "en": "Area of the slots"}, "is": "4 * slots * bw_ * 0.66 * open_", "unit": "m2"}
+ ]
+}

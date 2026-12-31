@@ -1,0 +1,54 @@
+{
+ "id": "window_porthole",
+ "name": {"pt": "Escotilha", "en": "Porthole"},
+ "group": "build.windows",
+ "place": "opening",
+ "source": "Usual sizes: clear glass of 20 to 45 cm across and 8 to 19 mm thick, a flange of 5 to 7 cm with 8 to 16 screws, three screw dogs, hull plate of 6 to 12 mm; opening inwards on a hinge",
+ "box": ["w + 0.02", "w + 0.02 + lip_", "wall + 0.16"],
+ "cut": {"w": "w - 0.1", "h": "w - 0.1", "rise": "r - 0.05", "foot": "r - 0.05"},
+ "below": 0.18,
+ "fixed": "y",
+ "over": 0.18,
+ "loose": true,
+ "params": [
+  {"id": "w", "name": {"pt": "Diâmetro com o aro", "en": "Diameter with its ring"}, "type": "length", "unit": "m", "min": 0.3, "max": 1.2, "step": 0.001, "default": 0.55, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "sill", "name": {"pt": "Peitoril (altura do piso)", "en": "Sill height"}, "type": "length", "unit": "m", "min": 0, "max": 9, "step": 0.001, "default": 1.3, "handle": {"axis": "y", "still": "floor", "at": [0, 0, 0], "moves": "place"}},
+  {"id": "wall", "name": {"pt": "Espessura da parede", "en": "Wall thickness"}, "type": "length", "unit": "m", "min": 0.09, "max": 0.6, "step": 0.01, "default": 0.12, "from": "host"},
+  {"id": "screws", "name": {"pt": "Parafusos", "en": "Screws"}, "type": "count", "unit": "count", "min": 6, "max": 24, "step": 1, "default": 12},
+  {"id": "lip", "name": {"pt": "Pingadeira por cima", "en": "Rain lip above"}, "type": "switch", "default": true},
+  {"id": "plate", "name": {"pt": "Chapa com rebites", "en": "Riveted plate"}, "type": "switch", "default": false},
+  {"id": "ring", "name": {"pt": "Aro", "en": "Ring"}, "type": "material", "kinds": ["metal", "paint"], "default": "brass"},
+  {"id": "skin_", "name": {"pt": "Chapa", "en": "Plate"}, "type": "material", "kinds": ["metal", "paint"], "default": "lacquer_white", "when": "plate"},
+  {"id": "glass", "name": {"pt": "Vidro", "en": "Glass"}, "type": "material", "kinds": ["glass"], "default": "glass"}
+ ],
+ "let": [
+  {"id": "r", "is": "w / 2"},
+  {"id": "zl_", "is": "-wall / 2 + 0.004"},
+  {"id": "lip_", "is": "lip ? 0.02 : 0"},
+  {"id": "nv_", "is": "max(4, round((w + 0.3) / 0.075))"}
+ ],
+ "parts": [
+  {"shape": "lathe", "points": [["r - 0.062", 0], ["r", 0], ["r", 0.007], ["r - 0.006", 0.012], ["r - 0.044", 0.012], ["r - 0.052", 0.02], ["r - 0.062", 0.02], ["r - 0.062", 0]], "at": [0, "w / 2", "wall / 2"], "turn": [90, 0, 0], "material": "ring", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["r - 0.066", "-wall - 0.004"], ["r - 0.052", "-wall - 0.004"], ["r - 0.052", 0.004], ["r - 0.066", 0.004], ["r - 0.066", "-wall - 0.004"]], "at": [0, "w / 2", "wall / 2"], "turn": [90, 0, 0], "material": "ring", "levels": [0, 1]},
+  {"shape": "lathe", "points": [["r - 0.062", 0], ["r - 0.012", 0], ["r - 0.012", 0.01], ["r - 0.062", 0.014], ["r - 0.062", 0]], "at": [0, "w / 2", "-wall / 2 - 0.012"], "turn": [90, 0, 0], "material": "ring", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0, 0.0045], [0.0065, 0.004], [0.0088, 0.0005], [0.0088, -0.002]], "at": ["(r - 0.022) * sin(i * 360 / screws)", "w / 2 + (r - 0.022) * cos(i * 360 / screws)", "wall / 2 + 0.012"], "count": "screws", "turn": [90, 0, 0], "material": "ring", "levels": [0, 0]},
+  {"shape": "box", "size": [0.013, 0.002, 0.0008], "at": ["(r - 0.022) * sin(i * 360 / screws)", "w / 2 + (r - 0.022) * cos(i * 360 / screws) - 0.0007", "wall / 2 + 0.0164"], "count": "screws", "turn": [0, 0, "rand(i) * 180"], "material": "shadow_gap", "levels": [0, 0]},
+  {"shape": "lathe", "points": [["r - 0.105", 0], ["r - 0.056", 0], ["r - 0.056", 0.014], ["r - 0.066", 0.022], ["r - 0.096", 0.022], ["r - 0.105", 0.014], ["r - 0.105", 0]], "at": [0, "w / 2", "zl_"], "turn": [90, 0, 0], "moves": "leaf", "material": "ring", "levels": [0, 2]},
+  {"shape": "cyl", "size": ["r - 0.100", 0.012, "r - 0.100"], "at": [0, "w / 2 - 0.006", "zl_ + 0.010"], "turn": [90, 0, 0], "moves": "leaf", "material": "glass", "levels": [0, 2]},
+  {"shape": "lathe", "points": [["r - 0.112", 0.006], ["r - 0.098", 0.006], ["r - 0.098", 0.018], ["r - 0.112", 0.018], ["r - 0.112", 0.006]], "at": [0, "w / 2", "zl_"], "turn": [90, 0, 0], "moves": "leaf", "material": "gasket", "levels": [0, 0]},
+  {"shape": "box", "size": [0.05, 0.05, 0.02], "at": ["-(r - 0.040)", "w / 2 + (i == 0 ? 1 : -1) * 0.045 - 0.025", "zl_ + 0.010"], "count": 2, "round": 0.006, "moves": "leaf", "material": "ring", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.008, 0.18, 0.008], "at": ["-(r - 0.020)", "w / 2 - 0.09", "zl_ + 0.006"], "material": "ring", "levels": [0, 1]},
+  {"shape": "box", "size": [0.03, 0.035, 0.022], "at": ["-(r - 0.022)", "w / 2 - 0.0175", "zl_ + 0.006"], "round": 0.006, "material": "ring", "levels": [0, 1]},
+  {"shape": "cyl", "let": [{"id": "dq_", "is": "-62 + 62 * i"}], "size": [0.0065, 0.055, 0.0065], "at": ["(r - 0.040) * cos(dq_)", "w / 2 + (r - 0.040) * sin(dq_) - 0.0275", "zl_ - 0.004"], "count": 3, "turn": [90, 0, 0], "material": "ring", "levels": [0, 1]},
+  {"shape": "skin", "let": [{"id": "dq_", "is": "-62 + 62 * i"}], "points": [[0.007, 0.004], [0.006, 0.005], [0.011, 0.009], [0.006, 0.005], [0.007, 0.004]], "path": [["-0.034", 0, 0], ["-0.014", 0, 0], [0, 0, 0], ["0.014", 0, 0], ["0.034", 0, 0]], "at": ["(r - 0.040) * cos(dq_)", "w / 2 + (r - 0.040) * sin(dq_)", "zl_ - 0.030"], "count": 3, "turn": [0, 0, "dq_ + 20"], "steps": 2, "around": 8, "material": "ring", "levels": [0, 1]},
+  {"shape": "tube", "path": [["(r + 0.018) * 0.9272", "(r + 0.018) * 0.3746", 0], ["(r + 0.018) * 0.829", "(r + 0.018) * 0.5592", 0], ["(r + 0.018) * 0.6947", "(r + 0.018) * 0.7193", 0], ["(r + 0.018) * 0.5299", "(r + 0.018) * 0.848", 0], ["(r + 0.018) * 0.342", "(r + 0.018) * 0.9397", 0], ["(r + 0.018) * 0.1392", "(r + 0.018) * 0.9903", 0], ["(r + 0.018) * -0.0698", "(r + 0.018) * 0.9976", 0], ["(r + 0.018) * -0.2756", "(r + 0.018) * 0.9613", 0], ["(r + 0.018) * -0.4695", "(r + 0.018) * 0.8829", 0], ["(r + 0.018) * -0.6428", "(r + 0.018) * 0.766", 0], ["(r + 0.018) * -0.788", "(r + 0.018) * 0.6157", 0], ["(r + 0.018) * -0.8988", "(r + 0.018) * 0.4384", 0]], "at": [0, "w / 2", "wall / 2 + 0.018"], "radius": 0.01, "section": "flat", "thick": 0.05, "material": "ring", "levels": [0, 2], "when": "lip"},
+  {"shape": "prism", "size": [0.01], "points": [["-w / 2 - 0.16", "-w / 2 - 0.16", 0.03], ["w / 2 + 0.16", "-w / 2 - 0.16", 0.03], ["w / 2 + 0.16", "w / 2 + 0.16", 0.03], ["-w / 2 - 0.16", "w / 2 + 0.16", 0.03]], "at": [0, "w / 2", "wall / 2 + 0.004"], "holes": [[["(r - 0.05) * 1", "(r - 0.05) * 0"], ["(r - 0.05) * 0.9659", "(r - 0.05) * 0.2588"], ["(r - 0.05) * 0.866", "(r - 0.05) * 0.5"], ["(r - 0.05) * 0.7071", "(r - 0.05) * 0.7071"], ["(r - 0.05) * 0.5", "(r - 0.05) * 0.866"], ["(r - 0.05) * 0.2588", "(r - 0.05) * 0.9659"], ["(r - 0.05) * 0", "(r - 0.05) * 1"], ["(r - 0.05) * -0.2588", "(r - 0.05) * 0.9659"], ["(r - 0.05) * -0.5", "(r - 0.05) * 0.866"], ["(r - 0.05) * -0.7071", "(r - 0.05) * 0.7071"], ["(r - 0.05) * -0.866", "(r - 0.05) * 0.5"], ["(r - 0.05) * -0.9659", "(r - 0.05) * 0.2588"], ["(r - 0.05) * -1", "(r - 0.05) * 0"], ["(r - 0.05) * -0.9659", "(r - 0.05) * -0.2588"], ["(r - 0.05) * -0.866", "(r - 0.05) * -0.5"], ["(r - 0.05) * -0.7071", "(r - 0.05) * -0.7071"], ["(r - 0.05) * -0.5", "(r - 0.05) * -0.866"], ["(r - 0.05) * -0.2588", "(r - 0.05) * -0.9659"], ["(r - 0.05) * 0", "(r - 0.05) * -1"], ["(r - 0.05) * 0.2588", "(r - 0.05) * -0.9659"], ["(r - 0.05) * 0.5", "(r - 0.05) * -0.866"], ["(r - 0.05) * 0.7071", "(r - 0.05) * -0.7071"], ["(r - 0.05) * 0.866", "(r - 0.05) * -0.5"], ["(r - 0.05) * 0.9659", "(r - 0.05) * -0.2588"]]], "round": 0.002, "material": "skin_", "levels": [0, 2], "when": "plate"},
+  {"shape": "lathe", "let": [{"id": "sd_", "is": "floor(i / nv_)"}, {"id": "tq_", "is": "(i % nv_ + 0.5) / nv_ * (w + 0.26) - (w / 2 + 0.13)"}], "points": [[0, 0.008], [0.008, 0.0065], [0.0145, 0.0005], [0.0145, -0.002]], "at": ["(sd_ % 2 == 0 ? tq_ : (sd_ == 1 ? 1 : -1) * (w / 2 + 0.13))", "w / 2 + (sd_ % 2 == 0 ? (sd_ == 0 ? 1 : -1) * (w / 2 + 0.13) : tq_)", "wall / 2 + 0.009"], "count": "4 * nv_", "turn": [90, 0, 0], "material": "skin_", "levels": [0, 0], "when": "plate"}
+ ],
+ "moving": [
+  {"id": "leaf", "name": {"pt": "Vigia", "en": "Glass"}, "kind": "hinge", "axis": [0, 1, 0], "each": 1, "at": ["-(r - 0.020)", 0, "zl_ + 0.006"], "open": 105, "seconds": 0.9}
+ ],
+ "facts": [
+  {"id": "glass_m2", "name": {"pt": "Área de vidro", "en": "Glass area"}, "is": "pi * (r - 0.1) * (r - 0.1)", "unit": "m2"}
+ ]
+}
