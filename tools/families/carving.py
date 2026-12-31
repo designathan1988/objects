@@ -138,14 +138,17 @@ def raised(w, h, at, m, picture, deep, layers=4, u=(0, 1), v=(0, 1), lv=NEAR, **
 FIGURES = dict(rinceau=(2, 1.0), anthemion=(4, 0.80), swags=(2, 1.25), garlands=(4, 0.667), vine=(2, 2.0), guilloche=(4, 1.0), fret=(4, 0.833), interlace=(1, 3.0), arabesque=(1, 1.0), girih=(2, 0.5), diaper=(4, 0.25), clouds=(3, 1.111), lotus=(4, 0.833), egg_dart=(1, 3.333), beads=(1, 6.0))
 
 
-def running(long_, high, at, m, picture, deep="0", layers=4, each="1", ground=None, lv=MID, when=None):
-    """A band of ornament that runs on: as many whole figures as the length takes, each its own piece. `at` is the middle of its foot, it looks
-    forward. With `deep` it stands that far out of its ground (the material `ground`, or its own) and throws a shadow."""
+def running(long_, high, at, m, picture, deep="0", layers=4, each="1", ground=None, lv=MID, when=None, most=40):
+    """A band of ornament that runs on: as many whole figures as the length takes, each its own piece, or several to a piece where there are more than
+    `most`. `at` is the middle of its foot, it looks forward. With `deep` it stands that far out of its ground (the material `ground`, or its own) and
+    throws a shadow."""
     many, wide = FIGURES[picture]
-    n = f"max(1, round(({long_}) / (({high}) * {num(wide)} * ({each}))))"
+    all_ = f"max(1, round(({long_}) / (({high}) * {num(wide)} * ({each}))))"
+    g = f"ceil({all_} / {most})"
+    n = f"max(1, round({all_} / {g}))"
     x, y, z = at
-    let = dict(n_=n, k_="floor(i / n_)", j_="i % n_", w_=f"({long_}) / n_")
-    u = (f"(j_ % {many}) / {many}", f"(j_ % {many} + 1) / {many}")
+    let = dict(n_=n, g_=g, k_="floor(i / n_)", j_="i % n_", w_=f"({long_}) / n_")
+    u = (f"(j_ * g_ % {many}) / {many}", f"(j_ * g_ % {many} + g_) / {many}")
     piece = lambda pic, z_, lv, times, mat: plaque("w_", high, [f"({x}) - ({long_}) / 2 + w_ * (j_ + 0.5)", f"({y}) + ({high}) / 2", z_], mat, pic, lv=lv, count=f"{times} * ({n})", let=let, u=u, when=when)
     if deep == "0":
         return [piece(picture, z, NEAR, 1, m)] + ([piece(picture, z, [1, 1], 1, m)] if lv != NEAR else [])
@@ -212,10 +215,12 @@ def edge_run(high, m, picture, inset, y, lean, deep="0.012", w="w", d="d", lv=NE
     proud = picture + ("" if picture in CUT_OUT else "~")
     out = []
     for q, (long_, off) in enumerate(((f"({w}) - 2 * ({inset})", f"({d}) / 2 - ({inset})"), (f"({d}) - 2 * ({inset})", f"({w}) / 2 - ({inset})"))):
-        n = f"min({120 // layers}, max(1, round(({long_}) / (({high}) * {num(wide)} * ({each})))))"
-        let = dict(n_=n, s_="floor(i / n_) % 2 == 0 ? 1 : -1", l_="floor(i / (2 * n_))", j_="i % n_", x_=f"(j_ + 0.5 - n_ / 2) * ({long_}) / n_", o_=f"({off}) - ({deep}) * (l_ + 1) / {layers} * {num(c_(lean))}")
+        all_ = f"max(1, round(({long_}) / (({high}) * {num(wide)} * ({each}))))"
+        g = f"ceil({all_} / 30)"
+        n = f"max(1, round({all_} / {g}))"
+        let = dict(n_=n, g_=g, s_="floor(i / n_) % 2 == 0 ? 1 : -1", l_="floor(i / (2 * n_))", j_="i % n_", x_=f"(j_ + 0.5 - n_ / 2) * ({long_}) / n_", o_=f"({off}) - ({deep}) * (l_ + 1) / {layers} * {num(c_(lean))}")
         # it stands on the wall at o_ and looks into the room
         at = [f"s_ * x_", f"({y}) - ({deep}) * (l_ + 1) / {layers} * {num(s_(lean))}", "-s_ * o_"] if q == 0 else ["-s_ * o_", f"({y}) - ({deep}) * (l_ + 1) / {layers} * {num(s_(lean))}", "-s_ * x_"]
         turn = [lean, "s_ > 0 ? 0 : 180", 0] if q == 0 else [lean, "s_ > 0 ? 90 : -90", 0]
-        out.append(plaque(f"({long_}) / n_", high, at, m, proud, turn=turn, lv=lv, count=f"{2 * layers} * ({n})", let=let, when=when, u=(f"(j_ % {many}) / {many}", f"(j_ % {many} + 1) / {many}")))
+        out.append(plaque(f"({long_}) / n_", high, at, m, proud, turn=turn, lv=lv, count=f"{2 * layers} * ({n})", let=let, when=when, u=(f"(j_ * g_ % {many}) / {many}", f"(j_ * g_ % {many} + g_) / {many}")))
     return out

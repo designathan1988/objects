@@ -1014,6 +1014,62 @@ null,
 {
 "tile_m": 1.8
 }
+],
+[
+"mantle_warm",
+"none",
+"#ffd9a0",
+null,
+0.5,
+0,
+null,
+null,
+{
+"glow": 0.75
+}
+],
+[
+"painted_icon",
+"none",
+"#bcbcbc",
+null,
+0.55,
+0,
+null,
+null,
+{}
+],
+[
+"velvet_blue",
+"plaster",
+"#24407c",
+"cloth_weave",
+0.95,
+0,
+"fabric",
+[
+"Veludo azul",
+"Blue velvet"
+],
+{
+"sheen": 0.7
+}
+],
+[
+"velvet_green",
+"plaster",
+"#23573f",
+"cloth_weave",
+0.95,
+0,
+"fabric",
+[
+"Veludo verde",
+"Green velvet"
+],
+{
+"sheen": 0.7
+}
 ]
 ]
 }

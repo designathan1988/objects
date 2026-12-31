@@ -12016,6 +12016,23 @@
    "sheltered": true
   },
   {
+   "id": "ablution_fountain",
+   "name": {
+    "pt": "Fonte de abluções",
+    "en": "Ablution fountain"
+   },
+   "group": "interior.worship",
+   "place": "floor",
+   "path": "objects/objects/interior/ablution_fountain.json",
+   "picture": "objects/pictures/ablution_fountain.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
    "id": "altar",
    "name": {
     "pt": "Altar",
@@ -12067,6 +12084,23 @@
    "sheltered": true
   },
   {
+   "id": "bimah",
+   "name": {
+    "pt": "Bimá",
+    "en": "Bimah"
+   },
+   "group": "interior.worship",
+   "place": "floor",
+   "path": "objects/objects/interior/bimah.json",
+   "picture": "objects/pictures/bimah.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
    "id": "candle_stand",
    "name": {
     "pt": "Castiçal",
@@ -12097,6 +12131,23 @@
     6000,
     1800,
     350
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "choir_stall",
+   "name": {
+    "pt": "Cadeiral de coro",
+    "en": "Choir stalls"
+   },
+   "group": "interior.worship",
+   "place": "floor",
+   "path": "objects/objects/interior/choir_stall.json",
+   "picture": "objects/pictures/choir_stall.png",
+   "most": [
+    24000,
+    6000,
+    900
    ],
    "sheltered": true
   },
@@ -12153,6 +12204,23 @@
    "aloft": true
   },
   {
+   "id": "iconostasis",
+   "name": {
+    "pt": "Iconóstase",
+    "en": "Icon wall"
+   },
+   "group": "interior.worship",
+   "place": "floor",
+   "path": "objects/objects/interior/iconostasis.json",
+   "picture": "objects/pictures/iconostasis.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
    "id": "kneeler",
    "name": {
     "pt": "Genuflexório",
@@ -12168,6 +12236,58 @@
     350
    ],
    "sheltered": true
+  },
+  {
+   "id": "mihrab",
+   "name": {
+    "pt": "Mihrab",
+    "en": "Mihrab"
+   },
+   "group": "interior.worship",
+   "place": "floor",
+   "path": "objects/objects/interior/mihrab.json",
+   "picture": "objects/pictures/mihrab.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "minbar",
+   "name": {
+    "pt": "Minbar",
+    "en": "Minbar"
+   },
+   "group": "interior.worship",
+   "place": "floor",
+   "path": "objects/objects/interior/minbar.json",
+   "picture": "objects/pictures/minbar.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "mosque_lamp",
+   "name": {
+    "pt": "Luminária de mesquita",
+    "en": "Mosque lamp"
+   },
+   "group": "interior.worship",
+   "place": "ceiling",
+   "path": "objects/objects/interior/mosque_lamp.json",
+   "picture": "objects/pictures/mosque_lamp.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true,
+   "aloft": true
   },
   {
    "id": "organ",
@@ -12204,6 +12324,23 @@
    "sheltered": true
   },
   {
+   "id": "prayer_rug",
+   "name": {
+    "pt": "Tapete de oração",
+    "en": "Prayer rug"
+   },
+   "group": "interior.worship",
+   "place": "area",
+   "path": "objects/objects/interior/prayer_rug.json",
+   "picture": "objects/pictures/prayer_rug.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
    "id": "pulpit",
    "name": {
     "pt": "Ambão",
@@ -12217,6 +12354,40 @@
     6000,
     1800,
     350
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "retable",
+   "name": {
+    "pt": "Retábulo entalhado e dourado",
+    "en": "Carved altarpiece"
+   },
+   "group": "interior.worship",
+   "place": "floor",
+   "path": "objects/objects/interior/retable.json",
+   "picture": "objects/pictures/retable.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "torah_ark",
+   "name": {
+    "pt": "Arca da Torá",
+    "en": "Torah ark"
+   },
+   "group": "interior.worship",
+   "place": "floor",
+   "path": "objects/objects/interior/torah_ark.json",
+   "picture": "objects/pictures/torah_ark.png",
+   "most": [
+    24000,
+    6000,
+    900
    ],
    "sheltered": true
   },

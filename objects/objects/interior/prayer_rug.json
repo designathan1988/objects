@@ -1,0 +1,36 @@
+{
+ "id": "prayer_rug",
+ "name": {"pt": "Tapete de oração", "en": "Prayer rug"},
+ "group": "interior.worship",
+ "place": "area",
+ "source": "Usual sizes: rug of 70 to 80 by 110 to 125 cm with fringes; fitted carpet with a niche for each person every 60 to 80 cm, rows of 1.20 m",
+ "box": ["form == 0 ? w : cols * w", "0.012", "form == 0 ? d + 0.12 : rows_ * d"],
+ "mount": 0,
+ "fixed": "y",
+ "over": 0.006,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura por pessoa", "en": "Width a person"}, "type": "length", "unit": "m", "min": 0.55, "max": 1.1, "step": 0.001, "default": 0.78, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "d", "name": {"pt": "Comprimento por pessoa", "en": "Length a person"}, "type": "length", "unit": "m", "min": 0.95, "max": 1.5, "step": 0.001, "default": 1.18, "handle": {"axis": "z", "still": "middle"}},
+  {"id": "form", "name": {"pt": "Tipo", "en": "Kind"}, "type": "choice", "default": "single", "options": [{"id": "single", "name": {"pt": "Avulso, com franjas", "en": "Single, with fringes"}}, {"id": "rows", "name": {"pt": "Contínuo, em fileiras", "en": "Fitted, in rows"}}]},
+  {"id": "cols", "name": {"pt": "Lugares na fileira", "en": "Places in a row"}, "type": "count", "unit": "count", "min": 1, "max": 20, "step": 1, "default": 4, "when": "form == 1"},
+  {"id": "rows_", "name": {"pt": "Fileiras", "en": "Rows"}, "type": "count", "unit": "count", "min": 1, "max": 12, "step": 1, "default": 2, "when": "form == 1"},
+  {"id": "edge", "name": {"pt": "Base e franja", "en": "Backing and fringe"}, "type": "material", "kinds": ["fabric"], "default": "cotton_sand"}
+ ],
+ "let": [
+  {"id": "nt_", "is": "round(w / 0.012)"}
+ ],
+ "parts": [
+  {"shape": "box", "size": ["form == 0 ? w : cols * w", 0.007, "form == 0 ? d : rows_ * d"], "at": [0, 0, 0], "round": 0.002, "material": "edge", "levels": [0, 2]},
+  {"shape": "shell", "size": [0.002], "points": [[0.0, 0.0], [0.4, 0.0], [0.8, 0.0], [0.0, 0.6], [0.4, 0.6], [0.8, 0.6], [0.0, 1.2], [0.4, 1.2], [0.8, 1.2]], "path": [["w * -0.5", "0.009", "d * 0.5"], ["w * 0", "0.009598472144103956", "d * 0.5"], ["w * 0.5", "0.008041075725336862", "d * 0.5"], ["w * -0.5", "0.009997494986604055", "d * 0"], ["w * 0", "0.008243197504692072", "d * 0"], ["w * 0.5", "0.009215119988087815", "d * 0"], ["w * -0.5", "0.009141120008059866", "d * -0.5"], ["w * 0", "0.008294459674429606", "d * -0.5"], ["w * 0.5", "0.009989358246623382", "d * -0.5"]], "at": ["form == 0 ? 0 : -cols * w / 2 + w * (i % cols + 0.5)", 0, "form == 0 ? 0 : -rows_ * d / 2 + d * (floor(i / cols) + 0.5)"], "across": 3, "steps": 1, "count": "form == 0 ? 1 : cols * rows_", "hide": ["back"], "material": "prayer_rug", "levels": [0, 1]},
+  {"shape": "shell", "size": [0.002], "points": [[0, 0], [0.8, 0], [0, 1.2], [0.8, 1.2]], "path": [["-w / 2", 0.009, "d / 2"], ["w / 2", 0.009, "d / 2"], ["-w / 2", 0.009, "-d / 2"], ["w / 2", 0.009, "-d / 2"]], "at": ["form == 0 ? 0 : -cols * w / 2 + w * (i % cols + 0.5)", 0, "form == 0 ? 0 : -rows_ * d / 2 + d * (floor(i / cols) + 0.5)"], "across": 2, "steps": 1, "count": "form == 0 ? 1 : cols * rows_", "hide": ["back", "left", "right", "top", "bottom"], "material": "prayer_rug", "levels": [2, 2]},
+  {"shape": "tube", "path": [[0, 0.004, 0], ["0.004 * (rand(i) - 0.5)", 0.003, 0.03], ["0.010 * (rand(i + 5) - 0.5)", 0.0022, 0.058]], "at": ["-w / 2 + w * ((i % nt_) + 0.5) / nt_", 0, "(i < nt_ ? 1 : -1) * d / 2"], "radius": 0.0022, "count": "form == 0 ? 2 * nt_ : 0", "turn": [0, "i < nt_ ? 0 : 180", 0], "around": 4, "material": "edge", "levels": [0, 0]},
+  {"shape": "box", "size": ["w", 0.003, 0.055], "at": [0, 0, "(i == 0 ? 1 : -1) * (d / 2 + 0.028)"], "count": "form == 0 ? 2 : 0", "material": "edge", "levels": [1, 2]},
+  {"shape": "box", "size": [0.01, 0.011, "form == 0 ? d : rows_ * d"], "at": ["(i == 0 ? -1 : 1) * ((form == 0 ? w : cols * w) / 2 - 0.004)", 0, 0], "count": 2, "round": 0.004, "material": "edge", "levels": [0, 1]}
+ ],
+ "anchors": [
+  {"id": "kneel", "kind": "stand", "at": [0, 0.01, "form == 0 ? d * 0.2 : rows_ * d / 2 - d * 0.7"], "face": 180}
+ ],
+ "facts": [
+  {"id": "places", "name": {"pt": "Lugares", "en": "Places"}, "is": "form == 0 ? 1 : cols * rows_", "unit": "count"}
+ ]
+}

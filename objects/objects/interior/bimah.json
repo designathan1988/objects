@@ -1,0 +1,71 @@
+{
+ "id": "bimah",
+ "name": {"pt": "Bimá", "en": "Bimah"},
+ "group": "interior.worship",
+ "place": "floor",
+ "source": "Usual sizes: platform of 2.40 to 4 m across, 30 to 90 cm high, balustrade of 90 cm, stairs on two sides, desk of 90 cm to 1.20 m by 1.10 m high",
+ "box": ["w", "h", "w + 2 * st_"],
+ "clear": {"front": 0.8},
+ "mount": 0,
+ "fixed": "yz",
+ "over": 0.05,
+ "params": [
+  {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 2.6, "max": 6, "step": 0.001, "default": 3.4, "handle": {"axis": "x", "still": "middle"}},
+  {"id": "steps", "name": {"pt": "Degraus", "en": "Steps"}, "type": "count", "unit": "count", "min": 1, "max": 6, "step": 1, "default": 3},
+  {"id": "crown", "name": {"pt": "Coroamento", "en": "Crown"}, "type": "choice", "default": "posts", "options": [{"id": "none", "name": {"pt": "Sem", "en": "None"}}, {"id": "posts", "name": {"pt": "Colunas com coroa", "en": "Posts with a crown"}}]},
+  {"id": "ht_", "name": {"pt": "Altura das colunas", "en": "Height of the posts"}, "type": "length", "unit": "m", "min": 2.2, "max": 4, "step": 0.01, "default": 2.7, "when": "crown == 1"},
+  {"id": "wood", "name": {"pt": "Madeira", "en": "Wood"}, "type": "material", "kinds": ["wood", "paint"], "default": "walnut_warm"},
+  {"id": "gilt", "name": {"pt": "Dourado", "en": "Gilding"}, "type": "material", "kinds": ["metal", "paint", "wood"], "default": "gilt_leaf"},
+  {"id": "cloth", "name": {"pt": "Pano da mesa", "en": "Cloth of the desk"}, "type": "material", "kinds": ["fabric", "leather"], "default": "velvet_blue"},
+  {"id": "carpet_", "name": {"pt": "Tapete", "en": "Carpet"}, "type": "material", "kinds": ["fabric", "carpet"], "default": "velvet_dark"}
+ ],
+ "let": [
+  {"id": "yp_", "is": "0.17 * (steps + 1)"},
+  {"id": "st_", "is": "0.29 * steps - w * 0.02"},
+  {"id": "nb_", "is": "max(3, round(w * 0.4142 * 0.86 / 0.13))"},
+  {"id": "hc_", "is": "w * 0.26"},
+  {"id": "h", "is": "yp_ + (crown == 1 ? ht_ + hc_ + 0.41 : 1.105)"}
+ ],
+ "parts": [
+  {"shape": "prism", "size": ["yp_ - 0.05"], "points": [["w / 2 * 1 * 0.96", "w / 2 * 0.4142 * 0.96"], ["w / 2 * 0.4142 * 0.96", "w / 2 * 1 * 0.96"], ["w / 2 * -0.4142 * 0.96", "w / 2 * 1 * 0.96"], ["w / 2 * -1 * 0.96", "w / 2 * 0.4142 * 0.96"], ["w / 2 * -1 * 0.96", "w / 2 * -0.4142 * 0.96"], ["w / 2 * -0.4142 * 0.96", "w / 2 * -1 * 0.96"], ["w / 2 * 0.4142 * 0.96", "w / 2 * -1 * 0.96"], ["w / 2 * 1 * 0.96", "w / 2 * -0.4142 * 0.96"]], "at": [0, "(yp_ - 0.05) / 2", 0], "turn": [-90, 0, 0], "material": "wood", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.05], "points": [["w / 2 * 1", "w / 2 * 0.4142"], ["w / 2 * 0.4142", "w / 2 * 1"], ["w / 2 * -0.4142", "w / 2 * 1"], ["w / 2 * -1", "w / 2 * 0.4142"], ["w / 2 * -1", "w / 2 * -0.4142"], ["w / 2 * -0.4142", "w / 2 * -1"], ["w / 2 * 0.4142", "w / 2 * -1"], ["w / 2 * 1", "w / 2 * -0.4142"]], "at": [0, "yp_ - 0.025", 0], "turn": [-90, 0, 0], "round": 0.012, "material": "wood", "levels": [0, 2]},
+  {"shape": "prism", "size": [0.008], "points": [["w / 2 * 1 * 0.88", "w / 2 * 0.4142 * 0.88"], ["w / 2 * 0.4142 * 0.88", "w / 2 * 1 * 0.88"], ["w / 2 * -0.4142 * 0.88", "w / 2 * 1 * 0.88"], ["w / 2 * -1 * 0.88", "w / 2 * 0.4142 * 0.88"], ["w / 2 * -1 * 0.88", "w / 2 * -0.4142 * 0.88"], ["w / 2 * -0.4142 * 0.88", "w / 2 * -1 * 0.88"], ["w / 2 * 0.4142 * 0.88", "w / 2 * -1 * 0.88"], ["w / 2 * 1 * 0.88", "w / 2 * -0.4142 * 0.88"]], "at": [0, "yp_ + 0.002", 0], "turn": [-90, 0, 0], "material": "carpet_", "levels": [0, 1]},
+  {"shape": "shell", "size": [0.002], "points": [[0, 0], ["max(1, round(w * 0.331 / max(0.1, (yp_ - 0.16)) / 2))", 0], [0, 1], ["max(1, round(w * 0.331 / max(0.1, (yp_ - 0.16)) / 2))", 1]], "path": [["-(w * 0.4142 * 0.80) / 2", "-(yp_ - 0.16) / 2", 0], ["(w * 0.4142 * 0.80) / 2", "-(yp_ - 0.16) / 2", 0], ["-(w * 0.4142 * 0.80) / 2", "(yp_ - 0.16) / 2", 0], ["(w * 0.4142 * 0.80) / 2", "(yp_ - 0.16) / 2", 0]], "at": ["w / 2 * 0.962 * sin(i * 45)", "(yp_ - 0.05) / 2", "w / 2 * 0.962 * cos(i * 45)"], "across": 2, "picture": "carved_rinceau", "steps": 1, "hide": ["back", "left", "right", "top", "bottom"], "turn": [0, "i * 45", 0], "count": 8, "when": "i % 4 != 0 && yp_ > 0.4", "material": "gilt", "levels": [0, 1]},
+  {"shape": "box", "let": [{"id": "j_", "is": "floor(i / 2)"}], "size": [1.0, "yp_ * (steps - j_) / (steps + 1)", 0.29], "at": [0, 0, "(i % 2 == 0 ? 1 : -1) * (w / 2 * 0.96 + 0.29 * (j_ + 0.5))"], "count": "2 * steps", "material": "wood", "levels": [0, 0]},
+  {"shape": "box", "let": [{"id": "j_", "is": "floor(i / 2)"}], "size": [0.62, 0.008, 0.28], "at": [0, "yp_ * (steps - j_) / (steps + 1) - 0.001", "(i % 2 == 0 ? 1 : -1) * (w / 2 * 0.96 + 0.29 * (j_ + 0.5))"], "count": "2 * steps", "material": "carpet_", "levels": [0, 0]},
+  {"shape": "box", "size": ["w * 0.4142 * 0.94 - 0.02", 0.045, 0.07], "at": ["(w / 2 - 0.10) * sin(i * 45)", "yp_ + 0.05", "(w / 2 - 0.10) * cos(i * 45)"], "count": 8, "turn": [0, "i * 45", 0], "when": "i % 4 != 0", "material": "wood", "levels": [0, 0]},
+  {"shape": "box", "size": ["w * 0.4142 * 0.94 - 0.02", 0.055, 0.09], "at": ["(w / 2 - 0.10) * sin(i * 45)", "yp_ + 0.86", "(w / 2 - 0.10) * cos(i * 45)"], "count": 8, "turn": [0, "i * 45", 0], "when": "i % 4 != 0", "material": "wood", "levels": [0, 0]},
+  {"shape": "lathe", "let": [{"id": "a_", "is": "floor(i / nb_) * 45"}], "points": [[0.02, 0], [0.02, 0.06], [0.013, 0.09], [0.028, 0.27], [0.011, 0.5], [0.018, 0.53], [0.011, 0.56], [0.02, 0.77]], "at": ["(w / 2 - 0.10) * sin(a_) + (w * 0.4142 * 0.86) * ((i % nb_ + 0.5) / nb_ - 0.5) * cos(a_)", "yp_ + 0.095", "(w / 2 - 0.10) * cos(a_) - (w * 0.4142 * 0.86) * ((i % nb_ + 0.5) / nb_ - 0.5) * sin(a_)"], "count": "8 * nb_", "when": "floor(i / nb_) % 4 != 0", "material": "wood", "levels": [0, 0]},
+  {"shape": "box", "size": [0.09, "yp_ + 0.96", 0.09], "at": ["(w / 2 - 0.10) * 1.0824 * sin(i * 45 + 22.5)", 0, "(w / 2 - 0.10) * 1.0824 * cos(i * 45 + 22.5)"], "count": 8, "turn": [0, "i * 45 + 22.5", 0], "material": "wood", "levels": [0, 0]},
+  {"shape": "lathe", "points": [[0.05, 0], [0.055, 0.012], [0.03, 0.03], [0.05, 0.075], [0.048, 0.1], [0.015, 0.14], [0, 0.145]], "at": ["(w / 2 - 0.10) * 1.0824 * sin(i * 45 + 22.5)", "yp_ + 0.96", "(w / 2 - 0.10) * 1.0824 * cos(i * 45 + 22.5)"], "count": 8, "when": "crown == 0", "material": "gilt", "levels": [0, 1]},
+  {"shape": "lathe", "points": [[0.036, 0], [0.042, 0.03], [0.03, 0.06], [0.034, "(ht_ - 0.96) * 0.4"], [0.026, "ht_ - 0.96 - 0.10"], [0.04, "ht_ - 0.96 - 0.04"], [0.04, "ht_ - 0.96"]], "at": ["(w / 2 - 0.10) * 1.0824 * sin(i * 45 + 22.5)", "yp_ + 0.96", "(w / 2 - 0.10) * 1.0824 * cos(i * 45 + 22.5)"], "count": 8, "material": "wood", "levels": [0, 1], "when": "crown == 1"},
+  {"shape": "box", "size": ["w * 0.4142 + 0.04", 0.16, 0.05], "at": ["(w / 2 - 0.10) * sin(i * 45)", "yp_ + ht_", "(w / 2 - 0.10) * cos(i * 45)"], "count": 8, "turn": [0, "i * 45", 0], "material": "wood", "levels": [0, 0], "when": "crown == 1"},
+  {"shape": "shell", "size": [0.002], "points": [[0, 0], ["round(w * 0.4142 / 0.24)", 0], [0, 1], ["round(w * 0.4142 / 0.24)", 1]], "path": [["-(w * 0.4142 * 0.96) / 2", "-(0.12) / 2", 0], ["(w * 0.4142 * 0.96) / 2", "-(0.12) / 2", 0], ["-(w * 0.4142 * 0.96) / 2", "(0.12) / 2", 0], ["(w * 0.4142 * 0.96) / 2", "(0.12) / 2", 0]], "at": ["((w / 2 - 0.10) + 0.028) * sin(i * 45)", "yp_ + ht_ + 0.08", "((w / 2 - 0.10) + 0.028) * cos(i * 45)"], "across": 2, "picture": "carved_rinceau", "steps": 1, "hide": ["back", "left", "right", "top", "bottom"], "turn": [0, "i * 45", 0], "count": 8, "material": "gilt", "levels": [0, 1], "when": "crown == 1"},
+  {"shape": "shell", "size": [0.002], "points": [[0, 0], [1, 0], [0, 1], [1, 1]], "path": [["-(0.3) / 2", "-(0.3) / 2", 0], ["(0.3) / 2", "-(0.3) / 2", 0], ["-(0.3) / 2", "(0.3) / 2", 0], ["(0.3) / 2", "(0.3) / 2", 0]], "at": ["(w / 2 - 0.10) * sin(i * 45)", "yp_ + ht_ + 0.29", "(w / 2 - 0.10) * cos(i * 45)"], "across": 2, "picture": "carved_palmette", "steps": 1, "hide": ["back", "left", "right", "top", "bottom"], "count": 8, "material": "gilt", "levels": [0, 1], "turn": [0, "i * 45", 0], "when": "crown == 1"},
+  {"shape": "tube", "path": [["(w / 2 - 0.10) * 1.06", "yp_ + ht_ + 0.14", 0], ["(w / 2 - 0.10) * 1.02", "yp_ + ht_ + 0.14 + hc_ * 0.42", 0], ["(w / 2 - 0.10) * 0.66", "yp_ + ht_ + 0.14 + hc_ * 0.80", 0], [0.06, "yp_ + ht_ + 0.14 + hc_", 0]], "at": [0, 0, 0], "radius": 0.018, "bend": 0.25, "count": 8, "turn": [0, "i * 45 + 22.5", 0], "material": "gilt", "levels": [0, 2], "when": "crown == 1"},
+  {"shape": "lathe", "points": [[0, 0], [0.1, 0.0], [0.11, 0.04], [0.05, 0.07], [0.09, 0.14], [0.09, 0.2], [0.03, 0.27], [0, 0.29]], "at": [0, "yp_ + ht_ + 0.12 + hc_", 0], "material": "gilt", "levels": [0, 1], "when": "crown == 1"},
+  {"shape": "box", "size": [1.05, 0.86, 0.6], "at": [0, "yp_", 0], "round": 0.006, "material": "wood", "levels": [0, 2]},
+  {"shape": "prism", "size": [1.1], "points": [[-0.33, 0], [0.33, 0], [0.33, 0.05], [-0.33, 0.2]], "at": [0, "yp_ + 0.86", 0], "turn": [0, -90, 0], "round": 0.006, "material": "wood", "levels": [0, 2]},
+  {"shape": "sheet", "size": [0.01], "points": [[-0.57, 0.225, -0.345], [-0.57, 0.066, 0.345], [0.57, 0.066, 0.345], [0.57, 0.225, -0.345]], "at": [0, "yp_ + 0.86", 0], "flat": true, "material": "cloth", "levels": [0, 2]},
+  {"shape": "box", "size": [1.14, 0.34, 0.01], "at": [0, "yp_ + 0.585", 0.345], "material": "cloth", "levels": [0, 2]},
+  {"shape": "shell", "size": [0.002], "points": [[0, 0], [1, 0], [0, 1], [1, 1]], "path": [["-(0.3) / 2", "-(0.3) / 2", 0], ["(0.3) / 2", "-(0.3) / 2", 0], ["-(0.3) / 2", "(0.3) / 2", 0], ["(0.3) / 2", "(0.3) / 2", 0]], "at": [0, "yp_ + 0.76", "(0.352) + (0.008) * (i + 1) / 2"], "across": 2, "picture": "carved_wreath", "steps": 1, "hide": ["back", "left", "right", "top", "bottom"], "count": 2, "material": "gilt", "levels": [0, 0]},
+  {"shape": "shell", "size": [0.002], "points": [[0, 0], [1, 0], [0, 1], [1, 1]], "path": [["-(0.3) / 2", "-(0.3) / 2", 0], ["(0.3) / 2", "-(0.3) / 2", 0], ["-(0.3) / 2", "(0.3) / 2", 0], ["(0.3) / 2", "(0.3) / 2", 0]], "at": [0, "yp_ + 0.76", "(0.352) + (0.008) * 0.5"], "across": 2, "picture": "carved_wreath", "steps": 1, "hide": ["back", "left", "right", "top", "bottom"], "material": "gilt", "levels": [1, 1]},
+  {"shape": "box", "size": [1.14, 0.014, 0.013], "at": [0, "yp_ + 0.59", 0.346], "material": "gilt", "levels": [0, 1]},
+  {"shape": "box", "size": [0.005, 0.06, 0.004], "at": ["-0.565 + 1.13 * i / 79", "yp_ + 0.53", 0.346], "count": 80, "material": "gilt", "levels": [0, 0]},
+  {"shape": "lathe", "points": [[0, 0], [0.09, 0], [0.095, 0.012], [0.04, 0.03], [0.018, 0.06], [0.03, 0.1], [0.016, 0.16], [0.016, 0.62], [0.028, 0.66], [0.014, 0.7], [0.045, 0.745], [0.042, 0.75], [0, 0.745]], "at": ["(i == 0 ? -1 : 1) * 0.70", "yp_", 0.12], "count": 2, "material": "brass", "levels": [0, 1]},
+  {"shape": "cyl", "size": [0.013, 0.2, 0.013], "at": ["(i == 0 ? -1 : 1) * 0.70", "yp_ + 0.745", 0.12], "count": 2, "material": "wax_ivory", "levels": [0, 2]},
+  {"shape": "card", "size": [0.028, 0.055], "at": ["(floor(i / 3) == 0 ? -1 : 1) * 0.70", "yp_ + 0.947", 0.12], "picture": "flame", "count": 6, "turn": [0, "60 * (i % 3)", 0], "material": "fire_candle", "levels": [0, 2]},
+  {"shape": "box", "let": [{"id": "j_", "is": "floor(i / 2)"}], "size": [0.62, 0.008, 0.28], "at": [0, "yp_ * (steps - j_) / (steps + 1) - 0.001", "(i % 2 == 0 ? 1 : -1) * (w / 2 * 0.96 + 0.29 * (j_ + 0.5))"], "count": "2 * steps", "round": 0.003, "material": "carpet_", "levels": [1, 1]},
+  {"shape": "box", "size": [0.09, "yp_ + 0.96", 0.09], "at": ["(w / 2 - 0.10) * 1.0824 * sin(i * 45 + 22.5)", 0, "(w / 2 - 0.10) * 1.0824 * cos(i * 45 + 22.5)"], "count": 8, "turn": [0, "i * 45 + 22.5", 0], "round": 0.008, "material": "wood", "levels": [1, 2]},
+  {"shape": "box", "size": ["w * 0.4142 + 0.04", 0.16, 0.05], "at": ["(w / 2 - 0.10) * sin(i * 45)", "yp_ + ht_", "(w / 2 - 0.10) * cos(i * 45)"], "count": 8, "turn": [0, "i * 45", 0], "round": 0.008, "material": "wood", "levels": [1, 2], "when": "crown == 1"},
+  {"shape": "box", "let": [{"id": "j_", "is": "floor(i / 2)"}], "size": [1.0, "yp_ * (steps - j_) / (steps + 1)", 0.29], "at": [0, 0, "(i % 2 == 0 ? 1 : -1) * (w / 2 * 0.96 + 0.29 * (j_ + 0.5))"], "count": "2 * steps", "round": 0.008, "material": "wood", "levels": [1, 2]},
+  {"shape": "box", "size": ["w * 0.4142 * 0.94 - 0.02", 0.045, 0.07], "at": ["(w / 2 - 0.10) * sin(i * 45)", "yp_ + 0.05", "(w / 2 - 0.10) * cos(i * 45)"], "count": 8, "turn": [0, "i * 45", 0], "when": "i % 4 != 0", "round": 0.01, "material": "wood", "levels": [1, 2]},
+  {"shape": "box", "size": ["w * 0.4142 * 0.94 - 0.02", 0.055, 0.09], "at": ["(w / 2 - 0.10) * sin(i * 45)", "yp_ + 0.86", "(w / 2 - 0.10) * cos(i * 45)"], "count": 8, "turn": [0, "i * 45", 0], "when": "i % 4 != 0", "round": 0.01, "material": "wood", "levels": [1, 2]}
+ ],
+ "anchors": [
+  {"id": "read", "kind": "stand", "at": [0, "yp_", -0.6], "face": 0}
+ ],
+ "facts": [
+  {"id": "platform", "name": {"pt": "Altura do estrado", "en": "Height of the platform"}, "is": "yp_", "unit": "m"}
+ ]
+}
