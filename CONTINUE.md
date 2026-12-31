@@ -2,28 +2,15 @@
 
 You are taking over the parametric objects of a commercial city-building game (Godot 4.7.2, Forward+, Direct3D 12, C++ core). The whole project is at https://github.com/designathan1988/objects (public, by the owner's choice). **The first list is finished: 1,048 objects and 23 rides (1,071).** The work now is the second list, `reference/proposed_objects.csv` (299 new objects and 11 lines that extend old ones): 30 accepted (`gallery/state.json`, `approved`, counts the paratrooper too), 38 more drawn but not accepted, the rest not begun.
 
-## Where the second list stands (26 December 2026)
+## Where the work stands (31 December 2026)
 
-Accepted, do not touch: vault_barrel vault_groin vault_rib vault_fan shell_hypar, wall_timber_frame wall_log wall_siding wall_rammed wall_adobe wall_bamboo wall_polygonal wall_paper, portal_carved portal_iwan door_cave window_tracery window_rose, roof_asian roof_tier roof_thatch roof_horn, pyramid_stepped bell_tower, theatre_box orchestra_pit cinema_projector planetarium telescope, ride_paratrooper.
+- **The list is complete: all 1,373 objects of `reference/objects.csv` have a recipe.** Work is on branch `engine-2`; `main` holds the state before it.
+- Whatever grew or was carved was made anew by measure (see `docs/HOW_TO_ADD.md`, section 10). The owner's word on this: no more faces, bodies, animals or plants built by hand, and no mending of bad ones: change the method.
+- **The purpose, in the owner's words: parametric pieces that serve to build any kind of construction, never the finished building.**
+- `docs/REVIEW.md` holds what was seen in each photograph of the second list. Its verdicts are older than the present pieces.
+- The game (`urbs-001`) is read only: `docs/GAME.md`. A recipe says only what `reference/contract.json` knows.
 
-Under way, with what is still wrong (the maker was stopped in the middle; look first, some of it may be done):
-
-| Object, family file | Still to mend |
-|---|---|
-| `column_figure`, columns_world | Body, cloth, locks and poses accepted. The HEAD is to be carved by the measures in `docs/REVIEW.md`, "Carved heads", seen level: egg with the narrow end down, forehead and nose one upright line, lips two soft rolls whose corners lie far back, hair parted in the middle in eight or nine fine waves. Back hair finer and shallower. The owner refused this statue once: be strict |
-| `aquarium_tank`, public_sea | From the public's place right. Near: take out the golden plate, brain coral as winding ropes, cream coral with 25 to 40 thin arms, ten sides on the nearest fingers, the shark's belly fading softly, tunas at medium with a true outline |
-| `roof_thai`, roofs_world | Roof, tiles, finials right. Gold as metal, not wax; the serpent a flat band with raised edge in full hooks; slats as overlapping fins; the gable one composition round the wheel; no saw teeth at medium, no white slits at far |
-| `tower_round`, monuments | Form right. Wall: large weather patches, courses of unequal height, worn stones; a wall of small rough stones for the tiled kind; windows staggered, with bonded jambs; lantern inside; windows flush at far |
-| `vault_catalan`, vaults_world | Drawn, never judged |
-| `door_monumental`, openings_world | Drawn anew from its photographs, never judged |
-| `parliament_bench`, `casino_table`, public_world | Being redone, never judged |
-| `column_moorish`, columns_world | Double capital: hanging cells, double mouldings, lace as material, warm gold. Never judged since |
-| `roof_polygon` roof_half_hip roof_gambrel roof_monitor roof_tented (its part 12 lacks brackets in a sum), roofs_world | MEND, see `docs/REVIEW.md` |
-| the other columns, `bracket_dougong`, `entablature`, windows and doors of openings_world | REDO or MEND, see `docs/REVIEW.md` |
-
-Then, in this order: the rest of openings, roofs, columns and Gothic pieces; vaults and free forms; monuments and fortress (gatehouse, machicolation, bastion take the merlons of tower_round: every 2.4 m, two thirds stone, 0.9 m on a parapet of 1 m, 0.45 m thick, wall 1.4 m); public places; trees and gardens (with cliff_piece REDO and tea_cups MEND); walls; facades; stairs; ceilings and floors; site; bridges; heavy works; the future; hearths, rooms, lights, worship and crafts. Last the 11 lines that extend old pieces.
-
-**Photographs are chosen for all of them.** What to see in each is in `docs/REVIEW.md`. They are not in the repository: `python3 tools/photos.py --chosen [ids]` brings them into `sheets/work/refs/<id>/` from `reference/photographs.json`. Where an address is missing it says by which words the picture was found: search again and `--keep`.
+Still open, in this order: the faults of the last whole check; the review of the older objects one by one, large; new pictures for the catalogue; the whole Godot, page and C++ tests; merge of `engine-2` into `main`.
 
 ## The method the owner asked for
 
@@ -104,7 +91,7 @@ Run on the final recipes, on a Linux cloud machine without a graphics card.
 
 ## What to do next
 
-0. **The second list**, as told at the top. A slab or a roof over any plan needs an outline drawn by the player: recipes take only measures and a path today, so all four interpreters need that first (slab_free, roof_free).
+0. **A slab or a roof over any plan** needs an outline drawn by the player: recipes take only measures and a path today, and the game's reader knows no such parameter, so it waits for the game (`docs/GAME.md`, Open). In its place `slab_free` has eight edges that are dragged one by one, and `roof_free` six plans (bar, L, T, U, cross, court).
 0. **Before a delivery**: `python3 tools/levels.py` over all in parts (about an hour, never yet run over all since it was written), the whole Godot test (last whole run before `shell` took `points`; 18 objects tested since), and the studio page, which does not have the newest objects nor the shapes `skin` and `shell`.
 1. **What the owner decides**: `sign_no_parking` shows a P, because everything written is in English. In Brazil the sign always shows an E.
 2. **Handles that stop having effect near an end**: 43 handles do nothing on 30 % or more of their way at the usual sizes, because one measure limits another inside the recipe. `recipe.py` already takes a sum as `min` or `max`; `check_objects.py` (`sets`), `extremes.py`, `idle.py`, `studio/js/panel.js` and `studio/js/app.js` take them as plain numbers. Teach those, then write the limits in the recipes.

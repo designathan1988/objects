@@ -28,6 +28,11 @@ Useful fields of a part: `round`, `taper`, `bow`, `turn` (degrees about X, then 
 
 For the bench and for placing: `against="outside"|"inside"` shows a wall behind (its face at z = -depth / 2; objects of place `facade` and `wall` get it alone), `recess=True` puts the wall's face at the front (a loggia, a shop window) and cuts `cut=dict(w, h)` in it, `mount` is the height a thing is usually hung at, `rest="ceiling"` hangs it from above.
 
+- `lets` puts the sums of a recipe in the order they need, so they may be written in any order.
+- An outline swept round a path (`tube` with `points`) is measured by its farthest point in every direction: run the path through the middle of the outline (`swept` in `arenas.py`), or a tall thin wall seems to leave its box. A tall wall round a closed line is better a `prism` with a hole.
+- `steps=1` on a shell with many rows of its own: nothing is added between them, so a far view cannot swing out between two points.
+- A pit in the ground (a pool, a dry moat): `cut` with `w` and `d`, `below`, and a flat rim, a `prism` with a hole at y = 0: the ground opens along the hole.
+
 ## Furniture and equipment: `parts.py`
 
 `from parts import *` (it brings `lib` too) and look at `home_base.py`, three finished pieces made with it. It has: parameters `PULL`, `CABINET()`, `FRONT()`, `METAL()`, `TOP()`, `CLOTH()`; `carcass(w, h, d, at, ...)` (boards, uprights, shelves; `top=False` under a sink); `doors(...)` and `drawers(...)`, which give `(parts, moving)` with their handles and boxes; `worktop(...)`, `counter_with_sink(...)` (real holes and bowls), `tap(at, kind="high"|"low"|"wall")`, `ring_box(...)` (an open box); `cushion(...)`, `legs4(...)`, `castors(...)`; `screen(w, h, at, lean, look="app"|"chart"|"list")`; `boxes_on(...)`, `bottles(...)`, `GOODS`; `v(a, b, ...)` adds formulas, `on(cond, parts)` puts a `when` on many parts. A handle stands out 28 mm: give `over=0.035`.

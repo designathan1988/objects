@@ -141,7 +141,27 @@ Look at six sizes before calling it done: put them in `tools/families/sizes/<fil
 
 Many objects of one kind are quicker to write together: see `docs/FAMILIES.md`. The recipe stays the only thing the game reads, and a recipe changed by hand is never written over by its family.
 
-## 10. When a shape is missing
+## 10. What grew, was carved or was woven
+
+A face, a body, an animal, a stone, a leaf or a cloth is never built by hand from boxes and rings: it is measured or it is grown. Which method serves what:
+
+| What | How | Where |
+|---|---|---|
+| Statues, busts, masks, animals, skulls, capitals with figures | A scanned original with a free licence is read once, laid as nets of quads (near, medium, 90, 28 faces across) with its relief as a picture `carved_<name>` | `tools/sculpt.py`, `tools/sculpt.json`; one at a time, it needs much memory |
+| Rocks, cliffs, dead trunks | The same, from measured stones: `rock(name, material, many, own, size, at, turn)`; six forms, mirrored and turned so that no two look alike. A cliff is a height field (`"face"` in `sculpt.json`) | `tools/families/true_rocks.py`, `ground.py` |
+| Moss | Strips laid on the faces that look at the sky, frayed at their rim: `mossed(...)`, `moss_over(...)` | `true_rocks.py` |
+| Trees | Trunk, limbs and twigs grown by age, then crowns hung on the twigs, so that branches show through the leaves: `limbed`, `tiers` | `tree_growth.py`, `crown_kit.py` |
+| Leaves, tufts, ferns, crops | A picture on a net that bends (`body`), never a flat card: `rising`, `arch`, `card_` choose it by the picture's name. `thin` says what share stands at each level | `plant_bodies.py`, `plants.py` |
+| Cloth that hangs or lies | A cloth let fall over its bed, table or rail and frozen | `tools/drape.py` |
+| Pictures in frames, icons, prints | Paintings out of copyright, or drawn by the tools with their own marks | `make_museum_prints.py`, `make_icons.py` |
+
+A shell that carries `points` and a picture `carved_...` is measured: `lighten.py` never cuts it, for that opens cracks between its fields.
+
+**Links that move.** One motion turns, slides or sways; a crank with its rod needs several, one riding on another. A straight stroke is two circles of half its length that turn against each other, each carried level by its own counter-turn (`steam_engine` in `crafts.py`): four hinges with `on`, all `with` the wheel. Where no such chain says it truly (a beam with its pitman), the thing stands still; it never comes apart.
+
+**Lying cylinders.** `rod(r, long, middle, material, way="x")` lies along x or z about its middle. A `cyl` that is turned turns about its own middle, not its foot.
+
+## 11. When a shape is missing
 
 Never write code for one object. Add the shape, or a field, to all of these, for everybody:
 
