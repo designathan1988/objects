@@ -22,7 +22,8 @@ def mitred(L, T, f, deep, at, m, lv=ALL, count=1, let=None, when=None, ease=0.00
 
 INKS = ["print_coral", "print_sun", "print_night", "print_leaf", "print_sky", "print_sand"]
 ON = lambda *grounds: [ink for g in grounds for ink in INKS if ink != g]  # five inks for each ground, never the ground's own
-ART = choice("art", "Estampa", "Picture", "shapes", ("shapes", "Formas", "Shapes"), ("horizon", "Horizonte", "Horizon"), ("tiles", "Mosaico", "Tiles"), ("leaves", "Folhagem", "Foliage"), ("strokes", "Pinceladas", "Brush strokes"), ("arcs", "Arcos", "Arcs"))
+PRINTS = (("shapes", "Formas", "Shapes"), ("horizon", "Horizonte", "Horizon"), ("tiles", "Mosaico", "Tiles"), ("leaves", "Folhagem", "Foliage"), ("strokes", "Pinceladas", "Brush strokes"), ("arcs", "Arcos", "Arcs"))
+ART = choice("art", "Imagem", "Picture", "poplars", *PRINTS, ("poplars", "Álamos nos Alpilles", "Poplars in the hills"), ("windmill", "Paisagem com moinho", "Landscape with a windmill"), ("still", "Natureza-morta", "Still life"), ("portrait", "Retrato de dama", "Portrait of a lady"), ("planes", "Plátanos na estrada", "Plane trees by the road"), ("hay", "Campo com carroça de feno", "Field with a hay cart"))
 
 
 def art(z, spot, count="1", lv=ALL):
@@ -61,14 +62,45 @@ def art(z, spot, count="1", lv=ALL):
         prism(PAGE, [["-rr_", 0], ["rr_", 0, 0, "rr_"]], ["ax", "ay - ah * 0.34", face("1 + j")], ON("print_sand", "print_sky"), lv, **many(5, 5, dict(rr_="min(aw * 0.42, ah * 0.7) * (1 - 0.19 * j)"), pick="5 * floor(rand(sd) * 1.99) + (j + floor(rand(sd) * 5.99)) % 5")), disc(f"{m_} * 0.07", "ax + aw * 0.3", "ay + ah * 0.37", 1, "print_coral", 5)]
 
 
+PAINTED = {"poplars": 0.7458, "windmill": 1.3971, "still": 1.4608, "portrait": 0.8655, "planes": 1.2535, "hay": 1.9727}  # old paintings of the Cleveland Museum of Art (CC0), and how much wider than high each is
+CARPETS = {"lotto": (0.5908, 0.172, 0.119), "turkmen": (1.4814, 0.135, 0.175)}  # old carpets: the same, and how broad the border is, sideways and up
+
+
+def painted(k, name, z):
+    """A painting that fills the field aw_ by ah_: as large as covers it, its middle in the middle, never drawn out."""
+    wide = PAINTED[name]
+    tall = f"max(aw_ / {wide}, ah_)"
+    return shell(2, [[f"({x}) * aw_", f"({y}) * ah_", 0] for y in (-0.5, 0.5) for x in (-0.5, 0.5)], 0.001, [0, "h / 2", z], f"canvas_{name}", ALL, points=[[f"0.5 + ({x}) * aw_ / ({wide} * {tall})", f"0.5 + ({y}) * ah_ / {tall}"] for y in (-0.5, 0.5) for x in (-0.5, 0.5)], steps=1, hide="back left right top bottom", when=f"art == {k}")
+
+
+def carpet(k, name, along):
+    """A carpet laid out rw by d: its border keeps its breadth all round, of its field as much is seen as the size asks for. `along`: its length lies along x."""
+    wide, bu, bv = CARPETS[name]
+    u, v = ("d", "rw") if along else ("rw", "d")
+    tall = f"max({u} / {wide}, {v})"
+    bx, by = f"({bu} * {wide} * {tall})", f"({bv} * {tall})"  # the border in metres
+    U = [(f"0 - {u} / 2", "0"), (f"{bx} - {u} / 2", str(bu)), (f"{u} / 2 - {bx}", str(round(1 - bu, 4))), (f"{u} / 2", "1")]
+    V = [(f"0 - {v} / 2", "0"), (f"{by} - {v} / 2", str(bv)), (f"{v} / 2 - {by}", str(round(1 - bv, 4))), (f"{v} / 2", "1")]
+    fields = []
+    for i in range(3):
+        for j in range(3):
+            lo, hi = (lambda q, long, b, whole: (q[1], q[2]) if q[0] != 1 else (f"0.5 - ({long} - 2 * {b}) / (2 * {whole})", f"0.5 + ({long} - 2 * {b}) / (2 * {whole})"))((i, U[i][1], U[i + 1][1]), u, bx, f"({wide} * {tall})")
+            under, over = (lambda q, long, b, whole: (q[1], q[2]) if q[0] != 1 else (f"0.5 - ({long} - 2 * {b}) / (2 * {whole})", f"0.5 + ({long} - 2 * {b}) / (2 * {whole})"))((j, V[j][1], V[j + 1][1]), v, by, tall)
+            corners = [(a, b) for b in (V[j][0], V[j + 1][0]) for a in (U[i][0], U[i + 1][0])]
+            place = [[b, 0, a] if along else [a, 0, f"0 - ({b})"] for a, b in corners]
+            spots = [[p, q] for q in (under, over) for p in (lo, hi)]
+            fields.append(shell(2, place, 0.001, [0, "pile + 0.0012", 0], f"pile_{name}", ALL, points=spots, steps=1, hide="back left right top bottom", when=f"weave == {k}"))
+    return fields
+
+
 TILES = dict(nx="clamp(round(aw / sqrt(aw * ah / 12)), 2, 5)", ny="clamp(floor(16 / nx), 1, max(1, round(ah / aw * nx)))", cw="aw / nx", ch_="ah / ny")
 face_z = "-d / 2 + deep - 0.011"
-picture = recipe("picture", "Picture", M + "pictures of 20 x 30 cm to 1.00 x 1.50 m, frame 1 to 5 cm wide by 2 to 4 cm deep, mount of 4 to 10 cm, unframed canvas of 2 to 4 cm, glass of 2 mm; centre at 1.55 m above the floor", ["w", "h", "d"],
+picture = recipe("picture", "Picture", M + "pictures of 20 x 30 cm to 1.00 x 1.50 m, frame 1 to 5 cm wide by 2 to 4 cm deep, mount of 4 to 10 cm, unframed canvas of 2 to 4 cm, glass of 2 mm; centre at 1.55 m above the floor. The paintings: Cleveland Museum of Art, CC0, 1958.32, 1967.19, 2018.258, 1987.136, 1947.209, 1975.20", ["w", "h", "d"],
     [W(0.6, 0.12, 2), H(0.8, 0.12, 2), D(0.03, 0.018, 0.06, "Espessura", "Depth"), choice("style", "Montagem", "Build", "mount", ("mount", "Moldura e passe-partout", "Frame and mount"), ("frame", "Só moldura", "Frame only"), ("float", "Tela em moldura flutuante", "Canvas in a floating frame"), ("canvas", "Tela sem moldura", "Bare canvas")), length("rim", "Largura da moldura", "Frame width", 0.02, 0.008, 0.08, when="style < 2"), length("mat", "Largura do passe-partout", "Mount width", 0.07, 0.02, 0.2, when="style == 0"), ART, switch("glazed", "Vidro", "Glass", True, when="style < 2"), FRAME("oak_natural", "style < 3")],
     [mitred("w", "h", "fr", "d", [0, "h / 2", 0], "frame", when="style < 3"), box("w - 0.012", "h - 0.012", "deep - 0.012", [0, 0.006, "-d / 2 + (deep - 0.012) / 2 + 0.0005"], ["laminate", "linen"], ALL, pick="style < 2 ? 0 : 1", when="style < 2"),
      box("w - 2 * inset", "h - 2 * inset", "deep - 0.0115", [0, "inset", "-d / 2 + (deep - 0.0115) / 2 + 0.0005"], "linen", ALL, when="style > 1", round=0.0015), box("w - 0.004", "h - 0.004", 0.004, [0, 0.002, "-d / 2 + 0.003"], "frame", ALL, when="style == 2"),
      prism(0.0025, [["-w / 2 + fr - 0.003", "fr - 0.003"], ["w / 2 - fr + 0.003", "fr - 0.003"], ["w / 2 - fr + 0.003", "h - fr + 0.003"], ["-w / 2 + fr - 0.003", "h - fr + 0.003"]], [0, 0, face_z + " + 0.0015"], "paper_white", ALL, holes=[[["-aw_ / 2", "h / 2 - ah_ / 2"], ["aw_ / 2", "h / 2 - ah_ / 2"], ["aw_ / 2", "h / 2 + ah_ / 2"], ["-aw_ / 2", "h / 2 + ah_ / 2"]]], when="style == 0"),
-     art(face_z, dict(ax="0", ay="h / 2", aw="aw_", ah="ah_", kd="art", sd="17")), box("w - 2 * fr + 0.004", "h - 2 * fr + 0.004", 0.002, [0, "fr - 0.002", "d / 2 - 0.0035"], "glass", NEAR, when="style < 2 && glazed", hide="left right top bottom")],
+     art(face_z, dict(ax="0", ay="h / 2", aw="aw_", ah="ah_", kd="art", sd="17")), *[painted(6 + n, who, face_z + " + 0.0012") for n, who in enumerate(PAINTED)], box("w - 2 * fr + 0.004", "h - 2 * fr + 0.004", 0.002, [0, "fr - 0.002", "d / 2 - 0.0035"], "glass", NEAR, when="style < 2 && glazed", hide="left right top bottom")],
     dict(fr="style == 0 || style == 1 ? min(rim, min(w, h) * 0.2) : 0.007", inset="style == 2 ? 0.016 : 0", deep="style == 2 ? d - 0.003 + 0.007 : style == 3 ? d + 0.007 : d", mt="style == 0 ? min(mat, min(w, h) * 0.24) : 0", aw_="style < 2 ? w - 2 * (fr + mt) : w - 2 * inset - 0.003", ah_="style < 2 ? h - 2 * (fr + mt) : h - 2 * inset - 0.003"),
     against="inside", mount="max(0.1, 1.55 - h / 2)", facts=[fact("art", "Área da imagem", "Picture area", "aw_ * ah_", "m2")])
 
@@ -183,9 +215,9 @@ def knot(points, lift, m, at=("0", "0"), lv=ALL, **k):
 patch = lambda a, b, x, z, lift, m, lv=ALL, **k: box(a, f"0.003 + {lift} * {PAGE}", b, [x, "pile - 0.003", z], m, lv, hide="bottom", **k)
 DIAMOND = lambda a, b: [[0, f"-({b})"], [a, 0], [0, b], [f"-({a})", 0]]
 CELLS = dict(cx_="-fw / 2 + fw / gx * (i % gx + 0.5)", cz_="-fd / 2 + fd / gz * (floor(i / gx) + 0.5)")
-rug = recipe("rug", "Rug", M + "rugs of 1.40 x 2.00, 2.00 x 2.50 and 2.50 x 3.50 m, pile of 6 to 30 mm, border of 15 to 30 cm, fringe of 5 to 8 cm on the short sides", ["w", "pile + 0.006", "d"],
-    [W(2.3, 0.6, 5, "Comprimento", "Length"), D(1.6, 0.5, 4, "Largura", "Width"), PILE, choice("weave", "Estampa", "Pattern", "border", ("border", "Barra e medalhão", "Border and medallion"), ("kilim", "Losangos", "Diamonds"), ("stripes", "Listras", "Stripes"), ("abstract", "Formas soltas", "Loose shapes"), ("plain", "Liso com relevo", "Plain, carved")), length("fringe", "Franja", "Fringe", 0.06, 0, 0.12, step=0.01), *THREE("carpet_wine", "carpet_cream", "carpet_navy", "weave != 4")],
-    [box("rw", "pile", "d", [0, 0, 0], ["ground", "ground", "ground", "ground", "second"], ALL, pick="weave", round=0.004),
+rug = recipe("rug", "Rug", M + "rugs of 1.40 x 2.00, 2.00 x 2.50 and 2.50 x 3.50 m, pile of 6 to 30 mm, border of 15 to 30 cm, fringe of 5 to 8 cm on the short sides. The old carpets: Cleveland Museum of Art, CC0, 2015.61 and 2008.223", ["w", "pile + 0.006", "d"],
+    [W(2.3, 0.6, 5, "Comprimento", "Length"), D(1.6, 0.5, 4, "Largura", "Width"), PILE, choice("weave", "Estampa", "Pattern", "lotto", ("border", "Barra e medalhão", "Border and medallion"), ("kilim", "Losangos", "Diamonds"), ("stripes", "Listras", "Stripes"), ("abstract", "Formas soltas", "Loose shapes"), ("plain", "Liso com relevo", "Plain, carved"), ("lotto", "Turco de arabescos", "Turkish arabesques"), ("turkmen", "Turcomano", "Turkmen")), length("fringe", "Franja", "Fringe", 0.06, 0, 0.12, step=0.01), *THREE("carpet_wine", "carpet_cream", "carpet_navy", "weave != 4")],
+    [box("rw", "pile", "d", [0, 0, 0], ["ground", "ground", "ground", "ground", "second", "ground", "ground"], ALL, pick="weave", round=0.004),
      box("max(fringe, 0.005) + 0.006", 0.0022, 0.0055, [f"{sx} * (rw / 2 + fringe / 2 - 0.003)", 0.0006, "-d / 2 + 0.012 + (d - 0.024) * floor(i / 2) / max(nf - 1, 1)"], "second", NEAR, count="fringe > 0.005 ? 2 * nf : 0", turn=[0, f"14 * rand(i) - 7", 0], hide="bottom left right"), box("max(fringe, 0.005)", 0.002, "d - 0.02", [f"{sg} * (rw / 2 + fringe / 2)", 0.0006, 0], "second", FROM_MID, count="fringe > 0.005 ? 2 : 0", hide="bottom"),
      # a border, a field, a medallion in its middle and a quarter of it in each corner
      on("weave == 0", [patch("rw - 0.05", "d - 0.05", 0, 0, 0.8, "third", round=0.0015), patch("rw - 2 * bd", "d - 2 * bd", 0, 0, 1.6, "second", round=0.0015), patch("rw - 2 * bd - 0.03", "d - 2 * bd - 0.03", 0, 0, 2.4, "ground", round=0.0015),
@@ -199,6 +231,8 @@ rug = recipe("rug", "Rug", M + "rugs of 1.40 x 2.00, 2.00 x 2.50 and 2.50 x 3.50
      # what a painter would leave on it
      on("weave == 3", [knot([["-s_", 0], ["s_", 0, 0, "s_"]], 0.8, "second", ("-rw * 0.2", "d / 2 - 0.02"), let=dict(s_="min(rw * 0.28, d * 0.85)")), knot([["-s_", 0, 0, "s_"], ["s_", 0, 0, "s_"]], 1.6, "third", ("-rw * 0.2 + s_ * 0.9", "d / 2 - 0.02 - s_ * 2.0"), let=dict(s_="min(rw * 0.13, d * 0.21)")), knot([["-rw * 0.2", "-d * 0.12", 0, "-min(d * 0.1, rw * 0.12)"], ["rw * 0.24", "-d * 0.2", "0.03"], ["rw * 0.24", "-d * 0.02", 0, "min(d * 0.1, rw * 0.12)"], ["-rw * 0.2", "d * 0.04"]], 0.8, "third", ("rw * 0.24", "d * 0.12")),
                         knot([[0, "-s_"], [0, "s_", 0, "s_"]], 0.8, "second", ("rw / 2 - 0.02", "-d * 0.18"), let=dict(s_="min(d * 0.26, rw * 0.2)")), patch("rw * 0.3", 0.02, "rw * 0.02", "-d * 0.36 + 0.05 * i", 2.4, "second", MID, count=3)]),
+     # old carpets, as they were photographed
+     carpet(5, "lotto", True), carpet(6, "turkmen", False),
      on("weave == 4", [patch("rw / nl - 0.012", "d - 0.006", "-rw / 2 + rw / nl * (i + 0.5)", 0, 3, "ground", count="nl", round=0.003)])],
     dict(rw="w - 2 * fringe", bd="clamp(min(rw, d) * 0.12, 0.06, 0.26)", fw="rw - 2.3 * bd", fd="d - 0.03", mw="(rw - 2 * bd) * 0.34", mh="(d - 2 * bd) * 0.42", bx="max(2, round((rw - bd) / (bd * 0.95)))", bz="max(1, round((d - bd) / (bd * 0.95)) - 1)", gx="clamp(round(fw / 0.36), 1, 11)", gz="clamp(round(fd / 0.36), 1, 8)", nl="clamp(round(rw / 0.13), 3, 40)", nf="clamp(round(d / 0.018), 10, 130)"),
     over=0.012, anchors=[anchor("stand", "stand", [0, "pile", 0], 0)], facts=[fact("area", "Área", "Area", "rw * d", "m2")])

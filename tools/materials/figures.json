@@ -345,6 +345,150 @@
      "orm": "textures/wool_flowers_orm.jpg"
     }
    }
+  ],
+  [
+   "canvas_poplars",
+   "none",
+   "#c8c8c8",
+   "canvas_poplars",
+   0.94,
+   0,
+   null,
+   null,
+   {
+    "tile_m": 1.0,
+    "maps": {
+     "color": "textures/canvas_poplars_colour.jpg",
+     "normal": "textures/canvas_poplars_normal.jpg",
+     "orm": "textures/canvas_poplars_orm.jpg"
+    }
+   }
+  ],
+  [
+   "canvas_windmill",
+   "none",
+   "#c8c8c8",
+   "canvas_windmill",
+   0.94,
+   0,
+   null,
+   null,
+   {
+    "tile_m": 1.0,
+    "maps": {
+     "color": "textures/canvas_windmill_colour.jpg",
+     "normal": "textures/canvas_windmill_normal.jpg",
+     "orm": "textures/canvas_windmill_orm.jpg"
+    }
+   }
+  ],
+  [
+   "canvas_still",
+   "none",
+   "#c8c8c8",
+   "canvas_still",
+   0.94,
+   0,
+   null,
+   null,
+   {
+    "tile_m": 1.0,
+    "maps": {
+     "color": "textures/canvas_still_colour.jpg",
+     "normal": "textures/canvas_still_normal.jpg",
+     "orm": "textures/canvas_still_orm.jpg"
+    }
+   }
+  ],
+  [
+   "canvas_portrait",
+   "none",
+   "#c8c8c8",
+   "canvas_portrait",
+   0.94,
+   0,
+   null,
+   null,
+   {
+    "tile_m": 1.0,
+    "maps": {
+     "color": "textures/canvas_portrait_colour.jpg",
+     "normal": "textures/canvas_portrait_normal.jpg",
+     "orm": "textures/canvas_portrait_orm.jpg"
+    }
+   }
+  ],
+  [
+   "canvas_planes",
+   "none",
+   "#c8c8c8",
+   "canvas_planes",
+   0.94,
+   0,
+   null,
+   null,
+   {
+    "tile_m": 1.0,
+    "maps": {
+     "color": "textures/canvas_planes_colour.jpg",
+     "normal": "textures/canvas_planes_normal.jpg",
+     "orm": "textures/canvas_planes_orm.jpg"
+    }
+   }
+  ],
+  [
+   "canvas_hay",
+   "none",
+   "#c8c8c8",
+   "canvas_hay",
+   0.94,
+   0,
+   null,
+   null,
+   {
+    "tile_m": 1.0,
+    "maps": {
+     "color": "textures/canvas_hay_colour.jpg",
+     "normal": "textures/canvas_hay_normal.jpg",
+     "orm": "textures/canvas_hay_orm.jpg"
+    }
+   }
+  ],
+  [
+   "pile_lotto",
+   "none",
+   "#c0c0c0",
+   "pile_lotto",
+   0.94,
+   0,
+   null,
+   null,
+   {
+    "tile_m": 1.0,
+    "maps": {
+     "color": "textures/pile_lotto_colour.jpg",
+     "normal": "textures/pile_lotto_normal.jpg",
+     "orm": "textures/pile_lotto_orm.jpg"
+    }
+   }
+  ],
+  [
+   "pile_turkmen",
+   "none",
+   "#c0c0c0",
+   "pile_turkmen",
+   0.94,
+   0,
+   null,
+   null,
+   {
+    "tile_m": 1.0,
+    "maps": {
+     "color": "textures/pile_turkmen_colour.jpg",
+     "normal": "textures/pile_turkmen_normal.jpg",
+     "orm": "textures/pile_turkmen_orm.jpg"
+    }
+   }
   ]
  ]
 }
