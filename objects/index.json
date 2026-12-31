@@ -11793,6 +11793,23 @@
    "sheltered": true
   },
   {
+   "id": "clean_room",
+   "name": {
+    "pt": "Sala limpa",
+    "en": "Clean room"
+   },
+   "group": "interior.health",
+   "place": "floor",
+   "path": "objects/objects/interior/clean_room.json",
+   "picture": "objects/pictures/clean_room.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
    "id": "dental_chair",
    "name": {
     "pt": "Cadeira odontológica",
@@ -11874,6 +11891,23 @@
     6000,
     1800,
     350
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "morgue_unit",
+   "name": {
+    "pt": "Câmara mortuária",
+    "en": "Mortuary cabinet"
+   },
+   "group": "interior.health",
+   "place": "floor",
+   "path": "objects/objects/interior/morgue_unit.json",
+   "picture": "objects/pictures/morgue_unit.png",
+   "most": [
+    24000,
+    6000,
+    900
    ],
    "sheltered": true
   },
@@ -13954,6 +13988,23 @@
    "sheltered": true
   },
   {
+   "id": "sauna",
+   "name": {
+    "pt": "Sauna e banho turco",
+    "en": "Sauna and steam bath"
+   },
+   "group": "interior.sport",
+   "place": "floor",
+   "path": "objects/objects/interior/sauna.json",
+   "picture": "objects/pictures/sauna.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
    "id": "scoreboard",
    "name": {
     "pt": "Placar",
@@ -14596,6 +14647,23 @@
     6000,
     1800,
     350
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "control_room",
+   "name": {
+    "pt": "Sala de controle",
+    "en": "Control room"
+   },
+   "group": "interior.security_transit",
+   "place": "floor",
+   "path": "objects/objects/interior/control_room.json",
+   "picture": "objects/pictures/control_room.png",
+   "most": [
+    24000,
+    6000,
+    900
    ],
    "sheltered": true
   },
@@ -17311,6 +17379,22 @@
    ]
   },
   {
+   "id": "zoo_enclosure",
+   "name": {
+    "pt": "Recinto de zoológico",
+    "en": "Zoo enclosure"
+   },
+   "group": "city.park",
+   "place": "ground",
+   "path": "objects/objects/city/zoo_enclosure.json",
+   "picture": "objects/pictures/zoo_enclosure.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
    "id": "ball_fence",
    "name": {
     "pt": "Alambrado de quadra",
@@ -17471,6 +17555,54 @@
    ]
   },
   {
+   "id": "grandstand",
+   "name": {
+    "pt": "Arquibancada de estádio em anel",
+    "en": "Stand of a ring stadium"
+   },
+   "group": "city.sport",
+   "place": "ground",
+   "path": "objects/objects/city/grandstand.json",
+   "picture": "objects/pictures/grandstand.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
+   "id": "ice_rink",
+   "name": {
+    "pt": "Pista de gelo",
+    "en": "Ice rink"
+   },
+   "group": "city.sport",
+   "place": "ground",
+   "path": "objects/objects/city/ice_rink.json",
+   "picture": "objects/pictures/ice_rink.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
+   "id": "pool_olympic",
+   "name": {
+    "pt": "Piscina olímpica",
+    "en": "Swimming pool with lanes"
+   },
+   "group": "city.sport",
+   "place": "ground",
+   "path": "objects/objects/city/pool_olympic.json",
+   "picture": "objects/pictures/pool_olympic.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
    "id": "running_track",
    "name": {
     "pt": "Pista de atletismo",
@@ -17516,6 +17648,22 @@
     12000,
     3500,
     700
+   ]
+  },
+  {
+   "id": "velodrome",
+   "name": {
+    "pt": "Velódromo",
+    "en": "Velodrome"
+   },
+   "group": "city.sport",
+   "place": "ground",
+   "path": "objects/objects/city/velodrome.json",
+   "picture": "objects/pictures/velodrome.png",
+   "most": [
+    24000,
+    6000,
+    900
    ]
   },
   {

@@ -5,5 +5,8 @@
  ["gravel_warm", "stone", "#b99f78", "gravel", 0.95, 0, "ground", ["Saibro", "Warm gravel"], {"vary": 0.1}],
  ["rock_black", "none", "#34312f", "rock", 0.92, 0, "rock", ["Lava fria", "Cold lava"], {"vary": 0.2}],
  ["lane_red", "none", "#9c3b2c", "asphalt", 0.9, 0],
- ["tide_rust", "metal", "#6e4630", "rock", 0.9, 0]
+ ["tide_rust", "metal", "#6e4630", "rock", 0.9, 0],
+ ["ice_white", "none", "#e3ecef", null, 0.12, 0],
+ ["crease_blue", "paint", "#8fc3dd", null, 0.3, 0],
+ ["lane_yellow", "paint", "#e2b21c", null, 0.4, 0]
 ]}
