@@ -1,6 +1,8 @@
 """build.roofs, of our time and of temples: geodesic dome, film domes, folded plates, stadium canopy, sails; temple tower, dome on pendentives, muqarnas. Usage: python3 tools/families/roofs_free.py"""
 import math
 
+import json
+import re
 from lib import *
 from carving import num, plaque, raised, ring, running
 from parts import sg
@@ -171,7 +173,7 @@ Zb, Zf = "d", "0"
 stad = recipe("roof_stadium", "Stadium canopy", M + "canopies that reach 20 to 60 m out in bays of 8 to 16 m, triangular trusses 2 to 5 m deep of tubes of 15 to 60 cm, light cloth or sheet between; acrylic panes of 3 m on nets of cables every 75 cm", ["w_ + 2 * clamp(d * 0.04, 0.4, 1.4) + 0.4", "h", "d + sag_"],
     [count("bays", "Módulos", "Bays", 3, 1, 20), length("bay", "Largura do módulo atrás", "Width of a bay at the back", 9, 5, 18, step=0.5), D(22, 8, 60, "Balanço", "Reach"), H(11, 5, 30), number("curve", "Curva por módulo", "Turn of each bay", "angle", "deg", 6, 1, 30, 0.5), choice("form", "Cobertura", "Covering", "cloth", ("cloth", "Tecido entre treliças", "Cloth between trusses"), ("sheet", "Chapa sobre nervuras", "Sheet on ribs"), ("panes", "Painéis claros em cabos", "Clear panes on cables")), switch("lamps", "Refletores na borda", "Floodlights on the edge", True), METAL("painted_white", "Aço", "Steel"), stuff("cloth_", "Tecido, chapa ou painel", "Cloth, sheet or panes", "etfe_white", "fabric film metal glass paint")],
     [],
-    dict(cv_="curve", rc_="bay / 2 / tan(cv_ / 2)", w_="1", wf_="1", sag_="0", yb_="h * 0.62", ty_="h - 0.4"), mount=0, fixed="x", over="3 + 0.12 * d", loose=True, facts=[fact("floor", "Área coberta", "Covered area", "bays * (bay + bf_) / 2 * d", "m2")])
+    dict(cv_="curve", rc_="bay / 2 / tan(cv_ / 2)", w_="1", wf_="1", sag_="0", yb_="h * 0.62", ty_="h - 0.4"), mount=0, fixed="x", over=2.6, loose=True, facts=[fact("floor", "Área coberta", "Covered area", "bays * (bay + bf_) / 2 * d", "m2")])
 bw = lambda z: f"(bay * (rc_ - ({z})) / rc_)"  # the width of a bay `z` metres in from its back
 pt = lambda x, y, z: [x, y, f"-(rc_ - ({z}))"]
 half_ = "bay / 2"
@@ -201,6 +203,19 @@ stad["parts"] = flat_list([truss, chord, legs, cover, ribs, nets, edge_, flood])
 stad["let"] = lets(cv_="min(curve, 360 / bays)", rc_="bay / 2 / tan(cv_ / 2)", ha_="min(180, bays * cv_ / 2)", w_="ha_ > 90 ? 2 * rc_ : 2 * rc_ * sin(ha_)", bf_="bay * (rc_ - min(d, rc_ * 0.9)) / rc_", wf_="0", sag_="ha_ > 90 ? rc_ * (1 - cos(ha_)) - d : (1 - cos(ha_)) * max(0, rc_ - d)", yt_="h - 0.6 - lift_", lift_="h * 0.12", dt_="clamp(d * 0.13, 1.0, 4)", wt_="clamp(d * 0.04, 0.4, 1.4)", rt_="clamp(d * 0.006, 0.07, 0.3)", zc_="rc_ - (d + sag_) / 2 + 0.0")
 stad["let"] = [l for l in stad["let"] if l["id"] != "yt_"][:]
 k_ = next(n for n, l in enumerate(stad["let"]) if l["id"] == "lift_"); stad["let"].insert(k_ + 1, dict(id="yt_") | {"is": "h - 0.6 - lift_"})
+
+# a canopy never reaches past the middle of its own bend: what is drawn is the depth asked for, or nine tenths of that radius
+short = lambda v: re.sub(r"(?<![A-Za-z0-9_.])d(?![A-Za-z0-9_(])", "dq_", v)
+def said(v, key=None):
+    """`short` for sums alone: ids, names and words stay as they are."""
+    if isinstance(v, dict):
+        return {k: q if k in ("id", "name", "material", "picture", "shape", "kind", "pt", "en", "unit", "axis") else said(q, k) for k, q in v.items()}
+    return [said(q) for q in v] if isinstance(v, list) else short(v) if isinstance(v, str) else v
+for key in ("box", "parts", "let", "lights", "anchors", "facts", "over"):
+    if key in stad:
+        stad[key] = said(stad[key])
+at_ = next(n for n, l in enumerate(stad["let"]) if l["id"] == "rc_")
+stad["let"].insert(at_ + 1, {"id": "dq_", "is": "min(d, rc_ * 0.9)"})
 
 if __name__ == "__main__":
     save(geo, air, fold, stad)
