@@ -22821,6 +22821,86 @@
     6000,
     900
    ]
+  },
+  {
+   "id": "airlock",
+   "name": {
+    "pt": "Eclusa de ar",
+    "en": "Airlock"
+   },
+   "group": "build.future",
+   "place": "ground",
+   "path": "objects/objects/build/airlock.json",
+   "picture": "objects/pictures/airlock.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
+   "id": "drone_pad",
+   "name": {
+    "pt": "Pouso de drone",
+    "en": "Drone pad"
+   },
+   "group": "build.future",
+   "place": "ground",
+   "path": "objects/objects/build/drone_pad.json",
+   "picture": "objects/pictures/drone_pad.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
+   "id": "habitat_dome",
+   "name": {
+    "pt": "Cúpula de habitat",
+    "en": "Habitat dome"
+   },
+   "group": "build.future",
+   "place": "ground",
+   "path": "objects/objects/build/habitat_dome.json",
+   "picture": "objects/pictures/habitat_dome.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
+   "id": "module_space",
+   "name": {
+    "pt": "Módulo cilíndrico",
+    "en": "Cylindrical module"
+   },
+   "group": "build.future",
+   "place": "ground",
+   "path": "objects/objects/build/module_space.json",
+   "picture": "objects/pictures/module_space.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
+   "id": "vertical_farm",
+   "name": {
+    "pt": "Fazenda vertical",
+    "en": "Vertical farm"
+   },
+   "group": "build.future",
+   "place": "ground",
+   "path": "objects/objects/build/vertical_farm.json",
+   "picture": "objects/pictures/vertical_farm.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
   }
  ]
 }

@@ -79,7 +79,7 @@
   {"shape": "skin", "points": [[0.13, 0.085], [0.085, 0.055], [0.07, 0.045], [0.09, 0.05], [0.13, 0.055]], "path": [["0", 0.505, "0"], ["0", 0.54, "0"], ["0", 0.59, "0"], ["0", 0.63, "0"], ["0", 0.655, "0"]], "at": ["ax_", 0, "d * 0.18"], "material": "iron_forged", "levels": [0, 1], "when": "anvil"},
   {"shape": "box", "size": [0.34, 0.085, 0.11], "at": ["ax_ - 0.05", 0.65, "d * 0.18"], "round": 0.006, "material": "iron_forged", "levels": [0, 2], "when": "anvil"},
   {"shape": "box", "size": [0.34, 0.012, 0.108], "at": ["ax_ - 0.05", 0.733, "d * 0.18"], "round": 0.003, "material": "steel_brushed", "levels": [0, 2], "when": "anvil"},
-  {"shape": "box", "size": [0.08, 0.06, 0.108], "at": ["ax_ + 0.155", 0.655, "d * 0.18"], "round": 0.006, "material": "iron_forged", "levels": [0, 1], "when": "anvil"},
+  {"shape": "box", "size": [0.08, 0.06, 0.108], "at": ["ax_ + 0.155", 0.655, "d * 0.18"], "round": 0.006, "material": "iron_forged", "levels": [0, 2], "when": "anvil"},
   {"shape": "skin", "points": [[0.052, 0.045], [0.046, 0.041], [0.034, 0.032], [0.018, 0.018], [0.005, 0.005]], "path": [[0.18, 0.69, 0], [0.24, 0.694, 0], [0.31, 0.702, 0], [0.37, 0.712, 0], [0.41, 0.72, 0]], "at": ["ax_", 0, "d * 0.18"], "material": "iron_forged", "levels": [0, 1], "when": "anvil"},
   {"shape": "box", "size": [0.022, 0.014, 0.022], "at": ["ax_ - 0.185", 0.7335, "d * 0.18"], "material": "shadow_gap", "levels": [0, 0], "when": "anvil"},
   {"shape": "box", "size": [0.26, 0.022, 0.024], "at": ["ax_ - 0.04", 0.747, "d * 0.18 + 0.01"], "turn": [0, 20, 0], "round": 0.006, "material": "oak", "levels": [0, 1], "when": "anvil"},
@@ -95,8 +95,6 @@
   {"shape": "skin", "points": [[0.38, 0.5, 0.44], [0.38, 0.5, 0.44]], "path": [["0", -0.04, "0"], ["0", "-0.04 + 0.035", "0"]], "at": ["bx_ + 0.02", "bench", 0], "turn": [0, 90, 0], "material": "oak", "levels": [2, 2], "when": "bellows", "around": 30},
   {"shape": "skin", "points": [[0.38, 0.5, 0.44], [0.38, 0.5, 0.44]], "path": [["0", 0.17, "0"], ["0", "0.17 + 0.035", "0"]], "at": ["bx_ + 0.02", "bench", 0], "turn": [0, 90, 0], "material": "oak", "levels": [2, 2], "when": "bellows", "around": 30},
   {"shape": "skin", "points": [[0.38, 0.5, 0.44], [0.38, 0.5, 0.44]], "path": [["0", 0.42, "0"], ["0", "0.42 + 0.035", "0"]], "at": ["bx_ + 0.02", "bench", 0], "turn": [0, 90, 0], "material": "oak", "levels": [2, 2], "when": "bellows", "around": 30},
-  {"shape": "lathe", "points": [["(0.21) * 0.9805 - 0.004", "(0.42) * 0.66"], ["(0.21) * 0.9805 + 0.004", "(0.42) * 0.66"], ["(0.21) * 0.9696 - 0.004", "(0.42) * 0.7"]], "at": ["hx_ + w / 2 + 0.28", 0, "0 - d * 0.26"], "steps": 18, "material": "iron_black", "levels": [2, 2], "when": "anvil"},
-  {"shape": "lathe", "points": [["(0.21) * 0.9696 - 0.004", "(0.42) * 0.3"], ["(0.21) * 0.9805 + 0.004", "(0.42) * 0.34"], ["(0.21) * 0.9805 - 0.004", "(0.42) * 0.34"]], "at": ["hx_ + w / 2 + 0.28", 0, "0 - d * 0.26"], "steps": 18, "material": "iron_black", "levels": [2, 2], "when": "anvil"},
   {"shape": "lathe", "points": [[0, 0], [0.25, 0], [0.215, 0.46], [0, 0.46]], "at": ["ax_", 0, "d * 0.18"], "steps": 20, "material": "bark_oak", "levels": [2, 2], "when": "anvil"},
   {"shape": "lathe", "points": [["fr_ * 0.9", 0], ["fr_", 0.05], ["fr_ * 0.8", 0.01], [0, 0.0]], "at": ["hx_", "bench + 0.03", 0], "steps": 20, "material": "iron_black", "levels": [2, 2]}
  ],
