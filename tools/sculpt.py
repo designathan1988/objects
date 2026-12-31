@@ -3,9 +3,10 @@ Nothing is imported: the model stays outside the project. What comes in are size
 Usage: python3 tools/sculpt.py name ...      reads tools/sculpt.json; models are kept in sheets/work/sculpt/<asset>/ (git does not keep them). Needs numpy, scipy, trimesh, embreex and Pillow, only to measure.
 One piece of tools/sculpt.json:
   "asset"    folder of the model; "from": its page, its holder and its licence
-  "turn"     degrees about y so that it looks along +z;  "cut": [low, high] in shares of its height: what is measured
+  "turn"     degrees about y so that it looks along +z, "tip" degrees about x after it (90: what was up looks along +z);  "cut": [low, high] in shares of its height: what is measured
   "axis"     [[share of the height, x, z, tilt] ...]: a line inside the body, from its foot to its crown, and how far the feelers point up (90: straight up) from there
   "front"    how much denser the columns stand in front than behind;  "nets": [[columns, rows] ...] for near, medium and far
+  "rings"    [[columns, rows] ...] for a fish: its body in rings, its fins in a picture of its side, card_<name>.png
   "side"     size of the relief picture
   "stout"    how much stouter (shares of the height) the body is made while its surface is shared out;  "back": true for what stands open behind;  "ball": the widest hole in a hollow cast;  "lid": boards [x0, y0, z0, x1, y1, z1] over larger ones
   "sorts"    [[bodies of the first material], [of the second] ...]: all measured as one, each mesh then of the material of what lies nearest
@@ -21,7 +22,7 @@ BOOK, KEPT, OUT = os.path.join(ROOT, "tools", "sculpt.json"), os.path.join(ROOT,
 unit = lambda v: v / np.maximum(np.linalg.norm(v, axis=-1, keepdims=True), 1e-12)
 
 
-def model(asset, turn=0.0, keep=None):
+def model(asset, turn=0.0, tip=0.0):
     """The model, one metre high, standing on y = 0 in the middle, and its own relief picture where it has one."""
     import trimesh
     folder = os.path.join(KEPT, asset)
@@ -30,6 +31,8 @@ def model(asset, turn=0.0, keep=None):
     m = m.to_geometry() if isinstance(m, trimesh.Scene) else m
     a = math.radians(turn)
     v = m.vertices @ np.array([[math.cos(a), 0, -math.sin(a)], [0, 1, 0], [math.sin(a), 0, math.cos(a)]])
+    b = math.radians(tip)
+    v = v @ np.array([[1, 0, 0], [0, math.cos(b), math.sin(b)], [0, -math.sin(b), math.cos(b)]])
     low, high = v.min(0), v.max(0)
     v = (v - [(low[0] + high[0]) / 2, low[1], (low[2] + high[2]) / 2]) / (high[1] - low[1])
     uv = getattr(m.visual, "uv", None)
@@ -53,7 +56,7 @@ def pieces(m):
 
 
 def within(m, plan):
-    """Only what is to be measured: between two heights, not what the boxes in "without" hold (a base, a pole, a second figure), and not the bodies in "drop", or none but those in "only", counted from the largest. "alone": true measures what is left by itself, one high and standing in the middle."""
+    """Only what is to be measured: between two heights, not what the boxes in "without" hold (a base, a pole, a second figure), and not the bodies in "drop", or none but those in "only", counted from the largest. "alone": true measures what is left by itself, one high and standing in the middle; "long": true, as long as one, its middle at nought: fish."""
     low, high = plan.get("cut", [-9, 9])
     c = m.triangles_center
     keep = (c[:, 1] > low) & (c[:, 1] < high)
@@ -69,10 +72,12 @@ def within(m, plan):
     import trimesh
     if not keep.all():
         m = trimesh.Trimesh(m.vertices, m.faces[keep], process=False)
-    if plan.get("alone"):
+    if plan.get("alone") or plan.get("long"):
         used = m.vertices[np.unique(m.faces)]
         lo, hi = used.min(0), used.max(0)
-        m = trimesh.Trimesh((m.vertices - [(lo[0] + hi[0]) / 2, lo[1], (lo[2] + hi[2]) / 2]) / (hi[1] - lo[1]), m.faces, process=False)
+        m = trimesh.Trimesh((m.vertices - [(lo[0] + hi[0]) / 2, lo[1], (lo[2] + hi[2]) / 2]) / (max(hi - lo) if plan.get("long") else hi[1] - lo[1]), m.faces, process=False)
+        if plan.get("long"):  # as long as one, its middle at nought
+            m = trimesh.Trimesh(m.vertices - [0, (hi[1] - lo[1]) / 2 / max(hi - lo), 0], m.faces, process=False)
     return m
 
 
@@ -422,6 +427,77 @@ def chained(fields):
     return out + [dict(points=np.concatenate(points), **({"laid": np.concatenate(laid)} if laid else {}))]
 
 
+def swimmer(m, plan):
+    """A fish, its nose at +z, one long: its body without the fins as rings round a line through its thickest places, for the three levels."""
+    from scipy import ndimage as nd
+    rows, ys = 160, np.linspace(-0.45, 0.45, 181)
+    zs = np.linspace(-0.485, 0.497, rows)
+    y, z = np.meshgrid(ys, zs)
+    side_ = {}
+    for way in (1, -1):
+        o = np.stack([np.full(y.size, 3.0 * way), y.ravel(), z.ravel()], -1)
+        at, ray, _ = m.ray.intersects_location(o, np.tile([-way, 0, 0], (len(o), 1)), multiple_hits=False)
+        x = np.full(y.size, np.nan); x[ray] = at[:, 0]
+        side_[way] = x.reshape(y.shape)
+    thick = np.nan_to_num(side_[1] - side_[-1])
+    most = thick.max(1, keepdims=True)
+    lie = np.where(thick > 0.45 * most, thick, 0) ** 2
+    cy = nd.gaussian_filter1d((lie * ys).sum(1) / np.maximum(lie.sum(1), 1e-12), 5)
+    mid = np.nan_to_num((side_[1] + side_[-1]) / 2)
+    cx = nd.gaussian_filter1d((lie * mid).sum(1) / np.maximum(lie.sum(1), 1e-12), 5)
+    many = 72
+    turn = np.linspace(-math.pi, math.pi, many, endpoint=False) + math.pi / many
+    way = np.stack([np.sin(turn), np.cos(turn), 0 * turn], -1)
+    o = np.stack([cx, cy, zs], -1)
+    start = np.repeat(o[:, None], many, 1).reshape(-1, 3); d = np.tile(way, (rows, 1))
+    at, ray, _ = m.ray.intersects_location(start, d, multiple_hits=False)
+    r = np.full(len(start), np.nan); r[ray] = np.linalg.norm(at - start[ray], axis=1)
+    r = r.reshape(rows, many)
+    far_ = np.nan_to_num(np.nanmedian(np.where(np.isnan(r), np.nan, r), 1, keepdims=True), nan=0.004)
+    r = np.where(np.isnan(r), far_, r)
+    r = nd.percentile_filter(np.concatenate([r, r, r], 1), 30, size=(1, 11))[:, many:2 * many]  # where a fin springs the feeler runs into it: the neighbours know better
+    r = nd.gaussian_filter(nd.median_filter(np.concatenate([r, r, r], 1), (5, 3)), (1.5, 1.2))[:, many:2 * many]
+    out = []
+    for k, (columns, lines) in enumerate(plan["rings"]):
+        share = np.linspace(0, 1, lines); at_ = (share + 0.10 * np.sin(2 * math.pi * share)) * (rows - 1)  # closer at both ends
+        pick = np.linspace(0, many, columns) - many / 2 / 1.0 + many / 2
+        grid = np.zeros((lines, columns, 3))
+        for a, line in enumerate(at_):
+            i, t = min(int(line), rows - 2), line - min(int(line), rows - 2)
+            rr, oo = r[i] * (1 - t) + r[i + 1] * t, o[i] * (1 - t) + o[i + 1] * t
+            for b in range(columns):
+                q = pick[b] % many; j = int(q); u = q - j
+                ang = -math.pi + math.pi / many + q * 2 * math.pi / many
+                rad = rr[j % many] * (1 - u) + rr[(j + 1) % many] * u
+                grid[a, b] = oo + rad * np.array([math.sin(ang), math.cos(ang), 0])
+        grid[-1] = [o[-1][0], o[-1][1], 0.5]
+        grid = grid[:, ::-1]  # seen from outside a row runs from left to right, and the next lies towards the nose
+        out.append([dict(points=grid, level=k)])
+    return out
+
+
+def side_card(m, uv, name, side=512):
+    """What a fish looks like from its right side (from +x: its tail on the left), cut to its outline: fins and all. It covers from -0.6 to 0.54 of its length and 0.36 up and down."""
+    from PIL import Image
+    from scipy import ndimage as nd
+    import trimesh
+    w, h = side, int(round(side * 0.72 / 1.14))
+    z, y = np.meshgrid(-0.6 + (np.arange(w * 2) + 0.5) / (w * 2) * 1.14, 0.36 - (np.arange(h * 2) + 0.5) / (h * 2) * 0.72)
+    o = np.stack([np.full(z.size, 3.0), y.ravel(), z.ravel()], -1)
+    at, ray, hit = m.ray.intersects_location(o, np.tile([-1.0, 0, 0], (len(o), 1)), multiple_hits=False)
+    bary = trimesh.triangles.points_to_barycentric(m.triangles[hit], at)
+    st = (uv[m.faces[hit]] * bary[..., None]).sum(1)
+    pic = np.asarray(model.paint.convert("RGB"), np.float32); hh, ww = pic.shape[:2]
+    c = np.zeros((z.size, 3), np.float32); a = np.zeros(z.size, np.float32)
+    c[ray] = np.stack([nd.map_coordinates(pic[..., k], [(1 - st[:, 1]) % 1 * hh - 0.5, st[:, 0] % 1 * ww - 0.5], order=1, mode="wrap") for k in range(3)], -1); a[ray] = 1
+    c, a = c.reshape(h * 2, w * 2, 3), a.reshape(h * 2, w * 2)
+    near = nd.distance_transform_edt(a == 0, return_distances=False, return_indices=True)
+    c = c[tuple(near)]
+    small = lambda q: q.reshape(h, 2, w, 2, -1).mean((1, 3))
+    out = np.dstack([small(c), small(a) * 255])
+    Image.fromarray(np.clip(out + 0.5, 0, 255).astype(np.uint8), "RGBA").save(os.path.join(ROOT, "objects", "textures", f"card_{name}.png"), optimize=True)
+
+
 def nets_of(m, uv, own_pic, plan, name):
     """All of a body: its nets for the three levels, and one picture for the finest of what the nets of the first two leave out."""
     import trimesh
@@ -429,8 +505,13 @@ def nets_of(m, uv, own_pic, plan, name):
     from scipy import ndimage as nd
     w = lighter(m, plan.get("work", 120000))
     side, levels = plan.get("side", 1024), []
-    on = stout(w, plan) if plan.get("stout", 0.006) else None
-    for k, many in enumerate(plan["quads"]):
+    on = stout(w, plan) if plan.get("stout", 0.006) and "quads" in plan else None
+    if "rings" in plan:
+        levels = swimmer(m, plan)
+        side_card(m, uv, name, plan.get("side", 512))
+        for q in [q for l in levels for q in l]:
+            q["sort"] = 0
+    for k, many in enumerate(plan.get("quads", [])):
         v, f = quads_of(w, many, plan, on)
         together = plan.get("together", [8, 8, 40])[k]  # fields of fewer meshes than this go as single strips into one chain
         out = []
@@ -465,7 +546,7 @@ def nets_of(m, uv, own_pic, plan, name):
         levels.append(out)
     span = lambda g: (np.linalg.norm(np.diff(g, axis=1), axis=2).mean(0).sum(), np.linalg.norm(np.diff(g, axis=0), axis=2).mean(1).sum())
     for q in [q for l in levels for q in l]:  # each field lies down, so that they share a picture well
-        if not q.get("strip") and span(q["points"])[1] > span(q["points"])[0]:
+        if not q.get("strip") and "rings" not in plan and span(q["points"])[1] > span(q["points"])[0]:
             q["points"] = np.rot90(q["points"]).copy()
     fields = [q for l in levels[:2] for q in l]
 
@@ -603,7 +684,7 @@ def own_relief(m, uv, own, tris, bary, true):
 
 def measure(name):
     plan = json.load(open(BOOK))[name]
-    m, uv, own = model(plan["asset"], plan.get("turn", 0))
+    m, uv, own = model(plan["asset"], plan.get("turn", 0), plan.get("tip", 0))
     if plan.get("mirror"):  # the other of a pair
         import trimesh
         m = trimesh.Trimesh(m.vertices * [-1, 1, 1], m.faces[:, ::-1], process=False)
@@ -617,7 +698,7 @@ def measure(name):
         plan["_sorts"] = [within(m, {**{k: v for k, v in plan.items() if k in ("alone", "cut", "without")}, "only": group}) for group in plan["sorts"]]
         plan["only"] = sum(plan["sorts"], [])
     m = within(m, plan)
-    if "quads" in plan:
+    if "quads" in plan or "rings" in plan:
         levels, dots = nets_of(m, uv, own, plan, name)
         os.makedirs(OUT, exist_ok=True)
         whole = lambda x: np.round(x * 10000).astype(int).reshape(-1, len(x.shape) and x.shape[-1]).tolist()

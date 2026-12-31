@@ -1,5 +1,6 @@
 """interior.culture: the great tank of an oceanarium, as a wall of water or with a tunnel through it. Usage: python3 tools/make.py public_sea.py --ways"""
 import random
+from sculpted import measured, source_of
 from public_kit import *
 
 MIDONLY, AFAR = [1, 1], [1, 2]
@@ -85,9 +86,10 @@ def school(id, kind, many, cx, y, cz, r, rise, seconds, name, when, seed=0, far=
     size, rings, sheet_ = KINDS[kind]
     kw = dict(let=lets(q_=f"360 * (i + 0.8 * rand(i * 3 + {seed})) / max(1, {many})", s_=f"{size} * (0.96 + 0.08 * rand(i * 5 + {seed + 1}))", rr_=f"({r}) * (0.62 + 0.38 * rand(i * 3 + {seed + 2}))"), count=many, moves=id, when=when)
     at = [f"{cx} + rr_ * cos(q_)", f"{y} + (rand(i * 11 + {seed + 5}) - 0.5) * ({rise})", f"{cz} + rr_ * sin(q_)"]
-    whole = grown([body([(0, 0, *q) for q in rings], f"fish_{kind}{far}", NEAR, 8, 1, fit=True)], "s_")[0]
-    parts = [{**whole, "at": at, "turn": [0, "0 - q_", 0], **kw}, prism("s_ * 0.012", times_s(sheet_), at, f"fin_{kind}{far}", NEAR, turn=[0, "0 - q_ - 90", 0], **kw), *([] if kind == "reef" else [prism("s_ * 0.01", times_s(SIDEFINS), [at[0], f"{at[1]} - 0.035 * s_", at[2]], f"fin_{kind}{far}", NEAR, turn=[-90, "0 - q_ - 90", 0], **kw)]),
-             part("card", f"fish_card{far}", MIDONLY, [f"{at[0]} - 0.03 * s_ * sin(0 - q_)", f"{at[1]} - 0.36 * s_", f"{at[2]} - 0.03 * s_ * cos(0 - q_)"], size=[R4(size * (CARD_FISH[1] - CARD_FISH[0])), R4(size * (CARD_FISH[3] - CARD_FISH[2]))], picture=f"fish_{kind}", turn=[0, "0 - q_ - 90", 0], **kw)]
+    who = {"jack": "fish_trevally", "tuna": "fish_yellowfin", "reef": "fish_parrot"}[kind]
+    turn = [0, "0 - q_", 0]
+    parts = [{**p, "at": at, "turn": turn, "count": many, "moves": id, "when": when} for p in measured(who, "s_", [0, 0, 0], f"skin_{who}{far}", levels=(0,), let={l["id"]: l["is"] for l in kw["let"]})]
+    parts += [part("card", f"fish_card{far}", MID, [f"{at[0]} - 0.03 * s_ * sin(0 - q_)", f"{at[1]} - 0.36 * s_", f"{at[2]} - 0.03 * s_ * cos(0 - q_)"], size=[R4(size * (CARD_FISH[1] - CARD_FISH[0])), R4(size * (CARD_FISH[3] - CARD_FISH[2]))], picture=who, turn=[0, "0 - q_ - 90", 0], **kw)]
     return parts, dict(id=id, name=two(*name), kind="hinge", axis=[0, 1, 0], each=1, at=[cx, 0, cz], open=-360, seconds=seconds, loop=True, when=when)
 
 

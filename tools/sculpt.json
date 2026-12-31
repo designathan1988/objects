@@ -597,48 +597,46 @@
   ],
   "shade": 0.4
  },
- "blacktip_shark": {
-  "asset": "blacktip",
-  "turn": 0,
-  "side": 512,
-  "paint": true,
-  "quads": [
-   420,
-   130,
-   30
-  ]
- },
- "parrotfish": {
+ "fish_parrot": {
   "asset": "parrotfish",
-  "turn": 0,
+  "turn": 90,
   "side": 512,
   "paint": true,
-  "quads": [
-   260,
-   80,
-   20
+  "long": true,
+  "only": [
+   0
+  ],
+  "rings": [
+   [
+    13,
+    12
+   ],
+   [
+    9,
+    7
+   ],
+   [
+    7,
+    5
+   ]
   ]
  },
- "bluegill": {
-  "asset": "bluegill",
-  "turn": 0,
-  "side": 512,
+ "fish_hammerhead": {
+  "asset": "hammerhead",
+  "turn": 90,
+  "side": 1024,
   "paint": true,
+  "long": true,
+  "only": [
+   0
+  ],
+  "stout": 0.011,
+  "grain": 0.004,
+  "soft": 1.0,
   "quads": [
-   260,
-   80,
-   20
-  ]
- },
- "eagle_ray": {
-  "asset": "eagle_ray",
-  "turn": 0,
-  "side": 512,
-  "paint": true,
-  "quads": [
-   300,
-   90,
-   20
+   1250,
+   320,
+   60
   ]
  },
  "sea_turtle": {
@@ -646,17 +644,104 @@
   "turn": 0,
   "side": 512,
   "paint": true,
+  "long": true,
+  "only": [
+   0
+  ],
+  "stout": 0.008,
+  "grain": 0.004,
+  "soft": 1.5,
   "quads": [
    420,
    130,
    30
   ]
  },
- "lionfish": {
-  "asset": "lionfish",
-  "turn": 0,
+ "fish_trevally": {
+  "asset": "trevally",
+  "turn": 90,
   "side": 512,
   "paint": true,
+  "long": true,
+  "only": [
+   0
+  ],
+  "rings": [
+   [
+    13,
+    12
+   ],
+   [
+    9,
+    7
+   ],
+   [
+    7,
+    5
+   ]
+  ]
+ },
+ "fish_yellowfin": {
+  "asset": "yellowfin",
+  "turn": 90,
+  "side": 512,
+  "paint": true,
+  "long": true,
+  "only": [
+   0
+  ],
+  "rings": [
+   [
+    13,
+    12
+   ],
+   [
+    9,
+    7
+   ],
+   [
+    7,
+    5
+   ]
+  ]
+ },
+ "fish_wrasse": {
+  "asset": "wrasse",
+  "turn": 90,
+  "side": 512,
+  "paint": true,
+  "long": true,
+  "only": [
+   0
+  ],
+  "rings": [
+   [
+    13,
+    12
+   ],
+   [
+    9,
+    7
+   ],
+   [
+    7,
+    5
+   ]
+  ]
+ },
+ "fish_manta": {
+  "asset": "manta_ray",
+  "turn": 0,
+  "tip": 90,
+  "side": 512,
+  "paint": true,
+  "long": true,
+  "only": [
+   0
+  ],
+  "stout": 0.01,
+  "grain": 0.004,
+  "soft": 1.0,
   "quads": [
    420,
    130,

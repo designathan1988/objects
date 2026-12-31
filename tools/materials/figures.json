@@ -75,6 +75,150 @@
      "orm": "textures/carousel_horse_orm.jpg"
     }
    }
+  ],
+  [
+   "skin_fish_trevally",
+   "paint",
+   "#ffffff",
+   "fish_trevally",
+   0.42,
+   0,
+   null,
+   null,
+   {
+    "tile_m": 1.0,
+    "maps": {
+     "color": "textures/fish_trevally_colour.jpg",
+     "normal": "textures/fish_trevally_normal.jpg",
+     "orm": "textures/fish_trevally_orm.jpg"
+    }
+   }
+  ],
+  [
+   "skin_fish_yellowfin",
+   "paint",
+   "#ffffff",
+   "fish_yellowfin",
+   0.42,
+   0,
+   null,
+   null,
+   {
+    "tile_m": 1.0,
+    "maps": {
+     "color": "textures/fish_yellowfin_colour.jpg",
+     "normal": "textures/fish_yellowfin_normal.jpg",
+     "orm": "textures/fish_yellowfin_orm.jpg"
+    }
+   }
+  ],
+  [
+   "skin_fish_wrasse",
+   "paint",
+   "#ffffff",
+   "fish_wrasse",
+   0.42,
+   0,
+   null,
+   null,
+   {
+    "tile_m": 1.0,
+    "maps": {
+     "color": "textures/fish_wrasse_colour.jpg",
+     "normal": "textures/fish_wrasse_normal.jpg",
+     "orm": "textures/fish_wrasse_orm.jpg"
+    }
+   }
+  ],
+  [
+   "skin_fish_parrot",
+   "paint",
+   "#ffffff",
+   "fish_parrot",
+   0.42,
+   0,
+   null,
+   null,
+   {
+    "tile_m": 1.0,
+    "maps": {
+     "color": "textures/fish_parrot_colour.jpg",
+     "normal": "textures/fish_parrot_normal.jpg",
+     "orm": "textures/fish_parrot_orm.jpg"
+    }
+   }
+  ],
+  [
+   "skin_fish_hammerhead",
+   "paint",
+   "#ffffff",
+   "fish_hammerhead",
+   0.42,
+   0,
+   null,
+   null,
+   {
+    "tile_m": 1.0,
+    "maps": {
+     "color": "textures/fish_hammerhead_colour.jpg",
+     "normal": "textures/fish_hammerhead_normal.jpg",
+     "orm": "textures/fish_hammerhead_orm.jpg"
+    }
+   }
+  ],
+  [
+   "skin_fish_manta",
+   "paint",
+   "#ffffff",
+   "fish_manta",
+   0.42,
+   0,
+   null,
+   null,
+   {
+    "tile_m": 1.0,
+    "maps": {
+     "color": "textures/fish_manta_colour.jpg",
+     "normal": "textures/fish_manta_normal.jpg",
+     "orm": "textures/fish_manta_orm.jpg"
+    }
+   }
+  ],
+  [
+   "skin_sea_turtle",
+   "paint",
+   "#ffffff",
+   "sea_turtle",
+   0.42,
+   0,
+   null,
+   null,
+   {
+    "tile_m": 1.0,
+    "maps": {
+     "color": "textures/sea_turtle_colour.jpg",
+     "normal": "textures/sea_turtle_normal.jpg",
+     "orm": "textures/sea_turtle_orm.jpg"
+    }
+   }
+  ],
+  [
+   "skin_fish_yellowfin_far",
+   "paint",
+   "#8fb0d8",
+   "fish_yellowfin",
+   0.5,
+   0,
+   null,
+   null,
+   {
+    "tile_m": 1.0,
+    "maps": {
+     "color": "textures/fish_yellowfin_colour.jpg",
+     "normal": "textures/fish_yellowfin_normal.jpg",
+     "orm": "textures/fish_yellowfin_orm.jpg"
+    }
+   }
   ]
  ]
 }
