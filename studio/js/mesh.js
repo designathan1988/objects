@@ -211,8 +211,9 @@ function skin(p, level) {
 function shell(p, level) {
   const { R, C, around, along, P, N, T, S, laid } = shelled(p, level), thick = p.size[0], shown = k => !p.hide?.includes(k), mid = C >> 1, U = Array(R * C), V = Array(R * C), far = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]), turned = p.grain === 'y', put = (k, back, n, way, u, v) => vertex(P[k][0] - N[k][0] * back, P[k][1] - N[k][1] * back, P[k][2] - N[k][2] * back, n[0] * way, n[1] * way, n[2] * way, turned ? v : u, turned ? u : v);
   const face = laid ? (k, back, n, way) => vertex(P[k][0] - N[k][0] * back, P[k][1] - N[k][1] * back, P[k][2] - N[k][2] * back, n[0] * way, n[1] * way, n[2] * way, laid[k][0], laid[k][1]) : (k, back, n, way) => put(k, back, n, way, U[k], V[k]); // where the recipe says how it lies in its picture
-  for (let r = 0; r < R; r++) { const o = r * C; U[o + mid] = 0; for (let c = mid + 1; c < C; c++) U[o + c] = U[o + c - 1] + far(P[o + c], P[o + c - 1]); for (let c = mid - 1; c >= 0; c--) U[o + c] = U[o + c + 1] - far(P[o + c], P[o + c + 1]); for (let c = 0; c < C; c++) V[o + c] = r ? V[o - C + c] + far(P[o + c], P[o - C + c]) : 0 }
-  if (around) { let sum = 0; for (let r = 0; r < R; r++) sum += U[r * C + C - 1] - U[r * C]; for (let r = 0; r < R; r++) { const o = r * C, long = U[o + C - 1] - U[o]; for (let c = 0; c < C; c++) U[o + c] = long > 1e-9 ? U[o + c] / long * sum / R : (c - mid) / (C - 1) * sum / R } } // rings of any size carry the picture as often: it is drawn together, never askew
+  const plain = laid && ['left', 'right', 'top', 'bottom'].every(k => !shown(k)); // no rim and its own place in the picture: nothing is measured along it
+  if (!plain) for (let r = 0; r < R; r++) { const o = r * C; U[o + mid] = 0; for (let c = mid + 1; c < C; c++) U[o + c] = U[o + c - 1] + far(P[o + c], P[o + c - 1]); for (let c = mid - 1; c >= 0; c--) U[o + c] = U[o + c + 1] - far(P[o + c], P[o + c + 1]); for (let c = 0; c < C; c++) V[o + c] = r ? V[o - C + c] + far(P[o + c], P[o - C + c]) : 0 }
+  if (around && !plain) { let sum = 0; for (let r = 0; r < R; r++) sum += U[r * C + C - 1] - U[r * C]; for (let r = 0; r < R; r++) { const o = r * C, long = U[o + C - 1] - U[o]; for (let c = 0; c < C; c++) U[o + c] = long > 1e-9 ? U[o + c] / long * sum / R : (c - mid) / (C - 1) * sum / R } } // rings of any size carry the picture as often: it is drawn together, never askew
   const same = (a, b) => P[a][0] === P[b][0] && P[a][1] === P[b][1] && P[a][2] === P[b][2], lay = (way, a, b, c, d, k) => { if (way < 0) [b, d] = [d, b]; const cross = !same(k, k + C + 1), l = !(same(k, k + 1) || same(k + 1, k + C + 1)), u = !(same(k, k + C) || same(k + C, k + C + 1)); if (cross && (way < 0 ? u : l)) tri(a, b, c); if (cross && (way < 0 ? l : u)) tri(a, c, d) }; // where corners meet in one point there is nothing to see
   if (p.grain === 'z') for (let k = 0; k < R * C; k++) { U[k] = P[k][0]; V[k] = P[k][1] } // laid on from in front: rock, earth, snow
   to.roomFor(2 * (p.flat ? 4 * (R - 1) * (C - 1) : R * C) + 4 * (R + C) + (p.joined ? 12 * (R - 1) * (C - 1) : 0), 0); // more corners than its triangles tell: those that meet in one point
@@ -278,12 +279,14 @@ function card(p) { const [w, h] = p.size, c = [[-1, 0], [1, 0], [1, 1], [-1, 1]]
  * `each`: how many of each moving thing there are. `kept`: buckets of the last call, used again so that dragging makes no rubbish.
  * Gives Map "material|picture|both sides|moving|which" -> Bucket. `spans`, if given, is told which triangles are whose part (wear.js).
  */
+/** A net of leaves: many faces of one cut-out picture, whose backs the recipe leaves out. Like a card it is seen from both sides, and is not worn. */
+const isLeafy = p => p.shape === 'shell' && !!p.picture && !p.picture.startsWith('carved_') && !!p.hide?.includes('back');
 export function mesh(parts, level = 0, each = {}, kept = new Map(), spans = null) {
   for (const b of kept.values()) b.clear(); const near = level === 0;
   for (const p of parts) {
     if (level < p.levels[0] || level > p.levels[1]) continue;
-    const which = p.moves ? Math.floor(p.copy * (each[p.moves] ?? 1) / p.of) : 0, tail = `|${p.picture ?? ''}|${p.shape === 'card' || (p.shape === 'sheet' && level === 2) ? 1 : 0}|${p.moves ?? ''}|${which}`;
-    const mine = spans && { part: p.part ?? 0, copy: p.copy ?? 0, card: p.shape === 'card' || p.shape === 'puff', spans: [] }, shut = () => { const q = mine.spans[mine.spans.length - 1]; if (q) q.i1 = q.b.indices; if (q && q.i1 === q.i0) mine.spans.pop() }; if (mine) spans.push(mine);
+    const which = p.moves ? Math.floor(p.copy * (each[p.moves] ?? 1) / p.of) : 0, leafy = isLeafy(p), tail = `|${p.picture ?? ''}|${p.shape === 'card' || leafy || (p.shape === 'sheet' && level === 2) ? 1 : 0}|${p.moves ?? ''}|${which}`;
+    const mine = spans && { part: p.part ?? 0, copy: p.copy ?? 0, card: p.shape === 'card' || p.shape === 'puff' || leafy, bough: leafy, spans: [] }, shut = () => { const q = mine.spans[mine.spans.length - 1]; if (q) q.i1 = q.b.indices; if (q && q.i1 === q.i0) mine.spans.pop() }; if (mine) spans.push(mine);
     const room = triangles(p, level), open = material => { const key = material + tail; if (mine) shut(); to = kept.get(key); if (!to) kept.set(key, to = new Bucket()); if (mine && mine.spans[mine.spans.length - 1]?.key !== key) mine.spans.push({ key, b: to, i0: to.indices, i1: to.indices }); to.roomFor(room * (p.joined ? 6 : 3) + 64, room * 3) };
     open(p.material); const lift = p.shape === 'box' || p.shape === 'puff' ? p.size[1] / 2 : p.shape === 'cyl' ? p.size[1] / 2 : 0; m = turning(p.turn);
     [ax, ay, az] = p.at; if (m && lift) { ax -= m[1] * lift; ay += lift - m[4] * lift; az -= m[7] * lift } // boxes and rounds turn about their middle

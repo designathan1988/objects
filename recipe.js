@@ -182,18 +182,24 @@ function easedLine(line, steps, closed, by = line) {
 export function shelled(p, level = 0) {
   const path = p.path, n = rounded(p.across ?? 0); if (n < 2 || path.length < 2 * n || path.length % n) throw Error(`part ${p.part}: a shell has "across" points in each row, two at least, and two rows at least`);
   if (p.points && p.points.length !== path.length) throw Error(`part ${p.part}: a shell that says where it lies in its picture has one of "points" for each point of its path`);
-  const m = path.length / n, steps = p.flat ? 1 : Math.max(1, Math.min(8, rounded(p.steps ?? 4))), same = (a, b) => a.every((x, k) => Math.abs(x - b[k]) < 1e-6); let around = true, along = true; for (let r = 0; r < m; r++) around &&= same(path[r * n], path[r * n + n - 1]); for (let c = 0; c < n; c++) along &&= same(path[c], path[(m - 1) * n + c]);
-  const rows = []; for (let r = 0; r < m; r++) rows.push(easedLine(path.slice(r * n, r * n + n), steps, around)); const columns = rows[0].map((_, c) => easedLine(rows.map(row => row[c]), steps, along)), stride = [1, (steps + 1) >> 1, steps][level], keep = count => Array.from({ length: count }, (_, k) => k).filter(k => k % steps % stride === 0), over = keep(columns.length), P = [];
-  const up = keep(columns[0].length); for (const r of up) for (const c of over) P.push(columns[c][r]); const R = up.length, C = over.length, N = [], T = [], S = [], less = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], size = v => Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
-  const way = (from, step, k, many, closed) => { const get = i => P[from + step * i]; if (k > 0 && k < many - 1) return less(get(k + 1), get(k - 1)); if (closed) return less(get(1), get(many - 2)); const [x, y, z] = k === 0 ? [0, 1, 2] : [many - 1, many - 2, many - 3], a = get(x), b = get(y), c = get(z), d = many > 2 ? [4 * b[0] - 3 * a[0] - c[0], 4 * b[1] - 3 * a[1] - c[1], 4 * b[2] - 3 * a[2] - c[2]] : less(b, a); return k === 0 ? d : d.map(v => -v) };
-  let laid = null; if (p.points) { const lines = rows.map((_, r) => easedLine(p.points.slice(r * n, r * n + n), steps, around, path.slice(r * n, r * n + n))), all = columns.map((_, c) => easedLine(lines.map(l => l[c]), steps, along, rows.map(row => row[c]))); laid = up.flatMap(r => over.map(c => all[c][r])) } // its place in the picture bends as the net does
+  const m = path.length / n, steps = p.flat ? 1 : Math.max(1, Math.min(8, rounded(p.steps ?? 4))), same = (a, b) => Math.abs(a[0] - b[0]) < 1e-6 && Math.abs(a[1] - b[1]) < 1e-6 && Math.abs(a[2] - b[2]) < 1e-6; let around = true, along = true; for (let r = 0; r < m && around; r++) around &&= same(path[r * n], path[r * n + n - 1]); for (let c = 0; c < n && along; c++) along &&= same(path[c], path[(m - 1) * n + c]);
+  let P = [], laid = null, R = m, C = n;
+  if (steps === 1) { P = path; laid = p.points ?? null } // straight from point to point: the net as it is
+  else {
+    const rows = []; for (let r = 0; r < m; r++) rows.push(easedLine(path.slice(r * n, r * n + n), steps, around)); const columns = rows[0].map((_, c) => easedLine(rows.map(row => row[c]), steps, along)), stride = [1, (steps + 1) >> 1, steps][level], keep = count => Array.from({ length: count }, (_, k) => k).filter(k => k % steps % stride === 0), over = keep(columns.length);
+    const up = keep(columns[0].length); for (const r of up) for (const c of over) P.push(columns[c][r]); R = up.length; C = over.length;
+    if (p.points) { const lines = rows.map((_, r) => easedLine(p.points.slice(r * n, r * n + n), steps, around, path.slice(r * n, r * n + n))), all = columns.map((_, c) => easedLine(lines.map(l => l[c]), steps, along, rows.map(row => row[c]))); laid = up.flatMap(r => over.map(c => all[c][r])) } // its place in the picture bends as the net does
+  }
+  const N = new Array(R * C), T = new Array(R * C), S = new Array(R * C), size = v => Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]), less = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+  const way = (from, step, k, many, closed) => { if (k > 0 && k < many - 1) return less(P[from + step * (k + 1)], P[from + step * (k - 1)]); if (closed) return less(P[from + step], P[from + step * (many - 2)]); const e = k === 0 ? 1 : -1, a = P[from + step * k], b = P[from + step * (k + e)]; if (many <= 2) return k === 0 ? less(b, a) : less(a, b); const c = P[from + step * (k + 2 * e)]; return [e * (4 * b[0] - 3 * a[0] - c[0]), e * (4 * b[1] - 3 * a[1] - c[1]), e * (4 * b[2] - 3 * a[2] - c[2])] };
   const whole = cross(less(P[R * C - 1], P[0]), less(P[(R - 1) * C], P[C - 1]));
   for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
     let t = way(r * C, 1, c, C, around), s = way(c, C, r, R, along); if (size(t) < 1e-9) t = way((r < R - 1 ? r + 1 : r - 1) * C, 1, c, C, around); if (size(s) < 1e-9) s = way(c < C - 1 ? c + 1 : c - 1, C, r, R, along);
-    let v = cross(t, s); if (size(v) < 1e-14) v = size(whole) > 1e-14 ? whole : [0, 0, 1]; const l = size(v); N.push([v[0] / l, v[1] / l, v[2] / l]); T.push(t); S.push(s);
+    let v = cross(t, s), l = size(v); if (l < 1e-14) { v = size(whole) > 1e-14 ? whole : [0, 0, 1]; l = size(v) } const k = r * C + c; N[k] = [v[0] / l, v[1] / l, v[2] / l]; T[k] = t; S[k] = s;
   }
   for (const [from, step, many] of [[0, 1, C], [(R - 1) * C, 1, C], [0, C, R], [C - 1, C, R]]) { // a rim drawn together in one point looks one way
-    let one = true; const v = [0, 0, 0]; for (let j = 0; j < many; j++) { const k = from + step * j; if (!(size(less(P[k], P[from])) < 1e-9)) one = false; for (let i = 0; i < 3; i++) v[i] += N[k][i] } const l = size(v); if (one && l > 1e-9) for (let j = 0; j < many; j++) N[from + step * j] = [v[0] / l, v[1] / l, v[2] / l];
+    let one = true; for (let j = 1; one && j < many; j++) { const a = P[from + step * j], b = P[from]; one = Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) < 1e-9 } if (!one) continue;
+    const v = [0, 0, 0]; for (let j = 0; j < many; j++) for (let i = 0; i < 3; i++) v[i] += N[from + step * j][i]; const l = size(v); if (l > 1e-9) for (let j = 0; j < many; j++) N[from + step * j] = [v[0] / l, v[1] / l, v[2] / l];
   }
   return { R, C, around, along, P, N, T, S, laid };
 }

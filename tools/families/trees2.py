@@ -1,13 +1,14 @@
 """Palms: ringed trunks that lean or stand as columns, and long leaves that arch, each in three lengths."""
 from tree_kit import *
+from crown_kit import aimed, arched, boughs
 
 
-def palm(*, stems="1", trunk, foot=1.35, belly=0, pieces=10, rings=0.16, relief=1.05, slim=0.75, shaft=None, many="24", first=80, last=-38, sag=(16, 16), reach=0.90, fan=None, bark="bark"):
+def palm(*, stems="1", trunk, foot=1.35, belly=0, pieces=10, rings=0.16, relief=1.05, slim=0.75, shaft=None, many="24", first=80, last=-38, sag=(16, 16), reach=0.90, fan=None, bark="bark", leaf_="frond", fold=(26, 26)):
     """Gives (let, parts). The recipe has h, w, lean and leaf. `trunk`: radius (a formula); `foot`, `slim`, `belly`: how wide it is below, above and at the
     middle beside that; `rings`: metres from one leaf scar to the next; `shaft`: length of the smooth green sleeve under the leaves; `many`: leaves on a
     stem; `first`, `last`: the elevation of the youngest and of the oldest leaf; `sag`: how much each length bows under the one before, new and old; `reach`: how far a leaf
     gets from the trunk, as a share of its length;
-    `fan`: a test of the leaf shaped as a hand."""
+    `fan`: a test of the leaf shaped as a hand; `leaf_`: the picture of a feather leaf; `fold`: how far its halves hang from the rib, and how much more towards its tip (degrees)."""
     sh = shaft or "0"
     hand = lambda as_fan, as_feather: f"({fan} ? {as_fan} : {as_feather})" if fan else as_feather  # a hand reaches farther than a feather and hangs lower
     let = dict(cr="w / 2", stems_=stems, spread_="stems_ > 1 ? cr * 0.30 : 0", lf=f"min((cr - spread_) / {hand('1.06', str(reach))}, 0.85 * h)", ls=sh, yt=f"h - {hand('0.80', '0.66')} * lf", off="tan(lean) * yt", r0=trunk, nf=many, eo=f"lerp(15, {last}, {hand('clamp(yt / lf - 0.9, 0, 1)', 'pow(min(1, yt / lf), 3)')})", a0="360 * rand(3)", np_=f"stems_ > 1 ? 4 : {pieces}", nr=f"clamp(round((yt - ls) / {rings}), 3, floor(64 / stems_))")
@@ -29,10 +30,14 @@ def palm(*, stems="1", trunk, foot=1.35, belly=0, pieces=10, rings=0.16, relief=
     at = lambda n: [f"{foots[0]} + sk * lk / 3 * ({reach[0](n)})", f"{foots[1]} + lk / 3 * ({reach[1](n)})", f"{foots[2]} + ck * lk / 3 * ({reach[0](n)})"]
     index = {"c": "floor(i / nf)", "k": "i % nf", **leaf}
     feather = f"!({fan})" if fan else None
-    for side, levels in ((1, ALL), (-1, MID)):
-        parts += [leaves(f"frond_{'abc'[n]}", "leaf", "lk / 3 * 1.03", "lk * 0.32", "stems_ * nf", index, at(n), "ak", f"e{n}", f"{side * 32} + 16 * (rand(k * 5 + 65) - 0.5)", levels, feather) for n in range(3)]
-    parts.append({**leaves("clump", "leaf", "lk * 0.40", "lk * 0.22", "stems_ * nf <= 40 ? stems_ * nf : 0", index, at(2), "ak", "e2 - 2", "14 * (rand(k * 5 + 65) - 0.5)", MID, feather), "picture": "plume"})  # it carries the leaf on to a point; a clump of many stems does without
-    parts.append(tube("0.0055 * lf", [at(0), at(1), at(2)], [0, 0, 0], "leaf", NEAR, let=index, count="stems_ * nf", when=feather))
+    # four ages of leaf, from the one that stands to the one that hangs: each a net that bows as far as its age asks for
+    for n in range(4):
+        old = (n + 0.5) / 4
+        own = {**index, "c": "i % stems_", "k": f"min(nf - 1, ceil(nf / 4) * {n} + floor(i / stems_))"}
+        pose, turn = aimed("ak", "e0 + 4", "26 * (rand(k * 5 + 65) - 0.5)")
+        for levels, rows in ((NEAR, 10), ((1, 1), 6), (FAR, 3)):
+            net = arched(8 + 2.5 * (sag[0] + (sag[1] - sag[0]) * old), rows=rows, wide=0.33, fold=fold[0] + 10 * old, flop=fold[1])
+            parts.append(boughs(leaf_, "leaf", "lk * 1.04", "stems_ * ceil(nf / 4)", {**own, **pose}, foots, turn, levels, net, " && ".join(x for x in (f"ceil(nf / 4) * {n} + floor(i / stems_) < nf", feather) if x), across=3))
     if fan:
         parts += [tube("0.008 * lf", [at(0), [f"{foots[0]} + sk * lk * 0.42 * cos(e0)", f"{foots[1]} + lk * 0.42 * sin(e0)", f"{foots[2]} + ck * lk * 0.42 * cos(e0)"]], [0, 0, 0], "leaf", MID, let=index, count="stems_ * nf", when=fan)]
         parts += [leaves("fan", "leaf", "lk * 0.78", "lk * 0.78", "stems_ * nf", index, [f"{foots[0]} + sk * lk * 0.34 * cos(e0)", f"{foots[1]} + lk * 0.34 * sin(e0)", f"{foots[2]} + ck * lk * 0.34 * cos(e0)"], f"ak + {side * 8}", f"e0 - {14 + 14 * side} - dr", f"{side * 16}", levels, fan) for side, levels in ((1, ALL), (-1, MID))]

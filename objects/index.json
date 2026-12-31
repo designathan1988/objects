@@ -19951,6 +19951,22 @@
    ]
   },
   {
+   "id": "tree_acacia",
+   "name": {
+    "pt": "Acácia de savana",
+    "en": "Umbrella thorn"
+   },
+   "group": "nature.trees",
+   "place": "ground",
+   "path": "objects/objects/nature/tree_acacia.json",
+   "picture": "objects/pictures/tree_acacia.png",
+   "most": [
+    25000,
+    7000,
+    900
+   ]
+  },
+  {
    "id": "tree_araucaria",
    "name": {
     "pt": "Araucária",
@@ -19967,6 +19983,70 @@
    ]
   },
   {
+   "id": "tree_banyan",
+   "name": {
+    "pt": "Figueira-de-bengala",
+    "en": "Banyan"
+   },
+   "group": "nature.trees",
+   "place": "ground",
+   "path": "objects/objects/nature/tree_banyan.json",
+   "picture": "objects/pictures/tree_banyan.png",
+   "most": [
+    25000,
+    7000,
+    900
+   ]
+  },
+  {
+   "id": "tree_baobab",
+   "name": {
+    "pt": "Baobá",
+    "en": "Baobab"
+   },
+   "group": "nature.trees",
+   "place": "ground",
+   "path": "objects/objects/nature/tree_baobab.json",
+   "picture": "objects/pictures/tree_baobab.png",
+   "most": [
+    25000,
+    7000,
+    900
+   ]
+  },
+  {
+   "id": "tree_beech",
+   "name": {
+    "pt": "Faia",
+    "en": "Beech"
+   },
+   "group": "nature.trees",
+   "place": "ground",
+   "path": "objects/objects/nature/tree_beech.json",
+   "picture": "objects/pictures/tree_beech.png",
+   "most": [
+    25000,
+    7000,
+    900
+   ]
+  },
+  {
+   "id": "tree_birch",
+   "name": {
+    "pt": "Bétula",
+    "en": "Birch"
+   },
+   "group": "nature.trees",
+   "place": "ground",
+   "path": "objects/objects/nature/tree_birch.json",
+   "picture": "objects/pictures/tree_birch.png",
+   "most": [
+    25000,
+    7000,
+    900
+   ]
+  },
+  {
    "id": "tree_broadleaf",
    "name": {
     "pt": "Árvore de copa larga",
@@ -19976,6 +20056,22 @@
    "place": "ground",
    "path": "objects/objects/nature/tree_broadleaf.json",
    "picture": "objects/pictures/tree_broadleaf.png",
+   "most": [
+    25000,
+    7000,
+    900
+   ]
+  },
+  {
+   "id": "tree_cherry",
+   "name": {
+    "pt": "Cerejeira",
+    "en": "Cherry tree"
+   },
+   "group": "nature.trees",
+   "place": "ground",
+   "path": "objects/objects/nature/tree_cherry.json",
+   "picture": "objects/pictures/tree_cherry.png",
    "most": [
     25000,
     7000,
@@ -20008,6 +20104,22 @@
    "place": "ground",
    "path": "objects/objects/nature/tree_cypress.json",
    "picture": "objects/pictures/tree_cypress.png",
+   "most": [
+    25000,
+    7000,
+    900
+   ]
+  },
+  {
+   "id": "tree_date_palm",
+   "name": {
+    "pt": "Tamareira",
+    "en": "Date palm"
+   },
+   "group": "nature.trees",
+   "place": "ground",
+   "path": "objects/objects/nature/tree_date_palm.json",
+   "picture": "objects/pictures/tree_date_palm.png",
    "most": [
     25000,
     7000,
@@ -20095,6 +20207,22 @@
    ]
   },
   {
+   "id": "tree_ginkgo",
+   "name": {
+    "pt": "Ginkgo",
+    "en": "Ginkgo"
+   },
+   "group": "nature.trees",
+   "place": "ground",
+   "path": "objects/objects/nature/tree_ginkgo.json",
+   "picture": "objects/pictures/tree_ginkgo.png",
+   "most": [
+    25000,
+    7000,
+    900
+   ]
+  },
+  {
    "id": "tree_ipe_pink",
    "name": {
     "pt": "Ipê-roxo",
@@ -20143,6 +20271,22 @@
    ]
   },
   {
+   "id": "tree_joshua",
+   "name": {
+    "pt": "Iúca do deserto",
+    "en": "Joshua tree"
+   },
+   "group": "nature.trees",
+   "place": "ground",
+   "path": "objects/objects/nature/tree_joshua.json",
+   "picture": "objects/pictures/tree_joshua.png",
+   "most": [
+    25000,
+    7000,
+    900
+   ]
+  },
+  {
    "id": "tree_log",
    "name": {
     "pt": "Tronco caído",
@@ -20175,6 +20319,38 @@
    ]
   },
   {
+   "id": "tree_mangrove",
+   "name": {
+    "pt": "Mangue",
+    "en": "Mangrove"
+   },
+   "group": "nature.trees",
+   "place": "ground",
+   "path": "objects/objects/nature/tree_mangrove.json",
+   "picture": "objects/pictures/tree_mangrove.png",
+   "most": [
+    25000,
+    7000,
+    900
+   ]
+  },
+  {
+   "id": "tree_maple",
+   "name": {
+    "pt": "Bordo",
+    "en": "Maple"
+   },
+   "group": "nature.trees",
+   "place": "ground",
+   "path": "objects/objects/nature/tree_maple.json",
+   "picture": "objects/pictures/tree_maple.png",
+   "most": [
+    25000,
+    7000,
+    900
+   ]
+  },
+  {
    "id": "tree_oak",
    "name": {
     "pt": "Carvalho",
@@ -20184,6 +20360,22 @@
    "place": "ground",
    "path": "objects/objects/nature/tree_oak.json",
    "picture": "objects/pictures/tree_oak.png",
+   "most": [
+    25000,
+    7000,
+    900
+   ]
+  },
+  {
+   "id": "tree_olive",
+   "name": {
+    "pt": "Oliveira",
+    "en": "Olive tree"
+   },
+   "group": "nature.trees",
+   "place": "ground",
+   "path": "objects/objects/nature/tree_olive.json",
+   "picture": "objects/pictures/tree_olive.png",
    "most": [
     25000,
     7000,
@@ -20239,6 +20431,22 @@
    ]
   },
   {
+   "id": "tree_poplar",
+   "name": {
+    "pt": "Álamo",
+    "en": "Lombardy poplar"
+   },
+   "group": "nature.trees",
+   "place": "ground",
+   "path": "objects/objects/nature/tree_poplar.json",
+   "picture": "objects/pictures/tree_poplar.png",
+   "most": [
+    25000,
+    7000,
+    900
+   ]
+  },
+  {
    "id": "tree_quaresmeira",
    "name": {
     "pt": "Quaresmeira",
@@ -20248,6 +20456,22 @@
    "place": "ground",
    "path": "objects/objects/nature/tree_quaresmeira.json",
    "picture": "objects/pictures/tree_quaresmeira.png",
+   "most": [
+    25000,
+    7000,
+    900
+   ]
+  },
+  {
+   "id": "tree_redwood",
+   "name": {
+    "pt": "Sequoia",
+    "en": "Giant redwood"
+   },
+   "group": "nature.trees",
+   "place": "ground",
+   "path": "objects/objects/nature/tree_redwood.json",
+   "picture": "objects/pictures/tree_redwood.png",
    "most": [
     25000,
     7000,
@@ -20280,6 +20504,38 @@
    "place": "ground",
    "path": "objects/objects/nature/tree_sibipiruna.json",
    "picture": "objects/pictures/tree_sibipiruna.png",
+   "most": [
+    25000,
+    7000,
+    900
+   ]
+  },
+  {
+   "id": "tree_spruce",
+   "name": {
+    "pt": "Abeto, com ou sem neve",
+    "en": "Spruce"
+   },
+   "group": "nature.trees",
+   "place": "ground",
+   "path": "objects/objects/nature/tree_spruce.json",
+   "picture": "objects/pictures/tree_spruce.png",
+   "most": [
+    25000,
+    7000,
+    900
+   ]
+  },
+  {
+   "id": "tree_stone_pine",
+   "name": {
+    "pt": "Pinheiro-manso",
+    "en": "Stone pine"
+   },
+   "group": "nature.trees",
+   "place": "ground",
+   "path": "objects/objects/nature/tree_stone_pine.json",
+   "picture": "objects/pictures/tree_stone_pine.png",
    "most": [
     25000,
     7000,

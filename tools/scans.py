@@ -7,10 +7,12 @@ One line of tools/scans.json:  "scan_ashlar": {"asset": "sandstone_blocks_05", "
   turn       true: a quarter turn, for grain that must run along u
   even       0 to 1: how much its large light and dark places are taken out
   crop       [left, top, side] in shares: only this square of it
+  from       "ambientcg": from https://ambientcg.com/a/<asset> instead; `metres` says how much it shows
+  birch      true: white paper bark, on which the pores and tears of the scan stay black, with the black scars of old boughs
   joints     [wide, high]: false joints scratched into plaster, in running bond
   materials  [name, finish, colour or null for the scan's own, roughness, family, [pt, en], more]
 Nothing old or dirty is painted into a picture: that is the shader's work, from what the mesh knows of itself. `own` is the mean colour of the picture: the shader divides by it where a player wants another colour."""
-import json, os, subprocess, sys
+import io, json, os, subprocess, sys, zipfile
 import numpy as np
 from PIL import Image, ImageFile
 from scipy import ndimage as nd
@@ -29,11 +31,18 @@ def get(url):
     return subprocess.run(["curl", "-sS", "-f", "-L", "-m", "60", "-A", "texture-import/1.0", url], capture_output=True, check=True).stdout
 
 
-def scan(asset, res="1k"):
-    """Its three pictures, and how many metres it shows."""
+def scan(asset, res="1k", metres=None):
+    """Its three pictures, and how many metres it shows. `metres`: it lies at ambientCG, which does not tell its size."""
     folder = os.path.join(KEPT, asset)
     os.makedirs(folder, exist_ok=True)
     note = os.path.join(folder, "info.json")
+    if metres and not os.path.exists(note):
+        pack = zipfile.ZipFile(io.BytesIO(get(f"https://ambientcg.com/get?file={asset}_1K-JPG.zip")))
+        one = lambda end: pack.read(next(n for n in pack.namelist() if n.endswith(f"_{end}.jpg")))
+        grey = lambda end: np.asarray(Image.open(io.BytesIO(one(end))).convert("L"))
+        open(os.path.join(folder, "colour.jpg"), "wb").write(one("Color")), open(os.path.join(folder, "normal.jpg"), "wb").write(one("NormalGL"))
+        Image.fromarray(np.dstack([grey("AmbientOcclusion"), grey("Roughness"), 0 * grey("Roughness")])).save(os.path.join(folder, "arm.jpg"), quality=95)
+        json.dump(dict(metres=metres, holder="ambientCG.com"), open(note, "w"))
     if not os.path.exists(note):
         info, files = (json.loads(get(f"https://api.polyhaven.com/{k}/{asset}")) for k in ("info", "files"))
         for kind, name in (("Diffuse", "colour"), ("nor_gl", "normal"), ("arm", "arm")):
@@ -60,7 +69,7 @@ def bed_joints(arm, normal, least):
 
 
 def make(name, line):
-    c, n, arm, info = scan(line["asset"])
+    c, n, arm, info = scan(line["asset"], metres=line.get("metres"))
     if line.get("turn"):  # x of the normal becomes y
         c, arm, n = np.rot90(c), np.rot90(arm), np.rot90(n)
         n = np.dstack([-n[..., 1], n[..., 0], n[..., 2]])
@@ -70,6 +79,18 @@ def make(name, line):
         c, n, arm, metres = c[y0:y0 + side, x0:x0 + side], n[y0:y0 + side, x0:x0 + side], arm[y0:y0 + side, x0:x0 + side], metres * line["crop"][2]
     if line.get("even"):
         c = c * np.dstack([(c[..., k].mean() / nd.gaussian_filter(c[..., k], c.shape[0] / 8, mode="wrap")) ** line["even"] for k in range(3)])
+    if line.get("birch"):
+        g = c.mean(-1)
+        g = g / nd.gaussian_filter(g, 40, mode="wrap")
+        deep = np.clip(1.25 * soft(0.80 - g, 0.0, 0.34) + soft(0.72 - arm[..., 0], 0, 0.3), 0, 1)  # its pores and tears
+        chance, scars = np.random.default_rng(8), np.zeros_like(g)
+        y, x = np.mgrid[0:g.shape[0], 0:g.shape[1]] / g.shape[0]
+        for k in range(9):  # the black brows over old boughs: broad across the trunk (v), low along it (u)
+            u0, v0, a, b = chance.random(), chance.random(), chance.uniform(0.012, 0.030), chance.uniform(0.05, 0.11)
+            du, dv = (x - u0 + 0.5) % 1 - 0.5, (y - v0 + 0.5) % 1 - 0.5
+            scars = np.maximum(scars, 1 - soft(np.hypot((du + 1.6 * dv * dv / b) / a, dv / b) + 0.5 * (g - 1), 0.55, 1.1))
+        dark = np.clip(np.maximum(deep, scars), 0, 1)[..., None]
+        c = lin(np.array([0.875, 0.855, 0.82])) * (0.80 + 0.20 * np.clip(g, 0.4, 1.6))[..., None] * (1 - dark) + lin(np.array([0.17, 0.15, 0.14])) * dark
     if line.get("joints"):
         size = c.shape[0]
         nx, ny = max(1, round(metres / line["joints"][0])), 2 * max(1, round(metres / line["joints"][1] / 2))

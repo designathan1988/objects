@@ -1,4 +1,4 @@
-"""Single leaves, petals and flowers cut out of photographs (Poly Haven, CC0; tools/fetch_plants.py), without their colour: what make_leaves.py and make_plants.py set together into their pictures.
+"""Single leaves, twigs, petals and flowers cut out of photographs (Poly Haven and ambientCG, CC0; tools/fetch_plants.py), without their colour: what make_leaves.py and make_plants.py set together into their pictures.
 `one(kind, chance)` gives a leaf standing on its foot: its light (1 is the mean) and its cover."""
 import glob, os
 import numpy as np
@@ -8,7 +8,7 @@ from scipy import ndimage as nd
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEPT = os.path.join(ROOT, "sheets", "work", "scans")
 G2 = "grass_medium_02"
-PE, SE, S1, S2, S4, AN, CA, PA, GA, UR, EM = "periwinkle_plant", "searsia_lucida", "shrub_01", "shrub_02", "shrub_04", "anthurium_botany_01", "calathea_orbifolia_01", "pachira_aquatica_01", "flower_gazania", "flower_ursinia", "flower_empodium"
+PE, SE, S1, S2, S4, AN, CA, PA, GA, UR, EM, L10, L14, L19, L23, FIR, PINE = "periwinkle_plant", "searsia_lucida", "shrub_01", "shrub_02", "shrub_04", "anthurium_botany_01", "calathea_orbifolia_01", "pachira_aquatica_01", "flower_gazania", "flower_ursinia", "flower_empodium", "leafset010", "leafset014", "leafset019", "leafset023", "fir_tree_01", "pine_tree_01"
 # where they lie in the pictures (shares: x0, y0, x1, y1) and how far each is turned to stand on its foot (degrees, anticlockwise)
 PIECES = {
     "ovate": [(PE, .31, .78, .62, .98, 62), (PE, .61, .78, .89, .98, 58), (S1, .205, .40, .475, .75, -14), (S1, .71, .435, .925, .735, 12)],
@@ -22,8 +22,16 @@ PIECES = {
     "blade": [(G2, .01, .02, .13, .97, 0), (G2, .13, .15, .30, .98, 0), (G2, .62, .15, .80, .90, 0), (G2, .86, .02, .99, 1.0, 0)],
     "five": [(PE, .28, .24, .53, .49, 0), (PE, .785, .59, .965, .775, 0)],
     "ray": [(GA, .015, .655, .34, .985, 0), (UR, .47, .225, .78, .485, 0)],
+    "maple": [(L10, .56, .03, .91, .47, 0), (L10, .055, .03, .48, .475, 12), (L10, .59, .485, .912, .985, 5), (L10, .06, .485, .45, .995, 2)],
+    "serrate": [(L14, .378, .015, .63, .475, 0), (L14, .72, .035, .95, .47, 0), (L14, .045, .04, .27, .512, 0), (L14, .395, .515, .645, .975, 0), (L14, .712, .52, .945, .975, 0), (L14, .05, .53, .31, .97, 0)],
+    "heart": [(L23, .515, .01, .999, .33, 90), (L23, .015, .02, .48, .30, 90), (L23, .025, .35, .485, .655, 90), (L23, .505, .36, .999, .65, 90), (L23, .005, .68, .495, .985, 90), (L23, .545, .69, .985, .975, 90)],
+    "cedar": [(L19, .275, .05, .72, .28, -90), (L19, .065, .30, .91, .62, -90), (L19, .03, .63, .94, .985, -90)],
+    "fir": [(FIR, .649, .037, .94, .372, 0), (FIR, .209, .044, .432, .314, 0), (FIR, .303, .40, .64, .775, 0), (FIR, .632, .449, .96, .833, 0)],
+    "firtip": [(FIR, .536, .096, .592, .231, 0)],
+    "pinetwig": [(PINE, .03, .035, .245, .445, 0), (PINE, .648, .339, .939, .521, 80)],
     "six": [(EM, .57, .51, .755, .70, 0), (EM, .57, .745, .75, .94, 0)],
 }
+NEEDLED = {"cedar", "fir", "firtip", "pinetwig", "palmate"}  # too fine to be opened: what touches the largest body belongs to it
 WHOLE = {"five", "ray", "six"}  # flowers: seen from the front, their middle is their place
 kept = {}
 
@@ -38,13 +46,14 @@ def piece(kind, k):
     h, w = a.shape
     cut = np.s_[int(y0 * h):int(y1 * h), int(x0 * w):int(x1 * w)]
     light, a = (np.where(c[cut] <= 0.04045, c[cut] / 12.92, ((c[cut] + 0.055) / 1.055) ** 2.4) @ np.float32([0.25, 0.6, 0.15])), a[cut]
-    body = nd.binary_opening(a > 0.4, iterations=1 if kind in ("petal", "small", "palmate", "blade") else 7 if kind == "lance" else 3)  # stalks of the neighbours and threads of the scan fall away
-    mark, n = nd.label(nd.binary_dilation(body, iterations=9) if kind == "palmate" else body)
+    body = a > 0.4 if kind in NEEDLED - {"palmate"} else nd.binary_opening(a > 0.4, iterations=1 if kind in ("petal", "small", "palmate", "blade", "maple", "serrate", "heart") else 7 if kind == "lance" else 3)  # stalks of the neighbours and threads of the scan fall away
+    mark, n = nd.label(nd.binary_dilation(body, iterations=9 if kind == "palmate" else 4) if kind in NEEDLED else body)
     if n > 1:
         size = nd.sum(body, mark, range(1, n + 1))
         body = body & (mark == 1 + int(np.argmax(size)))
     a = np.where(nd.binary_dilation(body, iterations=2), a, 0)
-    a = np.minimum(a, nd.minimum_filter(a, 3))
+    if kind not in NEEDLED or kind == "palmate":
+        a = np.minimum(a, nd.minimum_filter(a, 3))
     mean = light[a > 0.5].mean()
     light = np.clip(light / mean, 0, 3)
     near = nd.distance_transform_edt(a < 0.5, return_distances=False, return_indices=True)
@@ -79,6 +88,12 @@ def one(kind, chance, high, wide, turn, bend=0.0, which=None):
         return None
     cut = np.s_[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
     return out[0][cut], np.clip(out[1][cut], 0, 1), (side // 2 - xs.min(), side // 2 - ys.min())
+
+
+def slim(kind, which):
+    """How wide it is for its height."""
+    light, _ = piece(kind, which)
+    return light.shape[1] / light.shape[0]
 
 
 def sheet(path):
