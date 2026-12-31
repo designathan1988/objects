@@ -5,7 +5,7 @@
  "place": "surface",
  "source": "Market sizes: table sculptures of 20 to 50 cm and floor sculptures of 80 cm to 1.60 m, base 3 to 5 cm high, bronze of 6 to 12 mm, solid marble",
  "box": ["w", "h", "form == 1 ? w : form == 2 ? max(d, er * 0.82) : form == 3 ? max(d, bs_ * 0.79) : d"],
- "over": 0.03,
+ "over": 0.06,
  "loose": true,
  "params": [
   {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.1, "max": 1.2, "step": 0.001, "default": 0.26, "handle": {"axis": "x", "still": "middle"}},

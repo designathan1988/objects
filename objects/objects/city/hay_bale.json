@@ -5,7 +5,7 @@
  "place": "ground",
  "source": "Market sizes: roll 1.20 to 1.60 m in diameter by 1.20 m and 250 to 400 kg; small bale of 90 x 46 x 36 cm with 12 to 15 kg and two strings; haystack around a pole of 3 to 5 m",
  "box": ["wx", "hx", "dx_"],
- "over": 0.55,
+ "over": "max(0.7, 0.18 * wx)",
  "loose": true,
  "params": [
   {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1, "max": 8, "step": 0.001, "default": 3, "handle": {"axis": "x", "still": "middle"}},

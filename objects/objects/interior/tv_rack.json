@@ -6,7 +6,7 @@
  "source": "Market sizes: 1.20 to 2.40 m wide, 35 to 45 cm deep, 40 to 60 cm high, niche of 45 to 60 cm for equipment; screen up to the width of the TV stand",
  "box": ["w", "tall", "d"],
  "clear": {"front": 0.6},
- "over": "set_ ? 0.035 : 0.44",
+ "over": "set_ ? 0.035 : 0.455",
  "params": [
   {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 1.05, "max": 3.2, "step": 0.001, "default": 1.8, "handle": {"axis": "x", "still": "middle"}},
   {"id": "d", "name": {"pt": "Profundidade", "en": "Depth"}, "type": "length", "unit": "m", "min": 0.34, "max": 0.5, "step": 0.001, "default": 0.42, "handle": {"axis": "z", "still": "middle"}},

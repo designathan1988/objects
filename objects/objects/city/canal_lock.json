@@ -8,7 +8,7 @@
  "cut": {"w": "w", "d": "d"},
  "below": "deep + 0.4",
  "fixed": "y",
- "over": 1.7,
+ "over": 1.72,
  "loose": true,
  "params": [
   {"id": "w", "name": {"pt": "Comprimento", "en": "Length"}, "type": "length", "unit": "m", "min": 12, "max": 80, "step": 0.001, "default": 26, "handle": {"axis": "x", "still": "middle"}},

@@ -4,7 +4,7 @@
  "group": "interior.period",
  "place": "wall",
  "source": "Usual sizes: bracket 25 to 45 cm from the wall, basket of 14 to 22 cm across, stick of 4 to 6 cm and 50 to 90 cm long wound with cloth in pitch",
- "box": ["w", "ht", "d"],
+ "box": ["w", "ht", "dd_"],
  "against": "inside",
  "mount": 1.5,
  "fixed": "x",
@@ -18,21 +18,22 @@
   {"id": "iron", "name": {"pt": "Ferro", "en": "Iron"}, "type": "material", "kinds": ["metal", "paint"], "default": "iron_forged"}
  ],
  "let": [
-  {"id": "w", "is": "form == 0 ? 0.24 : size * 1.25 + 0.02"},
+  {"id": "dd_", "is": "form == 0 ? d : max(d, size * 1.25 + 0.03)"},
+  {"id": "w", "is": "form == 0 ? (lit ? 0.24 : 0.125) : size * 1.25 + 0.02"},
   {"id": "hb_", "is": "size * 0.75"},
   {"id": "ya", "is": "form == 0 ? 0.262 : form == 1 ? 0.205 : 0.345"},
-  {"id": "ht", "is": "form == 0 ? h : ya + hb_ + (lit ? 0.26 : 0.03)"},
+  {"id": "ht", "is": "form == 0 ? (lit ? h : h - 0.262) : ya + hb_ + (lit ? 0.26 : 0.06)"},
   {"id": "zr_", "is": "form == 0 ? 0.044 : size * 0.40"},
-  {"id": "zc", "is": "d / 2 - size * 0.62 - 0.01"}
+  {"id": "zc", "is": "dd_ / 2 - (form == 0 ? (lit ? 0.13 : 0.06) : size * 0.62 + 0.01)"}
  ],
  "parts": [
-  {"shape": "prism", "size": [0.01], "points": [[-0.04, 0, 0.02], [0.04, 0, 0.02], [0.04, 0.26, 0.02], [0, 0.31, 0.01], [-0.04, 0.26, 0.02]], "at": [0, "ya - 0.20", "-d / 2 + 0.005"], "round": 0.002, "material": "iron", "levels": [0, 2]},
-  {"shape": "ball", "size": [0.011], "at": [0, "ya - 0.165 + 0.235 * i", "-d / 2 + 0.011"], "count": 2, "material": "iron", "levels": [0, 0]},
-  {"shape": "tube", "path": [[0, "ya", "-d / 2 + 0.01"], [0, "ya", "zc - zr_"]], "at": [0, 0, 0], "radius": 0.009, "section": "square", "material": "iron", "levels": [0, 1]},
-  {"shape": "tube", "path": [[0, "ya - 0.15", "-d / 2 + 0.012"], [0, "ya - 0.12", "-d / 2 + 0.10"], [0, "ya - 0.012", "zc - zr_ - 0.004"]], "at": [0, 0, 0], "radius": 0.007, "bend": 0.06, "material": "iron", "levels": [0, 1]},
+  {"shape": "prism", "size": [0.01], "points": [[-0.04, 0, 0.02], [0.04, 0, 0.02], [0.04, 0.26, 0.02], [0, 0.31, 0.01], [-0.04, 0.26, 0.02]], "at": [0, "ya - 0.20", "-dd_ / 2 + 0.005"], "round": 0.002, "material": "iron", "levels": [0, 2]},
+  {"shape": "ball", "size": [0.011], "at": [0, "ya - 0.165 + 0.235 * i", "-dd_ / 2 + 0.011"], "count": 2, "material": "iron", "levels": [0, 0]},
+  {"shape": "tube", "path": [[0, "ya", "-dd_ / 2 + 0.01"], [0, "ya", "zc - zr_"]], "at": [0, 0, 0], "radius": 0.009, "section": "square", "material": "iron", "levels": [0, 1]},
+  {"shape": "tube", "path": [[0, "ya - 0.15", "-dd_ / 2 + 0.012"], [0, "ya - 0.12", "-dd_ / 2 + 0.10"], [0, "ya - 0.012", "zc - zr_ - 0.004"]], "at": [0, 0, 0], "radius": 0.007, "bend": 0.06, "material": "iron", "levels": [0, 1]},
   {"shape": "lathe", "points": [[0.034, 0], [0.042, 0.004], [0.042, 0.02], [0.034, 0.024], [0.034, 0]], "at": [0, "ya - 0.012", "zc"], "material": "iron", "levels": [0, 1], "when": "form == 0"},
   {"shape": "lathe", "points": [[0, 0], [0.022, 0.0], [0.036, 0.025], [0.04, 0.05], [0.034, 0.05], [0.028, 0.024], [0, 0.012]], "at": [0, "ya - 0.26", "zc"], "material": "iron", "levels": [0, 1], "when": "form == 0"},
-  {"shape": "tube", "path": [[0, "ya - 0.24", "zc - 0.03"], [0, "ya - 0.24", "-d / 2 + 0.05"], [0, "ya - 0.13", "-d / 2 + 0.012"]], "at": [0, 0, 0], "radius": 0.006, "section": "square", "material": "iron", "levels": [0, 0], "when": "form == 0"},
+  {"shape": "tube", "path": [[0, "ya - 0.24", "zc - 0.03"], [0, "ya - 0.24", "-dd_ / 2 + 0.05"], [0, "ya - 0.13", "-dd_ / 2 + 0.012"]], "at": [0, 0, 0], "radius": 0.006, "section": "square", "material": "iron", "levels": [0, 0], "when": "form == 0"},
   {"shape": "lathe", "points": [[0.02, "ya - 0.245"], [0.024, "ya"], [0.027, "h - 0.40"], [0.0, "h - 0.40"]], "at": [0, 0, "zc"], "material": "oak_smoked", "levels": [0, 1], "when": "form == 0"},
   {"shape": "lathe", "points": [[0.027, "h - 0.43"], [0.042, "h - 0.415"], [0.048, "h - 0.36"], [0.052, "h - 0.30"], [0.046, "h - 0.27"], [0, "h - 0.262"]], "at": [0, 0, "zc"], "material": "charcoal", "levels": [0, 1], "when": "form == 0"},
   {"shape": "tube", "path": [[0.0, 0.007713451316238471, 0.0475], [0.023749999999999997, 0.0112763114494309, 0.04113620667976084], [0.04113620667976083, 0.011817693036146496, 0.023750000000000007], [0.0475, 0.009192533317427736, 2.908536147974964e-18], [0.04113620667976084, 0.004104241719908026, -0.02374999999999999], [0.023749999999999997, -0.002083778132003166, -0.04113620667976084], [5.817072295949928e-18, -0.007713451316238471, -0.0475], [-0.023750000000000007, -0.011276311449430901, -0.04113620667976083], [-0.041136206679760826, -0.011817693036146498, -0.02375000000000002], [-0.0475, -0.009192533317427738, -8.72560844392489e-18], [-0.04113620667976083, -0.004104241719908024, 0.023750000000000007], [-0.02375000000000002, 0.002083778132003159, 0.041136206679760826], [-1.1634144591899856e-17, 0.00771345131623847, 0.0475]], "at": [0, "h - 0.395", "zc"], "radius": 0.005, "around": 5, "material": "rope_sisal", "levels": [0, 0], "when": "form == 0"},
@@ -57,6 +58,6 @@
   {"at": [0, "ht - 0.18", "zc"], "lumens": 420, "kelvin": 1900, "when": "lit"}
  ],
  "facts": [
-  {"id": "reach", "name": {"pt": "Distância da parede", "en": "From the wall"}, "is": "d / 2 + zc", "unit": "m"}
+  {"id": "reach", "name": {"pt": "Distância da parede", "en": "From the wall"}, "is": "dd_ / 2 + zc", "unit": "m"}
  ]
 }

@@ -5,7 +5,7 @@
  "place": "floor",
  "source": "Market sizes: 35 to 50 cm per side or in diameter, 50 to 60 cm high (that of the sofa arm), C-shaped model with 25 cm clear underneath",
  "box": ["w", "h", "deep"],
- "over": "things ? 0.33 : 0.035",
+ "over": "things ? 0.345 : 0.035",
  "loose": true,
  "params": [
   {"id": "form", "name": {"pt": "Modelo", "en": "Model"}, "type": "choice", "default": "round", "options": [{"id": "round", "name": {"pt": "Redonda", "en": "Round"}}, {"id": "drawer", "name": {"pt": "Com gaveta", "en": "With a drawer"}}, {"id": "c", "name": {"pt": "Em C, encaixa no sofá", "en": "C-shaped"}}]},

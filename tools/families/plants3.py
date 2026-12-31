@@ -28,7 +28,7 @@ corn = recipe("crop_corn", "Corn", M + "maize 1.80 to 2.80 m high, rows every 45
      rising("panicle", "leaf_straw", "rows * stalks", along_row("stalks"), ["x_", "h * 0.80", "z_"], "3 + 8 * rand(i * 7 + 35)", "360 * rand(i * 7 + 36)", "0.09 * h", "h * (0.17 + 0.04 * rand(i * 7 + 37))", ALL, when="h > 1.2"),
      straps("blades", "(rows * stalks)", dict(x_="((b_ + 0.5 + 0.3 * (rand(k_ * 7 + 1) - 0.5)) / stalks - 0.5) * (w - ends)", z_="-d / 2 + gap * (a_ + 0.5) + 0.12 * (rand(k_ * 7 + 2) - 0.5)", y_="h * (0.14 + 0.6 * rand(i * 13 + 9))"), "h * 0.036", "min(min(h * 0.33, gap * 0.5), w * 0.4)", "24 + 16 * rand(i * 13 + 10)", "l0 + 86", ["leaf", "leaf_straw"], pick="stage")],
     dict(ROWS, ends="min(0.5, w * 0.45)", bed="gap * 0.32", ridge="0.05", runs="max(1, min(floor(60 / rows), round(w / 0.55)))", stalks="max(1, min(floor(56 / rows), round(min(w, 25 / rows) * (2.2 + 2.2 * dense))))", blades="clamp(floor((560 - rows * (3 * runs + 6 * stalks)) / 3), 0, 100)"),
-    over=0.25, loose=True, facts=FACT + [fact("plants", "Plantas", "Plants", "round(w / 0.25) * rows")])
+    over="0.44 + 0.06 * h", loose=True, facts=FACT + [fact("plants", "Plantas", "Plants", "round(w / 0.25) * rows")])
 
 STALKS = dict(along_row("stalks", 0.5), az_="360 * rand(i * 7 + 41)", ln="(2 + 8 * rand(i * 7 + 42)) * min(1, 1.2 * w / h)", cr_="0.013 + 0.006 * rand(i * 7 + 43)")
 cane = recipe("crop_cane", "Sugar cane", M + "sugar cane 2.00 to 4.00 m high, stalks of 2 to 4 cm with nodes every 10 to 20 cm, rows every 1.00 to 1.50 m, leaves of 1.00 to 1.50 m by 3 to 6 cm", ["w", "h", "d"],
@@ -41,7 +41,7 @@ cane = recipe("crop_cane", "Sugar cane", M + "sugar cane 2.00 to 4.00 m high, st
      # and the leaves that spring from the head of each
      rising("arching", "leaf", "rows * stalks * 2", dict(c_="i % (rows * stalks)", **{k: v.replace("i ", "c_ ") for k, v in STALKS.items()}), ["x_ + h * 0.66 * sin(ln) * sin(az_)", "0.02 + h * 0.66", "z_ + h * 0.66 * sin(ln) * cos(az_)"], "3 + 14 * rand(i * 7 + 61)", "az_ + 90 * floor(i / (rows * stalks)) + 40 * rand(i * 7 + 62)", "min(min(0.5 * h, 0.5 * gap), 0.6 * w)", "h * 0.31", MID)],
     dict(ROWS, ends="min(h * 0.36, w * 0.5)", bed="gap * 0.25", ridge="0.07", runs="max(1, min(floor(34 / rows), round(w / 0.55)))", stalks="max(1, min(floor(40 / rows), round(min(w, 10 / rows) * (3 + 5 * dense))))", rings="rows * stalks > 28 ? 1 : 3"),
-    over="0.24 + 0.12 * h", loose=True, facts=FACT)
+    over="0.26 + 0.21 * h", loose=True, facts=FACT)
 
 ON_ROW = lambda seed: dict(a_="i % rows", x_=f"(rand(i * 11 + {seed}) - 0.5) * (w - min(0.9 * w, max(ends, size_ * 1.25) + 0.4 * size_))", side_=f"2 * rand(i * 11 + {seed + 1}) - 1", z_="-d / 2 + gap * (a_ + 0.5) + side_ * hw", y_=f"max(size_ * 0.34, 0.04 + (h - 0.06 - size_ * 0.2) * (1 - 0.72 * side_ * side_) * (0.8 + 0.2 * rand(i * 11 + {seed + 2})))")
 soy = recipe("crop_soy", "Soya", M + "soybean 60 cm to 1.10 m high, rows every 40 to 60 cm, leaves of three leaflets of 5 to 10 cm, pods of 3 to 6 cm; turns yellow and sheds its leaves when ripe", ["w", "h", "d"],

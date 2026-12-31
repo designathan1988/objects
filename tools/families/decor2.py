@@ -209,7 +209,7 @@ sculpture = recipe("sculpture", "Sculpture", M + "table sculptures of 20 to 50 c
      lathe([[0, 0], ["rs * 0.5", 0.0, "hs * 0.2"], ["rs * 0.96", "hs * 0.28", "hs * 0.4"], ["rs", "hs * 0.55", "hs * 0.4"], ["rs * 0.62", "hs * 0.98", "hs * 0.35"], [0, "hs * 1.02"]], ["w * 0.03 * (rand(i * 3 + 2) - 0.5)", "ys", "w * 0.02 * (rand(i * 3 + 3) - 0.5)"], ["body", "second", "body", "second"], ALL, let=PEBBLE, count="form == 1 ? stones : 0", turn=["5 * (rand(i * 3 + 4) - 0.5)", "360 * rand(i)", "5 * (rand(i * 3 + 5) - 0.5)"]),
      on("form == 2", [prism("min(d * 0.36, 0.09)", [["-er", 0, 0, "er"], ["er", 0, 0, "er"]], [0, "base_ + er - er * 0.02", 0], "body", ALL, holes=[[["ec * 0.8 - er * 0.6", "ec * 0.6", 0, "er * 0.6"], ["ec * 0.8 + er * 0.6", "ec * 0.6", 0, "er * 0.6"]]], round=0.004), ball("er * 0.4", ["ec * 0.8", "base_ + er * 0.785 + ec * 0.6", 0], "second", ALL)]),
      *measured("dove_cast", "bs_", [0, "base_ - bs_ * 0.012", 0], "body", when="form == 3", turn=[0, 90, 0])],
-    dict(base_="clamp(h * 0.09, 0.02, 0.09)", body_="h - base_", bs_=f"min(body_, w / {deep_of('dove_cast')}, d * 1.6 / {wide_of('dove_cast')})", kr="min(w, body_) * 0.065", stones="clamp(round(body_ / w * 2.6), 3, 6)", er="min(w * 0.98, body_) / 2", ec="er * 0.4 - max(0.006, er * 0.06)"), over=0.03, loose=True)
+    dict(base_="clamp(h * 0.09, 0.02, 0.09)", body_="h - base_", bs_=f"min(body_, w / {deep_of('dove_cast')}, d * 1.6 / {wide_of('dove_cast')})", kr="min(w, body_) * 0.065", stones="clamp(round(body_ / w * 2.6), 3, 6)", er="min(w * 0.98, body_) / 2", ec="er * 0.4 - max(0.006, er * 0.06)"), over=0.06, loose=True)
 
 # ------------------------------------------------------------------ fruit bowl
 FR = "0.037"

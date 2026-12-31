@@ -7,7 +7,7 @@
  "box": ["w", "h", "thick_"],
  "against": "inside",
  "mount": "max(0.1, 1.5 - h / 2)",
- "over": 0.1,
+ "over": 0.14,
  "params": [
   {"id": "w", "name": {"pt": "Largura", "en": "Width"}, "type": "length", "unit": "m", "min": 0.6, "max": 4, "step": 0.001, "default": 1.8, "handle": {"axis": "x", "still": "middle"}},
   {"id": "h", "name": {"pt": "Altura", "en": "Height"}, "type": "length", "unit": "m", "min": 0.4, "max": 2.6, "step": 0.001, "default": 1.2, "handle": {"axis": "y", "still": "floor"}},

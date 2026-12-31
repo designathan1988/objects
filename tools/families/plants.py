@@ -180,7 +180,7 @@ wild = recipe("wildflowers", "Wildflowers", M + "wildflowers of 20 cm to 1.00 m,
      [lying(pic, name, "heads", HEAD_AT, ["px + tx", "sh + 0.004", "pz + tz"], "24 + 44 * rand(i * 11 + 53)", "360 * rand(i * 11 + 54)", f"{size} * (0.8 + 0.5 * rand(i * 11 + 55))", MID, when=f"kind_ == {k}") for k, (pic, name, size) in enumerate((("hibiscus", "flower", 0.095), ("daisy", "flower2", 0.085), ("posy", "flower3", 0.1)))],
      cyl(0.013, 0.008, ["px + tx", "sh + 0.003", "pz + tz"], "flower_heart", NEAR, top=0.006, let=HEAD_AT, count="heads", when="kind_ == 1"),
      [lying("posy", name, "round(heads * 0.5)", HEAD_AT, ["px + tx", "sh", "pz + tz"], "50 + 30 * rand(i * 11 + 56)", "360 * rand(i * 11 + 57)", 0.16, FAR, when=f"kind_ == {k}") for k, name in enumerate(("flower", "flower2", "flower3"))]],
-    dict(many="clamp(round(w * d * (14 + 20 * dense)), 8, 70)", heads="round(bloom * clamp(w * d * 52, 12, 58))", slim="min(w, d)", open_="clamp(slim / h * 0.6, 0.2, 1)"), over="0.14 + 0.22 * h", loose=True, facts=[area()])
+    dict(many="clamp(round(w * d * (14 + 20 * dense)), 8, 70)", heads="round(bloom * clamp(w * d * 52, 12, 58))", slim="min(w, d)", open_="clamp(slim / h * 0.6, 0.2, 1)"), over="0.18 + 0.24 * h", loose=True, facts=[area()])
 
 # ------------------------------------------------------------------ grasses
 SEEDS = lambda v, pt="Espigas", en="Seed heads": ratio("seeds", pt, en, v)

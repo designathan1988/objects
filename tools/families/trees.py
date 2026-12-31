@@ -46,7 +46,7 @@ def own_way(made, id):
     return say(made)
 
 
-def species(id, en, source, sizes, leaf, colours, *, season=None, lean=15, dense=0.85, age=0.5, options=(), **shape):
+def species(id, en, source, sizes, leaf, colours, *, season=None, lean=15, dense=0.85, age=0.5, options=(), over=None, **shape):
     """`sizes`: (height, crown, first limb), each (as it comes, least, most). `colours`: leaf, bark and, where it blooms, flower. `season` as it comes:
     "leaf", "bloom" or "bare"; None for a tree that is always in leaf. The rest goes to `limbed`."""
     blooms = len(colours) > 2
@@ -58,7 +58,7 @@ def species(id, en, source, sizes, leaf, colours, *, season=None, lean=15, dense
     if blooms:
         shape["bloom"] = IN_BLOOM
     params = [H(*sizes[0]), W(*sizes[1]), BOLE(*sizes[2]), AGE(age), *given, *options, DENSE(dense, in_leaf), LEAN(0, lean), LEAF(colours[0], "season == 0" if shape.get("blossom", ("", ""))[1] == "2" else in_leaf), *([FLOWER(colours[2], IN_BLOOM)] if blooms else []), BARK(colours[1])]
-    return tree(id, en, source, params, own_way(limbed(leaf, **shape), id))
+    return tree(id, en, source, params, own_way(limbed(leaf, **shape), id), **(dict(over=over) if over else {}))
 
 
 broadleaf = species("tree_broadleaf", "Broadleaf tree", "Usual sizes: broad-crowned street tree, 4 to 15 m high, crown of 3 to 12 m, first branch 1.80 m or more above the pavement",
@@ -86,7 +86,7 @@ fruit_tree = species("tree_fruit", "Fruit tree", "Usual orchard sizes: orange, l
 eucalyptus = species("tree_eucalyptus", "Eucalyptus", "Usual sizes: mature eucalyptus 15 to 40 m high, sparse high crown of 5 to 15 m, straight trunk of 30 to 80 cm that sheds its bark in strips",
                      [(18, 5, 36), (14.8, 1.5, 16), (6.6, 1.5, 20)], "gum", ["crown_blue", "bark_plane"], lean=8, more=peeling, others=26, thick=0.0115, flare=1.35, roots=0, crooked=0.018, into=0.55, limbs=(6, 0.4, 8), rise=(-0.55, 0.80), arch=0.36, inner=0.56, share=0.50, fork=36, lift=24, spread=0.50, crown=0.45, low=-0.9, layer="airy", droop=-26, tilt=50, card=(0.36, 0.20, 0.03, 1.9))
 willow = species("tree_willow", "Willow", "Usual sizes: weeping willow 6 to 12 m high, crown of 6 to 10 m, branches that hang 2 to 5 m almost to the ground",
-                 [(8, 2.5, 15), (6.8, 2, 13), (1.9, 0.8, 5)], "willow", ["crown_mid", "bark_oak"], season="leaf", thick=0.0145, into=0.20, limbs=(5, 0.5, 8), rise=(0.10, 0.70), arch=0.80, inner=0.58, fork=44, lift=4, crown=0.50, low=-0.35, hanging=True, card=(0.36, 0.18, 0.03, 1.4))
+                 [(8, 2.5, 15), (6.8, 2, 13), (1.9, 0.8, 5)], "willow", ["crown_mid", "bark_oak"], season="leaf", thick=0.0145, into=0.20, limbs=(5, 0.5, 8), rise=(0.10, 0.70), arch=0.80, inner=0.58, fork=44, lift=4, crown=0.50, low=-0.35, hanging=True, card=(0.36, 0.18, 0.03, 1.4), over="0.5 + 0.98 * cs")
 paineira = species("tree_paineira", "Silk floss tree", "Usual sizes: pink silk floss tree 10 to 20 m high, crown of 8 to 14 m, greenish, bulging, prickly trunk of 50 to 120 cm; flowers from February to May",
                    [(12, 3.5, 22), (11.5, 2, 16), (3.4, 1, 7)], "leafy", ["crown_mid", "bark_green", "bloom_pink"], season="bloom", blossom=("bloom", "0.78 + 0.2 * v"), more=thorns, others=64, thick=0.0130, belly=0.40, flare=1.30, roots=4, into=0.40, limbs=(4, 0.45, 8), rise=(-0.15, 0.66), share=0.50, snake=0.07, crown=0.40, low=-0.55)
 fig = species("tree_fig", "Fig tree", "Usual sizes: mature fig tree 10 to 20 m high with a crown of 12 to 25 m, several fused trunks of 1 to 2 m together and buttress roots of 1 to 3 m",
