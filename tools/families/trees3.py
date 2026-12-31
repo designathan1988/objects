@@ -33,7 +33,7 @@ CLIMB = dict(t=f"k / {BENDS - 1}", rc="wt * (0.24 - 0.17 * t)", ac="a0 + 360 * l
 def clad(count, let, middle, away, lift, levels, big, salt, when):
     """Small dense cards on a clipped face: each stands at `middle`, looks towards the azimuth `away` and the elevation `lift`, and strays a little."""
     own = {**let, "aw": away, "li": lift, "up": f"li + (rand(i * 5 + {salt}) < 0.5 ? 90 : -90) + 24 * (rand(i * 5 + {salt + 1}) - 0.5)", "s": f"cs * {big} * (0.8 + 0.4 * rand(i * 5 + {salt + 2}))"}
-    return leaves("clump", "leaf", "s", "s", count, own, [f"{middle[0]} - 0.5 * s * cos(up) * sin(aw)", f"{middle[1]} - 0.5 * s * sin(up)", f"{middle[2]} - 0.5 * s * cos(up) * cos(aw)"], "aw", "up", f"50 * (rand(i * 5 + {salt + 3}) - 0.5)", levels, when)
+    return leaves("bush_fine", "leaf", "s", "s", count, own, [f"{middle[0]} - 0.5 * s * cos(up) * sin(aw)", f"{middle[1]} - 0.5 * s * sin(up)", f"{middle[2]} - 0.5 * s * cos(up) * cos(aw)"], "aw", "up", f"50 * (rand(i * 5 + {salt + 3}) - 0.5)", levels, when)
 
 
 def coat(count, levels, big, salt):
@@ -53,7 +53,7 @@ topiary = recipe("tree_topiary", "Clipped tree", "Usual formal garden sizes: cli
                   cyl("pr * 0.90", 0.02, [0, "ph - 0.065", 0], "soil", MID, when="pot"), lathe([["min(0.14 + 0.26 * wide, 0.47 * wide)", 0.001], ["min(0.10 + 0.22 * wide, 0.36 * wide)", 0.02], [0.001, 0.035]], [0, 0, 0], "soil", MID, when="!pot"), cyl("min(0.14 + 0.26 * wide, 0.47 * wide)", 0.03, [0, 0.001, 0], "soil", FAR, top="min(0.10 + 0.22 * wide, 0.36 * wide)", hide="bottom", when="!pot"),
                   wood("0", "g0 - 0.02", "0", "0", "h - 0.12 * wide", "0", "0.014 + 0.022 * wide", "0.006 + 0.012 * wide", "bark", ALL),
                   ball("rc * 0.90", [0, "yc", 0], "leaf", ALL, let=dict(c="i", **TIER), count="tiers", when=BALLS),
-                  lathe([[0.001, "ys"], ["0.44 * wt", "ys + 0.02"], ["0.46 * wt", "ys + 0.05"], ["0.045 * wt", "h - 0.03"], [0.001, "h - 0.01"]], [0, 0, 0], "leaf", ALL, when=CONE),
+                  lathe([[0.001, "ys"], ["0.44 * wt", "ys + 0.02"], ["0.46 * wt", "ys + 0.05"], ["0.075 * wt", "h - 0.13 * wt"], [0.001, "h - 0.05 * wt"]], [0, 0, 0], "leaf", ALL, when=CONE),
                   ball("rc * 0.90", ["xc", "yc", "zc"], "leaf", ALL, let=dict(k="i", **CLIMB), count=BENDS, when=SPIRAL),
                   coat("round(dense * 330)", MID, 1, 100), coat("round(dense * 160)", NEAR, 0.72, 900), coat("round(dense * 90)", FAR, 1.7, 1700)],
                  dict(wt="min(w, h)", ph="pot ? clamp(0.32 * wt + 0.1, 0.16, 0.6) : 0", g0="pot ? ph - 0.05 : 0", ys="min(g0 + stem, 0.5 * h)", rr="min(wt / 2, (h - ys) / (1 + 1.72 * (1 - pow(0.78, tiers - 1)) / 0.22 + pow(0.78, tiers - 1)))", wide="shape == 0 ? min(wt, 2.5 * rr) : wt", pr="min(0.12 + 0.30 * wide, 0.46 * wide)", loops="clamp(round((h - ys) / wt * 1.5), 1, 5)", a0="360 * rand(3)", cs="0.06 + 0.14 * wide"),

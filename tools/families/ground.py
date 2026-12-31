@@ -1,7 +1,7 @@
 """nature.ground: stones, sand, leaves, water in the open. Usage: python3 tools/families/ground.py
 A stone is a ball of flat faces: every corner of its net goes out from the middle until it meets the nearest of eight planes that cut the ball at odd
 angles, so that it has the broad faces, the edges and the broken corners of a real one, each different by the seed. `heap` is the same net for what lies in a pile."""
-import re, sys
+import math, re, sys
 from math import cos, pi, sin
 
 from lib import *
@@ -121,19 +121,22 @@ def grown(picture, m, many, own, each, long, up, levels, seed=0, sharp="0.24", w
 
 # ------------------------------------------------------------------ a heap
 def heap(rows, N, m, lv, own=None, many="1", wob=0.1, jag="0.05", furrow="0", when=None, joined=True, pick=None, thick=0.003):
-    """A pile: rings of flat faces from its foot to its top. `rows`: (how far out, how high), from the outermost to the middle, which must be (0, 1).
+    """A pile: one smooth surface from its foot to its top. `rows`: (how far out, how high), from the outermost to the middle, which must be (0, 1).
     `own`: ox, oz (and oy) its middle, sx_, sz_, sy_ its sizes, sd its number; `wob` how far its outline wanders, `jag` how rough it is, `furrow` how deep the rain has cut it from top to foot."""
     own = own or dict(ox="0", oz="0", sx_="w / 2", sz_="d / 2", sy_="h", sd="0")
-    out = []
-    for j, ((t0, y0), (t1, y1)) in enumerate(zip(rows, rows[1:])):
-        let, points = dict(k=f"floor(i / {N})", qb=f"i % {N}", **own), []
-        for c, (da, db) in enumerate(((0, 1), (0, 0), (1, 0), (1, 1))):
-            t, y = ((t0, y0), (t1, y1))[da]
-            t = max(t, TIP)
-            let |= {f"b{c}": f"(qb + {db}) % {N}", f"n{c}": f"sd + {(j + da) * N} + b{c}", f"z{c}": f"360 * b{c} / {N}", f"f{c}": f"{t} * (1 + {wob} * (sin(2 * z{c} + 360 * rand(sd + 901)) + sin(3 * z{c} + 360 * rand(sd + 902)) - 1) / 2 + {jag} * (rand(n{c} + 300) - 0.5) + {furrow} * (rand(sd + 700 + b{c}) - 0.5))"}
-            points.append([f"f{c} * sx_ * sin(z{c})", f"sy_ * ({y}" + (f" + {jag} * {min(y, 0.6, 1.6 * (1 - y)):.2f} * (rand(n{c} + 600) - 0.5))" if 0 < y < 1 else ")"), f"f{c} * sz_ * cos(z{c})"])
-        out.append(sheet(thick, points, ["ox", own.get("oy", 0), "oz"], m, lv, let=let, count=f"({many}) * {N}", joined=joined or None, when=when, pick=pick))
-    return out
+    chance = lambda c, j: (math.sin(c * 12.9898 + j * 78.233 + N * 3.71) * 43758.5453) % 1
+    let = dict(k="i", **own, wo_=str(wob), ja_=str(jag), fu_=str(furrow), ca_="cos(360 * rand(sd + 901))", sa_="sin(360 * rand(sd + 901))", cb_="cos(360 * rand(sd + 902))", sb_="sin(360 * rand(sd + 902))")
+    points = []
+    for j, (t, y) in enumerate(rows):
+        t = max(t, TIP)
+        for c in range(N + 1):
+            z, q = 2 * math.pi * c / N, c % N
+            grow = f"{t:.4g}*(1+wo_*({math.sin(2 * z) / 2:.3f}*ca_+{math.cos(2 * z) / 2:.3f}*sa_+{math.sin(3 * z) / 2:.3f}*cb_+{math.cos(3 * z) / 2:.3f}*sb_-0.5)+ja_*{chance(q, j) - 0.5:.3f}+fu_*{chance(q, 77) - 0.5:.3f})"
+            grow = grow.replace("+-", "-").replace("(-", "(0-")
+            up = f"sy_*({y}" + (f"+ja_*{min(y, 0.6, 1.6 * (1 - y)) * (chance(q, j + 31) - 0.5):.3f})".replace("+ja_*-", "-ja_*") if 0 < y < 1 else ")")
+            points.append([f"sx_*{math.sin(z):.4f}*{grow}" if abs(math.sin(z)) > 1e-9 else 0, up.replace("(-", "(0-"), f"sz_*{math.cos(z):.4f}*{grow}" if abs(math.cos(z)) > 1e-9 else 0])
+    points = [[(f"0-{q[1:]}" if isinstance(q, str) and q.startswith("-") else q).replace("*-", "*(0-1)*") if isinstance(q, str) else q for q in p] for p in points]
+    return [shell(N + 1, points, thick, ["ox", own.get("oy", 0), "oz"], m, lv, steps=1, let=let, count=many, joined=joined or None, when=when, pick=pick, hide="back left right top bottom")]
 
 
 TIP = 0.004  # how wide the hole at a top is, against its foot: two corners in one place have no way to look
@@ -236,7 +239,7 @@ pebbles = recipe("pebbles", "Pebbles", M + "rounded river pebble of 3 to 15 cm, 
 STONES = ["rock_grey", "rock_pale", "rock_pale", "rock_brown"]
 gravel = recipe("gravel", "Gravel", M + "crushed stone no. 1 and 2 of 10 to 25 mm, no. 3 of 25 to 50 mm, gravel of 5 to 80 mm; 1,500 kg per cubic metre, natural slope of 35 to 40 degrees", ["w", "h", "d"],
     [W(1.3, 0.5, 6), D(1.05, 0.5, 6), H(0.13, 0.03, 0.8), length("size", "Tamanho das pedras", "Stone size", 0.055, 0.02, 0.14), ratio("loose_", "Soltas em volta", "Stray ones", 0.5), switch("earth_mix", "Terra misturada", "Mixed with earth", False), ROCK("rock_grey", "Pedra principal", "Main stone")],
-    [low_heap((1, 0.86, 0.68, 0.46, 0.22, 0), 14, ["crushed", "clay_brown"], MID, pick="earth_mix && rand(sd + 500 + i * 7) < 0.45 ? 1 : 0", jag="0.12"), *[upright(blot(12, f"w / 2 * {t}", f"d / 2 * {t}", 901, 0.1), f"h * {y}", [0, 0, 0], "crushed", FAR) for t, y in ((0.98, 0.22), (0.78, 0.58), (0.45, 0.95))],
+    [low_heap((1, 0.86, 0.68, 0.46, 0.22, 0), 22, ["crushed", "clay_brown"], MID, pick="earth_mix ? 1 : 0", jag="0.12"), *[upright(blot(12, f"w / 2 * {t}", f"d / 2 * {t}", 901, 0.1), f"h * {y}", [0, 0, 0], "crushed", FAR) for t, y in ((0.98, 0.22), (0.78, 0.58), (0.45, 0.95))],
      *[flagstone(5, "ps", "ps * (0.6 + 0.3 * rand(sd + 34))", "ps * (0.45 + 0.5 * rand(sd + 35))", ["gt * gr * w / 2 * sin(ga)", f"h * {LOW('gt')} * (gt > 1 ? 0 : 1) + tk * 0.36", "gt * gr * d / 2 * cos(ga)"], ["rock", *STONES], lv, many, dict(ga="i * 137.508", sd=f"40 * i + {seed}", gt="sqrt((i + 0.5) / n) * (1.06 + 0.28 * loose_ * rand(sd + 30))", gr=f"{0.94}", ps="size * (0.36 + 0.4 * rand(sd + 33))"), uneven=0.7, soft=None, tilt="70", pick="rand(sd + 37) < 0.55 ? 0 : 1 + floor(rand(sd + 38) * 3.99)") for lv, many, seed in ((MID, "min(100, num)", 5000), (NEAR, "max(0, num - 100)", 20000))]],
     dict(num="clamp(round(w * d / (size * size) * 0.6), 60, 330)"), over="0.06 + 0.2 * max(w, d)", loose=True, below=0.03, facts=[fact("volume", "Volume, cerca de", "Volume, about", "round(w * d * h * 0.35 * 100) / 100", "m3")])
 
@@ -244,7 +247,7 @@ LEAF_TONES = ["leaf_dry", "leaf_ochre", "leaf_umber", "leaf_dry", "leaf_straw"]
 FALLEN_LEAF = lambda seed, big: dict(OVER(seed), sd=f"20 * i + {seed}", gq=f"gt * (0.72 + 0.5 * apart * rand(sd + 1))", ls=f"size * {big} * (0.65 + 0.6 * rand(sd + 2))", tilt_="(rand(sd + 3) - 0.4) * (gq < 0.8 ? 46 : 14)", ya="360 * rand(sd + 4)", px="gq * w / 2 * sin(ga)", pz="gq * d / 2 * cos(ga)", up_=f"h * 0.93 * {LOW('gq / 0.86')}")
 dry_leaves = recipe("dry_leaves", "Dry leaves", M + "fallen leaves of 5 to 15 cm; swept pile 10 to 40 cm high; 60 to 100 kg per cubic metre", ["w", "h", "d"],
     [W(1.7, 0.5, 5), D(1.5, 0.5, 5), H(0.24, 0.03, 0.7), length("size", "Tamanho das folhas", "Leaf size", 0.1, 0.05, 0.2), ratio("many", "Quantidade", "How many", 0.7, 0.2, 1), ratio("apart", "Espalhamento", "Spread", 0.6), ratio("green", "Folhas ainda verdes", "Still green ones", 0.05), count("twigs", "Gravetos", "Twigs", 4, 0, 10)],
-    [*[low_heap((1, 0.8, 0.55, 0.28, 0), 12, m, lv, own=dict(ox="0", oz="0", sx_="w * 0.43", sz_="d * 0.43", sy_="h * 0.93", sd="0"), jag="0.05") for m, lv in (("leaf_umber", MID), ("leaf_litter", FAR))],
+    [*[low_heap((1, 0.9, 0.78, 0.62, 0.44, 0.22, 0), 20, m, lv, own=dict(ox="0", oz="0", sx_="w * 0.43", sz_="d * 0.43", sy_="h * 0.93", sd="0"), jag="0.05") for m, lv in (("leaf_litter", ALL),)],
      *[card_(pic, [*LEAF_TONES, "leaf_fresh"], "ls * 0.86", "ls", much, {}, ["px + ls / 2 * cos(tilt_) * sin(ya)", "up_ + 0.004 + 0.03 * h * rand(sd + 5) + ls * step(0, 0 - tilt_) * abs(sin(tilt_)) * 0.9", "pz + ls / 2 * cos(tilt_) * cos(ya)"], ["-90 + tilt_", "ya", 0], lv, more=FALLEN_LEAF(seed, big), pick="rand(sd + 6) < green ? 5 : floor(rand(sd + 7) * 4.99)") for pic, lv, much, seed, big in (("leaf", MID, "round(255 * many)", 100, 1.15), ("leaf", NEAR, "round(180 * many)", 9000, 1.05), ("clump", FAR, "round(50 * many)", 26000, 1.9))],
      tube("0.003 + 0.004 * rand(i + 41)", [["-tl", 0, 0], ["-tl * 0.2", "0.01", "tl * 0.12"], ["tl", 0.004, "-tl * 0.05"]], ["w * 0.36 * sin(i * 137.5 + 40)", f"h * {LOW('0.72')} + 0.02", "d * 0.36 * cos(i * 137.5 + 40)"], "bark_dry", MID, let=dict(tl="0.1 + 0.16 * rand(i + 42)"), count="twigs", turn=[0, "360 * rand(i + 43)", "12 * (rand(i + 44) - 0.5)"])],
     over="0.1 + 0.16 * max(w, d) + size", loose=True, below=0.03)
@@ -473,7 +476,7 @@ SPIRES = dict(sc="k == 0 ? 1 : 0.42 + 0.3 * rand(k + 11)", sy_="k == 0 ? h : h *
 CLOD = dict(sx_="0.045 * (w + d) / 2 * (0.7 + 0.8 * rand(k + 31))", sz_="sx_ * 0.8", sy_="sx_ * 0.6", oy="sy_ * 0.4", ca="k * 137.508 + 360 * rand(33)", ox="(w / 2 + sx_ * rand(k + 34)) * sin(ca)", oz="(d / 2 + sx_ * rand(k + 34)) * cos(ca)", yaw_="360 * rand(k + 35)", sd="50000 + 1000 * k")
 termite_mound = recipe("termite_mound", "Termite mound", M + "cerrado termite mound 40 cm to 2.50 m high and 0.60 to 2 m at the base, hardened red earth, rain furrows, smaller towers leaning against it", ["w", "h", "d"],
     [W(1.15, 0.4, 3.5), H(1.25, 0.3, 4), D(1.05, 0.4, 3.5), count("spires", "Torres", "Spires", 3, 1, 3), ratio("rough", "Sulcos da chuva", "Rain furrows", 0.55), count("clods", "Torrões no chão", "Clods at its foot", 5, 0, 8), GRASS(0.6), EARTH("clay_red"), BLADE("leaf_straw")],
-    [heap(SPIRE, 12, "earth", MID, SPIRES, "spires", wob="0.22", jag="(0.05 + 0.16 * rough)", furrow="0.5 * rough", joined=False), heap(((1.0, -0.02), (0.74, 0.4), (0.5, 0.8), (0, 1)), 7, "earth", FAR, SPIRES, "spires", wob="0.22", jag="0.0", joined=False), stone("earth", MID, "clods", CLOD, 5, 2),
+    [heap(SPIRE, 20, "earth", MID, SPIRES, "spires", wob="0.22", jag="(0.05 + 0.16 * rough)", furrow="0.5 * rough", joined=False), heap(((1.0, -0.02), (0.74, 0.4), (0.5, 0.8), (0, 1)), 7, "earth", FAR, SPIRES, "spires", wob="0.22", jag="0.0", joined=False), stone("earth", MID, "clods", CLOD, 5, 2),
      fringe("3 * round(23 * grass)", {}, "w * 0.46", "d * 0.46", "clamp(0.24 * h, 0.12, 0.2 + 0.2 * w)", MID, spread="0.2"), fringe("3 * round(7 * grass)", {}, "w * 0.46", "d * 0.46", "clamp(0.28 * h, 0.14, 0.22 + 0.2 * w)", FAR, seed=400, spread="0.2")],
     over="0.3 + 0.16 * max(w, d)", loose=True, below=0.06)
 

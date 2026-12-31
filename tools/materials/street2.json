@@ -1,4 +1,4 @@
 {"materials": [
  ["lawn_ground", "none", "#46602a", "grass", 0.95, 0],
- ["popcorn_heap", "none", "#e9dcc0", "popcorn", 0.8, 0, null, null, {"tile_m": 0.3}]
+ ["popcorn_heap", "none", "#e8dfc8", "popcorn", 0.8, 0, null, null, {"tile_m": 0.3, "own": "#ded6c3", "surface": {"kind": "plain"}}]
 ]}

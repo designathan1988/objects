@@ -17,7 +17,7 @@ def leaves(picture, m, long, wide, count, let, foot, az, el, roll, levels=NEAR, 
     own stem. The face that looks up is the lit one: from outside, tips that hang (below 0) or lean back over the crown (above 90) show it.
     `picture`: one of tools/make_leaves.py, without its crown_, or the common "clump"."""
     pose = dict(az_=az, el_=el, ro_=roll, ca_="cos(az_)", sa_="sin(az_)", ce_="cos(el_)", se_="sin(el_)", cr_="cos(ro_)", sr_="sin(ro_)", rx_="ca_ * cr_ + sa_ * se_ * sr_", ry_="0 - ce_ * sr_", rz_="ca_ * se_ * sr_ - sa_ * cr_")
-    return part("card", m, levels, foot, size=[wide, long], let={**let, **pose}, count=count, when=when, picture=picture if picture == "clump" else f"crown_{picture}",
+    return part("card", m, levels, foot, size=[wide, long], let={**let, **pose}, count=count, when=when, picture=picture if picture in ("clump", "bush_fine") else f"crown_{picture}",
                 turn=["atan2(ce_ * ca_, ca_ * se_ * cr_ + sa_ * sr_)", "atan2(0 - rz_, sqrt(rx_ * rx_ + ry_ * ry_))", "atan2(ry_, rx_)"])
 
 
