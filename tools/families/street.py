@@ -48,13 +48,12 @@ def shrub(many, cards, at, rx, ry, rz, size, m="leaf", own=None, seed=0, when=No
             box(f"({rx}) * 1.85", f"({ry}) * 1.85", f"({rz}) * 1.85", [x, y, z], m, FAR, let=dict(b="i", **own), count=many, when=when, taper=0.8)]
 
 
-STAR = [[f"fs * {r * math.cos(math.radians(36 * k + 18)):.3f}", f"fs * {r * math.sin(math.radians(36 * k + 18)):.3f}"] for k, r in enumerate([1, 0.52] * 5)]
 
 
 def blossoms(many, let, at, turn, m="flower", when=None):
-    """Flowers of five petals with a yellow heart; `let` gives fs, half the flower's width."""
+    """Flowers seen from above, two kinds by turns, each a picture of real petals; `let` gives fs, half the flower's width."""
     x, y, z = at
-    return [prism(0.004, STAR, at, m, NEAR, count=many, let=let, when=when, turn=turn), box("fs * 0.5", "fs * 0.5", 0.012, [x, f"{y} - fs * 0.25", z], "label_gold", NEAR, count=many, let=let, when=when, turn=turn, hide="back"), box("fs * 1.5", "fs * 1.5", 0.01, [x, f"{y} - fs * 0.75", z], m, [1, 1], count=many, let=let, when=when, turn=turn, hide="left right top bottom back")]
+    return [card_(picture, m, f"fs * {big}", f"fs * {big}", many, let, [x, f"{y} - fs * {big / 2}", z], turn, lv, when=f"{odd}" + (f" && ({when})" if when else "")) for picture, big, odd, lv in (("daisy", 2.5, "i % 3 != 0", MID), ("pompom", 2.2, "i % 3 == 0", MID))]
 
 
 def facing(x, y, z, yaw="0"):
