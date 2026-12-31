@@ -12221,6 +12221,23 @@
    "sheltered": true
   },
   {
+   "id": "incense_burner",
+   "name": {
+    "pt": "Incensário",
+    "en": "Incense burner"
+   },
+   "group": "interior.worship",
+   "place": "floor",
+   "path": "objects/objects/interior/incense_burner.json",
+   "picture": "objects/pictures/incense_burner.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
    "id": "kneeler",
    "name": {
     "pt": "Genuflexório",
@@ -12341,6 +12358,23 @@
    "sheltered": true
   },
   {
+   "id": "prayer_wheel",
+   "name": {
+    "pt": "Roda de oração",
+    "en": "Prayer wheels"
+   },
+   "group": "interior.worship",
+   "place": "floor",
+   "path": "objects/objects/interior/prayer_wheel.json",
+   "picture": "objects/pictures/prayer_wheel.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
    "id": "pulpit",
    "name": {
     "pt": "Ambão",
@@ -12367,6 +12401,40 @@
    "place": "floor",
    "path": "objects/objects/interior/retable.json",
    "picture": "objects/pictures/retable.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "shrine_buddhist",
+   "name": {
+    "pt": "Altar budista",
+    "en": "Buddhist altar"
+   },
+   "group": "interior.worship",
+   "place": "floor",
+   "path": "objects/objects/interior/shrine_buddhist.json",
+   "picture": "objects/pictures/shrine_buddhist.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ],
+   "sheltered": true
+  },
+  {
+   "id": "shrine_hindu",
+   "name": {
+    "pt": "Altar hindu",
+    "en": "Hindu shrine"
+   },
+   "group": "interior.worship",
+   "place": "floor",
+   "path": "objects/objects/interior/shrine_hindu.json",
+   "picture": "objects/pictures/shrine_hindu.png",
    "most": [
     24000,
     6000,
