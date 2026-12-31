@@ -6,6 +6,7 @@ from facade import blunt, word as raised_word
 import math
 
 from parts import *
+from sculpted import measured
 
 M = "Market sizes: "
 W = lambda d, lo, hi, pt="Largura", en="Width", **k: length("w", pt, en, d, lo, hi, "x", **k)
@@ -487,6 +488,7 @@ safe = recipe("safe", "Safe", M + "safe 30 to 60 cm wide and 30 cm to 1.80 m hig
     moving=[dict(id="door", name=two("Porta", "Door"), kind="hinge", axis=[0, 1, 0], at=["-w / 2 - 0.004", 0, "d / 2 - td + 0.004"], open=-108, seconds=1.4)], anchors=[anchor("open", "stand", [0, 0, "d / 2 + 0.5"], 180), anchor("top", "surface", [0, "h", 0], when="h < 1.3")], facts=[fact("shelves", "Prateleiras", "Shelves", "shelves"), fact("bolts", "Trincos", "Bolts", "bolts")])
 
 strand = lambda r, path, at, m, lv, **k: part("tube", m, lv, at, path=path, points=[[round(r * math.cos(math.radians(60 * q)), 4), round(r * math.sin(math.radians(60 * q)), 4)] for q in range(6)], **k)  # a fold of cloth: six sides do
+LAPEL = ((0.004, 0.80, 0.031), (0.086, 0.862, 0.031), (0.122, 0.918, 0.030), (0.078, 0.972, 0.022))  # half of the turned-back front, in shares of the length of the coat
 COAT_AT = ["(w * 0.36 + 0.02) * sin(45)", "h - 0.125 - long_c", "(w * 0.36 + 0.02) * cos(45)"]
 coat_stand = recipe("coat_stand", "Coat stand", M + "coat stand of 1.65 to 1.85 m with 6 to 8 hooks, base of 40 to 55 cm, pole of 35 mm, umbrella holder 45 cm above the floor", ["w", "h", "w"],
     [number("w", "Largura", "Width", "length", "m", 0.5, 0.44, 0.7, 0.001, "r", "middle"), H(1.78, 1.3, 2.0), count("hooks", "Ganchos em cada nível", "Hooks on each level", 4, 3, 6), choice("base", "Base", "Base", "feet", ("feet", "Pés curvos", "Curved feet"), ("disc", "Disco", "Disc")), switch("umbrella", "Porta-guarda-chuva", "Umbrella ring", True), switch("used", "Em uso", "In use", True), stuff("wood", "Estrutura", "Frame", "walnut_warm", "wood metal paint"), METAL("brass", "Metais", "Metal parts"), CLOTH("cloth_mustard", "Casaco", "Coat", when="used")],
@@ -497,12 +499,12 @@ coat_stand = recipe("coat_stand", "Coat stand", M + "coat stand of 1.65 to 1.85 
      on("umbrella", [tube(0.0055, ring("ur", 14), [0, 0.5, 0], "metal", MID), tube(0.0045, [["0.014 * sin(a)", 0, "0.014 * cos(a)"], ["ur * sin(a)", 0, "ur * cos(a)"]], [0, 0.5, 0], "metal", NEAR, let=dict(a="i * 90"), count=4, section="square"), lathe([[0, 0], ["ur + 0.018", 0], ["ur + 0.03", 0.018], [0, 0.004]], [0, "base == 0 ? 0.3 : 0.062", 0], "metal", MID),
          on("used", [lathe([[0, 0], [0.034, 0.28], [0.022, 0.55], [0.012, 0.6], [0, 0.6]], ["ur * 0.62 * sin(45)", "base == 0 ? 0.306 : 0.07", "ur * 0.62 * cos(45)"], "cloth_petrol", MID, turn=[3, 45, 0]), tube(0.0075, [[0, 0, 0], [0, 0.13, 0], [0.045, 0.13, 0], [0.045, 0.085, 0]], ["ur * 0.62 * sin(45) + 0.025", "(base == 0 ? 0.306 : 0.07) + 0.595", "ur * 0.62 * cos(45) + 0.025"], "walnut", NEAR, bend=0.022)])]),
      # a coat hung by its loop, gathered under the collar and falling in folds; a hat on the next hook
-     on("used", [lathe([[0, 0.01], [0.15, 0], [0.145, "long_c * 0.45"], [0.12, "long_c * 0.75"], [0.075, "long_c - 0.07"], [0.045, "long_c"], [0, "long_c"]], COAT_AT, "cloth", MID, oval=0.82, turn=[0, -45, 0]), lathe([[0, 0], [0.16, 0], [0.05, "long_c"]], COAT_AT, "cloth", FAR, oval=0.82, turn=[0, -45, 0]),
-         strand(0.036, [["0.04 * cos(a)", "long_c - 0.09", "0.045 * sin(a)"], ["0.105 * cos(a)", "long_c * 0.6", "0.12 * sin(a)"], ["0.12 * cos(a)", "0.004 + 0.012 * (i % 2)", "0.142 * sin(a)"]], COAT_AT, "cloth", NEAR, let=dict(a="i * 45 + 22"), count=8, turn=[0, -45, 0]),
-         tube(0.041, [[0.01, "long_c - 0.075", "q * 0.05"], [0.03, "long_c - 0.26", "q * 0.15"], [0.045, "long_c - 0.66", "q * 0.172"]], COAT_AT, "cloth", ALL, let=dict(q=sg), count=2, turn=[0, -45, 0]), strand(0.02, [[0.052, "long_c - 0.085", -0.062], [0.03, "long_c - 0.012", -0.03], [0.03, "long_c - 0.012", 0.03], [0.052, "long_c - 0.085", 0.062]], COAT_AT, "cloth", NEAR, turn=[0, -45, 0]),
-         cyl(0.011, 0.012, ["(w * 0.36 + 0.02) * sin(45) + (0.146 + 0.012 * i) * sin(52)", "h - 0.125 - long_c * (0.42 + 0.13 * i)", "(w * 0.36 + 0.02) * cos(45) + (0.146 + 0.012 * i) * cos(52)"], "walnut", NEAR, count=4, turn=[90, 45, 0]),
+     on("used", [*measured("hook_coat", "long_c", COAT_AT, "cloth", turn=[0, 45, 0]),
+         *[sheet(0.010, [[f"long_c * {k_ * x_}", f"long_c * {y_}", f"long_c * {z_}"] for x_, y_, z_ in LAPEL[::k_]], COAT_AT, "cloth", MID, turn=[0, 45, 0]) for k_ in (1, -1)],
+         tube(0.007, [[f"long_c * {x_}", f"long_c * {y_}", f"long_c * {z_}"] for x_, y_, z_ in ((-0.082, 0.965, 0.024), (-0.062, 0.99, -0.004), (0, 0.985, -0.022), (0.062, 0.99, -0.004), (0.082, 0.965, 0.024))], COAT_AT, "cloth", MID, turn=[0, 45, 0], section="flat", thick="long_c * 0.045", bend=0.03),
+         *[cyl(0.012, 0.007, [f"(w * 0.36 + 0.02) * sin(45) + long_c * {0.011 + z_:.4f} * 0.7071", f"h - 0.125 - long_c * {1 - y_:.3f}", f"(w * 0.36 + 0.02) * sin(45) + long_c * {z_ - 0.011:.4f} * 0.7071"], "walnut", NEAR, turn=[90, 45, 0]) for y_, z_ in ((0.79, 0.029), (0.655, 0.034), (0.52, 0.037), (0.385, 0.039))],
          lathe([[0, 0.0], [0.142, 0.012], [0.144, 0.016], [0.085, 0.012], [0.08, 0.075], [0.06, 0.098], [0, 0.092]], ["(w * 0.36) * sin(45 + 360 / hooks)", "h - 0.13", "(w * 0.36) * cos(45 + 360 / hooks)"], "cloth_graphite", MID), lathe([[0.0812, 0], [0.0835, 0], [0.081, 0.022], [0.0795, 0.022], [0.0812, 0]], ["(w * 0.36) * sin(45 + 360 / hooks)", "h - 0.117", "(w * 0.36) * cos(45 + 360 / hooks)"], "cloth_wine", NEAR)])],
-    dict(ur="w * 0.27", long_c="min(0.95, h - 0.62)"), over=0.13, loose=True, clear=dict(front=0.4), anchors=[anchor("hang", "hand", ["w * 0.36 * sin(45)", "h - 0.12", "w * 0.36 * cos(45)"], 225)], facts=[fact("hooks_", "Ganchos", "Hooks", "hooks * 2")])
+    dict(ur="w * 0.27", long_c="min(0.95, h - 0.62)"), over=0.16, loose=True, clear=dict(front=0.4), anchors=[anchor("hang", "hand", ["w * 0.36 * sin(45)", "h - 0.12", "w * 0.36 * cos(45)"], 225)], facts=[fact("hooks_", "Ganchos", "Hooks", "hooks * 2")])
 
 if __name__ == "__main__":
     save(desk, desk_l, desk_standing, workstation, office_chair, visitor_chair, meeting_table, meeting_booth, filing_cabinet, locker, reception_desk, reception_counter, whiteboard, notice_board, paper_bin, water_fountain, water_cooler, safe, coat_stand)
