@@ -63,7 +63,7 @@
   {
    "id": "build.lot_leisure",
    "name": "Lazer do lote",
-   "total": 29
+   "total": 31
   },
   {
    "id": "interior.decor",
@@ -7819,6 +7819,38 @@
     8000,
     2400,
     500
+   ]
+  },
+  {
+   "id": "statue_beast",
+   "name": {
+    "pt": "Estátua de animal",
+    "en": "Animal statue"
+   },
+   "group": "build.lot_leisure",
+   "place": "ground",
+   "path": "objects/objects/build/statue_beast.json",
+   "picture": "objects/pictures/statue_beast.png",
+   "most": [
+    24000,
+    6000,
+    900
+   ]
+  },
+  {
+   "id": "statue_rider",
+   "name": {
+    "pt": "Estátua equestre",
+    "en": "Equestrian statue"
+   },
+   "group": "build.lot_leisure",
+   "place": "ground",
+   "path": "objects/objects/build/statue_rider.json",
+   "picture": "objects/pictures/statue_rider.png",
+   "most": [
+    24000,
+    6000,
+    900
    ]
   },
   {

@@ -109,5 +109,312 @@
     0.106
    ]
   ]
+ },
+ "buddha": {
+  "asset": "buddha_china",
+  "turn": 0,
+  "quads": [
+   2800,
+   800,
+   180
+  ]
+ },
+ "ramesses_bust": {
+  "asset": "ramesses_bust",
+  "turn": 0,
+  "quads": [
+   2800,
+   800,
+   180
+  ]
+ },
+ "ramesses_seated": {
+  "asset": "ramesses_iii",
+  "turn": 0,
+  "quads": [
+   3400,
+   800,
+   180
+  ]
+ },
+ "buddha_standing": {
+  "asset": "buddha_gandhara",
+  "turn": 0,
+  "quads": [
+   2800,
+   800,
+   180
+  ]
+ },
+ "sphinx": {
+  "asset": "sphinx_a",
+  "turn": 0,
+  "quads": [
+   3800,
+   1000,
+   180
+  ]
+ },
+ "thunderbird_pole": {
+  "asset": "totem_b",
+  "turn": 0,
+  "quads": [
+   3600,
+   800,
+   180
+  ]
+ },
+ "haida_section": {
+  "asset": "totem_haida",
+  "turn": 0,
+  "quads": [
+   2800,
+   800,
+   180
+  ]
+ },
+ "saint": {
+  "asset": "saint_a",
+  "turn": 0,
+  "quads": [
+   2800,
+   800,
+   180
+  ]
+ },
+ "angel": {
+  "asset": "angel_a",
+  "turn": 0,
+  "quads": [
+   3200,
+   800,
+   180
+  ]
+ },
+ "griffin": {
+  "asset": "griffin_a",
+  "turn": 0,
+  "quads": [
+   2800,
+   800,
+   180
+  ]
+ },
+ "chimera": {
+  "asset": "gargoyle_b",
+  "turn": 65,
+  "quads": [
+   2800,
+   800,
+   180
+  ]
+ },
+ "eagle": {
+  "asset": "eagle_a",
+  "turn": 0,
+  "quads": [
+   2800,
+   800,
+   180
+  ]
+ },
+ "carousel_horse": {
+  "asset": "carousel_horse",
+  "turn": 0,
+  "quads": [
+   2600,
+   800,
+   180
+  ],
+  "cut": [
+   0.225,
+   2
+  ],
+  "without": [
+   [
+    -0.034,
+    -1,
+    -0.016,
+    0.007,
+    0.485,
+    0.026
+   ],
+   [
+    -0.03,
+    0.695,
+    -0.012,
+    0.012,
+    2,
+    0.03
+   ],
+   [
+    -0.08,
+    0.86,
+    -0.03,
+    0.06,
+    2,
+    0.03
+   ]
+  ],
+  "alone": true
+ },
+ "elephant": {
+  "asset": "elephant_statue",
+  "turn": 0,
+  "quads": [
+   520,
+   160,
+   36
+  ],
+  "side": 512,
+  "without": [
+   [
+    -1,
+    0.785,
+    -1,
+    1,
+    2,
+    0.12
+   ],
+   [
+    -1,
+    0.88,
+    -1,
+    1,
+    2,
+    1
+   ]
+  ],
+  "alone": true
+ },
+ "corinth_capital": {
+  "asset": "capital_corinth",
+  "turn": 0,
+  "quads": [
+   2800,
+   800,
+   180
+  ]
+ },
+ "lion_shield": {
+  "asset": "lion_statue",
+  "turn": 90,
+  "quads": [
+   2800,
+   800,
+   180
+  ]
+ },
+ "lion_seated": {
+  "asset": "lion_barye",
+  "turn": 0,
+  "quads": [
+   2800,
+   800,
+   180
+  ]
+ },
+ "horse_tamer": {
+  "asset": "horse_belvedere",
+  "turn": 0,
+  "quads": [
+   5000,
+   1600,
+   280
+  ]
+ },
+ "spout_beast": {
+  "asset": "gargoyle_e",
+  "turn": 90,
+  "quads": [
+   2800,
+   800,
+   180
+  ],
+  "drop": [
+   0
+  ],
+  "alone": true
+ },
+ "mask_a": {
+  "asset": "mascaron_a",
+  "turn": -90,
+  "quads": [
+   2000,
+   600,
+   100
+  ],
+  "side": 512
+ },
+ "mask_b": {
+  "asset": "mascaron_b",
+  "turn": 0,
+  "quads": [
+   2000,
+   600,
+   100
+  ],
+  "side": 512
+ },
+ "mask_c": {
+  "asset": "mascaron_c",
+  "turn": 0,
+  "quads": [
+   2000,
+   600,
+   100
+  ],
+  "side": 512
+ },
+ "venus": {
+  "asset": "venus_smk",
+  "turn": 0,
+  "quads": [
+   2800,
+   800,
+   180
+  ]
+ },
+ "dress_form": {
+  "asset": "dress_form",
+  "turn": 90,
+  "quads": [
+   2400,
+   700,
+   110
+  ],
+  "side": 512,
+  "cut": [
+   0.335,
+   2
+  ],
+  "alone": true
+ },
+ "rider": {
+  "asset": "napoleon_horse",
+  "turn": 0,
+  "quads": [
+   5600,
+   1800,
+   320
+  ],
+  "cut": [
+   0.05,
+   2
+  ],
+  "alone": true
+ },
+ "crouching_beast": {
+  "asset": "gargoyle_d",
+  "turn": 0,
+  "quads": [
+   2800,
+   800,
+   180
+  ],
+  "drop": [
+   0
+  ],
+  "alone": true
  }
 }

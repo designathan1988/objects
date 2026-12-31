@@ -300,6 +300,8 @@ clothes_line;Varal;build.lot_leisure;1;ground;width, length, height, depth, shap
 garden_fountain;Fonte de jardim;build.lot_leisure;1;ground;width, length, height, depth, shape, edge, modules, number of seats;;;;;
 bird_bath;Bebedouro de pássaros;build.lot_leisure;1;ground;width, length, height, depth, shape, edge, modules, number of seats;;;;;
 statue;Estátua;build.lot_leisure;1;ground;width, length, height, depth, shape, edge, modules, number of seats;;;;;
+statue_beast;Estátua de animal;build.lot_leisure;6;ground;measures, count, options, finishes;;;;;
+statue_rider;Estátua equestre;build.lot_leisure;6;ground;measures, count, options, finishes;;;;;
 bust;Busto;interior.decor;6;surface;measures, count, options, finishes;;;;;
 doghouse;Casinha de cachorro;build.lot_leisure;1;ground;width, length, height, depth, shape, edge, modules, number of seats;;;;;
 greenhouse;Estufa;build.lot_leisure;1;ground;width, length, height, depth, shape, edge, modules, number of seats;lot;greenhouse;6;12;4

@@ -10,6 +10,7 @@ from walls_fine import STONE, face
 from walls_new import METAL
 from walls_world import WOOD
 from roofs_free import spun
+from sculpted import measured, source_of
 from monuments_tiers import cornice4
 
 half_round = lambda r, n=12: [[f"-({r}) * {num(B_(180 * k / n))}", f"({r}) * {num(A_(180 * k / n))}"] for k in range(1, n)]
@@ -205,7 +206,7 @@ tor = recipe("torana", "Torana", M + "gateways of 4 to 10 m high, posts of 45 to
     [W(5.6, 2, 13), H(8.2, 3, 16), count("beams", "Vigas", "Beams", 3, 1, 3), switch("beasts", "Elefantes nos capitéis", "Elephants on the capitals", True), STONE("sandstone_gold")],
     [box("tq_", "hq_", "tq_", ["(i == 0 ? -1 : 1) * sp_ / 2", 0, 0], "stone", ALL, count=2, round=0.015), box("tq_ * 1.25", "hq_ * 0.05", "tq_ * 1.25", ["(i == 0 ? -1 : 1) * sp_ / 2", 0, 0], "stone", ALL, count=2, round=0.02), *[plaque("tq_ * 0.84", "hq_ * 0.215", [f"({s}) * sp_ / 2 + tq_ * 0.504 * {num(round(A_(a)))}", f"hq_ * {num(0.07 + 0.235 * k + 0.1075)}", f"tq_ * 0.504 * {num(round(B_(a)))}"], "stone", pic, turn=[0, a, 0], lv=MID, u=(0, u), v=(0, "max(1, round(hq_ * 0.215 / (tq_ * 0.84)))" if pic != "lotus" else 1)) for s in (1, -1) for a in (0, 90, 180, 270) for k, (pic, u) in enumerate((("arabesque", 1), ("rosette", 1), ("arabesque", 1), ("lotus", 0.5)))],
      # capitals: elephants back to back under the first beam
-     box("tq_ * 1.45", "tq_ * 0.18", "tq_ * 1.45", ["(i == 0 ? -1 : 1) * sp_ / 2", "hq_", 0], "stone", ALL, count=2, round=0.02), on("beasts", [f_ for s in (1, -1) for a in (0, 90, 180, 270) for f_ in [skin([[0, "tq_ * 0.42", "tq_ * 0.05"], [0, "tq_ * 0.55", "tq_ * 0.32"], [0, "tq_ * 0.62", "tq_ * 0.52"], [0, "tq_ * 0.55", "tq_ * 0.70"], [0, "tq_ * 0.34", "tq_ * 0.80"], [0, "tq_ * 0.12", "tq_ * 0.78"], [0, "tq_ * 0.05", "tq_ * 0.86"]], [["tq_ * 0.26", "tq_ * 0.34"], ["tq_ * 0.25", "tq_ * 0.30"], ["tq_ * 0.19", "tq_ * 0.22"], ["tq_ * 0.12", "tq_ * 0.13"], ["tq_ * 0.07", "tq_ * 0.07"], ["tq_ * 0.05", "tq_ * 0.05"], ["tq_ * 0.035", "tq_ * 0.035"]], [f"({s}) * sp_ / 2", "hq_ + tq_ * 0.18", 0], "stone", MID, turn=[0, a, 0], steps=2, around=10), *[skin([[f"({e}) * tq_ * 0.17", "tq_ * 0.72", "tq_ * 0.40"], [f"({e}) * tq_ * 0.32", "tq_ * 0.62", "tq_ * 0.38"], [f"({e}) * tq_ * 0.36", "tq_ * 0.42", "tq_ * 0.40"]], [["tq_ * 0.03", "tq_ * 0.05"], ["tq_ * 0.04", "tq_ * 0.15"], ["tq_ * 0.02", "tq_ * 0.05"]], [f"({s}) * sp_ / 2", "hq_ + tq_ * 0.18", 0], "stone", NEAR, turn=[0, a, 0], steps=2, around=7) for e in (1, -1)], *[cyl("tq_ * 0.10", "tq_ * 0.42", [f"({s}) * sp_ / 2 + tq_ * ({e} * 0.17 * {num(round(B_(a)))} + 0.44 * {num(round(A_(a)))})", "hq_ + tq_ * 0.18", f"tq_ * (0.44 * {num(round(B_(a)))} - {e} * 0.17 * {num(round(A_(a)))})"], "stone", MID, top="tq_ * 0.09") for e in (1, -1)]]]), box("tq_ * 0.9", "tq_ * 1.0", "tq_ * 0.9", ["(i == 0 ? -1 : 1) * sp_ / 2", "hq_ + tq_ * 0.18", 0], "stone", ALL, count=2, when="!beasts"),
+     box("tq_ * 1.45", "tq_ * 0.18", "tq_ * 1.45", ["(i == 0 ? -1 : 1) * sp_ / 2", "hq_", 0], "stone", ALL, count=2, round=0.02), [{**p, "when": "beasts"} for p in measured("elephant", "tq_ * 1.02", ["(i < 4 ? -1 : 1) * sp_ / 2 + tq_ * 0.36 * sin(90 * (i % 4))", "hq_ + tq_ * 0.17", "tq_ * 0.36 * cos(90 * (i % 4))"], count=8, turn=[0, "90 * (i % 4)", 0])], box("tq_ * 0.9", "tq_ * 1.0", "tq_ * 0.9", ["(i == 0 ? -1 : 1) * sp_ / 2", "hq_ + tq_ * 0.18", 0], "stone", ALL, count=2, when="!beasts"),
      # the beams: a gentle arch, thick in the middle, spirals at their ends, carved along their faces
      *[f_ for k in range(3) for f_ in on(f"beams > {k}", [*[shell(9, [[f"w * {num(q)} * 0.90", f"yb_ + ({yy}) - tq_ * {num(0.9 * (2 * q) ** 2)}", f"({s}) * tq_ * 0.36"] for yy in ("0", "bh_") for q in ((-0.5, -0.375, -0.25, -0.125, 0, 0.125, 0.25, 0.375, 0.5) if s > 0 else (0.5, 0.375, 0.25, 0.125, 0, -0.125, -0.25, -0.375, -0.5))], "tq_ * 0.40", [0, 0, 0], "stone", ALL, let=dict(yb_=f"hq_ + tq_ * 1.18 + gb_ * {k}"), steps=2) for s in (1, -1)], *[shell(9, [[f"w * {num(q)} * 0.88", f"yb_ + ({yy}) - tq_ * {num(0.9 * (2 * q) ** 2)}", f"({s}) * (tq_ * 0.36 + 0.004)"] for yy in ("bh_ * 0.10", "bh_ * 0.90") for q in ((-0.5, -0.375, -0.25, -0.125, 0, 0.125, 0.25, 0.375, 0.5) if s > 0 else (0.5, 0.375, 0.25, 0.125, 0, -0.125, -0.25, -0.375, -0.5))], 0.002, [0, 0, 0], "stone", MID, let=dict(yb_=f"hq_ + tq_ * 1.18 + gb_ * {k}"), points=[[f"{num(c / 8)} * round(w * 0.88 / (bh_ * 0.8))/ 2", v] for v in (0, 1) for c in range(9)], picture="carved_" + ("rinceau", "vine", "rinceau")[k], steps=2, hide="back left right top bottom") for s in (1, -1)],
         *[tube("tq_ * 0.13", [[f"({s}) * (w * 0.45 + bh_ * 0.02) + ({s}) * bh_ * {num(0.42 * (1 - 0.75 * t) * math.sin(math.radians(560 * t)))}", f"yb_ + bh_ * 0.5 - tq_ * 0.9 + bh_ * {num(0.42 * (1 - 0.75 * t) * math.cos(math.radians(560 * t)))}", 0] for t in [n / 14 for n in range(15)]], [0, 0, f"({z}) * tq_ * 0.24"], "stone", MID, let=dict(yb_=f"hq_ + tq_ * 1.18 + gb_ * {k}"), around=6) for s in (1, -1) for z in (1, -1)], *[cyl("bh_ * 0.44", "tq_ * 0.60", [f"({s}) * w * 0.45", "yb_ + bh_ * 0.5 - tq_ * 0.9 - tq_ * 0.30", 0], "stone", ALL, let=dict(yb_=f"hq_ + tq_ * 1.18 + gb_ * {k}"), turn=[90, 0, 0]) for s in (1, -1)]])],
@@ -213,172 +214,5 @@ tor = recipe("torana", "Torana", M + "gateways of 4 to 10 m high, posts of 45 to
      *[f_ for k in (0, 1) for f_ in on(f"beams > {k + 1}", [box("tq_ * 0.86", "gb_ - bh_ + 0.06", "tq_ * 0.80", [f"{sg} * sp_ / 2", f"hq_ + tq_ * 1.18 + gb_ * {k} + bh_ - tq_ * 0.35", 0], "stone", ALL, count=2, round=0.02), box("tq_ * 0.20", "gb_ - bh_ + 0.08", "tq_ * 0.34", ["(sp_ - tq_ * 1.2) * ((i + 0.5) / 4 - 0.5)", f"hq_ + tq_ * 1.18 + gb_ * {k} + bh_ - tq_ * 0.14", 0], "stone", MID, count=4, round=0.02)])], *raised("tq_ * 1.4", "tq_ * 1.4", [0, "yt_ + tq_ * 0.62", "-tq_ * 0.14"], "stone", "rosette", "tq_ * 0.28", layers=5, lv=MID), lathe([["tq_ * 0.62", "-tq_ * 0.12"], ["tq_ * 0.74", "-tq_ * 0.12"], ["tq_ * 0.74", "tq_ * 0.12"], ["tq_ * 0.62", "tq_ * 0.12"], ["tq_ * 0.62", "-tq_ * 0.12"]], [0, "yt_ + tq_ * 0.62", 0], "stone", ALL, turn=[90, 0, 0])],
     dict(tq_="min(clamp(h * 0.075, 0.25, 1), w * 0.14)", sp_="w * 0.52", gb_="h * 0.135", bh_="h * 0.072", hq_="h - tq_ * 2.6 - gb_ * (beams - 1) - bh_", yt_="hq_ + tq_ * 1.18 + gb_ * (beams - 1) + bh_"), mount=0, fixed="z", over=0.35, loose=True, anchors=[anchor("pass", "walk", [0, 0, 1.4], 180)], facts=[fact("pass", "Vão entre pilares", "Clear between the posts", "sp_ - tq_", "m")])
 
-# ------------------------------------------------------------------ totem pole
-PAINT = dict(black="lacquer_black", red="vermilion_worn", white="chalk_white", sea="enamel_turquoise", yellow="enamel_yellow")
-R0 = "(w / 2 * (1 - 0.18 * q_))"
-
-
-def flat_on(r, x, y, a, b, m, lv=MID, tall=1.0, deep="0.018", n=14, k=None):
-    """An oval laid on the round of the trunk: its middle at the angle x (degrees) and the height y, a by b half its sizes, standing out by `deep`; outlines drawn in ovals one over another make eyes."""
-    out = []
-    net = []
-    for row in range(7):
-        v = 1 - row / 3
-        half_ = math.sqrt(max(0, 1 - (v * 0.999) ** 2)) ** 0.85
-        for c in range(7):
-            u = (c / 3 - 1) * max(0.04, half_)
-            net.append([f"(({r}) + {deep}) * sin({x} + {num(u)} * ({a}) / ({r}) * 57.3)", f"({y}) - ({b}) * {num(v)}", f"(({r}) + {deep}) * cos({x} + {num(u)} * ({a}) / ({r}) * 57.3)"])
-    return shell(7, net, 0.03, [0, 0, 0], m, lv, steps=1, hide="back", **(k or {}))
-
-
-def eye(r, x, y, a, k=None):
-    return [flat_on(r, x, y, a, f"({a}) * 0.62", PAINT["black"], deep="0.030", k=k), flat_on(r, x, y, f"({a}) * 0.80", f"({a}) * 0.44", PAINT["white"], deep="0.042", k=k), flat_on(r, x, y, f"({a}) * 0.40", f"({a}) * 0.40", PAINT["black"], deep="0.054", k=k)]
-
-
-def beast(kind, y, tall, r, when):
-    """One creature of the pole, `tall` high from `y`: great eyes, brows, a mouth, folded limbs. Drawn by us; of no family's crest."""
-    k = dict(when=when)
-    q = lambda v: f"({y}) + ({tall}) * {num(v)}"
-    out = [lathe([[f"({r}) * 1.02", 0], [f"({r}) * 1.10", f"({tall}) * 0.03"], [f"({r}) * 1.02", f"({tall}) * 0.06"]], [0, y, 0], PAINT["red"], MID, **k), lathe([[f"({r}) * {a}", f"({tall}) * {b}"] for a, b in ((0.9, 0.0), (1.0, 0.05), (1.03, 0.22), (0.99, 0.38), (0.93, 0.415), (1.03, 0.445), (1.06, 0.52), (1.0, 0.60), (0.985, 0.72), (1.03, 0.80), (1.13, 0.845), (1.15, 0.90), (1.10, 0.97), (0.95, 1.0))], [0, y, 0], "wood", ALL, **k)]
-    for s in (1, -1):
-        out += eye(r, f"{s} * 34", q(0.70), f"({r}) * 0.40", k)
-        out.append(tube(f"({r}) * 0.09", [[f"(({r}) * 1.12) * sin({s} * {a})", q(h), f"(({r}) * 1.12) * cos({s} * {a})"] for a, h in ((8, 0.80), (26, 0.89), (48, 0.88), (66, 0.78))], [0, 0, 0], PAINT["black"], MID, around=7, **k))
-    if kind == "raven":
-        out += [skin([[0, q(0.72), f"({r}) * 0.9"], [0, q(0.68), f"({r}) * 1.5"], [0, q(0.58), f"({r}) * 2.05"], [0, q(0.45), f"({r}) * 2.20"]], [[f"({r}) * 0.34", f"({r}) * 0.30"], [f"({r}) * 0.24", f"({r}) * 0.24"], [f"({r}) * 0.14", f"({r}) * 0.15"], [f"({r}) * 0.03", f"({r}) * 0.03"]], [0, 0, 0], PAINT["black"], ALL, steps=2, around=10, **k)]
-        for s in (1, -1):
-            for n in range(5):
-                out.append(flat_on(r, f"{s} * {44 + 24 * n}", q(0.32), f"({r}) * 0.19", f"({tall}) * {num(0.26 - 0.012 * n)}", (PAINT["black"], PAINT["sea"], PAINT["black"], PAINT["red"], PAINT["black"])[n], k=k))
-        out += [flat_on(r, "0", q(0.30), f"({r}) * 0.36", f"({tall}) * 0.18", PAINT["sea"], k=k), flat_on(r, "0", q(0.30), f"({r}) * 0.20", f"({tall}) * 0.10", PAINT["white"], deep="0.032", k=k)]
-    if kind == "bear":
-        out += [skin([[0, q(0.62), f"({r}) * 0.8"], [0, q(0.60), f"({r}) * 1.35"], [0, q(0.59), f"({r}) * 1.52"]], [[f"({r}) * 0.40", f"({r}) * 0.32"], [f"({r}) * 0.30", f"({r}) * 0.22"], [f"({r}) * 0.16", f"({r}) * 0.10"]], [0, 0, 0], PAINT["red"], ALL, steps=2, around=10, **k), ball(f"({r}) * 0.13", [0, q(0.625), f"({r}) * 1.5"], PAINT["black"], MID, **k), flat_on(r, "0", q(0.45), f"({r}) * 0.62", f"({tall}) * 0.065", PAINT["red"], deep="0.03", k=k), *[box(f"({r}) * 0.16", f"({tall}) * 0.075", 0.05, [f"(({r}) + 0.035) * sin({a})", q(0.415), f"(({r}) + 0.035) * cos({a})"], PAINT["white"], MID, turn=[0, a, 0], round=0.012, **k) for a in (-30, -18, -6, 6, 18, 30)]]
-        for s in (1, -1):
-            out += [skin([[f"({s}) * ({r}) * 0.55", q(0.92), 0], [f"({s}) * ({r}) * 0.72", q(1.02), 0], [f"({s}) * ({r}) * 0.70", q(1.07), 0]], [[f"({r}) * 0.24"] * 2, [f"({r}) * 0.18"] * 2, [f"({r}) * 0.06"] * 2], [0, 0, f"({r}) * 0.3"], PAINT["black"], MID, steps=2, around=8, **k), skin([[f"({r}) * sin({s} * 80)", q(0.36), f"({r}) * cos(80)"], [f"({r}) * 1.12 * sin({s} * 52)", q(0.27), f"({r}) * 1.12 * cos(52)"], [f"({r}) * 1.16 * sin({s} * 24)", q(0.25), f"({r}) * 1.16 * cos(24)"]], [[f"({r}) * 0.17"] * 2, [f"({r}) * 0.17"] * 2, [f"({r}) * 0.14"] * 2], [0, 0, 0], PAINT["black"], ALL, steps=2, around=9, **k), *[flat_on(r, f"{s} * {22 + 7 * n}", q(0.19), f"({r}) * 0.045", f"({tall}) * 0.045", PAINT["white"], NEAR, deep="0.06", k=k) for n in range(3)]]
-    if kind == "frog":
-        out += [flat_on(r, "0", q(0.50), f"({r}) * 0.98", f"({tall}) * 0.085", PAINT["red"], deep="0.03", k=k), flat_on(r, "0", q(0.505), f"({r}) * 0.84", f"({tall}) * 0.032", PAINT["black"], deep="0.045", k=k), flat_on(r, "0", q(0.27), f"({r}) * 0.42", f"({tall}) * 0.16", PAINT["sea"], k=k)]
-        for s in (1, -1):
-            out += [skin([[f"({r}) * sin({s} * 95)", q(0.34), f"({r}) * cos(95)"], [f"({r}) * 1.22 * sin({s} * 72)", q(0.20), f"({r}) * 1.22 * cos(72)"], [f"({r}) * 1.14 * sin({s} * 44)", q(0.11), f"({r}) * 1.14 * cos(44)"]], [[f"({r}) * 0.20"] * 2, [f"({r}) * 0.19"] * 2, [f"({r}) * 0.12"] * 2], [0, 0, 0], PAINT["sea"], ALL, steps=2, around=9, **k), *[flat_on(r, f"{s} * {30 + 9 * n}", q(0.10), f"({r}) * 0.05", f"({tall}) * 0.055", PAINT["yellow"], NEAR, deep="0.05", k=k) for n in range(3)]]
-    if kind == "fish":
-        out += [flat_on(r, "0", q(0.50), f"({r}) * 0.44", f"({tall}) * 0.07", PAINT["red"], deep="0.04", k=k), flat_on(r, "0", q(0.50), f"({r}) * 0.26", f"({tall}) * 0.030", PAINT["black"], deep="0.055", k=k)]
-        for s in (1, -1):
-            out += [skin([[f"({s}) * ({r}) * 0.9", q(0.34), 0], [f"({s}) * ({r}) * 1.5", q(0.26), f"({r}) * 0.15"], [f"({s}) * ({r}) * 1.9", q(0.12), f"({r}) * 0.20"]], [[f"({r}) * 0.10", f"({r}) * 0.24"], [f"({r}) * 0.07", f"({r}) * 0.20"], [f"({r}) * 0.02", f"({r}) * 0.05"]], [0, 0, 0], PAINT["red"], ALL, steps=2, around=8, **k)]
-        for row in range(3):
-            for n in range(5 - row % 2):
-                out.append(flat_on(r, f"{num((n - (4 - row % 2) / 2) * 24)}", q(0.34 - 0.10 * row), f"({r}) * 0.20", f"({tall}) * 0.055", (PAINT["sea"], PAINT["white"], PAINT["black"])[(n + row) % 3], NEAR, k=k))
-    return out
-
-
-KINDS = ("raven", "bear", "frog", "fish")
-FIG = lambda id_, pt, en, d, when=None: choice(id_, pt, en, d, ("raven", "Corvo", "Raven"), ("bear", "Urso", "Bear"), ("frog", "Sapo", "Frog"), ("fish", "Peixe", "Fish"), when=when)
-totem = recipe("totem_pole", "Totem pole", M + "poles of 3 to 25 m cut from one cedar, 60 cm to 1.50 m across at the foot, two to six creatures one on another, the topmost often with wings spread", ["w * 1.5", "h", "w * 1.3"],
-    [W(0.9, 0.4, 1.8, "Diâmetro do tronco", "Diameter of the trunk"), H(6.4, 1.6, 18), count("figures", "Figuras", "Creatures", 4, 1, 4), FIG("first", "De baixo", "Lowest", "bear"), FIG("second", "Segunda", "Second", "frog", "figures > 1"), FIG("third", "Terceira", "Third", "fish", "figures > 2"), FIG("fourth", "Quarta", "Fourth", "raven", "figures > 3"), switch("wings", "Asas abertas no alto", "Wings spread at the top", True), WOOD("weathered", "Tronco", "Trunk")],
-    [lathe([["w / 2 * 0.9", 0], ["w / 2 * 0.9", "hf_"], ["w / 2 * 0.80", "ht_"], ["w / 2 * 0.55", "ht_ + w * 0.10"], [0, "ht_ + w * 0.12"]], [0, 0, 0], "wood", ALL), box("w * 1.25", "0.12", "w * 1.25", [0, 0, 0], "limestone_grey", ALL, round=0.03),
-     *[p for n, who in enumerate(("first", "second", "third", "fourth")) for j, kind in enumerate(KINDS) for p in beast(kind, f"(0.14 + hf_ * {n})", "hf_", f"(w / 2 * (1 - 0.16 * {num(n + 0.5)} / figures))", f"figures > {n} && {who} == {j}")],
-     # great wings at the top, feathers painted in rows
-     on("wings", [f_ for s in (1, -1) for f_ in [prism(0.05, [["w * 0.30", 0], ["w * 1.10", "-w * 0.10"], ["w * 1.95", "w * 0.10"], ["w * 2.10", "w * 0.55", 0.05], ["w * 1.40", "w * 0.72"], ["w * 0.30", "w * 0.62"]] if s > 0 else [["-w * 0.30", "w * 0.62"], ["-w * 1.40", "w * 0.72"], ["-w * 2.10", "w * 0.55", 0.05], ["-w * 1.95", "w * 0.10"], ["-w * 1.10", "-w * 0.10"], ["-w * 0.30", 0]], [0, "ht_ - w * 0.95", "0.0"], PAINT["black"], ALL, round=0.01), *[prism(0.075, [["-w * 0.09", 0], [0, "-w * 0.05"], ["w * 0.09", 0], ["w * 0.075", "w * 0.36"], ["-w * 0.075", "w * 0.36"]], [f"({s}) * w * {num(0.62 + 0.23 * n)}", f"ht_ - w * {num(0.92 - 0.02 * n)}", 0.0], (PAINT["sea"], PAINT["white"], PAINT["red"])[n % 3], MID, round=0.01) for n in range(6)], *[prism(0.075, [["-w * 0.22", 0], ["w * 0.22", 0], ["w * 0.20", "w * 0.13"], ["-w * 0.20", "w * 0.13"]], [f"({s}) * w * {x}", f"ht_ - w * 0.50", 0.0], m, MID, round=0.01) for x, m in ((0.62, PAINT["red"]), (1.12, PAINT["white"]), (1.58, PAINT["sea"]))]]])],
-    dict(ht_="h - w * 0.12", hf_="(h - w * 0.12 - 0.16) / figures"), mount=0, fixed="z", over="w * 1.4 + 0.1", loose=True, facts=[fact("figure", "Altura de cada figura", "Height of each creature", "hf_", "m")])
-
-# ------------------------------------------------------------------ colossus, whole or as the part one finds
-co = recipe("colossus", "Colossal figure", M + "seated kings of 3 to 20 m, hands on the knees, on a block throne a third of their height; standing ones with a pillar behind their back; heads and feet left lying by the thousand years", ["u_ * 0.62", "h", "form == 1 ? u_ * 0.36 : form == 2 ? u_ * 0.46 : u_ * 0.78"],
-    [H(6, 1, 22), choice("form", "Figura", "Figure", "seated", ("seated", "Sentada", "Seated"), ("standing", "De pé", "Standing"), ("head", "Só a cabeça", "Head alone")), choice("crown_", "Coroa", "Crown", "cloth", ("cloth", "Pano listrado", "Striped cloth"), ("tall", "Pano e coroa alta", "Cloth and tall crown")), switch("throne_", "Trono ou pilar entalhado", "Carved throne or pillar", True, "form < 2"), STONE("sandstone_light")],
-    [],
-    dict(u_="1"), mount=0, fixed="xz", over="h * 0.06 + 0.05", loose=True, facts=[fact("head", "Altura da cabeça", "Height of the head", "hd_", "m")])
-Q = lambda v: f"u_ * {num(v)}"
-
-
-def rounded_ends(path, rings, which):
-    """Two more rings at an end, so that a limb closes round and not flat."""
-    path, rings = list(path), list(rings)
-    for end, on_ in ((0, 1 in which), (-1, 2 in which)):
-        if not on_:
-            continue
-        a, b = path[end], path[1 if end == 0 else -2]
-        far = math.dist(a, b)
-        way = [(p - q) / far for p, q in zip(a, b)]
-        r = min(rings[end][:2])
-        extra = [([p + v * r * 0.55 for p, v in zip(a, way)], tuple(q * 0.80 for q in rings[end])), ([p + v * r * 0.92 for p, v in zip(a, way)], tuple(q * 0.30 for q in rings[end]))]
-        for p, q in extra:
-            path.insert(0, p) if end == 0 else path.append(p)
-            rings.insert(0, q) if end == 0 else rings.append(q)
-    return path, rings
-
-
-def limb_(path, rings, when, lv=ALL, n=14, st=2, ends=()):
-    if ends:
-        path, rings = rounded_ends(path, rings, ends)
-    return skin([[Q(a), f"y0_ + {Q(b)}", Q(c)] for a, b, c in path], [[Q(v) for v in r] for r in rings], [0, 0, 0], "stone", lv, steps=st, around=n, when=when)
-
-
-EDGE_ = ((0.108, 0.036, 0.050, 0.034), (0.095, 0.048, 0.060, 0.020), (0.070, 0.050, 0.075, 0.006), (0.030, 0.046, 0.087, 0.004), (0.004, 0.038, 0.090, 0.010), (-0.014, 0.033, 0.074, 0.026), (-0.030, 0.031, 0.066, 0.046), (-0.060, 0.031, 0.060, 0.062), (-0.096, 0.032, 0.054, 0.064))
-
-
-def edge_(h):
-    """Where the head cloth lies at the height h beside the face: its inner line, its outer line, how far forward."""
-    for (h0, *a), (h1, *b) in zip(EDGE_, EDGE_[1:]):
-        if h >= h1 - 1e-9:
-            t = (h0 - h) / (h0 - h1)
-            return [p + (q - p) * t for p, q in zip(a, b)]
-
-
-def cloth_(y, when):
-    """The striped head cloth: beside the face, flared to the shoulders and down on the breast as one pleated surface on each side, and round the back of the head."""
-    out = []
-    lines = 22
-    for s in (1, -1):
-        net = []
-        for n in range(lines):
-            h = 0.106 - 0.200 * n / (lines - 1)
-            a, b, z = edge_(h)
-            fold = 0.0022 if n % 2 else -0.0010
-            row = [(a, z - 0.004), (a + (b - a) * 0.35, z + 0.006 + fold), (a + (b - a) * 0.75, z + 0.004 + fold), (b, z - 0.006)]
-            net += [[Q(s * u), f"y0_ + {Q(y + h)}", Q(v)] for u, v in (row if s > 0 else row[::-1])]
-        out.append(shell(4, net, Q(0.010), [0, 0, 0], "stone", ALL, steps=1, flat=True, when=when))
-    net = []
-    for n in range(13):
-        h = 0.106 - 0.110 * n / 12
-        a, b, z = edge_(h)
-        fold = 0.0022 if n % 2 else 0
-        half = [(b, z - 0.008), (b * 0.95 + fold, z - 0.030), (b * 0.72 + fold, -0.046 - fold), (b * 0.36, -0.058 - fold)]
-        net += [[Q(u), f"y0_ + {Q(y + h)}", Q(v)] for u, v in half + [(0, -0.061 - fold)] + [(-u, v) for u, v in half[::-1]]]
-    out.append(shell(9, net, Q(0.008), [0, 0, 0], "stone", ALL, steps=1, flat=True, when=when))
-    return out
-
-
-def collar_(y, z, when):
-    """The broad collar: four rows laid on the breast from shoulder to shoulder."""
-    return [tube(Q(0.0045), [[Q((0.050 + 0.013 * n) * A_(a) * 1.15), f"y0_ + {Q(y - 0.006 - (0.030 + 0.0145 * n) * B_(a))}", Q(z + 0.004 * n - 0.034 * abs(A_(a)) ** 2.5)] for a in range(-70, 71, 14)], [0, 0, 0], "stone", MID if n % 2 == 0 else NEAR, around=6, when=when) for n in range(4)]
-
-
-def king_head(y, when):
-    """The head in broad planes, on its neck at the height y (in heights of the figure): cloth with folds to the shoulders, a plain face at rest, a beard, a crown."""
-    p = lambda pts: [(a, y + b, c) for a, b, c in pts]
-    return [limb_(p([(0, 0.004, 0.028), (0, 0.010, 0.022), (0, 0.024, 0.016), (0, 0.045, 0.012), (0, 0.066, 0.010), (0, 0.080, 0.008), (0, 0.105, 0.004), (0, 0.122, 0.0)]), [(0.012, 0.022), (0.027, 0.036), (0.040, 0.047), (0.048, 0.050), (0.051, 0.049), (0.052, 0.051), (0.048, 0.048), (0.022, 0.024)], when, n=18), limb_(p([(0, -0.045, -0.008), (0, -0.01, -0.004), (0, 0.03, 0.0)]), [(0.040, 0.036), (0.034, 0.034), (0.034, 0.036)], when), limb_(p([(0, 0.045, 0.062), (0, 0.062, 0.071), (0, 0.080, 0.064)]), [(0.0095, 0.006), (0.0068, 0.008), (0.0050, 0.005)], when, MID, 8), limb_(p([(0, 0.010, 0.052), (0, -0.02, 0.056), (0, -0.055, 0.052)]), [(0.012, 0.012), (0.014, 0.013), (0.011, 0.011)], when, MID, 10),
-            *[skin([[Q(x), f"y0_ + {Q(y + h + dh)}", Q(z)] for x, h, z in ((-0.0195, 0.0365, 0.0600), (-0.010, 0.0335, 0.0655), (0, 0.0325, 0.0675), (0.010, 0.0335, 0.0655), (0.0195, 0.0365, 0.0600))], [[Q(v * k)] * 2 for v in (0.0006, 0.0030, 0.0034, 0.0030, 0.0006)], [0, 0, 0], "stone", MID, steps=1, around=7, when=when) for dh, k in ((0.0022, 0.9), (-0.0026, 1.1))], *[tube(Q(0.0032), [[Q(s * x), f"y0_ + {Q(y + h)}", Q(z)] for x, h, z in ((0.012, 0.083, 0.063), (0.026, 0.088, 0.060), (0.040, 0.082, 0.046))], [0, 0, 0], "stone", NEAR, around=6, when=when) for s in (1, -1)], *[skin([[Q(s * x), f"y0_ + {Q(y + h)}", Q(z)] for x, h, z in ((0.0115, 0.0735, 0.0615), (0.018, 0.0750, 0.0615), (0.026, 0.0752, 0.0590), (0.036, 0.0745, 0.0515))], [[Q(v)] * 2 for v in (0.0008, 0.0042, 0.0044, 0.0008)], [0, 0, 0], "stone", MID, steps=2, around=8, when=when) for s in (1, -1)], *[limb_(p([(s * 0.052, 0.045, 0.004), (s * 0.060, 0.062, 0.0), (s * 0.058, 0.082, -0.004)]), [(0.006, 0.010), (0.008, 0.014), (0.004, 0.008)], when, MID, 8) for s in (1, -1)],
-            # the cloth: a band on the brow, one pleated surface round the head and behind the ears, lappets on the breast
-            limb_(p([(0, 0.098, -0.002), (0, 0.112, -0.004), (0, 0.128, -0.008), (0, 0.138, -0.012), (0, 0.143, -0.014)]), [(0.055, 0.053), (0.056, 0.053), (0.046, 0.044), (0.026, 0.026), (0.006, 0.006)], when, n=20), tube(Q(0.0045), [[Q(0.0545 * A_(a)), f"y0_ + {Q(y + 0.099)}", Q(-0.002 + 0.0545 * B_(a))] for a in range(-90, 91, 15)], [0, 0, 0], "stone", MID, around=6, when=when), cloth_(y, when),
-            *[p_ | {"when": f"({when}) && crown_ == 1"} for p_ in [limb_(p([(0, 0.125, -0.008), (0, 0.17, -0.012), (0, 0.215, -0.016), (0, 0.245, -0.018), (0, 0.262, -0.018)]), [(0.046, 0.046), (0.050, 0.048), (0.036, 0.036), (0.022, 0.022), (0.014, 0.014)], when)]], limb_(p([(0, 0.105, 0.052), (0, 0.120, 0.066), (0, 0.138, 0.058), (0, 0.146, 0.064)]), [(0.006, 0.006), (0.010, 0.007), (0.007, 0.006), (0.005, 0.008)], when, MID, 8)]
-
-
-SE, ST_ = "form == 0", "form == 1"
-
-
-def blocks_(a, tall, b, z, when):
-    """The plinth, laid of blocks about a metre and a half long: the larger, the more of them."""
-    return [box(f"({a}) / nx_ - 0.006", tall, f"({b}) / nz_ - 0.006", [f"-({a}) / 2 + ({a}) * (i % nx_ + 0.5) / nx_", 0, f"-({b}) / 2 + ({b}) * (floor(i / nx_) + 0.5) / nz_ + {z}"], ["stone", "stone", "stone"], MID, count="nx_ * nz_", round=0.02, when=when), box(a, tall, b, [0, 0, z], "stone", FAR, when=when)]
-
-
-co["parts"] = flat_list([
-    # seated: a throne, legs, a straight body, arms on the thighs
-    blocks_(Q(0.40), Q(0.040), Q(0.62), "0", SE), box(Q(0.34), Q(0.33), Q(0.30), [0, Q(0.040), Q(-0.10)], "stone", ALL, round=0.02, when=SE), box(Q(0.34), Q(0.42), Q(0.06), [0, Q(0.040), Q(-0.23)], "stone", ALL, round=0.02, when=SE), *[{**plaque(Q(0.24), Q(0.24), [f"({s}) * {Q(0.1712)}", Q(0.20), Q(-0.10)], "stone", "lotus", turn=[0, 90 * s, 0], lv=MID, u=(0, 1)), "when": f"{SE} && throne_"} for s in (1, -1)],
-    *[f_ for s in (1, -1) for f_ in [limb_([(s * 0.072, 0.395, -0.06), (s * 0.074, 0.392, 0.06), (s * 0.074, 0.385, 0.155), (s * 0.072, 0.345, 0.195)], [(0.062, 0.050), (0.058, 0.046), (0.052, 0.046), (0.046, 0.030)], SE), limb_([(s * 0.072, 0.385, 0.170), (s * 0.072, 0.30, 0.182), (s * 0.070, 0.20, 0.180), (s * 0.068, 0.09, 0.178), (s * 0.068, 0.055, 0.180)], [(0.048, 0.044), (0.044, 0.040), (0.046, 0.044), (0.032, 0.032), (0.034, 0.036)], SE), limb_([(s * 0.068, 0.062, 0.160), (s * 0.068, 0.062, 0.21), (s * 0.068, 0.054, 0.26), (s * 0.068, 0.050, 0.290)], [(0.032, 0.024), (0.036, 0.022), (0.038, 0.014), (0.028, 0.008)], SE), limb_([(s * 0.150, 0.640, -0.105), (s * 0.176, 0.60, -0.10), (s * 0.172, 0.50, -0.085), (s * 0.150, 0.445, -0.04), (s * 0.108, 0.440, 0.07), (s * 0.080, 0.436, 0.13)], [(0.034, 0.036), (0.044, 0.044), (0.038, 0.040), (0.036, 0.036), (0.030, 0.026), (0.030, 0.018)], SE, ends=(1,)), limb_([(s * 0.082, 0.440, 0.115), (s * 0.076, 0.435, 0.16), (s * 0.074, 0.425, 0.188)], [(0.028, 0.014), (0.032, 0.012), (0.026, 0.007)], SE, MID), *[tube(Q(0.0066), [[Q(s * (0.074 + 0.0135 * (c - 1.5))), f"y0_ + {Q(0.441)}", Q(0.155)], [Q(s * (0.073 + 0.0135 * (c - 1.5))), f"y0_ + {Q(0.433)}", Q(0.182)], [Q(s * (0.073 + 0.0130 * (c - 1.5))), f"y0_ + {Q(0.420)}", Q(0.200 - 0.004 * abs(c - 1.3))]], [0, 0, 0], "stone", MID, around=6, when=SE) for c in range(4)], *[tube(Q(0.0080), [[Q(s * (0.068 + 0.0150 * (c - 2))), f"y0_ + {Q(0.056)}", Q(0.262)], [Q(s * (0.068 + 0.0145 * (c - 2))), f"y0_ + {Q(0.049)}", Q(0.296 - 0.005 * abs(c - 1))]], [0, 0, 0], "stone", MID, around=6, when=SE) for c in range(5)]]],
-    limb_([(0, 0.37, -0.09), (0, 0.44, -0.095), (0, 0.52, -0.10), (0, 0.60, -0.10), (0, 0.655, -0.10), (0, 0.685, -0.10), (0, 0.71, -0.095)], [(0.112, 0.075), (0.098, 0.066), (0.106, 0.070), (0.138, 0.078), (0.140, 0.066), (0.075, 0.050), (0.036, 0.036)], SE, n=20), collar_(0.700, -0.030, SE), box(Q(0.12), Q(0.36), Q(0.07), [0, Q(0.36), Q(-0.215)], "stone", ALL, round=0.02, when=SE), limb_([(0, 0.44, -0.02), (0, 0.41, 0.08), (0, 0.395, 0.175), (0, 0.36, 0.20)], [(0.085, 0.022), (0.085, 0.018), (0.080, 0.016), (0.072, 0.010)], SE, MID),
-    *[{**p, **({"at": [p["at"][0], p["at"][1], Q(-0.10)]} if p["at"][2] in (0, "0") else {"at": [p["at"][0], p["at"][1], f"{p['at'][2]} + {Q(-0.10)}"]})} for p in flat_list(king_head(0.715, SE))],
-    # standing: one foot before the other, arms at the sides, a pillar behind
-    blocks_(Q(0.34), Q(0.045), Q(0.34), Q(0.02), ST_), box(Q(0.15), Q(0.80), Q(0.06), [0, Q(0.045), Q(-0.10)], "stone", ALL, round=0.02, when=ST_), {**plaque(Q(0.13), Q(0.70), [0, Q(0.43), Q(-0.1312)], "stone", "hieroglyphs", turn=[0, 180, 0], lv=MID, u=(0, 0.4), v=(0, 2)), "when": f"{ST_} && throne_"},
-    *[f_ for s, zf in ((1, 0.075), (-1, 0.0)) for f_ in [limb_([(s * 0.050, 0.46, 0.0), (s * 0.050, 0.36, zf * 0.4), (s * 0.048, 0.25, zf * 0.8), (s * 0.047, 0.17, zf), (s * 0.046, 0.075, zf)], [(0.058, 0.054), (0.050, 0.048), (0.036, 0.038), (0.038, 0.040), (0.024, 0.026)], ST_), limb_([(s * 0.046, 0.066, zf - 0.015), (s * 0.046, 0.066, zf + 0.03), (s * 0.046, 0.058, zf + 0.075), (s * 0.046, 0.054, zf + 0.095)], [(0.024, 0.020), (0.027, 0.018), (0.029, 0.011), (0.021, 0.006)], ST_), limb_([(s * 0.112, 0.735, -0.02), (s * 0.136, 0.70, -0.02), (s * 0.136, 0.60, -0.022), (s * 0.128, 0.52, -0.012), (s * 0.120, 0.43, 0.004), (s * 0.116, 0.395, 0.008)], [(0.026, 0.028), (0.034, 0.034), (0.030, 0.032), (0.026, 0.028), (0.021, 0.022), (0.022, 0.026)], ST_, ends=(1, 2)), *[tube(Q(0.0060), [[Q(s * (0.046 + 0.0115 * (c - 2))), f"y0_ + {Q(0.060)}", Q(zf + 0.078)], [Q(s * (0.046 + 0.0110 * (c - 2))), f"y0_ + {Q(0.053)}", Q(zf + 0.102 - 0.004 * abs(c - 1))]], [0, 0, 0], "stone", MID, around=6, when=ST_) for c in range(5)]]],
-    limb_([(0, 0.40, 0.012), (0, 0.46, 0.006), (0, 0.54, 0.0), (0, 0.62, -0.005), (0, 0.69, -0.01), (0, 0.745, -0.012), (0, 0.77, -0.012), (0, 0.795, -0.008)], [(0.100, 0.066), (0.090, 0.058), (0.074, 0.050), (0.092, 0.056), (0.110, 0.060), (0.108, 0.050), (0.055, 0.038), (0.030, 0.030)], ST_, n=20), collar_(0.785, 0.046, ST_), tube(Q(0.006), [[Q(0.093 * A_(a)), f"y0_ + {Q(0.455 - 0.012 * B_(a))}", Q(0.006 + 0.061 * B_(a))] for a in range(-90, 91, 15)], [0, 0, 0], "stone", MID, around=6, when=ST_), limb_([(0, 0.50, 0.045), (0, 0.42, 0.075), (0, 0.33, 0.085)], [(0.050, 0.020), (0.070, 0.022), (0.088, 0.018)], ST_, MID), king_head(0.80, ST_),
-    # the head alone, on a rough block with its own shoulders broken off
-    king_head(0.099, "form == 2"), limb_([(0, 0.0, -0.01), (0, 0.03, -0.008), (0, 0.055, -0.006), (0, 0.085, -0.004)], [(0.125, 0.085), (0.118, 0.074), (0.082, 0.056), (0.036, 0.034)], "form == 2"), skin([["-0.10 - 0.06 * rand(i)", 0.03, 0], ["-0.05", "0.05 + 0.02 * rand(i + 1)", 0], ["0.05", "0.05 + 0.02 * rand(i + 2)", 0], ["0.10 + 0.05 * rand(i + 3)", 0.03, 0]], [["0.04", "0.05"], ["0.07 + 0.02 * rand(i + 4)", "0.09"], ["0.06 + 0.03 * rand(i + 5)", "0.08"], ["0.035", "0.05"]], ["(u_ * 0.125 + 0.10 * rand(i + 6)) * cos(i * 137)", "-0.02", "(u_ * 0.085 + 0.10 * rand(i + 7)) * sin(i * 137)"], "stone", MID, count="round(h * 6)", steps=1, around=7, square=0.5, turn=[0, "i * 77", 0], when="form == 2")])
-co["let"] = lets(nx_="max(2, round(h * 0.40 / 1.5))", nz_="max(3, round(h * 0.60 / 1.5))", kc_="crown_ == 1 ? 1 : 0", u_="h / (form == 0 ? 0.864 + 0.118 * kc_ : form == 1 ? 0.949 + 0.118 * kc_ : 0.246 + 0.118 * kc_)", y0_="0", hd_="u_ * 0.13")
-
 if __name__ == "__main__":
-    save(pag, mina, arch3, aq, arena, mega, torii, pai, tor, totem, co)
+    save(pag, mina, arch3, aq, arena, mega, torii, pai, tor)
